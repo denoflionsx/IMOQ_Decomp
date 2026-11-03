@@ -101,6 +101,23 @@ body can be rewritten freely. For comparison, CodeWarrior 3.0.3 folds the offset
 for both forms, but it drops the R5900 short-loop `nop` the game has, so it is
 not the game's compiler.
 
+## Hidden temporaries and parameters
+
+Some functions use more values than the debug info lists locals for (sysdl's
+GetWork has none at all). Two things explain it:
+
+- **Inline helpers.** Locals of inlined functions are not in the debug info,
+  so the extra values live in an inline function the caller calls
+  (`GetWorkSub`, `Unify` in `sysdl.cpp`).
+- **Reassigned parameters.** A value like `csize1 + 16` that is compared,
+  tested and stored is often `csize1 += 16;` in the source. It also changes
+  register choice: in `SearchFreeWork` only `size += 16` before computing
+  `cadrs2` and `csize2` gives the game's registers.
+
+`a == 0 && b == 0` compiles to two branches even when written as
+`(a | b) == 0`. To get the game's single `or`, compute it into an int first:
+`f = (int)a | (int)b; if (f == 0)`.
+
 ## Checking locals against the debug info
 
 Compile your version with `-g` and compare its debug-info locals with the game's (`docs/dwarf/<unit>.h`):
