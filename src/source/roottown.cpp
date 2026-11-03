@@ -1,7 +1,6 @@
 // D:\usr\RpgUS\prog\source\roottown.cpp
 // A town map's teardown and position helpers; drawing is done by each town.
 
-#include "include_asm.h"
 #include "source/roottown.h"
 #include "source/sobj.h"
 #include "source/world_man.h"
@@ -10,9 +9,13 @@
 #include "system/sprite.h"
 #include "system/syslayer.h"
 
-#ifdef NON_MATCHING
-/* NONMATCHING: like EVENTAREA's destructor (source/area.cpp), the game has an
-   extra `nop` before the condition of the STATICOBJECT and light loops. */
+// Calling DelGrp through an inline function gives the game's order (lightList[i]
+// loaded before cc3d); the name is ours.
+inline void DelLight(ccLight* light)
+{
+    cc3d->lightGrp.DelGrp(light);
+}
+
 ROOTTOWN::~ROOTTOWN()
 {
     int i;
@@ -24,7 +27,7 @@ ROOTTOWN::~ROOTTOWN()
         delete anmArray[i];
     }
     for (i = lightNum - 1; i > 0; i--) {
-        cc3d->lightGrp.DelGrp(lightList[i]);
+        DelLight(lightList[i]);
     }
     delete lgtAnm;
     delete bg;
@@ -36,9 +39,6 @@ ROOTTOWN::~ROOTTOWN()
     delete map[1];
     delete map[2];
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/roottown/__dt__8ROOTTOWNFv.s")
-#endif
 
 void ROOTTOWN::SetCenter(float x, float y)
 {

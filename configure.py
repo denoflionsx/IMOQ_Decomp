@@ -409,7 +409,6 @@ def write_ninja(out, units):
                         mraw = src_obj[:-2] + '.raw.o'
                         w.append(f'build {src_obj} | {mraw}: mwcc {src} | tools/mwfix.py {headers}\n'
                                  f'  opt = {opt}\n  raw = {mraw}\n')
-                        ext += ' --name-text-sections'
                         names_tsv = f'config/symbol_addrs_{t}.names.tsv' + \
                             ('' if t == 'main' else ' config/symbol_addrs_main.names.tsv')
                         for func in incl:
@@ -421,6 +420,12 @@ def write_ninja(out, units):
                             w.append(f'build {fo}: asfunc {fs} | {names_tsv} tools/unsanitize.py\n'
                                      f'  realign = --set-section-alignment .text={al}\n  names = {names_tsv}\n')
                             asm_funcs.setdefault(unit, []).append(func)
+                    # Each function gets its own .text section, placed in the
+                    # original order. Anything else (inline functions the game
+                    # kept from another file, as "multiple definitions OK") is
+                    # discarded, as the original linker did.
+                    ext += ' --name-text-sections'
+                    asm_funcs.setdefault(unit, [])
                     w.append(f'build {lnk}: globalize {src_obj} | {deps}\n  extern = {ext}\n')
             od_units.append(od)
         missing = {u for (tt, u), (s, _) in units.items() if tt == t and s == 'link'} - linked

@@ -1,7 +1,6 @@
 // D:\usr\RpgUS\prog\source\area.cpp
 // An event area's setup and teardown; drawing is done by derived classes.
 
-#include "include_asm.h"
 #include "source/area.h"
 #include "source/sobj.h"
 #include "system/libcc3d.h"
@@ -16,11 +15,8 @@ EVENTAREA::EVENTAREA()
     }
 }
 
-#ifdef NON_MATCHING
-/* NONMATCHING: the game has an extra `nop` just before the condition of the
-   second and third loops (before `slti`/`bgtz`); the first and last loops have
-   none. Calling DelGrp through an inline helper gives the game's order in the
-   third loop (lightList[i] loaded before cc3d). */
+// Calling DelGrp through an inline function gives the game's order (lightList[i]
+// loaded before cc3d); the name is ours.
 inline void DelLight(ccLight* light)
 {
     cc3d->lightGrp.DelGrp(light);
@@ -44,9 +40,6 @@ EVENTAREA::~EVENTAREA()
     }
     delete lgtAnm;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/area/__dt__9EVENTAREAFv.s")
-#endif
 
 void EVENTAREA::SetCenter(float x, float y)
 {
