@@ -118,6 +118,15 @@ GetWork has none at all). Two things explain it:
 `(a | b) == 0`. To get the game's single `or`, compute it into an int first:
 `f = (int)a | (int)b; if (f == 0)`.
 
+## Loop unrolling
+
+Small constant-count loops are unrolled, so the loop structure in the game's
+code shows how the source was nested. In `a2m` (`sysaxis.cpp`) the game keeps
+an outer loop of 3 with three adds inside: that is a nested
+`for (i) for (j) m[i][j] += xyz[i][j];` (the inner loop unrolled). Writing the
+three adds out by hand unrolls the outer loop as well. Leftover register copies
+inside a loop body (`move a0,a3`) are another sign of an unrolled inner loop.
+
 ## Checking locals against the debug info
 
 Compile your version with `-g` and compare its debug-info locals with the game's (`docs/dwarf/<unit>.h`):
