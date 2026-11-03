@@ -7,7 +7,8 @@ Uses the formulas from CLAUDE.md:
 with k = median function score over the files considered and p = 1.5.
 
 Files already in config/units.txt (linked or in progress) are skipped, and so
-is library code (sdk/, mw/, msl/), which wasn't built from the game's source.
+is library code (sdk/, mw/, msl/), which wasn't built from the game's source,
+and the hand-written startup assembly (crt0).
 .sinit pieces count towards the file they belong to.
 
 Usage: tu_score.py [--top N] [--all] [--funcs TU] [-p 1.5]
@@ -16,6 +17,8 @@ import argparse, glob, os, re, statistics
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIBS = ('sdk/', 'mw/', 'msl/')
+# Hand-written assembly in the original build (startup code), not C/C++.
+ASM_UNITS = {'source/crt0'}
 BRANCH = re.compile(r'^b|^bc[012][tf]')
 JUMP = {'j', 'jal', 'jr', 'jalr'}
 
@@ -71,7 +74,7 @@ def main():
                 continue
             unit = rel[:-2].replace('.sinit', '')
             key = f'{t}:{unit}'
-            if not a.all and (unit.startswith(LIBS) or key in known):
+            if not a.all and (unit.startswith(LIBS) or unit in ASM_UNITS or key in known):
                 continue
             tus.setdefault(key, []).extend(functions(path))
 

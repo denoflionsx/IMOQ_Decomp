@@ -23,5 +23,6 @@ desktop:source/NameCodeTbl link -O2
 desktop:source/htmltbl link   -O2
 desktop:source/wavetbl link   -O2
 desktop:source/walltbl link   -O2
+desktop:source/desktop link   -O2
 
 # Work in progress (objdiff only)

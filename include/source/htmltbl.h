@@ -3,7 +3,7 @@
 #ifndef HTMLTBL_H
 #define HTMLTBL_H
 
-#include "source/filelist.h"
+#include "source/filelib.h"
 
 class HtmlData {  // size 0x1c
 public:

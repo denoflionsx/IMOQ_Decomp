@@ -3,7 +3,7 @@
 #ifndef WALLTBL_H
 #define WALLTBL_H
 
-#include "source/filelist.h"
+#include "source/filelib.h"
 
 class WallData {  // size 0x18
 public:
