@@ -172,25 +172,33 @@ def write_link_script(t, linked, out, asm_funcs=None):
             else:
                 repl[f'{p["obj"]}({p["sec"]});'] = [f'build/{t}/link/{u}.o({p["mwsec"]});']
             drop.add(p['obj'])
+    vend = {}   # original end of each piece, padding included
+    for p in pieces(t):
+        if 'sec' in p:
+            vend[f'{p["obj"]}({p["sec"]});'] = p['vram'] + p['size']
     lines = []
-    after_compiled = False
+    after_compiled = None   # original end of the compiled piece just placed
     base = None  # start of the current output section: `.` inside it is an offset
     for line in open(f'build/{t}.ld'):
         key = line.strip()
+        indent = line[:len(line) - len(line.lstrip())]
         if re.match(r'^\.\S+\s.*:', key) and not key.startswith('. '):
-            base, after_compiled = None, False  # new output section
+            base, after_compiled = None, None  # new output section
         if base is None and (key in vram or key in repl):
             base = vram[key]  # first real piece = the section's original start
+        if key in vram and after_compiled is not None and key.split('(', 1)[0] not in drop:
+            # any piece after a compiled one, compiled or not, at its original address
+            lines.append(f'{indent}. = 0x{vram[key] - base:X}; /* 0x{vram[key]:X}: after a compiled object */\n')
+            after_compiled = None
+        elif after_compiled is not None and (key == '}' or re.match(r'^\w+_END = \.;$', key)):
+            # the run of pieces ends with a compiled one: keep its trailing padding
+            lines.append(f'{indent}. = 0x{after_compiled - base:X}; /* 0x{after_compiled:X}: end of a compiled object */\n')
+            after_compiled = None
         if key in repl:
-            indent = line[:len(line) - len(line.lstrip())]
             line = ''.join(f'{indent}{r}\n' for r in repl[key])
-            after_compiled = True
+            after_compiled = vend[key]
         elif key.split('(', 1)[0] in drop:
             continue  # splat lists every object once per section; the asm piece is gone
-        elif key in vram and after_compiled:
-            indent = line[:len(line) - len(line.lstrip())]
-            lines.append(f'{indent}. = 0x{vram[key] - base:X}; /* 0x{vram[key]:X}: after a compiled object */\n')
-            after_compiled = False
         lines.append(line)
     with open(out, 'w', newline='\n') as f:
         f.writelines(lines)
