@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turn classes from the debug-info dump (docs/dwarf/types.h) into compilable C++.
 
-    dwarf_class.py <class> [<class> ...]
+    dwarf_class.py [--have A,B,...] <class> [<class> ...]
 
 Prints the named classes and every class they contain by value (members and
 bases), dependencies first. Classes only used through pointers are forward-
@@ -13,7 +13,10 @@ declared. Layout is checked against the dump:
     vtable pointer the dump doesn't show, say) stops the build instead of
     shifting offsets.
 
-Member functions aren't in the dump; add them by hand.
+--have lists classes already defined in a header: they aren't printed (or
+forward-declared) but still count for layout. Member functions, virtual ones
+included, aren't in the dump; add them by hand. A vtable pointer goes after
+the members of the first class that declares virtual functions.
 """
 import os, re, sys
 
@@ -132,12 +135,12 @@ class Layout:
         return (prev_end + al - 1) // al * al
 
 
-def emit(classes, roots):
+def emit(classes, roots, skip=()):
     lay = Layout(classes)
     order, seen, fwd = [], set(), set()
 
     def visit(name):
-        if name in seen or name not in classes:
+        if name in seen or name not in classes or name in skip:
             return
         seen.add(name)
         c = classes[name]
@@ -163,7 +166,7 @@ def emit(classes, roots):
             sys.exit(f'no class {r} in the dump')
         visit(r)
     out = []
-    fw = sorted(fwd - set(order))
+    fw = sorted(fwd - set(order) - set(skip))
     if fw:
         out += [f'class {n};' for n in fw] + ['']
     for name in order:
@@ -188,8 +191,16 @@ def emit(classes, roots):
 
 
 def main():
+    args = sys.argv[1:]
+    have = set()
+    if '--have' in args:
+        i = args.index('--have')
+        have = set(args[i + 1].split(','))
+        del args[i:i + 2]
     classes = parse(os.path.join(ROOT, 'docs', 'dwarf', 'types.h'))
-    print(emit(classes, sys.argv[1:]))
+    # classes defined elsewhere still count for layout (sizes), not for output
+    out = emit(dict(classes), args, skip=have)
+    print(out)
 
 
 if __name__ == '__main__':
