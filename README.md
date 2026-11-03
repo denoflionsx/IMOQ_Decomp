@@ -13,7 +13,7 @@ The goal is C/C++ source that compiles back to byte-identical game files and, ev
 | `TOPPAGE.PRG` overlay | 170 KB | 8 pieces; rebuilds **byte-identical** |
 | `DEMO.PRG` overlay | 60 KB | 20 pieces; rebuilds **byte-identical** |
 
-Decompiled: 50 of 5,420 functions. `system/main.cpp`, `system/oakdebug.cpp`, `system/sysmem.cpp`, `system/syshelper.cpp`, `system/sysdl.cpp` and `source/gimmick.cpp` (GCMN overlay) are complete and linked into the game from C++; `system/sysaxis.cpp` (3 of 4) and `system/syspcm.cpp` (9 of 10) are in progress. `ninja report` prints current numbers.
+Decompiled: 51 of 5,420 functions. `system/main.cpp`, `system/oakdebug.cpp`, `system/sysmem.cpp`, `system/syshelper.cpp`, `system/sysdl.cpp`, `source/gimmick.cpp` (GCMN overlay) and `source/MediaTbl.cpp` (DESKTOP overlay) are complete and linked into the game from C++; `system/sysaxis.cpp` (3 of 4) and `system/syspcm.cpp` (9 of 10) are in progress. `ninja report` prints current numbers.
 
 ## What we know about the binary
 
@@ -124,7 +124,7 @@ A successful build writes `main: OK (matches orig/main.bin)` and the same for ea
 ### How C++ objects are linked
 
 - MWCC puts every function in its own `.text` section, static initializers in `.init`, the init table in `.ctor` and vtables in `.vtables`. The split names pieces to match (`<unit>.sinit.s`, `<unit>.vt.data.s`).
-- `tools/mwfix.py` retypes MWCC's vendor debug sections and relabels the ABI as O64. Without that, GNU binutils refuses the objects. The untouched compiler output is kept as `*.raw.o`. For linking, data sections a unit doesn't own in its target are removed and their symbols left undefined (`--extern-section`): an overlay file's vtables live in main's data, so the overlay takes them from main.
+- `tools/mwfix.py` retypes MWCC's vendor debug sections and relabels the ABI as O64. Without that, GNU binutils refuses the objects. The untouched compiler output is kept as `*.raw.o`. For linking, data sections a unit doesn't own in its target are removed and their symbols left undefined (`--extern-section`): an overlay file's vtables live in main's data, so the overlay takes them from main. File-local data held by another target (each DESKTOP file's own `STR_*` statics in main's `.sdata`) is made absolute at its original address instead (`--abs-syms`, written by `configure.py` from the owning target's symbols).
 - `configure.py` copies splat's linker script and points a linked file's sections at its compiled object (`build/<target>.link.ld`).
 - Each assembly piece gets the alignment of its original address, so compiled objects and assembly can sit side by side.
 - Assembler-safe and real C++ names are bridged with `PROVIDE()` aliases (`build/<target>.aliases.ld`).
@@ -149,7 +149,7 @@ asm/, assets/, build/, orig/, tools/bin/   generated, game data or downloaded to
 - `tools/extract.py <iso> orig`: pulls the ELF and overlays out of the ISO and slices `main.bin`.
 - `tools/dwarf1.py <elf> [--files] [--funcs]`: reads the DWARF 1.1 debug info.
 - `tools/gen_splat_symbols.py <elf>`: turns the ELF symtab into splat `symbol_addrs` files for main and each overlay. C++ names are sanitized for the assembler and kept unique across all five files; `config/symbol_addrs_<target>.names.tsv` maps them back to the original mangled names.
-- `tools/filemap.py`: recovers the object order and per-object data layout.
+- `tools/filemap.py`: recovers the object order and per-object data layout from the debug info and the game's relocations, including references from static initializers and from data. An overlay's `.rodata` starts where the owning file order restarts.
 - `tools/gen_configs.py <elf> [targets]`: writes `config/<target>.yaml` and `docs/<target>_split.txt` from that layout. Edit the generator, not the yaml.
 - `tools/bindiff.py`: shows differing ranges between two binaries and the object each falls in.
 - `tools/matchfunc.py <obj> [--show]`: compares each function in a compiled object with the original, ignoring relocated fields (position by position).
