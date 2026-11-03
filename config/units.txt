@@ -13,6 +13,6 @@
 main:system/oakdebug   link
 main:system/main       link   -O2
 main:system/sysmem     link
+main:system/syshelper  link
 
 # Work in progress (objdiff only)
-main:system/syshelper  diff

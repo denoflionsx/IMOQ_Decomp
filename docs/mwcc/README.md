@@ -85,6 +85,22 @@ Practical consequences:
 - When two named locals swap registers, change their declaration order (`tools/permute_decls.py`).
 - When a temporary and a variable swap, change whether the value is a temporary inside an expression or assigned to a variable as its own statement. For `InitFirst`, writing the block end as `he = ht + heap_size;` followed by one expression for both 16-byte steps and the mask moved three values into the right registers.
 
+## Inlining and address offsets
+
+When a function is inlined, how it indexes a pointer decides whether the
+caller's member offset gets folded into each load. `ccCmpChunkName(index->name,
+...)` with `name` at offset 8:
+
+- `((const u64*)name)[1]` keeps `index + 8` in its own register and loads
+  `8(t1)`, `16(t1)`, ... (the standalone function is identical either way).
+- `*(const u64*)(name + 8)` folds the offset: `16(a2)`, `24(a2)`, ... This is
+  what the game has.
+
+Locals of inlined functions are not in the debug info, so an inlined function's
+body can be rewritten freely. For comparison, CodeWarrior 3.0.3 folds the offset
+for both forms, but it drops the R5900 short-loop `nop` the game has, so it is
+not the game's compiler.
+
 ## Checking locals against the debug info
 
 Compile your version with `-g` and compare its debug-info locals with the game's (`docs/dwarf/<unit>.h`):

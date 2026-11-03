@@ -1,7 +1,5 @@
 // D:\usr\RpgUS\prog\system\syshelper.cpp
 // Chunk-name and chunk-index helpers.
-// Status: 12 of 14 functions match; ccCmpChunkPathName and ccMatchIndex are
-// NONMATCHING (same cause), so the file is not linked from C++ yet.
 
 #include "system/syshelper.h"
 #include "cchalt.h"
@@ -17,22 +15,19 @@ extern float clipy;
 #pragma auto_inline on
 
 // Chunk names are 32 bytes compared as four 64-bit words; the last two bytes
-// are ignored.
+// are ignored. Written as name + offset, not ((u64*)name)[i]: inlined, the
+// offset form lets the compiler fold the caller's member offset into each load.
 int ccCmpChunkName(const char* name1, const char* name2)
 {
-    if (((const u64*)name1)[0] == ((const u64*)name2)[0] &&
-        ((const u64*)name1)[1] == ((const u64*)name2)[1] &&
-        ((const u64*)name1)[2] == ((const u64*)name2)[2] &&
-        ((((const u64*)name1)[3] ^ ((const u64*)name2)[3]) & 0x0000FFFFFFFFFFFFull) == 0) {
+    if (*(const u64*)(name1 + 0) == *(const u64*)(name2 + 0) &&
+        *(const u64*)(name1 + 8) == *(const u64*)(name2 + 8) &&
+        *(const u64*)(name1 + 16) == *(const u64*)(name2 + 16) &&
+        ((*(const u64*)(name1 + 24) ^ *(const u64*)(name2 + 24)) & 0x0000FFFFFFFFFFFFull) == 0) {
         return 1;
     }
     return 0;
 }
 
-// NONMATCHING: 7 instructions differ. The inlined ccCmpChunkName keeps
-// index->name as a separate pointer instead of folding its +8 into the loads;
-// no source form or inlining option tried changes that (3.0 differs more than
-// 3.0.1, so a newer compiler build may be the answer).
 // Name and path match. flag says how much of the path's first word counts:
 // 0 all of it, 1 bytes 1-3, 2 bytes 1-3 and the path must not start with '#',
 // 3 bytes 1-3 and the path must start with '#'. Other values skip it.
@@ -116,8 +111,6 @@ ccChunkIndex* ccGetExternalCCSIndex(const ccChunkIndex* index)
     return index->path[0] == '#' ? index->chunk->index : (ccChunkIndex*)index;
 }
 
-// NONMATCHING: 8 instructions differ, the same inlining issue as
-// ccCmpChunkPathName (the inlined ccCmpChunkName's name pointer is not folded).
 // Match an index against a search name. "EXT..." names match external-object
 // indices themselves; anything else is resolved through them first.
 ccChunkIndex* ccMatchIndex(const ccSearchChunkName& match, const ccChunkIndex* index)
