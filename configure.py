@@ -183,6 +183,44 @@ def write_link_script(t, linked, out):
         f.writelines(lines)
 
 
+def symbol_table(t):
+    """{address: real name} of target t's symbol_addrs (names unsanitized)."""
+    real = {}
+    with open(f'config/symbol_addrs_{t}.names.tsv') as f:
+        for line in f:
+            a, b = line.rstrip('\n').split('\t')
+            real[a] = b
+    out = {}
+    with open(f'config/symbol_addrs_{t}.txt') as f:
+        for line in f:
+            m = re.match(r'\s*(\S+)\s*=\s*(0x[0-9A-Fa-f]+);', line)
+            if m:
+                out.setdefault(int(m.group(2), 16), []).append(real.get(m.group(1), m.group(1)))
+    return out
+
+
+def write_abs_syms(path, t, unit, all_pieces):
+    """List the symbols of `unit`'s pieces in other targets (an overlay file's
+    .sdata sits in main) with their addresses, for mwfix --abs-syms. Returns
+    False when there are none."""
+    lines = []
+    for t2, ps in all_pieces.items():
+        if t2 == t:
+            continue
+        ranges = [(p['vram'], p['vram'] + p['size']) for p in ps if p['unit'] == unit and 'sec' in p]
+        if not ranges:
+            continue
+        for a, names in sorted(symbol_table(t2).items()):
+            if any(lo <= a < hi for lo, hi in ranges):
+                lines += [f'{n} 0x{a:08X}\n' for n in names]
+    if not lines:
+        return False
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w', newline='\n') as f:
+        f.writelines(lines)
+    return True
+
+
 def write_ninja(out, units):
     # The compiler writes no dependency files, so every compiled file depends
     # on every header: a header edit rebuilds all C++ objects.
@@ -216,8 +254,9 @@ def write_ninja(out, units):
              '|| (echo "$name: MISMATCH vs $expected" && exit 1)\n  description = CHECK $name\n\n')
 
     checks, od_units, od_objs = [], [], []
+    all_pieces = {t: pieces(t) for t in TARGETS}
     for t, (cfg, expected) in TARGETS.items():
-        ps = pieces(t)
+        ps = all_pieces[t]
         objs = []
         by_unit = {}
         for p in ps:
@@ -272,7 +311,13 @@ def write_ninja(out, units):
                     # vtables are in main) comes from the owning target.
                     owned = {p['mwsec'] for p in ups}
                     ext = ' '.join(f'--extern-section {x}' for x in sorted(DATA_SECTIONS - owned))
-                    w.append(f'build {lnk}: globalize {base} | tools/mwfix.py\n  extern = {ext}\n')
+                    # File-local data held by another target keeps its address.
+                    absf = f'build/{t}/link/{unit}.abs'
+                    deps = 'tools/mwfix.py'
+                    if write_abs_syms(absf, t, unit, all_pieces):
+                        ext += f' --abs-syms {absf}'
+                        deps += f' {absf}'
+                    w.append(f'build {lnk}: globalize {base} | {deps}\n  extern = {ext}\n')
             od_units.append(od)
         missing = {u for (tt, u), (s, _) in units.items() if tt == t and s == 'link'} - linked
         if missing:

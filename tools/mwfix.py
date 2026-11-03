@@ -20,7 +20,12 @@ is removed and every symbol defined in it becomes an undefined global, so the
 link takes it from elsewhere. An overlay file's vtables live in main's data
 (source/gimmick.vt), not in the overlay, so the overlay's copy must go.
 
-Usage: mwfix.py [--globalize-funcs] [--extern-section NAME ...] <in.o> <out.o>
+With --abs-syms FILE (lines "name address"), those symbols of the removed
+sections are made absolute at the given address instead. That covers file-local
+data another target holds: every DESKTOP file has its own static STR_NAME in
+main's .sdata, so the name alone can't be resolved.
+
+Usage: mwfix.py [--globalize-funcs] [--extern-section NAME ...] [--abs-syms FILE] <in.o> <out.o>
 """
 import os, struct, subprocess, sys, tempfile
 
@@ -62,8 +67,12 @@ def local_functions(d):
     return names
 
 
-def extern_sections(d, names):
-    """Make symbols defined in the named sections undefined globals.
+SHN_ABS = 0xFFF1
+
+
+def extern_sections(d, names, abs_syms):
+    """Make symbols defined in the named sections undefined globals, or
+    absolute at the address abs_syms gives for their name.
 
     Returns the names of the sections that exist (to be removed).
     """
@@ -73,14 +82,26 @@ def extern_sections(d, names):
     strs = sh[shstrndx][4]
     secname = [d[strs + s[0]:d.index(b'\0', strs + s[0])].decode('latin1') for s in sh]
     targets = {i for i, n in enumerate(secname) if n in names}
+    missing = []
     for s in sh:
         if s[1] != 2:  # SHT_SYMTAB
             continue
+        strtab = sh[s[6]][4]
         for j in range(s[5] // 16):
             off = s[4] + j * 16
             no, val, size, info, other, shndx = struct.unpack_from('<IIIBBH', d, off)
-            if shndx in targets and info & 0xf != 3:  # not the STT_SECTION symbol
+            if shndx not in targets or info & 0xf == 3:  # keep STT_SECTION symbols
+                continue
+            name = d[strtab + no:d.index(b'\0', strtab + no)].decode('latin1')
+            if name in abs_syms:
+                # keep binding and type; only the location changes
+                struct.pack_into('<IIBBH', d, off + 4, abs_syms[name], size, info, other, SHN_ABS)
+            elif info >> 4 == 0:
+                missing.append(name)  # a local with nowhere to go
+            else:
                 struct.pack_into('<IIBBH', d, off + 4, 0, 0, (1 << 4) | 0, other, 0)
+    if missing:
+        sys.exit(f'mwfix: no address for file-local {missing} (from removed sections)')
     return sorted({secname[i] for i in targets})
 
 
@@ -93,11 +114,19 @@ def main():
         i = args.index('--extern-section')
         externs.append(args[i + 1])
         del args[i:i + 2]
+    abs_syms = {}
+    if '--abs-syms' in args:
+        i = args.index('--abs-syms')
+        for line in open(args[i + 1]):
+            if line.strip():
+                n, a = line.split()
+                abs_syms[n] = int(a, 0)
+        del args[i:i + 2]
     src, dst = args
     d = bytearray(open(src, 'rb').read())
     assert d[:4] == b'\x7fELF' and d[4] == 1 and d[5] == 1, 'expected a 32-bit little-endian ELF'
     fix(d)
-    gone = extern_sections(d, externs) if externs else []
+    gone = extern_sections(d, externs, abs_syms) if externs else []
     open(dst, 'wb').write(d)
     if gone:
         cmd = ['mips-linux-gnu-objcopy']
