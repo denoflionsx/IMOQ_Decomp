@@ -13,7 +13,7 @@ The goal is C/C++ source that compiles back to byte-identical game files and, ev
 | `TOPPAGE.PRG` overlay | 170 KB | 8 pieces; rebuilds **byte-identical** |
 | `DEMO.PRG` overlay | 60 KB | 20 pieces; rebuilds **byte-identical** |
 
-Decompiled: 52 of 5,420 functions (0.96%; 0.30% of the code by size). `system/main.cpp`, `system/oakdebug.cpp`, `system/sysmem.cpp`, `system/syshelper.cpp`, `system/sysdl.cpp`, `system/syspcm.cpp`, `source/gimmick.cpp` (GCMN overlay) and `source/MediaTbl.cpp` (DESKTOP overlay) are complete and linked into the game from C++; `system/sysaxis.cpp` (3 of 4) is in progress. `ninja report` prints current numbers.
+Decompiled: 52 of 5,420 functions (0.96%; 0.30% of the code by size). `system/main.cpp`, `system/oakdebug.cpp`, `system/sysmem.cpp`, `system/syshelper.cpp`, `system/sysdl.cpp`, `system/syspcm.cpp`, `source/gimmick.cpp` (GCMN overlay) and `source/MediaTbl.cpp` (DESKTOP overlay) are complete and linked into the game from C++. `system/sysaxis.cpp` is linked too, with 3 of 4 functions compiled and `EigenVector` still its original assembly (`INCLUDE_ASM`). `ninja report` prints current numbers.
 
 ## What we know about the binary
 
@@ -117,7 +117,16 @@ A successful build writes `main: OK (matches orig/main.bin)` and the same for ea
    - **Missing locals.** If the game's debug info lacks a variable your version needs (a loop counter, say), the original reused another local or the code came from an inline function. MWCC records nested-block locals but not those of inlined functions.
    - **Merge vs. no merge.** If two variables share a register in our build but not in the original (or the other way round), it's a data-flow difference, not declaration order. See "Register coalescing" in [docs/mwcc/README.md](docs/mwcc/README.md).
    - **The `nop` after the fatal-error store** (`sw $zero, 0($zero)`) comes from the original's halt macro; `ccHalt()` in `sysmem.cpp` reproduces it with `asm("nop")`.
-5. When every function and all data in the file match, set it to `link` in `config/units.txt`. The game is then linked from the compiled object, and `ninja` proves it still matches byte for byte.
+5. A function that won't match yet stays as its original assembly (`CLAUDE.md`, "Nonmatching"):
+   ```cpp
+   #ifdef NON_MATCHING
+   // ...C body...
+   #else
+   INCLUDE_ASM("asm/nonmatchings/<unit>/<mangled name>.s")
+   #endif
+   ```
+   with `#include "include_asm.h"`. The file can then be linked while that function is unfinished. `configure.py` compiles it twice: without `NON_MATCHING` for linking, and with it for objdiff and matchfunc. `tools/extract_func.py` copies the function out of the split assembly, and the link script puts compiled and assembly functions back in their original order.
+6. When every function and all data in the file match, set it to `link` in `config/units.txt`. The game is then linked from the compiled object, and `ninja` proves it still matches byte for byte.
 
 `ninja report` writes objdiff's progress report to `build/report.json`.
 
@@ -125,7 +134,7 @@ A successful build writes `main: OK (matches orig/main.bin)` and the same for ea
 
 - MWCC puts every function in its own `.text` section, static initializers in `.init`, the init table in `.ctor` and vtables in `.vtables`. The split names pieces to match (`<unit>.sinit.s`, `<unit>.vt.data.s`).
 - `tools/mwfix.py` retypes MWCC's vendor debug sections and relabels the ABI as O64. Without that, GNU binutils refuses the objects. The untouched compiler output is kept as `*.raw.o`. For linking, data sections a unit doesn't own in its target are removed and their symbols left undefined (`--extern-section`): an overlay file's vtables live in main's data, so the overlay takes them from main. File-local data held by another target (each DESKTOP file's own `STR_*` statics in main's `.sdata`) is made absolute at its original address instead (`--abs-syms`, written by `configure.py` from the owning target's symbols).
-- `configure.py` copies splat's linker script and points a linked file's sections at its compiled object (`build/<target>.link.ld`).
+- `configure.py` copies splat's linker script and points a linked file's sections at its compiled object (`build/<target>.link.ld`). A file with `INCLUDE_ASM` functions gets one line per function: `mwfix.py --name-text-sections` names each compiled function's section `.text.<name>`.
 - Each assembly piece gets the alignment of its original address, so compiled objects and assembly can sit side by side.
 - Assembler-safe and real C++ names are bridged with `PROVIDE()` aliases (`build/<target>.aliases.ld`).
 - objdiff target objects (`build/<target>/target/<unit>.o`) combine all of a file's pieces, with MWCC's section names and the real symbol names (`tools/unsanitize.py`).
@@ -154,6 +163,7 @@ asm/, assets/, build/, orig/, tools/bin/   generated, game data or downloaded to
 - `tools/bindiff.py`: shows differing ranges between two binaries and the object each falls in.
 - `tools/matchfunc.py <obj> [--show]`: compares each function in a compiled object with the original, ignoring relocated fields (position by position).
 - `tools/tu_score.py [--funcs target:unit]`: ranks the files not started yet by predicted effort (the formula in `CLAUDE.md`), or one file's functions.
+- `tools/extract_func.py <unit asm> <function> <out.s>`: copies one function out of a file's split assembly for `INCLUDE_ASM` (run by the build).
 - `tools/asmdiff.py <function> [diff.py options]`: runs asm-differ on the function's compiled object against its original (`build/<target>/target/<unit>.o`).
 - `tools/dwarfdump.py <elf>`: writes `docs/dwarf/` (run automatically by `configure.py` when missing; not committed). Notes on what MWCC's DWARF 1.1 does and doesn't record:
   - `const`/`volatile` and unnamed parameters are missing, so signatures come from the demangled symbol name, with parameter names from the debug info. A `// debug info names:` note marks functions where the counts differ.

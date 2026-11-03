@@ -139,7 +139,7 @@ def write_aliases(t, out):
         f.writelines(lines)
 
 
-def write_link_script(t, linked, out):
+def write_link_script(t, linked, out, asm_funcs=None):
     """Copy splat's linker script, pointing linked units at their compiled objects.
 
     A compiled object ends where its last data ends, without the padding the
@@ -158,7 +158,19 @@ def write_link_script(t, linked, out):
             continue
         vram[f'{p["obj"]}({p["sec"]});'] = p['vram']
         if p['unit'] in linked:
-            repl[f'{p["obj"]}({p["sec"]});'] = f'build/{t}/link/{p["unit"]}.o({p["mwsec"]});'
+            u = p['unit']
+            if p['type'] == 'asm' and p['mwsec'] == '.text' and u in (asm_funcs or {}):
+                # Compiled functions and INCLUDE_ASM functions, in the original order.
+                real = real_names(t)
+                parts = []
+                for f in unit_functions(t, u):
+                    if f in asm_funcs[u]:
+                        parts.append(f'build/asm/nonmatchings/{u}/{f}.s.o(.text);')
+                    else:
+                        parts.append(f'build/{t}/link/{u}.o(.text.{real.get(f, f)});')
+                repl[f'{p["obj"]}({p["sec"]});'] = parts
+            else:
+                repl[f'{p["obj"]}({p["sec"]});'] = [f'build/{t}/link/{u}.o({p["mwsec"]});']
             drop.add(p['obj'])
     lines = []
     after_compiled = False
@@ -170,7 +182,8 @@ def write_link_script(t, linked, out):
         if base is None and (key in vram or key in repl):
             base = vram[key]  # first real piece = the section's original start
         if key in repl:
-            line = line.replace(key, repl[key])
+            indent = line[:len(line) - len(line.lstrip())]
+            line = ''.join(f'{indent}{r}\n' for r in repl[key])
             after_compiled = True
         elif key.split('(', 1)[0] in drop:
             continue  # splat lists every object once per section; the asm piece is gone
@@ -181,6 +194,47 @@ def write_link_script(t, linked, out):
         lines.append(line)
     with open(out, 'w', newline='\n') as f:
         f.writelines(lines)
+
+
+INCLUDE_ASM_RE = re.compile(r'^\s*INCLUDE_ASM\("asm/nonmatchings/(.+)/([^/"]+)\.s"\)', re.M)
+
+
+def include_asm_funcs(src, unit):
+    """Functions a source file keeps as assembly (INCLUDE_ASM lines), in file order."""
+    out = []
+    for path, func in INCLUDE_ASM_RE.findall(open(src, encoding='utf-8').read()):
+        if path != unit:
+            sys.exit(f'{src}: INCLUDE_ASM path asm/nonmatchings/{path}/ should be asm/nonmatchings/{unit}/')
+        out.append(func)
+    return out
+
+
+def unit_functions(t, unit):
+    """Function labels of a file's split assembly, in address order."""
+    path = f'asm/{t}/{unit}.s'
+    if not os.path.exists(path):
+        return []
+    return [l.split()[1] for l in open(path, encoding='utf-8') if l.startswith('glabel ')]
+
+
+def func_address(t, label):
+    with open(f'config/symbol_addrs_{t}.txt') as f:
+        for line in f:
+            m = re.match(r'\s*(\S+)\s*=\s*(0x[0-9A-Fa-f]+);', line)
+            if m and m.group(1) == label:
+                return int(m.group(2), 16)
+    sys.exit(f'no address for {label} in config/symbol_addrs_{t}.txt')
+
+
+def real_names(t):
+    """{assembler-safe name: real name} for target t (and main, for overlays)."""
+    real = {}
+    for tt in ([t] if t == 'main' else [t, 'main']):
+        with open(f'config/symbol_addrs_{tt}.names.tsv') as f:
+            for line in f:
+                a, b = line.rstrip('\n').split('\t')
+                real.setdefault(a, b)
+    return real
 
 
 def symbol_table(t):
@@ -244,6 +298,11 @@ def write_ninja(out, units):
     # section names and the real (unsanitized) symbol names.
     w.append('rule globalize\n  command = python3 tools/mwfix.py --globalize-funcs $extern $in $out\n'
              '  description = GLOBALIZE $out\n\n')
+    # INCLUDE_ASM: one function copied out of its file's split assembly.
+    w.append('rule asmfunc\n  command = python3 tools/extract_func.py $unitasm $func $out\n'
+             '  description = ASMFUNC $out\n\n')
+    w.append('rule asfunc\n  command = ${cross}as $asflags -o $out $in && ${cross}objcopy $realign $out'
+             ' && python3 tools/unsanitize.py $out $names\n  description = AS $in\n\n')
     w.append('rule rensec\n  command = ${cross}objcopy $rename $in $out\n  description = RENSEC $out\n\n')
     w.append('rule target\n  command = ${cross}ld -EL -r -o $out $in && python3 tools/unsanitize.py $out $names\n'
              '  description = TARGET $out\n\n')
@@ -257,6 +316,7 @@ def write_ninja(out, units):
     all_pieces = {t: pieces(t) for t in TARGETS}
     for t, (cfg, expected) in TARGETS.items():
         ps = all_pieces[t]
+        asm_funcs = {}   # unit -> [functions kept as assembly]
         objs = []
         by_unit = {}
         for p in ps:
@@ -295,13 +355,18 @@ def write_ninja(out, units):
             if src:
                 base = f'build/{t}/src/{unit}.o'
                 raw = base[:-2] + '.raw.o'
-                w.append(f'build {base} | {raw}: mwcc {src} | tools/mwfix.py {headers}\n  opt = {opt}\n  raw = {raw}\n')
+                incl = include_asm_funcs(src, unit)
+                # With INCLUDE_ASM functions, objdiff's copy is built with their C
+                # attempts (NON_MATCHING) and the linked copy without them.
+                bopt = opt + (' -DNON_MATCHING' if incl else '')
+                w.append(f'build {base} | {raw}: mwcc {src} | tools/mwfix.py {headers}\n  opt = {bopt}\n  raw = {raw}\n')
                 od['base_path'] = base
                 od_objs.append(base)
                 od['metadata']['source_path'] = src
                 if status == 'link':
                     linked.add(unit)
-                    od['metadata']['complete'] = True
+                    # Linked, but complete only without INCLUDE_ASM functions.
+                    od['metadata']['complete'] = not incl
                     # The Metrowerks linker let other files call a file's static
                     # functions (e.g. inlined wrappers calling sysmem.cpp's static
                     # _ccMalloc); GNU ld does not, so the copy used for linking has
@@ -317,19 +382,38 @@ def write_ninja(out, units):
                     if write_abs_syms(absf, t, unit, all_pieces):
                         ext += f' --abs-syms {absf}'
                         deps += f' {absf}'
-                    w.append(f'build {lnk}: globalize {base} | {deps}\n  extern = {ext}\n')
+                    src_obj = base
+                    if incl:
+                        src_obj = f'build/{t}/match/{unit}.o'
+                        mraw = src_obj[:-2] + '.raw.o'
+                        w.append(f'build {src_obj} | {mraw}: mwcc {src} | tools/mwfix.py {headers}\n'
+                                 f'  opt = {opt}\n  raw = {mraw}\n')
+                        ext += ' --name-text-sections'
+                        names_tsv = f'config/symbol_addrs_{t}.names.tsv' + \
+                            ('' if t == 'main' else ' config/symbol_addrs_main.names.tsv')
+                        for func in incl:
+                            fs = f'asm/nonmatchings/{unit}/{func}.s'
+                            fo = f'build/{fs}.o'
+                            al = align_of(func_address(t, func))
+                            w.append(f'build {fs}: asmfunc asm/{t}/{unit}.s | tools/extract_func.py\n'
+                                     f'  unitasm = asm/{t}/{unit}.s\n  func = {func}\n')
+                            w.append(f'build {fo}: asfunc {fs} | {names_tsv} tools/unsanitize.py\n'
+                                     f'  realign = --set-section-alignment .text={al}\n  names = {names_tsv}\n')
+                            asm_funcs.setdefault(unit, []).append(func)
+                    w.append(f'build {lnk}: globalize {src_obj} | {deps}\n  extern = {ext}\n')
             od_units.append(od)
         missing = {u for (tt, u), (s, _) in units.items() if tt == t and s == 'link'} - linked
         if missing:
             sys.exit(f'config/units.txt links {t}:{sorted(missing)} but no source file exists')
 
         ld = f'build/{t}.link.ld'
-        write_link_script(t, linked, ld)
+        write_link_script(t, linked, ld, asm_funcs)
         aliases = f'build/{t}.aliases.ld'
         write_aliases(t, aliases)
         extra = [f'build/undefined_syms_auto_{t}.txt', f'build/undefined_funcs_auto_{t}.txt', aliases]
         link_objs = [p['obj'] for p in ps if p['unit'] not in linked or 'sec' not in p] + \
                     [f'build/{t}/link/{u}.o' for u in sorted(linked)]
+        link_objs += [f'build/asm/nonmatchings/{u}/{f}.s.o' for u, fs in sorted(asm_funcs.items()) for f in fs]
         elf, binf = f'build/{t}.elf', f'build/{t}.bin'
         w.append(f'build {elf} | build/{t}.map: ld {ld} {" ".join(extra)} | {" ".join(link_objs)}\n')
         w.append(f'  ldscript = {ld}\n  ldextra = {" ".join("-T " + e for e in extra)}\n  map = build/{t}.map\n')
