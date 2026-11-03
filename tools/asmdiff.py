@@ -54,8 +54,15 @@ def main():
     base, ref, target = found
     if not os.path.exists(os.path.join(ROOT, ref)):
         subprocess.check_call([os.path.join(ROOT, '.venv', 'bin', 'ninja'), ref], cwd=ROOT)
-    cmd = [sys.executable, DIFF, '-o', '-f', base, '--ref-file', ref] + rest + [func]
-    os.execv(sys.executable, cmd)
+    # Always use the Levenshtein algorithm (minimal diff) unless told otherwise,
+    # and run with the project's Python, which has the Levenshtein module.
+    if not any(a == '--algorithm' or a.startswith('--algorithm=') for a in rest):
+        rest = ['--algorithm', 'levenshtein'] + rest
+    python = os.path.join(ROOT, '.venv', 'bin', 'python')
+    if not os.path.exists(python):
+        python = sys.executable
+    cmd = [python, DIFF, '-o', '-f', base, '--ref-file', ref] + rest + [func]
+    os.execv(python, cmd)
 
 
 if __name__ == '__main__':
