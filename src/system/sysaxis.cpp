@@ -10,12 +10,15 @@
 // null vector of m - I. It is the cross product of two rows of m - I, picked
 // by the largest 2x2 cofactor. Returns -1 when m - I is too close to zero
 // (no usable axis), else 1.
-// NONMATCHING: 15 instructions differ, all in the cofactor's index temporaries:
-// the game keeps the constant 3 in $t0 and the indices in $a2/$a3 (ours: $a2,
-// $a0/$a1), as if two more values were live there. Operand orders, an inline
-// cofactor helper, fabs forms and local orders don't change it. The game's debug
-// info puts f at $sp+0xd0, outside the frame, so f may have been used in some
-// other way.
+// NONMATCHING: 15 instructions differ, all register choices in the cofactor's
+// index temporaries: every one sits two registers higher in the game ($a2 $a3
+// $t0 for our $a0 $a1 $a2; $v0/$v1 agree). The allocator gives each value the
+// lowest free register (docs/mwcc/regalloc.md), so in the game two values
+// coloured earlier held $a0/$a1 across the whole index calculation, yet no
+// instruction there uses them: they were removed after allocation. Not
+// operand order, local order, flags, compiler build, fabs forms, inline
+// helpers (with or without reassigned parameters) or array-access spellings;
+// the permuter found nothing in 21,000 tries.
 int EigenVector(float* t, float* v0, float (*m)[4])
 {
     float me[4][4];
