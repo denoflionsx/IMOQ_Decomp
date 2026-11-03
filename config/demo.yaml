@@ -49,11 +49,13 @@ segments:
       - [0x95F0, asm, source/mpeg]
       - [0xD400, data, source/demo]
       - [0xD480, data, source/chartbl]
-      - [0xDB80, data, source/opening]
+      - [0xDB00, data, source/DataControl]
+      - [0xDB40, data, source/opening]
       - [0xDB90, data, source/mpeg]
-      - [0xDEC8, rodata, source/demo]
-      - [0xE3A8, rodata, source/DataControl]
-      - [0xE6B0, rodata, source/opening]
+      - [0xDC00, rodata, source/demo]
+      - [0xDED0, rodata, source/chartbl]
+      - [0xE0A8, rodata, source/DataControl]
+      - [0xE430, rodata, source/opening]
       - [0xEDB0, rodata, source/mpeg]
   # __sinit code, __static_init table, .bss (after .rodata, so a separate segment)
   - name: demo2
