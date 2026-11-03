@@ -15,8 +15,12 @@ VENV_BIN = os.path.join(ROOT, '.venv', 'bin')
 AS_FLAGS = '-EL -march=r5900 -mabi=o64 -G0 -no-pad-sections -Iinclude'
 
 TARGETS = {
-    # name: (splat config, expected sha1 file)
+    # name: (splat config, original file the build must match)
     'main': ('config/main.yaml', 'orig/main.bin'),
+    'gcmn': ('config/gcmn.yaml', 'orig/GCMN.PRG'),
+    'demo': ('config/demo.yaml', 'orig/DEMO.PRG'),
+    'desktop': ('config/desktop.yaml', 'orig/DESKTOP.PRG'),
+    'toppage': ('config/toppage.yaml', 'orig/TOPPAGE.PRG'),
 }
 
 
@@ -57,7 +61,9 @@ def write_ninja(out):
             o = f'build/{s}.o'
             w.append(f'build {o}: as {s}\n')
             objs.append(o)
-        for b in sorted(glob.glob('assets/**/*.bin', recursive=True)):
+        for b in sorted(glob.glob(f'assets/{name}/**/*.bin', recursive=True)):
+            if '.textbin.' in b:  # included by its own .s via .incbin
+                continue
             o = f'build/{b}.o'
             w.append(f'build {o}: bin {b}\n')
             objs.append(o)

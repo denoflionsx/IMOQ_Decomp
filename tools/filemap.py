@@ -41,6 +41,11 @@ MAIN_DATA_SECTIONS = [
     ('.sbss', 0x378880, 0x378E80),
     ('.bss', 0x378E80, 0x400780),
 ]
+# Start of .rodata in each overlay's data block: the address where the owning
+# file order restarts (found with the same reference analysis; string literals
+# live in .data, so the restart is unambiguous).
+OVL_RODATA_START = {'gcmn.prg': 0x6A2A00, 'demo.prg': 0x40E6C8,
+                    'desktop.prg': 0x42DEF8, 'toppage.prg': 0x408510}
 # Regions laid out by the linker rather than per object.
 MAIN_SPECIAL = [
     ('.vutext', 0x1DAC80, 0x2F7200),
@@ -187,16 +192,42 @@ class Layout:
         for a, n in sorted(extra):
             i = next(i for i, o in enumerate(objs) if o['sec'] != 'main' or (o['text'] and o['text'][0] > a))
             objs.insert(i, {'name': n, 'sec': 'main', 'text': (a, a), 'vars': []})
-        # Text end of every main object = start of the next one.
-        main_text = [o for o in objs if o['sec'] == 'main' and o['text']]
-        for o, nxt in zip(main_text, main_text[1:] + [None]):
-            o['text'] = (o['text'][0], nxt['text'][0] if nxt else TEXT_END)
+        # Text of every object runs to the start of the next one. An overlay's first
+        # object also takes the alignment padding after the header.
+        for sec in ['main'] + OVERLAYS:
+            texts = [o for o in objs if o['sec'] == sec and o['text']]
+            if sec == 'main':
+                first, end = MAIN_VRAM, TEXT_END
+            else:
+                first, end = self.ovl_sym(sec, 'text_start'), self.ovl_sym(sec, 'text_end')
+            texts[0]['text'] = (first, texts[0]['text'][1])
+            for o, nxt in zip(texts, texts[1:] + [None]):
+                o['text'] = (o['text'][0], nxt['text'][0] if nxt else end)
 
         keys = [(o['sec'], o['name']) for o in objs]
         dup = {k for k in keys if keys.count(k) > 1}
         assert not dup, f'non-contiguous objects: {dup}'
         self.objs = objs
         self.index = {k: i for i, k in enumerate(keys)}
+
+    def ovl_sym(self, ov, what):
+        """Linker symbol `_<overlay>_<what>`, e.g. ovl_sym('gcmn.prg', 'text_start')."""
+        p = ov.split('.')[0]
+        return next(s['addr'] for s in self.syms if s['sec'] == ov and s['name'] == f'_{p}_{what}')
+
+    def ovl_sections(self, ov):
+        """Per-object output sections of an overlay: [(name, lo, hi)].
+
+        .data holds data and string literals, .rodata holds constants. .rodata
+        starts where the owning file order restarts (see OVL_RODATA_START).
+        """
+        sinit = sorted(s['addr'] for s in self.syms if s['sec'] == ov and s['type'] == 'func'
+                       and s['name'].startswith('__sinit_'))
+        static_init = self.ovl_sym(ov, 'static_init')
+        ro_end = sinit[0] if sinit else static_init
+        return [('.data', self.ovl_sym(ov, 'data_start'), OVL_RODATA_START[ov]),
+                ('.rodata', OVL_RODATA_START[ov], ro_end),
+                ('.bss', self.ovl_sym(ov, 'bss_start'), self.ovl_sym(ov, 'bss_end'))]
 
     def _overlay_memsz(self, ov):
         """Memory size of an overlay from its program header (matched by order)."""
@@ -266,20 +297,38 @@ class Layout:
     # ---- data assignment ----------------------------------------------------
     def main_data_items(self):
         """{addr: symbol} for named data in main's data sections."""
+        return self.data_items('main', MAIN_DATA_SECTIONS[0][1], MAIN_DATA_SECTIONS[-1][2])
+
+    def data_items(self, sec, lo, hi):
+        """{addr: symbol} for named data of `sec` in [lo, hi)."""
         items = {}
-        lo, hi = MAIN_DATA_SECTIONS[0][1], MAIN_DATA_SECTIONS[-1][2]
+        p = '_' + sec.split('.')[0] + '_'
         for s in self.syms:
-            if s['sec'] == 'main' and s['name'] and s['type'] in ('object', 'notype', 'func') and lo <= s['addr'] < hi:
+            if s['sec'] == sec and s['name'] and s['type'] in ('object', 'notype', 'func') \
+                    and lo <= s['addr'] < hi and not s['name'].startswith(p):
                 if s['addr'] not in items or (s['size'] and not items[s['addr']]['size']):
                     items[s['addr']] = s
         return items
 
     def assign_main_data(self):
         """{section: [(start, obj_index)]} for main's per-object data sections."""
-        items = self.main_data_items()
+        return self.assign_data('main')
+
+    def sections_of(self, sec):
+        return MAIN_DATA_SECTIONS if sec == 'main' else self.ovl_sections(sec)
+
+    def assign_data(self, target):
+        """{section: [(start, obj_index)]} for the per-object data sections of `target`."""
+        secs = self.sections_of(target)
+        items = self.data_items(target, min(s[1] for s in secs), max(s[2] for s in secs))
         starts = sorted(items)
         score = defaultdict(Counter)
-        for sec, where, t in self.references():
+        if not hasattr(self, '_refs'):
+            self._refs = list(self.references())
+        for sec, where, t in self._refs:
+            # Overlays share one address range: only their own code refers to them.
+            if target != 'main' and sec != target:
+                continue
             o = self.owner_of_text(sec, where)
             if o is None:
                 continue
@@ -288,20 +337,25 @@ class Layout:
                 continue
             a = starts[j]
             if not (a <= t < a + max(items[a]['size'], 4)):
-                a = t
-                items.setdefault(a, None)
+                if j + 1 < len(starts) and starts[j + 1] - t < 16:
+                    a = starts[j + 1]   # e.g. `buf - 1` lands in the padding before buf
+                else:
+                    a = t
+                    items.setdefault(a, None)
             local = items.get(a) is not None and items[a]['bind'] == 0
             score[a][o] += 20 if local else 1
         for i, o in enumerate(self.objs):
+            if target != 'main' and o['sec'] != target:
+                continue
             w = 50 if not o['text'] else 3   # data-only files define what they list
             for v in o['vars']:
                 score[v][i] += w
         result = {}
-        main_only = {i for i, o in enumerate(self.objs) if o['sec'] == 'main'}
-        for name, lo, hi in MAIN_DATA_SECTIONS:
+        own = {i for i, o in enumerate(self.objs) if o['sec'] == target}
+        for name, lo, hi in secs:
             addrs = sorted(a for a in set(items) | set(score) if lo <= a < hi)
-            # Overlay objects only contribute to the gp-relative and vtable sections.
-            allowed = None if name in ('.vtables', '.sdata', '.sbss') else main_only
+            # Overlay objects only contribute to main's gp-relative and vtable sections.
+            allowed = None if target == 'main' and name in ('.vtables', '.sdata', '.sbss') else own
             sc = score if allowed is None else {a: {f: v for f, v in c.items() if f in allowed}
                                                  for a, c in score.items()}
             path = self._monotone(addrs, sc, allowed)
