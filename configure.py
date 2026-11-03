@@ -109,6 +109,10 @@ def find_source(unit):
 
 
 def align_of(addr):
+    """Alignment for an assembly piece: the largest power of two dividing its
+    original address, capped at 16 (higher values would also raise the
+    alignment of the whole output section). Pieces right after a compiled
+    object are positioned explicitly instead (see write_link_script)."""
     a = 1
     while a < 16 and addr % (a * 2) == 0:
         a *= 2
@@ -134,19 +138,41 @@ def write_aliases(t, out):
 
 
 def write_link_script(t, linked, out):
-    """Copy splat's linker script, pointing linked units at their compiled objects."""
-    repl, drop = {}, set()
+    """Copy splat's linker script, pointing linked units at their compiled objects.
+
+    A compiled object ends where its last data ends, without the padding the
+    original object had before the next one (alignment of the next object,
+    e.g. a 64-byte-aligned buffer). So the first assembly piece after a
+    compiled object is placed at its original address explicitly. If the
+    compiled object is too long, ld stops with "cannot move location counter
+    backwards".
+    """
+    repl, drop, vram = {}, set(), {}
     for p in pieces(t):
-        if p['unit'] in linked and 'sec' in p:
-            repl[f'{p["obj"]}({p["sec"]});'] = f'build/{t}/src/{p["unit"]}.o({p["mwsec"]});'
+        if 'sec' not in p:
+            continue
+        vram[f'{p["obj"]}({p["sec"]});'] = p['vram']
+        if p['unit'] in linked:
+            repl[f'{p["obj"]}({p["sec"]});'] = f'build/{t}/link/{p["unit"]}.o({p["mwsec"]});'
             drop.add(p['obj'])
     lines = []
+    after_compiled = False
+    base = None  # start of the current output section: `.` inside it is an offset
     for line in open(f'build/{t}.ld'):
         key = line.strip()
+        if re.match(r'^\.\S+\s.*:', key) and not key.startswith('. '):
+            base, after_compiled = None, False  # new output section
+        if base is None and (key in vram or key in repl):
+            base = vram[key]  # first real piece = the section's original start
         if key in repl:
             line = line.replace(key, repl[key])
+            after_compiled = True
         elif key.split('(', 1)[0] in drop:
             continue  # splat lists every object once per section; the asm piece is gone
+        elif key in vram and after_compiled:
+            indent = line[:len(line) - len(line.lstrip())]
+            lines.append(f'{indent}. = 0x{vram[key] - base:X}; /* 0x{vram[key]:X}: after a compiled object */\n')
+            after_compiled = False
         lines.append(line)
     with open(out, 'w', newline='\n') as f:
         f.writelines(lines)
@@ -170,6 +196,8 @@ def write_ninja(out, units):
              ' && python3 tools/mwfix.py $raw $out\n  description = MWCC $in\n\n')
     # objdiff target: all pieces of one original file in one object, with MWCC's
     # section names and the real (unsanitized) symbol names.
+    w.append('rule globalize\n  command = python3 tools/mwfix.py --globalize-funcs $in $out\n'
+             '  description = GLOBALIZE $out\n\n')
     w.append('rule rensec\n  command = ${cross}objcopy $rename $in $out\n  description = RENSEC $out\n\n')
     w.append('rule target\n  command = ${cross}ld -EL -r -o $out $in && python3 tools/unsanitize.py $out $names\n'
              '  description = TARGET $out\n\n')
@@ -227,6 +255,12 @@ def write_ninja(out, units):
                 if status == 'link':
                     linked.add(unit)
                     od['metadata']['complete'] = True
+                    # The Metrowerks linker let other files call a file's static
+                    # functions (e.g. inlined wrappers calling sysmem.cpp's static
+                    # _ccMalloc); GNU ld does not, so the copy used for linking has
+                    # its local functions made global.
+                    lnk = f'build/{t}/link/{unit}.o'
+                    w.append(f'build {lnk}: globalize {base} | tools/mwfix.py\n')
             od_units.append(od)
         missing = {u for (tt, u), (s, _) in units.items() if tt == t and s == 'link'} - linked
         if missing:
@@ -238,7 +272,7 @@ def write_ninja(out, units):
         write_aliases(t, aliases)
         extra = [f'build/undefined_syms_auto_{t}.txt', f'build/undefined_funcs_auto_{t}.txt', aliases]
         link_objs = [p['obj'] for p in ps if p['unit'] not in linked or 'sec' not in p] + \
-                    [f'build/{t}/src/{u}.o' for u in sorted(linked)]
+                    [f'build/{t}/link/{u}.o' for u in sorted(linked)]
         elf, binf = f'build/{t}.elf', f'build/{t}.bin'
         w.append(f'build {elf} | build/{t}.map: ld {ld} {" ".join(extra)} | {" ".join(link_objs)}\n')
         w.append(f'  ldscript = {ld}\n  ldextra = {" ".join("-T " + e for e in extra)}\n  map = build/{t}.map\n')

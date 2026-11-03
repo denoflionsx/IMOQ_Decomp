@@ -3,6 +3,8 @@
 #ifndef SYSMEM_H
 #define SYSMEM_H
 
+#include "types.h"
+
 class ccHeap {  // size 0x10
 public:
     /* 0x00 */ ccHeap* before;

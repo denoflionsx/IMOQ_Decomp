@@ -1,9 +1,7 @@
 // D:\usr\RpgUS\prog\system\sysmem.cpp
 // Heap allocator: one malloc'd arena split into blocks (ccHeap headers),
 // with free gaps tracked in size-bucketed lists (ccHeapFree::freeTbl).
-// Status: 12 of 13 functions match. ccHeap::InitFirst is marked NONMATCHING
-// (same instructions, different register allocation and scheduling), so the
-// file is not linked from C++ yet.
+// Status: all 13 functions and the data match; the game is linked from this file.
 
 #include "system/sysmem.h"
 
@@ -26,51 +24,58 @@ unsigned int ccHeap::useSize;
 ccHeapFreeList2 ccHeapFree::freeTbl[257];
 
 // Halt on a fatal error by writing to address 0. The original has a nop
-// after the store; asm("nop") reproduces it.
-#define ccHalt() \
-    *(int*)0 = 0; \
-    asm("nop")
+// after the store; __I_nop() (the compiler's nop intrinsic) reproduces it.
+inline void ccHalt() {
+    *reinterpret_cast<s32*>(0) = 0;
+    __I_nop();
+}
 
-// NONMATCHING: 8 of 97 instructions differ: three values in the first block
-// after malloc get each other's registers (the raw end pointer should be in
-// $a0, ht + 15 in $v1). The debug info lists no loop counter, so the loop is
-// written through inline helpers (ccHeapFree::InitTbl).
 // Allocate the whole arena below the stack and register it as one free block.
-void ccHeap::InitFirst()
-{
-    int heap_size;
-    ccHeap* ht;
-    ccHeap* he;
-    ccHeapFree* free;
+void ccHeap::InitFirst() {
+    s32 heap_size;
+    ccHeap* heap_top;
+    ccHeap* heap_end;
+    ccHeapFree* free_entry;
 
-    if ((int)_stack_size != 0x8000) {
+    if (reinterpret_cast<u32>(_stack_size) != 0x8000) {
         ccHalt();
     }
-    heap_size = 0x1FFE000 - ((int)((char*)_end + ((int)_stack_size + 0x1000)) + 0x1000);
-    ht = (ccHeap*)malloc(heap_size - 0x10);
-    if (ht == 0) {
+
+    heap_size = 0x1ffe000 - (static_cast<s32>(reinterpret_cast<u32>(_end) +
+        (reinterpret_cast<u32>(_stack_size) + 0x1000)) + 0x1000);
+    heap_top = static_cast<ccHeap*>(malloc(heap_size - 0x10));
+    if (heap_top == 0) {
         ccHalt();
     }
-    he = (ccHeap*)((char*)ht + heap_size);
+
+    heap_end = reinterpret_cast<ccHeap*>(reinterpret_cast<s32>(heap_top) + heap_size - 0x10) - 1;
+    heap_top = reinterpret_cast<ccHeap*>((reinterpret_cast<u32>(heap_top) + 15) & ~15U);
+    heap_end = reinterpret_cast<ccHeap*>(reinterpret_cast<s32>(heap_end) & ~15);
+
+    heapTop = heap_top;
+    heapEnd = heap_end;
+    heapNow = heap_top;
+    useEndB = reinterpret_cast<u32>(heap_end);
+    useEnd = reinterpret_cast<u32>(heap_top + 1);
     useSize = 0;
     useMax = 0;
-    he = (ccHeap*)(((int)(he - 1) - 0x10) & ~0xF);
-    ht = (ccHeap*)(((int)ht + 0xF) & ~0xF);
-    heapTop = ht;
-    useEnd = (unsigned int)(ht + 1);
-    heapEnd = he;
-    heapNow = ht;
-    useEndB = (unsigned int)he;
-    ccHeapFree::InitTbl();
-    ht->before = 0;
-    ht->next = he;
-    ht->size = 0x10;
-    he->before = ht;
-    he->next = 0;
-    he->size = 0x10;
-    free = (ccHeapFree*)(ht + 1);
-    free->heap = ht;
-    free->AddTbl((char*)he - (char*)free);
+
+    for (s32 index = 0; index < 257; index++) {
+        ccHeapFreeList2* entry = &ccHeapFree::freeTbl[index];
+        entry->next = entry->before = entry;
+    }
+
+    heap_top->before = 0;
+    heap_top->next = heap_end;
+    heap_top->size = 0x10;
+
+    heap_end->before = heap_top;
+    heap_end->next = 0;
+    heap_end->size = 0x10;
+
+    free_entry = reinterpret_cast<ccHeapFree*>(heap_top + 1);
+    free_entry->heap = heap_top;
+    free_entry->AddTbl(reinterpret_cast<u32>(heap_end) - reinterpret_cast<u32>(free_entry));
 }
 
 // Smallest free block of at least l_size bytes: first a non-empty 16-byte

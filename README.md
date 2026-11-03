@@ -13,7 +13,7 @@ The goal is C/C++ source that compiles back to byte-identical game files and, ev
 | `TOPPAGE.PRG` overlay | 170 KB | 8 pieces; rebuilds **byte-identical** |
 | `DEMO.PRG` overlay | 60 KB | 20 pieces; rebuilds **byte-identical** |
 
-Decompiled: 16 of 5,420 functions. `system/main.cpp` and `system/oakdebug.cpp` are complete and linked into the game from C++. `system/sysmem.cpp` has 12 of 13 functions and all its data matching (`InitFirst` is written but `NONMATCHING`, 97% per objdiff); `system/syshelper.cpp` is in progress. `ninja report` prints current numbers.
+Decompiled: 17 of 5,420 functions. `system/main.cpp`, `system/oakdebug.cpp` and `system/sysmem.cpp` are complete and linked into the game from C++; `system/syshelper.cpp` is in progress. `ninja report` prints current numbers.
 
 ## What we know about the binary
 
