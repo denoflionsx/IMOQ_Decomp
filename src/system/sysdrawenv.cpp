@@ -203,8 +203,7 @@ void ccDrawEnv::SetLightMatrix(float (*lightNormal)[4], float (*lightColor)[4], 
     ccLight* light;
     SetLightMatrixWork* s;
 
-    s = (SetLightMatrixWork*)ccSys->spadAdrs;
-    ccSys->spadAdrs += (sizeof(SetLightMatrixWork) + 15) & ~15;
+    s = (SetLightMatrixWork*)ccSpadAlloc(sizeof(SetLightMatrixWork));
     s->lightNormalPtr = (float (*)[4][4])lightNormal;
     s->lightColorPtr = (float (*)[4][4])lightColor;
     sceVu0UnitMatrix(lightNormal);
