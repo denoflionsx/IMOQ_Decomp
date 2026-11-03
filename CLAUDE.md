@@ -25,6 +25,16 @@ After every instances of having just matched a function, open a console window a
 
 Use a standalone compile with the same declarations and game flags for quick experiments, then verify in the full owning file and normal ROM build.
 
+## Nonmatching
+
+```c
+#ifdef NON_MATCHING
+// nonmatching function body
+#else
+INCLUDE_ASM("asm/nonmatchings/path/function.s")
+#endif
+```
+
 ## Data and splits
 
 - Identify the section and type from references before migrating bytes: code, jump tables, strings, floats, etc. Leave mixed/unknown blobs raw until size, alignment, and references agree.
