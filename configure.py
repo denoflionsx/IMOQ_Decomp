@@ -21,7 +21,7 @@ AS_FLAGS = '-EL -march=r5900 -mabi=o64 -G0 -no-pad-sections -Iinclude'
 WIBO = 'tools/bin/wibo'
 MWCC = 'tools/bin/compilers/mwcps2-3.0.1-020123/mwccps2.exe'
 # Base flags for every file. Optimization differs per file (see config/units.txt).
-MWCC_FLAGS = '-c -g -Cpp_exceptions off -Iinclude'
+MWCC_FLAGS = '-c -g -Cpp_exceptions off -str readonly -Iinclude'
 DEFAULT_OPT = '-O4,p'
 
 TARGETS = {
@@ -179,6 +179,9 @@ def write_link_script(t, linked, out):
 
 
 def write_ninja(out, units):
+    # The compiler writes no dependency files, so every compiled file depends
+    # on every header: a header edit rebuilds all C++ objects.
+    headers = ' '.join(sorted(h.replace('\\', '/') for h in glob.glob('include/**/*.h', recursive=True)))
     w = []
     w.append('ninja_required_version = 1.10\n')
     w.append(f'cross = {CROSS}\n')
@@ -248,7 +251,7 @@ def write_ninja(out, units):
             if src:
                 base = f'build/{t}/src/{unit}.o'
                 raw = base[:-2] + '.raw.o'
-                w.append(f'build {base} | {raw}: mwcc {src} | tools/mwfix.py\n  opt = {opt}\n  raw = {raw}\n')
+                w.append(f'build {base} | {raw}: mwcc {src} | tools/mwfix.py {headers}\n  opt = {opt}\n  raw = {raw}\n')
                 od['base_path'] = base
                 od_objs.append(base)
                 od['metadata']['source_path'] = src
