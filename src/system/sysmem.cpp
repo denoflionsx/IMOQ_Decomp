@@ -315,14 +315,10 @@ static void _ccFree(void* adrs)
 // Shrink an allocation in place and return the tail to the free lists.
 int ccMemReduce(void* adrs, unsigned int newsize)
 {
-    // Debug-info mismatch: the original declared next before free (the game's
-    // debug info lists size, free, next, dif, now). That order changes register
-    // allocation here (15 instructions differ), so some other difference in the
-    // original source is still unknown; this order matches the code.
     ccHeap* now;
     int dif;
-    ccHeapFree* free;
     ccHeap* next;
+    ccHeapFree* free;
     unsigned int size;
 
     now = (ccHeap*)adrs - 1;
@@ -338,14 +334,15 @@ int ccMemReduce(void* adrs, unsigned int newsize)
             ccHeap::useEnd = (unsigned int)now + newsize;
         }
         free = (ccHeapFree*)((char*)now + now->size);
-        if ((unsigned int)((char*)next - (char*)free) >= 0x20) {
+        size = reinterpret_cast<unsigned int>(next) - reinterpret_cast<unsigned int>(free);
+        if (size >= 0x20) {
             if (&free->list != free->list.next) {
                 free->list.next->before = free->list.before;
                 free->list.before->next = free->list.next;
             }
         }
         free = (ccHeapFree*)((char*)now + newsize);
-        size = (char*)next - (char*)free;
+        size = reinterpret_cast<unsigned int>(next) - reinterpret_cast<unsigned int>(free);
         if (size >= 0x20) {
             free->AddTbl(size);
             free->heap = now;
