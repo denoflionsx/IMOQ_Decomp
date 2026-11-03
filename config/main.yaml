@@ -1,0 +1,54 @@
+name: SLUS_202.67 main (.hack//Infection USA)
+sha1: 644ab53fddcc25441a85e7781d8393e70b7f67d8
+options:
+  basename: main
+  target_path: orig/main.bin
+  elf_path: build/main.elf
+  base_path: ..
+  platform: ps2
+  compiler: MWCCPS2
+
+  asm_path: asm/main
+  src_path: src
+  build_path: build
+  ld_script_path: build/main.ld
+  symbol_addrs_path: config/symbol_addrs_main.txt
+  undefined_funcs_auto_path: build/undefined_funcs_auto_main.txt
+  undefined_syms_auto_path: build/undefined_syms_auto_main.txt
+
+  gp_value: 0x37FAF0
+  ld_bss_is_noload: True
+  find_file_boundaries: False
+  symbol_name_format: $VRAM
+  string_encoding: ASCII
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+  asm_function_macro: glabel
+  asm_jtbl_label_macro: jlabel
+  asm_data_macro: dlabel
+  asm_end_label: endlabel
+  generated_s_preamble: .set noreorder
+
+segments:
+  # main section, part 1: code, VU microcode, data, rodata
+  - name: main
+    type: code
+    start: 0x0
+    vram: 0x100000
+    subsegments:
+      - [0x0, asm, text]
+      - [0xDAC80, bin, vutext]
+      - [0x1F7200, data, data]
+      - [0x248800, rodata, rodata]
+  # main section, part 2: static-init code, ctor table/vtables/exception data, bss
+  # (the linker placed these after .rodata, so they need their own segment)
+  - name: main2
+    type: code
+    start: 0x275740
+    vram: 0x375740
+    bss_size: 0x87F80
+    subsegments:
+      - [0x275740, asm, sinit]
+      - [0x275970, data, data2]
+      - { start: 0x278880, type: bss, vram: 0x378880, name: bss }
+  - [0x278880]

@@ -1,0 +1,12 @@
+# Game data: never commit copyrighted files
+*.iso
+orig/
+
+# Generated
+.venv/
+build/
+asm/
+assets/
+build.ninja
+.ninja_*
+__pycache__/
