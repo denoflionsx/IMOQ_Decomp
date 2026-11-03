@@ -93,6 +93,8 @@ public:
     /* 0x4C8 */ ccLayer *effLayer;
     /* 0x4CC */ ccLayer *charLayer;
     /* 0x4D0 */ ccLayer *refLayer;
+
+    int CheckEventArea();
 };
 typedef char check_size_WORLD_MAN[sizeof(WORLD_MAN) == 0x4e0 ? 1 : -1];
 

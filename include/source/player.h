@@ -57,4 +57,7 @@ typedef char check_size_PLWORK[sizeof(PLWORK) == 0x30 ? 1 : -1];
 
 extern PLWORK plw;
 
+int ccTransPosW2M(float* m, float* w);
+float ccSetGroundHeight(float x, float y);
+
 #endif

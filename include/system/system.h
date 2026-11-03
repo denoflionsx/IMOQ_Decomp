@@ -237,4 +237,17 @@ extern float ccDefBlackColor[4];
 
 void ccSetColor(float* vec, unsigned int col, float rate);
 
+// Take a 16-byte-aligned work area from the scratchpad; callers give it back by
+// resetting spadAdrs. The name is ours: the game's code shows the rounding done
+// at run time on the size, as an inline function's parameter gives.
+inline void* ccSpadAlloc(int size)
+{
+    void* p;
+
+    size = (size + 15) & ~15;
+    p = (void*)ccSys->spadAdrs;
+    ccSys->spadAdrs += size;
+    return p;
+}
+
 #endif
