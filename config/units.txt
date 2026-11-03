@@ -24,6 +24,7 @@ desktop:source/htmltbl link   -O2
 desktop:source/wavetbl link   -O2
 desktop:source/walltbl link   -O2
 desktop:source/desktop link   -O2
+main:source/mwUtils_PS2 link  -O2
 
 # Work in progress (objdiff only)
 gcmn:source/fellow01   diff   -O2

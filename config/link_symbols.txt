@@ -1,0 +1,5 @@
+// Linker-defined symbols that compiled code refers to by a name the split
+// doesn't keep (another symbol has the same address). Provided to every
+// target's link (build/<target>.aliases.ld). Addresses from the game's symbols.
+__static_init = 0x00375970;
+__exception_table_start__ = 0x00377AF0;

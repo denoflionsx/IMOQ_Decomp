@@ -43,7 +43,7 @@ PIECE = {
     'sbss': ('.sbss.s', '.sbss', '.sbss'),
     'bss': ('.bss.s', '.bss', '.bss'),
 }
-NOT_UNITS = {'header', 'static_init', 'common'}
+NOT_UNITS = {'header', 'static_init', 'common', 'linker_data'}
 # Sections of a compiled object that hold data (see the globalize rule).
 DATA_SECTIONS = {'.data', '.rodata', '.sdata', '.sbss', '.bss', '.vtables', '.init'}
 
@@ -135,6 +135,11 @@ def write_aliases(t, out):
         if count[real] != 1 or real.startswith('@') or real.startswith('.') or '"' in real:
             continue
         lines.append(f'PROVIDE("{real}" = {safe});\nPROVIDE({safe} = "{real}");\n')
+    # linker symbols the split names differently (config/link_symbols.txt)
+    for line in open('config/link_symbols.txt'):
+        m = re.match(r'^(\S+)\s*=\s*(0x[0-9A-Fa-f]+);', line)
+        if m:
+            lines.append(f'PROVIDE({m.group(1)} = {m.group(2)});\n')
     with open(out, 'w', newline='\n') as f:
         f.writelines(lines)
 
