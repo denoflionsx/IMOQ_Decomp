@@ -18,3 +18,4 @@ main:system/sysdl      link
 
 # Work in progress (objdiff only)
 main:system/sysaxis    diff
+main:system/syspcm     diff
