@@ -13,7 +13,7 @@ The goal is C/C++ source that compiles back to byte-identical game files and, ev
 | `TOPPAGE.PRG` overlay | 170 KB | 8 pieces; rebuilds **byte-identical** |
 | `DEMO.PRG` overlay | 60 KB | 20 pieces; rebuilds **byte-identical** |
 
-Decompiled: 53 of 5,420 functions (0.98%; 0.31% of the code by size). `system/main.cpp`, `system/oakdebug.cpp`, `system/sysmem.cpp`, `system/syshelper.cpp`, `system/sysdl.cpp`, `system/syspcm.cpp`, `source/gimmick.cpp` (GCMN overlay), `source/MediaTbl.cpp` and `source/NameCodeTbl.cpp` (DESKTOP overlay) are complete and linked into the game from C++. `system/sysaxis.cpp` is linked too, with 3 of 4 functions compiled and `EigenVector` still its original assembly (`INCLUDE_ASM`). `ninja report` prints current numbers.
+Decompiled: 54 of 5,420 functions (1.00%; 0.31% of the code by size). `system/main.cpp`, `system/oakdebug.cpp`, `system/sysmem.cpp`, `system/syshelper.cpp`, `system/sysdl.cpp`, `system/syspcm.cpp`, `source/gimmick.cpp` (GCMN overlay), `source/MediaTbl.cpp`, `source/NameCodeTbl.cpp` and `source/htmltbl.cpp` (DESKTOP overlay) are complete and linked into the game from C++. `system/sysaxis.cpp` is linked too, with 3 of 4 functions compiled and `EigenVector` still its original assembly (`INCLUDE_ASM`). `ninja report` prints current numbers.
 
 ## What we know about the binary
 
@@ -163,6 +163,7 @@ asm/, assets/, build/, orig/, tools/bin/   generated, game data or downloaded to
 - `tools/bindiff.py`: shows differing ranges between two binaries and the object each falls in.
 - `tools/matchfunc.py <obj> [--show]`: compares each function in a compiled object with the original, ignoring relocated fields (position by position).
 - `tools/tu_score.py [--funcs target:unit]`: ranks the files not started yet by predicted effort (the formula in `CLAUDE.md`), or one file's functions.
+- `tools/gen_table.py <target> <variable> <field types> [count]`: prints C++ initializers for a data table from the game's bytes; pointers become exact string literals or the name of the variable they point at.
 - `tools/extract_func.py <unit asm> <function> <out.s>`: copies one function out of a file's split assembly for `INCLUDE_ASM` (run by the build).
 - `tools/asmdiff.py <function> [diff.py options]`: runs asm-differ on the function's compiled object against its original (`build/<target>/target/<unit>.o`).
 - `tools/dwarfdump.py <elf>`: writes `docs/dwarf/` (run automatically by `configure.py` when missing; not committed). Notes on what MWCC's DWARF 1.1 does and doesn't record:
