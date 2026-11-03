@@ -4,6 +4,7 @@
 // Status: all 13 functions and the data match; the game is linked from this file.
 
 #include "system/sysmem.h"
+#include "cchalt.h"
 
 extern "C" {
 void* malloc(unsigned int size);
@@ -23,12 +24,6 @@ unsigned int ccHeap::useMax;
 unsigned int ccHeap::useSize;
 ccHeapFreeList2 ccHeapFree::freeTbl[257];
 
-// Halt on a fatal error by writing to address 0. The original has a nop
-// after the store; __I_nop() (the compiler's nop intrinsic) reproduces it.
-inline void ccHalt() {
-    *reinterpret_cast<s32*>(0) = 0;
-    __I_nop();
-}
 
 // Allocate the whole arena below the stack and register it as one free block.
 void ccHeap::InitFirst() {
