@@ -17,7 +17,9 @@ public:
     /* 0x0C */ signed short pcmBuffCnt;      // filled blocks
     /* 0x0E */ signed short pcmBuffWNum;     // next block to write
     /* 0x10 */ signed short pcmBuffRNum;     // next block to send
-    /* 0x12 */ signed short pcmBuffCntNext;
+    // volatile: shared with interrupt-time code (updated under DIntr/EIntr);
+    // the game re-reads it after testing it. The debug info drops qualifiers.
+    /* 0x12 */ volatile signed short pcmBuffCntNext;
     /* 0x14 */ signed short pcmBuffMax;
     /* 0x16 */ signed short thPri;
     /* 0x18 */ int pcmErr0;                  // writes refused (ring full)

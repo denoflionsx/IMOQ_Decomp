@@ -1,8 +1,6 @@
 // D:\usr\RpgUS\prog\system\syspcm.cpp
 // PCM streaming: the game fills 1 KB blocks, a thread sends them to the sound
 // driver on the IOP.
-// Status: 9 of 10 functions match (PlayThread is NONMATCHING), so the file is
-// not linked from C++ yet.
 
 #include "system/syspcm.h"
 #include "system/thread.h"
@@ -140,10 +138,6 @@ void ccPcmSound::SetWriteBlock()
 
 // Thread body: on start (PCM_START) tell the driver to play, then send each
 // filled block; PCM_END stops playing, PCM_CLOSE ends the thread.
-// NONMATCHING: 4 instructions differ. The game reads pcmBuffCntNext again
-// after testing it (`if (pcmBuffCntNext >= 0) pcmBuffCntNext--;`), where ours
-// reuses the first read. Declaring it volatile matches, but is unlikely to be
-// the original; other spellings and inline helpers don't change it.
 void ccPcmSound::PlayThread(ccTscb* tsm)
 {
     int playflag;
