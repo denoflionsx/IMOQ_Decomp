@@ -41,9 +41,9 @@ MAIN_DATA_SECTIONS = [
     ('.sbss', 0x378880, 0x378E80),
     ('.bss', 0x378E80, 0x400780),
 ]
-# Start of .rodata in each overlay's data block: the address where the owning
-# file order restarts (found with the same reference analysis; string literals
-# live in .data, so the restart is unambiguous).
+# Start of .rodata in each overlay's data block, as first estimated. The real
+# start, where the owning file order restarts, is found from the references
+# (Layout._split_overlay_rodata); these only break ties.
 OVL_RODATA_START = {'gcmn.prg': 0x6A2A00, 'demo.prg': 0x40E6C8,
                     'desktop.prg': 0x42DEF8, 'toppage.prg': 0x408510}
 # Regions laid out by the linker rather than per object.
@@ -223,15 +223,17 @@ class Layout:
     def ovl_sections(self, ov):
         """Per-object output sections of an overlay: [(name, lo, hi)].
 
-        .data holds data and string literals, .rodata holds constants. .rodata
-        starts where the owning file order restarts (see OVL_RODATA_START).
+        .data holds data, .rodata constants and (the game is built with -str
+        readonly) string literals. .rodata starts where the owning file order
+        restarts: found by assign_data, OVL_RODATA_START until then.
         """
         sinit = sorted(s['addr'] for s in self.syms if s['sec'] == ov and s['type'] == 'func'
                        and s['name'].startswith('__sinit_'))
         static_init = self.ovl_sym(ov, 'static_init')
         ro_end = sinit[0] if sinit else static_init
-        return [('.data', self.ovl_sym(ov, 'data_start'), OVL_RODATA_START[ov]),
-                ('.rodata', OVL_RODATA_START[ov], ro_end),
+        ro = getattr(self, 'rodata_start', {}).get(ov, OVL_RODATA_START[ov])
+        return [('.data', self.ovl_sym(ov, 'data_start'), ro),
+                ('.rodata', ro, ro_end),
                 ('.bss', self.ovl_sym(ov, 'bss_start'), self.ovl_sym(ov, 'bss_end'))]
 
     def _overlay_memsz(self, ov):
@@ -248,6 +250,18 @@ class Layout:
             for i, o in enumerate(self.objs):
                 if o['text']:
                     self._text_idx[o['sec']].append((o['text'][0], o['text'][1], i))
+            # __sinit_<file> static initializers sit after all code, but belong
+            # to their file (often a data-only one).
+            by_base = {}
+            for i, o in enumerate(self.objs):
+                by_base.setdefault((o['sec'], o['name'].rsplit('/', 1)[-1]), i)
+            for sec_ in ['main'] + OVERLAYS:
+                fs = sorted((s['addr'], s['addr'] + s['size'], s['name'][len('__sinit_'):])
+                            for s in self.syms if s['sec'] == sec_ and s['type'] == 'func'
+                            and s['name'].startswith('__sinit_'))
+                for lo, hi, base in fs:
+                    if (sec_, base) in by_base:
+                        self._text_idx[sec_].append((lo, hi, by_base[(sec_, base)]))
             for v in self._text_idx.values():
                 v.sort()
         rng = self._text_idx[sec]
@@ -323,19 +337,55 @@ class Layout:
         return MAIN_DATA_SECTIONS if sec == 'main' else self.ovl_sections(sec)
 
     def assign_data(self, target):
-        """{section: [(start, obj_index)]} for the per-object data sections of `target`."""
+        """{section: [(start, obj_index)]} for the per-object data sections of `target`.
+
+        Two passes over every target: the first uses references from code
+        only; the second also counts references made from data (a table of
+        string pointers, or an overlay file's .sdata in main pointing at its
+        literals), credited to the owner the first pass gave that data.
+        """
+        if not hasattr(self, '_assigned'):
+            first = {t: self._assign(t, None) for t in ['main'] + OVERLAYS}
+            owners = {t: self._run_index(t, runs) for t, runs in first.items()}
+            self._assigned = {t: self._assign(t, owners) for t in ['main'] + OVERLAYS}
+        return self._assigned[target]
+
+    def _run_index(self, target, runs):
+        """[(start, end, obj)] covering the data sections of `target`."""
+        out = []
+        for name, lo, hi in self.sections_of(target):
+            rs = runs[name]
+            for (a, f), nxt in zip(rs, rs[1:] + [(hi, None)]):
+                out.append((a, nxt[0], f))
+        return sorted(out)
+
+    def _data_owner(self, owners, sec, addr):
+        rng = owners.get(sec, [])
+        j = bisect.bisect_right(rng, (addr, 1 << 32, 0)) - 1
+        if j >= 0 and rng[j][0] <= addr < rng[j][1]:
+            return rng[j][2]
+        return None
+
+    def _assign(self, target, owners):
         secs = self.sections_of(target)
-        items = self.data_items(target, min(s[1] for s in secs), max(s[2] for s in secs))
+        lo_all = min(s[1] for s in secs)
+        hi_all = max(s[2] for s in secs)
+        items = self.data_items(target, lo_all, hi_all)
         starts = sorted(items)
         score = defaultdict(Counter)
         if not hasattr(self, '_refs'):
             self._refs = list(self.references())
         for sec, where, t in self._refs:
-            # Overlays share one address range: only their own code refers to them.
-            if target != 'main' and sec != target:
-                continue
             o = self.owner_of_text(sec, where)
+            if o is None and owners is not None:
+                o = self._data_owner(owners, sec, where)
             if o is None:
+                continue
+            # Overlays share one address range: only their own files refer to them
+            # (from the overlay itself, or from their .sdata in main).
+            if target != 'main' and self.objs[o]['sec'] != target:
+                continue
+            if not (lo_all <= t < hi_all):
                 continue
             j = bisect.bisect_right(starts, t) - 1
             if j < 0:
@@ -355,8 +405,10 @@ class Layout:
             w = 50 if not o['text'] else 3   # data-only files define what they list
             for v in o['vars']:
                 score[v][i] += w
-        result = {}
         own = {i for i, o in enumerate(self.objs) if o['sec'] == target}
+        if target != 'main':
+            secs = self._split_overlay_rodata(target, secs, items, score, own)
+        result = {}
         for name, lo, hi in secs:
             addrs = sorted(a for a in set(items) | set(score) if lo <= a < hi)
             # Overlay objects only contribute to main's gp-relative and vtable sections.
@@ -373,6 +425,52 @@ class Layout:
             result[name] = runs
         self.data_score = score
         return result
+
+    def _split_overlay_rodata(self, target, secs, items, score, own):
+        """Find where an overlay's .rodata starts: the point where the owning
+        file order restarts. .data and .rodata are each in link order, so the
+        best split maximizes the two monotone assignments' total score. Ties go
+        to the address nearest OVL_RODATA_START."""
+        (dn, dlo, _), (rn, _, rhi) = secs[0], secs[1]
+        addrs = sorted(a for a in set(items) | set(score) if dlo <= a < rhi)
+        sc = {a: {f: v for f, v in c.items() if f in own} for a, c in score.items()}
+        fwd = self._monotone_prefix(addrs, sc, own)
+        F = len(self.objs)
+        rev = {a: {F - 1 - f: v for f, v in c.items()} for a, c in sc.items()}
+        bwd = self._monotone_prefix(addrs[::-1], rev, {F - 1 - f for f in own})[::-1]
+        # cut before addrs[k]: .data = addrs[:k], .rodata = addrs[k:]
+        hint = OVL_RODATA_START[target]
+        best = None
+        for k in range(1, len(addrs)):
+            if addrs[k] % 8:
+                continue
+            total = fwd[k - 1] + bwd[k]
+            key = (total, -abs(addrs[k] - hint))
+            if best is None or key > best[0]:
+                best = (key, addrs[k])
+        cut = best[1]
+        self.rodata_start = getattr(self, 'rodata_start', {})
+        self.rodata_start[target] = cut
+        return [(dn, dlo, cut), (rn, cut, rhi)] + secs[2:]
+
+    def _monotone_prefix(self, addrs, score, allowed):
+        """Best monotone-assignment score of each prefix addrs[:i+1]."""
+        F = len(self.objs)
+        NEG = -1e18
+        best = [0.0 if f in allowed else NEG for f in range(F)]
+        out = []
+        for a in addrs:
+            s = score.get(a, {})
+            m = NEG
+            nb = [NEG] * F
+            for f in range(F):
+                if best[f] > m:
+                    m = best[f]
+                if f in allowed:
+                    nb[f] = m + s.get(f, 0)
+            best = nb
+            out.append(max(best))
+        return out
 
     def _monotone(self, addrs, score, allowed=None):
         F = len(self.objs)
