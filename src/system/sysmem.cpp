@@ -33,9 +33,9 @@ inline void ccHalt() {
 // Allocate the whole arena below the stack and register it as one free block.
 void ccHeap::InitFirst() {
     s32 heap_size;
-    ccHeap* heap_top;
-    ccHeap* heap_end;
-    ccHeapFree* free_entry;
+    ccHeap* ht;
+    ccHeap* he;
+    ccHeapFree* free;
 
     if (reinterpret_cast<u32>(_stack_size) != 0x8000) {
         ccHalt();
@@ -43,47 +43,45 @@ void ccHeap::InitFirst() {
 
     heap_size = 0x1ffe000 - (static_cast<s32>(reinterpret_cast<u32>(_end) +
         (reinterpret_cast<u32>(_stack_size) + 0x1000)) + 0x1000);
-    heap_top = static_cast<ccHeap*>(malloc(heap_size - 0x10));
-    if (heap_top == 0) {
+    ht = static_cast<ccHeap*>(malloc(heap_size - 0x10));
+    if (ht == 0) {
         ccHalt();
     }
 
-    heap_end = reinterpret_cast<ccHeap*>(reinterpret_cast<s32>(heap_top) + heap_size - 0x10) - 1;
-    heap_top = reinterpret_cast<ccHeap*>((reinterpret_cast<u32>(heap_top) + 15) & ~15U);
-    heap_end = reinterpret_cast<ccHeap*>(reinterpret_cast<s32>(heap_end) & ~15);
+    he = reinterpret_cast<ccHeap*>(reinterpret_cast<s32>(ht) + heap_size - 0x10) - 1;
+    ht = reinterpret_cast<ccHeap*>((reinterpret_cast<u32>(ht) + 15) & ~15U);
+    he = reinterpret_cast<ccHeap*>(reinterpret_cast<s32>(he) & ~15);
 
-    heapTop = heap_top;
-    heapEnd = heap_end;
-    heapNow = heap_top;
-    useEndB = reinterpret_cast<u32>(heap_end);
-    useEnd = reinterpret_cast<u32>(heap_top + 1);
+    heapTop = ht;
+    heapEnd = he;
+    heapNow = ht;
+    useEndB = reinterpret_cast<u32>(he);
+    useEnd = reinterpret_cast<u32>(ht + 1);
     useSize = 0;
     useMax = 0;
 
-    for (s32 index = 0; index < 257; index++) {
-        ccHeapFreeList2* entry = &ccHeapFree::freeTbl[index];
-        entry->next = entry->before = entry;
-    }
+    // Inline helper: the debug info has no loop counter or entry pointer here.
+    ccHeapFree::InitTbl();
 
-    heap_top->before = 0;
-    heap_top->next = heap_end;
-    heap_top->size = 0x10;
+    ht->before = 0;
+    ht->next = he;
+    ht->size = 0x10;
 
-    heap_end->before = heap_top;
-    heap_end->next = 0;
-    heap_end->size = 0x10;
+    he->before = ht;
+    he->next = 0;
+    he->size = 0x10;
 
-    free_entry = reinterpret_cast<ccHeapFree*>(heap_top + 1);
-    free_entry->heap = heap_top;
-    free_entry->AddTbl(reinterpret_cast<u32>(heap_end) - reinterpret_cast<u32>(free_entry));
+    free = reinterpret_cast<ccHeapFree*>(ht + 1);
+    free->heap = ht;
+    free->AddTbl(reinterpret_cast<u32>(he) - reinterpret_cast<u32>(free));
 }
 
 // Smallest free block of at least l_size bytes: first a non-empty 16-byte
 // bucket at or above the size, then the sorted list of large blocks.
 ccHeapFree* ccHeapFree::SearchFree(unsigned int l_size)
 {
-    ccHeapFreeList2* lend;
     ccHeapFreeList2* lnow;
+    ccHeapFreeList2* lend;
 
     if (l_size < 0x1000) {
         lnow = &freeTbl[l_size >> 4];
@@ -317,6 +315,10 @@ static void _ccFree(void* adrs)
 // Shrink an allocation in place and return the tail to the free lists.
 int ccMemReduce(void* adrs, unsigned int newsize)
 {
+    // Debug-info mismatch: the original declared next before free (the game's
+    // debug info lists size, free, next, dif, now). That order changes register
+    // allocation here (15 instructions differ), so some other difference in the
+    // original source is still unknown; this order matches the code.
     ccHeap* now;
     int dif;
     ccHeapFree* free;

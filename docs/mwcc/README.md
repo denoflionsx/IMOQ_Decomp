@@ -77,7 +77,9 @@ The allocator (`0x4AF340`) runs build → coalesce → color → spill, up to 10
 - **Simplify** sweeps virtual registers in ascending number and pushes every node whose degree is below the number of available registers, repeating until none is left. When it gets stuck, it picks a spill candidate by cost ÷ degree.
 - **Select** pops the stack, so **higher-numbered values pick first** and take the lowest free register.
 
-Higher-numbered means created later: compiler temporaries come after named variables, and split pieces of a variable get new numbers.
+Higher-numbered means created later. For named locals the number follows the order of **first assignment**, not declaration: in a test with two pointers, swapping the declarations changed nothing, but swapping the two assignments swapped their registers (the later-assigned one got the lower register). Compiler temporaries and split pieces of a variable get numbers as they are created.
+
+Declaration order still changed the code in `AddTbl` and `ccMemReduce`, so it feeds in somewhere else as well (not yet understood). In `ccMemReduce` the original declaration order, known from the debug info, gives 15 differing instructions.
 
 Practical consequences:
 - When two named locals swap registers, change their declaration order (`tools/permute_decls.py`).
