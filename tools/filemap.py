@@ -1,0 +1,363 @@
+#!/usr/bin/env python3
+"""Recover the per-object-file layout of SLUS_202.67 (main + overlays).
+
+Evidence used:
+  * DWARF 1.1 compile units. MWCC emits one unit per function plus one
+    data-only unit per file, in link order, so the unit order gives the
+    global object order (including files that contain only data).
+  * Section symbols: the start of each non-debug object (Sony SDK, MW
+    runtime) in .text/.vutext.
+  * Relocations (.relmain, .relgcmn.prg, ...): a data item belongs to the
+    file whose code references it. File-local (static) symbols are strong
+    evidence, globals weak.
+
+The linker lays out each output section's input pieces in object order, so
+within one output section the owning file index can only increase. A
+small dynamic program picks the best such assignment.
+
+Usage: filemap.py <elf> [--dump out.txt]
+"""
+import argparse, bisect, os, struct, sys
+from collections import Counter, defaultdict
+sys.path.insert(0, os.path.dirname(__file__))
+import dwarf1
+from elf_symbols import symbols
+
+B = chr(92)
+MAIN_VRAM = 0x100000
+OVL_VRAM = 0x400800
+TEXT_END = 0x1DAC80
+GP = 0x37FAF0
+OVERLAYS = ['gcmn.prg', 'demo.prg', 'desktop.prg', 'toppage.prg']
+PRG_FILES = {'gcmn.prg': 'GCMN.PRG', 'demo.prg': 'DEMO.PRG', 'desktop.prg': 'DESKTOP.PRG',
+             'toppage.prg': 'TOPPAGE.PRG'}
+
+# Output sections of `main` that hold per-object data, in address order.
+MAIN_DATA_SECTIONS = [
+    ('.data', 0x2F7200, 0x348480),
+    ('.rodata', 0x348480, 0x375100),
+    ('.vtables', 0x3759A0, 0x377AF0),
+    ('.sdata', 0x377AF0, 0x378880),
+    ('.sbss', 0x378880, 0x378E80),
+    ('.bss', 0x378E80, 0x400780),
+]
+# Regions laid out by the linker rather than per object.
+MAIN_SPECIAL = [
+    ('.vutext', 0x1DAC80, 0x2F7200),
+    ('.sinit', 0x375100, 0x375970),     # __sinit_<file> static initializers
+    ('.ctors', 0x375970, 0x3759A0),     # __static_init table
+    ('.common', 0x400780, 0x400800),    # common symbols (errno, ...)
+]
+
+
+def short_name(path):
+    p = path.replace(B, '/')
+    for pre in ('D:/usr/RpgUS/prog/', 'C:/CodeWarrior/'):
+        if p.startswith(pre):
+            p = p[len(pre):]
+    if 'Msl/' in p:
+        p = 'msl/' + p.rsplit('/', 1)[1]
+    p = p.replace('PS2 Support/', 'mw/')
+    return p.replace(' ', '_')
+
+
+def is_header(name):
+    if name.startswith('msl/'):
+        return not name.endswith('.cpp')  # MSL template headers (vector, stdexcept)
+    return name.endswith('.h')
+
+
+def stem(name):
+    """Object name without the source extension: 'source/camera.cpp' -> 'source/camera'."""
+    base = name.rsplit('/', 1)[-1]
+    if '.' in base:
+        return name[:name.rindex('.')]
+    return name
+
+
+class Layout:
+    def __init__(self, elf_path, orig_dir=None):
+        self.data = open(elf_path, 'rb').read()
+        self.secs = dwarf1.load_sections(self.data)
+        main = next(s for n, s in self.secs if n == 'main')
+        self.images = {'main': (MAIN_VRAM, self.data[main[4]:main[4] + main[5]])}
+        orig_dir = orig_dir or os.path.dirname(elf_path)
+        for ov, fn in PRG_FILES.items():
+            p = os.path.join(orig_dir, fn)
+            if os.path.exists(p):
+                self.images[ov] = (OVL_VRAM, open(p, 'rb').read())
+        self.syms = symbols(elf_path)
+        self._read_units()
+        self._build_order()
+
+    # ---- DWARF ------------------------------------------------------------
+    def _read_units(self):
+        dbg = next(s for n, s in self.secs if n == '.debug')
+        d = self.data[dbg[4]:dbg[4] + dbg[5]]
+        self.units = []
+        off = 0
+        while off < len(d):
+            length, tag, a = dwarf1.parse_die(d, off)
+            if tag != dwarf1.TAG_compile_unit:
+                off += length
+                continue
+            end = a.get(dwarf1.AT_sibling >> 4, len(d))
+            u = {'name': short_name(a.get(dwarf1.AT_name >> 4, '?')),
+                 'lo': a.get(dwarf1.AT_low_pc >> 4), 'hi': a.get(dwarf1.AT_high_pc >> 4), 'vars': []}
+            p = off + length
+            while p < end:
+                l2, t2, a2 = dwarf1.parse_die(d, p)
+                loc = a2.get(0x2)  # AT_location
+                if t2 in (0x07, 0x0d) and isinstance(loc, bytes) and len(loc) == 5 and loc[0] == 3:
+                    addr = struct.unpack_from('<I', loc, 1)[0]
+                    if addr:
+                        u['vars'].append(addr)
+                p += l2
+            self.units.append(u)
+            off = end
+
+    def _build_order(self):
+        """Global object order: [{'name', 'sec', 'text': (lo, hi) or None}]."""
+        # 1. Assign each unit to main/overlay. Overlay text restarts at 0x400880.
+        sec_idx, last_lo = -1, 0
+        seq = []
+        for u in self.units:
+            lo = u['lo']
+            if lo is not None:
+                if lo >= OVL_VRAM and (sec_idx == -1 or lo < last_lo - 0x1000):
+                    sec_idx += 1
+                last_lo = lo
+            seq.append((OVERLAYS[sec_idx] if sec_idx >= 0 else 'main', u))
+
+        # A file's data-only unit is not always next to its code (system.cpp's
+        # sits before sysmem.cpp), so only files with no code keep the position
+        # of their data unit; the rest have their variables merged into the code.
+        text_sec = {u['name']: sec for sec, u in seq if u['lo'] is not None}
+        moved_vars = defaultdict(list)
+        kept = []
+        for sec, u in seq:
+            if u['lo'] is None and u['name'] in text_sec:
+                moved_vars[(text_sec[u['name']], u['name'])] += u['vars']
+            else:
+                kept.append((sec, u))
+        seq = kept
+
+        # 2. Fold into objects: headers join the previous object; A,B,A means B was #included.
+        objs = []
+        for sec, u in seq:
+            n = u['name']
+            if objs and (is_header(n) or (objs[-1]['name'] == n and objs[-1]['sec'] == sec)):
+                o = objs[-1]
+            elif len(objs) >= 2 and objs[-2]['name'] == n and objs[-2]['sec'] == sec:
+                inc = objs.pop()
+                o = objs[-1]
+                o['units'] += inc['units']
+            else:
+                o = {'name': n, 'sec': sec, 'units': []}
+                objs.append(o)
+            o['units'].append(u)
+        for o in objs:
+            pcs = [(u['lo'], u['hi']) for u in o['units'] if u['lo'] is not None]
+            o['text'] = (min(p[0] for p in pcs), max(p[1] for p in pcs)) if pcs else None
+            o['vars'] = [v for u in o['units'] for v in u['vars']] + moved_vars.get((o['sec'], o['name']), [])
+            del o['units']
+
+        # Data-only files that open a section are listed at the end of the previous
+        # one; move them when their variables lie outside that section's memory.
+        ranges = {'main': (MAIN_VRAM, OVL_VRAM)}
+        for ov in OVERLAYS:
+            ph = self._overlay_memsz(ov)
+            ranges[ov] = (OVL_VRAM, OVL_VRAM + ph)
+        for i in range(len(objs) - 2, -1, -1):
+            o, nxt = objs[i], objs[i + 1]
+            if o['text'] is None and o['vars'] and o['sec'] != nxt['sec'] or \
+                    (o['text'] is None and o['vars'] and nxt['text'] is None and nxt['sec'] != o['sec']):
+                lo, hi = ranges[o['sec']]
+                if not all(lo <= v < hi for v in o['vars']):
+                    o['sec'] = nxt['sec']
+
+        # 3. Insert non-debug objects of main's .text (SDK, runtime) at their address.
+        msyms = [s for s in self.syms if s['sec'] == 'main']
+        funcs = sorted((s['addr'], s['name']) for s in msyms if s['type'] == 'func')
+        debug_lo = {o['text'][0] for o in objs if o['sec'] == 'main' and o['text']}
+        extra = [(a, 'sdk/' + next((n for fa, n in funcs if fa >= a), 'unk'))
+                 for a in sorted({s['addr'] for s in msyms if s['type'] == 'section' and s['name'] == '.text'})
+                 if a not in debug_lo]
+        extra += [(0x10B624, 'mw/runtime'), (0x169B00, 'source/dtmenu')]
+        for a, n in sorted(extra):
+            i = next(i for i, o in enumerate(objs) if o['sec'] != 'main' or (o['text'] and o['text'][0] > a))
+            objs.insert(i, {'name': n, 'sec': 'main', 'text': (a, a), 'vars': []})
+        # Text end of every main object = start of the next one.
+        main_text = [o for o in objs if o['sec'] == 'main' and o['text']]
+        for o, nxt in zip(main_text, main_text[1:] + [None]):
+            o['text'] = (o['text'][0], nxt['text'][0] if nxt else TEXT_END)
+
+        keys = [(o['sec'], o['name']) for o in objs]
+        dup = {k for k in keys if keys.count(k) > 1}
+        assert not dup, f'non-contiguous objects: {dup}'
+        self.objs = objs
+        self.index = {k: i for i, k in enumerate(keys)}
+
+    def _overlay_memsz(self, ov):
+        """Memory size of an overlay from its program header (matched by order)."""
+        phoff, = struct.unpack_from('<I', self.data, 0x1c)
+        phnum, = struct.unpack_from('<H', self.data, 0x2c)
+        ph = [struct.unpack_from('<8I', self.data, phoff + i * 32) for i in range(phnum)]
+        return ph[1 + OVERLAYS.index(ov)][5]
+
+    # ---- relocations ------------------------------------------------------
+    def owner_of_text(self, sec, addr):
+        if not hasattr(self, '_text_idx'):
+            self._text_idx = defaultdict(list)
+            for i, o in enumerate(self.objs):
+                if o['text']:
+                    self._text_idx[o['sec']].append((o['text'][0], o['text'][1], i))
+            for v in self._text_idx.values():
+                v.sort()
+        rng = self._text_idx[sec]
+        j = bisect.bisect_right(rng, (addr, 1 << 32, 0)) - 1
+        if j >= 0 and rng[j][0] <= addr < rng[j][1]:
+            return rng[j][2]
+        return None
+
+    def references(self):
+        """Yield (section, where, target) for every relocation in every section."""
+        for sec in ['main'] + OVERLAYS:
+            rel = next((s for n, s in self.secs if n == '.rel' + sec), None)
+            if rel is None or sec not in self.images:
+                continue
+            base, img = self.images[sec]
+            word = lambda a: struct.unpack_from('<I', img, a - base)[0] if 0 <= a - base < len(img) - 3 else None
+            his = {}
+            for i in range(rel[5] // 8):
+                off, info = struct.unpack_from('<II', self.data, rel[4] + i * 8)
+                typ, si = info & 0xff, info >> 8
+                s = self.syms[si]
+                named = s['type'] in ('func', 'object', 'notype') and s['name']
+                w = word(off)
+                if w is None:
+                    continue
+                if typ == 2:      # R_MIPS_32: the word holds the final address
+                    yield sec, off, w
+                elif typ == 4:    # R_MIPS_26
+                    yield sec, off, ((off + 4) & 0xF0000000) | ((w & 0x3FFFFFF) << 2)
+                elif typ == 5:    # R_MIPS_HI16, resolved by the next LO16 of the same symbol
+                    his.setdefault(si, []).append(off)
+                elif typ == 6:    # R_MIPS_LO16
+                    lo = w & 0xFFFF
+                    lo -= (lo & 0x8000) << 1
+                    pend = his.pop(si, [])
+                    if pend:
+                        hi = word(pend[0]) & 0xFFFF
+                        t = ((hi << 16) + lo) & 0xFFFFFFFF
+                        his[('last', si)] = hi
+                        for h in pend:
+                            yield sec, h, t
+                        yield sec, off, t
+                    elif ('last', si) in his:
+                        yield sec, off, ((his[('last', si)] << 16) + lo) & 0xFFFFFFFF
+                    elif named:
+                        yield sec, off, s['addr']
+                elif typ == 7:    # R_MIPS_GPREL16
+                    imm = w & 0xFFFF
+                    imm -= (imm & 0x8000) << 1
+                    yield sec, off, GP + imm
+
+    # ---- data assignment ----------------------------------------------------
+    def main_data_items(self):
+        """{addr: symbol} for named data in main's data sections."""
+        items = {}
+        lo, hi = MAIN_DATA_SECTIONS[0][1], MAIN_DATA_SECTIONS[-1][2]
+        for s in self.syms:
+            if s['sec'] == 'main' and s['name'] and s['type'] in ('object', 'notype', 'func') and lo <= s['addr'] < hi:
+                if s['addr'] not in items or (s['size'] and not items[s['addr']]['size']):
+                    items[s['addr']] = s
+        return items
+
+    def assign_main_data(self):
+        """{section: [(start, obj_index)]} for main's per-object data sections."""
+        items = self.main_data_items()
+        starts = sorted(items)
+        score = defaultdict(Counter)
+        for sec, where, t in self.references():
+            o = self.owner_of_text(sec, where)
+            if o is None:
+                continue
+            j = bisect.bisect_right(starts, t) - 1
+            if j < 0:
+                continue
+            a = starts[j]
+            if not (a <= t < a + max(items[a]['size'], 4)):
+                a = t
+                items.setdefault(a, None)
+            local = items.get(a) is not None and items[a]['bind'] == 0
+            score[a][o] += 20 if local else 1
+        for i, o in enumerate(self.objs):
+            w = 50 if not o['text'] else 3   # data-only files define what they list
+            for v in o['vars']:
+                score[v][i] += w
+        result = {}
+        main_only = {i for i, o in enumerate(self.objs) if o['sec'] == 'main'}
+        for name, lo, hi in MAIN_DATA_SECTIONS:
+            addrs = sorted(a for a in set(items) | set(score) if lo <= a < hi)
+            # Overlay objects only contribute to the gp-relative and vtable sections.
+            allowed = None if name in ('.vtables', '.sdata', '.sbss') else main_only
+            sc = score if allowed is None else {a: {f: v for f, v in c.items() if f in allowed}
+                                                 for a, c in score.items()}
+            path = self._monotone(addrs, sc, allowed)
+            runs = []
+            for a, f in zip(addrs, path):
+                if not runs or runs[-1][1] != f:
+                    runs.append((a, f))
+            if runs and runs[0][0] != lo:
+                runs[0] = (lo, runs[0][1])
+            result[name] = runs
+        self.data_score = score
+        return result
+
+    def _monotone(self, addrs, score, allowed=None):
+        F = len(self.objs)
+        NEG = -1e18
+        best = [0.0 if allowed is None or f in allowed else NEG for f in range(F)]
+        back = []
+        for a in addrs:
+            s = score.get(a, {})
+            nb, bk = [NEG] * F, [0] * F
+            m, mi = NEG, 0
+            for f in range(F):
+                if best[f] > m:
+                    m, mi = best[f], f
+                if allowed is not None and f not in allowed:
+                    continue
+                nb[f] = m + s.get(f, 0)
+                bk[f] = mi
+            best = nb
+            back.append(bk)
+        f = max(range(F), key=lambda i: (best[i], -i))
+        path = []
+        for bk in reversed(back):
+            path.append(f)
+            f = bk[f]
+        return path[::-1]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('elf')
+    ap.add_argument('--dump')
+    args = ap.parse_args()
+    L = Layout(args.elf)
+    data = L.assign_main_data()
+    out = open(args.dump, 'w', newline='\n') if args.dump else sys.stdout
+    out.write('# main .text\n')
+    for o in L.objs:
+        if o['sec'] == 'main' and o['text']:
+            out.write(f"{o['text'][0]:08x} {o['name']}\n")
+    for name, runs in data.items():
+        out.write(f'# main {name}\n')
+        for a, f in runs:
+            out.write(f"{a:08x} {L.objs[f]['sec']}:{L.objs[f]['name']}\n")
+
+
+if __name__ == '__main__':
+    main()

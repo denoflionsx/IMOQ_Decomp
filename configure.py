@@ -34,8 +34,15 @@ def write_ninja(out):
     w.append('ninja_required_version = 1.10\n')
     w.append(f'cross = {CROSS}\n')
     w.append(f'asflags = {AS_FLAGS}\n\n')
-    w.append('rule as\n  command = ${cross}as $asflags -o $out $in\n  description = AS $in\n\n')
-    w.append('rule bin\n  command = printf \'.section .data\\n.incbin "%s"\\n\' $in | ${cross}as $asflags -o $out -'
+    # GAS forces 16-byte alignment on MIPS .text/.data/.bss, but the original
+    # objects are packed tighter. Every split piece already ends where the next
+    # one starts (padding included), so drop the section alignment to 1.
+    realign = ' '.join(f'--set-section-alignment {s}=1'
+                       for s in ('.text', '.data', '.rodata', '.sdata', '.sbss', '.bss'))
+    w.append(f'realign = {realign}\n\n')
+    w.append('rule as\n  command = ${cross}as $asflags -o $out $in && ${cross}objcopy $realign $out\n'
+             '  description = AS $in\n\n')
+    w.append('rule bin\n  command = printf \'.section .data\\n.incbin "%s"\\n\' $in | ${cross}as $asflags -o $out - && ${cross}objcopy $realign $out'
              '\n  description = BIN $in\n\n')
     w.append('rule ld\n  command = ${cross}ld -EL -T $ldscript $ldextra -Map $map --no-check-sections -o $out\n'
              '  description = LD $out\n\n')
@@ -50,7 +57,7 @@ def write_ninja(out):
             o = f'build/{s}.o'
             w.append(f'build {o}: as {s}\n')
             objs.append(o)
-        for b in sorted(glob.glob('assets/*.bin')):
+        for b in sorted(glob.glob('assets/**/*.bin', recursive=True)):
             o = f'build/{b}.o'
             w.append(f'build {o}: bin {b}\n')
             objs.append(o)
