@@ -1,0 +1,240 @@
+// The system object (system/system.cpp): screen, debug menus, packets,
+// scratchpad allocation, pads and frame buffers. Generated from the game's DWARF
+// info by tools/dwarf_class.py.
+#ifndef SYSTEM_H
+#define SYSTEM_H
+
+#include "eetypes.h"
+#include "libdma.h"
+#include "libgraph.h"
+#include "system/syslayer.h"
+
+class ccBltGrpChunk;
+class ccBltGrpTbl;
+class ccDrawPacketTag;
+class ccFBSwapTbl;
+
+class ccSysMenuItem {  // size 0x18
+public:
+    /* 0x00 */ ccSysMenuItem *next;
+    /* 0x04 */ char *name;
+    /* 0x08 */ signed short x;
+    /* 0x0A */ signed short y;
+    /* 0x0C */ unsigned int event;
+    /* 0x10 */ signed short status;
+
+    virtual int MenuFunc();
+    /* 0x14 */ // vtable pointer
+};
+typedef char check_size_ccSysMenuItem[sizeof(ccSysMenuItem) == 0x18 ? 1 : -1];
+
+class ccSysMenu : public ccSysMenuItem {  // size 0x24
+public:
+    /* 0x18 */ ccSysMenuItem *root;
+    /* 0x1C */ int activeItem;
+    /* 0x20 */ int itemMax;
+
+    int MenuFunc();
+};
+typedef char check_size_ccSysMenu[sizeof(ccSysMenu) == 0x24 ? 1 : -1];
+
+class ccSysSubMenu : public ccSysMenu {  // size 0x28
+public:
+    /* 0x24 */ unsigned char flag;
+
+    int MenuFunc();
+};
+typedef char check_size_ccSysSubMenu[sizeof(ccSysSubMenu) == 0x28 ? 1 : -1];
+
+class ccSysMenuItemPush : public ccSysMenuItem {  // size 0x1c
+public:
+    /* 0x18 */ void *func;
+
+    int MenuFunc();
+};
+typedef char check_size_ccSysMenuItemPush[sizeof(ccSysMenuItemPush) == 0x1c ? 1 : -1];
+
+class ccSysMenuItemOnOff : public ccSysMenuItem {  // size 0x1c
+public:
+    /* 0x18 */ unsigned char sw;
+
+    int MenuFunc();
+};
+typedef char check_size_ccSysMenuItemOnOff[sizeof(ccSysMenuItemOnOff) == 0x1c ? 1 : -1];
+
+class ccSysMenuItemSel : public ccSysMenuItem {  // size 0x24
+public:
+    /* 0x18 */ char **swmes;
+    /* 0x1C */ unsigned char swnum;
+    /* 0x1D */ unsigned char sw;
+    /* 0x20 */ void *func;
+
+    int MenuFunc();
+};
+typedef char check_size_ccSysMenuItemSel[sizeof(ccSysMenuItemSel) == 0x24 ? 1 : -1];
+
+class ccPadActCtrl {  // size 0x4
+public:
+    /* 0x00 */ unsigned short time;
+    /* 0x02 bit 0 */ unsigned char issue : 1;
+    /* 0x02 bit 1 */ unsigned char act0 : 1;
+    /* 0x03 */ unsigned char act1;
+};
+typedef char check_size_ccPadActCtrl[sizeof(ccPadActCtrl) == 0x4 ? 1 : -1];
+
+class ccPad {  // size 0x74
+public:
+    /* 0x00 */ u_long128 *dmaBuff;
+    /* 0x04 */ int status;
+    /* 0x08 */ unsigned char data[32];
+    /* 0x28 */ unsigned char actData[6];
+    /* 0x2E */ unsigned char actFlag;
+    /* 0x2F */ unsigned char actCtrlNum;
+    /* 0x30 */ ccPadActCtrl actCtrl[4];
+    /* 0x40 */ unsigned char actErr;
+    /* 0x41 */ unsigned char press;
+    /* 0x42 */ unsigned char id;
+    /* 0x43 */ unsigned char connect;
+    /* 0x44 */ unsigned char repeatCnt;
+    /* 0x45 */ signed char retry;
+    /* 0x46 */ unsigned char port;
+    /* 0x47 */ unsigned char slot;
+    /* 0x48 */ unsigned char powL;
+    /* 0x49 */ unsigned char powR;
+    /* 0x4C */ float dircL;
+    /* 0x50 */ float dircR;
+    /* 0x54 */ unsigned char pow[12];
+    /* 0x60 */ unsigned int directSave;
+    /* 0x64 */ unsigned int direct;
+    /* 0x68 */ unsigned int push;
+    /* 0x6C */ unsigned int unpush;
+    /* 0x70 */ unsigned int repeat;
+};
+typedef char check_size_ccPad[sizeof(ccPad) == 0x74 ? 1 : -1];
+
+class ccFBTex {  // size 0x14
+public:
+    /* 0x00 */ ccFBTex *next;
+    /* 0x04 */ ccFBTex *back;
+    /* 0x08 */ int adrs;
+    /* 0x0C */ int size;
+    /* 0x10 */ signed short type;
+    /* 0x12 */ signed short pad0;
+};
+typedef char check_size_ccFBTex[sizeof(ccFBTex) == 0x14 ? 1 : -1];
+
+class ccFBPage {  // size 0x4
+public:
+    /* 0x00 */ signed short adrs;
+    /* 0x02 */ signed short count;
+};
+typedef char check_size_ccFBPage[sizeof(ccFBPage) == 0x4 ? 1 : -1];
+
+class ccFrameBuffer {  // size 0x84c
+public:
+    /* 0x00 */ ccFBTex root;
+    /* 0x14 */ ccFBTex free;
+    /* 0x28 */ ccFBTex page;
+    /* 0x3C */ ccFBSwapTbl *swapTblRoot;
+    /* 0x40 */ unsigned int bltGrpNum;
+    /* 0x44 */ ccBltGrpTbl *bltGrpTbl;
+    /* 0x48 */ ccFBPage fbPage[512];
+    /* 0x848 */ ccBltGrpChunk *bltGrpChunkRoot;
+};
+typedef char check_size_ccFrameBuffer[sizeof(ccFrameBuffer) == 0x84c ? 1 : -1];
+
+class ccFSAAInfo {  // size 0x10
+public:
+    /* 0x00 */ tGS_DISPLAY1 display1;
+    /* 0x08 */ tGS_DISPFB1 dispfb1;
+};
+typedef char check_size_ccFSAAInfo[sizeof(ccFSAAInfo) == 0x10 ? 1 : -1];
+
+class ccDrawPacket {  // size 0x10
+public:
+    /* 0x00 */ ccDrawPacket *next;
+    /* 0x04 */ ccDrawPacketTag *searchTop;
+    /* 0x08 */ ccDrawPacketTag *workTop;
+    /* 0x0C */ ccDrawPacketTag *workEnd;
+};
+typedef char check_size_ccDrawPacket[sizeof(ccDrawPacket) == 0x10 ? 1 : -1];
+
+class ccSystem {  // size 0xe40
+public:
+    /* 0x00 */ int frameRate;
+    /* 0x04 */ int frameRateCnt;
+    /* 0x08 */ unsigned short cpuPcount;
+    /* 0x0A */ unsigned short vif1Pcount;
+    /* 0x0C */ unsigned short screenW;
+    /* 0x0E */ unsigned short screenH;
+    /* 0x10 */ unsigned short displayH;
+    /* 0x14 */ float screenAspect;
+    /* 0x18 */ unsigned int bgColor;
+    /* 0x1C */ signed short gsDisplayDx;
+    /* 0x1E */ signed short gsDisplayDy;
+    /* 0x20 */ signed short gsDisplayDxOffs;
+    /* 0x22 */ signed short gsDisplayDyOffs;
+    /* 0x24 */ char *dataFileDir;
+    /* 0x28 */ unsigned char rootMenuFlag;
+    /* 0x2C */ ccSysMenu rootMenu;
+    /* 0x50 */ ccSysSubMenu systemMenu;
+    /* 0x78 */ ccSysMenuItemPush memmapMenuItem;
+    /* 0x94 */ ccSysMenuItemOnOff loadMenuItem;
+    /* 0xB0 */ ccSysMenuItemOnOff stillMenuItem;
+    /* 0xCC */ ccSysMenuItemSel memMenuItem;
+    /* 0xF0 */ ccSysSubMenu modelMenu;
+    /* 0x118 */ ccSysMenuItemOnOff bboxMenuItem;
+    /* 0x134 */ ccDrawPacket *sysPacket;
+    /* 0x140 */ ccLayer debugLayer;
+    /* 0x180 */ ccLayer stillLayer;
+    /* 0x1C0 */ _sceDmaTag *sendTagDMAOld;
+    /* 0x1C4 */ _sceDmaTag *sendTagDMA1;
+    /* 0x1C8 */ _sceDmaTag *rootTagDMA1;
+    /* 0x1D0 */ _sceDmaTag rootTagBuff[2][4];
+    /* 0x250 */ unsigned char stillFlag;
+    /* 0x251 */ unsigned char pMeterSW;
+    /* 0x252 */ unsigned char memStatusSW;
+    /* 0x253 */ unsigned char pad0[2];
+    /* 0x258 */ unsigned int spadCallAdrs;
+    /* 0x25C */ unsigned int spadAdrs;
+    /* 0x260 */ unsigned int spadWork;
+    /* 0x264 */ unsigned char spadSw;
+    /* 0x268 */ ccPad pad[2];
+    /* 0x350 */ int padfd;
+    /* 0x354 */ unsigned int tick;
+    /* 0x358 */ unsigned int count;
+    /* 0x35C */ ccFrameBuffer frameBuffer;
+    /* 0xBA8 */ unsigned int texBase;
+    /* 0xBAC */ unsigned int fbuffAdrs[2];
+    /* 0xBB4 */ unsigned int zbuffAdrs;
+    /* 0xBB8 */ unsigned int sbuffAdrs;
+    /* 0xBBC */ unsigned int buffEndAdrs;
+    /* 0xBC0 */ unsigned char fbuffType;
+    /* 0xBC1 */ unsigned char zbuffType;
+    /* 0xBC2 */ unsigned char sbuffType;
+    /* 0xBC3 */ unsigned char zbuffSw;
+    /* 0xBC4 */ unsigned char sbuffSw;
+    /* 0xBC5 */ unsigned char field;
+    /* 0xBC6 */ char pad1[2];
+    /* 0xBC8 */ unsigned long zbuf_1;
+    /* 0xBD0 */ unsigned short changeScreen_w;
+    /* 0xBD2 */ unsigned short changeScreen_h;
+    /* 0xBD4 */ signed char changeScreen_hf;
+    /* 0xBD5 */ unsigned char vblankMode;
+    /* 0xBD6 */ unsigned char harfMode;
+    /* 0xBD7 */ unsigned char noendThreadCnt;
+    /* 0xBD8 */ unsigned char page;
+    /* 0xBE0 */ sceGsDBuff db;
+    /* 0xE10 */ ccFSAAInfo fsaaInfo[2];
+    /* 0xE30 */ ccDrawPacket stillDL;
+};
+typedef char check_size_ccSystem[sizeof(ccSystem) == 0xe40 ? 1 : -1];
+
+extern ccSystem* ccSys;
+extern float ccDefAmbientColor[4];
+extern float ccDefLightColor[4];
+extern float ccDefBlackColor[4];
+
+void ccSetColor(float* vec, unsigned int col, float rate);
+
+#endif

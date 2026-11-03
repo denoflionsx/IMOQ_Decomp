@@ -8,6 +8,6 @@ typedef struct _sceDmaTag {  // size 0x10
     /* 0x03 */ unsigned char id;
     /* 0x04 */ struct _sceDmaTag* next;
     /* 0x08 */ unsigned int p[2];
-} sceDmaTag;
+} __attribute__((aligned(16))) sceDmaTag;  // the SDK's DMA tags are quadword aligned
 
 #endif
