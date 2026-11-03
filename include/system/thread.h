@@ -29,5 +29,6 @@ public:
 
 ccTscb* ccStartThread(void (*func)(void*), int pri, int size);
 void ccDeleteThread(ccTscb* tscb);
+void ccBreathThread(int cnt);
 
 #endif

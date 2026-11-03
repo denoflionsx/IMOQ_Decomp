@@ -149,7 +149,7 @@ def write_link_script(t, linked, out, asm_funcs=None):
     compiled object is too long, ld stops with "cannot move location counter
     backwards".
     """
-    repl, drop, vram = {}, set(), {}
+    repl, drop, vram, lead = {}, set(), {}, {}
     for p in pieces(t):
         if 'sec' not in p:
             if p['type'] == 'textbin':
@@ -171,6 +171,12 @@ def write_link_script(t, linked, out, asm_funcs=None):
                 repl[f'{p["obj"]}({p["sec"]});'] = parts
             else:
                 repl[f'{p["obj"]}({p["sec"]});'] = [f'build/{t}/link/{u}.o({p["mwsec"]});']
+            if p['type'] == 'asm' and p['mwsec'] == '.text':
+                # An overlay's first file starts with the `_<target>_text_start`
+                # label and padding: its code begins at its first real function.
+                funcs = [f for f in unit_functions(t, u) if not f.startswith(f'_{t}_')]
+                if funcs and funcs[0] != unit_functions(t, u)[0]:
+                    lead[f'{p["obj"]}({p["sec"]});'] = func_address(t, funcs[0])
             drop.add(p['obj'])
     vend = {}   # original end of each piece, padding included
     for p in pieces(t):
@@ -186,7 +192,7 @@ def write_link_script(t, linked, out, asm_funcs=None):
             base, after_compiled = None, None  # new output section
         if base is None and (key in vram or key in repl):
             base = vram[key]  # first real piece = the section's original start
-        if key in vram and after_compiled is not None and key.split('(', 1)[0] not in drop:
+        if key in vram and after_compiled is not None and (key in repl or key.split('(', 1)[0] not in drop):
             # any piece after a compiled one, compiled or not, at its original address
             lines.append(f'{indent}. = 0x{vram[key] - base:X}; /* 0x{vram[key]:X}: after a compiled object */\n')
             after_compiled = None
@@ -196,6 +202,8 @@ def write_link_script(t, linked, out, asm_funcs=None):
             after_compiled = None
         if key in repl:
             line = ''.join(f'{indent}{r}\n' for r in repl[key])
+            if key in lead:
+                line = f'{indent}. = 0x{lead[key] - base:X}; /* 0x{lead[key]:X}: first function */\n' + line
             after_compiled = vend[key]
         elif key.split('(', 1)[0] in drop:
             continue  # splat lists every object once per section; the asm piece is gone
