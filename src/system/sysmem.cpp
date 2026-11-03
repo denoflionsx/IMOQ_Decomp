@@ -1,9 +1,9 @@
 // D:\usr\RpgUS\prog\system\sysmem.cpp
 // Heap allocator: one malloc'd arena split into blocks (ccHeap headers),
 // with free gaps tracked in size-bucketed lists (ccHeapFree::freeTbl).
-// Status: 11 of 13 functions match. ccHeap::InitFirst and _ccMalloc are
-// marked NONMATCHING (same instructions, different register allocation and
-// scheduling), so the file is not linked from C++ yet.
+// Status: 12 of 13 functions match. ccHeap::InitFirst is marked NONMATCHING
+// (same instructions, different register allocation and scheduling), so the
+// file is not linked from C++ yet.
 
 #include "system/sysmem.h"
 
@@ -149,8 +149,9 @@ void ccHeapFree::AddTbl(unsigned int l_size)
     ltop->before = &list;
 }
 
-// NONMATCHING: same instructions, but `free` and `now` get different
-// registers (the original keeps free in $s1 throughout).
+// Both "out of memory" paths share one halt: the top-down path jumps into the
+// bottom-up path's error block (goto halt). That shared path is what makes the
+// compiler keep `free` in one register, so it is needed to match.
 // flag & 2: allocate from the top of the arena; flag & 1: return 0 instead
 // of halting when out of memory.
 static void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int flag)
@@ -167,10 +168,10 @@ static void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int 
     dif = DIntr();
     size = (align + 0x1F + size) & ~0xF;
     if (!(flag & 2)) {
-        free = ccHeapFree::SearchFree(size);
-        if (free == 0) {
+        if ((free = ccHeapFree::SearchFree(size)) == 0) {
             if (dif) EIntr();
             if (flag & 1) return 0;
+        halt:
             ccHalt();
         }
         before = free->heap;
@@ -200,7 +201,7 @@ static void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int 
         if ((unsigned int)now < ccHeap::useEnd) {
             if (dif) EIntr();
             if (flag & 1) return 0;
-            ccHalt();
+            goto halt;
         }
     }
     if (align) {

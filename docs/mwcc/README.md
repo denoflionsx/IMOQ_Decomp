@@ -69,7 +69,7 @@ What this means when matching:
 - **If ours keeps them apart and the original merges them:** the overlap in our code shouldn't be there, or one variable's assignments should be independent.
 - **Declaration order didn't change which copies merge** in experiments (`build/exp`), but it does change which physical register each value gets. That's why reordering declarations fixed `AddTbl` and `ccMemReduce`. Try `tools/permute_decls.py` for register-*choice* differences, and rethink the data flow for *merge* differences.
 
-Example: in `_ccMalloc` the original keeps `free` in `$s1` throughout and `now` in `$s2`. `free` is reassigned (`free = now + size`) while `now` is live, so in the original those assignments must form one connected live range. Our version lets the compiler split `free`, and the pieces get merged into `now`.
+Example: in `_ccMalloc` the original keeps `free` in `$s1` throughout and `now` in `$s2`, while a straightforward rewrite let the compiler split `free` and merge a piece into `now`. The fix was a source shape that connects `free`'s assignments. The top-down search's "out of memory" path jumps (`goto halt`) into the bottom-up path's halt block, which then falls through into code that uses `free`. With that in place the register allocation matched exactly; the last two instructions came from assigning `SearchFree`'s result inside the `if` condition.
 
 ## Opcode table
 
