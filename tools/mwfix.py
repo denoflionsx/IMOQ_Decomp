@@ -25,7 +25,12 @@ sections are made absolute at the given address instead. That covers file-local
 data another target holds: every DESKTOP file has its own static STR_NAME in
 main's .sdata, so the name alone can't be resolved.
 
-Usage: mwfix.py [--globalize-funcs] [--extern-section NAME ...] [--abs-syms FILE] <in.o> <out.o>
+With --name-text-sections, each function's .text section (MWCC gives every
+function its own) is renamed .text.<function>, so the link script can put
+compiled functions and INCLUDE_ASM functions in their original order.
+
+Usage: mwfix.py [--globalize-funcs] [--extern-section NAME ...] [--abs-syms FILE]
+                [--name-text-sections] <in.o> <out.o>
 """
 import os, struct, subprocess, sys, tempfile
 
@@ -105,8 +110,45 @@ def extern_sections(d, names, abs_syms):
     return sorted({secname[i] for i in targets})
 
 
+def name_text_sections(d):
+    """Rename every .text section (and its .rel section) after the function
+    that starts it. Appends a new section-name table to the file."""
+    shoff, = struct.unpack_from('<I', d, 0x20)
+    shentsize, shnum, shstrndx = struct.unpack_from('<HHH', d, 0x2e)
+    sh = [list(struct.unpack_from('<10I', d, shoff + i * shentsize)) for i in range(shnum)]
+    strs = sh[shstrndx][4]
+    secname = [d[strs + s[0]:d.index(b'\0', strs + s[0])].decode('latin1') for s in sh]
+    func_at = {}
+    for s in sh:
+        if s[1] != 2:  # SHT_SYMTAB
+            continue
+        strtab = sh[s[6]][4]
+        for j in range(s[5] // 16):
+            no, val, size, info, other, shndx = struct.unpack_from('<IIIBBH', d, s[4] + j * 16)
+            if info & 0xf == STT_FUNC and val == 0 and shndx < shnum:
+                func_at[shndx] = d[strtab + no:d.index(b'\0', strtab + no)].decode('latin1')
+    new = {}
+    for i, n in enumerate(secname):
+        if n == '.text' and i in func_at:
+            new[i] = f'.text.{func_at[i]}'
+    for i, s in enumerate(sh):
+        if s[1] == 9 and s[7] in new:  # SHT_REL for a renamed section
+            new[i] = '.rel' + new[s[7]]
+    table = bytearray(b'\0')
+    for i, s in enumerate(sh):
+        name = new.get(i, secname[i])
+        s[0] = len(table)
+        table += name.encode('latin1') + b'\0'
+    sh[shstrndx][4], sh[shstrndx][5] = len(d), len(table)
+    d += table
+    for i, s in enumerate(sh):
+        struct.pack_into('<10I', d, shoff + i * shentsize, *s)
+
+
 def main():
     args = sys.argv[1:]
+    name_text = '--name-text-sections' in args
+    args = [a for a in args if a != '--name-text-sections']
     globalize = '--globalize-funcs' in args
     args = [a for a in args if a != '--globalize-funcs']
     externs = []
@@ -127,6 +169,8 @@ def main():
     assert d[:4] == b'\x7fELF' and d[4] == 1 and d[5] == 1, 'expected a 32-bit little-endian ELF'
     fix(d)
     gone = extern_sections(d, externs, abs_syms) if externs else []
+    if name_text:
+        name_text_sections(d)
     open(dst, 'wb').write(d)
     if gone:
         cmd = ['mips-linux-gnu-objcopy']

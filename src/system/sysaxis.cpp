@@ -1,8 +1,10 @@
 // D:\usr\RpgUS\prog\system\sysaxis.cpp
 // Rotation matrices <-> axis and angle (a = {x, y, z, angle}).
-// Status: 3 of 4 functions match (EigenVector is NONMATCHING), so the file is
-// not linked from C++ yet.
+// Status: 3 of 4 functions match; EigenVector is linked from its original
+// assembly (INCLUDE_ASM) until it does.
 
+#include "system/sysaxis.h"
+#include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"
 
@@ -19,6 +21,7 @@
 // operand order, local order, flags, compiler build, fabs forms, inline
 // helpers (with or without reassigned parameters) or array-access spellings;
 // the permuter found nothing in 21,000 tries.
+#ifdef NON_MATCHING
 int EigenVector(float* t, float* v0, float (*m)[4])
 {
     float me[4][4];
@@ -54,6 +57,9 @@ int EigenVector(float* t, float* v0, float (*m)[4])
     sceVu0Normalize(t, nv);
     return maxf < 1e-11f ? -1 : 1;
 }
+#else
+INCLUDE_ASM("asm/nonmatchings/system/sysaxis/EigenVector__FPfPfPA4_f.s")
+#endif
 
 // Build an orthonormal basis with ev and t as its first two columns.
 void EigenVec2Mat(float (*smat)[4], float* ev, float* t)
