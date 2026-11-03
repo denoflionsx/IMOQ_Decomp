@@ -1,3 +1,8 @@
 splat64[mips]==0.50.1
 spimdisasm==1.42.4
 ninja
+# asm-differ (tools/asmdiff.py)
+colorama
+watchdog
+levenshtein
+cxxfilt

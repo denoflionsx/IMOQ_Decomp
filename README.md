@@ -104,9 +104,10 @@ A successful build writes `main: OK (matches orig/main.bin)` and the same for ea
    - the assembly: `asm/<target>/<unit>.s` (and `asm/<target>/data/<unit>.*.s` for its data);
    - the debug-info dump `docs/dwarf/<unit>.h`: the classes it uses with member offsets, the globals it defines and uses, and every function's exact signature with its parameter and local variable names and registers. Matching usually depends on using the real types and declaring locals the way the original did. `docs/dwarf/types.h` has every named type once.
 2. Re-run `configure.py`. Every file in `src/` is compiled with the game's compiler and gets an objdiff unit.
-3. Compare. Either:
-   - open `tools/bin/objdiff.exe` in the repo root (it reads `objdiff.json` and rebuilds through WSL), or
-   - run `python3 tools/matchfunc.py build/main/src/<unit>.o --show` for a quick side-by-side of each function against the original.
+3. Compare. Any of:
+   - **asm-differ**, for working on one function: `.venv/bin/python tools/asmdiff.py <mangled name> -mw`. It rebuilds the object (`-m`) and re-diffs whenever a source file changes (`-w`). Rows are aligned; `r` marks register-only differences, `i` immediate/symbol differences, `<`/`>` missing or extra instructions. `CURRENT (0)` means the function matches. Settings are in `diff_settings.py`.
+   - **objdiff**: open `tools/bin/objdiff.exe` in the repo root (it reads `objdiff.json` and rebuilds through WSL).
+   - **`tools/matchfunc.py build/main/src/<unit>.o`** for a quick yes/no on every function in a file. Its `--show` view compares position by position without realigning, so one inserted instruction makes everything after it look different. Use asm-differ or objdiff to see what really changed.
 4. If the code is right but scheduling or register use differs, try other optimization levels for the file in `config/units.txt` (`-O4,p` is the default; `-O2` turns scheduling off).
    What has made functions match so far:
    - **Declaration order of locals.** MWCC's register allocator follows it, and the debug info seems to list locals in *reverse* declaration order. `tools/permute_decls.py <file.cpp> <mangled name>` tries every order of the declarations marked `// @perm` and reports the best (120 orders take about a minute).
@@ -151,7 +152,8 @@ asm/, assets/, build/, orig/, tools/bin/   generated, game data or downloaded to
 - `tools/filemap.py`: recovers the object order and per-object data layout.
 - `tools/gen_configs.py <elf> [targets]`: writes `config/<target>.yaml` and `docs/<target>_split.txt` from that layout. Edit the generator, not the yaml.
 - `tools/bindiff.py`: shows differing ranges between two binaries and the object each falls in.
-- `tools/matchfunc.py <obj> [--show]`: compares each function in a compiled object with the original, ignoring relocated fields.
+- `tools/matchfunc.py <obj> [--show]`: compares each function in a compiled object with the original, ignoring relocated fields (position by position).
+- `tools/asmdiff.py <function> [diff.py options]`: runs asm-differ on the function's compiled object against its original (`build/<target>/target/<unit>.o`).
 - `tools/dwarfdump.py <elf>`: writes `docs/dwarf/` (run automatically by `configure.py` when missing; not committed). Notes on what MWCC's DWARF 1.1 does and doesn't record:
   - `const`/`volatile` and unnamed parameters are missing, so signatures come from the demangled symbol name, with parameter names from the debug info. A `// debug info names:` note marks functions where the counts differ.
   - Register 2 on a parameter means "still in its argument register"; vendor opcode `0x80` is a float register; fundamental type `0xa510` is the 128-bit `u_long128`.

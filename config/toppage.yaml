@@ -14,7 +14,7 @@ options:
   src_path: src
   build_path: build
   ld_script_path: build/toppage.ld
-  symbol_addrs_path: [config/symbol_addrs_toppage.txt, config/symbol_addrs_main.txt]
+  symbol_addrs_path: [config/symbol_addrs_toppage.txt, config/symbol_addrs_main.txt, config/symbol_addrs_extra.txt]
   undefined_funcs_auto_path: build/undefined_funcs_auto_toppage.txt
   undefined_syms_auto_path: build/undefined_syms_auto_toppage.txt
 

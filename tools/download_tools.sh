@@ -5,6 +5,7 @@
 #   mwcps2-3.0-011126     CodeWarrior PS2 3.0 (Nov 2001), matches identically so far; kept for comparison
 #   wibo                  runs the Win32 compiler on Linux/WSL
 #   objdiff-cli           diffs and progress reports (the GUI for Windows is optional)
+#   asm-differ            interactive per-function diffs (tools/asmdiff.py)
 set -e
 cd "$(dirname "$0")/bin" 2>/dev/null || { mkdir -p "$(dirname "$0")/bin"; cd "$(dirname "$0")/bin"; }
 
@@ -19,6 +20,10 @@ done
 [ -f objdiff-cli ] || curl -sSL -o objdiff-cli https://github.com/encounter/objdiff/releases/download/v3.8.3/objdiff-cli-linux-x86_64
 if [ "$1" = "--gui" ] && [ ! -f objdiff.exe ]; then
     curl -sSL -o objdiff.exe https://github.com/encounter/objdiff/releases/download/v3.8.3/objdiff-windows-x86_64.exe
+fi
+if [ ! -d asm-differ ]; then
+    git clone -q https://github.com/simonlindholm/asm-differ asm-differ
+    git -C asm-differ checkout -q 0dd09af
 fi
 chmod +x wibo objdiff-cli
 echo "tools ready in tools/bin"
