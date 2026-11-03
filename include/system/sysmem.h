@@ -5,12 +5,11 @@
 
 #include "types.h"
 
-class ccHeap {  // size 0x10
+class ccHeap {
 public:
     /* 0x00 */ ccHeap* before;
     /* 0x04 */ ccHeap* next;
     /* 0x08 */ unsigned int size;
-    /* 0x0C */ unsigned int unkC;  // not in the debug info; the class is 0x10 bytes
 
     static void InitFirst();
 
@@ -21,20 +20,41 @@ public:
     static unsigned int useEndB;
     static unsigned int useMax;
     static unsigned int useSize;
-};
+} /* sizeof = 0x10 */ __attribute__((aligned(16)));
 
-class ccHeapFreeList2 {  // size 0x8
+class ccHeapFreeList2 {
 public:
     /* 0x00 */ ccHeapFreeList2* next;
     /* 0x04 */ ccHeapFreeList2* before;
 
     // Empty list: both links point at the head itself.
     void Init() { before = this; next = this; }
-};
+
+    void Remove() {
+        if (this != next) {
+            next->before = before;
+            before->next = next;
+        }
+    }
+
+    void Insert_After(ccHeapFreeList2* entry) {
+        next = entry->next;
+        before = entry;
+        entry->next->before = this;
+        entry->next = this;
+    }
+
+    void Insert_Before(ccHeapFreeList2* entry) {
+        next = entry;
+        before = entry->before;
+        entry->before->next = this;
+        entry->before = this;
+    }
+} /* sizeof = 0x08 */;
 
 // A free block: linked into freeTbl by size (16-byte buckets below 4 KB,
 // one sorted list above).
-class ccHeapFree {  // size 0x10
+class ccHeapFree {
 public:
     /* 0x00 */ ccHeapFreeList2 list;
     /* 0x08 */ ccHeap* heap;
@@ -48,7 +68,7 @@ public:
     static void InitTbl() {
         for (int i = 0; i < 257; i++) freeTbl[i].Init();
     }
-};
+} /* sizeof = 0x10 */;
 
 void* ccMalloc(unsigned int size);
 void* ccMallocB(unsigned int size);
