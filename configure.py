@@ -313,7 +313,11 @@ def write_ninja(out, units):
              '${cross}as $asflags -o $out - && ${cross}objcopy $realign $out\n  description = BIN $in\n\n')
     # mwfix retypes MWCC's vendor debug sections so binutils accepts the object;
     # the untouched compiler output is kept next to it as .raw.o.
-    w.append('rule mwcc\n  command = MWCIncludes=include $wibo $mwcc $mwccflags $opt -o $raw $in'
+    # tools/mwcc_warmup.cpp is compiled first in the same run, as the game's
+    # files were compiled many per run (see that file); its object is dropped.
+    w.append('rule mwcc\n  command = d=$raw.dir && rm -rf $$d && mkdir -p $$d && '
+             'MWCIncludes=include $wibo $mwcc $mwccflags $opt -o $$d tools/mwcc_warmup.cpp $in'
+             ' && n=$$(basename $in) && mv $$d/$${n%.*}.o $raw && rm -rf $$d'
              ' && python3 tools/mwfix.py $raw $out\n  description = MWCC $in\n\n')
     # objdiff target: all pieces of one original file in one object, with MWCC's
     # section names and the real (unsanitized) symbol names.
@@ -380,7 +384,7 @@ def write_ninja(out, units):
                 # With INCLUDE_ASM functions, objdiff's copy is built with their C
                 # attempts (NON_MATCHING) and the linked copy without them.
                 bopt = opt + (' -DNON_MATCHING' if incl else '')
-                w.append(f'build {base} | {raw}: mwcc {src} | tools/mwfix.py {headers}\n  opt = {bopt}\n  raw = {raw}\n')
+                w.append(f'build {base} | {raw}: mwcc {src} | tools/mwfix.py tools/mwcc_warmup.cpp {headers}\n  opt = {bopt}\n  raw = {raw}\n')
                 od['base_path'] = base
                 od_objs.append(base)
                 od['metadata']['source_path'] = src
@@ -407,7 +411,7 @@ def write_ninja(out, units):
                     if incl:
                         src_obj = f'build/{t}/match/{unit}.o'
                         mraw = src_obj[:-2] + '.raw.o'
-                        w.append(f'build {src_obj} | {mraw}: mwcc {src} | tools/mwfix.py {headers}\n'
+                        w.append(f'build {src_obj} | {mraw}: mwcc {src} | tools/mwfix.py tools/mwcc_warmup.cpp {headers}\n'
                                  f'  opt = {opt}\n  raw = {mraw}\n')
                         names_tsv = f'config/symbol_addrs_{t}.names.tsv' + \
                             ('' if t == 'main' else ' config/symbol_addrs_main.names.tsv')

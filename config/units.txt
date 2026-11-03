@@ -30,21 +30,21 @@ main:source/mwUtils_PS2 link  -O2
 gcmn:source/area       link   -O2,p -inline auto
 gcmn:source/roottown   link   -O2,p -inline auto
 gcmn:source/party      link   -O2,p -inline auto
-gcmn:source/fellow01   diff   -O2
-gcmn:source/fellow02   diff   -O2
-gcmn:source/fellow03   diff   -O2
-gcmn:source/fellow04   diff   -O2
-gcmn:source/fellow05   diff   -O2
-gcmn:source/fellow06   diff   -O2
-gcmn:source/fellow07   diff   -O2
-gcmn:source/fellow08   diff   -O2
-gcmn:source/fellow09   diff   -O2
-gcmn:source/fellow10   diff   -O2
-gcmn:source/fellow11   diff   -O2
-gcmn:source/fellow12   diff   -O2
-gcmn:source/fellow13   diff   -O2
-gcmn:source/fellow14   diff   -O2
-gcmn:source/fellow15   diff   -O2
-gcmn:source/fellow16   diff   -O2
-gcmn:source/fellow17   diff   -O2
+gcmn:source/fellow01   link   -O2,p -inline auto
+gcmn:source/fellow02   link   -O2,p -inline auto
+gcmn:source/fellow03   link   -O2,p -inline auto
+gcmn:source/fellow04   link   -O2,p -inline auto
+gcmn:source/fellow05   link   -O2,p -inline auto
+gcmn:source/fellow06   link   -O2,p -inline auto
+gcmn:source/fellow07   link   -O2,p -inline auto
+gcmn:source/fellow08   link   -O2,p -inline auto
+gcmn:source/fellow09   link   -O2,p -inline auto
+gcmn:source/fellow10   link   -O2,p -inline auto
+gcmn:source/fellow11   link   -O2,p -inline auto
+gcmn:source/fellow12   link   -O2,p -inline auto
+gcmn:source/fellow13   link   -O2,p -inline auto
+gcmn:source/fellow14   link   -O2,p -inline auto
+gcmn:source/fellow15   link   -O2,p -inline auto
+gcmn:source/fellow16   link   -O2,p -inline auto
+gcmn:source/fellow17   link   -O2,p -inline auto
 demo:source/demo        link   -O2,p -inline auto

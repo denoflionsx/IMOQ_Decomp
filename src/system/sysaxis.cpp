@@ -1,10 +1,7 @@
 // D:\usr\RpgUS\prog\system\sysaxis.cpp
 // Rotation matrices <-> axis and angle (a = {x, y, z, angle}).
-// Status: 3 of 4 functions match; EigenVector is linked from its original
-// assembly (INCLUDE_ASM) until it does.
 
 #include "system/sysaxis.h"
-#include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"
 
@@ -12,16 +9,8 @@
 // null vector of m - I. It is the cross product of two rows of m - I, picked
 // by the largest 2x2 cofactor. Returns -1 when m - I is too close to zero
 // (no usable axis), else 1.
-// NONMATCHING: 15 instructions differ, all register choices in the cofactor's
-// index temporaries: every one sits two registers higher in the game ($a2 $a3
-// $t0 for our $a0 $a1 $a2; $v0/$v1 agree). The allocator gives each value the
-// lowest free register (docs/mwcc/regalloc.md), so in the game two values
-// coloured earlier held $a0/$a1 across the whole index calculation, yet no
-// instruction there uses them: they were removed after allocation. Not
-// operand order, local order, flags, compiler build, fabs forms, inline
-// helpers (with or without reassigned parameters) or array-access spellings;
-// the permuter found nothing in 21,000 tries.
-#ifdef NON_MATCHING
+// Its register choices match only with the compiler state left by earlier
+// double arithmetic in the same compiler run (tools/mwcc_warmup.cpp).
 int EigenVector(float* t, float* v0, float (*m)[4])
 {
     float me[4][4];
@@ -57,9 +46,6 @@ int EigenVector(float* t, float* v0, float (*m)[4])
     sceVu0Normalize(t, nv);
     return maxf < 1e-11f ? -1 : 1;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/system/sysaxis/EigenVector__FPfPfPA4_f.s")
-#endif
 
 // Build an orthonormal basis with ev and t as its first two columns.
 void EigenVec2Mat(float (*smat)[4], float* ev, float* t)

@@ -1,9 +1,5 @@
 // D:\usr\RpgUS\prog\source\fellow06.cpp
 // Party member 6: a ccFellow with its own animations, run by its own thread.
-// Status: 2 of 4 functions match (ccThFellow06 and the constructor are
-// NONMATCHING), so the file is not linked yet. INCLUDE_ASM doesn't help here:
-// ccThFellow06 owns the "SPC_06" literal and the constructor reads the
-// file-static fellowAnimTbl, which a separate assembly object can't reach.
 
 #include "source/spcchar.h"
 #include "system/thread.h"
@@ -42,9 +38,6 @@ static ccFellow06* fw;
 
 void ccThFellow06Delete(void*);
 
-// NONMATCHING: the game has one more nop at the loop exit (before reading
-// fw->SpcListNum). Loop shapes, other uses of cmd (the debug info shows it was
-// used), an inline exit test and re-reading fw after the loop don't produce it.
 void ccThFellow06(void* data)
 {
     ccTscb* tsm;
@@ -92,13 +85,10 @@ void ccThFellow06Delete(void*)
     }
 }
 
-// NONMATCHING: the game keeps a copy of `this` in $s0 for the ccFellow vtable
-// store after the ccSpcChar() call (listNum in $s1); ours reloads `this` from
-// its stack slot. ccFellow's constructor written implicit, empty inline, inline
-// outside the class or with a base initializer all compile the same.
 ccFellow06::ccFellow06(int listNum)
 {
     SetBaseParam(ccGetCharParam(6));
     SpcListNum = listNum;
-    Initialize(fellowAnimTbl);
+    // The cast makes the table load before `this`, as in the game.
+    Initialize((char**)fellowAnimTbl);
 }

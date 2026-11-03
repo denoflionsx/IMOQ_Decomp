@@ -1,9 +1,5 @@
 // D:\usr\RpgUS\prog\source\fellow01.cpp
 // Party member 1: a ccFellow with its own animations, run by its own thread.
-// Status: 2 of 4 functions match (ccThFellow01 and the constructor are
-// NONMATCHING), so the file is not linked yet. INCLUDE_ASM doesn't help here:
-// ccThFellow01 owns the "SPC_01" literal and the constructor reads the
-// file-static fellowAnimTbl, which a separate assembly object can't reach.
 
 #include "source/spcchar.h"
 #include "system/thread.h"
@@ -14,37 +10,34 @@ public:
 };
 
 static char* fellowAnimTbl[22] = {
-    "ANM_cwm2nut0",
-    "ANM_cwm2nut1",
-    "ANM_cwm2nut2",
-    "ANM_cwm2nut3",
-    "ANM_cwm2nut4",
-    "ANM_cwm2run0",
-    "ANM_cwm2wal0",
-    "ANM_cwm2dmg0",
-    "ANM_cwm2dmg1",
-    "ANM_cwm2dwn0",
-    "ANM_cwm2dwn0",
-    "ANM_cwm2nut2",
-    "ANM_cwm2nut2",
-    "ANM_cwm2nut2",
-    "ANM_cwm2nut2",
-    "ANM_cwm2atc0",
-    "ANM_cwm2atc1",
-    "ANM_cwm2mag0",
-    "ANM_cwm2mag1",
-    "ANM_cwm2mag2",
-    "ANM_cwm2mag3",
-    "ANM_cwm2mag3",
+    "ANM_cbu3nut0",
+    "ANM_cbu3nut1",
+    "ANM_cbu3nut2",
+    "ANM_cbu3nut3",
+    "ANM_cbu3nut4",
+    "ANM_cbu3run0",
+    "ANM_cbu3wal0",
+    "ANM_cbu3dmg0",
+    "ANM_cbu3dmg1",
+    "ANM_cbu3dwn0",
+    "ANM_cbu3dwn0",
+    "ANM_cbu3nut2",
+    "ANM_cbu3nut2",
+    "ANM_cbu3nut2",
+    "ANM_cbu3nut2",
+    "ANM_cbu3atc0",
+    "ANM_cbu3atc1",
+    "ANM_cbu3mag0",
+    "ANM_cbu3mag1",
+    "ANM_cbu3ski2",
+    "ANM_cbu3ski3",
+    "ANM_cbu3ski4",
 };
 
 static ccFellow01* fw;
 
 void ccThFellow01Delete(void*);
 
-// NONMATCHING: the game has one more nop at the loop exit (before reading
-// fw->SpcListNum). Loop shapes, other uses of cmd (the debug info shows it was
-// used), an inline exit test and re-reading fw after the loop don't produce it.
 void ccThFellow01(void* data)
 {
     ccTscb* tsm;
@@ -92,13 +85,10 @@ void ccThFellow01Delete(void*)
     }
 }
 
-// NONMATCHING: the game keeps a copy of `this` in $s0 for the ccFellow vtable
-// store after the ccSpcChar() call (listNum in $s1); ours reloads `this` from
-// its stack slot. ccFellow's constructor written implicit, empty inline, inline
-// outside the class or with a base initializer all compile the same.
 ccFellow01::ccFellow01(int listNum)
 {
     SetBaseParam(ccGetCharParam(1));
     SpcListNum = listNum;
-    Initialize(fellowAnimTbl);
+    // The cast makes the table load before `this`, as in the game.
+    Initialize((char**)fellowAnimTbl);
 }

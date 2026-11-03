@@ -1,8 +1,7 @@
 /* D:\usr\RpgUS\prog\source\mwUtils_PS2.c
    Startup helpers: start the C++ runtime, read whole files from the disc and
-   load overlays (DATA/*.PRG). mwLoadOverlay is still its original assembly. */
+   load overlays (DATA/*.PRG). */
 
-#include "include_asm.h"
 #include "mwUtils_PS2.h"
 #include "sifdev.h"
 #include "eekernel.h"
@@ -47,33 +46,26 @@ int mwBload(char* pFilePath, void* pAddress)
 
 /* Load an overlay: read it, clear its .bss (size at header+0x14) and run its
    static initializers (table at header+0x18..0x1C). Returns 1 on success. */
-#ifdef NON_MATCHING
-/* NONMATCHING: $s2 and $s3 are swapped. The game keeps the header pointer in a
-   compiler copy ($s2, created after pAddress) and advances pAddress ($s3) for
-   memset; reusing pFilePath for the copy gives the right code with the two
-   registers the other way round. Other spellings of the header reads and the
-   memset target let the compiler drop the copy. */
+/* The code matches. The game's debug info has no `hdr`: the original kept the
+   header pointer in some other way that also hides it from the debug info. */
 int mwLoadOverlay(char* pFilePath, void* pAddress)
 {
     int size;
     int result;
+    int* hdr;
 
     result = 0;
     size = mwBload(pFilePath, pAddress);
     if (size > 0) {
-        pFilePath = (char*)pAddress;
-        result = ((int*)pAddress)[5];
+        hdr = (int*)pAddress;
+        result = hdr[5];
         FlushCache(2);
         if (result) {
             pAddress = (char*)pAddress + size;
             memset(pAddress, 0, result);
         }
-        __initialize_cpp_rts((void (**)(void))((int*)pFilePath)[6],
-                             (void (**)(void))((int*)pFilePath)[7], 0, 0);
+        __initialize_cpp_rts((void (**)(void))hdr[6], (void (**)(void))hdr[7], 0, 0);
         result = 1;
     }
     return result;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/mwUtils_PS2/mwLoadOverlay.s")
-#endif

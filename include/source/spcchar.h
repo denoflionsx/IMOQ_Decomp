@@ -70,6 +70,7 @@ public:
     /* 0x1F0 */ ccTscb *tptr;
 
     ccSpcChar();
+    ~ccSpcChar();
     virtual int CheckAction(int actType);
     virtual void Brains();
     virtual void Move();
