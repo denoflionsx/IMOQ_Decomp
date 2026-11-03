@@ -126,6 +126,10 @@ public:
     /* 0x8430 */ char strWinMode;
     /* 0x8431 */ char cameraMode;
     /* 0x8432 */ char reserved[250];
+
+    void NewGame(int f);  // source/sdmng.cpp
+    void LoadGame();
+    void ConvGame();
 };
 typedef char check_size_ccSaveData[sizeof(ccSaveData) == 0x8530 ? 1 : -1];
 
