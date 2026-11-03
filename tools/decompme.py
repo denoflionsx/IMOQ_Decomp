@@ -17,7 +17,6 @@ import argparse, glob, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 
-FLAGS_DEFAULT = '-O4,p -Cpp_exceptions off'
 COMPILER = 'mwcps2-3.0.1-020123'
 
 
@@ -141,8 +140,9 @@ def main():
         open(os.path.join(out, 'source.cpp'), 'w', newline='\n').write(mine)
 
     # Optimization from config/units.txt (default -O4,p) plus the project's base flags.
+    # -lang c++: decomp.me saves the code as .c files, which would compile as C.
     opt = load_units().get(f'{a.target}:{unit}', '')
-    flags = (opt if opt.startswith('-O') else '-O4,p') + ' -Cpp_exceptions off'
+    flags = (opt if opt.startswith('-O') else '-O4,p') + ' -Cpp_exceptions off -str readonly -lang c++'
     readme = f'''decomp.me scratch for {a.func}
 
   Platform:        PlayStation 2

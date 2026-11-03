@@ -53,6 +53,8 @@ A sum-loop probe produced 60 bytes with `-O4` and 280 bytes with `-O4,p`, includ
 
 ## Register allocation
 
+A step-by-step description with the target's register tables and probe results is in [regalloc.md](regalloc.md).
+
 The allocator works by register class (`0x4AF340`): build/coalesce the interference graph, simplify it, select physical registers, then rewrite spills and retry if selection fails.
 
 - **Coalescing:** interfering values cannot merge. For an eligible copy, the higher virtual-register representative merges into the lower one (`0x4A6DF1–0x4A6E6B`). Register zero and a special trailing-call-operand constraint set restrict merging; this does not cover every call argument or return operand.
