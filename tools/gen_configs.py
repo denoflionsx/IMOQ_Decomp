@@ -130,6 +130,7 @@ def gen_main(L):
     W.sinit('main', 0x375970)
     W.sub(0x375970, 'data', 'static_init', 0x3759A0)
     W.runs(data['.vtables'], sec_end['.vtables'], W.sub, 'data', '.vt')
+    W.sub(0x377AF0, 'sdata', 'linker_data', 0x377B00)  # see filemap.MAIN_SPECIAL
     W.runs(data['.sdata'], sec_end['.sdata'], W.sub, 'sdata')
     W.runs(data['.sbss'], sec_end['.sbss'], W.bss, 'sbss')
     W.runs(data['.bss'], sec_end['.bss'], W.bss, 'bss')

@@ -37,7 +37,7 @@ MAIN_DATA_SECTIONS = [
     ('.data', 0x2F7200, 0x348480),
     ('.rodata', 0x348480, 0x375100),
     ('.vtables', 0x3759A0, 0x377AF0),
-    ('.sdata', 0x377AF0, 0x378880),
+    ('.sdata', 0x377B00, 0x378880),
     ('.sbss', 0x378880, 0x378E80),
     ('.bss', 0x378E80, 0x400780),
 ]
@@ -52,6 +52,9 @@ MAIN_SPECIAL = [
     ('.sinit', 0x375100, 0x375970),     # __sinit_<file> static initializers
     ('.ctors', 0x375970, 0x3759A0),     # __static_init table
     ('.common', 0x400780, 0x400800),    # common symbols (errno, ...)
+    # Linker-made words before .sdata (0x00100000, 0x00400800) between the empty
+    # exception table and __data_end, then padding. Nothing refers to them.
+    ('.linker_data', 0x377AF0, 0x377B00),
 ]
 
 

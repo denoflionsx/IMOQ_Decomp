@@ -2,11 +2,15 @@
 #ifndef MATH_H
 #define MATH_H
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 double fabs(double x);
 double atan2(double y, double x);
 float sinf(float x);
 float cosf(float x);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

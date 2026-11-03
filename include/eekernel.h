@@ -12,13 +12,18 @@ struct SemaParam {  // size 0x18
     /* 0x14 */ unsigned int option;
 };
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 int CreateSema(struct SemaParam* param);
 int DeleteSema(int sema);
 int SignalSema(int sema);
 int WaitSema(int sema);
 int DIntr(void);
 int EIntr(void);
+void FlushCache(int operation);
+#ifdef __cplusplus
 }
+#endif
 
 #endif
