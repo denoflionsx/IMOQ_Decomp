@@ -3,11 +3,7 @@
 #ifndef HTMLTBL_H
 #define HTMLTBL_H
 
-class ccFileList {  // size 0x8
-public:
-    /* 0x0 */ int category;   // -1 ends a list
-    /* 0x4 */ char* name;
-};
+#include "source/filelist.h"
 
 class HtmlData {  // size 0x1c
 public:
