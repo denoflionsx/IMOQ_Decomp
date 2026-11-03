@@ -162,6 +162,7 @@ asm/, assets/, build/, orig/, tools/bin/   generated, game data or downloaded to
 - `tools/mwfix.py`, `tools/unsanitize.py`: object fix-ups used by the build (see above).
 - `tools/permute_decls.py`: brute-forces the declaration order of a function's locals (see Decompiling).
 - Compiler internals: [docs/mwcc/README.md](docs/mwcc/README.md) covers what disassembling `mwccps2.exe` showed (pass order, all pragmas, NOP insertion rules, how register coalescing decides, opcode latencies) and the tools for it (`tools/try_pragmas.py`, `tools/mwcc_opcodes.py`, `tools/pe_strings.py`, `tools/pe_xref.py`).
+- `tools/decompme.py <function>`: writes a decomp.me scratch bundle to `build/decompme/<function>/` (target asm, self-contained context, current source, compiler and flags). decomp.me also has `mwcps2-3.0.3-020716`, a build closer to the game's date that the project hasn't been able to test locally.
 - `tools/download_tools.sh`: fetches the pinned compiler, wibo and objdiff releases.
 
 Build notes: the assembler runs with `-march=r5900 -mabi=o64` (o32 register names with 64-bit registers). GAS forces 16-byte section alignment, but the original objects are packed tighter, so each assembled piece gets the alignment of its original address, capped at 16.
