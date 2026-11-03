@@ -112,6 +112,7 @@ A successful build writes `main: OK (matches orig/main.bin)` and the same for ea
    - **Declaration order of locals.** MWCC's register allocator follows it, and the debug info seems to list locals in *reverse* declaration order. `tools/permute_decls.py <file.cpp> <mangled name>` tries every order of the declarations marked `// @perm` and reports the best (120 orders take about a minute).
    - **Real types and loop shapes.** `while` loops and `for` loops compile differently. Pointer comparisons need the right types (`&list <= ltop->next` vs `ltop->next >= &list` changed the code).
    - **Block-scoped locals.** When the dump lists a name twice (`size`, `free` in `_ccFree`), the original declared it in separate `{ }` blocks.
+   - **Merge vs. no merge.** If two variables share a register in our build but not in the original (or the other way round), it's a data-flow difference, not declaration order. See "Register coalescing" in [docs/mwcc/README.md](docs/mwcc/README.md).
    - **The `nop` after the fatal-error store** (`sw $zero, 0($zero)`) comes from the original's halt macro; `ccHalt()` in `sysmem.cpp` reproduces it with `asm("nop")`.
 5. When every function and all data in the file match, set it to `link` in `config/units.txt`. The game is then linked from the compiled object, and `ninja` proves it still matches byte for byte.
 
@@ -156,6 +157,7 @@ asm/, assets/, build/, orig/, tools/bin/   generated, game data or downloaded to
   - Bitfields show DWARF's raw `bit_offset`; member order is what matters for matching.
 - `tools/mwfix.py`, `tools/unsanitize.py`: object fix-ups used by the build (see above).
 - `tools/permute_decls.py`: brute-forces the declaration order of a function's locals (see Decompiling).
+- Compiler internals: [docs/mwcc/README.md](docs/mwcc/README.md) covers what disassembling `mwccps2.exe` showed (pass order, all pragmas, NOP insertion rules, how register coalescing decides, opcode latencies) and the tools for it (`tools/try_pragmas.py`, `tools/mwcc_opcodes.py`, `tools/pe_strings.py`, `tools/pe_xref.py`).
 - `tools/download_tools.sh`: fetches the pinned compiler, wibo and objdiff releases.
 
 Build notes: the assembler runs with `-march=r5900 -mabi=o64` (o32 register names with 64-bit registers). GAS forces 16-byte section alignment, but the original objects are packed tighter, so each assembled piece gets the alignment of its original address, capped at 16.

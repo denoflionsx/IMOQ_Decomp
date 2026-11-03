@@ -1,0 +1,93 @@
+# Notes on the compiler (CodeWarrior PS2 3.0.1, `mwccps2.exe`)
+
+Findings from disassembling `mwccps2.exe` (build of Jan 23 2002, the compiler `configure.py` uses), plus experiments that confirm them. Addresses refer to that exe.
+
+Reproduce the raw material with:
+
+```bash
+objdump -d -M intel --no-show-raw-insn tools/bin/compilers/mwcps2-3.0.1-020123/mwccps2.exe > build/mwcc/mwccps2.asm
+```
+
+```bash
+python3 tools/pe_strings.py tools/bin/compilers/mwcps2-3.0.1-020123/mwccps2.exe > build/mwcc/strings.tsv
+```
+
+## Code generation pipeline
+
+The back-end driver (around `0x436180`) runs these passes in order. The names are the compiler's own (from its dump labels):
+
+1. code selection
+2. coalesce registers (optimization level ≥ 1)
+3. pipeline1, first CSE, peephole
+4. macro expansion, CSE, loop-invariant code motion
+5. coalesce registers again, scheduling (before register allocation)
+6. second peephole, **register allocation**, peephole (after)
+7. macro expansion, conditional-move optimization, `dividefix`
+8. binary1, block optimization, scheduling (after register allocation)
+9. **NOP insertion** (`0x4B2280`, level ≥ 3)
+
+`0x437140` maps the optimization level to individual pass flags. Coalescing turns on at level 1; scheduling, the NOP pass and some loop passes at level 3.
+
+The dump routine behind those labels (`0x4A64E0`) is an empty stub in the release build, so there is no hidden "print the IR" switch.
+
+## Pragmas
+
+The back-end pragma table (`0x534308`, a name pointer plus a 16-bit option id per entry) lists:
+
+> little_endian, longlong, fp_library, debug_listing, interrupt, inline_intrinsics, far_call, **peephole, schedule, tailcall**, conditional_move, gencvtcheck, trunc, prefetch, sqrt, floatsp32, nofpregforblkmv, divbyzerocheck, nomacro, warn_inlineasm, cats, usefloatacc, **padloop**, dividefix, fast_fptosi, irocseglobaladdresses, fastmath, enable_vu0_registers, vu0_register_number, asmsemicolcomment, asmpoundcomment
+
+The front end adds the usual Metrowerks set, including `opt_common_subs`, `opt_loop_invariants`, `opt_propagation`, `opt_unroll_loops`, `opt_lifetimes`, `opt_strength_reduction`, `opt_dead_code`, `opt_dead_assignments`, `optimize_for_size`, `global_optimizer`, `auto_inline` and `dumpir`.
+
+Every pass can be switched per function with `#pragma <name> on|off|reset`. `tools/try_pragmas.py <file.cpp>` compiles a file with each pragma flipped and reports which functions get better or worse.
+
+Result for `system/sysmem.cpp`: no single pragma fixes `InitFirst` or `_ccMalloc`, and every pragma that changes anything breaks matching functions. So the game was built with the defaults, and the remaining differences are in the source.
+
+## NOP insertion
+
+`0x4B1840` walks each block's instruction pairs and inserts `nop`s based on per-opcode flag bits (the table at `0x56E958`, built at startup by `0x48E800`; see `opcodes.tsv`). Notable rules:
+
+- **Loads and HI/LO.** A load or `mfhi`/`mflo` result used too soon gets a `nop`. Most of these are already hidden by scheduling.
+- **R5900 FPU erratum.** `mul.s`/`mul.d` followed by `mul.s`, `mul.d`, `mult` or `multu` gets one `nop` (option bit `0x2000`).
+- **`padloop` is on by default.** It pads loops for the R5900 short-loop erratum, which explains the `nop`s at loop heads and exits in the game's code. Turning it off breaks matching functions.
+
+The `nop` after the deliberate crash store (`sw $zero, 0($zero)`) is **not** produced by this pass. In source it needs an explicit `asm("nop")` (the `ccHalt()` macro in `sysmem.cpp`).
+
+## Register coalescing (why two variables share a register or not)
+
+`coalesceregisters` (`0x4A7310`) runs per register class: it builds the interference graph (`0x4A69C0`), then repeatedly merges copies (`0x4A6D10`) until nothing changes. For a copy `a = b` that survives to this point:
+
+1. Simple copies are usually gone already: IR copy propagation removes a copy whose source is not used afterwards. Only copies where both sides stay alive reach this pass.
+2. If `a` and `b` **interfere** (one is assigned while the other is still live), they are never merged. The copy instruction itself does not count as interference.
+3. Copies to or from `$zero` are never merged.
+4. Otherwise the **higher-numbered** virtual register is merged into the lower one, **unless the higher-numbered one is an operand of any call** in the function (an argument or a return value). Those registers sit in a "do not coalesce" set (`0x5535EC`), filled while scanning call instructions in `0x4A69C0`.
+
+Interference is computed per live range (`opt_lifetimes` splits a variable into separate ranges when its assignments don't connect).
+
+What this means when matching:
+
+- **If the original keeps two variables in different registers and our code merges them:** the original has an overlap our code lacks. Usually one variable is reassigned while the other is still live, and those assignments are connected into one live range (some use is reachable from more than one assignment).
+- **If ours keeps them apart and the original merges them:** the overlap in our code shouldn't be there, or one variable's assignments should be independent.
+- **Declaration order didn't change which copies merge** in experiments (`build/exp`), but it does change which physical register each value gets. That's why reordering declarations fixed `AddTbl` and `ccMemReduce`. Try `tools/permute_decls.py` for register-*choice* differences, and rethink the data flow for *merge* differences.
+
+Example: in `_ccMalloc` the original keeps `free` in `$s1` throughout and `now` in `$s2`. `free` is reassigned (`free = now + size`) while `now` is live, so in the original those assignments must form one connected live range. Our version lets the compiler split `free`, and the pieces get merged into `now`.
+
+## Opcode table
+
+`opcodes.tsv` lists the 724 instruction forms the code generator knows:
+- **index**: internal opcode number
+- **mnemonic** and **operand format**
+- **encoding**
+- **flags**: used by the hazard and NOP logic
+- **simulator name**
+- **unit**: functional-unit class. `0xC000` is integer ALU, `0x8000` load/store, `0x10000`/`0x20000` are the HI/LO and HI1/LO1 pipes, `0x4003` the FPU.
+- **latency**: the scheduler's latency. `lw`/`ld` 7, `mult` 4, `div` 36, `mul.s` 5, `mfhi` 3.
+
+Regenerate it with `tools/mwcc_opcodes.py`. The latency column helps explain why the scheduler moved an instruction.
+
+## Tools
+
+- `tools/pe_strings.py <exe>`: strings with virtual addresses.
+- `tools/pe_xref.py <exe> <addr>…`: find pointers to an address in the data sections.
+- `tools/mwcc_opcodes.py <exe> <disassembly>`: rebuild `opcodes.tsv`.
+- `tools/try_pragmas.py <file.cpp>`: flip each pragma and report match changes.
+- `tools/permute_decls.py <file.cpp> <function>`: brute-force declaration order.
