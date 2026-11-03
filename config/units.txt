@@ -17,7 +17,7 @@ main:system/syshelper  link
 main:system/sysdl      link
 main:system/syspcm     link
 main:system/sysaxis    link
-gcmn:source/gimmick    link   -O2
+gcmn:source/gimmick    link   -O2,p -inline auto
 desktop:source/MediaTbl link  -O2
 desktop:source/NameCodeTbl link -O2
 desktop:source/htmltbl link   -O2
@@ -27,8 +27,9 @@ desktop:source/desktop link   -O2
 main:source/mwUtils_PS2 link  -O2
 
 # Work in progress (objdiff only)
-gcmn:source/area       link   -O2
-gcmn:source/roottown   link   -O2
+gcmn:source/area       link   -O2,p -inline auto
+gcmn:source/roottown   link   -O2,p -inline auto
+gcmn:source/party      link   -O2,p -inline auto
 gcmn:source/fellow01   diff   -O2
 gcmn:source/fellow02   diff   -O2
 gcmn:source/fellow03   diff   -O2

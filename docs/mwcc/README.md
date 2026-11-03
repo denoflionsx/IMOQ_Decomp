@@ -70,6 +70,7 @@ There is no reliable source-local-to-register formula. Declaration order, assign
 - When enabled, scheduling runs before and after allocation (`0x436310`, `0x4366A3`). Disabling it in the loop probe exposed empty branch delay slots and changed instruction ordering.
 - Final NOP processing is called unconditionally at `0x436717` (`0x4B2280`), including below `-O3`; scheduling state changes its strategy. The hazard walker is `0x4B1840`.
 - `padloop` is separate: `0x4B0770` pads selected short-loop paths to an internal instruction count of eight. Non-size initialization enables `padloop` and `dividefix` (`0x437029`). A NOP near a loop need not be padding: the probe retained a loop-exit NOP with `padloop off`.
+- In practice: a lone `nop` just before a loop's condition (`addiu; nop; slti; bnez`) in otherwise unscheduled code means speed mode (`-O2,p`), not a source difference. The gcmn files (`source/area`, `party`, `roottown`, `gimmick`) are `-O2,p -inline auto`; `party` needs `-inline auto` for its inlined member calls.
 - `ccHalt()` explicitly emits its NOP through `__I_nop()` in `include/cchalt.h`; inline assembly is unnecessary.
 
 The internal opcode table records instruction flags, execution-unit classes and scheduling latencies; see [opcodes.tsv](opcodes.tsv) and `tools/mwcc_opcodes.py`.
