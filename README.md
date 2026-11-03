@@ -162,7 +162,7 @@ asm/, assets/, build/, orig/, tools/bin/   generated, game data or downloaded to
 - `tools/mwfix.py`, `tools/unsanitize.py`: object fix-ups used by the build (see above).
 - `tools/permute_decls.py`: brute-forces the declaration order of a function's locals (see Decompiling).
 - Compiler internals: [docs/mwcc/README.md](docs/mwcc/README.md) covers what disassembling `mwccps2.exe` showed (pass order, all pragmas, NOP insertion rules, how register coalescing decides, opcode latencies) and the tools for it (`tools/try_pragmas.py`, `tools/mwcc_opcodes.py`, `tools/pe_strings.py`, `tools/pe_xref.py`).
-- `tools/dwarfcmp.py build/<target>/src/<unit>.raw.o`: compares each function's parameters and locals (names, order, nesting, coarse types) in our object's debug info with the game's. Code can match while these differ, and a byte-identical ELF needs both. Status: all linked files match except `ccMemReduce`, whose original declaration order (next before free) changes its code; that difference in the source is still unknown.
+- `tools/dwarfcmp.py build/<target>/src/<unit>.raw.o`: compares each function's parameters and locals (names, order, nesting, coarse types) in our object's debug info with the game's. Code can match while these differ, and a byte-identical ELF needs both. Status: all linked files match.
 - `tools/decompme.py <function>`: writes a decomp.me scratch bundle to `build/decompme/<function>/` (target asm, self-contained context, current source, compiler and flags). decomp.me also has `mwcps2-3.0.3-020716`, a build closer to the game's date that the project hasn't been able to test locally.
 - `tools/download_tools.sh`: fetches the pinned compiler, wibo and objdiff releases.
 
@@ -174,5 +174,5 @@ Build notes: the assembler runs with `-march=r5900 -mabi=o64` (o32 register name
 2. ~~Split the four overlays the same way.~~
 3. ~~Get the compiler running and set up objdiff.~~
 4. ~~Write a DWARF type dumper.~~
-5. Decompile, starting with small leaf functions and moving shared classes from `docs/dwarf/` into headers under `src/` (like `src/system/sysmem.h`).
+5. Decompile, starting with small leaf functions and moving shared classes from `docs/dwarf/` into headers under `include/` (like `include/system/sysmem.h`). Headers never go in `src/`.
 6. Rebuild the full ELF (including symbol and debug sections) and the ISO.

@@ -62,10 +62,10 @@ def clean_asm(body):
 
 
 def inline_includes(text, seen):
-    """Replace #include "x" (resolved in src/ and include/) with the file's text."""
+    """Replace #include "x" (resolved in include/) with the file's text."""
     def repl(m):
         name = m.group(1)
-        for base in ('src', 'include'):
+        for base in ('include',):
             p = os.path.join(ROOT, base, name)
             if os.path.exists(p):
                 if p in seen:

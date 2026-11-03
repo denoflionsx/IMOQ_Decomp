@@ -21,7 +21,7 @@ AS_FLAGS = '-EL -march=r5900 -mabi=o64 -G0 -no-pad-sections -Iinclude'
 WIBO = 'tools/bin/wibo'
 MWCC = 'tools/bin/compilers/mwcps2-3.0.1-020123/mwccps2.exe'
 # Base flags for every file. Optimization differs per file (see config/units.txt).
-MWCC_FLAGS = '-c -g -Cpp_exceptions off -Iinclude -Isrc'
+MWCC_FLAGS = '-c -g -Cpp_exceptions off -Iinclude'
 DEFAULT_OPT = '-O4,p'
 
 TARGETS = {
