@@ -4,6 +4,36 @@ Verified against `mwcps2-3.0.1-020123/mwccps2.exe` (Jan 23 2002), using x86 disa
 
 SHA-256: `488675890770ef9940a0db12ae2181e729bad55bccd8991e0d370754e4a021b8`.
 
+## Intermediate representations and tracing
+
+The compiler has two useful internal IR layers: typed expression/statement IR, optimized as a linear-node control-flow graph by the frontend IRO, and target instruction IR with virtual registers, consumed by backend optimization and allocation. These are in-process representations, not a separate bytecode file.
+
+The path is parsed trees → frontend IRO graph → regenerated trees → `expandIR32` → target instruction IR → register allocation/scheduling → machine code. Useful frontend entry points:
+
+| Address | Role |
+|---|---|
+| `0x43A7F0` | Optimize a function and return its rewritten statement tree. |
+| `0x4C38F0` / `0x4C0BA0` | Linearize statements / build the flowgraph. |
+| `0x4C3E40` / `0x4BA140` | Regenerate trees / expand IR32. |
+| `0x4C6520` / `0x4C6570` | Stage dump wrapper / graph printer. |
+
+The frontend graph dumper survives in this executable behind two disabled gates. [tools/mwcc_ir.py](../../tools/mwcc_ir.py) verifies the compiler hash and instructions, then creates a private copy: it enables log initialization at `0x43AE19` and bypasses the stage-dump gate at `0x4C6525`. The original executable is preserved. `#pragma dumpir on` alone did not activate these dumps.
+
+Run from the repository root in WSL Ubuntu Preview, using a source copy so the generated log stays under `build/`:
+
+```bash
+.venv/bin/python tools/mwcc_ir.py
+mkdir -p build/mwcc/ir/sysmem
+cp src/system/sysmem.cpp build/mwcc/ir/sysmem/sysmem.cpp
+MWCIncludes=include tools/bin/wibo build/mwcc/mwccps2-ir.exe \
+  -c -g -Cpp_exceptions off -O4,p -Iinclude \
+  -o build/mwcc/ir/sysmem/sysmem.o build/mwcc/ir/sysmem/sysmem.cpp
+```
+
+This writes `build/mwcc/ir/sysmem/sysmem.log`, replacing the previous log. Dumps include named passes, expression operators, predecessor/successor edges, dominators and loop depths. A `sysmem.cpp` validation captured 798 stage dumps across 13 functions (6.7 MB); the complete 23,784-byte object was byte-identical to the stock compiler's output, including debug information.
+
+Compare the earliest differing stage when investigating source shape. In the boolean probes, `&&` already has two branches at `IRO_BuildflowGraph`, while bitwise OR has one comparison. The OR temporary disappears during propagation/use-def cleanup, before backend allocation. These logs expose frontend transformations; physical-register allocation still needs separate backend instrumentation. The backend dump hook at `0x4A64E0` is a bare `ret`.
+
 ## Optimization levels
 
 The level setters are `0x437140` (backend) and `0x43AE70` (frontend). The compiler's `-help all` describes the command-line presets; individual pragmas can override them.
@@ -61,6 +91,6 @@ objdump -d -M intel --no-show-raw-insn tools/bin/compilers/mwcps2-3.0.1-020123/m
 .venv/bin/python tools/pe_strings.py tools/bin/compilers/mwcps2-3.0.1-020123/mwccps2.exe > build/mwcc/strings.tsv
 ```
 
-Use `objdump --start-address=0x... --stop-address=0x...` for individual functions: a linear x86 dump can misdecode entries after padding. The backend pragma table at `0x534308` uses six-byte entries (name pointer, 16-bit option ID). Recognition alone does not prove target behavior. The backend dump hook at `0x4A64E0` is a bare `ret`; other dump facilities were not ruled out.
+Use `objdump --start-address=0x... --stop-address=0x...` for individual functions: a linear x86 dump can misdecode entries after padding. The backend pragma table at `0x534308` uses six-byte entries (name pointer, 16-bit option ID). Recognition alone does not prove target behavior.
 
 Probe sources, objects, disassembly and `.text` hashes are in `build/mwcc/probes/`; rerun `.venv/bin/python build/mwcc/probes/run_probes.py` in this workspace. Existing tools: `pe_xref.py` finds data references, `try_pragmas.py` compares pragma variants, and `mwcc_opcodes.py` extracts the opcode table. Change one source or flag variable at a time.
