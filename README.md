@@ -13,7 +13,7 @@ The goal is C/C++ source that compiles back to byte-identical game files and, ev
 | `TOPPAGE.PRG` overlay | 170 KB | 8 pieces; rebuilds **byte-identical** |
 | `DEMO.PRG` overlay | 60 KB | 20 pieces; rebuilds **byte-identical** |
 
-Decompiled: 51 of 5,420 functions. `system/main.cpp`, `system/oakdebug.cpp`, `system/sysmem.cpp`, `system/syshelper.cpp`, `system/sysdl.cpp`, `source/gimmick.cpp` (GCMN overlay) and `source/MediaTbl.cpp` (DESKTOP overlay) are complete and linked into the game from C++; `system/sysaxis.cpp` (3 of 4) and `system/syspcm.cpp` (9 of 10) are in progress. `ninja report` prints current numbers.
+Decompiled: 52 of 5,420 functions (0.96%; 0.30% of the code by size). `system/main.cpp`, `system/oakdebug.cpp`, `system/sysmem.cpp`, `system/syshelper.cpp`, `system/sysdl.cpp`, `system/syspcm.cpp`, `source/gimmick.cpp` (GCMN overlay) and `source/MediaTbl.cpp` (DESKTOP overlay) are complete and linked into the game from C++; `system/sysaxis.cpp` (3 of 4) is in progress. `ninja report` prints current numbers.
 
 ## What we know about the binary
 
