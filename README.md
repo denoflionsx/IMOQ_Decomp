@@ -1,4 +1,4 @@
-# .hack//Infection (USA) decompilation
+﻿# .hack//Infection (USA) decompilation
 
 A work-in-progress decompilation of **.hack//Infection** (PS2, SLUS-202.67, CyberConnect2 / Bandai, 2002).
 The goal is C/C++ source that compiles back to byte-identical game files and, eventually, a matching ISO.
@@ -13,7 +13,7 @@ The goal is C/C++ source that compiles back to byte-identical game files and, ev
 | `TOPPAGE.PRG` overlay | 170 KB | 8 pieces; rebuilds **byte-identical** |
 | `DEMO.PRG` overlay | 60 KB | 20 pieces; rebuilds **byte-identical** |
 
-Decompiled: 178 of 5,420 functions (3.28%; 0.89% of the code by size). Which files are linked from C++ and which are still objdiff-only is in `config/units.txt`; functions that don't match yet are marked `NONMATCHING` in their source. `ninja report` prints current numbers.
+Decompiled: 180 of 5,420 functions (3.32%; 0.94% of the code by size). Which files are linked from C++ and which are still objdiff-only is in `config/units.txt`; functions that don't match yet are marked `NONMATCHING` in their source. `ninja report` prints current numbers.
 
 ## What we know about the binary
 
@@ -31,17 +31,17 @@ Decompiled: 178 of 5,420 functions (3.28%; 0.89% of the code by size). Which fil
 
 | VRAM | Output section | Contents |
 |---|---|---|
-| `0x100000–0x1DAC80` | `.text` | game system code, MW runtime, Sony SDK, then game code |
-| `0x1DAC80–0x2F7200` | `.vutext` | VU microcode and DMA data (7 objects) |
-| `0x2F7200–0x348480` | `.data` | |
-| `0x348480–0x375100` | `.rodata` | |
-| `0x375100–0x375970` | | `__sinit_*` static initializers |
-| `0x375970–0x3759A0` | | `__static_init` table |
-| `0x3759A0–0x377AF0` | | vtables (main objects, then overlay objects) |
-| `0x377AF0–0x378880` | `.sdata` | main, then overlays (`_gp = 0x37FAF0`) |
-| `0x378880–0x378E80` | `.sbss` | main, then overlays |
-| `0x378E80–0x400780` | `.bss` | |
-| `0x400780–0x400800` | | common symbols (`errno`, ...) |
+| `0x100000â€“0x1DAC80` | `.text` | game system code, MW runtime, Sony SDK, then game code |
+| `0x1DAC80â€“0x2F7200` | `.vutext` | VU microcode and DMA data (7 objects) |
+| `0x2F7200â€“0x348480` | `.data` | |
+| `0x348480â€“0x375100` | `.rodata` | |
+| `0x375100â€“0x375970` | | `__sinit_*` static initializers |
+| `0x375970â€“0x3759A0` | | `__static_init` table |
+| `0x3759A0â€“0x377AF0` | | vtables (main objects, then overlay objects) |
+| `0x377AF0â€“0x378880` | `.sdata` | main, then overlays (`_gp = 0x37FAF0`) |
+| `0x378880â€“0x378E80` | `.sbss` | main, then overlays |
+| `0x378E80â€“0x400780` | `.bss` | |
+| `0x400780â€“0x400800` | | common symbols (`errno`, ...) |
 
 ### Overlay layout
 
@@ -49,12 +49,12 @@ Every overlay has the same shape, described by its linker symbols (`_gcmn_text_s
 
 | Range | Contents |
 |---|---|
-| `0x400800–0x400840` | `MWo3` header |
-| `_X_text_start–_X_text_end` | `.text` |
-| `_X_data_start–` | `.data` (data and string literals) |
+| `0x400800â€“0x400840` | `MWo3` header |
+| `_X_text_startâ€“_X_text_end` | `.text` |
+| `_X_data_startâ€“` | `.data` (data and string literals) |
 | then | `.rodata` (constants), starting at the first file-order restart |
 | then | `__sinit_*` code and the `__static_init` table, up to `_X_data_end` (= end of file) |
-| `_X_bss_start–_X_bss_end` | `.bss` |
+| `_X_bss_startâ€“_X_bss_end` | `.bss` |
 
 The overlays' vtables, `.sdata` and `.sbss` are in `main` (see above).
 
@@ -64,7 +64,7 @@ The overlays' vtables, `.sdata` and `.sbss` are in `main` (see above).
 
 1. **Debug units.** MWCC emits one DWARF unit per function, plus one data-only unit per file, in link order. That gives the order of every object, including data-only table files such as `datatbl.cpp`. `#include`d `.cpp` files (e.g. `anmctrl.cpp` inside `libccs.cpp`) and header inlines are folded into their parent object.
 2. **Section symbols** mark the start of every non-debug object (Sony SDK, MW runtime).
-3. **Relocations** from main and all overlays show which code references each data item. A forward-only assignment per output section (objects never go backwards in link order) then places each data item in a file. File-local symbols weigh 20× more than globals.
+3. **Relocations** from main and all overlays show which code references each data item. A forward-only assignment per output section (objects never go backwards in link order) then places each data item in a file. File-local symbols weigh 20Ã— more than globals.
 
 The result is in `docs/<target>_split.txt`. All `.text` boundaries are exact. For data, most boundaries are pinned by references (369 of 425 in main). Where unreferenced items sit between two files, those items may belong to the neighbouring file. Compiling those files will settle it. For overlay data, only references from the same overlay count, because the overlays share one address range.
 

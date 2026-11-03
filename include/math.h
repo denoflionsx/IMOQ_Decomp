@@ -6,6 +6,7 @@
 extern "C" {
 #endif
 double fabs(double x);
+double sqrt(double x);
 double atan2(double y, double x);
 float sinf(float x);
 float cosf(float x);
