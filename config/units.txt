@@ -1,0 +1,18 @@
+# Source files and how they are built.
+#
+#   <target>:<unit>   <status>   [compiler optimization flags]
+#
+# unit    original file path without extension (src/<unit>.cpp)
+# status  link  - the file matches; the game is linked from the compiled object
+#         diff  - work in progress; compiled for objdiff only, the game uses asm
+# flags   optimization for this file (default -O4,p). Base flags are in
+#         configure.py: -c -g -Cpp_exceptions off.
+#
+# A file in src/ that is not listed here is treated as `diff` with -O4,p.
+
+main:system/oakdebug   link
+main:system/main       link   -O2
+
+# Work in progress (objdiff only)
+main:system/sysmem     diff
+main:system/syshelper  diff

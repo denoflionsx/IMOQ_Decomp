@@ -1,18 +1,28 @@
 #!/usr/bin/env python3
-"""Generate build.ninja for the .hack//Infection decomp.
+"""Generate build.ninja and objdiff.json for the .hack//Infection decomp.
 
 Run inside WSL/Linux:
-    python3 configure.py          # write build.ninja
+    python3 configure.py          # write build.ninja + objdiff.json
     python3 configure.py --split  # re-run splat first (regenerates asm/)
     ninja                         # build and verify against orig/
+
+Source files live in src/ under their original paths (src/system/main.cpp).
+config/units.txt says which of them are linked into the game and which
+compiler flags they need; see that file for the format.
 """
-import argparse, glob, os, subprocess, sys
+import argparse, glob, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CROSS = 'mips-linux-gnu-'
 VENV_BIN = os.path.join(ROOT, '.venv', 'bin')
 
 AS_FLAGS = '-EL -march=r5900 -mabi=o64 -G0 -no-pad-sections -Iinclude'
+
+WIBO = 'tools/bin/wibo'
+MWCC = 'tools/bin/compilers/mwcps2-3.0.1-020123/mwccps2.exe'
+# Base flags for every file. Optimization differs per file (see config/units.txt).
+MWCC_FLAGS = '-c -g -Cpp_exceptions off -Iinclude -Isrc'
+DEFAULT_OPT = '-O4,p'
 
 TARGETS = {
     # name: (splat config, original file the build must match)
@@ -22,6 +32,18 @@ TARGETS = {
     'desktop': ('config/desktop.yaml', 'orig/DESKTOP.PRG'),
     'toppage': ('config/toppage.yaml', 'orig/TOPPAGE.PRG'),
 }
+BASE_VRAM = {'main': 0x100000}
+
+# split type -> (asm file suffix, section in the .s, section MWCC uses)
+PIECE = {
+    'asm': ('.s', '.text', '.text'),
+    'data': ('.data.s', '.data', '.data'),
+    'rodata': ('.rodata.s', '.rodata', '.rodata'),
+    'sdata': ('.sdata.s', '.sdata', '.sdata'),
+    'sbss': ('.sbss.s', '.sbss', '.sbss'),
+    'bss': ('.bss.s', '.bss', '.bss'),
+}
+NOT_UNITS = {'header', 'static_init', 'common'}
 
 
 def tool(name):
@@ -33,53 +55,220 @@ def run_splat(cfg):
     subprocess.check_call([tool('splat'), 'split', cfg], cwd=ROOT)
 
 
-def write_ninja(out):
+def pieces(t):
+    """Every split piece of target t: dicts with vram, type, name, unit, obj, sec, mwsec."""
+    out = []
+    for line in open(f'docs/{t}_split.txt'):
+        if line.startswith('#'):
+            continue
+        vram, size, typ, name = line.split()
+        p = {'vram': int(vram, 16), 'size': int(size, 16), 'type': typ, 'name': name}
+        if typ == 'bin':
+            p['obj'] = f'build/assets/{t}/{name}.bin.o'
+            p['src'] = f'assets/{t}/{name}.bin'
+            p['unit'] = None
+        elif typ == 'textbin':
+            p['obj'] = f'build/asm/{t}/data/{name}.s.o'
+            p['src'] = f'asm/{t}/data/{name}.s'
+            p['unit'] = None
+        else:
+            suffix, sec, mwsec = PIECE[typ]
+            sub = '' if typ == 'asm' else 'data/'
+            p['src'] = f'asm/{t}/{sub}{name}{suffix}'
+            p['obj'] = f'build/{p["src"]}.o'
+            unit = name
+            if name.endswith('.sinit'):
+                unit, mwsec = name[:-6], '.init'
+            elif name.endswith('.vt'):
+                unit, mwsec = name[:-3], '.vtables'
+            p['sec'], p['mwsec'] = sec, mwsec
+            p['unit'] = None if unit in NOT_UNITS else unit
+        out.append(p)
+    return out
+
+
+def load_units():
+    """{(target, unit): (status, opt flags)} from config/units.txt."""
+    units = {}
+    for line in open('config/units.txt'):
+        line = line.split('#', 1)[0].strip()
+        if not line:
+            continue
+        parts = line.split()
+        t, u = parts[0].split(':', 1)
+        units[(t, u)] = (parts[1], ' '.join(parts[2:]) or DEFAULT_OPT)
+    return units
+
+
+def find_source(unit):
+    for ext in ('.cpp', '.c', '.CPP'):
+        p = f'src/{unit}{ext}'
+        if os.path.exists(p):
+            return p
+    return None
+
+
+def align_of(addr):
+    a = 1
+    while a < 16 and addr % (a * 2) == 0:
+        a *= 2
+    return a
+
+
+def write_aliases(t, out):
+    """PROVIDE() both ways between assembler-safe names and the real C++ names."""
+    files = [f'config/symbol_addrs_{t}.names.tsv']
+    if t != 'main':
+        files.append('config/symbol_addrs_main.names.tsv')
+    pairs = [l.rstrip('\n').split('\t') for f in files for l in open(f)]
+    count = {}
+    for safe, real in pairs:
+        count[real] = count.get(real, 0) + 1
+    lines = []
+    for safe, real in pairs:
+        if count[real] != 1 or real.startswith('@') or real.startswith('.') or '"' in real:
+            continue
+        lines.append(f'PROVIDE("{real}" = {safe});\nPROVIDE({safe} = "{real}");\n')
+    with open(out, 'w', newline='\n') as f:
+        f.writelines(lines)
+
+
+def write_link_script(t, linked, out):
+    """Copy splat's linker script, pointing linked units at their compiled objects."""
+    repl, drop = {}, set()
+    for p in pieces(t):
+        if p['unit'] in linked and 'sec' in p:
+            repl[f'{p["obj"]}({p["sec"]});'] = f'build/{t}/src/{p["unit"]}.o({p["mwsec"]});'
+            drop.add(p['obj'])
+    lines = []
+    for line in open(f'build/{t}.ld'):
+        key = line.strip()
+        if key in repl:
+            line = line.replace(key, repl[key])
+        elif key.split('(', 1)[0] in drop:
+            continue  # splat lists every object once per section; the asm piece is gone
+        lines.append(line)
+    with open(out, 'w', newline='\n') as f:
+        f.writelines(lines)
+
+
+def write_ninja(out, units):
     w = []
     w.append('ninja_required_version = 1.10\n')
     w.append(f'cross = {CROSS}\n')
-    w.append(f'asflags = {AS_FLAGS}\n\n')
+    w.append(f'asflags = {AS_FLAGS}\n')
+    w.append(f'wibo = {WIBO}\nmwcc = {MWCC}\nmwccflags = {MWCC_FLAGS}\n\n')
     # GAS forces 16-byte alignment on MIPS .text/.data/.bss, but the original
-    # objects are packed tighter. Every split piece already ends where the next
-    # one starts (padding included), so drop the section alignment to 1.
-    realign = ' '.join(f'--set-section-alignment {s}=1'
-                       for s in ('.text', '.data', '.rodata', '.sdata', '.sbss', '.bss'))
-    w.append(f'realign = {realign}\n\n')
+    # objects are packed tighter: give each piece the alignment of its address.
     w.append('rule as\n  command = ${cross}as $asflags -o $out $in && ${cross}objcopy $realign $out\n'
              '  description = AS $in\n\n')
-    w.append('rule bin\n  command = printf \'.section .data\\n.incbin "%s"\\n\' $in | ${cross}as $asflags -o $out - && ${cross}objcopy $realign $out'
-             '\n  description = BIN $in\n\n')
+    w.append('rule bin\n  command = printf \'.section .data\\n.incbin "%s"\\n\' $in | '
+             '${cross}as $asflags -o $out - && ${cross}objcopy $realign $out\n  description = BIN $in\n\n')
+    # mwfix retypes MWCC's vendor debug sections so binutils accepts the object;
+    # the untouched compiler output is kept next to it as .raw.o.
+    w.append('rule mwcc\n  command = MWCIncludes=include $wibo $mwcc $mwccflags $opt -o $raw $in'
+             ' && python3 tools/mwfix.py $raw $out\n  description = MWCC $in\n\n')
+    # objdiff target: all pieces of one original file in one object, with MWCC's
+    # section names and the real (unsanitized) symbol names.
+    w.append('rule rensec\n  command = ${cross}objcopy $rename $in $out\n  description = RENSEC $out\n\n')
+    w.append('rule target\n  command = ${cross}ld -EL -r -o $out $in && python3 tools/unsanitize.py $out $names\n'
+             '  description = TARGET $out\n\n')
     w.append('rule ld\n  command = ${cross}ld -EL -T $ldscript $ldextra -Map $map --no-check-sections -o $out\n'
              '  description = LD $out\n\n')
     w.append('rule objcopy\n  command = ${cross}objcopy -O binary $in $out\n  description = OBJCOPY $out\n\n')
     w.append('rule check\n  command = cmp $in $expected && echo "$name: OK (matches $expected)" > $out '
              '|| (echo "$name: MISMATCH vs $expected" && exit 1)\n  description = CHECK $name\n\n')
 
-    checks = []
-    for name, (cfg, expected) in TARGETS.items():
+    checks, od_units, od_objs = [], [], []
+    for t, (cfg, expected) in TARGETS.items():
+        ps = pieces(t)
         objs = []
-        for s in sorted(glob.glob(f'asm/{name}/**/*.s', recursive=True)):
-            o = f'build/{s}.o'
-            w.append(f'build {o}: as {s}\n')
-            objs.append(o)
-        for b in sorted(glob.glob(f'assets/{name}/**/*.bin', recursive=True)):
-            if '.textbin.' in b:  # included by its own .s via .incbin
-                continue
-            o = f'build/{b}.o'
-            w.append(f'build {o}: bin {b}\n')
-            objs.append(o)
-        ld = f'build/{name}.ld'
-        extra = [f'build/undefined_syms_auto_{name}.txt', f'build/undefined_funcs_auto_{name}.txt']
-        elf, binf = f'build/{name}.elf', f'build/{name}.bin'
-        w.append(f'build {elf} | build/{name}.map: ld {ld} {" ".join(extra)} | {" ".join(objs)}\n')
-        w.append(f'  ldscript = {ld}\n  ldextra = {" ".join("-T " + e for e in extra)}\n  map = build/{name}.map\n')
+        by_unit = {}
+        for p in ps:
+            sec = p.get('sec', '.data' if p['type'] == 'bin' else '.text')
+            # The piece's own section gets the alignment of its original address;
+            # the empty sections GAS adds to every file must not align anything.
+            realign = ' '.join(f'--set-section-alignment {s}={align_of(p["vram"]) if s == sec else 1}'
+                               for s in ('.text', '.data', '.rodata', '.sdata', '.sbss', '.bss'))
+            rule = 'bin' if p['type'] == 'bin' else 'as'
+            w.append(f'build {p["obj"]}: {rule} {p["src"]}\n  realign = {realign}\n')
+            objs.append(p['obj'])
+            if p['unit']:
+                by_unit.setdefault(p['unit'], []).append(p)
+
+        # Sanitized -> real names, so objdiff can pair our symbols with the compiler's.
+        names = f'config/symbol_addrs_{t}.names.tsv'
+        if t != 'main':
+            names += ' config/symbol_addrs_main.names.tsv'
+
+        linked = set()
+        for unit, ups in by_unit.items():
+            parts = []
+            for p in ups:
+                if p['mwsec'] != p['sec']:
+                    o = f'build/{t}/parts/{p["name"]}.o'
+                    w.append(f'build {o}: rensec {p["obj"]}\n  rename = --rename-section {p["sec"]}={p["mwsec"]}\n')
+                    parts.append(o)
+                else:
+                    parts.append(p['obj'])
+            tgt = f'build/{t}/target/{unit}.o'
+            w.append(f'build {tgt}: target {" ".join(parts)} | {names} tools/unsanitize.py\n  names = {names}\n')
+            od_objs.append(tgt)
+            od = {'name': f'{t}/{unit}', 'target_path': tgt, 'metadata': {}}
+            src = find_source(unit)
+            status, opt = units.get((t, unit), ('diff', DEFAULT_OPT))
+            if src:
+                base = f'build/{t}/src/{unit}.o'
+                raw = base[:-2] + '.raw.o'
+                w.append(f'build {base} | {raw}: mwcc {src} | tools/mwfix.py\n  opt = {opt}\n  raw = {raw}\n')
+                od['base_path'] = base
+                od_objs.append(base)
+                od['metadata']['source_path'] = src
+                if status == 'link':
+                    linked.add(unit)
+                    od['metadata']['complete'] = True
+            od_units.append(od)
+        missing = {u for (tt, u), (s, _) in units.items() if tt == t and s == 'link'} - linked
+        if missing:
+            sys.exit(f'config/units.txt links {t}:{sorted(missing)} but no source file exists')
+
+        ld = f'build/{t}.link.ld'
+        write_link_script(t, linked, ld)
+        aliases = f'build/{t}.aliases.ld'
+        write_aliases(t, aliases)
+        extra = [f'build/undefined_syms_auto_{t}.txt', f'build/undefined_funcs_auto_{t}.txt', aliases]
+        link_objs = [p['obj'] for p in ps if p['unit'] not in linked or 'sec' not in p] + \
+                    [f'build/{t}/src/{u}.o' for u in sorted(linked)]
+        elf, binf = f'build/{t}.elf', f'build/{t}.bin'
+        w.append(f'build {elf} | build/{t}.map: ld {ld} {" ".join(extra)} | {" ".join(link_objs)}\n')
+        w.append(f'  ldscript = {ld}\n  ldextra = {" ".join("-T " + e for e in extra)}\n  map = build/{t}.map\n')
         w.append(f'build {binf}: objcopy {elf}\n')
-        ok = f'build/{name}.ok'
-        w.append(f'build {ok}: check {binf} | {expected}\n  expected = {expected}\n  name = {name}\n\n')
+        ok = f'build/{t}.ok'
+        w.append(f'build {ok}: check {binf} | {expected}\n  expected = {expected}\n  name = {t}\n\n')
         checks.append(ok)
     w.append(f'build check: phony {" ".join(checks)}\n')
+    # `ninja objdiff` builds every unit's target/base object; `ninja report`
+    # writes objdiff's progress report.
+    w.append(f'build objdiff: phony {" ".join(od_objs)}\n')
+    w.append('rule report\n  command = tools/bin/objdiff-cli report generate -o $out\n  description = REPORT\n')
+    w.append('build build/report.json: report | objdiff objdiff.json\n')
+    w.append('build report: phony build/report.json\n')
     w.append('default check\n')
     with open(out, 'w', newline='\n') as f:
         f.writelines(w)
+
+    objdiff = {
+        '$schema': 'https://raw.githubusercontent.com/encounter/objdiff/main/config.schema.json',
+        'custom_make': 'wsl',
+        'custom_args': ['-e', '.venv/bin/ninja'],
+        'build_target': True,
+        'build_base': True,
+        'watch_patterns': ['*.cpp', '*.c', '*.h', '*.hpp'],
+        'units': od_units,
+    }
+    with open('objdiff.json', 'w', newline='\n') as f:
+        json.dump(objdiff, f, indent=2)
+        f.write('\n')
 
 
 def main():
@@ -87,13 +276,13 @@ def main():
     ap.add_argument('--split', action='store_true', help='run splat before generating')
     args = ap.parse_args()
     os.chdir(ROOT)
-    for name, (cfg, expected) in TARGETS.items():
+    for t, (cfg, expected) in TARGETS.items():
         if not os.path.exists(expected):
             sys.exit(f'missing {expected}: run tools/extract.py <iso> orig first')
-        if args.split or not os.path.isdir(f'asm/{name}'):
+        if args.split or not os.path.isdir(f'asm/{t}') or not os.path.exists(f'build/{t}.ld'):
             run_splat(cfg)
-    write_ninja('build.ninja')
-    print('wrote build.ninja')
+    write_ninja('build.ninja', load_units())
+    print('wrote build.ninja and objdiff.json')
 
 
 if __name__ == '__main__':

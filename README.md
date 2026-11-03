@@ -13,11 +13,12 @@ The goal is C/C++ source that compiles back to byte-identical game files and, ev
 | `TOPPAGE.PRG` overlay | 170 KB | 8 pieces; rebuilds **byte-identical** |
 | `DEMO.PRG` overlay | 60 KB | 20 pieces; rebuilds **byte-identical** |
 
-No functions are decompiled to C++ yet.
+Decompiled: 11 of 5,420 functions. `system/main.cpp` and `system/oakdebug.cpp` are complete and linked into the game from C++; `system/sysmem.cpp` and `system/syshelper.cpp` are in progress. `ninja report` prints current numbers.
 
 ## What we know about the binary
 
-- **Compiler:** `MW MIPS C Compiler (2.4.1.01)`, CodeWarrior for PlayStation 2 2.4 (front end 4.2.5). The game is C++.
+- **Compiler:** the ELF says `MW MIPS C Compiler (2.4.1.01)`, but that is the code generator's internal version; CodeWarrior PS2 2.4, 3.0 and 3.0.1 all stamp it. Testing real functions shows the game was built with **CodeWarrior PS2 3.0 or 3.0.1** (2.4 emits different code). The build uses 3.0.1 (Jan 2002); nothing has told the two apart yet. The game is C++.
+- **Flags:** `-g -Cpp_exceptions off`, with optimization chosen per file: most code needs `-O4,p` (`sysmem.cpp`, `syshelper.cpp`), `main.cpp` needs `-O2` or lower (no instruction scheduling).
 - **The retail ELF was shipped unstripped.** It contains:
   - a full symbol table: about 9,500 symbols in `main`, 5,400 named functions across main + overlays (C++-mangled, Metrowerks style)
   - DWARF 1.1 debug info (`.debug`, `.line`): original source paths (`D:\usr\RpgUS\prog\source\*.cpp`), function ranges, types and line numbers
@@ -48,12 +49,12 @@ Every overlay has the same shape, described by its linker symbols (`_gcmn_text_s
 
 | Range | Contents |
 |---|---|
-| `0x400800–0x400840` | `MWo3` header |
-| `_X_text_start–_X_text_end` | `.text` |
-| `_X_data_start–` | `.data` (data and string literals) |
+| `0x400800â€“0x400840` | `MWo3` header |
+| `_X_text_startâ€“_X_text_end` | `.text` |
+| `_X_data_startâ€“` | `.data` (data and string literals) |
 | then | `.rodata` (constants), starting at the first file-order restart |
 | then | `__sinit_*` code and the `__static_init` table, up to `_X_data_end` (= end of file) |
-| `_X_bss_start–_X_bss_end` | `.bss` |
+| `_X_bss_startâ€“_X_bss_end` | `.bss` |
 
 The overlays' vtables, `.sdata` and `.sbss` are in `main` (see above).
 
@@ -73,7 +74,13 @@ You need your own copy of the game. Builds run in **WSL/Linux**.
 
 1. Put `Dot Hack Part 1 - Infection (USA).iso` in the repo root (SHA-1 `b0956193524f51a704a3057f91346c2d2528020c`).
 2. Install MIPS binutils (Ubuntu: `sudo apt install binutils-mips-linux-gnu`).
-3. Create the Python environment and extract the game files:
+3. Download the compiler, wibo and objdiff into `tools/bin/` (add `--gui` for the Windows objdiff GUI):
+
+```bash
+sh tools/download_tools.sh --gui
+```
+
+4. Create the Python environment and extract the game files:
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
@@ -83,7 +90,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python tools/extract.py "Dot Hack Part 1 - Infection (USA).iso" orig
 ```
 
-4. Split and build:
+5. Split and build:
 
 ```bash
 .venv/bin/python configure.py --split && .venv/bin/ninja
@@ -91,15 +98,39 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 A successful build writes `main: OK (matches orig/main.bin)` and the same for each overlay into `build/<target>.ok`. If one doesn't match, `tools/bindiff.py build/main.bin orig/main.bin --map build/main.map` shows where and in which object.
 
+## Decompiling
+
+1. Pick a file from `docs/<target>_split.txt` and create `src/<unit>.cpp` under its original path, e.g. `src/source/camera.cpp`. The assembly to work from is in `asm/<target>/<unit>.s` (and `asm/<target>/data/<unit>.*.s` for its data).
+2. Re-run `configure.py`. Every file in `src/` is compiled with the game's compiler and gets an objdiff unit.
+3. Compare. Either:
+   - open `tools/bin/objdiff.exe` in the repo root (it reads `objdiff.json` and rebuilds through WSL), or
+   - run `python3 tools/matchfunc.py build/main/src/<unit>.o --show` for a quick side-by-side of each function against the original.
+4. If the code is right but scheduling or register use differs, try other optimization levels for the file in `config/units.txt` (`-O4,p` is the default; `-O2` turns scheduling off).
+5. When every function and all data in the file match, set it to `link` in `config/units.txt`. The game is then linked from the compiled object, and `ninja` proves it still matches byte for byte.
+
+`ninja report` writes objdiff's progress report to `build/report.json`.
+
+### How C++ objects are linked
+
+- MWCC puts every function in its own `.text` section, static initializers in `.init`, the init table in `.ctor` and vtables in `.vtables`. The split names pieces to match (`<unit>.sinit.s`, `<unit>.vt.data.s`).
+- `tools/mwfix.py` retypes MWCC's vendor debug sections and relabels the ABI as O64. Without that, GNU binutils refuses the objects. The untouched compiler output is kept as `*.raw.o`.
+- `configure.py` copies splat's linker script and points a linked file's sections at its compiled object (`build/<target>.link.ld`).
+- Each assembly piece gets the alignment of its original address, so compiled objects and assembly can sit side by side.
+- Assembler-safe and real C++ names are bridged with `PROVIDE()` aliases (`build/<target>.aliases.ld`).
+- objdiff target objects (`build/<target>/target/<unit>.o`) combine all of a file's pieces, with MWCC's section names and the real symbol names (`tools/unsanitize.py`).
+
+Not handled yet: a linked file that contributes to the shared `__static_init` table (`.ctor`), since that table is still one assembly piece.
+
 ## Layout
 
 ```
-config/            splat configs and symbol files
+config/            splat configs, symbol files, units.txt (which src files link, and their flags)
 docs/              recovered source file map and per-object split
-include/macro.inc  assembler macros used by the generated asm
-tools/             extraction, DWARF, symbol and layout tools
-configure.py       writes build.ninja
-asm/, assets/, build/, orig/   generated or game data (not committed)
+include/           assembler macros now; shared C++ headers later
+src/               decompiled C++, under the original source paths
+tools/             extraction, DWARF, symbol, layout and matching tools
+configure.py       writes build.ninja and objdiff.json
+asm/, assets/, build/, orig/, tools/bin/   generated, game data or downloaded tools (not committed)
 ```
 
 ## Tools
@@ -110,13 +141,17 @@ asm/, assets/, build/, orig/   generated or game data (not committed)
 - `tools/filemap.py`: recovers the object order and per-object data layout.
 - `tools/gen_configs.py <elf> [targets]`: writes `config/<target>.yaml` and `docs/<target>_split.txt` from that layout. Edit the generator, not the yaml.
 - `tools/bindiff.py`: shows differing ranges between two binaries and the object each falls in.
+- `tools/matchfunc.py <obj> [--show]`: compares each function in a compiled object with the original, ignoring relocated fields.
+- `tools/mwfix.py`, `tools/unsanitize.py`: object fix-ups used by the build (see above).
+- `tools/download_tools.sh`: fetches the pinned compiler, wibo and objdiff releases.
 
-Build notes: the assembler runs with `-march=r5900 -mabi=o64` (o32 register names with 64-bit registers). Every object's section alignment is reset to 1 after assembling, because GAS forces 16-byte alignment and the original objects are packed tighter.
+Build notes: the assembler runs with `-march=r5900 -mabi=o64` (o32 register names with 64-bit registers). GAS forces 16-byte section alignment, but the original objects are packed tighter, so each assembled piece gets the alignment of its original address, capped at 16.
 
 ## Roadmap
 
 1. ~~Split `main` per original source file.~~
 2. ~~Split the four overlays the same way.~~
-3. Get the MWCC 2.4.1.01 compiler running (wibo or wine) and set up objdiff.
-4. Decompile, starting with small leaf functions. The DWARF info gives real types, struct layouts and local variable names.
-5. Rebuild the full ELF (including symbol and debug sections) and the ISO.
+3. ~~Get the compiler running and set up objdiff.~~
+4. Write a DWARF type dumper: the debug info has real struct/class layouts, enums and local variable names, which would turn into shared headers.
+5. Decompile, starting with small leaf functions.
+6. Rebuild the full ELF (including symbol and debug sections) and the ISO.

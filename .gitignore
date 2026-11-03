@@ -10,3 +10,7 @@ assets/
 build.ninja
 .ninja_*
 __pycache__/
+
+# Downloaded tools
+tools/bin/
+objdiff.json
