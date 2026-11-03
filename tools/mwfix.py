@@ -15,7 +15,12 @@ file-local function is also made global. The game's own linker let other
 files call a file's static functions (inlined wrappers in other files call
 sysmem.cpp's static _ccMalloc); GNU ld only resolves globals.
 
-Usage: mwfix.py [--globalize-funcs] <in.o> <out.o>
+With --extern-section NAME (repeatable, also for linked objects), the section
+is removed and every symbol defined in it becomes an undefined global, so the
+link takes it from elsewhere. An overlay file's vtables live in main's data
+(source/gimmick.vt), not in the overlay, so the overlay's copy must go.
+
+Usage: mwfix.py [--globalize-funcs] [--extern-section NAME ...] <in.o> <out.o>
 """
 import os, struct, subprocess, sys, tempfile
 
@@ -57,15 +62,48 @@ def local_functions(d):
     return names
 
 
+def extern_sections(d, names):
+    """Make symbols defined in the named sections undefined globals.
+
+    Returns the names of the sections that exist (to be removed).
+    """
+    shoff, = struct.unpack_from('<I', d, 0x20)
+    shentsize, shnum, shstrndx = struct.unpack_from('<HHH', d, 0x2e)
+    sh = [struct.unpack_from('<10I', d, shoff + i * shentsize) for i in range(shnum)]
+    strs = sh[shstrndx][4]
+    secname = [d[strs + s[0]:d.index(b'\0', strs + s[0])].decode('latin1') for s in sh]
+    targets = {i for i, n in enumerate(secname) if n in names}
+    for s in sh:
+        if s[1] != 2:  # SHT_SYMTAB
+            continue
+        for j in range(s[5] // 16):
+            off = s[4] + j * 16
+            no, val, size, info, other, shndx = struct.unpack_from('<IIIBBH', d, off)
+            if shndx in targets and info & 0xf != 3:  # not the STT_SECTION symbol
+                struct.pack_into('<IIBBH', d, off + 4, 0, 0, (1 << 4) | 0, other, 0)
+    return sorted({secname[i] for i in targets})
+
+
 def main():
     args = sys.argv[1:]
     globalize = '--globalize-funcs' in args
     args = [a for a in args if a != '--globalize-funcs']
+    externs = []
+    while '--extern-section' in args:
+        i = args.index('--extern-section')
+        externs.append(args[i + 1])
+        del args[i:i + 2]
     src, dst = args
     d = bytearray(open(src, 'rb').read())
     assert d[:4] == b'\x7fELF' and d[4] == 1 and d[5] == 1, 'expected a 32-bit little-endian ELF'
     fix(d)
+    gone = extern_sections(d, externs) if externs else []
     open(dst, 'wb').write(d)
+    if gone:
+        cmd = ['mips-linux-gnu-objcopy']
+        for n in gone:
+            cmd += ['--remove-section', n, '--remove-section', '.rel' + n]
+        subprocess.check_call(cmd + [dst])
     if globalize:
         names = local_functions(d)
         if names:

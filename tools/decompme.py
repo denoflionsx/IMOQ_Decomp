@@ -142,7 +142,7 @@ def main():
     # Optimization from config/units.txt (default -O4,p) plus the project's base flags.
     # -lang c++: decomp.me saves the code as .c files, which would compile as C.
     opt = load_units().get(f'{a.target}:{unit}', '')
-    flags = (opt if opt.startswith('-O') else '-O4,p') + ' -Cpp_exceptions off -str readonly -lang c++'
+    flags = (opt if opt.startswith('-O') else '-O4,p') + ' -Cpp_exceptions off -RTTI off -str readonly -lang c++'
     readme = f'''decomp.me scratch for {a.func}
 
   Platform:        PlayStation 2
