@@ -31,3 +31,4 @@ gcmn:source/fellow02   diff   -O2
 gcmn:source/fellow03   diff   -O2
 gcmn:source/fellow04   diff   -O2
 gcmn:source/fellow05   diff   -O2
+gcmn:source/fellow06   diff   -O2
