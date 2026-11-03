@@ -13,7 +13,7 @@ The goal is C/C++ source that compiles back to byte-identical game files and, ev
 | `TOPPAGE.PRG` overlay | 170 KB | 8 pieces; rebuilds **byte-identical** |
 | `DEMO.PRG` overlay | 60 KB | 20 pieces; rebuilds **byte-identical** |
 
-Decompiled: 12 of 5,420 functions. `system/main.cpp` and `system/oakdebug.cpp` are complete and linked into the game from C++; `system/sysmem.cpp` (8 of 13 functions, all data) and `system/syshelper.cpp` are in progress. `ninja report` prints current numbers.
+Decompiled: 15 of 5,420 functions. `system/main.cpp` and `system/oakdebug.cpp` are complete and linked into the game from C++. `system/sysmem.cpp` has 11 of 13 functions and all its data matching (the other two are written but `NONMATCHING`); `system/syshelper.cpp` is in progress. `ninja report` prints current numbers.
 
 ## What we know about the binary
 
@@ -108,6 +108,11 @@ A successful build writes `main: OK (matches orig/main.bin)` and the same for ea
    - open `tools/bin/objdiff.exe` in the repo root (it reads `objdiff.json` and rebuilds through WSL), or
    - run `python3 tools/matchfunc.py build/main/src/<unit>.o --show` for a quick side-by-side of each function against the original.
 4. If the code is right but scheduling or register use differs, try other optimization levels for the file in `config/units.txt` (`-O4,p` is the default; `-O2` turns scheduling off).
+   What has made functions match so far:
+   - **Declaration order of locals.** MWCC's register allocator follows it, and the debug info seems to list locals in *reverse* declaration order. `tools/permute_decls.py <file.cpp> <mangled name>` tries every order of the declarations marked `// @perm` and reports the best (120 orders take about a minute).
+   - **Real types and loop shapes.** `while` loops and `for` loops compile differently. Pointer comparisons need the right types (`&list <= ltop->next` vs `ltop->next >= &list` changed the code).
+   - **Block-scoped locals.** When the dump lists a name twice (`size`, `free` in `_ccFree`), the original declared it in separate `{ }` blocks.
+   - **The `nop` after the fatal-error store** (`sw $zero, 0($zero)`) comes from the original's halt macro; `ccHalt()` in `sysmem.cpp` reproduces it with `asm("nop")`.
 5. When every function and all data in the file match, set it to `link` in `config/units.txt`. The game is then linked from the compiled object, and `ninja` proves it still matches byte for byte.
 
 `ninja report` writes objdiff's progress report to `build/report.json`.
@@ -150,6 +155,7 @@ asm/, assets/, build/, orig/, tools/bin/   generated, game data or downloaded to
   - Variables are often described in another file's units. A file's dump lists every global whose address lies in that file's data (from the split) as defined there.
   - Bitfields show DWARF's raw `bit_offset`; member order is what matters for matching.
 - `tools/mwfix.py`, `tools/unsanitize.py`: object fix-ups used by the build (see above).
+- `tools/permute_decls.py`: brute-forces the declaration order of a function's locals (see Decompiling).
 - `tools/download_tools.sh`: fetches the pinned compiler, wibo and objdiff releases.
 
 Build notes: the assembler runs with `-march=r5900 -mabi=o64` (o32 register names with 64-bit registers). GAS forces 16-byte section alignment, but the original objects are packed tighter, so each assembled piece gets the alignment of its original address, capped at 16.

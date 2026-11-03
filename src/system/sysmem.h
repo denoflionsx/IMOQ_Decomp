@@ -36,7 +36,7 @@ public:
     /* 0x0C */ unsigned int size;
 
     static ccHeapFree* SearchFree(unsigned int l_size);
-    static void AddTbl(unsigned int l_size);
+    void AddTbl(unsigned int l_size);
 
     static ccHeapFreeList2 freeTbl[257];
 };
