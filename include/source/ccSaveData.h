@@ -5,6 +5,7 @@
 #define CCSAVEDATA_H
 
 #include "libvu0.h"
+#include "source/common.h"
 
 class ccItemList {  // size 0x4
 public:
@@ -27,88 +28,6 @@ public:
     /* 0x14 */ int foodNum;
 };
 typedef char check_size_GROWTH_PARAM[sizeof(GROWTH_PARAM) == 0x18 ? 1 : -1];
-
-class ccCharBaseParam {  // size 0x24
-public:
-    /* 0x00 */ char *name;
-    /* 0x04 */ char *ccsname;
-    /* 0x08 */ int type;
-    /* 0x0C */ signed short id;
-    /* 0x0E */ signed short level;
-    /* 0x10 */ signed short exp;
-    /* 0x14 */ int gold;
-    /* 0x18 */ float height;
-    /* 0x1C */ float width;
-    /* 0x20 */ void *msg;
-};
-typedef char check_size_ccCharBaseParam[sizeof(ccCharBaseParam) == 0x24 ? 1 : -1];
-
-class ccBattleAbility {  // size 0x10
-public:
-    /* 0x00 */ signed short pAtk;
-    /* 0x02 */ signed short pDef;
-    /* 0x04 */ signed short pHit;
-    /* 0x06 */ signed short pEva;
-    /* 0x08 */ signed short mAtk;
-    /* 0x0A */ signed short mDef;
-    /* 0x0C */ signed short mHit;
-    /* 0x0E */ signed short mEva;
-};
-typedef char check_size_ccBattleAbility[sizeof(ccBattleAbility) == 0x10 ? 1 : -1];
-
-class ccAttribute {  // size 0xc
-public:
-    /* 0x00 */ signed short soil;
-    /* 0x02 */ signed short water;
-    /* 0x04 */ signed short fire;
-    /* 0x06 */ signed short wind;
-    /* 0x08 */ signed short thunder;
-    /* 0x0A */ signed short dark;
-};
-typedef char check_size_ccAttribute[sizeof(ccAttribute) == 0xc ? 1 : -1];
-
-class ccTolerance {  // size 0x4
-public:
-    /* 0x00 */ signed short spirit;
-    /* 0x02 */ signed short body;
-};
-typedef char check_size_ccTolerance[sizeof(ccTolerance) == 0x4 ? 1 : -1];
-
-class ccCharParamElement {  // size 0x20
-public:
-    /* 0x00 */ ccBattleAbility battleAbility;
-    /* 0x10 */ ccAttribute attribute;
-    /* 0x1C */ ccTolerance tolerance;
-};
-typedef char check_size_ccCharParamElement[sizeof(ccCharParamElement) == 0x20 ? 1 : -1];
-
-class ccEquipment {  // size 0xc
-public:
-    /* 0x00 */ signed short head;
-    /* 0x02 */ signed short body;
-    /* 0x04 */ signed short arm;
-    /* 0x06 */ signed short leg;
-    /* 0x08 */ signed short weapon;
-    /* 0x0A */ signed short shield;
-};
-typedef char check_size_ccEquipment[sizeof(ccEquipment) == 0xc ? 1 : -1];
-
-class ccSpcParam {  // size 0xdc
-public:
-    /* 0x00 */ ccCharBaseParam base;
-    /* 0x24 */ signed short maxHP;
-    /* 0x26 */ signed short maxSP;
-    /* 0x28 */ ccCharParamElement elm;
-    /* 0x48 */ ccCharParamElement real;
-    /* 0x68 */ ccCharParamElement tune;
-    /* 0x88 */ ccCharParamElement temp;
-    /* 0xA8 */ ccCharParamElement time;
-    /* 0xC8 */ ccEquipment equipment;
-    /* 0xD4 */ float velocity;
-    /* 0xD8 */ signed short job;
-    /* 0xDA */ signed short friendship;
-};
-typedef char check_size_ccSpcParam[sizeof(ccSpcParam) == 0xdc ? 1 : -1];
 
 class ccSaveData {  // size 0x8530
 public:

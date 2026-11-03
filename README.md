@@ -13,7 +13,7 @@ The goal is C/C++ source that compiles back to byte-identical game files and, ev
 | `TOPPAGE.PRG` overlay | 170 KB | 8 pieces; rebuilds **byte-identical** |
 | `DEMO.PRG` overlay | 60 KB | 20 pieces; rebuilds **byte-identical** |
 
-Decompiled: 61 of 5,420 functions (1.13%; 0.35% of the code by size). `system/main.cpp`, `system/oakdebug.cpp`, `system/sysmem.cpp`, `system/syshelper.cpp`, `system/sysdl.cpp`, `system/syspcm.cpp`, `source/gimmick.cpp` (GCMN overlay), `source/MediaTbl.cpp`, `source/NameCodeTbl.cpp`, `source/htmltbl.cpp`, `source/wavetbl.cpp`, `source/walltbl.cpp` and `source/desktop.cpp` (DESKTOP overlay) are complete and linked into the game from C++. `system/sysaxis.cpp` is linked too, with 3 of 4 functions compiled and `EigenVector` still its original assembly (`INCLUDE_ASM`). `ninja report` prints current numbers.
+Decompiled: 63 of 5,420 functions (1.16%; 0.35% of the code by size). `system/main.cpp`, `system/oakdebug.cpp`, `system/sysmem.cpp`, `system/syshelper.cpp`, `system/sysdl.cpp`, `system/syspcm.cpp`, `source/gimmick.cpp` (GCMN overlay), `source/MediaTbl.cpp`, `source/NameCodeTbl.cpp`, `source/htmltbl.cpp`, `source/wavetbl.cpp`, `source/walltbl.cpp` and `source/desktop.cpp` (DESKTOP overlay) are complete and linked into the game from C++. `system/sysaxis.cpp` is linked too, with 3 of 4 functions compiled and `EigenVector` still its original assembly (`INCLUDE_ASM`). `source/fellow01.cpp` (GCMN) is in progress: 2 of 4 functions match. `ninja report` prints current numbers.
 
 ## What we know about the binary
 

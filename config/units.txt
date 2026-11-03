@@ -26,3 +26,4 @@ desktop:source/walltbl link   -O2
 desktop:source/desktop link   -O2
 
 # Work in progress (objdiff only)
+gcmn:source/fellow01   diff   -O2
