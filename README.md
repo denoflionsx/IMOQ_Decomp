@@ -13,7 +13,7 @@ The goal is C/C++ source that compiles back to byte-identical game files and, ev
 | `TOPPAGE.PRG` overlay | 170 KB | 8 pieces; rebuilds **byte-identical** |
 | `DEMO.PRG` overlay | 60 KB | 20 pieces; rebuilds **byte-identical** |
 
-Decompiled: 11 of 5,420 functions. `system/main.cpp` and `system/oakdebug.cpp` are complete and linked into the game from C++; `system/sysmem.cpp` and `system/syshelper.cpp` are in progress. `ninja report` prints current numbers.
+Decompiled: 12 of 5,420 functions. `system/main.cpp` and `system/oakdebug.cpp` are complete and linked into the game from C++; `system/sysmem.cpp` (8 of 13 functions, all data) and `system/syshelper.cpp` are in progress. `ninja report` prints current numbers.
 
 ## What we know about the binary
 
@@ -100,7 +100,9 @@ A successful build writes `main: OK (matches orig/main.bin)` and the same for ea
 
 ## Decompiling
 
-1. Pick a file from `docs/<target>_split.txt` and create `src/<unit>.cpp` under its original path, e.g. `src/source/camera.cpp`. The assembly to work from is in `asm/<target>/<unit>.s` (and `asm/<target>/data/<unit>.*.s` for its data).
+1. Pick a file from `docs/<target>_split.txt` and create `src/<unit>.cpp` under its original path, e.g. `src/source/camera.cpp`. Work from:
+   - the assembly: `asm/<target>/<unit>.s` (and `asm/<target>/data/<unit>.*.s` for its data);
+   - the debug-info dump `docs/dwarf/<unit>.h`: the classes it uses with member offsets, the globals it defines and uses, and every function's exact signature with its parameter and local variable names and registers. Matching usually depends on using the real types and declaring locals the way the original did. `docs/dwarf/types.h` has every named type once.
 2. Re-run `configure.py`. Every file in `src/` is compiled with the game's compiler and gets an objdiff unit.
 3. Compare. Either:
    - open `tools/bin/objdiff.exe` in the repo root (it reads `objdiff.json` and rebuilds through WSL), or
@@ -125,7 +127,7 @@ Not handled yet: a linked file that contributes to the shared `__static_init` ta
 
 ```
 config/            splat configs, symbol files, units.txt (which src files link, and their flags)
-docs/              recovered source file map and per-object split
+docs/              recovered source file map, per-object split; dwarf/ is the generated debug-info dump
 include/           assembler macros now; shared C++ headers later
 src/               decompiled C++, under the original source paths
 tools/             extraction, DWARF, symbol, layout and matching tools
@@ -142,6 +144,11 @@ asm/, assets/, build/, orig/, tools/bin/   generated, game data or downloaded to
 - `tools/gen_configs.py <elf> [targets]`: writes `config/<target>.yaml` and `docs/<target>_split.txt` from that layout. Edit the generator, not the yaml.
 - `tools/bindiff.py`: shows differing ranges between two binaries and the object each falls in.
 - `tools/matchfunc.py <obj> [--show]`: compares each function in a compiled object with the original, ignoring relocated fields.
+- `tools/dwarfdump.py <elf>`: writes `docs/dwarf/` (run automatically by `configure.py` when missing; not committed). Notes on what MWCC's DWARF 1.1 does and doesn't record:
+  - `const`/`volatile` and unnamed parameters are missing, so signatures come from the demangled symbol name, with parameter names from the debug info. A `// debug info names:` note marks functions where the counts differ.
+  - Register 2 on a parameter means "still in its argument register"; vendor opcode `0x80` is a float register; fundamental type `0xa510` is the 128-bit `u_long128`.
+  - Variables are often described in another file's units. A file's dump lists every global whose address lies in that file's data (from the split) as defined there.
+  - Bitfields show DWARF's raw `bit_offset`; member order is what matters for matching.
 - `tools/mwfix.py`, `tools/unsanitize.py`: object fix-ups used by the build (see above).
 - `tools/download_tools.sh`: fetches the pinned compiler, wibo and objdiff releases.
 
@@ -152,6 +159,6 @@ Build notes: the assembler runs with `-march=r5900 -mabi=o64` (o32 register name
 1. ~~Split `main` per original source file.~~
 2. ~~Split the four overlays the same way.~~
 3. ~~Get the compiler running and set up objdiff.~~
-4. Write a DWARF type dumper: the debug info has real struct/class layouts, enums and local variable names, which would turn into shared headers.
-5. Decompile, starting with small leaf functions.
+4. ~~Write a DWARF type dumper.~~
+5. Decompile, starting with small leaf functions and moving shared classes from `docs/dwarf/` into headers under `src/` (like `src/system/sysmem.h`).
 6. Rebuild the full ELF (including symbol and debug sections) and the ISO.

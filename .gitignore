@@ -14,3 +14,4 @@ __pycache__/
 # Downloaded tools
 tools/bin/
 objdiff.json
+docs/dwarf/

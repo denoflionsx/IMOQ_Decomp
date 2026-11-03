@@ -108,7 +108,8 @@ class Layout:
                 continue
             end = a.get(dwarf1.AT_sibling >> 4, len(d))
             u = {'name': short_name(a.get(dwarf1.AT_name >> 4, '?')),
-                 'lo': a.get(dwarf1.AT_low_pc >> 4), 'hi': a.get(dwarf1.AT_high_pc >> 4), 'vars': []}
+                 'lo': a.get(dwarf1.AT_low_pc >> 4), 'hi': a.get(dwarf1.AT_high_pc >> 4), 'vars': [],
+                 'off': off}
             p = off + length
             while p < end:
                 l2, t2, a2 = dwarf1.parse_die(d, p)
@@ -139,10 +140,12 @@ class Layout:
         # of their data unit; the rest have their variables merged into the code.
         text_sec = {u['name']: sec for sec, u in seq if u['lo'] is not None}
         moved_vars = defaultdict(list)
+        moved_cus = defaultdict(list)
         kept = []
         for sec, u in seq:
             if u['lo'] is None and u['name'] in text_sec:
                 moved_vars[(text_sec[u['name']], u['name'])] += u['vars']
+                moved_cus[(text_sec[u['name']], u['name'])].append(u['off'])
             else:
                 kept.append((sec, u))
         seq = kept
@@ -165,6 +168,8 @@ class Layout:
             pcs = [(u['lo'], u['hi']) for u in o['units'] if u['lo'] is not None]
             o['text'] = (min(p[0] for p in pcs), max(p[1] for p in pcs)) if pcs else None
             o['vars'] = [v for u in o['units'] for v in u['vars']] + moved_vars.get((o['sec'], o['name']), [])
+            # DWARF compile-unit offsets that make up this object (for tools/dwarfdump.py)
+            o['cus'] = [u['off'] for u in o['units']] + moved_cus.get((o['sec'], o['name']), [])
             del o['units']
 
         # Data-only files that open a section are listed at the end of the previous
@@ -191,7 +196,7 @@ class Layout:
         extra += [(0x10B624, 'mw/runtime'), (0x169B00, 'source/dtmenu')]
         for a, n in sorted(extra):
             i = next(i for i, o in enumerate(objs) if o['sec'] != 'main' or (o['text'] and o['text'][0] > a))
-            objs.insert(i, {'name': n, 'sec': 'main', 'text': (a, a), 'vars': []})
+            objs.insert(i, {'name': n, 'sec': 'main', 'text': (a, a), 'vars': [], 'cus': []})
         # Text of every object runs to the start of the next one. An overlay's first
         # object also takes the alignment padding after the header.
         for sec in ['main'] + OVERLAYS:

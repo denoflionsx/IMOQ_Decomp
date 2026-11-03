@@ -281,6 +281,9 @@ def main():
             sys.exit(f'missing {expected}: run tools/extract.py <iso> orig first')
         if args.split or not os.path.isdir(f'asm/{t}') or not os.path.exists(f'build/{t}.ld'):
             run_splat(cfg)
+    if args.split or not os.path.exists('docs/dwarf/types.h'):
+        # Reference declarations from the game's debug info (not committed).
+        subprocess.check_call([sys.executable, 'tools/dwarfdump.py', 'orig/SLUS_202.67', '--out', 'docs/dwarf'])
     write_ninja('build.ninja', load_units())
     print('wrote build.ninja and objdiff.json')
 
