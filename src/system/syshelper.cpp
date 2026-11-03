@@ -3,11 +3,7 @@
 
 #include "system/syshelper.h"
 #include "cchalt.h"
-
-extern "C" {
-void sceVu0UnitMatrix(float m[4][4]);
-void sceVu0MulMatrix(float m0[4][4], float m1[4][4], float m2[4][4]);
-}
+#include "libvu0.h"
 
 extern float clipx;
 extern float clipy;
