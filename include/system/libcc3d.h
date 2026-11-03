@@ -9,6 +9,9 @@
 class _sceDmaTag;
 class ccBoneData;
 class ccChunkIndex;
+class ccShadowModel;
+class ccModelHit;
+class ccBbox;
 class ccCoord;
 class ccDrawEnv;
 class ccLayer;
@@ -165,6 +168,82 @@ public:
 typedef char check_size_ccLight[sizeof(ccLight) == 0xb0 ? 1 : -1];
 
 extern float lightVector[4];  // system/libcc3d.cpp
+class ccModelDmaVertex {  // size 0x6
+public:
+    /* 0x00 */ signed short x;
+    /* 0x02 */ signed short y;
+    /* 0x04 */ signed short z;
+};
+typedef char check_size_ccModelDmaVertex[sizeof(ccModelDmaVertex) == 0x6 ? 1 : -1];
+
+class ccModelDmaST {  // size 0x4
+public:
+    /* 0x00 */ unsigned short s;
+    /* 0x02 */ unsigned short t;
+};
+typedef char check_size_ccModelDmaST[sizeof(ccModelDmaST) == 0x4 ? 1 : -1];
+
+class ccMmat {  // size 0x40
+public:
+    /* 0x00 */ ccMaterial *material;
+    /* 0x04 */ unsigned int vertexNum;
+    /* 0x08 */ unsigned short dupFlag;
+    /* 0x0A */ unsigned short dmaTagSize;
+    /* 0x0C */ _sceDmaTag *dmaTagData;
+    /* 0x10 */ ccModelDmaVertex *vertexData;
+    /* 0x14 */ ccModelDmaNormal *normalData;
+    /* 0x18 */ ccModelDmaColor *colorData;
+    /* 0x1C */ ccModelDmaST *stData;
+    /* 0x20 */ unsigned int boneNum;
+    /* 0x24 */ ccBoneData *offsetTbl;
+    /* 0x28 */ unsigned int offsetNum;
+    /* 0x2C */ ccBoneData **bone2Id;
+    /* 0x30 */ void *csBoneData;
+    /* 0x34 */ unsigned int csBoneSize;
+} __attribute__((aligned(16)));  // the dump's size (0x40) is the members (0x38) rounded to 16
+typedef char check_size_ccMmat[sizeof(ccMmat) == 0x40 ? 1 : -1];
+
+class ccModel {  // size 0x40
+public:
+    /* 0x00 */ ccChunkIndex *index;
+    /* 0x04 */ ccBbox *bbox;
+    /* 0x08 */ ccMmat *mmat;
+    /* 0x0C */ float vertexScale;
+    /* 0x10 */ ccCoord **objTbl;
+    /* 0x14 */ unsigned int objNum;
+    /* 0x18 */ unsigned char flag;
+    /* 0x19 */ unsigned char boneFlag;
+    /* 0x1C */ float zoffs;
+    /* 0x20 */ unsigned short type;
+    /* 0x22 */ unsigned short mmatNum;
+    /* 0x24 */ unsigned short dupFlag;
+    /* 0x28 */ sceGsAlpha alpha;
+    /* 0x30 */ unsigned int test;
+    /* 0x34 */ signed short useMatNum;
+    /* 0x38 */ ccMaterial **useMatTbl;
+    /* 0x3C */ ccModelHit *hit;
+};
+typedef char check_size_ccModel[sizeof(ccModel) == 0x40 ? 1 : -1];
+
+class ccObj : public ccCoord {  // size 0xb0
+public:
+    /* 0x90 */ ccChunkIndex *index;
+    /* 0x94 */ ccModel *model;
+    /* 0x98 */ ccModifier *modifier;
+    /* 0x9C */ ccShadowModel *shadow;
+    /* 0xA0 bit 0 */ unsigned short dupModel : 1;
+    /* 0xA0 bit 1 */ unsigned short dupShadow : 1;
+    /* 0xA0 bit 2 */ unsigned short shadowSW : 1;
+    /* 0xA0 bit 3 */ unsigned short fogSW : 1;
+    /* 0xA0 bit 4 */ unsigned short aa1SW : 1;
+    /* 0xA0 bit 5 */ unsigned short transTex : 1;
+    /* 0xA1 */ unsigned char partFlag;
+    /* 0xA2 */ unsigned char dispSW;
+
+    int CheckBoundingBox();
+};
+typedef char check_size_ccObj[sizeof(ccObj) == 0xb0 ? 1 : -1];
+
 extern ccDrawEnv* cc3d;  // system/syslayer.cpp
 
 #endif

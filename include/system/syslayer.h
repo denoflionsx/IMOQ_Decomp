@@ -50,4 +50,6 @@ public:
 } __attribute__((aligned(16)));
 typedef char check_size_ccLayer[sizeof(ccLayer) == 0x40 ? 1 : -1];
 
+extern ccLayer sysLayer;
+
 #endif

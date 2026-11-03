@@ -322,4 +322,16 @@ public:
 };
 typedef char check_size_tGS_DISPFB1[sizeof(tGS_DISPFB1) == 0x8 ? 1 : -1];
 
+class sceGsAlpha {  // size 0x8
+public:
+    /* 0x00 bit 0 */ unsigned long A : 2;
+    /* 0x00 bit 2 */ unsigned long B : 2;
+    /* 0x00 bit 4 */ unsigned long C : 2;
+    /* 0x00 bit 6 */ unsigned long D : 2;
+    /* 0x00 bit 8 */ unsigned long pad8 : 24;
+    /* 0x00 bit 32 */ unsigned long FIX : 8;
+    /* 0x00 bit 40 */ unsigned long pad40 : 24;
+};
+typedef char check_size_sceGsAlpha[sizeof(sceGsAlpha) == 0x8 ? 1 : -1];
+
 #endif
