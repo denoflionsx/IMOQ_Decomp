@@ -36,4 +36,290 @@ public:
 };
 typedef char check_size_sceGsTex1[sizeof(sceGsTex1) == 0x8 ? 1 : -1];
 
+class tGS_PMODE {  // size 0x8
+public:
+    /* 0x00 bit 0 */ unsigned int EN1 : 1;
+    /* 0x00 bit 1 */ unsigned int EN2 : 1;
+    /* 0x00 bit 2 */ unsigned int CRTMD : 3;
+    /* 0x00 bit 5 */ unsigned int MMOD : 1;
+    /* 0x00 bit 6 */ unsigned int AMOD : 1;
+    /* 0x00 bit 7 */ unsigned int SLBG : 1;
+    /* 0x00 bit 8 */ unsigned int ALP : 8;
+    /* 0x00 bit 16 */ unsigned int p0 : 16;
+    /* 0x04 */ unsigned int p1;
+};
+typedef char check_size_tGS_PMODE[sizeof(tGS_PMODE) == 0x8 ? 1 : -1];
+
+class tGS_SMODE2 {  // size 0x8
+public:
+    /* 0x00 bit 0 */ unsigned int INT : 1;
+    /* 0x00 bit 1 */ unsigned int FFMD : 1;
+    /* 0x00 bit 2 */ unsigned int DPMS : 2;
+    /* 0x00 bit 4 */ unsigned int p0 : 28;
+    /* 0x04 */ unsigned int p1;
+};
+typedef char check_size_tGS_SMODE2[sizeof(tGS_SMODE2) == 0x8 ? 1 : -1];
+
+class tGS_DISPFB2 {  // size 0x8
+public:
+    /* 0x00 bit 0 */ unsigned int FBP : 9;
+    /* 0x00 bit 9 */ unsigned int FBW : 6;
+    /* 0x00 bit 15 */ unsigned int PSM : 5;
+    /* 0x00 bit 20 */ unsigned int p0 : 12;
+    /* 0x04 bit 0 */ unsigned int DBX : 11;
+    /* 0x04 bit 11 */ unsigned int DBY : 11;
+    /* 0x04 bit 22 */ unsigned int p1 : 10;
+};
+typedef char check_size_tGS_DISPFB2[sizeof(tGS_DISPFB2) == 0x8 ? 1 : -1];
+
+class tGS_DISPLAY2 {  // size 0x8
+public:
+    /* 0x00 bit 0 */ unsigned int DX : 12;
+    /* 0x00 bit 12 */ unsigned int DY : 11;
+    /* 0x00 bit 23 */ unsigned int MAGH : 4;
+    /* 0x00 bit 27 */ unsigned int MAGV : 2;
+    /* 0x00 bit 29 */ unsigned int p0 : 3;
+    /* 0x04 bit 0 */ unsigned int DW : 12;
+    /* 0x04 bit 12 */ unsigned int DH : 11;
+    /* 0x04 bit 23 */ unsigned int p1 : 9;
+};
+typedef char check_size_tGS_DISPLAY2[sizeof(tGS_DISPLAY2) == 0x8 ? 1 : -1];
+
+class tGS_BGCOLOR {  // size 0x8
+public:
+    /* 0x00 bit 0 */ unsigned int R : 8;
+    /* 0x00 bit 8 */ unsigned int G : 8;
+    /* 0x00 bit 16 */ unsigned int B : 8;
+    /* 0x00 bit 24 */ unsigned int p0 : 8;
+    /* 0x04 */ unsigned int p1;
+};
+typedef char check_size_tGS_BGCOLOR[sizeof(tGS_BGCOLOR) == 0x8 ? 1 : -1];
+
+class sceGsDispEnv {  // size 0x28
+public:
+    /* 0x00 */ tGS_PMODE pmode;
+    /* 0x08 */ tGS_SMODE2 smode2;
+    /* 0x10 */ tGS_DISPFB2 dispfb;
+    /* 0x18 */ tGS_DISPLAY2 display;
+    /* 0x20 */ tGS_BGCOLOR bgcolor;
+};
+typedef char check_size_sceGsDispEnv[sizeof(sceGsDispEnv) == 0x28 ? 1 : -1];
+
+class sceGifTag {  // size 0x10
+public:
+    /* 0x00 bit 0 */ unsigned long NLOOP : 15;
+    /* 0x00 bit 15 */ unsigned long EOP : 1;
+    /* 0x00 bit 16 */ unsigned long pad16 : 16;
+    /* 0x00 bit 32 */ unsigned long id : 14;
+    /* 0x00 bit 46 */ unsigned long PRE : 1;
+    /* 0x00 bit 47 */ unsigned long PRIM : 11;
+    /* 0x00 bit 58 */ unsigned long FLG : 2;
+    /* 0x00 bit 60 */ unsigned long NREG : 4;
+    /* 0x08 bit 0 */ unsigned long REGS0 : 4;
+    /* 0x08 bit 4 */ unsigned long REGS1 : 4;
+    /* 0x08 bit 8 */ unsigned long REGS2 : 4;
+    /* 0x08 bit 12 */ unsigned long REGS3 : 4;
+    /* 0x08 bit 16 */ unsigned long REGS4 : 4;
+    /* 0x08 bit 20 */ unsigned long REGS5 : 4;
+    /* 0x08 bit 24 */ unsigned long REGS6 : 4;
+    /* 0x08 bit 28 */ unsigned long REGS7 : 4;
+    /* 0x08 bit 32 */ unsigned long REGS8 : 4;
+    /* 0x08 bit 36 */ unsigned long REGS9 : 4;
+    /* 0x08 bit 40 */ unsigned long REGS10 : 4;
+    /* 0x08 bit 44 */ unsigned long REGS11 : 4;
+    /* 0x08 bit 48 */ unsigned long REGS12 : 4;
+    /* 0x08 bit 52 */ unsigned long REGS13 : 4;
+    /* 0x08 bit 56 */ unsigned long REGS14 : 4;
+    /* 0x08 bit 60 */ unsigned long REGS15 : 4;
+};
+typedef char check_size_sceGifTag[sizeof(sceGifTag) == 0x10 ? 1 : -1];
+
+class sceGsFrame {  // size 0x8
+public:
+    /* 0x00 bit 0 */ unsigned long FBP : 9;
+    /* 0x00 bit 9 */ unsigned long pad09 : 7;
+    /* 0x00 bit 16 */ unsigned long FBW : 6;
+    /* 0x00 bit 22 */ unsigned long pad22 : 2;
+    /* 0x00 bit 24 */ unsigned long PSM : 6;
+    /* 0x00 bit 30 */ unsigned long pad30 : 2;
+    /* 0x00 bit 32 */ unsigned long FBMSK : 32;
+};
+typedef char check_size_sceGsFrame[sizeof(sceGsFrame) == 0x8 ? 1 : -1];
+
+class sceGsZbuf {  // size 0x8
+public:
+    /* 0x00 bit 0 */ unsigned long ZBP : 9;
+    /* 0x00 bit 9 */ unsigned long pad09 : 15;
+    /* 0x00 bit 24 */ unsigned long PSM : 4;
+    /* 0x00 bit 28 */ unsigned long pad28 : 4;
+    /* 0x00 bit 32 */ unsigned long ZMSK : 1;
+    /* 0x00 bit 33 */ unsigned long pad33 : 31;
+};
+typedef char check_size_sceGsZbuf[sizeof(sceGsZbuf) == 0x8 ? 1 : -1];
+
+class sceGsXyoffset {  // size 0x8
+public:
+    /* 0x00 bit 0 */ unsigned long OFX : 16;
+    /* 0x00 bit 16 */ unsigned long pad16 : 16;
+    /* 0x00 bit 32 */ unsigned long OFY : 16;
+    /* 0x00 bit 48 */ unsigned long pad48 : 16;
+};
+typedef char check_size_sceGsXyoffset[sizeof(sceGsXyoffset) == 0x8 ? 1 : -1];
+
+class sceGsScissor {  // size 0x8
+public:
+    /* 0x00 bit 0 */ unsigned long SCAX0 : 11;
+    /* 0x00 bit 11 */ unsigned long pad11 : 5;
+    /* 0x00 bit 16 */ unsigned long SCAX1 : 11;
+    /* 0x00 bit 27 */ unsigned long pad27 : 5;
+    /* 0x00 bit 32 */ unsigned long SCAY0 : 11;
+    /* 0x00 bit 43 */ unsigned long pad43 : 5;
+    /* 0x00 bit 48 */ unsigned long SCAY1 : 11;
+    /* 0x00 bit 59 */ unsigned long pad59 : 5;
+};
+typedef char check_size_sceGsScissor[sizeof(sceGsScissor) == 0x8 ? 1 : -1];
+
+class sceGsPrmodecont {  // size 0x8
+public:
+    /* 0x00 bit 0 */ unsigned long AC : 1;
+    /* 0x00 bit 1 */ unsigned long pad01 : 63;
+};
+typedef char check_size_sceGsPrmodecont[sizeof(sceGsPrmodecont) == 0x8 ? 1 : -1];
+
+class sceGsColclamp {  // size 0x8
+public:
+    /* 0x00 bit 0 */ unsigned long CLAMP : 1;
+    /* 0x00 bit 1 */ unsigned long pad01 : 63;
+};
+typedef char check_size_sceGsColclamp[sizeof(sceGsColclamp) == 0x8 ? 1 : -1];
+
+class sceGsDthe {  // size 0x8
+public:
+    /* 0x00 bit 0 */ unsigned long DTHE : 1;
+    /* 0x00 bit 1 */ unsigned long pad01 : 63;
+};
+typedef char check_size_sceGsDthe[sizeof(sceGsDthe) == 0x8 ? 1 : -1];
+
+class sceGsTest {  // size 0x8
+public:
+    /* 0x00 bit 0 */ unsigned long ATE : 1;
+    /* 0x00 bit 1 */ unsigned long ATST : 3;
+    /* 0x00 bit 4 */ unsigned long AREF : 8;
+    /* 0x00 bit 12 */ unsigned long AFAIL : 2;
+    /* 0x00 bit 14 */ unsigned long DATE : 1;
+    /* 0x00 bit 15 */ unsigned long DATM : 1;
+    /* 0x00 bit 16 */ unsigned long ZTE : 1;
+    /* 0x00 bit 17 */ unsigned long ZTST : 2;
+    /* 0x00 bit 19 */ unsigned long pad19 : 45;
+};
+typedef char check_size_sceGsTest[sizeof(sceGsTest) == 0x8 ? 1 : -1];
+
+class sceGsDrawEnv1 {  // size 0x80
+public:
+    /* 0x00 */ sceGsFrame frame1;
+    /* 0x08 */ unsigned long frame1addr;
+    /* 0x10 */ sceGsZbuf zbuf1;
+    /* 0x18 */ long zbuf1addr;
+    /* 0x20 */ sceGsXyoffset xyoffset1;
+    /* 0x28 */ long xyoffset1addr;
+    /* 0x30 */ sceGsScissor scissor1;
+    /* 0x38 */ long scissor1addr;
+    /* 0x40 */ sceGsPrmodecont prmodecont;
+    /* 0x48 */ long prmodecontaddr;
+    /* 0x50 */ sceGsColclamp colclamp;
+    /* 0x58 */ long colclampaddr;
+    /* 0x60 */ sceGsDthe dthe;
+    /* 0x68 */ long dtheaddr;
+    /* 0x70 */ sceGsTest test1;
+    /* 0x78 */ long test1addr;
+};
+typedef char check_size_sceGsDrawEnv1[sizeof(sceGsDrawEnv1) == 0x80 ? 1 : -1];
+
+class sceGsPrim {  // size 0x8
+public:
+    /* 0x00 bit 0 */ unsigned long PRIM : 3;
+    /* 0x00 bit 3 */ unsigned long IIP : 1;
+    /* 0x00 bit 4 */ unsigned long TME : 1;
+    /* 0x00 bit 5 */ unsigned long FGE : 1;
+    /* 0x00 bit 6 */ unsigned long ABE : 1;
+    /* 0x00 bit 7 */ unsigned long AA1 : 1;
+    /* 0x00 bit 8 */ unsigned long FST : 1;
+    /* 0x00 bit 9 */ unsigned long CTXT : 1;
+    /* 0x00 bit 10 */ unsigned long FIX : 1;
+    /* 0x00 bit 11 */ unsigned long pad11 : 53;
+};
+typedef char check_size_sceGsPrim[sizeof(sceGsPrim) == 0x8 ? 1 : -1];
+
+class sceGsRgbaq {  // size 0x8
+public:
+    /* 0x00 bit 0 */ unsigned int R : 8;
+    /* 0x00 bit 8 */ unsigned int G : 8;
+    /* 0x00 bit 16 */ unsigned int B : 8;
+    /* 0x00 bit 24 */ unsigned int A : 8;
+    /* 0x04 */ float Q;
+};
+typedef char check_size_sceGsRgbaq[sizeof(sceGsRgbaq) == 0x8 ? 1 : -1];
+
+class sceGsXyz {  // size 0x8
+public:
+    /* 0x00 bit 0 */ unsigned long X : 16;
+    /* 0x00 bit 16 */ unsigned long Y : 16;
+    /* 0x00 bit 32 */ unsigned long Z : 32;
+};
+typedef char check_size_sceGsXyz[sizeof(sceGsXyz) == 0x8 ? 1 : -1];
+
+class sceGsClear {  // size 0x60
+public:
+    /* 0x00 */ sceGsTest testa;
+    /* 0x08 */ long testaaddr;
+    /* 0x10 */ sceGsPrim prim;
+    /* 0x18 */ long primaddr;
+    /* 0x20 */ sceGsRgbaq rgbaq;
+    /* 0x28 */ long rgbaqaddr;
+    /* 0x30 */ sceGsXyz xyz2a;
+    /* 0x38 */ long xyz2aaddr;
+    /* 0x40 */ sceGsXyz xyz2b;
+    /* 0x48 */ long xyz2baddr;
+    /* 0x50 */ sceGsTest testb;
+    /* 0x58 */ long testbaddr;
+};
+typedef char check_size_sceGsClear[sizeof(sceGsClear) == 0x60 ? 1 : -1];
+
+class sceGsDBuff {  // size 0x230
+public:
+    /* 0x00 */ sceGsDispEnv disp[2];
+    /* 0x50 */ sceGifTag giftag0;
+    /* 0x60 */ sceGsDrawEnv1 draw0;
+    /* 0xE0 */ sceGsClear clear0;
+    /* 0x140 */ sceGifTag giftag1;
+    /* 0x150 */ sceGsDrawEnv1 draw1;
+    /* 0x1D0 */ sceGsClear clear1;
+};
+typedef char check_size_sceGsDBuff[sizeof(sceGsDBuff) == 0x230 ? 1 : -1];
+
+class tGS_DISPLAY1 {  // size 0x8
+public:
+    /* 0x00 bit 0 */ unsigned int DX : 12;
+    /* 0x00 bit 12 */ unsigned int DY : 11;
+    /* 0x00 bit 23 */ unsigned int MAGH : 4;
+    /* 0x00 bit 27 */ unsigned int MAGV : 2;
+    /* 0x00 bit 29 */ unsigned int p0 : 3;
+    /* 0x04 bit 0 */ unsigned int DW : 12;
+    /* 0x04 bit 12 */ unsigned int DH : 11;
+    /* 0x04 bit 23 */ unsigned int p1 : 9;
+};
+typedef char check_size_tGS_DISPLAY1[sizeof(tGS_DISPLAY1) == 0x8 ? 1 : -1];
+
+class tGS_DISPFB1 {  // size 0x8
+public:
+    /* 0x00 bit 0 */ unsigned int FBP : 9;
+    /* 0x00 bit 9 */ unsigned int FBW : 6;
+    /* 0x00 bit 15 */ unsigned int PSM : 5;
+    /* 0x00 bit 20 */ unsigned int p0 : 12;
+    /* 0x04 bit 0 */ unsigned int DBX : 11;
+    /* 0x04 bit 11 */ unsigned int DBY : 11;
+    /* 0x04 bit 22 */ unsigned int p1 : 10;
+};
+typedef char check_size_tGS_DISPFB1[sizeof(tGS_DISPFB1) == 0x8 ? 1 : -1];
+
 #endif

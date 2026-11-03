@@ -41,6 +41,8 @@ EF_MIPS_ABI = 0x0000F000
 E_MIPS_ABI_O64 = 0x00002000
 STT_FUNC = 2
 STB_LOCAL = 0
+STB_WEAK = 2
+STB_LOPROC = 13
 
 
 def fix(d):
@@ -53,6 +55,18 @@ def fix(d):
             struct.pack_into('<I', d, off, SHT_PROGBITS)
     flags, = struct.unpack_from('<I', d, 0x24)
     struct.pack_into('<I', d, 0x24, (flags & ~EF_MIPS_ABI) | E_MIPS_ABI_O64)
+    # Inline functions and vtables MWCC emits in every file that needs them
+    # have binding 13 (STB_LOPROC, "multiple definitions OK"). GNU ld doesn't
+    # resolve references to it; STB_WEAK means the same to it.
+    sh = [struct.unpack_from('<10I', d, shoff + i * shentsize) for i in range(shnum)]
+    for s in sh:
+        if s[1] != 2:  # SHT_SYMTAB
+            continue
+        for j in range(s[5] // 16):
+            off = s[4] + j * 16 + 12
+            info = d[off]
+            if info >> 4 == STB_LOPROC:
+                d[off] = (STB_WEAK << 4) | (info & 0xf)
 
 
 def local_functions(d):

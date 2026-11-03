@@ -13,6 +13,7 @@ class ccCoord;
 class ccDrawEnv;
 class ccLayer;
 class ccLight;
+class ccLightChunk;
 class ccLightGrp;
 class ccMaterial;
 class ccMmat;
@@ -121,9 +122,49 @@ public:
     /* 0xD0 */ float fogA;
     /* 0xD4 */ float fogB;
     /* 0xD8 */ unsigned int fogColor;
+
+    ccDrawEnv();
+    void Reset();
+    void SetMipmap(int k, int l);
+    void SetMipmapMode(int mmag, int mmin);
+    void SetLightNormal(float* n1, float* n2, float* n3);
+    void SetLightColor(float* c1, float* c2, float* c3, float* ambient);
+    void SetAmbient(float* ambient);
+    void SetAmbient(unsigned int amb);
+    unsigned int GetAmbient();
+    void GetAmbient(float* amb);
+    void SetFogBlend(float rate, unsigned int color);
+    void ResetFogBlend();
+    void SetFog(float fogNear, float fogFar, float fogMin, float fogMax, unsigned int color);
+    void SetFog(float fogNear, float fogFar, unsigned int color);
+    void SetLightMatrix(float (*lightNormal)[4], float (*lightColor)[4], float* checkPos);
 };
 typedef char check_size_ccDrawEnv[sizeof(ccDrawEnv) == 0xe0 ? 1 : -1];
 
+class ccLightSetInfo {  // size 0x30
+public:
+    /* 0x00 */ sceVu0FVECTOR color;
+    /* 0x10 */ sceVu0FVECTOR normal;
+    /* 0x20 */ float intensity;
+};
+typedef char check_size_ccLightSetInfo[sizeof(ccLightSetInfo) == 0x30 ? 1 : -1];
+
+class ccLight : public ccCoord {  // size 0xb0
+public:
+    /* 0x90 */ ccLightChunk *chunk;
+    /* 0x94 */ signed short type;
+    /* 0x96 */ signed char priority;
+    /* 0x98 */ ccLight *next;
+    /* 0x9C */ ccLight *before;
+    /* 0xA0 */ ccLightGrp *grpRoot;
+
+    virtual ~ccLight();
+    virtual int CheckRange(ccLightSetInfo*, float*) { return 0; }
+    /* 0xA4 */ // vtable pointer
+};
+typedef char check_size_ccLight[sizeof(ccLight) == 0xb0 ? 1 : -1];
+
+extern float lightVector[4];  // system/libcc3d.cpp
 extern ccDrawEnv* cc3d;  // system/syslayer.cpp
 
 #endif

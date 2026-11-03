@@ -17,6 +17,7 @@ main:system/syshelper  link
 main:system/sysdl      link
 main:system/syspcm     link
 main:system/sysaxis    link
+main:system/sysdrawenv link   -O2,p -inline auto
 gcmn:source/gimmick    link   -O2,p -inline auto
 desktop:source/MediaTbl link  -O2
 desktop:source/NameCodeTbl link -O2
