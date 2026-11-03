@@ -1,0 +1,101 @@
+// The world manager: which town, field or dungeon is loaded, and its layers
+// (source/world_man.cpp). Generated from the game's DWARF info by
+// tools/dwarf_class.py.
+#ifndef WORLD_MAN_H
+#define WORLD_MAN_H
+
+#include "libvu0.h"
+
+class DUNGEON;
+class EVENTAREA;
+class ROOTTOWN;
+class WORDPARAM;
+class WORLD;
+class ccBufferSampling;
+class ccDistantLight;
+class ccLayer;
+class ccShadowPacket;
+
+class WARP {  // size 0x20
+public:
+    /* 0x00 */ sceVu0FVECTOR pos;
+    /* 0x10 */ int block;
+};
+typedef char check_size_WARP[sizeof(WARP) == 0x20 ? 1 : -1];
+
+class WORLD_MAN {  // size 0x4e0
+public:
+    /* 0x00 */ int transMode;
+    /* 0x04 */ int mirageFlag;
+    /* 0x08 */ int flag;
+    /* 0x0C */ int bgnum;
+    /* 0x10 */ int fieldtype;
+    /* 0x20 */ sceVu0FVECTOR position;
+    /* 0x30 */ int numDungeon;
+    /* 0x34 */ int dungeonType[3];
+    /* 0x40 */ unsigned int eventAreaSeed;
+    /* 0x44 */ unsigned int fieldSeed;
+    /* 0x48 */ unsigned int dungeonSeed[3];
+    /* 0x54 */ int entryFlag[4];
+    /* 0x64 */ int GateNum;
+    /* 0x70 */ sceVu0FVECTOR eventStartPos;
+    /* 0x80 */ sceVu0FVECTOR centerPos;
+    /* 0x90 */ sceVu0FVECTOR lightDirc;
+    /* 0xA0 */ ccDistantLight *mainLight;
+    /* 0xB0 */ sceVu0FVECTOR transCenter;
+    /* 0xC0 */ sceVu0FVECTOR transDiff;
+    /* 0xD0 */ sceVu0FVECTOR inPoint[2];
+    /* 0xF0 */ int hackFlag;
+    /* 0xF4 */ int prevFlag;
+    /* 0xF8 */ int prevBlock;
+    /* 0xFC */ int prevFloor;
+    /* 0x100 */ int lastRoom;
+    /* 0x110 */ sceVu0FVECTOR prevPos;
+    /* 0x120 */ int eventAreaNumber;
+    /* 0x124 */ int eventAreaFlag;
+    /* 0x128 */ int townMapMode;
+    /* 0x12C */ int fieldMapMode;
+    /* 0x130 */ int dungeonMapMode;
+    /* 0x134 */ int timeSym;
+    /* 0x138 */ int dungeonLevelNum;
+    /* 0x13C */ int dungeonRoomNum;
+    /* 0x140 */ int clutType;
+    /* 0x144 */ int texType;
+    /* 0x148 */ float mapAlpha;
+    /* 0x14C */ int A;
+    /* 0x150 */ int B;
+    /* 0x154 */ int C;
+    /* 0x158 */ WORDPARAM *wordparam;
+    /* 0x15C */ int defSE;
+    /* 0x160 */ int specialRoom;
+    /* 0x164 */ int dungeonback;
+    /* 0x168 */ int warpFlag;
+    /* 0x170 */ WARP warpPoint[21];
+    /* 0x410 */ ccShadowPacket *shadow;
+    /* 0x414 */ ccShadowPacket *shadow2;
+    /* 0x418 */ ccBufferSampling *dof;
+    /* 0x41C */ ccBufferSampling *dof2;
+    /* 0x420 */ float minx;
+    /* 0x424 */ float miny;
+    /* 0x428 */ float maxx;
+    /* 0x42C */ float maxy;
+    /* 0x430 */ ROOTTOWN *roottown;
+    /* 0x434 */ WORLD *world;
+    /* 0x438 */ DUNGEON *dungeon[3];
+    /* 0x444 */ EVENTAREA *eventmap;
+    /* 0x450 */ sceVu0FVECTOR fieldStartPos;
+    /* 0x460 */ sceVu0FVECTOR dungeonPos[3];
+    /* 0x490 */ ccLayer *mapLayer;
+    /* 0x494 */ ccLayer *bgLayer[10];
+    /* 0x4BC */ ccLayer *objLayer;
+    /* 0x4C0 */ ccLayer *obj2Layer;
+    /* 0x4C4 */ ccLayer *floorLayer;
+    /* 0x4C8 */ ccLayer *effLayer;
+    /* 0x4CC */ ccLayer *charLayer;
+    /* 0x4D0 */ ccLayer *refLayer;
+};
+typedef char check_size_WORLD_MAN[sizeof(WORLD_MAN) == 0x4e0 ? 1 : -1];
+
+extern WORLD_MAN* worldman;
+
+#endif
