@@ -28,3 +28,4 @@ desktop:source/desktop link   -O2
 # Work in progress (objdiff only)
 gcmn:source/fellow01   diff   -O2
 gcmn:source/fellow02   diff   -O2
+gcmn:source/fellow03   diff   -O2
