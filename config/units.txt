@@ -47,3 +47,4 @@ gcmn:source/fellow14   diff   -O2
 gcmn:source/fellow15   diff   -O2
 gcmn:source/fellow16   diff   -O2
 gcmn:source/fellow17   diff   -O2
+demo:source/demo        link   -O2,p -inline auto
