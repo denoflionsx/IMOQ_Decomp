@@ -21,7 +21,7 @@ AS_FLAGS = '-EL -march=r5900 -mabi=o64 -G0 -no-pad-sections -Iinclude'
 WIBO = 'tools/bin/wibo'
 MWCC = 'tools/bin/compilers/mwcps2-3.0.1-020123/mwccps2.exe'
 # Base flags for every file. Optimization differs per file (see config/units.txt).
-MWCC_FLAGS = '-c -g -Cpp_exceptions off -str readonly -Iinclude'
+MWCC_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -str readonly -Iinclude'
 DEFAULT_OPT = '-O4,p'
 
 TARGETS = {
@@ -44,6 +44,8 @@ PIECE = {
     'bss': ('.bss.s', '.bss', '.bss'),
 }
 NOT_UNITS = {'header', 'static_init', 'common'}
+# Sections of a compiled object that hold data (see the globalize rule).
+DATA_SECTIONS = {'.data', '.rodata', '.sdata', '.sbss', '.bss', '.vtables', '.init'}
 
 
 def tool(name):
@@ -150,6 +152,9 @@ def write_link_script(t, linked, out):
     repl, drop, vram = {}, set(), {}
     for p in pieces(t):
         if 'sec' not in p:
+            if p['type'] == 'textbin':
+                # An overlay's MWo3 header starts its output section.
+                vram[f'{p["obj"]}(.text);'] = p['vram']
             continue
         vram[f'{p["obj"]}({p["sec"]});'] = p['vram']
         if p['unit'] in linked:
@@ -199,7 +204,7 @@ def write_ninja(out, units):
              ' && python3 tools/mwfix.py $raw $out\n  description = MWCC $in\n\n')
     # objdiff target: all pieces of one original file in one object, with MWCC's
     # section names and the real (unsanitized) symbol names.
-    w.append('rule globalize\n  command = python3 tools/mwfix.py --globalize-funcs $in $out\n'
+    w.append('rule globalize\n  command = python3 tools/mwfix.py --globalize-funcs $extern $in $out\n'
              '  description = GLOBALIZE $out\n\n')
     w.append('rule rensec\n  command = ${cross}objcopy $rename $in $out\n  description = RENSEC $out\n\n')
     w.append('rule target\n  command = ${cross}ld -EL -r -o $out $in && python3 tools/unsanitize.py $out $names\n'
@@ -263,7 +268,11 @@ def write_ninja(out, units):
                     # _ccMalloc); GNU ld does not, so the copy used for linking has
                     # its local functions made global.
                     lnk = f'build/{t}/link/{unit}.o'
-                    w.append(f'build {lnk}: globalize {base} | tools/mwfix.py\n')
+                    # Data the unit doesn't own in this target (an overlay's
+                    # vtables are in main) comes from the owning target.
+                    owned = {p['mwsec'] for p in ups}
+                    ext = ' '.join(f'--extern-section {x}' for x in sorted(DATA_SECTIONS - owned))
+                    w.append(f'build {lnk}: globalize {base} | tools/mwfix.py\n  extern = {ext}\n')
             od_units.append(od)
         missing = {u for (tt, u), (s, _) in units.items() if tt == t and s == 'link'} - linked
         if missing:
