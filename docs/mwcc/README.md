@@ -71,6 +71,27 @@ What this means when matching:
 
 Example: in `_ccMalloc` the original keeps `free` in `$s1` throughout and `now` in `$s2`, while a straightforward rewrite let the compiler split `free` and merge a piece into `now`. The fix was a source shape that connects `free`'s assignments. The top-down search's "out of memory" path jumps (`goto halt`) into the bottom-up path's halt block, which then falls through into code that uses `free`. With that in place the register allocation matched exactly; the last two instructions came from assigning `SearchFree`'s result inside the `if` condition.
 
+## Register selection (the colorer)
+
+The allocator (`0x4AF340`) runs build → coalesce → color → spill, up to 10 rounds per register class. The colorer (`0x4AED10`) is Chaitin-style:
+- **Simplify** sweeps virtual registers in ascending number and pushes every node whose degree is below the number of available registers, repeating until none is left. When it gets stuck, it picks a spill candidate by cost ÷ degree.
+- **Select** pops the stack, so **higher-numbered values pick first** and take the lowest free register.
+
+Higher-numbered means created later: compiler temporaries come after named variables, and split pieces of a variable get new numbers.
+
+Practical consequences:
+- When two named locals swap registers, change their declaration order (`tools/permute_decls.py`).
+- When a temporary and a variable swap, change whether the value is a temporary inside an expression or assigned to a variable as its own statement. For `InitFirst`, writing the block end as `he = ht + heap_size;` followed by one expression for both 16-byte steps and the mask moved three values into the right registers.
+
+## Checking locals against the debug info
+
+Compile your version with `-g` and compare its debug-info locals with the game's (`docs/dwarf/<unit>.h`):
+- MWCC lists locals in **reverse declaration order** (confirmed on our own objects).
+- It lists locals of nested blocks and `for (int i…)` loops too.
+- It does **not** list locals of inlined functions.
+
+So if the game's debug info is missing a variable your version needs (like a loop counter), the original either reused another local or the code came from an inline function. `InitFirst`'s loop is written as `ccHeapFree::InitTbl()` for that reason.
+
 ## Opcode table
 
 `opcodes.tsv` lists the 724 instruction forms the code generator knows:

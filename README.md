@@ -13,7 +13,7 @@ The goal is C/C++ source that compiles back to byte-identical game files and, ev
 | `TOPPAGE.PRG` overlay | 170 KB | 8 pieces; rebuilds **byte-identical** |
 | `DEMO.PRG` overlay | 60 KB | 20 pieces; rebuilds **byte-identical** |
 
-Decompiled: 16 of 5,420 functions. `system/main.cpp` and `system/oakdebug.cpp` are complete and linked into the game from C++. `system/sysmem.cpp` has 12 of 13 functions and all its data matching (`InitFirst` is written but `NONMATCHING`); `system/syshelper.cpp` is in progress. `ninja report` prints current numbers.
+Decompiled: 16 of 5,420 functions. `system/main.cpp` and `system/oakdebug.cpp` are complete and linked into the game from C++. `system/sysmem.cpp` has 12 of 13 functions and all its data matching (`InitFirst` is written but `NONMATCHING`, 97% per objdiff); `system/syshelper.cpp` is in progress. `ninja report` prints current numbers.
 
 ## What we know about the binary
 
@@ -113,6 +113,7 @@ A successful build writes `main: OK (matches orig/main.bin)` and the same for ea
    - **Real types and loop shapes.** `while` loops and `for` loops compile differently. Pointer comparisons need the right types (`&list <= ltop->next` vs `ltop->next >= &list` changed the code).
    - **Block-scoped locals.** When the dump lists a name twice (`size`, `free` in `_ccFree`), the original declared it in separate `{ }` blocks.
    - **Shared error paths and assignments in conditions.** `_ccMalloc` only matched once both "out of memory" branches shared one halt block (`goto halt` into the other branch), and `SearchFree`'s result was assigned inside the `if` condition. A tell for the first: in the original assembly, one error path jumps into another branch's code and falls through into it.
+   - **Missing locals.** If the game's debug info lacks a variable your version needs (a loop counter, say), the original reused another local or the code came from an inline function. MWCC records nested-block locals but not those of inlined functions.
    - **Merge vs. no merge.** If two variables share a register in our build but not in the original (or the other way round), it's a data-flow difference, not declaration order. See "Register coalescing" in [docs/mwcc/README.md](docs/mwcc/README.md).
    - **The `nop` after the fatal-error store** (`sw $zero, 0($zero)`) comes from the original's halt macro; `ccHalt()` in `sysmem.cpp` reproduces it with `asm("nop")`.
 5. When every function and all data in the file match, set it to `link` in `config/units.txt`. The game is then linked from the compiled object, and `ninja` proves it still matches byte for byte.

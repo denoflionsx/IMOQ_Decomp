@@ -31,16 +31,17 @@ ccHeapFreeList2 ccHeapFree::freeTbl[257];
     *(int*)0 = 0; \
     asm("nop")
 
-// NONMATCHING: 46 of 97 instructions differ (register allocation and
-// scheduling around the alignment and the unrolled freeTbl loop).
+// NONMATCHING: 8 of 97 instructions differ: three values in the first block
+// after malloc get each other's registers (the raw end pointer should be in
+// $a0, ht + 15 in $v1). The debug info lists no loop counter, so the loop is
+// written through inline helpers (ccHeapFree::InitTbl).
 // Allocate the whole arena below the stack and register it as one free block.
 void ccHeap::InitFirst()
 {
-    ccHeapFree* free;
-    ccHeap* he;
-    ccHeap* ht;
     int heap_size;
-    int i;
+    ccHeap* ht;
+    ccHeap* he;
+    ccHeapFree* free;
 
     if ((int)_stack_size != 0x8000) {
         ccHalt();
@@ -50,20 +51,17 @@ void ccHeap::InitFirst()
     if (ht == 0) {
         ccHalt();
     }
-    he = (ccHeap*)((char*)ht + heap_size - 0x10);
-    ht = (ccHeap*)(((int)ht + 0xF) & ~0xF);
+    he = (ccHeap*)((char*)ht + heap_size);
     useSize = 0;
     useMax = 0;
-    he = (ccHeap*)((int)(he - 1) & ~0xF);
+    he = (ccHeap*)(((int)(he - 1) - 0x10) & ~0xF);
+    ht = (ccHeap*)(((int)ht + 0xF) & ~0xF);
     heapTop = ht;
     useEnd = (unsigned int)(ht + 1);
     heapEnd = he;
     heapNow = ht;
     useEndB = (unsigned int)he;
-    for (i = 0; i < 257; i++) {
-        ccHeapFree::freeTbl[i].before = &ccHeapFree::freeTbl[i];
-        ccHeapFree::freeTbl[i].next = &ccHeapFree::freeTbl[i];
-    }
+    ccHeapFree::InitTbl();
     ht->before = 0;
     ht->next = he;
     ht->size = 0x10;

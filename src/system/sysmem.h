@@ -25,6 +25,9 @@ class ccHeapFreeList2 {  // size 0x8
 public:
     /* 0x00 */ ccHeapFreeList2* next;
     /* 0x04 */ ccHeapFreeList2* before;
+
+    // Empty list: both links point at the head itself.
+    void Init() { before = this; next = this; }
 };
 
 // A free block: linked into freeTbl by size (16-byte buckets below 4 KB,
@@ -39,6 +42,10 @@ public:
     void AddTbl(unsigned int l_size);
 
     static ccHeapFreeList2 freeTbl[257];
+
+    static void InitTbl() {
+        for (int i = 0; i < 257; i++) freeTbl[i].Init();
+    }
 };
 
 void* ccMalloc(unsigned int size);
