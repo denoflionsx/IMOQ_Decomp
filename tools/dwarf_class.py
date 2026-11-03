@@ -105,8 +105,11 @@ class Layout:
 
     def _is_vec(self, cname, m):
         typ, _, dims, ind = split_decl(m['decl'])
+        # An aligned vector shows as a gap before it, or (when there's no gap,
+        # e.g. at offset 0) as a class size that is a multiple of 16: derived
+        # classes depend on that alignment for their size.
         return (not ind and typ == 'float' and dims and dims[-1] == 4 and m['off'] % 16 == 0
-                and self.natural_off(cname, m) != m['off'])
+                and (self.natural_off(cname, m) != m['off'] or self.c[cname]['size'] % 16 == 0))
 
     def natural_off(self, cname, target):
         """Offset plain layout would give `target`, from the previous member's end."""
@@ -166,7 +169,7 @@ def emit(classes, roots, skip=()):
             sys.exit(f'no class {r} in the dump')
         visit(r)
     out = []
-    fw = sorted(fwd - set(order) - set(skip))
+    fw = sorted(fwd - set(skip))   # also those defined further down
     if fw:
         out += [f'class {n};' for n in fw] + ['']
     for name in order:
