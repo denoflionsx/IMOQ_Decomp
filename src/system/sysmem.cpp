@@ -105,44 +105,27 @@ void ccHeapFree::AddTbl(unsigned int l_size)
         size = l_size;
         ltop = &freeTbl[l_size >> 4];
         if (&list <= ltop->next) {
-            list.next = ltop->next;
-            list.before = ltop;
-            ltop->next->before = &list;
-            ltop->next = &list;
+            list.Insert_After(ltop);
             return;
         }
         for (lnow = ltop->before; lnow != ltop; lnow = lnow->next) {
             if (lnow < &list) {
-                list.next = lnow->next;
-                list.before = lnow;
-                lnow->next->before = &list;
-                lnow->next = &list;
+                list.Insert_After(lnow);
                 return;
             }
         }
-        list.next = ltop->next;
-        list.before = ltop;
-        ltop->next->before = &list;
-        ltop->next = &list;
+        list.Insert_After(ltop);
         return;
     }
     size = l_size;
     ltop = &freeTbl[256];
-    lnow = ltop->next;
-    while (lnow != ltop) {
+    for (lnow = ltop->next; lnow != ltop; lnow = lnow->next) {
         if (&list < lnow) {
-            list.next = lnow;
-            list.before = lnow->before;
-            lnow->before->next = &list;
-            lnow->before = &list;
+            list.Insert_Before(lnow);
             return;
         }
-        lnow = lnow->next;
     }
-    list.next = ltop;
-    list.before = ltop->before;
-    ltop->before->next = &list;
-    ltop->before = &list;
+    list.Insert_Before(ltop);
 }
 
 // Both "out of memory" paths share one halt: the top-down path jumps into the
@@ -173,10 +156,7 @@ static void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int 
         before = free->heap;
         next = before->next;
         now = (ccHeap*)free;
-        if (&free->list != free->list.next) {
-            free->list.next->before = free->list.before;
-            free->list.before->next = free->list.next;
-        }
+        free->list.Remove();
     } else {
         top = ccHeap::heapTop;
         before = ccHeap::heapEnd;
@@ -184,14 +164,11 @@ static void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int 
             next = before;
             before = before->before;
             free = (ccHeapFree*)((char*)before + before->size);
-            fsize = (char*)next - (char*)free;
+            fsize = reinterpret_cast<unsigned int>(next) - reinterpret_cast<unsigned int>(free);
             if (fsize >= size) break;
         } while (before != top);
         if ((unsigned int)free < ccHeap::useEndB && fsize >= 0x20) {
-            if (&free->list != free->list.next) {
-                free->list.next->before = free->list.before;
-                free->list.before->next = free->list.next;
-            }
+            free->list.Remove();
         }
         now = (ccHeap*)((char*)next - size);
         if ((unsigned int)now < ccHeap::useEnd) {
@@ -216,7 +193,7 @@ static void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int 
     if (ccHeap::useMax < ccHeap::useSize) ccHeap::useMax = ccHeap::useSize;
     if (!(flag & 2)) {
         free = (ccHeapFree*)((char*)now + size);
-        fsize = (char*)next - (char*)free;
+        fsize = reinterpret_cast<unsigned int>(next) - reinterpret_cast<unsigned int>(free);
         if (ccHeap::useEnd < (unsigned int)free) ccHeap::useEnd = (unsigned int)free;
         if (fsize >= 0x20) {
             free->AddTbl(fsize);
@@ -266,20 +243,15 @@ static void _ccFree(void* adrs)
             ccHeap::useEnd = (unsigned int)before + before->size;
         }
         free = (ccHeapFree*)((char*)now + now->size);
-        if ((unsigned int)((char*)next - (char*)free) >= 0x20) {
-            if (&free->list != free->list.next) {
-                free->list.next->before = free->list.before;
-                free->list.before->next = free->list.next;
-            }
+        size = reinterpret_cast<unsigned int>(next) - reinterpret_cast<unsigned int>(free);
+        if (size >= 0x20) {
+            free->list.Remove();
         }
-        free = (ccHeapFree*)((char*)before + before->size);
-        if ((unsigned int)((char*)now - (char*)free) >= 0x20) {
-            if (&free->list != free->list.next) {
-                free->list.next->before = free->list.before;
-                free->list.before->next = free->list.next;
-            }
+        free = reinterpret_cast<ccHeapFree*>(reinterpret_cast<unsigned int>(before) + before->size);
+        if (reinterpret_cast<unsigned int>(now) - reinterpret_cast<unsigned int>(free) >= 0x20) {
+            free->list.Remove();
         }
-        size = (char*)next - (char*)free;
+        size = reinterpret_cast<unsigned int>(next) - reinterpret_cast<unsigned int>(free);
         if (size >= 0x20) {
             free->AddTbl(size);
             free->heap = before;
@@ -287,15 +259,12 @@ static void _ccFree(void* adrs)
     } else if (ccHeap::useEndB == (unsigned int)now) {
         ccHeapFree* free;
         unsigned int size;
-        free = (ccHeapFree*)((char*)before + before->size);
-        if ((unsigned int)((char*)now - (char*)free) >= 0x20) {
-            if (&free->list != free->list.next) {
-                free->list.next->before = free->list.before;
-                free->list.before->next = free->list.next;
-            }
+        free = reinterpret_cast<ccHeapFree*>(reinterpret_cast<unsigned int>(before) + before->size);
+        if (reinterpret_cast<unsigned int>(now) - reinterpret_cast<unsigned int>(free) >= 0x20) {
+            free->list.Remove();
         }
-        free = (ccHeapFree*)((char*)before + before->size);
-        size = (char*)next - (char*)free;
+        free = reinterpret_cast<ccHeapFree*>(reinterpret_cast<unsigned int>(before) + before->size);
+        size = reinterpret_cast<unsigned int>(next) - reinterpret_cast<unsigned int>(free);
         if (size >= 0x20) {
             free->AddTbl(size);
             free->heap = before;
@@ -331,10 +300,7 @@ int ccMemReduce(void* adrs, unsigned int newsize)
         free = (ccHeapFree*)((char*)now + now->size);
         size = reinterpret_cast<unsigned int>(next) - reinterpret_cast<unsigned int>(free);
         if (size >= 0x20) {
-            if (&free->list != free->list.next) {
-                free->list.next->before = free->list.before;
-                free->list.before->next = free->list.next;
-            }
+            free->list.Remove();
         }
         free = (ccHeapFree*)((char*)now + newsize);
         size = reinterpret_cast<unsigned int>(next) - reinterpret_cast<unsigned int>(free);

@@ -135,17 +135,29 @@ ccChunkIndex* ccMatchIndex(const ccSearchChunkName& match, const ccChunkIndex* i
     return f ? (ccChunkIndex*)index : 0;
 }
 
+static inline void Grow_Search_Table_Capacity(u16& capacity) {
+    if (capacity >= 0x8000) {
+        ccHalt();
+    }
+    capacity *= 2;
+}
+
+template <class Entry>
+static inline void Reset_Search_Table(Entry*& table, u16& count, u16& capacity, u16& requested_size) {
+    if (table) {
+        delete[] table;
+    }
+    if (requested_size == 0) {
+        requested_size = 64;
+    }
+    table = new Entry[requested_size];
+    capacity = requested_size;
+    count = 0;
+}
+
 void ccChunkSearchResult::Reset(unsigned short tSize)
 {
-    if (tbl) {
-        delete[] tbl;
-    }
-    if (tSize == 0) {
-        tSize = 64;
-    }
-    tbl = new ccChunkSearchTbl[tSize];
-    tblSize = tSize;
-    num = 0;
+    Reset_Search_Table(tbl, num, tblSize, tSize);
 }
 
 // Append a chunk unless it is already in the table, doubling the table when full.
@@ -160,10 +172,7 @@ void ccChunkSearchResult::SetTbl(ccChunkBasis* data)
         }
     }
     if (num == tblSize) {
-        if (tblSize >= 0x8000) {
-            ccHalt();
-        }
-        tblSize *= 2;
+        Grow_Search_Table_Capacity(tblSize);
         newTbl = new ccChunkSearchTbl[tblSize];
         for (i = 0; i < num; i++) {
             newTbl[i] = tbl[i];
@@ -176,15 +185,7 @@ void ccChunkSearchResult::SetTbl(ccChunkBasis* data)
 
 void ccSubstSearchResult::Reset(unsigned short tSize)
 {
-    if (tbl) {
-        delete[] tbl;
-    }
-    if (tSize == 0) {
-        tSize = 64;
-    }
-    tbl = new ccSubstSearchTbl[tSize];
-    tblSize = tSize;
-    num = 0;
+    Reset_Search_Table(tbl, num, tblSize, tSize);
 }
 
 void ccSubstSearchResult::SetTbl(void* data, unsigned short ccstag)
@@ -198,10 +199,7 @@ void ccSubstSearchResult::SetTbl(void* data, unsigned short ccstag)
         }
     }
     if (num == tblSize) {
-        if (tblSize >= 0x8000) {
-            ccHalt();
-        }
-        tblSize *= 2;
+        Grow_Search_Table_Capacity(tblSize);
         newTbl = new ccSubstSearchTbl[tblSize];
         for (i = 0; i < num; i++) {
             newTbl[i] = tbl[i];
@@ -269,10 +267,9 @@ void ccRotate(float& rot, float rad)
         if (rot > 3.14159265f) {
             rot -= 6.2831853f;
         }
-    } else {
-        if (rot < -3.14159265f) {
-            rot += 6.2831853f;
-        }
+    }
+    else if (rot < -3.14159265f) {
+        rot += 6.2831853f;
     }
 }
 

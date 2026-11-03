@@ -5,6 +5,8 @@
 
 #include "types.h"
 
+typedef char ccChunkName[30] __attribute__((aligned(8)));
+
 class ccAnmIndex;
 class ccChunkIndex;
 
@@ -14,17 +16,15 @@ public:
     /* 0x04 */ unsigned int adrsFlag : 1;
 };
 
-class ccChunkIndex {  // size 0x40
+class ccChunkIndex {
 public:
     /* 0x00 */ char* path;
-    /* 0x04 */ u32 unk4;  // not in the debug info (name is 8-byte aligned)
-    /* 0x08 */ char name[30];
+    /* 0x08 */ ccChunkName name;
     /* 0x26 */ unsigned short ccstag;
     /* 0x28 */ void* subst;
     /* 0x2C */ ccChunkBasis* chunk;
     /* 0x30 */ ccAnmIndex* anmIndex;
-    /* 0x34 */ u32 unk34[3];  // not in the debug info
-};
+} /* sizeof = 0x40 */ __attribute__((aligned(16)));
 
 class ccCoordChunk : public ccChunkBasis {  // size 0x10
 public:
@@ -41,11 +41,11 @@ public:
     /* 0x20 */ ccChunkIndex* slayerIndex;
 };
 
-class ccSearchChunkName {  // size 0x20
+class ccSearchChunkName {
 public:
-    /* 0x00 */ char name[30];
+    /* 0x00 */ ccChunkName name;
     /* 0x1E */ unsigned char flag;  // name contains a ? or * wildcard
-};
+} /* sizeof = 0x20 */;
 
 class ccChunkSearchTbl {  // size 0x8
 public:
