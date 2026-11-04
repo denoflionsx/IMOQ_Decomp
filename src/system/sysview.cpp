@@ -1,7 +1,6 @@
 // D:\usr\RpgUS\prog\system\sysview.cpp
 // Views: window, clip box, and the camera, projection and layer matrices.
 
-#include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"
 #include "system/libcc3d.h"
@@ -93,66 +92,45 @@ void ccView::SetFrame(float x, float y, float w, float h, float cx, float cy, fl
     SetAspect(ax, ay);
 }
 
-#ifdef NON_MATCHING
-/* NONMATCHING: 10 instructions differ, all float register numbers and the
-   operand order that follows from them. SetAspect and SetLayerCenter share
-   the layer matrix calculation (written out in each here). */
+// The layer matrix calculation SetAspect and SetLayerCenter share. Inline: its
+// local isn't in the game's debug info for either function. The name is ours.
+// The scales are written as shifts (<< 4), which gives the game's multiply
+// operand order and so its float registers (compiler decomp, answers round 7).
+inline void SetLayerScreen(ccView* v)
+{
+    float (*s)[4][4];
+
+    s = (float (*)[4][4])ccSys->spadAdrs;
+    ccSys->spadAdrs += 0x80;
+    sceVu0UnitMatrix(s[0]);
+    if (v->frot != 0.0f) {
+        sceVu0RotMatrixZ(s[0], s[0], v->frot);
+    }
+    sceVu0UnitMatrix(s[1]);
+    s[1][0][0] = (float)(ccSys->screenW << 4) * v->ax / 512.0f;
+    s[1][1][1] = (float)(ccSys->screenH << 4) * v->ay / 384.0f;
+    s[1][3][0] = (float)(((0x1000 - ccSys->screenW + v->scissor.SCAX0 * 2) << 4) + 1) / 2.0f +
+                 16.0f * v->fcx * (unsigned int)ccSys->screenW / 512.0f;
+    s[1][3][1] = (float)(((0x1000 - ccSys->screenH + v->scissor.SCAY0 * 2) << 4) + 1) / 2.0f +
+                 16.0f * v->fcy * (unsigned int)ccSys->screenH / 384.0f;
+    sceVu0MulMatrix(v->layer_screen, s[1], s[0]);
+    ccSys->spadAdrs = (unsigned int)s;
+}
+
 void ccView::SetAspect(float _ax, float _ay)
 {
-    float (*s)[4][4];
-
     ax = _ax;
     ay = _ay;
-    s = (float (*)[4][4])ccSys->spadAdrs;
-    ccSys->spadAdrs += 0x80;
-    sceVu0UnitMatrix(s[0]);
-    if (frot != 0.0f) {
-        sceVu0RotMatrixZ(s[0], s[0], frot);
-    }
-    sceVu0UnitMatrix(s[1]);
-    s[1][0][0] = (float)(ccSys->screenW * 16) * ax / 512.0f;
-    s[1][1][1] = (float)(ccSys->screenH * 16) * ay / 384.0f;
-    s[1][3][0] = (float)((0x1000 - ccSys->screenW + scissor.SCAX0 * 2) * 16 + 1) / 2.0f +
-                 16.0f * fcx * (unsigned int)ccSys->screenW / 512.0f;
-    s[1][3][1] = (float)((0x1000 - ccSys->screenH + scissor.SCAY0 * 2) * 16 + 1) / 2.0f +
-                 16.0f * fcy * (unsigned int)ccSys->screenH / 384.0f;
-    sceVu0MulMatrix(layer_screen, s[1], s[0]);
-    ccSys->spadAdrs = (unsigned int)s;
+    SetLayerScreen(this);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/system/sysview/SetAspect__6ccViewFff.s")
-#endif
 
-#ifdef NON_MATCHING
-/* NONMATCHING (attempt): see SetAspect. */
 void ccView::SetLayerCenter(float _fcx, float _fcy)
 {
-    float (*s)[4][4];
-
     fcx = _fcx;
     fcy = _fcy;
-    s = (float (*)[4][4])ccSys->spadAdrs;
-    ccSys->spadAdrs += 0x80;
-    sceVu0UnitMatrix(s[0]);
-    if (frot != 0.0f) {
-        sceVu0RotMatrixZ(s[0], s[0], frot);
-    }
-    sceVu0UnitMatrix(s[1]);
-    s[1][0][0] = (float)(ccSys->screenW * 16) * ax / 512.0f;
-    s[1][1][1] = (float)(ccSys->screenH * 16) * ay / 384.0f;
-    s[1][3][0] = (float)((0x1000 - ccSys->screenW + scissor.SCAX0 * 2) * 16 + 1) / 2.0f +
-                 16.0f * fcx * (unsigned int)ccSys->screenW / 512.0f;
-    s[1][3][1] = (float)((0x1000 - ccSys->screenH + scissor.SCAY0 * 2) * 16 + 1) / 2.0f +
-                 16.0f * fcy * (unsigned int)ccSys->screenH / 384.0f;
-    sceVu0MulMatrix(layer_screen, s[1], s[0]);
-    ccSys->spadAdrs = (unsigned int)s;
+    SetLayerScreen(this);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/system/sysview/SetLayerCenter__6ccViewFff.s")
-#endif
 
-#ifdef NON_MATCHING
-/* NONMATCHING (attempt): 66 instructions differ from the projection on. */
 void ccView::SetView(const ccCam& cam, float (*mat)[4])
 {
     struct S {
@@ -160,8 +138,8 @@ void ccView::SetView(const ccCam& cam, float (*mat)[4])
         sceVu0FMATRIX m1;
         sceVu0FMATRIX m2;
     };
-    float proj;
     S* s;
+    float proj;
 
     s = (S*)ccSys->spadAdrs;
     ccSys->spadAdrs += sizeof(S);
@@ -180,7 +158,9 @@ void ccView::SetView(const ccCam& cam, float (*mat)[4])
     fview[3][2] = 0.0f;
     fview[3][3] = 1.0f;
     sceVu0ApplyMatrix(viewVector, s->m2, lightVector);
-    proj = (unsigned int)ccSys->screenW / (2.0f * tanf(0.017453292f * cam.viewRange / 2.0f));
+    // In two steps: the game computes the angle before the divisor's 2.0f.
+    proj = 0.017453292f * cam.viewRange / 2.0f;
+    proj = (unsigned int)ccSys->screenW / (2.0f * tanf(proj));
     screenZ = proj;
     ccSetViewScreenClipMatrix(s->m1, s->m2, clip_screen, proj, ax, ay * ccSys->screenAspect, scx, scy, zmin, zmax,
                               bboxClipMin[3], bboxClipMax[3]);
@@ -189,6 +169,3 @@ void ccView::SetView(const ccCam& cam, float (*mat)[4])
     sceVu0MulMatrix(world_screen, s->m1, s->m0);
     ccSys->spadAdrs = (unsigned int)s;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/system/sysview/SetView__6ccViewFRC5ccCamPA4_f.s")
-#endif

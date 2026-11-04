@@ -164,7 +164,9 @@ void ccDrawEnv::SetFog(float fogNear, float fogFar, unsigned int color)
    level 4: the front-end optimizer was off for this function, which
    `#pragma global_optimizer off` reproduces (see SetLightMatrix below). Which
    s register each parameter gets still differs (game: this s4, lightNormal
-   s3, checkPos s2, lightColor s1). */
+   s3, checkPos s2, lightColor s1): the allocator follows the virtual register
+   numbers, and the game's need s above light (compiler decomp, answers
+   round 7). Setting num in each branch gives the game's 183 instructions. */
 // Keep the three highest-priority lights that reach checkPos.
 inline void AddLight(SetLightMatrixWork* s, ccLight* light, float* checkPos)
 {
@@ -181,16 +183,18 @@ inline void AddLight(SetLightMatrixWork* s, ccLight* light, float* checkPos)
                 s->ptbl[1].value = s->ptbl[0].value;
                 s->ptbl[0].item.pri = pri;
                 s->ptbl[0].item.num = n;
+                num = n;
             } else {
                 s->ptbl[2].value = s->ptbl[1].value;
                 s->ptbl[1].item.pri = pri;
                 s->ptbl[1].item.num = n;
+                num = n;
             }
         } else {
             s->ptbl[2].item.pri = pri;
             s->ptbl[2].item.num = n;
+            num = n;
         }
-        num = n;
         s->lightInfo.normal[3] = 1.0f;
         s->lightInfo.color[3] = 0.0f;
         sceVu0CopyVector((*s->lightNormalPtr)[num], s->lightInfo.normal);

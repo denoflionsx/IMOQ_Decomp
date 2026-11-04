@@ -245,16 +245,17 @@ void ccInitThread()
     tscbEnd->SetLink(tscbCtrl);
 }
 
-// The code matches with prev declared first; the game's debug info lists the
-// two locals the other way round.
+// tscb is declared first, as the game's debug info has it. Assigning it
+// through prev keeps the game's registers (compiler decomp, answers round 7).
 void ccThControl(void*)
 {
-    ccTscb* prev;
     ccTscb* tscb;
+    ccTscb* prev;
 
     for (;;) {
         SleepThread();
-        tscb = tscbCtrl;
+        prev = tscbCtrl;
+        tscb = prev;
         for (;;) {
             prev = tscb;
             tscb = tscb->link;
