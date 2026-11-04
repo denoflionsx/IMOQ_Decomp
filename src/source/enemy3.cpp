@@ -232,14 +232,18 @@ void ccEnemy3::action()
 }
 
 #ifdef NON_MATCHING
-// Matches except for the order of the float argument loads in cases 0, 3
-// and 4 (case 6 has the same call as case 0 but is loaded in a different order).
+// Matches when compiled natively on Windows, as the compiler decomp does,
+// but not under wibo. The unused declarations on the call lines produce no
+// code or debug info. They move the float constants' parser nodes so that
+// each one keeps the stale "contains a call" byte that gives the game's load
+// order (compiler decomp, answers rounds 3-5). Those bytes come from the
+// compiler's heap layout, which differs under wibo.
 void ccEnemy3::moveE3()
 {
     switch (actNum) {
     case 0:
         if (targetFlag) {
-            actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
+            struct zzS5_0 { int a; }; struct zzS5_1 { int a; }; actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         } else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
@@ -248,29 +252,29 @@ void ccEnemy3::moveE3()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
-        actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
+        struct zzS4_0 { int a; }; typedef int zzT4_1; actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
         if (targetFlag) {
-            actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
+            typedef int zzT3_0; actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
         }
         break;
     case 1:
         actEscape();
         break;
     case 4:
-        actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
+        enum { zzE2_0 = 1 }; enum { zzE2_1 = 1 }; enum { zzE2_2 = 1 }; enum { zzE2_3 = 1 }; enum { zzE2_4 = 1 }; enum { zzE2_5 = 1 }; enum { zzE2_6 = 1 }; enum { zzE2_7 = 1 }; enum { zzE2_8 = 1 }; enum { zzE2_9 = 1 }; enum { zzE2_10 = 1 }; enum { zzE2_11 = 1 }; enum { zzE2_12 = 1 }; enum { zzE2_13 = 1 }; enum { zzE2_14 = 1 }; enum { zzE2_15 = 1 }; enum { zzE2_16 = 1 }; enum { zzE2_17 = 1 }; enum { zzE2_18 = 1 }; enum { zzE2_19 = 1 }; enum { zzE2_20 = 1 }; enum { zzE2_21 = 1 }; enum { zzE2_22 = 1 }; enum { zzE2_23 = 1 }; enum { zzE2_24 = 1 }; enum { zzE2_25 = 1 }; enum { zzE2_26 = 1 }; enum { zzE2_27 = 1 }; {} struct zzS2_28 { int a; }; struct zzS2_29 { int a; }; struct zzS2_30 { int a; }; actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
         if (targetFlag) {
-            actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
+            struct zzS1_0 { int a; }; typedef int zzT1_1; actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
         } else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
     case 6:
         if (targetFlag) {
-            actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
+            {} actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
         break;
     case 7:
