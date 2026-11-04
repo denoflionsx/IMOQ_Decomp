@@ -79,6 +79,7 @@ public:
     void HitEnable();
     void SetFogSw(int sw);
     int _AnimateForward(unsigned int addframe);
+    void NoteProcess();
     void Draw();
     // Advance the animation if one is set. Inline: the game's code tests
     // anmIndex and calls _AnimateForward with frameSpd. The name is ours.

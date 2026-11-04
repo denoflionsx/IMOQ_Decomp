@@ -2,6 +2,8 @@
 #ifndef SNDLIB_H
 #define SNDLIB_H
 
+class ccChar;
+
 void ccSetMainVol(int vol);
 void ccSqPlay(int sqId);
 void ccSqStop(int sqId);
@@ -11,5 +13,6 @@ void ccSoundFadeOut();
 void ccSeOn3D(int code, float* pos);
 void ccSeOn3DNote(int code, float* pos, char note);
 void ccVoicePgFood(int id);
+void ccSeSetParamInu(unsigned int param, ccChar* ch);
 
 #endif

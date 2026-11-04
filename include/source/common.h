@@ -5,6 +5,7 @@
 
 #include "libvu0.h"
 
+class ccNpcParam;
 class ccAnm;
 class ccClump;
 class ccSpcParam;
@@ -167,6 +168,7 @@ public:
     ccChar();
     void SetBaseParam(ccSpcParam* b);
     void SetBaseParam(ccGimmickParam* b);
+    void SetBaseParam(ccNpcParam* b);
     int Draw();
 };
 
@@ -184,8 +186,11 @@ public:
     /* 0x40 */ unsigned int attlibute;
 
     void SetHitSW(int sw);
+    void HitEnable();
+    int CollisionDetection();
 };
 
 ccGimmickParam* ccGetGimmickParam(int i);
+ccNpcParam* ccGetNpcParam(int i);
 
 #endif

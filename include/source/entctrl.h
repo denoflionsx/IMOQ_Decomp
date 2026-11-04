@@ -103,5 +103,6 @@ typedef char check_size_ccEntryCtrl[sizeof(ccEntryCtrl) == 0x40 ? 1 : -1];
 extern ccEntryCtrl* g_entCtrl;
 
 void ccEntryParamCopy(ccEntryParam* dst, ccEntryParam* src);
+void ccEntryParamClear(ccEntryParam* p);
 
 #endif

@@ -348,9 +348,17 @@ class Layout:
         literals), credited to the owner the first pass gave that data.
         """
         if not hasattr(self, '_assigned'):
-            first = {t: self._assign(t, None) for t in ['main'] + OVERLAYS}
-            owners = {t: self._run_index(t, runs) for t, runs in first.items()}
-            self._assigned = {t: self._assign(t, owners) for t in ['main'] + OVERLAYS}
+            cur = {t: self._assign(t, None) for t in ['main'] + OVERLAYS}
+            # Repeat until stable: data that the first pass gave to the wrong
+            # file (an unreferenced table, owned only through another table)
+            # would otherwise keep crediting its strings to that file.
+            for _ in range(4):
+                owners = {t: self._run_index(t, runs) for t, runs in cur.items()}
+                nxt = {t: self._assign(t, owners) for t in ['main'] + OVERLAYS}
+                if nxt == cur:
+                    break
+                cur = nxt
+            self._assigned = cur
         return self._assigned[target]
 
     def _run_index(self, target, runs):
