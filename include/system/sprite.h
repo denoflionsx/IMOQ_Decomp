@@ -52,6 +52,7 @@ public:
     void SetPrim(int m, int t);
     void SetTex(char* ccs, char* chunk, int tr);
     void MakePacket(int code, int t);
+    void MakePacketStr(char* str, int t);
     void SendPacket();
 
     // Inline setters. The game's code shows them (each reloads the sprite
