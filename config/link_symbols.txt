@@ -5,7 +5,8 @@ __static_init = 0x00375970;
 __exception_table_start__ = 0x00377AF0;
 
 // Sound-table words (seWavTbl, voicetbl) whose values happen to fall inside
-// fellow07's and fellow14's animation-name strings; the split names them after
+// fellow07's and fellow14's animation-name strings and enemyF's object name; the split names them after
 // those literals, which are local in the compiled files.
 lit770_6A57F8 = 0x006A57F8;
 lit777_6A6000 = 0x006A6000;
+lit970_6A8800 = 0x006A8800;
