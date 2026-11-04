@@ -37,6 +37,17 @@ public:
 };
 typedef char check_size_ccAnmChunk[sizeof(ccAnmChunk) == 0x30 ? 1 : -1];
 
+class ccAnmNote {  // size 0x18
+public:
+    /* 0x00 */ ccAnmNote* next;
+    /* 0x04 */ unsigned int event;
+    /* 0x08 */ unsigned int param;
+    /* 0x0C */ unsigned int time;
+    /* 0x10 */ ccCoord* coord;
+    /* 0x14 */ unsigned short ccstag;
+};
+typedef char check_size_ccAnmNote[sizeof(ccAnmNote) == 0x18 ? 1 : -1];
+
 class ccAnm : public ccCoord {  // size 0x110
 public:
     /* 0x90 */ ccAnm *next;
