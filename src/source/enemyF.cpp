@@ -22,7 +22,8 @@ typedef char check_size_ccEnemyF[sizeof(ccEnemyF) == 0x350 ? 1 : -1];
 
 // The game places these tables 8-byte aligned; mwcc aligns objects of 16
 // bytes and more to 16 unless told otherwise.
-char efx1AnmTbl[11][30] __attribute__((aligned(8))) = {
+#pragma align(8)
+char efx1AnmTbl[11][30] = {
     "ANM_efx1atc0",
     "",
     "",
@@ -36,7 +37,7 @@ char efx1AnmTbl[11][30] __attribute__((aligned(8))) = {
     "ANM_efx1dwn0",
 };
 
-char eff1AnmTbl[11][30] __attribute__((aligned(8))) = {
+char eff1AnmTbl[11][30] = {
     "ANM_eff1atc0",
     "",
     "ANM_eff1mag0",
@@ -50,7 +51,7 @@ char eff1AnmTbl[11][30] __attribute__((aligned(8))) = {
     "ANM_eff1dwn0",
 };
 
-char efm1AnmTbl[11][30] __attribute__((aligned(8))) = {
+char efm1AnmTbl[11][30] = {
     "ANM_efm1atc0",
     "ANM_efm1atc1",
     "ANM_efm1mag0",
@@ -64,7 +65,7 @@ char efm1AnmTbl[11][30] __attribute__((aligned(8))) = {
     "ANM_efm1dwn0",
 };
 
-char efs1AnmTbl[11][30] __attribute__((aligned(8))) = {
+char efs1AnmTbl[11][30] = {
     "ANM_efs1atc0",
     "ANM_efs1atc1",
     "ANM_efs1mag0",
@@ -78,7 +79,7 @@ char efs1AnmTbl[11][30] __attribute__((aligned(8))) = {
     "ANM_efs1dwn0",
 };
 
-char efe1AnmTbl[11][30] __attribute__((aligned(8))) = {
+char efe1AnmTbl[11][30] = {
     "ANM_efe1atc0",
     "ANM_efe1atc1",
     "ANM_efe1mag0",
@@ -91,6 +92,7 @@ char efe1AnmTbl[11][30] __attribute__((aligned(8))) = {
     "ANM_efe1dmg1",
     "ANM_efe1dwn0",
 };
+#pragma align
 
 // Not in the debug info.
 static ccEnemyWpInfo efx1WpInfo[1] = {
