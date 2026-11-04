@@ -1,8 +1,5 @@
 // D:\usr\RpgUS\prog\source\gmidol.cpp
 // Idols: gimmicks that open (or remove a trap) when touched.
-// Status: not linked yet. The constructor can't use its original assembly
-// (it owns the "CMP_trall" literal, which the C file must then emit) and its C
-// is 2 instructions off.
 
 #include "include_asm.h"
 #include "libvu0.h"
@@ -28,6 +25,9 @@ public:
     // Inline: main computes the name before loading ccsc, as an inline call's
     // bound argument is. The name is ours.
     void SetEffSw(int sw) { effsw = sw; }
+    // Inline: assigning through it computes the address before the value, as
+    // the constructor's `effsw = 1` does in the game. The name is ours.
+    int& EffSw() { return effsw; }
     void ChangeAnm(const char* name) { anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(name, 0), 0); }
 };
 typedef char check_size_ccGimIdol[sizeof(ccGimIdol) == 0x1f0 ? 1 : -1];
@@ -62,9 +62,6 @@ static void ccDestGimIdol(ccEntryObj* obj)
     }
 }
 
-#ifdef NON_MATCHING
-/* NONMATCHING: 2 instructions differ: the game loads `this` before the
-   constant in `effsw = 1`. */
 ccGimIdol::ccGimIdol(ccEntry* ent)
 {
     ccEntryParam* lep;
@@ -84,7 +81,7 @@ ccGimIdol::ccGimIdol(ccEntry* ent)
     idolId = gimId - 0x26;
     bParam = (ccCharBaseParam*)ccGetGimmickParam(gimId);
     SetBaseParam((ccGimmickParam*)bParam);
-    effsw = 1;
+    EffSw() = 1;
     switch (entParam.param[2]) {
     case -1:
         actNum = 0;
@@ -105,9 +102,6 @@ ccGimIdol::ccGimIdol(ccEntry* ent)
     boxRadiate = entryBoxRadiate(this);
     destFunc = ccDestGimIdol;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/gmidol/__ct__9ccGimIdolFP7ccEntry.s")
-#endif
 
 // The statue-of-god effect above the idol. Inline: the game's main has no
 // locals. The name is ours.

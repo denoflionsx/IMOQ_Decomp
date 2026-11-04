@@ -1,8 +1,5 @@
 // D:\usr\RpgUS\prog\source\enemy3.cpp
 // Enemy type 3 (three variants, x1/s1/m1): a ccEnemy with weapon trails.
-//
-// Not linked yet: moveE3 is kept as assembly, and its jump table would have
-// to sit inside this file's .rodata.
 
 #include "include_asm.h"
 #include "source/calc.h"
