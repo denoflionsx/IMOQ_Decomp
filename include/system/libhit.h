@@ -5,6 +5,7 @@
 
 #include "libvu0.h"
 
+class HIT_MODEL;
 class ccModelHit;
 
 class HIT_FACE {  // size 0x20
@@ -28,6 +29,22 @@ public:
     /* 0x40 */ HIT_FACE face;
 };
 typedef char check_size_HIT_RESULT[sizeof(HIT_RESULT) == 0x60 ? 1 : -1];
+
+class ccModelHit {  // size 0xa0
+public:
+    /* 0x00 */ int hitSW;
+    /* 0x04 */ ccModelHit *next;
+    /* 0x08 */ int type;
+    /* 0x0C */ HIT_MODEL *data;
+    /* 0x10 */ sceVu0FVECTOR rm[4];
+    /* 0x50 */ sceVu0FVECTOR im[4];
+    /* 0x90 */ unsigned int hitObjMask;
+    /* 0x94 */ signed short sn;
+    /* 0x96 */ signed short age;
+
+    void HitEnable(int t);
+};
+typedef char check_size_ccModelHit[sizeof(ccModelHit) == 0xa0 ? 1 : -1];
 
 extern int hitResultNum;
 extern HIT_RESULT hitResult[];

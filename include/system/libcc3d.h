@@ -12,6 +12,7 @@ class ccChunkIndex;
 class ccDummyPosChunk;
 class ccClumpChunk;
 class ccShadowModel;
+class ccModelChunk;
 class ccModelHit;
 class ccBbox;
 class ccCoord;
@@ -58,6 +59,7 @@ public:
     ccClump(ccClumpChunk* chunk);  // inline; see source/gmgate.cpp
     ~ccClump();
     void Init(ccClumpChunk* chunk);
+    void Draw();
 };
 typedef char check_size_ccClump[sizeof(ccClump) == 0xa0 ? 1 : -1];
 
@@ -134,6 +136,7 @@ public:
     /* 0xD8 */ unsigned int fogColor;
 
     ccDrawEnv();
+    static ccDrawEnv* active;
     void Reset();
     void SetMipmap(int k, int l);
     void SetMipmapMode(int mmag, int mmin);
@@ -229,6 +232,12 @@ public:
     /* 0x34 */ signed short useMatNum;
     /* 0x38 */ ccMaterial **useMatTbl;
     /* 0x3C */ ccModelHit *hit;
+
+    ccModel(ccModelChunk* chunk);  // inline: system/libcc3d_clump.h
+    ~ccModel();
+    void SetHitMatrix(float m[4][4]);  // inline: system/libcc3d_clump.h
+    void Init(ccModelChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum);
+    void Draw(ccDrawModelParam* param);
 };
 typedef char check_size_ccModel[sizeof(ccModel) == 0x40 ? 1 : -1];
 

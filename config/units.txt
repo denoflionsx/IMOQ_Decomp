@@ -42,6 +42,7 @@ gcmn:source/water      link   -O4,p -inline auto
 gcmn:source/dfcomplete link   -O2,p -inline auto
 gcmn:source/gmgate     link   -O2,p -inline auto
 gcmn:source/gmidol     diff   -O2,p -inline auto
+gcmn:source/sobj       link   -O2,p -inline auto
 gcmn:source/fellow01   link   -O2,p -inline auto
 gcmn:source/fellow02   link   -O2,p -inline auto
 gcmn:source/fellow03   link   -O2,p -inline auto
