@@ -8,9 +8,11 @@ extern "C" {
 double fabs(double x);
 double sqrt(double x);
 double atan2(double y, double x);
+float atan2f(float y, float x);
 double cos(double x);
 double sin(double x);
 float sinf(float x);
+float sqrtf(float x);
 float cosf(float x);
 float tanf(float x);
 #ifdef __cplusplus

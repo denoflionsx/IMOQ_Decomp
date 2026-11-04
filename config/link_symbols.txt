@@ -10,3 +10,6 @@ __exception_table_start__ = 0x00377AF0;
 lit770_6A57F8 = 0x006A57F8;
 lit777_6A6000 = 0x006A6000;
 lit970_6A8800 = 0x006A8800;
+
+// gcmn functions that main code calls; main's split names them func_<addr>.
+ccTransPosW2P__FPfPf = 0x0059B940;
