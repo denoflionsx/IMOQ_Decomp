@@ -59,6 +59,50 @@ typedef char check_size_ccPrimRadiate[sizeof(ccPrimRadiate) == 0xa0 ? 1 : -1];
 
 ccPrimRadiate* entryBoxRadiate(ccChar* user);
 void ccEnemyEffDustRing(ccChar* chr, float* opos, float scale, float radius, int div, int life, int ptcl);
+class ccEnemyBrPart;
+class ccEntryObj;
+class ccObj;
+class ccStream;
+
+class ccEnemyBrInfo {  // size 0x1c
+public:
+    /* 0x00 */ int axis;
+    /* 0x04 */ int effType;
+    /* 0x08 */ ccObj* objp;
+    /* 0x0C */ ccStream* ccsc;
+    /* 0x10 */ char* objName;
+    /* 0x14 */ char* effName;
+    /* 0x18 */ char* cltName;
+};
+typedef char check_size_ccEnemyBrInfo[sizeof(ccEnemyBrInfo) == 0x1c ? 1 : -1];
+
+class ccEnemyBrParam {  // size 0x40
+public:
+    /* 0x00 */ unsigned short life;
+    /* 0x02 */ unsigned short start;
+    /* 0x04 */ unsigned short end;
+    /* 0x06 */ unsigned short inter;
+    /* 0x10 */ sceVu0FVECTOR param0;
+    /* 0x20 */ sceVu0FVECTOR param1;
+    /* 0x30 */ sceVu0FVECTOR param2;
+};
+typedef char check_size_ccEnemyBrParam[sizeof(ccEnemyBrParam) == 0x40 ? 1 : -1];
+
+class ccEnemyBreath {  // size 0x10
+public:
+    /* 0x00 */ int breathNum;
+    /* 0x04 */ ccObj* objMouth;
+    /* 0x08 */ ccEnemyBrInfo* binfo;
+    /* 0x0C */ ccEnemyBrPart* bpart;
+
+    ccEnemyBreath();
+    ~ccEnemyBreath();
+    void ctrlBreath();
+    void initBreath(ccEnemyBrInfo* bi);
+    void setBreath(ccEnemyBrParam* pa, ccEntryObj* en);
+};
+typedef char check_size_ccEnemyBreath[sizeof(ccEnemyBreath) == 0x10 ? 1 : -1];
+
 float ccPiLimit(float rot);
 
 #endif
