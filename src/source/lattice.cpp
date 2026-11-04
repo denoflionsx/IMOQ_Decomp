@@ -84,9 +84,9 @@ void ccLattice::ClearCnt()
 }
 
 #ifdef NON_MATCHING
-// Differs in two places: the game keeps the always-false unsigned compare of
-// v1's z against 0xFFFFFFFF, and computes each (ptr + n) * 16 index instead
-// of folding n into the store offsets.
+// Differs only in the always-false unsigned compare of v1's z against
+// 0xFFFFFFFF, which the game keeps (li -1; sltu) and the parser folds away.
+// The (int) casts keep each (ptr + n) index whole, as the game computes it.
 void ccLattice::MakePacket(int x, int a, int b, int k)
 {
     struct S {
@@ -145,17 +145,17 @@ void ccLattice::MakePacket(int x, int a, int b, int k)
         kick = 0x8000;
     }
     s->pack[ptr].ul128 = s->c.ul128;
-    s->pack[ptr + 1].ul128 = 0;
-    s->pack[ptr + 1].i32[0] = s->v1.i32[0] + 0x7000;
-    s->pack[ptr + 1].i32[1] = s->v1.i32[1] + 0x7200;
-    s->pack[ptr + 1].i32[2] = s->v1.i32[2];
-    s->pack[ptr + 1].ui32[3] = kick;
-    s->pack[ptr + 2].ul128 = s->c.ul128;
-    s->pack[ptr + 3].ul128 = 0;
-    s->pack[ptr + 3].i32[0] = s->v2.i32[0] + 0x7000;
-    s->pack[ptr + 3].i32[1] = s->v2.i32[1] + 0x7200;
-    s->pack[ptr + 3].i32[2] = s->v2.i32[2];
-    s->pack[ptr + 3].ui32[3] = kick;
+    s->pack[(int)(ptr + 1)].ul128 = 0;
+    s->pack[(int)(ptr + 1)].i32[0] = s->v1.i32[0] + 0x7000;
+    s->pack[(int)(ptr + 1)].i32[1] = s->v1.i32[1] + 0x7200;
+    s->pack[(int)(ptr + 1)].i32[2] = s->v1.i32[2];
+    s->pack[(int)(ptr + 1)].ui32[3] = kick;
+    s->pack[(int)(ptr + 2)].ul128 = s->c.ul128;
+    s->pack[(int)(ptr + 3)].ul128 = 0;
+    s->pack[(int)(ptr + 3)].i32[0] = s->v2.i32[0] + 0x7000;
+    s->pack[(int)(ptr + 3)].i32[1] = s->v2.i32[1] + 0x7200;
+    s->pack[(int)(ptr + 3)].i32[2] = s->v2.i32[2];
+    s->pack[(int)(ptr + 3)].ui32[3] = kick;
     num++;
     ccSys->spadAdrs = (unsigned int)s;
 }
