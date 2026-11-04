@@ -180,6 +180,7 @@ public:
     /* 0x9C */ ccLight *before;
     /* 0xA0 */ ccLightGrp *grpRoot;
 
+    ccLight(short typ, signed char pri);
     virtual ~ccLight();
     virtual int CheckRange(ccLightSetInfo*, float*) { return 0; }
     /* 0xA4 */ // vtable pointer
@@ -201,6 +202,12 @@ public:
     /* 0xC4 */ float farDownStart;
     /* 0xC8 */ float farDownEnd;
     /* 0xCC */ float farDownEnd2;
+
+    // Inline: the game's code calls the base constructor and Init. The
+    // arguments are the game's.
+    ccOmniLight() : ccLight(4, 1) { Init(chunk); }
+    void Init(ccLightChunk* c);
+    int CheckRange(ccLightSetInfo* info, float* pos);
 };
 typedef char check_size_ccOmniLight[sizeof(ccOmniLight) == 0xd0 ? 1 : -1];
 

@@ -20,6 +20,7 @@ void sceVu0Normalize(float v0[4], float v1[4]);
 void sceVu0FTOI0Vector(int v0[4], float v1[4]);
 void sceVu0FTOI4Vector(int v0[4], float v1[4]);
 void sceVu0RotMatrixX(float m0[4][4], float m1[4][4], float rx);
+void sceVu0RotMatrixY(float m0[4][4], float m1[4][4], float ry);
 void sceVu0RotMatrixZ(float m0[4][4], float m1[4][4], float rz);
 void sceVu0InversMatrix(float m0[4][4], float m1[4][4]);
 void sceVu0CopyVector(float v0[4], float v1[4]);
