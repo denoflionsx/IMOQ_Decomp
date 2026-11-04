@@ -85,8 +85,7 @@ void ccLattice::ClearCnt()
 // The (int) casts keep each (ptr + n) index whole, as the game computes it.
 // The game keeps the always-false compare of v1's z against 0xFFFFFFFF
 // (li -1; sltu): with the bound as an assignment the parser can't fold it
-// (compiler decomp, answers round 5). zzM is ours and adds a local to the debug
-// info that the game's doesn't have.
+// (compiler decomp, answers rounds 5-6). ptr is set again before its next use.
 void ccLattice::MakePacket(int x, int a, int b, int k)
 {
     struct S {
@@ -100,7 +99,6 @@ void ccLattice::MakePacket(int x, int a, int b, int k)
     int ptr;
     int n;
     unsigned int kick;
-    unsigned int zzM;
 
     kick = 0;
     s = (S*)ccSpadAlloc(sizeof(S));
@@ -122,7 +120,7 @@ void ccLattice::MakePacket(int x, int a, int b, int k)
         vertex[x].calcFlag[b] = 1;
         sortZ += vertex[x].pos[b][2];
     }
-    if (s->v1.ui32[2] > (zzM = 0xFFFFFFFF) || s->v1.i32[2] < 0 || s->v2.i32[2] < 0) {
+    if (s->v1.ui32[2] > (unsigned)(ptr = -1) || s->v1.i32[2] < 0 || s->v2.i32[2] < 0) {
         kick = 0x8000;
     }
     s->v1.i32[0] -= 0x7000;
