@@ -238,6 +238,7 @@ extern ccSystem* ccSys;
 extern float ccDefAmbientColor[4];
 extern float ccDefLightColor[4];
 extern float ccDefBlackColor[4];
+extern float FZeroVector[4];
 
 void ccSetColor(float* vec, unsigned int col, float rate);
 

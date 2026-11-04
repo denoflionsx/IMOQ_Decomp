@@ -24,4 +24,7 @@ typedef char check_size_CAMERA[sizeof(CAMERA) == 0x70 ? 1 : -1];
 
 extern CAMERA* activeCamPtr;
 
+int checkCameraID();
+int checkCameraType();
+
 #endif

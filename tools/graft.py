@@ -18,7 +18,7 @@ code:
 
 - The section's bytes become the assembled original's, and its relocations are
   rebuilt from the original's. Each reference to one of the game's literals
-  (`litN_ADDR` in the split assembly) goes to the C object's matching `@N`. The
+  (`litN_ADDR` or `litN` in the split assembly) goes to the C object's matching `@N`. The
   game numbers its literals differently, so they are paired by content and
   size; jump tables pair in order.
 - Each jump table the function owns (a literal whose relocations point at the
@@ -31,7 +31,8 @@ import re, struct, sys
 SHT_SYMTAB, SHT_STRTAB, SHT_NOBITS, SHT_REL = 2, 3, 8, 9
 R_MIPS_32 = 2
 R_MIPS_PC16 = 10
-LIT = re.compile(r'\blit(\d+)_([0-9A-F]+)\b')
+# Literals whose number is unique in the game have no address suffix (`lit2983`).
+LIT = re.compile(r'\blit(\d+)(?:_([0-9A-F]+))?\b')
 
 
 class Elf:
