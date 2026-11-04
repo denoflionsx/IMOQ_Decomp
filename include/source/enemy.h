@@ -6,6 +6,7 @@
 #include "source/entctrl.h"
 
 class ccAnmNote;
+class ccEnemyDust;
 class ccEnemySkillParam;
 class ccEnemyThinkParam;
 class ccEnemyWeapon;
@@ -130,5 +131,30 @@ public:
     void note(ccEntryObj* lobj, ccAnmNote* note);
 };
 typedef char check_size_ccEnemyWeaponCtrl[sizeof(ccEnemyWeaponCtrl) == 0x8 ? 1 : -1];
+
+class ccEnemyDustInfo {  // size 0x20
+public:
+    /* 0x00 */ unsigned char anmNum;
+    /* 0x01 */ unsigned char div;
+    /* 0x02 */ unsigned char life;
+    /* 0x03 */ unsigned char blank;
+    /* 0x04 */ signed short frame0;
+    /* 0x06 */ signed short frame1;
+    /* 0x08 */ float scale;
+    /* 0x0C */ float radius;
+    /* 0x10 */ sceVu0FVECTOR opos;
+};
+typedef char check_size_ccEnemyDustInfo[sizeof(ccEnemyDustInfo) == 0x20 ? 1 : -1];
+
+class ccEnemyDustCtrl {  // size 0x8
+public:
+    /* 0x00 */ int dsNum;
+    /* 0x04 */ ccEnemyDust* dsTop;
+
+    ccEnemyDustCtrl(int dn, ccEnemyDustInfo* di, ccEntryObj* op);
+    ~ccEnemyDustCtrl();
+    void ctrl(ccEntryObj* lobj, int note);
+};
+typedef char check_size_ccEnemyDustCtrl[sizeof(ccEnemyDustCtrl) == 0x8 ? 1 : -1];
 
 #endif
