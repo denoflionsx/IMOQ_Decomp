@@ -3,7 +3,6 @@
 // from one value to another over a number of frames.
 
 #include "eetypes.h"
-#include "include_asm.h"
 #include "libvu0.h"
 #include "system/fade.h"
 #include "system/syslayer.h"
@@ -58,10 +57,13 @@ void ccScFade::Init()
     }
 }
 
-#ifdef NON_MATCHING
-// Matches except for the s registers of s, pp and the second loop's i and e
-// (game: i s2, e s3, s s4, pp s5). Declaring that loop's e before i gets
-// closer but gives the wrong debug info order.
+// GetWork through an inline: pp then takes the inline's low register number
+// (coalescing), which gives the game's saved-register order. The name is ours.
+inline ccDma* zzGetWork(ccDrawPacketCtrl* c, int size)
+{
+    return (ccDma*)c->GetWork(size);
+}
+
 void ccScFade::SendPacket()
 {
     struct S {
@@ -104,7 +106,7 @@ void ccScFade::SendPacket()
             }
         }
         if (pn) {
-            pp = (ccDma*)l->packetCtrl.GetWork((pn * 9 + 1) * 16 + 0x70);
+            pp = zzGetWork(&l->packetCtrl, (pn * 9 + 1) * 16 + 0x70);
             if (pp) {
                 p = pp + 8;
             }
@@ -203,9 +205,6 @@ void ccScFade::SendPacket()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/system/fade/SendPacket__8ccScFadeFv.s")
-#endif
 
 int ccScFade::EntryFlash(int t, int c0, float dx, float dy, float sx, float sy)
 {
@@ -326,19 +325,14 @@ void ccScFade::ContinueFade(int en, int t, int c1)
     e->col1 = c1;
 }
 
-#ifdef NON_MATCHING
-// The game converts the compare through a branch (bnez; 0 or 1; andi 0xFF);
-// ours keeps the slt result.
+// The inverted ?: and the cast give the game's branch and andi 0xFF.
 int ccScFade::CheckFade(int pn)
 {
     ccScFadeElement* e;
 
     e = &elm[pn];
-    return e->cnt < e->tcnt;
+    return (unsigned char)(e->cnt >= e->tcnt ? 0 : 1);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/system/fade/CheckFade__8ccScFadeFi.s")
-#endif
 
 void ccScFade::DeleteFade(int pn)
 {
