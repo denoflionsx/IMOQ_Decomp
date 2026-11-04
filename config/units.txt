@@ -61,6 +61,7 @@ gcmn:source/gameover   link   -O2,p -inline auto
 gcmn:source/enemyH     link   -O2,p -inline auto
 gcmn:source/fobject    link   -O2,p -inline auto
 gcmn:source/enemyP     link   -O2,p -inline auto
+gcmn:source/enemyT     link   -O2,p -inline auto
 gcmn:source/enemyS     link   -O2,p -inline auto
 gcmn:source/enemyW     link   -O2,p -inline auto
 gcmn:source/BreakMirror link   -O2,p -inline auto
