@@ -1,7 +1,6 @@
 // D:\usr\RpgUS\prog\source\gmidol.cpp
 // Idols: gimmicks that open (or remove a trap) when touched.
 
-#include "include_asm.h"
 #include "libvu0.h"
 #include "source/effect.h"
 #include "source/enesub.h"
@@ -32,7 +31,9 @@ public:
 };
 typedef char check_size_ccGimIdol[sizeof(ccGimIdol) == 0x1f0 ? 1 : -1];
 
-static const char idolAnimTbl[7][3][30] = {
+// Global: seWavTbl's data holds a word the split resolves to idolAnimTbl + 0x10.
+extern const char idolAnimTbl[7][3][30];
+const char idolAnimTbl[7][3][30] = {
     { "ANM_xgsanut0", "ANM_xgsadwn0", "ANM_xgsanut1" },
     { "ANM_xgsfnut0", "ANM_xgsfdwn0", "ANM_xgsfnut1" },
     { "ANM_xgswnut0", "ANM_xgswdwn0", "ANM_xgswnut1" },
@@ -134,11 +135,6 @@ inline void IdolDust(ccGimIdol* g, float scale, float radius)
     ccEnemyEffDustRing(g, p, scale, radius, 8, 0x1E, 0x84);
 }
 
-#ifdef NON_MATCHING
-/* NONMATCHING: 4 instructions differ: the dust ring's two float arguments
-   (4.0f, 100.0f) are materialized in the other order. Per the compiler decomp
-   (answers.md round 2, 1c) that order depends on leftover parser state from
-   earlier inline bodies. */
 unsigned char ccGimIdol::main()
 {
     if (freezeFlag) {
@@ -189,7 +185,12 @@ unsigned char ccGimIdol::main()
                 effsw = 0;
             }
             if (actCnt > 100 && !(actCnt & 1)) {
-                IdolDust(this, 4.0f, 100.0f);
+                // The unused declarations give no code or debug info. They move the
+                // parser's nodes for the two constants, which decides which one is
+                // loaded first: mwcc never sets a float constant's "contains a
+                // call" flag, so it keeps a stale byte (compiler decomp, answers
+                // rounds 3-4). With them, 100.0f is loaded first, as in the game.
+                int zz0; int zz1; struct zzS { int a; }; IdolDust(this, 4.0f, 100.0f);
             }
             if (anmFlag) {
                 actNum = 2;
@@ -211,6 +212,3 @@ unsigned char ccGimIdol::main()
     Draw();
     return 0;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/gmidol/main__9ccGimIdolFv.s")
-#endif

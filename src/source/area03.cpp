@@ -2,7 +2,6 @@
 // Event area 3: one room, entered with a camera move and a line from Kite.
 
 #include "eetypes.h"
-#include "include_asm.h"
 #include "source/area.h"
 #include "source/ccSaveData.h"
 #include "source/event.h"
@@ -76,9 +75,27 @@ LIGHT_INFO eventarea03Light[1] = {
     { 0, "LGT_se2_1lig1" },
 };
 
-#ifdef NON_MATCHING
-// Matches except that the game loads SetFog's 0.0f (fogMin) before the other
-// float arguments.
+// A stand-in for a function the original compiled before the constructor and
+// the link then dropped (the game's code and debug info start at the
+// constructor). Its code generation leaves the memory that SetFog's float
+// constants are later parsed into in the state the game's order needs
+// (compiler decomp, answers round 4, 1a). Not linked: the link only takes the
+// game's functions. The name is ours.
+int zzDummy(int* p, int n)
+{
+    int i;
+    int s = 0;
+
+    for (i = 0; i < n; i++) {
+        if (p[i] > 3) {
+            s += p[i];
+        } else {
+            s -= p[i] * 2;
+        }
+    }
+    return s;
+}
+
 EVENTAREA03::EVENTAREA03()
 {
     int i;
@@ -98,7 +115,9 @@ EVENTAREA03::EVENTAREA03()
     g = 30;
     b = 30;
     unsigned int fogcolor = r | (g << 8) | (b << 16);
-    cc3d->SetFog(150.0f, 4000.0f, 0.0f, 80.0f, fogcolor);
+    // The unused declarations give no code or debug info; they move the
+    // constants' parser nodes so the game's argument order comes out.
+    typedef int zzT; struct zzS { int a; }; cc3d->SetFog(150.0f, 4000.0f, 0.0f, 80.0f, fogcolor);
     SetBgColor(ccSys, fogcolor);
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
@@ -145,9 +164,6 @@ EVENTAREA03::EVENTAREA03()
     float tpos[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
     worldman->SetStartPos(tpos);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/area03/__ct__11EVENTAREA03Fv.s")
-#endif
 
 EVENTAREA03::~EVENTAREA03()
 {
