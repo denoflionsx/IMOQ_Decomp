@@ -2,7 +2,6 @@
 // Math helpers: a Mersenne Twister random generator, angles in radians and in
 // 16-bit units, directions and distances, and camera checks.
 
-#include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"
 #include "source/calc.h"
@@ -288,8 +287,8 @@ void ccSetDirc(float* ndp, float td, int param)
     *ndp = DEG2RAD(deg0);
 }
 
-#ifdef NON_MATCHING
-// Register allocation and block order differ in the wrap-around tests.
+// hd, fd, ld and rd are named constants: they propagate away but stay in the
+// debug info; d < -hd gives the game's neg.s (compiler decomp, answers round 11).
 void ccSetRad(float* ndp, float td, float param)
 {
     float d;
@@ -300,6 +299,10 @@ void ccSetRad(float* ndp, float td, float param)
     float rd;
     int flg;
 
+    hd = 3.1415927f;
+    fd = 6.2831855f;
+    ld = -3.1415927f;
+    rd = 3.1415927f;
     nd = *ndp;
     if (param > 1.0f) {
         param = 1.0f;
@@ -309,19 +312,19 @@ void ccSetRad(float* ndp, float td, float param)
     }
     if (param < 0.0f) {
         td += 3.1415927f;
-        if (td > 3.1415927f) {
+        if (td > rd) {
             td -= 6.2831855f;
         }
-        if (td < -3.1415927f) {
+        if (td < ld) {
             td += 6.2831855f;
         }
         param = -param;
         d = td - nd;
-        if (d > 3.1415927f) {
-            d = 6.2831855f - d;
+        if (d > hd) {
+            d = fd - d;
             flg = 1;
-        } else if (d < -3.1415927f) {
-            d = 6.2831855f + d;
+        } else if (d < -hd) {
+            d = fd + d;
             flg = 0;
         } else {
             flg = 0;
@@ -331,10 +334,10 @@ void ccSetRad(float* ndp, float td, float param)
             d = -d;
         }
         td = nd + d;
-        if (td > 3.1415927f) {
+        if (td > rd) {
             td -= 6.2831855f;
         }
-        if (td < -3.1415927f) {
+        if (td < ld) {
             td += 6.2831855f;
         }
         param = 1.0f;
@@ -347,11 +350,11 @@ void ccSetRad(float* ndp, float td, float param)
     }
     d = td - nd;
     if (d != 0.0f) {
-        if (d > 3.1415927f) {
-            d = 6.2831855f - d;
+        if (d > hd) {
+            d = fd - d;
             flg = 1;
-        } else if (d < -3.1415927f) {
-            d = 6.2831855f + d;
+        } else if (d < -hd) {
+            d = fd + d;
             flg = 0;
         } else {
             flg = 0;
@@ -361,18 +364,15 @@ void ccSetRad(float* ndp, float td, float param)
             d = -d;
         }
         nd = *ndp + d;
-        if (nd > 3.1415927f) {
+        if (nd > rd) {
             nd -= 6.2831855f;
         }
-        if (nd < -3.1415927f) {
+        if (nd < ld) {
             nd += 6.2831855f;
         }
         *ndp = nd;
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/calc/ccSetRad__FPfff.s")
-#endif
 
 void ccSetRadDisperse(float* nrp, float dsp)
 {
@@ -471,9 +471,6 @@ float ccGetCameraTransparency(float* pos, float lw, float lh, float farDist, flo
     return ccGetCameraTransparency(pos, lw, lh, farDist, farTrans, near);
 }
 
-#ifdef NON_MATCHING
-// Matches except for the return paths: the game returns the 0.0f left in $f0 by the
-// farDist compare and branches the other way at the farTrans test.
 float ccGetCameraTransparency(float* pos, float lw, float lh, float farDist, float farTrans, int& near)
 {
     struct S {
@@ -505,54 +502,45 @@ float ccGetCameraTransparency(float* pos, float lw, float lh, float farDist, flo
     if (near == 0 && s->dd < s->dist1) {
         near = 1;
         s->dist0 = 0.8f * s->dist;
-        trans = s->dd - s->dist0;
-        if (trans <= 0.0f) {
+        if (s->dd - s->dist0 <= 0.0f) {
             return 0.0f;
         }
-        return trans / (s->dist1 - s->dist0);
+        trans = (s->dd - s->dist0) / (s->dist1 - s->dist0);
+        return trans;
     }
     if (farDist > 0.0f && s->dd > farDist) {
         near = 0;
         s->dist0 = s->dd - farDist;
-        if (s->dist0 <= farTrans) {
-            return (farTrans - s->dist0) / farTrans;
+        if (s->dist0 > farTrans) {
+            return 0.0f;
         }
-        return 0.0f;
+        trans = (farTrans - s->dist0) / farTrans;
+        return trans;
     }
     near = 0;
     return 1.0f;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/calc/ccGetCameraTransparency__FPfffffRi.s")
-#endif
 
-#ifdef NON_MATCHING
-// The game keeps result in a stack slot (sh/lh at 0x1E(sp)) and calls fptosi
-// once; ours converts twice.
+// volatile gives result its stack slot, as in the game's DWARF (compiler
+// decomp, answers round 11).
 signed short RAD2DEG(float r)
 {
-    signed short result;
+    volatile signed short result;
     float t;
 
     t = 32768.0f * (3.1415927f + r) / 3.1415927f - 32768.0f;
     result = t;
     return result;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/calc/RAD2DEG__Ff.s")
-#endif
 
-#ifdef NON_MATCHING
-// The game spills d to a stack slot (sh/lh at 0xE(sp)) before converting it.
+// volatile gives t its stack slot, as in the game's DWARF (compiler decomp,
+// answers round 11).
 float DEG2RAD(short d)
 {
-    signed short t;
+    volatile signed short t;
     float result;
 
     t = d;
     result = 3.1415927f * t / 32768.0f;
     return result;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/calc/DEG2RAD__Fs.s")
-#endif

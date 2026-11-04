@@ -140,8 +140,9 @@ void ccEnemyT::think()
 }
 
 #ifdef NON_MATCHING
-// Matches except for the float arguments' load order: mwcc's stale
-// "contains a call" bytes.
+// The knobs give the game's float load order (compiler decomp, answers round
+// 11). Still differs in 4 registers: in case 1 the eneType-0 branch of the
+// prelude uses $v0 in the game, $v1 here.
 void ccEnemyT::action()
 {
     switch (actNum) {
@@ -168,7 +169,7 @@ void ccEnemyT::action()
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         } else {
-            ccSetDist(&speed, 0.0f, 0.3f);
+            enum { zzE3_0 = 1 }; ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
     case 2:
@@ -192,7 +193,7 @@ void ccEnemyT::action()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
-        actFollow(targetDirc, 0.1f, 0.5f * maxSpd, 0.06f, 1.0f);
+        enum { zzE2_0 = 1 }; enum { zzE2_1 = 1 }; enum { zzE2_2 = 1 }; enum { zzE2_3 = 1 }; enum { zzE2_4 = 1 }; enum { zzE2_5 = 1 }; enum { zzE2_6 = 1 }; enum { zzE2_7 = 1 }; enum { zzE2_8 = 1 }; {} struct zzS2_9 { int a; }; actFollow(targetDirc, 0.1f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
         switch (eneType) {
@@ -213,7 +214,7 @@ void ccEnemyT::action()
             break;
         }
         if (targetFlag) {
-            actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.0f);
+            enum { zzE1_0 = 1 }; enum { zzE1_1 = 1 }; enum { zzE1_2 = 1 }; enum { zzE1_3 = 1 }; enum { zzE1_4 = 1 }; enum { zzE1_5 = 1 }; enum { zzE1_6 = 1 }; enum { zzE1_7 = 1 }; enum { zzE1_8 = 1 }; struct zzS1_9 { int a; }; struct zzS1_10 { int a; }; struct zzS1_11 { int a; }; struct zzS1_12 { int a; }; actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.0f);
         }
         break;
     case 1:
@@ -259,7 +260,7 @@ void ccEnemyT::action()
             }
             break;
         }
-        actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
+        struct zzS0_0 { int a; }; actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
         switch (eneType) {
