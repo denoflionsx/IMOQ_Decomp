@@ -325,8 +325,11 @@ def write_ninja(out, units):
     # the untouched compiler output is kept next to it as .raw.o.
     # tools/mwcc_warmup.cpp is compiled first in the same run, as the game's
     # files were compiled many per run (see that file); its object is dropped.
+    # The environment is fixed (env -i): its size moves wibo's heap in 32 KB
+    # steps, and the heap layout decides some float argument orders (the
+    # knobs in the enemy files; compiler decomp, answers round 6).
     w.append('rule mwcc\n  command = d=$raw.dir && rm -rf $$d && mkdir -p $$d && '
-             'MWCIncludes=include $wibo $mwcc $mwccflags $opt -o $$d tools/mwcc_warmup.cpp $in'
+             'env -i MWCIncludes=include $wibo $mwcc $mwccflags $opt -o $$d tools/mwcc_warmup.cpp $in'
              ' && n=$$(basename $in) && mv $$d/$${n%.*}.o $raw && rm -rf $$d'
              ' && python3 tools/mwfix.py $raw $out\n  description = MWCC $in\n\n')
     # objdiff target: all pieces of one original file in one object, with MWCC's

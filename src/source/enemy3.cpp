@@ -1,7 +1,6 @@
 // D:\usr\RpgUS\prog\source\enemy3.cpp
 // Enemy type 3 (three variants, x1/s1/m1): a ccEnemy with weapon trails.
 
-#include "include_asm.h"
 #include "source/calc.h"
 #include "source/enemy.h"
 
@@ -66,7 +65,8 @@ static ccEnemyWpInfo e3x1WpInfo[2] = {
     { "", "OBJ_t0 r finger0", 0x1F92, 0.6f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, 0.0f, 1.0f } } },
 };
 
-static ccEnemyWpInfo e3s1WpInfo[1] = {
+// Global: seWavTbl's data holds a word the split resolves to e3s1WpInfo.
+ccEnemyWpInfo e3s1WpInfo[1] = {
     { "", "OBJ_t0 r finger0", 0x1F92, 0.6f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, 50.0f, 1.0f } } },
 };
 
@@ -231,13 +231,10 @@ void ccEnemy3::action()
     }
 }
 
-#ifdef NON_MATCHING
-// Matches when compiled natively on Windows, as the compiler decomp does,
-// but not under wibo. The unused declarations on the call lines produce no
-// code or debug info. They move the float constants' parser nodes so that
-// each one keeps the stale "contains a call" byte that gives the game's load
-// order (compiler decomp, answers rounds 3-5). Those bytes come from the
-// compiler's heap layout, which differs under wibo.
+// The unused declarations on the call lines produce no code or debug info.
+// They move the float constants' parser nodes so that each one keeps the stale
+// "contains a call" byte that gives the game's load order (compiler decomp,
+// answers rounds 3-6). Checked natively and in both of wibo's heap layouts.
 void ccEnemy3::moveE3()
 {
     switch (actNum) {
@@ -252,18 +249,18 @@ void ccEnemy3::moveE3()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
-        struct zzS4_0 { int a; }; typedef int zzT4_1; actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
+        enum { zzE4_0 = 1 }; enum { zzE4_1 = 1 }; enum { zzE4_2 = 1 }; enum { zzE4_3 = 1 }; enum { zzE4_4 = 1 }; struct zzS4_5 { int a; }; struct zzS4_6 { int a; }; struct zzS4_7 { int a; }; struct zzS4_8 { int a; }; actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
         if (targetFlag) {
-            typedef int zzT3_0; actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
+            struct zzS3_0 { int a; }; typedef int zzT3_1; actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
         }
         break;
     case 1:
         actEscape();
         break;
     case 4:
-        enum { zzE2_0 = 1 }; enum { zzE2_1 = 1 }; enum { zzE2_2 = 1 }; enum { zzE2_3 = 1 }; enum { zzE2_4 = 1 }; enum { zzE2_5 = 1 }; enum { zzE2_6 = 1 }; enum { zzE2_7 = 1 }; enum { zzE2_8 = 1 }; enum { zzE2_9 = 1 }; enum { zzE2_10 = 1 }; enum { zzE2_11 = 1 }; enum { zzE2_12 = 1 }; enum { zzE2_13 = 1 }; enum { zzE2_14 = 1 }; enum { zzE2_15 = 1 }; enum { zzE2_16 = 1 }; enum { zzE2_17 = 1 }; enum { zzE2_18 = 1 }; enum { zzE2_19 = 1 }; enum { zzE2_20 = 1 }; enum { zzE2_21 = 1 }; enum { zzE2_22 = 1 }; enum { zzE2_23 = 1 }; enum { zzE2_24 = 1 }; enum { zzE2_25 = 1 }; enum { zzE2_26 = 1 }; enum { zzE2_27 = 1 }; {} struct zzS2_28 { int a; }; struct zzS2_29 { int a; }; struct zzS2_30 { int a; }; actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
+        enum { zzE2_0 = 1 }; enum { zzE2_1 = 1 }; enum { zzE2_2 = 1 }; enum { zzE2_3 = 1 }; enum { zzE2_4 = 1 }; enum { zzE2_5 = 1 }; enum { zzE2_6 = 1 }; enum { zzE2_7 = 1 }; enum { zzE2_8 = 1 }; enum { zzE2_9 = 1 }; enum { zzE2_10 = 1 }; enum { zzE2_11 = 1 }; enum { zzE2_12 = 1 }; enum { zzE2_13 = 1 }; enum { zzE2_14 = 1 }; enum { zzE2_15 = 1 }; enum { zzE2_16 = 1 }; enum { zzE2_17 = 1 }; enum { zzE2_18 = 1 }; enum { zzE2_19 = 1 }; enum { zzE2_20 = 1 }; enum { zzE2_21 = 1 }; enum { zzE2_22 = 1 }; struct zzS2_23 { int a; }; actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
         if (targetFlag) {
@@ -287,9 +284,6 @@ void ccEnemy3::moveE3()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/enemy3/moveE3__8ccEnemy3Fv.s")
-#endif
 
 void ccEnemy3::exclusive()
 {

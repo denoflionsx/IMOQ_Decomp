@@ -2,7 +2,6 @@
 // Enemy type Z (four variants, x1/a1/b1/c1): a ccEnemy with weapon trails and
 // dust.
 
-#include "include_asm.h"
 #include "source/calc.h"
 #include "source/enemy.h"
 #include "system/libccs2.h"
@@ -275,13 +274,10 @@ void ccEnemyZ::action()
     }
 }
 
-#ifdef NON_MATCHING
-// Matches when compiled natively on Windows, as the compiler decomp does,
-// but not under wibo. The unused declarations on the call lines produce no
-// code or debug info. They move the float constants' parser nodes so that
-// each one keeps the stale "contains a call" byte that gives the game's load
-// order (compiler decomp, answers rounds 3-5). Those bytes come from the
-// compiler's heap layout, which differs under wibo.
+// The unused declarations on the call lines produce no code or debug info.
+// They move the float constants' parser nodes so that each one keeps the stale
+// "contains a call" byte that gives the game's load order (compiler decomp,
+// answers rounds 3-6). Checked natively and in both of wibo's heap layouts.
 void ccEnemyZ::moveEZ()
 {
     switch (actNum) {
@@ -307,11 +303,11 @@ void ccEnemyZ::moveEZ()
         actEscape();
         break;
     case 4:
-        typedef int zzT3_0; actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
+        struct zzS3_0 { int a; }; actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
         if (targetFlag) {
-            {} struct zzS2_0 { int a; }; struct zzS2_1 { int a; }; struct zzS2_2 { int a; }; actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
+            struct zzS2_0 { int a; }; struct zzS2_1 { int a; }; struct zzS2_2 { int a; }; struct zzS2_3 { int a; }; actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
         } else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
@@ -331,9 +327,6 @@ void ccEnemyZ::moveEZ()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/enemyz/moveEZ__8ccEnemyZFv.s")
-#endif
 
 void ccEnemyZ::exclusive()
 {
