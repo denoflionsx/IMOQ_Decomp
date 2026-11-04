@@ -67,6 +67,26 @@ def fix(d):
             info = d[off]
             if info >> 4 == STB_LOPROC:
                 d[off] = (STB_WEAK << 4) | (info & 0xf)
+    # In the game every string literal under 8 bytes is 8-byte aligned; this
+    # compiler build gives them 4 (the largest power of two up to the size).
+    # A literal is a .rodata section of its own holding an "@N" symbol.
+    names = sh[struct.unpack_from('<H', d, 0x32)[0]]
+    literal_secs = set()
+    for s in sh:
+        if s[1] != 2:  # SHT_SYMTAB
+            continue
+        strtab = sh[s[6]]
+        for j in range(s[5] // 16):
+            no, val, size, info, other, shndx = struct.unpack_from('<IIIBBH', d, s[4] + j * 16)
+            if d[strtab[4] + no:strtab[4] + no + 1] == b'@':
+                literal_secs.add(shndx)
+    for i in sorted(literal_secs):
+        if i == 0 or i >= shnum:
+            continue
+        s = sh[i]
+        name = d[names[4] + s[0]:d.index(b'\0', names[4] + s[0])]
+        if name == b'.rodata' and s[5] < 8 and s[8] < 8:
+            struct.pack_into('<I', d, shoff + i * shentsize + 32, 8)  # sh_addralign
 
 
 def local_functions(d):

@@ -1,7 +1,6 @@
 // D:\usr\RpgUS\prog\source\dfcomplete.cpp
 // The "data drain complete" banner: two window strips slide in, then fade.
 
-#include "include_asm.h"
 #include "source/dfcomplete.h"
 #include "source/menu.h"
 #include "source/mother.h"
@@ -38,11 +37,13 @@ void ccThDfComp(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
-#ifdef NON_MATCHING
-/* NONMATCHING: 17 instructions differ, all registers: the game keeps the
-   loaded m_n0 (cou0) in $v1 and SetColor's sprite pointer below its colour
-   ($a0/$a1). The sprite is set through inline ccSprite setters (sprite.h):
-   each reloads m_dfInfo after its arguments, as the game does. */
+// Calling SetColor through a pointer parameter binds its this to a plain
+// variable, as the game's register order needs. The name is ours.
+inline void SetSpriteColor(ccSprite* sp, int n)
+{
+    sp->SetColor(n);
+}
+
 int ccDfComp::Main()
 {
     int EndCou;
@@ -55,10 +56,10 @@ int ccDfComp::Main()
     cou1 = m_n2;
     EndCou = cou1 - 15;
     cou0 = m_n0;
-    if (!(cou0 < 6)) {
+    if (cou0 > 5) {
         if (m_n0 > EndCou) {
             m_n1 = (m_n2 - m_n0) * 96 / 15;
-        } else if (m_n0 >= 16) {
+        } else if (m_n0 > 15) {
             m_n1 = 96;
         } else {
             m_n1 = (m_n0 - 5) * 96 / 10;
@@ -71,7 +72,7 @@ int ccDfComp::Main()
                 xo += xs;
             }
         }
-        m_dfInfo->SetColor(6);
+        SetSpriteColor(m_dfInfo, 6);
         m_dfInfo->SetAlpha(m_n1);
         if (m_n0 < 15) {
             m_scale += 0.06f;
@@ -99,9 +100,6 @@ int ccDfComp::Main()
     m_dfInfo->SendPacket();
     return 1;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/dfcomplete/Main__8ccDfCompFv.s")
-#endif
 
 void ccDfComp::Clear()
 {
