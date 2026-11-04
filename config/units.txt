@@ -48,6 +48,7 @@ gcmn:source/enemy3     diff   -O2,p -inline auto
 gcmn:source/area03     diff   -O2,p -inline auto
 gcmn:source/lattice    link   -O2,p -inline auto
 gcmn:source/enemyz     diff   -O2,p -inline auto
+gcmn:source/enemyB     diff   -O2,p -inline auto
 gcmn:source/fellow01   link   -O2,p -inline auto
 gcmn:source/fellow02   link   -O2,p -inline auto
 gcmn:source/fellow03   link   -O2,p -inline auto
