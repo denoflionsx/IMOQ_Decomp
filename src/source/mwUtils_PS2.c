@@ -46,8 +46,10 @@ int mwBload(char* pFilePath, void* pAddress)
 
 /* Load an overlay: read it, clear its .bss (size at header+0x14) and run its
    static initializers (table at header+0x18..0x1C). Returns 1 on success. */
-/* The code matches. The game's debug info has no `hdr`: the original kept the
-   header pointer in some other way that also hides it from the debug info. */
+/* The code matches. The game's debug info has no `hdr`: the header copy
+   needs a variable numbered above pAddress that survives optimization, and no
+   source form found gives one that isn't in the debug info (compiler
+   decomp, answers rounds 7-9). */
 int mwLoadOverlay(char* pFilePath, void* pAddress)
 {
     int size;
