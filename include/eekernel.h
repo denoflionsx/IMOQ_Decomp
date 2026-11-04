@@ -12,9 +12,33 @@ struct SemaParam {  // size 0x18
     /* 0x14 */ unsigned int option;
 };
 
+struct ThreadParam {  // size 0x30
+    /* 0x00 */ int status;
+    /* 0x04 */ void* entry;
+    /* 0x08 */ void* stack;
+    /* 0x0C */ int stackSize;
+    /* 0x10 */ void* gpReg;
+    /* 0x14 */ int initPriority;
+    /* 0x18 */ int currentPriority;
+    /* 0x1C */ unsigned int attr;
+    /* 0x20 */ unsigned int option;
+    /* 0x24 */ int waitType;
+    /* 0x28 */ int waitId;
+    /* 0x2C */ int wakeupCount;
+};
+
 #ifdef __cplusplus
 extern "C" {
 #endif
+int CreateThread(struct ThreadParam* param);
+int DeleteThread(int tid);
+int StartThread(int tid, void* arg);
+int TerminateThread(int tid);
+int GetThreadId(void);
+int ReferThreadStatus(int tid, struct ThreadParam* info);
+int SleepThread(void);
+int WakeupThread(int tid);
+int ResumeThread(int tid);
 int CreateSema(struct SemaParam* param);
 int DeleteSema(int sema);
 int SignalSema(int sema);
