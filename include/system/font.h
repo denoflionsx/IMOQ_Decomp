@@ -2,7 +2,10 @@
 #ifndef FONT_H
 #define FONT_H
 
+#include "eetypes.h"
 #include "system/sprite.h"
+
+class ccBltData;
 
 class ccFont : public ccSprite {  // size 0xd0
 public:
@@ -27,6 +30,25 @@ public:
     }
 };
 typedef char check_size_ccFont[sizeof(ccFont) == 0xd0 ? 1 : -1];
+
+class ccKanji : public ccSprite {  // size 0xe8
+public:
+    /* 0xD0 */ ccBltData *biT;
+    /* 0xD4 */ signed short kt;
+    /* 0xD6 */ signed short clm;
+    /* 0xD8 */ int texAdrsIndex;
+    /* 0xDC */ u_long128 *texAdrs[2];
+
+    // Inline: the game emits a copy of it in each file that constructs
+    // kanji arrays.
+    ccKanji() { Init(3, 16); }
+    ~ccKanji();
+    void Init(int l, int m);
+    void Disp(char* str, int c, float sx, float sy);
+};
+typedef char check_size_ccKanji[sizeof(ccKanji) == 0xe8 ? 1 : -1];
+
+char* ccKanjiStrSeparate(char* str, int n);
 
 extern ccFont* font;
 extern ccFont* fontDef;

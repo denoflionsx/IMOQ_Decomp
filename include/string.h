@@ -11,6 +11,8 @@ char* strcpy(char* dst, const char* src);
 char* strcat(char* dst, const char* src);
 char* strupr(char* s);
 int strcmp(const char* a, const char* b);
+int strncmp(const char* a, const char* b, unsigned int n);
+unsigned int strlen(const char* s);
 
 #ifdef __cplusplus
 }

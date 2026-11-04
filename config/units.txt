@@ -96,4 +96,5 @@ gcmn:source/fellow16   link   -O2,p -inline auto
 gcmn:source/fellow17   link   -O2,p -inline auto
 gcmn:source/uprollstr  link   -O2,p -inline auto
 gcmn:source/gmsymbol   link   -O2,p -inline auto
+desktop:source/acces   link   -O2,p -inline auto
 demo:source/demo        link   -O2,p -inline auto

@@ -172,7 +172,8 @@ def write_link_script(t, linked, out, asm_funcs=None):
                     if f in asm_funcs[u]:
                         parts.append(f'build/asm/nonmatchings/{u}/{f}.s.o(.text);')
                     else:
-                        parts.append(f'build/{t}/link/{u}.o(.text.{real.get(f, f)});')
+                        sec = re.sub(r'[^A-Za-z0-9_.$]', '_', real.get(f, f))  # as tools/mwfix.py names it
+                        parts.append(f'build/{t}/link/{u}.o(.text.{sec});')
                 repl[f'{p["obj"]}({p["sec"]});'] = parts
             else:
                 repl[f'{p["obj"]}({p["sec"]});'] = [f'build/{t}/link/{u}.o({p["mwsec"]});']
@@ -460,6 +461,11 @@ def write_ninja(out, units):
                     ext += ' --name-text-sections'
                     if incl:
                         ext += ' --globalize-data'
+                        if t != 'main':
+                            # An overlay file's static data keeps its local name when
+                            # main has a global of the same name (each DESKTOP file's
+                            # static InfoMsg and main's InfoMsg).
+                            ext += ' --keep-local-names config/symbol_addrs_main.txt'
                     asm_funcs.setdefault(unit, [])
                     w.append(f'build {lnk}: globalize {src_obj} | {deps}\n  extern = {ext}\n')
             od_units.append(od)
