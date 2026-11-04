@@ -12,16 +12,10 @@
 #include "source/sndlib.h"
 #include "source/world_man.h"
 #include "system/libcc3d.h"
+#include "system/libcc3d_clump.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/syshelper.h"
-
-// ccClump's constructor is inline (defined here: defined in libcc3d.h it changes
-// the code of other files that include it, e.g. ccDrawEnv::Reset).
-inline ccClump::ccClump(ccClumpChunk* chunk)
-{
-    Init(chunk);
-}
 
 static ccChgate* chgate;
 

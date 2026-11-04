@@ -58,6 +58,7 @@ public:
     ccEntryObj();
     ~ccEntryObj();
     virtual unsigned char main();
+    void deleteCmnd(int flg);
 };
 
 class ccEntry {  // size 0x48
@@ -95,6 +96,7 @@ public:
     /* 0x3C */ ccEntryObj *npcFoot;
 
     ccEntryObj* entryObject(ccEntryParam* ep);
+    void deleteEventEntry(ccEntryParam* ep);
 };
 typedef char check_size_ccEntryCtrl[sizeof(ccEntryCtrl) == 0x40 ? 1 : -1];
 
