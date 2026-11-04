@@ -182,6 +182,8 @@ public:
     /* 0x20 */ sceVu0FVECTOR pos;
     /* 0x30 */ sceVu0FVECTOR offset;
     /* 0x40 */ unsigned int attlibute;
+
+    void SetHitSW(int sw);
 };
 
 ccGimmickParam* ccGetGimmickParam(int i);
