@@ -7,7 +7,7 @@
 
 class ccBltGrp;
 class ccClutChunk;
-class ccDma;
+union ccDma;
 class ccLayer;
 class ccSprite;
 class ccTexChunk;
