@@ -2,6 +2,8 @@
 #ifndef LIBGRAPH_H
 #define LIBGRAPH_H
 
+#include "eetypes.h"
+
 
 class sceGsTex0 {  // size 0x8
 public:
@@ -333,5 +335,77 @@ public:
     /* 0x00 bit 40 */ unsigned long pad40 : 24;
 };
 typedef char check_size_sceGsAlpha[sizeof(sceGsAlpha) == 0x8 ? 1 : -1];
+
+class sceGsBitbltbuf {  // size 0x8
+public:
+    /* 0x00 bit 0 */ unsigned long SBP : 14;
+    /* 0x00 bit 14 */ unsigned long pad14 : 2;
+    /* 0x00 bit 16 */ unsigned long SBW : 6;
+    /* 0x00 bit 22 */ unsigned long pad22 : 2;
+    /* 0x00 bit 24 */ unsigned long SPSM : 6;
+    /* 0x00 bit 30 */ unsigned long pad30 : 2;
+    /* 0x00 bit 32 */ unsigned long DBP : 14;
+    /* 0x00 bit 46 */ unsigned long pad46 : 2;
+    /* 0x00 bit 48 */ unsigned long DBW : 6;
+    /* 0x00 bit 54 */ unsigned long pad54 : 2;
+    /* 0x00 bit 56 */ unsigned long DPSM : 6;
+    /* 0x00 bit 62 */ unsigned long pad62 : 2;
+};
+typedef char check_size_sceGsBitbltbuf[sizeof(sceGsBitbltbuf) == 0x8 ? 1 : -1];
+
+class sceGsTrxreg {  // size 0x8
+public:
+    /* 0x00 bit 0 */ unsigned long RRW : 12;
+    /* 0x00 bit 12 */ unsigned long pad12 : 20;
+    /* 0x00 bit 32 */ unsigned long RRH : 12;
+    /* 0x00 bit 44 */ unsigned long pad44 : 20;
+};
+typedef char check_size_sceGsTrxreg[sizeof(sceGsTrxreg) == 0x8 ? 1 : -1];
+
+class sceGsTrxpos {  // size 0x8
+public:
+    /* 0x00 bit 0 */ unsigned long SSAX : 11;
+    /* 0x00 bit 11 */ unsigned long pad11 : 5;
+    /* 0x00 bit 16 */ unsigned long SSAY : 11;
+    /* 0x00 bit 27 */ unsigned long pad27 : 5;
+    /* 0x00 bit 32 */ unsigned long DSAX : 11;
+    /* 0x00 bit 43 */ unsigned long pad43 : 5;
+    /* 0x00 bit 48 */ unsigned long DSAY : 11;
+    /* 0x00 bit 59 */ unsigned long DIR : 2;
+    /* 0x00 bit 61 */ unsigned long pad61 : 3;
+};
+typedef char check_size_sceGsTrxpos[sizeof(sceGsTrxpos) == 0x8 ? 1 : -1];
+
+class sceGsTrxdir {  // size 0x8
+public:
+    /* 0x00 bit 0 */ unsigned long XDR : 2;
+    /* 0x00 bit 2 */ unsigned long pad02 : 62;
+};
+typedef char check_size_sceGsTrxdir[sizeof(sceGsTrxdir) == 0x8 ? 1 : -1];
+
+class sceGsLoadImage {  // size 0x60
+public:
+    /* 0x00 */ sceGifTag giftag0;
+    /* 0x10 */ sceGsBitbltbuf bitbltbuf;
+    /* 0x18 */ long bitbltbufaddr;
+    /* 0x20 */ sceGsTrxpos trxpos;
+    /* 0x28 */ long trxposaddr;
+    /* 0x30 */ sceGsTrxreg trxreg;
+    /* 0x38 */ long trxregaddr;
+    /* 0x40 */ sceGsTrxdir trxdir;
+    /* 0x48 */ long trxdiraddr;
+    /* 0x50 */ sceGifTag giftag1;
+};
+typedef char check_size_sceGsLoadImage[sizeof(sceGsLoadImage) == 0x60 ? 1 : -1];
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+int sceGsSetDefLoadImage(sceGsLoadImage* lp, short dbp, short dbw, short dpsm, short x, short y, short w, short h);
+int sceGsExecLoadImage(sceGsLoadImage* lp, u_long128* srcaddr);
+int sceGsSyncPath(int mode, unsigned short timeout);
+#ifdef __cplusplus
+}
+#endif
 
 #endif
