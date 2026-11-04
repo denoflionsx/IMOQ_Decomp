@@ -2,7 +2,6 @@
 // A mirror (boss 2's) that shatters: 60 pieces fly out, bounce on the floor
 // and are handed back to the boss to draw.
 
-#include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"
 #include "stdlib.h"
@@ -132,10 +131,8 @@ void BreakMirror::SetData()
     f = 1;
 }
 
-#ifdef NON_MATCHING
-// Matches except for the last loop: the game tests Flg[i] with beqz and a
-// branch to the end, and converts check (andi 0xFF) only after the i == 59
-// test.
+// The dead store before the break keeps the if in its own block, which gives
+// the game's beqz / b to the exit (compiler decomp, answers round 11).
 void BreakMirror::Mbreak()
 {
     sceVu0FVECTOR pos;
@@ -206,19 +203,16 @@ void BreakMirror::Mbreak()
         }
     }
     for (i = 0; i < 60; i++) {
-        if (Flg[i]) {
+        check = Flg[i];
+        if (check) {
+            check = 0;
             break;
-        } else {
-            check = Flg[i];
-            if (i == 59 && check == 0) {
-                f = 2;
-            }
+        }
+        if (i == 59 && check == 0) {
+            f = 2;
         }
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/BreakMirror/Mbreak__11BreakMirrorFv.s")
-#endif
 
 void BreakMirror::EndData()
 {

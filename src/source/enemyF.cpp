@@ -235,8 +235,9 @@ void ccEnemyF::think()
 }
 
 #ifdef NON_MATCHING
-// Matches except for the float arguments' load order: mwcc's stale
-// "contains a call" bytes.
+// Matches except for the float arguments' load order. No knob can fix calls
+// 8, 9, 11 and 13: their repeated or shared constants read the same stale byte
+// (compiler decomp, answers round 11), so the source shape must differ.
 void ccEnemyF::action()
 {
     switch (actNum) {
@@ -340,9 +341,10 @@ void ccEnemyF::action()
 INCLUDE_ASM("asm/nonmatchings/source/enemyF/action__8ccEnemyFFv.s")
 #endif
 
-#ifdef NON_MATCHING
-// Matches except for the float arguments' load order: mwcc's stale
-// "contains a call" bytes.
+// The unused declarations on the call lines produce no code or debug info.
+// They move the float constants' parser nodes so that each one keeps the stale
+// "contains a call" byte that gives the game's load order (compiler decomp,
+// answers round 11). Checked natively and in both of wibo's heap layouts.
 void ccEnemyF::exclusive()
 {
     if (wc) {
@@ -354,7 +356,7 @@ void ccEnemyF::exclusive()
     if (eneType == 2) {
         if (actNum == 6 && (atkNum == 2 || atkNum == 3)) {
             if (actCnt < 50) {
-                ccSetDist(&yoffs, -300.0f, 0.04f);
+                struct zzS0_0 { int a; }; ccSetDist(&yoffs, -300.0f, 0.04f);
             } else {
                 ccSetDist(&yoffs, 0.0f, 0.1f);
             }
@@ -363,9 +365,6 @@ void ccEnemyF::exclusive()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/enemyF/exclusive__8ccEnemyFFv.s")
-#endif
 
 void ccEnemyF::note(ccAnmNote* note)
 {

@@ -13,3 +13,7 @@ lit970_6A8800 = 0x006A8800;
 
 // gcmn functions that main code calls; main's split names them func_<addr>.
 ccTransPosW2P__FPfPf = 0x0059B940;
+
+// SetTLBHandler's TLB table words that fall inside calc's static mt array; the
+// split names them after mt, which is local in the compiled file.
+mt = 0x003FF400;

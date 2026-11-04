@@ -3,7 +3,6 @@
 // dust; s1 slides and drifts, kicking up dust at its wheels.
 
 #include "libvu0.h"
-#include "include_asm.h"
 #include "source/calc.h"
 #define ENEMY_ACT_ESCAPE_TYPE
 #define ENEMY_ACT_MOVE
@@ -282,15 +281,16 @@ void ccEnemyC::action()
     }
 }
 
-#ifdef NON_MATCHING
-// Matches except for the float arguments' load order: mwcc's stale
-// "contains a call" bytes.
+// The unused declarations on the call lines produce no code or debug info.
+// They move the float constants' parser nodes so that each one keeps the stale
+// "contains a call" byte that gives the game's load order (compiler decomp,
+// answers round 11). Checked natively and in both of wibo's heap layouts.
 void ccEnemyC::moveEC()
 {
     switch (actNum) {
     case 0:
         if (targetFlag) {
-            actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
+            struct zzS5_0 { int a; }; struct zzS5_1 { int a; }; actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         } else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
@@ -299,29 +299,29 @@ void ccEnemyC::moveEC()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
-        actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
+        struct zzS4_0 { int a; }; actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
         if (targetFlag) {
-            actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.0f);
+            typedef int zzT3_0; typedef int zzT3_1; actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.0f);
         }
         break;
     case 1:
         actEscape();
         break;
     case 4:
-        actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
+        enum { zzE2_0 = 1 }; enum { zzE2_1 = 1 }; enum { zzE2_2 = 1 }; enum { zzE2_3 = 1 }; enum { zzE2_4 = 1 }; struct zzS2_5 { int a; }; struct zzS2_6 { int a; }; actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
         if (targetFlag) {
-            actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
+            struct zzS1_0 { int a; }; actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
         } else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
     case 6:
         if (targetFlag) {
-            actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
+            typedef int zzT0_0; actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
         break;
     case 7:
@@ -334,13 +334,11 @@ void ccEnemyC::moveEC()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/enemyC/moveEC__8ccEnemyCFv.s")
-#endif
 
-#ifdef NON_MATCHING
-// Matches except for the float arguments' load order: mwcc's stale
-// "contains a call" bytes.
+// The unused declarations on the call lines produce no code or debug info.
+// They move the float constants' parser nodes so that each one keeps the stale
+// "contains a call" byte that gives the game's load order (compiler decomp,
+// answers round 11). Checked natively and in both of wibo's heap layouts.
 void ccEnemyC::moveECS()
 {
     float ldirc;
@@ -348,18 +346,18 @@ void ccEnemyC::moveECS()
     switch (actNum) {
     case 0:
         if (targetFlag) {
-            actSlide(targetDirc, 0.03f, 0.0f, 0.06f, 0.0f);
+            enum { zzE3_0 = 1 }; enum { zzE3_1 = 1 }; enum { zzE3_2 = 1 }; enum { zzE3_3 = 1 }; enum { zzE3_4 = 1 }; enum { zzE3_5 = 1 }; enum { zzE3_6 = 1 }; enum { zzE3_7 = 1 }; enum { zzE3_8 = 1 }; enum { zzE3_9 = 1 }; enum { zzE3_10 = 1 }; enum { zzE3_11 = 1 }; enum { zzE3_12 = 1 }; enum { zzE3_13 = 1 }; enum { zzE3_14 = 1 }; enum { zzE3_15 = 1 }; enum { zzE3_16 = 1 }; enum { zzE3_17 = 1 }; enum { zzE3_18 = 1 }; enum { zzE3_19 = 1 }; enum { zzE3_20 = 1 }; enum { zzE3_21 = 1 }; enum { zzE3_22 = 1 }; enum { zzE3_23 = 1 }; enum { zzE3_24 = 1 }; enum { zzE3_25 = 1 }; enum { zzE3_26 = 1 }; enum { zzE3_27 = 1 }; enum { zzE3_28 = 1 }; enum { zzE3_29 = 1 }; enum { zzE3_30 = 1 }; enum { zzE3_31 = 1 }; enum { zzE3_32 = 1 }; enum { zzE3_33 = 1 }; enum { zzE3_34 = 1 }; enum { zzE3_35 = 1 }; enum { zzE3_36 = 1 }; enum { zzE3_37 = 1 }; enum { zzE3_38 = 1 }; enum { zzE3_39 = 1 }; enum { zzE3_40 = 1 }; enum { zzE3_41 = 1 }; enum { zzE3_42 = 1 }; enum { zzE3_43 = 1 }; enum { zzE3_44 = 1 }; enum { zzE3_45 = 1 }; enum { zzE3_46 = 1 }; enum { zzE3_47 = 1 }; enum { zzE3_48 = 1 }; struct zzS3_49 { int a; }; struct zzS3_50 { int a; }; struct zzS3_51 { int a; }; actSlide(targetDirc, 0.03f, 0.0f, 0.06f, 0.0f);
         }
         break;
     case 2:
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
-        actSlide(targetDirc, 0.03f, 0.5f * maxSpd, 0.06f, 1.0f);
+        enum { zzE2_0 = 1 }; enum { zzE2_1 = 1 }; enum { zzE2_2 = 1 }; enum { zzE2_3 = 1 }; enum { zzE2_4 = 1 }; enum { zzE2_5 = 1 }; enum { zzE2_6 = 1 }; enum { zzE2_7 = 1 }; enum { zzE2_8 = 1 }; enum { zzE2_9 = 1 }; enum { zzE2_10 = 1 }; enum { zzE2_11 = 1 }; enum { zzE2_12 = 1 }; enum { zzE2_13 = 1 }; enum { zzE2_14 = 1 }; enum { zzE2_15 = 1 }; enum { zzE2_16 = 1 }; enum { zzE2_17 = 1 }; enum { zzE2_18 = 1 }; enum { zzE2_19 = 1 }; enum { zzE2_20 = 1 }; enum { zzE2_21 = 1 }; enum { zzE2_22 = 1 }; enum { zzE2_23 = 1 }; enum { zzE2_24 = 1 }; enum { zzE2_25 = 1 }; enum { zzE2_26 = 1 }; enum { zzE2_27 = 1 }; enum { zzE2_28 = 1 }; enum { zzE2_29 = 1 }; enum { zzE2_30 = 1 }; enum { zzE2_31 = 1 }; enum { zzE2_32 = 1 }; enum { zzE2_33 = 1 }; enum { zzE2_34 = 1 }; enum { zzE2_35 = 1 }; enum { zzE2_36 = 1 }; enum { zzE2_37 = 1 }; enum { zzE2_38 = 1 }; enum { zzE2_39 = 1 }; enum { zzE2_40 = 1 }; enum { zzE2_41 = 1 }; enum { zzE2_42 = 1 }; enum { zzE2_43 = 1 }; enum { zzE2_44 = 1 }; enum { zzE2_45 = 1 }; enum { zzE2_46 = 1 }; enum { zzE2_47 = 1 }; enum { zzE2_48 = 1 }; enum { zzE2_49 = 1 }; enum { zzE2_50 = 1 }; enum { zzE2_51 = 1 }; enum { zzE2_52 = 1 }; enum { zzE2_53 = 1 }; enum { zzE2_54 = 1 }; enum { zzE2_55 = 1 }; actSlide(targetDirc, 0.03f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
         if (targetFlag) {
-            actSlide(targetDirc, 0.09f, maxSpd, 0.28f, 1.0f);
+            enum { zzE1_0 = 1 }; actSlide(targetDirc, 0.09f, maxSpd, 0.28f, 1.0f);
         }
         break;
     case 1:
@@ -416,7 +414,7 @@ void ccEnemyC::moveECS()
         }
         break;
     case 7:
-        ccSetDist(&speed, 0.0f, 0.5f);
+        typedef int zzT0_0; ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:
         ccSetDist(&speed, 0.0f, 0.5f);
@@ -425,9 +423,6 @@ void ccEnemyC::moveECS()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/enemyC/moveECS__8ccEnemyCFv.s")
-#endif
 
 void ccEnemyC::exclusive()
 {
