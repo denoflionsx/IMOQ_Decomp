@@ -429,6 +429,8 @@ def write_ninja(out, units):
                     # kept from another file, as "multiple definitions OK") is
                     # discarded, as the original linker did.
                     ext += ' --name-text-sections'
+                    if incl:
+                        ext += ' --globalize-data'
                     asm_funcs.setdefault(unit, [])
                     w.append(f'build {lnk}: globalize {src_obj} | {deps}\n  extern = {ext}\n')
             od_units.append(od)

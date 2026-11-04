@@ -40,6 +40,7 @@ SHT_MWCATS = 0xCA2A82C2
 EF_MIPS_ABI = 0x0000F000
 E_MIPS_ABI_O64 = 0x00002000
 STT_FUNC = 2
+STT_OBJECT = 1
 STB_LOCAL = 0
 STB_WEAK = 2
 STB_LOPROC = 13
@@ -89,8 +90,9 @@ def fix(d):
             struct.pack_into('<I', d, shoff + i * shentsize + 32, 8)  # sh_addralign
 
 
-def local_functions(d):
-    """Names of defined STB_LOCAL STT_FUNC symbols."""
+def local_functions(d, data=False):
+    """Names of defined STB_LOCAL STT_FUNC symbols (and, with data, the
+    file's static data objects other than compiler literals)."""
     shoff, = struct.unpack_from('<I', d, 0x20)
     shentsize, shnum = struct.unpack_from('<HH', d, 0x2e)
     sh = [struct.unpack_from('<10I', d, shoff + i * shentsize) for i in range(shnum)]
@@ -101,8 +103,12 @@ def local_functions(d):
         strtab = sh[s[6]]
         for j in range(s[5] // 16):
             no, val, size, info, other, shndx = struct.unpack_from('<IIIBBH', d, s[4] + j * 16)
-            if info & 0xf == STT_FUNC and info >> 4 == STB_LOCAL and shndx != 0:
-                names.append(d[strtab[4] + no:d.index(b'\0', strtab[4] + no)].decode('latin1'))
+            if info >> 4 != STB_LOCAL or shndx == 0:
+                continue
+            kind = info & 0xf
+            name = d[strtab[4] + no:d.index(b'\0', strtab[4] + no)].decode('latin1')
+            if kind == STT_FUNC or (data and kind == STT_OBJECT and name and name[0] != '@'):
+                names.append(name)
     return names
 
 
@@ -185,6 +191,10 @@ def main():
     args = [a for a in args if a != '--name-text-sections']
     globalize = '--globalize-funcs' in args
     args = [a for a in args if a != '--globalize-funcs']
+    # With --globalize-data, file-static data is made global too, so that
+    # INCLUDE_ASM functions (separate objects) can reach the file's tables.
+    gdata = '--globalize-data' in args
+    args = [a for a in args if a != '--globalize-data']
     externs = []
     while '--extern-section' in args:
         i = args.index('--extern-section')
@@ -212,7 +222,7 @@ def main():
             cmd += ['--remove-section', n, '--remove-section', '.rel' + n]
         subprocess.check_call(cmd + [dst])
     if globalize:
-        names = local_functions(d)
+        names = local_functions(d, gdata)
         if names:
             with tempfile.NamedTemporaryFile('w', suffix='.txt', delete=False) as f:
                 f.write('\n'.join(names) + '\n')
