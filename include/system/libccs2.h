@@ -59,6 +59,8 @@ public:
     ccAnm();
     ~ccAnm();
     void SetLightEnv(ccAnmOption opt);
+    void* GetSubstAdrsF(const char* name, bool f);
+    void GetAmbient(float* amb);
     void ApplyClump(ccClump* clump, ccStream* ccsc);
     void SetAnm(ccAnmChunk* chunk, unsigned int f);
     void SetFogSw(int sw);

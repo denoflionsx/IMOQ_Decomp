@@ -68,6 +68,7 @@ public:
     /* 0x00 */ ccLight *begin;
     /* 0x04 */ ccLight *end;
 
+    void AddGrp(ccLight* light);
     void DelGrp(ccLight* light);
 };
 typedef char check_size_ccLightGrp[sizeof(ccLightGrp) == 0x8 ? 1 : -1];
@@ -176,6 +177,24 @@ public:
     /* 0xA4 */ // vtable pointer
 };
 typedef char check_size_ccLight[sizeof(ccLight) == 0xb0 ? 1 : -1];
+
+class ccDistantLight : public ccLight {  // size 0xe0
+public:
+    /* 0xB0 */ float intensity;
+    /* 0xC0 */ sceVu0FVECTOR color;
+    /* 0xD0 */ sceVu0FVECTOR dirc;
+};
+typedef char check_size_ccDistantLight[sizeof(ccDistantLight) == 0xe0 ? 1 : -1];
+
+class ccOmniLight : public ccLight {  // size 0xd0
+public:
+    /* 0xB0 */ sceVu0FVECTOR color;
+    /* 0xC0 */ float intensity;
+    /* 0xC4 */ float farDownStart;
+    /* 0xC8 */ float farDownEnd;
+    /* 0xCC */ float farDownEnd2;
+};
+typedef char check_size_ccOmniLight[sizeof(ccOmniLight) == 0xd0 ? 1 : -1];
 
 extern float lightVector[4];  // system/libcc3d.cpp
 class ccModelDmaVertex {  // size 0x6
