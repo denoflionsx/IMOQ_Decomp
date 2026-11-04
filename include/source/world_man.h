@@ -104,4 +104,6 @@ typedef char check_size_WORLD_MAN[sizeof(WORLD_MAN) == 0x4e0 ? 1 : -1];
 
 extern WORLD_MAN* worldman;
 
+unsigned int fieldrand(unsigned int range);
+
 #endif

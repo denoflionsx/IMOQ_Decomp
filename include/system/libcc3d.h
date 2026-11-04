@@ -60,6 +60,7 @@ public:
     ccClump(ccClumpChunk* chunk);  // inline; see source/gmgate.cpp
     ~ccClump();
     void Init(ccClumpChunk* chunk);
+    void SetFogSw(int sw);
     void Draw();
     ccCoord* GetObjAdrsF(const char* name, int f, ccSubstSearchResult* result);
     void SetTransparency(float t);
