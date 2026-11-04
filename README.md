@@ -13,7 +13,7 @@ The goal is C/C++ source that compiles back to byte-identical game files and, ev
 | `TOPPAGE.PRG` overlay | 170 KB | 8 pieces; rebuilds **byte-identical** |
 | `DEMO.PRG` overlay | 60 KB | 20 pieces; rebuilds **byte-identical** |
 
-Decompiled: 407 of 5,420 functions (7.51%; 2.73% of the code by size). Which files are linked from C++ and which are still objdiff-only is in `config/units.txt`; functions that don't match yet are marked `NONMATCHING` in their source. `ninja report` prints current numbers.
+Decompiled: 414 of 5,420 functions (7.64%; 2.78% of the code by size). Which files are linked from C++ and which are still objdiff-only is in `config/units.txt`; functions that don't match yet are marked `NONMATCHING` in their source. `ninja report` prints current numbers.
 
 ## What we know about the binary
 

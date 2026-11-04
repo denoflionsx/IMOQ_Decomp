@@ -56,6 +56,7 @@ gcmn:source/enemy4     link   -O2,p -inline auto
 gcmn:source/gameover   link   -O2,p -inline auto
 gcmn:source/enemyH     link   -O2,p -inline auto
 gcmn:source/fobject    link   -O2,p -inline auto
+gcmn:source/enemyS     link   -O2,p -inline auto
 toppage:source/toppage link   -O2,p -inline auto
 gcmn:source/fellow01   link   -O2,p -inline auto
 gcmn:source/fellow02   link   -O2,p -inline auto
