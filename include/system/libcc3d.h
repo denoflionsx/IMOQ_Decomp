@@ -62,6 +62,10 @@ public:
     void Init(ccClumpChunk* chunk);
     void Draw();
     ccCoord* GetObjAdrsF(const char* name, int f, ccSubstSearchResult* result);
+    void SetTransparency(float t);
+    void SetHitMatrix(ccCoord* coord);
+    void HitEnable();
+    void HitDisable();
 };
 typedef char check_size_ccClump[sizeof(ccClump) == 0xa0 ? 1 : -1];
 
@@ -259,6 +263,7 @@ public:
     void SetHitMatrix(float m[4][4]);  // inline: system/libcc3d_clump.h
     void Init(ccModelChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum);
     void Draw(ccDrawModelParam* param);
+    void Duplicate(unsigned int dup);
 };
 typedef char check_size_ccModel[sizeof(ccModel) == 0x40 ? 1 : -1];
 
