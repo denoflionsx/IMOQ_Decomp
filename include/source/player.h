@@ -59,5 +59,6 @@ extern PLWORK plw;
 
 int ccTransPosW2M(float* m, float* w);
 float ccSetGroundHeight(float x, float y);
+int ccTransPosW2P(float* p, float* w);
 
 #endif

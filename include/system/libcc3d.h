@@ -9,6 +9,8 @@
 class _sceDmaTag;
 class ccBoneData;
 class ccChunkIndex;
+class ccDummyPosChunk;
+class ccClumpChunk;
 class ccShadowModel;
 class ccModelHit;
 class ccBbox;
@@ -40,6 +42,9 @@ public:
     /* 0x8C */ unsigned char flag;
     /* 0x8D */ unsigned char matCalcSW;
     /* 0x8E */ unsigned short ccstag;
+
+    ccCoord();
+    void SetMatrix_PosRotZYX(float* pos, float* rot);
 };
 typedef char check_size_ccCoord[sizeof(ccCoord) == 0x90 ? 1 : -1];
 
@@ -50,7 +55,9 @@ public:
     /* 0x98 */ unsigned short objNum;
     /* 0x9A bit 0 */ unsigned short dupObj : 1;
 
+    ccClump(ccClumpChunk* chunk);  // inline; see source/gmgate.cpp
     ~ccClump();
+    void Init(ccClumpChunk* chunk);
 };
 typedef char check_size_ccClump[sizeof(ccClump) == 0xa0 ? 1 : -1];
 

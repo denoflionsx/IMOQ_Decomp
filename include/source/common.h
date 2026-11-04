@@ -115,6 +115,12 @@ public:
     /* 0x20 */ float speedValue;
 };
 
+class ccGimmickParam {  // size 0x24
+public:
+    /* 0x00 */ ccCharBaseParam base;
+};
+typedef char check_size_ccGimmickParam[sizeof(ccGimmickParam) == 0x24 ? 1 : -1];
+
 class ccChar {  // size 0xe0
 public:
     /* 0x00 */ ccCharBaseParam* base;
@@ -160,6 +166,8 @@ public:
 
     ccChar();
     void SetBaseParam(ccSpcParam* b);
+    void SetBaseParam(ccGimmickParam* b);
+    int Draw();
 };
 
 class ccCharHit {  // size 0x50
@@ -175,5 +183,7 @@ public:
     /* 0x30 */ sceVu0FVECTOR offset;
     /* 0x40 */ unsigned int attlibute;
 };
+
+ccGimmickParam* ccGetGimmickParam(int i);
 
 #endif

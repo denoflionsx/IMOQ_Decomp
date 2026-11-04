@@ -6,5 +6,6 @@ void ccSetMainVol(int vol);
 void ccSqPlay(int sqId);
 void ccSqStop(int sqId);
 void ccSqFade(int sqId, unsigned short per, int t, unsigned char sw);
+void ccSeOn3D(int code, float* pos);
 
 #endif

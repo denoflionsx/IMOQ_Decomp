@@ -3,6 +3,8 @@
 #ifndef SYSHELPER_H
 #define SYSHELPER_H
 
+#include "libvu0.h"
+
 #include "types.h"
 
 typedef char ccChunkName[30] __attribute__((aligned(8)));
@@ -25,6 +27,23 @@ public:
     /* 0x2C */ ccChunkBasis* chunk;
     /* 0x30 */ ccAnmIndex* anmIndex;
 } /* sizeof = 0x40 */ __attribute__((aligned(16)));
+
+class ccClumpChunk : public ccChunkBasis {  // size 0x18
+public:
+    /* 0x08 */ ccClumpChunk *next;
+    /* 0x0C */ unsigned short objNum;
+    /* 0x0E bit 0 */ unsigned short shadowCheckFlag : 1;
+    /* 0x10 */ ccChunkIndex **objIndexTbl;
+    /* 0x14 */ signed short *parentTbl;
+};
+typedef char check_size_ccClumpChunk[sizeof(ccClumpChunk) == 0x18 ? 1 : -1];
+
+class ccDummyPosChunk : public ccChunkBasis {  // size 0x20
+public:
+    /* 0x08 */ ccDummyPosChunk *next;
+    /* 0x10 */ sceVu0FVECTOR pos;
+};
+typedef char check_size_ccDummyPosChunk[sizeof(ccDummyPosChunk) == 0x20 ? 1 : -1];
 
 class ccCoordChunk : public ccChunkBasis {  // size 0x10
 public:
