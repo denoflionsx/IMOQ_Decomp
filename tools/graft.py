@@ -28,7 +28,7 @@ Usage: graft.py <in.o> <out.o> (--func NAME FUNC.s FUNC.s.o)... --data UNIT_DATA
 """
 import re, struct, sys
 
-SHT_SYMTAB, SHT_STRTAB, SHT_REL = 2, 3, 9
+SHT_SYMTAB, SHT_STRTAB, SHT_NOBITS, SHT_REL = 2, 3, 8, 9
 R_MIPS_32 = 2
 R_MIPS_PC16 = 10
 LIT = re.compile(r'\blit(\d+)_([0-9A-F]+)\b')
@@ -51,6 +51,8 @@ class Elf:
 
     def data(self, i):
         s = self.sh[i]
+        if s[1] == SHT_NOBITS:
+            return bytes(s[5])
         return bytes(self.d[s[4]:s[4] + s[5]])
 
     def syms(self):
@@ -121,6 +123,11 @@ class GameData:
                         self.bytes[cur] += bytes.fromhex(m.group(2))
                     if '.word .L' in line:
                         self.table.add(cur)
+                    continue
+                m = re.match(r'\s*/\* ([0-9A-F]{8}) \*/\s*\.space (\w+)', line)  # bss
+                if m:
+                    start.setdefault(cur, int(m.group(1), 16))
+                    self.bytes[cur] += bytes(int(m.group(2), 0))
                     continue
                 m = re.match(r'\s*/\* ([0-9A-F]+) \*/\s*$', line)  # a string's bytes
                 if m:

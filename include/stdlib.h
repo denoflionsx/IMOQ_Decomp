@@ -6,6 +6,7 @@
 extern "C" {
 #endif
 int abs(int n);
+int rand(void);
 #ifdef __cplusplus
 }
 #endif
