@@ -104,6 +104,19 @@ typedef char check_size_WORLD_MAN[sizeof(WORLD_MAN) == 0x4e0 ? 1 : -1];
 
 extern WORLD_MAN* worldman;
 
+class ccStream;
+
+class MOVETEX {  // size 0x14
+public:
+    /* 0x00 */ float u;
+    /* 0x04 */ float v;
+    /* 0x08 */ float u_step;
+    /* 0x0C */ float v_step;
+    /* 0x10 */ char* matname;
+};
+typedef char check_size_MOVETEX[sizeof(MOVETEX) == 0x14 ? 1 : -1];
+
 unsigned int fieldrand(unsigned int range);
+void MoveTexture(MOVETEX* tex, ccStream* ccs);
 
 #endif
