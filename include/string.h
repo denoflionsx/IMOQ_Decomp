@@ -10,6 +10,7 @@ void* memset(void* dst, int c, unsigned int n);
 char* strcpy(char* dst, const char* src);
 char* strcat(char* dst, const char* src);
 char* strupr(char* s);
+int strcmp(const char* a, const char* b);
 
 #ifdef __cplusplus
 }

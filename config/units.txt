@@ -19,6 +19,7 @@ main:system/syspcm     link
 main:system/sysaxis    link
 main:system/sysdrawenv link   -O2,p -inline auto
 main:system/cdvd       diff   -O2,p -inline auto
+main:system/thread     link   -O2,p -inline auto
 gcmn:source/gimmick    link   -O2,p -inline auto
 desktop:source/MediaTbl link  -O2
 desktop:source/NameCodeTbl link -O2
