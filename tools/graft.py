@@ -19,8 +19,8 @@ code:
 - The section's bytes become the assembled original's, and its relocations are
   rebuilt from the original's. Each reference to one of the game's literals
   (`litN_ADDR` in the split assembly) goes to the C object's matching `@N`. The
-  game numbers its literals differently, so they are paired in order of first
-  use in the function, and each pair must have the same size.
+  game numbers its literals differently, so they are paired by content and
+  size; jump tables pair in order.
 - Each jump table the function owns (a literal whose relocations point at the
   function) gets the game's case offsets, read from the split data.
 
@@ -97,40 +97,44 @@ class Elf:
         open(path, 'wb').write(self.d)
 
 
-def game_tables(paths):
-    """From split data assembly: label -> its words (jump table entries are
-    absolute code addresses), and label -> size up to the next label."""
-    words, start, order, nbytes = {}, {}, [], {}
-    for p in paths:
-        cur = None
-        for line in open(p, encoding='utf-8'):
-            m = re.match(r'\s*dlabel (\S+)', line)
-            if m:
-                cur = m.group(1)
-                words[cur] = []
-                order.append(cur)
-                continue
-            m = re.match(r'\s*/\* \w+ ([0-9A-F]{8})(?: ([0-9A-F]+))? \*/', line)
-            if m and cur:
-                start.setdefault(cur, int(m.group(1), 16))
-                if m.group(2):
-                    b = bytes.fromhex(m.group(2))
-                    words[cur] += [b[k:k + 4] for k in range(0, len(b), 4)]
-                    nbytes[cur] = nbytes.get(cur, 0) + len(b)
-                continue
-            m = re.match(r'\s*/\* ([0-9A-F]+) \*/\s*$', line)  # a string's bytes
-            if m and cur:
-                nbytes[cur] = nbytes.get(cur, 0) + len(m.group(1)) // 2
-        if cur is not None and cur in start:
-            # the last label runs to the end of its bytes
-            start.setdefault(cur + '#end', start[cur] + nbytes.get(cur, 0))
-    sizes = {}
-    labels = sorted((a, n) for n, a in start.items() if not n.endswith('#end'))
-    ends = {n[:-4]: a for n, a in start.items() if n.endswith('#end')}
-    for k, (a, n) in enumerate(labels):
-        nxt = labels[k + 1][0] if k + 1 < len(labels) else ends.get(n, a)
-        sizes[n] = nxt - a
-    return words, sizes
+class GameData:
+    """Literals from split data assembly, by label: their bytes, their size up to
+    the next label (padding included) and whether they are jump tables."""
+
+    def __init__(self, paths):
+        self.bytes, self.size, self.table = {}, {}, set()
+        start, ends = {}, {}
+        for p in paths:
+            cur = None
+            for line in open(p, encoding='utf-8'):
+                m = re.match(r'\s*dlabel (\S+)', line)
+                if m:
+                    cur = m.group(1)
+                    self.bytes[cur] = b''
+                    continue
+                if not cur:
+                    continue
+                m = re.match(r'\s*/\* \w+ ([0-9A-F]{8})(?: ([0-9A-F]+))? \*/', line)
+                if m:
+                    start.setdefault(cur, int(m.group(1), 16))
+                    if m.group(2):
+                        self.bytes[cur] += bytes.fromhex(m.group(2))
+                    if '.word .L' in line:
+                        self.table.add(cur)
+                    continue
+                m = re.match(r'\s*/\* ([0-9A-F]+) \*/\s*$', line)  # a string's bytes
+                if m:
+                    self.bytes[cur] += bytes.fromhex(m.group(1))
+            if cur in start:
+                ends[cur] = start[cur] + len(self.bytes[cur])  # the file's last label
+        labels = sorted((addr, n) for n, addr in start.items())
+        for k, (addr, n) in enumerate(labels):
+            nxt = labels[k + 1][0] if k + 1 < len(labels) else ends.get(n, addr)
+            self.size[n] = nxt - addr
+
+    def words(self, label):
+        b = self.bytes[label]
+        return [struct.unpack_from('<I', b, k)[0] for k in range(0, len(b) - 3, 4)]
 
 
 def first_lits(asm_path):
@@ -148,7 +152,7 @@ def first_lits(asm_path):
     return seen, vram
 
 
-def graft(e, func, asm_path, asmobj_path, tables):
+def graft(e, func, asm_path, asmobj_path, gd):
     syms = e.syms()
     fidx = next((j for j, s in enumerate(syms) if s[0] == func and s[3] & 0xf == 2), None)
     if fidx is None:
@@ -164,15 +168,44 @@ def graft(e, func, asm_path, asmobj_path, tables):
     game, vram = first_lits(asm_path)
     if len(game) != len(ours):
         sys.exit(f'graft: {func}: the game uses {len(game)} literals {game}, the C body {len(ours)} {ours}')
-    pair = {}
-    for g, o in zip(game, ours):
-        gsize = tables[1].get(g, 0)
-        osec = syms[next(j for j, s in enumerate(syms) if s[0] == o)][5]
-        osize = e.sh[osec][5]
-        # the split data includes the padding up to the next literal
-        if not (osize <= gsize < osize + 16):
-            sys.exit(f'graft: {func}: game {g} ({gsize} bytes with padding) and our {o} ({osize}) differ')
-        pair['@' + LIT.match(g).group(1)] = o
+
+    def sec_of(name):
+        return syms[next(j for j, s in enumerate(syms) if s[0] == name)][5]
+
+    def is_table(name):
+        trels, _ = e.rels(sec_of(name))
+        return bool(trels) and all(syms[si][0] == func and typ == R_MIPS_32 for _, typ, si in trels)
+
+    # Pair by content and size (compiler decomp, answers round 4, 3): the order
+    # literals are first used in can differ from the original. Jump tables pair
+    # in order; literals with the same content fall back to order of first use.
+    pair, used = {}, set()
+    gtables = [g for g in game if g in gd.table]
+    otables = [o for o in ours if is_table(o)]
+    if len(gtables) != len(otables):
+        sys.exit(f'graft: {func}: the game has jump tables {gtables}, the C body {otables}')
+    for g, o in zip(gtables, otables):
+        if len(e.data(sec_of(o))) // 4 > len(gd.words(g)):
+            sys.exit(f'graft: {func}: our jump table {o} is longer than the game table {g}')
+        pair[g] = o
+        used.add(o)
+    for g in game:
+        if g in pair:
+            continue
+        gbytes, gsize = gd.bytes[g], gd.size[g]
+        for o in ours:
+            if o in used:
+                continue
+            odata = e.data(sec_of(o))
+            # the split data includes the padding up to the next literal
+            if len(odata) <= gsize < len(odata) + 16 and gbytes[:len(odata)] == odata:
+                pair[g] = o
+                used.add(o)
+                break
+        else:
+            sys.exit(f'graft: {func}: no literal of the C body has the content of the game literal {g}')
+    pair = {'@' + LIT.match(g).group(1): o for g, o in pair.items()}
+    tables = {('@' + LIT.match(g).group(1)): g for g in gtables}
     # The original code and its relocations.
     a = Elf(open(asmobj_path, 'rb').read())
     atext = next(i for i in range(a.shnum) if a.secname(i) == '.text')
@@ -205,17 +238,14 @@ def graft(e, func, asm_path, asmobj_path, tables):
     if crel_sec is None:
         sys.exit(f'graft: {func}: the C body has no relocations to replace')
     e.replace(crel_sec, bytes(new))
-    # Jump tables: our literals relocated against this function get the game's offsets.
-    for g, o in zip(game, ours):
-        osec = syms[next(j for j, s in enumerate(syms) if s[0] == o)][5]
+    # Jump tables: our tables get the game's case offsets.
+    for gname, g in tables.items():
+        osec = sec_of(pair[gname])
         trels, _ = e.rels(osec)
-        if not trels or not all(syms[si][0] == func and typ == R_MIPS_32 for _, typ, si in trels):
-            continue
-        words = tables[0][g]
+        words = gd.words(g)
         data = bytearray(e.data(osec))
         for off, _, _ in trels:
-            target, = struct.unpack('<I', words[off // 4])
-            struct.pack_into('<I', data, off, target - vram)
+            struct.pack_into('<I', data, off, words[off // 4] - vram)
         e.replace(osec, bytes(data))
     # The function symbol's size.
     st = e.sh[e.symtab]
@@ -238,9 +268,9 @@ def main():
         else:
             sys.exit(f'graft: unexpected argument {args[i]}')
     e = Elf(open(src, 'rb').read())
-    tables = game_tables(data)
+    gd = GameData(data)
     for func, asm_path, asmobj in funcs:
-        graft(e, func, asm_path, asmobj, tables)
+        graft(e, func, asm_path, asmobj, gd)
     e.save(dst)
 
 
