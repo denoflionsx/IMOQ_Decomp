@@ -58,6 +58,7 @@ gcmn:source/enemy1     link   -O2,p -inline auto
 gcmn:source/enemyA     link   -O2,p -inline auto
 gcmn:source/enemyB     link   -O2,p -inline auto
 gcmn:source/enemyC     link   -O2,p -inline auto
+gcmn:source/enemyE     link   -O2,p -inline auto
 gcmn:source/enemyF     link   -O2,p -inline auto
 gcmn:source/enemyI     link   -O2,p -inline auto
 gcmn:source/enemyK     link   -O2,p -inline auto
