@@ -159,12 +159,12 @@ void ccDrawEnv::SetFog(float fogNear, float fogFar, unsigned int color)
 }
 
 #ifdef NON_MATCHING
-/* NONMATCHING: same instructions in a different order and register
-   assignment. The game computes the scratchpad rounding (0x50 + 15) & ~15 at
-   run time rather than folding it, has no guard before the light loops, and
-   keeps `this` in $s4 and the work area in $s0. Inline allocation helpers
-   (also defined before the pragma), while loops and other declaration orders
-   don't reproduce it. */
+/* NONMATCHING: the game computes the scratchpad rounding (0x50 + 15) & ~15
+   at run time and has no guard before the light loops, with the backend at
+   level 4: the front-end optimizer was off for this function, which
+   `#pragma global_optimizer off` reproduces (see SetLightMatrix below). Which
+   s register each parameter gets still differs (game: this s4, lightNormal
+   s3, checkPos s2, lightColor s1). */
 // Keep the three highest-priority lights that reach checkPos.
 inline void AddLight(SetLightMatrixWork* s, ccLight* light, float* checkPos)
 {
@@ -198,6 +198,7 @@ inline void AddLight(SetLightMatrixWork* s, ccLight* light, float* checkPos)
     }
 }
 
+#pragma global_optimizer off
 void ccDrawEnv::SetLightMatrix(float (*lightNormal)[4], float (*lightColor)[4], float* checkPos)
 {
     ccLight* light;
@@ -230,6 +231,7 @@ void ccDrawEnv::SetLightMatrix(float (*lightNormal)[4], float (*lightColor)[4], 
     sceVu0NormalLightMatrix(lightNormal, lightNormal[0], lightNormal[1], lightNormal[2]);
     ccSys->spadAdrs = (unsigned int)s;
 }
+#pragma global_optimizer reset
 #else
 // ccLight::CheckRange is inline; the game has this file's copy because
 // SetLightMatrix's virtual call needed it, so it comes with the assembly.

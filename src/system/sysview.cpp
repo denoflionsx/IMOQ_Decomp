@@ -35,24 +35,37 @@ void ccView::GetScreenClip(int* pos)
     sceVu0FTOI4Vector(pos, vec);
 }
 
-#ifdef NON_MATCHING
-/* NONMATCHING (attempt): the game does this with VU0 macro instructions
-   (vmulax/vmadda/vftoi0), i.e. inline asm, which this C stands in for. */
+// ivec = (int)(m * fvec) with VU0 macro instructions. Inline (the game's debug
+// info has no locals for ApplyLayerScreenMatrix); the name is ours.
+inline void ccApplyMatrixFTOI0(int* ivec, float (*m)[4], float* fvec)
+{
+    asm {
+        lqc2 vf8, 0(fvec)
+        lqc2 vf4, 0x0(m)
+        lqc2 vf5, 0x10(m)
+        lqc2 vf6, 0x20(m)
+        lqc2 vf7, 0x30(m)
+        vmulax.xyzw ACC, vf4, vf8x
+        vmadday.xyzw ACC, vf5, vf8y
+        vmaddaz.xyzw ACC, vf6, vf8z
+        vmaddw.xyzw vf9, vf7, vf8w
+        vftoi0.xyzw vf9, vf9
+        sqc2 vf9, 0(ivec)
+    }
+}
+
 void ccView::ApplyLayerScreenMatrix(int* ivec, float* fvec)
 {
-    float v[4];
-
-    sceVu0ApplyMatrix(v, layer_screen, fvec);
-    sceVu0FTOI0Vector(ivec, v);
+    ccApplyMatrixFTOI0(ivec, layer_screen, fvec);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/system/sysview/ApplyLayerScreenMatrix__6ccViewFPiPf.s")
-#endif
 
-#ifdef NON_MATCHING
-/* NONMATCHING: one instruction differs (the operand order of the last OR
-   of the scissor value). Sets the window, the GS scissor (packed through
-   64-bit conversions) and the screen clip box, then the aspect. */
+// Packs a GS SCISSOR value. Inline: the game computes the last part first,
+// as inline arguments are bound right to left. The name is ours.
+inline unsigned long ccScissor(unsigned long x0, unsigned long x1, unsigned long y0, unsigned long y1)
+{
+    return x0 | (x1 << 16) | (y0 << 32) | (y1 << 48);
+}
+
 void ccView::SetFrame(float x, float y, float w, float h, float cx, float cy, float ax, float ay)
 {
     this->cx = cx;
@@ -67,8 +80,8 @@ void ccView::SetFrame(float x, float y, float w, float h, float cx, float cy, fl
     y *= (float)ccSys->screenH / 384.0f;
     h *= (float)ccSys->screenH / 384.0f;
     cy *= (float)ccSys->screenH / 384.0f;
-    *(unsigned long*)&scissor = ((unsigned long)(0.5f + x) | (((unsigned long)(0.5f + x + w) - 1) << 16) |
-                                 ((unsigned long)(0.5f + y) << 32) | (((unsigned long)(0.5f + y + h) - 1) << 48));
+    *(unsigned long*)&scissor = ccScissor((unsigned long)(0.5f + x), (unsigned long)(0.5f + x + w) - 1,
+                                          (unsigned long)(0.5f + y), (unsigned long)(0.5f + y + h) - 1);
     x += 2048.0f - ccSys->screenW / 2;
     y += 2048.0f - ccSys->screenH / 2;
     scx = x + cx;
@@ -79,9 +92,6 @@ void ccView::SetFrame(float x, float y, float w, float h, float cx, float cy, fl
     bboxClipMax[1] = (unsigned int)(0.5f + (y + h));
     SetAspect(ax, ay);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/system/sysview/SetFrame__6ccViewFffffffff.s")
-#endif
 
 #ifdef NON_MATCHING
 /* NONMATCHING: 10 instructions differ, all float register numbers and the

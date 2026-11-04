@@ -1,8 +1,5 @@
 // D:\usr\RpgUS\prog\system\cdvd.cpp
 // The CD/DVD drive: IOP reboot and modules, file lookup, reads and streaming.
-// Status: every function matches, but the file isn't linked yet: in the game
-// the ";1" literal starts on an 8-byte boundary (0x34B268), while the compiler
-// gives a 3-byte literal 4-byte alignment, so .rodata ends 4 bytes short.
 
 #include "libcdvd.h"
 #include "sifrpc.h"
