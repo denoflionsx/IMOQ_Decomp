@@ -47,6 +47,7 @@ public:
 
     ccCoord();
     void SetMatrix_PosRotZYX(float* pos, float* rot);
+    void SetMatrix_PosRotZYXScale(float* pos, float* rot, float* scale);
 };
 typedef char check_size_ccCoord[sizeof(ccCoord) == 0x90 ? 1 : -1];
 

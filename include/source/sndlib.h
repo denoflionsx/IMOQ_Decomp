@@ -9,5 +9,7 @@ void ccSqFade(int sqId, unsigned short per, int t, unsigned char sw);
 void ccSeOn(int code);
 void ccSoundFadeOut();
 void ccSeOn3D(int code, float* pos);
+void ccSeOn3DNote(int code, float* pos, char note);
+void ccVoicePgFood(int id);
 
 #endif
