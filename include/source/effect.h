@@ -7,5 +7,6 @@ class ccEffect;
 int effStatueOfGod(float* p, int* sw);
 ccEffect* effRemoveTrap(float* p, int t1, int t2);
 int effOpenBox(float* pos);
+int effSmoke(float* pos, float* speed, float scale, int life, int id, unsigned short f_in, unsigned short f_out);
 
 #endif
