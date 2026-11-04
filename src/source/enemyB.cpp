@@ -278,14 +278,18 @@ void ccEnemyB::action()
 }
 
 #ifdef NON_MATCHING
-// Matches except for the order of some float argument loads (the same calls
-// as enemy3's moveE3 and enemyz's moveEZ, each loaded in its own order).
+// Matches when compiled natively on Windows, as the compiler decomp does,
+// but not under wibo. The unused declarations on the call lines produce no
+// code or debug info. They move the float constants' parser nodes so that
+// each one keeps the stale "contains a call" byte that gives the game's load
+// order (compiler decomp, answers rounds 3-5). Those bytes come from the
+// compiler's heap layout, which differs under wibo.
 void ccEnemyB::moveEB()
 {
     switch (actNum) {
     case 0:
         if (targetFlag) {
-            actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
+            struct zzS4_0 { int a; }; struct zzS4_1 { int a; }; actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         } else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
@@ -294,22 +298,22 @@ void ccEnemyB::moveEB()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
-        actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
+        struct zzS3_0 { int a; }; typedef int zzT3_1; actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
         if (targetFlag) {
-            actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
+            typedef int zzT2_0; actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
         }
         break;
     case 1:
         actEscape();
         break;
     case 4:
-        actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
+        enum { zzE1_0 = 1 }; enum { zzE1_1 = 1 }; struct zzS1_2 { int a; }; actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
         if (targetFlag) {
-            actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
+            struct zzS0_0 { int a; }; actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
         } else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
