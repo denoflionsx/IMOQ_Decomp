@@ -140,6 +140,8 @@ public:
     /* 0x44 */ ccBltGrpTbl *bltGrpTbl;
     /* 0x48 */ ccFBPage fbPage[512];
     /* 0x848 */ ccBltGrpChunk *bltGrpChunkRoot;
+
+    ccFrameBuffer();
 };
 typedef char check_size_ccFrameBuffer[sizeof(ccFrameBuffer) == 0x84c ? 1 : -1];
 
@@ -236,6 +238,12 @@ extern float ccDefLightColor[4];
 extern float ccDefBlackColor[4];
 
 void ccSetColor(float* vec, unsigned int col, float rate);
+
+int ccGetTexBuffSizeSub(unsigned char psm, unsigned short w, unsigned short h);
+unsigned int ccGetTexTransSize(unsigned char psm, unsigned short w, unsigned short h);
+unsigned short ccGetTexTransW(unsigned char psm, unsigned short w);
+signed short ccGetBuffAdrs(unsigned char type, short fx, short fy);
+signed short ccGetPageAdrs(unsigned char type, short fx, short fy);
 
 // Take a 16-byte-aligned work area from the scratchpad; callers give it back by
 // resetting spadAdrs. The name is ours: the game's code shows the rounding done
