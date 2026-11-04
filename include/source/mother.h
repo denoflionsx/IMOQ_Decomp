@@ -40,6 +40,9 @@ public:
     /* 0x84 */ ccScFade *fade;
 
     void ChangeRequest(int num, int sf);
+    // Inline accessor: reading the area through it keeps the full-word load
+    // the game has before a halfword store. The name is ours.
+    int GetArea() { return area; }
 };
 typedef char check_size_ccGame[sizeof(ccGame) == 0x88 ? 1 : -1];
 
