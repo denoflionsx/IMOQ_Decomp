@@ -109,6 +109,12 @@ public:
     // enemyB and enemyI (compiler decomp, answers rounds 3-6).
     void actEscape(int escType, float escReduce);
 #endif
+#ifdef ENEMY_ACT_MOVE
+    // Declared only where they're used, for the same reason.
+    void actMove(float targetMd, float paramMd, float targetDd, float paramDd, float targetSpd, float paramSpd,
+                 float paramReduce);
+    void actSlide(float tMd, float pMd, float tSpd, float pSpd, float pRed);
+#endif
 };
 typedef char check_size_ccEnemy[sizeof(ccEnemy) == 0x340 ? 1 : -1];
 
