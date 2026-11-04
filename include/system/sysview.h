@@ -6,7 +6,19 @@
 #include "libvu0.h"
 #include "libgraph.h"
 
+class ccChunkIndex;
 class ccLayer;
+class ccObj;
+
+class ccCam {  // size 0x50
+public:
+    /* 0x00 */ ccChunkIndex *index;
+    /* 0x04 */ ccCam *next;
+    /* 0x08 */ ccObj *parent;
+    /* 0x0C */ float viewRange;
+    /* 0x10 */ sceVu0FVECTOR matrix[4];
+};
+typedef char check_size_ccCam[sizeof(ccCam) == 0x50 ? 1 : -1];
 
 class ccView {  // size 0x280
 public:
@@ -44,7 +56,19 @@ public:
     /* 0x26C */ float frot;
     /* 0x270 */ float fcx;
     /* 0x274 */ float fcy;
+
+    void GetWindowPos(int* pos);
+    void GetScreenClip(float* pos);
+    void GetScreenClip(int* pos);
+    void ApplyLayerScreenMatrix(int* ivec, float* fvec);
+    void SetFrame(float x, float y, float w, float h, float cx, float cy, float ax, float ay);
+    void SetAspect(float _ax, float _ay);
+    void SetLayerCenter(float _fcx, float _fcy);
+    void SetView(const ccCam& cam, float (*mat)[4]);
 };
 typedef char check_size_ccView[sizeof(ccView) == 0x280 ? 1 : -1];
+
+void ccSetViewScreenClipMatrix(float (*m)[4], float (*mc)[4], float (*mcs)[4], float scrz, float ax, float ay,
+                               float cx, float cy, float zmin, float zmax, float nearz, float farz);
 
 #endif
