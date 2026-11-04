@@ -3,5 +3,8 @@
 #define CALC_H
 
 float DEG2RAD(short d);
+int ccRand();
+void ccSetRadDisperse(float* nrp, float dsp);
+void ccSetDist(float* ndp, float td, float param);
 
 #endif
