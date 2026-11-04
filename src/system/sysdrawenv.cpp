@@ -165,8 +165,10 @@ void ccDrawEnv::SetFog(float fogNear, float fogFar, unsigned int color)
    `#pragma global_optimizer off` reproduces (see SetLightMatrix below). Which
    s register each parameter gets still differs (game: this s4, lightNormal
    s3, checkPos s2, lightColor s1): the allocator follows the virtual register
-   numbers, and the game's need s above light (compiler decomp, answers
-   round 7). Setting num in each branch gives the game's 183 instructions. */
+   numbers, which come from the inliner's temps and coalescing. Setting num
+   in each branch gives the game's 183 instructions. Every source variant
+   tried that keeps the code leaves the numbering unchanged (compiler decomp,
+   answers rounds 7-9), so it stays as assembly. */
 // Keep the three highest-priority lights that reach checkPos.
 inline void AddLight(SetLightMatrixWork* s, ccLight* light, float* checkPos)
 {
