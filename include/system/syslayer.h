@@ -31,6 +31,8 @@ typedef char check_size_ccDrawPacketCtrl[sizeof(ccDrawPacketCtrl) == 0x20 ? 1 : 
 class ccDLSort {  // size 0x4
 public:
     /* 0x00 */ ccDLSortNode *root;
+
+    void Add(float z, _sceDmaTag* headTag, _sceDmaTag* tailTag);
 };
 typedef char check_size_ccDLSort[sizeof(ccDLSort) == 0x4 ? 1 : -1];
 
