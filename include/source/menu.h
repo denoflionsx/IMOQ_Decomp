@@ -107,4 +107,6 @@ typedef char check_size_ccMenuCtrl[sizeof(ccMenuCtrl) == 0x240 ? 1 : -1];
 
 extern ccMenuCtrl* ccMenu;
 
+void ccOpenGameOverMenu();
+
 #endif

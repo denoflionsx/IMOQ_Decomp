@@ -74,6 +74,7 @@ public:
     void GetAmbient(float* amb);
     void ApplyClump(ccClump* clump, ccStream* ccsc);
     void SetAnm(ccAnmChunk* chunk, unsigned int f);
+    void SetAnm(ccStream* ccs, char* name, unsigned int f);
     void SetFogSw(int sw);
     int _AnimateForward(unsigned int addframe);
     void Draw();

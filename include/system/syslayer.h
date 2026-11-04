@@ -26,6 +26,7 @@ public:
     /* 0x04 */ ccDrawPacketGrp *drawGrp;
     /* 0x08 */ ccDrawPacketGrp grp[2];
 
+    ccDrawPacketCtrl();
     void* GetWork(int size);
 };
 typedef char check_size_ccDrawPacketCtrl[sizeof(ccDrawPacketCtrl) == 0x20 ? 1 : -1];
@@ -34,6 +35,7 @@ class ccDLSort {  // size 0x4
 public:
     /* 0x00 */ ccDLSortNode *root;
 
+    ccDLSort();
     void Add(float z, _sceDmaTag* headTag, _sceDmaTag* tailTag);
 };
 typedef char check_size_ccDLSort[sizeof(ccDLSort) == 0x4 ? 1 : -1];
@@ -50,7 +52,9 @@ public:
     /* 0x31 */ unsigned char page;
     /* 0x34 */ ccDrawPacket *dl;
 
+    ccLayer(short pri, ccView* v);  // inline: system/syslayer_ctor.h
     ~ccLayer();
+    void Init(short pri, ccView* v);
     static ccLayer* root;
     static ccLayer* active;
 } __attribute__((aligned(16)));
