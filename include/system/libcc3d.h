@@ -12,6 +12,7 @@ class ccChunkIndex;
 class ccDummyPosChunk;
 class ccClumpChunk;
 class ccShadowModel;
+class ccSubstSearchResult;
 class ccModelChunk;
 class ccModelHit;
 class ccBbox;
@@ -60,6 +61,7 @@ public:
     ~ccClump();
     void Init(ccClumpChunk* chunk);
     void Draw();
+    ccCoord* GetObjAdrsF(const char* name, int f, ccSubstSearchResult* result);
 };
 typedef char check_size_ccClump[sizeof(ccClump) == 0xa0 ? 1 : -1];
 
