@@ -4,6 +4,7 @@
 #define BBS_H
 
 #include "system/libccs2.h"
+#include "system/font.h"
 #include "system/sprite.h"
 
 class ccBltData;
@@ -12,7 +13,6 @@ class ccMask;
 
 class ccBBSMsgObj;
 class ccBBSThreadObj;
-class ccKanji;
 class ccThToppageCtrl;
 
 class ccScrollBar {  // size 0x20
@@ -38,15 +38,6 @@ public:
 };
 typedef char check_size_ccThreadPage[sizeof(ccThreadPage) == 0x180 ? 1 : -1];
 
-class ccKanji : public ccSprite {  // size 0xe8
-public:
-    /* 0xD0 */ ccBltData *biT;
-    /* 0xD4 */ signed short kt;
-    /* 0xD6 */ signed short clm;
-    /* 0xD8 */ int texAdrsIndex;
-    /* 0xDC */ u_long128 *texAdrs[2];
-};
-typedef char check_size_ccKanji[sizeof(ccKanji) == 0xe8 ? 1 : -1];
 
 class ccMsgPage {  // size 0x380
 public:

@@ -12,5 +12,7 @@ public:
 void ccAddFileList(ccFileList* fl);
 void ccAddFileListOne(ccFileList* fl);
 void ccLoadFLAdd(ccFileList* fl);
+void ccLoadFLAddOne(ccFileList* fl);
+void ccFileListDeleteOne(ccFileList* fl);
 
 #endif

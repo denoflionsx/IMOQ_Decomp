@@ -105,6 +105,7 @@ class ccMask : public ccSprite {  // size 0xd8
 public:
     /* 0xD0 */ ccSprite *msp;
 
+    ccMask(int m, int t);
     ~ccMask();
 };
 typedef char check_size_ccMask[sizeof(ccMask) == 0xd8 ? 1 : -1];

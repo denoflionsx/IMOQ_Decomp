@@ -29,10 +29,11 @@ With --name-text-sections, each function's .text section (MWCC gives every
 function its own) is renamed .text.<function>, so the link script can put
 compiled functions and INCLUDE_ASM functions in their original order.
 
-Usage: mwfix.py [--globalize-funcs] [--extern-section NAME ...] [--abs-syms FILE]
+Usage: mwfix.py [--globalize-funcs] [--globalize-data] [--keep-local-names FILE]
+                [--extern-section NAME ...] [--abs-syms FILE]
                 [--name-text-sections] <in.o> <out.o>
 """
-import os, struct, subprocess, sys, tempfile
+import os, re, struct, subprocess, sys, tempfile
 
 SHT_PROGBITS = 1
 SHT_MIPS_DEBUG = 0x70000005
@@ -90,7 +91,7 @@ def fix(d):
             struct.pack_into('<I', d, shoff + i * shentsize + 32, 8)  # sh_addralign
 
 
-def local_functions(d, data=False):
+def local_functions(d, data=False, keep=()):
     """Names of defined STB_LOCAL STT_FUNC symbols (and, with data, the
     file's static data objects other than compiler literals)."""
     shoff, = struct.unpack_from('<I', d, 0x20)
@@ -107,7 +108,7 @@ def local_functions(d, data=False):
                 continue
             kind = info & 0xf
             name = d[strtab[4] + no:d.index(b'\0', strtab[4] + no)].decode('latin1')
-            if kind == STT_FUNC or (data and kind == STT_OBJECT and name and name[0] != '@'):
+            if kind == STT_FUNC or (data and kind == STT_OBJECT and name and name[0] != '@' and name not in keep):
                 names.append(name)
     return names
 
@@ -170,7 +171,8 @@ def name_text_sections(d):
     new = {}
     for i, n in enumerate(secname):
         if n == '.text' and i in func_at:
-            new[i] = f'.text.{func_at[i]}'
+            # Template names (`<`, `,`) are not valid in a link script.
+            new[i] = '.text.' + re.sub(r'[^A-Za-z0-9_.$]', '_', func_at[i])
     for i, s in enumerate(sh):
         if s[1] == 9 and s[7] in new:  # SHT_REL for a renamed section
             new[i] = '.rel' + new[s[7]]
@@ -195,6 +197,13 @@ def main():
     # INCLUDE_ASM functions (separate objects) can reach the file's tables.
     gdata = '--globalize-data' in args
     args = [a for a in args if a != '--globalize-data']
+    # With --keep-local-names FILE (a symbol_addrs file), static data named like
+    # one of its symbols stays local, so it can't clash with that global.
+    keep = set()
+    if '--keep-local-names' in args:
+        i = args.index('--keep-local-names')
+        keep = {l.split('=', 1)[0].strip() for l in open(args[i + 1]) if '=' in l}
+        del args[i:i + 2]
     externs = []
     while '--extern-section' in args:
         i = args.index('--extern-section')
@@ -222,7 +231,7 @@ def main():
             cmd += ['--remove-section', n, '--remove-section', '.rel' + n]
         subprocess.check_call(cmd + [dst])
     if globalize:
-        names = local_functions(d, gdata)
+        names = local_functions(d, gdata, keep)
         if names:
             with tempfile.NamedTemporaryFile('w', suffix='.txt', delete=False) as f:
                 f.write('\n'.join(names) + '\n')

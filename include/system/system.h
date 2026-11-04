@@ -231,6 +231,8 @@ public:
     /* 0xBE0 */ sceGsDBuff db;
     /* 0xE10 */ ccFSAAInfo fsaaInfo[2];
     /* 0xE30 */ ccDrawPacket stillDL;
+
+    int GetFrameRate();
 };
 typedef char check_size_ccSystem[sizeof(ccSystem) == 0xe40 ? 1 : -1];
 
