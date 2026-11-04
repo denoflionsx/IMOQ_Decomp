@@ -398,6 +398,20 @@ public:
 };
 typedef char check_size_sceGsLoadImage[sizeof(sceGsLoadImage) == 0x60 ? 1 : -1];
 
+class sceGsPabe {  // size 0x8
+public:
+    /* 0x00 bit 0 */ unsigned long PABE : 1;
+    /* 0x00 bit 1 */ unsigned long pad01 : 63;
+};
+typedef char check_size_sceGsPabe[sizeof(sceGsPabe) == 0x8 ? 1 : -1];
+
+class sceGsFba {  // size 0x8
+public:
+    /* 0x00 bit 0 */ unsigned long FBA : 1;
+    /* 0x00 bit 1 */ unsigned long pad01 : 63;
+};
+typedef char check_size_sceGsFba[sizeof(sceGsFba) == 0x8 ? 1 : -1];
+
 #ifdef __cplusplus
 extern "C" {
 #endif

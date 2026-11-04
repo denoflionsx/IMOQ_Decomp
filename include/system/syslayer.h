@@ -25,6 +25,8 @@ public:
     /* 0x00 */ ccDrawPacketGrp *useGrp;
     /* 0x04 */ ccDrawPacketGrp *drawGrp;
     /* 0x08 */ ccDrawPacketGrp grp[2];
+
+    void* GetWork(int size);
 };
 typedef char check_size_ccDrawPacketCtrl[sizeof(ccDrawPacketCtrl) == 0x20 ? 1 : -1];
 

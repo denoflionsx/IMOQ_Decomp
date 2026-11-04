@@ -235,9 +235,10 @@ def graft(e, func, asm_path, asmobj_path, gd):
             byname[n] = e.add_undef(n)
         new += struct.pack('<II', off, (byname[n] << 8) | typ)
     e.replace(sec, bytes(code))
-    if crel_sec is None:
-        sys.exit(f'graft: {func}: the C body has no relocations to replace')
-    e.replace(crel_sec, bytes(new))
+    if crel_sec is not None:
+        e.replace(crel_sec, bytes(new))
+    elif new:
+        sys.exit(f'graft: {func}: the original has relocations but the C body has no section for them')
     # Jump tables: our tables get the game's case offsets.
     for gname, g in tables.items():
         osec = sec_of(pair[gname])
