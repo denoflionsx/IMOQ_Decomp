@@ -59,5 +59,6 @@ typedef char check_size_ccPrimRadiate[sizeof(ccPrimRadiate) == 0xa0 ? 1 : -1];
 
 ccPrimRadiate* entryBoxRadiate(ccChar* user);
 void ccEnemyEffDustRing(ccChar* chr, float* opos, float scale, float radius, int div, int life, int ptcl);
+float ccPiLimit(float rot);
 
 #endif

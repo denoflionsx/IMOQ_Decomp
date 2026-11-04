@@ -103,6 +103,12 @@ public:
     void defaultThink();
     void actFollow(float tMd, float pMd, float tSpd, float pSpd, float pRed);
     void actEscape();
+#ifdef ENEMY_ACT_ESCAPE_TYPE
+    // Declared only where it's used: any extra declaration here moves the
+    // parser's memory, which breaks the float-order knobs in enemy3, enemyz,
+    // enemyB and enemyI (compiler decomp, answers rounds 3-6).
+    void actEscape(int escType, float escReduce);
+#endif
 };
 typedef char check_size_ccEnemy[sizeof(ccEnemy) == 0x340 ? 1 : -1];
 
