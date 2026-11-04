@@ -1,9 +1,6 @@
 // D:\usr\RpgUS\prog\source\enemyz.cpp
 // Enemy type Z (four variants, x1/a1/b1/c1): a ccEnemy with weapon trails and
 // dust.
-//
-// Not linked yet: moveEZ is kept as assembly, and its jump table would have
-// to sit inside this file's .rodata.
 
 #include "include_asm.h"
 #include "source/calc.h"

@@ -1,8 +1,5 @@
 // D:\usr\RpgUS\prog\source\area03.cpp
 // Event area 3: one room, entered with a camera move and a line from Kite.
-//
-// Not linked yet: the constructor is kept as assembly, and it owns string
-// literals this file would then not emit.
 
 #include "eetypes.h"
 #include "include_asm.h"
@@ -70,13 +67,13 @@ inline void SetBgColor(ccSystem* sys, unsigned int color)
         (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
 }
 
-LIGHT_INFO eventarea03Light[1] = {
-    { 0, "LGT_se2_1lig1" },
-};
-
 STATIC_MODEL_INFO EA_MODELTABLE03[2] = {
     { 0, "MDL_se2_1fl1", 0, 0, 100000.0f },
     { 0, "MDL_se2_1ba1", 0, 0, 100000.0f },
+};
+
+LIGHT_INFO eventarea03Light[1] = {
+    { 0, "LGT_se2_1lig1" },
 };
 
 #ifdef NON_MATCHING

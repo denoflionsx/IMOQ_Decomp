@@ -230,6 +230,16 @@ def include_asm_funcs(src, unit):
     return out
 
 
+GRAFT_RE = re.compile(r'^#else\n\s*INCLUDE_ASM\("asm/nonmatchings/.+/([^/"]+)\.s"\)', re.M)
+
+
+def grafted_funcs(src):
+    """INCLUDE_ASM functions with a C attempt (the `#else` of `#ifdef NON_MATCHING`).
+    Their original code is grafted into the object compiled with the attempt
+    (tools/graft.py), so the literals and jump tables they own come from it."""
+    return GRAFT_RE.findall(open(src, encoding='utf-8').read())
+
+
 def unit_functions(t, unit):
     """Function labels of a file's split assembly, in address order."""
     path = f'asm/{t}/{unit}.s'
@@ -326,6 +336,8 @@ def write_ninja(out, units):
     # INCLUDE_ASM: one function copied out of its file's split assembly.
     w.append('rule asmfunc\n  command = python3 tools/extract_func.py $unitasm $func $out\n'
              '  description = ASMFUNC $out\n\n')
+    w.append('rule graft\n  command = python3 tools/graft.py $in $out $funcs --data $data\n'
+             '  description = GRAFT $out\n\n')
     w.append('rule asfunc\n  command = ${cross}as $asflags -o $out $in && ${cross}objcopy $realign $out'
              ' && python3 tools/unsanitize.py $out $names\n  description = AS $in\n\n')
     w.append('rule rensec\n  command = ${cross}objcopy $rename $in $out\n  description = RENSEC $out\n\n')
@@ -409,10 +421,7 @@ def write_ninja(out, units):
                         deps += f' {absf}'
                     src_obj = base
                     if incl:
-                        src_obj = f'build/{t}/match/{unit}.o'
-                        mraw = src_obj[:-2] + '.raw.o'
-                        w.append(f'build {src_obj} | {mraw}: mwcc {src} | tools/mwfix.py tools/mwcc_warmup.cpp {headers}\n'
-                                 f'  opt = {opt}\n  raw = {mraw}\n')
+                        grafts = grafted_funcs(src)
                         names_tsv = f'config/symbol_addrs_{t}.names.tsv' + \
                             ('' if t == 'main' else ' config/symbol_addrs_main.names.tsv')
                         for func in incl:
@@ -423,7 +432,24 @@ def write_ninja(out, units):
                                      f'  unitasm = asm/{t}/{unit}.s\n  func = {func}\n')
                             w.append(f'build {fo}: asfunc {fs} | {names_tsv} tools/unsanitize.py\n'
                                      f'  realign = --set-section-alignment .text={al}\n  names = {names_tsv}\n')
-                            asm_funcs.setdefault(unit, []).append(func)
+                            if func not in grafts:
+                                asm_funcs.setdefault(unit, []).append(func)
+                        if grafts:
+                            # The object with the C attempts, their code replaced by
+                            # the original's: their literals and jump tables stay.
+                            src_obj = f'build/{t}/graft/{unit}.o'
+                            data = sorted(glob.glob(f'asm/{t}/data/{unit}.*.s'))
+                            fs = [(f, f'asm/nonmatchings/{unit}/{f}.s', f'build/asm/nonmatchings/{unit}/{f}.s.o')
+                                  for f in grafts]
+                            fargs = ' '.join(f'--func {f} {a} {o}' for f, a, o in fs)
+                            fdeps = ' '.join(f'{a} {o}' for f, a, o in fs)
+                            w.append(f'build {src_obj}: graft {base} | tools/graft.py {fdeps} {" ".join(data)}\n'
+                                     f'  funcs = {fargs}\n  data = {" ".join(data)}\n')
+                        else:
+                            src_obj = f'build/{t}/match/{unit}.o'
+                            mraw = src_obj[:-2] + '.raw.o'
+                            w.append(f'build {src_obj} | {mraw}: mwcc {src} | tools/mwfix.py tools/mwcc_warmup.cpp {headers}\n'
+                                     f'  opt = {opt}\n  raw = {mraw}\n')
                     # Each function gets its own .text section, placed in the
                     # original order. Anything else (inline functions the game
                     # kept from another file, as "multiple definitions OK") is

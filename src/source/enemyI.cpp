@@ -1,9 +1,6 @@
 // D:\usr\RpgUS\prog\source\enemyI.cpp
 // Enemy type I (two variants, x1/i1): a ccEnemy with weapon trails and
 // dust.
-//
-// Not linked yet: action is kept as assembly, and its jump table would have
-// to sit inside this file's .rodata.
 
 #include "include_asm.h"
 #include "source/calc.h"

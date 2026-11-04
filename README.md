@@ -13,7 +13,7 @@ The goal is C/C++ source that compiles back to byte-identical game files and, ev
 | `TOPPAGE.PRG` overlay | 170 KB | 8 pieces; rebuilds **byte-identical** |
 | `DEMO.PRG` overlay | 60 KB | 20 pieces; rebuilds **byte-identical** |
 
-Decompiled: 326 of 5,420 functions (6.01%; 1.94% of the code by size). Which files are linked from C++ and which are still objdiff-only is in `config/units.txt`; functions that don't match yet are marked `NONMATCHING` in their source. `ninja report` prints current numbers.
+Decompiled: 327 of 5,420 functions (6.03%; 1.96% of the code by size). Which files are linked from C++ and which are still objdiff-only is in `config/units.txt`; functions that don't match yet are marked `NONMATCHING` in their source. `ninja report` prints current numbers.
 
 ## What we know about the binary
 
@@ -125,7 +125,7 @@ A successful build writes `main: OK (matches orig/main.bin)` and the same for ea
    INCLUDE_ASM("asm/nonmatchings/<unit>/<mangled name>.s")
    #endif
    ```
-   with `#include "include_asm.h"`. The file can then be linked while that function is unfinished. `configure.py` compiles it twice: without `NON_MATCHING` for linking, and with it for objdiff and matchfunc. `tools/extract_func.py` copies the function out of the split assembly, and the link script puts compiled and assembly functions back in their original order.
+   with `#include "include_asm.h"`. The file can then be linked while that function is unfinished. `configure.py` compiles it with `NON_MATCHING`, and `tools/graft.py` replaces the function's code in that object with the original's (`tools/extract_func.py` copies it out of the split assembly). The C attempt still emits the literals and jump tables the function owns, at their places in the file's `.rodata`; the graft pairs the game's literals with ours in order of first use and gives the jump tables the original case offsets. So the attempt has to use the same literals as the original. An `INCLUDE_ASM` line without a C attempt is linked from its own assembled object instead, between the compiled functions in the original order.
 6. When every function and all data in the file match, set it to `link` in `config/units.txt`. The game is then linked from the compiled object, and `ninja` proves it still matches byte for byte.
 
 `ninja report` writes objdiff's progress report to `build/report.json`.
