@@ -27,4 +27,14 @@ public:
 };
 typedef char check_size_CLOUD[sizeof(CLOUD) == 0x40 ? 1 : -1];
 
+class LENSFLARE {  // size 0x18
+public:
+    /* 0x00 */ ccEff* eff[6];
+
+    LENSFLARE(ccStream* ccs);
+    ~LENSFLARE();
+    void Draw(ccStream* flare, char* target, int flag);
+};
+typedef char check_size_LENSFLARE[sizeof(LENSFLARE) == 0x18 ? 1 : -1];
+
 #endif
