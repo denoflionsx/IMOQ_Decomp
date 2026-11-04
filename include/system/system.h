@@ -240,8 +240,6 @@ extern float ccDefBlackColor[4];
 void ccSetColor(float* vec, unsigned int col, float rate);
 
 int ccGetTexBuffSizeSub(unsigned char psm, unsigned short w, unsigned short h);
-unsigned int ccGetTexTransSize(unsigned char psm, unsigned short w, unsigned short h);
-unsigned short ccGetTexTransW(unsigned char psm, unsigned short w);
 signed short ccGetBuffAdrs(unsigned char type, short fx, short fy);
 signed short ccGetPageAdrs(unsigned char type, short fx, short fy);
 
