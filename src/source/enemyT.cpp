@@ -22,7 +22,8 @@ typedef char check_size_ccEnemyT[sizeof(ccEnemyT) == 0x350 ? 1 : -1];
 
 // The game places these tables 8-byte aligned; mwcc aligns objects of 16
 // bytes and more to 16 unless told otherwise.
-char etx1AnmTbl[13][30] __attribute__((aligned(8))) = {
+#pragma align(8)
+char etx1AnmTbl[13][30] = {
     "ANM_etx1atc0",
     "",
     "",
@@ -38,7 +39,7 @@ char etx1AnmTbl[13][30] __attribute__((aligned(8))) = {
     "",
 };
 
-char etn1AnmTbl[13][30] __attribute__((aligned(8))) = {
+char etn1AnmTbl[13][30] = {
     "ANM_etn1atc0",
     "",
     "ANM_etn1mag0",
@@ -53,6 +54,7 @@ char etn1AnmTbl[13][30] __attribute__((aligned(8))) = {
     "ANM_etn1nut1",
     "ANM_etn1nut2",
 };
+#pragma align
 
 // Not in the debug info.
 static ccEnemyWpInfo etx1WpInfo[1] = {

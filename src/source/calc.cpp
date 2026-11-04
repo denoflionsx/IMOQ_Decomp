@@ -20,7 +20,7 @@
 
 static unsigned long mt[N];
 static int mti = N + 1;
-static signed short lastRnd;
+static unsigned short lastRnd;
 
 // Seeds mt. Inline: genrand has it inlined. The name is the generator's.
 inline void sgenrand(unsigned long seed)
@@ -111,17 +111,13 @@ float ccRandF(float sc, float abs)
     return ret;
 }
 
-#ifdef NON_MATCHING
-// Matches except that the game reads lastRnd unsigned (lhu) and sign-extends
-// the rotated-out bits (dsll32/dsra32 after the sra).
 signed short ccRandS()
 {
-    lastRnd = ((unsigned short)((lastRnd ^ 0x1100) - 0x6553) << 2) | ((unsigned short)((lastRnd ^ 0x1100) - 0x6553) >> 14);
+    // The game widens the right half to 64 bits before the or (compiler decomp,
+    // QUIRKS 6: int to long long is dsll32/dsra32 0).
+    lastRnd = (unsigned short)((lastRnd ^ 0x1100) - 0x6553) << 2 | (long)((unsigned short)((lastRnd ^ 0x1100) - 0x6553) >> 14);
     return lastRnd;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/calc/ccRandS__Fv.s")
-#endif
 
 float ccGetDirc0(float* pos0, float* pos1)
 {
@@ -393,24 +389,19 @@ void ccSetRadDisperse(float* nrp, float dsp)
     *nrp = nr;
 }
 
-#ifdef NON_MATCHING
-// Matches except for the compare's operand order and the sum's register
-// (the game adds into the register holding *ndp).
 void ccSetDist(float* ndp, float td, float param)
 {
     float nd;
     float d;
 
-    nd = *ndp;
     d = td - *ndp;
-    if (d != 0.0f) {
+    if (d) {
+        nd = *ndp;
         d *= param;
-        *ndp = *ndp + d;
+        nd += d;
+        *ndp = nd;
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/calc/ccSetDist__FPfff.s")
-#endif
 
 float ccGetDircPL(float* pos)
 {
