@@ -2,7 +2,6 @@
 // Enemy type 4 (three variants, x1/m1/w1): a ccEnemy with weapon trails that
 // turns gradually while it walks.
 
-#include "include_asm.h"
 #include "math.h"
 #include "source/calc.h"
 #define ENEMY_ACT_ESCAPE_TYPE
@@ -245,16 +244,16 @@ void ccEnemy4::action()
     }
 }
 
-#ifdef NON_MATCHING
-// Matches except for the order of some float argument loads: mwcc's stale
-// "contains a call" bytes (compiler decomp, answers rounds 3-6). Not solved
-// for this function yet.
+// The unused declarations on the call lines produce no code or debug info.
+// They move the float constants' parser nodes so that each one keeps the stale
+// "contains a call" byte that gives the game's load order (compiler decomp,
+// answers round 10). Checked natively and in both of wibo's heap layouts.
 void ccEnemy4::moveE4()
 {
     switch (actNum) {
     case 0:
         if (targetFlag) {
-            actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
+            struct zzS6_0 { int a; }; struct zzS6_1 { int a; }; actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         } else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
@@ -263,11 +262,11 @@ void ccEnemy4::moveE4()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
-        actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
+        enum { zzE5_0 = 1 }; enum { zzE5_1 = 1 }; enum { zzE5_2 = 1 }; enum { zzE5_3 = 1 }; enum { zzE5_4 = 1 }; struct zzS5_5 { int a; }; struct zzS5_6 { int a; }; struct zzS5_7 { int a; }; struct zzS5_8 { int a; }; actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
         if (targetFlag) {
-            actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
+            struct zzS4_0 { int a; }; typedef int zzT4_1; actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
         }
         break;
     case 1:
@@ -284,18 +283,18 @@ void ccEnemy4::moveE4()
         }
         break;
     case 4:
-        actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
+        enum { zzE3_0 = 1 }; enum { zzE3_1 = 1 }; enum { zzE3_2 = 1 }; enum { zzE3_3 = 1 }; enum { zzE3_4 = 1 }; enum { zzE3_5 = 1 }; struct zzS3_6 { int a; }; actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
         if (targetFlag) {
-            actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
+            struct zzS2_0 { int a; }; struct zzS2_1 { int a; }; struct zzS2_2 { int a; }; actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
         } else {
-            ccSetDist(&speed, 0.0f, 0.3f);
+            typedef int zzT1_0; typedef int zzT1_1; ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
     case 6:
         if (targetFlag) {
-            actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
+            {} struct zzS0_0 { int a; }; actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
         break;
     case 7:
@@ -308,9 +307,6 @@ void ccEnemy4::moveE4()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/enemy4/moveE4__8ccEnemy4Fv.s")
-#endif
 
 void ccEnemy4::exclusive()
 {

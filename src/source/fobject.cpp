@@ -2,7 +2,6 @@
 // Field objects (clumps, animations or models placed on the field grid) and
 // field covers; they fade out with distance from the player.
 
-#include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"
 #include "source/field.h"
@@ -24,30 +23,44 @@ inline void SetWorldPos(ccCoord* c, float* p)
     c->matCalcSW = 1;
 }
 
-// Fades a coordinate out with distance. Inline: the game loads the
-// coordinate before computing the fade. The names are ours.
-inline void SetFade(ccCoord* c, float l)
+// The fade value for a distance. Inline, with t updated in place: the game
+// computes the subtraction and the division in one register. The names are ours.
+inline float FadeValue(float l)
 {
     float t;
 
     if (l < 6700.0f) {
         t = 1.0f;
     } else {
-        t = (7200.0f - l) / 500.0f;
+        t = 7200.0f - l;
+        t /= 500.0f;
     }
-    c->localtp = t;
+    return t;
 }
 
-inline void SetFade2(ccCoord* c, float l)
+// Fades a coordinate out with distance. Inline: the game loads the
+// coordinate before computing the fade. The names are ours.
+inline void SetFade(ccCoord* c, float l)
+{
+    c->localtp = FadeValue(l);
+}
+
+inline float FadeValue2(float l)
 {
     float t;
 
     if (l < 8600.0f) {
         t = 1.0f;
     } else {
-        t = (9600.0f - l) / 1000.0f;
+        t = 9600.0f - l;
+        t /= 1000.0f;
     }
-    c->localtp = t;
+    return t;
+}
+
+inline void SetFade2(ccCoord* c, float l)
+{
+    c->localtp = FadeValue2(l);
 }
 
 // Fills a model's draw parameters. Inline: the game reads the transparency
@@ -105,8 +118,6 @@ void FOBJECT::SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs, 
     my = (int)(ypos / 600.0f);
 }
 
-#ifdef NON_MATCHING
-// Matches except that the game computes the fade into $f1 ($f0 here).
 void FOBJECT::Draw(float*)
 {
     float len;
@@ -116,7 +127,7 @@ void FOBJECT::Draw(float*)
     ccTransPosP2W(pos, lp);
     len = sqrt(lp[0] * lp[0] + lp[1] * lp[1]);
     if (clump) {
-        clump->SetTransparency(len < 6700.0f ? 1.0f : (7200.0f - len) / 500.0f);
+        clump->SetTransparency(FadeValue(len));
         clump->SetMatrix_PosRotZYX(pos, rot);
         clump->SetHitMatrix(clump);
         clump->HitEnable();
@@ -130,9 +141,6 @@ void FOBJECT::Draw(float*)
         anm->Draw();
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/fobject/Draw__7FOBJECTFPf.s")
-#endif
 
 FOBJECT2::FOBJECT2()
 {
@@ -187,8 +195,6 @@ void FOBJECT2::SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs,
     my = (int)(ypos / 600.0f);
 }
 
-#ifdef NON_MATCHING
-// Matches except that the game computes the fade into $f1 ($f0 here).
 void FOBJECT2::Draw()
 {
     struct S {
@@ -228,7 +234,7 @@ void FOBJECT2::Draw()
                 anm->SetHitMatrix();
                 anm->Draw();
             } else {
-                clump->SetTransparency(l < 8600.0f ? 1.0f : (9600.0f - l) / 1000.0f);
+                clump->SetTransparency(FadeValue2(l));
                 clump->SetMatrix_PosRotZYX(pos, rot);
                 clump->SetHitMatrix(clump);
                 clump->HitEnable();
@@ -252,9 +258,6 @@ void FOBJECT2::Draw()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/fobject/Draw__8FOBJECT2Fv.s")
-#endif
 
 void FOBJECT2::HitEnable()
 {

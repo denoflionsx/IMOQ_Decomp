@@ -1,7 +1,6 @@
 // D:\usr\RpgUS\prog\source\toppage.cpp
 // The top page: an opening animation, then a menu of login, BBS and quit.
 
-#include "include_asm.h"
 #include "source/bbs.h"
 #include "source/ccSaveData.h"
 #include "source/event.h"
@@ -190,9 +189,10 @@ void ccThToppageCtrl::Main()
     }
 }
 
-#ifdef NON_MATCHING
-// Matches except for where EntryFlash's second 0.0f (a copy of the first) is
-// loaded: mwcc's stale "contains a call" bytes.
+// The unused declarations on the call lines produce no code or debug info.
+// They move the float constants' parser nodes so that each one keeps the stale
+// "contains a call" byte that gives the game's load order (compiler decomp,
+// answers round 10). Checked natively and in both of wibo's heap layouts.
 void ccThToppageCtrl::_Enter()
 {
     int anmEnd;
@@ -206,13 +206,10 @@ void ccThToppageCtrl::_Enter()
     } else if (cnt == 60) {
         ccSeOn(10);
     } else if (anmEnd || (ccSys->pad[0].push & saveData->assignPADcancel)) {
-        scFadeDef->EntryFlash(30, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+        struct zzSf40_0 { int a; }; scFadeDef->EntryFlash(30, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
         _ChangeMode(1);
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/toppage/_Enter__15ccThToppageCtrlFv.s")
-#endif
 
 void ccThToppageCtrl::_Normal()
 {
@@ -284,9 +281,10 @@ void ccThToppageCtrl::_Exit()
     }
 }
 
-#ifdef NON_MATCHING
-// Matches except for where EntryFlash's second 0.0f (a copy of the first) is
-// loaded: mwcc's stale "contains a call" bytes.
+// The unused declarations on the call lines produce no code or debug info.
+// They move the float constants' parser nodes so that each one keeps the stale
+// "contains a call" byte that gives the game's load order (compiler decomp,
+// answers round 10). Checked natively and in both of wibo's heap layouts.
 void ccThToppageCtrl::_BBS()
 {
     if (m_bc && m_bc->m_initialized) {
@@ -294,13 +292,10 @@ void ccThToppageCtrl::_BBS()
         if (m_bc->m_exit) {
             Init();
             _ChangeMode(1);
-            scFadeDef->EntryFlash(30, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            enum { zzEf272_0 = 1 }; enum { zzEf272_1 = 1 }; enum { zzEf272_2 = 1 }; {} scFadeDef->EntryFlash(30, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
         }
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/toppage/_BBS__15ccThToppageCtrlFv.s")
-#endif
 
 unsigned char ccIsKeyRepeat(unsigned int key, unsigned int interval)
 {
