@@ -11,6 +11,7 @@ typedef char ccChunkName[30] __attribute__((aligned(8)));
 
 class ccAnmIndex;
 class ccChunkIndex;
+class ccDummyPosRotChunk;
 
 class ccChunkBasis {  // size 0x8
 public:
@@ -44,6 +45,14 @@ public:
     /* 0x10 */ sceVu0FVECTOR pos;
 };
 typedef char check_size_ccDummyPosChunk[sizeof(ccDummyPosChunk) == 0x20 ? 1 : -1];
+
+class ccDummyPosRotChunk : public ccChunkBasis {  // size 0x30
+public:
+    /* 0x08 */ ccDummyPosRotChunk *next;
+    /* 0x10 */ sceVu0FVECTOR pos;
+    /* 0x20 */ sceVu0FVECTOR rot;
+};
+typedef char check_size_ccDummyPosRotChunk[sizeof(ccDummyPosRotChunk) == 0x30 ? 1 : -1];
 
 class ccCoordChunk : public ccChunkBasis {  // size 0x10
 public:
