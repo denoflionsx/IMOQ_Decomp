@@ -23,6 +23,7 @@ public:
     /* 0x0C */ unsigned int event;
     /* 0x10 */ signed short status;
 
+    static unsigned int resetEvent;
     virtual int MenuFunc();
     /* 0x14 */ // vtable pointer
 };
@@ -35,6 +36,7 @@ public:
     /* 0x20 */ int itemMax;
 
     int MenuFunc();
+    int ItemFunc(short x, short y);
 };
 typedef char check_size_ccSysMenu[sizeof(ccSysMenu) == 0x24 ? 1 : -1];
 

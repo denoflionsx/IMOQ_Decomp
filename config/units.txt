@@ -24,6 +24,7 @@ main:system/sysframe   link   -O4,p -inline auto
 main:system/ringbuff   link   -O2,p -inline auto
 main:system/sysview    link   -O4,p -inline auto
 main:system/sysblt     link   -O4,p -inline auto
+main:system/sysdebug   link   -O4,p
 gcmn:source/gimmick    link   -O2,p -inline auto
 desktop:source/MediaTbl link  -O2
 desktop:source/NameCodeTbl link -O2
