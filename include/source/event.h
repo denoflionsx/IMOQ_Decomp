@@ -179,6 +179,7 @@ public:
     /* 0x7C4 */ float cloak[5];
 
     void MenuBan();
+    int CheckOperate(int num, int flag);
     void MenuClr();
 };
 typedef char check_size_ccEvent[sizeof(ccEvent) == 0x7e0 ? 1 : -1];
