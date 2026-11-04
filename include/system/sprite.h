@@ -12,6 +12,8 @@ class ccLayer;
 class ccSprite;
 class ccTexChunk;
 
+extern unsigned long ccSpriteColorTable[];
+
 class ccSprite {  // size 0xd0
 public:
     /* 0x00 */ int flipFlag;
@@ -44,6 +46,57 @@ public:
     /* 0xC0 */ ccBltGrp *bltGrp;
     /* 0xC4 */ ccTexChunk *texChunk;
     /* 0xC8 */ ccClutChunk *clutChunk;
+
+    ccSprite();
+    ~ccSprite();
+    void SetPrim(int m, int t);
+    void SetTex(char* ccs, char* chunk, int tr);
+    void MakePacket(int code, int t);
+    void SendPacket();
+
+    // Inline setters. The game's code shows them (each reloads the sprite
+    // pointer after its arguments, as inline calls do); the names are ours.
+    void SetColor(int n)
+    {
+        unsigned long col = ccSpriteColorTable[n];
+
+        color[0][0] = (col & 0xFF) | ((col & 0xFF00) << 24);
+        color[0][1] = (color[0][1] & 0xFFFFFFFF00000000) | ((col & 0xFF0000) >> 16);
+    }
+    void SetAlpha(int a)
+    {
+        color[0][1] = (color[0][1] & 0xFF) | ((unsigned long)a << 32);
+    }
+    void SetSize(int w, int h)
+    {
+        sx = w;
+        su = w;
+        sy = h;
+        sv = h;
+    }
+    void SetTexPos(int u, int v, int i)
+    {
+        wu = u << 4;
+        wv = v << 4;
+        wi = i;
+    }
+    void SetCenter(float x, float y)
+    {
+        cx = x;
+        cy = y;
+    }
+    void Scale(float s)
+    {
+        sx *= s;
+        sy *= s;
+        cx *= s;
+        cy *= s;
+    }
+    void SetPos(float x, float y)
+    {
+        dx = x;
+        dy = y;
+    }
 };
 typedef char check_size_ccSprite[sizeof(ccSprite) == 0xd0 ? 1 : -1];
 
