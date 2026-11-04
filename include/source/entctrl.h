@@ -4,6 +4,7 @@
 #define ENTCTRL_H
 
 #include "source/common.h"
+#include "source/filelib.h"
 
 class ccAnm;
 class ccClump;
@@ -56,7 +57,49 @@ public:
 
     ccEntryObj();
     ~ccEntryObj();
-    virtual void main();
+    virtual unsigned char main();
 };
+
+class ccEntry {  // size 0x48
+public:
+    /* 0x00 */ int exist;
+    /* 0x04 */ ccChar *(*func)(ccEntry *);
+    /* 0x08 */ int esize;
+    /* 0x0C */ ccEntryParam *ep;
+    /* 0x10 */ ccStream *ccsc;
+    /* 0x14 */ ccStream *ccsc2;
+    /* 0x18 */ char (*anm)[30];
+    /* 0x1C */ int unk1C;  // not in the dump; clut starts at 0x20
+    /* 0x20 */ char clut[30];
+    /* 0x40 */ ccFileList fileList;
+};
+typedef char check_size_ccEntry[sizeof(ccEntry) == 0x48 ? 1 : -1];
+
+class ccEntryCtrl {  // size 0x40
+public:
+    /* 0x00 */ int area;
+    /* 0x04 */ int areaNum;
+    /* 0x08 */ int floor;
+    /* 0x0C */ int block;
+    /* 0x10 */ int enNum;
+    /* 0x14 */ ccEntryObj *enHead;
+    /* 0x18 */ ccEntryObj *enFoot;
+    /* 0x1C */ int mcNum;
+    /* 0x20 */ ccEntryObj *mcHead;
+    /* 0x24 */ ccEntryObj *mcFoot;
+    /* 0x28 */ int gimNum;
+    /* 0x2C */ ccEntryObj *gimHead;
+    /* 0x30 */ ccEntryObj *gimFoot;
+    /* 0x34 */ int npcNum;
+    /* 0x38 */ ccEntryObj *npcHead;
+    /* 0x3C */ ccEntryObj *npcFoot;
+
+    ccEntryObj* entryObject(ccEntryParam* ep);
+};
+typedef char check_size_ccEntryCtrl[sizeof(ccEntryCtrl) == 0x40 ? 1 : -1];
+
+extern ccEntryCtrl* g_entCtrl;
+
+void ccEntryParamCopy(ccEntryParam* dst, ccEntryParam* src);
 
 #endif

@@ -5,8 +5,11 @@
 
 #include "system/libcc3d.h"
 #include "system/ringbuff.h"
+#include "system/syshelper.h"
 
 class ccAnm;
+class ccClump;
+class ccAnmIndexTbl;
 class ccAnmChunk;
 class ccAnmClumpList;
 class ccAnmCtrlWork;
@@ -15,6 +18,24 @@ class ccAnmModifyMatAll;
 class ccAnmNote;
 class ccCam;
 class ccStream;
+
+enum ccAnmOption { ccAnmOption_1 = 1 };  // the dump's values are unreadable
+
+class ccAnmChunk : public ccChunkBasis {  // size 0x30
+public:
+    /* 0x08 */ ccAnmChunk *next;
+    /* 0x0C */ ccStream *stream;
+    /* 0x10 */ unsigned int frameMax;
+    /* 0x14 */ unsigned int size;
+    /* 0x18 */ unsigned int *data;
+    /* 0x1C */ ccAnmIndexTbl *indexTbl;
+    /* 0x20 */ unsigned int indexNum;
+    /* 0x24 */ unsigned int ambient;
+    /* 0x28 */ signed short *parentTbl;
+    /* 0x2C */ unsigned short flag;
+    /* 0x2E */ signed short matNum;
+};
+typedef char check_size_ccAnmChunk[sizeof(ccAnmChunk) == 0x30 ? 1 : -1];
 
 class ccAnm : public ccCoord {  // size 0x110
 public:
@@ -35,7 +56,24 @@ public:
     /* 0x104 */ ccAnmCtrlWork *workRoot;
     /* 0x108 */ unsigned char optFlag;
 
+    ccAnm();
     ~ccAnm();
+    void SetLightEnv(ccAnmOption opt);
+    void ApplyClump(ccClump* clump, ccStream* ccsc);
+    void SetAnm(ccAnmChunk* chunk, unsigned int f);
+    void SetFogSw(int sw);
+    int _AnimateForward(unsigned int addframe);
+    void Draw();
+    // Advance the animation if one is set. Inline: the game's code tests
+    // anmIndex and calls _AnimateForward with frameSpd. The name is ours.
+    int AnimateForward()
+    {
+        if (anmIndex == 0) {
+            return 0;
+        } else {
+            return _AnimateForward(frameSpd);
+        }
+    }
 };
 typedef char check_size_ccAnm[sizeof(ccAnm) == 0x110 ? 1 : -1];
 
