@@ -70,7 +70,9 @@ template <class T> class vector : public __vector_imp<T> {
 public:
     ~vector() {}
     T* begin() { return (T*)this->data_; }
-    T* end() { return (T*)this->data_ + this->size_; }
+    // Through the base: the game computes the size's offset before loading
+    // the data pointer.
+    T* end() { return (T*)__vector_pod<unsigned int, allocator<unsigned int> >::end(); }
     unsigned int size() const { return this->size_; }
     T& at(unsigned int n) { return (T&)__vector_pod<unsigned int, allocator<unsigned int> >::at(n); }
     void push_back(const T& x)

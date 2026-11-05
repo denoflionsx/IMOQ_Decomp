@@ -340,7 +340,8 @@ def write_ninja(out, units):
     w.append('ninja_required_version = 1.10\n')
     w.append(f'cross = {CROSS}\n')
     w.append(f'asflags = {AS_FLAGS}\n')
-    w.append(f'wibo = {WIBO}\nmwcc = {MWCC}\nmwccflags = {MWCC_FLAGS}\n\n')
+    w.append(f'wibo = {WIBO}\nmwcc = {MWCC}\nmwccflags = {MWCC_FLAGS}\n')
+    w.append('warmup = tools/mwcc_warmup.cpp\n\n')
     # GAS forces 16-byte alignment on MIPS .text/.data/.bss, but the original
     # objects are packed tighter: give each piece the alignment of its address.
     w.append('rule as\n  command = ${cross}as $asflags -o $out $in && ${cross}objcopy $realign $out\n'
@@ -351,11 +352,13 @@ def write_ninja(out, units):
     # the untouched compiler output is kept next to it as .raw.o.
     # tools/mwcc_warmup.cpp is compiled first in the same run, as the game's
     # files were compiled many per run (see that file); its object is dropped.
+    # A unit marked nowarmup in config/units.txt is compiled without it: the
+    # game compiled it before any double arithmetic in its compiler run.
     # The environment is fixed (env -i): its size moves wibo's heap in 32 KB
     # steps, and the heap layout decides some float argument orders (the
     # knobs in the enemy files; compiler decomp, answers round 6).
     w.append('rule mwcc\n  command = d=$raw.dir && rm -rf $$d && mkdir -p $$d && '
-             'env -i MWCIncludes=include $wibo $mwcc $mwccflags $opt -o $$d tools/mwcc_warmup.cpp $in'
+             'env -i MWCIncludes=include $wibo $mwcc $mwccflags $opt -o $$d $warmup $in'
              ' && n=$$(basename $in) && mv $$d/$${n%.*}.o $raw && rm -rf $$d'
              ' && python3 tools/mwfix.py $raw $out\n  description = MWCC $in\n\n')
     # objdiff target: all pieces of one original file in one object, with MWCC's
@@ -424,6 +427,10 @@ def write_ninja(out, units):
             od = {'name': f'{t}/{unit}', 'target_path': tgt, 'metadata': {}}
             src = find_source(unit)
             status, opt = units.get((t, unit), ('diff', DEFAULT_OPT))
+            warm = ''
+            if 'nowarmup' in opt.split():
+                opt = ' '.join(o for o in opt.split() if o != 'nowarmup')
+                warm = '  warmup =\n'
             if src:
                 base = f'build/{t}/src/{unit}.o'
                 raw = base[:-2] + '.raw.o'
@@ -431,7 +438,7 @@ def write_ninja(out, units):
                 # With INCLUDE_ASM functions, objdiff's copy is built with their C
                 # attempts (NON_MATCHING) and the linked copy without them.
                 bopt = opt + (' -DNON_MATCHING' if incl else '')
-                w.append(f'build {base} | {raw}: mwcc {src} | tools/mwfix.py tools/mwcc_warmup.cpp {headers}\n  opt = {bopt}\n  raw = {raw}\n')
+                w.append(f'build {base} | {raw}: mwcc {src} | tools/mwfix.py tools/mwcc_warmup.cpp {headers}\n  opt = {bopt}\n  raw = {raw}\n' + warm)
                 od['base_path'] = base
                 od_objs.append(base)
                 od['metadata']['source_path'] = src
@@ -484,12 +491,17 @@ def write_ninja(out, units):
                             src_obj = f'build/{t}/match/{unit}.o'
                             mraw = src_obj[:-2] + '.raw.o'
                             w.append(f'build {src_obj} | {mraw}: mwcc {src} | tools/mwfix.py tools/mwcc_warmup.cpp {headers}\n'
-                                     f'  opt = {opt}\n  raw = {mraw}\n')
+                                     f'  opt = {opt}\n  raw = {mraw}\n' + warm)
                     # Each function gets its own .text section, placed in the
                     # original order. Anything else (inline functions the game
                     # kept from another file, as "multiple definitions OK") is
-                    # discarded, as the original linker did.
-                    ext += ' --name-text-sections'
+                    # discarded, as the original linker did, with the strings
+                    # only they use (vector::at's message in a second file).
+                    real = real_names(t)
+                    keepf = f'build/{t}/keep/{unit}.txt'
+                    write_if_changed(keepf, ''.join(f'{real.get(f, f)}\n' for f in unit_functions(t, unit)))
+                    ext += f' --name-text-sections --keep-funcs {keepf}'
+                    deps += f' {keepf}'
                     if incl:
                         ext += ' --globalize-data'
                     else:
