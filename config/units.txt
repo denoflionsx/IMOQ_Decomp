@@ -100,6 +100,7 @@ gcmn:source/gmsymbol   link   -O2,p -inline auto
 gcmn:source/merchan    link   -O2,p -inline auto
 gcmn:source/tobj       link   -O2,p -inline auto
 gcmn:source/enemyU     link   -O2,p -inline auto
+gcmn:source/bosscam    link   -O2,p -inline auto
 desktop:source/acces   link   -O2,p -inline auto
 desktop:source/webnews link   -O2,p -inline auto nowarmup
 demo:source/demo        link   -O2,p -inline auto
