@@ -5,6 +5,9 @@
 
 #include "include_asm.h"
 #include "source/namemsg.h"
+// The game inlines all three levels of the vector's destructor: any explicit
+// inline depth does that, the default ("smart") stops after two.
+#pragma inline_depth(4)
 #include "msl_vector.h"
 #include "string.h"
 #include "source/ccSaveData.h"
@@ -113,11 +116,12 @@ inline void SetViewFrame(ccLayer* l, float x, float y, float w, float h, float a
     l->view->SetFrame(x, y, w, h, w / 2.0f, h / 2.0f, 1.0f, ay);
 }
 
-// Inline: the game loads the number as a word before the save data. The
+// Inline, taking the save data first (as a member function's this would be):
+// the game loads the number before the save data, and colors it first. The
 // name is ours.
-inline void SetWallpaper(int no)
+inline void SetWallpaper(ccSaveData* s, int no)
 {
-    saveData->dtWallpaper = no;
+    s->dtWallpaper = no;
 }
 
 // Inline: the game loads the value before the thread. The name is ours.
@@ -126,18 +130,30 @@ inline void SetParam(ccTscb* t, int i, int v)
     t->param[i] = v;
 }
 
-// Inline: the game loads the event number before the save data. The name is
-// ours.
-inline char EventStatus(int id)
+// Inline, taking the save data first: the game loads the event number
+// before the save data, and colors it first. The name is ours.
+inline char EventStatus(ccSaveData* s, int id)
 {
-    return id[saveData->eventStatus];
+    return s->eventStatus[id];
+}
+
+// Inline: the game loads game before the value it stores. The name is ours.
+inline void SetEnableReset(ccGame* g, int v)
+{
+    g->enableReset = v;
+}
+
+// Inline: a case with nothing in it but a dead store; its block keeps the
+// branch to it from being threaded. The name is ours.
+inline void Idle()
+{
+    int x;
+
+    x = 0;
 }
 
 typedef char check_size_Acces_control[sizeof(Acces_control) == 0xe0 ? 1 : -1];
 
-#ifdef NON_MATCHING
-// Matches except one branch: the game's case 2 jumps to case 1's break
-// instead of straight to the end.
 int Acces_control::MainAcces_control()
 {
     switch (Accesmode) {
@@ -154,6 +170,7 @@ int Acces_control::MainAcces_control()
     case 1:
         WallList();
     case 2:
+        Idle();
         break;
     case 3:
         if (KillFlg == 0) {
@@ -166,9 +183,6 @@ int Acces_control::MainAcces_control()
     }
     return Accesmode;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/acces/MainAcces_control__13Acces_controlFv.s")
-#endif
 
 Acces_control::Acces_control()
 {
@@ -219,9 +233,6 @@ Acces_control::Acces_control()
     wallProccess = 0;
 }
 
-#ifdef NON_MATCHING
-// The game inlines all three levels of the vector's destructor; ours
-// calls __vector_pod's.
 Acces_control::~Acces_control()
 {
     if (PhantomAnm) {
@@ -245,9 +256,6 @@ Acces_control::~Acces_control()
         ScrLayer = 0;
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/acces/__dt__13Acces_controlFv.s")
-#endif
 
 void Acces_control::ResetData()
 {
@@ -351,8 +359,6 @@ void Acces_control::AddWallList()
 INCLUDE_ASM("asm/nonmatchings/source/acces/AddWallList__13Acces_controlFv.s")
 #endif
 
-#ifdef NON_MATCHING
-// Matches except the last store: the game loads game before the 1.
 void Acces_control::WallList()
 {
     if (ChangeFlg == 0) {
@@ -375,13 +381,10 @@ void Acces_control::WallList()
         if (ChangeFlg == 0) {
             pushflg = 0;
             pushcnt = 0;
-            game->enableReset = 1;
+            SetEnableReset(game, 1);
         }
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/acces/WallList__13Acces_controlFv.s")
-#endif
 
 void Acces_control::TimeAlphaCurDraw(int x, int y, int Modeflg)
 {
@@ -418,8 +421,6 @@ void Acces_control::TimeAlphaCurDraw(int x, int y, int Modeflg)
     mask->SetAlpha(0x80);
 }
 
-#ifdef NON_MATCHING
-// Matches except two registers in the event lookup.
 void Acces_control::CheckPhantomWall(WallData* Data)
 {
     int i;
@@ -431,7 +432,7 @@ void Acces_control::CheckPhantomWall(WallData* Data)
         if (PhantomAnm == 0) {
             PhantomAnm = new ccAnm[9];
             for (i = 0; i < 9; i++) {
-                PhantomCharFlg[i] = EventStatus(CharID[i]);
+                PhantomCharFlg[i] = EventStatus(saveData, CharID[i]);
             }
             Phantccsc = ccStream::GetCCSAdrs(Data->name);
             for (i = 0; i < 9; i++) {
@@ -450,13 +451,7 @@ void Acces_control::CheckPhantomWall(WallData* Data)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/acces/CheckPhantomWall__13Acces_controlFP8WallData.s")
-#endif
 
-#ifdef NON_MATCHING
-// Matches except the wallpaper store: the game loads No as a word
-// before saveData.
 int Acces_control::ChangeWall()
 {
     WallData* NewWall;
@@ -481,7 +476,7 @@ int Acces_control::ChangeWall()
             Backccsc = ccStream::GetCCSAdrs(NewWall->name);
             ScrBack->SetAnm(Backccsc, NewWall->AnmName, 0);
             ScrBack->AnimateForward();
-            SetWallpaper(NewWall->No);
+            SetWallpaper(saveData, NewWall->No);
             CheckPhantomWall(NewWall);
             wallProccess++;
         }
@@ -494,9 +489,6 @@ int Acces_control::ChangeWall()
     }
     return 1;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/acces/ChangeWall__13Acces_controlFv.s")
-#endif
 
 void Acces_control::ccThWallLoad(void* tscbtemp)
 {
@@ -521,20 +513,15 @@ void Acces_control::DrawBack()
     }
 }
 
-#ifdef NON_MATCHING
-// Registers: the game keeps this in s0 and the index in s1.
 void Acces_control::PhantomDrawBack()
 {
     int PhantomNum;
 
-    for (PhantomNum = 0; PhantomNum < 9; PhantomNum++) {
+    for (PhantomNum = 0; PhantomNum <= 8; PhantomNum++) {
         PhantomAnm[PhantomNum].AnimateForward();
         PhantomAnm[PhantomNum].Draw();
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/acces/PhantomDrawBack__13Acces_controlFv.s")
-#endif
 
 #ifdef NON_MATCHING
 // Not matched yet.
