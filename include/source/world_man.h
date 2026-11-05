@@ -105,6 +105,7 @@ public:
     void SetStartPos(float* pos);
     float GetHeight(float x, float y);
     void GetCenter(float* center);
+    float GetMapAlpha();
     int GetTownType();
     WORDPARAM* GetWordParamPtr(int id);
     void Get2DMapInfo(int* mm);

@@ -107,6 +107,7 @@ public:
 
     ccMask(int m, int t);
     ~ccMask();
+    void MakePacketS(int code, int t);
     void SendPacketS();
 };
 typedef char check_size_ccMask[sizeof(ccMask) == 0xd8 ? 1 : -1];
