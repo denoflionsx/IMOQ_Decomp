@@ -327,15 +327,14 @@ void ccEnemyD::action()
     }
 }
 
-#ifdef NON_MATCHING
-// Matches except for the float arguments' load order: mwcc's stale
-// "contains a call" bytes.
+// The knobs give the game's float load order (compiler decomp, answers
+// round 12).
 void ccEnemyD::moveED()
 {
     switch (actNum) {
     case 0:
         if (targetFlag) {
-            actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
+            struct zzS6_0 { int a; }; struct zzS6_1 { int a; }; actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         } else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
@@ -344,22 +343,22 @@ void ccEnemyD::moveED()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
-        actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
+        struct zzS5_0 { int a; }; actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
         if (targetFlag) {
-            actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.0f);
+            typedef int zzT4_0; typedef int zzT4_1; actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.0f);
         }
         break;
     case 1:
         actEscape();
         break;
     case 4:
-        actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
+        enum { zzE3_0 = 1 }; enum { zzE3_1 = 1 }; enum { zzE3_2 = 1 }; struct zzS3_3 { int a; }; struct zzS3_4 { int a; }; struct zzS3_5 { int a; }; struct zzS3_6 { int a; }; actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
         if (targetFlag) {
-            actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
+            struct zzS2_0 { int a; }; typedef int zzT2_1; typedef int zzT2_2; actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
         } else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
@@ -369,9 +368,9 @@ void ccEnemyD::moveED()
             switch (eneId) {
             case 89:
                 if (atkCnt < 48 && targetDist > 200.0f) {
-                    actFollow(targetDirc, 0.08f, 30.0f, 0.3f, 0.0f);
+                    enum { zzE1_0 = 1 }; struct zzS1_1 { int a; }; struct zzS1_2 { int a; }; struct zzS1_3 { int a; }; struct zzS1_4 { int a; }; actFollow(targetDirc, 0.08f, 30.0f, 0.3f, 0.0f);
                 } else {
-                    actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
+                    {} actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
                 }
                 break;
             default:
@@ -390,9 +389,6 @@ void ccEnemyD::moveED()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/enemyD/moveED__8ccEnemyDFv.s")
-#endif
 
 #ifdef NON_MATCHING
 // Matches except for the float arguments' load order: mwcc's stale
@@ -476,7 +472,7 @@ void ccEnemyD::exclusive()
         switch (actNum) {
         case 8:
         case 9:
-            ccSetDist(&zoffs, -50.0f, 0.08f);
+            struct zzSx0_0 { int a; }; typedef int zzTx0_1; ccSetDist(&zoffs, -50.0f, 0.08f);
             break;
         default:
             ccSetDist(&zoffs, 0.0f, 0.2f);
