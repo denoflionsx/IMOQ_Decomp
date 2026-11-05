@@ -49,6 +49,8 @@ public:
 };
 typedef char check_size_ccKanji[sizeof(ccKanji) == 0xe8 ? 1 : -1];
 
+void fontInit();
+void fontSend(ccLayer* layer);
 ccKanji* ccInitKanji(int l, int m);
 int ccKanjiStrlen(char* str);
 char* ccKanjiStrSeparate(char* str, int n);

@@ -65,6 +65,8 @@ public:
     void SetAspect(float _ax, float _ay);
     void SetLayerCenter(float _fcx, float _fcy);
     void SetView(const ccCam& cam, float (*mat)[4]);
+
+    static ccView* root;
 };
 typedef char check_size_ccView[sizeof(ccView) == 0x280 ? 1 : -1];
 

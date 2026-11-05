@@ -37,6 +37,9 @@ public:
 
     ccDLSort();
     void Add(float z, _sceDmaTag* headTag, _sceDmaTag* tailTag);
+    static ccDLSortNode* buffTop;
+    static ccDLSortNode* buffNow;
+    static ccDLSortNode* buffEnd;
 };
 typedef char check_size_ccDLSort[sizeof(ccDLSort) == 0x4 ? 1 : -1];
 
@@ -52,9 +55,11 @@ public:
     /* 0x31 */ unsigned char page;
     /* 0x34 */ ccDrawPacket *dl;
 
+    ccLayer();  // inline: system/syslayer_ctor.h
     ccLayer(short pri, ccView* v);  // inline: system/syslayer_ctor.h
     ~ccLayer();
     void Init(short pri, ccView* v);
+    static void AddAll(_sceDmaTag* tag);
     static ccLayer* root;
     static ccLayer* active;
 } __attribute__((aligned(16)));

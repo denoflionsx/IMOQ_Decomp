@@ -34,6 +34,7 @@ public:
     void SetWriteBlock();
     void PlayThread(ccTscb* tsm);
 
+    static ccPcmSound* active;  // system/system.cpp
     static int sbuff[16];  // system/system.cpp
 
     // The game calls sysmem's allocator directly from here.

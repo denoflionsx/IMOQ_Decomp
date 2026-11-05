@@ -23,6 +23,7 @@ public:
     /* 0x0C */ unsigned int event;
     /* 0x10 */ signed short status;
 
+    ccSysMenuItem();  // inline: system/system_ctor.h
     static unsigned int resetEvent;
     virtual int MenuFunc();
     /* 0x14 */ // vtable pointer
@@ -35,6 +36,7 @@ public:
     /* 0x1C */ int activeItem;
     /* 0x20 */ int itemMax;
 
+    ccSysMenu();  // inline: system/system_ctor.h
     int MenuFunc();
     int ItemFunc(short x, short y);
 };
@@ -44,6 +46,7 @@ class ccSysSubMenu : public ccSysMenu {  // size 0x28
 public:
     /* 0x24 */ unsigned char flag;
 
+    ccSysSubMenu();  // inline: system/system_ctor.h
     int MenuFunc();
 };
 typedef char check_size_ccSysSubMenu[sizeof(ccSysSubMenu) == 0x28 ? 1 : -1];
@@ -52,6 +55,7 @@ class ccSysMenuItemPush : public ccSysMenuItem {  // size 0x1c
 public:
     /* 0x18 */ void *func;
 
+    ccSysMenuItemPush();  // inline: system/system_ctor.h
     int MenuFunc();
 };
 typedef char check_size_ccSysMenuItemPush[sizeof(ccSysMenuItemPush) == 0x1c ? 1 : -1];
@@ -60,6 +64,7 @@ class ccSysMenuItemOnOff : public ccSysMenuItem {  // size 0x1c
 public:
     /* 0x18 */ unsigned char sw;
 
+    ccSysMenuItemOnOff();  // inline: system/system_ctor.h
     int MenuFunc();
 };
 typedef char check_size_ccSysMenuItemOnOff[sizeof(ccSysMenuItemOnOff) == 0x1c ? 1 : -1];
@@ -71,6 +76,7 @@ public:
     /* 0x1D */ unsigned char sw;
     /* 0x20 */ void *func;
 
+    ccSysMenuItemSel();  // inline: system/system_ctor.h
     int MenuFunc();
 };
 typedef char check_size_ccSysMenuItemSel[sizeof(ccSysMenuItemSel) == 0x24 ? 1 : -1];
@@ -166,6 +172,10 @@ public:
     /* 0x04 */ ccDrawPacketTag *searchTop;
     /* 0x08 */ ccDrawPacketTag *workTop;
     /* 0x0C */ ccDrawPacketTag *workEnd;
+
+    void Init(int size);
+    static void UnifyFreeWorkAll();
+    static ccDrawPacketTag* delGrpTbl[64];
 };
 typedef char check_size_ccDrawPacket[sizeof(ccDrawPacket) == 0x10 ? 1 : -1];
 
@@ -238,9 +248,16 @@ public:
     /* 0xE10 */ ccFSAAInfo fsaaInfo[2];
     /* 0xE30 */ ccDrawPacket stillDL;
 
+    void Ctrl();
+    void Init();
+    void RefrashDMA();
+    void SendDMA();
+    void SetDisplayOffset(int x, int y);
+    void SwapDoubleBuffer(int l_page);
+    void SetFrameRate(int frame);
     int GetFrameRate();
-    void SetScreenMode(unsigned short w, unsigned short h, unsigned int mode);
-    void SwapDoubleBuffer(int field);
+    void SetScreenMode(unsigned short w, unsigned short h, unsigned int hf);
+    void SetScreenModeMain();
 };
 typedef char check_size_ccSystem[sizeof(ccSystem) == 0xe40 ? 1 : -1];
 
@@ -248,7 +265,11 @@ extern ccSystem* ccSys;
 extern float ccDefAmbientColor[4];
 extern float ccDefLightColor[4];
 extern float ccDefBlackColor[4];
+extern float col255to1Vector[4];
 extern float FZeroVector[4];
+extern float FZeroPosition[4];
+
+void InitCCSys();
 
 void ccSetColor(float* vec, unsigned int col, float rate);
 

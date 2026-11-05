@@ -11,6 +11,11 @@ inline ccDLSort::ccDLSort()
     root = 0;
 }
 
+// The system layers are built empty and set up later with Init.
+inline ccLayer::ccLayer()
+{
+}
+
 // The game constructs layers with new and then Init.
 inline ccLayer::ccLayer(short pri, ccView* v)
 {
