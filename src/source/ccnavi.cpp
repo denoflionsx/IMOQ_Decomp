@@ -1076,8 +1076,8 @@ int ccNavi::LinkNum(short* bp, int x, int y)
     return n;
 }
 
-#ifdef NON_MATCHING
-// Not matched yet: the game recomputes route[n] for each coordinate.
+#pragma opt_common_subs off
+// The game recomputes route[n] for each coordinate.
 void ccNavi::CheckBeaconPos(float* p, int n)
 {
     float b[4];
@@ -1087,21 +1087,17 @@ void ccNavi::CheckBeaconPos(float* p, int n)
     b[1] = beacon.pos[route[n]].y;
     worldman->Get3DPos(p, b);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/ccnavi/CheckBeaconPos__6ccNaviFPfi.s")
-#endif
+#pragma opt_common_subs reset
 
-#ifdef NON_MATCHING
-// Not matched yet: the game recomputes route[n] for each coordinate.
+#pragma opt_common_subs off
+// The game recomputes route[n] for each coordinate.
 void ccNavi::CheckBeaconPos2D(float* p, int n)
 {
     *(u_long128*)p = 0;
     p[0] = beacon.pos[route[n]].x;
     p[1] = beacon.pos[route[n]].y;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/ccnavi/CheckBeaconPos2D__6ccNaviFPfi.s")
-#endif
+#pragma opt_common_subs reset
 
 #ifdef NON_MATCHING
 // Not matched yet: the neighbour flags' expression shape (114 words).
