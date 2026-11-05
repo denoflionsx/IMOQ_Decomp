@@ -91,9 +91,10 @@ void ccUprollStr::AddStr(const char* str, int fontColor, int fontType, float _sx
     newl->addly = 0x120;
 }
 
-#ifdef NON_MATCHING
-// Matches except 5 instructions: the game loads the font and its height
-// before it updates ly, and we compute ly first.
+inline float FontHeightF(ccSprite* f)
+{
+    return f->sy;
+}
 void ccUprollStr::Draw()
 {
     int lnum;
@@ -114,7 +115,7 @@ void ccUprollStr::Draw()
             font->Scale(sx = now->sx, sy = now->sy);
             font->ctrl |= 0x10;
             font->SetColor(now->color);
-            font->SetPos((lx + now->lx) >> 4, ((ly -= now->ly) >> 4) - (int)font->sy);
+            font->SetPos((lx + now->lx) >> 4, ((ly -= now->ly) >> 4) - (int)FontHeightF(font));
             font->SetAlpha(now->alpha);
             font->MakePacketStr(now->str, 0);
             now--;
@@ -124,9 +125,6 @@ void ccUprollStr::Draw()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/uprollstr/Draw__11ccUprollStrFv.s")
-#endif
 
 void ccUprollStr::Ctrl()
 {
