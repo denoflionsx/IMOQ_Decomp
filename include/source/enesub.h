@@ -52,8 +52,14 @@ public:
     /* 0x86 */ signed short actCnt;
     /* 0x88 */ float param[4];
 
+    ccPrimRadiate(ccPrimRadInfo* info, ccChar* user);
     ~ccPrimRadiate();
     void main();
+    void setLight(float* pos);
+    void setColorRadiate(unsigned int col0, unsigned int col1);
+    void delLight();
+    virtual void ctrl();
+    /* 0x98 */ // vtable pointer
 };
 typedef char check_size_ccPrimRadiate[sizeof(ccPrimRadiate) == 0xa0 ? 1 : -1];
 
