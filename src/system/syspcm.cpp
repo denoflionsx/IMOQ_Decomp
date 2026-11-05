@@ -16,6 +16,11 @@ void _ccFree(void* adrs);
 
 static int pcmSetData;
 
+extern ccPcmSound sysPcmSound;
+ccPcmSound* ccPcmSound::active = &sysPcmSound;
+ccPcmSound sysPcmSound;
+int ccPcmSound::sbuff[16];
+
 inline void ccPcmSound::operator delete(void* p)
 {
     _ccFree(p);

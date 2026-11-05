@@ -24,6 +24,19 @@ public:
     /* 0x16 */ signed short thPri;
     /* 0x18 */ int pcmErr0;                  // writes refused (ring full)
 
+    // Inline: the game builds sysPcmSound in system.cpp's __sinit and has no
+    // out-of-line copy.
+    ccPcmSound()
+    {
+        pcmBuff = 0;
+        pcmBuffCnt = 0;
+        pcmBuffWNum = 0;
+        pcmBuffRNum = 0;
+        pcmBuffCntNext = -1;
+        thPri = 5;
+        pcmSema = -1;
+        tscb = 0;
+    }
     ~ccPcmSound();
     void Open();
     void StartPlay();

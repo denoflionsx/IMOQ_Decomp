@@ -5,8 +5,8 @@
 #include "cchalt.h"
 #include "libvu0.h"
 
-extern float clipx;
-extern float clipy;
+float clipx = 320.0f;
+float clipy = 240.0f;
 
 #pragma auto_inline on
 

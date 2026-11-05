@@ -20,6 +20,7 @@ static const float dircTbl[16] = {
 };
 
 static unsigned char padDeviceFlag;
+unsigned char ccPad::actuaterSw = 1;
 
 static int SetAnalogStick(float* dirc, unsigned char* pow, int x, int y)
 {
