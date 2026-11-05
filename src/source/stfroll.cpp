@@ -202,8 +202,19 @@ static int SR_ONLYBG_FADEOUT_TIME = 96;
 static int SR_ONLYBG_FIX_TIME = 90;
 static char* SR_CCS_NAME;
 
-#ifdef NON_MATCHING
-// Not matched yet: the game keeps writeIndex in v1 and i in a3.
+// Inlines returning the player's names (the game's playerName and
+// playerRealName are v0 in its debug info). The names are ours.
+static inline char* PlName()
+{
+    return saveData->plName;
+}
+static inline char* PlRealName()
+{
+    return saveData->plRealName;
+}
+
+// The outer bound is written differently from the inner ones, so the inner
+// loops compute their own (bufferSize & ~1) as in the game.
 static void ccTransCode2Name(unsigned char* outBuffer, unsigned char* inBuffer, int bufferSize)
 {
     int writeIndex;
@@ -212,7 +223,7 @@ static void ccTransCode2Name(unsigned char* outBuffer, unsigned char* inBuffer, 
     int i;
 
     writeIndex = 0;
-    for (i = 0; i < (bufferSize & ~1) && writeIndex < (bufferSize & ~1); i++) {
+    for (i = 0; i < (int)(bufferSize & 0xFFFFFFFE) || writeIndex < (int)(bufferSize & 0xFFFFFFFE); i++) {
         if (inBuffer[i] == 0) {
             break;
         }
@@ -221,7 +232,7 @@ static void ccTransCode2Name(unsigned char* outBuffer, unsigned char* inBuffer, 
                 int readIndex;
 
                 readIndex = 0;
-                playerName = saveData->plName;
+                playerName = PlName();
                 for (;;) {
                     if (writeIndex >= (bufferSize & ~1)) {
                         break;
@@ -238,7 +249,7 @@ static void ccTransCode2Name(unsigned char* outBuffer, unsigned char* inBuffer, 
                 int readIndex;
 
                 readIndex = 0;
-                playerRealName = saveData->plRealName;
+                playerRealName = PlRealName();
                 for (;;) {
                     if (writeIndex >= (bufferSize & ~1)) {
                         break;
@@ -261,9 +272,6 @@ static void ccTransCode2Name(unsigned char* outBuffer, unsigned char* inBuffer, 
         }
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/stfroll/ccTransCode2Name__FPUcPUci.s")
-#endif
 
 void ccThStaffRollDelete(void* data)
 {
