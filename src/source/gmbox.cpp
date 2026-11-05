@@ -249,9 +249,15 @@ void ccGimBox::breakObject()
     }
 }
 
-#ifdef NON_MATCHING
-// Matches except for the float argument's load order: mwcc's stale
-// "contains a call" bytes (1.0f before skillID).
+// Inline: the game computes the damage in a statement of its own (so its
+// arguments aren't loaded as a nested call's: skillID before 1.0f), and its
+// local isn't in the debug info. The name is ours.
+inline void TrapDamage(ccGimBox* g, ccChar* t)
+{
+    int d = g->CalcBattleDamage(t, g->skillID, 1.0f, -1);
+    t->EntryAffect(g, 1, d, 0, 0);
+}
+
 void ccGimBox::invokeTrap()
 {
     ccChar* ltg;
@@ -263,7 +269,7 @@ void ccGimBox::invokeTrap()
     ltg = AffectPersonOf(this);
     switch (entParam.param[2]) {
     case 0:
-        ltg->EntryAffect(this, 1, CalcBattleDamage(ltg, skillID, 1.0f, -1), 0, 0);
+        TrapDamage(this, ltg);
         smokeCol = 0;
         break;
     case 1:
@@ -289,9 +295,6 @@ void ccGimBox::invokeTrap()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/gmbox/invokeTrap__8ccGimBoxFv.s")
-#endif
 
 unsigned char ccGimBox::boxMain()
 {
