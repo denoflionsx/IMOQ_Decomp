@@ -79,13 +79,15 @@ inline void SetShadowAlpha(ccDrawEnv* e, float a)
     e->shadowAlpha = ((int)(256.0f * a) + 1) >> 1;
 }
 
-// A float as a 12-bit fixed-point integer, by the VU0. Inline: the game
-// sign-extends the result. The name is ours.
+// A float as a 12-bit fixed-point integer, by the VU0. Inline; the sign
+// extension is part of the asm (the game extends the result in place, in the
+// asm's own register). The name is ours.
 inline long Ftoi12(float f)
 {
-    int i;
+    long i;
 
-    __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1" : "=r"(i) : "r"(f));
+    __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll32 %0, %0, 0; dsra32 %0, %0, 0"
+                     : "=r"(i) : "r"(f));
     return i;
 }
 
@@ -238,9 +240,6 @@ void TOBJ::Draw()
     }
 }
 
-#ifdef NON_MATCHING
-// Registers: the game moves the VU0 result into a0 and sign-extends it there;
-// ours moves it into v1 first.
 void TOBJ::Move()
 {
     ccMaterial* mat;
@@ -348,9 +347,6 @@ void TOBJ::Move()
         sleep = fieldrand(100) + 30;
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/tobj/Move__4TOBJFv.s")
-#endif
 
 BIRD::BIRD()
 {
