@@ -187,6 +187,12 @@ ccNavi::~ccNavi()
     }
 }
 
+// Inline (the game's slp and glp are v0 in its debug info). The name is ours.
+static inline int NearLine(int m)
+{
+    return abs(naviMapPtr[m].near[0]);
+}
+
 #ifdef NON_MATCHING
 // Not matched yet: the route setters' argument moves are scheduled differently (18 words).
 int ccNavi::RouteSearchByMap(float* start, float* goal)
@@ -231,8 +237,8 @@ int ccNavi::RouteSearchByMap(float* start, float* goal)
                 goto set;
             }
         }
-        slp = abs(naviMapPtr[smp].near[0]);
-        glp = abs(naviMapPtr[gmp].near[0]);
+        slp = NearLine(smp);
+        glp = NearLine(gmp);
         temp = SetRouteP2M(route, 0xFE, smp);
         if (smp != slp) {
             temp = SetRouteM2M(temp, smp, slp);
@@ -369,8 +375,6 @@ found:
     return rt + 1;
 }
 
-#ifdef NON_MATCHING
-// Not matched yet: loop shape (13 words).
 void ccNavi::SetRouteOptimize(unsigned char* rt, float*, float*)
 {
     int s;
@@ -386,7 +390,11 @@ void ccNavi::SetRouteOptimize(unsigned char* rt, float*, float*)
     }
     p2 = p1;
     p1 = rt;
-    while (*p2 != g) {
+    // Tested at the top: the game's loop isn't rotated.
+    while (1) {
+        if (*p2 == g) {
+            break;
+        }
         if (*p1 != *p2) {
             p1[1] = *p2;
             p1++;
@@ -395,9 +403,6 @@ void ccNavi::SetRouteOptimize(unsigned char* rt, float*, float*)
     }
     p1[1] = g;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/ccnavi/SetRouteOptimize__6ccNaviFPUcPfPf.s")
-#endif
 
 unsigned char* ccNavi::SearchRouteMainLineLink(unsigned char* rt, int startJCT, int goalJCT)
 {
@@ -938,8 +943,16 @@ int ccNavi::MakeBeaconTbl(ccPath* tbl, short* bp, int gx, int gy)
     return result;
 }
 
+// Inline (the game's i is v0 in its debug info: its value comes from here). The
+// name is ours.
+static inline int NextOf(ccPath* t, int i)
+{
+    return t->pos[i].next;
+}
+
 #ifdef NON_MATCHING
-// Not matched yet: the game's copy loop ends in beq + b, and i/n swap registers.
+// Not matched yet (22 words): the game's copy loop ends in beq + b, and its exit
+// label gets an alignment nop. The registers and debug info match.
 int ccNavi::SetBeacon(ccPath* tbl)
 {
     int i;
@@ -955,7 +968,7 @@ int ccNavi::SetBeacon(ccPath* tbl)
         beacon.pos[n].x = tbl->pos[i].x;
         beacon.pos[n].y = tbl->pos[i].y;
         n++;
-        i = tbl->pos[i].next;
+        i = NextOf(tbl, i);
         if (i == 0xFF) {
             break;
         }

@@ -105,34 +105,7 @@ public:
             mcpart[i].Move();
         }
     }
-    void DrawCircle()
-    {
-        float rate;
-        int i;
-        ccMcPart* pa;
-
-        rate = ccGetCameraTransparency(pos, 0.0f, 0.0f, 7000.0f, 600.0f);
-        rate *= setTransparency;
-        anm->localtp = rate;
-        worldman->SetActiveLayer(3);
-        anm->SetMatrix_PosRotZYX(pos, dirc);
-        anm->Draw();
-        for (i = 0; i < 128; i++) {
-            pa = &mcpart[i];
-            if (pa->status) {
-                rate *= pa->transparency;
-                if (rate > 1.0f) {
-                    rate = 1.0f;
-                }
-                if (rate < 0.0f) {
-                    rate = 0.0f;
-                }
-                pa->eff->transparency = rate;
-                pa->eff->Draw(pa->effAnmPat);
-            }
-        }
-        worldman->SetActiveLayer(0);
-    }
+    void DrawCircle();
     void setPart(int ptype, float (*lmat)[4], int num);
     void createPart();
     virtual unsigned char main();
@@ -498,9 +471,38 @@ inline void CountDungeonComplete(ccSaveData* sd)
     }
 }
 
-#ifdef NON_MATCHING
-// Matches except for the float-argument load order of the ccGetCameraTransparency
-// call in DrawCircle (600.0f is loaded before 7000.0f; the stale "contains a call" bytes).
+// Defined here, out of the class and just before main: the float literals in an
+// inline's body take their stale "contains a call" bytes from where the body is
+// parsed, and here ccGetCameraTransparency gets the game's argument order.
+inline void ccMagicCircle::DrawCircle()
+{
+    float rate;
+    int i;
+    ccMcPart* pa;
+
+    rate = ccGetCameraTransparency(pos, 0.0f, 0.0f, 7000.0f, 600.0f);
+    rate *= setTransparency;
+    anm->localtp = rate;
+    worldman->SetActiveLayer(3);
+    anm->SetMatrix_PosRotZYX(pos, dirc);
+    anm->Draw();
+    for (i = 0; i < 128; i++) {
+        pa = &mcpart[i];
+        if (pa->status) {
+            rate *= pa->transparency;
+            if (rate > 1.0f) {
+                rate = 1.0f;
+            }
+            if (rate < 0.0f) {
+                rate = 0.0f;
+            }
+            pa->eff->transparency = rate;
+            pa->eff->Draw(pa->effAnmPat);
+        }
+    }
+    worldman->SetActiveLayer(0);
+}
+
 unsigned char ccMagicCircle::main()
 {
     if (actNum == 0 && freezeFlag) {
@@ -581,6 +583,3 @@ unsigned char ccMagicCircle::main()
     }
     return 0;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/gmcircle/main__13ccMagicCircleFv.s")
-#endif

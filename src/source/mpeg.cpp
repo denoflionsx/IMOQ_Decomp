@@ -166,7 +166,7 @@ public:
     /* 0x00 */ VoData* data;
     /* 0x04 */ VoTag* tag;
     /* 0x08 */ int write;
-    /* 0x0C */ int count;
+    /* 0x0C */ volatile int count;  // volatile: the game reloads it (interrupt handlers)
     /* 0x10 */ int size;
 };
 typedef char check_size_VoBuf[sizeof(VoBuf) == 0x14 ? 1 : -1];
@@ -273,6 +273,16 @@ int isStrFileInit;
 StrFile infile;
 static unsigned char _0_buf[ZERO_BUFF_SIZE] __attribute__((aligned(64)));
 
+// Inline: the game keeps ccSys in a saved register across the call (a pointer
+// parameter gets its own object). The name is ours.
+static inline void WaitVblankMode(ccSystem* s)
+{
+    if (s->changeScreen_hf >= 0) {
+        ccBreathThread(1);
+    }
+    s->vblankMode = 1;
+}
+
 #ifdef NON_MATCHING
 // frame is 0x10 bigger; target keeps argp's address in a2 and saves s2
 int ccDecodeMpeg(char* name, unsigned int flag)
@@ -283,10 +293,7 @@ int ccDecodeMpeg(char* name, unsigned int flag)
     sceDevctl("cdrom0:", 0x4382, argp, 1, 0, 0);
     ccSys->zbuffSw = 0;
     ccSys->SetScreenMode(640, 448, 2);
-    if (ccSys->changeScreen_hf >= 0) {
-        ccBreathThread(1);
-    }
-    ccSys->vblankMode = 1;
+    WaitVblankMode(ccSys);
     sceGsSyncVCallback((int (*)(int))vblankHandler);
     isWithAudio = flag & 1;
     if (ccSys->spadSw) {
@@ -608,8 +615,6 @@ void setImageTag(unsigned int* tags, void* image, int index, int image_w, int im
 INCLUDE_ASM("asm/nonmatchings/source/mpeg/setImageTag__FPUiPviii.s")
 #endif
 
-#ifdef NON_MATCHING
-// 101/140: control flow differs after the first GS register writes
 int vblankHandler()
 {
     sceDmaChan* dmaGif_loadimage;
@@ -639,8 +644,7 @@ int vblankHandler()
                 tag->status = 0;
                 isFrameEnd = 1;
             } else {
-                ExitHandler();
-                return 0;
+                goto end;
             }
             if (defMainTh) {
                 iSuspendThread(defMainTh);
@@ -651,15 +655,11 @@ int vblankHandler()
             return 1;
         }
     }
+end:
     ExitHandler();
     return 0;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/mpeg/vblankHandler__Fv.s")
-#endif
 
-#ifdef NON_MATCHING
-// 10/15: register allocation differs
 int handler_endimage(int)
 {
     if (isFrameEnd) {
@@ -671,9 +671,6 @@ int handler_endimage(int)
     ExitHandler();
     return 0;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/mpeg/handler_endimage__Fi.s")
-#endif
 
 void startDisplay(int waitEven)
 {
@@ -764,8 +761,6 @@ int pcmCallback(sceMpeg*, sceMpegCbDataStr* str, void* data)
 INCLUDE_ASM("asm/nonmatchings/source/mpeg/pcmCallback__FP7sceMpegP16sceMpegCbDataStrPv.s")
 #endif
 
-#ifdef NON_MATCHING
-// target saves one more register (s7) and keeps d0+d1 in it
 static int copy2area(unsigned char* pd0, int d0, unsigned char* pd1, int d1, unsigned char* ps0, int s0,
                      unsigned char* ps1, int s1)
 {
@@ -779,16 +774,13 @@ static int copy2area(unsigned char* pd0, int d0, unsigned char* pd1, int d1, uns
     } else if (s1 >= d0 - s0) {
         memcpy(pd0, ps0, s0);
         memcpy(pd0 + s0, ps1, d0 - s0);
-        memcpy(pd1, ps1 + (d0 - s0), s1 - (d0 - s0));
+        memcpy(pd1, ps1 + d0 - s0, s1 - (d0 - s0));
     } else {
         memcpy(pd0, ps0, s0);
         memcpy(pd0 + s0, ps1, s1);
     }
     return s0 + s1;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/mpeg/copy2area__FPUciPUciPUciPUci.s")
-#endif
 
 void readBufCreate(ReadBuf* b)
 {
@@ -1529,8 +1521,6 @@ static int mpegTS(sceMpeg*, sceMpegCbDataTimeStamp* cbts, void*)
     return 1;
 }
 
-#ifdef NON_MATCHING
-// target saves one more register (s8) and keeps d0+d1 in it
 static int cpy2area(unsigned char* pd0, int d0, unsigned char* pd1, int d1, unsigned char* ps0, int s0,
                     unsigned char* ps1, int s1)
 {
@@ -1544,19 +1534,14 @@ static int cpy2area(unsigned char* pd0, int d0, unsigned char* pd1, int d1, unsi
     } else if (s1 >= d0 - s0) {
         memcpy(pd0, ps0, s0);
         memcpy(pd0 + s0, ps1, d0 - s0);
-        memcpy(pd1, ps1 + (d0 - s0), s1 - (d0 - s0));
+        memcpy(pd1, ps1 + d0 - s0, s1 - (d0 - s0));
     } else {
         memcpy(pd0, ps0, s0);
         memcpy(pd0 + s0, ps1, s1);
     }
     return s0 + s1;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/mpeg/cpy2area__FPUciPUciPUciPUci.s")
-#endif
 
-#ifdef NON_MATCHING
-// 3/53: ad->iopZero load is scheduled before the _0_buf address in the sendToIOP call
 int audioDecCreate(AudioDec* ad, unsigned char* buff, int buffSize, int iopBuffSize)
 {
     ad->state = 0;
@@ -1579,12 +1564,9 @@ int audioDecCreate(AudioDec* ad, unsigned char* buff, int buffSize, int iopBuffS
         return 0;
     }
     memset(_0_buf, 0, ZERO_BUFF_SIZE);
-    sendToIOP(ad->iopZero, _0_buf, ZERO_BUFF_SIZE);
+    sendToIOP(ad->iopZero, (unsigned char*)_0_buf, ZERO_BUFF_SIZE);
     return 1;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/mpeg/audioDecCreate__FP8AudioDecPUcii.s")
-#endif
 
 int audioDecDelete(AudioDec* ad)
 {
@@ -1616,8 +1598,6 @@ void audioDecReset(AudioDec* ad)
     ad->iopPausePos = 0;
 }
 
-#ifdef NON_MATCHING
-// 2/49: target keeps the slt result in v1, not at
 void audioDecBeginPut(AudioDec* ad, unsigned char** ptr0, int* len0, unsigned char** ptr1, int* len1)
 {
     int len;
@@ -1630,7 +1610,7 @@ void audioDecBeginPut(AudioDec* ad, unsigned char** ptr0, int* len0, unsigned ch
         return;
     }
     len = ad->size - ad->count;
-    if (len <= ad->size - ad->put) {
+    if (ad->size - ad->put >= len) {
         *ptr0 = ad->data + ad->put;
         *len0 = len;
         *ptr1 = 0;
@@ -1642,9 +1622,6 @@ void audioDecBeginPut(AudioDec* ad, unsigned char** ptr0, int* len0, unsigned ch
         *len1 = len - (ad->size - ad->put);
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/mpeg/audioDecBeginPut__FP8AudioDecPPUcPiPPUcPi.s")
-#endif
 
 void audioDecEndPut(AudioDec* ad, int size)
 {
@@ -1668,8 +1645,6 @@ int audioDecIsPreset(AudioDec* ad)
     return ad->totalBytesSent >= ad->iopBuffSize;
 }
 
-#ifdef NON_MATCHING
-// 3/121: one addu scheduled earlier
 int audioDecSendToIOP(AudioDec* ad)
 {
     int pd0;
@@ -1701,7 +1676,7 @@ int audioDecSendToIOP(AudioDec* ad)
     case 3:
         return 0;
     }
-    ps0 = ad->data + (ad->size + ad->put - ad->count) % ad->size;
+    ps0 = ad->data + (ad->size + (ad->put - ad->count)) % ad->size;
     ps1 = ad->data;
     countAdj = (ad->count / 1024) * 1024;
     s0 = ad->data + ad->size - ps0;
@@ -1717,19 +1692,14 @@ int audioDecSendToIOP(AudioDec* ad)
     ad->iopLastPos = (ad->iopLastPos + count_sent) % ad->iopBuffSize;
     return count_sent;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/mpeg/audioDecSendToIOP__FP8AudioDec.s")
-#endif
 
-#ifdef NON_MATCHING
-// 2/43: target keeps the slt result in v1, not at
 static void iopGetArea(int* pd0, int* d0, int* pd1, int* d1, AudioDec* ad, int pos)
 {
     int len;
 
     len = (pos + ad->iopBuffSize - ad->iopLastPos - 1024) % ad->iopBuffSize;
     len = (len / 1024) * 1024;
-    if (len <= ad->iopBuffSize - ad->iopLastPos) {
+    if (ad->iopBuffSize - ad->iopLastPos >= len) {
         *pd0 = ad->iopBuff + ad->iopLastPos;
         *d0 = len;
         *pd1 = 0;
@@ -1741,12 +1711,7 @@ static void iopGetArea(int* pd0, int* d0, int* pd1, int* d1, AudioDec* ad, int p
         *d1 = len - (ad->iopBuffSize - ad->iopLastPos);
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/mpeg/iopGetArea__FPiPiPiPiP8AudioDeci.s")
-#endif
 
-#ifdef NON_MATCHING
-// target saves one more register
 static int sendToIOP2area(int pd0, int d0, int pd1, int d1, unsigned char* ps0, int s0, unsigned char* ps1, int s1)
 {
     int diff;
@@ -1767,16 +1732,13 @@ static int sendToIOP2area(int pd0, int d0, int pd1, int d1, unsigned char* ps0, 
     } else if (s1 >= d0 - s0) {
         sendToIOP(pd0, ps0, s0);
         sendToIOP(pd0 + s0, ps1, d0 - s0);
-        sendToIOP(pd1, ps1 + (d0 - s0), s1 - (d0 - s0));
+        sendToIOP(pd1, ps1 + d0 - s0, s1 - (d0 - s0));
     } else {
         sendToIOP(pd0, ps0, s0);
         sendToIOP(pd0 + s0, ps1, s1);
     }
     return s0 + s1;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/mpeg/sendToIOP2area__FiiiiPUciPUci.s")
-#endif
 
 static int sendToIOP(int dst, unsigned char* src, int size)
 {

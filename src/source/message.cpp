@@ -833,8 +833,6 @@ void ccChatMsg::Disp(int t)
 INCLUDE_ASM("asm/nonmatchings/source/message/Disp__9ccChatMsgFi.s")
 #endif
 
-#ifdef NON_MATCHING
-// Not matched yet: the overlap loop's shape (the game's loops have more label-alignment nops).
 void ccChatMsg::CheckScope()
 {
     int ymin;
@@ -867,8 +865,9 @@ void ccChatMsg::CheckScope()
                         }
                     }
                 } while (flg);
+                // Inside the if: the game's skip branches go past it.
+                scope[i][1] = y0;
             }
-            scope[i][1] = y0;
             if (y0 < ymin) {
                 ymin = y0;
             }
@@ -878,9 +877,6 @@ void ccChatMsg::CheckScope()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/message/CheckScope__9ccChatMsgFv.s")
-#endif
 
 int ccChatMsg::OpenChat(ccChar* c, char* m)
 {
