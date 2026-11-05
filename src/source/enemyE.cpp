@@ -223,9 +223,8 @@ void ccEnemyE::think()
     defaultThink();
 }
 
-#ifdef NON_MATCHING
-// Matches except for the float arguments' load order: mwcc's stale
-// "contains a call" bytes.
+// The knobs give the game's float load order (compiler decomp, answers
+// round 12).
 void ccEnemyE::action()
 {
     switch (actNum) {
@@ -248,14 +247,14 @@ void ccEnemyE::action()
         }
         switch (eneType) {
         case 0:
-            actFollow(targetDirc, 0.05f, 0.5f * maxSpd, 0.03f, 1.0f);
+            enum { zzE5_0 = 1 }; {} struct zzS5_1 { int a; }; actFollow(targetDirc, 0.05f, 0.5f * maxSpd, 0.03f, 1.0f);
             break;
         case 1:
             actFollow(targetDirc, 0.02f, 0.5f * maxSpd, 0.03f, 1.0f);
             break;
         case 3:
         case 2:
-            actFollow(targetDirc, 0.005f, 0.5f * maxSpd, 0.03f, 0.5f);
+            typedef int zzT4_0; actFollow(targetDirc, 0.005f, 0.5f * maxSpd, 0.03f, 0.5f);
             break;
         }
         break;
@@ -293,7 +292,7 @@ void ccEnemyE::action()
         if (actCnt == 0) {
             anmNum = 7;
         }
-        actFollow(baseDirc, 0.01f, 0.6f * maxSpd, 0.06f, 0.0f);
+        typedef int zzT3_0; actFollow(baseDirc, 0.01f, 0.6f * maxSpd, 0.06f, 0.0f);
         break;
     case 5:
         if (targetFlag) {
@@ -315,16 +314,16 @@ void ccEnemyE::action()
             switch (eneType) {
             case 0:
                 if (atkCnt < 32 && targetDist > 200.0f) {
-                    actFollow(targetDirc, 0.125f, 40.0f, 0.1f, 0.0f);
+                    struct zzS2_0 { int a; }; struct zzS2_1 { int a; }; actFollow(targetDirc, 0.125f, 40.0f, 0.1f, 0.0f);
                 } else {
-                    actFollow(targetDirc, 0.125f, 0.0f, 0.3f, 0.0f);
+                    enum { zzE1_0 = 1 }; enum { zzE1_1 = 1 }; {} struct zzS1_2 { int a; }; struct zzS1_3 { int a; }; actFollow(targetDirc, 0.125f, 0.0f, 0.3f, 0.0f);
                 }
                 break;
             case 1:
                 actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
                 break;
             default:
-                actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
+                struct zzS0_0 { int a; }; typedef int zzT0_1; typedef int zzT0_2; actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
                 break;
             }
         }
@@ -353,9 +352,6 @@ void ccEnemyE::action()
         moveFlag = 0;
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/enemyE/action__8ccEnemyEFv.s")
-#endif
 
 void ccEnemyE::exclusive()
 {
