@@ -74,6 +74,7 @@ public:
     void GetSubstAdrs(const char* name, ccSubstSearchResult* result);
     void GetAmbient(float* amb);
     void ApplyClump(ccClump* clump, ccStream* ccsc);
+    void SetBlendType(unsigned char type);
     void SetAnm(ccAnmChunk* chunk, unsigned int f);
     void SetAnm(ccStream* ccs, char* name, unsigned int f);
     void SetHitMatrix();

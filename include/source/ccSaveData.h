@@ -132,6 +132,7 @@ public:
     void ConvGame();
 
     void CheckWriteBbs(int& th, int& msg);
+    void SetFountain(int w);
 };
 typedef char check_size_ccSaveData[sizeof(ccSaveData) == 0x8530 ? 1 : -1];
 
