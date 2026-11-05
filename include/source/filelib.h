@@ -13,6 +13,10 @@ void ccAddFileList(ccFileList* fl);
 void ccAddFileListOne(ccFileList* fl);
 void ccLoadFLAdd(ccFileList* fl);
 void ccLoadFLAddOne(ccFileList* fl);
-void ccFileListDeleteOne(ccFileList* fl);
+int ccFileListDeleteOne(ccFileList* fl);
+void ccInitFileList();
+void ccAddFileListName(int c, char* n);
+void ccFileExistCheck(int loadtype);
+void ccLoadResourceFL();
 
 #endif

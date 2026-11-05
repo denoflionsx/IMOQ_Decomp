@@ -108,3 +108,4 @@ desktop:source/stfroll link   -O2,p -inline auto
 demo:source/demo        link   -O2,p -inline auto
 demo:source/mpeg        link   -O2,p -inline auto
 gcmn:source/snow       link   -O2,p
+main:source/filelib    link   -O2,p -inline auto
