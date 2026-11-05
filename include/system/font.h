@@ -42,6 +42,7 @@ public:
     // Inline: the game emits a copy of it in each file that constructs
     // kanji arrays.
     ccKanji() { Init(3, 16); }
+    ccKanji(int l, int m) { Init(l, m); }
     ~ccKanji();
     void Init(int l, int m);
     void Disp(char* str, int c, float sx, float sy);
@@ -49,6 +50,7 @@ public:
 typedef char check_size_ccKanji[sizeof(ccKanji) == 0xe8 ? 1 : -1];
 
 char* ccKanjiStrSeparate(char* str, int n);
+int ccKanjiStrWidth(char* m, int kt);
 
 extern ccFont* font;
 extern ccFont* fontDef;
