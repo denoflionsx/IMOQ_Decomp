@@ -390,9 +390,6 @@ void ccEnemyD::moveED()
     }
 }
 
-#ifdef NON_MATCHING
-// Matches except for the float arguments' load order: mwcc's stale
-// "contains a call" bytes.
 void ccEnemyD::moveEDD()
 {
     float ls;
@@ -409,40 +406,41 @@ void ccEnemyD::moveEDD()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
-        actFollow(targetDirc, 0.004f, 0.6f * maxSpd, 0.2f, 1.0f);
+        enum { zzE5_0 = 1 }; enum { zzE5_1 = 1 }; struct zzS5_2 { int a; }; struct zzS5_3 { int a; }; struct zzS5_4 { int a; }; struct zzS5_5 { int a; }; actFollow(targetDirc, 0.004f, 0.6f * maxSpd, 0.2f, 1.0f);
         break;
     case 3:
         if (targetFlag) {
-            actFollow(targetDirc, 0.0625f, maxSpd, 0.3f, 1.0f);
+            typedef int zzT4_0; typedef int zzT4_1; actFollow(targetDirc, 0.0625f, maxSpd, 0.3f, 1.0f);
         }
         break;
     case 1:
         if (actCnt == 0) {
             optFlag0 = ccRand() & 1;
         }
-        ls = 0.8f;
         switch (optFlag0) {
         case 0:
+            ls = 0.8f;
             actEscape(2, ls);
             break;
         case 1:
+            ls = 0.8f;
             actEscape(1, ls);
             break;
         }
         break;
     case 4:
-        actFollow(baseDirc, 0.04f, 0.6f * maxSpd, 0.3f, 1.0f);
+        typedef int zzT3_0; actFollow(baseDirc, 0.04f, 0.6f * maxSpd, 0.3f, 1.0f);
         break;
     case 5:
         if (targetFlag) {
-            actFollow(targetDirc, 0.125f, 0.0f, 0.3f, 0.0f);
+            struct zzS2_0 { int a; }; struct zzS2_1 { int a; }; typedef int zzT2_2; actFollow(targetDirc, 0.125f, 0.0f, 0.3f, 0.0f);
         } else {
-            ccSetDist(&speed, 0.0f, 0.3f);
+            typedef int zzT1_0; ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
     case 6:
         if (targetFlag) {
-            actFollow(targetDirc, 0.125f, 0.0f, 0.3f, 0.0f);
+            struct zzS0_0 { int a; }; actFollow(targetDirc, 0.125f, 0.0f, 0.3f, 0.0f);
         }
         break;
     case 7:
@@ -455,9 +453,6 @@ void ccEnemyD::moveEDD()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/enemyD/moveEDD__8ccEnemyDFv.s")
-#endif
 
 void ccEnemyD::exclusive()
 {
