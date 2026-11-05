@@ -167,17 +167,16 @@ void FIELD::SetSmallMESH(int x, int y, ccModel* model)
 }
 #pragma inline_depth(smart)
 
-#ifdef NON_MATCHING
-// Matches except for the NULL store: the game has a nop right after
-// `sw zero,0(zero)` (every crash store in the game does), so the inner loop
-// head needs no alignment nop. Plain C puts the nop at the loop head instead.
+// The NULL store is a (non-volatile) asm block: every crash store in the game is
+// `sw zero,0(zero); nop`, with the nop written in the asm. A volatile block
+// would stop the four stores below sharing one address.
 void FIELD::SetObjectPosition2(unsigned int x, unsigned int y, int w, int h, ccClump* clump, int flatflag, float z)
 {
     int i;
     int j;
 
     if (!(x < 40 && y < 40)) {
-        *(int*)0 = 0;
+        asm { sw zero, 0(zero); nop }
     }
     for (j = 0; j < h; j++) {
         for (i = 0; i < w; i++) {
@@ -188,9 +187,6 @@ void FIELD::SetObjectPosition2(unsigned int x, unsigned int y, int w, int h, ccC
         }
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/field/SetObjectPosition2__5FIELDFUiUiiiP7ccClumpif.s")
-#endif
 
 int FIELD::CheckArea(int x, int y, int x2, int y2)
 {
@@ -262,8 +258,7 @@ void FIELD::Flat(int x, int y, int w, int h)
     }
 }
 
-#ifdef NON_MATCHING
-// Matches except for the nop after the NULL store (see SetObjectPosition2).
+// The NULL store is an asm block (see SetObjectPosition2).
 void FIELD::Hide(int x, int y, int w, int h)
 {
     int i;
@@ -272,15 +267,12 @@ void FIELD::Hide(int x, int y, int w, int h)
     for (j = y; j < h + y; j++) {
         for (i = x; i < w + x; i++) {
             if (!(i < 40 && j < 40)) {
-                *(int*)0 = 0;
+                asm { sw zero, 0(zero); nop }
             }
             check3[i][j] = 1;
         }
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/field/Hide__5FIELDFiiii.s")
-#endif
 
 void FIELD::CalcWorldMeshPosition(float* pos, int x, int y)
 {
