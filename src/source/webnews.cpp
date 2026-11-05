@@ -25,6 +25,23 @@
 #include "system/system.h"
 #include "system/thread.h"
 
+// Inline: the game loads the frame before the layer, as inline arguments are
+// bound right to left. The name is ours. Defined here, above the classes:
+// DeleteWeb then gets the game's float order (the 1.0f in the body takes its
+// stale "contains a call" byte from where the body is parsed; compiler decomp,
+// round 13).
+inline void SetViewFrame(ccLayer* l, float x, float y, float w, float h, float ay)
+{
+    l->view->SetFrame(x, y, w, h, w / 2.0f, h / 2.0f, 1.0f, ay);
+}
+// The same with the 1.0f passed in: SetData loads it before the divisions,
+// which the game does only when the literal is at the call site. A
+// reconstruction; the name is ours.
+inline void SetViewFrameAx(ccLayer* l, float x, float y, float w, float h, float ax, float ay)
+{
+    l->view->SetFrame(x, y, w, h, w / 2.0f, h / 2.0f, ax, ay);
+}
+
 class RECT {  // size 0x10
 public:
     /* 0x0 */ float x;
@@ -116,12 +133,6 @@ public:
 };
 typedef char check_size_Web_control[sizeof(Web_control) == 0xb8 ? 1 : -1];
 
-// Inline: the game loads the frame before the layer, as inline arguments are
-// bound right to left. The name is ours.
-inline void SetViewFrame(ccLayer* l, float x, float y, float w, float h, float ay)
-{
-    l->view->SetFrame(x, y, w, h, w / 2.0f, h / 2.0f, 1.0f, ay);
-}
 
 // Inline, taking the sprite first: the game loads the layer before the
 // sprite, and colors it first. The name is ours.
@@ -321,20 +332,14 @@ void Web_control::ResetWebNews()
     KillFlg = 0;
 }
 
-#ifdef NON_MATCHING
-// Matches except the float arguments' load order (1.0f and 6/7 around
-// the divisions): mwcc's stale "contains a call" bytes.
 void Web_control::SetData(ccStream* ccsc, ccLayer* layer)
 {
     Layer = layer;
-    SetViewFrame(Layer, laysize.x, laysize.y, laysize.wid, laysize.hi, 0.85714287f);
+    SetViewFrameAx(Layer, laysize.x, laysize.y, laysize.wid, laysize.hi, 1.0f, 0.85714287f);
     PageBack = new ccAnm;
     PageBack->SetAnm(ccsc, "ANM_xddwebn0", 0);
     PageBack->AnimateForward();
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/webnews/SetData__11Web_controlFP8ccStreamP7ccLayer.s")
-#endif
 
 void Web_control::WebDataSet()
 {
@@ -570,8 +575,8 @@ void Web_control::TimeAlphaCurDraw(int x, int y, int Modeflg, ccMask* MaskData)
     TempMask->SetAlpha(0x80);
 }
 
-#ifdef NON_MATCHING
-// Registers: the game colors T, x and Len differently (f0, f3, f2).
+// The clamp reads scrsize.hi again (shared with the load before it), and Temp
+// is assigned inside the division (one statement in the game's line table).
 void Web_control::SetLength()
 {
     float h;
@@ -584,17 +589,15 @@ void Web_control::SetLength()
 
     T = Div(Numremit << 4, htmlnumber << 4);
     h = scrsize.hi;
-    Len = h * T;
-    if (Len > h) {
-        Len = h;
+    Len = scrsize.hi * T;
+    if (Len > scrsize.hi) {
+        Len = scrsize.hi;
     }
     mask->SetTexPos(0, 23, 1);
     SetTexSize(mask, 7, 7);
     SetScale(mask, scrsize.wid, Len);
     x = laysize.wid - scrsize.wid - 1.0f;
-    moveY = (float)(htmlnumber - Numremit);
-    Temp = scrsize.hi - Len;
-    moveY = Temp / moveY;
+    moveY = (Temp = scrsize.hi - Len) / (float)(htmlnumber - Numremit);
     if (listNO == htmlnumber - 1) {
         y = scrsize.y + Temp;
     } else {
@@ -603,9 +606,6 @@ void Web_control::SetLength()
     mask->SetPos(x, y);
     mask->MakePacket(0, 1);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/webnews/SetLength__11Web_controlFv.s")
-#endif
 
 void Web_control::DrawPage()
 {
@@ -645,9 +645,11 @@ void Web_control::SetWebLength()
     breakRemit = Len = 0.0f;
     T = Div(MovePoint * (websize.hi / MovePoint), Html->hight / MovePoint * MovePoint);
     h = scrweb.hi;
-    Temp = h * T;
+    // scrweb.hi read again (shared with h's load): h's own register goes unused,
+    // as in the game's debug info.
+    Temp = scrweb.hi * T;
     if (Html->hight <= websize.hi) {
-        Temp = h;
+        Temp = scrweb.hi;
     }
     WebScrmask->SetTexPos(0, 23, 1);
     SetTexSize(WebScrmask, 7, 7);
@@ -718,9 +720,6 @@ void Web_control::LoadHtml(ccTscb* tscb)
     }
 }
 
-#ifdef NON_MATCHING
-// Matches except the float arguments' load order (1.0f after the
-// divisions): mwcc's stale "contains a call" bytes.
 void Web_control::DeleteWeb()
 {
     if (Html->flg == 0) {
@@ -739,9 +738,6 @@ void Web_control::DeleteWeb()
     subkill = 0;
     Hi = 0;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/webnews/DeleteWeb__11Web_controlFv.s")
-#endif
 
 void Web_control::PreviwWeb()
 {

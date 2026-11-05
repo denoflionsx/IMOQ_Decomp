@@ -418,9 +418,8 @@ void ccEnemyU::action()
     }
 }
 
-#ifdef NON_MATCHING
-// Matches except for the float arguments' load order: mwcc's stale
-// "contains a call" bytes.
+// The knobs (declarations that produce no code) fix the float arguments' load
+// order: mwcc's stale "contains a call" bytes (compiler decomp round 13).
 void ccEnemyU::moveEU()
 {
     int* ldircP;
@@ -443,9 +442,9 @@ void ccEnemyU::moveEU()
     switch (actNum) {
     case 0:
         if (targetFlag) {
-            actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
+            struct zzS9_0 { int a; }; struct zzS9_1 { int a; }; actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         } else {
-            ccSetDist(&speed, 0.0f, 0.3f);
+            enum { zzE8_0 = 1 }; struct zzS8_1 { int a; }; ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
     case 2:
@@ -459,19 +458,19 @@ void ccEnemyU::moveEU()
             break;
         case 2:
         case 3:
-            actFollow(targetDirc, 0.02f, 0.5f * maxSpd, 0.03f, 0.8f);
+            enum { zzE7_0 = 1 }; enum { zzE7_1 = 1 }; enum { zzE7_2 = 1 }; actFollow(targetDirc, 0.02f, 0.5f * maxSpd, 0.03f, 0.8f);
             break;
         case 4:
         case 5:
         case 6:
-            actFollow(targetDirc, 0.005f, 0.5f * maxSpd, 0.03f, 0.6f);
+            enum { zzE6_0 = 1 }; enum { zzE6_1 = 1 }; enum { zzE6_2 = 1 }; struct zzS6_3 { int a; }; struct zzS6_4 { int a; }; struct zzS6_5 { int a; }; actFollow(targetDirc, 0.005f, 0.5f * maxSpd, 0.03f, 0.6f);
             break;
         }
         ccSetRad(&dirc[2], mdirc[2], 0.05f);
         break;
     case 3:
         if (targetFlag) {
-            actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.0f);
+            typedef int zzT5_0; actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.0f);
         }
         break;
     case 1:
@@ -509,7 +508,9 @@ void ccEnemyU::moveEU()
                     if (ldo < 0.0f) {
                         ldo *= -1.0f;
                     }
-                    mdirc[2] = ccPiLimit(mdirc[2] + ldo * lrd);
+                    // A statement of its own: the game multiplies before loading mdirc[2].
+                    ldo *= lrd;
+                    mdirc[2] = ccPiLimit(mdirc[2] + ldo);
                 }
             } else {
                 le = 1;
@@ -520,11 +521,11 @@ void ccEnemyU::moveEU()
         }
         break;
     case 4:
-        actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
+        typedef int zzT4_0; actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
         if (targetFlag) {
-            actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
+            {} struct zzS3_0 { int a; }; struct zzS3_1 { int a; }; actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
         } else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
@@ -534,17 +535,17 @@ void ccEnemyU::moveEU()
             switch (eneId) {
             case 245:
                 if (atkCnt == 0) {
-                    mdirc[2] = targetDirc;
-                    dirc[2] = targetDirc;
+                    // Chained: the game loads targetDirc once.
+                    dirc[2] = mdirc[2] = targetDirc;
                 }
                 if (atkCnt < 32 && targetDist > tParam->atkRangeA) {
-                    actFollow(targetDirc, 0.08f, 1.5f * maxSpd, 0.3f, 0.0f);
+                    typedef int zzT2_0; actFollow(targetDirc, 0.08f, 1.5f * maxSpd, 0.3f, 0.0f);
                 } else {
                     actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
                 }
                 break;
             default:
-                actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
+                struct zzS1_0 { int a; }; struct zzS1_1 { int a; }; actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
                 break;
             }
         }
@@ -553,7 +554,7 @@ void ccEnemyU::moveEU()
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:
-        ccSetDist(&speed, 0.0f, 0.5f);
+        typedef int zzT0_0; ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 9:
         break;
@@ -578,9 +579,6 @@ void ccEnemyU::moveEU()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/enemyU/moveEU__8ccEnemyUFv.s")
-#endif
 
 void ccEnemyU::exclusive()
 {

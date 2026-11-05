@@ -22,6 +22,14 @@
 
 class ccThStaffRollCtrl;
 
+static void ccTransCode2Name(unsigned char* outBuffer, unsigned char* inBuffer, int bufferSize);
+
+// Inline (the game's grp is v0 in its debug info). The name is ours.
+inline ccSRDataGrp* SRDataGrp(int n)
+{
+    return &g_srDataGrp[n];
+}
+
 class LINKELEMENT_T {  // size 0x210
 public:
     /* 0x000 */ ccSRData* data;
@@ -31,6 +39,8 @@ public:
     /* 0x1D8 */ int x;
     /* 0x1DC */ int y;
     /* 0x1E0 */ char convertBuffer[45];
+
+    LINKELEMENT_T* Next() { return next; }
 };
 typedef char check_size_LINKELEMENT_T[sizeof(LINKELEMENT_T) == 0x210 ? 1 : -1];
 
@@ -84,6 +94,15 @@ public:
     void DrawFix();
     void Except();
     void DrawBackShadow(ccMask*);
+
+    // Inline getters: the game reads these through inlines (the locals are v0
+    // in its debug info). The names are ours.
+    char* ViewBuffer() { return m_viewBuffer; }
+    char* StrBuild() { return m_strBuild; }
+    char* StrStop() { return m_strStop; }
+    char* StopFlgTbl() { return m_stopFlgTbl; }
+    LINKELEMENT_T* LinkRoot() { return m_linkRoot; }
+    float BackShadowAlpha() { return m_backShadowAlpha; }
 
     // Inline: the game's code sets both and keeps sysLayer when there is no
     // layer. The names are ours.
@@ -156,6 +175,9 @@ public:
     void _Fix();
     void _End();
     void _BGOnly();
+
+    // Inline getter (see ccThStaffRollLine). The name is ours.
+    char* LineBuffer() { return m_lineBuffer; }
 };
 typedef char check_size_ccThStaffRollCtrl[sizeof(ccThStaffRollCtrl) == 0x13e4 ? 1 : -1];
 
@@ -406,7 +428,7 @@ void ccThStaffRollCtrl::ChangePage(int n)
         m_exit = 1;
         return;
     }
-    grp = &g_srDataGrp[n];
+    grp = SRDataGrp(n);
     bgName = grp->bgName;
     m_maskBG->SetTex(SR_CCS_NAME, bgName, 1);
     m_bgTransparency = 0.0f;
@@ -481,7 +503,7 @@ void ccThStaffRollCtrl::_Random()
     int allStop;
 
     line = m_lineTbl;
-    lineBuffer = m_lineBuffer;
+    lineBuffer = LineBuffer();
     t = m_transparency;
     w = m_w;
     h = m_h;
@@ -679,7 +701,7 @@ INCLUDE_ASM("asm/nonmatchings/source/stfroll/_End__17ccThStaffRollCtrlFv.s")
 #endif
 
 #ifdef NON_MATCHING
-// Not matched yet.
+// 2 words: the game loads m_pageNum before m_pageIndex in the last-page test.
 void ccThStaffRollCtrl::_BGOnly()
 {
     float t;
@@ -708,7 +730,8 @@ void ccThStaffRollCtrl::_BGOnly()
         break;
     }
     maskBG = m_maskBG;
-    maskBG->transp = t;
+    // The member's old value: the game stores t only at the end.
+    maskBG->transp = m_bgTransparency;
     maskBG->SetTexPos(0, 0, 1);
     if (m_pageIndex == m_pageNum - 1) {
         maskBG->su = 512;
@@ -762,9 +785,9 @@ void ccThStaffRollLine::Draw(const char* str)
     int i;
 
     kanji = m_kanji;
-    stopFlgTbl = m_stopFlgTbl;
-    stopStrBuffer = m_strStop;
-    viewBuffer = m_viewBuffer;
+    stopFlgTbl = StopFlgTbl();
+    stopStrBuffer = StrStop();
+    viewBuffer = ViewBuffer();
     if (str) {
         memcpy(viewBuffer, str, 45);
         for (i = 0; i < 44; i++) {
@@ -837,8 +860,6 @@ void ccThStaffRollLine::ClearLink()
     m_linkRoot = 0;
 }
 
-#ifdef NON_MATCHING
-// Not matched yet.
 void ccThStaffRollLine::StopChar(int n)
 {
     char* tbl;
@@ -849,12 +870,17 @@ void ccThStaffRollLine::StopChar(int n)
     while (n--) {
         tblNum = 44;
         exitNum = tblNum;
-        tbl = m_stopFlgTbl;
-        while (exitNum--) {
-            index = abs(rand() % 44);
-            if (tbl[index] != 1) {
-                goto set;
+        tbl = StopFlgTbl();
+        // Tested at the top: the game's loop isn't rotated.
+        while (1) {
+            if (!exitNum--) {
+                break;
             }
+            index = abs(rand() % 44);
+            if (tbl[index] == 1) {
+                continue;
+            }
+            goto set;
         }
         for (index = 0; index < 44; index++) {
             if (tbl[index] == 0) {
@@ -865,12 +891,7 @@ void ccThStaffRollLine::StopChar(int n)
         tbl[index] = 1;
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/stfroll/StopChar__17ccThStaffRollLineFi.s")
-#endif
 
-#ifdef NON_MATCHING
-// Not matched yet.
 void ccThStaffRollLine::Build()
 {
     char* buffer;
@@ -882,10 +903,15 @@ void ccThStaffRollLine::Build()
     int index;
     char tmpBuffer[46];
 
-    buffer = m_strBuild;
-    link = m_linkRoot;
+    buffer = StrBuild();
+    link = LinkRoot();
     memset(buffer, 0, 45);
-    if (link) {
+    // An early return: the game branches into the loop test when there are
+    // links, and jumps out otherwise.
+    if (!link) {
+        return;
+    }
+    {
         while (link) {
             memset(tmpBuffer, 0, 46);
             data = link->data;
@@ -913,15 +939,12 @@ void ccThStaffRollLine::Build()
             x = index * 12;
             link->x = x;
             link->y = m_y;
-            link = link->next;
+            link = link->Next();
         }
         buffer[44] = 0;
         memcpy(m_strStop, buffer, 45);
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/stfroll/Build__17ccThStaffRollLineFv.s")
-#endif
 
 void ccThStaffRollLine::DrawFix()
 {
@@ -929,7 +952,7 @@ void ccThStaffRollLine::DrawFix()
     int x;
     int y;
 
-    link = m_linkRoot;
+    link = LinkRoot();
     while (link) {
         x = link->x - 262;
         y = link->y;
@@ -937,12 +960,10 @@ void ccThStaffRollLine::DrawFix()
         link->kanji.transp = m_transparency;
         link->kanji.Disp(link->convertBuffer, -1, 1.0f, 1.0f);
         link->kanji.SetColor(7);
-        link = link->next;
+        link = link->Next();
     }
 }
 
-#ifdef NON_MATCHING
-// Not matched yet.
 void ccThStaffRollLine::Except()
 {
     char* viewBuffer;
@@ -954,15 +975,15 @@ void ccThStaffRollLine::Except()
     char* orgnStrBuffer;
     unsigned char* a;
 
-    viewBuffer = m_viewBuffer;
-    link = m_linkRoot;
+    viewBuffer = ViewBuffer();
+    link = LinkRoot();
     orgnStrBuffer = m_strBuild;
     while (link) {
         data = link->data;
         if (link->x > 0 && link->x < 42) {
-            index = link->x / 6;
+            index = link->x / 12;
             bytes = strlen(data->str);
-            if (index + bytes >= 45) {
+            if (index + bytes > 44) {
                 bytes = 44 - index;
             }
             for (i = index; i < index + bytes; i++) {
@@ -972,15 +993,10 @@ void ccThStaffRollLine::Except()
                 }
             }
         }
-        link = link->next;
+        link = link->Next();
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/stfroll/Except__17ccThStaffRollLineFv.s")
-#endif
 
-#ifdef NON_MATCHING
-// Not matched yet.
 void ccThStaffRollLine::DrawBackShadow(ccMask*)
 {
     LINKELEMENT_T* link;
@@ -989,19 +1005,16 @@ void ccThStaffRollLine::DrawBackShadow(ccMask*)
     int y;
     float t;
 
-    link = m_linkRoot;
-    t = 0.5f * m_backShadowAlpha;
+    link = LinkRoot();
+    t = 0.5f * BackShadowAlpha();
     while (link) {
-        x = link->x - 261;
-        y = link->y + 1;
+        x = link->x;
+        y = link->y;
         kanji = &link->kanjiBack;
-        kanji->SetPos(x, y);
+        SetPosOf(kanji, x - 261, y + 1);
         kanji->transp = t;
         kanji->Disp(link->convertBuffer, -1, 1.0f, 1.0f);
         kanji->SetColor(15);
-        link = link->next;
+        link = link->Next();
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/stfroll/DrawBackShadow__17ccThStaffRollLineFP6ccMask.s")
-#endif
