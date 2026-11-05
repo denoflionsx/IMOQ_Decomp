@@ -3,6 +3,8 @@
 #ifndef MESSAGE_H
 #define MESSAGE_H
 
+#include "libvu0.h"
+
 class ccEvMsgData;
 class ccKanji;
 class ccLayer;
@@ -45,8 +47,24 @@ public:
     /* 0x190 */ int grpNum;
     /* 0x194 */ int msgNum;
 
+    ccMessage();
+    ~ccMessage();
+    void Disp();
+    void Close();
+    void CloseInstant();
+    void SetMsg(ccMsgData* m, char* n);
+    void Open(ccMsgData* m, char* n, int grp, int msgnum);
+    void Change(ccMsgData* m, char* n, int grp, int msgnum);
+    void SetMsg(ccEvMsgData* m, char* n);
     void Open(ccEvMsgData* m, char* n, int grp, int msgnum);
+    void Change(ccEvMsgData* m, char* n, int grp, int msgnum);
     int Check(int chk);
+    void DispMsg(ccMsgData* m, char* n);
+    void DispMsg(ccEvMsgData* m, char* n);
+    void SetInfo(char** mc);
+    void OpenInfo(char* m0, char* m1, char* m2, char* m3, int grp, int msgnum);
+    void ChangeInfo(char* m0, char* m1, char* m2, char* m3, int grp, int msgnum);
+    void DispInfo(char* m0, char* m1, char* m2, char* m3);
 };
 typedef char check_size_ccMessage[sizeof(ccMessage) == 0x198 ? 1 : -1];
 
@@ -58,6 +76,31 @@ public:
 };
 typedef char check_size_ccEvMsgData[sizeof(ccEvMsgData) == 0xc ? 1 : -1];
 
+class ccChar;
+class ccSprite;
+
+class ccChatMsg {  // size 0x1a0
+public:
+    /* 0x000 */ ccSprite *window;
+    /* 0x004 */ ccKanji *chat[4];
+    /* 0x014 */ char data[4][71];
+    /* 0x130 */ signed short cf[4];
+    /* 0x138 */ signed short cn[4];
+    /* 0x140 */ ccChar *chatChar[4];
+    /* 0x150 */ ccLayer *layer;
+    /* 0x160 */ sceVu0IVECTOR scope[4];
+
+    ccChatMsg();
+    ~ccChatMsg();
+    void Disp(int t);
+    void CheckScope();
+    int OpenChat(ccChar* c, char* m);
+    void CloseChat();
+    void DrawWindow(int h, int v, int n, int col, int a);
+};
+typedef char check_size_ccChatMsg[sizeof(ccChatMsg) == 0x1a0 ? 1 : -1];
+
 extern ccMessage* ccMsg;
+extern ccChatMsg* ccChat;
 
 #endif
