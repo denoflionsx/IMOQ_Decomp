@@ -2,12 +2,12 @@
 // Debug menus: items drawn with the debug font, and the menus that move the
 // cursor between them.
 
+#include "system/font.h"
 #include "system/sprite.h"
 #include "system/system.h"
 
 class ccChunkIndex;
 
-extern ccSprite* font;
 
 // Int parameters: the game converts both coordinates after loading them. The
 // name is ours.

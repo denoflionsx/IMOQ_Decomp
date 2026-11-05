@@ -166,19 +166,6 @@ public:
 };
 typedef char check_size_ccFSAAInfo[sizeof(ccFSAAInfo) == 0x10 ? 1 : -1];
 
-class ccDrawPacket {  // size 0x10
-public:
-    /* 0x00 */ ccDrawPacket *next;
-    /* 0x04 */ ccDrawPacketTag *searchTop;
-    /* 0x08 */ ccDrawPacketTag *workTop;
-    /* 0x0C */ ccDrawPacketTag *workEnd;
-
-    void Init(int size);
-    static void UnifyFreeWorkAll();
-    static ccDrawPacketTag* delGrpTbl[64];
-};
-typedef char check_size_ccDrawPacket[sizeof(ccDrawPacket) == 0x10 ? 1 : -1];
-
 class ccSystem {  // size 0xe40
 public:
     /* 0x00 */ int frameRate;
