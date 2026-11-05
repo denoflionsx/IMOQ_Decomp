@@ -267,9 +267,19 @@ void Acces_control::ResetData()
     KillFlg = 0;
 }
 
-#ifdef NON_MATCHING
-// The game spills the new layer to the stack and colors this and the
-// count the other way round.
+// Inline, taking the sprite first: the game colors the sprite before the
+// value. The names are ours (as in webnews).
+inline void SetLayer(ccSprite* s, ccLayer* l)
+{
+    s->layer = l;
+}
+inline void SetColorOf(ccSprite* s, int n)
+{
+    s->SetColor(n);
+}
+
+// The new layer's this is in a stack slot because ccLayer's member
+// ccDrawPacketCtrl has a destructor (system/syslayer.h).
 void Acces_control::SetData()
 {
     int m;
@@ -278,21 +288,18 @@ void Acces_control::SetData()
     mask = new ccMask(2, 0);
     scrmask = new ccMask(3, 0);
     for (m = 0; m < WallNumber + 2; m++) {
-        kanji[m].layer = layer;
-        kanji[m].SetColor(7);
+        SetLayer(&kanji[m], layer);
+        SetColorOf(&kanji[m], 7);
     }
     ScrLayer = new ccLayer(0x81, 0);
     SetViewFrame(ScrLayer, laysize.x, laysize.y, laysize.wid, laysize.hi, 1.0f);
-    mask->layer = layer;
+    SetLayer(mask, layer);
     mask->SetTex("xddesk01", "TEX_xddcurs1", 1);
     mask->SetTexPos(13, 0, 1);
     mask->SetSize(14, 11);
-    scrmask->layer = ScrLayer;
+    SetLayer(scrmask, ScrLayer);
     scrmask->SetTex("xddesk01", "TEX_xddcurs1", 1);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/acces/SetData__13Acces_controlFv.s")
-#endif
 
 #ifdef NON_MATCHING
 // Scheduling: the game loads 1.0f and the aspect after the two divisions.

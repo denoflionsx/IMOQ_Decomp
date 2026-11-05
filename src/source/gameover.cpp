@@ -42,9 +42,8 @@ static void ccThGameOverDelete(void* data)
     delete noiz;
 }
 
-#ifdef NON_MATCHING
-// Matches except that the game's inlined ccLayer constructor keeps its this
-// in a stack slot (sw/lw 0x6C(sp)), which also makes the frame 0x10 larger.
+// The inlined ccLayer constructor keeps its this in a stack slot (sw/lw
+// 0x6C(sp)) because ccLayer's member ccDrawPacketCtrl has a destructor.
 void ccThGameOver(ccTscb* tscb)
 {
     ccGameOverNoise* GOnoiz;
@@ -93,9 +92,6 @@ void ccThGameOver(ccTscb* tscb)
     tscb->mask &= ~1;
     ccOpenGameOverMenu();
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/gameover/ccThGameOver__FP6ccTscb.s")
-#endif
 
 unsigned char ccGameOverNoise::Main()
 {

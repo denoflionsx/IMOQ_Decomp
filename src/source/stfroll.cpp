@@ -34,6 +34,28 @@ public:
 };
 typedef char check_size_LINKELEMENT_T[sizeof(LINKELEMENT_T) == 0x210 ? 1 : -1];
 
+// Inline, taking the sprite first: the game loads the sprite before the
+// value and colors it first. The names are ours.
+inline void SetKanjiLayer(ccSprite* k, ccLayer* l)
+{
+    k->layer = l;
+}
+inline void SetKanjiKt(ccKanji* k, short kt)
+{
+    k->kt = kt;
+}
+inline void SetKanjiTransp(ccSprite* k, float t)
+{
+    k->transp = t;
+}
+// Inline, with int coordinates: the game loads both and converts each one at
+// its store. The name is ours.
+inline void SetPosOf(ccSprite* s, int x, int y)
+{
+    s->dx = x;
+    s->dy = y;
+}
+
 class ccThStaffRollLine {  // size 0x104
 public:
     /* 0x000 */ ccKanji* m_kanji;
@@ -70,12 +92,12 @@ public:
         if (!l) {
             l = &sysLayer;
         }
-        m_kanji->layer = l;
+        SetKanjiLayer(m_kanji, l);
         m_setLayer = l;
     }
     void SetKt(short kt)
     {
-        m_kanji->kt = kt;
+        SetKanjiKt(m_kanji, kt);
     }
     unsigned char IsAllStop()
     {
@@ -250,9 +272,16 @@ void ccThStaffRoll(void* data)
     }
 }
 
-#ifdef NON_MATCHING
-// Not matched yet: the game keeps this on the stack (a member array with
-// destructors) and spills the new layer.
+// Inline, taking the layer last: inline arguments are bound right to left,
+// so the game loads the layer before the constants. The name is ours.
+inline void SetFrameOf(float x, float y, float w, float h, float cx, float cy, float ax, float ay, ccLayer* l)
+{
+    l->view->SetFrame(x, y, w, h, cx, cy, ax, ay);
+}
+
+// this is on the stack because m_lineTbl has destructors; the new layer's
+// this is on the stack because ccLayer's member ccDrawPacketCtrl has a
+// destructor (system/syslayer.h).
 ccThStaffRollCtrl::ccThStaffRollCtrl()
 {
     int i;
@@ -264,7 +293,7 @@ ccThStaffRollCtrl::ccThStaffRollCtrl()
     srand(ccSys->count);
     lineTbl = m_lineTbl;
     m_layer = new ccLayer(0xC8, 0);
-    m_layer->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+    SetFrameOf(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f, m_layer);
     for (i = 0; i < 19; i++) {
         lineTbl->SetLayer(m_layer);
         lineTbl->m_setCtrl = this;
@@ -278,7 +307,11 @@ ccThStaffRollCtrl::ccThStaffRollCtrl()
     grp = g_srDataGrp;
     m_pageNum = 0;
     m_pageIndex = 0;
-    while (grp->data || grp->dataNum || grp->bgName) {
+    // Tested at the top: the game's loop isn't rotated.
+    while (1) {
+        if (!grp->data && !grp->dataNum && !grp->bgName) {
+            break;
+        }
         m_pageNum++;
         grp++;
     }
@@ -297,11 +330,8 @@ ccThStaffRollCtrl::ccThStaffRollCtrl()
     if (m_stopNumRate == 0) {
         m_stopNumRate = 1;
     }
-    m_stopTimeRate = SR_RND_FADEIN_TIME / 11;
+    m_stopTimeRate = SR_RND_FADEIN_TIME / 44;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/stfroll/__ct__17ccThStaffRollCtrlFv.s")
-#endif
 
 ccThStaffRollCtrl::~ccThStaffRollCtrl()
 {
@@ -703,8 +733,6 @@ void ccThStaffRollCtrl::_BGOnly()
 INCLUDE_ASM("asm/nonmatchings/source/stfroll/_BGOnly__17ccThStaffRollCtrlFv.s")
 #endif
 
-#ifdef NON_MATCHING
-// Registers: the game loads the kanji pointer before the constant 3.
 ccThStaffRollLine::ccThStaffRollLine()
 {
     m_x = 0;
@@ -718,9 +746,6 @@ ccThStaffRollLine::ccThStaffRollLine()
     m_lineIndex = 0;
     m_backShadowAlpha = 0.0f;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/stfroll/__ct__17ccThStaffRollLineFv.s")
-#endif
 
 ccThStaffRollLine::~ccThStaffRollLine()
 {
@@ -728,8 +753,6 @@ ccThStaffRollLine::~ccThStaffRollLine()
     ClearLink();
 }
 
-#ifdef NON_MATCHING
-// Not matched yet: SetColor's registers.
 void ccThStaffRollLine::Draw(const char* str)
 {
     ccKanji* kanji;
@@ -755,20 +778,15 @@ void ccThStaffRollLine::Draw(const char* str)
             }
         }
     }
-    kanji->SetPos(m_x, m_y);
+    SetPosOf(kanji, m_x, m_y);
     kanji->transp = m_transparency;
     kanji->Disp(viewBuffer, -1, 1.0f, 1.0f);
     kanji->SetColor(7);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/stfroll/Draw__17ccThStaffRollLineFPCc.s")
-#endif
 
-#ifdef NON_MATCHING
-// Registers: the game keeps 1.0f in v0 and the kanji in v1.
 void ccThStaffRollLine::Init()
 {
-    m_kanji->transp = m_transparency = 1.0f;
+    SetKanjiTransp(m_kanji, m_transparency = 1.0f);
     ClearLink();
     memset(m_viewBuffer, 0, 45);
     memset(m_strBuild, 0, 45);
@@ -776,9 +794,6 @@ void ccThStaffRollLine::Init()
     memset(m_stopFlgTbl, 0, 44);
     memset(m_strFix, 0, 45);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/stfroll/Init__17ccThStaffRollLineFv.s")
-#endif
 
 #ifdef NON_MATCHING
 // Registers: the game keeps 3 in v1 and the layer in a0.
