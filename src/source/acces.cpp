@@ -528,7 +528,22 @@ void Acces_control::PhantomDrawBack()
 }
 
 #ifdef NON_MATCHING
-// Not matched yet.
+// 4 words: Temp and moveY get f4/f2 the other way round. The webnews shape
+// (Div, pointer-first setters, moveY = (Temp = ...) / ...) fixes the rest.
+inline void SetScale(ccSprite* s, float w, float h)
+{
+    s->sx = w;
+    s->sy = h;
+}
+inline void SetTexSize(ccSprite* s, int u, int v)
+{
+    s->su = u;
+    s->sv = v;
+}
+inline float Div(float a, float b)
+{
+    return a / b;
+}
 void Acces_control::SetLength()
 {
     float h;
@@ -539,20 +554,17 @@ void Acces_control::SetLength()
     float moveY;
     float Len;
 
+    T = Div(Numremit << 4, WallNumber << 4);
     h = scrsize.hi;
-    T = (float)(Numremit << 4) / (float)(WallNumber << 4);
-    Len = h * T;
-    if (Len > h) {
-        Len = h;
+    Len = scrsize.hi * T;
+    if (Len > scrsize.hi) {
+        Len = scrsize.hi;
     }
     scrmask->SetTexPos(0, 23, 1);
-    scrmask->su = 7;
-    scrmask->sv = 7;
-    scrmask->sx = scrsize.wid;
-    scrmask->sy = Len;
+    SetTexSize(scrmask, 7, 7);
+    SetScale(scrmask, scrsize.wid, Len);
     x = laysize.wid - scrsize.wid;
-    Temp = scrsize.hi - Len;
-    moveY = Temp / (float)(WallNumber - Numremit);
+    moveY = (Temp = scrsize.hi - Len) / (WallNumber - Numremit);
     if (MinMax == WallNumber - Numremit) {
         y = scrsize.y + Temp;
     } else {
@@ -561,10 +573,8 @@ void Acces_control::SetLength()
     scrmask->SetPos(x, y);
     scrmask->MakePacket(0, 1);
     scrmask->SetTexPos(0, 23, 1);
-    scrmask->su = 7;
-    scrmask->sv = 7;
-    scrmask->sx = laysize.wid - 21.0f;
-    scrmask->sy = 2.0f;
+    SetTexSize(scrmask, 7, 7);
+    SetScale(scrmask, laysize.wid - 21.0f, 2.0f);
     scrmask->SetPos(12.0f, 135.0f);
     scrmask->MakePacket(0, 1);
 }
@@ -572,18 +582,15 @@ void Acces_control::SetLength()
 INCLUDE_ASM("asm/nonmatchings/source/acces/SetLength__13Acces_controlFv.s")
 #endif
 
-#ifdef NON_MATCHING
-// Not matched yet; the debug info also has an unused-looking local, counter.
 void Acces_control::WriteList()
 {
     int counter;
-    int n;
+    int n = 0;
     char colortitle[34] = "";
     char colorfrom[20] = "";
     int csr;
     WallData** theIterator;
 
-    n = 0;
     csr = 0;
     strcpy(colortitle, "#G");
     strcpy(colorfrom, "#G");
@@ -591,14 +598,13 @@ void Acces_control::WriteList()
         TempWall = *theIterator;
         if (listNO == n + MinMax) {
             strcat(colortitle, TempWall->title);
-            csr = n * 17;
-            kanji[n].SetPos(32.0f, csr + 3);
+            kanji[n].SetPos(32.0f, n * 17 + 3);
             kanji[n].Disp(colortitle, -1, 1.0f, 1.0f);
-            csr += 7;
+            csr = n * 17 + 7;
             kanji[WallNumber].SetPos(18.0f, 165.0f);
             kanji[WallNumber].Disp(TempWall->comment, -1, 1.0f, 1.0f);
-            kanji[WallNumber + 1].SetPos(18.0f, 186.0f);
-            kanji[WallNumber + 1].Disp(ccKanjiStrSeparate(TempWall->comment, 1), -1, 1.0f, 1.0f);
+            (kanji + WallNumber)[1].SetPos(18.0f, 186.0f);
+            (kanji + WallNumber)[1].Disp(ccKanjiStrSeparate(TempWall->comment, 1), -1, 1.0f, 1.0f);
         } else {
             kanji[n].SetPos(32.0f, n * 17 + 3);
             kanji[n].Disp(TempWall->title, -1, 1.0f, 1.0f);
@@ -610,9 +616,6 @@ void Acces_control::WriteList()
     }
     TimeAlphaCurDraw(20, csr + 3, 0);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/acces/WriteList__13Acces_controlFv.s")
-#endif
 
 void Acces_control::ListMove()
 {
