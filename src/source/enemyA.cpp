@@ -307,9 +307,8 @@ void ccEnemyA::think()
     defaultThink();
 }
 
-#ifdef NON_MATCHING
-// Matches except for the float arguments' load order: mwcc's stale
-// "contains a call" bytes.
+// The knobs give the game's float load order (compiler decomp, answers
+// round 12).
 void ccEnemyA::action()
 {
     int le;
@@ -340,7 +339,7 @@ void ccEnemyA::action()
             anmNum = 7;
         }
         if (targetFlag) {
-            actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
+            typedef int zzT4_0; typedef int zzT4_1; actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
         }
         break;
     case 1:
@@ -389,11 +388,11 @@ void ccEnemyA::action()
         if (actCnt == 0) {
             anmNum = 7;
         }
-        actFollow(baseDirc, 0.01f, 0.6f * maxSpd, 0.06f, 0.0f);
+        struct zzS3_0 { int a; }; struct zzS3_1 { int a; }; actFollow(baseDirc, 0.01f, 0.6f * maxSpd, 0.06f, 0.0f);
         break;
     case 5:
         if (targetFlag) {
-            actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
+            {} struct zzS2_0 { int a; }; actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         } else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
@@ -408,7 +407,7 @@ void ccEnemyA::action()
             }
         }
         if (targetFlag) {
-            actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
+            struct zzS1_0 { int a; }; struct zzS1_1 { int a; }; actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
         break;
     case 7:
@@ -418,7 +417,7 @@ void ccEnemyA::action()
         if (anmFlag) {
             actionFlag = 1;
         }
-        ccSetDist(&speed, 0.0f, 0.5f);
+        enum { zzE0_0 = 1 }; ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:
         if (actCnt == 0) {
@@ -435,9 +434,6 @@ void ccEnemyA::action()
         moveFlag = 0;
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/enemyA/action__8ccEnemyAFv.s")
-#endif
 
 void ccEnemyA::exclusive()
 {
