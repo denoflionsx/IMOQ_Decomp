@@ -196,10 +196,13 @@ void ccDamUprStr::ResetAll()
     }
 }
 
-#ifdef NON_MATCHING
-// Registers differ: the game colors the list pointer last (s3). Declaring
-// nowl last fixes it but breaks the debug info's local order. The delete
-// path's null check also lands on its own branch in the game.
+// Inline: the list entry comes back as an inline function's value, which the
+// game colors after every local (s3). The name is ours.
+static inline ccDamUprStr* DamUprOf(ccList2* l)
+{
+    return (ccDamUprStr*)l;
+}
+
 void ccDamUprStr::CtrlAll()
 {
     ccList2* nowl;
@@ -217,13 +220,14 @@ void ccDamUprStr::CtrlAll()
 
     for (nowl = root.next; nowl != &root; nowl = nextl) {
         nextl = nowl->next;
-        damupr = (ccDamUprStr*)nowl;
+        damupr = DamUprOf(nowl);
         if (!damupr->ch) {
             continue;
         }
         if (ccCheckTarget(damupr->ch) == 0) {
             if (damupr->uproll.lineNum == 0) {
                 delete damupr;
+                damupr = 0;
                 continue;
             }
         } else {
@@ -278,9 +282,6 @@ void ccDamUprStr::CtrlAll()
         damupr->uproll.Ctrl();
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/uprollstr/CtrlAll__11ccDamUprStrFv.s")
-#endif
 
 void ccDamUprStr::DrawAll()
 {
