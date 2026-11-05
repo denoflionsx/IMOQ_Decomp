@@ -102,6 +102,8 @@ public:
     /* 0x234 */ ccChar *dummyTarget;
     /* 0x238 */ int itemNum;
     /* 0x23C */ int trapNum;
+
+    int CheckMenuType();
 };
 typedef char check_size_ccMenuCtrl[sizeof(ccMenuCtrl) == 0x240 ? 1 : -1];
 

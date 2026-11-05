@@ -52,5 +52,7 @@ extern HIT_RESULT hitResultNearest;
 
 void initHitCheck1();
 float ccHitCheckLM2(float* sp, float* ep, unsigned int mask);
+float ccHitCheckLM(float* sp, float* ep, unsigned int mask);
+float ccModelHitCheckQZ(float* mp, float* pos, float r, unsigned int mask, int f);
 
 #endif

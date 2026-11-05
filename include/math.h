@@ -15,6 +15,7 @@ float sinf(float x);
 float sqrtf(float x);
 float cosf(float x);
 float tanf(float x);
+float fmodf(float x, float y);
 #ifdef __cplusplus
 }
 #endif

@@ -1,4 +1,4 @@
-// The game camera (source/camera.cpp). Only what other files use so far.
+// The game camera (source/camera.cpp).
 #ifndef CAMERA_H
 #define CAMERA_H
 
@@ -38,6 +38,20 @@ void cameraSetView(float* view, int id);
 void cameraSet();
 void cameraSetManual(float* pos);
 void cameraSetEyeLevel(float* pos, float* rot);
+void cameraInit(int type);
+void cameraMain();
+void setCameraCtrlType(int n);
+void cameraSetRot(float* rot, int id);
+void cameraPosCalc(float* target, CAMERA* cam);
+void cameraParamChange(float* view, float* pos);
+void cameraShockAbsorber();
+void cameraShake(int power, int cycle, int time, int dirc);
+unsigned char checkCameraShakeRange(float* pos);
+void cameraSoftReset();
+void cameraSoftResetParam(short dz, short dx, float dist);
+void ccTransPosW2CZW(float* np, float* bp, float dist);
+void ccThCamera(void* data);
+void ccThCameraDelete(void*);
 
 extern short camTypeLock;
 extern short camID;
