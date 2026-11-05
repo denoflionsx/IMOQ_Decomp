@@ -170,6 +170,8 @@ public:
     void SetBaseParam(ccGimmickParam* b);
     void SetBaseParam(ccNpcParam* b);
     int Draw();
+    int CalcBattleDamage(ccChar* t, int s, float mag, int h);
+    void EntryAffect(ccChar* ch, short t, short p0, short p1, short p2);
 };
 
 class ccCharHit {  // size 0x50
