@@ -97,6 +97,7 @@ public:
 
     ccEntryObj* entryObject(ccEntryParam* ep);
     void deleteEventEntry(ccEntryParam* ep);
+    void entryCircleObject(ccEntryObj* obj);
 };
 typedef char check_size_ccEntryCtrl[sizeof(ccEntryCtrl) == 0x40 ? 1 : -1];
 
