@@ -357,7 +357,7 @@ segments:
       - [0x2484F0, rodata, system/sysframe]
       - [0x248570, rodata, system/syspcm]
       - [0x248580, rodata, system/system]
-      - [0x2485F8, rodata, mw/runtime]
+      - [0x2485E0, rodata, mw/runtime]
       - [0x248710, rodata, msl/iostream]
       - [0x248800, rodata, sdk/sceGsSetDefDispEnv]
       - [0x248838, rodata, sdk/sceGsPutDrawEnv]

@@ -197,9 +197,15 @@ class Layout:
                  for a in sorted({s['addr'] for s in msyms if s['type'] == 'section' and s['name'] == '.text'})
                  if a not in debug_lo]
         extra += [(0x10B624, 'mw/runtime'), (0x169B00, 'source/dtmenu')]
+        # The CodeWarrior runtime library (MSLGCC_PS2.LIB, no debug info) linked
+        # after system.o carries its own std::exception RTTI and name string in
+        # .rodata; nothing in system.cpp's code refers to them.
+        extra_vars = {'mw/runtime': [s['addr'] for s in msyms
+                                     if s['name'] in ('__RTTI__Q23std9exception', 'lit196')
+                                     or s['addr'] == 0x3485E0]}
         for a, n in sorted(extra):
             i = next(i for i, o in enumerate(objs) if o['sec'] != 'main' or (o['text'] and o['text'][0] > a))
-            objs.insert(i, {'name': n, 'sec': 'main', 'text': (a, a), 'vars': [], 'cus': []})
+            objs.insert(i, {'name': n, 'sec': 'main', 'text': (a, a), 'vars': extra_vars.get(n, []), 'cus': []})
         # Text of every object runs to the start of the next one. An overlay's first
         # object also takes the alignment padding after the header.
         for sec in ['main'] + OVERLAYS:
