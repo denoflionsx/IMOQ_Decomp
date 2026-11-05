@@ -21,3 +21,9 @@ ccCalcTagPosChar__FP6ccCharRA4_iPfi = 0x0051A500;
 // SetTLBHandler's TLB table words that fall inside calc's static mt array; the
 // split names them after mt, which is local in the compiled file.
 mt = 0x003FF400;
+ccSetGroundHeight__Fff = 0x0059B8D0;
+ccTransPosFW2LW__FPfPf = 0x0059B9C0;
+ccTransPosP2W__FPfPf = 0x0059B980;
+ccTransPosW2M__FPfPf = 0x0059B900;
+checkPartyAnnihilation__Fv = 0x0059D080;
+plw = 0x007302E0;

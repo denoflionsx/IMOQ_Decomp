@@ -10,6 +10,8 @@ class ccChunkIndex;
 class ccLayer;
 class ccObj;
 
+class ccCamChunk;
+
 class ccCam {  // size 0x50
 public:
     /* 0x00 */ ccChunkIndex *index;
@@ -17,6 +19,11 @@ public:
     /* 0x08 */ ccObj *parent;
     /* 0x0C */ float viewRange;
     /* 0x10 */ sceVu0FVECTOR matrix[4];
+
+    // Inline: the game's code calls only Init.
+    ccCam() { Init(0); }
+    void Init(ccCamChunk* chunk);
+    void SetMatrix_PosTarget(float* pos, float* target);
 };
 typedef char check_size_ccCam[sizeof(ccCam) == 0x50 ? 1 : -1];
 
