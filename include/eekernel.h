@@ -53,6 +53,11 @@ int AddDmacHandler(int channel, int (*handler)(int), int next);
 int RemoveDmacHandler(int channel, int hid);
 int EnableDmac(int channel);
 int DisableDmac(int channel);
+int iEnableDmac(int channel);
+int iDisableDmac(int channel);
+void iFlushCache(int operation);
+int AddIntcHandler(int cause, int (*handler)(int), int next);
+int EnableIntc(int cause);
 #ifdef __cplusplus
 }
 #endif

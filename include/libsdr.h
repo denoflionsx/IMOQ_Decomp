@@ -6,6 +6,7 @@
 extern "C" {
 #endif
 int sceSdRemote(int arg, int func, ...);
+int sceSdRemoteInit(void);
 #ifdef __cplusplus
 }
 #endif

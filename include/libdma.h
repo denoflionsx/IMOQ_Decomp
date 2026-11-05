@@ -19,6 +19,7 @@ extern "C" {
 #endif
 sceDmaChan* sceDmaGetChan(int id);
 void sceDmaSend(sceDmaChan* d, void* tag);
+int sceDmaReset(int mode);
 #ifdef __cplusplus
 }
 #endif
