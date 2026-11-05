@@ -81,6 +81,7 @@ class ccStreamReader : public ccRingBufferTh {  // size 0x40
 public:
     ccStreamReader();
     ~ccStreamReader();
+    void SetStreamBuffer(void* adrs, int bsize, short bnum, short (*check)(), short flag);
 };
 typedef char check_size_ccStreamReader[sizeof(ccStreamReader) == 0x40 ? 1 : -1];
 

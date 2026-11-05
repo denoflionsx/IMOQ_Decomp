@@ -20,6 +20,9 @@ public:
     /* 0x017 */ unsigned char gameStart;
     /* 0x018 */ int fieldNum;
     /* 0x01C */ unsigned char rest[0x134];
+
+    void strSeInit(int code);
+    void strSeEnd();
 };
 typedef char check_size_ccSound[sizeof(ccSound) == 0x150 ? 1 : -1];
 
