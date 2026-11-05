@@ -431,8 +431,18 @@ void Audio_control::DelData()
     }
 }
 
-#ifdef NON_MATCHING
-// 8/86: operand order of the bit-list address add (sll v0 / addu a0,v0,v1).
+// Inlines returning one bit of a save-data list. Through the inline, the
+// game loads saveData before the index and the result goes to a temp, so Flg
+// is v0 in its debug info. The names are ours.
+static inline int BgmOn(ccSaveData* sd, int no)
+{
+    return *(no / 32 + sd->dtBgmList) & (1 << (no % 32));
+}
+static inline int StrOn(ccSaveData* sd, int no)
+{
+    return *(no / 32 + sd->dtStrList) & (1 << (no % 32));
+}
+
 void Audio_control::AddWaveList()
 {
     int Flg;
@@ -443,7 +453,7 @@ void Audio_control::AddWaveList()
         if (strncmp(Wave[checkListNo].title, "NULL", 5) == 0) {
             break;
         }
-        Flg = *(checkListNo / 32 + saveData->dtBgmList) & (1 << (checkListNo % 32));
+        Flg = BgmOn(saveData, checkListNo);
         if (checkListNo < MAX_WAVE_NUM && Flg) {
             WaveList.push_back(&Wave[checkListNo]);
             WaveNumber = WaveList.size();
@@ -453,12 +463,7 @@ void Audio_control::AddWaveList()
     WaveList.push_back(&Wave[MAX_WAVE_NUM]);
     WaveNumber = WaveList.size();
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/audio/AddWaveList__13Audio_controlFv.s")
-#endif
 
-#ifdef NON_MATCHING
-// 10/111: the same address-add operand order as AddWaveList.
 void Audio_control::AddStrList()
 {
     int Flg;
@@ -470,7 +475,7 @@ void Audio_control::AddStrList()
         if (strncmp(Stream[checkListNo].name, "NULL", 5) == 0) {
             break;
         }
-        Flg = *(checkListNo / 32 + saveData->dtStrList) & (1 << (checkListNo % 32));
+        Flg = StrOn(saveData, checkListNo);
         if (Flg) {
             StrList.push_back(&Stream[checkListNo]);
             StrNumber = StrList.size();
@@ -480,7 +485,7 @@ void Audio_control::AddStrList()
                 StrNum = 2;
             } else if (checkListNo < StreamListNum[2]) {
                 StrNum = 3;
-            } else if (!(checkListNo < StreamListNum[2])) {
+            } else if (StreamListNum[2] <= checkListNo) {
                 StrNum = 4;
             }
             StrNumList.push_back(StrNum);
@@ -488,9 +493,6 @@ void Audio_control::AddStrList()
         checkListNo++;
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/audio/AddStrList__13Audio_controlFv.s")
-#endif
 
 int Audio_control::SelectMode()
 {

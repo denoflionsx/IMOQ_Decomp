@@ -331,8 +331,13 @@ void Acces_control::DelData()
     }
 }
 
-#ifdef NON_MATCHING
-// Not matched yet.
+// Inline returning one bit of the wallpaper list (as audio's BgmOn). The name
+// is ours.
+static inline int WallOn(ccSaveData* sd, int no)
+{
+    return *(no / 32 + sd->dtWallpaperList) & (1 << (no % 32));
+}
+
 void Acces_control::AddWallList()
 {
     int Flg;
@@ -341,9 +346,12 @@ void Acces_control::AddWallList()
 
     checkListNo = 0;
     ListNo = 0;
-    while (strncmp(WallTbl[checkListNo].title, "NULL", 5) != 0) {
+    for (;;) {
+        if (strncmp(WallTbl[checkListNo].title, "NULL", 5) == 0) {
+            break;
+        }
         if (checkListNo != ORIGINAL_WALL_1 && checkListNo != ORIGINAL_WALL_2 && checkListNo != ORIGINAL_WALL_3) {
-            Flg = saveData->dtWallpaperList[ListNo / 32] & (1 << (ListNo % 32));
+            Flg = WallOn(saveData, ListNo);
             if (Flg) {
                 wallList.push_back(&WallTbl[checkListNo]);
                 WallNumber = wallList.size();
@@ -359,9 +367,6 @@ void Acces_control::AddWallList()
     wallList.push_back(&WallTbl[ORIGINAL_WALL_3]);
     WallNumber = wallList.size();
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/acces/AddWallList__13Acces_controlFv.s")
-#endif
 
 void Acces_control::WallList()
 {
