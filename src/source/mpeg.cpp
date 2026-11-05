@@ -528,8 +528,6 @@ static inline VoTag* voBufGetTag(VoBuf* f)
     return voBufIsEmpty(f) ? 0 : f->tag + (f->write - f->count + f->size) % f->size;
 }
 
-#ifdef NON_MATCHING
-// 12/253: scheduling in the tag loop
 void setImageTag(unsigned int* tags, void* image, int index, int image_w, int image_h)
 {
     unsigned int dbp;
@@ -541,8 +539,8 @@ void setImageTag(unsigned int* tags, void* image, int index, int image_w, int im
     unsigned int rrw;
     unsigned int rrh;
     unsigned int xdir;
-    int mbx;
-    int mby;
+    int mbx = image_w >> 4;
+    int mby = image_h >> 4;
     int i;
     int j;
     sceGifPacket packet;
@@ -551,25 +549,32 @@ void setImageTag(unsigned int* tags, void* image, int index, int image_w, int im
     unsigned long* tag;
     int spos[4];
 
-    mbx = image_w >> 4;
-    mby = image_h >> 4;
     sceGifPkInit(&packet, (u_long128*)UncAddr(DmaAddr(tags)));
     sceGifPkReset(&packet);
     dbp = ccSys->buffEndAdrs;
     if (index == 0) {
+        dbw = 12;
+        dpsm = 0;
+        dir = 0;
+        dsax = 0;
+        dsay = 0;
+        rrw = 16;
+        rrh = 16;
+        xdir = 0;
         sceGifPkCnt(&packet, 0, 0, 0);
         sceGifPkOpenGifTag(&packet, *(u_long128*)giftag);
-        sceGifPkAddGsAD(&packet, 0x50, ((unsigned long)dbp << 32) | ((unsigned long)0xC0000 << 32));
-        sceGifPkAddGsAD(&packet, 0x52, 16 | ((unsigned long)16 << 32));
+        sceGifPkAddGsAD(&packet, 0x50, (unsigned long)0 | ((unsigned long)0 << 16) | ((unsigned long)0 << 24) |
+                                           ((unsigned long)dbp << 32) | ((unsigned long)dbw << 48) | ((unsigned long)dpsm << 56));
+        sceGifPkAddGsAD(&packet, 0x52, (unsigned long)rrw | ((unsigned long)rrh << 32));
         sceGifPkCloseGifTag(&packet);
         for (i = 0; i < mbx; i++) {
             for (j = 0; j < mby; j++) {
                 sceGifPkCnt(&packet, 0, 0, 0);
                 sceGifPkOpenGifTag(&packet, *(u_long128*)giftag);
                 sceGifPkAddGsAD(&packet, 0x51,
-                                ((unsigned long)(unsigned int)(i * 16) << 32) |
-                                    ((unsigned long)(unsigned int)(j * 16) << 48));
-                sceGifPkAddGsAD(&packet, 0x53, 0);
+                                (unsigned long)0 | ((unsigned long)0 << 16) | ((unsigned long)(16 * i + dsax) << 32) |
+                                    ((unsigned long)(16 * j + dsay) << 48) | ((unsigned long)0 << 59));
+                sceGifPkAddGsAD(&packet, 0x53, (unsigned long)xdir);
                 sceGifPkCloseGifTag(&packet);
                 tag = (unsigned long*)sceGifPkReserve(&packet, 4);
                 tag[0] = 0x40 | ((unsigned long)0x8000000 << 32);
@@ -598,9 +603,6 @@ void setImageTag(unsigned int* tags, void* image, int index, int image_w, int im
     sceGifPkCloseGifTag(&packet);
     sceGifPkTerminate(&packet);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/mpeg/setImageTag__FPUiPviii.s")
-#endif
 
 int vblankHandler()
 {
