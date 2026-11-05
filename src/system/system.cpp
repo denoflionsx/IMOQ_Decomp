@@ -1,5 +1,27 @@
 // The system object: hardware and library setup, the frame loop, display
 // modes and double buffering.
+//
+// As in the game, this is one compile that includes the other system files
+// first (the game's debug info has one file-level unit for all of main
+// 0x100370-0x10B624). Their functions, data and vtables come out of this
+// object in that order, and -inline auto lets later files inline earlier
+// files' functions.
+#include "system/sysmem.cpp"
+#include "system/sysdebug.cpp"
+#include "system/syshelper.cpp"
+#include "system/syspad.cpp"
+#include "system/sysframe.cpp"
+#include "system/sysdl.cpp"
+#include "system/sysblt.cpp"
+#include "system/sysview.cpp"
+#include "system/sysdrawenv.cpp"
+// The game calls EigenVec2Mat from m2a: sysaxis.cpp has no auto-inlining.
+#pragma auto_inline off
+#include "system/sysaxis.cpp"
+#pragma auto_inline reset
+#include "system/syslayer.cpp"
+#include "system/syspcm.cpp"
+
 #include "cchalt.h"
 #include "eekernel.h"
 #include "include_asm.h"
@@ -53,10 +75,6 @@ struct ccIntcEntry {
 
 extern unsigned int ccInitDL_dsmS[];
 extern unsigned int ccInitDL_dsmE[];
-extern unsigned char padDeviceFlag;  // system/syspad.cpp
-
-extern ccPcmSound sysPcmSound;
-
 static void ccRefrashDL();
 
 float ccDefAmbientColor[4] = {0.35f, 0.35f, 0.35f, 0.0f};
@@ -71,10 +89,6 @@ const unsigned long alphaBlendTbl[9] = {
     0x44, 0x48, 0x42, 0x09, 0x09, 0x8000000064, 0x8000000068, 0x8000000062, 0x8000000064,
 };
 
-float clipx = 320.0f;
-float clipy = 240.0f;
-unsigned char ccPad::actuaterSw = 1;
-ccPcmSound* ccPcmSound::active = &sysPcmSound;
 static ccIntcEntry IntcList[1] = {{0, 0}};
 
 ccSystem* ccSys;
@@ -82,10 +96,6 @@ static unsigned char dma1trans;
 static unsigned int tick;
 static short interMode;
 
-ccDrawPacketTag* ccDrawPacket::delGrpTbl[64];
-ccLayer sysLayer;
-ccPcmSound sysPcmSound;
-int ccPcmSound::sbuff[16];
 
 // The number of frame-buffer pages for a w x h buffer; 16-bit formats have
 // 64-line pages, the others 32-line ones. The name is ours.

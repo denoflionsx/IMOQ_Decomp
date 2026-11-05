@@ -57,8 +57,34 @@ def run_splat(cfg):
     subprocess.check_call([tool('splat'), 'split', cfg], cwd=ROOT)
 
 
+def load_combined():
+    """{(target, unit): [member units in include order]} from config/combined.txt.
+
+    A combined unit is one source file that #includes other files' sources, as
+    the game's system.cpp does: one compile produces all of them, so the
+    members' pieces belong to it.
+    """
+    out = {}
+    if os.path.exists('config/combined.txt'):
+        for line in open('config/combined.txt'):
+            line = line.split('#', 1)[0].split()
+            if line:
+                t, u = line[0].split(':', 1)
+                out[(t, u)] = line[1:]
+    return out
+
+
+COMBINED = load_combined()
+MEMBER_OF = {(t, m): u for (t, u), ms in COMBINED.items() for m in ms}
+
+
+def members(t, unit):
+    """The files a unit's compile covers, in order: itself unless combined."""
+    return COMBINED.get((t, unit), [unit])
+
+
 def pieces(t):
-    """Every split piece of target t: dicts with vram, type, name, unit, obj, sec, mwsec."""
+    """Every split piece of target t: dicts with vram, type, name, unit, member, obj, sec, mwsec."""
     out = []
     for line in open(f'docs/{t}_split.txt'):
         if line.startswith('#'):
@@ -84,7 +110,8 @@ def pieces(t):
             elif name.endswith('.vt'):
                 unit, mwsec = name[:-3], '.vtables'
             p['sec'], p['mwsec'] = sec, mwsec
-            p['unit'] = None if unit in NOT_UNITS else unit
+            p['unit'] = None if unit in NOT_UNITS else MEMBER_OF.get((t, unit), unit)
+            p['member'] = unit
         out.append(p)
     return out
 
@@ -180,6 +207,8 @@ def write_link_script(t, linked, out, asm_funcs=None):
     backwards".
     """
     repl, drop, vram, lead = {}, set(), {}, {}
+    placed = set()   # (unit, section) already placed
+    cont = set()     # pieces whose data an earlier piece's object section holds
     for p in pieces(t):
         if 'sec' not in p:
             if p['type'] == 'textbin':
@@ -189,24 +218,31 @@ def write_link_script(t, linked, out, asm_funcs=None):
         vram[f'{p["obj"]}({p["sec"]});'] = p['vram']
         if p['unit'] in linked:
             u = p['unit']
+            m = p['member']
             if p['type'] == 'asm' and p['mwsec'] == '.text' and u in (asm_funcs or {}):
                 # Compiled functions and INCLUDE_ASM functions, in the original order.
                 real = real_names(t)
                 parts = []
-                for f in unit_functions(t, u):
-                    if f in asm_funcs[u]:
-                        parts.append(f'build/asm/nonmatchings/{u}/{f}.s.o(.text);')
+                for f in unit_functions(t, m):
+                    if (m, f) in asm_funcs[u]:
+                        parts.append(f'build/asm/nonmatchings/{m}/{f}.s.o(.text);')
                     else:
                         sec = re.sub(r'[^A-Za-z0-9_.$]', '_', real.get(f, f))  # as tools/mwfix.py names it
                         parts.append(f'build/{t}/link/{u}.o(.text.{sec});')
                 repl[f'{p["obj"]}({p["sec"]});'] = parts
+            elif (u, p['mwsec']) in placed:
+                # A combined unit's data is one section of each kind, laid out in
+                # its members' order: its first piece placed all of it.
+                repl[f'{p["obj"]}({p["sec"]});'] = []
+                cont.add(f'{p["obj"]}({p["sec"]});')
             else:
                 repl[f'{p["obj"]}({p["sec"]});'] = [f'build/{t}/link/{u}.o({p["mwsec"]});']
+                placed.add((u, p['mwsec']))
             if p['type'] == 'asm' and p['mwsec'] == '.text':
                 # An overlay's first file starts with the `_<target>_text_start`
                 # label and padding: its code begins at its first real function.
-                funcs = [f for f in unit_functions(t, u) if not f.startswith(f'_{t}_')]
-                if funcs and funcs[0] != unit_functions(t, u)[0]:
+                funcs = [f for f in unit_functions(t, m) if not f.startswith(f'_{t}_')]
+                if funcs and funcs[0] != unit_functions(t, m)[0]:
                     lead[f'{p["obj"]}({p["sec"]});'] = func_address(t, funcs[0])
             drop.add(p['obj'])
     vend = {}   # original end of each piece, padding included
@@ -223,6 +259,9 @@ def write_link_script(t, linked, out, asm_funcs=None):
             base, after_compiled = None, None  # new output section
         if base is None and (key in vram or key in repl):
             base = vram[key]  # first real piece = the section's original start
+        if key in cont:
+            after_compiled = vend[key]   # held by the combined object placed before it
+            continue
         if key in vram and after_compiled is not None and (key in repl or key.split('(', 1)[0] not in drop):
             # any piece after a compiled one, compiled or not, at its original address
             lines.append(f'{indent}. = 0x{vram[key] - base:X}; /* 0x{vram[key]:X}: after a compiled object */\n')
@@ -246,32 +285,54 @@ def write_link_script(t, linked, out, asm_funcs=None):
 INCLUDE_ASM_RE = re.compile(r'^\s*INCLUDE_ASM\("asm/nonmatchings/(.+)/([^/"]+)\.s"\)', re.M)
 
 
-def include_asm_funcs(src, unit):
-    """Functions a source file keeps as assembly (INCLUDE_ASM lines), in file order."""
-    out = []
-    for path, func in INCLUDE_ASM_RE.findall(open(src, encoding='utf-8').read()):
-        if path != unit:
-            sys.exit(f'{src}: INCLUDE_ASM path asm/nonmatchings/{path}/ should be asm/nonmatchings/{unit}/')
-        out.append(func)
+INCLUDE_SRC_RE = re.compile(r'^#include "([^"]+\.(?:cpp|c))"', re.M)
+
+
+def source_files(src):
+    """A source file and the source files it #includes (a combined unit), in order."""
+    out = [src]
+    for inc in INCLUDE_SRC_RE.findall(open(src, encoding='utf-8').read()):
+        # Included as "<unit>.cpp", found through -Isrc (see config/units.txt).
+        out += source_files(f'src/{inc}')
     return out
 
 
-GRAFT_RE = re.compile(r'^#else\n\s*INCLUDE_ASM\("asm/nonmatchings/.+/([^/"]+)\.s"\)', re.M)
+def include_asm_funcs(src, unit):
+    """(file, function) pairs a unit's sources keep as assembly (INCLUDE_ASM
+    lines), in file order. A combined unit's included files use their own paths."""
+    out = []
+    for f in source_files(src):
+        member = f[len('src/'):].rsplit('.', 1)[0]
+        for path, func in INCLUDE_ASM_RE.findall(open(f, encoding='utf-8').read()):
+            if path != member:
+                sys.exit(f'{f}: INCLUDE_ASM path asm/nonmatchings/{path}/ should be asm/nonmatchings/{member}/')
+            out.append((member, func))
+    return out
+
+
+# The `#else` of an `#ifdef NON_MATCHING`: comment lines, then the INCLUDE_ASM
+# lines of the functions the C attempt above defines.
+GRAFT_BLOCK_RE = re.compile(r'^#else\n((?:[ \t]*//[^\n]*\n)*(?:[ \t]*INCLUDE_ASM\([^\n]*\)\n)+)#endif', re.M)
+GRAFT_FUNC_RE = re.compile(r'INCLUDE_ASM\("asm/nonmatchings/.+/([^/"]+)\.s"\)')
 
 
 def grafted_funcs(src):
     """INCLUDE_ASM functions with a C attempt (the `#else` of `#ifdef NON_MATCHING`).
     Their original code is grafted into the object compiled with the attempt
     (tools/graft.py), so the literals and jump tables they own come from it."""
-    return GRAFT_RE.findall(open(src, encoding='utf-8').read())
+    return [f for s in source_files(src) for blk in GRAFT_BLOCK_RE.findall(open(s, encoding='utf-8').read())
+            for f in GRAFT_FUNC_RE.findall(blk)]
 
 
 def unit_functions(t, unit):
-    """Function labels of a file's split assembly, in address order."""
-    path = f'asm/{t}/{unit}.s'
-    if not os.path.exists(path):
-        return []
-    return [l.split()[1] for l in open(path, encoding='utf-8') if l.startswith('glabel ')]
+    """Function labels of a file's split assembly (each member's, for a combined
+    unit), in address order."""
+    out = []
+    for m in members(t, unit):
+        path = f'asm/{t}/{m}.s'
+        if os.path.exists(path):
+            out += [l.split()[1] for l in open(path, encoding='utf-8') if l.startswith('glabel ')]
+    return out
 
 
 def func_address(t, label):
@@ -438,7 +499,8 @@ def write_ninja(out, units):
                 # With INCLUDE_ASM functions, objdiff's copy is built with their C
                 # attempts (NON_MATCHING) and the linked copy without them.
                 bopt = opt + (' -DNON_MATCHING' if incl else '')
-                w.append(f'build {base} | {raw}: mwcc {src} | tools/mwfix.py tools/mwcc_warmup.cpp {headers}\n  opt = {bopt}\n  raw = {raw}\n' + warm)
+                incsrc = ' '.join(source_files(src)[1:])
+                w.append(f'build {base} | {raw}: mwcc {src} | tools/mwfix.py tools/mwcc_warmup.cpp {headers} {incsrc}\n  opt = {bopt}\n  raw = {raw}\n' + warm)
                 od['base_path'] = base
                 od_objs.append(base)
                 od['metadata']['source_path'] = src
@@ -466,22 +528,23 @@ def write_ninja(out, units):
                         grafts = grafted_funcs(src)
                         names_tsv = f'config/symbol_addrs_{t}.names.tsv' + \
                             ('' if t == 'main' else ' config/symbol_addrs_main.names.tsv')
-                        for func in incl:
-                            fs = f'asm/nonmatchings/{unit}/{func}.s'
+                        mem_of = {f: mm for mm, f in incl}
+                        for mem, func in incl:
+                            fs = f'asm/nonmatchings/{mem}/{func}.s'
                             fo = f'build/{fs}.o'
                             al = align_of(func_address(t, func))
-                            w.append(f'build {fs}: asmfunc asm/{t}/{unit}.s | tools/extract_func.py\n'
-                                     f'  unitasm = asm/{t}/{unit}.s\n  func = {func}\n')
+                            w.append(f'build {fs}: asmfunc asm/{t}/{mem}.s | tools/extract_func.py\n'
+                                     f'  unitasm = asm/{t}/{mem}.s\n  func = {func}\n')
                             w.append(f'build {fo}: asfunc {fs} | {names_tsv} tools/unsanitize.py\n'
                                      f'  realign = --set-section-alignment .text={al}\n  names = {names_tsv}\n')
                             if func not in grafts:
-                                asm_funcs.setdefault(unit, []).append(func)
+                                asm_funcs.setdefault(unit, []).append((mem, func))
                         if grafts:
                             # The object with the C attempts, their code replaced by
                             # the original's: their literals and jump tables stay.
                             src_obj = f'build/{t}/graft/{unit}.o'
-                            data = sorted(glob.glob(f'asm/{t}/data/{unit}.*.s'))
-                            fs = [(f, f'asm/nonmatchings/{unit}/{f}.s', f'build/asm/nonmatchings/{unit}/{f}.s.o')
+                            data = sorted(d for mm in members(t, unit) for d in glob.glob(f'asm/{t}/data/{mm}.*.s'))
+                            fs = [(f, f'asm/nonmatchings/{mem_of[f]}/{f}.s', f'build/asm/nonmatchings/{mem_of[f]}/{f}.s.o')
                                   for f in grafts]
                             fargs = ' '.join(f'--func {f} {a} {o}' for f, a, o in fs)
                             fdeps = ' '.join(f'{a} {o}' for f, a, o in fs)
@@ -490,7 +553,7 @@ def write_ninja(out, units):
                         else:
                             src_obj = f'build/{t}/match/{unit}.o'
                             mraw = src_obj[:-2] + '.raw.o'
-                            w.append(f'build {src_obj} | {mraw}: mwcc {src} | tools/mwfix.py tools/mwcc_warmup.cpp {headers}\n'
+                            w.append(f'build {src_obj} | {mraw}: mwcc {src} | tools/mwfix.py tools/mwcc_warmup.cpp {headers} {incsrc}\n'
                                      f'  opt = {opt}\n  raw = {mraw}\n' + warm)
                     # Each function gets its own .text section, placed in the
                     # original order. Anything else (inline functions the game
@@ -528,7 +591,7 @@ def write_ninja(out, units):
         extra = [f'build/undefined_syms_auto_{t}.txt', f'build/undefined_funcs_auto_{t}.txt', aliases]
         link_objs = [p['obj'] for p in ps if p['unit'] not in linked or 'sec' not in p] + \
                     [f'build/{t}/link/{u}.o' for u in sorted(linked)]
-        link_objs += [f'build/asm/nonmatchings/{u}/{f}.s.o' for u, fs in sorted(asm_funcs.items()) for f in fs]
+        link_objs += [f'build/asm/nonmatchings/{m}/{f}.s.o' for u, fs in sorted(asm_funcs.items()) for m, f in fs]
         elf, binf = f'build/{t}.elf', f'build/{t}.bin'
         w.append(f'build {elf} | build/{t}.map: ld {ld} {" ".join(extra)} | {" ".join(link_objs)}\n')
         w.append(f'  ldscript = {ld}\n  ldextra = {" ".join("-T " + e for e in extra)}\n  map = build/{t}.map\n')

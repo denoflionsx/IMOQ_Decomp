@@ -12,25 +12,14 @@
 
 main:system/oakdebug   link
 main:system/main       link   -O2
-main:system/sysmem     link
-main:system/syshelper  link
-main:system/sysdl      link
-main:system/syspcm     link
-main:system/sysaxis    link
-main:system/sysdrawenv link   -O2,p -inline auto
 main:source/calc       link   -O2,p -inline auto
 main:source/loaddisp   link   -O2,p -inline auto
 main:source/mcard      link   -O2,p -inline auto
 main:source/message    link   -O2,p -inline auto
 main:system/cdvd       link   -O2,p -inline auto
 main:system/thread     link   -O2,p -inline auto
-main:system/sysframe   link   -O4,p -inline auto
 main:system/ringbuff   link   -O2,p -inline auto
-main:system/sysview    link   -O4,p -inline auto
-main:system/sysblt     link   -O4,p -inline auto
-main:system/sysdebug   link   -O4,p
-main:system/syspad     link   -O4,p -inline auto
-main:system/system     diff   -O4,p -inline auto
+main:system/system     link   -O4,p -inline auto -Isrc  # combines the system files: config/combined.txt
 main:system/fade       link   -O2,p
 gcmn:source/gimmick    link   -O2,p -inline auto
 desktop:source/MediaTbl link  -O2
