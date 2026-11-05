@@ -29,6 +29,10 @@ int checkCameraType();
 int checkCameraCtrlType();
 float checkCameraDistModValue();
 void changeCamera(int id);
+void cameraGetPos(float* pos, int id);
+void cameraGetView(float* view, int id);
+void cameraGetRot(float* rot, int id);
+void cameraGetRot2(float* rot, int id);
 void cameraSetPos(float* pos, int id);
 void cameraSetView(float* view, int id);
 

@@ -41,6 +41,12 @@ public:
 };
 typedef char check_size_ccMaterial[sizeof(ccMaterial) == 0x18 ? 1 : -1];
 
+// Render-state switches (DWARF from system/libcc3d.cpp; values as dumped).
+enum CC_RENDER_STATE_TYPE {
+    S_ZENABLE = 0x52434300,
+    S_ZWRITEENABLE = 0x52434301,
+};
+
 class ccEff {  // size 0x70
 public:
     /* 0x00 */ float x0;
@@ -69,6 +75,7 @@ public:
     void Init(ccEffChunk* chunk, int n);
     void Draw(float* pos, unsigned short frame);
     void Draw(unsigned short frame);
+    void SetRenderState(CC_RENDER_STATE_TYPE type, int value);
 };
 typedef char check_size_ccEff[sizeof(ccEff) == 0x70 ? 1 : -1];
 
