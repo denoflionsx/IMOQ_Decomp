@@ -49,6 +49,9 @@ public:
 
     ccSprite();
     ~ccSprite();
+    void SetTag(class ccSpriteTex* t);
+    void CopyTex(ccSprite* m);
+    void Trans();
     void SetPrim(int m, int t);
     void SetTex(char* ccs, char* chunk, int tr);
     void MakePacket(int code, int t);
@@ -105,7 +108,7 @@ class ccMask : public ccSprite {  // size 0xd8
 public:
     /* 0xD0 */ ccSprite *msp;
 
-    ccMask(int m, int t);
+    ccMask(int m, int ms);
     ~ccMask();
     void MakePacketS(int code, int t);
     void SendPacketS();
