@@ -103,4 +103,5 @@ gcmn:source/enemyU     link   -O2,p -inline auto
 gcmn:source/bosscam    link   -O2,p -inline auto
 desktop:source/acces   link   -O2,p -inline auto
 desktop:source/webnews link   -O2,p -inline auto nowarmup
+desktop:source/stfroll link   -O2,p -inline auto
 demo:source/demo        link   -O2,p -inline auto
