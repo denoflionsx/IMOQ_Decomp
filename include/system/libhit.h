@@ -42,7 +42,11 @@ public:
     /* 0x94 */ signed short sn;
     /* 0x96 */ signed short age;
 
+    ccModelHit();
+    ~ccModelHit();
     void HitEnable(int t);
+    void HitDisable();
+    void MultiplexEntryCheck();
 };
 typedef char check_size_ccModelHit[sizeof(ccModelHit) == 0xa0 ? 1 : -1];
 
