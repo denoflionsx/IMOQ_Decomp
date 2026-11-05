@@ -29,7 +29,7 @@ With --name-text-sections, each function's .text section (MWCC gives every
 function its own) is renamed .text.<function>, so the link script can put
 compiled functions and INCLUDE_ASM functions in their original order.
 
-Usage: mwfix.py [--globalize-funcs] [--globalize-data] [--keep-local-names FILE]
+Usage: mwfix.py [--globalize-funcs] [--globalize-data] [--globalize-names FILE] [--keep-local-names FILE]
                 [--extern-section NAME ...] [--abs-syms FILE]
                 [--name-text-sections] <in.o> <out.o>
 """
@@ -91,9 +91,10 @@ def fix(d):
             struct.pack_into('<I', d, shoff + i * shentsize + 32, 8)  # sh_addralign
 
 
-def local_functions(d, data=False, keep=()):
+def local_functions(d, data=False, keep=(), only=None):
     """Names of defined STB_LOCAL STT_FUNC symbols (and, with data, the
-    file's static data objects other than compiler literals)."""
+    file's static data objects other than compiler literals; with only, just
+    those named in it)."""
     shoff, = struct.unpack_from('<I', d, 0x20)
     shentsize, shnum = struct.unpack_from('<HH', d, 0x2e)
     sh = [struct.unpack_from('<10I', d, shoff + i * shentsize) for i in range(shnum)]
@@ -108,7 +109,8 @@ def local_functions(d, data=False, keep=()):
                 continue
             kind = info & 0xf
             name = d[strtab[4] + no:d.index(b'\0', strtab[4] + no)].decode('latin1')
-            if kind == STT_FUNC or (data and kind == STT_OBJECT and name and name[0] != '@' and name not in keep):
+            if kind == STT_FUNC or (data and kind == STT_OBJECT and name and name[0] != '@' and name not in keep
+                                             and (only is None or name in only)):
                 names.append(name)
     return names
 
@@ -204,6 +206,14 @@ def main():
         i = args.index('--keep-local-names')
         keep = {l.split('=', 1)[0].strip() for l in open(args[i + 1]) if '=' in l}
         del args[i:i + 2]
+    # With --globalize-names FILE, only the static data named in FILE is made
+    # global (what other files' assembly refers to).
+    only = None
+    if '--globalize-names' in args:
+        i = args.index('--globalize-names')
+        only = {l.strip() for l in open(args[i + 1]) if l.strip()}
+        gdata = True
+        del args[i:i + 2]
     externs = []
     while '--extern-section' in args:
         i = args.index('--extern-section')
@@ -231,7 +241,7 @@ def main():
             cmd += ['--remove-section', n, '--remove-section', '.rel' + n]
         subprocess.check_call(cmd + [dst])
     if globalize:
-        names = local_functions(d, gdata, keep)
+        names = local_functions(d, gdata, keep, only)
         if names:
             with tempfile.NamedTemporaryFile('w', suffix='.txt', delete=False) as f:
                 f.write('\n'.join(names) + '\n')

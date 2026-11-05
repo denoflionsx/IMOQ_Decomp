@@ -307,9 +307,8 @@ void ccEnemy1::think()
     defaultThink();
 }
 
-#ifdef NON_MATCHING
-// Matches except for the float arguments' load order: mwcc's stale
-// "contains a call" bytes.
+// The knobs give the game's float load order (compiler decomp, answers
+// round 12).
 void ccEnemy1::action()
 {
     int* ldircP;
@@ -342,7 +341,7 @@ void ccEnemy1::action()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
-        actFollow(targetDirc, 0.05f, 0.5f * maxSpd, 0.06f, 1.0f);
+        enum { zzE1_0 = 1 }; enum { zzE1_1 = 1 }; enum { zzE1_2 = 1 }; {} actFollow(targetDirc, 0.05f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
         if (actCnt == 0) {
@@ -404,7 +403,7 @@ void ccEnemy1::action()
             }
         }
         if (targetFlag) {
-            actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
+            typedef int zzT0_0; typedef int zzT0_1; actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
         break;
     case 7:
@@ -442,9 +441,6 @@ void ccEnemy1::action()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/enemy1/action__8ccEnemy1Fv.s")
-#endif
 
 void ccEnemy1::exclusive()
 {
