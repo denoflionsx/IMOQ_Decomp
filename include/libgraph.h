@@ -417,6 +417,8 @@ extern "C" {
 #endif
 int sceGsSetDefLoadImage(sceGsLoadImage* lp, short dbp, short dbw, short dpsm, short x, short y, short w, short h);
 int sceGsExecLoadImage(sceGsLoadImage* lp, u_long128* srcaddr);
+int sceGsSyncV(int mode);
+int (*sceGsSyncVCallback(int (*func)(int)))(int);
 int sceGsSyncPath(int mode, unsigned short timeout);
 #ifdef __cplusplus
 }

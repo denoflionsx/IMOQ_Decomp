@@ -239,6 +239,8 @@ public:
     /* 0xE30 */ ccDrawPacket stillDL;
 
     int GetFrameRate();
+    void SetScreenMode(unsigned short w, unsigned short h, unsigned int mode);
+    void SwapDoubleBuffer(int field);
 };
 typedef char check_size_ccSystem[sizeof(ccSystem) == 0xe40 ? 1 : -1];
 

@@ -153,6 +153,24 @@ def extern_sections(d, names, abs_syms):
         if len(addrs) == len(syms):
             for (_, _, name), a in zip(sorted(syms), addrs):
                 abs_syms[name] = a
+    # Compiler literals (`@N`, e.g. a local array's initializer in .sdata) are
+    # numbered the same way. Pair the unmatched ones in address order when the
+    # counts agree.
+    our_lits = []
+    for s in sh:
+        if s[1] != 2:
+            continue
+        strtab = sh[s[6]][4]
+        for j in range(s[5] // 16):
+            no, val, size, info, other, shndx = struct.unpack_from('<IIIBBH', d, s[4] + j * 16)
+            name = d[strtab + no:d.index(b'\0', strtab + no)].decode('latin1')
+            if shndx in targets and name.startswith('@') and name not in abs_syms:
+                our_lits.append((shndx, val, name))
+    our_names = {n for _, _, n in our_lits}
+    their_lits = sorted(a for n, a in abs_syms.items() if n.startswith('@') and n not in our_names)
+    if our_lits and len(our_lits) == len(their_lits):
+        for (_, _, name), a in zip(sorted(our_lits), their_lits):
+            abs_syms[name] = a
     missing = []
     for s in sh:
         if s[1] != 2:  # SHT_SYMTAB

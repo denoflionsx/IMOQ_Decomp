@@ -29,6 +29,7 @@ void ccSqPlay(int sqId);
 void ccSqStop(int sqId);
 void ccSqFade(int sqId, unsigned short per, int t, unsigned char sw);
 void ccSeOn(int code);
+void ccSetInputVol(int vol);
 void ccEvVoiceRequest(int grp, int num);
 void ccEvVoiceStop();
 void ccBgmPlay(int code);
