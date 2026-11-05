@@ -62,4 +62,28 @@ typedef char check_size_ccLayer[sizeof(ccLayer) == 0x40 ? 1 : -1];
 
 extern ccLayer sysLayer;
 
+class ccBufferSampling {  // size 0x38
+public:
+    /* 0x00 */ unsigned long clamp;  // sceGsClamp
+    /* 0x08 */ float z;
+    /* 0x0C */ float roll;
+    /* 0x10 */ float sx;
+    /* 0x14 */ float sy;
+    /* 0x18 */ float cx;
+    /* 0x1C */ float cy;
+    /* 0x20 */ float ox;
+    /* 0x24 */ float oy;
+    /* 0x28 */ unsigned int color;
+    /* 0x2C */ unsigned char page;
+    /* 0x2D */ unsigned char blend;
+    /* 0x2E */ unsigned char texuse;
+    /* 0x30 */ signed short tbp;
+    /* 0x32 */ signed short tw;
+    /* 0x34 */ signed short th;
+    /* 0x36 */ signed short psm;
+
+    ccBufferSampling();
+};
+typedef char check_size_ccBufferSampling[sizeof(ccBufferSampling) == 0x38 ? 1 : -1];
+
 #endif
