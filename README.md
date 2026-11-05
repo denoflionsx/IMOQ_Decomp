@@ -7,18 +7,19 @@ The goal is C/C++ source that compiles back to byte-identical game files and, ev
 
 | Target | Size | State |
 |---|---|---|
-| `SLUS_202.67` `main` section | 2.5 MB | 687 pieces across its original object files; rebuilds **byte-identical** |
-| `GCMN.PRG` overlay | 3.0 MB | 363 pieces; rebuilds **byte-identical** |
-| `DESKTOP.PRG` overlay | 420 KB | 53 pieces; rebuilds **byte-identical** |
-| `TOPPAGE.PRG` overlay | 170 KB | 8 pieces; rebuilds **byte-identical** |
-| `DEMO.PRG` overlay | 60 KB | 20 pieces; rebuilds **byte-identical** |
+| `SLUS_202.67` `main` section | 2.5 MB | 709 pieces across its original object files; rebuilds **byte-identical** |
+| `GCMN.PRG` overlay | 3.0 MB | 373 pieces; rebuilds **byte-identical** |
+| `DESKTOP.PRG` overlay | 420 KB | 65 pieces; rebuilds **byte-identical** |
+| `TOPPAGE.PRG` overlay | 170 KB | 10 pieces; rebuilds **byte-identical** |
+| `DEMO.PRG` overlay | 60 KB | 22 pieces; rebuilds **byte-identical** |
 
 Decompiled: 942 of 5,420 functions (17.38%; 9.47% of the code by size). Which files are linked from C++ and which are still objdiff-only is in `config/units.txt`; functions that don't match yet are marked `NONMATCHING` in their source. `ninja report` prints current numbers.
 
 ## What we know about the binary
 
-- **Compiler:** the ELF says `MW MIPS C Compiler (2.4.1.01)`, but that is the code generator's internal version; CodeWarrior PS2 2.4, 3.0 and 3.0.1 all stamp it. Testing real functions shows the game was built with **CodeWarrior PS2 3.0 or 3.0.1** (2.4 emits different code). The build uses 3.0.1 (Jan 2002); nothing has told the two apart yet. The game is C++.
-- **Flags:** `-g -Cpp_exceptions off -RTTI off -str readonly`, with optimization chosen per file in `config/units.txt`: most of `main` needs `-O4,p`; `main.cpp` and the overlay files so far need `-O2` (no instruction scheduling).
+- **Compiler:** the ELF says `MW MIPS C Compiler (2.4.1.01)`, but that is the code generator's internal version; CodeWarrior PS2 2.4, 3.0 and 3.0.1 all stamp it. Testing real functions shows the game was built with **CodeWarrior PS2 3.0.1** (2.4 emits different code). The build's `mwccps2.exe` is byte-identical to the one in the CodeWarrior PS2 3.01 install. Three files not decompiled yet (`source/entctrl`, `source/personal`, `system/ungzip`) look like 3.0.3 output. The game is C++.
+- **Flags:** `-g -Cpp_exceptions off -RTTI off -str readonly`, with optimization chosen per file in `config/units.txt`. Most files need `-O2,p -inline auto`, and the data-table files `-O2`. `system.cpp` is `-O2,p -inline auto` with `#pragma optimization_level 4` after its first header: inline functions from headers keep the command line's level, as in the game.
+- **Libraries:** the Sony SDK (2.4.x), the CodeWarrior runtime (`MSLGCC_PS2.LIB`) and MSL's `iostream.o` are the shipped library objects, unchanged. They stay as assembly.
 - **The retail ELF was shipped unstripped.** It contains:
   - a full symbol table: about 9,500 symbols in `main`, 5,400 named functions across main + overlays (C++-mangled, Metrowerks style)
   - DWARF 1.1 debug info (`.debug`, `.line`): original source paths (`D:\usr\RpgUS\prog\source\*.cpp`), function ranges, types and line numbers
@@ -110,13 +111,16 @@ A successful build writes `main: OK (matches orig/main.bin)` and the same for ea
    - **`tools/matchfunc.py build/main/src/<unit>.o`** for a quick yes/no on every function in a file. Its `--show` view compares position by position without realigning, so one inserted instruction makes everything after it look different. Use asm-differ or objdiff to see what really changed.
 4. If the code is right but scheduling or register use differs, try other optimization levels for the file in `config/units.txt` (`-O4,p` is the default; `-O2` turns scheduling off).
    What has made functions match so far:
-   - **Declaration order of locals.** MWCC's register allocator follows it, and the debug info seems to list locals in *reverse* declaration order. `tools/permute_decls.py <file.cpp> <mangled name>` tries every order of the declarations marked `// @perm` and reports the best (120 orders take about a minute).
+   - **Declaration order of locals.** MWCC's register allocator follows it, and the debug info lists locals in *reverse* declaration order, so declare them in the reverse of the dump's order. `tools/permute_decls.py <file.cpp> <mangled name>` tries every order of the declarations marked `// @perm` and reports the best (120 orders take about a minute).
    - **Real types and loop shapes.** `while` loops and `for` loops compile differently. Pointer comparisons need the right types (`&list <= ltop->next` vs `ltop->next >= &list` changed the code).
    - **Block-scoped locals.** When the dump lists a name twice (`size`, `free` in `_ccFree`), the original declared it in separate `{ }` blocks.
    - **Shared error paths and assignments in conditions.** `_ccMalloc` only matched once both "out of memory" branches shared one halt block (`goto halt` into the other branch), and `SearchFree`'s result was assigned inside the `if` condition. A tell for the first: in the original assembly, one error path jumps into another branch's code and falls through into it.
    - **Missing locals.** If the game's debug info lacks a variable your version needs (a loop counter, say), the original reused another local or the code came from an inline function. MWCC records nested-block locals but not those of inlined functions.
    - **Merge vs. no merge.** If two variables share a register in our build but not in the original (or the other way round), it's a data-flow difference, not declaration order. See "Register coalescing" in [docs/mwcc/README.md](docs/mwcc/README.md).
-   - **The `nop` after the fatal-error store** (`sw $zero, 0($zero)`) comes from the original's halt macro; `ccHalt()` in `sysmem.cpp` reproduces it with `asm("nop")`.
+   - **The `nop` after the fatal-error store** (`sw $zero, 0($zero)`) comes from the original's halt macro; `ccHalt()` in `include/cchalt.h` reproduces it, as does a non-volatile `asm { sw zero, 0(zero); nop }`.
+   - **Small inlines decide evaluation order.** An inline's arguments are bound right to left, and a setter that takes the object first (`SetLayer(sprite, layer)`) loads the object before the value. A local the game's debug info has in `$v0` was usually a copy of an inline's result.
+   - **`-inline auto` only inlines functions of at most 15 statements** that are defined earlier in the file.
+   - **Float-argument load order** depends on an uninitialized byte in the compiler's parse nodes, so it follows the compiler's heap layout. An unrelated edit anywhere earlier in a file can change it. The compiler-decomp project tunes it with "knobs": declarations that produce no code.
 5. A function that won't match yet stays as its original assembly (`CLAUDE.md`, "Nonmatching"):
    ```cpp
    #ifdef NON_MATCHING
@@ -126,7 +130,7 @@ A successful build writes `main: OK (matches orig/main.bin)` and the same for ea
    #endif
    ```
    with `#include "include_asm.h"`. The file can then be linked while that function is unfinished. `configure.py` compiles it with `NON_MATCHING`, and `tools/graft.py` replaces the function's code in that object with the original's (`tools/extract_func.py` copies it out of the split assembly). The C attempt still emits the literals and jump tables the function owns, at their places in the file's `.rodata`; the graft pairs the game's literals with ours in order of first use and gives the jump tables the original case offsets. So the attempt has to use the same literals as the original. An `INCLUDE_ASM` line without a C attempt is linked from its own assembled object instead, between the compiled functions in the original order.
-6. When every function and all data in the file match, set it to `link` in `config/units.txt`. The game is then linked from the compiled object, and `ninja` proves it still matches byte for byte.
+6. When the file's data and every function not kept as `INCLUDE_ASM` match, set it to `link` in `config/units.txt`. The game is then linked from the compiled object, and `ninja` proves it still matches byte for byte.
 
 `ninja report` writes objdiff's progress report to `build/report.json`.
 
@@ -139,14 +143,18 @@ A successful build writes `main: OK (matches orig/main.bin)` and the same for ea
 - Assembler-safe and real C++ names are bridged with `PROVIDE()` aliases (`build/<target>.aliases.ld`).
 - objdiff target objects (`build/<target>/target/<unit>.o`) combine all of a file's pieces, with MWCC's section names and the real symbol names (`tools/unsanitize.py`).
 
-Not handled yet: a linked file that contributes to the shared `__static_init` table (`.ctor`), since that table is still one assembly piece.
+A linked file's `__sinit_*` code comes from its compiled object. The shared `__static_init` table (`.ctor`) is still one assembly piece.
+
+### Combined compiles
+
+The game's `system.cpp` was one compile that `#include`d twelve other system files' sources (its debug info has one file-level unit for all of main `0x100370`–`0x10B624`). The decomp builds it the same way: `src/system/system.cpp` includes `sysmem.cpp` … `syspcm.cpp` in the game's order (found through `-Isrc`). `config/combined.txt` lists the members, so `configure.py` gives all their split pieces to the one object, keeps each member's functions at their original places, and places each data section once. Only that compile produces the debug menus' vtables, the static initializer and the data in the game's layout. `syslayer.cpp` has no C functions yet: its functions are `INCLUDE_ASM` and it only defines its variables. Each global is defined in the file the game had it in, because data order follows the include order.
 
 ## Layout
 
 ```
-config/            splat configs, symbol files, units.txt (which src files link, and their flags)
+config/            splat configs, symbol files, units.txt (which src files link, and their flags), combined.txt (compiles that include other files)
 docs/              recovered source file map, per-object split; dwarf/ is the generated debug-info dump
-include/           assembler macros now; shared C++ headers later
+include/           shared C++ headers (game classes under source/ and system/, Sony SDK subsets) and assembler macros
 src/               decompiled C++, under the original source paths
 tools/             extraction, DWARF, symbol, layout and matching tools
 configure.py       writes build.ninja and objdiff.json
@@ -175,7 +183,7 @@ asm/, assets/, build/, orig/, tools/bin/   generated, game data or downloaded to
 - `tools/mwfix.py`, `tools/unsanitize.py`: object fix-ups used by the build (see above).
 - `tools/permute_decls.py`: brute-forces the declaration order of a function's locals (see Decompiling).
 - Compiler internals: [docs/mwcc/README.md](docs/mwcc/README.md) covers what disassembling `mwccps2.exe` showed (pass order, all pragmas, NOP insertion rules, how register coalescing decides, opcode latencies) and the tools for it (`tools/try_pragmas.py`, `tools/mwcc_opcodes.py`, `tools/pe_strings.py`, `tools/pe_xref.py`).
-- `tools/dwarfcmp.py build/<target>/src/<unit>.raw.o`: compares each function's parameters and locals (names, order, nesting, coarse types) in our object's debug info with the game's. Code can match while these differ, and a byte-identical ELF needs both. Status: all linked files match.
+- `tools/dwarfcmp.py build/<target>/src/<unit>.raw.o`: compares each function's parameters and locals (names, order, nesting, coarse types) in our object's debug info with the game's. Code can match while these differ, and a byte-identical ELF needs both. Status: every linked file matches except a few non-matching functions' locals in `desktop:source/acces`, `desktop:source/audio` and `main:system/system`.
 - `tools/decompme.py <function>`: writes a decomp.me scratch bundle to `build/decompme/<function>/` (target asm, self-contained context, current source, compiler and flags). decomp.me also has `mwcps2-3.0.3-020716`, a build closer to the game's date that the project hasn't been able to test locally.
 - `tools/download_tools.sh`: fetches the pinned compiler, wibo and objdiff releases.
 
