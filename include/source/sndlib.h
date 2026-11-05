@@ -3,6 +3,7 @@
 #define SNDLIB_H
 
 class ccChar;
+class WaveData;
 
 // The sound system's state. Layout from the game's DWARF info
 // (docs/dwarf/source/loaddisp.h); only the first fields are spelled out so far.
@@ -35,6 +36,8 @@ void ccEvVoiceStop();
 void ccBgmPlay(int code);
 void ccPgBgmInit();
 void ccPgBgmEnd(int f);
+void ccSndMoviePlayer(int sw, int bgm);
+void ccSndChangeData(WaveData* wave, int old);
 void ccBgmStop();
 void tobjSeLoopStart(float* pos);
 void tobjSeLoop(float* pos, float alpha);

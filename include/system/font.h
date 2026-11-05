@@ -54,6 +54,7 @@ void fontSend(ccLayer* layer);
 ccKanji* ccInitKanji(int l, int m);
 int ccKanjiStrlen(char* str);
 char* ccKanjiStrSeparate(char* str, int n);
+void dec2sjis(int n, char* str, int keta, int zero);
 int ccKanjiStrWidth(char* m, int kt);
 
 extern ccFont* font;
