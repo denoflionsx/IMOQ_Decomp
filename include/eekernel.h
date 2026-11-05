@@ -46,6 +46,13 @@ int WaitSema(int sema);
 int DIntr(void);
 int EIntr(void);
 void FlushCache(int operation);
+int SuspendThread(int tid);
+int iSuspendThread(int tid);
+int RotateThreadReadyQueue(int prio);
+int AddDmacHandler(int channel, int (*handler)(int), int next);
+int RemoveDmacHandler(int channel, int hid);
+int EnableDmac(int channel);
+int DisableDmac(int channel);
 #ifdef __cplusplus
 }
 #endif

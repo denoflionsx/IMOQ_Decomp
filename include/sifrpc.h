@@ -15,6 +15,17 @@ void* sceSifAllocIopHeap(unsigned int size);
 int sceSifLoadModule(const char* filename, int args, const char* argp);
 int sceFsReset(void);
 
+int sceSifFreeIopHeap(void* addr);
+
+typedef struct {
+    unsigned int data;
+    unsigned int addr;
+    unsigned int size;
+    unsigned int mode;
+} sceSifDmaData;
+
+unsigned int sceSifSetDma(sceSifDmaData* sdd, int len);
+int sceSifDmaStat(unsigned int id);
 #ifdef __cplusplus
 }
 #endif
