@@ -49,7 +49,7 @@ public:
     /* 0x04 */ ccDrawPacketGrp* drawGrp;
     /* 0x08 */ ccDrawPacketGrp grp[2];
 
-    ccDrawPacketCtrl();
+    ccDrawPacketCtrl(); ~ccDrawPacketCtrl();  // the destructor is inline (see ~ccLayer)
     void* GetWork(int size);
     void AddPacketBack(sceDmaTag*, sceDmaTag*);  // system/syslayer.cpp
 };

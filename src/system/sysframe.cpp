@@ -4,23 +4,10 @@
 
 #include "cchalt.h"
 #include "system/system.h"
-
-// Pixel storage formats (the GS's PSM codes).
-enum {
-    PSMCT32 = 0x00,
-    PSMCT24 = 0x01,
-    PSMCT16 = 0x02,
-    PSMCT16S = 0x0A,
-    PSMT8 = 0x13,
-    PSMT4 = 0x14,
-    PSMT8H = 0x1B,
-    PSMT4HL = 0x24,
-    PSMT4HH = 0x2C,
-    PSMZ32 = 0x30,
-    PSMZ24 = 0x31,
-    PSMZ16 = 0x32,
-    PSMZ16S = 0x3A,
-};
+// This file defines the transfer-size helpers out of line; files compiled
+// after it in system.cpp's combined compile inline those definitions.
+#define SYSFRAME_OUT_OF_LINE
+#include "system/sysframe.h"
 
 static short psmct32Tbl[4][8] = {
     { 0, 1, -1, 5, -1, -1, -1, 21 },

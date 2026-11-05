@@ -1,7 +1,8 @@
 // GS local memory sizes and addresses (system/sysframe.cpp). The two
-// transfer-size helpers are inline here: other files (sysblt.cpp) inline them,
-// while sysframe.cpp has its own out-of-line definitions and doesn't include
-// this header.
+// transfer-size helpers are inline here for files compiled on their own
+// (sysblt.cpp inlines them). sysframe.cpp defines SYSFRAME_OUT_OF_LINE and has
+// the out-of-line definitions; in system.cpp's combined compile the files after
+// it inline those.
 #ifndef SYSFRAME_H
 #define SYSFRAME_H
 
@@ -22,6 +23,11 @@ enum {
     PSMZ16S = 0x3A,
 };
 
+#ifdef SYSFRAME_OUT_OF_LINE
+// sysframe.cpp's own out-of-line definitions.
+unsigned int ccGetTexTransSize(unsigned char psm, unsigned short w, unsigned short h);
+unsigned short ccGetTexTransW(unsigned char psm, unsigned short w);
+#else
 // The size of a texture transfer in quadwords.
 inline unsigned int ccGetTexTransSize(unsigned char psm, unsigned short w, unsigned short h)
 {
@@ -61,5 +67,6 @@ inline unsigned short ccGetTexTransW(unsigned char psm, unsigned short w)
         return ((w + 127) >> 7) * 2;
     }
 }
+#endif
 
 #endif
