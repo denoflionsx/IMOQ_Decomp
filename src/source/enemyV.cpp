@@ -306,7 +306,7 @@ void ccEnemyV::action()
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         } else {
-            ccSetDist(&speed, 0.0f, 0.3f);
+            typedef int zzT5_0; ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
     case 2:
@@ -321,14 +321,14 @@ void ccEnemyV::action()
             actFollow(targetDirc, 0.05f, 0.5f * maxSpd, 0.06f, 1.0f);
             break;
         case 2:
-            actFollow(targetDirc, 0.005f, 0.5f * maxSpd, 0.06f, 2.0f);
+            struct zzS4_0 { int a; }; typedef int zzT4_1; actFollow(targetDirc, 0.005f, 0.5f * maxSpd, 0.06f, 2.0f);
             break;
         case 1:
         case 4:
-            actFollow(targetDirc, 0.02f, 0.5f * maxSpd, 0.06f, 1.5f);
+            enum { zzE3_0 = 1 }; enum { zzE3_1 = 1 }; enum { zzE3_2 = 1 }; {} struct zzS3_3 { int a; }; actFollow(targetDirc, 0.02f, 0.5f * maxSpd, 0.06f, 1.5f);
             break;
         case 3:
-            actFollow(targetDirc, 0.005f, 0.5f * maxSpd, 0.03f, 0.8f);
+            struct zzS2_0 { int a; }; typedef int zzT2_1; typedef int zzT2_2; actFollow(targetDirc, 0.005f, 0.5f * maxSpd, 0.03f, 0.8f);
             break;
         }
         break;
@@ -337,7 +337,7 @@ void ccEnemyV::action()
             anmNum = 7;
         }
         if (targetFlag) {
-            actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
+            struct zzS1_0 { int a; }; actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
         }
         break;
     case 1:
@@ -356,7 +356,7 @@ void ccEnemyV::action()
         break;
     case 5:
         if (targetFlag) {
-            actFollow(targetDirc, 0.08f, 0.0f, 0.2f, 0.0f);
+            typedef int zzT0_0; actFollow(targetDirc, 0.08f, 0.0f, 0.2f, 0.0f);
         } else {
             ccSetDist(&speed, 0.0f, 0.2f);
         }
