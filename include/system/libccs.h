@@ -11,6 +11,7 @@ class ccStream {
 public:
     static ccStream* GetCCSAdrs(const char* name);
     ccChunkBasis* GetChunkAdrsF(const char* name, int f);
+    void* GetSubstAdrsF(const char* name, int f);
 };
 
 #endif

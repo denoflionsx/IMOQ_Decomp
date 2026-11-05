@@ -99,6 +99,7 @@ public:
     void SetActiveLayer(int layer);
     void SetLightDirection(ccDistantLight* light);
     void SetStartPos(float* pos);
+    float GetHeight(float x, float y);
 };
 typedef char check_size_WORLD_MAN[sizeof(WORLD_MAN) == 0x4e0 ? 1 : -1];
 

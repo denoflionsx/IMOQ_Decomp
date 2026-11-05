@@ -103,6 +103,19 @@ public:
     /* 0x04 */ unsigned short num;
     /* 0x06 */ unsigned short tblSize;
 
+    // Inline: the game clears the table and resets it on entry, and frees it
+    // on every way out of the function.
+    ccSubstSearchResult()
+    {
+        tbl = 0;
+        Reset(0x40);
+    }
+    ~ccSubstSearchResult()
+    {
+        if (tbl) {
+            delete[] tbl;
+        }
+    }
     void Reset(unsigned short tSize);
     void SetTbl(void* data, unsigned short ccstag);
 };

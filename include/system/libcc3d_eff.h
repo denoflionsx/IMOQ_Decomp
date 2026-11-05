@@ -5,6 +5,7 @@
 
 #include "libgraph.h"
 #include "libvu0.h"
+#include "system/syshelper.h"
 
 class ccChunkIndex;
 class ccClutChunk;
@@ -19,6 +20,26 @@ public:
     /* 0x8 */ unsigned int dupFlag;
 };
 typedef char check_size_ccTex[sizeof(ccTex) == 0xc ? 1 : -1];
+
+class ccMaterialChunk : public ccChunkBasis {  // size 0x18
+public:
+    /* 0x08 */ ccMaterialChunk* next;
+    /* 0x0C */ ccChunkIndex* texIndex;
+    /* 0x10 */ float transparency;
+    /* 0x14 */ unsigned short cropU;
+    /* 0x16 */ unsigned short cropV;
+};
+typedef char check_size_ccMaterialChunk[sizeof(ccMaterialChunk) == 0x18 ? 1 : -1];
+
+class ccMaterial {  // size 0x18
+public:
+    /* 0x00 */ ccTex tex;
+    /* 0x0C */ ccMaterialChunk* chunk;
+    /* 0x10 */ float transparency;
+    /* 0x14 */ unsigned short u;
+    /* 0x16 */ unsigned short v;
+};
+typedef char check_size_ccMaterial[sizeof(ccMaterial) == 0x18 ? 1 : -1];
 
 class ccEff {  // size 0x70
 public:
