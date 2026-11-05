@@ -283,14 +283,12 @@ static inline void WaitVblankMode(ccSystem* s)
     s->vblankMode = 1;
 }
 
-#ifdef NON_MATCHING
-// frame is 0x10 bigger; target keeps argp's address in a2 and saves s2
 int ccDecodeMpeg(char* name, unsigned int flag)
 {
     unsigned char argp[16];
 
-    argp[0] = 16;
-    sceDevctl("cdrom0:", 0x4382, argp, 1, 0, 0);
+    ((unsigned char*)argp)[0] = 16;
+    sceDevctl("cdrom0:", 0x4382, (void*)argp, 1, 0, 0);
     ccSys->zbuffSw = 0;
     ccSys->SetScreenMode(640, 448, 2);
     WaitVblankMode(ccSys);
@@ -317,9 +315,6 @@ int ccDecodeMpeg(char* name, unsigned int flag)
     ccSys->SetScreenMode(512, 448, 0);
     return retFlag;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/mpeg/ccDecodeMpeg__FPcUi.s")
-#endif
 
 static int defMain(void*)
 {
