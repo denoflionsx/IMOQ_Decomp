@@ -130,6 +130,8 @@ public:
     void NewGame(int f);  // source/sdmng.cpp
     void LoadGame();
     void ConvGame();
+
+    void CheckWriteBbs(int& th, int& msg);
 };
 typedef char check_size_ccSaveData[sizeof(ccSaveData) == 0x8530 ? 1 : -1];
 
