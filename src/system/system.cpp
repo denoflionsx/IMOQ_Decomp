@@ -162,9 +162,9 @@ inline void ccResetViewFrameAll()
     }
 }
 
-#ifdef NON_MATCHING
-// The game leaves the delay slot of the first D_STAT test empty and fills the
-// id == 0x60 / 0x70 tests' slots from both paths; ours does the opposite.
+// The D_STAT tests return through a shared label after the last return: the
+// branch-chaining pass then leaves the block predecessor lists empty, which gives
+// the game's delay slots. id is computed before irq for the game's registers.
 static void DmacVIF1()
 {
     unsigned int dStat;
@@ -176,17 +176,17 @@ static void DmacVIF1()
 
     dStat = *D_STAT;
     if (dStat & 0x4000) {
-        return;
+        goto ret;
     }
     if (dStat & 0x2000) {
-        return;
+        goto ret;
     }
     if (dStat & 0x8000) {
-        return;
+        goto ret;
     }
     d1chcr = *D1_CHCR;
-    irq = (d1chcr >> 31) & 1;
     id = (d1chcr >> 24) & 0x70;
+    irq = (d1chcr >> 31) & 1;
     asp = (d1chcr >> 4) & 3;
     if (irq == 1) {
         return;
@@ -217,10 +217,10 @@ static void DmacVIF1()
     iFlushCache(0);
     *D1_CHCR = 0x145;
     ExitHandler();
+    return;
+ret:
+    return;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/system/system/DmacVIF1__Fv.s")
-#endif
 
 static void VSyncCallBack()
 {
