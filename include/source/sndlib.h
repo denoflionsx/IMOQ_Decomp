@@ -33,6 +33,8 @@ void ccSetInputVol(int vol);
 void ccEvVoiceRequest(int grp, int num);
 void ccEvVoiceStop();
 void ccBgmPlay(int code);
+void ccPgBgmInit();
+void ccPgBgmEnd(int f);
 void ccBgmStop();
 void tobjSeLoopStart(float* pos);
 void tobjSeLoop(float* pos, float alpha);

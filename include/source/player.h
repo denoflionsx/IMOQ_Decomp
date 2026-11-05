@@ -56,6 +56,8 @@ public:
 typedef char check_size_PLWORK[sizeof(PLWORK) == 0x30 ? 1 : -1];
 
 extern PLWORK plw;
+extern int dneFlag;
+extern int pgRideFlag;
 
 int ccTransPosW2M(float* m, float* w);
 float ccSetGroundHeight(float x, float y);

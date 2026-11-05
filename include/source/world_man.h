@@ -97,6 +97,10 @@ public:
     int CheckEventArea();
     int GetFieldType();
     void SetActiveLayer(int layer);
+    void Enter(float* pos);
+    void AddCenter(float x, float y);
+    void SleepDistantLight();
+    void AwakeDistantLight();
     void SetLightDirection(ccDistantLight* light);
     void SetStartPos(float* pos);
     float GetHeight(float x, float y);
