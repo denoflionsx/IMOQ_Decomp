@@ -102,6 +102,10 @@ public:
     float GetHeight(float x, float y);
     int GetTownType();
     WORDPARAM* GetWordParamPtr(int id);
+    void Get2DMapInfo(int* mm);
+    unsigned char* Get2DMapPtr();
+    void Get2DPos(float* p, float* m);
+    void Get3DPos(float* p, float* m);
 };
 typedef char check_size_WORLD_MAN[sizeof(WORLD_MAN) == 0x4e0 ? 1 : -1];
 
