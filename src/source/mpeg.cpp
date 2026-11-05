@@ -323,28 +323,23 @@ static int defMain(void*)
     return 0;
 }
 
-#ifdef NON_MATCHING
-// 32/168: register allocation and scheduling
 static int readMpeg(VideoDec* vd, ReadBuf* rb, StrFile* file)
 {
-    unsigned int ctrlmask;
+    unsigned int ctrlmask = 0x6000;
     unsigned char* put_ptr;
     unsigned char* get_ptr;
     int putsize;
     int getsize;
-    int readrest;
-    int writerest;
+    int readrest = file->size;
+    int writerest = file->size;
     int count;
     int proceed;
-    int isStarted;
-    unsigned int button_old;
-    unsigned int pushed;
-    int isPaused;
+    int isStarted = 0;
+    unsigned int button_old = 0;
+    unsigned int pushed = 0;
+    int isPaused = 0;
 
-    writerest = file->size;
-    readrest = writerest;
-    isStarted = 0;
-    while (writerest > 4 || videoDecGetState(vd) != 3) {
+    while (writerest > 4 && videoDecGetState(vd) != 3) {
         if (ccSys->pad[0].push && vd->mpeg.frameCount > 10 &&
             (ccSys->pad[0].push & (saveData->assignPADok | saveData->assignPADcancel | 0x800))) {
             videoDecAbort(videoDec);
@@ -383,11 +378,8 @@ static int readMpeg(VideoDec* vd, ReadBuf* rb, StrFile* file)
         audioDecReset(audioDec);
     }
     thEndFlag = 1;
-    return 0;
+    return 1;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/mpeg/readMpeg__FP8VideoDecP7ReadBufP7StrFile.s")
-#endif
 
 void switchThread()
 {
@@ -680,81 +672,59 @@ void endDisplay()
     isCountVblank = 0;
 }
 
-#ifdef NON_MATCHING
-// 10/75: register allocation and scheduling
-int videoCallback(sceMpeg*, sceMpegCbDataStr* str, void* data)
+#define CB_MIN(a, b) ((a) > (b) ? (b) : (a))
+int videoCallback(sceMpeg* mp, sceMpegCbDataStr* str, void* data)
 {
-    ReadBuf* rb;
-    unsigned char* ps0;
-    unsigned char* ps1;
-    int s0;
-    int s1;
+    ReadBuf* rb = (ReadBuf*)data;
+    unsigned char* ps0 = str->data;
+    unsigned char* ps1 = rb->data;
+    int s0 = CB_MIN(rb->data + rb->size - str->data, str->len);
+    int s1 = str->len - s0;
     unsigned char* pd0;
     unsigned char* pd1;
     unsigned char* pd0Unc;
     unsigned char* pd1Unc;
-    int d0;
-    int d1;
+    int d0, d1;
     int len;
 
-    rb = (ReadBuf*)data;
-    ps0 = str->data;
-    s0 = rb->data + rb->size - ps0;
-    if (str->len < (unsigned int)s0) {
-        s0 = str->len;
-    }
-    ps1 = rb->data;
-    s1 = str->len - s0;
     videoDecBeginPut(videoDec, &pd0, &d0, &pd1, &d1);
     pd0Unc = (unsigned char*)UncAddr(DmaAddr(pd0));
     pd1Unc = (unsigned char*)UncAddr(DmaAddr(pd1));
     len = copy2area(pd0Unc, d0, pd1Unc, d1, ps0, s0, ps1, s1);
     if (len > 0) {
-        videoDecPutTs(videoDec, str->pts, str->dts, pd0, len);
+        if (!videoDecPutTs(videoDec, str->pts, str->dts, pd0, len)) {
+        }
     }
     videoDecEndPut(videoDec, len);
-    return len > 0 ? 1 : 0;
+    return (len > 0) ? 1 : 0;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/mpeg/videoCallback__FP7sceMpegP16sceMpegCbDataStrPv.s")
-#endif
 
-#ifdef NON_MATCHING
-// 8/61: register allocation and scheduling
-int pcmCallback(sceMpeg*, sceMpegCbDataStr* str, void* data)
+int pcmCallback(sceMpeg* mp, sceMpegCbDataStr* str, void* data)
 {
-    ReadBuf* rb;
-    unsigned char* ps0;
-    unsigned char* ps1;
+    ReadBuf* rb = (ReadBuf*)data;
+    unsigned char* ps0 = str->data;
+    unsigned char* ps1 = rb->data;
     int s0;
     int s1;
     unsigned char* pd0;
     unsigned char* pd1;
-    int d0;
-    int d1;
+    int d0, d1;
     int len;
     int ret;
 
-    rb = (ReadBuf*)data;
     ps0 = str->data + 4;
     if (ps0 >= rb->data + rb->size) {
         ps0 -= rb->size;
     }
     len = str->len - 4;
-    s0 = rb->data + rb->size - ps0;
-    if (len < s0) {
-        s0 = len;
-    }
     ps1 = rb->data;
+    s0 = CB_MIN(rb->data + rb->size - ps0, len);
     s1 = len - s0;
     audioDecBeginPut(audioDec, &pd0, &d0, &pd1, &d1);
     ret = copy2area(pd0, d0, pd1, d1, ps0, s0, ps1, s1);
     audioDecEndPut(audioDec, ret);
-    return ret > 0 ? 1 : 0;
+    return (ret > 0) ? 1 : 0;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/mpeg/pcmCallback__FP7sceMpegP16sceMpegCbDataStrPv.s")
-#endif
 
 static int copy2area(unsigned char* pd0, int d0, unsigned char* pd1, int d1, unsigned char* ps0, int s0,
                      unsigned char* ps1, int s1)
