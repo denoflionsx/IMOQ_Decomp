@@ -927,8 +927,44 @@ static inline int IsInRegion(int i, int start, int len, int n)
     return t >= 0 && t < len;
 }
 
-#ifdef NON_MATCHING
-// 23/106: DMA register sequence differs
+
+#define VB_IsInRegion(i, start, len, n) ((0 <= (((i) + (n) - (start)) % (n))) && ((((i) + (n) - (start)) % (n)) < (len)))
+#define VB_MIN(a, b) ((a) > (b) ? (b) : (a))
+#define VB_MAX(a, b) ((a) < (b) ? (b) : (a))
+// The viBuf functions follow the 2.4.2 SDK's mpeg streaming sample
+// (sample/cdvd/OLD/mpgst_cd/vibuf.c), with its macros and helpers.
+#define VB_TAG_ADDR(i) ((unsigned int)DmaAddr(f->tag + i))
+#define VB_DATA_ADDR(i) ((unsigned int)f->data + VIBUF_ELM_SIZE * (i))
+#define VB_WRAP_ADDR(addr) ((unsigned int)(f->data) + (((unsigned int)(addr) - (unsigned int)(f->data)) % (VIBUF_ELM_SIZE * f->n)))
+#define VB_FS(f) ((f->dmaStart + f->dmaN) * VIBUF_ELM_SIZE)
+#define VB_FN(f) ((f->n - 2 - f->dmaN) * VIBUF_ELM_SIZE)
+
+union VbQword {
+    u_long128 q;
+    unsigned long l[2];
+    unsigned int i[4];
+};
+
+inline int IsPtsInRegion(int tgt, int pos, int len, int size)
+{
+    int tgt1 = (tgt + size - pos) % size;
+    return tgt1 < len;
+}
+
+inline int getFIFOindex(ViBuf* f, void* addr)
+{
+    if (addr == (void*)DmaAddr(f->tag + (f->n + 1))) {
+        return 0;
+    } else {
+        return ((unsigned int)addr - (unsigned int)f->data) / VIBUF_ELM_SIZE;
+    }
+}
+
+inline void scTag2(VbQword* q, void* addr, unsigned int id, unsigned int qwc)
+{
+    q->l[0] = (unsigned long)(unsigned int)addr << 32 | (unsigned long)id << 28 | (unsigned long)qwc << 0;
+}
+
 int viBufReset(ViBuf* f)
 {
     int i;
@@ -946,22 +982,16 @@ int viBufReset(ViBuf* f)
         f->ts[i].len = 0;
     }
     for (i = 0; i < f->n; i++) {
-        *(unsigned long*)(f->tag + i) =
-            ((unsigned long)DmaAddr(f->data + i * (VIBUF_ELM_SIZE / 16)) << 32) | 0x30000080;
+        scTag2((VbQword*)(f->tag + i), (void*)DmaAddr((char*)f->data + VIBUF_ELM_SIZE * i), 3, VIBUF_ELM_SIZE / 16);
     }
-    *(unsigned long*)(f->tag + i) = ((unsigned long)DmaAddr(f->tag) << 32) | 0x20000000;
+    scTag2((VbQword*)(f->tag + i), (void*)DmaAddr(f->tag), 2, 0);
     *D4_QWC = 0;
-    *D4_MADR = DmaAddr(f->data);
-    *D4_TADR = DmaAddr(f->tag);
-    setD4_CHCR(5);
+    *D4_MADR = (unsigned int)DmaAddr(f->data);
+    *D4_TADR = (unsigned int)DmaAddr(f->tag);
+    setD4_CHCR((0 << 8) | (1 << 2) | 1);
     return 1;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/mpeg/viBufReset__FP5ViBuf.s")
-#endif
 
-#ifdef NON_MATCHING
-// 14/67: wrap-around arithmetic differs
 void viBufBeginPut(ViBuf* f, unsigned char** ptr0, int* len0, unsigned char** ptr1, int* len1)
 {
     int es;
@@ -970,30 +1000,24 @@ void viBufBeginPut(ViBuf* f, unsigned char** ptr0, int* len0, unsigned char** pt
     int fn;
 
     WaitSema(f->sema);
-    es = f->dmaN;
-    en = (f->dmaStart + es) * VIBUF_ELM_SIZE;
-    fs = (f->n - 2 - es) * VIBUF_ELM_SIZE;
-    fn = (en + f->readBytes) % f->buffSize;
-    fs -= f->readBytes;
-    if (fs <= f->buffSize - fn) {
-        *ptr0 = (unsigned char*)f->data + fn;
-        *len0 = fs;
+    fs = VB_FS(f);
+    fn = VB_FN(f);
+    es = (fs + f->readBytes) % f->buffSize;
+    en = fn - f->readBytes;
+    if (f->buffSize - es >= en) {
+        *ptr0 = (unsigned char*)f->data + es;
+        *len0 = en;
         *ptr1 = 0;
         *len1 = 0;
     } else {
-        *ptr0 = (unsigned char*)f->data + fn;
-        *len0 = f->buffSize - fn;
+        *ptr0 = (unsigned char*)f->data + es;
+        *len0 = f->buffSize - es;
         *ptr1 = (unsigned char*)f->data;
-        *len1 = fs - (f->buffSize - fn);
+        *len1 = en - (f->buffSize - es);
     }
     SignalSema(f->sema);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/mpeg/viBufBeginPut__FP5ViBufPPUcPiPPUcPi.s")
-#endif
 
-#ifdef NON_MATCHING
-// 160/202: control flow differs from the ezmpeg sample
 int viBufAddDMA(ViBuf* f)
 {
     int i;
@@ -1001,50 +1025,44 @@ int viBufAddDMA(ViBuf* f)
     int id;
     int last;
     unsigned int d4chcr;
-    int isNewData;
+    int isNewData = 0;
     int consume;
-    int read_start;
-    int read_n;
+    int read_start, read_n;
 
-    isNewData = 0;
     WaitSema(f->sema);
     if (!f->isActive) {
         return 0;
     }
-    setD4_CHCR(5);
+    setD4_CHCR((0 << 28) | (0 << 8) | (1 << 2) | 1);
     d4chcr = *D4_CHCR;
-    read_start = (*D4_MADR == DmaAddr(f->tag + f->n + 1)) ? 0 : (*D4_MADR - (unsigned int)f->data) / VIBUF_ELM_SIZE;
-    consume = (read_start + f->n - f->dmaStart) % f->n;
+    index = getFIFOindex(f, (void*)*D4_MADR);
+    consume = (index + f->n - f->dmaStart) % f->n;
     f->dmaStart = (f->dmaStart + consume) % f->n;
     f->dmaN -= consume;
-    index = (f->dmaStart + f->dmaN) % f->n;
+    read_start = (f->dmaStart + f->dmaN) % f->n;
     read_n = f->readBytes / VIBUF_ELM_SIZE;
-    f->readBytes = f->readBytes % VIBUF_ELM_SIZE;
+    f->readBytes %= VIBUF_ELM_SIZE;
     if (read_n > 0) {
-        last = (f->n + f->dmaStart + f->dmaN - 1) % f->n;
-        *(unsigned long*)(f->tag + last) =
-            ((unsigned long)DmaAddr(f->data + last * (VIBUF_ELM_SIZE / 16)) << 32) | 0x30000080;
+        last = (f->dmaStart + f->dmaN - 1 + f->n) % f->n;
+        scTag2((VbQword*)(f->tag + last), (char*)f->data + VIBUF_ELM_SIZE * last, 3, VIBUF_ELM_SIZE / 16);
         isNewData = 1;
     }
+    index = read_start;
     for (i = 0; i < read_n; i++) {
         id = (i == read_n - 1) ? 0 : 3;
-        *(unsigned long*)(f->tag + index) = ((unsigned long)DmaAddr(f->data + index * (VIBUF_ELM_SIZE / 16)) << 32) |
-                                            ((unsigned long)id << 28) | 0x80;
+        scTag2((VbQword*)(f->tag + index), (char*)f->data + VIBUF_ELM_SIZE * index, id, VIBUF_ELM_SIZE / 16);
         index = (index + 1) % f->n;
     }
     f->dmaN += read_n;
     if (f->dmaN) {
         if (isNewData) {
-            d4chcr = DmaAddr(d4chcr) | 0x30000000;
+            d4chcr = (d4chcr & 0x0fffffff) | (3 << 28);
         }
         setD4_CHCR(d4chcr | 0x100);
     }
     SignalSema(f->sema);
     return 1;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/mpeg/viBufAddDMA__FP5ViBuf.s")
-#endif
 
 int viBufStopDMA(ViBuf* f)
 {
@@ -1068,57 +1086,40 @@ int viBufStopDMA(ViBuf* f)
 }
 
 #ifdef NON_MATCHING
-// 214/263: control flow differs from the ezmpeg sample
+// 45/259: the SDK sample (cdvd/OLD/mpgst_cd/vibuf.c) as written; the game keeps
+// f->env.d4tadr in s0 through a temp, not d4tadr_next, so the saved registers rotate.
 int viBufRestartDMA(ViBuf* f)
 {
-    int bp;
-    int fp;
-    int ifc;
-    unsigned int d4madr_next;
-    unsigned int d4qwc_next;
-    unsigned int d4tadr_next;
-    unsigned int d4chcr_next;
+    int bp = f->env.ipubp & 0x7f;
+    int fp = (f->env.ipubp >> 16) & 0x3;
+    int ifc = (f->env.ipubp >> 8) & 0xf;
+    unsigned int d4madr_next = f->env.d4madr - ((fp + ifc) << 4);
+    unsigned int d4qwc_next = f->env.d4qwc + (fp + ifc);
+    unsigned int d4tadr_next = f->env.d4tadr;
+    unsigned int d4chcr_next = f->env.d4chcr | 0x100;
     int index;
     int index_next;
     int id;
 
-    bp = f->env.ipubp & 0x7F;
-    fp = (f->env.ipubp >> 16) & 0x3;
-    ifc = (f->env.ipubp >> 8) & 0xF;
-    d4madr_next = f->env.d4madr - ((fp + ifc) << 4);
-    d4qwc_next = f->env.d4qwc + (fp + ifc);
-    d4tadr_next = f->env.d4tadr;
-    d4chcr_next = f->env.d4chcr | 0x100;
     WaitSema(f->sema);
     if (d4madr_next < (unsigned int)f->data) {
-        d4qwc_next = ((unsigned int)f->data - d4madr_next) >> 4;
-        d4madr_next += f->n * VIBUF_ELM_SIZE;
-        d4tadr_next = DmaAddr(f->tag);
-        id = (f->env.d4madr == (unsigned int)f->data || f->env.d4madr == (unsigned int)f->data + f->n * VIBUF_ELM_SIZE)
-                 ? 0
-                 : 3;
-        d4chcr_next = DmaAddr(f->env.d4chcr) | (id << 28) | 0x100;
-        if (!IsInRegion(0, f->dmaStart, f->dmaN, f->n)) {
+        d4qwc_next = (VB_DATA_ADDR(0) - d4madr_next) >> 4;
+        d4madr_next += (unsigned int)(f->n * VIBUF_ELM_SIZE);
+        d4tadr_next = VB_TAG_ADDR(0);
+        id = (f->env.d4madr == VB_DATA_ADDR(0) || f->env.d4madr == VB_DATA_ADDR(f->n)) ? 0 : 3;
+        d4chcr_next = (f->env.d4chcr & 0x0fffffff) | (id << 28) | 0x100;
+        if (!VB_IsInRegion(0, f->dmaStart, f->dmaN, f->n)) {
             f->dmaStart = f->n - 1;
             f->dmaN++;
         }
-    } else {
-        index = (f->env.d4tadr == DmaAddr(f->tag + f->n + 1)) ? 0
-                                                               : (f->env.d4tadr - (unsigned int)f->data) / VIBUF_ELM_SIZE;
-        index_next = (d4madr_next == DmaAddr(f->tag + f->n + 1)) ? 0
-                                                                  : (d4madr_next - (unsigned int)f->data) / VIBUF_ELM_SIZE;
-        if (index != index_next) {
-            d4tadr_next = DmaAddr(f->tag + index);
-            d4qwc_next = ((unsigned int)f->data + index * VIBUF_ELM_SIZE - d4madr_next) >> 4;
-            id = ((unsigned int)f->data + (f->env.d4tadr - (unsigned int)f->data) % (f->n * VIBUF_ELM_SIZE) ==
-                  (unsigned int)f->data + ((f->dmaStart + f->dmaN) % f->n) * VIBUF_ELM_SIZE)
-                     ? 0
-                     : 3;
-            d4chcr_next = DmaAddr(f->env.d4chcr) | (id << 28) | 0x100;
-            if (!IsInRegion(index_next, f->dmaStart, f->dmaN, f->n)) {
-                f->dmaStart = index_next;
-                f->dmaN++;
-            }
+    } else if ((index = getFIFOindex(f, (void*)f->env.d4madr)) != (index_next = getFIFOindex(f, (void*)d4madr_next))) {
+        d4tadr_next = VB_TAG_ADDR(index);
+        d4qwc_next = (VB_DATA_ADDR(index) - d4madr_next) >> 4;
+        id = (VB_WRAP_ADDR(f->env.d4madr) == VB_DATA_ADDR((f->dmaStart + f->dmaN) % f->n)) ? 0 : 3;
+        d4chcr_next = (f->env.d4chcr & 0x0fffffff) | (id << 28) | 0x100;
+        if (!VB_IsInRegion(index_next, f->dmaStart, f->dmaN, f->n)) {
+            f->dmaStart = index_next;
+            f->dmaN++;
         }
     }
     if (f->env.d3madr && f->env.d3qwc) {
@@ -1148,103 +1149,76 @@ int viBufRestartDMA(ViBuf* f)
 INCLUDE_ASM("asm/nonmatchings/source/mpeg/viBufRestartDMA__FP5ViBuf.s")
 #endif
 
-#ifdef NON_MATCHING
-// 76/91: control flow differs from the ezmpeg sample
 int viBufModifyPts(ViBuf* f, TimeStamp* new_ts)
 {
     TimeStamp* ts;
-    int rd;
-    int datasize;
-    int loop;
-    int len;
+    int rd = (f->wt_ts - f->count_ts + f->n_ts) % f->n_ts;
+    int datasize = VIBUF_ELM_SIZE * f->n;
+    int loop = 1;
 
-    rd = (f->n_ts + f->wt_ts - f->count_ts) % f->n_ts;
-    datasize = f->n * VIBUF_ELM_SIZE;
-    loop = 1;
-    if (f->count_ts <= 0) {
-        return 0;
-    }
-    while (loop) {
-        ts = f->ts + rd;
-        if (ts->len == 0 || new_ts->len == 0) {
-            return 0;
-        }
-        if ((ts->pos + datasize - new_ts->pos) % datasize < new_ts->len) {
-            len = new_ts->pos + new_ts->len - ts->pos;
-            if (len > ts->len) {
-                len = ts->len;
+    if (f->count_ts > 0) {
+        while (loop) {
+            ts = f->ts + rd;
+            if (ts->len == 0 || new_ts->len == 0) {
+                break;
             }
-            ts->pos = (ts->pos + len) % datasize;
-            ts->len -= len;
-            if (ts->len == 0) {
-                if (ts->pts >= 0) {
-                    ts->pts = -1;
-                    ts->dts = -1;
-                    ts->pos = 0;
-                    ts->len = 0;
+            if (IsPtsInRegion(ts->pos, new_ts->pos, new_ts->len, datasize)) {
+                int len = VB_MIN(new_ts->pos + new_ts->len - ts->pos, ts->len);
+                ts->pos = (ts->pos + len) % datasize;
+                ts->len -= len;
+                if (ts->len == 0) {
+                    if (ts->pts >= 0) {
+                        ts->pts = -1;
+                        ts->dts = -1;
+                        ts->pos = 0;
+                        ts->len = 0;
+                    }
+                    f->count_ts = VB_MAX(f->count_ts - 1, 0);
                 }
-                f->count_ts = (f->count_ts - 1 < 0) ? 0 : f->count_ts - 1;
+            } else {
+                loop = 0;
             }
-        } else {
-            loop = 0;
+            rd = (rd + 1) % f->n_ts;
         }
-        rd = (rd + 1) % f->n_ts;
     }
     return 0;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/mpeg/viBufModifyPts__FP5ViBufP9TimeStamp.s")
-#endif
 
-#ifdef NON_MATCHING
-// 51/116: control flow differs from the ezmpeg sample
 int viBufGetTs(ViBuf* f, TimeStamp* ts)
 {
-    unsigned int d4madr;
-    unsigned int ipubp;
-    int bp;
-    int fp;
-    int ifc;
-    unsigned int d4madr_next;
+    unsigned int d4madr = *D4_MADR;
+    unsigned int ipubp = *IPU_BP;
+    int bp = f->env.ipubp & 0x7f;
+    int fp = (ipubp >> 16) & 0x3;
+    int ifc = (ipubp >> 8) & 0xf;
+    unsigned int d4madr_next = d4madr - ((fp + ifc) << 4);
     unsigned int stop;
-    int datasize;
-    int isEnd;
+    int datasize = VIBUF_ELM_SIZE * f->n;
+    int isEnd = 0;
     int tscount;
     int wt;
     int i;
-    int rd;
 
-    d4madr = *D4_MADR;
-    ipubp = *IPU_BP;
-    bp = f->env.ipubp & 0x7F;
-    fp = (ipubp >> 16) & 0x3;
-    ifc = (ipubp >> 8) & 0xF;
-    d4madr_next = d4madr - ((fp + ifc) << 4);
-    datasize = f->n * VIBUF_ELM_SIZE;
-    isEnd = 0;
     WaitSema(f->sema);
     ts->pts = -1;
     ts->dts = -1;
-    stop = (datasize + d4madr_next + (bp >> 3) - (unsigned int)f->data) % (unsigned int)datasize;
+    stop = (d4madr_next + (bp >> 3) + datasize - (unsigned int)f->data) % datasize;
     tscount = f->count_ts;
     wt = f->wt_ts;
     for (i = 0; i < tscount && !isEnd; i++) {
-        rd = (f->n_ts + wt - tscount + i) % f->n_ts;
-        if ((int)(stop + datasize - f->ts[rd].pos) % datasize < f->ts[rd].len) {
+        int rd = (wt - tscount + f->n_ts + i) % f->n_ts;
+        if (IsPtsInRegion(stop, f->ts[rd].pos, f->ts[rd].len, datasize)) {
             ts->pts = f->ts[rd].pts;
             ts->dts = f->ts[rd].dts;
             f->ts[rd].pts = -1;
             f->ts[rd].dts = -1;
             isEnd = 1;
-            f->count_ts -= (f->count_ts > 0) ? isEnd : f->count_ts;
+            f->count_ts -= VB_MIN(1, f->count_ts);
         }
     }
     SignalSema(f->sema);
     return 1;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/mpeg/viBufGetTs__FP5ViBufP9TimeStamp.s")
-#endif
 
 // Not in the game: auto-inlined into videoDecCreate (vibuf.c).
 int viBufCreate(ViBuf* f, u_long128* data, u_long128* tag, int size, TimeStamp* ts, int n_ts)
@@ -1414,20 +1388,21 @@ int videoDecIsFlushed(VideoDec* vd)
     return (unsigned char)(viBufCount(&vd->vibuf) == 0 && sceMpegIsRefBuffEmpty(&vd->mpeg));
 }
 
-#ifdef NON_MATCHING
-// 17/29: loop shape differs
+inline void voBufReset(VoBuf* f)
+{
+    f->count = 0;
+    f->write = 0;
+}
+
 void videoDecMain(VideoDec* vd)
 {
     viBufReset(&vd->vibuf);
-    voBuf->write = voBuf->count = 0;
+    voBufReset(voBuf);
     decBs0(vd);
     while (voBuf->count) {
     }
     vd->state = 3;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/mpeg/videoDecMain__FP8VideoDec.s")
-#endif
 
 // Not in the game: auto-inlined into decBs0 (videoout.c).
 static inline VoData* voBufGetData(VoBuf* f)
