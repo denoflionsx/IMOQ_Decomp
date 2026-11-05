@@ -250,7 +250,7 @@ ReadBuf* readBuf;
 VideoDec* videoDec;
 AudioDec* audioDec;
 static unsigned char* mpegWork;
-static int mpegWorkSize;
+static unsigned int mpegWorkSize;
 static u_long128* viBufData;
 static u_long128* viBufTag;
 VoBuf* voBuf;
@@ -259,6 +259,13 @@ static unsigned char* audioBuff;
 static void* defMainStack;
 static void* videoDecStack;
 ccTscb* wakeTesb;
+
+// Takes the thread as an argument, so the name store uses ccStartThread's
+// return value directly instead of reloading wakeTesb. The name is ours.
+static inline void setThreadName(ccTscb* t, char* name)
+{
+    t->name = name;
+}
 int videoDecTh;
 int defMainTh;
 static signed char thEndFlag;
@@ -404,8 +411,6 @@ static void WakeThread(ccTscb*)
     }
 }
 
-#ifdef NON_MATCHING
-// 87/206: register allocation diverges after the voBuf setup
 static void initAll(char* bsfilename)
 {
     struct ThreadParam th_param;
@@ -431,8 +436,7 @@ static void initAll(char* bsfilename)
     }
     voBuf = (VoBuf*)ccMemalign(0x80, sizeof(VoBuf));
     voBufCreate(voBuf, 2);
-    wakeTesb = ccStartThread((void (*)(void*))WakeThread, 3, 0x800);
-    wakeTesb->name = "MPEG WAKE";
+    setThreadName(wakeTesb = ccStartThread((void (*)(void*))WakeThread, 3, 0x800), "MPEG WAKE");
     defMainStack = ccMalloc(0x4000);
     th_param.entry = (void*)defMain;
     th_param.stack = defMainStack;
@@ -456,9 +460,6 @@ static void initAll(char* bsfilename)
     StartThread(defMainTh, 0);
     StartThread(videoDecTh, videoDec);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/mpeg/initAll__FPc.s")
-#endif
 
 static void termAll()
 {
@@ -1057,9 +1058,6 @@ int viBufStopDMA(ViBuf* f)
     return 1;
 }
 
-#ifdef NON_MATCHING
-// 45/259: the SDK sample (cdvd/OLD/mpgst_cd/vibuf.c) as written; the game keeps
-// f->env.d4tadr in s0 through a temp, not d4tadr_next, so the saved registers rotate.
 int viBufRestartDMA(ViBuf* f)
 {
     int bp = f->env.ipubp & 0x7f;
@@ -1068,6 +1066,9 @@ int viBufRestartDMA(ViBuf* f)
     unsigned int d4madr_next = f->env.d4madr - ((fp + ifc) << 4);
     unsigned int d4qwc_next = f->env.d4qwc + (fp + ifc);
     unsigned int d4tadr_next = f->env.d4tadr;
+    // Read again (as in the Release 3.0 sample's init block): the value then lives
+    // in a shared temp, which gives the game's registers.
+    d4tadr_next = f->env.d4tadr;
     unsigned int d4chcr_next = f->env.d4chcr | 0x100;
     int index;
     int index_next;
@@ -1117,9 +1118,6 @@ int viBufRestartDMA(ViBuf* f)
     SignalSema(f->sema);
     return 1;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/mpeg/viBufRestartDMA__FP5ViBuf.s")
-#endif
 
 int viBufModifyPts(ViBuf* f, TimeStamp* new_ts)
 {
