@@ -111,6 +111,12 @@ public:
     /* 0x68 */ unsigned int push;
     /* 0x6C */ unsigned int unpush;
     /* 0x70 */ unsigned int repeat;
+
+    static unsigned char actuaterSw;
+    void Init(unsigned char _port, unsigned char _slot);
+    void Ctrl();
+    void SetActuater(int act0, int act1, int time);
+    void Read();
 };
 typedef char check_size_ccPad[sizeof(ccPad) == 0x74 ? 1 : -1];
 

@@ -26,6 +26,7 @@ main:system/ringbuff   link   -O2,p -inline auto
 main:system/sysview    link   -O4,p -inline auto
 main:system/sysblt     link   -O4,p -inline auto
 main:system/sysdebug   link   -O4,p
+main:system/syspad     link   -O4,p -inline auto
 main:system/fade       link   -O2,p
 gcmn:source/gimmick    link   -O2,p -inline auto
 desktop:source/MediaTbl link  -O2
