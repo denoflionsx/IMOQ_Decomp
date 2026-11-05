@@ -97,6 +97,7 @@ gcmn:source/fellow17   link   -O2,p -inline auto
 gcmn:source/uprollstr  link   -O2,p -inline auto
 gcmn:source/gmsymbol   link   -O2,p -inline auto
 gcmn:source/merchan    link   -O2,p -inline auto
+gcmn:source/tobj       link   -O2,p -inline auto
 desktop:source/acces   link   -O2,p -inline auto
 desktop:source/webnews link   -O2,p -inline auto nowarmup
 demo:source/demo        link   -O2,p -inline auto

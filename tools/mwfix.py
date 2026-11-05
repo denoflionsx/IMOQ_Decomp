@@ -130,6 +130,29 @@ def extern_sections(d, names, abs_syms):
     strs = sh[shstrndx][4]
     secname = [d[strs + s[0]:d.index(b'\0', strs + s[0])].decode('latin1') for s in sh]
     targets = {i for i, n in enumerate(secname) if n in names}
+    abs_syms = dict(abs_syms)
+    # Function-local statics are named `name$N`, N a counter of the whole
+    # compile, so ours differ from the game's (u$144 here, u$983 there). Pair
+    # the ones with no exact match by base name, in address order.
+    ours = {}
+    for s in sh:
+        if s[1] != 2:
+            continue
+        strtab = sh[s[6]][4]
+        for j in range(s[5] // 16):
+            no, val, size, info, other, shndx = struct.unpack_from('<IIIBBH', d, s[4] + j * 16)
+            name = d[strtab + no:d.index(b'\0', strtab + no)].decode('latin1')
+            if shndx in targets and '$' in name and name not in abs_syms:
+                ours.setdefault(name.split('$')[0], []).append((shndx, val, name))
+    theirs = {}
+    for n, a in abs_syms.items():
+        if '$' in n:
+            theirs.setdefault(n.split('$')[0], []).append(a)
+    for base, syms in ours.items():
+        addrs = sorted(theirs.get(base, []))
+        if len(addrs) == len(syms):
+            for (_, _, name), a in zip(sorted(syms), addrs):
+                abs_syms[name] = a
     missing = []
     for s in sh:
         if s[1] != 2:  # SHT_SYMTAB

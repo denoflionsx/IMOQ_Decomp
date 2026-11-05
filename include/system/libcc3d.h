@@ -48,6 +48,19 @@ public:
     ccCoord();
     void SetMatrix_PosRotZYX(float* pos, float* rot);
     void SetMatrix_PosRotZYXScale(float* pos, float* rot, float* scale);
+    void _SetLWMatrix();
+    // Bring the world matrix up to date. Inline: the game copies the local
+    // matrix for a root coord and calls _SetLWMatrix otherwise. The name is
+    // ours.
+    void UpdateLWMatrix()
+    {
+        if (parent == 0) {
+            sceVu0CopyMatrix(lwMatrix, matrix);
+            matCalcSW = 0;
+        } else {
+            _SetLWMatrix();
+        }
+    }
 };
 typedef char check_size_ccCoord[sizeof(ccCoord) == 0x90 ? 1 : -1];
 

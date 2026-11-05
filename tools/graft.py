@@ -106,7 +106,7 @@ class GameData:
 
     def __init__(self, paths):
         self.bytes, self.size, self.table = {}, {}, set()
-        start, ends = {}, {}
+        start, ends, file_of = {}, {}, {}
         for p in paths:
             cur = None
             for line in open(p, encoding='utf-8'):
@@ -114,6 +114,7 @@ class GameData:
                 if m:
                     cur = m.group(1)
                     self.bytes[cur] = b''
+                    file_of[cur] = p
                     continue
                 if not cur:
                     continue
@@ -135,10 +136,13 @@ class GameData:
                     self.bytes[cur] += bytes.fromhex(m.group(1))
             if cur in start:
                 ends[cur] = start[cur] + len(self.bytes[cur])  # the file's last label
-        labels = sorted((addr, n) for n, addr in start.items())
-        for k, (addr, n) in enumerate(labels):
-            nxt = labels[k + 1][0] if k + 1 < len(labels) else ends.get(n, addr)
-            self.size[n] = nxt - addr
+        # The next label in the same file: a file's last literal ends with the
+        # file, not at the next section's first label.
+        for p in paths:
+            labels = sorted((addr, n) for n, addr in start.items() if file_of[n] == p)
+            for k, (addr, n) in enumerate(labels):
+                nxt = labels[k + 1][0] if k + 1 < len(labels) else ends.get(n, addr)
+                self.size[n] = nxt - addr
 
     def words(self, label):
         b = self.bytes[label]
