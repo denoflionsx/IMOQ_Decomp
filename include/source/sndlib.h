@@ -4,6 +4,26 @@
 
 class ccChar;
 
+// The sound system's state. Layout from the game's DWARF info
+// (docs/dwarf/source/loaddisp.h); only the first fields are spelled out so far.
+class ccSound {  // size 0x150
+public:
+    /* 0x000 */ int mainVol;
+    /* 0x004 */ int bgmVol;
+    /* 0x008 */ int seVol;
+    /* 0x00C */ int outputMode;
+    /* 0x010 */ int iopSQAddrOld;
+    /* 0x014 */ unsigned char standby;
+    /* 0x015 */ unsigned char loadFlag;
+    /* 0x016 */ unsigned char sndDebugFlag;
+    /* 0x017 */ unsigned char gameStart;
+    /* 0x018 */ int fieldNum;
+    /* 0x01C */ unsigned char rest[0x134];
+};
+typedef char check_size_ccSound[sizeof(ccSound) == 0x150 ? 1 : -1];
+
+extern ccSound* ccSnd;
+
 void ccSetMainVol(int vol);
 void ccSqPlay(int sqId);
 void ccSqStop(int sqId);

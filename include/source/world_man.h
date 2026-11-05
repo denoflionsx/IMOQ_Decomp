@@ -100,12 +100,31 @@ public:
     void SetLightDirection(ccDistantLight* light);
     void SetStartPos(float* pos);
     float GetHeight(float x, float y);
+    int GetTownType();
+    WORDPARAM* GetWordParamPtr(int id);
 };
 typedef char check_size_WORLD_MAN[sizeof(WORLD_MAN) == 0x4e0 ? 1 : -1];
 
 extern WORLD_MAN* worldman;
 
 class ccStream;
+
+class WORDPARAM {  // size 0x30
+public:
+    /* 0x00 */ char* word;
+    /* 0x04 */ int ID;
+    /* 0x08 */ int pri;
+    /* 0x0C */ int fieldType;
+    /* 0x10 */ int dungeonSize;
+    /* 0x14 */ int weather;
+    /* 0x18 */ int ground;
+    /* 0x1C */ int object;
+    /* 0x20 */ int areaLevel;
+    /* 0x24 */ int enemyOfs;
+    /* 0x28 */ int itemOfs;
+    /* 0x2C */ int circleOfs;
+};
+typedef char check_size_WORDPARAM[sizeof(WORDPARAM) == 0x30 ? 1 : -1];
 
 class MOVETEX {  // size 0x14
 public:
