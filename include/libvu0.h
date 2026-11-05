@@ -28,6 +28,7 @@ void sceVu0SubVector(float v0[4], float v1[4], float v2[4]);
 float sceVu0InnerProduct(float v0[4], float v1[4]);
 void sceVu0TransMatrix(float m0[4][4], float m1[4][4], float tv[4]);
 void sceVu0AddVector(float v0[4], float v1[4], float v2[4]);
+void sceVu0DivVector(float v0[4], float v1[4], float q);
 void sceVu0RotMatrix(float m0[4][4], float m1[4][4], float rot[4]);
 void sceVu0ApplyMatrix(float v0[4], float m0[4][4], float v1[4]);
 void sceVu0RotTransPers(int v0[4], float m0[4][4], float v1[4], int mode);

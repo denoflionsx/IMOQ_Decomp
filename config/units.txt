@@ -103,6 +103,7 @@ gcmn:source/tobj       link   -O2,p -inline auto
 gcmn:source/enemyU     link   -O2,p -inline auto
 gcmn:source/bosscam    link   -O2,p -inline auto
 gcmn:source/gmbox      link   -O2,p -inline auto
+gcmn:source/field      link   -O2,p -inline auto
 desktop:source/acces   link   -O2,p -inline auto
 desktop:source/webnews link   -O2,p -inline auto nowarmup
 desktop:source/stfroll link   -O2,p -inline auto

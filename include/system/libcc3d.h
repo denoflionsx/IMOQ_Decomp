@@ -205,6 +205,9 @@ public:
     /* 0xB0 */ float intensity;
     /* 0xC0 */ sceVu0FVECTOR color;
     /* 0xD0 */ sceVu0FVECTOR dirc;
+
+    void GetDirc(float* d);
+    float* GetColor() { return color; }  // inline: field's CalcVertexColor takes the color first
 };
 typedef char check_size_ccDistantLight[sizeof(ccDistantLight) == 0xe0 ? 1 : -1];
 
@@ -225,6 +228,13 @@ public:
 typedef char check_size_ccOmniLight[sizeof(ccOmniLight) == 0xd0 ? 1 : -1];
 
 extern float lightVector[4];  // system/libcc3d.cpp
+class ccBbox {  // size 0x30
+public:
+    /* 0x00 */ sceVu0FVECTOR vertex[2];
+    /* 0x20 */ sceVu0FVECTOR center;
+};
+typedef char check_size_ccBbox[sizeof(ccBbox) == 0x30 ? 1 : -1];
+
 class ccModelDmaVertex {  // size 0x6
 public:
     /* 0x00 */ signed short x;
@@ -232,6 +242,15 @@ public:
     /* 0x04 */ signed short z;
 };
 typedef char check_size_ccModelDmaVertex[sizeof(ccModelDmaVertex) == 0x6 ? 1 : -1];
+
+class ccModelDmaColor {  // size 0x4
+public:
+    /* 0x00 */ unsigned char r;
+    /* 0x01 */ unsigned char g;
+    /* 0x02 */ unsigned char b;
+    /* 0x03 */ unsigned char a;
+};
+typedef char check_size_ccModelDmaColor[sizeof(ccModelDmaColor) == 0x4 ? 1 : -1];
 
 class ccModelDmaST {  // size 0x4
 public:
