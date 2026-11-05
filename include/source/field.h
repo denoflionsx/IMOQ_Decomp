@@ -6,6 +6,8 @@
 #include "libvu0.h"
 
 class ccClump;
+class ccDistantLight;
+class ccModel;
 class ccStream;
 
 class tagQUAD {  // size 0x60
@@ -38,8 +40,27 @@ public:
     /* 0xCF6F0 */ char mnt[40][40];
     /* 0xCFD30 */ ccStream *ccsc;
 
+    FIELD();
+    ~FIELD();
+    void SetCCS(ccStream* p);
+    float GetHeight(int x, int y);
+    void SetHeight(int x, int y, float z);
+    void MakeField(int type);
+    void SetSmallMESH(int x, int y, ccModel* model);
     void SetObjectPosition2(unsigned int x, unsigned int y, int w, int h, ccClump* clump, int flatflag, float z);
+    int CheckArea(int x, int y, int x2, int y2);
+    int CheckAreaHeight(int x, int y, int w, int h);
+    int CheckMount(int x, int y, int x2, int y2);
+    void Flat(int x, int y, int w, int h);
+    void Hide(int x, int y, int w, int h);
+    void CalcWorldMeshPosition(float* pos, int x, int y);
+    void GetColor(float* n, int x, int y);
+    void CalcQuadVertexNormal();
+    void CalcVertexColor(float* ambient, ccDistantLight* light);
+    void InitQuad();
 };
 typedef char check_size_FIELD[sizeof(FIELD) == 0xcfd40 ? 1 : -1];
+
+void Lambert(float* light, float* n, float* color, float* ambient, float* lightcolor);
 
 #endif
