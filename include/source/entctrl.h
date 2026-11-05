@@ -104,5 +104,6 @@ extern ccEntryCtrl* g_entCtrl;
 
 void ccEntryParamCopy(ccEntryParam* dst, ccEntryParam* src);
 void ccEntryParamClear(ccEntryParam* p);
+void ccRegisterNpc(int lid);
 
 #endif

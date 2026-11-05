@@ -187,6 +187,7 @@ public:
 
     void SetHitSW(int sw);
     void HitEnable();
+    void HitDisable();
     int CollisionDetection();
 };
 
