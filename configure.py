@@ -121,6 +121,31 @@ def align_of(addr):
     return a
 
 
+ASM_REF_RE = re.compile(r'(?:\.word\s+|%(?:hi|lo|gp_rel)\()([A-Za-z_.$][\w.$]*)')
+
+
+ASM_DEF_RE = re.compile(r'^\s*(?:glabel|dlabel|jlabel)\s+([A-Za-z_.$][\w.$]*)', re.M)
+
+
+def asm_refs(ps):
+    """Symbols the given assembly pieces refer to as data, without the ones
+    they define themselves."""
+    names, defs = set(), set()
+    for p in ps:
+        if p['type'] != 'bin' and os.path.exists(p['src']):
+            text = open(p['src'], encoding='utf-8', errors='replace').read()
+            names.update(ASM_REF_RE.findall(text))
+            defs.update(ASM_DEF_RE.findall(text))
+    return names - defs
+
+
+def write_if_changed(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    if not os.path.exists(path) or open(path, newline='').read() != text:
+        with open(path, 'w', newline='\n') as f:
+            f.write(text)
+
+
 def write_aliases(t, out):
     """PROVIDE() both ways between assembler-safe names and the real C++ names."""
     files = [f'config/symbol_addrs_{t}.names.tsv']
@@ -377,6 +402,12 @@ def write_ninja(out, units):
         if t != 'main':
             names += ' config/symbol_addrs_main.names.tsv'
 
+        # Names the assembly of files not yet linked refers to, for the statics
+        # of fully compiled files (see --globalize-names).
+        refs = f'build/{t}.asmrefs.txt'
+        write_if_changed(refs, ''.join(f'{n}\n' for n in sorted(asm_refs(
+            [p for p in ps if units.get((t, p['unit']), ('diff',))[0] != 'link']))))
+
         linked = set()
         for unit, ups in by_unit.items():
             parts = []
@@ -461,13 +492,18 @@ def write_ninja(out, units):
                     ext += ' --name-text-sections'
                     if incl:
                         ext += ' --globalize-data'
-                        if t != 'main':
-                            # An overlay file's static data keeps its local name when
-                            # main has a global of the same name (each DESKTOP file's
-                            # static InfoMsg and main's InfoMsg).
-                            ext += ' --keep-local-names config/symbol_addrs_main.txt'
+                    else:
+                        # Only the statics that other files' assembly refers to
+                        # (enemytbl and seWavTbl point at each enemy's WpInfo).
+                        ext += f' --globalize-names {refs}'
+                    if t != 'main':
+                        # An overlay file's static data keeps its local name when
+                        # main has a global of the same name (each DESKTOP file's
+                        # static InfoMsg and main's InfoMsg).
+                        ext += ' --keep-local-names config/symbol_addrs_main.txt'
                     asm_funcs.setdefault(unit, [])
-                    w.append(f'build {lnk}: globalize {src_obj} | {deps}\n  extern = {ext}\n')
+                    gdeps = deps if incl else f'{deps} {refs}'
+                    w.append(f'build {lnk}: globalize {src_obj} | {gdeps}\n  extern = {ext}\n')
             od_units.append(od)
         missing = {u for (tt, u), (s, _) in units.items() if tt == t and s == 'link'} - linked
         if missing:
