@@ -149,6 +149,9 @@ public:
     /* 0x139C */ int m_proccess;
     /* 0x13A0 */ int m_pageIndex;
     /* 0x13A4 */ int m_pageNum;
+    // Inline: the game loads the count before the index in _BGOnly's
+    // last-page test. The name is ours.
+    int PageNum() { return m_pageNum; }
     /* 0x13A8 */ int m_exit;
     /* 0x13AC */ float m_scale;
     /* 0x13B0 */ float m_rot;
@@ -700,8 +703,6 @@ void ccThStaffRollCtrl::_End()
 INCLUDE_ASM("asm/nonmatchings/source/stfroll/_End__17ccThStaffRollCtrlFv.s")
 #endif
 
-#ifdef NON_MATCHING
-// 2 words: the game loads m_pageNum before m_pageIndex in the last-page test.
 void ccThStaffRollCtrl::_BGOnly()
 {
     float t;
@@ -733,7 +734,7 @@ void ccThStaffRollCtrl::_BGOnly()
     // The member's old value: the game stores t only at the end.
     maskBG->transp = m_bgTransparency;
     maskBG->SetTexPos(0, 0, 1);
-    if (m_pageIndex == m_pageNum - 1) {
+    if (m_pageIndex == PageNum() - 1) {
         maskBG->su = 512;
         maskBG->sv = 20;
         maskBG->dx = -256.0f;
@@ -752,9 +753,6 @@ void ccThStaffRollCtrl::_BGOnly()
     maskBG->SendPacket();
     m_bgTransparency = t;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/stfroll/_BGOnly__17ccThStaffRollCtrlFv.s")
-#endif
 
 ccThStaffRollLine::ccThStaffRollLine()
 {
