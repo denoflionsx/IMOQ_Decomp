@@ -31,7 +31,7 @@ compiled functions and INCLUDE_ASM functions in their original order.
 
 Usage: mwfix.py [--globalize-funcs] [--globalize-data] [--globalize-names FILE] [--keep-local-names FILE]
                 [--extern-section NAME ...] [--abs-syms FILE]
-                [--name-text-sections] <in.o> <out.o>
+                [--name-text-sections [--keep-funcs FILE]] <in.o> <out.o>
 """
 import os, re, struct, subprocess, sys, tempfile
 
@@ -153,9 +153,45 @@ def extern_sections(d, names, abs_syms):
     return sorted({secname[i] for i in targets})
 
 
-def name_text_sections(d):
+def dropped_rodata(d, keep):
+    """Indexes of the .rodata sections that only functions not in keep refer
+    to (an inline function the game kept from another file, and its strings)."""
+    shoff, = struct.unpack_from('<I', d, 0x20)
+    shentsize, shnum, shstrndx = struct.unpack_from('<HHH', d, 0x2e)
+    sh = [struct.unpack_from('<10I', d, shoff + i * shentsize) for i in range(shnum)]
+    strs = sh[shstrndx][4]
+    secname = [d[strs + s[0]:d.index(b'\0', strs + s[0])].decode('latin1') for s in sh]
+    symsec, func_at, symtab = {}, {}, None
+    for i, s in enumerate(sh):
+        if s[1] != 2:  # SHT_SYMTAB
+            continue
+        symtab = i
+        strtab = sh[s[6]][4]
+        for j in range(s[5] // 16):
+            no, val, size, info, other, shndx = struct.unpack_from('<IIIBBH', d, s[4] + j * 16)
+            symsec[j] = shndx
+            if info & 0xf == STT_FUNC and val == 0 and shndx < shnum:
+                func_at[shndx] = d[strtab + no:d.index(b'\0', strtab + no)].decode('latin1')
+    users = {}  # rodata section -> functions whose code refers to it
+    for s in sh:
+        if s[1] != 9 or s[6] != symtab or secname[s[7]] != '.text':  # SHT_REL of code
+            continue
+        for k in range(s[5] // 8):
+            off, info = struct.unpack_from('<II', d, s[4] + k * 8)
+            target = symsec.get(info >> 8)
+            if target is not None and target < shnum and secname[target] == '.rodata':
+                users.setdefault(target, set()).add(func_at.get(s[7]))
+    return {r for r, fs in users.items() if fs and all(f is not None and f not in keep for f in fs)}
+
+
+def name_text_sections(d, keep=None):
     """Rename every .text section (and its .rel section) after the function
-    that starts it. Appends a new section-name table to the file."""
+    that starts it. Appends a new section-name table to the file.
+
+    With keep (the functions the game has in this file), a .rodata section
+    that only other functions refer to is renamed .rodata.dropped, so the
+    link script discards it with them."""
+    drop = dropped_rodata(d, keep) if keep is not None else set()
     shoff, = struct.unpack_from('<I', d, 0x20)
     shentsize, shnum, shstrndx = struct.unpack_from('<HHH', d, 0x2e)
     sh = [list(struct.unpack_from('<10I', d, shoff + i * shentsize)) for i in range(shnum)]
@@ -175,6 +211,8 @@ def name_text_sections(d):
         if n == '.text' and i in func_at:
             # Template names (`<`, `,`) are not valid in a link script.
             new[i] = '.text.' + re.sub(r'[^A-Za-z0-9_.$]', '_', func_at[i])
+        elif i in drop:
+            new[i] = '.rodata.dropped'
     for i, s in enumerate(sh):
         if s[1] == 9 and s[7] in new:  # SHT_REL for a renamed section
             new[i] = '.rel' + new[s[7]]
@@ -193,6 +231,13 @@ def main():
     args = sys.argv[1:]
     name_text = '--name-text-sections' in args
     args = [a for a in args if a != '--name-text-sections']
+    # With --keep-funcs FILE (one function name per line, the game's functions
+    # in this file), strings only the other functions use are dropped too.
+    keep_funcs = None
+    if '--keep-funcs' in args:
+        i = args.index('--keep-funcs')
+        keep_funcs = {l.strip() for l in open(args[i + 1]) if l.strip()}
+        del args[i:i + 2]
     globalize = '--globalize-funcs' in args
     args = [a for a in args if a != '--globalize-funcs']
     # With --globalize-data, file-static data is made global too, so that
@@ -233,7 +278,7 @@ def main():
     fix(d)
     gone = extern_sections(d, externs, abs_syms) if externs else []
     if name_text:
-        name_text_sections(d)
+        name_text_sections(d, keep_funcs)
     open(dst, 'wb').write(d)
     if gone:
         cmd = ['mips-linux-gnu-objcopy']
