@@ -21,6 +21,7 @@ main:system/sysdrawenv link   -O2,p -inline auto
 main:source/calc       link   -O2,p -inline auto
 main:source/loaddisp   link   -O2,p -inline auto
 main:source/mcard      link   -O2,p -inline auto
+main:source/message    link   -O2,p -inline auto
 main:system/cdvd       link   -O2,p -inline auto
 main:system/thread     link   -O2,p -inline auto
 main:system/sysframe   link   -O4,p -inline auto
