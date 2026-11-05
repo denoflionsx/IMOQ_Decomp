@@ -146,65 +146,61 @@ ccLoadDisp::~ccLoadDisp()
     loadDispFlag = 0;
 }
 
-#ifdef NON_MATCHING
-// Matches except that the game's inlined ccLayer constructor keeps its this
-// in a stack slot (as in gameover and acces), which also changes the frame.
+// The inlined ccLayer constructors keep their this in a stack slot because
+// ccLayer's member ccDrawPacketCtrl has a destructor (system/syslayer.h).
 ccTscb* ccLoadDispInit()
 {
-    if (game == 0) {
-        return 0;
-    }
-    switch (game->area) {
-    case 0:
-        ld = new ccLoadDisp;
-        ld->loadType = 0;
-        ld->setupInit();
-        ld->townSetup();
-        ld->serverSetup();
-        break;
-    case 1:
-        if (game->areaPrev == 0) {
-            if (strPtr) {
-                return 0;
-            }
-            if (game->field == 8) {
-                return 0;
-            }
+    if (game != 0) {
+        switch (game->area) {
+        case 0:
             ld = new ccLoadDisp;
-            ld->loadType = 1;
+            ld->loadType = 0;
             ld->setupInit();
-            ld->fieldSetup();
+            ld->townSetup();
             ld->serverSetup();
-        } else if (game->areaPrev == 2) {
-            ld = new ccLoadDisp;
-            ld->loadType = 2;
-        } else {
+            break;
+        case 1:
+            if (game->areaPrev == 0) {
+                if (strPtr) {
+                    return 0;
+                }
+                if (game->field == 8) {
+                    return 0;
+                }
+                ld = new ccLoadDisp;
+                ld->loadType = 1;
+                ld->setupInit();
+                ld->fieldSetup();
+                ld->serverSetup();
+            } else if (game->areaPrev == 2) {
+                ld = new ccLoadDisp;
+                ld->loadType = 2;
+            } else {
+                return 0;
+            }
+            break;
+        case 2:
+            if (game->areaPrev == 0 && worldman->GetFieldType() == 4 && game->dungeon == 0) {
+                if (strPtr) {
+                    return 0;
+                }
+                ld = new ccLoadDisp;
+                ld->loadType = 1;
+                ld->setupInit();
+                ld->fieldSetup();
+                ld->serverSetup();
+            } else {
+                ld = new ccLoadDisp;
+                ld->loadType = 2;
+            }
+            break;
+        default:
             return 0;
         }
-        break;
-    case 2:
-        if (game->areaPrev == 0 && worldman->GetFieldType() == 4 && game->dungeon == 0) {
-            if (strPtr) {
-                return 0;
-            }
-            ld = new ccLoadDisp;
-            ld->loadType = 1;
-            ld->setupInit();
-            ld->fieldSetup();
-            ld->serverSetup();
-        } else {
-            ld = new ccLoadDisp;
-            ld->loadType = 2;
-        }
-        break;
-    default:
-        return 0;
+        return ccStartThread(ccLoadDispTh, 0x11, 0x1000);
     }
-    return ccStartThread(ccLoadDispTh, 0x11, 0x1000);
+    return 0;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/loaddisp/ccLoadDispInit__Fv.s")
-#endif
 
 void ccLoadDisp::setupInit()
 {
