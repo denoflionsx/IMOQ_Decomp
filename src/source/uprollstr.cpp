@@ -321,8 +321,129 @@ ccDamUprStr* ccDamUprStr::AddStr(const char* str, int col, int ftype, ccChar* ch
     return damupr;
 }
 
-#ifdef NON_MATCHING
-// Registers differ: the game colors con and n1 after bta and atr.
+// The inline helpers below are reconstructed from the game's register order
+// and debug info (con, n1, sprm, eprm, bprm have no register of their own).
+// The names are ours. See MQCompiler_Decomp answers.md, round 12.
+
+// The type and the masked value in two locals: the game colors them in that
+// order.
+static inline int IsType(ccChar* c, int m)
+{
+    unsigned int t;
+    int r;
+
+    t = c->base->type;
+    r = t & m;
+    return r;
+}
+
+// Assigns through a reference, so it is expanded as statements and con's
+// value is created before n1's.
+static inline void GetCondition(ccChar* c, ccCondition*& out)
+{
+    ccCondition* p;
+
+    p = &c->condition;
+    out = p;
+}
+
+static inline ccSpcParam* SpcParamOf(ccChar* c) { return (ccSpcParam*)c->personality; }
+static inline ccEnemyParam* EnemyParamOf(ccChar* c) { return (ccEnemyParam*)c->personality; }
+static inline ccBossParam* BossParamOf(ccChar* c) { return (ccBossParam*)c->personality; }
+
+// con by reference: a pointer parameter would get its own object, numbered
+// below n1. `one` gives the optimizer an earlier 1.0f, so the constant's temp
+// is created before speedValue's, as in the game.
+static inline int IconNo(int i, ccCondition*& con, ccBattleAbility* bta, ccAttribute* atr)
+{
+    int n1 = -1;
+    const float one = 1.0f;
+    switch (i) {
+    case 0:
+        if (con->poison) n1 = 0;
+        break;
+    case 1:
+        if (con->curse) n1 = 6;
+        break;
+    case 2:
+        if (con->paralysis) n1 = 1;
+        break;
+    case 3:
+        if (con->sleep) n1 = 5;
+        break;
+    case 4:
+        if (con->confusion) n1 = 4;
+        break;
+    case 5:
+        if (con->charm) n1 = 3;
+        break;
+    case 6:
+        if (con->speed) {
+            if (con->speedValue < one) {
+                n1 = 2;
+            } else if (con->speedValue > one) {
+                n1 = 22;
+            }
+        }
+        break;
+    case 7:
+        if (bta->pAtk < 0) n1 = 7;
+        else if (bta->pAtk > 0) n1 = 23;
+        break;
+    case 8:
+        if (bta->pDef < 0) n1 = 8;
+        else if (bta->pDef > 0) n1 = 24;
+        break;
+    case 9:
+        if (bta->pHit < 0) n1 = 9;
+        else if (bta->pHit > 0) n1 = 25;
+        break;
+    case 10:
+        if (bta->mAtk < 0) n1 = 10;
+        else if (bta->mAtk > 0) n1 = 26;
+        break;
+    case 11:
+        if (bta->mDef < 0) n1 = 11;
+        else if (bta->mDef > 0) n1 = 27;
+        break;
+    case 12:
+        if (bta->mHit < 0) n1 = 12;
+        else if (bta->mHit > 0) n1 = 28;
+        break;
+    case 13:
+        if (atr->soil < 0) n1 = 13;
+        else if (atr->soil > 0) n1 = 29;
+        break;
+    case 14:
+        if (atr->water < 0) n1 = 14;
+        else if (atr->water > 0) n1 = 30;
+        break;
+    case 15:
+        if (atr->fire < 0) n1 = 15;
+        else if (atr->fire > 0) n1 = 31;
+        break;
+    case 16:
+        if (atr->wind < 0) n1 = 16;
+        else if (atr->wind > 0) n1 = 32;
+        break;
+    case 17:
+        if (atr->thunder < 0) n1 = 17;
+        else if (atr->thunder > 0) n1 = 33;
+        break;
+    case 18:
+        if (atr->dark < 0) n1 = 18;
+        else if (atr->dark > 0) n1 = 34;
+        break;
+    case 19:
+        if (con->regeneHP) n1 = 20;
+        break;
+    case 20:
+        if (con->regeneSP) n1 = 21;
+        break;
+    }
+    return n1;
+}
+
 int ccConditionIconNum(ccChar* cmnd)
 {
     int n0;
@@ -332,113 +453,27 @@ int ccConditionIconNum(ccChar* cmnd)
     ccAttribute* atr;
 
     n0 = 0;
-    con = &cmnd->condition;
+    GetCondition(cmnd, con);
     bta = 0;
     atr = 0;
-    if (cmnd->base->type & 7) {
-        ccSpcParam* sprm = (ccSpcParam*)cmnd->personality;
+    if (IsType(cmnd, 7)) {
+        ccSpcParam* sprm = SpcParamOf(cmnd);
         bta = &sprm->temp.battleAbility;
         atr = &sprm->temp.attribute;
-    } else if (cmnd->base->type & 0x60) {
-        ccEnemyParam* eprm = (ccEnemyParam*)cmnd->personality;
+    } else if (IsType(cmnd, 0x60)) {
+        ccEnemyParam* eprm = EnemyParamOf(cmnd);
         bta = &eprm->temp.battleAbility;
         atr = &eprm->temp.attribute;
-    } else if (cmnd->base->type & 0x80) {
-        ccBossParam* bprm = (ccBossParam*)cmnd->personality;
+    } else if (IsType(cmnd, 0x80)) {
+        ccBossParam* bprm = BossParamOf(cmnd);
         bta = &bprm->temp.battleAbility;
         atr = &bprm->temp.attribute;
     }
     for (int i = 0; i < 21; i++) {
-        n1 = -1;
-        switch (i) {
-        case 0:
-            if (con->poison) n1 = 0;
-            break;
-        case 1:
-            if (con->curse) n1 = 6;
-            break;
-        case 2:
-            if (con->paralysis) n1 = 1;
-            break;
-        case 3:
-            if (con->sleep) n1 = 5;
-            break;
-        case 4:
-            if (con->confusion) n1 = 4;
-            break;
-        case 5:
-            if (con->charm) n1 = 3;
-            break;
-        case 6:
-            if (con->speed) {
-                if (con->speedValue < 1.0f) {
-                    n1 = 2;
-                } else if (con->speedValue > 1.0f) {
-                    n1 = 22;
-                }
-            }
-            break;
-        case 7:
-            if (bta->pAtk < 0) n1 = 7;
-            else if (bta->pAtk > 0) n1 = 23;
-            break;
-        case 8:
-            if (bta->pDef < 0) n1 = 8;
-            else if (bta->pDef > 0) n1 = 24;
-            break;
-        case 9:
-            if (bta->pHit < 0) n1 = 9;
-            else if (bta->pHit > 0) n1 = 25;
-            break;
-        case 10:
-            if (bta->mAtk < 0) n1 = 10;
-            else if (bta->mAtk > 0) n1 = 26;
-            break;
-        case 11:
-            if (bta->mDef < 0) n1 = 11;
-            else if (bta->mDef > 0) n1 = 27;
-            break;
-        case 12:
-            if (bta->mHit < 0) n1 = 12;
-            else if (bta->mHit > 0) n1 = 28;
-            break;
-        case 13:
-            if (atr->soil < 0) n1 = 13;
-            else if (atr->soil > 0) n1 = 29;
-            break;
-        case 14:
-            if (atr->water < 0) n1 = 14;
-            else if (atr->water > 0) n1 = 30;
-            break;
-        case 15:
-            if (atr->fire < 0) n1 = 15;
-            else if (atr->fire > 0) n1 = 31;
-            break;
-        case 16:
-            if (atr->wind < 0) n1 = 16;
-            else if (atr->wind > 0) n1 = 32;
-            break;
-        case 17:
-            if (atr->thunder < 0) n1 = 17;
-            else if (atr->thunder > 0) n1 = 33;
-            break;
-        case 18:
-            if (atr->dark < 0) n1 = 18;
-            else if (atr->dark > 0) n1 = 34;
-            break;
-        case 19:
-            if (con->regeneHP) n1 = 20;
-            break;
-        case 20:
-            if (con->regeneSP) n1 = 21;
-            break;
-        }
+        n1 = IconNo(i, con, bta, atr);
         if (n1 != -1) {
             n0++;
         }
     }
     return n0;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/uprollstr/ccConditionIconNum__FP6ccChar.s")
-#endif
