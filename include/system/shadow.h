@@ -6,6 +6,24 @@
 #include "libdma.h"
 #include "system/syslayer.h"
 
+class ccView;
+
+// A shadow's buffer settings in a CCS file.
+class ccShadowChunk {  // size 0x1c
+public:
+    /* 0x00 */ char base[8];  // ccChunkBasis
+    /* 0x08 */ signed short pri;
+    /* 0x0A */ unsigned short buffx;
+    /* 0x0C */ unsigned short buffy;
+    /* 0x0E */ unsigned short buffw;
+    /* 0x10 */ unsigned short buffh;
+    /* 0x12 */ unsigned short zbuffx;
+    /* 0x14 */ unsigned short zbuffy;
+    /* 0x16 */ unsigned char multi;
+    /* 0x17 */ unsigned char shift;
+    /* 0x18 */ float length;
+};
+
 class ccShadowPacketList {  // size 0x10
 public:
     /* 0x00 */ ccShadowPacketList* next;
@@ -31,7 +49,18 @@ public:
     /* 0x15E */ unsigned char multi;
     /* 0x15F */ unsigned char shift;
 
+    ccShadowPacket(short pri, ccView* view);
+    ccShadowPacket(ccShadowChunk* chunk, ccView* view);
+    ~ccShadowPacket();
+    void SetShadowGSReg(ccLayer* layer, short tbp0, short zbp0, short tpsm, unsigned char tw, unsigned char th);
+    void TransShadowTex(int flag);
+    void FillShadowBuff(unsigned char alpha);
+    void SetShadowPacket();
     static void SetShadowPacketAll();
+    ccShadowPacketList* GetPacketList(int alpha);
+    void AddPacket(int alpha, void* tag1, void* tag2);
+    void SetBuffer(int x, int y, int w, int h);
+    static ccShadowPacket* root;
 };
 typedef char check_size_ccShadowPacket[sizeof(ccShadowPacket) == 0x160 ? 1 : -1];
 

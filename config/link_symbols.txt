@@ -27,3 +27,7 @@ ccTransPosP2W__FPfPf = 0x0059B980;
 ccTransPosW2M__FPfPf = 0x0059B900;
 checkPartyAnnihilation__Fv = 0x0059D080;
 plw = 0x007302E0;
+
+// shadow.cpp's TransShadowTex is kept as assembly; its static zureTbl comes from
+// the C attempt grafted in its place, under the compiler's own name.
+"zureTbl$6556" = 0x002FB130;
