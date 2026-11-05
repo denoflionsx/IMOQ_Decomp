@@ -26,5 +26,10 @@ extern CAMERA* activeCamPtr;
 
 int checkCameraID();
 int checkCameraType();
+int checkCameraCtrlType();
+float checkCameraDistModValue();
+void changeCamera(int id);
+void cameraSetPos(float* pos, int id);
+void cameraSetView(float* view, int id);
 
 #endif
