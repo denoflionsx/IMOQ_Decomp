@@ -396,18 +396,12 @@ void Audio_control::SetData()
 INCLUDE_ASM("asm/nonmatchings/source/audio/SetData__13Audio_controlFv.s")
 #endif
 
-#ifdef NON_MATCHING
-// The aspect constant is loaded later in the game (as in acces); it matched until
-// the switch in MainAudio_control was reordered.
 void Audio_control::ControlDataSet(ccLayer* TempLayer)
 {
     layer = TempLayer;
-    SetViewFrame(layer, laysize.x, laysize.y, laysize.wid, laysize.hi, 0.85714287f);
+    typedef int zzTc_0; SetViewFrame(layer, laysize.x, laysize.y, laysize.wid, laysize.hi, 0.85714287f);
     ClearFlg = saveData->clearFlag;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/audio/ControlDataSet__13Audio_controlFP7ccLayer.s")
-#endif
 
 void Audio_control::DelData()
 {
@@ -734,23 +728,22 @@ void Audio_control::TimeAlphaCurDraw(int x, int y, int Modeflg)
     mask->SetAlpha(0x80);
 }
 
-#ifdef NON_MATCHING
-// 2/19: the game loads tsm->param[2] into a1 before param[0] into a0, both from a0.
+inline void BgmChange(WaveData* w, int old)
+{
+    ccSndChangeData(w, old);
+}
 static void BgmRead(void* data)
 {
     ccTscb* tsm;
 
     tsm = (ccTscb*)data;
     tsm->name = "LOAD_BGM";
-    ccSndChangeData((WaveData*)tsm->param[0], tsm->param[2]);
+    BgmChange((WaveData*)tsm->param[0], tsm->param[2]);
     tsm->param[1] = 1;
     for (;;) {
         tsm->Breath(1);
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/audio/BgmRead__FPv.s")
-#endif
 
 void Audio_control::DrawBack()
 {

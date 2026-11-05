@@ -451,6 +451,7 @@ int ccPucciguso::ControlMove()
     signed short cd;
     signed short deg;
 
+    xx = yy = 0;
     dd = PI;
     deg = RAD2DEG(dd + dirc[2]) - 0x8000;
     pow = PadLeverPower(ccSys->pad[0].powL);
