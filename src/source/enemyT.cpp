@@ -139,10 +139,6 @@ void ccEnemyT::think()
     defaultThink();
 }
 
-#ifdef NON_MATCHING
-// The knobs give the game's float load order (compiler decomp, answers round
-// 11). Still differs in 4 registers: in case 1 the eneType-0 branch of the
-// prelude uses $v0 in the game, $v1 here.
 void ccEnemyT::action()
 {
     switch (actNum) {
@@ -233,12 +229,12 @@ void ccEnemyT::action()
             if (anmNumOld == 11 && anmFlag) {
                 anmNum = 7;
             }
+            if (actCnt > 48) {
+                actNum = 5;
+                actCnt = 0;
+                return;
+            }
             break;
-        }
-        if (actCnt > 48) {
-            actNum = 5;
-            actCnt = 0;
-            return;
         }
         actEscape();
         break;
@@ -316,9 +312,6 @@ void ccEnemyT::action()
         moveFlag = 0;
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/enemyT/action__8ccEnemyTFv.s")
-#endif
 
 void ccEnemyT::exclusive()
 {

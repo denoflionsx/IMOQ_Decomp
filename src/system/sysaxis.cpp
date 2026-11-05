@@ -68,6 +68,9 @@ void EigenVec2Mat(float (*smat)[4], float* ev, float* t)
     smat[0][2] = mv2[0];
     smat[1][2] = mv2[1];
     smat[2][2] = mv2[2];
+    // A 16th statement with no code: -inline auto only takes functions of at
+    // most 15 statements, and the game calls EigenVec2Mat from m2a.
+    (void)0;
 }
 
 // Matrix to axis and angle: the axis from EigenVector, the angle from m seen

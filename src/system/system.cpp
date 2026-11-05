@@ -15,10 +15,7 @@
 #include "system/sysblt.cpp"
 #include "system/sysview.cpp"
 #include "system/sysdrawenv.cpp"
-// The game calls EigenVec2Mat from m2a: sysaxis.cpp has no auto-inlining.
-#pragma auto_inline off
 #include "system/sysaxis.cpp"
-#pragma auto_inline reset
 #include "system/syslayer.cpp"
 #include "system/syspcm.cpp"
 
@@ -231,6 +228,10 @@ static void VSyncCallBack()
     tick++;
     ExitHandler();
 }
+
+// The game inlines every level of the menu items' constructor chain: an
+// explicit depth of at least 4 does that, the default ("smart") stops earlier.
+#pragma inline_depth(4)
 
 #ifdef NON_MATCHING
 // The game inlines the constructors of ccSystem (menu items named "----"),
