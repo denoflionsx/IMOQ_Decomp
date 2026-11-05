@@ -15,6 +15,10 @@ sys.path.insert(0, os.path.dirname(__file__))
 from elf_symbols import symbols
 
 BAD = re.compile(r'[^A-Za-z0-9_.$]')
+# seWavTbl's voice tables are file offset/size pairs. They can't reference
+# symbols, so the disassembler doesn't turn an offset that equals an address
+# into one.
+NUMERIC = re.compile(r'voice\w*Tbl(E|2)?$')
 
 # (ELF section, file tag, address range)
 TARGETS = [
@@ -75,6 +79,8 @@ def main():
             attrs = ''
             if s['type'] == 'func':
                 attrs += ' type:func'
+            elif NUMERIC.match(name):
+                attrs += ' can_reference:False'
             if s['size']:
                 attrs += f" size:0x{s['size']:X}"
             lines.append(f'{name} = 0x{addr:08X}; //{attrs}\n')

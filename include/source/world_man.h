@@ -104,6 +104,7 @@ public:
     void SetLightDirection(ccDistantLight* light);
     void SetStartPos(float* pos);
     float GetHeight(float x, float y);
+    void GetCenter(float* center);
     int GetTownType();
     WORDPARAM* GetWordParamPtr(int id);
     void Get2DMapInfo(int* mm);
