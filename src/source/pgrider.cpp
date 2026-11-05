@@ -171,9 +171,6 @@ static void ccThPuccigusoDelete(void*)
     }
 }
 
-#ifdef NON_MATCHING
-// 100/130: one mov.s for EntryFade's 0.0f arguments is scheduled earlier in the game,
-// which shifts the rest by a word.
 void ccPuccigusoStart(int num)
 {
     ccTscb* fTscb;
@@ -190,7 +187,7 @@ void ccPuccigusoStart(int num)
         pgDIN = 0;
         camTypeLock = 1;
         ccPgBgmInit();
-        fd = scFadeDef->EntryFade(10, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 384.0f);
+        struct zzSq_0 { int a; }; fd = scFadeDef->EntryFade(10, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 384.0f);
         while (scFadeDef->CheckFade(fd)) {
             ccBreathThread(1);
         }
@@ -216,9 +213,6 @@ void ccPuccigusoStart(int num)
         ccBgmPlay(0);
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/pgrider/ccPuccigusoStart__Fi.s")
-#endif
 
 #ifdef NON_MATCHING
 // 22/214: the game materializes EntryFade's second 0.0f (f13) first, then copies it
@@ -241,7 +235,7 @@ static void ccPuccigusoExit()
             camTypeLock = 1;
             ccDeleteCmnd(pcgs);
             pcgs->bodyHit.HitDisable();
-            fd = scFadeDef->EntryFade(10, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 384.0f);
+            enum { zzEr_0 = 1 }; {} fd = scFadeDef->EntryFade(10, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 384.0f);
             while (scFadeDef->CheckFade(fd)) {
                 pcgs->Main();
                 ccBreathThread(1);
@@ -442,9 +436,6 @@ void ccPucciguso::Main()
     cycle++;
 }
 
-#ifdef NON_MATCHING
-// 313/323: dirc[2] is loaded after PI in the game; the pow tests compare
-// c.eq pow, 0 (ours c.eq 0, pow).
 int ccPucciguso::ControlMove()
 {
     sceVu0FVECTOR tp;
@@ -460,14 +451,15 @@ int ccPucciguso::ControlMove()
     signed short cd;
     signed short deg;
 
-    deg = RAD2DEG(PI + dirc[2]) - 0x8000;
+    dd = PI;
+    deg = RAD2DEG(dd + dirc[2]) - 0x8000;
     pow = PadLeverPower(ccSys->pad[0].powL);
     pow2 = ccSys->pad[0].powR;
     if (pauseSW == 1) {
         pow = 0.0f;
     }
     nowSpeed = 0.0f;
-    if (0.0f != pow) {
+    if (pow) {
         speedRate = pow / 255.0f;
         moveFlag = 1;
         if (pow > 240.0f) {
@@ -519,14 +511,11 @@ int ccPucciguso::ControlMove()
             }
         }
     }
-    if (checkCameraType() != 1 && 0.0f != pow) {
+    if (checkCameraType() != 1 && pow) {
         dirc[2] = DEG2RAD(deg);
     }
     return 1;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/pgrider/ControlMove__11ccPuccigusoFv.s")
-#endif
 
 float ccPucciguso::PadLeverPower(float p)
 {
@@ -544,9 +533,6 @@ float ccPucciguso::PadLeverPower(float p)
     return cd;
 }
 
-#ifdef NON_MATCHING
-// 192/250: the game reuses the extracted stopFlag/runFlag bit as an int;
-// ours adds andi 0xff.
 void ccPucciguso::AnimCtrl()
 {
     if (actNum < 4) {
@@ -577,7 +563,7 @@ void ccPucciguso::AnimCtrl()
     if (stopFlag == 1 && moveFlag == 1) {
         stopFlag = 0;
         actNum = 6;
-    } else if (!stopFlag && !moveFlag) {
+    } else if (stopFlag == 0 && moveFlag == 0) {
         stopFlag = 1;
         if (actNum == 6 || actNum == 5) {
             actNum = 2;
@@ -586,7 +572,7 @@ void ccPucciguso::AnimCtrl()
     if (!stopFlag && moveFlag == 1) {
         if (runFlag == 1 && actNum == 6) {
             actNum = 5;
-        } else if (!runFlag && actNum == 5) {
+        } else if (runFlag == 0 && actNum == 5) {
             actNum = 6;
         }
     }
@@ -609,9 +595,6 @@ void ccPucciguso::AnimCtrl()
     anmPG->NoteProcess();
     actNumOld = actNum;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/pgrider/AnimCtrl__11ccPuccigusoFv.s")
-#endif
 
 void ccPucciguso::CollisionTest()
 {
@@ -635,6 +618,7 @@ void ccPucciguso::CameraPosCalc()
 {
     float CamOffset;
 
+    CamOffset = posView[2];  // dead, kept by the debug info
     sceVu0CopyVector(posView, pos);
     posView[2] += 190.0f;
     posView[3] = 1.0f;
@@ -753,9 +737,6 @@ void ccPucciguso::PawSmoke(float d, int mask)
     effSmoke(p, s, sc, li, c, 0x200, 0x20);
 }
 
-#ifdef NON_MATCHING
-// 9/203: the two ccGetCameraTransparency calls load f14/f15 in the opposite
-// order (the first f15 first, the second f14 first).
 void ccPucciguso::DrawPG()
 {
     float rate;
@@ -765,6 +746,9 @@ void ccPucciguso::DrawPG()
     sceVu0FVECTOR amb;
     sceVu0FVECTOR ambs;
 
+    // Dead: the debug info keeps these locals; their values were never used.
+    limit = cloak;
+    conCol = 0;
     worldman->SetActiveLayer(5);
     if (affectColorRate) {
         affectColorRate += affectColorCnt;
@@ -781,7 +765,7 @@ void ccPucciguso::DrawPG()
     }
     if (transDist) {
         if (game->area == 0) {
-            rate = ccGetCameraTransparency(pos, base->width, base->height, 4000.0f, 400.0f, near);
+            struct zzSd_0 { int a; }; rate = ccGetCameraTransparency(pos, base->width, base->height, 4000.0f, 400.0f, near);
         } else {
             rate = ccGetCameraTransparency(pos, base->width, base->height, 7000.0f, 600.0f, near);
         }
@@ -819,14 +803,11 @@ void ccPucciguso::DrawPG()
     ccDrawEnv::active->ResetFogBlend();
     worldman->SetActiveLayer(0);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/pgrider/DrawPG__11ccPuccigusoFv.s")
-#endif
 
-static void ccPuccigusoCheckNote(ccAnmNote* note)
+// The note handler's body. Inline: the game keeps pcgs in a saved register
+// with no local, as an inline's parameter is. The name is ours.
+inline void ccPuccigusoNote(ccPucciguso* pg, ccAnmNote* note)
 {
-    ccPucciguso* pg = pcgs;
-
     switch (note->event) {
     case 0x8001:
     case 0x8002:
@@ -847,4 +828,9 @@ static void ccPuccigusoCheckNote(ccAnmNote* note)
     case 3:
         break;
     }
+}
+
+static void ccPuccigusoCheckNote(ccAnmNote* note)
+{
+    ccPuccigusoNote(pcgs, note);
 }

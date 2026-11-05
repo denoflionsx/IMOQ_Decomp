@@ -20,7 +20,10 @@ extern ccSaveSys* saveSys;
 ccMcard* ccMc;
 
 // Not in the debug info.
-static char* mcDirName[4] = {
+// const: strcpy/strcat take a const char* source, and only an argument that
+// needs no conversion keeps its load until the call (the game computes the
+// destination first). The debug info doesn't record the const.
+static const char* mcDirName[4] = {
     "/BASLUS-20267DOTHACK",
     "/BASLUS-00001DOTHACK",
     "/BASLUS-00002DOTHACK",
@@ -375,9 +378,6 @@ int ccMcard::DataWrite(int portNum, int slot, int fileNum, void* buf, int size)
     return -0x309;
 }
 
-#ifdef NON_MATCHING
-// Matches except that the game sets strcpy's destination before loading the
-// directory name (4 words).
 int ccMcard::SaveSys(int portNum, int slot, void* buf, int size)
 {
     int ret;
@@ -434,12 +434,7 @@ int ccMcard::SaveSys(int portNum, int slot, void* buf, int size)
     }
     return -0x309;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/mcard/SaveSys__7ccMcardFiiPvi.s")
-#endif
 
-#ifdef NON_MATCHING
-// Matches except for the same strcpy argument order as SaveSys (2 words).
 int ccMcard::DataRead(int portNum, int slot, int fileNum, void* buf, int size, int vol)
 {
     int ret;
@@ -499,12 +494,7 @@ int ccMcard::DataRead(int portNum, int slot, int fileNum, void* buf, int size, i
     }
     return -0x309;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/mcard/DataRead__7ccMcardFiiiPvii.s")
-#endif
 
-#ifdef NON_MATCHING
-// Matches except for the same strcpy argument order as SaveSys (4 words).
 int ccMcard::ReadSys(int portNum, int slot, void* buf, int size, int vol)
 {
     int ret;
@@ -557,9 +547,6 @@ int ccMcard::ReadSys(int portNum, int slot, void* buf, int size, int vol)
     }
     return -0x309;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/mcard/ReadSys__7ccMcardFiiPvii.s")
-#endif
 
 #ifdef NON_MATCHING
 // Not matched yet: the retry loops (the game keeps the directory count in s5).
@@ -609,7 +596,7 @@ getdir:
         goto getdir;
     }
     if (dirNum > 0) {
-        entryName = mcDirName[volumeNum - 1];
+        entryName = (char*)mcDirName[volumeNum - 1];
         for (i = 0; i < dirNum; i++) {
             if (strcmp((char*)dirTbl[i].EntryName, entryName + 1) == 0) {
                 totalA = 0;
