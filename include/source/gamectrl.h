@@ -5,6 +5,7 @@
 class ccChar;
 
 unsigned char ccCheckTarget(ccChar* cmnd);
+void ccDeleteCmnd(ccChar* cmnd);
 int ccCalcTagPosChar(ccChar* cmnd, int (&hv)[4], float* ofs, int fl);
 
 #endif

@@ -3,9 +3,13 @@
 #define SPC_H
 
 class ccChar;
+class ccSpcChar;
 
 ccChar* inviteSpc(int spcID);
 void disbandSpc(int spcID);
 void ccSpcMessageOpenTrapBox();
+void ccSpcSleep();
+void ccSpcWakeup();
+ccSpcChar* ccSpcGetCharPtr(int i);
 
 #endif

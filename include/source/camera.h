@@ -35,5 +35,11 @@ void cameraGetRot(float* rot, int id);
 void cameraGetRot2(float* rot, int id);
 void cameraSetPos(float* pos, int id);
 void cameraSetView(float* view, int id);
+void cameraSet();
+void cameraSetManual(float* pos);
+void cameraSetEyeLevel(float* pos, float* rot);
+
+extern short camTypeLock;
+extern short camID;
 
 #endif

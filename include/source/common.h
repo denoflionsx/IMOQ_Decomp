@@ -166,6 +166,8 @@ public:
     /* 0xD4 */ ccAnm* anm;
 
     ccChar();
+    ~ccChar();
+    void ClearConditionEffect();
     void SetBaseParam(ccSpcParam* b);
     void SetBaseParam(ccGimmickParam* b);
     void SetBaseParam(ccNpcParam* b);
@@ -187,6 +189,8 @@ public:
     /* 0x30 */ sceVu0FVECTOR offset;
     /* 0x40 */ unsigned int attlibute;
 
+    ccCharHit();
+    ~ccCharHit();
     void SetHitSW(int sw);
     void HitEnable();
     void HitDisable();
