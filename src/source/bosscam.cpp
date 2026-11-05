@@ -378,10 +378,9 @@ void ccBossCam::Pad_Control()
     }
 }
 
-#ifdef NON_MATCHING
-// Registers: in the height eases the game colors the distance f2 and the
-// transfer f1, the other way round; and it compares ExTransfer to 0 the other
-// way round.
+// The eases write the difference out again instead of using HiLen/Len: the
+// repeated expression is shared, so the locals' own registers go unused (f0
+// in the game's debug info) and the values get the game's registers.
 void ccBossCam::SetTransfer()
 {
     float Len;
@@ -396,7 +395,7 @@ void ccBossCam::SetTransfer()
         break;
     case 1:
         HiLen = MoveTransfer[1] - transfer[1];
-        MoveTransfer[1] -= HiLen / 4.0f;
+        MoveTransfer[1] -= (MoveTransfer[1] - transfer[1]) / 4.0f;
         if (HiLen < 8.0f) {
             MoveTransfer[1] = transfer[1];
             ResetFlg = 0;
@@ -404,7 +403,7 @@ void ccBossCam::SetTransfer()
         break;
     case 2:
         HiLen = transfer[1] + MaxRenge - MoveTransfer[1];
-        MoveTransfer[1] += HiLen / 4.0f;
+        MoveTransfer[1] += (transfer[1] + MaxRenge - MoveTransfer[1]) / 4.0f;
         if (HiLen < 8.0f) {
             MoveTransfer[1] = transfer[1] + MaxRenge;
             ResetFlg = 0;
@@ -424,7 +423,7 @@ void ccBossCam::SetTransfer()
                 }
                 ExTransfer = MoveTransfer[1];
             } else {
-                if (0.0f != ExTransfer) {
+                if (ExTransfer) {
                     Range = ExTransfer;
                 }
                 ExTransfer = 0.0f;
@@ -432,7 +431,7 @@ void ccBossCam::SetTransfer()
             ExFlg = 1;
         } else if (MoveTransfer[1] > Range) {
             Len = MoveTransfer[1] - Range;
-            MoveTransfer[1] -= Len / 4.0f;
+            MoveTransfer[1] -= (MoveTransfer[1] - Range) / 4.0f;
             if (Len < 8.0f) {
                 MoveTransfer[1] = Range;
                 ResetFlg = 0;
@@ -440,7 +439,7 @@ void ccBossCam::SetTransfer()
             }
         } else {
             Len = Range - MoveTransfer[1];
-            MoveTransfer[1] += Len / 4.0f;
+            MoveTransfer[1] += (Range - MoveTransfer[1]) / 4.0f;
             if (Len < 8.0f) {
                 MoveTransfer[1] = Range;
                 ResetFlg = 0;
@@ -450,9 +449,6 @@ void ccBossCam::SetTransfer()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/bosscam/SetTransfer__9ccBossCamFv.s")
-#endif
 
 int ccBossCam::CheckMoveCamera()
 {

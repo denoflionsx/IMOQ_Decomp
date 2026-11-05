@@ -34,6 +34,15 @@ public:
     /* 0xC */ float wid;
 };
 
+// Inline: the game loads the frame before the layer, as inline arguments are
+// bound right to left. The name is ours. Defined before the class: there,
+// ControlDataSet gets the game's float order (the stale "contains a call"
+// bytes depend on where the inline is parsed; compiler decomp, round 13).
+inline void SetViewFrame(ccLayer* l, float x, float y, float w, float h, float ay)
+{
+    l->view->SetFrame(x, y, w, h, w / 2.0f, h / 2.0f, 1.0f, ay);
+}
+
 class Acces_control {  // size 0xe0
 public:
     /* 0x00 */ std::vector<WallData*> wallList;
@@ -109,13 +118,6 @@ public:
         return 0;
     }
 };
-// Inline: the game loads the frame before the layer, as inline arguments are
-// bound right to left. The name is ours.
-inline void SetViewFrame(ccLayer* l, float x, float y, float w, float h, float ay)
-{
-    l->view->SetFrame(x, y, w, h, w / 2.0f, h / 2.0f, 1.0f, ay);
-}
-
 // Inline, taking the save data first (as a member function's this would be):
 // the game loads the number before the save data, and colors it first. The
 // name is ours.
@@ -301,8 +303,6 @@ void Acces_control::SetData()
     scrmask->SetTex("xddesk01", "TEX_xddcurs1", 1);
 }
 
-#ifdef NON_MATCHING
-// Scheduling: the game loads 1.0f and the aspect after the two divisions.
 void Acces_control::ControlDataSet(ccLayer* TempLayer, ccAnm* Back, WallData* wall)
 {
     layer = TempLayer;
@@ -310,9 +310,6 @@ void Acces_control::ControlDataSet(ccLayer* TempLayer, ccAnm* Back, WallData* wa
     OldWall = wall;
     ScrBack = Back;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/acces/ControlDataSet__13Acces_controlFP7ccLayerP5ccAnmP8WallData.s")
-#endif
 
 void Acces_control::DelData()
 {
