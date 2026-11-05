@@ -6,6 +6,11 @@
 // 0x100370-0x10B624). Their functions, data and vtables come out of this
 // object in that order, and -inline auto lets later files inline earlier
 // files' functions.
+// The command line is -O2,p; the files' code is level 4. Header inlines
+// defined before this pragma (ccLight::CheckRange in libcc3d.h) keep the
+// command line's unscheduled code, as in the game.
+#include "system/libcc3d.h"
+#pragma optimization_level 4
 #include "system/sysmem.cpp"
 #include "system/sysdebug.cpp"
 #include "system/syshelper.cpp"
