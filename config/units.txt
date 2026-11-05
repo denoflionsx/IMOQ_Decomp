@@ -113,3 +113,4 @@ gcmn:source/town05     link   -O2,p -inline auto
 gcmn:source/fieldmesh  link   -O2,p -inline auto
 main:source/camera     link   -O2,p -inline auto
 main:system/sprite     link   -O2,p -inline auto
+toppage:source/bbs     link   -O2,p -inline auto
