@@ -37,6 +37,8 @@ public:
     void LoadSelectReq();
     void LoadDataReq(int fn);
     void LoadDataPrevReq(int fn);
+    void SaveSelectReq();
+    void SaveDataReq(int fn);
     void BootCheckReq();
     void NextProccess(int sel);
     char* GetMessage(int pn);
