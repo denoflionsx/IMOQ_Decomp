@@ -20,6 +20,9 @@ AS_FLAGS = '-EL -march=r5900 -mabi=o64 -G0 -no-pad-sections -Iinclude'
 
 WIBO = 'tools/bin/wibo'
 MWCC = 'tools/bin/compilers/mwcps2-3.0.1-020123/mwccps2.exe'
+# The few files the game built with 3.0.3 (cc303 in config/units.txt): their
+# short loops are padded to 7 words, which only 3.0.3 does.
+MWCC_303 = 'tools/bin/compilers/mwcps2-3.0.3-020716/mwccps2.exe'
 # Base flags for every file. Optimization differs per file (see config/units.txt).
 MWCC_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -str readonly -Iinclude'
 DEFAULT_OPT = '-O4,p'
@@ -520,6 +523,9 @@ def write_ninja(out, units):
             if 'nowarmup' in opt.split():
                 opt = ' '.join(o for o in opt.split() if o != 'nowarmup')
                 warm = '  warmup =\n'
+            if 'cc303' in opt.split():
+                opt = ' '.join(o for o in opt.split() if o != 'cc303')
+                warm += f'  mwcc = {MWCC_303}\n'
             if src:
                 base = f'build/{t}/src/{unit}.o'
                 raw = base[:-2] + '.raw.o'
