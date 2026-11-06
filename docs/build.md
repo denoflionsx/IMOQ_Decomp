@@ -11,6 +11,9 @@ pip install -r requirements.txt
 python tools/setup.py
 ```
 
+Under WSL, keep the checkout on the Linux filesystem for faster linking and
+reliable file watching. Windows mounts such as `/mnt/c` may not deliver change events.
+
 Extract `SLUS_202.67`, `GCMN.PRG`, `DEMO.PRG`, `DESKTOP.PRG`, and
 `TOPPAGE.PRG` from your USA disc into `iso/`, without directory prefixes.
 The PRGs are in the disc's `DATA/` directory. For an ISO:
@@ -23,7 +26,8 @@ ninja
 
 Configuration verifies the inputs, extracts the ELF's main load image, and runs
 Splat. It cleans generated artifacts by default; `--noclean` preserves them.
-Reconfigure after changing layouts, compiler flags, source files, or assembly includes.
+Reconfigure after changing layouts, compiler flags, the source-file inventory, or
+assembly includes. Ordinary source and header edits only need Ninja.
 
 MWLD links main and the four overlays in one run, as the retail ELF was linked.
 Configuration writes the layout to `build/link.lcf`; `tools/buildtools/mwld.py`
@@ -31,8 +35,8 @@ stages the objects, runs the linker, and extracts the load images.
 Outputs are `build/SLUS_202.67.{elf,xMAP}` and a `.rom` and `.map` for each image.
 All five image checksums must report `OK`. The ELF is a link container whose
 overlay sections are empty, as in retail; the `.rom` files are the byte-matching
-load images. The `.map` files are GNU-style maps written from the MWLD map for
-asm-differ and `mapfile_parser`.
+load images. The `.map` files combine MWLD's input ranges with the ELF's mangled
+symbols. asm-differ and `mapfile_parser` do not parse this PS2 xMAP format directly.
 
 ## Comparing code
 
@@ -44,9 +48,7 @@ tools/objdiff/objdiff-cli report generate -p . -o progress/report.json -f json-p
 ```
 
 Open the repository in [objdiff](https://github.com/encounter/objdiff) 3.8.3 or newer.
-Launch the GUI from the activated environment so it can invoke Ninja. Under WSL,
-watch mode needs a checkout on the Linux filesystem; Windows mounts such as
-`/mnt/c` may not deliver file-change events.
+Launch the GUI from the activated environment so it can invoke Ninja.
 
 References in `obj/<target>/` include unfinished code and libraries. Comparison
 objects exclude assembly fallbacks. Use `complete_code` and `complete_units`

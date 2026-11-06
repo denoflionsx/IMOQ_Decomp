@@ -4,7 +4,7 @@ sha1: 0edc519f0a0379651a497163d8b28a468980f7cf
 options:
   basename: TOPPAGE.PRG
   target_path: iso/TOPPAGE.PRG
-  elf_path: build/TOPPAGE.PRG.elf
+  elf_path: build/SLUS_202.67.elf
   base_path: ../..
   platform: ps2
   compiler: MWCCPS2
@@ -35,6 +35,7 @@ options:
   asm_end_label: endlabel
   generated_s_preamble: .set noreorder
   make_full_disasm_for_code: true
+  create_c_files: false
   disassemble_all: true
   do_c_func_detection: false
   migrate_rodata_to_functions: false

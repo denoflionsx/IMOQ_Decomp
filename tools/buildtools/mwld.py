@@ -3,21 +3,18 @@
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
 import tempfile
+from bisect import bisect_left
 from pathlib import Path
 
-from elf_patcher import CROSS, multidef_names, read_elf, restore_multidef, symbols
+from elf_patcher import CROSS, objcopy, read_elf, symbols
 
-GNU_ONLY = ('.pdr', '.rel.pdr', '.reginfo', '.MIPS.abiflags', '.gnu.attributes')
+GNU_ONLY = ('.reginfo', '.MIPS.abiflags', '.gnu.attributes')
 PLACED = ('.text', '.data', '.rodata', '.sdata', '.sbss', '.bss', '.init')
-
-
-def flat_name(path):
-    # LCF file references cannot contain directories.
-    return Path(path).relative_to('build').as_posix().replace('/', '.')
 
 
 def read_symbols(path):
@@ -38,16 +35,6 @@ def unused_sections(path):
     used = {s['st_shndx'] for _, s in symbols(elf) if s['st_info']['type'] != 'STT_SECTION'}
     return [s.name for i, s in enumerate(elf.iter_sections())
             if s.name in PLACED and s['sh_size'] == 0 and i not in used]
-
-
-def objcopy(path, arguments):
-    if arguments:
-        names = multidef_names(path.read_bytes())
-        subprocess.run([CROSS + 'objcopy', *arguments, str(path)], check=True)
-        if names:
-            data = bytearray(path.read_bytes())
-            restore_multidef(data, names)
-            path.write_bytes(data)
 
 
 def read_misc(path):
@@ -78,18 +65,15 @@ def read_fixed(path):
 
 def stage(manifest, directory):
     objects = manifest['objects']
+    defined, tables = set(), {}
     for obj in objects:
-        source, staged = Path(obj['path']), directory / flat_name(obj['path'])
+        source, staged = Path(obj['path']), directory / obj['name']
         shutil.copyfile(source, staged)
         if obj['path'].startswith('build/asm/'):
             drop = [*GNU_ONLY, *unused_sections(staged)]
             objcopy(staged, [argument for name in drop for argument in ('--remove-section', name)])
-    tables = {}
-    for obj in objects:
-        defined, undefined = read_symbols(directory / flat_name(obj['path']))
-        tables[obj['path']] = undefined
-        obj['defined'] = defined
-    defined = set().union(*(obj['defined'] for obj in objects))
+        exports, tables[obj['name']] = read_symbols(staged)
+        defined.update(exports)
     aliases, fixed = {}, {}
     for target, info in manifest['targets'].items():
         aliases[target], target_fixed = read_misc(Path(info['misc']))
@@ -98,15 +82,18 @@ def stage(manifest, directory):
         for name, value in target_fixed.items():
             fixed.setdefault(name, set()).add(value)
     # Like GNU ld's PROVIDE: redirect only references that would otherwise be unresolved.
+    unresolved = set()
     for obj in objects:
         names = aliases[obj['target']]
-        renames = {u: names[u] for u in tables[obj['path']] if u not in defined and names.get(u) in defined}
+        undefined = tables[obj['name']] - defined
+        renames = {u: names[u] for u in undefined if names.get(u) in defined}
         if renames:
             with tempfile.NamedTemporaryFile('w', suffix='.txt') as table:
                 table.writelines(f'{old} {new}\n' for old, new in sorted(renames.items()))
                 table.flush()
-                objcopy(directory / flat_name(obj['path']), [f'--redefine-syms={table.name}'])
-    fixed = {name: values for name, values in fixed.items() if name not in defined}
+                objcopy(directory / obj['name'], [f'--redefine-syms={table.name}'])
+        unresolved.update(undefined - renames.keys())
+    fixed = {name: values for name, values in fixed.items() if name in unresolved}
     conflicts = {name: values for name, values in fixed.items() if len(values) > 1}
     if conflicts:
         raise ValueError(f'conflicting fixed addresses: {sorted(conflicts)[:10]}')
@@ -118,7 +105,7 @@ def write_maps(xmap, elf_path, manifest, out):
 
     The xMAP supplies input-section ranges by object; the ELF supplies mangled symbol names.
     """
-    owner = {flat_name(obj['path']): obj for obj in manifest['objects']}
+    owner = {obj['name']: obj for obj in manifest['objects']}
     pattern = re.compile(r'^  ([0-9A-F]{8}) ([0-9A-F]{8}) (\.\w+)\s+.+?\t\((\S+)\)$')
     runs = {target: [] for target in manifest['targets']}
     current = None
@@ -148,13 +135,15 @@ def write_maps(xmap, elf_path, manifest, out):
             names[target].setdefault(symbol['st_value'], []).append(symbol.name)
     for target, info in manifest['targets'].items():
         run = sorted(runs[target], key=lambda entry: entry['start'])
+        addresses = sorted(names[target])
         base = info['vram']
         end = max((entry['end'] for entry in run), default=base)
         lines = ['', 'Linker script and memory map', '',
                  f'.{target:<15} 0x{base:08x} {end - base:#10x} load address 0x00000000']
         for entry in run:
             lines.append(f' {entry["section"]:<14} 0x{entry["start"]:08x} {entry["end"] - entry["start"]:#10x} {entry["path"]}')
-            for address in range(entry['start'], entry['end']):
+            start, end = bisect_left(addresses, entry['start']), bisect_left(addresses, entry['end'])
+            for address in addresses[start:end]:
                 lines += [f'                0x{address:08x}                {name}' for name in names[target].pop(address, [])]
         (out / f'{info["basename"]}.map').write_text('\n'.join(lines) + '\n')
 
@@ -183,12 +172,12 @@ def main():
     elf = manifest['targets'][main_target]['basename'] + '.elf'
     # MWLD 2.4 crashes while dead-stripping this program; the link copies already omit unused functions.
     command = [str(Path(args.wibo).resolve()), str(Path(args.linker).resolve()), '-nostdlib', '-main', 'ENTRYPOINT',
-               '-nodead', '-map', '-o', elf, 'link.lcf', *(flat_name(obj['path']) for obj in manifest['objects'])]
-    result = subprocess.run(command, cwd=args.stage, capture_output=True, text=True)
-    messages = [line for line in (result.stdout + result.stderr).splitlines() if 'MWCIncludes' not in line
-                and not line.startswith('### mwldps2.exe Usage Warning')]
-    if result.returncode != 0 or any('Linker Warning' in line or 'Linker Error' in line for line in messages):
-        print('\n'.join(messages))
+               '-nodead', '-map', '-o', elf, 'link.lcf', *(obj['name'] for obj in manifest['objects'])]
+    result = subprocess.run(command, cwd=args.stage, env=os.environ | {'MWCIncludes': '.'}, capture_output=True, text=True)
+    messages = result.stdout + result.stderr
+    if messages:
+        print(messages, end='')
+    if result.returncode != 0 or 'Warning' in messages or 'Error' in messages:
         parser.exit(1, 'MWLD link failed\n')
     out = Path('build')
     shutil.move(args.stage / elf, out / elf)

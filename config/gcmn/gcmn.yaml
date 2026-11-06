@@ -4,7 +4,7 @@ sha1: b26cf5b88da09ab3cd692965435c1cde182a8fc9
 options:
   basename: GCMN.PRG
   target_path: iso/GCMN.PRG
-  elf_path: build/GCMN.PRG.elf
+  elf_path: build/SLUS_202.67.elf
   base_path: ../..
   platform: ps2
   compiler: MWCCPS2
@@ -35,6 +35,7 @@ options:
   asm_end_label: endlabel
   generated_s_preamble: .set noreorder
   make_full_disasm_for_code: true
+  create_c_files: false
   disassemble_all: true
   do_c_func_detection: false
   migrate_rodata_to_functions: false

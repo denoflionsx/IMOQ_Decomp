@@ -73,7 +73,7 @@ def apply(config, args):
         raise SystemExit('These targets are raw load images; use -o for objects or omit -o for binary comparison.')
     if args.unit and not args.diff_obj:
         raise SystemExit('--unit requires -o.')
-    # mapfile_parser handles wrapped function-section entries that asm-differ cannot.
+    # Resolve names here to detect ambiguous symbols before invoking asm-differ.
     if args.diff_obj:
         object_paths(args, config['mapfile'])
         # -D preserves symbol filtering across MWCC's repeated .text sections; -d clears it.

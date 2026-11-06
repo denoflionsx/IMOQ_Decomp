@@ -39,7 +39,7 @@ FILE_FLAGS = {
     'system/system': '-O2,p -inline auto -Isrc',
 }
 DATA_SECTIONS = {'.data', '.rodata', '.sdata', '.sbss', '.bss', '.init', '.vtables'}
-AS_FLAGS = '-EL -march=r5900 -mabi=o64 -G0 -no-pad-sections -mno-branch-relocs -Iinclude'
+AS_FLAGS = '-EL -march=r5900 -mabi=o64 -G0 -no-pad-sections -mno-pdr -mno-branch-relocs -Iinclude'
 
 
 def config_path(target, suffix='.yaml'):
@@ -164,10 +164,9 @@ def build_target(ninja, target, basename, entries):
                                   *map(str, symbol_name_files(target)),
                                   *map(str, Path('include').rglob('*.h')),
                                   *map(str, Path('tools/mwccgap/mwccgap').glob('*.py'))})
-    context = dict(target=target, basename=basename, entries=entries, linked=linked, link_objects=link_objects,
-                   pieces=pieces, code_units=code_units, names=names, refs_path=refs_path, main_names=main_names,
-                   duplicate_names=duplicate_names, source_dependencies=source_dependencies)
-    return context
+    return dict(target=target, basename=basename, entries=entries, linked=linked, link_objects=link_objects,
+                pieces=pieces, code_units=code_units, names=names, refs_path=refs_path, main_names=main_names,
+                duplicate_names=duplicate_names, source_dependencies=source_dependencies)
 
 
 def build_units(ninja, image, owned_sections, objdiff_units, nonmatching):
@@ -281,7 +280,7 @@ def target_layout(target, basename, entries, linked):
 
 
 def flat_name(path):
-    # LCF file references cannot contain directories; matches tools/buildtools/mwld.py.
+    # LCF file references cannot contain directories.
     return Path(path).relative_to('build').as_posix().replace('/', '.')
 
 
@@ -299,7 +298,9 @@ def build_link(ninja, layouts):
                 objects.append(obj)
                 # A compiled unit belongs to the image holding its code, even when main holds its small data.
                 owner = next((other['target'] for other in layouts if obj in other['code']), layout['target'])
-                manifest['objects'].append({'path': obj, 'target': owner})
+                manifest['objects'].append({'path': obj, 'name': flat_name(obj), 'target': owner})
+    if len({obj['name'] for obj in manifest['objects']}) != len(objects):
+        raise ValueError('link objects have colliding staged filenames')
     write_file('build/link.json', json.dumps(manifest, indent=1) + '\n')
     infos = [layout['info'] for layout in layouts]
     main = next(info for info in infos if info['image'] == 'main')
@@ -308,8 +309,7 @@ def build_link(ninja, layouts):
     tools = [LINKER, WIBO, CROSS + 'objcopy', 'tools/buildtools/mwld.py', PATCHER, 'build/link.json']
     ninja.build(f'build/{main["basename"]}.elf', 'mwld', 'build/link.lcf', implicit=objects + extra + tools,
                 implicit_outputs=outputs + [f'build/{main["basename"]}.xMAP'])
-    for info in infos:
-        target = next(layout['target'] for layout in layouts if layout['info'] is info)
+    for target, info in manifest['targets'].items():
         ninja.build(f'build/{info["basename"]}.rom.ok', 'sha1sum', str(config_path(target, '.checksum.sha1')),
                     implicit=[f'build/{info["basename"]}.rom'])
 

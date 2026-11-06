@@ -203,6 +203,16 @@ def restore_multidef(data, names):
             data[offset + 12] = (STB_MULTIDEF << 4) | (data[offset + 12] & 0xF)
 
 
+def objcopy(path, arguments):
+    """Run GNU objcopy without losing Metrowerks duplicate-definition bindings."""
+    names = multidef_names(path.read_bytes())
+    subprocess.run([CROSS + 'objcopy', *arguments, str(path)], check=True)
+    if names:
+        data = bytearray(path.read_bytes())
+        restore_multidef(data, names)
+        path.write_bytes(data)
+
+
 def read_symbol_names(tables):
     names = {}
     for table in tables:
@@ -242,13 +252,12 @@ def main():
         reorder_functions(data, args.order.read_text().split())
     gone = extern_sections(data, args.extern_section)
     discard_unkept(data, set(args.keep_funcs.read_text().split()))
-    multidef = multidef_names(data)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_bytes(data)
     # The static initializer table and debug information remain outside the linked objects.
-    command = [CROSS + 'objcopy']
+    arguments = []
     for section in [*gone, '.discard', '.ctor', '.debug', '.line']:
-        command += ['--remove-section', section, '--remove-section', '.rel' + section]
+        arguments += ['--remove-section', section, '--remove-section', '.rel' + section]
     keep = set(args.keep_local_names.read_text().splitlines())
     only = set(args.globalize_names.read_text().splitlines())
     names = local_symbols(data, keep, only)
@@ -256,11 +265,8 @@ def main():
         if names:
             file.write('\n'.join(names) + '\n')
             file.flush()
-            command.append(f'--globalize-symbols={file.name}')
-        subprocess.run(command + [str(args.output)], check=True)
-    data = bytearray(args.output.read_bytes())
-    restore_multidef(data, multidef)
-    args.output.write_bytes(data)
+            arguments.append(f'--globalize-symbols={file.name}')
+        objcopy(args.output, arguments)
 
 
 if __name__ == '__main__':
