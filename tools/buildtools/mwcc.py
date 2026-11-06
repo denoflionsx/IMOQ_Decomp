@@ -7,7 +7,7 @@ import subprocess
 import sys
 import tempfile
 
-from elf_patcher import CROSS, fix
+from elf_patcher import CROSS, fix, restore_alignment
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'mwccgap'))
 from mwccgap import mwccgap
@@ -62,8 +62,9 @@ def main():
         mwccgap.process_c_file(args.source, args.asm_output, as_path=CROSS + 'as',
                               as_march='r5900', as_mabi='o64', as_flags=['-G0', '-no-pad-sections', '-mno-branch-relocs'],
                               macro_inc_path=Path('include/macro.inc'))
+        # The combined object stays native for MWLD apart from mwccgap's alignment encoding.
         data = bytearray(args.asm_output.read_bytes())
-        fix(data, args.asm_output.with_suffix('.raw.o').read_bytes())
+        restore_alignment(data, args.asm_output.with_suffix('.raw.o').read_bytes())
         args.asm_output.write_bytes(data)
         with args.source.open() as file:
             _, includes = mwccgap.Preprocessor().preprocess_c_file(file)
