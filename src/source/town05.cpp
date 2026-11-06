@@ -1,6 +1,3 @@
-// D:\usr\RpgUS\prog\source\town05.cpp
-// Town 5: its models, lights, background and minimap.
-
 #include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"
@@ -24,7 +21,7 @@
 #include "system/sysview.h"
 #include "system/system.h"
 
-class ROOTTOWN05 : public ROOTTOWN {  // size 0x26c
+class ROOTTOWN05 : public ROOTTOWN {
 public:
     /* 0x1B0 */ ccAnm* waterAnm[3];
     /* 0x1BC */ ccTexChunkDesc desc;
@@ -42,19 +39,19 @@ public:
     void DrawObj2();
     void DrawFloor();
     void DrawMap();
-};
+}; /* size 0x26c */
 typedef char check_size_ROOTTOWN05[sizeof(ROOTTOWN05) == 0x26C ? 1 : -1];
 
 extern ccLayer* fontLayer;
 
-class LIGHT_INFO {  // size 0x8
+class LIGHT_INFO {
 public:
     /* 0x00 */ int type;
     /* 0x04 */ char* lightName;
-};
+}; /* size 0x8 */
 typedef char check_size_LIGHT_INFO[sizeof(LIGHT_INFO) == 0x8 ? 1 : -1];
 
-class ICONPOS {  // size 0x24
+class ICONPOS {
 public:
     /* 0x00 */ int x;
     /* 0x04 */ int y;
@@ -65,44 +62,21 @@ public:
     /* 0x18 */ int tmpx2;
     /* 0x1C */ int tmpy2;
     /* 0x20 */ int alpha;
-};
+}; /* size 0x24 */
 typedef char check_size_ICONPOS[sizeof(ICONPOS) == 0x24 ? 1 : -1];
 
 STATIC_MODEL_INFO RT_MODELTABLE05[7] = {
-    { 1, "MDL_sr5flo1", 1, "DMY_sr5flo1pos", 100000.0f },
-    { 2, "MDL_sr5obj1", 1, "DMY_sr5obj1pos", 100000.0f },
-    { 2, "MDL_sr5obj2", 1, "DMY_sr5obj2pos", 100000.0f },
-    { 2, "MDL_sr5obj3", 1, "DMY_sr5obj3pos", 100000.0f },
-    { 3, "MDL_sr5oba1", 1, "DMY_sr5oba1pos", 100000.0f },
-    { 3, "MDL_sr5oba2", 1, "DMY_sr5oba2pos", 100000.0f },
+    { 1, "MDL_sr5flo1", 1, "DMY_sr5flo1pos", 100000.0f }, { 2, "MDL_sr5obj1", 1, "DMY_sr5obj1pos", 100000.0f }, { 2, "MDL_sr5obj2", 1, "DMY_sr5obj2pos", 100000.0f },
+    { 2, "MDL_sr5obj3", 1, "DMY_sr5obj3pos", 100000.0f }, { 3, "MDL_sr5oba1", 1, "DMY_sr5oba1pos", 100000.0f }, { 3, "MDL_sr5oba2", 1, "DMY_sr5oba2pos", 100000.0f },
     { 3, "MDL_sr5oba3", 1, "DMY_sr5oba3pos", 100000.0f },
 };
 
 LIGHT_INFO town05Light[20] = {
-    { 0, "LGT_fdirect01" },
-    { 1, "LGT_omni01" },
-    { 1, "LGT_omni02" },
-    { 1, "LGT_omni03" },
-    { 1, "LGT_omni04" },
-    { 1, "LGT_omni05" },
-    { 1, "LGT_omni06" },
-    { 1, "LGT_omni07" },
-    { 1, "LGT_omni08" },
-    { 1, "LGT_omni09" },
-    { 1, "LGT_omni10" },
-    { 1, "LGT_omni11" },
-    { 1, "LGT_omni12" },
-    { 1, "LGT_omni13" },
-    { 1, "LGT_omni14" },
-    { 1, "LGT_omni15" },
-    { 1, "LGT_omni16" },
-    { 1, "LGT_omni17" },
-    { 1, "LGT_omni18" },
-    { 1, "LGT_omni19" },
+    { 0, "LGT_fdirect01" }, { 1, "LGT_omni01" }, { 1, "LGT_omni02" }, { 1, "LGT_omni03" }, { 1, "LGT_omni04" }, { 1, "LGT_omni05" }, { 1, "LGT_omni06" },
+    { 1, "LGT_omni07" },    { 1, "LGT_omni08" }, { 1, "LGT_omni09" }, { 1, "LGT_omni10" }, { 1, "LGT_omni11" }, { 1, "LGT_omni12" }, { 1, "LGT_omni13" },
+    { 1, "LGT_omni14" },    { 1, "LGT_omni15" }, { 1, "LGT_omni16" }, { 1, "LGT_omni17" }, { 1, "LGT_omni18" }, { 1, "LGT_omni19" },
 };
 
-// Inline helpers: the game evaluates their arguments before the pointer they
-// act on. The names are ours.
 inline void* GetSubst(ccAnm* anm, char* name)
 {
     return anm->GetSubstAdrsF(name, 0);
@@ -111,8 +85,7 @@ inline void* GetSubst(ccAnm* anm, char* name)
 inline void SetBgColor(ccSystem* sys, unsigned int color)
 {
     sys->bgColor = color;
-    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq =
-        (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
+    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
 }
 
 inline void SetFrameOf(ccLayer* l, float x, float y, float w, float h, float cx, float cy, float sx, float sy)
@@ -144,8 +117,7 @@ inline void SetPosI(ccSprite* s, int x, int y)
 }
 
 #ifdef NON_MATCHING
-// Differs in the float argument load order of SetFrame and SetFog: mwcc's stale
-// "contains a call" bytes. No knob on the SetFog line helped.
+
 ROOTTOWN05::ROOTTOWN05()
 {
     int i;
@@ -169,7 +141,8 @@ ROOTTOWN05::ROOTTOWN05()
     steph = 2.0f;
     if (saveData->crisis) {
         ccs = ccStream::GetCCSAdrs("town05");
-    } else {
+    }
+    else {
         ccs = ccStream::GetCCSAdrs("town05");
     }
     r = 0x80;
@@ -246,7 +219,7 @@ ROOTTOWN05::ROOTTOWN05()
     LensFlare[5] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sflenz_1", 0), 1);
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/town05/__ct__10ROOTTOWN05Fv.s")
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/town05", __ct__10ROOTTOWN05Fv);
 #endif
 
 ROOTTOWN05::~ROOTTOWN05()
@@ -299,12 +272,8 @@ void ROOTTOWN05::DrawBG()
 }
 
 ICONPOS RT05ICONPOS[6] = {
-    { 92, 215, 231, 120, -1, -1, -1, -1, 128 },
-    { 62, 82, 231, 96, -1, -1, -1, -1, 128 },
-    { 14, 66, 231, 48, -1, -1, -1, -1, 128 },
-    { 76, 130, 231, 24, -1, -1, -1, -1, 128 },
-    { 48, 23, 231, 72, -1, -1, -1, -1, 128 },
-    { 111, 67, 231, 0, -1, -1, -1, -1, 128 },
+    { 92, 215, 231, 120, -1, -1, -1, -1, 128 }, { 62, 82, 231, 96, -1, -1, -1, -1, 128 }, { 14, 66, 231, 48, -1, -1, -1, -1, 128 },
+    { 76, 130, 231, 24, -1, -1, -1, -1, 128 },  { 48, 23, 231, 72, -1, -1, -1, -1, 128 }, { 111, 67, 231, 0, -1, -1, -1, -1, 128 },
 };
 
 void ROOTTOWN05::DrawObj()
@@ -350,9 +319,7 @@ void ROOTTOWN05::DrawFloor()
 }
 
 #ifdef NON_MATCHING
-// Differs in px/py's saved registers (declaring py first fixes them but breaks the
-// debug info's order) and in several float constant load orders, which knobs on
-// those lines did not change.
+
 void ROOTTOWN05::DrawMap()
 {
     static signed char init;
@@ -406,10 +373,12 @@ void ROOTTOWN05::DrawMap()
         if (addy > cy) {
             addy = cy;
             y -= cy;
-        } else if (addy < -cy) {
+        }
+        else if (addy < -cy) {
             addy = -cy;
             y += cy;
-        } else {
+        }
+        else {
             y = 0.0f;
         }
     }
@@ -441,7 +410,8 @@ void ROOTTOWN05::DrawMap()
                 map[1]->SetPos(340.0f + RT05ICONPOS[i].x, 36.0f + RT05ICONPOS[i].y - cy - addy - 59.0f);
                 RT05ICONPOS[i].tmpx = (int)(340.0f + RT05ICONPOS[i].x);
                 RT05ICONPOS[i].tmpy = (int)(36.0f + RT05ICONPOS[i].y - cy - addy - 59.0f);
-            } else {
+            }
+            else {
                 map[1]->SetPos(6.0f + (340.0f + RT05ICONPOS[i].x) - 54.0f, 36.0f + RT05ICONPOS[i].y - cy - addy - 59.0f);
                 RT05ICONPOS[i].tmpx = (int)(6.0f + (340.0f + RT05ICONPOS[i].x) - 54.0f);
                 RT05ICONPOS[i].tmpy = (int)(36.0f + RT05ICONPOS[i].y - cy - addy);
@@ -453,12 +423,14 @@ void ROOTTOWN05::DrawMap()
             by2 = by1 + 35;
             if (bx1 + 8 <= px && bx2 >= px && by1 <= py && by2 >= py) {
                 alpha2 = 64;
-            } else {
+            }
+            else {
                 alpha2 = 128;
             }
             if (alpha2 == 128) {
                 map[1]->SetAlpha(RT05ICONPOS[i].alpha);
-            } else {
+            }
+            else {
                 map[1]->SetAlpha(alpha2);
             }
             map[1]->MakePacket(0, 1);
@@ -470,19 +442,22 @@ void ROOTTOWN05::DrawMap()
                 map[1]->SetPos(15.0f + (340.0f + RT05ICONPOS[i].x), 14.0f + (36.0f + RT05ICONPOS[i].y - cy - addy - 59.0f));
                 RT05ICONPOS[i].tmpx2 = (int)(15.0f + (340.0f + RT05ICONPOS[i].x));
                 RT05ICONPOS[i].tmpy2 = (int)(14.0f + (36.0f + RT05ICONPOS[i].y - cy - addy - 59.0f));
-            } else {
+            }
+            else {
                 map[1]->SetPos(6.0f + (15.0f + (340.0f + RT05ICONPOS[i].x) - 54.0f), 14.0f + (36.0f + RT05ICONPOS[i].y - cy - addy - 59.0f));
                 RT05ICONPOS[i].tmpx2 = (int)(6.0f + (15.0f + (340.0f + RT05ICONPOS[i].x) - 54.0f));
                 RT05ICONPOS[i].tmpy2 = (int)(14.0f + (36.0f + RT05ICONPOS[i].y - cy - addy - 59.0f));
             }
             if (bx1 + 8 <= px && bx2 >= px && by1 <= py && by2 >= py) {
                 alpha2 = 64;
-            } else {
+            }
+            else {
                 alpha2 = 128;
             }
             if (alpha2 == 128) {
                 map[1]->SetAlpha(RT05ICONPOS[i].alpha);
-            } else {
+            }
+            else {
                 map[1]->SetAlpha(alpha2);
             }
             map[1]->MakePacket(0, 1);
@@ -492,7 +467,8 @@ void ROOTTOWN05::DrawMap()
                     RT05ICONPOS[i].alpha = 128;
                 }
             }
-        } else {
+        }
+        else {
             if (RT05ICONPOS[i].alpha != 0 && RT05ICONPOS[i].tmpx != -1) {
                 map[1]->SetTexPos(0xA4, 0, 1);
                 SetTexSize(map[1], 54, 59);
@@ -501,7 +477,8 @@ void ROOTTOWN05::DrawMap()
                 map[1]->SetAlpha(RT05ICONPOS[i].alpha);
                 if (RT05ICONPOS[i].x > mapw / 2) {
                     map[1]->ctrl &= ~0x20;
-                } else {
+                }
+                else {
                     map[1]->ctrl |= 0x20;
                 }
                 map[1]->MakePacket(0, 1);
@@ -516,7 +493,8 @@ void ROOTTOWN05::DrawMap()
                 if (RT05ICONPOS[i].alpha < 0) {
                     RT05ICONPOS[i].alpha = 0;
                 }
-            } else {
+            }
+            else {
                 RT05ICONPOS[i].alpha = 0;
             }
         }
@@ -550,7 +528,7 @@ void ROOTTOWN05::DrawMap()
     map[1]->SendPacketS();
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/town05/DrawMap__10ROOTTOWN05Fv.s")
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/town05", DrawMap__10ROOTTOWN05Fv);
 #endif
 
 void ROOTTOWN05::Draw()

@@ -1,8 +1,3 @@
-// Special characters: party members and NPCs that act on their own
-// (ccSpcChar), the party members (ccFellow) and their manager (ccSPC).
-// Layouts generated from the game's DWARF info by tools/dwarf_class.py; the
-// virtual functions are in ccFellow's vtable order. The original header
-// names are not in the debug info.
 #ifndef SPCCHAR_H
 #define SPCCHAR_H
 
@@ -18,7 +13,7 @@ class ccObj;
 class ccStream;
 class ccTscb;
 
-class ccSpcChar : public ccChar {  // size 0x200
+class ccSpcChar : public ccChar {
 public:
     /* 0xE0 bit 0 */ unsigned char pauseSW : 1;
     /* 0xE0 bit 1 */ unsigned char dispSW : 1;
@@ -56,18 +51,18 @@ public:
     /* 0x11C */ int cycle;
     /* 0x120 */ int consecutiveCnt;
     /* 0x124 */ int walkRunCnt;
-    /* 0x128 */ ccAI *ai;
-    /* 0x12C */ ccObj *objHandL;
-    /* 0x130 */ ccObj *objHandR;
-    /* 0x134 */ ccStream *ccsWeapon;
-    /* 0x138 */ ccModel *modelWeaponL;
-    /* 0x13C */ ccModel *modelWeaponR;
-    /* 0x140 */ ccDummyPosRotChunk *weaponPos[4];
-    /* 0x150 */ ccLattice *weaponEffL;
-    /* 0x154 */ ccLattice *weaponEffR;
+    /* 0x128 */ ccAI* ai;
+    /* 0x12C */ ccObj* objHandL;
+    /* 0x130 */ ccObj* objHandR;
+    /* 0x134 */ ccStream* ccsWeapon;
+    /* 0x138 */ ccModel* modelWeaponL;
+    /* 0x13C */ ccModel* modelWeaponR;
+    /* 0x140 */ ccDummyPosRotChunk* weaponPos[4];
+    /* 0x150 */ ccLattice* weaponEffL;
+    /* 0x154 */ ccLattice* weaponEffR;
     /* 0x160 */ sceVu0FVECTOR weaponEffPos[4];
     /* 0x1A0 */ ccCharHit bodyHit;
-    /* 0x1F0 */ ccTscb *tptr;
+    /* 0x1F0 */ ccTscb* tptr;
 
     ccSpcChar();
     ~ccSpcChar();
@@ -80,11 +75,11 @@ public:
     virtual void Influence();
     virtual void CheckNote(ccAnmNote* note);
     virtual int UseSkill(int sid, ccChar* tp);
-    /* 0x1F4 */ // vtable pointer
-};
+    /* 0x1F4: vtable pointer */
+}; /* size 0x200 */
 typedef char check_size_ccSpcChar[sizeof(ccSpcChar) == 0x200 ? 1 : -1];
 
-class ccFellow : public ccSpcChar {  // size 0x250
+class ccFellow : public ccSpcChar {
 public:
     /* 0x200 bit 0 */ unsigned char followSW : 1;
     /* 0x200 bit 1 */ unsigned char targetFlag : 1;
@@ -95,9 +90,11 @@ public:
     /* 0x214 */ float hitZOffset;
     /* 0x220 */ sceVu0FVECTOR diskOffset;
     /* 0x230 */ float movePos[4];
-    /* 0x240 */ char **motionTbl;
+    /* 0x240 */ char** motionTbl;
 
-    ccFellow() {}
+    ccFellow()
+    {
+    }
     ~ccFellow();
     void Initialize(char** mtbl);
     int CheckAction(int actType);
@@ -109,10 +106,10 @@ public:
     void Influence();
     void CheckNote(ccAnmNote* note);
     int UseSkill(int sid, ccChar* tp);
-};
+}; /* size 0x250 */
 typedef char check_size_ccFellow[sizeof(ccFellow) == 0x250 ? 1 : -1];
 
-class ccSPCRegistry {  // size 0x2c
+class ccSPCRegistry {
 public:
     /* 0x00 */ int id;
     /* 0x04 */ int partyFlag;
@@ -120,21 +117,21 @@ public:
     /* 0x0C */ signed short reserveWeapon;
     /* 0x0E */ signed short oldWeapon;
     /* 0x10 */ ccEquipment equip;
-    /* 0x1C */ ccSpcChar *charPtr;
-    /* 0x20 */ ccStream *body;
-    /* 0x24 */ ccStream *weapon;
-    /* 0x28 */ ccStream *weaponNew;
-};
+    /* 0x1C */ ccSpcChar* charPtr;
+    /* 0x20 */ ccStream* body;
+    /* 0x24 */ ccStream* weapon;
+    /* 0x28 */ ccStream* weaponNew;
+}; /* size 0x2c */
 typedef char check_size_ccSPCRegistry[sizeof(ccSPCRegistry) == 0x2c ? 1 : -1];
 
-class ccSPC {  // size 0xe0
+class ccSPC {
 public:
     /* 0x00 */ ccSPCRegistry registry[5];
     /* 0xDC */ int registryNum;
 
     void DelSpc(int listNum);
     void Initialise();
-};
+}; /* size 0xe0 */
 typedef char check_size_ccSPC[sizeof(ccSPC) == 0xe0 ? 1 : -1];
 
 extern ccSPC ccSpcManager;

@@ -1,16 +1,10 @@
-// D:\usr\RpgUS\prog\system\sysdl.cpp
-// Draw-packet work areas: blocks for DMA packets, handed out to draw groups.
-
 #include "system/sysdl.h"
 
-// sysmem.cpp's allocator. Called directly here, so ccMalloc was probably
-// inline in the original header.
+// Direct entry to the sysmem allocator.
 void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int flag);
 
 ccDrawPacket* ccDrawPacket::root;
 
-// Allocate a work area of size bytes as one free block and add it to the end
-// of the list.
 void ccDrawPacket::Init(int size)
 {
     ccDrawPacket* p;
@@ -26,16 +20,13 @@ void ccDrawPacket::Init(int size)
         }
         next = 0;
         p->next = this;
-    } else {
+    }
+    else {
         next = root;
         root = this;
     }
 }
 
-// The helpers below are inline: the game's debug info omits locals of inlined
-// functions, and the code needs more temporaries than the callers declare.
-
-// Give the unused tail back to the block it was cut from.
 inline void ReturnCheck()
 {
     unsigned int size = ccDrawPacket::checkSize + sizeof(ccDrawPacketTag);
@@ -48,8 +39,7 @@ inline void ReturnCheck()
     ccDrawPacket::checkTag = 0;
 }
 
-// Merge runs of free blocks in one work area. The test is written as an int
-// OR because the game tests both pointers with a single `or`.
+// Both pointers are tested with one integer OR.
 inline void Unify(ccDrawPacket* p)
 {
     ccDrawPacketTag* tag;
@@ -60,21 +50,19 @@ inline void Unify(ccDrawPacket* p)
 
     tag = p->workTop;
     use = tag->grpRootPtr;
-    for (ntag = (ccDrawPacketTag*)((unsigned char*)tag + tag->size); ntag != p->workEnd;
-         ntag = (ccDrawPacketTag*)((unsigned char*)ntag + ntag->size)) {
+    for (ntag = (ccDrawPacketTag*)((unsigned char*)tag + tag->size); ntag != p->workEnd; ntag = (ccDrawPacketTag*)((unsigned char*)ntag + ntag->size)) {
         nuse = ntag->grpRootPtr;
         f = (int)use | (int)nuse;
         if (f == 0) {
             tag->size += ntag->size;
-        } else {
+        }
+        else {
             use = nuse;
             tag = ntag;
         }
     }
 }
 
-// Free the blocks of every deleted group, give back the unused tail, then
-// merge neighbouring free blocks in every work area.
 void ccDrawPacket::UnifyFreeWorkAll()
 {
     int i;
@@ -97,8 +85,6 @@ void ccDrawPacket::UnifyFreeWorkAll()
     }
 }
 
-// Find a free block bigger than size, searching on from searchTop and then
-// from the start. The tag holding the unused tail is skipped.
 ccDrawPacketTag* ccDrawPacket::GetFreeWork(int size, ccDrawPacketTag*& grpRoot)
 {
     ccDrawPacketTag* ctag;
@@ -120,16 +106,11 @@ ccDrawPacketTag* ccDrawPacket::GetFreeWork(int size, ccDrawPacketTag*& grpRoot)
     return 0;
 found:
     // Note: resumes at the start unless the block found was the last one.
-    searchTop = (ccDrawPacketTag*)((unsigned char*)tag + tag->size) == workEnd
-                    ? (ccDrawPacketTag*)((unsigned char*)tag + tag->size)
-                    : workTop;
+    searchTop = (ccDrawPacketTag*)((unsigned char*)tag + tag->size) == workEnd ? (ccDrawPacketTag*)((unsigned char*)tag + tag->size) : workTop;
     return tag;
 }
 
-// Take a block of size bytes from any work area and put it on grpRoot's list.
-// csize1 is the current unused tail's size. A leftover at least that big
-// becomes the new tail (the old tail goes back as a free block); a smaller one
-// is split off as a free block if it is worth it.
+// Reuse the largest unused tail; return the smaller remainder to the free list.
 sceDmaTag* ccDrawPacket::SearchFreeWork(int size, ccDrawPacketTag*& grpRoot, int csize1)
 {
     ccDrawPacket* now;
@@ -155,7 +136,8 @@ sceDmaTag* ccDrawPacket::SearchFreeWork(int size, ccDrawPacketTag*& grpRoot, int
                     ((ccDrawPacketTag*)cadrs2)->size = csize2;
                     ((ccDrawPacketTag*)cadrs2)->grpRootPtr = 0;
                 }
-            } else {
+            }
+            else {
                 checkAdrs = cadrs2;
                 checkSize = csize2 - sizeof(ccDrawPacketTag);
                 checkRoot = &grpRoot;
@@ -183,8 +165,6 @@ ccDrawPacketCtrl::ccDrawPacketCtrl()
     drawGrp = &grp[1];
 }
 
-// Get size bytes for the group being built: from the unused tail when it is
-// big enough, otherwise from a fresh block.
 inline void* GetWorkSub(int size, ccDrawPacketTag*& grpRoot, int csize)
 {
     if (csize == 0 || csize < size) {
@@ -209,14 +189,16 @@ inline void* GetWorkSub(int size, ccDrawPacketTag*& grpRoot, int csize)
         grpRoot = tag;
         if (csize <= sizeof(ccDrawPacketTag) * 2) {
             ccDrawPacket::checkSize = 0;
-        } else {
+        }
+        else {
             ccDrawPacket::checkAdrs = next;
             ccDrawPacket::checkSize = csize - sizeof(ccDrawPacketTag);
             ccDrawPacket::checkRoot = &grpRoot;
             ccDrawPacket::checkTag = tag;
         }
         return tag + 1;
-    } else {
+    }
+    else {
         unsigned char* adrs = ccDrawPacket::checkAdrs;
 
         ccDrawPacket::checkSize = csize - size;

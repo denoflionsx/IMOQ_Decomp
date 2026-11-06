@@ -1,16 +1,9 @@
-// D:\usr\RpgUS\prog\system\sysdebug.cpp
-// Debug menus: items drawn with the debug font, and the menus that move the
-// cursor between them.
-
 #include "system/font.h"
 #include "system/sprite.h"
 #include "system/system.h"
 
 class ccChunkIndex;
 
-
-// Int parameters: the game converts both coordinates after loading them. The
-// name is ours.
 inline void SetFontPos(int x, int y)
 {
     font->SetPos(x, y);
@@ -115,8 +108,6 @@ int ccSysMenuItemSel::MenuFunc()
     return 0;
 }
 
-// Runs the items, the active one with this menu's pad events. Inline: the
-// game's debug info has the block but not its locals. The name is ours.
 inline int ccSysMenu::ItemFunc(short x, short y)
 {
     int ret;
@@ -131,7 +122,8 @@ inline int ccSysMenu::ItemFunc(short x, short y)
         if (i == activeItem) {
             item->event = event & 0xFFFFFFFFL;
             item->status = 1;
-        } else {
+        }
+        else {
             item->event = 0;
             item->status = 0;
         }
@@ -202,17 +194,20 @@ int ccSysSubMenu::MenuFunc()
             flag = 0;
             activeItem = 0;
             return 0;
-        } else if (event & 0x1000) {
+        }
+        else if (event & 0x1000) {
             activeItem--;
             if (activeItem < 0) {
                 activeItem = itemMax - 1;
             }
-        } else if (event & 0x4000) {
+        }
+        else if (event & 0x4000) {
             activeItem++;
             if (activeItem > itemMax - 1) {
                 activeItem = 0;
             }
-        } else if (event & 0x8000) {
+        }
+        else if (event & 0x8000) {
             flag = 0;
         }
     }

@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\source\fieldmesh.cpp
-// One tile of a field map's terrain: a model whose vertex heights and colors
-// come from the field's height map.
-
 #include "libvu0.h"
 #include "math.h"
 #include "source/field.h"
@@ -53,7 +49,6 @@ struct S {
     float t;
 };
 
-// The game loads t before the first store. The name is ours.
 static inline void SetParam(S* s, float t)
 {
     s->param.modifier = 0;
@@ -86,7 +81,8 @@ void FIELD_MESH::draw()
             sceVu0TransMatrix(s->local_world, s->local_world, wp);
             if (l < 6700.0f) {
                 s->t = 1.0f;
-            } else {
+            }
+            else {
                 s->t = 7200.0f - l;
                 s->t /= 500.0f;
             }
@@ -97,8 +93,6 @@ void FIELD_MESH::draw()
     }
 }
 
-// The first vertex gets the game's registers only with the scaling split in two.
-// The names are ours.
 static inline void SetVertexHeightFirst(FIELD_MESH* m, ccModelDmaVertex* v, int x, int y)
 {
     float h;
@@ -140,9 +134,7 @@ static inline void SetVertexColor(FIELD_MESH* m, ccModelDmaColor* c, int x, int 
     c->b = col[2];
 }
 
-// The game recomputes x << 1 and y << 1 at every call in this function, which
-// only happens with common subexpressions off. The pragma stands in for whatever
-// the original did: its debug info shows no reason.
+// FAKEMATCH: the original reason for disabling common subexpressions is unknown.
 #pragma opt_common_subs off
 void FIELD_MESH::SetMESH2(int x, int y, int, int)
 {
@@ -212,9 +204,6 @@ void FIELD_MESH::SetMESH2(int x, int y, int, int)
 
 #pragma opt_common_subs reset
 
-// The game keeps mx and my in the argument registers from the check through to
-// the call, and the zero offset survives only as an inline's argument. The name
-// is ours.
 static inline void PlaceMesh(FIELD_MESH* m, int x, int y, float dx, float dy)
 {
     m->dispSW = 1;

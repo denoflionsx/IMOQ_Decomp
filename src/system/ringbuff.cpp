@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\system\ringbuff.cpp
-// Ring buffers of blocks between a writer and a reader thread (the stream
-// reader fills them from the disc).
-
 #include "cchalt.h"
 #include "eekernel.h"
 #include "system/ringbuff.h"
@@ -76,7 +72,8 @@ void ccRingBufferTh::OpenBuffer(void* adrs, unsigned int bsize, unsigned int bnu
     if (adrs) {
         buffMine = 0;
         buffAdrs = (char*)adrs;
-    } else {
+    }
+    else {
         buffMine = 1;
         buffAdrs = (char*)ccMemalign(0x80, buffSize);
     }
@@ -211,7 +208,8 @@ void ccRingBufferTh::CancelReadBlock()
                 ccBreathThread(1);
             }
             f = DIntr();
-        } else {
+        }
+        else {
             rblock->size = 0;
             rblock->state = 0;
             rblock = rblock + 1 < blockInfo + blockNum ? rblock + 1 : blockInfo;

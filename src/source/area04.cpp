@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\source\area04.cpp
-// Event area 4: an outdoor area with drifting clouds, a lens flare, an animated
-// object and a scrolling cloud texture.
-
 #include "eetypes.h"
 #include "source/area.h"
 #include "source/mother.h"
@@ -18,7 +14,7 @@
 #include "system/syslayer.h"
 #include "system/system.h"
 
-class EVENTAREA04 : public EVENTAREA {  // size 0x260
+class EVENTAREA04 : public EVENTAREA {
 public:
     /* 0x1C4 */ int dirc;
     /* 0x1D0 */ sceVu0FVECTOR pos;
@@ -36,18 +32,16 @@ public:
     void DrawObj2();
     void DrawFloor();
     void Draw();
-};
+}; /* size 0x260 */
 typedef char check_size_EVENTAREA04[sizeof(EVENTAREA04) == 0x260 ? 1 : -1];
 
-class LIGHT_INFO {  // size 0x8
+class LIGHT_INFO {
 public:
     /* 0x00 */ int type;
     /* 0x04 */ char* lightName;
-};
+}; /* size 0x8 */
 typedef char check_size_LIGHT_INFO[sizeof(LIGHT_INFO) == 0x8 ? 1 : -1];
 
-// Inline helpers: the game evaluates their arguments before the pointer
-// they act on. The names are ours.
 inline void* GetSubst(ccAnm* anm, char* name)
 {
     return anm->GetSubstAdrsF(name, 0);
@@ -61,30 +55,19 @@ inline void* GetChunk(ccStream* s, char* name)
 inline void SetBgColor(ccSystem* sys, unsigned int color)
 {
     sys->bgColor = color;
-    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq =
-        (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
+    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
 }
 
-// Not in the debug info.
 static STATIC_MODEL_INFO EA_MODELTABLE04[11] = {
-    { 0, "MDL_se2_6f01", 0, 0, 100000.0f },
-    { 0, "MDL_se2_6f01b", 0, 0, 100000.0f },
-    { 0, "MDL_se2_6f04", 0, 0, 100000.0f },
-    { 0, "MDL_se2_6f05", 0, 0, 100000.0f },
-    { 0, "MDL_se2_6f06", 0, 0, 100000.0f },
-    { 0, "MDL_se2_6f07", 0, 0, 100000.0f },
-    { 0, "MDL_se2_6f09", 0, 0, 100000.0f },
-    { 0, "MDL_se2_6o01", 0, 0, 100000.0f },
-    { 0, "MDL_se2_6o02", 0, 0, 100000.0f },
-    { 0, "MDL_se2_6o03", 0, 0, 100000.0f },
-    { 0, "MDL_se2_6o04", 0, 0, 100000.0f },
+    { 0, "MDL_se2_6f01", 0, 0, 100000.0f }, { 0, "MDL_se2_6f01b", 0, 0, 100000.0f }, { 0, "MDL_se2_6f04", 0, 0, 100000.0f }, { 0, "MDL_se2_6f05", 0, 0, 100000.0f },
+    { 0, "MDL_se2_6f06", 0, 0, 100000.0f }, { 0, "MDL_se2_6f07", 0, 0, 100000.0f },  { 0, "MDL_se2_6f09", 0, 0, 100000.0f }, { 0, "MDL_se2_6o01", 0, 0, 100000.0f },
+    { 0, "MDL_se2_6o02", 0, 0, 100000.0f }, { 0, "MDL_se2_6o03", 0, 0, 100000.0f },  { 0, "MDL_se2_6o04", 0, 0, 100000.0f },
 };
 
 STATIC_OBJ_INFO EA_OBJTABLE04[1] = {
     { 0, 0, "ANM_se2_6f02", 0, 0, 100000.0f },
 };
 
-// Not in the debug info.
 static char* EA_BGNAME04[6] = {
     "CMP_se2_6bg2", "CMP_se2_6bg1", "CMP_se2_6cl3", "CMP_se2_6cl2", "CMP_se2_6cl1", "CMP_se2_6su1",
 };
@@ -192,7 +175,8 @@ EVENTAREA04::EVENTAREA04()
         dmy->pos[1] = 5800.0f;
         dmy->pos[2] = 920.0f;
         dmy->pos[3] = 0.0f;
-    } else {
+    }
+    else {
         dmy = (ccDummyPosRotChunk*)ccs->GetChunkAdrsF("DMY_dummy1", 0);
         dmy->pos[0] = 4600.0f;
         dmy->pos[1] = -4700.0f;

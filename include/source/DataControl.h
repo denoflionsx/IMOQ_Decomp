@@ -1,5 +1,3 @@
-// The title screen's memory card screens (source/DataControl.cpp): the boot
-// check and loading a saved game. Generated from the game's DWARF info.
 #ifndef DATACONTROL_H
 #define DATACONTROL_H
 
@@ -8,13 +6,13 @@ class ccLayer;
 class ccMask;
 class ccSaveDataInfo;
 
-class CUR_XY {  // size 0x8
+class CUR_XY {
 public:
     /* 0x0 */ int X;
     /* 0x4 */ int Y;
-};
+}; /* size 0x8 */
 
-class Data_Control {  // size 0x8c
+class Data_Control {
 public:
     /* 0x00 */ int m_tempPN;
     /* 0x04 */ signed short m_PrevFlg;
@@ -34,14 +32,14 @@ public:
     /* 0x2E */ signed short m_Pushcnt;
     /* 0x30 */ signed short m_RepeatCount;
     /* 0x34 */ int m_hi;
-    /* 0x38 */ ccLayer *m_KanjiLayer;
-    /* 0x3C */ ccKanji *m_KanjiSlot;
-    /* 0x40 */ ccKanji *m_KanjiData;
-    /* 0x44 */ ccKanji *m_KanjiInfo;
-    /* 0x48 */ ccKanji *m_KanjiDia;
-    /* 0x4C */ ccKanji *m_MEMORYCARD;
-    /* 0x50 */ ccKanji *m_KanjiPar;
-    /* 0x54 */ ccMask *m_Cur;
+    /* 0x38 */ ccLayer* m_KanjiLayer;
+    /* 0x3C */ ccKanji* m_KanjiSlot;
+    /* 0x40 */ ccKanji* m_KanjiData;
+    /* 0x44 */ ccKanji* m_KanjiInfo;
+    /* 0x48 */ ccKanji* m_KanjiDia;
+    /* 0x4C */ ccKanji* m_MEMORYCARD;
+    /* 0x50 */ ccKanji* m_KanjiPar;
+    /* 0x54 */ ccMask* m_Cur;
     /* 0x58 */ int Slot_X;
     /* 0x5C */ int Slot_Y;
     /* 0x60 */ int Data_X;
@@ -53,15 +51,17 @@ public:
     /* 0x78 */ CUR_XY m_CurXY;
     /* 0x80 */ unsigned char m_SelInitFlg;
     /* 0x81 */ unsigned char m_ExFlg;
-    /* 0x84 */ ccSaveDataInfo *m_infoState;
-    // 0x88: vtable pointer
+    /* 0x84 */ ccSaveDataInfo* m_infoState;
+    /* 0x88: vtable pointer */
 
     Data_Control()
     {
         m_pri = 0;
         m_MEMORYCARD = 0;
     }
-    ~Data_Control() {}
+    ~Data_Control()
+    {
+    }
     virtual void Main();
     virtual void Init();
     virtual void Delete();
@@ -76,28 +76,28 @@ public:
     void WriteDataList();
     void SetLoadPar(ccSaveDataInfo* infoState, int no);
     unsigned char CurRepeat(unsigned int key);
-};
+}; /* size 0x8c */
 typedef char check_size_Data_Control[sizeof(Data_Control) == 0x8c ? 1 : -1];
 
-class DataLoad_Control : public Data_Control {  // size 0x90
+class DataLoad_Control : public Data_Control {
 public:
     /* 0x8C */ int m_DataAct;
 
     DataLoad_Control();
     ~DataLoad_Control();
     int Main_Control();
-};
+}; /* size 0x90 */
 
-class NextDataLoad_Control : public Data_Control {  // size 0x90
+class NextDataLoad_Control : public Data_Control {
 public:
     /* 0x8C */ int m_DataAct;
 
     NextDataLoad_Control();
     ~NextDataLoad_Control();
     int Main_Control();
-};
+}; /* size 0x90 */
 
-class BootMem_Control : public Data_Control {  // size 0x94
+class BootMem_Control : public Data_Control {
 public:
     /* 0x8C */ int m_DataAct;
     /* 0x90 */ int m_DrawFlg;
@@ -108,7 +108,7 @@ public:
     void BootCheck();
     void Init();
     void Delete();
-};
+}; /* size 0x94 */
 typedef char check_size_BootMem_Control[sizeof(BootMem_Control) == 0x94 ? 1 : -1];
 
 #endif

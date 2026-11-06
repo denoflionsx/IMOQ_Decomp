@@ -1,6 +1,3 @@
-// D:\usr\RpgUS\prog\source\toppage.cpp
-// The top page: an opening animation, then a menu of login, BBS and quit.
-
 #include "source/bbs.h"
 #include "source/ccSaveData.h"
 #include "source/event.h"
@@ -21,7 +18,6 @@ ccFileList toppageFileList[2] = {
     { -1, 0 },
 };
 
-// Not in the debug info.
 int g_TP_pushFlag;
 int g_TP_pushCntr;
 
@@ -35,13 +31,10 @@ void ccThToppageDelete(void* data)
     delete (ccThToppageCtrl*)data;
 }
 
-// Clears the screen to bgColor. Inline: the game evaluates the color before
-// the system pointer. The name is ours.
 inline void SetBgColor(ccSystem* sys, unsigned int color)
 {
     sys->bgColor = color;
-    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq =
-        (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
+    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
 }
 
 void ccThToppage(void* data)
@@ -97,8 +90,7 @@ ccThToppageCtrl::~ccThToppageCtrl()
     delete m_bc;
 }
 
-// Inline, and defined after the constructor: the constructor calls it, _BBS
-// has it inlined.
+// Defined after the constructor so only later callers inline it.
 inline void ccThToppageCtrl::Init()
 {
     ccStream* ccsc;
@@ -127,10 +119,12 @@ void ccThToppageCtrl::_ChangeMode(int mode)
     if (mode == 1) {
         if (m_bc->CheckNewMessage()) {
             m_bBBSNew = 1;
-        } else {
+        }
+        else {
             m_bBBSNew = 0;
         }
-    } else if (mode == 2) {
+    }
+    else if (mode == 2) {
         if (m_cmd != 1) {
             ccSoundFadeOut();
         }
@@ -138,8 +132,7 @@ void ccThToppageCtrl::_ChangeMode(int mode)
     }
 }
 
-// Inline, and defined after the constructor: the constructor calls it,
-// _Normal has it inlined.
+// Defined after the constructor so only later callers inline it.
 inline void ccThToppageCtrl::_SetCommand(int cmd)
 {
     m_cmd = cmd;
@@ -150,7 +143,8 @@ inline void ccThToppageCtrl::_SetCommand(int cmd)
     case 1:
         if (m_bBBSNew) {
             m_anmCommand = m_anmBBSNew;
-        } else {
+        }
+        else {
             m_anmCommand = m_anmBBS;
         }
         break;
@@ -160,8 +154,6 @@ inline void ccThToppageCtrl::_SetCommand(int cmd)
     }
 }
 
-// Sets the active layer's camera. Inline: the game loads the camera before
-// the layer. The name is ours.
 inline void SetActiveView(const ccCam& cam)
 {
     ccLayer::active->view->SetView(cam, 0);
@@ -189,10 +181,7 @@ void ccThToppageCtrl::Main()
     }
 }
 
-// The unused declarations on the call lines produce no code or debug info.
-// They move the float constants' parser nodes so that each one keeps the stale
-// "contains a call" byte that gives the game's load order (compiler decomp,
-// answers round 10). Checked natively and in both of wibo's heap layouts.
+// FAKEMATCH: provisional declarations alter MWCC literal ordering.
 void ccThToppageCtrl::_Enter()
 {
     int anmEnd;
@@ -203,10 +192,15 @@ void ccThToppageCtrl::_Enter()
     cnt = m_anmEnter->frameNow;
     if (cnt == 1) {
         ccSeOn(9);
-    } else if (cnt == 60) {
+    }
+    else if (cnt == 60) {
         ccSeOn(10);
-    } else if (anmEnd || (ccSys->pad[0].push & saveData->assignPADcancel)) {
-        struct zzSf40_0 { int a; }; scFadeDef->EntryFlash(30, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+    }
+    else if (anmEnd || (ccSys->pad[0].push & saveData->assignPADcancel)) {
+        struct zzSf40_0 {
+            int a;
+        };
+        scFadeDef->EntryFlash(30, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
         _ChangeMode(1);
     }
 }
@@ -230,15 +224,16 @@ void ccThToppageCtrl::_Normal()
     }
     if (tsel < 0) {
         tsel = 2;
-    } else if (tsel > 2) {
+    }
+    else if (tsel > 2) {
         tsel = 0;
     }
     _SetCommand(tsel);
-    if ((ccSys->pad[0].push & saveData->assignPADok) && eventMng->CheckOperate(tsel + 6, 0) &&
-        eventMng->CheckOperate(tsel + 25, 0)) {
+    if ((ccSys->pad[0].push & saveData->assignPADok) && eventMng->CheckOperate(tsel + 6, 0) && eventMng->CheckOperate(tsel + 25, 0)) {
         if (tsel == 0) {
             ccSeOn(13);
-        } else {
+        }
+        else {
             ccSeOn(4);
         }
         _ChangeMode(2);
@@ -281,10 +276,7 @@ void ccThToppageCtrl::_Exit()
     }
 }
 
-// The unused declarations on the call lines produce no code or debug info.
-// They move the float constants' parser nodes so that each one keeps the stale
-// "contains a call" byte that gives the game's load order (compiler decomp,
-// answers round 10). Checked natively and in both of wibo's heap layouts.
+// FAKEMATCH: provisional declarations alter MWCC literal ordering.
 void ccThToppageCtrl::_BBS()
 {
     if (m_bc && m_bc->m_initialized) {
@@ -292,7 +284,18 @@ void ccThToppageCtrl::_BBS()
         if (m_bc->m_exit) {
             Init();
             _ChangeMode(1);
-            enum { zzEf272_0 = 1 }; enum { zzEf272_1 = 1 }; enum { zzEf272_2 = 1 }; {} scFadeDef->EntryFlash(30, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            enum {
+                zzEf272_0 = 1
+            };
+            enum {
+                zzEf272_1 = 1
+            };
+            enum {
+                zzEf272_2 = 1
+            };
+            {
+            }
+            scFadeDef->EntryFlash(30, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
         }
     }
 }
@@ -302,10 +305,12 @@ unsigned char ccIsKeyRepeat(unsigned int key, unsigned int interval)
     if (ccSys->pad[0].push & key) {
         g_TP_pushFlag = 1;
         return 1;
-    } else if (ccSys->pad[0].unpush & key) {
+    }
+    else if (ccSys->pad[0].unpush & key) {
         g_TP_pushFlag = 0;
         return 0;
-    } else if (ccSys->pad[0].repeat & key) {
+    }
+    else if (ccSys->pad[0].repeat & key) {
         g_TP_pushCntr++;
         if (g_TP_pushCntr == interval) {
             g_TP_pushCntr = 0;

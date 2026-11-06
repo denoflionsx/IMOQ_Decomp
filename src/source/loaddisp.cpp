@@ -1,8 +1,3 @@
-// D:\usr\RpgUS\prog\source\loaddisp.cpp
-// The loading screen between areas: the destination's name (town, or the
-// field's three words) and the server name over an animated background,
-// fading in and out in a thread while the area loads.
-
 #include "include_asm.h"
 #include "string.h"
 #include "source/mother.h"
@@ -17,7 +12,7 @@
 #include "system/syslayer_ctor.h"
 #include "system/thread.h"
 
-class ccLoadDisp {  // size 0x1a0
+class ccLoadDisp {
 public:
     /* 0x000 */ ccLayer* loadLayer;
     /* 0x004 */ ccLayer* backLayer;
@@ -45,7 +40,6 @@ public:
     /* 0x198 */ float y3;
     /* 0x19C */ int loadDispFlag;
 
-    // Inline: the game constructs it in ccLoadDispInit, which has no locals.
     ccLoadDisp()
     {
         loadLayer = new ccLayer(0xFF, 0);
@@ -66,18 +60,16 @@ public:
     void townDisp();
     void fieldDisp();
     void serverDisp();
-    // Inline: the game reads ld once for the whole draw. The name is ours.
+
     void DrawBack()
     {
         worldman->SetActiveLayer(0);
         backAnm->AnimateForward();
         backAnm->Draw();
     }
-};
+}; /* size 0x1a0 */
 typedef char check_size_ccLoadDisp[sizeof(ccLoadDisp) == 0x1a0 ? 1 : -1];
 
-// Inline, taking the sprite first: the game loads the sprite once for both
-// stores. The names are ours.
 inline void SetScale(ccSprite* s, float w, float h)
 {
     s->sx = w;
@@ -89,8 +81,6 @@ inline void SetTexSize(ccSprite* s, int u, int v)
     s->sv = v;
 }
 
-// Inline, taking the sprite first: the game loads it before the value, and
-// colors it first. The names are ours.
 inline void SetLayer(ccSprite* s, ccLayer* l)
 {
     s->layer = l;
@@ -104,13 +94,9 @@ inline void SetColorOf(ccSprite* s, int n)
     s->SetColor(n);
 }
 
-// Not in the debug info.
 static char* townNameTbl[5][3] = {
-    { "Aqua Capital", "Mac Anu", "\x83\xa2" },
-    { "Highland City", "Dun Loireag", "\x83\xa6" },
-    { "Cultural City", "Carmina Gadelica", "\x83\xa9" },
-    { "Aerial City", "Fort Ouph", "\x83\xb0" },
-    { "Relic City", "Lia Fail", "\x83\xb6" },
+    { "Aqua Capital", "Mac Anu", "\x83\xa2" },  { "Highland City", "Dun Loireag", "\x83\xa6" }, { "Cultural City", "Carmina Gadelica", "\x83\xa9" },
+    { "Aerial City", "Fort Ouph", "\x83\xb0" }, { "Relic City", "Lia Fail", "\x83\xb6" },
 };
 static char* serverNameTbl[5] = { "\x83\xa2", "\x83\xa6", "\x83\xa9", "\x83\xb0", "\x83\xb6" };
 
@@ -146,8 +132,6 @@ ccLoadDisp::~ccLoadDisp()
     loadDispFlag = 0;
 }
 
-// The inlined ccLayer constructors keep their this in a stack slot because
-// ccLayer's member ccDrawPacketCtrl has a destructor (system/syslayer.h).
 ccTscb* ccLoadDispInit()
 {
     if (game != 0) {
@@ -172,10 +156,12 @@ ccTscb* ccLoadDispInit()
                 ld->setupInit();
                 ld->fieldSetup();
                 ld->serverSetup();
-            } else if (game->areaPrev == 2) {
+            }
+            else if (game->areaPrev == 2) {
                 ld = new ccLoadDisp;
                 ld->loadType = 2;
-            } else {
+            }
+            else {
                 return 0;
             }
             break;
@@ -189,7 +175,8 @@ ccTscb* ccLoadDispInit()
                 ld->setupInit();
                 ld->fieldSetup();
                 ld->serverSetup();
-            } else {
+            }
+            else {
                 ld = new ccLoadDisp;
                 ld->loadType = 2;
             }

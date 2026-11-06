@@ -1,4 +1,3 @@
-// Game control (source/gamectrl.cpp). Only what other files use so far.
 #ifndef GAMECTRL_H
 #define GAMECTRL_H
 

@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\source\hit.cpp
-// Ground height under a point, from the map's collision or the field's
-// height map.
-
 #include "libvu0.h"
 #include "source/hit.h"
 #include "source/mother.h"
@@ -68,10 +64,12 @@ float ccLandHitCheck(float* pos, unsigned int mask)
                 hitResultNearest.face.attlibute = worldman->defSE | 0x20000F0F;
                 hitResult[0] = hitResultNearest;
                 hitResultNum = 1;
-            } else {
+            }
+            else {
                 resultZ = sp->model[2];
             }
-        } else {
+        }
+        else {
             resultZ = sp->model[2];
         }
         break;
@@ -110,9 +108,11 @@ float ccLandHitCheck2(float* pos, float offsetZ, unsigned int mask)
             if (!(d2 < z)) {
                 result = d2;
             }
-        } else if (!(d2 < z) && !(d2 <= sp->e[2])) {
+        }
+        else if (!(d2 < z) && !(d2 <= sp->e[2])) {
             result = d2;
-        } else if (!(sp->e[2] < z) && !(sp->e[2] <= d2)) {
+        }
+        else if (!(sp->e[2] < z) && !(sp->e[2] <= d2)) {
             result = sp->e[2];
         }
         if (result != -1.0f) {

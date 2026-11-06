@@ -1,6 +1,3 @@
-// D:\usr\RpgUS\prog\source\water.cpp
-// Water surfaces: texture coordinates follow each vertex's position on screen.
-
 #include "libvu0.h"
 #include "math.h"
 #include "system/libcc3d.h"

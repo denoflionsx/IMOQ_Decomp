@@ -1,8 +1,3 @@
-// D:\usr\RpgUS\prog\system\syslayer.cpp
-// Draw layers, their sorted display lists and packet groups, and the buffer
-// effects (raster noise, reverse and sampling) drawn through them. The file is
-// compiled as part of system.cpp, which includes it.
-
 #include "include_asm.h"
 #include "system/libcc3d.h"
 #include "system/sysdl.h"
@@ -15,19 +10,17 @@
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
-// A float to an integer by the VU0, as tobj.cpp's Ftoi12 (the sign extension
-// is part of the asm). The name is ours.
+// VU0 conversion to a sign-extended integer.
 inline int Ftoi0(float f)
 {
     int i;
 
-    __asm__ volatile("qmtc2.ni %1, $vf1; vftoi0.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll32 %0, %0, 0; dsra32 %0, %0, 0"
-                     : "=r"(i) : "r"(f));
+    __asm__ volatile("qmtc2.ni %1, $vf1; vftoi0.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll32 %0, %0, 0; dsra32 %0, %0, 0" : "=r"(i) : "r"(f));
     return i;
 }
 
 // A node of a layer's depth-sorted display list: a binary tree on z.
-class ccDLSortNode {  // size 0x14
+class ccDLSortNode {
 public:
     /* 0x00 */ float z;
     /* 0x04 */ ccDLSortNode* front;
@@ -36,10 +29,10 @@ public:
     /* 0x10 */ _sceDmaTag* tailTag;
 
     void StoreDLNode(ccDrawPacketCtrl* packetCtrl);
-};
+}; /* size 0x14 */
 
 // Horizontal wave distortion of the frame buffer, one offset per line band.
-class ccRasterNoize {  // size 0x54
+class ccRasterNoize {
 public:
     /* 0x00 */ ccLayer* layer;
     /* 0x04 */ short y;
@@ -56,32 +49,30 @@ public:
     void SetTex(unsigned int fx, unsigned int fy);
     void SetNoize(int max);
     void MakePacket();
-};
+}; /* size 0x54 */
 
 // Draws the frame buffer mirrored.
-class ccBufferReverce {  // size 0x1
+class ccBufferReverce {
 public:
     ccBufferReverce();
     void Init();
     void MakePacket();
-};
+}; /* size 0x1 */
 
-// Packets that start with a DMA tag pair calling a function when the chain
-// reaches it (system.cpp's ccDmaFuncTag, defined after this file is included).
-// Only the registers the functions here touch are named.
-class bsPacket0 {  // size 0x170
+// DMA tag pairs invoke a callback when reached by the chain.
+class bsPacket0 {
 public:
     /* 0x000 */ sceDmaTag df[2];
     /* 0x020 */ sceDmaTag nextTag;
     /* 0x030 */ unsigned long giftag[2];
-    /* 0x040 */ int texflush[2];  // the low word holds the page to sample
+    /* 0x040 */ int texflush[2]; // the low word holds the page to sample
     /* 0x048 */ long texflushaddr;
     /* 0x050 */ unsigned long tex0;
     /* 0x058 */ long tex0addr;
     /* 0x060 */ unsigned long rest[34];
-};
+}; /* size 0x170 */
 
-class bsPacket1 {  // size 0x2d0
+class bsPacket1 {
 public:
     /* 0x000 */ sceDmaTag df[2];
     /* 0x020 */ sceDmaTag nextTag;
@@ -92,22 +83,22 @@ public:
     /* 0x058 */ long fba1addr;
     /* 0x060 */ unsigned long texa;
     /* 0x068 */ long texaaddr;
-    /* 0x070 */ int texflush[2];  // the low word holds the page to sample
+    /* 0x070 */ int texflush[2]; // the low word holds the page to sample
     /* 0x078 */ long texflushaddr;
     /* 0x080 */ unsigned long tex0;
     /* 0x088 */ long tex0addr;
     /* 0x090 */ unsigned long rest1[54];
-    /* 0x240 */ unsigned long frame1;  // bs2.frame1
+    /* 0x240 */ unsigned long frame1; // bs2.frame1
     /* 0x248 */ unsigned long rest2[17];
-};
+}; /* size 0x2d0 */
 
-class BuffTransPacket {  // size 0x130
+class BuffTransPacket {
 public:
     /* 0x000 */ sceDmaTag df[2];
     /* 0x020 */ unsigned long d0[16];
-    /* 0x0A0 */ unsigned long tex0;  // d0.vif0.gif0.tex0
+    /* 0x0A0 */ unsigned long tex0; // d0.vif0.gif0.tex0
     /* 0x0A8 */ unsigned long rest[17];
-};
+}; /* size 0x130 */
 
 unsigned char* ccDrawPacket::checkAdrs;
 int ccDrawPacket::checkSize;
@@ -126,9 +117,6 @@ ccLayer* ccLayer::active;
 ccDrawPacketTag* ccDrawPacket::delGrpTbl[64];
 ccLayer sysLayer;
 
-// Nonmatching (1 instruction): the game multiplies layer_screen[1][1] by 24
-// (mul.s f0, f0, f1); here the operands come out the other way round with
-// either order in the source.
 #ifdef NON_MATCHING
 void ccRasterNoize::Init(ccLayer* l_layer)
 {
@@ -142,7 +130,7 @@ void ccRasterNoize::Init(ccLayer* l_layer)
     SetNoize(32);
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/system/syslayer/Init__13ccRasterNoizeFP7ccLayer.s")
+INCLUDE_ASM("asm/main/nonmatchings/system/system", Init__13ccRasterNoizeFP7ccLayer);
 #endif
 
 void ccRasterNoize::SetYH(int l_y, int l_h)
@@ -175,7 +163,7 @@ void ccRasterNoize::SetNoize(int max)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/system/syslayer/MakePacket__13ccRasterNoizeFv.s")
+INCLUDE_ASM("asm/main/nonmatchings/system/system", MakePacket__13ccRasterNoizeFv);
 
 ccBufferReverce::ccBufferReverce()
 {
@@ -186,7 +174,7 @@ void ccBufferReverce::Init()
 {
 }
 
-INCLUDE_ASM("asm/nonmatchings/system/syslayer/MakePacket__15ccBufferReverceFv.s")
+INCLUDE_ASM("asm/main/nonmatchings/system/system", MakePacket__15ccBufferReverceFv);
 
 ccBufferSampling::ccBufferSampling()
 {
@@ -226,8 +214,7 @@ void ccBufferSampling::SetReflex(float scale, float r, unsigned int abgr)
 
 void ccBufferSampling::SetShade(int blockSize, float zpos, unsigned int abgr)
 {
-    clamp = 0xF | ((long)(0x400 - blockSize) << 4) | ((long)(blockSize >> 1) << 14) |
-            ((long)(0x400 - blockSize) << 24) | ((long)(blockSize >> 1) << 34);
+    clamp = 0xF | ((long)(0x400 - blockSize) << 4) | ((long)(blockSize >> 1) << 14) | ((long)(0x400 - blockSize) << 24) | ((long)(blockSize >> 1) << 34);
     z = zpos;
     page = 0;
     sx = sy = 1.0f;
@@ -257,25 +244,20 @@ void ccBufferSampling::SetShade(int _psm, int fx, int fy, int _tw, int _th, floa
     texuse = 1;
 }
 
-// The frame buffer n pages after the one being shown. Inline; the name is ours.
 inline short FBuffAdrs(ccSystem* sys, int n)
 {
     return sys->fbuffAdrs[(sys->page + 1 + n) & 1];
 }
 
-// Nonmatching: registers only. The game has ccSys in a3 and adds 1 to the
-// page and the sampled page in their own registers; here ccSys is in t0.
 #ifdef NON_MATCHING
 static void iFuncBuffSampling0(bsPacket0* pk0)
 {
     pk0->tex0 = (long)FBuffAdrs(ccSys, pk0->texflush[0] + 1) | (0x64020000 | ((long)2 << 32));
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/system/syslayer/iFuncBuffSampling0__FP9bsPacket0.s")
+INCLUDE_ASM("asm/main/nonmatchings/system/system", iFuncBuffSampling0__FP9bsPacket0);
 #endif
 
-// Nonmatching: the game loads the sampled page before ccSys and keeps the
-// sum in other registers (as in iFuncBuffSampling0).
 #ifdef NON_MATCHING
 static void iFuncBuffSampling1(bsPacket1* pk1)
 {
@@ -286,10 +268,10 @@ static void iFuncBuffSampling1(bsPacket1* pk1)
     pk1->frame1 = (tbp >> 5) | 0x80000;
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/system/syslayer/iFuncBuffSampling1__FP9bsPacket1.s")
+INCLUDE_ASM("asm/main/nonmatchings/system/system", iFuncBuffSampling1__FP9bsPacket1);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/system/syslayer/MakePacket__16ccBufferSamplingFP7ccLayer.s")
+INCLUDE_ASM("asm/main/nonmatchings/system/system", MakePacket__16ccBufferSamplingFP7ccLayer);
 
 #pragma dont_inline on
 void ccDLSortNode::StoreDLNode(ccDrawPacketCtrl* packetCtrl)
@@ -304,13 +286,8 @@ void ccDLSortNode::StoreDLNode(ccDrawPacketCtrl* packetCtrl)
 }
 #pragma dont_inline reset
 
-// ccDrawPacketCtrl::AddPacketBack is an inline in system/sysdl.h.
-
-// Nonmatching: same code, but the game walks the tree in a1 and copies the
-// parent to v1; here they are swapped. Declaration order changes nothing.
 #ifdef NON_MATCHING
-// Sets up a node from the sort buffer. Inline: the game has no copy of it.
-// The name is ours.
+
 inline ccDLSortNode* NewDLSortNode(float z, _sceDmaTag* headTag, _sceDmaTag* tailTag)
 {
     ccDLSortNode* n = ccDLSort::buffNow++;
@@ -339,7 +316,8 @@ void ccDLSort::Add(float z, _sceDmaTag* headTag, _sceDmaTag* tailTag)
                     now->back = node;
                     return;
                 }
-            } else {
+            }
+            else {
                 nxt = nxt->front;
                 if (nxt == 0) {
                     now->front = node;
@@ -351,12 +329,9 @@ void ccDLSort::Add(float z, _sceDmaTag* headTag, _sceDmaTag* tailTag)
     }
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/system/syslayer/Add__8ccDLSortFfP10_sceDmaTagP10_sceDmaTag.s")
+INCLUDE_ASM("asm/main/nonmatchings/system/system", Add__8ccDLSortFfP10_sceDmaTagP10_sceDmaTag);
 #endif
 
-// Nonmatching: SetFrame's 384.0f and 256.0f load in the other order (the
-// stale-byte float order), and the game copies the new view to v0 before
-// storing it (a new-expression or constructor result); here s0 is stored.
 #ifdef NON_MATCHING
 // The default frame; the view is put on the view list.
 inline ccView::ccView()
@@ -392,7 +367,8 @@ void ccLayer::Init(short pri, ccView* v)
     if (v) {
         view = v;
         viewFlag = 0;
-    } else {
+    }
+    else {
         view = new ccView;
         viewFlag = 1;
     }
@@ -403,10 +379,10 @@ void ccLayer::Init(short pri, ccView* v)
     Refresh();
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/system/syslayer/Init__7ccLayerFsP6ccView.s")
+INCLUDE_ASM("asm/main/nonmatchings/system/system", Init__7ccLayerFsP6ccView);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/system/syslayer/__dt__7ccLayerFv.s")
+INCLUDE_ASM("asm/main/nonmatchings/system/system", __dt__7ccLayerFv);
 
 void ccLayer::Refresh()
 {
@@ -416,7 +392,7 @@ void ccLayer::Refresh()
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/system/syslayer/AddAll__7ccLayerFP10_sceDmaTag.s")
+INCLUDE_ASM("asm/main/nonmatchings/system/system", AddAll__7ccLayerFP10_sceDmaTag);
 
 void ccLayer::OffFlipExcept()
 {
@@ -494,5 +470,5 @@ static void iFuncDrawBuffTrans(BuffTransPacket* pk)
     pk->tex0 = (long)FBuffAdrs(ccSys, 1) | 0x20000 | ((long)ccSys->fbuffType << 20) | (0x64000000 | ((long)2 << 32));
 }
 
-INCLUDE_ASM("asm/nonmatchings/system/syslayer/ccMakePacketDrawBuffTrans__FUiUiUiUiUiPiP7ccLayer.s")
-INCLUDE_ASM("asm/nonmatchings/system/syslayer/MakePacketDrawBuffTrans__7ccLayerFP10ccTexChunk.s")
+INCLUDE_ASM("asm/main/nonmatchings/system/system", ccMakePacketDrawBuffTrans__FUiUiUiUiUiPiP7ccLayer);
+INCLUDE_ASM("asm/main/nonmatchings/system/system", MakePacketDrawBuffTrans__7ccLayerFP10ccTexChunk);

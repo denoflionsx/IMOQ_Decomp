@@ -1,8 +1,3 @@
-// D:\usr\RpgUS\prog\source\DataControl.cpp
-// The title screen's memory card screens: the boot check of the card, and
-// picking a slot and a saved game to load (or, for a new volume, a cleared
-// game from the previous one).
-
 #include "include_asm.h"
 #include "stdio.h"
 #include "string.h"
@@ -34,31 +29,22 @@ static char* STR_NOFLG_DETA = "No Data Flag\0";
 
 #include "source/namemsg.h"
 
-// Inline, taking the sprite first: the game loads the layer before the
-// sprite (as in acces). The name is ours.
 static inline void SetLayer(ccSprite* s, ccLayer* l)
 {
     s->layer = l;
 }
 
-// Calling SetColor through a pointer parameter binds its this to a plain
-// variable, as the game's register order needs (as in acces). The name is
-// ours.
 static inline void SetColorOf(ccSprite* s, int n)
 {
     s->SetColor(n);
 }
 
-// Inline: the game converts both coordinates as it stores them (bbs.cpp has
-// the same helper). The name is ours.
 static inline void SetPosII(ccSprite* s, int x, int y)
 {
     s->dx = x;
     s->dy = y;
 }
 
-// Inline: the game computes the kanji pointer between the line's call and
-// the scale constants (inline arguments bind right to left). The name is ours.
 static inline void DispStr(ccKanji* k, char* str)
 {
     k->Disp(str, -1, 1.0f, 1.0f);
@@ -74,20 +60,23 @@ void Data_Control::Main()
                 if (!(m_Mask & 8)) {
                     ccSeOn(6);
                 }
-            } else if (CurRepeat(0x4000)) {
+            }
+            else if (CurRepeat(0x4000)) {
                 m_CurNo++;
                 if (!(m_Mask & 8)) {
                     ccSeOn(6);
                 }
             }
         }
-    } else {
+    }
+    else {
         if (CurRepeat(0x1000)) {
             m_dialog++;
             if (!(m_Mask & 8)) {
                 ccSeOn(6);
             }
-        } else if (CurRepeat(0x4000)) {
+        }
+        else if (CurRepeat(0x4000)) {
             m_dialog--;
             if (!(m_Mask & 8)) {
                 ccSeOn(6);
@@ -100,7 +89,8 @@ void Data_Control::Main()
             if (!(m_Mask & 4)) {
                 ccSeOn(4);
             }
-        } else if (CurRepeat(saveData->assignPADcancel)) {
+        }
+        else if (CurRepeat(saveData->assignPADcancel)) {
             m_SW = -1;
             if (!(m_Mask & 4)) {
                 ccSeOn(7);
@@ -165,7 +155,8 @@ int Data_Control::Slot_Select()
         m_Min = 0;
         if (m_PrevFlg) {
             saveSys->LoadInfoPrevReq(m_SlotNO);
-        } else {
+        }
+        else {
             saveSys->LoadInfoReq(m_SlotNO);
         }
     }
@@ -192,7 +183,8 @@ int Data_Control::SlotStateData()
         m_SlotProc = 1;
         if (m_PrevFlg) {
             saveSys->LoadInfoPrevReq(m_SlotNO);
-        } else {
+        }
+        else {
             saveSys->LoadInfoReq(m_SlotNO);
         }
     }
@@ -217,7 +209,8 @@ int Data_Control::SlotStateData()
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
             m_dialog = 0;
             saveSys->NextProccess(m_dialog);
-        } else if (ccSys->pad[0].push & saveData->assignPADok) {
+        }
+        else if (ccSys->pad[0].push & saveData->assignPADok) {
             saveSys->NextProccess(m_dialog);
         }
         YesNoDialogue(m_dialog, 0);
@@ -226,8 +219,6 @@ int Data_Control::SlotStateData()
     return pn;
 }
 
-// Inline: the game loads saveSys before it scales the index (arguments bind
-// right to left, then the body reads the pointer first). The names are ours.
 static inline ccSaveDataInfo* InfoOf(ccSaveSys* s, int n)
 {
     return &s->info[n];
@@ -256,7 +247,8 @@ int Data_Control::Data_Select()
         m_dialog = 0;
         if (m_PrevFlg) {
             saveSys->LoadInfoPrevReq(m_SlotNO);
-        } else {
+        }
+        else {
             saveSys->LoadInfoReq(m_SlotNO);
         }
     }
@@ -265,7 +257,8 @@ int Data_Control::Data_Select()
         m_dialog = 0;
         if (m_PrevFlg) {
             saveSys->LoadInfoPrevReq(m_SlotNO);
-        } else {
+        }
+        else {
             saveSys->LoadInfoReq(m_SlotNO);
         }
     }
@@ -283,7 +276,8 @@ int Data_Control::Data_Select()
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
             m_dialog = 0;
             saveSys->NextProccess(m_dialog);
-        } else if (ccSys->pad[0].push & saveData->assignPADok) {
+        }
+        else if (ccSys->pad[0].push & saveData->assignPADok) {
             saveSys->NextProccess(m_dialog);
         }
         YesNoDialogue(m_dialog, 0);
@@ -293,7 +287,8 @@ int Data_Control::Data_Select()
         m_DataNO = m_CurNo;
         if (m_PrevFlg) {
             m_infoState = InfoPrevOf(saveSys, m_DataNO);
-        } else {
+        }
+        else {
             m_infoState = InfoOf(saveSys, m_DataNO);
         }
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
@@ -303,7 +298,8 @@ int Data_Control::Data_Select()
             saveSys->SlotSelectReq();
             m_Max = 1;
             m_Min = 0;
-        } else if (ccSys->pad[0].push & saveData->assignPADok) {
+        }
+        else if (ccSys->pad[0].push & saveData->assignPADok) {
             m_Mask |= 0x10;
             if (!m_PrevFlg) {
                 if (m_infoState->status) {
@@ -312,7 +308,8 @@ int Data_Control::Data_Select()
                     m_dialog = 0;
                     saveSys->LoadDataReq(m_DataNO);
                 }
-            } else if (m_infoState->clearFlag >= volumeNum - 1) {
+            }
+            else if (m_infoState->clearFlag >= volumeNum - 1) {
                 m_DataNO = m_CurNo;
                 m_SlotProc = 3;
                 m_dialog = 0;
@@ -367,7 +364,8 @@ void Data_Control::LoadData()
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
             m_dialog = 0;
             saveSys->NextProccess(m_dialog);
-        } else if (ccSys->pad[0].push & saveData->assignPADok) {
+        }
+        else if (ccSys->pad[0].push & saveData->assignPADok) {
             saveSys->NextProccess(m_dialog);
         }
         YesNoDialogue(m_dialog, 0);
@@ -379,7 +377,6 @@ void Data_Control::LoadData()
     }
 }
 
-// The pulsing button mark after a message.
 void Data_Control::DispButton(int dx, int dy)
 {
     float spd;
@@ -393,7 +390,8 @@ void Data_Control::DispButton(int dx, int dy)
         spd = ccSys->count % 24;
         sp0 = 12.0f;
         sp1 = 24.0f;
-    } else {
+    }
+    else {
         spd = ccSys->count % 48;
         sp0 = 24.0f;
         sp1 = 48.0f;
@@ -431,7 +429,8 @@ void Data_Control::TimeAlphaCurDraw(int x, int y, int Modeflg)
         TmpAlpha = ccSys->count & 0x7F;
         tp0 = 0x40;
         tp1 = 0x80;
-    } else {
+    }
+    else {
         TmpAlpha = (ccSys->count * 4) % 0xA0;
         tp0 = 0x50;
         tp1 = 0xA0;
@@ -443,7 +442,8 @@ void Data_Control::TimeAlphaCurDraw(int x, int y, int Modeflg)
         m_Cur->SetAlpha((int)(48.0f + TmpAlpha));
         m_Cur->SetTexPos(0, 0, 1);
         m_Cur->SetSize(13, 10);
-    } else {
+    }
+    else {
         pn = saveSys->result;
         if (pn & 0x8000) {
             TmpAlpha = 0x50;
@@ -523,7 +523,8 @@ void Data_Control::YesNoDialogue(int dialog, bool FLG)
         m_KanjiDia[0].Disp(ColStr, -1, 1.0f, 1.0f);
         m_CurXY.X = Info_X - 12;
         m_CurXY.Y = Info_Y + Y2 * m_hi + 3;
-    } else {
+    }
+    else {
         strcat(ColStr, STR_YES);
         SetPosII(&m_KanjiDia[1], Info_X, Info_Y + Y * m_hi);
         m_KanjiDia[1].Disp(ColStr, -1, 1.0f, 1.0f);
@@ -537,9 +538,7 @@ void Data_Control::YesNoDialogue(int dialog, bool FLG)
 
 void Data_Control::WriteDataList()
 {
-    // Code-free: shifts the compiler's stale "contains a call" byte so the
-    // scale constants load in the game's order (see the compiler decomp's
-    // QUIRKS.md). Any line of this function works.
+    // FAKEMATCH: provisional declarations alter MWCC literal ordering.
     typedef int KnobT;
     int pn;
     int n;
@@ -553,7 +552,8 @@ void Data_Control::WriteDataList()
             dec2sjis(n + 1, StrNo, 2, 2);
             if (n == m_CurNo) {
                 sprintf(StrDataList[n], "%s%s%s", "#G", STR_DATA, StrNo);
-            } else {
+            }
+            else {
                 sprintf(StrDataList[n], "%s%s", STR_DATA, StrNo);
             }
             SetPosII(&m_KanjiData[n], Data_X, Data_Y + m_hi * n);
@@ -567,8 +567,7 @@ void Data_Control::WriteDataList()
 
 void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
 {
-    // Code-free, as in WriteDataList: without it the knob there moves this
-    // function's scale constants instead.
+    // FAKEMATCH: provisional declarations alter MWCC literal ordering.
     typedef int KnobT;
     char LV[10] = "";
     char H[10] = "";
@@ -601,27 +600,31 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
             for (n = 0; n < 4; n++) {
                 SetColorOf(&m_KanjiPar[n], 6);
             }
-        } else if (infoState->parodyFlag) {
+        }
+        else if (infoState->parodyFlag) {
             dec2sjis(no + 1, NO, 2, 2);
             sprintf(Str_Par, "%s%s\x81\x40\x81\x40%s", STR_DATA, NO, STR_PARODY);
             for (n = 0; n < 4; n++) {
                 SetColorOf(&m_KanjiPar[n], 18);
             }
-        } else {
+        }
+        else {
             dec2sjis(no + 1, NO, 2, 2);
             sprintf(Str_Par, "%s%s", STR_DATA, NO);
             for (n = 0; n < 4; n++) {
                 SetColorOf(&m_KanjiPar[n], 7);
             }
         }
-    } else if (infoState->clearFlag >= volumeNum - 1) {
+    }
+    else if (infoState->clearFlag >= volumeNum - 1) {
         dec2sjis(infoState->clearFlag, VOLNUM, 1, 0);
         dec2sjis(no + 1, NO, 2, 2);
         sprintf(Str_Par, "%s%s  %s%s%s", STR_DATA, NO, "Vol.", VOLNUM, STR_CLEAR);
         for (n = 0; n < 4; n++) {
             SetColorOf(&m_KanjiPar[n], 6);
         }
-    } else {
+    }
+    else {
         DispFlg = 0;
     }
     if (infoState->status && DispFlg) {
@@ -640,7 +643,8 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
         m_KanjiPar[1].Disp(infoState->name, -1, 1.0f, 1.0f);
         SetPosII(&m_KanjiPar[2], Par_X, Par_Y + m_hi * 3);
         m_KanjiPar[2].Disp(Str_TIME, -1, 1.0f, 1.0f);
-    } else {
+    }
+    else {
         for (n = 0; n < 4; n++) {
             SetColorOf(&m_KanjiPar[n], 7);
         }
@@ -648,26 +652,22 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
         if (m_PrevFlg) {
             if (infoState->status) {
                 m_KanjiPar[0].Disp(STR_NOFLG_DETA, -1, 1.0f, 1.0f);
-            } else {
+            }
+            else {
                 m_KanjiPar[0].Disp(STR_NODETA, -1, 1.0f, 1.0f);
             }
-        } else {
+        }
+        else {
             m_KanjiPar[0].Disp(STR_NODETA, -1, 1.0f, 1.0f);
         }
     }
 }
 
-// Inline, taking the layer last: arguments bind right to left, so the game
-// loads the layer before the constants (as in stfroll). The name is ours.
 static inline void SetFrameOf(float x, float y, float w, float h, float cx, float cy, float ax, float ay, ccLayer* l)
 {
     l->view->SetFrame(x, y, w, h, cx, cy, ax, ay);
 }
 
-// Nonmatching: the game keeps the constant 1 in v0 and the saveSys loads in
-// v1; here they're swapped. Every change found that swaps them back
-// (FileNumOf-style inlines, a local holding 1) also reorders SetFrame's float
-// constants, and no knob or SetFrameOf combination restored that order.
 #ifdef NON_MATCHING
 void Data_Control::Init()
 {
@@ -688,9 +688,11 @@ void Data_Control::Init()
     m_RepeatCount = 30;
     if (m_pri > 0) {
         m_KanjiLayer = new ccLayer(m_pri, 0);
-    } else if (m_pri < 0) {
+    }
+    else if (m_pri < 0) {
         m_KanjiLayer = new ccLayer(0x81, sysLayer.view);
-    } else {
+    }
+    else {
         m_KanjiLayer = new ccLayer(0x81, 0);
     }
     m_KanjiLayer->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
@@ -752,7 +754,7 @@ void Data_Control::Init()
     saveSys->SlotSelectReq();
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/DataControl/Init__12Data_ControlFv.s")
+INCLUDE_ASM("asm/demo/nonmatchings/source/DataControl", Init__12Data_ControlFv);
 #endif
 
 void Data_Control::Delete()
@@ -769,8 +771,6 @@ void Data_Control::Delete()
     }
 }
 
-// Inline: built from its parameters, the AND keeps the button mask on the
-// left as in the game. The name is ours.
 inline unsigned int KeyIn(unsigned int m, unsigned int key)
 {
     return m & key;
@@ -781,11 +781,13 @@ unsigned char Data_Control::CurRepeat(unsigned int key)
     if (ccSys->pad[0].push & key) {
         m_Pushflg = 1;
         return 1;
-    } else if (ccSys->pad[0].unpush & key) {
+    }
+    else if (ccSys->pad[0].unpush & key) {
         m_RepeatCount = 30;
         m_Pushflg = 0;
         return 0;
-    } else if (ccSys->pad[0].repeat & key) {
+    }
+    else if (ccSys->pad[0].repeat & key) {
         if (KeyIn(saveData->assignPADcancel | saveData->assignPADok, key)) {
             return 0;
         }
@@ -902,7 +904,8 @@ int BootMem_Control::Main_Control()
     case 3:
         if (m_DrawFlg == -1) {
             return 1;
-        } else {
+        }
+        else {
             return 2;
         }
     }
@@ -925,7 +928,8 @@ void BootMem_Control::BootCheck()
             if (ccSys->pad[0].push & saveData->assignPADcancel) {
                 m_dialog = 0;
                 saveSys->NextProccess(m_dialog);
-            } else if (ccSys->pad[0].push & saveData->assignPADok) {
+            }
+            else if (ccSys->pad[0].push & saveData->assignPADok) {
                 saveSys->NextProccess(m_dialog);
             }
         }
@@ -937,9 +941,12 @@ void BootMem_Control::BootCheck()
 void BootMem_Control::Init()
 {
     int n;
-    // Code-free: they shift the compiler's stale "contains a call" bytes so
-    // SetFrame's constants load in the game's order (QUIRKS.md).
-    {} enum KnobE { KNOB };
+    // FAKEMATCH: provisional declarations alter MWCC literal ordering.
+    {
+    }
+    enum KnobE {
+        KNOB
+    };
 
     m_CurXY.X = 0;
     m_CurXY.Y = 0;

@@ -1,4 +1,3 @@
-// Sony's controller library (libpad), only what the game calls.
 #ifndef LIBPAD_H
 #define LIBPAD_H
 

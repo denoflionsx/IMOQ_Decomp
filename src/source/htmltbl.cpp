@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\source\htmltbl.cpp
-// The desktop's news pages: one page per entry, each with its file list.
-// Generated from the game's bytes by tools/gen_table.py.
-
 #include "source/namemsg.h"
 #include "source/htmltbl.h"
 
@@ -135,7 +131,14 @@ HtmlData HtmlTbl[70] = {
     { 56, 0, "Exposing Net Porn", "xddn_600", "TEX_xddn_600", Html56, 403 },
     { 57, 0, "Can the Future Phenomenon be Controlled?", "xddn_610", "TEX_xddn_610", Html57, 337 },
     { 58, 0, "An ALTIMIT Rival?", "xddn_620", "TEX_xddn_620", Html58, 314 },
-    { 59, 0, "\x95\xB6\x8E\x9A\x89\xBB\x82\xAF\x83^\x83" "C\x83g\x83\x8B\x81i\x89\xBC\x81j", "xddn_630", "TEX_xddn_630", Html59, 273 },
+    { 59,
+      0,
+      "\x95\xB6\x8E\x9A\x89\xBB\x82\xAF\x83^\x83"
+      "C\x83g\x83\x8B\x81i\x89\xBC\x81j",
+      "xddn_630",
+      "TEX_xddn_630",
+      Html59,
+      273 },
     { 60, 0, "Apology", "xddn_640", "TEX_xddn_640", Html60, 229 },
     { 61, 0, "Net Crisis Linked to Terrorism?!", "xddn_650", "TEX_xddn_650", Html61, 404 },
     { 62, 0, "Network Crisis Containment", "xddn_660", "TEX_xddn_660", Html62, 382 },

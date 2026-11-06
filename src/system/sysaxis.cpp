@@ -1,16 +1,8 @@
-// D:\usr\RpgUS\prog\system\sysaxis.cpp
-// Rotation matrices <-> axis and angle (a = {x, y, z, angle}).
-
 #include "system/sysaxis.h"
 #include "libvu0.h"
 #include "math.h"
 
-// Find the rotation axis of m: the eigenvector for eigenvalue 1, i.e. the
-// null vector of m - I. It is the cross product of two rows of m - I, picked
-// by the largest 2x2 cofactor. Returns -1 when m - I is too close to zero
-// (no usable axis), else 1.
-// Its register choices match only with the compiler state left by earlier
-// double arithmetic in the same compiler run (tools/mwcc_warmup.cpp).
+// Rotation axis: cross two rows of m - I using the largest cofactor. Returns -1 for a degenerate axis.
 int EigenVector(float* t, float* v0, float (*m)[4])
 {
     float me[4][4];
@@ -29,8 +21,7 @@ int EigenVector(float* t, float* v0, float (*m)[4])
     maxf = -1.0f;
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 3; j++) {
-            f = fabs(me[(i + 1) % 3][(j + 1) % 3] * me[(i + 2) % 3][(j + 2) % 3] -
-                     me[(i + 1) % 3][(j + 2) % 3] * me[(i + 2) % 3][(j + 1) % 3]);
+            f = fabs(me[(i + 1) % 3][(j + 1) % 3] * me[(i + 2) % 3][(j + 2) % 3] - me[(i + 1) % 3][(j + 2) % 3] * me[(i + 2) % 3][(j + 1) % 3]);
             if (f > maxf) {
                 maxf = f;
                 maxcol = i;
@@ -68,13 +59,10 @@ void EigenVec2Mat(float (*smat)[4], float* ev, float* t)
     smat[0][2] = mv2[0];
     smat[1][2] = mv2[1];
     smat[2][2] = mv2[2];
-    // A 16th statement with no code: -inline auto only takes functions of at
-    // most 15 statements, and the game calls EigenVec2Mat from m2a.
+    // FAKEMATCH: the extra statement prevents automatic inlining.
     (void)0;
 }
 
-// Matrix to axis and angle: the axis from EigenVector, the angle from m seen
-// in a basis whose first axis is the rotation axis. No axis gives all zeros.
 void m2a(float* a, float (*m)[4])
 {
     float r1[4][4];
@@ -88,7 +76,8 @@ void m2a(float* a, float (*m)[4])
         a[1] = 0.0f;
         a[2] = 0.0f;
         a[3] = 0.0f;
-    } else {
+    }
+    else {
         EigenVec2Mat(eig, a, vt);
         sceVu0TransposeMatrix(ieig, eig);
         sceVu0MulMatrix(r1, m, ieig);
@@ -117,9 +106,11 @@ void a2m(float (*m)[4], float* a)
         for (j = 0; j < 3; j++) {
             if (i == j) {
                 m[i][j] = c;
-            } else if ((i - j + 3) % 3 == 1) {
+            }
+            else if ((i - j + 3) % 3 == 1) {
                 m[i][j] = -s[3 - (i + j)];
-            } else {
+            }
+            else {
                 m[i][j] = s[3 - (i + j)];
             }
         }

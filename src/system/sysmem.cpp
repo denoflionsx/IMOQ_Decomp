@@ -1,8 +1,3 @@
-// D:\usr\RpgUS\prog\system\sysmem.cpp
-// Heap allocator: one malloc'd arena split into blocks (ccHeap headers),
-// with free gaps tracked in size-bucketed lists (ccHeapFree::freeTbl).
-// Status: all 13 functions and the data match; the game is linked from this file.
-
 #include "system/sysmem.h"
 #include "cchalt.h"
 
@@ -24,9 +19,8 @@ unsigned int ccHeap::useMax;
 unsigned int ccHeap::useSize;
 ccHeapFreeList2 ccHeapFree::freeTbl[257];
 
-
-// Allocate the whole arena below the stack and register it as one free block.
-void ccHeap::InitFirst() {
+void ccHeap::InitFirst()
+{
     s32 heap_size;
     ccHeap* ht;
     ccHeap* he;
@@ -36,8 +30,7 @@ void ccHeap::InitFirst() {
         ccHalt();
     }
 
-    heap_size = 0x1ffe000 - (static_cast<s32>(reinterpret_cast<u32>(_end) +
-        (reinterpret_cast<u32>(_stack_size) + 0x1000)) + 0x1000);
+    heap_size = 0x1ffe000 - (static_cast<s32>(reinterpret_cast<u32>(_end) + (reinterpret_cast<u32>(_stack_size) + 0x1000)) + 0x1000);
     ht = static_cast<ccHeap*>(malloc(heap_size - 0x10));
     if (ht == 0) {
         ccHalt();
@@ -55,7 +48,6 @@ void ccHeap::InitFirst() {
     useSize = 0;
     useMax = 0;
 
-    // Inline helper: the debug info has no loop counter or entry pointer here.
     ccHeapFree::InitTbl();
 
     ht->before = 0;
@@ -71,8 +63,7 @@ void ccHeap::InitFirst() {
     free->AddTbl(reinterpret_cast<u32>(he) - reinterpret_cast<u32>(free));
 }
 
-// Smallest free block of at least l_size bytes: first a non-empty 16-byte
-// bucket at or above the size, then the sorted list of large blocks.
+// Use 16-byte buckets below 4 KB, then the size-sorted large-block list.
 ccHeapFree* ccHeapFree::SearchFree(unsigned int l_size)
 {
     ccHeapFreeList2* lnow;
@@ -82,21 +73,24 @@ ccHeapFree* ccHeapFree::SearchFree(unsigned int l_size)
         lnow = &freeTbl[l_size >> 4];
         lend = &freeTbl[256];
         while (lnow < lend) {
-            if (lnow != lnow->next) return (ccHeapFree*)lnow->next;
+            if (lnow != lnow->next) {
+                return (ccHeapFree*)lnow->next;
+            }
             lnow++;
         }
     }
     lend = &freeTbl[256];
     lnow = lend->next;
     while (lnow != lend) {
-        if (((ccHeapFree*)lnow)->size >= l_size) return (ccHeapFree*)lnow;
+        if (((ccHeapFree*)lnow)->size >= l_size) {
+            return (ccHeapFree*)lnow;
+        }
         lnow = lnow->next;
     }
     return 0;
 }
 
-// Link a free block into freeTbl: small blocks into their 16-byte bucket
-// (kept in address order), large ones into the size-sorted list.
+// Small buckets are address-ordered; the large-block list is size-ordered.
 void ccHeapFree::AddTbl(unsigned int l_size)
 {
     ccHeapFreeList2* ltop;
@@ -128,11 +122,7 @@ void ccHeapFree::AddTbl(unsigned int l_size)
     list.Insert_Before(ltop);
 }
 
-// Both "out of memory" paths share one halt: the top-down path jumps into the
-// bottom-up path's error block (goto halt). That shared path is what makes the
-// compiler keep `free` in one register, so it is needed to match.
-// flag & 2: allocate from the top of the arena; flag & 1: return 0 instead
-// of halting when out of memory.
+// flag & 2 allocates top-down; flag & 1 returns null on exhaustion. Both failure paths share halt.
 static void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int flag)
 {
     int dif;
@@ -148,8 +138,12 @@ static void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int 
     size = (align + 0x1F + size) & ~0xF;
     if (!(flag & 2)) {
         if ((free = ccHeapFree::SearchFree(size)) == 0) {
-            if (dif) EIntr();
-            if (flag & 1) return 0;
+            if (dif) {
+                EIntr();
+            }
+            if (flag & 1) {
+                return 0;
+            }
         halt:
             ccHalt();
         }
@@ -157,7 +151,8 @@ static void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int 
         next = before->next;
         now = (ccHeap*)free;
         free->list.Remove();
-    } else {
+    }
+    else {
         top = ccHeap::heapTop;
         before = ccHeap::heapEnd;
         do {
@@ -165,15 +160,21 @@ static void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int 
             before = before->before;
             free = (ccHeapFree*)((char*)before + before->size);
             fsize = reinterpret_cast<unsigned int>(next) - reinterpret_cast<unsigned int>(free);
-            if (fsize >= size) break;
+            if (fsize >= size) {
+                break;
+            }
         } while (before != top);
         if ((unsigned int)free < ccHeap::useEndB && fsize >= 0x20) {
             free->list.Remove();
         }
         now = (ccHeap*)((char*)next - size);
         if ((unsigned int)now < ccHeap::useEnd) {
-            if (dif) EIntr();
-            if (flag & 1) return 0;
+            if (dif) {
+                EIntr();
+            }
+            if (flag & 1) {
+                return 0;
+            }
             goto halt;
         }
     }
@@ -190,11 +191,15 @@ static void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int 
     next->before = now;
     before->next = now;
     ccHeap::useSize += size;
-    if (ccHeap::useMax < ccHeap::useSize) ccHeap::useMax = ccHeap::useSize;
+    if (ccHeap::useMax < ccHeap::useSize) {
+        ccHeap::useMax = ccHeap::useSize;
+    }
     if (!(flag & 2)) {
         free = (ccHeapFree*)((char*)now + size);
         fsize = reinterpret_cast<unsigned int>(next) - reinterpret_cast<unsigned int>(free);
-        if (ccHeap::useEnd < (unsigned int)free) ccHeap::useEnd = (unsigned int)free;
+        if (ccHeap::useEnd < (unsigned int)free) {
+            ccHeap::useEnd = (unsigned int)free;
+        }
         if (fsize >= 0x20) {
             free->AddTbl(fsize);
             free->heap = now;
@@ -205,7 +210,8 @@ static void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int 
             free->AddTbl(fsize);
             free->heap = before;
         }
-    } else if ((unsigned int)now < ccHeap::useEndB) {
+    }
+    else if ((unsigned int)now < ccHeap::useEndB) {
         ccHeap::useEndB = (unsigned int)now;
         free = (ccHeapFree*)((char*)before + before->size);
         fsize = (char*)now - (char*)free;
@@ -214,11 +220,12 @@ static void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int 
             free->heap = before;
         }
     }
-    if (dif) EIntr();
+    if (dif) {
+        EIntr();
+    }
     return now + 1;
 }
 
-// Unlink a block, merge it with the free gaps on both sides, and give the gap back.
 static void _ccFree(void* adrs)
 {
     int dif;
@@ -256,7 +263,8 @@ static void _ccFree(void* adrs)
             free->AddTbl(size);
             free->heap = before;
         }
-    } else if (ccHeap::useEndB == (unsigned int)now) {
+    }
+    else if (ccHeap::useEndB == (unsigned int)now) {
         ccHeapFree* free;
         unsigned int size;
         free = reinterpret_cast<ccHeapFree*>(reinterpret_cast<unsigned int>(before) + before->size);
@@ -276,7 +284,6 @@ static void _ccFree(void* adrs)
     }
 }
 
-// Shrink an allocation in place and return the tail to the free lists.
 int ccMemReduce(void* adrs, unsigned int newsize)
 {
     ccHeap* now;
@@ -308,7 +315,8 @@ int ccMemReduce(void* adrs, unsigned int newsize)
             free->AddTbl(size);
             free->heap = now;
         }
-    } else if (ccHeap::useEndB == (unsigned int)now) {
+    }
+    else if (ccHeap::useEndB == (unsigned int)now) {
         ccHeap::useEndB = (unsigned int)next;
     }
     now->size = newsize;

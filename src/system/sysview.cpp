@@ -1,6 +1,3 @@
-// D:\usr\RpgUS\prog\system\sysview.cpp
-// Views: window, clip box, and the camera, projection and layer matrices.
-
 #include "libvu0.h"
 #include "math.h"
 #include "system/libcc3d.h"
@@ -34,8 +31,7 @@ void ccView::GetScreenClip(int* pos)
     sceVu0FTOI4Vector(pos, vec);
 }
 
-// ivec = (int)(m * fvec) with VU0 macro instructions. Inline (the game's debug
-// info has no locals for ApplyLayerScreenMatrix); the name is ours.
+// Transform by m and convert to integer coordinates with VU0.
 inline void ccApplyMatrixFTOI0(int* ivec, float (*m)[4], float* fvec)
 {
     asm {
@@ -58,8 +54,6 @@ void ccView::ApplyLayerScreenMatrix(int* ivec, float* fvec)
     ccApplyMatrixFTOI0(ivec, layer_screen, fvec);
 }
 
-// Packs a GS SCISSOR value. Inline: the game computes the last part first,
-// as inline arguments are bound right to left. The name is ours.
 inline unsigned long ccScissor(unsigned long x0, unsigned long x1, unsigned long y0, unsigned long y1)
 {
     return x0 | (x1 << 16) | (y0 << 32) | (y1 << 48);
@@ -79,8 +73,7 @@ void ccView::SetFrame(float x, float y, float w, float h, float cx, float cy, fl
     y *= (float)ccSys->screenH / 384.0f;
     h *= (float)ccSys->screenH / 384.0f;
     cy *= (float)ccSys->screenH / 384.0f;
-    *(unsigned long*)&scissor = ccScissor((unsigned long)(0.5f + x), (unsigned long)(0.5f + x + w) - 1,
-                                          (unsigned long)(0.5f + y), (unsigned long)(0.5f + y + h) - 1);
+    *(unsigned long*)&scissor = ccScissor((unsigned long)(0.5f + x), (unsigned long)(0.5f + x + w) - 1, (unsigned long)(0.5f + y), (unsigned long)(0.5f + y + h) - 1);
     x += 2048.0f - ccSys->screenW / 2;
     y += 2048.0f - ccSys->screenH / 2;
     scx = x + cx;
@@ -92,15 +85,11 @@ void ccView::SetFrame(float x, float y, float w, float h, float cx, float cy, fl
     SetAspect(ax, ay);
 }
 
-// The layer matrix calculation SetAspect and SetLayerCenter share. Inline: its
-// local isn't in the game's debug info for either function. The name is ours.
-// The scales are written as shifts (<< 4), which gives the game's multiply
-// operand order and so its float registers (compiler decomp, answers round 7).
 inline void SetLayerScreen(ccView* v)
 {
-    float (*s)[4][4];
+    float(*s)[4][4];
 
-    s = (float (*)[4][4])ccSys->spadAdrs;
+    s = (float(*)[4][4])ccSys->spadAdrs;
     ccSys->spadAdrs += 0x80;
     sceVu0UnitMatrix(s[0]);
     if (v->frot != 0.0f) {
@@ -109,10 +98,8 @@ inline void SetLayerScreen(ccView* v)
     sceVu0UnitMatrix(s[1]);
     s[1][0][0] = (float)(ccSys->screenW << 4) * v->ax / 512.0f;
     s[1][1][1] = (float)(ccSys->screenH << 4) * v->ay / 384.0f;
-    s[1][3][0] = (float)(((0x1000 - ccSys->screenW + v->scissor.SCAX0 * 2) << 4) + 1) / 2.0f +
-                 16.0f * v->fcx * (unsigned int)ccSys->screenW / 512.0f;
-    s[1][3][1] = (float)(((0x1000 - ccSys->screenH + v->scissor.SCAY0 * 2) << 4) + 1) / 2.0f +
-                 16.0f * v->fcy * (unsigned int)ccSys->screenH / 384.0f;
+    s[1][3][0] = (float)(((0x1000 - ccSys->screenW + v->scissor.SCAX0 * 2) << 4) + 1) / 2.0f + 16.0f * v->fcx * (unsigned int)ccSys->screenW / 512.0f;
+    s[1][3][1] = (float)(((0x1000 - ccSys->screenH + v->scissor.SCAY0 * 2) << 4) + 1) / 2.0f + 16.0f * v->fcy * (unsigned int)ccSys->screenH / 384.0f;
     sceVu0MulMatrix(v->layer_screen, s[1], s[0]);
     ccSys->spadAdrs = (unsigned int)s;
 }
@@ -144,9 +131,10 @@ void ccView::SetView(const ccCam& cam, float (*mat)[4])
     s = (S*)ccSys->spadAdrs;
     ccSys->spadAdrs += sizeof(S);
     if (mat) {
-        sceVu0MulMatrix(s->m0, mat, (float (*)[4])cam.matrix);
-    } else {
-        sceVu0CopyMatrix(s->m0, (float (*)[4])cam.matrix);
+        sceVu0MulMatrix(s->m0, mat, (float(*)[4])cam.matrix);
+    }
+    else {
+        sceVu0CopyMatrix(s->m0, (float(*)[4])cam.matrix);
     }
     sceVu0CopyMatrix(world_view, s->m0);
     sceVu0UnitMatrix(s->m1);
@@ -158,12 +146,11 @@ void ccView::SetView(const ccCam& cam, float (*mat)[4])
     fview[3][2] = 0.0f;
     fview[3][3] = 1.0f;
     sceVu0ApplyMatrix(viewVector, s->m2, lightVector);
-    // In two steps: the game computes the angle before the divisor's 2.0f.
+
     proj = 0.017453292f * cam.viewRange / 2.0f;
     proj = (unsigned int)ccSys->screenW / (2.0f * tanf(proj));
     screenZ = proj;
-    ccSetViewScreenClipMatrix(s->m1, s->m2, clip_screen, proj, ax, ay * ccSys->screenAspect, scx, scy, zmin, zmax,
-                              bboxClipMin[3], bboxClipMax[3]);
+    ccSetViewScreenClipMatrix(s->m1, s->m2, clip_screen, proj, ax, ay * ccSys->screenAspect, scx, scy, zmin, zmax, bboxClipMin[3], bboxClipMax[3]);
     sceVu0CopyMatrix(view_screen, s->m1);
     sceVu0MulMatrix(world_clip, s->m2, s->m0);
     sceVu0MulMatrix(world_screen, s->m1, s->m0);

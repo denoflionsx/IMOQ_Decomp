@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\source\tobj.cpp
-// Field objects that wander over the map: clouds and shadows that drift with
-// the wind, a running pair of dogs, and a bird circling overhead.
-
 #include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"
@@ -16,7 +12,7 @@
 #include "system/libccs2.h"
 #include "system/syshelper.h"
 
-class TOBJ {  // size 0x50
+class TOBJ {
 public:
     /* 0x00 */ int type;
     /* 0x04 */ int life;
@@ -37,10 +33,10 @@ public:
     void Init(ccStream* ccsp, char* name, int t);
     void Draw();
     void Move();
-};
+}; /* size 0x50 */
 typedef char check_size_TOBJ[sizeof(TOBJ) == 0x50 ? 1 : -1];
 
-class BIRD {  // size 0x50
+class BIRD {
 public:
     /* 0x00 */ int type;
     /* 0x04 */ int clip;
@@ -59,11 +55,9 @@ public:
     void SetPos(float x, float y);
     void Draw();
     void Move();
-};
+}; /* size 0x50 */
 typedef char check_size_BIRD[sizeof(BIRD) == 0x50 ? 1 : -1];
 
-// Inline, taking the object first: the game loads it before the value it
-// stores. The names are ours.
 inline void SetTp(ccCoord* c, float t)
 {
     c->localtp = t;
@@ -79,16 +73,13 @@ inline void SetShadowAlpha(ccDrawEnv* e, float a)
     e->shadowAlpha = ((int)(256.0f * a) + 1) >> 1;
 }
 
-// A float as a 12-bit fixed-point integer, by the VU0. Inline; the sign
-// extension is part of the asm (the game extends the result in place, in the
-// asm's own register). The name is ours.
+// VU0 conversion to signed 12-bit fixed point.
 inline long Ftoi12(float f)
 {
-    long i;
+    long fixed_point;
 
-    __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll32 %0, %0, 0; dsra32 %0, %0, 0"
-                     : "=r"(i) : "r"(f));
-    return i;
+    __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1" : "=r"(fixed_point) : "r"(f));
+    return static_cast<int>(fixed_point);
 }
 
 TOBJ::TOBJ()
@@ -131,7 +122,8 @@ void TOBJ::Init(ccStream* ccsp, char* name, int t)
     if (type != 3) {
         pos[0] = fieldrand(12000);
         pos[1] = fieldrand(12000);
-    } else {
+    }
+    else {
         pos[0] = fieldrand(5000);
         pos[1] = fieldrand(5000);
         pos[0] -= 2500.0f;
@@ -168,7 +160,8 @@ void TOBJ::Draw()
     }
     if (type == 0) {
         SetTp(anm, 0.8f);
-    } else {
+    }
+    else {
         SetTp(anm, 1.0f);
     }
     if (life > 100 && alpha < 1.0f) {
@@ -177,7 +170,8 @@ void TOBJ::Draw()
             if (alpha > 0.8f) {
                 alpha = 0.8f;
             }
-        } else {
+        }
+        else {
             if (alpha > 1.0f) {
                 alpha = 1.0f;
             }
@@ -218,7 +212,8 @@ void TOBJ::Draw()
             sceVu0CopyVector(dogPos, coord->lwMatrix[3]);
             dog[1]->SetMatrix_PosRotZYX(dogPos, dogRot);
         }
-    } else {
+    }
+    else {
         rot[0] = 1.0471976f;
         rot[1] = 0.0f;
         rot[2] = 0.0f;
@@ -271,7 +266,8 @@ void TOBJ::Move()
         h = worldman->GetHeight(pos[0], pos[1]);
         if (h > 0.0f) {
             pos[2] = 2400.0f + h;
-        } else {
+        }
+        else {
             pos[2] = 2400.0f;
         }
         break;
@@ -294,7 +290,8 @@ void TOBJ::Move()
         h = worldman->GetHeight(pos[0], pos[1]);
         if (h > 0.0f) {
             pos[2] = 4000.0f + h;
-        } else {
+        }
+        else {
             pos[2] = 4000.0f;
         }
         break;
@@ -305,7 +302,8 @@ void TOBJ::Move()
         h = worldman->GetHeight(pos[0], pos[1]);
         if (h > 0.0f) {
             pos[2] = 6000.0f + h;
-        } else {
+        }
+        else {
             pos[2] = 6000.0f;
         }
         break;
@@ -324,7 +322,8 @@ void TOBJ::Move()
         h = worldman->GetHeight(pos[0], pos[1]);
         if (h > 0.0f) {
             pos[2] = 2400.0f + h;
-        } else {
+        }
+        else {
             pos[2] = 2400.0f;
         }
         if (type == 1) {
@@ -417,7 +416,8 @@ void BIRD::Move()
             pos[1] = startpos[1];
             pos[2] = startpos[2];
         }
-    } else {
+    }
+    else {
         if (rot <= -3.1415927f) {
             rot -= step;
             step = 0.031415928f;

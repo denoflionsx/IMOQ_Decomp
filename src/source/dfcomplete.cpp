@@ -1,6 +1,3 @@
-// D:\usr\RpgUS\prog\source\dfcomplete.cpp
-// The "data drain complete" banner: two window strips slide in, then fade.
-
 #include "source/dfcomplete.h"
 #include "source/menu.h"
 #include "source/mother.h"
@@ -8,7 +5,6 @@
 #include "system/sprite.h"
 #include "system/thread.h"
 
-// The thread's delete function.
 static void ccThDfCompDelete(void* data)
 {
     ccDfComp* deldata;
@@ -37,8 +33,6 @@ void ccThDfComp(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
-// Calling SetColor through a pointer parameter binds its this to a plain
-// variable, as the game's register order needs. The name is ours.
 inline void SetSpriteColor(ccSprite* sp, int n)
 {
     sp->SetColor(n);
@@ -59,9 +53,11 @@ int ccDfComp::Main()
     if (cou0 > 5) {
         if (m_n0 > EndCou) {
             m_n1 = (m_n2 - m_n0) * 96 / 15;
-        } else if (m_n0 > 15) {
+        }
+        else if (m_n0 > 15) {
             m_n1 = 96;
-        } else {
+        }
+        else {
             m_n1 = (m_n0 - 5) * 96 / 10;
         }
         xo = xs = 0.0f;
@@ -90,7 +86,8 @@ int ccDfComp::Main()
         m_dfInfo->Scale(m_scale);
         m_dfInfo->SetPos(260.0f + xo, 147.0f + m_Y);
         m_dfInfo->MakePacket(0, 1);
-    } else if (cou0 == 0) {
+    }
+    else if (cou0 == 0) {
         m_n0 = cou1;
         m_scale = 2.0f;
         m_Y = 0.0f;

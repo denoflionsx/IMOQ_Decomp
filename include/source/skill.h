@@ -1,4 +1,3 @@
-// Skills (source/skill.cpp). Only what other files use so far.
 #ifndef SKILL_H
 #define SKILL_H
 

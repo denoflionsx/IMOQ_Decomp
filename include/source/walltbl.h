@@ -1,11 +1,9 @@
-// Wallpapers (source/walltbl.cpp). Layout from the game's DWARF info
-// (docs/dwarf/source/walltbl.h).
 #ifndef WALLTBL_H
 #define WALLTBL_H
 
 #include "source/filelib.h"
 
-class WallData {  // size 0x18
+class WallData {
 public:
     /* 0x00 */ char* title;
     /* 0x04 */ int No;
@@ -13,7 +11,7 @@ public:
     /* 0x0C */ char* name;
     /* 0x10 */ char* AnmName;
     /* 0x14 */ char* comment;
-};
+}; /* size 0x18 */
 
 extern int ORIGINAL_WALL_1;
 extern int ORIGINAL_WALL_2;

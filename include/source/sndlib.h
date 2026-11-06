@@ -1,18 +1,17 @@
-// Sound sequences and volume (source/sndlib.cpp).
 #ifndef SNDLIB_H
 #define SNDLIB_H
 
 class ccChar;
 class WaveData;
 
-class SQTBL {  // size 0xc
+class SQTBL {
 public:
     /* 0x0 */ int midiPort;
     /* 0x4 */ int hdPort;
     /* 0x8 */ unsigned short vol;
-};
+}; /* size 0xc */
 
-class SQ_FADE {  // size 0x14
+class SQ_FADE {
 public:
     /* 0x00 */ unsigned char fadeSw;
     /* 0x02 */ unsigned short per;
@@ -20,15 +19,15 @@ public:
     /* 0x08 */ int rate;
     /* 0x0C */ int time;
     /* 0x10 */ int volume;
-};
+}; /* size 0x14 */
 
-class SELECTSE {  // size 0x4
+class SELECTSE {
 public:
     /* 0x0 */ signed short charType;
     /* 0x2 */ signed short skillID;
-};
+}; /* size 0x4 */
 
-class CCSND_STR {  // size 0xc
+class CCSND_STR {
 public:
     /* 0x0 */ unsigned int code;
     /* 0x4 */ char note;
@@ -36,9 +35,9 @@ public:
     /* 0x6 */ char pan;
     /* 0x7 */ char loopnum;
     /* 0x8 */ unsigned short param[2];
-};
+}; /* size 0xc */
 
-class CCSND_STR_BGM {  // size 0xc
+class CCSND_STR_BGM {
 public:
     /* 0x0 */ signed short bgm1;
     /* 0x2 */ signed short bgm2;
@@ -46,17 +45,16 @@ public:
     /* 0x6 */ signed short vol1;
     /* 0x8 */ signed short vol2;
     /* 0xA */ signed short param;
-};
+}; /* size 0xc */
 
-class ccSndStrTbl {  // size 0x8
+class ccSndStrTbl {
 public:
-    /* 0x0 */ CCSND_STR *strse;
-    /* 0x4 */ CCSND_STR_BGM *strbgm;
-};
+    /* 0x0 */ CCSND_STR* strse;
+    /* 0x4 */ CCSND_STR_BGM* strbgm;
+}; /* size 0x8 */
 
-// The sound system's state (source/sndSYS.cpp). Layout from the game's DWARF
-// info.
-class ccSound {  // size 0x150
+// Sound-system state.
+class ccSound {
 public:
     /* 0x000 */ int mainVol;
     /* 0x004 */ int bgmVol;
@@ -83,7 +81,7 @@ public:
     /* 0x070 */ SQTBL sqtbl[3];
     /* 0x094 */ SQ_FADE fade[3];
     /* 0x0D0 */ SELECTSE selWordsBuf[4];
-    /* 0x0E0 */ CCSND_STR *strtbl;
+    /* 0x0E0 */ CCSND_STR* strtbl;
     /* 0x0E4 */ ccSndStrTbl strsndtbl;
     /* 0x0EC */ int skillVoiceNum;
     /* 0x0F0 */ int sqLoadParam;
@@ -91,7 +89,7 @@ public:
     /* 0x104 */ char playtype;
     /* 0x105 */ char stageParam;
     /* 0x108 */ int free[4];
-    /* 0x120 */ float freeVec[4] __attribute__((aligned(16)));  // sceVu0FVECTOR
+    /* 0x120 */ float freeVec[4] __attribute__((aligned(16))); // sceVu0FVECTOR
     /* 0x130 */ unsigned char rpcCmd;
     /* 0x131 */ unsigned char rpcCmd3;
     /* 0x132 */ unsigned char waterFlag;
@@ -115,7 +113,7 @@ public:
     void bgmChange();
     void strSeInit(int code);
     void strSeEnd();
-};
+}; /* size 0x150 */
 typedef char check_size_ccSound[sizeof(ccSound) == 0x150 ? 1 : -1];
 
 extern ccSound* ccSnd;

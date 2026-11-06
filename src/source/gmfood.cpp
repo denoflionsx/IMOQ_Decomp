@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\source\gmfood.cpp
-// Food: a gimmick that wobbles and rolls, turns towards the player when near,
-// and bursts open when hit.
-
 #include "libvu0.h"
 #include "math.h"
 #include "source/calc.h"
@@ -15,7 +11,7 @@
 #include "system/libccs.h"
 #include "system/libccs2.h"
 
-class ccGimFood : public ccGimmick {  // size 0x240
+class ccGimFood : public ccGimmick {
 public:
     /* 0x1E0 */ unsigned char perceive : 1;
     /* 0x1E4 */ int foodId;
@@ -33,18 +29,14 @@ public:
     ccGimFood(ccEntry* ent);
     void actRolling();
     unsigned char main();
-};
+}; /* size 0x240 */
 typedef char check_size_ccGimFood[sizeof(ccGimFood) == 0x240 ? 1 : -1];
 
 const char foodAnimTbl[16][30] = {
-    "ANM_xgfood00a", "ANM_xgfood01a", "ANM_xgfood02a", "ANM_xgfood03a",
-    "ANM_xgfood04a", "ANM_xgfood05a", "ANM_xgfood06a", "ANM_xgfood07a",
-    "ANM_xgfood08a", "ANM_xgfood09a", "ANM_xgfood0aa", "ANM_xgfood0ba",
-    "ANM_xgfood0ca", "ANM_xgfood0da", "ANM_xgfood0ea", "ANM_xgfood0fa",
+    "ANM_xgfood00a", "ANM_xgfood01a", "ANM_xgfood02a", "ANM_xgfood03a", "ANM_xgfood04a", "ANM_xgfood05a", "ANM_xgfood06a", "ANM_xgfood07a",
+    "ANM_xgfood08a", "ANM_xgfood09a", "ANM_xgfood0aa", "ANM_xgfood0ba", "ANM_xgfood0ca", "ANM_xgfood0da", "ANM_xgfood0ea", "ANM_xgfood0fa",
 };
 
-// Sets up the body hit from the base parameters. Inline: the game loads base
-// before the copy. The name is ours.
 inline void InitBodyHit(ccEntryObj* o)
 {
     ccCharBaseParam* b;
@@ -124,7 +116,8 @@ void ccGimFood::actRolling()
         if (fabs(roll[1]) < 0.01f) {
             yrollEnd = 1;
         }
-    } else {
+    }
+    else {
         dirc[1] += roll[1];
         if (dirc[1] > 3.1415927f) {
             dirc[1] -= 6.2831855f;
@@ -162,7 +155,8 @@ unsigned char ccGimFood::main()
         ccSetDirc(&dirc[2], initDirc, 0x80);
         ccSetDirc(&dirc[2], DEG2RAD(RAD2DEG(plDirc) + 0x8000), 0x80);
         perceive = 0;
-    } else {
+    }
+    else {
         if (!perceive) {
             rollCnt = 0;
             springCnt = 0.0f;
@@ -174,11 +168,13 @@ unsigned char ccGimFood::main()
     if (springCnt) {
         if (springCnt < 0.01f) {
             springCnt = 0.0f;
-        } else {
+        }
+        else {
             springCnt = springCnt - springDec;
             scale[2] = 1.0f + springZoom * (springCnt * sinf(6.2831855f * springCnt));
         }
-    } else {
+    }
+    else {
         switch (perceive) {
         case 0:
             spr_loop = ccRand() & 3;
@@ -204,7 +200,8 @@ unsigned char ccGimFood::main()
     }
     if (rollCnt) {
         actRolling();
-    } else {
+    }
+    else {
         switch (perceive) {
         case 0:
             if (!(ccRand() & 3)) {

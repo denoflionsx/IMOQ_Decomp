@@ -1,6 +1,3 @@
-// D:\usr\RpgUS\prog\source\demo.cpp
-// The demo thread: the title screen, then a new, loaded or converted game.
-
 #include "source/namemsg.h"
 #include "source/ccSaveData.h"
 #include "source/dtmenu.h"
@@ -12,22 +9,16 @@
 #include "system/thread.h"
 
 ccFileList DemoFileList[5] = {
-    { 2, "TITLE1.CCS" },
-    { 2, "TITLE2.CCS" },
-    { 2, "TITLE3.CCS" },
-    { 2, "TITLE4.CCS" },
-    { -1, 0 },
+    { 2, "TITLE1.CCS" }, { 2, "TITLE2.CCS" }, { 2, "TITLE3.CCS" }, { 2, "TITLE4.CCS" }, { -1, 0 },
 };
 ccFileList DemoFileWINDOWList[2] = { { 2, "XWINDO10.CCS" }, { -1, 0 } };
 
-// Queue this disc's title screen and the window files.
 void ccAddRequestFileListDemo()
 {
     ccAddFileListOne(&DemoFileList[volumeNum - 1]);
     ccAddFileListOne(DemoFileWINDOWList);
 }
 
-// The thread's delete function.
 static void ccThDemoDelete(void* data)
 {
     ccOpening_Control* open;
@@ -36,8 +27,6 @@ static void ccThDemoDelete(void* data)
     delete open;
 }
 
-// Setting dispFlag through an inline member gives the game's order in the
-// logo loop (dtMenu loaded before the value); the name is ours.
 inline void ccDtMenu::SetDispFlag(short f)
 {
     dispFlag = f;
@@ -65,7 +54,8 @@ void ccThDemo(void* data)
         flg = 0;
         ResetOpFlg = 1;
         dtMenu->dispFlag = 0;
-    } else {
+    }
+    else {
         flg = 1;
         dtMenu->dispFlag = flg;
         ccSetMainVol(saveData->mainVol);
@@ -85,10 +75,9 @@ void ccThDemo(void* data)
         flg = 0;
         while (!flg) {
             tsm->Breath(1);
-            // The game's debug info has a `cnt` in $v0, unused in the code:
-            // a temporary for one of the calls' results. Which one is a guess.
+            // FIXME: the call result assigned to the unused cnt local is unconfirmed.
             cnt = open->Main();
-        flg = cnt;
+            flg = cnt;
         }
         switch (flg) {
         case 2:

@@ -1,13 +1,9 @@
-// D:\usr\RpgUS\prog\source\enemyF.cpp
-// Enemy type F (five variants, x1/f1/m1/s1/e1): a ccEnemy with weapon trails and
-// dust.
-
 #include "include_asm.h"
 #include "source/calc.h"
 #include "source/enemy.h"
 #include "system/libccs2.h"
 
-class ccEnemyF : public ccEnemy {  // size 0x350
+class ccEnemyF : public ccEnemy {
 public:
     /* 0x340 */ ccEnemyWeaponCtrl* wc;
     /* 0x344 */ ccEnemyDustCtrl* dc;
@@ -17,84 +13,32 @@ public:
     void action();
     void exclusive();
     void note(ccAnmNote* note);
-};
+}; /* size 0x350 */
 typedef char check_size_ccEnemyF[sizeof(ccEnemyF) == 0x350 ? 1 : -1];
 
-// The game places these tables 8-byte aligned; mwcc aligns objects of 16
-// bytes and more to 16 unless told otherwise.
+// Retail tables have eight-byte alignment.
 #pragma align(8)
 char efx1AnmTbl[11][30] = {
-    "ANM_efx1atc0",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "ANM_efx1nut0",
-    "ANM_efx1nut0",
-    "ANM_efx1dmg0",
-    "ANM_efx1dmg0",
-    "ANM_efx1dwn0",
+    "ANM_efx1atc0", "", "", "", "", "", "ANM_efx1nut0", "ANM_efx1nut0", "ANM_efx1dmg0", "ANM_efx1dmg0", "ANM_efx1dwn0",
 };
 
 char eff1AnmTbl[11][30] = {
-    "ANM_eff1atc0",
-    "",
-    "ANM_eff1mag0",
-    "ANM_eff1mag0",
-    "",
-    "",
-    "ANM_eff1nut0",
-    "ANM_eff1nut0",
-    "ANM_eff1dmg0",
-    "ANM_eff1dmg0",
-    "ANM_eff1dwn0",
+    "ANM_eff1atc0", "", "ANM_eff1mag0", "ANM_eff1mag0", "", "", "ANM_eff1nut0", "ANM_eff1nut0", "ANM_eff1dmg0", "ANM_eff1dmg0", "ANM_eff1dwn0",
 };
 
 char efm1AnmTbl[11][30] = {
-    "ANM_efm1atc0",
-    "ANM_efm1atc1",
-    "ANM_efm1mag0",
-    "ANM_efm1mag0",
-    "",
-    "",
-    "ANM_efm1nut0",
-    "ANM_efm1nut0",
-    "ANM_efm1dmg0",
-    "ANM_efm1dmg0",
-    "ANM_efm1dwn0",
+    "ANM_efm1atc0", "ANM_efm1atc1", "ANM_efm1mag0", "ANM_efm1mag0", "", "", "ANM_efm1nut0", "ANM_efm1nut0", "ANM_efm1dmg0", "ANM_efm1dmg0", "ANM_efm1dwn0",
 };
 
 char efs1AnmTbl[11][30] = {
-    "ANM_efs1atc0",
-    "ANM_efs1atc1",
-    "ANM_efs1mag0",
-    "ANM_efs1mag0",
-    "",
-    "",
-    "ANM_efs1nut0",
-    "ANM_efs1nut0",
-    "ANM_efs1dmg0",
-    "ANM_efs1dmg0",
-    "ANM_efs1dwn0",
+    "ANM_efs1atc0", "ANM_efs1atc1", "ANM_efs1mag0", "ANM_efs1mag0", "", "", "ANM_efs1nut0", "ANM_efs1nut0", "ANM_efs1dmg0", "ANM_efs1dmg0", "ANM_efs1dwn0",
 };
 
 char efe1AnmTbl[11][30] = {
-    "ANM_efe1atc0",
-    "ANM_efe1atc1",
-    "ANM_efe1mag0",
-    "ANM_efe1mag0",
-    "",
-    "",
-    "ANM_efe1nut0",
-    "ANM_efe1mov0",
-    "ANM_efe1dmg0",
-    "ANM_efe1dmg1",
-    "ANM_efe1dwn0",
+    "ANM_efe1atc0", "ANM_efe1atc1", "ANM_efe1mag0", "ANM_efe1mag0", "", "", "ANM_efe1nut0", "ANM_efe1mov0", "ANM_efe1dmg0", "ANM_efe1dmg1", "ANM_efe1dwn0",
 };
 #pragma align
 
-// Not in the debug info.
 static ccEnemyWpInfo efx1WpInfo[1] = {
     { "", "OBJ_efx1lite", 0x1F92, 1.0f, 0.0f, 0, 1, 1, { { 0.0f, -25.0f, 25.0f, 1.0f } } },
 };
@@ -114,7 +58,15 @@ static ccEnemyWpInfo efs1WpInfo[1] = {
 };
 
 static ccEnemyWpInfo efe1WpInfo[5] = {
-    { "", "OBJ_t0 r hand", 0xD6, 1.5f, -0.2f, 4, 28, 4, { { -150.0f, 0.0f, 0.0f, 1.0f }, { -50.0f, 0.0f, 0.0f, 1.0f }, { 50.0f, 0.0f, 0.0f, 1.0f }, { 100.0f, 0.0f, 0.0f, 1.0f } } },
+    { "",
+      "OBJ_t0 r hand",
+      0xD6,
+      1.5f,
+      -0.2f,
+      4,
+      28,
+      4,
+      { { -150.0f, 0.0f, 0.0f, 1.0f }, { -50.0f, 0.0f, 0.0f, 1.0f }, { 50.0f, 0.0f, 0.0f, 1.0f }, { 100.0f, 0.0f, 0.0f, 1.0f } } },
     { "", "OBJ_t0 spine", 0x1F92, 1.5f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, 100.0f, 1.0f } } },
     { "", "OBJ_t0 l hand", 0x1F92, 2.0f, 0.0f, 0, 1, 1, { { 50.0f, 0.0f, 0.0f, 1.0f } } },
     { "", "OBJ_t0 r hand", 0x1F92, 2.0f, 0.0f, 0, 1, 1, { { 50.0f, 0.0f, 0.0f, 1.0f } } },
@@ -235,9 +187,7 @@ void ccEnemyF::think()
 }
 
 #ifdef NON_MATCHING
-// Matches except for the float arguments' load order. No knob can fix calls
-// 8, 9, 11 and 13: their repeated or shared constants read the same stale byte
-// (compiler decomp, answers round 11), so the source shape must differ.
+
 void ccEnemyF::action()
 {
     switch (actNum) {
@@ -247,7 +197,8 @@ void ccEnemyF::action()
         }
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
-        } else {
+        }
+        else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
@@ -285,14 +236,16 @@ void ccEnemyF::action()
     case 5:
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.2f, 0.0f);
-        } else {
+        }
+        else {
             ccSetDist(&speed, 0.0f, 0.2f);
         }
         break;
     case 6:
         if (actCnt == 0) {
             atkCnt = 0;
-        } else {
+        }
+        else {
             atkCnt++;
             if (anmFlag) {
                 actionFlag = 1;
@@ -303,7 +256,8 @@ void ccEnemyF::action()
             case 116:
                 if (atkCnt < 32 && targetDist > 200.0f) {
                     actFollow(targetDirc, 0.125f, 40.0f, 0.1f, 0.0f);
-                } else {
+                }
+                else {
                     actFollow(targetDirc, 0.125f, 0.0f, 0.3f, 0.0f);
                 }
                 break;
@@ -333,18 +287,16 @@ void ccEnemyF::action()
     }
     if (anmNum == 7) {
         moveFlag = 1;
-    } else {
+    }
+    else {
         moveFlag = 0;
     }
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/enemyF/action__8ccEnemyFFv.s")
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyF", action__8ccEnemyFFv);
 #endif
 
-// The unused declarations on the call lines produce no code or debug info.
-// They move the float constants' parser nodes so that each one keeps the stale
-// "contains a call" byte that gives the game's load order (compiler decomp,
-// answers round 11). Checked natively and in both of wibo's heap layouts.
+// FAKEMATCH: provisional declarations alter MWCC literal ordering.
 void ccEnemyF::exclusive()
 {
     if (wc) {
@@ -356,11 +308,16 @@ void ccEnemyF::exclusive()
     if (eneType == 2) {
         if (actNum == 6 && (atkNum == 2 || atkNum == 3)) {
             if (actCnt < 50) {
-                struct zzS0_0 { int a; }; ccSetDist(&yoffs, -300.0f, 0.04f);
-            } else {
+                struct zzS0_0 {
+                    int a;
+                };
+                ccSetDist(&yoffs, -300.0f, 0.04f);
+            }
+            else {
                 ccSetDist(&yoffs, 0.0f, 0.1f);
             }
-        } else {
+        }
+        else {
             ccSetDist(&yoffs, 0.0f, 0.1f);
         }
     }

@@ -1,10 +1,3 @@
-// D:\usr\RpgUS\prog\source\boss01.cpp
-// The first boss: it swings a sword trailing a lattice ribbon, sends out
-// shock waves, drains a party member's data and casts an ice spell that
-// turns the screen over. It changes between its normal, super and epitaph
-// pattern tables.
-
-// Declares ccChar's boss SetBaseParam (see source/common.h).
 #define CCCHAR_BOSS_PARAM
 
 #include "include_asm.h"
@@ -37,9 +30,6 @@
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
-// Copies of another character's position and direction. Inline: the
-// character is loaded before the destination, as an inline's arguments are
-// bound right to left. The names are ours.
 inline void CopyPosOf(float* d, ccChar* c)
 {
     sceVu0CopyVector(d, c->pos);
@@ -50,15 +40,14 @@ inline void CopyDircOf(float* d, ccChar* c)
     sceVu0CopyVector(d, c->dirc);
 }
 
-// Only the members and functions this file uses.
 class ccBossCam {
 public:
-    /* 0x00 */ char unk_00;  // not reconstructed yet
+    /* 0x00 */ char unk_00; // not reconstructed yet
 
     void QuakeCam(float* vec);
 };
 
-class ccBossBlur {  // size 0x30
+class ccBossBlur {
 public:
     /* 0x00 */ ccLayer* m_defLayer;
     /* 0x04 */ ccLayer* m_setLayer;
@@ -73,17 +62,13 @@ public:
     /* 0x28 */ int m_exit;
     /* 0x2C */ void (*m_func)(float*, float*, unsigned int*);
 
-    // Inline: the game stores both through one load of the pointer. The
-    // name is ours.
     void Enable()
     {
         m_enabled = 1;
         m_exit = 0;
     }
-};
+}; /* size 0x30 */
 
-// Object-first setter: the blur is loaded before the function. The name is
-// ours.
 inline void SetBlurFunc(ccBossBlur* b, void (*f)(float*, float*, unsigned int*))
 {
     b->m_func = f;
@@ -97,18 +82,18 @@ public:
     void OffCinemaMode();
 };
 
-class ccBufferReverce {  // size 0x1
+class ccBufferReverce {
 public:
     ccBufferReverce();
     void MakePacket();
-};
+}; /* size 0x1 */
 
 class EVENTAREAB0 : public EVENTAREA {
 public:
     void SwitchLayer();
 };
 
-class ccAnimateObject {  // size 0x130
+class ccAnimateObject {
 public:
     /* 0x00 */ float m_startFade;
     /* 0x04 */ float m_endFade;
@@ -136,10 +121,10 @@ public:
 
     void SetFade(float s, float e, float t);
     void AnimateFade();
-};
+}; /* size 0x130 */
 typedef char check_size_ccAnimateObject[sizeof(ccAnimateObject) == 0x130 ? 1 : -1];
 
-class RANDDRIVEINFO {  // size 0x40
+class RANDDRIVEINFO {
 public:
     /* 0x00 */ sceVu0FVECTOR tpos;
     /* 0x10 */ sceVu0FVECTOR tposP;
@@ -148,14 +133,14 @@ public:
     /* 0x28 */ int maxActCnt;
     /* 0x2C */ int afterImgCnt;
     /* 0x30 */ float speed;
-};
+}; /* size 0x40 */
 typedef char check_size_RANDDRIVEINFO[sizeof(RANDDRIVEINFO) == 0x40 ? 1 : -1];
 
 extern int boss01NormalActTbl[23];
 extern int boss01SuperActTbl[40];
 extern int boss01EpitaphActTbl[25];
 
-class ccBoss01 : public ccBoss {  // size 0x296b0
+class ccBoss01 : public ccBoss {
 public:
     /* 0x29350 */ ccClump* m_clumpx;
     /* 0x29354 */ ccClump* m_clumpw;
@@ -205,13 +190,11 @@ public:
     void OnMagicAtk();
 
     void SetPatMode(int m);
-};
+}; /* size 0x296b0 */
 typedef char check_size_ccBoss01[sizeof(ccBoss01) == 0x296b0 ? 1 : -1];
 
 extern ccMenuCtrl* ccMenu;
 
-// Opens the menu screen the data drain plays for party member n. Inline: the
-// game stores through one load of the menu. The name is ours.
 inline void OpenDrainMenu(ccMenuCtrl* m, int n)
 {
     m->streamNum = 20;
@@ -239,17 +222,13 @@ int boss01NormalActTbl[23] = {
 };
 
 int boss01SuperActTbl[40] = {
-    2, 30, 15, 2, 60, 4, 14, 4, 14, 2, 60, 6, 500, 6, 1000, 2, 30, 16, 2, 120,
-    4, 1, 2, 30, 6, 1000, 2, 30, 16, 2, 30, 3, 2, 120, 4, 14, 3, 2, 100, -1,
+    2, 30, 15, 2, 60, 4, 14, 4, 14, 2, 60, 6, 500, 6, 1000, 2, 30, 16, 2, 120, 4, 1, 2, 30, 6, 1000, 2, 30, 16, 2, 30, 3, 2, 120, 4, 14, 3, 2, 100, -1,
 };
 
 int boss01EpitaphActTbl[25] = {
     3, 2, 30, 11, 150, 2, 30, 7, 4, 1, 2, 30, 6, 1500, 3, 2, 30, 10, 3, 7, 4, 1, 2, 30, -1,
 };
 
-// Changes to the normal, super or epitaph pattern table. Inline: its table
-// literal is shared by the callers and sits between the tables and the
-// animation names, where this is defined. The name is ours.
 inline void ccBoss01::SetPatMode(int m)
 {
     int* tbl[3] = { boss01NormalActTbl, boss01SuperActTbl, boss01EpitaphActTbl };
@@ -260,10 +239,28 @@ inline void ccBoss01::SetPatMode(int m)
 }
 
 static char* Boss01AnmTbl[22] = {
-    "ANM_ex11nut0", "ANM_ex11dmg0", "ANM_ex11dmg1", "ANM_ex11atc0", "ANM_ex11atc1",
-    0, 0, 0, 0, 0, 0, 0,
-    "ANM_ex1xnut0", "ANM_ex1xatc0", "ANM_ex1xdea0",
-    0, 0, 0, 0, 0, 0, 0,
+    "ANM_ex11nut0",
+    "ANM_ex11dmg0",
+    "ANM_ex11dmg1",
+    "ANM_ex11atc0",
+    "ANM_ex11atc1",
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    "ANM_ex1xnut0",
+    "ANM_ex1xatc0",
+    "ANM_ex1xdea0",
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
 };
 
 static void ccThBoss01Delete(void* bs)
@@ -411,7 +408,6 @@ void ccBoss01::Main()
         }
     }
 }
-
 
 void ccBoss01::Affect()
 {
@@ -568,7 +564,6 @@ void ccBoss01::PreDrawAnm()
     ccBoss::PreDrawAnm();
 }
 
-
 void ccBoss01::DrawCross()
 {
     float p0[4];
@@ -617,14 +612,16 @@ int ccBoss01::ExecPatternIndex(int* _patTbl, int _index)
         }
         if (!CheckEpitaph()) {
             ChangeAction(0, 1, 4);
-        } else {
+        }
+        else {
             ChangeAction(12, 3, 4);
         }
         break;
     case 1:
         if (!CheckEpitaph()) {
             ChangeAction(4, 3, 4);
-        } else {
+        }
+        else {
             ChangeAction(13, 3, 4);
         }
         break;
@@ -641,7 +638,7 @@ int ccBoss01::ExecPatternIndex(int* _patTbl, int _index)
     case 11:
     case 10:
         if (pattern == 9 || pattern == 10) {
-            // The game loads the entry after the float: the address is taken first.
+
             targetChar = SelectTarget(*(&_patTbl[index++]), 999999.0f);
         }
         if (!ccCheckTarget(targetChar) || targetChar->condition.dead != 0) {
@@ -657,7 +654,8 @@ int ccBoss01::ExecPatternIndex(int* _patTbl, int _index)
 
             id = s[abs(ccRand() % 3)];
             tp = targetChar;
-        } else {
+        }
+        else {
             id = _patTbl[index++];
             tp = pattern == 9 ? targetChar : this;
         }
@@ -689,9 +687,11 @@ void ccBoss01::OnThinkNeutral()
             return;
         }
         m_stopTime = 0;
-    } else if (m_stopTime == -1) {
+    }
+    else if (m_stopTime == -1) {
         return;
-    } else if (m_stopTime == -2) {
+    }
+    else if (m_stopTime == -2) {
         if (skillID) {
             return;
         }
@@ -725,9 +725,11 @@ void ccBoss01::OnThinkEpitaphNeutral()
             return;
         }
         m_stopTime = 0;
-    } else if (m_stopTime == -1) {
+    }
+    else if (m_stopTime == -1) {
         return;
-    } else if (m_stopTime == -2) {
+    }
+    else if (m_stopTime == -2) {
         if (skillID) {
             return;
         }
@@ -742,10 +744,14 @@ void ccBoss01::OnThinkEpitaphNeutral()
     }
 }
 
-
 void ccBoss01::OnThinkEpitaphWave()
 {
-    unsigned int frameNow; struct zzS { int a; }; {}
+    unsigned int frameNow;
+    struct zzS {
+        int a;
+    };
+    {
+    }
     int aws;
     float v[4];
 
@@ -759,7 +765,8 @@ void ccBoss01::OnThinkEpitaphWave()
         frameNow = anm->frameNow;
         if (frameNow == 20) {
             ccSeOn3D(0xE0, pos);
-        } else if (frameNow >= 29) {
+        }
+        else if (frameNow >= 29) {
             if (frameNow == 29) {
                 scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
                 ccBossEffWaveShockCreate(pos, dirc, 1.0f);
@@ -784,9 +791,6 @@ void ccBoss01::OnThinkEpitaphWave()
     }
 }
 
-// Starts the fade to half transparency. Inline: the transparency is loaded
-// before the constants, as inline arguments are bound right to left. The
-// name is ours.
 inline void FadeOutOf(ccAnimateObject* a, float s)
 {
     a->SetFade(s, 0.5f, 15.0f);
@@ -794,7 +798,11 @@ inline void FadeOutOf(ccAnimateObject* a, float s)
 
 void ccBoss01::OnThinkChase()
 {
-    int count = actCount++; {} {}
+    int count = actCount++;
+    {
+    }
+    {
+    }
 
     switch (actProccess) {
     case 0:
@@ -822,7 +830,8 @@ void ccBoss01::OnThinkChase()
                 ChangeNextPattern();
                 goto end;
             }
-        } else {
+        }
+        else {
             targetChar = SelectTarget(0, 999999.0f);
             if (!ccCheckTarget(targetChar)) {
                 ExecPattern(2, -1, 0, 0);
@@ -870,7 +879,8 @@ void ccBoss01::OnThinkEscape()
     }
     if (actProccess) {
         moveDirc = 0.5235988f + m_actDirc[2];
-    } else {
+    }
+    else {
         moveDirc = m_actDirc[2] - 0.5235988f;
     }
     if ((count & 0x1F) == 0) {
@@ -878,7 +888,8 @@ void ccBoss01::OnThinkEscape()
     }
     if (!(moveDirc <= 3.1415927f)) {
         moveDirc = moveDirc - 6.2831855f;
-    } else if (moveDirc < 3.1415927f) {
+    }
+    else if (moveDirc < 3.1415927f) {
         moveDirc += 6.2831855f;
     }
     moveSpd = 35.0f;
@@ -891,9 +902,6 @@ void ccBoss01::OnThinkEscape()
     }
 }
 
-// Nonmatching (6 words): the two SpdDown(0.0f, 5.0f) calls in case 2 load
-// their constants in each other's order (the stale-byte float order; no knob
-// found).
 #ifdef NON_MATCHING
 void ccBoss01::OnThinkRandDrive()
 {
@@ -991,7 +999,8 @@ void ccBoss01::OnThinkRandDrive()
                 SpdDown(0.0f, 5.0f);
                 ChangeAction(4, 3, 4);
                 actCount = 0;
-            } else {
+            }
+            else {
                 SpdDown(0.0f, 5.0f);
                 ChangeAction(5, 3, 4);
                 actCount = 0;
@@ -1007,7 +1016,7 @@ void ccBoss01::OnThinkRandDrive()
     ccSetDirc(&dirc[2], moveDirc, 0x100);
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/boss01/OnThinkRandDrive__8ccBoss01Fv.s")
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss01", OnThinkRandDrive__8ccBoss01Fv);
 #endif
 
 void ccBoss01::OnThinkReturn()
@@ -1056,14 +1065,16 @@ void ccBoss01::OnThinkWander()
             targetChar = SelectTarget(0, 999999.0f);
             if (!ccCheckTarget(targetChar) || targetChar->condition.dead != 0) {
                 moveDirc = centerDirc;
-            } else {
+            }
+            else {
                 CalcTargetInfo();
                 moveDirc = centerDirc + 3.1415927f;
             }
         }
         if (moveDirc < 3.1415927f) {
             moveDirc += 6.2831855f;
-        } else if (!(moveDirc <= 3.1415927f)) {
+        }
+        else if (!(moveDirc <= 3.1415927f)) {
             moveDirc = moveDirc - 6.2831855f;
         }
         actProccess++;
@@ -1124,7 +1135,8 @@ void ccBoss01::OnCrossAtk()
 {
     if (anm->frameNow == 15) {
         ccSeOn3D(0xA9, pos);
-    } else if (anm->frameNow == 35) {
+    }
+    else if (anm->frameNow == 35) {
         ccSeOn3D(0xA9, pos);
     }
     if (ccCheckTarget(targetChar) && targetChar->condition.dead == 0) {
@@ -1137,16 +1149,22 @@ void ccBoss01::OnCrossAtk()
     }
     if (anmStatus) {
         ChangeNextPattern();
-    } else {
+    }
+    else {
         SpdDown(0.0f, 5.0f);
         ccSetDirc(&dirc[2], targetDirc, 0x100);
     }
 }
 
-
 void ccBoss01::OnWaveAtk()
 {
-    int aws; struct zzS { int a; }; enum { zzE };
+    int aws;
+    struct zzS {
+        int a;
+    };
+    enum {
+        zzE
+    };
     float v[4];
 
     switch (actProccess) {
@@ -1160,7 +1178,8 @@ void ccBoss01::OnWaveAtk()
         }
         if (anm->frameNow == 10) {
             ccSeOn3D(0xDF, pos);
-        } else if (anm->frameNow == 65) {
+        }
+        else if (anm->frameNow == 65) {
             ccSeOn3D(0xE0, pos);
         }
         break;
@@ -1228,10 +1247,6 @@ void ccBoss01::OnDataDrainAtk()
     SpdDown(0.0f, 5.0f);
 }
 
-
-// Nonmatching (case 3): SetFrame's constants are loaded in a different order
-// (the stale-byte float order; no knob found since SetPatMode became an
-// inline).
 #ifdef NON_MATCHING
 void ccBoss01::OnMagicAtk()
 {
@@ -1368,7 +1383,8 @@ void ccBoss01::OnMagicAtk()
                 _g_bossEffManager->OffCinemaMode();
             }
             ChangeNextPattern();
-        } else {
+        }
+        else {
             ccLayer::active = m_revLayer;
             m_br->MakePacket();
         }
@@ -1376,5 +1392,5 @@ void ccBoss01::OnMagicAtk()
     }
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/boss01/OnMagicAtk__8ccBoss01Fv.s")
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss01", OnMagicAtk__8ccBoss01Fv);
 #endif

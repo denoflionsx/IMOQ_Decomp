@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\source\snow.cpp
-// Weather effects: falling snow and sparks, drifting clouds, lens flares and
-// falling leaves.
-
 #include "libvu0.h"
 #include "math.h"
 #include "source/calc.h"
@@ -18,7 +14,6 @@
 #include "system/syslayer.h"
 #include "system/system.h"
 
-// The game loads the effect before the value. The name is ours.
 static inline void SetTransp(ccEff* e, float t)
 {
     e->transparency = t;
@@ -133,7 +128,7 @@ void LENSFLARE::Draw(ccStream* flare, char* target, int flag)
     sceVu0FMATRIX m;
     sceVu0FVECTOR viewPos;
     sceVu0FVECTOR targetPos;
-    float dist[6] = {0.2f, 0.3f, 0.5f, 0.55f, 0.75f, 0.8f};
+    float dist[6] = { 0.2f, 0.3f, 0.5f, 0.55f, 0.75f, 0.8f };
 
     if (eventMng->puppetShow == 1) {
         return;
@@ -154,7 +149,8 @@ void LENSFLARE::Draw(ccStream* flare, char* target, int flag)
             cameraGetPos(cpos, camID);
             if (checkCameraType() == 1) {
                 cameraGetRot2(crot, 1);
-            } else {
+            }
+            else {
                 cameraGetRot(crot, 1);
             }
             cameraGetView(viewPos, camID);
@@ -214,21 +210,28 @@ SNOW::SNOW(ccStream* ccs, int tp)
         if (worldman->GetFieldType() == 5) {
             if (r < 25.0f) {
                 eff = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_sfg8sno1", 0), 1);
-            } else if (r < 50.0f) {
+            }
+            else if (r < 50.0f) {
                 eff = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_sfg8sno2", 0), 1);
-            } else if (r < 75.0f) {
+            }
+            else if (r < 75.0f) {
                 eff = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_sfg8sno3", 0), 1);
-            } else {
+            }
+            else {
                 eff = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_sfg8sno4", 0), 1);
             }
-        } else {
+        }
+        else {
             if (r < 25.0f) {
                 eff = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_sfh8sno1", 0), 1);
-            } else if (r < 50.0f) {
+            }
+            else if (r < 50.0f) {
                 eff = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_sfh8sno2", 0), 1);
-            } else if (r < 75.0f) {
+            }
+            else if (r < 75.0f) {
                 eff = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_sfh8sno3", 0), 1);
-            } else {
+            }
+            else {
                 eff = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_sfh8sno4", 0), 1);
             }
         }
@@ -236,17 +239,20 @@ SNOW::SNOW(ccStream* ccs, int tp)
         rd = fieldrand(800);
         if (worldman->GetHeight(pos[0], pos[1] != -500.0f)) {
             pos[2] = rd + worldman->GetHeight(pos[0], pos[1]);
-        } else {
+        }
+        else {
             pos[2] = rd;
         }
         if (type == 1) {
             rd = fieldrand(40);
             direc[2] = -(rd + 10);
         }
-    } else {
+    }
+    else {
         if (type == 3) {
             eff = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_o_spark_s0_", 0), 1);
-        } else {
+        }
+        else {
             eff = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_sfa8fir1", 0), 1);
         }
         eff->scaleX = 0.5f;
@@ -307,7 +313,8 @@ void SNOW::Move()
     }
     if (type != 3) {
         ccTransPosP2W(eff->pos, lp);
-    } else {
+    }
+    else {
         sceVu0CopyVector(eff->pos, pos);
     }
     if (type == 0 || type == 1) {
@@ -318,7 +325,8 @@ void SNOW::Move()
                 direc[2] = -(rd + 10);
             }
         }
-    } else {
+    }
+    else {
         life--;
         cnt--;
         if (cnt == 0) {
@@ -333,7 +341,8 @@ void SNOW::Move()
         if (life == 0) {
             if (type == 3) {
                 calcPos3(basePos, pos, direc, range, speed);
-            } else {
+            }
+            else {
                 calcPos2(pos, direc, range, speed);
             }
             if (type != 3) {
@@ -341,7 +350,8 @@ void SNOW::Move()
             }
             if (type != 3) {
                 ccTransPosP2W(eff->pos, lp);
-            } else {
+            }
+            else {
                 sceVu0CopyVector(eff->pos, pos);
             }
             life = fieldrand(60) + 20;
@@ -354,7 +364,8 @@ void SNOW::Draw()
     if (type == 2 || type == 3) {
         if (life <= 31) {
             eff->transparency = life / 100.0f;
-        } else {
+        }
+        else {
             SetTransp(eff, 1.0f);
         }
     }
@@ -370,10 +381,10 @@ CLOUD::~CLOUD()
     delete eff;
 }
 
-// Degrees to radians through the game's 16-bit angle. The name is ours.
+// Converts degrees through the 16-bit angle representation.
 static inline float CloudRad(float deg)
 {
-    volatile signed short t;
+    signed short t;
 
     t = 182.04445f * deg;
     return 9.58738e-05f * t;
@@ -428,13 +439,15 @@ void CLOUD::SetPos()
         p = fieldrand(1000);
         if (fieldrand(100) > 50) {
             pos[0] = ppos[0] + (p + 500);
-        } else {
+        }
+        else {
             pos[0] = ppos[0] - (p + 500);
         }
         p = fieldrand(1000);
         if (fieldrand(100) > 50) {
             pos[1] = ppos[1] + (p + 500);
-        } else {
+        }
+        else {
             pos[1] = ppos[1] - (p + 500);
         }
         p = fieldrand(400);
@@ -538,7 +551,7 @@ void CLOUD::Draw()
 static void calcLeafPos(float* pos, float* direc, float range, float speed)
 {
     float r;
-    sceVu0FVECTOR cp = {0.0f, 0.0f, 0.0f, 1.0f};
+    sceVu0FVECTOR cp = { 0.0f, 0.0f, 0.0f, 1.0f };
 
     pos[0] = fieldrand(100);
     pos[1] = fieldrand(100);
@@ -567,7 +580,8 @@ LEAF::LEAF(ccStream* ccs, float* p)
     roll = 0.0f;
     if (fieldrand(100) > 50) {
         rollspeed = 0.05f;
-    } else {
+    }
+    else {
         rollspeed = -0.05f;
     }
     pitch = -2.0f * ccRandF();
@@ -601,7 +615,8 @@ void LEAF::Draw()
         cnt = fieldrand(20) + 10;
         if (roll < 0.0f) {
             rollspeed = 0.05f;
-        } else {
+        }
+        else {
             rollspeed = -0.05f;
         }
     }

@@ -1,11 +1,9 @@
-// Gzip decoder (system/ungzip.cpp): gzip 1.2.4's inflate.c and get_method,
-// reading and writing through ring buffers.
 #ifndef UNGZIP_H
 #define UNGZIP_H
 
 class ccRingBufferTh;
 
-class ccUngzip {  // size 0x44
+class ccUngzip {
 public:
     /* 0x00 */ ccRingBufferTh* rb;
     /* 0x04 */ ccRingBufferTh* wb;
@@ -26,17 +24,15 @@ public:
     /* 0x40 */ unsigned int crc;
 
 #ifdef UNGZIP_INTERNALS
-    // Only for ungzip.cpp (it defines UNGZIP_INTERNALS before its includes):
-    // more declarations here shift the stale float-order bytes of the files
-    // that include this header.
-    struct huft {  // size 0x8
+    // Provisional header boundary: extra declarations change MWCC literal ordering.
+    struct huft {
         /* 0x0 */ unsigned char e;
         /* 0x1 */ unsigned char b;
         /* 0x4 */ union {
             unsigned short n;
             huft* t;
         } v;
-    };
+    }; /* size 0x8 */
 #endif
 
     ccUngzip();
@@ -44,12 +40,11 @@ public:
     void SetBuffer(ccRingBufferTh* r, ccRingBufferTh* w);
     unsigned int Decode(unsigned int n);
 #ifdef UNGZIP_INTERNALS
-    unsigned char get_byte();  // inline: ungzip.cpp
+    unsigned char get_byte();
     unsigned int updcrc(unsigned char* s, unsigned int n);
     int GetMethod(int in);
     void flush_window();
-    int huft_build(unsigned int* b, unsigned int n, unsigned int s, unsigned short* d, unsigned short* e,
-                   huft** t, int* m);
+    int huft_build(unsigned int* b, unsigned int n, unsigned int s, unsigned short* d, unsigned short* e, huft** t, int* m);
     int huft_free(huft* t);
     int inflate_codes(huft* tl, huft* td, int bl, int bd);
     int inflate_stored();
@@ -58,7 +53,7 @@ public:
     int inflate_block(int* e);
     int inflate();
 #endif
-};
+}; /* size 0x44 */
 typedef char check_size_ccUngzip[sizeof(ccUngzip) == 0x44 ? 1 : -1];
 
 #endif

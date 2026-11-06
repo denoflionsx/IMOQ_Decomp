@@ -1,4 +1,3 @@
-// A mirror that shatters into falling pieces (source/BreakMirror.cpp).
 #ifndef BREAKMIRROR_H
 #define BREAKMIRROR_H
 
@@ -8,7 +7,7 @@ class ccBoss02Slave;
 class ccClump;
 class ccStream;
 
-class BreakMirror {  // size 0x16f0
+class BreakMirror {
 public:
     /* 0x000 */ ccClump* Mirclump[60];
     /* 0x0f0 */ char* CluName[5];
@@ -45,6 +44,6 @@ public:
     void Mbreak();
     void EndData();
     unsigned char CheckAnmEnd();
-};
+}; /* size 0x16f0 */
 
 #endif

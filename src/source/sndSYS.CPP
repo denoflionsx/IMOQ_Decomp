@@ -1,8 +1,3 @@
-// D:\usr\RpgUS\prog\source\sndSYS.CPP
-// The sound system: loads the IOP sound modules and banks, runs the sound
-// thread and its RPC thread, and sends commands to the IOP drivers (modhsyn
-// through sndbase, sewords) over SIF RPC.
-
 #include "include_asm.h"
 #include "eekernel.h"
 #include "libsdr.h"
@@ -57,8 +52,7 @@ int sceMSIn_Init(sceCslCtx* ctx);
 int sceMSIn_PutMsg(sceCslCtx* ctx, int port, unsigned int msg);
 }
 
-// The MIDI stream buffer that the msin module fills (modmsin.h's
-// sceCslMidiStream, followed by a flag word).
+// sceCslMidiStream followed by a flag word.
 typedef struct {
     unsigned int buffsize;
     unsigned int validsize;
@@ -66,7 +60,7 @@ typedef struct {
     int flag;
 } MSIN_BUFF;
 
-class SQ_LOAD {  // size 0x18
+class SQ_LOAD {
 public:
     /* 0x00 */ int ofs;
     /* 0x04 */ int hdSize;
@@ -74,22 +68,22 @@ public:
     /* 0x0C */ int sqSize2;
     /* 0x10 */ int sqSize3;
     /* 0x14 */ int bdSize;
-};
+}; /* size 0x18 */
 
-class SND_STATUS {  // size 0x60
+class SND_STATUS {
 public:
     /* 0x00 */ sceHSynChStat cSt[3];
     /* 0x30 */ unsigned char voice_state[2][24];
-};
+}; /* size 0x60 */
 
-class CCSND_ADD {  // size 0x8
+class CCSND_ADD {
 public:
     /* 0x0 */ unsigned int hdAddr;
     /* 0x4 */ unsigned int spuAddr;
-};
+}; /* size 0x8 */
 
-// A bank load request for sndbase. Not in the debug info; the names are ours.
-class SND_DATALOAD {  // size 0x40
+// Reconstructed sndbase bank-load request.
+class SND_DATALOAD {
 public:
     /* 0x00 */ unsigned int iopAddr;
     /* 0x04 */ unsigned int ofs;
@@ -98,7 +92,7 @@ public:
     /* 0x10 */ unsigned int sqSize;
     /* 0x14 */ unsigned int spuAddr;
     /* 0x18 */ char name[0x28];
-};
+}; /* size 0x40 */
 
 extern unsigned int commseTbl[];
 extern SQ_LOAD* sqDataField[];
@@ -136,7 +130,7 @@ void wavPlay();
 void evVoicePlay();
 void ccSndChangeOption();
 void ccSndGateHackCtrl();
-int checkPartyMenberNum(int n);  // gcmn
+int checkPartyMenberNum(int n); // gcmn
 extern int pgRideFlag;
 
 static sceCslBuffCtx msinBfCtx[1];
@@ -246,8 +240,6 @@ ccSound::ccSound()
     voiceCmdBuf[0] = -1;
 }
 
-// Inline, taking the sound system first: the game loads the value before
-// the pointer. The name is ours.
 static inline void SetOutputMode(ccSound* s, int m)
 {
     s->outputMode = m;
@@ -312,7 +304,8 @@ void ccSound::gameInterrupt()
         if (game->CheckSceneReplace()) {
             gameStart = 0;
         }
-    } else {
+    }
+    else {
         gameStart = 0;
     }
 }
@@ -327,7 +320,8 @@ void ccSound::ccFade()
                 ccSqStop(0);
             }
             fade[0].fadeSw = 0;
-        } else {
+        }
+        else {
             fade[0].volume -= fade[0].rate;
             if (fade[0].volume < 0) {
                 fade[0].volume = 0;
@@ -350,7 +344,8 @@ void ccSound::ccFade()
                 ccSqStop(1);
             }
             fade[1].fadeSw = 0;
-        } else {
+        }
+        else {
             fade[1].volume -= fade[1].rate;
             if (fade[1].volume < 0) {
                 fade[1].volume = 0;
@@ -377,7 +372,8 @@ void ccSound::ccSceneFade()
                 ccSqStop(0);
             }
             fade[0].fadeSw = 0;
-        } else {
+        }
+        else {
             fade[0].volume -= fade[0].rate;
             if (fade[0].volume < 0) {
                 fade[0].volume = 0;
@@ -399,7 +395,8 @@ void ccSound::ccSceneFade()
                     ccSqStop(1);
                 }
                 fade[1].fadeSw = 0;
-            } else {
+            }
+            else {
                 fade[1].volume -= fade[1].rate;
                 if (fade[1].volume < 0) {
                     fade[1].volume = 0;
@@ -420,7 +417,8 @@ void ccSound::ccSceneFade()
                     ccSqStop(2);
                 }
                 fade[2].fadeSw = 0;
-            } else {
+            }
+            else {
                 fade[2].volume -= fade[2].rate;
                 if (fade[2].volume < 0) {
                     fade[2].volume = 0;
@@ -517,10 +515,11 @@ int ccSndCmd(int command, int data)
         return -1;
     }
     ccSnd->rpcCmd = 1;
-    if (command == 0x40 || command == 0x41 || command == 0x8090 || command == 0x80C0 || command == 0xB0 ||
-        command == 0xB1 || command == 0xB2 || command == 0xB3 || command == 0x110 || command == 0x111) {
+    if (command == 0x40 || command == 0x41 || command == 0x8090 || command == 0x80C0 || command == 0xB0 || command == 0xB1 || command == 0xB2 || command == 0xB3
+        || command == 0x110 || command == 0x111) {
         mode = 1;
-    } else {
+    }
+    else {
         mode = 0;
     }
     if (command & 0x8000) {
@@ -531,7 +530,8 @@ int ccSndCmd(int command, int data)
     }
     if (command & 0x1000) {
         sceSifCallRpc(&gCd, command, mode, (void*)data, 0x40, sbuff, rsize, 0, 0);
-    } else {
+    }
+    else {
         sbuff[0] = data;
         sceSifCallRpc(&gCd, command, mode, sbuff, 0x10, sbuff, rsize, 0, 0);
     }
@@ -661,8 +661,6 @@ static void spuInit()
     sceSdRemote(1, 0x8070, 3, 1);
 }
 
-// Inline, taking the sound system last: arguments bind right to left, so the
-// game loads ccSnd before the flag. The name is ours.
 static inline void SetLoadFlag(unsigned char f, ccSound* s)
 {
     s->loadFlag = f;
@@ -725,7 +723,8 @@ int ccSndSQLoad(int param)
         if (checkPartyMenberNum(8) != -1) {
             sqData = sqDataField[11];
             playType = playTypeTbl[11];
-        } else {
+        }
+        else {
             sqData = sqDataField[worldman->GetFieldType()];
             if (!sqData) {
                 break;
@@ -746,14 +745,16 @@ int ccSndSQLoad(int param)
     case 2:
         if (!saveData->crisis) {
             sqData = &sqDataTown[worldman->GetTownType()];
-        } else {
+        }
+        else {
             sqData = &sqDataTown[worldman->GetTownType() + 5];
         }
         ccSnd->battleField = 0;
         ccSnd->playtype = 0;
         if (worldman->GetTownType() == 0) {
             ccSnd->stageParam = 1;
-        } else if (worldman->GetTownType() > 0) {
+        }
+        else if (worldman->GetTownType() > 0) {
             ccSnd->stageParam = 3;
             for (i = 0; i < 4; i++) {
                 ccSnd->free[i] = 0;
@@ -771,7 +772,8 @@ int ccSndSQLoad(int param)
         if (*playType == 4) {
             ccSnd->battleField = 1;
             ccSnd->playtype = 0;
-        } else {
+        }
+        else {
             ccSnd->playtype = *playType;
             ccSnd->battleField = 0;
         }
@@ -783,7 +785,8 @@ int ccSndSQLoad(int param)
         }
         if (game->field == 0x30) {
             ccSnd->playtype = 0;
-        } else if (game->areaPrev == 2) {
+        }
+        else if (game->areaPrev == 2) {
             ccSnd->playtype = 1;
         }
         break;
@@ -872,7 +875,8 @@ int ccSndSQLoad(int param)
     case 3:
         if (checkPartyMenberNum(8) != -1) {
             sq = sqVolTblField[11];
-        } else {
+        }
+        else {
             sq = sqVolTblField[worldman->GetFieldType()];
             sq += worldman->GetBG() * 3;
         }
@@ -880,7 +884,8 @@ int ccSndSQLoad(int param)
     case 2:
         if (!saveData->crisis) {
             sq = sqVolTblTown[worldman->GetTownType()];
-        } else {
+        }
+        else {
             sq = sqVolTblTown[worldman->GetTownType() + 5];
         }
         break;
@@ -911,7 +916,8 @@ int ccSndSQLoad(int param)
     for (i = 1; i < 4; i++) {
         if (i == 2 && param == 3) {
             hdSynPortVol[i] = 0;
-        } else {
+        }
+        else {
             hdSynPortVol[i] = ccSnd->sqtbl[i - 1].vol;
         }
     }
@@ -1026,11 +1032,13 @@ static void sqStatusGet()
     for (i = 0; i < 3; i++) {
         if (sqStatus[i] == 2) {
             sqStatus[i] = 2;
-        } else if (sqStatus[i] != 1) {
+        }
+        else if (sqStatus[i] != 1) {
             if (!(sqPortStatus & (1 << i)) && sqStatus[i] == 3) {
                 sqStatus[i] = 0;
             }
-        } else {
+        }
+        else {
             sqStatus[i] = 3;
         }
     }
@@ -1103,7 +1111,8 @@ int ccSndCmd3(int command, int data)
     }
     if (command & 0x1000) {
         sceSifCallRpc(&gCd2, command, 1, (void*)data, 0x40, sbuff2, rsize, 0, 0);
-    } else {
+    }
+    else {
         sbuff2[0] = data;
         test = sceSifCallRpc(&gCd2, command, 1, sbuff2, 0x10, sbuff2, rsize, 0, 0);
     }
@@ -1140,7 +1149,8 @@ void ccSound::bgmChange()
                 ccSqFade(0, 0, 30, 3);
             }
             ccSqFade(1, 0x100, 30, 1);
-        } else if (bgmChangeFlag == 1 && !game->inBattle) {
+        }
+        else if (bgmChangeFlag == 1 && !game->inBattle) {
             ccSndCmd3(0x130, 0);
             bgmChangeFlag = 0;
             sqStatus[0] = 1;
@@ -1333,7 +1343,8 @@ int sewordCmd(int command, int data)
     if ((command & 0xFFF0) == 0x8020 || (command & 0xFFF0) == 0x80E0 || (command & 0xFFF0) == 0x80F0) {
         rpc3called = 1;
         sceSifCallRpc(&gCd3, command, 0, (void*)data, 0x40, sbuff3, rsize, 0, 0);
-    } else {
+    }
+    else {
         sbuff3[0] = data;
         rpc3called = 1;
         sceSifCallRpc(&gCd3, command, 0, sbuff3, 0x10, sbuff3, rsize, 0, 0);

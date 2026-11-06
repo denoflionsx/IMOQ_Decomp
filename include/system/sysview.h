@@ -1,5 +1,3 @@
-// Views: camera, projection and screen matrices (system/sysview.cpp).
-// Generated from the game's DWARF info by tools/dwarf_class.py.
 #ifndef SYSVIEW_H
 #define SYSVIEW_H
 
@@ -12,24 +10,26 @@ class ccObj;
 
 class ccCamChunk;
 
-class ccCam {  // size 0x50
+class ccCam {
 public:
-    /* 0x00 */ ccChunkIndex *index;
-    /* 0x04 */ ccCam *next;
-    /* 0x08 */ ccObj *parent;
+    /* 0x00 */ ccChunkIndex* index;
+    /* 0x04 */ ccCam* next;
+    /* 0x08 */ ccObj* parent;
     /* 0x0C */ float viewRange;
     /* 0x10 */ sceVu0FVECTOR matrix[4];
 
-    // Inline: the game's code calls only Init.
-    ccCam() { Init(0); }
+    ccCam()
+    {
+        Init(0);
+    }
     void Init(ccCamChunk* chunk);
     void SetMatrix_PosTarget(float* pos, float* target);
-};
+}; /* size 0x50 */
 typedef char check_size_ccCam[sizeof(ccCam) == 0x50 ? 1 : -1];
 
-class ccView {  // size 0x280
+class ccView {
 public:
-    /* 0x00 */ ccView *next;
+    /* 0x00 */ ccView* next;
     /* 0x10 */ sceVu0FVECTOR fview[4];
     /* 0x50 */ sceVu0FVECTOR world_view[4];
     /* 0x90 */ sceVu0FVECTOR view_screen[4];
@@ -64,7 +64,7 @@ public:
     /* 0x270 */ float fcx;
     /* 0x274 */ float fcy;
 
-    ccView();  // inline: system/syslayer.cpp
+    ccView();
     void GetWindowPos(int* pos);
     void GetScreenClip(float* pos);
     void GetScreenClip(int* pos);
@@ -75,10 +75,22 @@ public:
     void SetView(const ccCam& cam, float (*mat)[4]);
 
     static ccView* root;
-};
+}; /* size 0x280 */
 typedef char check_size_ccView[sizeof(ccView) == 0x280 ? 1 : -1];
 
-void ccSetViewScreenClipMatrix(float (*m)[4], float (*mc)[4], float (*mcs)[4], float scrz, float ax, float ay,
-                               float cx, float cy, float zmin, float zmax, float nearz, float farz);
+void ccSetViewScreenClipMatrix(
+    float (*m)[4],
+    float (*mc)[4],
+    float (*mcs)[4],
+    float scrz,
+    float ax,
+    float ay,
+    float cx,
+    float cy,
+    float zmin,
+    float zmax,
+    float nearz,
+    float farz
+);
 
 #endif

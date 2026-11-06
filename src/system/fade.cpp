@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\system\fade.cpp
-// Screen fades and flashes: up to four colored rectangles whose color moves
-// from one value to another over a number of frames.
-
 #include "eetypes.h"
 #include "libvu0.h"
 #include "system/fade.h"
@@ -11,11 +7,8 @@
 
 extern ccLayer* fontLayer;
 
-// Not in the debug info.
 static const unsigned long ccFadeGIFtag[2] = { 0x80A2400000000001, 0x51515151 };
 
-// Puts a packet in front of a layer's list. Inline: the game has no copy of it
-// (AddPacketBack is the out-of-line one). The name is ours.
 inline void AddPacketFront(ccDrawPacketCtrl* c, _sceDmaTag* head, _sceDmaTag* tail)
 {
     _sceDmaTag* t;
@@ -27,7 +20,8 @@ inline void AddPacketFront(ccDrawPacketCtrl* c, _sceDmaTag* head, _sceDmaTag* ta
         }
         t->next = c->useGrp->dtag0;
         c->useGrp->dtag0 = head;
-    } else {
+    }
+    else {
         c->useGrp->dtag0 = head;
         c->useGrp->dtag1 = tail;
     }
@@ -57,8 +51,6 @@ void ccScFade::Init()
     }
 }
 
-// GetWork through an inline: pp then takes the inline's low register number
-// (coalescing), which gives the game's saved-register order. The name is ours.
 inline ccDma* zzGetWork(ccDrawPacketCtrl* c, int size)
 {
     return (ccDma*)c->GetWork(size);
@@ -170,20 +162,23 @@ void ccScFade::SendPacket()
                     if (e->cnt > e->tcnt) {
                         if (e->status & 2) {
                             e->status = 0;
-                        } else if (e->status & 4) {
+                        }
+                        else if (e->status & 4) {
                             e->status &= ~4;
                             e->status |= 2;
                             e->cnt = 0;
                             e->tcnt = e->tcnt1;
                             e->col0 = e->col1;
                             e->col1 &= 0xFFFFFF;
-                        } else if (e->status & 8) {
+                        }
+                        else if (e->status & 8) {
                             e->status &= ~8;
                             e->status |= 4;
                             e->cnt = 0;
                             e->tcnt = e->tcnt2;
                             e->col0 = e->col1;
-                        } else {
+                        }
+                        else {
                             e->cnt = e->tcnt;
                         }
                     }
@@ -325,7 +320,6 @@ void ccScFade::ContinueFade(int en, int t, int c1)
     e->col1 = c1;
 }
 
-// The inverted ?: and the cast give the game's branch and andi 0xFF.
 int ccScFade::CheckFade(int pn)
 {
     ccScFadeElement* e;

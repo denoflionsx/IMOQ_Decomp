@@ -1,4 +1,3 @@
-// The C library's math functions (MSL), only what the game's code uses so far.
 #ifndef MATH_H
 #define MATH_H
 

@@ -1,5 +1,3 @@
-// The player character (source/player.cpp). Generated from the game's DWARF
-// info by tools/dwarf_class.py.
 #ifndef PLAYER_H
 #define PLAYER_H
 
@@ -8,7 +6,7 @@
 
 class ccAnm;
 
-class ccPlayer : public ccSpcChar {  // size 0x2f0
+class ccPlayer : public ccSpcChar {
 public:
     /* 0x200 bit 0 */ unsigned char cameraFlag : 1;
     /* 0x200 bit 1 */ unsigned char inactiveSW : 1;
@@ -38,21 +36,21 @@ public:
     /* 0x2B0 */ sceVu0FVECTOR goalPos;
     /* 0x2C0 */ sceVu0FVECTOR offsetPos;
     /* 0x2D0 */ sceVu0FVECTOR diskOffset;
-    /* 0x2E0 */ ccAnm *skillAnm;
+    /* 0x2E0 */ ccAnm* skillAnm;
     /* 0x2E4 */ signed short targetCount;
     /* 0x2E6 */ signed short actOneTwoCnt;
     /* 0x2E8 */ signed short stressMeter;
-};
+}; /* size 0x2f0 */
 typedef char check_size_ccPlayer[sizeof(ccPlayer) == 0x2f0 ? 1 : -1];
 
-class PLWORK {  // size 0x30
+class PLWORK {
 public:
     /* 0x00 bit 0 */ unsigned char pauseSW : 1;
     /* 0x04 */ int skill;
     /* 0x08 */ int attack;
     /* 0x10 */ sceVu0FVECTOR camPos;
-    /* 0x20 */ ccPlayer *pw;
-};
+    /* 0x20 */ ccPlayer* pw;
+}; /* size 0x30 */
 typedef char check_size_PLWORK[sizeof(PLWORK) == 0x30 ? 1 : -1];
 
 extern PLWORK plw;

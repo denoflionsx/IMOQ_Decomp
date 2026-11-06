@@ -1,17 +1,4 @@
-// The system object: hardware and library setup, the frame loop, display
-// modes and double buffering.
-//
-// As in the game, this is one compile that includes the other system files
-// first (the game's debug info has one file-level unit for all of main
-// 0x100370-0x10B624). Their functions, data and vtables come out of this
-// object in that order, and -inline auto lets later files inline earlier
-// files' functions.
-// The command line is -O2,p; the files' code is level 4. Header inlines
-// defined before this pragma (ccLight::CheckRange in libcc3d.h) keep the
-// command line's unscheduled code, as in the game.
-// Debug symbols off for the headers parsed before the level-4 pragma: the game has
-// no debug-info entries for the inline copies they produce (ccLight::CheckRange,
-// ccDrawPacketCtrl::AddPacketBack).
+// Header inlines retain -O2; the combined system definitions use optimization level 4.
 #pragma sym off
 #include "system/libcc3d.h"
 #include "system/sysdl.h"
@@ -70,11 +57,11 @@
 
 // A DMA tag pair whose second tag holds a function to call when the chain
 // reaches it.
-class ccDmaFuncTag {  // size 0x20
+class ccDmaFuncTag {
 public:
     /* 0x00 */ sceDmaTag dmaTag;
     /* 0x10 */ sceDmaTag dmaTag2;
-};
+}; /* size 0x20 */
 
 struct ccIntcEntry {
     int cause;
@@ -85,28 +72,25 @@ extern unsigned int ccInitDL_dsmS[];
 extern unsigned int ccInitDL_dsmE[];
 static void ccRefrashDL();
 
-float ccDefAmbientColor[4] = {0.35f, 0.35f, 0.35f, 0.0f};
-float ccDefLightColor[4] = {0.65f, 0.65f, 0.65f, 0.0f};
-float ccDefBlackColor[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-float col255to1Vector[4] = {1.0f / 255.0f, 1.0f / 255.0f, 1.0f / 255.0f, 1.0f / 255.0f};
-float FZeroVector[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-float FZeroPosition[4] = {0.0f, 0.0f, 0.0f, 1.0f};
-ccChunkIndex nullTexIndex = {0, "NULL", 0x300};
-ccChunkIndex nullClutIndex = {0, "NULL", 0x400};
+float ccDefAmbientColor[4] = { 0.35f, 0.35f, 0.35f, 0.0f };
+float ccDefLightColor[4] = { 0.65f, 0.65f, 0.65f, 0.0f };
+float ccDefBlackColor[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
+float col255to1Vector[4] = { 1.0f / 255.0f, 1.0f / 255.0f, 1.0f / 255.0f, 1.0f / 255.0f };
+float FZeroVector[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
+float FZeroPosition[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
+ccChunkIndex nullTexIndex = { 0, "NULL", 0x300 };
+ccChunkIndex nullClutIndex = { 0, "NULL", 0x400 };
 const unsigned long alphaBlendTbl[9] = {
     0x44, 0x48, 0x42, 0x09, 0x09, 0x8000000064, 0x8000000068, 0x8000000062, 0x8000000064,
 };
 
-static ccIntcEntry IntcList[1] = {{0, 0}};
+static ccIntcEntry IntcList[1] = { { 0, 0 } };
 
 ccSystem* ccSys;
 static unsigned char dma1trans;
 static unsigned int tick;
 static short interMode;
 
-
-// The number of frame-buffer pages for a w x h buffer; 16-bit formats have
-// 64-line pages, the others 32-line ones. The name is ours.
 inline int ccGetFramePageNum(unsigned char psm, unsigned short w, unsigned short h)
 {
     short bw;
@@ -115,13 +99,13 @@ inline int ccGetFramePageNum(unsigned char psm, unsigned short w, unsigned short
     bw = (w + 63) / 64;
     if (psm == PSMZ16S || psm == PSMZ16 || psm == PSMCT16S || psm == PSMCT16) {
         bh = (h + 63) / 64;
-    } else {
+    }
+    else {
         bh = (h + 31) / 32;
     }
     return bw * bh;
 }
 
-// Count down the running actuator step of a pad. The name is ours.
 inline void ccPadActTimer(ccPad* pad)
 {
     int time;
@@ -139,7 +123,6 @@ inline void ccPadActTimer(ccPad* pad)
     }
 }
 
-// Clear every layer's sort list and flip its page. The name is ours.
 inline void ccFlipLayerAll()
 {
     ccLayer* l;
@@ -152,7 +135,6 @@ inline void ccFlipLayerAll()
     }
 }
 
-// Install the interrupt handlers of IntcList. The name is ours.
 inline void ccAddIntcHandlers()
 {
     ccIntcEntry* e;
@@ -163,7 +145,6 @@ inline void ccAddIntcHandlers()
     }
 }
 
-// Run every view's SetFrame again with its own settings. The name is ours.
 inline void ccResetViewFrameAll()
 {
     ccView* v;
@@ -173,9 +154,7 @@ inline void ccResetViewFrameAll()
     }
 }
 
-// The D_STAT tests return through a shared label after the last return: the
-// branch-chaining pass then leaves the block predecessor lists empty, which gives
-// the game's delay slots. id is computed before irq for the game's registers.
+// Keep the shared interrupt exit for the original delay-slot scheduling.
 static void DmacVIF1()
 {
     unsigned int dStat;
@@ -240,13 +219,11 @@ static void VSyncCallBack()
     ExitHandler();
 }
 
-// The game inlines every level of the menu items' constructor chain: an
-// explicit depth of at least 4 does that, the default ("smart") stops earlier.
+// Inline the full menu-item constructor chain.
 #pragma inline_depth(4)
 
 #ifdef NON_MATCHING
-// The game inlines the constructors of ccSystem (menu items named "----"),
-// ccView and ccDrawEnv, and ccLayer::Init.
+// Inline system, view, draw-environment and layer initialization.
 void InitCCSys()
 {
     unsigned int* data;
@@ -304,7 +281,7 @@ void InitCCSys()
     ccDrawEnv::active = cc3d;
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/system/system/InitCCSys__Fv.s")
+INCLUDE_ASM("asm/main/nonmatchings/system/system", InitCCSys__Fv);
 #endif
 
 void ccSystem::Ctrl()
@@ -338,7 +315,8 @@ void ccSystem::Ctrl()
         if (!vblankMode) {
             if (changeScreen >= 0) {
                 SetScreenModeMain();
-            } else {
+            }
+            else {
                 FlushCache(0);
                 SwapDoubleBuffer(page ^ 1);
             }
@@ -550,10 +528,12 @@ void ccSystem::SetScreenModeMain()
     if (changeScreen_h <= 256) {
         interMode = 0;
         sceGsResetGraph(0, interMode, 2, 1);
-    } else if (!hf) {
+    }
+    else if (!hf) {
         interMode = 1;
         sceGsResetGraph(0, interMode, 2, 0);
-    } else {
+    }
+    else {
         interMode = 1;
         sceGsResetGraph(0, interMode, 2, 1);
     }
@@ -602,5 +582,5 @@ void ccSystem::SetScreenModeMain()
     changeScreen_hf = -1;
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/system/system/SetScreenModeMain__8ccSystemFv.s")
+INCLUDE_ASM("asm/main/nonmatchings/system/system", SetScreenModeMain__8ccSystemFv);
 #endif

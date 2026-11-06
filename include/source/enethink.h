@@ -1,10 +1,8 @@
-// An enemy's thinking parameters (ccEnemy::tParam). Layout from the game's
-// DWARF info (docs/dwarf/source/enemyU.h). Kept out of enemy.h, whose edits
-// move the float-argument knobs of the enemy files.
+// Kept separate because extra declarations in enemy.h change MWCC literal ordering.
 #ifndef ENETHINK_H
 #define ENETHINK_H
 
-class ccEnemyThinkParam {  // size 0x28
+class ccEnemyThinkParam {
 public:
     /* 0x00 */ float area;
     /* 0x04 */ float territory;
@@ -16,7 +14,7 @@ public:
     /* 0x1C */ float maxSpd;
     /* 0x20 */ float anmSpd;
     /* 0x24 */ int targetType;
-};
+}; /* size 0x28 */
 typedef char check_size_ccEnemyThinkParam[sizeof(ccEnemyThinkParam) == 0x28 ? 1 : -1];
 
 #endif

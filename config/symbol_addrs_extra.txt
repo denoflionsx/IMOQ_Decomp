@@ -1,4 +1,0 @@
-// Linker-defined symbols missing from the ELF symbol table.
-// _stack_size is named in the debug info (system.cpp); _end is the end of the heap section.
-_stack_size = 0x00008000;
-_end = 0x00730600;

@@ -1,5 +1,3 @@
-// The chaos gate (source/gmgate.cpp). Generated from the game's DWARF info by
-// tools/dwarf_class.py.
 #ifndef GMGATE_H
 #define GMGATE_H
 
@@ -7,10 +5,10 @@
 
 class ccEntry;
 
-class ccChgate : public ccGimmick {  // size 0x220
+class ccChgate : public ccGimmick {
 public:
-    /* 0x1E0 */ ccClump *clump1;
-    /* 0x1E4 */ ccAnm *anm1;
+    /* 0x1E0 */ ccClump* clump1;
+    /* 0x1E4 */ ccAnm* anm1;
     /* 0x1E8 */ unsigned char anm1end;
     /* 0x1EC */ int gateSw;
     /* 0x1F0 */ int seCnt;
@@ -20,7 +18,7 @@ public:
     ccChgate(ccEntry* ent);
     unsigned char main();
     void gateAnm();
-};
+}; /* size 0x220 */
 typedef char check_size_ccChgate[sizeof(ccChgate) == 0x220 ? 1 : -1];
 
 void ccSetChaosGate();

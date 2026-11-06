@@ -1,4 +1,3 @@
-// Weather effects: snow, clouds, lens flares and leaves (source/snow.cpp).
 #ifndef SNOW_H
 #define SNOW_H
 
@@ -8,7 +7,7 @@ class ccEff;
 class ccModel;
 class ccStream;
 
-class SNOW {  // size 0x50
+class SNOW {
 public:
     /* 0x00 */ int life;
     /* 0x04 */ int type;
@@ -25,10 +24,10 @@ public:
     ~SNOW();
     void Move();
     void Draw();
-};
+}; /* size 0x50 */
 typedef char check_size_SNOW[sizeof(SNOW) == 0x50 ? 1 : -1];
 
-class CLOUD {  // size 0x40
+class CLOUD {
 public:
     /* 0x00 */ float rot;
     /* 0x04 */ float rotSpeed;
@@ -44,20 +43,20 @@ public:
     void Init(ccStream* ccs, int t);
     void Move();
     void Draw();
-};
+}; /* size 0x40 */
 typedef char check_size_CLOUD[sizeof(CLOUD) == 0x40 ? 1 : -1];
 
-class LENSFLARE {  // size 0x18
+class LENSFLARE {
 public:
     /* 0x00 */ ccEff* eff[6];
 
     LENSFLARE(ccStream* ccs);
     ~LENSFLARE();
     void Draw(ccStream* flare, char* target, int flag);
-};
+}; /* size 0x18 */
 typedef char check_size_LENSFLARE[sizeof(LENSFLARE) == 0x18 ? 1 : -1];
 
-class LEAF {  // size 0x50
+class LEAF {
 public:
     /* 0x00 */ int life;
     /* 0x04 */ int cnt;
@@ -75,7 +74,7 @@ public:
     ~LEAF();
     void Draw();
     void Move();
-};
+}; /* size 0x50 */
 typedef char check_size_LEAF[sizeof(LEAF) == 0x50 ? 1 : -1];
 
 #endif

@@ -1,7 +1,10 @@
 splat64[mips]==0.50.1
 spimdisasm==1.42.4
 ninja
-# asm-differ (tools/asmdiff.py)
+ninja_syntax==1.7.2
+pyelftools==0.33
+PyYAML==6.0.3
+mapfile_parser>=2.12.1,<3.0.0
 colorama
 watchdog
 levenshtein

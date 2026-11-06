@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\system\syspad.cpp
-// The two controllers: libpad setup in a thread (mode, pressure sensitivity
-// and actuators), and each frame's read into buttons, sticks and key repeat.
-
 #include "libpad.h"
 #include "math.h"
 #include "system/system.h"
@@ -13,10 +9,7 @@ static u_long128 dmaBuff1[16] __attribute__((aligned(64)));
 // The left stick's angle for each direction-button combination (bits 12-15
 // of the buttons, active low); 4 means none.
 static const float dircTbl[16] = {
-    4.0f, 3.1415927f, -1.5707964f, -2.3561945f,
-    0.0f, 4.0f, -0.7853982f, 4.0f,
-    1.5707964f, 2.3561945f, 4.0f, 4.0f,
-    0.7853982f, 4.0f, 4.0f, 4.0f,
+    4.0f, 3.1415927f, -1.5707964f, -2.3561945f, 0.0f, 4.0f, -0.7853982f, 4.0f, 1.5707964f, 2.3561945f, 4.0f, 4.0f, 0.7853982f, 4.0f, 4.0f, 4.0f,
 };
 
 static unsigned char padDeviceFlag;
@@ -30,16 +23,20 @@ static int SetAnalogStick(float* dirc, unsigned char* pow, int x, int y)
 
     if (x - 128 > 48) {
         xx = x - 176;
-    } else if (x - 128 < -48) {
+    }
+    else if (x - 128 < -48) {
         xx = x - 80;
-    } else {
+    }
+    else {
         xx = 0;
     }
     if (y - 128 > 48) {
         yy = y - 176;
-    } else if (y - 128 < -48) {
+    }
+    else if (y - 128 < -48) {
         yy = y - 80;
-    } else {
+    }
+    else {
         yy = 0;
     }
     f = sqrtf(xx * xx + yy * yy);
@@ -54,7 +51,8 @@ static int SetAnalogStick(float* dirc, unsigned char* pow, int x, int y)
                 f = 6.2831855f + f;
             }
             *dirc = f;
-        } else {
+        }
+        else {
             *dirc = 0.0f;
         }
         *pow = xx;
@@ -71,7 +69,8 @@ void ccPad::Init(unsigned char _port, unsigned char _slot)
 
     if (_port) {
         dmaBuff = dmaBuff1;
-    } else {
+    }
+    else {
         dmaBuff = dmaBuff0;
     }
     direct = 0;
@@ -117,9 +116,11 @@ void ccPad::Ctrl()
         press = 0;
         if (nowid == 4) {
             goto mode;
-        } else if (nowid == 7) {
+        }
+        else if (nowid == 7) {
             goto pressMode;
-        } else if (nowid == 5) {
+        }
+        else if (nowid == 5) {
             goto ready;
         }
         break;
@@ -144,7 +145,8 @@ void ccPad::Ctrl()
         stat = scePadGetReqState(port, slot);
         if (stat == 0) {
             connect = 2;
-        } else if (stat == 1) {
+        }
+        else if (stat == 1) {
             connect = 0x11;
         }
         break;
@@ -184,7 +186,8 @@ void ccPad::Ctrl()
             if (++retry > 20) {
                 goto ready;
             }
-        } else {
+        }
+        else {
             if (scePadInfoAct(port, slot, -1, 0) != 2) {
                 goto ready;
             }
@@ -244,7 +247,8 @@ void ccPad::Ctrl()
                     actData[1] = 0;
                     actFlag = 2;
                 }
-            } else if (actCtrl[actCtrlNum].time >= 6 && actCtrl[actCtrlNum].issue) {
+            }
+            else if (actCtrl[actCtrlNum].time >= 6 && actCtrl[actCtrlNum].issue) {
                 actCtrl[actCtrlNum].issue = 0;
                 actData[0] = actCtrl[actCtrlNum].act0;
                 actData[1] = actCtrl[actCtrlNum].act1;
@@ -259,7 +263,8 @@ void ccPad::Ctrl()
         case 3:
             if (scePadSetActDirect(port, slot, actData) == 1) {
                 actFlag = 4;
-            } else {
+            }
+            else {
                 actFlag = 2;
                 actErr++;
             }
@@ -268,7 +273,8 @@ void ccPad::Ctrl()
             stat = scePadGetReqState(port, slot);
             if (stat == 0) {
                 actFlag = 1;
-            } else if (stat == 1) {
+            }
+            else if (stat == 1) {
                 actFlag = 1;
                 actErr++;
             }
@@ -294,7 +300,8 @@ void ccPad::SetActuater(int act0, int act1, int time)
                         actCtrl[j] = actCtrl[j + 1];
                     }
                     num--;
-                } else {
+                }
+                else {
                     actCtrl[i].time = actCtrl[i].time - time;
                 }
             }
@@ -359,37 +366,49 @@ void ccPad::Read()
                     if (dircTbl[(p0 >> 12) & 0xF] == 4.0f) {
                         dircL = 0.0f;
                         powL = 0;
-                    } else {
+                    }
+                    else {
                         dircL = dircTbl[(p0 >> 12) & 0xF];
                         powL = 0xFF;
                     }
-                } else if (!(p0 & 0xF000)) {
+                }
+                else if (!(p0 & 0xF000)) {
                     if (dircL > 2.7488937f) {
                         p0 |= 0x1000;
-                    } else if (dircL > 1.9634955f) {
+                    }
+                    else if (dircL > 1.9634955f) {
                         p0 |= 0x9000;
-                    } else if (dircL > 1.1780972f) {
+                    }
+                    else if (dircL > 1.1780972f) {
                         p0 |= 0x8000;
-                    } else if (dircL > 0.3926991f) {
+                    }
+                    else if (dircL > 0.3926991f) {
                         p0 |= 0xC000;
-                    } else if (dircL > -0.3926991f) {
+                    }
+                    else if (dircL > -0.3926991f) {
                         p0 |= 0x4000;
-                    } else if (dircL > -1.1780972f) {
+                    }
+                    else if (dircL > -1.1780972f) {
                         p0 |= 0x6000;
-                    } else if (dircL > -1.9634955f) {
+                    }
+                    else if (dircL > -1.9634955f) {
                         p0 |= 0x2000;
-                    } else if (dircL > -2.7488937f) {
+                    }
+                    else if (dircL > -2.7488937f) {
                         p0 |= 0x2000;
-                    } else {
+                    }
+                    else {
                         p0 |= 0x1000;
                     }
                 }
                 SetAnalogStick(&dircR, &powR, data[4], data[5]);
-            } else {
+            }
+            else {
                 if (dircTbl[(p0 >> 12) & 0xF] == 4.0f) {
                     dircL = 0.0f;
                     powL = 0;
-                } else {
+                }
+                else {
                     dircL = dircTbl[(p0 >> 12) & 0xF];
                     powL = 0xFF;
                 }
@@ -411,10 +430,12 @@ void ccPad::Read()
             if (repeatCnt < 15) {
                 repeatCnt++;
                 repeat = 0;
-            } else {
+            }
+            else {
                 repeat = p0;
             }
-        } else {
+        }
+        else {
             repeat = p0;
             repeatCnt = 0;
         }
@@ -422,8 +443,6 @@ void ccPad::Read()
     }
 }
 
-// Opens a controller port, and marks it connected once libpad accepts.
-// Inline: the game tests the result twice. The names are ours.
 inline int PortOpen(ccPad* pad)
 {
     int r;

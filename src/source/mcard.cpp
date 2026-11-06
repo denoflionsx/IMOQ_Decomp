@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\source\mcard.cpp
-// Memory card access: checking a card, making the save directory with its
-// icons, and reading and writing the save files.
-
 #include "include_asm.h"
 #include "libcdvd.h"
 #include "libmc.h"
@@ -19,10 +15,6 @@ extern ccSaveSys* saveSys;
 
 ccMcard* ccMc;
 
-// Not in the debug info.
-// const: strcpy/strcat take a const char* source, and only an argument that
-// needs no conversion keeps its load until the call (the game computes the
-// destination first). The debug info doesn't record the const.
 static const char* mcDirName[4] = {
     "/BASLUS-20267DOTHACK",
     "/BASLUS-00001DOTHACK",
@@ -74,20 +66,8 @@ static float lightcol[3][4] = {
 static float ambient[4] = { 0.5f, 0.5f, 0.5f, 0.0f };
 
 static char* mcFname[14] = {
-    "BISLPS-00000HUCKER",
-    "dhdata01",
-    "dhdata02",
-    "dhdata03",
-    "dhdata04",
-    "dhdata05",
-    "dhdata06",
-    "dhdata07",
-    "dhdata08",
-    "dhdata09",
-    "dhdata10",
-    "dhdata11",
-    "dhdata12",
-    "dhdata13",
+    "BISLPS-00000HUCKER", "dhdata01", "dhdata02", "dhdata03", "dhdata04", "dhdata05", "dhdata06",
+    "dhdata07",           "dhdata08", "dhdata09", "dhdata10", "dhdata11", "dhdata12", "dhdata13",
 };
 
 static sceMcTblGetDir dirTbl[24];
@@ -130,7 +110,8 @@ int ccMcard::getInfo(int portNum, int slot)
             while (sceMcSync(1, 0, &info->result) == 0) {
                 ccBreathThread(1);
             }
-        } else {
+        }
+        else {
             while (sceMcSync(1, 0, &info->result) == 0) {
                 ccBreathThread(1);
             }
@@ -141,14 +122,14 @@ int ccMcard::getInfo(int portNum, int slot)
             while (sceMcSync(1, 0, &info2.result) == 0) {
                 ccBreathThread(1);
             }
-        } else {
+        }
+        else {
             while (sceMcSync(1, 0, &info->result) == 0) {
                 ccBreathThread(1);
             }
             continue;
         }
-        if (info->type == info2.type && info->free == info2.free && info->format == info2.format &&
-            info->result == info2.result) {
+        if (info->type == info2.type && info->free == info2.free && info->format == info2.format && info->result == info2.result) {
             break;
         }
     }
@@ -174,7 +155,7 @@ int ccMcard::Format(int portNum, int slot)
 }
 
 #ifdef NON_MATCHING
-// Not matched yet: the retry loops and register use (344 words).
+
 int ccMcard::MakeDir(int portNum, int slot)
 {
     int fd;
@@ -313,7 +294,7 @@ int ccMcard::MakeDir(int portNum, int slot)
     return 0;
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/mcard/MakeDir__7ccMcardFii.s")
+INCLUDE_ASM("asm/main/nonmatchings/source/mcard", MakeDir__7ccMcardFii);
 #endif
 
 int ccMcard::DataWrite(int portNum, int slot, int fileNum, void* buf, int size)
@@ -346,7 +327,8 @@ int ccMcard::DataWrite(int portNum, int slot, int fileNum, void* buf, int size)
             if (result < 0) {
                 errorCheck(1, result);
                 errCode = -1;
-            } else {
+            }
+            else {
                 ret = sceMcClose(fd);
                 if (ret == 0) {
                     while (sceMcSync(1, 0, &result) == 0) {
@@ -356,16 +338,19 @@ int ccMcard::DataWrite(int portNum, int slot, int fileNum, void* buf, int size)
                         errorCheck(5, result);
                         errCode = -1;
                     }
-                } else {
+                }
+                else {
                     errorCheck(4, ret);
                     errCode = -1;
                 }
             }
-        } else {
+        }
+        else {
             errorCheck(2, fd);
             errCode = -1;
         }
-    } else {
+    }
+    else {
         while (sceMcSync(1, 0, &result) == 0) {
             ccBreathThread(1);
         }
@@ -403,7 +388,8 @@ int ccMcard::SaveSys(int portNum, int slot, void* buf, int size)
             if (result < 0) {
                 errorCheck(1, result);
                 errCode = -1;
-            } else {
+            }
+            else {
                 ret = sceMcClose(fd);
                 if (ret == 0) {
                     while (sceMcSync(1, 0, &result) == 0) {
@@ -413,16 +399,19 @@ int ccMcard::SaveSys(int portNum, int slot, void* buf, int size)
                         errorCheck(5, result);
                         errCode = -1;
                     }
-                } else {
+                }
+                else {
                     errorCheck(4, ret);
                     errCode = -1;
                 }
             }
-        } else {
+        }
+        else {
             errorCheck(3, fd);
             errCode = -1;
         }
-    } else {
+    }
+    else {
         while (sceMcSync(1, 0, &result) == 0) {
             ccBreathThread(1);
         }
@@ -463,7 +452,8 @@ int ccMcard::DataRead(int portNum, int slot, int fileNum, void* buf, int size, i
             if (result < 0) {
                 errorCheck(0, result);
                 errCode = -1;
-            } else {
+            }
+            else {
                 ret = sceMcClose(fd);
                 if (ret == 0) {
                     while (sceMcSync(1, 0, &result) == 0) {
@@ -473,16 +463,19 @@ int ccMcard::DataRead(int portNum, int slot, int fileNum, void* buf, int size, i
                         errorCheck(5, result);
                         errCode = -1;
                     }
-                } else {
+                }
+                else {
                     errorCheck(4, ret);
                     errCode = -1;
                 }
             }
-        } else {
+        }
+        else {
             errorCheck(3, fd);
             errCode = -1;
         }
-    } else {
+    }
+    else {
         while (sceMcSync(1, 0, &result) == 0) {
             ccBreathThread(1);
         }
@@ -519,7 +512,8 @@ int ccMcard::ReadSys(int portNum, int slot, void* buf, int size, int vol)
             if (result < 0) {
                 errorCheck(0, result);
                 errCode = -1;
-            } else {
+            }
+            else {
                 ret = sceMcClose(fd);
                 if (ret == 0) {
                     while (sceMcSync(1, 0, &result) == 0) {
@@ -529,16 +523,19 @@ int ccMcard::ReadSys(int portNum, int slot, void* buf, int size, int vol)
                         errorCheck(5, result);
                         errCode = -1;
                     }
-                } else {
+                }
+                else {
                     errorCheck(4, ret);
                     errCode = -1;
                 }
             }
-        } else {
+        }
+        else {
             errorCheck(3, fd);
             errCode = -1;
         }
-    } else {
+    }
+    else {
         errorCheck(2, ret);
         errCode = -1;
     }
@@ -549,7 +546,7 @@ int ccMcard::ReadSys(int portNum, int slot, void* buf, int size, int vol)
 }
 
 #ifdef NON_MATCHING
-// Not matched yet: the retry loops (the game keeps the directory count in s5).
+
 int ccMcard::CheckPort(int portNum, int slot)
 {
     MC_INFO* info;
@@ -589,7 +586,8 @@ getdir:
         while (sceMcSync(1, 0, &dirNum) == 0) {
             ccBreathThread(1);
         }
-    } else {
+    }
+    else {
         while (sceMcSync(1, 0, &dirNum) == 0) {
             ccBreathThread(1);
         }
@@ -671,7 +669,7 @@ getdir:
     return 4;
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/mcard/CheckPort__7ccMcardFii.s")
+INCLUDE_ASM("asm/main/nonmatchings/source/mcard", CheckPort__7ccMcardFii);
 #endif
 
 void ccMcard::errorCheck(int, int)

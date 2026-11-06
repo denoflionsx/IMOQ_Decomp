@@ -1,5 +1,3 @@
-// Enemy helpers: box radiance, dust rings (source/enesub.cpp). Generated from
-// the game's DWARF info by tools/dwarf_class.py.
 #ifndef ENESUB_H
 #define ENESUB_H
 
@@ -11,17 +9,17 @@ class ccPrimPart;
 class ccPrimRadInfo;
 class cczQW;
 
-class ccPrimPacket {  // size 0x14
+class ccPrimPacket {
 public:
     /* 0x00 */ int flip;
     /* 0x04 */ float sortZ;
     /* 0x08 */ int packetNum;
     /* 0x0C */ int packetSize;
-    /* 0x10 */ cczQW *packetTop;
-};
+    /* 0x10 */ cczQW* packetTop;
+}; /* size 0x14 */
 typedef char check_size_ccPrimPacket[sizeof(ccPrimPacket) == 0x14 ? 1 : -1];
 
-class ccPrimRadiate {  // size 0xa0
+class ccPrimRadiate {
 public:
     /* 0x00 bit 0 */ unsigned char radFlag : 1;
     /* 0x00 bit 1 */ unsigned char lgtFlag : 1;
@@ -38,12 +36,12 @@ public:
     /* 0x28 */ float fzoom;
     /* 0x2C */ float dpLength;
     /* 0x30 */ float dpBank;
-    /* 0x34 */ ccChar *user;
-    /* 0x38 */ ccPrimRadInfo *info;
-    /* 0x3C */ ccPrimPart *part;
-    /* 0x40 */ ccPrimPart *partC;
+    /* 0x34 */ ccChar* user;
+    /* 0x38 */ ccPrimRadInfo* info;
+    /* 0x3C */ ccPrimPart* part;
+    /* 0x40 */ ccPrimPart* partC;
     /* 0x44 */ ccPrimPacket packet;
-    /* 0x58 */ ccOmniLight *lgt;
+    /* 0x58 */ ccOmniLight* lgt;
     /* 0x60 */ sceVu0FVECTOR pos;
     /* 0x70 */ sceVu0FVECTOR rot;
     /* 0x80 */ signed short attr;
@@ -59,8 +57,8 @@ public:
     void setColorRadiate(unsigned int col0, unsigned int col1);
     void delLight();
     virtual void ctrl();
-    /* 0x98 */ // vtable pointer
-};
+    /* 0x98: vtable pointer */
+}; /* size 0xa0 */
 typedef char check_size_ccPrimRadiate[sizeof(ccPrimRadiate) == 0xa0 ? 1 : -1];
 
 ccPrimRadiate* entryBoxRadiate(ccChar* user);
@@ -72,7 +70,7 @@ class ccEntryObj;
 class ccObj;
 class ccStream;
 
-class ccEnemyBrInfo {  // size 0x1c
+class ccEnemyBrInfo {
 public:
     /* 0x00 */ int axis;
     /* 0x04 */ int effType;
@@ -81,10 +79,10 @@ public:
     /* 0x10 */ char* objName;
     /* 0x14 */ char* effName;
     /* 0x18 */ char* cltName;
-};
+}; /* size 0x1c */
 typedef char check_size_ccEnemyBrInfo[sizeof(ccEnemyBrInfo) == 0x1c ? 1 : -1];
 
-class ccEnemyBrParam {  // size 0x40
+class ccEnemyBrParam {
 public:
     /* 0x00 */ unsigned short life;
     /* 0x02 */ unsigned short start;
@@ -93,10 +91,10 @@ public:
     /* 0x10 */ sceVu0FVECTOR param0;
     /* 0x20 */ sceVu0FVECTOR param1;
     /* 0x30 */ sceVu0FVECTOR param2;
-};
+}; /* size 0x40 */
 typedef char check_size_ccEnemyBrParam[sizeof(ccEnemyBrParam) == 0x40 ? 1 : -1];
 
-class ccEnemyBreath {  // size 0x10
+class ccEnemyBreath {
 public:
     /* 0x00 */ int breathNum;
     /* 0x04 */ ccObj* objMouth;
@@ -108,7 +106,7 @@ public:
     void ctrlBreath();
     void initBreath(ccEnemyBrInfo* bi);
     void setBreath(ccEnemyBrParam* pa, ccEntryObj* en);
-};
+}; /* size 0x10 */
 typedef char check_size_ccEnemyBreath[sizeof(ccEnemyBreath) == 0x10 ? 1 : -1];
 
 float ccPiLimit(float rot);

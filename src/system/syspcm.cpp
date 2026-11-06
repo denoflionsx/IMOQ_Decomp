@@ -1,16 +1,11 @@
-// D:\usr\RpgUS\prog\system\syspcm.cpp
-// PCM streaming: the game fills 1 KB blocks, a thread sends them to the sound
-// driver on the IOP.
-
 #include "system/syspcm.h"
 #include "system/thread.h"
 #include "source/sndSYS.h"
 #include "eekernel.h"
 
 class ccStream;
-extern ccStream* pcmTransStream;  // system/libccs2.cpp
+extern ccStream* pcmTransStream; // system/libccs2.cpp
 
-// sysmem.cpp's allocator, called directly.
 void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int flag);
 void _ccFree(void* adrs);
 
@@ -141,8 +136,6 @@ void ccPcmSound::SetWriteBlock()
     }
 }
 
-// Thread body: on start (PCM_START) tell the driver to play, then send each
-// filled block; PCM_END stops playing, PCM_CLOSE ends the thread.
 void ccPcmSound::PlayThread(ccTscb* tsm)
 {
     int playflag;
@@ -169,14 +162,16 @@ void ccPcmSound::PlayThread(ccTscb* tsm)
             if (f & PCM_END) {
                 playflag = 0;
                 sewordCmd2(0x240, sbuff, 0x40);
-            } else if (f & PCM_CLOSE) {
+            }
+            else if (f & PCM_CLOSE) {
                 pcmBuffWNum = 0;
                 pcmBuffRNum = 0;
                 pcmBuffCnt = 0;
                 sewordCmd2(0x240, sbuff, 0x40);
                 break;
             }
-        } else {
+        }
+        else {
             if (f & PCM_CLOSE) {
                 break;
             }

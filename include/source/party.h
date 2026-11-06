@@ -1,14 +1,11 @@
-// The player's party: up to three members (source/party.cpp). Generated from
-// the game's DWARF info by tools/dwarf_class.py.
 #ifndef PARTY_H
 #define PARTY_H
 
-
 class ccChar;
 
-class ccParty {  // size 0x1c
+class ccParty {
 public:
-    /* 0x00 */ ccChar *memberChar[3];
+    /* 0x00 */ ccChar* memberChar[3];
     /* 0x0C */ int memberID[3];
     /* 0x18 */ int num;
 
@@ -17,7 +14,7 @@ public:
     void DelMember(int listNum);
     int CheckMemberID(int spcID);
     int CheckAnnihilation();
-};
+}; /* size 0x1c */
 typedef char check_size_ccParty[sizeof(ccParty) == 0x1c ? 1 : -1];
 
 extern ccParty ccPartyManager;

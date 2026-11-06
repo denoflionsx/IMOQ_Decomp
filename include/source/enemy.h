@@ -1,5 +1,3 @@
-// Enemies (source/enemy.cpp) and their weapon trails (source/enesub.cpp).
-// Layouts from the game's DWARF info (docs/dwarf/source/enemy.h).
 #ifndef ENEMY_H
 #define ENEMY_H
 
@@ -12,17 +10,17 @@ class ccEnemyThinkParam;
 class ccEnemyWeapon;
 class ccSkillParam;
 
-class ccEnemyParam {  // size 0x64
+class ccEnemyParam {
 public:
     /* 0x00 */ ccCharParamElement real;
     /* 0x20 */ ccCharParamElement temp;
     /* 0x40 */ ccCharParamElement time;
     /* 0x60 */ signed short PP;
     /* 0x62 */ signed short PPcount;
-};
+}; /* size 0x64 */
 typedef char check_size_ccEnemyParam[sizeof(ccEnemyParam) == 0x64 ? 1 : -1];
 
-class ccEnemySkill {  // size 0x10
+class ccEnemySkill {
 public:
     /* 0x00 bit 0 */ unsigned char atkFlag : 1;
     /* 0x00 bit 1 */ unsigned char intFlag : 1;
@@ -33,10 +31,10 @@ public:
     /* 0x04 */ float percentage;
     /* 0x08 */ ccSkillParam* skiParam;
     /* 0x0C */ ccChar* skiTarget;
-};
+}; /* size 0x10 */
 typedef char check_size_ccEnemySkill[sizeof(ccEnemySkill) == 0x10 ? 1 : -1];
 
-class ccEnemy : public ccEntryObj {  // size 0x340
+class ccEnemy : public ccEntryObj {
 public:
     /* 0x1D0 */ ccEnemyParam eParam;
     /* 0x234 */ ccCharBaseParam* bParam;
@@ -102,29 +100,25 @@ public:
     void initEnemy(ccEntry* ent);
     void defaultThink();
 #ifdef CCENEMY_INIT_SKILL_LIST
-    // Only for the files that call it (they define CCENEMY_INIT_SKILL_LIST
-    // before their includes), as with CCCLUMP_CHANGE_CLUT in libcc3d.h.
+    // Provisional header boundary: extra declarations change MWCC literal ordering.
     void initSkillList();
     void setSkillRate();
 #endif
     void actFollow(float tMd, float pMd, float tSpd, float pSpd, float pRed);
     void actEscape();
 #ifdef ENEMY_ACT_ESCAPE_TYPE
-    // Declared only where it's used: any extra declaration here moves the
-    // parser's memory, which breaks the float-order knobs in enemy3, enemyz,
-    // enemyB and enemyI (compiler decomp, answers rounds 3-6).
+
     void actEscape(int escType, float escReduce);
 #endif
 #ifdef ENEMY_ACT_MOVE
-    // Declared only where they're used, for the same reason.
-    void actMove(float targetMd, float paramMd, float targetDd, float paramDd, float targetSpd, float paramSpd,
-                 float paramReduce);
+
+    void actMove(float targetMd, float paramMd, float targetDd, float paramDd, float targetSpd, float paramSpd, float paramReduce);
     void actSlide(float tMd, float pMd, float tSpd, float pSpd, float pRed);
 #endif
-};
+}; /* size 0x340 */
 typedef char check_size_ccEnemy[sizeof(ccEnemy) == 0x340 ? 1 : -1];
 
-class ccEnemyWpInfo {  // size 0x60
+class ccEnemyWpInfo {
 public:
     /* 0x00 */ char* dmyName;
     /* 0x04 */ char* objName;
@@ -135,10 +129,10 @@ public:
     /* 0x16 */ unsigned short life;
     /* 0x18 */ unsigned short edgeNum;
     /* 0x20 */ sceVu0FVECTOR pos[4];
-};
+}; /* size 0x60 */
 typedef char check_size_ccEnemyWpInfo[sizeof(ccEnemyWpInfo) == 0x60 ? 1 : -1];
 
-class ccEnemyWeaponCtrl {  // size 0x8
+class ccEnemyWeaponCtrl {
 public:
     /* 0x00 */ int wpNum;
     /* 0x04 */ ccEnemyWeapon* wpTop;
@@ -147,10 +141,10 @@ public:
     ~ccEnemyWeaponCtrl();
     void ctrl(ccEntryObj* lobj);
     void note(ccEntryObj* lobj, ccAnmNote* note);
-};
+}; /* size 0x8 */
 typedef char check_size_ccEnemyWeaponCtrl[sizeof(ccEnemyWeaponCtrl) == 0x8 ? 1 : -1];
 
-class ccEnemyDustInfo {  // size 0x20
+class ccEnemyDustInfo {
 public:
     /* 0x00 */ unsigned char anmNum;
     /* 0x01 */ unsigned char div;
@@ -161,10 +155,10 @@ public:
     /* 0x08 */ float scale;
     /* 0x0C */ float radius;
     /* 0x10 */ sceVu0FVECTOR opos;
-};
+}; /* size 0x20 */
 typedef char check_size_ccEnemyDustInfo[sizeof(ccEnemyDustInfo) == 0x20 ? 1 : -1];
 
-class ccEnemyDustCtrl {  // size 0x8
+class ccEnemyDustCtrl {
 public:
     /* 0x00 */ int dsNum;
     /* 0x04 */ ccEnemyDust* dsTop;
@@ -172,7 +166,7 @@ public:
     ccEnemyDustCtrl(int dn, ccEnemyDustInfo* di, ccEntryObj* op);
     ~ccEnemyDustCtrl();
     void ctrl(ccEntryObj* lobj, int note);
-};
+}; /* size 0x8 */
 typedef char check_size_ccEnemyDustCtrl[sizeof(ccEnemyDustCtrl) == 0x8 ? 1 : -1];
 
 #endif

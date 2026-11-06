@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\source\gmbox.cpp
-// Treasure boxes, breakable objects (barrels, pots, bones, eggs) and virus
-// cores: gimmicks that open, break or burst when hit, some springing a trap.
-
 #include "include_asm.h"
 #include "libvu0.h"
 #include "string.h"
@@ -21,7 +17,7 @@
 #include "system/libccs.h"
 #include "system/libccs2.h"
 
-class ccGimBox : public ccGimmick {  // size 0x1f0
+class ccGimBox : public ccGimmick {
 public:
     /* 0x1E0 */ ccPrimRadiate* boxRadiate;
 
@@ -32,11 +28,9 @@ public:
     unsigned char objectMain();
     unsigned char virusMain();
     unsigned char main();
-};
+}; /* size 0x1f0 */
 typedef char check_size_ccGimBox[sizeof(ccGimBox) == 0x1f0 ? 1 : -1];
 
-// Inline, taking the draw environment first: the game loads it before the
-// alpha. The name is ours.
 inline void SetShadowAlpha(ccDrawEnv* e, float a)
 {
     e->shadowAlpha = ((int)(256.0f * a) + 1) >> 1;
@@ -46,15 +40,12 @@ inline void ResetShadowAlpha(ccDrawEnv* e, int a)
     e->shadowAlpha = a;
 }
 
-// Inline: the game colors the target after smokeCol, as an inline's value.
-// The name is ours.
 inline ccChar* AffectPersonOf(ccChar* c)
 {
     return c->affectPerson;
 }
 
-// The game places the table 8-byte aligned; mwcc aligns objects of 16 bytes
-// and more to 16 unless told otherwise.
+// Retail tables have eight-byte alignment.
 #pragma align(8)
 const char tboxAnimTbl[4][30] = { "ANM_xgbbox00", "ANM_xgbbox01", "ANM_xgbbox02", "ANM_xgbbox03" };
 #pragma align
@@ -249,9 +240,6 @@ void ccGimBox::breakObject()
     }
 }
 
-// Inline: the game computes the damage in a statement of its own (so its
-// arguments aren't loaded as a nested call's: skillID before 1.0f), and its
-// local isn't in the debug info. The name is ours.
 inline void TrapDamage(ccGimBox* g, ccChar* t)
 {
     int d = g->CalcBattleDamage(t, g->skillID, 1.0f, -1);

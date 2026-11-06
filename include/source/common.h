@@ -1,5 +1,3 @@
-// Characters (source/common.cpp). Layouts from the game's DWARF info
-// (docs/dwarf/source/common.h).
 #ifndef COMMON_H
 #define COMMON_H
 
@@ -15,12 +13,11 @@ class ccClump;
 class ccSpcParam;
 class ccStream;
 
-// Character parameters. Generated from the game's DWARF info by
-// tools/dwarf_class.py; each class checks its size.
-class ccCharBaseParam {  // size 0x24
+// Character parameters.
+class ccCharBaseParam {
 public:
-    /* 0x00 */ char *name;
-    /* 0x04 */ char *ccsname;
+    /* 0x00 */ char* name;
+    /* 0x04 */ char* ccsname;
     /* 0x08 */ int type;
     /* 0x0C */ signed short id;
     /* 0x0E */ signed short level;
@@ -28,11 +25,11 @@ public:
     /* 0x14 */ int gold;
     /* 0x18 */ float height;
     /* 0x1C */ float width;
-    /* 0x20 */ void *msg;
-};
+    /* 0x20 */ void* msg;
+}; /* size 0x24 */
 typedef char check_size_ccCharBaseParam[sizeof(ccCharBaseParam) == 0x24 ? 1 : -1];
 
-class ccBattleAbility {  // size 0x10
+class ccBattleAbility {
 public:
     /* 0x00 */ signed short pAtk;
     /* 0x02 */ signed short pDef;
@@ -42,10 +39,10 @@ public:
     /* 0x0A */ signed short mDef;
     /* 0x0C */ signed short mHit;
     /* 0x0E */ signed short mEva;
-};
+}; /* size 0x10 */
 typedef char check_size_ccBattleAbility[sizeof(ccBattleAbility) == 0x10 ? 1 : -1];
 
-class ccAttribute {  // size 0xc
+class ccAttribute {
 public:
     /* 0x00 */ signed short soil;
     /* 0x02 */ signed short water;
@@ -53,25 +50,25 @@ public:
     /* 0x06 */ signed short wind;
     /* 0x08 */ signed short thunder;
     /* 0x0A */ signed short dark;
-};
+}; /* size 0xc */
 typedef char check_size_ccAttribute[sizeof(ccAttribute) == 0xc ? 1 : -1];
 
-class ccTolerance {  // size 0x4
+class ccTolerance {
 public:
     /* 0x00 */ signed short spirit;
     /* 0x02 */ signed short body;
-};
+}; /* size 0x4 */
 typedef char check_size_ccTolerance[sizeof(ccTolerance) == 0x4 ? 1 : -1];
 
-class ccCharParamElement {  // size 0x20
+class ccCharParamElement {
 public:
     /* 0x00 */ ccBattleAbility battleAbility;
     /* 0x10 */ ccAttribute attribute;
     /* 0x1C */ ccTolerance tolerance;
-};
+}; /* size 0x20 */
 typedef char check_size_ccCharParamElement[sizeof(ccCharParamElement) == 0x20 ? 1 : -1];
 
-class ccEquipment {  // size 0xc
+class ccEquipment {
 public:
     /* 0x00 */ signed short head;
     /* 0x02 */ signed short body;
@@ -79,10 +76,10 @@ public:
     /* 0x06 */ signed short leg;
     /* 0x08 */ signed short weapon;
     /* 0x0A */ signed short shield;
-};
+}; /* size 0xc */
 typedef char check_size_ccEquipment[sizeof(ccEquipment) == 0xc ? 1 : -1];
 
-class ccSpcParam {  // size 0xdc
+class ccSpcParam {
 public:
     /* 0x00 */ ccCharBaseParam base;
     /* 0x24 */ signed short maxHP;
@@ -96,10 +93,10 @@ public:
     /* 0xD4 */ float velocity;
     /* 0xD8 */ signed short job;
     /* 0xDA */ signed short friendship;
-};
+}; /* size 0xdc */
 typedef char check_size_ccSpcParam[sizeof(ccSpcParam) == 0xdc ? 1 : -1];
 
-class ccCondition {  // size 0x24
+class ccCondition {
 public:
     /* 0x00 */ signed short dead;
     /* 0x02 */ signed short hold;
@@ -118,15 +115,15 @@ public:
     /* 0x1C */ signed short paralysis;
     /* 0x1E */ signed short speed;
     /* 0x20 */ float speedValue;
-};
+}; /* size 0x24 */
 
-class ccGimmickParam {  // size 0x24
+class ccGimmickParam {
 public:
     /* 0x00 */ ccCharBaseParam base;
-};
+}; /* size 0x24 */
 typedef char check_size_ccGimmickParam[sizeof(ccGimmickParam) == 0x24 ? 1 : -1];
 
-class ccChar {  // size 0xe0
+class ccChar {
 public:
     /* 0x00 */ ccCharBaseParam* base;
     /* 0x04 */ void* personality;
@@ -176,17 +173,15 @@ public:
     void SetBaseParam(ccGimmickParam* b);
     void SetBaseParam(ccNpcParam* b);
 #ifdef CCCHAR_BOSS_PARAM
-    // Only for the boss files (they define CCCHAR_BOSS_PARAM before their
-    // includes): one more declaration here shifts the stale float-order bytes
-    // of knob-tuned files that include this header (gmcircle's main).
+    // Provisional header boundary: extra declarations change MWCC literal ordering.
     void SetBaseParam(ccBossParamData* b, ccBossParam* p);
 #endif
     int Draw();
     int CalcBattleDamage(ccChar* t, int s, float mag, int h);
     void EntryAffect(ccChar* ch, short t, short p0, short p1, short p2);
-};
+}; /* size 0xe0 */
 
-class ccCharHit {  // size 0x50
+class ccCharHit {
 public:
     /* 0x00 */ int hitSW;
     /* 0x04 */ int mask;
@@ -205,7 +200,7 @@ public:
     void HitEnable();
     void HitDisable();
     int CollisionDetection();
-};
+}; /* size 0x50 */
 
 ccGimmickParam* ccGetGimmickParam(int i);
 ccNpcParam* ccGetNpcParam(int i);

@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\source\sobj.cpp
-// Static map models and objects: placed from dummy chunks, drawn when the
-// camera is near.
-
 #include "libvu0.h"
 #include "math.h"
 #include "source/player.h"
@@ -34,7 +30,8 @@ STATICOBJECT::STATICOBJECT(ccStream* ccs, STATIC_OBJ_INFO* info)
     if (info->anmname) {
         anm = new ccAnm;
         anm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(info->anmname, 0), 0);
-    } else {
+    }
+    else {
         clump = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(info->clumpname, 0));
     }
     if (info->posname) {
@@ -76,7 +73,8 @@ STATICOBJECT::STATICOBJECT(ccStream* ccs, STATIC_OBJ_INFO* info, int)
         anm = new ccAnm;
         anm->SetLightEnv((ccAnmOption)1);
         anm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(info->anmname, 0), 0);
-    } else {
+    }
+    else {
         clump = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(info->clumpname, 0));
     }
     if (info->posname) {
@@ -125,7 +123,8 @@ void STATICOBJECT::Draw()
         if (anm) {
             anm->AnimateForward();
             anm->Draw();
-        } else {
+        }
+        else {
             clump->Draw();
         }
     }
@@ -136,7 +135,8 @@ void STATICOBJECT::SetPos(float* p)
     sceVu0CopyVector(pos, p);
     if (anm) {
         anm->SetMatrix_PosRotZYX(pos, rot);
-    } else {
+    }
+    else {
         clump->SetMatrix_PosRotZYX(pos, rot);
     }
 }
@@ -201,7 +201,7 @@ void STATICMODEL::Draw()
     sceVu0UnitMatrix(s->local_world);
     sceVu0TransMatrix(s->local_world, s->local_world, pos);
     s->param.modifier = 0;
-    s->param.local_world = (float (*)[4][4])s->local_world;
+    s->param.local_world = (float(*)[4][4])s->local_world;
     s->param.layer = ccLayer::active;
     s->param.view = s->param.layer->view;
     s->param.env = ccDrawEnv::active;
@@ -230,7 +230,7 @@ void STATICMODEL::DrawWithOutFog()
         sceVu0UnitMatrix(s->local_world);
         sceVu0TransMatrix(s->local_world, s->local_world, pos);
         s->param.modifier = 0;
-        s->param.local_world = (float (*)[4][4])s->local_world;
+        s->param.local_world = (float(*)[4][4])s->local_world;
         s->param.layer = ccLayer::active;
         s->param.view = s->param.layer->view;
         s->param.env = ccDrawEnv::active;

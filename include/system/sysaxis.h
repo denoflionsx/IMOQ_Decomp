@@ -1,5 +1,3 @@
-// Rotation matrices <-> axis and angle (system/sysaxis.cpp). Signatures from
-// the game's DWARF info (docs/dwarf/system/sysaxis.h).
 #ifndef SYSAXIS_H
 #define SYSAXIS_H
 

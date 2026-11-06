@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\system\sprite.cpp
-// 2-D sprites and masks: building and sending their GS packets, including text
-// drawn from the font texture.
-
 #include "cchalt.h"
 #include "include_asm.h"
 #include "libvu0.h"
@@ -31,7 +27,7 @@ struct sceGsMiptbp1 {
     unsigned long v;
 };
 
-class ccSpriteTex {  // size 0x90
+class ccSpriteTex {
 public:
     /* 0x00 */ _sceDmaTag nextTag;
     /* 0x10 */ sceGifTag giftag;
@@ -49,10 +45,10 @@ public:
     /* 0x78 */ long clamp1addr;
     /* 0x80 */ sceGsAlpha alpha1;
     /* 0x88 */ long alpha1addr;
-};
+}; /* size 0x90 */
 typedef char check_size_ccSpriteTex[sizeof(ccSpriteTex) == 0x90 ? 1 : -1];
 
-class ccTexChunk : public ccChunkBasis {  // size 0x48
+class ccTexChunk : public ccChunkBasis {
 public:
     /* 0x08 */ sceGsTex0 tex0;
     /* 0x10 */ sceGsTex1 tex1;
@@ -72,10 +68,10 @@ public:
     /* 0x44 */ unsigned char th;
     /* 0x45 */ unsigned char dupBltData : 1;
     /* 0x45 */ unsigned char dupGrpChunk : 1;
-};
+}; /* size 0x48 */
 typedef char check_size_ccTexChunk[sizeof(ccTexChunk) == 0x48 ? 1 : -1];
 
-class ccClutChunk : public ccChunkBasis {  // size 0x28
+class ccClutChunk : public ccChunkBasis {
 public:
     /* 0x08 */ sceGsTex0 tex0;
     /* 0x10 */ ccBltData* bltData;
@@ -88,7 +84,7 @@ public:
     /* 0x25 */ unsigned char psm;
     /* 0x26 */ unsigned char dupBltData : 1;
     /* 0x26 */ unsigned char dupGrpChunk : 1;
-};
+}; /* size 0x28 */
 typedef char check_size_ccClutChunk[sizeof(ccClutChunk) == 0x28 ? 1 : -1];
 
 extern unsigned long alphaBlendTbl[];
@@ -124,8 +120,7 @@ ccSprite::ccSprite()
     wv = 0;
     wu = 0;
     wi = 1;
-    color[0][0] = color[0][1] = color[1][0] = color[1][1] = color[2][0] = color[2][1] = color[3][0] = color[3][1] =
-        0x80 | ((unsigned long)0x80 << 32);
+    color[0][0] = color[0][1] = color[1][0] = color[1][1] = color[2][0] = color[2][1] = color[3][0] = color[3][1] = 0x80 | ((unsigned long)0x80 << 32);
     transp = 1.0f;
     alphaBlendType = 0;
     layer = 0;
@@ -204,7 +199,6 @@ void ccSprite::SetPrim(int m, int t)
     }
 }
 
-// Puts a packet in front of a layer's list, as in fade.cpp. The name is ours.
 inline void AddPacketFront(ccDrawPacketCtrl* c, _sceDmaTag* head, _sceDmaTag* tail)
 {
     _sceDmaTag* t;
@@ -216,13 +210,13 @@ inline void AddPacketFront(ccDrawPacketCtrl* c, _sceDmaTag* head, _sceDmaTag* ta
         }
         t->next = c->useGrp->dtag0;
         c->useGrp->dtag0 = head;
-    } else {
+    }
+    else {
         c->useGrp->dtag0 = head;
         c->useGrp->dtag1 = tail;
     }
 }
 
-// The sprite's layer, or the active one. The name is ours.
 static inline ccLayer* LayerOf(ccSprite* s)
 {
     ccLayer* l;
@@ -234,8 +228,6 @@ static inline ccLayer* LayerOf(ccSprite* s)
     return l;
 }
 
-// The write position in the sprite's packet, allocating it on first use. The
-// name is ours.
 static inline ccDma* PacketTop(ccSprite* s, ccLayer* l)
 {
     if (!s->packet) {
@@ -250,7 +242,6 @@ static inline ccDma* PacketTop(ccSprite* s, ccLayer* l)
     return (ccDma*)((char*)s->packet + (s->packetNum * s->nreg << 4) + 0xB0);
 }
 
-// Chains the texture setup at the top of the packet. The name is ours.
 static inline void SendTexTag(ccLayer* l, ccDma* t)
 {
     t->ul64[0] = 0x20000008;
@@ -276,7 +267,8 @@ void ccSprite::SendPacket()
                 ((ccDma*)((char*)p + (pn << 4) + 16 - ((nreg + 1) << 4)))->ul64[0] |= 0x8000;
                 p->ul64[0] = (unsigned int)(((unsigned int)(((pn + 1) << 4) + 15) >> 4) + 0x1FFFFFFF);
                 AddPacketFront(&l->packetCtrl, &p->dmaTag, &p->dmaTag);
-            } else {
+            }
+            else {
                 int pn;
 
                 pn = packetNum * nreg;
@@ -306,7 +298,8 @@ void ccSprite::MakePacket(int code, int t)
     str[0] = code;
     if (!t) {
         str[1] = 0;
-    } else {
+    }
+    else {
         str[1] = -1;
     }
     MakePacketStr(str, t);
@@ -355,7 +348,7 @@ struct S {
 typedef char check_size_S[sizeof(S) == 0x230 ? 1 : -1];
 
 #ifdef NON_MATCHING
-// Saved registers differ (the game has p, s and l in s1, s2 and s3).
+
 void ccSprite::MakePacketStr(char* str, int t)
 {
     ccLayer* l;
@@ -410,7 +403,8 @@ void ccSprite::MakePacketStr(char* str, int t)
         s->bvf[0][1] = s->dv[1];
         s->bvf[1][0] = dx;
         s->bvf[1][1] = dy;
-    } else {
+    }
+    else {
         s->dv[0] = dx + cx;
         s->dv[1] = dy + cy;
         s->dv[2] = 0.0f;
@@ -478,7 +472,8 @@ void ccSprite::MakePacketStr(char* str, int t)
                 goto advance;
             }
             s->cdi -= 32;
-        } else {
+        }
+        else {
             if (s->cdi == 0xFF) {
                 break;
             }
@@ -494,7 +489,8 @@ void ccSprite::MakePacketStr(char* str, int t)
                 s->dv[1] = s->bvf[0][1];
                 dx = s->bvf[1][0] + s->nyv[0];
                 dy = s->bvf[1][1] + s->nyv[1];
-            } else {
+            }
+            else {
                 s->dvi[0] = s->bvi;
                 s->dvi[1] += s->svi[1];
                 dx = s->bvf[1][0];
@@ -513,7 +509,8 @@ void ccSprite::MakePacketStr(char* str, int t)
                 if (ctrl & 2) {
                     s->dv[0] += l->view->layer_screen[0][0];
                     s->dv[1] += l->view->layer_screen[1][1];
-                } else {
+                }
+                else {
                     s->dvi[0] = s->dvi[0] + l->view->layer_screen[0][0];
                     s->dvi[1] = s->dvi[1] + l->view->layer_screen[1][1];
                 }
@@ -521,12 +518,14 @@ void ccSprite::MakePacketStr(char* str, int t)
                 s->rgba02.ul128 = s->srgba02.ul128;
                 s->rgba03.ul128 = s->srgba03.ul128;
                 s->rgba04.ul128 = s->srgba04.ul128;
-            } else {
+            }
+            else {
                 if (ctrl & 0x10) {
                     if (ctrl & 2) {
                         s->dv[0] -= l->view->layer_screen[0][0];
                         s->dv[1] -= l->view->layer_screen[1][1];
-                    } else {
+                    }
+                    else {
                         s->dvi[0] = s->dvi[0] - l->view->layer_screen[0][0];
                         s->dvi[1] = s->dvi[1] - l->view->layer_screen[1][1];
                     }
@@ -614,7 +613,8 @@ void ccSprite::MakePacketStr(char* str, int t)
                     if (s->rlim >= 4) {
                         continue;
                     }
-                } else {
+                }
+                else {
                     if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x8E00 || s->dvi[1] + s->svi[1] < 0x7200) {
                         continue;
                     }
@@ -681,7 +681,8 @@ void ccSprite::MakePacketStr(char* str, int t)
                 }
                 packetNum++;
                 p += nreg + 1;
-            } else {
+            }
+            else {
                 if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x8E00 || s->dvi[1] + s->svi[1] < 0x7200) {
                     continue;
                 }
@@ -716,7 +717,8 @@ void ccSprite::MakePacketStr(char* str, int t)
                     p[3].ul128 = s->v01.ul128;
                     p[4].ul128 = s->t02.ul128;
                     p[5].ul128 = s->v02.ul128;
-                } else {
+                }
+                else {
                     p[0].ul128 = s->rgba01.ul128;
                     p[1].ul128 = s->v01.ul128;
                     p[2].ul128 = s->v02.ul128;
@@ -731,7 +733,8 @@ void ccSprite::MakePacketStr(char* str, int t)
             s->dv[1] += s->nxv[1];
             dx += s->nxv[0];
             dy += s->nxv[1];
-        } else {
+        }
+        else {
             s->dvi[0] += s->svi[0];
             dx += sx;
         }
@@ -742,7 +745,7 @@ ret:
     return;
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/system/sprite/MakePacketStr__8ccSpriteFPci.s")
+INCLUDE_ASM("asm/main/nonmatchings/system/sprite", MakePacketStr__8ccSpriteFPci);
 #endif
 
 void ccSprite::SetTag(ccSpriteTex* t)
@@ -778,7 +781,6 @@ void ccSprite::CopyTex(ccSprite* m)
     tex1 = m->tex1;
 }
 
-// Sends a texture's pixels if they aren't resident. The names are ours.
 static inline void LoadBlt(ccBltData* d, ccLayer* l, int num)
 {
     if (~d->flag & 2) {
@@ -805,12 +807,12 @@ void ccSprite::Trans()
         if (clutChunk && clutChunk->bltData) {
             LoadClut(clutChunk->bltData, l);
         }
-    } else if (bltGrp) {
+    }
+    else if (bltGrp) {
         bltGrp->AddLoadImageDL(l);
     }
 }
 
-// The clut chunk behind an index, if it holds one. The names are ours.
 static inline ccClutChunk* CheckClut(ccClutChunk* c)
 {
     if (c == 0 || c == (ccClutChunk*)4) {
@@ -835,7 +837,7 @@ static inline unsigned long Tex0Of(ccTexChunk* tc)
 }
 
 #ifdef NON_MATCHING
-// The game keeps the clut index in a2 and reads the chunk through it each time.
+
 void ccSprite::SetTex(char* ccs, char* chunk, int tr)
 {
     ccStream* ccsc;
@@ -849,11 +851,13 @@ void ccSprite::SetTex(char* ccs, char* chunk, int tr)
         cc = ClutOf(tc->clutIndex);
         if (cc) {
             *(unsigned long*)&tex0 = *(unsigned long*)&cc->tex0 | Tex0Of(tc);
-        } else {
+        }
+        else {
             *(unsigned long*)&tex0 = Tex0Of(tc);
         }
         tex1 = tc->tex1;
-    } else {
+    }
+    else {
         *(unsigned long*)&tex0 = 0;
         *(unsigned long*)&tex1 = 0;
     }
@@ -863,7 +867,7 @@ void ccSprite::SetTex(char* ccs, char* chunk, int tr)
     }
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/system/sprite/SetTex__8ccSpriteFPcPci.s")
+INCLUDE_ASM("asm/main/nonmatchings/system/sprite", SetTex__8ccSpriteFPcPci);
 #endif
 
 ccMask::ccMask(int m, int ms)
@@ -883,10 +887,6 @@ ccMask::~ccMask()
     }
 }
 
-// SendPacketS's own copy of PacketTop. Its result is discarded through
-// (void), which keeps the branches (the ctrl test) but drops the address
-// arithmetic, as in the game. The failed allocation jumps to the shared
-// return 0. The name is ours.
 static inline ccDma* PacketTopS(ccSprite* s, ccLayer* l)
 {
     if (!s->packet) {
@@ -895,14 +895,11 @@ static inline ccDma* PacketTopS(ccSprite* s, ccLayer* l)
             goto fail;
         }
     }
-    return (s->ctrl & 8) ? (ccDma*)((char*)s->packet + (s->packetNum * (s->nreg + 1) << 4) + 0xA0)
-                         : (ccDma*)((char*)s->packet + (s->packetNum * s->nreg << 4) + 0xB0);
+    return (s->ctrl & 8) ? (ccDma*)((char*)s->packet + (s->packetNum * (s->nreg + 1) << 4) + 0xA0) : (ccDma*)((char*)s->packet + (s->packetNum * s->nreg << 4) + 0xB0);
 fail:
     return 0;
 }
 
-// Through the inline's parameter, msp is loaded once even with common
-// subexpressions off. The name is ours.
 static inline void SendIf(ccSprite* p)
 {
     if (p) {
@@ -910,8 +907,7 @@ static inline void SendIf(ccSprite* p)
     }
 }
 
-// Common subexpressions off: the game reloads packet after storing it and
-// keeps no saved &packet.
+// Common subexpressions are disabled to preserve packet reloads.
 #pragma opt_common_subs off
 void ccMask::SendPacketS()
 {
@@ -923,8 +919,6 @@ void ccMask::SendPacketS()
 }
 #pragma opt_common_subs reset
 
-// Pointer-first setters: the game evaluates the values before the sprite
-// pointer. The names are ours.
 static inline void SetTexSize(ccSprite* s, int u, int v)
 {
     s->su = u;
@@ -951,8 +945,7 @@ static inline void SetCenterOf(ccSprite* s, float x, float y)
 
 static inline unsigned long ColorOf(ccSprite* s)
 {
-    return (s->color[0][0] & 0xFF) | ((s->color[0][0] & 0xFF00000000) >> 24) | ((s->color[0][1] & 0xFF) << 16) |
-           ((s->color[0][1] & 0xFF00000000) >> 8);
+    return (s->color[0][0] & 0xFF) | ((s->color[0][0] & 0xFF00000000) >> 24) | ((s->color[0][1] & 0xFF) << 16) | ((s->color[0][1] & 0xFF00000000) >> 8);
 }
 
 static inline void SetColorOf(ccSprite* s, unsigned long col)
@@ -971,13 +964,14 @@ static inline void SetCtrl(ccSprite* s, int on, int bit)
 {
     if (on) {
         s->ctrl |= bit;
-    } else {
+    }
+    else {
         s->ctrl &= ~bit;
     }
 }
 
 #ifdef NON_MATCHING
-// v0 and v1 are swapped in the first few statements.
+
 void ccMask::MakePacketS(int code, int t)
 {
     CopyTexTo(msp, this);
@@ -997,5 +991,5 @@ void ccMask::MakePacketS(int code, int t)
     msp->MakePacket(code, t);
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/system/sprite/MakePacketS__6ccMaskFii.s")
+INCLUDE_ASM("asm/main/nonmatchings/system/sprite", MakePacketS__6ccMaskFii);
 #endif

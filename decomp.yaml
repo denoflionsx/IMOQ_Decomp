@@ -1,0 +1,59 @@
+name: .hack//Infection
+platform: ps2
+versions:
+- name: us-main
+  fullname: USA SLUS_202.67
+  paths:
+    target: iso/SLUS_202.67.rom
+    build_dir: build/
+    map: build/SLUS_202.67.map
+    compiled_target: build/SLUS_202.67.rom
+    elf: build/SLUS_202.67.elf
+    expected_dir: expected/
+    asm: asm/main
+    nonmatchings: asm/main/nonmatchings
+- name: us-gcmn
+  fullname: USA GCMN.PRG
+  paths:
+    target: iso/GCMN.PRG
+    build_dir: build/
+    map: build/GCMN.PRG.map
+    compiled_target: build/GCMN.PRG.rom
+    elf: build/GCMN.PRG.elf
+    expected_dir: expected/
+    asm: asm/gcmn
+    nonmatchings: asm/gcmn/nonmatchings
+- name: us-demo
+  fullname: USA DEMO.PRG
+  paths:
+    target: iso/DEMO.PRG
+    build_dir: build/
+    map: build/DEMO.PRG.map
+    compiled_target: build/DEMO.PRG.rom
+    elf: build/DEMO.PRG.elf
+    expected_dir: expected/
+    asm: asm/demo
+    nonmatchings: asm/demo/nonmatchings
+- name: us-desktop
+  fullname: USA DESKTOP.PRG
+  paths:
+    target: iso/DESKTOP.PRG
+    build_dir: build/
+    map: build/DESKTOP.PRG.map
+    compiled_target: build/DESKTOP.PRG.rom
+    elf: build/DESKTOP.PRG.elf
+    expected_dir: expected/
+    asm: asm/desktop
+    nonmatchings: asm/desktop/nonmatchings
+- name: us-toppage
+  fullname: USA TOPPAGE.PRG
+  paths:
+    target: iso/TOPPAGE.PRG
+    build_dir: build/
+    map: build/TOPPAGE.PRG.map
+    compiled_target: build/TOPPAGE.PRG.rom
+    elf: build/TOPPAGE.PRG.elf
+    expected_dir: expected/
+    asm: asm/toppage
+    nonmatchings: asm/toppage/nonmatchings
+tools: {}

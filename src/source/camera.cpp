@@ -1,9 +1,4 @@
-// D:\usr\RpgUS\prog\source\camera.cpp
-// The game camera: following the player, reset, obstacle avoidance and shaking.
-//
-// cameraInit, cameraPosCalc and cameraSetEyeLevel show no global optimization in
-// the game (ccSys reloaded at every statement, nothing shared). The pragmas around
-// them reproduce that; what switched it off in the original isn't known.
+// The original optimizer settings for cameraInit, cameraPosCalc and cameraSetEyeLevel are unconfirmed.
 
 #include "include_asm.h"
 #include "libvu0.h"
@@ -24,17 +19,17 @@
 #include "system/system.h"
 #include "system/thread.h"
 
-class camShockForce {  // size 0x8
+class camShockForce {
 public:
     /* 0x00 */ int power : 4;
     /* 0x00 */ int cycle : 4;
     /* 0x01 */ int rot : 4;
     /* 0x02 */ signed short time;
     /* 0x04 */ signed short dirc;
-};
+}; /* size 0x8 */
 typedef char check_size_camShockForce[sizeof(camShockForce) == 0x8 ? 1 : -1];
 
-class STPOS {  // size 0x40
+class STPOS {
 public:
     /* 0x00 */ float type;
     /* 0x04 */ float xp;
@@ -43,7 +38,7 @@ public:
     /* 0x10 */ float rot_z;
     /* 0x20 */ sceVu0FVECTOR pos;
     /* 0x30 */ sceVu0FVECTOR dirc;
-};
+}; /* size 0x40 */
 typedef char check_size_STPOS[sizeof(STPOS) == 0x40 ? 1 : -1];
 
 extern STPOS StartPos[];
@@ -61,7 +56,7 @@ CAMERA* cameraList[4] = { &tcam, &tcam, &bcam, &ecam };
 int camCtrlType = 1;
 int camRevLR = 1;
 
-// The game has each short .sbss variable on a 4-byte boundary.
+// Retail .sbss shorts are four-byte aligned.
 CAMERA* activeCamPtr;
 short memDircZ __attribute__((aligned(4)));
 short camResetFlag __attribute__((aligned(4)));
@@ -85,8 +80,7 @@ sceVu0FVECTOR vibrateOffset;
 sceVu0FMATRIX vibrateMatrix;
 
 #ifdef NON_MATCHING
-// new ccCam tests v0 and copies it to s1 only inside the branch, which shifts the
-// registers of everything after it. No constructor shape tried gives that.
+
 void ccThCamera(void* data)
 {
     int i;
@@ -121,7 +115,7 @@ void ccThCamera(void* data)
     }
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/camera/ccThCamera__FPv.s")
+INCLUDE_ASM("asm/main/nonmatchings/source/camera", ccThCamera__FPv);
 #endif
 
 void ccThCameraDelete(void*)
@@ -132,7 +126,7 @@ void ccThCameraDelete(void*)
 }
 
 #ifdef NON_MATCHING
-// game and its fields load into each other's registers in the first test.
+
 #pragma global_optimizer off
 void cameraInit(int type)
 {
@@ -149,7 +143,8 @@ void cameraInit(int type)
     case 0:
         if (saveData->cameraMode) {
             tcam.type = saveData->cameraMode;
-        } else {
+        }
+        else {
             tcam.type = 3;
         }
     case 1:
@@ -183,7 +178,7 @@ void cameraInit(int type)
 }
 #pragma global_optimizer reset
 #else
-INCLUDE_ASM("asm/nonmatchings/source/camera/cameraInit__Fi.s")
+INCLUDE_ASM("asm/main/nonmatchings/source/camera", cameraInit__Fi);
 #endif
 
 int checkCameraID()
@@ -197,7 +192,7 @@ int checkCameraType()
 }
 
 #ifdef NON_MATCHING
-// The game loads 970.0f before dist and 0.25f in the easing near the end.
+
 void cameraMain()
 {
     sceVu0FVECTOR t;
@@ -227,7 +222,8 @@ void cameraMain()
     }
     if ((camCtrlType == 0 && (ccSys->pad[0].push & 4)) || (camCtrlType == 1 && (ccSys->pad[0].push & 2))) {
         check = 1;
-    } else {
+    }
+    else {
         check = 0;
     }
     if (check && camID != 3 && camID != 2 && activeCamPtr->type == 3 && !camResetFlag && plw.pw) {
@@ -245,14 +241,16 @@ reset:
         if (abs(dv) > 0x5000) {
             if (dv > 0) {
                 dv = 0x5000;
-            } else {
+            }
+            else {
                 dv = -0x5000;
             }
         }
         if (abs(dv) <= 127) {
             if (dv > 0) {
                 dv = 0x80;
-            } else {
+            }
+            else {
                 dv = -0x80;
             }
         }
@@ -277,7 +275,7 @@ reset:
     cameraShockAbsorber();
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/camera/cameraMain__Fv.s")
+INCLUDE_ASM("asm/main/nonmatchings/source/camera", cameraMain__Fv);
 #endif
 
 void setCameraCtrlType(int n)
@@ -318,7 +316,6 @@ int checkCameraCtrlType()
     return cameraControlType;
 }
 
-// The game loads the camera before the view. The name is ours.
 static inline void SetSysView(ccCam* c)
 {
     sysLayer.view->SetView(*c, 0);
@@ -347,14 +344,16 @@ void cameraSet()
         dd = sqrtf(sceVu0InnerProduct(vd, vd));
         if (dd < 280.0f) {
             dd = dd / 280.0f;
-        } else {
+        }
+        else {
             dd = 1.0f;
         }
         sceVu0AddVector(cp, activeCamPtr->pos, vo);
         sceVu0AddVector(vp, activeCamPtr->view, vo);
         sceVu0ScaleVector(vo, vo, dd);
         sceVu0AddVector(vp, vp, vo);
-    } else {
+    }
+    else {
         sceVu0CopyVector(cp, activeCamPtr->pos);
         sceVu0CopyVector(vp, activeCamPtr->view);
     }
@@ -399,7 +398,8 @@ void cameraGetRot(float* rot, int id)
 
     if (id == 1) {
         sceVu0CopyVector(rot, cameraList[1]->rot);
-    } else {
+    }
+    else {
         cam = cameraList[id];
         sceVu0SubVector(t, cam->view, cam->pos);
         t[2] = 0.0f;
@@ -415,7 +415,8 @@ void cameraGetRot2(float* rot, int id)
 
     if (id == 1) {
         sceVu0CopyVector(rot, cameraList[1]->rot3);
-    } else {
+    }
+    else {
         cam = cameraList[id];
         sceVu0SubVector(t, cam->view, cam->pos);
         t[2] = 0.0f;
@@ -488,18 +489,21 @@ void cameraPosCalc(float* target, CAMERA* cam)
                 if (!camRevLR) {
                     pow = -pow;
                 }
-            } else {
+            }
+            else {
                 if (ccSys->pad[0].direct & 8) {
                     if (ccSys->pad[0].pow[9] > 10) {
                         pow = (ccSys->pad[0].pow[9] - 10) * 2 + 0x180;
-                    } else if (!ccSys->pad[0].pow[9]) {
+                    }
+                    else if (!ccSys->pad[0].pow[9]) {
                         pow = 500;
                     }
                 }
                 if (ccSys->pad[0].direct & 4) {
                     if (ccSys->pad[0].pow[8] > 10) {
                         pow = -0x180 - (ccSys->pad[0].pow[8] - 10) * 2;
-                    } else if (!ccSys->pad[0].pow[8]) {
+                    }
+                    else if (!ccSys->pad[0].pow[8]) {
                         pow = -500;
                     }
                 }
@@ -509,7 +513,8 @@ void cameraPosCalc(float* target, CAMERA* cam)
             }
             cam->deg[0] += pow;
             cam->deg[1] = 0x5E8;
-        } else {
+        }
+        else {
             short pow;
 
             pow = 2.0f * sinf(ccSys->pad[0].dircR) * ccSys->pad[0].powR;
@@ -594,14 +599,16 @@ void cameraSetEyeLevel(float* pos, float* rot)
                 if (ccSys->pad[0].direct & 8) {
                     if (ccSys->pad[0].pow[9] > 10) {
                         pow = -384.0 - 1.5 * (ccSys->pad[0].pow[9] - 10);
-                    } else if (!ccSys->pad[0].pow[9]) {
+                    }
+                    else if (!ccSys->pad[0].pow[9]) {
                         pow = -500;
                     }
                 }
                 if (ccSys->pad[0].direct & 4) {
                     if (ccSys->pad[0].pow[8] > 10) {
                         pow = 384.0 + 1.5 * (ccSys->pad[0].pow[8] - 10);
-                    } else if (!ccSys->pad[0].pow[8]) {
+                    }
+                    else if (!ccSys->pad[0].pow[8]) {
                         pow = 500;
                     }
                 }
@@ -707,7 +714,8 @@ static void avoidObstacle(float* np, float* tp, float* cp, CAMERA* cam)
             check[2] = 50.0f + mp[2];
             goto hit;
         }
-    } else {
+    }
+    else {
         sceVu0CopyVector(check, cp);
         check[3] = 1.0f;
         ccTransPosW2M(mp, check);
@@ -723,8 +731,6 @@ hit:
     sceVu0CopyVector(np, check);
 }
 
-// The game keeps the camera pointer and one angle in saved registers. The name
-// is ours.
 static inline void SetCamAngle(CAMERA* c, float dist, short d0, short d1)
 {
     c->deg[0] = d0;
@@ -753,8 +759,7 @@ void cameraParamChange(float* view, float* pos)
 }
 
 #ifdef NON_MATCHING
-// The game keeps t in a register (never folded to -1), and that moves every
-// register in the function.
+
 void cameraShockAbsorber()
 {
     int i;
@@ -811,7 +816,7 @@ void cameraShockAbsorber()
     }
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/camera/cameraShockAbsorber__Fv.s")
+INCLUDE_ASM("asm/main/nonmatchings/source/camera", cameraShockAbsorber__Fv);
 #endif
 
 void cameraShake(int power, int cycle, int time, int dirc)
@@ -881,7 +886,8 @@ float checkCameraDistModValue()
             pow = 30.0f;
             if (ccSys->pad[0].pow[9] > 128) {
                 pow += 0.75f * (ccSys->pad[0].pow[9] - 128);
-            } else if (!ccSys->pad[0].pow[9]) {
+            }
+            else if (!ccSys->pad[0].pow[9]) {
                 pow += 95.25f;
             }
             value = -pow;
@@ -892,19 +898,22 @@ float checkCameraDistModValue()
             pow = 30.0f;
             if (ccSys->pad[0].pow[11] > 128) {
                 pow += 0.75f * (ccSys->pad[0].pow[11] - 128);
-            } else if (!ccSys->pad[0].pow[11]) {
+            }
+            else if (!ccSys->pad[0].pow[11]) {
                 pow += 95.25f;
             }
             value = pow;
         }
-    } else {
+    }
+    else {
         float powUD;
 
         powUD = cosf(ccSys->pad[0].dircR) * ccSys->pad[0].powR;
         if (fabs(powUD) > 64.0) {
             if (powUD > 0.0f) {
                 powUD -= 32.0f;
-            } else {
+            }
+            else {
                 powUD += 32.0f;
             }
             powUD *= 0.4f;
@@ -942,7 +951,8 @@ void cameraSoftResetParam(short dz, short dx, float dist)
     }
     if (camCtrlType) {
         dx = 0x5E8;
-    } else {
+    }
+    else {
         if (dx < 0x7FFF && dx > 0x1FFF) {
             dx = 0x1FFF;
         }

@@ -1,13 +1,9 @@
-// D:\usr\RpgUS\prog\source\enemyV.cpp
-// Enemy type V (five types, seven weapon sets): a ccEnemy with weapon trails and
-// dust.
-
 #include "include_asm.h"
 #include "source/calc.h"
 #include "source/enemy.h"
 #include "system/libccs2.h"
 
-class ccEnemyV : public ccEnemy {  // size 0x350
+class ccEnemyV : public ccEnemy {
 public:
     /* 0x340 */ ccEnemyWeaponCtrl* wc;
     /* 0x344 */ ccEnemyDustCtrl* dc;
@@ -17,108 +13,37 @@ public:
     void action();
     void exclusive();
     void note(ccAnmNote* note);
-};
+}; /* size 0x350 */
 typedef char check_size_ccEnemyV[sizeof(ccEnemyV) == 0x350 ? 1 : -1];
 
 char evx1AnmTbl[11][30] = {
-    "ANM_evx1atc0",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "ANM_evx1nut0",
-    "ANM_evx1mov0",
-    "ANM_evx1dmg0",
-    "ANM_evx1dmg0",
-    "ANM_evx1dwn0",
+    "ANM_evx1atc0", "", "", "", "", "", "ANM_evx1nut0", "ANM_evx1mov0", "ANM_evx1dmg0", "ANM_evx1dmg0", "ANM_evx1dwn0",
 };
 
 char evm1AnmTbl[11][30] = {
-    "ANM_evm1atc0",
-    "",
-    "ANM_evm1mag0",
-    "ANM_evm1mag0",
-    "",
-    "",
-    "ANM_evm1nut0",
-    "ANM_evm1mov0",
-    "ANM_evm1dmg0",
-    "ANM_evm1dmg1",
-    "ANM_evm1dwn0",
+    "ANM_evm1atc0", "", "ANM_evm1mag0", "ANM_evm1mag0", "", "", "ANM_evm1nut0", "ANM_evm1mov0", "ANM_evm1dmg0", "ANM_evm1dmg1", "ANM_evm1dwn0",
 };
 
 char evb1AnmTbl[11][30] = {
-    "ANM_evb1atc0",
-    "",
-    "ANM_evb1mag0",
-    "ANM_evb1mag0",
-    "",
-    "",
-    "ANM_evb1nut0",
-    "ANM_evb1nut0",
-    "ANM_evb1dmg0",
-    "ANM_evb1dmg0",
-    "ANM_evb1dwn0",
+    "ANM_evb1atc0", "", "ANM_evb1mag0", "ANM_evb1mag0", "", "", "ANM_evb1nut0", "ANM_evb1nut0", "ANM_evb1dmg0", "ANM_evb1dmg0", "ANM_evb1dwn0",
 };
 
 char evbaAnmTbl[11][30] = {
-    "ANM_evbaatc0",
-    "",
-    "ANM_evbamag0",
-    "ANM_evbamag0",
-    "",
-    "",
-    "ANM_evbanut0",
-    "ANM_evbanut0",
-    "ANM_evbadmg0",
-    "ANM_evbadmg0",
-    "ANM_evbadwn0",
+    "ANM_evbaatc0", "", "ANM_evbamag0", "ANM_evbamag0", "", "", "ANM_evbanut0", "ANM_evbanut0", "ANM_evbadmg0", "ANM_evbadmg0", "ANM_evbadwn0",
 };
 
 char evbbAnmTbl[11][30] = {
-    "ANM_evbbatc0",
-    "",
-    "ANM_evbbmag0",
-    "ANM_evbbmag0",
-    "",
-    "",
-    "ANM_evbbnut0",
-    "ANM_evbbnut0",
-    "ANM_evbbdmg0",
-    "ANM_evbbdmg0",
-    "ANM_evbbdwn0",
+    "ANM_evbbatc0", "", "ANM_evbbmag0", "ANM_evbbmag0", "", "", "ANM_evbbnut0", "ANM_evbbnut0", "ANM_evbbdmg0", "ANM_evbbdmg0", "ANM_evbbdwn0",
 };
 
 char evr1AnmTbl[11][30] = {
-    "ANM_evr1atc0",
-    "ANM_evr1atc1",
-    "ANM_evr1mag0",
-    "ANM_evr1mag0",
-    "",
-    "",
-    "ANM_evr1nut0",
-    "ANM_evr1mov0",
-    "ANM_evr1dmg0",
-    "ANM_evr1dmg1",
-    "ANM_evr1dwn0",
+    "ANM_evr1atc0", "ANM_evr1atc1", "ANM_evr1mag0", "ANM_evr1mag0", "", "", "ANM_evr1nut0", "ANM_evr1mov0", "ANM_evr1dmg0", "ANM_evr1dmg1", "ANM_evr1dwn0",
 };
 
 char evg1AnmTbl[11][30] = {
-    "ANM_evg1atc0",
-    "ANM_evg1atc1",
-    "ANM_evg1mag0",
-    "ANM_evg1mag0",
-    "",
-    "",
-    "ANM_evg1nut0",
-    "ANM_evg1mov0",
-    "ANM_evg1dmg0",
-    "ANM_evg1dmg1",
-    "ANM_evg1dwn0",
+    "ANM_evg1atc0", "ANM_evg1atc1", "ANM_evg1mag0", "ANM_evg1mag0", "", "", "ANM_evg1nut0", "ANM_evg1mov0", "ANM_evg1dmg0", "ANM_evg1dmg1", "ANM_evg1dwn0",
 };
 
-// Not in the debug info.
 static ccEnemyWpInfo evx1WpInfo[1] = {
     { "", "OBJ_evx1body", 0x1992, 1.0f, 0.0f, 0, 1, 1, { { 0.0f, -200.0f, 0.0f, 1.0f } } },
 };
@@ -158,17 +83,39 @@ static ccEnemyWpInfo evr1WpInfo[3] = {
 
 static ccEnemyWpInfo evg1WpInfo[5] = {
     { "", "OBJ_t0 head", 0x92, 1.0f, 0.0f, 0, 1, 1, { { 130.0f, 0.0f, 0.0f, 1.0f } } },
-    { "", "OBJ_t0 tail", 0x15E, 1.0f, -1.0f, 2, 24, 4, { { 0.0f, 0.0f, 0.0f, 1.0f }, { 60.0f, -10.0f, 0.0f, 1.0f }, { 120.0f, -30.0f, 0.0f, 1.0f }, { 150.0f, -80.0f, 0.0f, 1.0f } } },
+    { "",
+      "OBJ_t0 tail",
+      0x15E,
+      1.0f,
+      -1.0f,
+      2,
+      24,
+      4,
+      { { 0.0f, 0.0f, 0.0f, 1.0f }, { 60.0f, -10.0f, 0.0f, 1.0f }, { 120.0f, -30.0f, 0.0f, 1.0f }, { 150.0f, -80.0f, 0.0f, 1.0f } } },
     { "", "OBJ_dummy22", 0x652, 1.5f, 0.0f, 0, 24, 1, { { 0.0f, 0.0f, 0.0f, 1.0f } } },
-    { "", "OBJ_dummy01", 0x63E, 1.5f, -1.0f, 2, 24, 4, { { -80.0f, 0.0f, 0.0f, 1.0f }, { -40.0f, 0.0f, 0.0f, 1.0f }, { -10.0f, 0.0f, 0.0f, 1.0f }, { 10.0f, 0.0f, 0.0f, 1.0f } } },
-    { "", "OBJ_dummy06", 0x63E, 1.5f, -1.0f, 2, 24, 4, { { -80.0f, 0.0f, 0.0f, 1.0f }, { -40.0f, 0.0f, 0.0f, 1.0f }, { -10.0f, 0.0f, 0.0f, 1.0f }, { 10.0f, 0.0f, 0.0f, 1.0f } } },
+    { "",
+      "OBJ_dummy01",
+      0x63E,
+      1.5f,
+      -1.0f,
+      2,
+      24,
+      4,
+      { { -80.0f, 0.0f, 0.0f, 1.0f }, { -40.0f, 0.0f, 0.0f, 1.0f }, { -10.0f, 0.0f, 0.0f, 1.0f }, { 10.0f, 0.0f, 0.0f, 1.0f } } },
+    { "",
+      "OBJ_dummy06",
+      0x63E,
+      1.5f,
+      -1.0f,
+      2,
+      24,
+      4,
+      { { -80.0f, 0.0f, 0.0f, 1.0f }, { -40.0f, 0.0f, 0.0f, 1.0f }, { -10.0f, 0.0f, 0.0f, 1.0f }, { 10.0f, 0.0f, 0.0f, 1.0f } } },
 };
 
 static ccEnemyDustInfo evm1DustInfo[5] = {
-    { 10, 8, 30, 8, 20, 28, 3.0f, 0.0f, { 100.0f, 100.0f, 0.0f, 1.0f } },
-    { 7, 4, 10, 9, 0, 90, 2.8f, 30.0f, { 0.0f, -50.0f, 0.0f, 1.0f } },
-    { 6, 3, 10, 9, 0, 90, 2.8f, 30.0f, { 0.0f, -30.0f, 0.0f, 1.0f } },
-    { 0, 3, 10, 9, 0, 60, 2.8f, 30.0f, { 0.0f, -30.0f, 0.0f, 1.0f } },
+    { 10, 8, 30, 8, 20, 28, 3.0f, 0.0f, { 100.0f, 100.0f, 0.0f, 1.0f } }, { 7, 4, 10, 9, 0, 90, 2.8f, 30.0f, { 0.0f, -50.0f, 0.0f, 1.0f } },
+    { 6, 3, 10, 9, 0, 90, 2.8f, 30.0f, { 0.0f, -30.0f, 0.0f, 1.0f } },    { 0, 3, 10, 9, 0, 60, 2.8f, 30.0f, { 0.0f, -30.0f, 0.0f, 1.0f } },
     { 2, 3, 10, 9, 0, 90, 2.8f, 30.0f, { 0.0f, -30.0f, 0.0f, 1.0f } },
 };
 
@@ -294,8 +241,7 @@ void ccEnemyV::think()
 }
 
 #ifdef NON_MATCHING
-// Matches except for the float arguments' load order: mwcc's stale
-// "contains a call" bytes.
+
 void ccEnemyV::action()
 {
     switch (actNum) {
@@ -305,8 +251,10 @@ void ccEnemyV::action()
         }
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
-        } else {
-            typedef int zzT5_0; ccSetDist(&speed, 0.0f, 0.3f);
+        }
+        else {
+            typedef int zzT5_0;
+            ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
     case 2:
@@ -321,14 +269,37 @@ void ccEnemyV::action()
             actFollow(targetDirc, 0.05f, 0.5f * maxSpd, 0.06f, 1.0f);
             break;
         case 2:
-            struct zzS4_0 { int a; }; typedef int zzT4_1; actFollow(targetDirc, 0.005f, 0.5f * maxSpd, 0.06f, 2.0f);
+            struct zzS4_0 {
+                int a;
+            };
+            typedef int zzT4_1;
+            actFollow(targetDirc, 0.005f, 0.5f * maxSpd, 0.06f, 2.0f);
             break;
         case 1:
         case 4:
-            enum { zzE3_0 = 1 }; enum { zzE3_1 = 1 }; enum { zzE3_2 = 1 }; {} struct zzS3_3 { int a; }; actFollow(targetDirc, 0.02f, 0.5f * maxSpd, 0.06f, 1.5f);
+            enum {
+                zzE3_0 = 1
+            };
+            enum {
+                zzE3_1 = 1
+            };
+            enum {
+                zzE3_2 = 1
+            };
+            {
+            }
+            struct zzS3_3 {
+                int a;
+            };
+            actFollow(targetDirc, 0.02f, 0.5f * maxSpd, 0.06f, 1.5f);
             break;
         case 3:
-            struct zzS2_0 { int a; }; typedef int zzT2_1; typedef int zzT2_2; actFollow(targetDirc, 0.005f, 0.5f * maxSpd, 0.03f, 0.8f);
+            struct zzS2_0 {
+                int a;
+            };
+            typedef int zzT2_1;
+            typedef int zzT2_2;
+            actFollow(targetDirc, 0.005f, 0.5f * maxSpd, 0.03f, 0.8f);
             break;
         }
         break;
@@ -337,7 +308,10 @@ void ccEnemyV::action()
             anmNum = 7;
         }
         if (targetFlag) {
-            struct zzS1_0 { int a; }; actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
+            struct zzS1_0 {
+                int a;
+            };
+            actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
         }
         break;
     case 1:
@@ -356,15 +330,18 @@ void ccEnemyV::action()
         break;
     case 5:
         if (targetFlag) {
-            typedef int zzT0_0; actFollow(targetDirc, 0.08f, 0.0f, 0.2f, 0.0f);
-        } else {
+            typedef int zzT0_0;
+            actFollow(targetDirc, 0.08f, 0.0f, 0.2f, 0.0f);
+        }
+        else {
             ccSetDist(&speed, 0.0f, 0.2f);
         }
         break;
     case 6:
         if (actCnt == 0) {
             atkCnt = 0;
-        } else {
+        }
+        else {
             atkCnt++;
             if (anmFlag) {
                 actionFlag = 1;
@@ -375,7 +352,8 @@ void ccEnemyV::action()
             case 267:
                 if (atkCnt < 32 && targetDist > 200.0f) {
                     actFollow(targetDirc, 0.125f, 40.0f, 0.1f, 0.0f);
-                } else {
+                }
+                else {
                     actFollow(targetDirc, 0.125f, 0.0f, 0.3f, 0.0f);
                 }
                 break;
@@ -405,12 +383,13 @@ void ccEnemyV::action()
     }
     if (anmNum == 7) {
         moveFlag = 1;
-    } else {
+    }
+    else {
         moveFlag = 0;
     }
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/enemyV/action__8ccEnemyVFv.s")
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyV", action__8ccEnemyVFv);
 #endif
 
 void ccEnemyV::exclusive()

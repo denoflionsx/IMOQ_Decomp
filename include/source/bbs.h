@@ -1,5 +1,3 @@
-// The BBS reader on the top page (source/bbs.cpp). Generated from the game's
-// DWARF info by tools/dwarf_class.py.
 #ifndef BBS_H
 #define BBS_H
 
@@ -17,7 +15,7 @@ class ccBBSThreadList;
 class ccBBSThreadObj;
 class ccThToppageCtrl;
 
-class ccScrollBar {  // size 0x20
+class ccScrollBar {
 public:
     /* 0x00 */ int m_sPos;
     /* 0x04 */ int m_sLength;
@@ -33,14 +31,14 @@ public:
     void Init(int sPos, int sLength, int nPage);
     void SetRange(int lmin, int lmax);
     void SetPos(int lpos);
-};
+}; /* size 0x20 */
 typedef char check_size_ccScrollBar[sizeof(ccScrollBar) == 0x20 ? 1 : -1];
 
-class ccThreadPage {  // size 0x180
+class ccThreadPage {
 public:
     /* 0x00 */ ccAnm m_Anm;
     /* 0x110 */ ccScrollBar m_sb;
-    /* 0x130 */ ccKanji *m_kanjiTbl[18];
+    /* 0x130 */ ccKanji* m_kanjiTbl[18];
     /* 0x178 */ int index;
     /* 0x17C */ int startLine;
 
@@ -54,19 +52,18 @@ public:
             m_kanjiTbl[i] = 0;
         }
     }
-};
+}; /* size 0x180 */
 typedef char check_size_ccThreadPage[sizeof(ccThreadPage) == 0x180 ? 1 : -1];
 
-
-class ccMsgPage {  // size 0x380
+class ccMsgPage {
 public:
     /* 0x00 */ ccScrollBar m_sbLow;
     /* 0x20 */ ccScrollBar m_sbHigh;
     /* 0x40 */ ccAnm m_Anm;
     /* 0x150 */ ccKanji m_kNoMsg;
     /* 0x238 */ ccKanji m_kThread;
-    /* 0x320 */ ccKanji *m_kTitleTbl[7];
-    /* 0x33C */ ccKanji *m_kMsgTbl[10];
+    /* 0x320 */ ccKanji* m_kTitleTbl[7];
+    /* 0x33C */ ccKanji* m_kMsgTbl[10];
     /* 0x364 */ int index;
     /* 0x368 */ int thStart;
     /* 0x36C */ int thExtra;
@@ -91,13 +88,13 @@ public:
         msgStart = 0;
         msgLast = 0;
     }
-};
+}; /* size 0x380 */
 typedef char check_size_ccMsgPage[sizeof(ccMsgPage) == 0x380 ? 1 : -1];
 
-class ccWriteMsgPage {  // size 0x118
+class ccWriteMsgPage {
 public:
-    /* 0x00 */ ccBBSThreadObj *thObj;
-    /* 0x04 */ ccBBSMsgObj *msgObj;
+    /* 0x00 */ ccBBSThreadObj* thObj;
+    /* 0x04 */ ccBBSMsgObj* msgObj;
     /* 0x08 */ ccKanji kNewMsg;
     /* 0xF0 */ int thIndex;
     /* 0xF4 */ int msgIndex;
@@ -123,15 +120,15 @@ public:
         startLine = 0;
         bWrite = 0;
     }
-};
+}; /* size 0x118 */
 typedef char check_size_ccWriteMsgPage[sizeof(ccWriteMsgPage) == 0x118 ? 1 : -1];
 
-class ccScrollMark {  // size 0x10
+class ccScrollMark {
 public:
     /* 0x00 */ int m_blinkFlag;
     /* 0x04 */ int m_blinkInterval;
     /* 0x08 */ int m_count;
-    /* 0x0C */ ccMask *m_setMask;
+    /* 0x0C */ ccMask* m_setMask;
 
     ccScrollMark()
     {
@@ -140,19 +137,19 @@ public:
         m_blinkInterval = 0;
         m_count = 0;
     }
-};
+}; /* size 0x10 */
 typedef char check_size_ccScrollMark[sizeof(ccScrollMark) == 0x10 ? 1 : -1];
 
-class ccThBBSCtrl {  // size 0x850
+class ccThBBSCtrl {
 public:
     /* 0x00 */ ccThreadPage m_ThreadPage;
     /* 0x180 */ ccMsgPage m_MsgPage;
     /* 0x500 */ ccWriteMsgPage m_WriteMsgPage;
     /* 0x618 */ int m_iDrawState;
-    /* 0x61C */ ccBBSThreadObj *m_ThreadTbl[128];
-    /* 0x81C */ ccThToppageCtrl *m_lpToppage;
-    /* 0x820 */ ccLayer *m_lpLayer;
-    /* 0x824 */ ccMask *m_maskBbs;
+    /* 0x61C */ ccBBSThreadObj* m_ThreadTbl[128];
+    /* 0x81C */ ccThToppageCtrl* m_lpToppage;
+    /* 0x820 */ ccLayer* m_lpLayer;
+    /* 0x824 */ ccMask* m_maskBbs;
     /* 0x828 */ ccScrollMark m_scrollMark;
     /* 0x838 */ int m_thNum;
     /* 0x83C */ int m_initialized;
@@ -175,7 +172,7 @@ public:
     void DrawMessagePage();
     void SelectMessage();
     void ShowMessage();
-};
+}; /* size 0x850 */
 typedef char check_size_ccThBBSCtrl[sizeof(ccThBBSCtrl) == 0x850 ? 1 : -1];
 
 #endif

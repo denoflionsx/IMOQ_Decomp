@@ -1,5 +1,3 @@
-// Draw-packet work areas (system/sysdl.cpp). Layouts from the game's DWARF info
-// (docs/dwarf/system/sysdl.h).
 #ifndef SYSDL_H
 #define SYSDL_H
 
@@ -10,11 +8,11 @@
 class ccDrawPacketTag {
 public:
     /* 0x00 */ ccDrawPacketTag* next;
-    /* 0x04 */ ccDrawPacketTag** grpRootPtr;  // group list the block is on; 0 = free
-    /* 0x08 */ unsigned int size;             // including this header
-} /* sizeof = 0x10 */ __attribute__((aligned(16)));
+    /* 0x04 */ ccDrawPacketTag** grpRootPtr; // group list the block is on; 0 = free
+    /* 0x08 */ unsigned int size; // including this header
+} __attribute__((aligned(16))); /* sizeof = 0x10 */
 
-class ccDrawPacket {  // size 0x10
+class ccDrawPacket {
 public:
     /* 0x00 */ ccDrawPacket* next;
     /* 0x04 */ ccDrawPacketTag* searchTop;
@@ -34,29 +32,28 @@ public:
     static ccDrawPacketTag** checkRoot;
     static unsigned short delGrpNum;
     static ccDrawPacketTag* delGrpTbl[64];
-};
+}; /* size 0x10 */
 
-class ccDrawPacketGrp {  // size 0xc
+class ccDrawPacketGrp {
 public:
     /* 0x00 */ ccDrawPacketTag* grpRoot;
     /* 0x04 */ sceDmaTag* dtag0;
     /* 0x08 */ sceDmaTag* dtag1;
-};
+}; /* size 0xc */
 
-class ccDrawPacketCtrl {  // size 0x20
+class ccDrawPacketCtrl {
 public:
     /* 0x00 */ ccDrawPacketGrp* useGrp;
     /* 0x04 */ ccDrawPacketGrp* drawGrp;
     /* 0x08 */ ccDrawPacketGrp grp[2];
 
-    ccDrawPacketCtrl(); ~ccDrawPacketCtrl();  // the destructor is inline (see ~ccLayer)
+    ccDrawPacketCtrl();
+    ~ccDrawPacketCtrl();
     void* GetWork(int size);
     void AddPacketBack(sceDmaTag*, sceDmaTag*);
-};
+}; /* size 0x20 */
 
-// Inline, and included by system.cpp before its optimization_level 4 pragma:
-// the body keeps the command line's -O2 (no delay-slot filling, as in the
-// game), and its out-of-line copy follows StoreDLNode, its first caller.
+// Included before optimization_level 4 so this body retains -O2.
 inline void ccDrawPacketCtrl::AddPacketBack(sceDmaTag* head, sceDmaTag* tail)
 {
     sceDmaTag* t;
@@ -68,7 +65,8 @@ inline void ccDrawPacketCtrl::AddPacketBack(sceDmaTag* head, sceDmaTag* tail)
         }
         t->next = head;
         useGrp->dtag1 = tail;
-    } else {
+    }
+    else {
         useGrp->dtag0 = head;
         useGrp->dtag1 = tail;
     }

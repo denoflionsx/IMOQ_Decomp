@@ -1,11 +1,6 @@
-// D:\usr\RpgUS\prog\source\areabk0.cpp
-// Event area B8: the floating disc. Fields 9-11 ride a disc along an
-// animation through a sky of drifting rocks and clouds; field 12 is the
-// landing site with three hit boxes.
-
-// Declares ccCoord::SetMatrix_PosRotXYZ (see system/libcc3d.h).
 #define CCCOORD_ROT_XYZ
 
+#include "include_asm.h"
 #include "eetypes.h"
 #include "source/area.h"
 #include "source/calc.h"
@@ -22,7 +17,7 @@
 #include "system/syslayer.h"
 #include "system/system.h"
 
-class FLOATROCK {  // size 0x40
+class FLOATROCK {
 public:
     /* 0x00 */ unsigned int x;
     /* 0x04 */ unsigned int y;
@@ -33,10 +28,10 @@ public:
     /* 0x18 */ float speed;
     /* 0x20 */ sceVu0FVECTOR pos;
     /* 0x30 */ ccClump* rock;
-};
+}; /* size 0x40 */
 typedef char check_size_FLOATROCK[sizeof(FLOATROCK) == 0x40 ? 1 : -1];
 
-class EVENTAREAB8 : public EVENTAREA {  // size 0xcc0
+class EVENTAREAB8 : public EVENTAREA {
 public:
     /* 0x1C4 */ int discCnt;
     /* 0x1C8 */ int move;
@@ -65,17 +60,15 @@ public:
     void HitEnable(int num);
     void Draw();
     void DrawRock();
-};
+}; /* size 0xcc0 */
 typedef char check_size_EVENTAREAB8[sizeof(EVENTAREAB8) == 0xcc0 ? 1 : -1];
 
-class LIGHT_INFO {  // size 0x8
+class LIGHT_INFO {
 public:
     /* 0x00 */ int type;
     /* 0x04 */ char* lightName;
-};
+}; /* size 0x8 */
 
-// Inline helpers: the game evaluates their arguments before the pointer
-// they act on (as in the other area files). The names are ours.
 inline void* GetSubst(ccAnm* anm, char* name)
 {
     return anm->GetSubstAdrsF(name, 0);
@@ -89,8 +82,7 @@ inline void* GetChunk(ccStream* s, char* name)
 inline void SetBgColor(ccSystem* sys, unsigned int color)
 {
     sys->bgColor = color;
-    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq =
-        (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
+    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
 }
 
 STATIC_MODEL_INFO EA_MODELTABLEB8[1] = {
@@ -105,22 +97,17 @@ LIGHT_INFO eventareaB8Light[1] = {
     { 0, "LGT_se1_6lig1" },
 };
 
-// Called only by the nonmatching constructor; declared here, by their
-// symbols, so that the shared class headers stay as they are (a new member
-// there moves another file's float constants: enemyz moveEZ).
+// Keep these declarations local until the shared headers are reconstructed.
 extern "C" int _AnimateFrame__5ccAnmFUi(ccAnm* anm, unsigned int frame);
 extern "C" void SetHitMatrix__7ccClumpFPA4_f(ccClump* clump, float m[4][4]);
 
-// Not in the debug info.
 static char* rockname[6] = {
     "CMP_se1_6ro1", "CMP_se1_6ro2", "CMP_se1_6ro3", "CMP_se1_6ro4", "CMP_se1_6ro5", "CMP_se1_6ro6",
 };
 
-// Which cells of a 10x10 grid hold a rock. Not in the debug info.
+// Rock occupancy in a 10x10 grid.
 static signed char floatRockPos[10][10];
 
-// Nonmatching: the grid loops' counter and the constant 1 sit in other
-// registers (the game has i in v0 and 1 in a1).
 #ifdef NON_MATCHING
 static void SetFloatRockParam(FLOATROCK* rock)
 {
@@ -171,14 +158,16 @@ static void SetFloatRockParam(FLOATROCK* rock)
     rock->pos[0] -= 5.0f;
     if (worldman->eventAreaNumber == 10) {
         rock->pos[0] = 1500.0f * rock->pos[0];
-    } else {
+    }
+    else {
         rock->pos[0] = 800.0f * rock->pos[0];
     }
     rock->pos[1] = rock->y;
     rock->pos[1] -= 5.0f;
     if (worldman->eventAreaNumber == 10) {
         rock->pos[1] = 1500.0f * rock->pos[1];
-    } else {
+    }
+    else {
         rock->pos[1] = 800.0f * rock->pos[1];
     }
     rock->dirc = (int)fieldrand(15) / 1000.0f;
@@ -187,11 +176,9 @@ static void SetFloatRockParam(FLOATROCK* rock)
     }
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/areabk0/SetFloatRockParam__FP9FLOATROCK.s")
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/areabk0", SetFloatRockParam__FP9FLOATROCK);
 #endif
 
-// Nonmatching: SetFog's float order, the fieldPrev test (ours materializes
-// the compare with xor/sltiu) and the third hit box's coord register.
 #ifdef NON_MATCHING
 EVENTAREAB8::EVENTAREAB8()
 {
@@ -298,7 +285,8 @@ EVENTAREAB8::EVENTAREAB8()
     floorTexGrp = (ccBltGrpChunk*)GetChunk(ccs, "BLT_floor");
     if (game->field != 12) {
         dmy = (ccDummyPosRotChunk*)GetChunk(ccs, "DMY_marker01");
-    } else {
+    }
+    else {
         dmy = (ccDummyPosRotChunk*)GetChunk(ccs, "DMY_marker01");
         sceVu0CopyVector(pos2, dmy->pos);
         pos2[0] = 82.0f;
@@ -337,7 +325,8 @@ EVENTAREAB8::EVENTAREAB8()
         sceVu0CopyVector(pos, coord->lwMatrix[3]);
         sceVu0AddVector(pos, pos, discPos);
         worldman->SetStartPos(pos);
-    } else {
+    }
+    else {
         worldman->SetStartPos(pos2);
         body[0] = new ccClump((ccClumpChunk*)GetChunk(bodyccs, "CMP_hit01"));
         body[1] = new ccClump((ccClumpChunk*)GetChunk(bodyccs, "CMP_hit02"));
@@ -397,7 +386,7 @@ EVENTAREAB8::EVENTAREAB8()
     }
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/areabk0/__ct__11EVENTAREAB8Fv.s")
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/areabk0", __ct__11EVENTAREAB8Fv);
 #endif
 
 EVENTAREAB8::~EVENTAREAB8()
@@ -575,14 +564,16 @@ void EVENTAREAB8::Draw()
         case 0:
             if (discAnm->frameNow < 420) {
                 discAnm->AnimateForward();
-            } else {
+            }
+            else {
                 move = 0;
             }
             break;
         case 1:
             if (discAnm->frameNow < 800) {
                 discAnm->AnimateForward();
-            } else {
+            }
+            else {
                 move = 0;
             }
             break;
@@ -598,21 +589,24 @@ void EVENTAREAB8::Draw()
         case 0:
             if (discAnm->frameNow < 400) {
                 discAnm->AnimateForward();
-            } else {
+            }
+            else {
                 move = 0;
             }
             break;
         case 1:
             if (discAnm->frameNow < 1270) {
                 discAnm->AnimateForward();
-            } else {
+            }
+            else {
                 move = 0;
             }
             break;
         case 2:
             if (discAnm->frameNow < 2340) {
                 discAnm->AnimateForward();
-            } else {
+            }
+            else {
                 move = 0;
             }
             break;
@@ -629,7 +623,8 @@ void EVENTAREAB8::Draw()
         worldman->SetTransCenter(pos);
         sceVu0SubVector(discPrevPos, pos, discPrevPos);
         worldman->SetTransDiff(discPrevPos);
-    } else {
+    }
+    else {
         bodyanm->AnimateForward();
         bodyanm->Draw();
         worldman->SetActiveLayer(1);

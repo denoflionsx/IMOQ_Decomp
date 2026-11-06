@@ -1,8 +1,7 @@
-/* MPEG decoding from the PS2 SDK's libmpeg.h (only what the game uses). */
 #ifndef LIBMPEG_H
 #define LIBMPEG_H
 
-typedef struct {  /* size 0x48 */
+typedef struct {
     int width;
     int height;
     int frameCount;
@@ -13,7 +12,7 @@ typedef struct {  /* size 0x48 */
     long dts2nd;
     unsigned long flags2nd;
     void* sys;
-} sceMpeg;
+} sceMpeg; /* size 0x48 */
 
 typedef enum {
     sceMpegCbError = 0,
@@ -34,20 +33,20 @@ typedef struct {
     char* errMessage;
 } sceMpegCbDataError;
 
-typedef struct {  /* size 0x18 */
+typedef struct {
     sceMpegCbType type;
     long pts;
     long dts;
-} sceMpegCbDataTimeStamp;
+} sceMpegCbDataTimeStamp; /* size 0x18 */
 
-typedef struct {  /* size 0x20 */
+typedef struct {
     sceMpegCbType type;
     unsigned char* header;
     unsigned char* data;
     unsigned int len;
     long pts;
     long dts;
-} sceMpegCbDataStr;
+} sceMpegCbDataStr; /* size 0x20 */
 
 typedef int (*sceMpegCallback)(sceMpeg* mp, sceMpegCbData* cbdata, void* anyData);
 

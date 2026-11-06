@@ -1,6 +1,3 @@
-// D:\usr\RpgUS\prog\source\area.cpp
-// An event area's setup and teardown; drawing is done by derived classes.
-
 #include "source/area.h"
 #include "source/sobj.h"
 #include "system/libcc3d.h"
@@ -15,8 +12,6 @@ EVENTAREA::EVENTAREA()
     }
 }
 
-// Calling DelGrp through an inline function gives the game's order (lightList[i]
-// loaded before cc3d); the name is ours.
 inline void DelLight(ccLight* light)
 {
     cc3d->lightGrp.DelGrp(light);

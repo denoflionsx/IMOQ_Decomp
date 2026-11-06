@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\source\walltbl.cpp
-// The desktop's wallpapers: one entry per wallpaper, each with its file list.
-// Generated from the game's bytes by tools/gen_table.py.
-
 #include "source/namemsg.h"
 #include "source/walltbl.h"
 

@@ -1,6 +1,3 @@
-// D:\usr\RpgUS\prog\system\thread.cpp
-// Game threads: a list of thread control blocks run by a control thread.
-
 #include "eekernel.h"
 #include "string.h"
 #include "system/system.h"
@@ -53,7 +50,8 @@ void ccTscb::GoThread(void (*func)(void*), int pri)
     ReferThreadStatus(GetThreadId(), t);
     if (t->currentPriority <= pri) {
         StartThread(tid, this);
-    } else {
+    }
+    else {
         sr = 1;
     }
     ccSys->spadAdrs = (unsigned int)t;
@@ -245,8 +243,6 @@ void ccInitThread()
     tscbEnd->SetLink(tscbCtrl);
 }
 
-// tscb is declared first, as the game's debug info has it. Assigning it
-// through prev keeps the game's registers (compiler decomp, answers round 7).
 void ccThControl(void*)
 {
     ccTscb* tscb;
@@ -275,7 +271,8 @@ void ccThControl(void*)
                     if (tscb->funcI) {
                         tscb->funcI(tscb->tmngI);
                     }
-                } else if (tscb->del >= 3) {
+                }
+                else if (tscb->del >= 3) {
                     prev->link = tscb->link;
                     if (tscb == tscbEnd->link) {
                         tscbEnd->link = prev;

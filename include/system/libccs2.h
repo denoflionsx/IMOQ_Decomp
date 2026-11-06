@@ -1,5 +1,3 @@
-// Animations (system/libccs2.cpp). Generated from the game's DWARF info by
-// tools/dwarf_class.py.
 #ifndef LIBCCS2_H
 #define LIBCCS2_H
 
@@ -19,25 +17,27 @@ class ccAnmNote;
 class ccCam;
 class ccStream;
 
-enum ccAnmOption { ccAnmOption_1 = 1 };  // the dump's values are unreadable
+enum ccAnmOption {
+    ccAnmOption_1 = 1
+}; // Enum values could not be recovered from DWARF.
 
-class ccAnmChunk : public ccChunkBasis {  // size 0x30
+class ccAnmChunk : public ccChunkBasis {
 public:
-    /* 0x08 */ ccAnmChunk *next;
-    /* 0x0C */ ccStream *stream;
+    /* 0x08 */ ccAnmChunk* next;
+    /* 0x0C */ ccStream* stream;
     /* 0x10 */ unsigned int frameMax;
     /* 0x14 */ unsigned int size;
-    /* 0x18 */ unsigned int *data;
-    /* 0x1C */ ccAnmIndexTbl *indexTbl;
+    /* 0x18 */ unsigned int* data;
+    /* 0x1C */ ccAnmIndexTbl* indexTbl;
     /* 0x20 */ unsigned int indexNum;
     /* 0x24 */ unsigned int ambient;
-    /* 0x28 */ signed short *parentTbl;
+    /* 0x28 */ signed short* parentTbl;
     /* 0x2C */ unsigned short flag;
     /* 0x2E */ signed short matNum;
-};
+}; /* size 0x30 */
 typedef char check_size_ccAnmChunk[sizeof(ccAnmChunk) == 0x30 ? 1 : -1];
 
-class ccAnmNote {  // size 0x18
+class ccAnmNote {
 public:
     /* 0x00 */ ccAnmNote* next;
     /* 0x04 */ unsigned int event;
@@ -45,26 +45,26 @@ public:
     /* 0x0C */ unsigned int time;
     /* 0x10 */ ccCoord* coord;
     /* 0x14 */ unsigned short ccstag;
-};
+}; /* size 0x18 */
 typedef char check_size_ccAnmNote[sizeof(ccAnmNote) == 0x18 ? 1 : -1];
 
-class ccAnm : public ccCoord {  // size 0x110
+class ccAnm : public ccCoord {
 public:
-    /* 0x90 */ ccAnm *next;
-    /* 0x94 */ ccAnmChunk *anmChunk;
+    /* 0x90 */ ccAnm* next;
+    /* 0x94 */ ccAnmChunk* anmChunk;
     /* 0x98 */ unsigned int frameNow;
     /* 0x9C */ unsigned short frameSpd;
     /* 0x9E */ unsigned short frameCnt;
-    /* 0xA0 */ ccAnmNote *noteRoot;
-    /* 0xA4 */ void (*funcNoteProcess)(ccAnmNote *);
-    /* 0xA8 */ ccAnmClumpList *clumpListRoot;
-    /* 0xAC */ ccAnmIndex *anmIndex;
+    /* 0xA0 */ ccAnmNote* noteRoot;
+    /* 0xA4 */ void (*funcNoteProcess)(ccAnmNote*);
+    /* 0xA8 */ ccAnmClumpList* clumpListRoot;
+    /* 0xAC */ ccAnmIndex* anmIndex;
     /* 0xB0 */ ccStreamReader reader;
     /* 0xF0 */ ccLightGrp lightGrp;
-    /* 0xF8 */ ccStream *stream;
-    /* 0xFC */ ccCam *cam;
-    /* 0x100 */ ccAnmModifyMatAll *modifyMat;
-    /* 0x104 */ ccAnmCtrlWork *workRoot;
+    /* 0xF8 */ ccStream* stream;
+    /* 0xFC */ ccCam* cam;
+    /* 0x100 */ ccAnmModifyMatAll* modifyMat;
+    /* 0x104 */ ccAnmCtrlWork* workRoot;
     /* 0x108 */ unsigned char optFlag;
 
     ccAnm();
@@ -83,17 +83,17 @@ public:
     int _AnimateForward(unsigned int addframe);
     void NoteProcess();
     void Draw();
-    // Advance the animation if one is set. Inline: the game's code tests
-    // anmIndex and calls _AnimateForward with frameSpd. The name is ours.
+
     int AnimateForward()
     {
         if (anmIndex == 0) {
             return 0;
-        } else {
+        }
+        else {
             return _AnimateForward(frameSpd);
         }
     }
-};
+}; /* size 0x110 */
 typedef char check_size_ccAnm[sizeof(ccAnm) == 0x110 ? 1 : -1];
 
 #endif

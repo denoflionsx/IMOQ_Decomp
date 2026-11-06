@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\source\bbs.cpp
-// The BBS reader on the top page: thread list, message list, reading a message
-// and the scripted message that is written out when a new one arrives.
-
 #include "include_asm.h"
 #include "string.h"
 #include "source/bbs.h"
@@ -15,25 +11,25 @@
 #include "system/sysview.h"
 #include "system/system.h"
 
-class ccBBSMsgList {  // size 0x14
+class ccBBSMsgList {
 public:
     /* 0x00 */ int dateindex;
     /* 0x04 */ char* title;
     /* 0x08 */ char* transname;
     /* 0x0C */ int maxLines;
     /* 0x10 */ char* message;
-};
+}; /* size 0x14 */
 typedef char check_size_ccBBSMsgList[sizeof(ccBBSMsgList) == 0x14 ? 1 : -1];
 
-class ccBBSThreadList {  // size 0xc
+class ccBBSThreadList {
 public:
     /* 0x00 */ char* title;
     /* 0x04 */ ccBBSMsgList* msgList;
     /* 0x08 */ int msgNum;
-};
+}; /* size 0xc */
 typedef char check_size_ccBBSThreadList[sizeof(ccBBSThreadList) == 0xC ? 1 : -1];
 
-class ccBBSMsgObj {  // size 0x480
+class ccBBSMsgObj {
 public:
     /* 0x00 */ char m_timeRankName[5][61];
     /* 0x131 */ char m_timeRankTime[5][61];
@@ -53,11 +49,14 @@ public:
     int GetLineLengthNoColor(int line);
     char* GetLineText(int line);
     void SetSaveState(int state);
-    int GetLogicalIndex() { return m_logicalindex; }
-};
+    int GetLogicalIndex()
+    {
+        return m_logicalindex;
+    }
+}; /* size 0x480 */
 typedef char check_size_ccBBSMsgObj[sizeof(ccBBSMsgObj) == 0x480 ? 1 : -1];
 
-class ccBBSThreadObj {  // size 0x210
+class ccBBSThreadObj {
 public:
     /* 0x00 */ int m_logicalindex;
     /* 0x04 */ ccBBSThreadList* m_thList;
@@ -70,15 +69,16 @@ public:
     void Init(ccBBSThreadList* th, int logic);
     void CreateViewTbl();
     int BbsCheck();
-    int GetLogicalIndex() { return m_logicalindex; }
-};
+    int GetLogicalIndex()
+    {
+        return m_logicalindex;
+    }
+}; /* size 0x210 */
 typedef char check_size_ccBBSThreadObj[sizeof(ccBBSThreadObj) == 0x210 ? 1 : -1];
 
 extern ccBBSThreadList bbsThreadTbl[];
 extern ccBBSThreadList bbsThreadTblP[];
 
-// Pointer-first setters: the game evaluates the values before the sprite
-// pointer. The names are ours.
 static inline void SetTexPosOf(ccSprite* s, int u, int v, int i)
 {
     s->wu = u << 4;
@@ -138,7 +138,6 @@ static inline void SetFrameOf(ccLayer* l, float x, float y, float w, float h, fl
     l->view->SetFrame(x, y, w, h, cx, cy, sx, sy);
 }
 
-// The selected row's color: the same value as SetColor(4), built in another order.
 static inline unsigned long SelCol(int n)
 {
     return ccSpriteColorTable[n];
@@ -153,8 +152,6 @@ static inline void SetSelColor(ccSprite* s)
     sp->color[0][1] = (sp->color[0][1] & 0xFFFFFFFF00000000) | ((col & 0xFF0000) >> 16);
 }
 
-// A message's read state in the save data. The arguments are bound before the
-// save data is loaded. The names are ours.
 static inline ccSaveData* SaveOf()
 {
     return saveData;
@@ -180,7 +177,6 @@ static inline void SetBbsFlag(int th, int msg, int v)
     SaveOf()->bbsList[th][msg] = v;
 }
 
-// The blinking "more" mark. The name is ours.
 static inline void BlinkMark(ccScrollMark* m, float y)
 {
     ccSprite* mk;
@@ -233,7 +229,8 @@ static int ccStrRangeCopy(char* pDst, const char* pSrc, int nbegin, int nsize)
                 nstart++;
                 break;
             }
-        } else {
+        }
+        else {
             nstart++;
         }
     }
@@ -265,8 +262,22 @@ void ccThBBSCtrl::Init(ccThToppageCtrl* tc)
     m_MsgPage.m_sbHigh.Init(62, 133, 7);
     m_MsgPage.m_sbLow.Init(225, 165, 10);
     m_lpLayer = new ccLayer(127, 0);
-    // Knob (no code): float-argument order, swept the build's way (only 0x158 works).
-    enum { zzEq_0 = 1 }; enum { zzEq_1 = 1 }; enum { zzEq_2 = 1 }; enum { zzEq_3 = 1 }; {} SetFrameOf(m_lpLayer, 0.0f, 0.0f, 512.0f, 448.0f, 256.0f, 224.0f, 1.0f, 0.85714287f);
+    // FAKEMATCH: provisional declarations alter MWCC literal ordering.
+    enum {
+        zzEq_0 = 1
+    };
+    enum {
+        zzEq_1 = 1
+    };
+    enum {
+        zzEq_2 = 1
+    };
+    enum {
+        zzEq_3 = 1
+    };
+    {
+    }
+    SetFrameOf(m_lpLayer, 0.0f, 0.0f, 512.0f, 448.0f, 256.0f, 224.0f, 1.0f, 0.85714287f);
     m_maskBbs = new ccMask(0x60, 0);
     SetLayerOf(m_maskBbs, m_lpLayer);
     m_maskBbs->SetTex("xdttopen0", "TEX_xdtbbsp1", 1);
@@ -396,7 +407,6 @@ void ccThBBSCtrl::DrawBBS()
     m_maskBbs->SendPacket();
 }
 
-// Searches by logical index. The names are ours.
 static inline ccBBSThreadObj* FindThread(ccThBBSCtrl* c, int index)
 {
     int i;
@@ -444,7 +454,8 @@ void ccThBBSCtrl::InitWritingMsgPage()
     saveData->CheckWriteBbs(thIndex, msgIndex);
     if (thIndex == -1) {
         InitThreadPage();
-    } else {
+    }
+    else {
         pth = FindThread(this, thIndex);
         pmsg = FindMsg(pth, msgIndex);
         m_WriteMsgPage.thObj = pth;
@@ -553,7 +564,8 @@ void ccThBBSCtrl::DrawWritingMsgPage()
     if ((ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1) {
         if (bDrawEnd) {
             ExitWritingMsgPage();
-        } else {
+        }
+        else {
             lineIndex = pmsg->m_msgList->maxLines + 3;
         }
     }
@@ -596,7 +608,8 @@ void ccThBBSCtrl::InitThreadPage()
     if (m_WriteMsgPage.bWrite) {
         InitWritingMsgPage();
         m_WriteMsgPage.bWrite = 0;
-    } else {
+    }
+    else {
         m_iDrawState = 0;
         for (i = 0; i < m_thNum; i++) {
             m_ThreadTbl[i]->m_read = m_ThreadTbl[i]->BbsCheck();
@@ -687,7 +700,6 @@ void ccThBBSCtrl::InitMessagePage()
     m_iDrawState = 1;
 }
 
-// The name is ours.
 static inline void DrawLineMark(ccThBBSCtrl* c, int y)
 {
     int line = y;
@@ -725,7 +737,8 @@ void ccThBBSCtrl::DrawMessagePage()
     if (!pth->m_maxVisibles) {
         m_MsgPage.m_kNoMsg.dx = 151.0f;
         m_MsgPage.m_kNoMsg.dy = 100.0f;
-        m_MsgPage.m_kNoMsg.Disp("\x83\x81\x83\x62\x83\x5A\x81\x5B\x83\x57\x82\xCD\x88\xEA\x82\xC2\x82\xE0\x82\xA0\x82\xE8\x82\xDC\x82\xB9\x82\xF1\x81\x42", -1, 1.0f, 1.0f);
+        m_MsgPage.m_kNoMsg
+            .Disp("\x83\x81\x83\x62\x83\x5A\x81\x5B\x83\x57\x82\xCD\x88\xEA\x82\xC2\x82\xE0\x82\xA0\x82\xE8\x82\xDC\x82\xB9\x82\xF1\x81\x42", -1, 1.0f, 1.0f);
         if ((ccSys->pad[0].push & saveData->assignPADcancel) && dtMenu->CheckMenuType() == -1) {
             ccSeOn(7);
             m_MsgPage.thStart = 0;
@@ -786,7 +799,8 @@ void ccThBBSCtrl::DrawMessagePage()
     }
     if (!extraLines) {
         dateY = 97;
-    } else if (extraLines > 0) {
+    }
+    else if (extraLines > 0) {
         dateY = 81;
     }
     kanjiTmp = m_MsgPage.m_kTitleTbl[m_MsgPage.index - startLine];
@@ -809,7 +823,8 @@ void ccThBBSCtrl::DrawMessagePage()
             m_maskBbs->SetSize(16, 16);
             SetPosFI(m_maskBbs, 80.0f, dateY);
             m_maskBbs->MakePacket(0, 1);
-        } else {
+        }
+        else {
             SetTexPosOf(m_maskBbs, 0, 32, 1);
             m_maskBbs->SetSize(16, 16);
             SetPosFI(m_maskBbs, 80.0f, dateY);
@@ -1069,7 +1084,8 @@ void ccBBSMsgObj::Init(ccBBSThreadObj* parent, int logic, ccBBSMsgList* list, in
     m_sentenceTbl[2] = 0;
     if (m_lpParent->m_logicalindex == 0x1D && m_logicalindex == 1) {
         _SetupTimeIdolMessage();
-    } else {
+    }
+    else {
         for (i = 3; i < m_msgList->maxLines + 3; i++) {
             m_sentenceTbl[i] = GetLineText(i - 3);
         }
@@ -1127,7 +1143,8 @@ int ccBBSMsgObj::GetLineLengthNoColor(int line)
                 i++;
                 break;
             }
-        } else {
+        }
+        else {
             i++;
             cnt++;
         }
@@ -1149,7 +1166,8 @@ char* ccBBSMsgObj::GetLineText(int line)
             i++;
             tmp++;
             start = tmp;
-        } else {
+        }
+        else {
             tmp++;
         }
     }
@@ -1199,7 +1217,8 @@ void ccScrollBar::SetRange(int lmin, int lmax)
     lmin = lmax - lmin;
     if (lmin <= 0 || lmin < m_nPage) {
         m_bLength = m_sLength;
-    } else {
+    }
+    else {
         m_bLength = m_nPage * m_sLength / lmin;
     }
 }
@@ -1209,7 +1228,8 @@ void ccScrollBar::SetPos(int lpos)
     m_lPos = lpos;
     if (m_lmax - m_lmin <= 0) {
         m_bPos = 0;
-    } else {
+    }
+    else {
         m_bPos = m_lPos * (m_sLength - m_bLength) / (m_lmax - m_lmin - m_nPage);
     }
 }

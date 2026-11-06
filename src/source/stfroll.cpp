@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\source\stfroll.cpp
-// The staff roll: pages of names that resolve out of random characters over a
-// background picture, then fade, one page after another.
-
 #include "include_asm.h"
 #include "stdlib.h"
 #include "source/calc.h"
@@ -24,13 +20,12 @@ class ccThStaffRollCtrl;
 
 static void ccTransCode2Name(unsigned char* outBuffer, unsigned char* inBuffer, int bufferSize);
 
-// Inline (the game's grp is v0 in its debug info). The name is ours.
 inline ccSRDataGrp* SRDataGrp(int n)
 {
     return &g_srDataGrp[n];
 }
 
-class LINKELEMENT_T {  // size 0x210
+class LINKELEMENT_T {
 public:
     /* 0x000 */ ccSRData* data;
     /* 0x004 */ LINKELEMENT_T* next;
@@ -40,12 +35,13 @@ public:
     /* 0x1DC */ int y;
     /* 0x1E0 */ char convertBuffer[45];
 
-    LINKELEMENT_T* Next() { return next; }
-};
+    LINKELEMENT_T* Next()
+    {
+        return next;
+    }
+}; /* size 0x210 */
 typedef char check_size_LINKELEMENT_T[sizeof(LINKELEMENT_T) == 0x210 ? 1 : -1];
 
-// Inline, taking the sprite first: the game loads the sprite before the
-// value and colors it first. The names are ours.
 inline void SetKanjiLayer(ccSprite* k, ccLayer* l)
 {
     k->layer = l;
@@ -58,15 +54,14 @@ inline void SetKanjiTransp(ccSprite* k, float t)
 {
     k->transp = t;
 }
-// Inline, with int coordinates: the game loads both and converts each one at
-// its store. The name is ours.
+
 inline void SetPosOf(ccSprite* s, int x, int y)
 {
     s->dx = x;
     s->dy = y;
 }
 
-class ccThStaffRollLine {  // size 0x104
+class ccThStaffRollLine {
 public:
     /* 0x000 */ ccKanji* m_kanji;
     /* 0x004 */ ccLayer* m_setLayer;
@@ -95,17 +90,31 @@ public:
     void Except();
     void DrawBackShadow(ccMask*);
 
-    // Inline getters: the game reads these through inlines (the locals are v0
-    // in its debug info). The names are ours.
-    char* ViewBuffer() { return m_viewBuffer; }
-    char* StrBuild() { return m_strBuild; }
-    char* StrStop() { return m_strStop; }
-    char* StopFlgTbl() { return m_stopFlgTbl; }
-    LINKELEMENT_T* LinkRoot() { return m_linkRoot; }
-    float BackShadowAlpha() { return m_backShadowAlpha; }
+    char* ViewBuffer()
+    {
+        return m_viewBuffer;
+    }
+    char* StrBuild()
+    {
+        return m_strBuild;
+    }
+    char* StrStop()
+    {
+        return m_strStop;
+    }
+    char* StopFlgTbl()
+    {
+        return m_stopFlgTbl;
+    }
+    LINKELEMENT_T* LinkRoot()
+    {
+        return m_linkRoot;
+    }
+    float BackShadowAlpha()
+    {
+        return m_backShadowAlpha;
+    }
 
-    // Inline: the game's code sets both and keeps sysLayer when there is no
-    // layer. The names are ours.
     void SetLayer(ccLayer* l)
     {
         if (!l) {
@@ -131,10 +140,10 @@ public:
         }
         return 1;
     }
-};
+}; /* size 0x104 */
 typedef char check_size_ccThStaffRollLine[sizeof(ccThStaffRollLine) == 0x104 ? 1 : -1];
 
-class ccThStaffRollCtrl {  // size 0x13e4
+class ccThStaffRollCtrl {
 public:
     /* 0x0000 */ ccThStaffRollLine m_lineTbl[19];
     /* 0x134C */ ccKanji* m_kDataTbl;
@@ -149,9 +158,11 @@ public:
     /* 0x139C */ int m_proccess;
     /* 0x13A0 */ int m_pageIndex;
     /* 0x13A4 */ int m_pageNum;
-    // Inline: the game loads the count before the index in _BGOnly's
-    // last-page test. The name is ours.
-    int PageNum() { return m_pageNum; }
+
+    int PageNum()
+    {
+        return m_pageNum;
+    }
     /* 0x13A8 */ int m_exit;
     /* 0x13AC */ float m_scale;
     /* 0x13B0 */ float m_rot;
@@ -179,12 +190,13 @@ public:
     void _End();
     void _BGOnly();
 
-    // Inline getter (see ccThStaffRollLine). The name is ours.
-    char* LineBuffer() { return m_lineBuffer; }
-};
+    char* LineBuffer()
+    {
+        return m_lineBuffer;
+    }
+}; /* size 0x13e4 */
 typedef char check_size_ccThStaffRollCtrl[sizeof(ccThStaffRollCtrl) == 0x13e4 ? 1 : -1];
 
-// Not in the debug info.
 static ccFileList stfRollFileList[4] = {
     { 3, "stfroll1" },
     { 3, "stfroll2" },
@@ -202,8 +214,6 @@ static int SR_ONLYBG_FADEOUT_TIME = 96;
 static int SR_ONLYBG_FIX_TIME = 90;
 static char* SR_CCS_NAME;
 
-// Inlines returning the player's names (the game's playerName and
-// playerRealName are v0 in its debug info). The names are ours.
 static inline char* PlName()
 {
     return saveData->plName;
@@ -213,8 +223,6 @@ static inline char* PlRealName()
     return saveData->plRealName;
 }
 
-// The outer bound is written differently from the inner ones, so the inner
-// loops compute their own (bufferSize & ~1) as in the game.
 static void ccTransCode2Name(unsigned char* outBuffer, unsigned char* inBuffer, int bufferSize)
 {
     int writeIndex;
@@ -245,7 +253,8 @@ static void ccTransCode2Name(unsigned char* outBuffer, unsigned char* inBuffer, 
                     writeIndex++;
                 }
                 i++;
-            } else if (inBuffer[i + 1] == '1') {
+            }
+            else if (inBuffer[i + 1] == '1') {
                 int readIndex;
 
                 readIndex = 0;
@@ -262,11 +271,13 @@ static void ccTransCode2Name(unsigned char* outBuffer, unsigned char* inBuffer, 
                     writeIndex++;
                 }
                 i++;
-            } else {
+            }
+            else {
                 outBuffer[writeIndex] = inBuffer[i];
                 writeIndex++;
             }
-        } else {
+        }
+        else {
             outBuffer[writeIndex] = inBuffer[i];
             writeIndex++;
         }
@@ -305,16 +316,11 @@ void ccThStaffRoll(void* data)
     }
 }
 
-// Inline, taking the layer last: inline arguments are bound right to left,
-// so the game loads the layer before the constants. The name is ours.
 inline void SetFrameOf(float x, float y, float w, float h, float cx, float cy, float ax, float ay, ccLayer* l)
 {
     l->view->SetFrame(x, y, w, h, cx, cy, ax, ay);
 }
 
-// this is on the stack because m_lineTbl has destructors; the new layer's
-// this is on the stack because ccLayer's member ccDrawPacketCtrl has a
-// destructor (system/syslayer.h).
 ccThStaffRollCtrl::ccThStaffRollCtrl()
 {
     int i;
@@ -340,7 +346,7 @@ ccThStaffRollCtrl::ccThStaffRollCtrl()
     grp = g_srDataGrp;
     m_pageNum = 0;
     m_pageIndex = 0;
-    // Tested at the top: the game's loop isn't rotated.
+
     while (1) {
         if (!grp->data && !grp->dataNum && !grp->bgName) {
             break;
@@ -410,7 +416,7 @@ void ccThStaffRollCtrl::ChangeStatus(int s)
 }
 
 #ifdef NON_MATCHING
-// Not matched yet.
+
 void ccThStaffRollCtrl::ChangePage(int n)
 {
     int pn;
@@ -428,7 +434,8 @@ void ccThStaffRollCtrl::ChangePage(int n)
     if (n == 0 || n == pn) {
         m_ax = 1.0f;
         m_ay = 1.0f;
-    } else {
+    }
+    else {
         m_ax = 5.0f;
         m_ay = 5.0f;
     }
@@ -447,16 +454,17 @@ void ccThStaffRollCtrl::ChangePage(int n)
     if (grp->data) {
         ChangeStatus(0);
         BuildPage(n);
-    } else {
+    }
+    else {
         ChangeStatus(3);
     }
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/stfroll/ChangePage__17ccThStaffRollCtrlFi.s")
+INCLUDE_ASM("asm/desktop/nonmatchings/source/stfroll", ChangePage__17ccThStaffRollCtrlFi);
 #endif
 
 #ifdef NON_MATCHING
-// Not matched yet.
+
 void ccThStaffRollCtrl::BuildPage(int page)
 {
     ccThStaffRollLine* lineTbl;
@@ -480,7 +488,8 @@ void ccThStaffRollCtrl::BuildPage(int page)
         lineIndex = dataTbl->y;
         if (lineIndex == -1) {
             lineIndex = 9;
-        } else if (lineIndex == -2) {
+        }
+        else if (lineIndex == -2) {
             lineIndex = 18;
         }
         m_lineTbl[lineIndex].SetLink(dataTbl);
@@ -493,11 +502,11 @@ void ccThStaffRollCtrl::BuildPage(int page)
     }
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/stfroll/BuildPage__17ccThStaffRollCtrlFi.s")
+INCLUDE_ASM("asm/desktop/nonmatchings/source/stfroll", BuildPage__17ccThStaffRollCtrlFi);
 #endif
 
 #ifdef NON_MATCHING
-// Not matched yet.
+
 void ccThStaffRollCtrl::_Random()
 {
     ccThStaffRollLine* line;
@@ -565,7 +574,8 @@ void ccThStaffRollCtrl::_Random()
             }
             line++;
         }
-    } else if (SR_RND_FADEIN_TIME < m_count + m_stopTimeRate) {
+    }
+    else if (SR_RND_FADEIN_TIME < m_count + m_stopTimeRate) {
         line = m_lineTbl;
         for (i = 0; i < 19; i++) {
             if (!line->IsAllStop()) {
@@ -586,7 +596,7 @@ void ccThStaffRollCtrl::_Random()
     }
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/stfroll/_Random__17ccThStaffRollCtrlFv.s")
+INCLUDE_ASM("asm/desktop/nonmatchings/source/stfroll", _Random__17ccThStaffRollCtrlFv);
 #endif
 
 void ccThStaffRollCtrl::_Fix()
@@ -632,7 +642,8 @@ void ccThStaffRollCtrl::_Fix()
     if (t == 0.0f && bgt == 1.0f) {
         ChangeStatus(2);
         m_transparency = 1.0f;
-    } else {
+    }
+    else {
         t -= 1.0f / SR_RND_FADEOUT_TIME;
         if (t < 0.0f) {
             t = 0.0f;
@@ -647,7 +658,7 @@ void ccThStaffRollCtrl::_Fix()
 }
 
 #ifdef NON_MATCHING
-// Not matched yet.
+
 void ccThStaffRollCtrl::_End()
 {
     ccThStaffRollLine* line;
@@ -708,7 +719,7 @@ void ccThStaffRollCtrl::_End()
     maskBG->SendPacket();
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/stfroll/_End__17ccThStaffRollCtrlFv.s")
+INCLUDE_ASM("asm/desktop/nonmatchings/source/stfroll", _End__17ccThStaffRollCtrlFv);
 #endif
 
 void ccThStaffRollCtrl::_BGOnly()
@@ -739,7 +750,7 @@ void ccThStaffRollCtrl::_BGOnly()
         break;
     }
     maskBG = m_maskBG;
-    // The member's old value: the game stores t only at the end.
+
     maskBG->transp = m_bgTransparency;
     maskBG->SetTexPos(0, 0, 1);
     if (m_pageIndex == PageNum() - 1) {
@@ -749,7 +760,8 @@ void ccThStaffRollCtrl::_BGOnly()
         maskBG->dy = -7.0f;
         maskBG->sx = 512.0f;
         maskBG->sy = 20.0f;
-    } else {
+    }
+    else {
         maskBG->su = 512;
         maskBG->sv = 512;
         maskBG->dx = -256.0f;
@@ -800,7 +812,8 @@ void ccThStaffRollLine::Draw(const char* str)
             if (stopFlgTbl[i]) {
                 if (stopStrBuffer[i] != 0 && stopStrBuffer[i] != ' ') {
                     viewBuffer[i] = stopStrBuffer[i];
-                } else {
+                }
+                else {
                     stopStrBuffer[i] = str[i];
                     viewBuffer[i] = stopStrBuffer[i];
                 }
@@ -825,7 +838,7 @@ void ccThStaffRollLine::Init()
 }
 
 #ifdef NON_MATCHING
-// Registers: the game keeps 3 in v1 and the layer in a0.
+
 void ccThStaffRollLine::SetLink(ccSRData* data)
 {
     LINKELEMENT_T* newElm;
@@ -844,12 +857,13 @@ void ccThStaffRollLine::SetLink(ccSRData* data)
     }
     if (last) {
         last->next = newElm;
-    } else {
+    }
+    else {
         m_linkRoot = newElm;
     }
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/stfroll/SetLink__17ccThStaffRollLineFP8ccSRData.s")
+INCLUDE_ASM("asm/desktop/nonmatchings/source/stfroll", SetLink__17ccThStaffRollLineFP8ccSRData);
 #endif
 
 void ccThStaffRollLine::ClearLink()
@@ -877,7 +891,7 @@ void ccThStaffRollLine::StopChar(int n)
         tblNum = 44;
         exitNum = tblNum;
         tbl = StopFlgTbl();
-        // Tested at the top: the game's loop isn't rotated.
+
         while (1) {
             if (!exitNum--) {
                 break;
@@ -912,8 +926,7 @@ void ccThStaffRollLine::Build()
     buffer = StrBuild();
     link = LinkRoot();
     memset(buffer, 0, 45);
-    // An early return: the game branches into the loop test when there are
-    // links, and jumps out otherwise.
+
     if (!link) {
         return;
     }
@@ -928,11 +941,14 @@ void ccThStaffRollLine::Build()
             len = strlen(tmpBuffer);
             if (index == -1) {
                 index = (41 - len) / 2;
-            } else if (index == -2) {
+            }
+            else if (index == -2) {
                 index = 42 - len;
-            } else if (index <= 0) {
+            }
+            else if (index <= 0) {
                 index = 1;
-            } else if (index >= 42) {
+            }
+            else if (index >= 42) {
                 goto skip;
             }
             bytes = len;

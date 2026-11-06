@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\source\lattice.cpp
-// Lattices: a ring of vertex columns that follow a moving point, drawn as
-// Gouraud triangle strips that fade out.
-
 #include "eetypes.h"
 #include "stdlib.h"
 #include "source/lattice.h"
@@ -12,19 +8,12 @@
 #include "system/sysview.h"
 #include "system/system.h"
 
-// Not in the debug info.
 static unsigned long latticeGIFtag2[2] = { 0x44, 0x42 };
 static unsigned long latticeGIFtag3[2] = { 0x4026400000008000, 0x5151 };
 static unsigned long latticeGIFtag11[2] = { 0x3000000000000001, 0xEEE };
 static int latticeAttributeColorTable[8][4] = {
-    { 0xF0, 0xF0, 0xF0, 0x80 },
-    { 0x00, 0xF0, 0xF0, 0x80 },
-    { 0xF0, 0x80, 0x00, 0x80 },
-    { 0x00, 0x00, 0xF0, 0x80 },
-    { 0xF0, 0x00, 0x00, 0x80 },
-    { 0x00, 0xF0, 0x00, 0x80 },
-    { 0xF0, 0xF0, 0x00, 0x80 },
-    { 0xF0, 0x00, 0xF0, 0x80 },
+    { 0xF0, 0xF0, 0xF0, 0x80 }, { 0x00, 0xF0, 0xF0, 0x80 }, { 0xF0, 0x80, 0x00, 0x80 }, { 0x00, 0x00, 0xF0, 0x80 },
+    { 0xF0, 0x00, 0x00, 0x80 }, { 0x00, 0xF0, 0x00, 0x80 }, { 0xF0, 0xF0, 0x00, 0x80 }, { 0xF0, 0x00, 0xF0, 0x80 },
 };
 
 ccLattice::ccLattice(int n, int c)
@@ -82,10 +71,7 @@ void ccLattice::ClearCnt()
     }
 }
 
-// The (int) casts keep each (ptr + n) index whole, as the game computes it.
-// The game keeps the always-false compare of v1's z against 0xFFFFFFFF
-// (li -1; sltu): with the bound as an assignment the parser can't fold it
-// (compiler decomp, answers rounds 5-6). ptr is set again before its next use.
+// FAKEMATCH: assigning the bound prevents folding the always-false comparison.
 void ccLattice::MakePacket(int x, int a, int b, int k)
 {
     struct S {
@@ -104,7 +90,8 @@ void ccLattice::MakePacket(int x, int a, int b, int k)
     s = (S*)ccSpadAlloc(sizeof(S));
     if (vertex[x].calcFlag[a]) {
         sceVu0CopyVector(s->v1.fv, (float*)vertex[x].pos2[a]);
-    } else {
+    }
+    else {
         ccTransPosFW2LW(s->tp, vertex[x].pos[a]);
         sceVu0RotTransPers(s->v1.i32, ccLayer::active->view->world_screen, s->tp, 0);
         sceVu0CopyVector((float*)vertex[x].pos2[a], s->v1.fv);
@@ -113,7 +100,8 @@ void ccLattice::MakePacket(int x, int a, int b, int k)
     }
     if (vertex[x].calcFlag[b]) {
         sceVu0CopyVector(s->v2.fv, (float*)vertex[x].pos2[b]);
-    } else {
+    }
+    else {
         ccTransPosFW2LW(s->tp, vertex[x].pos[b]);
         sceVu0RotTransPers(s->v2.i32, ccLayer::active->view->world_screen, s->tp, 0);
         sceVu0CopyVector((float*)vertex[x].pos2[b], s->v2.fv);
@@ -127,13 +115,13 @@ void ccLattice::MakePacket(int x, int a, int b, int k)
     s->v1.i32[1] -= 0x7200;
     s->v2.i32[0] -= 0x7000;
     s->v2.i32[1] -= 0x7200;
-    if (abs(s->v1.i32[0]) > 0x2800 || abs(s->v1.i32[1]) > 0x2400 || abs(s->v2.i32[0]) > 0x2800 ||
-        abs(s->v2.i32[1]) > 0x2400) {
+    if (abs(s->v1.i32[0]) > 0x2800 || abs(s->v1.i32[1]) > 0x2400 || abs(s->v2.i32[0]) > 0x2800 || abs(s->v2.i32[1]) > 0x2400) {
         kick = 0x8000;
     }
     if (vertex[x].cnt < 5) {
         n = alpha * vertex[x].cnt / 5;
-    } else {
+    }
+    else {
         n = alpha;
     }
     s->c.ul128 = *(u_long128*)latticeAttributeColorTable[color & 0xF];
@@ -159,8 +147,6 @@ void ccLattice::MakePacket(int x, int a, int b, int k)
     ccSys->spadAdrs = (unsigned int)s;
 }
 
-// Clears every vertex's transformed-position flags. Inline: the game's debug
-// info has no locals for this loop in SendPacket. The name is ours.
 inline void ccLattice::ClearCalcFlag()
 {
     int i;
@@ -173,8 +159,6 @@ inline void ccLattice::ClearCalcFlag()
     }
 }
 
-// Adds a packet to the active layer's sort list. Inline: the game loads z
-// before the layer. The name is ours.
 inline void AddSort(float z, ccQW* pack)
 {
     ccLayer::active->sort.Add(z, (_sceDmaTag*)pack, (_sceDmaTag*)pack);
@@ -301,7 +285,8 @@ void ccLattice::Disp()
                     tail = 15;
                 }
             }
-        } else {
+        }
+        else {
             j++;
         }
     }

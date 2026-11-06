@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\source\gmetc.cpp
-// Other gimmicks: the radiator warning, the dungeon entrance and the fountain
-// whose water spirit rises when it is struck.
-
 #include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"
@@ -22,11 +18,9 @@
 #include "system/libccs2.h"
 #include "system/system.h"
 
-// Clears a vector with the VU0's zero register, as in gmcircle.cpp. The name
-// is ours.
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
-class ccPrimRadInfo {  // size 0x1c
+class ccPrimRadInfo {
 public:
     /* 0x00 */ signed short type;
     /* 0x02 */ signed short pnum;
@@ -36,16 +30,19 @@ public:
     /* 0x10 */ float fzoom;
     /* 0x14 */ unsigned int col0;
     /* 0x18 */ unsigned int col1;
-};
+}; /* size 0x1c */
 typedef char check_size_ccPrimRadInfo[sizeof(ccPrimRadInfo) == 0x1c ? 1 : -1];
 
-class ccGimRadiator : public ccPrimRadiate {  // size 0xa0
+class ccGimRadiator : public ccPrimRadiate {
 public:
-    ccGimRadiator(ccPrimRadInfo* i, ccChar* u) : ccPrimRadiate(i, u) {}
+    ccGimRadiator(ccPrimRadInfo* i, ccChar* u)
+        : ccPrimRadiate(i, u)
+    {
+    }
     void ctrl();
-};
+}; /* size 0xa0 */
 
-class ccGimEtc : public ccGimmick {  // size 0x270
+class ccGimEtc : public ccGimmick {
 public:
     /* 0x1E0 */ int effsw;
     /* 0x1E4 bit 0 */ unsigned char spiritFlag : 1;
@@ -76,7 +73,6 @@ public:
     unsigned char ctrlEntrance();
     virtual unsigned char main();
 
-    // Inline helpers: the fountain repeats these steps. The names are ours.
     int CheckStruck()
     {
         if (affectFlag) {
@@ -93,7 +89,7 @@ public:
         springZoom = zoom / springCnt;
         springDec = springCnt / dec;
     }
-};
+}; /* size 0x270 */
 typedef char check_size_ccGimEtc[sizeof(ccGimEtc) == 0x270 ? 1 : -1];
 
 void effFountain(float* pos, int* sw);
@@ -104,7 +100,7 @@ void lwmat2lmat(float (*m)[4], int f);
 void ccSetMat2Rot(float (*m)[4], float* rot);
 void ccTransPosW2P(float* p, float* w);
 void ccTransPosP2W(float* w, float* p);
-// Declared here only: in enesub.h this overload changes enemy1.cpp's code.
+// Keep this overload local until the shared headers are reconstructed.
 void ccPiLimit(float* rot);
 
 static void ccDestGimEtc(ccEntryObj* obj);
@@ -286,7 +282,7 @@ void ccGimEtc::setGimRadPos(ccSpcChar* lspc)
     sceVu0FVECTOR lpos;
     sceVu0FVECTOR ldirc;
 
-    sceVu0CopyMatrix(lmat, (float (*)[4])lspc->objHandR);
+    sceVu0CopyMatrix(lmat, (float(*)[4])lspc->objHandR);
     sceVu0CopyVector(gimRad->pos, lmat[3]);
     sceVu0CopyVector(lpos, lmat[3]);
     sceVu0CopyVector(pos, lpos);
@@ -354,7 +350,8 @@ void ccGimEtc::initFountain(ccEntry* ent)
         lanm->ApplyClump(lclump, lccsc);
         lanm->SetAnm((ccAnmChunk*)lccsc->GetChunkAdrsF("ANM_xgwater1a", 0), 0);
         lanm->SetBlendType(4);
-    } else {
+    }
+    else {
         spiritType = 1;
         lclump = new ccClump((ccClumpChunk*)lccsc->GetChunkAdrsF("CMP_trall2", 0));
         clump = lclump;
@@ -384,8 +381,7 @@ void ccGimEtc::delLight()
 }
 
 #ifdef NON_MATCHING
-// A first draft from the game's code: the control flow and calls follow it,
-// but the register allocation and stack layout differ throughout.
+
 unsigned char ccGimEtc::ctrlFountain()
 {
     int i;
@@ -540,7 +536,8 @@ unsigned char ccGimEtc::ctrlFountain()
         }
         if (actCnt < 30) {
             ccSetDist(&pos[2], -200.0f, 0.02f);
-        } else {
+        }
+        else {
             ccSetDist(&pos[2], 1800.0f, 0.08f);
             bounceCnt = 0;
             ccSetDist(&scale0[0], 0.0f, 0.12f);
@@ -572,7 +569,8 @@ unsigned char ccGimEtc::ctrlFountain()
     sceVu0CopyVector(vpos, pos);
     if (actNum < 3 || actNum >= 11) {
         ccSetDist(&windowOfs, 0.0f, 0.01f);
-    } else {
+    }
+    else {
         ccSetDist(&windowOfs, 150.0f, 0.04f);
     }
     vpos[2] += windowOfs;
@@ -590,7 +588,8 @@ unsigned char ccGimEtc::ctrlFountain()
     if (springCnt != 0.0f) {
         if (springCnt < 0.01f) {
             springCnt = 0.0f;
-        } else {
+        }
+        else {
             springCnt -= springDec;
             scale1[0] = 1.0f + springZoom * springCnt * cosf(1.5707964f + 6.2831855f * springCnt);
             scale1[2] = 1.0f + springZoom * springCnt * sinf(6.2831855f * springCnt);
@@ -631,7 +630,7 @@ unsigned char ccGimEtc::ctrlFountain()
     return 0;
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/gmetc/ctrlFountain__8ccGimEtcFv.s")
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/gmetc", ctrlFountain__8ccGimEtcFv);
 #endif
 
 unsigned char ccGimEtc::ctrlEntrance()

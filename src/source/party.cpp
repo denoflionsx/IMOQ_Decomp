@@ -1,6 +1,3 @@
-// D:\usr\RpgUS\prog\source\party.cpp
-// The player's party: the player plus up to two invited characters.
-
 #include "source/party.h"
 #include "source/player.h"
 #include "source/spc.h"
@@ -76,8 +73,6 @@ int getPartyMenberNum()
     return ccPartyManager.num;
 }
 
-// Counts the members who are down. The game's debug info has no locals for
-// checkPartyAnnihilation, so its body is an inline function; the name is ours.
 inline int ccParty::CheckAnnihilation()
 {
     int i;

@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\source\area05.cpp
-// Event area 5: an outdoor area with drifting clouds, a lens flare, an animated
-// object and a scrolling cloud texture.
-
 #include "include_asm.h"
 #include "eetypes.h"
 #include "source/area.h"
@@ -18,7 +14,7 @@
 #include "system/syslayer.h"
 #include "system/system.h"
 
-class EVENTAREA05 : public EVENTAREA {  // size 0x260
+class EVENTAREA05 : public EVENTAREA {
 public:
     /* 0x1C4 */ int dirc;
     /* 0x1D0 */ sceVu0FVECTOR pos;
@@ -36,18 +32,16 @@ public:
     void DrawObj2();
     void DrawFloor();
     void Draw();
-};
+}; /* size 0x260 */
 typedef char check_size_EVENTAREA05[sizeof(EVENTAREA05) == 0x260 ? 1 : -1];
 
-class LIGHT_INFO {  // size 0x8
+class LIGHT_INFO {
 public:
     /* 0x00 */ int type;
     /* 0x04 */ char* lightName;
-};
+}; /* size 0x8 */
 typedef char check_size_LIGHT_INFO[sizeof(LIGHT_INFO) == 0x8 ? 1 : -1];
 
-// Inline helpers: the game evaluates their arguments before the pointer
-// they act on. The names are ours.
 inline void* GetSubst(ccAnm* anm, char* name)
 {
     return anm->GetSubstAdrsF(name, 0);
@@ -61,28 +55,19 @@ inline void* GetChunk(ccStream* s, char* name)
 inline void SetBgColor(ccSystem* sys, unsigned int color)
 {
     sys->bgColor = color;
-    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq =
-        (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
+    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
 }
 
-// Not in the debug info.
 static STATIC_MODEL_INFO EA_MODELTABLE05[9] = {
-    { 0, "MDL_se2_6_2f01", 0, 0, 100000.0f },
-    { 0, "MDL_se2_6_2f02", 0, 0, 100000.0f },
-    { 0, "MDL_se2_6_2f03", 0, 0, 100000.0f },
-    { 0, "MDL_se2_6_2f04", 0, 0, 100000.0f },
-    { 0, "MDL_se2_6_2f05", 0, 0, 100000.0f },
-    { 0, "MDL_se2_6_2ob1", 0, 0, 100000.0f },
-    { 0, "MDL_se2_6_2ob2", 0, 0, 100000.0f },
-    { 0, "MDL_se2_6_2ob3", 0, 0, 100000.0f },
-    { 0, "MDL_se2_6_2ob5", 0, 0, 100000.0f },
+    { 0, "MDL_se2_6_2f01", 0, 0, 100000.0f }, { 0, "MDL_se2_6_2f02", 0, 0, 100000.0f }, { 0, "MDL_se2_6_2f03", 0, 0, 100000.0f },
+    { 0, "MDL_se2_6_2f04", 0, 0, 100000.0f }, { 0, "MDL_se2_6_2f05", 0, 0, 100000.0f }, { 0, "MDL_se2_6_2ob1", 0, 0, 100000.0f },
+    { 0, "MDL_se2_6_2ob2", 0, 0, 100000.0f }, { 0, "MDL_se2_6_2ob3", 0, 0, 100000.0f }, { 0, "MDL_se2_6_2ob5", 0, 0, 100000.0f },
 };
 
 STATIC_OBJ_INFO EA_OBJTABLE05[1] = {
     { 0, 0, "ANM_se2_6_2sp1", 0, 0, 100000.0f },
 };
 
-// Not in the debug info.
 static char* EA_BGNAME05[6] = {
     "CMP_se2_6bg1", "CMP_se2_6bg2", "CMP_se2_6bg05", "CMP_se2_6cl1", "CMP_se2_6cl2", "CMP_se2_6cl3",
 };
@@ -96,8 +81,7 @@ LIGHT_INFO eventarea05Light[1] = {
 };
 
 #ifdef NON_MATCHING
-// Matches except for SetFog's float argument load order (the game loads 14000.0f
-// into $f13 before 9000.0f into $f12): mwcc's stale "contains a call" bytes.
+
 EVENTAREA05::EVENTAREA05()
 {
     int i;
@@ -195,7 +179,7 @@ EVENTAREA05::EVENTAREA05()
     }
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/area05/__ct__11EVENTAREA05Fv.s")
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/area05", __ct__11EVENTAREA05Fv);
 #endif
 
 EVENTAREA05::~EVENTAREA05()

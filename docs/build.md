@@ -1,0 +1,116 @@
+# Building
+
+Use Linux x86-64 or WSL and Python 3.12+. Setup installs the pinned toolchain and
+analysis tools. asm-differ also needs GNU MIPS objdump 2.42 or newer:
+
+```sh
+sudo apt install python3-venv binutils-mips-linux-gnu p7zip-full less
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+python tools/setup.py
+```
+
+Extract `SLUS_202.67`, `GCMN.PRG`, `DEMO.PRG`, `DESKTOP.PRG`, and
+`TOPPAGE.PRG` from your USA disc into `iso/`, without directory prefixes.
+The PRGs are in the disc's `DATA/` directory. For an ISO:
+
+```sh
+7z e /path/to/game.iso -oiso SLUS_202.67 DATA/GCMN.PRG DATA/DEMO.PRG DATA/DESKTOP.PRG DATA/TOPPAGE.PRG
+python configure.py
+ninja
+```
+
+Configuration verifies the inputs, extracts the ELF's main load image, and runs
+Splat. It cleans generated artifacts by default; `--noclean` preserves them.
+Reconfigure after changing layouts, compiler flags, source files, or assembly includes.
+
+Outputs are `build/SLUS_202.67.{elf,map,rom}` and equivalents for each PRG.
+All five image checksums must report `OK`. The ELF files are link containers;
+the `.rom` files are the byte-matching load images.
+
+## Comparing code
+
+```sh
+python configure.py --objdiff
+ninja
+mkdir -p progress
+tools/objdiff/objdiff-cli report generate -p . -o progress/report.json -f json-pretty
+```
+
+Open the repository in [objdiff](https://github.com/encounter/objdiff) 3.8.3 or newer.
+Launch the GUI from the activated environment so it can invoke Ninja. Under WSL,
+watch mode needs a checkout on the Linux filesystem; Windows mounts such as
+`/mnt/c` may not deliver file-change events.
+
+References in `obj/<target>/` include unfinished code and libraries. Comparison
+objects exclude assembly fallbacks. Use `complete_code` and `complete_units`
+for completed-TU progress; `matched_data` does not establish data ownership or
+cover all game data. Image checksums exclude BSS, whose bounds and symbol
+addresses must also be checked in the map.
+
+Enable an unfinished source attempt:
+
+```sh
+python configure.py --nonmatching gcmn/source/area03
+tools/objdiff/objdiff-cli diff -p . -u gcmn/source/area03 -o build/area03.diff.json
+```
+
+Repeat `--nonmatching TARGET/UNIT` to select several attempts. They compile with
+`NON_MATCHING`, remain incomplete, and are not linked. Running `--objdiff` without
+selections restores the linked-source comparisons. CLI exports read existing
+objects; run Ninja after editing source.
+
+[asm-differ](https://github.com/simonlindholm/asm-differ) uses the same reference
+and comparison objects:
+
+```sh
+python tools/diff/diff.py -mwo mwInit -t main
+python tools/diff/diff.py -mwo __ct__11EVENTAREA03Fv -t gcmn --unit source/area03
+```
+
+Targets are `main`, `gcmn`, `demo`, `desktop`, and `toppage`. `-m` builds and
+`-w` watches. Use a linker symbol name; add `--unit` for file-local or unlinked
+functions. Explicit `-f OBJECT -F REFERENCE` paths also work. Relocation aliases
+can differ despite resolving to the same address; check the map and linked bytes.
+
+Omit `-o` to compare a linked image by symbol or ROM offset:
+
+```sh
+python tools/diff/diff.py -m mwInit -t main --no-pager
+python tools/diff/diff.py 0x2d90 0x3240 -t gcmn --no-pager
+```
+
+For JSON output, build first and use `--format json` without `-m` or `-w`.
+For the first differing image byte, run
+`python -m mapfile_parser first_diff -v us-main -e little`.
+`compile_commands.json` supplies approximate Clang editor settings.
+
+## Partial units and build objects
+
+See [decompilation.md](decompilation.md#completing-a-translation-unit) for source
+and layout changes. Ninja accepts individual comparison targets, such as
+`ninja build/gcmn/src/source/area03.cpp.o`; its default build compiles linked units.
+
+Files beside each source object's path in `build/<target>/src/` serve different purposes:
+
+| Suffix | Contents |
+| --- | --- |
+| `.raw.o` | Untouched initial compiler output, without assembly fallbacks. |
+| `.o` | Comparison copy with GNU-compatible ELF metadata. |
+| `.asm.raw.o` | Untouched mwccgap placeholder compilation, for partial units. |
+| `.asm.o` | Combined C/C++ and assembly object, for partial units. |
+
+`build/src/` contains the copies adapted for linking. A partial linked unit's
+`--nonmatching` attempt goes under `build/<target>/nonmatching/src/`; it does not
+replace the linked fallback.
+
+## Inspecting debug information
+
+[decomp-toolkit](https://github.com/encounter/decomp-toolkit) reads the retail DWARF:
+
+```sh
+tools/bin/dtk dwarf dump iso/SLUS_202.67 --no-color -o build/dwarf.txt
+```
+
+Use the dump to check declarations, sizes, and ownership.

@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\source\dog.cpp
-// Dogs in the root town: they walk between map markers, stop to look at the
-// player, and kick up dust while running.
-
 #include "libvu0.h"
 #include "math.h"
 #include "stdlib.h"
@@ -21,7 +17,7 @@
 #include "system/libccs2.h"
 #include "system/syshelper.h"
 
-class ccDog : public ccGimmick {  // size 0x240
+class ccDog : public ccGimmick {
 public:
     /* 0x1E0 */ sceVu0FVECTOR nextPos;
     /* 0x1F0 */ sceVu0FVECTOR oldPos;
@@ -47,23 +43,22 @@ public:
     unsigned char main();
     void move();
     void effect();
-    // Inline: main loads the table entry before ccsc, as an inline call's bound
-    // argument is. The name is ours.
-    void ChangeAnm(char* name) { anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(name, 0), 0); }
-};
+
+    void ChangeAnm(char* name)
+    {
+        anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(name, 0), 0);
+    }
+}; /* size 0x240 */
 typedef char check_size_ccDog[sizeof(ccDog) == 0x240 ? 1 : -1];
 
-// Not in the debug info.
 static char* inuAnmTbl[4] = { "ANM_cdg1nut0", "ANM_cdg1nut1", "ANM_cdg1run0", "ANM_cdg1wal0" };
 
 static char* markerTbl1[10] = {
-    "DMY_marker46", "DMY_marker45", "DMY_marker44", "DMY_marker09", "DMY_marker46",
-    "DMY_marker67", "DMY_marker10", "DMY_marker49", "DMY_marker67", 0,
+    "DMY_marker46", "DMY_marker45", "DMY_marker44", "DMY_marker09", "DMY_marker46", "DMY_marker67", "DMY_marker10", "DMY_marker49", "DMY_marker67", 0,
 };
 
 static char* markerTbl2[9] = {
-    "DMY_marker03", "DMY_marker06", "DMY_marker48", "DMY_marker47", "DMY_marker08",
-    "DMY_marker07", "DMY_marker05", "DMY_marker04", 0,
+    "DMY_marker03", "DMY_marker06", "DMY_marker48", "DMY_marker47", "DMY_marker08", "DMY_marker07", "DMY_marker05", "DMY_marker04", 0,
 };
 
 static char* markerTbl3[4] = { "DMY_marker18", "DMY_marker19", "DMY_marker20", 0 };
@@ -82,14 +77,11 @@ static void inuCheckNote(ccAnmNote* note);
 
 typedef void (*ccNoteFunc)(ccAnmNote*);
 
-// The animation's note callback. Inline: assigning through it loads the
-// animation before the value, as in the game. The name is ours.
 inline ccNoteFunc& NoteFunc(ccAnm* a)
 {
     return a->funcNoteProcess;
 }
 
-// A marker's position in the town. The name is ours.
 inline ccDummyPosChunk* GetMarker(char* name)
 {
     return (ccDummyPosChunk*)worldman->roottown->ccs->GetChunkAdrsF(name, 0);
@@ -214,7 +206,8 @@ unsigned char ccDog::main()
     }
     if (plDist < 300.0f) {
         bodyHit.mask2 = 0x40000001;
-    } else {
+    }
+    else {
         bodyHit.mask2 = 1;
     }
     sceVu0CopyVector(bodyHit.pos, pos);
@@ -224,7 +217,8 @@ unsigned char ccDog::main()
         sceVu0CopyVector(bodyHit.pos, pos);
         bodyHitFlag = 1;
         bodyHitCnt++;
-    } else {
+    }
+    else {
         bodyHitFlag = 0;
         bodyHitCnt = 0;
     }
@@ -255,20 +249,24 @@ void ccDog::move()
             if (bodyHitFlag) {
                 if (bodyHitCnt < 40) {
                     deg -= 0.5f;
-                } else if (bodyHitCnt < 100 && bodyHitCnt >= 60) {
+                }
+                else if (bodyHitCnt < 100 && bodyHitCnt >= 60) {
                     deg += 0.5f;
-                } else if (bodyHitCnt >= 120) {
+                }
+                else if (bodyHitCnt >= 120) {
                     bodyHitCnt = 0;
                 }
             }
             if (actNum == 4) {
                 pos[0] += 1.5f * sinf(deg);
                 pos[1] -= 1.5f * cosf(deg);
-            } else {
+            }
+            else {
                 pos[0] += 12.0f * sinf(deg);
                 pos[1] -= 12.0f * cosf(deg);
             }
-        } else {
+        }
+        else {
             if (ds < 80.0f) {
                 if (rand() & 1) {
                     if (actNum != 4) {
@@ -276,7 +274,8 @@ void ccDog::move()
                         actChange = 4;
                         actProcess = 0;
                     }
-                } else {
+                }
+                else {
                     if (actNum != 3) {
                         actNum = 5;
                         actChange = 3;
@@ -290,7 +289,8 @@ void ccDog::move()
                 }
                 ccDummyPosChunk* dmy = GetMarker(*markPos);
                 sceVu0CopyVector(nextPos, dmy->pos);
-            } else {
+            }
+            else {
                 char** markPosOld2;
 
                 markPosOld2 = markPos;
@@ -327,8 +327,6 @@ void ccDog::move()
     posCnt++;
 }
 
-// Adds one dog entry at its marker list's first marker. Inline: ccSetDog has no
-// locals of its own. The name is ours.
 inline void EntryDog(int id)
 {
     ccEntryParam ep;
