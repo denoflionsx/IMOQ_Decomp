@@ -164,6 +164,9 @@ def first_lits(asm_path):
     return seen, vram
 
 
+PAIRED = {}  # game literal -> our literal, for every function grafted so far
+
+
 def graft(e, func, asm_path, asmobj_path, gd):
     syms = e.syms()
     fidx = next((j for j, s in enumerate(syms) if s[0] == func and s[3] & 0xf == 2), None)
@@ -178,6 +181,16 @@ def graft(e, func, asm_path, asmobj_path, gd):
         if n.startswith('@') and n not in ours:
             ours.append(n)
     game, vram = first_lits(asm_path)
+    # A game literal an earlier function of this object already paired keeps
+    # that pairing: enemyL's setExtendSkill addresses elgSkillTbl as
+    # `lit1275 + 0x10`, from moveEL2's jump table just before it.
+    earlier = {}
+    for g in list(game):
+        if g in PAIRED:
+            game.remove(g)
+            earlier[g] = PAIRED[g]
+            if PAIRED[g] in ours:
+                ours.remove(PAIRED[g])
     if len(game) != len(ours):
         sys.exit(f'graft: {func}: the game uses {len(game)} literals {game}, the C body {len(ours)} {ours}')
 
@@ -216,6 +229,8 @@ def graft(e, func, asm_path, asmobj_path, gd):
                 break
         else:
             sys.exit(f'graft: {func}: no literal of the C body has the content of the game literal {g}')
+    PAIRED.update(pair)
+    pair.update(earlier)
     pair = {'@' + LIT.match(g).group(1): o for g, o in pair.items()}
     tables = {('@' + LIT.match(g).group(1)): g for g in gtables}
     # The original code and its relocations.
