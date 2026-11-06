@@ -937,10 +937,13 @@ void ccEnemyL::setExtendSkill()
 INCLUDE_ASM("asm/nonmatchings/source/enemyL/setExtendSkill__8ccEnemyLFv.s")
 #endif
 
-// A copy of size bytes from src in a new block. Inline: the arguments load
-// first, and the block pointer has no debug-info local. The name is ours.
-inline void* DupMem(void* src, int size)
+// A copy of n elements of es bytes from src in a new block. Inline: the
+// arguments are bound right to left (the count's load, then src), and the size
+// is computed once in the body, as in the game. The block pointer has no
+// debug-info local. The name is ours.
+inline void* DupMem(void* src, int n, int es)
 {
+    int size = n * es;
     void* p = ccMalloc(size);
 
     if (p) {
@@ -959,7 +962,6 @@ inline void SetFarDown(ccOmniLight* l, float end, float end2)
 
 // Nonmatching (4 words): the game loads stData before shifting the vertex
 // count into the size (`sll s3` after `lw s1`); here the shift comes first.
-#ifdef NON_MATCHING
 void ccEnemyL::initELG()
 {
     ccMaterialChunk* mater;
@@ -977,7 +979,7 @@ void ccEnemyL::initELG()
         bobj1 = (ccObj*)anm->GetSubstAdrsF("OBJ_elg1body2", 0);
         clump->Duplicate(0x2008);
         stBuf0 = (ccModelDmaST*)DupMem(bobj0->model->mmat->stData,
-                                       bobj0->model->mmat->vertexNum * sizeof(ccModelDmaST));
+                                       bobj0->model->mmat->vertexNum, sizeof(ccModelDmaST));
         if (elgType == 2) {
             mater = (ccMaterialChunk*)ccsc->GetChunkAdrsF("MAT_clut2", 0);
             clut = (ccClutChunk*)ccsc->GetChunkAdrsF("CLT_elg1bodyc1", 0);
@@ -1020,9 +1022,6 @@ void ccEnemyL::initELG()
     sParam->mag1 = m1;
     maxSP = 999;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/enemyL/initELG__8ccEnemyLFv.s")
-#endif
 
 // Nonmatching: float-argument load order only (the stale-byte problem; the
 // matched enemy files fix theirs with knobs).
