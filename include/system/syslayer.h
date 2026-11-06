@@ -7,6 +7,7 @@
 
 class _sceDmaTag;
 class ccDLSortNode;
+class ccTexChunk;
 class ccLayer;
 class ccView;
 
@@ -38,8 +39,12 @@ public:
     ccLayer(short pri, ccView* v);  // inline: system/syslayer_ctor.h
     ~ccLayer();
     void Init(short pri, ccView* v);
-    void OnFlipExcept();
+    void Refresh();
     void OffFlipExcept();
+    void OnFlipExcept();
+    void Add();
+    void Del();
+    void MakePacketDrawBuffTrans(ccTexChunk* texChunk);
     static void AddAll(_sceDmaTag* tag);
     static ccLayer* root;
     static ccLayer* active;
@@ -69,6 +74,11 @@ public:
     /* 0x36 */ signed short psm;
 
     ccBufferSampling();
+    void Init();
+    void SetReflex(float scale, float r, unsigned int abgr);
+    void SetShade(int blockSize, float zpos, unsigned int abgr);
+    void SetShade(int _psm, int fx, int fy, int _tw, int _th, float zpos, unsigned int abgr);
+    void MakePacket(ccLayer* layer);
 };
 typedef char check_size_ccBufferSampling[sizeof(ccBufferSampling) == 0x38 ? 1 : -1];
 

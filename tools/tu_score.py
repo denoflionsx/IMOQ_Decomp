@@ -56,6 +56,33 @@ def known_units():
     return units
 
 
+def combined_members():
+    """{target:member: set of functions still INCLUDE_ASM in its source}.
+
+    Members of a combined compile (config/combined.txt) have no units.txt line
+    but are being decompiled; only their assembly-only functions are left.
+    """
+    out = {}
+    path = os.path.join(ROOT, 'config', 'combined.txt')
+    if not os.path.exists(path):
+        return out
+    for line in open(path):
+        line = line.split('#', 1)[0].split()
+        if not line:
+            continue
+        t = line[0].split(':', 1)[0]
+        for m in line[1:]:
+            left = set()
+            for ext in ('.cpp', '.c', '.CPP'):
+                src = os.path.join(ROOT, 'src', m + ext)
+                if os.path.exists(src):
+                    left = set(re.findall(r'INCLUDE_ASM\("asm/nonmatchings/[^"]*/([^"/]+)\.s"\)',
+                                          open(src, encoding='utf-8').read()))
+                    break
+            out[f'{t}:{m}'] = left
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--top', type=int, default=15)
@@ -65,6 +92,7 @@ def main():
     a = ap.parse_args()
 
     known = known_units()
+    members = combined_members()
     tus = {}
     for t in ('main', 'gcmn', 'demo', 'desktop', 'toppage'):
         base = os.path.join(ROOT, 'asm', t)
@@ -76,7 +104,10 @@ def main():
             key = f'{t}:{unit}'
             if not a.all and (unit.startswith(LIBS) or unit in ASM_UNITS or key in known):
                 continue
-            tus.setdefault(key, []).extend(functions(path))
+            fs = functions(path)
+            if key in members and not a.all:
+                fs = [f for f in fs if f[0] in members[key]]
+            tus.setdefault(key, []).extend(fs)
 
     all_f = [f for fs in tus.values() for _, f, _ in fs]
     k = statistics.median(all_f)
