@@ -3,6 +3,9 @@
 // animation through a sky of drifting rocks and clouds; field 12 is the
 // landing site with three hit boxes.
 
+// Declares ccCoord::SetMatrix_PosRotXYZ (see system/libcc3d.h).
+#define CCCOORD_ROT_XYZ
+
 #include "eetypes.h"
 #include "source/area.h"
 #include "source/calc.h"
