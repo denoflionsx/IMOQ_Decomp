@@ -246,44 +246,58 @@ unsigned int ccUngzip::updcrc(unsigned char* s, unsigned int n)
     return c ^ 0xFFFFFFFF;
 }
 
-// The gzip magic test. Inline: its arguments are bound right to left, so the
-// first byte read is m0. The game compares the second byte of the old magic
-// with the old magic's first byte. The name is ours.
-inline int IsMagic(char m1, char m0)
+// gzip's 4-byte time stamp and 2-byte extra-field length, read through inlines:
+// the game's debug info has stamp and len in $v0 (copies of the inlines'
+// return values). The names are ours.
+static inline unsigned int GzipLong(ccUngzip* z)
 {
-    return (m0 == GZIP_MAGIC[0] && m1 == GZIP_MAGIC[1]) || (m0 == OLD_GZIP_MAGIC[0] && m1 == OLD_GZIP_MAGIC[0]);
+    unsigned int n;
+
+    n = z->get_byte();
+    n |= ((unsigned int)z->get_byte()) << 8;
+    n |= ((unsigned int)z->get_byte()) << 16;
+    n |= ((unsigned int)z->get_byte()) << 24;
+    return n;
 }
 
-// Nonmatching: the game tests the magic bytes with direct branches and one
-// pointer to each magic string, and compares the second byte with the old
-// magic's first byte; this inline materializes the comparison.
-#ifdef NON_MATCHING
+static inline unsigned int GzipShort(ccUngzip* z)
+{
+    unsigned int n;
+
+    n = z->get_byte();
+    n |= ((unsigned int)z->get_byte()) << 8;
+    return n;
+}
+
 int ccUngzip::GetMethod(int)
 {
     unsigned int stamp;
     unsigned int len;
     char c;
+    char magic[2];
 
     method = -1;
-    if (IsMagic((char)get_byte(), (char)get_byte())) {
+    magic[0] = (char)get_byte();
+    magic[1] = (char)get_byte();
+    // The (char*) casts make each magic string's address a pointer value that
+    // is loaded once (plain GZIP_MAGIC[1] re-addresses every byte). The game
+    // compares the second byte with the old magic's first byte.
+    if ((magic[0] == ((char*)GZIP_MAGIC)[0] && magic[1] == ((char*)GZIP_MAGIC)[1]) ||
+        (magic[0] == ((char*)OLD_GZIP_MAGIC)[0] && magic[1] == ((char*)OLD_GZIP_MAGIC)[0])) {
         method = get_byte();
         if (method != DEFLATED) {
             exit_code = 1;
             return -1;
         }
         flags = get_byte();
-        stamp = get_byte();
-        stamp |= ((unsigned int)get_byte()) << 8;
-        stamp |= ((unsigned int)get_byte()) << 16;
-        stamp |= ((unsigned int)get_byte()) << 24;
+        stamp = GzipLong(this);
         if (stamp != 0) {
             time_stamp = stamp;
         }
         (void)get_byte();
         (void)get_byte();
         if ((flags & EXTRA_FIELD) != 0) {
-            len = get_byte();
-            len |= ((unsigned int)get_byte()) << 8;
+            len = GzipShort(this);
             while (len--) {
                 (void)get_byte();
             }
@@ -300,9 +314,6 @@ int ccUngzip::GetMethod(int)
     }
     return method;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/system/ungzip/GetMethod__8ccUngzipFi.s")
-#endif
 
 void ccUngzip::flush_window()
 {
