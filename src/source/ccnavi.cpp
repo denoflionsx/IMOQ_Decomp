@@ -1100,7 +1100,52 @@ void ccNavi::CheckBeaconPos2D(float* p, int n)
 #pragma opt_common_subs reset
 
 #ifdef NON_MATCHING
-// Not matched yet: the neighbour flags' expression shape (114 words).
+// Nonmatching: 1 word. The four neighbour terms are statement inlines (expanded
+// in order A, B, C, D, then summed), but the game's last add is D + C, ours C + D.
+static inline int NaviBit0(unsigned char* t, int x, int y)
+{
+    if (y - 1 < 0) {
+        return 0;
+    }
+    if (t[(y - 1) + (x << 8)] != 0 && t[(y - 1) + (x << 8)] != 4) {
+        return 1;
+    }
+    return 0;
+}
+
+static inline int NaviBit1(unsigned char* t, int x, int y)
+{
+    if (x + 1 > 255) {
+        return 0;
+    }
+    if (t[y + (x << 8) + 256] != 0 && t[y + (x << 8) + 256] != 4) {
+        return 2;
+    }
+    return 0;
+}
+
+static inline int NaviBit2(unsigned char* t, int x, int y)
+{
+    if (y + 1 > 255) {
+        return 0;
+    }
+    if (t[(y + 1) + (x << 8)] != 0 && t[(y + 1) + (x << 8)] != 4) {
+        return 4;
+    }
+    return 0;
+}
+
+static inline int NaviBit3(unsigned char* t, int x, int y)
+{
+    if (x - 1 < 0) {
+        return 0;
+    }
+    if (t[y + (x << 8) - 256] != 0 && t[y + (x << 8) - 256] != 4) {
+        return 8;
+    }
+    return 0;
+}
+
 void SetPathFindingMap()
 {
     int a;
@@ -1121,11 +1166,7 @@ void SetPathFindingMap()
                 for (y = mm[1]; y < mm[1] + mm[2]; y++) {
                     a = t[y + (x << 8)];
                     if (a != 0 && a != 4) {
-                        buf[y + (x << 8)] =
-                            ((y - 1 >= 0) ? ((t[(y - 1) + (x << 8)] != 0 && t[(y - 1) + (x << 8)] != 4) ? 1 : 0) : 0) +
-                            ((x + 1 < 256) ? ((t[y + ((x + 1) << 8)] != 0 && t[y + ((x + 1) << 8)] != 4) ? 2 : 0) : 0) +
-                            ((y + 1 < 256) ? ((t[(y + 1) + (x << 8)] != 0 && t[(y + 1) + (x << 8)] != 4) ? 4 : 0) : 0) +
-                            ((x - 1 >= 0) ? ((t[y + ((x - 1) << 8)] != 0 && t[y + ((x - 1) << 8)] != 4) ? 8 : 0) : 0);
+                        buf[y + (x << 8)] = NaviBit0(t, x, y) + (NaviBit1(t, x, y) + (NaviBit2(t, x, y) + NaviBit3(t, x, y)));
                     }
                 }
             }
