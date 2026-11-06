@@ -27,7 +27,7 @@ This is a matching PS2 decompilation of USA SLUS_202.67. See
 - `iso/`: locally extracted retail files; ignored by Git.
 - `asm/`, `assets/`, `build/`, `obj/`: generated files; ignored by Git.
 - `tools/setup.py`: pinned tool downloads.
-- `tools/buildtools/`: the Metrowerks compiler wrapper and ELF adapter.
+- `tools/buildtools/`: the Metrowerks compiler and linker wrappers and the ELF adapter.
 
 ## Code style
 

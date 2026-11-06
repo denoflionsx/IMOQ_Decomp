@@ -12,6 +12,9 @@ from pathlib import Path
 from elftools.elf.elffile import ELFFile
 
 CROSS = 'tools/binutils/mips-ps2-decompals-'
+SHT_MWCATS = 0xCA2A82C2
+STB_GLOBAL = 1
+STB_MULTIDEF = 13  # MWCC binding for duplicate inline functions and vtables
 
 
 def read_elf(data):
@@ -27,19 +30,23 @@ def symbols(elf):
                 yield section['sh_offset'] + index * section['sh_entsize'], symbol
 
 
-def fix(data, original=None):
+def restore_alignment(data, original):
+    """mwccgap writes sh_addralign as though it were an exponent; restore the compiler's byte alignment."""
     elf = read_elf(data)
-    compiled = read_elf(original) if original is not None else None
+    compiled = read_elf(original)
     for index, section in enumerate(elf.iter_sections()):
-        if compiled is not None and index < compiled.num_sections():
-            previous = compiled.get_section(index)
-            if previous.name == '.rodata':
-                # mwccgap treats sh_addralign as an exponent instead of a byte count.
-                if section.name != previous.name:
-                    raise ValueError('mwccgap changed section indices; cannot preserve alignment')
-                offset = elf['e_shoff'] + index * elf['e_shentsize']
-                struct.pack_into('<I', data, offset + 32, previous['sh_addralign'])
-        if section['sh_type'] in ('SHT_MIPS_DEBUG', 0xCA2A82C2):  # SHT_MWCATS
+        if index < compiled.num_sections() and compiled.get_section(index).name == '.rodata':
+            if section.name != '.rodata':
+                raise ValueError('mwccgap changed section indices; cannot preserve alignment')
+            offset = elf['e_shoff'] + index * elf['e_shentsize']
+            struct.pack_into('<I', data, offset + 32, compiled.get_section(index)['sh_addralign'])
+
+
+def fix(data):
+    """Adapt Metrowerks metadata for GNU tools in comparison copies."""
+    elf = read_elf(data)
+    for index, section in enumerate(elf.iter_sections()):
+        if section['sh_type'] in ('SHT_MIPS_DEBUG', SHT_MWCATS):
             offset = elf['e_shoff'] + index * elf['e_shentsize']
             struct.pack_into('<I', data, offset + 4, 1)  # SHT_PROGBITS
     flags = (elf['e_flags'] & ~0xF000) | 0x2000  # O64 ABI
@@ -47,7 +54,7 @@ def fix(data, original=None):
     # MWCC binding 13 permits duplicate inline functions and vtables.
     for offset, symbol in symbols(elf):
         if symbol['st_info']['bind'] == 'STB_LOPROC':
-            data[offset + 12] = (2 << 4) | (data[offset + 12] & 0xF)
+            data[offset + 12] = (STB_GLOBAL << 4) | (data[offset + 12] & 0xF)
 
 
 def align_literals(data, minimum):
@@ -107,31 +114,93 @@ def dropped_rodata(elf, functions, keep):
     return {index for index, names in users.items() if None not in names and names.isdisjoint(keep)}
 
 
-def name_text_sections(data, keep):
-    """Name function sections for the linker; mark unused inline literals for discard."""
+def rename_sections(data, renamed):
+    """Rewrite section names by index, appending a new section name table."""
     elf = read_elf(data)
-    sections = list(elf.iter_sections())
-    functions = {symbol['st_shndx']: symbol.name for _, symbol in symbols(elf)
-                 if symbol['st_info']['type'] == 'STT_FUNC' and symbol['st_value'] == 0}
-    dropped = dropped_rodata(elf, functions, keep)
-    renamed = {}
-    for index, section in enumerate(sections):
-        if section.name == '.text' and index in functions:
-            # Template punctuation is not valid in a linker script.
-            renamed[index] = '.text.' + re.sub(r'[^A-Za-z0-9_.$]', '_', functions[index])
-        elif index in dropped:
-            renamed[index] = '.rodata.dropped'
-    for index, section in enumerate(sections):
-        if section['sh_type'] == 'SHT_REL' and section['sh_info'] in renamed:
-            renamed[index] = '.rel' + renamed[section['sh_info']]
     table = bytearray(b'\0')
-    for index, section in enumerate(sections):
+    for index, section in enumerate(elf.iter_sections()):
         offset = elf['e_shoff'] + index * elf['e_shentsize']
         struct.pack_into('<I', data, offset, len(table))
         table += renamed.get(index, section.name).encode('latin1') + b'\0'
     offset = elf['e_shoff'] + elf['e_shstrndx'] * elf['e_shentsize']
     struct.pack_into('<II', data, offset + 16, len(data), len(table))
     data += table
+
+
+def function_sections(elf):
+    return {symbol['st_shndx']: symbol.name for _, symbol in symbols(elf)
+            if symbol['st_info']['type'] == 'STT_FUNC' and symbol['st_value'] == 0
+            and isinstance(symbol['st_shndx'], int) and elf.get_section(symbol['st_shndx']).name == '.text'}
+
+
+def discard_unkept(data, keep):
+    """Mark functions absent from retail, with their literals and catalog entries, for removal.
+
+    The link runs without dead-stripping (see docs/decompilation.md), so unused inline copies are removed here.
+    """
+    elf = read_elf(data)
+    sections = list(elf.iter_sections())
+    functions = function_sections(elf)
+    drop = {index for index, name in functions.items() if name not in keep}
+    if not drop:
+        return
+    drop |= dropped_rodata(elf, functions, keep)
+    for section in sections:
+        if section['sh_type'] == 'SHT_REL' and sections[section['sh_info']].name == '.mwcats':
+            symtab = elf.get_section(section['sh_link'])
+            if {symtab.get_symbol(r['r_info_sym'])['st_shndx'] for r in section.iter_relocations()} & drop:
+                drop.add(section['sh_info'])
+    drop |= {index for index, section in enumerate(sections) if section['sh_type'] == 'SHT_REL' and section['sh_info'] in drop}
+    rename_sections(data, {index: '.rel.discard' if sections[index]['sh_type'] == 'SHT_REL' else '.discard' for index in drop})
+
+
+def reorder_functions(data, order):
+    """Move function sections, each with the sections MWCC emits after it, into the given order."""
+    elf = read_elf(data)
+    count = elf.num_sections()
+    functions = {name: index for index, name in function_sections(elf).items()}
+    wanted = [functions[name] for name in order if name in functions]
+    if wanted == sorted(wanted):
+        return
+    groups, current = {}, None
+    for index in range(1, count):
+        if index in functions.values():
+            current = index
+        if current is not None:
+            groups.setdefault(current, []).append(index)
+    first = min(wanted)
+    last = max(groups[index][-1] for index in wanted)
+    moved = [index for start in wanted for index in groups[start]]
+    if sorted(moved) != list(range(first, last + 1)):
+        raise ValueError('reordered functions are not contiguous in the object')
+    order_map = list(range(count))
+    order_map[first:last + 1] = moved
+    new_index = {old: new for new, old in enumerate(order_map)}
+    shoff, size = elf['e_shoff'], elf['e_shentsize']
+    headers = [bytes(data[shoff + i * size:shoff + (i + 1) * size]) for i in range(count)]
+    for new, old in enumerate(order_map):
+        header = bytearray(headers[old])
+        sh_type, = struct.unpack_from('<I', header, 4)
+        link, info = struct.unpack_from('<II', header, 24)
+        struct.pack_into('<II', header, 24, new_index[link] if link else 0, new_index[info] if sh_type == 9 else info)
+        data[shoff + new * size:shoff + (new + 1) * size] = header
+    for offset, _ in symbols(elf):
+        shndx, = struct.unpack_from('<H', data, offset + 14)
+        if 0 < shndx < 0xFF00:
+            struct.pack_into('<H', data, offset + 14, new_index[shndx])
+    struct.pack_into('<H', data, 0x32, new_index[elf['e_shstrndx']])
+
+
+def multidef_names(data):
+    return {symbol.name for _, symbol in symbols(read_elf(data))
+            if symbol['st_info']['bind'] == 'STB_LOPROC' and symbol['st_shndx'] != 'SHN_UNDEF'}
+
+
+def restore_multidef(data, names):
+    """GNU objcopy demotes binding 13 to local; restore it."""
+    for offset, symbol in symbols(read_elf(data)):
+        if symbol.name in names and symbol['st_shndx'] != 'SHN_UNDEF' and symbol['st_info']['type'] != 'STT_SECTION':
+            data[offset + 12] = (STB_MULTIDEF << 4) | (data[offset + 12] & 0xF)
 
 
 def read_symbol_names(tables):
@@ -162,18 +231,23 @@ def main():
     parser.add_argument('--keep-local-names', type=Path, required=True)
     parser.add_argument('--extern-section', action='append', default=[])
     parser.add_argument('--keep-funcs', type=Path, required=True)
+    parser.add_argument('--order', type=Path, help='function order for units the layout places out of compiler order')
     parser.add_argument('source', type=Path)
     parser.add_argument('output', type=Path)
     args = parser.parse_args()
+    # The source is native MWCC output; the link copy keeps Metrowerks section types and bindings for MWLD.
     data = bytearray(args.source.read_bytes())
-    fix(data)
     align_literals(data, 8)
+    if args.order:
+        reorder_functions(data, args.order.read_text().split())
     gone = extern_sections(data, args.extern_section)
-    name_text_sections(data, set(args.keep_funcs.read_text().splitlines()))
+    discard_unkept(data, set(args.keep_funcs.read_text().split()))
+    multidef = multidef_names(data)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_bytes(data)
+    # The static initializer table and debug information remain outside the linked objects.
     command = [CROSS + 'objcopy']
-    for section in gone:
+    for section in [*gone, '.discard', '.ctor', '.debug', '.line']:
         command += ['--remove-section', section, '--remove-section', '.rel' + section]
     keep = set(args.keep_local_names.read_text().splitlines())
     only = set(args.globalize_names.read_text().splitlines())
@@ -183,8 +257,10 @@ def main():
             file.write('\n'.join(names) + '\n')
             file.flush()
             command.append(f'--globalize-symbols={file.name}')
-        if len(command) > 1:
-            subprocess.run(command + [str(args.output)], check=True)
+        subprocess.run(command + [str(args.output)], check=True)
+    data = bytearray(args.output.read_bytes())
+    restore_multidef(data, multidef)
+    args.output.write_bytes(data)
 
 
 if __name__ == '__main__':

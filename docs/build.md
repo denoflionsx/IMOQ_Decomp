@@ -25,9 +25,14 @@ Configuration verifies the inputs, extracts the ELF's main load image, and runs
 Splat. It cleans generated artifacts by default; `--noclean` preserves them.
 Reconfigure after changing layouts, compiler flags, source files, or assembly includes.
 
-Outputs are `build/SLUS_202.67.{elf,map,rom}` and equivalents for each PRG.
-All five image checksums must report `OK`. The ELF files are link containers;
-the `.rom` files are the byte-matching load images.
+MWLD links main and the four overlays in one run, as the retail ELF was linked.
+Configuration writes the layout to `build/link.lcf`; `tools/buildtools/mwld.py`
+stages the objects, runs the linker, and extracts the load images.
+Outputs are `build/SLUS_202.67.{elf,xMAP}` and a `.rom` and `.map` for each image.
+All five image checksums must report `OK`. The ELF is a link container whose
+overlay sections are empty, as in retail; the `.rom` files are the byte-matching
+load images. The `.map` files are GNU-style maps written from the MWLD map for
+asm-differ and `mapfile_parser`.
 
 ## Comparing code
 
@@ -99,9 +104,9 @@ Files beside each source object's path in `build/<target>/src/` serve different 
 | `.raw.o` | Untouched initial compiler output, without assembly fallbacks. |
 | `.o` | Comparison copy with GNU-compatible ELF metadata. |
 | `.asm.raw.o` | Untouched mwccgap placeholder compilation, for partial units. |
-| `.asm.o` | Combined C/C++ and assembly object, for partial units. |
+| `.asm.o` | Combined C/C++ and assembly object with native MWCC metadata, for partial units. |
 
-`build/src/` contains the copies adapted for linking. A partial linked unit's
+`build/src/` contains the MWLD link copies; `build/link/` holds the staged link inputs. A partial linked unit's
 `--nonmatching` attempt goes under `build/<target>/nonmatching/src/`; it does not
 replace the linked fallback.
 
