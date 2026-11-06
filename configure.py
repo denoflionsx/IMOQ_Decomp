@@ -130,10 +130,16 @@ def load_units():
 
 
 def find_source(unit):
+    # Compare exact names: on a case-insensitive disk sndSYS.cpp would "exist"
+    # for sndSYS.CPP, and the compiler names __sinit_* after the path it gets.
+    d, base = os.path.split(f'src/{unit}')
+    try:
+        names = set(os.listdir(d))
+    except OSError:
+        return None
     for ext in ('.cpp', '.c', '.CPP'):
-        p = f'src/{unit}{ext}'
-        if os.path.exists(p):
-            return p
+        if base + ext in names:
+            return f'{d}/{base}{ext}'
     return None
 
 

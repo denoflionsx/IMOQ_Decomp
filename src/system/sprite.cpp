@@ -883,21 +883,45 @@ ccMask::~ccMask()
     }
 }
 
-#ifdef NON_MATCHING
-// The game keeps PacketTop's unused ctrl test, and has no saved &packet.
+// SendPacketS's own copy of PacketTop. Its result is discarded through
+// (void), which keeps the branches (the ctrl test) but drops the address
+// arithmetic, as in the game. The failed allocation jumps to the shared
+// return 0. The name is ours.
+static inline ccDma* PacketTopS(ccSprite* s, ccLayer* l)
+{
+    if (!s->packet) {
+        s->packet = (ccDma*)l->packetCtrl.GetWork((s->packetSize << 4) + 0x90);
+        if (!s->packet) {
+            goto fail;
+        }
+    }
+    return (s->ctrl & 8) ? (ccDma*)((char*)s->packet + (s->packetNum * (s->nreg + 1) << 4) + 0xA0)
+                         : (ccDma*)((char*)s->packet + (s->packetNum * s->nreg << 4) + 0xB0);
+fail:
+    return 0;
+}
+
+// Through the inline's parameter, msp is loaded once even with common
+// subexpressions off. The name is ours.
+static inline void SendIf(ccSprite* p)
+{
+    if (p) {
+        p->SendPacket();
+    }
+}
+
+// Common subexpressions off: the game reloads packet after storing it and
+// keeps no saved &packet.
+#pragma opt_common_subs off
 void ccMask::SendPacketS()
 {
-    if (msp) {
-        msp->SendPacket();
-    }
+    SendIf(msp);
     if (!packetNum) {
-        PacketTop(this, LayerOf(this));
+        (void)PacketTopS(this, LayerOf(this));
     }
     SendPacket();
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/system/sprite/SendPacketS__6ccMaskFv.s")
-#endif
+#pragma opt_common_subs reset
 
 // Pointer-first setters: the game evaluates the values before the sprite
 // pointer. The names are ours.
