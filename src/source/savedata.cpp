@@ -385,24 +385,17 @@ void SaveData_control::DiaWindow()
 // evaluating Y's sum left first; here listNO loads before MoveY. Plain
 // expressions evaluate the product first; passing listNO to an inline makes
 // the sum left-first but binds listNO at the top.
-#ifdef NON_MATCHING
-static inline float ListY(SaveData_control* s, int no)
-{
-    return s->laysize.y + s->MoveY * no + s->MoveY + 3.0f;
-}
-
 void SaveData_control::DrawCur()
 {
     float X;
     float Y;
 
     X = laysize.x;
-    Y = ListY(this, listNO);
+    // The no-op cast makes the left operand heavier, so the sum is evaluated
+    // left first and listNO is loaded after MoveY and laysize.y, as in the game.
+    Y = (float)(laysize.y) + MoveY * listNO + MoveY + 3.0f;
     TimeAlphaCurDraw(X, Y, 0);
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/savedata/DrawCur__16SaveData_controlFv.s")
-#endif
 
 void SaveData_control::TimeAlphaCurDraw(int x, int y, int Modeflg)
 {
