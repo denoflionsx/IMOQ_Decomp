@@ -280,20 +280,6 @@ void ccDLSortNode::StoreDLNode(ccDrawPacketCtrl* packetCtrl)
 }
 #pragma dont_inline reset
 
-#ifdef NON_MATCHING
-
-inline ccDLSortNode* NewDLSortNode(float z, _sceDmaTag* headTag, _sceDmaTag* tailTag)
-{
-    ccDLSortNode* n = ccDLSort::buffNow++;
-
-    n->z = z;
-    n->front = 0;
-    n->back = 0;
-    n->headTag = headTag;
-    n->tailTag = tailTag;
-    return n;
-}
-
 void ccDLSort::Add(float z, _sceDmaTag* headTag, _sceDmaTag* tailTag)
 {
     ccDLSortNode* now;
@@ -301,7 +287,12 @@ void ccDLSort::Add(float z, _sceDmaTag* headTag, _sceDmaTag* tailTag)
     ccDLSortNode* node;
 
     if (buffNow < buffEnd) {
-        node = NewDLSortNode(z, headTag, tailTag);
+        node = buffNow++;
+        node->z = z;
+        node->front = 0;
+        node->back = 0;
+        node->headTag = headTag;
+        node->tailTag = tailTag;
         for (nxt = root; nxt;) {
             now = nxt;
             if (z > nxt->z) {
@@ -320,11 +311,9 @@ void ccDLSort::Add(float z, _sceDmaTag* headTag, _sceDmaTag* tailTag)
             }
         }
         root = node;
+        return;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/system", Add__8ccDLSortFfP10_sceDmaTagP10_sceDmaTag);
-#endif
 
 #ifdef NON_MATCHING
 // The default frame; the view is put on the view list.
