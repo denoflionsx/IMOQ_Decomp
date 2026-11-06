@@ -103,6 +103,9 @@ public:
     void AwakeDistantLight();
     void SetLightDirection(ccDistantLight* light);
     void SetStartPos(float* pos);
+    void SetTransMode(int mode);
+    void SetTransCenter(float* pos);
+    void SetTransDiff(float* diff);
     float GetHeight(float x, float y);
     void GetCenter(float* center);
     float GetMapAlpha();

@@ -124,3 +124,4 @@ demo:source/DataControl link   -O2,p -inline auto
 desktop:source/savedata link   -O2,p -inline auto
 main:source/sndSYS     link   -O2,p -inline auto
 main:source/mother     link   -O2,p -inline auto
+gcmn:source/areabk0    link   -O2,p -inline auto
