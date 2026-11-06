@@ -119,3 +119,4 @@ main:source/stream     link   -O2,p -inline auto
 main:system/shadow     link   -O4,p -inline auto
 gcmn:source/town04     link   -O2,p -inline auto
 gcmn:source/gmetc      link   -O2,p -inline auto
+demo:source/DataControl link   -O2,p -inline auto
