@@ -35,6 +35,14 @@ Separate entries mark a unit whose retail order differs, as in `uprollstr`; its 
 copy is reordered to match. This is provisional until the source emits retail order.
 mwccgap keeps fallbacks at their source positions.
 
+The LCF writes each 64-byte `MWo3` header using `OVERLAYID`, `ADDR`, and linked
+text/data/BSS boundaries. Text size excludes the header and includes alignment
+padding; data includes rodata, initializer code, and the initializer pointer table.
+Data, BSS, and the image end align to `0x80`. Initializer ranges use the linked
+table and its end label; an empty table has both bounds at the data end, as in
+TOPPAGE. The YAML header entries remain extraction references with
+`linker_entry: false`.
+
 Retail places overlay units' small data and vtables in main. Small-data references
 must stay within the signed 16-bit displacement range of the shared GP; vtables
 follow the observed layout, not a GP requirement. The joint link lets an overlay
@@ -167,7 +175,7 @@ compiler flags or original source.
 | [3s-decomp](https://github.com/crowded-street/3s-decomp/blob/main/tools/lcf/generate_lcf.py) | Direct Splat-entry-to-LCF generation. Its game-specific alignment tables and assembly rewrites are unnecessary here. |
 | [SPPS](https://github.com/Daniel-McCarthy/SPPS/blob/main/Makefile) | Also uses `-nodead` and compiler-only comparisons. Parsing GNU scripts and merging objects would add an unnecessary conversion step here. |
 | [memory-of-alessa](https://github.com/dreamingmoths/memory-of-alessa/blob/main/Makefile) | Native MWLD, separate compiler/linker versions, and `-mno-branch-relocs`. Keep upstream mwccgap rather than adopting its fork and larger build framework. |
-| [mh1j](https://github.com/2Tie/mh1j/blob/main/tools/lcf/generate_lcf.py) | Joint MWLD overlay regions and direct Splat entries. Its LCF-written `MWo3` headers are the next useful model for removing fixed layout metadata. |
+| [mh1j](https://github.com/2Tie/mh1j/blob/main/tools/lcf/generate_lcf.py) | Joint MWLD overlay regions, direct Splat entries, and LCF-written `MWo3` headers. These fit the existing generator without another build step. |
 
 Assembler `-mno-pdr` and explicit `MWCIncludes` follow
 [mh1j's Makefile](https://github.com/2Tie/mh1j/blob/main/Makefile), avoiding descriptor
@@ -179,27 +187,26 @@ bundled 2.40 prints relocations preceding a selected function.
 [decomp-toolkit](https://github.com/encounter/decomp-toolkit#dwarf-dump) supplies
 DWARF 1 inspection; its GameCube/Wii reconstruction pipeline does not replace Splat.
 
-This project has five Ninja rules. Its progress includes SDK code that PaRappa
-excludes, so percentages are not directly comparable.
+This project has four Ninja rules: assembly, MWCC, MWLD, and checksums. Its progress
+includes SDK code that PaRappa excludes, so percentages are not directly comparable.
 
 ## Shiftability
 
 The images match at retail addresses; the complete program is not yet shiftable.
 A native MWLD 2.4 relink with all five memory origins increased by `0x1000` moved
-all 43,924 checked `R_MIPS_32` pointers. Section-backed symbols, including GP and
-DESKTOP's small data, also moved; fixed LCF assignments were excluded. This checks
-relocation behavior, not runtime correctness or all instruction relocations.
+all 43,924 checked `R_MIPS_32` pointers and the headers' load addresses and initializer
+bounds. Independent text, data, and BSS growth checks also preserved header sizes
+and ELF memory bounds, including adding BSS to TOPPAGE. These checks do not establish
+runtime correctness or complete instruction relocation coverage.
 
 Remaining work:
 
 - Replace remaining address-only imports with shared link-time definitions. Main
   and overlays reference one another; overlapping overlay addresses alone imply no dependency.
-- Generate overlay headers from the layout. The shift probe leaves their embedded
-  addresses unchanged because they are still copied from retail.
 - Verify GP placement, heap bounds, data ownership, alignment, and code relocations
   under layout changes.
 
-MWLD 2.4 is not established as the original linker version. `_gp`, the initializer
-table start, and the empty exception table are layout-derived; overlay headers,
-the initializer table contents, and `linker_data` remain assembly. Keep unknown
+MWLD 2.4 is not established as the original linker version. `_gp`, overlay headers,
+initializer table starts, and the empty exception table are layout-derived. The
+initializer table contents and `linker_data` remain assembly. Keep unknown
 references fatal and check every image byte.

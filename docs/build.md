@@ -31,12 +31,15 @@ assembly includes. Ordinary source and header edits only need Ninja.
 
 MWLD links main and the four overlays in one run, as the retail ELF was linked.
 Configuration writes the layout to `build/link.lcf`; `tools/buildtools/mwld.py`
-stages the objects, runs the linker, and extracts the load images.
+reads its companion `link.json`, stages the objects, runs the linker, and extracts
+the load images. MWLD generates the overlay headers from linked boundaries;
+the extracted retail header files serve only as references.
 Outputs are `build/SLUS_202.67.{elf,xMAP}` and a `.rom` and `.map` for each image.
 All five image checksums must report `OK`. The ELF is a link container whose
 overlay sections are empty, as in retail; the `.rom` files are the byte-matching
 load images. The `.map` files combine MWLD's input ranges with the ELF's mangled
-symbols. asm-differ and `mapfile_parser` do not parse this PS2 xMAP format directly.
+symbols, generated headers, and padding so ROM offsets remain correct. asm-differ
+and `mapfile_parser` do not parse this PS2 xMAP format directly.
 
 ## Comparing code
 

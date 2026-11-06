@@ -160,7 +160,7 @@ def build_target(ninja, target, basename, entries):
     safe_names = declared_symbols(target)
     duplicate_names = {re.sub(r'_[0-9A-F]{6,8}$', '', n) for n in safe_names if re.search(r'_[0-9A-F]{6,8}$', n)} & safe_names
     source_dependencies = sorted({COMPILER, WIBO, CROSS + 'as', CROSS + 'objcopy',
-                                  'tools/buildtools/mwcc.py', PATCHER, 'tools/mwccgap/mwccgap/mwccgap.py',
+                                  'tools/buildtools/mwcc.py', PATCHER,
                                   *map(str, symbol_name_files(target)),
                                   *map(str, Path('include').rglob('*.h')),
                                   *map(str, Path('tools/mwccgap/mwccgap').glob('*.py'))})
@@ -175,10 +175,15 @@ def build_units(ninja, image, owned_sections, objdiff_units, nonmatching):
     names, refs_path = image['names'], image['refs_path']
     for unit in image['code_units']:
         src = source_path(unit)
-        has_assembly = src is not None and re.search(r'^\s*INCLUDE_(?:ASM|RODATA)\(', src.read_text(), re.M) is not None
-        complete = unit in linked and not has_assembly
         report = dict(name=f'{target}/{unit}', target_path=f'obj/{target}/{unit}.o',
-                      metadata=dict(complete=complete, progress_categories=[target]))
+                      metadata=dict(complete=False, progress_categories=[target]))
+        objdiff_units.append(report)
+        if src is None:
+            if unit in linked:
+                raise ValueError(f'{unit}: linked source unit has no source file')
+            continue
+        has_assembly = re.search(r'^\s*INCLUDE_(?:ASM|RODATA)\(', src.read_text(), re.M) is not None
+        report['metadata'].update(complete=unit in linked and not has_assembly, source_path=str(src))
         dependencies = image['source_dependencies'].copy()
         context = '' if unit == 'source/webnews' else f'--context {CONTEXT}'
         if context:
@@ -186,8 +191,6 @@ def build_units(ninja, image, owned_sections, objdiff_units, nonmatching):
         variables = {'flags': FILE_FLAGS.get(unit, DEFAULT_FLAGS), 'context': context}
         outputs = []
         if unit in linked:
-            if src is None:
-                raise ValueError(f'{unit}: linked source unit has no source file')
             owned = owned_sections[unit]
             keep = f'build/{target}/keep/{unit}.txt'
             functions = re.findall(r'^glabel (\S+)', Path(f'asm/{target}/{unit}.s').read_text(), re.M)
@@ -222,31 +225,42 @@ def build_units(ninja, image, owned_sections, objdiff_units, nonmatching):
                 f'--keep-local-names {keep_local} {link_input} {link}')
         else:
             variables['flags'] += ' -DNON_MATCHING'
-        if src is not None:
-            obj = f'build/{target}/{src}.o'
-            raw = str(Path(obj).with_suffix('.raw.o'))
-            variables['raw'] = raw
-            includes = [str(p) for p in Path('src/system').glob('sys*.cpp')] if unit == 'system/system' else []
-            ninja.build(obj, 'ee_cc' if src.suffix == '.c' else 'ee_cpp', str(src),
-                        implicit=dependencies + includes, implicit_outputs=[raw] + outputs, variables=variables)
-            if unit in linked or report['name'] in nonmatching:
-                report['base_path'] = obj
-            if unit in linked and has_assembly:
-                attempt = f'build/{target}/nonmatching/{src}.o'
-                attempt_raw = str(Path(attempt).with_suffix('.raw.o'))
-                attempt_variables = variables | {'flags': variables['flags'] + ' -DNON_MATCHING',
-                                                 'raw': attempt_raw, 'assembly': '', 'link_command': ''}
-                ninja.build(attempt, 'ee_cc' if src.suffix == '.c' else 'ee_cpp', str(src),
-                            implicit=dependencies + includes, implicit_outputs=[attempt_raw], variables=attempt_variables)
-                if report['name'] in nonmatching:
-                    report['base_path'] = attempt
-            report['metadata']['source_path'] = str(src)
-        objdiff_units.append(report)
+        obj = f'build/{target}/{src}.o'
+        raw = str(Path(obj).with_suffix('.raw.o'))
+        variables['raw'] = raw
+        if unit == 'system/system':
+            dependencies += map(str, Path('src/system').glob('sys*.cpp'))
+        ninja.build(obj, 'mwcc', str(src), implicit=dependencies, implicit_outputs=[raw] + outputs, variables=variables)
+        if unit in linked or report['name'] in nonmatching:
+            report['base_path'] = obj
+        if unit in linked and has_assembly:
+            attempt = f'build/{target}/nonmatching/{src}.o'
+            attempt_raw = str(Path(attempt).with_suffix('.raw.o'))
+            attempt_variables = variables | {'flags': variables['flags'] + ' -DNON_MATCHING',
+                                             'raw': attempt_raw, 'assembly': '', 'link_command': ''}
+            ninja.build(attempt, 'mwcc', str(src),
+                        implicit=dependencies, implicit_outputs=[attempt_raw], variables=attempt_variables)
+            if report['name'] in nonmatching:
+                report['base_path'] = attempt
+
+
+def overlay_header(target, region):
+    fields = [f'_{target}_{name}' for name in ('text_size', 'data_size', 'bss_size', 'init_start', 'init_end')]
+    # MWLD requires declarations before WRITEW; later assignments supply the linked values.
+    body = [f'{field} = 0;' for field in fields]
+    body += [f'WRITEW {value};' for value in ('0x336F574D', f'OVERLAYID(.{target})', f'ADDR(.{target})', *fields)]
+    body += [f'WRITEB 0x{value:02X};' for value in region.encode('ascii').ljust(32, b'\0')]
+    return body + [f'_{target}_text_start = .;']
 
 
 def target_layout(target, basename, entries, linked):
     """One output section of the joint MWLD link, in Splat's layout order."""
-    body, objects, seen = [], [], set()
+    overlay = target != 'main'
+    region = f'{target}.prg' if overlay else 'main'
+    body = overlay_header(target, region) if overlay else []
+    objects, seen, boundaries = [], set(), set()
+    starts = {'data_start': DATA_SECTIONS, 'bss_start': {'.sbss', '.bss'}}
+    has_init = any(entry.segment.name == 'static_init' for entry in entries)
     small_data = False
     for entry in entries:
         if entry.segment.type == 'pad':
@@ -260,21 +274,35 @@ def target_layout(target, basename, entries, linked):
         seen.add((obj, selector))
         if obj not in objects:
             objects.append(obj)
-        if target == 'main' and entry.segment.name == 'static_init':
-            body.append('__static_init = .;')
+        if overlay:
+            for name, sections in starts.items():
+                if name not in boundaries and entry.section_order_type in sections:
+                    body += ['. = ALIGN(0x80);', f'_{target}_{name} = .;']
+                    boundaries.add(name)
+        if entry.segment.name == 'static_init':
+            body.append(f'_{target}_init_start = .;' if overlay else '__static_init = .;')
         if target == 'main' and entry.section_order_type == '.sdata' and not small_data:
             # Small data starts 0x8000 below GP; the empty exception table precedes it.
             small_data = True
             body += ['_gp = . + 0x8000;', '__exception_table_start__ = .;', '__overlay_info = .;']
         body.append(f'{flat_name(obj)} ({selector})')
+    if overlay:
+        for name in starts:
+            if name not in boundaries:
+                body += ['. = ALIGN(0x80);', f'_{target}_{name} = .;']
+        body += ['. = ALIGN(0x80);', f'_{target}_text_size = _{target}_data_start - _{target}_text_start;',
+                 f'_{target}_data_size = _{target}_bss_start - _{target}_data_start;',
+                 f'_{target}_bss_size = . - _{target}_bss_start;']
+        if has_init:
+            body.append(f'_{target}_init_end = _{target}_static_init_end;')
+        else:
+            body += [f'_{target}_init_start = _{target}_bss_start;', f'_{target}_init_end = _{target}_bss_start;']
     segment = entries[0].segment.get_most_parent()
-    region = 'main' if target == 'main' else f'{target}.prg'
     memory = (f'{region} (RWX) : ORIGIN = 0x{segment.vram_start:X}, LENGTH = 0' if target == 'main' else
               f'{region} (RWXO) : ORIGIN = 0x{segment.vram_start:X}, LENGTH = 0 > {basename}')
     section = [f'\t.{target} :', '\t{', *(f'\t\t{line}' for line in body), f'\t}} > {region}']
     fixed = [f'build/undefined_funcs_auto_{target}.txt', f'build/undefined_syms_auto_{target}.txt']
-    info = dict(basename=basename, image='main' if target == 'main' else 'overlay', vram=segment.vram_start,
-                misc=str(config_path(target, '.misc.txt')), fixed=fixed)
+    info = dict(basename=basename, section=region, misc=str(config_path(target, '.misc.txt')), fixed=fixed)
     code = {f'build/src/{unit}.{kind}.o' for unit, kind in linked.items()}
     return dict(target=target, memory=memory, section=section, objects=objects, info=info, code=code)
 
@@ -290,26 +318,25 @@ def build_link(ninja, layouts):
         lcf += layout['section'] + ['']
     lcf.append('}')
     write_file('build/link.lcf', '\n'.join(lcf) + '\n')
-    objects, manifest = [], {'objects': [], 'targets': {}}
+    objects, targets = {}, {}
+    owners = {obj: layout['target'] for layout in layouts for obj in layout['code']}
     for layout in layouts:
-        manifest['targets'][layout['target']] = layout['info']
+        targets[layout['target']] = layout['info']
         for obj in layout['objects']:
-            if obj not in objects:
-                objects.append(obj)
-                # A compiled unit belongs to the image holding its code, even when main holds its small data.
-                owner = next((other['target'] for other in layouts if obj in other['code']), layout['target'])
-                manifest['objects'].append({'path': obj, 'name': flat_name(obj), 'target': owner})
-    if len({obj['name'] for obj in manifest['objects']}) != len(objects):
+            # A compiled unit belongs to its code image, even when main holds its small data.
+            objects.setdefault(obj, dict(path=obj, name=flat_name(obj), target=owners.get(obj, layout['target'])))
+    if len({obj['name'] for obj in objects.values()}) != len(objects):
         raise ValueError('link objects have colliding staged filenames')
+    manifest = dict(objects=list(objects.values()), targets=targets)
     write_file('build/link.json', json.dumps(manifest, indent=1) + '\n')
-    infos = [layout['info'] for layout in layouts]
-    main = next(info for info in infos if info['image'] == 'main')
+    infos = targets.values()
+    main = targets['main']
     outputs = [f'build/{info["basename"]}.{suffix}' for info in infos for suffix in ('rom', 'map')]
     extra = [path for info in infos for path in (info['misc'], *info['fixed'])]
     tools = [LINKER, WIBO, CROSS + 'objcopy', 'tools/buildtools/mwld.py', PATCHER, 'build/link.json']
-    ninja.build(f'build/{main["basename"]}.elf', 'mwld', 'build/link.lcf', implicit=objects + extra + tools,
+    ninja.build(f'build/{main["basename"]}.elf', 'mwld', 'build/link.lcf', implicit=list(objects) + extra + tools,
                 implicit_outputs=outputs + [f'build/{main["basename"]}.xMAP'])
-    for target, info in manifest['targets'].items():
+    for target, info in targets.items():
         ninja.build(f'build/{info["basename"]}.rom.ok', 'sha1sum', str(config_path(target, '.checksum.sha1')),
                     implicit=[f'build/{info["basename"]}.rom'])
 
@@ -319,7 +346,7 @@ def build_objdiff_objects(units):
         output = Path(unit['target_path'])
         output.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run([CROSS + 'as', *AS_FLAGS.split(), '-o', str(output), f'asm/{unit["name"]}.s'], check=True)
-        restore_names(str(output), symbol_names(unit['name'].split('/', 1)[0]))
+        restore_names(output, symbol_names(unit['name'].split('/', 1)[0]))
     print(f'Prepared {len(units)} objdiff reference objects.')
 
 
@@ -346,10 +373,9 @@ def configure(noclean, objdiff, nonmatching=()):
         ninja.rule('ee_as', '${cross}as $asflags $align -o $out $in', description='AS $in')
         compile_command = (f'$python tools/buildtools/mwcc.py --compiler {COMPILER} --wibo {WIBO} '
                            f'$context $assembly --source $in --output $out --raw $raw -- {BASE_FLAGS} $flags $link_command')
-        ninja.rule('ee_cc', compile_command, description='CC $in', depfile='$out.d', deps='gcc')
-        ninja.rule('ee_cpp', compile_command, description='CXX $in', depfile='$out.d', deps='gcc')
+        ninja.rule('mwcc', compile_command, description='MWCC $in', depfile='$out.d', deps='gcc')
         ninja.rule('mwld', f'$python tools/buildtools/mwld.py --linker {LINKER} --wibo {WIBO} '
-                   '--manifest build/link.json --stage build/link $in', description='MWLD $out')
+                   '$in', description='MWLD $out')
         ninja.rule('sha1sum', 'sha1sum -c $in && touch $out', description='CHECK $in')
         ninja.build('build/iso.ok', 'sha1sum', 'config/iso.sha1', implicit=[f'iso/{b}' for b in TARGETS.values()])
         contexts = []
@@ -359,11 +385,11 @@ def configure(noclean, objdiff, nonmatching=()):
             split.main([config_path(target)], modes=['all'], verbose=False, use_cache=False)
             contexts.append(build_target(ninja, target, basename, split.linker_writer.entries))
         # An overlay unit's compiled small data and vtables may be placed in main's layout.
-        owned_sections = {}
+        owned_sections = {unit: set() for context in contexts for unit in context['linked']}
         for context in contexts:
-            for unit in context['linked']:
-                owned_sections[unit] = {piece['section'] for other in contexts for piece in other['pieces']
-                                        if piece['unit'] == unit and (other is context or piece['compiled'])}
+            for piece in context['pieces']:
+                if piece['unit'] in context['linked'] or piece['compiled']:
+                    owned_sections[piece['unit']].add(piece['section'])
         linked = {f'build/src/{unit}.{kind}.o' for context in contexts for unit, kind in context['linked'].items()}
         actual = {path for context in contexts for path in context['link_objects'] if path.startswith('build/src/')}
         if actual != linked:

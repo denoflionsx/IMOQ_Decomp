@@ -213,6 +213,14 @@ def objcopy(path, arguments):
         path.write_bytes(data)
 
 
+def rename_symbols(path, names):
+    if names:
+        with tempfile.NamedTemporaryFile('w') as file:
+            file.writelines(f'{old} {new}\n' for old, new in sorted(names.items()))
+            file.flush()
+            objcopy(path, [f'--redefine-syms={file.name}'])
+
+
 def read_symbol_names(tables):
     names = {}
     for table in tables:
@@ -222,17 +230,13 @@ def read_symbol_names(tables):
     return names
 
 
-def restore_names(obj, names):
+def restore_names(path, names):
     """Undo assembler-safe spelling for stock objdiff; preserve ambiguous locals."""
-    present = {symbol.name for _, symbol in symbols(read_elf(Path(obj).read_bytes()))}
+    present = {symbol.name for _, symbol in symbols(read_elf(path.read_bytes()))}
     pairs = {safe: names[safe] for safe in present if safe in names and ' ' not in names[safe]}
     counts = Counter(pairs.values())
     pairs = {safe: real for safe, real in pairs.items() if counts[real] == 1 and real not in present}
-    if pairs:
-        with tempfile.NamedTemporaryFile('w') as file:
-            file.writelines(f'{safe} {real}\n' for safe, real in sorted(pairs.items()))
-            file.flush()
-            subprocess.run([CROSS + 'objcopy', f'--redefine-syms={file.name}', obj], check=True)
+    rename_symbols(path, pairs)
 
 
 def main():

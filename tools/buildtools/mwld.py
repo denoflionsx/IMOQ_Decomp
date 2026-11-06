@@ -7,11 +7,10 @@ import os
 import re
 import shutil
 import subprocess
-import tempfile
 from bisect import bisect_left
 from pathlib import Path
 
-from elf_patcher import CROSS, objcopy, read_elf, symbols
+from elf_patcher import CROSS, objcopy, read_elf, rename_symbols, symbols
 
 GNU_ONLY = ('.reginfo', '.MIPS.abiflags', '.gnu.attributes')
 PLACED = ('.text', '.data', '.rodata', '.sdata', '.sbss', '.bss', '.init')
@@ -87,11 +86,7 @@ def stage(manifest, directory):
         names = aliases[obj['target']]
         undefined = tables[obj['name']] - defined
         renames = {u: names[u] for u in undefined if names.get(u) in defined}
-        if renames:
-            with tempfile.NamedTemporaryFile('w', suffix='.txt') as table:
-                table.writelines(f'{old} {new}\n' for old, new in sorted(renames.items()))
-                table.flush()
-                objcopy(directory / obj['name'], [f'--redefine-syms={table.name}'])
+        rename_symbols(directory / obj['name'], renames)
         unresolved.update(undefined - renames.keys())
     fixed = {name: values for name, values in fixed.items() if name in unresolved}
     conflicts = {name: values for name, values in fixed.items() if len(values) > 1}
@@ -125,9 +120,12 @@ def write_maps(xmap, elf_path, manifest, out):
         run[-1]['start'] = min(run[-1]['start'], address)
         run[-1]['end'] = max(run[-1]['end'], address + size)
     elf = read_elf(elf_path.read_bytes())
-    regions = {('main' if info['image'] == 'main' else f'{target}.prg'): target for target, info in manifest['targets'].items()}
+    regions = {info['section']: target for target, info in manifest['targets'].items()}
     names = {target: {} for target in manifest['targets']}
+    bounds = {}
     for _, symbol in symbols(elf):
+        if symbol.name.endswith(('_bss_start', '_bss_size')):
+            bounds[symbol.name] = symbol['st_value']
         if symbol['st_info']['type'] in ('STT_SECTION', 'STT_FILE') or not isinstance(symbol['st_shndx'], int):
             continue
         target = regions.get(elf.get_section(symbol['st_shndx']).name)
@@ -136,15 +134,26 @@ def write_maps(xmap, elf_path, manifest, out):
     for target, info in manifest['targets'].items():
         run = sorted(runs[target], key=lambda entry: entry['start'])
         addresses = sorted(names[target])
-        base = info['vram']
-        end = max((entry['end'] for entry in run), default=base)
+        base = elf.get_section_by_name(info['section'])['sh_addr']
+        if target != 'main':
+            # Keep the generated header in the map's ROM-offset calculation.
+            run.insert(0, dict(section='.header', start=base, end=base + 0x40, path=out / 'link.lcf'))
+            end = bounds[f'_{target}_bss_start'] + bounds[f'_{target}_bss_size']
+        else:
+            end = max((entry['end'] for entry in run), default=base)
         lines = ['', 'Linker script and memory map', '',
                  f'.{target:<15} 0x{base:08x} {end - base:#10x} load address 0x00000000']
+        cursor = base
         for entry in run:
+            if entry['start'] > cursor:
+                lines.append(f' *fill*         0x{cursor:08x} {entry["start"] - cursor:#10x} 00000000')
             lines.append(f' {entry["section"]:<14} 0x{entry["start"]:08x} {entry["end"] - entry["start"]:#10x} {entry["path"]}')
-            start, end = bisect_left(addresses, entry['start']), bisect_left(addresses, entry['end'])
-            for address in addresses[start:end]:
+            first, last = bisect_left(addresses, entry['start']), bisect_left(addresses, entry['end'])
+            for address in addresses[first:last]:
                 lines += [f'                0x{address:08x}                {name}' for name in names[target].pop(address, [])]
+            cursor = max(cursor, entry['end'])
+        if end > cursor:
+            lines.append(f' *fill*         0x{cursor:08x} {end - cursor:#10x} 00000000')
         (out / f'{info["basename"]}.map').write_text('\n'.join(lines) + '\n')
 
 
@@ -152,43 +161,42 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--linker', required=True)
     parser.add_argument('--wibo', required=True)
-    parser.add_argument('--manifest', required=True, type=Path)
-    parser.add_argument('--stage', required=True, type=Path)
     parser.add_argument('lcf', type=Path)
     args = parser.parse_args()
     if hashlib.sha256(Path(args.linker).read_bytes()).hexdigest() != '9d161412e67bb96d3b0c6f75b89eb9ebc2b7601215cbd2565c6cb814c40e2737':
         parser.exit(1, 'MWLD 2.4 checksum mismatch; run tools/setup.py\n')
-    manifest = json.loads(args.manifest.read_text())
-    if args.stage.exists():
-        shutil.rmtree(args.stage)
-    args.stage.mkdir(parents=True)
-    fixed = stage(manifest, args.stage)
+    manifest = json.loads(args.lcf.with_suffix('.json').read_text())
+    out = args.lcf.parent
+    directory = out / 'link'
+    if directory.exists():
+        shutil.rmtree(directory)
+    directory.mkdir(parents=True)
+    fixed = stage(manifest, directory)
     # Unresolved cross-image references keep their retail addresses until they are linked by symbol.
     layout = args.lcf.read_text()
     assignments = ''.join(f'\t{name} = 0x{value:X};\n' for name, value in sorted(fixed.items()))
     layout = layout.replace('SECTIONS\n{\n', 'SECTIONS\n{\n' + assignments, 1)
-    (args.stage / 'link.lcf').write_text(layout)
-    main_target = next(t for t, info in manifest['targets'].items() if info['image'] == 'main')
-    elf = manifest['targets'][main_target]['basename'] + '.elf'
+    (directory / 'link.lcf').write_text(layout)
+    basename = manifest['targets']['main']['basename']
+    elf, xmap = basename + '.elf', basename + '.xMAP'
     # MWLD 2.4 crashes while dead-stripping this program; the link copies already omit unused functions.
     command = [str(Path(args.wibo).resolve()), str(Path(args.linker).resolve()), '-nostdlib', '-main', 'ENTRYPOINT',
                '-nodead', '-map', '-o', elf, 'link.lcf', *(obj['name'] for obj in manifest['objects'])]
-    result = subprocess.run(command, cwd=args.stage, env=os.environ | {'MWCIncludes': '.'}, capture_output=True, text=True)
+    result = subprocess.run(command, cwd=directory, env=os.environ | {'MWCIncludes': '.'}, capture_output=True, text=True)
     messages = result.stdout + result.stderr
     if messages:
         print(messages, end='')
     if result.returncode != 0 or 'Warning' in messages or 'Error' in messages:
         parser.exit(1, 'MWLD link failed\n')
-    out = Path('build')
-    shutil.move(args.stage / elf, out / elf)
-    shutil.move(args.stage / (elf + '.xMAP'), out / (manifest['targets'][main_target]['basename'] + '.xMAP'))
+    shutil.move(directory / elf, out / elf)
+    shutil.move(directory / (elf + '.xMAP'), out / xmap)
     for target, info in manifest['targets'].items():
         rom = out / f'{info["basename"]}.rom'
-        if info['image'] == 'main':
+        if target == 'main':
             subprocess.run([CROSS + 'objcopy', '-O', 'binary', '--only-section=main', str(out / elf), str(rom)], check=True)
         else:
-            shutil.move(args.stage / info['basename'], rom)
-    write_maps(out / (manifest['targets'][main_target]['basename'] + '.xMAP'), out / elf, manifest, out)
+            shutil.move(directory / info['basename'], rom)
+    write_maps(out / xmap, out / elf, manifest, out)
 
 
 if __name__ == '__main__':
