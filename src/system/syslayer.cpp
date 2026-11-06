@@ -19,6 +19,11 @@ inline int Ftoi0(float f)
     return i;
 }
 
+inline int ScaleY(ccLayer* layer, float y)
+{
+    return Ftoi0(layer->view->layer_screen[1][1] * y) >> 4;
+}
+
 // A node of a layer's depth-sorted display list: a binary tree on z.
 class ccDLSortNode {
 public:
@@ -117,26 +122,22 @@ ccLayer* ccLayer::active;
 ccDrawPacketTag* ccDrawPacket::delGrpTbl[64];
 ccLayer sysLayer;
 
-#ifdef NON_MATCHING
 void ccRasterNoize::Init(ccLayer* l_layer)
 {
     layer = l_layer;
     y = 0;
-    h = Ftoi0(24.0f * l_layer->view->layer_screen[1][1]) >> 4;
+    h = ScaleY(l_layer, 24.0f);
     color = 0x80000000;
     if (h > 32) {
         h = 32;
     }
     SetNoize(32);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/system", Init__13ccRasterNoizeFP7ccLayer);
-#endif
 
 void ccRasterNoize::SetYH(int l_y, int l_h)
 {
-    y = Ftoi0(layer->view->layer_screen[1][1] * l_y) >> 4;
-    h = Ftoi0(layer->view->layer_screen[1][1] * l_h) >> 4;
+    y = ScaleY(layer, l_y);
+    h = ScaleY(layer, l_h);
     if (h > 32) {
         h = 32;
     }
@@ -144,7 +145,7 @@ void ccRasterNoize::SetYH(int l_y, int l_h)
 
 void ccRasterNoize::SetY(int l_y)
 {
-    y = Ftoi0(layer->view->layer_screen[1][1] * l_y) >> 4;
+    y = ScaleY(layer, l_y);
 }
 
 void ccRasterNoize::SetTex(unsigned int fx, unsigned int fy)
@@ -246,19 +247,15 @@ void ccBufferSampling::SetShade(int _psm, int fx, int fy, int _tw, int _th, floa
 
 inline short FBuffAdrs(ccSystem* sys, int n)
 {
-    return sys->fbuffAdrs[(sys->page + 1 + n) & 1];
+    n = sys->page + 1 + n;
+    return sys->fbuffAdrs[n & 1];
 }
 
-#ifdef NON_MATCHING
 static void iFuncBuffSampling0(bsPacket0* pk0)
 {
     pk0->tex0 = (long)FBuffAdrs(ccSys, pk0->texflush[0] + 1) | (0x64020000 | ((long)2 << 32));
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/system", iFuncBuffSampling0__FP9bsPacket0);
-#endif
 
-#ifdef NON_MATCHING
 static void iFuncBuffSampling1(bsPacket1* pk1)
 {
     unsigned long tbp;
@@ -267,9 +264,6 @@ static void iFuncBuffSampling1(bsPacket1* pk1)
     pk1->tex0 = tbp | (0x64020000 | ((long)2 << 32));
     pk1->frame1 = (tbp >> 5) | 0x80000;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/system", iFuncBuffSampling1__FP9bsPacket1);
-#endif
 
 INCLUDE_ASM("asm/main/nonmatchings/system/system", MakePacket__16ccBufferSamplingFP7ccLayer);
 
@@ -286,20 +280,6 @@ void ccDLSortNode::StoreDLNode(ccDrawPacketCtrl* packetCtrl)
 }
 #pragma dont_inline reset
 
-#ifdef NON_MATCHING
-
-inline ccDLSortNode* NewDLSortNode(float z, _sceDmaTag* headTag, _sceDmaTag* tailTag)
-{
-    ccDLSortNode* n = ccDLSort::buffNow++;
-
-    n->z = z;
-    n->front = 0;
-    n->back = 0;
-    n->headTag = headTag;
-    n->tailTag = tailTag;
-    return n;
-}
-
 void ccDLSort::Add(float z, _sceDmaTag* headTag, _sceDmaTag* tailTag)
 {
     ccDLSortNode* now;
@@ -307,7 +287,12 @@ void ccDLSort::Add(float z, _sceDmaTag* headTag, _sceDmaTag* tailTag)
     ccDLSortNode* node;
 
     if (buffNow < buffEnd) {
-        node = NewDLSortNode(z, headTag, tailTag);
+        node = buffNow++;
+        node->z = z;
+        node->front = 0;
+        node->back = 0;
+        node->headTag = headTag;
+        node->tailTag = tailTag;
         for (nxt = root; nxt;) {
             now = nxt;
             if (z > nxt->z) {
@@ -326,11 +311,9 @@ void ccDLSort::Add(float z, _sceDmaTag* headTag, _sceDmaTag* tailTag)
             }
         }
         root = node;
+        return;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/system", Add__8ccDLSortFfP10_sceDmaTagP10_sceDmaTag);
-#endif
 
 #ifdef NON_MATCHING
 // The default frame; the view is put on the view list.
