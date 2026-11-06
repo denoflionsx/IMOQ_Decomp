@@ -72,7 +72,8 @@ segments:
       .text.DrawBG__11EVENTAREA04Fv .text.DrawObj__11EVENTAREA04Fv .text.DrawObj2__11EVENTAREA04Fv .text.DrawFloor__11EVENTAREA04Fv
       .text.Draw__11EVENTAREA04Fv, linker_section_order: .text}
   - [0x44c0, asm, source/area05]
-  - [0x5200, asm, source/area07]
+  - {start: 0x5200, type: cpp, name: source/area07, linker_entry: false}
+  - {start: auto, type: o, name: src/source/area07.cpp, section: .text.__ct__11EVENTAREA07Fv .text.__dt__11EVENTAREA07Fv .text.ChangeBlock__11EVENTAREA07Fi .text.DrawBG__11EVENTAREA07Fv .text.DrawObj__11EVENTAREA07Fv .text.DrawObj2__11EVENTAREA07Fv .text.DrawFloor__11EVENTAREA07Fv .text.Draw__11EVENTAREA07Fv, linker_section_order: .text}
   - {start: 0x64e0, type: cpp, name: source/area06, linker_entry: false}
   - {start: auto, type: o, name: src/source/area06.cpp, section: .text.__ct__11EVENTAREA06Fv .text.__dt__11EVENTAREA06Fv
       .text.DrawBG__11EVENTAREA06Fv .text.DrawObj__11EVENTAREA06Fv .text.DrawObj2__11EVENTAREA06Fv .text.DrawFloor__11EVENTAREA06Fv
@@ -82,23 +83,40 @@ segments:
   - [0x9210, asm, source/areabk0]
   - [0xb4d0, asm, source/book]
   - [0x1a560, asm, source/fellow]
-  - [0x1e2f0, asm, source/fellow01]
-  - [0x1e560, asm, source/fellow02]
-  - [0x1e7d0, asm, source/fellow03]
-  - [0x1ea40, asm, source/fellow04]
-  - [0x1ecb0, asm, source/fellow05]
-  - [0x1ef20, asm, source/fellow06]
-  - [0x1f190, asm, source/fellow07]
-  - [0x1f400, asm, source/fellow08]
-  - [0x1f670, asm, source/fellow09]
-  - [0x1f8e0, asm, source/fellow10]
-  - [0x1fb50, asm, source/fellow11]
-  - [0x1fdc0, asm, source/fellow12]
-  - [0x20030, asm, source/fellow13]
-  - [0x202a0, asm, source/fellow14]
-  - [0x20510, asm, source/fellow15]
-  - [0x20790, asm, source/fellow16]
-  - [0x20a00, asm, source/fellow17]
+  - {start: 0x1e2f0, type: cpp, name: source/fellow01, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow01.cpp, section: .text.ccThFellow01__FPv .text.ccFellow01Start__Fii .text.ccThFellow01Delete__FPv .text.__ct__10ccFellow01Fi, linker_section_order: .text}
+  - {start: 0x1e560, type: cpp, name: source/fellow02, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow02.cpp, section: .text.ccThFellow02__FPv .text.ccFellow02Start__Fii .text.ccThFellow02Delete__FPv .text.__ct__10ccFellow02Fi, linker_section_order: .text}
+  - {start: 0x1e7d0, type: cpp, name: source/fellow03, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow03.cpp, section: .text.ccThFellow03__FPv .text.ccFellow03Start__Fii .text.ccThFellow03Delete__FPv .text.__ct__10ccFellow03Fi, linker_section_order: .text}
+  - {start: 0x1ea40, type: cpp, name: source/fellow04, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow04.cpp, section: .text.ccThFellow04__FPv .text.ccFellow04Start__Fii .text.ccThFellow04Delete__FPv .text.__ct__10ccFellow04Fi, linker_section_order: .text}
+  - {start: 0x1ecb0, type: cpp, name: source/fellow05, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow05.cpp, section: .text.ccThFellow05__FPv .text.ccFellow05Start__Fii .text.ccThFellow05Delete__FPv .text.__ct__10ccFellow05Fi, linker_section_order: .text}
+  - {start: 0x1ef20, type: cpp, name: source/fellow06, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow06.cpp, section: .text.ccThFellow06__FPv .text.ccFellow06Start__Fii .text.ccThFellow06Delete__FPv .text.__ct__10ccFellow06Fi, linker_section_order: .text}
+  - {start: 0x1f190, type: cpp, name: source/fellow07, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow07.cpp, section: .text.ccThFellow07__FPv .text.ccFellow07Start__Fii .text.ccThFellow07Delete__FPv .text.__ct__10ccFellow07Fi, linker_section_order: .text}
+  - {start: 0x1f400, type: cpp, name: source/fellow08, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow08.cpp, section: .text.ccThFellow08__FPv .text.ccFellow08Start__Fii .text.ccThFellow08Delete__FPv .text.__ct__10ccFellow08Fi, linker_section_order: .text}
+  - {start: 0x1f670, type: cpp, name: source/fellow09, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow09.cpp, section: .text.ccThFellow09__FPv .text.ccFellow09Start__Fii .text.ccThFellow09Delete__FPv .text.__ct__10ccFellow09Fi, linker_section_order: .text}
+  - {start: 0x1f8e0, type: cpp, name: source/fellow10, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow10.cpp, section: .text.ccThFellow10__FPv .text.ccFellow10Start__Fii .text.ccThFellow10Delete__FPv .text.__ct__10ccFellow10Fi, linker_section_order: .text}
+  - {start: 0x1fb50, type: cpp, name: source/fellow11, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow11.cpp, section: .text.ccThFellow11__FPv .text.ccFellow11Start__Fii .text.ccThFellow11Delete__FPv .text.__ct__10ccFellow11Fi, linker_section_order: .text}
+  - {start: 0x1fdc0, type: cpp, name: source/fellow12, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow12.cpp, section: .text.ccThFellow12__FPv .text.ccFellow12Start__Fii .text.ccThFellow12Delete__FPv .text.__ct__10ccFellow12Fi, linker_section_order: .text}
+  - {start: 0x20030, type: cpp, name: source/fellow13, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow13.cpp, section: .text.ccThFellow13__FPv .text.ccFellow13Start__Fii .text.ccThFellow13Delete__FPv .text.__ct__10ccFellow13Fi, linker_section_order: .text}
+  - {start: 0x202a0, type: cpp, name: source/fellow14, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow14.cpp, section: .text.ccThFellow14__FPv .text.ccFellow14Start__Fii .text.ccThFellow14Delete__FPv .text.__ct__10ccFellow14Fi, linker_section_order: .text}
+  - {start: 0x20510, type: cpp, name: source/fellow15, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow15.cpp, section: .text.ccThFellow15__FPv .text.ccFellow15Start__Fii .text.ccThFellow15Delete__FPv .text.__ct__10ccFellow15Fi, linker_section_order: .text}
+  - {start: 0x20790, type: cpp, name: source/fellow16, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow16.cpp, section: .text.ccThFellow16__FPv .text.ccFellow16Start__Fii .text.ccThFellow16Delete__FPv .text.__ct__10ccFellow16Fi, linker_section_order: .text}
+  - {start: 0x20a00, type: cpp, name: source/fellow17, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow17.cpp, section: .text.ccThFellow17__FPv .text.ccFellow17Start__Fii .text.ccThFellow17Delete__FPv .text.__ct__10ccFellow17Fi, linker_section_order: .text}
   - [0x20c70, asm, source/town01]
   - [0x238c0, asm, source/town02]
   - [0x26280, asm, source/town03]
@@ -220,7 +238,8 @@ segments:
   - {start: auto, type: o, name: src/source/gmfood.cpp, section: .text.ccEntryGimFood__FP7ccEntry .text.ccDestGimFood__FP10ccEntryObj
       .text.__ct__9ccGimFoodFP7ccEntry .text.actRolling__9ccGimFoodFv .text.main__9ccGimFoodFv, linker_section_order: .text}
   - [0x585e4, pad, pad_585E4]
-  - [0x585f0, asm, source/gmgate]
+  - {start: 0x585f0, type: cpp, name: source/gmgate, linker_entry: false}
+  - {start: auto, type: o, name: src/source/gmgate.cpp, section: .text.ccSetChaosGate__Fv .text.ccEntryGimGate__FP7ccEntry .text.ccDestChaosGate__FP10ccEntryObj .text.__ct__8ccChgateFP7ccEntry .text.main__8ccChgateFv .text.gateAnm__8ccChgateFv .text.chaosGateInfluence__FP6ccChar .text.ccGetChgatePosDirc__FPfPf, linker_section_order: .text}
   - {start: 0x58e20, type: cpp, name: source/gmidol, linker_entry: false}
   - {start: auto, type: o, name: src/source/gmidol.cpp, section: .text.ccEntryGimIdol__FP7ccEntry .text.ccDestGimIdol__FP10ccEntryObj
       .text.__ct__9ccGimIdolFP7ccEntry .text.main__9ccGimIdolFv, linker_section_order: .text}
@@ -271,7 +290,8 @@ segments:
   - [0x108b40, asm, source/dog]
   - [0x109c60, asm, source/pgbreed]
   - [0x110080, asm, source/pgrider]
-  - [0x1128b0, asm, source/ccnavi]
+  - {start: 0x1128b0, type: cpp, name: source/ccnavi, linker_entry: false}
+  - {start: auto, type: o, name: src/source/ccnavi.cpp, section: .text.ccSetNaviMap__Fv .text.ccNaviSearchLandmark__Fi .text.ccNaviGetLandmarkPos__FPfi .text.ccNaviSearchNearLandmark__FPf .text.ccNaviSearchNearLandmarkN__FPfi .text.__ct__6ccNaviFv .text.__dt__6ccNaviFv .text.RouteSearchByMap__6ccNaviFPfPf .text.SetRouteP2M__6ccNaviFPUcii .text.SetRouteM2M__6ccNaviFPUcii .text.SetRouteL2L__6ccNaviFPUcii .text.SetRouteM2P__6ccNaviFPUcii .text.SetRouteMainLine__6ccNaviFPUciii .text.SetRouteOptimize__6ccNaviFPUcPfPf .text.SearchRouteMainLineLink__6ccNaviFPUcii .text.CheckMainLineLink__6ccNaviFPUciiiii .text.CheckDistMainLine__6ccNaviFiii .text.CheckCommonMainLine__6ccNaviFii .text.SetRouteMainLineLink__6ccNaviFPUcPUc .text.GetDestination__6ccNaviFPf .text.DispNaviRoute__6ccNaviFi .text.SetDungeonMapInfo__6ccNaviFv .text.PathFindingInDungeon__6ccNaviFPfPf .text.PathFindingInDungeon__6ccNaviFiiii .text.HeuristicType1__6ccNaviFPs .text.ShortPath__6ccNaviFPsii .text.MakeBeaconTbl__6ccNaviFP6ccPathPsii .text.SetBeacon__6ccNaviFP6ccPath .text.LinkInfo__6ccNaviFPsii .text.MinimumLinkDirc__6ccNaviFPsii .text.LinkNum__6ccNaviFPsii .text.CheckBeaconPos__6ccNaviFPfi .text.CheckBeaconPos2D__6ccNaviFPfi .text.SetPathFindingMap__Fv, linker_section_order: .text}
   - {start: 0x115530, type: cpp, name: source/BreakMirror, linker_entry: false}
   - {start: auto, type: o, name: src/source/BreakMirror.cpp, section: .text.MainMirror__11BreakMirrorFv .text.SetStream__11BreakMirrorFP8ccStreami
       .text.__ct__11BreakMirrorFv .text.__dt__11BreakMirrorFv .text.SetData__11BreakMirrorFv .text.Mbreak__11BreakMirrorFv
@@ -360,28 +380,28 @@ segments:
   - [0x1d1600, data, source/area03]
   - [0x1d16c0, .data, source/area04]
   - [0x1d1820, data, source/area05]
-  - [0x1d1960, data, source/area07]
+  - [0x1d1960, .data, source/area07]
   - [0x1d1ae0, .data, source/area06]
   - [0x1d1d80, data, source/areab0]
   - [0x1d1fc0, data, source/areabk0]
   - [0x1d2070, data, source/book]
-  - [0x1d3850, data, source/fellow01]
-  - [0x1d38b0, data, source/fellow02]
-  - [0x1d3910, data, source/fellow03]
-  - [0x1d3970, data, source/fellow04]
-  - [0x1d39d0, data, source/fellow05]
-  - [0x1d3a30, data, source/fellow06]
-  - [0x1d3a90, data, source/fellow07]
-  - [0x1d3af0, data, source/fellow08]
-  - [0x1d3b50, data, source/fellow09]
-  - [0x1d3bb0, data, source/fellow10]
-  - [0x1d3c10, data, source/fellow11]
-  - [0x1d3c70, data, source/fellow12]
-  - [0x1d3cd0, data, source/fellow13]
-  - [0x1d3d30, data, source/fellow14]
-  - [0x1d3d90, data, source/fellow15]
-  - [0x1d3df0, data, source/fellow16]
-  - [0x1d3e50, data, source/fellow17]
+  - [0x1d3850, .data, source/fellow01]
+  - [0x1d38b0, .data, source/fellow02]
+  - [0x1d3910, .data, source/fellow03]
+  - [0x1d3970, .data, source/fellow04]
+  - [0x1d39d0, .data, source/fellow05]
+  - [0x1d3a30, .data, source/fellow06]
+  - [0x1d3a90, .data, source/fellow07]
+  - [0x1d3af0, .data, source/fellow08]
+  - [0x1d3b50, .data, source/fellow09]
+  - [0x1d3bb0, .data, source/fellow10]
+  - [0x1d3c10, .data, source/fellow11]
+  - [0x1d3c70, .data, source/fellow12]
+  - [0x1d3cd0, .data, source/fellow13]
+  - [0x1d3d30, .data, source/fellow14]
+  - [0x1d3d90, .data, source/fellow15]
+  - [0x1d3df0, .data, source/fellow16]
+  - [0x1d3e50, .data, source/fellow17]
   - [0x1d3eb0, data, source/town01]
   - [0x1d43b0, data, source/town02]
   - [0x1d4770, data, source/town03]
@@ -438,7 +458,7 @@ segments:
   - [0x1ed980, data, source/dog]
   - [0x1eda30, data, source/pgbreed]
   - [0x1ee010, data, source/pgrider]
-  - [0x1ee118, data, source/ccnavi]
+  - [0x1ee118, .data, source/ccnavi]
   - [0x1ee130, data, source/efftblB]
   - [0x1f1560, data, source/enemytbl]
   - [0x2128b0, data, source/bosstbl]
@@ -480,30 +500,30 @@ segments:
   - [0x2a27c8, .rodata, source/area04]
   - [0x2a2953, pad, pad_2A2953]
   - [0x2a2958, rodata, source/area05]
-  - [0x2a2ab8, rodata, source/area07]
+  - [0x2a2ab8, .rodata, source/area07]
   - [0x2a2cc8, .rodata, source/area06]
   - [0x2a2f2d, pad, pad_2A2F2D]
   - [0x2a2f30, rodata, source/areab0]
   - [0x2a3638, rodata, source/areabk0]
   - [0x2a3838, rodata, source/book]
   - [0x2a4828, rodata, source/fellow]
-  - [0x2a4928, rodata, source/fellow01]
-  - [0x2a4a40, rodata, source/fellow02]
-  - [0x2a4b58, rodata, source/fellow03]
-  - [0x2a4c70, rodata, source/fellow04]
-  - [0x2a4d88, rodata, source/fellow05]
-  - [0x2a4ea0, rodata, source/fellow06]
-  - [0x2a4fb8, rodata, source/fellow07]
-  - [0x2a50d0, rodata, source/fellow08]
-  - [0x2a51e8, rodata, source/fellow09]
-  - [0x2a52f0, rodata, source/fellow10]
-  - [0x2a5408, rodata, source/fellow11]
-  - [0x2a5520, rodata, source/fellow12]
-  - [0x2a5638, rodata, source/fellow13]
-  - [0x2a5750, rodata, source/fellow14]
-  - [0x2a5868, rodata, source/fellow15]
-  - [0x2a5980, rodata, source/fellow16]
-  - [0x2a5a88, rodata, source/fellow17]
+  - [0x2a4928, .rodata, source/fellow01]
+  - [0x2a4a40, .rodata, source/fellow02]
+  - [0x2a4b58, .rodata, source/fellow03]
+  - [0x2a4c70, .rodata, source/fellow04]
+  - [0x2a4d88, .rodata, source/fellow05]
+  - [0x2a4ea0, .rodata, source/fellow06]
+  - [0x2a4fb8, .rodata, source/fellow07]
+  - [0x2a50d0, .rodata, source/fellow08]
+  - [0x2a51e8, .rodata, source/fellow09]
+  - [0x2a52f0, .rodata, source/fellow10]
+  - [0x2a5408, .rodata, source/fellow11]
+  - [0x2a5520, .rodata, source/fellow12]
+  - [0x2a5638, .rodata, source/fellow13]
+  - [0x2a5750, .rodata, source/fellow14]
+  - [0x2a5868, .rodata, source/fellow15]
+  - [0x2a5980, .rodata, source/fellow16]
+  - [0x2a5a88, .rodata, source/fellow17]
   - [0x2a5b90, rodata, source/town01]
   - [0x2a6158, rodata, source/town02]
   - [0x2a6648, rodata, source/town03]
@@ -541,7 +561,7 @@ segments:
   - [0x2a9500, rodata, source/gmetc]
   - [0x2a9570, .rodata, source/gmfood]
   - [0x2a975a, pad, pad_2A975A]
-  - [0x2a9760, rodata, source/gmgate]
+  - [0x2a9760, .rodata, source/gmgate]
   - [0x2a97f0, .rodata, source/gmidol]
   - [0x2a9a72, pad, pad_2A9A72]
   - [0x2a9a80, .rodata, source/gmsymbol]
@@ -573,7 +593,7 @@ segments:
   - [0x2ad700, rodata, source/dog]
   - [0x2ad8c0, rodata, source/pgbreed]
   - [0x2ae1a0, rodata, source/pgrider]
-  - [0x2ae358, rodata, source/ccnavi]
+  - [0x2ae358, .rodata, source/ccnavi]
   - [0x2ae360, .rodata, source/BreakMirror]
   - [0x2ae44d, pad, pad_2AE44D]
   - [0x2ae450, rodata, source/enemytbl]
@@ -609,7 +629,7 @@ segments:
   - {start: 0x2fa080, type: bss, vram: 0x6fa880, name: source/areabk0}
   - {start: 0x2fa080, type: bss, vram: 0x6fa900, name: source/entctrl}
   - {start: 0x2fa080, type: bss, vram: 0x6faa60, name: source/rtownnpc}
-  - {start: 0x2fa080, type: bss, vram: 0x6faa70, name: source/ccnavi}
+  - {start: 0x2fa080, type: .bss, vram: 0x6faa70, name: source/ccnavi}
   - {start: 0x2fa080, type: .bss, vram: 0x72ead0, name: source/BreakMirror}
   - {start: 0x2fa080, type: bss, vram: 0x72eb10, name: source/gamectrl}
   - {start: 0x2fa080, type: bss, vram: 0x72efe0, name: source/menu}
