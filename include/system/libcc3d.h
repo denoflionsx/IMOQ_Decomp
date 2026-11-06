@@ -47,7 +47,12 @@ public:
 
     ccCoord();
     void SetMatrix_PosRotZYX(float* pos, float* rot);
+#ifdef CCCOORD_ROT_XYZ
+    // Only for the files that call it (they define CCCOORD_ROT_XYZ before their
+    // includes): one more declaration here shifts the stale float-order bytes
+    // of knob-tuned files that include this header (enemyB's moveEB).
     void SetMatrix_PosRotXYZ(float* pos, float* rot);
+#endif
     void SetMatrix_PosRotZYXScale(float* pos, float* rot, float* scale);
     void _SetLWMatrix();
     // Bring the world matrix up to date. Inline: the game copies the local
