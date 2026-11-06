@@ -64,6 +64,7 @@ public:
     /* 0x270 */ float fcx;
     /* 0x274 */ float fcy;
 
+    ccView();  // inline: system/syslayer.cpp
     void GetWindowPos(int* pos);
     void GetScreenClip(float* pos);
     void GetScreenClip(int* pos);
