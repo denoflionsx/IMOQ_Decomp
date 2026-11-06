@@ -60,7 +60,7 @@ def main():
 
         mwccgap.Compiler = Compiler
         mwccgap.process_c_file(args.source, args.asm_output, as_path=CROSS + 'as',
-                              as_march='r5900', as_mabi='o64', as_flags=['-G0', '-no-pad-sections', '-mno-branch-relocs'],
+                              as_march='r5900', as_mabi='o64', as_flags=['-G0', '-no-pad-sections', '-mno-pdr', '-mno-branch-relocs'],
                               macro_inc_path=Path('include/macro.inc'))
         # The combined object stays native for MWLD apart from mwccgap's alignment encoding.
         data = bytearray(args.asm_output.read_bytes())

@@ -13,9 +13,9 @@ See [build.md](build.md) for setup, comparisons, and progress reports.
    `INCLUDE_ASM("asm/<target>/nonmatchings/<unit>", symbol);` for unfinished functions.
    Guard a C/C++ attempt with `NON_MATCHING` and put its include in the `#else` branch.
 4. Add `o` entries for selected function sections and dotted data entries
-   (`.data`, `.rodata`, etc.) for sections owned by the compiled unit. An overlay
-   unit's small data and vtables sit in main's layout; select them there with
-   `o` entries after the `linker_entry: false` assembly, as `desktop` does.
+   (`.data`, `.rodata`, etc.) for sections owned by the compiled unit. For data
+   stored in main by an overlay unit, add `o` entries there after the
+   `linker_entry: false` assembly, as `desktop` does for `.sdata` and `.sbss`.
 5. Run `python configure.py --objdiff` and `ninja`. Check raw compiler output,
    relocation targets, BSS addresses, and image hashes. Remove all fallbacks
    before marking the unit complete.
@@ -35,10 +35,18 @@ Separate entries mark a unit whose retail order differs, as in `uprollstr`; its 
 copy is reordered to match. This is provisional until the source emits retail order.
 mwccgap keeps fallbacks at their source positions.
 
-The retail link gathered every unit's `.sdata`, `.sbss`, and `.vtables` into main,
-because GP-relative addressing reaches only main. File-local small data therefore
-belongs to an overlay unit while living in main's image; the joint link resolves it
-without exporting or renaming the statics.
+The LCF writes each 64-byte `MWo3` header using `OVERLAYID`, `ADDR`, and linked
+text/data/BSS boundaries. Text size excludes the header and includes alignment
+padding; data includes rodata, initializer code, and the initializer pointer table.
+Data, BSS, and the image end align to `0x80`. Initializer ranges use the linked
+table and its end label; an empty table has both bounds at the data end, as in
+TOPPAGE. The YAML header entries remain extraction references with
+`linker_entry: false`.
+
+Retail places overlay units' small data and vtables in main. Small-data references
+must stay within the signed 16-bit displacement range of the shared GP; vtables
+follow the observed layout, not a GP requirement. The joint link lets an overlay
+unit own file-local data in main without exporting or renaming those statics.
 
 Dotted data entries select the compiled object; `disassemble_all` retains assembly
 references. `pad` entries describe verified zero ranges. Input-section alignment
@@ -53,8 +61,8 @@ not establish an overlay-to-overlay dependency.
 
 Unresolved file-local ownership keeps a unit unfinished; assembly that still owns a
 unit's statics must be replaced by the compiled sections, not by exported copies.
-A matching prefix or a relocation-masked comparison is insufficient. Code-free entropy declarations remain
-provisional pending header reconstruction. Keep provisional fakematches labeled;
+A matching prefix or a relocation-masked comparison is insufficient. Code-free
+entropy declarations remain provisional pending header reconstruction. Keep fakematches labeled;
 do not introduce emitted dummy functions, artificial volatile accesses, or
 fixed-address substitutes for local data.
 
@@ -89,10 +97,12 @@ The static initializer table, exception table, and `linker_data` remain assembly
 so link copies omit MWCC's `.ctor` entries; debug sections are also omitted.
 
 Assembly uses `-mno-branch-relocs`: MWLD 2.4 resolves GNU `R_MIPS_PC16` addends one
-instruction off. `mwld.py` strips GNU-only sections and empty placeholder sections
-from staged assembly objects. LCF file references cannot contain directories, so
-objects are staged under flattened names. Unresolved references fall back to
-Splat's fixed addresses, and aliases apply only where a reference is otherwise undefined.
+instruction off. `-mno-pdr` disables unused GNU procedure descriptors. `mwld.py`
+removes the remaining GNU-only metadata and empty placeholder sections. LCF file
+references cannot contain directories, so configuration assigns flat staging names.
+Aliases apply only to undefined references. Only still-referenced symbols receive
+fixed-address fallbacks from Splat and the `*.misc.txt` fragments; unknown references,
+conflicting addresses, and linker warnings fail the build.
 
 Two alignment adjustments remain explicit:
 
@@ -161,11 +171,15 @@ compiler flags or original source.
 
 | Reference | Applied here or reason to differ |
 | --- | --- |
-| [PaRappa 2](https://github.com/parappadev/parappa2/tree/45694de3b6ed8d8bb0514e27bcaf091198698faf) | Splat/Ninja structure, assembly macros, and objdiff. We use Splat's linker output directly, overlay config folders, and pinned downloads. MWCC needs an ELF adapter and function-section selection. |
-| [3s-decomp](https://github.com/crowded-street/3s-decomp/blob/main/Makefile) | Upstream mwccgap and separate library compiler flags. Its LCF generator and assembly rewrites are game-specific. |
-| [SPPS](https://github.com/Daniel-McCarthy/SPPS/blob/main/tools/Scripts/convert_ld_to_lcf.py) | mwccgap, PS2 binutils, and decomp-toolkit. Its LCF converter depends on merged objects, a template, and inferred alignment. |
-| [memory-of-alessa](https://github.com/dreamingmoths/memory-of-alessa/blob/main/Makefile) | Decompals binutils and `-mno-branch-relocs` for mwccgap. Its fork and extensive LCF template are unnecessary here. |
-| [mh1j](https://github.com/2Tie/mh1j/blob/main/Makefile) | Its MWLD overlay regions and LCF-written `MWo3` headers model the joint link. Its encryption tools and selective byte checks do not replace full-image hashes. |
+| [PaRappa 2](https://github.com/parappadev/parappa2/tree/45694de3b6ed8d8bb0514e27bcaf091198698faf) | Splat/Ninja structure, assembly macros, and objdiff. MWCC requires native link objects and an LCF generated from Splat entries. |
+| [3s-decomp](https://github.com/crowded-street/3s-decomp/blob/main/tools/lcf/generate_lcf.py) | Direct Splat-entry-to-LCF generation. Its game-specific alignment tables and assembly rewrites are unnecessary here. |
+| [SPPS](https://github.com/Daniel-McCarthy/SPPS/blob/main/Makefile) | Also uses `-nodead` and compiler-only comparisons. Parsing GNU scripts and merging objects would add an unnecessary conversion step here. |
+| [memory-of-alessa](https://github.com/dreamingmoths/memory-of-alessa/blob/main/Makefile) | Native MWLD, separate compiler/linker versions, and `-mno-branch-relocs`. Keep upstream mwccgap rather than adopting its fork and larger build framework. |
+| [mh1j](https://github.com/2Tie/mh1j/blob/main/tools/lcf/generate_lcf.py) | Joint MWLD overlay regions, direct Splat entries, and LCF-written `MWo3` headers. These fit the existing generator without another build step. |
+
+Assembler `-mno-pdr` and explicit `MWCIncludes` follow
+[mh1j's Makefile](https://github.com/2Tie/mh1j/blob/main/Makefile), avoiding descriptor
+removal and warning filtering. No additional build rules or conversion tools are needed.
 
 [Decompals binutils v0.10](https://github.com/decompals/binutils-mips-ps2-decompals/releases/tag/v0.10)
 sets assembler alignment directly. asm-differ uses Ubuntu objdump 2.42 because the
@@ -173,26 +187,26 @@ bundled 2.40 prints relocations preceding a selected function.
 [decomp-toolkit](https://github.com/encounter/decomp-toolkit#dwarf-dump) supplies
 DWARF 1 inspection; its GameCube/Wii reconstruction pipeline does not replace Splat.
 
-This project has five Ninja rules. Its progress includes SDK code that PaRappa
-excludes, so percentages are not directly comparable.
+This project has four Ninja rules: assembly, MWCC, MWLD, and checksums. Its progress
+includes SDK code that PaRappa excludes, so percentages are not directly comparable.
 
 ## Shiftability
 
 The images match at retail addresses; the complete program is not yet shiftable.
-A `0x1000` main-image relink updated all 10,353 checked `R_MIPS_32` pointers into
-main. That check does not establish runtime correctness or complete relocation coverage.
+A native MWLD 2.4 relink with all five memory origins increased by `0x1000` moved
+all 43,924 checked `R_MIPS_32` pointers and the headers' load addresses and initializer
+bounds. Independent text, data, and BSS growth checks also preserved header sizes
+and ELF memory bounds, including adding BSS to TOPPAGE. These checks do not establish
+runtime correctness or complete instruction relocation coverage.
 
 Remaining work:
 
-- Replace absolute imports between main and overlays with shared link-time definitions.
-  References exist in both directions.
-- Generate overlay header addresses, sizes, and initializer bounds from the layout.
+- Replace remaining address-only imports with shared link-time definitions. Main
+  and overlays reference one another; overlapping overlay addresses alone imply no dependency.
 - Verify GP placement, heap bounds, data ownership, alignment, and code relocations
   under layout changes.
 
-MWLD 2.4 now links all five images jointly and defines `_gp`, the initializer table
-start, and the empty exception table from the layout. That linker version is not
-established as original, and the `0x1000` shift has not been repeated with MWLD.
-Overlay headers, the initializer table, and `linker_data` are still assembly, and
-cross-image references named only by address keep Splat's fixed addresses.
-Do not permit unresolved references or exclude bytes from the checksum.
+MWLD 2.4 is not established as the original linker version. `_gp`, overlay headers,
+initializer table starts, and the empty exception table are layout-derived. The
+initializer table contents and `linker_data` remain assembly. Keep unknown
+references fatal and check every image byte.
