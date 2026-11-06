@@ -9,8 +9,13 @@
 // The command line is -O2,p; the files' code is level 4. Header inlines
 // defined before this pragma (ccLight::CheckRange in libcc3d.h) keep the
 // command line's unscheduled code, as in the game.
+// Debug symbols off for the headers parsed before the level-4 pragma: the game has
+// no debug-info entries for the inline copies they produce (ccLight::CheckRange,
+// ccDrawPacketCtrl::AddPacketBack).
+#pragma sym off
 #include "system/libcc3d.h"
 #include "system/sysdl.h"
+#pragma sym on
 #pragma optimization_level 4
 #include "system/sysmem.cpp"
 #include "system/sysdebug.cpp"
