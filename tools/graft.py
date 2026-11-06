@@ -122,7 +122,12 @@ class GameData:
                 if m:
                     start.setdefault(cur, int(m.group(1), 16))
                     if m.group(2):
-                        self.bytes[cur] += bytes.fromhex(m.group(2))
+                        w = bytes.fromhex(m.group(2))
+                        # A pointer to a symbol: our object holds the
+                        # relocation's zero addend there.
+                        if re.search(r'\.word [A-Za-z_]', line) and '.word .L' not in line:
+                            w = bytes(len(w))
+                        self.bytes[cur] += w
                     if '.word .L' in line:
                         self.table.add(cur)
                     continue
