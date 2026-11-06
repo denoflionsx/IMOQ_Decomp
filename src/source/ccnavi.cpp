@@ -1099,9 +1099,6 @@ void ccNavi::CheckBeaconPos2D(float* p, int n)
 }
 #pragma opt_common_subs reset
 
-#ifdef NON_MATCHING
-// Nonmatching: 1 word. The four neighbour terms are statement inlines (expanded
-// in order A, B, C, D, then summed), but the game's last add is D + C, ours C + D.
 static inline int NaviBit0(unsigned char* t, int x, int y)
 {
     if (y - 1 < 0) {
@@ -1146,6 +1143,13 @@ static inline int NaviBit3(unsigned char* t, int x, int y)
     return 0;
 }
 
+// Inline arguments are bound right to left, so the four neighbour terms are
+// computed bit 1 first and summed at the end (ccnavi SetPathFindingMap).
+static inline int NaviBitSum(int b8, int b4, int b2, int b1)
+{
+    return b1 + (b2 + (b8 + b4));
+}
+
 void SetPathFindingMap()
 {
     int a;
@@ -1166,7 +1170,8 @@ void SetPathFindingMap()
                 for (y = mm[1]; y < mm[1] + mm[2]; y++) {
                     a = t[y + (x << 8)];
                     if (a != 0 && a != 4) {
-                        buf[y + (x << 8)] = NaviBit0(t, x, y) + (NaviBit1(t, x, y) + (NaviBit2(t, x, y) + NaviBit3(t, x, y)));
+                        buf[y + (x << 8)] = NaviBitSum(NaviBit3(t, x, y), NaviBit2(t, x, y),
+                                                     NaviBit1(t, x, y), NaviBit0(t, x, y));
                     }
                 }
             }
@@ -1174,6 +1179,3 @@ void SetPathFindingMap()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/ccnavi/SetPathFindingMap__Fv.s")
-#endif
