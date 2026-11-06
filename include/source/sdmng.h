@@ -1,0 +1,48 @@
+// The save system (source/sdmng.cpp): memory card requests and their results.
+// Only what other files use so far.
+#ifndef SDMNG_H
+#define SDMNG_H
+
+class ccTscb;
+
+class ccSaveDataInfo {  // size 0x1c
+public:
+    /* 0x00 */ char status;
+    /* 0x01 */ char level;
+    /* 0x02 */ char clearFlag;
+    /* 0x03 */ char parodyFlag;
+    /* 0x04 */ char name[18];
+    /* 0x16 */ unsigned short sum;
+    /* 0x18 */ int playtime;
+};
+typedef char check_size_ccSaveDataInfo[sizeof(ccSaveDataInfo) == 0x1c ? 1 : -1];
+
+class ccSaveSys {  // size 0x2b8
+public:
+    /* 0x000 */ ccSaveDataInfo info[12];
+    /* 0x150 */ ccSaveDataInfo infoPrev[12];
+    /* 0x2A0 */ int port;
+    /* 0x2A4 */ int fileNum;
+    /* 0x2A8 */ int result;
+    /* 0x2AC */ int proccess;
+    /* 0x2B0 */ int operate;
+    /* 0x2B4 */ ccTscb *tscb;
+
+    // Inline: the game loads the whole word for a short destination. The
+    // name is ours.
+    int GetPort() { return port; }
+    void SlotSelectReq();
+    void LoadInfoReq(int pn);
+    void LoadInfoPrevReq(int pn);
+    void LoadSelectReq();
+    void LoadDataReq(int fn);
+    void LoadDataPrevReq(int fn);
+    void BootCheckReq();
+    void NextProccess(int sel);
+    char* GetMessage(int pn);
+};
+typedef char check_size_ccSaveSys[sizeof(ccSaveSys) == 0x2b8 ? 1 : -1];
+
+extern ccSaveSys* saveSys;
+
+#endif
