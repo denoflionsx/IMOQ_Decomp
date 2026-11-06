@@ -246,19 +246,15 @@ void ccBufferSampling::SetShade(int _psm, int fx, int fy, int _tw, int _th, floa
 
 inline short FBuffAdrs(ccSystem* sys, int n)
 {
-    return sys->fbuffAdrs[(sys->page + 1 + n) & 1];
+    n = sys->page + 1 + n;
+    return sys->fbuffAdrs[n & 1];
 }
 
-#ifdef NON_MATCHING
 static void iFuncBuffSampling0(bsPacket0* pk0)
 {
     pk0->tex0 = (long)FBuffAdrs(ccSys, pk0->texflush[0] + 1) | (0x64020000 | ((long)2 << 32));
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/system", iFuncBuffSampling0__FP9bsPacket0);
-#endif
 
-#ifdef NON_MATCHING
 static void iFuncBuffSampling1(bsPacket1* pk1)
 {
     unsigned long tbp;
@@ -267,9 +263,6 @@ static void iFuncBuffSampling1(bsPacket1* pk1)
     pk1->tex0 = tbp | (0x64020000 | ((long)2 << 32));
     pk1->frame1 = (tbp >> 5) | 0x80000;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/system", iFuncBuffSampling1__FP9bsPacket1);
-#endif
 
 INCLUDE_ASM("asm/main/nonmatchings/system/system", MakePacket__16ccBufferSamplingFP7ccLayer);
 
