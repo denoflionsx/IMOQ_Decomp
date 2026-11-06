@@ -19,6 +19,11 @@ inline int Ftoi0(float f)
     return i;
 }
 
+inline int ScaleY(ccLayer* layer, float y)
+{
+    return Ftoi0(layer->view->layer_screen[1][1] * y) >> 4;
+}
+
 // A node of a layer's depth-sorted display list: a binary tree on z.
 class ccDLSortNode {
 public:
@@ -117,26 +122,22 @@ ccLayer* ccLayer::active;
 ccDrawPacketTag* ccDrawPacket::delGrpTbl[64];
 ccLayer sysLayer;
 
-#ifdef NON_MATCHING
 void ccRasterNoize::Init(ccLayer* l_layer)
 {
     layer = l_layer;
     y = 0;
-    h = Ftoi0(24.0f * l_layer->view->layer_screen[1][1]) >> 4;
+    h = ScaleY(l_layer, 24.0f);
     color = 0x80000000;
     if (h > 32) {
         h = 32;
     }
     SetNoize(32);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/system", Init__13ccRasterNoizeFP7ccLayer);
-#endif
 
 void ccRasterNoize::SetYH(int l_y, int l_h)
 {
-    y = Ftoi0(layer->view->layer_screen[1][1] * l_y) >> 4;
-    h = Ftoi0(layer->view->layer_screen[1][1] * l_h) >> 4;
+    y = ScaleY(layer, l_y);
+    h = ScaleY(layer, l_h);
     if (h > 32) {
         h = 32;
     }
@@ -144,7 +145,7 @@ void ccRasterNoize::SetYH(int l_y, int l_h)
 
 void ccRasterNoize::SetY(int l_y)
 {
-    y = Ftoi0(layer->view->layer_screen[1][1] * l_y) >> 4;
+    y = ScaleY(layer, l_y);
 }
 
 void ccRasterNoize::SetTex(unsigned int fx, unsigned int fy)
