@@ -47,6 +47,7 @@ public:
 
     ccCoord();
     void SetMatrix_PosRotZYX(float* pos, float* rot);
+    void SetMatrix_PosRotXYZ(float* pos, float* rot);
     void SetMatrix_PosRotZYXScale(float* pos, float* rot, float* scale);
     void _SetLWMatrix();
     // Bring the world matrix up to date. Inline: the game copies the local
