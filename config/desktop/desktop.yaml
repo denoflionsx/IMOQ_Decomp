@@ -50,7 +50,10 @@ segments:
   bss_size: 0x380
   subsegments:
   - [0x0, textbin, header]
-  - [0x40, asm, source/desktop]
+  - [0x40, pad, pad_40]
+  - {start: 0x80, type: cpp, name: source/desktop, linker_entry: false}
+  - {start: auto, type: o, name: src/source/desktop.cpp, section: .text.ccThDesktopDelete__FPv .text.ccAddRequestFileListDesktop__Fv
+      .text.ccThDesktop__FPv, linker_section_order: .text}
   - [0x200, asm, source/desktopMode]
   - [0x3440, asm, source/acces]
   - [0x4f00, asm, source/audio]
@@ -60,7 +63,7 @@ segments:
   - [0x11c10, asm, source/stfroll]
   - [0x13b10, asm, source/NameEntry]
   - [0x1ae00, data, source/MediaTbl]
-  - [0x1b280, data, source/desktop]
+  - [0x1b280, .data, source/desktop]
   - [0x1b2d0, data, source/desktopMode]
   - [0x1b310, data, source/acces]
   - [0x1b380, data, source/audio]
@@ -77,7 +80,7 @@ segments:
   - [0x2be60, data, source/NameEntry]
   - [0x2bf20, data, source/NameCodeTbl]
   - [0x2c100, rodata, source/MediaTbl]
-  - [0x2d470, rodata, source/desktop]
+  - [0x2d470, .rodata, source/desktop]
   - [0x2d710, rodata, source/desktopMode]
   - [0x2de30, rodata, source/acces]
   - [0x2e240, rodata, source/audio]
@@ -94,7 +97,9 @@ segments:
   - [0x60498, rodata, source/NameEntry]
   - [0x60b80, rodata, source/NameCodeTbl]
   - {start: 0x60e00, type: asm, name: source/MediaTbl.sinit, linker_section: .init, linker_section_order: .init}
-  - {start: 0x60eb0, type: asm, name: source/desktop.sinit, linker_section: .init, linker_section_order: .init}
+  - {start: 0x60eb0, type: asm, name: source/desktop.sinit, linker_section: .init, linker_section_order: .init,
+    linker_entry: false}
+  - {start: auto, type: o, name: src/source/desktop.cpp, section: .init, linker_section_order: .init}
   - {start: 0x60f60, type: asm, name: source/desktopMode.sinit, linker_section: .init, linker_section_order: .init}
   - {start: 0x61010, type: asm, name: source/acces.sinit, linker_section: .init, linker_section_order: .init}
   - {start: 0x610c0, type: asm, name: source/audio.sinit, linker_section: .init, linker_section_order: .init}
