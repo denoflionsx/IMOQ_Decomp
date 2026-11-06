@@ -183,6 +183,7 @@ public:
     int BeginStageEffect(int rgba, int t0, int t1, int t2);
     void EndStageEffect(int& id, int rgba, int t);
     void InitStageEffect();
+    int CheckStageEffect(int id);
     ccIBossEff* BeginDeadEffect(float dist, float height);
 };
 typedef char check_size_ccBoss[sizeof(ccBoss) == 0x29350 ? 1 : -1];
