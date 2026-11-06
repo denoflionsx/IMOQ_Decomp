@@ -749,7 +749,11 @@ void Audio_control::DrawBack()
     }
 }
 
-#ifdef NON_MATCHING
+inline void SetScale(ccSprite* s, float w, float h)
+{
+    s->sx = w;
+    s->sy = h;
+}
 
 void Audio_control::SetLength(int MinMax, int Number)
 {
@@ -761,7 +765,8 @@ void Audio_control::SetLength(int MinMax, int Number)
     float moveY;
     float Len;
 
-    T = (float)(Numremit << 4) / (float)(Number << 4);
+    h = (float)(Number << 4);
+    T = (float)(Numremit << 4) / h;
     h = scrsize.hi;
     Len = h * T;
     if (Len > h) {
@@ -769,23 +774,19 @@ void Audio_control::SetLength(int MinMax, int Number)
     }
     scrmask->SetTexPos(0, 23, 1);
     SetUVSize(scrmask, 7, 7);
-    scrmask->sx = scrsize.wid;
-    scrmask->sy = Len;
+    SetScale(scrmask, scrsize.wid, Len);
     x = Tmpsize.wid - scrsize.wid - 3.0f;
-    Temp = scrsize.hi - Len;
-    moveY = Temp / (float)(Number - Numremit);
+    moveY = (float)(Number - Numremit);
+    Temp = (scrsize.hi - Len) / moveY;
     if (listNO == Number - 1) {
-        y = scrsize.y + Temp;
+        y = scrsize.y + (scrsize.hi - Len);
     }
     else {
-        y = scrsize.y + moveY * MinMax;
+        y = scrsize.y + Temp * MinMax;
     }
     scrmask->SetPos(x, y);
     scrmask->MakePacket(0, 1);
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/audio", SetLength__13Audio_controlFii);
-#endif
 
 #ifdef NON_MATCHING
 

@@ -666,11 +666,10 @@ void ccMessage::DispMsg(ccEvMsgData* m, char* n)
     dy = 328.0f;
 }
 
-#ifdef NON_MATCHING
-
 void ccMessage::SetInfo(char** mc)
 {
     int i;
+    char* source;
 
     data = 0;
     msg.emode = 0;
@@ -679,7 +678,8 @@ void ccMessage::SetInfo(char** mc)
     for (i = 0; i < 4; i++) {
         if (mc[i]) {
             sf[i] = ccKanjiStrlen(mc[i]);
-            strcpy(msgStr[i], mc[i]);
+            source = mc[i];
+            strcpy(msgStr[i], source);
             msg.str[i] = msgStr[i];
             ln = i + 1;
         }
@@ -689,9 +689,6 @@ void ccMessage::SetInfo(char** mc)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/message", SetInfo__9ccMessageFPPc);
-#endif
 
 void ccMessage::OpenInfo(char* m0, char* m1, char* m2, char* m3, int grp, int msgnum)
 {
