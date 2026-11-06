@@ -107,6 +107,8 @@ public:
     void GetCenter(float* center);
     float GetMapAlpha();
     int GetTownType();
+    int GetBG();
+    int GetDungeonType();
     WORDPARAM* GetWordParamPtr(int id);
     void Get2DMapInfo(int* mm);
     unsigned char* Get2DMapPtr();

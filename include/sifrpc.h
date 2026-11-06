@@ -25,6 +25,30 @@ typedef struct {
 } sceSifDmaData;
 
 unsigned int sceSifSetDma(sceSifDmaData* sdd, int len);
+
+typedef struct _sif_rpc_data {
+    void* paddr;
+    unsigned int pid;
+    int tid;
+    unsigned int mode;
+} sceSifRpcData;
+
+typedef void (*sceSifEndFunc)(void*);
+
+typedef struct _sif_client_data {
+    struct _sif_rpc_data rpcd;
+    unsigned int command;
+    void* buff;
+    void* cbuff;
+    sceSifEndFunc func;
+    void* para;
+    struct _sif_serve_data* serve;
+} sceSifClientData;
+
+int sceSifBindRpc(sceSifClientData* cd, unsigned int request, unsigned int mode);
+int sceSifCallRpc(sceSifClientData* cd, unsigned int fno, unsigned int mode, void* send, int ssize, void* receive,
+                  int rsize, sceSifEndFunc end_func, void* end_para);
+int sceSifCheckStatRpc(sceSifRpcData* cd);
 int sceSifDmaStat(unsigned int id);
 #ifdef __cplusplus
 }
