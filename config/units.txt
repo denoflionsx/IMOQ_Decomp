@@ -6,7 +6,8 @@
 # status  link  - the file matches; the game is linked from the compiled object
 #         diff  - work in progress; compiled for objdiff only, the game uses asm
 # flags   optimization for this file (default -O4,p). Base flags are in
-#         configure.py: -c -g -Cpp_exceptions off.
+#         configure.py: -c -g -Cpp_exceptions off. `nowarmup` drops the
+#         warm-up file; `cc303` builds the file with mwccps2 3.0.3.
 #
 # A file in src/ that is not listed here is treated as `diff` with -O4,p.
 
@@ -127,3 +128,4 @@ desktop:source/savedata link   -O2,p -inline auto
 main:source/sndSYS     link   -O2,p -inline auto
 main:source/mother     link   -O2,p -inline auto
 gcmn:source/areabk0    link   -O2,p -inline auto
+main:system/ungzip     link   -O2,p -inline auto

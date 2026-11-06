@@ -128,6 +128,9 @@ class GameData:
                         if re.search(r'\.word [A-Za-z_]', line) and '.word .L' not in line:
                             w = bytes(len(w))
                         self.bytes[cur] += w
+                    mb = re.search(r'\.byte (0x[0-9A-Fa-f]+|\d+)', line)  # a short string as bytes
+                    if mb:
+                        self.bytes[cur] += bytes([int(mb.group(1), 0) & 0xFF])
                     if '.word .L' in line:
                         self.table.add(cur)
                     continue
