@@ -166,7 +166,7 @@ def build_target(ninja, target, basename, entries):
                                   *map(str, Path('tools/mwccgap/mwccgap').glob('*.py'))})
     return dict(target=target, basename=basename, entries=entries, linked=linked, link_objects=link_objects,
                 pieces=pieces, code_units=code_units, names=names, refs_path=refs_path, main_names=main_names,
-                duplicate_names=duplicate_names, source_dependencies=source_dependencies)
+                duplicate_names=duplicate_names, source_dependencies=source_dependencies, data_only=set())
 
 
 def build_units(ninja, image, owned_sections, objdiff_units, nonmatching):
@@ -177,7 +177,8 @@ def build_units(ninja, image, owned_sections, objdiff_units, nonmatching):
         src = source_path(unit)
         report = dict(name=f'{target}/{unit}', target_path=f'obj/{target}/{unit}.o',
                       metadata=dict(complete=False, progress_categories=[target]))
-        objdiff_units.append(report)
+        if unit not in image['data_only']:
+            objdiff_units.append(report)
         if src is None:
             if unit in linked:
                 raise ValueError(f'{unit}: linked source unit has no source file')
@@ -193,7 +194,8 @@ def build_units(ninja, image, owned_sections, objdiff_units, nonmatching):
         if unit in linked:
             owned = owned_sections[unit]
             keep = f'build/{target}/keep/{unit}.txt'
-            functions = re.findall(r'^glabel (\S+)', Path(f'asm/{target}/{unit}.s').read_text(), re.M)
+            code = Path(f'asm/{target}/{unit}.s')
+            functions = re.findall(r'^glabel (\S+)', code.read_text(), re.M) if code.exists() else []
             write_file(keep, ''.join(names.get(function, function) + '\n' for function in functions))
             keep_local = f'build/{target}/keep/{unit}.local.txt'
             if target == 'main':
@@ -384,6 +386,20 @@ def configure(noclean, objdiff, nonmatching=()):
             symbols.reset_symbols()
             split.main([config_path(target)], modes=['all'], verbose=False, use_cache=False)
             contexts.append(build_target(ninja, target, basename, split.linker_writer.entries))
+        # A unit with no code is linked when its layout selects compiled data from its source.
+        code_linked = {unit for context in contexts for unit in context['linked']}
+        data_only = {}
+        for context in contexts:
+            for piece in context['pieces']:
+                unit = piece['unit']
+                if piece['compiled'] and piece['path'] is None and unit not in code_linked and source_path(unit):
+                    data_only.setdefault(unit, []).append((context, piece['section']))
+        for unit, placements in data_only.items():
+            home = next((context for context, section in placements if section in ('.data', '.rodata', '.init', '.bss')),
+                        placements[0][0])
+            home['linked'][unit] = source_path(unit).suffix.lower().lstrip('.')
+            home['code_units'].append(unit)
+            home['data_only'].add(unit)
         # An overlay unit's compiled small data and vtables may be placed in main's layout.
         owned_sections = {unit: set() for context in contexts for unit in context['linked']}
         for context in contexts:

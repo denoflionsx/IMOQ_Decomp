@@ -16,6 +16,10 @@ See [build.md](build.md) for setup, comparisons, and progress reports.
    (`.data`, `.rodata`, etc.) for sections owned by the compiled unit. For data
    stored in main by an overlay unit, add `o` entries there after the
    `linker_entry: false` assembly, as `desktop` does for `.sdata` and `.sbss`.
+   A unit without code, such as `walltbl`, uses `o` entries for every section;
+   it links from its image's `.data`, `.rodata`, or `.init` entries and has no
+   code report. Its assembly may have carried padding up to a 0x80-aligned
+   section start; replace that with a `pad` entry.
 5. Run `python configure.py --objdiff` and `ninja`. Check raw compiler output,
    relocation targets, BSS addresses, and image hashes. Remove all fallbacks
    before marking the unit complete.
