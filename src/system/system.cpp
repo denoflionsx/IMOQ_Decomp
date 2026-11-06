@@ -10,6 +10,7 @@
 // defined before this pragma (ccLight::CheckRange in libcc3d.h) keep the
 // command line's unscheduled code, as in the game.
 #include "system/libcc3d.h"
+#include "system/sysdl.h"
 #pragma optimization_level 4
 #include "system/sysmem.cpp"
 #include "system/sysdebug.cpp"
