@@ -36,6 +36,7 @@ options:
   make_full_disasm_for_code: true
   disassemble_all: true
   do_c_func_detection: false
+  create_c_files: false
   migrate_rodata_to_functions: false
   auto_link_sections: []
   ld_legacy_generation: true
