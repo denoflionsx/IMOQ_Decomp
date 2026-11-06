@@ -414,38 +414,39 @@ void ccResetPlayTime()
     }
 }
 
-// Nonmatching: the game loads game before each GetFrameRate call and keeps
-// it in s0 (and shares the limit constant in the first test); here game is
-// reloaded after each call.
-#ifdef NON_MATCHING
+// Inlines adding one frame step to a counter and clamping it. The value comes
+// first and the game second: arguments are bound right to left, so game is
+// loaded before the GetFrameRate call and used from s0 after it, as in the
+// game. The names are ours.
+static inline void AddCnt(int v, ccGame* g, int i)
+{
+    g->gameCnt[i] += v;
+    if (g->gameCnt[i] > 215999940) {
+        g->gameCnt[i] = 215999940;
+    }
+}
+
+static inline void AddTotal(int v, ccGame* g)
+{
+    g->gameCntTotal += v;
+    if (g->gameCntTotal > 215999940) {
+        g->gameCntTotal = 215999940;
+    }
+}
+
 void ccAddPlayTime()
 {
     if (game && !game->gameCntStop) {
-        game->gameCnt[0] += ccSys->GetFrameRate();
-        if (game->gameCnt[0] > 215999940) {
-            game->gameCnt[0] = 215999940;
-        }
-        game->gameCnt[1] += ccSys->GetFrameRate();
-        if (game->gameCnt[1] > 215999940) {
-            game->gameCnt[1] = 215999940;
-        }
-        game->gameCnt[2] += ccSys->GetFrameRate();
-        if (game->gameCnt[2] > 215999940) {
-            game->gameCnt[2] = 215999940;
-        }
-        game->gameCntTotal += ccSys->GetFrameRate();
-        if (game->gameCntTotal > 215999940) {
-            game->gameCntTotal = 215999940;
-        }
+        AddCnt(ccSys->GetFrameRate(), game, 0);
+        AddCnt(ccSys->GetFrameRate(), game, 1);
+        AddCnt(ccSys->GetFrameRate(), game, 2);
+        AddTotal(ccSys->GetFrameRate(), game);
         saveData->playTime += ccSys->GetFrameRate();
         if (saveData->playTime > 215999940) {
             saveData->playTime = 215999940;
         }
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/mother/ccAddPlayTime__Fv.s")
-#endif
 
 static void ccThMotherDelete(void* data)
 {
