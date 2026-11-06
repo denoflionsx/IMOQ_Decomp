@@ -178,6 +178,8 @@ public:
     /* 0x7C0 */ ccTscb *holdTscb;
     /* 0x7C4 */ float cloak[5];
 
+    ccEvent();
+    void Init();
     void MenuBan();
     int CheckOperate(int num, int flag);
     void MenuClr();

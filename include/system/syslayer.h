@@ -38,6 +38,8 @@ public:
     ccLayer(short pri, ccView* v);  // inline: system/syslayer_ctor.h
     ~ccLayer();
     void Init(short pri, ccView* v);
+    void OnFlipExcept();
+    void OffFlipExcept();
     static void AddAll(_sceDmaTag* tag);
     static ccLayer* root;
     static ccLayer* active;

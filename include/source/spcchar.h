@@ -133,6 +133,7 @@ public:
     /* 0xDC */ int registryNum;
 
     void DelSpc(int listNum);
+    void Initialise();
 };
 typedef char check_size_ccSPC[sizeof(ccSPC) == 0xe0 ? 1 : -1];
 

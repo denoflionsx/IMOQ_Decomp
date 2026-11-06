@@ -122,3 +122,4 @@ gcmn:source/gmetc      link   -O2,p -inline auto
 demo:source/DataControl link   -O2,p -inline auto
 desktop:source/savedata link   -O2,p -inline auto
 main:source/sndSYS     link   -O2,p -inline auto
+main:source/mother     link   -O2,p -inline auto

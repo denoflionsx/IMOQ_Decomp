@@ -129,6 +129,17 @@ def load_units():
     return units
 
 
+def data_labels(pieces):
+    """The dlabel names in the given pieces' split data assembly."""
+    out = set()
+    for p in pieces:
+        if os.path.exists(p['src']):
+            for line in open(p['src'], encoding='latin-1'):
+                if line.startswith('dlabel '):
+                    out.add(line.split()[1])
+    return out
+
+
 def find_source(unit):
     # Compare exact names: on a case-insensitive disk sndSYS.cpp would "exist"
     # for sndSYS.CPP, and the compiler names __sinit_* after the path it gets.
@@ -582,6 +593,16 @@ def write_ninja(out, units):
                         # main has a global of the same name (each DESKTOP file's
                         # static InfoMsg and main's InfoMsg).
                         ext += ' --keep-local-names config/symbol_addrs_main.txt'
+                    elif not incl:
+                        # A main file's static keeps its local name when the
+                        # split gives that name to another file's data (every
+                        # file that includes namemsg.h has a static STR_SUR_NAME;
+                        # sndlib's assembly means mother's).
+                        keepl = f'build/{t}/keep/{unit}.local.txt'
+                        write_if_changed(keepl, ''.join(f'{n} = 0;\n' for n in sorted(
+                            data_labels(p for p in ps if p['unit'] != unit and p['type'] != 'asm'))))
+                        ext += f' --keep-local-names {keepl}'
+                        deps += f' {keepl}'
                     asm_funcs.setdefault(unit, [])
                     gdeps = deps if incl else f'{deps} {refs}'
                     w.append(f'build {lnk}: globalize {src_obj} | {gdeps}\n  extern = {ext}\n')
