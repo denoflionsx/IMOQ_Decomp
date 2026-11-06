@@ -31,6 +31,7 @@ public:
     // Inline: the game loads the whole word for a short destination. The
     // name is ours.
     int GetPort() { return port; }
+    ccSaveSys();
     void SlotSelectReq();
     void LoadInfoReq(int pn);
     void LoadInfoPrevReq(int pn);

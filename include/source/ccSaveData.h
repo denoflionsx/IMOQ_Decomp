@@ -127,6 +127,13 @@ public:
     /* 0x8431 */ char cameraMode;
     /* 0x8432 */ char reserved[250];
 
+    ccSaveData();
+    ~ccSaveData();
+    void Init(int f);
+    void InitSpcParam();
+    void SetSpcBaseMsg();
+    void SetSpcItemTown();
+    void SetTradeItemTown();
     void NewGame(int f);  // source/sdmng.cpp
     void LoadGame();
     void ConvGame();

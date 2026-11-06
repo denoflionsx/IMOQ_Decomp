@@ -108,6 +108,11 @@ public:
     float GetMapAlpha();
     int GetTownType();
     int GetBG();
+    void Init();
+    void SetEventData();
+    void RequestCCS(int type);
+    void GO(int area);
+    class EVENTAREA_INFO* GetEventAreaInfo(int field);
     int GetDungeonType();
     WORDPARAM* GetWordParamPtr(int id);
     void Get2DMapInfo(int* mm);

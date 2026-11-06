@@ -3,6 +3,9 @@
 // target's link (build/<target>.aliases.ld). Addresses from the game's symbols.
 __static_init = 0x00375970;
 __exception_table_start__ = 0x00377AF0;
+// The words the linker writes after the exception table (overlay load
+// addresses); mother.cpp reads them under this name.
+__overlay_info = 0x00377AF0;
 
 // Sound-table words (seWavTbl, voicetbl) whose values happen to fall inside
 // fellow07's and fellow14's animation-name strings, enemyF's object name, an area04 model name and a merchan
@@ -34,3 +37,30 @@ plw = 0x007302E0;
 // shadow.cpp's TransShadowTex is kept as assembly; its static zureTbl comes from
 // the C attempt grafted in its place, under the compiler's own name.
 "zureTbl$6556" = 0x002FB130;
+
+// Overlay functions and data that mother.cpp calls or names (thread entries,
+// file-list requests); main's split names them func_/D_<addr>. Overlays share
+// addresses, so some addresses have one name per overlay.
+ccAddRequestFileListDemo__Fv = 0x00400880;
+ccAddRequestFileListToppage__Fv = 0x00400880;
+ccAddRequestFileListDesktop__Fv = 0x004008B0;
+ccThToppage__FPv = 0x004008E0;
+ccThDemo__FPv = 0x00400900;
+ccThDesktop__FPv = 0x00400910;
+Wave = 0x0042B6F0;
+ccAddRequestFileListEntry__Fv = 0x0042F5A0;
+ccThEntryCtrl__FPv = 0x00431970;
+ccAddRequestFileListInu__Fv = 0x0050A460;
+ccThGameCtrl__FP6ccTscb = 0x00517800;
+ccThMenu__FPv = 0x005280D0;
+ccStoreSpcCondition__Fv = 0x0056CC40;
+initHitCheck__Fv = 0x00571DA0;
+ccThSkill__FPv = 0x005722E0;
+InitParty__7ccPartyFv = 0x0059CE00;
+Initialise__5ccSPCFv = 0x0059F5F0;
+ccGetStartPositions__Fiii = 0x0059FF50;
+ccThSpc__FPv = 0x005A0530;
+rebootSpcManager__Fv = 0x005A0720;
+ccAddRequestFileListSpc__Fv = 0x005A10E0;
+ccPartyManager = 0x00730310;
+ccSpcManager = 0x00730340;

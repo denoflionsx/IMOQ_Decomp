@@ -4,6 +4,7 @@
 #define SNDSYS_H
 
 extern unsigned char rpc3called;
+extern unsigned char rpc4called;
 
 int sewordCmd(int command, int data);
 int sewordCmd2(int command, void* dataAdrs, int dataSize);

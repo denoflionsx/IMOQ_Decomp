@@ -39,12 +39,24 @@ public:
     /* 0x80 */ ccLayer *layer;
     /* 0x84 */ ccScFade *fade;
 
+    ccGame();  // inline in source/mother.cpp
+    void Init();
     void ChangeRequest(int num, int sf);
+    void InitScene();
+    void ChangeScene(int a, int t, int fd, int d, int f, int b);
     void ChangeArea(int a, int n);
     int CheckSceneReplace();
+    int CompArea();
+    int CompTown();
+    int CompField();
+    int CompDungeon();
+    void SetInBattle(int n);
     // Inline accessor: reading the area through it keeps the full-word load
     // the game has before a halfword store. The name is ours.
     int GetArea() { return area; }
+    // Inline accessor: as an argument it loads before the plain ones
+    // (source/mother.cpp ccThExecuteStream). The name is ours.
+    int GetField() { return field; }
 };
 typedef char check_size_ccGame[sizeof(ccGame) == 0x88 ? 1 : -1];
 
