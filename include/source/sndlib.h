@@ -5,8 +5,57 @@
 class ccChar;
 class WaveData;
 
-// The sound system's state. Layout from the game's DWARF info
-// (docs/dwarf/source/loaddisp.h); only the first fields are spelled out so far.
+class SQTBL {  // size 0xc
+public:
+    /* 0x0 */ int midiPort;
+    /* 0x4 */ int hdPort;
+    /* 0x8 */ unsigned short vol;
+};
+
+class SQ_FADE {  // size 0x14
+public:
+    /* 0x00 */ unsigned char fadeSw;
+    /* 0x02 */ unsigned short per;
+    /* 0x04 */ unsigned short endVol;
+    /* 0x08 */ int rate;
+    /* 0x0C */ int time;
+    /* 0x10 */ int volume;
+};
+
+class SELECTSE {  // size 0x4
+public:
+    /* 0x0 */ signed short charType;
+    /* 0x2 */ signed short skillID;
+};
+
+class CCSND_STR {  // size 0xc
+public:
+    /* 0x0 */ unsigned int code;
+    /* 0x4 */ char note;
+    /* 0x5 */ char velocity;
+    /* 0x6 */ char pan;
+    /* 0x7 */ char loopnum;
+    /* 0x8 */ unsigned short param[2];
+};
+
+class CCSND_STR_BGM {  // size 0xc
+public:
+    /* 0x0 */ signed short bgm1;
+    /* 0x2 */ signed short bgm2;
+    /* 0x4 */ signed short fadeTime;
+    /* 0x6 */ signed short vol1;
+    /* 0x8 */ signed short vol2;
+    /* 0xA */ signed short param;
+};
+
+class ccSndStrTbl {  // size 0x8
+public:
+    /* 0x0 */ CCSND_STR *strse;
+    /* 0x4 */ CCSND_STR_BGM *strbgm;
+};
+
+// The sound system's state (source/sndSYS.cpp). Layout from the game's DWARF
+// info.
 class ccSound {  // size 0x150
 public:
     /* 0x000 */ int mainVol;
@@ -19,8 +68,51 @@ public:
     /* 0x016 */ unsigned char sndDebugFlag;
     /* 0x017 */ unsigned char gameStart;
     /* 0x018 */ int fieldNum;
-    /* 0x01C */ unsigned char rest[0x134];
+    /* 0x01C */ int sdRemote[8];
+    /* 0x03C */ int sdData[8];
+    /* 0x05C */ unsigned char changeBgmVol;
+    /* 0x05D */ unsigned char changeSeVol;
+    /* 0x05E */ unsigned char fieldType;
+    /* 0x05F */ unsigned char battleField;
+    /* 0x060 */ unsigned char bgmChangeFlag;
+    /* 0x061 */ unsigned char bgmStopFlag;
+    /* 0x062 */ unsigned char moviePlayerFlag;
+    /* 0x063 */ unsigned char gateHackFlag;
+    /* 0x064 */ unsigned char sqNum;
+    /* 0x065 */ char loopID[8];
+    /* 0x070 */ SQTBL sqtbl[3];
+    /* 0x094 */ SQ_FADE fade[3];
+    /* 0x0D0 */ SELECTSE selWordsBuf[4];
+    /* 0x0E0 */ CCSND_STR *strtbl;
+    /* 0x0E4 */ ccSndStrTbl strsndtbl;
+    /* 0x0EC */ int skillVoiceNum;
+    /* 0x0F0 */ int sqLoadParam;
+    /* 0x0F4 */ signed short loopNum[4][2];
+    /* 0x104 */ char playtype;
+    /* 0x105 */ char stageParam;
+    /* 0x108 */ int free[4];
+    /* 0x120 */ float freeVec[4] __attribute__((aligned(16)));  // sceVu0FVECTOR
+    /* 0x130 */ unsigned char rpcCmd;
+    /* 0x131 */ unsigned char rpcCmd3;
+    /* 0x132 */ unsigned char waterFlag;
+    /* 0x133 */ unsigned char tobjFlag;
+    /* 0x134 */ unsigned char soundOffFlag;
+    /* 0x135 */ unsigned char bgmWavFlag;
+    /* 0x136 */ unsigned char evVoiceFlag;
+    /* 0x137 */ unsigned char sqReadyFlag;
+    /* 0x138 */ unsigned char staffRollFlag;
+    /* 0x13C */ int wavCode;
+    /* 0x140 */ int voiceCmdBuf[2];
+    /* 0x148 */ int testVelocity;
 
+    ccSound();
+    void gameInterrupt();
+    void ccFade();
+    void ccSceneFade();
+    void sdCommand();
+    void initBeforeLoad();
+    void initAfterLoad();
+    void bgmChange();
     void strSeInit(int code);
     void strSeEnd();
 };

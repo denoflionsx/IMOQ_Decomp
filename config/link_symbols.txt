@@ -12,6 +12,8 @@ lit777_6A6000 = 0x006A6000;
 lit970_6A8800 = 0x006A8800;
 lit943_6A2FF8 = 0x006A2FF8;
 lit974_6AC800 = 0x006AC800;
+// strtbl's and strtblp's word that falls on one of sndSYS's message literals.
+lit1009_34DF70 = 0x0034DF70;
 
 // gcmn functions that main code calls; main's split names them func_<addr>.
 ccTransPosW2P__FPfPf = 0x0059B940;
@@ -26,6 +28,7 @@ ccTransPosFW2LW__FPfPf = 0x0059B9C0;
 ccTransPosP2W__FPfPf = 0x0059B980;
 ccTransPosW2M__FPfPf = 0x0059B900;
 checkPartyAnnihilation__Fv = 0x0059D080;
+checkPartyMenberNum__Fi = 0x0059D100;
 plw = 0x007302E0;
 
 // shadow.cpp's TransShadowTex is kept as assembly; its static zureTbl comes from

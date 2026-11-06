@@ -41,6 +41,7 @@ public:
 
     void ChangeRequest(int num, int sf);
     void ChangeArea(int a, int n);
+    int CheckSceneReplace();
     // Inline accessor: reading the area through it keeps the full-word load
     // the game has before a halfword store. The name is ours.
     int GetArea() { return area; }
