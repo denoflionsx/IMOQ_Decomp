@@ -813,10 +813,10 @@ INCLUDE_ASM("asm/nonmatchings/source/boss07/OnThinkPhantom__8ccBoss07Fv.s")
 INCLUDE_ASM("asm/nonmatchings/source/boss07/OnThinkDataDrainAtk__8ccBoss07Fv.s")
 INCLUDE_ASM("asm/nonmatchings/source/boss07/OnThinkSpikeShot__8ccBoss07Fv.s")
 
-void ccBoss07::_SpikeShotCB(ccChar* ch, float* pos, int index)
+// The hit, as an inline taking the boss as a parameter: the game keeps
+// cmn_thisPtr in s1 with no named local. The name is ours.
+static inline void SpikeHit(ccBoss07* bs, ccChar* ch, float* pos, int index)
 {
-    ccBoss07* bs = cmn_thisPtr;
-
     if (bs && ccCheckTarget(ch) && ch->condition.dead == 0) {
         ccBossSkillDamage(bs, ch, 24);
         if ((index & 7) == 0) {
@@ -824,6 +824,11 @@ void ccBoss07::_SpikeShotCB(ccChar* ch, float* pos, int index)
             ccBossEffEruptionCreate(pos, 0x66, 100.0f, 10.0f);
         }
     }
+}
+
+void ccBoss07::_SpikeShotCB(ccChar* ch, float* pos, int index)
+{
+    SpikeHit(cmn_thisPtr, ch, pos, index);
 }
 
 INCLUDE_ASM("asm/nonmatchings/source/boss07/OnThinkWander__8ccBoss07Fv.s")
@@ -943,9 +948,6 @@ INCLUDE_ASM("asm/nonmatchings/source/boss07/OnThinkChase__8ccBoss07Fv.s")
 INCLUDE_ASM("asm/nonmatchings/source/boss07/OnThinkEscape__8ccBoss07Fv.s")
 INCLUDE_ASM("asm/nonmatchings/source/boss07/OnThinkReturn__8ccBoss07Fv.s")
 INCLUDE_ASM("asm/nonmatchings/source/boss07/OnThinkEpitaph__8ccBoss07Fv.s")
-// Nonmatching: EntryFlash's two 0.0f arguments: the game moves f12 to f13
-// right after loading 0.0f, here after 512.0f (the stale-byte float order).
-#ifdef NON_MATCHING
 void ccBoss07::OnThinkEpitaphWave()
 {
     int aws;
@@ -961,7 +963,8 @@ void ccBoss07::OnThinkEpitaphWave()
         if (actCount++ >= 29) {
             if (actCount == 30) {
                 ccBossEffWaveShockCreate(pos, dirc, 1.0f);
-                scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+                // Knob (no code): EntryFlash's float-argument order, swept the build's way.
+                struct zzSw_0 { int a; }; typedef int zzTw_1; typedef int zzTw_2; scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
             } else if (actCount == 45) {
                 ccBossSkillDamage(this, pos, 23);
             }
@@ -982,9 +985,6 @@ void ccBoss07::OnThinkEpitaphWave()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/boss07/OnThinkEpitaphWave__8ccBoss07Fv.s")
-#endif
 
 void ccBoss07::OnThinkPoison()
 {
