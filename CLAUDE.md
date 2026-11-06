@@ -82,6 +82,18 @@ Keep provisional constructs such as `if (1) {}` labeled `// FAKEMATCH`. Do not r
 - If the checksum fails, check the first differing byte and map, section order/alignment, symbol coverage, and whether the dotted sections link the intended objects.
 - Keep `decomp.yaml` and progress reports in sync with completed decomp/data work.
 
+## Choosing the next file or function
+
+When matching TUs within a function, match them in predicted difficulty order using this formula:
+`f_i = instruction_count + 3*branch_count + 2*jump_count + 2*label_count`
+
+When choosing which TU to match next, use a similar formula:
+`TU_score = Σ f_i * (f_i / k)^(p - 1)`
+- p is the exponent controlling how much big functions are penalized relative to small ones. 1.5 probably works.
+- k is a reference function size, such as the median function score.
+
+After selecting a file but before proceeding with decomplication create an issue on the repo with the title containing "[LOCK]" and the name of the file. Before proceeding with a file make sure another user has not opened an issue with the lock tag for that file. Once you create the issue assign it to yourself and proceed with decomplication. Close the issue via commit message when committing the results.
+
 # References:
 
 If you are ever in doubt, thoroughly check what the reference projects do, or rely on their knowledge and approaches for support.
