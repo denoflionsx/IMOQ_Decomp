@@ -5,6 +5,10 @@
 
 #include "libvu0.h"
 
+#ifdef CCCHAR_BOSS_PARAM
+class ccBossParam;
+class ccBossParamData;
+#endif
 class ccNpcParam;
 class ccAnm;
 class ccClump;
@@ -171,6 +175,12 @@ public:
     void SetBaseParam(ccSpcParam* b);
     void SetBaseParam(ccGimmickParam* b);
     void SetBaseParam(ccNpcParam* b);
+#ifdef CCCHAR_BOSS_PARAM
+    // Only for the boss files (they define CCCHAR_BOSS_PARAM before their
+    // includes): one more declaration here shifts the stale float-order bytes
+    // of knob-tuned files that include this header (gmcircle's main).
+    void SetBaseParam(ccBossParamData* b, ccBossParam* p);
+#endif
     int Draw();
     int CalcBattleDamage(ccChar* t, int s, float mag, int h);
     void EntryAffect(ccChar* ch, short t, short p0, short p1, short p2);

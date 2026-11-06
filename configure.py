@@ -183,6 +183,17 @@ def asm_refs(ps):
     return names - defs
 
 
+def keep_local_names(t):
+    """symbol_addrs lines for mwfix --keep-local-names: main's symbols plus the
+    target's names that also exist with an _ADDR suffix (statics of the same
+    name in several files)."""
+    lines = open('config/symbol_addrs_main.txt').read().splitlines()
+    names = [l.split('=', 1)[0].strip() for l in open(f'config/symbol_addrs_{t}.txt') if '=' in l]
+    have = set(names)
+    dup = sorted({re.sub(r'_[0-9A-F]{6,8}$', '', n) for n in names if re.search(r'_[0-9A-F]{6,8}$', n)} & have)
+    return ''.join(f'{l}\n' for l in lines + [f'{n} = 0;' for n in dup])
+
+
 def write_if_changed(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     if not os.path.exists(path) or open(path, newline='').read() != text:
@@ -592,7 +603,13 @@ def write_ninja(out, units):
                         # An overlay file's static data keeps its local name when
                         # main has a global of the same name (each DESKTOP file's
                         # static InfoMsg and main's InfoMsg).
-                        ext += ' --keep-local-names config/symbol_addrs_main.txt'
+                        # It also stays local when the game gave several files'
+                        # statics that name (boss0xAnmTbl in each boss file: the
+                        # split names one plainly and the others name_ADDR).
+                        keepl = f'build/{t}/keep_local.txt'
+                        write_if_changed(keepl, keep_local_names(t))
+                        ext += f' --keep-local-names {keepl}'
+                        deps += f' {keepl}'
                     elif not incl:
                         # A main file's static keeps its local name when the
                         # split gives that name to another file's data (every
