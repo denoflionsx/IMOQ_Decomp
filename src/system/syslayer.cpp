@@ -304,29 +304,7 @@ void ccDLSortNode::StoreDLNode(ccDrawPacketCtrl* packetCtrl)
 }
 #pragma dont_inline reset
 
-// Nonmatching: the game loads the tag id into v1 and shifts it into a3, and
-// keeps the dtag1 store before the branch (its delay slot stays empty); here
-// the id goes to a3 and the store fills the delay slot.
-#ifdef NON_MATCHING
-void ccDrawPacketCtrl::AddPacketBack(sceDmaTag* head, sceDmaTag* tail)
-{
-    sceDmaTag* t;
-
-    t = useGrp->dtag1;
-    if (t) {
-        if ((1 << (t->id >> 4)) & 0x39) {
-            t = (sceDmaTag*)((char*)t + (t->qwc + 1) * 16);
-        }
-        t->next = head;
-        useGrp->dtag1 = tail;
-    } else {
-        useGrp->dtag0 = head;
-        useGrp->dtag1 = tail;
-    }
-}
-#else
-INCLUDE_ASM("asm/nonmatchings/system/syslayer/AddPacketBack__16ccDrawPacketCtrlFP10_sceDmaTagP10_sceDmaTag.s")
-#endif
+// ccDrawPacketCtrl::AddPacketBack is an inline in system/sysdl.h.
 
 // Nonmatching: same code, but the game walks the tree in a1 and copies the
 // parent to v1; here they are swapped. Declaration order changes nothing.

@@ -51,7 +51,27 @@ public:
 
     ccDrawPacketCtrl(); ~ccDrawPacketCtrl();  // the destructor is inline (see ~ccLayer)
     void* GetWork(int size);
-    void AddPacketBack(sceDmaTag*, sceDmaTag*);  // system/syslayer.cpp
+    void AddPacketBack(sceDmaTag*, sceDmaTag*);
 };
+
+// Inline, and included by system.cpp before its optimization_level 4 pragma:
+// the body keeps the command line's -O2 (no delay-slot filling, as in the
+// game), and its out-of-line copy follows StoreDLNode, its first caller.
+inline void ccDrawPacketCtrl::AddPacketBack(sceDmaTag* head, sceDmaTag* tail)
+{
+    sceDmaTag* t;
+
+    t = useGrp->dtag1;
+    if (t) {
+        if ((1 << (t->id >> 4)) & 0x39) {
+            t = (sceDmaTag*)((char*)t + (t->qwc + 1) * 16);
+        }
+        t->next = head;
+        useGrp->dtag1 = tail;
+    } else {
+        useGrp->dtag0 = head;
+        useGrp->dtag1 = tail;
+    }
+}
 
 #endif
