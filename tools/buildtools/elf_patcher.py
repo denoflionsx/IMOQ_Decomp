@@ -151,6 +151,16 @@ def discard_unkept(data, keep):
             if {symtab.get_symbol(r['r_info_sym'])['st_shndx'] for r in section.iter_relocations()} & drop:
                 drop.add(section['sh_info'])
     drop |= {index for index, section in enumerate(sections) if section['sh_type'] == 'SHT_REL' and section['sh_info'] in drop}
+    # A discarded inline copy that kept code still calls resolves to the copy retail kept elsewhere.
+    referenced = set()
+    for section in sections:
+        if section['sh_type'] == 'SHT_REL' and section['sh_info'] not in drop and sections[section['sh_info']].name not in ('.debug', '.line'):
+            referenced |= {relocation['r_info_sym'] for relocation in section.iter_relocations()}
+    for index, (offset, symbol) in enumerate(symbols(elf)):
+        if index in referenced and symbol['st_shndx'] in drop and symbol['st_info']['bind'] != 'STB_LOCAL':
+            struct.pack_into('<II', data, offset + 4, 0, 0)  # value, size
+            data[offset + 12] = STB_GLOBAL << 4  # STT_NOTYPE
+            struct.pack_into('<H', data, offset + 14, 0)  # SHN_UNDEF
     rename_sections(data, {index: '.rel.discard' if sections[index]['sh_type'] == 'SHT_REL' else '.discard' for index in drop})
 
 

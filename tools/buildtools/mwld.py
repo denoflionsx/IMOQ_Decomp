@@ -64,7 +64,7 @@ def read_fixed(path):
 
 def stage(manifest, directory):
     objects = manifest['objects']
-    defined, tables = set(), {}
+    defined, tables, visible = set(), {}, {target: set() for target in manifest['targets']}
     for obj in objects:
         source, staged = Path(obj['path']), directory / obj['name']
         shutil.copyfile(source, staged)
@@ -73,6 +73,7 @@ def stage(manifest, directory):
             objcopy(staged, [argument for name in drop for argument in ('--remove-section', name)])
         exports, tables[obj['name']] = read_symbols(staged)
         defined.update(exports)
+        visible[obj['target']].update(exports)
     aliases, fixed = {}, {}
     for target, info in manifest['targets'].items():
         aliases[target], target_fixed = read_misc(Path(info['misc']))
@@ -80,14 +81,16 @@ def stage(manifest, directory):
             target_fixed |= read_fixed(Path(path))
         for name, value in target_fixed.items():
             fixed.setdefault(name, set()).add(value)
+    # Overlays share addresses, so an overlay resolves names from itself and main only.
+    visible = {target: defined if target == 'main' else names | visible['main'] for target, names in visible.items()}
     # Like GNU ld's PROVIDE: redirect only references that would otherwise be unresolved.
     unresolved = set()
     for obj in objects:
-        names = aliases[obj['target']]
-        undefined = tables[obj['name']] - defined
-        renames = {u: names[u] for u in undefined if names.get(u) in defined}
+        names, scope = aliases[obj['target']], visible[obj['target']]
+        undefined = tables[obj['name']] - scope
+        renames = {u: names[u] for u in undefined if names.get(u) in scope}
         rename_symbols(directory / obj['name'], renames)
-        unresolved.update(undefined - renames.keys())
+        unresolved.update(undefined - renames.keys() - defined)
     fixed = {name: values for name, values in fixed.items() if name in unresolved}
     conflicts = {name: values for name, values in fixed.items() if len(values) > 1}
     if conflicts:
