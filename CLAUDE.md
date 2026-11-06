@@ -51,3 +51,5 @@ When choosing which TU to match next, use a similar formula:
 `TU_score = Σ f_i * (f_i / k)^(p - 1)`
 - p is the exponent controlling how much big functions are penalized relative to small ones. 1.5 probably works.
 - k is a reference function size, such as the median function score.
+
+After selecting a file but before proceeding with decomplication create an issue on the repo with the title containing "[LOCK]" and the name of the file. Before proceeding with a file make sure another user has not opened an issue with the lock tag for that file. Once you create the issue assign it to yourself and proceed with decomplication. Close the issue via commit message when committing the results.
