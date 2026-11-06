@@ -11,6 +11,10 @@ class ccBoneData;
 class ccChunkIndex;
 class ccDummyPosChunk;
 class ccClumpChunk;
+#ifdef CCCLUMP_CHANGE_CLUT
+class ccClutChunk;
+class ccMaterialChunk;
+#endif
 class ccShadowModel;
 class ccSubstSearchResult;
 class ccModelChunk;
@@ -83,6 +87,13 @@ public:
     void SetFogSw(int sw);
     void Draw();
     ccCoord* GetObjAdrsF(const char* name, int f, ccSubstSearchResult* result);
+#ifdef CCCLUMP_CHANGE_CLUT
+    // Only for the files that call them (they define CCCLUMP_CHANGE_CLUT before
+    // their includes): more declarations here can shift the stale float-order
+    // bytes of knob-tuned files that include this header.
+    void Duplicate(unsigned int dup);
+    void ChangeClut(ccClutChunk* clut, ccMaterialChunk* mater);
+#endif
     void SetTransparency(float t);
     void SetHitMatrix(ccCoord* coord);
     void HitEnable();

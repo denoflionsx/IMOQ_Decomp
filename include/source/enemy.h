@@ -101,6 +101,12 @@ public:
     virtual void note(ccAnmNote* note);
     void initEnemy(ccEntry* ent);
     void defaultThink();
+#ifdef CCENEMY_INIT_SKILL_LIST
+    // Only for the files that call it (they define CCENEMY_INIT_SKILL_LIST
+    // before their includes), as with CCCLUMP_CHANGE_CLUT in libcc3d.h.
+    void initSkillList();
+    void setSkillRate();
+#endif
     void actFollow(float tMd, float pMd, float tSpd, float pSpd, float pRed);
     void actEscape();
 #ifdef ENEMY_ACT_ESCAPE_TYPE
