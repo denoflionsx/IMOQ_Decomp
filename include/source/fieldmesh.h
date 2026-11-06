@@ -1,4 +1,3 @@
-// One tile of a field map's terrain (source/fieldmesh.cpp).
 #ifndef FIELDMESH_H
 #define FIELDMESH_H
 
@@ -8,7 +7,7 @@ class FIELD;
 class ccModel;
 class ccStream;
 
-class FIELD_MESH {  // size 0x60
+class FIELD_MESH {
 public:
     /* 0x00 */ FIELD* parent;
     /* 0x04 */ float minz;
@@ -31,7 +30,7 @@ public:
     void draw();
     void SetMESH2(int x, int y, int, int);
     void RelocateMesh(int x, int y);
-};
+}; /* size 0x60 */
 typedef char check_size_FIELD_MESH[sizeof(FIELD_MESH) == 0x60 ? 1 : -1];
 
 #endif

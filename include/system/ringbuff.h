@@ -1,40 +1,37 @@
-// Ring buffers (system/ringbuff.cpp) and the stream reader built on them.
-// Generated from the game's DWARF info by tools/dwarf_class.py.
 #ifndef RINGBUFF_H
 #define RINGBUFF_H
 
 #include "eekernel.h"
 
-
-class BlockInfo {  // size 0xc
+class BlockInfo {
 public:
     /* 0x00 */ unsigned int size;
-    /* 0x04 */ char *adrs;
-    /* 0x08 */ volatile unsigned char state;  // shared with the other thread; the game reloads it
-};
+    /* 0x04 */ char* adrs;
+    /* 0x08 */ volatile unsigned char state; // Shared with the reader/writer thread.
+}; /* size 0xc */
 typedef char check_size_BlockInfo[sizeof(BlockInfo) == 0xc ? 1 : -1];
 
-class ccRingBufferTh {  // size 0x40
+class ccRingBufferTh {
 public:
     /* 0x00 */ unsigned int buffSize;
-    /* 0x04 */ char *buffAdrs;
+    /* 0x04 */ char* buffAdrs;
     /* 0x08 */ unsigned char buffType;
     /* 0x09 */ unsigned char buffMine;
     /* 0x0A */ char exitWrite;
-    /* 0x0C */ BlockInfo *wblock;
-    /* 0x10 */ char *wbptr;
-    /* 0x14 */ char *wbend;
+    /* 0x0C */ BlockInfo* wblock;
+    /* 0x10 */ char* wbptr;
+    /* 0x14 */ char* wbend;
     /* 0x18 */ int wsema;
     /* 0x1C */ unsigned int wbyte;
-    /* 0x20 */ BlockInfo *rblock;
-    /* 0x24 */ char *rbptr;
-    /* 0x28 */ char *rbend;
+    /* 0x20 */ BlockInfo* rblock;
+    /* 0x24 */ char* rbptr;
+    /* 0x28 */ char* rbend;
     /* 0x2C */ int rsema;
     /* 0x30 */ unsigned int rbyte;
     /* 0x34 */ unsigned int blockSize;
     /* 0x38 */ unsigned short blockNum;
     /* 0x3A */ signed short overCheck;
-    /* 0x3C */ BlockInfo *blockInfo;
+    /* 0x3C */ BlockInfo* blockInfo;
 
     ccRingBufferTh();
     ~ccRingBufferTh();
@@ -62,8 +59,7 @@ public:
     float ReadFloat();
     void ReadStruct(void* data, unsigned int size);
     void ReadPadding(int val);
-    // Inline: OpenBuffer's semaphore setup (the game's debug info has no
-    // SemaParam local there). The name is ours.
+
     void CreateSemas()
     {
         SemaParam sp;
@@ -74,15 +70,15 @@ public:
         wsema = CreateSema(&sp);
         rsema = CreateSema(&sp);
     }
-};
+}; /* size 0x40 */
 typedef char check_size_ccRingBufferTh[sizeof(ccRingBufferTh) == 0x40 ? 1 : -1];
 
-class ccStreamReader : public ccRingBufferTh {  // size 0x40
+class ccStreamReader : public ccRingBufferTh {
 public:
     ccStreamReader();
     ~ccStreamReader();
     void SetStreamBuffer(void* adrs, int bsize, short bnum, short (*check)(), short flag);
-};
+}; /* size 0x40 */
 typedef char check_size_ccStreamReader[sizeof(ccStreamReader) == 0x40 ? 1 : -1];
 
 #endif

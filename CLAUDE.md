@@ -1,55 +1,100 @@
-# IMOQ
-This is a matching PS2 decomp. The target is `build/*.elf`. These instructions apply to the whole repo.
+# Repository instructions
 
-- Check `git status --short` before editing.
-- Keep project changes out of submodules. Fix the project-owned source or build rules.
-- Edit the source of generated files; don't patch split assembly, linker output, or `build/` by hand.
+This is a matching PS2 decompilation of USA SLUS_202.67. See
+[docs/build.md](docs/build.md) and [docs/decompilation.md](docs/decompilation.md).
 
-## Building
-TODO: simple build instructions.
+- Check Git status before editing and preserve unrelated work.
+- Edit Splat YAML directly. Do not patch generated assembly, linker scripts, or reconstructed C/C++ instruction bytes. Upstream mwccgap may replace its explicit assembly placeholders.
+- Run `ninja` before and after matching changes. All five image hashes must pass.
+- Do not add test suites. Verify changes with the build, retail checksums, and the relevant diff tools.
+- Keep untouched translation units as `asm`. Partially decompiled units may link C/C++ with `INCLUDE_ASM`/`INCLUDE_RODATA` fallbacks. Diff compiler-only objects so assembly fallbacks never count as recovered source; mark a unit complete only after removing its fallbacks.
+- Preserve names, types, scope, and declaration order supported by retail evidence. Keep unknown names until their purpose is established across callers and overlays.
+- Follow the code and comment style below; preserve matching when formatting.
+- Do not add volatile temporaries, emitted dummy functions, or absolute aliases for file-local data to force a match. Investigate compiler state separately from source.
+- Keep tool binaries, game files, generated dumps, and MQCompiler_Decomp.zip out of Git.
+- Prefer the standard tools installed by `tools/setup.py` over new project scripts.
+- Use the pinned, unmodified mwccgap for partial units. Keep compiler-only comparisons separate from assembly fallbacks, and inspect the placeholder compilation when compiler state changes.
+- Retail checksums do not prove shiftability. Keep pointers relocatable, derive boundaries from linked symbols, and document unresolved cross-image bindings rather than hiding them with fixed addresses.
+- Follow [PaRappa 2](https://github.com/parappadev/parappa2)'s standard of plausible source reconstruction and minimal custom tooling.
+- Before committing, update README's matched code bytes and percentages for main, each overlay, and the total.
+
+## Repository layout
+
+- `config/main.*`: main layouts, symbols, and checksum.
+- `config/<overlay>/<overlay>.*`: the same files for `gcmn`, `demo`, `desktop`, and `toppage`.
+- `config/iso.sha1`, `config/undefined_syms.txt`: shared input checksums and symbols.
+- `src/`, `include/`: reconstructed source and declarations.
+- `iso/`: locally extracted retail files; ignored by Git.
+- `asm/`, `assets/`, `build/`, `obj/`: generated files; ignored by Git.
+- `tools/setup.py`: pinned tool downloads.
+- `tools/buildtools/`: the Metrowerks compiler wrapper and ELF adapter.
 
 ## Code style
 
-- If not exposed by debug symbols, strings, DWARF, etc. keep unknown `func_XXXXXXXX` / `D_XXXXXXXX` names until their purpose is clear. Names and types need to fit all callers and overlays.
-- Use four-space indentation, braces, keep pointer `*` with the type.
-- Don't add fixed-address aliases or `volatile` just to force allocation. Introduce compound statement macros only when there is codegen evidence for them.
-- Unless required for matching, keep declarations near the top in the established file order: includes, macros/types, extern data, BSS/data/rodata, function declarations, functions. Keep data declarations in VRAM order unless matching requires otherwise.
+- Use four spaces, Stroustrup braces, no one-line function or control-statement bodies, and no cuddled `else`. Keep pointer `*` with the type.
+- `.clang-format` uses the WebKit preset with Stroustrup brace placement. Use clang-format 18 or newer; it applies a conservative 170-column limit. Apply the wider single-line allowances below manually.
+- Keep an `if` condition on one line up to 185 columns; wrap longer conditions within 170. Keep calls and ordinary statements within 170 columns. A readable statement without a function call may stay on one line up to 190.
+- When a call wraps, put each argument on its own line, indent four spaces, and put the closing parenthesis on its own line. Apply the same layout to a nested call only when it needs to wrap.
+- Preserve names, types, qualifiers, scope, include order, declaration order, and data order. Formatting is not a reason to rename recovered symbols or move declarations. Keep unknown `func_XXXXXXXX` / `D_XXXXXXXX` names until their purpose is established.
+- Unless matching requires otherwise, keep declarations near the top in the established order: includes, macros/types, extern data, BSS/data/rodata, function declarations, functions. Keep data declarations in VRAM order.
+- Recheck matching after comments, line layout, braces, types, or macros change. Preserve instruction boundaries inside Metrowerks assembly blocks.
 
-## Matching
-
-After every instances of having just matched a function, open a console window and output the ␇ character.
-
-1. Find the owning file in the YAML, the target assembly, and its symbols. Check nearby code and matching archives for similar functions. Investigate suspicious boundaries before trying to force the cpp to fit.
-2. Build before editing to establish the current checksum status. Get the declarations, rodata ownership, and control flow right before chasing scheduling or registers.
-3. If matching stalls, read the target instructions again and reconsider the locals and control flow. m2c can turn compiler-created temporaries into misleading source variables. Try a different source shape before spending more time permuting the same one. Changes to loop form, local lifetimes, or arm order need fresh comparisons; earlier gains may not carry over.
-
-Use a standalone compile with the same declarations and game flags for quick experiments, then verify in the full owning file and normal ROM build.
-
-## Nonmatching
-
-```c
-#ifdef NON_MATCHING
-// nonmatching function body
-#else
-INCLUDE_ASM("asm/nonmatchings/path/function.s")
-#endif
+```cpp
+foo_bar = func_83123456(
+    func_81123456(
+        func_82123456(128, 256),
+        actor.pos.x.whole,
+        actor.pos.y.whole,
+        actor.pos.z.whole + 1
+    ),
+    actor.pos.x.whole,
+    actor.pos.y.whole,
+    actor.pos.z.whole + 1
+);
 ```
 
-## Data and splits
+## Source comments
 
-- Identify the section and type from references before migrating bytes: code, jump tables, strings, floats, etc. Leave mixed/unknown blobs raw until size, alignment, and references agree.
-- Preserve order, alignment, visibility, and ownership. Use uninitialized declarations for BSS.
-- Undotted `data`, `rodata`, and `bss` extract assembly. Dotted `.data`, `.rodata`, and `.bss` link the corresponding C object section; their names must match the owning C file.
-- Pair rodata with its text first. Reconstruct the switch for jump tables; use float literals with the right precision. Keep byte views of word data when needed instead of changing the stored layout.
+- Follow the concise approach used in [PaRappa 2](https://github.com/parappadev/parappa2/blob/main/src/main/cdctrl.c) and [KH1](https://github.com/ethteck/kh1/blob/main/src/disk.c): explain non-obvious behavior, data formats, units, ownership, hardware constraints, and unresolved assumptions.
+- Use `//` for prose. Layout annotations are the exception: put `/* 0x00 */` or `/* 0x00 bit 0 */` before the field, and size/sizeof block comments after the struct/class declaration. Preserve their placement when cleaning comments. Keep required attribution.
+- Remove comments that repeat the code, filename, retail source path, or DWARF provenance. Do not put match percentages, register-by-register diffs, experiment histories, or compiler-investigation transcripts in source. General compiler findings belong in `docs/decompilation.md`.
+- Keep a necessary local caveat to one or two lines. Retain explicit `FAKEMATCH` labels on provisional matching constructs; comment cleanup must not disguise them as recovered source.
 
-## Choosing the next file or function
+## Matching workflow
 
-When matching TUs within a function, match them in predicted difficulty order using this formula:
-`f_i = instruction_count + 3*branch_count + 2*jump_count + 2*label_count`
+1. Find the owning file in the YAML, the target assembly, and its symbols. Check nearby code and matching archives for similar functions.
+2. Build before editing to establish the current checksum status. Get the declarations, rodata ownership, and control flow right before chasing scheduling or registers.
+3. Check declarations against the headers and retail DWARF dump.
+4. Integrate, build, and diff the output.
+5. Check that the new code is actually linked.
 
-When choosing which TU to match next, use a similar formula:
-`TU_score = Σ f_i * (f_i / k)^(p - 1)`
-- p is the exponent controlling how much big functions are penalized relative to small ones. 1.5 probably works.
-- k is a reference function size, such as the median function score.
+Distinguish persistent runtime-helper masks from within-TU allocator state; see the verified compiler observations in `docs/decompilation.md`. An earlier TU is not a general solution to compiler entropy.
 
-After selecting a file but before proceeding with decomplication create an issue on the repo with the title containing "[LOCK]" and the name of the file. Before proceeding with a file make sure another user has not opened an issue with the lock tag for that file. Once you create the issue assign it to yourself and proceed with decomplication. Close the issue via commit message when committing the results.
+Keep provisional constructs such as `if (1) {}` labeled `// FAKEMATCH`. Do not replace struct/class field access with pointer arithmetic or alter code/data solely to force matching bytes. Reconstructed code must plausibly represent the original source.
+
+## Data migration
+
+- Identify the section and type from references before migrating bytes: code, jump tables, strings, floats, etc.
+- Preserve order, alignment, visibility, and ownership.
+- Splat yaml: undotted `data`, `rodata`, and `bss` extract assembly. Dotted `.data`, `.rodata`, and `.bss` link the corresponding C++ object section; their names must match the owning C file.
+- Pair rodata with its text first. Reconstruct the switch for jump tables; use float literals with the right precision.
+- Use symbol metadata when supported by the disassembly: type, size, and ROM address. Check ownership before using `function_owner` or `force_migration`.
+- If the checksum fails, check the first differing byte and map, section order/alignment, symbol coverage, and whether the dotted sections link the intended objects.
+- Keep `decomp.yaml` and progress reports in sync with completed decomp/data work.
+
+# References:
+
+If you are ever in doubt, thoroughly check what the reference projects do, or rely on their knowledge and approaches for support.
+Note that you can likely get a bunch of free SDK matched by borrowing already matched code from these.
+
+## MWCC PS2 Decomps
+
+- https://github.com/crowded-street/3s-decomp
+- https://github.com/Daniel-McCarthy/SPPS
+- https://github.com/dreamingmoths/memory-of-alessa
+- https://github.com/2Tie/mh1j
+
+## GCC PS2 Decomps
+
+- https://github.com/parappadev/parappa2
+- https://github.com/ethteck/kh1

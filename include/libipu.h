@@ -1,8 +1,7 @@
-/* IPU DMA environment from the PS2 SDK's libipu.h (only what the game uses). */
 #ifndef LIBIPU_H
 #define LIBIPU_H
 
-typedef struct {  /* size 0x24 */
+typedef struct {
     unsigned int d4madr;
     unsigned int d4tadr;
     unsigned int d4qwc;
@@ -12,6 +11,6 @@ typedef struct {  /* size 0x24 */
     unsigned int d3chcr;
     unsigned int ipubp;
     unsigned int ipuctrl;
-} sceIpuDmaEnv;
+} sceIpuDmaEnv; /* size 0x24 */
 
 #endif

@@ -1,6 +1,3 @@
-// D:\usr\RpgUS\prog\source\area03.cpp
-// Event area 3: one room, entered with a camera move and a line from Kite.
-
 #include "eetypes.h"
 #include "source/area.h"
 #include "source/ccSaveData.h"
@@ -16,7 +13,7 @@
 #include "system/syslayer.h"
 #include "system/system.h"
 
-class EVENTAREA03 : public EVENTAREA {  // size 0x1cc
+class EVENTAREA03 : public EVENTAREA {
 public:
     /* 0x1C4 */ int cnt;
     /* 0x1C8 */ int flag;
@@ -28,14 +25,14 @@ public:
     void DrawObj2();
     void DrawFloor();
     void Draw();
-};
+}; /* size 0x1cc */
 typedef char check_size_EVENTAREA03[sizeof(EVENTAREA03) == 0x1cc ? 1 : -1];
 
-class LIGHT_INFO {  // size 0x8
+class LIGHT_INFO {
 public:
     /* 0x00 */ int type;
     /* 0x04 */ char* lightName;
-};
+}; /* size 0x8 */
 typedef char check_size_LIGHT_INFO[sizeof(LIGHT_INFO) == 0x8 ? 1 : -1];
 
 extern signed short camID;
@@ -47,8 +44,6 @@ void cameraSetPos(float* pos, int id);
 void cameraGetRot(float* rot, int id);
 void cameraSetRot(float* rot, int id);
 
-// Inline helpers: the game evaluates their arguments before the pointer
-// they act on. The names are ours.
 inline int GetGateMark(ccSaveData* sd, int server)
 {
     return sd->gateListMark[server][1];
@@ -62,8 +57,7 @@ inline void* GetSubst(ccAnm* anm, char* name)
 inline void SetBgColor(ccSystem* sys, unsigned int color)
 {
     sys->bgColor = color;
-    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq =
-        (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
+    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
 }
 
 STATIC_MODEL_INFO EA_MODELTABLE03[2] = {
@@ -74,27 +68,6 @@ STATIC_MODEL_INFO EA_MODELTABLE03[2] = {
 LIGHT_INFO eventarea03Light[1] = {
     { 0, "LGT_se2_1lig1" },
 };
-
-// A stand-in for a function the original compiled before the constructor and
-// the link then dropped (the game's code and debug info start at the
-// constructor). Its code generation leaves the memory that SetFog's float
-// constants are later parsed into in the state the game's order needs
-// (compiler decomp, answers round 4, 1a). Not linked: the link only takes the
-// game's functions. The name is ours.
-int zzDummy(int* p, int n)
-{
-    int i;
-    int s = 0;
-
-    for (i = 0; i < n; i++) {
-        if (p[i] > 3) {
-            s += p[i];
-        } else {
-            s -= p[i] * 2;
-        }
-    }
-    return s;
-}
 
 EVENTAREA03::EVENTAREA03()
 {
@@ -115,9 +88,12 @@ EVENTAREA03::EVENTAREA03()
     g = 30;
     b = 30;
     unsigned int fogcolor = r | (g << 8) | (b << 16);
-    // The unused declarations give no code or debug info; they move the
-    // constants' parser nodes so the game's argument order comes out.
-    typedef int zzT; struct zzS { int a; }; cc3d->SetFog(150.0f, 4000.0f, 0.0f, 80.0f, fogcolor);
+    // FAKEMATCH: provisional declarations alter MWCC literal ordering.
+    typedef int zzT;
+    struct zzS {
+        int a;
+    };
+    cc3d->SetFog(150.0f, 4000.0f, 0.0f, 80.0f, fogcolor);
     SetBgColor(ccSys, fogcolor);
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;

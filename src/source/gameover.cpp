@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\source\gameover.cpp
-// The game-over screen: TV noise, then the picture collapses to a line and a
-// dot, then the "game over" animation and the menu.
-
 #include "include_asm.h"
 #include "source/calc.h"
 #include "source/dungeon.h"
@@ -42,8 +38,6 @@ static void ccThGameOverDelete(void* data)
     delete noiz;
 }
 
-// The inlined ccLayer constructor keeps its this in a stack slot (sw/lw
-// 0x6C(sp)) because ccLayer's member ccDrawPacketCtrl has a destructor.
 void ccThGameOver(ccTscb* tscb)
 {
     ccGameOverNoise* GOnoiz;
@@ -98,23 +92,19 @@ unsigned char ccGameOverNoise::Main()
     if (MainSW) {
         NOISE();
         TV();
-    } else {
+    }
+    else {
         NOISE();
     }
     return MainSW;
 }
 
-// Clears the screen to bgColor. Inline: the game evaluates the color before
-// the system pointer. The name is ours.
 inline void SetBgColor(ccSystem* sys, unsigned int color)
 {
     sys->bgColor = color;
-    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq =
-        (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
+    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
 }
 
-// Clears a dungeon's fog. Inline: the game reads the index before worldman.
-// The name is ours.
 inline void ClearDungeonFog(DUNGEON** dungeon, int i)
 {
     DUNGEON* d;
@@ -245,17 +235,12 @@ void ccGameOverNoise::Noise4()
     noizSW = 1;
 }
 
-// Inline: assigning through it computes the fade's address before the value,
-// as the game does. The name is ours.
 inline ccLayer*& FadeLayer(ccScFade* f)
 {
     return f->layer;
 }
 
-// The unused declarations on the call lines produce no code or debug info.
-// They move the float constants' parser nodes so that each one keeps the stale
-// "contains a call" byte that gives the game's load order (compiler decomp,
-// answers round 10). Checked natively and in both of wibo's heap layouts.
+// FAKEMATCH: provisional declarations alter MWCC literal ordering.
 void ccGameOverNoise::StretchTV_Y()
 {
     int Ay2;
@@ -275,11 +260,24 @@ void ccGameOverNoise::StretchTV_Y()
     as2 = 0.85714287f * as;
     if (FlashSW && 0.5 > as) {
         FadeLayer(SF1) = &sysLayer;
-        typedef int zzT0_0; typedef int zzT0_1; SF1->EntryFlash(6, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+        typedef int zzT0_0;
+        typedef int zzT0_1;
+        SF1->EntryFlash(6, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
         FlashSW = 0;
     }
     SF1->SendPacket();
-    enum { zzE1_0 = 1 }; enum { zzE1_1 = 1 }; {} struct zzS1_2 { int a; }; view->SetFrame(0.0f, Cy, 512.0f, Ay, 256.0f, Ay / 2.0f, 1.0f, as);
+    enum {
+        zzE1_0 = 1
+    };
+    enum {
+        zzE1_1 = 1
+    };
+    {
+    }
+    struct zzS1_2 {
+        int a;
+    };
+    view->SetFrame(0.0f, Cy, 512.0f, Ay, 256.0f, Ay / 2.0f, 1.0f, as);
 }
 
 void ccGameOverNoise::StretchTV_X()

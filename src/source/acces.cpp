@@ -1,12 +1,6 @@
-// D:\usr\RpgUS\prog\source\acces.cpp
-// The desktop's wallpaper list ("Acces"): pick a wallpaper from the ones the
-// player has, load it in a thread and show it behind the desktop. The
-// "phantom" wallpaper shows the characters met so far.
-
 #include "include_asm.h"
 #include "source/namemsg.h"
-// The game inlines all three levels of the vector's destructor: any explicit
-// inline depth does that, the default ("smart") stops after two.
+// Inline all three vector destructor levels.
 #pragma inline_depth(4)
 #include "msl_vector.h"
 #include "string.h"
@@ -26,24 +20,20 @@
 #include "system/system.h"
 #include "system/thread.h"
 
-class RECT {  // size 0x10
+class RECT {
 public:
     /* 0x0 */ float x;
     /* 0x4 */ float y;
     /* 0x8 */ float hi;
     /* 0xC */ float wid;
-};
+}; /* size 0x10 */
 
-// Inline: the game loads the frame before the layer, as inline arguments are
-// bound right to left. The name is ours. Defined before the class: there,
-// ControlDataSet gets the game's float order (the stale "contains a call"
-// bytes depend on where the inline is parsed; compiler decomp, round 13).
 inline void SetViewFrame(ccLayer* l, float x, float y, float w, float h, float ay)
 {
     l->view->SetFrame(x, y, w, h, w / 2.0f, h / 2.0f, 1.0f, ay);
 }
 
-class Acces_control {  // size 0xe0
+class Acces_control {
 public:
     /* 0x00 */ std::vector<WallData*> wallList;
     /* 0x0C */ int pushflg;
@@ -96,18 +86,18 @@ public:
     void WriteList();
     void ListMove();
 
-    // Key repeat for the list cursor. Inline: ListMove has no locals for it.
-    // The name is ours.
     unsigned char KeyRepeat(unsigned int key)
     {
         if (ccSys->pad[0].push & key) {
             pushflg = 1;
             return 1;
-        } else if (ccSys->pad[0].unpush & key) {
+        }
+        else if (ccSys->pad[0].unpush & key) {
             RepeatCount = 30;
             pushflg = 0;
             return 0;
-        } else if (ccSys->pad[0].repeat & key) {
+        }
+        else if (ccSys->pad[0].repeat & key) {
             pushcnt++;
             if (pushcnt == RepeatCount) {
                 RepeatCount = 9;
@@ -117,36 +107,29 @@ public:
         }
         return 0;
     }
-};
-// Inline, taking the save data first (as a member function's this would be):
-// the game loads the number before the save data, and colors it first. The
-// name is ours.
+}; /* size 0xe0 */
+
 inline void SetWallpaper(ccSaveData* s, int no)
 {
     s->dtWallpaper = no;
 }
 
-// Inline: the game loads the value before the thread. The name is ours.
 inline void SetParam(ccTscb* t, int i, int v)
 {
     t->param[i] = v;
 }
 
-// Inline, taking the save data first: the game loads the event number
-// before the save data, and colors it first. The name is ours.
 inline char EventStatus(ccSaveData* s, int id)
 {
     return s->eventStatus[id];
 }
 
-// Inline: the game loads game before the value it stores. The name is ours.
 inline void SetEnableReset(ccGame* g, int v)
 {
     g->enableReset = v;
 }
 
-// Inline: a case with nothing in it but a dead store; its block keeps the
-// branch to it from being threaded. The name is ours.
+// FAKEMATCH: the dead store preserves this branch target.
 inline void Idle()
 {
     int x;
@@ -269,8 +252,6 @@ void Acces_control::ResetData()
     KillFlg = 0;
 }
 
-// Inline, taking the sprite first: the game colors the sprite before the
-// value. The names are ours (as in webnews).
 inline void SetLayer(ccSprite* s, ccLayer* l)
 {
     s->layer = l;
@@ -280,8 +261,6 @@ inline void SetColorOf(ccSprite* s, int n)
     s->SetColor(n);
 }
 
-// The new layer's this is in a stack slot because ccLayer's member
-// ccDrawPacketCtrl has a destructor (system/syslayer.h).
 void Acces_control::SetData()
 {
     int m;
@@ -331,8 +310,6 @@ void Acces_control::DelData()
     }
 }
 
-// Inline returning one bit of the wallpaper list (as audio's BgmOn). The name
-// is ours.
 static inline int WallOn(ccSaveData* sd, int no)
 {
     return *(no / 32 + sd->dtWallpaperList) & (1 << (no % 32));
@@ -381,7 +358,8 @@ void Acces_control::WallList()
             ChangeFlg = 1;
         }
         game->enableReset = 0;
-    } else if (ChangeFlg == 0 && (ccSys->pad[0].push & saveData->assignPADcancel)) {
+    }
+    else if (ChangeFlg == 0 && (ccSys->pad[0].push & saveData->assignPADcancel)) {
         Accesmode = 3;
         ChangeFlg = 0;
     }
@@ -407,7 +385,8 @@ void Acces_control::TimeAlphaCurDraw(int x, int y, int Modeflg)
         TmpAlpha = ccSys->count & 0x7F;
         tp0 = 0x40;
         tp1 = 0x80;
-    } else {
+    }
+    else {
         TmpAlpha = (ccSys->count * 5) % 0xA0;
         tp0 = 0x50;
         tp1 = 0xA0;
@@ -419,7 +398,8 @@ void Acces_control::TimeAlphaCurDraw(int x, int y, int Modeflg)
         mask->SetAlpha((int)(48.0f + TmpAlpha));
         mask->SetTexPos(0, 0, 1);
         mask->SetSize(13, 10);
-    } else {
+    }
+    else {
         mask->SetAlpha((int)(48.0f + TmpAlpha));
         mask->SetTexPos(13, 0, 1);
         mask->SetSize(14, 11);
@@ -447,12 +427,14 @@ void Acces_control::CheckPhantomWall(WallData* Data)
             for (i = 0; i < 9; i++) {
                 if (PhantomCharFlg[i] == 6) {
                     PhantomAnm[i].SetAnm(Phantccsc, ViewCharStr[i], 0);
-                } else {
+                }
+                else {
                     PhantomAnm[i].SetAnm(Phantccsc, HideCharStr[i], 0);
                 }
             }
         }
-    } else {
+    }
+    else {
         PhantomFlg = 0;
         if (PhantomAnm) {
             delete[] PhantomAnm;
@@ -533,8 +515,7 @@ void Acces_control::PhantomDrawBack()
 }
 
 #ifdef NON_MATCHING
-// 4 words: Temp and moveY get f4/f2 the other way round. The webnews shape
-// (Div, pointer-first setters, moveY = (Temp = ...) / ...) fixes the rest.
+
 inline void SetScale(ccSprite* s, float w, float h)
 {
     s->sx = w;
@@ -572,7 +553,8 @@ void Acces_control::SetLength()
     moveY = (Temp = scrsize.hi - Len) / (WallNumber - Numremit);
     if (MinMax == WallNumber - Numremit) {
         y = scrsize.y + Temp;
-    } else {
+    }
+    else {
         y = scrsize.y + moveY * MinMax;
     }
     scrmask->SetPos(x, y);
@@ -584,7 +566,7 @@ void Acces_control::SetLength()
     scrmask->MakePacket(0, 1);
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/acces/SetLength__13Acces_controlFv.s")
+INCLUDE_ASM("asm/desktop/nonmatchings/source/acces", SetLength__13Acces_controlFv);
 #endif
 
 void Acces_control::WriteList()
@@ -610,7 +592,8 @@ void Acces_control::WriteList()
             kanji[WallNumber].Disp(TempWall->comment, -1, 1.0f, 1.0f);
             (kanji + WallNumber)[1].SetPos(18.0f, 186.0f);
             (kanji + WallNumber)[1].Disp(ccKanjiStrSeparate(TempWall->comment, 1), -1, 1.0f, 1.0f);
-        } else {
+        }
+        else {
             kanji[n].SetPos(32.0f, n * 17 + 3);
             kanji[n].Disp(TempWall->title, -1, 1.0f, 1.0f);
         }
@@ -643,7 +626,8 @@ void Acces_control::ListMove()
                 MinMax = 0;
             }
         }
-    } else if (KeyRepeat(0x4000)) {
+    }
+    else if (KeyRepeat(0x4000)) {
         ccSeOn(6);
         listNO++;
         SW = 1;

@@ -1,6 +1,3 @@
-// D:\usr\RpgUS\prog\source\desktop.cpp
-// The desktop thread: loads the desktop, then runs its menu forever.
-
 #include "source/namemsg.h"
 #include "source/desktop.h"
 #include "source/filelib.h"
@@ -13,14 +10,12 @@ ccFileList desktopFileList[2] = { { 3, "xddesk01.CCS" }, { -1, 0 } };
 
 unsigned char DESKTOP_FLG;
 
-// The thread's delete function.
 void ccThDesktopDelete(void* data)
 {
     delete (Desktop_control*)data;
     DESKTOP_FLG = 0;
 }
 
-// Queue the desktop's files and the current wallpaper's.
 void ccAddRequestFileListDesktop()
 {
     int No;

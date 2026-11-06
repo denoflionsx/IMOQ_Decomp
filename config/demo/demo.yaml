@@ -1,0 +1,74 @@
+# Source units, section order, and padding. Edit this file directly.
+name: DEMO.PRG overlay (.hack//Infection USA)
+sha1: 6f26396def4af069d39b5e57ffa15a6cdcc33dab
+options:
+  basename: DEMO.PRG
+  target_path: iso/DEMO.PRG
+  elf_path: build/DEMO.PRG.elf
+  base_path: ../..
+  platform: ps2
+  compiler: MWCCPS2
+  generate_asm_macros_files: false
+  asm_path: asm/demo
+  asset_path: assets/demo
+  src_path: src
+  build_path: build
+  ld_script_path: build/DEMO.PRG.ld
+  symbol_addrs_path: [config/demo/demo.symbol_addrs.txt, config/main.symbol_addrs.txt, config/undefined_syms.txt]
+  undefined_funcs_auto_path: build/undefined_funcs_auto_demo.txt
+  undefined_syms_auto_path: build/undefined_syms_auto_demo.txt
+  global_vram_start: 0x100000
+  gp_value: 0x37faf0
+  ld_bss_is_noload: true
+  emit_subalign: false
+  ld_align_section_vram_end: false
+  ld_align_segment_vram_end: false
+  find_file_boundaries: false
+  section_order: [.text, .data, .rodata, .init, .vtables, .sdata, .sbss, .bss]
+  symbol_name_format: $VRAM
+  string_encoding: ASCII
+  rodata_string_guesser_level: 0x2
+  data_string_guesser_level: 0x2
+  asm_function_macro: glabel
+  asm_jtbl_label_macro: jlabel
+  asm_data_macro: dlabel
+  asm_end_label: endlabel
+  generated_s_preamble: .set noreorder
+  make_full_disasm_for_code: true
+  disassemble_all: true
+  do_c_func_detection: false
+  migrate_rodata_to_functions: false
+  auto_link_sections: []
+  ld_legacy_generation: true
+  o_path: .
+segments:
+- name: demo
+  type: code
+  start: 0x0
+  vram: 0x400800
+  align: 0x1
+  bss_size: 0xb80
+  subsegments:
+  - [0x0, textbin, header]
+  - [0x40, asm, source/demo]
+  - [0x3c0, asm, source/DataControl]
+  - [0x3bb0, asm, source/opening]
+  - [0x95f0, asm, source/mpeg]
+  - [0xd400, data, source/demo]
+  - [0xd480, data, source/chartbl]
+  - [0xdb00, data, source/DataControl]
+  - [0xdb40, data, source/opening]
+  - [0xdb90, data, source/mpeg]
+  - [0xdc00, rodata, source/demo]
+  - [0xded0, rodata, source/chartbl]
+  - [0xe0a8, rodata, source/DataControl]
+  - [0xe430, rodata, source/opening]
+  - [0xedb0, rodata, source/mpeg]
+  - {start: 0xee00, type: asm, name: source/demo.sinit, linker_section: .init, linker_section_order: .init}
+  - {start: 0xeeb0, type: asm, name: source/DataControl.sinit, linker_section: .init, linker_section_order: .init}
+  - {start: 0xef60, type: asm, name: source/opening.sinit, linker_section: .init, linker_section_order: .init}
+  - [0xf010, data, static_init]
+  - {start: 0xf080, type: bss, vram: 0x40f880, name: source/demo}
+  - {start: 0xf080, type: bss, vram: 0x40f8a0, name: source/DataControl}
+  - {start: 0xf080, type: bss, vram: 0x40fb50, name: source/mpeg}
+- [0xf080]

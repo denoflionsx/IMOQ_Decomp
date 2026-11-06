@@ -1,5 +1,3 @@
-// Billboard effects (ccEff, system/libcc3d.cpp). Kept apart from libcc3d.h so
-// files that don't use them see no change.
 #ifndef LIBCC3D_EFF_H
 #define LIBCC3D_EFF_H
 
@@ -13,32 +11,32 @@ class ccEffChunk;
 class ccEffUVPat;
 class ccTexChunk;
 
-class ccTex {  // size 0xc
+class ccTex {
 public:
     /* 0x0 */ ccTexChunk* texChunk;
     /* 0x4 */ ccClutChunk* clutChunk;
     /* 0x8 */ unsigned int dupFlag;
-};
+}; /* size 0xc */
 typedef char check_size_ccTex[sizeof(ccTex) == 0xc ? 1 : -1];
 
-class ccMaterialChunk : public ccChunkBasis {  // size 0x18
+class ccMaterialChunk : public ccChunkBasis {
 public:
     /* 0x08 */ ccMaterialChunk* next;
     /* 0x0C */ ccChunkIndex* texIndex;
     /* 0x10 */ float transparency;
     /* 0x14 */ unsigned short cropU;
     /* 0x16 */ unsigned short cropV;
-};
+}; /* size 0x18 */
 typedef char check_size_ccMaterialChunk[sizeof(ccMaterialChunk) == 0x18 ? 1 : -1];
 
-class ccMaterial {  // size 0x18
+class ccMaterial {
 public:
     /* 0x00 */ ccTex tex;
     /* 0x0C */ ccMaterialChunk* chunk;
     /* 0x10 */ float transparency;
     /* 0x14 */ unsigned short u;
     /* 0x16 */ unsigned short v;
-};
+}; /* size 0x18 */
 typedef char check_size_ccMaterial[sizeof(ccMaterial) == 0x18 ? 1 : -1];
 
 // Render-state switches (DWARF from system/libcc3d.cpp; values as dumped).
@@ -47,7 +45,7 @@ enum CC_RENDER_STATE_TYPE {
     S_ZWRITEENABLE = 0x52434301,
 };
 
-class ccEff {  // size 0x70
+class ccEff {
 public:
     /* 0x00 */ float x0;
     /* 0x04 */ float y0;
@@ -70,13 +68,15 @@ public:
     /* 0x60 */ unsigned short flag;
     /* 0x62 */ unsigned short prim;
 
-    // Inline: the game's code calls only Init. The parameters are ours.
-    ccEff(ccEffChunk* chunk, int n) { Init(chunk, n); }
+    ccEff(ccEffChunk* chunk, int n)
+    {
+        Init(chunk, n);
+    }
     void Init(ccEffChunk* chunk, int n);
     void Draw(float* pos, unsigned short frame);
     void Draw(unsigned short frame);
     void SetRenderState(CC_RENDER_STATE_TYPE type, int value);
-};
+}; /* size 0x70 */
 typedef char check_size_ccEff[sizeof(ccEff) == 0x70 ? 1 : -1];
 
 #endif

@@ -1,14 +1,8 @@
-// D:\usr\RpgUS\prog\source\mother.cpp
-// The game's top-level thread: creates the game state, then switches between
-// the title demo, the desktop, the top page, a new game and the game proper,
-// loading each one's overlay and files. Also the pause screen and play time.
-
 #include "include_asm.h"
 #include "mwUtils_PS2.h"
 #include "source/namemsg.h"
 
-// The disc's volume number. It sits in .rodata, after the messages above;
-// other files address it with lui/lw (see mother.h).
+// volumeNum uses full-address loads, not gp-relative addressing.
 int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 1;
 
 #include "source/camera.h"
@@ -33,7 +27,7 @@ int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 
 #include "system/system.h"
 #include "system/thread.h"
 
-class EVENTAREA_INFO {  // size 0x54
+class EVENTAREA_INFO {
 public:
     /* 0x00 */ int code;
     /* 0x04 */ char* wordA;
@@ -44,17 +38,15 @@ public:
     /* 0x18 */ int enemy;
     /* 0x1C */ int item;
     /* 0x20 */ int model;
-};
+}; /* size 0x54 */
 
-// Defined in source/stream.cpp; only the calls this file makes.
 class ccStreamLoadPlay {
 public:
     int CheckPause();
     void ResetPause();
 };
 
-// The linker command file writes the overlay load addresses right after the
-// exception table.
+// Overlay load addresses follow the exception table.
 extern void* __overlay_info[];
 
 void ccThCamera(void* data);
@@ -63,24 +55,24 @@ void ccThFieldDisp(void* data);
 void ccThEvent(ccTscb* tsm);
 void ccThParticle(void* data);
 void ccThEffect(void* data);
-void ccThToppage(void* data);  // toppage
-void ccThDemo(void* data);  // demo
-void ccThDesktop(void* data);  // desktop
-void ccThEntryCtrl(void* data);  // gcmn
-void ccThGameCtrl(ccTscb* tsm);  // gcmn
-void ccThMenu(void* data);  // gcmn
-void ccThSkill(void* data);  // gcmn
-void ccThSpc(void* data);  // gcmn
-void ccAddRequestFileListDemo();  // demo
-void ccAddRequestFileListDesktop();  // desktop
-void ccAddRequestFileListToppage();  // toppage
-void ccAddRequestFileListEntry();  // gcmn
-void ccAddRequestFileListSpc();  // gcmn
-void ccAddRequestFileListInu();  // gcmn
-void ccStoreSpcCondition();  // gcmn
-void initHitCheck();  // gcmn
-void ccGetStartPositions(int a, int b, int c);  // gcmn
-void rebootSpcManager();  // gcmn
+void ccThToppage(void* data); // toppage
+void ccThDemo(void* data); // demo
+void ccThDesktop(void* data); // desktop
+void ccThEntryCtrl(void* data); // gcmn
+void ccThGameCtrl(ccTscb* tsm); // gcmn
+void ccThMenu(void* data); // gcmn
+void ccThSkill(void* data); // gcmn
+void ccThSpc(void* data); // gcmn
+void ccAddRequestFileListDemo(); // demo
+void ccAddRequestFileListDesktop(); // desktop
+void ccAddRequestFileListToppage(); // toppage
+void ccAddRequestFileListEntry(); // gcmn
+void ccAddRequestFileListSpc(); // gcmn
+void ccAddRequestFileListInu(); // gcmn
+void ccStoreSpcCondition(); // gcmn
+void initHitCheck(); // gcmn
+void ccGetStartPositions(int a, int b, int c); // gcmn
+void rebootSpcManager(); // gcmn
 void ccEnableThEvent(int phase);
 void ccDisableThEvent();
 void ccStartThEvent();
@@ -109,9 +101,7 @@ static void ccSetupDemo();
 static void ccSetupDesktop();
 static void ccSetupToppage();
 static void ccSetupNewGame();
-// Nonmatching (4 instructions): the game loads game for EntryFade after the
-// float constants, in v0; here it loads it first, in v1. The `{}` knob fixes
-// the float order (QUIRKS.md).
+// FAKEMATCH: the empty block changes MWCC literal ordering.
 #ifdef NON_MATCHING
 static void ccSetupGameCtrl();
 void ccSetFileListCmn();
@@ -123,16 +113,12 @@ void ccSetFileListDemo();
 void ccSetFileListDesktop();
 void ccSetFileListToppage();
 
-// Inline, as in the area files. The name is ours.
 inline void SetBgColor(ccSystem* sys, unsigned int color)
 {
     sys->bgColor = color;
-    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq =
-        (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
+    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
 }
 
-// Inline, taking the game last: arguments bind right to left, so the game
-// loads game before the value. The name is ours.
 static inline void SetStatus(int st, ccGame* g)
 {
     g->status = st;
@@ -148,15 +134,12 @@ static inline void SetGameStart(unsigned char f, ccSound* s)
     s->gameStart = f;
 }
 
-// Inline: the game loads game before the call. The names are ours.
 static inline void FlipOn(ccGame* g)
 {
     fontOnFlip();
     g->layer->OnFlipExcept();
 }
 
-// Inline, taking the layer: the game computes its address once. The name
-// is ours.
 static inline void DecFlip(ccLayer* l)
 {
     if (--l->flipFlag < 0) {
@@ -172,21 +155,17 @@ static inline void FlipOff(ccGame* g)
     ccSleepNoSleepThread(1, 1);
 }
 
-// Inline, taking the fade first: the game loads the layer before the fade.
-// The name is ours.
 static inline void SetFadeLayer(ccScFade* f, ccLayer* l)
 {
     f->layer = l;
 }
 
-// Inline: the game reads game once for both stores. The name is ours.
 static inline void ClearBattle(ccGame* g)
 {
     g->inBattle = 0;
     g->inBattleCnt = 0;
 }
 
-// Inline: the game reads game once for the whole shift. The name is ours.
 static inline int PopRequest(ccGame* g)
 {
     int req;
@@ -398,7 +377,8 @@ void ccGame::SetInBattle(int n)
             }
             inBattle = n;
         }
-    } else {
+    }
+    else {
         inBattleCnt--;
     }
 }
@@ -414,10 +394,6 @@ void ccResetPlayTime()
     }
 }
 
-// Inlines adding one frame step to a counter and clamping it. The value comes
-// first and the game second: arguments are bound right to left, so game is
-// loaded before the GetFrameRate call and used from s0 after it, as in the
-// game. The names are ours.
 static inline void AddCnt(int v, ccGame* g, int i)
 {
     g->gameCnt[i] += v;
@@ -463,8 +439,6 @@ static void ccThMotherDelete(void* data)
     delete eventMng;
 }
 
-// Nonmatching: registers and the pad-status select (`move a0,zero; movn`)
-// differ, and the pause loop reloads font in other places.
 #ifdef NON_MATCHING
 void ccThMother(void* data)
 {
@@ -576,7 +550,7 @@ restart:
     }
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/mother/ccThMother__FPv.s")
+INCLUDE_ASM("asm/main/nonmatchings/source/mother", ccThMother__FPv);
 #endif
 
 int ccLoadOverlay(int num, char* fn)
@@ -758,7 +732,8 @@ static void ccSetupGameCtrl()
     int fn;
     int area;
     EVENTAREA_INFO* info;
-    {}
+    {
+    }
 
     if (game->CheckSceneReplace()) {
         ccSoundFadeOut();
@@ -772,7 +747,8 @@ static void ccSetupGameCtrl()
     }
     if (game->CheckSceneReplace()) {
         ccAllSoundOff();
-    } else {
+    }
+    else {
         ccEvVoiceStop();
     }
     SetStatus(5, game);
@@ -838,7 +814,8 @@ static void ccSetupGameCtrl()
             info = worldman->GetEventAreaInfo(game->GetField());
             if (game->field && info->model == 1) {
                 ccSndSQLoad(5);
-            } else {
+            }
+            else {
                 ccSndSQLoad(3);
             }
         }
@@ -846,7 +823,8 @@ static void ccSetupGameCtrl()
     case 2:
         if (game->CheckSceneReplace()) {
             ccSndSQLoad(4);
-        } else if (worldman->specialRoom >= 0) {
+        }
+        else if (worldman->specialRoom >= 0) {
             ccSndSQLoad(5);
         }
         break;
@@ -906,7 +884,7 @@ static void ccSetupGameCtrl()
     ccSndBgmCtrl();
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/mother/ccSetupGameCtrl__Fv.s")
+INCLUDE_ASM("asm/main/nonmatchings/source/mother", ccSetupGameCtrl__Fv);
 #endif
 
 void ccThExecuteStream(ccTscb* tsm)
@@ -914,7 +892,8 @@ void ccThExecuteStream(ccTscb* tsm)
     tsm->name = "EXECUTE STREAM";
     if (tsm->param[0] == 0x6B) {
         ccRequestLoadStreamGateHack(tsm->param[0], game->town, game->GetField());
-    } else {
+    }
+    else {
         ccRequestLoadStream(tsm->param[0]);
     }
     tsm->param[0] = -1;
@@ -924,47 +903,17 @@ void ccThExecuteStream(ccTscb* tsm)
 }
 
 ccFileList cmnFileList[7] = {
-    { 0, "XASC00.CCS" },
-    { 0, "XNOTE.CCS" },
-    { 0, "XDL_LOAD.CCS" },
-    { 0, "XDL_TIT.CCS" },
-    { 0, "XALLOW0.CCS" },
-    { 1, "XWINDOW.CCS" },
-    { -1, 0 },
+    { 0, "XASC00.CCS" }, { 0, "XNOTE.CCS" }, { 0, "XDL_LOAD.CCS" }, { 0, "XDL_TIT.CCS" }, { 0, "XALLOW0.CCS" }, { 1, "XWINDOW.CCS" }, { -1, 0 },
 };
 ccFileList gcmnFileList[32] = {
-    { 1, "XWIN_BG.CCS" },
-    { 5, "XWIN_VIR.CCS" },
-    { 5, "XWIN_F00.CCS" },
-    { 9, "CTU1BODY.CCS" },
-    { 6, "DRAIN.CCS" },
-    { 6, "PARTICLE.CCS" },
-    { 6, "X104.CCS" },
-    { 6, "X204.CCS" },
-    { 6, "X304.CCS" },
-    { 6, "X404.CCS" },
-    { 6, "X504.CCS" },
-    { 6, "X604.CCS" },
-    { 6, "X704.CCS" },
-    { 6, "X703.CCS" },
-    { 6, "X705.CCS" },
-    { 6, "X706.CCS" },
-    { 8, "ctu0ski2" },
-    { 8, "ctu0ski3" },
-    { 8, "ctu0ski4" },
-    { 8, "cbu0ski2" },
-    { 8, "cbu0ski3" },
-    { 8, "cbu0ski4" },
-    { 8, "cha0ski2" },
-    { 8, "cha0ski3" },
-    { 8, "cha0ski4" },
-    { 8, "cla0ski2" },
-    { 8, "cla0ski3" },
-    { 8, "cla0ski4" },
-    { 8, "chb0ski2" },
-    { 8, "chb0ski3" },
-    { 8, "chb0ski4" },
-    { -1, 0 },
+    { 1, "XWIN_BG.CCS" }, { 5, "XWIN_VIR.CCS" }, { 5, "XWIN_F00.CCS" }, { 9, "CTU1BODY.CCS" },
+    { 6, "DRAIN.CCS" },   { 6, "PARTICLE.CCS" }, { 6, "X104.CCS" },     { 6, "X204.CCS" },
+    { 6, "X304.CCS" },    { 6, "X404.CCS" },     { 6, "X504.CCS" },     { 6, "X604.CCS" },
+    { 6, "X704.CCS" },    { 6, "X703.CCS" },     { 6, "X705.CCS" },     { 6, "X706.CCS" },
+    { 8, "ctu0ski2" },    { 8, "ctu0ski3" },     { 8, "ctu0ski4" },     { 8, "cbu0ski2" },
+    { 8, "cbu0ski3" },    { 8, "cbu0ski4" },     { 8, "cha0ski2" },     { 8, "cha0ski3" },
+    { 8, "cha0ski4" },    { 8, "cla0ski2" },     { 8, "cla0ski3" },     { 8, "cla0ski4" },
+    { 8, "chb0ski2" },    { 8, "chb0ski3" },     { 8, "chb0ski4" },     { -1, 0 },
 };
 ccFileList strcmnFileList = { 1, "STR8000E.CCS" };
 ccFileList datadrainFileList = { 1, "STR8001E.CCS" };

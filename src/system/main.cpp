@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\system\main.cpp
-// Program entry: bring up the core systems, start the pad and mother threads,
-// then drive the frame loop.
-
 extern "C" {
 void mwInit(void);
 int GetThreadId(void);

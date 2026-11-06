@@ -1,46 +1,41 @@
-// D:\usr\RpgUS\prog\system\sysdrawenv.cpp
-// The 3-D draw environment: lights, ambient colour, fog and mipmapping.
-
 #include "include_asm.h"
 #include "eetypes.h"
 #include "libvu0.h"
 #include "system/libcc3d.h"
 #include "system/system.h"
 
-// The file is built at a lower level than its own code: inline functions from
-// the headers (ccLight::CheckRange) keep the command line's unscheduled code,
-// while everything after this pragma is scheduled.
+// Header inlines retain -O2; subsequent definitions use optimization level 4.
 #pragma optimization_level 4
 
 // Scratchpad work areas.
-class S {  // size 0x30
+class S {
 public:
     /* 0x00 */ sceVu0FVECTOR c1;
     /* 0x10 */ sceVu0FVECTOR c2;
     /* 0x20 */ sceVu0FVECTOR c3;
-};
+}; /* size 0x30 */
 typedef char check_size_S[sizeof(S) == 0x30 ? 1 : -1];
 
-class PriorityTblItem {  // size 0x2
+class PriorityTblItem {
 public:
     /* 0x00 */ signed char pri;
     /* 0x01 */ signed char num;
-};
+}; /* size 0x2 */
 typedef char check_size_PriorityTblItem[sizeof(PriorityTblItem) == 0x2 ? 1 : -1];
 
-union PriorityTbl {  // size 0x4
+union PriorityTbl {
     /* 0x00 */ unsigned int value;
     /* 0x00 */ PriorityTblItem item;
-};
+}; /* size 0x4 */
 typedef char check_size_PriorityTbl[sizeof(PriorityTbl) == 0x4 ? 1 : -1];
 
-class SetLightMatrixWork {  // size 0x50
+class SetLightMatrixWork {
 public:
     /* 0x00 */ ccLightSetInfo lightInfo;
     /* 0x30 */ float (*lightNormalPtr)[4][4];
     /* 0x34 */ float (*lightColorPtr)[4][4];
     /* 0x38 */ PriorityTbl ptbl[3];
-};
+}; /* size 0x50 */
 typedef char check_size_SetLightMatrixWork[sizeof(SetLightMatrixWork) == 0x50 ? 1 : -1];
 
 ccDrawEnv::ccDrawEnv()
@@ -113,8 +108,7 @@ void ccDrawEnv::SetAmbient(unsigned int amb)
 
 unsigned int ccDrawEnv::GetAmbient()
 {
-    return (unsigned int)(255.0f * lightColor[3][0]) + ((unsigned int)(255.0f * lightColor[3][1]) << 8) +
-           ((unsigned int)(255.0f * lightColor[3][2]) << 16);
+    return (unsigned int)(255.0f * lightColor[3][0]) + ((unsigned int)(255.0f * lightColor[3][1]) << 8) + ((unsigned int)(255.0f * lightColor[3][2]) << 16);
 }
 
 void ccDrawEnv::GetAmbient(float* amb)
@@ -159,16 +153,7 @@ void ccDrawEnv::SetFog(float fogNear, float fogFar, unsigned int color)
 }
 
 #ifdef NON_MATCHING
-/* NONMATCHING: the game computes the scratchpad rounding (0x50 + 15) & ~15
-   at run time and has no guard before the light loops, with the backend at
-   level 4: the front-end optimizer was off for this function, which
-   `#pragma global_optimizer off` reproduces (see SetLightMatrix below). Which
-   s register each parameter gets still differs (game: this s4, lightNormal
-   s3, checkPos s2, lightColor s1): the allocator follows the virtual register
-   numbers, which come from the inliner's temps and coalescing. Setting num
-   in each branch gives the game's 183 instructions. Every source variant
-   tried that keeps the code leaves the numbering unchanged (compiler decomp,
-   answers rounds 7-9), so it stays as assembly. */
+
 // Keep the three highest-priority lights that reach checkPos.
 inline void AddLight(SetLightMatrixWork* s, ccLight* light, float* checkPos)
 {
@@ -186,13 +171,15 @@ inline void AddLight(SetLightMatrixWork* s, ccLight* light, float* checkPos)
                 s->ptbl[0].item.pri = pri;
                 s->ptbl[0].item.num = n;
                 num = n;
-            } else {
+            }
+            else {
                 s->ptbl[2].value = s->ptbl[1].value;
                 s->ptbl[1].item.pri = pri;
                 s->ptbl[1].item.num = n;
                 num = n;
             }
-        } else {
+        }
+        else {
             s->ptbl[2].item.pri = pri;
             s->ptbl[2].item.num = n;
             num = n;
@@ -211,8 +198,8 @@ void ccDrawEnv::SetLightMatrix(float (*lightNormal)[4], float (*lightColor)[4], 
     SetLightMatrixWork* s;
 
     s = (SetLightMatrixWork*)ccSpadAlloc(sizeof(SetLightMatrixWork));
-    s->lightNormalPtr = (float (*)[4][4])lightNormal;
-    s->lightColorPtr = (float (*)[4][4])lightColor;
+    s->lightNormalPtr = (float(*)[4][4])lightNormal;
+    s->lightColorPtr = (float(*)[4][4])lightColor;
     sceVu0UnitMatrix(lightNormal);
     ((u_long128*)lightColor)[0] = 0;
     ((u_long128*)lightColor)[1] = 0;
@@ -239,8 +226,7 @@ void ccDrawEnv::SetLightMatrix(float (*lightNormal)[4], float (*lightColor)[4], 
 }
 #pragma global_optimizer reset
 #else
-// ccLight::CheckRange is inline; the game has this file's copy because
-// SetLightMatrix's virtual call needed it, so it comes with the assembly.
-INCLUDE_ASM("asm/nonmatchings/system/sysdrawenv/CheckRange__7ccLightFP14ccLightSetInfoPf.s")
-INCLUDE_ASM("asm/nonmatchings/system/sysdrawenv/SetLightMatrix__9ccDrawEnvFPA4_fPA4_fPf.s")
+
+INCLUDE_ASM("asm/main/nonmatchings/system/system", CheckRange__7ccLightFP14ccLightSetInfoPf);
+INCLUDE_ASM("asm/main/nonmatchings/system/system", SetLightMatrix__9ccDrawEnvFPA4_fPA4_fPf);
 #endif

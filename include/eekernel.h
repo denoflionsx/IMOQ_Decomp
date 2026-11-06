@@ -1,18 +1,16 @@
-// EE kernel calls from the PS2 SDK's eekernel.h (only what the game's code
-// uses so far).
 #ifndef EEKERNEL_H
 #define EEKERNEL_H
 
-struct SemaParam {  // size 0x18
+struct SemaParam {
     /* 0x00 */ int currentCount;
     /* 0x04 */ int maxCount;
     /* 0x08 */ int initCount;
     /* 0x0C */ int numWaitThreads;
     /* 0x10 */ unsigned int attr;
     /* 0x14 */ unsigned int option;
-};
+}; /* size 0x18 */
 
-struct ThreadParam {  // size 0x30
+struct ThreadParam {
     /* 0x00 */ int status;
     /* 0x04 */ void* entry;
     /* 0x08 */ void* stack;
@@ -25,7 +23,7 @@ struct ThreadParam {  // size 0x30
     /* 0x24 */ int waitType;
     /* 0x28 */ int waitId;
     /* 0x2C */ int wakeupCount;
-};
+}; /* size 0x30 */
 
 #ifdef __cplusplus
 extern "C" {

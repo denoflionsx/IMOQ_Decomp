@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\source\BreakMirror.cpp
-// A mirror (boss 2's) that shatters: 60 pieces fly out, bounce on the floor
-// and are handed back to the boss to draw.
-
 #include "libvu0.h"
 #include "math.h"
 #include "stdlib.h"
@@ -131,8 +127,7 @@ void BreakMirror::SetData()
     f = 1;
 }
 
-// The dead store before the break keeps the if in its own block, which gives
-// the game's beqz / b to the exit (compiler decomp, answers round 11).
+// FAKEMATCH: the dead store prevents branch threading.
 void BreakMirror::Mbreak()
 {
     sceVu0FVECTOR pos;
@@ -195,7 +190,8 @@ void BreakMirror::Mbreak()
         Mirclump[i]->SetMatrix_PosRotZYX(tes, m_rot[i]);
         if ((unsigned char)(20.0f > VX[i]) | (unsigned char)(tes[2] < -300.0f)) {
             Flg[i] = 0;
-        } else {
+        }
+        else {
             Flg[i] = 1;
         }
         if (Flg[i] == 1) {

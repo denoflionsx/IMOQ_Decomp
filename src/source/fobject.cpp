@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\source\fobject.cpp
-// Field objects (clumps, animations or models placed on the field grid) and
-// field covers; they fade out with distance from the player.
-
 #include "libvu0.h"
 #include "math.h"
 #include "source/field.h"
@@ -14,8 +10,6 @@
 #include "system/syslayer.h"
 #include "system/system.h"
 
-// Puts a coordinate at a world position. Inline: the game keeps the
-// coordinate in a saved register across the calls. The name is ours.
 inline void SetWorldPos(ccCoord* c, float* p)
 {
     sceVu0UnitMatrix(c->matrix);
@@ -23,23 +17,20 @@ inline void SetWorldPos(ccCoord* c, float* p)
     c->matCalcSW = 1;
 }
 
-// The fade value for a distance. Inline, with t updated in place: the game
-// computes the subtraction and the division in one register. The names are ours.
 inline float FadeValue(float l)
 {
     float t;
 
     if (l < 6700.0f) {
         t = 1.0f;
-    } else {
+    }
+    else {
         t = 7200.0f - l;
         t /= 500.0f;
     }
     return t;
 }
 
-// Fades a coordinate out with distance. Inline: the game loads the
-// coordinate before computing the fade. The names are ours.
 inline void SetFade(ccCoord* c, float l)
 {
     c->localtp = FadeValue(l);
@@ -51,7 +42,8 @@ inline float FadeValue2(float l)
 
     if (l < 8600.0f) {
         t = 1.0f;
-    } else {
+    }
+    else {
         t = 9600.0f - l;
         t /= 1000.0f;
     }
@@ -63,12 +55,10 @@ inline void SetFade2(ccCoord* c, float l)
     c->localtp = FadeValue2(l);
 }
 
-// Fills a model's draw parameters. Inline: the game reads the transparency
-// before the other fields. The name is ours.
 inline void SetDrawParam(ccDrawModelParam* p, float (*lw)[4], float t)
 {
     p->modifier = 0;
-    p->local_world = (float (*)[4][4])lw;
+    p->local_world = (float(*)[4][4])lw;
     p->layer = ccLayer::active;
     p->view = p->layer->view;
     p->env = ccDrawEnv::active;
@@ -105,7 +95,8 @@ void FOBJECT::SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs, 
         anm = new ccAnm;
         anm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(anmname, 0), 0);
         anm->AnimateForward();
-    } else {
+    }
+    else {
         clump = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(name, 0));
     }
     f->SetObjectPosition2(x, y, w, h, clump, 0, 0.0f);
@@ -132,7 +123,8 @@ void FOBJECT::Draw(float*)
         clump->SetHitMatrix(clump);
         clump->HitEnable();
         clump->Draw();
-    } else {
+    }
+    else {
         anm->AnimateForward();
         SetFade(anm, len);
         anm->SetMatrix_PosRotZYX(pos, rot);
@@ -178,7 +170,8 @@ void FOBJECT2::SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs,
         anm = new ccAnm;
         anm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(anmname, 0), 0);
         anm->AnimateForward();
-    } else {
+    }
+    else {
         clump = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(name, 0));
     }
     xpos = 1200.0f * x + 1200.0f * w / 2.0f;
@@ -219,7 +212,8 @@ void FOBJECT2::Draw()
             clump->HitDisable();
         }
         disp = 0;
-    } else {
+    }
+    else {
         pos[0] = tmp[0];
         pos[1] = tmp[1];
         pos[2] = tmp[2];
@@ -233,20 +227,22 @@ void FOBJECT2::Draw()
                 anm->HitEnable();
                 anm->SetHitMatrix();
                 anm->Draw();
-            } else {
+            }
+            else {
                 clump->SetTransparency(FadeValue2(l));
                 clump->SetMatrix_PosRotZYX(pos, rot);
                 clump->SetHitMatrix(clump);
                 clump->HitEnable();
                 clump->Draw();
             }
-        } else if (model) {
+        }
+        else if (model) {
             s = (S*)ccSys->spadAdrs;
             ccSys->spadAdrs += sizeof(S);
             sceVu0UnitMatrix(s->local_world);
             sceVu0TransMatrix(s->local_world, s->local_world, pos);
             s->param.modifier = 0;
-            s->param.local_world = (float (*)[4][4])s->local_world;
+            s->param.local_world = (float(*)[4][4])s->local_world;
             s->param.layer = ccLayer::active;
             s->param.view = s->param.layer->view;
             s->param.env = ccDrawEnv::active;
@@ -266,7 +262,8 @@ void FOBJECT2::HitEnable()
             SetWorldPos(anm, wp);
             anm->HitEnable();
             anm->SetHitMatrix();
-        } else {
+        }
+        else {
             SetWorldPos(clump, wp);
             clump->SetHitMatrix(clump);
             clump->HitEnable();
@@ -336,7 +333,8 @@ void FCOVER::Draw(float* p)
             sceVu0TransMatrix(s->local_world, s->local_world, p);
             if (l < 6700.0f) {
                 s->t = 1.0f;
-            } else {
+            }
+            else {
                 s->t = 7200.0f - l;
                 s->t /= 500.0f;
             }

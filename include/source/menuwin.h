@@ -1,5 +1,3 @@
-// Menu windows and screen noise (source/menuwin.cpp). Generated from the
-// game's DWARF info by tools/dwarf_class.py.
 #ifndef MENUWIN_H
 #define MENUWIN_H
 
@@ -10,7 +8,7 @@ class ccBufferSampling;
 class ccLayer;
 class ccRasterNoizeMenuSDM;
 
-class ccNoiz {  // size 0x20
+class ccNoiz {
 public:
     /* 0x00 */ int cntRn;
     /* 0x04 */ int cntBs;
@@ -27,10 +25,10 @@ public:
     void SetNoizBr(int br);
     void SetNoizBs(int bs);
     void SetNoizRn(int rn);
-};
+}; /* size 0x20 */
 typedef char check_size_ccNoiz[sizeof(ccNoiz) == 0x20 ? 1 : -1];
 
-class ccMenuWindow : public ccSprite {  // size 0x1b0
+class ccMenuWindow : public ccSprite {
 public:
     /* 0x0D0 */ signed short cursolSelNum;
     /* 0x0D2 */ signed short cursolIndex;
@@ -51,7 +49,7 @@ public:
     void DispSquare(int w, int h, char* s);
     void DispSquareName(int w, int h);
     void DispPageCursol(int t);
-};
+}; /* size 0x1b0 */
 typedef char check_size_ccMenuWindow[sizeof(ccMenuWindow) == 0x1b0 ? 1 : -1];
 
 #endif

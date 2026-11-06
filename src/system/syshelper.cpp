@@ -1,6 +1,3 @@
-// D:\usr\RpgUS\prog\system\syshelper.cpp
-// Chunk-name and chunk-index helpers.
-
 #include "system/syshelper.h"
 #include "cchalt.h"
 #include "libvu0.h"
@@ -10,23 +7,17 @@ float clipy = 240.0f;
 
 #pragma auto_inline on
 
-// Chunk names are 32 bytes compared as four 64-bit words; the last two bytes
-// are ignored. Written as name + offset, not ((u64*)name)[i]: inlined, the
-// offset form lets the compiler fold the caller's member offset into each load.
+// Compare 30 bytes of a 32-byte chunk name; ignore its final two bytes.
 int ccCmpChunkName(const char* name1, const char* name2)
 {
-    if (*(const u64*)(name1 + 0) == *(const u64*)(name2 + 0) &&
-        *(const u64*)(name1 + 8) == *(const u64*)(name2 + 8) &&
-        *(const u64*)(name1 + 16) == *(const u64*)(name2 + 16) &&
-        ((*(const u64*)(name1 + 24) ^ *(const u64*)(name2 + 24)) & 0x0000FFFFFFFFFFFFull) == 0) {
+    if (*(const u64*)(name1 + 0) == *(const u64*)(name2 + 0) && *(const u64*)(name1 + 8) == *(const u64*)(name2 + 8)
+        && *(const u64*)(name1 + 16) == *(const u64*)(name2 + 16) && ((*(const u64*)(name1 + 24) ^ *(const u64*)(name2 + 24)) & 0x0000FFFFFFFFFFFFull) == 0) {
         return 1;
     }
     return 0;
 }
 
-// Name and path match. flag says how much of the path's first word counts:
-// 0 all of it, 1 bytes 1-3, 2 bytes 1-3 and the path must not start with '#',
-// 3 bytes 1-3 and the path must start with '#'. Other values skip it.
+// Path flags: 0 = full word; 1 = bytes 1-3; 2 = exclude '#'; 3 = require '#'.
 int ccCmpChunkPathName(const char* cpath, const char* cname, ccChunkIndex* index, int flag)
 {
     char* s1;
@@ -55,16 +46,14 @@ int ccCmpChunkPathName(const char* cpath, const char* cname, ccChunkIndex* index
             }
             break;
         }
-        if (((u32*)cpath)[1] == ((u32*)s1)[1] && ((u64*)cpath)[1] == ((u64*)s1)[1] &&
-            ((u64*)cpath)[2] == ((u64*)s1)[2] && ((u64*)cpath)[3] == ((u64*)s1)[3]) {
+        if (((u32*)cpath)[1] == ((u32*)s1)[1] && ((u64*)cpath)[1] == ((u64*)s1)[1] && ((u64*)cpath)[2] == ((u64*)s1)[2] && ((u64*)cpath)[3] == ((u64*)s1)[3]) {
             return 1;
         }
     }
     return 0;
 }
 
-// Copy a search name (up to 30 chars, zero-filled) and note whether it has
-// wildcards.
+// Search names are zero-filled to 30 bytes.
 void ccSetSearchChunkName(ccSearchChunkName& tmp, const char* name)
 {
     int i;
@@ -86,7 +75,7 @@ void ccSetSearchChunkName(ccSearchChunkName& tmp, const char* name)
     tmp.flag = f != 0;
 }
 
-// Follow external-object indices (ccstag 0xA00) to the index they refer to.
+// ccstag 0xA00 identifies an external-object index.
 ccChunkIndex* ccGetExternalIndex(const ccChunkIndex* index)
 {
     ccCoordChunk* coordChunk;
@@ -107,8 +96,7 @@ ccChunkIndex* ccGetExternalCCSIndex(const ccChunkIndex* index)
     return index->path[0] == '#' ? index->chunk->index : (ccChunkIndex*)index;
 }
 
-// Match an index against a search name. "EXT..." names match external-object
-// indices themselves; anything else is resolved through them first.
+// EXT names match external indices directly; other names resolve the referenced index first.
 ccChunkIndex* ccMatchIndex(const ccSearchChunkName& match, const ccChunkIndex* index)
 {
     int f;
@@ -117,7 +105,8 @@ ccChunkIndex* ccMatchIndex(const ccSearchChunkName& match, const ccChunkIndex* i
         if (index->ccstag != 0xA00) {
             return 0;
         }
-    } else {
+    }
+    else {
         index = ccGetExternalIndex(index);
         if (index == 0) {
             return 0;
@@ -125,21 +114,23 @@ ccChunkIndex* ccMatchIndex(const ccSearchChunkName& match, const ccChunkIndex* i
     }
     if (match.flag) {
         f = ccMatchStr(index->name, match.name);
-    } else {
+    }
+    else {
         f = ccCmpChunkName(index->name, match.name);
     }
     return f ? (ccChunkIndex*)index : 0;
 }
 
-static inline void Grow_Search_Table_Capacity(u16& capacity) {
+static inline void Grow_Search_Table_Capacity(u16& capacity)
+{
     if (capacity >= 0x8000) {
         ccHalt();
     }
     capacity *= 2;
 }
 
-template <class Entry>
-static inline void Reset_Search_Table(Entry*& table, u16& count, u16& capacity, u16& requested_size) {
+template <class Entry> static inline void Reset_Search_Table(Entry*& table, u16& count, u16& capacity, u16& requested_size)
+{
     if (table) {
         delete[] table;
     }
@@ -156,7 +147,6 @@ void ccChunkSearchResult::Reset(unsigned short tSize)
     Reset_Search_Table(tbl, num, tblSize, tSize);
 }
 
-// Append a chunk unless it is already in the table, doubling the table when full.
 void ccChunkSearchResult::SetTbl(ccChunkBasis* data)
 {
     int i;
@@ -207,11 +197,21 @@ void ccSubstSearchResult::SetTbl(void* data, unsigned short ccstag)
     tbl[num++].ccstag = ccstag;
 }
 
-// Build the view (m), clip (mc) and clip-to-screen (mcs) matrices for a
-// screen at distance scrz with scale ax/ay, centre cx/cy, depth range
-// zmin..zmax and near/far planes.
-void ccSetViewScreenClipMatrix(float (*m)[4], float (*mc)[4], float (*mcs)[4], float scrz, float ax, float ay,
-                               float cx, float cy, float zmin, float zmax, float nearz, float farz)
+// Build view, clip and clip-to-screen matrices.
+void ccSetViewScreenClipMatrix(
+    float (*m)[4],
+    float (*mc)[4],
+    float (*mcs)[4],
+    float scrz,
+    float ax,
+    float ay,
+    float cx,
+    float cy,
+    float zmin,
+    float zmax,
+    float nearz,
+    float farz
+)
 {
     float gsx;
     float gsy;
@@ -255,7 +255,6 @@ void ccSetViewScreenClipMatrix(float (*m)[4], float (*mc)[4], float (*mcs)[4], f
     mcs[3][3] = 1.0f;
 }
 
-// Add an angle and wrap the result back into -PI..PI.
 void ccRotate(float& rot, float rad)
 {
     rot += rad;
@@ -269,9 +268,7 @@ void ccRotate(float& rot, float rad)
     }
 }
 
-// Find the pattern segment p0..p1 ('?' matches any character) in sp; return
-// the position after the match. Without f the segment must match at sp.
-// Note: the first character is tested as `*sp == '?'`, not `*p0 == '?'`.
+// The original tests *sp == '?', not *p0 == '?'.
 static char* ccMatchStr2(const char* sp, const char* p0, const char* p1, int f)
 {
     char* c0;

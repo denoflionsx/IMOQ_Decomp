@@ -1,13 +1,10 @@
-// The game's top-level state machine (source/mother.cpp). Generated from the
-// game's DWARF info by tools/dwarf_class.py.
 #ifndef MOTHER_H
 #define MOTHER_H
-
 
 class ccLayer;
 class ccScFade;
 
-class ccGame {  // size 0x88
+class ccGame {
 public:
     /* 0x00 */ int status;
     /* 0x04 */ int request[4];
@@ -36,10 +33,10 @@ public:
     /* 0x74 */ int gameCntStop;
     /* 0x78 */ int areaLevel;
     /* 0x7C */ int pauseFlag;
-    /* 0x80 */ ccLayer *layer;
-    /* 0x84 */ ccScFade *fade;
+    /* 0x80 */ ccLayer* layer;
+    /* 0x84 */ ccScFade* fade;
 
-    ccGame();  // inline in source/mother.cpp
+    ccGame();
     void Init();
     void ChangeRequest(int num, int sf);
     void InitScene();
@@ -51,17 +48,20 @@ public:
     int CompField();
     int CompDungeon();
     void SetInBattle(int n);
-    // Inline accessor: reading the area through it keeps the full-word load
-    // the game has before a halfword store. The name is ours.
-    int GetArea() { return area; }
-    // Inline accessor: as an argument it loads before the plain ones
-    // (source/mother.cpp ccThExecuteStream). The name is ours.
-    int GetField() { return field; }
-};
+
+    int GetArea()
+    {
+        return area;
+    }
+
+    int GetField()
+    {
+        return field;
+    }
+}; /* size 0x88 */
 typedef char check_size_ccGame[sizeof(ccGame) == 0x88 ? 1 : -1];
 
-// volumeNum is in mother.cpp's .data, not small data: other files address it
-// with lui/lw, which this section attribute reproduces.
+// Use full-address loads for volumeNum, not gp-relative addressing.
 extern int volumeNum __attribute__((section(".data")));
 extern unsigned char ResetOpFlg;
 extern ccGame* game;

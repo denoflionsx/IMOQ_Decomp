@@ -1,10 +1,3 @@
-// D:\usr\RpgUS\prog\source\enemyL.cpp
-// Enemy type L (five groups: x1, l1, w1/wa, the d* family and the g* family):
-// a ccEnemy with weapon trails, dust and fire breath. The g group also has
-// lights and animates its model's scale, colour and texture.
-
-// Declare ccClump::Duplicate and ChangeClut, and ccEnemy::initSkillList and
-// actEscape(int, float) (see their headers).
 #define CCCLUMP_CHANGE_CLUT
 #define CCENEMY_INIT_SKILL_LIST
 #define ENEMY_ACT_ESCAPE_TYPE
@@ -21,7 +14,7 @@
 #include "system/sysmem.h"
 #include "system/system.h"
 
-class ccEnemyL : public ccEnemy {  // size 0x3b0
+class ccEnemyL : public ccEnemy {
 public:
     /* 0x340 */ ccEnemyWeaponCtrl* wc;
     /* 0x344 */ ccEnemyDustCtrl* dc;
@@ -65,215 +58,73 @@ public:
     void dispELG();
     void exclELG();
     void note(ccAnmNote* note);
-};
+}; /* size 0x3b0 */
 typedef char check_size_ccEnemyL[sizeof(ccEnemyL) == 0x3b0 ? 1 : -1];
 
-// Only the members used here (the ccSkillParam members aren't reconstructed yet).
-class ccEnemySkillParam {  // size 0xe8
+class ccEnemySkillParam {
 public:
-    /* 0x00 */ char atc[0x70];  // ccSkillParam atc0, atc1
+    /* 0x00 */ char atc[0x70]; // ccSkillParam atc0, atc1
     /* 0x70 */ int mag0;
     /* 0x74 */ int mag1;
-    /* 0x78 */ char ski[0x70];  // ccSkillParam ski0, ski1
-};
+    /* 0x78 */ char ski[0x70]; // ccSkillParam ski0, ski1
+}; /* size 0xe8 */
 
 char elx1AnmTbl[11][30] = {
-    "ANM_elx1atc0",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "ANM_elx1nut0",
-    "ANM_elx1mov0",
-    "ANM_elx1dmg0",
-    "ANM_elx1dmg1",
-    "ANM_elx1dwn0",
+    "ANM_elx1atc0", "", "", "", "", "", "ANM_elx1nut0", "ANM_elx1mov0", "ANM_elx1dmg0", "ANM_elx1dmg1", "ANM_elx1dwn0",
 };
 
 char ell1AnmTbl[11][30] = {
-    "ANM_ell1atc0",
-    "ANM_ell1atc1",
-    "",
-    "",
-    "ANM_ell1ski0",
-    "",
-    "ANM_ell1nut0",
-    "ANM_ell1mov0",
-    "ANM_ell1dmg0",
-    "ANM_ell1dmg1",
-    "ANM_ell1dwn0",
+    "ANM_ell1atc0", "ANM_ell1atc1", "", "", "ANM_ell1ski0", "", "ANM_ell1nut0", "ANM_ell1mov0", "ANM_ell1dmg0", "ANM_ell1dmg1", "ANM_ell1dwn0",
 };
 
 char elw1AnmTbl[11][30] = {
-    "ANM_elw1atc0",
-    "ANM_elw1atc1",
-    "ANM_elw1mag0",
-    "ANM_elw1mag0",
-    "ANM_elw1ski0",
-    "",
-    "ANM_elw1nut0",
-    "ANM_elw1mov0",
-    "ANM_elw1dmg0",
-    "ANM_elw1dmg1",
-    "ANM_elw1dwn0",
+    "ANM_elw1atc0", "ANM_elw1atc1", "ANM_elw1mag0", "ANM_elw1mag0", "ANM_elw1ski0", "", "ANM_elw1nut0", "ANM_elw1mov0", "ANM_elw1dmg0", "ANM_elw1dmg1", "ANM_elw1dwn0",
 };
 
 char elwaAnmTbl[11][30] = {
-    "ANM_elwaatc0",
-    "ANM_elwaatc1",
-    "ANM_elwamag0",
-    "ANM_elwamag0",
-    "ANM_elwaski0",
-    "",
-    "ANM_elwanut0",
-    "ANM_elwamov0",
-    "ANM_elwadmg0",
-    "ANM_elwadmg1",
-    "ANM_elwadwn0",
+    "ANM_elwaatc0", "ANM_elwaatc1", "ANM_elwamag0", "ANM_elwamag0", "ANM_elwaski0", "", "ANM_elwanut0", "ANM_elwamov0", "ANM_elwadmg0", "ANM_elwadmg1", "ANM_elwadwn0",
 };
 
 char eldfAnmTbl[11][30] = {
-    "ANM_eldfatc0",
-    "",
-    "ANM_eldfmag0",
-    "ANM_eldfmag0",
-    "ANM_eldfski0",
-    "ANM_eldfski1",
-    "ANM_eldfnut0",
-    "ANM_eldfmov0",
-    "ANM_eldfdmg0",
-    "ANM_eldfdmg1",
-    "ANM_eldfdwn0",
+    "ANM_eldfatc0", "", "ANM_eldfmag0", "ANM_eldfmag0", "ANM_eldfski0", "ANM_eldfski1", "ANM_eldfnut0", "ANM_eldfmov0", "ANM_eldfdmg0", "ANM_eldfdmg1", "ANM_eldfdwn0",
 };
 
 char eldaAnmTbl[11][30] = {
-    "ANM_eldaatc0",
-    "",
-    "ANM_eldamag0",
-    "ANM_eldamag0",
-    "ANM_eldaski0",
-    "ANM_eldaski1",
-    "ANM_eldanut0",
-    "ANM_eldamov0",
-    "ANM_eldadmg0",
-    "ANM_eldadmg1",
-    "ANM_eldadwn0",
+    "ANM_eldaatc0", "", "ANM_eldamag0", "ANM_eldamag0", "ANM_eldaski0", "ANM_eldaski1", "ANM_eldanut0", "ANM_eldamov0", "ANM_eldadmg0", "ANM_eldadmg1", "ANM_eldadwn0",
 };
 
 char eldwAnmTbl[11][30] = {
-    "ANM_eldwatc0",
-    "",
-    "ANM_eldwmag0",
-    "ANM_eldwmag0",
-    "ANM_eldwski0",
-    "ANM_eldwski1",
-    "ANM_eldwnut0",
-    "ANM_eldwmov0",
-    "ANM_eldwdmg0",
-    "ANM_eldwdmg1",
-    "ANM_eldwdwn0",
+    "ANM_eldwatc0", "", "ANM_eldwmag0", "ANM_eldwmag0", "ANM_eldwski0", "ANM_eldwski1", "ANM_eldwnut0", "ANM_eldwmov0", "ANM_eldwdmg0", "ANM_eldwdmg1", "ANM_eldwdwn0",
 };
 
 char eldeAnmTbl[11][30] = {
-    "ANM_eldeatc0",
-    "",
-    "ANM_eldemag0",
-    "ANM_eldemag0",
-    "ANM_eldeski0",
-    "ANM_eldeski1",
-    "ANM_eldenut0",
-    "ANM_eldemov0",
-    "ANM_eldedmg0",
-    "ANM_eldedmg1",
-    "ANM_eldedwn0",
+    "ANM_eldeatc0", "", "ANM_eldemag0", "ANM_eldemag0", "ANM_eldeski0", "ANM_eldeski1", "ANM_eldenut0", "ANM_eldemov0", "ANM_eldedmg0", "ANM_eldedmg1", "ANM_eldedwn0",
 };
 
 char eldlAnmTbl[11][30] = {
-    "ANM_eldlatc0",
-    "",
-    "ANM_eldlmag0",
-    "ANM_eldlmag0",
-    "ANM_eldlski0",
-    "ANM_eldlski1",
-    "ANM_eldlnut0",
-    "ANM_eldlmov0",
-    "ANM_eldldmg0",
-    "ANM_eldldmg1",
-    "ANM_eldldwn0",
+    "ANM_eldlatc0", "", "ANM_eldlmag0", "ANM_eldlmag0", "ANM_eldlski0", "ANM_eldlski1", "ANM_eldlnut0", "ANM_eldlmov0", "ANM_eldldmg0", "ANM_eldldmg1", "ANM_eldldwn0",
 };
 
 char elddAnmTbl[11][30] = {
-    "ANM_elddatc0",
-    "",
-    "ANM_elddmag0",
-    "ANM_elddmag0",
-    "ANM_elddski0",
-    "ANM_elddski1",
-    "ANM_elddnut0",
-    "ANM_elddmov0",
-    "ANM_eldddmg0",
-    "ANM_eldddmg1",
-    "ANM_eldddwn0",
+    "ANM_elddatc0", "", "ANM_elddmag0", "ANM_elddmag0", "ANM_elddski0", "ANM_elddski1", "ANM_elddnut0", "ANM_elddmov0", "ANM_eldddmg0", "ANM_eldddmg1", "ANM_eldddwn0",
 };
 
 char eldzAnmTbl[11][30] = {
-    "ANM_eldzatc0",
-    "",
-    "ANM_eldzmag0",
-    "ANM_eldzmag0",
-    "ANM_eldzski0",
-    "ANM_eldzski1",
-    "ANM_eldznut0",
-    "ANM_eldzmov0",
-    "ANM_eldzdmg0",
-    "ANM_eldzdmg1",
-    "ANM_eldzdwn0",
+    "ANM_eldzatc0", "", "ANM_eldzmag0", "ANM_eldzmag0", "ANM_eldzski0", "ANM_eldzski1", "ANM_eldznut0", "ANM_eldzmov0", "ANM_eldzdmg0", "ANM_eldzdmg1", "ANM_eldzdwn0",
 };
 
 char elgxAnmTbl[11][30] = {
-    "ANM_elgxatc0",
-    "",
-    "ANM_elgxmag0",
-    "ANM_elgxmag0",
-    "",
-    "",
-    "ANM_elgxnut0",
-    "ANM_elgxnut0",
-    "ANM_elgxdmg0",
-    "ANM_elgxdmg1",
-    "ANM_elgxdwn0",
+    "ANM_elgxatc0", "", "ANM_elgxmag0", "ANM_elgxmag0", "", "", "ANM_elgxnut0", "ANM_elgxnut0", "ANM_elgxdmg0", "ANM_elgxdmg1", "ANM_elgxdwn0",
 };
 
 char elg1AnmTbl[11][30] = {
-    "ANM_elg1atc0",
-    "",
-    "ANM_elg1mag0",
-    "ANM_elg1mag0",
-    "",
-    "",
-    "ANM_elg1nut0",
-    "ANM_elg1nut0",
-    "ANM_elg1dmg0",
-    "ANM_elg1dmg0",
-    "ANM_elg1dwn0",
+    "ANM_elg1atc0", "", "ANM_elg1mag0", "ANM_elg1mag0", "", "", "ANM_elg1nut0", "ANM_elg1nut0", "ANM_elg1dmg0", "ANM_elg1dmg0", "ANM_elg1dwn0",
 };
 
 char elgaAnmTbl[11][30] = {
-    "ANM_elgaatc0",
-    "",
-    "ANM_elgamag0",
-    "ANM_elgamag0",
-    "",
-    "",
-    "ANM_elganut0",
-    "ANM_elganut0",
-    "ANM_elgadmg0",
-    "ANM_elgadmg0",
-    "ANM_elgadwn0",
+    "ANM_elgaatc0", "", "ANM_elgamag0", "ANM_elgamag0", "", "", "ANM_elganut0", "ANM_elganut0", "ANM_elgadmg0", "ANM_elgadmg0", "ANM_elgadwn0",
 };
 
-// Not in the debug info.
 static ccEnemyWpInfo elx1WpInfo[1] = {
     { "", "OBJ_t0 head", 0x1992, 0.5f, 0.0f, 0, 1, 1, { { 25.0f, 75.0f, 0.0f, 1.0f } } },
 };
@@ -282,13 +133,37 @@ static ccEnemyWpInfo ell1WpInfo[4] = {
     { "", "OBJ_t0 l hand", 0x1992, 0.6f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, 0.0f, 1.0f } } },
     { "", "OBJ_t0 r hand", 0x1992, 0.6f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, 0.0f, 1.0f } } },
     { "", "OBJ_t0 r toe0", 0x1992, 0.6f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, 0.0f, 1.0f } } },
-    { "", "OBJ_sword", 0x1B6, 0.6f, -1.0f, 2, 12, 4, { { 0.0f, -20.0f, 0.0f, 1.0f }, { 0.0f, -50.0f, 0.0f, 1.0f }, { 0.0f, -100.0f, 0.0f, 1.0f }, { 0.0f, -165.0f, 0.0f, 1.0f } } },
+    { "",
+      "OBJ_sword",
+      0x1B6,
+      0.6f,
+      -1.0f,
+      2,
+      12,
+      4,
+      { { 0.0f, -20.0f, 0.0f, 1.0f }, { 0.0f, -50.0f, 0.0f, 1.0f }, { 0.0f, -100.0f, 0.0f, 1.0f }, { 0.0f, -165.0f, 0.0f, 1.0f } } },
 };
 
 static ccEnemyWpInfo elw1WpInfo[5] = {
     { "", "OBJ_t0 head", 0x92, 1.0f, 0.0f, 0, 1, 1, { { 0.0f, 80.0f, 0.0f, 1.0f } } },
-    { "", "OBJ_t0 tail2", 0x65E, 1.0f, -1.0f, 1, 12, 4, { { -100.0f, -50.0f, 0.0f, 1.0f }, { -30.0f, 0.0f, 0.0f, 1.0f }, { 50.0f, 0.0f, 0.0f, 1.0f }, { 200.0f, -30.0f, 0.0f, 1.0f } } },
-    { "", "OBJ_t0 tail2", 0x15E, 1.0f, -1.0f, 2, 12, 4, { { -100.0f, -50.0f, 0.0f, 1.0f }, { -30.0f, 0.0f, 0.0f, 1.0f }, { 50.0f, 0.0f, 0.0f, 1.0f }, { 200.0f, -40.0f, 0.0f, 1.0f } } },
+    { "",
+      "OBJ_t0 tail2",
+      0x65E,
+      1.0f,
+      -1.0f,
+      1,
+      12,
+      4,
+      { { -100.0f, -50.0f, 0.0f, 1.0f }, { -30.0f, 0.0f, 0.0f, 1.0f }, { 50.0f, 0.0f, 0.0f, 1.0f }, { 200.0f, -30.0f, 0.0f, 1.0f } } },
+    { "",
+      "OBJ_t0 tail2",
+      0x15E,
+      1.0f,
+      -1.0f,
+      2,
+      12,
+      4,
+      { { -100.0f, -50.0f, 0.0f, 1.0f }, { -30.0f, 0.0f, 0.0f, 1.0f }, { 50.0f, 0.0f, 0.0f, 1.0f }, { 200.0f, -40.0f, 0.0f, 1.0f } } },
     { "", "OBJ_t0 head", 0x612, 0.7f, 0.0f, 0, 1, 1, { { 10.0f, 13.0f, 20.0f, 1.0f } } },
     { "", "OBJ_t0 head", 0x612, 0.7f, 0.0f, 0, 1, 1, { { 10.0f, 13.0f, -20.0f, 1.0f } } },
 };
@@ -345,10 +220,42 @@ static ccEnemyWpInfo elg1WpInfo[2] = {
 };
 
 static ccEnemyWpInfo elgaWpInfo[4] = {
-    { "", "OBJ_elgacan1b", 0x1FDE, 2.0f, -1.0f, 3, 16, 4, { { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, -100.0f, 0.0f, 1.0f }, { 0.0f, -180.0f, 0.0f, 1.0f }, { 0.0f, -200.0f, 0.0f, 1.0f } } },
-    { "", "OBJ_elgacan2b", 0x1FDE, 2.0f, -1.0f, 3, 16, 4, { { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, -100.0f, 0.0f, 1.0f }, { 0.0f, -180.0f, 0.0f, 1.0f }, { 0.0f, -200.0f, 0.0f, 1.0f } } },
-    { "", "OBJ_elgacan3b", 0x1FDE, 2.0f, -1.0f, 3, 16, 4, { { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, -100.0f, 0.0f, 1.0f }, { 0.0f, -180.0f, 0.0f, 1.0f }, { 0.0f, -200.0f, 0.0f, 1.0f } } },
-    { "", "OBJ_elgacan4b", 0x1FDE, 2.0f, -1.0f, 3, 16, 4, { { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, -100.0f, 0.0f, 1.0f }, { 0.0f, -180.0f, 0.0f, 1.0f }, { 0.0f, -200.0f, 0.0f, 1.0f } } },
+    { "",
+      "OBJ_elgacan1b",
+      0x1FDE,
+      2.0f,
+      -1.0f,
+      3,
+      16,
+      4,
+      { { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, -100.0f, 0.0f, 1.0f }, { 0.0f, -180.0f, 0.0f, 1.0f }, { 0.0f, -200.0f, 0.0f, 1.0f } } },
+    { "",
+      "OBJ_elgacan2b",
+      0x1FDE,
+      2.0f,
+      -1.0f,
+      3,
+      16,
+      4,
+      { { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, -100.0f, 0.0f, 1.0f }, { 0.0f, -180.0f, 0.0f, 1.0f }, { 0.0f, -200.0f, 0.0f, 1.0f } } },
+    { "",
+      "OBJ_elgacan3b",
+      0x1FDE,
+      2.0f,
+      -1.0f,
+      3,
+      16,
+      4,
+      { { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, -100.0f, 0.0f, 1.0f }, { 0.0f, -180.0f, 0.0f, 1.0f }, { 0.0f, -200.0f, 0.0f, 1.0f } } },
+    { "",
+      "OBJ_elgacan4b",
+      0x1FDE,
+      2.0f,
+      -1.0f,
+      3,
+      16,
+      4,
+      { { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, -100.0f, 0.0f, 1.0f }, { 0.0f, -180.0f, 0.0f, 1.0f }, { 0.0f, -200.0f, 0.0f, 1.0f } } },
 };
 
 static ccEnemyDustInfo elw1DustInfo[3] = {
@@ -358,12 +265,9 @@ static ccEnemyDustInfo elw1DustInfo[3] = {
 };
 
 static ccEnemyDustInfo eld1DustInfo[7] = {
-    { 10, 8, 30, 8, 45, 60, 6.0f, 150.0f, { 0.0f, 0.0f, 0.0f, 1.0f } },
-    { 4, 3, 20, 2, 206, 210, 3.0f, 0.0f, { -100.0f, -200.0f, 0.0f, 1.0f } },
-    { 4, 3, 20, 2, 206, 210, 3.0f, 0.0f, { 100.0f, -200.0f, 0.0f, 1.0f } },
-    { 7, 3, 20, 0, 0, 60, 3.0f, 0.0f, { -100.0f, -400.0f, 0.0f, 1.0f } },
-    { 7, 3, 20, 0, 0, 60, 3.0f, 0.0f, { 180.0f, -50.0f, 0.0f, 1.0f } },
-    { 7, 3, 20, 0, 60, 120, 3.0f, 0.0f, { 100.0f, -400.0f, 0.0f, 1.0f } },
+    { 10, 8, 30, 8, 45, 60, 6.0f, 150.0f, { 0.0f, 0.0f, 0.0f, 1.0f } },     { 4, 3, 20, 2, 206, 210, 3.0f, 0.0f, { -100.0f, -200.0f, 0.0f, 1.0f } },
+    { 4, 3, 20, 2, 206, 210, 3.0f, 0.0f, { 100.0f, -200.0f, 0.0f, 1.0f } }, { 7, 3, 20, 0, 0, 60, 3.0f, 0.0f, { -100.0f, -400.0f, 0.0f, 1.0f } },
+    { 7, 3, 20, 0, 0, 60, 3.0f, 0.0f, { 180.0f, -50.0f, 0.0f, 1.0f } },     { 7, 3, 20, 0, 60, 120, 3.0f, 0.0f, { 100.0f, -400.0f, 0.0f, 1.0f } },
     { 7, 3, 20, 0, 60, 120, 3.0f, 0.0f, { -180.0f, -50.0f, 0.0f, 1.0f } },
 };
 
@@ -643,7 +547,8 @@ void ccEnemyL::action()
     case 6:
         if (actCnt == 0) {
             atkCnt = 0;
-        } else {
+        }
+        else {
             atkCnt++;
             if (anmFlag) {
                 actionFlag = 1;
@@ -683,7 +588,8 @@ void ccEnemyL::action()
     }
     if (anmNum == 7) {
         moveFlag = 1;
-    } else {
+    }
+    else {
         moveFlag = 0;
     }
     if (eneType == 3) {
@@ -691,8 +597,6 @@ void ccEnemyL::action()
     }
 }
 
-// Nonmatching: float-argument load order only (the stale-byte problem; the
-// matched enemy files fix theirs with knobs).
 #ifdef NON_MATCHING
 void ccEnemyL::moveEL()
 {
@@ -700,7 +604,8 @@ void ccEnemyL::moveEL()
     case 0:
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
-        } else {
+        }
+        else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
@@ -725,7 +630,8 @@ void ccEnemyL::moveEL()
     case 5:
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
-        } else {
+        }
+        else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
@@ -744,11 +650,9 @@ void ccEnemyL::moveEL()
     }
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/enemyL/moveEL__8ccEnemyLFv.s")
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyL", moveEL__8ccEnemyLFv);
 #endif
 
-// Nonmatching: float-argument load order only (the stale-byte problem; the
-// matched enemy files fix theirs with knobs).
 #ifdef NON_MATCHING
 void ccEnemyL::moveEL2()
 {
@@ -756,7 +660,8 @@ void ccEnemyL::moveEL2()
     case 0:
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
-        } else {
+        }
+        else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
@@ -780,7 +685,8 @@ void ccEnemyL::moveEL2()
     case 5:
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
-        } else {
+        }
+        else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
@@ -805,7 +711,7 @@ void ccEnemyL::moveEL2()
     }
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/enemyL/moveEL2__8ccEnemyLFv.s")
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyL", moveEL2__8ccEnemyLFv);
 #endif
 
 void ccEnemyL::exclusive()
@@ -845,11 +751,11 @@ void ccEnemyL::exclELW()
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/source/enemyL/exclELD__8ccEnemyLFv.s")
-INCLUDE_ASM("asm/nonmatchings/source/enemyL/animScale__8ccEnemyLFv.s")
-INCLUDE_ASM("asm/nonmatchings/source/enemyL/animColor__8ccEnemyLFv.s")
-INCLUDE_ASM("asm/nonmatchings/source/enemyL/animTexture__8ccEnemyLFv.s")
-INCLUDE_ASM("asm/nonmatchings/source/enemyL/setLight__8ccEnemyLFv.s")
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyL", exclELD__8ccEnemyLFv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyL", animScale__8ccEnemyLFv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyL", animColor__8ccEnemyLFv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyL", animTexture__8ccEnemyLFv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyL", setLight__8ccEnemyLFv);
 
 void ccEnemyL::delLight()
 {
@@ -865,15 +771,14 @@ void ccEnemyL::delLight()
     }
 }
 
-// The extra skills of the g group, by elgType (1 to 3). Not in the debug info.
+// Extra skills indexed by elgType (1-3).
 static const int elgSkillTbl[3][8] = {
     { 0xC4, 0xC8, 0xCC, 0xD0, 0x104, 0x108, 0x10C, 0x110 },
     { 0xF4, 0xF8, 0xFC, 0x100, 0xD4, 0xD8, 0xDC, 0xE0 },
     { 0xE4, 0xE8, 0xEC, 0xF0, 0x114, 0x118, 0x11C, 0x120 },
 };
 
-// Nonmatching attempt: it reads elgSkillTbl, which the graft only reaches
-// through a C body (the game's code addresses it from the jump table before it).
+// TODO: recover elgSkillTbl ownership and its relation to the preceding jump table.
 #ifdef NON_MATCHING
 void ccEnemyL::setExtendSkill()
 {
@@ -934,13 +839,9 @@ void ccEnemyL::setExtendSkill()
     SP = 999;
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/enemyL/setExtendSkill__8ccEnemyLFv.s")
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyL", setExtendSkill__8ccEnemyLFv);
 #endif
 
-// A copy of n elements of es bytes from src in a new block. Inline: the
-// arguments are bound right to left (the count's load, then src), and the size
-// is computed once in the body, as in the game. The block pointer has no
-// debug-info local. The name is ours.
 inline void* DupMem(void* src, int n, int es)
 {
     int size = n * es;
@@ -952,16 +853,12 @@ inline void* DupMem(void* src, int n, int es)
     return p;
 }
 
-// Object-first setter: the light is loaded once for both stores. The name is
-// ours.
 inline void SetFarDown(ccOmniLight* l, float end, float end2)
 {
     l->farDownEnd = end;
     l->farDownEnd2 = end2;
 }
 
-// Nonmatching (4 words): the game loads stData before shifting the vertex
-// count into the size (`sll s3` after `lw s1`); here the shift comes first.
 void ccEnemyL::initELG()
 {
     ccMaterialChunk* mater;
@@ -978,8 +875,7 @@ void ccEnemyL::initELG()
         bobj0 = (ccObj*)anm->GetSubstAdrsF("OBJ_elg1body", 0);
         bobj1 = (ccObj*)anm->GetSubstAdrsF("OBJ_elg1body2", 0);
         clump->Duplicate(0x2008);
-        stBuf0 = (ccModelDmaST*)DupMem(bobj0->model->mmat->stData,
-                                       bobj0->model->mmat->vertexNum, sizeof(ccModelDmaST));
+        stBuf0 = (ccModelDmaST*)DupMem(bobj0->model->mmat->stData, bobj0->model->mmat->vertexNum, sizeof(ccModelDmaST));
         if (elgType == 2) {
             mater = (ccMaterialChunk*)ccsc->GetChunkAdrsF("MAT_clut2", 0);
             clut = (ccClutChunk*)ccsc->GetChunkAdrsF("CLT_elg1bodyc1", 0);
@@ -1023,8 +919,6 @@ void ccEnemyL::initELG()
     maxSP = 999;
 }
 
-// Nonmatching: float-argument load order only (the stale-byte problem; the
-// matched enemy files fix theirs with knobs).
 #ifdef NON_MATCHING
 void ccEnemyL::moveELG()
 {
@@ -1032,7 +926,8 @@ void ccEnemyL::moveELG()
     case 0:
         if (targetFlag) {
             actFollow(targetDirc, 0.02f, 0.0f, 0.3f, 0.0f);
-        } else {
+        }
+        else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
@@ -1056,7 +951,8 @@ void ccEnemyL::moveELG()
     case 5:
         if (targetFlag) {
             actFollow(targetDirc, 0.02f, 0.0f, 0.3f, 0.0f);
-        } else {
+        }
+        else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
@@ -1073,10 +969,10 @@ void ccEnemyL::moveELG()
     }
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/enemyL/moveELG__8ccEnemyLFv.s")
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyL", moveELG__8ccEnemyLFv);
 #endif
 
-INCLUDE_ASM("asm/nonmatchings/source/enemyL/dispELG__8ccEnemyLFv.s")
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyL", dispELG__8ccEnemyLFv);
 
 void ccEnemyL::exclELG()
 {

@@ -1,8 +1,7 @@
-/* The PS2 SDK's memory card library (libmc.h), only what the game uses. */
 #ifndef LIBMC_H
 #define LIBMC_H
 
-typedef struct {  /* size 0x3c4 */
+typedef struct {
     unsigned char Head[4];
     unsigned short Reserv1;
     unsigned short OffsLF;
@@ -17,9 +16,9 @@ typedef struct {  /* size 0x3c4 */
     unsigned char FnameCopy[64];
     unsigned char FnameDel[64];
     unsigned char Reserve3[512];
-} sceMcIconSys;
+} sceMcIconSys; /* size 0x3c4 */
 
-typedef struct {  /* size 0x8 */
+typedef struct {
     unsigned char Resv2;
     unsigned char Sec;
     unsigned char Min;
@@ -27,9 +26,9 @@ typedef struct {  /* size 0x8 */
     unsigned char Day;
     unsigned char Month;
     unsigned short Year;
-} sceMcStDateTime;
+} sceMcStDateTime; /* size 0x8 */
 
-typedef struct {  /* size 0x40 */
+typedef struct {
     sceMcStDateTime _Create;
     sceMcStDateTime _Modify;
     unsigned int FileSizeByte;
@@ -38,7 +37,7 @@ typedef struct {  /* size 0x40 */
     unsigned int Reserve2;
     unsigned int PdaAplNo;
     unsigned char EntryName[32];
-} sceMcTblGetDir;
+} sceMcTblGetDir; /* size 0x40 */
 
 #ifdef __cplusplus
 extern "C" {

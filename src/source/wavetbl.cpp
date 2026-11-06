@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\source\wavetbl.cpp
-// The desktop's music list. Comments are two NUL-separated lines.
-// Generated from the game's bytes by tools/gen_table.py.
-
 #include "source/namemsg.h"
 #include "source/wavetbl.h"
 

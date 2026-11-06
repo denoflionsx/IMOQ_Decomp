@@ -1,8 +1,3 @@
-// D:\usr\RpgUS\prog\source\gmsymbol.cpp
-// Symbols: gimmicks that grant a random skill when touched. The symbol itself
-// (gimmick 0x11) burns with flames; the object form (0x12) gives off smoke.
-// Both light their surroundings.
-
 #include "libvu0.h"
 #include "source/calc.h"
 #include "source/effect.h"
@@ -22,15 +17,12 @@
 
 class ccEffChunk;
 
-// Inline: the game loads the light once for both stores. The name is ours.
 inline void SetFarDown(ccOmniLight* l, float e, float e2)
 {
     l->farDownEnd = e;
     l->farDownEnd2 = e2;
 }
 
-// Inline: the game loads the light before cc3d, as an inline call's bound
-// argument is. The names are ours.
 inline void AddLight(ccLight* l)
 {
     cc3d->lightGrp.AddGrp(l);
@@ -40,8 +32,7 @@ inline void DelLight(ccLight* l)
     cc3d->lightGrp.DelGrp(l);
 }
 
-// One flame around the symbol.
-class ccSymFire {  // size 0x20
+class ccSymFire {
 public:
     /* 0x00 */ int status;
     /* 0x04 */ int actNum;
@@ -54,10 +45,10 @@ public:
 
     void fade(int act, int var);
     void main(int sw);
-};
+}; /* size 0x20 */
 typedef char check_size_ccSymFire[sizeof(ccSymFire) == 0x20 ? 1 : -1];
 
-class ccGimSymbol : public ccGimmick {  // size 0x710
+class ccGimSymbol : public ccGimmick {
 public:
     /* 0x1E0 */ unsigned char fireFlag : 1;
     /* 0x1E4 */ ccSymFire symFire[40];
@@ -76,8 +67,6 @@ public:
     unsigned char symMain();
     unsigned char objMain();
 
-    // Inline: the game's callers have no locals for these loops. The names
-    // are ours.
     void stopFire()
     {
         for (int i = 0; i < 40; i++) {
@@ -96,7 +85,7 @@ public:
             }
         }
     }
-    // Moves the light to the flames and adds it. The name is ours.
+
     void symAddLight()
     {
         ccOmniLight* l;
@@ -110,19 +99,15 @@ public:
         AddLight(lgt);
         lgtFlag = 1;
     }
-};
+}; /* size 0x710 */
 typedef char check_size_ccGimSymbol[sizeof(ccGimSymbol) == 0x710 ? 1 : -1];
 
-// The skills a symbol can grant.
 static const int symbolSkillTbl[16] = {
-    0x128, 0x128, 0x129, 0x12A, 0x12B, 0x12C, 0x12D, 0x12E,
-    0x12F, 0xBB, 0xBC, 0xBD, 0xBE, 0xBF, 0xC0, 0x128,
+    0x128, 0x128, 0x129, 0x12A, 0x12B, 0x12C, 0x12D, 0x12E, 0x12F, 0xBB, 0xBC, 0xBD, 0xBE, 0xBF, 0xC0, 0x128,
 };
 
 static void ccDestGimSymbol(ccEntryObj* obj);
 
-// Inline: the game loads the target before the skill, as inline arguments are
-// bound right to left. The name and argument order are ours.
 inline void ItemSkill(ccChar* cp, int id, ccChar* tp)
 {
     ccItemSkillRequest(cp, tp, id, 0);

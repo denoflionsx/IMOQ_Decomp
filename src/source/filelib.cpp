@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\source\filelib.cpp
-// The scene's file list: which .ccs files to keep, load and free, and the
-// thread that reads them from disc.
-
 #include "cchalt.h"
 #include "include_asm.h"
 #include "libcdvd.h"
@@ -17,22 +13,22 @@
 #include "system/thread.h"
 #include "system/ungzip.h"
 
-class FILELIST {  // size 0x28
+class FILELIST {
 public:
     /* 0x00 */ int category;
     /* 0x04 */ char name[32];
     /* 0x24 */ signed short deleteCnt;
     /* 0x26 */ signed short addFlag;
-};
+}; /* size 0x28 */
 typedef char check_size_FILELIST[sizeof(FILELIST) == 0x28 ? 1 : -1];
 
-class FILEDATA {  // size 0x2c
+class FILEDATA {
 public:
     /* 0x00 */ char fn[32];
     /* 0x20 */ int ofs;
     /* 0x24 */ int size;
     /* 0x28 */ int flag;
-};
+}; /* size 0x2c */
 typedef char check_size_FILEDATA[sizeof(FILEDATA) == 0x2C ? 1 : -1];
 
 extern FILEDATA cmnCCSTbl[];
@@ -71,25 +67,20 @@ static ccStream* ccsLoad[128];
 static ccStream* ccsPtr2[128];
 
 static char* categoryPathTbl[20] = {
-    "cdrom0:\\DATA\\cmn.bin",     "cdrom0:\\DATA\\gcmn.bin",   "cdrom0:\\DATA\\demo.bin",
-    "cdrom0:\\DATA\\desktop.bin", "cdrom0:\\DATA\\toppage.bin", "cdrom0:\\DATA\\menu.bin",
-    "cdrom0:\\DATA\\effect.bin",  "cdrom0:\\DATA\\equip.bin",  "cdrom0:\\DATA\\skill.bin",
-    "cdrom0:\\DATA\\spc.bin",     "cdrom0:\\DATA\\pc.bin",     "cdrom0:\\DATA\\npc.bin",
-    "cdrom0:\\DATA\\gimmick.bin", "cdrom0:\\DATA\\enemy.bin",  "cdrom0:\\DATA\\boss.bin",
-    "cdrom0:\\DATA\\town.bin",    "cdrom0:\\DATA\\field.bin",  "cdrom0:\\DATA\\dungeon.bin",
-    "cdrom0:\\DATA\\event.bin",   "cdrom0:\\DATA\\",
+    "cdrom0:\\DATA\\cmn.bin",  "cdrom0:\\DATA\\gcmn.bin",   "cdrom0:\\DATA\\demo.bin",    "cdrom0:\\DATA\\desktop.bin", "cdrom0:\\DATA\\toppage.bin",
+    "cdrom0:\\DATA\\menu.bin", "cdrom0:\\DATA\\effect.bin", "cdrom0:\\DATA\\equip.bin",   "cdrom0:\\DATA\\skill.bin",   "cdrom0:\\DATA\\spc.bin",
+    "cdrom0:\\DATA\\pc.bin",   "cdrom0:\\DATA\\npc.bin",    "cdrom0:\\DATA\\gimmick.bin", "cdrom0:\\DATA\\enemy.bin",   "cdrom0:\\DATA\\boss.bin",
+    "cdrom0:\\DATA\\town.bin", "cdrom0:\\DATA\\field.bin",  "cdrom0:\\DATA\\dungeon.bin", "cdrom0:\\DATA\\event.bin",   "cdrom0:\\DATA\\",
 };
 
 static FILEDATA* categoryFDTbl[20] = {
-    cmnCCSTbl,     gcmnCCSTbl, demoCCSTbl, desktopCCSTbl, toppageCCSTbl, menuCCSTbl,    effectCCSTbl,
-    equipCCSTbl,   skillCCSTbl, spcCCSTbl, pcCCSTbl,      npcCCSTbl,     gimmickCCSTbl, enemyCCSTbl,
-    bossCCSTbl,    townCCSTbl, fieldCCSTbl, dungeonCCSTbl, eventCCSTbl,  directCCSTbl,
+    cmnCCSTbl, gcmnCCSTbl, demoCCSTbl,    desktopCCSTbl, toppageCCSTbl, menuCCSTbl, effectCCSTbl, equipCCSTbl,   skillCCSTbl, spcCCSTbl,
+    pcCCSTbl,  npcCCSTbl,  gimmickCCSTbl, enemyCCSTbl,   bossCCSTbl,    townCCSTbl, fieldCCSTbl,  dungeonCCSTbl, eventCCSTbl, directCCSTbl,
 };
 
 static unsigned long cateCDOfsTbl[20] = {
-    0x00000000, 0x0000F800, 0x000AC800, 0x000F3000, 0x011EB800, 0x0126B800, 0x012A2000,
-    0x01350800, 0x01822000, 0x01829800, 0x01C35000, 0x02025000, 0x02142000, 0x0222D000,
-    0x03035800, 0x0350C000, 0x04084800, 0x05E97000, 0x07268000, 0x00000000,
+    0x00000000, 0x0000F800, 0x000AC800, 0x000F3000, 0x011EB800, 0x0126B800, 0x012A2000, 0x01350800, 0x01822000, 0x01829800,
+    0x01C35000, 0x02025000, 0x02142000, 0x0222D000, 0x03035800, 0x0350C000, 0x04084800, 0x05E97000, 0x07268000, 0x00000000,
 };
 
 int ccLoadDispCheck();
@@ -139,7 +130,8 @@ int ccFileListDeleteOne(ccFileList* fl)
     tmp = strchr(name, '.');
     if (tmp) {
         strupr(name);
-    } else {
+    }
+    else {
         strcat(name, ".ccs");
         strupr(name);
     }
@@ -207,7 +199,8 @@ void ccAddFileList(ccFileList* fl)
         tmp = strchr(sfl->name, '.');
         if (tmp) {
             strupr(sfl->name);
-        } else {
+        }
+        else {
             strcat(sfl->name, ".ccs");
             strupr(sfl->name);
         }
@@ -252,7 +245,8 @@ void ccAddFileListOne(ccFileList* fl)
         tmp = strchr(sfl->name, '.');
         if (tmp) {
             strupr(sfl->name);
-        } else {
+        }
+        else {
             strcat(sfl->name, ".ccs");
             strupr(sfl->name);
         }
@@ -269,7 +263,8 @@ void ccAddFileListOne(ccFileList* fl)
         sfl[1].category = -1;
         strcpy(sfl[1].name, "NULL");
         sceneFileListNum++;
-    } else {
+    }
+    else {
         ccHalt();
     }
 }
@@ -297,7 +292,8 @@ void ccAddFileListName(int c, char* n)
         tmp = strchr(sfl->name, '.');
         if (tmp) {
             strupr(sfl->name);
-        } else {
+        }
+        else {
             strcat(sfl->name, ".ccs");
             strupr(sfl->name);
         }
@@ -315,7 +311,8 @@ void ccAddFileListName(int c, char* n)
         sfl[1].category = -1;
         strcpy(sfl[1].name, "NULL");
         sceneFileListNum++;
-    } else {
+    }
+    else {
         ccHalt();
     }
 }
@@ -330,7 +327,8 @@ static int fileConflictCheck(ccFileList* check)
     tmp = strchr(name, '.');
     if (tmp) {
         strupr(name);
-    } else {
+    }
+    else {
         strcat(name, ".ccs");
         strupr(name);
     }
@@ -408,8 +406,6 @@ void ccLoadResourceFL()
     }
 }
 
-// The ring buffer's block size. Through the inline, blocksize is a copy of a
-// temp (v0 in the game's debug info). The name is ours.
 static inline unsigned int BlockOf(ccRingBufferTh* r)
 {
     return r->blockSize;
@@ -432,9 +428,7 @@ void FileReadTh(ccTscb* tsm)
             tsm->Breath(1);
         }
         rest = tsm->param[1];
-        // Each read twice: the second read shares the first through an
-        // optimizer temp, which gives the game's registers (rp and ccCd are v0
-        // in its debug info).
+
         rp = (ccRingBufferTh*)tsm->param[2];
         rp = (ccRingBufferTh*)tsm->param[2];
         ccCd = (ccCdvd*)tsm->param[3];
@@ -476,7 +470,6 @@ void UngzipTh(ccTscb* tsm)
     }
 }
 
-// Starts a thread that waits for work. The name is ours.
 static inline ccTscb* StartIdleThread(void (*func)(void*), int pri, int size)
 {
     ccTscb* t;
@@ -488,7 +481,7 @@ static inline ccTscb* StartIdleThread(void (*func)(void*), int pri, int size)
 }
 
 #ifdef NON_MATCHING
-// Only tsm0 and existFlag trade saved registers (game: s4 and s5).
+
 static void ccFileListLoad(void* data)
 {
     ccTscb* tsm;
@@ -616,10 +609,12 @@ static void ccFileListLoad(void* data)
                     if (i == sceneFileListNum - 1 || sceneFileList[i].category == 19) {
                         sceClose(fd);
                         openNum--;
-                    } else if (sceneFileList[i].category != sceneFileList[i + 1].category) {
+                    }
+                    else if (sceneFileList[i].category != sceneFileList[i + 1].category) {
                         sceClose(fd);
                         openNum--;
-                    } else if (tsm->param[1]) {
+                    }
+                    else if (tsm->param[1]) {
                         sceClose(fd);
                         openNum--;
                     }
@@ -640,21 +635,24 @@ static void ccFileListLoad(void* data)
                 if (fdata->size == -1) {
                     fdata->size = sceLseek(fd, 0, 2);
                 }
-            } else {
+            }
+            else {
                 fdata = searchFname(&sceneFileList[i]);
                 ofsSect = ccCd->fpData.lsn + (cateCDOfsTbl[sceneFileList[i].category] >> 11) + (fdata->ofs + 0x7FF) / 0x800;
                 ccCd->StInit();
             }
             if (sceneFileList[i].category == 19) {
                 sceLseek(fd, fdata->ofs, 0);
-            } else {
+            }
+            else {
                 ccCd->StStart(ofsSect);
             }
             gzip = fdata->flag ? 1 : 0;
             if (gzip) {
                 tsm0->param[2] = (int)rb1;
                 tsm1->param[2] = (int)ungzip;
-            } else {
+            }
+            else {
                 tsm0->param[2] = (int)rb0;
                 tsm1->param[2] = 0;
             }
@@ -672,7 +670,8 @@ static void ccFileListLoad(void* data)
             }
             if (tsm->param[1]) {
                 sceneFileList[i].addFlag = 1;
-            } else {
+            }
+            else {
                 sceneFileList[i].addFlag = 0;
             }
             sceCdStStop();
@@ -695,7 +694,8 @@ static void ccFileListLoad(void* data)
         while (1) {
             tsm->Breath(1);
         }
-    } else {
+    }
+    else {
         tsm->param[0] = 0;
         while (1) {
             tsm->Breath(1);
@@ -703,10 +703,9 @@ static void ccFileListLoad(void* data)
     }
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/filelib/ccFileListLoad__FPv.s")
+INCLUDE_ASM("asm/main/nonmatchings/source/filelib", ccFileListLoad__FPv);
 #endif
 
-// The game loads the font once for both products. The name is ours.
 static inline void SetCharPos(ccFont* f, float x, float y)
 {
     f->dx = x * f->sx;
@@ -728,7 +727,8 @@ FILEDATA* searchFname(FILELIST* list)
             }
             fdata++;
         }
-    } else {
+    }
+    else {
         i = 0;
         while (list->name[i]) {
             if (list->name[i] == '.') {

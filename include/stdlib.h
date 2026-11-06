@@ -1,4 +1,3 @@
-// The C library's general utilities (MSL), only what the game's code uses so far.
 #ifndef STDLIB_H
 #define STDLIB_H
 

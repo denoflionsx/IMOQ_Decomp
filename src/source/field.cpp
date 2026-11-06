@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\source\field.cpp
-// Field maps: an 80x80 height map with per-vertex colors and normals, the
-// quads built from it, and 40x40 grids marking where objects stand.
-
 #include "include_asm.h"
 #include "libvu0.h"
 #include "source/field.h"
@@ -167,9 +163,7 @@ void FIELD::SetSmallMESH(int x, int y, ccModel* model)
 }
 #pragma inline_depth(smart)
 
-// The NULL store is a (non-volatile) asm block: every crash store in the game is
-// `sw zero,0(zero); nop`, with the nop written in the asm. A volatile block
-// would stop the four stores below sharing one address.
+// Intentional null store followed by nop; keep this asm block non-volatile.
 void FIELD::SetObjectPosition2(unsigned int x, unsigned int y, int w, int h, ccClump* clump, int flatflag, float z)
 {
     int i;
@@ -258,7 +252,6 @@ void FIELD::Flat(int x, int y, int w, int h)
     }
 }
 
-// The NULL store is an asm block (see SetObjectPosition2).
 void FIELD::Hide(int x, int y, int w, int h)
 {
     int i;
@@ -440,7 +433,8 @@ void Lambert(float* light, float* n, float* color, float* ambient, float* lightc
         color[i] = color[i] * (ambient[i] + w * lightcolor[i]);
         if (color[i] < 0.0f) {
             color[i] = 0.0f;
-        } else if (color[i] > 255.0f) {
+        }
+        else if (color[i] > 255.0f) {
             color[i] = 255.0f;
         }
     }

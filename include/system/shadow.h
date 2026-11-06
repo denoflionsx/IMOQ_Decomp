@@ -1,5 +1,3 @@
-// Shadow packets (system/shadow.cpp). Layouts from the game's DWARF info
-// (docs/dwarf/system/system.h). Only what other files use so far.
 #ifndef SHADOW_H
 #define SHADOW_H
 
@@ -9,9 +7,9 @@
 class ccView;
 
 // A shadow's buffer settings in a CCS file.
-class ccShadowChunk {  // size 0x1c
+class ccShadowChunk {
 public:
-    /* 0x00 */ char base[8];  // ccChunkBasis
+    /* 0x00 */ char base[8]; // ccChunkBasis
     /* 0x08 */ signed short pri;
     /* 0x0A */ unsigned short buffx;
     /* 0x0C */ unsigned short buffy;
@@ -22,18 +20,18 @@ public:
     /* 0x16 */ unsigned char multi;
     /* 0x17 */ unsigned char shift;
     /* 0x18 */ float length;
-};
+}; /* size 0x1c */
 
-class ccShadowPacketList {  // size 0x10
+class ccShadowPacketList {
 public:
     /* 0x00 */ ccShadowPacketList* next;
     /* 0x04 */ unsigned char alpha;
     /* 0x08 */ sceDmaTag* tags;
     /* 0x0C */ sceDmaTag* tage;
-};
+}; /* size 0x10 */
 typedef char check_size_ccShadowPacketList[sizeof(ccShadowPacketList) == 0x10 ? 1 : -1];
 
-class ccShadowPacket {  // size 0x160
+class ccShadowPacket {
 public:
     /* 0x000 */ ccShadowPacket* next;
     /* 0x010 */ ccLayer layer;
@@ -61,7 +59,7 @@ public:
     void AddPacket(int alpha, void* tag1, void* tag2);
     void SetBuffer(int x, int y, int w, int h);
     static ccShadowPacket* root;
-};
+}; /* size 0x160 */
 typedef char check_size_ccShadowPacket[sizeof(ccShadowPacket) == 0x160 ? 1 : -1];
 
 #endif

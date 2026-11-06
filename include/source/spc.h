@@ -1,4 +1,3 @@
-// Special (non-player) characters joining and leaving (source/spc.cpp).
 #ifndef SPC_H
 #define SPC_H
 

@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\source\enemyU.cpp
-// Enemy type U (seven types, eight weapon sets): a ccEnemy with weapon trails and
-// dust; type x1 circles and bobs while it waits.
-
 #include "include_asm.h"
 #include "math.h"
 #include "source/enesub.h"
@@ -11,7 +7,7 @@
 #include "source/enemy.h"
 #include "system/libccs2.h"
 
-class ccEnemyU : public ccEnemy {  // size 0x350
+class ccEnemyU : public ccEnemy {
 public:
     /* 0x340 */ ccEnemyWeaponCtrl* wc;
     /* 0x344 */ ccEnemyDustCtrl* dc;
@@ -22,128 +18,64 @@ public:
     void moveEU();
     void exclusive();
     void note(ccAnmNote* note);
-};
+}; /* size 0x350 */
 typedef char check_size_ccEnemyU[sizeof(ccEnemyU) == 0x350 ? 1 : -1];
 
 char eux1AnmTbl[11][30] = {
-    "ANM_eux1atc0",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "ANM_eux1nut0",
-    "ANM_eux1nut0",
-    "ANM_eux1dmg0",
-    "ANM_eux1dmg0",
-    "ANM_eux1dwn0",
+    "ANM_eux1atc0", "", "", "", "", "", "ANM_eux1nut0", "ANM_eux1nut0", "ANM_eux1dmg0", "ANM_eux1dmg0", "ANM_eux1dwn0",
 };
 
 char eus1AnmTbl[11][30] = {
-    "ANM_eus1atc0",
-    "ANM_eus1atc1",
-    "",
-    "",
-    "ANM_eus1ski0",
-    "",
-    "ANM_eus1nut0",
-    "ANM_eus1mov0",
-    "ANM_eus1dmg0",
-    "ANM_eus1dmg1",
-    "ANM_eus1dwn0",
+    "ANM_eus1atc0", "ANM_eus1atc1", "", "", "ANM_eus1ski0", "", "ANM_eus1nut0", "ANM_eus1mov0", "ANM_eus1dmg0", "ANM_eus1dmg1", "ANM_eus1dwn0",
 };
 
 char euz1AnmTbl[11][30] = {
-    "ANM_euz1atc0",
-    "ANM_euz1atc1",
-    "ANM_euz1mag0",
-    "ANM_euz1mag0",
-    "",
-    "",
-    "ANM_euz1nut0",
-    "ANM_euz1mov0",
-    "ANM_euz1dmg0",
-    "ANM_euz1dmg1",
-    "ANM_euz1dwn0",
+    "ANM_euz1atc0", "ANM_euz1atc1", "ANM_euz1mag0", "ANM_euz1mag0", "", "", "ANM_euz1nut0", "ANM_euz1mov0", "ANM_euz1dmg0", "ANM_euz1dmg1", "ANM_euz1dwn0",
 };
 
 char eud1AnmTbl[11][30] = {
-    "ANM_eud1atc0",
-    "ANM_eud1atc1",
-    "ANM_eud1mag0",
-    "ANM_eud1mag0",
-    "",
-    "",
-    "ANM_eud1nut0",
-    "ANM_eud1mov0",
-    "ANM_eud1dmg0",
-    "ANM_eud1dmg1",
-    "ANM_eud1dwn0",
+    "ANM_eud1atc0", "ANM_eud1atc1", "ANM_eud1mag0", "ANM_eud1mag0", "", "", "ANM_eud1nut0", "ANM_eud1mov0", "ANM_eud1dmg0", "ANM_eud1dmg1", "ANM_eud1dwn0",
 };
 
 char eug1AnmTbl[11][30] = {
-    "ANM_eug1atc0",
-    "ANM_eug1atc1",
-    "",
-    "",
-    "ANM_eug1ski0",
-    "ANM_eug1ski2",
-    "ANM_eug1nut0",
-    "ANM_eug1mov0",
-    "ANM_eug1dmg0",
-    "ANM_eug1dmg1",
-    "ANM_eug1dwn0",
+    "ANM_eug1atc0", "ANM_eug1atc1", "", "", "ANM_eug1ski0", "ANM_eug1ski2", "ANM_eug1nut0", "ANM_eug1mov0", "ANM_eug1dmg0", "ANM_eug1dmg1", "ANM_eug1dwn0",
 };
 
 char eugaAnmTbl[11][30] = {
-    "ANM_eugaatc0",
-    "ANM_eugaatc1",
-    "",
-    "",
-    "ANM_eugaski0",
-    "ANM_eugaski1",
-    "ANM_euganut0",
-    "ANM_eugamov0",
-    "ANM_eugadmg0",
-    "ANM_eugadmg1",
-    "ANM_eugadwn0",
+    "ANM_eugaatc0", "ANM_eugaatc1", "", "", "ANM_eugaski0", "ANM_eugaski1", "ANM_euganut0", "ANM_eugamov0", "ANM_eugadmg0", "ANM_eugadmg1", "ANM_eugadwn0",
 };
 
 char eugzAnmTbl[11][30] = {
-    "ANM_eugzatc0",
-    "ANM_eugzatc1",
-    "ANM_eugzmag0",
-    "ANM_eugzmag0",
-    "ANM_eugzski0",
-    "ANM_eugzski1",
-    "ANM_eugznut0",
-    "ANM_eugzmov0",
-    "ANM_eugzdmg0",
-    "ANM_eugzdmg1",
-    "ANM_eugzdwn0",
+    "ANM_eugzatc0", "ANM_eugzatc1", "ANM_eugzmag0", "ANM_eugzmag0", "ANM_eugzski0", "ANM_eugzski1",
+    "ANM_eugznut0", "ANM_eugzmov0", "ANM_eugzdmg0", "ANM_eugzdmg1", "ANM_eugzdwn0",
 };
 
 char euc1AnmTbl[11][30] = {
-    "ANM_euc1atc0",
-    "ANM_euc1atc1",
-    "ANM_euc1mag0",
-    "ANM_euc1mag0",
-    "",
-    "",
-    "ANM_euc1nut0",
-    "ANM_euc1mov0",
-    "ANM_euc1dmg0",
-    "ANM_euc1dmg1",
-    "ANM_euc1dwn0",
+    "ANM_euc1atc0", "ANM_euc1atc1", "ANM_euc1mag0", "ANM_euc1mag0", "", "", "ANM_euc1nut0", "ANM_euc1mov0", "ANM_euc1dmg0", "ANM_euc1dmg1", "ANM_euc1dwn0",
 };
 
-// Not in the debug info.
 static ccEnemyWpInfo eux1WpInfo[1] = {
-    { "", "OBJ_eux1bdy1", 0x1992, 1.0f, 0.0f, 0, 1, 1, { { 0.0f, -50.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f } } },
+    { "",
+      "OBJ_eux1bdy1",
+      0x1992,
+      1.0f,
+      0.0f,
+      0,
+      1,
+      1,
+      { { 0.0f, -50.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f } } },
 };
 
 static ccEnemyWpInfo eus1WpInfo[1] = {
-    { "", "OBJ_t0 r hand", 0x19D6, 0.5f, -1.0f, 2, 12, 4, { { 25.0f, 0.0f, 15.0f, 1.0f }, { 25.0f, 0.0f, 50.0f, 1.0f }, { 25.0f, 0.0f, 75.0f, 1.0f }, { 15.0f, 0.0f, 90.0f, 1.0f } } },
+    { "",
+      "OBJ_t0 r hand",
+      0x19D6,
+      0.5f,
+      -1.0f,
+      2,
+      12,
+      4,
+      { { 25.0f, 0.0f, 15.0f, 1.0f }, { 25.0f, 0.0f, 50.0f, 1.0f }, { 25.0f, 0.0f, 75.0f, 1.0f }, { 15.0f, 0.0f, 90.0f, 1.0f } } },
 };
 
 static ccEnemyWpInfo euz1WpInfo[1] = {
@@ -151,14 +83,38 @@ static ccEnemyWpInfo euz1WpInfo[1] = {
 };
 
 static ccEnemyWpInfo eud1WpInfo[3] = {
-    { "", "OBJ_eud1swol", 0xD6, 1.0f, -1.0f, 2, 12, 4, { { 15.0f, -75.0f, 0.0f, 1.0f }, { 15.0f, -150.0f, 0.0f, 1.0f }, { 15.0f, -230.0f, 0.0f, 1.0f }, { 0.0f, -265.0f, 0.0f, 1.0f } } },
+    { "",
+      "OBJ_eud1swol",
+      0xD6,
+      1.0f,
+      -1.0f,
+      2,
+      12,
+      4,
+      { { 15.0f, -75.0f, 0.0f, 1.0f }, { 15.0f, -150.0f, 0.0f, 1.0f }, { 15.0f, -230.0f, 0.0f, 1.0f }, { 0.0f, -265.0f, 0.0f, 1.0f } } },
     { "", "OBJ_t0 r toe0", 0x112, 1.0f, 0.0f, 0, 1, 1, { { 20.0f, 0.0f, 0.0f, 1.0f } } },
     { "", "OBJ_t0 head", 0x612, 1.0f, 0.0f, 0, 1, 1, { { 50.0f, -30.0f, 0.0f, 1.0f } } },
 };
 
 static ccEnemyWpInfo eug1WpInfo[3] = {
-    { "", "OBJ_t0 l hand", 0x18D6, 1.5f, 0.0f, 2, 16, 4, { { 0.0f, 0.0f, 0.0f, 1.0f }, { 132.0f, -55.0f, 0.0f, 1.0f }, { 210.0f, -70.0f, 0.0f, 1.0f }, { 310.0f, -120.0f, 0.0f, 1.0f } } },
-    { "", "OBJ_t0 r hand", 0x18D6, 1.5f, 0.0f, 2, 16, 4, { { 0.0f, 0.0f, 0.0f, 1.0f }, { 132.0f, -55.0f, 0.0f, 1.0f }, { 210.0f, -70.0f, 0.0f, 1.0f }, { 310.0f, -120.0f, 0.0f, 1.0f } } },
+    { "",
+      "OBJ_t0 l hand",
+      0x18D6,
+      1.5f,
+      0.0f,
+      2,
+      16,
+      4,
+      { { 0.0f, 0.0f, 0.0f, 1.0f }, { 132.0f, -55.0f, 0.0f, 1.0f }, { 210.0f, -70.0f, 0.0f, 1.0f }, { 310.0f, -120.0f, 0.0f, 1.0f } } },
+    { "",
+      "OBJ_t0 r hand",
+      0x18D6,
+      1.5f,
+      0.0f,
+      2,
+      16,
+      4,
+      { { 0.0f, 0.0f, 0.0f, 1.0f }, { 132.0f, -55.0f, 0.0f, 1.0f }, { 210.0f, -70.0f, 0.0f, 1.0f }, { 310.0f, -120.0f, 0.0f, 1.0f } } },
     { "", "OBJ_t0 r toe0", 0x1992, 1.0f, 0.0f, 0, 1, 1, { { 50.0f, 0.0f, 0.0f, 1.0f } } },
 };
 
@@ -166,14 +122,54 @@ static ccEnemyWpInfo eugaWpInfo[4] = {
     { "", "OBJ_t0 l hand", 0x1992, 1.2f, 0.0f, 0, 1, 1, { { 160.0f, 0.0f, 0.0f, 1.0f } } },
     { "", "OBJ_t0 r hand", 0x1992, 1.2f, 0.0f, 0, 1, 1, { { 160.0f, 0.0f, 0.0f, 1.0f } } },
     { "", "OBJ_t0 r toe0", 0x1992, 1.0f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, 0.0f, 1.0f } } },
-    { "", "OBJ_t0 r foot", 0x1056, 1.5f, 0.0f, 2, 16, 4, { { -100.0f, -50.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f }, { 50.0f, 50.0f, 0.0f, 1.0f }, { 100.0f, 100.0f, 0.0f, 1.0f } } },
+    { "",
+      "OBJ_t0 r foot",
+      0x1056,
+      1.5f,
+      0.0f,
+      2,
+      16,
+      4,
+      { { -100.0f, -50.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f }, { 50.0f, 50.0f, 0.0f, 1.0f }, { 100.0f, 100.0f, 0.0f, 1.0f } } },
 };
 
 static ccEnemyWpInfo eugzWpInfo[6] = {
-    { "", "OBJ_t0 l forearm", 0xED6, 2.0f, 0.0f, 2, 12, 4, { { 255.0f, 0.0f, -50.0f, 1.0f }, { 320.0f, 0.0f, -40.0f, 1.0f }, { 390.0f, 0.0f, -30.0f, 1.0f }, { 460.0f, 0.0f, 0.0f, 1.0f } } },
-    { "", "OBJ_t0 l2 forearm", 0xED6, 2.0f, 0.0f, 2, 12, 4, { { 255.0f, -50.0f, 0.0f, 1.0f }, { 320.0f, -40.0f, 0.0f, 1.0f }, { 390.0f, -30.0f, 0.0f, 1.0f }, { 460.0f, 0.0f, 0.0f, 1.0f } } },
-    { "", "OBJ_t0 r forearm", 0xED6, 2.0f, 0.0f, 2, 12, 4, { { 255.0f, 0.0f, 50.0f, 1.0f }, { 320.0f, 0.0f, 40.0f, 1.0f }, { 390.0f, 0.0f, 30.0f, 1.0f }, { 460.0f, 0.0f, 0.0f, 1.0f } } },
-    { "", "OBJ_t0 r2 forearm", 0xED6, 2.0f, 0.0f, 2, 12, 4, { { 255.0f, -50.0f, 0.0f, 1.0f }, { 320.0f, -40.0f, 0.0f, 1.0f }, { 390.0f, -30.0f, 0.0f, 1.0f }, { 460.0f, 0.0f, 0.0f, 1.0f } } },
+    { "",
+      "OBJ_t0 l forearm",
+      0xED6,
+      2.0f,
+      0.0f,
+      2,
+      12,
+      4,
+      { { 255.0f, 0.0f, -50.0f, 1.0f }, { 320.0f, 0.0f, -40.0f, 1.0f }, { 390.0f, 0.0f, -30.0f, 1.0f }, { 460.0f, 0.0f, 0.0f, 1.0f } } },
+    { "",
+      "OBJ_t0 l2 forearm",
+      0xED6,
+      2.0f,
+      0.0f,
+      2,
+      12,
+      4,
+      { { 255.0f, -50.0f, 0.0f, 1.0f }, { 320.0f, -40.0f, 0.0f, 1.0f }, { 390.0f, -30.0f, 0.0f, 1.0f }, { 460.0f, 0.0f, 0.0f, 1.0f } } },
+    { "",
+      "OBJ_t0 r forearm",
+      0xED6,
+      2.0f,
+      0.0f,
+      2,
+      12,
+      4,
+      { { 255.0f, 0.0f, 50.0f, 1.0f }, { 320.0f, 0.0f, 40.0f, 1.0f }, { 390.0f, 0.0f, 30.0f, 1.0f }, { 460.0f, 0.0f, 0.0f, 1.0f } } },
+    { "",
+      "OBJ_t0 r2 forearm",
+      0xED6,
+      2.0f,
+      0.0f,
+      2,
+      12,
+      4,
+      { { 255.0f, -50.0f, 0.0f, 1.0f }, { 320.0f, -40.0f, 0.0f, 1.0f }, { 390.0f, -30.0f, 0.0f, 1.0f }, { 460.0f, 0.0f, 0.0f, 1.0f } } },
     { "", "OBJ_t0 l toe0", 0x1992, 1.0f, 0.0f, 0, 1, 1, { { 50.0f, 0.0f, 0.0f, 1.0f } } },
     { "", "OBJ_t0 r toe0", 0x1992, 1.0f, 0.0f, 0, 1, 1, { { 50.0f, 0.0f, 0.0f, 1.0f } } },
 };
@@ -206,12 +202,9 @@ static ccEnemyDustInfo eug1DustInfo[3] = {
 };
 
 static ccEnemyDustInfo eugzDustInfo[7] = {
-    { 10, 8, 30, 8, 56, 72, 4.0f, 0.0f, { 0.0f, 0.0f, 0.0f, 1.0f } },
-    { 5, 8, 20, 8, 26, 34, 3.0f, 0.0f, { -60.0f, -200.0f, 0.0f, 1.0f } },
-    { 5, 8, 20, 8, 39, 48, 3.0f, 0.0f, { -60.0f, -200.0f, 0.0f, 1.0f } },
-    { 5, 8, 20, 4, 106, 114, 4.0f, 0.0f, { -80.0f, -270.0f, 0.0f, 1.0f } },
-    { 5, 8, 20, 4, 106, 114, 4.0f, 0.0f, { 80.0f, -270.0f, 0.0f, 1.0f } },
-    { 7, 6, 30, 0, 0, 60, 3.0f, 10.0f, { 80.0f, -140.0f, 0.0f, 1.0f } },
+    { 10, 8, 30, 8, 56, 72, 4.0f, 0.0f, { 0.0f, 0.0f, 0.0f, 1.0f } },       { 5, 8, 20, 8, 26, 34, 3.0f, 0.0f, { -60.0f, -200.0f, 0.0f, 1.0f } },
+    { 5, 8, 20, 8, 39, 48, 3.0f, 0.0f, { -60.0f, -200.0f, 0.0f, 1.0f } },   { 5, 8, 20, 4, 106, 114, 4.0f, 0.0f, { -80.0f, -270.0f, 0.0f, 1.0f } },
+    { 5, 8, 20, 4, 106, 114, 4.0f, 0.0f, { 80.0f, -270.0f, 0.0f, 1.0f } },  { 7, 6, 30, 0, 0, 60, 3.0f, 10.0f, { 80.0f, -140.0f, 0.0f, 1.0f } },
     { 7, 6, 30, 0, 60, 120, 3.0f, 10.0f, { -80.0f, -140.0f, 0.0f, 1.0f } },
 };
 
@@ -386,7 +379,8 @@ void ccEnemyU::action()
     case 6:
         if (actCnt == 0) {
             atkCnt = 0;
-        } else {
+        }
+        else {
             atkCnt++;
             if (anmFlag) {
                 actionFlag = 1;
@@ -413,13 +407,13 @@ void ccEnemyU::action()
     moveEU();
     if (anmNum == 7) {
         moveFlag = 1;
-    } else {
+    }
+    else {
         moveFlag = 0;
     }
 }
 
-// The knobs (declarations that produce no code) fix the float arguments' load
-// order: mwcc's stale "contains a call" bytes (compiler decomp round 13).
+// FAKEMATCH: provisional declarations alter MWCC literal ordering.
 void ccEnemyU::moveEU()
 {
     int* ldircP;
@@ -442,9 +436,22 @@ void ccEnemyU::moveEU()
     switch (actNum) {
     case 0:
         if (targetFlag) {
-            struct zzS9_0 { int a; }; struct zzS9_1 { int a; }; actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
-        } else {
-            enum { zzE8_0 = 1 }; struct zzS8_1 { int a; }; ccSetDist(&speed, 0.0f, 0.3f);
+            struct zzS9_0 {
+                int a;
+            };
+            struct zzS9_1 {
+                int a;
+            };
+            actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
+        }
+        else {
+            enum {
+                zzE8_0 = 1
+            };
+            struct zzS8_1 {
+                int a;
+            };
+            ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
     case 2:
@@ -458,19 +465,47 @@ void ccEnemyU::moveEU()
             break;
         case 2:
         case 3:
-            enum { zzE7_0 = 1 }; enum { zzE7_1 = 1 }; enum { zzE7_2 = 1 }; actFollow(targetDirc, 0.02f, 0.5f * maxSpd, 0.03f, 0.8f);
+            enum {
+                zzE7_0 = 1
+            };
+            enum {
+                zzE7_1 = 1
+            };
+            enum {
+                zzE7_2 = 1
+            };
+            actFollow(targetDirc, 0.02f, 0.5f * maxSpd, 0.03f, 0.8f);
             break;
         case 4:
         case 5:
         case 6:
-            enum { zzE6_0 = 1 }; enum { zzE6_1 = 1 }; enum { zzE6_2 = 1 }; struct zzS6_3 { int a; }; struct zzS6_4 { int a; }; struct zzS6_5 { int a; }; actFollow(targetDirc, 0.005f, 0.5f * maxSpd, 0.03f, 0.6f);
+            enum {
+                zzE6_0 = 1
+            };
+            enum {
+                zzE6_1 = 1
+            };
+            enum {
+                zzE6_2 = 1
+            };
+            struct zzS6_3 {
+                int a;
+            };
+            struct zzS6_4 {
+                int a;
+            };
+            struct zzS6_5 {
+                int a;
+            };
+            actFollow(targetDirc, 0.005f, 0.5f * maxSpd, 0.03f, 0.6f);
             break;
         }
         ccSetRad(&dirc[2], mdirc[2], 0.05f);
         break;
     case 3:
         if (targetFlag) {
-            typedef int zzT5_0; actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.0f);
+            typedef int zzT5_0;
+            actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.0f);
         }
         break;
     case 1:
@@ -498,7 +533,8 @@ void ccEnemyU::moveEU()
                     actEscape(le, ls);
                     if (mdirc[2] > lmd) {
                         lrd = 1.0f;
-                    } else {
+                    }
+                    else {
                         lrd = -1.0f;
                     }
                     mdirc[2] = lmd;
@@ -508,11 +544,12 @@ void ccEnemyU::moveEU()
                     if (ldo < 0.0f) {
                         ldo *= -1.0f;
                     }
-                    // A statement of its own: the game multiplies before loading mdirc[2].
+
                     ldo *= lrd;
                     mdirc[2] = ccPiLimit(mdirc[2] + ldo);
                 }
-            } else {
+            }
+            else {
                 le = 1;
                 ls = 0.8f;
             }
@@ -521,12 +558,22 @@ void ccEnemyU::moveEU()
         }
         break;
     case 4:
-        typedef int zzT4_0; actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
+        typedef int zzT4_0;
+        actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
         if (targetFlag) {
-            {} struct zzS3_0 { int a; }; struct zzS3_1 { int a; }; actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
-        } else {
+            {
+            }
+            struct zzS3_0 {
+                int a;
+            };
+            struct zzS3_1 {
+                int a;
+            };
+            actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
+        }
+        else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
@@ -535,17 +582,25 @@ void ccEnemyU::moveEU()
             switch (eneId) {
             case 245:
                 if (atkCnt == 0) {
-                    // Chained: the game loads targetDirc once.
+
                     dirc[2] = mdirc[2] = targetDirc;
                 }
                 if (atkCnt < 32 && targetDist > tParam->atkRangeA) {
-                    typedef int zzT2_0; actFollow(targetDirc, 0.08f, 1.5f * maxSpd, 0.3f, 0.0f);
-                } else {
+                    typedef int zzT2_0;
+                    actFollow(targetDirc, 0.08f, 1.5f * maxSpd, 0.3f, 0.0f);
+                }
+                else {
                     actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
                 }
                 break;
             default:
-                struct zzS1_0 { int a; }; struct zzS1_1 { int a; }; actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
+                struct zzS1_0 {
+                    int a;
+                };
+                struct zzS1_1 {
+                    int a;
+                };
+                actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
                 break;
             }
         }
@@ -554,7 +609,8 @@ void ccEnemyU::moveEU()
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:
-        typedef int zzT0_0; ccSetDist(&speed, 0.0f, 0.5f);
+        typedef int zzT0_0;
+        ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 9:
         break;

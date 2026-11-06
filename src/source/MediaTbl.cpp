@@ -1,6 +1,3 @@
-// D:\usr\RpgUS\prog\source\MediaTbl.cpp
-// The desktop's movie list: one entry per movie stream.
-
 #include "source/namemsg.h"
 #include "source/MediaTbl.h"
 

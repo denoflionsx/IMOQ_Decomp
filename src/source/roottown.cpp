@@ -1,6 +1,3 @@
-// D:\usr\RpgUS\prog\source\roottown.cpp
-// A town map's teardown and position helpers; drawing is done by each town.
-
 #include "source/roottown.h"
 #include "source/sobj.h"
 #include "source/world_man.h"
@@ -9,8 +6,6 @@
 #include "system/sprite.h"
 #include "system/syslayer.h"
 
-// Calling DelGrp through an inline function gives the game's order (lightList[i]
-// loaded before cc3d); the name is ours.
 inline void DelLight(ccLight* light)
 {
     cc3d->lightGrp.DelGrp(light);

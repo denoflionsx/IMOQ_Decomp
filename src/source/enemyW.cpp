@@ -1,13 +1,9 @@
-// D:\usr\RpgUS\prog\source\enemyW.cpp
-// Enemy type W (four variants, x1/w1/p1/i1): a ccEnemy with weapon trails and
-// dust; x1 and w1 bob up and down.
-
 #include "math.h"
 #include "source/calc.h"
 #include "source/enemy.h"
 #include "system/libccs2.h"
 
-class ccEnemyW : public ccEnemy {  // size 0x350
+class ccEnemyW : public ccEnemy {
 public:
     /* 0x340 */ ccEnemyWeaponCtrl* wc;
     /* 0x344 */ ccEnemyDustCtrl* dc;
@@ -17,68 +13,35 @@ public:
     void action();
     void exclusive();
     void note(ccAnmNote* note);
-};
+}; /* size 0x350 */
 typedef char check_size_ccEnemyW[sizeof(ccEnemyW) == 0x350 ? 1 : -1];
 
 char ewx1AnmTbl[11][30] = {
-    "ANM_ewx1atc0",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "ANM_ewx1nut0",
-    "ANM_ewx1nut0",
-    "ANM_ewx1dmg0",
-    "ANM_ewx1dmg0",
-    "ANM_ewx1dwn0",
+    "ANM_ewx1atc0", "", "", "", "", "", "ANM_ewx1nut0", "ANM_ewx1nut0", "ANM_ewx1dmg0", "ANM_ewx1dmg0", "ANM_ewx1dwn0",
 };
 
 char eww1AnmTbl[11][30] = {
-    "ANM_eww1atc0",
-    "",
-    "ANM_eww1mag0",
-    "ANM_eww1mag0",
-    "",
-    "",
-    "ANM_eww1nut0",
-    "ANM_eww1nut0",
-    "ANM_eww1dmg0",
-    "ANM_eww1dmg0",
-    "ANM_eww1dwn0",
+    "ANM_eww1atc0", "", "ANM_eww1mag0", "ANM_eww1mag0", "", "", "ANM_eww1nut0", "ANM_eww1nut0", "ANM_eww1dmg0", "ANM_eww1dmg0", "ANM_eww1dwn0",
 };
 
 char ewp1AnmTbl[11][30] = {
-    "ANM_ewp1atc0",
-    "ANM_ewp1atc1",
-    "ANM_ewp1mag0",
-    "ANM_ewp1mag0",
-    "ANM_ewp1ski0",
-    "",
-    "ANM_ewp1nut0",
-    "ANM_ewp1mov0",
-    "ANM_ewp1dmg0",
-    "ANM_ewp1dmg1",
-    "ANM_ewp1dwn0",
+    "ANM_ewp1atc0", "ANM_ewp1atc1", "ANM_ewp1mag0", "ANM_ewp1mag0", "ANM_ewp1ski0", "", "ANM_ewp1nut0", "ANM_ewp1mov0", "ANM_ewp1dmg0", "ANM_ewp1dmg1", "ANM_ewp1dwn0",
 };
 
 char ewi1AnmTbl[11][30] = {
-    "ANM_ewi1atc0",
-    "ANM_ewi1atc1",
-    "ANM_ewi1mag0",
-    "ANM_ewi1mag0",
-    "",
-    "",
-    "ANM_ewi1nut0",
-    "ANM_ewi1mov0",
-    "ANM_ewi1dmg0",
-    "ANM_ewi1dmg1",
-    "ANM_ewi1dwn0",
+    "ANM_ewi1atc0", "ANM_ewi1atc1", "ANM_ewi1mag0", "ANM_ewi1mag0", "", "", "ANM_ewi1nut0", "ANM_ewi1mov0", "ANM_ewi1dmg0", "ANM_ewi1dmg1", "ANM_ewi1dwn0",
 };
 
-// Not in the debug info.
 static ccEnemyWpInfo ewx1WpInfo[1] = {
-    { "", "OBJ_ewx1bod1", 0x1992, 1.0f, 0.0f, 0, 1, 1, { { -200.0f, 30.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f } } },
+    { "",
+      "OBJ_ewx1bod1",
+      0x1992,
+      1.0f,
+      0.0f,
+      0,
+      1,
+      1,
+      { { -200.0f, 30.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f } } },
 };
 
 static ccEnemyWpInfo eww1WpInfo[1] = {
@@ -86,13 +49,45 @@ static ccEnemyWpInfo eww1WpInfo[1] = {
 };
 
 static ccEnemyWpInfo ewp1WpInfo[2] = {
-    { "", "OBJ_t0 l hand", 0x1FDE, 1.0f, -1.0f, 4, 12, 4, { { 72.0f, 10.0f, -55.0f, 1.0f }, { 68.0f, 10.0f, -88.0f, 1.0f }, { 65.0f, 10.0f, -180.0f, 1.0f }, { 50.0f, 10.0f, -210.0f, 1.0f } } },
-    { "", "OBJ_t0 r hand", 0x1FDE, 1.0f, -1.0f, 4, 12, 4, { { 72.0f, 10.0f, 55.0f, 1.0f }, { 68.0f, 10.0f, 88.0f, 1.0f }, { 65.0f, 10.0f, 180.0f, 1.0f }, { 50.0f, 10.0f, 210.0f, 1.0f } } },
+    { "",
+      "OBJ_t0 l hand",
+      0x1FDE,
+      1.0f,
+      -1.0f,
+      4,
+      12,
+      4,
+      { { 72.0f, 10.0f, -55.0f, 1.0f }, { 68.0f, 10.0f, -88.0f, 1.0f }, { 65.0f, 10.0f, -180.0f, 1.0f }, { 50.0f, 10.0f, -210.0f, 1.0f } } },
+    { "",
+      "OBJ_t0 r hand",
+      0x1FDE,
+      1.0f,
+      -1.0f,
+      4,
+      12,
+      4,
+      { { 72.0f, 10.0f, 55.0f, 1.0f }, { 68.0f, 10.0f, 88.0f, 1.0f }, { 65.0f, 10.0f, 180.0f, 1.0f }, { 50.0f, 10.0f, 210.0f, 1.0f } } },
 };
 
 static ccEnemyWpInfo ewi1WpInfo[2] = {
-    { "", "OBJ_ewi1swo0", 0x19D6, 1.0f, -1.0f, 3, 12, 4, { { 0.0f, -30.0f, -10.0f, 1.0f }, { 0.0f, -110.0f, -20.0f, 1.0f }, { 0.0f, -200.0f, -65.0f, 1.0f }, { 0.0f, -285.0f, -10.0f, 1.0f } } },
-    { "", "OBJ_ewi1swo0", 0x63E, 1.0f, -1.0f, 8, 12, 4, { { 0.0f, -285.0f, 100.0f, 1.0f }, { 0.0f, -200.0f, -65.0f, 1.0f }, { 0.0f, -30.0f, -10.0f, 1.0f }, { 0.0f, -110.0f, -20.0f, 1.0f } } },
+    { "",
+      "OBJ_ewi1swo0",
+      0x19D6,
+      1.0f,
+      -1.0f,
+      3,
+      12,
+      4,
+      { { 0.0f, -30.0f, -10.0f, 1.0f }, { 0.0f, -110.0f, -20.0f, 1.0f }, { 0.0f, -200.0f, -65.0f, 1.0f }, { 0.0f, -285.0f, -10.0f, 1.0f } } },
+    { "",
+      "OBJ_ewi1swo0",
+      0x63E,
+      1.0f,
+      -1.0f,
+      8,
+      12,
+      4,
+      { { 0.0f, -285.0f, 100.0f, 1.0f }, { 0.0f, -200.0f, -65.0f, 1.0f }, { 0.0f, -30.0f, -10.0f, 1.0f }, { 0.0f, -110.0f, -20.0f, 1.0f } } },
 };
 
 static ccEnemyDustInfo ewp1DustInfo[1] = {
@@ -189,10 +184,7 @@ void ccEnemyW::think()
     defaultThink();
 }
 
-// The unused declarations on the call lines produce no code or debug info.
-// They move the float constants' parser nodes so that each one keeps the stale
-// "contains a call" byte that gives the game's load order (compiler decomp,
-// answers round 11). Checked natively and in both of wibo's heap layouts.
+// FAKEMATCH: provisional declarations alter MWCC literal ordering.
 void ccEnemyW::action()
 {
     switch (actNum) {
@@ -202,8 +194,10 @@ void ccEnemyW::action()
         }
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
-        } else {
-            typedef int zzT6_0; ccSetDist(&speed, 0.0f, 0.3f);
+        }
+        else {
+            typedef int zzT6_0;
+            ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
     case 2:
@@ -213,7 +207,31 @@ void ccEnemyW::action()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 3.1415927f);
         }
-        enum { zzE5_0 = 1 }; enum { zzE5_1 = 1 }; enum { zzE5_2 = 1 }; enum { zzE5_3 = 1 }; enum { zzE5_4 = 1 }; enum { zzE5_5 = 1 }; struct zzS5_6 { int a; }; struct zzS5_7 { int a; }; actFollow(targetDirc, 0.004f, 0.5f * maxSpd, 0.06f, 1.0f);
+        enum {
+            zzE5_0 = 1
+        };
+        enum {
+            zzE5_1 = 1
+        };
+        enum {
+            zzE5_2 = 1
+        };
+        enum {
+            zzE5_3 = 1
+        };
+        enum {
+            zzE5_4 = 1
+        };
+        enum {
+            zzE5_5 = 1
+        };
+        struct zzS5_6 {
+            int a;
+        };
+        struct zzS5_7 {
+            int a;
+        };
+        actFollow(targetDirc, 0.004f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
         if (actCnt == 0) {
@@ -236,19 +254,24 @@ void ccEnemyW::action()
         if (actCnt == 0) {
             anmNum = 7;
         }
-        typedef int zzT4_0; typedef int zzT4_1; actFollow(baseDirc, 0.06f, 0.8f * maxSpd, 0.1f, 1.0f);
+        typedef int zzT4_0;
+        typedef int zzT4_1;
+        actFollow(baseDirc, 0.06f, 0.8f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
         if (targetFlag) {
-            typedef int zzT3_0; actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
-        } else {
+            typedef int zzT3_0;
+            actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
+        }
+        else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
     case 6:
         if (actCnt == 0) {
             atkCnt = 0;
-        } else {
+        }
+        else {
             atkCnt++;
             if (anmFlag) {
                 actionFlag = 1;
@@ -259,9 +282,41 @@ void ccEnemyW::action()
             case 0:
             case 1:
                 if (atkNum == 0) {
-                    enum { zzE2_0 = 1 }; enum { zzE2_1 = 1 }; enum { zzE2_2 = 1 }; enum { zzE2_3 = 1 }; enum { zzE2_4 = 1 }; {} struct zzS2_5 { int a; }; struct zzS2_6 { int a; }; actFollow(targetDirc, 0.08f, 1.2f * maxSpd, 0.2f, 1.0f);
-                } else {
-                    enum { zzE1_0 = 1 }; {} struct zzS1_1 { int a; }; actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
+                    enum {
+                        zzE2_0 = 1
+                    };
+                    enum {
+                        zzE2_1 = 1
+                    };
+                    enum {
+                        zzE2_2 = 1
+                    };
+                    enum {
+                        zzE2_3 = 1
+                    };
+                    enum {
+                        zzE2_4 = 1
+                    };
+                    {
+                    }
+                    struct zzS2_5 {
+                        int a;
+                    };
+                    struct zzS2_6 {
+                        int a;
+                    };
+                    actFollow(targetDirc, 0.08f, 1.2f * maxSpd, 0.2f, 1.0f);
+                }
+                else {
+                    enum {
+                        zzE1_0 = 1
+                    };
+                    {
+                    }
+                    struct zzS1_1 {
+                        int a;
+                    };
+                    actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
                 }
                 break;
             default:
@@ -300,7 +355,14 @@ void ccEnemyW::action()
             break;
         case 8:
         case 9:
-            struct zzS0_0 { int a; }; struct zzS0_1 { int a; }; typedef int zzT0_2; ccSetDist(&zoffs, 0.0f, 0.1f);
+            struct zzS0_0 {
+                int a;
+            };
+            struct zzS0_1 {
+                int a;
+            };
+            typedef int zzT0_2;
+            ccSetDist(&zoffs, 0.0f, 0.1f);
             break;
         default:
             radCnt = DEG2RAD(RAD2DEG(radCnt) + 584);
@@ -311,7 +373,8 @@ void ccEnemyW::action()
     }
     if (anmNum == 7) {
         moveFlag = 1;
-    } else {
+    }
+    else {
         moveFlag = 0;
     }
 }

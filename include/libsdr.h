@@ -1,4 +1,3 @@
-/* Sound remote calls from the PS2 SDK's sdrdrv.h (only what the game uses). */
 #ifndef LIBSDR_H
 #define LIBSDR_H
 

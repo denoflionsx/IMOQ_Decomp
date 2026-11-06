@@ -1,0 +1,117 @@
+# Source units, section order, and padding. Edit this file directly.
+name: DESKTOP.PRG overlay (.hack//Infection USA)
+sha1: 38da67f54554e94fdf02138ddc1b7a3de352e482
+options:
+  basename: DESKTOP.PRG
+  target_path: iso/DESKTOP.PRG
+  elf_path: build/DESKTOP.PRG.elf
+  base_path: ../..
+  platform: ps2
+  compiler: MWCCPS2
+  generate_asm_macros_files: false
+  asm_path: asm/desktop
+  asset_path: assets/desktop
+  src_path: src
+  build_path: build
+  ld_script_path: build/DESKTOP.PRG.ld
+  symbol_addrs_path: [config/desktop/desktop.symbol_addrs.txt, config/main.symbol_addrs.txt, config/undefined_syms.txt]
+  undefined_funcs_auto_path: build/undefined_funcs_auto_desktop.txt
+  undefined_syms_auto_path: build/undefined_syms_auto_desktop.txt
+  global_vram_start: 0x100000
+  gp_value: 0x37faf0
+  ld_bss_is_noload: true
+  emit_subalign: false
+  ld_align_section_vram_end: false
+  ld_align_segment_vram_end: false
+  find_file_boundaries: false
+  section_order: [.text, .data, .rodata, .init, .vtables, .sdata, .sbss, .bss]
+  symbol_name_format: $VRAM
+  string_encoding: ASCII
+  rodata_string_guesser_level: 0x2
+  data_string_guesser_level: 0x2
+  asm_function_macro: glabel
+  asm_jtbl_label_macro: jlabel
+  asm_data_macro: dlabel
+  asm_end_label: endlabel
+  generated_s_preamble: .set noreorder
+  make_full_disasm_for_code: true
+  disassemble_all: true
+  do_c_func_detection: false
+  migrate_rodata_to_functions: false
+  auto_link_sections: []
+  ld_legacy_generation: true
+  o_path: .
+segments:
+- name: desktop
+  type: code
+  start: 0x0
+  vram: 0x400800
+  align: 0x1
+  bss_size: 0x380
+  subsegments:
+  - [0x0, textbin, header]
+  - [0x40, asm, source/desktop]
+  - [0x200, asm, source/desktopMode]
+  - [0x3440, asm, source/acces]
+  - [0x4f00, asm, source/audio]
+  - [0x7b50, asm, source/mailer]
+  - [0xc9d0, asm, source/webnews]
+  - [0xe5e0, asm, source/savedata]
+  - [0x11c10, asm, source/stfroll]
+  - [0x13b10, asm, source/NameEntry]
+  - [0x1ae00, data, source/MediaTbl]
+  - [0x1b280, data, source/desktop]
+  - [0x1b2d0, data, source/desktopMode]
+  - [0x1b310, data, source/acces]
+  - [0x1b380, data, source/audio]
+  - [0x1b3d0, data, source/mailer]
+  - [0x1b410, data, source/webnews]
+  - [0x1b450, data, source/savedata]
+  - [0x1b490, data, source/htmltbl]
+  - [0x1c0d0, data, source/mailtbl]
+  - [0x23380, data, source/mailtblp]
+  - [0x2a630, data, source/walltbl]
+  - [0x2aeb0, data, source/wavetbl]
+  - [0x2b3d0, data, source/stfroll]
+  - [0x2b400, data, source/srdata]
+  - [0x2be60, data, source/NameEntry]
+  - [0x2bf20, data, source/NameCodeTbl]
+  - [0x2c100, rodata, source/MediaTbl]
+  - [0x2d470, rodata, source/desktop]
+  - [0x2d710, rodata, source/desktopMode]
+  - [0x2de30, rodata, source/acces]
+  - [0x2e240, rodata, source/audio]
+  - [0x2e5e0, rodata, source/mailer]
+  - [0x2eb30, rodata, source/webnews]
+  - [0x2edf8, rodata, source/savedata]
+  - [0x2f1c0, rodata, source/htmltbl]
+  - [0x30a50, rodata, source/mailtbl]
+  - [0x46b88, rodata, source/mailtblp]
+  - [0x5c720, rodata, source/walltbl]
+  - [0x5dd70, rodata, source/wavetbl]
+  - [0x5e718, rodata, source/stfroll]
+  - [0x5e770, rodata, source/srdata]
+  - [0x60498, rodata, source/NameEntry]
+  - [0x60b80, rodata, source/NameCodeTbl]
+  - {start: 0x60e00, type: asm, name: source/MediaTbl.sinit, linker_section: .init, linker_section_order: .init}
+  - {start: 0x60eb0, type: asm, name: source/desktop.sinit, linker_section: .init, linker_section_order: .init}
+  - {start: 0x60f60, type: asm, name: source/desktopMode.sinit, linker_section: .init, linker_section_order: .init}
+  - {start: 0x61010, type: asm, name: source/acces.sinit, linker_section: .init, linker_section_order: .init}
+  - {start: 0x610c0, type: asm, name: source/audio.sinit, linker_section: .init, linker_section_order: .init}
+  - {start: 0x61170, type: asm, name: source/mailer.sinit, linker_section: .init, linker_section_order: .init}
+  - {start: 0x61220, type: asm, name: source/webnews.sinit, linker_section: .init, linker_section_order: .init}
+  - {start: 0x612d0, type: asm, name: source/savedata.sinit, linker_section: .init, linker_section_order: .init}
+  - {start: 0x61380, type: asm, name: source/htmltbl.sinit, linker_section: .init, linker_section_order: .init}
+  - {start: 0x61430, type: asm, name: source/mailtbl.sinit, linker_section: .init, linker_section_order: .init}
+  - {start: 0x65490, type: asm, name: source/mailtblp.sinit, linker_section: .init, linker_section_order: .init}
+  - {start: 0x694f0, type: asm, name: source/walltbl.sinit, linker_section: .init, linker_section_order: .init}
+  - {start: 0x695b0, type: asm, name: source/wavetbl.sinit, linker_section: .init, linker_section_order: .init}
+  - {start: 0x69660, type: asm, name: source/NameEntry.sinit, linker_section: .init, linker_section_order: .init}
+  - {start: 0x69710, type: asm, name: source/NameCodeTbl.sinit, linker_section: .init, linker_section_order: .init}
+  - [0x697c0, data, static_init]
+  - {start: 0x69800, type: bss, vram: 0x46a000, name: source/acces}
+  - {start: 0x69800, type: bss, vram: 0x46a050, name: source/audio}
+  - {start: 0x69800, type: bss, vram: 0x46a140, name: source/mailer}
+  - {start: 0x69800, type: bss, vram: 0x46a1f0, name: source/webnews}
+  - {start: 0x69800, type: bss, vram: 0x46a238, name: source/savedata}
+- [0x69800]

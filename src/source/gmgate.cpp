@@ -1,6 +1,3 @@
-// D:\usr\RpgUS\prog\source\gmgate.cpp
-// The chaos gate: a town gimmick that opens and closes when touched.
-
 #include "libvu0.h"
 #include "math.h"
 #include "source/calc.h"
@@ -164,7 +161,8 @@ static void chaosGateInfluence(ccChar* p)
     case 0xB:
         if (gt->gateSw == 0) {
             gt->gateSw = 1;
-        } else {
+        }
+        else {
             gt->gateSw = 3;
         }
         break;

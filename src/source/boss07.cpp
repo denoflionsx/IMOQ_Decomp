@@ -1,9 +1,3 @@
-// D:\usr\RpgUS\prog\source\boss07.cpp
-// The seventh boss: it steals party members' data (drain), fires spikes and
-// shock waves, casts skills and magic from a distance, and changes between
-// its normal, super and epitaph pattern tables.
-
-// Declares ccChar's boss SetBaseParam (see source/common.h).
 #define CCCHAR_BOSS_PARAM
 
 #include "include_asm.h"
@@ -31,9 +25,6 @@
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
-// Copies of another character's position and direction. Inline: the
-// character is loaded before the destination, as an inline's arguments are
-// bound right to left. The names are ours.
 inline void CopyPosOf(float* d, ccChar* c)
 {
     sceVu0CopyVector(d, c->pos);
@@ -52,7 +43,7 @@ public:
     void SetFreeCamPosView(float* pos, float* view);
 };
 
-class ccBossBlur {  // size 0x30
+class ccBossBlur {
 public:
     /* 0x00 */ ccLayer* m_defLayer;
     /* 0x04 */ ccLayer* m_setLayer;
@@ -67,30 +58,26 @@ public:
     /* 0x28 */ int m_exit;
     /* 0x2C */ void (*m_func)(float*, float*, unsigned int*);
 
-    // Inline: the game stores both through one load of the pointer. The
-    // name is ours.
     void Enable()
     {
         m_enabled = 1;
         m_exit = 0;
     }
-};
+}; /* size 0x30 */
 
-// Object-first setter: the blur is loaded before the function. The name is
-// ours.
 inline void SetBlurFunc(ccBossBlur* b, void (*f)(float*, float*, unsigned int*))
 {
     b->m_func = f;
 }
 
-class ccEffect {  // size 0xc0
+class ccEffect {
 public:
-    /* 0x00 */ char unk_00[0x60];  // not reconstructed yet
+    /* 0x00 */ char unk_00[0x60]; // not reconstructed yet
     /* 0x60 */ unsigned char distSW : 1;
     unsigned char dispSW : 1;
     unsigned char pauseSW : 1;
     unsigned char endFlag : 1;
-};
+}; /* size 0xc0 */
 
 class ccBossEffManager {
 public:
@@ -99,15 +86,11 @@ public:
 
 extern ccBossEffManager* _g_bossEffManager;
 
-// The effect's argument is loaded before the manager, as an inline call's
-// arguments are. The name is ours.
 inline int IsBossEffEnabled(ccIBossEff* eff)
 {
     return _g_bossEffManager->IsEnabledEffect(eff);
 }
 
-// Object-first setter: the parameters are loaded before the value. The name
-// is ours.
 inline void SetPP(ccBossParam* p, short pp)
 {
     p->PP = pp;
@@ -118,7 +101,7 @@ public:
     void SwitchLayer();
 };
 
-class ccBoss07 : public ccBoss {  // size 0x293b0
+class ccBoss07 : public ccBoss {
 public:
     /* 0x29350 */ ccAnm* anmw;
     /* 0x29354 */ ccIBossEff* m_effAura;
@@ -174,7 +157,7 @@ public:
     void OnThinkPoison();
 
     static ccBoss07* cmn_thisPtr;
-};
+}; /* size 0x293b0 */
 typedef char check_size_ccBoss07[sizeof(ccBoss07) == 0x293b0 ? 1 : -1];
 
 extern ccMenuCtrl* ccMenu;
@@ -193,23 +176,15 @@ void ccItemSkillCompel(ccChar* cp, ccChar* tp, int id, int anm);
 void ccEntryCmnd(ccChar* cmnd);
 
 static char* boss0xAnmTbl[28] = {
-    "ANM_ex71nut0", 0, 0, 0,
-    "ANM_ex71atc0", 0, 0, 0,
-    0, 0, 0, 0,
-    "ANM_ex7xnut0", "ANM_ex7xatc0", "ANM_ex7xdea0", 0,
-    0, 0, 0, 0,
-    0, "ANM_ex71in0", 0, 0,
-    0, 0, 0, 0,
+    "ANM_ex71nut0", 0, 0, 0, "ANM_ex71atc0", 0, 0, 0, 0, 0, 0, 0, "ANM_ex7xnut0", "ANM_ex7xatc0", "ANM_ex7xdea0", 0, 0, 0, 0, 0, 0, "ANM_ex71in0", 0, 0, 0, 0, 0, 0,
 };
 
 int boss07NormalActTbl[32] = {
-    2, 90, 4, 1, 2, 150, 10, -1, 3, 17, 2, 90, 14, 2, 60, 4,
-    1, 3, 19, 2, 120, 10, -1, 2, 150, 4, 2, 60, 1, 3, 21, -1,
+    2, 90, 4, 1, 2, 150, 10, -1, 3, 17, 2, 90, 14, 2, 60, 4, 1, 3, 19, 2, 120, 10, -1, 2, 150, 4, 2, 60, 1, 3, 21, -1,
 };
 
 int boss07SuperActTbl[35] = {
-    2, 90, 20, 4, 1, 2, 90, 10, -1, 2, 150, 2, 60, 3, 19, 17, 2, 90,
-    14, 2, 60, 4, 1, 3, 15, 10, -1, 4, 2, 60, 1, 2, 150, 21, -1,
+    2, 90, 20, 4, 1, 2, 90, 10, -1, 2, 150, 2, 60, 3, 19, 17, 2, 90, 14, 2, 60, 4, 1, 3, 15, 10, -1, 4, 2, 60, 1, 2, 150, 21, -1,
 };
 
 int boss07EpitaphActTbl[22] = {
@@ -295,8 +270,6 @@ ccBoss07::~ccBoss07()
     delete anm;
 }
 
-// Nonmatching (2 words): the game puts the 1 for index in v1 before the -1
-// test and copies it to s0; here it is loaded into s0 directly.
 #ifdef NON_MATCHING
 int ccBoss07::ExecPatternIndex(int* _patTbl, int _index)
 {
@@ -341,14 +314,16 @@ int ccBoss07::ExecPatternIndex(int* _patTbl, int _index)
         m_stopCounter = 0;
         if (CheckEpitaph()) {
             ChangeAction(12, 3, 4);
-        } else {
+        }
+        else {
             ChangeAction(0, 1, 4);
         }
         break;
     case 1:
         if (!CheckEpitaph()) {
             ChangeAction(4, 3, 4);
-        } else {
+        }
+        else {
             ChangeAction(13, 3, 4);
         }
         break;
@@ -373,7 +348,8 @@ int ccBoss07::ExecPatternIndex(int* _patTbl, int _index)
                     break;
                 }
                 targetChar = chTbl[abs(ccRand()) % chNum];
-            } else {
+            }
+            else {
                 targetChar = SelectTarget(target, 999999.0f);
             }
         }
@@ -390,7 +366,8 @@ int ccBoss07::ExecPatternIndex(int* _patTbl, int _index)
 
             s[abs(ccRand() % 3)];
             ChangeAction(22, 3, 4);
-        } else {
+        }
+        else {
             int id = patTbl[index++];
 
             ccItemSkillRequest(this, pattern == 9 ? targetChar : this, id, 1);
@@ -407,7 +384,7 @@ int ccBoss07::ExecPatternIndex(int* _patTbl, int _index)
     return index;
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/boss07/ExecPatternIndex__8ccBoss07FPii.s")
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss07", ExecPatternIndex__8ccBoss07FPii);
 #endif
 
 void ccBoss07::SetPatternMode(int m)
@@ -419,8 +396,8 @@ void ccBoss07::SetPatternMode(int m)
     patIndex = ExecPatternIndex(tbl[m], 0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/source/boss07/OnMagicCamera__8ccBoss07FPfPfPfi.s")
-INCLUDE_ASM("asm/nonmatchings/source/boss07/SetDefMode__8ccBoss07Fi.s")
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss07", OnMagicCamera__8ccBoss07FPfPfPfi);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss07", SetDefMode__8ccBoss07Fi);
 
 void ccBoss07::Main()
 {
@@ -569,7 +546,7 @@ void ccBoss07::Think()
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/source/boss07/OnThinkNeutral__8ccBoss07Fv.s")
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss07", OnThinkNeutral__8ccBoss07Fv);
 void ccBoss07::OnThinkDrain()
 {
     cheatHP = 0;
@@ -603,7 +580,7 @@ void ccBoss07::OnThinkDead()
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/source/boss07/OnThinkSacrifice__8ccBoss07Fv.s")
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss07", OnThinkSacrifice__8ccBoss07Fv);
 
 void ccBoss07::OnThinkWave()
 {
@@ -645,8 +622,6 @@ void ccBoss07::OnThinkWave()
     }
 }
 
-// The camera position for a skill or a spell: 1500 to the side of the
-// target and 50 up, turned with the boss. Inline; the name is ours.
 inline void MagicCamPos(float* cp, float* tpos, float d)
 {
     float op[4];
@@ -729,7 +704,7 @@ void ccBoss07::OnThinkSkill()
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/source/boss07/OnThinkDashCenter__8ccBoss07Fv.s")
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss07", OnThinkDashCenter__8ccBoss07Fv);
 
 void ccBoss07::OnThinkMagic()
 {
@@ -809,12 +784,10 @@ void ccBoss07::OnThinkMagic()
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/source/boss07/OnThinkPhantom__8ccBoss07Fv.s")
-INCLUDE_ASM("asm/nonmatchings/source/boss07/OnThinkDataDrainAtk__8ccBoss07Fv.s")
-INCLUDE_ASM("asm/nonmatchings/source/boss07/OnThinkSpikeShot__8ccBoss07Fv.s")
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss07", OnThinkPhantom__8ccBoss07Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss07", OnThinkDataDrainAtk__8ccBoss07Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss07", OnThinkSpikeShot__8ccBoss07Fv);
 
-// The hit, as an inline taking the boss as a parameter: the game keeps
-// cmn_thisPtr in s1 with no named local. The name is ours.
 static inline void SpikeHit(ccBoss07* bs, ccChar* ch, float* pos, int index)
 {
     if (bs && ccCheckTarget(ch) && ch->condition.dead == 0) {
@@ -831,10 +804,8 @@ void ccBoss07::_SpikeShotCB(ccChar* ch, float* pos, int index)
     SpikeHit(cmn_thisPtr, ch, pos, index);
 }
 
-INCLUDE_ASM("asm/nonmatchings/source/boss07/OnThinkWander__8ccBoss07Fv.s")
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss07", OnThinkWander__8ccBoss07Fv);
 
-// Opens the menu screen the boss's transfer plays. Inline: the game stores
-// through one load of the menu. The name is ours.
 inline void OpenTransferMenu(ccMenuCtrl* m)
 {
     m->streamNum = 0x60;
@@ -844,8 +815,6 @@ inline void OpenTransferMenu(ccMenuCtrl* m)
     m->firstTime = 1;
 }
 
-// The parameters for the boss's current defence mode, copied member by
-// member. Inline; the name is ours.
 inline void SetDefParam(ccBoss* bs, int id)
 {
     ccBossParamData* b = ccGetBossParam(id);
@@ -933,7 +902,8 @@ void ccBoss07::OnThinkTransfer()
             if (m_defMode == 0) {
                 m_defMode = 1;
                 SetDefParam(this, 0x2B);
-            } else {
+            }
+            else {
                 m_defMode = 0;
                 SetDefParam(this, 0x2A);
             }
@@ -944,10 +914,10 @@ void ccBoss07::OnThinkTransfer()
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/source/boss07/OnThinkChase__8ccBoss07Fv.s")
-INCLUDE_ASM("asm/nonmatchings/source/boss07/OnThinkEscape__8ccBoss07Fv.s")
-INCLUDE_ASM("asm/nonmatchings/source/boss07/OnThinkReturn__8ccBoss07Fv.s")
-INCLUDE_ASM("asm/nonmatchings/source/boss07/OnThinkEpitaph__8ccBoss07Fv.s")
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss07", OnThinkChase__8ccBoss07Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss07", OnThinkEscape__8ccBoss07Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss07", OnThinkReturn__8ccBoss07Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss07", OnThinkEpitaph__8ccBoss07Fv);
 void ccBoss07::OnThinkEpitaphWave()
 {
     int aws;
@@ -963,9 +933,15 @@ void ccBoss07::OnThinkEpitaphWave()
         if (actCount++ >= 29) {
             if (actCount == 30) {
                 ccBossEffWaveShockCreate(pos, dirc, 1.0f);
-                // Knob (no code): EntryFlash's float-argument order, swept the build's way.
-                struct zzSw_0 { int a; }; typedef int zzTw_1; typedef int zzTw_2; scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
-            } else if (actCount == 45) {
+                // FAKEMATCH: provisional declarations alter MWCC literal ordering.
+                struct zzSw_0 {
+                    int a;
+                };
+                typedef int zzTw_1;
+                typedef int zzTw_2;
+                scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            }
+            else if (actCount == 45) {
                 ccBossSkillDamage(this, pos, 23);
             }
             v[0] = 35.0f;

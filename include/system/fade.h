@@ -1,5 +1,3 @@
-// Screen fades and flashes (system/fade.cpp). Generated from the game's DWARF
-// info by tools/dwarf_class.py.
 #ifndef FADE_H
 #define FADE_H
 
@@ -9,16 +7,16 @@
 
 class ccLayer;
 
-union ccDma {  // size 0x10
+union ccDma {
     /* 0x00 */ u_long128 ul128;
     /* 0x00 */ unsigned long ul64[2];
     /* 0x00 */ unsigned int ul32[4];
     /* 0x00 */ _sceDmaTag dmaTag;
     /* 0x00 */ sceGifTag gifTag;
-};
+}; /* size 0x10 */
 typedef char check_size_ccDma[sizeof(ccDma) == 0x10 ? 1 : -1];
 
-class ccScFadeElement {  // size 0x24
+class ccScFadeElement {
 public:
     /* 0x00 */ signed short status;
     /* 0x02 */ signed short cnt;
@@ -31,10 +29,10 @@ public:
     /* 0x18 */ float sy;
     /* 0x1C */ int col0;
     /* 0x20 */ int col1;
-};
+}; /* size 0x24 */
 typedef char check_size_ccScFadeElement[sizeof(ccScFadeElement) == 0x24 ? 1 : -1];
 
-class ccScFadeTexDL {  // size 0x70
+class ccScFadeTexDL {
 public:
     /* 0x00 */ _sceDmaTag nextTag;
     /* 0x10 */ sceGifTag giftag;
@@ -48,10 +46,10 @@ public:
     /* 0x58 */ long pabeaddr;
     /* 0x60 */ sceGsFba fba1;
     /* 0x68 */ long fba1addr;
-};
+}; /* size 0x70 */
 typedef char check_size_ccScFadeTexDL[sizeof(ccScFadeTexDL) == 0x70 ? 1 : -1];
 
-class ccScFade {  // size 0x98
+class ccScFade {
 public:
     /* 0x00 */ int flipFlag;
     /* 0x04 */ ccScFadeElement elm[4];
@@ -69,7 +67,7 @@ public:
     int CheckFade(int pn);
     void DeleteFade(int pn);
     void SetTag(ccScFadeTexDL* t);
-};
+}; /* size 0x98 */
 typedef char check_size_ccScFade[sizeof(ccScFade) == 0x98 ? 1 : -1];
 
 extern ccScFade* scFadeSys;

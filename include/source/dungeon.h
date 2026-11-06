@@ -1,5 +1,3 @@
-// Dungeons (source/dungeon.cpp). Generated from the game's DWARF info by
-// tools/dwarf_class.py.
 #ifndef DUNGEON_H
 #define DUNGEON_H
 
@@ -25,14 +23,14 @@ class ccDirectLight;
 class ccKanji;
 class ccTexChunk;
 
-class ccBuffPos {  // size 0x4
+class ccBuffPos {
 public:
     /* 0x00 */ signed short x;
     /* 0x02 */ signed short y;
-};
+}; /* size 0x4 */
 typedef char check_size_ccBuffPos[sizeof(ccBuffPos) == 0x4 ? 1 : -1];
 
-class ccTexChunkDesc {  // size 0x18
+class ccTexChunkDesc {
 public:
     /* 0x00 */ unsigned short flag;
     /* 0x02 */ unsigned char psm;
@@ -41,35 +39,35 @@ public:
     /* 0x05 */ unsigned char mipmap;
     /* 0x06 */ unsigned char aref;
     /* 0x08 */ ccBuffPos pos[4];
-};
+}; /* size 0x18 */
 typedef char check_size_ccTexChunkDesc[sizeof(ccTexChunkDesc) == 0x18 ? 1 : -1];
 
-class MAP_INFO {  // size 0x3
+class MAP_INFO {
 public:
     /* 0x00 */ unsigned char d;
     /* 0x01 */ unsigned char next;
     /* 0x02 */ unsigned char here;
-};
+}; /* size 0x3 */
 typedef char check_size_MAP_INFO[sizeof(MAP_INFO) == 0x3 ? 1 : -1];
 
-class ANIM_INFO {  // size 0x8
+class ANIM_INFO {
 public:
     /* 0x00 */ char k;
     /* 0x01 */ char r;
     /* 0x02 */ unsigned char size;
-    /* 0x04 */ ROOM_INFO *info;
-};
+    /* 0x04 */ ROOM_INFO* info;
+}; /* size 0x8 */
 typedef char check_size_ANIM_INFO[sizeof(ANIM_INFO) == 0x8 ? 1 : -1];
 
-class MINIMAP_INFO {  // size 0x3
+class MINIMAP_INFO {
 public:
     /* 0x00 */ unsigned char size;
     /* 0x01 */ unsigned char direc;
     /* 0x02 */ unsigned char flag;
-};
+}; /* size 0x3 */
 typedef char check_size_MINIMAP_INFO[sizeof(MINIMAP_INFO) == 0x3 ? 1 : -1];
 
-class ROOMDATA {  // size 0x4c
+class ROOMDATA {
 public:
     /* 0x00 */ int floor;
     /* 0x04 */ int index;
@@ -90,10 +88,10 @@ public:
     /* 0x40 */ int next2;
     /* 0x44 */ int next3;
     /* 0x48 */ int itemID;
-};
+}; /* size 0x4c */
 typedef char check_size_ROOMDATA[sizeof(ROOMDATA) == 0x4c ? 1 : -1];
 
-class DUNGEON {  // size 0xd3910
+class DUNGEON {
 public:
     /* 0x00 */ int code;
     /* 0x04 */ int level;
@@ -116,25 +114,25 @@ public:
     /* 0x48 */ int stillOpenDoor;
     /* 0x4C */ int roomEnterFlag;
     /* 0x50 */ unsigned int fog;
-    /* 0x54 */ SNOW *fire[60];
-    /* 0x144 */ float *fogParam;
+    /* 0x54 */ SNOW* fire[60];
+    /* 0x144 */ float* fogParam;
     /* 0x148 */ int fogIndex;
-    /* 0x14C */ ccClutChunk *clut0[64];
-    /* 0x24C */ ccClutChunk *clut1[64];
-    /* 0x34C */ ccStream *effccs;
-    /* 0x350 */ ccClump *BG[5];
-    /* 0x364 */ ccAnm *water[3];
-    /* 0x370 */ ccDirectLight *directLight;
-    /* 0x374 */ ROOMLIGHT *roomlight[32];
-    /* 0x3F4 */ ccAnm *door[4];
-    /* 0x404 */ ccClutRoll *clutAnm;
-    /* 0x408 */ ccTexChunk *texChunk;
+    /* 0x14C */ ccClutChunk* clut0[64];
+    /* 0x24C */ ccClutChunk* clut1[64];
+    /* 0x34C */ ccStream* effccs;
+    /* 0x350 */ ccClump* BG[5];
+    /* 0x364 */ ccAnm* water[3];
+    /* 0x370 */ ccDirectLight* directLight;
+    /* 0x374 */ ROOMLIGHT* roomlight[32];
+    /* 0x3F4 */ ccAnm* door[4];
+    /* 0x404 */ ccClutRoll* clutAnm;
+    /* 0x408 */ ccTexChunk* texChunk;
     /* 0x40C */ ccTexChunkDesc desc;
-    /* 0x424 */ GIMPOS *gimPos;
+    /* 0x424 */ GIMPOS* gimPos;
     /* 0x428 */ int directNum;
     /* 0x42C */ int mapHideFlag;
     /* 0x430 */ MAP_INFO realmap[10][80][80];
-    /* 0x2F230 */ ccAnm *room[10][15];
+    /* 0x2F230 */ ccAnm* room[10][15];
     /* 0x2F488 */ float rotate[10][15];
     /* 0x2F6E0 */ sceVu0FVECTOR pos[10][15];
     /* 0x30040 */ ANIM_INFO animIdx[10][15];
@@ -142,32 +140,32 @@ public:
     /* 0x30590 */ sceVu0FVECTOR startpos[2][10];
     /* 0x306D0 */ MINIMAP_INFO minimap[10][15];
     /* 0x30894 */ ROOMDATA roomdata[150];
-    /* 0x3351C */ EDITDUNGEON *edit;
+    /* 0x3351C */ EDITDUNGEON* edit;
     /* 0x33520 */ sceVu0FVECTOR center;
-    /* 0x33530 */ ccDistantLight *envLight[2];
+    /* 0x33530 */ ccDistantLight* envLight[2];
     /* 0x33538 */ unsigned char smallmap[10][256][256];
     /* 0xD3538 */ int UpRoom[10];
     /* 0xD3560 */ int DownRoom[10];
-    /* 0xD3588 */ ccClump *object[10];
-    /* 0xD35B0 */ ccAnm *anmobj[10];
-    /* 0xD35D8 */ ccAnm *anmobj2[10];
+    /* 0xD3588 */ ccClump* object[10];
+    /* 0xD35B0 */ ccAnm* anmobj[10];
+    /* 0xD35D8 */ ccAnm* anmobj2[10];
     /* 0xD3600 */ sceVu0FVECTOR anmPos[10];
     /* 0xD36A0 */ sceVu0FVECTOR anmRot[10];
     /* 0xD3740 */ sceVu0FVECTOR watPos[10];
     /* 0xD37E0 */ sceVu0FVECTOR watRot[10];
-    /* 0xD3880 */ ccClump *blockObject;
-    /* 0xD3884 */ ccStream *ccs;
-    /* 0xD3888 */ ccStream *spccs;
-    /* 0xD388C */ ccMask *map;
-    /* 0xD3890 */ ccMask *map1;
-    /* 0xD3894 */ ccMask *map2;
-    /* 0xD3898 */ ccMask *map3;
-    /* 0xD389C */ ccKanji *kanji[2];
-    /* 0xD38A4 */ ccBltGrpChunk *objTexGrp;
-    /* 0xD38A8 */ FIREFLY *firefly[5];
-    /* 0xD38BC */ ccAnm *tree;
-    /* 0xD38C0 */ LEAF *leaf[20];
-};
+    /* 0xD3880 */ ccClump* blockObject;
+    /* 0xD3884 */ ccStream* ccs;
+    /* 0xD3888 */ ccStream* spccs;
+    /* 0xD388C */ ccMask* map;
+    /* 0xD3890 */ ccMask* map1;
+    /* 0xD3894 */ ccMask* map2;
+    /* 0xD3898 */ ccMask* map3;
+    /* 0xD389C */ ccKanji* kanji[2];
+    /* 0xD38A4 */ ccBltGrpChunk* objTexGrp;
+    /* 0xD38A8 */ FIREFLY* firefly[5];
+    /* 0xD38BC */ ccAnm* tree;
+    /* 0xD38C0 */ LEAF* leaf[20];
+}; /* size 0xd3910 */
 typedef char check_size_DUNGEON[sizeof(DUNGEON) == 0xd3910 ? 1 : -1];
 
 #endif

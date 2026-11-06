@@ -1,14 +1,10 @@
-// D:\usr\RpgUS\prog\source\enemyH.cpp
-// Enemy type H (five variants, x1/s1/h1/k1/kz): a ccEnemy with weapon trails,
-// dust, and for k1/kz two fire breaths.
-
 #include "source/calc.h"
 #include "source/enemy.h"
 #include "source/enesub.h"
 #include "system/libcc3d.h"
 #include "system/libccs2.h"
 
-class ccEnemyH : public ccEnemy {  // size 0x350
+class ccEnemyH : public ccEnemy {
 public:
     /* 0x340 */ ccEnemyWeaponCtrl* wc;
     /* 0x344 */ ccEnemyDustCtrl* dc;
@@ -21,83 +17,30 @@ public:
     void exclusive();
     void exclEHK();
     void note(ccAnmNote* note);
-};
+}; /* size 0x350 */
 typedef char check_size_ccEnemyH[sizeof(ccEnemyH) == 0x350 ? 1 : -1];
 
 char ehx1AnmTbl[11][30] = {
-    "ANM_ehx1atc0",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "ANM_ehx1nut0",
-    "ANM_ehx1mov0",
-    "ANM_ehx1dmg0",
-    "ANM_ehx1dmg1",
-    "ANM_ehx1dwn0",
+    "ANM_ehx1atc0", "", "", "", "", "", "ANM_ehx1nut0", "ANM_ehx1mov0", "ANM_ehx1dmg0", "ANM_ehx1dmg1", "ANM_ehx1dwn0",
 };
 
 char ehs1AnmTbl[11][30] = {
-    "ANM_ehs1atc0",
-    "ANM_ehs1atc1",
-    "ANM_ehs1mag0",
-    "ANM_ehs1mag0",
-    "",
-    "",
-    "ANM_ehs1nut0",
-    "ANM_ehs1mov0",
-    "ANM_ehs1dmg0",
-    "ANM_ehs1dmg1",
-    "ANM_ehs1dwn0",
+    "ANM_ehs1atc0", "ANM_ehs1atc1", "ANM_ehs1mag0", "ANM_ehs1mag0", "", "", "ANM_ehs1nut0", "ANM_ehs1mov0", "ANM_ehs1dmg0", "ANM_ehs1dmg1", "ANM_ehs1dwn0",
 };
 
 char ehh1AnmTbl[11][30] = {
-    "ANM_ehh1atc0",
-    "ANM_ehh1atc1",
-    "ANM_ehh1mag0",
-    "ANM_ehh1mag0",
-    "",
-    "",
-    "ANM_ehh1nut0",
-    "ANM_ehh1mov0",
-    "ANM_ehh1dmg0",
-    "ANM_ehh1dmg1",
-    "ANM_ehh1dwn0",
+    "ANM_ehh1atc0", "ANM_ehh1atc1", "ANM_ehh1mag0", "ANM_ehh1mag0", "", "", "ANM_ehh1nut0", "ANM_ehh1mov0", "ANM_ehh1dmg0", "ANM_ehh1dmg1", "ANM_ehh1dwn0",
 };
 
 char ehk1AnmTbl[11][30] = {
-    "ANM_ehk1atc0",
-    "ANM_ehk1atc1",
-    "",
-    "",
-    "ANM_ehk1ski0",
-    "",
-    "ANM_ehk1nut0",
-    "ANM_ehk1mov0",
-    "ANM_ehk1dmg0",
-    "ANM_ehk1dmg1",
-    "ANM_ehk1dwn0",
+    "ANM_ehk1atc0", "ANM_ehk1atc1", "", "", "ANM_ehk1ski0", "", "ANM_ehk1nut0", "ANM_ehk1mov0", "ANM_ehk1dmg0", "ANM_ehk1dmg1", "ANM_ehk1dwn0",
 };
 
 char ehkzAnmTbl[11][30] = {
-    "ANM_ehkzatc0",
-    "ANM_ehkzatc1",
-    "",
-    "",
-    "ANM_ehkzski0",
-    "",
-    "ANM_ehkznut0",
-    "ANM_ehkzmov0",
-    "ANM_ehkzdmg0",
-    "ANM_ehkzdmg1",
-    "ANM_ehkzdwn0",
+    "ANM_ehkzatc0", "ANM_ehkzatc1", "", "", "ANM_ehkzski0", "", "ANM_ehkznut0", "ANM_ehkzmov0", "ANM_ehkzdmg0", "ANM_ehkzdmg1", "ANM_ehkzdwn0",
 };
 
-// Not in the debug info.
-static ccEnemyBrParam ehkBrParam = {
-    24, 48, 108, 0, { 50.0f, 0.0f, 0.0f, 2.5f }, { -0.03f, 0.0f, 0.0f, 0.08f }, { -0.04f, 0.0f, 0.0f, -0.08f }
-};
+static ccEnemyBrParam ehkBrParam = { 24, 48, 108, 0, { 50.0f, 0.0f, 0.0f, 2.5f }, { -0.03f, 0.0f, 0.0f, 0.08f }, { -0.04f, 0.0f, 0.0f, -0.08f } };
 
 static ccEnemyBrInfo ehkBreathInfo[2] = {
     { 1, 204, 0, 0, "OBJ_neckr04", "EFF_ehk1fire", "" },
@@ -283,7 +226,8 @@ void ccEnemyH::action()
     case 6:
         if (actCnt == 0) {
             atkCnt = 0;
-        } else {
+        }
+        else {
             atkCnt++;
             if (anmFlag) {
                 actionFlag = 1;
@@ -310,22 +254,27 @@ void ccEnemyH::action()
     moveEH();
     if (anmNum == 7) {
         moveFlag = 1;
-    } else {
+    }
+    else {
         moveFlag = 0;
     }
 }
 
-// The unused declarations on the call lines produce no code or debug info.
-// They move the float constants' parser nodes so that each one keeps the stale
-// "contains a call" byte that gives the game's load order (compiler decomp,
-// answers round 10). Checked natively and in both of wibo's heap layouts.
+// FAKEMATCH: provisional declarations alter MWCC literal ordering.
 void ccEnemyH::moveEH()
 {
     switch (actNum) {
     case 0:
         if (targetFlag) {
-            struct zzS5_0 { int a; }; struct zzS5_1 { int a; }; actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
-        } else {
+            struct zzS5_0 {
+                int a;
+            };
+            struct zzS5_1 {
+                int a;
+            };
+            actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
+        }
+        else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
@@ -333,23 +282,72 @@ void ccEnemyH::moveEH()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
-        enum { zzE4_0 = 1 }; actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
+        enum {
+            zzE4_0 = 1
+        };
+        actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
         if (targetFlag) {
-            struct zzS3_0 { int a; }; struct zzS3_1 { int a; }; typedef int zzT3_2; actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
+            struct zzS3_0 {
+                int a;
+            };
+            struct zzS3_1 {
+                int a;
+            };
+            typedef int zzT3_2;
+            actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
         }
         break;
     case 1:
         actEscape();
         break;
     case 4:
-        enum { zzE2_0 = 1 }; enum { zzE2_1 = 1 }; enum { zzE2_2 = 1 }; enum { zzE2_3 = 1 }; enum { zzE2_4 = 1 }; {} struct zzS2_5 { int a; }; struct zzS2_6 { int a; }; struct zzS2_7 { int a; }; actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
+        enum {
+            zzE2_0 = 1
+        };
+        enum {
+            zzE2_1 = 1
+        };
+        enum {
+            zzE2_2 = 1
+        };
+        enum {
+            zzE2_3 = 1
+        };
+        enum {
+            zzE2_4 = 1
+        };
+        {
+        }
+        struct zzS2_5 {
+            int a;
+        };
+        struct zzS2_6 {
+            int a;
+        };
+        struct zzS2_7 {
+            int a;
+        };
+        actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
         if (targetFlag) {
-            struct zzS1_0 { int a; }; struct zzS1_1 { int a; }; struct zzS1_2 { int a; }; struct zzS1_3 { int a; }; actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
-        } else {
+            struct zzS1_0 {
+                int a;
+            };
+            struct zzS1_1 {
+                int a;
+            };
+            struct zzS1_2 {
+                int a;
+            };
+            struct zzS1_3 {
+                int a;
+            };
+            actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
+        }
+        else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
@@ -359,7 +357,8 @@ void ccEnemyH::moveEH()
         }
         break;
     case 7:
-        typedef int zzT0_0; ccSetDist(&speed, 0.0f, 0.5f);
+        typedef int zzT0_0;
+        ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:
         ccSetDist(&speed, 0.0f, 0.5f);

@@ -1,8 +1,5 @@
-// The desktop menu (source/dtmenu.cpp). Generated from the game's DWARF info
-// by tools/dwarf_class.py.
 #ifndef DTMENU_H
 #define DTMENU_H
-
 
 class ccFont;
 class ccKanji;
@@ -14,10 +11,10 @@ class ccScFade;
 class ccSprite;
 class ccTscb;
 
-class ccMenuList {  // size 0x20
+class ccMenuList {
 public:
-    /* 0x00 */ ccMenuElement *element;
-    /* 0x04 */ signed short *data;
+    /* 0x00 */ ccMenuElement* element;
+    /* 0x04 */ signed short* data;
     /* 0x08 */ signed short prev;
     /* 0x0A */ signed short select;
     /* 0x0C */ signed short page;
@@ -30,10 +27,10 @@ public:
     /* 0x1A */ signed short sy;
     /* 0x1C */ signed short dy;
     /* 0x1E */ signed short my;
-};
+}; /* size 0x20 */
 typedef char check_size_ccMenuList[sizeof(ccMenuList) == 0x20 ? 1 : -1];
 
-class ccDtMenu {  // size 0x234
+class ccDtMenu {
 public:
     /* 0x00 */ signed short menu;
     /* 0x02 */ signed short menuNext;
@@ -49,22 +46,22 @@ public:
     /* 0x16 */ signed short forbid;
     /* 0x18 */ signed short dispFlag;
     /* 0x1C */ int alpha;
-    /* 0x20 */ ccLayer *menuLayer;
-    /* 0x24 */ ccMenuWindow *menuWindow;
-    /* 0x28 */ ccSprite *menuWindowA;
-    /* 0x2C */ ccKanji *menuKanji;
-    /* 0x30 */ ccKanji *settingKanji[4];
-    /* 0x40 */ ccFont *menuFont;
-    /* 0x44 */ ccScFade *menuFade;
-    /* 0x48 */ ccSprite *menuMask;
-    /* 0x4C */ ccNoiz *menuNoiz;
+    /* 0x20 */ ccLayer* menuLayer;
+    /* 0x24 */ ccMenuWindow* menuWindow;
+    /* 0x28 */ ccSprite* menuWindowA;
+    /* 0x2C */ ccKanji* menuKanji;
+    /* 0x30 */ ccKanji* settingKanji[4];
+    /* 0x40 */ ccFont* menuFont;
+    /* 0x44 */ ccScFade* menuFade;
+    /* 0x48 */ ccSprite* menuMask;
+    /* 0x4C */ ccNoiz* menuNoiz;
     /* 0x50 */ ccMenuList menuListDt[14];
-    /* 0x210 */ ccTscb *tscb;
+    /* 0x210 */ ccTscb* tscb;
     /* 0x214 */ int temp[8];
 
     void SetDispFlag(short f);
     int CheckMenuType();
-};
+}; /* size 0x234 */
 typedef char check_size_ccDtMenu[sizeof(ccDtMenu) == 0x234 ? 1 : -1];
 
 extern ccDtMenu* dtMenu;

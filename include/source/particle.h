@@ -1,4 +1,3 @@
-// Particles (source/particle.cpp). Only what other files use so far.
 #ifndef PARTICLE_H
 #define PARTICLE_H
 

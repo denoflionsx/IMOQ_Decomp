@@ -1,4 +1,3 @@
-// Ground-height checks against the map's collision (source/hit.cpp).
 #ifndef HIT_H
 #define HIT_H
 

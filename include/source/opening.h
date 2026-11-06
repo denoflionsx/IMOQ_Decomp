@@ -1,5 +1,3 @@
-// The title screen and opening (source/opening.cpp). Generated from the game's
-// DWARF info by tools/dwarf_class.py.
 #ifndef OPENING_H
 #define OPENING_H
 
@@ -18,9 +16,9 @@ class ccOmniLight;
 class ccSpotLight;
 class ccStream;
 
-class ccOpening_Control {  // size 0x250
+class ccOpening_Control {
 public:
-    /* 0x00 */ ccStream *m_ccsc;
+    /* 0x00 */ ccStream* m_ccsc;
     /* 0x04 */ int m_Mask;
     /* 0x08 */ signed short m_NowVol;
     /* 0x0A */ signed short m_Pushflg;
@@ -33,33 +31,33 @@ public:
     /* 0x20 */ float m_Transparency;
     /* 0x24 */ float m_Transparency_ico;
     /* 0x28 */ float m_Transparency_win;
-    /* 0x2C */ char *m_ico_D[5];
-    /* 0x40 */ char *m_ico[5];
-    /* 0x54 */ char *m_menu_D[5];
-    /* 0x68 */ char *m_menu[5];
-    /* 0x7C */ char *m_menu_Sel[5];
-    /* 0x90 */ char *m_back[5];
-    /* 0xA4 */ char *m_window[5];
-    /* 0xB8 */ ccCoord *m_coord[5];
-    /* 0xCC */ ccCoord *m_APP_coord[5];
+    /* 0x2C */ char* m_ico_D[5];
+    /* 0x40 */ char* m_ico[5];
+    /* 0x54 */ char* m_menu_D[5];
+    /* 0x68 */ char* m_menu[5];
+    /* 0x7C */ char* m_menu_Sel[5];
+    /* 0x90 */ char* m_back[5];
+    /* 0xA4 */ char* m_window[5];
+    /* 0xB8 */ ccCoord* m_coord[5];
+    /* 0xCC */ ccCoord* m_APP_coord[5];
     /* 0xE0 */ sceVu0FVECTOR m_ico_Dvec[5];
     /* 0x130 */ sceVu0FVECTOR m_app_Dvec[5];
-    /* 0x180 */ ccLayer *m_Layer;
+    /* 0x180 */ ccLayer* m_Layer;
     /* 0x190 */ sceVu0FVECTOR m_Rot_ICO;
     /* 0x1A0 */ sceVu0FVECTOR testPOS;
-    /* 0x1B0 */ ccOmniLight *m_O_light;
-    /* 0x1B4 */ ccDistantLight *m_D_light;
-    /* 0x1B8 */ ccDirectLight *m_Drec_light;
-    /* 0x1BC */ ccSpotLight *m_Spot_light;
-    /* 0x1C0 */ ccAnm *m_Camera;
-    /* 0x1C4 */ ccAnm *m_A_ICO;
-    /* 0x1C8 */ ccAnm *m_A_ICO_D;
-    /* 0x1CC */ ccAnm *m_A_APP;
-    /* 0x1D0 */ ccAnm *m_A_APP_D;
-    /* 0x1D4 */ ccAnm *m_A_WIN;
-    /* 0x1D8 */ ccAnm *m_A_BACK;
-    /* 0x1DC */ ccAnm *m_A_BOOT;
-    /* 0x1E0 */ ccMask *m_Cur;
+    /* 0x1B0 */ ccOmniLight* m_O_light;
+    /* 0x1B4 */ ccDistantLight* m_D_light;
+    /* 0x1B8 */ ccDirectLight* m_Drec_light;
+    /* 0x1BC */ ccSpotLight* m_Spot_light;
+    /* 0x1C0 */ ccAnm* m_Camera;
+    /* 0x1C4 */ ccAnm* m_A_ICO;
+    /* 0x1C8 */ ccAnm* m_A_ICO_D;
+    /* 0x1CC */ ccAnm* m_A_APP;
+    /* 0x1D0 */ ccAnm* m_A_APP_D;
+    /* 0x1D4 */ ccAnm* m_A_WIN;
+    /* 0x1D8 */ ccAnm* m_A_BACK;
+    /* 0x1DC */ ccAnm* m_A_BOOT;
+    /* 0x1E0 */ ccMask* m_Cur;
     /* 0x1E4 */ int m_LogoAct;
     /* 0x1E8 */ int m_MainAct;
     /* 0x1EC */ int m_OpenAct;
@@ -82,9 +80,9 @@ public:
     /* 0x22C */ int m_Max_CurNO;
     /* 0x230 */ unsigned char m_FlashFlg;
     /* 0x234 */ int m_StartMode;
-    /* 0x238 */ DataLoad_Control *m_APP_DataLoad;
-    /* 0x23C */ BootMem_Control *m_APP_BootMem;
-    /* 0x240 */ NextDataLoad_Control *m_APP_NextDataLoad;
+    /* 0x238 */ DataLoad_Control* m_APP_DataLoad;
+    /* 0x23C */ BootMem_Control* m_APP_BootMem;
+    /* 0x240 */ NextDataLoad_Control* m_APP_NextDataLoad;
 
     ccOpening_Control();
     ~ccOpening_Control();
@@ -93,7 +91,7 @@ public:
     int LogoMain();
     void PlayOpeningStream();
     int Main();
-};
+}; /* size 0x250 */
 typedef char check_size_ccOpening_Control[sizeof(ccOpening_Control) == 0x250 ? 1 : -1];
 
 #endif

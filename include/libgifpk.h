@@ -1,15 +1,14 @@
-/* GIF packet building from the PS2 SDK's libvifpk.h (only what the game uses). */
 #ifndef LIBGIFPK_H
 #define LIBGIFPK_H
 
 #include "eetypes.h"
 
-typedef struct {  /* size 0x10 */
+typedef struct {
     unsigned int* pCurrent;
     u_long128* pBase;
     u_long128* pDmaTag;
     unsigned long* pGifTag;
-} sceGifPacket;
+} sceGifPacket; /* size 0x10 */
 
 #ifdef __cplusplus
 extern "C" {

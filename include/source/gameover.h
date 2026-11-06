@@ -1,5 +1,3 @@
-// The game-over screen: a noisy TV that collapses to a line (source/gameover.cpp).
-// Generated from the game's DWARF info by tools/dwarf_class.py.
 #ifndef GAMEOVER_H
 #define GAMEOVER_H
 
@@ -9,7 +7,7 @@ class ccScFade;
 class ccTscb;
 class ccView;
 
-class FrameRECT {  // size 0x28
+class FrameRECT {
 public:
     /* 0x00 */ float scx;
     /* 0x04 */ float scy;
@@ -21,10 +19,10 @@ public:
     /* 0x1C */ float y;
     /* 0x20 */ float w;
     /* 0x24 */ float h;
-};
+}; /* size 0x28 */
 typedef char check_size_FrameRECT[sizeof(FrameRECT) == 0x28 ? 1 : -1];
 
-class ccGameOverNoise {  // size 0xa8
+class ccGameOverNoise {
 public:
     /* 0x00 */ ccNoiz* noiz;
     /* 0x04 */ int noiztime;
@@ -65,7 +63,7 @@ public:
     void StretchTV_Init();
     void InitData();
     void GetLayerState(ccView* view, FrameRECT* rect);
-};
+}; /* size 0xa8 */
 typedef char check_size_ccGameOverNoise[sizeof(ccGameOverNoise) == 0xa8 ? 1 : -1];
 
 void ccAddRequestFileListGameOver();

@@ -1,8 +1,3 @@
-// D:\usr\RpgUS\prog\source\mpeg.cpp
-// Movie playback: the SDK's ezmpeg sample (read buffer, IPU video buffer and
-// decoder, image output buffer, SPU2 audio streaming) adapted to the game's
-// threads, memory and screen.
-
 #include "include_asm.h"
 #include "eekernel.h"
 #include "eetypes.h"
@@ -51,25 +46,25 @@
 #define ZERO_BUFF_SIZE 0x800
 #define ExitHandler() asm volatile("sync.l; ei")
 
-class ReadBuf {  // size 0x5000c
+class ReadBuf {
 public:
     /* 0x00000 */ unsigned char data[327680];
     /* 0x50000 */ int put;
     /* 0x50004 */ int count;
     /* 0x50008 */ int size;
-};
+}; /* size 0x5000c */
 typedef char check_size_ReadBuf[sizeof(ReadBuf) == 0x5000c ? 1 : -1];
 
-class TimeStamp {  // size 0x18
+class TimeStamp {
 public:
     /* 0x00 */ long pts;
     /* 0x08 */ long dts;
     /* 0x10 */ int pos;
     /* 0x14 */ int len;
-};
+}; /* size 0x18 */
 typedef char check_size_TimeStamp[sizeof(TimeStamp) == 0x18 ? 1 : -1];
 
-class ViBuf {  // size 0x60
+class ViBuf {
 public:
     /* 0x00 */ u_long128* data;
     /* 0x04 */ u_long128* tag;
@@ -86,10 +81,10 @@ public:
     /* 0x54 */ int n_ts;
     /* 0x58 */ int count_ts;
     /* 0x5C */ int wt_ts;
-};
+}; /* size 0x60 */
 typedef char check_size_ViBuf[sizeof(ViBuf) == 0x60 ? 1 : -1];
 
-class VideoDec {  // size 0xb8
+class VideoDec {
 public:
     /* 0x00 */ sceMpeg mpeg;
     /* 0x48 */ ViBuf vibuf;
@@ -97,10 +92,10 @@ public:
     /* 0xAC */ int sema;
     /* 0xB0 */ int hid_endimage;
     /* 0xB4 */ int hid_vblank;
-};
+}; /* size 0xb8 */
 typedef char check_size_VideoDec[sizeof(VideoDec) == 0xb8 ? 1 : -1];
 
-class SpuStreamHeader {  // size 0x20
+class SpuStreamHeader {
 public:
     /* 0x00 */ char id[4];
     /* 0x04 */ int size;
@@ -110,15 +105,15 @@ public:
     /* 0x14 */ int interSize;
     /* 0x18 */ int loopStart;
     /* 0x1C */ int loopEnd;
-};
+}; /* size 0x20 */
 
-class SpuStreamBody {  // size 0x8
+class SpuStreamBody {
 public:
     /* 0x00 */ char id[4];
     /* 0x04 */ int size;
-};
+}; /* size 0x8 */
 
-class AudioDec {  // size 0x5c
+class AudioDec {
 public:
     /* 0x00 */ int state;
     /* 0x04 */ SpuStreamHeader sshd;
@@ -135,45 +130,43 @@ public:
     /* 0x50 */ int iopPausePos;
     /* 0x54 */ int totalBytesSent;
     /* 0x58 */ int iopZero;
-};
+}; /* size 0x5c */
 typedef char check_size_AudioDec[sizeof(AudioDec) == 0x5c ? 1 : -1];
 
-class StrFile {  // size 0x34
+class StrFile {
 public:
     /* 0x00 */ int isOnCD;
     /* 0x04 */ int size;
     /* 0x08 */ sceCdlFILE fp;
     /* 0x2C */ unsigned char* iopBuf;
     /* 0x30 */ int fd;
-};
+}; /* size 0x34 */
 typedef char check_size_StrFile[sizeof(StrFile) == 0x34 ? 1 : -1];
 
-class VoData {  // size 0x151800
+class VoData {
 public:
     /* 0x0 */ unsigned char v[1382400];
-};
+}; /* size 0x151800 */
 
-class VoTag {  // size 0x40440
+class VoTag {
 public:
     /* 0x00 */ int status;
     /* 0x04 */ int dummy[15];
     /* 0x40 */ unsigned int v[2][0x8080];
-};
+}; /* size 0x40440 */
 typedef char check_size_VoTag[sizeof(VoTag) == 0x40440 ? 1 : -1];
 
-class VoBuf {  // size 0x14
+class VoBuf {
 public:
     /* 0x00 */ VoData* data;
     /* 0x04 */ VoTag* tag;
     /* 0x08 */ int write;
-    /* 0x0C */ volatile int count;  // volatile: the game reloads it (interrupt handlers)
+    /* 0x0C */ volatile int count; // Shared with interrupt handlers.
     /* 0x10 */ int size;
-};
+}; /* size 0x14 */
 typedef char check_size_VoBuf[sizeof(VoBuf) == 0x14 ? 1 : -1];
 
-// Functions defined later.
-int videoDecCreate(VideoDec* vd, unsigned char* mpegWork, int mpegWorkSize, u_long128* data, u_long128* tag,
-                   int tagSize, TimeStamp* pts, int n_pts);
+int videoDecCreate(VideoDec* vd, unsigned char* mpegWork, int mpegWorkSize, u_long128* data, u_long128* tag, int tagSize, TimeStamp* pts, int n_pts);
 int videoDecSetStream(VideoDec* vd, int strType, int ch, int (*cb)(sceMpeg*, sceMpegCbData*, void*), void* data);
 void videoDecBeginPut(VideoDec* vd, unsigned char** ptr0, int* len0, unsigned char** ptr1, int* len1);
 void videoDecEndPut(VideoDec* vd, int size);
@@ -227,16 +220,14 @@ static int isAudioOK();
 static void WakeThread(ccTscb*);
 static void initAll(char* bsfilename);
 static void termAll();
-static int copy2area(unsigned char* pd0, int d0, unsigned char* pd1, int d1, unsigned char* ps0, int s0,
-                     unsigned char* ps1, int s1);
+static int copy2area(unsigned char* pd0, int d0, unsigned char* pd1, int d1, unsigned char* ps0, int s0, unsigned char* ps1, int s1);
 static int decBs0(VideoDec* vd);
 static int mpegError(sceMpeg*, sceMpegCbDataError*, void*);
 static int mpegNodata(sceMpeg*, sceMpegCbData*, void*);
 static int mpegStopDMA(sceMpeg*, sceMpegCbData*, void*);
 static int mpegRestartDMA(sceMpeg*, sceMpegCbData*, void*);
 static int mpegTS(sceMpeg*, sceMpegCbDataTimeStamp*, void*);
-static int cpy2area(unsigned char* pd0, int d0, unsigned char* pd1, int d1, unsigned char* ps0, int s0,
-                    unsigned char* ps1, int s1);
+static int cpy2area(unsigned char* pd0, int d0, unsigned char* pd1, int d1, unsigned char* ps0, int s0, unsigned char* ps1, int s1);
 static void iopGetArea(int* pd0, int* d0, int* pd1, int* d1, AudioDec* ad, int pos);
 static int sendToIOP2area(int pd0, int d0, int pd1, int d1, unsigned char* ps0, int s0, unsigned char* ps1, int s1);
 static int sendToIOP(int dst, unsigned char* src, int size);
@@ -260,8 +251,6 @@ static void* defMainStack;
 static void* videoDecStack;
 ccTscb* wakeTesb;
 
-// Takes the thread as an argument, so the name store uses ccStartThread's
-// return value directly instead of reloading wakeTesb. The name is ours.
 static inline void setThreadName(ccTscb* t, char* name)
 {
     t->name = name;
@@ -280,8 +269,6 @@ int isStrFileInit;
 StrFile infile;
 static unsigned char _0_buf[ZERO_BUFF_SIZE] __attribute__((aligned(64)));
 
-// Inline: the game keeps ccSys in a saved register across the call (a pointer
-// parameter gets its own object). The name is ours.
 static inline void WaitVblankMode(ccSystem* s)
 {
     if (s->changeScreen_hf >= 0) {
@@ -347,8 +334,7 @@ static int readMpeg(VideoDec* vd, ReadBuf* rb, StrFile* file)
     int isPaused = 0;
 
     while (writerest > 4 && videoDecGetState(vd) != 3) {
-        if (ccSys->pad[0].push && vd->mpeg.frameCount > 10 &&
-            (ccSys->pad[0].push & (saveData->assignPADok | saveData->assignPADcancel | 0x800))) {
+        if (ccSys->pad[0].push && vd->mpeg.frameCount > 10 && (ccSys->pad[0].push & (saveData->assignPADok | saveData->assignPADcancel | 0x800))) {
             videoDecAbort(videoDec);
             retFlag = -1;
         }
@@ -517,8 +503,7 @@ int voBufIsFull(VoBuf* f)
     return f->count == f->size;
 }
 
-// Inline helpers on the output buffer (videoout.c). The game's code shows them
-// inlined; the out-of-line copies aren't in the game.
+// Output-buffer helpers from the SDK videoout.c sample.
 static inline int voBufIsEmpty(VoBuf* f)
 {
     return f->count == 0;
@@ -564,17 +549,23 @@ void setImageTag(unsigned int* tags, void* image, int index, int image_w, int im
         xdir = 0;
         sceGifPkCnt(&packet, 0, 0, 0);
         sceGifPkOpenGifTag(&packet, *(u_long128*)giftag);
-        sceGifPkAddGsAD(&packet, 0x50, (unsigned long)0 | ((unsigned long)0 << 16) | ((unsigned long)0 << 24) |
-                                           ((unsigned long)dbp << 32) | ((unsigned long)dbw << 48) | ((unsigned long)dpsm << 56));
+        sceGifPkAddGsAD(
+            &packet,
+            0x50,
+            (unsigned long)0 | ((unsigned long)0 << 16) | ((unsigned long)0 << 24) | ((unsigned long)dbp << 32) | ((unsigned long)dbw << 48) | ((unsigned long)dpsm << 56)
+        );
         sceGifPkAddGsAD(&packet, 0x52, (unsigned long)rrw | ((unsigned long)rrh << 32));
         sceGifPkCloseGifTag(&packet);
         for (i = 0; i < mbx; i++) {
             for (j = 0; j < mby; j++) {
                 sceGifPkCnt(&packet, 0, 0, 0);
                 sceGifPkOpenGifTag(&packet, *(u_long128*)giftag);
-                sceGifPkAddGsAD(&packet, 0x51,
-                                (unsigned long)0 | ((unsigned long)0 << 16) | ((unsigned long)(16 * i + dsax) << 32) |
-                                    ((unsigned long)(16 * j + dsay) << 48) | ((unsigned long)0 << 59));
+                sceGifPkAddGsAD(
+                    &packet,
+                    0x51,
+                    (unsigned long)0 | ((unsigned long)0 << 16) | ((unsigned long)(16 * i + dsax) << 32) | ((unsigned long)(16 * j + dsay) << 48)
+                        | ((unsigned long)0 << 59)
+                );
                 sceGifPkAddGsAD(&packet, 0x53, (unsigned long)xdir);
                 sceGifPkCloseGifTag(&packet);
                 tag = (unsigned long*)sceGifPkReserve(&packet, 4);
@@ -627,13 +618,15 @@ int vblankHandler()
                 sceGsSyncPath(0, 0);
                 sceDmaSend(dmaGif_loadimage, tag->v[0]);
                 tag->status = 1;
-            } else if (oddeven == 1 && tag->status == 1) {
+            }
+            else if (oddeven == 1 && tag->status == 1) {
                 ccSys->SwapDoubleBuffer(1);
                 sceGsSyncPath(0, 0);
                 sceDmaSend(dmaGif_loadimage, tag->v[1]);
                 tag->status = 0;
                 isFrameEnd = 1;
-            } else {
+            }
+            else {
                 goto end;
             }
             if (defMainTh) {
@@ -729,8 +722,7 @@ int pcmCallback(sceMpeg* mp, sceMpegCbDataStr* str, void* data)
     return (ret > 0) ? 1 : 0;
 }
 
-static int copy2area(unsigned char* pd0, int d0, unsigned char* pd1, int d1, unsigned char* ps0, int s0,
-                     unsigned char* ps1, int s1)
+static int copy2area(unsigned char* pd0, int d0, unsigned char* pd1, int d1, unsigned char* ps0, int s0, unsigned char* ps1, int s1)
 {
     if (d0 + d1 < s0 + s1) {
         return 0;
@@ -739,11 +731,13 @@ static int copy2area(unsigned char* pd0, int d0, unsigned char* pd1, int d1, uns
         memcpy(pd0, ps0, d0);
         memcpy(pd1, ps0 + d0, s0 - d0);
         memcpy(pd1 + s0 - d0, ps1, s1);
-    } else if (s1 >= d0 - s0) {
+    }
+    else if (s1 >= d0 - s0) {
         memcpy(pd0, ps0, s0);
         memcpy(pd0 + s0, ps1, d0 - s0);
         memcpy(pd1, ps1 + d0 - s0, s1 - (d0 - s0));
-    } else {
+    }
+    else {
         memcpy(pd0, ps0, s0);
         memcpy(pd0 + s0, ps1, s1);
     }
@@ -829,7 +823,8 @@ int strFileOpen(StrFile* file, char* filename)
         mode.datapattern = 0;
         while (!(ret = sceCdStStart(file->fp.lsn, &mode))) {
         }
-    } else {
+    }
+    else {
         file->fd = sceOpen(fn, SCE_RDONLY);
         if (file->fd < 0) {
             return 0;
@@ -852,7 +847,8 @@ int strFileClose(StrFile* file)
     if (file->isOnCD) {
         sceCdStStop();
         sceSifFreeIopHeap(file->iopBuf);
-    } else {
+    }
+    else {
         sceClose(file->fd);
     }
     return 1;
@@ -869,7 +865,8 @@ int strFileRead(StrFile* file, void* buff, int size)
         mode.datapattern = 0;
         ccCdStRead(size >> 11, buff, 0, file->fp.lsn, mode);
         count = size & ~0x7FF;
-    } else {
+    }
+    else {
         count = sceRead(file->fd, buff, size);
     }
     return count;
@@ -900,7 +897,6 @@ static inline int IsInRegion(int i, int start, int len, int n)
     return t >= 0 && t < len;
 }
 
-
 #define VB_IsInRegion(i, start, len, n) ((0 <= (((i) + (n) - (start)) % (n))) && ((((i) + (n) - (start)) % (n)) < (len)))
 #define VB_MIN(a, b) ((a) > (b) ? (b) : (a))
 #define VB_MAX(a, b) ((a) < (b) ? (b) : (a))
@@ -928,7 +924,8 @@ inline int getFIFOindex(ViBuf* f, void* addr)
 {
     if (addr == (void*)DmaAddr(f->tag + (f->n + 1))) {
         return 0;
-    } else {
+    }
+    else {
         return ((unsigned int)addr - (unsigned int)f->data) / VIBUF_ELM_SIZE;
     }
 }
@@ -982,7 +979,8 @@ void viBufBeginPut(ViBuf* f, unsigned char** ptr0, int* len0, unsigned char** pt
         *len0 = en;
         *ptr1 = 0;
         *len1 = 0;
-    } else {
+    }
+    else {
         *ptr0 = (unsigned char*)f->data + es;
         *len0 = f->buffSize - es;
         *ptr1 = (unsigned char*)f->data;
@@ -1066,8 +1064,7 @@ int viBufRestartDMA(ViBuf* f)
     unsigned int d4madr_next = f->env.d4madr - ((fp + ifc) << 4);
     unsigned int d4qwc_next = f->env.d4qwc + (fp + ifc);
     unsigned int d4tadr_next = f->env.d4tadr;
-    // Read again (as in the Release 3.0 sample's init block): the value then lives
-    // in a shared temp, which gives the game's registers.
+
     d4tadr_next = f->env.d4tadr;
     unsigned int d4chcr_next = f->env.d4chcr | 0x100;
     int index;
@@ -1085,7 +1082,8 @@ int viBufRestartDMA(ViBuf* f)
             f->dmaStart = f->n - 1;
             f->dmaN++;
         }
-    } else if ((index = getFIFOindex(f, (void*)f->env.d4madr)) != (index_next = getFIFOindex(f, (void*)d4madr_next))) {
+    }
+    else if ((index = getFIFOindex(f, (void*)f->env.d4madr)) != (index_next = getFIFOindex(f, (void*)d4madr_next))) {
         d4tadr_next = VB_TAG_ADDR(index);
         d4qwc_next = (VB_DATA_ADDR(index) - d4madr_next) >> 4;
         id = (VB_WRAP_ADDR(f->env.d4madr) == VB_DATA_ADDR((f->dmaStart + f->dmaN) % f->n)) ? 0 : 3;
@@ -1145,7 +1143,8 @@ int viBufModifyPts(ViBuf* f, TimeStamp* new_ts)
                     }
                     f->count_ts = VB_MAX(f->count_ts - 1, 0);
                 }
-            } else {
+            }
+            else {
                 loop = 0;
             }
             rd = (rd + 1) % f->n_ts;
@@ -1190,7 +1189,6 @@ int viBufGetTs(ViBuf* f, TimeStamp* ts)
     return 1;
 }
 
-// Not in the game: auto-inlined into videoDecCreate (vibuf.c).
 int viBufCreate(ViBuf* f, u_long128* data, u_long128* tag, int size, TimeStamp* ts, int n_ts)
 {
     struct SemaParam param;
@@ -1209,7 +1207,6 @@ int viBufCreate(ViBuf* f, u_long128* data, u_long128* tag, int size, TimeStamp* 
     return 1;
 }
 
-// Not in the game: auto-inlined (vibuf.c).
 void viBufEndPut(ViBuf* f, int size)
 {
     WaitSema(f->sema);
@@ -1218,7 +1215,6 @@ void viBufEndPut(ViBuf* f, int size)
     SignalSema(f->sema);
 }
 
-// Not in the game: auto-inlined (vibuf.c).
 int viBufPutTs(ViBuf* f, TimeStamp* ts)
 {
     int ret;
@@ -1241,7 +1237,6 @@ int viBufPutTs(ViBuf* f, TimeStamp* ts)
     return ret;
 }
 
-// Not in the game: auto-inlined (vibuf.c).
 void viBufFlush(ViBuf* f)
 {
     WaitSema(f->sema);
@@ -1249,7 +1244,6 @@ void viBufFlush(ViBuf* f)
     SignalSema(f->sema);
 }
 
-// Not in the game: auto-inlined (vibuf.c).
 int viBufCount(ViBuf* f)
 {
     int ret;
@@ -1260,8 +1254,7 @@ int viBufCount(ViBuf* f)
     return ret;
 }
 
-int videoDecCreate(VideoDec* vd, unsigned char* mpegWork, int mpegWorkSize, u_long128* data, u_long128* tag,
-                   int tagSize, TimeStamp* pts, int n_pts)
+int videoDecCreate(VideoDec* vd, unsigned char* mpegWork, int mpegWorkSize, u_long128* data, u_long128* tag, int tagSize, TimeStamp* pts, int n_pts)
 {
     sceMpegCreate(&vd->mpeg, mpegWork, mpegWorkSize);
     sceMpegAddCallback(&vd->mpeg, sceMpegCbError, (sceMpegCallback)mpegError, 0);
@@ -1374,7 +1367,6 @@ void videoDecMain(VideoDec* vd)
     vd->state = 3;
 }
 
-// Not in the game: auto-inlined into decBs0 (videoout.c).
 static inline VoData* voBufGetData(VoBuf* f)
 {
     return voBufIsFull(f) ? 0 : f->data + f->write;
@@ -1461,8 +1453,7 @@ static int mpegTS(sceMpeg*, sceMpegCbDataTimeStamp* cbts, void*)
     return 1;
 }
 
-static int cpy2area(unsigned char* pd0, int d0, unsigned char* pd1, int d1, unsigned char* ps0, int s0,
-                    unsigned char* ps1, int s1)
+static int cpy2area(unsigned char* pd0, int d0, unsigned char* pd1, int d1, unsigned char* ps0, int s0, unsigned char* ps1, int s1)
 {
     if (d0 + d1 < s0 + s1) {
         return 0;
@@ -1471,11 +1462,13 @@ static int cpy2area(unsigned char* pd0, int d0, unsigned char* pd1, int d1, unsi
         memcpy(pd0, ps0, d0);
         memcpy(pd1, ps0 + d0, s0 - d0);
         memcpy(pd1 + s0 - d0, ps1, s1);
-    } else if (s1 >= d0 - s0) {
+    }
+    else if (s1 >= d0 - s0) {
         memcpy(pd0, ps0, s0);
         memcpy(pd0 + s0, ps1, d0 - s0);
         memcpy(pd1, ps1 + d0 - s0, s1 - (d0 - s0));
-    } else {
+    }
+    else {
         memcpy(pd0, ps0, s0);
         memcpy(pd0 + s0, ps1, s1);
     }
@@ -1555,7 +1548,8 @@ void audioDecBeginPut(AudioDec* ad, unsigned char** ptr0, int* len0, unsigned ch
         *len0 = len;
         *ptr1 = 0;
         *len1 = 0;
-    } else {
+    }
+    else {
         *ptr0 = ad->data + ad->put;
         *len0 = ad->size - ad->put;
         *ptr1 = ad->data;
@@ -1644,7 +1638,8 @@ static void iopGetArea(int* pd0, int* d0, int* pd1, int* d1, AudioDec* ad, int p
         *d0 = len;
         *pd1 = 0;
         *d1 = 0;
-    } else {
+    }
+    else {
         *pd0 = ad->iopBuff + ad->iopLastPos;
         *d0 = ad->iopBuffSize - ad->iopLastPos;
         *pd1 = ad->iopBuff;
@@ -1661,7 +1656,8 @@ static int sendToIOP2area(int pd0, int d0, int pd1, int d1, unsigned char* ps0, 
         if (diff >= s1) {
             s0 -= diff - s1;
             s1 = 0;
-        } else {
+        }
+        else {
             s1 -= diff;
         }
     }
@@ -1669,11 +1665,13 @@ static int sendToIOP2area(int pd0, int d0, int pd1, int d1, unsigned char* ps0, 
         sendToIOP(pd0, ps0, d0);
         sendToIOP(pd1, ps0 + d0, s0 - d0);
         sendToIOP(pd1 + s0 - d0, ps1, s1);
-    } else if (s1 >= d0 - s0) {
+    }
+    else if (s1 >= d0 - s0) {
         sendToIOP(pd0, ps0, s0);
         sendToIOP(pd0 + s0, ps1, d0 - s0);
         sendToIOP(pd1, ps1 + d0 - s0, s1 - (d0 - s0));
-    } else {
+    }
+    else {
         sendToIOP(pd0, ps0, s0);
         sendToIOP(pd0 + s0, ps1, s1);
     }

@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\source\area06.cpp
-// Event area 6: an outdoor area with drifting clouds, animated objects and a
-// scrolling cloud texture.
-
 #include "eetypes.h"
 #include "source/area.h"
 #include "source/mother.h"
@@ -18,7 +14,7 @@
 #include "system/syslayer.h"
 #include "system/system.h"
 
-class EVENTAREA06 : public EVENTAREA {  // size 0x270
+class EVENTAREA06 : public EVENTAREA {
 public:
     /* 0x1C4 */ int dirc;
     /* 0x1D0 */ sceVu0FVECTOR pos;
@@ -36,18 +32,16 @@ public:
     void DrawObj2();
     void DrawFloor();
     void Draw();
-};
+}; /* size 0x270 */
 typedef char check_size_EVENTAREA06[sizeof(EVENTAREA06) == 0x270 ? 1 : -1];
 
-class LIGHT_INFO {  // size 0x8
+class LIGHT_INFO {
 public:
     /* 0x00 */ int type;
     /* 0x04 */ char* lightName;
-};
+}; /* size 0x8 */
 typedef char check_size_LIGHT_INFO[sizeof(LIGHT_INFO) == 0x8 ? 1 : -1];
 
-// Inline helpers: the game evaluates their arguments before the pointer
-// they act on. The names are ours.
 inline void* GetSubst(ccAnm* anm, char* name)
 {
     return anm->GetSubstAdrsF(name, 0);
@@ -61,11 +55,9 @@ inline void* GetChunk(ccStream* s, char* name)
 inline void SetBgColor(ccSystem* sys, unsigned int color)
 {
     sys->bgColor = color;
-    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq =
-        (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
+    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
 }
 
-// Not in the debug info.
 static STATIC_MODEL_INFO EA_MODELTABLE06[3] = {
     { 0, "MDL_se3_5fl1", 0, 0, 100000.0f },
     { 0, "MDL_se3_5ob1", 0, 0, 100000.0f },
@@ -73,30 +65,19 @@ static STATIC_MODEL_INFO EA_MODELTABLE06[3] = {
 };
 
 STATIC_OBJ_INFO EA_OBJTABLE06[21] = {
-    { 0, 0, "ANM_se3_5fe1a", 2, "DMY_fe_dummy00", 100000.0f },
-    { 0, 0, "ANM_se3_5fe1a", 2, "DMY_fe_dummy01", 100000.0f },
-    { 0, 0, "ANM_se3_5fe1a", 2, "DMY_fe_dummy02", 100000.0f },
-    { 0, 0, "ANM_se3_5fe1a", 2, "DMY_fe_dummy03", 100000.0f },
-    { 0, 0, "ANM_se3_5fe1a", 2, "DMY_fe_dummy04", 100000.0f },
-    { 0, 0, "ANM_se3_5fe1a", 2, "DMY_fe_dummy05", 100000.0f },
-    { 0, 0, "ANM_se3_5fe1a", 2, "DMY_fe_dummy06", 100000.0f },
-    { 0, 0, "ANM_se3_5fe1a", 2, "DMY_fe_dummy07", 100000.0f },
-    { 0, 0, "ANM_se3_5fe1a", 2, "DMY_fe_dummy08", 100000.0f },
-    { 0, 0, "ANM_se3_5fe1a", 2, "DMY_fe_dummy09", 100000.0f },
-    { 0, 0, "ANM_se3_5fe1a", 2, "DMY_fe_dummy10", 100000.0f },
-    { 0, 0, "ANM_se3_5pl1a", 2, "DMY_pl1_dummy00", 100000.0f },
-    { 0, 0, "ANM_se3_5pl1a", 2, "DMY_pl1_dummy01", 100000.0f },
-    { 0, 0, "ANM_se3_5pl1a", 2, "DMY_pl1_dummy02", 100000.0f },
-    { 0, 0, "ANM_se3_5pl1a", 2, "DMY_pl1_dummy03", 100000.0f },
-    { 0, 0, "ANM_se3_5pl1a", 2, "DMY_pl1_dummy04", 100000.0f },
-    { 0, 0, "ANM_se3_5pl2a", 2, "DMY_pl2_dummy00", 100000.0f },
-    { 0, 0, "ANM_se3_5pl2a", 2, "DMY_pl2_dummy01", 100000.0f },
-    { 0, 0, "ANM_se3_5pl2a", 2, "DMY_pl2_dummy02", 100000.0f },
-    { 0, 0, "ANM_se3_5pl2a", 2, "DMY_pl2_dummy03", 100000.0f },
+    { 0, 0, "ANM_se3_5fe1a", 2, "DMY_fe_dummy00", 100000.0f },  { 0, 0, "ANM_se3_5fe1a", 2, "DMY_fe_dummy01", 100000.0f },
+    { 0, 0, "ANM_se3_5fe1a", 2, "DMY_fe_dummy02", 100000.0f },  { 0, 0, "ANM_se3_5fe1a", 2, "DMY_fe_dummy03", 100000.0f },
+    { 0, 0, "ANM_se3_5fe1a", 2, "DMY_fe_dummy04", 100000.0f },  { 0, 0, "ANM_se3_5fe1a", 2, "DMY_fe_dummy05", 100000.0f },
+    { 0, 0, "ANM_se3_5fe1a", 2, "DMY_fe_dummy06", 100000.0f },  { 0, 0, "ANM_se3_5fe1a", 2, "DMY_fe_dummy07", 100000.0f },
+    { 0, 0, "ANM_se3_5fe1a", 2, "DMY_fe_dummy08", 100000.0f },  { 0, 0, "ANM_se3_5fe1a", 2, "DMY_fe_dummy09", 100000.0f },
+    { 0, 0, "ANM_se3_5fe1a", 2, "DMY_fe_dummy10", 100000.0f },  { 0, 0, "ANM_se3_5pl1a", 2, "DMY_pl1_dummy00", 100000.0f },
+    { 0, 0, "ANM_se3_5pl1a", 2, "DMY_pl1_dummy01", 100000.0f }, { 0, 0, "ANM_se3_5pl1a", 2, "DMY_pl1_dummy02", 100000.0f },
+    { 0, 0, "ANM_se3_5pl1a", 2, "DMY_pl1_dummy03", 100000.0f }, { 0, 0, "ANM_se3_5pl1a", 2, "DMY_pl1_dummy04", 100000.0f },
+    { 0, 0, "ANM_se3_5pl2a", 2, "DMY_pl2_dummy00", 100000.0f }, { 0, 0, "ANM_se3_5pl2a", 2, "DMY_pl2_dummy01", 100000.0f },
+    { 0, 0, "ANM_se3_5pl2a", 2, "DMY_pl2_dummy02", 100000.0f }, { 0, 0, "ANM_se3_5pl2a", 2, "DMY_pl2_dummy03", 100000.0f },
     { 0, 0, "ANM_se3_5pl2a", 2, "DMY_pl2_dummy04", 100000.0f },
 };
 
-// Not in the debug info.
 static char* EA_BGNAME06[5] = {
     "CMP_se3_5bac1", "CMP_se3_5clo1_1", "CMP_se3_5clo1_2", "CMP_se3_5clo2", "CMP_se3_5su1",
 };
@@ -197,7 +178,8 @@ EVENTAREA06::EVENTAREA06()
     }
     if (game->areaPrev == 2) {
         dmy = (ccDummyPosRotChunk*)ccs->GetChunkAdrsF("DMY_marker02", 0);
-    } else {
+    }
+    else {
         dmy = (ccDummyPosRotChunk*)ccs->GetChunkAdrsF("DMY_marker01", 0);
     }
     dmy->pos[3] = dmy->rot[2];

@@ -1,37 +1,15 @@
-// D:\usr\RpgUS\prog\source\fellow05.cpp
-// Party member 5: a ccFellow with its own animations, run by its own thread.
-
 #include "source/spcchar.h"
 #include "system/thread.h"
 
-class ccFellow05 : public ccFellow {  // size 0x250
+class ccFellow05 : public ccFellow {
 public:
     ccFellow05(int listNum);
-};
+}; /* size 0x250 */
 
 static char* fellowAnimTbl[22] = {
-    "ANM_cla1nut0",
-    "ANM_cla1nut1",
-    "ANM_cla1nut2",
-    "ANM_cla1nut3",
-    "ANM_cla1nut4",
-    "ANM_cla1run0",
-    "ANM_cla1wal0",
-    "ANM_cla1dmg0",
-    "ANM_cla1dmg1",
-    "ANM_cla1dwn0",
-    "ANM_cla1dwn0",
-    "ANM_cla1nut2",
-    "ANM_cla1nut2",
-    "ANM_cla1nut2",
-    "ANM_cla1nut2",
-    "ANM_cla1atc0",
-    "ANM_cla1atc1",
-    "ANM_cla1mag0",
-    "ANM_cla1mag1",
-    "ANM_cla1ski2",
-    "ANM_cla1ski3",
-    "ANM_cla1ski4",
+    "ANM_cla1nut0", "ANM_cla1nut1", "ANM_cla1nut2", "ANM_cla1nut3", "ANM_cla1nut4", "ANM_cla1run0", "ANM_cla1wal0", "ANM_cla1dmg0",
+    "ANM_cla1dmg1", "ANM_cla1dwn0", "ANM_cla1dwn0", "ANM_cla1nut2", "ANM_cla1nut2", "ANM_cla1nut2", "ANM_cla1nut2", "ANM_cla1atc0",
+    "ANM_cla1atc1", "ANM_cla1mag0", "ANM_cla1mag1", "ANM_cla1ski2", "ANM_cla1ski3", "ANM_cla1ski4",
 };
 
 static ccFellow05* fw;
@@ -89,6 +67,6 @@ ccFellow05::ccFellow05(int listNum)
 {
     SetBaseParam(ccGetCharParam(5));
     SpcListNum = listNum;
-    // The cast makes the table load before `this`, as in the game.
+
     Initialize((char**)fellowAnimTbl);
 }

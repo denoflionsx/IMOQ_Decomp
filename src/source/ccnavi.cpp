@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\source\ccnavi.cpp
-// Navigation: routes between the root town's landmarks (along its main
-// lines and junctions), and path finding on the dungeon's 2D map.
-
 #include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"
@@ -19,14 +15,13 @@
 
 typedef unsigned int u_long128 __attribute__((mode(TI)));
 
-// Clears a vector with the VU0's zero register. The name is ours.
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
-class list {  // size 0x8
+class list {
 public:
     /* 0x00 */ char num;
     /* 0x04 */ float dist;
-};
+}; /* size 0x8 */
 typedef char check_size_list[sizeof(list) == 0x8 ? 1 : -1];
 
 extern signed short naviMarkTable[];
@@ -187,14 +182,13 @@ ccNavi::~ccNavi()
     }
 }
 
-// Inline (the game's slp and glp are v0 in its debug info). The name is ours.
 static inline int NearLine(int m)
 {
     return abs(naviMapPtr[m].near[0]);
 }
 
 #ifdef NON_MATCHING
-// Not matched yet: the route setters' argument moves are scheduled differently (18 words).
+
 int ccNavi::RouteSearchByMap(float* start, float* goal)
 {
     int smp;
@@ -224,7 +218,8 @@ int ccNavi::RouteSearchByMap(float* start, float* goal)
         if (tp[0] == -1.0f) {
             result = 0;
         }
-    } else {
+    }
+    else {
         for (i = 0; i < 8; i++) {
             if (naviMapPtr[smp].link[i] == -1) {
                 break;
@@ -273,7 +268,7 @@ set:
     return result;
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/ccnavi/RouteSearchByMap__6ccNaviFPfPf.s")
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/ccnavi", RouteSearchByMap__6ccNaviFPfPf);
 #endif
 
 unsigned char* ccNavi::SetRouteP2M(unsigned char* rt, int start, int goal)
@@ -359,13 +354,15 @@ unsigned char* ccNavi::SetRouteMainLine(unsigned char* rt, int num, int start, i
         }
     }
     asm { sw zero, 0(zero); nop }
-found:
-    if (f) {
+    found : if (f)
+    {
         while (goal != line[k]) {
             *rt++ = line[k];
             k--;
         }
-    } else {
+    }
+    else
+    {
         while (goal != line[k]) {
             *rt++ = line[k];
             k++;
@@ -390,7 +387,7 @@ void ccNavi::SetRouteOptimize(unsigned char* rt, float*, float*)
     }
     p2 = p1;
     p1 = rt;
-    // Tested at the top: the game's loop isn't rotated.
+
     while (1) {
         if (*p2 == g) {
             break;
@@ -488,7 +485,8 @@ float ccNavi::CheckMainLineLink(unsigned char* path, int sml, int gml, int sjct,
             dn = 0.0f;
             path[0]++;
             path[path[0]] = gjct;
-        } else {
+        }
+        else {
             dn = CheckDistMainLine(sml, sjct, gjct);
             path[0]++;
             path[path[0]] = gjct;
@@ -545,7 +543,7 @@ float ccNavi::CheckMainLineLink(unsigned char* path, int sml, int gml, int sjct,
 }
 
 #ifdef NON_MATCHING
-// Not matched yet: the walk loop's shape (29 words).
+
 float ccNavi::CheckDistMainLine(int ml, int sjct, int gjct)
 {
     int a;
@@ -575,8 +573,8 @@ float ccNavi::CheckDistMainLine(int ml, int sjct, int gjct)
         }
     }
     asm { sw zero, 0(zero); nop }
-found:
-    while (b != m[j + a]) {
+    found : while (b != m[j + a])
+    {
         sceVu0SubVector(tp, naviMapPtr[m[j + a]].pos, naviMapPtr[m[j + a + 1]].pos);
         dn += sqrtf(sceVu0InnerProduct(tp, tp));
         a++;
@@ -584,7 +582,7 @@ found:
     return dn;
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/ccnavi/CheckDistMainLine__6ccNaviFiii.s")
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/ccnavi", CheckDistMainLine__6ccNaviFiii);
 #endif
 
 unsigned int ccNavi::CheckCommonMainLine(int jct1, int jct2)
@@ -615,7 +613,7 @@ unsigned int ccNavi::CheckCommonMainLine(int jct1, int jct2)
 }
 
 #ifdef NON_MATCHING
-// Not matched yet: register coloring of rt/line/start/goal (19 words).
+
 unsigned char* ccNavi::SetRouteMainLineLink(unsigned char* rt, unsigned char* link)
 {
     int i;
@@ -649,7 +647,7 @@ unsigned char* ccNavi::SetRouteMainLineLink(unsigned char* rt, unsigned char* li
     return rt;
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/ccnavi/SetRouteMainLineLink__6ccNaviFPUcPUc.s")
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/ccnavi", SetRouteMainLineLink__6ccNaviFPUcPUc);
 #endif
 
 int ccNavi::GetDestination(float* p)
@@ -720,8 +718,7 @@ int ccNavi::PathFindingInDungeon(int sx, int sy, int gx, int gy)
         if (sx == gx && sy == gy) {
             return 0;
         }
-        if (sx < mapX || sx > mapX + mapS - 1 || sy < mapY || sy > mapY + mapS - 1 ||
-            gx < mapX || gx > mapX + mapS - 1 || gy < mapY || gy > mapY + mapS - 1) {
+        if (sx < mapX || sx > mapX + mapS - 1 || sy < mapY || sy > mapY + mapS - 1 || gx < mapX || gx > mapX + mapS - 1 || gy < mapY || gy > mapY + mapS - 1) {
             return 0;
         }
         if (!(buf[gy + (gx << 8)] & 0xF)) {
@@ -769,7 +766,7 @@ int ccNavi::PathFindingInDungeon(int sx, int sy, int gx, int gy)
 }
 
 #ifdef NON_MATCHING
-// Not matched yet: loop shape and the neighbour index forms.
+
 int ccNavi::HeuristicType1(short* bp)
 {
     int a;
@@ -828,7 +825,7 @@ int ccNavi::HeuristicType1(short* bp)
     return 0;
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/ccnavi/HeuristicType1__6ccNaviFPs.s")
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/ccnavi", HeuristicType1__6ccNaviFPs);
 #endif
 
 int ccNavi::ShortPath(short* bp, int x, int y)
@@ -943,16 +940,13 @@ int ccNavi::MakeBeaconTbl(ccPath* tbl, short* bp, int gx, int gy)
     return result;
 }
 
-// Inline (the game's i is v0 in its debug info: its value comes from here). The
-// name is ours.
 static inline int NextOf(ccPath* t, int i)
 {
     return t->pos[i].next;
 }
 
 #ifdef NON_MATCHING
-// Not matched yet (22 words): the game's copy loop ends in beq + b, and its exit
-// label gets an alignment nop. The registers and debug info match.
+
 int ccNavi::SetBeacon(ccPath* tbl)
 {
     int i;
@@ -981,7 +975,7 @@ int ccNavi::SetBeacon(ccPath* tbl)
     return n;
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/ccnavi/SetBeacon__6ccNaviFP6ccPath.s")
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/ccnavi", SetBeacon__6ccNaviFP6ccPath);
 #endif
 
 int ccNavi::LinkInfo(short* bp, int x, int y)
@@ -1077,7 +1071,7 @@ int ccNavi::LinkNum(short* bp, int x, int y)
 }
 
 #pragma opt_common_subs off
-// The game recomputes route[n] for each coordinate.
+
 void ccNavi::CheckBeaconPos(float* p, int n)
 {
     float b[4];
@@ -1090,7 +1084,7 @@ void ccNavi::CheckBeaconPos(float* p, int n)
 #pragma opt_common_subs reset
 
 #pragma opt_common_subs off
-// The game recomputes route[n] for each coordinate.
+
 void ccNavi::CheckBeaconPos2D(float* p, int n)
 {
     *(u_long128*)p = 0;
@@ -1143,8 +1137,6 @@ static inline int NaviBit3(unsigned char* t, int x, int y)
     return 0;
 }
 
-// Inline arguments are bound right to left, so the four neighbour terms are
-// computed bit 1 first and summed at the end (ccnavi SetPathFindingMap).
 static inline int NaviBitSum(int b8, int b4, int b2, int b1)
 {
     return b1 + (b2 + (b8 + b4));
@@ -1170,8 +1162,7 @@ void SetPathFindingMap()
                 for (y = mm[1]; y < mm[1] + mm[2]; y++) {
                     a = t[y + (x << 8)];
                     if (a != 0 && a != 4) {
-                        buf[y + (x << 8)] = NaviBitSum(NaviBit3(t, x, y), NaviBit2(t, x, y),
-                                                     NaviBit1(t, x, y), NaviBit0(t, x, y));
+                        buf[y + (x << 8)] = NaviBitSum(NaviBit3(t, x, y), NaviBit2(t, x, y), NaviBit1(t, x, y), NaviBit0(t, x, y));
                     }
                 }
             }

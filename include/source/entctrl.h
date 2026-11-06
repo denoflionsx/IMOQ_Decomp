@@ -1,5 +1,3 @@
-// Map entry objects (source/entctrl.cpp). Layouts from the game's DWARF info
-// (docs/dwarf/source/entctrl.h).
 #ifndef ENTCTRL_H
 #define ENTCTRL_H
 
@@ -10,7 +8,7 @@ class ccAnm;
 class ccClump;
 class ccStream;
 
-class ccEntryParam {  // size 0x60
+class ccEntryParam {
 public:
     /* 0x00 */ sceVu0FVECTOR pos;
     /* 0x10 */ sceVu0FVECTOR dirc;
@@ -25,9 +23,9 @@ public:
     /* 0x40 */ int entRoot;
     /* 0x44 */ int land;
     /* 0x48 */ int param[4];
-};
+}; /* size 0x60 */
 
-class ccEntryObj : public ccChar {  // size 0x1d0
+class ccEntryObj : public ccChar {
 public:
     /* 0xE0 */ unsigned char objFlag : 1;
     /* 0xE0 */ unsigned char initFlag : 1;
@@ -53,52 +51,52 @@ public:
     /* 0x1C0 */ ccEntryObj* pre;
     /* 0x1C4 */ ccEntryObj* next;
     /* 0x1C8 */ void (*destFunc)(ccEntryObj*);
-    /* 0x1CC */ // vtable pointer
+    /* 0x1CC: vtable pointer */
 
     ccEntryObj();
     ~ccEntryObj();
     virtual unsigned char main();
     void deleteCmnd(int flg);
-};
+}; /* size 0x1d0 */
 
-class ccEntry {  // size 0x48
+class ccEntry {
 public:
     /* 0x00 */ int exist;
-    /* 0x04 */ ccChar *(*func)(ccEntry *);
+    /* 0x04 */ ccChar* (*func)(ccEntry*);
     /* 0x08 */ int esize;
-    /* 0x0C */ ccEntryParam *ep;
-    /* 0x10 */ ccStream *ccsc;
-    /* 0x14 */ ccStream *ccsc2;
+    /* 0x0C */ ccEntryParam* ep;
+    /* 0x10 */ ccStream* ccsc;
+    /* 0x14 */ ccStream* ccsc2;
     /* 0x18 */ char (*anm)[30];
-    /* 0x1C */ int unk1C;  // not in the dump; clut starts at 0x20
+    /* 0x1C */ int unk1C; // Unknown field; clut begins at 0x20.
     /* 0x20 */ char clut[30];
     /* 0x40 */ ccFileList fileList;
-};
+}; /* size 0x48 */
 typedef char check_size_ccEntry[sizeof(ccEntry) == 0x48 ? 1 : -1];
 
-class ccEntryCtrl {  // size 0x40
+class ccEntryCtrl {
 public:
     /* 0x00 */ int area;
     /* 0x04 */ int areaNum;
     /* 0x08 */ int floor;
     /* 0x0C */ int block;
     /* 0x10 */ int enNum;
-    /* 0x14 */ ccEntryObj *enHead;
-    /* 0x18 */ ccEntryObj *enFoot;
+    /* 0x14 */ ccEntryObj* enHead;
+    /* 0x18 */ ccEntryObj* enFoot;
     /* 0x1C */ int mcNum;
-    /* 0x20 */ ccEntryObj *mcHead;
-    /* 0x24 */ ccEntryObj *mcFoot;
+    /* 0x20 */ ccEntryObj* mcHead;
+    /* 0x24 */ ccEntryObj* mcFoot;
     /* 0x28 */ int gimNum;
-    /* 0x2C */ ccEntryObj *gimHead;
-    /* 0x30 */ ccEntryObj *gimFoot;
+    /* 0x2C */ ccEntryObj* gimHead;
+    /* 0x30 */ ccEntryObj* gimFoot;
     /* 0x34 */ int npcNum;
-    /* 0x38 */ ccEntryObj *npcHead;
-    /* 0x3C */ ccEntryObj *npcFoot;
+    /* 0x38 */ ccEntryObj* npcHead;
+    /* 0x3C */ ccEntryObj* npcFoot;
 
     ccEntryObj* entryObject(ccEntryParam* ep);
     void deleteEventEntry(ccEntryParam* ep);
     void entryCircleObject(ccEntryObj* obj);
-};
+}; /* size 0x40 */
 typedef char check_size_ccEntryCtrl[sizeof(ccEntryCtrl) == 0x40 ? 1 : -1];
 
 extern ccEntryCtrl* g_entCtrl;

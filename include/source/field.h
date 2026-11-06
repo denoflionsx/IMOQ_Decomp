@@ -1,5 +1,3 @@
-// Field maps (source/field.cpp). Generated from the game's DWARF info by
-// tools/dwarf_class.py.
 #ifndef FIELD_H
 #define FIELD_H
 
@@ -10,14 +8,14 @@ class ccDistantLight;
 class ccModel;
 class ccStream;
 
-class tagQUAD {  // size 0x60
+class tagQUAD {
 public:
     /* 0x00 */ sceVu0FVECTOR pos[4];
     /* 0x40 */ sceVu0FVECTOR face[2];
-};
+}; /* size 0x60 */
 typedef char check_size_tagQUAD[sizeof(tagQUAD) == 0x60 ? 1 : -1];
 
-class FIELD {  // size 0xcfd40
+class FIELD {
 public:
     /* 0x00 */ tagQUAD quad[80][80];
     /* 0x96000 */ sceVu0FVECTOR vn[80][80];
@@ -38,7 +36,7 @@ public:
     /* 0xCEA70 */ char check2[40][40];
     /* 0xCF0B0 */ char check3[40][40];
     /* 0xCF6F0 */ char mnt[40][40];
-    /* 0xCFD30 */ ccStream *ccsc;
+    /* 0xCFD30 */ ccStream* ccsc;
 
     FIELD();
     ~FIELD();
@@ -58,7 +56,7 @@ public:
     void CalcQuadVertexNormal();
     void CalcVertexColor(float* ambient, ccDistantLight* light);
     void InitQuad();
-};
+}; /* size 0xcfd40 */
 typedef char check_size_FIELD[sizeof(FIELD) == 0xcfd40 ? 1 : -1];
 
 void Lambert(float* light, float* n, float* color, float* ambient, float* lightcolor);

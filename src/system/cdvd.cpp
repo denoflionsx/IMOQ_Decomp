@@ -1,6 +1,3 @@
-// D:\usr\RpgUS\prog\system\cdvd.cpp
-// The CD/DVD drive: IOP reboot and modules, file lookup, reads and streaming.
-
 #include "libcdvd.h"
 #include "sifrpc.h"
 #include "string.h"

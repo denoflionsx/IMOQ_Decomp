@@ -1,11 +1,9 @@
-// The CD/DVD drive: startup, file lookup, reads and streaming (system/cdvd.cpp).
-// Generated from the game's DWARF info by tools/dwarf_class.py.
 #ifndef CDVD_H
 #define CDVD_H
 
 #include "libcdvd.h"
 
-class ccCdvd {  // size 0x1c4
+class ccCdvd {
 public:
     /* 0x00 */ sceCdRMode cdMode;
     /* 0x04 */ unsigned int sectNum;
@@ -17,14 +15,16 @@ public:
     /* 0x1BC */ sceCdCLOCK clock;
 
     ccCdvd();
-    // Inline setter: ccCdInit loads ccCd before the value here, as an inline
-    // call does. The name is ours.
-    void SetSpindle(int spindl) { cdMode.spindlctrl = spindl; }
+
+    void SetSpindle(int spindl)
+    {
+        cdMode.spindlctrl = spindl;
+    }
     int Read2(unsigned int lsn, unsigned int sectSize, void* buf);
     int ReadSt(unsigned int sectSize, void* buf);
     void StStart(unsigned int lsn);
     void StInit();
-};
+}; /* size 0x1c4 */
 typedef char check_size_ccCdvd[sizeof(ccCdvd) == 0x1c4 ? 1 : -1];
 
 extern ccCdvd* ccCd;

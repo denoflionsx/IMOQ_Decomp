@@ -1,6 +1,3 @@
-// D:\usr\RpgUS\prog\system\sysblt.cpp
-// Texture transfers: blocks of image data and their load-image packets.
-
 #include "include_asm.h"
 #include "eekernel.h"
 #include "libgraph.h"
@@ -19,8 +16,7 @@ void ccBltData::Init(unsigned char type, unsigned char psm, unsigned short w, un
     dataAdrs = (u_long128*)_ccMalloc(0, dataSize << 4, 0, 0);
     flag = 0;
     dupFlag = 1;
-    *(unsigned long*)&bitbltbuf = ((unsigned long)bw << 16) | ((unsigned long)psm << 24) |
-                                  ((unsigned long)bw << 48) | ((unsigned long)psm << 56);
+    *(unsigned long*)&bitbltbuf = ((unsigned long)bw << 16) | ((unsigned long)psm << 24) | ((unsigned long)bw << 48) | ((unsigned long)psm << 56);
     *(unsigned long*)&trxreg = (unsigned long)w | ((unsigned long)h << 32);
 }
 
@@ -33,9 +29,7 @@ void ccBltData::MakePacketLoadDataSub(ccLayer* layer, int num, _sceDmaTag* tag)
     }
 }
 
-// Not decompiled yet: builds the load-image packet (DMA and GIF tags) in work
-// taken through an inlined ccDrawPacket allocator.
-INCLUDE_ASM("asm/nonmatchings/system/sysblt/MakePacketLoadDataSub__9ccBltDataFP7ccLayerP10_sceDmaTag.s")
+INCLUDE_ASM("asm/main/nonmatchings/system/system", MakePacketLoadDataSub__9ccBltDataFP7ccLayerP10_sceDmaTag);
 
 void ccBltData::LoadData()
 {
@@ -87,12 +81,12 @@ void ccBltGrp::AddBltInfo(ccBltData* blt)
 {
     if (!infoRoot) {
         infoRoot = blt;
-    } else {
+    }
+    else {
         infoEnd->next = blt;
     }
     infoEnd = blt;
     blt->next = 0;
 }
 
-// Not decompiled yet: the same packet for every block of the group.
-INCLUDE_ASM("asm/nonmatchings/system/sysblt/AddLoadImageDL__8ccBltGrpFP7ccLayer.s")
+INCLUDE_ASM("asm/main/nonmatchings/system/system", AddLoadImageDL__8ccBltGrpFP7ccLayer);

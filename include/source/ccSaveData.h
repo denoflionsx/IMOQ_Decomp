@@ -1,21 +1,18 @@
-// The save data (ccSaveData) and the classes it contains. Generated from the
-// game's DWARF info by tools/dwarf_class.py; each class checks its size.
-// The original header name is not in the debug info.
 #ifndef CCSAVEDATA_H
 #define CCSAVEDATA_H
 
 #include "libvu0.h"
 #include "source/common.h"
 
-class ccItemList {  // size 0x4
+class ccItemList {
 public:
     /* 0x00 */ signed short id;
     /* 0x02 */ char category;
     /* 0x03 */ char num;
-};
+}; /* size 0x4 */
 typedef char check_size_ccItemList[sizeof(ccItemList) == 0x4 ? 1 : -1];
 
-class GROWTH_PARAM {  // size 0x18
+class GROWTH_PARAM {
 public:
     /* 0x00 */ signed short level;
     /* 0x02 */ signed short size;
@@ -26,10 +23,10 @@ public:
     /* 0x0C */ signed short pure;
     /* 0x0E */ signed short type[3];
     /* 0x14 */ int foodNum;
-};
+}; /* size 0x18 */
 typedef char check_size_GROWTH_PARAM[sizeof(GROWTH_PARAM) == 0x18 ? 1 : -1];
 
-class ccSaveData {  // size 0x8530
+class ccSaveData {
 public:
     /* 0x00 */ char plName[24];
     /* 0x18 */ char plRealName[24];
@@ -134,15 +131,15 @@ public:
     void SetSpcBaseMsg();
     void SetSpcItemTown();
     void SetTradeItemTown();
-    void NewGame(int f);  // source/sdmng.cpp
+    void NewGame(int f); // source/sdmng.cpp
     void LoadGame();
     void ConvGame();
 
     void CheckWriteBbs(int& th, int& msg);
     void SetFountain(int w);
-};
+}; /* size 0x8530 */
 typedef char check_size_ccSaveData[sizeof(ccSaveData) == 0x8530 ? 1 : -1];
 
-extern ccSaveData* saveData;  // source/dtmenu.cpp
+extern ccSaveData* saveData; // source/dtmenu.cpp
 
 #endif

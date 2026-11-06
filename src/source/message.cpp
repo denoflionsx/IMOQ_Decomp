@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\source\message.cpp
-// Message windows: the bottom message box (paged text, a name tag, yes/no
-// selection) and the chat bubbles shown over characters' heads.
-
 #include "include_asm.h"
 #include "libvu0.h"
 #include "string.h"
@@ -16,23 +12,18 @@
 #include "system/sprite.h"
 #include "system/system.h"
 
-// Not in the debug info.
 static const ccEvMsgData errorData = {
     0x100,
     "#R\x82\x64\x82\x71\x82\x71\x82\x6E\x82\x71#W",
     "#R\x83\x81\x83\x62\x83\x5A\x81\x5B\x83\x57\x83\x66\x81\x5B\x83\x5E\x82\xAA\x82\xA0\x82\xE8\x82\xDC\x82\xB9\x82\xF1#W",
 };
 
-// Inline: the game converts both coordinates after loading them. The name is
-// ours.
 static inline void SetPosOf(ccSprite* s, int x, int y)
 {
     s->dx = x;
     s->dy = y;
 }
 
-// Inline setters that take the sprite first: the game loads the sprite
-// pointer before the values. The names are ours.
 static inline void SetColorOf(ccSprite* s, int n)
 {
     s->SetColor(n);
@@ -86,7 +77,7 @@ ccMessage::~ccMessage()
 }
 
 #ifdef NON_MATCHING
-// Not matched yet: register choices from the first store on (window->layer), and the text loops.
+
 void ccMessage::Disp()
 {
     int wf;
@@ -154,7 +145,8 @@ void ccMessage::Disp()
         kanjiAlpha += 24;
         if (kanjiAlpha < 0) {
             kanjiAlpha = 0;
-        } else if (kanjiAlpha >= 128) {
+        }
+        else if (kanjiAlpha >= 128) {
             kanjiAlpha = 128;
         }
         break;
@@ -175,12 +167,14 @@ void ccMessage::Disp()
             if (msg.str[0]) {
                 window->SetPos(x, y);
                 window->DispSquareName(0x1D, 3);
-            } else {
+            }
+            else {
                 window->dx = x;
                 window->dy = 8.0f + (16.0f + y);
                 window->DispSquare(0x1D, 3, 0);
             }
-        } else {
+        }
+        else {
             window->SetPos(x, y - 32.0f - ln * 20);
             window->DispSquare(0x1D, ln, 0);
         }
@@ -190,10 +184,12 @@ void ccMessage::Disp()
             if (!(msg.emode & 0x100)) {
                 if (strLine >= 4) {
                     strLine = 4;
-                } else if (strClm[strLine] < 0) {
+                }
+                else if (strClm[strLine] < 0) {
                     strCnt = 0;
                     strLine++;
-                } else {
+                }
+                else {
                     strCnt++;
                     if (strCnt >= ((msg.emode & 0x200) ? 1 : 1)) {
                         strCnt = 0;
@@ -215,7 +211,8 @@ void ccMessage::Disp()
                     if (kanjiAlpha) {
                         if (msg.emode & 0x400) {
                             kanji[i]->kt = 0;
-                        } else {
+                        }
+                        else {
                             kanji[i]->kt = 2;
                         }
                         ofs = (i == 0) ? 6 : 14;
@@ -223,7 +220,8 @@ void ccMessage::Disp()
                         kanji[i]->dy = ofs + (y + i * 27);
                         if (cursol == 4 && select + 2 == i) {
                             kanji[i]->SetColor(22);
-                        } else {
+                        }
+                        else {
                             kanji[i]->SetColor(7);
                         }
                         kanji[i]->SetAlpha(kanjiAlpha);
@@ -231,7 +229,8 @@ void ccMessage::Disp()
                     }
                 }
             }
-        } else {
+        }
+        else {
             iy = (int)y - 32 - ln * 20;
             for (i = 0; i < ln; i++) {
                 if (sf[i]) {
@@ -240,7 +239,8 @@ void ccMessage::Disp()
                         if (msg.emode & 0x400) {
                             kanji[i]->kt = 0;
                             kanji[i]->dx = 256 - sf[i] * 4;
-                        } else {
+                        }
+                        else {
                             kanji[i]->kt = 2;
                             kanji[i]->dx = 256 - ccKanjiStrWidth(msgStr[i], 2) / 2;
                         }
@@ -257,33 +257,38 @@ void ccMessage::Disp()
         if (type == 5) {
             window->dx = 256.0f;
             window->dy = 92.0f + y;
-        } else {
+        }
+        else {
             window->dx = 256.0f;
             window->dy = y - 20.0f;
         }
         window->DispPageCursol(0);
-    } else if (cursol == 3) {
+    }
+    else if (cursol == 3) {
         if (windowAlpha) {
             if (type == 5) {
                 window->dx = 256.0f;
                 window->dy = 108.0f + y;
-            } else {
+            }
+            else {
                 window->dx = 256.0f;
                 window->dy = y - 4.0f;
             }
             window->DispPageCursol(1);
         }
-    } else if (cursol == 4) {
+    }
+    else if (cursol == 4) {
         window->SetColor(7);
         window->SetAlpha(kanjiAlpha);
         window->DispSelectCursol(22.0f + x, (16.0f + y) + (select + 2) * 27, 0x1A, select, kanjiAlpha, 3);
-    } else {
+    }
+    else {
         window->InitCursol(0);
     }
     window->SendPacket();
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/message/Disp__9ccMessageFv.s")
+INCLUDE_ASM("asm/main/nonmatchings/source/message", Disp__9ccMessageFv);
 #endif
 
 void ccMessage::Close()
@@ -303,7 +308,7 @@ void ccMessage::CloseInstant()
 }
 
 #ifdef NON_MATCHING
-// Not matched yet: the game uses one saved register fewer in the copy loop.
+
 void ccMessage::SetMsg(ccMsgData* m, char* n)
 {
     signed short clm;
@@ -313,11 +318,13 @@ void ccMessage::SetMsg(ccMsgData* m, char* n)
     if (m->emode & 0x100) {
         clm = -1;
         strLine = 4;
-    } else {
+    }
+    else {
         clm = 0;
         if (n || m->str[0]) {
             strLine = 1;
-        } else {
+        }
+        else {
             strLine = 0;
         }
     }
@@ -332,21 +339,25 @@ void ccMessage::SetMsg(ccMsgData* m, char* n)
             if (sf[i] < 73) {
                 strcpy(msgStr[i], m->str[i]);
                 msg.str[i] = msgStr[i];
-            } else {
+            }
+            else {
                 sf[i] = 0;
                 msg.str[i] = 0;
             }
-        } else if (i == 0 && name) {
+        }
+        else if (i == 0 && name) {
             sf[i] = ccKanjiStrlen(name);
             strClm[i] = -1;
             if (sf[i] < 73) {
                 strcpy(msgStr[i], name);
                 msg.str[i] = msgStr[i];
-            } else {
+            }
+            else {
                 sf[i] = 0;
                 msg.str[i] = 0;
             }
-        } else {
+        }
+        else {
             sf[i] = 0;
             strClm[i] = 0;
             msg.str[i] = 0;
@@ -355,7 +366,7 @@ void ccMessage::SetMsg(ccMsgData* m, char* n)
     cursol = 0;
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/message/SetMsg__9ccMessageFP9ccMsgDataPc.s")
+INCLUDE_ASM("asm/main/nonmatchings/source/message", SetMsg__9ccMessageFP9ccMsgDataPc);
 #endif
 
 void ccMessage::Open(ccMsgData* m, char* n, int grp, int msgnum)
@@ -413,11 +424,13 @@ void ccMessage::SetMsg(ccEvMsgData* m, char* n)
     if (m->emode & 0x100) {
         clm = -1;
         strLine = 4;
-    } else {
+    }
+    else {
         clm = 0;
         if (n || *m->str) {
             strLine = 1;
-        } else {
+        }
+        else {
             strLine = 0;
         }
     }
@@ -431,11 +444,13 @@ void ccMessage::SetMsg(ccEvMsgData* m, char* n)
         if (sf[0] < 73) {
             strcpy(msgStr[0], name);
             msg.str[0] = msgStr[0];
-        } else {
+        }
+        else {
             sf[0] = 0;
             msg.str[0] = 0;
         }
-    } else {
+    }
+    else {
         sf[0] = 0;
         strClm[0] = 0;
         msg.str[0] = 0;
@@ -448,11 +463,13 @@ void ccMessage::SetMsg(ccEvMsgData* m, char* n)
             if (sf[i] < 73) {
                 strcpy(msgStr[i], str);
                 msg.str[i] = msgStr[i];
-            } else {
+            }
+            else {
                 sf[i] = 0;
                 msg.str[i] = 0;
             }
-        } else {
+        }
+        else {
             sf[i] = 0;
             strClm[i] = 0;
             msg.str[i] = 0;
@@ -543,7 +560,8 @@ int ccMessage::Check(int chk)
                 }
                 if (chk == 0) {
                     Change((ccMsgData*)data + 1, name, grpNum, msgNum);
-                } else {
+                }
+                else {
                     Change((ccEvMsgData*)data + 1, name, grpNum, msgNum);
                 }
                 break;
@@ -582,11 +600,13 @@ int ccMessage::Check(int chk)
                     cursol = 4;
                     break;
                 }
-            } else {
+            }
+            else {
                 ccEvVoiceStop();
                 waitCloseCnt = 2;
             }
-        } else if (strLine >= 4) {
+        }
+        else if (strLine >= 4) {
             switch ((unsigned char)msg.emode) {
             case 0:
                 cursol = 2;
@@ -624,7 +644,8 @@ void ccMessage::DispMsg(ccMsgData* m, char* n)
 {
     if (mode != 9) {
         Open(m, n, -1, -1);
-    } else {
+    }
+    else {
         SetMsg(m, n);
     }
     mode = 8;
@@ -636,7 +657,8 @@ void ccMessage::DispMsg(ccEvMsgData* m, char* n)
 {
     if (mode != 9) {
         Open(m, n, -1, -1);
-    } else {
+    }
+    else {
         SetMsg(m, n);
     }
     mode = 8;
@@ -645,7 +667,7 @@ void ccMessage::DispMsg(ccEvMsgData* m, char* n)
 }
 
 #ifdef NON_MATCHING
-// Not matched yet: the game uses one saved register fewer in the copy loop.
+
 void ccMessage::SetInfo(char** mc)
 {
     int i;
@@ -660,14 +682,15 @@ void ccMessage::SetInfo(char** mc)
             strcpy(msgStr[i], mc[i]);
             msg.str[i] = msgStr[i];
             ln = i + 1;
-        } else {
+        }
+        else {
             sf[i] = 0;
             msg.str[i] = 0;
         }
     }
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/message/SetInfo__9ccMessageFPPc.s")
+INCLUDE_ASM("asm/main/nonmatchings/source/message", SetInfo__9ccMessageFPPc);
 #endif
 
 void ccMessage::OpenInfo(char* m0, char* m1, char* m2, char* m3, int grp, int msgnum)
@@ -729,7 +752,8 @@ void ccMessage::DispInfo(char* m0, char* m1, char* m2, char* m3)
 
     if (mode != 9) {
         OpenInfo(m0, m1, m2, m3, -1, -1);
-    } else {
+    }
+    else {
         mc[0] = m0;
         mc[1] = m1;
         mc[2] = m2;
@@ -770,7 +794,7 @@ ccChatMsg::~ccChatMsg()
 }
 
 #ifdef NON_MATCHING
-// Not matched yet: registers in the draw loop (15 words).
+
 void ccChatMsg::Disp(int t)
 {
     int hv[4];
@@ -796,7 +820,8 @@ void ccChatMsg::Disp(int t)
                         scope[i][2] = cn[i];
                         df |= 1 << i;
                     }
-                } else {
+                }
+                else {
                     cf[i] = 0;
                 }
             }
@@ -830,7 +855,7 @@ void ccChatMsg::Disp(int t)
     window->SendPacket();
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/message/Disp__9ccChatMsgFi.s")
+INCLUDE_ASM("asm/main/nonmatchings/source/message", Disp__9ccChatMsgFi);
 #endif
 
 void ccChatMsg::CheckScope()
@@ -865,7 +890,7 @@ void ccChatMsg::CheckScope()
                         }
                     }
                 } while (flg);
-                // Inside the if: the game's skip branches go past it.
+
                 scope[i][1] = y0;
             }
             if (y0 < ymin) {

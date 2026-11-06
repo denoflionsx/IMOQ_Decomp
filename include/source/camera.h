@@ -1,4 +1,3 @@
-// The game camera (source/camera.cpp).
 #ifndef CAMERA_H
 #define CAMERA_H
 
@@ -6,7 +5,7 @@
 
 class ccCam;
 
-class CAMERA {  // size 0x70
+class CAMERA {
 public:
     /* 0x00 */ sceVu0FVECTOR pos;
     /* 0x10 */ sceVu0FVECTOR view;
@@ -19,7 +18,7 @@ public:
     /* 0x5C */ int type;
     /* 0x60 */ int resetFlag;
     /* 0x64 */ float resetDirc;
-};
+}; /* size 0x70 */
 typedef char check_size_CAMERA[sizeof(CAMERA) == 0x70 ? 1 : -1];
 
 extern CAMERA* activeCamPtr;

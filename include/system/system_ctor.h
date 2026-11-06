@@ -1,6 +1,4 @@
-// Inline constructors for the system object's debug menus, kept apart from
-// system.h (see syslayer_ctor.h). Each constructor clears its base's fields
-// again: the game's code stores them once per level.
+// Each constructor level clears the base fields again.
 #ifndef SYSTEM_CTOR_H
 #define SYSTEM_CTOR_H
 

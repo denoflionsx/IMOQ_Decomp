@@ -1,6 +1,3 @@
-// D:\usr\RpgUS\prog\source\gimmick.cpp
-// Map gimmicks: entry objects that react when a character affects them.
-
 #include "source/gimmick.h"
 
 ccGimmick::ccGimmick()
@@ -10,7 +7,6 @@ ccGimmick::ccGimmick()
     affectFunc = ccGimmickAffect;
 }
 
-// affectFunc of every gimmick: mark it as affected.
 void ccGimmickAffect(ccChar* p)
 {
     ccGimmick* lgm;

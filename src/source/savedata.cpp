@@ -1,8 +1,3 @@
-// D:\usr\RpgUS\prog\source\savedata.cpp
-// Saving from the desktop: pick a memory card slot and one of its twelve
-// files, confirm, and save. The screen parts match the title screen's
-// loader (source/DataControl.cpp).
-
 #include "include_asm.h"
 #include "stdio.h"
 #include "string.h"
@@ -20,7 +15,7 @@
 #include "system/sysview.h"
 #include "system/system.h"
 
-extern ccSprite* menuWin;  // source/evmng.cpp
+extern ccSprite* menuWin;
 
 // Messages are NUL-separated lines ending in an empty line.
 static char* STR_YES = "YES\0";
@@ -34,30 +29,21 @@ static char* STR_PARODY = " Parody Mode";
 
 #include "source/namemsg.h"
 
-// Inline, taking the sprite first: the game loads the layer before the
-// sprite (as in acces). The name is ours.
 static inline void SetLayer(ccSprite* s, ccLayer* l)
 {
     s->layer = l;
 }
 
-// Calling SetColor through a pointer parameter binds its this to a plain
-// variable, as the game's register order needs (as in acces). The name is
-// ours.
 static inline void SetColorOf(ccSprite* s, int n)
 {
     s->SetColor(n);
 }
 
-// Inline: the game computes the kanji pointer between the line's call and
-// the scale constants (as in DataControl). The name is ours.
 static inline void DispStr(ccKanji* k, char* str)
 {
     k->Disp(str, -1, 1.0f, 1.0f);
 }
 
-// Inline, taking the layer last: arguments bind right to left, so the game
-// loads the layer before the constants (as in stfroll). The name is ours.
 static inline void SetFrameOf(float x, float y, float w, float h, float cx, float cy, float ax, float ay, ccLayer* l)
 {
     l->view->SetFrame(x, y, w, h, cx, cy, ax, ay);
@@ -101,9 +87,14 @@ int SaveData_control::MainSaveData_control()
 
 void SaveData_control::SetData(ccStream* ccsc, ccLayer* TempLay)
 {
-    // Code-free: they shift the compiler's stale "contains a call" bytes so
-    // the second SetFrame's constants load in the game's order (QUIRKS.md).
-    {} {} enum KnobE { KNOB };
+    // FAKEMATCH: provisional declarations alter MWCC literal ordering.
+    {
+    }
+    {
+    }
+    enum KnobE {
+        KNOB
+    };
     mask = new ccMask(10, 0);
     info = new ccMask(WID * HI, 0);
     icon = new ccMask(3, 0);
@@ -338,8 +329,7 @@ void SaveData_control::DiaWindow()
 {
     char ColStr[10] = "";
 
-    // Code-free: shifts the compiler's stale "contains a call" byte so the
-    // scale constants load in the game's order (QUIRKS.md).
+    // FAKEMATCH: provisional declarations alter MWCC literal ordering.
     typedef int KnobT;
     strcpy(ColStr, "#G");
     diakanji[0].SetAlpha(alpha);
@@ -347,7 +337,8 @@ void SaveData_control::DiaWindow()
     if (KeyRepeat(0x1000)) {
         ccSeOn(6);
         dialog++;
-    } else if (KeyRepeat(0x4000)) {
+    }
+    else if (KeyRepeat(0x4000)) {
         ccSeOn(6);
         dialog--;
     }
@@ -364,7 +355,8 @@ void SaveData_control::DiaWindow()
         diakanji[0].SetPos(YNpos.x + 50.0f, YNpos.y + 32.0f);
         diakanji[0].Disp(ColStr, -1, 1.0f, 1.0f);
         TimeAlphaCurDraw(YNpos.x + 35.0f, YNpos.y + 32.0f + 2.0f, 1);
-    } else {
+    }
+    else {
         strcat(ColStr, STR_YES);
         diakanji[1].SetPos(YNpos.x + 50.0f, YNpos.y + 16.0f);
         diakanji[1].Disp(ColStr, -1, 1.0f, 1.0f);
@@ -381,18 +373,13 @@ void SaveData_control::DiaWindow()
     }
 }
 
-// Nonmatching: the game loads laysize.x, MoveY, laysize.y and then listNO,
-// evaluating Y's sum left first; here listNO loads before MoveY. Plain
-// expressions evaluate the product first; passing listNO to an inline makes
-// the sum left-first but binds listNO at the top.
 void SaveData_control::DrawCur()
 {
     float X;
     float Y;
 
     X = laysize.x;
-    // The no-op cast makes the left operand heavier, so the sum is evaluated
-    // left first and listNO is loaded after MoveY and laysize.y, as in the game.
+    // FAKEMATCH: the no-op cast changes expression evaluation order.
     Y = (float)(laysize.y) + MoveY * listNO + MoveY + 3.0f;
     TimeAlphaCurDraw(X, Y, 0);
 }
@@ -411,7 +398,8 @@ void SaveData_control::TimeAlphaCurDraw(int x, int y, int Modeflg)
         TmpAlpha = ccSys->count & 0x7F;
         tp0 = 0x40;
         tp1 = 0x80;
-    } else {
+    }
+    else {
         TmpAlpha = (ccSys->count * 5) % 0xA0;
         tp0 = 0x50;
         tp1 = 0xA0;
@@ -424,7 +412,8 @@ void SaveData_control::TimeAlphaCurDraw(int x, int y, int Modeflg)
         mask->SetAlpha(TmpAlpha2);
         mask->SetTexPos(0, 0, 1);
         mask->SetSize(13, 10);
-    } else {
+    }
+    else {
         pn = saveSys->result;
         if (pn & 0x8000) {
             TmpAlpha = 0x50;
@@ -445,7 +434,6 @@ void SaveData_control::TimeAlphaCurDraw(int x, int y, int Modeflg)
     mask->SetAlpha(0x80);
 }
 
-// The pulsing button mark after a message (as in DataControl).
 void SaveData_control::DispButton(int dx, int dy)
 {
     float spd;
@@ -459,7 +447,8 @@ void SaveData_control::DispButton(int dx, int dy)
         spd = ccSys->count % 24;
         sp0 = 12.0f;
         sp1 = 24.0f;
-    } else {
+    }
+    else {
         spd = ccSys->count % 48;
         sp0 = 24.0f;
         sp1 = 48.0f;
@@ -495,16 +484,19 @@ void SaveData_control::SlotSelect()
     if (KeyRepeat(0x1000)) {
         Slot--;
         ccSeOn(6);
-    } else if (KeyRepeat(0x4000)) {
+    }
+    else if (KeyRepeat(0x4000)) {
         Slot++;
         ccSeOn(6);
-    } else if (ccSys->pad[0].push & saveData->assignPADok) {
+    }
+    else if (ccSys->pad[0].push & saveData->assignPADok) {
         SaveMode = 2;
         listNO = saveSys->fileNum + 1;
         dialog = 0;
         ccSeOn(4);
         saveSys->LoadInfoReq(Slot);
-    } else if (ccSys->pad[0].push & saveData->assignPADcancel) {
+    }
+    else if (ccSys->pad[0].push & saveData->assignPADcancel) {
         SaveMode = 7;
     }
     if (Slot < 0) {
@@ -540,7 +532,8 @@ void SaveData_control::SlotStateData()
     if (pn == 1) {
         if (Slot == 0) {
             SaveMode = 4;
-        } else {
+        }
+        else {
             SaveMode = 5;
         }
         dialog = 0;
@@ -569,7 +562,8 @@ void SaveData_control::SlotStateData()
             dialog = 0;
             ccSeOn(7);
             saveSys->NextProccess(dialog);
-        } else if (ccSys->pad[0].push & saveData->assignPADok) {
+        }
+        else if (ccSys->pad[0].push & saveData->assignPADok) {
             alpha = 0;
             ccSeOn(4);
             saveSys->NextProccess(dialog);
@@ -581,8 +575,6 @@ void SaveData_control::SlotStateData()
     }
 }
 
-// Inline: the game loads saveSys before it scales the index (as in
-// DataControl). The name is ours.
 static inline ccSaveDataInfo* InfoOf(ccSaveSys* s, int n)
 {
     return &s->info[n];
@@ -625,7 +617,8 @@ void SaveData_control::Slot_control()
             dialog = 0;
             ccSeOn(7);
             saveSys->NextProccess(dialog);
-        } else if (ccSys->pad[0].push & saveData->assignPADok) {
+        }
+        else if (ccSys->pad[0].push & saveData->assignPADok) {
             ccSeOn(4);
             saveSys->NextProccess(dialog);
         }
@@ -642,7 +635,8 @@ void SaveData_control::Slot_control()
             if (SaveMode != 1) {
                 SetSavePar(infoState, fn);
             }
-        } else {
+        }
+        else {
             ParFlg = 1;
         }
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
@@ -650,10 +644,12 @@ void SaveData_control::Slot_control()
             SaveMode = 1;
             ccSeOn(7);
             saveSys->SlotSelectReq();
-        } else if (ccSys->pad[0].push & saveData->assignPADok) {
+        }
+        else if (ccSys->pad[0].push & saveData->assignPADok) {
             if (Slot == 0) {
                 tempback = &Back[1];
-            } else {
+            }
+            else {
                 tempback = &Back[2];
             }
             fn = listNO - 1;
@@ -699,14 +695,16 @@ void SaveData_control::SetSavePar(ccSaveDataInfo* infoState, int no)
         for (n = 0; n < 5; n++) {
             SetColorOf(&kanji[n], 6);
         }
-    } else if (infoState->parodyFlag) {
+    }
+    else if (infoState->parodyFlag) {
         dec2sjis(no + 1, NO, 2, 2);
         sprintf(Str_Par, "%s%s", STR_DATA, NO);
         sprintf(Str_Info, "%s", STR_PARODY);
         for (n = 0; n < 5; n++) {
             SetColorOf(&kanji[n], 18);
         }
-    } else {
+    }
+    else {
         dec2sjis(no + 1, NO, 2, 2);
         sprintf(Str_Par, "%s%s", STR_DATA, NO);
         for (n = 0; n < 5; n++) {
@@ -731,7 +729,8 @@ void SaveData_control::SetSavePar(ccSaveDataInfo* infoState, int no)
         kanji[1].Disp(infoState->name, -1, 1.0f, 1.0f);
         kanji[2].SetPos(Mojipos.x, Mojipos.y + 64.0f);
         kanji[2].Disp(Str_TIME, -1, 1.0f, 1.0f);
-    } else {
+    }
+    else {
         for (n = 0; n < 5; n++) {
             SetColorOf(&kanji[n], 7);
         }
@@ -783,7 +782,8 @@ void SaveData_control::SaveData()
             ccSeOn(7);
             saveSys->NextProccess(dialog);
             m_DammyInfoState = *infoState;
-        } else if (ccSys->pad[0].push & saveData->assignPADok) {
+        }
+        else if (ccSys->pad[0].push & saveData->assignPADok) {
             ccSeOn(4);
             saveSys->NextProccess(dialog);
             m_DammyInfoState = *infoState;
@@ -820,7 +820,8 @@ void SaveData_control::ListMove()
         }
         ccSeOn(6);
         ParFlg = 0;
-    } else if (KeyRepeat(0x4000)) {
+    }
+    else if (KeyRepeat(0x4000)) {
         listNO++;
         ccSeOn(6);
         if (listNO > 12) {
@@ -884,7 +885,8 @@ void SaveData_control::ResWindow()
     for (; X < Windowsize.wid; X += 8) {
         if (X > 7) {
             info->SetTexPos(8, 31, 1);
-        } else {
+        }
+        else {
             info->SetTexPos(0, 31, 1);
         }
         if (X >= Windowsize.wid - 8.0f) {
@@ -897,7 +899,8 @@ void SaveData_control::ResWindow()
         for (X = 0; X < Windowsize.wid; X += 8) {
             if (X == 0) {
                 info->SetTexPos(0, 39, 1);
-            } else {
+            }
+            else {
                 info->SetTexPos(8, 39, 1);
             }
             if (X >= Windowsize.wid - 8.0f) {
@@ -910,7 +913,8 @@ void SaveData_control::ResWindow()
     for (X = 0; X < Windowsize.wid; X += 8) {
         if (X > 7) {
             info->SetTexPos(8, 47, 1);
-        } else {
+        }
+        else {
             info->SetTexPos(0, 47, 1);
         }
         if (X >= Windowsize.wid - 8.0f) {

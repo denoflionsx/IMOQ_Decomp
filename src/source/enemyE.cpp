@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\source\enemyE.cpp
-// Enemy type E (four variants, x1/r1/e1/t1): a ccEnemy with weapon trails and
-// dust; t1 raises dust rings at its feet as it walks.
-
 #include "libvu0.h"
 #include "include_asm.h"
 #include "source/calc.h"
@@ -11,7 +7,7 @@
 #include "system/libcc3d.h"
 #include "system/libccs2.h"
 
-class ccEnemyE : public ccEnemy {  // size 0x350
+class ccEnemyE : public ccEnemy {
 public:
     /* 0x340 */ ccEnemyWeaponCtrl* wc;
     /* 0x344 */ ccEnemyDustCtrl* dc;
@@ -21,66 +17,25 @@ public:
     void action();
     void exclusive();
     void note(ccAnmNote* note);
-};
+}; /* size 0x350 */
 typedef char check_size_ccEnemyE[sizeof(ccEnemyE) == 0x350 ? 1 : -1];
 
 char eex1AnmTbl[11][30] = {
-    "ANM_eex1atc0",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "ANM_eex1nut0",
-    "ANM_eex1mov0",
-    "ANM_eex1dmg0",
-    "ANM_eex1dmg1",
-    "ANM_eex1dwn0",
+    "ANM_eex1atc0", "", "", "", "", "", "ANM_eex1nut0", "ANM_eex1mov0", "ANM_eex1dmg0", "ANM_eex1dmg1", "ANM_eex1dwn0",
 };
 
 char eer1AnmTbl[11][30] = {
-    "ANM_eer1atc0",
-    "ANM_eer1atc1",
-    "ANM_eer1mag0",
-    "ANM_eer1mag0",
-    "",
-    "",
-    "ANM_eer1nut0",
-    "ANM_eer1nut0",
-    "ANM_eer1dmg0",
-    "ANM_eer1dmg1",
-    "ANM_eer1dwn0",
+    "ANM_eer1atc0", "ANM_eer1atc1", "ANM_eer1mag0", "ANM_eer1mag0", "", "", "ANM_eer1nut0", "ANM_eer1nut0", "ANM_eer1dmg0", "ANM_eer1dmg1", "ANM_eer1dwn0",
 };
 
 char eee1AnmTbl[11][30] = {
-    "ANM_eee1atc0",
-    "ANM_eee1atc1",
-    "ANM_eee1mag0",
-    "ANM_eee1mag0",
-    "",
-    "",
-    "ANM_eee1nut0",
-    "ANM_eee1mov0",
-    "ANM_eee1dmg0",
-    "ANM_eee1dmg1",
-    "ANM_eee1dwn0",
+    "ANM_eee1atc0", "ANM_eee1atc1", "ANM_eee1mag0", "ANM_eee1mag0", "", "", "ANM_eee1nut0", "ANM_eee1mov0", "ANM_eee1dmg0", "ANM_eee1dmg1", "ANM_eee1dwn0",
 };
 
 char eet1AnmTbl[11][30] = {
-    "ANM_eet1atc0",
-    "ANM_eet1atc1",
-    "ANM_eet1mag0",
-    "ANM_eet1mag0",
-    "",
-    "",
-    "ANM_eet1nut0",
-    "ANM_eet1mov0",
-    "ANM_eet1dmg0",
-    "ANM_eet1dmg1",
-    "ANM_eet1dwn0",
+    "ANM_eet1atc0", "ANM_eet1atc1", "ANM_eet1mag0", "ANM_eet1mag0", "", "", "ANM_eet1nut0", "ANM_eet1mov0", "ANM_eet1dmg0", "ANM_eet1dmg1", "ANM_eet1dwn0",
 };
 
-// Not in the debug info.
 static ccEnemyWpInfo eex1WpInfo[1] = {
     { "", "OBJ_eex1body", 0x1F92, 1.0f, 0.0f, 0, 1, 1, { { -50.0f, -75.0f, 125.0f, 1.0f } } },
 };
@@ -101,7 +56,15 @@ static ccEnemyWpInfo eee1WpInfo[3] = {
 
 static ccEnemyWpInfo eet1WpInfo[4] = {
     { "", "OBJ_t0 head", 0x192, 1.0f, 0.0f, 0, 1, 1, { { 180.0f, 55.0f, 0.0f, 1.0f } } },
-    { "", "OBJ_t0 head", 0xDE, 1.0f, -1.0f, 2, 12, 4, { { 100.0f, 55.0f, 90.0f, 1.0f }, { 180.0f, 55.0f, 40.0f, 1.0f }, { 180.0f, 55.0f, -40.0f, 1.0f }, { 100.0f, 55.0f, -90.0f, 1.0f } } },
+    { "",
+      "OBJ_t0 head",
+      0xDE,
+      1.0f,
+      -1.0f,
+      2,
+      12,
+      4,
+      { { 100.0f, 55.0f, 90.0f, 1.0f }, { 180.0f, 55.0f, 40.0f, 1.0f }, { 180.0f, 55.0f, -40.0f, 1.0f }, { 100.0f, 55.0f, -90.0f, 1.0f } } },
     { "", "OBJ_t0 head", 0x612, 0.6f, 0.0f, 0, 1, 1, { { 90.0f, -3.0f, 70.0f, 1.0f } } },
     { "", "OBJ_t0 head", 0x612, 0.6f, 0.0f, 0, 1, 1, { { 90.0f, -3.0f, -70.0f, 1.0f } } },
 };
@@ -112,18 +75,12 @@ static ccEnemyDustInfo eer1DustInfo[2] = {
 };
 
 static ccEnemyDustInfo eet1DustInfo[12] = {
-    { 10, 8, 30, 8, 64, 80, 5.0f, 0.0f, { 0.0f, 0.0f, 0.0f, 1.0f } },
-    { 0, 8, 20, 8, 32, 84, 4.0f, 150.0f, { 0.0f, 0.0f, 0.0f, 1.0f } },
-    { 1, 8, 20, 8, 33, 41, 4.0f, 50.0f, { 170.0f, -200.0f, 0.0f, 1.0f } },
-    { 1, 8, 20, 8, 33, 41, 4.0f, 50.0f, { -170.0f, -200.0f, 0.0f, 1.0f } },
-    { 2, 8, 20, 16, 3, 40, 4.0f, 50.0f, { 180.0f, -100.0f, 0.0f, 1.0f } },
-    { 2, 8, 20, 16, 7, 40, 4.0f, 50.0f, { -180.0f, -100.0f, 0.0f, 1.0f } },
-    { 2, 8, 20, 8, 78, 86, 4.0f, 50.0f, { 180.0f, -100.0f, 0.0f, 1.0f } },
-    { 2, 8, 20, 8, 78, 86, 4.0f, 50.0f, { -180.0f, -100.0f, 0.0f, 1.0f } },
-    { 7, 8, 20, 1, 78, 45, 4.0f, 50.0f, { 170.0f, -250.0f, 0.0f, 1.0f } },
-    { 7, 8, 20, 1, 0, 45, 4.0f, 50.0f, { 170.0f, 150.0f, 0.0f, 1.0f } },
-    { 7, 8, 20, 1, 45, 90, 4.0f, 50.0f, { -170.0f, -250.0f, 0.0f, 1.0f } },
-    { 7, 8, 20, 1, 45, 90, 4.0f, 50.0f, { -170.0f, 150.0f, 0.0f, 1.0f } },
+    { 10, 8, 30, 8, 64, 80, 5.0f, 0.0f, { 0.0f, 0.0f, 0.0f, 1.0f } },       { 0, 8, 20, 8, 32, 84, 4.0f, 150.0f, { 0.0f, 0.0f, 0.0f, 1.0f } },
+    { 1, 8, 20, 8, 33, 41, 4.0f, 50.0f, { 170.0f, -200.0f, 0.0f, 1.0f } },  { 1, 8, 20, 8, 33, 41, 4.0f, 50.0f, { -170.0f, -200.0f, 0.0f, 1.0f } },
+    { 2, 8, 20, 16, 3, 40, 4.0f, 50.0f, { 180.0f, -100.0f, 0.0f, 1.0f } },  { 2, 8, 20, 16, 7, 40, 4.0f, 50.0f, { -180.0f, -100.0f, 0.0f, 1.0f } },
+    { 2, 8, 20, 8, 78, 86, 4.0f, 50.0f, { 180.0f, -100.0f, 0.0f, 1.0f } },  { 2, 8, 20, 8, 78, 86, 4.0f, 50.0f, { -180.0f, -100.0f, 0.0f, 1.0f } },
+    { 7, 8, 20, 1, 78, 45, 4.0f, 50.0f, { 170.0f, -250.0f, 0.0f, 1.0f } },  { 7, 8, 20, 1, 0, 45, 4.0f, 50.0f, { 170.0f, 150.0f, 0.0f, 1.0f } },
+    { 7, 8, 20, 1, 45, 90, 4.0f, 50.0f, { -170.0f, -250.0f, 0.0f, 1.0f } }, { 7, 8, 20, 1, 45, 90, 4.0f, 50.0f, { -170.0f, 150.0f, 0.0f, 1.0f } },
 };
 
 static char footObjTbl[4][30] = {
@@ -223,8 +180,7 @@ void ccEnemyE::think()
     defaultThink();
 }
 
-// The knobs give the game's float load order (compiler decomp, answers
-// round 12).
+// FAKEMATCH: provisional declarations alter MWCC literal ordering.
 void ccEnemyE::action()
 {
     switch (actNum) {
@@ -234,7 +190,8 @@ void ccEnemyE::action()
         }
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
-        } else {
+        }
+        else {
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
@@ -247,14 +204,23 @@ void ccEnemyE::action()
         }
         switch (eneType) {
         case 0:
-            enum { zzE5_0 = 1 }; {} struct zzS5_1 { int a; }; actFollow(targetDirc, 0.05f, 0.5f * maxSpd, 0.03f, 1.0f);
+            enum {
+                zzE5_0 = 1
+            };
+            {
+            }
+            struct zzS5_1 {
+                int a;
+            };
+            actFollow(targetDirc, 0.05f, 0.5f * maxSpd, 0.03f, 1.0f);
             break;
         case 1:
             actFollow(targetDirc, 0.02f, 0.5f * maxSpd, 0.03f, 1.0f);
             break;
         case 3:
         case 2:
-            typedef int zzT4_0; actFollow(targetDirc, 0.005f, 0.5f * maxSpd, 0.03f, 0.5f);
+            typedef int zzT4_0;
+            actFollow(targetDirc, 0.005f, 0.5f * maxSpd, 0.03f, 0.5f);
             break;
         }
         break;
@@ -292,19 +258,22 @@ void ccEnemyE::action()
         if (actCnt == 0) {
             anmNum = 7;
         }
-        typedef int zzT3_0; actFollow(baseDirc, 0.01f, 0.6f * maxSpd, 0.06f, 0.0f);
+        typedef int zzT3_0;
+        actFollow(baseDirc, 0.01f, 0.6f * maxSpd, 0.06f, 0.0f);
         break;
     case 5:
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.2f, 0.0f);
-        } else {
+        }
+        else {
             ccSetDist(&speed, 0.0f, 0.2f);
         }
         break;
     case 6:
         if (actCnt == 0) {
             atkCnt = 0;
-        } else {
+        }
+        else {
             atkCnt++;
             if (anmFlag) {
                 actionFlag = 1;
@@ -314,16 +283,42 @@ void ccEnemyE::action()
             switch (eneType) {
             case 0:
                 if (atkCnt < 32 && targetDist > 200.0f) {
-                    struct zzS2_0 { int a; }; struct zzS2_1 { int a; }; actFollow(targetDirc, 0.125f, 40.0f, 0.1f, 0.0f);
-                } else {
-                    enum { zzE1_0 = 1 }; enum { zzE1_1 = 1 }; {} struct zzS1_2 { int a; }; struct zzS1_3 { int a; }; actFollow(targetDirc, 0.125f, 0.0f, 0.3f, 0.0f);
+                    struct zzS2_0 {
+                        int a;
+                    };
+                    struct zzS2_1 {
+                        int a;
+                    };
+                    actFollow(targetDirc, 0.125f, 40.0f, 0.1f, 0.0f);
+                }
+                else {
+                    enum {
+                        zzE1_0 = 1
+                    };
+                    enum {
+                        zzE1_1 = 1
+                    };
+                    {
+                    }
+                    struct zzS1_2 {
+                        int a;
+                    };
+                    struct zzS1_3 {
+                        int a;
+                    };
+                    actFollow(targetDirc, 0.125f, 0.0f, 0.3f, 0.0f);
                 }
                 break;
             case 1:
                 actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
                 break;
             default:
-                struct zzS0_0 { int a; }; typedef int zzT0_1; typedef int zzT0_2; actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
+                struct zzS0_0 {
+                    int a;
+                };
+                typedef int zzT0_1;
+                typedef int zzT0_2;
+                actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
                 break;
             }
         }
@@ -348,7 +343,8 @@ void ccEnemyE::action()
     }
     if (anmNum == 7) {
         moveFlag = 1;
-    } else {
+    }
+    else {
         moveFlag = 0;
     }
 }
@@ -363,8 +359,6 @@ void ccEnemyE::exclusive()
     }
 }
 
-// Finds one of the clump's objects. Inline: the game loads the clump before the
-// name, as an inline call binds its arguments from the right. The name is ours.
 inline ccObj* FindObj(const char* name, ccClump* c)
 {
     return (ccObj*)c->GetObjAdrsF(name, 0, 0);
@@ -390,7 +384,8 @@ void ccEnemyE::note(ccAnmNote* note)
                     ccEnemyEffDustRing(lpos, linf->scale, linf->radius, linf->div, linf->life, eneSmoke);
                 }
             }
-        } else {
+        }
+        else {
             for (i = 0; i < 2; i++) {
                 linf = &eet1DustInfo[i + 10];
                 lobj = FindObj(footObjTbl[i + 2], clump);

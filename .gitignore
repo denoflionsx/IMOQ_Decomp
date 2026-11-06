@@ -1,6 +1,7 @@
 # Game data: never commit copyrighted files
 *.iso
 orig/
+iso/
 
 # Generated
 .venv/
@@ -13,6 +14,20 @@ __pycache__/
 
 # Downloaded tools
 tools/bin/
+tools/toolchain/
+tools/objdiff/
+tools/diff/
+tools/ccc/
+tools/mwccgap/
+tools/binutils/
+obj/
+expected/
+dump/
+progress/
+compile_commands.json
+permuter_settings.toml
+.splat_cache*
+*.ld
 objdiff.json
 docs/dwarf/
 game.bin

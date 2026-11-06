@@ -1,4 +1,3 @@
-// Fixed-size integer types used across the decompiled source.
 #ifndef TYPES_H
 #define TYPES_H
 

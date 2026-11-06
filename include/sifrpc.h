@@ -1,5 +1,3 @@
-/* SIF RPC and IOP control from the PS2 SDK's sifrpc.h and sifdev.h (only what
-   the game uses so far). */
 #ifndef SIFRPC_H
 #define SIFRPC_H
 
@@ -46,8 +44,7 @@ typedef struct _sif_client_data {
 } sceSifClientData;
 
 int sceSifBindRpc(sceSifClientData* cd, unsigned int request, unsigned int mode);
-int sceSifCallRpc(sceSifClientData* cd, unsigned int fno, unsigned int mode, void* send, int ssize, void* receive,
-                  int rsize, sceSifEndFunc end_func, void* end_para);
+int sceSifCallRpc(sceSifClientData* cd, unsigned int fno, unsigned int mode, void* send, int ssize, void* receive, int rsize, sceSifEndFunc end_func, void* end_para);
 int sceSifCheckStatRpc(sceSifRpcData* cd);
 int sceSifDmaStat(unsigned int id);
 #ifdef __cplusplus

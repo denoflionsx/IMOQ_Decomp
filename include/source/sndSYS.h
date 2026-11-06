@@ -1,5 +1,3 @@
-// Sound system (source/sndSYS.cpp): commands to the IOP sound driver.
-// Signatures from the game's DWARF info (docs/dwarf/source/sndSYS.h).
 #ifndef SNDSYS_H
 #define SNDSYS_H
 

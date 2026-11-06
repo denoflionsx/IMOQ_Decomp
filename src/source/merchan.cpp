@@ -1,8 +1,3 @@
-// D:\usr\RpgUS\prog\source\merchan.cpp
-// The root towns' merchants and breeders, the sysop and the quiz man: NPCs
-// standing at the town's merchant markers, turning to face the player when
-// spoken to.
-
 #include "libvu0.h"
 #include "math.h"
 #include "source/calc.h"
@@ -21,7 +16,7 @@
 #include "system/libccs2.h"
 #include "system/syshelper.h"
 
-class ccMerchan : public ccGimmick {  // size 0x210
+class ccMerchan : public ccGimmick {
 public:
     /* 0x1E0 */ sceVu0FVECTOR defaultDirc;
     /* 0x1F0 */ int npcID;
@@ -37,13 +32,14 @@ public:
     unsigned char main();
     void breederAct();
     int sysopeAct();
-    // Inline: the game loads the table entry before ccsc, as an inline call's
-    // bound argument is. The name is ours.
-    void ChangeAnm(char* name) { anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(name, 0), 0); }
-};
+
+    void ChangeAnm(char* name)
+    {
+        anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(name, 0), 0);
+    }
+}; /* size 0x210 */
 typedef char check_size_ccMerchan[sizeof(ccMerchan) == 0x210 ? 1 : -1];
 
-// Not in the debug info.
 static char* merchan1AnmTbl[3] = { "ANM_ctr1nut0", "ANM_ctr1act0", "ANM_ctr1act2" };
 static char* merchan2AnmTbl[3] = { "ANM_ctr2nut0", "ANM_ctr2act0", "ANM_ctr2act2" };
 static char* merchan3AnmTbl[3] = { "ANM_ctr3nut0", "ANM_ctr3act0", "ANM_ctr3act2" };
@@ -108,8 +104,6 @@ void ccRegisterMerchant()
     }
 }
 
-// Inline: the game reads the area as an inline function's value, colored
-// after the locals. The name is ours.
 inline int GameArea()
 {
     return game->area;
@@ -240,7 +234,8 @@ ccEntryObj* ccSetMerchant(int flag)
             e = setMerchant(28);
             break;
         }
-    } else {
+    }
+    else {
         switch (flag) {
         case 0x1D:
             e = setMerchant(0x1D);
@@ -289,7 +284,8 @@ ccMerchan::ccMerchan(ccEntry* ent)
     default:
         if (game->town <= 3) {
             anmTbl = merchanAnmPtr[game->town];
-        } else {
+        }
+        else {
             switch (npcNum) {
             case 23:
             case 24:
@@ -344,14 +340,16 @@ unsigned char ccMerchan::main()
         if (sysopeAct()) {
             return 1;
         }
-    } else {
+    }
+    else {
         breederAct();
     }
     sceVu0CopyVector(bodyHit.pos, pos);
     if (bodyHit.CollisionDetection()) {
         bodyHitFlag = 1;
         bodyHitCnt++;
-    } else {
+    }
+    else {
         bodyHitFlag = 0;
         bodyHitCnt = 0;
     }

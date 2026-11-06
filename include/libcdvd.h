@@ -1,25 +1,24 @@
-/* CD/DVD access from the PS2 SDK's libcdvd.h (only what the game uses so far). */
 #ifndef LIBCDVD_H
 #define LIBCDVD_H
 
-typedef struct sceCdRMode {  // size 0x4
+typedef struct sceCdRMode {
     /* 0x00 */ unsigned char trycount;
     /* 0x01 */ unsigned char spindlctrl;
     /* 0x02 */ unsigned char datapattern;
     /* 0x03 */ unsigned char pad;
-} sceCdRMode;
+} sceCdRMode; /* size 0x4 */
 typedef char check_size_sceCdRMode[sizeof(sceCdRMode) == 0x4 ? 1 : -1];
 
-typedef struct sceCdlFILE {  // size 0x24
+typedef struct sceCdlFILE {
     /* 0x00 */ unsigned int lsn;
     /* 0x04 */ unsigned int size;
     /* 0x08 */ char name[16];
     /* 0x18 */ unsigned char date[8];
     /* 0x20 */ unsigned int flag;
-} sceCdlFILE;
+} sceCdlFILE; /* size 0x24 */
 typedef char check_size_sceCdlFILE[sizeof(sceCdlFILE) == 0x24 ? 1 : -1];
 
-typedef struct sceCdCLOCK {  // size 0x8
+typedef struct sceCdCLOCK {
     /* 0x00 */ unsigned char stat;
     /* 0x01 */ unsigned char second;
     /* 0x02 */ unsigned char minute;
@@ -28,7 +27,7 @@ typedef struct sceCdCLOCK {  // size 0x8
     /* 0x05 */ unsigned char day;
     /* 0x06 */ unsigned char month;
     /* 0x07 */ unsigned char year;
-} sceCdCLOCK;
+} sceCdCLOCK; /* size 0x8 */
 typedef char check_size_sceCdCLOCK[sizeof(sceCdCLOCK) == 0x8 ? 1 : -1];
 
 #ifdef __cplusplus

@@ -1,8 +1,4 @@
-// GS local memory sizes and addresses (system/sysframe.cpp). The two
-// transfer-size helpers are inline here for files compiled on their own
-// (sysblt.cpp inlines them). sysframe.cpp defines SYSFRAME_OUT_OF_LINE and has
-// the out-of-line definitions; in system.cpp's combined compile the files after
-// it inline those.
+// SYSFRAME_OUT_OF_LINE selects the combined system TU definitions; other TUs use header inlines.
 #ifndef SYSFRAME_H
 #define SYSFRAME_H
 
@@ -24,7 +20,7 @@ enum {
 };
 
 #ifdef SYSFRAME_OUT_OF_LINE
-// sysframe.cpp's own out-of-line definitions.
+
 unsigned int ccGetTexTransSize(unsigned char psm, unsigned short w, unsigned short h);
 unsigned short ccGetTexTransW(unsigned char psm, unsigned short w);
 #else

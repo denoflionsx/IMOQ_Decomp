@@ -1,5 +1,3 @@
-// 2-D sprites and masks (system/sprite.cpp). Generated from the game's DWARF
-// info by tools/dwarf_class.py.
 #ifndef SPRITE_H
 #define SPRITE_H
 
@@ -14,7 +12,7 @@ class ccTexChunk;
 
 extern unsigned long ccSpriteColorTable[];
 
-class ccSprite {  // size 0xd0
+class ccSprite {
 public:
     /* 0x00 */ int flipFlag;
     /* 0x04 */ int ctrl;
@@ -24,7 +22,7 @@ public:
     /* 0x20 */ int packetNum;
     /* 0x24 */ int packetMax;
     /* 0x28 */ int packetSize;
-    /* 0x2C */ ccDma *packet;
+    /* 0x2C */ ccDma* packet;
     /* 0x30 */ float transp;
     /* 0x34 */ float cx;
     /* 0x38 */ float cy;
@@ -39,13 +37,13 @@ public:
     /* 0x5C */ int wv;
     /* 0x60 */ int wi;
     /* 0x68 */ unsigned long color[4][2];
-    /* 0xA8 */ ccLayer *layer;
+    /* 0xA8 */ ccLayer* layer;
     /* 0xAC */ int alphaBlendType;
     /* 0xB0 */ sceGsTex0 tex0;
     /* 0xB8 */ sceGsTex1 tex1;
-    /* 0xC0 */ ccBltGrp *bltGrp;
-    /* 0xC4 */ ccTexChunk *texChunk;
-    /* 0xC8 */ ccClutChunk *clutChunk;
+    /* 0xC0 */ ccBltGrp* bltGrp;
+    /* 0xC4 */ ccTexChunk* texChunk;
+    /* 0xC8 */ ccClutChunk* clutChunk;
 
     ccSprite();
     ~ccSprite();
@@ -58,8 +56,6 @@ public:
     void MakePacketStr(char* str, int t);
     void SendPacket();
 
-    // Inline setters. The game's code shows them (each reloads the sprite
-    // pointer after its arguments, as inline calls do); the names are ours.
     void SetColor(int n)
     {
         unsigned long col = ccSpriteColorTable[n];
@@ -101,18 +97,18 @@ public:
         dx = x;
         dy = y;
     }
-};
+}; /* size 0xd0 */
 typedef char check_size_ccSprite[sizeof(ccSprite) == 0xd0 ? 1 : -1];
 
-class ccMask : public ccSprite {  // size 0xd8
+class ccMask : public ccSprite {
 public:
-    /* 0xD0 */ ccSprite *msp;
+    /* 0xD0 */ ccSprite* msp;
 
     ccMask(int m, int ms);
     ~ccMask();
     void MakePacketS(int code, int t);
     void SendPacketS();
-};
+}; /* size 0xd8 */
 typedef char check_size_ccMask[sizeof(ccMask) == 0xd8 ? 1 : -1];
 
 #endif

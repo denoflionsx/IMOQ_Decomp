@@ -1,4 +1,3 @@
-// Math helpers (source/calc.cpp).
 #ifndef CALC_H
 #define CALC_H
 

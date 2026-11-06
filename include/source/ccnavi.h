@@ -1,53 +1,50 @@
-// Navigation (source/ccnavi.cpp): routes between town landmarks and path
-// finding on the dungeon's 2D map. Generated from the game's DWARF info by
-// tools/dwarf_class.py.
 #ifndef CCNAVI_H
 #define CCNAVI_H
 
 #include "libvu0.h"
 
-class ccLandmark {  // size 0x30
+class ccLandmark {
 public:
     /* 0x00 */ sceVu0FVECTOR pos;
     /* 0x10 */ int name;
     /* 0x14 */ char link[8];
     /* 0x1C */ signed char near[4];
     /* 0x20 */ signed char line[4];
-};
+}; /* size 0x30 */
 typedef char check_size_ccLandmark[sizeof(ccLandmark) == 0x30 ? 1 : -1];
 
-class ccPathPos {  // size 0x4
+class ccPathPos {
 public:
     /* 0x00 */ unsigned char x;
     /* 0x01 */ unsigned char y;
     /* 0x02 */ unsigned char prev;
     /* 0x03 */ unsigned char next;
-};
+}; /* size 0x4 */
 typedef char check_size_ccPathPos[sizeof(ccPathPos) == 0x4 ? 1 : -1];
 
-class ccPath {  // size 0xc
+class ccPath {
 public:
     /* 0x00 */ int num;
     /* 0x04 */ int max;
     /* 0x08 */ ccPathPos* pos;
-};
+}; /* size 0xc */
 typedef char check_size_ccPath[sizeof(ccPath) == 0xc ? 1 : -1];
 
-class ccNaviBeaconPos {  // size 0x2
+class ccNaviBeaconPos {
 public:
     /* 0x00 */ unsigned char x;
     /* 0x01 */ unsigned char y;
-};
+}; /* size 0x2 */
 typedef char check_size_ccNaviBeaconPos[sizeof(ccNaviBeaconPos) == 0x2 ? 1 : -1];
 
-class ccNaviBeacon {  // size 0x8
+class ccNaviBeacon {
 public:
     /* 0x00 */ int num;
     /* 0x04 */ ccNaviBeaconPos* pos;
-};
+}; /* size 0x8 */
 typedef char check_size_ccNaviBeacon[sizeof(ccNaviBeacon) == 0x8 ? 1 : -1];
 
-class ccNavi {  // size 0x70
+class ccNavi {
 public:
     /* 0x00 */ sceVu0FVECTOR goalPos;
     /* 0x10 */ signed short startX;
@@ -94,7 +91,7 @@ public:
     int LinkNum(short* bp, int x, int y);
     void CheckBeaconPos(float* p, int n);
     void CheckBeaconPos2D(float* p, int n);
-};
+}; /* size 0x70 */
 typedef char check_size_ccNavi[sizeof(ccNavi) == 0x70 ? 1 : -1];
 
 void ccSetNaviMap();

@@ -1,5 +1,3 @@
-// VU0 vector/matrix library from the PS2 SDK's libvu0.h (only what the game's
-// code uses so far).
 #ifndef LIBVU0_H
 #define LIBVU0_H
 

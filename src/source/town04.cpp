@@ -1,6 +1,3 @@
-// D:\usr\RpgUS\prog\source\town04.cpp
-// Town 4: its models, lights, background, clouds and minimap.
-
 #include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"
@@ -26,7 +23,7 @@
 #include "system/sysview.h"
 #include "system/system.h"
 
-class ROOTTOWN04 : public ROOTTOWN {  // size 0x230
+class ROOTTOWN04 : public ROOTTOWN {
 public:
     /* 0x1B0 */ LENSFLARE* lensflare;
     /* 0x1B4 */ ccStream* effccs;
@@ -41,19 +38,19 @@ public:
     void DrawObj2();
     void DrawFloor();
     void DrawMap();
-};
+}; /* size 0x230 */
 typedef char check_size_ROOTTOWN04[sizeof(ROOTTOWN04) == 0x230 ? 1 : -1];
 
 extern ccLayer* fontLayer;
 
-class LIGHT_INFO {  // size 0x8
+class LIGHT_INFO {
 public:
     /* 0x00 */ int type;
     /* 0x04 */ char* lightName;
-};
+}; /* size 0x8 */
 typedef char check_size_LIGHT_INFO[sizeof(LIGHT_INFO) == 0x8 ? 1 : -1];
 
-class ICONPOS {  // size 0x24
+class ICONPOS {
 public:
     /* 0x00 */ int x;
     /* 0x04 */ int y;
@@ -64,26 +61,18 @@ public:
     /* 0x18 */ int tmpx2;
     /* 0x1C */ int tmpy2;
     /* 0x20 */ int alpha;
-};
+}; /* size 0x24 */
 typedef char check_size_ICONPOS[sizeof(ICONPOS) == 0x24 ? 1 : -1];
 
 STATIC_MODEL_INFO RT_MODELTABLE04[16] = {
-    { 1, "MDL_sr4flo1", 2, "DMY_sr4flo1pos", 100000.0f },
-    { 1, "MDL_sr4flo2", 2, "DMY_sr4flo2pos", 100000.0f },
-    { 1, "MDL_sr4flo3", 2, "DMY_sr4flo3pos", 100000.0f },
-    { 2, "MDL_sr4obj1_1", 2, "DMY_sr4obj1_1pos", 100000.0f },
-    { 2, "MDL_sr4obj1_2", 2, "DMY_sr4obj1_2pos", 100000.0f },
-    { 2, "MDL_sr4obj1_3", 2, "DMY_sr4obj1_3pos", 100000.0f },
-    { 2, "MDL_sr4wep1", 2, "DMY_sr4wep1pos", 100000.0f },
-    { 2, "MDL_sr4mag1", 2, "DMY_sr4mag1pos", 100000.0f },
-    { 2, "MDL_sr4fai1", 2, "DMY_sr4fai1pos", 100000.0f },
-    { 2, "MDL_sr4ite1", 2, "DMY_sr4ite1pos", 100000.0f },
-    { 2, "MDL_sr4sav1", 2, "DMY_sr4sav1pos", 100000.0f },
-    { 3, "MDL_sr4obj2_1", 2, "DMY_sr4obj2_1pos", 100000.0f },
-    { 3, "MDL_sr4obj2_2", 2, "DMY_sr4obj2_2pos", 100000.0f },
-    { 3, "MDL_sr4obj2_3", 2, "DMY_sr4obj2_3pos", 100000.0f },
-    { 3, "MDL_sr4obj2_2", 2, "DMY_sr4obj2_2pos", 100000.0f },
-    { 3, "MDL_sr4obj2_2", 2, "DMY_sr4obj2_2pos", 100000.0f },
+    { 1, "MDL_sr4flo1", 2, "DMY_sr4flo1pos", 100000.0f },     { 1, "MDL_sr4flo2", 2, "DMY_sr4flo2pos", 100000.0f },
+    { 1, "MDL_sr4flo3", 2, "DMY_sr4flo3pos", 100000.0f },     { 2, "MDL_sr4obj1_1", 2, "DMY_sr4obj1_1pos", 100000.0f },
+    { 2, "MDL_sr4obj1_2", 2, "DMY_sr4obj1_2pos", 100000.0f }, { 2, "MDL_sr4obj1_3", 2, "DMY_sr4obj1_3pos", 100000.0f },
+    { 2, "MDL_sr4wep1", 2, "DMY_sr4wep1pos", 100000.0f },     { 2, "MDL_sr4mag1", 2, "DMY_sr4mag1pos", 100000.0f },
+    { 2, "MDL_sr4fai1", 2, "DMY_sr4fai1pos", 100000.0f },     { 2, "MDL_sr4ite1", 2, "DMY_sr4ite1pos", 100000.0f },
+    { 2, "MDL_sr4sav1", 2, "DMY_sr4sav1pos", 100000.0f },     { 3, "MDL_sr4obj2_1", 2, "DMY_sr4obj2_1pos", 100000.0f },
+    { 3, "MDL_sr4obj2_2", 2, "DMY_sr4obj2_2pos", 100000.0f }, { 3, "MDL_sr4obj2_3", 2, "DMY_sr4obj2_3pos", 100000.0f },
+    { 3, "MDL_sr4obj2_2", 2, "DMY_sr4obj2_2pos", 100000.0f }, { 3, "MDL_sr4obj2_2", 2, "DMY_sr4obj2_2pos", 100000.0f },
 };
 
 STATIC_OBJ_INFO RT_OBJTABLE04[1] = {
@@ -91,16 +80,9 @@ STATIC_OBJ_INFO RT_OBJTABLE04[1] = {
 };
 
 LIGHT_INFO town04Light[6] = {
-    { 0, "LGT_sr4lig1" },
-    { 1, "LGT_sr4omn1" },
-    { 1, "LGT_sr4omn2" },
-    { 1, "LGT_sr4omn3" },
-    { 1, "LGT_sr4omn4" },
-    { 1, "LGT_sr4omn5" },
+    { 0, "LGT_sr4lig1" }, { 1, "LGT_sr4omn1" }, { 1, "LGT_sr4omn2" }, { 1, "LGT_sr4omn3" }, { 1, "LGT_sr4omn4" }, { 1, "LGT_sr4omn5" },
 };
 
-// Inline helpers: the game evaluates their arguments before the pointer they
-// act on. The names are ours.
 inline void* GetSubst(ccAnm* anm, char* name)
 {
     return anm->GetSubstAdrsF(name, 0);
@@ -109,8 +91,7 @@ inline void* GetSubst(ccAnm* anm, char* name)
 inline void SetBgColor(ccSystem* sys, unsigned int color)
 {
     sys->bgColor = color;
-    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq =
-        (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
+    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
 }
 
 inline void SetFrameOf(ccLayer* l, float x, float y, float w, float h, float cx, float cy, float sx, float sy)
@@ -141,20 +122,17 @@ inline void SetPosI(ccSprite* s, int x, int y)
     s->dy = y;
 }
 
-// A float as a 12-bit fixed-point integer, by the VU0, as in tobj.cpp. The
-// name is ours.
+// VU0 conversion to signed 12-bit fixed point.
 inline long Ftoi12(float f)
 {
-    long i;
+    long fixed_point;
 
-    __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll32 %0, %0, 0; dsra32 %0, %0, 0"
-                     : "=r"(i) : "r"(f));
-    return i;
+    __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1" : "=r"(fixed_point) : "r"(f));
+    return static_cast<int>(fixed_point);
 }
 
 #ifdef NON_MATCHING
-// Differs in the float argument load order of SetFrame and SetFog, as in
-// town05: mwcc's stale "contains a call" bytes. No knob before either call helped.
+
 ROOTTOWN04::ROOTTOWN04()
 {
     int i;
@@ -178,7 +156,8 @@ ROOTTOWN04::ROOTTOWN04()
     steph = 0.8f;
     if (saveData->crisis) {
         ccs = ccStream::GetCCSAdrs("town04d");
-    } else {
+    }
+    else {
         ccs = ccStream::GetCCSAdrs("town04");
     }
     r = 0xFB;
@@ -226,7 +205,8 @@ ROOTTOWN04::ROOTTOWN04()
         map[1] = new ccMask(0x80, 0x20);
         map[1]->layer = fontLayer;
         map[1]->SetTex("town04d", "TEX_sr4map1", 1);
-    } else {
+    }
+    else {
         map[0] = new ccMask(0x80, 0x20);
         map[0]->layer = worldman->mapLayer;
         map[0]->SetTex("town04", "TEX_sr4map1", 1);
@@ -273,7 +253,7 @@ ROOTTOWN04::ROOTTOWN04()
     lensflare = new LENSFLARE(effccs);
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/town04/__ct__10ROOTTOWN04Fv.s")
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/town04", __ct__10ROOTTOWN04Fv);
 #endif
 
 ROOTTOWN04::~ROOTTOWN04()
@@ -350,12 +330,8 @@ void ROOTTOWN04::DrawBG()
 }
 
 ICONPOS RT04ICONPOS[6] = {
-    { 70, 74, 231, 120, -1, -1, -1, -1, 128 },
-    { 70, 121, 231, 96, -1, -1, -1, -1, 128 },
-    { 28, 50, 231, 48, -1, -1, -1, -1, 128 },
-    { 17, 128, 231, 24, -1, -1, -1, -1, 128 },
-    { 112, 50, 231, 72, -1, -1, -1, -1, 128 },
-    { 121, 128, 231, 0, -1, -1, -1, -1, 128 },
+    { 70, 74, 231, 120, -1, -1, -1, -1, 128 }, { 70, 121, 231, 96, -1, -1, -1, -1, 128 }, { 28, 50, 231, 48, -1, -1, -1, -1, 128 },
+    { 17, 128, 231, 24, -1, -1, -1, -1, 128 }, { 112, 50, 231, 72, -1, -1, -1, -1, 128 }, { 121, 128, 231, 0, -1, -1, -1, -1, 128 },
 };
 
 void ROOTTOWN04::DrawObj()
@@ -411,8 +387,7 @@ void ROOTTOWN04::DrawFloor()
 }
 
 #ifdef NON_MATCHING
-// Adapted from town05's DrawMap, which the game's code follows closely; not
-// tuned for town04 yet.
+// TODO: finish adapting DrawMap from town05.
 void ROOTTOWN04::DrawMap()
 {
     static signed char init;
@@ -467,10 +442,12 @@ void ROOTTOWN04::DrawMap()
         if (addy > cy) {
             addy = cy;
             y -= cy;
-        } else if (addy < -cy) {
+        }
+        else if (addy < -cy) {
             addy = -cy;
             y += cy;
-        } else {
+        }
+        else {
             y = 0.0f;
         }
     }
@@ -502,7 +479,8 @@ void ROOTTOWN04::DrawMap()
                 map[1]->SetPos(340.0f + RT04ICONPOS[i].x, 36.0f + RT04ICONPOS[i].y - cy - addy - 59.0f);
                 RT04ICONPOS[i].tmpx = (int)(340.0f + RT04ICONPOS[i].x);
                 RT04ICONPOS[i].tmpy = (int)(36.0f + RT04ICONPOS[i].y - cy - addy - 59.0f);
-            } else {
+            }
+            else {
                 map[1]->SetPos(6.0f + (340.0f + RT04ICONPOS[i].x) - 54.0f, 36.0f + RT04ICONPOS[i].y - cy - addy - 59.0f);
                 RT04ICONPOS[i].tmpx = (int)(6.0f + (340.0f + RT04ICONPOS[i].x) - 54.0f);
                 RT04ICONPOS[i].tmpy = (int)(36.0f + RT04ICONPOS[i].y - cy - addy);
@@ -514,12 +492,14 @@ void ROOTTOWN04::DrawMap()
             by2 = by1 + 35;
             if (bx1 + 8 <= px && bx2 >= px && by1 <= py && by2 >= py) {
                 alpha2 = 64;
-            } else {
+            }
+            else {
                 alpha2 = 128;
             }
             if (alpha2 == 128) {
                 map[1]->SetAlpha(RT04ICONPOS[i].alpha);
-            } else {
+            }
+            else {
                 map[1]->SetAlpha(alpha2);
             }
             map[1]->MakePacket(0, 1);
@@ -531,19 +511,22 @@ void ROOTTOWN04::DrawMap()
                 map[1]->SetPos(15.0f + (340.0f + RT04ICONPOS[i].x), 14.0f + (36.0f + RT04ICONPOS[i].y - cy - addy - 59.0f));
                 RT04ICONPOS[i].tmpx2 = (int)(15.0f + (340.0f + RT04ICONPOS[i].x));
                 RT04ICONPOS[i].tmpy2 = (int)(14.0f + (36.0f + RT04ICONPOS[i].y - cy - addy - 59.0f));
-            } else {
+            }
+            else {
                 map[1]->SetPos(6.0f + (15.0f + (340.0f + RT04ICONPOS[i].x) - 54.0f), 14.0f + (36.0f + RT04ICONPOS[i].y - cy - addy - 59.0f));
                 RT04ICONPOS[i].tmpx2 = (int)(6.0f + (15.0f + (340.0f + RT04ICONPOS[i].x) - 54.0f));
                 RT04ICONPOS[i].tmpy2 = (int)(14.0f + (36.0f + RT04ICONPOS[i].y - cy - addy - 59.0f));
             }
             if (bx1 + 8 <= px && bx2 >= px && by1 <= py && by2 >= py) {
                 alpha2 = 64;
-            } else {
+            }
+            else {
                 alpha2 = 128;
             }
             if (alpha2 == 128) {
                 map[1]->SetAlpha(RT04ICONPOS[i].alpha);
-            } else {
+            }
+            else {
                 map[1]->SetAlpha(alpha2);
             }
             map[1]->MakePacket(0, 1);
@@ -553,7 +536,8 @@ void ROOTTOWN04::DrawMap()
                     RT04ICONPOS[i].alpha = 128;
                 }
             }
-        } else {
+        }
+        else {
             if (RT04ICONPOS[i].alpha != 0 && RT04ICONPOS[i].tmpx != -1) {
                 map[1]->SetTexPos(0xA4, 0, 1);
                 SetTexSize(map[1], 54, 59);
@@ -562,7 +546,8 @@ void ROOTTOWN04::DrawMap()
                 map[1]->SetAlpha(RT04ICONPOS[i].alpha);
                 if (RT04ICONPOS[i].x > mapw / 2) {
                     map[1]->ctrl &= ~0x20;
-                } else {
+                }
+                else {
                     map[1]->ctrl |= 0x20;
                 }
                 map[1]->MakePacket(0, 1);
@@ -577,7 +562,8 @@ void ROOTTOWN04::DrawMap()
                 if (RT04ICONPOS[i].alpha < 0) {
                     RT04ICONPOS[i].alpha = 0;
                 }
-            } else {
+            }
+            else {
                 RT04ICONPOS[i].alpha = 0;
             }
         }
@@ -611,7 +597,7 @@ void ROOTTOWN04::DrawMap()
     map[1]->SendPacketS();
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/town04/DrawMap__10ROOTTOWN04Fv.s")
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/town04", DrawMap__10ROOTTOWN04Fv);
 #endif
 
 void ROOTTOWN04::Draw()

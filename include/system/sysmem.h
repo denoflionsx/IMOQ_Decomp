@@ -1,5 +1,3 @@
-// Heap allocator types (system/sysmem.cpp). Layouts from the game's DWARF info
-// (docs/dwarf/system/sysmem.h).
 #ifndef SYSMEM_H
 #define SYSMEM_H
 
@@ -20,7 +18,7 @@ public:
     static unsigned int useEndB;
     static unsigned int useMax;
     static unsigned int useSize;
-} /* sizeof = 0x10 */ __attribute__((aligned(16)));
+} __attribute__((aligned(16))); /* sizeof = 0x10 */
 
 class ccHeapFreeList2 {
 public:
@@ -28,29 +26,36 @@ public:
     /* 0x04 */ ccHeapFreeList2* before;
 
     // Empty list: both links point at the head itself.
-    void Init() { before = this; next = this; }
+    void Init()
+    {
+        before = this;
+        next = this;
+    }
 
-    void Remove() {
+    void Remove()
+    {
         if (this != next) {
             next->before = before;
             before->next = next;
         }
     }
 
-    void Insert_After(ccHeapFreeList2* entry) {
+    void Insert_After(ccHeapFreeList2* entry)
+    {
         next = entry->next;
         before = entry;
         entry->next->before = this;
         entry->next = this;
     }
 
-    void Insert_Before(ccHeapFreeList2* entry) {
+    void Insert_Before(ccHeapFreeList2* entry)
+    {
         next = entry;
         before = entry->before;
         entry->before->next = this;
         entry->before = this;
     }
-} /* sizeof = 0x08 */;
+}; /* sizeof = 0x08 */
 
 // A free block: linked into freeTbl by size (16-byte buckets below 4 KB,
 // one sorted list above).
@@ -65,10 +70,13 @@ public:
 
     static ccHeapFreeList2 freeTbl[257];
 
-    static void InitTbl() {
-        for (int i = 0; i < 257; i++) freeTbl[i].Init();
+    static void InitTbl()
+    {
+        for (int i = 0; i < 257; i++) {
+            freeTbl[i].Init();
+        }
     }
-} /* sizeof = 0x10 */;
+}; /* sizeof = 0x10 */
 
 void* ccMalloc(unsigned int size);
 void* ccMallocB(unsigned int size);

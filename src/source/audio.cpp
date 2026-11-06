@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\source\audio.cpp
-// The desktop's "Audio" window: pick desktop music from the tracks the player
-// has, or preview the movies ("Movie Mode").
-
 #include "include_asm.h"
 static char* STR_STR_MODE = "Movie Mode";
 static char* STR_SND_MODE = "Sound Mode";
@@ -9,8 +5,7 @@ static char* STR_SND_MODE = "Sound Mode";
 static char* STR_STR_LOCK = "#YClear the game#W\0for #YVol.\0#W movies.\0Watch movies \0you've obtained.\0"
                             "Change desktop \0music.\0???\0#YClear the game#W.\0Cannot be used in\0Parody Mode.\0";
 #include "source/namemsg.h"
-// The game inlines all three levels of the vector's destructor: any explicit
-// inline depth does that, the default ("smart") stops after two.
+// Inline all three vector destructor levels.
 #pragma inline_depth(4)
 #include "msl_vector.h"
 #include "string.h"
@@ -31,19 +26,19 @@ static char* STR_STR_LOCK = "#YClear the game#W\0for #YVol.\0#W movies.\0Watch m
 #include "system/system.h"
 #include "system/thread.h"
 
-class RECT {  // size 0x10
+class RECT {
 public:
     /* 0x0 */ float x;
     /* 0x4 */ float y;
     /* 0x8 */ float hi;
     /* 0xC */ float wid;
-};
+}; /* size 0x10 */
 
-class Audio_control {  // size 0xc0
+class Audio_control {
 public:
     /* 0x00 */ std::vector<WaveData*> WaveList;
     /* 0x0C */ std::vector<StrData*> StrList;
-    /* 0x18 */ std::vector<int> StrNumList;  // the volume each movie needs
+    /* 0x18 */ std::vector<int> StrNumList; // the volume each movie needs
     /* 0x24 */ int pushflg;
     /* 0x28 */ int pushcnt;
     /* 0x2C */ int ClearFlg;
@@ -97,17 +92,18 @@ public:
     void WriteList();
     void ListMove(int& listNO, int& MinMax, int& Number);
 
-    // Key repeat for the cursor (as in acces). The name is ours.
     unsigned char KeyRepeat(unsigned int key)
     {
         if (ccSys->pad[0].push & key) {
             pushflg = 1;
             return 1;
-        } else if (ccSys->pad[0].unpush & key) {
+        }
+        else if (ccSys->pad[0].unpush & key) {
             RepeatCount = 30;
             pushflg = 0;
             return 0;
-        } else if (ccSys->pad[0].repeat & key) {
+        }
+        else if (ccSys->pad[0].repeat & key) {
             pushcnt++;
             if (pushcnt == RepeatCount) {
                 RepeatCount = 9;
@@ -117,20 +113,16 @@ public:
         }
         return 0;
     }
-};
+}; /* size 0xc0 */
 typedef char check_size_Audio_control[sizeof(Audio_control) == 0xc0 ? 1 : -1];
 
 static void BgmRead(void* data);
 
-// Inline: the game loads the frame before the layer (as in acces). The name
-// is ours.
 inline void SetViewFrame(ccLayer* l, float x, float y, float w, float h, float ay)
 {
     l->view->SetFrame(x, y, w, h, w / 2.0f, h / 2.0f, 1.0f, ay);
 }
 
-// Inline, taking the sprite first (as in acces and webnews). The names are
-// ours.
 inline void SetLayer(ccSprite* s, ccLayer* l)
 {
     s->layer = l;
@@ -140,44 +132,36 @@ inline void SetColorOf(ccSprite* s, int n)
     s->SetColor(n);
 }
 
-// Inline: the game loads the value before the thread (as in acces). The name
-// is ours.
 inline void SetParam(ccTscb* t, int i, int v)
 {
     t->param[i] = v;
 }
 
-// Inline, taking the sprite first (as in message). The name is ours.
 inline void SetUVSize(ccSprite* s, int u, int v)
 {
     s->su = u;
     s->sv = v;
 }
 
-// Inline: the game loads game before the value it stores (as in acces). The
-// name is ours.
 inline void SetEnableReset(ccGame* g, int v)
 {
     g->enableReset = v;
 }
 
-// Set the screen's clear color (as in the area files). The name is ours.
 inline void SetBgColor(ccSystem* sys, unsigned int color)
 {
     sys->bgColor = color;
-    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq =
-        (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
+    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
 }
 
-// A stream's state flags (ccStream's members aren't declared yet, see
-// system/libccs.h). The name is ours.
+// TODO: recover ccStream state flags in system/libccs.h.
 inline unsigned short StreamState(ccStream* s)
 {
     return *(unsigned short*)((char*)s + 0x17E);
 }
 
 #ifdef NON_MATCHING
-// EntryFlash's mov.s f13,f12 is scheduled one slot later in the game.
+
 int Audio_control::MainAudio_control()
 {
     int TempAccesmode;
@@ -268,7 +252,7 @@ int Audio_control::MainAudio_control()
     return Accesmode;
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/audio/MainAudio_control__13Audio_controlFv.s")
+INCLUDE_ASM("asm/desktop/nonmatchings/source/audio", MainAudio_control__13Audio_controlFv);
 #endif
 
 Audio_control::Audio_control()
@@ -277,8 +261,7 @@ Audio_control::Audio_control()
     int flg;
     char* Null;
 
-    // Dead: the debug info keeps these locals, and "NULL" is the file's first
-    // use of the literal AddWaveList and AddStrList compare with.
+    // Unused locals retained from retail DWARF.
     Null = "NULL";
     flg = 0;
     checkListNo = 0;
@@ -355,7 +338,7 @@ void Audio_control::ResetData()
 }
 
 #ifdef NON_MATCHING
-// SetViewFrame: the game schedules mov.s f19,f18 after the divisions.
+
 void Audio_control::SetData()
 {
     int m;
@@ -393,13 +376,14 @@ void Audio_control::SetData()
     scrmask->SetTex("xddesk01", "TEX_xddcurs1", 1);
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/audio/SetData__13Audio_controlFv.s")
+INCLUDE_ASM("asm/desktop/nonmatchings/source/audio", SetData__13Audio_controlFv);
 #endif
 
 void Audio_control::ControlDataSet(ccLayer* TempLayer)
 {
     layer = TempLayer;
-    typedef int zzTc_0; SetViewFrame(layer, laysize.x, laysize.y, laysize.wid, laysize.hi, 0.85714287f);
+    typedef int zzTc_0;
+    SetViewFrame(layer, laysize.x, laysize.y, laysize.wid, laysize.hi, 0.85714287f);
     ClearFlg = saveData->clearFlag;
 }
 
@@ -431,9 +415,6 @@ void Audio_control::DelData()
     }
 }
 
-// Inlines returning one bit of a save-data list. Through the inline, the
-// game loads saveData before the index and the result goes to a temp, so Flg
-// is v0 in its debug info. The names are ours.
 static inline int BgmOn(ccSaveData* sd, int no)
 {
     return *(no / 32 + sd->dtBgmList) & (1 << (no % 32));
@@ -481,11 +462,14 @@ void Audio_control::AddStrList()
             StrNumber = StrList.size();
             if (checkListNo < StreamListNum[0]) {
                 StrNum = 1;
-            } else if (checkListNo < StreamListNum[1]) {
+            }
+            else if (checkListNo < StreamListNum[1]) {
                 StrNum = 2;
-            } else if (checkListNo < StreamListNum[2]) {
+            }
+            else if (checkListNo < StreamListNum[2]) {
                 StrNum = 3;
-            } else if (StreamListNum[2] <= checkListNo) {
+            }
+            else if (StreamListNum[2] <= checkListNo) {
                 StrNum = 4;
             }
             StrNumList.push_back(StrNum);
@@ -506,7 +490,8 @@ int Audio_control::SelectMode()
     if (KeyRepeat(0x1000)) {
         AccsMode--;
         ccSeOn(6);
-    } else if (KeyRepeat(0x4000)) {
+    }
+    else if (KeyRepeat(0x4000)) {
         AccsMode++;
         ccSeOn(6);
     }
@@ -519,7 +504,8 @@ int Audio_control::SelectMode()
     if (ccSys->pad[0].push & saveData->assignPADok) {
         if (AccsMode == 2 && saveData->parodyFlag) {
             ccSeOn(20);
-        } else {
+        }
+        else {
             switch (AccsMode) {
             case 1:
                 Mode = 1;
@@ -532,7 +518,8 @@ int Audio_control::SelectMode()
             MinMax = 0;
             ccSeOn(4);
         }
-    } else if (ccSys->pad[0].push & saveData->assignPADcancel) {
+    }
+    else if (ccSys->pad[0].push & saveData->assignPADcancel) {
         Mode = 6;
     }
     switch (AccsMode) {
@@ -560,12 +547,14 @@ int Audio_control::SelectMode()
             Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 3), -1, 1.0f, 1.0f);
             Infokanji[3].SetPos(165.0f, 157.0f);
             Infokanji[3].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 4), -1, 1.0f, 1.0f);
-        } else if (saveData->parodyFlag) {
+        }
+        else if (saveData->parodyFlag) {
             Infokanji[2].SetPos(165.0f, 140.0f);
             Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 9), -1, 1.0f, 1.0f);
             Infokanji[3].SetPos(165.0f, 157.0f);
             Infokanji[3].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 10), -1, 1.0f, 1.0f);
-        } else {
+        }
+        else {
             dec2sjis(volumeNum, NO, 2, 0);
             Infokanji[2].SetPos(165.0f, 140.0f);
             Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 0), -1, 1.0f, 1.0f);
@@ -596,17 +585,17 @@ void Audio_control::Strlist()
 }
 
 #ifdef NON_MATCHING
-// 4/89: EntryFlash3's f14/f15 constants load in the other order.
+
 void Audio_control::StartStream()
 {
-    if (PreviewCount == -1 && (ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1 &&
-        dtMenu->openReqNum < 0) {
+    if (PreviewCount == -1 && (ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1 && dtMenu->openReqNum < 0) {
         if (StrNumList.begin()[listNO] <= ClearFlg) {
             PreviewCount = 0;
             scFadeDef->EntryFlash3(30, 1, 1, 0x80000000, 0.0f, 0.0f, 512.0f, 384.0f);
             game->enableReset = 0;
         }
-    } else if (PreviewCount == -1 && (ccSys->pad[0].push & saveData->assignPADcancel)) {
+    }
+    else if (PreviewCount == -1 && (ccSys->pad[0].push & saveData->assignPADcancel)) {
         Accesmode = 2;
         ccSeOn(7);
     }
@@ -618,11 +607,11 @@ void Audio_control::StartStream()
     }
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/audio/StartStream__13Audio_controlFv.s")
+INCLUDE_ASM("asm/desktop/nonmatchings/source/audio", StartStream__13Audio_controlFv);
 #endif
 
 #ifdef NON_MATCHING
-// num/ccs and tsmStrm get s1 and s2 the other way round.
+
 void Audio_control::SimplePlayStream(int num)
 {
     unsigned int bgcol;
@@ -649,7 +638,7 @@ void Audio_control::SimplePlayStream(int num)
     SetBgColor(ccSys, bgcol & 0xFFFFFF);
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/audio/SimplePlayStream__13Audio_controlFi.s")
+INCLUDE_ASM("asm/desktop/nonmatchings/source/audio", SimplePlayStream__13Audio_controlFi);
 #endif
 
 void Audio_control::Wavelist()
@@ -661,7 +650,7 @@ void Audio_control::Wavelist()
 }
 
 #ifdef NON_MATCHING
-// Register allocation for loadFlag/param tests and the enableReset stores.
+
 void Audio_control::ChangeWeve()
 {
     int NO;
@@ -672,8 +661,8 @@ void Audio_control::ChangeWeve()
             loadFlag = 0;
             game->enableReset = 1;
         }
-    } else if ((ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1 &&
-               dtMenu->openReqNum < 0) {
+    }
+    else if ((ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1 && dtMenu->openReqNum < 0) {
         ccSeOn(4);
         NO = WaveList.begin()[listNO]->NO;
         if (NO != NowNum && loadFlag != 1) {
@@ -686,13 +675,14 @@ void Audio_control::ChangeWeve()
             saveData->dtBgm = NowNum;
             game->enableReset = 0;
         }
-    } else if (ccSys->pad[0].push & saveData->assignPADcancel) {
+    }
+    else if (ccSys->pad[0].push & saveData->assignPADcancel) {
         Accesmode = 2;
         ccSeOn(7);
     }
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/audio/ChangeWeve__13Audio_controlFv.s")
+INCLUDE_ASM("asm/desktop/nonmatchings/source/audio", ChangeWeve__13Audio_controlFv);
 #endif
 
 void Audio_control::TimeAlphaCurDraw(int x, int y, int Modeflg)
@@ -707,7 +697,8 @@ void Audio_control::TimeAlphaCurDraw(int x, int y, int Modeflg)
         TmpAlpha = ccSys->count & 0x7F;
         tp0 = 0x40;
         tp1 = 0x80;
-    } else {
+    }
+    else {
         TmpAlpha = (ccSys->count * 5) % 0xA0;
         tp0 = 0x50;
         tp1 = 0xA0;
@@ -719,7 +710,8 @@ void Audio_control::TimeAlphaCurDraw(int x, int y, int Modeflg)
         mask->SetAlpha((int)(48.0f + TmpAlpha));
         mask->SetTexPos(0, 0, 1);
         mask->SetSize(13, 10);
-    } else {
+    }
+    else {
         mask->SetAlpha((int)(48.0f + TmpAlpha));
         mask->SetTexPos(13, 0, 1);
         mask->SetSize(14, 11);
@@ -758,8 +750,7 @@ void Audio_control::DrawBack()
 }
 
 #ifdef NON_MATCHING
-// The game converts Number<<4 before Numremit<<4 and loads scrsize.hi after the
-// division.
+
 void Audio_control::SetLength(int MinMax, int Number)
 {
     float h;
@@ -785,19 +776,19 @@ void Audio_control::SetLength(int MinMax, int Number)
     moveY = Temp / (float)(Number - Numremit);
     if (listNO == Number - 1) {
         y = scrsize.y + Temp;
-    } else {
+    }
+    else {
         y = scrsize.y + moveY * MinMax;
     }
     scrmask->SetPos(x, y);
     scrmask->MakePacket(0, 1);
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/audio/SetLength__13Audio_controlFii.s")
+INCLUDE_ASM("asm/desktop/nonmatchings/source/audio", SetLength__13Audio_controlFii);
 #endif
 
 #ifdef NON_MATCHING
-// The game keeps &StrList.data_ in fp for end() and saves one more register;
-// computing csr after SetPos (as in WriteList) breaks WriteList.
+
 void Audio_control::WriteStrList(int listNO, int MinMax)
 {
     int counter;
@@ -825,12 +816,14 @@ void Audio_control::WriteStrList(int listNO, int MinMax)
                 Infokanji[2].Disp(strList->comment, -1, 1.0f, 1.0f);
                 Infokanji[3].SetPos(165.0f, 157.0f);
                 Infokanji[3].Disp(ccKanjiStrSeparate(strList->comment, 1), -1, 1.0f, 1.0f);
-            } else {
+            }
+            else {
                 SetColorOf(&Strkanji[n], 7);
                 Strkanji[n].SetPos(32.0f, n * 17 + 5);
                 Strkanji[n].Disp(strList->name, -1, 1.0f, 1.0f);
             }
-        } else {
+        }
+        else {
             if (listNO == n + MinMax) {
                 strcat(colortitle, strList->name);
                 csr = n * 17;
@@ -842,7 +835,8 @@ void Audio_control::WriteStrList(int listNO, int MinMax)
                 Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 7), -1, 1.0f, 1.0f);
                 Infokanji[3].SetPos(165.0f, 157.0f);
                 Infokanji[3].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 8), -1, 1.0f, 1.0f);
-            } else {
+            }
+            else {
                 SetColorOf(&Strkanji[n], 0);
                 Strkanji[n].SetPos(32.0f, n * 17 + 5);
                 Strkanji[n].Disp(strList->name, -1, 1.0f, 1.0f);
@@ -857,7 +851,7 @@ void Audio_control::WriteStrList(int listNO, int MinMax)
     TimeAlphaCurDraw(20, csr + 1, 0);
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/audio/WriteStrList__13Audio_controlFii.s")
+INCLUDE_ASM("asm/desktop/nonmatchings/source/audio", WriteStrList__13Audio_controlFii);
 #endif
 
 void Audio_control::WriteList()
@@ -882,7 +876,8 @@ void Audio_control::WriteList()
             Infokanji[2].Disp(TempWave->comment, -1, 1.0f, 1.0f);
             Infokanji[3].SetPos(165.0f, 157.0f);
             Infokanji[3].Disp(ccKanjiStrSeparate(TempWave->comment, 1), -1, 1.0f, 1.0f);
-        } else {
+        }
+        else {
             kanji[n].SetPos(32.0f, n * 17 + 5);
             kanji[n].Disp(TempWave->title, -1, 1.0f, 1.0f);
         }
@@ -916,7 +911,8 @@ void Audio_control::ListMove(int& listNO, int& MinMax, int& Number)
                 }
             }
             ccSeOn(6);
-        } else if (KeyRepeat(0x4000)) {
+        }
+        else if (KeyRepeat(0x4000)) {
             listNO++;
             ccSeOn(6);
             SW = 1;
@@ -925,7 +921,8 @@ void Audio_control::ListMove(int& listNO, int& MinMax, int& Number)
                 MinMax = 0;
             }
         }
-    } else {
+    }
+    else {
         return;
     }
     Listremit = Number - (MinMax + Numremit);

@@ -1,11 +1,9 @@
-// News pages (source/htmltbl.cpp). Layouts from the game's DWARF info
-// (docs/dwarf/source/htmltbl.h).
 #ifndef HTMLTBL_H
 #define HTMLTBL_H
 
 #include "source/filelib.h"
 
-class HtmlData {  // size 0x1c
+class HtmlData {
 public:
     /* 0x00 */ int No;
     /* 0x04 */ int flg;
@@ -14,7 +12,7 @@ public:
     /* 0x10 */ char* chunk;
     /* 0x14 */ ccFileList* html;
     /* 0x18 */ int hight;
-};
+}; /* size 0x1c */
 
 extern HtmlData HtmlTbl[70];
 

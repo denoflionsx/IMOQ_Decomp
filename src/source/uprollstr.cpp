@@ -1,8 +1,3 @@
-// D:\usr\RpgUS\prog\source\uprollstr.cpp
-// Strings that roll up the screen: each new line pushes the older ones up
-// and fades them out. ccDamUprStr keeps one set over each character, such as
-// its damage numbers.
-
 #include "include_asm.h"
 #include "libvu0.h"
 #include "source/camera.h"
@@ -16,7 +11,7 @@
 #include "system/sysview.h"
 #include "system/system.h"
 
-class ccBossParam {  // size 0x66
+class ccBossParam {
 public:
     /* 0x00 */ ccCharParamElement real;
     /* 0x20 */ ccCharParamElement temp;
@@ -24,7 +19,7 @@ public:
     /* 0x60 */ signed short PP;
     /* 0x62 */ signed short PPcount;
     /* 0x64 */ signed short PPrestore;
-};
+}; /* size 0x66 */
 
 ccUprollStr::ccUprollStr()
 {
@@ -155,10 +150,12 @@ void ccUprollStr::Ctrl()
             now->alphaCnt--;
             if (now->alphaCnt < -8) {
                 alpha = 0;
-            } else if (now->alphaCnt < 0) {
+            }
+            else if (now->alphaCnt < 0) {
                 alpha = ((now->alphaCnt + 8) * 128) / 8;
                 displine = i + 1;
-            } else {
+            }
+            else {
                 alpha = 0x80;
                 displine = i + 1;
             }
@@ -169,7 +166,8 @@ void ccUprollStr::Ctrl()
                 alpha -= ((ly - 0x500) * 8) / 80;
                 if (alpha < 0) {
                     alpha = 0;
-                } else {
+                }
+                else {
                     displine = i + 1;
                 }
             }
@@ -194,8 +192,6 @@ void ccDamUprStr::ResetAll()
     }
 }
 
-// Inline: the list entry comes back as an inline function's value, which the
-// game colors after every local (s3). The name is ours.
 static inline ccDamUprStr* DamUprOf(ccList2* l)
 {
     return (ccDamUprStr*)l;
@@ -228,7 +224,8 @@ void ccDamUprStr::CtrlAll()
                 damupr = 0;
                 continue;
             }
-        } else {
+        }
+        else {
             chtype = damupr->ch->base->type;
             meterOfsY = 0;
             if (chtype & 2) {
@@ -241,7 +238,8 @@ void ccDamUprStr::CtrlAll()
                     goto ctrl;
                 }
                 sceVu0CopyVector(vec, damupr->ch->pos);
-            } else {
+            }
+            else {
                 sceVu0CopyVector(vec, damupr->ch->pos);
                 vec[2] += 0.9f * damupr->ch->base->height;
                 meterOfsY = 16;
@@ -263,12 +261,14 @@ void ccDamUprStr::CtrlAll()
                 }
                 if (ivec[0] < 26) {
                     ivec[0] = 26;
-                } else if (ivec[0] > 486) {
+                }
+                else if (ivec[0] > 486) {
                     ivec[0] = 486;
                 }
                 if (ivec[1] < 90) {
                     ivec[1] = 90;
-                } else if (ivec[1] > 436) {
+                }
+                else if (ivec[1] > 436) {
                     ivec[1] = 436;
                 }
                 damupr->uproll.SetPos(ivec[0], ivec[1] + meterOfsY);
@@ -292,7 +292,6 @@ void ccDamUprStr::DrawAll()
     }
 }
 
-// The strings over a character, or 0. The name is ours.
 static inline ccDamUprStr* Search(ccChar* ch)
 {
     ccList2* nowl;
@@ -319,12 +318,6 @@ ccDamUprStr* ccDamUprStr::AddStr(const char* str, int col, int ftype, ccChar* ch
     return damupr;
 }
 
-// The inline helpers below are reconstructed from the game's register order
-// and debug info (con, n1, sprm, eprm, bprm have no register of their own).
-// The names are ours. See MQCompiler_Decomp answers.md, round 12.
-
-// The type and the masked value in two locals: the game colors them in that
-// order.
 static inline int IsType(ccChar* c, int m)
 {
     unsigned int t;
@@ -335,8 +328,6 @@ static inline int IsType(ccChar* c, int m)
     return r;
 }
 
-// Assigns through a reference, so it is expanded as statements and con's
-// value is created before n1's.
 static inline void GetCondition(ccChar* c, ccCondition*& out)
 {
     ccCondition* p;
@@ -345,98 +336,170 @@ static inline void GetCondition(ccChar* c, ccCondition*& out)
     out = p;
 }
 
-static inline ccSpcParam* SpcParamOf(ccChar* c) { return (ccSpcParam*)c->personality; }
-static inline ccEnemyParam* EnemyParamOf(ccChar* c) { return (ccEnemyParam*)c->personality; }
-static inline ccBossParam* BossParamOf(ccChar* c) { return (ccBossParam*)c->personality; }
+static inline ccSpcParam* SpcParamOf(ccChar* c)
+{
+    return (ccSpcParam*)c->personality;
+}
+static inline ccEnemyParam* EnemyParamOf(ccChar* c)
+{
+    return (ccEnemyParam*)c->personality;
+}
+static inline ccBossParam* BossParamOf(ccChar* c)
+{
+    return (ccBossParam*)c->personality;
+}
 
-// con by reference: a pointer parameter would get its own object, numbered
-// below n1. `one` gives the optimizer an earlier 1.0f, so the constant's temp
-// is created before speedValue's, as in the game.
+// FAKEMATCH: one creates an earlier 1.0f temporary.
 static inline int IconNo(int i, ccCondition*& con, ccBattleAbility* bta, ccAttribute* atr)
 {
     int n1 = -1;
     const float one = 1.0f;
     switch (i) {
     case 0:
-        if (con->poison) n1 = 0;
+        if (con->poison) {
+            n1 = 0;
+        }
         break;
     case 1:
-        if (con->curse) n1 = 6;
+        if (con->curse) {
+            n1 = 6;
+        }
         break;
     case 2:
-        if (con->paralysis) n1 = 1;
+        if (con->paralysis) {
+            n1 = 1;
+        }
         break;
     case 3:
-        if (con->sleep) n1 = 5;
+        if (con->sleep) {
+            n1 = 5;
+        }
         break;
     case 4:
-        if (con->confusion) n1 = 4;
+        if (con->confusion) {
+            n1 = 4;
+        }
         break;
     case 5:
-        if (con->charm) n1 = 3;
+        if (con->charm) {
+            n1 = 3;
+        }
         break;
     case 6:
         if (con->speed) {
             if (con->speedValue < one) {
                 n1 = 2;
-            } else if (con->speedValue > one) {
+            }
+            else if (con->speedValue > one) {
                 n1 = 22;
             }
         }
         break;
     case 7:
-        if (bta->pAtk < 0) n1 = 7;
-        else if (bta->pAtk > 0) n1 = 23;
+        if (bta->pAtk < 0) {
+            n1 = 7;
+        }
+        else if (bta->pAtk > 0) {
+            n1 = 23;
+        }
         break;
     case 8:
-        if (bta->pDef < 0) n1 = 8;
-        else if (bta->pDef > 0) n1 = 24;
+        if (bta->pDef < 0) {
+            n1 = 8;
+        }
+        else if (bta->pDef > 0) {
+            n1 = 24;
+        }
         break;
     case 9:
-        if (bta->pHit < 0) n1 = 9;
-        else if (bta->pHit > 0) n1 = 25;
+        if (bta->pHit < 0) {
+            n1 = 9;
+        }
+        else if (bta->pHit > 0) {
+            n1 = 25;
+        }
         break;
     case 10:
-        if (bta->mAtk < 0) n1 = 10;
-        else if (bta->mAtk > 0) n1 = 26;
+        if (bta->mAtk < 0) {
+            n1 = 10;
+        }
+        else if (bta->mAtk > 0) {
+            n1 = 26;
+        }
         break;
     case 11:
-        if (bta->mDef < 0) n1 = 11;
-        else if (bta->mDef > 0) n1 = 27;
+        if (bta->mDef < 0) {
+            n1 = 11;
+        }
+        else if (bta->mDef > 0) {
+            n1 = 27;
+        }
         break;
     case 12:
-        if (bta->mHit < 0) n1 = 12;
-        else if (bta->mHit > 0) n1 = 28;
+        if (bta->mHit < 0) {
+            n1 = 12;
+        }
+        else if (bta->mHit > 0) {
+            n1 = 28;
+        }
         break;
     case 13:
-        if (atr->soil < 0) n1 = 13;
-        else if (atr->soil > 0) n1 = 29;
+        if (atr->soil < 0) {
+            n1 = 13;
+        }
+        else if (atr->soil > 0) {
+            n1 = 29;
+        }
         break;
     case 14:
-        if (atr->water < 0) n1 = 14;
-        else if (atr->water > 0) n1 = 30;
+        if (atr->water < 0) {
+            n1 = 14;
+        }
+        else if (atr->water > 0) {
+            n1 = 30;
+        }
         break;
     case 15:
-        if (atr->fire < 0) n1 = 15;
-        else if (atr->fire > 0) n1 = 31;
+        if (atr->fire < 0) {
+            n1 = 15;
+        }
+        else if (atr->fire > 0) {
+            n1 = 31;
+        }
         break;
     case 16:
-        if (atr->wind < 0) n1 = 16;
-        else if (atr->wind > 0) n1 = 32;
+        if (atr->wind < 0) {
+            n1 = 16;
+        }
+        else if (atr->wind > 0) {
+            n1 = 32;
+        }
         break;
     case 17:
-        if (atr->thunder < 0) n1 = 17;
-        else if (atr->thunder > 0) n1 = 33;
+        if (atr->thunder < 0) {
+            n1 = 17;
+        }
+        else if (atr->thunder > 0) {
+            n1 = 33;
+        }
         break;
     case 18:
-        if (atr->dark < 0) n1 = 18;
-        else if (atr->dark > 0) n1 = 34;
+        if (atr->dark < 0) {
+            n1 = 18;
+        }
+        else if (atr->dark > 0) {
+            n1 = 34;
+        }
         break;
     case 19:
-        if (con->regeneHP) n1 = 20;
+        if (con->regeneHP) {
+            n1 = 20;
+        }
         break;
     case 20:
-        if (con->regeneSP) n1 = 21;
+        if (con->regeneSP) {
+            n1 = 21;
+        }
         break;
     }
     return n1;
@@ -458,11 +521,13 @@ int ccConditionIconNum(ccChar* cmnd)
         ccSpcParam* sprm = SpcParamOf(cmnd);
         bta = &sprm->temp.battleAbility;
         atr = &sprm->temp.attribute;
-    } else if (IsType(cmnd, 0x60)) {
+    }
+    else if (IsType(cmnd, 0x60)) {
         ccEnemyParam* eprm = EnemyParamOf(cmnd);
         bta = &eprm->temp.battleAbility;
         atr = &eprm->temp.attribute;
-    } else if (IsType(cmnd, 0x80)) {
+    }
+    else if (IsType(cmnd, 0x80)) {
         ccBossParam* bprm = BossParamOf(cmnd);
         bta = &bprm->temp.battleAbility;
         atr = &bprm->temp.attribute;

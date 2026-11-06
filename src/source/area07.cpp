@@ -1,8 +1,3 @@
-// D:\usr\RpgUS\prog\source\area07.cpp
-// Event area 7: an area in two blocks. Block 0 is outdoors, with drifting
-// clouds, a lens flare and a background that slowly bobs; block 1 is a small
-// dark room lit by two omni lights.
-
 #include "eetypes.h"
 #include "source/area.h"
 #include "source/mother.h"
@@ -19,7 +14,7 @@
 #include "system/syslayer.h"
 #include "system/system.h"
 
-class EVENTAREA07 : public EVENTAREA {  // size 0x260
+class EVENTAREA07 : public EVENTAREA {
 public:
     /* 0x1C4 */ int dirc;
     /* 0x1D0 */ sceVu0FVECTOR pos;
@@ -37,18 +32,16 @@ public:
     void DrawObj2();
     void DrawFloor();
     void Draw();
-};
+}; /* size 0x260 */
 typedef char check_size_EVENTAREA07[sizeof(EVENTAREA07) == 0x260 ? 1 : -1];
 
-class LIGHT_INFO {  // size 0x8
+class LIGHT_INFO {
 public:
     /* 0x00 */ int type;
     /* 0x04 */ char* lightName;
-};
+}; /* size 0x8 */
 typedef char check_size_LIGHT_INFO[sizeof(LIGHT_INFO) == 0x8 ? 1 : -1];
 
-// Inline helpers: the game evaluates their arguments before the pointer
-// they act on. The names are ours.
 inline void* GetSubst(ccAnm* anm, char* name)
 {
     return anm->GetSubstAdrsF(name, 0);
@@ -62,20 +55,13 @@ inline void* GetChunk(ccStream* s, char* name)
 inline void SetBgColor(ccSystem* sys, unsigned int color)
 {
     sys->bgColor = color;
-    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq =
-        (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
+    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
 }
 
-// Not in the debug info.
 static STATIC_MODEL_INFO EA_MODELTABLE07[8] = {
-    { 2, "MDL_se1_7ob1_1", 0, 0, 100000.0f },
-    { 2, "MDL_se1_7ob1_2", 0, 0, 100000.0f },
-    { 2, "MDL_se1_7ob1_3", 0, 0, 100000.0f },
-    { 2, "MDL_se1_7ob1_4", 0, 0, 100000.0f },
-    { 3, "MDL_se1_7ob2_1", 0, 0, 100000.0f },
-    { 3, "MDL_se1_7ob2_2", 0, 0, 100000.0f },
-    { 3, "MDL_se1_7ob2_3", 0, 0, 100000.0f },
-    { 3, "MDL_se1_7ob2_4", 0, 0, 100000.0f },
+    { 2, "MDL_se1_7ob1_1", 0, 0, 100000.0f }, { 2, "MDL_se1_7ob1_2", 0, 0, 100000.0f }, { 2, "MDL_se1_7ob1_3", 0, 0, 100000.0f },
+    { 2, "MDL_se1_7ob1_4", 0, 0, 100000.0f }, { 3, "MDL_se1_7ob2_1", 0, 0, 100000.0f }, { 3, "MDL_se1_7ob2_2", 0, 0, 100000.0f },
+    { 3, "MDL_se1_7ob2_3", 0, 0, 100000.0f }, { 3, "MDL_se1_7ob2_4", 0, 0, 100000.0f },
 };
 
 STATIC_OBJ_INFO EA_OBJTABLE07[2] = {
@@ -83,9 +69,11 @@ STATIC_OBJ_INFO EA_OBJTABLE07[2] = {
     { 2, 0, "ANM_se1_7wi1a", 0, 0, 100000.0f },
 };
 
-// Not in the debug info.
 static char* EA_BGNAME07[4] = {
-    "CMP_se1_7bg1", "CMP_se1_7cl3", "CMP_se1_7cl1", "CMP_se1_7cl2",
+    "CMP_se1_7bg1",
+    "CMP_se1_7cl3",
+    "CMP_se1_7cl1",
+    "CMP_se1_7cl2",
 };
 
 MOVETEX EA_moveTex07[2] = {
@@ -93,7 +81,6 @@ MOVETEX EA_moveTex07[2] = {
     { 0.0f, 0.0f, 0.0f, 0.1f, "MAT_se1_7cl3" },
 };
 
-// Not in the debug info.
 static LIGHT_INFO eventarea07Light[1] = {
     { 0, "LGT_se1_7lig1" },
 };
@@ -149,8 +136,6 @@ EVENTAREA07::~EVENTAREA07()
     delete lensflare;
 }
 
-// The game loads the light before cc3d; an inline with its own copy of the
-// light gives that order. The name is ours.
 inline void RemoveLight(ccLight* l)
 {
     ccLight* p = l;
@@ -250,7 +235,8 @@ void EVENTAREA07::ChangeBlock(int block)
         floorTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_floor", 0);
         if (game->areaPrev == 2) {
             dmy = (ccDummyPosRotChunk*)ccs->GetChunkAdrsF("DMY_marker02", 0);
-        } else {
+        }
+        else {
             dmy = (ccDummyPosRotChunk*)ccs->GetChunkAdrsF("DMY_marker01", 0);
         }
         dmy->pos[3] = dmy->rot[2];
@@ -262,7 +248,8 @@ void EVENTAREA07::ChangeBlock(int block)
         anmArray[1]->SetPos(pos);
         modelArray[0]->SetPos(pos);
         modelArray[4]->SetPos(pos);
-    } else {
+    }
+    else {
         r = 0;
         g = 0;
         b = 0;
@@ -329,7 +316,8 @@ void EVENTAREA07::DrawBG()
             pos[2] = 350.0f;
             dirc = 0;
         }
-    } else {
+    }
+    else {
         pos[2] -= i;
         if (pos[2] < 0.0f) {
             pos[2] = 0.0f;
@@ -419,7 +407,8 @@ void EVENTAREA07::Draw()
             cloud[i]->Draw();
         }
         lensflare->Draw(ccs, "DMY_se1_7lig1point", 0);
-    } else {
+    }
+    else {
         worldman->SetActiveLayer(1);
         DrawObj();
         worldman->SetActiveLayer(4);

@@ -1,6 +1,4 @@
-// Name-entry character grids (source/NameCodeTbl.cpp). Sizes from the game's
-// DWARF info (docs/dwarf/source/NameCodeTbl.h). Each row is five characters
-// separated by spaces.
+// Each character-grid row contains five space-separated characters.
 #ifndef NAMECODETBL_H
 #define NAMECODETBL_H
 

@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\source\area01.cpp
-// Event area 1: a room with models, an animated object, ten omni lights and
-// seven flickering effects.
-
 #include "eetypes.h"
 #include "libvu0.h"
 #include "source/area.h"
@@ -17,7 +13,7 @@
 #include "system/syslayer.h"
 #include "system/system.h"
 
-class EVENTAREA01 : public EVENTAREA {  // size 0x2b0
+class EVENTAREA01 : public EVENTAREA {
 public:
     /* 0x1C4 */ ccEff* eff[7];
     /* 0x1E0 */ sceVu0FVECTOR effPos[7];
@@ -32,18 +28,16 @@ public:
     void DrawObj2();
     void DrawFloor();
     void Draw();
-};
+}; /* size 0x2b0 */
 typedef char check_size_EVENTAREA01[sizeof(EVENTAREA01) == 0x2b0 ? 1 : -1];
 
-class LIGHT_INFO {  // size 0x8
+class LIGHT_INFO {
 public:
     /* 0x00 */ int type;
     /* 0x04 */ char* lightName;
-};
+}; /* size 0x8 */
 typedef char check_size_LIGHT_INFO[sizeof(LIGHT_INFO) == 0x8 ? 1 : -1];
 
-// Inline helpers: the game evaluates their arguments before the pointer
-// they act on. The names are ours.
 inline void* GetSubst(ccAnm* anm, char* name)
 {
     return anm->GetSubstAdrsF(name, 0);
@@ -57,17 +51,13 @@ inline void* GetChunk(ccStream* s, char* name)
 inline void SetBgColor(ccSystem* sys, unsigned int color)
 {
     sys->bgColor = color;
-    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq =
-        (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
+    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
 }
 
 STATIC_MODEL_INFO EA_MODELTABLE01[7] = {
-    { 1, "MDL_se1_1fl1", 1, "DMY_se1_1fl1pos", 100000.0f },
-    { 2, "MDL_se1_1o_1", 1, "DMY_se1_1o_1pos", 100000.0f },
-    { 2, "MDL_se1_1o_2", 1, "DMY_se1_1o_2pos", 100000.0f },
-    { 2, "MDL_se1_1o_3", 1, "DMY_se1_1o_3pos", 100000.0f },
-    { 2, "MDL_se1_1o_4", 1, "DMY_se1_1o_4pos", 100000.0f },
-    { 2, "MDL_se1_1o_5", 1, "DMY_se1_1o_5pos", 100000.0f },
+    { 1, "MDL_se1_1fl1", 1, "DMY_se1_1fl1pos", 100000.0f }, { 2, "MDL_se1_1o_1", 1, "DMY_se1_1o_1pos", 100000.0f },
+    { 2, "MDL_se1_1o_2", 1, "DMY_se1_1o_2pos", 100000.0f }, { 2, "MDL_se1_1o_3", 1, "DMY_se1_1o_3pos", 100000.0f },
+    { 2, "MDL_se1_1o_4", 1, "DMY_se1_1o_4pos", 100000.0f }, { 2, "MDL_se1_1o_5", 1, "DMY_se1_1o_5pos", 100000.0f },
     { 3, "MDL_se11obj2", 1, "DMY_se11obj2pos", 5500.0f },
 };
 
@@ -76,17 +66,8 @@ STATIC_OBJ_INFO EA_OBJTABLE01[1] = {
 };
 
 LIGHT_INFO eventarea01Light[11] = {
-    { 0, "LGT_se1_1lig1" },
-    { 1, "LGT_se1_1omn01" },
-    { 1, "LGT_se1_1omn02" },
-    { 1, "LGT_se1_1omn03" },
-    { 1, "LGT_se1_1omn04" },
-    { 1, "LGT_se1_1omn05" },
-    { 1, "LGT_se1_1omn06" },
-    { 1, "LGT_se1_1omn07" },
-    { 1, "LGT_se1_1omn08" },
-    { 1, "LGT_se1_1omn09" },
-    { 1, "LGT_se1_1omn10" },
+    { 0, "LGT_se1_1lig1" },  { 1, "LGT_se1_1omn01" }, { 1, "LGT_se1_1omn02" }, { 1, "LGT_se1_1omn03" }, { 1, "LGT_se1_1omn04" }, { 1, "LGT_se1_1omn05" },
+    { 1, "LGT_se1_1omn06" }, { 1, "LGT_se1_1omn07" }, { 1, "LGT_se1_1omn08" }, { 1, "LGT_se1_1omn09" }, { 1, "LGT_se1_1omn10" },
 };
 
 EVENTAREA01::EVENTAREA01()
@@ -160,8 +141,7 @@ EVENTAREA01::EVENTAREA01()
     dmy->pos[3] = dmy->rot[2];
     worldman->SetStartPos(dmy->pos);
     char* effPosName[7] = {
-        "DMY_effpoint01", "DMY_effpoint02", "DMY_effpoint03", "DMY_effpoint04",
-        "DMY_effpoint05", "DMY_effpoint06", "DMY_effpoint07",
+        "DMY_effpoint01", "DMY_effpoint02", "DMY_effpoint03", "DMY_effpoint04", "DMY_effpoint05", "DMY_effpoint06", "DMY_effpoint07",
     };
     for (i = 0; i < 7; i++) {
         eff[i] = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_se1_1ef1", 0), 1);
@@ -273,7 +253,8 @@ void EVENTAREA01::Draw()
                 effLife[i] = fieldrand(100) + 30;
                 effLife2[i] = fieldrand(15) + 1;
             }
-        } else {
+        }
+        else {
             effLife[i]--;
             eff[i]->Draw(effPos[i], effCnt[i]);
             effCnt[i]++;

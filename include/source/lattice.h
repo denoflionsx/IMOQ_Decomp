@@ -1,31 +1,28 @@
-// Lattices: strips of quads that follow a moving point, drawn as Gouraud
-// triangles (source/lattice.cpp). Generated from the game's DWARF info by
-// tools/dwarf_class.py.
 #ifndef LATTICE_H
 #define LATTICE_H
 
 #include "eetypes.h"
 #include "libvu0.h"
 
-union ccQW {  // size 0x10
+union ccQW {
     /* 0x00 */ u_long128 ul128;
     /* 0x00 */ unsigned long ul64[2];
     /* 0x00 */ unsigned int ui32[4];
     /* 0x00 */ int i32[4];
     /* 0x00 */ sceVu0FVECTOR fv;
-};
+}; /* size 0x10 */
 typedef char check_size_ccQW[sizeof(ccQW) == 0x10 ? 1 : -1];
 
-class ccLatticeVertex {  // size 0x70
+class ccLatticeVertex {
 public:
     /* 0x00 */ sceVu0FVECTOR pos[3];
     /* 0x30 */ int pos2[3][4];
     /* 0x60 */ signed short calcFlag[3];
     /* 0x66 */ signed short cnt;
-};
+}; /* size 0x70 */
 typedef char check_size_ccLatticeVertex[sizeof(ccLatticeVertex) == 0x70 ? 1 : -1];
 
-class ccLattice {  // size 0x740
+class ccLattice {
 public:
     /* 0x00 */ signed short nFlag;
     /* 0x02 */ signed short num;
@@ -57,7 +54,7 @@ public:
     void NextVertex();
     void Disp();
     void ClearCalcFlag();
-} __attribute__((aligned(16)));
+} __attribute__((aligned(16))); /* size 0x740 */
 typedef char check_size_ccLattice[sizeof(ccLattice) == 0x740 ? 1 : -1];
 
 #endif

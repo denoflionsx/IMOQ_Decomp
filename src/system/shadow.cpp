@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\system\shadow.cpp
-// Shadows: shadow volume models, and the shadow packets that render them into
-// a texture and draw it back over the scene.
-
 #include "include_asm.h"
 #include "system/shadow.h"
 #include "system/syslayer_ctor.h"
@@ -9,7 +5,7 @@
 #include "system/system.h"
 
 // GS register setup for drawing into the shadow buffer.
-class gss_Packet {  // size 0xa0
+class gss_Packet {
 public:
     /* 0x00 */ unsigned long nextTag;
     /* 0x08 */ unsigned int nextTagP[2];
@@ -29,10 +25,10 @@ public:
     /* 0x88 */ unsigned long rgbaqa;
     /* 0x90 */ unsigned long scissor;
     /* 0x98 */ unsigned long scissora;
-} __attribute__((aligned(16)));
+} __attribute__((aligned(16))); /* size 0xa0 */
 
 // Copies the frame buffer into the shadow buffer.
-class tfb_Packet {  // size 0x120
+class tfb_Packet {
 public:
     /* 0x00 */ unsigned long nextTag;
     /* 0x08 */ unsigned int nextTagP[2];
@@ -68,10 +64,10 @@ public:
     /* 0x108 */ unsigned long uv1a;
     /* 0x110 */ unsigned long xyz1;
     /* 0x118 */ unsigned long xyz1a;
-} __attribute__((aligned(16)));
+} __attribute__((aligned(16))); /* size 0x120 */
 
 // Fills the shadow buffer with a sprite.
-class ftb_Packet {  // size 0xd0
+class ftb_Packet {
 public:
     /* 0x00 */ unsigned long nextTag;
     /* 0x08 */ unsigned int nextTagP[2];
@@ -97,9 +93,9 @@ public:
     /* 0xB8 */ unsigned long xyz0a;
     /* 0xC0 */ unsigned long xyz1;
     /* 0xC8 */ unsigned long xyz1a;
-} __attribute__((aligned(16)));
+} __attribute__((aligned(16))); /* size 0xd0 */
 
-class fsb_Sprite {  // size 0x40
+class fsb_Sprite {
 public:
     /* 0x00 */ unsigned long uv0;
     /* 0x08 */ unsigned long uv0a;
@@ -109,10 +105,10 @@ public:
     /* 0x28 */ unsigned long uv1a;
     /* 0x30 */ unsigned long xyz1;
     /* 0x38 */ unsigned long xyz1a;
-};
+}; /* size 0x40 */
 
 // Clears the shadow buffer to one alpha level.
-class fsb_Packet {  // size 0x130
+class fsb_Packet {
 public:
     /* 0x00 */ unsigned long nextTag;
     /* 0x08 */ unsigned int nextTagP[2];
@@ -143,9 +139,9 @@ public:
     /* 0xE0 */ unsigned long rgbaq;
     /* 0xE8 */ unsigned long rgbaqa;
     /* 0xF0 */ fsb_Sprite sp[1];
-} __attribute__((aligned(16)));
+} __attribute__((aligned(16))); /* size 0x130 */
 
-class BuffTransShdSprite {  // size 0x50
+class BuffTransShdSprite {
 public:
     /* 0x00 */ unsigned long clamp;
     /* 0x08 */ unsigned long clampa;
@@ -157,10 +153,10 @@ public:
     /* 0x38 */ unsigned long uv1a;
     /* 0x40 */ unsigned long xyz1;
     /* 0x48 */ unsigned long xyz1a;
-};
+}; /* size 0x50 */
 
 // Draws the shadow buffer over the frame, once per blur copy.
-class BuffTransShdPacket {  // size 0xb0 + 0x50 per copy
+class BuffTransShdPacket {
 public:
     /* 0x00 */ unsigned long nextTag;
     /* 0x08 */ unsigned int nextTagP[2];
@@ -183,28 +179,24 @@ public:
     /* 0xA0 */ unsigned long zbuf;
     /* 0xA8 */ unsigned long zbufa;
     /* 0xB0 */ BuffTransShdSprite sp[1];
-} __attribute__((aligned(16)));
+} __attribute__((aligned(16))); /* size 0xb0 + 0x50 per copy */
 
 extern unsigned long alphaBlendTbl[];
 
 static void FillTexBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char tw, unsigned char th, unsigned int color, int alpha, unsigned int mask);
 
-class Spad01 {  // size 0x400
+class Spad01 {
 public:
     /* 0x000 */ unsigned char work[0x400];
-};
+}; /* size 0x400 */
 
 ccShadowPacket* ccShadowPacket::root;
 
-
-// GetWork through an inline, as in fade.cpp: the packet pointer then takes
-// the inline's low register number. The name is ours.
 inline void* zzGetWork(ccDrawPacketCtrl* c, int size)
 {
     return c->GetWork(size);
 }
 
-// Puts a packet in front of a layer's list, as in fade.cpp. The name is ours.
 inline void AddPacketFront(ccDrawPacketCtrl* c, _sceDmaTag* head, _sceDmaTag* tail)
 {
     _sceDmaTag* t;
@@ -216,16 +208,17 @@ inline void AddPacketFront(ccDrawPacketCtrl* c, _sceDmaTag* head, _sceDmaTag* ta
         }
         t->next = c->useGrp->dtag0;
         c->useGrp->dtag0 = head;
-    } else {
+    }
+    else {
         c->useGrp->dtag0 = head;
         c->useGrp->dtag1 = tail;
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/system/shadow/SetShadowNormal2__FP6Spad00.s")
-INCLUDE_ASM("asm/nonmatchings/system/shadow/SetShadowWork2__FP6Spad00iP12ccChunkIndex.s")
-INCLUDE_ASM("asm/nonmatchings/system/shadow/DecodeShadowModel__FP11ccMmatChunkP12ccChunkIndexP14ccStreamReaderR14ccVertexMinMum.s")
-INCLUDE_ASM("asm/nonmatchings/system/shadow/Draw__13ccShadowModelFP16ccDrawModelParam.s")
+INCLUDE_ASM("asm/main/nonmatchings/system/shadow", SetShadowNormal2__FP6Spad00);
+INCLUDE_ASM("asm/main/nonmatchings/system/shadow", SetShadowWork2__FP6Spad00iP12ccChunkIndex);
+INCLUDE_ASM("asm/main/nonmatchings/system/shadow", DecodeShadowModel__FP11ccMmatChunkP12ccChunkIndexP14ccStreamReaderR14ccVertexMinMum);
+INCLUDE_ASM("asm/main/nonmatchings/system/shadow", Draw__13ccShadowModelFP16ccDrawModelParam);
 void ccShadowPacket::SetShadowGSReg(ccLayer* layer, short tbp0, short zbp0, short tpsm, unsigned char tw, unsigned char th)
 {
     gss_Packet* pk;
@@ -250,7 +243,8 @@ void ccShadowPacket::SetShadowGSReg(ccLayer* layer, short tbp0, short zbp0, shor
     pk->g0Tag[0] = 0x8007 | (0x10000000UL << 32);
     if (type == 2 || type == 3) {
         pk->frame = (long)(tbp0 / 32) | ((long)tbw0 << 16) | ((long)tpsm << 24);
-    } else {
+    }
+    else {
         pk->frame = (long)(tbp0 / 32) | ((long)tbw0 << 16) | ((long)tpsm << 24) | (0xFF000000UL << 32);
     }
     pk->framea = 0x4D;
@@ -293,7 +287,8 @@ static void TransFrameBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned ch
     if (!flag) {
         sbp0 = ccSys->fbuffAdrs[(ccSys->page + 1) & 1];
         spsm = ccSys->fbuffType;
-    } else {
+    }
+    else {
         sbp0 = ccSys->zbuffAdrs;
         spsm = ccSys->zbuffType;
     }
@@ -335,13 +330,14 @@ static void TransFrameBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned ch
     pk->xyz1 = ((short)(1 << tw) << 4) | ((long)(h << 4) << 16);
     pk->xyz1a = 5;
 }
-// The GIF tag, with alpha blending on unless alpha is -1. The name is ours.
+
 static inline void SetFillTag(unsigned long* t, int alpha)
 {
     t[1] = 0xEEEEEEEEEEEEEEEE;
     if (alpha == -1) {
         t[0] = 0x800A | (0x11034000UL << 32);
-    } else {
+    }
+    else {
         t[0] = 0x800A | (0x11234000UL << 32);
     }
 }
@@ -390,15 +386,14 @@ static void FillTexBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char 
     pk->xyz1a = 5;
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/system/shadow/FillTexBuffer__FP7ccLayerssUcUcUiiUi.s")
+INCLUDE_ASM("asm/main/nonmatchings/system/shadow", FillTexBuffer__FP7ccLayerssUcUcUiiUi);
 #endif
 
 #ifdef NON_MATCHING
 void ccShadowPacket::TransShadowTex(int flag)
 {
     static int zureTbl[10][2] = {
-        { 0, 0 }, { 16, 16 }, { -16, -16 }, { 0, 14 }, { -14, -8 },
-        { 14, -8 }, { 16, 16 }, { -16, 16 }, { 16, -16 }, { -16, -16 },
+        { 0, 0 }, { 16, 16 }, { -16, -16 }, { 0, 14 }, { -14, -8 }, { 14, -8 }, { 16, 16 }, { -16, 16 }, { 16, -16 }, { -16, -16 },
     };
     int ctrl;
     BuffTransShdPacket* pk;
@@ -452,10 +447,12 @@ void ccShadowPacket::TransShadowTex(int flag)
     if (type == 2 || type == 3) {
         pk->tex0 = (long)tbp0 | ((long)tbw0 << 14) | 0x100000 | ((long)tw << 26) | ((long)th << 30) | ((long)4 << 32);
         pk->rgbaq = 0x80808080 | (0x3F800000UL << 32);
-    } else if (!flag) {
+    }
+    else if (!flag) {
         pk->tex0 = (long)tbp0 | ((long)tbw0 << 14) | 0x100000 | ((long)tw << 26) | ((long)th << 30) | ((long)4 << 32);
         pk->rgbaq = (0x8000UL << 16) | (0x3F800000UL << 32);
-    } else {
+    }
+    else {
         pk->tex0 = (long)tbp0 | ((long)tbw0 << 14) | ((long)tw << 26) | ((long)th << 30) | ((long)4 << 32);
         pk->rgbaq = ((long)alpha << 24) | (0x3F800000UL << 32);
     }
@@ -479,7 +476,7 @@ void ccShadowPacket::TransShadowTex(int flag)
     }
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/system/shadow/TransShadowTex__14ccShadowPacketFi.s")
+INCLUDE_ASM("asm/main/nonmatchings/system/shadow", TransShadowTex__14ccShadowPacketFi);
 #endif
 #ifdef NON_MATCHING
 void ccShadowPacket::FillShadowBuff(unsigned char alpha)
@@ -549,7 +546,7 @@ void ccShadowPacket::FillShadowBuff(unsigned char alpha)
     }
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/system/shadow/FillShadowBuff__14ccShadowPacketFUc.s")
+INCLUDE_ASM("asm/main/nonmatchings/system/shadow", FillShadowBuff__14ccShadowPacketFUc);
 #endif
 
 void ccShadowPacket::SetShadowPacket()
@@ -571,21 +568,24 @@ void ccShadowPacket::SetShadowPacket()
         FillTexBuffer(&layer, buffAdrs, 0, buffTw, buffTh, 0, -1, 0);
         TransFrameBuffer(&layer, zbuffAdrs, 0x30, buffTw, buffTh, 1, 0);
         plistRoot = 0;
-    } else {
+    }
+    else {
         flag = plistNum < 2 && plistRoot->alpha == 0x80 ? 0 : 1;
         TransShadowTex(flag);
         for (pl = plistRoot; pl; pl = pl->next) {
             if (flag) {
                 FillShadowBuff(pl->alpha);
                 FillTexBuffer(&layer, buffAdrs, 0, buffTw, buffTh, 0x80808080, 2, 0xFF000000);
-            } else {
+            }
+            else {
                 FillTexBuffer(&layer, buffAdrs, 0, buffTw, buffTh, 0x80808080, 2, 0);
             }
             AddPacketFront(&layer.packetCtrl, pl->tags, pl->tage);
             SetShadowGSReg(&layer, buffAdrs, zbuffAdrs, 0, buffTw, buffTh);
             if (!pl->next) {
                 FillTexBuffer(&layer, buffAdrs, 0, buffTw, buffTh, 0x808080, -1, 0);
-            } else {
+            }
+            else {
                 FillTexBuffer(&layer, buffAdrs, 0, buffTw, buffTh, 0x80808080, -1, 0xFF000000);
             }
         }
@@ -625,7 +625,8 @@ ccShadowPacketList* ccShadowPacket::GetPacketList(int alpha)
         if (!ptbl2) {
             plistTbl[plistNum].next = plistRoot;
             plistRoot = &plistTbl[plistNum];
-        } else {
+        }
+        else {
             plistTbl[plistNum].next = ptbl2->next;
             ptbl2->next = &plistTbl[plistNum];
         }
@@ -640,11 +641,9 @@ ccShadowPacketList* ccShadowPacket::GetPacketList(int alpha)
     return ptbl2;
 }
 
-// The tag after a DMA tag's data, for the tag ids that carry data. The name
-// is ours.
-#define SKIP_DATA(t) \
-    if ((1 << ((t)->id >> 4)) & 0x39) { \
-        (t) = (sceDmaTag*)((char*)(t) + ((t)->qwc + 1) * 16); \
+#define SKIP_DATA(t)                                                                                                                                                     \
+    if ((1 << ((t)->id >> 4)) & 0x39) {                                                                                                                                  \
+        (t) = (sceDmaTag*)((char*)(t) + ((t)->qwc + 1) * 16);                                                                                                            \
     }
 
 void ccShadowPacket::AddPacket(int alpha, void* tag1, void* tag2)
@@ -662,13 +661,15 @@ void ccShadowPacket::AddPacket(int alpha, void* tag1, void* tag2)
         t2->next = t1->next;
         t1->next = (sceDmaTag*)tag1;
         plist->tage = (sceDmaTag*)tag2;
-    } else {
+    }
+    else {
         plist->tags = (sceDmaTag*)tag1;
         plist->tage = (sceDmaTag*)tag2;
     }
 }
 
-ccShadowPacket::ccShadowPacket(short pri, ccView* view) : layer(pri, view)
+ccShadowPacket::ccShadowPacket(short pri, ccView* view)
+    : layer(pri, view)
 {
     next = root;
     root = this;
@@ -684,7 +685,8 @@ ccShadowPacket::ccShadowPacket(short pri, ccView* view) : layer(pri, view)
     alpha = 0x20;
 }
 
-ccShadowPacket::ccShadowPacket(ccShadowChunk* chunk, ccView* view) : layer(chunk->pri, view)
+ccShadowPacket::ccShadowPacket(ccShadowChunk* chunk, ccView* view)
+    : layer(chunk->pri, view)
 {
     next = root;
     root = this;
@@ -708,7 +710,8 @@ ccShadowPacket::~ccShadowPacket()
         if (shd == this) {
             if (old) {
                 old->next = shd->next;
-            } else {
+            }
+            else {
                 root = shd->next;
             }
             break;
@@ -731,9 +734,9 @@ void ccShadowPacket::SetBuffer(int x, int y, int w, int h)
     buffTh = j;
 }
 
-INCLUDE_ASM("asm/nonmatchings/system/shadow/__dt__10ccModifierFv.s")
-INCLUDE_ASM("asm/nonmatchings/system/shadow/__dt__9ccMorpherFv.s")
-INCLUDE_ASM("asm/nonmatchings/system/shadow/__dt__11ccOmniLightFv.s")
-INCLUDE_ASM("asm/nonmatchings/system/shadow/__dt__11ccSpotLightFv.s")
-INCLUDE_ASM("asm/nonmatchings/system/shadow/__dt__13ccDirectLightFv.s")
-INCLUDE_ASM("asm/nonmatchings/system/shadow/__dt__14ccDistantLightFv.s")
+INCLUDE_ASM("asm/main/nonmatchings/system/shadow", __dt__10ccModifierFv);
+INCLUDE_ASM("asm/main/nonmatchings/system/shadow", __dt__9ccMorpherFv);
+INCLUDE_ASM("asm/main/nonmatchings/system/shadow", __dt__11ccOmniLightFv);
+INCLUDE_ASM("asm/main/nonmatchings/system/shadow", __dt__11ccSpotLightFv);
+INCLUDE_ASM("asm/main/nonmatchings/system/shadow", __dt__13ccDirectLightFv);
+INCLUDE_ASM("asm/main/nonmatchings/system/shadow", __dt__14ccDistantLightFv);

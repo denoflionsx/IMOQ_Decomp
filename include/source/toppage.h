@@ -1,12 +1,10 @@
-// The top page (the desktop's first screen): login, BBS and quit (source/toppage.cpp).
-// Generated from the game's DWARF info by tools/dwarf_class.py.
 #ifndef TOPPAGE_H
 #define TOPPAGE_H
 
 class ccAnm;
 class ccThBBSCtrl;
 
-class ccThToppageCtrl {  // size 0x44
+class ccThToppageCtrl {
 public:
     /* 0x00 */ ccThBBSCtrl* m_bc;
     /* 0x04 */ ccAnm* m_anmEnter;
@@ -36,7 +34,7 @@ public:
     void _Normal();
     void _Exit();
     void _BBS();
-};
+}; /* size 0x44 */
 typedef char check_size_ccThToppageCtrl[sizeof(ccThToppageCtrl) == 0x44 ? 1 : -1];
 
 void ccAddRequestFileListToppage();

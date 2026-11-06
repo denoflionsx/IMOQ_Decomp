@@ -1,7 +1,3 @@
-// D:\usr\RpgUS\prog\source\calc.cpp
-// Math helpers: a Mersenne Twister random generator, angles in radians and in
-// 16-bit units, directions and distances, and camera checks.
-
 #include "libvu0.h"
 #include "math.h"
 #include "source/calc.h"
@@ -21,7 +17,6 @@ static unsigned long mt[N];
 static int mti = N + 1;
 static unsigned short lastRnd;
 
-// Seeds mt. Inline: genrand has it inlined. The name is the generator's.
 inline void sgenrand(unsigned long seed)
 {
     int i;
@@ -104,7 +99,8 @@ float ccRandF(float sc, float abs)
         if (ret < -abs) {
             ret = -abs;
         }
-    } else if (ret > abs) {
+    }
+    else if (ret > abs) {
         ret = abs;
     }
     return ret;
@@ -112,8 +108,7 @@ float ccRandF(float sc, float abs)
 
 signed short ccRandS()
 {
-    // The game widens the right half to 64 bits before the or (compiler decomp,
-    // QUIRKS 6: int to long long is dsll32/dsra32 0).
+
     lastRnd = (unsigned short)((lastRnd ^ 0x1100) - 0x6553) << 2 | (long)((unsigned short)((lastRnd ^ 0x1100) - 0x6553) >> 14);
     return lastRnd;
 }
@@ -222,7 +217,8 @@ signed short ccGetDircChg(short nd, short td, int param)
     if (d > 0x80000) {
         d = fd - d;
         fd = 1;
-    } else {
+    }
+    else {
         fd = 0;
     }
     hd = d;
@@ -236,7 +232,8 @@ signed short ccGetDircChg(short nd, short td, int param)
     case 1:
         if (d < 0x400) {
             d = 0;
-        } else {
+        }
+        else {
             d /= param & 0xFFFF;
             if (d == 0) {
                 d = 1;
@@ -246,7 +243,8 @@ signed short ccGetDircChg(short nd, short td, int param)
     case 2:
         if (d < 0x400) {
             d >>= 4;
-        } else {
+        }
+        else {
             d /= param & 0xFFFF;
             if (d == 0) {
                 d = 1;
@@ -287,8 +285,6 @@ void ccSetDirc(float* ndp, float td, int param)
     *ndp = DEG2RAD(deg0);
 }
 
-// hd, fd, ld and rd are named constants: they propagate away but stay in the
-// debug info; d < -hd gives the game's neg.s (compiler decomp, answers round 11).
 void ccSetRad(float* ndp, float td, float param)
 {
     float d;
@@ -323,10 +319,12 @@ void ccSetRad(float* ndp, float td, float param)
         if (d > hd) {
             d = fd - d;
             flg = 1;
-        } else if (d < -hd) {
+        }
+        else if (d < -hd) {
             d = fd + d;
             flg = 0;
-        } else {
+        }
+        else {
             flg = 0;
         }
         d *= param;
@@ -353,10 +351,12 @@ void ccSetRad(float* ndp, float td, float param)
         if (d > hd) {
             d = fd - d;
             flg = 1;
-        } else if (d < -hd) {
+        }
+        else if (d < -hd) {
             d = fd + d;
             flg = 0;
-        } else {
+        }
+        else {
             flg = 0;
         }
         d *= param;
@@ -456,7 +456,8 @@ int ccCheckCameraDeg(float* pos, short pdeg)
     s->cdeg = pdeg + (s->deg2 - s->degCam2);
     if (s->cdeg > 0 && s->cdeg < pdeg * 2) {
         ret = 1;
-    } else {
+    }
+    else {
         ret = 0;
     }
     ccSys->spadAdrs = (unsigned int)s;
@@ -521,8 +522,7 @@ float ccGetCameraTransparency(float* pos, float lw, float lh, float farDist, flo
     return 1.0f;
 }
 
-// volatile gives result its stack slot, as in the game's DWARF (compiler
-// decomp, answers round 11).
+// FAKEMATCH: volatile forces a stack slot; the original qualifier is unconfirmed.
 signed short RAD2DEG(float r)
 {
     volatile signed short result;
@@ -533,8 +533,7 @@ signed short RAD2DEG(float r)
     return result;
 }
 
-// volatile gives t its stack slot, as in the game's DWARF (compiler decomp,
-// answers round 11).
+// FAKEMATCH: volatile forces a stack slot; the original qualifier is unconfirmed.
 float DEG2RAD(short d)
 {
     volatile signed short t;

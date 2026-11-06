@@ -1,7 +1,0 @@
-# Units compiled as one source that #includes other files' sources, as the
-# game's own build did. The members' split pieces all come from the combined
-# unit's object.
-#
-#   <target>:<unit>   <member units, in include order>
-
-main:system/system  system/sysmem system/sysdebug system/syshelper system/syspad system/sysframe system/sysdl system/sysblt system/sysview system/sysdrawenv system/sysaxis system/syslayer system/syspcm system/system

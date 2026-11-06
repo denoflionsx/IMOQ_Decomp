@@ -1,8 +1,3 @@
-// D:\usr\RpgUS\prog\source\area02.cpp
-// Event area 2: an area in two blocks. Block 0 is a valley with clouds and a
-// waterfall background; block 1 is a lit interior with a rotating ring and a
-// lens flare.
-
 #include "include_asm.h"
 #include "eetypes.h"
 #include "libvu0.h"
@@ -24,7 +19,7 @@
 
 extern signed short camID;
 
-class EVENTAREA02 : public EVENTAREA {  // size 0x1e8
+class EVENTAREA02 : public EVENTAREA {
 public:
     /* 0x1C4 */ ccEff* LensFlare[6];
     /* 0x1DC */ ccStream* effccs;
@@ -40,18 +35,16 @@ public:
     void DrawObj2();
     void DrawFloor();
     void Draw();
-};
+}; /* size 0x1e8 */
 typedef char check_size_EVENTAREA02[sizeof(EVENTAREA02) == 0x1e8 ? 1 : -1];
 
-class LIGHT_INFO {  // size 0x8
+class LIGHT_INFO {
 public:
     /* 0x00 */ int type;
     /* 0x04 */ char* lightName;
-};
+}; /* size 0x8 */
 typedef char check_size_LIGHT_INFO[sizeof(LIGHT_INFO) == 0x8 ? 1 : -1];
 
-// Inline helpers: the game evaluates their arguments before the pointer
-// they act on. The names are ours.
 inline void* GetSubst(ccAnm* anm, char* name)
 {
     return anm->GetSubstAdrsF(name, 0);
@@ -60,12 +53,9 @@ inline void* GetSubst(ccAnm* anm, char* name)
 inline void SetBgColor(ccSystem* sys, unsigned int color)
 {
     sys->bgColor = color;
-    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq =
-        (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
+    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
 }
 
-// The game loads the light before cc3d; an inline with its own copy of the
-// light gives that order. The name is ours.
 inline void RemoveLight(ccLight* l)
 {
     ccLight* p = l;
@@ -102,11 +92,7 @@ STATIC_OBJ_INFO EA_OBJTABLE0202[1] = {
 };
 
 LIGHT_INFO eventarea0202Light[5] = {
-    { 0, "LGT_se1_2lig2" },
-    { 1, "LGT_omni01" },
-    { 1, "LGT_omni02" },
-    { 1, "LGT_omni03" },
-    { 1, "LGT_omni13" },
+    { 0, "LGT_se1_2lig2" }, { 1, "LGT_omni01" }, { 1, "LGT_omni02" }, { 1, "LGT_omni03" }, { 1, "LGT_omni13" },
 };
 
 MOVETEX EA_moveTex02[2] = {
@@ -172,8 +158,7 @@ EVENTAREA02::~EVENTAREA02()
 }
 
 #ifdef NON_MATCHING
-// Matches except for the float-argument load order of block 0's SetFog
-// (90.0f is loaded before 7800.0f; the stale "contains a call" bytes).
+
 void EVENTAREA02::ChangeBlock(int block)
 {
     int i;
@@ -253,7 +238,8 @@ void EVENTAREA02::ChangeBlock(int block)
         ccDummyPosRotChunk* dmy = (ccDummyPosRotChunk*)ccs->GetChunkAdrsF("DMY_marker02", 0);
         dmy->pos[3] = dmy->rot[2];
         worldman->SetStartPos(dmy->pos);
-    } else {
+    }
+    else {
         cc3d->SetFog(10000.0f, 15000.0f, 0.0f, 90.0f, 0x323232);
         modelNum = 7;
         anmNum = 1;
@@ -302,7 +288,7 @@ void EVENTAREA02::ChangeBlock(int block)
     }
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/source/area02/ChangeBlock__11EVENTAREA02Fi.s")
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/area02", ChangeBlock__11EVENTAREA02Fi);
 #endif
 
 void EVENTAREA02::DrawLensFlare()
@@ -323,7 +309,8 @@ void EVENTAREA02::DrawLensFlare()
         cameraGetPos(cpos, camID);
         if (checkCameraType() == 1) {
             cameraGetRot2(crot, 1);
-        } else {
+        }
+        else {
             cameraGetRot(crot, 1);
         }
         cameraGetView(viewPos, camID);
@@ -410,7 +397,8 @@ void EVENTAREA02::DrawObj2()
         if (modelArray[i]->type == 3) {
             if (i == 2) {
                 modelArray[i]->DrawWithOutFog();
-            } else {
+            }
+            else {
                 modelArray[i]->Draw();
             }
         }

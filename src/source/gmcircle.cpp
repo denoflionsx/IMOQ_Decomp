@@ -1,8 +1,3 @@
-// D:\usr\RpgUS\prog\source\gmcircle.cpp
-// Magic circles: the gimmick that wakes when the player comes near, spins up
-// a cloud of particles and, when it has finished, counts towards the field
-// or dungeon completion totals.
-
 #include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"
@@ -25,12 +20,11 @@
 
 typedef unsigned int u_long128 __attribute__((mode(TI)));
 
-// Clears a vector with the VU0's zero register. The name is ours.
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
 void ccThDfComp(ccTscb* tscb);
 
-class ccMcPart {  // size 0x70
+class ccMcPart {
 public:
     /* 0x00 */ unsigned char anmFlag : 1;
     /* 0x04 */ int status;
@@ -45,9 +39,11 @@ public:
     /* 0x64 */ float rnd;
     /* 0x68 */ ccEff* eff;
 
-    ccMcPart() { status = 0; }
-    // Inline: setPart sets up a part the same way in two places. The name is
-    // ours; the game loads the action count before the first store.
+    ccMcPart()
+    {
+        status = 0;
+    }
+
     void Start(int type, float (*m)[4], int act)
     {
         status = type;
@@ -62,9 +58,12 @@ public:
         eff->rotate = 0.0f;
         eff->color = 0x808080;
     }
-    // Inline: the part's own setup and cleanup. The names are ours.
+
     void Create(ccStream*& s);
-    void Delete() { delete eff; }
+    void Delete()
+    {
+        delete eff;
+    }
     void Move()
     {
         if (status) {
@@ -73,18 +72,17 @@ public:
     }
     void fade();
     void main();
-};
+}; /* size 0x70 */
 typedef char check_size_ccMcPart[sizeof(ccMcPart) == 0x70 ? 1 : -1];
 
-class ccMagicCircle : public ccGimmick {  // size 0x39f0
+class ccMagicCircle : public ccGimmick {
 public:
     /* 0x1E0 */ unsigned char partFlag : 1;
     /* 0x1E4 */ int partTop;
     /* 0x1F0 */ ccMcPart mcpart[128];
 
     ccMagicCircle(ccEntry* ent);
-    // Inline helpers: the game's debug info has no loop counter in the
-    // functions that use them. The names are ours.
+
     void DeletePart()
     {
         int i;
@@ -109,7 +107,7 @@ public:
     void setPart(int ptype, float (*lmat)[4], int num);
     void createPart();
     virtual unsigned char main();
-};
+}; /* size 0x39f0 */
 typedef char check_size_ccMagicCircle[sizeof(ccMagicCircle) == 0x39f0 ? 1 : -1];
 
 static void ccDestMagicCircle(ccEntryObj* obj);
@@ -173,7 +171,8 @@ void ccMcPart::main()
             if (rnd < 0.0f) {
                 rnd *= -1.0f;
             }
-        } else {
+        }
+        else {
             deg = RAD2DEG(radCnt);
             deg += 0x346;
             radCnt = DEG2RAD(deg);
@@ -213,7 +212,8 @@ void ccMcPart::main()
             sceVu0AddVector(lpos, lpos, lvec);
             sceVu0CopyVector(eff->pos, lpos);
             sceVu0CopyMatrix(mat, lmat);
-        } else {
+        }
+        else {
             deg = RAD2DEG(radCnt);
             deg += 0x666;
             radCnt = DEG2RAD(deg);
@@ -259,7 +259,8 @@ void ccMcPart::main()
             sceVu0RotMatrixY(lmat, lmat, DEG2RAD((unsigned short)ccRand()));
             sceVu0RotMatrixZ(lmat, lmat, DEG2RAD((unsigned short)ccRand()));
             sceVu0CopyMatrix(mat, lmat);
-        } else {
+        }
+        else {
             deg = RAD2DEG(radCnt);
             deg += 0x246;
             radCnt = DEG2RAD(deg);
@@ -295,7 +296,8 @@ void ccMcPart::main()
             sceVu0RotMatrixY(lmat, lmat, DEG2RAD((unsigned short)ccRand()));
             sceVu0RotMatrixZ(lmat, lmat, DEG2RAD((unsigned short)ccRand()));
             sceVu0CopyMatrix(mat, lmat);
-        } else {
+        }
+        else {
             deg = RAD2DEG(radCnt);
             deg += 0x2F6;
             radCnt = DEG2RAD(deg);
@@ -406,9 +408,7 @@ static void ccDestMagicCircle(ccEntryObj* obj)
     gw->DeletePart();
 }
 
-// Not inline: the game emits this function's string before the
-// constructor's, so it was compiled here (and auto-inlined into main); the
-// out-of-line copy isn't in the game.
+// Keep this definition before the constructor to preserve string order.
 void ccMagicCircle::InitPart()
 {
     int i;
@@ -471,9 +471,7 @@ inline void CountDungeonComplete(ccSaveData* sd)
     }
 }
 
-// Defined here, out of the class and just before main: the float literals in an
-// inline's body take their stale "contains a call" bytes from where the body is
-// parsed, and here ccGetCameraTransparency gets the game's argument order.
+// Definition order affects MWCC literal ordering.
 inline void ccMagicCircle::DrawCircle()
 {
     float rate;
@@ -559,7 +557,8 @@ unsigned char ccMagicCircle::main()
                     case 2:
                         if (worldman->GetFieldType() == 4 && game->dungeon == 0) {
                             CountFieldComplete(saveData);
-                        } else {
+                        }
+                        else {
                             CountDungeonComplete(saveData);
                         }
                         break;

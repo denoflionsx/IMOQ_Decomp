@@ -1,4 +1,3 @@
-// Effects (source/effect.cpp), only what the decompiled code calls so far.
 #ifndef EFFECT_H
 #define EFFECT_H
 

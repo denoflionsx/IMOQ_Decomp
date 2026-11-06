@@ -1,11 +1,6 @@
-// D:\usr\RpgUS\prog\source\webnews.cpp
-// The desktop's news reader ("Web news"): a list of the news pages the player
-// has received, and a scrolling view of the chosen page, loaded in a thread.
-
 #include "include_asm.h"
 #include "source/namemsg.h"
-// The game inlines all three levels of the vector's destructor: any explicit
-// inline depth does that, the default ("smart") stops after two.
+// Inline all three vector destructor levels.
 #pragma inline_depth(4)
 #include "msl_vector.h"
 #include "string.h"
@@ -25,32 +20,25 @@
 #include "system/system.h"
 #include "system/thread.h"
 
-// Inline: the game loads the frame before the layer, as inline arguments are
-// bound right to left. The name is ours. Defined here, above the classes:
-// DeleteWeb then gets the game's float order (the 1.0f in the body takes its
-// stale "contains a call" byte from where the body is parsed; compiler decomp,
-// round 13).
 inline void SetViewFrame(ccLayer* l, float x, float y, float w, float h, float ay)
 {
     l->view->SetFrame(x, y, w, h, w / 2.0f, h / 2.0f, 1.0f, ay);
 }
-// The same with the 1.0f passed in: SetData loads it before the divisions,
-// which the game does only when the literal is at the call site. A
-// reconstruction; the name is ours.
+
 inline void SetViewFrameAx(ccLayer* l, float x, float y, float w, float h, float ax, float ay)
 {
     l->view->SetFrame(x, y, w, h, w / 2.0f, h / 2.0f, ax, ay);
 }
 
-class RECT {  // size 0x10
+class RECT {
 public:
     /* 0x0 */ float x;
     /* 0x4 */ float y;
     /* 0x8 */ float hi;
     /* 0xC */ float wid;
-};
+}; /* size 0x10 */
 
-class Web_control {  // size 0xb8
+class Web_control {
 public:
     /* 0x00 */ std::vector<HtmlData*> htmllist;
     /* 0x0C */ int Webmode;
@@ -109,18 +97,18 @@ public:
     void DeleteWeb();
     void PreviwWeb();
 
-    // Key repeat for the list cursor. Inline: MoveCur has no locals for it.
-    // The name is ours.
     unsigned char KeyRepeat(unsigned int key)
     {
         if (ccSys->pad[0].push & key) {
             pushflg = 1;
             return 1;
-        } else if (ccSys->pad[0].unpush & key) {
+        }
+        else if (ccSys->pad[0].unpush & key) {
             RepeatCount = 30;
             pushflg = 0;
             return 0;
-        } else if (ccSys->pad[0].repeat & key) {
+        }
+        else if (ccSys->pad[0].repeat & key) {
             pushcnt++;
             if (pushcnt == RepeatCount) {
                 RepeatCount = 9;
@@ -130,20 +118,14 @@ public:
         }
         return 0;
     }
-};
+}; /* size 0xb8 */
 typedef char check_size_Web_control[sizeof(Web_control) == 0xb8 ? 1 : -1];
 
-
-// Inline, taking the sprite first: the game loads the layer before the
-// sprite, and colors it first. The name is ours.
 inline void SetLayer(ccSprite* s, ccLayer* l)
 {
     s->layer = l;
 }
 
-// Inline: the game adds the sprite's offset to the array, as for an inline's
-// pointer argument, and colors the sprite before the color. The names are
-// ours.
 inline void ClearCtrl(ccSprite* s, int f)
 {
     s->ctrl &= ~f;
@@ -153,15 +135,11 @@ inline void SetColorOf(ccSprite* s, int n)
     s->SetColor(n);
 }
 
-// Inline: the game converts the divisor before the dividend, as inline
-// arguments are bound right to left. The name is ours.
 inline float Div(float a, float b)
 {
     return a / b;
 }
 
-// Inline, taking the sprite first: the game loads the sprite once for both
-// stores, after the values. The names are ours.
 inline void SetScale(ccSprite* s, float w, float h)
 {
     s->sx = w;
@@ -173,14 +151,11 @@ inline void SetTexSize(ccSprite* s, int u, int v)
     s->sv = v;
 }
 
-// Inline, taking the save data first: the game loads the page number before
-// the save data. The name is ours.
 inline void SetNewsState(ccSaveData* s, int no, int state)
 {
     s->webnewsList[no] = state;
 }
 
-// Inline: the game loads the value before the thread. The name is ours.
 inline void SetParam(ccTscb* t, int i, int v)
 {
     t->param[i] = v;
@@ -372,7 +347,8 @@ HtmlData* Web_control::WebList()
     WriteList();
     if (ccSys->pad[0].push & saveData->assignPADcancel) {
         Webmode = 4;
-    } else if ((ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1 && dtMenu->openReqNum < 0) {
+    }
+    else if ((ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1 && dtMenu->openReqNum < 0) {
         ccSeOn(4);
         tempHtml = htmllist.at(listNO);
         Webmode = 2;
@@ -429,7 +405,8 @@ void Web_control::MoveCur()
                 MinMax = 0;
             }
         }
-    } else if (KeyRepeat(0x4000)) {
+    }
+    else if (KeyRepeat(0x4000)) {
         listNO++;
         ccSeOn(6);
         SW = 1;
@@ -455,13 +432,15 @@ void Web_control::WebMove()
     }
     if (ccSys->pad[0].direct & 0x1000) {
         pushflg = -1;
-    } else if (ccSys->pad[0].direct & 0x4000) {
+    }
+    else if (ccSys->pad[0].direct & 0x4000) {
         pushflg = 1;
     }
     if (pushflg == -1 && !(ccSys->pad[0].direct & 0x1000)) {
         pushflg = 0;
         pushcnt = 0;
-    } else if (pushflg == 1 && !(ccSys->pad[0].direct & 0x4000)) {
+    }
+    else if (pushflg == 1 && !(ccSys->pad[0].direct & 0x4000)) {
         pushflg = 0;
         pushcnt = 0;
     }
@@ -470,7 +449,8 @@ void Web_control::WebMove()
         if (pushcnt >= 4) {
             pushcnt = 2;
             Hi -= MovePoint;
-        } else if (pushcnt == 1) {
+        }
+        else if (pushcnt == 1) {
             Hi -= MovePoint;
         }
         if (0 > Hi) {
@@ -482,7 +462,8 @@ void Web_control::WebMove()
         if (pushcnt >= 4) {
             pushcnt = 2;
             Hi += MovePoint;
-        } else if (pushcnt == 1) {
+        }
+        else if (pushcnt == 1) {
             Hi += MovePoint;
         }
         if (Hi >= Html->hight - websize.hi) {
@@ -516,7 +497,8 @@ void Web_control::WriteList()
             kanji[n].SetPos(44.0f, kh + 5.0f);
             kanji[n].Disp(colortitle, -1, 1.0f, 1.0f);
             csr = kh + 5.0f;
-        } else {
+        }
+        else {
             kanji[n].SetPos(44.0f, kh + 5.0f);
             kanji[n].Disp(Temphtml->title, -1, 1.0f, 1.0f);
         }
@@ -544,7 +526,8 @@ void Web_control::TimeAlphaCurDraw(int x, int y, int Modeflg, ccMask* MaskData)
 
     if (MaskData) {
         TempMask = MaskData;
-    } else {
+    }
+    else {
         TempMask = mask;
     }
     Sw = ccSys->GetFrameRate();
@@ -552,7 +535,8 @@ void Web_control::TimeAlphaCurDraw(int x, int y, int Modeflg, ccMask* MaskData)
         TmpAlpha = ccSys->count & 0x7F;
         tp0 = 0x40;
         tp1 = 0x80;
-    } else {
+    }
+    else {
         TmpAlpha = (ccSys->count * 5) % 0xA0;
         tp0 = 0x50;
         tp1 = 0xA0;
@@ -564,7 +548,8 @@ void Web_control::TimeAlphaCurDraw(int x, int y, int Modeflg, ccMask* MaskData)
         TempMask->SetAlpha((int)(48.0f + TmpAlpha));
         TempMask->SetTexPos(0, 0, 1);
         TempMask->SetSize(13, 10);
-    } else {
+    }
+    else {
         TempMask->SetAlpha((int)(48.0f + TmpAlpha));
         TempMask->SetTexPos(13, 0, 1);
         TempMask->SetSize(14, 11);
@@ -575,8 +560,6 @@ void Web_control::TimeAlphaCurDraw(int x, int y, int Modeflg, ccMask* MaskData)
     TempMask->SetAlpha(0x80);
 }
 
-// The clamp reads scrsize.hi again (shared with the load before it), and Temp
-// is assigned inside the division (one statement in the game's line table).
 void Web_control::SetLength()
 {
     float h;
@@ -600,7 +583,8 @@ void Web_control::SetLength()
     moveY = (Temp = scrsize.hi - Len) / (float)(htmlnumber - Numremit);
     if (listNO == htmlnumber - 1) {
         y = scrsize.y + Temp;
-    } else {
+    }
+    else {
         y = scrsize.y + moveY * MinMax;
     }
     mask->SetPos(x, y);
@@ -645,8 +629,7 @@ void Web_control::SetWebLength()
     breakRemit = Len = 0.0f;
     T = Div(MovePoint * (websize.hi / MovePoint), Html->hight / MovePoint * MovePoint);
     h = scrweb.hi;
-    // scrweb.hi read again (shared with h's load): h's own register goes unused,
-    // as in the game's debug info.
+
     Temp = scrweb.hi * T;
     if (Html->hight <= websize.hi) {
         Temp = scrweb.hi;
@@ -662,7 +645,8 @@ void Web_control::SetWebLength()
     }
     if (Hi && Hi >= Html->hight - websize.hi) {
         y = scrweb.y + (scrweb.hi - Temp);
-    } else {
+    }
+    else {
         y = scrweb.y + Len * breakRemit;
     }
     WebScrmask->SetPos(x, y);
