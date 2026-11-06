@@ -408,9 +408,13 @@ void ccLoadResourceFL()
     }
 }
 
-#ifdef NON_MATCHING
-// Saved registers differ: the game has blocksize, the clamped size, rest, rp
-// and ccCd in s0-s4. No declaration order of these locals gives that.
+// The ring buffer's block size. Through the inline, blocksize is a copy of a
+// temp (v0 in the game's debug info). The name is ours.
+static inline unsigned int BlockOf(ccRingBufferTh* r)
+{
+    return r->blockSize;
+}
+
 void FileReadTh(ccTscb* tsm)
 {
     ccRingBufferTh* rp;
@@ -428,9 +432,14 @@ void FileReadTh(ccTscb* tsm)
             tsm->Breath(1);
         }
         rest = tsm->param[1];
+        // Each read twice: the second read shares the first through an
+        // optimizer temp, which gives the game's registers (rp and ccCd are v0
+        // in its debug info).
+        rp = (ccRingBufferTh*)tsm->param[2];
         rp = (ccRingBufferTh*)tsm->param[2];
         ccCd = (ccCdvd*)tsm->param[3];
-        blocksize = rp->blockSize;
+        ccCd = (ccCdvd*)tsm->param[3];
+        blocksize = BlockOf(rp);
         while (rest) {
             rsize = rp->CheckWriteBlock(&radrs);
             if (rsize) {
@@ -448,9 +457,6 @@ void FileReadTh(ccTscb* tsm)
         tsm->param[1] = 0;
     }
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/filelib/FileReadTh__FP6ccTscb.s")
-#endif
 
 void UngzipTh(ccTscb* tsm)
 {

@@ -251,7 +251,6 @@ ccThBBSCtrl::~ccThBBSCtrl()
     Release();
 }
 
-#ifdef NON_MATCHING
 void ccThBBSCtrl::Init(ccThToppageCtrl* tc)
 {
     ccStream* lpStrm;
@@ -266,7 +265,8 @@ void ccThBBSCtrl::Init(ccThToppageCtrl* tc)
     m_MsgPage.m_sbHigh.Init(62, 133, 7);
     m_MsgPage.m_sbLow.Init(225, 165, 10);
     m_lpLayer = new ccLayer(127, 0);
-    typedef int zzT0; SetFrameOf(m_lpLayer, 0.0f, 0.0f, 512.0f, 448.0f, 256.0f, 224.0f, 1.0f, 0.85714287f);
+    // Knob (no code): float-argument order, swept the build's way (only 0x158 works).
+    enum { zzEq_0 = 1 }; enum { zzEq_1 = 1 }; enum { zzEq_2 = 1 }; enum { zzEq_3 = 1 }; {} SetFrameOf(m_lpLayer, 0.0f, 0.0f, 512.0f, 448.0f, 256.0f, 224.0f, 1.0f, 0.85714287f);
     m_maskBbs = new ccMask(0x60, 0);
     SetLayerOf(m_maskBbs, m_lpLayer);
     m_maskBbs->SetTex("xdttopen0", "TEX_xdtbbsp1", 1);
@@ -301,9 +301,6 @@ void ccThBBSCtrl::Init(ccThToppageCtrl* tc)
     m_exit = 0;
     m_initialized = 1;
 }
-#else
-INCLUDE_ASM("asm/nonmatchings/source/bbs/Init__11ccThBBSCtrlFP15ccThToppageCtrl.s")
-#endif
 
 void ccThBBSCtrl::Release()
 {
