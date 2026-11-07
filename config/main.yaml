@@ -784,7 +784,8 @@ segments:
   - {start: 0x278880, type: sbss, vram: 0x378bd4, name: source/boss06}
   - {start: 0x278880, type: o, vram: 0x378bd8, name: src/source/boss07.cpp, section: .sbss, linker_section_order: .sbss}
   - {start: 0x278880, type: sbss, vram: 0x378bd8, name: source/boss07, linker_entry: false}
-  - {start: 0x278880, type: sbss, vram: 0x378bdc, name: source/boss08}
+  - {start: 0x278880, type: o, vram: 0x378bdc, name: src/source/boss08.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378bdc, name: source/boss08, linker_entry: false}
   - {start: 0x278880, type: sbss, vram: 0x378be0, name: source/boss08_b}
   - {start: 0x278880, type: sbss, vram: 0x378be8, name: source/boss08_c}
   - {start: 0x278880, type: sbss, vram: 0x378bec, name: source/kyvia01}
