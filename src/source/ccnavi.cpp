@@ -1,4 +1,3 @@
-#include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"
 #include "stdio.h"
@@ -604,8 +603,6 @@ unsigned int ccNavi::CheckCommonMainLine(int jct1, int jct2)
     return result;
 }
 
-#ifdef NON_MATCHING
-
 unsigned char* ccNavi::SetRouteMainLineLink(unsigned char* rt, unsigned char* link)
 {
     int i;
@@ -625,22 +622,21 @@ unsigned char* ccNavi::SetRouteMainLineLink(unsigned char* rt, unsigned char* li
         if (!j) {
             asm { sw zero, 0(zero); nop }
         }
-        do {
-            k = j & 0xFF;
-            j >>= 8;
-            dd = CheckDistMainLine(k, start, goal);
-            if (d >= dd) {
-                d = dd;
-                line = k;
-            }
-        } while (j);
+next_line:
+        k = j & 0xFF;
+        j >>= 8;
+        dd = CheckDistMainLine(k, start, goal);
+        if (d >= dd) {
+            d = dd;
+            line = k;
+        }
+        if (j) {
+            goto next_line;
+        }
         rt = SetRouteMainLine(rt, line, start, goal);
     }
     return rt;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/ccnavi", SetRouteMainLineLink__6ccNaviFPUcPUc);
-#endif
 
 int ccNavi::GetDestination(float* p)
 {
