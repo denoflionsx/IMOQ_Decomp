@@ -1120,8 +1120,11 @@ void ccBoss08::OnThinkBodyPress()
         break;
     }
 }
-#ifdef NON_MATCHING
-// Retail loads m_stageEff before scFadeDef for DeleteFade.
+static inline void DeleteFadeOf(int id)
+{
+    scFadeDef->DeleteFade(id);
+}
+
 void ccBoss08::OnThinkDie()
 {
     sceVu0FVECTOR p;
@@ -1169,7 +1172,7 @@ void ccBoss08::OnThinkDie()
             m_bossEff = 0;
         }
         if (count >= 250) {
-            scFadeDef->DeleteFade(m_stageEff);
+            DeleteFadeOf(m_stageEff);
             OpenStreamMenu(ccMenu, 9);
             OffDraw();
             actProccess++;
@@ -1189,9 +1192,7 @@ void ccBoss08::OnThinkDie()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", OnThinkDie__8ccBoss08Fv);
-#endif
+
 void ccBoss08::OnThinkMagic()
 {
     int count;
