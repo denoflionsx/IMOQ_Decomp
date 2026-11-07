@@ -1,3 +1,4 @@
+#include "cchalt.h"
 #include "include_asm.h"
 #include "libvu0.h"
 #include "source/filelib.h"
@@ -157,8 +158,6 @@ void ccSpcChar::SetArmsEffectColor(int sid)
 {
     _SetArmsEffectColor(ccSkillCheckTypeAttribute(ccGetSkillParam(sid)->type));
 }
-#ifdef NON_MATCHING
-// Retail has one more nop after the crash store.
 void ccSpcChar::_SetArmsEffectColor(int c)
 {
     switch (((ccSpcParam*)personality)->job) {
@@ -176,13 +175,10 @@ void ccSpcChar::_SetArmsEffectColor(int c)
         weaponEffL->color = c;
         break;
     default:
-        *(int*)0 = 0; // The game's deliberate crash on an unknown job.
+        ccHalt();
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", _SetArmsEffectColor__9ccSpcCharFi);
-#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", StartArmsEffect__9ccSpcCharFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", CheckAction__9ccSpcCharFi);
 #ifdef NON_MATCHING
