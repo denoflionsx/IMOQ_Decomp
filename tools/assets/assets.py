@@ -22,6 +22,7 @@ from elftools.elf.elffile import ELFFile
 import archive
 import iso
 import stream
+import text
 import voice
 
 # Files the pipeline does not unpack yet; they are copied as they are.
@@ -48,6 +49,7 @@ def unpack(disc, elf, out):
         archive.unpack_data_bin(disc, elf, out, pool)
         stream.unpack(disc, elf, out, pool)
     voice.unpack(disc, elf, out)
+    text.unpack(elf, out)
     copy_tree(disc, out, PASSTHROUGH)
     if RETAIL_IMAGE.is_file():
         iso.unpack(RETAIL_IMAGE, out / 'iso')
@@ -58,6 +60,8 @@ def pack(src, out, depfile=None, include=None):
         archive.pack_data_bin(src, out, pool, include)
         stream.pack(src, out, pool, include)
     voice.pack(src, out, include)
+    if include:
+        text.pack(src, include)
     copy_tree(src, out, PASSTHROUGH)
     if depfile:
         # Folders are listed too, so a new file (such as a Blender export) triggers a pack.
@@ -65,21 +69,32 @@ def pack(src, out, depfile=None, include=None):
         depfile.write_text(f'{depfile.with_suffix("")}: ' + ' '.join(inputs) + '\n')
 
 
-def splice_executable(retail, rom, output):
-    """The retail ELF with its main section replaced by the built load image (symbols and debug data are kept)."""
-    data = bytearray(retail.read_bytes())
+def executable(retail, linked, output):
+    """The executable for the image. When the main load image keeps its retail size, it replaces the retail ELF's
+    main section, so symbols and debug data are kept and an unedited build matches the retail file. Otherwise
+    (edited text changes its size) the linker's own ELF is used, provided main still ends before the overlays."""
     with open(retail, 'rb') as file:
         section = ELFFile(file).get_section_by_name('main')
         offset, size = section['sh_offset'], section['sh_size']
-    image = rom.read_bytes()
-    if len(image) != size:
-        raise ValueError(f'{rom}: {len(image):#x} bytes; the retail main section holds {size:#x}')
-    data[offset:offset + size] = image
-    output.write_bytes(data)
+    with open(linked, 'rb') as file:
+        elf = ELFFile(file)
+        image = elf.get_section_by_name('main').data()
+        segment = next(elf.iter_segments())
+        end = segment['p_vaddr'] + segment['p_memsz']
+        overlays = elf.get_section_by_name('gcmn.prg')['sh_addr']
+    if end > overlays:
+        raise ValueError(f'{linked}: main ends at {end:#x}, {end - overlays:#x} bytes into the overlays at {overlays:#x}; '
+                         'shorten the edited text')
+    if len(image) == size:
+        data = bytearray(retail.read_bytes())
+        data[offset:offset + size] = image
+        output.write_bytes(data)
+    else:
+        shutil.copyfile(linked, output)
 
 
 def image(src, out, output):
-    splice_executable(RETAIL_EXECUTABLE, Path('build/SLUS_202.67.rom'), out / 'SLUS_202.67')
+    executable(RETAIL_EXECUTABLE, Path('build/SLUS_202.67.elf'), out / 'SLUS_202.67')
     sources = dict(PROGRAMS)
     for entry in json.loads((src / 'iso' / 'layout.json').read_text())['files']:
         sources.setdefault(entry['path'], out / entry['path'])

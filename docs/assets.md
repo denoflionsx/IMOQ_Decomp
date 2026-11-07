@@ -27,6 +27,7 @@ rebuild byte for byte. Packing reruns only when a file or folder under `disc/` c
 | `VOICE*/SPC*.BIN`, `BGM.BIN`, `FOOD*.BIN` | `<bank>.json` and one WAV per line (48 kHz; `BGM` is stereo); `VOICE/seWavTbl.json` maps GCMN's line tables to the files |
 | other `VOICE*` banks | one WAV per bank |
 | `STREAM/*.BIN` | `STREAM/streams.json` (members, retail tables) and one CCS folder per member under `STREAM/<archive>/` |
+| executable text | `TEXT/<unit>.json`: message tables decoded to UTF-8 (so far `strmsg`, the cutscene subtitles) |
 | `SNDDATA.BIN`, `PSS`, `MODULES`, `ICON.BIN`, `OUTSIDE.BIN` | copied unchanged |
 
 The pipeline lives in `tools/assets/`:
@@ -37,6 +38,7 @@ The pipeline lives in `tools/assets/`:
 | `archive.py` | gzip members and `DATA.BIN` |
 | `stream.py` | `STREAM/*.BIN` and the stream tables |
 | `voice.py` | voice banks and `seWavTbl` |
+| `text.py` | message tables in the executable |
 | `iso.py` | the disc image |
 | `executable.py` | tables read from the retail executable, and the generated includes |
 | `ccs.py`, `chunks.py` | CCS folders and the chunk walk |
@@ -107,7 +109,7 @@ last file (`tail.bin`), and each file's directory record (`layout.json`). Files 
 the retail order and are packed contiguously; a file that grows moves the files
 after it, and packing patches their directory records and the volume size. The game
 opens files by path, so moved files still load. `SLUS_202.67` is the retail ELF with
-its `main` section replaced by the built load image, which must keep its size; the
+its `main` section replaced by the built load image (see Text for edits that resize it); the
 overlays build as complete files. An unedited build matches `config/image.sha1`.
 A recoloured title logo (`demo/TITLE1.CCS`, `TEX_xgttit00.png`), which changes the
 file's size and so its `datatbl` entry, boots and shows in PCSX2 2.8.2. The title
@@ -141,6 +143,30 @@ these tables, and the executable together. The retail checksums then report whic
 files changed. GCMN's voice line tables work the same way: `seWavTbl.cpp` includes
 `seWavTbl.inc`, and packing regenerates it from where each line lands. A line that
 grows pushes the following lines to the next free sector.
+
+## Text
+
+`TEXT/<unit>.json` holds a unit's message tables with one line per message, decoded
+from Shift-JIS (code page 932). Control codes stay as text: `#0` is the player's name,
+and `#R`, `#W`, and the like set the colour. Strings that do not survive the round
+trip would be kept as `{"hex": ...}`; none in `strmsg` need it. Packing writes
+`<unit>_text.inc` for `src/source/<unit>.cpp`.
+
+`strmsg` is the cutscene subtitles, read through `evStrMsgTbl` (English) and
+`evStrMsgTblp` (Japanese): each message has a mode, a speaker, and exactly three
+lines, because `ccMessage::SetMsg` always reads three NUL-terminated lines. Unused
+lines are empty.
+
+Edited text changes the size of the main image, which moves everything after it;
+every image is linked together, so references follow. Main's memory ends at
+`0x400784` and the overlays load at `0x400800`, so all edits together may grow main
+by at most 0x7C bytes, while shrinking is unrestricted. When main keeps its retail
+size, the image splices it into the retail ELF, as before. Otherwise the image uses
+the linker's ELF (`build/SLUS_202.67.elf`), and refuses to build if main would run into
+the overlays. A build with the `str0110` subtitles shortened, which moved later data
+by 0x120 bytes, booted and played the New Game cutscene in PCSX2. No `strmsg` subtitle
+appears before the first login to The World, so an edited one has not been seen on
+screen yet.
 
 ## Disc layout
 
