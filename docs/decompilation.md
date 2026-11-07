@@ -26,7 +26,10 @@ standalone literals and initializer pools in source order, retaining `.data` and
 NOBITS `.bss` ownership. A fallback label for a shared literal binds to one live
 compiler literal in the same TU, using Splat's symbol extents and retail bytes.
 The match must be unique; relocated data and unused pools are excluded, and the
-alias stays local.
+alias stays local. mwccgap gives data placeholders fresh undefined references, so a
+table that points at a literal or another table defined by `INCLUDE_RODATA` in the
+same TU binds to that placeholder instead. Omit Splat's zero-filled
+"unreferenced pad" blocks; compiler alignment recreates them.
 
 ## Layout and ownership
 
