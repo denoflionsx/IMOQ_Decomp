@@ -619,17 +619,19 @@ int ccBoss::ExecPatternIndex(int* patTbl, int index)
     int _index;
     int pattern;
     int af;
+    short an;
 
     _index = index;
     pattern = patTbl[index++];
-    // FAKEMATCH: DWARF has a local af in v1, where the game keeps the restart
-    // index; its original use is unknown.
+    // DWARF keeps an and af, typed like ChangeAction's n and af, but no read
+    // survives. The restart index reuses af's register.
+    an = 0;
     af = 1;
     moveSpd = 0.0f;
     ClearVector(moveVector);
     if (pattern == -1) {
         pattern = patTbl[0];
-        index = af;
+        index = 1;
     }
     patNum = pattern;
     switch (pattern) {
