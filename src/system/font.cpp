@@ -616,48 +616,37 @@ char* ccKanjiStrSeparate(char* m, int n)
     }
     return m;
 }
-#ifdef NON_MATCHING
-// The second loop index takes num's register instead of clm's.
 char* dec2sjis(int num, char* sj, int clm, int ctrl)
 {
-    char* ret = sj;
     char n[16];
+    char* ret = sj;
 
     if (clm > 0) {
-        {
-            int i;
-
-            for (i = 15; i >= 0; i--) {
-                n[i] = 0;
-                if (num) {
-                    n[i] = num % 10;
-                    num /= 10;
-                }
+        for (int i = 15; i >= 0; i--) {
+            n[i] = 0;
+            if (num) {
+                n[i] = num % 10;
+                num /= 10;
             }
         }
-        {
-            int i = 16 - clm;
-
-            for (; i < 16; i++) {
-                            if (n[i] || ctrl == 2) {
-                    *sj++ = n[i] + '0';
-                    ctrl = 2;
-                }
-                else if ((ctrl == 0 && i == 15) || (n[i] == 0 && i == 15)) {
-                    *sj++ = '0';
-                }
-                else if (ctrl == 1) {
-                    *sj++ = ' ';
-                }
+        clm = 16 - clm;
+        for (int i = clm; i < 16; i++) {
+            if (n[i] != 0 || ctrl == 2) {
+                *sj++ = n[i] + '0';
+                ctrl = 2;
+            }
+            else if ((ctrl == 0 && i == 15) || (n[i] == 0 && i == 15)) {
+                *sj++ = '0';
+            }
+            else if (ctrl == 1) {
+                *sj++ = ' ';
             }
         }
     }
     *sj = 0;
     return ret;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/font", dec2sjis__FiPcii);
-#endif
+
 int sjis2dec(char* sj)
 {
     int num;
