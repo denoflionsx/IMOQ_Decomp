@@ -565,7 +565,7 @@ unsigned char ccRtownPC::main()
         anm->SetMatrix_PosRotZYX(pos, dirc);
         rtpcPtr = this;
         anm->NoteProcess();
-        transparency = setTransparency = transrate;
+        setTransparency = transparency = transrate;
         Draw();
     }
     return 0;
