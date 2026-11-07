@@ -525,7 +525,9 @@ segments:
   - {start: auto, type: o, name: src/source/fellow16.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x275f60, type: data, name: source/fellow17.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/source/fellow17.cpp, section: .vtables, linker_section_order: .vtables}
-  - {start: 0x275f90, type: data, name: source/town01.vt, linker_section_order: .vtables}
+  - {start: 0x275f90, type: data, name: source/town01.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/town01.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x275fc0, type: data, name: source/town01.ROOTTOWN.vt, linker_section_order: .vtables}
   - {start: 0x275ff0, type: data, name: source/town02.vt, linker_section_order: .vtables}
   - {start: 0x276020, type: data, name: source/town03.vt, linker_section_order: .vtables}
   - {start: 0x276050, type: data, name: source/town04.vt, linker_section_order: .vtables}
@@ -634,7 +636,8 @@ segments:
   - {start: 0x278020, type: sdata, name: source/areabk0, linker_entry: false}
   - {start: auto, type: o, name: src/source/areabk0.cpp, section: .sdata, linker_section_order: .sdata}
   - [0x278028, sdata, source/book]
-  - [0x278168, sdata, source/town01]
+  - {start: 0x278168, type: sdata, name: source/town01, linker_entry: false}
+  - {start: auto, type: o, name: src/source/town01.cpp, section: .sdata, linker_section_order: .sdata}
   - [0x278170, sdata, source/town02]
   - [0x278178, sdata, source/town03]
   - {start: 0x278180, type: sdata, name: source/town04, linker_entry: false}
@@ -762,6 +765,8 @@ segments:
   - {start: 0x278880, type: o, vram: 0x378b48, name: src/source/fellow17.cpp, section: .sbss, linker_section_order: .sbss}
   - {start: 0x278880, type: sbss, vram: 0x378b48, name: source/fellow17, linker_entry: false}
   - {start: 0x278880, type: sbss, vram: 0x378b4c, name: source/town01}
+  - {start: 0x278880, type: o, vram: 0x378b54, name: src/source/town01.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378b54, name: source/town01.Draw, linker_entry: false}
   - {start: 0x278880, type: sbss, vram: 0x378b5c, name: source/town02}
   - {start: 0x278880, type: sbss, vram: 0x378b74, name: source/town03}
   - {start: 0x278880, type: o, vram: 0x378b88, name: src/source/town04.cpp, section: .sbss, linker_section_order: .sbss}
