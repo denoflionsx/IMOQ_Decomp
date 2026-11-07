@@ -768,7 +768,6 @@ void ccPucciguso::PawSmoke(float d, int mask)
     effSmoke(p, s, sc, li, c, 0x200, 0x20);
 }
 
-#ifdef NON_MATCHING
 void ccPucciguso::DrawPG()
 {
     float rate;
@@ -778,9 +777,7 @@ void ccPucciguso::DrawPG()
     sceVu0FVECTOR amb;
     sceVu0FVECTOR ambs;
 
-    // Unused locals retained from retail DWARF.
     limit = cloak;
-    conCol = 0;
     worldman->SetActiveLayer(5);
     if (affectColorRate) {
         affectColorRate += affectColorCnt;
@@ -797,9 +794,6 @@ void ccPucciguso::DrawPG()
     }
     if (transDist) {
         if (game->area == 0) {
-            struct zzSd_0 {
-                int a;
-            };
             rate = ccGetCameraTransparency(pos, base->width, base->height, 4000.0f, 400.0f, near);
         }
         else {
@@ -842,9 +836,6 @@ void ccPucciguso::DrawPG()
     ccDrawEnv::active->ResetFogBlend();
     worldman->SetActiveLayer(0);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgrider", DrawPG__11ccPuccigusoFv);
-#endif
 
 inline void ccPuccigusoNote(ccPucciguso* pg, ccAnmNote* note)
 {
