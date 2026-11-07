@@ -47,6 +47,7 @@ public:
     ~ccKanji();
     void Init(int l, int m);
     void Disp(char* str, int c, float sx, float sy);
+    void SetClm(int c, int u, int v, int wi);
 }; /* size 0xe8 */
 typedef char check_size_ccKanji[sizeof(ccKanji) == 0xe8 ? 1 : -1];
 
