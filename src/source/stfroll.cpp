@@ -115,6 +115,11 @@ public:
         return m_backShadowAlpha;
     }
 
+    ccLayer* Layer()
+    {
+        return m_setLayer;
+    }
+
     void SetLayer(ccLayer* l)
     {
         if (!l) {
@@ -832,8 +837,6 @@ void ccThStaffRollLine::Init()
     memset(m_strFix, 0, 45);
 }
 
-#ifdef NON_MATCHING
-
 void ccThStaffRollLine::SetLink(ccSRData* data)
 {
     LINKELEMENT_T* newElm;
@@ -842,9 +845,9 @@ void ccThStaffRollLine::SetLink(ccSRData* data)
     newElm = new LINKELEMENT_T;
     newElm->data = data;
     newElm->next = 0;
-    newElm->kanji.layer = m_setLayer;
+    SetKanjiLayer(&newElm->kanji, Layer());
     newElm->kanji.kt = 3;
-    newElm->kanjiBack.layer = m_setLayer;
+    SetKanjiLayer(&newElm->kanjiBack, Layer());
     newElm->kanjiBack.kt = 3;
     last = m_linkRoot;
     while (last && last->next) {
@@ -857,9 +860,6 @@ void ccThStaffRollLine::SetLink(ccSRData* data)
         m_linkRoot = newElm;
     }
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/stfroll", SetLink__17ccThStaffRollLineFP8ccSRData);
-#endif
 
 void ccThStaffRollLine::ClearLink()
 {
