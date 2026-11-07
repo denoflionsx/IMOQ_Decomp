@@ -1,3 +1,4 @@
+#define CCCLUMP_CHANGE_CLUT
 #define ENEMY_ACT_ESCAPE_TYPE
 #define ENEMY_ACT_MOVE
 #include "math.h"
@@ -11,6 +12,7 @@
 #include "source/player.h"
 #include "source/sndlib.h"
 #include "system/libcc3d.h"
+#include "system/libccs.h"
 #include "system/libccs2.h"
 
 class ccEnemyG : public ccEnemy {
@@ -148,7 +150,155 @@ static void ccDestEnemyG(ccEntryObj* obj)
         delete gw->dc;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", __ct__8ccEnemyGFP7ccEntry);
+ccEnemyG::ccEnemyG(ccEntry* ent)
+{
+    ccMaterialChunk* mater;
+    ccClutChunk* clut;
+    ccEnemySkill* lst;
+    int i;
+
+    initEnemy(ent);
+    if (eneId >= 154 && eneId < 158) {
+        mater = reinterpret_cast<ccMaterialChunk*>(ccsc->GetChunkAdrsF("MAT_clut2", 0));
+        clut = reinterpret_cast<ccClutChunk*>(ccsc->GetChunkAdrsF("CLT_egmfrod1c1", 0));
+        clump->Duplicate(0x2000);
+        clump->ChangeClut(clut, mater);
+    }
+    actNum = 0;
+    actCnt = 0;
+    anmNumOld = -1;
+    anmNum = 6;
+    anmFlag = 1;
+    frameNum = 0;
+    goldFlag = 0;
+    goldPreHold = 0;
+    goldDisHold = 0;
+    goldVolume = 0;
+    goldType = 0;
+    goldCnt = 0;
+    goldParam[0] = goldParam[1] = goldParam[2] = goldParam[3] = 0;
+    goldDirc = goldRotate = goldSpeed = goldAccel = 0.0f;
+    goldEscCnt = 0;
+    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(goldEscPos));
+    switch (eneId) {
+    case 129:
+        eneType = 0;
+        break;
+    case 131:
+    case 132:
+    case 133:
+    case 134:
+    case 135:
+    case 136:
+    case 137:
+    case 138:
+        goldFlag = 1;
+    case 130:
+        eneType = 1;
+        break;
+    case 140:
+    case 141:
+    case 142:
+    case 143:
+        goldFlag = 1;
+    case 139:
+        eneType = 2;
+        break;
+    case 147:
+    case 148:
+    case 149:
+    case 150:
+        goldFlag = 1;
+    case 144:
+    case 145:
+    case 146:
+        eneType = 3;
+        break;
+    case 154:
+    case 155:
+    case 156:
+    case 157:
+        goldFlag = 1;
+    case 151:
+    case 152:
+    case 153:
+        eneType = 4;
+        break;
+    case 158:
+    case 159:
+    case 160:
+        eneType = 5;
+        break;
+    case 161:
+    case 162:
+    case 163:
+    case 164:
+    case 165:
+    case 166:
+        eneType = 6;
+        break;
+    }
+    if (goldFlag) {
+        checkGold();
+    }
+    wc = 0;
+    switch (eneType) {
+    case 0:
+        wc = new ccEnemyWeaponCtrl(2, egx1WpInfo, this);
+        break;
+    case 1:
+        wc = new ccEnemyWeaponCtrl(1, egn1WpInfo, this);
+        break;
+    case 2:
+        wc = new ccEnemyWeaponCtrl(1, egf1WpInfo, this);
+        break;
+    case 3:
+        wc = new ccEnemyWeaponCtrl(1, egk1WpInfo, this);
+        break;
+    case 4:
+        wc = new ccEnemyWeaponCtrl(1, egm1WpInfo, this);
+        break;
+    case 5:
+        wc = new ccEnemyWeaponCtrl(1, ego1WpInfo, this);
+        break;
+    case 6:
+        wc = new ccEnemyWeaponCtrl(3, egg1WpInfo, this);
+        break;
+    }
+    dc = 0;
+    switch (eneType) {
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+        dc = new ccEnemyDustCtrl(1, egn1DustInfo, this);
+        break;
+    case 5:
+        dc = new ccEnemyDustCtrl(3, ego1DustInfo, this);
+        break;
+    case 6:
+        dc = new ccEnemyDustCtrl(5, egg1DustInfo, this);
+        break;
+    }
+    switch (eneType) {
+    case 4:
+        for (i = 0; i < skillNum; i++) {
+            lst = &skillList[i];
+            switch (i) {
+            case 0:
+            case 1:
+                lst->percentage = 0.1f;
+                break;
+            case 2:
+            case 3:
+                lst->percentage = 0.4f;
+                break;
+            }
+        }
+        break;
+    }
+    destFunc = ccDestEnemyG;
+}
 unsigned char ccEnemyG::freeze()
 {
     if (freezeFlag) {
