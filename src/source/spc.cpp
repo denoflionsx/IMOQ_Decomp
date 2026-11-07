@@ -707,11 +707,11 @@ void ccSPC::ClearReserveWeapon(int listNum)
     rp->weaponNew = 0;
 }
 #ifdef NON_MATCHING
-// Retail has one more nop after the crash store and rotates the loop registers.
 void ccSPC::SetParty()
 {
     int i;
     int j;
+    int n;
 
     for (i = 0; i < 3; i++) {
         if (ccPartyManager.memberID[i] != -1) {
@@ -720,7 +720,7 @@ void ccSPC::SetParty()
                     goto found;
                 }
             }
-            *(int*)0 = 0; // The game's deliberate crash on a member missing from the registry.
+            ccHalt();
         found:
             ccPartyManager.memberChar[i] = registry[j].charPtr;
         }
