@@ -782,28 +782,30 @@ void rTownNPCInfluence(ccChar* p)
         break;
     }
 }
-#ifdef NON_MATCHING
-// Retail keeps the index subtractions apart from the table addresses.
 void ccAddRtpcWeapon(int id)
 {
-    char* ccs;
+    if (id >= 30 && (id <= 137 || id >= 159)) {
+        char* ccs;
 
-    if (id >= 30 && (id < 138 || id >= 159)) {
         if (id < 128) {
-            ccs = rtpcWeaponName[id - 30];
-        }
-        else if (id >= 138 && id >= 159 && id < 168) {
-            ccs = tvpcWeaponName[id - 159];
+            id -= 30;
+            ccs = rtpcWeaponName[id];
         }
         else {
-            return;
+            if (id <= 137) {
+                return;
+            }
+            if (id >= 159 && id < 168) {
+                id -= 159;
+                ccs = tvpcWeaponName[id];
+            }
+            else {
+                return;
+            }
         }
         if (*ccs) {
             ccAddFileListName(7, ccs);
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", ccAddRtpcWeapon__Fi);
-#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", rtpcChatCnt);
