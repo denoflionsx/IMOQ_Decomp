@@ -25,6 +25,10 @@ public:
     /* 0x18 */ sceGsTrxreg trxreg;
     /* 0x20 */ unsigned char dupFlag;
 
+    ccBltData(unsigned char type, unsigned char psm, unsigned short w, unsigned short h)
+    {
+        Init(type, psm, w, h);
+    }
     ~ccBltData()
     {
         if (dupFlag) {
