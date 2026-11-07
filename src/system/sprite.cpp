@@ -775,10 +775,20 @@ void ccSprite::SetTag(ccSpriteTex* t)
     *(unsigned long*)&t->alpha1 = alphaBlendTbl[alphaBlendType];
 }
 
+static inline void CopyTexTo(ccSprite* d, ccSprite* m)
+{
+    sceGsTex0 tex0;
+    sceGsTex1 tex1;
+
+    tex0 = m->tex0;
+    d->tex0 = tex0;
+    tex1 = m->tex1;
+    d->tex1 = tex1;
+}
+
 void ccSprite::CopyTex(ccSprite* m)
 {
-    tex0 = m->tex0;
-    tex1 = m->tex1;
+    CopyTexTo(this, m);
 }
 
 static inline void LoadBlt(ccBltData* d, ccLayer* l, int num)
@@ -919,6 +929,11 @@ void ccMask::SendPacketS()
 }
 #pragma opt_common_subs reset
 
+static inline void SetLayerOf(ccSprite* s, ccLayer* l)
+{
+    s->layer = l;
+}
+
 static inline void SetTexSize(ccSprite* s, int u, int v)
 {
     s->su = u;
@@ -954,12 +969,6 @@ static inline void SetColorOf(ccSprite* s, unsigned long col)
     s->color[0][1] = (s->color[0][1] & 0xFFFFFFFF00000000) | ((col & 0xFF0000) >> 16);
 }
 
-static inline void CopyTexTo(ccSprite* d, ccSprite* m)
-{
-    d->tex0 = m->tex0;
-    d->tex1 = m->tex1;
-}
-
 static inline void SetCtrl(ccSprite* s, int on, int bit)
 {
     if (on) {
@@ -970,12 +979,10 @@ static inline void SetCtrl(ccSprite* s, int on, int bit)
     }
 }
 
-#ifdef NON_MATCHING
-
 void ccMask::MakePacketS(int code, int t)
 {
-    CopyTexTo(msp, this);
-    msp->layer = layer;
+    msp->CopyTex(this);
+    SetLayerOf(msp, layer);
     msp->SetTexPos(wu >> 4, wv >> 4, wi);
     SetTexSize(msp, su, (int)sy);
     SetScale(msp, sx, sy);
@@ -990,6 +997,3 @@ void ccMask::MakePacketS(int code, int t)
     SetCtrl(msp, ctrl & 0x40, 0x40);
     msp->MakePacket(code, t);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/sprite", MakePacketS__6ccMaskFii);
-#endif
