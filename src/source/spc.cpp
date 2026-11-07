@@ -231,7 +231,58 @@ void ccSpcChar::StartArmsEffect(int sid)
         }
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", CheckAction__9ccSpcCharFi);
+int ccSpcChar::CheckAction(int actType)
+{
+    switch (actType) {
+    case 0:
+        if (!skillStatus && actNum < 7) {
+            return 1;
+        }
+        break;
+    case 3:
+        if (skillID < 2) {
+            if (actNum == 15 || actNum == 16) {
+                return 1;
+            }
+            if (!skillStatus && actNum < 7) {
+                return 1;
+            }
+        }
+        break;
+    case 6:
+    case 7:
+        if (skillID < 2) {
+            if (actNum == 15 || actNum == 16) {
+                return 1;
+            }
+            if (!skillStatus && actNum < 9) {
+                return 1;
+            }
+        }
+        break;
+    case 1:
+        if (skillID < 2 && !skillStatus && actNum < 5) {
+            return 1;
+        }
+        break;
+    case 2:
+        if (actNum != 15 && actNum != 16 && actNum != 7 && actNum != 8 && actNum != 9) {
+            return 1;
+        }
+        break;
+    case 4:
+        if (skillID < 2 && !skillStatus && (actNum == 6 || actNum == 5)) {
+            return 1;
+        }
+        break;
+    case 5:
+        if (actNum == 0) {
+            return 1;
+        }
+        break;
+    }
+    return 0;
+}
 #ifdef NON_MATCHING
 // this and tt take each other's saved registers.
 float ccSpcChar::DistanceToTarget(ccChar* tt)
