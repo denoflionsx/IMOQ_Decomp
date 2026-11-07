@@ -7,6 +7,7 @@
   models    CCS geometry posed at frame 0 -> <out>/obj/<category>/<file>/<file>.obj (run textures first)
   voice     VOICE*/SPC*.BIN -> <out>/voice/<bank>/<line>.wav (character voice lines)
   characters  GCMN npcTbl -> <out>/characters.tsv (display name, key, category, body file)
+  field     --words A B C -> <out>/field/<words>/ (parameters, heightmap, terrain OBJ, object layout)
   walk      check that every extracted CCS file parses chunk by chunk
 
 The DATA.BIN tables are read from the retail executable by symbol, as the
@@ -299,7 +300,7 @@ def placement_tables(disc, elf_path):
 
 
 def scene(data):
-    """Object hierarchy, materials, clump node lists, and frame 0 of the first animation."""
+    """Object hierarchy, materials, clump node lists, and frame 0 of the first animation driving each object."""
     names = object_names(data)
     parents, owners, materials, clumps, pose = {}, {}, {}, [], {}
     for offset, kind, words, _ in chunks(data):
@@ -313,9 +314,11 @@ def scene(data):
         elif kind == 0x0900:
             count = struct.unpack_from('<I', data, offset + 12)[0]
             clumps.append(list(struct.unpack_from(f'<{count}I', data, offset + 16)))
-        elif kind == 0x0700 and not pose:
-            # An animation drives its own object entries, linked to scene objects of the same name.
-            pose = {names[target]: tracks for target, tracks in animation_tracks(data, offset).items()}
+        elif kind == 0x0700:
+            # An animation drives its own object entries, linked to scene objects of the same name. Field and
+            # area files animate each prop separately, so every animation contributes the objects it drives.
+            for target, tracks in animation_tracks(data, offset).items():
+                pose.setdefault(names[target], tracks)
     cache = {}
 
     def world(obj):
@@ -421,7 +424,7 @@ def export_models(ccs, directory, textures, tables=()):
     directory.mkdir(parents=True, exist_ok=True)
     mtl = []
     for material, texture in sorted(materials.items()):
-        mtl.append(f'newmtl {names[material]}')
+        mtl.append(f'newmtl {material_name(names, material)}')
         image = textures / f'{names[texture]}.png' if texture < len(names) else None
         if image is not None and image.exists():
             mtl.append(f'map_Kd {Path(os.path.relpath(image, directory)).as_posix()}')
@@ -432,7 +435,7 @@ def export_models(ccs, directory, textures, tables=()):
             current = model
         obj += [f'v {x:g} {y:g} {z:g}' for x, y, z in vertices]
         obj += [f'vt {u / 256:g} {v / 256:g}' for u, v in uvs]  # UVs are 1/256 of the texture
-        obj.append(f'usemtl {names[material] if material < len(names) else material}')
+        obj.append(f'usemtl {material_name(names, material)}')
         obj += [f'f {a + vertex}/{a + vertex} {b + vertex}/{b + vertex} {c + vertex}/{c + vertex}'
                 for a, b, c in strip_triangles(flags)]
         vertex += len(vertices)
@@ -501,6 +504,105 @@ def extract_characters(disc, elf_path, out):
     print(f'{len(rows) - 1} characters')
 
 
+def material_name(names, material):
+    """CCS files repeat material names (MAT_material #26 for every floor texture); the id keeps them unique."""
+    return f'{names[material]}_{material}'.replace(' ', '_') if material < len(names) else str(material)
+
+
+def export_field(disc, elf_path, out, words, gate=True):
+    """Generate a field from three keywords and write its parameters, heightmap, and a textured OBJ scene."""
+    import fieldgen
+    gcmn = (disc / 'DATA' / 'GCMN.PRG').read_bytes()
+    with open(elf_path, 'rb') as file:
+        elf = ELFFile(file)
+        param, field_seed, _, area = fieldgen.generate_code(elf, words)
+        tables = fieldgen.object_tables(gcmn, elf)
+        info = symbol_bytes(elf, 'FIELDINFO')
+        ccs_name = read_address(elf, struct.unpack_from('<I', info, param['fieldType'] * 12)[0], 32).split(b'\0')[0].decode()
+    field, objects, covers, rand = fieldgen.generate(param, field_seed, area, tables, gate)
+    directory = out / 'field' / '_'.join(word.replace(' ', '-') for word in words)
+    directory.mkdir(parents=True, exist_ok=True)
+    lines = [f'words\t{" / ".join(words)}', f'field seed\t{field_seed:#010x}', f'event area\t{area}',
+             f'field file\t{ccs_name}', f'draws\t{rand.count}'] + [f'{name}\t{value}' for name, value in param.items()]
+    (directory / 'parameters.tsv').write_text('\n'.join(lines) + '\n')
+    heights = [[float(field.get(i, j)) for j in range(80)] for i in range(80)]
+    top = max(max(row) for row in heights) or 1
+    write_png(directory / 'height.png', 80, 80,
+              b''.join(bytes([int(heights[i][j] / top * 255)] * 3 + [255]) for j in range(80) for i in range(80)))
+
+    stem = Path(ccs_name).stem
+    letter = stem[-1].lower()
+    textures = out / 'png' / 'field' / stem
+    data = (out / 'data' / 'field' / ccs_name).read_bytes()
+    names, materials, parts = posed_models(data)
+    mtl = []
+
+    def texture_material(name, image):
+        mtl.extend([f'newmtl {name}', f'map_Kd {Path(os.path.relpath(image, directory)).as_posix()}'])
+    texture_material('floor', textures / f'TEX_sf{letter}flo_1.png')
+    for variant in range(7):
+        texture_material(f'cover{variant}', textures / f'TEX_sf{letter}flo_{variant + 2}.png')
+    for material, texture in sorted(materials.items()):
+        mtl.append(f'newmtl {material_name(names, material)}')
+        if texture < len(names) and (textures / f'{names[texture]}.png').exists():
+            mtl.append(f'map_Kd {Path(os.path.relpath(textures / (names[texture] + ".png"), directory)).as_posix()}')
+    obj = ['mtllib field.mtl', 'o terrain']
+    obj += [f'v {600 * i} {600 * j} {heights[i % 80][j % 80]:g}' for j in range(81) for i in range(81)]
+    obj += [f'vt {i} {j}' for j in range(81) for i in range(81)]  # the floor texture repeats once per cell
+    obj.append('usemtl floor')
+    for j in range(80):
+        for i in range(80):
+            if field.hidden[i // 2][j // 2]:
+                continue  # Hide: the object's own ground patch replaces this tile
+            a, b, c, d = j * 81 + i + 1, j * 81 + i + 2, j * 81 + i + 83, j * 81 + i + 82
+            obj += [f'f {a}/{a} {b}/{b} {c}/{c}', f'f {a}/{a} {c}/{c} {d}/{d}']
+    vertex, uv = 81 * 81 + 1, 81 * 81 + 1
+    obj.append('o cover')
+    for x, y, variant in covers:
+        corners = [(x, y), (x + 1, y), (x + 1, y + 1), (x, y + 1)]
+        obj += [f'v {600 * cx} {600 * cy} {heights[cx % 80][cy % 80] + 1:g}' for cx, cy in corners]
+        obj += ['vt 0 0', 'vt 1 0', 'vt 1 1', 'vt 0 1', f'usemtl cover{variant}']
+        obj += [f'f {vertex}/{uv} {vertex + 1}/{uv + 1} {vertex + 2}/{uv + 2}',
+                f'f {vertex}/{uv} {vertex + 2}/{uv + 2} {vertex + 3}/{uv + 3}']
+        vertex, uv = vertex + 4, uv + 4
+    # Objects are their clumps' models moved to the placed cell's centre and the ground height there.
+    clump_of = {}
+    for offset, kind, _, _ in chunks(data):
+        if kind == 0x0900:
+            clump, count = struct.unpack_from('<II', data, offset + 8)
+            for node in struct.unpack_from(f'<{count}I', data, offset + 16):
+                clump_of.setdefault(node, names[clump])
+    owners = {}
+    for offset, kind, words_, _ in chunks(data):
+        if kind == 0x0100:
+            entry = struct.unpack_from(f'<{words_}I', data, offset + 8)
+            owners[entry[2]] = entry[0]
+    by_clump = {}
+    for part in parts:
+        by_clump.setdefault(clump_of.get(owners.get(part[0])), []).append(part)
+    rows = ['kind\tclump\tanimation\tcell x\tcell y\tw\th\tworld x\tworld y\tworld z']
+    missing = set()
+    for kind, entry, x, y in objects:
+        wx, wy = 1200 * x + 1200 * entry['w'] / 2, 1200 * y + 1200 * entry['h'] / 2
+        wz = 0.0 if entry['flat'] & 2 else fieldgen.height_at(field, wx, wy)
+        rows.append(f"{kind}\t{entry['clump']}\t{entry['anm'] or ''}\t{x}\t{y}\t{entry['w']}\t{entry['h']}\t{wx:g}\t{wy:g}\t{wz:g}")
+        if entry['clump'] not in by_clump:
+            missing.add(entry['clump'])
+            continue
+        obj.append(f'o {kind}_{entry["clump"]}_{x}_{y}')
+        for _, material, vertices, flags, uvs in by_clump[entry['clump']]:
+            obj += [f'v {px + wx:g} {py + wy:g} {pz + wz:g}' for px, py, pz in vertices]
+            obj += [f'vt {u / 256:g} {v / 256:g}' for u, v in uvs]
+            obj.append(f'usemtl {material_name(names, material)}')
+            obj += [f'f {a + vertex}/{a + uv} {b + vertex}/{b + uv} {c + vertex}/{c + uv}' for a, b, c in strip_triangles(flags)]
+            vertex, uv = vertex + len(vertices), uv + len(uvs)
+    (directory / 'objects.tsv').write_text('\n'.join(rows) + '\n')
+    (directory / 'field.obj').write_text('\n'.join(obj) + '\n')
+    (directory / 'field.mtl').write_text('\n'.join(mtl) + '\n')
+    print(f'{directory}: {ccs_name}, field type {param["fieldType"]}, {len(objects)} objects, {len(covers)} covers, '
+          f'{rand.count} draws' + (f'; no models for {sorted(missing)}' if missing else ''))
+
+
 def walk(paths):
     clean, kinds, problems = 0, collections.Counter(), []
     for path in paths:
@@ -521,10 +623,11 @@ def walk(paths):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('command', choices=('data', 'stream', 'textures', 'models', 'voice', 'characters', 'walk'))
+    parser.add_argument('command', choices=('data', 'stream', 'textures', 'models', 'voice', 'characters', 'field', 'walk'))
     parser.add_argument('--disc', type=Path, default=Path('dump/disc'), help='extracted disc root')
     parser.add_argument('--elf', type=Path, default=Path('iso/SLUS_202.67'))
     parser.add_argument('--out', type=Path, default=Path('dump'))
+    parser.add_argument('--words', nargs=3, metavar='WORD', help='field keywords, such as Bursting "Passed Over" Capsule')
     args = parser.parse_args()
     ccs_files = sorted((args.out / 'data').glob('*/*.CCS')) + sorted((args.out / 'stream').glob('*/*'))
     if args.command == 'data':
@@ -541,6 +644,8 @@ def main():
                                   args.out / 'png' / path.parent.name / path.stem, tables)
                     for path in sorted((args.out / 'data').glob('*/*.CCS')))
         print(f'{total} files with models')
+    elif args.command == 'field':
+        export_field(args.disc, args.elf, args.out, args.words)
     elif args.command == 'characters':
         extract_characters(args.disc, args.elf, args.out)
     elif args.command == 'voice':

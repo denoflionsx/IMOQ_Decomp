@@ -11,6 +11,7 @@ python tools/assets/extract.py textures   # CCS textures -> dump/png/
 python tools/assets/extract.py models     # posed OBJ/MTL -> dump/obj/ (after textures)
 python tools/assets/extract.py voice      # character voice lines -> dump/voice/<bank>/*.wav
 python tools/assets/extract.py characters # GCMN npcTbl -> dump/characters.tsv
+python tools/assets/extract.py field --words Bursting "Passed Over" Capsule  # -> dump/field/<words>/
 python tools/assets/extract.py walk       # parse every extracted CCS file
 ```
 
@@ -189,29 +190,49 @@ files hold only tiles, props, skies, and textures. All generation uses
 `seed = (seed * 109 + 1021) mod 0xFFFFFFFE` with 32-bit wrapping multiplication,
 returning `seed mod n`.
 
-`WORLD_MAN::SimGenerateCode(a, b, c)` seeds it from the area's three keyword
-indices as `1000000a + 1000b + c` and stores the next four draws at `0x44`–`0x50`.
-On entering a field, `WORLD_MAN::GO` reseeds with the first of these and calls
-`WORLD::Init` and then `WORLD::Generate`. `Init` loads the field's CCS files and
-creates weather and particle effects, some of which also draw numbers. `Generate`
-then:
+`WORLD_MAN::SimGenerateCode(a, b, c)` seeds it from the area's three keyword IDs
+as `1000000a + 1000b + c`. The next four draws become `fieldSeed` and `dungeonSeed[3]`.
+It then rolls the field type (0–10), weather, dungeon size, ground, object density,
+area level, and enemy, item, and circle offsets. Each keyword's `WORDPARAM` (`word_a1`–
+`word_c4`) overrides those rolls in ascending priority, with 255 meaning "keep the
+roll". An `eventAreaInfo` entry whose three words and server match overrides them again.
+A weather table then limits the weather per field type.
 
-1. Calls `FIELD::MakeField(0)`, which fills the 80×80 `FIELD::map` with
-   `fieldrand(64)`.
-2. Flattens the start area (`FIELD::Flat`).
-3. Raises hills with `WORLD::MakeHill(size)`. The field type (`worldman+0x158`,
-   field `0x18`) sets the count: 0 gives one large and three small hills, 1 gives one
-   large and five small, and 2 gives one large and eight small. Large hills have size
-   `20 + fieldrand(10)` and small ones `10 + fieldrand(10)`.
-4. Builds the terrain mesh from the base tiles named by `BaseMeshName`
-   (`FIELD_MESH::SetClump`, `SetMESH2`). It then places the dungeon entrance, lake,
-   key, base, and tree objects, the cover, and the fireflies, birds, and effects.
+On entering a field, `WORLD_MAN::GO` reseeds with `fieldSeed` and calls `WORLD::Init`
+and `WORLD::Generate`. Only the number of draws matters, not their ranges. `Init` makes:
 
-`MakeHill` makes a `FRACTAL2` height patch and tries up to 100 random positions
-until `FIELD::CheckMount` accepts one. It then writes the patch with
-`FIELD::SetHeight`. `FRACTAL2::Generate` sets five spline keys per row
-(`fieldrand(128)` at the edges and `fieldrand(768)` inside). It fits a natural cubic
-spline across each row and then down each column, and clamps negative heights to 0.
+- 700 draws (100 `SNOW` of type 0) for light snow or 1,600 (200 of type 1) for heavy
+  snow, as `GetWeather` reports from the field type and weather.
+- 112 draws (16 fireflies, `SNOW` type 2) for field type 0.
+- 21 draws (one `fieldrand(300)` and five `SetSmoke2d`) for field types 2, 3, 5, and 6.
+
+`Generate` then:
+
+1. Fills the 80×80 `FIELD::map` with `fieldrand(64)` (`MakeField(0)`).
+2. When arriving through a gate, marks and flattens the start area at cell (20, 20).
+3. Raises one large hill (size `20 + fieldrand(10)`) and three, five, or eight small
+   ones (`10 + fieldrand(10)`) by ground type. `WORLD::MakeHill` makes a `FRACTAL2` patch
+   and tries up to 100 positions free of hills. The patch replaces the heights there and
+   marks the 40×40 `mnt` grid. `FRACTAL2::Generate` sets five spline keys per row
+   (`fieldrand(128)` at the edges and `fieldrand(768)` inside), fits a natural cubic
+   spline across each row and then down each column, and clamps negative heights to 0.
+4. Places the dungeon entrance (`SetDungeonEnter`), at least 8,000 units from the start.
+5. Places a lake (`SetLake`) for field types 2, 3, 8, 9, and 10.
+6. Places up to 20 key, 30 sub, 35 base, and 35 tree objects from the GCMN
+   `*ObjTABLE` lists, scaled by object density (×0.8, ×0.9, or ×1). Each object picks a
+   random cell that is free in the `check` grid. Flag 2 or 4 also requires no hill, and
+   flag 8 requires a quad height range of at most 64. A call gives up after 300 rejected
+   cells. Flag 2 flattens a 3w×3h patch and hides the tile, since the object brings its
+   own ground. Field type 1 places rows of three to five trees instead.
+7. Lays a cover decal on one cell of each visible 40×40 tile (`SetCover`), picking a
+   floor texture `TEX_sfXflo_2`–`8`; the base floor is `TEX_sfXflo_1`.
+
+`FIELDINFO` names the field type's CCS (`FIELD_A` for type 0 through `FIELD_P`), which
+holds the floor chip (`MDL_sfX5tur1`), the cover chips, and the object clumps.
+`extract.py field` follows these steps. It writes the parameters, a heightmap, an object
+list with world positions (1,200 units per tile), and an OBJ scene of the textured
+terrain, cover decals, and placed objects. It emulates float32, but the PS2 FPU rounds
+toward zero, and no in-game height grid has been compared yet.
 
 Dungeon floors are assembled in a similar way. `DUNGEON::Generate`, `MakeFloor`,
 `MakeRoom`, and `MakeRealMap` lay out rooms on a 10-floor grid of 15 rooms, and
@@ -301,8 +322,8 @@ in silence, and the last line of each table ends at its bank's end.
 - Model draw flags, the normal flag values other than 0, and vertex colours.
 - Controllers other than object controllers, the Hit record pairs, and Eff parameters.
 - Which town file each `RT_MODELTABLE` serves.
-- The random draws `WORLD::Init` makes before `Generate`, the mesh and object steps
-  of `Generate`, and the dungeon generator; field and dungeon export depends on them.
+- A RAM dump of `FIELD::map` to verify generated fields, and the dungeon generator.
+- Object rotation (`rotflag`), animated props beyond frame 0, and lake water surfaces.
 - Materials whose textures are not in the same file, as in `TOWN03`.
 - The code that loads `RTPC1`–`3`.
 - Line tables for the other voice banks (`PARTY`, `INU`, `FOOD`, `SPCTALK`, …).
