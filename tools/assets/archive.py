@@ -125,20 +125,28 @@ def write_tables(layout, include):
                      + ',\n'.join(rows) + ',\n')
 
 
+# seWavTbl tables that sndlib's voiceData and voiceDataE do not point to.
+OTHER_VOICE_TABLES = {'bgmWavTbl': 'VOICE/BGM.BIN', 'voiceFoodTbl': 'VOICE/FOOD.BIN', 'voiceFoodTblE': 'VOICE_E/FOOD_E.BIN'}
+
+
 def voice_tables(disc, elf_path):
-    """{bank path: [(offset, length)]} from voiceData/voiceDataE, which point at GCMN seWavTbl tables."""
+    """GCMN's seWavTbl tables in address order: [(name, bank path, [(offset, size)])]."""
     gcmn = (disc / 'DATA' / 'GCMN.PRG').read_bytes()
-    tables = {}
+    banks = {}
     with open(elf_path, 'rb') as file:
         elf = ELFFile(file)
         for data, paths in (('voiceData', 'spcVoiceData'), ('voiceDataE', 'spcVoiceDataE')):
             names = struct.unpack('<18I', read_address(elf, symbol_value(elf, paths), 72))
             for table, name in zip(struct.unpack('<18I', read_address(elf, symbol_value(elf, data), 72)), names):
-                path = read_address(elf, name, 48).split(b'\0')[0].decode().removeprefix('cdrom0:\\').replace('\\', '/')
-                size = symbol_size_at(elf, table)
-                pairs = struct.unpack(f'<{size // 4}I', gcmn[table - GCMN_BASE:table - GCMN_BASE + size])
-                tables[path] = [pairs[i:i + 2] for i in range(0, len(pairs), 2)]
-    return tables
+                banks[table] = read_address(elf, name, 48).split(b'\0')[0].decode().removeprefix('cdrom0:\\').replace('\\', '/')
+        tables = []
+        for symbol in elf.get_section_by_name('.symtab').iter_symbols():
+            address = symbol['st_value']
+            bank = banks.get(address) or OTHER_VOICE_TABLES.get(symbol.name)
+            if bank and symbol['st_info']['type'] == 'STT_OBJECT' and symbol['st_size']:
+                raw = gcmn[address - GCMN_BASE:address - GCMN_BASE + symbol['st_size']]
+                tables.append((address, symbol.name, bank, [struct.unpack_from('<ii', raw, i) for i in range(0, len(raw), 8)]))
+    return [entry[1:] for entry in sorted(tables)]
 
 
 def write_wav(path, samples, channels=1, rate=48000):
@@ -157,48 +165,58 @@ def read_wav(path):
         return file.readframes(file.getnframes())
 
 
+def uniform(data):
+    return data and data == bytes([data[0]]) * len(data)
+
+
 def unpack_voice(disc, elf_path, out):
-    """Voice banks are headerless 16-bit PCM at 48 kHz. Character banks split into lines by their tables;
-    other banks unpack whole. BGM.BIN is stereo with interleaved samples; the rest are mono."""
+    """Voice banks are headerless 16-bit PCM at 48 kHz; BGM.BIN is stereo with interleaved samples.
+    Banks that seWavTbl describes split into one WAV per line; VOICE/seWavTbl.json keeps each table's
+    entries as line file names. Other banks unpack whole."""
     tables = voice_tables(disc, elf_path)
+    segments = {}
+    for _, bank, entries in tables:
+        segments.setdefault(bank, {})
+        for index, (offset, size) in enumerate(entries):
+            if size:
+                segments[bank].setdefault((offset, size), f'{index:03d}.wav')
     for folder in ('VOICE', 'VOICE_E'):
         for path in sorted((disc / folder).glob('*.BIN')):
             relative = f'{folder}/{path.name}'
             bank = path.read_bytes()
-            directory = out / folder / path.name
+            channels = 2 if path.name == 'BGM.BIN' else 1
             manifest = {'size': len(bank)}
-            segments = sorted({(o, n) for o, n in tables.get(relative, []) if n})
-            ordered = all(a[0] + a[1] <= b[0] for a, b in zip(segments, segments[1:]))
-            if segments and ordered and len(bank) % 2 == 0:
-                lines, cursor = [], 0
-                index = {pair: i for i, pair in reversed(list(enumerate(tables[relative])))}
-                for offset, length in segments:
-                    gap = bank[cursor:offset]
-                    line = {'file': f'{index[(offset, length)]:03d}.wav', 'offset': offset}
-                    if gap and gap == bytes([gap[0]]) * len(gap):
-                        if gap[0]:
-                            line['fill'] = gap[0]  # padding before this line, up to its offset
-                    elif gap:
+            lines = sorted(segments.get(relative, {}).items())
+            if lines and all(a[0][0] + a[0][1] <= b[0][0] for a, b in zip(lines, lines[1:])):
+                manifest['channels'] = channels
+                manifest['lines'], cursor = [], 0
+                for (offset, size), name in lines:
+                    gap, line = bank[cursor:offset], {'file': name, 'offset': offset}
+                    if uniform(gap) and gap[0]:
+                        line['fill'] = gap[0]  # padding before this line, up to its offset
+                    elif gap and not uniform(gap):
                         line['gap'] = gap.hex()
-                    write_wav(directory / line['file'], bank[offset:offset + length])
-                    lines.append(line)
-                    cursor = offset + length
+                    write_wav(out / folder / path.name / name, bank[offset:offset + size], channels)
+                    manifest['lines'].append(line)
+                    cursor = offset + size
                 tail = bank[cursor:]
-                manifest['lines'] = lines
-                if tail and tail == bytes([tail[0]]) * len(tail):
-                    if tail[0]:
-                        manifest['fill'] = tail[0]
-                elif tail:
+                if uniform(tail) and tail[0]:
+                    manifest['fill'] = tail[0]
+                elif tail and not uniform(tail):
                     manifest['tail'] = tail.hex()
             else:
-                channels = 2 if path.name == 'BGM.BIN' else 1
-                write_wav(directory.with_suffix('.wav'), bank, channels)
-                manifest['wav'] = path.with_suffix('.wav').name
+                write_wav(out / folder / f'{path.stem}.wav', bank, channels)
+                manifest['wav'] = f'{path.stem}.wav'
             (out / folder / f'{path.name}.json').write_text(json.dumps(manifest, indent=1) + '\n')
+    listing = [{'name': name, 'bank': bank, 'lines': [segments[bank][entry] if entry[1] else None for entry in entries]}
+               for name, bank, entries in tables]
+    (out / 'VOICE' / 'seWavTbl.json').write_text(json.dumps(listing, indent=1) + '\n')
 
 
-def pack_voice(src, out):
-    """Lines go back at their offsets (sector aligned on the disc); later lines move if one grows."""
+def pack_voice(src, out, tables=None):
+    """Lines go back at their offsets (sector aligned on the disc); later lines move if one grows.
+    With tables, seWavTbl.inc is regenerated from where each line lands."""
+    placed = {}
     for folder in ('VOICE', 'VOICE_E'):
         for manifest_path in sorted((src / folder).glob('*.BIN.json')):
             manifest = json.loads(manifest_path.read_text())
@@ -215,7 +233,9 @@ def pack_voice(src, out):
                         bank += bytes([fill]) * (line['offset'] - len(bank))
                     else:
                         bank += bytes([fill]) * (-len(bank) % SECTOR)
-                    bank += read_wav(src / folder / name / line['file'])
+                    samples = read_wav(src / folder / name / line['file'])
+                    placed[(f'{folder}/{name}', line['file'])] = (len(bank), len(samples))
+                    bank += samples
                 if 'tail' in manifest:
                     bank += bytes.fromhex(manifest['tail'])
                 else:
@@ -223,3 +243,13 @@ def pack_voice(src, out):
             path = out / folder / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(bank)
+    if tables:
+        lines = ['// Voice line tables: byte offset and size of each line in its VOICE or VOICE_E bank; {0, 0} is no line.',
+                 '// tools/assets/assets.py regenerates this file from disc/.', '']
+        for table in json.loads((src / 'VOICE' / 'seWavTbl.json').read_text()):
+            lines.append(f'VOICE_DATA {table["name"]}[{len(table["lines"])}] = {{')
+            for line in table['lines']:
+                offset, size = placed[(table['bank'], line)] if line else (0, 0)
+                lines.append(f'    {{ 0x{offset:X}, {size} }},')
+            lines += ['};', '']
+        write_if_changed(tables / 'source' / 'seWavTbl.inc', '\n'.join(lines).rstrip() + '\n')

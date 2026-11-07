@@ -23,8 +23,8 @@ rebuild byte for byte. Packing reruns only when a file under `disc/` changes.
 | --- | --- |
 | `DATA/DATA.BIN` | `DATA/DATA.BIN.json` (categories, files, gzip names and times) and one folder per CCS file under `DATA/DATA.BIN/<category>/` |
 | CCS file | `ccs.json` (chunk list, object names, objects, materials, clumps, dummies), `textures/*.png`, `palettes/*.png`, `models/*.bin`, `animations/*.bin`, `other.bin` |
-| `VOICE*/SPC*.BIN` | `<bank>.json` and one WAV per line (48 kHz mono) |
-| other `VOICE*` banks | one WAV per bank (`BGM` is stereo) |
+| `VOICE*/SPC*.BIN`, `BGM.BIN`, `FOOD*.BIN` | `<bank>.json` and one WAV per line (48 kHz; `BGM` is stereo); `VOICE/seWavTbl.json` maps GCMN's line tables to the files |
+| other `VOICE*` banks | one WAV per bank |
 | `SNDDATA.BIN`, `STREAM`, `PSS`, `MODULES`, `ICON.BIN`, `OUTSIDE.BIN` | copied unchanged |
 
 Textures are indexed PNGs whose palettes are the texture's CLUT, so edits must keep
@@ -42,8 +42,9 @@ Both include their data from `include/source/datatbl_*.inc`, which hold the reta
 values. Packing writes regenerated copies to `build/assets/include/`, which comes
 first on the include path when `disc/` exists, so editing a file rebuilds `DATA.BIN`,
 these tables, and the executable together. The retail checksums then report which
-files changed. Voice line offsets in GCMN's `seWavTbl` are not regenerated yet, so
-voice lines must keep their lengths.
+files changed. GCMN's voice line tables work the same way: `seWavTbl.cpp` includes
+`seWavTbl.inc`, and packing regenerates it from where each line lands. A line that
+grows pushes the following lines to the next free sector.
 
 ## Research exports
 

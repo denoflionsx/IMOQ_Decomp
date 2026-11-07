@@ -40,7 +40,7 @@ def unpack(disc, elf, out):
 def pack(src, out, depfile=None, tables=None):
     with ProcessPoolExecutor() as pool:
         archive.pack_data_bin(src, out, pool, tables)
-    archive.pack_voice(src, out)
+    archive.pack_voice(src, out, tables)
     copy_tree(src, out, PASSTHROUGH)
     if depfile:
         inputs = sorted(str(path).replace(' ', '\\ ') for path in src.rglob('*') if path.is_file())
