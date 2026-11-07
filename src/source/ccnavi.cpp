@@ -542,8 +542,6 @@ float ccNavi::CheckMainLineLink(unsigned char* path, int sml, int gml, int sjct,
     return dn;
 }
 
-#ifdef NON_MATCHING
-
 float ccNavi::CheckDistMainLine(int ml, int sjct, int gjct)
 {
     int a;
@@ -573,17 +571,14 @@ float ccNavi::CheckDistMainLine(int ml, int sjct, int gjct)
         }
     }
     asm { sw zero, 0(zero); nop }
-    found : while (b != m[j + a])
-    {
-        sceVu0SubVector(tp, naviMapPtr[m[j + a]].pos, naviMapPtr[m[j + a + 1]].pos);
+found:
+    while (b != m[j + a]) {
+        sceVu0SubVector(tp, naviMapPtr[static_cast<int>(m[j + a])].pos, naviMapPtr[static_cast<int>(m[j + a + 1])].pos);
         dn += sqrtf(sceVu0InnerProduct(tp, tp));
         a++;
     }
     return dn;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/ccnavi", CheckDistMainLine__6ccNaviFiii);
-#endif
 
 unsigned int ccNavi::CheckCommonMainLine(int jct1, int jct2)
 {
