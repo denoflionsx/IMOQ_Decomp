@@ -342,21 +342,16 @@ void ccKanji::SetClm(int c, int u, int v, int wi)
     wv = v * h * 16;
     this->wi = wi;
 }
-#ifdef NON_MATCHING
-// Retail selects the kanji layer with movn instead of movz.
 ccKanji* ccInitKanji(int m, int t)
 {
-    int l = (t) ? 3 : 2;
+    int ln = (t == 0) ? 2 : 3;
     ccKanji* k;
 
-    k = new ccKanji(l, m);
+    k = new ccKanji(ln, m);
 
     k->kt = t;
     return k;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/font", ccInitKanji__Fii);
-#endif
 void ccKanjiStrcat(char* s0, char* s1, int m)
 {
     char* s2;
