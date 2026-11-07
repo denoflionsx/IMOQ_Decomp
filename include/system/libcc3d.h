@@ -204,6 +204,11 @@ public:
     /* 0x9C */ ccLight* before;
     /* 0xA0 */ ccLightGrp* grpRoot;
 
+    ccLight* GetNext()
+    {
+        return next;
+    }
+
     ccLight(short typ, signed char pri);
     virtual ~ccLight();
     virtual int CheckRange(ccLightSetInfo*, float*)

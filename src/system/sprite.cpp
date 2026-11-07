@@ -223,7 +223,7 @@ static inline ccLayer* LayerOf(ccSprite* s)
 
     l = s->layer;
     if (!l) {
-        l = ccLayer::active;
+        l = ccLayer::GetActive();
     }
     return l;
 }
@@ -347,8 +347,6 @@ struct S {
 };
 typedef char check_size_S[sizeof(S) == 0x230 ? 1 : -1];
 
-#ifdef NON_MATCHING
-
 void ccSprite::MakePacketStr(char* str, int t)
 {
     ccLayer* l;
@@ -361,8 +359,8 @@ void ccSprite::MakePacketStr(char* str, int t)
     if (flipFlag || !fontTex) {
         goto ret;
     }
-    p = PacketTop(this, LayerOf(this));
     l = LayerOf(this);
+    p = PacketTop(this, LayerOf(this));
     if (!p) {
         goto ret;
     }
@@ -420,21 +418,21 @@ void ccSprite::MakePacketStr(char* str, int t)
     }
     a = (color[0][1] >> 32) & 0xFF;
     a = (unsigned long)((float)a * transp);
-    s->rgba01.ul64[0] = color[0][0];
-    s->rgba01.ul64[1] = (color[0][1] & 0xFF) | (a << 32);
+    s->trgba01.ul64[0] = color[0][0];
+    s->trgba01.ul64[1] = (color[0][1] & 0xFF) | (a << 32);
     if (ctrl & 4) {
         a = (color[1][1] >> 32) & 0xFF;
         a = (unsigned long)((float)a * transp);
-        s->rgba02.ul64[0] = color[1][0];
-        s->rgba02.ul64[1] = (color[1][1] & 0xFF) | (a << 32);
+        s->trgba02.ul64[0] = color[1][0];
+        s->trgba02.ul64[1] = (color[1][1] & 0xFF) | (a << 32);
         a = (color[2][1] >> 32) & 0xFF;
         a = (unsigned long)((float)a * transp);
-        s->rgba03.ul64[0] = color[2][0];
-        s->rgba03.ul64[1] = (color[2][1] & 0xFF) | (a << 32);
+        s->trgba03.ul64[0] = color[2][0];
+        s->trgba03.ul64[1] = (color[2][1] & 0xFF) | (a << 32);
         a = (color[3][1] >> 32) & 0xFF;
         a = (unsigned long)((float)a * transp);
-        s->rgba04.ul64[0] = color[3][0];
-        s->rgba04.ul64[1] = (color[3][1] & 0xFF) | (a << 32);
+        s->trgba04.ul64[0] = color[3][0];
+        s->trgba04.ul64[1] = (color[3][1] & 0xFF) | (a << 32);
     }
     if (ctrl & 0x10) {
         a = (color[0][1] >> 32) & 0xFF;
@@ -499,7 +497,7 @@ void ccSprite::MakePacketStr(char* str, int t)
             continue;
         }
         for (i = 0; i < 2; i++) {
-            if (packetMax <= packetNum) {
+            if (packetNum >= packetMax) {
                 goto end;
             }
             if (i == 0) {
@@ -511,8 +509,8 @@ void ccSprite::MakePacketStr(char* str, int t)
                     s->dv[1] += l->view->layer_screen[1][1];
                 }
                 else {
-                    s->dvi[0] = s->dvi[0] + l->view->layer_screen[0][0];
-                    s->dvi[1] = s->dvi[1] + l->view->layer_screen[1][1];
+                    s->dvi[0] += l->view->layer_screen[0][0];
+                    s->dvi[1] += l->view->layer_screen[1][1];
                 }
                 s->rgba01.ul128 = s->srgba01.ul128;
                 s->rgba02.ul128 = s->srgba02.ul128;
@@ -526,8 +524,8 @@ void ccSprite::MakePacketStr(char* str, int t)
                         s->dv[1] -= l->view->layer_screen[1][1];
                     }
                     else {
-                        s->dvi[0] = s->dvi[0] - l->view->layer_screen[0][0];
-                        s->dvi[1] = s->dvi[1] - l->view->layer_screen[1][1];
+                        s->dvi[0] -= l->view->layer_screen[0][0];
+                        s->dvi[1] -= l->view->layer_screen[1][1];
                     }
                 }
                 s->rgba01.ul128 = s->trgba01.ul128;
@@ -571,7 +569,7 @@ void ccSprite::MakePacketStr(char* str, int t)
                 if (ctrl & 2) {
                     s->rlim = 0;
                     l->view->ApplyLayerScreenMatrix(s->dvi, s->dv);
-                    if (0x9000 < s->dvi[0] || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x8E00 || s->dvi[1] + s->svi[1] < 0x7200) {
+                    if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x8E00 || s->dvi[1] + s->svi[1] < 0x7200) {
                         s->rlim++;
                     }
                     s->v01.ul128 = 0;
@@ -744,10 +742,6 @@ end:
 ret:
     return;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/sprite", MakePacketStr__8ccSpriteFPci);
-#endif
-
 void ccSprite::SetTag(ccSpriteTex* t)
 {
     *(u_long128*)&t->nextTag = 0;

@@ -49,6 +49,10 @@ public:
     void Add();
     void Del();
     void MakePacketDrawBuffTrans(ccTexChunk* texChunk);
+    static ccLayer* GetActive()
+    {
+        return active;
+    }
     static void AddAll(_sceDmaTag* tag);
     static ccLayer* root;
     static ccLayer* active;

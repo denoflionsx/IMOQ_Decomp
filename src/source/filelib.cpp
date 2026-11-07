@@ -470,8 +470,6 @@ static inline ccTscb* StartIdleThread(void (*func)(void*), int pri, int size)
     return t;
 }
 
-#ifdef NON_MATCHING
-
 static void ccFileListLoad(void* data)
 {
     ccTscb* tsm;
@@ -639,16 +637,16 @@ static void ccFileListLoad(void* data)
             }
             gzip = fdata->flag ? 1 : 0;
             if (gzip) {
-                tsm0->param[2] = (int)rb1;
-                tsm1->param[2] = (int)ungzip;
+                tsm0->SetParam(2, (int)rb1);
+                tsm1->SetParam(2, (int)ungzip);
             }
             else {
-                tsm0->param[2] = (int)rb0;
-                tsm1->param[2] = 0;
+                tsm0->SetParam(2, (int)rb0);
+                tsm1->SetParam(2, 0);
             }
-            tsm0->param[3] = (int)ccCd;
-            tsm0->param[1] = fdata->size;
-            tsm1->param[1] = fdata->size;
+            tsm0->SetParam(3, (int)ccCd);
+            tsm0->SetParam(1, fdata->size);
+            tsm1->SetParam(1, fdata->size);
             ccBreathThread(1);
             ccsLoad[i] = new ccStream(rb0);
             ccsLoad[i]->DecodeSetup();
@@ -692,9 +690,6 @@ static void ccFileListLoad(void* data)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/filelib", ccFileListLoad__FPv);
-#endif
 
 static inline void SetCharPos(ccFont* f, float x, float y)
 {

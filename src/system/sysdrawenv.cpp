@@ -1,4 +1,3 @@
-#include "include_asm.h"
 #include "eetypes.h"
 #include "libvu0.h"
 #include "system/libcc3d.h"
@@ -152,8 +151,6 @@ void ccDrawEnv::SetFog(float fogNear, float fogFar, unsigned int color)
     SetFog(fogNear, fogFar, 0.0f, 100.0f, color);
 }
 
-#ifdef NON_MATCHING
-
 // Keep the three highest-priority lights that reach checkPos.
 inline void AddLight(SetLightMatrixWork* s, ccLight* light, float* checkPos)
 {
@@ -201,10 +198,12 @@ void ccDrawEnv::SetLightMatrix(float (*lightNormal)[4], float (*lightColor)[4], 
     s->lightNormalPtr = (float(*)[4][4])lightNormal;
     s->lightColorPtr = (float(*)[4][4])lightColor;
     sceVu0UnitMatrix(lightNormal);
-    ((u_long128*)lightColor)[0] = 0;
-    ((u_long128*)lightColor)[1] = 0;
-    ((u_long128*)lightColor)[2] = 0;
-    ((u_long128*)lightColor)[3] = 0;
+    asm {
+        sq zero, 0x00(lightColor)
+        sq zero, 0x10(lightColor)
+        sq zero, 0x20(lightColor)
+        sq zero, 0x30(lightColor)
+    }
     sceVu0CopyVector(lightColor[3], this->lightColor[3]);
     s->ptbl[0].value = 0x80;
     s->ptbl[1].value = 0x180;
@@ -213,20 +212,15 @@ void ccDrawEnv::SetLightMatrix(float (*lightNormal)[4], float (*lightColor)[4], 
         light = localLightGrp->begin;
         while (light) {
             AddLight(s, light, checkPos);
-            light = light->next;
+            light = light->GetNext();
         }
     }
     light = lightGrp.begin;
     while (light) {
         AddLight(s, light, checkPos);
-        light = light->next;
+        light = light->GetNext();
     }
     sceVu0NormalLightMatrix(lightNormal, lightNormal[0], lightNormal[1], lightNormal[2]);
     ccSys->spadAdrs = (unsigned int)s;
 }
 #pragma global_optimizer reset
-#else
-
-INCLUDE_ASM("asm/main/nonmatchings/system/system", CheckRange__7ccLightFP14ccLightSetInfoPf);
-INCLUDE_ASM("asm/main/nonmatchings/system/system", SetLightMatrix__9ccDrawEnvFPA4_fPA4_fPf);
-#endif
