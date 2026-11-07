@@ -53,11 +53,15 @@ game processes them as normal input. Screenshots use `PrintWindow`. From WSL:
 
 ```sh
 powershell.exe -ExecutionPolicy Bypass -File tools/assets/pcsx2.ps1 -Exe 'C:\path\pcsx2-qt.exe' \
-    -Iso "$(wslpath -w build/game.iso)" -Steps 'boot; hook; wait 4; press start; wait 3; press start; wait 3;
-    press start; wait 8; shot C:\Temp\title.png; quit'
+    -Iso "$(wslpath -w build/game.iso)" \
+    -Steps 'boot; hook; until start 0.526,0.739 188,113,2 120; shot C:\Temp\title.png; quit'
 ```
 
-Three Start presses skip the logo videos and the opening movie and reach the title.
+The company logos cannot be skipped, so fixed waits are unreliable. `until` presses
+Start every two seconds until the title's orange background shows at that point of
+the window, which skips the opening movie without pressing past the title. PCSX2
+rewrites its ini on exit, so enable PINE while it is closed; `boot` refuses to start
+when the ini has it disabled, and `quit` closes the window normally.
 
 Every member was compressed with GNU gzip 1.2.4 at level 6, which reproduces all
 1,023; gzip 1.14 differs in the final bytes of 83 of them. Files and categories are
