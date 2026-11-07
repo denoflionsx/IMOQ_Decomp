@@ -114,6 +114,31 @@ def dropped_rodata(elf, functions, keep):
     return {index for index, names in users.items() if None not in names and names.isdisjoint(keep)}
 
 
+def bind_literals(data, literals):
+    """Point fallback references at literals MWCC pooled with compiled code.
+
+    A literal shared by compiled and assembly functions is emitted once, under a compiler-local
+    name; the assembly names it by its retail label. Each label binds to the one compiled literal
+    with the same bytes.
+    """
+    elf = read_elf(data)
+    sections = list(elf.iter_sections())
+    pooled = {}
+    for _, symbol in symbols(elf):
+        index = symbol['st_shndx']
+        if symbol.name.startswith('@') and isinstance(index, int) and sections[index].name == '.rodata' and symbol['st_value'] == 0:
+            pooled.setdefault(sections[index].data(), []).append(index)
+    for offset, symbol in symbols(elf):
+        if symbol['st_shndx'] != 'SHN_UNDEF' or symbol.name not in literals:
+            continue
+        matches = pooled.get(literals[symbol.name], [])
+        if len(matches) != 1:
+            continue
+        struct.pack_into('<II', data, offset + 4, 0, len(literals[symbol.name]))  # value, size
+        data[offset + 12] = (STB_GLOBAL << 4) | 1  # STT_OBJECT
+        struct.pack_into('<H', data, offset + 14, matches[0])
+
+
 def rename_sections(data, renamed):
     """Rewrite section names by index, appending a new section name table."""
     elf = read_elf(data)
@@ -180,7 +205,9 @@ def reorder_functions(data, order):
             groups.setdefault(current, []).append(index)
     first = min(wanted)
     last = max(groups[index][-1] for index in wanted)
-    moved = [index for start in wanted for index in groups[start]]
+    # Unlisted functions in the span are inline copies absent from retail; they follow and are discarded later.
+    others = [start for start in sorted(groups) if first < start < last and start not in wanted]
+    moved = [index for start in wanted + others for index in groups[start]]
     if sorted(moved) != list(range(first, last + 1)):
         raise ValueError('reordered functions are not contiguous in the object')
     order_map = list(range(count))
@@ -256,6 +283,7 @@ def main():
     parser.add_argument('--extern-section', action='append', default=[])
     parser.add_argument('--keep-funcs', type=Path, required=True)
     parser.add_argument('--order', type=Path, help='function order for units the layout places out of compiler order')
+    parser.add_argument('--literals', type=Path, help='retail bytes of rodata labels that assembly fallbacks reference')
     parser.add_argument('source', type=Path)
     parser.add_argument('output', type=Path)
     args = parser.parse_args()
@@ -264,6 +292,9 @@ def main():
     align_literals(data, 8)
     if args.order:
         reorder_functions(data, args.order.read_text().split())
+    if args.literals:
+        bind_literals(data, {name: bytes.fromhex(value) for name, value in
+                             (line.split() for line in args.literals.read_text().splitlines() if line.strip())})
     gone = extern_sections(data, args.extern_section)
     discard_unkept(data, set(args.keep_funcs.read_text().split()))
     args.output.parent.mkdir(parents=True, exist_ok=True)

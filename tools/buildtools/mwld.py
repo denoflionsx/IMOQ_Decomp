@@ -10,8 +10,9 @@ import subprocess
 from bisect import bisect_left
 from pathlib import Path
 
-from elf_patcher import CROSS, objcopy, read_elf, rename_symbols, symbols
+from elf_patcher import CROSS, multidef_names, objcopy, read_elf, rename_symbols, restore_multidef, symbols
 
+OVERLAY_SUFFIX = '$overlay$'
 GNU_ONLY = ('.reginfo', '.MIPS.abiflags', '.gnu.attributes')
 PLACED = ('.text', '.data', '.rodata', '.sdata', '.sbss', '.bss', '.init')
 
@@ -81,6 +82,7 @@ def stage(manifest, directory):
             target_fixed |= read_fixed(Path(path))
         for name, value in target_fixed.items():
             fixed.setdefault(name, set()).add(value)
+    own = {target: set(names) for target, names in visible.items()}
     # Overlays share addresses, so an overlay resolves names from itself and main only.
     visible = {target: defined if target == 'main' else names | visible['main'] for target, names in visible.items()}
     # Like GNU ld's PROVIDE: redirect only references that would otherwise be unresolved.
@@ -91,6 +93,22 @@ def stage(manifest, directory):
         renames = {u: names[u] for u in undefined if names.get(u) in scope}
         rename_symbols(directory / obj['name'], renames)
         unresolved.update(undefined - renames.keys() - defined)
+    # MWLD resolves a duplicate inline copy to its first definition in any overlay, while retail
+    # resolves each overlay to its own copy; give such names an overlay suffix.
+    overlays = [target for target in own if target != 'main']
+    shared = {name for name in defined if sum(name in own[target] for target in overlays) > 1}
+    for obj in objects:
+        if obj['target'] == 'main':
+            continue
+        path = directory / obj['name']
+        exports, undefined = read_symbols(path)
+        local = {name: f'{name}{OVERLAY_SUFFIX}{obj["target"]}' for name in (exports | undefined) & shared}
+        if local:
+            multidef = {local.get(name, name) for name in multidef_names(path.read_bytes())}
+            rename_symbols(path, local)
+            data = bytearray(path.read_bytes())
+            restore_multidef(data, multidef)
+            path.write_bytes(data)
     fixed = {name: values for name, values in fixed.items() if name in unresolved}
     conflicts = {name: values for name, values in fixed.items() if len(values) > 1}
     if conflicts:
@@ -133,7 +151,7 @@ def write_maps(xmap, elf_path, manifest, out):
             continue
         target = regions.get(elf.get_section(symbol['st_shndx']).name)
         if target and not symbol.name.endswith('.NON_MATCHING'):
-            names[target].setdefault(symbol['st_value'], []).append(symbol.name)
+            names[target].setdefault(symbol['st_value'], []).append(symbol.name.split(OVERLAY_SUFFIX)[0])
     for target, info in manifest['targets'].items():
         run = sorted(runs[target], key=lambda entry: entry['start'])
         addresses = sorted(names[target])

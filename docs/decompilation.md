@@ -29,14 +29,25 @@ Assembly includes must start in column one, as upstream mwccgap's parser require
 against the actual data type and retail layout. Typed declarations and assembly
 alignment directives do not necessarily carry through.
 
+A fallback's `INCLUDE_ASM` file carries the literals and jump tables only it uses, so
+mwccgap places them after the function as MWCC does. `configure.py` writes them in
+the subset mwccgap parses: retail bytes, symbolic words for relocations, and strings
+at their own length so the placeholder gets the literal's alignment. A literal MWCC
+pooled with compiled code is emitted once under a compiler name; the link copy binds
+the fallback's label to the compiled literal with the same bytes. Data or BSS used
+only by a fallback cannot be supplied this way; decompile that function instead.
+mwccgap reads only the main source file, so fallbacks in `#include`d files, such as
+`system.cpp`'s `sys*.cpp`, are not expanded.
+
 ## Layout and ownership
 
 `configure.py` writes one Metrowerks linker command file from Splat's linker
 entries; `ld_legacy_generation` keeps ROM order, including initializer code after
 rodata. Compiled code entries use `linker_entry: false`; adjacent `o` entries name
 the unit's functions. MWLD places an object's `.text` sections in compiler order.
-Separate entries mark a unit whose retail order differs, as in `uprollstr`; its link
-copy is reordered to match. This is provisional until the source emits retail order.
+Separate entries mark a unit whose retail order differs, as in `uprollstr` and
+`DataControl`; its link copy is reordered to match. This is provisional until the
+source emits retail order; in both units MWCC emits an inline copy later than retail.
 mwccgap keeps fallbacks at their source positions.
 
 The LCF writes each 64-byte `MWo3` header using `OVERLAYID`, `ADDR`, and linked
@@ -104,7 +115,11 @@ Assembly uses `-mno-branch-relocs`: MWLD 2.4 resolves GNU `R_MIPS_PC16` addends 
 instruction off. `-mno-pdr` disables unused GNU procedure descriptors. `mwld.py`
 removes the remaining GNU-only metadata and empty placeholder sections. LCF file
 references cannot contain directories, so configuration assigns flat staging names.
-Aliases apply only to undefined references. Only still-referenced symbols receive
+Aliases apply only to undefined references. MWLD resolves a duplicate inline copy to
+its first definition in any overlay, while retail resolves each overlay to its own copy,
+so `mwld.py` gives names defined in several overlays an overlay suffix. Assembly copies
+in a second overlay use address-suffixed names, as `ccKanji::ccKanji` does in DEMO and
+DESKTOP. Only still-referenced symbols receive
 fixed-address fallbacks from Splat and the `*.misc.txt` fragments; unknown references,
 conflicting addresses, and linker warnings fail the build.
 

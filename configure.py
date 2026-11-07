@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Split the retail images and configure Ninja from the Splat layouts."""
 import argparse
+import ast
+import io
 import json
 import re
 import shlex
@@ -14,7 +16,7 @@ import ninja_syntax
 from rabbitizer import TrinaryValue
 import spimdisasm
 from splat.scripts import split
-from splat.util import symbols
+from splat.util import options, symbols
 from tools.buildtools.elf_patcher import CROSS, read_symbol_names, restore_names
 
 TARGETS = {
@@ -92,18 +94,90 @@ def symbol_names(target):
     return read_symbol_names(symbol_name_files(target))
 
 
-def split_function_assembly(segment, target):
+DATA_SIZES = {'byte': 1, 'short': 2, 'word': 4, 'long': 4, 'float': 4, 'double': 8}
+
+
+def rodata_symbols(text, image):
+    """Labelled rodata symbols with retail extents and data lines, from Splat assembly.
+
+    A string followed only by padding keeps its own length, as MWCC sizes and aligns a literal; other
+    symbols extend to the next one.
+    """
+    labels, items = [], {}
+    for line in text.splitlines():
+        label = re.fullmatch(r'\s*[dj]label (\S+)', line)
+        if label:
+            labels.append([label.group(1), None])
+            continue
+        data = re.match(r'\s*/\* ([0-9A-F]+) [0-9A-F]+(?: [0-9A-F]+)? \*/\s+\.(\w+)\s+(.*)$', line)
+        if not data:
+            continue
+        offset, kind, value = int(data.group(1), 16), data.group(2), data.group(3).strip()
+        size = len(ast.literal_eval(value)) + (kind == 'asciz') if kind in ('ascii', 'asciz') else DATA_SIZES[kind]
+        if kind == 'asciz':
+            size = (size + 3) & ~3
+        items[offset] = (kind, value, size)
+        for entry in labels:
+            if entry[1] is None:
+                entry[1] = offset
+    labels = [entry for entry in labels if entry[1] is not None]
+    if not labels:
+        return [], items
+    end = max(offset + size for offset, (_, _, size) in items.items())
+    symbols_out = []
+    for index, (name, start) in enumerate(labels):
+        stop = labels[index + 1][1] if index + 1 < len(labels) else end
+        kind, value, _ = items[start]
+        if kind in ('ascii', 'asciz'):
+            length = len(ast.literal_eval(value)) + (kind == 'asciz')
+            if not any(image[start + length:stop]):
+                stop = start + length
+        symbols_out.append((name, start, stop))
+    return symbols_out, items
+
+
+def mwccgap_rodata(text, image):
+    """Write a function's literals in the subset of assembly that the pinned mwccgap parses.
+
+    mwccgap sizes each symbol from its data lines and ignores alignment, so the bytes come from
+    the retail image. Symbol words, such as jump table entries, stay symbolic so that they keep
+    their relocations.
+    """
+    head, separator, code = text.partition('.section .text')
+    if '.section .rodata' not in head:
+        return text
+    symbols_out, items = rodata_symbols(head, image)
+    lines = ['.section .rodata']
+    for name, start, stop in symbols_out:
+        lines.append(f'dlabel {name}')
+        offset = start
+        while offset < stop:
+            kind, value, _ = items.get(offset, (None, None, None))
+            if kind in ('word', 'long') and not re.fullmatch(r'-?(0x[0-9A-Fa-f]+|\d+)', value):
+                lines.append(f'    /* {offset:X} */ .word {value}')
+                offset += 4
+            else:
+                lines.append(f'    /* {offset:X} */ .byte 0x{image[offset]:02X}')
+                offset += 1
+        lines.append(f'enddlabel {name}')
+    return '\n'.join(lines) + '\n\n' + separator + code
+
+
+def split_function_assembly(segment, target, rodata=None):
     directory = Path('asm', target, 'nonmatchings', segment.name)
     directory.mkdir(parents=True, exist_ok=True)
-    entries = spimdisasm.mips.FunctionRodataEntry.getAllEntriesFromSections(segment.spim_section.get_section(), None)
+    # Literals and jump tables used only by one function travel with it, as MWCC emits them after the function.
+    rodata = rodata.spim_section.get_section() if rodata is not None and rodata.spim_section is not None else None
+    entries = spimdisasm.mips.FunctionRodataEntry.getAllEntriesFromSections(segment.spim_section.get_section(), rodata)
+    image = Path(options.opts.target_path).read_bytes() if rodata is not None else b''
     for entry in entries:
         if entry.function is not None:
             for instruction in entry.function.instructions:
                 instruction.flag_r5900UseDollar = TrinaryValue.TRUE
+            text = io.StringIO()
+            entry.writeToFile(text)
             path = directory / (entry.function.getNameUnquoted() + '.s')
-            with path.open('w') as file:
-                file.write('.set noat\n.set noreorder\n')
-                entry.writeToFile(file)
+            write_file(path, '.set noat\n.set noreorder\n' + mwccgap_rodata(text.getvalue(), image))
 
 
 def build_target(ninja, target, basename, entries):
@@ -126,7 +200,8 @@ def build_target(ninja, target, basename, entries):
                 code_units.append(unit)
             path = Path(f'asm/{target}/{unit}.s')
             if source_path(unit) is not None:
-                split_function_assembly(seg, target)
+                rodata = next((other for other in segments if other.name == unit and other.type in ('rodata', '.rodata')), None)
+                split_function_assembly(seg, target, rodata)
         elif hasattr(seg, 'asm_out_path'):
             path = seg.asm_out_path()
         else:
@@ -166,7 +241,8 @@ def build_target(ninja, target, basename, entries):
                                   *map(str, Path('tools/mwccgap/mwccgap').glob('*.py'))})
     return dict(target=target, basename=basename, entries=entries, linked=linked, link_objects=link_objects,
                 pieces=pieces, code_units=code_units, names=names, refs_path=refs_path, main_names=main_names,
-                duplicate_names=duplicate_names, source_dependencies=source_dependencies, data_only=set())
+                duplicate_names=duplicate_names, source_dependencies=source_dependencies, data_only=set(),
+                image=str(options.opts.target_path))
 
 
 def build_units(ninja, image, owned_sections, objdiff_units, nonmatching):
@@ -209,21 +285,32 @@ def build_units(ninja, image, owned_sections, objdiff_units, nonmatching):
             dependencies += [keep, keep_local, refs_path]
             outputs.append(link)
             link_input = f'build/{target}/{src}.raw.o'
+            literals = ''
             if has_assembly:
                 link_input = f'build/{target}/{src}.asm.o'
                 variables['assembly'] = f'--asm-output {link_input}'
                 outputs += [link_input, str(Path(link_input).with_suffix('.raw.o'))]
+                # Fallbacks name literals that MWCC pooled with compiled code; record their retail bytes.
+                rodata = next((piece['path'] for piece in pieces if piece['unit'] == unit and piece['asmsection'] == '.rodata'
+                               and piece['path'] is not None and piece['path'].exists()), None)
+                if rodata is not None:
+                    data = Path(image['image']).read_bytes()
+                    literal_path = f'build/{target}/keep/{unit}.literals.txt'
+                    write_file(literal_path, ''.join(f'{name} {data[start:stop].hex()}\n'
+                                                     for name, start, stop in rodata_symbols(rodata.read_text(), data)[0]))
+                    dependencies.append(literal_path)
+                    literals = f'--literals {literal_path} '
             # Separate text entries in the layout place functions out of compiler order.
             text_entries = [entry.section_link for entry in entries
                             if str(entry.object_path) == link and entry.section_link.startswith('.text.')]
             order = ''
             if len(text_entries) > 1:
                 order_path = f'build/{target}/keep/{unit}.order.txt'
-                write_file(order_path, ''.join(name.removeprefix('.text.') + '\n' for selector in text_entries
-                                               for name in selector.split()))
+                write_file(order_path, ''.join(names.get(name, name) + '\n' for selector in text_entries
+                                               for name in (part.removeprefix('.text.') for part in selector.split())))
                 dependencies.append(order_path)
                 order = f'--order {order_path} '
-            variables['link_command'] = (f'&& $python {PATCHER} {extern} {order}--keep-funcs {keep} --globalize-names {refs_path} '
+            variables['link_command'] = (f'&& $python {PATCHER} {extern} {order}{literals}--keep-funcs {keep} --globalize-names {refs_path} '
                 f'--keep-local-names {keep_local} {link_input} {link}')
         else:
             variables['flags'] += ' -DNON_MATCHING'
