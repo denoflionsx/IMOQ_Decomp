@@ -1,3 +1,6 @@
+// ccBoss08 member offsets and sizeof are constants, not main-image pointers.
+ccBoss08_layout = 0x001731D0; // ignore:True size:0xF1
+
 _gcmn_segment_start = 0x00400800; //
 _gcmn_text_start = 0x00400840; //
 ccThDfCompDelete__FPv = 0x00400880; // type:func size:0x40
