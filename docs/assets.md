@@ -38,6 +38,24 @@ keys, frame markers, and the other frame chunks as hex (`tools/assets/animation.
 Floats are written in their shortest form that keeps the same float32 bits. All 17,254
 models and 4,091 animations rebuild byte for byte.
 
+To edit models in Blender, export a CCS folder to glTF:
+
+```sh
+python tools/assets/assets.py blender disc/DATA/DATA.BIN/field/FIELD_K.CCS
+```
+
+This writes `<folder>/blender/<file>.gltf` with one mesh per rigid model, named after
+its `models/*.json`, placed at its object's rest pose, with materials named
+`m<material id>_<name>` that use the folder's texture PNGs. Import it into Blender,
+edit, and export glTF over the same file, keeping mesh and material names and
+including vertex colours. Packing then rebuilds each model whose triangles changed
+(`tools/assets/gltf.py`): positions snap to the model's 16-bit grid, normals to
+length 64, colours and UVs to their stored precision, and triangles are restripped.
+Models whose geometry is unchanged keep their exact JSON, so an untouched export
+still rebuilds the retail files. glTF is Y-up in metres; 1 game unit is 1 cm, and
+the game's Z axis is glTF's Y. Skinned, shadow, and morph-target models are not
+exported yet.
+
 Textures are indexed PNGs whose palettes are the texture's CLUT, so edits must keep
 the image indexed. Palette alpha is the PS2 range (0x80 opaque) rescaled to 0–255.
 Mip levels are separate PNGs. Object references in `ccs.json` are indices into its

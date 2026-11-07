@@ -52,6 +52,10 @@ def unpack_member(args):
 def pack_member(args):
     directory, header = args
     if directory.is_dir():
+        if (directory / 'blender').is_dir():
+            import gltf
+            for path in gltf.import_(directory):
+                print(f'{directory / path}: rebuilt from Blender')
         payload = ccs.pack(directory)
     else:
         payload = directory.with_suffix(directory.suffix + '.bin').read_bytes()
