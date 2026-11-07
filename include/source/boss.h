@@ -12,6 +12,12 @@ class ccIBossEff;
 class ccLayer;
 class ccScFade;
 
+// The VU0 zero register, stored as a vector clear. The name is ours.
+inline void ClearVector(float* v)
+{
+    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v));
+}
+
 class ccBossParam {
 public:
     /* 0x00 */ ccCharParamElement real;
@@ -48,6 +54,17 @@ public:
     /* 0x230 */ int m_bDrawing;
     /* 0x240 */ sceVu0FVECTOR dbg_mat[4];
     /* 0x280 */ void (*m_preDrawCB)(ccAnm*);
+
+    ccBossAfterImageEx();
+    ~ccBossAfterImageEx();
+
+    void SetManager(ccBossAfterImageManager* m)
+    {
+        m_mngr = m;
+    }
+    void Init(ccAnm* l_anm, float* p, float* d, ENTRYAFTERIMAGE_T* eai, unsigned int sw);
+    void Release();
+    int Draw();
 }; /* size 0x290 */
 typedef char check_size_ccBossAfterImageEx[sizeof(ccBossAfterImageEx) == 0x290 ? 1 : -1];
 
@@ -62,8 +79,57 @@ public:
     /* 0x29030 */ sceVu0FVECTOR m_shadowVector;
     /* 0x29040 */ float m_shadowLength;
     /* 0x29044 */ void (*m_setPreDrawCB)(ccAnm*);
+
+    ccBossAfterImageManager();
+    virtual ~ccBossAfterImageManager();
+    ccBossAfterImageEx* EntryAfterImageAnm(ccAnm* a, ENTRYAFTERIMAGE_T* eai, float* p, float* d);
+    void Release();
+
+    void Draw()
+    {
+        int n;
+        ccBossAfterImageEx* ai;
+        int i;
+
+        if (bInitialized) {
+            n = maxAfterImgs;
+            ai = afterImgs;
+            for (i = 0; i < n; ai++, i++) {
+                if (ai->m_bDrawing) {
+                    ai->Draw();
+                }
+            }
+        }
+    }
 }; /* size 0x29050 */
 typedef char check_size_ccBossAfterImageManager[sizeof(ccBossAfterImageManager) == 0x29050 ? 1 : -1];
+
+class ccBattleEffect {
+public:
+    /* 0x00 */ signed short drainHP;
+    /* 0x02 */ signed short drainSP;
+    /* 0x04 */ signed short critical;
+    /* 0x06 */ signed short dying;
+    /* 0x08 */ signed short invincible;
+}; /* size 0xa */
+typedef char check_size_ccBattleEffect[sizeof(ccBattleEffect) == 0xa ? 1 : -1];
+
+class ccBossParamData {
+public:
+    /* 0x00 */ ccCharBaseParam base;
+    /* 0x24 */ signed short maxHP;
+    /* 0x26 */ signed short maxSP;
+    /* 0x28 */ ccCharParamElement elm;
+    /* 0x48 */ ccBattleEffect beff;
+    /* 0x52 */ signed short maxPP;
+    /* 0x54 */ signed short pDefPP;
+    /* 0x56 */ signed short mDefPP;
+    /* 0x58 */ int item[3];
+    /* 0x64 */ signed short Exdefense;
+}; /* size 0x68 */
+typedef char check_size_ccBossParamData[sizeof(ccBossParamData) == 0x68 ? 1 : -1];
+
+ccBossParamData* ccGetBossParam(int id);
 
 class ccBoss : public ccChar {
 public:
@@ -127,33 +193,92 @@ public:
     virtual void Move();
     virtual void Affect();
     virtual void ChangeAction(short n, short forbid, int af);
-    virtual int CheckActNum();
+    virtual int CheckActNum()
+    {
+        return actNum;
+    }
     virtual void DrawParts(ccAnm* pa, int cf);
     virtual void DrawPartsClump(ccClump* pa);
     virtual void ExecPattern(int pat, int p0, int p1, int p2);
     virtual int ExecPatternIndex(int* patTbl, int index);
-    virtual void SetPatternTbl(int* tbl);
+    virtual void SetPatternTbl(int* tbl)
+    {
+        patTbl = tbl;
+        patIndex = 0;
+    }
     virtual void ChangeNextPattern();
-    virtual int CheckEpitaph();
-    virtual int CheckExit();
-    virtual void OffExit();
-    virtual void OnExit();
-    virtual void OffDraw();
-    virtual void OnDraw();
-    virtual void OffBodyHit();
-    virtual void OnBodyHit();
-    virtual void OffCheatHP();
-    virtual void OnCheatHP();
-    virtual signed short GetPP();
-    virtual signed short GetMaxPP();
+    virtual int CheckEpitaph()
+    {
+        return epitaph;
+    }
+    virtual int CheckExit()
+    {
+        return exit;
+    }
+    virtual void OffExit()
+    {
+        exit = 0;
+    }
+    virtual void OnExit()
+    {
+        exit = 1;
+    }
+    virtual void OffDraw()
+    {
+        drawSW = 0;
+    }
+    virtual void OnDraw()
+    {
+        drawSW = 1;
+    }
+    virtual void OffBodyHit()
+    {
+        bodyHitSW = 0;
+    }
+    virtual void OnBodyHit()
+    {
+        bodyHitSW = 1;
+    }
+    virtual void OffCheatHP()
+    {
+        cheatHP = 0;
+    }
+    virtual void OnCheatHP()
+    {
+        cheatHP = 1;
+    }
+    virtual signed short GetPP()
+    {
+        return ((ccBossParam*)personality)->PP;
+    }
+    virtual signed short GetMaxPP()
+    {
+        return ccGetBossParam(base->id)->maxPP;
+    }
     virtual void SpdUp(float ms, float rate);
     virtual void SpdDown(float ms, float rate);
-    virtual void SetMaster(ccBoss* m, int n);
-    virtual void Order(int on);
-    virtual int CheckSlaveID();
-    virtual void Action();
-    virtual void Think();
-    virtual void Slave();
+    virtual void SetMaster(ccBoss* m, int n)
+    {
+        master = m;
+        slaveID = n;
+    }
+    virtual void Order(int on)
+    {
+        orderNum = on;
+    }
+    virtual int CheckSlaveID()
+    {
+        return slaveID;
+    }
+    virtual void Action()
+    {
+    }
+    virtual void Think()
+    {
+    }
+    virtual void Slave()
+    {
+    }
 
     /* 0x29328 */ int m_stopTime;
     /* 0x2932C */ int m_stopCounter;
@@ -169,10 +294,16 @@ public:
 
     ccBoss();
     void InitAfterImage(ccAnm* anm, int n);
+    void Draw();
+    void ReleaseAfterImage();
     ccBossAfterImageEx* EntryAfterImage(ENTRYAFTERIMAGE_T* eai);
+    void DrawAfterImages();
+    void SetBlendTypeAfterImage(unsigned char t);
+    ccBossAfterImageEx* EntryAfterImageAnm(ccAnm* a, float* p, float* d, ENTRYAFTERIMAGE_T* eai);
     void EraseCmndTarget();
     void EntryCmndTarget();
     void InitBossEffect(int n);
+    void DrawBossEffect();
     void InitBossCamera(float height, float depth);
     void InitCenterPos();
     void LockPlayer(int chatExcept);
@@ -180,35 +311,13 @@ public:
     int BeginStageEffect(int rgba, int t0, int t1, int t2);
     void EndStageEffect(int& id, int rgba, int t);
     void InitStageEffect();
+    void DrawStageEffect();
     int CheckStageEffect(int id);
+    void CalcEffectCameraPos(float* tpos, float d, float* p);
+    void OffBossCamera();
     ccIBossEff* BeginDeadEffect(float dist, float height);
 }; /* size 0x29350 */
 typedef char check_size_ccBoss[sizeof(ccBoss) == 0x29350 ? 1 : -1];
-
-class ccBattleEffect {
-public:
-    /* 0x00 */ signed short drainHP;
-    /* 0x02 */ signed short drainSP;
-    /* 0x04 */ signed short critical;
-    /* 0x06 */ signed short dying;
-    /* 0x08 */ signed short invincible;
-}; /* size 0xa */
-typedef char check_size_ccBattleEffect[sizeof(ccBattleEffect) == 0xa ? 1 : -1];
-
-class ccBossParamData {
-public:
-    /* 0x00 */ ccCharBaseParam base;
-    /* 0x24 */ signed short maxHP;
-    /* 0x26 */ signed short maxSP;
-    /* 0x28 */ ccCharParamElement elm;
-    /* 0x48 */ ccBattleEffect beff;
-    /* 0x52 */ signed short maxPP;
-    /* 0x54 */ signed short pDefPP;
-    /* 0x56 */ signed short mDefPP;
-    /* 0x58 */ int item[3];
-    /* 0x64 */ signed short Exdefense;
-}; /* size 0x68 */
-typedef char check_size_ccBossParamData[sizeof(ccBossParamData) == 0x68 ? 1 : -1];
 
 // Vtable pointer follows the members at 0x0C.
 class ccIBossEff {
@@ -218,11 +327,12 @@ public:
     /* 0x08 */ int m_actProccess;
     /* 0x0C: vtable pointer */
     virtual void Dummy0(); // not reconstructed yet
+
+    static ccBossCam* cmn_bossCam;
 }; /* size 0x10 */
 typedef char check_size_ccIBossEff[sizeof(ccIBossEff) == 0x10 ? 1 : -1];
 
-ccBossParamData* ccGetBossParam(int id);
-void ccBossSkillDamage(ccBoss* bs, ccChar* ch, int n);
-void ccBossSkillDamage(ccBoss* bs, float* pos, int n);
+int ccBossSkillDamage(ccBoss* attacker, ccChar* target, int skillID);
+int ccBossSkillDamage(ccBoss* attacker, float* tPos, int skillID);
 
 #endif

@@ -632,7 +632,8 @@ segments:
   - [0x278180, sdata, source/town04]
   - [0x278188, sdata, source/town05]
   - [0x278190, sdata, source/entctrl]
-  - [0x2781b8, sdata, source/boss]
+  - {start: 0x2781b8, type: sdata, name: source/boss, linker_entry: false}
+  - {start: auto, type: o, name: src/source/boss.cpp, section: .sdata, linker_section_order: .sdata}
   - [0x2781c0, sdata, source/bosseff]
   - [0x2781d8, sdata, source/boss06]
   - {start: 0x2781e0, type: sdata, name: source/boss07, linker_entry: false}
