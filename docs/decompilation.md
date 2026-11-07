@@ -163,8 +163,9 @@ Two alignment adjustments remain explicit:
 
 ## Verified compiler observations
 
-`ccLayer::GetActive()` is an inferred SDK accessor name. Layer fallback uses this
-getter to preserve the compiler's inline return temporary in sprite text rendering.
+`ccLayer::GetActive()` and `ccTscb::SetParam()` are inferred SDK accessor names.
+Their calls preserve inline expression temporaries in sprite text rendering and
+file loading. Unused definitions do not resolve those register mismatches.
 
 The compiler reports **3.0.1**, runtime built **Jan 23 2002 19:54:36**; its checksum
 is pinned in `tools/setup.py`. Both it and retail contain

@@ -39,6 +39,12 @@ public:
     {
         link = l;
     }
+
+    void SetParam(int index, int value)
+    {
+        param[index] = value;
+    }
+
     void Breath(int cnt);
 
     void Sleep()
