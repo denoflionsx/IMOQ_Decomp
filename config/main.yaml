@@ -259,7 +259,7 @@ segments:
   - [0x5a840, cpp, system/oakdebug]
   - [0x5a858, pad, pad_5A858]
   - [0x5a860, cpp, system/sprite]
-  - [0x5c900, asm, system/font]
+  - [0x5c900, cpp, system/font]
   - [0x5faa0, cpp, system/fade]
   - [0x6060c, pad, pad_6060C]
   - [0x60610, cpp, source/camera]
@@ -328,7 +328,7 @@ segments:
   - [0x1fb290, .data, system/libhit]
   - [0x1fb2b0, .data, system/ungzip]
   - [0x1fb422, pad, pad_1FB422]
-  - [0x1fb430, data, system/font]
+  - [0x1fb430, .data, system/font]
   - [0x1fb6f0, .data, source/camera]
   - [0x1fb700, .data, source/filelib]
   - {start: 0x1fb840, type: data, name: source/datatbl, linker_entry: false}
@@ -427,7 +427,7 @@ segments:
   - [0x24b270, .rodata, system/thread]
   - [0x24b278, pad, pad_24B278]
   - [0x24b280, .rodata, system/sprite]
-  - [0x24b340, rodata, system/font]
+  - [0x24b340, .rodata, system/font]
   - [0x24b380, .rodata, system/fade]
   - [0x24b390, .rodata, source/camera]
   - [0x24b3b0, .rodata, source/filelib]
@@ -711,7 +711,7 @@ segments:
   - {start: 0x278880, type: .sbss, vram: 0x378930, name: system/ungzip}
   - {start: 0x278880, type: .sbss, vram: 0x37893c, name: system/cdvd}
   - {start: 0x278880, type: .sbss, vram: 0x378944, name: system/thread}
-  - {start: 0x278880, type: sbss, vram: 0x378950, name: system/font}
+  - {start: 0x278880, type: .sbss, vram: 0x378950, name: system/font}
   - {start: 0x278880, type: .sbss, vram: 0x37896c, name: source/camera}
   - {start: 0x278880, type: .sbss, vram: 0x3789a4, name: source/filelib}
   - {start: 0x278880, type: .sbss, vram: 0x3789bc, name: source/mcard}
@@ -848,7 +848,7 @@ segments:
   - {start: 0x278880, type: bss, vram: 0x380e50, name: system/libccs}
   - {start: 0x278880, type: bss, vram: 0x382e60, name: system/libccs2}
   - {start: 0x278880, type: .bss, vram: 0x382f60, name: system/libhit}
-  - {start: 0x278880, type: bss, vram: 0x383c60, name: system/font}
+  - {start: 0x278880, type: .bss, vram: 0x383c60, name: system/font}
   - {start: 0x278880, type: .bss, vram: 0x383ce0, name: source/camera}
   - {start: 0x278880, type: .bss, vram: 0x383ec0, name: source/filelib}
   - {start: 0x278880, type: .bss, vram: 0x387000, name: source/mcard}
