@@ -251,7 +251,32 @@ static void sdec2str(int clm, long num, char* str, int f)
         str[0] = s;
     }
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/font", Init__7ccKanjiFii);
+void ccKanji::Init(int l, int m)
+{
+    int stw;
+    int sth;
+
+    SetPrim(m, 0);
+    kt = 0;
+    CopyTex(fontTex);
+    if (l > 3) {
+        l = 3;
+    }
+    tex0.TW = 7;
+    tex0.TH = l + 4;
+    tex0.TBW = tex0.TBW >> 1;
+    stw = 1 << tex0.TW;
+    sth = 1 << tex0.TH;
+    bltGrp = new ccBltGrp;
+    biT = new ccBltData(0, tex0.PSM, stw, sth);
+    bltGrp->AddBltInfo(biT);
+    bltGrp->SetBuffAdrs(tex0.TBP0);
+    texAdrsIndex = 0;
+    texAdrs[0] = (u_long128*)ccMalloc(biT->dataSize * 16);
+    texAdrs[1] = (u_long128*)ccMalloc(biT->dataSize * 16);
+    biT->SetDataAdrs(texAdrs[texAdrsIndex]);
+    ctrl |= 0x10;
+}
 ccKanji::~ccKanji()
 {
     ccFree(texAdrs[1]);
