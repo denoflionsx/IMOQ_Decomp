@@ -1,3 +1,4 @@
+#include "include_asm.h"
 #include "eetypes.h"
 #include "source/area.h"
 #include "source/ccSaveData.h"
@@ -69,6 +70,7 @@ LIGHT_INFO eventarea03Light[1] = {
     { 0, "LGT_se2_1lig1" },
 };
 
+#ifdef NON_MATCHING
 EVENTAREA03::EVENTAREA03()
 {
     int i;
@@ -140,6 +142,12 @@ EVENTAREA03::EVENTAREA03()
     float tpos[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
     worldman->SetStartPos(tpos);
 }
+#else
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/area03", lit946_5D1E30);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/area03", lit947_5D1E40);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/area03", lit978_5D1E50);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/area03", __ct__11EVENTAREA03Fv);
+#endif
 
 EVENTAREA03::~EVENTAREA03()
 {

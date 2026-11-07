@@ -1,16 +1,32 @@
 #!/usr/bin/env python3
 """Run MWCC with its compiler context and mwccgap assembly fallbacks."""
 import argparse
-import hashlib
-from pathlib import Path
+import re
+import struct
 import subprocess
 import sys
 import tempfile
+from io import StringIO
+from pathlib import Path
 
-from elf_patcher import CROSS, fix
+from tools.setup import COMPILER_HASH, file_matches
+from .elf_patcher import CROSS, fix, make_undefined, objcopy, read_elf, read_symbol_names, rename_sections, restore_alignment, symbols
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'mwccgap'))
-from mwccgap import mwccgap
+
+def source_lines(path, dependencies):
+    """Expand included implementations for mwccgap, retaining source paths and line numbers."""
+    dependencies.add(path)
+    for number, line in enumerate(path.read_text().splitlines(keepends=True), 1):
+        include = re.fullmatch(r'\s*#include\s+"([^"]+\.(?:c|cpp))"\s*', line, re.I)
+        if include:
+            child = path.parent / include.group(1)
+            if not child.is_file():
+                child = Path('src', include.group(1))
+            yield f'#line 1 "{child.as_posix()}"\n'
+            yield from source_lines(child, dependencies)
+            yield f'#line {number + 1} "{path.as_posix()}"\n'
+        else:
+            yield line
 
 
 def main():
@@ -22,10 +38,11 @@ def main():
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--raw', required=True, type=Path)
     parser.add_argument('--asm-output', type=Path, help='mwccgap object for a partially decompiled unit')
+    parser.add_argument('--symbol-names', type=Path, action='append', default=[])
     parser.add_argument('flags', nargs=argparse.REMAINDER)
     args = parser.parse_args()
     args.source = args.source.resolve().relative_to(Path.cwd())
-    if hashlib.sha256(Path(args.compiler).read_bytes()).hexdigest() != '488675890770ef9940a0db12ae2181e729bad55bccd8991e0d370754e4a021b8':
+    if not file_matches(Path(args.compiler), COMPILER_HASH):
         parser.exit(1, 'MWCC 3.0.1 checksum mismatch; run tools/setup.py\n')
     flags = args.flags[1:] if args.flags[:1] == ['--'] else args.flags
     for output in (args.raw, args.output, args.asm_output):
@@ -52,27 +69,125 @@ def main():
             args.output.write_bytes(diagnostic)
         return data
 
+    dependencies = set()
     if args.asm_output:
-        # Retain the context TU for both mwccgap compiler passes.
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'mwccgap'))
+        from mwccgap import mwccgap
+
         class Compiler(mwccgap.Compiler):
             def compile_file(self, source):
                 return compile_file(source)
 
         mwccgap.Compiler = Compiler
+        undefined = set()
+        alignment = {}
+        imported_data = {}
+
+        class Assembler(mwccgap.Assembler):
+            def assemble_file(self, source):
+                data = super().assemble_file(source)
+                elf = read_elf(data)
+                sections = {index: '.rodata' for index, section in enumerate(elf.iter_sections())
+                            if section.name in ('.data', '.bss') and section['sh_size']}
+                jump_entries = {}
+                for section in elf.iter_sections():
+                    if section['sh_type'] != 'SHT_REL' or elf.get_section(section['sh_info']).name != '.rodata':
+                        continue
+                    table = elf.get_section(section['sh_link'])
+                    for relocation in section.iter_relocations():
+                        target = table.get_symbol(relocation['r_info_sym'])['st_shndx']
+                        if isinstance(target, int) and elf.get_section(target).name == '.text':
+                            jump_entries.setdefault(section['sh_info'], set()).add(relocation['r_offset'])
+                for _, symbol in symbols(elf):
+                    index = symbol['st_shndx']
+                    if index == 'SHN_UNDEF':
+                        undefined.add(symbol.name)
+                    elif isinstance(index, int) and elf.get_section(index).name in ('.rodata', '.data', '.bss'):
+                        section = elf.get_section(index)
+                        jump_table = any(symbol['st_value'] <= offset < symbol['st_value'] + symbol['st_size']
+                                         for offset in jump_entries.get(index, ()))
+                        minimum = 16 if jump_table else 8
+                        alignment[symbol.name] = minimum if section.name == '.rodata' else max(minimum, section['sh_addralign'])
+                        if index in sections:
+                            imported_data[symbol.name] = (section.name, section['sh_type'], section['sh_flags'])
+                if sections:
+                    data = bytearray(data)
+                    # Supply zero bytes while mwccgap transplants a NOBITS initializer pool.
+                    for index in sections:
+                        section = elf.get_section(index)
+                        if section['sh_type'] == 'SHT_NOBITS':
+                            offset = elf['e_shoff'] + index * elf['e_shentsize']
+                            struct.pack_into('<I', data, offset + 4, 1)  # SHT_PROGBITS
+                            struct.pack_into('<I', data, offset + 16, len(data))
+                            data += bytes(section['sh_size'])
+                    sections.update({index: '.rel.rodata' for index, section in enumerate(elf.iter_sections())
+                                     if section['sh_type'] == 'SHT_REL' and section['sh_info'] in sections})
+                    rename_sections(data, sections)
+                return bytes(data)
+
+        mwccgap.Assembler = Assembler
+        preprocess = mwccgap.Preprocessor.preprocess_s_file
+
+        def preprocess_assembly(function, file):
+            # Upstream skips these annotations only outside rodata.
+            lines = []
+            for line in file:
+                if re.fullmatch(r'\s*(?:nonmatching .*|/\*.*\*/)\s*', line):
+                    continue
+                space = re.search(r'\.space\s+(\S+)', line)
+                lines.append('/* BSS */ .byte 0\n' * int(space[1], 0) if space else
+                             re.sub(r'\.section \.(?:data|bss)', '.section .rodata', line))
+            return preprocess(function, StringIO(''.join(lines)))
+
+        mwccgap.Preprocessor.preprocess_s_file = staticmethod(preprocess_assembly)
+        preprocess_source = mwccgap.Preprocessor.preprocess_c_file
+
+        def preprocess_unit(self, file):
+            lines, includes = preprocess_source(self, StringIO(''.join(source_lines(Path(file.name), dependencies))))
+            dependencies.update(path for path, _ in includes)
+            return lines, includes
+
+        mwccgap.Preprocessor.preprocess_c_file = preprocess_unit
         mwccgap.process_c_file(args.source, args.asm_output, as_path=CROSS + 'as',
-                              as_march='r5900', as_mabi='o64', as_flags=['-G0', '-no-pad-sections', '-mno-branch-relocs'],
+                              as_march='r5900', as_mabi='o64', as_flags=['-G0', '-no-pad-sections', '-mno-pdr', '-mno-branch-relocs'],
                               macro_inc_path=Path('include/macro.inc'))
         data = bytearray(args.asm_output.read_bytes())
-        fix(data, args.asm_output.with_suffix('.raw.o').read_bytes())
+        original = args.asm_output.with_suffix('.raw.o').read_bytes()
+        restore_alignment(data, original, alignment)
+        defined = set()
+        for _, symbol in symbols(read_elf(original)):
+            if symbol['st_shndx'] != 'SHN_UNDEF':
+                name = symbol.name.removeprefix(mwccgap.FUNCTION_PREFIX).replace(mwccgap.SYMBOL_DOLLAR, mwccgap.DOLLAR_SIGN)
+                if name.startswith(mwccgap.SYMBOL_AT):
+                    name = '@' + name.removeprefix(mwccgap.SYMBOL_AT)
+                defined.add(name)
+        # Upstream treats every rodata relocation as a local jump-table label.
+        elf = read_elf(data)
+        sections = {}
+        for offset, symbol in symbols(elf):
+            if symbol.name in undefined and symbol.name not in defined:
+                make_undefined(data, offset)
+            if symbol.name in imported_data and isinstance(symbol['st_shndx'], int):
+                sections[symbol['st_shndx']] = imported_data[symbol.name]
+        if sections:
+            for index, (_, kind, flags) in sections.items():
+                offset = elf['e_shoff'] + index * elf['e_shentsize']
+                struct.pack_into('<II', data, offset + 4, 8 if kind == 'SHT_NOBITS' else 1, flags)
+            renamed = {index: name for index, (name, _, _) in sections.items()}
+            renamed.update({index: '.rel' + sections[section['sh_info']][0] for index, section in enumerate(elf.iter_sections())
+                            if section['sh_type'] == 'SHT_REL' and section['sh_info'] in sections})
+            rename_sections(data, renamed)
         args.asm_output.write_bytes(data)
-        with args.source.open() as file:
-            _, includes = mwccgap.Preprocessor().preprocess_c_file(file)
-        dependencies = [str(path) for path, _ in includes]
+        names = read_symbol_names(args.symbol_names)
+        local = {symbol.name for _, symbol in symbols(read_elf(data))
+                 if symbol.name in alignment and names.get(symbol.name, symbol.name).startswith('@')
+                 and symbol['st_shndx'] != 'SHN_UNDEF' and symbol['st_info']['bind'] != 'STB_LOCAL'}
+        if local:
+            objcopy(args.asm_output, [argument for name in sorted(local) for argument in ('--localize-symbol', name)])
     else:
         compile_file(args.source)
-        dependencies = []
-    dependencies += ['include/macro.inc', 'include/gte_macros.inc']
-    Path(str(args.output) + '.d').write_text(str(args.output) + ': ' + ' '.join(dependencies) + '\n')
+    dependencies.update([Path('include/macro.inc'), Path('include/gte_macros.inc')])
+    Path(str(args.output) + '.d').write_text(str(args.output) + ': ' + ' '.join(str(path) for path in sorted(dependencies)) + '\n')
 
 
 if __name__ == '__main__':

@@ -253,6 +253,8 @@ ROOTTOWN04::ROOTTOWN04()
     lensflare = new LENSFLARE(effccs);
 }
 #else
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town04", lit975_5D5530);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town04", lit976_5D5540);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/town04", __ct__10ROOTTOWN04Fv);
 #endif
 
@@ -271,6 +273,7 @@ ROOTTOWN04::~ROOTTOWN04()
     }
 }
 
+#ifdef NON_MATCHING
 void ROOTTOWN04::DrawBG()
 {
     static float v[2];
@@ -328,6 +331,14 @@ void ROOTTOWN04::DrawBG()
     bg2[3]->SetMatrix_PosRotZYX(pos, rot);
     bg2[3]->Draw();
 }
+#else
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town04", lit1267_5D5550);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town04", lit1268_5D5560);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/town04", DrawBG__10ROOTTOWN04Fv);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town04", lit1340_6A7820);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town04", lit1341_6A7838);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town04", lit1342_6A7848);
+#endif
 
 ICONPOS RT04ICONPOS[6] = {
     { 70, 74, 231, 120, -1, -1, -1, -1, 128 }, { 70, 121, 231, 96, -1, -1, -1, -1, 128 }, { 28, 50, 231, 48, -1, -1, -1, -1, 128 },
@@ -600,6 +611,7 @@ void ROOTTOWN04::DrawMap()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/town04", DrawMap__10ROOTTOWN04Fv);
 #endif
 
+#ifdef NON_MATCHING
 void ROOTTOWN04::Draw()
 {
     static signed char init;
@@ -635,3 +647,6 @@ void ROOTTOWN04::Draw()
     }
     worldman->SetActiveLayer(0);
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/town04", Draw__10ROOTTOWN04Fv);
+#endif

@@ -7,8 +7,12 @@ from pathlib import Path
 from urllib.request import urlopen
 
 REFERENCE = 'https://raw.githubusercontent.com/parappadev/parappa2/45694de3b6ed8d8bb0514e27bcaf091198698faf/'
+COMPILER = 'tools/toolchain/mwcps2-3.0.1-020123/mwccps2.exe'
 COMPILER_URL = 'https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0.1-020123.tar.gz'
 COMPILER_HASH = '488675890770ef9940a0db12ae2181e729bad55bccd8991e0d370754e4a021b8'
+LINKER = 'tools/toolchain/mwldps2-2.4-001213/mwldps2.exe'
+LINKER_URL = 'https://github.com/decompme/compilers/releases/download/compilers/mwcps2-2.4-001213.tar.gz'
+LINKER_HASH = '9d161412e67bb96d3b0c6f75b89eb9ebc2b7601215cbd2565c6cb814c40e2737'
 DIFF_URL = 'https://raw.githubusercontent.com/simonlindholm/asm-differ/0dd09af8f8008f1f880327cf0aca3b26d2562ea2/'
 DTK_URL = 'https://raw.githubusercontent.com/encounter/decomp-toolkit/v1.8.4/'
 FILES = [
@@ -50,16 +54,21 @@ def download(url, expected):
 def main():
     if not Path('configure.py').is_file():
         raise SystemExit('Run from the repository root.')
-    compiler_dir = Path('tools/toolchain/mwcps2-3.0.1-020123')
-    compiler = compiler_dir / 'mwccps2.exe'
-    if not file_matches(compiler, COMPILER_HASH):
-        print('Downloading MWCC 3.0.1...')
-        data = download(COMPILER_URL, '72d823d85943c92ca13378e93d56ac1870298ccbfda0ef8a2efb9650692e968c')
-        compiler_dir.mkdir(parents=True, exist_ok=True)
-        with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as archive:
-            archive.extractall(compiler_dir, filter='data')
-        if not file_matches(compiler, COMPILER_HASH):
-            raise ValueError('MWCC executable checksum mismatch')
+    for executable, url, package_hash, expected, label in (
+        (COMPILER, COMPILER_URL,
+         '72d823d85943c92ca13378e93d56ac1870298ccbfda0ef8a2efb9650692e968c', COMPILER_HASH, 'MWCC 3.0.1'),
+        (LINKER, LINKER_URL,
+         '0ebe09436b4163c3a109b0431517281501d2de1bd5a0b049d33057710a943e3e', LINKER_HASH, 'MWLD 2.4'),
+    ):
+        path = Path(executable)
+        if not file_matches(path, expected):
+            print(f'Downloading {label}...')
+            data = download(url, package_hash)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as archive:
+                archive.extractall(path.parent, filter='data')
+            if not file_matches(path, expected):
+                raise ValueError(f'{label} executable checksum mismatch')
     for name, url, expected in FILES:
         path = Path(name)
         if not file_matches(path, expected):

@@ -12,6 +12,9 @@ from pathlib import Path
 from elftools.elf.elffile import ELFFile
 
 CROSS = 'tools/binutils/mips-ps2-decompals-'
+SHT_MWCATS = 0xCA2A82C2
+STB_GLOBAL = 1
+STB_MULTIDEF = 13  # MWCC binding for duplicate inline functions and vtables
 
 
 def read_elf(data):
@@ -27,27 +30,35 @@ def symbols(elf):
                 yield section['sh_offset'] + index * section['sh_entsize'], symbol
 
 
-def fix(data, original=None):
+def restore_alignment(data, original, assembly):
+    """Restore byte alignment for compiler literals and imported assembly data."""
     elf = read_elf(data)
-    compiled = read_elf(original) if original is not None else None
+    compiled = read_elf(original)
     for index, section in enumerate(elf.iter_sections()):
-        if compiled is not None and index < compiled.num_sections():
-            previous = compiled.get_section(index)
-            if previous.name == '.rodata':
-                # mwccgap treats sh_addralign as an exponent instead of a byte count.
-                if section.name != previous.name:
-                    raise ValueError('mwccgap changed section indices; cannot preserve alignment')
-                offset = elf['e_shoff'] + index * elf['e_shentsize']
-                struct.pack_into('<I', data, offset + 32, previous['sh_addralign'])
-        if section['sh_type'] in ('SHT_MIPS_DEBUG', 0xCA2A82C2):  # SHT_MWCATS
+        if index < compiled.num_sections() and compiled.get_section(index).name == '.rodata':
+            if section.name != '.rodata':
+                raise ValueError('mwccgap changed section indices; cannot preserve alignment')
+            offset = elf['e_shoff'] + index * elf['e_shentsize']
+            struct.pack_into('<I', data, offset + 32, compiled.get_section(index)['sh_addralign'])
+    for _, symbol in symbols(elf):
+        index = symbol['st_shndx']
+        if symbol.name in assembly and isinstance(index, int) and elf.get_section(index).name == '.rodata':
+            offset = elf['e_shoff'] + index * elf['e_shentsize']
+            struct.pack_into('<I', data, offset + 32, assembly[symbol.name])
+
+
+def fix(data):
+    """Adapt Metrowerks metadata for GNU tools in comparison copies."""
+    elf = read_elf(data)
+    for index, section in enumerate(elf.iter_sections()):
+        if section['sh_type'] in ('SHT_MIPS_DEBUG', SHT_MWCATS):
             offset = elf['e_shoff'] + index * elf['e_shentsize']
             struct.pack_into('<I', data, offset + 4, 1)  # SHT_PROGBITS
     flags = (elf['e_flags'] & ~0xF000) | 0x2000  # O64 ABI
     struct.pack_into('<I', data, 0x24, flags)
-    # MWCC binding 13 permits duplicate inline functions and vtables.
     for offset, symbol in symbols(elf):
         if symbol['st_info']['bind'] == 'STB_LOPROC':
-            data[offset + 12] = (2 << 4) | (data[offset + 12] & 0xF)
+            data[offset + 12] = (STB_GLOBAL << 4) | (data[offset + 12] & 0xF)
 
 
 def align_literals(data, minimum):
@@ -61,17 +72,25 @@ def align_literals(data, minimum):
                 struct.pack_into('<I', data, offset + 32, minimum)
 
 
-def local_symbols(data, keep, only):
+def local_symbols(data, exported_data):
     """Export local functions and requested static data, excluding literals."""
     names = []
-    exported_data = only - keep
-    for _, symbol in symbols(read_elf(data)):
+    elf = read_elf(data)
+    for _, symbol in symbols(elf):
         if symbol['st_info']['bind'] != 'STB_LOCAL' or symbol['st_shndx'] == 'SHN_UNDEF':
+            continue
+        if isinstance(symbol['st_shndx'], int) and elf.get_section(symbol['st_shndx']).name == '.discard':
             continue
         kind, name = symbol['st_info']['type'], symbol.name
         if kind == 'STT_FUNC' or (kind == 'STT_OBJECT' and name in exported_data and not name.startswith('@')):
             names.append(name)
     return names
+
+
+def make_undefined(data, offset):
+    struct.pack_into('<II', data, offset + 4, 0, 0)  # value, size
+    data[offset + 12] = STB_GLOBAL << 4  # STT_NOTYPE
+    struct.pack_into('<H', data, offset + 14, 0)  # SHN_UNDEF
 
 
 def extern_sections(data, names):
@@ -85,9 +104,7 @@ def extern_sections(data, names):
         if symbol['st_info']['bind'] == 'STB_LOCAL':
             missing.append(symbol.name)
         else:
-            struct.pack_into('<II', data, offset + 4, 0, 0)  # value, size
-            data[offset + 12] = 1 << 4  # STB_GLOBAL, STT_NOTYPE
-            struct.pack_into('<H', data, offset + 14, 0)  # SHN_UNDEF
+            make_undefined(data, offset)
     if missing:
         raise ValueError(f'cannot discard sections defining file-local symbols: {missing}')
     return sorted(set(targets.values()))
@@ -97,7 +114,10 @@ def dropped_rodata(elf, functions, keep):
     """Literal sections referenced only by discarded inline functions."""
     users = {}
     for section in elf.iter_sections():
-        if section['sh_type'] != 'SHT_REL' or elf.get_section(section['sh_info']).name != '.text':
+        if section['sh_type'] != 'SHT_REL':
+            continue
+        source = elf.get_section(section['sh_info'])
+        if not source['sh_flags'] & 2 or source.name in ('.ctor', '.discard'):
             continue
         symtab = elf.get_section(section['sh_link'])
         for relocation in section.iter_relocations():
@@ -107,31 +127,166 @@ def dropped_rodata(elf, functions, keep):
     return {index for index, names in users.items() if None not in names and names.isdisjoint(keep)}
 
 
-def name_text_sections(data, keep):
-    """Name function sections for the linker; mark unused inline literals for discard."""
+def bind_literals(data, literals):
+    """Resolve fallback labels to unique, live compiler literals in the same TU."""
     elf = read_elf(data)
     sections = list(elf.iter_sections())
-    functions = {symbol['st_shndx']: symbol.name for _, symbol in symbols(elf)
-                 if symbol['st_info']['type'] == 'STT_FUNC' and symbol['st_value'] == 0}
-    dropped = dropped_rodata(elf, functions, keep)
-    renamed = {}
-    for index, section in enumerate(sections):
-        if section.name == '.text' and index in functions:
-            # Template punctuation is not valid in a linker script.
-            renamed[index] = '.text.' + re.sub(r'[^A-Za-z0-9_.$]', '_', functions[index])
-        elif index in dropped:
-            renamed[index] = '.rodata.dropped'
-    for index, section in enumerate(sections):
-        if section['sh_type'] == 'SHT_REL' and section['sh_info'] in renamed:
-            renamed[index] = '.rel' + renamed[section['sh_info']]
+    references, used, relocated = set(), set(), set()
+    for section in sections:
+        if section['sh_type'] != 'SHT_REL':
+            continue
+        source = sections[section['sh_info']]
+        if source.name == '.rodata':
+            relocated.add(section['sh_info'])
+        if not source['sh_flags'] & 2 or source.name in ('.discard', '.ctor'):
+            continue
+        table = elf.get_section(section['sh_link'])
+        for relocation in section.iter_relocations():
+            references.add(relocation['r_info_sym'])
+            used.add(table.get_symbol(relocation['r_info_sym'])['st_shndx'])
+    pooled = {}
+    for _, symbol in symbols(elf):
+        index = symbol['st_shndx']
+        if (symbol.name.startswith('@') and index in used and index not in relocated
+                and isinstance(index, int) and sections[index].name == '.rodata' and symbol['st_value'] == 0):
+            pooled.setdefault(sections[index].data(), set()).add(index)
+    bound = set()
+    for index, (offset, symbol) in enumerate(symbols(elf)):
+        if index not in references or symbol['st_shndx'] != 'SHN_UNDEF' or symbol.name not in literals:
+            continue
+        value = literals[symbol.name]
+        matches = pooled.get(value, [])
+        if len(matches) != 1:
+            raise ValueError(f'{symbol.name}: expected one live compiler literal, found {len(matches)}')
+        struct.pack_into('<II', data, offset + 4, 0, len(value))
+        data[offset + 12] = (STB_GLOBAL << 4) | 1  # STT_OBJECT; objcopy localizes the alias below.
+        struct.pack_into('<H', data, offset + 14, next(iter(matches)))
+        bound.add(symbol.name)
+    return bound
+
+
+def rename_sections(data, renamed):
+    """Rewrite section names by index, appending a new section name table."""
+    elf = read_elf(data)
     table = bytearray(b'\0')
-    for index, section in enumerate(sections):
+    for index, section in enumerate(elf.iter_sections()):
         offset = elf['e_shoff'] + index * elf['e_shentsize']
         struct.pack_into('<I', data, offset, len(table))
         table += renamed.get(index, section.name).encode('latin1') + b'\0'
     offset = elf['e_shoff'] + elf['e_shstrndx'] * elf['e_shentsize']
     struct.pack_into('<II', data, offset + 16, len(data), len(table))
     data += table
+
+
+def function_sections(elf):
+    return {symbol['st_shndx']: symbol.name for _, symbol in symbols(elf)
+            if symbol['st_info']['type'] == 'STT_FUNC' and symbol['st_value'] == 0
+            and isinstance(symbol['st_shndx'], int) and elf.get_section(symbol['st_shndx']).name == '.text'}
+
+
+def discard_unkept(data, keep):
+    """Discard unowned definitions, their unused literals, and catalog entries for the -nodead link."""
+    elf = read_elf(data)
+    sections = list(elf.iter_sections())
+    functions = function_sections(elf)
+    drop = {index for index, name in functions.items() if name not in keep}
+    for _, symbol in symbols(elf):
+        index = symbol['st_shndx']
+        if isinstance(index, int) and sections[index].name == '.vtables' and symbol['st_info']['type'] == 'STT_OBJECT' and symbol.name not in keep:
+            drop.add(index)
+    if not drop:
+        return
+    drop |= dropped_rodata(elf, functions, keep)
+    for section in sections:
+        if section['sh_type'] == 'SHT_REL' and sections[section['sh_info']].name == '.mwcats':
+            symtab = elf.get_section(section['sh_link'])
+            if {symtab.get_symbol(r['r_info_sym'])['st_shndx'] for r in section.iter_relocations()} & drop:
+                drop.add(section['sh_info'])
+    drop |= {index for index, section in enumerate(sections) if section['sh_type'] == 'SHT_REL' and section['sh_info'] in drop}
+    required = set()
+    for section in sections:
+        if section['sh_type'] != 'SHT_REL' or section['sh_info'] in drop:
+            continue
+        source = sections[section['sh_info']]
+        if not source['sh_flags'] & 2 or source.name == '.ctor':
+            continue
+        required.update(r['r_info_sym'] for r in section.iter_relocations())
+    for index, (offset, symbol) in enumerate(symbols(elf)):
+        if symbol['st_shndx'] in drop and index in required and symbol['st_info']['type'] != 'STT_SECTION':
+            if symbol['st_info']['bind'] == 'STB_LOCAL':
+                raise ValueError(f'cannot discard referenced file-local function: {symbol.name}')
+            make_undefined(data, offset)
+    rename_sections(data, {index: '.rel.discard' if sections[index]['sh_type'] == 'SHT_REL' else '.discard' for index in drop})
+
+
+def reorder_functions(data, order):
+    """Move function sections, each with the sections MWCC emits after it, into the given order."""
+    elf = read_elf(data)
+    count = elf.num_sections()
+    functions = {name: index for index, name in function_sections(elf).items()}
+    missing = set(order) - functions.keys()
+    if missing:
+        raise ValueError(f'function order names missing definitions: {sorted(missing)}')
+    wanted = [functions[name] for name in order]
+    if wanted == sorted(wanted):
+        return
+    groups, current = {}, None
+    for index in range(1, count):
+        if index in functions.values():
+            current = index
+        if current is not None:
+            groups.setdefault(current, []).append(index)
+    first = min(wanted)
+    last = max(groups[index][-1] for index in wanted)
+    others = [start for start in sorted(groups) if first < start < last and start not in wanted]
+    moved = [index for start in wanted + others for index in groups[start]]
+    if sorted(moved) != list(range(first, last + 1)):
+        raise ValueError('reordered functions are not contiguous in the object')
+    order_map = list(range(count))
+    order_map[first:last + 1] = moved
+    new_index = {old: new for new, old in enumerate(order_map)}
+    shoff, size = elf['e_shoff'], elf['e_shentsize']
+    headers = [bytes(data[shoff + i * size:shoff + (i + 1) * size]) for i in range(count)]
+    for new, old in enumerate(order_map):
+        header = bytearray(headers[old])
+        sh_type, = struct.unpack_from('<I', header, 4)
+        link, info = struct.unpack_from('<II', header, 24)
+        struct.pack_into('<II', header, 24, new_index[link] if link else 0, new_index[info] if sh_type == 9 else info)
+        data[shoff + new * size:shoff + (new + 1) * size] = header
+    for offset, _ in symbols(elf):
+        shndx, = struct.unpack_from('<H', data, offset + 14)
+        if 0 < shndx < 0xFF00:
+            struct.pack_into('<H', data, offset + 14, new_index[shndx])
+    struct.pack_into('<H', data, 0x32, new_index[elf['e_shstrndx']])
+
+
+def restore_multidef(data, names):
+    """GNU objcopy demotes binding 13 to local; restore it."""
+    for offset, symbol in symbols(read_elf(data)):
+        if symbol.name in names and symbol['st_shndx'] != 'SHN_UNDEF' and symbol['st_info']['type'] != 'STT_SECTION':
+            data[offset + 12] = (STB_MULTIDEF << 4) | (data[offset + 12] & 0xF)
+
+
+def objcopy(path, arguments, renames=None, multidefs=()):
+    """Run GNU objcopy without losing Metrowerks duplicate-definition bindings."""
+    names = {symbol.name for _, symbol in symbols(read_elf(path.read_bytes()))
+             if symbol['st_shndx'] != 'SHN_UNDEF'
+             and (symbol['st_info']['bind'] == 'STB_LOPROC' or symbol.name in multidefs)}
+    if renames:
+        names = {renames.get(name, name) for name in names}
+    subprocess.run([CROSS + 'objcopy', *arguments, str(path)], check=True)
+    if names:
+        data = bytearray(path.read_bytes())
+        restore_multidef(data, names)
+        path.write_bytes(data)
+
+
+def rename_symbols(path, names):
+    if names:
+        with tempfile.NamedTemporaryFile('w') as file:
+            file.writelines(f'{old} {new}\n' for old, new in sorted(names.items()))
+            file.flush()
+            objcopy(path, [f'--redefine-syms={file.name}'], names)
 
 
 def read_symbol_names(tables):
@@ -143,17 +298,13 @@ def read_symbol_names(tables):
     return names
 
 
-def restore_names(obj, names):
+def restore_names(path, names):
     """Undo assembler-safe spelling for stock objdiff; preserve ambiguous locals."""
-    present = {symbol.name for _, symbol in symbols(read_elf(Path(obj).read_bytes()))}
+    present = {symbol.name for _, symbol in symbols(read_elf(path.read_bytes()))}
     pairs = {safe: names[safe] for safe in present if safe in names and ' ' not in names[safe]}
     counts = Counter(pairs.values())
     pairs = {safe: real for safe, real in pairs.items() if counts[real] == 1 and real not in present}
-    if pairs:
-        with tempfile.NamedTemporaryFile('w') as file:
-            file.writelines(f'{safe} {real}\n' for safe, real in sorted(pairs.items()))
-            file.flush()
-            subprocess.run([CROSS + 'objcopy', f'--redefine-syms={file.name}', obj], check=True)
+    rename_symbols(path, pairs)
 
 
 def main():
@@ -161,30 +312,28 @@ def main():
     parser.add_argument('--globalize-names', type=Path, required=True)
     parser.add_argument('--keep-local-names', type=Path, required=True)
     parser.add_argument('--extern-section', action='append', default=[])
-    parser.add_argument('--keep-funcs', type=Path, required=True)
+    parser.add_argument('--keep-symbols', type=Path, required=True)
+    parser.add_argument('--order', type=Path, help='function order for units the layout places out of compiler order')
+    parser.add_argument('--literals', type=Path, help='retail values of shared fallback literals')
     parser.add_argument('source', type=Path)
     parser.add_argument('output', type=Path)
     args = parser.parse_args()
     data = bytearray(args.source.read_bytes())
-    fix(data)
     align_literals(data, 8)
+    if args.order:
+        reorder_functions(data, args.order.read_text().split())
     gone = extern_sections(data, args.extern_section)
-    name_text_sections(data, set(args.keep_funcs.read_text().splitlines()))
+    discard_unkept(data, set(args.keep_symbols.read_text().split()))
+    bound = bind_literals(data, {name: bytes.fromhex(value) for name, value in
+                               (line.split() for line in args.literals.read_text().splitlines())}) if args.literals else set()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_bytes(data)
-    command = [CROSS + 'objcopy']
-    for section in gone:
-        command += ['--remove-section', section, '--remove-section', '.rel' + section]
-    keep = set(args.keep_local_names.read_text().splitlines())
-    only = set(args.globalize_names.read_text().splitlines())
-    names = local_symbols(data, keep, only)
-    with tempfile.NamedTemporaryFile('w') as file:
-        if names:
-            file.write('\n'.join(names) + '\n')
-            file.flush()
-            command.append(f'--globalize-symbols={file.name}')
-        if len(command) > 1:
-            subprocess.run(command + [str(args.output)], check=True)
+    arguments = [argument for name in sorted(bound) for argument in ('--localize-symbol', name)]
+    for section in [*gone, '.discard', '.ctor', '.debug', '.line']:
+        arguments += ['--remove-section', section, '--remove-section', '.rel' + section]
+    exported_data = set(args.globalize_names.read_text().splitlines()) - set(args.keep_local_names.read_text().splitlines())
+    arguments += [argument for name in local_symbols(data, exported_data) for argument in ('--globalize-symbol', name)]
+    objcopy(args.output, arguments)
 
 
 if __name__ == '__main__':
