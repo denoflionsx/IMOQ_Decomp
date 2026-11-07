@@ -346,7 +346,8 @@ segments:
   - {start: auto, type: o, name: src/source/strtbl.cpp, section: .data, linker_section_order: .data}
   - {start: 0x20f220, type: data, name: source/strtblp, linker_entry: false}
   - {start: auto, type: o, name: src/source/strtblp.cpp, section: .data, linker_section_order: .data}
-  - [0x210510, data, source/strmsg]
+  - {start: 0x210510, type: data, name: source/strmsg, linker_entry: false}
+  - {start: auto, type: o, name: src/source/strmsg.cpp, section: .data, linker_section_order: .data}
   - [0x211730, .data, source/loaddisp]
   - [0x211784, pad, pad_211784]
   - [0x211790, .data, source/world_man]
@@ -442,7 +443,8 @@ segments:
   - {start: auto, type: o, name: src/source/strtbl.cpp, section: .rodata, linker_section_order: .rodata}
   - {start: 0x2504c8, type: rodata, name: source/strtblp, linker_entry: false}
   - {start: auto, type: o, name: src/source/strtblp.cpp, section: .rodata, linker_section_order: .rodata}
-  - [0x250cd8, rodata, source/strmsg]
+  - {start: 0x250cd8, type: rodata, name: source/strmsg, linker_entry: false}
+  - {start: auto, type: o, name: src/source/strmsg.cpp, section: .rodata, linker_section_order: .rodata}
   - [0x253e98, .rodata, source/loaddisp]
   - [0x253fb2, pad, pad_253FB2]
   - [0x253fb8, .rodata, source/world_man]
