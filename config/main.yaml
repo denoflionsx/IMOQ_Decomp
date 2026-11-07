@@ -322,7 +322,7 @@ segments:
   - [0x1fac98, data, sdk/malloc_extend_top]
   - [0x1fb0f0, data, sdk/__malloc_lock]
   - [0x1fb100, data, system/libcc3d]
-  - [0x1fb130, data, system/shadow]
+  - [0x1fb130, .data, system/shadow]
   - [0x1fb180, data, system/libccs]
   - [0x1fb190, data, system/libccs2]
   - [0x1fb290, .data, system/libhit]

@@ -385,7 +385,6 @@ static void FillTexBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char 
     pk->xyz1a = 5;
 }
 
-#ifdef NON_MATCHING
 void ccShadowPacket::TransShadowTex(int flag)
 {
     static int zureTbl[10][2] = {
@@ -404,31 +403,29 @@ void ccShadowPacket::TransShadowTex(int flag)
     int zurex;
     int zurey;
     int num;
-    int size;
 
     num = type < 2 ? multi : 1;
     ctrl = shift;
-    size = num * sizeof(BuffTransShdSprite);
-    pk = (BuffTransShdPacket*)layer.packetCtrl.GetWork(size + 0xB0);
+    pk = (BuffTransShdPacket*)zzGetWork(&layer.packetCtrl, num * sizeof(BuffTransShdSprite) + 0xB0);
     if (!pk) {
         return;
     }
-    pk->nextTag = (unsigned int)(((size + 0xBF) >> 4) + 0x1FFFFFFF);
+    pk->nextTag = (unsigned int)(((num * sizeof(BuffTransShdSprite) + 0xBF) >> 4) + 0x1FFFFFFF);
     AddPacketFront(&layer.packetCtrl, (sceDmaTag*)pk, (sceDmaTag*)pk);
     pk->nextTagP[0] = 0;
     pk->nextTagP[1] = 0;
     pk->vif0Tag[0] = 0;
     pk->vif0Tag[1] = 0;
     pk->vif0Tag[2] = 0x13000000;
-    pk->vif0Tag[3] = ((unsigned int)(size + 0x90) >> 4) | 0x51000000;
-    tw = buffTw;
-    h = 1 << buffTh;
+    pk->vif0Tag[3] = ((num * sizeof(BuffTransShdSprite) + 0x90) >> 4) | 0x51000000;
     w = 1 << buffTw;
+    h = 1 << buffTh;
+    tw = buffTw;
     th = buffTh;
     tbw0 = w < 64 ? 1 : w >> 6;
     tbp0 = buffAdrs;
     layer.view->GetScreenClip(spos);
-    pk->f1Tag[0] = (unsigned int)((size + 0x80) >> 4) | (0x8000 | (0x10AB4000UL << 32));
+    pk->f1Tag[0] = ((num * sizeof(BuffTransShdSprite) + 0x80) >> 4) | (0x8000 | (0x10AB4000UL << 32));
     pk->f1Tag[1] = 0xEEEEEEEEEEEEEEEE;
     pk->texflusha = 0x3F;
     pk->texaa = 0x3B;
@@ -439,41 +436,38 @@ void ccShadowPacket::TransShadowTex(int flag)
     pk->alphaa = 0x42;
     pk->rgbaqa = 1;
     pk->texflush = 0;
-    pk->texa = alpha | 0x8000;
+    pk->texa = SCE_GS_SET_TEXA(alpha, 1, 0);
     if (type == 2 || type == 3) {
-        pk->tex0 = (long)tbp0 | ((long)tbw0 << 14) | 0x100000 | ((long)tw << 26) | ((long)th << 30) | ((long)4 << 32);
-        pk->rgbaq = 0x80808080 | (0x3F800000UL << 32);
+        pk->tex0 = SCE_GS_SET_TEX0(tbp0, tbw0, 1, tw, th, 1, 0, 0, 0, 0, 0, 0);
+        pk->rgbaq = SCE_GS_SET_RGBAQ(0x80, 0x80, 0x80, 0x80, 0x3F800000);
     }
     else if (!flag) {
-        pk->tex0 = (long)tbp0 | ((long)tbw0 << 14) | 0x100000 | ((long)tw << 26) | ((long)th << 30) | ((long)4 << 32);
-        pk->rgbaq = (0x8000UL << 16) | (0x3F800000UL << 32);
+        pk->tex0 = SCE_GS_SET_TEX0(tbp0, tbw0, 1, tw, th, 1, 0, 0, 0, 0, 0, 0);
+        pk->rgbaq = SCE_GS_SET_RGBAQ(0, 0, 0, 0x80, 0x3F800000);
     }
     else {
-        pk->tex0 = (long)tbp0 | ((long)tbw0 << 14) | ((long)tw << 26) | ((long)th << 30) | ((long)4 << 32);
-        pk->rgbaq = ((long)alpha << 24) | (0x3F800000UL << 32);
+        pk->tex0 = SCE_GS_SET_TEX0(tbp0, tbw0, 0, tw, th, 1, 0, 0, 0, 0, 0, 0);
+        pk->rgbaq = SCE_GS_SET_RGBAQ(0, 0, 0, alpha, 0x3F800000);
     }
-    pk->tex1 = 0x20;
-    pk->test = 0x30000;
-    pk->zbuf = (long)1 << 32;
+    pk->tex1 = SCE_GS_SET_TEX1(0, 0, 1, 0, 0, 0, 0);
+    pk->test = SCE_GS_SET_TEST(0, 0, 0, 0, 0, 0, 1, 1);
+    pk->zbuf = SCE_GS_SET_ZBUF(0, 0, 1);
     pk->alpha = alphaBlendTbl[0];
     for (i = 0; i < num; i++) {
+        pk->sp[i].clampa = 8;
+        pk->sp[i].uv0a = 3;
+        pk->sp[i].xyz0a = 0xD;
+        pk->sp[i].uv1a = 3;
+        pk->sp[i].xyz1a = 5;
         zurex = zureTbl[i + num * (num - 1) / 2][0] * ctrl >> 4;
         zurey = zureTbl[i + num * (num - 1) / 2][1] * ctrl >> 4;
-        pk->sp[i].clamp = 5;
-        pk->sp[i].clampa = 8;
-        pk->sp[i].uv0 = 0;
-        pk->sp[i].uv0a = 3;
-        pk->sp[i].xyz0 = (spos[0] + zurex) | ((long)(spos[1] + zurex) << 16);
-        pk->sp[i].xyz0a = 0xD;
-        pk->sp[i].uv1 = (w << 4) | ((long)(h << 4) << 16);
-        pk->sp[i].uv1a = 3;
-        pk->sp[i].xyz1 = (spos[2] + zurey) | ((long)(spos[3] + zurey) << 16);
-        pk->sp[i].xyz1a = 5;
+        pk->sp[i].clamp = SCE_GS_SET_CLAMP(1, 1, 0, 0, 0, 0);
+        pk->sp[i].xyz0 = SCE_GS_SET_XYZ(spos[0] + zurex, spos[1] + zurex, 0);
+        pk->sp[i].xyz1 = SCE_GS_SET_XYZ(spos[2] + zurey, spos[3] + zurey, 0);
+        pk->sp[i].uv0 = SCE_GS_SET_UV(0, 0);
+        pk->sp[i].uv1 = SCE_GS_SET_UV(w << 4, h << 4);
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/shadow", TransShadowTex__14ccShadowPacketFi);
-#endif
 void ccShadowPacket::FillShadowBuff(unsigned char alpha)
 {
     fsb_Packet* pk;
