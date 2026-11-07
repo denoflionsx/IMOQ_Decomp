@@ -1,0 +1,136 @@
+#include "include_asm.h"
+#include "source/calc.h"
+#include "source/enemy.h"
+#include "source/enesub.h"
+#include "system/libcc3d.h"
+#include "system/libccs2.h"
+
+class ccEnemyG : public ccEnemy {
+public:
+    /* 0x340 bit 0 */ unsigned short goldFlag : 1;
+    /* 0x340 bit 1 */ unsigned short goldPreHold : 1;
+    /* 0x340 bit 2 */ unsigned short goldDisHold : 2;
+    /* 0x342 */ short goldVolume;
+    /* 0x344 */ short goldType;
+    /* 0x346 */ short goldCnt;
+    /* 0x348 */ short goldParam[4];
+    /* 0x350 */ float goldDirc;
+    /* 0x354 */ float goldRotate;
+    /* 0x358 */ float goldSpeed;
+    /* 0x35C */ float goldAccel;
+    /* 0x360 */ sceVu0FVECTOR goldEscPos;
+    /* 0x370 */ int goldEscCnt;
+    /* 0x374 */ ccEnemyWeaponCtrl* wc;
+    /* 0x378 */ ccEnemyDustCtrl* dc;
+
+    ccEnemyG(ccEntry* ent);
+    unsigned char freeze();
+    void think();
+    void action();
+    void moveEG();
+    void moveEGG();
+    void checkGold();
+    void setActGold(int act);
+    void thinkGold();
+    void moveGold();
+    void actEscapeGold(float spd);
+    void exclusive();
+    void note(ccAnmNote* note);
+}; /* size 0x380 */
+typedef char check_size_ccEnemyG[sizeof(ccEnemyG) == 0x380 ? 1 : -1];
+
+// Retail tables have eight-byte alignment.
+#pragma align(8)
+char egx1AnmTbl[12][30] = {
+    "ANM_egx1atc0", "ANM_egx1atc1", "", "", "", "", "ANM_egx1nut0", "ANM_egx1mov0", "ANM_egx1dmg0", "ANM_egx1dmg1", "ANM_egx1dwn0", "ANM_egx1nut1",
+};
+
+char egn1AnmTbl[12][30] = {
+    "ANM_egn1atc0", "ANM_egn1atc1", "ANM_egn1mag0", "ANM_egn1mag0", "", "", "ANM_egn1nut0", "ANM_egn1mov0", "ANM_egn1dmg0", "ANM_egn1dmg1", "ANM_egn1dwn0", "ANM_egn1nut1",
+};
+
+char egf1AnmTbl[12][30] = {
+    "ANM_egf1atc0", "ANM_egf1atc1", "ANM_egf1mag0", "ANM_egf1mag0", "", "", "ANM_egf1nut0", "ANM_egf1mov0", "ANM_egf1dmg0", "ANM_egf1dmg1", "ANM_egf1dwn0", "ANM_egf1nut1",
+};
+
+char egk1AnmTbl[12][30] = {
+    "ANM_egk1atc0", "ANM_egk1atc1", "ANM_egk1mag0", "ANM_egk1mag0", "", "", "ANM_egk1nut0", "ANM_egk1mov0", "ANM_egk1dmg0", "ANM_egk1dmg1", "ANM_egk1dwn0", "ANM_egk1nut1",
+};
+
+char egmfAnmTbl[12][30] = {
+    "ANM_egmfatc0", "ANM_egmfatc1", "ANM_egmfmag0", "ANM_egmfmag0", "", "", "ANM_egmfnut0", "ANM_egmfmov0", "ANM_egmfdmg0", "ANM_egmfdmg1", "ANM_egmfdwn0", "ANM_egmfnut1",
+};
+
+char ego1AnmTbl[12][30] = {
+    "ANM_ego1atc0", "ANM_ego1atc1", "", "", "", "", "ANM_ego1nut0", "ANM_ego1mov0", "ANM_ego1dmg0", "ANM_ego1dmg1", "ANM_ego1dwn0", "",
+};
+
+char egg1AnmTbl[12][30] = {
+    "ANM_egg1atc0", "ANM_egg1atc1", "", "", "ANM_egg1ski0", "", "ANM_egg1nut0", "ANM_egg1mov0", "ANM_egg1dmg0", "ANM_egg1dmg1", "ANM_egg1dwn0", "",
+};
+#pragma align
+
+static ccEnemyWpInfo egx1WpInfo[2] = {
+    { "", "OBJ_dummy06", 0x92, 1.0f, 0.0f, 0, 1, 1, { { 100.0f, -50.0f, -60.0f, 1.0f } } },
+    { "", "OBJ_dummy12", 0x112, 1.0f, 0.0f, 0, 1, 1, { { -70.0f, -50.0f, -10.0f, 1.0f } } },
+};
+
+static ccEnemyWpInfo egn1WpInfo[1] = {
+    { "", "OBJ_egn1swor", 0x1FD6, 0.5f, 0.0f, 1, 16, 4, { { -5.0f, 20.0f, 0.0f, 1.0f }, { 0.0f, 50.0f, 0.0f, 1.0f }, { 5.0f, 60.0f, 0.0f, 1.0f }, { 20.0f, 70.0f, 0.0f, 1.0f } } },
+};
+
+static ccEnemyWpInfo egf1WpInfo[1] = {
+    { "", "OBJ_egf1club", 0x1FD6, 0.5f, 0.0f, 1, 16, 4, { { -5.0f, -20.0f, 0.0f, 1.0f }, { -15.0f, -60.0f, 0.0f, 1.0f }, { -15.0f, -80.0f, 0.0f, 1.0f }, { 0.0f, -100.0f, 0.0f, 1.0f } } },
+};
+
+static ccEnemyWpInfo egk1WpInfo[1] = {
+    { "", "OBJ_egk1swor", 0x1FD6, 0.5f, 0.0f, 1, 16, 4, { { -3.0f, -20.0f, 0.0f, 1.0f }, { -3.0f, -40.0f, 0.0f, 1.0f }, { -3.0f, -70.0f, 0.0f, 1.0f }, { 0.0f, -75.0f, 0.0f, 1.0f } } },
+};
+
+static ccEnemyWpInfo egm1WpInfo[1] = {
+    { "", "OBJ_egmfrrod", 0x1FD6, 0.5f, 0.0f, 1, 16, 4, { { 0.0f, 20.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, -40.0f, 0.0f, 1.0f }, { 7.0f, -75.0f, 0.0f, 1.0f } } },
+};
+
+static ccEnemyWpInfo ego1WpInfo[1] = {
+    { "", "OBJ_hammer", 0x19DE, 1.5f, 0.0f, 2, 16, 4, { { 0.0f, 75.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, -120.0f, 0.0f, 1.0f }, { 0.0f, -235.0f, 0.0f, 1.0f } } },
+};
+
+static ccEnemyWpInfo egg1WpInfo[3] = {
+    { "", "OBJ_t0 l hand", 0x856, 1.5f, 0.0f, 2, 16, 4, { { -170.0f, 0.0f, 0.0f, 1.0f }, { -20.0f, 0.0f, 0.0f, 1.0f }, { 100.0f, 0.0f, 0.0f, 1.0f }, { 160.0f, 0.0f, 0.0f, 1.0f } } },
+    { "", "OBJ_t0 r hand", 0x8D6, 1.5f, 0.0f, 2, 16, 4, { { -170.0f, 0.0f, 0.0f, 1.0f }, { -20.0f, 0.0f, 0.0f, 1.0f }, { 100.0f, 0.0f, 0.0f, 1.0f }, { 160.0f, 0.0f, 0.0f, 1.0f } } },
+    { "", "OBJ_t0 r toe0", 0x1992, 1.0f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, 0.0f, 1.0f } } },
+};
+
+static ccEnemyDustInfo egn1DustInfo[1] = {
+    { 10, 8, 30, 1, 35, 35, 2.0f, 0.0f, { 0.0f, 0.0f, 0.0f, 1.0f } },
+};
+
+static ccEnemyDustInfo ego1DustInfo[3] = {
+    { 0, 8, 20, 1, 19, 20, 3.0f, 10.0f, { 50.0f, -450.0f, 0.0f, 1.0f } },
+    { 7, 6, 30, 0, 0, 30, 2.0f, 5.0f, { -40.0f, -100.0f, 0.0f, 1.0f } },
+    { 7, 6, 30, 0, 30, 60, 2.0f, 5.0f, { 40.0f, -100.0f, 0.0f, 1.0f } },
+};
+
+static ccEnemyDustInfo egg1DustInfo[5] = {
+    { 10, 8, 30, 8, 56, 72, 4.0f, 80.0f, { 0.0f, 0.0f, 0.0f, 1.0f } },
+    { 0, 8, 20, 4, 44, 48, 4.0f, 30.0f, { 0.0f, -480.0f, 0.0f, 1.0f } },
+    { 4, 8, 20, 4, 90, 98, 4.0f, 80.0f, { 0.0f, -280.0f, 0.0f, 1.0f } },
+    { 7, 6, 30, 0, 0, 50, 3.0f, 10.0f, { 70.0f, -180.0f, 0.0f, 1.0f } },
+    { 7, 6, 30, 0, 50, 100, 3.0f, 10.0f, { -70.0f, -180.0f, 0.0f, 1.0f } },
+};
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", ccEntryEnemyG__FP7ccEntry);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", ccDestEnemyG__FP10ccEntryObj);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", __ct__8ccEnemyGFP7ccEntry);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", freeze__8ccEnemyGFv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", think__8ccEnemyGFv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", action__8ccEnemyGFv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", moveEG__8ccEnemyGFv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", moveEGG__8ccEnemyGFv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", checkGold__8ccEnemyGFv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", setActGold__8ccEnemyGFi);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", thinkGold__8ccEnemyGFv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", moveGold__8ccEnemyGFv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", actEscapeGold__8ccEnemyGFf);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", exclusive__8ccEnemyGFv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", note__8ccEnemyGFP9ccAnmNote);
