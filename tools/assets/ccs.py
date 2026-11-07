@@ -4,8 +4,8 @@ A CCS folder holds ccs.json, which lists the file's chunks in order, plus:
 
   textures/<TEX name>.png        indexed image with its palette; mip levels as <name>.mip<n>.png
   palettes/<CLT name>.png        palettes no texture in the file uses, as a 1-pixel-high image
-  models/<MDL name>.bin          Model chunk payloads
-  animations/<ANM name>.bin      Anime chunk payloads (nested chunk streams)
+  models/<MDL name>.json         Model chunks: parts with one line per vertex (see model.py)
+  animations/<ANM name>.json     Anime chunks: object controller tracks and frame chunks (see animation.py)
   other.bin                      remaining chunks, referenced by offset and size
 
 Objects, materials, clumps, and dummy positions are decoded into ccs.json fields; object references
@@ -17,8 +17,11 @@ import math
 import struct
 from pathlib import Path
 
+import animation
+import model
 import png
 from extract import CHUNKS, chunks
+from f32 import f32, f32s
 
 CHUNK_TYPES = {name: kind for kind, name in CHUNKS.items()}
 TAG = 0xCCCC
@@ -57,7 +60,7 @@ def name_bytes(value):
 def floats(raw):
     """Little-endian float32 values, or None when a value would not survive JSON (NaN)."""
     values = struct.unpack(f'<{len(raw) // 4}f', raw)
-    return None if any(math.isnan(v) for v in values) else list(values)
+    return None if any(math.isnan(v) for v in values) else f32s(values)
 
 
 def safe_name(name, used):
@@ -197,7 +200,7 @@ def unpack(data, directory):
             entry['name'] = label(values[0])
         elif kind_word == 0x0200 and len(payload) == 16 and floats(payload[8:12]) is not None:
             material, texture, alpha, extra = struct.unpack('<IIfI', payload)
-            entry.update(material=material, texture=texture, alpha=alpha, extra=extra, name=label(material))
+            entry.update(material=material, texture=texture, alpha=f32(alpha), extra=extra, name=label(material))
         elif kind_word == 0x0900 and len(payload) >= 8 and len(payload) == 8 + struct.unpack_from('<I', payload, 4)[0] * 4:
             clump, count = struct.unpack_from('<II', payload)
             entry.update(clump=clump, nodes=list(struct.unpack_from(f'<{count}I', payload, 8)), name=label(clump))
@@ -208,10 +211,16 @@ def unpack(data, directory):
             entry['position'] = values[:3]
             if kind_word == 0x1400:
                 entry['rotation'] = values[3:]
-        elif kind_word == 0x0800 and payload:
-            entry['data'] = write_file('models', label(struct.unpack_from('<I', payload)[0]) + '.bin', payload)
-        elif kind_word == 0x0700 and payload:
-            entry['data'] = write_file('animations', label(struct.unpack_from('<I', payload)[0]) + '.bin', payload)
+        elif kind_word in (0x0700, 0x0800) and payload:
+            folder, codec = ('models', model) if kind_word == 0x0800 else ('animations', animation)
+            name = label(struct.unpack_from('<I', payload)[0])
+            try:
+                text = codec.dumps(codec.decode(payload))
+                if codec.encode(json.loads(text)) != payload:
+                    raise ValueError('not reproducible')
+                entry['data'] = write_file(folder, name + '.json', text.encode())
+            except (ValueError, struct.error):
+                entry['data'] = write_file(folder, name + '.bin', payload)
         else:
             raw(offset, end)
             continue
@@ -277,7 +286,11 @@ def pack(directory):
             values = entry['position'] + entry.get('rotation', [])
             payload = struct.pack(f'<I{len(values)}f', entry['object'], *values)
         elif kind in (0x0700, 0x0800):
-            payload = (directory / entry['data']).read_bytes()
+            path = directory / entry['data']
+            if path.suffix == '.json':
+                payload = (model if kind == 0x0800 else animation).encode(json.loads(path.read_text()))
+            else:
+                payload = path.read_bytes()
         else:
             raise ValueError(f'{directory}: cannot pack chunk {entry}')
         words = entry.get('words', len(payload) // 4)

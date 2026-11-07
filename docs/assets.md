@@ -24,10 +24,19 @@ rebuild byte for byte. Packing reruns only when a file under `disc/` changes.
 | Disc file | Editable form |
 | --- | --- |
 | `DATA/DATA.BIN` | `DATA/DATA.BIN.json` (categories, files, gzip names and times) and one folder per CCS file under `DATA/DATA.BIN/<category>/` |
-| CCS file | `ccs.json` (chunk list, object names, objects, materials, clumps, dummies), `textures/*.png`, `palettes/*.png`, `models/*.bin`, `animations/*.bin`, `other.bin` |
+| CCS file | `ccs.json` (chunk list, object names, objects, materials, clumps, dummies), `textures/*.png`, `palettes/*.png`, `models/*.json`, `animations/*.json`, `other.bin` |
 | `VOICE*/SPC*.BIN`, `BGM.BIN`, `FOOD*.BIN` | `<bank>.json` and one WAV per line (48 kHz; `BGM` is stereo); `VOICE/seWavTbl.json` maps GCMN's line tables to the files |
 | other `VOICE*` banks | one WAV per bank |
 | `SNDDATA.BIN`, `STREAM`, `PSS`, `MODULES`, `ICON.BIN`, `OUTSIDE.BIN` | copied unchanged |
+
+Models are JSON with one line per vertex, holding the stored integers: position
+(multiply by `scale / 4096`), normal and strip flag (0 closes a triangle), colour, and
+UV in 1/256ths of the texture; skinned parts list weights and joint words instead
+(`tools/assets/model.py`). Animations are JSON: object controllers with position,
+rotation (degrees, applied Z, Y, X), scale, and alpha tracks of `[frame, values...]`
+keys, frame markers, and the other frame chunks as hex (`tools/assets/animation.py`).
+Floats are written in their shortest form that keeps the same float32 bits. All 17,254
+models and 4,091 animations rebuild byte for byte.
 
 Textures are indexed PNGs whose palettes are the texture's CLUT, so edits must keep
 the image indexed. Palette alpha is the PS2 range (0x80 opaque) rescaled to 0–255.
@@ -43,7 +52,11 @@ opens files by path, so moved files still load. `SLUS_202.67` is the retail ELF 
 its `main` section replaced by the built load image, which must keep its size; the
 overlays build as complete files. An unedited build matches `config/image.sha1`.
 A recoloured title logo (`demo/TITLE1.CCS`, `TEX_xgttit00.png`), which changes the
-file's size and so its `datatbl` entry, boots and shows in PCSX2 2.8.2.
+file's size and so its `datatbl` entry, boots and shows in PCSX2 2.8.2. The title
+screen draws its menu and background from textures, not `TITLE1`'s models: changing
+those models' positions, colours, or UVs left the screen unchanged. The first 3D scene
+after New Game is a `STREAM` cutscene, which needs the stream tables regenerated
+before it can be edited.
 
 `tools/assets/pcsx2.ps1` drives PCSX2 for such tests without window focus, which
 keyboard input needs. With PINE enabled, it installs a hook through PINE at
