@@ -72,7 +72,7 @@ public:
     /* 0x00 */ unsigned long nextTag;
     /* 0x08 */ unsigned int nextTagP[2];
     /* 0x10 */ unsigned int vif0Tag[4];
-    /* 0x20 */ unsigned long g0Tag[2];
+    /* 0x20 */ sceGifTag g0Tag;
     /* 0x30 */ unsigned long frame;
     /* 0x38 */ unsigned long framea;
     /* 0x40 */ unsigned long xyoffset;
@@ -331,18 +331,17 @@ static void TransFrameBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned ch
     pk->xyz1a = 5;
 }
 
-static inline void SetFillTag(unsigned long* t, int alpha)
+static inline void SetFillTag(sceGifTag* tag, int alpha)
 {
-    t[1] = 0xEEEEEEEEEEEEEEEE;
+    ((unsigned long*)tag)[1] = 0xEEEEEEEEEEEEEEEE;
     if (alpha == -1) {
-        t[0] = 0x800A | (0x11034000UL << 32);
+        *(unsigned long*)tag = 0x800A | (0x11034000UL << 32);
     }
     else {
-        t[0] = 0x800A | (0x11234000UL << 32);
+        *(unsigned long*)tag = 0x800A | (0x11234000UL << 32);
     }
 }
 
-#ifdef NON_MATCHING
 static void FillTexBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char tw, unsigned char th, unsigned int color, int alpha, unsigned int mask)
 {
     ftb_Packet* pk;
@@ -363,7 +362,7 @@ static void FillTexBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char 
     pk->vif0Tag[3] = 0x5100000B;
     h = 1 << th;
     tbw0 = (short)(1 << tw) < 64 ? 1 : (short)(1 << tw) >> 6;
-    SetFillTag(pk->g0Tag, alpha);
+    SetFillTag(&pk->g0Tag, alpha);
     pk->frame = (long)(tbp0 / 32) | ((long)tbw0 << 16) | ((long)tpsm << 24) | ((unsigned long)mask << 32);
     pk->framea = 0x4D;
     pk->xyoffset = 0;
@@ -385,9 +384,6 @@ static void FillTexBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char 
     pk->xyz1 = ((short)(1 << tw) << 4) | ((long)(h << 4) << 16);
     pk->xyz1a = 5;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/shadow", FillTexBuffer__FP7ccLayerssUcUcUiiUi);
-#endif
 
 #ifdef NON_MATCHING
 void ccShadowPacket::TransShadowTex(int flag)
