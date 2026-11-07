@@ -23,6 +23,7 @@
 #include "system/libcc3d.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
+#include "system/system.h"
 #include "system/thread.h"
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
@@ -44,11 +45,72 @@ public:
 
 class ccAnimateObject {
 public:
+    /* 0x00 */ float m_startFade;
+    /* 0x04 */ float m_endFade;
+    /* 0x08 */ float m_fadeSpd;
+    /* 0x0C */ float m_fadeAccel;
+    /* 0x10 */ int m_fadeFlag;
+    /* 0x20 */ sceVu0FVECTOR m_startScale;
+    /* 0x30 */ sceVu0FVECTOR m_endScale;
+    /* 0x40 */ sceVu0FVECTOR m_scaleSpd;
+    /* 0x50 */ sceVu0FVECTOR m_scaleAccel;
+    /* 0x60 */ int m_scaleFlag;
+    /* 0x70 */ sceVu0FVECTOR m_accel;
+    /* 0x80 */ sceVu0FVECTOR m_startSpeed;
+    /* 0x90 */ sceVu0FVECTOR m_endSpeed;
+    /* 0xA0 */ int m_posFlag;
+    /* 0xA4 */ int m_accelFlag;
+    /* 0xB0 */ sceVu0FVECTOR m_pos;
+    /* 0xC0 */ sceVu0FVECTOR m_dirc;
+    /* 0xD0 */ sceVu0FVECTOR m_offset;
+    /* 0xE0 */ sceVu0FVECTOR m_speed;
+    /* 0xF0 */ sceVu0FVECTOR m_sp;
+    /* 0x100 */ sceVu0FVECTOR m_ep;
+    /* 0x110 */ sceVu0FVECTOR m_scale;
+    /* 0x120 */ float m_transparency;
+
     void SetScaleAnm(float s, float e, float t);
-};
+}; /* size 0x130 */
 
 class ccEffectElement : public ccAnimateObject {
 };
+
+inline short MaxHPOf(ccChar* c)
+{
+    return c->maxHP;
+}
+
+inline short Param0Of(ccChar* c)
+{
+    return c->affectParam[0];
+}
+
+inline ccChar* PersonOf(ccChar* c)
+{
+    return c->affectPerson;
+}
+
+inline void SetForbid(short f, ccMenuCtrl* m)
+{
+    m->forbid = f;
+}
+
+inline void SetFontColor(ccSprite* sp, unsigned long col)
+{
+
+    sp->color[0][0] = (col & 0xFF) | ((col & 0xFF00) << 24);
+    sp->color[0][1] = (sp->color[0][1] & 0xFFFFFFFF00000000) | ((col & 0xFF0000) >> 16);
+}
+
+// Counts a timer down; true when it runs out. The name is ours.
+inline int TimeUp(int* t)
+{
+    if (*t && --*t <= 0) {
+        *t = 0;
+        return 1;
+    }
+    return 0;
+}
 
 class ccJumpData {
 public:
@@ -169,6 +231,16 @@ ccSkillParam* ccGetBossSkillParam(int skillID);
 ccIBossEff* ccGetBossEffAdrs(int id);
 int ccBossEffFlushCreate(float* pos, float size, float h);
 ccEffectElement* effExplode3(float* pos, float* vec, float scale, int type);
+class ccDamUprStr;
+ccDamUprStr* ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
+ccDamUprStr* ccEntryFlyFontNum(int col, int num, float* pos, float sx, float sy, int dy);
+void ccHitMarkDisp(ccChar* v, ccChar* p);
+extern int compulsionGameOver;
+extern "C" void ClearCondition__6ccCharFv(ccChar* c);
+extern "C" void CalcReal__6ccCharFi(ccChar* ch, int n);
+ccEffectElement* effResistantShield(ccChar* ch, int type, int t);
+int ccSkillCheckType(int id);
+int ccCalcTagPos(float (&pos)[4], int (&scr)[4], float* offset);
 void ccThBoss08b_Main(ccTscb* tscb);
 void ccThBoss08c_Main(ccTscb* tscb);
 
@@ -231,7 +303,75 @@ void ccBoss08::Slave()
         seed++;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", Affect__8ccBoss08Fv);
+void ccBoss08::Affect()
+{
+    signed short hp;
+    signed short mhp;
+    signed short p0;
+    ccBoss08Seed* s;
+    int i;
+
+    if (actForbid != 2 && !lockPlayer) {
+        hp = HP;
+        mhp = MaxHPOf(this);
+        p0 = Param0Of(this);
+        switch (affectType) {
+        case 1:
+        case 3:
+            if (!checkPartyAnnihilation() && !compulsionGameOver) {
+                ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
+                ccHitMarkDisp(this, PersonOf(this));
+                hp -= p0;
+                if (hp <= 0) {
+                    hp = 0;
+                    m_pauseCntDownFlag = 1;
+                    s = m_seedTbl;
+                    for (i = 0; i < 8; i++) {
+                        if (!s->CheckExit()) {
+                            s->ChangeAction(14, 2, 4);
+                        }
+                        s++;
+                    }
+                    ChangeAction(14, 2, 4);
+                }
+                else {
+                    if (!m_preFlash) {
+                        m_dmgCount++;
+                    }
+                    if (affectType == 1) {
+                        ChangeAction((unsigned char)((ccSys->count & 1) ? 1 : 2), 0, 4);
+                    }
+                }
+                HP = hp;
+            }
+            break;
+        case 7:
+        case 9:
+            ccEntryFlyFontNum(20, p0, pos, 1.4f, 1.5f, -20);
+            hp += p0;
+            if (hp > mhp) {
+                hp = mhp;
+            }
+            HP = hp;
+            break;
+        case 13:
+            break;
+        case 5:
+            stop = 1;
+            break;
+        case 6:
+            stop = 0;
+            break;
+        case 2:
+        case 4:
+        case 8:
+        case 10:
+        case 20:
+        case 0:
+            break;
+        }
+    }
+}
 void ccBoss08::Think()
 {
     switch (actNum) {
@@ -296,7 +436,43 @@ void ccBoss08::SendMessage(ccBoss08Seed* seedPtr, int msg)
         break;
     }
 }
+#ifdef NON_MATCHING
+// Retail reuses the case-1 constant for index = 1 and increments index before the store.
+int ccBoss08::ExecPatternIndex(int* _patTbl, int _index)
+{
+    int index;
+    int pattern;
+
+    index = _index;
+    pattern = _patTbl[index++];
+    moveSpd = 0.0f;
+    ZERO_VECTOR(moveVector);
+    if (pattern == -1) {
+        pattern = _patTbl[0];
+        index = 1;
+    }
+    patNum = pattern;
+    switch (pattern) {
+    case 15:
+        m_entrySeedNum = _patTbl[index++];
+        ChangeAction(21, 3, 4);
+        break;
+    case 14:
+        m_pauseCntDownFlag = 1;
+        ChangeAction(20, 3, 4);
+        break;
+    case 1:
+        ChangeAction(6, 3, 4);
+        break;
+    default:
+        index = ccBoss::ExecPatternIndex(_patTbl, _index);
+        break;
+    }
+    return index;
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", ExecPatternIndex__8ccBoss08FPii);
+#endif
 void ccBoss08::SetPatternMode(int m)
 {
     int* tbl = 0;
@@ -310,8 +486,59 @@ void ccBoss08::SetPatternMode(int m)
     m_patMode = m;
     patIndex = ExecPatternIndex(tbl, 0);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", OnMagicCamera__8ccBoss08FPfPfPfi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", OnThinkNeutral__8ccBoss08Fv);
+void ccBoss08::OnMagicCamera(float* vp, float* d, float* offset, int id)
+{
+    sceVu0FMATRIX mat;
+    sceVu0FVECTOR cp;
+    sceVu0FVECTOR op;
+    sceVu0FVECTOR vpP;
+    sceVu0FVECTOR cpP;
+
+    sceVu0UnitMatrix(mat);
+    sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+    sceVu0RotMatrixX(mat, mat, d[0]);
+    sceVu0RotMatrixY(mat, mat, d[1]);
+    sceVu0RotMatrixZ(mat, mat, d[2]);
+    sceVu0ApplyMatrix(op, mat, offset);
+    ccTransPosW2P(vpP, vp);
+    sceVu0AddVector(cpP, op, vpP);
+    ccTransPosP2W(cp, cpP);
+    if (id == 3) {
+        changeCamera(3);
+        cameraSetPos(cp, 3);
+        cameraSetView(vp, 3);
+        return;
+    }
+    if (bossCam && id == 2) {
+        bossCam->SetMode(5, 0.0f, 0, 0);
+        bossCam->SetFreeCamPosView(cp, vp);
+    }
+}
+void ccBoss08::OnThinkNeutral()
+{
+    moveSpd = 0.0f;
+    ZERO_VECTOR(moveVector);
+    if (m_stopTime > 0) {
+        if (m_stopCounter++ <= m_stopTime) {
+            return;
+        }
+        m_stopTime = 0;
+    }
+    else if (m_stopTime == -1) {
+        return;
+    }
+    else if (m_stopTime == -2) {
+        if (skillID) {
+            return;
+        }
+        m_stopTime = 0;
+    }
+    targetChar = SelectTarget(0, 999999.0f);
+    if (ccCheckTarget(targetChar)) {
+        CalcTargetInfo();
+        ChangeNextPattern();
+    }
+}
 void ccBoss08::ChangeNextPattern()
 {
     m_pauseCntDownFlag = 0;
@@ -424,8 +651,123 @@ ccBoss08Seed::~ccBoss08Seed()
     delete anm;
     anm = 0;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", Affect__12ccBoss08SeedFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", Main__12ccBoss08SeedFv);
+void ccBoss08Seed::Affect()
+{
+    signed short hp;
+    signed short mhp;
+    signed short p0;
+    ccEffectElement* eff;
+    sceVu0FVECTOR s;
+
+    if (affectType == 21 || (actForbid != 2 && !lockPlayer)) {
+        hp = HP;
+        mhp = MaxHPOf(this);
+        p0 = Param0Of(this);
+        switch (affectType) {
+        case 1:
+        case 3:
+            ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
+            if (p0 >= 0) {
+                ccHitMarkDisp(this, PersonOf(this));
+                if (cheatHP) {
+                    hp -= p0 / 10;
+                    if (hp < mhp / 2) {
+                        hp = mhp / 2;
+                    }
+                }
+                else {
+                    hp -= p0;
+                }
+                if (hp <= 0) {
+                    hp = 0;
+                    ClearCondition__6ccCharFv(this);
+                    ChangeAction(14, 2, 4);
+                }
+                else if (affectType == 1) {
+                    ChangeAction((unsigned char)((ccSys->count & 1) ? 1 : 2), 0, 4);
+                }
+                HP = hp;
+            }
+            if (ccSkillCheckType(affectParam[1]) == 1) {
+                eff = effResistantShield(this, 1, -1);
+                if (eff) {
+                    sceVu0CopyVector(s, eff->m_scale);
+                    s[0] *= 0.25f;
+                    sceVu0CopyVector(eff->m_scale, s);
+                    sceVu0CopyVector(s, eff->m_offset);
+                    s[2] -= 100.0f;
+                    sceVu0CopyVector(eff->m_offset, s);
+                }
+            }
+            break;
+        default:
+            ccBoss::Affect();
+            break;
+        }
+    }
+}
+void ccBoss08Seed::Main()
+{
+    int i;
+    ccChar* ch;
+
+    if (!exit) {
+        CalcReal__6ccCharFi(this, 0);
+        CalcTargetInfo();
+        ccTransPosW2P(centerPosP, centerPos);
+        centerDist = ccGetDist(posP, centerPosP);
+        centerDirc = ccGetDirc(posP, centerPosP);
+        if (lockPlayer) {
+            for (i = 0; i < 3; i++) {
+                ch = ccPartyManager.memberChar[i];
+                if (ccCheckTarget(ch)) {
+                    ch->EntryAffect(this, 5, 0, 0, 0);
+                }
+            }
+            if ((bReserveForbidMenu == 1 ? 1 : 0) && !ccMenu->forbid && ccMenu->CheckMenuType() == -1) {
+                SetForbid(1, ccMenu);
+                if (bReserveForbidChatExcept) {
+                    ccMenu->forbidChatExcept = 1;
+                }
+                bReserveForbidMenu = 0;
+                bReserveForbidChatExcept = 0;
+            }
+        }
+        else if ((bReserveForbidMenu == -1 ? 1 : 0) && ccMenu->CheckMenuType() == -1) {
+            ccMenu->forbid = 0;
+            ccMenu->forbidChatExcept = 0;
+            bReserveForbidMenu = 0;
+            bReserveForbidChatExcept = 0;
+        }
+        if (stop) {
+            stopCount++;
+            if (stopCount > 60) {
+                stopCount = 0;
+                stop = 0;
+            }
+            moveSpd = 0.0f;
+        }
+        else {
+            stopCount = 0;
+        }
+        Think();
+        Action();
+        Move();
+        if (bossCam && bossCamSW) {
+            bossCam->CamMain();
+        }
+        if (stageSW) {
+            DrawStageEffect();
+        }
+        if (drawSW) {
+            PreDrawAnm();
+            Draw();
+        }
+        DrawAfterImages();
+        Slave();
+        condition.hold = 0;
+    }
+}
 void ccBoss08Seed::PreDrawAnm()
 {
     sceVu0FVECTOR s;
@@ -470,7 +812,48 @@ void ccBoss08Seed::OnExit()
     }
     m_gpCharge = 0;
 }
+#ifdef NON_MATCHING
+// Retail loads font before the color table entry.
+void ccBoss08Seed::OnThinkCountDown()
+{
+    ccBoss08* boss = (ccBoss08*)master;
+    sceVu0FVECTOR p;
+    sceVu0FVECTOR offset;
+    int fp[4];
+
+    ZERO_VECTOR(offset);
+    sceVu0CopyVector(p, pos);
+    offset[2] += 100.0f;
+    if (ccCalcTagPos(p, fp, offset)) {
+        font->SetType(1);
+        SetFontColor(font, ccSpriteColorTable[7]);
+        font->SetPos(fp[0], fp[1]);
+        font->ctrl |= 0x10;
+        font->MakeSignedNum(2, (long)((m_expCount + 29) / 30.0f));
+    }
+    if (!boss->m_pauseCntDownFlag) {
+        if (m_expCount-- <= 0) {
+            Order(5);
+            return;
+        }
+        if (TimeUp(&m_blinkTime)) {
+            sceVu0FVECTOR p;
+            int blinkInterval;
+
+            sceVu0CopyVector(p, pos);
+            p[2] += 50.0f;
+            EntryAfterImageAnm(anm, p, dirc, &m_eai);
+            blinkInterval = m_expCount * 30 / 150;
+            if (blinkInterval < 10) {
+                blinkInterval = 10;
+            }
+            m_blinkTime = blinkInterval;
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", OnThinkCountDown__12ccBoss08SeedFv);
+#endif
 #ifdef NON_MATCHING
 // The effect-create and SetScaleAnm calls load their last float argument first.
 void ccBoss08Seed::OnThinkFire()
