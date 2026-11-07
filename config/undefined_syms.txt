@@ -1,3 +1,2 @@
-// Linker-defined constants: system.cpp's stack size and the heap end.
+// Linker-defined constants: system.cpp's stack size. The heap end, _end, is defined by the linker script.
 _stack_size = 0x00008000; // absolute:True
-_end = 0x00730600; // absolute:True
