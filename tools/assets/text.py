@@ -25,8 +25,9 @@ Board units (bbsmsg, bbsmsgP in TOPPAGE) hold message-board posts (ccBBSMsgList:
 and body like a mail's) and threads (ccBBSThreadList: a title, the index of the thread's first post, and its
 post count).
 
-String units (menumsg in the executable, spcchat in GCMN) hold arrays of strings and single strings: menu
-labels and help, and party members' chat. A string with embedded NULs is a list of its lines. Objects small
+String units (menumsg in the executable; spcchat and rtownnpc in GCMN) hold arrays of strings and single
+strings: menu labels and help, party members' chat, and the town players' speech bubbles. rtownnpc's chat tables
+are static and sit among its other data; only they are generated. A string with embedded NULs is a list of its lines. Objects small
 enough for the small data section land there, as the compiler places them; the JSON lists every object in source
 order, recovered by taking next whichever object first uses the next string in the retail layout.
 
@@ -79,8 +80,8 @@ class StringUnit:
     two-dimensional arrays and scalars the single strings."""
     kind = 'strings'
 
-    def __init__(self, ranges, header, shapes=None, scalars=(), overlay=None):
-        self.ranges, self.header, self.overlay = ranges, header, overlay
+    def __init__(self, ranges, header, shapes=None, scalars=(), overlay=None, static=False):
+        self.ranges, self.header, self.overlay, self.static = ranges, header, overlay, static
         self.shapes, self.scalars = shapes or {}, set(scalars)
 
 
@@ -134,6 +135,10 @@ UNITS = {
             'bullMessages dashForEnemyMessages timidMessages smallDamagedMessages damagedMessages fatalDamagedMessages '
             'attackSmallHitMessages attackHitMessages attackFatalHitMessages reencounterMessages walkingTalkMessages').split()},
         overlay=('DATA/GCMN.PRG', GCMN_BASE)),
+    'rtownnpc': StringUnit(
+        [('rtpcChatTbl', 'rtpc4ChatTbl')],
+        ["// Town players' speech bubbles: general, by shop (weapon, magic, item, elf, record, gate), and conversations."],
+        overlay=('DATA/GCMN.PRG', GCMN_BASE), static=True),
     'bbsmsg': BoardUnit('bbsMsgTbl', 'bbsThreadTbl', ('DATA/TOPPAGE.PRG', TOPPAGE_BASE)),
     'bbsmsgP': BoardUnit('bbsMsgTblP', 'bbsThreadTblP', ('DATA/TOPPAGE.PRG', TOPPAGE_BASE)),
 }
@@ -507,18 +512,19 @@ def string_literal(value, where):
 
 def include_strings(unit, name, tables):
     lines = unit.header + [GENERATED, '']
+    storage = 'static ' if unit.static else ''
     for table, value in tables.items():
         where = f'TEXT/{name}.json {table}'
         if isinstance(value, dict) and 'string' in value:
-            lines += [f'char* {table} = {string_literal(value["string"], where)};', '']
+            lines += [f'{storage}char* {table} = {string_literal(value["string"], where)};', '']
             continue
         if table in unit.shapes:
             rows, columns = unit.shapes[table]
-            lines.append(f'char* {table}[{rows}][{columns}] = {{')
+            lines.append(f'{storage}char* {table}[{rows}][{columns}] = {{')
             for row in value:
                 lines.append('    { ' + ', '.join(string_literal(v, where) for v in row) + ' },')
         else:
-            lines.append(f'char* {table}[{len(value)}] = {{')
+            lines.append(f'{storage}char* {table}[{len(value)}] = {{')
             lines += [f'    {string_literal(v, where)},' for v in value]
         lines += ['};', '']
     return lines
