@@ -1237,7 +1237,6 @@ void ccBoss01::OnDataDrainAtk()
     SpdDown(0.0f, 5.0f);
 }
 
-#ifdef NON_MATCHING
 void ccBoss01::OnMagicAtk()
 {
     switch (actProccess) {
@@ -1266,38 +1265,42 @@ void ccBoss01::OnMagicAtk()
         if (_g_bossEffManager) {
             _g_bossEffManager->OnCinemaMode(2);
         }
-        actProccess++;
+        ++actProccess;
         break;
     case 1:
         if (actCount++ == 30) {
-            float rot[4];
-            float tp[4];
-            float scale;
-            float range;
+            float d[4];
+            float tpos[4];
+            float v;
+            float genR;
+            float outR;
             int num;
             int life;
+            int id;
             int i;
             ccChar* ch;
 
-            sceVu0CopyVector(tp, targetPos);
-            tp[2] = 1000.0f;
-            ZERO_VECTOR(rot);
-            rot[0] = 1.5707964f;
-            rot[3] = 1.0f;
-            scale = 10.0f;
-            range = 200.0f;
+            sceVu0CopyVector(tpos, targetPos);
+            tpos[2] = 1000.0f;
+            ClearVector(d);
+            d[0] = 1.5707964f;
+            d[3] = 1.0f;
+            v = 10.0f;
+            genR = 200.0f;
+            outR = 200.0f;
             num = 8;
             life = 100;
             for (i = 0; i < 3; i++) {
                 ch = ccPartyManager.memberChar[i];
-                if (ccCheckTarget(ch) && ch->condition.dead == 0) {
-                    sceVu0CopyVector(tp, ch->pos);
-                    tp[2] = 1000.0f;
-                    m_effForce = ccGetBossEffAdrs(ccBossEffForceGeneratorCreate(tp, rot, scale, range, range, num, life, 8));
+                if (ccCheckTarget(ch) && !ch->condition.dead) {
+                    sceVu0CopyVector(tpos, ch->pos);
+                    tpos[2] = 1000.0f;
+                    id = ccBossEffForceGeneratorCreate(tpos, d, v, genR, outR, num, life, 8);
+                    m_effForce = ccGetBossEffAdrs(id);
                     ccSeOn3D(0xE2, pos);
                 }
             }
-            actProccess++;
+            ++actProccess;
         }
         break;
     case 2:
@@ -1305,44 +1308,49 @@ void ccBoss01::OnMagicAtk()
             ccSeOn3D(0xE3, pos);
         }
         if (!m_effForce->m_bEnabled) {
-            float r[4];
-            float s[4];
-            float p[4];
+            float tdirc[4];
+            float param[4];
+            float tpos[4];
+            int id;
 
-            sceVu0CopyVector(p, targetPos);
-            ZERO_VECTOR(r);
-            r[2] = targetDirc;
-            s[0] = 0.0f;
-            s[1] = 0.33333334f;
-            s[2] = 10.0f;
-            m_effForce = ccGetBossEffAdrs(ccBossEffAutoSamonRingCreate(p, r, s, 35));
+            sceVu0CopyVector(tpos, targetPos);
+            ClearVector(tdirc);
+            tdirc[2] = targetDirc;
+            param[0] = 0.0f;
+            param[1] = 0.33333334f;
+            param[2] = 10.0f;
+            id = ccBossEffAutoSamonRingCreate(tpos, tdirc, param, 35);
+            m_effForce = ccGetBossEffAdrs(id);
             actCount = 0;
-            actProccess++;
+            ++actProccess;
         }
         break;
     case 3:
         if (!m_effForce->m_bEnabled) {
-            int none = 1;
-            int i;
+            int id;
             ccChar* ch;
-            ccLayer* l;
+            int allDead;
+            int i;
 
+            allDead = 1;
             for (i = 0; i < 3; i++) {
                 ch = ccPartyManager.memberChar[i];
-                if (ccCheckTarget(ch) && ch->condition.dead == 0) {
-                    float v[4];
+                if (ccCheckTarget(ch) && !ch->condition.dead) {
+                    float tpos[4];
 
-                    sceVu0CopyVector(v, ch->pos);
-                    m_effIceBreak = ccGetBossEffAdrs(ccBossEffIceBreakCreate(v, 2.0f));
-                    none = 0;
+                    sceVu0CopyVector(tpos, ch->pos);
+                    id = ccBossEffIceBreakCreate(tpos, 2.0f);
+                    m_effIceBreak = ccGetBossEffAdrs(id);
+                    allDead = 0;
                 }
             }
-            if (none) {
-                m_effIceBreak = ccGetBossEffAdrs(ccBossEffIceBreakCreate(targetPos, 2.0f));
+            if (allDead) {
+                id = ccBossEffIceBreakCreate(targetPos, 2.0f);
+                m_effIceBreak = ccGetBossEffAdrs(id);
             }
-            l = new ccLayer(1, sysLayer.view);
-            l->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
-            m_revLayer = l;
+            ccLayer* revLayer = new ccLayer(1, sysLayer.view);
+            revLayer->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+            m_revLayer = revLayer;
             m_br = new ccBufferReverce;
             OffDraw();
             EndStageEffect(m_stageEffId, 0x64000000, 15);
@@ -1381,6 +1389,3 @@ void ccBoss01::OnMagicAtk()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss01", OnMagicAtk__8ccBoss01Fv);
-#endif
