@@ -14,6 +14,7 @@ options:
   build_path: build
   ld_script_path: build/SLUS_202.67.ld
   symbol_addrs_path: [config/main.symbol_addrs.txt, config/undefined_syms.txt]
+  reloc_addrs_path: config/main.reloc_addrs.txt
   undefined_funcs_auto_path: build/undefined_funcs_auto_main.txt
   undefined_syms_auto_path: build/undefined_syms_auto_main.txt
   gp_value: 0x37faf0
@@ -330,7 +331,8 @@ segments:
   - [0x1fb430, data, system/font]
   - [0x1fb6f0, .data, source/camera]
   - [0x1fb700, .data, source/filelib]
-  - [0x1fb840, data, source/datatbl]
+  - {start: 0x1fb840, type: data, name: source/datatbl, linker_entry: false}
+  - {start: auto, type: o, name: src/source/datatbl.cpp, section: .data, linker_section_order: .data}
   - [0x206be0, .data, source/mcard]
   - [0x206d80, .data, source/mother]
   - [0x206f20, data, source/dtmenu]
