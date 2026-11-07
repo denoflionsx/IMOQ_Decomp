@@ -584,7 +584,8 @@ segments:
   - {start: 0x276cb0, type: data, name: source/boss06.vt, linker_section_order: .vtables}
   - {start: 0x276d50, type: data, name: source/boss07.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/source/boss07.cpp, section: .vtables, linker_section_order: .vtables}
-  - {start: 0x276df0, type: data, name: source/boss08.vt, linker_section_order: .vtables}
+  - {start: 0x276df0, type: data, name: source/boss08.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/boss08.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x276f30, type: data, name: source/boss08_b.vt, linker_section_order: .vtables}
   - {start: 0x277070, type: data, name: source/boss08_c.vt, linker_section_order: .vtables}
   - {start: 0x277250, type: data, name: source/kyvia01.vt, linker_section_order: .vtables}
