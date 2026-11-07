@@ -1,5 +1,6 @@
 #define CCCHAR_BOSS_PARAM
 
+#include "cchalt.h"
 #include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"
@@ -601,8 +602,6 @@ void ccBoss08::Think()
         break;
     }
 }
-#ifdef NON_MATCHING
-// Retail has one more nop after the crash store.
 void ccBoss08::PreDrawAnm()
 {
     int blink;
@@ -656,8 +655,7 @@ void ccBoss08::PreDrawAnm()
             ms = 2.5f;
             break;
         default:
-            *(int*)0 = 0; // The game's deliberate crash on an unknown type.
-            return;
+            ccHalt();
             break;
         }
         if (m_scale > ms) {
@@ -673,9 +671,6 @@ void ccBoss08::PreDrawAnm()
     s[3] = 1.0f;
     anm->SetMatrix_PosRotZYXScale(p, dirc, s);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", PreDrawAnm__8ccBoss08Fv);
-#endif
 void ccBoss08::SendMessage(ccBoss08Seed* seedPtr, int msg)
 {
     ccBoss08Seed* s;
