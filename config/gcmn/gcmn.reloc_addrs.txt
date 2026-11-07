@@ -35,3 +35,25 @@ rom:0x244640 reloc:MIPS_NONE symbol:none
 rom:0x297FA8 reloc:MIPS_NONE symbol:none
 rom:0x299128 reloc:MIPS_NONE symbol:none
 rom:0x2B0F08 reloc:MIPS_NONE symbol:none
+// Numbers and string bytes in effect, equipment, voice, enemy, gimmick, and skill tables that read as
+// addresses in spcchat.
+rom:0x1EE45C reloc:MIPS_NONE symbol:none
+rom:0x23F230 reloc:MIPS_NONE symbol:none
+rom:0x23F9D0 reloc:MIPS_NONE symbol:none
+rom:0x23FA60 reloc:MIPS_NONE symbol:none
+rom:0x240790 reloc:MIPS_NONE symbol:none
+rom:0x2407D8 reloc:MIPS_NONE symbol:none
+rom:0x240820 reloc:MIPS_NONE symbol:none
+rom:0x241CF8 reloc:MIPS_NONE symbol:none
+rom:0x243758 reloc:MIPS_NONE symbol:none
+rom:0x243CF8 reloc:MIPS_NONE symbol:none
+rom:0x244298 reloc:MIPS_NONE symbol:none
+rom:0x2444D8 reloc:MIPS_NONE symbol:none
+rom:0x297DE0 reloc:MIPS_NONE symbol:none
+rom:0x299138 reloc:MIPS_NONE symbol:none
+rom:0x2AEBF8 reloc:MIPS_NONE symbol:none
+rom:0x2B1468 reloc:MIPS_NONE symbol:none
+rom:0x2B3CD4 reloc:MIPS_NONE symbol:none
+rom:0x2B44D8 reloc:MIPS_NONE symbol:none
+rom:0x2B45F8 reloc:MIPS_NONE symbol:none
+rom:0x2D70B8 reloc:MIPS_NONE symbol:none
