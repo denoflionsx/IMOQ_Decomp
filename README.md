@@ -7,6 +7,7 @@ load images and their Metrowerks function catalogs match the USA release byte fo
 
 - [Build instructions](docs/build.md)
 - [Decompilation notes](docs/decompilation.md)
+- [Asset formats](docs/assets.md)
 
 The build uses Splat, Ninja, MWCC, EE GCC, mwccgap, and MWLD, with objdiff and asm-differ for code comparisons.
 

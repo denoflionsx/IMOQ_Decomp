@@ -7,7 +7,7 @@ iso/
 .venv/
 build/
 asm/
-assets/
+/assets/
 build.ninja
 .ninja_*
 __pycache__/
