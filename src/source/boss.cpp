@@ -98,12 +98,6 @@ extern ccSkillParam BossSkillTbl[61];
 // A ccChar overload missing from the shared header.
 extern "C" int CalcBattleDamage__6ccCharFP6ccCharP12ccSkillParamfi(ccChar* ch, ccChar* t, ccSkillParam* s, float mag, int h);
 
-// Takes the layer last so it is loaded before the frame's constants. The name is ours.
-inline void SetFrameOf(float x, float y, float w, float h, float cx, float cy, float ax, float ay, ccLayer* l)
-{
-    l->view->SetFrame(x, y, w, h, cx, cy, ax, ay);
-}
-
 void ccThBoss01(ccTscb* tscb);
 void ccThBoss02(ccTscb* tscb);
 void ccThBoss03(ccTscb* tscb);
@@ -138,6 +132,13 @@ void ccSetFileListBoss(int bn)
 {
     ccAddFileListOne(&bossFileList[bn]);
     ccAddFileListOne(&bossEffect);
+}
+
+// FAKEMATCH: defined here because its literals' MWCC float-order state follows
+// the definition point; the original location is unknown. The name is ours.
+inline void SetStageFrame(ccLayer* l)
+{
+    l->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
 }
 
 ccTscb* ccBossEntryStart(int bn)
@@ -281,12 +282,15 @@ void ccBossAfterImageEx::Release()
     memset(&m_eai, 0, sizeof(ENTRYAFTERIMAGE_T));
 }
 
-#ifdef NON_MATCHING
-// Differs only in swapping the shadow packet and ccDrawEnv::active between v0 and a0.
-// The name is ours.
-inline ccShadowPacket* ShadowOf(WORLD_MAN* w)
+// The names are ours.
+inline ccDrawEnv* EnvOf()
 {
-    return w->shadow;
+    return ccDrawEnv::active;
+}
+
+inline void SetShadowPacket(ccShadowPacket* p)
+{
+    EnvOf()->shadowPacket = p;
 }
 
 int ccBossAfterImageEx::Draw()
@@ -358,7 +362,7 @@ int ccBossAfterImageEx::Draw()
         ccDrawEnv::active->SetFogBlend(colorAlpha, color);
     }
     mngr = m_mngr;
-    ccDrawEnv::active->shadowPacket = ShadowOf(worldman);
+    SetShadowPacket(worldman->shadow);
     ccDrawEnv::active->shadowLength = mngr->m_shadowLength;
     ccDrawEnv::active->shadowAlpha = 0;
     anm = &m_anm;
@@ -376,9 +380,6 @@ int ccBossAfterImageEx::Draw()
     eai->transparency = transparency;
     return 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss", Draw__18ccBossAfterImageExFv);
-#endif
 
 ccBoss::ccBoss()
 {
@@ -1129,20 +1130,33 @@ void ccBoss::EntryCmndTarget()
     }
 }
 
-#ifdef NON_MATCHING
-// Differs in register allocation (this and pc swap), re-extending HP, and
-// case-label alignment.
+inline short HPOf(ccChar* c)
+{
+    return c->HP;
+}
+
+inline ccCondition* ConditionOf(ccChar* c)
+{
+    return &c->condition;
+}
+
+inline ccChar* PcRoot()
+{
+    return cmndPcRoot;
+}
+
 ccChar* ccBoss::SelectTarget(int targetType, float radius)
 {
     int pcnum;
     ccChar* pc;
 
-    pc = cmndPcRoot;
-    pcnum = 0;
+    pc = PcRoot();
     {
         ccChar* tt;
 
-        for (tt = pc; tt; tt = tt->cmndLink) {
+        tt = pc;
+        pcnum = 0;
+        for (; tt; tt = tt->cmndLink) {
             pcnum++;
         }
     }
@@ -1196,12 +1210,12 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
         maxChar = 0;
         minChar = 0;
         for (i = 0; i < pcnum; i++) {
-            if (pc->HP <= 0) {
+            if (HPOf(pc) <= 0) {
                 pc = pc->cmndLink;
                 continue;
             }
             tba = &((ccSpcParam*)pc->personality)->real.battleAbility;
-            cd = &pc->condition;
+            cd = ConditionOf(pc);
             switch (targetType) {
             case 2:
                 if (maxV < pc->HP) {
@@ -1210,7 +1224,7 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
                 }
                 break;
             case 3:
-                if (pc->HP < minV) {
+                if (minV > pc->HP) {
                     minV = pc->HP;
                     minChar = pc;
                 }
@@ -1222,7 +1236,7 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
                 }
                 break;
             case 5:
-                if (tba->pAtk < minV) {
+                if (minV > tba->pAtk) {
                     minV = tba->pAtk;
                     minChar = pc;
                 }
@@ -1234,7 +1248,7 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
                 }
                 break;
             case 7:
-                if (tba->pDef < minV) {
+                if (minV > tba->pDef) {
                     minV = tba->pDef;
                     minChar = pc;
                 }
@@ -1246,7 +1260,7 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
                 }
                 break;
             case 9:
-                if (tba->mAtk < minV) {
+                if (minV > tba->mAtk) {
                     minV = tba->mAtk;
                     minChar = pc;
                 }
@@ -1258,7 +1272,7 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
                 }
                 break;
             case 11:
-                if (tba->mDef < minV) {
+                if (minV > tba->mDef) {
                     minV = tba->mDef;
                     minChar = pc;
                 }
@@ -1295,7 +1309,7 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
                 if (cd->speed && cd->speedValue < 1.0f) {
                     sn++;
                 }
-                if (maxV < sn) {
+                if (sn > maxV) {
                     maxV = sn;
                     maxChar = pc;
                 }
@@ -1326,7 +1340,7 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
                 if (cd->speed && cd->speedValue < 1.0f) {
                     sn++;
                 }
-                if (minV < sn) {
+                if (sn > minV) {
                     minV = sn;
                     minChar = pc;
                 }
@@ -1355,9 +1369,6 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
         return ret;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss", SelectTarget__6ccBossFif);
-#endif
 
 void ccBoss::InitBossEffect(int n)
 {
@@ -1440,23 +1451,23 @@ void ccBoss::EndStageEffect(int& id, int rgba, int t)
     }
 }
 
-#ifdef NON_MATCHING
-// Differs only in SetFrame's float constant order.
+inline void SetFadeLayer(ccScFade* f, ccLayer* l)
+{
+    f->layer = l;
+}
+
 void ccBoss::InitStageEffect()
 {
     stageLayer = new ccLayer;
     scStageFade = new ccScFade;
     stageLayer->Init(2, sysLayer.view);
-    SetFrameOf(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f, stageLayer);
+    SetStageFrame(stageLayer);
     scStageFade->Init();
-    scStageFade->layer = stageLayer;
+    SetFadeLayer(scStageFade, stageLayer);
     useStageEff = 1;
     bStageEffFlag = 0;
     stageSW = 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss", InitStageEffect__6ccBossFv);
-#endif
 
 void ccBoss::DrawStageEffect()
 {
