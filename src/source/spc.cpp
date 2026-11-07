@@ -40,13 +40,6 @@ public:
     void ChatMessageEquipNOT(int type);
 };
 
-// Only the members this file uses.
-class ccEquipmentParam {
-public:
-    /* 0x00 */ char* name;
-    /* 0x04 */ char* ccsname;
-};
-
 // The name is ours.
 inline void StopLattice(ccLattice* l)
 {

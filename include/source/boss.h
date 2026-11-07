@@ -104,16 +104,6 @@ public:
 }; /* size 0x29050 */
 typedef char check_size_ccBossAfterImageManager[sizeof(ccBossAfterImageManager) == 0x29050 ? 1 : -1];
 
-class ccBattleEffect {
-public:
-    /* 0x00 */ signed short drainHP;
-    /* 0x02 */ signed short drainSP;
-    /* 0x04 */ signed short critical;
-    /* 0x06 */ signed short dying;
-    /* 0x08 */ signed short invincible;
-}; /* size 0xa */
-typedef char check_size_ccBattleEffect[sizeof(ccBattleEffect) == 0xa ? 1 : -1];
-
 class ccBossParamData {
 public:
     /* 0x00 */ ccCharBaseParam base;
