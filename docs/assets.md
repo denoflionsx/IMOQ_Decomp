@@ -27,7 +27,7 @@ rebuild byte for byte. Packing reruns only when a file or folder under `disc/` c
 | `VOICE*/SPC*.BIN`, `BGM.BIN`, `FOOD*.BIN` | `<bank>.json` and one WAV per line (48 kHz; `BGM` is stereo); `VOICE/seWavTbl.json` maps GCMN's line tables to the files |
 | other `VOICE*` banks | one WAV per bank |
 | `STREAM/*.BIN` | `STREAM/streams.json` (members, retail tables) and one CCS folder per member under `STREAM/<archive>/` |
-| executable text | `TEXT/<unit>.json`: message tables decoded to UTF-8 (so far `strmsg`, the cutscene subtitles) |
+| executable text | `TEXT/<unit>.json`: message tables decoded to UTF-8 (so far `strmsg`, the cutscene subtitles, and `evmsg`, the event dialogue) |
 | `SNDDATA.BIN`, `PSS`, `MODULES`, `ICON.BIN`, `OUTSIDE.BIN` | copied unchanged |
 
 The pipeline lives in `tools/assets/`:
@@ -152,10 +152,16 @@ and `#R`, `#W`, and the like set the colour. Strings that do not survive the rou
 trip would be kept as `{"hex": ...}`; none in `strmsg` need it. Packing writes
 `<unit>_text.inc` for `src/source/<unit>.cpp`.
 
-`strmsg` is the cutscene subtitles, read through `evStrMsgTbl` (English) and
-`evStrMsgTblp` (Japanese): each message has a mode, a speaker, and exactly three
-lines, because `ccMessage::SetMsg` always reads three NUL-terminated lines. Unused
-lines are empty.
+Both units hold `ccEvMsgData` messages: a mode, a speaker, and three lines, because
+`ccMessage::SetMsg` always reads three NUL-terminated lines. Unused lines are empty.
+`strmsg` is the cutscene subtitles, listed by `evStrMsgTbl` (English) and
+`evStrMsgTblp` (Japanese). `evmsg` is the event dialogue: 110 static tables, each group
+followed by its `evMsgTbl` pointer table, which the JSON keeps as
+`{"pointers": [...]}`. Tables ending in `p` are Japanese. 31 `evmsg` messages carry
+more empty lines after the three; the game never reads them, but they keep each
+string's size, and unpacking recovers them from the retail layout (MWCC aligns
+strings of 16 bytes or more to 16, shorter ones to 8). Lines after the third must
+stay empty.
 
 Edited text changes the size of the main image, which moves everything after it;
 every image is linked together, so references follow. Main's memory ends at
