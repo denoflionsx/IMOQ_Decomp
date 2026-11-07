@@ -210,8 +210,11 @@ Moving data is only safe when every reference to it is symbolic. The first build
 and `StartPos` through labels pinned to their retail addresses. `main.reloc_addrs.txt`
 now binds them to GCMN's symbols, after which the same build placed Orca correctly. Main
 still reaches other overlay addresses by number (`build/undefined_syms_auto_main.txt`),
-but none in memory that text edits move. A `msgtbl` line has not been seen on screen
-yet; the opening tutorial uses `evmsg`.
+but none in memory that text edits move. `msgtbl` was checked from a savestate in free roam
+at Mac Anu: with every English line's case swapped (which keeps every string's length,
+so the layout does not move) and the changed words written into RAM, the player
+character BIG said "uH... WAIT A SEC... uM... UH... MAN, i FORGOT WHAT i WAS GOING TO
+SAY!". Trade offers and the floating speech bubbles come from other tables.
 
 ## Disc layout
 
