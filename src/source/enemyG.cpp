@@ -1,3 +1,6 @@
+#define ENEMY_ACT_ESCAPE_TYPE
+#define ENEMY_ACT_MOVE
+#include "math.h"
 #include "include_asm.h"
 #include "source/calc.h"
 #include "source/enemy.h"
@@ -311,7 +314,104 @@ void ccEnemyG::moveEG()
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", moveEG__8ccEnemyGFv);
 #endif
+#ifdef NON_MATCHING
+// Float literal order differs in cases 3 and 4.
+void ccEnemyG::moveEGG()
+{
+    float dd;
+    float ls;
+    int le;
+
+    switch (actNum) {
+    case 0:
+        if (targetFlag) {
+            actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
+        }
+        else {
+            ccSetDist(&speed, 0.0f, 0.3f);
+        }
+        break;
+    case 2:
+        if (!(actCnt & 0xF)) {
+            ccSetRadDisperse(&targetDirc, 1.5707964f);
+        }
+        switch (eneType) {
+        case 5:
+        default:
+            actFollow(targetDirc, 0.02f, 0.5f * maxSpd, 0.03f, 0.8f);
+            break;
+        case 6:
+            actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.03f, 0.6f);
+            break;
+        }
+        break;
+    case 3:
+        if (targetFlag) {
+            actFollow(targetDirc, 0.0625f, maxSpd, 0.3f, 1.0f);
+        }
+        break;
+    case 1:
+        if (actCnt == 0) {
+            optFlag0 = ccRand() & 1;
+        }
+        switch (eneType) {
+        case 5:
+            if (!optFlag0) {
+                le = 0;
+            }
+            else {
+                le = 2;
+            }
+            ls = 0.8f;
+            break;
+        case 6:
+            if (!optFlag0) {
+                le = 0;
+            }
+            else {
+                le = 1;
+            }
+            ls = 0.7f;
+            break;
+        }
+        actEscape(le, ls);
+        break;
+    case 4:
+        actFollow(baseDirc, 0.04f, 0.6f * maxSpd, 0.3f, 1.0f);
+        break;
+    case 5:
+        if (targetFlag) {
+            actFollow(targetDirc, 0.05f, 0.0f, 0.3f, 0.0f);
+        }
+        else {
+            ccSetDist(&speed, 0.0f, 0.3f);
+        }
+        break;
+    case 6:
+        if (targetFlag) {
+            actFollow(targetDirc, 0.05f, 0.0f, 0.3f, 0.0f);
+        }
+        break;
+    case 7:
+        ccSetDist(&speed, 0.0f, 0.5f);
+        break;
+    case 8:
+        ccSetDist(&speed, 0.0f, 0.5f);
+        break;
+    case 9:
+        break;
+    }
+    if (moveFlag == 1) {
+        dd = fabs(ccPiLimit(mdirc[2] - dirc[2]));
+        if (dd > 0.7853982f) {
+            dd = 0.1f * (dd / 1.4137167f);
+            ccSetRad(&dirc[2], mdirc[2], dd);
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", moveEGG__8ccEnemyGFv);
+#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", checkGold__8ccEnemyGFv);
 void ccEnemyG::setActGold(int act)
 {
@@ -344,7 +444,101 @@ void ccEnemyG::setActGold(int act)
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", thinkGold__8ccEnemyGFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", moveGold__8ccEnemyGFv);
+#ifdef NON_MATCHING
+// Float literal order differs in the crisis-rate terms.
+void ccEnemyG::actEscapeGold(float zoom)
+{
+    float crisisAccel;
+    float crisisSpeed;
+    float crisisRotate;
+    float crazyParam;
+    float crisisDirc;
+    float lp;
+    float lraise;
+
+    switch (goldParam[0]) {
+    case 0:
+        crisisDirc = ccPiLimit(3.1415927f + targetDirc);
+        crisisDirc += ccRandF(0.9424779f * (1.0f - crisisRate));
+        break;
+    case 1:
+        crisisDirc = ccPiLimit(3.1415927f + targetDirc);
+        crisisDirc += ccRandF(3.1415927f * (1.0f - crisisRate), 0.31415927f * (1.0f - crisisRate));
+        break;
+    case 2:
+    default:
+        crisisDirc = ccPiLimit(3.1415927f + targetDirc);
+        if (crisisRate < 0.3f) {
+            lraise = ccRandF(0.31415927f);
+            if ((eneRand >> 1) & 1) {
+                lraise = -lraise;
+            }
+        }
+        else if (crisisRate < 0.7f) {
+            if (!((eneRand >> 1) & 1)) {
+                lraise = 0.0f;
+            }
+        }
+        break;
+    }
+    if ((actCnt & 3) == 2) {
+        goldDirc = crisisDirc;
+    }
+    switch (goldParam[1]) {
+    case 0:
+        lp = ccRandF(0.2f * (1.0f - crisisRate));
+        crisisRotate = lp + 0.5f * lp;
+        break;
+    case 1:
+    default:
+        crazyParam = 0.1f + ccRandF(0.1f);
+        crisisRotate = crisisRate / 5.0f;
+        if (targetDist < 1200.0f) {
+            crisisRotate -= crazyParam + ccRandF(crazyParam * crisisRate);
+        }
+        else {
+            crisisRotate -= 0.1f * crazyParam + ccRandF(crazyParam * crisisRate);
+        }
+        break;
+    }
+    if (mycon->hold) {
+        crisisRotate *= 0.25f;
+    }
+    if ((actCnt & 3) == 1) {
+        goldRotate = crisisRotate;
+    }
+    switch (goldVolume) {
+    case 1:
+        if (zoom >= 0.0f) {
+            crisisSpeed = maxSpd + zoom * (maxSpd * crisisRate);
+        }
+        else {
+            crisisSpeed = maxSpd + zoom * (maxSpd * (1.1f - crisisRate));
+        }
+        break;
+    default:
+        lp = 10.0f * crisisRate * 2.0f;
+        lp = lp * lp / 400.0f;
+        crisisSpeed = maxSpd + zoom * (maxSpd * lp);
+        break;
+    }
+    goldSpeed = crisisSpeed;
+    switch (goldVolume) {
+    case 1:
+        crisisAccel = crisisRate / 10.0f;
+        break;
+    default:
+        lp = 10.0f * crisisRate * 2.0f;
+        crisisAccel = lp * lp / 400.0f;
+        break;
+    }
+    goldAccel = crisisAccel;
+    actMove(goldDirc, goldRotate, mdirc[2], 0.2f, goldSpeed, goldAccel, 1.0f);
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", actEscapeGold__8ccEnemyGFf);
+#endif
+
 void ccEnemyG::exclusive()
 {
     if (wc) {
