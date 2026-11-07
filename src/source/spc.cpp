@@ -486,12 +486,10 @@ inline int FreeSlot(ccSPC* spc)
     return -1;
 }
 
-#ifdef NON_MATCHING
-// Retail masks spcID after computing the slot address.
 int ccSPC::EntrySpc(int spcID)
 {
     int n;
-    int i;
+    ccSPCRegistry* rp;
 
     if (registryNum == 5) {
         return -1;
@@ -500,14 +498,12 @@ int ccSPC::EntrySpc(int spcID)
     if (n != -1) {
         return n;
     }
-    i = FreeSlot(this);
+    n = FreeSlot(this);
     registryNum++;
-    registry[i].id = spcID & 0xFFFF;
-    return i;
+    rp = &registry[n];
+    rp->id = (unsigned short)spcID;
+    return n;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", EntrySpc__5ccSPCFi);
-#endif
 void ccSPC::DelSpc(int listNum)
 {
     ccSPCRegistry* rp = &registry[listNum];
