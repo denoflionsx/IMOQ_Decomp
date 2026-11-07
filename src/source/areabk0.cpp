@@ -392,17 +392,6 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/areabk0", lit877_5D2820);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/areabk0", lit878_5D2830);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/areabk0", lit980_6FA8F0);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/areabk0", __ct__11EVENTAREAB8Fv);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/areabk0", lit1246_6A3F90);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/areabk0", lit1247_6A3FA0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/areabk0", lit1248_6A3FB0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/areabk0", lit1249_6A3FC0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/areabk0", lit1250_6A3FD0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/areabk0", lit1251_6A3FE0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/areabk0", lit1252_6A3FF0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/areabk0", lit1253_6A4000);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/areabk0", lit1254_6A4010);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/areabk0", lit1255_6A4020);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/areabk0", lit1256_6A4030);
 #endif
 
 EVENTAREAB8::~EVENTAREAB8()
@@ -523,19 +512,13 @@ void EVENTAREAB8::HitEnable(int num)
     }
 }
 
-#ifdef NON_MATCHING
 void EVENTAREAB8::Draw()
 {
     float pos[4];
     ccCoord* coord;
     int flg;
-    static int rockflg;
-    static signed char init;
+    static int rockflg = 1;
 
-    if (!init) {
-        rockflg = 1;
-        init = 1;
-    }
     switch (game->field) {
     case 9:
         cam = (ccCam*)GetSubst(discAnm, "CAM_camera2_4");
@@ -650,8 +633,12 @@ void EVENTAREAB8::Draw()
         body[2]->Draw();
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/areabk0", Draw__11EVENTAREAB8Fv);
+#ifndef NON_MATCHING
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/areabk0", lit1252_6A3FF0);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/areabk0", lit1253_6A4000);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/areabk0", lit1254_6A4010);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/areabk0", lit1255_6A4020);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/areabk0", lit1256_6A4030);
 #endif
 
 void EVENTAREAB8::DrawRock()

@@ -93,7 +93,7 @@ def symbol_names(target):
     return read_symbol_names(symbol_name_files(target))
 
 
-def split_function_assembly(segment, target, segments, image):
+def split_function_assembly(segment, target, image):
     directory = Path('asm', target, 'nonmatchings', segment.name)
     directory.mkdir(parents=True, exist_ok=True)
     rodata = segment.siblings.get('.rodata')
@@ -113,9 +113,7 @@ def split_function_assembly(segment, target, segments, image):
     entries = spimdisasm.mips.FunctionRodataEntry.getAllEntriesFromSections(segment.spim_section.get_section(), rodata_section)
     # Emit string padding explicitly for mwccgap's byte-array placeholders.
     string_guesser = spimdisasm.common.GlobalConfig.RODATA_STRING_GUESSER_LEVEL
-    data_string_guesser = spimdisasm.common.GlobalConfig.DATA_STRING_GUESSER_LEVEL
     spimdisasm.common.GlobalConfig.RODATA_STRING_GUESSER_LEVEL = 0
-    spimdisasm.common.GlobalConfig.DATA_STRING_GUESSER_LEVEL = 0
     try:
         for entry in entries:
             if entry.function is not None:
@@ -141,18 +139,26 @@ def split_function_assembly(segment, target, segments, image):
                 for symbol in entry.rodataSyms + entry.lateRodataSyms:
                     path = directory / (symbol.getNameUnquoted() + '.s')
                     write_file(path, '.section .rodata\n' + symbol.disassemble())
-        for section in ('.data', '.bss'):
-            sibling = next((s for s in segments if s.name == segment.name and hasattr(s, 'spim_section')
-                            and s.get_linker_section_linksection() == section), None)
-            if sibling is not None:
-                for symbol in sibling.spim_section.get_section().symbolList:
-                    path = directory / (symbol.getNameUnquoted() + '.s')
-                    alignment = min(16, symbol.vram & -symbol.vram) if symbol.vram else 1
-                    write_file(path, f'.section {section}\n.align {alignment.bit_length() - 1}\n' + symbol.disassemble())
     finally:
         spimdisasm.common.GlobalConfig.RODATA_STRING_GUESSER_LEVEL = string_guesser
-        spimdisasm.common.GlobalConfig.DATA_STRING_GUESSER_LEVEL = data_string_guesser
     return literals
+
+
+def split_data_assembly(segment, target):
+    directory = Path('asm', target, 'nonmatchings', segment.name)
+    directory.mkdir(parents=True, exist_ok=True)
+    section = segment.get_linker_section_linksection()
+    string_guesser = spimdisasm.common.GlobalConfig.DATA_STRING_GUESSER_LEVEL
+    spimdisasm.common.GlobalConfig.DATA_STRING_GUESSER_LEVEL = 0
+    try:
+        for symbol in segment.spim_section.get_section().symbolList:
+            alignment = symbol.contextSym.getAlignment()
+            if alignment is None:
+                alignment = min(16, symbol.vram & -symbol.vram) if symbol.vram else 1
+            path = directory / (symbol.getNameUnquoted() + '.s')
+            write_file(path, f'.section {section}\n.align {alignment.bit_length() - 1}\n' + symbol.disassemble())
+    finally:
+        spimdisasm.common.GlobalConfig.DATA_STRING_GUESSER_LEVEL = string_guesser
 
 
 def build_target(ninja, target, basename, entries):
@@ -176,12 +182,14 @@ def build_target(ninja, target, basename, entries):
                 code_units.append(unit)
             path = Path(f'asm/{target}/{unit}.s')
             if source_path(unit) is not None:
-                literals[unit] = split_function_assembly(seg, target, segments, data)
+                literals[unit] = split_function_assembly(seg, target, data)
         elif hasattr(seg, 'asm_out_path'):
             path = seg.asm_out_path()
         else:
             path = seg.out_path()
         section = seg.get_linker_section_linksection()
+        if section in ('.data', '.bss', '.sdata', '.sbss') and source_path(unit) is not None:
+            split_data_assembly(seg, target)
         obj = Path('build', str(path) + '.o')
         if str(obj) in link_objects:
             alignment = min(16, seg.vram_start & -seg.vram_start) if seg.vram_start else 1

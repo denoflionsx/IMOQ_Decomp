@@ -237,19 +237,13 @@ ROOTTOWN05::~ROOTTOWN05()
     }
 }
 
-#ifdef NON_MATCHING
 void ROOTTOWN05::DrawBG()
 {
-    static signed char init;
-    static float v[2];
-    static float v2;
+    static float v[2] = { 0.0f, 0.0f };
     sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
+    static float v2 = 0.0f;
 
-    if (!init) {
-        v2 = 0.0f;
-        init = 1;
-    }
     v[0] += 0.01f;
     v[1] += 0.02f;
     v2 += 0.001f;
@@ -273,11 +267,6 @@ void ROOTTOWN05::DrawBG()
     bg2[0]->Draw();
     ccLayer::active = worldman->bgLayer[1];
 }
-#else
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town05", lit1242_5D57A0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town05", lit1243_5D57B0);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/town05", DrawBG__10ROOTTOWN05Fv);
-#endif
 
 ICONPOS RT05ICONPOS[6] = {
     { 92, 215, 231, 120, -1, -1, -1, -1, 128 }, { 62, 82, 231, 96, -1, -1, -1, -1, 128 }, { 14, 66, 231, 48, -1, -1, -1, -1, 128 },
@@ -537,6 +526,8 @@ void ROOTTOWN05::DrawMap()
 }
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/town05", DrawMap__10ROOTTOWN05Fv);
+INCLUDE_RODATA("asm/main/nonmatchings/source/town05", r$1313);
+INCLUDE_RODATA("asm/main/nonmatchings/source/town05", init$1314);
 #endif
 
 void ROOTTOWN05::Draw()

@@ -22,9 +22,10 @@ See [build.md](build.md) for setup, comparisons, and progress reports.
 
 Assembly includes must start in column one, as upstream mwccgap's parser requires.
 Configuration pairs function fallbacks with their rodata. `INCLUDE_RODATA` supplies
-standalone literals and initializer pools in source order, retaining `.data` and
-NOBITS `.bss` ownership. A fallback label for a shared literal binds to one live
-compiler literal in the same TU, using Splat's symbol extents and retail bytes.
+standalone literals and initializer pools in source order, retaining `.data`,
+`.sdata`, and NOBITS `.bss`/`.sbss` ownership. A shared fallback literal binds
+to one live compiler literal in the same TU, using Splat's symbol extents and
+retail bytes.
 The match must be unique; relocated data and unused pools are excluded, and the
 alias stays local. mwccgap gives data placeholders fresh undefined references, so a
 table that points at a literal or another table defined by `INCLUDE_RODATA` in the
@@ -128,6 +129,10 @@ is pinned in `tools/setup.py`. Both it and retail contain
 `MW MIPS C Compiler (2.4.1.01)`, which identifies the backend, not the product version.
 Flags remain empirical. Retail library RTTI exists despite the game-class
 `-RTTI off` setting.
+
+Initialized function-local `static int` and `static float` variables generate a
+one-byte `init$...` guard, even for constants. Reconstruct the initializer rather
+than declaring the compiler's flag in C++.
 
 Stock 3.0.1 retains runtime-helper register masks between files. A preceding
 double-add TU changes `EigenVector`'s instructions; disassembly at `0x4A5390`

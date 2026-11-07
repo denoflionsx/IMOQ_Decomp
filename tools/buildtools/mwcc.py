@@ -88,7 +88,7 @@ def main():
                 data = super().assemble_file(source)
                 elf = read_elf(data)
                 sections = {index: '.rodata' for index, section in enumerate(elf.iter_sections())
-                            if section.name in ('.data', '.bss') and section['sh_size']}
+                            if section.name in ('.data', '.bss', '.sdata', '.sbss') and section['sh_size']}
                 jump_entries = {}
                 for section in elf.iter_sections():
                     if section['sh_type'] != 'SHT_REL' or elf.get_section(section['sh_info']).name != '.rodata':
@@ -102,17 +102,20 @@ def main():
                     index = symbol['st_shndx']
                     if index == 'SHN_UNDEF':
                         undefined.add(symbol.name)
-                    elif isinstance(index, int) and elf.get_section(index).name in ('.rodata', '.data', '.bss'):
+                    elif isinstance(index, int) and elf.get_section(index).name in ('.rodata', '.data', '.bss', '.sdata', '.sbss'):
                         section = elf.get_section(index)
                         jump_table = any(symbol['st_value'] <= offset < symbol['st_value'] + symbol['st_size']
                                          for offset in jump_entries.get(index, ()))
                         minimum = 16 if jump_table else 8
-                        alignment[symbol.name] = minimum if section.name == '.rodata' else max(minimum, section['sh_addralign'])
+                        if section.name in ('.sdata', '.sbss'):
+                            alignment[symbol.name] = section['sh_addralign']
+                        else:
+                            alignment[symbol.name] = minimum if section.name == '.rodata' else max(minimum, section['sh_addralign'])
                         if index in sections:
                             imported_data[symbol.name] = (section.name, section['sh_type'], section['sh_flags'])
                 if sections:
                     data = bytearray(data)
-                    # Supply zero bytes while mwccgap transplants a NOBITS initializer pool.
+                    # Supply zero bytes while mwccgap transplants NOBITS data.
                     for index in sections:
                         section = elf.get_section(index)
                         if section['sh_type'] == 'SHT_NOBITS':
@@ -136,7 +139,7 @@ def main():
                     continue
                 space = re.search(r'\.space\s+(\S+)', line)
                 lines.append('/* BSS */ .byte 0\n' * int(space[1], 0) if space else
-                             re.sub(r'\.section \.(?:data|bss)', '.section .rodata', line))
+                             re.sub(r'\.section \.(?:data|bss|sdata|sbss)', '.section .rodata', line))
             return preprocess(function, StringIO(''.join(lines)))
 
         mwccgap.Preprocessor.preprocess_s_file = staticmethod(preprocess_assembly)
@@ -187,7 +190,8 @@ def main():
     else:
         compile_file(args.source)
     dependencies.update([Path('include/macro.inc'), Path('include/gte_macros.inc')])
-    Path(str(args.output) + '.d').write_text(str(args.output) + ': ' + ' '.join(str(path) for path in sorted(dependencies)) + '\n')
+    paths = [str(path).replace('$', '$$').replace('#', r'\#').replace(' ', r'\ ') for path in [args.output, *sorted(dependencies)]]
+    Path(str(args.output) + '.d').write_text(paths[0] + ': ' + ' '.join(paths[1:]) + '\n')
 
 
 if __name__ == '__main__':

@@ -335,9 +335,6 @@ void ROOTTOWN04::DrawBG()
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town04", lit1267_5D5550);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town04", lit1268_5D5560);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/town04", DrawBG__10ROOTTOWN04Fv);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town04", lit1340_6A7820);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town04", lit1341_6A7838);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town04", lit1342_6A7848);
 #endif
 
 ICONPOS RT04ICONPOS[6] = {
@@ -609,20 +606,16 @@ void ROOTTOWN04::DrawMap()
 }
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/town04", DrawMap__10ROOTTOWN04Fv);
+INCLUDE_RODATA("asm/main/nonmatchings/source/town04", r$1407);
+INCLUDE_RODATA("asm/main/nonmatchings/source/town04", init$1408);
 #endif
 
-#ifdef NON_MATCHING
 void ROOTTOWN04::Draw()
 {
-    static signed char init;
-    static float u;
+    static float u = 0.0f;
     int i;
     sceVu0FVECTOR camPos;
 
-    if (!init) {
-        u = 0.0f;
-        init = 1;
-    }
     if (!cloudFlag) {
         cloudFlag = 1;
         for (i = 0; i < 25; i++) {
@@ -647,6 +640,8 @@ void ROOTTOWN04::Draw()
     }
     worldman->SetActiveLayer(0);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/town04", Draw__10ROOTTOWN04Fv);
+
+#ifndef NON_MATCHING
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town04", lit1341_6A7838);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town04", lit1342_6A7848);
 #endif
