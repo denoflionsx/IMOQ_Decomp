@@ -27,7 +27,7 @@ rebuild byte for byte. Packing reruns only when a file or folder under `disc/` c
 | `VOICE*/SPC*.BIN`, `BGM.BIN`, `FOOD*.BIN` | `<bank>.json` and one WAV per line (48 kHz; `BGM` is stereo); `VOICE/seWavTbl.json` maps GCMN's line tables to the files |
 | other `VOICE*` banks | one WAV per bank |
 | `STREAM/*.BIN` | `STREAM/streams.json` (members, retail tables) and one CCS folder per member under `STREAM/<archive>/` |
-| executable text | `TEXT/<unit>.json`: message tables decoded to UTF-8 (so far `strmsg`, the cutscene subtitles, `evmsg`, the event dialogue, GCMN's `msgtbl`, field, shop, and character messages, and DESKTOP's mail, `mailtbl` and `mailtblp`) |
+| executable text | `TEXT/<unit>.json`: message tables decoded to UTF-8 (so far `strmsg`, the cutscene subtitles, `evmsg`, the event dialogue, GCMN's `msgtbl`, field, shop, and character messages, DESKTOP's mail (`mailtbl`, `mailtblp`), TOPPAGE's message board (`bbsmsg`, `bbsmsgP`), the menus' text (`menumsg`), and the party members' chat (`spcchat`)) |
 | `SNDDATA.BIN`, `PSS`, `MODULES`, `ICON.BIN`, `OUTSIDE.BIN` | copied unchanged |
 
 The pipeline lives in `tools/assets/`:
@@ -169,7 +169,18 @@ and `"replies"`). A body is its lines (the first usually empty); the line count 
 beside it comes from their number. A mail's two replies are indexes into the reply
 table: the source initialises them from it, so the compiler copies them at start-up,
 and unpacking reads the copies from `__sinit_mailtbl.cpp`. 127 retail bodies carry
-extra NULs, kept as `"pad"`. With every mail title replaced by its table and index, the desktop's
+extra NULs, kept as `"pad"`.
+
+The board units hold posts (`bbsMsgTbl`: `"dateindex"`, `"title"`, `"transname"` (the
+poster), `"lines"`) and threads (`bbsThreadTbl`: `"title"`, `"msgList"` (the index of the
+thread's first post), `"msgNum"`). `menumsg` and `spcchat` hold arrays of strings and
+single strings (`{"string": ...}`); a string with embedded NULs is a list of its lines,
+and two-dimensional arrays are lists of rows. `menumsg`'s small objects sit in the
+main image's small data, as the compiler places them. Strings are emitted in the order
+the source first uses them, so the JSON keeps the objects in source order, which
+unpacking recovers by taking next whichever object first uses the next string in the
+retail layout. `menumsg` is in the main image, so its edits share main's 0x7C bytes of
+room; the others are in overlays. With every mail title replaced by its table and index, the desktop's
 Mailer listed `MailTbl[7]`, `MailTbl[6]`, `MailTbl[320]`, and so on. 31 `evmsg` messages carry
 more empty lines after the three; the game never reads them, but they keep each
 string's size, and unpacking recovers them from the retail layout (MWCC aligns

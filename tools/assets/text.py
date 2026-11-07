@@ -21,6 +21,15 @@ lines, each ended by NUL (the compiler's terminator ends the last); its line cou
 offers up to two replies, given as indexes into the reply table: the source initialises them from it, so the
 compiler copies them at start-up in the unit's static initialiser, which unpacking reads them from.
 
+Board units (bbsmsg, bbsmsgP in TOPPAGE) hold message-board posts (ccBBSMsgList: a date index, title, poster,
+and body like a mail's) and threads (ccBBSThreadList: a title, the index of the thread's first post, and its
+post count).
+
+String units (menumsg in the executable, spcchat in GCMN) hold arrays of strings and single strings: menu
+labels and help, and party members' chat. A string with embedded NULs is a list of its lines. Objects small
+enough for the small data section land there, as the compiler places them; the JSON lists every object in source
+order, recovered by taking next whichever object first uses the next string in the retail layout.
+
 Retail strings sometimes carry extra NULs that the game never reads but that keep each string's size, which
 MWCC aligns to 16 bytes from 16 bytes up and to 8 below. Unpacking recovers them from the retail layout:
 messages get extra empty lines after the three, and mail bodies a "pad" count.
@@ -36,6 +45,7 @@ ENCODING = 'cp932'
 LINES = 3
 GENERATED = '// tools/assets/assets.py regenerates this file.'
 DESKTOP_BASE = 0x400800
+TOPPAGE_BASE = 0x400800
 
 
 class Unit:
@@ -55,6 +65,23 @@ class MailUnit:
     def __init__(self, replies, mails, overlay):
         self.replies, self.mails, self.overlay = replies, mails, overlay
         self.sinit = f'__sinit_{"mailtbl" if replies == "ReMail" else "mailtblp"}.cpp'
+
+
+class BoardUnit:
+    kind = 'board'
+
+    def __init__(self, posts, threads, overlay):
+        self.posts, self.threads, self.overlay = posts, threads, overlay
+
+
+class StringUnit:
+    """Arrays of strings and single strings in address ranges (first object, last object); shapes gives the
+    two-dimensional arrays and scalars the single strings."""
+    kind = 'strings'
+
+    def __init__(self, ranges, header, shapes=None, scalars=(), overlay=None):
+        self.ranges, self.header, self.overlay = ranges, header, overlay
+        self.shapes, self.scalars = shapes or {}, set(scalars)
 
 
 class Memory:
@@ -87,6 +114,28 @@ UNITS = {
                    pointers=True, overlay=('DATA/GCMN.PRG', GCMN_BASE)),
     'mailtbl': MailUnit('ReMail', 'MailTbl', ('DATA/DESKTOP.PRG', DESKTOP_BASE)),
     'mailtblp': MailUnit('ReMailp', 'MailTblp', ('DATA/DESKTOP.PRG', DESKTOP_BASE)),
+    'menumsg': StringUnit(
+        [('personalMenuHelp', 'gateWordListMsg'), ('resetMenuInfo', 'epitaphStr0X')],
+        ['// Menu labels, help, and warnings: arrays of strings and single strings. A string with \\0 inside holds',
+         '// several lines.'],
+        shapes={'dataDrainEvolutionStr': (11, 4), 'statusMenuHelp': (5, 15)},
+        scalars='ctrlMenuStr soundMenuStr ctrlMenuStrBtn ctrlMenuStrCam ctrlMenuStrMov dialogDefault dialogOnOff dialogVoice '
+                'chatMenuStr chatMenuTag skillMenuTag itemMenuTag impItemMenuTag targetMenuInfo targetMenuWarn targetMenuDrainWarn '
+                'dataDrainWarn statusClassStr gateoutMenuInfo logoutMenuInfo inBattleMenuWarn getItemMenuStr getTrapMenuStr '
+                'getSkillMenuStr timeIdolMenuStr fountainMenuStr fountainNameStr breederMenuStr breedingMenuStr tradeMenuStr shopStr '
+                'recordMenuStr gtHackInfo gtMenuInfo gtNewStr0 gtTownMenuStr serverStr gtHackStr gtTownMenuWarn gtListMenuWarn '
+                'addAreaCodeStr deadInfo showMapInfo statusUpStr trapDischargeStr puccigusoCallWarnStr installWarnStr tpcTalkStr '
+                'cheatHpStr newMailStr kyviaStatusStr'.split()),
+    'spcchat': StringUnit(
+        [('chatCmdStandbyAcceptMessages', 'walkingTalkMessages')],
+        ["// Party members' chat: arrays of strings, most by character (19) and variant (3)."],
+        shapes={name: (19, 3) for name in (
+            'chatCmdAcceptMessages chatCmdUseAllAttackSkillAcceptMessages enteredFieldMessages victoryMessages neutralMessages '
+            'bullMessages dashForEnemyMessages timidMessages smallDamagedMessages damagedMessages fatalDamagedMessages '
+            'attackSmallHitMessages attackHitMessages attackFatalHitMessages reencounterMessages walkingTalkMessages').split()},
+        overlay=('DATA/GCMN.PRG', GCMN_BASE)),
+    'bbsmsg': BoardUnit('bbsMsgTbl', 'bbsThreadTbl', ('DATA/TOPPAGE.PRG', TOPPAGE_BASE)),
+    'bbsmsgP': BoardUnit('bbsMsgTblP', 'bbsThreadTblP', ('DATA/TOPPAGE.PRG', TOPPAGE_BASE)),
 }
 
 
@@ -232,21 +281,26 @@ def reply_copies(elf, memory, unit):
     return copies
 
 
+def body_strings(memory, literals, row, title, sender, count, body, sender_field='from'):
+    """Decode a mail's or post's title, sender, and body of count lines into row, noting their literals."""
+    row['title'] = decode(memory.string(title)) if title else None
+    row[sender_field] = decode(memory.string(sender)) if sender else None
+    for address in (title, sender):
+        if address:
+            literals.add(address, len(memory.string(address)) + 1)
+    if body:
+        lines = read_lines(memory, body, count)
+        row['lines'] = [decode(line) for line in lines]
+        literals.add(body, sum(len(line) + 1 for line in lines), lambda extra: row.update(pad=extra) if extra else None)
+    else:
+        row['lines'] = None
+
+
 def unpack_mail(elf, memory, unit):
     literals = Literals()
 
     def strings(row, title, sender, count, body):
-        row['title'] = decode(memory.string(title)) if title else None
-        row['from'] = decode(memory.string(sender)) if sender else None
-        for address in (title, sender):
-            if address:
-                literals.add(address, len(memory.string(address)) + 1)
-        if body:
-            lines = read_lines(memory, body, count)
-            row['lines'] = [decode(line) for line in lines]
-            literals.add(body, sum(len(line) + 1 for line in lines), lambda extra: row.update(pad=extra) if extra else None)
-        else:
-            row['lines'] = None
+        body_strings(memory, literals, row, title, sender, count, body)
     replies, mails = [], []
     entry = symbol(elf, unit.replies)
     for i in range(0, entry['st_size'], 20):
@@ -270,12 +324,86 @@ def unpack_mail(elf, memory, unit):
     return {unit.replies: replies, unit.mails: mails}
 
 
+def unpack_board(elf, memory, unit):
+    literals, posts, threads = Literals(), [], []
+    entry = symbol(elf, unit.posts)
+    start = entry['st_value']
+    for i in range(0, entry['st_size'], 20):
+        date, title, poster, count, body = struct.unpack('<iIIiI', memory.read(start + i, 20))
+        row = {'dateindex': date}
+        body_strings(memory, literals, row, title, poster, count, body, 'transname')
+        posts.append(row)
+    entry = symbol(elf, unit.threads)
+    for i in range(0, entry['st_size'], 12):
+        title, first, count = struct.unpack('<IIi', memory.read(entry['st_value'] + i, 12))
+        if first and (first - start) % 20:
+            raise ValueError(f'{unit.threads}[{i // 12}] does not point at a post')
+        threads.append({'title': decode(memory.string(title)) if title else None,
+                        'msgList': (first - start) // 20 if first else None, 'msgNum': count})
+        if title:
+            literals.add(title, len(memory.string(title)) + 1)
+    literals.place()
+    return {unit.posts: posts, unit.threads: threads}
+
+
+def string_value(lines, pad):
+    value = lines[0] if len(lines) == 1 else lines
+    return {'lines': lines, 'pad': pad} if pad else value
+
+
+def unpack_strings(elf, memory, unit):
+    sections = []
+    for first, last in unit.ranges:
+        start, end = symbol(elf, first)['st_value'], symbol(elf, last)['st_value'] + symbol(elf, last)['st_size']
+        sections.append([entry for entry in objects(elf) if start <= entry['st_value'] < end and entry['st_size']])
+    pointers = {entry.name: [p for p in struct.unpack(f'<{entry["st_size"] // 4}I', memory.read(entry['st_value'], entry['st_size']))]
+                for section in sections for entry in section}
+    addresses = sorted({p for values in pointers.values() for p in values if p})
+    # The last string is read to its NUL; nothing after it constrains its size.
+    bounds = addresses[1:] + [addresses[-1] + len(memory.string(addresses[-1])) + 1]
+    literals, decoded = Literals(), {}
+    for address, following in zip(addresses, bounds):
+        content = memory.read(address, following - address).rstrip(b'\0')
+        lines = content.split(b'\0')
+        entry = {'lines': [decode(line) for line in lines], 'pad': 0}
+        decoded[address] = entry
+        literals.add(address, len(content) + 1, lambda extra, entry=entry: entry.update(pad=extra))
+    literals.place()
+    # Source order: the next object is the one that first uses the next string in the layout.
+    order, queues, emitted, pending = [], [list(section) for section in sections], set(), list(addresses)
+    while any(queues):
+        while pending and pending[0] in emitted:
+            pending.pop(0)
+        def first_new(entry):
+            return next((p for p in pointers[entry.name] if p and p not in emitted), None)
+        heads = [queue for queue in queues if queue]
+        chosen = next((q for q in heads if first_new(q[0]) is None), None) or next(
+            (q for q in heads if first_new(q[0]) == (pending[0] if pending else None)), None)
+        if chosen is None:
+            raise ValueError('no declaration order reproduces the string layout')
+        entry = chosen.pop(0)
+        emitted.update(p for p in pointers[entry.name] if p)
+        order.append(entry)
+    tables = {}
+    for entry in order:
+        values = [string_value(decoded[p]['lines'], decoded[p]['pad']) if p else None for p in pointers[entry.name]]
+        if entry.name in unit.scalars:
+            tables[entry.name] = {'string': values[0]}
+        elif entry.name in unit.shapes:
+            rows, columns = unit.shapes[entry.name]
+            tables[entry.name] = [values[r * columns:(r + 1) * columns] for r in range(rows)]
+        else:
+            tables[entry.name] = values
+    return tables
+
+
 def unpack(disc, elf_path, out):
     with open(elf_path, 'rb') as file:
         elf = ELFFile(file)
         for name, unit in UNITS.items():
             memory = Memory(elf, disc, unit.overlay)
-            tables = unpack_mail(elf, memory, unit) if unit.kind == 'mail' else unpack_messages(elf, memory, unit)
+            reader = {'mail': unpack_mail, 'board': unpack_board, 'strings': unpack_strings}.get(unit.kind, unpack_messages)
+            tables = reader(elf, memory, unit)
             path = out / 'TEXT' / f'{name}.json'
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(dumps(tables))
@@ -322,15 +450,15 @@ def include_messages(unit, name, tables):
     return lines
 
 
-def mail_strings(row, where):
+def mail_strings(row, where, sender_field='from'):
     """C initialisers for a reply's or mail's title, sender, line count, and body."""
     def string(value):
         return c_literal(encode(value, where)) if value is not None else '0'
     if row['lines'] is None:
-        return string(row['title']), string(row['from']), 0, '0'
+        return string(row['title']), string(row[sender_field]), 0, '0'
     # The compiler's terminating NUL ends the last line.
     body = b''.join(encode(line, where) + b'\0' for line in row['lines'])[:-1] + b'\0' * row.get('pad', 0)
-    return string(row['title']), string(row['from']), len(row['lines']), c_literal(body)
+    return string(row['title']), string(row[sender_field]), len(row['lines']), c_literal(body)
 
 
 def include_mail(unit, name, tables):
@@ -350,8 +478,55 @@ def include_mail(unit, name, tables):
     return lines + ['};']
 
 
+def include_board(unit, name, tables):
+    posts, threads = tables[unit.posts], tables[unit.threads]
+    lines = [f'// Message board: posts ({unit.posts}) and threads ({unit.threads}). A post holds its line count of',
+             "// NUL-terminated lines; a thread points at its first post and gives its post count.",
+             GENERATED, '', f'ccBBSMsgList {unit.posts}[{len(posts)}] = {{']
+    for i, row in enumerate(posts):
+        title, poster, count, body = mail_strings(row, f'TEXT/{name}.json {unit.posts}[{i}]', 'transname')
+        lines.append(f'    {{ {row["dateindex"]}, {title}, {poster}, {count}, {body} }},')
+    lines += ['};', '', f'ccBBSThreadList {unit.threads}[{len(threads)}] = {{']
+    for i, row in enumerate(threads):
+        title = c_literal(encode(row['title'], f'TEXT/{name}.json {unit.threads}[{i}]')) if row['title'] is not None else '0'
+        first = f'&{unit.posts}[{row["msgList"]}]' if row['msgList'] is not None else '0'
+        lines.append(f'    {{ {title}, {first}, {row["msgNum"]} }},')
+    return lines + ['};']
+
+
+def string_literal(value, where):
+    if value is None:
+        return '0'
+    if isinstance(value, dict):
+        lines, pad = value['lines'], value.get('pad', 0)
+    else:
+        lines, pad = ([value] if not isinstance(value, list) else value), 0
+    # Lines are joined by NUL; the compiler's terminating NUL ends the last.
+    return c_literal(b'\0'.join(encode(line, where) for line in lines) + b'\0' * pad)
+
+
+def include_strings(unit, name, tables):
+    lines = unit.header + [GENERATED, '']
+    for table, value in tables.items():
+        where = f'TEXT/{name}.json {table}'
+        if isinstance(value, dict) and 'string' in value:
+            lines += [f'char* {table} = {string_literal(value["string"], where)};', '']
+            continue
+        if table in unit.shapes:
+            rows, columns = unit.shapes[table]
+            lines.append(f'char* {table}[{rows}][{columns}] = {{')
+            for row in value:
+                lines.append('    { ' + ', '.join(string_literal(v, where) for v in row) + ' },')
+        else:
+            lines.append(f'char* {table}[{len(value)}] = {{')
+            lines += [f'    {string_literal(v, where)},' for v in value]
+        lines += ['};', '']
+    return lines
+
+
 def pack(src, include_path):
     for name, unit in UNITS.items():
         tables = json.loads((src / 'TEXT' / f'{name}.json').read_text())
-        lines = include_mail(unit, name, tables) if unit.kind == 'mail' else include_messages(unit, name, tables)
+        writer = {'mail': include_mail, 'board': include_board, 'strings': include_strings}.get(unit.kind, include_messages)
+        lines = writer(unit, name, tables)
         write_include(include_path / 'source' / f'{name}_text.inc', lines)

@@ -35,7 +35,8 @@ PATCHER = 'tools/buildtools/elf_patcher.py'
 ASSET_INCLUDE = 'build/assets/include'
 ASSET_TABLES = [f'{ASSET_INCLUDE}/source/{name}' for name in ('datatbl_files.inc', 'datatbl_offsets.inc', 'seWavTbl.inc',
                                                                     'strtbl_files.inc', 'strtblp_files.inc', 'strmsg_text.inc', 'evmsg_text.inc', 'msgtbl_text.inc',
-                                                                    'mailtbl_text.inc', 'mailtblp_text.inc')]
+                                                                    'mailtbl_text.inc', 'mailtblp_text.inc',
+                                                                    'bbsmsg_text.inc', 'bbsmsgP_text.inc', 'menumsg_text.inc', 'spcchat_text.inc')]
 BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -enum min -str readonly' + (f' -I{ASSET_INCLUDE}' if Path('disc').is_dir() else '') + ' -Iinclude -Isrc'
 # Retail precompiled the engine headers: their inlines have no debug records, unit names start past them.
 PREFIX = 'include/prefix.pch'
@@ -520,7 +521,8 @@ def build_units(ninja, image, owned_sections, retail_names, objdiff_units):
             f'--keep-local-names {keep_local} {link_input} {link}')
         dependencies += [str(path) for path in sorted(sources - {src})]
         if Path('disc').is_dir() and unit in ('source/datatbl', 'source/filelib', 'source/seWavTbl', 'source/strtbl', 'source/strtblp', 'source/strmsg', 'source/evmsg', 'source/msgtbl',
-                                                    'source/mailtbl', 'source/mailtblp'):
+                                                    'source/mailtbl', 'source/mailtblp',
+                                                    'source/bbsmsg', 'source/bbsmsgP', 'source/menumsg', 'source/spcchat'):
             dependencies = dependencies + ASSET_TABLES
         ninja.build(obj, rule, str(src), implicit=dependencies, implicit_outputs=[raw] + outputs, variables=variables)
     return commands
