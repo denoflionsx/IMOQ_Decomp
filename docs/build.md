@@ -11,6 +11,8 @@ pip install -r requirements.txt
 python tools/setup.py
 ```
 
+Setup verifies installed downloads and preserves unchanged extracted files.
+
 Under WSL, keep the checkout on the Linux filesystem for faster linking and
 reliable file watching. Windows mounts such as `/mnt/c` may not deliver change events.
 
@@ -35,8 +37,7 @@ references. Outputs are `build/SLUS_202.67.{elf,xMAP}` and a `.rom` and `.map` p
 image. All five checksums must report `OK`.
 
 The ELF has empty overlay sections, as in retail; the `.rom` files contain the
-matching load images. GNU-style `.map` files combine xMAP input ranges, ELF symbols,
-headers, and padding for correct ROM offsets in asm-differ and `mapfile_parser`.
+matching load images. GNU-style `.map` files provide ROM offsets for the diff tools.
 
 ## Comparing code
 

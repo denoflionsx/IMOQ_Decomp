@@ -12,10 +12,9 @@ See [build.md](build.md) for setup, comparisons, and progress reports.
 3. Change the code segment to `c` or `cpp`. Use
    `INCLUDE_ASM("asm/<target>/nonmatchings/<unit>", symbol);` for unfinished functions.
    Guard a C/C++ attempt with `NON_MATCHING` and put its include in the `#else` branch.
-4. Add `o` entries for selected function sections and dotted data entries
-   (`.data`, `.rodata`, etc.) for sections owned by the compiled unit. For data
-   stored in main by an overlay unit, use explicit `o` entries alongside
-   `linker_entry: false` extraction references. Put BSS and small-BSS `o` entries
+4. Use dotted data entries (`.data`, `.rodata`, etc.) for sections owned by the
+   compiled unit. Data stored in main by an overlay unit needs an `o` entry and a
+   `linker_entry: false` extraction reference. Put BSS and small-BSS `o` entries
    before their references so Splat retains the full extraction range.
 5. Run `python configure.py --objdiff` and `ninja`. Check raw compiler output,
    relocation targets, BSS addresses, and image hashes. Remove all fallbacks
@@ -33,10 +32,10 @@ alias stays local.
 
 `configure.py` generates one Metrowerks linker command file (LCF) from Splat's
 entries. `ld_legacy_generation` keeps ROM order, including initializer code after
-rodata. Compiled code uses `linker_entry: false` extraction references and `o`
-entries for its functions. MWLD places `.text` sections in compiler order;
-`uprollstr` and `DataControl` use separate entries to reorder their link copies.
-These overrides remain provisional until the source emits retail order.
+rodata. A normal `c` or `cpp` entry links the TU's `.text` sections in compiler
+order. Only `uprollstr` and `DataControl` need explicit function selectors to
+reorder their link copies. These overrides remain provisional until the source
+emits retail order.
 
 The LCF writes the 64-byte `MWo3` headers from `OVERLAYID`, `ADDR`, and linked
 boundaries. Text size excludes the header and includes padding; data includes
@@ -66,10 +65,6 @@ isolates mutually exclusive overlays in a shared context; it does not recover TU
 data ownership or resolve cross-image imports. Overlapping addresses alone do
 not establish an overlay-to-overlay dependency.
 
-Migrate a unit's statics with its code; exported copies or fixed addresses do not
-resolve file-local ownership. A matching prefix or relocation-masked comparison is
-insufficient. Keep entropy declarations and other fakematches labeled as provisional.
-
 ## Metrowerks compatibility
 
 `mwcc.py` runs the pinned compiler under Wibo. An empirical context TU precedes the
@@ -84,8 +79,8 @@ native assembly `.include` directives. The header therefore keeps PaRappa's
 The unmodified mwccgap package replaces explicit assembly placeholders. The wrapper
 supplies the context TU, C++ mode, Wibo paths, and included implementations while
 preserving data alignment, ownership, and relocation targets. Configuration and the
-wrapper share source expansion and dependency discovery. Check the linked C/C++ too:
-placeholder compilation can change compiler state. Comparison objects exclude fallbacks.
+wrapper share source expansion and dependency discovery. Placeholder compilation
+can change compiler state; check its C/C++ alongside the compiler-only comparison.
 
 `elf_patcher.py` adapts vendor section types, ABI flags, and binding 13 for comparison
 copies. Link copies retain native metadata, export statics referenced by assembly,
@@ -169,26 +164,13 @@ Sony markers include `libkernl2430`, `libmc 2430`, `libcdvd 2420`, `libpad 2410`
 `libdma 2400`, `libsdr 2400`, and `libgraph2400`. They support a 2.4.x SDK family,
 not one version for every library member. Library code remains assembly.
 
-## Reference projects and tool choices
+## References
 
-These projects inform structure; compiler flags and ownership require retail evidence.
+- [PaRappa 2](https://github.com/parappadev/parappa2/tree/45694de3b6ed8d8bb0514e27bcaf091198698faf): Splat/Ninja structure and assembly macros.
+- [3s-decomp](https://github.com/crowded-street/3s-decomp/blob/main/tools/lcf/generate_lcf.py) and [mh1j](https://github.com/2Tie/mh1j/blob/main/tools/lcf/generate_lcf.py): LCF generation from Splat entries and overlay headers.
+- [SPPS](https://github.com/Daniel-McCarthy/SPPS/blob/main/Makefile) and [memory-of-alessa](https://github.com/dreamingmoths/memory-of-alessa/blob/main/Makefile): native MWLD integration.
 
-| Reference | Applied here or reason to differ |
-| --- | --- |
-| [PaRappa 2](https://github.com/parappadev/parappa2/tree/45694de3b6ed8d8bb0514e27bcaf091198698faf) | Splat/Ninja structure, assembly macros, and objdiff. MWCC requires native link objects and an LCF generated from Splat entries. |
-| [3s-decomp](https://github.com/crowded-street/3s-decomp/blob/main/tools/lcf/generate_lcf.py) | Direct Splat-entry-to-LCF generation. Its game-specific alignment tables and assembly rewrites are unnecessary here. |
-| [SPPS](https://github.com/Daniel-McCarthy/SPPS/blob/main/Makefile) | Also uses `-nodead` and compiler-only comparisons. Parsing GNU scripts and merging objects would add an unnecessary conversion step here. |
-| [memory-of-alessa](https://github.com/dreamingmoths/memory-of-alessa/blob/main/Makefile) | Native MWLD, separate compiler/linker versions, and `-mno-branch-relocs`. Keep upstream mwccgap rather than adopting its fork and larger build framework. |
-| [mh1j](https://github.com/2Tie/mh1j/blob/main/tools/lcf/generate_lcf.py) | Joint MWLD overlay regions, direct Splat entries, and LCF-written `MWo3` headers. These fit the existing generator without another build step. |
-
-[Decompals binutils v0.10](https://github.com/decompals/binutils-mips-ps2-decompals/releases/tag/v0.10)
-sets assembler alignment directly. asm-differ uses Ubuntu objdump 2.42 because the
-bundled 2.40 prints relocations preceding a selected function.
-[decomp-toolkit](https://github.com/encounter/decomp-toolkit#dwarf-dump) supplies
-DWARF 1 inspection; its GameCube/Wii reconstruction pipeline does not replace Splat.
-
-This project has four Ninja rules: assembly, MWCC, MWLD, and checksums. Its progress
-includes SDK code that PaRappa excludes, so percentages are not directly comparable.
+Progress includes SDK code that PaRappa excludes, so percentages are not directly comparable.
 
 ## Shiftability
 

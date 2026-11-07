@@ -50,48 +50,9 @@ segments:
   subsegments:
   - [0x0, asm, source/crt0]
   - [0xd0, asm, mw/gcc_wrapper]
-  - {start: 0x180, type: c, name: source/mwUtils_PS2, linker_entry: false}
-  - {start: auto, type: o, name: src/source/mwUtils_PS2.c, section: .text.mwInit .text.mwBload .text.mwLoadOverlay,
-    linker_section_order: .text}
+  - [0x180, c, source/mwUtils_PS2]
   - [0x368, pad, pad_368]
-  - {start: 0x370, type: cpp, name: system/system, linker_entry: false}
-  - {start: auto, type: o, name: src/system/system.cpp, section: .text.InitFirst__6ccHeapFv .text.SearchFree__10ccHeapFreeFUi .text.AddTbl__10ccHeapFreeFUi .text._ccMalloc__FUiUiUii
-      .text._ccFree__FPv .text.ccMemReduce__FPvUi .text.ccMalloc__FUi .text.ccMallocB__FUi
-      .text.ccMemalign__FUiUi .text.ccMemalignB__FUiUi .text.ccFree__FPv .text.__nw__FUi
-      .text.__dl__FPv .text.ccPrtChunkName__FP12ccChunkIndex .text.MenuFunc__13ccSysMenuItemFv .text.MenuFunc__18ccSysMenuItemOnOffFv
-      .text.MenuFunc__17ccSysMenuItemPushFv .text.MenuFunc__16ccSysMenuItemSelFv .text.MenuFunc__9ccSysMenuFv .text.MenuFunc__12ccSysSubMenuFv
-      .text.ccCmpChunkName__FPCcPCc .text.ccCmpChunkPathName__FPCcPCcP12ccChunkIndexi .text.ccSetSearchChunkName__FR17ccSearchChunkNamePCc .text.ccGetExternalIndex__FPC12ccChunkIndex
-      .text.ccGetExternalCCSIndex__FPC12ccChunkIndex .text.ccMatchIndex__FRC17ccSearchChunkNamePC12ccChunkIndex .text.Reset__19ccChunkSearchResultFUs .text.SetTbl__19ccChunkSearchResultFP12ccChunkBasis
-      .text.Reset__19ccSubstSearchResultFUs .text.SetTbl__19ccSubstSearchResultFPvUs .text.ccSetViewScreenClipMatrix__FPA4_fPA4_fPA4_ffffffffff .text.ccRotate__FRff
-      .text.ccMatchStr2__FPCcPCcPCci .text.ccMatchStr__FPCcPCc .text.SetAnalogStick__FPfPUcii .text.Init__5ccPadFUcUc
-      .text.Ctrl__5ccPadFv .text.SetActuater__5ccPadFiii .text.Read__5ccPadFv .text.ccPadThread__FP6ccTscb
-      .text.ccGetTexBuffSizeSub__FUcUsUs .text.ccGetTexTransSize__FUcUsUs .text.ccGetTexTransW__FUcUs .text.__ct__13ccFrameBufferFv
-      .text.ccGetBuffAdrs__FUcss .text.ccGetPageAdrs__FUcss .text.Init__12ccDrawPacketFi .text.UnifyFreeWorkAll__12ccDrawPacketFv
-      .text.GetFreeWork__12ccDrawPacketFiRP15ccDrawPacketTag .text.SearchFreeWork__12ccDrawPacketFiRP15ccDrawPacketTagi .text.__ct__16ccDrawPacketCtrlFv .text.GetWork__16ccDrawPacketCtrlFi
-      .text.Init__9ccBltDataFUcUcUsUs .text.MakePacketLoadDataSub__9ccBltDataFP7ccLayeriP10_sceDmaTag .text.MakePacketLoadDataSub__9ccBltDataFP7ccLayerP10_sceDmaTag .text.LoadData__9ccBltDataFv
-      .text.SetDataAdrs__9ccBltDataFP1 .text.__ct__8ccBltGrpFv .text.__dt__8ccBltGrpFv .text.SetBuffAdrs__8ccBltGrpFs
-      .text.AddBltInfo__8ccBltGrpFP9ccBltData .text.AddLoadImageDL__8ccBltGrpFP7ccLayer .text.GetWindowPos__6ccViewFPi .text.GetScreenClip__6ccViewFPf
-      .text.GetScreenClip__6ccViewFPi .text.ApplyLayerScreenMatrix__6ccViewFPiPf .text.SetFrame__6ccViewFffffffff .text.SetAspect__6ccViewFff
-      .text.SetLayerCenter__6ccViewFff .text.SetView__6ccViewFRC5ccCamPA4_f .text.__ct__9ccDrawEnvFv .text.Reset__9ccDrawEnvFv
-      .text.SetMipmap__9ccDrawEnvFii .text.SetMipmapMode__9ccDrawEnvFii .text.SetLightNormal__9ccDrawEnvFPfPfPf .text.SetLightColor__9ccDrawEnvFPfPfPfPf
-      .text.SetAmbient__9ccDrawEnvFPf .text.SetAmbient__9ccDrawEnvFUi .text.GetAmbient__9ccDrawEnvFv .text.GetAmbient__9ccDrawEnvFPf
-      .text.SetFogBlend__9ccDrawEnvFfUi .text.ResetFogBlend__9ccDrawEnvFv .text.SetFog__9ccDrawEnvFffffUi .text.SetFog__9ccDrawEnvFffUi
-      .text.CheckRange__7ccLightFP14ccLightSetInfoPf .text.SetLightMatrix__9ccDrawEnvFPA4_fPA4_fPf .text.EigenVector__FPfPfPA4_f .text.EigenVec2Mat__FPA4_fPfPf
-      .text.m2a__FPfPA4_f .text.a2m__FPA4_fPf .text.Init__13ccRasterNoizeFP7ccLayer .text.SetYH__13ccRasterNoizeFii
-      .text.SetY__13ccRasterNoizeFi .text.SetTex__13ccRasterNoizeFUiUi .text.SetNoize__13ccRasterNoizeFi .text.MakePacket__13ccRasterNoizeFv
-      .text.__ct__15ccBufferReverceFv .text.Init__15ccBufferReverceFv .text.MakePacket__15ccBufferReverceFv .text.__ct__16ccBufferSamplingFv
-      .text.Init__16ccBufferSamplingFv .text.SetReflex__16ccBufferSamplingFffUi .text.SetShade__16ccBufferSamplingFifUi .text.SetShade__16ccBufferSamplingFiiiiifUi
-      .text.iFuncBuffSampling0__FP9bsPacket0 .text.iFuncBuffSampling1__FP9bsPacket1 .text.MakePacket__16ccBufferSamplingFP7ccLayer .text.StoreDLNode__12ccDLSortNodeFP16ccDrawPacketCtrl
-      .text.AddPacketBack__16ccDrawPacketCtrlFP10_sceDmaTagP10_sceDmaTag .text.Add__8ccDLSortFfP10_sceDmaTagP10_sceDmaTag .text.Init__7ccLayerFsP6ccView .text.__dt__7ccLayerFv
-      .text.Refresh__7ccLayerFv .text.AddAll__7ccLayerFP10_sceDmaTag .text.OffFlipExcept__7ccLayerFv .text.OnFlipExcept__7ccLayerFv
-      .text.Add__7ccLayerFv .text.Del__7ccLayerFv .text.iFuncDrawBuffTrans__FP15BuffTransPacket .text.ccMakePacketDrawBuffTrans__FUiUiUiUiUiPiP7ccLayer
-      .text.MakePacketDrawBuffTrans__7ccLayerFP10ccTexChunk .text.Open__10ccPcmSoundFv .text.StartPlay__10ccPcmSoundFv .text.NextData__10ccPcmSoundFv
-      .text.EndPlay__10ccPcmSoundFv .text.__dt__10ccPcmSoundFv .text.Close__10ccPcmSoundFv .text.GetWriteBlock__10ccPcmSoundFv
-      .text.SetWriteBlock__10ccPcmSoundFv .text.PlayThread__10ccPcmSoundFP6ccTscb .text.ccPsmSoundPlayTh__FP6ccTscb .text.DmacVIF1__Fv
-      .text.VSyncCallBack__Fv .text.InitCCSys__Fv .text.Ctrl__8ccSystemFv .text.ccRefrashDL__Fv
-      .text.Init__8ccSystemFv .text.RefrashDMA__8ccSystemFv .text.SendDMA__8ccSystemFv .text.SetDisplayOffset__8ccSystemFii
-      .text.SwapDoubleBuffer__8ccSystemFi .text.SetFrameRate__8ccSystemFi .text.GetFrameRate__8ccSystemFv .text.SetScreenMode__8ccSystemFUsUsUi
-      .text.SetScreenModeMain__8ccSystemFv, linker_section_order: .text}
+  - [0x370, cpp, system/system]
   - [0xb624, asm, mw/runtime]
   - [0xd760, asm, msl/iostream]
   - [0xdc48, asm, sdk/sceGsResetGraph]
@@ -281,152 +242,46 @@ segments:
   - [0x366b0, asm, sdk/_write_r]
   - [0x36710, asm, sdk/__swsetup]
   - [0x36820, asm, system/libcc3d]
-  - {start: 0x400e0, type: cpp, name: system/shadow, linker_entry: false}
-  - {start: auto, type: o, name: src/system/shadow.cpp, section: .text.SetShadowNormal2__FP6Spad00 .text.SetShadowWork2__FP6Spad00iP12ccChunkIndex .text.DecodeShadowModel__FP11ccMmatChunkP12ccChunkIndexP14ccStreamReaderR14ccVertexMinMum .text.Draw__13ccShadowModelFP16ccDrawModelParam
-      .text.SetShadowGSReg__14ccShadowPacketFP7ccLayersssUcUc .text.TransFrameBuffer__FP7ccLayerssUcUcUiUi .text.FillTexBuffer__FP7ccLayerssUcUcUiiUi .text.TransShadowTex__14ccShadowPacketFi
-      .text.FillShadowBuff__14ccShadowPacketFUc .text.SetShadowPacket__14ccShadowPacketFv .text.SetShadowPacketAll__14ccShadowPacketFv .text.GetPacketList__14ccShadowPacketFi
-      .text.AddPacket__14ccShadowPacketFiPvPv .text.__ct__14ccShadowPacketFsP6ccView .text.__ct__14ccShadowPacketFP13ccShadowChunkP6ccView .text.__dt__14ccShadowPacketFv
-      .text.SetBuffer__14ccShadowPacketFiiii .text.__dt__10ccModifierFv .text.__dt__9ccMorpherFv .text.__dt__11ccOmniLightFv
-      .text.__dt__11ccSpotLightFv .text.__dt__13ccDirectLightFv .text.__dt__14ccDistantLightFv, linker_section_order: .text}
+  - [0x400e0, cpp, system/shadow]
   - [0x437e0, asm, system/libccs]
   - [0x49990, asm, system/libccs2]
-  - {start: 0x52ec0, type: cpp, name: system/libhit, linker_entry: false}
-  - {start: auto, type: o, name: src/system/libhit.cpp, section: .text.initHitCheck1__Fv .text.collisionLP__FPfPfPfPfPfPf
-      .text.__ct__9ccCharHitFv .text.__dt__9ccCharHitFv .text.HitEnable__9ccCharHitFv .text.HitDisable__9ccCharHitFv
-      .text.SetHitSW__9ccCharHitFi .text.CollisionDetection__9ccCharHitFv .text.__ct__10ccModelHitFv .text.__dt__10ccModelHitFv
-      .text.HitEnable__10ccModelHitFi .text.HitDisable__10ccModelHitFv .text.MultiplexEntryCheck__10ccModelHitFv
-      .text.ccHitCheckLM__FPfPfUi .text.ccHitCheckLM2__FPfPfUi .text._ccHitCheckLM__FPfPfUii .text.prepareHitLine__FP8HIT_LINEPfPfUiP10ccModelHit
-      .text.prepareHitSphere__FP10HIT_SPHEREPffUiP10ccModelHit .text.setNearest__Fv .text.checkHitResultAttlibute__Fv
-      .text.collisionLM__FP8HIT_LINEP10ccModelHiti .text.collisionQM__FP10HIT_SPHEREP10ccModelHiti .text.makeNormal__FPfPfPfPf
-      .text.normal2Angle__FPfPf .text.ccHitResultGrouping__Fv .text.ccModelHitCheckQ__FPfPffUii .text.ccModelHitCheckQZ__FPfPffUii,
-    linker_section_order: .text}
-  - {start: 0x55c60, type: cpp, name: system/ringbuff, linker_entry: false}
-  - {start: auto, type: o, name: src/system/ringbuff.cpp, section: .text.__ct__14ccRingBufferThFv .text.__dt__14ccRingBufferThFv
-      .text.OpenData__14ccRingBufferThFPv .text.OpenBufferData__14ccRingBufferThFPvUiUi .text.OpenBuffer__14ccRingBufferThFUiUi
-      .text.OpenBuffer__14ccRingBufferThFPvUiUi .text.CloseBuffer__14ccRingBufferThFv .text.ResetBuffer__14ccRingBufferThFv
-      .text.CheckCancelWriteBlock__14ccRingBufferThFv .text.EndWriteBlock__14ccRingBufferThFv .text.CheckWriteBlock__14ccRingBufferThFPPc
-      .text.SetWriteBlock__14ccRingBufferThFUi .text.CancelReadBlock__14ccRingBufferThFv .text.EndReadBlock__14ccRingBufferThFv
-      .text.CheckReadBlock__14ccRingBufferThFPPc .text.SetReadBlock__14ccRingBufferThFUi .text.GetReadPointer__14ccRingBufferThFv
-      .text.SetReadPointer__14ccRingBufferThFPv .text.ReadU8__14ccRingBufferThFv .text.ReadU16__14ccRingBufferThFv
-      .text.ReadS16__14ccRingBufferThFv .text.ReadU32__14ccRingBufferThFv .text.ReadS32__14ccRingBufferThFv .text.ReadFloat__14ccRingBufferThFv
-      .text.ReadStruct__14ccRingBufferThFPvUi .text.ReadPadding__14ccRingBufferThFi, linker_section_order: .text}
+  - [0x52ec0, cpp, system/libhit]
+  - [0x55c60, cpp, system/ringbuff]
   - [0x56ac8, pad, pad_56AC8]
-  - {start: 0x56ad0, type: cpp, name: system/ungzip, linker_entry: false}
-  - {start: auto, type: o, name: src/system/ungzip.cpp, section: .text.__ct__8ccUngzipFv .text.__dt__8ccUngzipFv
-      .text.SetBuffer__8ccUngzipFP14ccRingBufferThP14ccRingBufferTh .text.Decode__8ccUngzipFUi .text.updcrc__8ccUngzipFPUcUi
-      .text.GetMethod__8ccUngzipFi .text.flush_window__8ccUngzipFv .text.huft_build__8ccUngzipFPUiUiUiPUsPUsPPQ28ccUngzip4huftPi
-      .text.huft_free__8ccUngzipFPQ28ccUngzip4huft .text.inflate_codes__8ccUngzipFPQ28ccUngzip4huftPQ28ccUngzip4huftii
-      .text.inflate_stored__8ccUngzipFv .text.inflate_fixed__8ccUngzipFv .text.inflate_dynamic__8ccUngzipFv .text.inflate_block__8ccUngzipFPi
-      .text.inflate__8ccUngzipFv, linker_section_order: .text}
-  - {start: 0x59620, type: cpp, name: system/cdvd, linker_entry: false}
-  - {start: auto, type: o, name: src/system/cdvd.cpp, section: .text.ccCdInit__Fv .text.__ct__6ccCdvdFv .text.Read2__6ccCdvdFUiUiPv
-      .text.ccLoadModule__FPciPc .text.ccCdStRead__FUiPvUiRUiR10sceCdRMode .text.ReadSt__6ccCdvdFUiPv .text.StStart__6ccCdvdFUi
-      .text.StInit__6ccCdvdFv, linker_section_order: .text}
+  - [0x56ad0, cpp, system/ungzip]
+  - [0x59620, cpp, system/cdvd]
   - [0x59cb8, pad, pad_59CB8]
-  - {start: 0x59cc0, type: cpp, name: system/thread, linker_entry: false}
-  - {start: auto, type: o, name: src/system/thread.cpp, section: .text.__ct__6ccTscbFi .text.GoThread__6ccTscbFPFPv_vi
-      .text.Breath__6ccTscbFi .text.ccStartThread__FPFPv_vii .text.ccDeleteThread__FP6ccTscb .text.ccDeleteAllThread__Fv
-      .text.ccSleepThread__FP6ccTscb .text.ccSleepAllThread__Fv .text.ccSleepNoSleepThread__Fii .text.ccWakeThread__FP6ccTscb
-      .text.ccWakeAllThread__Fv .text.ccBreathThread__Fi .text.ccCheckThreadMoving__Fi .text.ccCheckThreadMovingName__FPc
-      .text.ccInitThread__Fv .text.ccThControl__FPv .text.ccThEndProcess__FPv, linker_section_order: .text}
+  - [0x59cc0, cpp, system/thread]
   - [0x5a77c, pad, pad_5A77C]
-  - {start: 0x5a780, type: cpp, name: system/main, linker_entry: false}
-  - {start: auto, type: o, name: src/system/main.cpp, section: .text.main, linker_section_order: .text}
+  - [0x5a780, cpp, system/main]
   - [0x5a838, pad, pad_5A838]
-  - {start: 0x5a840, type: cpp, name: system/oakdebug, linker_entry: false}
-  - {start: auto, type: o, name: src/system/oakdebug.cpp, section: .text.vLineSysInit__Fi .text.vLineSend__Fv, linker_section_order: .text}
+  - [0x5a840, cpp, system/oakdebug]
   - [0x5a858, pad, pad_5A858]
-  - {start: 0x5a860, type: cpp, name: system/sprite, linker_entry: false}
-  - {start: auto, type: o, name: src/system/sprite.cpp, section: .text.__ct__8ccSpriteFv .text.__dt__8ccSpriteFv .text.SetPrim__8ccSpriteFii .text.SendPacket__8ccSpriteFv
-      .text.MakePacket__8ccSpriteFii .text.MakePacketStr__8ccSpriteFPci .text.SetTag__8ccSpriteFP11ccSpriteTex .text.CopyTex__8ccSpriteFP8ccSprite
-      .text.Trans__8ccSpriteFv .text.SetTex__8ccSpriteFPcPci .text.__ct__6ccMaskFii .text.__dt__6ccMaskFv
-      .text.SendPacketS__6ccMaskFv .text.MakePacketS__6ccMaskFii, linker_section_order: .text}
+  - [0x5a860, cpp, system/sprite]
   - [0x5c900, asm, system/font]
-  - {start: 0x5faa0, type: cpp, name: system/fade, linker_entry: false}
-  - {start: auto, type: o, name: src/system/fade.cpp, section: .text.__ct__8ccScFadeFv .text.__dt__8ccScFadeFv .text.Init__8ccScFadeFv
-      .text.SendPacket__8ccScFadeFv .text.EntryFlash__8ccScFadeFiiffff .text.EntryFlash2__8ccScFadeFiiiffff .text.EntryFlash3__8ccScFadeFiiiiffff
-      .text.EntryFade__8ccScFadeFiiiffff .text.ContinueFade__8ccScFadeFiii .text.CheckFade__8ccScFadeFi .text.DeleteFade__8ccScFadeFi
-      .text.SetTag__8ccScFadeFP13ccScFadeTexDL, linker_section_order: .text}
+  - [0x5faa0, cpp, system/fade]
   - [0x6060c, pad, pad_6060C]
-  - {start: 0x60610, type: cpp, name: source/camera, linker_entry: false}
-  - {start: auto, type: o, name: src/source/camera.cpp, section: .text.ccThCamera__FPv .text.ccThCameraDelete__FPv .text.cameraInit__Fi .text.checkCameraID__Fv
-      .text.checkCameraType__Fv .text.cameraMain__Fv .text.setCameraCtrlType__Fi .text.checkCameraCtrlType__Fv
-      .text.cameraSet__Fv .text.cameraSetPos__FPfi .text.cameraSetView__FPfi .text.cameraSetRot__FPfi
-      .text.cameraGetPos__FPfi .text.cameraGetView__FPfi .text.cameraGetRot__FPfi .text.cameraGetRot2__FPfi
-      .text.changeCamera__Fi .text.cameraSetManual__FPf .text.cameraPosCalc__FPfP6CAMERA .text.cameraSetEyeLevel__FPfPf
-      .text.avoidObstacle__FPfPfPfP6CAMERA .text.cameraParamChange__FPfPf .text.cameraShockAbsorber__Fv .text.cameraShake__Fiiii
-      .text.checkCameraShakeRange__FPf .text.checkCameraDistModValue__Fv .text.cameraSoftReset__Fv .text.cameraSoftResetParam__Fssf
-      .text.ccTransPosW2CZW__FPfPff, linker_section_order: .text}
-  - {start: 0x63440, type: cpp, name: source/filelib, linker_entry: false}
-  - {start: auto, type: o, name: src/source/filelib.cpp, section: .text.ccInitFileList__Fv .text.ccFileListDeleteOne__FP10ccFileList .text.ccAddFileList__FP10ccFileList .text.ccAddFileListOne__FP10ccFileList
-      .text.ccAddFileListName__FiPc .text.fileConflictCheck__FP10ccFileList .text.ccFileExistCheck__Fi .text.ccLoadResourceFL__Fv
-      .text.FileReadTh__FP6ccTscb .text.UngzipTh__FP6ccTscb .text.ccFileListLoad__FPv .text.searchFname__FP8FILELIST
-      .text.ccLoadFLAdd__FP10ccFileList .text.ccLoadFLAddOne__FP10ccFileList .text.ccLoadFLStart__Fv .text.loadCheck__Fv, linker_section_order: .text}
-  - {start: 0x65630, type: cpp, name: source/mcard, linker_entry: false}
-  - {start: auto, type: o, name: src/source/mcard.cpp, section: .text.ccMcardInit__Fv .text.__ct__7ccMcardFv .text.getInfo__7ccMcardFii .text.Format__7ccMcardFii
-      .text.MakeDir__7ccMcardFii .text.DataWrite__7ccMcardFiiiPvi .text.SaveSys__7ccMcardFiiPvi .text.DataRead__7ccMcardFiiiPvii
-      .text.ReadSys__7ccMcardFiiPvii .text.CheckPort__7ccMcardFii .text.errorCheck__7ccMcardFii, linker_section_order: .text}
-  - {start: 0x67180, type: cpp, name: source/mother, linker_entry: false}
-  - {start: auto, type: o, name: src/source/mother.cpp, section: .text.Init__6ccGameFv .text.ChangeRequest__6ccGameFii .text.InitScene__6ccGameFv .text.ChangeScene__6ccGameFiiiiii
-      .text.ChangeArea__6ccGameFii .text.CheckSceneReplace__6ccGameFv .text.CompArea__6ccGameFv .text.CompTown__6ccGameFv
-      .text.CompField__6ccGameFv .text.CompDungeon__6ccGameFv .text.SetInBattle__6ccGameFi .text.ccResetPlayTime__Fv
-      .text.ccAddPlayTime__Fv .text.ccThMotherDelete__FPv .text.ccThMother__FPv .text.ccLoadOverlay__FiPc
-      .text.ccThLoadOverlay__FP6ccTscb .text.ccSetupDemo__Fv .text.ccSetupDesktop__Fv .text.ccSetupToppage__Fv
-      .text.ccSetupNewGame__Fv .text.ccSetupGameCtrl__Fv .text.ccThExecuteStream__FP6ccTscb .text.ccSetFileListCmn__Fv
-      .text.ccSetFileListGcmn__Fv .text.ccSetFileListTown__Fv .text.ccSetFileListTownDel__Fv .text.ccSetFileListField__Fv
-      .text.ccSetFileListFieldDel__Fv .text.ccSetFileListDungeon__Fv .text.ccSetFileListDungeonDel__Fv .text.ccSetFileListDemo__Fv
-      .text.ccSetFileListDesktop__Fv .text.ccSetFileListToppage__Fv, linker_section_order: .text}
+  - [0x60610, cpp, source/camera]
+  - [0x63440, cpp, source/filelib]
+  - [0x65630, cpp, source/mcard]
+  - [0x67180, cpp, source/mother]
   - [0x69b00, asm, source/dtmenu]
   - [0x715e0, asm, source/sdmng]
   - [0x794b0, asm, source/sndlib]
-  - {start: 0x80e40, type: cpp, name: source/sndSYS, linker_entry: false}
-  - {start: auto, type: o, name: src/source/sndSYS.cpp, section: .text.ccLoad_SndModules__Fv .text.__ct__7ccSoundFv
-      .text.ccSoundMain__FPv .text.main_loop__Fi .text.gameInterrupt__7ccSoundFv .text.ccFade__7ccSoundFv .text.ccSceneFade__7ccSoundFv
-      .text.sdCommand__7ccSoundFv .text.ccSndCmd__Fii .text.ccTransToIOP__FPvPvi .text.ccSndInit__Fv .text.rpcInit__Fv
-      .text.rpcInit3__Fv .text.spuInit__Fv .text.ccSndCommSeLoad__Fv .text.ccSndSQLoad__Fi .text.ccSetCSL__Fv .text.ccSndSysWait__Fv
-      .text.ccSoundRpc__FPv .text.sqStatusGet__Fv .text.initBeforeLoad__7ccSoundFv .text.initAfterLoad__7ccSoundFv
-      .text.rpcInit2__Fv .text.ccSndCmd3__Fii .text.bgmChange__7ccSoundFv .text.ccSndChangeData__FP8WaveDatai .text.sewordCmd__Fii
-      .text.sewordCmd2__FiPvi .text.sewordCmd2a__Fii .text.strSeInit__7ccSoundFi .text.strSeEnd__7ccSoundFv .text.ccSndGetStatus__Fv,
-    linker_section_order: .text}
+  - [0x80e40, cpp, source/sndSYS]
   - [0x8414c, pad, pad_8414C]
   - [0x84150, asm, source/strdemo]
-  - {start: 0x97d70, type: cpp, name: source/stream, linker_entry: false}
-  - {start: auto, type: o, name: src/source/stream.cpp, section: .text.ccCheckReadBlock__Fv .text.__ct__16ccStreamLoadPlayFv
-      .text.WaitEnd__16ccStreamLoadPlayFv .text.ResetPause__16ccStreamLoadPlayFv .text.CheckPause__16ccStreamLoadPlayFv
-      .text.PrtBlock__16ccStreamLoadPlayFii .text.ExitScene__16ccStreamLoadPlayFv .text.ccReadThread__FP6ccTscb
-      .text.ReadThread__16ccStreamLoadPlayFP6ccTscb .text.ccGzipThread__FP6ccTscb .text.GzipDecodeThread__16ccStreamLoadPlayFP6ccTscb
-      .text.ccDecodeThread__FP6ccTscb .text.DecodeThread__16ccStreamLoadPlayFP6ccTscb .text.ccRequestLoadStream__Fi
-      .text.ccStreamInit__Fi .text.RequestStrPlay__16ccStreamLoadPlayFi .text.searchPreLoad__16ccStreamLoadPlayFv
-      .text.ccLoadStreamOnMemReadTh__FP6ccTscb .text.ccLoadStreamOnMemGzipTh__FP6ccTscb .text.ccLoadStreamOnMemDelete__FP18ccStreamLoadOnmTbl
-      .text.ccLoadStreamOnMem__16ccStreamLoadPlayFP10STREAMDATAPi .text.ccRequestLoadStreamGateHack__Fiii .text.RequestStrPlayGH__16ccStreamLoadPlayFii
-      .text.ccGetStreamFrame__Fv .text.ccGetStreamNum__Fv .text.ccGetStreamAdrs__Fv .text.ccGetStreamCode__Fv, linker_section_order: .text}
+  - [0x97d70, cpp, source/stream]
   - [0x9abf4, pad, pad_9ABF4]
-  - {start: 0x9ac00, type: cpp, name: source/loaddisp, linker_entry: false}
-  - {start: auto, type: o, name: src/source/loaddisp.cpp, section: .text.__dt__10ccLoadDispFv .text.ccLoadDispInit__Fv
-      .text.setupInit__10ccLoadDispFv .text.townSetup__10ccLoadDispFv .text.serverSetup__10ccLoadDispFv .text.fieldSetup__10ccLoadDispFv
-      .text.allDisp__10ccLoadDispFi .text.townDisp__10ccLoadDispFv .text.fieldDisp__10ccLoadDispFv .text.serverDisp__10ccLoadDispFv
-      .text.ccLoadDispThDel__FPv .text.ccLoadDispTh__FPv .text.ccLoadDispCheck__Fv, linker_section_order: .text}
+  - [0x9ac00, cpp, source/loaddisp]
   - [0x9c454, pad, pad_9C454]
   - [0x9c460, asm, source/world_man]
-  - {start: 0xa4580, type: cpp, name: source/message, linker_entry: false}
-  - {start: auto, type: o, name: src/source/message.cpp, section: .text.__ct__9ccMessageFv .text.__dt__9ccMessageFv .text.Disp__9ccMessageFv .text.Close__9ccMessageFv
-      .text.CloseInstant__9ccMessageFv .text.SetMsg__9ccMessageFP9ccMsgDataPc .text.Open__9ccMessageFP9ccMsgDataPcii .text.Change__9ccMessageFP9ccMsgDataPcii
-      .text.SetMsg__9ccMessageFP11ccEvMsgDataPc .text.Open__9ccMessageFP11ccEvMsgDataPcii .text.Change__9ccMessageFP11ccEvMsgDataPcii .text.Check__9ccMessageFi
-      .text.DispMsg__9ccMessageFP9ccMsgDataPc .text.DispMsg__9ccMessageFP11ccEvMsgDataPc .text.SetInfo__9ccMessageFPPc .text.OpenInfo__9ccMessageFPcPcPcPcii
-      .text.ChangeInfo__9ccMessageFPcPcPcPcii .text.DispInfo__9ccMessageFPcPcPcPc .text.__ct__9ccChatMsgFv .text.__dt__9ccChatMsgFv
-      .text.Disp__9ccChatMsgFi .text.CheckScope__9ccChatMsgFv .text.OpenChat__9ccChatMsgFP6ccCharPc .text.CloseChat__9ccChatMsgFv
-      .text.DrawWindow__9ccChatMsgFiiiii, linker_section_order: .text}
+  - [0xa4580, cpp, source/message]
   - [0xa6c70, asm, source/evmng]
   - [0xb7860, asm, source/menuwin]
   - [0xbc2f0, asm, source/particle]
   - [0xc2c30, asm, source/effect]
-  - {start: 0xd9620, type: cpp, name: source/calc, linker_entry: false}
-  - {start: auto, type: o, name: src/source/calc.cpp, section: .text.genrand__Fv .text.ccInitRand__Fv .text.ccRand__Fv
-      .text.ccRandF__Fv .text.ccRandF__Ff .text.ccRandF__Fff .text.ccRandS__Fv .text.ccGetDirc0__FPfPf .text.ccGetDirc__FPfPf
-      .text.ccGetDist__FPfPf .text.ccGetDist3D__FPfPf .text.ccGetDircChg__Fssi .text.ccGetDircChgF__Fffi .text.ccSetDirc__FPffi
-      .text.ccSetRad__FPfff .text.ccSetRadDisperse__FPff .text.ccSetDist__FPfff .text.ccGetDircPL__FPf .text.ccCheckCameraDeg__FPfs
-      .text.ccGetCameraTransparency__FPfffff .text.ccGetCameraTransparency__FPfffffRi .text.RAD2DEG__Ff .text.DEG2RAD__Fs,
-    linker_section_order: .text}
+  - [0xd9620, cpp, source/calc]
   - [0xdabfc, pad, pad_DABFC]
   - [0xdac80, databin, vu/_vif_0]
   - [0xdea80, databin, vu/kf14x16]

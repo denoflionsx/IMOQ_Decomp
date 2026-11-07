@@ -245,6 +245,9 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units, nonm
             dependencies.append(CONTEXT)
         variables = {'flags': FILE_FLAGS.get(unit, DEFAULT_FLAGS), 'context': context,
                      'names': ' '.join('--symbol-names ' + str(path) for path in symbol_name_files(target))}
+        obj = f'build/{target}/{src}.o'
+        raw = str(Path(obj).with_suffix('.raw.o'))
+        variables['raw'] = raw
         outputs = []
         if unit in linked:
             owned = owned_sections[unit]
@@ -264,7 +267,7 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units, nonm
             link = f'build/src/{unit}{src.suffix.lower()}.o'
             dependencies += [keep, keep_local, refs_path]
             outputs.append(link)
-            link_input = f'build/{target}/{src}.raw.o'
+            link_input = raw
             literals = ''
             if has_assembly:
                 link_input = f'build/{target}/{src}.asm.o'
@@ -289,9 +292,6 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units, nonm
                 f'--keep-local-names {keep_local} {link_input} {link}')
         else:
             variables['flags'] += ' -DNON_MATCHING'
-        obj = f'build/{target}/{src}.o'
-        raw = str(Path(obj).with_suffix('.raw.o'))
-        variables['raw'] = raw
         dependencies += [str(path) for path in sorted(sources - {src})]
         ninja.build(obj, 'mwcc', str(src), implicit=dependencies, implicit_outputs=[raw] + outputs, variables=variables)
         if unit in linked or report['name'] in nonmatching:
@@ -325,7 +325,6 @@ def target_layout(target, basename, entries, linked):
     objects, seen, boundaries = [], set(), set()
     starts = {'data_start': DATA_SECTIONS, 'bss_start': {'.sbss', '.bss'}}
     has_init = any(entry.segment.name == 'static_init' for entry in entries)
-    small_data = False
     for entry in entries:
         if entry.segment.type == 'pad':
             body.append(f'. = . + 0x{entry.segment.size:X};')
@@ -348,9 +347,9 @@ def target_layout(target, basename, entries, linked):
                     boundaries.add(name)
         if entry.segment.name == 'static_init':
             body.append(f'_{target}_init_start = .;' if overlay else '__static_init = .;')
-        if target == 'main' and entry.section_order_type == '.sdata' and not small_data:
+        if target == 'main' and entry.section_order_type == '.sdata' and '.sdata' not in boundaries:
             # Small data starts 0x8000 below GP; the empty exception table precedes it.
-            small_data = True
+            boundaries.add('.sdata')
             body += ['_gp = . + 0x8000;', '__exception_table_start__ = .;', '__overlay_info = .;']
         body.append(f'{flat_name(obj)} ({selector})')
     if overlay:

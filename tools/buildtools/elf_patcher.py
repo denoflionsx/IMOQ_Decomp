@@ -324,8 +324,11 @@ def main():
         reorder_functions(data, args.order.read_text().split())
     gone = extern_sections(data, args.extern_section)
     discard_unkept(data, set(args.keep_symbols.read_text().split()))
-    bound = bind_literals(data, {name: bytes.fromhex(value) for name, value in
-                               (line.split() for line in args.literals.read_text().splitlines())}) if args.literals else set()
+    literals = {}
+    if args.literals:
+        literals = {name: bytes.fromhex(value) for name, value in
+                    (line.split() for line in args.literals.read_text().splitlines())}
+    bound = bind_literals(data, literals) if literals else set()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_bytes(data)
     arguments = [argument for name in sorted(bound) for argument in ('--localize-symbol', name)]

@@ -51,6 +51,15 @@ def download(url, expected):
     return data
 
 
+def extract_changed(archive, directory, members=None):
+    for member in archive.getmembers() if members is None else members:
+        path = Path(directory, member.name)
+        if member.isfile() and path.is_file() and path.read_bytes() == archive.extractfile(member).read():
+            path.chmod(member.mode)
+        elif not member.isdir() or not path.is_dir():
+            archive.extract(member, directory, filter='data')
+
+
 def main():
     if not Path('configure.py').is_file():
         raise SystemExit('Run from the repository root.')
@@ -66,7 +75,7 @@ def main():
             data = download(url, package_hash)
             path.parent.mkdir(parents=True, exist_ok=True)
             with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as archive:
-                archive.extractall(path.parent, filter='data')
+                extract_changed(archive, path.parent)
             if not file_matches(path, expected):
                 raise ValueError(f'{label} executable checksum mismatch')
     for name, url, expected in FILES:
@@ -83,9 +92,9 @@ def main():
             member.name = member.name.partition('/')[2]
             if member.isfile() and (member.name.startswith('mwccgap/') or member.name in ('mwccgap.py', 'LICENSE', 'README.md')):
                 members.append(member)
-        archive.extractall('tools/mwccgap', members=members, filter='data')
+        extract_changed(archive, 'tools/mwccgap', members)
     with tarfile.open('tools/bin/binutils.tar.gz') as archive:
-        archive.extractall('tools/binutils', filter='data')
+        extract_changed(archive, 'tools/binutils')
     print('Tools ready.')
 
 
