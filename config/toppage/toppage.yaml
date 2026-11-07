@@ -55,12 +55,16 @@ segments:
   - [0xf30, cpp, source/bbs]
   - [0x415c, pad, pad_415C]
   - [0x4180, .data, source/toppage]
-  - [0x41a0, data, source/bbsmsg]
-  - [0x5f50, data, source/bbsmsgP]
+  - {start: 0x41a0, type: data, name: source/bbsmsg, linker_entry: false}
+  - {start: auto, type: o, name: src/source/bbsmsg.cpp, section: .data, linker_section_order: .data}
+  - {start: 0x5f50, type: data, name: source/bbsmsgP, linker_entry: false}
+  - {start: auto, type: o, name: src/source/bbsmsgP.cpp, section: .data, linker_section_order: .data}
   - [0x7d00, .rodata, source/toppage]
   - [0x7dd5, pad, pad_7DD5]
   - [0x7dd8, .rodata, source/bbs]
   - [0x7e79, pad, pad_7E79]
-  - [0x7e80, rodata, source/bbsmsg]
-  - [0x18d50, rodata, source/bbsmsgP]
+  - {start: 0x7e80, type: rodata, name: source/bbsmsg, linker_entry: false}
+  - {start: auto, type: o, name: src/source/bbsmsg.cpp, section: .rodata, linker_section_order: .rodata}
+  - {start: 0x18d50, type: rodata, name: source/bbsmsgP, linker_entry: false}
+  - {start: auto, type: o, name: src/source/bbsmsgP.cpp, section: .rodata, linker_section_order: .rodata}
 - [0x2a300]
