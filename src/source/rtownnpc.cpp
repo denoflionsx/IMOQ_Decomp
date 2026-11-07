@@ -83,6 +83,18 @@ typedef char check_size_ccRtownPC[sizeof(ccRtownPC) == 0x2f0 ? 1 : -1];
 
 ccEffect* effAfterDrain(ccChar* ch, int type);
 void ccEntryCmnd(ccChar* cmnd);
+// The name is ours.
+inline void Chat(char* m, ccChar* c)
+{
+    ccChat->OpenChat(c, m);
+}
+
+// The name is ours.
+inline float VecLength(float* v)
+{
+    return sqrtf(sceVu0InnerProduct(v, v));
+}
+
 void ccSeSetParamPC(unsigned int code, ccChar* ch, int type);
 void ccEffPawSmoke(ccChar* ch, float spd);
 
@@ -447,6 +459,7 @@ static char merchanNum[5][5] = {
 };
 
 static int rtpcChatNum;
+static int rtpcChatCnt[3];
 static char** chatMesRandTbl;
 static unsigned char talkFlagChatPC;
 static class ccRtownPC* rtpcPtr;
@@ -665,7 +678,226 @@ unsigned char ccRtownPC::main()
     }
     return 0;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", normalMode__9ccRtownPCFv);
+int ccRtownPC::normalMode()
+{
+    float farDist = 4400.0f;
+    sceVu0FVECTOR pos2;
+    char** chatTbl;
+
+    switch (actNum) {
+    case 0:
+        if (eventMng->entryNpcNum < 10) {
+            float ds = VecLength(posP);
+
+            dist = ds;
+            if (ds < farDist) {
+                actNum = 1;
+                ccNaviGetLandmarkPos(pos, markPos[0]);
+                changeRoute(0);
+            }
+        }
+        return 1;
+    case 1:
+        if (eventMng->entryNpcNum < 10) {
+            float ds = VecLength(posP);
+
+            if (ds < farDist && ds > 4200.0f) {
+                if (dist >= ds) {
+                    actNum = 3;
+                    actProcess = 0;
+                    bodyHit.HitEnable();
+                    eventMng->entryNpcNum++;
+                    ccEntryCmnd(this);
+                    transrate = 1.0f;
+                    break;
+                }
+                dist = ds;
+                return 1;
+            }
+        }
+        actNum = 0;
+        return 1;
+    case 6:
+        ccNaviGetLandmarkPos(pos2, targetNum);
+        navi.RouteSearchByMap(pos, pos2);
+        navi.landmark++;
+        navi.GetDestination(nextPos);
+        actNum = 3;
+        ccEntryCmnd(this);
+        bodyHit.HitEnable();
+        eventMng->entryNpcNum++;
+        break;
+    case 3:
+        switch (actProcess) {
+        case 0:
+            anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[2], 0), 0);
+            actProcess++;
+            break;
+        case 1: {
+            float ds = VecLength(posP);
+
+            dist = ds;
+            if (ds > farDist) {
+                actNum = 0;
+                actProcess = 0;
+                bodyHit.HitDisable();
+                eventMng->entryNpcNum--;
+                ccDeleteCmnd(this);
+                return 1;
+            }
+            break;
+        }
+        }
+        move();
+        break;
+    case 2:
+        if (actProcess == 0) {
+            anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[0], 0), 0);
+            actProcess++;
+        }
+        ccSetDirc(&dirc[2], plDirc, 0x40);
+        break;
+    case 4:
+        switch (actProcess) {
+        case 0:
+            if (!whatShop()) {
+                actProcess = 1;
+                actNum = 3;
+                actCnt = 0;
+                changeRoute(1);
+            }
+            else {
+                anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[0], 0), 0);
+                actProcess++;
+                actCnt = 0;
+            }
+            break;
+        case 1:
+            ccSetDirc(&dirc[2], merchanDeg, 0x40);
+            if (actCnt++ > 60) {
+                actCnt = 0;
+                changeRoute(1);
+                actProcess++;
+            }
+            break;
+        case 2:
+            if (actCnt++ > 30) {
+                actProcess = 0;
+                actNum = 3;
+                chatTbl = rtpcChatMesShop[shopNum];
+                Chat(chatTbl[ccRand() & 3], this);
+            }
+            break;
+        }
+        break;
+    case 5:
+        if (!talkFlagChatPC) {
+            switch (actProcess) {
+            case 0:
+                bodyHit.HitEnable();
+                eventMng->entryNpcNum++;
+                ccEntryCmnd(this);
+                anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[0], 0), 0);
+                actProcess++;
+                actCnt = 0;
+                rtpcChatNum = 0;
+                break;
+            case 1:
+                if (plDist < farDist) {
+                    ccSetDirc(&dirc[2], ccGetDirc0(pos, nextPos), 0x40);
+                    if (chatGp.gpNum == 0) {
+                        rtpcChatCnt[chatGp.gpID]++;
+                        if (rtpcChatCnt[chatGp.gpID] > 240) {
+                            rtpcChatCnt[chatGp.gpID] = 0;
+                            actCnt = 0;
+                        }
+                        else if (rtpcChatCnt[chatGp.gpID] == 120) {
+                            rtpcChatNum++;
+                            if (rtpcChatNum > 12) {
+                                rtpcChatNum = 0;
+                            }
+                            else {
+                                rtpcChatCnt[chatGp.gpID] = 0;
+                            }
+                        }
+                    }
+                    if (rtpcChatNum % 3 == chatGp.gpNum) {
+                        if (actCnt == 0) {
+                            Chat(chatMesRandTbl[rtpcChatNum], this);
+                            actCnt = 1;
+                        }
+                    }
+                    else {
+                        actCnt = 0;
+                    }
+                }
+                break;
+            case 2:
+                if (eventMng->entryNpcNum < 10) {
+                    float ds = VecLength(posP);
+
+                    if (ds < farDist && ds > 4200.0f) {
+                        if (dist >= ds) {
+                            actProcess = 0;
+                            break;
+                        }
+                        dist = ds;
+                        return 1;
+                    }
+                }
+                break;
+            }
+        }
+        break;
+    case 7:
+        switch (actProcess) {
+        case 0:
+            anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[0], 0), 0);
+            actProcess++;
+            break;
+        case 1:
+            bodyHit.HitDisable();
+            eventMng->entryNpcNum--;
+            ccDeleteCmnd(this);
+            effTransfer(this);
+            actProcess++;
+            break;
+        case 2:
+            transrate -= 0.02f;
+            if (transrate < 0.0f) {
+                transrate = 0.0f;
+                actProcess++;
+                actCnt = 0;
+                changeRoute(1);
+            }
+            break;
+        case 3:
+            if (actCnt++ > 90) {
+                actProcess++;
+                effTransfer(this);
+            }
+            ccSetDirc(&dirc[2], ccGetDirc0(pos, nextPos), 0x40);
+            break;
+        case 4:
+            transrate += 0.02f;
+            if (transrate > 1.0f) {
+                transrate = 1.0f;
+                actProcess++;
+                actCnt = 0;
+            }
+            break;
+        case 5:
+            actNum = 3;
+            actProcess = 0;
+            ccEntryCmnd(this);
+            bodyHit.HitEnable();
+            eventMng->entryNpcNum++;
+            break;
+        }
+        break;
+    }
+    return 0;
+}
 int ccRtownPC::eventMode()
 {
     float ds;
@@ -965,4 +1197,3 @@ void ccAddRtpcWeapon(int id)
         }
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", rtpcChatCnt);
