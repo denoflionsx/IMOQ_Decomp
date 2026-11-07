@@ -192,6 +192,15 @@ and index (which shrank main, so the image used the linker's ELF), loading a mem
 card save on the desktop and logging in (THE WORLD, then LOG IN on The World's own
 menu) showed Orca's `evMsgM102[0]` and Kite's `evMsgM102[1]` in Mac Anu.
 
+Moving data is only safe when every reference to it is symbolic. The first build with
+`msgtbl`'s text replaced moved GCMN's bss, and Orca appeared in the water at Mac Anu:
+`mother`, `evmng`, and `camera` in main reached GCMN's `ccPartyManager`, `ccSpcManager`,
+and `StartPos` through labels pinned to their retail addresses. `main.reloc_addrs.txt`
+now binds them to GCMN's symbols, after which the same build placed Orca correctly. Main
+still reaches other overlay addresses by number (`build/undefined_syms_auto_main.txt`),
+but none in memory that text edits move. A `msgtbl` line has not been seen on screen
+yet; the opening tutorial uses `evmsg`.
+
 ## Disc layout
 
 | Path | Size | Contents |
