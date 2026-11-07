@@ -188,6 +188,17 @@ declarations within the TU; prior TUs and path-length changes did not fix its
 tested cases. The archive was inspected, not imported
 (SHA-256 `98c147284700373bfd88ccd283265afcfafe4856ffca9caddfb87482f031143a`).
 
+Byte +5 is the float node's `hascall` flag; a stale nonzero value moves that call
+argument earlier. Nodes come from a bump arena (`0x433320`) that `0x433410` rewinds
+after each function without clearing, so the byte is whatever earlier arena use in
+the TU left at that address. Each TU starts with new blocks, and under wibo memory
+past the TU's earlier arena use reads as zero. Setting the byte under gdb (break at
+`0x4694EB` once wibo has resolved imports) gives retail's order for the affected
+calls in the `EVENTAREA03` and `EVENTAREA05` constructors, `EVENTAREA02::ChangeBlock`'s
+second fog call, `ccGimEtc::ctrlFountain`'s dust-ring and window-offset calls, and
+`Audio_control::MainAudio_control`. Those nodes lie past all earlier arena use in the
+TU, so no change within the TU supplies the value.
+
 To inspect the compiler and retail metadata:
 
 ```sh
