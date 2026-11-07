@@ -549,11 +549,8 @@ void ROOTTOWN01::DrawFloor(float* camPos)
 }
 
 #ifdef NON_MATCHING
-// Differs only in the tmpy/tmpy2 stores, where 36.0f loads after the icon's y.
 void ROOTTOWN01::DrawMap()
 {
-    static float r;
-    static signed char init;
     sceVu0FVECTOR direc;
     sceVu0FVECTOR pos;
     int i;
@@ -566,10 +563,8 @@ void ROOTTOWN01::DrawMap()
 
     addy = 0;
     cy = (maph - 160) / 2;
-    if (!init) {
-        r = 0.0f;
-        init = 1;
-    }
+    static float r = 0.0f;
+
     if (worldman->townMapMode == 1) {
         return;
     }

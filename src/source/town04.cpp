@@ -390,11 +390,8 @@ void ROOTTOWN04::DrawFloor()
 }
 
 #ifdef NON_MATCHING
-// TODO: finish adapting DrawMap from town05.
 void ROOTTOWN04::DrawMap()
 {
-    static signed char init;
-    static float r;
     int bx1;
     int bx2;
     int by1;
@@ -414,10 +411,8 @@ void ROOTTOWN04::DrawMap()
 
     addy = 0;
     cy = (maph - 160) / 2;
-    if (!init) {
-        r = 0.0f;
-        init = 1;
-    }
+    static float r = 0.0f;
+
     if (worldman->townMapMode == 1) {
         return;
     }
