@@ -706,7 +706,12 @@ void ccSPC::ClearReserveWeapon(int listNum)
     rp->oldWeapon = -1;
     rp->weaponNew = 0;
 }
-#ifdef NON_MATCHING
+// Inferred party setter; its original name is unknown.
+inline void SetPartyMemberChar(int index, ccChar* character)
+{
+    ccPartyManager.memberChar[index] = character;
+}
+
 void ccSPC::SetParty()
 {
     int i;
@@ -722,13 +727,10 @@ void ccSPC::SetParty()
             }
             ccHalt();
         found:
-            ccPartyManager.memberChar[i] = registry[j].charPtr;
+            SetPartyMemberChar(i, registry[j].charPtr);
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", SetParty__5ccSPCFv);
-#endif
 void ccGetStartPositions(int f1, int f2, int f3)
 {
     STPOS* sp = StartPos;

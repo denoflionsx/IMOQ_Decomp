@@ -119,6 +119,11 @@ inline void SetForbid(short f, ccMenuCtrl* m)
     m->forbid = f;
 }
 
+inline void SetForbidChatExcept(short f, ccMenuCtrl* m)
+{
+    m->forbidChatExcept = f;
+}
+
 // Counts a timer down; true when it runs out. The name is ours.
 inline int TimeUp(int* t)
 {
@@ -396,8 +401,6 @@ static void ccThBoss08Delete(void* bs)
 {
     delete (ccBoss08*)bs;
 }
-#ifdef NON_MATCHING
-// tscb and bs take each other's saved registers.
 void ccThBoss08(ccTscb* tscb)
 {
     ccBoss08* bs;
@@ -411,13 +414,13 @@ void ccThBoss08(ccTscb* tscb)
         tscb->Breath(1);
         bs->Main();
     } while (!bs->CheckExit());
-    ccMenu->forbid = 0;
-    ccMenu->forbidChatExcept = 0;
+    SetForbid(0, ccMenu);
+    SetForbidChatExcept(0, ccMenu);
     scFadeDef->EntryFlash(30, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
     delete bs;
     ccThBoss08b_Main(tscb);
-    ccMenu->forbid = 0;
-    ccMenu->forbidChatExcept = 0;
+    SetForbid(0, ccMenu);
+    SetForbidChatExcept(0, ccMenu);
     worldman->SetLastStage();
     ccThBoss08c_Main(tscb);
     tscb->param[0] = 1;
@@ -425,9 +428,6 @@ void ccThBoss08(ccTscb* tscb)
         tscb->Breath(1);
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", ccThBoss08__FP6ccTscb);
-#endif
 ccBoss08::ccBoss08()
 {
     int i;
@@ -1670,11 +1670,10 @@ void ccBoss08Seed::OnThinkCountDown()
         }
     }
 }
-#ifdef NON_MATCHING
-// The effect-create and SetScaleAnm calls load their last float argument first.
 void ccBoss08Seed::OnThinkFire()
 {
     ccEffectElement* eff;
+    ccBoss08* p;
 
     switch (actProccess) {
     case 0:
@@ -1686,10 +1685,11 @@ void ccBoss08Seed::OnThinkFire()
             m_effFlush = 0;
             eff = effExplode3(pos, moveVector, 1.0f, 0);
             ccSeOn3D(35, pos);
-            if (eff) {
+            if (eff != 0) {
                 eff->SetScaleAnm(1.0f, 4.0f, 15.0f);
             }
-            ((ccBoss08*)master)->SendMessage(this, 0);
+            p = (ccBoss08*)master;
+            p->SendMessage(this, 0);
             actProccess++;
             EraseCmndTarget();
             OffBodyHit();
@@ -1703,9 +1703,6 @@ void ccBoss08Seed::OnThinkFire()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", OnThinkFire__12ccBoss08SeedFv);
-#endif
 void ccBoss08Seed::OnThinkDead()
 {
     float t;
