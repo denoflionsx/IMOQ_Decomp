@@ -14,13 +14,19 @@ For `ccMask::MakePacketS`, run from the repository root in the activated environ
 mkdir -p build/m2c
 symbol=MakePacketS__6ccMaskFii
 cpp -P -Iinclude tools/m2c_context/sprite.c -o build/m2c/sprite.ctx.c
+sed -E -e 's/\$t0\b/$8/g; s/\$t1\b/$9/g; s/\$t2\b/$10/g; s/\$t3\b/$11/g' \
+    -e 's/\$t4\b/$12/g; s/\$t5\b/$13/g; s/\$t6\b/$14/g; s/\$t7\b/$15/g' \
+    "asm/main/nonmatchings/system/sprite/$symbol.s" > "build/m2c/$symbol.s"
 python tools/m2c/m2c.py -t mipsee-mwcc-c++ \
     --context build/m2c/sprite.ctx.c --knr --pointer-style left --comment-style oneline \
-    -f "$symbol" "asm/main/nonmatchings/system/sprite/$symbol.s" > "build/m2c/$symbol.cpp"
+    -f "$symbol" "build/m2c/$symbol.s" > "build/m2c/$symbol.cpp"
 ```
 
 The pseudocode and expanded context stay together in ignored `build/m2c/`.
 Use `mipsee-mwcc-c++` for the EE ABI and Metrowerks C++ symbols.
+The analysis copy uses physical register numbers for Splat's O32 `t0`–`t7`
+aliases. Without this conversion, m2c mistakes EE arguments in registers 8–11
+for temporaries and can report unset arguments after `$a3`.
 
 For another function, prepare a small C context from its headers and retail DWARF,
 then substitute its assembly path, symbol, and context in the command. Include
