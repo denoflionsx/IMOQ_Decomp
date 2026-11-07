@@ -1,3 +1,4 @@
+#include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"
 #include "source/calc.h"
@@ -390,6 +391,7 @@ static inline float CloudRad(float deg)
     return 9.58738e-05f * t;
 }
 
+#ifdef NON_MATCHING
 void CLOUD::SetPos()
 {
     int p;
@@ -459,6 +461,9 @@ void CLOUD::SetPos()
     eff->rotate = CloudRad(rot);
     patNum = fieldrand(eff->patNum);
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/snow", SetPos__5CLOUDFv);
+#endif
 
 void CLOUD::Init(ccStream* ccs, int t)
 {
@@ -483,6 +488,7 @@ void CLOUD::Init(ccStream* ccs, int t)
     SetPos();
 }
 
+#ifdef NON_MATCHING
 void CLOUD::Move()
 {
     sceVu0FVECTOR lp;
@@ -533,6 +539,9 @@ void CLOUD::Move()
         break;
     }
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/snow", Move__5CLOUDFv);
+#endif
 
 void CLOUD::Draw()
 {

@@ -25,7 +25,7 @@ ninja
 ```
 
 Configuration verifies the inputs, extracts the ELF's main load image, and runs
-Splat. It cleans generated artifacts by default; `--noclean` preserves them.
+Splat. It cleans generated artifacts by default; `--noclean` and `--objdiff` preserve them.
 Reconfigure after changing layouts, compiler flags, the source-file inventory, or
 assembly includes. Ordinary source and header edits only need Ninja.
 
@@ -55,8 +55,12 @@ Launch the GUI from the activated environment so it can invoke Ninja.
 
 References in `obj/<target>/` include unfinished code and libraries. Comparison
 objects exclude assembly fallbacks. Use `complete_code` and `complete_units`
-for completed-TU progress; `matched_data` does not establish data ownership or
-cover all game data. Image checksums exclude BSS, whose bounds and symbol
+for completed-TU progress. README also counts linked C/C++ functions in partial
+units, using retail function sizes after image verification; fallback functions
+remain excluded. Placeholder compilation can change compiler state, so check
+the combined object's C/C++ when an initial compiler-only comparison differs.
+`matched_data` does not establish data ownership or cover all game data.
+Image checksums exclude BSS, whose bounds and symbol
 addresses must also be checked in the map.
 
 Enable an unfinished source attempt:

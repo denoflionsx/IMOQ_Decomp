@@ -1,4 +1,5 @@
 #include "include_asm.h"
+#include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"
 #include "source/calc.h"
@@ -235,6 +236,7 @@ void TOBJ::Draw()
     }
 }
 
+#ifdef NON_MATCHING
 void TOBJ::Move()
 {
     ccMaterial* mat;
@@ -346,6 +348,10 @@ void TOBJ::Move()
         sleep = fieldrand(100) + 30;
     }
 }
+#else
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/tobj", lit982_696CC0);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/tobj", Move__4TOBJFv);
+#endif
 
 BIRD::BIRD()
 {

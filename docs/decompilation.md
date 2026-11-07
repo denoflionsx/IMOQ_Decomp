@@ -14,30 +14,21 @@ See [build.md](build.md) for setup, comparisons, and progress reports.
    Guard a C/C++ attempt with `NON_MATCHING` and put its include in the `#else` branch.
 4. Add `o` entries for selected function sections and dotted data entries
    (`.data`, `.rodata`, etc.) for sections owned by the compiled unit. For data
-   stored in main by an overlay unit, add `o` entries there after the
-   `linker_entry: false` assembly, as `desktop` does for `.sdata` and `.sbss`.
-   A unit without code, such as `walltbl`, uses `o` entries for every section;
-   it links from its image's `.data`, `.rodata`, or `.init` entries and has no
-   code report. Its assembly may have carried padding up to a 0x80-aligned
-   section start; replace that with a `pad` entry.
+   stored in main by an overlay unit, use explicit `o` entries alongside
+   `linker_entry: false` extraction references. Put BSS and small-BSS `o` entries
+   before their references so Splat retains the full extraction range.
 5. Run `python configure.py --objdiff` and `ninja`. Check raw compiler output,
    relocation targets, BSS addresses, and image hashes. Remove all fallbacks
    before marking the unit complete.
 
 Assembly includes must start in column one, as upstream mwccgap's parser requires.
-`INCLUDE_RODATA` uses byte-array placeholders; check their compiler alignment
-against the actual data type and retail layout. Typed declarations and assembly
-alignment directives do not necessarily carry through.
-
-A fallback's `INCLUDE_ASM` file carries the literals and jump tables only it uses, so
-mwccgap places them after the function as MWCC does. `configure.py` writes them in
-the subset mwccgap parses: retail bytes, symbolic words for relocations, and strings
-at their own length so the placeholder gets the literal's alignment. A literal MWCC
-pooled with compiled code is emitted once under a compiler name; the link copy binds
-the fallback's label to the compiled literal with the same bytes. Data or BSS used
-only by a fallback cannot be supplied this way; decompile that function instead.
-mwccgap reads only the main source file, so fallbacks in `#include`d files, such as
-`system.cpp`'s `sys*.cpp`, are not expanded.
+Configuration pairs function fallbacks with their rodata and writes standalone
+constant files for `INCLUDE_RODATA`. Use these for initializer pools and literals
+belonging to unfinished functions, preserving source order. When MWCC pools a
+literal shared with compiled code, its fallback label binds to one live compiler
+literal in the same TU. The bytes must match uniquely; relocated data and unused
+pools are excluded, and the alias remains local. Imported initializer pools retain
+their `.data` or NOBITS `.bss` section in the combined object.
 
 ## Layout and ownership
 
@@ -45,10 +36,9 @@ mwccgap reads only the main source file, so fallbacks in `#include`d files, such
 entries; `ld_legacy_generation` keeps ROM order, including initializer code after
 rodata. Compiled code entries use `linker_entry: false`; adjacent `o` entries name
 the unit's functions. MWLD places an object's `.text` sections in compiler order.
-Separate entries mark a unit whose retail order differs, as in `uprollstr` and
-`DataControl`; its link copy is reordered to match. This is provisional until the
-source emits retail order; in both units MWCC emits an inline copy later than retail.
-mwccgap keeps fallbacks at their source positions.
+Separate entries mark units whose retail order differs, currently `uprollstr` and
+`DataControl`; their link copies are reordered. This is provisional until the
+source emits retail order. mwccgap keeps fallbacks at their source positions.
 
 The LCF writes each 64-byte `MWo3` header using `OVERLAYID`, `ADDR`, and linked
 text/data/BSS boundaries. Text size excludes the header and includes alignment
@@ -63,10 +53,18 @@ must stay within the signed 16-bit displacement range of the shared GP; vtables
 follow the observed layout, not a GP requirement. The joint link lets an overlay
 unit own file-local data in main without exporting or renaming those statics.
 
+The GCMN relocation overrides reproduce retail ELF records for
+`elgSkillTbl[elgType - 1]`. Its negative addend falls inside the preceding jump
+table; retaining the array symbol lets the two tables relocate independently.
+
 Dotted data entries select the compiled object; `disassemble_all` retains assembly
 references. `pad` entries describe verified zero ranges. Input-section alignment
 supplies BSS gaps. `system/system.cpp` includes the system implementations as one TU,
 so its entries describe the combined object.
+
+Code-free units link when explicit `o` entries select their compiled data. Their
+compilation target follows the owning image's data placement; small data may still
+reside in main. These units do not count toward code progress.
 
 Each overlay is split with its own and main's symbols in a fresh context.
 [`exclusive_ram_id`](https://github.com/ethteck/splat/blob/main/src/splat/util/metadata/segment_manager.py)
@@ -93,15 +91,20 @@ native assembly `.include` directives. The header therefore keeps PaRappa's
 [mwccgap](https://github.com/mkst/mwccgap/tree/147598b36b198f267e80adbe04dd5804d070dbb3).
 
 The downloaded mwccgap package is unmodified. The wrapper adapts compiler invocation
-for the context TU, C++ mode, and Wibo paths. mwccgap replaces only explicit
+for the context TU, C++ mode, Wibo paths, and included `.cpp` implementations.
+It preserves assembly data alignment, section ownership, and undefined relocation
+targets across mwccgap's byte-array placeholders. mwccgap replaces only explicit
 assembly placeholders. Compare its actual linked C/C++ too: placeholder compilation
 can change compiler state. Compiler-only comparison objects exclude fallback code.
 
 `elf_patcher.py` converts vendor section types, ABI flags, and binding 13 only in
 comparison copies. Link copies keep MWCC's native metadata for MWLD. They export
 statics referenced by assembly and remove sections that assembly still owns.
-Removal of file-local definitions is rejected. GNU objcopy demotes binding 13, so
-the patcher restores it afterwards.
+Removal of referenced file-local definitions is rejected. Unused inline copies and
+unowned vtables are removed; retained calls resolve to the owning definition.
+GNU objcopy demotes binding 13, so the patcher restores it after copying or renaming.
+Names defined in multiple overlays receive an image suffix in staged link objects,
+keeping inline copies scoped to their retail image. Maps retain the original names.
 
 Assembly reaches much of the program only by address, so MWLD's dead-stripping
 needs the retail functions as roots, and MWLD 2.4 crashes when given them.
@@ -115,18 +118,17 @@ Assembly uses `-mno-branch-relocs`: MWLD 2.4 resolves GNU `R_MIPS_PC16` addends 
 instruction off. `-mno-pdr` disables unused GNU procedure descriptors. `mwld.py`
 removes the remaining GNU-only metadata and empty placeholder sections. LCF file
 references cannot contain directories, so configuration assigns flat staging names.
-Aliases apply only to undefined references. MWLD resolves a duplicate inline copy to
-its first definition in any overlay, while retail resolves each overlay to its own copy,
-so `mwld.py` gives names defined in several overlays an overlay suffix. Assembly copies
-in a second overlay use address-suffixed names, as `ccKanji::ccKanji` does in DEMO and
-DESKTOP. Only still-referenced symbols receive
+Aliases apply only to undefined references. Only still-referenced symbols receive
 fixed-address fallbacks from Splat and the `*.misc.txt` fragments; unknown references,
 conflicting addresses, and linker warnings fail the build.
 
 Two alignment adjustments remain explicit:
 
 - mwccgap writes `sh_addralign = 2` as though the ELF field were an exponent.
-  The adapter restores the placeholder compiler object's byte alignment.
+  The adapter restores compiler alignment for C/C++ literals and assembly alignment
+  for imported writable data. Imported strings use eight-byte alignment and jump
+  tables use MWCC's sixteen-byte array alignment. Extracted blocks preserve raw
+  padding and use their own origin for assembly alignment directives.
 - Small literal sections receive an eight-byte minimum alignment in the link copy.
   This is an inferred retail layout requirement, not a proven MWLD default:
   MWLD 2.4 places `ungzip`'s three-byte literals at four-byte alignment.

@@ -768,6 +768,7 @@ void ccPucciguso::PawSmoke(float d, int mask)
     effSmoke(p, s, sc, li, c, 0x200, 0x20);
 }
 
+#ifdef NON_MATCHING
 void ccPucciguso::DrawPG()
 {
     float rate;
@@ -841,6 +842,9 @@ void ccPucciguso::DrawPG()
     ccDrawEnv::active->ResetFogBlend();
     worldman->SetActiveLayer(0);
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgrider", DrawPG__11ccPuccigusoFv);
+#endif
 
 inline void ccPuccigusoNote(ccPucciguso* pg, ccAnmNote* note)
 {

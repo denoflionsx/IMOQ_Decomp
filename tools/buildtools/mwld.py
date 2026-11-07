@@ -10,7 +10,7 @@ import subprocess
 from bisect import bisect_left
 from pathlib import Path
 
-from elf_patcher import CROSS, multidef_names, objcopy, read_elf, rename_symbols, restore_multidef, symbols
+from elf_patcher import CROSS, objcopy, read_elf, rename_symbols, restore_multidef, symbols
 
 OVERLAY_SUFFIX = '$overlay$'
 GNU_ONLY = ('.reginfo', '.MIPS.abiflags', '.gnu.attributes')
@@ -65,6 +65,15 @@ def read_fixed(path):
 
 def stage(manifest, directory):
     objects = manifest['objects']
+    aliases, fixed, multidefs = {}, {}, {}
+    for target, info in manifest['targets'].items():
+        aliases[target], target_fixed = read_misc(Path(info['misc']))
+        names = set(info['multidefs'])
+        multidefs[target] = names | {safe for safe, real in aliases[target].items() if real in names}
+        for path in info['fixed']:
+            target_fixed |= read_fixed(Path(path))
+        for name, value in target_fixed.items():
+            fixed.setdefault(name, set()).add(value)
     defined, tables, visible = set(), {}, {target: set() for target in manifest['targets']}
     for obj in objects:
         source, staged = Path(obj['path']), directory / obj['name']
@@ -72,16 +81,12 @@ def stage(manifest, directory):
         if obj['path'].startswith('build/asm/'):
             drop = [*GNU_ONLY, *unused_sections(staged)]
             objcopy(staged, [argument for name in drop for argument in ('--remove-section', name)])
+            data = bytearray(staged.read_bytes())
+            restore_multidef(data, multidefs[obj['target']])
+            staged.write_bytes(data)
         exports, tables[obj['name']] = read_symbols(staged)
         defined.update(exports)
         visible[obj['target']].update(exports)
-    aliases, fixed = {}, {}
-    for target, info in manifest['targets'].items():
-        aliases[target], target_fixed = read_misc(Path(info['misc']))
-        for path in info['fixed']:
-            target_fixed |= read_fixed(Path(path))
-        for name, value in target_fixed.items():
-            fixed.setdefault(name, set()).add(value)
     own = {target: set(names) for target, names in visible.items()}
     # Overlays share addresses, so an overlay resolves names from itself and main only.
     visible = {target: defined if target == 'main' else names | visible['main'] for target, names in visible.items()}
@@ -104,11 +109,7 @@ def stage(manifest, directory):
         exports, undefined = read_symbols(path)
         local = {name: f'{name}{OVERLAY_SUFFIX}{obj["target"]}' for name in (exports | undefined) & shared}
         if local:
-            multidef = {local.get(name, name) for name in multidef_names(path.read_bytes())}
             rename_symbols(path, local)
-            data = bytearray(path.read_bytes())
-            restore_multidef(data, multidef)
-            path.write_bytes(data)
     fixed = {name: values for name, values in fixed.items() if name in unresolved}
     conflicts = {name: values for name, values in fixed.items() if len(values) > 1}
     if conflicts:
@@ -150,8 +151,9 @@ def write_maps(xmap, elf_path, manifest, out):
         if symbol['st_info']['type'] in ('STT_SECTION', 'STT_FILE') or not isinstance(symbol['st_shndx'], int):
             continue
         target = regions.get(elf.get_section(symbol['st_shndx']).name)
-        if target and not symbol.name.endswith('.NON_MATCHING'):
-            names[target].setdefault(symbol['st_value'], []).append(symbol.name.split(OVERLAY_SUFFIX)[0])
+        name = symbol.name.split(OVERLAY_SUFFIX)[0]
+        if target and not name.endswith('.NON_MATCHING'):
+            names[target].setdefault(symbol['st_value'], []).append(name)
     for target, info in manifest['targets'].items():
         run = sorted(runs[target], key=lambda entry: entry['start'])
         addresses = sorted(names[target])

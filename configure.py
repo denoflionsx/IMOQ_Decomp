@@ -2,7 +2,6 @@
 """Split the retail images and configure Ninja from the Splat layouts."""
 import argparse
 import ast
-import io
 import json
 import re
 import shlex
@@ -10,14 +9,15 @@ import shutil
 import subprocess
 import sys
 from functools import cache
+from io import StringIO
 from pathlib import Path
 
 import ninja_syntax
 from rabbitizer import TrinaryValue
 import spimdisasm
 from splat.scripts import split
-from splat.util import options, symbols
-from tools.buildtools.elf_patcher import CROSS, read_symbol_names, restore_names
+from splat.util import symbols
+from tools.buildtools.elf_patcher import CROSS, read_elf, read_symbol_names, restore_names, symbols as elf_symbols
 
 TARGETS = {
     'main': 'SLUS_202.67', 'gcmn': 'GCMN.PRG', 'demo': 'DEMO.PRG',
@@ -98,14 +98,10 @@ DATA_SIZES = {'byte': 1, 'short': 2, 'word': 4, 'long': 4, 'float': 4, 'double':
 
 
 def rodata_symbols(text, image):
-    """Labelled rodata symbols with retail extents and data lines, from Splat assembly.
-
-    A string followed only by padding keeps its own length, as MWCC sizes and aligns a literal; other
-    symbols extend to the next one.
-    """
+    """Retail literal extents, excluding trailing string padding."""
     labels, items = [], {}
     for line in text.splitlines():
-        label = re.fullmatch(r'\s*[dj]label (\S+)', line)
+        label = re.fullmatch(r'\s*[dj]label ([^\s,]+)(?:, local)?', line)
         if label:
             labels.append([label.group(1), None])
             continue
@@ -122,7 +118,7 @@ def rodata_symbols(text, image):
                 entry[1] = offset
     labels = [entry for entry in labels if entry[1] is not None]
     if not labels:
-        return [], items
+        return []
     end = max(offset + size for offset, (_, _, size) in items.items())
     symbols_out = []
     for index, (name, start) in enumerate(labels):
@@ -133,51 +129,56 @@ def rodata_symbols(text, image):
             if not any(image[start + length:stop]):
                 stop = start + length
         symbols_out.append((name, start, stop))
-    return symbols_out, items
+    return symbols_out
 
 
-def mwccgap_rodata(text, image):
-    """Write a function's literals in the subset of assembly that the pinned mwccgap parses.
-
-    mwccgap sizes each symbol from its data lines and ignores alignment, so the bytes come from
-    the retail image. Symbol words, such as jump table entries, stay symbolic so that they keep
-    their relocations.
-    """
-    head, separator, code = text.partition('.section .text')
-    if '.section .rodata' not in head:
-        return text
-    symbols_out, items = rodata_symbols(head, image)
-    lines = ['.section .rodata']
-    for name, start, stop in symbols_out:
-        lines.append(f'dlabel {name}')
-        offset = start
-        while offset < stop:
-            kind, value, _ = items.get(offset, (None, None, None))
-            if kind in ('word', 'long') and not re.fullmatch(r'-?(0x[0-9A-Fa-f]+|\d+)', value):
-                lines.append(f'    /* {offset:X} */ .word {value}')
-                offset += 4
-            else:
-                lines.append(f'    /* {offset:X} */ .byte 0x{image[offset]:02X}')
-                offset += 1
-        lines.append(f'enddlabel {name}')
-    return '\n'.join(lines) + '\n\n' + separator + code
-
-
-def split_function_assembly(segment, target, rodata=None):
+def split_function_assembly(segment, target, segments):
     directory = Path('asm', target, 'nonmatchings', segment.name)
     directory.mkdir(parents=True, exist_ok=True)
-    # Literals and jump tables used only by one function travel with it, as MWCC emits them after the function.
-    rodata = rodata.spim_section.get_section() if rodata is not None and rodata.spim_section is not None else None
-    entries = spimdisasm.mips.FunctionRodataEntry.getAllEntriesFromSections(segment.spim_section.get_section(), rodata)
-    image = Path(options.opts.target_path).read_bytes() if rodata is not None else b''
-    for entry in entries:
-        if entry.function is not None:
-            for instruction in entry.function.instructions:
-                instruction.flag_r5900UseDollar = TrinaryValue.TRUE
-            text = io.StringIO()
-            entry.writeToFile(text)
-            path = directory / (entry.function.getNameUnquoted() + '.s')
-            write_file(path, '.set noat\n.set noreorder\n' + mwccgap_rodata(text.getvalue(), image))
+    rodata = segment.siblings.get('.rodata')
+    rodata_section = rodata.spim_section.get_section() if rodata is not None else None
+    entries = spimdisasm.mips.FunctionRodataEntry.getAllEntriesFromSections(segment.spim_section.get_section(), rodata_section)
+    # Emit string padding explicitly for mwccgap's byte-array placeholders.
+    string_guesser = spimdisasm.common.GlobalConfig.RODATA_STRING_GUESSER_LEVEL
+    data_string_guesser = spimdisasm.common.GlobalConfig.DATA_STRING_GUESSER_LEVEL
+    spimdisasm.common.GlobalConfig.RODATA_STRING_GUESSER_LEVEL = 0
+    spimdisasm.common.GlobalConfig.DATA_STRING_GUESSER_LEVEL = 0
+    try:
+        for entry in entries:
+            if entry.function is not None:
+                for instruction in entry.function.instructions:
+                    instruction.flag_r5900UseDollar = TrinaryValue.TRUE
+                path = directory / (entry.function.getNameUnquoted() + '.s')
+                file = StringIO()
+                file.write('.set noat\n.set noreorder\n')
+                # Alignment inside the extracted block is relative to this file.
+                parents = {}
+                for symbol in entry.rodataSyms + entry.lateRodataSyms:
+                    parent = symbol.parent
+                    if parent is not None and id(parent) not in parents:
+                        parents[id(parent)] = (parent, parent.vram)
+                        parent.vram = symbol.vram
+                try:
+                    entry.writeToFile(file)
+                finally:
+                    for parent, vram in parents.values():
+                        parent.vram = vram
+                write_file(path, file.getvalue())
+            else:
+                for symbol in entry.rodataSyms + entry.lateRodataSyms:
+                    path = directory / (symbol.getNameUnquoted() + '.s')
+                    write_file(path, '.section .rodata\n' + symbol.disassemble())
+        for section in ('.data', '.bss'):
+            sibling = next((s for s in segments if s.name == segment.name and hasattr(s, 'spim_section')
+                            and s.get_linker_section_linksection() == section), None)
+            if sibling is not None:
+                for symbol in sibling.spim_section.get_section().symbolList:
+                    path = directory / (symbol.getNameUnquoted() + '.s')
+                    alignment = min(16, symbol.vram & -symbol.vram) if symbol.vram else 1
+                    write_file(path, f'.section {section}\n.align {alignment.bit_length() - 1}\n' + symbol.disassemble())
+    finally:
+        spimdisasm.common.GlobalConfig.RODATA_STRING_GUESSER_LEVEL = string_guesser
+        spimdisasm.common.GlobalConfig.DATA_STRING_GUESSER_LEVEL = data_string_guesser
 
 
 def build_target(ninja, target, basename, entries):
@@ -200,8 +201,7 @@ def build_target(ninja, target, basename, entries):
                 code_units.append(unit)
             path = Path(f'asm/{target}/{unit}.s')
             if source_path(unit) is not None:
-                rodata = next((other for other in segments if other.name == unit and other.type in ('rodata', '.rodata')), None)
-                split_function_assembly(seg, target, rodata)
+                split_function_assembly(seg, target, segments)
         elif hasattr(seg, 'asm_out_path'):
             path = seg.asm_out_path()
         else:
@@ -242,10 +242,10 @@ def build_target(ninja, target, basename, entries):
     return dict(target=target, basename=basename, entries=entries, linked=linked, link_objects=link_objects,
                 pieces=pieces, code_units=code_units, names=names, refs_path=refs_path, main_names=main_names,
                 duplicate_names=duplicate_names, source_dependencies=source_dependencies, data_only=set(),
-                image=str(options.opts.target_path))
+                image=str(Path('iso', basename + ('.rom' if target == 'main' else ''))))
 
 
-def build_units(ninja, image, owned_sections, objdiff_units, nonmatching):
+def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units, nonmatching):
     """Compile edges for one image's source units; data ownership may span images."""
     target, entries, linked, pieces = image['target'], image['entries'], image['linked'], image['pieces']
     names, refs_path = image['names'], image['refs_path']
@@ -259,20 +259,25 @@ def build_units(ninja, image, owned_sections, objdiff_units, nonmatching):
             if unit in linked:
                 raise ValueError(f'{unit}: linked source unit has no source file')
             continue
-        has_assembly = re.search(r'^\s*INCLUDE_(?:ASM|RODATA)\(', src.read_text(), re.M) is not None
+        sources = [src]
+        if unit == 'system/system':
+            sources += sorted(Path('src/system').glob('sys*.cpp'))
+        has_assembly = any(re.search(r'^\s*INCLUDE_(?:ASM|RODATA)\(', path.read_text(), re.M) for path in sources)
         report['metadata'].update(complete=unit in linked and not has_assembly, source_path=str(src))
         dependencies = image['source_dependencies'].copy()
         context = '' if unit == 'source/webnews' else f'--context {CONTEXT}'
         if context:
             dependencies.append(CONTEXT)
-        variables = {'flags': FILE_FLAGS.get(unit, DEFAULT_FLAGS), 'context': context}
+        variables = {'flags': FILE_FLAGS.get(unit, DEFAULT_FLAGS), 'context': context,
+                     'names': ' '.join('--symbol-names ' + str(path) for path in symbol_name_files(target))}
         outputs = []
         if unit in linked:
             owned = owned_sections[unit]
             keep = f'build/{target}/keep/{unit}.txt'
             code = Path(f'asm/{target}/{unit}.s')
             functions = re.findall(r'^glabel (\S+)', code.read_text(), re.M) if code.exists() else []
-            write_file(keep, ''.join(names.get(function, function) + '\n' for function in functions))
+            keep_names = [names.get(function, function) for function in functions] + sorted(owned_vtables[unit])
+            write_file(keep, ''.join(name + '\n' for name in keep_names))
             keep_local = f'build/{target}/keep/{unit}.local.txt'
             if target == 'main':
                 local_names = {name for piece in pieces if piece['unit'] != unit and piece['asmsection'] != '.text'
@@ -285,11 +290,12 @@ def build_units(ninja, image, owned_sections, objdiff_units, nonmatching):
             dependencies += [keep, keep_local, refs_path]
             outputs.append(link)
             link_input = f'build/{target}/{src}.raw.o'
-            literals = ''
             if has_assembly:
                 link_input = f'build/{target}/{src}.asm.o'
                 variables['assembly'] = f'--asm-output {link_input}'
                 outputs += [link_input, str(Path(link_input).with_suffix('.raw.o'))]
+            literals = ''
+            if has_assembly:
                 # Fallbacks name literals that MWCC pooled with compiled code; record their retail bytes.
                 rodata = next((piece['path'] for piece in pieces if piece['unit'] == unit and piece['asmsection'] == '.rodata'
                                and piece['path'] is not None and piece['path'].exists()), None)
@@ -297,7 +303,8 @@ def build_units(ninja, image, owned_sections, objdiff_units, nonmatching):
                     data = Path(image['image']).read_bytes()
                     literal_path = f'build/{target}/keep/{unit}.literals.txt'
                     write_file(literal_path, ''.join(f'{name} {data[start:stop].hex()}\n'
-                                                     for name, start, stop in rodata_symbols(rodata.read_text(), data)[0]))
+                                                     for name, start, stop in rodata_symbols(rodata.read_text(), data)
+                                                     if names.get(name, name).startswith('@')))
                     dependencies.append(literal_path)
                     literals = f'--literals {literal_path} '
             # Separate text entries in the layout place functions out of compiler order.
@@ -310,15 +317,14 @@ def build_units(ninja, image, owned_sections, objdiff_units, nonmatching):
                                                for name in (part.removeprefix('.text.') for part in selector.split())))
                 dependencies.append(order_path)
                 order = f'--order {order_path} '
-            variables['link_command'] = (f'&& $python {PATCHER} {extern} {order}{literals}--keep-funcs {keep} --globalize-names {refs_path} '
+            variables['link_command'] = (f'&& $python {PATCHER} {extern} {order}{literals}--keep-symbols {keep} --globalize-names {refs_path} '
                 f'--keep-local-names {keep_local} {link_input} {link}')
         else:
             variables['flags'] += ' -DNON_MATCHING'
         obj = f'build/{target}/{src}.o'
         raw = str(Path(obj).with_suffix('.raw.o'))
         variables['raw'] = raw
-        if unit == 'system/system':
-            dependencies += map(str, Path('src/system').glob('sys*.cpp'))
+        dependencies += [str(path) for path in sources if path != src]
         ninja.build(obj, 'mwcc', str(src), implicit=dependencies, implicit_outputs=[raw] + outputs, variables=variables)
         if unit in linked or report['name'] in nonmatching:
             report['base_path'] = obj
@@ -363,6 +369,9 @@ def target_layout(target, basename, entries, linked):
         seen.add((obj, selector))
         if obj not in objects:
             objects.append(obj)
+        if entry.section_order_type in ('.rodata', '.init') and entry.section_order_type not in boundaries:
+            body.append('. = ALIGN(0x80);')
+            boundaries.add(entry.section_order_type)
         if overlay:
             for name, sections in starts.items():
                 if name not in boundaries and entry.section_order_type in sections:
@@ -416,6 +425,15 @@ def build_link(ninja, layouts):
             objects.setdefault(obj, dict(path=obj, name=flat_name(obj), target=owners.get(obj, layout['target'])))
     if len({obj['name'] for obj in objects.values()}) != len(objects):
         raise ValueError('link objects have colliding staged filenames')
+    retail = read_elf(Path('iso/SLUS_202.67').read_bytes())
+    multidefs = {info['section']: set() for info in targets.values()}
+    for _, symbol in elf_symbols(retail):
+        if symbol['st_info']['bind'] == 'STB_LOPROC' and isinstance(symbol['st_shndx'], int):
+            section = retail.get_section(symbol['st_shndx']).name
+            if section in multidefs:
+                multidefs[section].add(symbol.name)
+    for info in targets.values():
+        info['multidefs'] = sorted(multidefs[info['section']])
     manifest = dict(objects=list(objects.values()), targets=targets)
     write_file('build/link.json', json.dumps(manifest, indent=1) + '\n')
     infos = targets.values()
@@ -461,7 +479,7 @@ def configure(noclean, objdiff, nonmatching=()):
         ninja.variable('asflags', AS_FLAGS)
         ninja.rule('ee_as', '${cross}as $asflags $align -o $out $in', description='AS $in')
         compile_command = (f'$python tools/buildtools/mwcc.py --compiler {COMPILER} --wibo {WIBO} '
-                           f'$context $assembly --source $in --output $out --raw $raw -- {BASE_FLAGS} $flags $link_command')
+                           f'$context $assembly $names --source $in --output $out --raw $raw -- {BASE_FLAGS} $flags $link_command')
         ninja.rule('mwcc', compile_command, description='MWCC $in', depfile='$out.d', deps='gcc')
         ninja.rule('mwld', f'$python tools/buildtools/mwld.py --linker {LINKER} --wibo {WIBO} '
                    '$in', description='MWLD $out')
@@ -489,16 +507,19 @@ def configure(noclean, objdiff, nonmatching=()):
             home['data_only'].add(unit)
         # An overlay unit's compiled small data and vtables may be placed in main's layout.
         owned_sections = {unit: set() for context in contexts for unit in context['linked']}
+        owned_vtables = {unit: set() for unit in owned_sections}
         for context in contexts:
             for piece in context['pieces']:
                 if piece['unit'] in context['linked'] or piece['compiled']:
                     owned_sections[piece['unit']].add(piece['section'])
+                if piece['unit'] in owned_vtables and piece['section'] == '.vtables' and piece['path'] is not None:
+                    owned_vtables[piece['unit']].update(context['names'].get(name, name) for name in asm_labels(piece['path']))
         linked = {f'build/src/{unit}.{kind}.o' for context in contexts for unit, kind in context['linked'].items()}
         actual = {path for context in contexts for path in context['link_objects'] if path.startswith('build/src/')}
         if actual != linked:
             raise ValueError(f'source units and linked objects disagree: {sorted(actual ^ linked)}')
         for context in contexts:
-            build_units(ninja, context, owned_sections, units, nonmatching)
+            build_units(ninja, context, owned_sections, owned_vtables, units, nonmatching)
         build_link(ninja, [target_layout(c['target'], c['basename'], c['entries'], c['linked']) for c in contexts])
         ninja.default(['build/iso.ok'] + [f'build/{basename}.rom.ok' for basename in TARGETS.values()])
     if objdiff:

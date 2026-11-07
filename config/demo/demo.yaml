@@ -58,26 +58,42 @@ segments:
   - {start: auto, type: o, name: src/source/DataControl.cpp, section: .text.Main__12Data_ControlFv, linker_section_order: .text}
   - {start: auto, type: o, name: src/source/DataControl.cpp, section: .text.Slot_Select__12Data_ControlFv .text.SlotStateData__12Data_ControlFv .text.Data_Select__12Data_ControlFv .text.LoadData__12Data_ControlFv .text.DispButton__12Data_ControlFii .text.TimeAlphaCurDraw__12Data_ControlFiii .text.InfoMessage__12Data_ControlFib .text.YesNoDialogue__12Data_ControlFib .text.WriteDataList__12Data_ControlFv .text.SetLoadPar__12Data_ControlFP14ccSaveDataInfoi .text.Init__12Data_ControlFv .text.__ct__7ccKanjiFv_403600 .text.Delete__12Data_ControlFv .text.CurRepeat__12Data_ControlFUi .text.Main_Control__16DataLoad_ControlFv .text.__ct__16DataLoad_ControlFv .text.__dt__16DataLoad_ControlFv .text.Main_Control__20NextDataLoad_ControlFv .text.__ct__20NextDataLoad_ControlFv .text.__dt__20NextDataLoad_ControlFv .text.Main_Control__15BootMem_ControlFv .text.BootCheck__15BootMem_ControlFv .text.Init__15BootMem_ControlFv .text.Delete__15BootMem_ControlFv .text.__ct__15BootMem_ControlFv .text.__dt__15BootMem_ControlFv, linker_section_order: .text}
   - [0x3bb0, asm, source/opening]
-  - [0x95f0, asm, source/mpeg]
+  - {start: 0x95f0, type: cpp, name: source/mpeg, linker_entry: false}
+  - {start: auto, type: o, name: src/source/mpeg.cpp, section: .text.ccDecodeMpeg__FPcUi .text.defMain__FPv .text.readMpeg__FP8VideoDecP7ReadBufP7StrFile .text.switchThread__Fv
+      .text.isAudioOK__Fv .text.WakeThread__FP6ccTscb .text.initAll__FPc .text.termAll__Fv
+      .text.proceedAudio__Fv .text.voBufCreate__FP5VoBufi .text.voBufDelete__FP5VoBuf .text.voBufIsFull__FP5VoBuf
+      .text.setImageTag__FPUiPviii .text.vblankHandler__Fv .text.handler_endimage__Fi .text.startDisplay__Fi
+      .text.endDisplay__Fv .text.videoCallback__FP7sceMpegP16sceMpegCbDataStrPv .text.pcmCallback__FP7sceMpegP16sceMpegCbDataStrPv .text.copy2area__FPUciPUciPUciPUci
+      .text.readBufCreate__FP7ReadBuf .text.readBufDelete__FP7ReadBuf .text.readBufBeginPut__FP7ReadBufPPUc .text.readBufEndPut__FP7ReadBufi
+      .text.readBufBeginGet__FP7ReadBufPPUc .text.readBufEndGet__FP7ReadBufi .text.strFileOpen__FP7StrFilePc .text.strFileClose__FP7StrFile
+      .text.strFileRead__FP7StrFilePvi .text.viBufReset__FP5ViBuf .text.viBufBeginPut__FP5ViBufPPUcPiPPUcPi .text.viBufAddDMA__FP5ViBuf
+      .text.viBufStopDMA__FP5ViBuf .text.viBufRestartDMA__FP5ViBuf .text.viBufModifyPts__FP5ViBufP9TimeStamp .text.viBufGetTs__FP5ViBufP9TimeStamp
+      .text.videoDecCreate__FP8VideoDecPUciP1P1iP9TimeStampi .text.videoDecSetStream__FP8VideoDeciiPFP7sceMpegP13sceMpegCbDataPv_iPv .text.videoDecBeginPut__FP8VideoDecPPUcPiPPUcPi .text.videoDecEndPut__FP8VideoDeci
+      .text.videoDecReset__FP8VideoDec .text.videoDecDelete__FP8VideoDec .text.videoDecAbort__FP8VideoDec .text.videoDecGetState__FP8VideoDec
+      .text.videoDecPutTs__FP8VideoDecllPUci .text.videoDecFlush__FP8VideoDec .text.videoDecIsFlushed__FP8VideoDec .text.videoDecMain__FP8VideoDec
+      .text.decBs0__FP8VideoDec .text.mpegError__FP7sceMpegP18sceMpegCbDataErrorPv .text.mpegNodata__FP7sceMpegP13sceMpegCbDataPv .text.mpegStopDMA__FP7sceMpegP13sceMpegCbDataPv
+      .text.mpegRestartDMA__FP7sceMpegP13sceMpegCbDataPv .text.mpegTS__FP7sceMpegP22sceMpegCbDataTimeStampPv .text.cpy2area__FPUciPUciPUciPUci .text.audioDecCreate__FP8AudioDecPUcii
+      .text.audioDecDelete__FP8AudioDec .text.audioDecStart__FP8AudioDec .text.audioDecReset__FP8AudioDec .text.audioDecBeginPut__FP8AudioDecPPUcPiPPUcPi
+      .text.audioDecEndPut__FP8AudioDeci .text.audioDecIsPreset__FP8AudioDec .text.audioDecSendToIOP__FP8AudioDec .text.iopGetArea__FPiPiPiPiP8AudioDeci
+      .text.sendToIOP2area__FiiiiPUciPUci .text.sendToIOP__FiPUci .text.changeInputVolume__FUi, linker_section_order: .text}
+  - [0xd380, pad, pad_D380]
   - [0xd400, .data, source/demo]
   - [0xd480, data, source/chartbl]
   - [0xdb00, .data, source/DataControl]
   - [0xdb40, data, source/opening]
-  - [0xdb90, data, source/mpeg]
+  - [0xdb90, .data, source/mpeg]
   - [0xdc00, .rodata, source/demo]
   - [0xded0, rodata, source/chartbl]
   - [0xe0a8, .rodata, source/DataControl]
   - [0xe430, rodata, source/opening]
-  - [0xedb0, rodata, source/mpeg]
-  - {start: 0xee00, type: asm, name: source/demo.sinit, linker_section: .init, linker_section_order: .init,
-    linker_entry: false}
+  - [0xedb0, .rodata, source/mpeg]
+  - {start: 0xee00, type: asm, name: source/demo.sinit, linker_section: .init, linker_section_order: .init, linker_entry: false}
   - {start: auto, type: o, name: src/source/demo.cpp, section: .init, linker_section_order: .init}
-  - {start: 0xeeb0, type: asm, name: source/DataControl.sinit, linker_section: .init, linker_section_order: .init,
-    linker_entry: false}
+  - {start: 0xeeb0, type: asm, name: source/DataControl.sinit, linker_section: .init, linker_section_order: .init, linker_entry: false}
   - {start: auto, type: o, name: src/source/DataControl.cpp, section: .init, linker_section_order: .init}
   - {start: 0xef60, type: asm, name: source/opening.sinit, linker_section: .init, linker_section_order: .init}
   - [0xf010, data, static_init]
   - {start: 0xf080, type: .bss, vram: 0x40f880, name: source/demo}
   - {start: 0xf080, type: .bss, vram: 0x40f8a0, name: source/DataControl}
-  - {start: 0xf080, type: bss, vram: 0x40fb50, name: source/mpeg}
+  - {start: 0xf080, type: .bss, vram: 0x40fb50, name: source/mpeg}
 - [0xf080]
