@@ -353,7 +353,8 @@ segments:
   - [0x211790, .data, source/world_man]
   - [0x217d60, data, source/evmng]
   - [0x217ec0, data, source/evtbl]
-  - [0x235de0, data, source/evmsg]
+  - {start: 0x235de0, type: data, name: source/evmsg, linker_entry: false}
+  - {start: auto, type: o, name: src/source/evmsg.cpp, section: .data, linker_section_order: .data}
   - [0x23bb10, data, source/evWav1]
   - [0x23e810, data, source/menumsg]
   - [0x23ef80, data, source/particle]
@@ -451,7 +452,8 @@ segments:
   - [0x255848, .rodata, source/message]
   - [0x2558a0, rodata, source/evmng]
   - [0x256380, rodata, source/evtbl]
-  - [0x256c80, rodata, source/evmsg]
+  - {start: 0x256c80, type: rodata, name: source/evmsg, linker_entry: false}
+  - {start: auto, type: o, name: src/source/evmsg.cpp, section: .rodata, linker_section_order: .rodata}
   - [0x26d310, rodata, source/menumsg]
   - [0x272bc0, rodata, source/menuwin]
   - [0x272c78, rodata, source/particle]
