@@ -27,7 +27,7 @@ rebuild byte for byte. Packing reruns only when a file or folder under `disc/` c
 | `VOICE*/SPC*.BIN`, `BGM.BIN`, `FOOD*.BIN` | `<bank>.json` and one WAV per line (48 kHz; `BGM` is stereo); `VOICE/seWavTbl.json` maps GCMN's line tables to the files |
 | other `VOICE*` banks | one WAV per bank |
 | `STREAM/*.BIN` | `STREAM/streams.json` (members, retail tables) and one CCS folder per member under `STREAM/<archive>/` |
-| executable text | `TEXT/<unit>.json`: message tables decoded to UTF-8 (so far `strmsg`, the cutscene subtitles, `evmsg`, the event dialogue, and GCMN's `msgtbl`, field, shop, and character messages) |
+| executable text | `TEXT/<unit>.json`: message tables decoded to UTF-8 (so far `strmsg`, the cutscene subtitles, `evmsg`, the event dialogue, GCMN's `msgtbl`, field, shop, and character messages, and DESKTOP's mail, `mailtbl` and `mailtblp`) |
 | `SNDDATA.BIN`, `PSS`, `MODULES`, `ICON.BIN`, `OUTSIDE.BIN` | copied unchanged |
 
 The pipeline lives in `tools/assets/`:
@@ -161,7 +161,15 @@ followed by its `evMsgTbl` pointer table, which the JSON keeps as
 Kite's own lines) and the 70 pointer tables that list them; a table that lists pointer
 tables, such as `spcMsgTbl`, holds `ccEvMsgData**`. Its pointer tables are recognised by
 every word being zero or the start of a table. `msgtbl`'s `tpcMsg0`-`7` pointers sit in
-the main image's small data and stay assembly there. Tables ending in `p` are Japanese. 31 `evmsg` messages carry
+the main image's small data and stay assembly there. Tables ending in `p` are Japanese.
+
+The mail units hold the replies Kite can send (`ReMail`, `{"mailFlg", "title", "from",
+"lines"}`) and the mails he receives (`MailTbl`, adding `"NO"`, `"reFlg"`, `"fromNO"`,
+and `"replies"`). A body is its lines (the first usually empty); the line count stored
+beside it comes from their number. A mail's two replies are indexes into the reply
+table: the source initialises them from it, so the compiler copies them at start-up,
+and unpacking reads the copies from `__sinit_mailtbl.cpp`. 127 retail bodies carry
+extra NULs, kept as `"pad"`. 31 `evmsg` messages carry
 more empty lines after the three; the game never reads them, but they keep each
 string's size, and unpacking recovers them from the retail layout (MWCC aligns
 strings of 16 bytes or more to 16, shorter ones to 8). Lines after the third must
