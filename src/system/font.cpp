@@ -1,4 +1,6 @@
 #include "include_asm.h"
+#include "string.h"
+#include "source/ccSaveData.h"
 #include "system/fade.h"
 #include "system/font.h"
 #include "system/sprite.h"
@@ -48,6 +50,17 @@ static short englishFontOfsS[128] = {
 };
 
 void vLineSend();
+
+// "#0" and "#1" in a message expand to these. The names are ours.
+inline char* PlName()
+{
+    return saveData->plName;
+}
+
+inline char* PlRealName()
+{
+    return saveData->plRealName;
+}
 void vLineSysInit(int n);
 
 inline void SetLayerOf(ccSprite* s, ccLayer* l)
@@ -319,8 +332,133 @@ ccKanji* ccInitKanji(int m, int t)
 #else
 INCLUDE_ASM("asm/main/nonmatchings/system/font", ccInitKanji__Fii);
 #endif
-INCLUDE_ASM("asm/main/nonmatchings/system/font", ccKanjiStrcat__FPcPci);
-INCLUDE_ASM("asm/main/nonmatchings/system/font", ccKanjiStrlen__FPc);
+void ccKanjiStrcat(char* s0, char* s1, int m)
+{
+    char* s2;
+    int i;
+    char str[51];
+    unsigned int code;
+
+    s2 = str;
+    i = 0;
+    for (;;) {
+        if (i >= m) {
+            break;
+        }
+        if (s1 == 0) {
+            *s2++ = ' ';
+            i++;
+        }
+        else if (s1[0] == '#' && s1[1] == '0') {
+            char* name = PlName();
+
+            while (i < m && *name) {
+                *s2++ = *name++;
+                i++;
+            }
+            s1 += 2;
+        }
+        else if (s1[0] == '#' && s1[1] == '1') {
+            char* name = PlRealName();
+
+            while (i < m && *name) {
+                *s2++ = *name++;
+                i++;
+            }
+            s1 += 2;
+        }
+        else if (s1[0] == 0) {
+            *s2++ = ' ';
+            i++;
+        }
+        else if (s1[0] == '#') {
+            s2[0] = s1[0];
+            s2[1] = s1[1];
+            s2 += 2;
+            s1 += 2;
+        }
+        else if (s1[0] == '%') {
+            s2[0] = s1[0];
+            s2[1] = s1[1];
+            s2 += 2;
+            s1 += 2;
+            i++;
+        }
+        else if (s1[0] >= 0x20 && s1[0] < 0x80) {
+            *s2 = *s1;
+            s2++;
+            s1++;
+            i++;
+        }
+        else {
+            code = ccGetExtendedCode(((unsigned char)s1[0] << 8) | (unsigned char)s1[1]);
+            if ((unsigned char)(code >> 8) == 0x25) {
+                s2[0] = code >> 8;
+                s2[1] = code;
+                s2 += 2;
+                s1 += 2;
+                i++;
+            }
+            else {
+                *s2++ = '_';
+                s1++;
+                i++;
+            }
+        }
+    }
+    *s2 = 0;
+    strcat(s0, str);
+}
+int ccKanjiStrlen(char* m)
+{
+    int i;
+    unsigned int code;
+
+    i = 0;
+    for (;;) {
+        if (*m == 0) {
+            break;
+        }
+        else if (*m == '#') {
+            if (m[1] == '0') {
+                i += ccKanjiStrlen(PlName());
+            }
+            else if (m[1] == '1') {
+                i += ccKanjiStrlen(PlRealName());
+            }
+            m += 2;
+        }
+        else if (*m == '%') {
+            if (m[1] == '%') {
+                m += 2;
+                i++;
+            }
+            else if (m[1] == '#') {
+                m += 2;
+                i++;
+            }
+            else {
+                m += 2;
+            }
+        }
+        else if ((unsigned char)*m >= 0x20 && (unsigned char)*m < 0x80) {
+            m++;
+            i++;
+        }
+        else {
+            code = ccGetExtendedCode(((unsigned char)m[0] << 8) | (unsigned char)m[1]);
+            if ((unsigned char)(code >> 8) == 0x25) {
+                m += 2;
+                i++;
+            }
+            else {
+                m++;
+                i++;
+            }
+        }
+    }
+    return i;
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/font", ccKanjiStrWidth__FPci);
 char* ccKanjiStrSeparate(char* m, int n)
 {
@@ -342,7 +480,48 @@ char* ccKanjiStrSeparate(char* m, int n)
     }
     return m;
 }
+#ifdef NON_MATCHING
+// The second loop index takes num's register instead of clm's.
+char* dec2sjis(int num, char* sj, int clm, int ctrl)
+{
+    char* ret = sj;
+    char n[16];
+
+    if (clm > 0) {
+        {
+            int i;
+
+            for (i = 15; i >= 0; i--) {
+                n[i] = 0;
+                if (num) {
+                    n[i] = num % 10;
+                    num /= 10;
+                }
+            }
+        }
+        {
+            int i = 16 - clm;
+
+            for (; i < 16; i++) {
+                            if (n[i] || ctrl == 2) {
+                    *sj++ = n[i] + '0';
+                    ctrl = 2;
+                }
+                else if ((ctrl == 0 && i == 15) || (n[i] == 0 && i == 15)) {
+                    *sj++ = '0';
+                }
+                else if (ctrl == 1) {
+                    *sj++ = ' ';
+                }
+            }
+        }
+    }
+    *sj = 0;
+    return ret;
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/system/font", dec2sjis__FiPcii);
+#endif
 #ifdef NON_MATCHING
 // The first digit is loaded into a different register.
 int sjis2dec(char* sj)
