@@ -22,15 +22,6 @@ public:
 }; /* size 0x28 */
 typedef char check_size_FILELIST[sizeof(FILELIST) == 0x28 ? 1 : -1];
 
-class FILEDATA {
-public:
-    /* 0x00 */ char fn[32];
-    /* 0x20 */ int ofs;
-    /* 0x24 */ int size;
-    /* 0x28 */ int flag;
-}; /* size 0x2c */
-typedef char check_size_FILEDATA[sizeof(FILEDATA) == 0x2C ? 1 : -1];
-
 extern FILEDATA cmnCCSTbl[];
 extern FILEDATA gcmnCCSTbl[];
 extern FILEDATA demoCCSTbl[];
@@ -79,8 +70,7 @@ static FILEDATA* categoryFDTbl[20] = {
 };
 
 static unsigned long cateCDOfsTbl[20] = {
-    0x00000000, 0x0000F800, 0x000AC800, 0x000F3000, 0x011EB800, 0x0126B800, 0x012A2000, 0x01350800, 0x01822000, 0x01829800,
-    0x01C35000, 0x02025000, 0x02142000, 0x0222D000, 0x03035800, 0x0350C000, 0x04084800, 0x05E97000, 0x07268000, 0x00000000,
+#include "source/datatbl_offsets.inc"
 };
 
 int ccLoadDispCheck();

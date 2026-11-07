@@ -7,6 +7,16 @@ public:
     /* 0x4 */ char* name;
 }; /* size 0x8 */
 
+// A DATA.BIN entry: flag is the decompressed size of a gzip-compressed file.
+class FILEDATA {
+public:
+    /* 0x00 */ char fn[32];
+    /* 0x20 */ int ofs;
+    /* 0x24 */ int size;
+    /* 0x28 */ int flag;
+}; /* size 0x2c */
+typedef char check_size_FILEDATA[sizeof(FILEDATA) == 0x2C ? 1 : -1];
+
 void ccAddFileList(ccFileList* fl);
 void ccAddFileListOne(ccFileList* fl);
 void ccLoadFLAdd(ccFileList* fl);
