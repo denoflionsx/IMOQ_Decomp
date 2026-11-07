@@ -2,8 +2,11 @@
 #include "source/calc.h"
 #include "source/enemy.h"
 #include "source/enesub.h"
+#include "source/enethink.h"
 #include "source/event.h"
 #include "source/gamectrl.h"
+#include "source/player.h"
+#include "source/sndlib.h"
 #include "system/libcc3d.h"
 #include "system/libccs2.h"
 
@@ -166,8 +169,148 @@ void ccEnemyG::think()
         defaultThink();
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", action__8ccEnemyGFv);
+void ccEnemyG::action()
+{
+    switch (actNum) {
+    case 0:
+        if (actCnt == 0) {
+            anmNum = 6;
+        }
+        break;
+    case 2:
+        if (actCnt == 0) {
+            anmNum = 7;
+        }
+        break;
+    case 3:
+        if (actCnt == 0) {
+            anmNum = 7;
+        }
+        break;
+    case 1:
+        if (actCnt == 0) {
+            anmNum = 7;
+        }
+        break;
+    case 4:
+        if (actCnt == 0) {
+            anmNum = 7;
+        }
+        break;
+    case 6:
+        if (actCnt == 0) {
+            atkCnt = 0;
+        }
+        else {
+            atkCnt++;
+            if (anmFlag) {
+                actionFlag = 1;
+            }
+        }
+        break;
+    case 7:
+        if (actCnt == 0) {
+            anmNum = (ccRand() & 1) + 8;
+        }
+        if (anmFlag) {
+            actionFlag = 1;
+        }
+        break;
+    case 8:
+        if (actCnt == 0) {
+            anmNum = 10;
+        }
+        break;
+    case 9:
+        break;
+    }
+    if (goldFlag) {
+        moveGold();
+        if (anmNum == 7) {
+            moveFlag = 1;
+        }
+        else if (actNum == 6) {
+            moveFlag = 2;
+        }
+        else {
+            moveFlag = 0;
+        }
+    }
+    else {
+        switch (eneType) {
+        case 5:
+        case 6:
+            moveEGG();
+            break;
+        default:
+            moveEG();
+            break;
+        }
+        if (anmNum == 7) {
+            moveFlag = 1;
+        }
+        else {
+            moveFlag = 0;
+        }
+    }
+}
+#ifdef NON_MATCHING
+// Float literal order differs in cases 2 and 3.
+void ccEnemyG::moveEG()
+{
+    *(int*)&targetDirc &= 0xFFE00000;
+    switch (actNum) {
+    case 0:
+        if (targetFlag) {
+            actFollow(targetDirc, 0.125f, 0.0f, 0.0f, 0.0f);
+        }
+        else {
+            ccSetDist(&speed, 0.0f, 0.3f);
+        }
+        break;
+    case 2:
+        if (!(actCnt & 0xF)) {
+            ccSetRadDisperse(&targetDirc, 1.5707964f);
+        }
+        actFollow(targetDirc, 0.05f, 0.5f * maxSpd, 0.02f, 1.0f);
+        break;
+    case 3:
+        if (targetFlag) {
+            actFollow(targetDirc, 0.0625f, maxSpd, 0.03f, 1.0f);
+        }
+        break;
+    case 1:
+        actEscape();
+        break;
+    case 4:
+        actFollow(baseDirc, 0.04f, 0.5f * maxSpd, 0.03f, 1.0f);
+        break;
+    case 5:
+        if (targetFlag) {
+            actFollow(targetDirc, 0.125f, 0.0f, 0.3f, 0.0f);
+        }
+        else {
+            ccSetDist(&speed, 0.0f, 0.3f);
+        }
+        break;
+    case 6:
+        if (targetFlag) {
+            actFollow(targetDirc, 0.125f, 0.0f, 0.08f, 0.0f);
+        }
+        break;
+    case 7:
+        ccSetDist(&speed, 0.0f, 0.5f);
+        break;
+    case 8:
+        ccSetDist(&speed, 0.0f, 0.5f);
+        break;
+    case 9:
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", moveEG__8ccEnemyGFv);
+#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", moveEGG__8ccEnemyGFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", checkGold__8ccEnemyGFv);
 void ccEnemyG::setActGold(int act)
@@ -202,7 +345,63 @@ void ccEnemyG::setActGold(int act)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", thinkGold__8ccEnemyGFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", moveGold__8ccEnemyGFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", actEscapeGold__8ccEnemyGFf);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", exclusive__8ccEnemyGFv);
+void ccEnemyG::exclusive()
+{
+    if (wc) {
+        wc->ctrl(this);
+    }
+    if (dc) {
+        dc->ctrl(this, 0);
+    }
+    if (goldFlag && anmNum == 7) {
+        int lbr;
+        float lsc;
+        float spdper;
+        float lpos[4];
+
+        spdper = speed / tParam->maxSpd;
+        if (spdper < 0.5f) {
+            lbr = 5;
+            lsc = 2.0f;
+        }
+        else if (spdper < 0.8f) {
+            lbr = 3;
+            lsc = 3.0f;
+        }
+        else if (spdper <= 1.0f) {
+            if (!(actCnt & 0xF) && !(ccRand() & 7)) {
+                ccSeOn3D(0xA1, pos);
+            }
+            lbr = 2;
+            lsc = 4.0f;
+        }
+        else {
+            if (!(actCnt & 0xF) && !(ccRand() & 3)) {
+                switch (ccRand() & 3) {
+                case 0:
+                    ccSeOn3D(0xA1, pos);
+                    break;
+                case 1:
+                    ccSeOn3D(0xA0, pos);
+                    break;
+                case 2:
+                    ccSeOn3D(0x3C, pos);
+                    break;
+                case 3:
+                    ccSeOn3D(0xB1, pos);
+                    break;
+                }
+            }
+            lbr = 1;
+            lsc = 5.0f;
+        }
+        if (actCnt % lbr == 0) {
+            sceVu0CopyVector(lpos, pos);
+            ccTransPosFW2LW(lpos, lpos);
+            ccEnemyEffDust(lpos, 1, lsc, 6, eneSmoke);
+        }
+    }
+}
 void ccEnemyG::note(ccAnmNote* note)
 {
     if (wc) {
