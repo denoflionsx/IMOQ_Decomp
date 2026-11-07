@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "libvu0.h"
 #include "source/filelib.h"
+#include "source/lattice.h"
 #include "string.h"
 #include "source/skillparam.h"
 #include "source/player.h"
@@ -25,6 +26,8 @@ public:
 
     void RequestChatCmd(int cmd, ccChar* tp, int sid);
     void ManualMode();
+    void ChatMessageEquipOK();
+    void ChatMessageEquipNOT(int type);
 };
 
 // Only the members this file uses.
@@ -33,6 +36,12 @@ public:
     /* 0x00 */ char* name;
     /* 0x04 */ char* ccsname;
 };
+
+// The name is ours.
+inline void StopLattice(ccLattice* l)
+{
+    l->cFlag = 1;
+}
 
 class STPOS {
 public:
@@ -120,12 +129,56 @@ void ccSpcChar::DeleteWeaponCCS()
     ccSpcManager.ChangeWeaponOldNewCcs(SpcListNum);
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ArmsEffect__9ccSpcCharFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ClearArmsEffect__9ccSpcCharFv);
+void ccSpcChar::ClearArmsEffect()
+{
+    if (weaponPos[0] || weaponPos[1] || weaponPos[2] || weaponPos[3]) {
+        switch (((ccSpcParam*)personality)->job) {
+        case 0:
+            StopLattice(weaponEffR);
+            StopLattice(weaponEffL);
+            break;
+        case 1:
+        case 2:
+        case 4:
+        case 5:
+            StopLattice(weaponEffR);
+            break;
+        case 3:
+            StopLattice(weaponEffL);
+            break;
+        }
+    }
+}
 void ccSpcChar::SetArmsEffectColor(int sid)
 {
     _SetArmsEffectColor(ccSkillCheckTypeAttribute(ccGetSkillParam(sid)->type));
 }
+#ifdef NON_MATCHING
+// Retail has one more nop after the crash store.
+void ccSpcChar::_SetArmsEffectColor(int c)
+{
+    switch (((ccSpcParam*)personality)->job) {
+    case 0:
+        weaponEffL->color = c;
+        weaponEffR->color = c;
+        break;
+    case 1:
+    case 2:
+    case 4:
+    case 5:
+        weaponEffR->color = c;
+        break;
+    case 3:
+        weaponEffL->color = c;
+        break;
+    default:
+        *(int*)0 = 0; // The game's deliberate crash on an unknown job.
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", _SetArmsEffectColor__9ccSpcCharFi);
+#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", StartArmsEffect__9ccSpcCharFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", CheckAction__9ccSpcCharFi);
 #ifdef NON_MATCHING
@@ -152,7 +205,34 @@ int ccSpcChar::CheckBootStatus()
 {
     return ccSpcManager.registry[SpcListNum].bootParam;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", SetBootStatus__9ccSpcCharFi);
+void ccSpcChar::SetBootStatus(int cmd)
+{
+    if (cmd & 4) {
+        if (ai) {
+            ai->ManualMode();
+        }
+    }
+    if (cmd & 1) {
+        actNum = 2;
+        if (!condition.dead) {
+            bodyHit.HitEnable();
+        }
+    }
+    if (cmd & 2) {
+        actNum = 14;
+        transferLag = 0;
+        transparency = 0.0f;
+        cloak = 0.0f;
+        bodyHit.HitDisable();
+    }
+    if (cmd & 8) {
+        actNum = 13;
+        transferLag = 1;
+        transparency = 0.0f;
+        cloak = 0.0f;
+        bodyHit.HitDisable();
+    }
+}
 void ccSpcChar::RequestChatCmd(int cmd, ccChar* tp, int sid)
 {
     if (ai) {
@@ -193,8 +273,58 @@ int ccSpcChar::CheckSpRegeneSpeed()
     }
     return 1;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", CheckChangeEquip__9ccSpcCharFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ChangeEquipReport__9ccSpcCharFi);
+int ccSpcChar::CheckChangeEquip()
+{
+    if (condition.hold) {
+        return 1;
+    }
+    if (condition.sleep) {
+        return 2;
+    }
+    if (condition.paralysis) {
+        return 3;
+    }
+    if (condition.charm) {
+        return 4;
+    }
+    if (condition.confusion) {
+        return 5;
+    }
+    if (skillID > 1) {
+        return 7;
+    }
+    if (actNum == 12 || actNum == 13) {
+        return 8;
+    }
+    if (actNum == 14) {
+        return 9;
+    }
+    return 0;
+}
+void ccSpcChar::ChangeEquipReport(int stat)
+{
+    if (base->id) {
+        switch (stat) {
+        case 0:
+            ai->ChatMessageEquipOK();
+            break;
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+        case 8:
+        case 9:
+        case 10:
+            ai->ChatMessageEquipNOT(0);
+            break;
+        case 7:
+            ai->ChatMessageEquipNOT(1);
+            break;
+        }
+    }
+}
 int ccSpcChar::CheckSysMsgID()
 {
     int id = -1;
@@ -304,7 +434,31 @@ void ccSPC::DelWeaponCcs(int listNum, int weaponID)
         ccFileListDeleteOne(&spcTempFileList);
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ChangeEquip__5ccSPCFiii);
+void ccSPC::ChangeEquip(int category, int listNum, int newEquipID)
+{
+    switch (category) {
+    case 6:
+        ChangeHelmet(listNum, newEquipID);
+        break;
+    case 7:
+        ChangeArmor(listNum, newEquipID);
+        break;
+    case 8:
+        ChangeGlove(listNum, newEquipID);
+        break;
+    case 9:
+        ChangeBoots(listNum, newEquipID);
+        break;
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+        ChangeWeapon(listNum, newEquipID);
+        break;
+    }
+}
 void ccSPC::ChangeHelmet(int listNum, int newHelmetID)
 {
     ccSPCRegistry* rp = &registry[listNum];
@@ -356,7 +510,29 @@ void ccSPC::ClearReserveWeapon(int listNum)
     rp->oldWeapon = -1;
     rp->weaponNew = 0;
 }
+#ifdef NON_MATCHING
+// Retail has one more nop after the crash store and rotates the loop registers.
+void ccSPC::SetParty()
+{
+    int i;
+    int j;
+
+    for (i = 0; i < 3; i++) {
+        if (ccPartyManager.memberID[i] != -1) {
+            for (j = 0; j < 5; j++) {
+                if (ccPartyManager.memberID[i] == registry[j].id) {
+                    goto found;
+                }
+            }
+            *(int*)0 = 0; // The game's deliberate crash on a member missing from the registry.
+        found:
+            ccPartyManager.memberChar[i] = registry[j].charPtr;
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", SetParty__5ccSPCFv);
+#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ccGetStartPositions__Fiii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", Reboot__5ccSPCFv);
 void ccSPC::DeleteNoPartyMember()
@@ -476,5 +652,14 @@ void ccSpcMessageOpenTrapBox()
     }
     ccAISysMsgSend(0x1000F, -1, id, 0xFFFF, 0, 30);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ccSpcMessageOpenTreasureBox__Fv);
+void ccSpcMessageOpenTreasureBox()
+{
+    ccSpcChar* pc = (ccSpcChar*)plw.pw;
+    int id = -1;
+
+    if (pc->ai) {
+        id = pc->ai->sysMsg.id;
+    }
+    ccAISysMsgSend(0x10010, -1, id, 0xFFFF, 0, 30);
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ccSpcMessagePresentOtherFellow__FP6ccChar);
