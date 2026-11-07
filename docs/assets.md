@@ -179,8 +179,43 @@ a `DummyPosRot` chunk for `postype` 2, then call `SetMatrix_PosRotZYX`. Town flo
 use `DMY_floor_NNpos` dummies; models with `postype` 0 are already in world space.
 
 The exporter applies the table whose names best match each file; it places models in
-nine town files and two event areas. Fields and dungeons are assembled by
-`fieldmesh` and `dungeon` code and are not placed yet.
+nine town files and two event areas.
+
+### Generated areas
+
+Fields and dungeons are generated at run time; the `field` and `dungeon` category
+files hold only tiles, props, skies, and textures. All generation uses
+`fieldrand(n)` (`world_man`), a linear congruential generator:
+`seed = (seed * 109 + 1021) mod 0xFFFFFFFE` with 32-bit wrapping multiplication,
+returning `seed mod n`.
+
+`WORLD_MAN::SimGenerateCode(a, b, c)` seeds it from the area's three keyword
+indices as `1000000a + 1000b + c` and stores the next four draws at `0x44`–`0x50`.
+On entering a field, `WORLD_MAN::GO` reseeds with the first of these and calls
+`WORLD::Init` and then `WORLD::Generate`. `Init` loads the field's CCS files and
+creates weather and particle effects, some of which also draw numbers. `Generate`
+then:
+
+1. Calls `FIELD::MakeField(0)`, which fills the 80×80 `FIELD::map` with
+   `fieldrand(64)`.
+2. Flattens the start area (`FIELD::Flat`).
+3. Raises hills with `WORLD::MakeHill(size)`. The field type (`worldman+0x158`,
+   field `0x18`) sets the count: 0 gives one large and three small hills, 1 gives one
+   large and five small, and 2 gives one large and eight small. Large hills have size
+   `20 + fieldrand(10)` and small ones `10 + fieldrand(10)`.
+4. Builds the terrain mesh from the base tiles named by `BaseMeshName`
+   (`FIELD_MESH::SetClump`, `SetMESH2`). It then places the dungeon entrance, lake,
+   key, base, and tree objects, the cover, and the fireflies, birds, and effects.
+
+`MakeHill` makes a `FRACTAL2` height patch and tries up to 100 random positions
+until `FIELD::CheckMount` accepts one. It then writes the patch with
+`FIELD::SetHeight`. `FRACTAL2::Generate` sets five spline keys per row
+(`fieldrand(128)` at the edges and `fieldrand(768)` inside). It fits a natural cubic
+spline across each row and then down each column, and clamps negative heights to 0.
+
+Dungeon floors are assembled in a similar way. `DUNGEON::Generate`, `MakeFloor`,
+`MakeRoom`, and `MakeRealMap` lay out rooms on a 10-floor grid of 15 rooms, and
+`SetRoom`, `SetDoor`, `SetObject`, and `SetLight` place each room's pieces.
 
 ### Characters
 
@@ -265,7 +300,9 @@ in silence, and the last line of each table ends at its bank's end.
 - The texture flags (`0x1`, `0x5`, `0x9`, `0x10`, …) and blit groups.
 - Model draw flags, the normal flag values other than 0, and vertex colours.
 - Controllers other than object controllers, the Hit record pairs, and Eff parameters.
-- Field and dungeon assembly, and which town file each `RT_MODELTABLE` serves.
+- Which town file each `RT_MODELTABLE` serves.
+- The random draws `WORLD::Init` makes before `Generate`, the mesh and object steps
+  of `Generate`, and the dungeon generator; field and dungeon export depends on them.
 - Materials whose textures are not in the same file, as in `TOWN03`.
 - The code that loads `RTPC1`–`3`.
 - Line tables for the other voice banks (`PARTY`, `INU`, `FOOD`, `SPCTALK`, …).
