@@ -371,6 +371,9 @@ def target_layout(target, basename, entries, linked):
             body.append(f'_{target}_init_end = _{target}_static_init_end;')
         else:
             body += [f'_{target}_init_start = _{target}_bss_start;', f'_{target}_init_end = _{target}_bss_start;']
+        if target == 'gcmn':
+            # The heap starts after GCMN, the largest overlay, as in retail (_end = _gcmn_bss_end).
+            body.append('_end = .;')
     segment = entries[0].segment.get_most_parent()
     memory = (f'{region} (RWX) : ORIGIN = 0x{segment.vram_start:X}, LENGTH = 0' if target == 'main' else
               f'{region} (RWXO) : ORIGIN = 0x{segment.vram_start:X}, LENGTH = 0 > {basename}')
