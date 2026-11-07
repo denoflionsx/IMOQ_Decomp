@@ -2,6 +2,7 @@
 
 #include "include_asm.h"
 #include "libvu0.h"
+#include "math.h"
 #include "stdlib.h"
 #include "source/area.h"
 #include "source/boss.h"
@@ -38,10 +39,26 @@ inline void CopyDircOf(float* d, ccChar* c)
     sceVu0CopyVector(d, c->dirc);
 }
 
+class ccParticleGeneratorParam;
+
+class ccParticleForceFieldParam {
+public:
+    /* 0x00 */ char unk_00[0x20]; // not reconstructed yet
+}; /* size 0x20 */
+
+// Only the members this file uses.
 class ccParticleGenerator {
 public:
+    /* 0x00 */ ccParticleGeneratorParam* param;
+    /* 0x04 bit 0 */ unsigned char distSW : 1;
+    /* 0x05 */ char unk_05[0x5B]; // not reconstructed yet
+    /* 0x60 */ sceVu0FVECTOR pos;
+    /* 0x70 */ char unk_70[0x90]; // not reconstructed yet
+
+    ccParticleGenerator(ccParticleGeneratorParam* gen, ccParticleForceFieldParam* ff0, ccParticleForceFieldParam* ff1, ccParticleForceFieldParam* ff2,
+                        ccParticleForceFieldParam* ff3);
     void ParticleDelete();
-};
+}; /* size 0x100 */
 
 class ccAnimateObject {
 public:
@@ -207,6 +224,25 @@ public:
     void _BeginBlink(int count, unsigned int color);
     void _InitPress();
 
+    // Launches the first num idle seeds. The name is ours.
+    void ShotSeed(int num)
+    {
+        ccBoss08Seed* tbl = m_seedTbl;
+        int n;
+        int i;
+
+        for (n = 0; n < num; n++) {
+            for (i = 0; i < 8; i++) {
+                ccBoss08Seed* s = &tbl[i];
+
+                if (s->CheckExit()) {
+                    s->Order(3);
+                    break;
+                }
+            }
+        }
+    }
+
     static ccBoss08* cmn_thisPtr;
 }; /* size 0x1732c0 */
 typedef char check_size_ccBoss08[sizeof(ccBoss08) == 0x1732c0 ? 1 : -1];
@@ -242,6 +278,9 @@ ccEffectElement* effResistantShield(ccChar* ch, int type, int t);
 int ccSkillCheckType(int id);
 int ccCalcTagPos(float (&pos)[4], int (&scr)[4], float* offset);
 void ccEntryCmnd(ccChar* cmnd);
+void startParticleGenerator(ccParticleGenerator* gp);
+extern ccParticleGeneratorParam g_seedShotSmokeGen[];
+extern ccParticleForceFieldParam g_seedShotSmokeFF[];
 void ccThBoss08b_Main(ccTscb* tscb);
 void ccThBoss08c_Main(ccTscb* tscb);
 
@@ -634,8 +673,89 @@ void ccBoss08::WaveFuncCB(ccAnm* a, float* m)
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", OnThinkWave__8ccBoss08Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", OnThinkEscape__8ccBoss08Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", OnThinkSeed__8ccBoss08Fv);
+void ccBoss08::OnThinkEscape()
+{
+    int cnt;
+    float d;
+    float md;
+
+    cnt = actCount++;
+    moveSpd = 20.0f;
+    if (!(cnt & 0x1F)) {
+        d = targetDirc - centerDirc;
+        if ((float)fabs(d) < 1.5707964f) {
+            md = targetDirc - 1.5707964f;
+        }
+        else {
+            md = 1.5707964f + targetDirc;
+        }
+        // The game never wraps a direction above pi.
+        if (md > 3.1415927f) {
+            md = md; // FAKEMATCH
+        }
+        else if (md < -3.1415927f) {
+            md += 6.2831855f;
+        }
+        actDirc[2] = md;
+    }
+    ccSetDirc(&moveDirc, actDirc[2], 0x100);
+    if (!IsValidArea(posP)) {
+        actDirc[2] = centerDirc;
+    }
+    switch (actProccess) {
+    case 0:
+        targetChar = SelectTarget(0, 999999.0f);
+        if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+            ExecPattern(2, -1, 0, 0);
+            return;
+        }
+        CalcTargetInfo();
+        if (!IsValidArea(posP)) {
+            moveDirc = centerDirc;
+        }
+        actProccess++;
+        break;
+    case 1:
+        if (cnt == 90) {
+            ChangeNextPattern();
+            return;
+        }
+        if (stop || condition.hold) {
+            moveSpd = 0.0f;
+        }
+        break;
+    }
+    dirc[2] = moveDirc;
+}
+void ccBoss08::OnThinkSeed()
+{
+    ccParticleGenerator* gp;
+    ccParticleGeneratorParam* gen;
+    ccParticleForceFieldParam* ff;
+    sceVu0FVECTOR p;
+
+    if (anm->frameNow >= 50) {
+        if (actCount++ & 1) {
+            ShotSeed(1);
+            if (actProccess == 0) {
+                gen = g_seedShotSmokeGen;
+                ff = g_seedShotSmokeFF;
+                sceVu0CopyVector(p, pos);
+                p[2] += 500.0f;
+                gp = new ccParticleGenerator(gen, ff++, ff, 0, 0);
+                if (gp) {
+                    sceVu0CopyVector(gp->pos, p);
+                    gp->distSW = 0;
+                    startParticleGenerator(gp);
+                }
+            }
+            actProccess++;
+        }
+        if (actProccess >= 3 && anmStatus) {
+            ChangeNextPattern();
+        }
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", OnThinkFlash__8ccBoss08Fv);
 void ccBoss08::OnThinkPollen()
 {
