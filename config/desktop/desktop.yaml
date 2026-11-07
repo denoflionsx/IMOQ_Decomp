@@ -132,7 +132,7 @@ segments:
   - {start: auto, type: o, name: src/source/NameCodeTbl.cpp, section: .init, linker_section_order: .init}
   - [0x697c0, data, static_init]
   - {start: 0x69800, type: .bss, vram: 0x46a000, name: source/acces}
-  - {start: 0x69800, type: bss, vram: 0x46a050, name: source/audio}
+  - {start: 0x69800, type: .bss, vram: 0x46a050, name: source/audio}
   - {start: 0x69800, type: bss, vram: 0x46a140, name: source/mailer}
   - {start: 0x69800, type: .bss, vram: 0x46a1f0, name: source/webnews}
   - {start: 0x69800, type: .bss, vram: 0x46a238, name: source/savedata}
