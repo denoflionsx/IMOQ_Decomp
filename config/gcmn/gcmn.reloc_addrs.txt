@@ -59,3 +59,7 @@ rom:0x2B45F8 reloc:MIPS_NONE symbol:none
 rom:0x2D70B8 reloc:MIPS_NONE symbol:none
 rom:0x298388 reloc:MIPS_NONE symbol:none
 rom:0x299220 reloc:MIPS_NONE symbol:none
+rom:0x2972C8 reloc:MIPS_NONE symbol:none
+rom:0x299228 reloc:MIPS_NONE symbol:none
+rom:0x2B09A0 reloc:MIPS_NONE symbol:none
+rom:0x2F51DC reloc:MIPS_NONE symbol:none
