@@ -1199,8 +1199,11 @@ int ccRtownPC::eventMode()
     hitAttribute = checkHitResultAttlibute();
     return 0;
 }
-#ifdef NON_MATCHING
-// Retail reloads targetNum inside the search loop.
+inline int WORLD_MAN::GetTownType()
+{
+    return game->town;
+}
+
 int ccRtownPC::whatShop()
 {
     int i;
@@ -1209,7 +1212,7 @@ int ccRtownPC::whatShop()
     sceVu0FVECTOR p;
 
     for (i = 0; i < 5; i++) {
-        if (merchanNum[game->town][i] == targetNum) {
+        if (merchanNum[worldman->GetTownType()][i] == targetNum) {
             break;
         }
     }
@@ -1239,9 +1242,7 @@ int ccRtownPC::whatShop()
     shopNum = i;
     return 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", whatShop__9ccRtownPCFv);
-#endif
+
 void ccRtownPC::changeRoute(int f)
 {
     sceVu0FVECTOR lpos;
