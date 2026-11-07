@@ -379,17 +379,12 @@ void Audio_control::SetData()
 INCLUDE_ASM("asm/desktop/nonmatchings/source/audio", SetData__13Audio_controlFv);
 #endif
 
-#ifdef NON_MATCHING
 void Audio_control::ControlDataSet(ccLayer* TempLayer)
 {
     layer = TempLayer;
-    typedef int zzTc_0;
     SetViewFrame(layer, laysize.x, laysize.y, laysize.wid, laysize.hi, 0.85714287f);
     ClearFlg = saveData->clearFlag;
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/audio", ControlDataSet__13Audio_controlFP7ccLayer);
-#endif
 
 void Audio_control::DelData()
 {

@@ -514,8 +514,6 @@ void Acces_control::PhantomDrawBack()
     }
 }
 
-#ifdef NON_MATCHING
-
 inline void SetScale(ccSprite* s, float w, float h)
 {
     s->sx = w;
@@ -534,10 +532,10 @@ void Acces_control::SetLength()
 {
     float h;
     float T;
-    float Temp;
+    float moveY;
     float x;
     float y;
-    float moveY;
+    float Temp;
     float Len;
 
     T = Div(Numremit << 4, WallNumber << 4);
@@ -565,9 +563,6 @@ void Acces_control::SetLength()
     scrmask->SetPos(12.0f, 135.0f);
     scrmask->MakePacket(0, 1);
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/acces", SetLength__13Acces_controlFv);
-#endif
 
 void Acces_control::WriteList()
 {

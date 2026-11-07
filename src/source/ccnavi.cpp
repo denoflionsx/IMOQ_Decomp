@@ -940,13 +940,6 @@ int ccNavi::MakeBeaconTbl(ccPath* tbl, short* bp, int gx, int gy)
     return result;
 }
 
-static inline int NextOf(ccPath* t, int i)
-{
-    return t->pos[i].next;
-}
-
-#ifdef NON_MATCHING
-
 int ccNavi::SetBeacon(ccPath* tbl)
 {
     int i;
@@ -962,10 +955,10 @@ int ccNavi::SetBeacon(ccPath* tbl)
         beacon.pos[n].x = tbl->pos[i].x;
         beacon.pos[n].y = tbl->pos[i].y;
         n++;
-        i = NextOf(tbl, i);
-        if (i == 0xFF) {
+        if (tbl->pos[i].next == 0xFF) {
             break;
         }
+        i = tbl->pos[i].next;
     }
     beacon.num = n;
     step = n;
@@ -974,9 +967,6 @@ int ccNavi::SetBeacon(ccPath* tbl)
     }
     return n;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/ccnavi", SetBeacon__6ccNaviFP6ccPath);
-#endif
 
 int ccNavi::LinkInfo(short* bp, int x, int y)
 {
