@@ -10,6 +10,7 @@ python tools/assets/extract.py stream     # STREAM/*.BIN -> dump/stream/<archive
 python tools/assets/extract.py textures   # CCS textures -> dump/png/
 python tools/assets/extract.py models     # posed OBJ/MTL -> dump/obj/ (after textures)
 python tools/assets/extract.py voice      # character voice lines -> dump/voice/<bank>/*.wav
+python tools/assets/extract.py characters # GCMN npcTbl -> dump/characters.tsv
 python tools/assets/extract.py walk       # parse every extracted CCS file
 ```
 
@@ -181,6 +182,40 @@ The exporter applies the table whose names best match each file; it places model
 nine town files and two event areas. Fields and dungeons are assembled by
 `fieldmesh` and `dungeon` code and are not placed yet.
 
+### Characters
+
+The main image's `spcCCSTbl`, `pcCCSTbl`, and `npcCCSTbl` list the files of three
+DATA.BIN categories. `spc` holds the 18 party bodies, `pc` holds townspeople and
+other player characters, and `npc` holds shopkeepers, Grunties, and other non-player
+characters.
+
+GCMN's `npcTbl` (`ccNpcTable[175]`) names each character. Each entry starts with a
+`ccCharBaseParam`: a display name, a key, a type, and an id. A `ccEntry` follows at
+`0x28`, and its file list at `0x68` holds the category and CCS name.
+`extract.py characters` writes the table. Party characters use the keys `EVSPC03`–
+`EVSPC17`, matching the voice banks `SPC03`–`SPC17` and the order of `voiceData`,
+which starts with Kite, Mia, and Orca. The other party members are:
+
+| File | Character | File | Character |
+| --- | --- | --- | --- |
+| `CBU2BODY` | Marlo | `CWM1BODY` | Elk |
+| `CHB2BODY` | Sanjuro | `CTU2BODY` | Natsume |
+| `CLA1BODY` | Nuke Usagimaru | `CBU5BODY` | Rachel |
+| `CBU1BODY` | Balmung | `CLA2BODY` | Gardenia |
+| `CTU3BODY` | Moonstone | `CHA2BODY` | Terajima Ryoko |
+| `CHA1BODY` | Piros | `CHB1BODY` | BlackRose |
+| `CWM3BODY` | Wiseman | `CWM4BODY` | Mistral |
+| `CWM2BODY` | Helba | | |
+
+Kite, Mia, and Orca have no `npcTbl` entry. `mother.cpp` always loads `CTU1BODY`,
+the player character, so it is Kite. `CBU3BODY` and `CBU4BODY` are the only party
+bodies left over, which suggests they are Mia and Orca; which is which is unconfirmed.
+Townspeople share a few body files; for example, `CTH_K` serves Benkei, Nekoski,
+Crest, and others. `RTPC1`–`3` (`cva2`, `cwi2`, `chk2`) are variants of the
+`CTVAL`, `CTWIT`, and `CTH_K` bodies. No `npcTbl` entry uses them, so they are
+probably generic town avatars. The `CSIG_*` files are the cast of the in-game TV
+show (Tsukasa, Mimiru, Bear, Subaru, Crim, Silver Knight, BT, Sora, A-20).
+
 ### Textures and palettes
 
 A `Texture` chunk holds texture, palette, and blit-group ids, then the fields of
@@ -232,7 +267,7 @@ in silence, and the last line of each table ends at its bank's end.
 - Controllers other than object controllers, the Hit record pairs, and Eff parameters.
 - Field and dungeon assembly, and which town file each `RT_MODELTABLE` serves.
 - Materials whose textures are not in the same file, as in `TOWN03`.
-- Which character each file holds (`cva2` and similar codes).
+- Which of `CBU3BODY` and `CBU4BODY` is Mia, and the code that loads `RTPC1`–`3`.
 - Line tables for the other voice banks (`PARTY`, `INU`, `FOOD`, `SPCTALK`, …).
 
 [imoqReader](https://github.com/CharlesEnding/imoqReader),

@@ -6,6 +6,7 @@
   textures  CCS textures  -> <out>/png/<category>/<file>/<object>.png
   models    CCS geometry posed at frame 0 -> <out>/obj/<category>/<file>/<file>.obj (run textures first)
   voice     VOICE*/SPC*.BIN -> <out>/voice/<bank>/<line>.wav (character voice lines)
+  characters  GCMN npcTbl -> <out>/characters.tsv (display name, key, category, body file)
   walk      check that every extracted CCS file parses chunk by chunk
 
 The DATA.BIN tables are read from the retail executable by symbol, as the
@@ -481,6 +482,25 @@ def extract_voice(disc, elf_path, out):
     print(f'{count} lines')
 
 
+def extract_characters(disc, elf_path, out):
+    """GCMN's npcTbl: ccNpcTable is a ccCharBaseParam (name, ccsname key, type, id, ...) and a ccEntry at 0x28
+    whose fileList (category, CCS name) is at 0x68. Party characters use keys EVSPCnn, matching voice banks SPCnn."""
+    gcmn, base = (disc / 'DATA' / 'GCMN.PRG').read_bytes(), 0x400800
+
+    def string(address):
+        return gcmn[address - base:gcmn.index(b'\0', address - base)].decode('shift_jis') if address else ''
+    with open(elf_path, 'rb') as file:
+        symbol = next(s for s in ELFFile(file).get_section_by_name('.symtab').iter_symbols()
+                      if s.name == 'npcTbl' and s['st_size'])
+    rows = ['name\tkey\tid\tcategory\tfile']
+    for offset in range(symbol['st_value'] - base, symbol['st_value'] - base + symbol['st_size'], 0x70):
+        name, key, _, character = struct.unpack_from('<IIih', gcmn, offset)
+        category, ccs = struct.unpack_from('<iI', gcmn, offset + 0x68)
+        rows.append(f'{string(name)}\t{string(key)}\t{character}\t{category}\t{string(ccs)}')
+    (out / 'characters.tsv').write_text('\n'.join(rows) + '\n')
+    print(f'{len(rows) - 1} characters')
+
+
 def walk(paths):
     clean, kinds, problems = 0, collections.Counter(), []
     for path in paths:
@@ -501,7 +521,7 @@ def walk(paths):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('command', choices=('data', 'stream', 'textures', 'models', 'voice', 'walk'))
+    parser.add_argument('command', choices=('data', 'stream', 'textures', 'models', 'voice', 'characters', 'walk'))
     parser.add_argument('--disc', type=Path, default=Path('dump/disc'), help='extracted disc root')
     parser.add_argument('--elf', type=Path, default=Path('iso/SLUS_202.67'))
     parser.add_argument('--out', type=Path, default=Path('dump'))
@@ -521,6 +541,8 @@ def main():
                                   args.out / 'png' / path.parent.name / path.stem, tables)
                     for path in sorted((args.out / 'data').glob('*/*.CCS')))
         print(f'{total} files with models')
+    elif args.command == 'characters':
+        extract_characters(args.disc, args.elf, args.out)
     elif args.command == 'voice':
         extract_voice(args.disc, args.elf, args.out)
     else:
