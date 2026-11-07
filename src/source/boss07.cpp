@@ -263,11 +263,11 @@ ccBoss07::~ccBoss07()
     delete anm;
 }
 
-#ifdef NON_MATCHING
 int ccBoss07::ExecPatternIndex(int* _patTbl, int _index)
 {
     int index;
     int pattern;
+    int af;
     int st;
     ccChar* chTbl[3];
     int chNum;
@@ -275,11 +275,14 @@ int ccBoss07::ExecPatternIndex(int* _patTbl, int _index)
 
     index = _index;
     pattern = _patTbl[index++];
+    // FAKEMATCH: DWARF has a local af in v1, where the game keeps the restart
+    // index; its original use is unknown.
+    af = 1;
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
     if (pattern == -1) {
         pattern = _patTbl[0];
-        index = 1;
+        index = af;
     }
     patNum = pattern;
     switch (pattern) {
@@ -376,10 +379,6 @@ int ccBoss07::ExecPatternIndex(int* _patTbl, int _index)
     }
     return index;
 }
-#else
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss07", lit1178_5EC5F8);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss07", ExecPatternIndex__8ccBoss07FPii);
-#endif
 
 void ccBoss07::SetPatternMode(int m)
 {
