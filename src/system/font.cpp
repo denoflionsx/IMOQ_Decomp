@@ -658,18 +658,17 @@ char* dec2sjis(int num, char* sj, int clm, int ctrl)
 #else
 INCLUDE_ASM("asm/main/nonmatchings/system/font", dec2sjis__FiPcii);
 #endif
-#ifdef NON_MATCHING
-// The first digit is loaded into a different register.
 int sjis2dec(char* sj)
 {
+    int num;
+
     if (sj[0] < '0' || sj[0] > '9') {
         return -1;
     }
     if (sj[1] < '0' || sj[1] > '9') {
         return -1;
     }
-    return (sj[0] - '0') * 10 + (sj[1] - '0');
+    num = (sj[0] - '0') * 10;
+    num += sj[1] - '0';
+    return num;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/font", sjis2dec__FPc);
-#endif
