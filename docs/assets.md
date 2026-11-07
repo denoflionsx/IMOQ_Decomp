@@ -19,7 +19,7 @@ ninja build/game.iso                      # after editing: build the image witho
 
 `disc/` mirrors the disc and is ignored by Git. When `disc/` exists, Ninja packs it
 into `build/disc/` and compares the result with `config/disc.sha1`; unedited files
-rebuild byte for byte. Packing reruns only when a file under `disc/` changes.
+rebuild byte for byte. Packing reruns only when a file or folder under `disc/` changes.
 
 | Disc file | Editable form |
 | --- | --- |
@@ -27,7 +27,8 @@ rebuild byte for byte. Packing reruns only when a file under `disc/` changes.
 | CCS file | `ccs.json` (chunk list, object names, objects, materials, clumps, dummies), `textures/*.png`, `palettes/*.png`, `models/*.json`, `animations/*.json`, `other.bin` |
 | `VOICE*/SPC*.BIN`, `BGM.BIN`, `FOOD*.BIN` | `<bank>.json` and one WAV per line (48 kHz; `BGM` is stereo); `VOICE/seWavTbl.json` maps GCMN's line tables to the files |
 | other `VOICE*` banks | one WAV per bank |
-| `SNDDATA.BIN`, `STREAM`, `PSS`, `MODULES`, `ICON.BIN`, `OUTSIDE.BIN` | copied unchanged |
+| `STREAM/*.BIN` | `STREAM/streams.json` (members, retail tables) and one CCS folder per member under `STREAM/<archive>/` |
+| `SNDDATA.BIN`, `PSS`, `MODULES`, `ICON.BIN`, `OUTSIDE.BIN` | copied unchanged |
 
 Models are JSON with one line per vertex, holding the stored integers: position
 (multiply by `scale / 4096`), normal and strip flag (0 closes a triangle), colour, and
@@ -77,8 +78,10 @@ A recoloured title logo (`demo/TITLE1.CCS`, `TEX_xgttit00.png`), which changes t
 file's size and so its `datatbl` entry, boots and shows in PCSX2 2.8.2. The title
 screen draws its menu and background from textures, not `TITLE1`'s models: changing
 those models' positions, colours, or UVs left the screen unchanged. The first 3D scene
-after New Game is a `STREAM` cutscene, which needs the stream tables regenerated
-before it can be edited.
+after New Game is the `str0001` cutscene, whose models are in
+`STREAM/STR1.BIN/str0001e.tmp`. Scaling its egg meshes (`MDL_ngon01`, `MDL_ngon02`)
+by 1.6 in Blender and rebuilding showed the larger egg in PCSX2 with the
+tendrils unchanged.
 
 `tools/assets/pcsx2.ps1` drives PCSX2 for such tests without window focus, which
 keyboard input needs. With PINE enabled, it installs a hook through PINE at
@@ -91,6 +94,13 @@ powershell.exe -ExecutionPolicy Bypass -File tools/assets/pcsx2.ps1 -Exe 'C:\pat
     -Iso "$(wslpath -w build/game.iso)" \
     -Steps 'boot; hook; until start 0.526,0.739 188,113,2 120; shot C:\Temp\title.png; quit'
 ```
+
+To reach that cutscene, continue from the title with `press start; wait 3; press up;
+wait 1; press cross; wait 18; shot ...`. With a save on the memory card, the menu
+starts on DATALOAD, so Up selects NEWGAME; Circle backs out of a menu. The egg is on
+screen about 18 seconds after New Game. Run `hook` once per boot: it waits for the
+original instruction, which a running hook has replaced. Savestates do not carry
+over to a build whose tables changed, because PCSX2 keys them by the executable.
 
 The company logos cannot be skipped, so fixed waits are unreliable. `until` presses
 Start every two seconds until the title's orange background shows at that point of
@@ -403,7 +413,24 @@ uses the PS2 scale, where `0x80` is opaque.
 ### Streams
 
 The `STREAM` archives are sequences of gzip members on sector boundaries, each
-recording its file name (`str0001.tmp`, `title1_st1.tmp`). Each decompresses to a
+recording its file name (`str0001.tmp`, `title1_st1.tmp`) and padded with `0xFF`. A
+cutscene is usually two members: `<name>e.tmp` with its models and textures, loaded
+before it plays, and `<name>.tmp` with the streamed frames. `STR1` and `STRCMN` are
+the Japanese-voice archives and the `E` files the English ones; 100 of the 133
+English members are identical to the Japanese member of the same name and are
+unpacked once, under the Japanese archive, so one edit changes both.
+
+The executable finds members through `strtbl.cpp`'s and `strtblp.cpp`'s
+`STREAMDATA` tables (`include/source/strtbl*_files.inc`). A cutscene's first entry
+gives its byte offset in `STRCMN.BIN` (type 0) or `STR<type>.BIN`; the others give
+each member's offset from there, compressed size, and decompressed size. The
+`str7000` continuation tables share `str7000Tbl`'s base, and tables for the other
+volumes point at files not on this disc. `streams.json` keeps each member's retail
+offset and the retail tables, so packing moves every entry that pointed at a member
+to where that member now lands. Gzip members are cached in `build/stream-cache/` by
+their folder's file sizes and times, so repacking compresses only edited cutscenes.
+
+Each decompresses to a
 CCS file with camera, light, object, and morph animation per frame. Cutscene audio
 is interleaved as `F_Pcm` chunks: 16-bit stereo at 48 kHz, 30 frames per second,
 in alternating 256-sample channel blocks.

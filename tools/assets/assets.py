@@ -17,9 +17,10 @@ from pathlib import Path
 
 import archive
 import iso
+import stream
 
 # Files the pipeline does not unpack yet; they are copied as they are.
-PASSTHROUGH = ['SYSTEM.CNF', 'IOPRP243.IMG', 'OUTSIDE.BIN', 'DATA/ICON.BIN', 'DATA/SNDDATA.BIN', 'MODULES', 'PSS', 'STREAM']
+PASSTHROUGH = ['SYSTEM.CNF', 'IOPRP243.IMG', 'OUTSIDE.BIN', 'DATA/ICON.BIN', 'DATA/SNDDATA.BIN', 'MODULES', 'PSS']
 
 
 def copy_tree(source, destination, names):
@@ -36,6 +37,7 @@ def copy_tree(source, destination, names):
 def unpack(disc, elf, out):
     with ProcessPoolExecutor() as pool:
         archive.unpack_data_bin(disc, elf, out, pool)
+        stream.unpack(disc, elf, out, pool)
     archive.unpack_voice(disc, elf, out)
     copy_tree(disc, out, PASSTHROUGH)
     if Path('iso/game.iso').is_file():
@@ -45,10 +47,12 @@ def unpack(disc, elf, out):
 def pack(src, out, depfile=None, tables=None):
     with ProcessPoolExecutor() as pool:
         archive.pack_data_bin(src, out, pool, tables)
+        stream.pack(src, out, pool, tables)
     archive.pack_voice(src, out, tables)
     copy_tree(src, out, PASSTHROUGH)
     if depfile:
-        inputs = sorted(str(path).replace(' ', '\\ ') for path in src.rglob('*') if path.is_file())
+        # Folders are listed too, so a new file (such as a Blender export) triggers a pack.
+        inputs = sorted(str(path).replace(' ', '\\ ') for path in [src, *src.rglob('*')])
         depfile.write_text(f'{depfile.with_suffix("")}: ' + ' '.join(inputs) + '\n')
 
 
@@ -101,7 +105,7 @@ def main():
     parser.add_argument('--sums', type=Path, default=Path('config/disc.sha1'))
     parser.add_argument('--image', type=Path, default=Path('build/game.iso'), help='with image: output path')
     parser.add_argument('--depfile', type=Path, help='with pack: write a Ninja depfile listing every input')
-    parser.add_argument('--tables', type=Path, help='with pack: write the executable\'s DATA.BIN tables under this include path')
+    parser.add_argument('--tables', type=Path, help='with pack: write the executable\'s DATA.BIN, voice, and stream tables under this include path')
     args = parser.parse_args()
     if args.command == 'unpack':
         unpack(args.disc, args.elf, args.src)
