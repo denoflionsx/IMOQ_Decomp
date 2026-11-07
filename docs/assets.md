@@ -180,6 +180,11 @@ words in which the edited build's main image differs from retail into RAM. Orca'
 box then showed the edited line. That requires the edit to keep `strmsg`'s layout, so
 later data does not move.
 
+`evmsg` was checked end to end: with every English event message replaced by its table
+and index (which shrank main, so the image used the linker's ELF), loading a memory
+card save on the desktop and logging in (THE WORLD, then LOG IN on The World's own
+menu) showed Orca's `evMsgM102[0]` and Kite's `evMsgM102[1]` in Mac Anu.
+
 ## Disc layout
 
 | Path | Size | Contents |
