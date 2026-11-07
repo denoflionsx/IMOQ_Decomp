@@ -222,6 +222,7 @@ public:
     void SendMessage(ccBoss08Seed* seed, int msg);
     int ExecPatternIndex(int* _patTbl, int _index);
     void SetPatternMode(int m);
+    void SetEntrySeedNum(int n);
     void OnMagicCamera(float* vp, float* d, float* offset, int id);
     void OnThinkNeutral();
     void ChangeNextPattern();
@@ -695,15 +696,23 @@ void ccBoss08::SendMessage(ccBoss08Seed* seedPtr, int msg)
         break;
     }
 }
-#ifdef NON_MATCHING
-// Retail reuses the case-1 constant for index = 1 and increments index before the store.
+// Inferred inline setter; original name unknown.
+inline void ccBoss08::SetEntrySeedNum(int n)
+{
+    m_entrySeedNum = n;
+}
+
 int ccBoss08::ExecPatternIndex(int* _patTbl, int _index)
 {
     int index;
     int pattern;
+    int af;
+    short an;
 
     index = _index;
     pattern = _patTbl[index++];
+    // The restart shares this otherwise unused flag's constant.
+    af = 1;
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
     if (pattern == -1) {
@@ -713,7 +722,7 @@ int ccBoss08::ExecPatternIndex(int* _patTbl, int _index)
     patNum = pattern;
     switch (pattern) {
     case 15:
-        m_entrySeedNum = _patTbl[index++];
+        SetEntrySeedNum(_patTbl[index++]);
         ChangeAction(21, 3, 4);
         break;
     case 14:
@@ -729,9 +738,6 @@ int ccBoss08::ExecPatternIndex(int* _patTbl, int _index)
     }
     return index;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", ExecPatternIndex__8ccBoss08FPii);
-#endif
 void ccBoss08::SetPatternMode(int m)
 {
     int* tbl = 0;
