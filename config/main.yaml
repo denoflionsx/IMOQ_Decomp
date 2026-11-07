@@ -635,7 +635,8 @@ segments:
   - [0x278168, sdata, source/town01]
   - [0x278170, sdata, source/town02]
   - [0x278178, sdata, source/town03]
-  - [0x278180, sdata, source/town04]
+  - {start: 0x278180, type: sdata, name: source/town04, linker_entry: false}
+  - {start: auto, type: o, name: src/source/town04.cpp, section: .sdata, linker_section_order: .sdata}
   - {start: 0x278188, type: sdata, name: source/town05, linker_entry: false}
   - {start: auto, type: o, name: src/source/town05.cpp, section: .sdata, linker_section_order: .sdata}
   - [0x278190, sdata, source/entctrl]

@@ -127,8 +127,9 @@ inline long Ftoi12(float f)
 {
     long fixed_point;
 
-    __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1" : "=r"(fixed_point) : "r"(f));
-    return static_cast<int>(fixed_point);
+    __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll32 %0, %0, 0; dsra32 %0, %0, 0"
+                     : "=r"(fixed_point) : "r"(f));
+    return fixed_point;
 }
 
 #ifdef NON_MATCHING
@@ -273,10 +274,9 @@ ROOTTOWN04::~ROOTTOWN04()
     }
 }
 
-#ifdef NON_MATCHING
 void ROOTTOWN04::DrawBG()
 {
-    static float v[2];
+    static float v[2] = { 0.0f, 0.0f };
     ccMaterial* mat;
     ccDummyPosChunk* dmy;
     sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
@@ -331,11 +331,6 @@ void ROOTTOWN04::DrawBG()
     bg2[3]->SetMatrix_PosRotZYX(pos, rot);
     bg2[3]->Draw();
 }
-#else
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town04", lit1267_5D5550);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town04", lit1268_5D5560);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/town04", DrawBG__10ROOTTOWN04Fv);
-#endif
 
 ICONPOS RT04ICONPOS[6] = {
     { 70, 74, 231, 120, -1, -1, -1, -1, 128 }, { 70, 121, 231, 96, -1, -1, -1, -1, 128 }, { 28, 50, 231, 48, -1, -1, -1, -1, 128 },
@@ -641,7 +636,3 @@ void ROOTTOWN04::Draw()
     worldman->SetActiveLayer(0);
 }
 
-#ifndef NON_MATCHING
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town04", lit1341_6A7838);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town04", lit1342_6A7848);
-#endif
