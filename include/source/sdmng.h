@@ -30,6 +30,10 @@ public:
     {
         return port;
     }
+    int GetFileNum()
+    {
+        return fileNum;
+    }
     ccSaveSys();
     void SlotSelectReq();
     void LoadInfoReq(int pn);

@@ -668,7 +668,6 @@ static inline void SetFrameOf(float x, float y, float w, float h, float cx, floa
     l->view->SetFrame(x, y, w, h, cx, cy, ax, ay);
 }
 
-#ifdef NON_MATCHING
 void Data_Control::Init()
 {
     int n;
@@ -679,7 +678,7 @@ void Data_Control::Init()
     m_StratProc = 1;
     m_LoadFlg = 0;
     m_CurNo = saveSys->GetPort();
-    m_DataNO = saveSys->fileNum;
+    m_DataNO = saveSys->GetFileNum();
     m_Max = 1;
     m_Min = 0;
     m_dialog = 0;
@@ -695,7 +694,7 @@ void Data_Control::Init()
     else {
         m_KanjiLayer = new ccLayer(0x81, 0);
     }
-    m_KanjiLayer->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
+    SetFrameOf(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f, m_KanjiLayer);
     m_SlotProc = 0;
     m_Cur = new ccMask(10, 0);
     SetLayer(m_Cur, m_KanjiLayer);
@@ -753,9 +752,6 @@ void Data_Control::Init()
     m_SelInitFlg = 1;
     saveSys->SlotSelectReq();
 }
-#else
-INCLUDE_ASM("asm/demo/nonmatchings/source/DataControl", Init__12Data_ControlFv);
-#endif
 
 void Data_Control::Delete()
 {
