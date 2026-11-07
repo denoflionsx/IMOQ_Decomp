@@ -283,8 +283,12 @@ int ccSpcChar::CheckAction(int actType)
     }
     return 0;
 }
-#ifdef NON_MATCHING
-// this and tt take each other's saved registers.
+// Inferred inline accessor; original name unknown.
+inline ccCharBaseParam* ccChar::GetBaseParam()
+{
+    return base;
+}
+
 float ccSpcChar::DistanceToTarget(ccChar* tt)
 {
     sceVu0FVECTOR ap;
@@ -296,13 +300,10 @@ float ccSpcChar::DistanceToTarget(ccChar* tt)
         sceVu0SubVector(ap, tp, posP);
         ap[2] = 0.0f;
         ap[3] = 1.0f;
-        result = sqrtf(sceVu0InnerProduct(ap, ap)) - (tt->base->width + base->width);
+        result = sqrtf(sceVu0InnerProduct(ap, ap)) - (tt->GetBaseParam()->width + GetBaseParam()->width);
     }
     return result;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", DistanceToTarget__9ccSpcCharFP6ccChar);
-#endif
 int ccSpcChar::CheckBootStatus()
 {
     return ccSpcManager.registry[SpcListNum].bootParam;
