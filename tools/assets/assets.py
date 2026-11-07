@@ -49,7 +49,7 @@ def unpack(disc, elf, out):
         archive.unpack_data_bin(disc, elf, out, pool)
         stream.unpack(disc, elf, out, pool)
     voice.unpack(disc, elf, out)
-    text.unpack(elf, out)
+    text.unpack(disc, elf, out)
     copy_tree(disc, out, PASSTHROUGH)
     if RETAIL_IMAGE.is_file():
         iso.unpack(RETAIL_IMAGE, out / 'iso')
@@ -79,12 +79,17 @@ def executable(retail, linked, output):
     with open(linked, 'rb') as file:
         elf = ELFFile(file)
         image = elf.get_section_by_name('main').data()
-        segment = next(elf.iter_segments())
-        end = segment['p_vaddr'] + segment['p_memsz']
-        overlays = elf.get_section_by_name('gcmn.prg')['sh_addr']
-    if end > overlays:
-        raise ValueError(f'{linked}: main ends at {end:#x}, {end - overlays:#x} bytes into the overlays at {overlays:#x}; '
-                         'shorten the edited text')
+        segments = [(s['p_vaddr'], s['p_vaddr'] + s['p_memsz']) for s in elf.iter_segments() if s['p_type'] == 'PT_LOAD']
+        heap = elf.get_section_by_name('.symtab').get_symbol_by_name('_end')[0]['st_value']
+    overlays = segments[1][0]
+    if segments[0][1] > overlays:
+        raise ValueError(f'{linked}: main ends at {segments[0][1]:#x}, {segments[0][1] - overlays:#x} bytes into the overlays '
+                         f'at {overlays:#x}; shorten the edited text')
+    for start, end in segments[1:]:
+        # _end is fixed at the retail heap start, so an overlay may not grow past it.
+        if end > heap:
+            raise ValueError(f'{linked}: an overlay ends at {end:#x}, {end - heap:#x} bytes past the heap at {heap:#x}; '
+                             'shorten the edited text')
     if len(image) == size:
         data = bytearray(retail.read_bytes())
         data[offset:offset + size] = image

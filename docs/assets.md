@@ -27,7 +27,7 @@ rebuild byte for byte. Packing reruns only when a file or folder under `disc/` c
 | `VOICE*/SPC*.BIN`, `BGM.BIN`, `FOOD*.BIN` | `<bank>.json` and one WAV per line (48 kHz; `BGM` is stereo); `VOICE/seWavTbl.json` maps GCMN's line tables to the files |
 | other `VOICE*` banks | one WAV per bank |
 | `STREAM/*.BIN` | `STREAM/streams.json` (members, retail tables) and one CCS folder per member under `STREAM/<archive>/` |
-| executable text | `TEXT/<unit>.json`: message tables decoded to UTF-8 (so far `strmsg`, the cutscene subtitles, and `evmsg`, the event dialogue) |
+| executable text | `TEXT/<unit>.json`: message tables decoded to UTF-8 (so far `strmsg`, the cutscene subtitles, `evmsg`, the event dialogue, and GCMN's `msgtbl`, field, shop, and character messages) |
 | `SNDDATA.BIN`, `PSS`, `MODULES`, `ICON.BIN`, `OUTSIDE.BIN` | copied unchanged |
 
 The pipeline lives in `tools/assets/`:
@@ -157,7 +157,11 @@ Both units hold `ccEvMsgData` messages: a mode, a speaker, and three lines, beca
 `strmsg` is the cutscene subtitles, listed by `evStrMsgTbl` (English) and
 `evStrMsgTblp` (Japanese). `evmsg` is the event dialogue: 110 static tables, each group
 followed by its `evMsgTbl` pointer table, which the JSON keeps as
-`{"pointers": [...]}`. Tables ending in `p` are Japanese. 31 `evmsg` messages carry
+`{"pointers": [...]}`. `msgtbl` is GCMN's 972 message tables (shops, NPCs, party members,
+Kite's own lines) and the 70 pointer tables that list them; a table that lists pointer
+tables, such as `spcMsgTbl`, holds `ccEvMsgData**`. Its pointer tables are recognised by
+every word being zero or the start of a table. `msgtbl`'s `tpcMsg0`-`7` pointers sit in
+the main image's small data and stay assembly there. Tables ending in `p` are Japanese. 31 `evmsg` messages carry
 more empty lines after the three; the game never reads them, but they keep each
 string's size, and unpacking recovers them from the retail layout (MWCC aligns
 strings of 16 bytes or more to 16, shorter ones to 8). Lines after the third must
@@ -169,7 +173,10 @@ every image is linked together, so references follow. Main's memory ends at
 by at most 0x7C bytes, while shrinking is unrestricted. When main keeps its retail
 size, the image splices it into the retail ELF, as before. Otherwise the image uses
 the linker's ELF (`build/SLUS_202.67.elf`), and refuses to build if main would run into
-the overlays. A build with the `str0110` subtitles shortened, which moved later data
+the overlays. The overlays load into their own region and have room to grow, except
+GCMN, which ends exactly at the retail heap start (`_end`, `0x730600`, fixed in
+`config/undefined_syms.txt`); the image refuses a build in which any overlay passes it.
+A build with the `str0110` subtitles shortened, which moved later data
 by 0x120 bytes, booted and played the New Game cutscene in PCSX2.
 
 The first `strmsg` messages (`strMsg0090`) are Orca's lines after the girl runs past

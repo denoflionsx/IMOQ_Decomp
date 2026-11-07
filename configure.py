@@ -34,7 +34,7 @@ PATCHER = 'tools/buildtools/elf_patcher.py'
 # The asset pipeline writes regenerated data tables here; they replace include/'s retail copies.
 ASSET_INCLUDE = 'build/assets/include'
 ASSET_TABLES = [f'{ASSET_INCLUDE}/source/{name}' for name in ('datatbl_files.inc', 'datatbl_offsets.inc', 'seWavTbl.inc',
-                                                                    'strtbl_files.inc', 'strtblp_files.inc', 'strmsg_text.inc', 'evmsg_text.inc')]
+                                                                    'strtbl_files.inc', 'strtblp_files.inc', 'strmsg_text.inc', 'evmsg_text.inc', 'msgtbl_text.inc')]
 BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -enum min -str readonly' + (f' -I{ASSET_INCLUDE}' if Path('disc').is_dir() else '') + ' -Iinclude -Isrc'
 # Retail precompiled the engine headers: their inlines have no debug records, unit names start past them.
 PREFIX = 'include/prefix.pch'
@@ -518,7 +518,7 @@ def build_units(ninja, image, owned_sections, retail_names, objdiff_units):
         variables['link_command'] = (f'&& $python -m tools.buildtools.elf_patcher {extern} {order}{literals}{ctors}{sbss}{strip}{text_align}--keep-symbols {keep} --globalize-names {refs_path} '
             f'--keep-local-names {keep_local} {link_input} {link}')
         dependencies += [str(path) for path in sorted(sources - {src})]
-        if Path('disc').is_dir() and unit in ('source/datatbl', 'source/filelib', 'source/seWavTbl', 'source/strtbl', 'source/strtblp', 'source/strmsg', 'source/evmsg'):
+        if Path('disc').is_dir() and unit in ('source/datatbl', 'source/filelib', 'source/seWavTbl', 'source/strtbl', 'source/strtblp', 'source/strmsg', 'source/evmsg', 'source/msgtbl'):
             dependencies = dependencies + ASSET_TABLES
         ninja.build(obj, rule, str(src), implicit=dependencies, implicit_outputs=[raw] + outputs, variables=variables)
     return commands
