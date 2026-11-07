@@ -1,4 +1,3 @@
-#include "include_asm.h"
 #include "libcdvd.h"
 #include "libmc.h"
 #include "string.h"
@@ -30,18 +29,18 @@ static char* mcTitleName[4] = {
     "\x81\x44\x82\x88\x82\x81\x82\x83\x82\x8B\x81\x40\x82\x70\x82\x74\x82\x60\x82\x71\x82\x60\x82\x6D\x82\x73\x82\x68\x82\x6D\x82\x64",
 };
 
-static int iconBinTbl[4][3][2] = {
-    { { 0x00000, 0x15C0E }, { 0x16000, 0x15C4E }, { 0x2C000, 0x15C0E } },
-    { { 0x42000, 0x1584A }, { 0x58000, 0x1588A }, { 0x6E000, 0x1584A } },
-    { { 0x84000, 0x13B9A }, { 0x98000, 0x13BDA }, { 0xAC000, 0x13B9A } },
-    { { 0xC0000, 0x13BFA }, { 0xD4000, 0x13C3A }, { 0xE8000, 0x13BFA } },
+static int iconBinTbl[12][2] = {
+    { 0x00000, 0x15C0E }, { 0x16000, 0x15C4E }, { 0x2C000, 0x15C0E },
+    { 0x42000, 0x1584A }, { 0x58000, 0x1588A }, { 0x6E000, 0x1584A },
+    { 0x84000, 0x13B9A }, { 0x98000, 0x13BDA }, { 0xAC000, 0x13B9A },
+    { 0xC0000, 0x13BFA }, { 0xD4000, 0x13C3A }, { 0xE8000, 0x13BFA },
 };
 
-static char* iconName[4][3] = {
-    { "icon10.ico", "icon11.ico", "icon12.ico" },
-    { "icon20.ico", "icon21.ico", "icon22.ico" },
-    { "icon30.ico", "icon31.ico", "icon32.ico" },
-    { "icon40.ico", "icon41.ico", "icon42.ico" },
+static const char* iconName[12] = {
+    "icon10.ico", "icon11.ico", "icon12.ico",
+    "icon20.ico", "icon21.ico", "icon22.ico",
+    "icon30.ico", "icon31.ico", "icon32.ico",
+    "icon40.ico", "icon41.ico", "icon42.ico",
 };
 
 static int bgcolor[4][4] = {
@@ -154,8 +153,6 @@ int ccMcard::Format(int portNum, int slot)
     return -0x309;
 }
 
-#ifdef NON_MATCHING
-
 int ccMcard::MakeDir(int portNum, int slot)
 {
     int fd;
@@ -207,9 +204,9 @@ int ccMcard::MakeDir(int portNum, int slot)
     memcpy(ccMc->icon.LightDir, lightdir, sizeof(lightdir));
     memcpy(ccMc->icon.LightColor, lightcol, sizeof(lightcol));
     memcpy(ccMc->icon.Ambient, ambient, sizeof(ambient));
-    strcpy((char*)ccMc->icon.FnameView, iconName[volumeNum - 1][0]);
-    strcpy((char*)ccMc->icon.FnameCopy, iconName[volumeNum - 1][1]);
-    strcpy((char*)ccMc->icon.FnameDel, iconName[volumeNum - 1][2]);
+    strcpy((char*)ccMc->icon.FnameView, iconName[(volumeNum - 1) * 3]);
+    strcpy((char*)ccMc->icon.FnameCopy, iconName[(volumeNum - 1) * 3 + 1]);
+    strcpy((char*)ccMc->icon.FnameDel, iconName[(volumeNum - 1) * 3 + 2]);
     ret = sceMcWrite(fd, &ccMc->icon, sizeof(sceMcIconSys));
     while (sceMcSync(1, 0, &ret) == 0) {
         ccBreathThread(1);
@@ -228,8 +225,8 @@ int ccMcard::MakeDir(int portNum, int slot)
     while (sceCdSearchFile(fp, openFile) == 0) {
     }
     for (i = 0; i < 3; i++) {
-        dataOfs = iconBinTbl[volumeNum - 1][i][0];
-        dataSiz = iconBinTbl[volumeNum - 1][i][1];
+        dataOfs = iconBinTbl[i + (volumeNum - 1) * 3][0];
+        dataSiz = iconBinTbl[i + (volumeNum - 1) * 3][1];
         lsn = fp[0].lsn + (dataOfs + 0x7FF) / 0x800;
         size = (dataSiz + 0x7FF) / 0x800;
         buf = (int*)ccMallocB((dataSiz + 0x7FF) & ~0x7FF);
@@ -237,42 +234,48 @@ int ccMcard::MakeDir(int portNum, int slot)
         strcpy(dirName, mcDirName[volumeNum - 1]);
         strcpy(writeFile, dirName);
         strcat(writeFile, "/");
-        strcat(writeFile, iconName[volumeNum - 1][i]);
+        strcat(writeFile, iconName[i + (volumeNum - 1) * 3]);
         ret = sceMcOpen(portNum, 0, writeFile, 0x203);
-        if (ret != 0) {
+        if (ret == 0) {
+            while (sceMcSync(1, 0, &fd) == 0) {
+                ccBreathThread(1);
+            }
+            if (fd >= 0) {
+                sceMcWrite(fd, buf, dataSiz);
+                sceMcFlush(fd);
+                while (sceMcSync(1, 0, &result) == 0) {
+                    ccBreathThread(1);
+                }
+                if (result < 0) {
+                    errorCheck(1, result);
+                    ccFree(buf);
+                    return 9;
+                }
+                ret = sceMcClose(fd);
+                if (ret == 0) {
+                    while (sceMcSync(1, 0, &result) == 0) {
+                        ccBreathThread(1);
+                    }
+                    if (result < 0) {
+                        errorCheck(5, result);
+                        ccFree(buf);
+                        return 9;
+                    }
+                }
+                else {
+                    errorCheck(4, ret);
+                    ccFree(buf);
+                    return 9;
+                }
+            }
+            else {
+                errorCheck(2, fd);
+                ccFree(buf);
+                return 9;
+            }
+        }
+        else {
             errorCheck(2, ret);
-            ccFree(buf);
-            return 9;
-        }
-        while (sceMcSync(1, 0, &fd) == 0) {
-            ccBreathThread(1);
-        }
-        if (fd < 0) {
-            errorCheck(2, fd);
-            ccFree(buf);
-            return 9;
-        }
-        sceMcWrite(fd, buf, dataSiz);
-        sceMcFlush(fd);
-        while (sceMcSync(1, 0, &result) == 0) {
-            ccBreathThread(1);
-        }
-        if (result < 0) {
-            errorCheck(1, result);
-            ccFree(buf);
-            return 9;
-        }
-        ret = sceMcClose(fd);
-        if (ret != 0) {
-            errorCheck(4, ret);
-            ccFree(buf);
-            return 9;
-        }
-        while (sceMcSync(1, 0, &result) == 0) {
-            ccBreathThread(1);
-        }
-        if (result < 0) {
-            errorCheck(5, result);
             ccFree(buf);
             return 9;
         }
@@ -293,9 +296,6 @@ int ccMcard::MakeDir(int portNum, int slot)
     }
     return 0;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/mcard", MakeDir__7ccMcardFii);
-#endif
 
 int ccMcard::DataWrite(int portNum, int slot, int fileNum, void* buf, int size)
 {
