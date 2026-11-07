@@ -79,8 +79,9 @@ inline long Ftoi12(float f)
 {
     long fixed_point;
 
-    __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1" : "=r"(fixed_point) : "r"(f));
-    return static_cast<int>(fixed_point);
+    __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll32 %0, %0, 0; dsra32 %0, %0, 0"
+                     : "=r"(fixed_point) : "r"(f));
+    return fixed_point;
 }
 
 TOBJ::TOBJ()
@@ -236,7 +237,6 @@ void TOBJ::Draw()
     }
 }
 
-#ifdef NON_MATCHING
 void TOBJ::Move()
 {
     ccMaterial* mat;
@@ -348,10 +348,6 @@ void TOBJ::Move()
         sleep = fieldrand(100) + 30;
     }
 }
-#else
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/tobj", lit982_696CC0);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/tobj", Move__4TOBJFv);
-#endif
 
 BIRD::BIRD()
 {
