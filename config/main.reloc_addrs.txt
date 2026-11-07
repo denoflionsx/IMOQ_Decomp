@@ -169,3 +169,9 @@ rom:0xB6E94 reloc:MIPS_HI16 symbol:ccSpcManager
 rom:0xB6E98 reloc:MIPS_LO16 symbol:ccSpcManager
 rom:0xB6EC4 reloc:MIPS_HI16 symbol:ccSpcManager addend:0x8
 rom:0xB6EC8 reloc:MIPS_LO16 symbol:ccSpcManager addend:0x8
+// crt0 clears memory up to _end and passes it to SetupHeap; the C library starts its heap there.
+rom:0xC reloc:MIPS_HI16 symbol:_end
+rom:0x14 reloc:MIPS_LO16 symbol:_end
+rom:0x6C reloc:MIPS_HI16 symbol:_end
+rom:0x74 reloc:MIPS_LO16 symbol:_end
+rom:0x1F77D4 reloc:MIPS_32 symbol:_end
