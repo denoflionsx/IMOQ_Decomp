@@ -88,6 +88,9 @@ void ccMakeName(char* header, char* name, char* file, int cmd);
 ccEquipmentParam* ccGetJobWeaponParam(int job, int i);
 ccSkillParam* ccGetSkillParam(int id);
 int ccSkillCheckTypeAttribute(int type);
+int ccSkillCheckType(int id);
+int ccGetArmsEffectAttribute(int a);
+void startParticleEffect2(float (*s)[4], float (*e)[4], int num, int* sw);
 void ccThAISystem(void* data);
 void ccThSpcDelete(void* data);
 void ccSpcCheckLevelUp();
@@ -196,7 +199,38 @@ void ccSpcChar::_SetArmsEffectColor(int c)
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", StartArmsEffect__9ccSpcCharFi);
+void ccSpcChar::StartArmsEffect(int sid)
+{
+    int n;
+
+    if (ccSkillCheckType(sid) == 0) {
+        n = ccGetArmsEffectAttribute(ccSkillCheckTypeAttribute(ccGetSkillParam(sid)->type));
+        if (n) {
+            if (!armsEffectSW) {
+                armsEffectSW = 1;
+                switch (((ccSpcParam*)personality)->job) {
+                case 0:
+                    startParticleEffect2(&weaponEffPos[0], &weaponEffPos[2], n, &armsEffectSW);
+                    startParticleEffect2(&weaponEffPos[1], &weaponEffPos[3], n, &armsEffectSW);
+                    break;
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 5:
+                    startParticleEffect2(&weaponEffPos[0], &weaponEffPos[1], n, &armsEffectSW);
+                    break;
+                default:
+                    ccHalt();
+                    break;
+                }
+            }
+        }
+        else {
+            armsEffectSW = 0;
+        }
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", CheckAction__9ccSpcCharFi);
 #ifdef NON_MATCHING
 // this and tt take each other's saved registers.
