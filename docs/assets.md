@@ -42,6 +42,8 @@ after it, and packing patches their directory records and the volume size. The g
 opens files by path, so moved files still load. `SLUS_202.67` is the retail ELF with
 its `main` section replaced by the built load image, which must keep its size; the
 overlays build as complete files. An unedited build matches `config/image.sha1`.
+A recoloured title logo (`demo/TITLE1.CCS`, `TEX_xgttit00.png`), which changes the
+file's size and so its `datatbl` entry, boots and shows in PCSX2 2.8.2.
 
 Every member was compressed with GNU gzip 1.2.4 at level 6, which reproduces all
 1,023; gzip 1.14 differs in the final bytes of 83 of them. Files and categories are
