@@ -148,6 +148,11 @@ inline void SetUVSize(ccSprite* s, int u, int v)
     s->sv = v;
 }
 
+inline void SetDtBgm(ccSaveData* data, int number)
+{
+    data->dtBgm = number;
+}
+
 inline void SetEnableReset(ccGame* g, int v)
 {
     g->enableReset = v;
@@ -637,30 +642,30 @@ void Audio_control::Wavelist()
     ChangeWeve();
 }
 
-#ifdef NON_MATCHING
-
 void Audio_control::ChangeWeve()
 {
     int NO;
 
     if (loadFlag == 1) {
-        if (bgmLoad->param[1] == 1) {
+        if (GetParam(bgmLoad, 1) == 1) {
             ccDeleteThread(bgmLoad);
             loadFlag = 0;
-            game->enableReset = 1;
+            SetEnableReset(game, 1);
+            return;
         }
+        return;
     }
-    else if ((ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1 && dtMenu->openReqNum < 0) {
+    if ((ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1 && dtMenu->openReqNum < 0) {
         ccSeOn(4);
-        NO = WaveList.begin()[listNO]->NO;
+        NO = WaveList[listNO]->NO;
         if (NO != NowNum && loadFlag != 1) {
             bgmLoad = ccStartThread(BgmRead, 0x10, 0x800);
-            bgmLoad->param[0] = (int)&Wave[NO];
-            bgmLoad->param[1] = 0;
+            SetParam(bgmLoad, 0, reinterpret_cast<int>(&Wave[NO]));
+            SetParam(bgmLoad, 1, 0);
             SetParam(bgmLoad, 2, NowNum);
             loadFlag = 1;
             NowNum = NO;
-            saveData->dtBgm = NowNum;
+            SetDtBgm(saveData, NowNum);
             game->enableReset = 0;
         }
     }
@@ -669,9 +674,6 @@ void Audio_control::ChangeWeve()
         ccSeOn(7);
     }
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/audio", ChangeWeve__13Audio_controlFv);
-#endif
 
 void Audio_control::TimeAlphaCurDraw(int x, int y, int Modeflg)
 {
