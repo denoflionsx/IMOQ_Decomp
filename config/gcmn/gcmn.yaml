@@ -314,7 +314,8 @@ segments:
   - [0x213ca0, data, source/navitbl]
   - [0x218c60, data, source/npctbl]
   - [0x21d8f0, data, source/gimtbl]
-  - [0x21eca0, data, source/skilltbl]
+  - {start: 0x21eca0, type: data, name: source/skilltbl, linker_entry: false}
+  - {start: auto, type: o, name: src/source/skilltbl.cpp, section: .data, linker_section_order: .data}
   - {start: 0x222f20, type: data, name: source/itemtbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/itemtbl.cpp, section: .data, linker_section_order: .data}
   - {start: 0x225210, type: data, name: source/seWavTbl, linker_entry: false}
@@ -454,7 +455,8 @@ segments:
   - [0x2b02d8, rodata, source/bosstbl]
   - [0x2b0478, rodata, source/npctbl]
   - [0x2b1328, rodata, source/gimtbl]
-  - [0x2b19b0, rodata, source/skilltbl]
+  - {start: 0x2b19b0, type: rodata, name: source/skilltbl, linker_entry: false}
+  - {start: auto, type: o, name: src/source/skilltbl.cpp, section: .rodata, linker_section_order: .rodata}
   - {start: 0x2b7de0, type: rodata, name: source/itemtbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/itemtbl.cpp, section: .rodata, linker_section_order: .rodata}
   - {start: 0x2be470, type: rodata, name: source/msgtbl, linker_entry: false}
