@@ -27,19 +27,6 @@ int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 
 #include "system/system.h"
 #include "system/thread.h"
 
-class EVENTAREA_INFO {
-public:
-    /* 0x00 */ int code;
-    /* 0x04 */ char* wordA;
-    /* 0x08 */ char* wordB;
-    /* 0x0C */ char* wordC;
-    /* 0x10 */ int server;
-    /* 0x14 */ int circle;
-    /* 0x18 */ int enemy;
-    /* 0x1C */ int item;
-    /* 0x20 */ int model;
-}; /* size 0x54 */
-
 class ccStreamLoadPlay {
 public:
     int CheckPause();
