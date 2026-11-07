@@ -2,6 +2,8 @@
 #include "source/calc.h"
 #include "source/enemy.h"
 #include "source/enesub.h"
+#include "source/event.h"
+#include "source/gamectrl.h"
 #include "system/libcc3d.h"
 #include "system/libccs2.h"
 
@@ -119,18 +121,99 @@ static ccEnemyDustInfo egg1DustInfo[5] = {
     { 7, 6, 30, 0, 50, 100, 3.0f, 10.0f, { -70.0f, -180.0f, 0.0f, 1.0f } },
 };
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", ccEntryEnemyG__FP7ccEntry);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", ccDestEnemyG__FP10ccEntryObj);
+void ccEntryCmnd(ccChar* cmnd);
+static void ccDestEnemyG(ccEntryObj* obj);
+
+ccChar* ccEntryEnemyG(ccEntry* ent)
+{
+    ccEnemy* ew;
+
+    ew = new ccEnemyG(ent);
+    return ew;
+}
+static void ccDestEnemyG(ccEntryObj* obj)
+{
+    ccEnemyG* gw = (ccEnemyG*)obj;
+
+    if (gw->wc) {
+        delete gw->wc;
+    }
+    if (gw->dc) {
+        delete gw->dc;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", __ct__8ccEnemyGFP7ccEntry);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", freeze__8ccEnemyGFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", think__8ccEnemyGFv);
+unsigned char ccEnemyG::freeze()
+{
+    if (freezeFlag) {
+        if (goldFlag) {
+            freezeFlag = 0;
+            if (!cmndFlag) {
+                ccEntryCmnd(this);
+            }
+            return 0;
+        }
+        return 1;
+    }
+    return 0;
+}
+void ccEnemyG::think()
+{
+    if (goldFlag) {
+        thinkGold();
+    }
+    else {
+        defaultThink();
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", action__8ccEnemyGFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", moveEG__8ccEnemyGFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", moveEGG__8ccEnemyGFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", checkGold__8ccEnemyGFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", setActGold__8ccEnemyGFi);
+void ccEnemyG::setActGold(int act)
+{
+    short actNumOld = actNum;
+
+    switch (act) {
+    case 6:
+        if (selectAttack()) {
+            actNum = 6;
+        }
+        else {
+            actNum = 0;
+        }
+        break;
+    case 1:
+        if (eventMng->puppetShow) {
+            actNum = 0;
+        }
+        else {
+            actNum = 1;
+        }
+        break;
+    default:
+        actNum = act;
+        break;
+    }
+    if (actNum != actNumOld) {
+        actCnt = 0;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", thinkGold__8ccEnemyGFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", moveGold__8ccEnemyGFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", actEscapeGold__8ccEnemyGFf);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", exclusive__8ccEnemyGFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", note__8ccEnemyGFP9ccAnmNote);
+void ccEnemyG::note(ccAnmNote* note)
+{
+    if (wc) {
+        wc->note(this, note);
+    }
+    switch (note->event) {
+    case 1:
+    case 2:
+        if (dc) {
+            dc->ctrl(this, 1);
+        }
+        break;
+    }
+}
