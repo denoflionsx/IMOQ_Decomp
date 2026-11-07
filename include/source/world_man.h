@@ -115,6 +115,9 @@ public:
     class EVENTAREA_INFO* GetEventAreaInfo(int field);
     int GetDungeonType();
     WORDPARAM* GetWordParamPtr(int id);
+    WORDPARAM* GetWordParamPtr(int type, int index, int id);
+    void SimGenerateCode(int w0, int w1, int w2);
+    void SetDungeonTypeFromField();
     void Get2DMapInfo(int* mm);
     unsigned char* Get2DMapPtr();
     void Get2DPos(float* p, float* m);
@@ -153,7 +156,40 @@ public:
 }; /* size 0x14 */
 typedef char check_size_MOVETEX[sizeof(MOVETEX) == 0x14 ? 1 : -1];
 
+class EVENTAREA_INFO {
+public:
+    /* 0x00 */ int code;
+    /* 0x04 */ char* wordA;
+    /* 0x08 */ char* wordB;
+    /* 0x0C */ char* wordC;
+    /* 0x10 */ int server;
+    /* 0x14 */ int circle;
+    /* 0x18 */ int enemy;
+    /* 0x1C */ int item;
+    /* 0x20 */ int model;
+    /* 0x24 */ int flag;
+    /* 0x28 */ int type;
+    /* 0x2C */ int bgnum;
+    /* 0x30 */ int dungeonNum;
+    /* 0x34 */ int protect[8];
+}; /* size 0x54 */
+typedef char check_size_EVENTAREA_INFO[sizeof(EVENTAREA_INFO) == 0x54 ? 1 : -1];
+
+class DUNGEON_INFO {
+public:
+    /* 0x00 */ int levelMax;
+    /* 0x04 */ int roomMax;
+}; /* size 0x8 */
+typedef char check_size_DUNGEON_INFO[sizeof(DUNGEON_INFO) == 0x8 ? 1 : -1];
+
+extern DUNGEON_INFO dungeonData[11];
+extern unsigned int seed;
+extern int randcnt;
+
 unsigned int fieldrand(unsigned int range);
+void CopyWordParam(WORDPARAM* dst, WORDPARAM* src);
+int ccCheckEventAreaNum(int w0, int w1, int w2);
+EVENTAREA_INFO* ccGetEventAreaInfo(int num);
 void MoveTexture(MOVETEX* tex, ccStream* ccs);
 
 #endif
