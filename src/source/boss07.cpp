@@ -263,6 +263,7 @@ ccBoss07::~ccBoss07()
     delete anm;
 }
 
+#ifdef NON_MATCHING
 int ccBoss07::ExecPatternIndex(int* _patTbl, int _index)
 {
     int index;
@@ -379,6 +380,11 @@ int ccBoss07::ExecPatternIndex(int* _patTbl, int _index)
     }
     return index;
 }
+
+#else
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss07", lit1178_5EC5F8);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss07", ExecPatternIndex__8ccBoss07FPii);
+#endif
 
 void ccBoss07::SetPatternMode(int m)
 {
