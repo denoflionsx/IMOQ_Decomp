@@ -24,6 +24,7 @@
 #include "system/libcc3d.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
+#include "system/libhit.h"
 #include "system/system.h"
 #include "system/thread.h"
 
@@ -264,6 +265,25 @@ typedef char check_size_ccBoss08[sizeof(ccBoss08) == 0x1732c0 ? 1 : -1];
 
 extern ccMenuCtrl* ccMenu;
 
+// Launches a seed along the rotation r at speed v, spinning randomly. The name is ours.
+inline void LaunchSeed(ccBoss08Seed* s, float* r, float v)
+{
+    int rnd = rand() >> 3;
+    sceVu0FVECTOR d;
+    sceVu0FMATRIX m;
+
+    ZERO_VECTOR(d);
+    d[0] = 1.0f;
+    sceVu0UnitMatrix(m);
+    sceVu0RotMatrixX(m, m, r[0]);
+    sceVu0RotMatrixY(m, m, -r[1]);
+    sceVu0RotMatrixZ(m, m, r[2]);
+    sceVu0ApplyMatrix(d, m, d);
+    sceVu0ScaleVector(s->moveVector, d, v);
+    s->m_rotSpeed[0] = (rnd >> 4) & 0xF000;
+    s->m_rotSpeed[2] = (rnd >> 8) & 0xF000;
+}
+
 // Starts a jump from pos 1000 units away along d, peaking 1000 units up. The name is ours.
 inline void BeginJump(ccJumpData* j, float* pos, float d)
 {
@@ -349,6 +369,8 @@ int ccBossEffAutoSamonRingCreate(float* pos, float* rot, float* prm, int n);
 int ccBossEffDeadCreate(float* pos, float* dirc, int n);
 void ccBossEffWaveShockCreate(float* pos, float* dirc, float scale);
 void ccBossEffWaveCreate(float* pos, void (*func)(ccAnm*, float*));
+extern ccParticleGeneratorParam g_energyChargeGenerator[];
+extern ccParticleForceFieldParam g_energyChargeForceField[];
 void ccThBoss08b_Main(ccTscb* tscb);
 void ccThBoss08c_Main(ccTscb* tscb);
 
@@ -1380,8 +1402,115 @@ void ccBoss08Seed::Think()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", Order__12ccBoss08SeedFi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", OnThinkFly__12ccBoss08SeedFv);
+void ccBoss08Seed::Order(int order)
+{
+    ccBoss08* p = (ccBoss08*)master;
+    sceVu0FVECTOR r;
+    float v;
+    ccParticleForceFieldParam* ff;
+
+    switch (order) {
+    case 3:
+        sceVu0CopyVector(pos, p->pos);
+        pos[2] += 500.0f;
+        v = 60.0f;
+        ZERO_VECTOR(r);
+        r[1] = 1.2566371f - ccRandF(0.31415927f);
+        r[2] = ccRandF(3.1415927f);
+        LaunchSeed(this, r, v);
+        OffExit();
+        EraseCmndTarget();
+        OnDraw();
+        OnBodyHit();
+        HP = maxHP;
+        transparency = 1.0f;
+        setTransparency = 1.0f;
+        m_explodeFlag = 0;
+        ChangeAction(3, 3, 4);
+        break;
+    case 4:
+        ccEntryCmnd(this);
+        m_expCount = 150;
+        m_blinkTime = 30;
+        ff = g_energyChargeForceField;
+        m_gpCharge = new ccParticleGenerator(g_energyChargeGenerator, &ff[1], &ff[4], 0, 0);
+        m_gpCharge->distSW = 0;
+        sceVu0CopyVector(m_gpCharge->pos, pos);
+        startParticleGenerator(m_gpCharge);
+        EntryCmndTarget();
+        ChangeAction(4, 3, 4);
+        break;
+    case 5:
+        if (ccCheckParticleGenerator(m_gpCharge)) {
+            m_gpCharge->ParticleDelete();
+        }
+        m_gpCharge = 0;
+        if (!m_explodeFlag) {
+            m_explodeFlag = 1;
+            ChangeAction(5, 3, 4);
+        }
+        break;
+    }
+}
+void ccBoss08Seed::OnThinkFly()
+{
+    int count;
+    sceVu0FVECTOR sp;
+    sceVu0FVECTOR ep;
+    float t;
+
+    count = actCount++;
+    if (!m_rangeOutFlag && moveVector[2] < -7.0f) {
+        if (pos[2] <= 75.0f) {
+            pos[2] = 50.0f;
+            sceVu0CopyVector(sp, pos);
+            sp[2] += 100.0f;
+            sceVu0CopyVector(ep, pos);
+            ep[2] -= 100.0f;
+            if (ccHitCheckLM(sp, ep, 0x20000000) == -1.0f) {
+                m_rangeOutFlag = 1;
+                return;
+            }
+            m_rotSpeed[0] = 0.8f * m_rotSpeed[0];
+            m_rotSpeed[2] = 0.8f * m_rotSpeed[2];
+            if (abs(m_rotSpeed[0]) < 16) {
+                m_rotSpeed[0] = 0;
+            }
+            if (abs(m_rotSpeed[2]) < 16) {
+                m_rotSpeed[2] = 0;
+            }
+            moveVector[0] *= 0.8f;
+            moveVector[1] *= 0.8f;
+            moveVector[2] *= -0.5f;
+            if (fabs(moveVector[0]) < 4.0) {
+                moveVector[0] = 0.0f;
+            }
+            if (fabs(moveVector[1]) < 4.0) {
+                moveVector[1] = 0.0f;
+            }
+            if (fabs(moveVector[2]) < 16.0) {
+                ZERO_VECTOR(moveVector);
+                dirc[0] = 0.0f;
+                dirc[1] = 1.5707964f;
+                Order(4);
+                return;
+            }
+        }
+    }
+    else if (m_rangeOutFlag) {
+        t = transparency;
+        t -= 0.06666667f;
+        if (t <= 0.0f) {
+            t = 0.0f;
+            OnExit();
+        }
+        transparency = t;
+        setTransparency = t;
+    }
+    moveVector[2] -= 4.0f;
+    dirc[0] = DEG2RAD(m_rotSpeed[0] + RAD2DEG(dirc[0]));
+    dirc[2] = DEG2RAD(m_rotSpeed[2] + RAD2DEG(dirc[2]));
+}
 void ccBoss08Seed::OnExit()
 {
     ccBoss::OnExit();
