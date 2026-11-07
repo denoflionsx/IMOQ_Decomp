@@ -411,8 +411,6 @@ static char** chatMesRandTbl;
 static unsigned char talkFlagChatPC;
 static class ccRtownPC* rtpcPtr;
 
-#ifdef NON_MATCHING
-// Retail holds the type constant in v0 for the area switch.
 ccChar* ccSetRtownPC(int npcId, int marker)
 {
     ccEntryParam ep;
@@ -425,7 +423,7 @@ ccChar* ccSetRtownPC(int npcId, int marker)
     ccEntryParamClear(&ep);
     ep.type = 2;
     ep.id = npcId;
-    ep.area = game->area;
+    ep.area = game->GetArea();
     switch (game->area) {
     case 0:
         ep.areaNum = game->town;
@@ -456,9 +454,7 @@ ccChar* ccSetRtownPC(int npcId, int marker)
     }
     return ret;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", ccSetRtownPC__Fii);
-#endif
+
 ccChar* ccEntryRtownPC(ccEntry* ent)
 {
     ccRtownPC* rtpc = new ccRtownPC(ent);
