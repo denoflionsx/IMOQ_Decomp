@@ -1,4 +1,3 @@
-#include "include_asm.h"
 #include "cchalt.h"
 #include "libvu0.h"
 #include "math.h"
@@ -1630,9 +1629,6 @@ static int _ccBossSkillDamage(ccBoss* attacker, ccChar* target, ccSkillParam* sk
     return result;
 }
 
-static int _ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skillParam);
-#ifdef NON_MATCHING
-// Differs only in loading range before testing rType & 0x2000.
 static int _ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skillParam)
 {
     struct S {
@@ -1654,10 +1650,10 @@ static int _ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skill
         ccSys->spadAdrs = (unsigned int)s;
         return 0;
     }
-    rType = skillParam->type;
-    halfDmgFlag = rType & 0x8000;
+    halfDmgFlag = skillParam->type & 0x8000;
+    rType = skillParam->type & 0x2000;
     range = skillParam->targetRange;
-    if (rType & 0x2000) {
+    if (rType) {
         sceVu0CopyVector(s->pos0, attacker->posP);
     }
     else {
@@ -1703,9 +1699,6 @@ static int _ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skill
     ccSys->spadAdrs = (unsigned int)s;
     return result;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss", _ccBossSkillDamage__FP6ccBossPfP12ccSkillParam);
-#endif
 
 // The name is ours.
 inline int IsEraseTarget(ccBoss* b)

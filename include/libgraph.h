@@ -3,6 +3,32 @@
 
 #include "eetypes.h"
 
+// GS register packing macros from the SDK's libgraph.h.
+#define SCE_GS_SET_ALPHA(a, b, c, d, fix) \
+    ((u_long)(a) | ((u_long)(b) << 2) | ((u_long)(c) << 4) | ((u_long)(d) << 6) | ((u_long)(fix) << 32))
+#define SCE_GS_SET_CLAMP(wms, wmt, minu, maxu, minv, maxv) \
+    ((u_long)(wms) | ((u_long)(wmt) << 2) | ((u_long)(minu) << 4) | ((u_long)(maxu) << 14) | ((u_long)(minv) << 24) | ((u_long)(maxv) << 34))
+#define SCE_GS_SET_FBA(fba) ((u_long)(fba))
+#define SCE_GS_SET_FRAME(fbp, fbw, psm, fbmask) \
+    ((u_long)(fbp) | ((u_long)(fbw) << 16) | ((u_long)(psm) << 24) | ((u_long)(fbmask) << 32))
+#define SCE_GS_SET_RGBAQ(r, g, b, a, q) \
+    ((u_long)(r) | ((u_long)(g) << 8) | ((u_long)(b) << 16) | ((u_long)(a) << 24) | ((u_long)(q) << 32))
+#define SCE_GS_SET_SCISSOR(scax0, scax1, scay0, scay1) \
+    ((u_long)(scax0) | ((u_long)(scax1) << 16) | ((u_long)(scay0) << 32) | ((u_long)(scay1) << 48))
+#define SCE_GS_SET_TEST(ate, atst, aref, afail, date, datm, zte, ztst) \
+    ((u_long)(ate) | ((u_long)(atst) << 1) | ((u_long)(aref) << 4) | ((u_long)(afail) << 12) | ((u_long)(date) << 14) | ((u_long)(datm) << 15) \
+     | ((u_long)(zte) << 16) | ((u_long)(ztst) << 17))
+#define SCE_GS_SET_TEX0(tbp, tbw, psm, tw, th, tcc, tfx, cbp, cpsm, csm, csa, cld) \
+    ((u_long)(tbp) | ((u_long)(tbw) << 14) | ((u_long)(psm) << 20) | ((u_long)(tw) << 26) | ((u_long)(th) << 30) | ((u_long)(tcc) << 34) \
+     | ((u_long)(tfx) << 35) | ((u_long)(cbp) << 37) | ((u_long)(cpsm) << 51) | ((u_long)(csm) << 55) | ((u_long)(csa) << 56) | ((u_long)(cld) << 61))
+#define SCE_GS_SET_TEX1(lcm, mxl, mmag, mmin, mtba, l, k) \
+    ((u_long)(lcm) | ((u_long)(mxl) << 2) | ((u_long)(mmag) << 5) | ((u_long)(mmin) << 6) | ((u_long)(mtba) << 9) | ((u_long)(l) << 19) | ((u_long)(k) << 32))
+#define SCE_GS_SET_TEXA(ta0, aem, ta1) ((u_long)(ta0) | ((u_long)(aem) << 15) | ((u_long)(ta1) << 32))
+#define SCE_GS_SET_UV(u, v) ((u_long)(u) | ((u_long)(v) << 16))
+#define SCE_GS_SET_XYOFFSET(ofx, ofy) ((u_long)(ofx) | ((u_long)(ofy) << 32))
+#define SCE_GS_SET_XYZ(x, y, z) ((u_long)(x) | ((u_long)(y) << 16) | ((u_long)(z) << 32))
+#define SCE_GS_SET_ZBUF(zbp, psm, zmsk) ((u_long)(zbp) | ((u_long)(psm) << 24) | ((u_long)(zmsk) << 32))
+
 class sceGsTex0 {
 public:
     /* 0x00 bit 0 */ unsigned long TBP0 : 14;

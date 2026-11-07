@@ -1,4 +1,3 @@
-#include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"
 #include "stdio.h"
@@ -604,8 +603,6 @@ unsigned int ccNavi::CheckCommonMainLine(int jct1, int jct2)
     return result;
 }
 
-#ifdef NON_MATCHING
-
 unsigned char* ccNavi::SetRouteMainLineLink(unsigned char* rt, unsigned char* link)
 {
     int i;
@@ -625,22 +622,21 @@ unsigned char* ccNavi::SetRouteMainLineLink(unsigned char* rt, unsigned char* li
         if (!j) {
             asm { sw zero, 0(zero); nop }
         }
-        do {
-            k = j & 0xFF;
-            j >>= 8;
-            dd = CheckDistMainLine(k, start, goal);
-            if (d >= dd) {
-                d = dd;
-                line = k;
-            }
-        } while (j);
+next_line:
+        k = j & 0xFF;
+        j >>= 8;
+        dd = CheckDistMainLine(k, start, goal);
+        if (d >= dd) {
+            d = dd;
+            line = k;
+        }
+        if (j) {
+            goto next_line;
+        }
         rt = SetRouteMainLine(rt, line, start, goal);
     }
     return rt;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/ccnavi", SetRouteMainLineLink__6ccNaviFPUcPUc);
-#endif
 
 int ccNavi::GetDestination(float* p)
 {
@@ -757,8 +753,6 @@ int ccNavi::PathFindingInDungeon(int sx, int sy, int gx, int gy)
     return 0;
 }
 
-#ifdef NON_MATCHING
-
 int ccNavi::HeuristicType1(short* bp)
 {
     int a;
@@ -770,55 +764,54 @@ int ccNavi::HeuristicType1(short* bp)
     int result;
 
     b = 0;
-    do {
-        for (x = mapX; x < mapX + mapS; x++) {
-            for (y = mapY; y < mapY + mapS; y++) {
-                a = bp[y + (x << 8)];
-                if (a == -2) {
-                    result = LinkNum(bp, x, y);
-                    if (result > 1) {
-                        return 0;
+repeat:
+    for (x = mapX; x < mapX + mapS; x++) {
+        for (y = mapY; y < mapY + mapS; y++) {
+            a = bp[y + (x << 8)];
+            if (a == -2) {
+                result = LinkNum(bp, x, y);
+                if (result > 1) {
+                    return 0;
+                }
+            }
+            if (a == b) {
+                if (y - 1 >= 0) {
+                    n = bp[(y - 1) + (x << 8)];
+                    m = buf[(y - 1) + (x << 8)];
+                    if (n == -1 && m) {
+                        bp[(y - 1) + (x << 8)] = b + 1;
                     }
                 }
-                if (a == b) {
-                    if (y - 1 >= 0) {
-                        n = bp[(y - 1) + (x << 8)];
-                        m = buf[(y - 1) + (x << 8)];
-                        if (n == -1 && m) {
-                            bp[(y - 1) + (x << 8)] = b + 1;
-                        }
+                if (x + 1 < 256) {
+                    n = bp[y + ((x + 1) << 8)];
+                    m = buf[y + (x << 8) + 0x100];
+                    if (n == -1 && m) {
+                        bp[y + ((x + 1) << 8)] = b + 1;
                     }
-                    if (x + 1 < 256) {
-                        n = bp[y + ((x + 1) << 8)];
-                        m = buf[y + (x << 8) + 0x100];
-                        if (n == -1 && m) {
-                            bp[y + ((x + 1) << 8)] = b + 1;
-                        }
+                }
+                if (y + 1 < 256) {
+                    n = bp[(y + 1) + (x << 8)];
+                    m = buf[(y + 1) + (x << 8)];
+                    if (n == -1 && m) {
+                        bp[(y + 1) + (x << 8)] = b + 1;
                     }
-                    if (y + 1 < 256) {
-                        n = bp[(y + 1) + (x << 8)];
-                        m = buf[(y + 1) + (x << 8)];
-                        if (n == -1 && m) {
-                            bp[(y + 1) + (x << 8)] = b + 1;
-                        }
-                    }
-                    if (x - 1 >= 0) {
-                        n = bp[y + ((x - 1) << 8)];
-                        m = buf[y + (x << 8) - 0x100];
-                        if (n == -1 && m) {
-                            bp[y + ((x - 1) << 8)] = b + 1;
-                        }
+                }
+                if (x - 1 >= 0) {
+                    n = bp[y + ((x - 1) << 8)];
+                    m = buf[y + (x << 8) - 0x100];
+                    if (n == -1 && m) {
+                        bp[y + ((x - 1) << 8)] = b + 1;
                     }
                 }
             }
         }
-        b++;
-    } while (b < mapS * 14 / 10);
+    }
+    b++;
+    if (b < mapS * 14 / 10) {
+        goto repeat;
+    }
     return 0;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/ccnavi", HeuristicType1__6ccNaviFPs);
-#endif
 
 int ccNavi::ShortPath(short* bp, int x, int y)
 {

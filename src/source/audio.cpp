@@ -118,6 +118,11 @@ typedef char check_size_Audio_control[sizeof(Audio_control) == 0xc0 ? 1 : -1];
 
 static void BgmRead(void* data);
 
+inline void SetViewFrame(ccLayer* l, float x, float y, float w, float h)
+{
+    l->SetFrame(x, y, w, h, w / 2.0f, h / 2.0f, 1.0f, 1.0f);
+}
+
 inline void SetViewFrame(ccLayer* l, float x, float y, float w, float h, float ay)
 {
     l->view->SetFrame(x, y, w, h, w / 2.0f, h / 2.0f, 1.0f, ay);
@@ -341,8 +346,6 @@ void Audio_control::ResetData()
     }
 }
 
-#ifdef NON_MATCHING
-
 void Audio_control::SetData()
 {
     int m;
@@ -373,15 +376,12 @@ void Audio_control::SetData()
         SetColorOf(&Infokanji[m], 7);
     }
     ScrLayer = new ccLayer(0x81, 0);
-    SetViewFrame(ScrLayer, Tmpsize.x, Tmpsize.y, Tmpsize.wid, Tmpsize.hi, 1.0f);
+    SetViewFrame(ScrLayer, Tmpsize.x, Tmpsize.y, Tmpsize.wid, Tmpsize.hi);
     SetLayer(mask, layer);
     mask->SetTex("xddesk01", "TEX_xddcurs1", 1);
     SetLayer(scrmask, ScrLayer);
     scrmask->SetTex("xddesk01", "TEX_xddcurs1", 1);
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/audio", SetData__13Audio_controlFv);
-#endif
 
 void Audio_control::ControlDataSet(ccLayer* TempLayer)
 {

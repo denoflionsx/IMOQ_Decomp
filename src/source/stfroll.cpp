@@ -20,11 +20,6 @@ class ccThStaffRollCtrl;
 
 static void ccTransCode2Name(unsigned char* outBuffer, unsigned char* inBuffer, int bufferSize);
 
-inline ccSRDataGrp* SRDataGrp(int n)
-{
-    return &g_srDataGrp[n];
-}
-
 class LINKELEMENT_T {
 public:
     /* 0x000 */ ccSRData* data;
@@ -321,6 +316,11 @@ void ccThStaffRoll(void* data)
     }
 }
 
+static inline char* CcsName()
+{
+    return SR_CCS_NAME;
+}
+
 inline void SetFrameOf(float x, float y, float w, float h, float cx, float cy, float ax, float ay, ccLayer* l)
 {
     l->SetFrame(x, y, w, h, cx, cy, ax, ay);
@@ -420,8 +420,6 @@ void ccThStaffRollCtrl::ChangeStatus(int s)
     m_proccess = 0;
 }
 
-#ifdef NON_MATCHING
-
 void ccThStaffRollCtrl::ChangePage(int n)
 {
     int pn;
@@ -435,8 +433,7 @@ void ccThStaffRollCtrl::ChangePage(int n)
     m_h = 384.0f;
     m_cx = 256.0f;
     m_cy = 192.0f;
-    pn = m_pageNum - 1;
-    if (n == 0 || n == pn) {
+    if (n == 0 || n == (pn = m_pageNum - 1)) {
         m_ax = 1.0f;
         m_ay = 1.0f;
     }
@@ -447,16 +444,16 @@ void ccThStaffRollCtrl::ChangePage(int n)
     m_layer->SetFrame(0.0f, 0.0f, m_w, m_h, m_cx, m_cy, m_ax, m_ay);
     m_layer->view->SetLayerCenter(m_cx, m_cy);
     m_transparency = 0.0f;
-    if (n >= m_pageNum) {
+    if (m_pageNum <= n) {
         m_exit = 1;
         return;
     }
-    grp = SRDataGrp(n);
-    bgName = grp->bgName;
-    m_maskBG->SetTex(SR_CCS_NAME, bgName, 1);
+    grp = g_srDataGrp;
+    bgName = grp[n].bgName;
+    m_maskBG->SetTex(CcsName(), bgName, 1);
     m_bgTransparency = 0.0f;
     m_pageIndex = n;
-    if (grp->data) {
+    if (grp[n].data) {
         ChangeStatus(0);
         BuildPage(n);
     }
@@ -464,9 +461,6 @@ void ccThStaffRollCtrl::ChangePage(int n)
         ChangeStatus(3);
     }
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/stfroll", ChangePage__17ccThStaffRollCtrlFi);
-#endif
 
 void ccThStaffRollCtrl::BuildPage(int page)
 {
