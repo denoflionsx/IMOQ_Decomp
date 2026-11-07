@@ -459,7 +459,123 @@ int ccKanjiStrlen(char* m)
     }
     return i;
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/font", ccKanjiStrWidth__FPci);
+int ccKanjiStrWidth(char* m, int kt)
+{
+    int i;
+    unsigned int code;
+
+    i = 0;
+    for (;;) {
+        if (*m == 0) {
+            break;
+        }
+        else if (*m == '#') {
+            if (m[1] == '0') {
+                i += ccKanjiStrWidth(PlName(), kt);
+            }
+            else if (m[1] == '1') {
+                i += ccKanjiStrWidth(PlRealName(), kt);
+            }
+            m += 2;
+        }
+        else if (*m == '%') {
+            if (kt == 1) {
+                i += 8;
+            }
+            else if (kt == 0) {
+                if (m[1] >= '0' && m[1] <= '9') {
+                    i += 8 - englishFontOfsS[m[1] + 0x2F];
+                }
+                else if (m[1] >= 'A' && m[1] <= 'Z') {
+                    i += 8 - englishFontOfsS[m[1] + 0x28];
+                }
+                else if (m[1] == '%') {
+                    i += 8 - englishFontOfsS[m[1] - 0x20];
+                }
+                else if (m[1] == '#') {
+                    i += 8 - englishFontOfsS[m[1] - 0x20];
+                }
+            }
+            else if (kt == 3) {
+                i += 12;
+            }
+            else {
+                if (m[1] >= '0' && m[1] <= '9') {
+                    i += 12 - englishFontOfsL[m[1] + 0x2F];
+                }
+                else if (m[1] >= 'A' && m[1] <= 'Z') {
+                    i += 12 - englishFontOfsL[m[1] + 0x28];
+                }
+                else if (m[1] == '%') {
+                    i += 12 - englishFontOfsL[m[1] - 0x20];
+                }
+                else if (m[1] == '#') {
+                    i += 12 - englishFontOfsL[m[1] - 0x20];
+                }
+            }
+            m += 2;
+        }
+        else if ((unsigned char)*m >= 0x20 && (unsigned char)*m < 0x80) {
+            if (kt == 1) {
+                i += 8;
+            }
+            else if (kt == 0) {
+                i += 8 - englishFontOfsS[*m - 0x20];
+            }
+            else if (kt == 3) {
+                i += 12;
+            }
+            else {
+                i += 12 - englishFontOfsL[*m - 0x20];
+            }
+            m++;
+        }
+        else {
+            code = ccGetExtendedCode(((unsigned char)m[0] << 8) | (unsigned char)m[1]);
+            if ((unsigned char)(code >> 8) == 0x25) {
+                if (kt == 1) {
+                    i += 8;
+                }
+                else if (kt == 0) {
+                    if ((code & 0xFF) >= '0' && (code & 0xFF) <= '9') {
+                        i += 8 - englishFontOfsS[(code & 0xFF) + 0x2F];
+                    }
+                    else if (m[1] >= 'A' && m[1] <= 'Z') {
+                        i += 8 - englishFontOfsS[(unsigned char)code + 0x28];
+                    }
+                }
+                else if (kt == 3) {
+                    i += 12;
+                }
+                else {
+                    if ((code & 0xFF) >= '0' && (code & 0xFF) <= '9') {
+                        i += 12 - englishFontOfsL[(code & 0xFF) + 0x2F];
+                    }
+                    else if (m[1] >= 'A' && m[1] <= 'Z') {
+                        i += 12 - englishFontOfsL[(unsigned char)code + 0x28];
+                    }
+                }
+                m += 2;
+            }
+            else {
+                if (kt == 1) {
+                    i += 8;
+                }
+                else if (kt == 0) {
+                    i += 8 - englishFontOfsS['_' - 0x20];
+                }
+                else if (kt == 3) {
+                    i += 12;
+                }
+                else {
+                    i += 12 - englishFontOfsL['_' - 0x20];
+                }
+                m++;
+            }
+        }
+    }
+    return i;
+}
 char* ccKanjiStrSeparate(char* m, int n)
 {
     int i;
