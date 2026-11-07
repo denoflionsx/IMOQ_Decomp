@@ -15,6 +15,7 @@
 #include "source/party.h"
 #include "source/player.h"
 #include "source/skill.h"
+#include "source/skillparam.h"
 #include "source/sndlib.h"
 #include "source/world_man.h"
 #include "system/fade.h"
@@ -39,6 +40,14 @@ inline void CopyDircOf(float* d, ccChar* c)
 class ccParticleGenerator {
 public:
     void ParticleDelete();
+};
+
+class ccAnimateObject {
+public:
+    void SetScaleAnm(float s, float e, float t);
+};
+
+class ccEffectElement : public ccAnimateObject {
 };
 
 class ccJumpData {
@@ -156,6 +165,10 @@ ccBoss08* ccBoss08::cmn_thisPtr;
 int ccCheckParticleGenerator(ccParticleGenerator* gp);
 void ccBossEffPollenCreate(float* pos);
 void ccSkillRequest(ccChar* cmnd, ccChar* target, int id);
+ccSkillParam* ccGetBossSkillParam(int skillID);
+ccIBossEff* ccGetBossEffAdrs(int id);
+int ccBossEffFlushCreate(float* pos, float size, float h);
+ccEffectElement* effExplode3(float* pos, float* vec, float scale, int type);
 void ccThBoss08b_Main(ccTscb* tscb);
 void ccThBoss08c_Main(ccTscb* tscb);
 
@@ -259,7 +272,30 @@ void ccBoss08::Think()
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", PreDrawAnm__8ccBoss08Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", SendMessage__8ccBoss08FP12ccBoss08Seedi);
+void ccBoss08::SendMessage(ccBoss08Seed* seedPtr, int msg)
+{
+    ccBoss08Seed* s;
+    sceVu0FVECTOR posP;
+    sceVu0FVECTOR tposP;
+    int i;
+
+    switch (msg) {
+    case 0:
+        s = m_seedTbl;
+        float range = ccGetBossSkillParam(31)->targetRange;
+        sceVu0CopyVector(posP, seedPtr->posP);
+        for (i = 0; i < 8; i++) {
+            if (s != seedPtr) {
+                sceVu0CopyVector(tposP, s->posP);
+                if (ccGetDist(posP, tposP) <= range && !s->m_explodeFlag) {
+                    s->Order(5);
+                }
+            }
+            s++;
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", ExecPatternIndex__8ccBoss08FPii);
 void ccBoss08::SetPatternMode(int m)
 {
@@ -435,7 +471,42 @@ void ccBoss08Seed::OnExit()
     m_gpCharge = 0;
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", OnThinkCountDown__12ccBoss08SeedFv);
+#ifdef NON_MATCHING
+// The effect-create and SetScaleAnm calls load their last float argument first.
+void ccBoss08Seed::OnThinkFire()
+{
+    ccEffectElement* eff;
+
+    switch (actProccess) {
+    case 0:
+        m_effFlush = ccGetBossEffAdrs(ccBossEffFlushCreate(pos, 1000.0f, 0.0f));
+        actProccess++;
+        break;
+    case 1:
+        if (!m_effFlush->m_bEnabled) {
+            m_effFlush = 0;
+            eff = effExplode3(pos, moveVector, 1.0f, 0);
+            ccSeOn3D(35, pos);
+            if (eff) {
+                eff->SetScaleAnm(1.0f, 4.0f, 15.0f);
+            }
+            ((ccBoss08*)master)->SendMessage(this, 0);
+            actProccess++;
+            EraseCmndTarget();
+            OffBodyHit();
+        }
+        break;
+    case 2:
+        if (actCount++ == 15) {
+            ccBossSkillDamage(this, pos, 31);
+            OnExit();
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", OnThinkFire__12ccBoss08SeedFv);
+#endif
 void ccBoss08Seed::OnThinkDead()
 {
     float t;
