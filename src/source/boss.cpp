@@ -546,12 +546,24 @@ void ccBoss::Move()
     }
 }
 
-#ifdef NON_MATCHING
-// Differs in ccHitMarkDisp's argument load order and in re-extending maxHP
-// for the case 21 division.
 inline void SetPP(ccBossParam* p, short pp)
 {
     p->PP = pp;
+}
+
+inline short MaxHPOf(ccChar* c)
+{
+    return c->maxHP;
+}
+
+inline short Param0Of(ccChar* c)
+{
+    return c->affectParam[0];
+}
+
+inline ccChar* PersonOf(ccChar* c)
+{
+    return c->affectPerson;
 }
 
 void ccBoss::Affect()
@@ -562,15 +574,15 @@ void ccBoss::Affect()
 
     if (affectType == 21 || (actForbid != 2 && !lockPlayer)) {
         hp = HP;
-        mhp = maxHP;
-        p0 = affectParam[0];
+        mhp = MaxHPOf(this);
+        p0 = Param0Of(this);
         switch (affectType) {
         case 1:
         case 3:
             if (!checkPartyAnnihilation() && !compulsionGameOver) {
-                ccEntryFlyFontNew(2, p0, pos, this, 1.0f, 1.0f);
+                ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
                 if (p0 >= 0) {
-                    ccHitMarkDisp(this, affectPerson);
+                    ccHitMarkDisp(this, PersonOf(this));
                     if (cheatHP) {
                         hp -= p0 / 10;
                         if (hp < mhp / 2) {
@@ -627,9 +639,6 @@ void ccBoss::Affect()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss", Affect__6ccBossFv);
-#endif
 
 int ccBoss::ExecPatternIndex(int* patTbl, int index)
 {
@@ -1077,8 +1086,6 @@ ccBossAfterImageEx* ccBoss::EntryAfterImageAnm(ccAnm* a, float* p, float* d, ENT
     return 0;
 }
 
-#ifdef NON_MATCHING
-// Differs only in loading centerPos[0] before 3000.0f.
 int ccBoss::IsValidArea(float* _posP)
 {
     float mx;
@@ -1086,10 +1093,12 @@ int ccBoss::IsValidArea(float* _posP)
     float x;
     float y;
     sceVu0FVECTOR _pos;
+    // FAKEMATCH: a shared constant local loads 3000.0f first; DWARF does not list it.
+    const float w = 3000.0f;
 
     ccTransPosP2W(_pos, _posP);
-    mx = 3000.0f + centerPos[0] - 500.0f;
-    my = 3000.0f + centerPos[1] - 500.0f;
+    mx = w + centerPos[0] - 500.0f;
+    my = w + centerPos[1] - 500.0f;
     x = fabs(_pos[0]);
     y = fabs(_pos[1]);
     if (x < mx && y < my) {
@@ -1097,9 +1106,6 @@ int ccBoss::IsValidArea(float* _posP)
     }
     return 0;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss", IsValidArea__6ccBossFPf);
-#endif
 
 void ccBoss::EraseCmndTarget()
 {
@@ -1546,13 +1552,93 @@ ccSkillParam* ccGetBossSkillParam(int skillID)
     return &BossSkillTbl[skillID];
 }
 
-static int _ccBossSkillDamage(ccBoss* attacker, ccChar* target, ccSkillParam* skillParam);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss", _ccBossSkillDamage__FP6ccBossP6ccCharP12ccSkillParam);
+inline ccChar* MemberOf(int i)
+{
+    return ccPartyManager.memberChar[i];
+}
+
+inline float DistXY(float* v, ccCharBaseParam* b)
+{
+    return sqrtf(sceVu0InnerProduct(v, v)) - b->width;
+}
+
+static int _ccBossSkillDamage(ccBoss* attacker, ccChar* target, ccSkillParam* skillParam)
+{
+    struct S {
+        float dist;
+        sceVu0FVECTOR pos0;
+        sceVu0FVECTOR pos1;
+    };
+    S* s;
+    ccChar* cmnd;
+    int rType;
+    int result;
+    int halfDmgFlag;
+    float range;
+    signed short damage;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    result = 0;
+    if (!ccCheckTarget(attacker) || attacker->condition.dead) {
+        ccSys->spadAdrs = (unsigned int)s;
+        return 0;
+    }
+    rType = skillParam->type;
+    halfDmgFlag = rType & 0x8000;
+    range = skillParam->targetRange;
+    if (range >= 0.0f) {
+        if (!ccCheckTarget(target) || target->condition.dead) {
+            ccSys->spadAdrs = (unsigned int)s;
+            return 0;
+        }
+    }
+    if (range > 0.0f) {
+        int i;
+
+        sceVu0CopyVector(s->pos0, target->posP);
+        for (i = 0; i < 3; i++) {
+            cmnd = MemberOf(i);
+            if (ccCheckTarget(cmnd) && !cmnd->condition.dead) {
+                sceVu0CopyVector(s->pos1, cmnd->posP);
+                sceVu0SubVector(s->pos1, s->pos1, s->pos0);
+                s->pos1[2] = 0.0f;
+                s->pos1[3] = 1.0f;
+                s->dist = DistXY(s->pos1, cmnd->base);
+                if (s->dist <= range) {
+                    damage = CalcBattleDamage__6ccCharFP6ccCharP12ccSkillParamfi(attacker, cmnd, skillParam, 1.0f, -1);
+                    if (halfDmgFlag && target != cmnd) {
+                        damage *= 0.5f;
+                    }
+                    cmnd->EntryAffect(attacker, 1, damage, 0, 0);
+                    result++;
+                }
+            }
+        }
+    }
+    else if (range < 0.0f) {
+        int i;
+
+        for (i = 0; i < 3; i++) {
+            cmnd = MemberOf(i);
+            if (ccCheckTarget(cmnd) && !cmnd->condition.dead) {
+                damage = CalcBattleDamage__6ccCharFP6ccCharP12ccSkillParamfi(attacker, cmnd, skillParam, 1.0f, -1);
+                cmnd->EntryAffect(attacker, 1, damage, 0, 0);
+                result++;
+            }
+        }
+    }
+    else {
+        damage = CalcBattleDamage__6ccCharFP6ccCharP12ccSkillParamfi(attacker, target, skillParam, 1.0f, -1);
+        target->EntryAffect(attacker, 1, damage, 0, 0);
+        result = 1;
+    }
+    ccSys->spadAdrs = (unsigned int)s;
+    return result;
+}
 
 static int _ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skillParam);
 #ifdef NON_MATCHING
-// Differs in saved-register allocation (halfDmgFlag belongs in s7) and in
-// testing rType & 0x2000 before loading range.
+// Differs only in loading range before testing rType & 0x2000.
 static int _ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skillParam)
 {
     struct S {
@@ -1587,17 +1673,17 @@ static int _ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skill
         int i;
 
         for (i = 0; i < 3; i++) {
-            cmnd = ccPartyManager.memberChar[i];
+            cmnd = MemberOf(i);
             if (ccCheckTarget(cmnd) && !cmnd->condition.dead) {
                 sceVu0CopyVector(s->pos1, cmnd->posP);
                 sceVu0SubVector(s->pos1, s->pos1, s->pos0);
                 s->pos1[2] = 0.0f;
                 s->pos1[3] = 1.0f;
-                s->dist = sqrtf(sceVu0InnerProduct(s->pos1, s->pos1)) - cmnd->base->width;
+                s->dist = DistXY(s->pos1, cmnd->base);
                 if (s->dist <= range) {
                     damage = CalcBattleDamage__6ccCharFP6ccCharP12ccSkillParamfi(attacker, cmnd, skillParam, 1.0f, -1);
                     if (halfDmgFlag) {
-                        damage = damage * 0.5f;
+                        damage *= 0.5f;
                     }
                     cmnd->EntryAffect(attacker, 1, damage, 0, 0);
                     result++;
@@ -1609,7 +1695,7 @@ static int _ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skill
         int i;
 
         for (i = 0; i < 3; i++) {
-            cmnd = ccPartyManager.memberChar[i];
+            cmnd = MemberOf(i);
             if (ccCheckTarget(cmnd) && !cmnd->condition.dead) {
                 damage = CalcBattleDamage__6ccCharFP6ccCharP12ccSkillParamfi(attacker, cmnd, skillParam, 1.0f, -1);
                 cmnd->EntryAffect(attacker, 1, damage, 0, 0);
@@ -1627,12 +1713,18 @@ static int _ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skill
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss", _ccBossSkillDamage__FP6ccBossPfP12ccSkillParam);
 #endif
 
+// The name is ours.
+inline int IsEraseTarget(ccBoss* b)
+{
+    return b->m_bEraseTarget;
+}
+
 int ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skillParam)
 {
     int result;
     int bEraseCmnd;
 
-    bEraseCmnd = attacker->m_bEraseTarget;
+    bEraseCmnd = IsEraseTarget(attacker);
     attacker->EntryCmndTarget();
     result = _ccBossSkillDamage(attacker, tPos, skillParam);
     if (bEraseCmnd) {
@@ -1641,16 +1733,13 @@ int ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skillParam)
     return result;
 }
 
-#ifdef NON_MATCHING
-// Both skill-ID overloads differ only in swapping the skill parameter and
-// bEraseCmnd between s2 and s3.
 // Inlined into the skill-ID overload below and never emitted.
 static inline int ccBossSkillDamage(ccBoss* attacker, ccChar* target, ccSkillParam* skillParam)
 {
     int result;
     int bEraseCmnd;
 
-    bEraseCmnd = attacker->m_bEraseTarget;
+    bEraseCmnd = IsEraseTarget(attacker);
     attacker->EntryCmndTarget();
     result = _ccBossSkillDamage(attacker, target, skillParam);
     if (bEraseCmnd) {
@@ -1668,8 +1757,3 @@ int ccBossSkillDamage(ccBoss* attacker, float* tPos, int skillID)
 {
     return ccBossSkillDamage(attacker, tPos, ccGetBossSkillParam(skillID));
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss", ccBossSkillDamage__FP6ccBossP6ccChari);
-
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss", ccBossSkillDamage__FP6ccBossPfi);
-#endif
