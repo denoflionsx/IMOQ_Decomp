@@ -56,7 +56,8 @@ segments:
   - {start: auto, type: o, name: src/source/desktop.cpp, section: .text.ccThDesktopDelete__FPv .text.ccAddRequestFileListDesktop__Fv
       .text.ccThDesktop__FPv, linker_section_order: .text}
   - [0x200, asm, source/desktopMode]
-  - [0x3440, asm, source/acces]
+  - {start: 0x3440, type: cpp, name: source/acces, linker_entry: false}
+  - {start: auto, type: o, name: src/source/acces.cpp, section: .text.MainAcces_control__13Acces_controlFv .text.__ct__13Acces_controlFv .text.__dt__13Acces_controlFv .text.ResetData__13Acces_controlFv .text.SetData__13Acces_controlFv .text.__ct__7ccKanjiFv_404380 .text.ControlDataSet__13Acces_controlFP7ccLayerP5ccAnmP8WallData .text.DelData__13Acces_controlFv .text.AddWallList__13Acces_controlFv .text.WallList__13Acces_controlFv .text.TimeAlphaCurDraw__13Acces_controlFiii .text.CheckPhantomWall__13Acces_controlFP8WallData .text.ChangeWall__13Acces_controlFv .text.ccThWallLoad__13Acces_controlFPv .text.DrawBack__13Acces_controlFv .text.PhantomDrawBack__13Acces_controlFv .text.SetLength__13Acces_controlFv .text.WriteList__13Acces_controlFv .text.ListMove__13Acces_controlFv .text.at__Q23std38__vector_pod_Ui_Q23std13allocator_Ui__FUi, linker_section_order: .text}
   - [0x4f00, asm, source/audio]
   - [0x7b50, asm, source/mailer]
   - {start: 0xc9d0, type: cpp, name: source/webnews, linker_entry: false}
@@ -70,7 +71,7 @@ segments:
   - {start: auto, type: o, name: src/source/MediaTbl.cpp, section: .data, linker_section_order: .data}
   - [0x1b280, .data, source/desktop]
   - [0x1b2d0, data, source/desktopMode]
-  - [0x1b310, data, source/acces]
+  - [0x1b310, .data, source/acces]
   - [0x1b380, data, source/audio]
   - [0x1b3d0, data, source/mailer]
   - [0x1b410, .data, source/webnews]
@@ -93,7 +94,7 @@ segments:
   - {start: auto, type: o, name: src/source/MediaTbl.cpp, section: .rodata, linker_section_order: .rodata}
   - [0x2d470, .rodata, source/desktop]
   - [0x2d710, rodata, source/desktopMode]
-  - [0x2de30, rodata, source/acces]
+  - [0x2de30, .rodata, source/acces]
   - [0x2e240, rodata, source/audio]
   - [0x2e5e0, rodata, source/mailer]
   - [0x2eb30, .rodata, source/webnews]
@@ -118,7 +119,9 @@ segments:
     linker_entry: false}
   - {start: auto, type: o, name: src/source/desktop.cpp, section: .init, linker_section_order: .init}
   - {start: 0x60f60, type: asm, name: source/desktopMode.sinit, linker_section: .init, linker_section_order: .init}
-  - {start: 0x61010, type: asm, name: source/acces.sinit, linker_section: .init, linker_section_order: .init}
+  - {start: 0x61010, type: asm, name: source/acces.sinit, linker_section: .init, linker_section_order: .init,
+    linker_entry: false}
+  - {start: auto, type: o, name: src/source/acces.cpp, section: .init, linker_section_order: .init}
   - {start: 0x610c0, type: asm, name: source/audio.sinit, linker_section: .init, linker_section_order: .init}
   - {start: 0x61170, type: asm, name: source/mailer.sinit, linker_section: .init, linker_section_order: .init}
   - {start: 0x61220, type: asm, name: source/webnews.sinit, linker_section: .init, linker_section_order: .init,
@@ -143,7 +146,7 @@ segments:
     linker_entry: false}
   - {start: auto, type: o, name: src/source/NameCodeTbl.cpp, section: .init, linker_section_order: .init}
   - [0x697c0, data, static_init]
-  - {start: 0x69800, type: bss, vram: 0x46a000, name: source/acces}
+  - {start: 0x69800, type: .bss, vram: 0x46a000, name: source/acces}
   - {start: 0x69800, type: bss, vram: 0x46a050, name: source/audio}
   - {start: 0x69800, type: bss, vram: 0x46a140, name: source/mailer}
   - {start: 0x69800, type: .bss, vram: 0x46a1f0, name: source/webnews}

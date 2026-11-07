@@ -1,3 +1,5 @@
+PROVIDE("__ct__7ccKanjiFv" = __ct__7ccKanjiFv_403600);
+PROVIDE(__ct__7ccKanjiFv_403600 = "__ct__7ccKanjiFv");
 PROVIDE("insert__Q23std38__vector_pod<Ui,Q23std13allocator<Ui>>FPUiUiRCUi" = insert__Q23std38__vector_pod_Ui_Q23std13allocator_Ui__FPUiUiRCUi);
 PROVIDE(insert__Q23std38__vector_pod_Ui_Q23std13allocator_Ui__FPUiUiRCUi = "insert__Q23std38__vector_pod<Ui,Q23std13allocator<Ui>>FPUiUiRCUi");
 PROVIDE("setD4_CHCR" = setD4_CHCR_1191B0);

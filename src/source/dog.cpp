@@ -69,8 +69,8 @@ static char* markerTbl4[7] = {
 
 static char** markPosTbl[4] = { markerTbl1, markerTbl2, markerTbl3, markerTbl4 };
 
-static ccDog* inuPtr;
 int ccDog::inuNum;
+static ccDog* inuPtr;
 
 static void dogAction(ccChar* p);
 static void inuCheckNote(ccAnmNote* note);
