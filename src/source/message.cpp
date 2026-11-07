@@ -41,6 +41,16 @@ static inline void SetUVSize(ccSprite* s, int u, int v)
     s->sv = v;
 }
 
+static inline void SetLayer(ccSprite* s, ccLayer* l)
+{
+    s->layer = l;
+}
+
+static inline void SetKanjiKt(ccKanji* k, short kt)
+{
+    k->kt = kt;
+}
+
 ccMessage::ccMessage()
 {
     int i;
@@ -76,8 +86,6 @@ ccMessage::~ccMessage()
     delete window;
 }
 
-#ifdef NON_MATCHING
-
 void ccMessage::Disp()
 {
     int wf;
@@ -94,7 +102,7 @@ void ccMessage::Disp()
     line = 0;
     x = dx;
     y = dy;
-    window->layer = layer;
+    SetLayer(window, layer);
     switch (mode) {
     case 8:
         mode = 9;
@@ -169,8 +177,7 @@ void ccMessage::Disp()
                 window->DispSquareName(0x1D, 3);
             }
             else {
-                window->dx = x;
-                window->dy = 8.0f + (16.0f + y);
+                window->SetPos(x, 8.0f + (16.0f + y));
                 window->DispSquare(0x1D, 3, 0);
             }
         }
@@ -201,28 +208,27 @@ void ccMessage::Disp()
                     }
                 }
             }
-            iy = strLine;
-            if (iy > 3) {
-                iy = 3;
-            }
+            iy = (strLine < 4) ? strLine : 3;
             for (i = 0; i <= iy; i++) {
                 if (sf[i] && strClm[i]) {
                     kanji[i]->layer = layer;
                     if (kanjiAlpha) {
                         if (msg.emode & 0x400) {
-                            kanji[i]->kt = 0;
+                            SetKanjiKt(kanji[i], 0);
                         }
                         else {
-                            kanji[i]->kt = 2;
+                            SetKanjiKt(kanji[i], 2);
                         }
-                        ofs = (i == 0) ? 6 : 14;
-                        kanji[i]->dx = 30.0f + x;
-                        kanji[i]->dy = ofs + (y + i * 27);
+                        ofs = 6;
+                        if (i != 0) {
+                            ofs = 14;
+                        }
+                        kanji[i]->SetPos(28.0f + x, ofs + (y + i * 21));
                         if (cursol == 4 && select + 2 == i) {
-                            kanji[i]->SetColor(22);
+                            SetColorOf(kanji[i], 22);
                         }
                         else {
-                            kanji[i]->SetColor(7);
+                            SetColorOf(kanji[i], 7);
                         }
                         kanji[i]->SetAlpha(kanjiAlpha);
                         kanji[i]->Disp(msg.str[i], strClm[i], 1.0f, 1.0f);
@@ -237,15 +243,14 @@ void ccMessage::Disp()
                     kanji[i]->layer = layer;
                     if (kanjiAlpha) {
                         if (msg.emode & 0x400) {
-                            kanji[i]->kt = 0;
-                            kanji[i]->dx = 256 - sf[i] * 4;
+                            SetKanjiKt(kanji[i], 0);
+                            SetPosOf(kanji[i], 256 - sf[i] * 4, iy + 12 + i * 21);
                         }
                         else {
-                            kanji[i]->kt = 2;
-                            kanji[i]->dx = 256 - ccKanjiStrWidth(msgStr[i], 2) / 2;
+                            SetKanjiKt(kanji[i], 2);
+                            SetPosOf(kanji[i], 256 - ccKanjiStrWidth(msgStr[i], 2) / 2, iy + 12 + i * 21);
                         }
-                        kanji[i]->dy = iy + 12 + i * 27;
-                        kanji[i]->SetColor(7);
+                        SetColorOf(kanji[i], 7);
                         kanji[i]->SetAlpha(kanjiAlpha);
                         kanji[i]->Disp(msg.str[i], -1, 1.0f, 1.0f);
                     }
@@ -255,41 +260,34 @@ void ccMessage::Disp()
     }
     if (cursol == 1 || cursol == 2) {
         if (type == 5) {
-            window->dx = 256.0f;
-            window->dy = 92.0f + y;
+            window->SetPos(256.0f, 92.0f + y);
         }
         else {
-            window->dx = 256.0f;
-            window->dy = y - 20.0f;
+            window->SetPos(256.0f, y - 20.0f);
         }
         window->DispPageCursol(0);
     }
     else if (cursol == 3) {
         if (windowAlpha) {
             if (type == 5) {
-                window->dx = 256.0f;
-                window->dy = 108.0f + y;
+                window->SetPos(256.0f, 108.0f + y);
             }
             else {
-                window->dx = 256.0f;
-                window->dy = y - 4.0f;
+                window->SetPos(256.0f, y - 4.0f);
             }
             window->DispPageCursol(1);
         }
     }
     else if (cursol == 4) {
-        window->SetColor(7);
+        SetColorOf(window, 7);
         window->SetAlpha(kanjiAlpha);
-        window->DispSelectCursol(22.0f + x, (16.0f + y) + (select + 2) * 27, 0x1A, select, kanjiAlpha, 3);
+        window->DispSelectCursol(22.0f + x, (16.0f + y) + (select + 2) * 21, 0x1A, select, kanjiAlpha, 3);
     }
     else {
         window->InitCursol(0);
     }
     window->SendPacket();
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/message", Disp__9ccMessageFv);
-#endif
 
 void ccMessage::Close()
 {
