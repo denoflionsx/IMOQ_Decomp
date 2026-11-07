@@ -132,6 +132,11 @@ inline void SetColorOf(ccSprite* s, int n)
     s->SetColor(n);
 }
 
+inline int GetParam(ccTscb* t, int i)
+{
+    return t->param[i];
+}
+
 inline void SetParam(ccTscb* t, int i, int v)
 {
     t->param[i] = v;
@@ -152,12 +157,6 @@ inline void SetBgColor(ccSystem* sys, unsigned int color)
 {
     sys->bgColor = color;
     *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
-}
-
-// TODO: recover ccStream state flags in system/libccs.h.
-inline unsigned short StreamState(ccStream* s)
-{
-    return *(unsigned short*)((char*)s + 0x17E);
 }
 
 #ifdef NON_MATCHING
@@ -609,8 +608,6 @@ void Audio_control::StartStream()
 INCLUDE_ASM("asm/desktop/nonmatchings/source/audio", StartStream__13Audio_controlFv);
 #endif
 
-#ifdef NON_MATCHING
-
 void Audio_control::SimplePlayStream(int num)
 {
     unsigned int bgcol;
@@ -620,15 +617,15 @@ void Audio_control::SimplePlayStream(int num)
     bgcol = ccSys->bgColor;
     SetBgColor(ccSys, 0);
     tsmStrm = ccStartThread((void (*)(void*))ccThExecuteStream, 0x21, 0x1000);
-    tsmStrm->param[0] = num;
+    SetParam(tsmStrm, 0, num);
     while ((ccs = ccGetStreamAdrs()) == 0) {
         ccBreathThread(1);
     }
-    while (!(StreamState(ccs) & 8)) {
+    while (!(ccs->state & 8)) {
         ccBreathThread(1);
     }
     for (;;) {
-        if (tsmStrm->param[0] == -1) {
+        if (GetParam(tsmStrm, 0) == -1) {
             break;
         }
         ccBreathThread(1);
@@ -636,9 +633,6 @@ void Audio_control::SimplePlayStream(int num)
     ccDeleteThread(tsmStrm);
     SetBgColor(ccSys, bgcol & 0xFFFFFF);
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/audio", SimplePlayStream__13Audio_controlFi);
-#endif
 
 void Audio_control::Wavelist()
 {
