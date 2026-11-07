@@ -463,8 +463,6 @@ void ccThStaffRollCtrl::ChangePage(int n)
 INCLUDE_ASM("asm/desktop/nonmatchings/source/stfroll", ChangePage__17ccThStaffRollCtrlFi);
 #endif
 
-#ifdef NON_MATCHING
-
 void ccThStaffRollCtrl::BuildPage(int page)
 {
     ccThStaffRollLine* lineTbl;
@@ -480,9 +478,9 @@ void ccThStaffRollCtrl::BuildPage(int page)
         lineTbl->Init();
         lineTbl++;
     }
-    grp = &g_srDataGrp[page];
-    dataTbl = grp->data;
-    dataNum = grp->dataNum;
+    grp = g_srDataGrp;
+    dataTbl = grp[page].data;
+    dataNum = grp[page].dataNum;
     lineTbl = m_lineTbl;
     while (dataNum--) {
         lineIndex = dataTbl->y;
@@ -501,9 +499,6 @@ void ccThStaffRollCtrl::BuildPage(int page)
         lineTbl++;
     }
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/stfroll", BuildPage__17ccThStaffRollCtrlFi);
-#endif
 
 #ifdef NON_MATCHING
 

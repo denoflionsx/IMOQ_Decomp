@@ -130,9 +130,9 @@ is pinned in `tools/setup.py`. Both it and retail contain
 Flags remain empirical. Retail library RTTI exists despite the game-class
 `-RTTI off` setting.
 
-Non-const function-local `int` and `float` initializers generate a one-byte
-`init$...` guard, even for constants. Reconstruct the initializer rather than
-declaring the compiler's flag in C++.
+Initialized function-local `static int` and `static float` variables generate a
+one-byte `init$...` guard, even for constants. Reconstruct the initializer rather
+than declaring the compiler's flag in C++.
 
 Stock 3.0.1 retains runtime-helper register masks between files. A preceding
 double-add TU changes `EigenVector`'s instructions; disassembly at `0x4A5390`
