@@ -2,6 +2,7 @@
 
 #include "include_asm.h"
 #include "libvu0.h"
+#include "math.h"
 #include "system/libcc3d.h"
 #include "system/libcc3d_clump.h"
 #include "system/libcc3d_eff.h"
@@ -10,7 +11,10 @@
 #include "source/common.h"
 #include "source/entctrl.h"
 #include "source/filelib.h"
+#include "source/event.h"
 #include "source/gamectrl.h"
+#include "source/hit.h"
+#include "source/message.h"
 #include "source/gimmick.h"
 #include "source/mother.h"
 #include "source/player.h"
@@ -528,7 +532,95 @@ static void ccDestRtpc(ccEntryObj* obj)
         delete rtpc->weaponL;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", move__9ccRtownPCFv);
+void ccRtownPC::move()
+{
+    float ds;
+    float deg;
+    unsigned short deg0;
+    unsigned short deg1;
+    char* words;
+    sceVu0FVECTOR tp;
+
+    ds = ccGetDist3D(pos, nextPos);
+    deg = ccGetDirc(pos, nextPos);
+    deg0 = RAD2DEG(dirc[2]);
+    deg1 = RAD2DEG(deg);
+    deg0 += ccGetDircChg(deg0, deg1, 0x40);
+    dirc[2] = DEG2RAD(deg0);
+    if ((unsigned short)(deg1 - deg0 + 0x1000) < 0x2000) {
+        if (ds > 100.0f && posCnt < 61) {
+            if (bodyHitFlag && !changeRouteFlag) {
+                if (bodyHitCnt < 40) {
+                    deg -= 0.5f;
+                }
+                else if (bodyHitCnt < 100 && bodyHitCnt >= 60) {
+                    deg += 0.5f;
+                }
+                else if (bodyHitCnt >= 120) {
+                    bodyHitCnt = 0;
+                }
+            }
+            pos[0] += walkSpd * sinf(deg);
+            pos[1] -= walkSpd * cosf(deg);
+            if (chatCnt == 0) {
+                if (plDist < 100.0f) {
+                    words = rtpcChatTbl[ccRand() & 3];
+                    if (!eventMng->puppetShow) {
+                        ccChat->OpenChat(this, words);
+                    }
+                    chatCnt = 1;
+                }
+            }
+            else {
+                chatCnt++;
+                if (chatCnt > 60) {
+                    chatCnt = 0;
+                }
+            }
+        }
+        else if (posCnt > 60) {
+            changeRoute(0);
+            posCnt = 0;
+        }
+        else {
+            navi.landmark++;
+            if (navi.step <= navi.landmark) {
+                actNum = 4;
+                actProcess = 0;
+                posCnt = 0;
+                if (targetNum == 44 && game->town == 0) {
+                    actNum = 7;
+                }
+            }
+            else {
+                navi.GetDestination(nextPos);
+                posCnt = 0;
+                pos[0] += walkSpd * sinf(deg);
+                pos[1] -= walkSpd * cosf(deg);
+            }
+        }
+    }
+    ccTransPosW2M(tp, pos);
+    pos[2] = ccLandHitCheck(tp, 0x20000002);
+    hitAttribute = checkHitResultAttlibute();
+    if (posCnt == 60) {
+        if (ccGetDist3D(pos, oldPos) > 100.0f) {
+            posCnt = 0;
+            changeRouteCnt = 0;
+            changeRouteFlag = 0;
+        }
+        else {
+            returnRoute();
+            posCnt = 0;
+            changeRouteFlag = 1;
+        }
+    }
+    if (posCnt == 0) {
+        sceVu0CopyVector(oldPos, pos);
+    }
+    posCnt++;
+    navi.DispNaviRoute(1);
+}
 unsigned char ccRtownPC::main()
 {
     ccTransPosW2P(posP, pos);
