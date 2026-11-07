@@ -666,7 +666,8 @@ segments:
   - [0x278270, sdata, source/useitem]
   - [0x2782a0, sdata, source/personal]
   - [0x2782b0, sdata, source/player]
-  - [0x2782c0, sdata, source/spc]
+  - {start: 0x2782c0, type: sdata, name: source/spc, linker_entry: false}
+  - {start: auto, type: o, name: src/source/spc.cpp, section: .sdata, linker_section_order: .sdata}
   - [0x2782d0, sdata, source/world]
   - [0x278300, sdata, source/dungeon]
   - {start: 0x2783b4, type: sdata, name: source/demo, linker_entry: false}
