@@ -1,3 +1,37 @@
 // Retail .relgcmn.prg: elgSkillTbl[elgType - 1].
 rom:0x4D400 reloc:MIPS_HI16 symbol:elgSkillTbl addend:-0x20
 rom:0x4D404 reloc:MIPS_LO16 symbol:elgSkillTbl addend:-0x20
+// menu indexes breedTeachMsgTbl2[n - 1] with the -1 folded into the address.
+rom:0x1436F8 reloc:MIPS_HI16 symbol:breedTeachMsgTbl2 addend:-0x4
+rom:0x1436FC reloc:MIPS_LO16 symbol:breedTeachMsgTbl2 addend:-0x4
+// Numbers in effect, enemy, and equipment parameters that read as addresses in msgtbl.
+rom:0x1EC85C reloc:MIPS_NONE symbol:none
+rom:0x1EF1FC reloc:MIPS_NONE symbol:none
+rom:0x1EF76C reloc:MIPS_NONE symbol:none
+rom:0x1EFBA4 reloc:MIPS_NONE symbol:none
+rom:0x1EFBDC reloc:MIPS_NONE symbol:none
+rom:0x1EFC14 reloc:MIPS_NONE symbol:none
+rom:0x1EFC4C reloc:MIPS_NONE symbol:none
+rom:0x1F05F4 reloc:MIPS_NONE symbol:none
+rom:0x1F0664 reloc:MIPS_NONE symbol:none
+rom:0x1F06D4 reloc:MIPS_NONE symbol:none
+rom:0x1F070C reloc:MIPS_NONE symbol:none
+rom:0x1F120C reloc:MIPS_NONE symbol:none
+rom:0x1F1244 reloc:MIPS_NONE symbol:none
+rom:0x1F1F74 reloc:MIPS_NONE symbol:none
+rom:0x1FAB6C reloc:MIPS_NONE symbol:none
+rom:0x1FAB70 reloc:MIPS_NONE symbol:none
+rom:0x1FE6DC reloc:MIPS_NONE symbol:none
+rom:0x202EAC reloc:MIPS_NONE symbol:none
+rom:0x202EB0 reloc:MIPS_NONE symbol:none
+rom:0x209B28 reloc:MIPS_NONE symbol:none
+rom:0x209B30 reloc:MIPS_NONE symbol:none
+rom:0x20D31C reloc:MIPS_NONE symbol:none
+rom:0x20D324 reloc:MIPS_NONE symbol:none
+rom:0x244448 reloc:MIPS_NONE symbol:none
+rom:0x2445B0 reloc:MIPS_NONE symbol:none
+rom:0x244640 reloc:MIPS_NONE symbol:none
+// Voice offsets and sizes in voicetbl, and string bytes in npctbl, that read as addresses in msgtbl.
+rom:0x297FA8 reloc:MIPS_NONE symbol:none
+rom:0x299128 reloc:MIPS_NONE symbol:none
+rom:0x2B0F08 reloc:MIPS_NONE symbol:none
