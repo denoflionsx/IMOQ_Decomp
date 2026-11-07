@@ -4,6 +4,7 @@
   data      DATA/DATA.BIN -> <out>/data/<category>/<name>.CCS (decompressed)
   stream    STREAM/*.BIN  -> <out>/stream/<archive>/<name>
   textures  CCS textures  -> <out>/png/<category>/<file>/<object>.png
+  models    CCS geometry posed at frame 0 -> <out>/obj/<category>/<file>/<file>.obj (run textures first)
   voice     VOICE*/SPC*.BIN -> <out>/voice/<bank>/<line>.wav (character voice lines)
   walk      check that every extracted CCS file parses chunk by chunk
 
@@ -13,6 +14,8 @@ loader (src/source/filelib.cpp) reads them. See docs/assets.md for the formats.
 import argparse
 import collections
 import gzip
+import math
+import os
 import struct
 import sys
 import zlib
@@ -203,6 +206,181 @@ def export_textures(ccs, directory):
     return count
 
 
+def animation_tracks(data, offset):
+    """Object controllers (0x0102) of an Anime chunk: {object id: [position, rotation, scale, alpha]}.
+
+    A controller holds the object id and a word with three bits per track: 1 is one value, 2 is a count
+    of {frame, value} keys. Each track is a list of (frame, value).
+    """
+    _, _, size = struct.unpack_from('<III', data, offset + 8)
+    position, stop, tracks = offset + 20, offset + 20 + size * 4, {}
+    while position < stop:
+        kind, _, words = struct.unpack_from('<HHI', data, position)
+        if kind == 0x0102:
+            target, modes = struct.unpack_from('<II', data, position + 8)
+            cursor, entry = position + 16, []
+            for index, width in enumerate((3, 3, 3, 1)):
+                mode, keys = (modes >> (index * 3)) & 7, []
+                count = 1 if mode == 1 else struct.unpack_from('<I', data, cursor)[0] if mode == 2 else 0
+                cursor += 4 if mode == 2 else 0
+                for _ in range(count):
+                    frame = 0 if mode == 1 else struct.unpack_from('<I', data, cursor)[0]
+                    cursor += 0 if mode == 1 else 4
+                    keys.append((frame, struct.unpack_from(f'<{width}f', data, cursor)))
+                    cursor += width * 4
+                entry.append(keys)
+            tracks[target] = entry
+        position += 8 + words * 4
+    return tracks
+
+
+def matrix_multiply(a, b):
+    return [[sum(a[i][k] * b[k][j] for k in range(4)) for j in range(4)] for i in range(4)]
+
+
+def transform(matrix, vector):
+    return tuple(matrix[i][0] * vector[0] + matrix[i][1] * vector[1] + matrix[i][2] * vector[2] + matrix[i][3] for i in range(3))
+
+
+def local_matrix(position, rotation, scale):
+    """Translation, Euler rotation in degrees applied Z, then Y, then X, and scale."""
+    matrix = [[scale[0], 0, 0, 0], [0, scale[1], 0, 0], [0, 0, scale[2], 0], [0, 0, 0, 1]]
+    for axis in (2, 1, 0):
+        c, s = math.cos(math.radians(rotation[axis])), math.sin(math.radians(rotation[axis]))
+        i, j = ((1, 2), (2, 0), (0, 1))[axis]
+        turn = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+        turn[i][i], turn[i][j], turn[j][i], turn[j][j] = c, -s, s, c
+        matrix = matrix_multiply(turn, matrix)
+    for axis in range(3):
+        matrix[axis][3] = position[axis]
+    return matrix
+
+
+def strip_triangles(flags):
+    # A vertex whose normal flag byte is zero closes a triangle with the two before it; others restart the strip.
+    triangles, run = [], 0
+    for index, flag in enumerate(flags):
+        run = run + 1 if flag == 0 else 0
+        if flag == 0 and index >= 2:
+            a, b, c = index - 2, index - 1, index
+            triangles.append((a, b, c) if run % 2 else (b, a, c))
+    return triangles
+
+
+def scene(data):
+    """Object hierarchy, materials, clump node lists, and frame 0 of the first animation."""
+    names = object_names(data)
+    parents, owners, materials, clumps, pose = {}, {}, {}, [], {}
+    for offset, kind, words, _ in chunks(data):
+        if kind == 0x0100:
+            entry = struct.unpack_from(f'<{words}I', data, offset + 8)
+            parents[entry[0]] = entry[1]
+            owners[entry[2]] = entry[0]
+        elif kind == 0x0200:
+            material, texture = struct.unpack_from('<II', data, offset + 8)
+            materials[material] = texture
+        elif kind == 0x0900:
+            count = struct.unpack_from('<I', data, offset + 12)[0]
+            clumps.append(list(struct.unpack_from(f'<{count}I', data, offset + 16)))
+        elif kind == 0x0700 and not pose:
+            # An animation drives its own object entries, linked to scene objects of the same name.
+            pose = {names[target]: tracks for target, tracks in animation_tracks(data, offset).items()}
+    cache = {}
+
+    def world(obj):
+        if obj not in cache:
+            tracks = pose.get(names[obj], [[], [], [], []])
+            first = [track[0][1] if track else default for track, default in zip(tracks, ((0, 0, 0), (0, 0, 0), (1, 1, 1)))]
+            matrix = local_matrix(*first)
+            if parents.get(obj):
+                matrix = matrix_multiply(world(parents[obj]), matrix)
+            cache[obj] = matrix
+        return cache[obj]
+    return names, owners, materials, clumps, world
+
+
+def posed_models(data):
+    """Rigid and skinned primitives posed in world space: [(model, material, positions, flags, uvs)].
+
+    Positions are signed 16-bit values times scale / 4096 (as ccBbox_SetBox scales them). Rigid parts of a
+    skinned model follow the node their parent field names in the clump containing the model's object. A skinned entry holds a bone-local position
+    and a word: bone = word >> 10, bit 9 ends a vertex, and the low byte is the weight (bit 8: full weight).
+    Shadow and morph-target models are not exported.
+    """
+    names, owners, materials, clumps, world = scene(data)
+    identity = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+    out = []
+    for offset, kind, _, _ in chunks(data):
+        if kind != 0x0800:
+            continue
+        model, scale, model_kind, primitives = struct.unpack_from('<IfHH', data, offset + 8)
+        position, model_kind, unit = offset + 28, model_kind & 0xFFFE, scale / 4096
+        # Bone indices refer to the clump that contains the model's object.
+        nodes = next((nodes for nodes in clumps if owners.get(model) in nodes), clumps[0] if clumps else [])
+        for index in range(primitives):
+            if model_kind == 0x0:
+                _, material, count = struct.unpack_from('<III', data, position)
+                start, header, colours = position + 12, 12, count * 4
+                bone = owners.get(model)
+            elif model_kind == 0x4:
+                material, count, skinned, parent = struct.unpack_from('<IIII', data, position)
+                if index == primitives - 1 and skinned:
+                    normals, vertices, flags, influences = position + 12 + skinned * 8, [], [], []
+                    for entry in range(skinned):
+                        x, y, z, word = struct.unpack_from('<3hH', data, position + 12 + entry * 8)
+                        weight = 1.0 if word & 0x100 else (word & 0xFF) / 255
+                        influences.append((transform(world(nodes[word >> 10]), (x * unit, y * unit, z * unit)), weight))
+                        if word & 0x200:
+                            total = sum(w for _, w in influences) or 1
+                            vertices.append(tuple(sum(p[axis] * w for p, w in influences) / total for axis in range(3)))
+                            flags.append(data[normals + entry * 4 + 3])
+                            influences = []
+                    uvs = [struct.unpack_from('<2h', data, normals + skinned * 4 + i * 4) for i in range(count)]
+                    out.append((model, material, vertices, flags, uvs))
+                    break
+                start, header, colours = position + 16, 16, 0
+                bone = nodes[parent] if parent < len(nodes) else None
+            else:
+                break
+            matrix = world(bone) if bone is not None else identity
+            vertices = [transform(matrix, tuple(c * unit for c in struct.unpack_from('<3h', data, start + i * 6)))
+                        for i in range(count)]
+            normals = start + pad4(count * 6)
+            flags = [data[normals + i * 4 + 3] for i in range(count)]
+            uvs = [struct.unpack_from('<2h', data, normals + count * 4 + colours + i * 4) for i in range(count)]
+            out.append((model, material, vertices, flags, uvs))
+            position += header + pad4(count * 6) + count * 4 + colours + count * 4
+    return names, materials, out
+
+
+def export_models(ccs, directory, textures):
+    data = ccs.read_bytes()
+    names, materials, parts = posed_models(data)
+    if not parts:
+        return 0
+    directory.mkdir(parents=True, exist_ok=True)
+    mtl = []
+    for material, texture in sorted(materials.items()):
+        mtl.append(f'newmtl {names[material]}')
+        image = textures / f'{names[texture]}.png' if texture < len(names) else None
+        if image is not None and image.exists():
+            mtl.append(f'map_Kd {Path(os.path.relpath(image, directory)).as_posix()}')
+    obj, vertex, current = [f'mtllib {ccs.stem}.mtl'], 1, None
+    for model, material, vertices, flags, uvs in parts:
+        if model != current:
+            obj.append(f'o {names[model]}')
+            current = model
+        obj += [f'v {x:g} {y:g} {z:g}' for x, y, z in vertices]
+        obj += [f'vt {u / 256:g} {v / 256:g}' for u, v in uvs]  # UVs are 1/256 of the texture
+        obj.append(f'usemtl {names[material] if material < len(names) else material}')
+        obj += [f'f {a + vertex}/{a + vertex} {b + vertex}/{b + vertex} {c + vertex}/{c + vertex}'
+                for a, b, c in strip_triangles(flags)]
+        vertex += len(vertices)
+    (directory / f'{ccs.stem}.obj').write_text('\n'.join(obj) + '\n')
+    (directory / f'{ccs.stem}.mtl').write_text('\n'.join(mtl) + '\n')
+    return 1
+
+
 def symbol_value(elf, name):
     return elf.get_section_by_name('.symtab').get_symbol_by_name(name)[0]['st_value']
 
@@ -264,7 +442,7 @@ def walk(paths):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('command', choices=('data', 'stream', 'textures', 'voice', 'walk'))
+    parser.add_argument('command', choices=('data', 'stream', 'textures', 'models', 'voice', 'walk'))
     parser.add_argument('--disc', type=Path, default=Path('dump/disc'), help='extracted disc root')
     parser.add_argument('--elf', type=Path, default=Path('iso/SLUS_202.67'))
     parser.add_argument('--out', type=Path, default=Path('dump'))
@@ -278,6 +456,11 @@ def main():
         total = sum(export_textures(path, args.out / 'png' / path.parent.name / path.stem)
                     for path in sorted((args.out / 'data').glob('*/*.CCS')))
         print(f'{total} textures')
+    elif args.command == 'models':
+        total = sum(export_models(path, args.out / 'obj' / path.parent.name / path.stem,
+                                  args.out / 'png' / path.parent.name / path.stem)
+                    for path in sorted((args.out / 'data').glob('*/*.CCS')))
+        print(f'{total} files with models')
     elif args.command == 'voice':
         extract_voice(args.disc, args.elf, args.out)
     else:

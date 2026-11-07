@@ -8,6 +8,7 @@ and checks the formats described here from an extracted disc:
 python tools/assets/extract.py data       # DATA.BIN -> dump/data/<category>/*.CCS
 python tools/assets/extract.py stream     # STREAM/*.BIN -> dump/stream/<archive>/*
 python tools/assets/extract.py textures   # CCS textures -> dump/png/
+python tools/assets/extract.py models     # posed OBJ/MTL -> dump/obj/ (after textures)
 python tools/assets/extract.py voice      # character voice lines -> dump/voice/<bank>/*.wav
 python tools/assets/extract.py walk       # parse every extracted CCS file
 ```
@@ -135,8 +136,35 @@ does not change the layout:
 | `0x8` shadow | vertex count, index count; positions, indices |
 | `0x600` morph target | parent, material, count; positions, normals |
 
-All 32,000 model chunks end at the next chunk. Parts are in their parent's local
-space; `Clump` and the dummy chunks supply the hierarchy and placement.
+All 32,000 model chunks end at the next chunk.
+
+A position is the signed 16-bit value times the scale divided by 4096, as
+`ccBbox_SetBox` computes it. Triangles come from strips: a vertex whose normal flag
+byte is zero closes a triangle with the previous two, and any other flag restarts the
+strip. UVs are signed 16-bit values in 1/256 of the texture.
+
+The skinned part stores one entry per bone influence: a position in that bone's local
+space and a word whose upper six bits index the model's clump nodes. Bit 9 marks a
+vertex's last influence, and the low byte is the weight out of 255; bit 8 marks a
+single full-weight influence. Vertices have one or two influences, and the skinned
+part's UV count equals its vertex count in all 289 skinned parts. Rigid parts of a
+skinned model also name a clump node as their parent. A model uses the clump that
+contains its object.
+
+### Hierarchy and animation
+
+`Obj` chunks form the scene hierarchy: object, parent, attached model, and shadow
+model. Characters are 3ds Max bipeds (`OBJ_t0 pelvis`, `OBJ_t0 l calf`). An `Anime`
+chunk drives its own object entries, which have the same names as the scene objects
+and are linked to them by `ExtObj`. An object controller (`0x0102`) holds the object
+id and a word with three bits per track (position, rotation, scale, alpha): 1 is one
+value and 2 is a count of `{frame, value}` keys. All 229,107 object controllers parse
+exactly. Rotations are Euler angles in degrees applied Z, then Y, then X. Frame 0 of
+a character's animation gives a skeleton about 140 units tall with Z up.
+
+`extract.py models` poses each file with frame 0 of its first animation, or with
+identity transforms when it has none, and writes OBJ and MTL files that reference the
+exported textures. Shadow and morph-target models are not exported.
 
 ### Textures and palettes
 
@@ -185,8 +213,10 @@ in silence, and the last line of each table ends at its bank's end.
 ## Open questions
 
 - The texture flags (`0x1`, `0x5`, `0x9`, `0x10`, …) and blit groups.
-- Model draw flags, triangle strip encoding, and UV scale.
-- Anime controller encoding, the Hit record pairs, and Eff parameters.
+- Model draw flags, the normal flag values other than 0, and vertex colours.
+- Controllers other than object controllers, the Hit record pairs, and Eff parameters.
+- Placement of town and field meshes, which the files do not link to their dummies.
+- Which character each file holds (`cva2` and similar codes).
 - Line tables for the other voice banks (`PARTY`, `INU`, `FOOD`, `SPCTALK`, …).
 
 [imoqReader](https://github.com/CharlesEnding/imoqReader),
