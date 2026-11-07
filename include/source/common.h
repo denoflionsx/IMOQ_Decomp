@@ -68,6 +68,43 @@ public:
 }; /* size 0x20 */
 typedef char check_size_ccCharParamElement[sizeof(ccCharParamElement) == 0x20 ? 1 : -1];
 
+class ccBattleEffect {
+public:
+    /* 0x00 */ signed short drainHP;
+    /* 0x02 */ signed short drainSP;
+    /* 0x04 */ signed short critical;
+    /* 0x06 */ signed short dying;
+    /* 0x08 */ signed short invincible;
+}; /* size 0xa */
+typedef char check_size_ccBattleEffect[sizeof(ccBattleEffect) == 0xa ? 1 : -1];
+
+// An item: its name, item code, skill, price, and description.
+class ccItemParam {
+public:
+    /* 0x00 */ char* name;
+    /* 0x04 */ signed int code;
+    /* 0x08 */ signed int skillID;
+    /* 0x0C */ signed int price;
+    /* 0x10 */ char* str;
+}; /* size 0x14 */
+typedef char check_size_ccItemParam[sizeof(ccItemParam) == 0x14 ? 1 : -1];
+
+// A piece of equipment. ccsname is its model file, if it has its own.
+class ccEquipmentParam {
+public:
+    /* 0x00 */ char* name;
+    /* 0x04 */ char* ccsname;
+    /* 0x08 */ signed short auraSW;
+    /* 0x0A */ ccCharParamElement elm;
+    /* 0x2A */ ccBattleEffect beff;
+    /* 0x34 */ signed int code;
+    /* 0x38 */ signed short level;
+    /* 0x3A */ signed short skillID[3];
+    /* 0x40 */ signed int price;
+    /* 0x44 */ char* str;
+}; /* size 0x48 */
+typedef char check_size_ccEquipmentParam[sizeof(ccEquipmentParam) == 0x48 ? 1 : -1];
+
 class ccEquipment {
 public:
     /* 0x00 */ signed short head;
