@@ -438,7 +438,37 @@ INCLUDE_ASM("asm/main/nonmatchings/source/world_man", RoomSelect__9WORLD_MANFii)
 INCLUDE_ASM("asm/main/nonmatchings/source/world_man", Enter__9WORLD_MANFPf);
 INCLUDE_ASM("asm/main/nonmatchings/source/world_man", GoField__9WORLD_MANFv);
 INCLUDE_ASM("asm/main/nonmatchings/source/world_man", GetCenter__9WORLD_MANFPf);
-INCLUDE_ASM("asm/main/nonmatchings/source/world_man", CopyWordParam__FP9WORDPARAMP9WORDPARAM);
+// Copies the fields of wp2 that are set; 0xFF (or 0 for dungeonSize) means unset.
+static void CopyWordParam(WORDPARAM* wp, WORDPARAM* wp2)
+{
+    if (wp2->fieldType != 0xFF) {
+        wp->fieldType = wp2->fieldType;
+    }
+    if (wp2->dungeonSize) {
+        wp->dungeonSize = wp2->dungeonSize;
+    }
+    if (wp2->weather != 0xFF) {
+        wp->weather = wp2->weather;
+    }
+    if (wp2->ground != 0xFF) {
+        wp->ground = wp2->ground;
+    }
+    if (wp2->object != 0xFF) {
+        wp->object = wp2->object;
+    }
+    if (wp2->areaLevel != 0xFF) {
+        wp->areaLevel = wp2->areaLevel;
+    }
+    if (wp2->enemyOfs != 0xFF) {
+        wp->enemyOfs = wp2->enemyOfs;
+    }
+    if (wp2->itemOfs != 0xFF) {
+        wp->itemOfs = wp2->itemOfs;
+    }
+    if (wp2->circleOfs != 0xFF) {
+        wp->circleOfs = wp2->circleOfs;
+    }
+}
 #ifdef NON_MATCHING
 // Field types 0-4 allow weather 0-3, 7-10 allow 0-7, and 5-6 remap 8 and 9 to 4 and 5.
 static inline void SetWeather(WORDPARAM* param, int weather)
