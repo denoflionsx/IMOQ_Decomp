@@ -2,6 +2,12 @@
 #include "include_asm.h"
 #include "libvu0.h"
 #include "source/filelib.h"
+#include "system/font.h"
+#include "source/world_man.h"
+#include "source/mother.h"
+#include "source/message.h"
+#include "source/event.h"
+#include "source/ccnavi.h"
 #include "system/thread.h"
 #include "source/lattice.h"
 #include "string.h"
@@ -13,6 +19,8 @@
 #include "source/party.h"
 #include "source/spc.h"
 #include "source/spcchar.h"
+
+#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
 // Only the members this file uses.
 class ccAIEntry {
@@ -79,6 +87,14 @@ void ccMakeName(char* header, char* name, char* file, int cmd);
 ccEquipmentParam* ccGetJobWeaponParam(int job, int i);
 ccSkillParam* ccGetSkillParam(int id);
 int ccSkillCheckTypeAttribute(int type);
+void ccThAISystem(void* data);
+void ccThSpcDelete(void* data);
+void ccSpcCheckLevelUp();
+void ccSpcShoutOperationName();
+void ccSpcSetOperation();
+void ccSpcConditionEffectON();
+extern char* chatActionStr;
+extern char* chatMenuStr;
 extern "C" void ClearCondition__6ccCharFP10ccSpcParam(ccChar* c, ccSpcParam* p);
 int ccAISysMsgSendP(int name, short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, unsigned short time, int p,
                     void* data);
@@ -630,13 +646,121 @@ void ccSPC::SetParty()
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", SetParty__5ccSPCFv);
 #endif
+// The name is ours.
+inline void SetCharPositions(float* p0, float* p1, float* p2, float* p3)
+{
+    worldman->SetCharPosition(p0, p1, p2, p3);
+}
+
+#ifdef NON_MATCHING
+// Retail loads worldman after the SetCharPosition arguments.
+void ccGetStartPositions(int f1, int f2, int f3)
+{
+    STPOS* sp = StartPos;
+    int i;
+    int n;
+    int spcID;
+
+    sp[0].type = 0.0f;
+    sp[1].type = f1;
+    sp[2].type = f2;
+    sp[3].type = f3;
+    SetCharPositions(&sp[0].type, &sp[1].type, &sp[2].type, &sp[3].type);
+    sp[0].pos[0] = sp[0].xp;
+    sp[0].pos[1] = sp[0].yp;
+    sp[0].pos[2] = sp[0].zp;
+    sp[0].pos[3] = 1.0f;
+    *(u_long128*)sp[0].dirc = 0;
+    sp[0].dirc[2] = sp[0].rot_z;
+    for (i = 1; i < 5; i++) {
+        spcID = ccSpcManager.registry[i].id;
+        if (spcID != -1) {
+            n = ccPartyManager.CheckMemberID(spcID);
+            if (n == -1) {
+                ZERO_VECTOR(sp[i].pos);
+                *(u_long128*)sp[i].dirc = 0;
+            }
+            else {
+                sp[i].pos[0] = sp[n].xp;
+                sp[i].pos[1] = sp[n].yp;
+                sp[i].pos[2] = sp[n].zp;
+                sp[i].pos[3] = 1.0f;
+                *(u_long128*)sp[i].dirc = 0;
+                sp[i].dirc[2] = sp[n].rot_z;
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ccGetStartPositions__Fiii);
+#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", Reboot__5ccSPCFv);
 void ccSPC::DeleteNoPartyMember()
 {
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", Wakeup__5ccSPCFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ccThSpc__FPv);
+// The name is ours.
+inline int InBattle()
+{
+    return game->inBattle;
+}
+
+void ccThSpc(void* data)
+{
+    ccTscb* tsm = (ccTscb*)data;
+
+    tsm->name = "SPC";
+    tsm->func = ccThSpcDelete;
+    tsm->tmng = 0;
+    spcMotherFlag = 0;
+    ccSpcConditionEffectON();
+    ccSpcSetOperation();
+    ccStartThread(ccThAISystem, 0x30, 0x800);
+    SetPathFindingMap();
+    spcCheckInBattleOld = InBattle();
+    for (;;) {
+        ccSpcCheckLevelUp();
+        ccSpcSetOperation();
+        ccSpcShoutOperationName();
+        switch (game->inBattle) {
+        case 0:
+            if (spcCheckInBattleOld == 2) {
+                spcBattleCondition = 5;
+            }
+            else if (spcCheckInBattleOld == 0) {
+                spcBattleCondition = 0;
+            }
+            else {
+                spcBattleCondition = 0;
+            }
+            break;
+        case 1:
+            if (spcCheckInBattleOld == 0) {
+                spcBattleCondition = 1;
+            }
+            else if (spcCheckInBattleOld == 1) {
+                spcBattleCondition = 2;
+            }
+            else {
+                spcBattleCondition = 2;
+            }
+            break;
+        case 2:
+            if (spcCheckInBattleOld == 1) {
+                spcBattleCondition = 3;
+            }
+            else if (spcCheckInBattleOld == 2) {
+                spcBattleCondition = 4;
+            }
+            else {
+                spcBattleCondition = 4;
+            }
+            break;
+        }
+        spcCheckInBattleOld = InBattle();
+        tsm->Breath(1);
+    }
+}
 void ccThSpcDelete(void* data)
 {
     int i;
@@ -751,7 +875,35 @@ int ccSpcRegistryNum()
     return ccSpcManager.registryNum;
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ccSpcCheckLevelUp__Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ccSpcShoutOperationName__Fv);
+void ccSpcShoutOperationName()
+{
+    char str[48];
+
+    if (game->area && getPartyMenberNum() > 1) {
+        switch (game->inBattle) {
+        case 0:
+        case 2:
+            spcOpnCnt = 60;
+            break;
+        case 1:
+            if (!eventMng->puppetShow) {
+                if (spcOpnCnt == 20) {
+                    strcpy(str, ccKanjiStrSeparate(chatActionStr, 5));
+                    strcat(str, ccKanjiStrSeparate(chatMenuStr, saveData->tactics + 1));
+                    strcat(str, ccKanjiStrSeparate(chatActionStr, 6));
+                    ccChat->OpenChat(getPartyMenberChar(0), str);
+                }
+                if (spcOpnCnt > 0) {
+                    spcOpnCnt--;
+                }
+            }
+            break;
+        }
+    }
+    else {
+        spcOpnCnt = 60;
+    }
+}
 void ccSpcSetOperation()
 {
     switch (saveData->tactics) {

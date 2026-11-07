@@ -123,6 +123,7 @@ public:
     void Get2DPos(float* p, float* m);
     void Get3DPos(float* p, float* m);
     void SetLastStage();
+    void SetCharPosition(float* p0, float* p1, float* p2, float* p3);
 }; /* size 0x4e0 */
 typedef char check_size_WORLD_MAN[sizeof(WORLD_MAN) == 0x4e0 ? 1 : -1];
 
