@@ -322,7 +322,8 @@ segments:
   - {start: 0x2310f0, type: data, name: source/msgtbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/msgtbl.cpp, section: .data, linker_section_order: .data}
   - [0x238d60, data, source/setbl]
-  - [0x23a0d0, data, source/equiptbl]
+  - {start: 0x23a0d0, type: data, name: source/equiptbl, linker_entry: false}
+  - {start: auto, type: o, name: src/source/equiptbl.cpp, section: .data, linker_section_order: .data}
   - [0x2474c0, data, source/charitem]
   - [0x247850, data, source/shoplist]
   - [0x247e70, data, source/itemlist]
@@ -458,7 +459,8 @@ segments:
   - {start: auto, type: o, name: src/source/itemtbl.cpp, section: .rodata, linker_section_order: .rodata}
   - {start: 0x2be470, type: rodata, name: source/msgtbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/msgtbl.cpp, section: .rodata, linker_section_order: .rodata}
-  - [0x2cfae0, rodata, source/equiptbl]
+  - {start: 0x2cfae0, type: rodata, name: source/equiptbl, linker_entry: false}
+  - {start: auto, type: o, name: src/source/equiptbl.cpp, section: .rodata, linker_section_order: .rodata}
   - [0x2df660, .rodata, source/gameover]
   - [0x2df695, pad, pad_2DF695]
   - [0x2df698, rodata, source/gamectrl]
