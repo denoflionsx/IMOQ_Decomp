@@ -204,7 +204,9 @@ battle effects (`"beff"`), `"level"`, and three `"skillID"`s. Codes are four-cha
 constants such as `"R000"`, written to C as `'R000'`. Descriptions are lists of lines
 when they have more than one. The last literal of a unit reaches the next object:
 `equiptbl`'s last description keeps an extra NUL that places `gameover`'s 8-aligned
-literals.
+literals. With names and descriptions case-swapped and written into RAM from the free-roam
+savestate, the Items menu listed "hEALTH dRINK" ("rESTORE 150 hp.") and Equipment showed
+"sTEEL bLADES".
 
 Edited text changes the size of the main image, which moves everything after it;
 every image is linked together, so references follow. Main's memory ends at
