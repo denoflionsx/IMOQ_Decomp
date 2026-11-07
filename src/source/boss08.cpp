@@ -1670,11 +1670,10 @@ void ccBoss08Seed::OnThinkCountDown()
         }
     }
 }
-#ifdef NON_MATCHING
-// The effect-create and SetScaleAnm calls load their last float argument first.
 void ccBoss08Seed::OnThinkFire()
 {
     ccEffectElement* eff;
+    ccBoss08* p;
 
     switch (actProccess) {
     case 0:
@@ -1686,10 +1685,11 @@ void ccBoss08Seed::OnThinkFire()
             m_effFlush = 0;
             eff = effExplode3(pos, moveVector, 1.0f, 0);
             ccSeOn3D(35, pos);
-            if (eff) {
+            if (eff != 0) {
                 eff->SetScaleAnm(1.0f, 4.0f, 15.0f);
             }
-            ((ccBoss08*)master)->SendMessage(this, 0);
+            p = (ccBoss08*)master;
+            p->SendMessage(this, 0);
             actProccess++;
             EraseCmndTarget();
             OffBodyHit();
@@ -1703,9 +1703,6 @@ void ccBoss08Seed::OnThinkFire()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", OnThinkFire__12ccBoss08SeedFv);
-#endif
 void ccBoss08Seed::OnThinkDead()
 {
     float t;
