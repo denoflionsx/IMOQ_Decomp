@@ -45,6 +45,20 @@ overlays build as complete files. An unedited build matches `config/image.sha1`.
 A recoloured title logo (`demo/TITLE1.CCS`, `TEX_xgttit00.png`), which changes the
 file's size and so its `datatbl` entry, boots and shows in PCSX2 2.8.2.
 
+`tools/assets/pcsx2.ps1` drives PCSX2 for such tests without window focus, which
+keyboard input needs. With PINE enabled, it installs a hook through PINE at
+`ccPad::Read` (`0x103190`, after `p0` is decoded): a jump to a routine at `0x000FFE00`
+that ORs the word at `0x000FFF00` into `p0`. Writing that word holds buttons, and the
+game processes them as normal input. Screenshots use `PrintWindow`. From WSL:
+
+```sh
+powershell.exe -ExecutionPolicy Bypass -File tools/assets/pcsx2.ps1 -Exe 'C:\path\pcsx2-qt.exe' \
+    -Iso "$(wslpath -w build/game.iso)" -Steps 'boot; hook; wait 4; press start; wait 3; press start; wait 3;
+    press start; wait 8; shot C:\Temp\title.png; quit'
+```
+
+Three Start presses skip the logo videos and the opening movie and reach the title.
+
 Every member was compressed with GNU gzip 1.2.4 at level 6, which reproduces all
 1,023; gzip 1.14 differs in the final bytes of 83 of them. Files and categories are
 sector aligned and zero padded, so a file that grows moves everything after it.
