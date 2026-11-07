@@ -34,10 +34,16 @@ Mip levels are separate PNGs. Object references in `ccs.json` are indices into i
 
 Every member was compressed with GNU gzip 1.2.4 at level 6, which reproduces all
 1,023; gzip 1.14 differs in the final bytes of 83 of them. Files and categories are
-sector aligned and zero padded. The executable's `datatbl` tables and `filelib`'s
-`cateCDOfsTbl` still hold the retail offsets and sizes, so a file that changes size
-needs those tables regenerated before the game can load it. Voice line offsets
-likewise live in GCMN's `seWavTbl`.
+sector aligned and zero padded, so a file that grows moves everything after it.
+
+The executable finds files through `datatbl.cpp`'s `FILEDATA` tables (name, offset in
+the category, compressed size, decompressed size) and `filelib.cpp`'s category offsets.
+Both include their data from `include/source/datatbl_*.inc`, which hold the retail
+values. Packing writes regenerated copies to `build/assets/include/`, which comes
+first on the include path when `disc/` exists, so editing a file rebuilds `DATA.BIN`,
+these tables, and the executable together. The retail checksums then report which
+files changed. Voice line offsets in GCMN's `seWavTbl` are not regenerated yet, so
+voice lines must keep their lengths.
 
 ## Research exports
 

@@ -76,16 +76,53 @@ def unpack_data_bin(disc, elf_path, out, pool):
     (out / 'DATA' / 'DATA.BIN.json').write_text(json.dumps({'categories': categories}, indent=1) + '\n')
 
 
-def pack_data_bin(src, out, pool):
+def pack_data_bin(src, out, pool, tables=None):
     manifest = json.loads((src / 'DATA' / 'DATA.BIN.json').read_text())
     root = src / 'DATA' / 'DATA.BIN'
     jobs = [(root / category['name'] / entry['name'], entry['gzip'])
             for category in manifest['categories'] for entry in category['files']]
     path = out / 'DATA' / 'DATA.BIN'
     path.parent.mkdir(parents=True, exist_ok=True)
+    layout, position = [], 0
+    members = pool.map(pack_member, jobs, chunksize=4)
     with open(path, 'wb') as file:
-        for member in pool.map(pack_member, jobs, chunksize=4):
-            file.write(pad(member))
+        for category in manifest['categories']:
+            start, files = position, []
+            for entry in category['files']:
+                member = next(members)
+                files.append((entry['name'], position - start, len(member), struct.unpack_from('<I', member, len(member) - 4)[0]))
+                member = pad(member)
+                file.write(member)
+                position += len(member)
+            layout.append((category['name'], start, files))
+    if tables:
+        write_tables(layout, tables)
+
+
+def write_if_changed(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not path.exists() or path.read_text() != text:
+        path.write_text(text)
+
+
+def write_tables(layout, include):
+    """datatbl_files.inc and datatbl_offsets.inc for src/source/datatbl.cpp and filelib.cpp, in the format of
+    their retail copies in include/source/. They are rewritten only when the layout changes."""
+    lines = ['// DATA.BIN file tables: name, byte offset in the category, compressed size, and decompressed size.',
+             '// Each table ends with an empty entry. tools/assets/assets.py regenerates this file from disc/.', '']
+    for name, _, files in layout:
+        lines.append(f'FILEDATA {name}CCSTbl[{len(files) + 1}] = {{')
+        for file_name, offset, size, length in files:
+            if len(file_name) > 31:
+                raise ValueError(f'{file_name}: DATA.BIN names hold at most 31 characters')
+            lines.append(f'    {{ "{file_name}", 0x{offset:X}, {size}, {length} }},')
+        lines += ['    { "", 0x0, 0, 0 },', '};', '']
+    write_if_changed(include / 'source' / 'datatbl_files.inc', '\n'.join(lines).rstrip() + '\n')
+    offsets = [start for _, start, _ in layout] + [0]
+    rows = [', '.join(f'0x{o:08X}' for o in offsets[i:i + 10]) for i in (0, 10)]
+    write_if_changed(include / 'source' / 'datatbl_offsets.inc',
+                     '// Byte offset of each category in DATA.BIN; tools/assets/assets.py regenerates this file from disc/.\n'
+                     + ',\n'.join(rows) + ',\n')
 
 
 def voice_tables(disc, elf_path):

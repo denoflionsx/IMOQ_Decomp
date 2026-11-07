@@ -31,7 +31,10 @@ TARGETS = {
 SEGMENT_ALIGNMENT = 0x80
 WIBO = 'tools/toolchain/wibo'
 PATCHER = 'tools/buildtools/elf_patcher.py'
-BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -enum min -str readonly -Iinclude -Isrc'
+# The asset pipeline writes regenerated data tables here; they replace include/'s retail copies.
+ASSET_INCLUDE = 'build/assets/include'
+ASSET_TABLES = [f'{ASSET_INCLUDE}/source/datatbl_files.inc', f'{ASSET_INCLUDE}/source/datatbl_offsets.inc']
+BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -enum min -str readonly' + (f' -I{ASSET_INCLUDE}' if Path('disc').is_dir() else '') + ' -Iinclude -Isrc'
 # Retail precompiled the engine headers: their inlines have no debug records, unit names start past them.
 PREFIX = 'include/prefix.pch'
 # Settings by source directory: "dir/" covers its units; a unit key overrides.
@@ -514,6 +517,8 @@ def build_units(ninja, image, owned_sections, retail_names, objdiff_units):
         variables['link_command'] = (f'&& $python -m tools.buildtools.elf_patcher {extern} {order}{literals}{ctors}{sbss}{strip}{text_align}--keep-symbols {keep} --globalize-names {refs_path} '
             f'--keep-local-names {keep_local} {link_input} {link}')
         dependencies += [str(path) for path in sorted(sources - {src})]
+        if Path('disc').is_dir() and unit in ('source/datatbl', 'source/filelib'):
+            dependencies = dependencies + ASSET_TABLES
         ninja.build(obj, rule, str(src), implicit=dependencies, implicit_outputs=[raw] + outputs, variables=variables)
     return commands
 
@@ -985,10 +990,14 @@ def configure(noclean, objdiff, modern, linker_profile=None):
         defaults = ['build/iso.ok'] + [f'build/{basename}.rom.ok' for basename in TARGETS.values()]
         if Path('disc').is_dir():
             # Game data unpacked by tools/assets/assets.py; packing writes a depfile of every editable input.
-            ninja.rule('assets', '$python tools/assets/assets.py pack --depfile $out.d && '
-                       '$python tools/assets/assets.py check && touch $out', description='PACK disc', depfile='$out.d',
-                       deps='gcc', pool='console')
-            ninja.build('build/disc.ok', 'assets', implicit=['config/disc.sha1', *map(str, Path('tools/assets').glob('*.py'))])
+            # Packing also regenerates the DATA.BIN tables the executable links (datatbl, filelib).
+            ninja.rule('assets', f'$python tools/assets/assets.py pack --depfile $out.d --tables {ASSET_INCLUDE} && touch $out',
+                       description='PACK disc', depfile='$out.d', deps='gcc', pool='console', restat=True)
+            ninja.build('build/disc.packed', 'assets', implicit_outputs=ASSET_TABLES,
+                        implicit=[*map(str, Path('tools/assets').glob('*.py'))])
+            # Retail checksums apply only while nothing under disc/ was edited.
+            ninja.rule('disc_check', '$python tools/assets/assets.py check && touch $out', description='CHECK disc')
+            ninja.build('build/disc.ok', 'disc_check', 'build/disc.packed', implicit=['config/disc.sha1'])
             defaults.append('build/disc.ok')
         ninja.default(defaults)
     reports = [report for report, _ in units]

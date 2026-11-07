@@ -37,9 +37,9 @@ def unpack(disc, elf, out):
     copy_tree(disc, out, PASSTHROUGH)
 
 
-def pack(src, out, depfile=None):
+def pack(src, out, depfile=None, tables=None):
     with ProcessPoolExecutor() as pool:
-        archive.pack_data_bin(src, out, pool)
+        archive.pack_data_bin(src, out, pool, tables)
     archive.pack_voice(src, out)
     copy_tree(src, out, PASSTHROUGH)
     if depfile:
@@ -67,11 +67,12 @@ def main():
     parser.add_argument('--out', type=Path, default=Path('build/disc'))
     parser.add_argument('--sums', type=Path, default=Path('config/disc.sha1'))
     parser.add_argument('--depfile', type=Path, help='with pack: write a Ninja depfile listing every input')
+    parser.add_argument('--tables', type=Path, help='with pack: write the executable\'s DATA.BIN tables under this include path')
     args = parser.parse_args()
     if args.command == 'unpack':
         unpack(args.disc, args.elf, args.src)
     elif args.command == 'pack':
-        pack(args.src, args.out, args.depfile)
+        pack(args.src, args.out, args.depfile, args.tables)
     else:
         check(args.out, args.sums)
 
