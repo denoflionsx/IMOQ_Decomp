@@ -164,9 +164,15 @@ by at most 0x7C bytes, while shrinking is unrestricted. When main keeps its reta
 size, the image splices it into the retail ELF, as before. Otherwise the image uses
 the linker's ELF (`build/SLUS_202.67.elf`), and refuses to build if main would run into
 the overlays. A build with the `str0110` subtitles shortened, which moved later data
-by 0x120 bytes, booted and played the New Game cutscene in PCSX2. No `strmsg` subtitle
-appears before the first login to The World, so an edited one has not been seen on
-screen yet.
+by 0x120 bytes, booted and played the New Game cutscene in PCSX2.
+
+The first `strmsg` messages (`strMsg0090`) are Orca's lines after the girl runs past
+on the first login to The World. Reaching them takes minutes of play, so they were
+checked from a savestate taken shortly before: on the retail image, load the state,
+wait a moment (PINE's load returns before the state is in place), and write the
+words in which the edited build's main image differs from retail into RAM. Orca's
+box then showed the edited line. That requires the edit to keep `strmsg`'s layout, so
+later data does not move.
 
 ## Disc layout
 
