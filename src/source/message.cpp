@@ -41,6 +41,11 @@ static inline void SetUVSize(ccSprite* s, int u, int v)
     s->sv = v;
 }
 
+static inline ccChar* MemberOf(int i)
+{
+    return ccPartyManager.memberChar[i];
+}
+
 static inline void SetLayer(ccSprite* s, ccLayer* l)
 {
     s->layer = l;
@@ -787,8 +792,6 @@ ccChatMsg::~ccChatMsg()
     delete window;
 }
 
-#ifdef NON_MATCHING
-
 void ccChatMsg::Disp(int t)
 {
     int hv[4];
@@ -796,7 +799,7 @@ void ccChatMsg::Disp(int t)
     unsigned int df;
 
     sceVu0CopyVector(pos, FZeroVector);
-    window->layer = layer;
+    SetLayer(window, layer);
     df = 0;
     {
         int i;
@@ -830,7 +833,7 @@ void ccChatMsg::Disp(int t)
         for (i = 0; i < 4; i++) {
             col = 1;
             if (df & (col << i)) {
-                if (ccPartyManager.memberChar[0] == chatChar[i]) {
+                if (chatChar[i] == MemberOf(0)) {
                     col = 0x12;
                 }
                 a = 72;
@@ -838,9 +841,9 @@ void ccChatMsg::Disp(int t)
                     a = cf[i] * 72 / 10;
                 }
                 DrawWindow(scope[i][0], scope[i][1], cn[i], col, a);
-                chat[i]->layer = layer;
+                SetLayer(chat[i], layer);
                 SetPosOf(chat[i], scope[i][0], scope[i][1]);
-                chat[i]->SetColor(7);
+                SetColorOf(chat[i], 7);
                 chat[i]->SetAlpha(a * 128 / 72);
                 chat[i]->Disp(data[i], -1, 1.0f, 1.0f);
             }
@@ -848,9 +851,6 @@ void ccChatMsg::Disp(int t)
     }
     window->SendPacket();
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/message", Disp__9ccChatMsgFi);
-#endif
 
 void ccChatMsg::CheckScope()
 {
