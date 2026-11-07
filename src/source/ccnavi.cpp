@@ -187,8 +187,6 @@ static inline int NearLine(int m)
     return abs(naviMapPtr[m].near[0]);
 }
 
-#ifdef NON_MATCHING
-
 int ccNavi::RouteSearchByMap(float* start, float* goal)
 {
     int smp;
@@ -234,7 +232,8 @@ int ccNavi::RouteSearchByMap(float* start, float* goal)
         }
         slp = NearLine(smp);
         glp = NearLine(gmp);
-        temp = SetRouteP2M(route, 0xFE, smp);
+        temp = route;
+        temp = SetRouteP2M(temp, 0xFE, smp);
         if (smp != slp) {
             temp = SetRouteM2M(temp, smp, slp);
         }
@@ -245,7 +244,8 @@ int ccNavi::RouteSearchByMap(float* start, float* goal)
             temp = SetRouteM2M(temp, glp, gmp);
         }
         SetRouteM2P(temp, gmp, 0xFF);
-        SetRouteOptimize(route, start, goal);
+        temp = route;
+        SetRouteOptimize(temp, start, goal);
     }
 set:
     name = naviMapPtr[gmp].name;
@@ -267,9 +267,6 @@ set:
     sceVu0CopyVector(goalPos, goal);
     return result;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/ccnavi", RouteSearchByMap__6ccNaviFPfPf);
-#endif
 
 unsigned char* ccNavi::SetRouteP2M(unsigned char* rt, int start, int goal)
 {
@@ -542,8 +539,6 @@ float ccNavi::CheckMainLineLink(unsigned char* path, int sml, int gml, int sjct,
     return dn;
 }
 
-#ifdef NON_MATCHING
-
 float ccNavi::CheckDistMainLine(int ml, int sjct, int gjct)
 {
     int a;
@@ -573,17 +568,14 @@ float ccNavi::CheckDistMainLine(int ml, int sjct, int gjct)
         }
     }
     asm { sw zero, 0(zero); nop }
-    found : while (b != m[j + a])
-    {
-        sceVu0SubVector(tp, naviMapPtr[m[j + a]].pos, naviMapPtr[m[j + a + 1]].pos);
+found:
+    while (b != m[j + a]) {
+        sceVu0SubVector(tp, naviMapPtr[static_cast<int>(m[j + a])].pos, naviMapPtr[static_cast<int>(m[j + a + 1])].pos);
         dn += sqrtf(sceVu0InnerProduct(tp, tp));
         a++;
     }
     return dn;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/ccnavi", CheckDistMainLine__6ccNaviFiii);
-#endif
 
 unsigned int ccNavi::CheckCommonMainLine(int jct1, int jct2)
 {

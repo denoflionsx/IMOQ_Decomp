@@ -132,6 +132,11 @@ inline void SetColorOf(ccSprite* s, int n)
     s->SetColor(n);
 }
 
+inline int GetParam(ccTscb* t, int i)
+{
+    return t->param[i];
+}
+
 inline void SetParam(ccTscb* t, int i, int v)
 {
     t->param[i] = v;
@@ -143,6 +148,11 @@ inline void SetUVSize(ccSprite* s, int u, int v)
     s->sv = v;
 }
 
+inline void SetDtBgm(ccSaveData* data, int number)
+{
+    data->dtBgm = number;
+}
+
 inline void SetEnableReset(ccGame* g, int v)
 {
     g->enableReset = v;
@@ -152,12 +162,6 @@ inline void SetBgColor(ccSystem* sys, unsigned int color)
 {
     sys->bgColor = color;
     *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
-}
-
-// TODO: recover ccStream state flags in system/libccs.h.
-inline unsigned short StreamState(ccStream* s)
-{
-    return *(unsigned short*)((char*)s + 0x17E);
 }
 
 #ifdef NON_MATCHING
@@ -583,14 +587,12 @@ void Audio_control::Strlist()
     }
 }
 
-#ifdef NON_MATCHING
-
 void Audio_control::StartStream()
 {
     if (PreviewCount == -1 && (ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1 && dtMenu->openReqNum < 0) {
-        if (StrNumList.begin()[listNO] <= ClearFlg) {
+        if (StrNumList[listNO] <= ClearFlg) {
             PreviewCount = 0;
-            scFadeDef->EntryFlash3(30, 1, 1, 0x80000000, 0.0f, 0.0f, 512.0f, 384.0f);
+            scFadeDef->EntryFlash3(30, 1, 1, 0x80000000);
             game->enableReset = 0;
         }
     }
@@ -605,11 +607,6 @@ void Audio_control::StartStream()
         Accesmode = 5;
     }
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/audio", StartStream__13Audio_controlFv);
-#endif
-
-#ifdef NON_MATCHING
 
 void Audio_control::SimplePlayStream(int num)
 {
@@ -620,15 +617,15 @@ void Audio_control::SimplePlayStream(int num)
     bgcol = ccSys->bgColor;
     SetBgColor(ccSys, 0);
     tsmStrm = ccStartThread((void (*)(void*))ccThExecuteStream, 0x21, 0x1000);
-    tsmStrm->param[0] = num;
+    SetParam(tsmStrm, 0, num);
     while ((ccs = ccGetStreamAdrs()) == 0) {
         ccBreathThread(1);
     }
-    while (!(StreamState(ccs) & 8)) {
+    while (!(ccs->state & 8)) {
         ccBreathThread(1);
     }
     for (;;) {
-        if (tsmStrm->param[0] == -1) {
+        if (GetParam(tsmStrm, 0) == -1) {
             break;
         }
         ccBreathThread(1);
@@ -636,9 +633,6 @@ void Audio_control::SimplePlayStream(int num)
     ccDeleteThread(tsmStrm);
     SetBgColor(ccSys, bgcol & 0xFFFFFF);
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/audio", SimplePlayStream__13Audio_controlFi);
-#endif
 
 void Audio_control::Wavelist()
 {
@@ -648,30 +642,30 @@ void Audio_control::Wavelist()
     ChangeWeve();
 }
 
-#ifdef NON_MATCHING
-
 void Audio_control::ChangeWeve()
 {
     int NO;
 
     if (loadFlag == 1) {
-        if (bgmLoad->param[1] == 1) {
+        if (GetParam(bgmLoad, 1) == 1) {
             ccDeleteThread(bgmLoad);
             loadFlag = 0;
-            game->enableReset = 1;
+            SetEnableReset(game, 1);
+            return;
         }
+        return;
     }
-    else if ((ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1 && dtMenu->openReqNum < 0) {
+    if ((ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1 && dtMenu->openReqNum < 0) {
         ccSeOn(4);
-        NO = WaveList.begin()[listNO]->NO;
+        NO = WaveList[listNO]->NO;
         if (NO != NowNum && loadFlag != 1) {
             bgmLoad = ccStartThread(BgmRead, 0x10, 0x800);
-            bgmLoad->param[0] = (int)&Wave[NO];
-            bgmLoad->param[1] = 0;
+            SetParam(bgmLoad, 0, reinterpret_cast<int>(&Wave[NO]));
+            SetParam(bgmLoad, 1, 0);
             SetParam(bgmLoad, 2, NowNum);
             loadFlag = 1;
             NowNum = NO;
-            saveData->dtBgm = NowNum;
+            SetDtBgm(saveData, NowNum);
             game->enableReset = 0;
         }
     }
@@ -680,9 +674,6 @@ void Audio_control::ChangeWeve()
         ccSeOn(7);
     }
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/audio", ChangeWeve__13Audio_controlFv);
-#endif
 
 void Audio_control::TimeAlphaCurDraw(int x, int y, int Modeflg)
 {

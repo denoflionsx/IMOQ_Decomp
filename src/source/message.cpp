@@ -51,6 +51,12 @@ static inline void SetKanjiKt(ccKanji* k, short kt)
     k->kt = kt;
 }
 
+static inline void CopyMessageString(ccMessage* message, int line, const char* source)
+{
+    strcpy(message->msgStr[line], source);
+    message->msg.str[line] = message->msgStr[line];
+}
+
 ccMessage::ccMessage()
 {
     int i;
@@ -305,8 +311,6 @@ void ccMessage::CloseInstant()
     windowStatus = 0;
 }
 
-#ifdef NON_MATCHING
-
 void ccMessage::SetMsg(ccMsgData* m, char* n)
 {
     signed short clm;
@@ -335,8 +339,7 @@ void ccMessage::SetMsg(ccMsgData* m, char* n)
             sf[i] = ccKanjiStrlen(m->str[i]);
             strClm[i] = clm;
             if (sf[i] < 73) {
-                strcpy(msgStr[i], m->str[i]);
-                msg.str[i] = msgStr[i];
+                CopyMessageString(this, i, m->str[i]);
             }
             else {
                 sf[i] = 0;
@@ -347,8 +350,7 @@ void ccMessage::SetMsg(ccMsgData* m, char* n)
             sf[i] = ccKanjiStrlen(name);
             strClm[i] = -1;
             if (sf[i] < 73) {
-                strcpy(msgStr[i], name);
-                msg.str[i] = msgStr[i];
+                CopyMessageString(this, i, name);
             }
             else {
                 sf[i] = 0;
@@ -363,9 +365,6 @@ void ccMessage::SetMsg(ccMsgData* m, char* n)
     }
     cursol = 0;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/message", SetMsg__9ccMessageFP9ccMsgDataPc);
-#endif
 
 void ccMessage::Open(ccMsgData* m, char* n, int grp, int msgnum)
 {

@@ -50,6 +50,10 @@ public:
     {
         return size_;
     }
+    T& operator[](unsigned int n)
+    {
+        return data_[n];
+    }
     T& at(unsigned int n);
     void insert(T* position, unsigned int n, const T& x);
 }; /* size 0xc */
@@ -70,7 +74,7 @@ public:
     }
 };
 
-// vector<T*> only.
+// Four-byte POD and pointer vectors.
 template <class T> class vector : public __vector_imp<T> {
 public:
     ~vector()
@@ -87,6 +91,10 @@ public:
     unsigned int size() const
     {
         return this->size_;
+    }
+    T& operator[](unsigned int n)
+    {
+        return reinterpret_cast<T&>(__vector_pod<unsigned int, allocator<unsigned int> >::operator[](n));
     }
     T& at(unsigned int n)
     {

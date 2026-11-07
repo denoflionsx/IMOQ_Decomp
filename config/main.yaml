@@ -635,7 +635,8 @@ segments:
   - [0x278168, sdata, source/town01]
   - [0x278170, sdata, source/town02]
   - [0x278178, sdata, source/town03]
-  - [0x278180, sdata, source/town04]
+  - {start: 0x278180, type: sdata, name: source/town04, linker_entry: false}
+  - {start: auto, type: o, name: src/source/town04.cpp, section: .sdata, linker_section_order: .sdata}
   - {start: 0x278188, type: sdata, name: source/town05, linker_entry: false}
   - {start: auto, type: o, name: src/source/town05.cpp, section: .sdata, linker_section_order: .sdata}
   - [0x278190, sdata, source/entctrl]
@@ -800,7 +801,8 @@ segments:
   - {start: 0x278880, type: sbss, vram: 0x378ce0, name: source/spc}
   - {start: 0x278880, type: sbss, vram: 0x378d04, name: source/world}
   - {start: 0x278880, type: sbss, vram: 0x378d78, name: source/dungeon}
-  - {start: 0x278880, type: sbss, vram: 0x378da0, name: source/tobj}
+  - {start: 0x278880, type: o, vram: 0x378da0, name: src/source/tobj.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378da0, name: source/tobj, linker_entry: false}
   - {start: 0x278880, type: o, vram: 0x378db0, name: src/source/mpeg.cpp, section: .sbss, linker_section_order: .sbss}
   - {start: 0x278880, type: sbss, vram: 0x378db0, name: source/mpeg, linker_entry: false}
   - {start: 0x278880, type: o, vram: 0x378e0c, name: src/source/desktop.cpp, section: .sbss, linker_section_order: .sbss}
