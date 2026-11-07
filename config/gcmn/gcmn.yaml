@@ -1,4 +1,3 @@
-# Source units, section order, and padding. Edit this file directly.
 name: GCMN.PRG overlay (.hack//Infection USA)
 sha1: b26cf5b88da09ab3cd692965435c1cde182a8fc9
 options:
@@ -15,6 +14,7 @@ options:
   build_path: build
   ld_script_path: build/GCMN.PRG.ld
   symbol_addrs_path: [config/gcmn/gcmn.symbol_addrs.txt, config/main.symbol_addrs.txt, config/undefined_syms.txt]
+  reloc_addrs_path: config/gcmn/gcmn.reloc_addrs.txt
   undefined_funcs_auto_path: build/undefined_funcs_auto_gcmn.txt
   undefined_syms_auto_path: build/undefined_syms_auto_gcmn.txt
   global_vram_start: 0x100000
@@ -66,63 +66,95 @@ segments:
       .text.DrawBG__11EVENTAREA01Fv .text.DrawObj__11EVENTAREA01Fv .text.DrawObj2__11EVENTAREA01Fv .text.DrawFloor__11EVENTAREA01Fv
       .text.Draw__11EVENTAREA01Fv, linker_section_order: .text}
   - {start: 0x1600, type: cpp, name: source/area02, linker_entry: false}
-  - {start: auto, type: o, name: src/source/area02.cpp, section: .text.__ct__11EVENTAREA02Fv .text.__dt__11EVENTAREA02Fv .text.ChangeBlock__11EVENTAREA02Fi .text.DrawLensFlare__11EVENTAREA02Fv .text.DrawBG__11EVENTAREA02Fv .text.DrawObj__11EVENTAREA02Fv .text.DrawObj2__11EVENTAREA02Fv .text.DrawFloor__11EVENTAREA02Fv .text.Draw__11EVENTAREA02Fv, linker_section_order: .text}
-  - [0x2d90, asm, source/area03]
+  - {start: auto, type: o, name: src/source/area02.cpp, section: .text.__ct__11EVENTAREA02Fv .text.__dt__11EVENTAREA02Fv .text.ChangeBlock__11EVENTAREA02Fi .text.DrawLensFlare__11EVENTAREA02Fv
+      .text.DrawBG__11EVENTAREA02Fv .text.DrawObj__11EVENTAREA02Fv .text.DrawObj2__11EVENTAREA02Fv .text.DrawFloor__11EVENTAREA02Fv
+      .text.Draw__11EVENTAREA02Fv, linker_section_order: .text}
+  - {start: 0x2d90, type: cpp, name: source/area03, linker_entry: false}
+  - {start: auto, type: o, name: src/source/area03.cpp, section: .text.__ct__11EVENTAREA03Fv .text.__dt__11EVENTAREA03Fv .text.DrawBG__11EVENTAREA03Fv .text.DrawObj__11EVENTAREA03Fv
+      .text.DrawObj2__11EVENTAREA03Fv .text.DrawFloor__11EVENTAREA03Fv .text.Draw__11EVENTAREA03Fv, linker_section_order: .text}
   - {start: 0x3700, type: cpp, name: source/area04, linker_entry: false}
   - {start: auto, type: o, name: src/source/area04.cpp, section: .text.__ct__11EVENTAREA04Fv .text.__dt__11EVENTAREA04Fv
       .text.DrawBG__11EVENTAREA04Fv .text.DrawObj__11EVENTAREA04Fv .text.DrawObj2__11EVENTAREA04Fv .text.DrawFloor__11EVENTAREA04Fv
       .text.Draw__11EVENTAREA04Fv, linker_section_order: .text}
-  - [0x44c0, asm, source/area05]
+  - {start: 0x44c0, type: cpp, name: source/area05, linker_entry: false}
+  - {start: auto, type: o, name: src/source/area05.cpp, section: .text.__ct__11EVENTAREA05Fv .text.__dt__11EVENTAREA05Fv .text.DrawBG__11EVENTAREA05Fv .text.DrawObj__11EVENTAREA05Fv
+      .text.DrawObj2__11EVENTAREA05Fv .text.DrawFloor__11EVENTAREA05Fv .text.Draw__11EVENTAREA05Fv, linker_section_order: .text}
   - {start: 0x5200, type: cpp, name: source/area07, linker_entry: false}
-  - {start: auto, type: o, name: src/source/area07.cpp, section: .text.__ct__11EVENTAREA07Fv .text.__dt__11EVENTAREA07Fv .text.ChangeBlock__11EVENTAREA07Fi .text.DrawBG__11EVENTAREA07Fv .text.DrawObj__11EVENTAREA07Fv .text.DrawObj2__11EVENTAREA07Fv .text.DrawFloor__11EVENTAREA07Fv .text.Draw__11EVENTAREA07Fv, linker_section_order: .text}
+  - {start: auto, type: o, name: src/source/area07.cpp, section: .text.__ct__11EVENTAREA07Fv .text.__dt__11EVENTAREA07Fv .text.ChangeBlock__11EVENTAREA07Fi .text.DrawBG__11EVENTAREA07Fv
+      .text.DrawObj__11EVENTAREA07Fv .text.DrawObj2__11EVENTAREA07Fv .text.DrawFloor__11EVENTAREA07Fv .text.Draw__11EVENTAREA07Fv, linker_section_order: .text}
   - {start: 0x64e0, type: cpp, name: source/area06, linker_entry: false}
   - {start: auto, type: o, name: src/source/area06.cpp, section: .text.__ct__11EVENTAREA06Fv .text.__dt__11EVENTAREA06Fv
       .text.DrawBG__11EVENTAREA06Fv .text.DrawObj__11EVENTAREA06Fv .text.DrawObj2__11EVENTAREA06Fv .text.DrawFloor__11EVENTAREA06Fv
       .text.Draw__11EVENTAREA06Fv, linker_section_order: .text}
   - [0x71e8, pad, pad_71E8]
   - [0x71f0, asm, source/areab0]
-  - [0x9210, asm, source/areabk0]
+  - {start: 0x9210, type: cpp, name: source/areabk0, linker_entry: false}
+  - {start: auto, type: o, name: src/source/areabk0.cpp, section: .text.SetFloatRockParam__FP9FLOATROCK .text.__ct__11EVENTAREAB8Fv .text.__dt__11EVENTAREAB8Fv .text.DrawBG__11EVENTAREAB8Fv
+      .text.DrawObj__11EVENTAREAB8Fv .text.DrawObj2__11EVENTAREAB8Fv .text.DrawFloor__11EVENTAREAB8Fv .text.Move__11EVENTAREAB8Fv
+      .text.IsMove__11EVENTAREAB8Fv .text.HitDisable__11EVENTAREAB8Fi .text.HitEnable__11EVENTAREAB8Fi .text.Draw__11EVENTAREAB8Fv
+      .text.DrawRock__11EVENTAREAB8Fv, linker_section_order: .text}
   - [0xb4d0, asm, source/book]
   - [0x1a560, asm, source/fellow]
   - {start: 0x1e2f0, type: cpp, name: source/fellow01, linker_entry: false}
-  - {start: auto, type: o, name: src/source/fellow01.cpp, section: .text.ccThFellow01__FPv .text.ccFellow01Start__Fii .text.ccThFellow01Delete__FPv .text.__ct__10ccFellow01Fi, linker_section_order: .text}
+  - {start: auto, type: o, name: src/source/fellow01.cpp, section: .text.ccThFellow01__FPv .text.ccFellow01Start__Fii
+      .text.ccThFellow01Delete__FPv .text.__ct__10ccFellow01Fi, linker_section_order: .text}
   - {start: 0x1e560, type: cpp, name: source/fellow02, linker_entry: false}
-  - {start: auto, type: o, name: src/source/fellow02.cpp, section: .text.ccThFellow02__FPv .text.ccFellow02Start__Fii .text.ccThFellow02Delete__FPv .text.__ct__10ccFellow02Fi, linker_section_order: .text}
+  - {start: auto, type: o, name: src/source/fellow02.cpp, section: .text.ccThFellow02__FPv .text.ccFellow02Start__Fii
+      .text.ccThFellow02Delete__FPv .text.__ct__10ccFellow02Fi, linker_section_order: .text}
   - {start: 0x1e7d0, type: cpp, name: source/fellow03, linker_entry: false}
-  - {start: auto, type: o, name: src/source/fellow03.cpp, section: .text.ccThFellow03__FPv .text.ccFellow03Start__Fii .text.ccThFellow03Delete__FPv .text.__ct__10ccFellow03Fi, linker_section_order: .text}
+  - {start: auto, type: o, name: src/source/fellow03.cpp, section: .text.ccThFellow03__FPv .text.ccFellow03Start__Fii
+      .text.ccThFellow03Delete__FPv .text.__ct__10ccFellow03Fi, linker_section_order: .text}
   - {start: 0x1ea40, type: cpp, name: source/fellow04, linker_entry: false}
-  - {start: auto, type: o, name: src/source/fellow04.cpp, section: .text.ccThFellow04__FPv .text.ccFellow04Start__Fii .text.ccThFellow04Delete__FPv .text.__ct__10ccFellow04Fi, linker_section_order: .text}
+  - {start: auto, type: o, name: src/source/fellow04.cpp, section: .text.ccThFellow04__FPv .text.ccFellow04Start__Fii
+      .text.ccThFellow04Delete__FPv .text.__ct__10ccFellow04Fi, linker_section_order: .text}
   - {start: 0x1ecb0, type: cpp, name: source/fellow05, linker_entry: false}
-  - {start: auto, type: o, name: src/source/fellow05.cpp, section: .text.ccThFellow05__FPv .text.ccFellow05Start__Fii .text.ccThFellow05Delete__FPv .text.__ct__10ccFellow05Fi, linker_section_order: .text}
+  - {start: auto, type: o, name: src/source/fellow05.cpp, section: .text.ccThFellow05__FPv .text.ccFellow05Start__Fii
+      .text.ccThFellow05Delete__FPv .text.__ct__10ccFellow05Fi, linker_section_order: .text}
   - {start: 0x1ef20, type: cpp, name: source/fellow06, linker_entry: false}
-  - {start: auto, type: o, name: src/source/fellow06.cpp, section: .text.ccThFellow06__FPv .text.ccFellow06Start__Fii .text.ccThFellow06Delete__FPv .text.__ct__10ccFellow06Fi, linker_section_order: .text}
+  - {start: auto, type: o, name: src/source/fellow06.cpp, section: .text.ccThFellow06__FPv .text.ccFellow06Start__Fii
+      .text.ccThFellow06Delete__FPv .text.__ct__10ccFellow06Fi, linker_section_order: .text}
   - {start: 0x1f190, type: cpp, name: source/fellow07, linker_entry: false}
-  - {start: auto, type: o, name: src/source/fellow07.cpp, section: .text.ccThFellow07__FPv .text.ccFellow07Start__Fii .text.ccThFellow07Delete__FPv .text.__ct__10ccFellow07Fi, linker_section_order: .text}
+  - {start: auto, type: o, name: src/source/fellow07.cpp, section: .text.ccThFellow07__FPv .text.ccFellow07Start__Fii
+      .text.ccThFellow07Delete__FPv .text.__ct__10ccFellow07Fi, linker_section_order: .text}
   - {start: 0x1f400, type: cpp, name: source/fellow08, linker_entry: false}
-  - {start: auto, type: o, name: src/source/fellow08.cpp, section: .text.ccThFellow08__FPv .text.ccFellow08Start__Fii .text.ccThFellow08Delete__FPv .text.__ct__10ccFellow08Fi, linker_section_order: .text}
+  - {start: auto, type: o, name: src/source/fellow08.cpp, section: .text.ccThFellow08__FPv .text.ccFellow08Start__Fii
+      .text.ccThFellow08Delete__FPv .text.__ct__10ccFellow08Fi, linker_section_order: .text}
   - {start: 0x1f670, type: cpp, name: source/fellow09, linker_entry: false}
-  - {start: auto, type: o, name: src/source/fellow09.cpp, section: .text.ccThFellow09__FPv .text.ccFellow09Start__Fii .text.ccThFellow09Delete__FPv .text.__ct__10ccFellow09Fi, linker_section_order: .text}
+  - {start: auto, type: o, name: src/source/fellow09.cpp, section: .text.ccThFellow09__FPv .text.ccFellow09Start__Fii
+      .text.ccThFellow09Delete__FPv .text.__ct__10ccFellow09Fi, linker_section_order: .text}
   - {start: 0x1f8e0, type: cpp, name: source/fellow10, linker_entry: false}
-  - {start: auto, type: o, name: src/source/fellow10.cpp, section: .text.ccThFellow10__FPv .text.ccFellow10Start__Fii .text.ccThFellow10Delete__FPv .text.__ct__10ccFellow10Fi, linker_section_order: .text}
+  - {start: auto, type: o, name: src/source/fellow10.cpp, section: .text.ccThFellow10__FPv .text.ccFellow10Start__Fii
+      .text.ccThFellow10Delete__FPv .text.__ct__10ccFellow10Fi, linker_section_order: .text}
   - {start: 0x1fb50, type: cpp, name: source/fellow11, linker_entry: false}
-  - {start: auto, type: o, name: src/source/fellow11.cpp, section: .text.ccThFellow11__FPv .text.ccFellow11Start__Fii .text.ccThFellow11Delete__FPv .text.__ct__10ccFellow11Fi, linker_section_order: .text}
+  - {start: auto, type: o, name: src/source/fellow11.cpp, section: .text.ccThFellow11__FPv .text.ccFellow11Start__Fii
+      .text.ccThFellow11Delete__FPv .text.__ct__10ccFellow11Fi, linker_section_order: .text}
   - {start: 0x1fdc0, type: cpp, name: source/fellow12, linker_entry: false}
-  - {start: auto, type: o, name: src/source/fellow12.cpp, section: .text.ccThFellow12__FPv .text.ccFellow12Start__Fii .text.ccThFellow12Delete__FPv .text.__ct__10ccFellow12Fi, linker_section_order: .text}
+  - {start: auto, type: o, name: src/source/fellow12.cpp, section: .text.ccThFellow12__FPv .text.ccFellow12Start__Fii
+      .text.ccThFellow12Delete__FPv .text.__ct__10ccFellow12Fi, linker_section_order: .text}
   - {start: 0x20030, type: cpp, name: source/fellow13, linker_entry: false}
-  - {start: auto, type: o, name: src/source/fellow13.cpp, section: .text.ccThFellow13__FPv .text.ccFellow13Start__Fii .text.ccThFellow13Delete__FPv .text.__ct__10ccFellow13Fi, linker_section_order: .text}
+  - {start: auto, type: o, name: src/source/fellow13.cpp, section: .text.ccThFellow13__FPv .text.ccFellow13Start__Fii
+      .text.ccThFellow13Delete__FPv .text.__ct__10ccFellow13Fi, linker_section_order: .text}
   - {start: 0x202a0, type: cpp, name: source/fellow14, linker_entry: false}
-  - {start: auto, type: o, name: src/source/fellow14.cpp, section: .text.ccThFellow14__FPv .text.ccFellow14Start__Fii .text.ccThFellow14Delete__FPv .text.__ct__10ccFellow14Fi, linker_section_order: .text}
+  - {start: auto, type: o, name: src/source/fellow14.cpp, section: .text.ccThFellow14__FPv .text.ccFellow14Start__Fii
+      .text.ccThFellow14Delete__FPv .text.__ct__10ccFellow14Fi, linker_section_order: .text}
   - {start: 0x20510, type: cpp, name: source/fellow15, linker_entry: false}
-  - {start: auto, type: o, name: src/source/fellow15.cpp, section: .text.ccThFellow15__FPv .text.ccFellow15Start__Fii .text.ccThFellow15Delete__FPv .text.__ct__10ccFellow15Fi, linker_section_order: .text}
+  - {start: auto, type: o, name: src/source/fellow15.cpp, section: .text.ccThFellow15__FPv .text.ccFellow15Start__Fii
+      .text.ccThFellow15Delete__FPv .text.__ct__10ccFellow15Fi, linker_section_order: .text}
   - {start: 0x20790, type: cpp, name: source/fellow16, linker_entry: false}
-  - {start: auto, type: o, name: src/source/fellow16.cpp, section: .text.ccThFellow16__FPv .text.ccFellow16Start__Fii .text.ccThFellow16Delete__FPv .text.__ct__10ccFellow16Fi, linker_section_order: .text}
+  - {start: auto, type: o, name: src/source/fellow16.cpp, section: .text.ccThFellow16__FPv .text.ccFellow16Start__Fii
+      .text.ccThFellow16Delete__FPv .text.__ct__10ccFellow16Fi, linker_section_order: .text}
   - {start: 0x20a00, type: cpp, name: source/fellow17, linker_entry: false}
-  - {start: auto, type: o, name: src/source/fellow17.cpp, section: .text.ccThFellow17__FPv .text.ccFellow17Start__Fii .text.ccThFellow17Delete__FPv .text.__ct__10ccFellow17Fi, linker_section_order: .text}
+  - {start: auto, type: o, name: src/source/fellow17.cpp, section: .text.ccThFellow17__FPv .text.ccFellow17Start__Fii
+      .text.ccThFellow17Delete__FPv .text.__ct__10ccFellow17Fi, linker_section_order: .text}
   - [0x20c70, asm, source/town01]
   - [0x238c0, asm, source/town02]
   - [0x26280, asm, source/town03]
-  - [0x293c0, asm, source/town04]
-  - [0x2b850, asm, source/town05]
+  - {start: 0x293c0, type: cpp, name: source/town04, linker_entry: false}
+  - {start: auto, type: o, name: src/source/town04.cpp, section: .text.__ct__10ROOTTOWN04Fv .text.__dt__10ROOTTOWN04Fv .text.DrawBG__10ROOTTOWN04Fv .text.DrawObj__10ROOTTOWN04Fv
+      .text.DrawObj2__10ROOTTOWN04Fv .text.DrawFloor__10ROOTTOWN04Fv .text.DrawMap__10ROOTTOWN04Fv .text.Draw__10ROOTTOWN04Fv, linker_section_order: .text}
+  - {start: 0x2b850, type: cpp, name: source/town05, linker_entry: false}
+  - {start: auto, type: o, name: src/source/town05.cpp, section: .text.__ct__10ROOTTOWN05Fv .text.__dt__10ROOTTOWN05Fv .text.DrawBG__10ROOTTOWN05Fv .text.DrawObj__10ROOTTOWN05Fv
+      .text.DrawObj2__10ROOTTOWN05Fv .text.DrawFloor__10ROOTTOWN05Fv .text.DrawMap__10ROOTTOWN05Fv .text.Draw__10ROOTTOWN05Fv, linker_section_order: .text}
   - [0x2d710, asm, source/entctrl]
   - [0x32040, asm, source/enemy]
   - [0x373d0, asm, source/enesub]
@@ -171,7 +203,9 @@ segments:
       .text.__ct__8ccEnemyEFP7ccEntry .text.think__8ccEnemyEFv .text.action__8ccEnemyEFv .text.exclusive__8ccEnemyEFv
       .text.note__8ccEnemyEFP9ccAnmNote, linker_section_order: .text}
   - [0x44c94, pad, pad_44C94]
-  - [0x44ca0, asm, source/enemyF]
+  - {start: 0x44ca0, type: cpp, name: source/enemyF, linker_entry: false}
+  - {start: auto, type: o, name: src/source/enemyF.cpp, section: .text.ccEntryEnemyF__FP7ccEntry .text.ccDestEnemyF__FP10ccEntryObj .text.__ct__8ccEnemyFFP7ccEntry .text.think__8ccEnemyFFv
+      .text.action__8ccEnemyFFv .text.exclusive__8ccEnemyFFv .text.note__8ccEnemyFFP9ccAnmNote, linker_section_order: .text}
   - [0x457c0, asm, source/enemyG]
   - {start: 0x48ad0, type: cpp, name: source/enemyH, linker_entry: false}
   - {start: auto, type: o, name: src/source/enemyH.cpp, section: .text.ccEntryEnemyH__FP7ccEntry .text.ccDestEnemyH__FP10ccEntryObj
@@ -188,7 +222,13 @@ segments:
       .text.__ct__8ccEnemyKFP7ccEntry .text.think__8ccEnemyKFv .text.action__8ccEnemyKFv .text.exclusive__8ccEnemyKFv
       .text.note__8ccEnemyKFP9ccAnmNote, linker_section_order: .text}
   - [0x4a92c, pad, pad_4A92C]
-  - [0x4a930, asm, source/enemyL]
+  - {start: 0x4a930, type: cpp, name: source/enemyL, linker_entry: false}
+  - {start: auto, type: o, name: src/source/enemyL.cpp, section: .text.ccEntryEnemyL__FP7ccEntry .text.ccDestEnemyL__FP10ccEntryObj .text.__ct__8ccEnemyLFP7ccEntry .text.think__8ccEnemyLFv
+      .text.action__8ccEnemyLFv .text.moveEL__8ccEnemyLFv .text.moveEL2__8ccEnemyLFv .text.exclusive__8ccEnemyLFv
+      .text.exclELW__8ccEnemyLFv .text.exclELD__8ccEnemyLFv .text.animScale__8ccEnemyLFv .text.animColor__8ccEnemyLFv
+      .text.animTexture__8ccEnemyLFv .text.setLight__8ccEnemyLFv .text.delLight__8ccEnemyLFv .text.setExtendSkill__8ccEnemyLFv
+      .text.initELG__8ccEnemyLFv .text.moveELG__8ccEnemyLFv .text.dispELG__8ccEnemyLFv .text.exclELG__8ccEnemyLFv
+      .text.note__8ccEnemyLFP9ccAnmNote, linker_section_order: .text}
   - {start: 0x4dca0, type: cpp, name: source/enemyP, linker_entry: false}
   - {start: auto, type: o, name: src/source/enemyP.cpp, section: .text.ccEntryEnemyP__FP7ccEntry .text.ccDestEnemyP__FP10ccEntryObj
       .text.__ct__8ccEnemyPFP7ccEntry .text.think__8ccEnemyPFv .text.action__8ccEnemyPFv .text.exclusive__8ccEnemyPFv
@@ -210,7 +250,8 @@ segments:
       .text.exclusive__8ccEnemyUFv .text.note__8ccEnemyUFP9ccAnmNote, linker_section_order: .text}
   - [0x50bac, pad, pad_50BAC]
   - {start: 0x50bb0, type: cpp, name: source/enemyV, linker_entry: false}
-  - {start: auto, type: o, name: src/source/enemyV.cpp, section: .text.ccEntryEnemyV__FP7ccEntry .text.ccDestEnemyV__FP10ccEntryObj .text.__ct__8ccEnemyVFP7ccEntry .text.think__8ccEnemyVFv .text.action__8ccEnemyVFv .text.exclusive__8ccEnemyVFv .text.note__8ccEnemyVFP9ccAnmNote, linker_section_order: .text}
+  - {start: auto, type: o, name: src/source/enemyV.cpp, section: .text.ccEntryEnemyV__FP7ccEntry .text.ccDestEnemyV__FP10ccEntryObj .text.__ct__8ccEnemyVFP7ccEntry .text.think__8ccEnemyVFv
+      .text.action__8ccEnemyVFv .text.exclusive__8ccEnemyVFv .text.note__8ccEnemyVFP9ccAnmNote, linker_section_order: .text}
   - {start: 0x51790, type: cpp, name: source/enemyW, linker_entry: false}
   - {start: auto, type: o, name: src/source/enemyW.cpp, section: .text.ccEntryEnemyW__FP7ccEntry .text.ccDestEnemyW__FP10ccEntryObj
       .text.__ct__8ccEnemyWFP7ccEntry .text.think__8ccEnemyWFv .text.action__8ccEnemyWFv .text.exclusive__8ccEnemyWFv
@@ -236,13 +277,16 @@ segments:
     linker_section_order: .text}
   - [0x55a1c, pad, pad_55A1C]
   - {start: 0x55a20, type: cpp, name: source/gmetc, linker_entry: false}
-  - {start: auto, type: o, name: src/source/gmetc.cpp, section: .text.ctrl__13ccGimRadiatorFv .text.ccEntryGimEtc__FP7ccEntry .text.ccDestGimEtc__FP10ccEntryObj .text.__ct__8ccGimEtcFP7ccEntry .text.main__8ccGimEtcFv .text.ctrlWarning__8ccGimEtcFv .text.setGimRadPos__8ccGimEtcFP9ccSpcChar .text.ctrlGimRadiator__8ccGimEtcFv .text.initFountain__8ccGimEtcFP7ccEntry .text.delLight__8ccGimEtcFv .text.ctrlFountain__8ccGimEtcFv .text.ctrlEntrance__8ccGimEtcFv, linker_section_order: .text}
+  - {start: auto, type: o, name: src/source/gmetc.cpp, section: .text.ctrl__13ccGimRadiatorFv .text.ccEntryGimEtc__FP7ccEntry .text.ccDestGimEtc__FP10ccEntryObj .text.__ct__8ccGimEtcFP7ccEntry
+      .text.main__8ccGimEtcFv .text.ctrlWarning__8ccGimEtcFv .text.setGimRadPos__8ccGimEtcFP9ccSpcChar .text.ctrlGimRadiator__8ccGimEtcFv
+      .text.initFountain__8ccGimEtcFP7ccEntry .text.delLight__8ccGimEtcFv .text.ctrlFountain__8ccGimEtcFv .text.ctrlEntrance__8ccGimEtcFv, linker_section_order: .text}
   - {start: 0x57a20, type: cpp, name: source/gmfood, linker_entry: false}
   - {start: auto, type: o, name: src/source/gmfood.cpp, section: .text.ccEntryGimFood__FP7ccEntry .text.ccDestGimFood__FP10ccEntryObj
       .text.__ct__9ccGimFoodFP7ccEntry .text.actRolling__9ccGimFoodFv .text.main__9ccGimFoodFv, linker_section_order: .text}
   - [0x585e4, pad, pad_585E4]
   - {start: 0x585f0, type: cpp, name: source/gmgate, linker_entry: false}
-  - {start: auto, type: o, name: src/source/gmgate.cpp, section: .text.ccSetChaosGate__Fv .text.ccEntryGimGate__FP7ccEntry .text.ccDestChaosGate__FP10ccEntryObj .text.__ct__8ccChgateFP7ccEntry .text.main__8ccChgateFv .text.gateAnm__8ccChgateFv .text.chaosGateInfluence__FP6ccChar .text.ccGetChgatePosDirc__FPfPf, linker_section_order: .text}
+  - {start: auto, type: o, name: src/source/gmgate.cpp, section: .text.ccSetChaosGate__Fv .text.ccEntryGimGate__FP7ccEntry .text.ccDestChaosGate__FP10ccEntryObj .text.__ct__8ccChgateFP7ccEntry
+      .text.main__8ccChgateFv .text.gateAnm__8ccChgateFv .text.chaosGateInfluence__FP6ccChar .text.ccGetChgatePosDirc__FPfPf, linker_section_order: .text}
   - {start: 0x58e20, type: cpp, name: source/gmidol, linker_entry: false}
   - {start: auto, type: o, name: src/source/gmidol.cpp, section: .text.ccEntryGimIdol__FP7ccEntry .text.ccDestGimIdol__FP10ccEntryObj
       .text.__ct__9ccGimIdolFP7ccEntry .text.main__9ccGimIdolFv, linker_section_order: .text}
@@ -263,13 +307,27 @@ segments:
   - [0x608d4, pad, pad_608D4]
   - [0x608e0, asm, source/bosseff]
   - {start: 0x7ab00, type: cpp, name: source/boss01, linker_entry: false}
-  - {start: auto, type: o, name: src/source/boss01.cpp, section: .text.ccThBoss01Delete__FPv .text.ccThBoss01__FP6ccTscb .text.__ct__8ccBoss01Fv .text.__dt__8ccBoss01Fv .text.Main__8ccBoss01Fv .text.Affect__8ccBoss01Fv .text.Action__8ccBoss01Fv .text.Think__8ccBoss01Fv .text.PreDrawAnm__8ccBoss01Fv .text.DrawCross__8ccBoss01Fv .text.ExecPatternIndex__8ccBoss01FPii .text.IsValidArea__8ccBoss01FPf .text.OnThinkNeutral__8ccBoss01Fv .text.OnThinkDamage__8ccBoss01Fv .text.OnThinkEpitaphNeutral__8ccBoss01Fv .text.OnThinkEpitaphWave__8ccBoss01Fv .text.OnThinkChase__8ccBoss01Fv .text.OnThinkEscape__8ccBoss01Fv .text.OnThinkRandDrive__8ccBoss01Fv .text.OnThinkReturn__8ccBoss01Fv .text.OnThinkWander__8ccBoss01Fv .text.OnThinkDash__8ccBoss01Fv .text.OnCrossAtk__8ccBoss01Fv .text.OnWaveAtk__8ccBoss01Fv .text.OnDataDrainAtk__8ccBoss01Fv .text.OnMagicAtk__8ccBoss01Fv, linker_section_order: .text}
+  - {start: auto, type: o, name: src/source/boss01.cpp, section: .text.ccThBoss01Delete__FPv .text.ccThBoss01__FP6ccTscb .text.__ct__8ccBoss01Fv .text.__dt__8ccBoss01Fv
+      .text.Main__8ccBoss01Fv .text.Affect__8ccBoss01Fv .text.Action__8ccBoss01Fv .text.Think__8ccBoss01Fv
+      .text.PreDrawAnm__8ccBoss01Fv .text.DrawCross__8ccBoss01Fv .text.ExecPatternIndex__8ccBoss01FPii .text.IsValidArea__8ccBoss01FPf
+      .text.OnThinkNeutral__8ccBoss01Fv .text.OnThinkDamage__8ccBoss01Fv .text.OnThinkEpitaphNeutral__8ccBoss01Fv .text.OnThinkEpitaphWave__8ccBoss01Fv
+      .text.OnThinkChase__8ccBoss01Fv .text.OnThinkEscape__8ccBoss01Fv .text.OnThinkRandDrive__8ccBoss01Fv .text.OnThinkReturn__8ccBoss01Fv
+      .text.OnThinkWander__8ccBoss01Fv .text.OnThinkDash__8ccBoss01Fv .text.OnCrossAtk__8ccBoss01Fv .text.OnWaveAtk__8ccBoss01Fv
+      .text.OnDataDrainAtk__8ccBoss01Fv .text.OnMagicAtk__8ccBoss01Fv, linker_section_order: .text}
   - [0x7e670, asm, source/boss02]
   - [0x87d30, asm, source/boss03]
   - [0x912f0, asm, source/boss04]
   - [0x966f0, asm, source/boss05]
   - [0x9dd90, asm, source/boss06]
-  - [0xa22a0, asm, source/boss07]
+  - {start: 0xa22a0, type: cpp, name: source/boss07, linker_entry: false}
+  - {start: auto, type: o, name: src/source/boss07.cpp, section: .text.ccThBoss07Delete__FPv .text.ccThBoss07__FP6ccTscb .text.__ct__8ccBoss07Fv .text.__dt__8ccBoss07Fv
+      .text.ExecPatternIndex__8ccBoss07FPii .text.SetPatternMode__8ccBoss07Fi .text.OnMagicCamera__8ccBoss07FPfPfPfi .text.SetDefMode__8ccBoss07Fi
+      .text.Main__8ccBoss07Fv .text.Affect__8ccBoss07Fv .text.PreDrawAnm__8ccBoss07Fv .text.Think__8ccBoss07Fv
+      .text.OnThinkNeutral__8ccBoss07Fv .text.OnThinkDrain__8ccBoss07Fv .text.OnThinkDead__8ccBoss07Fv .text.OnThinkSacrifice__8ccBoss07Fv
+      .text.OnThinkWave__8ccBoss07Fv .text.OnThinkSkill__8ccBoss07Fv .text.OnThinkDashCenter__8ccBoss07Fv .text.OnThinkMagic__8ccBoss07Fv
+      .text.OnThinkPhantom__8ccBoss07Fv .text.OnThinkDataDrainAtk__8ccBoss07Fv .text.OnThinkSpikeShot__8ccBoss07Fv .text._SpikeShotCB__8ccBoss07FP6ccCharPfi
+      .text.OnThinkWander__8ccBoss07Fv .text.OnThinkTransfer__8ccBoss07Fv .text.OnThinkChase__8ccBoss07Fv .text.OnThinkEscape__8ccBoss07Fv
+      .text.OnThinkReturn__8ccBoss07Fv .text.OnThinkEpitaph__8ccBoss07Fv .text.OnThinkEpitaphWave__8ccBoss07Fv .text.OnThinkPoison__8ccBoss07Fv, linker_section_order: .text}
   - [0xa6110, asm, source/boss08]
   - [0xaad70, asm, source/boss08_b]
   - [0xb1300, asm, source/boss08_c]
@@ -284,7 +342,13 @@ segments:
   - {start: auto, type: o, name: src/source/water.cpp, section: .text.waterUVModifi__FP5ccObj .text.waterUVModifi2__FP5ccObjPff,
     linker_section_order: .text}
   - [0x1020dc, pad, pad_1020DC]
-  - [0x1020e0, asm, source/snow]
+  - {start: 0x1020e0, type: cpp, name: source/snow, linker_entry: false}
+  - {start: auto, type: o, name: src/source/snow.cpp, section: .text.calcPos__FPfPfff .text.calcPos2__FPfPfff .text.calcPos3__FPfPfPfff .text.__ct__9LENSFLAREFP8ccStream
+      .text.__dt__9LENSFLAREFv .text.Draw__9LENSFLAREFP8ccStreamPci .text.__ct__4SNOWFP8ccStreami .text.__ct__4SNOWFP8ccStreamPf
+      .text.__dt__4SNOWFv .text.Move__4SNOWFv .text.Draw__4SNOWFv .text.__ct__5CLOUDFv
+      .text.__dt__5CLOUDFv .text.SetPos__5CLOUDFv .text.Init__5CLOUDFP8ccStreami .text.Move__5CLOUDFv
+      .text.Draw__5CLOUDFv .text.calcLeafPos__FPfPfff .text.__ct__4LEAFFP8ccStreamPf .text.__dt__4LEAFFv
+      .text.Draw__4LEAFFv .text.Move__4LEAFFv, linker_section_order: .text}
   - {start: 0x104be0, type: cpp, name: source/merchan, linker_entry: false}
   - {start: auto, type: o, name: src/source/merchan.cpp, section: .text.ccRegisterMerchant__Fv .text.setMerchant__Fi
       .text.ccSetMerchant__Fi .text.ccEntryRtownMerchant__FP7ccEntry .text.__ct__9ccMerchanFP7ccEntry .text.main__9ccMerchanFv
@@ -292,11 +356,25 @@ segments:
   - [0x105e38, pad, pad_105E38]
   - [0x105e40, asm, source/rtownnpc]
   - {start: 0x108b40, type: cpp, name: source/dog, linker_entry: false}
-  - {start: auto, type: o, name: src/source/dog.cpp, section: .text.ccEntryDog__FP7ccEntry .text.__ct__5ccDogFP7ccEntry .text.main__5ccDogFv .text.move__5ccDogFv .text.ccSetDog__Fv .text.dogAction__FP6ccChar .text.inuCheckNote__FP9ccAnmNote .text.effect__5ccDogFv, linker_section_order: .text}
+  - {start: auto, type: o, name: src/source/dog.cpp, section: .text.ccEntryDog__FP7ccEntry .text.__ct__5ccDogFP7ccEntry .text.main__5ccDogFv .text.move__5ccDogFv
+      .text.ccSetDog__Fv .text.dogAction__FP6ccChar .text.inuCheckNote__FP9ccAnmNote .text.effect__5ccDogFv, linker_section_order: .text}
   - [0x109c60, asm, source/pgbreed]
-  - [0x110080, asm, source/pgrider]
+  - {start: 0x110080, type: cpp, name: source/pgrider, linker_entry: false}
+  - {start: auto, type: o, name: src/source/pgrider.cpp, section: .text.ccThPucciguso__FP6ccTscb .text.ccThPuccigusoDelete__FPv .text.ccPuccigusoStart__Fi .text.ccPuccigusoExit__Fv
+      .text.__ct__11ccPuccigusoFi .text.__dt__11ccPuccigusoFv .text.Main__11ccPuccigusoFv .text.ControlMove__11ccPuccigusoFv
+      .text.PadLeverPower__11ccPuccigusoFf .text.AnimCtrl__11ccPuccigusoFv .text.CollisionTest__11ccPuccigusoFv .text.MapLoopAdjustPos__11ccPuccigusoFv
+      .text.CameraPosCalc__11ccPuccigusoFv .text.CameraPosSet__11ccPuccigusoFv .text.PawSmoke__11ccPuccigusoFfi .text.DrawPG__11ccPuccigusoFv
+      .text.ccPuccigusoCheckNote__FP9ccAnmNote, linker_section_order: .text}
   - {start: 0x1128b0, type: cpp, name: source/ccnavi, linker_entry: false}
-  - {start: auto, type: o, name: src/source/ccnavi.cpp, section: .text.ccSetNaviMap__Fv .text.ccNaviSearchLandmark__Fi .text.ccNaviGetLandmarkPos__FPfi .text.ccNaviSearchNearLandmark__FPf .text.ccNaviSearchNearLandmarkN__FPfi .text.__ct__6ccNaviFv .text.__dt__6ccNaviFv .text.RouteSearchByMap__6ccNaviFPfPf .text.SetRouteP2M__6ccNaviFPUcii .text.SetRouteM2M__6ccNaviFPUcii .text.SetRouteL2L__6ccNaviFPUcii .text.SetRouteM2P__6ccNaviFPUcii .text.SetRouteMainLine__6ccNaviFPUciii .text.SetRouteOptimize__6ccNaviFPUcPfPf .text.SearchRouteMainLineLink__6ccNaviFPUcii .text.CheckMainLineLink__6ccNaviFPUciiiii .text.CheckDistMainLine__6ccNaviFiii .text.CheckCommonMainLine__6ccNaviFii .text.SetRouteMainLineLink__6ccNaviFPUcPUc .text.GetDestination__6ccNaviFPf .text.DispNaviRoute__6ccNaviFi .text.SetDungeonMapInfo__6ccNaviFv .text.PathFindingInDungeon__6ccNaviFPfPf .text.PathFindingInDungeon__6ccNaviFiiii .text.HeuristicType1__6ccNaviFPs .text.ShortPath__6ccNaviFPsii .text.MakeBeaconTbl__6ccNaviFP6ccPathPsii .text.SetBeacon__6ccNaviFP6ccPath .text.LinkInfo__6ccNaviFPsii .text.MinimumLinkDirc__6ccNaviFPsii .text.LinkNum__6ccNaviFPsii .text.CheckBeaconPos__6ccNaviFPfi .text.CheckBeaconPos2D__6ccNaviFPfi .text.SetPathFindingMap__Fv, linker_section_order: .text}
+  - {start: auto, type: o, name: src/source/ccnavi.cpp, section: .text.ccSetNaviMap__Fv .text.ccNaviSearchLandmark__Fi .text.ccNaviGetLandmarkPos__FPfi .text.ccNaviSearchNearLandmark__FPf
+      .text.ccNaviSearchNearLandmarkN__FPfi .text.__ct__6ccNaviFv .text.__dt__6ccNaviFv .text.RouteSearchByMap__6ccNaviFPfPf
+      .text.SetRouteP2M__6ccNaviFPUcii .text.SetRouteM2M__6ccNaviFPUcii .text.SetRouteL2L__6ccNaviFPUcii .text.SetRouteM2P__6ccNaviFPUcii
+      .text.SetRouteMainLine__6ccNaviFPUciii .text.SetRouteOptimize__6ccNaviFPUcPfPf .text.SearchRouteMainLineLink__6ccNaviFPUcii .text.CheckMainLineLink__6ccNaviFPUciiiii
+      .text.CheckDistMainLine__6ccNaviFiii .text.CheckCommonMainLine__6ccNaviFii .text.SetRouteMainLineLink__6ccNaviFPUcPUc .text.GetDestination__6ccNaviFPf
+      .text.DispNaviRoute__6ccNaviFi .text.SetDungeonMapInfo__6ccNaviFv .text.PathFindingInDungeon__6ccNaviFPfPf .text.PathFindingInDungeon__6ccNaviFiiii
+      .text.HeuristicType1__6ccNaviFPs .text.ShortPath__6ccNaviFPsii .text.MakeBeaconTbl__6ccNaviFP6ccPathPsii .text.SetBeacon__6ccNaviFP6ccPath
+      .text.LinkInfo__6ccNaviFPsii .text.MinimumLinkDirc__6ccNaviFPsii .text.LinkNum__6ccNaviFPsii .text.CheckBeaconPos__6ccNaviFPfi
+      .text.CheckBeaconPos2D__6ccNaviFPfi .text.SetPathFindingMap__Fv, linker_section_order: .text}
   - {start: 0x115530, type: cpp, name: source/BreakMirror, linker_entry: false}
   - {start: auto, type: o, name: src/source/BreakMirror.cpp, section: .text.MainMirror__11BreakMirrorFv .text.SetStream__11BreakMirrorFP8ccStreami
       .text.__ct__11BreakMirrorFv .text.__dt__11BreakMirrorFv .text.SetData__11BreakMirrorFv .text.Mbreak__11BreakMirrorFv
@@ -378,17 +456,20 @@ segments:
       .text.Draw__11STATICMODELFv .text.DrawWithOutFog__11STATICMODELFv .text.SetPos__11STATICMODELFPf .text.GetPos__11STATICMODELFPf,
     linker_section_order: .text}
   - [0x1cfcbc, pad, pad_1CFCBC]
-  - [0x1cfcc0, asm, source/tobj]
+  - {start: 0x1cfcc0, type: cpp, name: source/tobj, linker_entry: false}
+  - {start: auto, type: o, name: src/source/tobj.cpp, section: .text.__ct__4TOBJFv .text.__dt__4TOBJFv .text.Init__4TOBJFP8ccStreamPci .text.Draw__4TOBJFv
+      .text.Move__4TOBJFv .text.__ct__4BIRDFv .text.__dt__4BIRDFv .text.Init__4BIRDFP8ccStreamPci
+      .text.SetPos__4BIRDFff .text.Draw__4BIRDFv .text.Move__4BIRDFv, linker_section_order: .text}
   - [0x1d1000, data, source/LvUpPar]
   - [0x1d1290, .data, source/area01]
   - [0x1d1400, .data, source/area02]
-  - [0x1d1600, data, source/area03]
+  - [0x1d1600, .data, source/area03]
   - [0x1d16c0, .data, source/area04]
-  - [0x1d1820, data, source/area05]
+  - [0x1d1820, .data, source/area05]
   - [0x1d1960, .data, source/area07]
   - [0x1d1ae0, .data, source/area06]
   - [0x1d1d80, data, source/areab0]
-  - [0x1d1fc0, data, source/areabk0]
+  - [0x1d1fc0, .data, source/areabk0]
   - [0x1d2070, data, source/book]
   - [0x1d3850, .data, source/fellow01]
   - [0x1d38b0, .data, source/fellow02]
@@ -410,8 +491,8 @@ segments:
   - [0x1d3eb0, data, source/town01]
   - [0x1d43b0, data, source/town02]
   - [0x1d4770, data, source/town03]
-  - [0x1d4ba0, data, source/town04]
-  - [0x1d4e50, data, source/town05]
+  - [0x1d4ba0, .data, source/town04]
+  - [0x1d4e50, .data, source/town05]
   - [0x1d50a0, data, source/entctrl]
   - [0x1d50e0, data, source/enesub]
   - [0x1d51d0, data, source/enelist]
@@ -424,12 +505,12 @@ segments:
   - [0x1ddb90, .data, source/enemyC]
   - [0x1de450, .data, source/enemyD]
   - [0x1df260, .data, source/enemyE]
-  - [0x1dfeb8, data, source/enemyF]
+  - [0x1dfeb8, .data, source/enemyF]
   - [0x1e0a10, data, source/enemyG]
   - [0x1e18d0, .data, source/enemyH]
   - [0x1e2440, .data, source/enemyI]
   - [0x1e2800, .data, source/enemyK]
-  - [0x1e3040, data, source/enemyL]
+  - [0x1e3040, .data, source/enemyL]
   - [0x1e54c0, .data, source/enemyP]
   - [0x1e5c80, .data, source/enemyS]
   - [0x1e66e0, .data, source/enemyT]
@@ -446,7 +527,7 @@ segments:
   - [0x1eb420, data, source/boss04]
   - [0x1eb710, data, source/boss05]
   - [0x1eba70, data, source/boss06]
-  - [0x1ebc20, data, source/boss07]
+  - [0x1ebc20, .data, source/boss07]
   - [0x1ebe30, data, source/boss08]
   - [0x1ebf20, data, source/boss08_b]
   - [0x1ec0f0, data, source/boss08_c]
@@ -457,12 +538,12 @@ segments:
   - [0x1ec520, data, source/kyviaCore]
   - [0x1ec568, data, source/kyviaGomora]
   - [0x1ec770, data, source/effect2]
-  - [0x1ecfe0, data, source/snow]
+  - [0x1ecfe0, .data, source/snow]
   - [0x1ed010, .data, source/merchan]
   - [0x1ed100, data, source/rtownnpc]
   - [0x1ed980, .data, source/dog]
   - [0x1eda30, data, source/pgbreed]
-  - [0x1ee010, data, source/pgrider]
+  - [0x1ee010, .data, source/pgrider]
   - [0x1ee118, .data, source/ccnavi]
   - [0x1ee130, data, source/efftblB]
   - [0x1f1560, data, source/enemytbl]
@@ -491,7 +572,7 @@ segments:
   - [0x253870, data, source/spc]
   - [0x253940, data, source/world]
   - [0x258290, data, source/dungeon]
-  - [0x2964c0, data, source/tobj]
+  - [0x2964c0, .data, source/tobj]
   - [0x2964e0, data, source/BossSkilltbl]
   - [0x297240, data, source/voicetbl]
   - [0x299540, data, source/fetbl]
@@ -501,15 +582,15 @@ segments:
   - [0x2a2220, .rodata, source/area01]
   - [0x2a24ad, pad, pad_2A24AD]
   - [0x2a24b0, .rodata, source/area02]
-  - [0x2a2768, rodata, source/area03]
+  - [0x2a2768, .rodata, source/area03]
   - [0x2a27c8, .rodata, source/area04]
   - [0x2a2953, pad, pad_2A2953]
-  - [0x2a2958, rodata, source/area05]
+  - [0x2a2958, .rodata, source/area05]
   - [0x2a2ab8, .rodata, source/area07]
   - [0x2a2cc8, .rodata, source/area06]
   - [0x2a2f2d, pad, pad_2A2F2D]
   - [0x2a2f30, rodata, source/areab0]
-  - [0x2a3638, rodata, source/areabk0]
+  - [0x2a3638, .rodata, source/areabk0]
   - [0x2a3838, rodata, source/book]
   - [0x2a4828, rodata, source/fellow]
   - [0x2a4928, .rodata, source/fellow01]
@@ -532,8 +613,8 @@ segments:
   - [0x2a5b90, rodata, source/town01]
   - [0x2a6158, rodata, source/town02]
   - [0x2a6648, rodata, source/town03]
-  - [0x2a6c70, rodata, source/town04]
-  - [0x2a7058, rodata, source/town05]
+  - [0x2a6c70, .rodata, source/town04]
+  - [0x2a7058, .rodata, source/town05]
   - [0x2a7360, rodata, source/entctrl]
   - [0x2a73b0, rodata, source/enemy]
   - [0x2a7430, rodata, source/enesub]
@@ -546,12 +627,12 @@ segments:
   - [0x2a7c08, .rodata, source/enemyC]
   - [0x2a7d58, .rodata, source/enemyD]
   - [0x2a7ed8, .rodata, source/enemyE]
-  - [0x2a7fc8, rodata, source/enemyF]
+  - [0x2a7fc8, .rodata, source/enemyF]
   - [0x2a80b8, rodata, source/enemyG]
   - [0x2a83d8, .rodata, source/enemyH]
   - [0x2a8528, .rodata, source/enemyI]
   - [0x2a8598, .rodata, source/enemyK]
-  - [0x2a8668, rodata, source/enemyL]
+  - [0x2a8668, .rodata, source/enemyL]
   - [0x2a8988, .rodata, source/enemyP]
   - [0x2a8a68, .rodata, source/enemyS]
   - [0x2a8bb8, .rodata, source/enemyT]
@@ -581,7 +662,7 @@ segments:
   - [0x2aa948, rodata, source/boss04]
   - [0x2aaab8, rodata, source/boss05]
   - [0x2aac10, rodata, source/boss06]
-  - [0x2aad70, rodata, source/boss07]
+  - [0x2aad70, .rodata, source/boss07]
   - [0x2aae70, rodata, source/boss08]
   - [0x2aaeb0, rodata, source/boss08_b]
   - [0x2aaff8, rodata, source/boss08_c]
@@ -592,12 +673,12 @@ segments:
   - [0x2ab600, rodata, source/kyviaCore]
   - [0x2ab6a8, rodata, source/kyviaGomora]
   - [0x2ab7c0, rodata, source/effect2]
-  - [0x2abe40, rodata, source/snow]
+  - [0x2abe40, .rodata, source/snow]
   - [0x2abf70, .rodata, source/merchan]
   - [0x2ac138, rodata, source/rtownnpc]
   - [0x2ad700, .rodata, source/dog]
   - [0x2ad8c0, rodata, source/pgbreed]
-  - [0x2ae1a0, rodata, source/pgrider]
+  - [0x2ae1a0, .rodata, source/pgrider]
   - [0x2ae358, .rodata, source/ccnavi]
   - [0x2ae360, .rodata, source/BreakMirror]
   - [0x2ae44d, pad, pad_2AE44D]
@@ -625,13 +706,13 @@ segments:
   - [0x2f0348, rodata, source/world]
   - [0x2f5f10, rodata, source/fractal]
   - [0x2f5f50, rodata, source/dungeon]
-  - [0x2f95f8, rodata, source/tobj]
+  - [0x2f95f8, .rodata, source/tobj]
   - [0x2f9650, rodata, source/BossSkilltbl]
   - {start: 0x2f9f80, type: asm, name: source/gamectrl.sinit, linker_section: .init, linker_section_order: .init}
   - {start: 0x2f9fc0, type: asm, name: source/menu.sinit, linker_section: .init, linker_section_order: .init}
   - {start: 0x2fa000, type: asm, name: source/spc.sinit, linker_section: .init, linker_section_order: .init}
   - [0x2fa050, data, static_init]
-  - {start: 0x2fa080, type: bss, vram: 0x6fa880, name: source/areabk0}
+  - {start: 0x2fa080, type: .bss, vram: 0x6fa880, name: source/areabk0}
   - {start: 0x2fa080, type: bss, vram: 0x6fa900, name: source/entctrl}
   - {start: 0x2fa080, type: bss, vram: 0x6faa60, name: source/rtownnpc}
   - {start: 0x2fa080, type: .bss, vram: 0x6faa70, name: source/ccnavi}
@@ -644,5 +725,5 @@ segments:
   - {start: 0x2fa080, type: bss, vram: 0x730330, name: source/spc}
   - {start: 0x2fa080, type: bss, vram: 0x730560, name: source/world}
   - {start: 0x2fa080, type: bss, vram: 0x730590, name: source/dungeon}
-  - {start: 0x2fa080, type: bss, vram: 0x7305a0, name: source/tobj}
+  - {start: 0x2fa080, type: .bss, vram: 0x7305a0, name: source/tobj}
 - [0x2fa080]

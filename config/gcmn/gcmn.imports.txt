@@ -1,0 +1,2 @@
+// voicetbl still references a private fellow14 animation-name literal.
+lit777_6A6000 = 0x006A6000;

@@ -24,22 +24,19 @@ python configure.py
 ninja
 ```
 
-Configuration verifies the inputs, extracts the ELF's main load image, and runs
-Splat. It cleans generated artifacts by default; `--noclean` preserves them.
+Configuration verifies inputs, extracts the ELF's main load image, and runs Splat.
+It cleans generated artifacts by default; `--noclean` and `--objdiff` preserve them.
 Reconfigure after changing layouts, compiler flags, the source-file inventory, or
 assembly includes. Ordinary source and header edits only need Ninja.
 
-MWLD links main and the four overlays in one run, as the retail ELF was linked.
-Configuration writes the layout to `build/link.lcf`; `tools/buildtools/mwld.py`
-reads its companion `link.json`, stages the objects, runs the linker, and extracts
-the load images. MWLD generates the overlay headers from linked boundaries;
-the extracted retail header files serve only as references.
-Outputs are `build/SLUS_202.67.{elf,xMAP}` and a `.rom` and `.map` for each image.
-All five image checksums must report `OK`. The ELF is a link container whose
-overlay sections are empty, as in retail; the `.rom` files are the byte-matching
-load images. The `.map` files combine MWLD's input ranges with the ELF's mangled
-symbols, generated headers, and padding so ROM offsets remain correct. asm-differ
-and `mapfile_parser` do not parse this PS2 xMAP format directly.
+MWLD links main and all overlays together using `build/link.lcf` and `link.json`.
+It derives overlay headers from linked boundaries; extracted retail headers are
+references. Outputs are `build/SLUS_202.67.{elf,xMAP}` and a `.rom` and `.map` per
+image. All five checksums must report `OK`.
+
+The ELF has empty overlay sections, as in retail; the `.rom` files contain the
+matching load images. GNU-style `.map` files combine xMAP input ranges, ELF symbols,
+headers, and padding for correct ROM offsets in asm-differ and `mapfile_parser`.
 
 ## Comparing code
 
@@ -55,9 +52,12 @@ Launch the GUI from the activated environment so it can invoke Ninja.
 
 References in `obj/<target>/` include unfinished code and libraries. Comparison
 objects exclude assembly fallbacks. Use `complete_code` and `complete_units`
-for completed-TU progress; `matched_data` does not establish data ownership or
-cover all game data. Image checksums exclude BSS, whose bounds and symbol
-addresses must also be checked in the map.
+for completed-TU progress. README also counts linked C/C++ functions in partial
+units, using retail function sizes after image verification; fallback functions
+remain excluded. Placeholder compilation can change compiler state, so check
+the combined object's C/C++ when an initial compiler-only comparison differs.
+`matched_data` does not establish data ownership or cover all game data. Image
+checksums exclude BSS; check its bounds and symbol addresses in the map.
 
 Enable an unfinished source attempt:
 
@@ -94,7 +94,7 @@ python tools/diff/diff.py 0x2d90 0x3240 -t gcmn --no-pager
 For JSON output, build first and use `--format json` without `-m` or `-w`.
 For the first differing image byte, run
 `python -m mapfile_parser first_diff -v us-main -e little`.
-`compile_commands.json` supplies approximate Clang editor settings.
+`compile_commands.json` supplies approximate Clang editor settings, including data-only units.
 
 ## Partial units and build objects
 

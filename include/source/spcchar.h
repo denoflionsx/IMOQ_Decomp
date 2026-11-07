@@ -97,7 +97,6 @@ public:
     }
     ~ccFellow();
     void Initialize(char** mtbl);
-    int CheckAction(int actType);
     void Brains();
     void Move();
     void Privately();

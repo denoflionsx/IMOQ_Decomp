@@ -179,6 +179,7 @@ EVENTAREA05::EVENTAREA05()
     }
 }
 #else
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/area05", lit961_5D2140);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/area05", __ct__11EVENTAREA05Fv);
 #endif
 

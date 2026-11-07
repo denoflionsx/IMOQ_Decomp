@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 """Link the main image and overlays in one MWLD run and extract the retail load images."""
 import argparse
-import hashlib
 import json
 import os
 import re
 import shutil
 import subprocess
 from bisect import bisect_left
+from collections import Counter
 from pathlib import Path
 
-from elf_patcher import CROSS, multidef_names, objcopy, read_elf, rename_symbols, restore_multidef, symbols
+from tools.setup import LINKER_HASH, file_matches
+from .elf_patcher import CROSS, objcopy, read_elf, read_symbol_names, rename_symbols, symbols
 
 OVERLAY_SUFFIX = '$overlay$'
 GNU_ONLY = ('.reginfo', '.MIPS.abiflags', '.gnu.attributes')
@@ -37,23 +38,6 @@ def unused_sections(path):
             if s.name in PLACED and s['sh_size'] == 0 and i not in used]
 
 
-def read_misc(path):
-    """Linker fragments: symbol aliases ("real" = safe) and fixed addresses."""
-    aliases, fixed = {}, {}
-    for line in path.read_text().splitlines():
-        m = re.fullmatch(r'PROVIDE\("(.+)" = ([^"]+)\);', line)
-        if m:
-            aliases[m.group(1)] = m.group(2)
-            aliases[m.group(2)] = m.group(1)
-            continue
-        m = re.fullmatch(r'PROVIDE\(([^"\s]+) = (0x[0-9A-Fa-f]+)\);', line)
-        if m:
-            fixed[m.group(1)] = int(m.group(2), 16)
-        elif line.strip() and not re.fullmatch(r'PROVIDE\([^"]+ = "[^"]+"\);', line):
-            raise ValueError(f'{path}: unsupported linker fragment: {line}')
-    return aliases, fixed
-
-
 def read_fixed(path):
     fixed = {}
     for line in path.read_text().splitlines():
@@ -65,50 +49,47 @@ def read_fixed(path):
 
 def stage(manifest, directory):
     objects = manifest['objects']
-    defined, tables, visible = set(), {}, {target: set() for target in manifest['targets']}
+    aliases, fixed, multidefs = {}, {}, {}
+    for target, info in manifest['targets'].items():
+        aliases[target] = {}
+        for safe, real in read_symbol_names(map(Path, info['names'])).items():
+            aliases[target].setdefault(safe, real)
+            aliases[target].setdefault(real, safe)
+        names = set(info['multidefs'])
+        multidefs[target] = names | {safe for safe, real in aliases[target].items() if real in names}
+        for path in info['fixed']:
+            for name, value in read_fixed(Path(path)).items():
+                fixed.setdefault(name, set()).add(value)
+    tables, visible = {}, {target: set() for target in manifest['targets']}
     for obj in objects:
         source, staged = Path(obj['path']), directory / obj['name']
         shutil.copyfile(source, staged)
         if obj['path'].startswith('build/asm/'):
             drop = [*GNU_ONLY, *unused_sections(staged)]
-            objcopy(staged, [argument for name in drop for argument in ('--remove-section', name)])
-        exports, tables[obj['name']] = read_symbols(staged)
-        defined.update(exports)
+            objcopy(staged, [argument for name in drop for argument in ('--remove-section', name)],
+                    multidefs=multidefs[obj['target']])
+        tables[obj['name']] = read_symbols(staged)
+        exports, _ = tables[obj['name']]
         visible[obj['target']].update(exports)
-    aliases, fixed = {}, {}
-    for target, info in manifest['targets'].items():
-        aliases[target], target_fixed = read_misc(Path(info['misc']))
-        for path in info['fixed']:
-            target_fixed |= read_fixed(Path(path))
-        for name, value in target_fixed.items():
-            fixed.setdefault(name, set()).add(value)
-    own = {target: set(names) for target, names in visible.items()}
+    defined = set().union(*visible.values())
+    counts = Counter(name for target, names in visible.items() if target != 'main' for name in names)
+    shared = {name for name, count in counts.items() if count > 1}
     # Overlays share addresses, so an overlay resolves names from itself and main only.
     visible = {target: defined if target == 'main' else names | visible['main'] for target, names in visible.items()}
-    # Like GNU ld's PROVIDE: redirect only references that would otherwise be unresolved.
     unresolved = set()
     for obj in objects:
         names, scope = aliases[obj['target']], visible[obj['target']]
-        undefined = tables[obj['name']] - scope
-        renames = {u: names[u] for u in undefined if names.get(u) in scope}
-        rename_symbols(directory / obj['name'], renames)
-        unresolved.update(undefined - renames.keys() - defined)
-    # MWLD resolves a duplicate inline copy to its first definition in any overlay, while retail
-    # resolves each overlay to its own copy; give such names an overlay suffix.
-    overlays = [target for target in own if target != 'main']
-    shared = {name for name in defined if sum(name in own[target] for target in overlays) > 1}
-    for obj in objects:
-        if obj['target'] == 'main':
-            continue
+        exports, undefined = tables[obj['name']]
+        missing = undefined - scope
+        renames = {name: names[name] for name in missing if names.get(name) in scope}
+        unresolved.update(missing - renames.keys() - defined)
         path = directory / obj['name']
-        exports, undefined = read_symbols(path)
-        local = {name: f'{name}{OVERLAY_SUFFIX}{obj["target"]}' for name in (exports | undefined) & shared}
-        if local:
-            multidef = {local.get(name, name) for name in multidef_names(path.read_bytes())}
-            rename_symbols(path, local)
-            data = bytearray(path.read_bytes())
-            restore_multidef(data, multidef)
-            path.write_bytes(data)
+        # Keep these steps separate: objcopy rejects multiple rename sources with one target.
+        rename_symbols(path, renames)
+        # MWLD otherwise resolves duplicate inline names to the first overlay's copy.
+        if obj['target'] != 'main':
+            current = {renames.get(name, name) for name in exports | undefined}
+            rename_symbols(path, {name: f'{name}{OVERLAY_SUFFIX}{obj["target"]}' for name in current & shared})
     fixed = {name: values for name, values in fixed.items() if name in unresolved}
     conflicts = {name: values for name, values in fixed.items() if len(values) > 1}
     if conflicts:
@@ -117,10 +98,7 @@ def stage(manifest, directory):
 
 
 def write_maps(xmap, elf_path, manifest, out):
-    """Write a GNU-style map for each image so mapfile_parser and asm-differ can locate symbols.
-
-    The xMAP supplies input-section ranges by object; the ELF supplies mangled symbol names.
-    """
+    """Combine xMAP input ranges and ELF symbols into GNU-style maps for the diff tools."""
     owner = {obj['name']: obj for obj in manifest['objects']}
     pattern = re.compile(r'^  ([0-9A-F]{8}) ([0-9A-F]{8}) (\.\w+)\s+.+?\t\((\S+)\)$')
     runs = {target: [] for target in manifest['targets']}
@@ -150,8 +128,9 @@ def write_maps(xmap, elf_path, manifest, out):
         if symbol['st_info']['type'] in ('STT_SECTION', 'STT_FILE') or not isinstance(symbol['st_shndx'], int):
             continue
         target = regions.get(elf.get_section(symbol['st_shndx']).name)
-        if target and not symbol.name.endswith('.NON_MATCHING'):
-            names[target].setdefault(symbol['st_value'], []).append(symbol.name.split(OVERLAY_SUFFIX)[0])
+        name = symbol.name.split(OVERLAY_SUFFIX)[0]
+        if target and not name.endswith('.NON_MATCHING'):
+            names[target].setdefault(symbol['st_value'], []).append(name)
     for target, info in manifest['targets'].items():
         run = sorted(runs[target], key=lambda entry: entry['start'])
         addresses = sorted(names[target])
@@ -184,7 +163,7 @@ def main():
     parser.add_argument('--wibo', required=True)
     parser.add_argument('lcf', type=Path)
     args = parser.parse_args()
-    if hashlib.sha256(Path(args.linker).read_bytes()).hexdigest() != '9d161412e67bb96d3b0c6f75b89eb9ebc2b7601215cbd2565c6cb814c40e2737':
+    if not file_matches(Path(args.linker), LINKER_HASH):
         parser.exit(1, 'MWLD 2.4 checksum mismatch; run tools/setup.py\n')
     manifest = json.loads(args.lcf.with_suffix('.json').read_text())
     out = args.lcf.parent
@@ -193,14 +172,12 @@ def main():
         shutil.rmtree(directory)
     directory.mkdir(parents=True)
     fixed = stage(manifest, directory)
-    # Unresolved cross-image references keep their retail addresses until they are linked by symbol.
     layout = args.lcf.read_text()
     assignments = ''.join(f'\t{name} = 0x{value:X};\n' for name, value in sorted(fixed.items()))
     layout = layout.replace('SECTIONS\n{\n', 'SECTIONS\n{\n' + assignments, 1)
     (directory / 'link.lcf').write_text(layout)
     basename = manifest['targets']['main']['basename']
     elf, xmap = basename + '.elf', basename + '.xMAP'
-    # MWLD 2.4 crashes while dead-stripping this program; the link copies already omit unused functions.
     command = [str(Path(args.wibo).resolve()), str(Path(args.linker).resolve()), '-nostdlib', '-main', 'ENTRYPOINT',
                '-nodead', '-map', '-o', elf, 'link.lcf', *(obj['name'] for obj in manifest['objects'])]
     result = subprocess.run(command, cwd=directory, env=os.environ | {'MWCIncludes': '.'}, capture_output=True, text=True)

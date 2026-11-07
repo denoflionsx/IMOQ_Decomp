@@ -8,13 +8,13 @@ The build reconstructs the main image and four overlays.
 
 The build uses Splat, Ninja, MWCC, mwccgap, and MWLD, with objdiff and asm-differ for code comparisons.
 
-| Image | Verified source bytes | Linked source bytes | Total code bytes | Source matched |
-| --- | ---: | ---: | ---: | ---: |
-| Main | 95,428 | 70,100 | 886,340 | 10.7665% |
-| GCMN | 181,556 | 153,220 | 1,888,136 | 9.6156% |
-| DEMO | 12,976 | 812 | 53,248 | 24.3690% |
-| DESKTOP | 32,704 | 21,132 | 108,672 | 30.0942% |
-| TOPPAGE | 16,300 | 16,300 | 16,300 | 100% |
-| **Total** | **338,964** | **261,564** | **2,952,696** | **11.4798%** |
+| Image | Matched source bytes | Total code bytes | Source matched |
+| --- | ---: | ---: | ---: |
+| Main | 131,776 | 886,340 | 14.8674% |
+| GCMN | 222,740 | 1,888,136 | 11.7968% |
+| DEMO | 28,292 | 53,248 | 53.1325% |
+| DESKTOP | 36,568 | 108,672 | 33.6499% |
+| TOPPAGE | 16,300 | 16,300 | 100% |
+| **Total** | **435,676** | **2,952,696** | **14.7552%** |
 
 Code progress includes libraries and excludes assembly fallbacks; it does not measure data reconstruction.
