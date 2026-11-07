@@ -95,6 +95,7 @@ inline float VecLength(float* v)
     return sqrtf(sceVu0InnerProduct(v, v));
 }
 
+extern "C" void SetModel__5ccObjFP7ccModel(ccObj* o, ccModel* m);
 void ccSeSetParamPC(unsigned int code, ccChar* ch, int type);
 void ccEffPawSmoke(ccChar* ch, float spd);
 
@@ -518,7 +519,206 @@ ccChar* ccEntryRtownPC(ccEntry* ent)
 
     return rtpc;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", __ct__9ccRtownPCFP7ccEntry);
+// The names are ours.
+inline char* RtpcWeapon(int id)
+{
+    id -= 30;
+    return rtpcWeaponName[id];
+}
+
+inline char* TvpcWeapon(int id)
+{
+    id -= 159;
+    return tvpcWeaponName[id];
+}
+
+inline void SetNoteFunc(ccAnm* a, void (*f)(ccAnmNote*))
+{
+    a->funcNoteProcess = f;
+}
+
+static void changeTEX(ccEntry* ent, ccClump* clump);
+static void ccDestRtpc(ccEntryObj* obj);
+static void rtpcCheckNote(ccAnmNote* note);
+void rTownNPCInfluence(ccChar* p);
+
+ccRtownPC::ccRtownPC(ccEntry* ent)
+{
+    int i;
+    char weaponName[64];
+    ccEntryParam* lep;
+    char* posptr;
+    unsigned short deg;
+
+    lep = ent->ep;
+    ccEntryParamCopy(&entParam, lep);
+    sceVu0CopyVector(pos, lep->pos);
+    sceVu0CopyVector(dirc, lep->dirc);
+    sceVu0CopyVector(oldPos, pos);
+    npcNum = lep->param[0];
+    SetBaseParam(ccGetNpcParam(lep->id));
+    sceVu0CopyVector(bodyHit.pos, pos);
+    bodyHit.radius = 35.0f;
+    bodyHit.height = 120.0f;
+    bodyHit.type = 2;
+    bodyHit.mask2 = 0x40000001;
+    ccsc = ent->ccsc;
+    for (i = 0; i < 49; i++) {
+        if (strcmp(ccsc->ccsName, rtpcCcsName[i]) == 0) {
+            ccsType = i;
+            break;
+        }
+    }
+    anmTbl = rtpcAnmTbl[ccsType];
+    clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
+    changeTEX(ent, clump);
+    anm = new ccAnm;
+    anm->ApplyClump(clump, ccsc);
+    anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[2], 0), 0);
+    SetNoteFunc(anm, rtpcCheckNote);
+    weaponR = 0;
+    weaponL = 0;
+    if (ccsType < 32) {
+        switch (ccsType) {
+        case 2:
+            objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
+            objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
+            ccsWeapon = ccStream::GetCCSAdrs(RtpcWeapon(lep->id));
+            strcpy(weaponName, "MDL_");
+            strcat(weaponName, RtpcWeapon(lep->id));
+            weaponL = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
+            SetModel__5ccObjFP7ccModel(objHandL, weaponL);
+            break;
+        case 9:
+        case 10:
+            objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
+            objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
+            ccsWeapon = ccStream::GetCCSAdrs(RtpcWeapon(lep->id));
+            strcpy(weaponName, "MDL_");
+            strcat(weaponName, RtpcWeapon(lep->id));
+            strcat(weaponName, "l");
+            weaponL = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
+            SetModel__5ccObjFP7ccModel(objHandL, weaponL);
+            strcpy(weaponName, "MDL_");
+            strcat(weaponName, RtpcWeapon(lep->id));
+            strcat(weaponName, "r");
+            weaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
+            SetModel__5ccObjFP7ccModel(objHandR, weaponR);
+            break;
+        default:
+            if (lep->id >= 128) {
+                weaponR = 0;
+            }
+            else if (strcmp(RtpcWeapon(lep->id), "") == 0) {
+                weaponR = 0;
+            }
+            else {
+                objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
+                objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
+                ccsWeapon = ccStream::GetCCSAdrs(RtpcWeapon(lep->id));
+                strcpy(weaponName, "MDL_");
+                strcat(weaponName, RtpcWeapon(lep->id));
+                weaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
+                SetModel__5ccObjFP7ccModel(objHandR, weaponR);
+            }
+            break;
+        }
+    }
+    else if (ccsType < 41) {
+        switch (ccsType) {
+        case 39:
+        case 40:
+                objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
+                objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
+                ccsWeapon = ccStream::GetCCSAdrs(TvpcWeapon(lep->id));
+                strcpy(weaponName, "MDL_");
+                strcat(weaponName, TvpcWeapon(lep->id));
+                strcat(weaponName, "l");
+                weaponL = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
+                SetModel__5ccObjFP7ccModel(objHandL, weaponL);
+                strcpy(weaponName, "MDL_");
+                strcat(weaponName, TvpcWeapon(lep->id));
+                strcat(weaponName, "r");
+                weaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
+                SetModel__5ccObjFP7ccModel(objHandR, weaponR);
+            break;
+        default:
+                objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
+                objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
+                ccsWeapon = ccStream::GetCCSAdrs(TvpcWeapon(lep->id));
+                strcpy(weaponName, "MDL_");
+                strcat(weaponName, TvpcWeapon(lep->id));
+                weaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
+                SetModel__5ccObjFP7ccModel(objHandR, weaponR);
+            break;
+        }
+    }
+    else if (ccsType == 48) {
+        objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
+        objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
+        ccsWeapon = ccStream::GetCCSAdrs(RtpcWeapon(lep->id));
+        strcpy(weaponName, "MDL_");
+        strcat(weaponName, RtpcWeapon(lep->id));
+        weaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
+        SetModel__5ccObjFP7ccModel(objHandR, weaponR);
+    }
+    else {
+        weaponR = 0;
+        weaponL = 0;
+    }
+    affectFunc = rTownNPCInfluence;
+    actNum = 3;
+    actProcess = 0;
+    bodyHitFlag = 0;
+    bodyHitCnt = 0;
+    posCnt = 0;
+    changeRouteCnt = 0;
+    changeRouteFlag = 0;
+    walkSpd = 10.5f;
+    chatCnt = 0;
+    shopNum = -1;
+    transrate = 1.0f;
+    evActProcess = 0;
+    if (npcNum >= 0) {
+        posptr = markPosTbl[npcNum];
+        posptr += game->town * 4;
+        for (i = 0; i < 4; i++, posptr++) {
+            markPos[i] = *posptr;
+        }
+        targetNum = markPos[1];
+        targetNumOld = targetNum;
+        targetNumStart = markPos[0];
+        if (targetNum != -1) {
+            thinkType = 0;
+            actNum = 6;
+        }
+        else {
+            actNum = 5;
+            deg = npcNum << 14;
+            pos[0] += 200.0f * sinf(DEG2RAD(deg));
+            pos[1] -= 200.0f * cosf(DEG2RAD(deg));
+            ccNaviGetLandmarkPos(nextPos, markPos[0]);
+            thinkType = 1;
+            chatGp.gpID = markPos[2];
+            chatGp.gpNum = markPos[3];
+            rtpcChatCnt[chatGp.gpID] = 0;
+            if (chatGp.gpNum == 0) {
+                chatMesRandTbl = rtpcChatMes[ccRand() & 3];
+                talkFlagChatPC = 0;
+            }
+        }
+        thinkMode = 0;
+        dirc[2] = ccGetDirc(pos, nextPos);
+    }
+    else {
+        thinkMode = 1;
+        evActNum = 2;
+    }
+    rtpcPtr = this;
+    deleteCmnd(1);
+    destFunc = ccDestRtpc;
+    sceVu0CopyVector(entParam.pos, pos);
+}
 static void changeTEX(ccEntry* ent, ccClump* clump)
 {
     ccStream* ccsc = ent->ccsc;
