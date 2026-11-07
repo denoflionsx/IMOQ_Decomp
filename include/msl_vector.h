@@ -12,8 +12,7 @@ struct _reent {
     __sFILE* _stdout;
     __sFILE* _stderr;
 };
-// An unsized declaration forces full-address loads instead of gp-relative addressing.
-extern "C" _reent* _impure_ptr[];
+extern "C" _reent* _impure_ptr __attribute__((section(".data")));
 extern "C" int fprintf(__sFILE* fp, const char* fmt, ...);
 
 namespace std {
@@ -61,7 +60,7 @@ public:
 template <class T, class Allocator> T& __vector_pod<T, Allocator>::at(unsigned int n)
 {
     if (n >= size_) {
-        fprintf(_impure_ptr[0]->_stderr, "vector::at index out of range");
+        fprintf(_impure_ptr->_stderr, "vector::at index out of range");
         abort();
     }
     return data_[n];
