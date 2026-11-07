@@ -150,17 +150,41 @@ def bind_literals(data, literals):
         if (symbol.name.startswith('@') and index in used and index not in relocated
                 and isinstance(index, int) and sections[index].name == '.rodata' and symbol['st_value'] == 0):
             pooled.setdefault(sections[index].data(), set()).add(index)
+    # bind_placeholders handles literals that only INCLUDE_RODATA defines.
+    placeholders = {symbol.name for _, symbol in symbols(elf) if isinstance(symbol['st_shndx'], int)}
     bound = set()
     for index, (offset, symbol) in enumerate(symbols(elf)):
         if index not in references or symbol['st_shndx'] != 'SHN_UNDEF' or symbol.name not in literals:
             continue
         value = literals[symbol.name]
         matches = pooled.get(value, [])
+        if not matches and symbol.name in placeholders:
+            continue
         if len(matches) != 1:
             raise ValueError(f'{symbol.name}: expected one live compiler literal, found {len(matches)}')
         struct.pack_into('<II', data, offset + 4, 0, len(value))
         data[offset + 12] = (STB_GLOBAL << 4) | 1  # STT_OBJECT; objcopy localizes the alias below.
         struct.pack_into('<H', data, offset + 14, next(iter(matches)))
+        bound.add(symbol.name)
+    return bound
+
+
+def bind_placeholders(data):
+    """Bind undefined references to same-named definitions in the TU.
+
+    mwccgap gives each data placeholder fresh undefined references, even to symbols
+    that another INCLUDE_RODATA placeholder in the same TU defines.
+    """
+    elf = read_elf(data)
+    defined = {symbol.name: symbol for _, symbol in symbols(elf) if symbol.name and isinstance(symbol['st_shndx'], int)}
+    bound = set()
+    for offset, symbol in symbols(elf):
+        target = defined.get(symbol.name)
+        if symbol['st_shndx'] != 'SHN_UNDEF' or target is None:
+            continue
+        struct.pack_into('<II', data, offset + 4, target['st_value'], target['st_size'])
+        data[offset + 12] = (STB_GLOBAL << 4) | 1  # STT_OBJECT; objcopy localizes the alias below.
+        struct.pack_into('<H', data, offset + 14, target['st_shndx'])
         bound.add(symbol.name)
     return bound
 
@@ -329,6 +353,7 @@ def main():
         literals = {name: bytes.fromhex(value) for name, value in
                     (line.split() for line in args.literals.read_text().splitlines())}
     bound = bind_literals(data, literals) if literals else set()
+    bound |= bind_placeholders(data)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_bytes(data)
     arguments = [argument for name in sorted(bound) for argument in ('--localize-symbol', name)]

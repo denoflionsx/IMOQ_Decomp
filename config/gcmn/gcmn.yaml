@@ -207,7 +207,7 @@ segments:
   - [0x19c600, cpp, source/party]
   - [0x19ca24, pad, pad_19CA24]
   - [0x19ca30, asm, source/spc]
-  - [0x1a1360, asm, source/world]
+  - [0x1a1360, cpp, source/world]
   - [0x1ad1a0, cpp, source/field]
   - [0x1aec60, cpp, source/fieldmesh]
   - [0x1b0374, pad, pad_1B0374]
@@ -330,7 +330,7 @@ segments:
   - [0x2512e0, data, source/spcchat]
   - [0x253480, data, source/personal]
   - [0x253870, data, source/spc]
-  - [0x253940, data, source/world]
+  - [0x253940, .data, source/world]
   - [0x258290, data, source/dungeon]
   - [0x2964c0, .data, source/tobj]
   - [0x2964e0, data, source/BossSkilltbl]
@@ -463,7 +463,7 @@ segments:
   - [0x2ef8a0, rodata, source/personal]
   - [0x2efd60, rodata, source/player]
   - [0x2f00c8, rodata, source/spc]
-  - [0x2f0348, rodata, source/world]
+  - [0x2f0348, .rodata, source/world]
   - [0x2f5f10, .rodata, source/fractal]
   - [0x2f5f50, rodata, source/dungeon]
   - [0x2f95f8, .rodata, source/tobj]
@@ -483,7 +483,7 @@ segments:
   - {start: 0x2fa080, type: bss, vram: 0x7302e0, name: source/player}
   - {start: 0x2fa080, type: .bss, vram: 0x730310, name: source/party}
   - {start: 0x2fa080, type: bss, vram: 0x730330, name: source/spc}
-  - {start: 0x2fa080, type: bss, vram: 0x730560, name: source/world}
+  - {start: 0x2fa080, type: .bss, vram: 0x730560, name: source/world}
   - {start: 0x2fa080, type: bss, vram: 0x730590, name: source/dungeon}
   - {start: 0x2fa080, type: .bss, vram: 0x7305a0, name: source/tobj}
 - [0x2fa080]
