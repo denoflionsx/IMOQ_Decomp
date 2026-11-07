@@ -545,7 +545,23 @@ int ccMcard::ReadSys(int portNum, int slot, void* buf, int size, int vol)
     return -0x309;
 }
 
-#ifdef NON_MATCHING
+static inline int McGetDirSync(int portNum, int slot, const char* name, unsigned int mode, int maxent, sceMcTblGetDir* table)
+{
+    int r;
+
+    for (;;) {
+        if (sceMcGetDir(portNum, slot, name, mode, maxent, table) == 0) {
+            while (sceMcSync(1, 0, &r) == 0) {
+                ccBreathThread(1);
+            }
+            break;
+        }
+        while (sceMcSync(1, 0, &r) == 0) {
+            ccBreathThread(1);
+        }
+    }
+    return r;
+}
 
 int ccMcard::CheckPort(int portNum, int slot)
 {
@@ -580,76 +596,70 @@ int ccMcard::CheckPort(int portNum, int slot)
     case 1:
         break;
     }
-getdir:
-    ret = sceMcGetDir(portNum, slot, "/BASLUS-?????DOTHACK", 0, 8, dirTbl);
-    if (ret == 0) {
-        while (sceMcSync(1, 0, &dirNum) == 0) {
-            ccBreathThread(1);
-        }
-    }
-    else {
-        while (sceMcSync(1, 0, &dirNum) == 0) {
-            ccBreathThread(1);
-        }
-        goto getdir;
-    }
+    dirNum = McGetDirSync(portNum, slot, "/BASLUS-?????DOTHACK", 0, 8, dirTbl);
     if (dirNum > 0) {
         entryName = (char*)mcDirName[volumeNum - 1];
         for (i = 0; i < dirNum; i++) {
             if (strcmp((char*)dirTbl[i].EntryName, entryName + 1) == 0) {
                 totalA = 0;
-            chdir:
                 strcpy(openname, mcDirName[volumeNum - 1]);
+            chdir:
                 ret = sceMcChdir(portNum, slot, openname, 0);
-                if (ret != 0) {
+                if (ret == 0) {
+                    while (sceMcSync(1, 0, &result) == 0) {
+                        ccBreathThread(1);
+                    }
+                    if (result < 0) {
+                        switch (result) {
+                        case -2:
+                            return 2;
+                        }
+                        if (result < -10) {
+                            return 0;
+                        }
+                    }
+                files:
+                    ret = sceMcGetDir(portNum, slot, "*", 0, 24, dirTbl);
+                    if (ret == 0) {
+                        while (sceMcSync(1, 0, &result) == 0) {
+                            ccBreathThread(1);
+                        }
+                        total = result;
+                        if (total < 0) {
+                            switch (total) {
+                            case -2:
+                                return 2;
+                            }
+                            if (total < -10) {
+                                return 0;
+                            }
+                        }
+                        for (i = 0; i < total; i++) {
+                            totalA += (dirTbl[i].FileSizeByte + 0x3FF) >> 10;
+                        }
+                        totalB = (total - 1) / 2;
+                        totalC = totalA + totalB + 2;
+                        if (totalC == 0x2AD) {
+                            return -1;
+                        }
+                        if (info->free < 0x2AD - totalC) {
+                            return 3;
+                        }
+                        return -1;
+                    }
+                    else {
+                        while (sceMcSync(1, 0, &result) == 0) {
+                            ccBreathThread(1);
+                        }
+                        goto files;
+                    }
+                }
+                else {
                     while (sceMcSync(1, 0, &result) == 0) {
                         ccBreathThread(1);
                     }
                     goto chdir;
                 }
-                while (sceMcSync(1, 0, &result) == 0) {
-                    ccBreathThread(1);
-                }
-                if (result < 0) {
-                    if (result == -2) {
-                        return 2;
-                    }
-                    if (result < -10) {
-                        return 0;
-                    }
-                }
-            files:
-                ret = sceMcGetDir(portNum, slot, "*", 0, 24, dirTbl);
-                if (ret != 0) {
-                    while (sceMcSync(1, 0, &result) == 0) {
-                        ccBreathThread(1);
-                    }
-                    goto files;
-                }
-                while (sceMcSync(1, 0, &result) == 0) {
-                    ccBreathThread(1);
-                }
-                total = result;
-                if (total < 0) {
-                    if (total == -2) {
-                        return 2;
-                    }
-                    if (total < -10) {
-                        return 0;
-                    }
-                }
-                for (i = 0; i < total; i++) {
-                    totalA += (dirTbl[i].FileSizeByte + 0x3FF) >> 10;
-                }
-                totalB = (total - 1) / 2;
-                totalC = totalA + totalB + 2;
-                if (totalC == 0x2AD) {
-                    return -1;
-                }
-                if (info->free < 0x2AD - totalC) {
-                    return 3;
-                }
-                return -1;
             }
         }
         if (info->free < 0x2AD) {
@@ -668,9 +678,6 @@ getdir:
     }
     return 4;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/mcard", CheckPort__7ccMcardFii);
-#endif
 
 void ccMcard::errorCheck(int, int)
 {
