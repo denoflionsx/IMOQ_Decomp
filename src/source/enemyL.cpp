@@ -7,6 +7,7 @@
 #include "source/calc.h"
 #include "source/enemy.h"
 #include "source/enesub.h"
+#include "source/skillparam.h"
 #include "system/libcc3d.h"
 #include "system/libcc3d_eff.h"
 #include "system/libccs.h"
@@ -772,18 +773,12 @@ void ccEnemyL::delLight()
 }
 
 // Extra skills indexed by elgType (1-3).
-#ifdef NON_MATCHING
 static const int elgSkillTbl[3][8] = {
     { 0xC4, 0xC8, 0xCC, 0xD0, 0x104, 0x108, 0x10C, 0x110 },
     { 0xF4, 0xF8, 0xFC, 0x100, 0xD4, 0xD8, 0xDC, 0xE0 },
     { 0xE4, 0xE8, 0xEC, 0xF0, 0x114, 0x118, 0x11C, 0x120 },
 };
 
-#else
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/enemyL", elgSkillTbl);
-#endif
-
-#ifdef NON_MATCHING
 void ccEnemyL::setExtendSkill()
 {
     ccEnemySkill* lst;
@@ -819,7 +814,7 @@ void ccEnemyL::setExtendSkill()
                     lsid += 193;
                 }
                 lspp = ccGetSkillParam(lsid);
-                if (lsid >= 193 && *(short*)((char*)lspp + 0x30) == 1) {
+                if (lsid >= 193 && lspp->level == 1) {
                     lsid++;
                 }
                 break;
@@ -842,9 +837,6 @@ void ccEnemyL::setExtendSkill()
     }
     SP = 999;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyL", setExtendSkill__8ccEnemyLFv);
-#endif
 
 inline void* DupMem(void* src, int n, int es)
 {
