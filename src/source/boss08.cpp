@@ -129,6 +129,21 @@ inline int TimeUp(int* t)
     return 0;
 }
 
+// A point on the cubic Bezier curve a-b-c-d at time t. The name is ours.
+inline void Bezier3(float* out, float* a, float* b, float* c, float* d, float t)
+{
+    float T = 1.0f - t;
+    float b0 = T * (T * T);
+    float b1 = t * (3.0f * T * T);
+    float b2 = t * (3.0f * T * t);
+    float b3 = t * (t * t);
+
+    out[0] = a[0] * b0 + b[0] * b1 + c[0] * b2 + d[0] * b3;
+    out[1] = a[1] * b0 + b[1] * b1 + c[1] * b2 + d[1] * b3;
+    out[2] = a[2] * b0 + b[2] * b1 + c[2] * b2 + d[2] * b3;
+    out[3] = 1.0f;
+}
+
 class ccJumpData {
 public:
     /* 0x00 */ sceVu0FVECTOR sp;
@@ -281,6 +296,9 @@ void ccEntryCmnd(ccChar* cmnd);
 void startParticleGenerator(ccParticleGenerator* gp);
 extern ccParticleGeneratorParam g_seedShotSmokeGen[];
 extern ccParticleForceFieldParam g_seedShotSmokeFF[];
+int ccBossEffEnergyGrowCreate(float* pos, float* gp, float* vp, float* rp, float* fp, int life, int se);
+void ccBossEffFinalPhotonFlashCreate(float* pos);
+int ccBossEffAutoSamonRingCreate(float* pos, float* rot, float* prm, int n);
 void ccThBoss08b_Main(ccTscb* tscb);
 void ccThBoss08c_Main(ccTscb* tscb);
 
@@ -756,7 +774,79 @@ void ccBoss08::OnThinkSeed()
         }
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", OnThinkFlash__8ccBoss08Fv);
+void ccBoss08::OnThinkFlash()
+{
+    sceVu0FVECTOR gp;
+    sceVu0FVECTOR vp;
+    sceVu0FVECTOR p;
+    sceVu0FVECTOR rp;
+    sceVu0FVECTOR fp;
+    int id;
+    int i;
+    ccChar* ch;
+    sceVu0FVECTOR tposP;
+    ccBoss08Seed* seed;
+
+    switch (actProccess) {
+    case 0:
+        if (stop || condition.hold) {
+            return;
+        }
+        gp[0] = 5.0f;
+        gp[1] = 1.0f;
+        gp[2] = 500.0f;
+        gp[3] = 0.0f;
+        vp[0] = 10.0f;
+        vp[1] = 0.5f;
+        vp[2] = 100.0f;
+        vp[3] = 1.0f;
+        rp[0] = 100.0f;
+        rp[1] = 20.0f;
+        rp[2] = 500.0f;
+        rp[3] = 0.5f;
+        fp[0] = 15.0f;
+        fp[1] = 30.0f;
+        fp[2] = 15.0f;
+        fp[3] = 1.0f;
+        sceVu0CopyVector(p, pos);
+        id = ccBossEffEnergyGrowCreate(p, gp, vp, rp, fp, -1, 139);
+        m_effFlash = ccGetBossEffAdrs(id);
+        LockPlayer(0);
+        m_stageEff = BeginStageEffect(0x64000000, 15, 15, 30000);
+        _BeginBlink(300, 0xFFFFFF);
+        ccDeleteCmnd(this);
+        actProccess++;
+        break;
+    case 1:
+        if (!m_blinkStatus) {
+            m_effFlash->m_bEnabled = 0;
+            UnlockPlayer();
+            EndStageEffect(m_stageEff, 0x64000000, 15);
+            ccBossEffFinalPhotonFlashCreate(pos);
+            scFadeDef->EntryFlash3(30, 15, 15, 0x80E0FFFF);
+            for (i = 0; i < 3; i++) {
+                ch = ccPartyManager.memberChar[i];
+                if (ch) {
+                    sceVu0CopyVector(tposP, ch->posP);
+                    if (ccGetDist(posP, tposP) < 500.0f) {
+                        ch->EntryAffect(this, 1, 0, 0, 0);
+                    }
+                }
+            }
+            EntryCmndTarget();
+            seed = m_seedTbl;
+            for (i = 0; i < 8; i++) {
+                if (!seed->CheckExit()) {
+                    seed->EntryCmndTarget();
+                }
+                seed++;
+            }
+            _ChangeVibeType(0);
+            ChangeAction(0, 1, 4);
+        }
+        break;
+    }
+}
 void ccBoss08::OnThinkPollen()
 {
     sceVu0FVECTOR tpos;
@@ -780,7 +870,53 @@ void ccBoss08::OnThinkPollen()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", OnThinkBodyPress__8ccBoss08Fv);
+void ccBoss08::OnThinkBodyPress()
+{
+    sceVu0FVECTOR tpos;
+    sceVu0FVECTOR offset;
+    sceVu0FMATRIX mat;
+    sceVu0FVECTOR param;
+    sceVu0FVECTOR p1;
+    sceVu0FVECTOR p2;
+
+    ZERO_VECTOR(offset);
+    sceVu0UnitMatrix(mat);
+    sceVu0CopyVector(tpos, targetPos);
+    if (ccCheckTarget(targetChar)) {
+        targetChar->EntryAffect(this, 5, 30000, 0, 0);
+    }
+    switch (actProccess) {
+    case 0:
+        if (anmStatus || anm->frameNow == 0) {
+            _InitPress();
+            moveSpd = 0.0f;
+            ZERO_VECTOR(moveVector);
+            actProccess++;
+        }
+        break;
+    case 1:
+        if (targetDist < 50.0f) {
+            if (ccCheckTarget(targetChar)) {
+                targetChar->EntryAffect(this, 1, 0, 0, 0);
+            }
+            sceVu0CopyVector(pos, tpos);
+            param[0] = 1.0f;
+            param[1] = 0.3f;
+            param[2] = 20.0f;
+            ccBossEffAutoSamonRingCreate(tpos, dirc, param, 203);
+            break;
+        }
+        sceVu0CopyVector(p1, m_prevPressPos);
+        sceVu0CopyVector(p2, tpos);
+        p1[2] += 500.0f;
+        p2[2] += 500.0f;
+        Bezier3(pos, m_prevPressPos, p1, p2, tpos, m_splineTime);
+        ccTransPosW2P(posP, pos);
+        CalcTargetInfo();
+        m_splineTime += 0.03f;
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", OnThinkDie__8ccBoss08Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", OnThinkMagic__8ccBoss08Fv);
 void ccBoss08::_ChangeVibeType(int type)
