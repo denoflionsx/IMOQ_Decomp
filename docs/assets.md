@@ -8,6 +8,7 @@ and checks the formats described here from an extracted disc:
 python tools/assets/extract.py data       # DATA.BIN -> dump/data/<category>/*.CCS
 python tools/assets/extract.py stream     # STREAM/*.BIN -> dump/stream/<archive>/*
 python tools/assets/extract.py textures   # CCS textures -> dump/png/
+python tools/assets/extract.py voice      # character voice lines -> dump/voice/<bank>/*.wav
 python tools/assets/extract.py walk       # parse every extracted CCS file
 ```
 
@@ -54,9 +55,9 @@ A chunk starts with a 16-bit type and a 16-bit tag, usually `0xCCCC`, followed b
 32-bit size in words. `ccStream` reads only the type. `Pcm`, `Frame`, and `Setup`
 chunks in streams use tag `0x0000`.
 
-The size field is wrong for `Texture` and `Model` chunks. Texture size comes from its
-header; models are skipped to the next recognised chunk until their layout is
-decoded. With those exceptions all 1,289 extracted CCS files parse to their end.
+The size field is wrong for `Texture` and `Model` chunks; their extents come from
+their contents. With those two layouts, all 1,289 extracted CCS files parse to their
+end without searching for the next chunk.
 
 A file begins with `Header` (`CCSF` and the file name), `Index`, and `Setup`, then
 setup chunks, then a `Frame` section of per-frame chunks, each frame starting with
@@ -98,11 +99,54 @@ The `Index` chunk lists source file names (3ds Max scenes such as
 `x\dummy\anm\cbu0ski2.max`) and 32-byte object names (`TEX_…`, `OBJ_…`,
 `ANM_…`); object ids in other chunks index the object list.
 
+Most setup chunks have a fixed size, in words:
+
+| Chunk | Words | Contents |
+| --- | ---: | --- |
+| Obj | 4 or 3 | id, parent, model, shadow |
+| Obj2 | 5 | Bone object (3ds Max biped names such as `OBJ_t0 pelvis`) |
+| Material | 4 | id, texture, alpha, UV offset |
+| Clut | 21 or 261 | Five-word header and 16 or 256 colours |
+| ExtObj | 3 | Object, flags, linked object of the same name |
+| Clump | 2 + nodes | id, node count, then object ids of the hierarchy |
+| Hit | variable | id, parent, group count, record count; per group a count and colour, then six floats per record |
+| Bbox | 8 | id, an unknown word, then minimum and maximum corners |
+| DummyPos, DummyPosRot | 4, 7 | id, position, and rotation |
+| Camera, Light, Morpher | 1, 2, 2 | ids and kinds |
+| Eff | variable | Effect emitter parameters |
+
+`Anime` holds an id, a frame count, and a size, then a nested chunk stream with the
+same header: frame markers (`0xFF01`), object keyframes (`0x0101`) and controllers
+(`0x0102`), notes (`0x0108`), and material, camera, light, and morph records. All
+4,091 Anime chunks nest exactly.
+
+### Models
+
+A `Model` chunk holds an id, a float vertex scale, a kind, a primitive count, draw
+flags, an unknown halfword, and four GIF bytes, then its primitives. Positions are
+signed 16-bit triples multiplied by the scale and padded to a word; normals are three
+signed bytes and a flag byte; colours and UVs are four bytes each. The kind's low bit
+does not change the layout:
+
+| Kind | Primitive layout |
+| --- | --- |
+| `0x0` rigid | parent, material, count; positions, normals, colours, UVs |
+| `0x4` skinned | rigid parts (material, count, unknown, parent; positions, normals, UVs), then a skinned part (material, UV count, vertex count; weighted positions with a joint halfword, normals, UVs) when its vertex count is non-zero |
+| `0x8` shadow | vertex count, index count; positions, indices |
+| `0x600` morph target | parent, material, count; positions, normals |
+
+All 32,000 model chunks end at the next chunk. Parts are in their parent's local
+space; `Clump` and the dummy chunks supply the hierarchy and placement.
+
 ### Textures and palettes
 
-A `Texture` chunk holds texture, palette, and blit-group ids, then flags, a GS
-pixel format (`0x13` 8-bit indexed, `0x14` 4-bit indexed), a mip count, base-2
-width and height, a word count, the pixels, and any mip levels. Of 4,306 textures,
+A `Texture` chunk holds texture, palette, and blit-group ids, then the fields of
+`ccTexChunkDesc` (`dungeon.h`): flags, a GS pixel format (`0x13` 8-bit indexed,
+`0x14` 4-bit indexed), a mip count, an alpha-test reference (usually `0x70`), and
+base-2 width and height. Two bytes are always `0xCDCD`, MSVC's uninitialised fill.
+A `ccBuffPos` gives the texture's position in GS memory in 1024-wide framebuffer
+coordinates, such as (896, 0); a word count, the pixels, and any mip levels, each
+with its own position and word count, follow. Of 4,306 textures,
 4,046 are 8-bit and 260 are 4-bit. Rows are stored bottom-up, and 4-bit pixels put
 the first pixel in the low nibble.
 
@@ -115,8 +159,8 @@ uses the PS2 scale, where `0x80` is opaque.
 The `STREAM` archives are sequences of gzip members on sector boundaries, each
 recording its file name (`str0001.tmp`, `title1_st1.tmp`). Each decompresses to a
 CCS file with camera, light, object, and morph animation per frame. Cutscene audio
-is interleaved as `F_Pcm` chunks: 16-bit stereo at about 48 kHz, 30 frames per
-second, in alternating 256-sample channel blocks.
+is interleaved as `F_Pcm` chunks: 16-bit stereo at 48 kHz, 30 frames per second,
+in alternating 256-sample channel blocks.
 
 ## Sound
 
@@ -127,16 +171,23 @@ sequences (`Sequ`, `Midi`). The tags are stored byte-reversed (`IECSdaeH`).
 the first bank.
 
 The voice banks are headerless 16-bit PCM. Character banks (`SPC00`–`SPC17`) are
-mono; `BGM.BIN` is stereo with alternating samples. `spcVoiceData` in `sndlib`
-names the character banks, and `SEWORDS.IRX` streams them.
+mono; `BGM.BIN` is stereo with alternating samples. `SEWORDS.IRX` streams them by
+SPU block transfer, which plays at 48 kHz: `_BgmRaw2SpuMono` copies each 512-byte
+mono block to both channels without resampling. The EE sends it a file name, offset,
+size, mode, and volume.
+
+`spcVoiceData` in `sndlib` names the 18 character banks, and `voiceData` points to
+each character's line table in GCMN's `seWavTbl` (`voiceKiteTbl`, `voiceMiaTbl`, …;
+`voiceDataE` and `…TblE` for English). A table is a list of `{offset, size}` pairs;
+offsets are sector-aligned. The tables describe 6,012 lines, each starting and ending
+in silence, and the last line of each table ends at its bank's end.
 
 ## Open questions
 
-- Model chunk layout and its true size.
-- Voice and BGM sample rates, and how lines are located within a voice bank.
-  `voiceData` holds 18 values such as `0x625A10` whose meaning is unknown.
-- The texture header's flags, blit groups, and second unknown byte.
-- Anime, Clump, Hit, and Eff chunk contents.
+- The texture flags (`0x1`, `0x5`, `0x9`, `0x10`, …) and blit groups.
+- Model draw flags, triangle strip encoding, and UV scale.
+- Anime controller encoding, the Hit record pairs, and Eff parameters.
+- Line tables for the other voice banks (`PARTY`, `INU`, `FOOD`, `SPCTALK`, …).
 
 [imoqReader](https://github.com/CharlesEnding/imoqReader),
 [StudioCCS](https://github.com/NCDyson/StudioCCS), and the

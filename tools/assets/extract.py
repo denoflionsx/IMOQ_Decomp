@@ -4,6 +4,7 @@
   data      DATA/DATA.BIN -> <out>/data/<category>/<name>.CCS (decompressed)
   stream    STREAM/*.BIN  -> <out>/stream/<archive>/<name>
   textures  CCS textures  -> <out>/png/<category>/<file>/<object>.png
+  voice     VOICE*/SPC*.BIN -> <out>/voice/<bank>/<line>.wav (character voice lines)
   walk      check that every extracted CCS file parses chunk by chunk
 
 The DATA.BIN tables are read from the retail executable by symbol, as the
@@ -113,14 +114,37 @@ def texture_end(data, offset):
     return position
 
 
-def next_chunk(data, position):
-    # Model chunk sizes are unreliable as well; resume at the next recognised chunk header.
-    while position + 8 <= len(data):
-        kind, high = struct.unpack_from('<HH', data, position)
-        if high == 0xCCCC and kind in CHUNKS:
-            return position
-        position += 4
-    return len(data)
+def model_end(data, offset):
+    """Model chunk sizes are unreliable; walk the primitives instead.
+
+    Kinds (low bit ignored): 0x0 rigid, 0x4 skinned, 0x8 shadow, 0x600 morph target. A skinned
+    model's parts are rigid except the last, which is skinned when its skinned-vertex count is non-zero.
+    """
+    _, _, kind, primitives = struct.unpack_from('<IfHH', data, offset + 8)
+    position, kind = offset + 28, kind & 0xFFFE
+    for index in range(primitives):
+        if kind == 0x0:  # parent, material, count; positions, normals, colours, UVs
+            count = struct.unpack_from('<I', data, position + 8)[0]
+            position += 12 + pad4(count * 6) + count * 12
+        elif kind == 0x600:  # parent, material, count; positions, normals
+            count = struct.unpack_from('<I', data, position + 8)[0]
+            position += 12 + pad4(count * 6) + count * 4
+        elif kind == 0x8:  # vertex count, index count; positions, indices
+            count, indices = struct.unpack_from('<II', data, position)
+            position += 8 + pad4(count * 6) + indices * 4
+        elif kind == 0x4:
+            _, count, skinned = struct.unpack_from('<III', data, position)
+            if index == primitives - 1 and skinned:  # material, UV count, vertex count; weighted positions, normals, UVs
+                position += 12 + skinned * 12 + count * 4
+            else:  # material, count, unknown, parent; positions, normals, UVs
+                position += 16 + pad4(count * 6) + count * 8
+        else:
+            raise ValueError(f'unknown model kind {kind:#x} at {offset:#x}')
+    return position
+
+
+def pad4(size):
+    return (size + 3) & ~3
 
 
 def chunks(data):
@@ -131,7 +155,7 @@ def chunks(data):
         if kind == 0x0300:
             end = texture_end(data, position)
         elif kind == 0x0800:
-            end = next_chunk(data, position + 8)
+            end = model_end(data, position)
         else:
             end = position + 8 + words * 4
         yield position, kind, words, end
@@ -179,6 +203,47 @@ def export_textures(ccs, directory):
     return count
 
 
+def symbol_value(elf, name):
+    return elf.get_section_by_name('.symtab').get_symbol_by_name(name)[0]['st_value']
+
+
+def symbol_size_at(elf, address):
+    for symbol in elf.get_section_by_name('.symtab').iter_symbols():
+        if symbol['st_value'] == address and symbol['st_info']['type'] == 'STT_OBJECT':
+            return symbol['st_size']
+    raise ValueError(f'no object at {address:#x}')
+
+
+def write_wav(path, samples, rate=48000):
+    header = struct.pack('<4sI4s4sIHHIIHH4sI', b'RIFF', 36 + len(samples), b'WAVE', b'fmt ', 16, 1, 1, rate,
+                         rate * 2, 2, 16, b'data', len(samples))
+    path.write_bytes(header + samples)
+
+
+def extract_voice(disc, elf_path, out):
+    """Character voice lines: sndlib's voiceData points to {offset, size} tables in GCMN's seWavTbl."""
+    gcmn = (disc / 'DATA' / 'GCMN.PRG').read_bytes()
+    count = 0
+    with open(elf_path, 'rb') as file:
+        elf = ELFFile(file)
+        for tables, paths in (('voiceData', 'spcVoiceData'), ('voiceDataE', 'spcVoiceDataE')):
+            names = struct.unpack('<18I', read_address(elf, symbol_value(elf, paths), 72))
+            for table, name in zip(struct.unpack('<18I', read_address(elf, symbol_value(elf, tables), 72)), names):
+                path = read_address(elf, name, 48).split(b'\0')[0].decode().removeprefix('cdrom0:\\').replace('\\', '/')
+                bank = (disc / path).read_bytes()
+                size = symbol_size_at(elf, table)
+                pairs = struct.unpack(f'<{size // 4}I', gcmn[table - 0x400800:table - 0x400800 + size])
+                directory = out / 'voice' / Path(path).stem
+                directory.mkdir(parents=True, exist_ok=True)
+                for index in range(0, len(pairs), 2):
+                    offset, length = pairs[index:index + 2]
+                    if length:
+                        # Streamed by SEWORDS.IRX through SPU block transfer, which plays at 48 kHz.
+                        write_wav(directory / f'{index // 2:03d}.wav', bank[offset:offset + length])
+                        count += 1
+    print(f'{count} lines')
+
+
 def walk(paths):
     clean, kinds, problems = 0, collections.Counter(), []
     for path in paths:
@@ -199,7 +264,7 @@ def walk(paths):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('command', choices=('data', 'stream', 'textures', 'walk'))
+    parser.add_argument('command', choices=('data', 'stream', 'textures', 'voice', 'walk'))
     parser.add_argument('--disc', type=Path, default=Path('dump/disc'), help='extracted disc root')
     parser.add_argument('--elf', type=Path, default=Path('iso/SLUS_202.67'))
     parser.add_argument('--out', type=Path, default=Path('dump'))
@@ -213,6 +278,8 @@ def main():
         total = sum(export_textures(path, args.out / 'png' / path.parent.name / path.stem)
                     for path in sorted((args.out / 'data').glob('*/*.CCS')))
         print(f'{total} textures')
+    elif args.command == 'voice':
+        extract_voice(args.disc, args.elf, args.out)
     else:
         walk(ccs_files)
 
