@@ -90,11 +90,6 @@ EVENTAREA03::EVENTAREA03()
     g = 30;
     b = 30;
     unsigned int fogcolor = r | (g << 8) | (b << 16);
-    // FAKEMATCH: provisional declarations alter MWCC literal ordering.
-    typedef int zzT;
-    struct zzS {
-        int a;
-    };
     cc3d->SetFog(150.0f, 4000.0f, 0.0f, 80.0f, fogcolor);
     SetBgColor(ccSys, fogcolor);
     for (i = 0; i < 50; i++) {
