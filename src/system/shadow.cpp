@@ -474,7 +474,6 @@ void ccShadowPacket::TransShadowTex(int flag)
 #else
 INCLUDE_ASM("asm/main/nonmatchings/system/shadow", TransShadowTex__14ccShadowPacketFi);
 #endif
-#ifdef NON_MATCHING
 void ccShadowPacket::FillShadowBuff(unsigned char alpha)
 {
     fsb_Packet* pk;
@@ -498,52 +497,49 @@ void ccShadowPacket::FillShadowBuff(unsigned char alpha)
     pk->vif0Tag[1] = 0;
     pk->vif0Tag[2] = 0x13000000;
     pk->vif0Tag[3] = 0x51000011;
-    tw = buffTw;
-    th = buffTh;
     w = 1 << buffTw;
     h = 1 << buffTh;
+    tw = buffTw;
+    th = buffTh;
     tbw0 = w < 64 ? 1 : w >> 6;
     tbp0 = buffAdrs;
     pk->f1Tag[1] = 0xEEEEEEEEEEEEEEEE;
     pk->f1Tag[0] = 0x8010 | (0x118B4000UL << 32);
-    pk->frame = (long)(tbp0 >> 5) | ((long)tbw0 << 16);
     pk->framea = 0x4D;
-    pk->zbuf = 0x30000000 | ((long)1 << 32);
     pk->zbufa = 0x4F;
-    pk->xyoffset = 0;
     pk->xyoffseta = 0x19;
-    pk->scissor = ((long)(w - 1) << 16) | ((long)(h - 1) << 48);
-    pk->scissora = 0x41;
-    pk->fba = 0;
     pk->fbaa = 0x4B;
-    pk->texflush = 0;
+    pk->scissora = 0x41;
     pk->texflusha = 0x3F;
-    pk->texa = alpha | 0x8000;
     pk->texaa = 0x3B;
-    pk->tex0 = (long)tbp0 | ((long)tbw0 << 14) | 0x100000 | ((long)tw << 26) | ((long)th << 30) | ((long)4 << 32);
     pk->tex0a = 7;
-    pk->tex1 = 0;
     pk->tex1a = 0x15;
-    pk->test = (alpha << 4) | 0x3000B;
     pk->testa = 0x48;
-    pk->alpha = alphaBlendTbl[0];
     pk->alphaa = 0x43;
-    pk->rgbaq = 0x80808080 | (0x3F800000UL << 32);
     pk->rgbaqa = 1;
+    pk->frame = SCE_GS_SET_FRAME(tbp0 >> 5, tbw0, 0, 0);
+    pk->zbuf = SCE_GS_SET_ZBUF(0, 0x30, 1);
+    pk->xyoffset = SCE_GS_SET_XYOFFSET(0, 0);
+    pk->fba = SCE_GS_SET_FBA(0);
+    pk->scissor = SCE_GS_SET_SCISSOR(0, w - 1, 0, h - 1);
+    pk->texflush = 0;
+    pk->texa = SCE_GS_SET_TEXA(alpha, 1, 0);
+    pk->tex0 = SCE_GS_SET_TEX0(tbp0, tbw0, 1, tw, th, 1, 0, 0, 0, 0, 0, 0);
+    pk->tex1 = SCE_GS_SET_TEX1(0, 0, 0, 0, 0, 0, 0);
+    pk->test = SCE_GS_SET_TEST(1, 5, alpha, 0, 0, 0, 1, 1);
+    pk->alpha = alphaBlendTbl[0];
+    pk->rgbaq = SCE_GS_SET_RGBAQ(0x80, 0x80, 0x80, 0x80, 0x3F800000);
     for (i = 0; i < 1; i++) {
-        pk->sp[i].uv0 = 0;
         pk->sp[i].uv0a = 3;
-        pk->sp[i].xyz0 = 0;
         pk->sp[i].xyz0a = 0xD;
-        pk->sp[i].uv1 = (w << 4) | ((long)(h << 4) << 16);
         pk->sp[i].uv1a = 3;
-        pk->sp[i].xyz1 = (w << 4) | ((long)(h << 4) << 16);
         pk->sp[i].xyz1a = 5;
+        pk->sp[i].xyz0 = SCE_GS_SET_XYZ(0, 0, 0);
+        pk->sp[i].xyz1 = SCE_GS_SET_XYZ(w << 4, h << 4, 0);
+        pk->sp[i].uv0 = SCE_GS_SET_UV(0, 0);
+        pk->sp[i].uv1 = SCE_GS_SET_UV(w << 4, h << 4);
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/shadow", FillShadowBuff__14ccShadowPacketFUc);
-#endif
 
 void ccShadowPacket::SetShadowPacket()
 {
