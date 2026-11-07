@@ -108,6 +108,8 @@ static char* rockname[6] = {
 // Rock occupancy in a 10x10 grid.
 static signed char floatRockPos[10][10];
 
+static void SetFloatRockParam(FLOATROCK* rock);
+
 #ifdef NON_MATCHING
 static void SetFloatRockParam(FLOATROCK* rock)
 {

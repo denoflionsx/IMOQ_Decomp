@@ -65,7 +65,8 @@ segments:
   - {start: auto, type: o, name: src/source/area01.cpp, section: .text.__ct__11EVENTAREA01Fv .text.__dt__11EVENTAREA01Fv
       .text.DrawBG__11EVENTAREA01Fv .text.DrawObj__11EVENTAREA01Fv .text.DrawObj2__11EVENTAREA01Fv .text.DrawFloor__11EVENTAREA01Fv
       .text.Draw__11EVENTAREA01Fv, linker_section_order: .text}
-  - [0x1600, asm, source/area02]
+  - {start: 0x1600, type: cpp, name: source/area02, linker_entry: false}
+  - {start: auto, type: o, name: src/source/area02.cpp, section: .text.__ct__11EVENTAREA02Fv .text.__dt__11EVENTAREA02Fv .text.ChangeBlock__11EVENTAREA02Fi .text.DrawLensFlare__11EVENTAREA02Fv .text.DrawBG__11EVENTAREA02Fv .text.DrawObj__11EVENTAREA02Fv .text.DrawObj2__11EVENTAREA02Fv .text.DrawFloor__11EVENTAREA02Fv .text.Draw__11EVENTAREA02Fv, linker_section_order: .text}
   - [0x2d90, asm, source/area03]
   - {start: 0x3700, type: cpp, name: source/area04, linker_entry: false}
   - {start: auto, type: o, name: src/source/area04.cpp, section: .text.__ct__11EVENTAREA04Fv .text.__dt__11EVENTAREA04Fv
@@ -208,7 +209,8 @@ segments:
       .text.__ct__8ccEnemyUFP7ccEntry .text.think__8ccEnemyUFv .text.action__8ccEnemyUFv .text.moveEU__8ccEnemyUFv
       .text.exclusive__8ccEnemyUFv .text.note__8ccEnemyUFP9ccAnmNote, linker_section_order: .text}
   - [0x50bac, pad, pad_50BAC]
-  - [0x50bb0, asm, source/enemyV]
+  - {start: 0x50bb0, type: cpp, name: source/enemyV, linker_entry: false}
+  - {start: auto, type: o, name: src/source/enemyV.cpp, section: .text.ccEntryEnemyV__FP7ccEntry .text.ccDestEnemyV__FP10ccEntryObj .text.__ct__8ccEnemyVFP7ccEntry .text.think__8ccEnemyVFv .text.action__8ccEnemyVFv .text.exclusive__8ccEnemyVFv .text.note__8ccEnemyVFP9ccAnmNote, linker_section_order: .text}
   - {start: 0x51790, type: cpp, name: source/enemyW, linker_entry: false}
   - {start: auto, type: o, name: src/source/enemyW.cpp, section: .text.ccEntryEnemyW__FP7ccEntry .text.ccDestEnemyW__FP10ccEntryObj
       .text.__ct__8ccEnemyWFP7ccEntry .text.think__8ccEnemyWFv .text.action__8ccEnemyWFv .text.exclusive__8ccEnemyWFv
@@ -233,7 +235,8 @@ segments:
       .text.ccDestMagicCircle__FP10ccEntryObj .text.__ct__13ccMagicCircleFP7ccEntry .text.main__13ccMagicCircleFv,
     linker_section_order: .text}
   - [0x55a1c, pad, pad_55A1C]
-  - [0x55a20, asm, source/gmetc]
+  - {start: 0x55a20, type: cpp, name: source/gmetc, linker_entry: false}
+  - {start: auto, type: o, name: src/source/gmetc.cpp, section: .text.ctrl__13ccGimRadiatorFv .text.ccEntryGimEtc__FP7ccEntry .text.ccDestGimEtc__FP10ccEntryObj .text.__ct__8ccGimEtcFP7ccEntry .text.main__8ccGimEtcFv .text.ctrlWarning__8ccGimEtcFv .text.setGimRadPos__8ccGimEtcFP9ccSpcChar .text.ctrlGimRadiator__8ccGimEtcFv .text.initFountain__8ccGimEtcFP7ccEntry .text.delLight__8ccGimEtcFv .text.ctrlFountain__8ccGimEtcFv .text.ctrlEntrance__8ccGimEtcFv, linker_section_order: .text}
   - {start: 0x57a20, type: cpp, name: source/gmfood, linker_entry: false}
   - {start: auto, type: o, name: src/source/gmfood.cpp, section: .text.ccEntryGimFood__FP7ccEntry .text.ccDestGimFood__FP10ccEntryObj
       .text.__ct__9ccGimFoodFP7ccEntry .text.actRolling__9ccGimFoodFv .text.main__9ccGimFoodFv, linker_section_order: .text}
@@ -259,7 +262,8 @@ segments:
       .text.__ct__9ccBossCamFPfPA4_f .text.CamZRotDeg2Dad__9ccBossCamFss .text.__dt__9ccBossCamFv, linker_section_order: .text}
   - [0x608d4, pad, pad_608D4]
   - [0x608e0, asm, source/bosseff]
-  - [0x7ab00, asm, source/boss01]
+  - {start: 0x7ab00, type: cpp, name: source/boss01, linker_entry: false}
+  - {start: auto, type: o, name: src/source/boss01.cpp, section: .text.ccThBoss01Delete__FPv .text.ccThBoss01__FP6ccTscb .text.__ct__8ccBoss01Fv .text.__dt__8ccBoss01Fv .text.Main__8ccBoss01Fv .text.Affect__8ccBoss01Fv .text.Action__8ccBoss01Fv .text.Think__8ccBoss01Fv .text.PreDrawAnm__8ccBoss01Fv .text.DrawCross__8ccBoss01Fv .text.ExecPatternIndex__8ccBoss01FPii .text.IsValidArea__8ccBoss01FPf .text.OnThinkNeutral__8ccBoss01Fv .text.OnThinkDamage__8ccBoss01Fv .text.OnThinkEpitaphNeutral__8ccBoss01Fv .text.OnThinkEpitaphWave__8ccBoss01Fv .text.OnThinkChase__8ccBoss01Fv .text.OnThinkEscape__8ccBoss01Fv .text.OnThinkRandDrive__8ccBoss01Fv .text.OnThinkReturn__8ccBoss01Fv .text.OnThinkWander__8ccBoss01Fv .text.OnThinkDash__8ccBoss01Fv .text.OnCrossAtk__8ccBoss01Fv .text.OnWaveAtk__8ccBoss01Fv .text.OnDataDrainAtk__8ccBoss01Fv .text.OnMagicAtk__8ccBoss01Fv, linker_section_order: .text}
   - [0x7e670, asm, source/boss02]
   - [0x87d30, asm, source/boss03]
   - [0x912f0, asm, source/boss04]
@@ -287,7 +291,8 @@ segments:
       .text.breederAct__9ccMerchanFv .text.sysopeAct__9ccMerchanFv .text.breederInfluence__FP6ccChar, linker_section_order: .text}
   - [0x105e38, pad, pad_105E38]
   - [0x105e40, asm, source/rtownnpc]
-  - [0x108b40, asm, source/dog]
+  - {start: 0x108b40, type: cpp, name: source/dog, linker_entry: false}
+  - {start: auto, type: o, name: src/source/dog.cpp, section: .text.ccEntryDog__FP7ccEntry .text.__ct__5ccDogFP7ccEntry .text.main__5ccDogFv .text.move__5ccDogFv .text.ccSetDog__Fv .text.dogAction__FP6ccChar .text.inuCheckNote__FP9ccAnmNote .text.effect__5ccDogFv, linker_section_order: .text}
   - [0x109c60, asm, source/pgbreed]
   - [0x110080, asm, source/pgrider]
   - {start: 0x1128b0, type: cpp, name: source/ccnavi, linker_entry: false}
@@ -376,7 +381,7 @@ segments:
   - [0x1cfcc0, asm, source/tobj]
   - [0x1d1000, data, source/LvUpPar]
   - [0x1d1290, .data, source/area01]
-  - [0x1d1400, data, source/area02]
+  - [0x1d1400, .data, source/area02]
   - [0x1d1600, data, source/area03]
   - [0x1d16c0, .data, source/area04]
   - [0x1d1820, data, source/area05]
@@ -429,13 +434,13 @@ segments:
   - [0x1e5c80, .data, source/enemyS]
   - [0x1e66e0, .data, source/enemyT]
   - [0x1e6b30, .data, source/enemyU]
-  - [0x1e8090, data, source/enemyV]
+  - [0x1e8090, .data, source/enemyV]
   - [0x1e9440, .data, source/enemyW]
   - [0x1e9c20, .data, source/enemyz]
-  - [0x1ea740, data, source/gmetc]
+  - [0x1ea740, .data, source/gmetc]
   - [0x1ea760, data, source/boss]
   - [0x1ea840, data, source/bosseff]
-  - [0x1eac30, data, source/boss01]
+  - [0x1eac30, .data, source/boss01]
   - [0x1eae20, data, source/boss02]
   - [0x1eb2a0, data, source/boss03]
   - [0x1eb420, data, source/boss04]
@@ -455,7 +460,7 @@ segments:
   - [0x1ecfe0, data, source/snow]
   - [0x1ed010, .data, source/merchan]
   - [0x1ed100, data, source/rtownnpc]
-  - [0x1ed980, data, source/dog]
+  - [0x1ed980, .data, source/dog]
   - [0x1eda30, data, source/pgbreed]
   - [0x1ee010, data, source/pgrider]
   - [0x1ee118, .data, source/ccnavi]
@@ -495,7 +500,7 @@ segments:
   - [0x2a221d, pad, pad_2A221D]
   - [0x2a2220, .rodata, source/area01]
   - [0x2a24ad, pad, pad_2A24AD]
-  - [0x2a24b0, rodata, source/area02]
+  - [0x2a24b0, .rodata, source/area02]
   - [0x2a2768, rodata, source/area03]
   - [0x2a27c8, .rodata, source/area04]
   - [0x2a2953, pad, pad_2A2953]
@@ -551,14 +556,14 @@ segments:
   - [0x2a8a68, .rodata, source/enemyS]
   - [0x2a8bb8, .rodata, source/enemyT]
   - [0x2a8c28, .rodata, source/enemyU]
-  - [0x2a8e78, rodata, source/enemyV]
+  - [0x2a8e78, .rodata, source/enemyV]
   - [0x2a9028, .rodata, source/enemyW]
   - [0x2a90d8, .rodata, source/enemyz]
   - [0x2a9248, .rodata, source/gmbox]
   - [0x2a94bc, pad, pad_2A94BC]
   - [0x2a94c0, .rodata, source/gmcircle]
   - [0x2a94fd, pad, pad_2A94FD]
-  - [0x2a9500, rodata, source/gmetc]
+  - [0x2a9500, .rodata, source/gmetc]
   - [0x2a9570, .rodata, source/gmfood]
   - [0x2a975a, pad, pad_2A975A]
   - [0x2a9760, .rodata, source/gmgate]
@@ -570,7 +575,7 @@ segments:
   - [0x2a9c20, .rodata, source/bosscam]
   - [0x2a9c4c, pad, pad_2A9C4C]
   - [0x2a9c50, rodata, source/bosseff]
-  - [0x2aa3d0, rodata, source/boss01]
+  - [0x2aa3d0, .rodata, source/boss01]
   - [0x2aa578, rodata, source/boss02]
   - [0x2aa738, rodata, source/boss03]
   - [0x2aa948, rodata, source/boss04]
@@ -590,7 +595,7 @@ segments:
   - [0x2abe40, rodata, source/snow]
   - [0x2abf70, .rodata, source/merchan]
   - [0x2ac138, rodata, source/rtownnpc]
-  - [0x2ad700, rodata, source/dog]
+  - [0x2ad700, .rodata, source/dog]
   - [0x2ad8c0, rodata, source/pgbreed]
   - [0x2ae1a0, rodata, source/pgrider]
   - [0x2ae358, .rodata, source/ccnavi]

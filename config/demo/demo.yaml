@@ -54,26 +54,30 @@ segments:
   - [0x40, pad, pad_40]
   - {start: 0x80, type: cpp, name: source/demo, linker_entry: false}
   - {start: auto, type: o, name: src/source/demo.cpp, section: .text.ccAddRequestFileListDemo__Fv .text.ccThDemoDelete__FPv .text.ccThDemo__FPv, linker_section_order: .text}
-  - [0x3c0, asm, source/DataControl]
+  - {start: 0x3c0, type: cpp, name: source/DataControl, linker_entry: false}
+  - {start: auto, type: o, name: src/source/DataControl.cpp, section: .text.Main__12Data_ControlFv, linker_section_order: .text}
+  - {start: auto, type: o, name: src/source/DataControl.cpp, section: .text.Slot_Select__12Data_ControlFv .text.SlotStateData__12Data_ControlFv .text.Data_Select__12Data_ControlFv .text.LoadData__12Data_ControlFv .text.DispButton__12Data_ControlFii .text.TimeAlphaCurDraw__12Data_ControlFiii .text.InfoMessage__12Data_ControlFib .text.YesNoDialogue__12Data_ControlFib .text.WriteDataList__12Data_ControlFv .text.SetLoadPar__12Data_ControlFP14ccSaveDataInfoi .text.Init__12Data_ControlFv .text.__ct__7ccKanjiFv_403600 .text.Delete__12Data_ControlFv .text.CurRepeat__12Data_ControlFUi .text.Main_Control__16DataLoad_ControlFv .text.__ct__16DataLoad_ControlFv .text.__dt__16DataLoad_ControlFv .text.Main_Control__20NextDataLoad_ControlFv .text.__ct__20NextDataLoad_ControlFv .text.__dt__20NextDataLoad_ControlFv .text.Main_Control__15BootMem_ControlFv .text.BootCheck__15BootMem_ControlFv .text.Init__15BootMem_ControlFv .text.Delete__15BootMem_ControlFv .text.__ct__15BootMem_ControlFv .text.__dt__15BootMem_ControlFv, linker_section_order: .text}
   - [0x3bb0, asm, source/opening]
   - [0x95f0, asm, source/mpeg]
   - [0xd400, .data, source/demo]
   - [0xd480, data, source/chartbl]
-  - [0xdb00, data, source/DataControl]
+  - [0xdb00, .data, source/DataControl]
   - [0xdb40, data, source/opening]
   - [0xdb90, data, source/mpeg]
   - [0xdc00, .rodata, source/demo]
   - [0xded0, rodata, source/chartbl]
-  - [0xe0a8, rodata, source/DataControl]
+  - [0xe0a8, .rodata, source/DataControl]
   - [0xe430, rodata, source/opening]
   - [0xedb0, rodata, source/mpeg]
   - {start: 0xee00, type: asm, name: source/demo.sinit, linker_section: .init, linker_section_order: .init,
     linker_entry: false}
   - {start: auto, type: o, name: src/source/demo.cpp, section: .init, linker_section_order: .init}
-  - {start: 0xeeb0, type: asm, name: source/DataControl.sinit, linker_section: .init, linker_section_order: .init}
+  - {start: 0xeeb0, type: asm, name: source/DataControl.sinit, linker_section: .init, linker_section_order: .init,
+    linker_entry: false}
+  - {start: auto, type: o, name: src/source/DataControl.cpp, section: .init, linker_section_order: .init}
   - {start: 0xef60, type: asm, name: source/opening.sinit, linker_section: .init, linker_section_order: .init}
   - [0xf010, data, static_init]
   - {start: 0xf080, type: .bss, vram: 0x40f880, name: source/demo}
-  - {start: 0xf080, type: bss, vram: 0x40f8a0, name: source/DataControl}
+  - {start: 0xf080, type: .bss, vram: 0x40f8a0, name: source/DataControl}
   - {start: 0xf080, type: bss, vram: 0x40fb50, name: source/mpeg}
 - [0xf080]
