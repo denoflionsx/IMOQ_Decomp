@@ -45,21 +45,42 @@ To edit models in Blender, export a CCS folder to glTF:
 python tools/assets/assets.py blender disc/DATA/DATA.BIN/field/FIELD_K.CCS
 ```
 
-This writes `<folder>/blender/<file>.gltf` with one mesh per rigid model, named after
-its `models/*.json`, placed at its object's rest pose, with materials named
-`m<material id>_<name>` that use the folder's texture PNGs. Import it into Blender,
-edit, and export glTF over the same file, keeping mesh and material names and
-including vertex colours. Packing then rebuilds each model whose triangles changed
-(`tools/assets/gltf.py`): positions snap to the model's 16-bit grid, normals to
-length 64, colours and UVs to their stored precision, and triangles are restripped.
-Models whose positions, colours (within Blender's 8-bit sRGB rounding), and UVs are
-unchanged keep their exact JSON, so an untouched export still rebuilds the retail
-files; normals are not compared, because Blender recomputes them where faces meet.
-Blender 4.2 exports the mesh's colours as `COLOR_1` without alpha (beside a white
+This writes `<folder>/blender/<file>.gltf` with one mesh per model, named after its
+`models/*.json`, with materials named `m<material id>_<name>` that use the folder's
+texture PNGs. Import it into Blender, edit, and export glTF over the same file,
+keeping mesh, material, and bone names, and including vertex colours, shape keys,
+and skinning (the defaults). Packing then rebuilds each model whose triangles
+changed (`tools/assets/gltf.py`): positions snap to the model's 16-bit grid, normals
+to length 64, colours and UVs to their stored precision, and triangles are
+restripped. Unchanged models keep their exact JSON, so an untouched export still
+rebuilds the retail files.
+
+| Model kind | In Blender |
+| --- | --- |
+| rigid | a mesh at its object's rest pose |
+| morph target | a shape key of the rigid model it deforms (same materials, vertex counts, and strip flags), named after its JSON |
+| shadow | a mesh with the material `shadow`, at the object that uses it |
+| skinned | a mesh skinned to an armature built from the clump in its rest pose |
+
+Rest poses are frame 0 of the first animation driving each node. A skinned model's
+rigid parts follow one bone each and get their own material, `m<id>p<part>_<name>`,
+so Blender keeps them apart; the skinned part uses `m<id>_<name>` and up to two
+weights per vertex. The importer reads world positions through the exported skin
+and converts them back to bone-local positions with the file's own pose, so bone
+edits are ignored. Blender bones cannot mirror, so mirrored nodes (such as
+`FIELD_K`'s right stone hand) are exported with their X axis flipped. Morph targets
+whose rigid model is in another file (Kite's face shapes in `STR8000E` deform the
+head in his character file) stay JSON only.
+
+Untouched exports from Blender 4.2 rebuild no models in the sampled folders, and an
+export and import without Blender rebuilds none in all 1,189 CCS folders. Comparisons
+allow for what Blender changes: colours within its 8-bit sRGB rounding, normals not
+compared (it recomputes them where faces meet), and posed positions within a grid
+step. Blender exports the mesh's colours as `COLOR_1` without alpha (beside a white
 `COLOR_0`), so the importer uses the last non-white colour set and keeps each
-vertex's original alpha. glTF is Y-up in metres; 1 game unit is 1 cm, and
-the game's Z axis is glTF's Y. Skinned, shadow, and morph-target models are not
-exported yet.
+vertex's original alpha. Vertices that coincide in a base model but part in a
+shape key (closed lips, say) are told apart by their original positions. glTF is
+Y-up in metres; 1 game unit is 1 cm, and the game's Z axis is glTF's Y.
 
 Textures are indexed PNGs whose palettes are the texture's CLUT, so edits must keep
 the image indexed. Palette alpha is the PS2 range (0x80 opaque) rescaled to 0–255.
@@ -81,7 +102,8 @@ those models' positions, colours, or UVs left the screen unchanged. The first 3D
 after New Game is the `str0001` cutscene, whose models are in
 `STREAM/STR1.BIN/str0001e.tmp`. Scaling its egg meshes (`MDL_ngon01`, `MDL_ngon02`)
 by 1.6 in Blender and rebuilding showed the larger egg in PCSX2 with the
-tendrils unchanged.
+tendrils unchanged. Scaling the tendrils (`MDL_ribbon_a00` to `d00` and their 164 shape
+keys) by 2.5 showed wider tendrils, still animating.
 
 `tools/assets/pcsx2.ps1` drives PCSX2 for such tests without window focus, which
 keyboard input needs. With PINE enabled, it installs a hook through PINE at
