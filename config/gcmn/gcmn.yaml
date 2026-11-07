@@ -318,7 +318,8 @@ segments:
   - [0x222f20, data, source/itemtbl]
   - {start: 0x225210, type: data, name: source/seWavTbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/seWavTbl.cpp, section: .data, linker_section_order: .data}
-  - [0x2310f0, data, source/msgtbl]
+  - {start: 0x2310f0, type: data, name: source/msgtbl, linker_entry: false}
+  - {start: auto, type: o, name: src/source/msgtbl.cpp, section: .data, linker_section_order: .data}
   - [0x238d60, data, source/setbl]
   - [0x23a0d0, data, source/equiptbl]
   - [0x2474c0, data, source/charitem]
@@ -452,7 +453,8 @@ segments:
   - [0x2b1328, rodata, source/gimtbl]
   - [0x2b19b0, rodata, source/skilltbl]
   - [0x2b7de0, rodata, source/itemtbl]
-  - [0x2be470, rodata, source/msgtbl]
+  - {start: 0x2be470, type: rodata, name: source/msgtbl, linker_entry: false}
+  - {start: auto, type: o, name: src/source/msgtbl.cpp, section: .rodata, linker_section_order: .rodata}
   - [0x2cfae0, rodata, source/equiptbl]
   - [0x2df660, .rodata, source/gameover]
   - [0x2df695, pad, pad_2DF695]
