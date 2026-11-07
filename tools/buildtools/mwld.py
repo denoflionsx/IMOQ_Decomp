@@ -51,9 +51,9 @@ def stage(manifest, directory):
     objects = manifest['objects']
     aliases, fixed, multidefs = {}, {}, {}
     for target, info in manifest['targets'].items():
-        aliases[target] = {}
-        for safe, real in read_symbol_names(map(Path, info['names'])).items():
-            aliases[target].setdefault(safe, real)
+        names = read_symbol_names(map(Path, info['names']))
+        aliases[target] = names.copy()
+        for safe, real in names.items():
             aliases[target].setdefault(real, safe)
         names = set(info['multidefs'])
         multidefs[target] = names | {safe for safe, real in aliases[target].items() if real in names}
@@ -68,13 +68,13 @@ def stage(manifest, directory):
             drop = [*GNU_ONLY, *unused_sections(staged)]
             objcopy(staged, [argument for name in drop for argument in ('--remove-section', name)],
                     multidefs=multidefs[obj['target']])
-        tables[obj['name']] = read_symbols(staged)
-        exports, _ = tables[obj['name']]
+        exports, undefined = read_symbols(staged)
+        tables[obj['name']] = exports, undefined
         visible[obj['target']].update(exports)
     defined = set().union(*visible.values())
     counts = Counter(name for target, names in visible.items() if target != 'main' for name in names)
     shared = {name for name, count in counts.items() if count > 1}
-    # Overlays share addresses, so an overlay resolves names from itself and main only.
+    # Limit alias lookup to the current overlay and main.
     visible = {target: defined if target == 'main' else names | visible['main'] for target, names in visible.items()}
     unresolved = set()
     for obj in objects:
