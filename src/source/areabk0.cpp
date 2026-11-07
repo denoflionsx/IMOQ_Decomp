@@ -162,7 +162,8 @@ static void SetFloatRockParam(FLOATROCK* rock)
         rock->y = ccRand();
         rock->x %= 10;
         rock->y %= 10;
-    } while (floatRockPos[rock->x][rock->y] == 1 || (floatRockPos[rock->x][rock->y] = 1, 0));
+    } while (floatRockPos[rock->x][rock->y] == 1);
+    floatRockPos[rock->x][rock->y] = 1;
     rock->pos[0] = rock->x;
     rock->pos[0] -= 5.0f;
     if (worldman->eventAreaNumber == 10) {

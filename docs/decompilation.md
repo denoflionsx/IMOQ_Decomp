@@ -196,8 +196,12 @@ past the TU's earlier arena use reads as zero. Setting the byte under gdb (break
 `0x4694EB` once wibo has resolved imports) gives retail's order for the affected
 calls in the `EVENTAREA03` and `EVENTAREA05` constructors, `EVENTAREA02::ChangeBlock`'s
 second fog call, `ccGimEtc::ctrlFountain`'s dust-ring and window-offset calls, and
-`Audio_control::MainAudio_control`. Those nodes lie past all earlier arena use in the
-TU, so no change within the TU supplies the value.
+`Audio_control::MainAudio_control`. Several affected nodes lie beyond the TU's
+earlier arena use in the inspected compilations.
+
+Changed literal order can also change hazard NOPs and function size: debugger-only
+flag changes recover `moveELG`'s two missing NOPs. Such output is diagnostic and
+does not count as a source match.
 
 To inspect the compiler and retail metadata:
 
