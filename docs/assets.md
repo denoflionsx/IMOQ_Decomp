@@ -169,7 +169,8 @@ and `"replies"`). A body is its lines (the first usually empty); the line count 
 beside it comes from their number. A mail's two replies are indexes into the reply
 table: the source initialises them from it, so the compiler copies them at start-up,
 and unpacking reads the copies from `__sinit_mailtbl.cpp`. 127 retail bodies carry
-extra NULs, kept as `"pad"`. 31 `evmsg` messages carry
+extra NULs, kept as `"pad"`. With every mail title replaced by its table and index, the desktop's
+Mailer listed `MailTbl[7]`, `MailTbl[6]`, `MailTbl[320]`, and so on. 31 `evmsg` messages carry
 more empty lines after the three; the game never reads them, but they keep each
 string's size, and unpacking recovers them from the retail layout (MWCC aligns
 strings of 16 bytes or more to 16, shorter ones to 8). Lines after the third must
