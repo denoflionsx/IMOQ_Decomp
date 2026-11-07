@@ -313,7 +313,8 @@ segments:
   - [0x21d8f0, data, source/gimtbl]
   - [0x21eca0, data, source/skilltbl]
   - [0x222f20, data, source/itemtbl]
-  - [0x225210, data, source/seWavTbl]
+  - {start: 0x225210, type: data, name: source/seWavTbl, linker_entry: false}
+  - {start: auto, type: o, name: src/source/seWavTbl.cpp, section: .data, linker_section_order: .data}
   - [0x2310f0, data, source/msgtbl]
   - [0x238d60, data, source/setbl]
   - [0x23a0d0, data, source/equiptbl]
