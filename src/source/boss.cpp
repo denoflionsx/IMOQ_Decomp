@@ -623,8 +623,8 @@ int ccBoss::ExecPatternIndex(int* patTbl, int index)
 
     _index = index;
     pattern = patTbl[index++];
-    // DWARF keeps an and af, typed like ChangeAction's n and af, but no read
-    // survives. The restart index reuses af's register.
+    // FAKEMATCH: an and af are unread; their initializations affect register
+    // allocation. Their original use is unresolved.
     an = 0;
     af = 1;
     moveSpd = 0.0f;
