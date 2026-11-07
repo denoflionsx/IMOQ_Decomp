@@ -5,6 +5,7 @@
 #include "stdlib.h"
 #include "source/area.h"
 #include "source/boss.h"
+#include "source/bosscam.h"
 #include "source/calc.h"
 #include "source/camera.h"
 #include "source/common.h"
@@ -34,14 +35,6 @@ inline void CopyDircOf(float* d, ccChar* c)
 {
     sceVu0CopyVector(d, c->dirc);
 }
-
-// Only the members and functions this file uses.
-class ccBossCam {
-public:
-    void QuakeCam(float* vec);
-    void SetMode(int mode, float SetRenge, float* SetHi, ccChar* tmpchar);
-    void SetFreeCamPosView(float* pos, float* view);
-};
 
 class ccBossBlur {
 public:
