@@ -56,12 +56,14 @@ public:
     void MakePacketStr(char* str, int t);
     void SendPacket();
 
-    void SetColor(int n)
+    void SetColor(unsigned long col)
     {
-        unsigned long col = ccSpriteColorTable[n];
-
         color[0][0] = (col & 0xFF) | ((col & 0xFF00) << 24);
         color[0][1] = (color[0][1] & 0xFFFFFFFF00000000) | ((col & 0xFF0000) >> 16);
+    }
+    void SetColor(int n)
+    {
+        SetColor(ccSpriteColorTable[n]);
     }
     void SetAlpha(int a)
     {

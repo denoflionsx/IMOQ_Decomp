@@ -118,13 +118,6 @@ inline void SetForbid(short f, ccMenuCtrl* m)
     m->forbid = f;
 }
 
-inline void SetFontColor(ccSprite* sp, unsigned long col)
-{
-
-    sp->color[0][0] = (col & 0xFF) | ((col & 0xFF00) << 24);
-    sp->color[0][1] = (sp->color[0][1] & 0xFFFFFFFF00000000) | ((col & 0xFF0000) >> 16);
-}
-
 // Counts a timer down; true when it runs out. The name is ours.
 inline int TimeUp(int* t)
 {
@@ -1638,8 +1631,6 @@ void ccBoss08Seed::OnExit()
     }
     m_gpCharge = 0;
 }
-#ifdef NON_MATCHING
-// Retail loads font before the color table entry.
 void ccBoss08Seed::OnThinkCountDown()
 {
     ccBoss08* boss = (ccBoss08*)master;
@@ -1652,7 +1643,7 @@ void ccBoss08Seed::OnThinkCountDown()
     offset[2] += 100.0f;
     if (ccCalcTagPos(p, fp, offset)) {
         font->SetType(1);
-        SetFontColor(font, ccSpriteColorTable[7]);
+        font->SetColor(7);
         font->SetPos(fp[0], fp[1]);
         font->ctrl |= 0x10;
         font->MakeSignedNum(2, (long)((m_expCount + 29) / 30.0f));
@@ -1677,9 +1668,6 @@ void ccBoss08Seed::OnThinkCountDown()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", OnThinkCountDown__12ccBoss08SeedFv);
-#endif
 #ifdef NON_MATCHING
 // The effect-create and SetScaleAnm calls load their last float argument first.
 void ccBoss08Seed::OnThinkFire()
