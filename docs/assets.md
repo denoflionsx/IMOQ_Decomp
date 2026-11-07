@@ -51,8 +51,12 @@ edit, and export glTF over the same file, keeping mesh and material names and
 including vertex colours. Packing then rebuilds each model whose triangles changed
 (`tools/assets/gltf.py`): positions snap to the model's 16-bit grid, normals to
 length 64, colours and UVs to their stored precision, and triangles are restripped.
-Models whose geometry is unchanged keep their exact JSON, so an untouched export
-still rebuilds the retail files. glTF is Y-up in metres; 1 game unit is 1 cm, and
+Models whose positions, colours (within Blender's 8-bit sRGB rounding), and UVs are
+unchanged keep their exact JSON, so an untouched export still rebuilds the retail
+files; normals are not compared, because Blender recomputes them where faces meet.
+Blender 4.2 exports the mesh's colours as `COLOR_1` without alpha (beside a white
+`COLOR_0`), so the importer uses the last non-white colour set and keeps each
+vertex's original alpha. glTF is Y-up in metres; 1 game unit is 1 cm, and
 the game's Z axis is glTF's Y. Skinned, shadow, and morph-target models are not
 exported yet.
 

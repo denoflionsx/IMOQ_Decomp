@@ -23,7 +23,18 @@ from extract import scene
 
 UNIT = 0.01  # metres per game unit
 NORMAL = 64  # stored normals have this length
-NORMAL_TOLERANCE = 2  # Blender recomputes normals, so unedited ones may differ by a step
+COLOUR_TOLERANCE = 2  # Blender stores colours as 8-bit sRGB, which shifts some linear byte values by a step
+
+
+def colour_attribute(attributes, gltf, buffers):
+    """The vertex colours to use. Blender 4.2 exports a constant white COLOR_0 for its material and the mesh's own
+    colours as COLOR_1, so constant white sets are skipped and the last set with data wins."""
+    chosen = None
+    for name in sorted(k for k in attributes if k.startswith('COLOR_')):
+        values = read_accessor(gltf, buffers, attributes[name])
+        if any(any(abs(c - 1) > 1e-6 for c in v) for v in values):
+            chosen = values
+    return chosen
 
 
 def to_gltf(x, y, z):
@@ -122,22 +133,27 @@ def canonical(by_material):
             if len({tuple(v[:3]) for v in tri}) < 3:
                 continue
             plain = [tuple(v[:3]) + tuple(v[6:]) for v in tri]
-            k = plain.index(min(plain))
+            keys = [p[:3] + p[7:] for p in plain]  # rotate by position and UV, which must match exactly
+            k = keys.index(min(keys))
             order = [(k + j) % 3 for j in range(3)]
             items.append((tuple(plain[i] for i in order), tuple(tuple(tri[i][3:6]) for i in order)))
-        out[material] = sorted(items)
+        # Sort by position and UV only, so colours and normals within tolerance still pair up.
+        out[material] = sorted(items, key=lambda item: tuple(v[:3] + v[7:] for v in item[0]))
     return out
 
 
 def same_geometry(a, b):
+    """Whether two models draw the same triangles. Normals are not compared: Blender recomputes them where faces
+    meet, so even untouched meshes come back with some different normals."""
     if a.keys() != b.keys():
         return False
     for material in a:
         if len(a[material]) != len(b[material]):
             return False
         for (va, na), (vb, nb) in zip(a[material], b[material]):
-            if va != vb or any(abs(x - y) > NORMAL_TOLERANCE for p, q in zip(na, nb) for x, y in zip(p, q)):
-                return False
+            for p, q in zip(va, vb):  # position, colour, UV
+                if p[:3] != q[:3] or p[7:] != q[7:] or any(abs(x - y) > COLOUR_TOLERANCE for x, y in zip(p[3:7], q[3:7])):
+                    return False
     return True
 
 
@@ -287,6 +303,8 @@ def import_(directory):
                 continue
             original = models[path]
             unit = original['scale'] / 4096 * UNIT
+            # Blender exports colours without alpha; vertices keep their original alpha, new ones are opaque (128).
+            alphas = {tuple(row[0:3] + row[11:13]): row[10] for part in original['parts'] for row in part['vertices']}
             by_material = {}
             for primitive in mesh['primitives']:
                 if primitive.get('mode', 4) != 4:
@@ -299,16 +317,17 @@ def import_(directory):
                 points = read_accessor(gltf, buffers, attrs['POSITION'])
                 count = len(points)
                 normals = read_accessor(gltf, buffers, attrs['NORMAL']) if 'NORMAL' in attrs else [(0, 0, 1)] * count
-                colours = read_accessor(gltf, buffers, attrs['COLOR_0']) if 'COLOR_0' in attrs else [(0.5, 0.5, 0.5, 0.5)] * count
+                colours = colour_attribute(attrs, gltf, buffers) or [(128 / 255,) * 4] * count
                 uvs = read_accessor(gltf, buffers, attrs['TEXCOORD_0']) if 'TEXCOORD_0' in attrs else [(0, 1)] * count
                 rows = []
                 for i in range(count):
                     xyz = [clamp(round(c / unit), -32768, 32767, f'{stem} position') for c in from_gltf(*points[i])]
                     normal = [max(-127, min(127, round(c * NORMAL))) for c in from_gltf(*normals[i])]
-                    colour = list(colours[i]) + [1.0] * (4 - len(colours[i]))
-                    colour = [max(0, min(255, round(c * 255))) for c in colour]
+                    colour = [max(0, min(255, round(c * 255))) for c in colours[i]]
                     uv = [clamp(round(uvs[i][0] * 256), -32768, 32767, f'{stem} UV'),
                           clamp(round((1 - uvs[i][1]) * 256), -32768, 32767, f'{stem} UV')]
+                    if len(colour) == 3:
+                        colour.append(alphas.get(tuple(xyz + uv), 128))
                     rows.append(tuple(xyz + normal + colour + uv))
                 index_list = [i[0] for i in read_accessor(gltf, buffers, primitive['indices'])] if 'indices' in primitive \
                     else list(range(count))
