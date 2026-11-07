@@ -53,6 +53,7 @@ inline void StopLattice(ccLattice* l)
     l->cFlag = 1;
 }
 
+// The first five floats form WORLD_MAN::SetCharPosition's input/output record.
 class STPOS {
 public:
     /* 0x00 */ float type;
@@ -642,14 +643,6 @@ void ccSPC::SetParty()
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", SetParty__5ccSPCFv);
 #endif
-// The name is ours.
-inline void SetCharPositions(float* p0, float* p1, float* p2, float* p3)
-{
-    worldman->SetCharPosition(p0, p1, p2, p3);
-}
-
-#ifdef NON_MATCHING
-// Retail loads worldman after the SetCharPosition arguments.
 void ccGetStartPositions(int f1, int f2, int f3)
 {
     STPOS* sp = StartPos;
@@ -661,7 +654,12 @@ void ccGetStartPositions(int f1, int f2, int f3)
     sp[1].type = f1;
     sp[2].type = f2;
     sp[3].type = f3;
-    SetCharPositions(&sp[0].type, &sp[1].type, &sp[2].type, &sp[3].type);
+    worldman->SetCharPosition(
+        reinterpret_cast<float*>(&sp[0]),
+        reinterpret_cast<float*>(&sp[1]),
+        reinterpret_cast<float*>(&sp[2]),
+        reinterpret_cast<float*>(&sp[3])
+    );
     sp[0].pos[0] = sp[0].xp;
     sp[0].pos[1] = sp[0].yp;
     sp[0].pos[2] = sp[0].zp;
@@ -687,9 +685,6 @@ void ccGetStartPositions(int f1, int f2, int f3)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ccGetStartPositions__Fiii);
-#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", Reboot__5ccSPCFv);
 void ccSPC::DeleteNoPartyMember()
 {
