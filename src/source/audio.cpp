@@ -856,7 +856,6 @@ INCLUDE_RODATA("asm/desktop/nonmatchings/source/audio", lit2414_46A0D0);
 INCLUDE_ASM("asm/desktop/nonmatchings/source/audio", WriteStrList__13Audio_controlFii);
 #endif
 
-#ifdef NON_MATCHING
 void Audio_control::WriteList()
 {
     int counter;
@@ -891,11 +890,6 @@ void Audio_control::WriteList()
     }
     TimeAlphaCurDraw(20, csr + 1, 0);
 }
-#else
-INCLUDE_RODATA("asm/desktop/nonmatchings/source/audio", lit2518_46A0F0);
-INCLUDE_RODATA("asm/desktop/nonmatchings/source/audio", lit2519);
-INCLUDE_ASM("asm/desktop/nonmatchings/source/audio", WriteList__13Audio_controlFv);
-#endif
 
 void Audio_control::ListMove(int& listNO, int& MinMax, int& Number)
 {
