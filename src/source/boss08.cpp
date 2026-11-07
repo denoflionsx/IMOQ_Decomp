@@ -263,6 +263,53 @@ public:
 typedef char check_size_ccBoss08[sizeof(ccBoss08) == 0x1732c0 ? 1 : -1];
 
 extern ccMenuCtrl* ccMenu;
+
+// Starts a jump from pos 1000 units away along d, peaking 1000 units up. The name is ours.
+inline void BeginJump(ccJumpData* j, float* pos, float d)
+{
+    sceVu0FVECTOR p;
+
+    sceVu0CopyVector(j->sp, pos);
+    ccTransPosW2P(p, pos);
+    p[0] += 1000.0f * cosf(d);
+    p[1] += 1000.0f * sinf(d);
+    ccTransPosP2W(j->ep, p);
+    ccTransPosW2P(p, pos);
+    p[0] += 500.0f * cosf(d);
+    p[1] += 500.0f * sinf(d);
+    ccTransPosP2W(j->cp, p);
+    j->cp[2] += 1000.0f;
+    j->time = 0.0f;
+}
+
+// Opens stream n of the movie menu. The name is ours.
+inline void OpenStreamMenu(ccMenuCtrl* m, int n)
+{
+    m->streamNum = 100;
+    m->streamFlag = 1 << n;
+    m->openReqNum = 0x104A;
+    m->mode = 0;
+    m->firstTime = 1;
+}
+
+// Swings the camera position around the boss. The name is ours.
+inline void SwingCamera(float* cp, float r)
+{
+    sceVu0FVECTOR v;
+    sceVu0FMATRIX m;
+    sceVu0FVECTOR cpP;
+
+    ZERO_VECTOR(v);
+    v[0] = 10.0f;
+    v[2] = 0.0f;
+    sceVu0UnitMatrix(m);
+    sceVu0RotMatrixZ(m, m, -1.5707964f);
+    sceVu0RotMatrixZ(m, m, r);
+    sceVu0ApplyMatrix(v, m, v);
+    ccTransPosW2P(cpP, cp);
+    sceVu0AddVector(cp, cpP, v);
+    ccTransPosP2W(cp, cp);
+}
 extern ccScFade* scFadeDef;
 extern ccFont* font;
 extern WORLD_MAN* worldman;
@@ -299,6 +346,9 @@ extern ccParticleForceFieldParam g_seedShotSmokeFF[];
 int ccBossEffEnergyGrowCreate(float* pos, float* gp, float* vp, float* rp, float* fp, int life, int se);
 void ccBossEffFinalPhotonFlashCreate(float* pos);
 int ccBossEffAutoSamonRingCreate(float* pos, float* rot, float* prm, int n);
+int ccBossEffDeadCreate(float* pos, float* dirc, int n);
+void ccBossEffWaveShockCreate(float* pos, float* dirc, float scale);
+void ccBossEffWaveCreate(float* pos, void (*func)(ccAnm*, float*));
 void ccThBoss08b_Main(ccTscb* tscb);
 void ccThBoss08c_Main(ccTscb* tscb);
 
@@ -513,7 +563,81 @@ void ccBoss08::Think()
         break;
     }
 }
+#ifdef NON_MATCHING
+// Retail has one more nop after the crash store.
+void ccBoss08::PreDrawAnm()
+{
+    int blink;
+    int change;
+    sceVu0FVECTOR p;
+    sceVu0FVECTOR s;
+    float ms;
+
+    anmStatus = anm->AnimateForward();
+    if (m_blinkStatus) {
+        ccDrawEnv::active->SetFogBlend(m_blend, m_blendColor);
+        change = 0;
+        m_blend += m_blendSpd;
+        if (m_blend > 100.0f) {
+            change = 1;
+            m_blend = 100.0f;
+            m_blendSpd = -1.0f * (100.0f - m_baseBlend) / m_blinkInterval;
+        }
+        if (m_blend < m_baseBlend) {
+            change = 1;
+            m_blend = m_baseBlend;
+            m_blendSpd = (100.0f - m_baseBlend) / m_blinkInterval;
+        }
+        if (change) {
+            m_blinkInterval = 30.0f * m_blinkCount / m_blinkTime;
+        }
+        blink = --m_blinkCount;
+        if (blink < 0) {
+            m_blinkCount = 0;
+        }
+        m_baseBlend += 80.0f / m_blinkTime;
+        if (m_baseBlend > 80.0f) {
+            m_baseBlend = 80.0f;
+            m_blinkStatus = 0;
+        }
+    }
+    if (m_vibeChanged) {
+        m_scale += 0.016666668f;
+        switch (m_vibeType) {
+        case 0:
+            ms = 1.0f;
+            m_vibeChanged = 0;
+            break;
+        case 1:
+            ms = 1.5f;
+            break;
+        case 2:
+            ms = 2.0f;
+            break;
+        case 3:
+            ms = 2.5f;
+            break;
+        default:
+            *(int*)0 = 0; // The game's deliberate crash on an unknown type.
+            return;
+            break;
+        }
+        if (m_scale > ms) {
+            m_scale = ms;
+            m_vibeChanged = 0;
+        }
+    }
+    sceVu0AddVector(p, m_vibeOffset, pos);
+    if (m_scale > 1.0f) {
+        p[2] -= 100.0f * m_scale;
+    }
+    s[0] = s[1] = s[2] = m_scale;
+    s[3] = 1.0f;
+    anm->SetMatrix_PosRotZYXScale(p, dirc, s);
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", PreDrawAnm__8ccBoss08Fv);
+#endif
 void ccBoss08::SendMessage(ccBoss08Seed* seedPtr, int msg)
 {
     ccBoss08Seed* s;
@@ -690,7 +814,53 @@ void ccBoss08::WaveFuncCB(ccAnm* a, float* m)
         }
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", OnThinkWave__8ccBoss08Fv);
+void ccBoss08::OnThinkWave()
+{
+    dirc[2] = moveDirc;
+    switch (actProccess) {
+    case 0:
+        targetChar = SelectTarget(0, 999999.0f);
+        if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+            ExecPattern(2, -1, 0, 0);
+            return;
+        }
+        CalcTargetInfo();
+        EraseCmndTarget();
+        {
+            float d = 2.0943952f + centerDirc;
+
+            if (d > 3.1415927f) {
+                d -= 6.2831855f;
+            }
+            moveDirc = d;
+            BeginJump(&m_jumpData, pos, d);
+        }
+        actProccess++;
+        break;
+    case 1:
+    case 2:
+    case 3:
+        m_jumpData.time += 0.04f;
+        if (m_jumpData.time >= 1.0f) {
+            float d = 2.0943952f + moveDirc;
+
+            if (d > 3.1415927f) {
+                d -= 6.2831855f;
+            }
+            moveDirc = d;
+            BeginJump(&m_jumpData, pos, d);
+            ccBossEffWaveShockCreate(pos, dirc, 1.0f);
+            ccBossEffWaveCreate(pos, WaveFuncCB);
+            actProccess++;
+        }
+        _calcJumpPos(pos, &m_jumpData);
+        break;
+    case 4:
+        EntryCmndTarget();
+        ChangeNextPattern();
+        break;
+    }
+}
 void ccBoss08::OnThinkEscape()
 {
     int cnt;
@@ -917,7 +1087,78 @@ void ccBoss08::OnThinkBodyPress()
         break;
     }
 }
+#ifdef NON_MATCHING
+// Retail loads m_stageEff before scFadeDef for DeleteFade.
+void ccBoss08::OnThinkDie()
+{
+    sceVu0FVECTOR p;
+    sceVu0FVECTOR d;
+    sceVu0FVECTOR offset;
+    int count;
+    sceVu0FVECTOR cp;
+    ccBoss08Seed* seed;
+
+    switch (actProccess) {
+    case 0:
+        EraseCmndTarget();
+        seed = m_seedTbl;
+        for (count = 0; count < 8; count++) {
+            if (!seed->CheckExit()) {
+                seed->EraseCmndTarget();
+            }
+            seed++;
+        }
+        LockPlayer(0);
+        m_bossEff = ccGetBossEffAdrs(ccBossEffDeadCreate(pos, 0, 0));
+        dirc[2] = centerDirc;
+        sceVu0CopyVector(p, pos);
+        sceVu0CopyVector(d, dirc);
+        ZERO_VECTOR(offset);
+        offset[0] = 2000.0f;
+        offset[2] = 50.0f;
+        p[2] = 200.0f;
+        OnMagicCamera(p, d, offset, 3);
+        m_pauseCntDownFlag = 1;
+        m_stageEff = -1;
+        actProccess++;
+        break;
+    case 1:
+        count = actCount++;
+        if (count >= 60) {
+            cameraGetPos(cp, camID);
+            SwingCamera(cp, centerDirc);
+            cameraSetPos(cp, camID);
+        }
+        if (count == 150) {
+            m_stageEff = scFadeDef->EntryFlash3(90, 3000, 1, 0x80FFFFFF);
+        }
+        if (m_bossEff && !m_bossEff->m_bEnabled) {
+            m_bossEff = 0;
+        }
+        if (count >= 250) {
+            scFadeDef->DeleteFade(m_stageEff);
+            OpenStreamMenu(ccMenu, 9);
+            OffDraw();
+            actProccess++;
+        }
+        break;
+    case 2:
+        if (ccMenu->CheckMenuType() == -1) {
+            OnExit();
+            ccDeleteCmnd(this);
+            if (bossCam) {
+                changeCamera(2);
+            }
+            else {
+                changeCamera(1);
+            }
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", OnThinkDie__8ccBoss08Fv);
+#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", OnThinkMagic__8ccBoss08Fv);
 void ccBoss08::_ChangeVibeType(int type)
 {
