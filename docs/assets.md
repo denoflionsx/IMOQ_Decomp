@@ -180,7 +180,10 @@ main image's small data, as the compiler places them. Strings are emitted in the
 the source first uses them, so the JSON keeps the objects in source order, which
 unpacking recovers by taking next whichever object first uses the next string in the
 retail layout. `menumsg` is in the main image, so its edits share main's 0x7C bytes of
-room; the others are in overlays. With every mail title replaced by its table and index, the desktop's
+room; the others are in overlays. With their English text's case swapped, a full boot showed
+the edited menu help ("sELECT A SKILL THAT CAN BE USED.") and logout prompt, Kite's
+chat bubble ("wONDER IF THERE'S ANYTHING INTERESTING..."), and the board's thread and
+post titles. With every mail title replaced by its table and index, the desktop's
 Mailer listed `MailTbl[7]`, `MailTbl[6]`, `MailTbl[320]`, and so on. 31 `evmsg` messages carry
 more empty lines after the three; the game never reads them, but they keep each
 string's size, and unpacking recovers them from the retail layout (MWCC aligns
