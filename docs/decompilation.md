@@ -163,9 +163,13 @@ Two alignment adjustments remain explicit:
 
 ## Verified compiler observations
 
-`ccLayer::GetActive()` and `ccTscb::SetParam()` are inferred SDK accessor names.
-Their calls preserve inline expression temporaries in sprite text rendering and
-file loading. Unused definitions do not resolve those register mismatches.
+`ccLayer::GetActive()`, `ccTscb::SetParam()`, and `ccLight::GetNext()` are inferred
+SDK accessor names. Their calls preserve inline expression temporaries in sprite
+text rendering, file loading, and lighting. Unused definitions do not resolve
+those register mismatches.
+
+Lighting clears its four vectors in one native asm block. Separate C stores let
+the scheduler move call-argument setup between the stores.
 
 The compiler reports **3.0.1**, runtime built **Jan 23 2002 19:54:36**; its checksum
 is pinned in `tools/setup.py`. Both it and retail contain

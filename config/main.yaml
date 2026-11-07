@@ -54,6 +54,8 @@ segments:
   - [0x180, c, source/mwUtils_PS2]
   - [0x368, pad, pad_368]
   - [0x370, cpp, system/system]
+  - {start: auto, type: o, name: src/system/system.cpp, section: .text.CheckRange__7ccLightFP14ccLightSetInfoPf, linker_section_order: .text}
+  - {start: auto, type: o, name: src/system/system.cpp, section: .text.SetLightMatrix__9ccDrawEnvFPA4_fPA4_fPf, linker_section_order: .text}
   - [0xb624, asm, mw/runtime]
   - [0xd760, asm, msl/iostream]
   - [0xdc48, asm, sdk/sceGsResetGraph]
