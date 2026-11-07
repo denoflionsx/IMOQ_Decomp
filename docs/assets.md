@@ -173,9 +173,12 @@ every image is linked together, so references follow. Main's memory ends at
 by at most 0x7C bytes, while shrinking is unrestricted. When main keeps its retail
 size, the image splices it into the retail ELF, as before. Otherwise the image uses
 the linker's ELF (`build/SLUS_202.67.elf`), and refuses to build if main would run into
-the overlays. The overlays load into their own region and have room to grow, except
-GCMN, which ends exactly at the retail heap start (`_end`, `0x730600`, fixed in
-`config/undefined_syms.txt`); the image refuses a build in which any overlay passes it.
+the overlays. The overlays load into their own region. The heap starts at `_end`, which
+the link defines at the end of GCMN, the largest overlay (retail `0x730600`), so GCMN's
+text may grow and the heap shrinks to match; `crt0`, the C library, and `ccHeap` all
+read `_end`. A build whose GCMN grew to `0x730780` placed `_end` there, booted, and
+played Orca's arrival at Mac Anu. The image refuses a build in which another overlay
+would end past `_end`.
 A build with the `str0110` subtitles shortened, which moved later data
 by 0x120 bytes, booted and played the New Game cutscene in PCSX2.
 

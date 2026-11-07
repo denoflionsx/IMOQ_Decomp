@@ -86,7 +86,7 @@ def executable(retail, linked, output):
         raise ValueError(f'{linked}: main ends at {segments[0][1]:#x}, {segments[0][1] - overlays:#x} bytes into the overlays '
                          f'at {overlays:#x}; shorten the edited text')
     for start, end in segments[1:]:
-        # _end is fixed at the retail heap start, so an overlay may not grow past it.
+        # The heap starts at _end, after GCMN; the other overlays must still end before it.
         if end > heap:
             raise ValueError(f'{linked}: an overlay ends at {end:#x}, {end - heap:#x} bytes past the heap at {heap:#x}; '
                              'shorten the edited text')
