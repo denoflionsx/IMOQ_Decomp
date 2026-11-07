@@ -1,0 +1,383 @@
+#include "include_asm.h"
+
+static char* rtpcCcsName[49] = {
+    "ctwit", "ctval", "cth_k", "ctbu2",
+    "ctbu4", "ctbu5", "cthb2", "ctla1",
+    "ctla2", "cttu2", "cttu3", "ctwm1",
+    "ctwm3", "ctwm4", "ctw1", "ctw2",
+    "ctw3", "cts1", "cts2", "cts3",
+    "cts4", "cts5", "cbu2body", "chb2body",
+    "cla1body", "cbu1body", "ctu3body", "cwm3body",
+    "cwm1body", "cwm4body", "aur1body", "aur2body",
+    "csig_wm1", "csig_hb1", "csig_bu4", "csig_ha2",
+    "csig_la1", "csig_bu2", "csig_wm3", "csig_tu3",
+    "csig_tu2", "cha1body", "ctu2body", "cbu5body",
+    "cla2body", "cha2body", "chb1body", "cwm2body",
+    "cbuz",
+};
+
+static char* rtpcWeaponName[98] = {
+    "cw1hsw04", "cw1hst01_1", "cw2hsw00_5", "cw1hst02",
+    "cwdhkn00_6", "cw1hst04", "cw2hax00_4", "cwdhsw02_4",
+    "cw2hpw01", "cw1hsw01", "cw1hst00", "cw2hpw02_1",
+    "cw2hpw03", "cw1hst02", "cw2hax01_2", "cw1hst00",
+    "cw1hsw04", "cw2hpw00_5", "cw1hsw04", "cw1hsw00_1",
+    "cw1hst02", "cw2hkt03", "cw1hsw03_3", "cw1hst00",
+    "cw1hsw01_3", "cw1hsw02", "cw2hpw02", "cw1hst04",
+    "cw2hax04_1", "cw2hkt03_3", "cw1hsw04", "cwdhkn02_1",
+    "cwdhsw01_2", "cw1hst00_5", "cw1hst00_6", "cw2hpw02",
+    "cw1hsw03", "cw1hst03_2", "cwdhsw01", "cw1hst01_6",
+    "cw2hpw01", "cwdhkn02_1", "cw2hsw02_5", "cw1hst00",
+    "cwdhkn03_3", "cw1hst04", "cwdhkn02_5", "cw1hsw04",
+    "cw1hsw01", "cw1hst00", "cw2hax00", "cw1hsw03",
+    "cw2hax03_6", "cw2hpw04", "cwdhkn01", "cw2hpw00",
+    "cw1hsw00_1", "cw2hpw00", "cwdhsw03_6", "cw1hst03",
+    "cw1hst03_6", "cw1hsw00_2", "cw1hst00", "cw1hst01_1",
+    "cw1hsw01", "cw1hst02", "cw1hsw01_6", "cw2hax04",
+    "cwdhkn02_1", "cw2hax01", "cw1hst01_6", "cw1hst02",
+    "", "", "", "",
+    "", "", "cwdhkn00", "cw1hst02",
+    "cw1hst00_5", "cw2hpw01_1", "cw2hax01", "cw1hsw02_1",
+    "cw1hsw02", "cw1hst00_6", "cw2hkt02_2", "cw1hsw03",
+    "cwdhsw03_5", "cw2hpw03", "cw1hsw00", "cw1hst04",
+    "cw1hsw01", "cw2hax00_2", "cwdhkn00", "cw1hst00_6",
+    "cw2hkt03_3", "cw2hpw04_1",
+};
+
+static char* tvpcWeaponName[9] = {
+    "cw1hst10", "cw2hsw07", "cw1hsw09", "cw2hax09",
+    "cw2hpw09", "cw1hsw10", "cw1hst11", "cwdhkn08",
+    "cwdhsw00",
+};
+
+static char* ctwitAnmTbl[3] = {
+    "ANM_cwitnut4", "ANM_cwitwal0", "ANM_cwitrun0",
+};
+
+static char* ctvalAnmTbl[3] = {
+    "ANM_cvalnut4", "ANM_cvalwal0", "ANM_cvalrun0",
+};
+
+static char* cth_kAnmTbl[3] = {
+    "ANM_ch_knut4", "ANM_ch_kwal0", "ANM_ch_krun0",
+};
+
+static char* ctbu2AnmTbl[3] = {
+    "ANM_cbu2nut4", "ANM_cbu2wal0", "ANM_cbu2run0",
+};
+
+static char* ctbu4AnmTbl[3] = {
+    "ANM_cbu4nut4", "ANM_cbu4wal0", "ANM_cbu4run0",
+};
+
+static char* ctbu5AnmTbl[3] = {
+    "ANM_cbu5nut4", "ANM_cbu5wal0", "ANM_cbu5run0",
+};
+
+static char* cthb2AnmTbl[3] = {
+    "ANM_chb2nut4", "ANM_chb2wal0", "ANM_chb2run0",
+};
+
+static char* ctla1AnmTbl[3] = {
+    "ANM_cla1nut4", "ANM_cla1wal0", "ANM_cla1run0",
+};
+
+static char* ctla2AnmTbl[3] = {
+    "ANM_cla2nut4", "ANM_cla2wal0", "ANM_cla2run0",
+};
+
+static char* cttu2AnmTbl[3] = {
+    "ANM_ctu2nut4", "ANM_ctu2wal0", "ANM_ctu2run0",
+};
+
+static char* cttu3AnmTbl[3] = {
+    "ANM_ctu3nut4", "ANM_ctu3wal0", "ANM_ctu3run0",
+};
+
+static char* ctwm1AnmTbl[3] = {
+    "ANM_cwm1nut4", "ANM_cwm1wal0", "ANM_cwm1run0",
+};
+
+static char* ctwm3AnmTbl[3] = {
+    "ANM_cwm3nut4", "ANM_cwm3wal0", "ANM_cwm3run0",
+};
+
+static char* ctwm4AnmTbl[3] = {
+    "ANM_cwm4nut4", "ANM_cwm4wal0", "ANM_cwm4run0",
+};
+
+static char* ctw1AnmTbl[3] = {
+    "ANM_chb2nut4", "ANM_chb2wal0", "ANM_chb2run0",
+};
+
+static char* ctw2AnmTbl[7] = {
+    "ANM_cwm3nut4", "ANM_cwm3wal0", "ANM_cwm3run0", "ANM_cwm3nut0",
+    "ANM_cwm3nut1", "ANM_cwm3nut2", "ANM_cwm3nut3",
+};
+
+static char* ctw3AnmTbl[3] = {
+    "ANM_cwm1nut4", "ANM_cwm1wal0", "ANM_cwm1run0",
+};
+
+static char* cts1AnmTbl[3] = {
+    "ANM_cts1nut0", "ANM_cts1nut0", "ANM_cts1nut0",
+};
+
+static char* cts2AnmTbl[3] = {
+    "ANM_cts2nut0", "ANM_cts2nut0", "ANM_cts2nut0",
+};
+
+static char* cts3AnmTbl[3] = {
+    "ANM_cts3nut0", "ANM_cts3nut0", "ANM_cts3nut0",
+};
+
+static char* cts4AnmTbl[3] = {
+    "ANM_cts4nut0", "ANM_cts4nut0", "ANM_cts4nut0",
+};
+
+static char* cts5AnmTbl[3] = {
+    "ANM_cts5nut0", "ANM_cts5nut0", "ANM_cts5nut0",
+};
+
+static char* cbu2AnmTbl[3] = {
+    "ANM_cbu2nut2", "ANM_cbu2nut2", "ANM_cbu2nut2",
+};
+
+static char* chb2AnmTbl[3] = {
+    "ANM_chb2nut4", "ANM_chb2nut4", "ANM_chb2nut4",
+};
+
+static char* cla1AnmTbl[3] = {
+    "ANM_cla1nut4", "ANM_cla1nut4", "ANM_cla1nut4",
+};
+
+static char* cbu1AnmTbl[3] = {
+    "ANM_cbu1nut2", "ANM_cbu1nut2", "ANM_cbu1nut2",
+};
+
+static char* ctu3AnmTbl[3] = {
+    "ANM_ctu3nut2", "ANM_ctu3nut2", "ANM_ctu3nut2",
+};
+
+static char* cwm3AnmTbl[3] = {
+    "ANM_cwm3nut2", "ANM_cwm3nut2", "ANM_cwm3nut2",
+};
+
+static char* cwm1AnmTbl[3] = {
+    "ANM_cwm1nut2", "ANM_cwm1nut2", "ANM_cwm1nut2",
+};
+
+static char* cwm4AnmTbl[3] = {
+    "ANM_cwm4nut2", "ANM_cwm4nut2", "ANM_cwm4nut2",
+};
+
+static char* aur1AnmTbl[3] = {
+    "ANM_caurnut1", "ANM_caurnut1", "ANM_caurnut1",
+};
+
+static char* aur2AnmTbl[3] = {
+    "ANM_caurnut2", "ANM_caurnut2", "ANM_caurnut2",
+};
+
+static char* sign0AnmTbl[3] = {
+    "ANM_cwm1nut0", "ANM_cwm1wal0", "ANM_cwm1wal0",
+};
+
+static char* sign1AnmTbl[3] = {
+    "ANM_chb1nut4", "ANM_chb1wal0", "ANM_chb1run0",
+};
+
+static char* sign2AnmTbl[3] = {
+    "ANM_cbu4nut4", "ANM_cbu4wal0", "ANM_cbu4wal0",
+};
+
+static char* sign3AnmTbl[3] = {
+    "ANM_cha2nut0", "ANM_cha2wal0", "ANM_cha2wal0",
+};
+
+static char* sign4AnmTbl[3] = {
+    "ANM_cla1nut4", "ANM_cla1wal0", "ANM_cla1run0",
+};
+
+static char* sign5AnmTbl[3] = {
+    "ANM_cbu2nut0", "ANM_cbu2wal0", "ANM_cbu2wal0",
+};
+
+static char* sign6AnmTbl[3] = {
+    "ANM_cwm3nut0", "ANM_cwm3wal0", "ANM_cwm3wal0",
+};
+
+static char* sign7AnmTbl[3] = {
+    "ANM_ctu3nut0", "ANM_ctu3wal0", "ANM_ctu3wal0",
+};
+
+static char* sign8AnmTbl[3] = {
+    "ANM_ctu2nut4", "ANM_ctu2wal0", "ANM_ctu2run0",
+};
+
+static char* cha1AnmTbl[3] = {
+    "ANM_cha1nut2", "ANM_cha1nut2", "ANM_cha1nut2",
+};
+
+static char* ctu2AnmTbl[3] = {
+    "ANM_ctu2nut2", "ANM_ctu2nut2", "ANM_ctu2nut2",
+};
+
+static char* cbu5AnmTbl[3] = {
+    "ANM_cbu5nut2", "ANM_cbu5nut2", "ANM_cbu5nut2",
+};
+
+static char* cla2AnmTbl[3] = {
+    "ANM_cla2nut4", "ANM_cla2nut4", "ANM_cla2nut4",
+};
+
+static char* cha2AnmTbl[3] = {
+    "ANM_cha2nut2", "ANM_cha2nut2", "ANM_cha2nut2",
+};
+
+static char* chb1AnmTbl[3] = {
+    "ANM_chb1nut2", "ANM_chb1nut2", "ANM_chb1nut2",
+};
+
+static char* cwm2AnmTbl[3] = {
+    "ANM_cwm2nut2", "ANM_cwm2nut2", "ANM_cwm2nut2",
+};
+
+static char* cbuzAnmTbl[3] = {
+    "ANM_ctbznut4", "ANM_ctbzwal0", "ANM_ctbzrun0",
+};
+
+static char** rtpcAnmTbl[49] = {
+    ctwitAnmTbl, ctvalAnmTbl, cth_kAnmTbl, ctbu2AnmTbl,
+    ctbu4AnmTbl, ctbu5AnmTbl, cthb2AnmTbl, ctla1AnmTbl,
+    ctla2AnmTbl, cttu2AnmTbl, cttu3AnmTbl, ctwm1AnmTbl,
+    ctwm3AnmTbl, ctwm4AnmTbl, ctw1AnmTbl, ctw2AnmTbl,
+    ctw3AnmTbl, cts1AnmTbl, cts2AnmTbl, cts3AnmTbl,
+    cts4AnmTbl, cts5AnmTbl, cbu2AnmTbl, chb2AnmTbl,
+    cla1AnmTbl, cbu1AnmTbl, ctu3AnmTbl, cwm3AnmTbl,
+    cwm1AnmTbl, cwm4AnmTbl, aur1AnmTbl, aur2AnmTbl,
+    sign0AnmTbl, sign1AnmTbl, sign2AnmTbl, sign3AnmTbl,
+    sign4AnmTbl, sign5AnmTbl, sign6AnmTbl, sign7AnmTbl,
+    sign8AnmTbl, cha1AnmTbl, ctu2AnmTbl, cbu5AnmTbl,
+    cla2AnmTbl, cha2AnmTbl, chb1AnmTbl, cwm2AnmTbl,
+    cbuzAnmTbl,
+};
+
+static char* rtpcChatTbl[4] = {
+    "Hello!", "Oh, sorry!", "Thanks.", "What's up!",
+};
+
+static char* rtpcChatTblWeapon[4] = {
+    "Hmm, not the greatest...", "If I only had more money...", "I bought way too much...", "Let's go! :-)",
+};
+
+static char* rtpcChatTblMagic[4] = {
+    "I need to buy this...", "Am I gonna use it?", "I bought too much stuff...", "It is waaaaay too expensive!",
+};
+
+static char* rtpcChatTblItem[4] = {
+    "That should be enough!", "I'm broke!!!", "It's all a dream...", "A bit expensive...",
+};
+
+static char* rtpcChatTblElf[4] = {
+    "That's good!", "What did I store?", "I withdrew everything...damn...", "Hmmm... :/",
+};
+
+static char* rtpcChatTblRecord[4] = {
+    "Game over is no problem now!", "This is sooooo tedious...", "Feel a bit better!", "OK, let's get started again!",
+};
+
+static char* rtpcChatTblGate[4] = {
+    "Hmm, where to go?", "Sorry, I'm late!", "Hey! I'm here!", "Where is he?",
+};
+
+static char* rtpc1ChatTbl[13] = {
+    "Hi hi hi hi hi!", "How's it going?", "he-llo!", "Anyone want to trade?",
+    "What do you have?", "Hmmmmmm...", "Weapons and...", "Show me what you got.",
+    "You got any armors?", "Leg armor...", "Trade?", "I'm fine!",
+    "Thank you!",
+};
+
+static char* rtpc2ChatTbl[13] = {
+    "That enemy was strong...", "Yeah, it was...", "Can we defeat something like that?", "It was waaaay too strong!",
+    "Yeah, it was all done in an instance!", "May be we should attack differently?", "I guess we'll have to recover more frequently...", "Yeah...",
+    "What about levels?", "We gotta increase that too?", "Those are the basics of RPG!", "I guess so...",
+    "Well, let's get going!",
+};
+
+static char* rtpc3ChatTbl[13] = {
+    "Hello!", "Oh, hi.", "Yo!", "How's it going?",
+    "So so I guess.", "I've finally gotten used to the game.", "That's good!", "You wanna trade addy?",
+    "Yeah, let's.", "Let's trade.", "So how about it?", "Fine with me!",
+    "OK, let's go!",
+};
+
+static char* rtpc4ChatTbl[13] = {
+    "Long time, no see!", "I was busy w/ work.", "I feel your pain...", "Well, count me in again!",
+    "Me too!", "So where to today?", "Any suggestions?", "Have you heard that rumor?",
+    "Oh, that dungeon.", "Is it true?", "Hmmmmm...?", "Wanna go check it out?",
+    "I second that!",
+};
+
+static char** rtpcChatMesShop[6] = {
+    rtpcChatTblWeapon, rtpcChatTblMagic, rtpcChatTblItem, rtpcChatTblElf,
+    rtpcChatTblRecord, rtpcChatTblGate,
+};
+
+static char** rtpcChatMes[4] = {
+    rtpc1ChatTbl, rtpc2ChatTbl, rtpc3ChatTbl, rtpc4ChatTbl,
+};
+
+static const char markerTbl1[5][4] = { { 38, -1, 0, 0 }, { 65, 69, 70, 71 }, { 44, -1, 0, 0 }, { 90, 10, 98, 100 }, { 24, 26, 29, 28 } };
+static const char markerTbl2[5][4] = { { 38, -1, 0, 1 }, { 1, 68, 69, 72 }, { 44, -1, 0, 1 }, { 70, 36, 28, 20 }, { 24, 26, 29, 28 } };
+static const char markerTbl3[5][4] = { { 38, -1, 0, 2 }, { 26, 71, 37, 69 }, { 44, -1, 0, 2 }, { 7, 2, 10, 113 }, { 24, 26, 29, 28 } };
+static const char markerTbl4[5][4] = { { 43, 48, 43, 49 }, { 18, 70, 68, 69 }, { 52, 51, 16, 11 }, { 60, 114, 28, 36 }, { 24, 26, 29, 28 } };
+static const char markerTbl5[5][4] = { { 13, 49, 50, 47 }, { 38, 57, 68, 72 }, { 57, 16, 1, 6 }, { 40, 36, 28, 36 }, { 24, 26, 29, 28 } };
+static const char markerTbl6[5][4] = { { 15, 46, 48, 46 }, { 31, 70, 71, 72 }, { 12, 11, 6, 16 }, { 56, 79, 75, 99 }, { 24, 26, 29, 28 } };
+static const char markerTbl7[5][4] = { { 37, 49, 48, 49 }, { 15, 25, 40, 13 }, { 61, 6, 11, 51 }, { 25, 119, 10, 114 }, { 24, 26, 29, 28 } };
+static const char markerTbl8[5][4] = { { 17, 50, 48, 49 }, { 36, 68, 72, 69 }, { 20, 26, 51, 11 }, { 2, 7, 114, 10 }, { 24, 26, 29, 28 } };
+static const char markerTbl9[5][4] = { { 16, 47, 48, 49 }, { 66, 37, 49, 69 }, { 24, 11, 16, 1 }, { 85, 1, 36, 114 }, { 24, 26, 29, 28 } };
+static const char markerTbl10[5][4] = { { 11, 49, 48, 49 }, { 22, 69, 72, 71 }, { 56, 1, 51, 53 }, { 14, 1, 10, 1 }, { 24, 26, 29, 28 } };
+static const char markerTbl11[5][4] = { { 42, 48, 46, 49 }, { 20, 70, 69, 68 }, { 32, 39, 25, 45 }, { 18, 10, 26, 103 }, { 24, 26, 29, 28 } };
+static const char markerTbl12[5][4] = { { 1, 50, 48, 46 }, { 3, 72, 70, 69 }, { 39, 25, 37, 32 }, { 110, 96, 59, 101 }, { 24, 26, 29, 28 } };
+static const char markerTbl13[5][4] = { { 2, 47, 48, 50 }, { 47, 69, 70, 68 }, { 36, 6, 51, 11 }, { 117, 88, 13, 116 }, { 24, 26, 29, 28 } };
+static const char markerTbl14[5][4] = { { 27, 46, 48, 49 }, { 53, 71, 72, 69 }, { 17, 16, 6, 1 }, { 41, 36, 29, 108 }, { 24, 26, 29, 28 } };
+static const char markerTbl15[5][4] = { { 29, 45, 36, 50 }, { 42, 72, 71, 70 }, { 4, 16, 11, 6 }, { 8, 3, 8, 3 }, { 24, 26, 29, 28 } };
+static const char markerTbl16[5][4] = { { 45, 38, 46, 49 }, { 16, 69, 72, 71 }, { 21, 1, 51, 16 }, { 55, 73, 97, 110 }, { 24, 26, 29, 28 } };
+
+static char* markPosTbl[16] = {
+    (char*)markerTbl1, (char*)markerTbl2, (char*)markerTbl3, (char*)markerTbl4,
+    (char*)markerTbl5, (char*)markerTbl6, (char*)markerTbl7, (char*)markerTbl8,
+    (char*)markerTbl9, (char*)markerTbl10, (char*)markerTbl11, (char*)markerTbl12,
+    (char*)markerTbl13, (char*)markerTbl14, (char*)markerTbl15, (char*)markerTbl16,
+};
+
+static char merchanNum[5][5] = {
+    { 48, 49, 46, 47, 50 },
+    { 70, 68, 72, 71, 69 },
+    { 11, 1, 6, 16, 51 },
+    { 27, 36, 1, 10, 114 },
+    { 48, 49, 46, 47, 50 },
+};
+
+static int rtpcChatNum;
+static char** chatMesRandTbl;
+static unsigned char talkFlagChatPC;
+static class ccRtownPC* rtpcPtr;
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", ccSetRtownPC__Fii);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", ccEntryRtownPC__FP7ccEntry);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", __ct__9ccRtownPCFP7ccEntry);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", changeTEX__FP7ccEntryP7ccClump);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", ccDestRtpc__FP10ccEntryObj);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", move__9ccRtownPCFv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", main__9ccRtownPCFv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", normalMode__9ccRtownPCFv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", eventMode__9ccRtownPCFv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", whatShop__9ccRtownPCFv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", changeRoute__9ccRtownPCFi);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", returnRoute__9ccRtownPCFv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", rtpcCheckNote__FP9ccAnmNote);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", rTownNPCInfluence__FP6ccChar);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", ccAddRtpcWeapon__Fi);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", rtpcChatCnt);

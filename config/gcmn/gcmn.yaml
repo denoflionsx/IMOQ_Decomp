@@ -175,7 +175,7 @@ segments:
   - [0x1020e0, cpp, source/snow]
   - [0x104be0, cpp, source/merchan]
   - [0x105e38, pad, pad_105E38]
-  - [0x105e40, asm, source/rtownnpc]
+  - [0x105e40, cpp, source/rtownnpc]
   - [0x108b40, cpp, source/dog]
   - [0x109c60, asm, source/pgbreed]
   - [0x110080, cpp, source/pgrider]
@@ -303,7 +303,7 @@ segments:
   - [0x1ec770, data, source/effect2]
   - [0x1ecfe0, .data, source/snow]
   - [0x1ed010, .data, source/merchan]
-  - [0x1ed100, data, source/rtownnpc]
+  - [0x1ed100, .data, source/rtownnpc]
   - [0x1ed980, .data, source/dog]
   - [0x1eda30, data, source/pgbreed]
   - [0x1ee010, .data, source/pgrider]
@@ -440,7 +440,7 @@ segments:
   - [0x2ab7c0, rodata, source/effect2]
   - [0x2abe40, .rodata, source/snow]
   - [0x2abf70, .rodata, source/merchan]
-  - [0x2ac138, rodata, source/rtownnpc]
+  - [0x2ac138, .rodata, source/rtownnpc]
   - [0x2ad700, .rodata, source/dog]
   - [0x2ad8c0, rodata, source/pgbreed]
   - [0x2ae1a0, .rodata, source/pgrider]
@@ -480,7 +480,7 @@ segments:
   - [0x2fa050, data, static_init]
   - {start: 0x2fa080, type: .bss, vram: 0x6fa880, name: source/areabk0}
   - {start: 0x2fa080, type: bss, vram: 0x6fa900, name: source/entctrl}
-  - {start: 0x2fa080, type: bss, vram: 0x6faa60, name: source/rtownnpc}
+  - {start: 0x2fa080, type: .bss, vram: 0x6faa60, name: source/rtownnpc}
   - {start: 0x2fa080, type: .bss, vram: 0x6faa70, name: source/ccnavi}
   - {start: 0x2fa080, type: .bss, vram: 0x72ead0, name: source/BreakMirror}
   - {start: 0x2fa080, type: bss, vram: 0x72eb10, name: source/gamectrl}
