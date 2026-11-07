@@ -411,8 +411,6 @@ static char** chatMesRandTbl;
 static unsigned char talkFlagChatPC;
 static class ccRtownPC* rtpcPtr;
 
-#ifdef NON_MATCHING
-// Retail holds the type constant in v0 for the area switch.
 ccChar* ccSetRtownPC(int npcId, int marker)
 {
     ccEntryParam ep;
@@ -425,7 +423,7 @@ ccChar* ccSetRtownPC(int npcId, int marker)
     ccEntryParamClear(&ep);
     ep.type = 2;
     ep.id = npcId;
-    ep.area = game->area;
+    ep.area = game->GetArea();
     switch (game->area) {
     case 0:
         ep.areaNum = game->town;
@@ -456,9 +454,7 @@ ccChar* ccSetRtownPC(int npcId, int marker)
     }
     return ret;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", ccSetRtownPC__Fii);
-#endif
+
 ccChar* ccEntryRtownPC(ccEntry* ent)
 {
     ccRtownPC* rtpc = new ccRtownPC(ent);
@@ -1199,8 +1195,11 @@ int ccRtownPC::eventMode()
     hitAttribute = checkHitResultAttlibute();
     return 0;
 }
-#ifdef NON_MATCHING
-// Retail reloads targetNum inside the search loop.
+inline int WORLD_MAN::GetTownType()
+{
+    return game->town;
+}
+
 int ccRtownPC::whatShop()
 {
     int i;
@@ -1209,7 +1208,7 @@ int ccRtownPC::whatShop()
     sceVu0FVECTOR p;
 
     for (i = 0; i < 5; i++) {
-        if (merchanNum[game->town][i] == targetNum) {
+        if (merchanNum[worldman->GetTownType()][i] == targetNum) {
             break;
         }
     }
@@ -1239,9 +1238,7 @@ int ccRtownPC::whatShop()
     shopNum = i;
     return 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", whatShop__9ccRtownPCFv);
-#endif
+
 void ccRtownPC::changeRoute(int f)
 {
     sceVu0FVECTOR lpos;
@@ -1259,25 +1256,29 @@ void ccRtownPC::changeRoute(int f)
     }
     navi.GetDestination(nextPos);
 }
-#ifdef NON_MATCHING
-// Retail keeps a dead navi.landmark < 2 comparison after ccNaviGetLandmarkPos.
 void ccRtownPC::returnRoute()
 {
-    sceVu0FVECTOR lpos;
+    sceVu0FVECTOR pos2;
+    int step;
+    int markNum;
 
     navi.finishFlag = 1;
-    ccNaviGetLandmarkPos(lpos, targetNumStart);
+    ccNaviGetLandmarkPos(pos2, targetNumStart);
+    // The previous-waypoint lookup is unused.
+    step = navi.landmark;
+    if (step < 2) {
+        step = 2;
+    }
+    markNum = navi.route[step - 2];
     targetNum = targetNumStart;
     targetNumStart = targetNumOld;
     targetNumOld = targetNum;
     pos[3] = 1.0f;
-    navi.RouteSearchByMap(pos, lpos);
+    navi.RouteSearchByMap(pos, pos2);
     navi.landmark++;
     navi.GetDestination(nextPos);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", returnRoute__9ccRtownPCFv);
-#endif
+
 static void rtpcCheckNote(ccAnmNote* note)
 {
     switch (note->event) {

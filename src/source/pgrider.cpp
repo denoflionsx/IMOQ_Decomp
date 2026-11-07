@@ -147,6 +147,16 @@ inline void SetNoteProcess(ccAnm* a, void (*func)(ccAnmNote*))
     a->funcNoteProcess = func;
 }
 
+// Fades the whole 512x384 screen. The name is ours.
+inline int FadeScreen(int t, int c0, int c1)
+{
+    float x;
+    float y;
+
+    y = x = 0.0f;
+    return scFadeDef->EntryFade(t, c0, c1, x, y, 512.0f, 384.0f);
+}
+
 static void ccThPucciguso(ccTscb* tsm)
 {
     int num;
@@ -223,8 +233,6 @@ void ccPuccigusoStart(int num)
     }
 }
 
-#ifdef NON_MATCHING
-
 static void ccPuccigusoExit()
 {
     ccSpcChar* sp;
@@ -244,12 +252,7 @@ static void ccPuccigusoExit()
             camTypeLock = 1;
             ccDeleteCmnd(pcgs);
             pcgs->bodyHit.HitDisable();
-            enum {
-                zzEr_0 = 1
-            };
-            {
-            }
-            fd = scFadeDef->EntryFade(10, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 384.0f);
+            fd = FadeScreen(10, 0, 0x80000000);
             while (scFadeDef->CheckFade(fd)) {
                 pcgs->Main();
                 ccBreathThread(1);
@@ -297,9 +300,6 @@ static void ccPuccigusoExit()
     pgR = 0;
     camTypeLock = 0;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgrider", ccPuccigusoExit__Fv);
-#endif
 
 ccPucciguso::ccPucciguso(int n)
 {
@@ -779,7 +779,7 @@ void ccPucciguso::DrawPG()
 
     limit = cloak;
     worldman->SetActiveLayer(5);
-    if (affectColorRate) {
+    if (affectColorRate != 0) {
         affectColorRate += affectColorCnt;
         if (affectColorRate <= 0) {
             affectColorRate = 0;
@@ -792,7 +792,7 @@ void ccPucciguso::DrawPG()
         setTransparency = 1.0f;
         transparency = 1.0f;
     }
-    if (transDist) {
+    if (transDist != 0) {
         if (game->area == 0) {
             rate = ccGetCameraTransparency(pos, base->width, base->height, 4000.0f, 400.0f, near);
         }

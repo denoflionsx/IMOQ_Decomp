@@ -168,6 +168,7 @@ public:
 
     ccChar();
     ~ccChar();
+    ccCharBaseParam* GetBaseParam();
     void ClearConditionEffect();
     void SetBaseParam(ccSpcParam* b);
     void SetBaseParam(ccGimmickParam* b);

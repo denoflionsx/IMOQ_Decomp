@@ -222,6 +222,7 @@ public:
     void SendMessage(ccBoss08Seed* seed, int msg);
     int ExecPatternIndex(int* _patTbl, int _index);
     void SetPatternMode(int m);
+    void SetEntrySeedNum(int n);
     void OnMagicCamera(float* vp, float* d, float* offset, int id);
     void OnThinkNeutral();
     void ChangeNextPattern();
@@ -695,15 +696,23 @@ void ccBoss08::SendMessage(ccBoss08Seed* seedPtr, int msg)
         break;
     }
 }
-#ifdef NON_MATCHING
-// Retail reuses the case-1 constant for index = 1 and increments index before the store.
+// Inferred inline setter; original name unknown.
+inline void ccBoss08::SetEntrySeedNum(int n)
+{
+    m_entrySeedNum = n;
+}
+
 int ccBoss08::ExecPatternIndex(int* _patTbl, int _index)
 {
     int index;
     int pattern;
+    int af;
+    short an;
 
     index = _index;
     pattern = _patTbl[index++];
+    // The restart shares this otherwise unused flag's constant.
+    af = 1;
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
     if (pattern == -1) {
@@ -713,7 +722,7 @@ int ccBoss08::ExecPatternIndex(int* _patTbl, int _index)
     patNum = pattern;
     switch (pattern) {
     case 15:
-        m_entrySeedNum = _patTbl[index++];
+        SetEntrySeedNum(_patTbl[index++]);
         ChangeAction(21, 3, 4);
         break;
     case 14:
@@ -729,9 +738,6 @@ int ccBoss08::ExecPatternIndex(int* _patTbl, int _index)
     }
     return index;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", ExecPatternIndex__8ccBoss08FPii);
-#endif
 void ccBoss08::SetPatternMode(int m)
 {
     int* tbl = 0;
@@ -1120,8 +1126,11 @@ void ccBoss08::OnThinkBodyPress()
         break;
     }
 }
-#ifdef NON_MATCHING
-// Retail loads m_stageEff before scFadeDef for DeleteFade.
+static inline void DeleteFadeOf(int id)
+{
+    scFadeDef->DeleteFade(id);
+}
+
 void ccBoss08::OnThinkDie()
 {
     sceVu0FVECTOR p;
@@ -1169,7 +1178,7 @@ void ccBoss08::OnThinkDie()
             m_bossEff = 0;
         }
         if (count >= 250) {
-            scFadeDef->DeleteFade(m_stageEff);
+            DeleteFadeOf(m_stageEff);
             OpenStreamMenu(ccMenu, 9);
             OffDraw();
             actProccess++;
@@ -1189,9 +1198,7 @@ void ccBoss08::OnThinkDie()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", OnThinkDie__8ccBoss08Fv);
-#endif
+
 void ccBoss08::OnThinkMagic()
 {
     int count;

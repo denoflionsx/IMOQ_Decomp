@@ -88,6 +88,9 @@ void ccMakeName(char* header, char* name, char* file, int cmd);
 ccEquipmentParam* ccGetJobWeaponParam(int job, int i);
 ccSkillParam* ccGetSkillParam(int id);
 int ccSkillCheckTypeAttribute(int type);
+int ccSkillCheckType(int id);
+int ccGetArmsEffectAttribute(int a);
+void startParticleEffect2(float (*s)[4], float (*e)[4], int num, int* sw);
 void ccThAISystem(void* data);
 void ccThSpcDelete(void* data);
 void ccSpcCheckLevelUp();
@@ -196,10 +199,96 @@ void ccSpcChar::_SetArmsEffectColor(int c)
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", StartArmsEffect__9ccSpcCharFi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", CheckAction__9ccSpcCharFi);
-#ifdef NON_MATCHING
-// this and tt take each other's saved registers.
+void ccSpcChar::StartArmsEffect(int sid)
+{
+    int n;
+
+    if (ccSkillCheckType(sid) == 0) {
+        n = ccGetArmsEffectAttribute(ccSkillCheckTypeAttribute(ccGetSkillParam(sid)->type));
+        if (n) {
+            if (!armsEffectSW) {
+                armsEffectSW = 1;
+                switch (((ccSpcParam*)personality)->job) {
+                case 0:
+                    startParticleEffect2(&weaponEffPos[0], &weaponEffPos[2], n, &armsEffectSW);
+                    startParticleEffect2(&weaponEffPos[1], &weaponEffPos[3], n, &armsEffectSW);
+                    break;
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 5:
+                    startParticleEffect2(&weaponEffPos[0], &weaponEffPos[1], n, &armsEffectSW);
+                    break;
+                default:
+                    ccHalt();
+                    break;
+                }
+            }
+        }
+        else {
+            armsEffectSW = 0;
+        }
+    }
+}
+int ccSpcChar::CheckAction(int actType)
+{
+    switch (actType) {
+    case 0:
+        if (!skillStatus && actNum < 7) {
+            return 1;
+        }
+        break;
+    case 3:
+        if (skillID < 2) {
+            if (actNum == 15 || actNum == 16) {
+                return 1;
+            }
+            if (!skillStatus && actNum < 7) {
+                return 1;
+            }
+        }
+        break;
+    case 6:
+    case 7:
+        if (skillID < 2) {
+            if (actNum == 15 || actNum == 16) {
+                return 1;
+            }
+            if (!skillStatus && actNum < 9) {
+                return 1;
+            }
+        }
+        break;
+    case 1:
+        if (skillID < 2 && !skillStatus && actNum < 5) {
+            return 1;
+        }
+        break;
+    case 2:
+        if (actNum != 15 && actNum != 16 && actNum != 7 && actNum != 8 && actNum != 9) {
+            return 1;
+        }
+        break;
+    case 4:
+        if (skillID < 2 && !skillStatus && (actNum == 6 || actNum == 5)) {
+            return 1;
+        }
+        break;
+    case 5:
+        if (actNum == 0) {
+            return 1;
+        }
+        break;
+    }
+    return 0;
+}
+// Inferred inline accessor; original name unknown.
+inline ccCharBaseParam* ccChar::GetBaseParam()
+{
+    return base;
+}
+
 float ccSpcChar::DistanceToTarget(ccChar* tt)
 {
     sceVu0FVECTOR ap;
@@ -211,13 +300,10 @@ float ccSpcChar::DistanceToTarget(ccChar* tt)
         sceVu0SubVector(ap, tp, posP);
         ap[2] = 0.0f;
         ap[3] = 1.0f;
-        result = sqrtf(sceVu0InnerProduct(ap, ap)) - (tt->base->width + base->width);
+        result = sqrtf(sceVu0InnerProduct(ap, ap)) - (tt->GetBaseParam()->width + GetBaseParam()->width);
     }
     return result;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", DistanceToTarget__9ccSpcCharFP6ccChar);
-#endif
 int ccSpcChar::CheckBootStatus()
 {
     return ccSpcManager.registry[SpcListNum].bootParam;
