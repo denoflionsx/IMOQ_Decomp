@@ -896,15 +896,14 @@ void ccBoss01::OnThinkEscape()
     }
 }
 
-#ifdef NON_MATCHING
 void ccBoss01::OnThinkRandDrive()
 {
-    float d;
-    float m[4][4];
-    float v[4];
+    float next;
+    float mat[4][4];
+    float offset[4];
 
-    if (!(centerDist <= 1000.0f)) {
-        ZERO_VECTOR(moveVector);
+    if (centerDist > 1000.0f) {
+        ClearVector(moveVector);
         ExecPattern(5, 0, 0, 0);
         return;
     }
@@ -912,42 +911,42 @@ void ccBoss01::OnThinkRandDrive()
     case 0:
         moveSpd = 0.0f;
         actProccess++;
-        ZERO_VECTOR(m_rdInfo.tpos);
-        ZERO_VECTOR(m_rdInfo.tposP);
+        ClearVector(m_rdInfo.tpos);
+        ClearVector(m_rdInfo.tposP);
         m_rdInfo.proccessCnt = 0;
         m_rdInfo.nextDirc = 0.0f;
         m_rdInfo.maxActCnt = 0;
         m_rdInfo.afterImgCnt = 0;
         m_rdInfo.speed = 0.0f;
-        d = ccGetDirc(centerPosP, posP);
-        m_rdInfo.nextDirc = d;
+        next = ccGetDirc(centerPosP, posP);
+        m_rdInfo.nextDirc = next;
         m_rdInfo.speed = 10.0f;
-        ZERO_VECTOR(v);
-        v[0] = 250.0f;
-        sceVu0UnitMatrix(m);
-        sceVu0RotMatrixZ(m, m, -1.5707964f);
-        sceVu0RotMatrixZ(m, m, d);
-        sceVu0ApplyMatrix(v, m, v);
-        sceVu0AddVector(m_rdInfo.tposP, posP, v);
+        ClearVector(offset);
+        offset[0] = 250.0f;
+        sceVu0UnitMatrix(mat);
+        sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+        sceVu0RotMatrixZ(mat, mat, next);
+        sceVu0ApplyMatrix(offset, mat, offset);
+        sceVu0AddVector(m_rdInfo.tposP, posP, offset);
         ccTransPosP2W(m_rdInfo.tpos, m_rdInfo.tpos);
         break;
     case 1:
         switch (m_rdInfo.proccessCnt) {
         case 0:
             if (actCount++ == 25) {
-                float nd;
+                float d;
 
                 actCount = 0;
-                nd = m_rdInfo.nextDirc;
-                nd += 2.6179941f;
-                if (!(nd <= 3.1415927f)) {
-                    nd -= 6.2831855f;
+                d = m_rdInfo.nextDirc;
+                d += 2.6179941f;
+                if (d > 3.1415927f) {
+                    d -= 6.2831855f;
                 }
-                if (nd < -3.1415927f) {
-                    nd += 6.2831855f;
+                if (d < -3.1415927f) {
+                    d += 6.2831855f;
                 }
-                m_rdInfo.nextDirc = nd;
-                m_rdInfo.proccessCnt++;
+                m_rdInfo.nextDirc = d;
+                ++m_rdInfo.proccessCnt;
                 m_rdInfo.speed = 50.0f;
             }
             break;
@@ -955,29 +954,29 @@ void ccBoss01::OnThinkRandDrive()
         case 2:
         case 3:
             if (actCount++ == 30) {
-                float nd;
+                float d;
 
-                nd = m_rdInfo.nextDirc;
-                nd += 2.0943952f;
-                if (!(nd <= 3.1415927f)) {
-                    nd -= 6.2831855f;
+                d = m_rdInfo.nextDirc;
+                d += 2.0943952f;
+                if (d > 3.1415927f) {
+                    d -= 6.2831855f;
                 }
                 actCount = 0;
-                m_rdInfo.nextDirc = nd;
-                m_rdInfo.proccessCnt++;
+                m_rdInfo.nextDirc = d;
+                ++m_rdInfo.proccessCnt;
             }
             break;
         case 4:
-            ZERO_VECTOR(moveVector);
-            actProccess++;
+            ClearVector(moveVector);
+            ++actProccess;
             return;
         }
-        ZERO_VECTOR(v);
-        v[0] = m_rdInfo.speed;
-        sceVu0UnitMatrix(m);
-        sceVu0RotMatrixZ(m, m, -1.5707964f);
-        sceVu0RotMatrixZ(m, m, m_rdInfo.nextDirc);
-        sceVu0ApplyMatrix(moveVector, m, v);
+        ClearVector(offset);
+        offset[0] = m_rdInfo.speed;
+        sceVu0UnitMatrix(mat);
+        sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+        sceVu0RotMatrixZ(mat, mat, m_rdInfo.nextDirc);
+        sceVu0ApplyMatrix(moveVector, mat, offset);
         if ((m_rdInfo.afterImgCnt++ & 3) == 0) {
             EntryAfterImage(&m_eai);
             if (m_rdInfo.afterImgCnt == 3) {
@@ -986,10 +985,10 @@ void ccBoss01::OnThinkRandDrive()
         }
         break;
     case 2: {
-        unsigned int r = ccRand() & 0xFF;
+        unsigned int rnd = ccRand() & 0xFF;
 
-        if (r > 0x7F) {
-            if (r < 0xF0) {
+        if (rnd > 0x7F) {
+            if (rnd < 0xF0) {
                 SpdDown(0.0f, 5.0f);
                 ChangeAction(4, 3, 4);
                 actCount = 0;
@@ -1009,9 +1008,6 @@ void ccBoss01::OnThinkRandDrive()
     }
     ccSetDirc(&dirc[2], moveDirc, 0x100);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss01", OnThinkRandDrive__8ccBoss01Fv);
-#endif
 
 void ccBoss01::OnThinkReturn()
 {
