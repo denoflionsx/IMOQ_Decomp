@@ -23,11 +23,12 @@ This is a matching PS2 decompilation of USA SLUS_202.67. See
 - `config/main.*`: main layouts, symbols, and checksum.
 - `config/<overlay>/<overlay>.*`: the same files for `gcmn`, `demo`, `desktop`, and `toppage`.
 - `config/iso.sha1`, `config/undefined_syms.txt`: shared input checksums and symbols.
+- `config/<overlay>/<overlay>.imports.txt`: remaining explicit address imports; prefer linked ownership.
 - `src/`, `include/`: reconstructed source and declarations.
 - `iso/`: locally extracted retail files; ignored by Git.
 - `asm/`, `assets/`, `build/`, `obj/`: generated files; ignored by Git.
 - `tools/setup.py`: pinned tool downloads.
-- `tools/buildtools/`: the Metrowerks compiler wrapper and ELF adapter.
+- `tools/buildtools/`: the Metrowerks compiler and linker wrappers and the ELF adapter.
 
 ## Code style
 
@@ -84,7 +85,7 @@ Keep provisional constructs such as `if (1) {}` labeled `// FAKEMATCH`. Do not r
 
 ## Choosing the next file or function
 
-When matching TUs within a function, match them in predicted difficulty order using this formula:
+Choose the next function within a TU by predicted difficulty:
 `f_i = instruction_count + 3*branch_count + 2*jump_count + 2*label_count`
 
 When choosing which TU to match next, use a similar formula:

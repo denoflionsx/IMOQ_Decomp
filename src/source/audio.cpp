@@ -379,6 +379,7 @@ void Audio_control::SetData()
 INCLUDE_ASM("asm/desktop/nonmatchings/source/audio", SetData__13Audio_controlFv);
 #endif
 
+#ifdef NON_MATCHING
 void Audio_control::ControlDataSet(ccLayer* TempLayer)
 {
     layer = TempLayer;
@@ -386,6 +387,9 @@ void Audio_control::ControlDataSet(ccLayer* TempLayer)
     SetViewFrame(layer, laysize.x, laysize.y, laysize.wid, laysize.hi, 0.85714287f);
     ClearFlg = saveData->clearFlag;
 }
+#else
+INCLUDE_ASM("asm/desktop/nonmatchings/source/audio", ControlDataSet__13Audio_controlFP7ccLayer);
+#endif
 
 void Audio_control::DelData()
 {
@@ -478,6 +482,7 @@ void Audio_control::AddStrList()
     }
 }
 
+#ifdef NON_MATCHING
 int Audio_control::SelectMode()
 {
     char colortitle[30] = "";
@@ -568,6 +573,10 @@ int Audio_control::SelectMode()
     }
     return Mode;
 }
+#else
+INCLUDE_RODATA("asm/desktop/nonmatchings/source/audio", lit2132_42EDC8);
+INCLUDE_ASM("asm/desktop/nonmatchings/source/audio", SelectMode__13Audio_controlFv);
+#endif
 
 void Audio_control::Strlist()
 {
@@ -855,6 +864,7 @@ void Audio_control::WriteStrList(int listNO, int MinMax)
 INCLUDE_ASM("asm/desktop/nonmatchings/source/audio", WriteStrList__13Audio_controlFii);
 #endif
 
+#ifdef NON_MATCHING
 void Audio_control::WriteList()
 {
     int counter;
@@ -889,6 +899,9 @@ void Audio_control::WriteList()
     }
     TimeAlphaCurDraw(20, csr + 1, 0);
 }
+#else
+INCLUDE_ASM("asm/desktop/nonmatchings/source/audio", WriteList__13Audio_controlFv);
+#endif
 
 void Audio_control::ListMove(int& listNO, int& MinMax, int& Number)
 {

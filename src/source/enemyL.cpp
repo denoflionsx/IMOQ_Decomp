@@ -772,13 +772,17 @@ void ccEnemyL::delLight()
 }
 
 // Extra skills indexed by elgType (1-3).
+#ifdef NON_MATCHING
 static const int elgSkillTbl[3][8] = {
     { 0xC4, 0xC8, 0xCC, 0xD0, 0x104, 0x108, 0x10C, 0x110 },
     { 0xF4, 0xF8, 0xFC, 0x100, 0xD4, 0xD8, 0xDC, 0xE0 },
     { 0xE4, 0xE8, 0xEC, 0xF0, 0x114, 0x118, 0x11C, 0x120 },
 };
 
-// TODO: recover elgSkillTbl ownership and its relation to the preceding jump table.
+#else
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/enemyL", elgSkillTbl);
+#endif
+
 #ifdef NON_MATCHING
 void ccEnemyL::setExtendSkill()
 {

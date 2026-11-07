@@ -219,6 +219,8 @@ ROOTTOWN05::ROOTTOWN05()
     LensFlare[5] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sflenz_1", 0), 1);
 }
 #else
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town05", lit974_5D5780);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town05", lit975_5D5790);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/town05", __ct__10ROOTTOWN05Fv);
 #endif
 
@@ -235,6 +237,7 @@ ROOTTOWN05::~ROOTTOWN05()
     }
 }
 
+#ifdef NON_MATCHING
 void ROOTTOWN05::DrawBG()
 {
     static signed char init;
@@ -270,6 +273,11 @@ void ROOTTOWN05::DrawBG()
     bg2[0]->Draw();
     ccLayer::active = worldman->bgLayer[1];
 }
+#else
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town05", lit1242_5D57A0);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town05", lit1243_5D57B0);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/town05", DrawBG__10ROOTTOWN05Fv);
+#endif
 
 ICONPOS RT05ICONPOS[6] = {
     { 92, 215, 231, 120, -1, -1, -1, -1, 128 }, { 62, 82, 231, 96, -1, -1, -1, -1, 128 }, { 14, 66, 231, 48, -1, -1, -1, -1, 128 },

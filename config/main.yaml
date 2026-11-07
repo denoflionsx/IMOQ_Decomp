@@ -1,4 +1,3 @@
-# Source units, section order, and padding. Edit this file directly.
 name: SLUS_202.67 main (.hack//Infection USA)
 sha1: 644ab53fddcc25441a85e7781d8393e70b7f67d8
 options:
@@ -36,6 +35,7 @@ options:
   make_full_disasm_for_code: true
   disassemble_all: true
   do_c_func_detection: false
+  create_c_files: false
   migrate_rodata_to_functions: false
   auto_link_sections: []
   ld_legacy_generation: true
@@ -54,7 +54,44 @@ segments:
   - {start: auto, type: o, name: src/source/mwUtils_PS2.c, section: .text.mwInit .text.mwBload .text.mwLoadOverlay,
     linker_section_order: .text}
   - [0x368, pad, pad_368]
-  - [0x370, asm, system/system]
+  - {start: 0x370, type: cpp, name: system/system, linker_entry: false}
+  - {start: auto, type: o, name: src/system/system.cpp, section: .text.InitFirst__6ccHeapFv .text.SearchFree__10ccHeapFreeFUi .text.AddTbl__10ccHeapFreeFUi .text._ccMalloc__FUiUiUii
+      .text._ccFree__FPv .text.ccMemReduce__FPvUi .text.ccMalloc__FUi .text.ccMallocB__FUi
+      .text.ccMemalign__FUiUi .text.ccMemalignB__FUiUi .text.ccFree__FPv .text.__nw__FUi
+      .text.__dl__FPv .text.ccPrtChunkName__FP12ccChunkIndex .text.MenuFunc__13ccSysMenuItemFv .text.MenuFunc__18ccSysMenuItemOnOffFv
+      .text.MenuFunc__17ccSysMenuItemPushFv .text.MenuFunc__16ccSysMenuItemSelFv .text.MenuFunc__9ccSysMenuFv .text.MenuFunc__12ccSysSubMenuFv
+      .text.ccCmpChunkName__FPCcPCc .text.ccCmpChunkPathName__FPCcPCcP12ccChunkIndexi .text.ccSetSearchChunkName__FR17ccSearchChunkNamePCc .text.ccGetExternalIndex__FPC12ccChunkIndex
+      .text.ccGetExternalCCSIndex__FPC12ccChunkIndex .text.ccMatchIndex__FRC17ccSearchChunkNamePC12ccChunkIndex .text.Reset__19ccChunkSearchResultFUs .text.SetTbl__19ccChunkSearchResultFP12ccChunkBasis
+      .text.Reset__19ccSubstSearchResultFUs .text.SetTbl__19ccSubstSearchResultFPvUs .text.ccSetViewScreenClipMatrix__FPA4_fPA4_fPA4_ffffffffff .text.ccRotate__FRff
+      .text.ccMatchStr2__FPCcPCcPCci .text.ccMatchStr__FPCcPCc .text.SetAnalogStick__FPfPUcii .text.Init__5ccPadFUcUc
+      .text.Ctrl__5ccPadFv .text.SetActuater__5ccPadFiii .text.Read__5ccPadFv .text.ccPadThread__FP6ccTscb
+      .text.ccGetTexBuffSizeSub__FUcUsUs .text.ccGetTexTransSize__FUcUsUs .text.ccGetTexTransW__FUcUs .text.__ct__13ccFrameBufferFv
+      .text.ccGetBuffAdrs__FUcss .text.ccGetPageAdrs__FUcss .text.Init__12ccDrawPacketFi .text.UnifyFreeWorkAll__12ccDrawPacketFv
+      .text.GetFreeWork__12ccDrawPacketFiRP15ccDrawPacketTag .text.SearchFreeWork__12ccDrawPacketFiRP15ccDrawPacketTagi .text.__ct__16ccDrawPacketCtrlFv .text.GetWork__16ccDrawPacketCtrlFi
+      .text.Init__9ccBltDataFUcUcUsUs .text.MakePacketLoadDataSub__9ccBltDataFP7ccLayeriP10_sceDmaTag .text.MakePacketLoadDataSub__9ccBltDataFP7ccLayerP10_sceDmaTag .text.LoadData__9ccBltDataFv
+      .text.SetDataAdrs__9ccBltDataFP1 .text.__ct__8ccBltGrpFv .text.__dt__8ccBltGrpFv .text.SetBuffAdrs__8ccBltGrpFs
+      .text.AddBltInfo__8ccBltGrpFP9ccBltData .text.AddLoadImageDL__8ccBltGrpFP7ccLayer .text.GetWindowPos__6ccViewFPi .text.GetScreenClip__6ccViewFPf
+      .text.GetScreenClip__6ccViewFPi .text.ApplyLayerScreenMatrix__6ccViewFPiPf .text.SetFrame__6ccViewFffffffff .text.SetAspect__6ccViewFff
+      .text.SetLayerCenter__6ccViewFff .text.SetView__6ccViewFRC5ccCamPA4_f .text.__ct__9ccDrawEnvFv .text.Reset__9ccDrawEnvFv
+      .text.SetMipmap__9ccDrawEnvFii .text.SetMipmapMode__9ccDrawEnvFii .text.SetLightNormal__9ccDrawEnvFPfPfPf .text.SetLightColor__9ccDrawEnvFPfPfPfPf
+      .text.SetAmbient__9ccDrawEnvFPf .text.SetAmbient__9ccDrawEnvFUi .text.GetAmbient__9ccDrawEnvFv .text.GetAmbient__9ccDrawEnvFPf
+      .text.SetFogBlend__9ccDrawEnvFfUi .text.ResetFogBlend__9ccDrawEnvFv .text.SetFog__9ccDrawEnvFffffUi .text.SetFog__9ccDrawEnvFffUi
+      .text.CheckRange__7ccLightFP14ccLightSetInfoPf .text.SetLightMatrix__9ccDrawEnvFPA4_fPA4_fPf .text.EigenVector__FPfPfPA4_f .text.EigenVec2Mat__FPA4_fPfPf
+      .text.m2a__FPfPA4_f .text.a2m__FPA4_fPf .text.Init__13ccRasterNoizeFP7ccLayer .text.SetYH__13ccRasterNoizeFii
+      .text.SetY__13ccRasterNoizeFi .text.SetTex__13ccRasterNoizeFUiUi .text.SetNoize__13ccRasterNoizeFi .text.MakePacket__13ccRasterNoizeFv
+      .text.__ct__15ccBufferReverceFv .text.Init__15ccBufferReverceFv .text.MakePacket__15ccBufferReverceFv .text.__ct__16ccBufferSamplingFv
+      .text.Init__16ccBufferSamplingFv .text.SetReflex__16ccBufferSamplingFffUi .text.SetShade__16ccBufferSamplingFifUi .text.SetShade__16ccBufferSamplingFiiiiifUi
+      .text.iFuncBuffSampling0__FP9bsPacket0 .text.iFuncBuffSampling1__FP9bsPacket1 .text.MakePacket__16ccBufferSamplingFP7ccLayer .text.StoreDLNode__12ccDLSortNodeFP16ccDrawPacketCtrl
+      .text.AddPacketBack__16ccDrawPacketCtrlFP10_sceDmaTagP10_sceDmaTag .text.Add__8ccDLSortFfP10_sceDmaTagP10_sceDmaTag .text.Init__7ccLayerFsP6ccView .text.__dt__7ccLayerFv
+      .text.Refresh__7ccLayerFv .text.AddAll__7ccLayerFP10_sceDmaTag .text.OffFlipExcept__7ccLayerFv .text.OnFlipExcept__7ccLayerFv
+      .text.Add__7ccLayerFv .text.Del__7ccLayerFv .text.iFuncDrawBuffTrans__FP15BuffTransPacket .text.ccMakePacketDrawBuffTrans__FUiUiUiUiUiPiP7ccLayer
+      .text.MakePacketDrawBuffTrans__7ccLayerFP10ccTexChunk .text.Open__10ccPcmSoundFv .text.StartPlay__10ccPcmSoundFv .text.NextData__10ccPcmSoundFv
+      .text.EndPlay__10ccPcmSoundFv .text.__dt__10ccPcmSoundFv .text.Close__10ccPcmSoundFv .text.GetWriteBlock__10ccPcmSoundFv
+      .text.SetWriteBlock__10ccPcmSoundFv .text.PlayThread__10ccPcmSoundFP6ccTscb .text.ccPsmSoundPlayTh__FP6ccTscb .text.DmacVIF1__Fv
+      .text.VSyncCallBack__Fv .text.InitCCSys__Fv .text.Ctrl__8ccSystemFv .text.ccRefrashDL__Fv
+      .text.Init__8ccSystemFv .text.RefrashDMA__8ccSystemFv .text.SendDMA__8ccSystemFv .text.SetDisplayOffset__8ccSystemFii
+      .text.SwapDoubleBuffer__8ccSystemFi .text.SetFrameRate__8ccSystemFi .text.GetFrameRate__8ccSystemFv .text.SetScreenMode__8ccSystemFUsUsUi
+      .text.SetScreenModeMain__8ccSystemFv, linker_section_order: .text}
   - [0xb624, asm, mw/runtime]
   - [0xd760, asm, msl/iostream]
   - [0xdc48, asm, sdk/sceGsResetGraph]
@@ -244,7 +281,13 @@ segments:
   - [0x366b0, asm, sdk/_write_r]
   - [0x36710, asm, sdk/__swsetup]
   - [0x36820, asm, system/libcc3d]
-  - [0x400e0, asm, system/shadow]
+  - {start: 0x400e0, type: cpp, name: system/shadow, linker_entry: false}
+  - {start: auto, type: o, name: src/system/shadow.cpp, section: .text.SetShadowNormal2__FP6Spad00 .text.SetShadowWork2__FP6Spad00iP12ccChunkIndex .text.DecodeShadowModel__FP11ccMmatChunkP12ccChunkIndexP14ccStreamReaderR14ccVertexMinMum .text.Draw__13ccShadowModelFP16ccDrawModelParam
+      .text.SetShadowGSReg__14ccShadowPacketFP7ccLayersssUcUc .text.TransFrameBuffer__FP7ccLayerssUcUcUiUi .text.FillTexBuffer__FP7ccLayerssUcUcUiiUi .text.TransShadowTex__14ccShadowPacketFi
+      .text.FillShadowBuff__14ccShadowPacketFUc .text.SetShadowPacket__14ccShadowPacketFv .text.SetShadowPacketAll__14ccShadowPacketFv .text.GetPacketList__14ccShadowPacketFi
+      .text.AddPacket__14ccShadowPacketFiPvPv .text.__ct__14ccShadowPacketFsP6ccView .text.__ct__14ccShadowPacketFP13ccShadowChunkP6ccView .text.__dt__14ccShadowPacketFv
+      .text.SetBuffer__14ccShadowPacketFiiii .text.__dt__10ccModifierFv .text.__dt__9ccMorpherFv .text.__dt__11ccOmniLightFv
+      .text.__dt__11ccSpotLightFv .text.__dt__13ccDirectLightFv .text.__dt__14ccDistantLightFv, linker_section_order: .text}
   - [0x437e0, asm, system/libccs]
   - [0x49990, asm, system/libccs2]
   - {start: 0x52ec0, type: cpp, name: system/libhit, linker_entry: false}
@@ -293,7 +336,11 @@ segments:
   - {start: 0x5a840, type: cpp, name: system/oakdebug, linker_entry: false}
   - {start: auto, type: o, name: src/system/oakdebug.cpp, section: .text.vLineSysInit__Fi .text.vLineSend__Fv, linker_section_order: .text}
   - [0x5a858, pad, pad_5A858]
-  - [0x5a860, asm, system/sprite]
+  - {start: 0x5a860, type: cpp, name: system/sprite, linker_entry: false}
+  - {start: auto, type: o, name: src/system/sprite.cpp, section: .text.__ct__8ccSpriteFv .text.__dt__8ccSpriteFv .text.SetPrim__8ccSpriteFii .text.SendPacket__8ccSpriteFv
+      .text.MakePacket__8ccSpriteFii .text.MakePacketStr__8ccSpriteFPci .text.SetTag__8ccSpriteFP11ccSpriteTex .text.CopyTex__8ccSpriteFP8ccSprite
+      .text.Trans__8ccSpriteFv .text.SetTex__8ccSpriteFPcPci .text.__ct__6ccMaskFii .text.__dt__6ccMaskFv
+      .text.SendPacketS__6ccMaskFv .text.MakePacketS__6ccMaskFii, linker_section_order: .text}
   - [0x5c900, asm, system/font]
   - {start: 0x5faa0, type: cpp, name: system/fade, linker_entry: false}
   - {start: auto, type: o, name: src/system/fade.cpp, section: .text.__ct__8ccScFadeFv .text.__dt__8ccScFadeFv .text.Init__8ccScFadeFv
@@ -301,10 +348,34 @@ segments:
       .text.EntryFade__8ccScFadeFiiiffff .text.ContinueFade__8ccScFadeFiii .text.CheckFade__8ccScFadeFi .text.DeleteFade__8ccScFadeFi
       .text.SetTag__8ccScFadeFP13ccScFadeTexDL, linker_section_order: .text}
   - [0x6060c, pad, pad_6060C]
-  - [0x60610, asm, source/camera]
-  - [0x63440, asm, source/filelib]
-  - [0x65630, asm, source/mcard]
-  - [0x67180, asm, source/mother]
+  - {start: 0x60610, type: cpp, name: source/camera, linker_entry: false}
+  - {start: auto, type: o, name: src/source/camera.cpp, section: .text.ccThCamera__FPv .text.ccThCameraDelete__FPv .text.cameraInit__Fi .text.checkCameraID__Fv
+      .text.checkCameraType__Fv .text.cameraMain__Fv .text.setCameraCtrlType__Fi .text.checkCameraCtrlType__Fv
+      .text.cameraSet__Fv .text.cameraSetPos__FPfi .text.cameraSetView__FPfi .text.cameraSetRot__FPfi
+      .text.cameraGetPos__FPfi .text.cameraGetView__FPfi .text.cameraGetRot__FPfi .text.cameraGetRot2__FPfi
+      .text.changeCamera__Fi .text.cameraSetManual__FPf .text.cameraPosCalc__FPfP6CAMERA .text.cameraSetEyeLevel__FPfPf
+      .text.avoidObstacle__FPfPfPfP6CAMERA .text.cameraParamChange__FPfPf .text.cameraShockAbsorber__Fv .text.cameraShake__Fiiii
+      .text.checkCameraShakeRange__FPf .text.checkCameraDistModValue__Fv .text.cameraSoftReset__Fv .text.cameraSoftResetParam__Fssf
+      .text.ccTransPosW2CZW__FPfPff, linker_section_order: .text}
+  - {start: 0x63440, type: cpp, name: source/filelib, linker_entry: false}
+  - {start: auto, type: o, name: src/source/filelib.cpp, section: .text.ccInitFileList__Fv .text.ccFileListDeleteOne__FP10ccFileList .text.ccAddFileList__FP10ccFileList .text.ccAddFileListOne__FP10ccFileList
+      .text.ccAddFileListName__FiPc .text.fileConflictCheck__FP10ccFileList .text.ccFileExistCheck__Fi .text.ccLoadResourceFL__Fv
+      .text.FileReadTh__FP6ccTscb .text.UngzipTh__FP6ccTscb .text.ccFileListLoad__FPv .text.searchFname__FP8FILELIST
+      .text.ccLoadFLAdd__FP10ccFileList .text.ccLoadFLAddOne__FP10ccFileList .text.ccLoadFLStart__Fv .text.loadCheck__Fv, linker_section_order: .text}
+  - {start: 0x65630, type: cpp, name: source/mcard, linker_entry: false}
+  - {start: auto, type: o, name: src/source/mcard.cpp, section: .text.ccMcardInit__Fv .text.__ct__7ccMcardFv .text.getInfo__7ccMcardFii .text.Format__7ccMcardFii
+      .text.MakeDir__7ccMcardFii .text.DataWrite__7ccMcardFiiiPvi .text.SaveSys__7ccMcardFiiPvi .text.DataRead__7ccMcardFiiiPvii
+      .text.ReadSys__7ccMcardFiiPvii .text.CheckPort__7ccMcardFii .text.errorCheck__7ccMcardFii, linker_section_order: .text}
+  - {start: 0x67180, type: cpp, name: source/mother, linker_entry: false}
+  - {start: auto, type: o, name: src/source/mother.cpp, section: .text.Init__6ccGameFv .text.ChangeRequest__6ccGameFii .text.InitScene__6ccGameFv .text.ChangeScene__6ccGameFiiiiii
+      .text.ChangeArea__6ccGameFii .text.CheckSceneReplace__6ccGameFv .text.CompArea__6ccGameFv .text.CompTown__6ccGameFv
+      .text.CompField__6ccGameFv .text.CompDungeon__6ccGameFv .text.SetInBattle__6ccGameFi .text.ccResetPlayTime__Fv
+      .text.ccAddPlayTime__Fv .text.ccThMotherDelete__FPv .text.ccThMother__FPv .text.ccLoadOverlay__FiPc
+      .text.ccThLoadOverlay__FP6ccTscb .text.ccSetupDemo__Fv .text.ccSetupDesktop__Fv .text.ccSetupToppage__Fv
+      .text.ccSetupNewGame__Fv .text.ccSetupGameCtrl__Fv .text.ccThExecuteStream__FP6ccTscb .text.ccSetFileListCmn__Fv
+      .text.ccSetFileListGcmn__Fv .text.ccSetFileListTown__Fv .text.ccSetFileListTownDel__Fv .text.ccSetFileListField__Fv
+      .text.ccSetFileListFieldDel__Fv .text.ccSetFileListDungeon__Fv .text.ccSetFileListDungeonDel__Fv .text.ccSetFileListDemo__Fv
+      .text.ccSetFileListDesktop__Fv .text.ccSetFileListToppage__Fv, linker_section_order: .text}
   - [0x69b00, asm, source/dtmenu]
   - [0x715e0, asm, source/sdmng]
   - [0x794b0, asm, source/sndlib]
@@ -337,7 +408,14 @@ segments:
       .text.ccLoadDispThDel__FPv .text.ccLoadDispTh__FPv .text.ccLoadDispCheck__Fv, linker_section_order: .text}
   - [0x9c454, pad, pad_9C454]
   - [0x9c460, asm, source/world_man]
-  - [0xa4580, asm, source/message]
+  - {start: 0xa4580, type: cpp, name: source/message, linker_entry: false}
+  - {start: auto, type: o, name: src/source/message.cpp, section: .text.__ct__9ccMessageFv .text.__dt__9ccMessageFv .text.Disp__9ccMessageFv .text.Close__9ccMessageFv
+      .text.CloseInstant__9ccMessageFv .text.SetMsg__9ccMessageFP9ccMsgDataPc .text.Open__9ccMessageFP9ccMsgDataPcii .text.Change__9ccMessageFP9ccMsgDataPcii
+      .text.SetMsg__9ccMessageFP11ccEvMsgDataPc .text.Open__9ccMessageFP11ccEvMsgDataPcii .text.Change__9ccMessageFP11ccEvMsgDataPcii .text.Check__9ccMessageFi
+      .text.DispMsg__9ccMessageFP9ccMsgDataPc .text.DispMsg__9ccMessageFP11ccEvMsgDataPc .text.SetInfo__9ccMessageFPPc .text.OpenInfo__9ccMessageFPcPcPcPcii
+      .text.ChangeInfo__9ccMessageFPcPcPcPcii .text.DispInfo__9ccMessageFPcPcPcPc .text.__ct__9ccChatMsgFv .text.__dt__9ccChatMsgFv
+      .text.Disp__9ccChatMsgFi .text.CheckScope__9ccChatMsgFv .text.OpenChat__9ccChatMsgFP6ccCharPc .text.CloseChat__9ccChatMsgFv
+      .text.DrawWindow__9ccChatMsgFiiiii, linker_section_order: .text}
   - [0xa6c70, asm, source/evmng]
   - [0xb7860, asm, source/menuwin]
   - [0xbc2f0, asm, source/particle]
@@ -357,7 +435,7 @@ segments:
   - [0x1ed480, databin, vu/kfa14x16]
   - [0x1f2180, databin, vu/ef12x20]
   - [0x1f5600, databin, vu/ef8x16]
-  - [0x1f7200, data, system/system]
+  - [0x1f7200, .data, system/system]
   - [0x1f7420, data, mw/runtime]
   - [0x1f7440, data, sdk/sceGsResetGraph]
   - [0x1f7450, data, sdk/sceGsResetPath]
@@ -395,11 +473,11 @@ segments:
   - [0x1fb2b0, .data, system/ungzip]
   - [0x1fb422, pad, pad_1FB422]
   - [0x1fb430, data, system/font]
-  - [0x1fb6f0, data, source/camera]
-  - [0x1fb700, data, source/filelib]
+  - [0x1fb6f0, .data, source/camera]
+  - [0x1fb700, .data, source/filelib]
   - [0x1fb840, data, source/datatbl]
-  - [0x206be0, data, source/mcard]
-  - [0x206d80, data, source/mother]
+  - [0x206be0, .data, source/mcard]
+  - [0x206d80, .data, source/mother]
   - [0x206f20, data, source/dtmenu]
   - [0x207010, data, source/sdmng]
   - [0x2071e0, data, source/sndlib]
@@ -426,7 +504,7 @@ segments:
   - [0x248410, .data, source/calc]
   - [0x248420, pad, pad_248420]
   - [0x248480, .rodata, source/mwUtils_PS2]
-  - [0x248488, rodata, system/system]
+  - [0x248488, .rodata, system/system]
   - [0x2485e0, rodata, mw/runtime]
   - [0x248710, rodata, msl/iostream]
   - [0x248800, rodata, sdk/sceGsSetDefDispEnv]
@@ -487,13 +565,13 @@ segments:
   - [0x24b26b, pad, pad_24B26B]
   - [0x24b270, .rodata, system/thread]
   - [0x24b278, pad, pad_24B278]
-  - [0x24b280, rodata, system/sprite]
+  - [0x24b280, .rodata, system/sprite]
   - [0x24b340, rodata, system/font]
   - [0x24b380, .rodata, system/fade]
-  - [0x24b390, rodata, source/camera]
-  - [0x24b3b0, rodata, source/filelib]
-  - [0x24b670, rodata, source/mcard]
-  - [0x24b980, rodata, source/mother]
+  - [0x24b390, .rodata, source/camera]
+  - [0x24b3b0, .rodata, source/filelib]
+  - [0x24b670, .rodata, source/mcard]
+  - [0x24b980, .rodata, source/mother]
   - [0x24bf58, rodata, source/dtmenu]
   - [0x24c0b0, rodata, source/sdmng]
   - [0x24d350, rodata, source/sndlib]
@@ -507,7 +585,7 @@ segments:
   - [0x253e98, .rodata, source/loaddisp]
   - [0x253fb2, pad, pad_253FB2]
   - [0x253fb8, rodata, source/world_man]
-  - [0x255848, rodata, source/message]
+  - [0x255848, .rodata, source/message]
   - [0x2558a0, rodata, source/evmng]
   - [0x256380, rodata, source/evtbl]
   - [0x256c80, rodata, source/evmsg]
@@ -515,10 +593,12 @@ segments:
   - [0x272bc0, rodata, source/menuwin]
   - [0x272c78, rodata, source/particle]
   - [0x274560, rodata, source/effect]
-  - {start: 0x275100, type: asm, name: system/system.sinit, linker_section: .init, linker_section_order: .init}
+  - {start: 0x275100, type: asm, name: system/system.sinit, linker_section: .init, linker_section_order: .init, linker_entry: false}
+  - {start: auto, type: o, name: src/system/system.cpp, section: .init, linker_section_order: .init}
   - {start: 0x2751f0, type: asm, name: msl/iostream.sinit, linker_section: .init, linker_section_order: .init}
   - {start: 0x275210, type: asm, name: system/libcc3d.sinit, linker_section: .init, linker_section_order: .init}
-  - {start: 0x275310, type: asm, name: source/mother.sinit, linker_section: .init, linker_section_order: .init}
+  - {start: 0x275310, type: asm, name: source/mother.sinit, linker_section: .init, linker_section_order: .init, linker_entry: false}
+  - {start: auto, type: o, name: src/source/mother.cpp, section: .init, linker_section_order: .init}
   - {start: 0x2753e0, type: asm, name: source/sdmng.sinit, linker_section: .init, linker_section_order: .init}
   - {start: 0x275690, type: asm, name: source/sndSYS.sinit, linker_section: .init, linker_section_order: .init,
     linker_entry: false}
@@ -527,43 +607,67 @@ segments:
   - {start: 0x275780, type: asm, name: source/evmng.sinit, linker_section: .init, linker_section_order: .init}
   - {start: 0x275830, type: asm, name: source/effect.sinit, linker_section: .init, linker_section_order: .init}
   - [0x275970, data, static_init]
-  - {start: 0x2759a0, type: data, name: system/system.vt, linker_section_order: .vtables}
+  - {start: 0x2759a0, type: data, name: system/system.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/system/system.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x275a00, type: data, name: msl/iostream.vt, linker_section_order: .vtables}
   - {start: 0x275a30, type: data, name: system/libcc3d.vt, linker_section_order: .vtables}
   - {start: 0x275aa0, type: data, name: source/strdemo.vt, linker_section_order: .vtables}
   - {start: 0x275af0, type: data, name: source/area.vt, linker_section_order: .vtables}
   - {start: 0x275b10, type: data, name: source/area01.vt, linker_section_order: .vtables}
-  - {start: 0x275b30, type: data, name: source/area02.vt, linker_section_order: .vtables}
-  - {start: 0x275b50, type: data, name: source/area03.vt, linker_section_order: .vtables}
+  - {start: 0x275b30, type: data, name: source/area02.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/area02.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x275b50, type: data, name: source/area03.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/area03.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x275b70, type: data, name: source/area04.vt, linker_section_order: .vtables}
-  - {start: 0x275b90, type: data, name: source/area05.vt, linker_section_order: .vtables}
-  - {start: 0x275bb0, type: data, name: source/area07.vt, linker_section_order: .vtables}
+  - {start: 0x275b90, type: data, name: source/area05.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/area05.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x275bb0, type: data, name: source/area07.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/area07.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x275bd0, type: data, name: source/area06.vt, linker_section_order: .vtables}
   - {start: 0x275bf0, type: data, name: source/areab0.vt, linker_section_order: .vtables}
-  - {start: 0x275c10, type: data, name: source/areabk0.vt, linker_section_order: .vtables}
+  - {start: 0x275c10, type: data, name: source/areabk0.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/areabk0.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x275c30, type: data, name: source/fellow.vt, linker_section_order: .vtables}
-  - {start: 0x275c60, type: data, name: source/fellow01.vt, linker_section_order: .vtables}
-  - {start: 0x275c90, type: data, name: source/fellow02.vt, linker_section_order: .vtables}
-  - {start: 0x275cc0, type: data, name: source/fellow03.vt, linker_section_order: .vtables}
-  - {start: 0x275cf0, type: data, name: source/fellow04.vt, linker_section_order: .vtables}
-  - {start: 0x275d20, type: data, name: source/fellow05.vt, linker_section_order: .vtables}
-  - {start: 0x275d50, type: data, name: source/fellow06.vt, linker_section_order: .vtables}
-  - {start: 0x275d80, type: data, name: source/fellow07.vt, linker_section_order: .vtables}
-  - {start: 0x275db0, type: data, name: source/fellow08.vt, linker_section_order: .vtables}
-  - {start: 0x275de0, type: data, name: source/fellow09.vt, linker_section_order: .vtables}
-  - {start: 0x275e10, type: data, name: source/fellow10.vt, linker_section_order: .vtables}
-  - {start: 0x275e40, type: data, name: source/fellow11.vt, linker_section_order: .vtables}
-  - {start: 0x275e70, type: data, name: source/fellow12.vt, linker_section_order: .vtables}
-  - {start: 0x275ea0, type: data, name: source/fellow13.vt, linker_section_order: .vtables}
-  - {start: 0x275ed0, type: data, name: source/fellow14.vt, linker_section_order: .vtables}
-  - {start: 0x275f00, type: data, name: source/fellow15.vt, linker_section_order: .vtables}
-  - {start: 0x275f30, type: data, name: source/fellow16.vt, linker_section_order: .vtables}
-  - {start: 0x275f60, type: data, name: source/fellow17.vt, linker_section_order: .vtables}
+  - {start: 0x275c60, type: data, name: source/fellow01.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow01.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x275c90, type: data, name: source/fellow02.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow02.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x275cc0, type: data, name: source/fellow03.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow03.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x275cf0, type: data, name: source/fellow04.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow04.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x275d20, type: data, name: source/fellow05.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow05.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x275d50, type: data, name: source/fellow06.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow06.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x275d80, type: data, name: source/fellow07.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow07.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x275db0, type: data, name: source/fellow08.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow08.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x275de0, type: data, name: source/fellow09.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow09.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x275e10, type: data, name: source/fellow10.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow10.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x275e40, type: data, name: source/fellow11.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow11.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x275e70, type: data, name: source/fellow12.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow12.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x275ea0, type: data, name: source/fellow13.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow13.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x275ed0, type: data, name: source/fellow14.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow14.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x275f00, type: data, name: source/fellow15.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow15.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x275f30, type: data, name: source/fellow16.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow16.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x275f60, type: data, name: source/fellow17.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow17.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x275f90, type: data, name: source/town01.vt, linker_section_order: .vtables}
   - {start: 0x275ff0, type: data, name: source/town02.vt, linker_section_order: .vtables}
   - {start: 0x276020, type: data, name: source/town03.vt, linker_section_order: .vtables}
   - {start: 0x276050, type: data, name: source/town04.vt, linker_section_order: .vtables}
-  - {start: 0x276080, type: data, name: source/town05.vt, linker_section_order: .vtables}
+  - {start: 0x276080, type: data, name: source/town05.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/town05.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x2760b0, type: data, name: source/entctrl.vt, linker_section_order: .vtables}
   - {start: 0x2760c0, type: data, name: source/enemy.vt, linker_section_order: .vtables}
   - {start: 0x2760e0, type: data, name: source/enesub.vt, linker_section_order: .vtables}
@@ -576,36 +680,43 @@ segments:
   - {start: 0x2761d0, type: data, name: source/enemyC.vt, linker_section_order: .vtables}
   - {start: 0x2761f0, type: data, name: source/enemyD.vt, linker_section_order: .vtables}
   - {start: 0x276210, type: data, name: source/enemyE.vt, linker_section_order: .vtables}
-  - {start: 0x276230, type: data, name: source/enemyF.vt, linker_section_order: .vtables}
+  - {start: 0x276230, type: data, name: source/enemyF.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/enemyF.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x276250, type: data, name: source/enemyG.vt, linker_section_order: .vtables}
   - {start: 0x276270, type: data, name: source/enemyH.vt, linker_section_order: .vtables}
   - {start: 0x276290, type: data, name: source/enemyI.vt, linker_section_order: .vtables}
   - {start: 0x2762b0, type: data, name: source/enemyK.vt, linker_section_order: .vtables}
-  - {start: 0x2762d0, type: data, name: source/enemyL.vt, linker_section_order: .vtables}
+  - {start: 0x2762d0, type: data, name: source/enemyL.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/enemyL.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x2762f0, type: data, name: source/enemyP.vt, linker_section_order: .vtables}
   - {start: 0x276310, type: data, name: source/enemyS.vt, linker_section_order: .vtables}
   - {start: 0x276330, type: data, name: source/enemyT.vt, linker_section_order: .vtables}
   - {start: 0x276350, type: data, name: source/enemyU.vt, linker_section_order: .vtables}
-  - {start: 0x276370, type: data, name: source/enemyV.vt, linker_section_order: .vtables}
+  - {start: 0x276370, type: data, name: source/enemyV.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/enemyV.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x276390, type: data, name: source/enemyW.vt, linker_section_order: .vtables}
   - {start: 0x2763b0, type: data, name: source/enemyz.vt, linker_section_order: .vtables}
   - {start: 0x2763d0, type: data, name: source/gimmick.vt, linker_section_order: .vtables}
   - {start: 0x2763e0, type: data, name: source/gmbox.vt, linker_section_order: .vtables}
   - {start: 0x2763f0, type: data, name: source/gmcircle.vt, linker_section_order: .vtables}
-  - {start: 0x276400, type: data, name: source/gmetc.vt, linker_section_order: .vtables}
+  - {start: 0x276400, type: data, name: source/gmetc.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/gmetc.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x276420, type: data, name: source/gmfood.vt, linker_section_order: .vtables}
-  - {start: 0x276430, type: data, name: source/gmgate.vt, linker_section_order: .vtables}
+  - {start: 0x276430, type: data, name: source/gmgate.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/gmgate.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x276440, type: data, name: source/gmidol.vt, linker_section_order: .vtables}
   - {start: 0x276450, type: data, name: source/gmsymbol.vt, linker_section_order: .vtables}
   - {start: 0x276460, type: data, name: source/boss.vt, linker_section_order: .vtables}
   - {start: 0x276510, type: data, name: source/bosseff.vt, linker_section_order: .vtables}
-  - {start: 0x2767a0, type: data, name: source/boss01.vt, linker_section_order: .vtables}
+  - {start: 0x2767a0, type: data, name: source/boss01.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/boss01.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x276840, type: data, name: source/boss02.vt, linker_section_order: .vtables}
   - {start: 0x276978, type: data, name: source/boss03.vt, linker_section_order: .vtables}
   - {start: 0x276ad0, type: data, name: source/boss04.vt, linker_section_order: .vtables}
   - {start: 0x276b70, type: data, name: source/boss05.vt, linker_section_order: .vtables}
   - {start: 0x276cb0, type: data, name: source/boss06.vt, linker_section_order: .vtables}
-  - {start: 0x276d50, type: data, name: source/boss07.vt, linker_section_order: .vtables}
+  - {start: 0x276d50, type: data, name: source/boss07.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/boss07.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x276df0, type: data, name: source/boss08.vt, linker_section_order: .vtables}
   - {start: 0x276f30, type: data, name: source/boss08_b.vt, linker_section_order: .vtables}
   - {start: 0x277070, type: data, name: source/boss08_c.vt, linker_section_order: .vtables}
@@ -618,18 +729,19 @@ segments:
   - {start: 0x277610, type: data, name: source/effect2.vt, linker_section_order: .vtables}
   - {start: 0x277a10, type: data, name: source/merchan.vt, linker_section_order: .vtables}
   - {start: 0x277a20, type: data, name: source/rtownnpc.vt, linker_section_order: .vtables}
-  - {start: 0x277a30, type: data, name: source/dog.vt, linker_section_order: .vtables}
+  - {start: 0x277a30, type: data, name: source/dog.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/dog.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x277a40, type: data, name: source/pgbreed.vt, linker_section_order: .vtables}
   - {start: 0x277a50, type: data, name: source/player.vt, linker_section_order: .vtables}
   - {start: 0x277a60, type: data, name: source/spc.vt, linker_section_order: .vtables}
   - {start: 0x277a70, type: data, name: source/DataControl.vt, linker_section_order: .vtables}
   - [0x277af0, sdata, linker_data]
-  - [0x277b00, sdata, system/system]
+  - [0x277b00, .sdata, system/system]
   - [0x277b18, sdata, system/libcc3d]
   - [0x277b20, .sdata, system/ungzip]
   - [0x277b28, .sdata, system/thread]
-  - [0x277b2c, sdata, source/camera]
-  - [0x277b34, sdata, source/mother]
+  - [0x277b2c, .sdata, source/camera]
+  - [0x277b34, .sdata, source/mother]
   - [0x277b90, sdata, source/dtmenu]
   - [0x277ba0, sdata, source/sdmng]
   - [0x277c74, .sdata, source/sndSYS]
@@ -646,13 +758,18 @@ segments:
   - [0x277fd0, .sdata, source/calc]
   - [0x277fd4, sdata, source/evWav3]
   - [0x277fe0, sdata, source/evWav4]
-  - [0x277ff0, sdata, source/area02]
-  - [0x277ff8, sdata, source/area03]
+  - {start: 0x277ff0, type: sdata, name: source/area02, linker_entry: false}
+  - {start: auto, type: o, name: src/source/area02.cpp, section: .sdata, linker_section_order: .sdata}
+  - {start: 0x277ff8, type: sdata, name: source/area03, linker_entry: false}
+  - {start: auto, type: o, name: src/source/area03.cpp, section: .sdata, linker_section_order: .sdata}
   - [0x278000, sdata, source/area04]
-  - [0x278008, sdata, source/area05]
-  - [0x278010, sdata, source/area07]
+  - {start: 0x278008, type: sdata, name: source/area05, linker_entry: false}
+  - {start: auto, type: o, name: src/source/area05.cpp, section: .sdata, linker_section_order: .sdata}
+  - {start: 0x278010, type: sdata, name: source/area07, linker_entry: false}
+  - {start: auto, type: o, name: src/source/area07.cpp, section: .sdata, linker_section_order: .sdata}
   - [0x278018, sdata, source/area06]
-  - [0x278020, sdata, source/areabk0]
+  - {start: 0x278020, type: sdata, name: source/areabk0, linker_entry: false}
+  - {start: auto, type: o, name: src/source/areabk0.cpp, section: .sdata, linker_section_order: .sdata}
   - [0x278028, sdata, source/book]
   - [0x278168, sdata, source/town01]
   - [0x278170, sdata, source/town02]
@@ -663,7 +780,8 @@ segments:
   - [0x2781b8, sdata, source/boss]
   - [0x2781c0, sdata, source/bosseff]
   - [0x2781d8, sdata, source/boss06]
-  - [0x2781e0, sdata, source/boss07]
+  - {start: 0x2781e0, type: sdata, name: source/boss07, linker_entry: false}
+  - {start: auto, type: o, name: src/source/boss07.cpp, section: .sdata, linker_section_order: .sdata}
   - [0x2781e8, sdata, source/boss08_b]
   - [0x2781f0, sdata, source/kyviaGomora]
   - [0x2781f8, sdata, source/effect2]
@@ -678,28 +796,43 @@ segments:
   - [0x2782c0, sdata, source/spc]
   - [0x2782d0, sdata, source/world]
   - [0x278300, sdata, source/dungeon]
-  - [0x2783b4, sdata, source/demo]
-  - [0x2783ec, sdata, source/DataControl]
+  - {start: 0x2783b4, type: sdata, name: source/demo, linker_entry: false}
+  - {start: auto, type: o, name: src/source/demo.cpp, section: .sdata, linker_section_order: .sdata}
+  - {start: 0x2783ec, type: sdata, name: source/DataControl, linker_entry: false}
+  - {start: auto, type: o, name: src/source/DataControl.cpp, section: .sdata, linker_section_order: .sdata}
   - [0x278454, sdata, source/opening]
-  - [0x27848c, sdata, source/mpeg]
-  - [0x278494, sdata, source/MediaTbl]
-  - [0x2784cc, sdata, source/desktop]
+  - {start: 0x27848c, type: sdata, name: source/mpeg, linker_entry: false}
+  - {start: auto, type: o, name: src/source/mpeg.cpp, section: .sdata, linker_section_order: .sdata}
+  - {start: 0x278494, type: sdata, name: source/MediaTbl, linker_entry: false}
+  - {start: auto, type: o, name: src/source/MediaTbl.cpp, section: .sdata, linker_section_order: .sdata}
+  - {start: 0x2784cc, type: sdata, name: source/desktop, linker_entry: false}
+  - {start: auto, type: o, name: src/source/desktop.cpp, section: .sdata, linker_section_order: .sdata}
   - [0x278504, sdata, source/desktopMode]
-  - [0x27853c, sdata, source/acces]
-  - [0x278574, sdata, source/audio]
+  - {start: 0x27853c, type: sdata, name: source/acces, linker_entry: false}
+  - {start: auto, type: o, name: src/source/acces.cpp, section: .sdata, linker_section_order: .sdata}
+  - {start: 0x278574, type: sdata, name: source/audio, linker_entry: false}
+  - {start: auto, type: o, name: src/source/audio.cpp, section: .sdata, linker_section_order: .sdata}
   - [0x2785b8, sdata, source/mailer]
-  - [0x278610, sdata, source/webnews]
-  - [0x278648, sdata, source/savedata]
-  - [0x2786a0, sdata, source/htmltbl]
-  - [0x2786d8, sdata, source/walltbl]
-  - [0x27871c, sdata, source/wavetbl]
-  - [0x278758, sdata, source/stfroll]
+  - {start: 0x278610, type: sdata, name: source/webnews, linker_entry: false}
+  - {start: auto, type: o, name: src/source/webnews.cpp, section: .sdata, linker_section_order: .sdata}
+  - {start: 0x278648, type: sdata, name: source/savedata, linker_entry: false}
+  - {start: auto, type: o, name: src/source/savedata.cpp, section: .sdata, linker_section_order: .sdata}
+  - {start: 0x2786a0, type: sdata, name: source/htmltbl, linker_entry: false}
+  - {start: auto, type: o, name: src/source/htmltbl.cpp, section: .sdata, linker_section_order: .sdata}
+  - {start: 0x2786d8, type: sdata, name: source/walltbl, linker_entry: false}
+  - {start: auto, type: o, name: src/source/walltbl.cpp, section: .sdata, linker_section_order: .sdata}
+  - {start: 0x27871c, type: sdata, name: source/wavetbl, linker_entry: false}
+  - {start: auto, type: o, name: src/source/wavetbl.cpp, section: .sdata, linker_section_order: .sdata}
+  - {start: 0x278758, type: sdata, name: source/stfroll, linker_entry: false}
+  - {start: auto, type: o, name: src/source/stfroll.cpp, section: .sdata, linker_section_order: .sdata}
   - [0x278778, sdata, source/NameEntry]
-  - [0x2787d0, sdata, source/NameCodeTbl]
-  - {start: 0x278880, type: sbss, vram: 0x378880, name: system/system}
+  - {start: 0x2787d0, type: sdata, name: source/NameCodeTbl, linker_entry: false}
+  - {start: auto, type: o, name: src/source/NameCodeTbl.cpp, section: .sdata, linker_section_order: .sdata}
+  - [0x278808, pad, pad_278808]
+  - {start: 0x278880, type: .sbss, vram: 0x378880, name: system/system}
   - {start: 0x278880, type: sbss, vram: 0x3788f0, name: msl/iostream}
   - {start: 0x278880, type: sbss, vram: 0x3788f4, name: system/libcc3d}
-  - {start: 0x278880, type: sbss, vram: 0x3788f8, name: system/shadow}
+  - {start: 0x278880, type: .sbss, vram: 0x3788f8, name: system/shadow}
   - {start: 0x278880, type: sbss, vram: 0x3788fc, name: system/libccs}
   - {start: 0x278880, type: sbss, vram: 0x378900, name: system/libccs2}
   - {start: 0x278880, type: .sbss, vram: 0x378908, name: system/libhit}
@@ -707,10 +840,10 @@ segments:
   - {start: 0x278880, type: .sbss, vram: 0x37893c, name: system/cdvd}
   - {start: 0x278880, type: .sbss, vram: 0x378944, name: system/thread}
   - {start: 0x278880, type: sbss, vram: 0x378950, name: system/font}
-  - {start: 0x278880, type: sbss, vram: 0x37896c, name: source/camera}
-  - {start: 0x278880, type: sbss, vram: 0x3789a4, name: source/filelib}
-  - {start: 0x278880, type: sbss, vram: 0x3789bc, name: source/mcard}
-  - {start: 0x278880, type: sbss, vram: 0x3789c0, name: source/mother}
+  - {start: 0x278880, type: .sbss, vram: 0x37896c, name: source/camera}
+  - {start: 0x278880, type: .sbss, vram: 0x3789a4, name: source/filelib}
+  - {start: 0x278880, type: .sbss, vram: 0x3789bc, name: source/mcard}
+  - {start: 0x278880, type: .sbss, vram: 0x3789c0, name: source/mother}
   - {start: 0x278880, type: sbss, vram: 0x3789d0, name: source/dtmenu}
   - {start: 0x278880, type: sbss, vram: 0x3789dc, name: source/sndlib}
   - {start: 0x278880, type: .sbss, vram: 0x378a10, name: source/sndSYS}
@@ -726,23 +859,40 @@ segments:
   - {start: 0x278880, type: sbss, vram: 0x378af8, name: source/areabk0}
   - {start: 0x278880, type: sbss, vram: 0x378b00, name: source/book}
   - {start: 0x278880, type: sbss, vram: 0x378b04, name: source/fellow}
-  - {start: 0x278880, type: sbss, vram: 0x378b08, name: source/fellow01}
-  - {start: 0x278880, type: sbss, vram: 0x378b0c, name: source/fellow02}
-  - {start: 0x278880, type: sbss, vram: 0x378b10, name: source/fellow03}
-  - {start: 0x278880, type: sbss, vram: 0x378b14, name: source/fellow04}
-  - {start: 0x278880, type: sbss, vram: 0x378b18, name: source/fellow05}
-  - {start: 0x278880, type: sbss, vram: 0x378b1c, name: source/fellow06}
-  - {start: 0x278880, type: sbss, vram: 0x378b20, name: source/fellow07}
-  - {start: 0x278880, type: sbss, vram: 0x378b24, name: source/fellow08}
-  - {start: 0x278880, type: sbss, vram: 0x378b28, name: source/fellow09}
-  - {start: 0x278880, type: sbss, vram: 0x378b2c, name: source/fellow10}
-  - {start: 0x278880, type: sbss, vram: 0x378b30, name: source/fellow11}
-  - {start: 0x278880, type: sbss, vram: 0x378b34, name: source/fellow12}
-  - {start: 0x278880, type: sbss, vram: 0x378b38, name: source/fellow13}
-  - {start: 0x278880, type: sbss, vram: 0x378b3c, name: source/fellow14}
-  - {start: 0x278880, type: sbss, vram: 0x378b40, name: source/fellow15}
-  - {start: 0x278880, type: sbss, vram: 0x378b44, name: source/fellow16}
-  - {start: 0x278880, type: sbss, vram: 0x378b48, name: source/fellow17}
+  - {start: 0x278880, type: o, vram: 0x378b08, name: src/source/fellow01.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378b08, name: source/fellow01, linker_entry: false}
+  - {start: 0x278880, type: o, vram: 0x378b0c, name: src/source/fellow02.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378b0c, name: source/fellow02, linker_entry: false}
+  - {start: 0x278880, type: o, vram: 0x378b10, name: src/source/fellow03.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378b10, name: source/fellow03, linker_entry: false}
+  - {start: 0x278880, type: o, vram: 0x378b14, name: src/source/fellow04.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378b14, name: source/fellow04, linker_entry: false}
+  - {start: 0x278880, type: o, vram: 0x378b18, name: src/source/fellow05.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378b18, name: source/fellow05, linker_entry: false}
+  - {start: 0x278880, type: o, vram: 0x378b1c, name: src/source/fellow06.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378b1c, name: source/fellow06, linker_entry: false}
+  - {start: 0x278880, type: o, vram: 0x378b20, name: src/source/fellow07.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378b20, name: source/fellow07, linker_entry: false}
+  - {start: 0x278880, type: o, vram: 0x378b24, name: src/source/fellow08.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378b24, name: source/fellow08, linker_entry: false}
+  - {start: 0x278880, type: o, vram: 0x378b28, name: src/source/fellow09.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378b28, name: source/fellow09, linker_entry: false}
+  - {start: 0x278880, type: o, vram: 0x378b2c, name: src/source/fellow10.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378b2c, name: source/fellow10, linker_entry: false}
+  - {start: 0x278880, type: o, vram: 0x378b30, name: src/source/fellow11.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378b30, name: source/fellow11, linker_entry: false}
+  - {start: 0x278880, type: o, vram: 0x378b34, name: src/source/fellow12.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378b34, name: source/fellow12, linker_entry: false}
+  - {start: 0x278880, type: o, vram: 0x378b38, name: src/source/fellow13.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378b38, name: source/fellow13, linker_entry: false}
+  - {start: 0x278880, type: o, vram: 0x378b3c, name: src/source/fellow14.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378b3c, name: source/fellow14, linker_entry: false}
+  - {start: 0x278880, type: o, vram: 0x378b40, name: src/source/fellow15.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378b40, name: source/fellow15, linker_entry: false}
+  - {start: 0x278880, type: o, vram: 0x378b44, name: src/source/fellow16.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378b44, name: source/fellow16, linker_entry: false}
+  - {start: 0x278880, type: o, vram: 0x378b48, name: src/source/fellow17.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378b48, name: source/fellow17, linker_entry: false}
   - {start: 0x278880, type: sbss, vram: 0x378b4c, name: source/town01}
   - {start: 0x278880, type: sbss, vram: 0x378b5c, name: source/town02}
   - {start: 0x278880, type: sbss, vram: 0x378b74, name: source/town03}
@@ -751,12 +901,14 @@ segments:
   - {start: 0x278880, type: sbss, vram: 0x378ba8, name: source/entctrl}
   - {start: 0x278880, type: sbss, vram: 0x378bac, name: source/enemy}
   - {start: 0x278880, type: sbss, vram: 0x378bb0, name: source/enesub}
-  - {start: 0x278880, type: sbss, vram: 0x378bb8, name: source/gmgate}
+  - {start: 0x278880, type: o, vram: 0x378bb8, name: src/source/gmgate.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378bb8, name: source/gmgate, linker_entry: false}
   - {start: 0x278880, type: sbss, vram: 0x378bbc, name: source/bosseff}
   - {start: 0x278880, type: sbss, vram: 0x378bcc, name: source/boss02}
   - {start: 0x278880, type: sbss, vram: 0x378bd0, name: source/boss03}
   - {start: 0x278880, type: sbss, vram: 0x378bd4, name: source/boss06}
-  - {start: 0x278880, type: sbss, vram: 0x378bd8, name: source/boss07}
+  - {start: 0x278880, type: o, vram: 0x378bd8, name: src/source/boss07.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378bd8, name: source/boss07, linker_entry: false}
   - {start: 0x278880, type: sbss, vram: 0x378bdc, name: source/boss08}
   - {start: 0x278880, type: sbss, vram: 0x378be0, name: source/boss08_b}
   - {start: 0x278880, type: sbss, vram: 0x378be8, name: source/boss08_c}
@@ -766,10 +918,13 @@ segments:
   - {start: 0x278880, type: sbss, vram: 0x378bfc, name: source/kyvia04}
   - {start: 0x278880, type: sbss, vram: 0x378c04, name: source/effect2}
   - {start: 0x278880, type: sbss, vram: 0x378c08, name: source/rtownnpc}
-  - {start: 0x278880, type: sbss, vram: 0x378c18, name: source/dog}
+  - {start: 0x278880, type: o, vram: 0x378c18, name: src/source/dog.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378c18, name: source/dog, linker_entry: false}
   - {start: 0x278880, type: sbss, vram: 0x378c20, name: source/pgbreed}
-  - {start: 0x278880, type: sbss, vram: 0x378c24, name: source/pgrider}
-  - {start: 0x278880, type: sbss, vram: 0x378c30, name: source/ccnavi}
+  - {start: 0x278880, type: o, vram: 0x378c24, name: src/source/pgrider.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378c24, name: source/pgrider, linker_entry: false}
+  - {start: 0x278880, type: o, vram: 0x378c30, name: src/source/ccnavi.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378c30, name: source/ccnavi, linker_entry: false}
   - {start: 0x278880, type: sbss, vram: 0x378c48, name: source/gamectrl}
   - {start: 0x278880, type: sbss, vram: 0x378c64, name: source/menu}
   - {start: 0x278880, type: sbss, vram: 0x378c8c, name: source/skill}
@@ -779,14 +934,18 @@ segments:
   - {start: 0x278880, type: sbss, vram: 0x378d04, name: source/world}
   - {start: 0x278880, type: sbss, vram: 0x378d78, name: source/dungeon}
   - {start: 0x278880, type: sbss, vram: 0x378da0, name: source/tobj}
-  - {start: 0x278880, type: sbss, vram: 0x378db0, name: source/mpeg}
-  - {start: 0x278880, type: sbss, vram: 0x378e0c, name: source/desktop}
-  - {start: 0x278880, type: sbss, vram: 0x378e10, name: source/walltbl}
-  - {start: 0x278880, type: sbss, vram: 0x378e14, name: source/stfroll}
+  - {start: 0x278880, type: o, vram: 0x378db0, name: src/source/mpeg.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378db0, name: source/mpeg, linker_entry: false}
+  - {start: 0x278880, type: o, vram: 0x378e0c, name: src/source/desktop.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378e0c, name: source/desktop, linker_entry: false}
+  - {start: 0x278880, type: o, vram: 0x378e10, name: src/source/walltbl.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378e10, name: source/walltbl, linker_entry: false}
+  - {start: 0x278880, type: o, vram: 0x378e14, name: src/source/stfroll.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378e14, name: source/stfroll, linker_entry: false}
   - {start: 0x278880, type: sbss, vram: 0x378e18, name: source/NameEntry}
   - {start: 0x278880, type: sbss, vram: 0x378e1c, name: source/toppage}
   - {start: 0x278880, type: bss, vram: 0x378e80, name: source/crt0}
-  - {start: 0x278880, type: bss, vram: 0x378fd0, name: system/system}
+  - {start: 0x278880, type: .bss, vram: 0x378fd0, name: system/system}
   - {start: 0x278880, type: bss, vram: 0x379bc0, name: mw/runtime}
   - {start: 0x278880, type: bss, vram: 0x379c00, name: sdk/_motionComp0}
   - {start: 0x278880, type: bss, vram: 0x379e00, name: sdk/topThread}
@@ -810,9 +969,9 @@ segments:
   - {start: 0x278880, type: bss, vram: 0x382e60, name: system/libccs2}
   - {start: 0x278880, type: .bss, vram: 0x382f60, name: system/libhit}
   - {start: 0x278880, type: bss, vram: 0x383c60, name: system/font}
-  - {start: 0x278880, type: bss, vram: 0x383ce0, name: source/camera}
-  - {start: 0x278880, type: bss, vram: 0x383ec0, name: source/filelib}
-  - {start: 0x278880, type: bss, vram: 0x387000, name: source/mcard}
+  - {start: 0x278880, type: .bss, vram: 0x383ce0, name: source/camera}
+  - {start: 0x278880, type: .bss, vram: 0x383ec0, name: source/filelib}
+  - {start: 0x278880, type: .bss, vram: 0x387000, name: source/mcard}
   - {start: 0x278880, type: bss, vram: 0x387600, name: source/sdmng}
   - {start: 0x278880, type: bss, vram: 0x387a00, name: source/sndlib}
   - {start: 0x278880, type: .bss, vram: 0x387a40, name: source/sndSYS}

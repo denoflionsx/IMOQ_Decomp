@@ -101,8 +101,6 @@ static void ccSetupDemo();
 static void ccSetupDesktop();
 static void ccSetupToppage();
 static void ccSetupNewGame();
-// FAKEMATCH: the empty block changes MWCC literal ordering.
-#ifdef NON_MATCHING
 static void ccSetupGameCtrl();
 void ccSetFileListCmn();
 void ccSetFileListGcmn();
@@ -726,6 +724,8 @@ static void ccSetupNewGame()
     cameraInit(0);
 }
 
+#ifdef NON_MATCHING
+// FAKEMATCH: the empty block changes MWCC literal ordering.
 static void ccSetupGameCtrl()
 {
     ccTscb* tscb;

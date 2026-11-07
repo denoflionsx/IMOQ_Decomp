@@ -296,6 +296,7 @@ void ccEnemyF::action()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyF", action__8ccEnemyFFv);
 #endif
 
+#ifdef NON_MATCHING
 // FAKEMATCH: provisional declarations alter MWCC literal ordering.
 void ccEnemyF::exclusive()
 {
@@ -322,6 +323,9 @@ void ccEnemyF::exclusive()
         }
     }
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyF", exclusive__8ccEnemyFFv);
+#endif
 
 void ccEnemyF::note(ccAnmNote* note)
 {

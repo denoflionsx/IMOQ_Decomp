@@ -11,6 +11,9 @@ pip install -r requirements.txt
 python tools/setup.py
 ```
 
+Under WSL, keep the checkout on the Linux filesystem for faster linking and
+reliable file watching. Windows mounts such as `/mnt/c` may not deliver change events.
+
 Extract `SLUS_202.67`, `GCMN.PRG`, `DEMO.PRG`, `DESKTOP.PRG`, and
 `TOPPAGE.PRG` from your USA disc into `iso/`, without directory prefixes.
 The PRGs are in the disc's `DATA/` directory. For an ISO:
@@ -21,13 +24,19 @@ python configure.py
 ninja
 ```
 
-Configuration verifies the inputs, extracts the ELF's main load image, and runs
-Splat. It cleans generated artifacts by default; `--noclean` preserves them.
-Reconfigure after changing layouts, compiler flags, source files, or assembly includes.
+Configuration verifies inputs, extracts the ELF's main load image, and runs Splat.
+It cleans generated artifacts by default; `--noclean` and `--objdiff` preserve them.
+Reconfigure after changing layouts, compiler flags, the source-file inventory, or
+assembly includes. Ordinary source and header edits only need Ninja.
 
-Outputs are `build/SLUS_202.67.{elf,map,rom}` and equivalents for each PRG.
-All five image checksums must report `OK`. The ELF files are link containers;
-the `.rom` files are the byte-matching load images.
+MWLD links main and all overlays together using `build/link.lcf` and `link.json`.
+It derives overlay headers from linked boundaries; extracted retail headers are
+references. Outputs are `build/SLUS_202.67.{elf,xMAP}` and a `.rom` and `.map` per
+image. All five checksums must report `OK`.
+
+The ELF has empty overlay sections, as in retail; the `.rom` files contain the
+matching load images. GNU-style `.map` files combine xMAP input ranges, ELF symbols,
+headers, and padding for correct ROM offsets in asm-differ and `mapfile_parser`.
 
 ## Comparing code
 
@@ -39,15 +48,16 @@ tools/objdiff/objdiff-cli report generate -p . -o progress/report.json -f json-p
 ```
 
 Open the repository in [objdiff](https://github.com/encounter/objdiff) 3.8.3 or newer.
-Launch the GUI from the activated environment so it can invoke Ninja. Under WSL,
-watch mode needs a checkout on the Linux filesystem; Windows mounts such as
-`/mnt/c` may not deliver file-change events.
+Launch the GUI from the activated environment so it can invoke Ninja.
 
 References in `obj/<target>/` include unfinished code and libraries. Comparison
 objects exclude assembly fallbacks. Use `complete_code` and `complete_units`
-for completed-TU progress; `matched_data` does not establish data ownership or
-cover all game data. Image checksums exclude BSS, whose bounds and symbol
-addresses must also be checked in the map.
+for completed-TU progress. README also counts linked C/C++ functions in partial
+units, using retail function sizes after image verification; fallback functions
+remain excluded. Placeholder compilation can change compiler state, so check
+the combined object's C/C++ when an initial compiler-only comparison differs.
+`matched_data` does not establish data ownership or cover all game data. Image
+checksums exclude BSS; check its bounds and symbol addresses in the map.
 
 Enable an unfinished source attempt:
 
@@ -84,7 +94,7 @@ python tools/diff/diff.py 0x2d90 0x3240 -t gcmn --no-pager
 For JSON output, build first and use `--format json` without `-m` or `-w`.
 For the first differing image byte, run
 `python -m mapfile_parser first_diff -v us-main -e little`.
-`compile_commands.json` supplies approximate Clang editor settings.
+`compile_commands.json` supplies approximate Clang editor settings, including data-only units.
 
 ## Partial units and build objects
 
@@ -99,9 +109,9 @@ Files beside each source object's path in `build/<target>/src/` serve different 
 | `.raw.o` | Untouched initial compiler output, without assembly fallbacks. |
 | `.o` | Comparison copy with GNU-compatible ELF metadata. |
 | `.asm.raw.o` | Untouched mwccgap placeholder compilation, for partial units. |
-| `.asm.o` | Combined C/C++ and assembly object, for partial units. |
+| `.asm.o` | Combined C/C++ and assembly object with native MWCC metadata, for partial units. |
 
-`build/src/` contains the copies adapted for linking. A partial linked unit's
+`build/src/` contains the MWLD link copies; `build/link/` holds the staged link inputs. A partial linked unit's
 `--nonmatching` attempt goes under `build/<target>/nonmatching/src/`; it does not
 replace the linked fallback.
 

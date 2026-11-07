@@ -19,7 +19,7 @@ versions:
     build_dir: build/
     map: build/GCMN.PRG.map
     compiled_target: build/GCMN.PRG.rom
-    elf: build/GCMN.PRG.elf
+    elf: build/SLUS_202.67.elf
     expected_dir: expected/
     asm: asm/gcmn
     nonmatchings: asm/gcmn/nonmatchings
@@ -30,7 +30,7 @@ versions:
     build_dir: build/
     map: build/DEMO.PRG.map
     compiled_target: build/DEMO.PRG.rom
-    elf: build/DEMO.PRG.elf
+    elf: build/SLUS_202.67.elf
     expected_dir: expected/
     asm: asm/demo
     nonmatchings: asm/demo/nonmatchings
@@ -41,7 +41,7 @@ versions:
     build_dir: build/
     map: build/DESKTOP.PRG.map
     compiled_target: build/DESKTOP.PRG.rom
-    elf: build/DESKTOP.PRG.elf
+    elf: build/SLUS_202.67.elf
     expected_dir: expected/
     asm: asm/desktop
     nonmatchings: asm/desktop/nonmatchings
@@ -52,7 +52,7 @@ versions:
     build_dir: build/
     map: build/TOPPAGE.PRG.map
     compiled_target: build/TOPPAGE.PRG.rom
-    elf: build/TOPPAGE.PRG.elf
+    elf: build/SLUS_202.67.elf
     expected_dir: expected/
     asm: asm/toppage
     nonmatchings: asm/toppage/nonmatchings
