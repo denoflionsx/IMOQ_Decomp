@@ -125,8 +125,6 @@ void ccThCameraDelete(void*)
     }
 }
 
-#ifdef NON_MATCHING
-
 #pragma global_optimizer off
 void cameraInit(int type)
 {
@@ -136,7 +134,7 @@ void cameraInit(int type)
     int allResetFlag;
 
     allResetFlag = 1;
-    if (game->area == 2 && game->dungeon == game->dungeonPrev && game->floor == game->floorPrev) {
+    if (game->GetArea() == 2 && game->GetDungeon() == game->GetDungeonPrev() && game->GetFloor() == game->GetFloorPrev()) {
         allResetFlag = 0;
     }
     switch (type) {
@@ -177,9 +175,6 @@ void cameraInit(int type)
     }
 }
 #pragma global_optimizer reset
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/camera", cameraInit__Fi);
-#endif
 
 int checkCameraID()
 {

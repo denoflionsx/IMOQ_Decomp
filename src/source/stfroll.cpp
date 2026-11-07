@@ -326,6 +326,11 @@ inline void SetFrameOf(float x, float y, float w, float h, float cx, float cy, f
     l->view->SetFrame(x, y, w, h, cx, cy, ax, ay);
 }
 
+inline void SetFrameOf(ccLayer* l, float x, float y, float w, float h, float cx, float cy, float ax, float ay)
+{
+    l->view->SetFrame(x, y, w, h, cx, cy, ax, ay);
+}
+
 ccThStaffRollCtrl::ccThStaffRollCtrl()
 {
     int i;
@@ -444,7 +449,7 @@ void ccThStaffRollCtrl::ChangePage(int n)
         m_ax = 5.0f;
         m_ay = 5.0f;
     }
-    m_layer->view->SetFrame(0.0f, 0.0f, m_w, m_h, m_cx, m_cy, m_ax, m_ay);
+    SetFrameOf(m_layer, 0.0f, 0.0f, m_w, m_h, m_cx, m_cy, m_ax, m_ay);
     m_layer->view->SetLayerCenter(m_cx, m_cy);
     m_transparency = 0.0f;
     if (n >= m_pageNum) {
@@ -546,7 +551,7 @@ void ccThStaffRollCtrl::_Random()
         t = 1.0f;
     }
     m_transparency = t;
-    m_layer->view->SetFrame(0.0f, 0.0f, w, h, cx, cy, ax, ay);
+    SetFrameOf(m_layer, 0.0f, 0.0f, w, h, cx, cy, ax, ay);
     for (i = 0; i < 19; i++) {
         for (stopNum = 0; stopNum < 44; stopNum++) {
             lineBuffer[stopNum] = abs(ccRand()) % 94 + 33;
@@ -657,8 +662,6 @@ void ccThStaffRollCtrl::_Fix()
     }
 }
 
-#ifdef NON_MATCHING
-
 void ccThStaffRollCtrl::_End()
 {
     ccThStaffRollLine* line;
@@ -671,29 +674,31 @@ void ccThStaffRollCtrl::_End()
     tblNum = 19;
     t = m_transparency;
     bgt = m_bgTransparency;
-    if (m_proccess == 0) {
-        m_layer->view->SetFrame(0.0f, 0.0f, m_w, m_h, m_cx, m_cy, m_ax, m_ay);
-        if (m_count++ >= SR_BG_FIX_TIME) {
-            m_ax -= 1.0f / SR_BG_FADEOUT_TIME;
-            m_ay -= 1.0f / SR_BG_FADEOUT_TIME;
-            if (m_ax < 0.0f) {
-                m_ax = 0.0f;
+    switch (m_proccess) {
+    case 0:
+            SetFrameOf(m_layer, 0.0f, 0.0f, m_w, m_h, m_cx, m_cy, m_ax, m_ay);
+            if (m_count++ >= SR_BG_FIX_TIME) {
+                m_ax -= 1.0f / SR_BG_FADEOUT_TIME;
+                m_ay -= 1.0f / SR_BG_FADEOUT_TIME;
+                if (m_ax < 0.0f) {
+                    m_ax = 0.0f;
+                }
+                if (m_ay < 0.0f) {
+                    m_ay = 0.0f;
+                }
+                t -= 1.0f / SR_BG_FADEOUT_TIME;
+                if (t < 0.0f) {
+                    ChangePage(m_pageIndex + 1);
+                    return;
+                }
+                m_transparency = t;
+                bgt -= 1.0f / SR_BG_FADEOUT_TIME;
+                if (bgt < 0.0f) {
+                    bgt = 0.0f;
+                }
+                m_bgTransparency = bgt;
             }
-            if (m_ay < 0.0f) {
-                m_ay = 0.0f;
-            }
-            t -= 1.0f / SR_BG_FADEOUT_TIME;
-            if (t < 0.0f) {
-                ChangePage(m_pageIndex + 1);
-                return;
-            }
-            m_transparency = t;
-            bgt -= 1.0f / SR_BG_FADEOUT_TIME;
-            if (bgt < 0.0f) {
-                bgt = 0.0f;
-            }
-            m_bgTransparency = bgt;
-        }
+        break;
     }
     line = m_lineTbl;
     while (tblNum--) {
@@ -718,9 +723,6 @@ void ccThStaffRollCtrl::_End()
     maskBG->MakePacket(0, 1);
     maskBG->SendPacket();
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/stfroll", _End__17ccThStaffRollCtrlFv);
-#endif
 
 void ccThStaffRollCtrl::_BGOnly()
 {

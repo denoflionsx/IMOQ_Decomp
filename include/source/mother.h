@@ -63,6 +63,26 @@ public:
     {
         return fieldPrev;
     }
+
+    int GetDungeon()
+    {
+        return dungeon;
+    }
+
+    int GetDungeonPrev()
+    {
+        return dungeonPrev;
+    }
+
+    int GetFloor()
+    {
+        return floor;
+    }
+
+    int GetFloorPrev()
+    {
+        return floorPrev;
+    }
 }; /* size 0x88 */
 typedef char check_size_ccGame[sizeof(ccGame) == 0x88 ? 1 : -1];
 
