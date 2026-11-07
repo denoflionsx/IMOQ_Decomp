@@ -11,6 +11,7 @@
 #include "source/common.h"
 #include "source/entctrl.h"
 #include "source/filelib.h"
+#include "source/effect.h"
 #include "source/event.h"
 #include "source/gamectrl.h"
 #include "source/hit.h"
@@ -80,6 +81,8 @@ public:
 }; /* size 0x2f0 */
 typedef char check_size_ccRtownPC[sizeof(ccRtownPC) == 0x2f0 ? 1 : -1];
 
+ccEffect* effAfterDrain(ccChar* ch, int type);
+void ccEntryCmnd(ccChar* cmnd);
 void ccSeSetParamPC(unsigned int code, ccChar* ch, int type);
 void ccEffPawSmoke(ccChar* ch, float spd);
 
@@ -663,7 +666,161 @@ unsigned char ccRtownPC::main()
     return 0;
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", normalMode__9ccRtownPCFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", eventMode__9ccRtownPCFv);
+int ccRtownPC::eventMode()
+{
+    float ds;
+    float deg;
+    unsigned short deg0;
+    unsigned short deg1;
+    sceVu0FVECTOR lpos;
+    sceVu0FVECTOR tp;
+
+    deg0 = RAD2DEG(dirc[2]);
+    switch (evActNum) {
+    default:
+        switch (evActProcess) {
+        case 0:
+            anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[0], 0), 0);
+            evActProcess = 1;
+            bodyHit.HitEnable();
+            eventMng->entryNpcNum++;
+            ccEntryCmnd(this);
+            break;
+        case 1:
+            break;
+        }
+        break;
+    case -2:
+    case -1:
+        switch (evActProcess) {
+        case 0:
+            if (evActNum == -2) {
+                anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[1], 0), 0);
+                evActProcess = 1;
+                walkSpd = 3.5f;
+            }
+            else {
+                anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[2], 0), 0);
+                walkSpd = 10.5f;
+                evActProcess = 1;
+            }
+            break;
+        case 1:
+            ds = ccGetDist3D(pos, evNextPos);
+            deg = ccGetDirc(pos, evNextPos);
+            deg1 = RAD2DEG(deg);
+            deg0 += ccGetDircChg(deg0, deg1, 0x40);
+            dirc[2] = DEG2RAD(deg0);
+            pos[0] += walkSpd * sinf(deg);
+            pos[1] -= walkSpd * cosf(deg);
+            if (ds <= 80.0f) {
+                anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[0], 0), 0);
+                evActProcess = 2;
+            }
+            break;
+        case 2:
+            break;
+        }
+        break;
+    case 4:
+    case 5:
+        switch (evActProcess) {
+        case 0:
+            transrate = 1.0f;
+            bodyHit.HitDisable();
+            eventMng->entryNpcNum--;
+            ccDeleteCmnd(this);
+            effTransfer(this);
+            evActProcess++;
+            actCnt = 0;
+            break;
+        case 1:
+            transrate -= 0.02f;
+            if (transrate < 0.0f) {
+                transrate = 0.0f;
+            }
+            if (actCnt++ > 140) {
+                if (evActNum == 5) {
+                    return 1;
+                }
+                evActProcess++;
+            }
+            break;
+        }
+        break;
+    case 3:
+        switch (evActProcess) {
+        case 0:
+            transrate = 0.0f;
+            anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[0], 0), 0);
+            evActProcess++;
+            break;
+        case 1:
+            transrate += 0.02f;
+            if (transrate > 1.0f) {
+                transrate = 1.0f;
+                evActProcess++;
+                actCnt = 0;
+            }
+            break;
+        case 2:
+            ccEntryCmnd(this);
+            bodyHit.HitEnable();
+            eventMng->entryNpcNum++;
+            break;
+        }
+        break;
+    case 6:
+        if (evActProcess == 0) {
+            bodyHit.HitDisable();
+            anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[0], 0), 0);
+            transrate = 0.0f;
+        }
+        break;
+    case 7:
+        transrate = 1.0f;
+        evActNum = 2;
+        bodyHit.HitEnable();
+        break;
+    case -3:
+        switch (entParam.id) {
+        case 139:
+            switch (evActProcess) {
+            case 0:
+                transrate = 1.0f;
+                anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[5], 0), 0);
+                evActProcess++;
+                break;
+            case 1:
+                anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[6], 0), 0);
+                evActProcess++;
+            case 2:
+                ccSeOn(79);
+                effAfterDrain(this, 0);
+                ccSeOn(60);
+                sceVu0CopyVector(lpos, pos);
+                effVirusCrystal(lpos);
+                effRemoveTrap(lpos, 103, 121);
+                evActProcess++;
+                break;
+            case 3:
+                transrate -= 0.02f;
+                if (transrate < 0.0f) {
+                    transrate = 0.0f;
+                    evActProcess++;
+                    actCnt = 0;
+                }
+                break;
+            }
+            break;
+        }
+        break;
+    }
+    ccTransPosW2M(tp, pos);
+    pos[2] = ccLandHitCheck(tp, 0x20000002);
+    hitAttribute = checkHitResultAttlibute();
+    return 0;
+}
 #ifdef NON_MATCHING
 // Retail reloads targetNum inside the search loop.
 int ccRtownPC::whatShop()
