@@ -208,8 +208,8 @@ which starts with Kite, Mia, and Orca. The other party members are:
 | `CWM2BODY` | Helba | | |
 
 Kite, Mia, and Orca have no `npcTbl` entry. `mother.cpp` always loads `CTU1BODY`,
-the player character, so it is Kite. `CBU3BODY` and `CBU4BODY` are the only party
-bodies left over, which suggests they are Mia and Orca; which is which is unconfirmed.
+the player character, so it is Kite. `CBU3BODY` is Mia and `CBU4BODY` is Orca, as
+identified from rendered models.
 Townspeople share a few body files; for example, `CTH_K` serves Benkei, Nekoski,
 Crest, and others. `RTPC1`–`3` (`cva2`, `cwi2`, `chk2`) are variants of the
 `CTVAL`, `CTWIT`, and `CTH_K` bodies. No `npcTbl` entry uses them, so they are
@@ -267,7 +267,7 @@ in silence, and the last line of each table ends at its bank's end.
 - Controllers other than object controllers, the Hit record pairs, and Eff parameters.
 - Field and dungeon assembly, and which town file each `RT_MODELTABLE` serves.
 - Materials whose textures are not in the same file, as in `TOWN03`.
-- Which of `CBU3BODY` and `CBU4BODY` is Mia, and the code that loads `RTPC1`–`3`.
+- The code that loads `RTPC1`–`3`.
 - Line tables for the other voice banks (`PARTY`, `INU`, `FOOD`, `SPCTALK`, …).
 
 [imoqReader](https://github.com/CharlesEnding/imoqReader),
