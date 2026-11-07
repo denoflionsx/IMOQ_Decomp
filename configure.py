@@ -999,6 +999,14 @@ def configure(noclean, objdiff, modern, linker_profile=None):
             ninja.rule('disc_check', '$python tools/assets/assets.py check && touch $out', description='CHECK disc')
             ninja.build('build/disc.ok', 'disc_check', 'build/disc.packed', implicit=['config/disc.sha1'])
             defaults.append('build/disc.ok')
+            if Path('disc/iso').is_dir():
+                # The disc image: retail layout, rebuilt files, and the built executables.
+                ninja.rule('image', '$python tools/assets/assets.py image --image $out', description='IMAGE $out')
+                ninja.build('build/game.iso', 'image', 'build/disc.packed',
+                            implicit=['build/SLUS_202.67.rom', *[f'build/{b}.rom' for b in TARGETS.values() if b.endswith('.PRG')],
+                                      'disc/iso/header.bin', 'disc/iso/tail.bin', 'disc/iso/layout.json', 'iso/SLUS_202.67'])
+                ninja.build('build/game.iso.ok', 'sha1sum', 'config/image.sha1', implicit=['build/game.iso'])
+                defaults.append('build/game.iso.ok')
         ninja.default(defaults)
     reports = [report for report, _ in units]
     if objdiff:

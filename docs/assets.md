@@ -11,8 +11,10 @@ GNU gzip 1.2.4), and unpack:
 
 ```sh
 7z x "game.iso" -oiso/disc
-python tools/assets/assets.py unpack      # iso/disc -> disc/
-python configure.py && ninja              # also packs disc/ -> build/disc/ and checks it
+cp "game.iso" iso/game.iso                # optional: enables the disc image build
+python tools/assets/assets.py unpack      # iso/disc (and iso/game.iso) -> disc/
+python configure.py && ninja              # packs disc/ -> build/disc/, builds build/game.iso, checks both
+ninja build/game.iso                      # after editing: build the image without stopping at checksums
 ```
 
 `disc/` mirrors the disc and is ignored by Git. When `disc/` exists, Ninja packs it
@@ -31,6 +33,15 @@ Textures are indexed PNGs whose palettes are the texture's CLUT, so edits must k
 the image indexed. Palette alpha is the PS2 range (0x80 opaque) rescaled to 0–255.
 Mip levels are separate PNGs. Object references in `ccs.json` are indices into its
 `objects` list; the `name` fields are for reading and are ignored when packing.
+
+`build/game.iso` rebuilds the disc image from `disc/iso/`: the retail system area,
+volume descriptors, path tables, and directories (`header.bin`), the data after the
+last file (`tail.bin`), and each file's directory record (`layout.json`). Files keep
+the retail order and are packed contiguously; a file that grows moves the files
+after it, and packing patches their directory records and the volume size. The game
+opens files by path, so moved files still load. `SLUS_202.67` is the retail ELF with
+its `main` section replaced by the built load image, which must keep its size; the
+overlays build as complete files. An unedited build matches `config/image.sha1`.
 
 Every member was compressed with GNU gzip 1.2.4 at level 6, which reproduces all
 1,023; gzip 1.14 differs in the final bytes of 83 of them. Files and categories are
