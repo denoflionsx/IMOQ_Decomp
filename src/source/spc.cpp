@@ -438,7 +438,7 @@ void ccSPC::Initialise()
     registryNum = 1;
     spcConditionEffectFlag = 1;
     rp = registry;
-    rp->id = (unsigned short)ccGetCharParam(0)->base.id; // FAKEMATCH: retail loads the id unsigned
+    rp->id = (unsigned short)ccGetCharParam(0)->base.id;
     rp->partyFlag = 1;
     rp->bootParam = 0;
     rp->reserveWeapon = -1;
