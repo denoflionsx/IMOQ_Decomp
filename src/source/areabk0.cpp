@@ -79,6 +79,13 @@ inline void* GetChunk(ccStream* s, char* name)
     return s->GetChunkAdrsF(name, 0);
 }
 
+inline void SetWorldPos(ccCoord* c, float* p)
+{
+    sceVu0UnitMatrix(c->matrix);
+    sceVu0TransMatrix(c->matrix, c->matrix, p);
+    c->matCalcSW = 1;
+}
+
 inline void SetBgColor(ccSystem* sys, unsigned int color)
 {
     sys->bgColor = color;
@@ -106,7 +113,7 @@ static char* rockname[6] = {
 };
 
 // Rock occupancy in a 10x10 grid.
-static signed char floatRockPos[10][10];
+static char floatRockPos[10][10];
 
 static void SetFloatRockParam(FLOATROCK* rock);
 
@@ -181,7 +188,6 @@ static void SetFloatRockParam(FLOATROCK* rock)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/areabk0", SetFloatRockParam__FP9FLOATROCK);
 #endif
 
-#ifdef NON_MATCHING
 EVENTAREAB8::EVENTAREAB8()
 {
     int i;
@@ -209,6 +215,10 @@ EVENTAREAB8::EVENTAREAB8()
     if (game->field == 12) {
         bodyccs = ccStream::GetCCSAdrs("se4_9");
     }
+    // FAKEMATCH: provisional declarations alter MWCC literal ordering.
+    enum {
+        zzE0_0 = 1
+    };
     cc3d->SetFog(6000.0f, 20000.0f, 0.0f, 90.0f, 0);
     SetBgColor(ccSys, 0);
     for (i = 0; i < 50; i++) {
@@ -265,7 +275,7 @@ EVENTAREAB8::EVENTAREAB8()
     lightNum = 0;
     lgtAnm->GetAmbient(amb);
     cc3d->SetAmbient(amb);
-    for (i = 0; i < 1; i++) {
+    for (i = 0; i < sizeof(eventareaB8Light) / sizeof(LIGHT_INFO); i++) {
         switch (eventareaB8Light[i].type) {
         case 0:
             dist = (ccDistantLight*)GetSubst(lgtAnm, eventareaB8Light[i].lightName);
@@ -304,7 +314,7 @@ EVENTAREAB8::EVENTAREAB8()
     case 9:
         cam = (ccCam*)GetSubst(discAnm, "CAM_camera2_4");
         coord = (ccCoord*)GetSubst(discAnm, "OBJ_dummy2_4");
-        if (game->fieldPrev == game->field) {
+        if (game->GetFieldPrev() == game->GetField()) {
             _AnimateFrame__5ccAnmFUi(discAnm, 0x1A300);
             discAnm->AnimateForward();
         }
@@ -336,24 +346,15 @@ EVENTAREAB8::EVENTAREAB8()
         pos2[0] = -1587.0f;
         pos2[1] = -9111.0f;
         pos2[2] = 0.0f;
-        coord = body[0];
-        sceVu0UnitMatrix(coord->matrix);
-        sceVu0TransMatrix(coord->matrix, coord->matrix, pos2);
-        coord->matCalcSW = 1;
+        SetWorldPos(body[0], pos2);
         pos2[0] = -2919.8f;
         pos2[1] = -6224.6f;
         pos2[2] = 0.0f;
-        coord = body[1];
-        sceVu0UnitMatrix(coord->matrix);
-        sceVu0TransMatrix(coord->matrix, coord->matrix, pos2);
-        coord->matCalcSW = 1;
+        SetWorldPos(body[1], pos2);
         pos2[0] = -390.7f;
         pos2[1] = -3812.4f;
         pos2[2] = 0.0f;
-        coord = body[2];
-        sceVu0UnitMatrix(coord->matrix);
-        sceVu0TransMatrix(coord->matrix, coord->matrix, pos2);
-        coord->matCalcSW = 1;
+        SetWorldPos(body[2], pos2);
         body[0]->HitDisable();
         body[1]->HitDisable();
         body[2]->HitDisable();
@@ -387,12 +388,6 @@ EVENTAREAB8::EVENTAREAB8()
         sceVu0CopyVector(discPrevPos, pos);
     }
 }
-#else
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/areabk0", lit877_5D2820);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/areabk0", lit878_5D2830);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/areabk0", lit980_6FA8F0);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/areabk0", __ct__11EVENTAREAB8Fv);
-#endif
 
 EVENTAREAB8::~EVENTAREAB8()
 {
@@ -633,13 +628,6 @@ void EVENTAREAB8::Draw()
         body[2]->Draw();
     }
 }
-#ifndef NON_MATCHING
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/areabk0", lit1252_6A3FF0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/areabk0", lit1253_6A4000);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/areabk0", lit1254_6A4010);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/areabk0", lit1255_6A4020);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/areabk0", lit1256_6A4030);
-#endif
 
 void EVENTAREAB8::DrawRock()
 {
