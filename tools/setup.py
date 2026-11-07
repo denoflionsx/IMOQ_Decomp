@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import tarfile
+import tempfile
 from pathlib import Path
 from urllib.request import urlopen
 
@@ -95,6 +96,10 @@ JANUARY_LINKER = 'tools/toolchain/mwldps2-3.0.1-020115/mwldps2.exe'
 JANUARY_LINKER_HASH = '4bb045bef33563885cdf6e996d1da57acedc815200b6a31978afd57938a07fca'
 # The SDK's VU assembler, as parappa2 ships it; it runs on the DTL-S13010 package's loader.
 DVP_ASSEMBLER = 'tools/toolchain/ee-gcc2.9-dtls13010/bin/ee-dvp-as'
+# The disc's gzip members were made with GNU gzip -6; 1.2.4 reproduces all of them, later versions do not.
+GZIP = 'tools/bin/gzip-1.2.4'
+GZIP_URL = 'https://ftp.gnu.org/gnu/gzip/gzip-1.2.4.tar.gz'
+GZIP_HASH = '1ca41818a23c9c59ef1d5e1d00c0d5eaa2285d931c0fb059637d7c0cc02ad967'
 DIFF_URL = 'https://raw.githubusercontent.com/simonlindholm/asm-differ/0dd09af8f8008f1f880327cf0aca3b26d2562ea2/'
 DTK_URL = 'https://raw.githubusercontent.com/encounter/decomp-toolkit/v1.8.4/'
 FILES = [
@@ -191,6 +196,22 @@ def extract_changed(archive, directory, members=None):
             archive.extract(member, directory, filter='data')
 
 
+def build_gzip():
+    """Build gzip 1.2.4 from the pinned source; asset packing uses it to recompress DATA.BIN members."""
+    if Path(GZIP).is_file():
+        return
+    print('Building gzip 1.2.4...')
+    data = download(GZIP_URL, GZIP_HASH)
+    with tempfile.TemporaryDirectory() as directory:
+        with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as archive:
+            archive.extractall(directory, filter='data')
+        source = Path(directory, 'gzip-1.2.4')
+        subprocess.run(['./configure'], cwd=source, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        subprocess.run(['make', 'gzip', 'CFLAGS=-O2 -w -std=gnu89'], cwd=source, check=True, stdout=subprocess.DEVNULL)
+        Path(GZIP).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(source / 'gzip', GZIP)
+
+
 def main():
     if not Path('configure.py').is_file():
         raise SystemExit('Run from the repository root.')
@@ -250,6 +271,7 @@ def main():
         extract_changed(archive, 'tools/mwccgap', members)
     with tarfile.open('tools/bin/binutils.tar.gz') as archive:
         extract_changed(archive, 'tools/binutils')
+    build_gzip()
     print('Tools ready.')
 
 

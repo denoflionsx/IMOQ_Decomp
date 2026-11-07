@@ -1,10 +1,49 @@
 # Assets
 
-Research notes on how the game stores its data. `tools/assets/extract.py` extracts
-and checks the formats described here from an extracted disc:
+How the game stores its data, and how to edit it. `tools/assets/assets.py` unpacks
+the disc into editable files and packs them back; `tools/assets/extract.py` exports
+viewable forms (posed models, generated fields) for research.
+
+## Editing and rebuilding
+
+Extract the whole disc to `iso/disc/`, run `tools/setup.py` (which builds the pinned
+GNU gzip 1.2.4), and unpack:
 
 ```sh
-7z x "game.iso" -odump/disc
+7z x "game.iso" -oiso/disc
+python tools/assets/assets.py unpack      # iso/disc -> disc/
+python configure.py && ninja              # also packs disc/ -> build/disc/ and checks it
+```
+
+`disc/` mirrors the disc and is ignored by Git. When `disc/` exists, Ninja packs it
+into `build/disc/` and compares the result with `config/disc.sha1`; unedited files
+rebuild byte for byte. Packing reruns only when a file under `disc/` changes.
+
+| Disc file | Editable form |
+| --- | --- |
+| `DATA/DATA.BIN` | `DATA/DATA.BIN.json` (categories, files, gzip names and times) and one folder per CCS file under `DATA/DATA.BIN/<category>/` |
+| CCS file | `ccs.json` (chunk list, object names, objects, materials, clumps, dummies), `textures/*.png`, `palettes/*.png`, `models/*.bin`, `animations/*.bin`, `other.bin` |
+| `VOICE*/SPC*.BIN` | `<bank>.json` and one WAV per line (48 kHz mono) |
+| other `VOICE*` banks | one WAV per bank (`BGM` is stereo) |
+| `SNDDATA.BIN`, `STREAM`, `PSS`, `MODULES`, `ICON.BIN`, `OUTSIDE.BIN` | copied unchanged |
+
+Textures are indexed PNGs whose palettes are the texture's CLUT, so edits must keep
+the image indexed. Palette alpha is the PS2 range (0x80 opaque) rescaled to 0–255.
+Mip levels are separate PNGs. Object references in `ccs.json` are indices into its
+`objects` list; the `name` fields are for reading and are ignored when packing.
+
+Every member was compressed with GNU gzip 1.2.4 at level 6, which reproduces all
+1,023; gzip 1.14 differs in the final bytes of 83 of them. Files and categories are
+sector aligned and zero padded. The executable's `datatbl` tables and `filelib`'s
+`cateCDOfsTbl` still hold the retail offsets and sizes, so a file that changes size
+needs those tables regenerated before the game can load it. Voice line offsets
+likewise live in GCMN's `seWavTbl`.
+
+## Research exports
+
+`tools/assets/extract.py` extracts and checks the formats described here:
+
+```sh
 python tools/assets/extract.py data       # DATA.BIN -> dump/data/<category>/*.CCS
 python tools/assets/extract.py stream     # STREAM/*.BIN -> dump/stream/<archive>/*
 python tools/assets/extract.py textures   # CCS textures -> dump/png/

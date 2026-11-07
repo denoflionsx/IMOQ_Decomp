@@ -982,7 +982,15 @@ def configure(noclean, objdiff, modern, linker_profile=None):
             modern_sources = {unit: source_path(unit) for context in contexts for unit in context['linked']
                               if source_path(unit) and source_path(unit).suffix.lower() in ('.c', '.cpp')}
             build_modern(ninja, modern_sources)
-        ninja.default(['build/iso.ok'] + [f'build/{basename}.rom.ok' for basename in TARGETS.values()])
+        defaults = ['build/iso.ok'] + [f'build/{basename}.rom.ok' for basename in TARGETS.values()]
+        if Path('disc').is_dir():
+            # Game data unpacked by tools/assets/assets.py; packing writes a depfile of every editable input.
+            ninja.rule('assets', '$python tools/assets/assets.py pack --depfile $out.d && '
+                       '$python tools/assets/assets.py check && touch $out', description='PACK disc', depfile='$out.d',
+                       deps='gcc', pool='console')
+            ninja.build('build/disc.ok', 'assets', implicit=['config/disc.sha1', *map(str, Path('tools/assets').glob('*.py'))])
+            defaults.append('build/disc.ok')
+        ninja.default(defaults)
     reports = [report for report, _ in units]
     if objdiff:
         categories = [{'id': target, 'name': basename} for target, basename in TARGETS.items()]

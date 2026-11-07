@@ -31,3 +31,6 @@ permuter_settings.toml
 objdiff.json
 docs/dwarf/
 game.bin
+
+# Editable game assets unpacked from the disc
+/disc/

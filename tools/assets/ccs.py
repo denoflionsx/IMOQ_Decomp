@@ -1,0 +1,285 @@
+"""Unpack CCS files into editable folders and pack them back to identical bytes.
+
+A CCS folder holds ccs.json, which lists the file's chunks in order, plus:
+
+  textures/<TEX name>.png        indexed image with its palette; mip levels as <name>.mip<n>.png
+  palettes/<CLT name>.png        palettes no texture in the file uses, as a 1-pixel-high image
+  models/<MDL name>.bin          Model chunk payloads
+  animations/<ANM name>.bin      Anime chunk payloads (nested chunk streams)
+  other.bin                      remaining chunks, referenced by offset and size
+
+Objects, materials, clumps, and dummy positions are decoded into ccs.json fields; object references
+are indices into the Index chunk's object list, which ccs.json also holds. Palette alpha uses the PS2
+range, where 0x80 is opaque; PNG alpha rescales it to 0-255.
+"""
+import json
+import math
+import struct
+from pathlib import Path
+
+import png
+from extract import CHUNKS, chunks
+
+CHUNK_TYPES = {name: kind for kind, name in CHUNKS.items()}
+TAG = 0xCCCC
+
+
+def alpha_to_png(alpha):
+    return (alpha * 255 + 64) // 128
+
+
+def alpha_from_png(alpha):
+    return (alpha * 128 + 127) // 255
+
+
+assert all(alpha_from_png(alpha_to_png(a)) == a for a in range(129))
+
+
+def name_field(field):
+    """A 32-byte Index name. Object names end with a 16-bit index of the source file they came from."""
+    text = field.split(b'\0')[0].decode('latin1')
+    if field == text.encode('latin1').ljust(32, b'\0'):
+        return text
+    source = struct.unpack_from('<H', field, 30)[0]
+    if field == text.encode('latin1').ljust(30, b'\0') + struct.pack('<H', source):
+        return {'name': text, 'file': source}
+    return {'name': text, 'raw': field.hex()}
+
+
+def name_bytes(value):
+    if isinstance(value, str):
+        return value.encode('latin1').ljust(32, b'\0')
+    if 'raw' in value:
+        return bytes.fromhex(value['raw'])
+    return value['name'].encode('latin1').ljust(30, b'\0') + struct.pack('<H', value['file'])
+
+
+def floats(raw):
+    """Little-endian float32 values, or None when a value would not survive JSON (NaN)."""
+    values = struct.unpack(f'<{len(raw) // 4}f', raw)
+    return None if any(math.isnan(v) for v in values) else list(values)
+
+
+def safe_name(name, used):
+    stem = ''.join(c if c.isalnum() or c in '_-.' else '_' for c in name) or 'unnamed'
+    candidate, n = stem, 1
+    while candidate.lower() in used:
+        n += 1
+        candidate = f'{stem}~{n}'
+    used.add(candidate.lower())
+    return candidate
+
+
+def decode_texture(payload, palette):
+    """Texture payload: ids and header (28 bytes), pixels, then mip levels of (position, word count, pixels)."""
+    psm, mips, wlog, hlog = payload[13], payload[14], payload[16], payload[17]
+    words = struct.unpack_from('<I', payload, 24)[0]
+    width, height, bits = 1 << wlog, 1 << hlog, 8 if psm == 0x13 else 4
+    levels, position = [], 28
+    for level in range(mips + 1):
+        if level:
+            position_word, words = struct.unpack_from('<II', payload, position)
+            position += 8
+        pixels = payload[position:position + words * 4]
+        position += words * 4
+        w, h = max(width >> level, 1), max(height >> level, 1)
+        if bits == 8:
+            rows = [pixels[y * w:(y + 1) * w] for y in range(h)]
+        else:
+            rows = [bytes((pixels[(y * w + x) >> 1] >> (4 * (x & 1))) & 0xF for x in range(w)) for y in range(h)]
+        if len(pixels) != (w * h * bits + 7) // 8:
+            return None  # padded or truncated pixel data: keep the chunk raw
+        image = b''.join(reversed(rows))  # rows are stored bottom-up
+        levels.append((w, h, image, None if not level else position_word))
+    if position != len(payload):
+        return None
+    return levels, payload[:28]
+
+
+def encode_pixels(image, width, height, bits):
+    rows = [image[y * width:(y + 1) * width] for y in range(height)][::-1]
+    if bits == 8:
+        return b''.join(rows)
+    flat = b''.join(rows)
+    return bytes(flat[i] | (flat[i + 1] << 4) for i in range(0, len(flat), 2))
+
+
+def unpack(data, directory):
+    directory = Path(directory)
+    directory.mkdir(parents=True, exist_ok=True)
+    found = list(chunks(data))
+    names = []
+    palettes = {}
+    for offset, kind, _, end in found:
+        if kind == 0x0002:
+            files, objects = struct.unpack_from('<II', data, offset + 8)
+            base = offset + 16 + files * 32
+            names = [data[base + i * 32:base + i * 32 + 32].split(b'\0')[0].decode('latin1') for i in range(objects)]
+        elif kind == 0x0400:
+            palettes[struct.unpack_from('<I', data, offset + 8)[0]] = offset
+    texture_cluts = {struct.unpack_from('<I', data, offset + 12)[0] for offset, kind, _, _ in found if kind == 0x0300}
+
+    def label(index):
+        return names[index] if 0 <= index < len(names) else f'#{index}'
+    used = {'textures': set(), 'palettes': set(), 'models': set(), 'animations': set()}
+    other, entries = bytearray(), []
+
+    def raw(offset, end):
+        if entries and 'raw' in entries[-1] and entries[-1]['raw'][0] + entries[-1]['raw'][1] == len(other):
+            entries[-1]['raw'][1] += end - offset
+        else:
+            entries.append({'raw': [len(other), end - offset]})
+        other.extend(data[offset:end])
+
+    def write_file(folder, name, content):
+        path = directory / folder / f'{safe_name(name, used[folder])}'
+        path.parent.mkdir(exist_ok=True)
+        path.write_bytes(content)
+        return path.relative_to(directory).as_posix()
+
+    def palette_colours(offset):
+        count = struct.unpack_from('<I', data, offset + 24)[0]
+        colours = [tuple(data[offset + 28 + i * 4:offset + 32 + i * 4]) for i in range(count)]
+        return [(r, g, b, alpha_to_png(a)) for r, g, b, a in colours], count
+
+    for offset, kind, words, end in found:
+        kind_word, tag, _ = struct.unpack_from('<HHI', data, offset)
+        payload = data[offset + 8:end]
+        entry = {'type': CHUNKS.get(kind_word, f'{kind_word:#06x}')}
+        if tag != TAG:
+            entry['tag'] = tag
+        if words * 4 != len(payload):
+            entry['words'] = words
+        if kind_word == 0x0002:
+            files, objects = struct.unpack_from('<II', payload)
+            entry['files'] = [name_field(payload[8 + i * 32:40 + i * 32]) for i in range(files)]
+            base = 8 + files * 32
+            entry['objects'] = [name_field(payload[base + i * 32:base + 32 + i * 32]) for i in range(objects)]
+            if base + objects * 32 != len(payload):
+                entry['tail'] = payload[base + objects * 32:].hex()
+        elif kind_word == 0x0300:
+            texture, clut = struct.unpack_from('<II', payload)
+            decoded = decode_texture(payload, palettes.get(clut))
+            if decoded is None or clut not in palettes:
+                raw(offset, end)
+                continue
+            levels, header = decoded
+            colours, _ = palette_colours(palettes[clut])
+            name = label(texture)
+            entry['texture'] = texture
+            entry['header'] = header.hex()
+            entry['images'] = []
+            stem = safe_name(name, used['textures'])
+            for level, (w, h, image, position_word) in enumerate(levels):
+                path = directory / 'textures' / (f'{stem}.png' if not level else f'{stem}.mip{level}.png')
+                path.parent.mkdir(exist_ok=True)
+                png.write_indexed(path, w, h, image, colours)
+                item = {'image': path.relative_to(directory).as_posix()}
+                if level:
+                    item['position'] = position_word
+                entry['images'].append(item)
+        elif kind_word == 0x0400:
+            clut = struct.unpack_from('<I', payload)[0]
+            colours, count = palette_colours(offset)
+            if len(payload) != 20 + count * 4:
+                raw(offset, end)
+                continue
+            entry['clut'] = clut
+            entry['header'] = payload[:20].hex()
+            if clut not in texture_cluts:
+                path = directory / 'palettes' / f'{safe_name(label(clut), used["palettes"])}.png'
+                path.parent.mkdir(exist_ok=True)
+                png.write_rgba(path, count, 1, b''.join(bytes(c) for c in colours))
+                entry['palette'] = path.relative_to(directory).as_posix()
+        elif kind_word == 0x0100 and len(payload) in (12, 16):
+            values = struct.unpack(f'<{len(payload) // 4}I', payload)
+            entry.update(zip(('object', 'parent', 'model', 'shadow'), values))
+            entry['name'] = label(values[0])
+        elif kind_word == 0x0200 and len(payload) == 16 and floats(payload[8:12]) is not None:
+            material, texture, alpha, extra = struct.unpack('<IIfI', payload)
+            entry.update(material=material, texture=texture, alpha=alpha, extra=extra, name=label(material))
+        elif kind_word == 0x0900 and len(payload) >= 8 and len(payload) == 8 + struct.unpack_from('<I', payload, 4)[0] * 4:
+            clump, count = struct.unpack_from('<II', payload)
+            entry.update(clump=clump, nodes=list(struct.unpack_from(f'<{count}I', payload, 8)), name=label(clump))
+        elif kind_word in (0x1300, 0x1400) and floats(payload[4:]) is not None:
+            values = floats(payload[4:])
+            entry['object'] = struct.unpack_from('<I', payload)[0]
+            entry['name'] = label(entry['object'])
+            entry['position'] = values[:3]
+            if kind_word == 0x1400:
+                entry['rotation'] = values[3:]
+        elif kind_word == 0x0800 and payload:
+            entry['data'] = write_file('models', label(struct.unpack_from('<I', payload)[0]) + '.bin', payload)
+        elif kind_word == 0x0700 and payload:
+            entry['data'] = write_file('animations', label(struct.unpack_from('<I', payload)[0]) + '.bin', payload)
+        else:
+            raw(offset, end)
+            continue
+        entries.append(entry)
+    if other:
+        (directory / 'other.bin').write_bytes(other)
+    (directory / 'ccs.json').write_text(json.dumps({'chunks': entries}, indent=1) + '\n')
+
+
+def pack(directory):
+    directory = Path(directory)
+    manifest = json.loads((directory / 'ccs.json').read_text())
+    other = (directory / 'other.bin').read_bytes() if (directory / 'other.bin').exists() else b''
+    # Texture images carry their palettes; clut chunks take their colours from them.
+    clut_colours = {}
+    for entry in manifest['chunks']:
+        if entry.get('type') == 'Texture':
+            _, _, _, colours = png.read(directory / entry['images'][0]['image'])
+            clut_colours[struct.unpack_from('<I', bytes.fromhex(entry['header']), 4)[0]] = colours
+    out = bytearray()
+    for entry in manifest['chunks']:
+        if 'raw' in entry:
+            offset, size = entry['raw']
+            out += other[offset:offset + size]
+            continue
+        kind = CHUNK_TYPES.get(entry['type']) or int(entry['type'], 16)
+        if kind == 0x0002:
+            payload = struct.pack('<II', len(entry['files']), len(entry['objects']))
+            payload += b''.join(name_bytes(name) for name in entry['files'] + entry['objects'])
+            payload += bytes.fromhex(entry.get('tail', ''))
+        elif kind == 0x0300:
+            header = bytearray.fromhex(entry['header'])
+            psm = header[13]
+            bits = 8 if psm == 0x13 else 4
+            levels = []
+            for level, item in enumerate(entry['images']):
+                width, height, image, _ = png.read(directory / item['image'])
+                if level == 0:
+                    header[16], header[17] = width.bit_length() - 1, height.bit_length() - 1
+                    header[14] = len(entry['images']) - 1
+                levels.append((item, encode_pixels(image, width, height, bits)))
+            struct.pack_into('<I', header, 24, len(levels[0][1]) // 4)
+            payload = bytes(header) + levels[0][1]
+            for item, pixels in levels[1:]:
+                payload += struct.pack('<II', item['position'], len(pixels) // 4) + pixels
+        elif kind == 0x0400:
+            header = bytes.fromhex(entry['header'])
+            if 'palette' in entry:
+                width, _, rgba, _ = png.read(directory / entry['palette'])
+                colours = [tuple(rgba[i * 4:i * 4 + 4]) for i in range(width)]
+            else:
+                colours = clut_colours[entry['clut']]
+            header = header[:16] + struct.pack('<I', len(colours))
+            payload = header + b''.join(bytes((r, g, b, alpha_from_png(a))) for r, g, b, a in colours)
+        elif kind == 0x0100:
+            fields = [entry[k] for k in ('object', 'parent', 'model', 'shadow') if k in entry]
+            payload = struct.pack(f'<{len(fields)}I', *fields)
+        elif kind == 0x0200:
+            payload = struct.pack('<IIfI', entry['material'], entry['texture'], entry['alpha'], entry['extra'])
+        elif kind == 0x0900:
+            payload = struct.pack(f'<II{len(entry["nodes"])}I', entry['clump'], len(entry['nodes']), *entry['nodes'])
+        elif kind in (0x1300, 0x1400):
+            values = entry['position'] + entry.get('rotation', [])
+            payload = struct.pack(f'<I{len(values)}f', entry['object'], *values)
+        elif kind in (0x0700, 0x0800):
+            payload = (directory / entry['data']).read_bytes()
+        else:
+            raise ValueError(f'{directory}: cannot pack chunk {entry}')
+        words = entry.get('words', len(payload) // 4)
+        out += struct.pack('<HHI', kind, entry.get('tag', TAG), words) + payload
+    return bytes(out)
