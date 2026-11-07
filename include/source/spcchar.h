@@ -66,6 +66,29 @@ public:
 
     ccSpcChar();
     ~ccSpcChar();
+    void SetActNum(int n);
+    void SetActNumOld(int n);
+    void EquipWeapon();
+    void DeleteWeaponCCS();
+    void ArmsEffect();
+    void ClearArmsEffect();
+    void SetArmsEffectColor(int sid);
+    void _SetArmsEffectColor(int c);
+    void StartArmsEffect(int sid);
+    float DistanceToTarget(ccChar* tt);
+    int CheckBootStatus();
+    void SetBootStatus(int cmd);
+    void RequestChatCmd(int cmd, ccChar* tp, int sid);
+    void TransferIn();
+    void TransferOut();
+    void ManualModeAI(int ev);
+    void ConditionAdjustment();
+    int HitCheck(float* movePos);
+    int CheckSpRegeneSpeed();
+    int CheckChangeEquip();
+    void ChangeEquipReport(int stat);
+    int CheckSysMsgID();
+    int CheckControlMode();
     virtual int CheckAction(int actType);
     virtual void Brains();
     virtual void Move();
@@ -133,8 +156,24 @@ public:
         Initialise();
     }
     ~ccSPC();
-    void DelSpc(int listNum);
     void Initialise();
+    int CheckSpc(int spcID);
+    int EntrySpc(int spcID);
+    void DelSpc(int listNum);
+    void DelBodyCcs(int spcID);
+    void DelWeaponCcs(int listNum, int weaponID);
+    void ChangeEquip(int category, int listNum, int newEquipID);
+    void ChangeHelmet(int listNum, int newHelmetID);
+    void ChangeArmor(int listNum, int newArmorID);
+    void ChangeGlove(int listNum, int newGloveID);
+    void ChangeBoots(int listNum, int newBootsID);
+    void ChangeWeapon(int listNum, int newWeaponID);
+    void ChangeWeaponOldNewCcs(int listNum);
+    void ClearReserveWeapon(int listNum);
+    void SetParty();
+    void Reboot();
+    void DeleteNoPartyMember();
+    void Wakeup();
 }; /* size 0xe0 */
 typedef char check_size_ccSPC[sizeof(ccSPC) == 0xe0 ? 1 : -1];
 
