@@ -2,6 +2,8 @@
 #include "system/fade.h"
 #include "system/font.h"
 #include "system/sprite.h"
+#include "system/syslayer.h"
+#include "system/syslayer_ctor.h"
 #include "system/sysblt.h"
 #include "system/sysmem.h"
 
@@ -46,6 +48,7 @@ static short englishFontOfsS[128] = {
 };
 
 void vLineSend();
+void vLineSysInit(int n);
 
 inline void SetLayerOf(ccSprite* s, ccLayer* l)
 {
@@ -77,7 +80,21 @@ static void sdec2str(int clm, long num, char* str, int f);
 static const short maskTbl[5] = { 0, 1, 3, 7, 15 };
 static const char hexTbl[17] = "0123456789ABCDEF";
 
-INCLUDE_ASM("asm/main/nonmatchings/system/font", fontInit__Fv);
+void fontInit()
+{
+    fontTex = 0;
+    fontSys = new ccFont;
+    fontSys->SetPrim(0x200, 0);
+    fontDef = new ccFont;
+    fontDef->SetPrim(0x400, 0);
+    fontSys->SetType(0);
+    fontDef->SetType(0);
+    font = fontDef;
+    fontLayer = new ccLayer(0xF0, 0);
+    scFadeSys = new ccScFade;
+    scFadeDef = new ccScFade;
+    vLineSysInit(64);
+}
 void fontSetup()
 {
     fontTex = new ccSprite;
@@ -110,7 +127,35 @@ void fontOffFlip()
     FlipUp(&fontDef->flipFlag);
     FlipUp(&scFadeDef->flipFlag);
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/font", SetType__6ccFontFi);
+void ccFont::SetType(int t)
+{
+    switch (t) {
+    case 1:
+        SetSize(12, 16);
+        wu = 0;
+        wv = 0;
+        wi = 16;
+        break;
+    case 0:
+        SetSize(8, 12);
+        wu = 0x800;
+        wv = 0xA80;
+        wi = 16;
+        break;
+    case 2:
+        SetSize(10, 12);
+        wu = 0x800;
+        wv = 0x600;
+        wi = 12;
+        break;
+    case 3:
+        SetSize(14, 16);
+        wu = 0xC00;
+        wv = 0;
+        wi = 4;
+        break;
+    }
+}
 void ccFont::MakeNum(int t, int clm, unsigned long num)
 {
     if (clm > 127) {
@@ -144,8 +189,55 @@ static void bits2str(int bit, int clm, unsigned long num, char* str)
         num >>= bit;
     }
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/font", dec2str__FiUlPci);
-INCLUDE_ASM("asm/main/nonmatchings/system/font", sdec2str__FilPci);
+static void dec2str(int clm, unsigned long num, char* str, int f)
+{
+    int i;
+
+    str[clm] = 0;
+    for (i = clm - 1; i >= 0; i--) {
+        str[i] = (char)(num % 10) + '0';
+        num /= 10;
+    }
+    if (num == 0 && f == 0) {
+        for (i = 0; i < clm - 1; i++) {
+            if (str[i] != '0') {
+                break;
+            }
+            str[i] = ' ';
+        }
+    }
+}
+static void sdec2str(int clm, long num, char* str, int f)
+{
+    int i;
+    char s;
+
+    if (num < 0 || f < 0) {
+        s = '-';
+        num = -num;
+    }
+    else {
+        s = ' ';
+    }
+    str[0] = '0';
+    str[clm + 1] = 0;
+    for (i = clm; i > 0; i--) {
+        str[i] = (char)(num % 10) + '0';
+        num /= 10;
+    }
+    if (num == 0) {
+        for (i = 0; i < clm; i++) {
+            if (str[i] != '0') {
+                break;
+            }
+            str[i] = ' ';
+        }
+        str[i - 1] = s;
+    }
+    else {
+        str[0] = s;
+    }
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/font", Init__7ccKanjiFii);
 ccKanji::~ccKanji()
 {
@@ -153,7 +245,42 @@ ccKanji::~ccKanji()
     ccFree(texAdrs[0]);
     delete bltGrp;
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/font", ccGetExtendedCode__FUs);
+static unsigned short ccGetExtendedCode(unsigned short code)
+{
+    switch (code) {
+    case 0x83A2:
+        code = 0x2530;
+        break;
+    case 0x83A9:
+        code = 0x2531;
+        break;
+    case 0x83B0:
+        code = 0x2532;
+        break;
+    case 0x83B6:
+        code = 0x2533;
+        break;
+    case 0x83A6:
+        code = 0x2534;
+        break;
+    case 0x819B:
+        code = 0x2535;
+        break;
+    case 0x81A2:
+        code = 0x2536;
+        break;
+    case 0x81A0:
+        code = 0x2537;
+        break;
+    case 0x817E:
+        code = 0x2538;
+        break;
+    case 0x8165:
+        code = 0x2544;
+        break;
+    }
+    return code;
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/font", Extract__7ccKanjiFPc);
 INCLUDE_ASM("asm/main/nonmatchings/system/font", Disp__7ccKanjiFPciff);
 void ccKanji::SetClm(int c, int u, int v, int wi)
