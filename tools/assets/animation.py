@@ -9,12 +9,10 @@ payload as hex.
 import json
 import struct
 
-from extract import CHUNKS
+import chunks
 from f32 import f32s
 
 TRACKS = (('position', 3), ('rotation', 3), ('scale', 3), ('alpha', 1))
-NAMES = {**CHUNKS, 0x0102: 'Controller'}
-TYPES = {name: kind for kind, name in NAMES.items()}
 
 
 def decode_controller(payload):
@@ -60,7 +58,7 @@ def encode_controller(entry):
 
 def decode(payload):
     animation, frames, words = struct.unpack_from('<III', payload)
-    position, stop, chunks = 12, 12 + words * 4, []
+    position, stop, entries = 12, 12 + words * 4, []
     while position < stop:
         kind, tag, size = struct.unpack_from('<HHI', payload, position)
         body = payload[position + 8:position + 8 + size * 4]
@@ -72,14 +70,14 @@ def decode(payload):
         elif kind == 0xFF01 and size == 1:
             entry = {'frame': struct.unpack('<I', body)[0]}
         if entry is None:
-            entry = {'type': NAMES.get(kind, f'{kind:#06x}'), 'data': body.hex()}
-        if tag != 0xCCCC:
+            entry = {'type': chunks.name(kind), 'data': body.hex()}
+        if tag != chunks.TAG:
             entry['tag'] = tag
-        chunks.append(entry)
+        entries.append(entry)
         position += 8 + size * 4
     if position != len(payload):
         raise ValueError('animation payload has trailing data')
-    return {'animation': animation, 'frames': frames, 'chunks': chunks}
+    return {'animation': animation, 'frames': frames, 'chunks': entries}
 
 
 def encode(anim):
@@ -90,9 +88,9 @@ def encode(anim):
         elif entry['type'] == 'Controller' and 'tracks' in entry:
             kind, data = 0x0102, encode_controller(entry)
         else:
-            kind = TYPES.get(entry['type']) or int(entry['type'], 16)
+            kind = chunks.kind(entry['type'])
             data = bytes.fromhex(entry['data'])
-        body += struct.pack('<HHI', kind, entry.get('tag', 0xCCCC), len(data) // 4) + data
+        body += struct.pack('<HHI', kind, entry.get('tag', chunks.TAG), len(data) // 4) + data
     return struct.pack('<III', anim['animation'], anim['frames'], len(body) // 4) + bytes(body)
 
 

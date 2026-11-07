@@ -26,9 +26,8 @@ import re
 import struct
 from pathlib import Path
 
-import ccs as ccs_codec
+import animation
 import model as model_codec
-from extract import matrix_multiply, scene, transform
 
 UNIT = 0.01  # metres per game unit
 NORMAL = 64  # stored normals have this length
@@ -103,6 +102,56 @@ def stripify(tris):
     return out
 
 
+def matrix_multiply(a, b):
+    return [[sum(a[i][k] * b[k][j] for k in range(4)) for j in range(4)] for i in range(4)]
+
+
+def transform(matrix, vector):
+    return tuple(matrix[i][0] * vector[0] + matrix[i][1] * vector[1] + matrix[i][2] * vector[2] + matrix[i][3] for i in range(3))
+
+
+def local_matrix(position, rotation, scale):
+    """Translation, Euler rotation in degrees applied Z, then Y, then X, and scale."""
+    matrix = [[scale[0], 0, 0, 0], [0, scale[1], 0, 0], [0, 0, scale[2], 0], [0, 0, 0, 1]]
+    for axis in (2, 1, 0):
+        c, s = math.cos(math.radians(rotation[axis])), math.sin(math.radians(rotation[axis]))
+        i, j = ((1, 2), (2, 0), (0, 1))[axis]
+        turn = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+        turn[i][i], turn[i][j], turn[j][i], turn[j][j] = c, -s, s, c
+        matrix = matrix_multiply(turn, matrix)
+    for axis in range(3):
+        matrix[axis][3] = position[axis]
+    return matrix
+
+
+def first_pose(payload):
+    """{object id: (position, rotation, scale)} from the first value of each object controller in an Anime
+    payload; missing tracks are None. Controllers hold three bits per track: 1 is one value, 2 a count of
+    {frame, value} keys."""
+    size = struct.unpack_from('<I', payload, 8)[0]
+    position, stop, pose = 12, 12 + size * 4, {}
+    while position < stop:
+        kind, _, words = struct.unpack_from('<HHI', payload, position)
+        if kind == 0x0102:
+            target, modes = struct.unpack_from('<II', payload, position + 8)
+            cursor, first = position + 16, []
+            for index, width in enumerate((3, 3, 3)):
+                mode = (modes >> (index * 3)) & 7
+                value = None
+                if mode == 1:
+                    value = struct.unpack_from(f'<{width}f', payload, cursor)
+                    cursor += width * 4
+                elif mode == 2:
+                    count = struct.unpack_from('<I', payload, cursor)[0]
+                    if count:
+                        value = struct.unpack_from(f'<{width}f', payload, cursor + 8)
+                    cursor += 4 + count * (4 + width * 4)
+                first.append(value)
+            pose[target] = first
+        position += 8 + words * 4
+    return pose
+
+
 def matrix_columns(m):
     return [m[r][c] for c in range(4) for r in range(4)]
 
@@ -167,17 +216,35 @@ class Folder:
                     self.shadow_owners[entry['shadow']] = entry['object']
             elif kind == 'Clump':
                 self.clumps.append(entry['nodes'])
-        self.models = {}
+        self.models, self.animations = {}, []
         for entry in manifest['chunks']:
             if entry.get('type') == 'Model' and entry.get('data', '').endswith('.json'):
                 self.models[entry['data']] = json.loads((self.directory / entry['data']).read_text())
-        self._world = None
+            elif entry.get('type') == 'Anime' and 'data' in entry:
+                self.animations.append(self.directory / entry['data'])
+        self._pose, self._world = None, {}
 
-    @property
-    def world(self):
-        if self._world is None:
-            self._world = scene(ccs_codec.pack(self.directory))[4]
-        return self._world
+    def pose(self):
+        """{object name: first values} from every animation in file order. An animation drives its own object
+        entries, linked to scene objects by name; field and area files animate each prop separately, so every
+        animation contributes the objects it drives, and the first to drive an object wins."""
+        if self._pose is None:
+            self._pose = {}
+            for path in self.animations:
+                payload = animation.encode(json.loads(path.read_text())) if path.suffix == '.json' else path.read_bytes()
+                for target, values in first_pose(payload).items():
+                    self._pose.setdefault(self.name(target), values)
+        return self._pose
+
+    def world(self, obj):
+        """An object's rest transform: its first animated pose, applied under its parent's."""
+        if obj not in self._world:
+            values = self.pose().get(self.name(obj), (None, None, None))
+            matrix = local_matrix(*[v if v is not None else d for v, d in zip(values, ((0, 0, 0), (0, 0, 0), (1, 1, 1)))])
+            if self.parents.get(obj):
+                matrix = matrix_multiply(self.world(self.parents[obj]), matrix)
+            self._world[obj] = matrix
+        return self._world[obj]
 
     def name(self, identifier):
         return self.names[identifier] if identifier < len(self.names) else ''
@@ -241,81 +308,68 @@ def skinned_vertices(folder, model):
     return out
 
 
-def export(directory):
-    folder = Folder(directory)
-    directory = folder.directory
-    gltf = {'asset': {'version': '2.0', 'generator': 'IMOQ tools/assets/gltf.py'}, 'scene': 0, 'scenes': [{'nodes': []}],
-            'nodes': [], 'meshes': [], 'materials': [], 'textures': [], 'images': [], 'samplers': [{}],
-            'accessors': [], 'bufferViews': [], 'buffers': [], 'skins': []}
-    blob = bytearray()
-    material_index, image_index = {}, {}
+class Writer:
+    """A glTF document and its binary buffer, built up model by model."""
 
-    def accessor(data, count, kind, component, minmax=None):
-        while len(blob) % 4:
-            blob.append(0)
-        view = len(gltf['bufferViews'])
-        gltf['bufferViews'].append({'buffer': 0, 'byteOffset': len(blob), 'byteLength': len(data)})
-        blob.extend(data)
-        entry = {'bufferView': view, 'componentType': component, 'count': count, 'type': kind}
+    def __init__(self, folder):
+        self.folder = folder
+        self.gltf = {'asset': {'version': '2.0', 'generator': 'IMOQ tools/assets/gltf.py'}, 'scene': 0,
+                     'scenes': [{'nodes': []}], 'nodes': [], 'meshes': [], 'materials': [], 'textures': [], 'images': [],
+                     'samplers': [{}], 'accessors': [], 'bufferViews': [], 'buffers': [], 'skins': []}
+        self.blob = bytearray()
+        self.material_index, self.image_index, self.skins = {}, {}, {}
+
+    def accessor(self, data, count, kind, component, minmax=None):
+        while len(self.blob) % 4:
+            self.blob.append(0)
+        self.gltf['bufferViews'].append({'buffer': 0, 'byteOffset': len(self.blob), 'byteLength': len(data)})
+        self.blob.extend(data)
+        entry = {'bufferView': len(self.gltf['bufferViews']) - 1, 'componentType': component, 'count': count, 'type': kind}
         if minmax:
             entry['min'], entry['max'] = minmax
-        gltf['accessors'].append(entry)
-        return len(gltf['accessors']) - 1
+        self.gltf['accessors'].append(entry)
+        return len(self.gltf['accessors']) - 1
 
-    def floats(values, kind):
+    def floats(self, values, kind):
         values = list(values)
         width = {'VEC2': 2, 'VEC3': 3, 'VEC4': 4}[kind]
         minmax = None
         if kind == 'VEC3':
             minmax = ([min(v[i] for v in values) for i in range(3)], [max(v[i] for v in values) for i in range(3)])
-        return accessor(b''.join(struct.pack(f'<{width}f', *v) for v in values), len(values), kind, 5126, minmax)
+        return self.accessor(b''.join(struct.pack(f'<{width}f', *v) for v in values), len(values), kind, 5126, minmax)
 
-    def indices(tris):
-        return accessor(b''.join(struct.pack('<3I', *t) for t in tris), len(tris) * 3, 'SCALAR', 5125)
+    def indices(self, tris):
+        return self.accessor(b''.join(struct.pack('<3I', *t) for t in tris), len(tris) * 3, 'SCALAR', 5125)
 
-    def material(identifier, part=None):
+    def material(self, identifier, part=None):
+        """The glTF material for a CCS material (None for shadows), one per skinned-model part when part is given."""
         key = (identifier, part)
-        if key not in material_index:
+        if key not in self.material_index:
+            folder = self.folder
             label = 'shadow' if identifier is None else f'm{identifier}{"" if part is None else f"p{part}"}_{folder.name(identifier)}'
             entry = {'name': label, 'pbrMetallicRoughness': {'metallicFactor': 0, 'roughnessFactor': 1}, 'alphaMode': 'BLEND'}
             image = folder.textures.get(folder.materials.get(identifier))
             if image:
-                if image not in image_index:
-                    image_index[image] = len(gltf['images'])
-                    gltf['images'].append({'uri': f'../{image}'})
-                    gltf['textures'].append({'source': image_index[image], 'sampler': 0})
-                entry['pbrMetallicRoughness']['baseColorTexture'] = {'index': image_index[image]}
-            material_index[key] = len(gltf['materials'])
-            gltf['materials'].append(entry)
-        return material_index[key]
+                if image not in self.image_index:
+                    self.image_index[image] = len(self.gltf['images'])
+                    self.gltf['images'].append({'uri': f'../{image}'})
+                    self.gltf['textures'].append({'source': self.image_index[image], 'sampler': 0})
+                entry['pbrMetallicRoughness']['baseColorTexture'] = {'index': self.image_index[image]}
+            self.material_index[key] = len(self.gltf['materials'])
+            self.gltf['materials'].append(entry)
+        return self.material_index[key]
 
-    def add_node(node, root=True):
-        gltf['nodes'].append(node)
-        if root:
-            gltf['scenes'][0]['nodes'].append(len(gltf['nodes']) - 1)
-        return len(gltf['nodes']) - 1
-
-    def place(node, owner):
+    def place(self, node, owner):
         if owner is not None:
-            node['matrix'] = matrix_columns(convert_matrix(folder.world(owner)))
-        return node
+            node['matrix'] = matrix_columns(convert_matrix(self.folder.world(owner)))
 
-    targets = {}
-    for path, m in folder.models.items():
-        if m['kind'] & 0xFFFE == 0x600:
-            base = folder.base_of(path)
-            if base:
-                targets.setdefault(base, []).append(path)
-
-    skins = {}
-
-    def skin(nodes):
+    def skin(self, nodes):
         """The glTF skin for a clump, made once: one joint node per clump node, in clump order."""
         key = tuple(nodes)
-        if key in skins:
-            return skins[key]
-        names, first = folder.joint_names(nodes), len(gltf['nodes'])
-        members = set(nodes)
+        if key in self.skins:
+            return self.skins[key]
+        folder, gltf = self.folder, self.gltf
+        names, first, members = folder.joint_names(nodes), len(gltf['nodes']), set(nodes)
 
         def bone(node):
             # Blender bones cannot mirror, so a mirrored node is exported with its X axis flipped. Importing never
@@ -338,94 +392,130 @@ def export(directory):
                 gltf['scenes'][0]['nodes'].append(first + i)
         inverse = b''.join(struct.pack('<16f', *matrix_columns(invert(convert_matrix(bone(node))))) for node in nodes)
         gltf['skins'].append({'joints': list(range(first, first + len(nodes))),
-                              'inverseBindMatrices': accessor(inverse, len(nodes), 'MAT4', 5126)})
-        skins[key] = len(gltf['skins']) - 1
-        return skins[key]
+                              'inverseBindMatrices': self.accessor(inverse, len(nodes), 'MAT4', 5126)})
+        self.skins[key] = len(gltf['skins']) - 1
+        return self.skins[key]
 
+    def add(self, mesh, node):
+        self.gltf['meshes'].append(mesh)
+        node['mesh'] = len(self.gltf['meshes']) - 1
+        self.gltf['nodes'].append(node)
+        self.gltf['scenes'][0]['nodes'].append(len(self.gltf['nodes']) - 1)
+
+    def save(self, out, name):
+        gltf = self.gltf
+        gltf['buffers'].append({'uri': f'{name}.bin', 'byteLength': len(self.blob)})
+        for key in ('images', 'textures', 'samplers', 'skins'):
+            if not gltf[key]:
+                del gltf[key]
+        if 'images' not in gltf:
+            gltf.pop('samplers', None)
+        out.mkdir(exist_ok=True)
+        (out / f'{name}.bin').write_bytes(self.blob)
+        (out / f'{name}.gltf').write_text(json.dumps(gltf, indent=1) + '\n')
+
+
+def rigid_primitives(writer, model, morphs):
+    """One primitive per part, with a morph target per shape key in morphs."""
+    unit = model['scale'] / 4096 * UNIT
+    primitives = []
+    for index, part in enumerate(model['parts']):
+        rows = part['vertices']
+        tris = triangles([row[6] for row in rows])
+        if not tris:
+            continue
+        points = [to_gltf(*(c * unit for c in row[0:3])) for row in rows]
+        normals = [gltf_normal(row[3:6]) for row in rows]
+        primitive = {'attributes': {
+            'POSITION': writer.floats(points, 'VEC3'), 'NORMAL': writer.floats(normals, 'VEC3'),
+            'COLOR_0': writer.floats(((c / 255 for c in row[7:11]) for row in rows), 'VEC4'),
+            'TEXCOORD_0': writer.floats(((row[11] / 256, 1 - row[12] / 256) for row in rows), 'VEC2')},
+            'indices': writer.indices(tris), 'material': writer.material(part['material'])}
+        if morphs:
+            primitive['targets'] = []
+            for morph in morphs:
+                t_unit = morph['scale'] / 4096 * UNIT
+                t_rows = morph['parts'][index]['vertices']
+                deltas = [tuple(a - b for a, b in zip(to_gltf(*(c * t_unit for c in t[0:3])), p)) for t, p in zip(t_rows, points)]
+                normal_deltas = [tuple(a - b for a, b in zip(gltf_normal(t[3:6]), n)) for t, n in zip(t_rows, normals)]
+                primitive['targets'].append({'POSITION': writer.floats(deltas, 'VEC3'), 'NORMAL': writer.floats(normal_deltas, 'VEC3')})
+        primitives.append(primitive)
+    return primitives
+
+
+def shadow_primitives(writer, model):
+    unit = model['scale'] / 4096 * UNIT
+    primitives = []
+    for part in model['parts']:
+        idx = part['indices']
+        tris = [tuple(idx[i:i + 3]) for i in range(0, len(idx) - 2, 3)]
+        if tris:
+            points = [to_gltf(*(c * unit for c in row)) for row in part['positions']]
+            primitives.append({'attributes': {'POSITION': writer.floats(points, 'VEC3')}, 'indices': writer.indices(tris),
+                               'material': writer.material(None)})
+    return primitives
+
+
+def skinned_primitives(writer, model):
+    primitives = []
+    for (part_index, vertices), part in zip(skinned_vertices(writer.folder, model), model['parts']):
+        tris = triangles([v[4] for v in vertices])
+        if not tris:
+            continue
+        joints, weights = [], []
+        for v in vertices:
+            pairs = sorted(v[2].items(), key=lambda kv: -kv[1])[:4]
+            pairs += [(0, 0.0)] * (4 - len(pairs))
+            joints.append([j for j, _ in pairs])
+            weights.append([w for _, w in pairs])
+        primitives.append({'attributes': {
+            'POSITION': writer.floats((to_gltf(*(c * UNIT for c in v[0])) for v in vertices), 'VEC3'),
+            'NORMAL': writer.floats((gltf_normal(v[1]) for v in vertices), 'VEC3'),
+            'TEXCOORD_0': writer.floats(((v[3][0] / 256, 1 - v[3][1] / 256) for v in vertices), 'VEC2'),
+            'JOINTS_0': writer.accessor(b''.join(struct.pack('<4H', *j) for j in joints), len(joints), 'VEC4', 5123),
+            'WEIGHTS_0': writer.floats(weights, 'VEC4')},
+            'indices': writer.indices(tris), 'material': writer.material(part['material'], part_index)})
+    return primitives
+
+
+def export(directory):
+    """Write <directory>/blender/<file>.gltf and .bin; returns the number of meshes."""
+    folder = Folder(directory)
+    writer = Writer(folder)
+    targets = {}
+    for path, model in folder.models.items():
+        if model['kind'] & 0xFFFE == 0x600:
+            base = folder.base_of(path)
+            if base:
+                targets.setdefault(base, []).append(path)
     exported = 0
-    for path, m in folder.models.items():
-        base, stem = m['kind'] & 0xFFFE, Path(path).stem
-        unit = m['scale'] / 4096 * UNIT
-        primitives, node = [], {'name': stem, 'extras': {'model': path}}
-        if base == 0x0:
-            morphs = [folder.models[t] for t in targets.get(path, [])]
-            for index, part in enumerate(m['parts']):
-                rows = part['vertices']
-                tris = triangles([row[6] for row in rows])
-                if not tris:
-                    continue
-                points = [to_gltf(*(c * unit for c in row[0:3])) for row in rows]
-                normals = [gltf_normal(row[3:6]) for row in rows]
-                primitive = {'attributes': {
-                    'POSITION': floats(points, 'VEC3'), 'NORMAL': floats(normals, 'VEC3'),
-                    'COLOR_0': floats(((c / 255 for c in row[7:11]) for row in rows), 'VEC4'),
-                    'TEXCOORD_0': floats(((row[11] / 256, 1 - row[12] / 256) for row in rows), 'VEC2')},
-                    'indices': indices(tris), 'material': material(part['material'])}
-                if morphs:
-                    primitive['targets'] = []
-                    for morph in morphs:
-                        t_unit = morph['scale'] / 4096 * UNIT
-                        t_rows = morph['parts'][index]['vertices']
-                        deltas = [tuple(a - b for a, b in zip(to_gltf(*(c * t_unit for c in t[0:3])), p)) for t, p in zip(t_rows, points)]
-                        normal_deltas = [tuple(a - b for a, b in zip(gltf_normal(t[3:6]), n)) for t, n in zip(t_rows, normals)]
-                        primitive['targets'].append({'POSITION': floats(deltas, 'VEC3'), 'NORMAL': floats(normal_deltas, 'VEC3')})
-                primitives.append(primitive)
-            place(node, folder.owners.get(m['model']))
-            if morphs and primitives:
-                node['extras']['targets'] = targets[path]
-                target_names = [Path(t).stem for t in targets[path]]
-        elif base == 0x8:
-            for part in m['parts']:
-                idx = part['indices']
-                tris = [tuple(idx[i:i + 3]) for i in range(0, len(idx) - 2, 3)]
-                if tris:
-                    points = [to_gltf(*(c * unit for c in row)) for row in part['positions']]
-                    primitives.append({'attributes': {'POSITION': floats(points, 'VEC3')}, 'indices': indices(tris),
-                                       'material': material(None)})
-            place(node, folder.shadow_owners.get(m['model']))
-        elif base == 0x4:
-            nodes = folder.clump(m)
-            if not nodes:
-                continue
-            for (part_index, vertices), part in zip(skinned_vertices(folder, m), m['parts']):
-                tris = triangles([v[4] for v in vertices])
-                if not tris:
-                    continue
-                joints, weights = [], []
-                for v in vertices:
-                    pairs = sorted(v[2].items(), key=lambda kv: -kv[1])[:4]
-                    pairs += [(0, 0.0)] * (4 - len(pairs))
-                    joints.append([j for j, _ in pairs])
-                    weights.append([w for _, w in pairs])
-                primitives.append({'attributes': {
-                    'POSITION': floats((to_gltf(*(c * UNIT for c in v[0])) for v in vertices), 'VEC3'),
-                    'NORMAL': floats((gltf_normal(v[1]) for v in vertices), 'VEC3'),
-                    'TEXCOORD_0': floats(((v[3][0] / 256, 1 - v[3][1] / 256) for v in vertices), 'VEC2'),
-                    'JOINTS_0': accessor(b''.join(struct.pack('<4H', *j) for j in joints), len(joints), 'VEC4', 5123),
-                    'WEIGHTS_0': floats(weights, 'VEC4')},
-                    'indices': indices(tris), 'material': material(part['material'], part_index)})
+    for path, model in folder.models.items():
+        kind, stem = model['kind'] & 0xFFFE, Path(path).stem
+        node, extras = {'name': stem, 'extras': {'model': path}}, None
+        if kind == 0x0:
+            shapes = targets.get(path, [])
+            primitives = rigid_primitives(writer, model, [folder.models[t] for t in shapes])
+            writer.place(node, folder.owners.get(model['model']))
+            if shapes and primitives:
+                node['extras']['targets'] = shapes
+                extras = {'targetNames': [Path(t).stem for t in shapes]}
+        elif kind == 0x8:
+            primitives = shadow_primitives(writer, model)
+            writer.place(node, folder.shadow_owners.get(model['model']))
+        elif kind == 0x4 and folder.clump(model):
+            primitives = skinned_primitives(writer, model)
             if primitives:
-                node['skin'] = skin(nodes)
+                node['skin'] = writer.skin(folder.clump(model))
+        else:
+            continue
         if not primitives:
             continue
         mesh = {'name': stem, 'primitives': primitives}
-        if base == 0x0 and 'targets' in node['extras']:
-            mesh['extras'] = {'targetNames': target_names}
-        gltf['meshes'].append(mesh)
-        node['mesh'] = len(gltf['meshes']) - 1
-        add_node(node)
+        if extras:
+            mesh['extras'] = extras
+        writer.add(mesh, node)
         exported += 1
-    out = directory / 'blender'
-    out.mkdir(exist_ok=True)
-    name = directory.name.rsplit('.', 1)[0]
-    gltf['buffers'].append({'uri': f'{name}.bin', 'byteLength': len(blob)})
-    for key in ('images', 'textures', 'samplers', 'skins'):
-        if not gltf[key]:
-            del gltf[key]
-    if 'images' not in gltf:
-        gltf.pop('samplers', None)
-    (out / f'{name}.bin').write_bytes(blob)
-    (out / f'{name}.gltf').write_text(json.dumps(gltf, indent=1) + '\n')
+    writer.save(folder.directory / 'blender', folder.directory.name.rsplit('.', 1)[0])
     return exported
 
 
@@ -733,7 +823,7 @@ def import_skinned(folder, path, mesh, joint_names, joint_matrices, rewritten):
                 and all(abs(wa.get(k, 0) - wb.get(k, 0)) <= WEIGHT_TOLERANCE for k in set(wa) | set(wb)))
 
     def solid(tris):
-        return [t for t in tris if len({tuple(round(c / tolerance) for c in v[0]) for v in t}) == 3]
+        return [t for t in tris if len({tuple(round(c / POSITION_TOLERANCE) for c in v[0]) for v in t}) == 3]
 
     def same(new, old):
         """Whether two triangle lists match one to one, pairing by UVs and then by closeness."""

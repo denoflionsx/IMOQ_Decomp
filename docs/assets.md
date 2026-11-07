@@ -1,8 +1,7 @@
 # Assets
 
 How the game stores its data, and how to edit it. `tools/assets/assets.py` unpacks
-the disc into editable files and packs them back; `tools/assets/extract.py` exports
-viewable forms (posed models, generated fields) for research.
+the disc into editable files and packs them back.
 
 ## Editing and rebuilding
 
@@ -29,6 +28,21 @@ rebuild byte for byte. Packing reruns only when a file or folder under `disc/` c
 | other `VOICE*` banks | one WAV per bank |
 | `STREAM/*.BIN` | `STREAM/streams.json` (members, retail tables) and one CCS folder per member under `STREAM/<archive>/` |
 | `SNDDATA.BIN`, `PSS`, `MODULES`, `ICON.BIN`, `OUTSIDE.BIN` | copied unchanged |
+
+The pipeline lives in `tools/assets/`:
+
+| Module | Handles |
+| --- | --- |
+| `assets.py` | the command line: unpack, pack, check, image, blender |
+| `archive.py` | gzip members and `DATA.BIN` |
+| `stream.py` | `STREAM/*.BIN` and the stream tables |
+| `voice.py` | voice banks and `seWavTbl` |
+| `iso.py` | the disc image |
+| `executable.py` | tables read from the retail executable, and the generated includes |
+| `ccs.py`, `chunks.py` | CCS folders and the chunk walk |
+| `model.py`, `animation.py`, `frames.py` | model, animation, and frame-stream JSON |
+| `gltf.py` | Blender export and import |
+| `png.py`, `wav.py`, `f32.py` | PNG and WAV files, and shortest float32 decimals |
 
 Models are JSON with one line per vertex, holding the stored integers: position
 (multiply by `scale / 4096`), normal and strip flag (0 closes a triangle), colour, and
@@ -108,30 +122,11 @@ English cutscenes by default, so edits to `STR1.BIN`'s streamed members did not 
 Scaling the tendrils (`MDL_ribbon_a00` to `d00` and their 164 shape
 keys) by 2.5 showed wider tendrils, still animating.
 
-`tools/assets/pcsx2.ps1` drives PCSX2 for such tests without window focus, which
-keyboard input needs. With PINE enabled, it installs a hook through PINE at
-`ccPad::Read` (`0x103190`, after `p0` is decoded): a jump to a routine at `0x000FFE00`
-that ORs the word at `0x000FFF00` into `p0`. Writing that word holds buttons, and the
-game processes them as normal input. Screenshots use `PrintWindow`. From WSL:
-
-```sh
-powershell.exe -ExecutionPolicy Bypass -File tools/assets/pcsx2.ps1 -Exe 'C:\path\pcsx2-qt.exe' \
-    -Iso "$(wslpath -w build/game.iso)" \
-    -Steps 'boot; hook; until start 0.526,0.739 188,113,2 120; shot C:\Temp\title.png; quit'
-```
-
-To reach that cutscene, continue from the title with `press start; wait 3; press up;
-wait 1; press cross; wait 18; shot ...`. With a save on the memory card, the menu
-starts on DATALOAD, so Up selects NEWGAME; Circle backs out of a menu. The egg is on
-screen about 18 seconds after New Game. Run `hook` once per boot: it waits for the
-original instruction, which a running hook has replaced. Savestates do not carry
-over to a build whose tables changed, because PCSX2 keys them by the executable.
-
-The company logos cannot be skipped, so fixed waits are unreliable. `until` presses
-Start every two seconds until the title's orange background shows at that point of
-the window, which skips the opening movie without pressing past the title. PCSX2
-rewrites its ini on exit, so enable PINE while it is closed; `boot` refuses to start
-when the ini has it disabled, and `quit` closes the window normally.
+These edits were checked in PCSX2 2.8.2. To reach the cutscene, press Start at the
+title, Up to select NEWGAME (the menu starts on DATALOAD when the memory card has a
+save), and Cross; the egg is on screen about 18 seconds later. The company logos
+cannot be skipped. Savestates do not carry over to a build whose tables changed,
+because PCSX2 keys them by the executable.
 
 Every member was compressed with GNU gzip 1.2.4 at level 6, which reproduces all
 1,023; gzip 1.14 differs in the final bytes of 83 of them. Files and categories are
@@ -146,23 +141,6 @@ these tables, and the executable together. The retail checksums then report whic
 files changed. GCMN's voice line tables work the same way: `seWavTbl.cpp` includes
 `seWavTbl.inc`, and packing regenerates it from where each line lands. A line that
 grows pushes the following lines to the next free sector.
-
-## Research exports
-
-`tools/assets/extract.py` extracts and checks the formats described here:
-
-```sh
-python tools/assets/extract.py data       # DATA.BIN -> dump/data/<category>/*.CCS
-python tools/assets/extract.py stream     # STREAM/*.BIN -> dump/stream/<archive>/*
-python tools/assets/extract.py textures   # CCS textures -> dump/png/
-python tools/assets/extract.py models     # posed OBJ/MTL -> dump/obj/ (after textures)
-python tools/assets/extract.py voice      # character voice lines -> dump/voice/<bank>/*.wav
-python tools/assets/extract.py characters # GCMN npcTbl -> dump/characters.tsv
-python tools/assets/extract.py field --words Bursting "Passed Over" Capsule  # -> dump/field/<words>/
-python tools/assets/extract.py walk       # parse every extracted CCS file
-```
-
-`dump/` is ignored by Git.
 
 ## Disc layout
 
@@ -311,10 +289,6 @@ value and 2 is a count of `{frame, value}` keys. All 229,107 object controllers 
 exactly. Rotations are Euler angles in degrees applied Z, then Y, then X. Frame 0 of
 a character's animation gives a skeleton about 140 units tall with Z up.
 
-`extract.py models` poses each file with frame 0 of its first animation, or with
-identity transforms when it has none, and writes OBJ and MTL files that reference the
-exported textures. Shadow and morph-target models are not exported.
-
 ### Level placement
 
 Town and event-area files do not link their meshes to the dummies that place them;
@@ -376,10 +350,9 @@ and `WORLD::Generate`. Only the number of draws matters, not their ranges. `Init
 
 `FIELDINFO` names the field type's CCS (`FIELD_A` for type 0 through `FIELD_P`), which
 holds the floor chip (`MDL_sfX5tur1`), the cover chips, and the object clumps.
-`extract.py field` follows these steps. It writes the parameters, a heightmap, an object
-list with world positions (1,200 units per tile), and an OBJ scene of the textured
-terrain, cover decals, and placed objects. It emulates float32, but the PS2 FPU rounds
-toward zero, and no in-game height grid has been compared yet.
+Tiles are 1,200 units. A port of these steps that emulated float32 was not compared
+with an in-game height grid, and the PS2 FPU rounds toward zero, so exact heights are
+unconfirmed.
 
 Dungeon floors are assembled in a similar way. `DUNGEON::Generate`, `MakeFloor`,
 `MakeRoom`, and `MakeRealMap` lay out rooms on a 10-floor grid of 15 rooms, and
@@ -395,7 +368,7 @@ characters.
 GCMN's `npcTbl` (`ccNpcTable[175]`) names each character. Each entry starts with a
 `ccCharBaseParam`: a display name, a key, a type, and an id. A `ccEntry` follows at
 `0x28`, and its file list at `0x68` holds the category and CCS name.
-`extract.py characters` writes the table. Party characters use the keys `EVSPC03`–
+Party characters use the keys `EVSPC03`–
 `EVSPC17`, matching the voice banks `SPC03`–`SPC17` and the order of `voiceData`,
 which starts with Kite, Mia, and Orca. The other party members are:
 

@@ -17,16 +17,11 @@ Changing the audio's length is not supported: each chunk takes the same number o
 import json
 import math
 import struct
-import wave
 
-from extract import CHUNKS
+import chunks
 from f32 import f32
 
-TAG = 0xCCCC
-BLOCK = 256
-RATE = 48000
-NAMES = {**CHUNKS, 0x0102: 'Controller'}
-TYPES = {name: kind for kind, name in NAMES.items()}
+BLOCK = 256  # samples per channel in each block
 PCM_HEADER = (0, 0x11000)  # the Pcm setup chunk's first two words
 F_PCM_HEADER = (0, 18)  # an F_Pcm chunk's first word and the high half of its second
 
@@ -86,8 +81,7 @@ def encode_pcm(blocks, audio, header):
 
 
 def decode_frames(chunk_list, audio):
-    """Lines for frames.json from [(kind, tag, payload)]; F_Pcm samples are appended to audio (a bytearray)."""
-    lines = []
+    """frames.json lines from (kind, tag, payload) chunks, one at a time; F_Pcm samples are appended to audio."""
     for kind, tag, payload in chunk_list:
         entry = None
         if kind == 0xFF01 and len(payload) == 4:
@@ -98,14 +92,13 @@ def decode_frames(chunk_list, audio):
                 entry = {'pcm': decoded[0]}
                 audio.extend(decoded[1])
         if entry is None:
-            entry = {'type': NAMES.get(kind, f'{kind:#06x}'),
+            entry = {'type': chunks.name(kind),
                      'v': [word_value(w) for w in struct.unpack(f'<{len(payload) // 4}I', payload)]}
             if len(payload) % 4:
                 entry['tail'] = payload[len(payload) // 4 * 4:].hex()
-        if tag != TAG:
+        if tag != chunks.TAG:
             entry['tag'] = tag
-        lines.append(entry)
-    return lines
+        yield entry
 
 
 def encode_frames(lines, audio, position):
@@ -119,26 +112,29 @@ def encode_frames(lines, audio, position):
             kind, payload = 0x2201, encode_pcm(entry['pcm'], audio[position:position + size], F_PCM_HEADER)
             position += size
         else:
-            kind = TYPES.get(entry['type']) or int(entry['type'], 16)
+            kind = chunks.kind(entry['type'])
             payload = struct.pack(f'<{len(entry["v"])}I', *map(value_word, entry['v'])) + bytes.fromhex(entry.get('tail', ''))
-        out += struct.pack('<HHI', kind, entry.get('tag', TAG), len(payload) // 4) + payload
+        out += struct.pack('<HHI', kind, entry.get('tag', chunks.TAG), len(payload) // 4) + payload
     return bytes(out), position
 
 
-def dumps(lines):
-    return '[\n' + ',\n'.join(json.dumps(line, separators=(',', ':')) for line in lines) + '\n]\n'
+def write(path, lines):
+    """Write frames.json as a JSON array with one line per chunk, without holding the lines in memory."""
+    with open(path, 'w') as file:
+        file.write('[')
+        for index, line in enumerate(lines):
+            file.write((',\n' if index else '\n') + json.dumps(line, separators=(',', ':')))
+        file.write('\n]\n')
 
 
-def write_wav(path, audio):
-    with wave.open(str(path), 'wb') as file:
-        file.setnchannels(2)
-        file.setsampwidth(2)
-        file.setframerate(RATE)
-        file.writeframes(audio)
-
-
-def read_wav(path):
-    with wave.open(str(path), 'rb') as file:
-        if file.getnchannels() != 2 or file.getsampwidth() != 2:
-            raise ValueError(f'{path}: cutscene audio is 16-bit stereo')
-        return file.readframes(file.getnframes())
+def read(path):
+    """frames.json lines one at a time, relying on write()'s one-chunk-per-line layout when it holds."""
+    with open(path) as file:
+        text = file.readline()
+        if text.strip() != '[':
+            yield from json.loads(text + file.read())  # reformatted by hand: read it whole
+            return
+        for text in file:
+            text = text.strip().rstrip(',')
+            if text and text != ']':
+                yield json.loads(text)

@@ -18,12 +18,12 @@ from pathlib import Path
 from elftools.elf.elffile import ELFFile
 
 import archive
-from extract import read_address
+from executable import objects, read_address, string, symbol, symbol_bytes, write_include
 
-SECTOR = 2048
 FILL = 0xFF
 FILES = {'STR1.BIN': 'STR1E.BIN', 'STRCMN.BIN': 'STRCMNE.BIN'}
-UNITS = {'strtbl': (0x30BF70, 0x30EF90), 'strtblp': (0x30F220, 0x3102F0)}
+# Each unit's STREAMDATA tables run from its first table up to its pointer table.
+UNITS = {'strtbl': ('strTitle1_1Tbl', 'streamTbl'), 'strtblp': ('str6100TblE', 'streamTblE')}
 HEADER = ["// Cutscene stream tables. A cutscene's first entry gives its byte offset in STREAM/STRCMN.BIN (type 0) or",
           "// STREAM/STR<type>.BIN; the following entries, and the str7000 continuation tables, give each gzip member's",
           "// offset from it, compressed size, and decompressed size. Each table ends with an empty entry. Tables for",
@@ -31,7 +31,7 @@ HEADER = ["// Cutscene stream tables. A cutscene's first entry gives its byte of
 
 
 def members(data):
-    """[(offset, gzip member bytes, gzip header, payload SHA-1)] of a STREAM file."""
+    """[(offset, gzip member bytes, gzip header, payload SHA-1)] of a STREAM file, inflating in 1 MiB steps."""
     out, position, view = [], 0, memoryview(data)
     while position < len(data):
         if data[position:position + 4] != b'\x1f\x8b\x08\x08':
@@ -45,7 +45,7 @@ def members(data):
             cursor = min(cursor + (1 << 20), len(data)) - len(inflate.unused_data)
         length = cursor + 8 - position
         out.append((position, data[position:position + length], header, digest.hexdigest()))
-        gap = data[position + length:position + length + (-length % SECTOR)]
+        gap = data[position + length:position + length + (-length % archive.SECTOR)]
         if gap != bytes([FILL]) * len(gap):
             raise ValueError(f'unexpected fill after the member at {position:#x}')
         position += length + len(gap)
@@ -56,22 +56,19 @@ def read_tables(elf_path):
     """{unit: [{name, entries}]} in address order, and which tables streamTbl and streamTblE point to."""
     with open(elf_path, 'rb') as file:
         elf = ELFFile(file)
-        symbols = [s for s in elf.get_section_by_name('.symtab').iter_symbols() if s['st_info']['type'] == 'STT_OBJECT']
-        names = {s['st_value']: s.name for s in symbols}
-
-        def string(address):
-            return read_address(elf, address, 64).split(b'\0')[0].decode() if address else None
+        data = objects(elf)
+        names = {s['st_value']: s.name for s in data}
         tables = {}
-        for unit, (start, end) in UNITS.items():
+        for unit, (first, pointers) in UNITS.items():
+            start, end = symbol(elf, first)['st_value'], symbol(elf, pointers)['st_value']
             tables[unit] = []
-            for symbol in sorted((s for s in symbols if start <= s['st_value'] < end), key=lambda s: s['st_value']):
-                raw = read_address(elf, symbol['st_value'], symbol['st_size'])
-                entries = [list(struct.unpack_from('<IiihhI', raw, i)) for i in range(0, len(raw), 20)]
-                tables[unit].append({'name': symbol.name, 'entries': [[string(e[0])] + e[1:] for e in entries]})
+            for entry in (s for s in data if start <= s['st_value'] < end):
+                raw = read_address(elf, entry['st_value'], entry['st_size'])
+                rows = [list(struct.unpack_from('<IiihhI', raw, i)) for i in range(0, len(raw), 20)]
+                tables[unit].append({'name': entry.name, 'entries': [[string(elf, r[0]) if r[0] else None] + r[1:] for r in rows]})
         languages = {}
         for pointers, language in (('streamTbl', ''), ('streamTblE', 'E')):
-            symbol = elf.get_section_by_name('.symtab').get_symbol_by_name(pointers)[0]
-            raw = read_address(elf, symbol['st_value'], symbol['st_size'])
+            raw = symbol_bytes(elf, pointers)
             for address in struct.unpack(f'<{len(raw) // 4}I', raw):
                 languages.setdefault(names[address], set()).add(language)
     return tables, languages
@@ -176,7 +173,7 @@ def pack(src, out, pool, include=None):
         with open(out / 'STREAM' / name, 'wb') as file:
             for entry, member in zip(entries, pool.map(pack_cached, jobs, chunksize=1)):
                 moved[name, entry['offset']] = (position, len(member), struct.unpack_from('<I', member, len(member) - 4)[0])
-                member += bytes([FILL]) * (-len(member) % SECTOR)
+                member = archive.pad(member, FILL)
                 file.write(member)
                 position += len(member)
     if include:
@@ -216,4 +213,4 @@ def write_tables(manifest, moved, include):
                 text = f'"{name}"' if name is not None else '0'
                 lines.append(f'    {{ {text}, {offset:#x}, {size}, {kind}, {flag}, {length} }},')
             lines += ['};', '']
-        archive.write_if_changed(include / 'source' / f'{unit}_files.inc', '\n'.join(lines).rstrip() + '\n')
+        write_include(include / 'source' / f'{unit}_files.inc', lines)

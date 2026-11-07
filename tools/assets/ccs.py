@@ -23,11 +23,9 @@ import animation
 import frames
 import model
 import png
-from extract import CHUNKS, chunks
+import wav
+from chunks import TAG, chunks, kind as chunk_kind, name as chunk_name
 from f32 import f32, f32s
-
-CHUNK_TYPES = {name: kind for kind, name in CHUNKS.items()}
-TAG = 0xCCCC
 
 
 def alpha_to_png(alpha):
@@ -153,9 +151,9 @@ def unpack(data, directory):
         kind_word, tag, _ = struct.unpack_from('<HHI', data, offset)
         payload = data[offset + 8:end]
         if stream is not None:
-            stream.append((kind_word, tag, payload))
+            stream.append((kind_word, tag, offset + 8, end))
             continue
-        entry = {'type': CHUNKS.get(kind_word, f'{kind_word:#06x}')}
+        entry = {'type': chunk_name(kind_word)}
         if tag != TAG:
             entry['tag'] = tag
         if words * 4 != len(payload):
@@ -241,14 +239,14 @@ def unpack(data, directory):
             continue
         entries.append(entry)
     if stream is not None:
-        lines = frames.decode_frames(stream, audio)
-        if len(lines) < 16 and not any('pcm' in line for line in lines):
-            stream_entry['stream'] = lines  # most files end with Frame and a single end marker
+        lines = frames.decode_frames(((k, t, data[s:e]) for k, t, s, e in stream), audio)
+        if len(stream) < 16 and not any(k == 0x2201 for k, _, _, _ in stream):
+            stream_entry['stream'] = list(lines)  # most files end with Frame and a single end marker
         else:
             stream_entry['frames'] = 'frames.json'
-            (directory / 'frames.json').write_text(frames.dumps(lines))
+            frames.write(directory / 'frames.json', lines)
     if audio:
-        frames.write_wav(directory / 'audio.wav', bytes(audio))
+        wav.write(directory / 'audio.wav', bytes(audio), channels=2)
     if other:
         (directory / 'other.bin').write_bytes(other)
     (directory / 'ccs.json').write_text(json.dumps({'chunks': entries}, indent=1) + '\n')
@@ -264,7 +262,7 @@ def pack(directory):
         if entry.get('type') == 'Texture':
             _, _, _, colours = png.read(directory / entry['images'][0]['image'])
             clut_colours[struct.unpack_from('<I', bytes.fromhex(entry['header']), 4)[0]] = colours
-    audio = frames.read_wav(directory / 'audio.wav') if (directory / 'audio.wav').exists() else b''
+    audio = wav.read(directory / 'audio.wav', channels=2) if (directory / 'audio.wav').exists() else b''
     position = 0
     out = bytearray()
     for entry in manifest['chunks']:
@@ -272,7 +270,7 @@ def pack(directory):
             offset, size = entry['raw']
             out += other[offset:offset + size]
             continue
-        kind = CHUNK_TYPES.get(entry['type']) or int(entry['type'], 16)
+        kind = chunk_kind(entry['type'])
         if kind == 0x0002:
             payload = struct.pack('<II', len(entry['files']), len(entry['objects']))
             payload += b''.join(name_bytes(name) for name in entry['files'] + entry['objects'])
@@ -318,7 +316,7 @@ def pack(directory):
         elif kind == 0x0005 and ('frames' in entry or 'stream' in entry):
             payload = struct.pack(f'<{len(entry["v"])}I', *entry['v'])
             out += struct.pack('<HHI', kind, entry.get('tag', TAG), len(payload) // 4) + payload
-            lines = entry['stream'] if 'stream' in entry else json.loads((directory / entry['frames']).read_text())
+            lines = entry['stream'] if 'stream' in entry else frames.read(directory / entry['frames'])
             stream, position = frames.encode_frames(lines, audio, position)
             out += stream
             continue
