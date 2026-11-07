@@ -12,6 +12,10 @@ public:
     void think();
     void action();
     void exclusive();
+    void SetYOffset(float offset, float rate = 0.1f)
+    {
+        ccSetDist(&yoffs, offset, rate);
+    }
     void note(ccAnmNote* note);
 }; /* size 0x350 */
 typedef char check_size_ccEnemyF[sizeof(ccEnemyF) == 0x350 ? 1 : -1];
@@ -296,7 +300,6 @@ void ccEnemyF::action()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyF", action__8ccEnemyFFv);
 #endif
 
-// FAKEMATCH: provisional declarations alter MWCC literal ordering.
 void ccEnemyF::exclusive()
 {
     if (wc) {
@@ -308,15 +311,14 @@ void ccEnemyF::exclusive()
     if (eneType == 2) {
         if (actNum == 6 && (atkNum == 2 || atkNum == 3)) {
             if (actCnt < 50) {
-                typedef int zzT0_0;
-                ccSetDist(&yoffs, -300.0f, 0.04f);
+                SetYOffset(-300.0f, 0.04f);
             }
             else {
-                ccSetDist(&yoffs, 0.0f, 0.1f);
+                SetYOffset(0.0f);
             }
         }
         else {
-            ccSetDist(&yoffs, 0.0f, 0.1f);
+            SetYOffset(0.0f);
         }
     }
 }
