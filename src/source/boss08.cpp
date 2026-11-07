@@ -241,6 +241,7 @@ extern "C" void CalcReal__6ccCharFi(ccChar* ch, int n);
 ccEffectElement* effResistantShield(ccChar* ch, int type, int t);
 int ccSkillCheckType(int id);
 int ccCalcTagPos(float (&pos)[4], int (&scr)[4], float* offset);
+void ccEntryCmnd(ccChar* cmnd);
 void ccThBoss08b_Main(ccTscb* tscb);
 void ccThBoss08c_Main(ccTscb* tscb);
 
@@ -280,8 +281,52 @@ void ccThBoss08(ccTscb* tscb)
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", ccThBoss08__FP6ccTscb);
 #endif
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08", lit1137_6AB6A8);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", __ct__8ccBoss08Fv);
+ccBoss08::ccBoss08()
+{
+    int i;
+    ccBoss08Seed* s;
+
+    SetBaseParam(ccGetBossParam(7), &param);
+    actAnmTbl = boss08AnmTbl;
+    OffExit();
+    OnDraw();
+    OnBodyHit();
+    OnCheatHP();
+    CopyPosOf(pos, (ccChar*)plw.pw);
+    CopyDircOf(dirc, (ccChar*)plw.pw);
+    pos[1] -= 500.0f;
+    pos[2] += 10.0f;
+    sceVu0CopyVector(bodyHit.pos, pos);
+    bodyHit.radius = base->width;
+    bodyHit.height = base->height;
+    bodyHit.type = base->type;
+    bodyHit.SetHitSW(bodyHitSW);
+    ccsc = ccStream::GetCCSAdrs("x81");
+    anm = new ccAnm;
+    ChangeAction(0, 0, 4);
+    ccEntryCmnd(this);
+    InitCenterPos();
+    InitAfterImage(anm, 30);
+    InitBossEffect(128);
+    InitStageEffect();
+    m_scale = 1.0f;
+    m_dmgCount = 0;
+    m_preFlash = 0;
+    m_effFlash = 0;
+    ZERO_VECTOR(m_vibeOffset);
+    _ChangeVibeType(0);
+    m_blinkStatus = 0;
+    m_pauseCntDownFlag = 0;
+    m_deadFlag = 0;
+    m_entrySeedNum = 1;
+    cmn_thisPtr = this;
+    SetPatternMode(0);
+    s = m_seedTbl;
+    for (i = 0; i < 8; i++) {
+        s->SetMaster(this, i);
+        s++;
+    }
+}
 ccBoss08::~ccBoss08()
 {
     delete anm;
@@ -645,7 +690,47 @@ void ccBoss08::_InitPress()
     sceVu0CopyVector(m_prevPressPos, pos);
     m_splineTime = 0.0f;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", __ct__12ccBoss08SeedFv);
+ccBoss08Seed::ccBoss08Seed()
+{
+    ENTRYAFTERIMAGE_T* eai;
+
+    m_eai.color = -1;
+    m_eai.colorAlpha = 0.0f;
+    m_eai.colorSpd = 0.0f;
+    m_eai.maxFrame = 0.0f;
+    m_eai.transparency = 0.0f;
+    m_eai.transSpd = 0.0f;
+    ZERO_VECTOR(m_eai.ss);
+    ZERO_VECTOR(m_eai.es);
+    m_eai.scaleTime = 0.0f;
+    SetBaseParam(ccGetBossParam(44), &param);
+    actAnmTbl = boss08SeedAnmTbl;
+    ZERO_VECTOR(bodyHit.pos);
+    bodyHit.radius = 300.0f;
+    bodyHit.height = 300.0f;
+    bodyHit.type = base->type;
+    bodyHit.SetHitSW(bodyHitSW);
+    ccsc = ccStream::GetCCSAdrs("x81");
+    anm = new ccAnm;
+    ChangeAction(0, 3, 4);
+    ZERO_VECTOR(pos);
+    ZERO_VECTOR(dirc);
+    InitAfterImage(anm, 256);
+    m_expCount = 150;
+    m_blinkTime = 30;
+    m_rangeOutFlag = 0;
+    m_gpCharge = 0;
+    eai = &m_eai;
+    eai->color = 0x5050FF;
+    eai->transparency = 1.0f;
+    eai->transSpd = -0.033333335f;
+    eai->colorAlpha = 100.0f;
+    eai->ss[0] = eai->ss[1] = eai->ss[2] = 3.0f;
+    eai->ss[3] = 1.0f;
+    eai->es[0] = eai->es[1] = eai->es[2] = 9.0f;
+    eai->es[3] = 1.0f;
+    eai->scaleTime = 30.0f;
+}
 ccBoss08Seed::~ccBoss08Seed()
 {
     delete anm;
