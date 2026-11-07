@@ -835,7 +835,7 @@ none:
 
 static inline ccClutChunk* ClutOf(ccChunkIndex* i)
 {
-    return CheckClut(*(ccClutChunk**)((char*)i + 0x2C));
+    return CheckClut(static_cast<ccClutChunk*>(i->chunk));
 }
 
 static inline unsigned long Tex0Of(ccTexChunk* tc)
