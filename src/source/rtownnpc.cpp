@@ -1259,25 +1259,29 @@ void ccRtownPC::changeRoute(int f)
     }
     navi.GetDestination(nextPos);
 }
-#ifdef NON_MATCHING
-// Retail keeps a dead navi.landmark < 2 comparison after ccNaviGetLandmarkPos.
 void ccRtownPC::returnRoute()
 {
-    sceVu0FVECTOR lpos;
+    sceVu0FVECTOR pos2;
+    int step;
+    int markNum;
 
     navi.finishFlag = 1;
-    ccNaviGetLandmarkPos(lpos, targetNumStart);
+    ccNaviGetLandmarkPos(pos2, targetNumStart);
+    // The previous-waypoint lookup is unused.
+    step = navi.landmark;
+    if (step < 2) {
+        step = 2;
+    }
+    markNum = navi.route[step - 2];
     targetNum = targetNumStart;
     targetNumStart = targetNumOld;
     targetNumOld = targetNum;
     pos[3] = 1.0f;
-    navi.RouteSearchByMap(pos, lpos);
+    navi.RouteSearchByMap(pos, pos2);
     navi.landmark++;
     navi.GetDestination(nextPos);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", returnRoute__9ccRtownPCFv);
-#endif
+
 static void rtpcCheckNote(ccAnmNote* note)
 {
     switch (note->event) {
