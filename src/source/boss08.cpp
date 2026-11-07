@@ -40,6 +40,11 @@ inline void CopyDircOf(float* d, ccChar* c)
     sceVu0CopyVector(d, c->dirc);
 }
 
+class EVENTAREAB0 : public EVENTAREA {
+public:
+    void SwitchLayer();
+};
+
 class ccParticleGeneratorParam;
 
 class ccParticleForceFieldParam {
@@ -264,6 +269,24 @@ public:
 typedef char check_size_ccBoss08[sizeof(ccBoss08) == 0x1732c0 ? 1 : -1];
 
 extern ccMenuCtrl* ccMenu;
+
+inline void MagicCamPos(float* cp, float* tpos, float d)
+{
+    float op[4];
+    float mat[4][4];
+    float tp[4];
+
+    ZERO_VECTOR(op);
+    op[0] = 2500.0f;
+    op[2] = 500.0f;
+    sceVu0UnitMatrix(mat);
+    sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+    sceVu0RotMatrixZ(mat, mat, d);
+    sceVu0ApplyMatrix(op, mat, op);
+    ccTransPosW2P(tp, tpos);
+    sceVu0AddVector(cp, tp, op);
+    ccTransPosP2W(cp, cp);
+}
 
 // Launches a seed along the rotation r at speed v, spinning randomly. The name is ours.
 inline void LaunchSeed(ccBoss08Seed* s, float* r, float v)
@@ -1181,7 +1204,99 @@ void ccBoss08::OnThinkDie()
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", OnThinkDie__8ccBoss08Fv);
 #endif
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08", OnThinkMagic__8ccBoss08Fv);
+void ccBoss08::OnThinkMagic()
+{
+    int count;
+    sceVu0FVECTOR cp;
+    sceVu0FVECTOR vp;
+    sceVu0FVECTOR tposP;
+    float d;
+    ccBoss08Seed* seed;
+
+    count = actCount++;
+    switch (actProccess) {
+    case 0:
+        targetChar = SelectTarget(0, 999999.0f);
+        if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+            ExecPattern(2, -1, 0, 0);
+            return;
+        }
+        CalcTargetInfo();
+        EraseCmndTarget();
+        seed = m_seedTbl;
+        for (count = 0; count < 8; count++) {
+            if (!seed->CheckExit()) {
+                seed->EraseCmndTarget();
+            }
+            seed++;
+        }
+        LockPlayer(1);
+        ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
+        m_stageEff = BeginStageEffect(0x64000000, 15, 15, 3000);
+        ccTransPosW2P(tposP, targetPos);
+        sceVu0CopyVector(vp, targetPos);
+        vp[2] += 100.0f;
+        d = ccGetDirc(tposP, centerPosP);
+        MagicCamPos(cp, targetPos, d);
+        changeCamera(3);
+        cameraSetPos(cp, camID);
+        cameraSetView(vp, camID);
+        actCount = 0;
+        actProccess++;
+        break;
+    case 1:
+        if (count == 60) {
+            ccItemSkillRequest(this, targetChar, 252, 0);
+            actCount = 0;
+            actProccess++;
+        }
+        break;
+    case 2:
+        if (count == 160) {
+            EndStageEffect(m_stageEff, 0x64000000, 15);
+            actCount = 0;
+            actProccess++;
+        }
+        if (count >= 95) {
+            sceVu0FVECTOR cp;
+
+            switch (count) {
+            case 95:
+            case 115:
+            case 135:
+            case 155:
+                ZERO_VECTOR(actPos);
+                actPos[2] = ccRandF(100.0f, 50.0f);
+                break;
+            }
+            cameraGetView(cp, camID);
+            sceVu0AddVector(cp, cp, actPos);
+            cameraSetView(cp, camID);
+            actPos[2] *= -0.9f;
+            if (fabs(actPos[2]) < 10.0) {
+                actPos[2] = 0.0f;
+            }
+        }
+        break;
+    case 3:
+        if (count == 15) {
+            UnlockPlayer();
+            EntryCmndTarget();
+            seed = m_seedTbl;
+            for (count = 0; count < 8; count++) {
+                if (!seed->CheckExit()) {
+                    seed->EntryCmndTarget();
+                }
+                seed++;
+            }
+            ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
+            changeCamera(1);
+            ChangeNextPattern();
+            actProccess++;
+        }
+        break;
+    }
+}
 void ccBoss08::_ChangeVibeType(int type)
 {
     m_vibeType = type;
