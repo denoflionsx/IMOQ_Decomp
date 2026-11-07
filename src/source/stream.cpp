@@ -5,6 +5,7 @@
 #include "source/mother.h"
 #include "source/sndlib.h"
 #include "source/stream.h"
+#include "source/strtbl.h"
 #include "system/cdvd.h"
 #include "system/libcc3d.h"
 #include "system/libccs.h"
@@ -15,17 +16,6 @@
 #include "system/system.h"
 #include "system/thread.h"
 #include "system/ungzip.h"
-
-class STREAMDATA {
-public:
-    /* 0x00 */ char* name;
-    /* 0x04 */ int ofs;
-    /* 0x08 */ int size;
-    /* 0x0C */ signed short type;
-    /* 0x0E */ signed short flag;
-    /* 0x10 */ unsigned int gzip;
-}; /* size 0x14 */
-typedef char check_size_STREAMDATA[sizeof(STREAMDATA) == 0x14 ? 1 : -1];
 
 class ccStreamLoadTbl {
 public:
@@ -53,12 +43,6 @@ public:
     /* 0x20 */ ccStream* ccs;
 }; /* size 0x24 */
 typedef char check_size_ccStreamLoadOnmTbl[sizeof(ccStreamLoadOnmTbl) == 0x24 ? 1 : -1];
-
-class ccGateHackOut {
-public:
-    /* 0x00 */ signed short areaNum;
-    /* 0x02 */ signed short tblNum;
-}; /* size 0x4 */
 
 static signed short ccCheckReadBlock();
 static void ccReadThread(ccTscb* tsm);
@@ -194,17 +178,6 @@ typedef char check_size_ccStreamLoadPlay[sizeof(ccStreamLoadPlay) == 0x334 ? 1 :
 extern ccLayer* strEffLayer;
 extern int eventMsg;
 extern int strEffectStopFlag;
-extern STREAMDATA str7000TblPre[];
-extern STREAMDATA str7000TblTown[];
-extern STREAMDATA str7000TblTownC[];
-extern STREAMDATA str7000TblAfter[];
-extern STREAMDATA* streamTbl[];
-extern ccGateHackOut str7000Out[];
-extern STREAMDATA str7000TblPreE[];
-extern STREAMDATA str7000TblTownE[];
-extern STREAMDATA str7000TblTownCE[];
-extern STREAMDATA str7000TblAfterE[];
-extern STREAMDATA* streamTblE[];
 
 ccStreamLoadPlay* strPtr;
 int streamEndFlag;

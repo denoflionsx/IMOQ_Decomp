@@ -342,7 +342,8 @@ segments:
   - [0x207410, data, source/snddtbl]
   - [0x208db0, data, source/sndtbl]
   - [0x20bd80, data, source/strdemo]
-  - [0x20bf70, data, source/strtbl]
+  - {start: 0x20bf70, type: data, name: source/strtbl, linker_entry: false}
+  - {start: auto, type: o, name: src/source/strtbl.cpp, section: .data, linker_section_order: .data}
   - [0x20f220, data, source/strtblp]
   - [0x210510, data, source/strmsg]
   - [0x211730, .data, source/loaddisp]
@@ -436,7 +437,8 @@ segments:
   - [0x24e150, rodata, source/strdemo]
   - [0x24f4d8, .rodata, source/stream]
   - [0x24f513, pad, pad_24F513]
-  - [0x24f518, rodata, source/strtbl]
+  - {start: 0x24f518, type: rodata, name: source/strtbl, linker_entry: false}
+  - {start: auto, type: o, name: src/source/strtbl.cpp, section: .rodata, linker_section_order: .rodata}
   - [0x2504c8, rodata, source/strtblp]
   - [0x250cd8, rodata, source/strmsg]
   - [0x253e98, .rodata, source/loaddisp]
