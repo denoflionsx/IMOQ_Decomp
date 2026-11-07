@@ -16,6 +16,7 @@ import collections
 import gzip
 import math
 import os
+import re
 import struct
 import sys
 import zlib
@@ -267,6 +268,35 @@ def strip_triangles(flags):
     return triangles
 
 
+def placement_tables(disc, elf_path):
+    """Static model and object tables from roottown/area code in GCMN: [(kind, [(name, postype, posname)])].
+
+    STATIC_MODEL_INFO is {type, model name, postype, position name, clip}; STATIC_OBJ_INFO is {type, clump name,
+    animation name, postype, position name, clip}. postype 1 takes a DummyPos position and 2 a DummyPosRot
+    position and rotation, which sobj.cpp applies with SetMatrix_PosRotZYX.
+    """
+    gcmn, base = (disc / 'DATA' / 'GCMN.PRG').read_bytes(), 0x400800
+
+    def string(address):
+        return gcmn[address - base:gcmn.index(b'\0', address - base)].decode('ascii') if address else None
+    tables = []
+    with open(elf_path, 'rb') as file:
+        for symbol in ELFFile(file).get_section_by_name('.symtab').iter_symbols():
+            match = re.fullmatch(r'(?:RT|EA)_(MODEL|OBJ)TABLE\w*', symbol.name)
+            if not match or symbol['st_info']['type'] != 'STT_OBJECT':
+                continue
+            size = 0x14 if match.group(1) == 'MODEL' else 0x18
+            entries = []
+            for offset in range(symbol['st_value'] - base, symbol['st_value'] - base + symbol['st_size'], size):
+                if size == 0x14:
+                    _, name, postype, posname = struct.unpack_from('<iIiI', gcmn, offset)
+                else:
+                    _, name, _, postype, posname = struct.unpack_from('<iIIiI', gcmn, offset)
+                entries.append((string(name), postype, string(posname)))
+            tables.append((match.group(1), entries))
+    return tables
+
+
 def scene(data):
     """Object hierarchy, materials, clump node lists, and frame 0 of the first animation."""
     names = object_names(data)
@@ -299,7 +329,25 @@ def scene(data):
     return names, owners, materials, clumps, world
 
 
-def posed_models(data):
+def placements(data, names, tables):
+    """{model or clump name: matrix} from the static table whose names best match this file."""
+    present, dummies = set(names), {}
+    for offset, kind, words, _ in chunks(data):
+        if kind in (0x1300, 0x1400):
+            values = struct.unpack_from(f'<I{words - 1}f', data, offset + 8)
+            dummies[names[values[0]]] = (values[1:4], values[4:7] if kind == 0x1400 else (0, 0, 0))
+    result = {}
+    for kind in ('MODEL', 'OBJ'):
+        candidates = [entries for table_kind, entries in tables if table_kind == kind]
+        best = max(candidates, key=lambda entries: sum(name in present for name, _, _ in entries), default=[])
+        for name, postype, posname in best:
+            if name in present and posname in dummies and postype in (1, 2):
+                position, rotation = dummies[posname]
+                result[name] = local_matrix(position, rotation if postype == 2 else (0, 0, 0), (1, 1, 1))
+    return result
+
+
+def posed_models(data, tables=()):
     """Rigid and skinned primitives posed in world space: [(model, material, positions, flags, uvs)].
 
     Positions are signed 16-bit values times scale / 4096 (as ccBbox_SetBox scales them). Rigid parts of a
@@ -308,6 +356,13 @@ def posed_models(data):
     Shadow and morph-target models are not exported.
     """
     names, owners, materials, clumps, world = scene(data)
+    placed = placements(data, names, tables)
+    clump_names = {}
+    for offset, kind, _, _ in chunks(data):
+        if kind == 0x0900:
+            clump, count = struct.unpack_from('<II', data, offset + 8)
+            for node in struct.unpack_from(f'<{count}I', data, offset + 16):
+                clump_names.setdefault(node, names[clump])
     identity = [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
     out = []
     for offset, kind, _, _ in chunks(data):
@@ -343,6 +398,10 @@ def posed_models(data):
             else:
                 break
             matrix = world(bone) if bone is not None else identity
+            # Town and area code places static models and clumps at named dummies.
+            place = placed.get(names[model]) or placed.get(clump_names.get(owners.get(model)))
+            if place is not None:
+                matrix = matrix_multiply(place, matrix)
             vertices = [transform(matrix, tuple(c * unit for c in struct.unpack_from('<3h', data, start + i * 6)))
                         for i in range(count)]
             normals = start + pad4(count * 6)
@@ -353,9 +412,9 @@ def posed_models(data):
     return names, materials, out
 
 
-def export_models(ccs, directory, textures):
+def export_models(ccs, directory, textures, tables=()):
     data = ccs.read_bytes()
-    names, materials, parts = posed_models(data)
+    names, materials, parts = posed_models(data, tables)
     if not parts:
         return 0
     directory.mkdir(parents=True, exist_ok=True)
@@ -457,8 +516,9 @@ def main():
                     for path in sorted((args.out / 'data').glob('*/*.CCS')))
         print(f'{total} textures')
     elif args.command == 'models':
+        tables = placement_tables(args.disc, args.elf)
         total = sum(export_models(path, args.out / 'obj' / path.parent.name / path.stem,
-                                  args.out / 'png' / path.parent.name / path.stem)
+                                  args.out / 'png' / path.parent.name / path.stem, tables)
                     for path in sorted((args.out / 'data').glob('*/*.CCS')))
         print(f'{total} files with models')
     elif args.command == 'voice':

@@ -166,6 +166,21 @@ a character's animation gives a skeleton about 140 units tall with Z up.
 identity transforms when it has none, and writes OBJ and MTL files that reference the
 exported textures. Shadow and morph-target models are not exported.
 
+### Level placement
+
+Town and event-area files do not link their meshes to the dummies that place them;
+the game code does. `STATIC_MODEL_INFO` (`sobj.h`) is `{type, model name, postype,
+position name, clip}` and `STATIC_OBJ_INFO` adds an animation name for clumps. The
+GCMN tables `RT_MODELTABLE00`–`05`, `RT_OBJTABLE…`, `EA_MODELTABLE…`, and
+`EA_OBJTABLE…` list 222 entries. `STATICMODEL` and `STATICOBJECT` in `sobj.cpp` copy
+the position from a `DummyPos` chunk for `postype` 1, and position and rotation from
+a `DummyPosRot` chunk for `postype` 2, then call `SetMatrix_PosRotZYX`. Town floors
+use `DMY_floor_NNpos` dummies; models with `postype` 0 are already in world space.
+
+The exporter applies the table whose names best match each file; it places models in
+nine town files and two event areas. Fields and dungeons are assembled by
+`fieldmesh` and `dungeon` code and are not placed yet.
+
 ### Textures and palettes
 
 A `Texture` chunk holds texture, palette, and blit-group ids, then the fields of
@@ -215,7 +230,8 @@ in silence, and the last line of each table ends at its bank's end.
 - The texture flags (`0x1`, `0x5`, `0x9`, `0x10`, …) and blit groups.
 - Model draw flags, the normal flag values other than 0, and vertex colours.
 - Controllers other than object controllers, the Hit record pairs, and Eff parameters.
-- Placement of town and field meshes, which the files do not link to their dummies.
+- Field and dungeon assembly, and which town file each `RT_MODELTABLE` serves.
+- Materials whose textures are not in the same file, as in `TOWN03`.
 - Which character each file holds (`cva2` and similar codes).
 - Line tables for the other voice banks (`PARTY`, `INU`, `FOOD`, `SPCTALK`, …).
 
