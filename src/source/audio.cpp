@@ -582,14 +582,12 @@ void Audio_control::Strlist()
     }
 }
 
-#ifdef NON_MATCHING
-
 void Audio_control::StartStream()
 {
     if (PreviewCount == -1 && (ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1 && dtMenu->openReqNum < 0) {
-        if (StrNumList.begin()[listNO] <= ClearFlg) {
+        if (StrNumList[listNO] <= ClearFlg) {
             PreviewCount = 0;
-            scFadeDef->EntryFlash3(30, 1, 1, 0x80000000, 0.0f, 0.0f, 512.0f, 384.0f);
+            scFadeDef->EntryFlash3(30, 1, 1, 0x80000000);
             game->enableReset = 0;
         }
     }
@@ -604,9 +602,6 @@ void Audio_control::StartStream()
         Accesmode = 5;
     }
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/audio", StartStream__13Audio_controlFv);
-#endif
 
 void Audio_control::SimplePlayStream(int num)
 {
