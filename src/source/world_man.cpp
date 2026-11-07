@@ -469,17 +469,16 @@ static void CopyWordParam(WORDPARAM* wp, WORDPARAM* wp2)
         wp->circleOfs = wp2->circleOfs;
     }
 }
-#ifdef NON_MATCHING
 // Field types 0-4 allow weather 0-3, 7-10 allow 0-7, and 5-6 remap 8 and 9 to 4 and 5.
-static inline void SetWeather(WORDPARAM* param, int weather)
+static inline int CheckWeather(int fieldType, int weather)
 {
-    switch (param->fieldType) {
+    switch (fieldType) {
     case 0:
     case 1:
     case 2:
     case 3:
     case 4:
-        if (weather >= 4) {
+        if (weather > 3) {
             weather = 0;
         }
         break;
@@ -487,7 +486,7 @@ static inline void SetWeather(WORDPARAM* param, int weather)
     case 8:
     case 9:
     case 10:
-        if (weather >= 8) {
+        if (weather > 7) {
             weather = 0;
         }
         break;
@@ -499,12 +498,12 @@ static inline void SetWeather(WORDPARAM* param, int weather)
         else if (weather == 9) {
             weather = 5;
         }
-        else if (weather >= 4) {
+        else if (weather > 3) {
             weather = 0;
         }
         break;
     }
-    param->weather = weather;
+    return weather;
 }
 
 // Seeds the generator from an area's three keywords and rolls its parameters. The
@@ -548,7 +547,7 @@ void WORLD_MAN::SimGenerateCode(int w0, int w1, int w2)
         }
     }
     wordparam->fieldType = fieldrand(11);
-    SetWeather(wordparam, fieldrand(10));
+    wordparam->weather = CheckWeather(wordparam->fieldType, fieldrand(10));
     wordparam->dungeonSize = fieldrand(10) + 1;
     wordparam->ground = fieldrand(3);
     wordparam->object = fieldrand(3);
@@ -589,7 +588,7 @@ void WORLD_MAN::SimGenerateCode(int w0, int w1, int w2)
             wordparam->itemOfs = 122;
         }
     }
-    SetWeather(wordparam, wordparam->weather);
+    wordparam->weather = CheckWeather(wordparam->fieldType, wordparam->weather);
     fieldtype = wordparam->fieldType;
     bgnum = wordparam->weather;
     dungeonType[0] = 0;
@@ -601,15 +600,12 @@ void WORLD_MAN::SimGenerateCode(int w0, int w1, int w2)
     else {
         timeSym = 0;
     }
-    if (wordparam->dungeonSize >= 11) {
+    if (wordparam->dungeonSize > 10) {
         wordparam->dungeonSize = 1;
     }
     dungeonLevelNum = dungeonData[wordparam->dungeonSize].levelMax;
     dungeonRoomNum = dungeonData[wordparam->dungeonSize].roomMax;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/world_man", SimGenerateCode__9WORLD_MANFiii);
-#endif
 INCLUDE_ASM("asm/main/nonmatchings/source/world_man", SetGenerateCode__9WORLD_MANFiii);
 INCLUDE_ASM("asm/main/nonmatchings/source/world_man", GetTime__9WORLD_MANFv);
 INCLUDE_ASM("asm/main/nonmatchings/source/world_man", GetBG__9WORLD_MANFv);
