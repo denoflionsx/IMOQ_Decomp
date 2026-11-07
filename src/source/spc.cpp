@@ -1,6 +1,12 @@
 #include "include_asm.h"
 #include "libvu0.h"
 #include "source/filelib.h"
+#include "string.h"
+#include "source/skillparam.h"
+#include "source/player.h"
+#include "source/gamectrl.h"
+#include "source/ccSaveData.h"
+#include "math.h"
 #include "source/party.h"
 #include "source/spc.h"
 #include "source/spcchar.h"
@@ -18,6 +24,14 @@ public:
     /* 0x160 */ ccAIEntry sysMsg;
 
     void RequestChatCmd(int cmd, ccChar* tp, int sid);
+    void ManualMode();
+};
+
+// Only the members this file uses.
+class ccEquipmentParam {
+public:
+    /* 0x00 */ char* name;
+    /* 0x04 */ char* ccsname;
 };
 
 class STPOS {
@@ -51,6 +65,10 @@ ccSpcChar* ccFellow16Start(int a, int b);
 ccSpcChar* ccFellow17Start(int a, int b);
 
 void ccMakeName(char* header, char* name, char* file, int cmd);
+ccEquipmentParam* ccGetJobWeaponParam(int job, int i);
+ccSkillParam* ccGetSkillParam(int id);
+int ccSkillCheckTypeAttribute(int type);
+int ccAISysMsgSend(int name, short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, unsigned short time);
 
 ccSPC ccSpcManager;
 STPOS StartPos[5];
@@ -103,11 +121,33 @@ void ccSpcChar::DeleteWeaponCCS()
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ArmsEffect__9ccSpcCharFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ClearArmsEffect__9ccSpcCharFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", SetArmsEffectColor__9ccSpcCharFi);
+void ccSpcChar::SetArmsEffectColor(int sid)
+{
+    _SetArmsEffectColor(ccSkillCheckTypeAttribute(ccGetSkillParam(sid)->type));
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", _SetArmsEffectColor__9ccSpcCharFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", StartArmsEffect__9ccSpcCharFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", CheckAction__9ccSpcCharFi);
+#ifdef NON_MATCHING
+// this and tt take each other's saved registers.
+float ccSpcChar::DistanceToTarget(ccChar* tt)
+{
+    sceVu0FVECTOR ap;
+    sceVu0FVECTOR tp;
+    float result = 100000.0f;
+
+    if (ccCheckTarget(tt)) {
+        sceVu0CopyVector(tp, tt->posP);
+        sceVu0SubVector(ap, tp, posP);
+        ap[2] = 0.0f;
+        ap[3] = 1.0f;
+        result = sqrtf(sceVu0InnerProduct(ap, ap)) - (tt->base->width + base->width);
+    }
+    return result;
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", DistanceToTarget__9ccSpcCharFP6ccChar);
+#endif
 int ccSpcChar::CheckBootStatus()
 {
     return ccSpcManager.registry[SpcListNum].bootParam;
@@ -126,7 +166,24 @@ void ccSpcChar::TransferIn()
     actCnt = 0;
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", TransferOut__9ccSpcCharFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ManualModeAI__9ccSpcCharFi);
+void ccSpcChar::ManualModeAI(int ev)
+{
+    if (ev == 1 && checkPartyAnnihilation() == 0) {
+        if (condition.dead) {
+            condition.dead = 0;
+            cloak = 1.0f;
+            ghostFlag = 0;
+            bodyHit.HitEnable();
+        }
+        if (actNum == 9 || actNum == 10 || actNum == 11) {
+            actNum = 2;
+            actNumOld = -1;
+        }
+    }
+    if (ai) {
+        ai->ManualMode();
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ConditionAdjustment__9ccSpcCharFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", HitCheck__9ccSpcCharFPf);
 int ccSpcChar::CheckSpRegeneSpeed()
@@ -208,7 +265,27 @@ int ccSPC::CheckSpc(int spcID)
     return -1;
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", EntrySpc__5ccSPCFi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", DelSpc__5ccSPCFi);
+void ccSPC::DelSpc(int listNum)
+{
+    ccSPCRegistry* rp = &registry[listNum];
+
+    DelWeaponCcs(listNum, rp->equip.weapon);
+    rp->equip.weapon = -1;
+    rp->weapon = 0;
+    DelBodyCcs(rp->id);
+    rp->body = 0;
+    rp->id = -1;
+    rp->partyFlag = 0;
+    rp->bootParam = 0;
+    rp->reserveWeapon = -1;
+    rp->oldWeapon = -1;
+    rp->equip.head = rp->equip.body = rp->equip.arm = rp->equip.leg = rp->equip.weapon = -1;
+    rp->charPtr = 0;
+    rp->body = 0;
+    rp->weapon = 0;
+    rp->weaponNew = 0;
+    registryNum--;
+}
 void ccSPC::DelBodyCcs(int spcID)
 {
     if (spcID >= 0) {
@@ -217,7 +294,16 @@ void ccSPC::DelBodyCcs(int spcID)
         ccFileListDeleteOne(&spcTempFileList);
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", DelWeaponCcs__5ccSPCFii);
+void ccSPC::DelWeaponCcs(int listNum, int weaponID)
+{
+    if (weaponID >= 0) {
+        ccSPCRegistry* rp = &registry[listNum];
+
+        spcTempFileList.category = 7;
+        spcTempFileList.name = ccGetJobWeaponParam(ccGetCharParam(rp->id)->job, weaponID)->ccsname;
+        ccFileListDeleteOne(&spcTempFileList);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ChangeEquip__5ccSPCFiii);
 void ccSPC::ChangeHelmet(int listNum, int newHelmetID)
 {
@@ -252,7 +338,16 @@ void ccSPC::ChangeBoots(int listNum, int newBootsID)
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ChangeWeapon__5ccSPCFii);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ChangeWeaponOldNewCcs__5ccSPCFi);
+void ccSPC::ChangeWeaponOldNewCcs(int listNum)
+{
+    ccSPCRegistry* rp = &registry[listNum];
+
+    DelWeaponCcs(listNum, rp->oldWeapon);
+    rp->reserveWeapon = -1;
+    rp->oldWeapon = -1;
+    rp->weapon = rp->weaponNew;
+    rp->weaponNew = 0;
+}
 void ccSPC::ClearReserveWeapon(int listNum)
 {
     ccSPCRegistry* rp = &registry[listNum];
@@ -269,7 +364,14 @@ void ccSPC::DeleteNoPartyMember()
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", Wakeup__5ccSPCFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ccThSpc__FPv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ccThSpcDelete__FPv);
+void ccThSpcDelete(void* data)
+{
+    int i;
+
+    for (i = 0; i < 5; i++) {
+        ccSpcManager.registry[i].bootParam = 0;
+    }
+}
 void rebootSpcManager()
 {
     spcMotherFlag = 1;
@@ -299,25 +401,80 @@ ccSpcChar* ccSpcGetCharPtr(int n)
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", inviteSpc__Fi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", disbandSpc__Fi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", expulsionSpc__Fi);
+void expulsionSpc(int listNum)
+{
+    int id = ccSpcManager.registry[listNum].id;
+    int n = ccPartyManager.CheckMemberID(id);
+
+    if (n != -1) {
+        ccPartyManager.DelMember(n);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ccAddRequestFileListSpc__Fv);
 char* ccGateHackOutCcsName()
 {
     return GateHackOutCcsName[gateHackingOutID];
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ccAddRequestFileListEquip__Fi);
+void ccAddRequestFileListEquip(int spcID)
+{
+    int w = ccGetCharParam(spcID)->equipment.weapon;
+    ccEquipmentParam* ep = ccGetJobWeaponParam(ccGetCharParam(spcID)->job, w);
+
+    spcTempFileList.category = 7;
+    if ((spcTempFileList.name = ep->ccsname) != 0) {
+        ccAddFileListOne(&spcTempFileList);
+    }
+}
 void ccMakeModelName(char* name, char* file, int cmd)
 {
     ccMakeName("MDL_", name, file, cmd);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ccMakeName__FPcPcPci);
+void ccMakeName(char* header, char* name, char* file, int cmd)
+{
+    strcpy(name, header);
+    strcat(name, file);
+    switch (cmd) {
+    case 1:
+        strcat(name, "r");
+        break;
+    case 2:
+        strcat(name, "l");
+        break;
+    }
+}
 int ccSpcRegistryNum()
 {
     return ccSpcManager.registryNum;
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ccSpcCheckLevelUp__Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ccSpcShoutOperationName__Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ccSpcSetOperation__Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ccSpcMessageOpenTrapBox__Fv);
+void ccSpcSetOperation()
+{
+    switch (saveData->tactics) {
+    case 10:
+        partyStrategy = 3;
+        break;
+    case 9:
+        partyStrategy = 2;
+        break;
+    case 8:
+        partyStrategy = 1;
+        break;
+    case 7:
+    default:
+        partyStrategy = 0;
+        break;
+    }
+}
+void ccSpcMessageOpenTrapBox()
+{
+    ccSpcChar* pc = (ccSpcChar*)plw.pw;
+    int id = -1;
+
+    if (pc->ai) {
+        id = pc->ai->sysMsg.id;
+    }
+    ccAISysMsgSend(0x1000F, -1, id, 0xFFFF, 0, 30);
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ccSpcMessageOpenTreasureBox__Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ccSpcMessagePresentOtherFellow__FP6ccChar);
