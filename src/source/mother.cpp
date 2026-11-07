@@ -295,6 +295,12 @@ void ccGame::ChangeArea(int a, int n)
     }
 }
 
+// Fades the whole 512x384 screen. The name is ours.
+static inline int FadeScreen(int t, int c0, int c1)
+{
+    return game->fade->EntryFade(t, c0, c1, 0.0f, 0.0f, 512.0f, 384.0f);
+}
+
 int ccGame::CheckSceneReplace()
 {
     if (CompArea() == 0) {
@@ -711,23 +717,19 @@ static void ccSetupNewGame()
     cameraInit(0);
 }
 
-#ifdef NON_MATCHING
-// FAKEMATCH: the empty block changes MWCC literal ordering.
 static void ccSetupGameCtrl()
 {
     ccTscb* tscb;
     int fn;
     int area;
     EVENTAREA_INFO* info;
-    {
-    }
 
     if (game->CheckSceneReplace()) {
         ccSoundFadeOut();
     }
     game->enableReset = 0;
     ccStoreSpcCondition();
-    fn = game->fade->EntryFade(10, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 384.0f);
+    fn = FadeScreen(10, 0, 0x80000000);
     while (game->fade->CheckFade(fn)) {
         game->fade->SendPacket();
         ccBreathThread(1);
@@ -870,9 +872,6 @@ static void ccSetupGameCtrl()
     scFadeDef->Init();
     ccSndBgmCtrl();
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/mother", ccSetupGameCtrl__Fv);
-#endif
 
 void ccThExecuteStream(ccTscb* tsm)
 {
