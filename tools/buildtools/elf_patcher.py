@@ -56,7 +56,6 @@ def fix(data):
             struct.pack_into('<I', data, offset + 4, 1)  # SHT_PROGBITS
     flags = (elf['e_flags'] & ~0xF000) | 0x2000  # O64 ABI
     struct.pack_into('<I', data, 0x24, flags)
-    # MWCC binding 13 permits duplicate inline functions and vtables.
     for offset, symbol in symbols(elf):
         if symbol['st_info']['bind'] == 'STB_LOPROC':
             data[offset + 12] = (STB_GLOBAL << 4) | (data[offset + 12] & 0xF)
@@ -73,10 +72,9 @@ def align_literals(data, minimum):
                 struct.pack_into('<I', data, offset + 32, minimum)
 
 
-def local_symbols(data, keep, only):
+def local_symbols(data, exported_data):
     """Export local functions and requested static data, excluding literals."""
     names = []
-    exported_data = only - keep
     elf = read_elf(data)
     for _, symbol in symbols(elf):
         if symbol['st_info']['bind'] != 'STB_LOCAL' or symbol['st_shndx'] == 'SHN_UNDEF':
@@ -116,7 +114,10 @@ def dropped_rodata(elf, functions, keep):
     """Literal sections referenced only by discarded inline functions."""
     users = {}
     for section in elf.iter_sections():
-        if section['sh_type'] != 'SHT_REL' or elf.get_section(section['sh_info']).name != '.text':
+        if section['sh_type'] != 'SHT_REL':
+            continue
+        source = elf.get_section(section['sh_info'])
+        if not source['sh_flags'] & 2 or source.name in ('.ctor', '.discard'):
             continue
         symtab = elf.get_section(section['sh_link'])
         for relocation in section.iter_relocations():
@@ -184,10 +185,7 @@ def function_sections(elf):
 
 
 def discard_unkept(data, keep):
-    """Mark definitions absent from retail, with their literals and catalog entries, for removal.
-
-    The link runs without dead-stripping (see docs/decompilation.md), so unused inline copies are removed here.
-    """
+    """Discard unowned definitions, their unused literals, and catalog entries for the -nodead link."""
     elf = read_elf(data)
     sections = list(elf.iter_sections())
     functions = function_sections(elf)
@@ -226,7 +224,10 @@ def reorder_functions(data, order):
     elf = read_elf(data)
     count = elf.num_sections()
     functions = {name: index for index, name in function_sections(elf).items()}
-    wanted = [functions[name] for name in order if name in functions]
+    missing = set(order) - functions.keys()
+    if missing:
+        raise ValueError(f'function order names missing definitions: {sorted(missing)}')
+    wanted = [functions[name] for name in order]
     if wanted == sorted(wanted):
         return
     groups, current = {}, None
@@ -259,11 +260,6 @@ def reorder_functions(data, order):
     struct.pack_into('<H', data, 0x32, new_index[elf['e_shstrndx']])
 
 
-def multidef_names(data):
-    return {symbol.name for _, symbol in symbols(read_elf(data))
-            if symbol['st_info']['bind'] == 'STB_LOPROC' and symbol['st_shndx'] != 'SHN_UNDEF'}
-
-
 def restore_multidef(data, names):
     """GNU objcopy demotes binding 13 to local; restore it."""
     for offset, symbol in symbols(read_elf(data)):
@@ -271,9 +267,11 @@ def restore_multidef(data, names):
             data[offset + 12] = (STB_MULTIDEF << 4) | (data[offset + 12] & 0xF)
 
 
-def objcopy(path, arguments, renames=None):
+def objcopy(path, arguments, renames=None, multidefs=()):
     """Run GNU objcopy without losing Metrowerks duplicate-definition bindings."""
-    names = multidef_names(path.read_bytes())
+    names = {symbol.name for _, symbol in symbols(read_elf(path.read_bytes()))
+             if symbol['st_shndx'] != 'SHN_UNDEF'
+             and (symbol['st_info']['bind'] == 'STB_LOPROC' or symbol.name in multidefs)}
     if renames:
         names = {renames.get(name, name) for name in names}
     subprocess.run([CROSS + 'objcopy', *arguments, str(path)], check=True)
@@ -320,7 +318,6 @@ def main():
     parser.add_argument('source', type=Path)
     parser.add_argument('output', type=Path)
     args = parser.parse_args()
-    # The source is native MWCC output; the link copy keeps Metrowerks section types and bindings for MWLD.
     data = bytearray(args.source.read_bytes())
     align_literals(data, 8)
     if args.order:
@@ -331,19 +328,12 @@ def main():
                                (line.split() for line in args.literals.read_text().splitlines())}) if args.literals else set()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_bytes(data)
-    # The static initializer table and debug information remain outside the linked objects.
     arguments = [argument for name in sorted(bound) for argument in ('--localize-symbol', name)]
     for section in [*gone, '.discard', '.ctor', '.debug', '.line']:
         arguments += ['--remove-section', section, '--remove-section', '.rel' + section]
-    keep = set(args.keep_local_names.read_text().splitlines())
-    only = set(args.globalize_names.read_text().splitlines())
-    names = local_symbols(data, keep, only)
-    with tempfile.NamedTemporaryFile('w') as file:
-        if names:
-            file.write('\n'.join(names) + '\n')
-            file.flush()
-            arguments.append(f'--globalize-symbols={file.name}')
-        objcopy(args.output, arguments)
+    exported_data = set(args.globalize_names.read_text().splitlines()) - set(args.keep_local_names.read_text().splitlines())
+    arguments += [argument for name in local_symbols(data, exported_data) for argument in ('--globalize-symbol', name)]
+    objcopy(args.output, arguments)
 
 
 if __name__ == '__main__':

@@ -1,30 +1,30 @@
 #!/usr/bin/env python3
 """Run MWCC with its compiler context and mwccgap assembly fallbacks."""
 import argparse
-import hashlib
-from io import StringIO
-from pathlib import Path
 import re
 import struct
 import subprocess
 import sys
 import tempfile
+from io import StringIO
+from pathlib import Path
 
-from elf_patcher import CROSS, fix, make_undefined, objcopy, read_elf, read_symbol_names, rename_sections, restore_alignment, symbols
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'mwccgap'))
-from mwccgap import mwccgap
+from tools.setup import COMPILER_HASH, file_matches
+from .elf_patcher import CROSS, fix, make_undefined, objcopy, read_elf, read_symbol_names, rename_sections, restore_alignment, symbols
 
 
-def source_lines(file):
-    for number, line in enumerate(file, 1):
-        include = re.fullmatch(r'\s*#include "([^"]+\.cpp)"\s*', line)
+def source_lines(path, dependencies):
+    """Expand included implementations for mwccgap, retaining source paths and line numbers."""
+    dependencies.add(path)
+    for number, line in enumerate(path.read_text().splitlines(keepends=True), 1):
+        include = re.fullmatch(r'\s*#include\s+"([^"]+\.(?:c|cpp))"\s*', line, re.I)
         if include:
-            path = Path('src', include.group(1))
-            yield f'#line 1 "{path.as_posix()}"\n'
-            with path.open() as child:
-                yield from source_lines(child)
-            yield f'#line {number + 1} "{Path(file.name).as_posix()}"\n'
+            child = path.parent / include.group(1)
+            if not child.is_file():
+                child = Path('src', include.group(1))
+            yield f'#line 1 "{child.as_posix()}"\n'
+            yield from source_lines(child, dependencies)
+            yield f'#line {number + 1} "{path.as_posix()}"\n'
         else:
             yield line
 
@@ -42,7 +42,7 @@ def main():
     parser.add_argument('flags', nargs=argparse.REMAINDER)
     args = parser.parse_args()
     args.source = args.source.resolve().relative_to(Path.cwd())
-    if hashlib.sha256(Path(args.compiler).read_bytes()).hexdigest() != '488675890770ef9940a0db12ae2181e729bad55bccd8991e0d370754e4a021b8':
+    if not file_matches(Path(args.compiler), COMPILER_HASH):
         parser.exit(1, 'MWCC 3.0.1 checksum mismatch; run tools/setup.py\n')
     flags = args.flags[1:] if args.flags[:1] == ['--'] else args.flags
     for output in (args.raw, args.output, args.asm_output):
@@ -69,8 +69,11 @@ def main():
             args.output.write_bytes(diagnostic)
         return data
 
+    dependencies = set()
     if args.asm_output:
-        # Retain the context TU for both mwccgap compiler passes.
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'mwccgap'))
+        from mwccgap import mwccgap
+
         class Compiler(mwccgap.Compiler):
             def compile_file(self, source):
                 return compile_file(source)
@@ -140,13 +143,14 @@ def main():
         preprocess_source = mwccgap.Preprocessor.preprocess_c_file
 
         def preprocess_unit(self, file):
-            return preprocess_source(self, StringIO(''.join(source_lines(file))))
+            lines, includes = preprocess_source(self, StringIO(''.join(source_lines(Path(file.name), dependencies))))
+            dependencies.update(path for path, _ in includes)
+            return lines, includes
 
         mwccgap.Preprocessor.preprocess_c_file = preprocess_unit
         mwccgap.process_c_file(args.source, args.asm_output, as_path=CROSS + 'as',
                               as_march='r5900', as_mabi='o64', as_flags=['-G0', '-no-pad-sections', '-mno-pdr', '-mno-branch-relocs'],
                               macro_inc_path=Path('include/macro.inc'))
-        # The combined object stays native for MWLD apart from mwccgap's alignment encoding.
         data = bytearray(args.asm_output.read_bytes())
         original = args.asm_output.with_suffix('.raw.o').read_bytes()
         restore_alignment(data, original, alignment)
@@ -180,14 +184,10 @@ def main():
                  and symbol['st_shndx'] != 'SHN_UNDEF' and symbol['st_info']['bind'] != 'STB_LOCAL'}
         if local:
             objcopy(args.asm_output, [argument for name in sorted(local) for argument in ('--localize-symbol', name)])
-        with args.source.open() as file:
-            _, includes = mwccgap.Preprocessor().preprocess_c_file(file)
-        dependencies = [str(path) for path, _ in includes]
     else:
         compile_file(args.source)
-        dependencies = []
-    dependencies += ['include/macro.inc', 'include/gte_macros.inc']
-    Path(str(args.output) + '.d').write_text(str(args.output) + ': ' + ' '.join(dependencies) + '\n')
+    dependencies.update([Path('include/macro.inc'), Path('include/gte_macros.inc')])
+    Path(str(args.output) + '.d').write_text(str(args.output) + ': ' + ' '.join(str(path) for path in sorted(dependencies)) + '\n')
 
 
 if __name__ == '__main__':
