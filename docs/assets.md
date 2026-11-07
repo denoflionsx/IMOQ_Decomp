@@ -27,7 +27,7 @@ rebuild byte for byte. Packing reruns only when a file or folder under `disc/` c
 | `VOICE*/SPC*.BIN`, `BGM.BIN`, `FOOD*.BIN` | `<bank>.json` and one WAV per line (48 kHz; `BGM` is stereo); `VOICE/seWavTbl.json` maps GCMN's line tables to the files |
 | other `VOICE*` banks | one WAV per bank |
 | `STREAM/*.BIN` | `STREAM/streams.json` (members, retail tables) and one CCS folder per member under `STREAM/<archive>/` |
-| executable text | `TEXT/<unit>.json`: message tables decoded to UTF-8 (so far `strmsg`, the cutscene subtitles, `evmsg`, the event dialogue, GCMN's `msgtbl`, field, shop, and character messages, DESKTOP's mail (`mailtbl`, `mailtblp`), TOPPAGE's message board (`bbsmsg`, `bbsmsgP`), the menus' text (`menumsg`), the party members' chat (`spcchat`), and the town players' speech bubbles (`rtownnpc`'s chat tables)) |
+| executable text | `TEXT/<unit>.json`: message tables decoded to UTF-8 (so far `strmsg`, the cutscene subtitles, `evmsg`, the event dialogue, GCMN's `msgtbl`, field, shop, and character messages, DESKTOP's mail (`mailtbl`, `mailtblp`), TOPPAGE's message board (`bbsmsg`, `bbsmsgP`), the menus' text (`menumsg`), the party members' chat (`spcchat`), the town players' speech bubbles (`rtownnpc`'s chat tables), and GCMN's item and equipment tables (`itemtbl`, `equiptbl`)) |
 | `SNDDATA.BIN`, `PSS`, `MODULES`, `ICON.BIN`, `OUTSIDE.BIN` | copied unchanged |
 
 The pipeline lives in `tools/assets/`:
@@ -192,6 +192,19 @@ more empty lines after the three; the game never reads them, but they keep each
 string's size, and unpacking recovers them from the retail layout (MWCC aligns
 strings of 16 bytes or more to 16, shorter ones to 8). Lines after the third must
 stay empty.
+
+`itemtbl` and `equiptbl` are tables of `ccItemParam` and `ccEquipmentParam`, whose
+strings sit among numbers; each row keeps every field under its DWARF name. An item
+(`itemTblR`, `D`, `U`, `X`, `T`, and `E`, by category) has a `"name"`, `"code"`,
+`"skillID"`, `"price"`, and description (`"str"`). A piece of equipment
+(`equipmentHeadTbl`, `BodyTbl`, `ArmTbl`, `LegTbl`, and `Weapon1Tbl`-`Weapon6Tbl`, one
+per weapon class) adds its model (`"ccsname"`, null for armour without its own),
+`"auraSW"`, its stats (`"elm"`: `"battleAbility"`, `"attribute"`, `"tolerance"`), its
+battle effects (`"beff"`), `"level"`, and three `"skillID"`s. Codes are four-character
+constants such as `"R000"`, written to C as `'R000'`. Descriptions are lists of lines
+when they have more than one. The last literal of a unit reaches the next object:
+`equiptbl`'s last description keeps an extra NUL that places `gameover`'s 8-aligned
+literals.
 
 Edited text changes the size of the main image, which moves everything after it;
 every image is linked together, so references follow. Main's memory ends at

@@ -31,6 +31,9 @@ are static and sit among its other data; only they are generated. A string with 
 enough for the small data section land there, as the compiler places them; the JSON lists every object in source
 order, recovered by taking next whichever object first uses the next string in the retail layout.
 
+Parameter units (itemtbl, equiptbl in GCMN) hold ccItemParam and ccEquipmentParam: names, models, and descriptions
+among stats, item codes (four-character constants such as 'R000'), and prices. Every field is kept by its DWARF name.
+
 Retail strings sometimes carry extra NULs that the game never reads but that keep each string's size, which
 MWCC aligns to 16 bytes from 16 bytes up and to 8 below. Unpacking recovers them from the retail layout:
 messages get extra empty lines after the three, and mail bodies a "pad" count.
@@ -83,6 +86,38 @@ class StringUnit:
     def __init__(self, ranges, header, shapes=None, scalars=(), overlay=None, static=False):
         self.ranges, self.header, self.overlay, self.static = ranges, header, overlay, static
         self.shapes, self.scalars = shapes or {}, set(scalars)
+
+
+class ParamUnit:
+    """Arrays of a parameter class whose fields mix strings with numbers, given as (name, field) pairs: 's' a
+    string, 'i' an int, 'c' an int given as a four-character code, 'h' a short, a (field, count) tuple an array, and a list of pairs a member class."""
+    kind = 'params'
+
+    def __init__(self, cls, fields, tables, header, overlay):
+        self.cls, self.fields, self.tables, self.header, self.overlay = cls, fields, tables, header, overlay
+
+
+ITEM_FIELDS = [('name', 's'), ('code', 'c'), ('skillID', 'i'), ('price', 'i'), ('str', 's')]
+EQUIPMENT_FIELDS = [
+    ('name', 's'), ('ccsname', 's'), ('auraSW', 'h'),
+    ('elm', [('battleAbility', [(name, 'h') for name in 'pAtk pDef pHit pEva mAtk mDef mHit mEva'.split()]),
+             ('attribute', [(name, 'h') for name in 'soil water fire wind thunder dark'.split()]),
+             ('tolerance', [('spirit', 'h'), ('body', 'h')])]),
+    ('beff', [(name, 'h') for name in 'drainHP drainSP critical dying invincible'.split()]),
+    ('code', 'c'), ('level', 'h'), ('skillID', ('h', 3)), ('price', 'i'), ('str', 's')]
+
+
+def field_format(fields):
+    """The packed struct format of fields; the classes here need no padding between members."""
+    out = ''
+    for _, field in fields:
+        if isinstance(field, list):
+            out += field_format(field)
+        elif isinstance(field, tuple):
+            out += field_format([(None, field[0])] * field[1])
+        else:
+            out += {'s': 'I', 'i': 'i', 'c': 'i', 'h': 'h'}[field]
+    return out
 
 
 class Memory:
@@ -139,6 +174,15 @@ UNITS = {
         [('rtpcChatTbl', 'rtpc4ChatTbl')],
         ["// Town players' speech bubbles: general, by shop (weapon, magic, item, elf, record, gate), and conversations."],
         overlay=('DATA/GCMN.PRG', GCMN_BASE), static=True),
+    'itemtbl': ParamUnit(
+        'ccItemParam', ITEM_FIELDS, 'itemTblR itemTblD itemTblU itemTblX itemTblT itemTblE'.split(),
+        ['// Items by category: name, item code, skill, price, and description.'],
+        ('DATA/GCMN.PRG', GCMN_BASE)),
+    'equiptbl': ParamUnit(
+        'ccEquipmentParam', EQUIPMENT_FIELDS,
+        ['equipmentHeadTbl', 'equipmentBodyTbl', 'equipmentArmTbl', 'equipmentLegTbl'] + [f'equipmentWeapon{i}Tbl' for i in range(1, 7)],
+        ['// Equipment by slot, weapons by class: name, model, stats, item code, level, skills, price, and description.'],
+        ('DATA/GCMN.PRG', GCMN_BASE)),
     'bbsmsg': BoardUnit('bbsMsgTbl', 'bbsThreadTbl', ('DATA/TOPPAGE.PRG', TOPPAGE_BASE)),
     'bbsmsgP': BoardUnit('bbsMsgTblP', 'bbsThreadTblP', ('DATA/TOPPAGE.PRG', TOPPAGE_BASE)),
 }
@@ -207,17 +251,20 @@ class Literals:
         if holder is not None:
             literal[2].append(holder)
 
-    def place(self):
+    def place(self, end=None):
         """Give each paddable literal the size that reproduces the retail layout. A literal's size decides its
         own alignment as well as where the next one lands, so find every feasible size from the end, then take
-        the smallest from the start; holders receive the number of extra NULs."""
+        the smallest from the start; holders receive the number of extra NULs. Given the next object (its address
+        and alignment), the last literal must also reach it."""
         ordered = sorted(self.entries.values(), key=lambda literal: literal[0])
         feasible = [None] * len(ordered)
         for index in range(len(ordered) - 1, -1, -1):
             address, size, holders = ordered[index]
             last = index + 1 == len(ordered)
-            sizes = range(size, (size if last else ordered[index + 1][0] - address) + 1) if holders else [size]
-            feasible[index] = [total for total in sizes if address % alignment(total) == 0 and (last or any(
+            limit = (end[0] if end else address + size) if last else ordered[index + 1][0]
+            sizes = range(size, limit - address + 1) if holders else [size]
+            feasible[index] = [total for total in sizes if address % alignment(total) == 0 and ((
+                last and (not end or -(-(address + total) // end[1]) * end[1] == end[0])) or not last and any(
                 -(-(address + total) // alignment(t)) * alignment(t) == ordered[index + 1][0] for t in feasible[index + 1]))]
             if not feasible[index]:
                 raise ValueError(f'cannot place the string at {address:#x}')
@@ -402,12 +449,69 @@ def unpack_strings(elf, memory, unit):
     return tables
 
 
+def unpack_params(elf, memory, unit):
+    form = '<' + field_format(unit.fields)
+    size, records = struct.calcsize(form), {}
+    for table in unit.tables:
+        entry = symbol(elf, table)
+        raw = memory.read(entry['st_value'], entry['st_size'])
+        records[table] = [struct.unpack_from(form, raw, i) for i in range(0, len(raw), size)]
+    # A string runs to the next one, and the last to its first empty line; NULs inside separate its lines. The
+    # last string's padding reaches the next object, a literal aligned by its own size.
+    strings = sorted({value for rows in records.values() for row in rows for value, kind in zip(row, kinds(unit.fields))
+                      if kind == 's' and value})
+    literals, decoded = Literals(), {}
+    for address, following in zip(strings, strings[1:] + [None]):
+        raw = memory.read(address, following - address) if following else memory.read(address, 4096).split(b'\0\0')[0] + b'\0'
+        lines = raw.rstrip(b'\0').split(b'\0')
+        entry = decoded[address] = {'lines': [decode(line) for line in lines], 'pad': 0}
+        literals.add(address, len(raw.rstrip(b'\0')) + 1, lambda extra, entry=entry: entry.update(pad=extra))
+    following = next(entry for entry in objects(elf) if entry['st_value'] > strings[-1])
+    literals.place((following['st_value'], alignment(following['st_size'])))
+
+    def build(fields, values):
+        row = {}
+        for name, field in fields:
+            if isinstance(field, list):
+                row[name] = build(field, values)
+            elif isinstance(field, tuple):
+                row[name] = [next(values) for _ in range(field[1])]
+            elif field == 's':
+                address = next(values)
+                row[name] = string_value(decoded[address]['lines'], decoded[address]['pad']) if address else None
+            elif field == 'c':
+                row[name] = tag(next(values))
+            else:
+                row[name] = next(values)
+        return row
+    return {table: [build(unit.fields, iter(row)) for row in rows] for table, rows in records.items()}
+
+
+def kinds(fields):
+    """The kind of each packed value in fields."""
+    out = []
+    for _, field in fields:
+        if isinstance(field, list):
+            out += kinds(field)
+        elif isinstance(field, tuple):
+            out += [field[0]] * field[1]
+        else:
+            out.append(field)
+    return out
+
+
+def tag(value):
+    """A four-character code as text when printable, as the source's multi-character constant gives it."""
+    raw = struct.pack('>i', value)
+    return raw.decode('ascii') if all(0x20 <= b < 0x7F and b not in b"'\\" for b in raw) else value
+
+
 def unpack(disc, elf_path, out):
     with open(elf_path, 'rb') as file:
         elf = ELFFile(file)
         for name, unit in UNITS.items():
             memory = Memory(elf, disc, unit.overlay)
-            reader = {'mail': unpack_mail, 'board': unpack_board, 'strings': unpack_strings}.get(unit.kind, unpack_messages)
+            reader = {'mail': unpack_mail, 'board': unpack_board, 'strings': unpack_strings, 'params': unpack_params}.get(unit.kind, unpack_messages)
             tables = reader(elf, memory, unit)
             path = out / 'TEXT' / f'{name}.json'
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -530,9 +634,37 @@ def include_strings(unit, name, tables):
     return lines
 
 
+def initialiser(fields, row, where):
+    parts = []
+    for name, field in fields:
+        value = row[name]
+        if isinstance(field, list):
+            parts.append(initialiser(field, value, where))
+        elif isinstance(field, tuple):
+            parts.append('{ ' + ', '.join(str(v) for v in value) + ' }')
+        elif field == 's':
+            parts.append(string_literal(value, f'{where} {name}'))
+        elif field == 'c' and isinstance(value, str):
+            if len(value.encode('ascii')) != 4:
+                raise ValueError(f'{where} {name}: {value!r} is not four characters')
+            parts.append(f"'{value}'")
+        else:
+            parts.append(str(value))
+    return '{ ' + ', '.join(parts) + ' }'
+
+
+def include_params(unit, name, tables):
+    lines = unit.header + [GENERATED, '']
+    for table, rows in tables.items():
+        lines.append(f'{unit.cls} {table}[{len(rows)}] = {{')
+        lines += [f'    {initialiser(unit.fields, row, f"TEXT/{name}.json {table}[{i}]")},' for i, row in enumerate(rows)]
+        lines += ['};', '']
+    return lines
+
+
 def pack(src, include_path):
     for name, unit in UNITS.items():
         tables = json.loads((src / 'TEXT' / f'{name}.json').read_text())
-        writer = {'mail': include_mail, 'board': include_board, 'strings': include_strings}.get(unit.kind, include_messages)
+        writer = {'mail': include_mail, 'board': include_board, 'strings': include_strings, 'params': include_params}.get(unit.kind, include_messages)
         lines = writer(unit, name, tables)
         write_include(include_path / 'source' / f'{name}_text.inc', lines)
