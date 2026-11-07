@@ -86,6 +86,7 @@ public:
 
     void Duplicate(unsigned int dup);
     void ChangeClut(ccClutChunk* clut, ccMaterialChunk* mater);
+    void ChangeTex(ccTexChunk* tex, ccMaterialChunk* mater);
 #endif
     void SetTransparency(float t);
     void SetHitMatrix(ccCoord* coord);

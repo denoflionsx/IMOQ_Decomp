@@ -1,4 +1,77 @@
+#define CCCLUMP_CHANGE_CLUT
+
 #include "include_asm.h"
+#include "libvu0.h"
+#include "system/libcc3d.h"
+#include "system/libcc3d_clump.h"
+#include "system/libcc3d_eff.h"
+#include "source/calc.h"
+#include "source/ccnavi.h"
+#include "source/common.h"
+#include "source/entctrl.h"
+#include "source/filelib.h"
+#include "source/gimmick.h"
+#include "source/sndlib.h"
+#include "system/libccs.h"
+#include "system/libccs2.h"
+
+class ccRtpcGroup {
+public:
+    /* 0x00 */ short gpID;
+    /* 0x02 */ short gpNum;
+}; /* size 0x4 */
+
+class ccRtownPC : public ccGimmick {
+public:
+    /* 0x1E0 */ unsigned char thinkMode;
+    /* 0x1F0 */ ccNavi navi;
+    /* 0x260 */ sceVu0FVECTOR nextPos;
+    /* 0x270 */ sceVu0FVECTOR oldPos;
+    /* 0x280 */ sceVu0FVECTOR evNextPos;
+    /* 0x290 */ ccRtpcGroup chatGp;
+    /* 0x294 */ float transrate;
+    /* 0x298 */ float merchanDeg;
+    /* 0x29C */ int npcNum;
+    /* 0x2A0 */ int ccsType;
+    /* 0x2A4 */ short actNum;
+    /* 0x2A6 */ short actProcess;
+    /* 0x2A8 */ short evActNum;
+    /* 0x2AA */ short evActProcess;
+    /* 0x2AC */ int actCnt;
+    /* 0x2B0 */ short bodyHitFlag;
+    /* 0x2B2 */ short bodyHitCnt;
+    /* 0x2B4 */ short posCnt;
+    /* 0x2B6 */ short changeRouteCnt;
+    /* 0x2B8 */ short chatCnt;
+    /* 0x2BA */ short shopNum;
+    /* 0x2BC */ float dist;
+    /* 0x2C0 */ float walkSpd;
+    /* 0x2C4 */ char markPos[4];
+    /* 0x2C8 */ char targetNum;
+    /* 0x2C9 */ char targetNumOld;
+    /* 0x2CA */ char targetNumStart;
+    /* 0x2CC */ char** anmTbl;
+    /* 0x2D0 */ unsigned char thinkType;
+    /* 0x2D1 */ unsigned char changeRouteFlag;
+    /* 0x2D4 */ ccObj* objHandL;
+    /* 0x2D8 */ ccObj* objHandR;
+    /* 0x2DC */ ccModel* weaponL;
+    /* 0x2E0 */ ccModel* weaponR;
+    /* 0x2E4 */ ccStream* ccsWeapon;
+
+    ccRtownPC(ccEntry* ent);
+    void move();
+    unsigned char main();
+    int normalMode();
+    int eventMode();
+    int whatShop();
+    void changeRoute(int f);
+    void returnRoute();
+}; /* size 0x2f0 */
+typedef char check_size_ccRtownPC[sizeof(ccRtownPC) == 0x2f0 ? 1 : -1];
+
+void ccSeSetParamPC(unsigned int code, ccChar* ch, int type);
+void ccEffPawSmoke(ccChar* ch, float spd);
 
 static char* rtpcCcsName[49] = {
     "ctwit", "ctval", "cth_k", "ctbu2",
@@ -366,18 +439,144 @@ static unsigned char talkFlagChatPC;
 static class ccRtownPC* rtpcPtr;
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", ccSetRtownPC__Fii);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", ccEntryRtownPC__FP7ccEntry);
+ccChar* ccEntryRtownPC(ccEntry* ent)
+{
+    ccRtownPC* rtpc = new ccRtownPC(ent);
+
+    return rtpc;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", __ct__9ccRtownPCFP7ccEntry);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", changeTEX__FP7ccEntryP7ccClump);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", ccDestRtpc__FP10ccEntryObj);
+static void changeTEX(ccEntry* ent, ccClump* clump)
+{
+    ccStream* ccsc = ent->ccsc;
+    char* cp = ent->clut;
+    ccMaterialChunk* mater;
+    ccTexChunk* clut;
+
+    if (*cp) {
+        mater = (ccMaterialChunk*)ccsc->GetChunkAdrsF("MAT_tex", 0);
+        clut = (ccTexChunk*)ccsc->GetChunkAdrsF(cp, 0);
+        clump->Duplicate(0x2000);
+        clump->ChangeTex(clut, mater);
+    }
+}
+static void ccDestRtpc(ccEntryObj* obj)
+{
+    ccRtownPC* rtpc = (ccRtownPC*)obj;
+
+    delete rtpc->anm;
+    delete rtpc->clump;
+    rtpc->anm = 0;
+    rtpc->clump = 0;
+    if (rtpc->weaponR) {
+        delete rtpc->weaponR;
+    }
+    if (rtpc->weaponL) {
+        delete rtpc->weaponL;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", move__9ccRtownPCFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", main__9ccRtownPCFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", normalMode__9ccRtownPCFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", eventMode__9ccRtownPCFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", whatShop__9ccRtownPCFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", changeRoute__9ccRtownPCFi);
+void ccRtownPC::changeRoute(int f)
+{
+    sceVu0FVECTOR lpos;
+
+    navi.finishFlag = 1;
+    do {
+        targetNum = markPos[ccRand() & 3];
+    } while (targetNum == targetNumOld);
+    targetNumStart = targetNumOld;
+    targetNumOld = targetNum;
+    ccNaviGetLandmarkPos(lpos, targetNum);
+    navi.RouteSearchByMap(pos, lpos);
+    if (f) {
+        navi.landmark++;
+    }
+    navi.GetDestination(nextPos);
+}
+#ifdef NON_MATCHING
+// Retail keeps a dead navi.landmark < 2 comparison after ccNaviGetLandmarkPos.
+void ccRtownPC::returnRoute()
+{
+    sceVu0FVECTOR lpos;
+
+    navi.finishFlag = 1;
+    ccNaviGetLandmarkPos(lpos, targetNumStart);
+    targetNum = targetNumStart;
+    targetNumStart = targetNumOld;
+    targetNumOld = targetNum;
+    pos[3] = 1.0f;
+    navi.RouteSearchByMap(pos, lpos);
+    navi.landmark++;
+    navi.GetDestination(nextPos);
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", returnRoute__9ccRtownPCFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", rtpcCheckNote__FP9ccAnmNote);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", rTownNPCInfluence__FP6ccChar);
+#endif
+static void rtpcCheckNote(ccAnmNote* note)
+{
+    switch (note->event) {
+    case 1:
+    case 2:
+        ccSeSetParamPC(note->param, rtpcPtr, rtpcPtr->ccsType);
+        ccEffPawSmoke(rtpcPtr, rtpcPtr->walkSpd);
+        break;
+    }
+}
+void rTownNPCInfluence(ccChar* p)
+{
+    ccRtownPC* rtpc = (ccRtownPC*)p;
+
+    switch (rtpc->affectType) {
+    case 15:
+        rtpc->actNum = 2;
+        rtpc->actProcess = 0;
+        break;
+    case 14:
+        rtpc->actNum = 2;
+        rtpc->actProcess = 0;
+        if (rtpc->thinkType) {
+            talkFlagChatPC = 1;
+        }
+        break;
+    case 0:
+        if (!rtpc->thinkType) {
+            rtpc->actNum = 3;
+            rtpc->actProcess = 0;
+        }
+        else {
+            rtpc->actNum = 5;
+            rtpc->actProcess = 1;
+            talkFlagChatPC = 0;
+        }
+        break;
+    }
+}
+#ifdef NON_MATCHING
+// Retail keeps the index subtractions apart from the table addresses.
+void ccAddRtpcWeapon(int id)
+{
+    char* ccs;
+
+    if (id >= 30 && (id < 138 || id >= 159)) {
+        if (id < 128) {
+            ccs = rtpcWeaponName[id - 30];
+        }
+        else if (id >= 138 && id >= 159 && id < 168) {
+            ccs = tvpcWeaponName[id - 159];
+        }
+        else {
+            return;
+        }
+        if (*ccs) {
+            ccAddFileListName(7, ccs);
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", ccAddRtpcWeapon__Fi);
+#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", rtpcChatCnt);
