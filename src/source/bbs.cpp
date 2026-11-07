@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "string.h"
 #include "source/bbs.h"
+#include "source/bbsmsg.h"
 #include "source/ccSaveData.h"
 #include "source/dtmenu.h"
 #include "source/sndlib.h"
@@ -10,24 +11,6 @@
 #include "system/syslayer_ctor.h"
 #include "system/sysview.h"
 #include "system/system.h"
-
-class ccBBSMsgList {
-public:
-    /* 0x00 */ int dateindex;
-    /* 0x04 */ char* title;
-    /* 0x08 */ char* transname;
-    /* 0x0C */ int maxLines;
-    /* 0x10 */ char* message;
-}; /* size 0x14 */
-typedef char check_size_ccBBSMsgList[sizeof(ccBBSMsgList) == 0x14 ? 1 : -1];
-
-class ccBBSThreadList {
-public:
-    /* 0x00 */ char* title;
-    /* 0x04 */ ccBBSMsgList* msgList;
-    /* 0x08 */ int msgNum;
-}; /* size 0xc */
-typedef char check_size_ccBBSThreadList[sizeof(ccBBSThreadList) == 0xC ? 1 : -1];
 
 class ccBBSMsgObj {
 public:
@@ -76,8 +59,6 @@ public:
 }; /* size 0x210 */
 typedef char check_size_ccBBSThreadObj[sizeof(ccBBSThreadObj) == 0x210 ? 1 : -1];
 
-extern ccBBSThreadList bbsThreadTbl[];
-extern ccBBSThreadList bbsThreadTblP[];
 
 static inline void SetTexPosOf(ccSprite* s, int u, int v, int i)
 {
