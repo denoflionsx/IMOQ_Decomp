@@ -10,7 +10,13 @@
 #include "source/common.h"
 #include "source/entctrl.h"
 #include "source/filelib.h"
+#include "source/gamectrl.h"
 #include "source/gimmick.h"
+#include "source/mother.h"
+#include "source/player.h"
+#include "source/roottown.h"
+#include "source/world_man.h"
+#include "string.h"
 #include "source/sndlib.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
@@ -438,7 +444,54 @@ static char** chatMesRandTbl;
 static unsigned char talkFlagChatPC;
 static class ccRtownPC* rtpcPtr;
 
+#ifdef NON_MATCHING
+// Retail holds the type constant in v0 for the area switch.
+ccChar* ccSetRtownPC(int npcId, int marker)
+{
+    ccEntryParam ep;
+    char markPos2[4];
+    char* posptr;
+    int i;
+    char markNum;
+    ccChar* ret;
+
+    ccEntryParamClear(&ep);
+    ep.type = 2;
+    ep.id = npcId;
+    ep.area = game->area;
+    switch (game->area) {
+    case 0:
+        ep.areaNum = game->town;
+        break;
+    case 1:
+        ep.areaNum = game->field;
+        break;
+    case 2:
+        ep.areaNum = game->dungeon;
+        break;
+    }
+    ep.floor = game->floor;
+    ep.block = game->block;
+    ep.entRoot = -1;
+    ep.param[0] = marker;
+    if (ep.param[0] >= 0) {
+        posptr = markPosTbl[marker];
+        posptr += game->town * 4;
+        for (i = 0; i < 4; i++, posptr++) {
+            markPos2[i] = *posptr;
+        }
+        markNum = markPos2[0];
+        ccNaviGetLandmarkPos(ep.pos, markNum);
+    }
+    ret = g_entCtrl->entryObject(&ep);
+    if (ret) {
+        ccDeleteCmnd(ret);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", ccSetRtownPC__Fii);
+#endif
 ccChar* ccEntryRtownPC(ccEntry* ent)
 {
     ccRtownPC* rtpc = new ccRtownPC(ent);
@@ -476,10 +529,92 @@ static void ccDestRtpc(ccEntryObj* obj)
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", move__9ccRtownPCFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", main__9ccRtownPCFv);
+unsigned char ccRtownPC::main()
+{
+    ccTransPosW2P(posP, pos);
+    if (!thinkMode) {
+        if (normalMode()) {
+            return 0;
+        }
+    }
+    else if (eventMode()) {
+        return 0;
+    }
+    if (plDist < 300.0f) {
+        bodyHit.mask2 = 0x40000001;
+    }
+    else {
+        bodyHit.mask2 = 1;
+    }
+    sceVu0CopyVector(bodyHit.pos, pos);
+    if (bodyHit.CollisionDetection()) {
+        if (!thinkMode) {
+            sceVu0AddVector(pos, pos, bodyHit.offset);
+            sceVu0AddVector(posP, posP, bodyHit.offset);
+            sceVu0CopyVector(bodyHit.pos, pos);
+        }
+        bodyHitFlag = 1;
+        bodyHitCnt++;
+    }
+    else {
+        bodyHitFlag = 0;
+        bodyHitCnt = 0;
+    }
+    if (ccCheckCameraDeg(pos, 0x3000)) {
+        anm->AnimateForward();
+        anm->SetMatrix_PosRotZYX(pos, dirc);
+        rtpcPtr = this;
+        anm->NoteProcess();
+        transparency = setTransparency = transrate;
+        Draw();
+    }
+    return 0;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", normalMode__9ccRtownPCFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", eventMode__9ccRtownPCFv);
+#ifdef NON_MATCHING
+// Retail reloads targetNum inside the search loop.
+int ccRtownPC::whatShop()
+{
+    int i;
+    char posnum[64];
+    ccDummyPosChunk* dmy;
+    sceVu0FVECTOR p;
+
+    for (i = 0; i < 5; i++) {
+        if (merchanNum[game->town][i] == targetNum) {
+            break;
+        }
+    }
+    shopNum = -1;
+    switch (i) {
+    case 0:
+        strcpy(posnum, "DMY_merchant1");
+        break;
+    case 1:
+        strcpy(posnum, "DMY_merchant2");
+        break;
+    case 2:
+        strcpy(posnum, "DMY_merchant3");
+        break;
+    case 3:
+        strcpy(posnum, "DMY_merchant4");
+        break;
+    case 4:
+        strcpy(posnum, "DMY_merchant5");
+        break;
+    default:
+        return 0;
+    }
+    dmy = (ccDummyPosChunk*)worldman->roottown->ccs->GetChunkAdrsF(posnum, 0);
+    sceVu0CopyVector(p, dmy->pos);
+    merchanDeg = ccGetDirc0(pos, p);
+    shopNum = i;
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/rtownnpc", whatShop__9ccRtownPCFv);
+#endif
 void ccRtownPC::changeRoute(int f)
 {
     sceVu0FVECTOR lpos;
