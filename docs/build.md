@@ -4,7 +4,8 @@ Use Linux x86-64 or WSL and Python 3.12+. Setup installs the pinned toolchain an
 analysis tools. asm-differ also needs GNU MIPS objdump 2.42 or newer:
 
 ```sh
-sudo apt install python3-venv binutils-mips-linux-gnu p7zip-full less
+git submodule update --init --recursive
+sudo apt install python3-venv binutils-mips-linux-gnu cpp p7zip-full less
 python3 -m venv .venv
 . .venv/bin/activate
 pip install -r requirements.txt

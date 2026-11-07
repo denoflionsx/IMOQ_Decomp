@@ -2,6 +2,39 @@
 
 See [build.md](build.md) for setup, comparisons, and progress reports.
 
+## Starting a function with m2c
+
+Before writing or revising each function, generate [m2c](https://github.com/matt-kempster/m2c)
+pseudocode with its type context and use that output as the base. The setup commands
+initialize the pinned `tools/m2c` submodule and install its Python dependencies.
+
+For `ccMask::MakePacketS`, run from the repository root in the activated environment:
+
+```sh
+mkdir -p build/m2c
+symbol=MakePacketS__6ccMaskFii
+cpp -P -Iinclude tools/m2c_context/sprite.c -o build/m2c/sprite.ctx.c
+python tools/m2c/m2c.py -t mipsee-mwcc-c++ \
+    --context build/m2c/sprite.ctx.c --knr --pointer-style left --comment-style oneline \
+    -f "$symbol" "asm/main/nonmatchings/system/sprite/$symbol.s" > "build/m2c/$symbol.cpp"
+```
+
+The pseudocode and expanded context stay together in ignored `build/m2c/`.
+Use `mipsee-mwcc-c++` for the EE ABI and Metrowerks C++ symbols.
+
+For another function, prepare a small C context from its headers and retail DWARF,
+then substitute its assembly path, symbol, and context in the command. Include
+the relevant types, globals, and mangled function prototypes. Preserve field
+offsets and alignment. Use fixed-width types for MWCC's 64-bit `long` fields:
+m2c's context model treats `long` as 32-bit even with this target.
+
+m2c parses C declarations. The [sprite context](../tools/m2c_context/sprite.c)
+embeds `ccSprite` as `ccMask`'s base and represents whole GS registers as `u64`.
+The example's opaque-pointer warnings are expected.
+Restore the C++ inheritance and inline method calls when lifting the output.
+Check inferred types, unknown accesses, and control flow against the assembly and
+DWARF, then apply the repository's source style and matching checks below.
+
 ## Completing a translation unit
 
 1. Find its code and data boundaries in `config/main.yaml` or

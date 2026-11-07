@@ -65,7 +65,7 @@ foo_bar = func_83123456(
 
 1. Find the owning file in the YAML, the target assembly, and its symbols. Check nearby code and matching archives for similar functions.
 2. Build before editing to establish the current checksum status. Get the declarations, rodata ownership, and control flow right before chasing scheduling or registers.
-3. Check declarations against the headers and retail DWARF dump.
+3. Before writing or revising each function, generate [m2c pseudocode with its type context](docs/decompilation.md#starting-a-function-with-m2c) and use it as the base. Recover context declarations from the headers and retail DWARF; correct inferred types and restore inline APIs before tuning code generation.
 4. Integrate, build, and diff the output.
 5. Check that the new code is actually linked.
 
