@@ -332,7 +332,8 @@ segments:
   - [0x251120, data, source/skill]
   - [0x251180, .data, source/lattice]
   - [0x251230, data, source/useitem]
-  - [0x2512e0, data, source/spcchat]
+  - {start: 0x2512e0, type: data, name: source/spcchat, linker_entry: false}
+  - {start: auto, type: o, name: src/source/spcchat.cpp, section: .data, linker_section_order: .data}
   - [0x253480, data, source/personal]
   - [0x253870, .data, source/spc]
   - [0x253940, .data, source/world]
@@ -465,7 +466,8 @@ segments:
   - [0x2e08a0, rodata, source/common]
   - [0x2e0998, rodata, source/skill]
   - [0x2e0d40, rodata, source/useitem]
-  - [0x2e1890, rodata, source/spcchat]
+  - {start: 0x2e1890, type: rodata, name: source/spcchat, linker_entry: false}
+  - {start: auto, type: o, name: src/source/spcchat.cpp, section: .rodata, linker_section_order: .rodata}
   - [0x2ef8a0, rodata, source/personal]
   - [0x2efd60, rodata, source/player]
   - [0x2f00c8, .rodata, source/spc]
