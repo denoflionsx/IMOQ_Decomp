@@ -128,6 +128,11 @@ public:
     /* 0x00 */ ccSPCRegistry registry[5];
     /* 0xDC */ int registryNum;
 
+    ccSPC()
+    {
+        Initialise();
+    }
+    ~ccSPC();
     void DelSpc(int listNum);
     void Initialise();
 }; /* size 0xe0 */
