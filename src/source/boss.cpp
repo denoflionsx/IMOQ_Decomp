@@ -5,6 +5,7 @@
 #include "string.h"
 #include "source/area.h"
 #include "source/boss.h"
+#include "source/bosscam.h"
 #include "source/calc.h"
 #include "source/camera.h"
 #include "source/common.h"
@@ -30,16 +31,6 @@
 #include "system/sysview.h"
 #include "system/system.h"
 #include "system/thread.h"
-
-// Only the members this file uses.
-class ccBossCam {  // size 0x140
-public:
-    /* 0x000 */ char unk_000[0x140];  // see bosscam.cpp
-
-    ccBossCam(float* v, float (*p)[4]);
-    ~ccBossCam();
-    void CamMain();
-};
 
 extern "C" int _AnimateFrame__5ccAnmFUi(ccAnm* anm, unsigned int frame);
 

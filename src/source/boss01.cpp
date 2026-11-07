@@ -6,6 +6,7 @@
 #include "stdlib.h"
 #include "source/area.h"
 #include "source/boss.h"
+#include "source/bosscam.h"
 #include "source/calc.h"
 #include "source/camera.h"
 #include "source/common.h"
@@ -39,13 +40,6 @@ inline void CopyDircOf(float* d, ccChar* c)
 {
     sceVu0CopyVector(d, c->dirc);
 }
-
-class ccBossCam {
-public:
-    /* 0x00 */ char unk_00; // not reconstructed yet
-
-    void QuakeCam(float* vec);
-};
 
 class ccBossBlur {
 public:
@@ -1008,7 +1002,7 @@ void ccBoss01::OnThinkRandDrive()
         }
         UnlockPlayer();
         if (bossCam) {
-            bossCam->unk_00 = 0;
+            bossCam->lock = 0;
         }
         break;
     }
