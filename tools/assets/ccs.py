@@ -6,6 +6,8 @@ A CCS folder holds ccs.json, which lists the file's chunks in order, plus:
   palettes/<CLT name>.png        palettes no texture in the file uses, as a 1-pixel-high image
   models/<MDL name>.json         Model chunks: parts with one line per vertex (see model.py)
   animations/<ANM name>.json     Anime chunks: object controller tracks and frame chunks (see animation.py)
+  frames.json, audio.wav         a cutscene's frame stream and its audio (see frames.py); short streams
+                                 without audio stay in ccs.json as the Frame chunk's "stream"
   other.bin                      remaining chunks, referenced by offset and size
 
 Objects, materials, clumps, and dummy positions are decoded into ccs.json fields; object references
@@ -18,6 +20,7 @@ import struct
 from pathlib import Path
 
 import animation
+import frames
 import model
 import png
 from extract import CHUNKS, chunks
@@ -145,9 +148,13 @@ def unpack(data, directory):
         colours = [tuple(data[offset + 28 + i * 4:offset + 32 + i * 4]) for i in range(count)]
         return [(r, g, b, alpha_to_png(a)) for r, g, b, a in colours], count
 
+    audio, stream = bytearray(), None
     for offset, kind, words, end in found:
         kind_word, tag, _ = struct.unpack_from('<HHI', data, offset)
         payload = data[offset + 8:end]
+        if stream is not None:
+            stream.append((kind_word, tag, payload))
+            continue
         entry = {'type': CHUNKS.get(kind_word, f'{kind_word:#06x}')}
         if tag != TAG:
             entry['tag'] = tag
@@ -211,6 +218,14 @@ def unpack(data, directory):
             entry['position'] = values[:3]
             if kind_word == 0x1400:
                 entry['rotation'] = values[3:]
+        elif kind_word == 0x2200 and frames.decode_pcm(payload, frames.PCM_HEADER):
+            blocks, samples = frames.decode_pcm(payload, frames.PCM_HEADER)
+            entry.update(blocks=blocks, audio='audio.wav')
+            audio.extend(samples)
+        elif kind_word == 0x0005 and all(w * 4 == e - o - 8 for o, _, w, e in found if o > offset):
+            # Every chunk after Frame belongs to the frame stream.
+            entry['v'] = list(struct.unpack(f'<{len(payload) // 4}I', payload))
+            stream, stream_entry = [], entry
         elif kind_word in (0x0700, 0x0800) and payload:
             folder, codec = ('models', model) if kind_word == 0x0800 else ('animations', animation)
             name = label(struct.unpack_from('<I', payload)[0])
@@ -225,6 +240,15 @@ def unpack(data, directory):
             raw(offset, end)
             continue
         entries.append(entry)
+    if stream is not None:
+        lines = frames.decode_frames(stream, audio)
+        if len(lines) < 16 and not any('pcm' in line for line in lines):
+            stream_entry['stream'] = lines  # most files end with Frame and a single end marker
+        else:
+            stream_entry['frames'] = 'frames.json'
+            (directory / 'frames.json').write_text(frames.dumps(lines))
+    if audio:
+        frames.write_wav(directory / 'audio.wav', bytes(audio))
     if other:
         (directory / 'other.bin').write_bytes(other)
     (directory / 'ccs.json').write_text(json.dumps({'chunks': entries}, indent=1) + '\n')
@@ -240,6 +264,8 @@ def pack(directory):
         if entry.get('type') == 'Texture':
             _, _, _, colours = png.read(directory / entry['images'][0]['image'])
             clut_colours[struct.unpack_from('<I', bytes.fromhex(entry['header']), 4)[0]] = colours
+    audio = frames.read_wav(directory / 'audio.wav') if (directory / 'audio.wav').exists() else b''
+    position = 0
     out = bytearray()
     for entry in manifest['chunks']:
         if 'raw' in entry:
@@ -285,6 +311,17 @@ def pack(directory):
         elif kind in (0x1300, 0x1400):
             values = entry['position'] + entry.get('rotation', [])
             payload = struct.pack(f'<I{len(values)}f', entry['object'], *values)
+        elif kind == 0x2200 and 'blocks' in entry:
+            size = entry['blocks'] * frames.BLOCK * 4
+            payload = frames.encode_pcm(entry['blocks'], audio[position:position + size], frames.PCM_HEADER)
+            position += size
+        elif kind == 0x0005 and ('frames' in entry or 'stream' in entry):
+            payload = struct.pack(f'<{len(entry["v"])}I', *entry['v'])
+            out += struct.pack('<HHI', kind, entry.get('tag', TAG), len(payload) // 4) + payload
+            lines = entry['stream'] if 'stream' in entry else json.loads((directory / entry['frames']).read_text())
+            stream, position = frames.encode_frames(lines, audio, position)
+            out += stream
+            continue
         elif kind in (0x0700, 0x0800):
             path = directory / entry['data']
             if path.suffix == '.json':

@@ -24,7 +24,7 @@ rebuild byte for byte. Packing reruns only when a file or folder under `disc/` c
 | Disc file | Editable form |
 | --- | --- |
 | `DATA/DATA.BIN` | `DATA/DATA.BIN.json` (categories, files, gzip names and times) and one folder per CCS file under `DATA/DATA.BIN/<category>/` |
-| CCS file | `ccs.json` (chunk list, object names, objects, materials, clumps, dummies), `textures/*.png`, `palettes/*.png`, `models/*.json`, `animations/*.json`, `other.bin` |
+| CCS file | `ccs.json` (chunk list, object names, objects, materials, clumps, dummies), `textures/*.png`, `palettes/*.png`, `models/*.json`, `animations/*.json`, `frames.json` and `audio.wav` (cutscenes), `other.bin` |
 | `VOICE*/SPC*.BIN`, `BGM.BIN`, `FOOD*.BIN` | `<bank>.json` and one WAV per line (48 kHz; `BGM` is stereo); `VOICE/seWavTbl.json` maps GCMN's line tables to the files |
 | other `VOICE*` banks | one WAV per bank |
 | `STREAM/*.BIN` | `STREAM/streams.json` (members, retail tables) and one CCS folder per member under `STREAM/<archive>/` |
@@ -102,7 +102,10 @@ those models' positions, colours, or UVs left the screen unchanged. The first 3D
 after New Game is the `str0001` cutscene, whose models are in
 `STREAM/STR1.BIN/str0001e.tmp`. Scaling its egg meshes (`MDL_ngon01`, `MDL_ngon02`)
 by 1.6 in Blender and rebuilding showed the larger egg in PCSX2 with the
-tendrils unchanged. Scaling the tendrils (`MDL_ribbon_a00` to `d00` and their 164 shape
+tendrils unchanged. Doubling the egg's scale in every frame of
+`STREAM/STR1E.BIN/str0001.tmp/frames.json` doubled it on screen; the game plays the
+English cutscenes by default, so edits to `STR1.BIN`'s streamed members did not show.
+Scaling the tendrils (`MDL_ribbon_a00` to `d00` and their 164 shape
 keys) by 2.5 showed wider tendrils, still animating.
 
 `tools/assets/pcsx2.ps1` drives PCSX2 for such tests without window focus, which
@@ -452,10 +455,23 @@ offset and the retail tables, so packing moves every entry that pointed at a mem
 to where that member now lands. Gzip members are cached in `build/stream-cache/` by
 their folder's file sizes and times, so repacking compresses only edited cutscenes.
 
-Each decompresses to a
-CCS file with camera, light, object, and morph animation per frame. Cutscene audio
-is interleaved as `F_Pcm` chunks: 16-bit stereo at 48 kHz, 30 frames per second,
-in alternating 256-sample channel blocks.
+A streamed member's setup chunks are followed by a `Frame` chunk and then every
+frame's chunks to the end of the file; `ccs.py` writes those as `frames.json`, one
+line per chunk (`tools/assets/frames.py`). `F_Top` lines are `{"frame": n}`, `F_Pcm`
+lines `{"pcm": blocks}`, and the rest `{"type": name, "v": [words]}`, where a word is
+written as a float when it reads as an ordinary float32 and as an integer otherwise.
+An `F_Obj` line is the object, 0, position, rotation (degrees), scale, alpha, and a
+flag. `F_Camera` repeats the position of a camera object's `F_Obj`; what its other
+words do is not yet known. Most DATA.BIN files end with a `Frame` chunk and a single
+end marker, which stays inline in `ccs.json`.
+
+Cutscene audio is 16-bit stereo at 48 kHz in blocks of 256 samples per channel,
+left and right alternating. The `Pcm` setup chunk holds the first 64 blocks per
+channel and each frame's `F_Pcm` chunk 6 or 7 (about 1,600 samples per channel at 30
+frames per second). `audio.wav` holds them all in order, so audio can be edited in
+place; every chunk takes back as many samples as it held, so the length cannot
+change. All 1,289 CCS files, including 144 frame streams and 132 with audio, rebuild
+byte for byte.
 
 ## Sound
 
