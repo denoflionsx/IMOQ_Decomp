@@ -1,16 +1,166 @@
+#include "string.h"
 #include "include_asm.h"
 #include "source/entctrl.h"
+#include "source/enetable.h"
+#include "system/system.h"
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", ccCheckActiveEnemy__Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", ccCheckActiveObject__Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", ccCheckActiveObject__Fii);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", ccCheckFountain__Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", ccCheckObjectSize__FP6ccChar);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", ccEntryParamClear__FP12ccEntryParam);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", ccEntryParamCopy__FP12ccEntryParamP12ccEntryParam);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", ccCheckMiddleBoss__Fi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", ccGetEnemyRace__FiPiPi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", ccCheckDrainEnemy__Fi);
+int ccCheckActiveEnemy()
+{
+    ccEntryObj* lobj;
+    int active;
+    int i;
+
+    active = 0;
+    lobj = g_entCtrl->enHead;
+    for (i = 0; i < g_entCtrl->enNum; i++) {
+        if (lobj->objFlag == 1 && !lobj->freezeFlag) {
+            active++;
+        }
+        lobj = lobj->next;
+    }
+    return active;
+}
+
+unsigned char ccCheckActiveObject()
+{
+    ccEntryObj* lobj;
+    int i;
+
+    lobj = g_entCtrl->enHead;
+    for (i = 0; i < g_entCtrl->enNum; i++) {
+        if (lobj->objFlag) {
+            return 0;
+        }
+        lobj = lobj->next;
+    }
+    lobj = g_entCtrl->mcHead;
+    for (i = 0; i < g_entCtrl->mcNum; i++) {
+        if (lobj->objFlag) {
+            return 0;
+        }
+        lobj = lobj->next;
+    }
+    return 1;
+}
+
+unsigned char ccCheckActiveObject(int floor, int block)
+{
+    ccEntryObj* lobj;
+    int i;
+
+    lobj = g_entCtrl->enHead;
+    for (i = 0; i < g_entCtrl->enNum; i++) {
+        if (lobj->entParam.floor == floor && lobj->entParam.block == block) {
+            return 0;
+        }
+        lobj = lobj->next;
+    }
+    lobj = g_entCtrl->mcHead;
+    for (i = 0; i < g_entCtrl->mcNum; i++) {
+        if (lobj->entParam.floor == floor && lobj->entParam.block == block) {
+            return 0;
+        }
+        lobj = lobj->next;
+    }
+    return 1;
+}
+
+unsigned char ccCheckFountain()
+{
+    ccEntryObj* lobj;
+    int i;
+
+    lobj = g_entCtrl->gimHead;
+    for (i = 0; i < g_entCtrl->gimNum; i++) {
+        if (lobj->entParam.id == 20) {
+            return 1;
+        }
+        lobj = lobj->next;
+    }
+    return 0;
+}
+
+int ccCheckObjectSize(ccChar* tptr)
+{
+    int esize;
+    ccEntry* entT;
+    ccEntryParam* ep;
+    ccEntryObj* tobj;
+
+    tobj = (ccEntryObj*)tptr;
+    ep = &tobj->entParam;
+    switch (ep->type) {
+    case 0:
+        entT = &enemyTbl[ep->id].entry;
+        esize = entT->esize;
+        break;
+    case 1:
+        entT = &gimmickTbl[ep->id].entry;
+        esize = entT->esize;
+        break;
+    case 2:
+        entT = &npcTbl[ep->id].entry;
+        esize = entT->esize;
+        break;
+    }
+    return esize;
+}
+
+void ccEntryParamClear(ccEntryParam* p)
+{
+    memset(p, -1, sizeof(ccEntryParam));
+    p->type = 0;
+    p->id = 0;
+    sceVu0CopyVector(p->pos, FZeroPosition);
+    sceVu0CopyVector(p->dirc, FZeroPosition);
+}
+
+void ccEntryParamCopy(ccEntryParam* dst, ccEntryParam* src)
+{
+    memcpy(dst, src, sizeof(ccEntryParam));
+}
+
+int ccCheckMiddleBoss(int lid)
+{
+    ccCharBaseParam* bp;
+
+    bp = &enemyTbl[lid].param.base;
+    if (bp->type == 0x40) {
+        return bp->gold;
+    }
+    return -1;
+}
+
+void ccGetEnemyRace(int id, int* race, int* raceId)
+{
+    int old;
+    int total;
+    int i;
+
+    total = 0;
+    for (i = 0; i < 22; i++) {
+        old = total;
+        total += ccEntryRaceTbl[i].raceNum;
+        if (id < total) {
+            *race = i;
+            *raceId = id - old;
+            return;
+        }
+    }
+}
+
+unsigned char ccCheckDrainEnemy(int id)
+{
+    int raceId;
+    int race;
+
+    ccGetEnemyRace(id, &race, &raceId);
+    if (raceId == 0) {
+        return 1;
+    }
+    return 0;
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", ccGetDrainId__Fi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", ccClearConditionAllEnemy__Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", ccGetNameBossAnm__FPcPc);
