@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "libvu0.h"
 #include "source/filelib.h"
+#include "system/thread.h"
 #include "source/lattice.h"
 #include "string.h"
 #include "source/skillparam.h"
@@ -77,6 +78,9 @@ void ccMakeName(char* header, char* name, char* file, int cmd);
 ccEquipmentParam* ccGetJobWeaponParam(int job, int i);
 ccSkillParam* ccGetSkillParam(int id);
 int ccSkillCheckTypeAttribute(int type);
+extern "C" void ClearCondition__6ccCharFP10ccSpcParam(ccChar* c, ccSpcParam* p);
+int ccAISysMsgSendP(int name, short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, unsigned short time, int p,
+                    void* data);
 int ccAISysMsgSend(int name, short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, unsigned short time);
 
 ccSPC ccSpcManager;
@@ -245,7 +249,32 @@ void ccSpcChar::TransferIn()
     actNumOld = 13;
     actCnt = 0;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", TransferOut__9ccSpcCharFv);
+void ccSpcChar::TransferOut()
+{
+    if (dispSW && cloak != 0.0f) {
+        ConditionAdjustment();
+        if (condition.dead == 4 || (actNum != 2 && actNum != 4)) {
+            actNum = 12;
+            actNumOld = -1;
+        }
+        else {
+            actNum = 12;
+            actNumOld = 12;
+        }
+        anmFlag = 0;
+        actCnt = 0;
+        moveFlag = 0;
+        bodyHit.HitDisable();
+    }
+    if (ai) {
+        if (!ai->manualSW) {
+            ccDeleteCmnd(this);
+        }
+    }
+    else {
+        ccDeleteCmnd(this);
+    }
+}
 void ccSpcChar::ManualModeAI(int ev)
 {
     if (ev == 1 && checkPartyAnnihilation() == 0) {
@@ -264,7 +293,45 @@ void ccSpcChar::ManualModeAI(int ev)
         ai->ManualMode();
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ConditionAdjustment__9ccSpcCharFv);
+void ccSpcChar::ConditionAdjustment()
+{
+    switch (condition.dead) {
+    case 5:
+        HP = maxHP;
+        SP = 0;
+        bodyHit.HitEnable();
+        condition.dead = 0;
+        ghostFlag = 0;
+        cloak = 1.0f;
+        restraintSW = 0;
+        cnt = 0;
+        if (actNum != 2) {
+            actNum = 2;
+            actNumOld = -1;
+        }
+        break;
+    case 2:
+    case 3:
+    case 4:
+        HP = 0;
+        SP = 0;
+        bodyHit.HitDisable();
+        ClearCondition__6ccCharFP10ccSpcParam(this, (ccSpcParam*)personality);
+        ClearConditionEffect();
+        condition.dead = 4;
+        ghostFlag = 1;
+        cloak = 0.5f;
+        restraintSW = 0;
+        moveFlag = 0;
+        trajectorySW = 0;
+        cnt = 0;
+        if (actNum == 9 || actNum == 10) {
+            actNum = 2;
+            actNumOld = -1;
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", HitCheck__9ccSpcCharFPf);
 int ccSpcChar::CheckSpRegeneSpeed()
 {
@@ -394,7 +461,41 @@ int ccSPC::CheckSpc(int spcID)
     }
     return -1;
 }
+// The first unused registry slot, or -1. The name is ours.
+inline int FreeSlot(ccSPC* spc)
+{
+    int i;
+
+    for (i = 0; i < 5; i++) {
+        if (spc->registry[i].id == -1) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+#ifdef NON_MATCHING
+// Retail masks spcID after computing the slot address.
+int ccSPC::EntrySpc(int spcID)
+{
+    int n;
+    int i;
+
+    if (registryNum == 5) {
+        return -1;
+    }
+    n = CheckSpc(spcID);
+    if (n != -1) {
+        return n;
+    }
+    i = FreeSlot(this);
+    registryNum++;
+    registry[i].id = spcID & 0xFFFF;
+    return i;
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", EntrySpc__5ccSPCFi);
+#endif
 void ccSPC::DelSpc(int listNum)
 {
     ccSPCRegistry* rp = &registry[listNum];
@@ -554,7 +655,22 @@ void rebootSpcManager()
     ccSpcManager.Reboot();
     spcMotherFlag = 0;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ccSpcSleep__Fv);
+void ccSpcSleep()
+{
+    ccSpcChar* pc;
+    int i;
+
+    for (i = 0; i < 5; i++) {
+        if (ccSpcManager.registry[i].id != -1) {
+            pc = ccSpcManager.registry[i].charPtr;
+            pc->moveFlag = 0;
+            pc->stopFlag = 1;
+            pc->runFlag = 0;
+            ccDeleteCmnd(pc);
+            ccSleepThread(pc->tptr);
+        }
+    }
+}
 void ccSpcWakeup()
 {
     ccSpcManager.Wakeup();
@@ -576,7 +692,23 @@ ccSpcChar* ccSpcGetCharPtr(int n)
     return ccSpcManager.registry[n].charPtr;
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", inviteSpc__Fi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", disbandSpc__Fi);
+void disbandSpc(int spcID)
+{
+    int n = ccSpcManager.CheckSpc(spcID);
+    ccSpcChar* pc;
+
+    ccSpcManager.registry[n].partyFlag = 0;
+    pc = ccSpcManager.registry[n].charPtr;
+    if (pc) {
+        if (pc->recallFlag) {
+            pc->partyFlag = 6;
+            pc->recallFlag = 0;
+        }
+        else {
+            pc->partyFlag = 7;
+        }
+    }
+}
 void expulsionSpc(int listNum)
 {
     int id = ccSpcManager.registry[listNum].id;
@@ -662,4 +794,28 @@ void ccSpcMessageOpenTreasureBox()
     }
     ccAISysMsgSend(0x10010, -1, id, 0xFFFF, 0, 30);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ccSpcMessagePresentOtherFellow__FP6ccChar);
+void ccSpcMessagePresentOtherFellow(ccChar* target)
+{
+    int i;
+    int n;
+    ccSpcChar* pc;
+    int id;
+
+    if (getPartyMenberNum() < 3) {
+        return;
+    }
+    n = checkPartyMenberNum(target->base->id);
+    if (n == -1) {
+        return;
+    }
+    for (i = 0; i < 3; i++) {
+        if (i != 0 && i != n) {
+            pc = (ccSpcChar*)getPartyMenberChar(i);
+            id = -1;
+            if (pc->ai) {
+                id = pc->ai->sysMsg.id;
+            }
+            ccAISysMsgSendP(0x10011, -1, id, id, 0, 30, -1, target);
+        }
+    }
+}
