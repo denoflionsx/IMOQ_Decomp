@@ -323,12 +323,7 @@ void ccThStaffRoll(void* data)
 
 inline void SetFrameOf(float x, float y, float w, float h, float cx, float cy, float ax, float ay, ccLayer* l)
 {
-    l->view->SetFrame(x, y, w, h, cx, cy, ax, ay);
-}
-
-inline void SetFrameOf(ccLayer* l, float x, float y, float w, float h, float cx, float cy, float ax, float ay)
-{
-    l->view->SetFrame(x, y, w, h, cx, cy, ax, ay);
+    l->SetFrame(x, y, w, h, cx, cy, ax, ay);
 }
 
 ccThStaffRollCtrl::ccThStaffRollCtrl()
@@ -449,7 +444,7 @@ void ccThStaffRollCtrl::ChangePage(int n)
         m_ax = 5.0f;
         m_ay = 5.0f;
     }
-    SetFrameOf(m_layer, 0.0f, 0.0f, m_w, m_h, m_cx, m_cy, m_ax, m_ay);
+    m_layer->SetFrame(0.0f, 0.0f, m_w, m_h, m_cx, m_cy, m_ax, m_ay);
     m_layer->view->SetLayerCenter(m_cx, m_cy);
     m_transparency = 0.0f;
     if (n >= m_pageNum) {
@@ -551,7 +546,7 @@ void ccThStaffRollCtrl::_Random()
         t = 1.0f;
     }
     m_transparency = t;
-    SetFrameOf(m_layer, 0.0f, 0.0f, w, h, cx, cy, ax, ay);
+    m_layer->SetFrame(0.0f, 0.0f, w, h, cx, cy, ax, ay);
     for (i = 0; i < 19; i++) {
         for (stopNum = 0; stopNum < 44; stopNum++) {
             lineBuffer[stopNum] = abs(ccRand()) % 94 + 33;
@@ -676,28 +671,28 @@ void ccThStaffRollCtrl::_End()
     bgt = m_bgTransparency;
     switch (m_proccess) {
     case 0:
-            SetFrameOf(m_layer, 0.0f, 0.0f, m_w, m_h, m_cx, m_cy, m_ax, m_ay);
-            if (m_count++ >= SR_BG_FIX_TIME) {
-                m_ax -= 1.0f / SR_BG_FADEOUT_TIME;
-                m_ay -= 1.0f / SR_BG_FADEOUT_TIME;
-                if (m_ax < 0.0f) {
-                    m_ax = 0.0f;
-                }
-                if (m_ay < 0.0f) {
-                    m_ay = 0.0f;
-                }
-                t -= 1.0f / SR_BG_FADEOUT_TIME;
-                if (t < 0.0f) {
-                    ChangePage(m_pageIndex + 1);
-                    return;
-                }
-                m_transparency = t;
-                bgt -= 1.0f / SR_BG_FADEOUT_TIME;
-                if (bgt < 0.0f) {
-                    bgt = 0.0f;
-                }
-                m_bgTransparency = bgt;
+        m_layer->SetFrame(0.0f, 0.0f, m_w, m_h, m_cx, m_cy, m_ax, m_ay);
+        if (m_count++ >= SR_BG_FIX_TIME) {
+            m_ax -= 1.0f / SR_BG_FADEOUT_TIME;
+            m_ay -= 1.0f / SR_BG_FADEOUT_TIME;
+            if (m_ax < 0.0f) {
+                m_ax = 0.0f;
             }
+            if (m_ay < 0.0f) {
+                m_ay = 0.0f;
+            }
+            t -= 1.0f / SR_BG_FADEOUT_TIME;
+            if (t < 0.0f) {
+                ChangePage(m_pageIndex + 1);
+                return;
+            }
+            m_transparency = t;
+            bgt -= 1.0f / SR_BG_FADEOUT_TIME;
+            if (bgt < 0.0f) {
+                bgt = 0.0f;
+            }
+            m_bgTransparency = bgt;
+        }
         break;
     }
     line = m_lineTbl;

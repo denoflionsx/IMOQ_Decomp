@@ -2,6 +2,7 @@
 #define SYSLAYER_H
 
 #include "system/sysdl.h"
+#include "system/sysview.h"
 
 class _sceDmaTag;
 class ccDLSortNode;
@@ -32,6 +33,11 @@ public:
     /* 0x30 */ unsigned char viewFlag;
     /* 0x31 */ unsigned char page;
     /* 0x34 */ ccDrawPacket* dl;
+
+    void SetFrame(float x, float y, float w, float h, float cx, float cy, float ax, float ay)
+    {
+        view->SetFrame(x, y, w, h, cx, cy, ax, ay);
+    }
 
     ccLayer();
     ccLayer(short pri, ccView* v);
