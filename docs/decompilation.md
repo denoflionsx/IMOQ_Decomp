@@ -244,6 +244,12 @@ and opening's coordinate helpers (`GetObjCoord`, `GetWorldPos`, `SetCoordPos`).
 Lighting clears its four vectors in one native asm block. Separate C stores let
 the scheduler move call-argument setup between the stores.
 
+snow's `CloudRad` truncates its 16-bit angle through a stack short (`sh`/`lh`)
+after one `fptosi`, as libccs `ccAnmCtrlRot_SetCtrl` does. A plain, array, union,
+struct, or reference-parameter short is promoted to a register and truncated with
+`dsll32`/`dsra32`; with copy propagation on, it also repeats the `fptosi`. Writing
+and reading the short through a pointer to it keeps it in memory.
+
 Testing the inlined unsigned-byte result of `ccThStaffRollLine::IsAllStop()` with
 `== 0` retains a byte mask that `!` omits. Preserve the explicit comparison when
 reconstructing its callers.
