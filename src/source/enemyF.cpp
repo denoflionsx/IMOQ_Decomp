@@ -190,7 +190,43 @@ void ccEnemyF::think()
     defaultThink();
 }
 
-#ifdef NON_MATCHING
+// FAKEMATCH: these helpers and their dead statements set arena state for actFollow's float order.
+inline void FollowChase(ccEnemyF* e)
+{
+    int dummy;
+
+    e->actFollow(e->targetDirc, 0.03f, e->maxSpd, 0.02f, 1.5f);
+}
+
+inline void FollowHome(ccEnemyF* e)
+{
+    (void)0;
+    (void)0;
+    e->actFollow(e->baseDirc, 0.01f, 0.6f * e->maxSpd, 0.06f, 0.0f);
+}
+
+inline void FollowWait(ccEnemyF* e)
+{
+    (void)0;
+    e->actFollow(e->targetDirc, 0.08f, 0.0f, 0.2f, 0.0f);
+}
+
+inline void FollowLunge(ccEnemyF* e)
+{
+    (void)0;
+    {
+        int dummy;
+    }
+    e->actFollow(e->targetDirc, 0.125f, 40.0f, 0.1f, 0.0f);
+}
+
+inline void FollowTarget(ccEnemyF* e)
+{
+    (void)0;
+    (void)0;
+    (void)0;
+    e->actFollow(e->targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
+}
 
 void ccEnemyF::action()
 {
@@ -208,6 +244,13 @@ void ccEnemyF::action()
         break;
     case 2:
         if (actCnt == 0) {
+            // FAKEMATCH: the dead statements shift arena state for the float literal order.
+            int dummy;
+
+            if (0) {
+            }
+            if (0) {
+            }
             anmNum = 7;
         }
         if (!(actCnt & 0xF)) {
@@ -220,7 +263,7 @@ void ccEnemyF::action()
             anmNum = 7;
         }
         if (targetFlag) {
-            actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
+            FollowChase(this);
         }
         break;
     case 1:
@@ -235,11 +278,11 @@ void ccEnemyF::action()
         if (actCnt == 0) {
             anmNum = 7;
         }
-        actFollow(baseDirc, 0.01f, 0.6f * maxSpd, 0.06f, 0.0f);
+        FollowHome(this);
         break;
     case 5:
         if (targetFlag) {
-            actFollow(targetDirc, 0.08f, 0.0f, 0.2f, 0.0f);
+            FollowWait(this);
         }
         else {
             ccSetDist(&speed, 0.0f, 0.2f);
@@ -259,14 +302,14 @@ void ccEnemyF::action()
             switch (eneId) {
             case 116:
                 if (atkCnt < 32 && targetDist > 200.0f) {
-                    actFollow(targetDirc, 0.125f, 40.0f, 0.1f, 0.0f);
+                    FollowLunge(this);
                 }
                 else {
                     actFollow(targetDirc, 0.125f, 0.0f, 0.3f, 0.0f);
                 }
                 break;
             default:
-                actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
+                FollowTarget(this);
                 break;
             }
         }
@@ -296,9 +339,6 @@ void ccEnemyF::action()
         moveFlag = 0;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyF", action__8ccEnemyFFv);
-#endif
 
 void ccEnemyF::exclusive()
 {
