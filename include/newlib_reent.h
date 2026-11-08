@@ -1,7 +1,10 @@
 #ifndef NEWLIB_REENT_H
 #define NEWLIB_REENT_H
 
+#define __SLBF 0x0001
+#define __SNBF 0x0002
 #define __SWR 0x0008
+#define __SERR 0x0040
 #define __SAPP 0x0100
 #define __SSTR 0x0200
 #define __SOFF 0x1000
@@ -105,5 +108,7 @@ struct _reent {
 }; /* size 0x2F0 */
 
 extern struct _reent* _impure_ptr;
+
+#define _REENT _impure_ptr
 
 #endif

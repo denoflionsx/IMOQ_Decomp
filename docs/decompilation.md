@@ -388,6 +388,21 @@ The stream callbacks in `__sread` narrow `_read_r` and `_write_r` results to
 32-bit `int`. `__sseek` retains the 64-bit `_lseek_r` result while caching only
 its low 32 bits in `__sFILE._offset`; the `__SOFF` flag tracks cache validity.
 
+`fflush` restores the scoped `CHECK_INIT` macro from
+[newlib 1.9's private stdio header](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/stdio/local.h).
+It binds an uninitialized stream to `_REENT` before testing `__sdidinit`.
+The shared reentrancy and locale globals remain assembly-backed dependencies:
+`impure_data` and `_impure_ptr` are grouped under `sdk/impure`, following
+[newlib's impure.c](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/reent/impure.c),
+and `__mb_cur_max` is under `sdk/locale_globals`, following
+[newlib's locale.c](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/locale/locale.c).
+Keeping those data owners separate from `fflush` also allows the link adapter
+to remove its empty compiler data section.
+Buffer state is reset before invoking the write callback so callback buffering
+changes or a `longjmp` do not leave stale output state. This stdio software was
+developed by the University of California, Berkeley; its copyright notice and
+terms are retained in `licenses/BSD-UC-1990.txt`.
+
 ## Native startup assembly
 
 `source/crt0` is a handwritten bootstrap, maintained as `src/source/crt0.s` with
