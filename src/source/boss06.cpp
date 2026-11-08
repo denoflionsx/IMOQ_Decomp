@@ -1,0 +1,429 @@
+#define CCCHAR_BOSS_PARAM
+
+#include "include_asm.h"
+#include "libvu0.h"
+#include "math.h"
+#include "stdlib.h"
+#include "source/area.h"
+#include "source/boss.h"
+#include "source/bosscam.h"
+#include "source/calc.h"
+#include "source/camera.h"
+#include "source/common.h"
+#include "source/gamectrl.h"
+#include "source/menu.h"
+#include "source/menuwin.h"
+#include "source/party.h"
+#include "source/player.h"
+#include "source/skill.h"
+#include "source/sndlib.h"
+#include "source/world_man.h"
+#include "system/fade.h"
+#include "system/font.h"
+#include "system/libcc3d.h"
+#include "system/libccs.h"
+#include "system/libccs2.h"
+#include "system/system.h"
+#include "system/thread.h"
+
+#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
+
+inline void CopyPosOf(float* d, ccChar* c)
+{
+    sceVu0CopyVector(d, c->pos);
+}
+
+inline void CopyDircOf(float* d, ccChar* c)
+{
+    sceVu0CopyVector(d, c->dirc);
+}
+
+class ccBossBlur {
+public:
+    /* 0x00 */ ccLayer* m_defLayer;
+    /* 0x04 */ ccLayer* m_setLayer;
+    /* 0x08 */ ccBufferSampling* m_bs;
+    /* 0x0C */ float m_scale;
+    /* 0x10 */ float m_endScale;
+    /* 0x14 */ float m_rot;
+    /* 0x18 */ float m_endRot;
+    /* 0x1C */ unsigned int m_abgr;
+    /* 0x20 */ unsigned int m_endAbgr;
+    /* 0x24 */ int m_enabled;
+    /* 0x28 */ int m_exit;
+    /* 0x2C */ void (*m_func)(float*, float*, unsigned int*);
+
+    void Enable()
+    {
+        m_enabled = 1;
+        m_exit = 0;
+    }
+}; /* size 0x30 */
+
+inline void SetBlurFunc(ccBossBlur* b, void (*f)(float*, float*, unsigned int*))
+{
+    b->m_func = f;
+}
+
+class ccEffect {
+public:
+    /* 0x00 */ char unk_00[0x60]; // not reconstructed yet
+    /* 0x60 */ unsigned char distSW : 1;
+    unsigned char dispSW : 1;
+    unsigned char pauseSW : 1;
+    unsigned char endFlag : 1;
+}; /* size 0xc0 */
+
+class ccBossEffManager {
+public:
+    int IsEnabledEffect(ccIBossEff* eff);
+};
+
+extern ccBossEffManager* _g_bossEffManager;
+
+inline int IsBossEffEnabled(ccIBossEff* eff)
+{
+    return _g_bossEffManager->IsEnabledEffect(eff);
+}
+
+inline void SetPP(ccBossParam* p, short pp)
+{
+    p->PP = pp;
+}
+
+class EVENTAREAB0 : public EVENTAREA {
+public:
+    void SwitchLayer();
+};
+
+class ccBoss06 : public ccBoss {
+public:
+    /* 0x29350 */ ccAnm* anmw;
+    /* 0x29354 */ ccAnm* anmBallCharge;
+    /* 0x29358 */ ccAnm* anmBall;
+    /* 0x2935C */ ccIBossEff* m_effLaser;
+    /* 0x29360 */ ccIBossEff* m_effMagic;
+    /* 0x29364 */ ccIBossEff* m_effDead;
+    /* 0x29368 */ int m_prevActNum;
+    /* 0x2936C */ int m_skillID;
+    /* 0x29370 */ ccEffect* m_effStart;
+    /* 0x29374 */ int m_patMode;
+    /* 0x29378 */ ccOmniLight* m_light;
+    /* 0x2937C */ float m_lightRot;
+    /* 0x29380 */ int m_stageEff;
+    /* 0x29390 */ sceVu0FVECTOR m_ballPos;
+    /* 0x293A0 */ int m_bLaserEnd;
+    /* 0x293B0 */ sceVu0FVECTOR m_transferPos;
+    /* 0x293C0 */ float m_ballSpeed;
+    /* 0x293C4 */ void (*m_orgBlurParamFunc)(float*, float*, unsigned int*);
+
+    ccBoss06();
+    ~ccBoss06();
+    void SetPatternMode(int m);
+    int ExecPatternIndex(int* _patTbl, int _index);
+    void Main();
+    void Action();
+    void Think();
+    void Affect();
+    void ChangeAction(short act, short anm, int flag);
+    void OnThinkNeutral();
+    void OnThinkDamage();
+    void OnThinkChase();
+    void OnThinkSkill();
+    void OnThinkEscape();
+    void OnThinkTransfer();
+    void OnThinkBackDash();
+    void OnThinkLightBall();
+    void OnThinkWave();
+    void OnThinkCharm();
+    void OnThinkEyeLaser();
+    void OnThinkDead();
+    void OnThinkDrain();
+    void OnThinkEpitaph();
+    void OnThinkEpitaphWave();
+    void OnThinkDataDrainAtk();
+    void OnThinkMagic();
+}; /* size 0x293d0 */
+typedef char check_size_ccBoss06[sizeof(ccBoss06) == 0x293d0 ? 1 : -1];
+
+class ccDamUprStr;
+
+ccDamUprStr* ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
+void ccHitMarkDisp(ccChar* v, ccChar* p);
+void ccClearSpcCondition();
+extern int compulsionGameOver;
+
+inline short MaxHPOf(ccChar* c)
+{
+    return c->maxHP;
+}
+
+inline short Param0Of(ccChar* c)
+{
+    return c->affectParam[0];
+}
+
+inline ccChar* PersonOf(ccChar* c)
+{
+    return c->affectPerson;
+}
+
+static char* BOSS06AnmTbl[25] = {
+    "ANM_ex61nut0", "ANM_ex61dmg0", "ANM_ex61dmg1", "ANM_ex61atc0", "ANM_ex61atc1", "ANM_ex61mag0", 0, 0, 0, 0, 0, 0, "ANM_ex6xnut0",
+    "ANM_ex6xatc0", "ANM_ex6xdea0", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+
+static int boss06NormalActTbl[18] = { 2, 90, 4, 1, 3, 2, 60, 10, -1, 4, 1, 2, 120, 18, 2, 120, 14, -1 };
+
+static int boss06SuperActTbl[1] = { -1 };
+
+static int boss06ExpertActTbl[21] = { 2, 150, 17, 3, 10, -1, 2, 60, 4, 15, 3, 2, 120, 18, 3, 14, 2, 150, 4, 1, -1 };
+
+static int boss6EpitaphActTbl[18] = { 2, 90, 4, 1, 3, 2, 60, 18, 1, 2, 60, 10, -1, 2, 60, 11, 151, -1 };
+
+static float g_sinRot;
+
+static void ccThBoss06Delete(void* bs)
+{
+    delete (ccBoss06*)bs;
+}
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", ccBoss06BlurParamFuncCB__FPfPfPUi);
+void ccThBoss06(ccTscb* tscb)
+{
+    ccBoss06* bs;
+
+    tscb->name = "BOSS06";
+    bs = new ccBoss06;
+    tscb->func = ccThBoss06Delete;
+    tscb->tmng = bs;
+    tscb->param[1] = (int)bs;
+    do {
+        tscb->Breath(1);
+        font->SetType(0);
+        bs->Main();
+    } while (!bs->CheckExit());
+    tscb->param[0] = 1;
+    for (;;) {
+        tscb->Breath(1);
+    }
+}
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", __ct__8ccBoss06Fv);
+ccBoss06::~ccBoss06()
+{
+    delete anm;
+    delete anmw;
+    delete anmBallCharge;
+    delete anmBall;
+}
+
+void ccBoss06::SetPatternMode(int m)
+{
+    int* tbl[4] = { boss06NormalActTbl, boss06SuperActTbl, boss06ExpertActTbl, boss6EpitaphActTbl };
+
+    SetPatternTbl(tbl[m]);
+    m_patMode = m;
+    patIndex = ExecPatternIndex(tbl[m], 0);
+}
+
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss06", lit1198_5EC3F0);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", ExecPatternIndex__8ccBoss06FPii);
+void ccBoss06::Main()
+{
+    ccBoss::Main();
+    condition.hold = 0;
+    if ((lockPlayer || m_bEraseTarget) && !CheckEpitaph()) {
+        short* pp = &((ccBossParam*)personality)->PPcount;
+
+        if (*pp > 0) {
+            (*pp)++;
+        }
+    }
+}
+
+void ccBoss06::Action()
+{
+}
+
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss06", lit1116_6AB4A8);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", Think__8ccBoss06Fv);
+void ccBoss06::Affect()
+{
+    signed short hp;
+    signed short mhp;
+    signed short p0;
+    int stopCounter;
+    int stopTime;
+
+    hp = HP;
+    mhp = MaxHPOf(this);
+    p0 = Param0Of(this);
+    switch (affectType) {
+    case 1:
+    case 3:
+        if (checkPartyAnnihilation() || compulsionGameOver) {
+            break;
+        }
+        ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
+        if (p0 < 0) {
+            break;
+        }
+        ccHitMarkDisp(this, PersonOf(this));
+        if (cheatHP) {
+            hp -= (short)(p0 / 10);
+            if (hp < mhp / 2) {
+                hp = mhp / 2;
+            }
+        }
+        else {
+            hp -= p0;
+        }
+        if (hp <= 0) {
+            hp = 0;
+            ccClearSpcCondition();
+            ClearCondition();
+            ChangeAction(14, 2, 1);
+        }
+        else if (affectType == 1 && !CheckActNum()) {
+            stopCounter = m_stopCounter;
+            stopTime = m_stopTime;
+            ChangeAction((unsigned char)((ccSys->count & 1) ? 1 : 2), 0, 1);
+            m_stopTime = stopTime;
+            m_stopCounter = stopCounter;
+        }
+        HP = hp;
+        if (GetPP() >= GetMaxPP() >> 1 && !m_patMode) {
+            SetPatternMode(2);
+        }
+        break;
+    default:
+        ccBoss::Affect();
+        break;
+    }
+}
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", ChangeAction__8ccBoss06Fssi);
+void ccBoss06::OnThinkNeutral()
+{
+    ccSetDirc(&dirc[2], targetDirc, 0x100);
+    moveSpd = 0.0f;
+    ZERO_VECTOR(moveVector);
+    if (m_stopTime > 0) {
+        if (m_stopCounter++ <= m_stopTime) {
+            return;
+        }
+        m_stopTime = 0;
+    }
+    else if (m_stopTime == -1) {
+        return;
+    }
+    else if (m_stopTime == -2) {
+        if (skillID) {
+            return;
+        }
+        m_stopTime = 0;
+    }
+    targetChar = SelectTarget(0, 999999.0f);
+    if (ccCheckTarget(targetChar)) {
+        CalcTargetInfo();
+        ChangeNextPattern();
+    }
+}
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", OnThinkDamage__8ccBoss06Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", OnThinkChase__8ccBoss06Fv);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss06", lit1414_5EC400);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", OnThinkSkill__8ccBoss06Fv);
+void ccBoss06::OnThinkEscape()
+{
+    int cnt;
+    float d;
+    float md;
+
+    cnt = actCount++;
+    moveSpd = 30.0f;
+    if (!(cnt & 0x1F)) {
+        d = targetDirc - centerDirc;
+        if ((float)fabs(d) < 1.5707964f) {
+            md = targetDirc - 1.5707964f;
+        }
+        else {
+            md = 1.5707964f + targetDirc;
+        }
+        // The game never wraps a direction above pi.
+        if (md > 3.1415927f) {
+            md = md; // FAKEMATCH
+        }
+        else if (md < -3.1415927f) {
+            md += 6.2831855f;
+        }
+        actDirc[2] = md;
+    }
+    ccSetDirc(&moveDirc, actDirc[2], 0x100);
+    if (!IsValidArea(posP)) {
+        actDirc[2] = centerDirc;
+    }
+    switch (actProccess) {
+    case 0:
+        targetChar = SelectTarget(0, 999999.0f);
+        if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+            ExecPattern(2, -1, 0, 0);
+            return;
+        }
+        CalcTargetInfo();
+        if (!IsValidArea(posP)) {
+            moveDirc = centerDirc;
+        }
+        actProccess++;
+        break;
+    case 1:
+        if (cnt == 300) {
+            ChangeNextPattern();
+            return;
+        }
+        if (stop || condition.hold) {
+            moveSpd = 0.0f;
+        }
+        break;
+    }
+    dirc[2] = moveDirc;
+}
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", OnThinkTransfer__8ccBoss06Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", OnThinkBackDash__8ccBoss06Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", OnThinkLightBall__8ccBoss06Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", OnThinkWave__8ccBoss06Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", OnThinkCharm__8ccBoss06Fv);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss06", lit1693_6AB538);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", OnThinkEyeLaser__8ccBoss06Fv);
+void ccBoss06::OnThinkDead()
+{
+    switch (actProccess) {
+    case 0:
+        ccDeleteCmnd(this);
+        m_effDead = BeginDeadEffect(2000.0f, 2000.0f);
+        actProccess++;
+        break;
+    case 1:
+        if (!IsBossEffEnabled(m_effDead)) {
+            OnExit();
+        }
+        break;
+    }
+}
+
+void ccBoss06::OnThinkDrain()
+{
+    cheatHP = 0;
+    maxHP = HP = 6000;
+    SetPatternMode(3);
+    ChangeAction(12, 3, 1);
+    moveSpd = 0.0f;
+}
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", OnThinkEpitaph__8ccBoss06Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", OnThinkEpitaphWave__8ccBoss06Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", OnThinkDataDrainAtk__8ccBoss06Fv);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss06", lit1913_5EC410);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", OnThinkMagic__8ccBoss06Fv);
