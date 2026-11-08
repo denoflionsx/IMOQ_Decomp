@@ -1,6 +1,8 @@
 #include "include_asm.h"
+#include "libdma.h"
 #include "libvu0.h"
 #include "math.h"
+#include "stdlib.h"
 #include "source/enemy.h"
 #include "source/enesub.h"
 #include "source/player.h"
@@ -9,6 +11,7 @@
 #include "system/libcc3d.h"
 #include "system/libcc3d_eff.h"
 #include "system/libccs.h"
+#include "system/syslayer.h"
 #include "system/system.h"
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
@@ -17,6 +20,26 @@ class ccDummyPosRotChunk;
 
 unsigned int hsv2rgb(unsigned int hsv);
 class ccEff;
+
+class cczEffDlVert {
+public:
+    /* 0x00 */ cczQW rgbaq;
+    /* 0x10 */ cczQW xyz2;
+}; /* size 0x20 */
+
+class cczEffDl {
+public:
+    /* 0x00 */ _sceDmaTag nextTag;
+    /* 0x10 */ sceGifTag giftag1;
+    /* 0x20 */ sceGsTest test1;
+    /* 0x28 */ long test1addr;
+    /* 0x30 */ sceGsTest zbuf1;
+    /* 0x38 */ long zbuf1addr;
+    /* 0x40 */ sceGsAlpha alpha1;
+    /* 0x48 */ long alpha1addr;
+    /* 0x50 */ sceGifTag giftag2;
+    /* 0x60 */ cczEffDlVert vert[][2];
+}; /* size 0x60 */
 
 class ccPrimVert {
 public:
@@ -161,6 +184,9 @@ public:
 
 extern unsigned int attrRgbTable[8];
 extern unsigned int attrHsvTable[8];
+extern unsigned long cczGsPrimPoly[2];
+extern unsigned long cczGsPrimLine[2];
+extern unsigned long cczEffGSprim[10];
 extern ccPrimRadInfo boxRadInfo[1];
 extern ccPrimRadInfo wpRadInfo[1];
 
@@ -236,8 +262,99 @@ void eneSplineB(float* dp, float* p0, float* p1, float* p2, float* p3, float t)
 }
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", eneSplineH__FPfPfPfPfPfff);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", makePacket__12ccPrimPacketF5cczQW5cczQW5cczQW5cczQWi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", sendPacket__12ccPrimPacketFi);
+void ccPrimPacket::makePacket(cczQW v1, cczQW c1, cczQW v2, cczQW c2, int k)
+{
+    class S {
+    public:
+        cczQW v1;
+        cczQW v2;
+        cczQW c1;
+        cczQW c2;
+    };
+    S* s;
+    unsigned int kick;
+    cczEffDl* dl;
+    cczEffDlVert* dlvt;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    sceVu0CopyVector(s->v1.fv, v1.fv);
+    sceVu0CopyVector(s->v2.fv, v2.fv);
+    sceVu0CopyVector(s->c1.fv, c1.fv);
+    sceVu0CopyVector(s->c2.fv, c2.fv);
+    sortZ += s->v1.ui32[2];
+    sortZ += s->v2.ui32[2];
+    if (s->v1.i32[2] < 0 || s->v2.i32[2] < 0) {
+        k = 0;
+    }
+    if ((abs(s->v1.i32[0] - 0x8000) > 0x1600 && abs(s->v2.i32[0] - 0x8000) > 0x1600) || (abs(s->v1.i32[1] - 0x8000) > 0x1200 && abs(s->v2.i32[1] - 0x8000) > 0x1200)) {
+        k = 0;
+    }
+    switch (k) {
+    case 0:
+        kick = 0x8000;
+        break;
+    case 1:
+        kick = 0;
+        break;
+    }
+    dl = (cczEffDl*)&packetTop[packetSize * flip];
+    dlvt = dl->vert[packetNum];
+    dlvt[0].rgbaq.ul128 = s->c1.ul128;
+    dlvt[0].xyz2.i32[0] = s->v1.i32[0];
+    dlvt[0].xyz2.i32[1] = s->v1.i32[1];
+    dlvt[0].xyz2.i32[2] = s->v1.i32[2];
+    dlvt[0].xyz2.ui32[3] = kick;
+    dlvt = dl->vert[packetNum];
+    dlvt[1].rgbaq.ul128 = s->c2.ul128;
+    dlvt[1].xyz2.i32[0] = s->v2.i32[0];
+    dlvt[1].xyz2.i32[1] = s->v2.i32[1];
+    dlvt[1].xyz2.i32[2] = s->v2.i32[2];
+    dlvt[1].xyz2.ui32[3] = kick;
+    packetNum++;
+    ccSys->spadAdrs = (unsigned int)s;
+}
+
+inline void AddSort(float z, cczQW* pack)
+{
+    ccLayer::active->sort.Add(z, (_sceDmaTag*)pack, (_sceDmaTag*)pack);
+}
+
+void ccPrimPacket::sendPacket(int sw)
+{
+    unsigned int qwc;
+    cczQW* pack;
+
+    if (packetNum >= 2) {
+        pack = &packetTop[packetSize * flip];
+        qwc = ((packetNum * 4 + 6) * sizeof(cczQW) + 15) >> 4;
+        pack[0].ul128 = 0;
+        pack[0].ul64[0] = qwc - 1 + 0x20000000;
+        pack[0].ui32[2] = 0x11000000;
+        pack[0].ui32[3] = (packetNum * 4 + 5) | 0x50000000;
+        pack[1].ul64[0] = cczEffGSprim[0];
+        pack[1].ul64[1] = cczEffGSprim[1];
+        pack[2].ul64[0] = cczEffGSprim[2];
+        pack[2].ul64[1] = cczEffGSprim[3];
+        pack[3].ul64[0] = cczEffGSprim[4] = ccSys->zbuf_1;
+        pack[3].ul64[1] = cczEffGSprim[5];
+        pack[4].ul64[0] = cczEffGSprim[6];
+        pack[4].ul64[1] = cczEffGSprim[7];
+        switch (sw) {
+        case 0:
+            pack[5].ul64[0] = cczGsPrimPoly[0];
+            pack[5].ul64[1] = cczGsPrimPoly[1];
+            break;
+        case 1:
+            pack[5].ul64[0] = cczGsPrimLine[0];
+            pack[5].ul64[1] = cczGsPrimLine[1];
+            break;
+        }
+        pack[5].ui32[0] |= packetNum;
+        sortZ /= 2.0f * packetNum;
+        AddSort(sortZ, pack);
+    }
+}
+
 void ccPrimPart::setAlphaPart(float rate)
 {
     ccPrimVert* lv;
