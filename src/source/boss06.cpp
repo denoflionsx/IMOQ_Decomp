@@ -188,7 +188,19 @@ static void ccThBoss06Delete(void* bs)
     delete (ccBoss06*)bs;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", ccBoss06BlurParamFuncCB__FPfPfPUi);
+void ccBoss06BlurParamFuncCB(float* scale, float* rot, unsigned int* abgr)
+{
+    float r = g_sinRot;
+
+    r += 0.034906585f;
+    if (r > 3.1415927f) {
+        r -= 6.2831855f;
+    }
+    g_sinRot = r;
+    *scale = 1.0f + 0.2f * sinf(r);
+    *abgr = 0x70808080;
+}
+
 void ccThBoss06(ccTscb* tscb)
 {
     ccBoss06* bs;
@@ -247,7 +259,67 @@ void ccBoss06::Action()
 }
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss06", lit1116_6AB4A8);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", Think__8ccBoss06Fv);
+void ccBoss06::Think()
+{
+    switch (actNum) {
+    case 0:
+        OnThinkNeutral();
+        break;
+    case 1:
+    case 2:
+        OnThinkDamage();
+        break;
+    case 3:
+        OnThinkLightBall();
+        break;
+    case 4:
+        OnThinkWave();
+        break;
+    case 5:
+        OnThinkCharm();
+        break;
+    case 6:
+        OnThinkEyeLaser();
+        break;
+    case 18:
+        OnThinkChase();
+        break;
+    case 14:
+        OnThinkDead();
+        break;
+    case 11:
+        OnThinkDrain();
+        break;
+    case 12:
+        OnThinkEpitaph();
+        break;
+    case 13:
+        OnThinkEpitaphWave();
+        break;
+    case 20:
+        OnThinkBackDash();
+        break;
+    case 21:
+        OnThinkTransfer();
+        break;
+    case 16:
+        OnThinkEscape();
+        break;
+    case 22:
+        OnThinkSkill();
+        break;
+    case 23:
+        OnThinkDataDrainAtk();
+        break;
+    case 24:
+        OnThinkMagic();
+        break;
+    default:
+        ChangeAction(0, 0, 1);
+        break;
+    }
+}
+
 void ccBoss06::Affect()
 {
     signed short hp;
@@ -303,7 +375,44 @@ void ccBoss06::Affect()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", ChangeAction__8ccBoss06Fssi);
+void ccBoss06::ChangeAction(short n, short forbid, int af)
+{
+    int chg;
+
+    chg = 0;
+    switch (forbid) {
+    case 0:
+        if (!actForbid) {
+            chg = 1;
+        }
+        break;
+    case 1:
+        actForbid = 0;
+        chg = 1;
+        break;
+    case 2:
+        actForbid = forbid;
+        chg = 1;
+        break;
+    case 3:
+        actForbid = forbid;
+        chg = 1;
+        break;
+    }
+    if (chg) {
+        m_prevActNum = actNum;
+        actNum = n;
+        actProccess = 0;
+        actCount = 0;
+        if (af && actAnmTbl[actNum]) {
+            anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(actAnmTbl[actNum], 0), 0);
+            if (!epitaph && actNum == 12) {
+                epitaph = 1;
+            }
+        }
+    }
+}
+
 void ccBoss06::OnThinkNeutral()
 {
     ccSetDirc(&dirc[2], targetDirc, 0x100);
@@ -331,7 +440,32 @@ void ccBoss06::OnThinkNeutral()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", OnThinkDamage__8ccBoss06Fv);
+void ccBoss06::OnThinkDamage()
+{
+    int stopCounter;
+    int stopTime;
+
+    if (!actProccess) {
+        actProccess++;
+        if (ccSys->count & 1) {
+            ccSeOn3DNote(0xC2, pos, 0x37);
+        }
+        else {
+            ccSeOn3DNote(0xB3, pos, 0x32);
+        }
+    }
+    stopCounter = m_stopCounter;
+    stopTime = m_stopTime;
+    if (stopTime > 0 && stopTime != stopCounter) {
+        stopCounter++;
+    }
+    if (anmStatus) {
+        ChangeAction(0, 0, 1);
+    }
+    m_stopTime = stopTime;
+    m_stopCounter = stopCounter;
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", OnThinkChase__8ccBoss06Fv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss06", lit1414_5EC400);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", OnThinkSkill__8ccBoss06Fv);
@@ -422,7 +556,34 @@ void ccBoss06::OnThinkDrain()
     moveSpd = 0.0f;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", OnThinkEpitaph__8ccBoss06Fv);
+void ccBoss06::OnThinkEpitaph()
+{
+    actCount++;
+    moveSpd = 0.0f;
+    ZERO_VECTOR(moveVector);
+    ccSetDirc(&dirc[2], targetDirc, 0x100);
+    if (m_stopTime > 0) {
+        if (m_stopCounter++ <= m_stopTime) {
+            return;
+        }
+        m_stopTime = 0;
+    }
+    else if (m_stopTime == -1) {
+        return;
+    }
+    else if (m_stopTime == -2) {
+        if (skillID) {
+            return;
+        }
+        m_stopTime = 0;
+    }
+    targetChar = SelectTarget(0, 999999.0f);
+    if (ccCheckTarget(targetChar)) {
+        CalcTargetInfo();
+        ChangeNextPattern();
+    }
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", OnThinkEpitaphWave__8ccBoss06Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", OnThinkDataDrainAtk__8ccBoss06Fv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss06", lit1913_5EC410);
