@@ -124,10 +124,12 @@ GCC_FLAGS = {
     'sdk/fflush': '-O2 -G0',
     'sdk/__swsetup': '-O2 -G0',
     'sdk/strcmp': '-O2 -G0',
+    'sdk/_sceSDC': '-O2 -G0',
     'sdk/__malloc_lock': '-O2 -G0',
     'sdk/TerminateLibrary': '-O2 -G0',
 }
 GCC_VERSIONS = {
+    'sdk/_sceSDC': '2.9',
     'sdk/setup': '2.9',
     'sdk/_sysbitInit': '2.9',
     'sdk/memmove': '2.9',
