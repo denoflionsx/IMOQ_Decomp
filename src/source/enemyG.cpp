@@ -1180,8 +1180,9 @@ void ccEnemyG::moveGold()
         break;
     }
 }
-#ifdef NON_MATCHING
-// Float literal order differs in the crisis-rate terms.
+
+// opt_lifetimes splits each constant-holding local's web from its later values.
+#pragma opt_lifetimes on
 void ccEnemyG::actEscapeGold(float zoom)
 {
     float lraise;
@@ -1198,7 +1199,9 @@ void ccEnemyG::actEscapeGold(float zoom)
         crisisDirc += ccRandF(0.9424779f * (1.0f - crisisRate));
         break;
     case 1:
-        crisisDirc = ccPiLimit(3.1415927f + targetDirc);
+        // FAKEMATCH: loading the constant through a local gives retail's operand order.
+        lraise = 3.1415927f;
+        crisisDirc = ccPiLimit(lraise + targetDirc);
         crisisDirc += ccRandF(3.1415927f * (1.0f - crisisRate), 0.31415927f * (1.0f - crisisRate));
         break;
     case 2:
@@ -1214,6 +1217,8 @@ void ccEnemyG::actEscapeGold(float zoom)
             if (!((eneRand >> 1) & 1)) {
                 lraise = 0.0f;
             }
+            // FAKEMATCH: the dead copy keeps retail's branch around the empty assignment.
+            lraise = lraise;
         }
         break;
     }
@@ -1253,7 +1258,9 @@ void ccEnemyG::actEscapeGold(float zoom)
         }
         break;
     default:
-        lp = 10.0f * crisisRate * 2.0f;
+        // FAKEMATCH: loading the constant through a local gives retail's operand order.
+        lp = 2.0f;
+        lp = 10.0f * crisisRate * lp;
         lp = lp * lp / 400.0f;
         crisisSpeed = maxSpd + zoom * (maxSpd * lp);
         break;
@@ -1264,16 +1271,16 @@ void ccEnemyG::actEscapeGold(float zoom)
         crisisAccel = crisisRate / 10.0f;
         break;
     default:
-        lp = 10.0f * crisisRate * 2.0f;
+        // FAKEMATCH: loading the constant through a local gives retail's operand order.
+        lp = 2.0f;
+        lp = 10.0f * crisisRate * lp;
         crisisAccel = lp * lp / 400.0f;
         break;
     }
     goldAccel = crisisAccel;
     actMove(goldDirc, goldRotate, mdirc[2], 0.2f, goldSpeed, goldAccel, 1.0f);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", actEscapeGold__8ccEnemyGFf);
-#endif
+#pragma opt_lifetimes reset
 
 void ccEnemyG::exclusive()
 {
