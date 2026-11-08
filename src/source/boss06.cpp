@@ -165,6 +165,7 @@ void ccBossEffWaveShockCreate(float* pos, float* dirc, float scale);
 int ccBossEffLaserShotCreate(float* pos, float* tpos, float speed);
 void ccBoss03BlurParamCB(float*, float*, unsigned int*);
 void ccEntryCmnd(ccChar* cmnd);
+void ccBossEffLightBallShockCreate(float* pos);
 ccEffect* effSkillStart(ccChar* ch, int id, int p0, int p1);
 void ccItemSkillCompel(ccChar* cp, ccChar* tp, int id, int anm);
 ccIBossEff* ccGetBossEffAdrs(int id);
@@ -189,6 +190,24 @@ inline void GetWorldPos(float* pos, ccCoord* c)
 {
     c->UpdateLWMatrix();
     sceVu0CopyVector(pos, c->lwMatrix[3]);
+}
+
+inline void AddLight(ccLight* l)
+{
+    cc3d->lightGrp.AddGrp(l);
+}
+
+inline void DelLight(ccLight* l)
+{
+    cc3d->lightGrp.DelGrp(l);
+}
+
+// Places a coordinate frame at pos. The name is ours.
+inline void SetCoordPos(ccCoord* c, float* pos)
+{
+    sceVu0UnitMatrix(c->matrix);
+    sceVu0TransMatrix(c->matrix, c->matrix, pos);
+    c->matCalcSW = 1;
 }
 
 // Points the event camera at vp from offset, rotated by d. The name is ours.
@@ -951,7 +970,169 @@ void ccBoss06::OnThinkBackDash()
     }
     dirc[2] = moveDirc;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", OnThinkLightBall__8ccBoss06Fv);
+void ccBoss06::OnThinkLightBall()
+{
+    ENTRYAFTERIMAGE_T t;
+    float vp[4];
+    float d[4];
+    float offset[4];
+    float lp[4];
+    float mat[4][4];
+    float ofs[4];
+    float mv[4];
+    float bp[4];
+    float bmat[4][4];
+    float vp2[4];
+    float d2[4];
+    float offset2[4];
+    float rot;
+    int aws;
+
+    worldman->SetActiveLayer(3);
+    if (anm->frameNow <= 40 && (anm->frameNow & 3) == 0) {
+        t.color = -1;
+        t.colorAlpha = 0.0f;
+        t.colorSpd = 0.0f;
+        t.maxFrame = 0.0f;
+        t.transparency = 0.0f;
+        t.transSpd = 0.0f;
+        ClearVector(t.ss);
+        ClearVector(t.es);
+        t.scaleTime = 0.0f;
+        t.color = -1;
+        t.transSpd = -0.033333335f;
+        t.colorAlpha = 0.0f;
+        t.colorSpd = 0.0f;
+        t.transparency = 1.0f;
+        EntryAfterImage(&t);
+    }
+    switch (actProccess) {
+    case 0: {
+        ccOmniLight* l;
+
+        m_ballSpeed = 100.0f;
+        anmBallCharge->SetAnm(ccsc, "ANM_ex61efc0", 0);
+        anmBall->SetAnm(ccsc, "ANM_ex61efc1", 0);
+        sceVu0CopyVector(m_ballPos, pos);
+        m_ballPos[2] = 550.0f;
+        l = new ccOmniLight;
+        ccSetColor(l->color, 0xFFFFFF, 1.0f);
+        l->intensity = 1.0f;
+        l->farDownStart = 0.0f;
+        l->farDownEnd = 500.0f;
+        l->farDownEnd2 = 250000.0f;
+        AddLight(l);
+        m_light = l;
+        m_lightRot = ccRandF(3.1415927f);
+        LockPlayer(1);
+        EraseCmndTarget();
+        ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
+        m_stageEff = BeginStageEffect(0x64000000, 15, 15, 30000);
+        sceVu0CopyVector(vp, pos);
+        sceVu0CopyVector(d, dirc);
+        d[2] = targetDirc;
+        ClearVector(offset);
+        offset[0] = 2000.0f;
+        vp[2] += 300.0f;
+        MagicCamera(vp, d, offset);
+        dirc[2] = targetDirc;
+        actProccess++;
+        break;
+    }
+    case 1:
+        if (anm->frameNow >= 20) {
+            aws = anmBallCharge->AnimateForward();
+            sceVu0CopyVector(lp, pos);
+            lp[2] = 550.0f;
+            anmBallCharge->SetMatrix_PosRotZYX(lp, dirc);
+            anmBallCharge->Draw();
+            sceVu0CopyVector(lp, pos);
+            lp[2] = 300.0f;
+            rot = m_lightRot;
+            rot += 0.20943952f;
+            if (rot > 3.1415927f) {
+                rot -= 6.2831855f;
+            }
+            m_lightRot = rot;
+            ClearVector(ofs);
+            ofs[0] = 200.0f;
+            sceVu0UnitMatrix(mat);
+            sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+            sceVu0RotMatrixZ(mat, mat, rot);
+            sceVu0ApplyMatrix(ofs, mat, ofs);
+            ccTransPosW2P(lp, lp);
+            sceVu0AddVector(lp, lp, ofs);
+            ccTransPosP2W(lp, lp);
+            SetCoordPos(m_light, lp);
+            if (aws) {
+                DelLight(m_light);
+                delete m_light;
+                m_light = 0;
+                actProccess++;
+            }
+        }
+        break;
+    case 2:
+        rot = atan2f(550.0f, targetDist);
+        ClearVector(mv);
+        sceVu0UnitMatrix(bmat);
+        if (rot < -3.1415927f) {
+            rot += 6.2831855f;
+        }
+        if (rot > 3.1415927f) {
+            rot -= 6.2831855f;
+        }
+        mv[0] = m_ballSpeed;
+        sceVu0RotMatrixY(bmat, bmat, rot);
+        sceVu0RotMatrixZ(bmat, bmat, targetDirc);
+        sceVu0RotMatrixZ(bmat, bmat, -1.5707964f);
+        sceVu0ApplyMatrix(mv, bmat, mv);
+        ccTransPosW2P(bp, m_ballPos);
+        sceVu0AddVector(bp, bp, mv);
+        ccTransPosP2W(m_ballPos, bp);
+        anmBall->AnimateForward();
+        anmBall->SetMatrix_PosRotZYX(m_ballPos, dirc);
+        anmBall->Draw();
+        if (anm->frameNow == 140) {
+            sceVu0CopyVector(vp2, targetPos);
+            sceVu0CopyVector(d2, dirc);
+            ClearVector(offset2);
+            offset2[0] = 1500.0f;
+            offset2[2] = 100.0f;
+            MagicCamera(vp2, d2, offset2);
+            vp2[2] += 200.0f;
+        }
+        m_ballSpeed += 2.5f;
+        if (m_ballSpeed > 500.0f) {
+            m_ballSpeed = 500.0f;
+        }
+        if (m_ballPos[2] <= 0.0f) {
+            actProccess++;
+            ccBossSkillDamage(this, targetPos, 21);
+            m_ballPos[2] = 0.0f;
+            ccBossEffLightBallShockCreate(m_ballPos);
+            actCount = 0;
+        }
+        break;
+    case 3:
+        if (actCount++ >= 60 && anmStatus) {
+            changeCamera(2);
+            EndStageEffect(m_stageEff, 0x64000000, 15);
+            actCount = 0;
+            actProccess++;
+        }
+        break;
+    case 4:
+        if (actCount++ == 15) {
+            ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
+            EntryCmndTarget();
+            UnlockPlayer();
+            ChangeNextPattern();
+        }
+        break;
+    }
+    worldman->SetActiveLayer(0);
+}
 void ccBoss06::OnThinkWave()
 {
     unsigned int frameNow;
