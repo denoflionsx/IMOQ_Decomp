@@ -140,7 +140,7 @@ segments:
   - [0x26ee0, asm, sdk/cos]
   - [0x27008, c, sdk/fabs]
   - [0x27040, asm, sdk/floor]
-  - [0x27258, asm, sdk/isinf]
+  - [0x27258, c, sdk/isinf]
   - [0x272a0, c, sdk/isnan]
   - [0x272e0, asm, sdk/scalbn]
   - [0x274c8, asm, sdk/sin]
