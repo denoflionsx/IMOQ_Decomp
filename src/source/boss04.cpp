@@ -1110,5 +1110,76 @@ void ccBoss04::OnThinkSkill()
     }
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit2081_5EBF00);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkMagic__8ccBoss04Fv);
+void ccBoss04::OnThinkMagic()
+{
+    int cnt;
+    float vp[4];
+    float d[4];
+    float offset[4];
+    int wt;
+    float h;
+
+    cnt = actCount++;
+    switch (actProccess) {
+    case 0:
+        targetChar = SelectTarget(0, 999999.0f);
+        if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+            ExecPattern(2, -1, 0, 0);
+            break;
+        }
+        CalcTargetInfo();
+        ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
+        m_stageEffId = BeginStageEffect(0x64000000, 15, 15, 3000);
+        LockPlayer(1);
+        EraseCmndTarget();
+        h = 200.0f;
+        sceVu0CopyVector(vp, targetPos);
+        vp[2] = h;
+        ClearVector(d);
+        d[2] = targetDirc;
+        ClearVector(offset);
+        offset[0] = 1000.0f;
+        OnMagicCamera(vp, d, offset, 3);
+        actProccess++;
+        break;
+    case 1:
+        if (cnt == 60) {
+            int tbl[4] = { 0xE3, 0xDB, 0xCB, 0x103 };
+
+            m_skillID = tbl[abs(ccSys->count % 4)];
+            ccItemSkillRequest(this, targetChar, m_skillID, 1);
+            actCount = 0;
+            actProccess++;
+        }
+        break;
+    case 2:
+        switch (m_skillID) {
+        case 0xE3:
+            wt = 60;
+            break;
+        case 0xDB:
+        case 0xCB:
+            wt = 150;
+            break;
+        case 0x103:
+            wt = 90;
+            break;
+        }
+        if (cnt == wt) {
+            EndStageEffect(m_stageEffId, 0x64000000, 15);
+            actCount = 0;
+            actProccess++;
+        }
+        break;
+    case 3:
+        if (cnt == 15) {
+            EntryCmndTarget();
+            UnlockPlayer();
+            changeCamera(2);
+            ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
+            ChangeNextPattern();
+        }
+        break;
+    }
+}
+
