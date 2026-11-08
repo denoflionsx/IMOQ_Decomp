@@ -380,7 +380,14 @@ inline void ChangeTexOf(ccObj* o, ccTexChunk* t, ccTexChunk* c)
     }
 }
 
+// Frames the square map view: side w, centre c, scale s on both axes. The name is ours.
+inline void SetMapFrame(ccLayer* l, float x, float y, float w, float c, float s)
+{
+    l->view->SetFrame(x, y, w, w, c, c, s, s);
+}
+
 #ifdef NON_MATCHING
+// The 340.0f argument loads before, not after, the copied SetFrame arguments.
 ROOTTOWN03::ROOTTOWN03()
 {
     int i;
@@ -398,7 +405,7 @@ ROOTTOWN03::ROOTTOWN03()
 
     townCode = 2;
     worldman->mapLayer = new ccLayer(50, 0);
-    worldman->mapLayer->view->SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
+    SetMapFrame(worldman->mapLayer, 340.0f, 36.0f, 160.0f, 80.0f, 1.0f);
     map[0] = 0;
     map[1] = 0;
     bg = 0;
