@@ -77,11 +77,13 @@ GCC_FLAGS = {
     'sdk/fptosi': '-O2 -G0',
     'sdk/fptoui': '-O2 -G0',
     'sdk/modff': '-O2 -G0',
+    'sdk/sceGsPutDispEnv': '-O2 -G0',
     'sdk/__floatdidf': '-O2 -G0 -g',
     'sdk/__malloc_lock': '-O2 -G0',
     'sdk/TerminateLibrary': '-O2 -G0',
 }
 GCC_VERSIONS = {
+    'sdk/sceGsPutDispEnv': '2.9',
     'sdk/_defStopDMA': '2.9', 'sdk/sceGsResetPath': '2.9',
     'sdk/sceGifPkCnt': '2.9', 'sdk/sceGifPkEnd': '2.9', 'sdk/sceGifPkTerminate': '2.9',
     'sdk/sceGsSwapDBuff': '2.9',
