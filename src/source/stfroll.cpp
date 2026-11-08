@@ -544,10 +544,10 @@ void ccThStaffRollCtrl::_Random()
     for (i = 0; i < 19; i++) {
         for (stopNum = 0; stopNum < 44; stopNum++) {
             lineBuffer[stopNum] = abs(ccRand()) % 94 + 33;
-            if (lineBuffer[stopNum] == '#') {
+            if ((unsigned char)lineBuffer[stopNum] == '#') {
                 lineBuffer[stopNum] = '$';
             }
-            if (lineBuffer[stopNum] == '%') {
+            if ((unsigned char)lineBuffer[stopNum] == '%') {
                 lineBuffer[stopNum] = '&';
             }
         }
