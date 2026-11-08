@@ -94,11 +94,7 @@ inline void SetColorOf(ccSprite* s, int n)
     s->SetColor(n);
 }
 
-static char* townNameTbl[5][3] = {
-    { "Aqua Capital", "Mac Anu", "\x83\xa2" },  { "Highland City", "Dun Loireag", "\x83\xa6" }, { "Cultural City", "Carmina Gadelica", "\x83\xa9" },
-    { "Aerial City", "Fort Ouph", "\x83\xb0" }, { "Relic City", "Lia Fail", "\x83\xb6" },
-};
-static char* serverNameTbl[5] = { "\x83\xa2", "\x83\xa6", "\x83\xa9", "\x83\xb0", "\x83\xb6" };
+#include "source/loaddisp_text.inc"
 
 static ccLoadDisp* ld;
 
