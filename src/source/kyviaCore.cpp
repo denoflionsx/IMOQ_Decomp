@@ -1,3 +1,4 @@
+#define CCCHAR_ENEMY_PARAM
 #define CCCHAR_BOSS_PARAM
 #include "include_asm.h"
 #include "source/kyviaCore.h"
@@ -8,10 +9,28 @@
 #include "math.h"
 #include "source/gamectrl.h"
 #include "source/party.h"
+#include "system/system.h"
+#include "source/menu.h"
+#include "source/bosscam.h"
 #include "system/libccs.h"
 #include "source/world_man.h"
 #include "source/area.h"
 #include "source/player.h"
+
+inline void SetForbid(short f, ccMenuCtrl* m)
+{
+    m->forbid = f;
+}
+
+inline void SetPP(ccBossParam* p, short pp)
+{
+    p->PP = pp;
+}
+
+inline ccChar* PersonOf(ccChar* c)
+{
+    return c->affectPerson;
+}
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
@@ -24,6 +43,10 @@ inline void CopyPosOf(float* d, ccChar* c)
 class ccDummyPosChunk;
 
 void ccEntryCmnd(ccChar* cmnd);
+void ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
+void ccHitMarkDisp(ccChar* v, ccChar* p);
+int ccSkillCheckType(int id);
+void effResistantShield(ccChar* ch, int type, int t);
 
 extern ccParticleGeneratorParam CoreGenerator[];
 extern ccParticleForceFieldParam CoreGeneratorForceField[];
@@ -233,8 +256,161 @@ kyviaCore::~kyviaCore()
 }
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", Action__9kyviaCoreFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", Main__9kyviaCoreFv);
+void kyviaCore::Main()
+{
+    int i;
+    ccChar* ch;
+
+    if (!exit) {
+        CalcReal(0);
+        CalcTargetInfo();
+        ccTransPosW2P(centerPosP, centerPos);
+        centerDist = ccGetDist(posP, centerPosP);
+        centerDirc = ccGetDirc(posP, centerPosP);
+        if (lockPlayer) {
+            for (i = 0; i < 3; i++) {
+                ch = ccPartyManager.memberChar[i];
+                if (ccCheckTarget(ch)) {
+                    ch->EntryAffect(this, 5, 0x7FFF, 0, 0);
+                }
+            }
+            if ((bReserveForbidMenu == 1 ? 1 : 0) && !ccMenu->forbid && ccMenu->CheckMenuType() == -1) {
+                SetForbid(1, ccMenu);
+                if (bReserveForbidChatExcept) {
+                    ccMenu->forbidChatExcept = 1;
+                }
+                bReserveForbidMenu = 0;
+                bReserveForbidChatExcept = 0;
+            }
+        }
+        else if ((bReserveForbidMenu == -1 ? 1 : 0) && ccMenu->CheckMenuType() == -1) {
+            ccMenu->forbid = 0;
+            ccMenu->forbidChatExcept = 0;
+            bReserveForbidMenu = 0;
+            bReserveForbidChatExcept = 0;
+        }
+        if (stop) {
+            stopCount++;
+            if (stopCount > 60) {
+                stopCount = 0;
+                stop = 0;
+            }
+            moveSpd = 0.0f;
+        }
+        else {
+            stopCount = 0;
+        }
+        FadeCore();
+        Think();
+        Action();
+        Move();
+        if (bossCam) {
+            bossCam->CamMain();
+        }
+        if (stageSW) {
+            DrawStageEffect();
+        }
+        if (drawSW) {
+            PreDrawAnm();
+            setTransparency = transparency = Alpha;
+            Draw();
+            DrawAfterImages();
+        }
+        if (effSW) {
+            DrawBossEffect();
+        }
+        Slave();
+    }
+}
+
+#ifdef NON_MATCHING
+// The 1.0f font scale is scheduled early, and affect 21 sign-extends mhp again.
+void kyviaCore::Affect()
+{
+    signed short hp;
+    signed short mhp;
+    signed short p0;
+    signed short skillID;
+    int skillType;
+
+    if (affectType == 21 || (actForbid != 2 && !lockPlayer)) {
+        hp = HP;
+        mhp = maxHP;
+        p0 = affectParam[0];
+        switch (affectType) {
+        case 1:
+        case 3:
+            ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
+            if (p0 >= 0) {
+                ccHitMarkDisp(this, PersonOf(this));
+                if (cheatHP) {
+                    hp -= p0 / 10;
+                    if (hp < mhp / 2) {
+                        hp = mhp / 2;
+                    }
+                }
+                else {
+                    hp -= p0;
+                }
+                if (hp <= 0) {
+                    hp = 0;
+                    ClearCondition();
+                    ChangeAction(14, 2, 4);
+                }
+                else if (affectType == 1) {
+                    ChangeAction((unsigned char)((ccSys->count & 1) ? 1 : 2), 0, 4);
+                }
+                HP = hp;
+            }
+            if (!KyviaExFlg) {
+                skillID = affectParam[1];
+                skillType = ccSkillCheckType(skillID);
+                if (!skillType && !Myattribute) {
+                    effResistantShield(this, 0, -1);
+                }
+                else if (skillType == 1 && Myattribute == 1) {
+                    effResistantShield(this, 1, -1);
+                }
+            }
+            break;
+        case 7:
+        case 9:
+            ccEntryFlyFontNew(20, p0, pos, this, 1.0f, 1.0f);
+            hp += p0;
+            if (hp > mhp) {
+                hp = mhp;
+            }
+            HP = hp;
+            break;
+        case 13:
+            ChangeAction(11, 2, 4);
+            affectType = 0;
+            break;
+        case 21:
+            maxHP = HP = mhp / 10;
+            SetPP((ccBossParam*)personality, -1);
+            ((ccBossParam*)personality)->PPcount = 0;
+            break;
+        case 5:
+            stop = 1;
+            break;
+        case 6:
+            stop = 0;
+            break;
+        case 2:
+        case 4:
+        case 8:
+        case 10:
+        case 20:
+        case 0:
+            break;
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", Affect__9kyviaCoreFv);
+#endif
+
 // Places the core at a random angle around DiscPos and starts its aura.
 void kyviaCore::StartInit()
 {
