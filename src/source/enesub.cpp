@@ -17,6 +17,7 @@
 #include "system/libcc3d_eff.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
+#include "system/libhit.h"
 #include "system/syslayer.h"
 #include "system/system.h"
 
@@ -1584,9 +1585,87 @@ void ccEnemyBrPart::anim()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", move__13ccEnemyBrPartFv);
-#ifdef NON_MATCHING
-// The angle product lands in $f1 instead of the cosf argument register.
+void ccEnemyBrPart::move()
+{
+    class S {
+    public:
+        float mat[4][4];
+        float vec[4];
+        float pos[4];
+    };
+    float hrw;
+    float hrf;
+    S* s;
+    float lrad;
+    float lrate;
+    float lpp[4];
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    switch (actNum) {
+    case 1:
+        if (actCnt == 0) {
+            lrad = 1.5707964f * rate;
+            lrad -= 0.7853982f;
+            ccPiLimit(&lrad);
+            velocity[0] *= cosf(lrad);
+        }
+        velocity[0] += velocity[0] * bparam->param1[0];
+        velocity[1] += velocity[1] * bparam->param1[1];
+        velocity[2] += velocity[2] * bparam->param1[2];
+        break;
+    case 2:
+        velocity[0] += bparam->param2[0] * (unsigned int)actCnt;
+        velocity[1] += bparam->param2[1] * (unsigned int)actCnt;
+        velocity[2] += bparam->param2[2] * (unsigned int)actCnt;
+        break;
+    }
+    if (velocity[0] < 0.0f) {
+        velocity[0] = 0.0f;
+    }
+    sceVu0UnitMatrix(s->mat);
+    sceVu0RotMatrix(s->mat, s->mat, mdirc);
+    sceVu0CopyVector(s->vec, velocity);
+    sceVu0ApplyMatrix(s->vec, s->mat, s->vec);
+    sceVu0AddVector(s->pos, eff->pos, s->vec);
+    actCnt++;
+    if (!wallFlag) {
+        if (ccHitCheckLM2(eff->pos, s->pos, 0x40000000) == -1.0f) {
+            wallFlag = 0;
+        }
+        else {
+            wallFlag = 1;
+            if (actNum == 1) {
+                actNum = 2;
+                actCnt = 0;
+            }
+            velocity[0] = 0.0f;
+        }
+    }
+    hrf = ccLandHitCheck(s->pos, 0x20000002);
+    if (hrf != s->pos[2]) {
+        hrf += 15.0f * eff->scaleY;
+    }
+    if (s->pos[2] < hrf) {
+        landFlag = 1;
+        if (actNum == 1) {
+            actNum = 2;
+            actCnt = 0;
+        }
+    }
+    if (landFlag) {
+        s->pos[2] = hrf;
+    }
+    if ((landFlag || wallFlag) && actCnt < 7 && (actCnt & 1)) {
+        explode();
+    }
+    sceVu0SubVector(s->vec, s->pos, eff->pos);
+    mov2rot(s->vec, mdirc, mdirc);
+    sceVu0CopyVector(eff->pos, s->pos);
+    ccSys->spadAdrs = (unsigned int)s;
+    ccTransPosW2P(lpp, eff->pos);
+    ccTransPosP2W(eff->pos, lpp);
+}
+
 void ccEnemyBrPart::explode()
 {
     class S {
@@ -1597,6 +1676,8 @@ void ccEnemyBrPart::explode()
         float spd[4];
     };
     S* s;
+    float lrad;
+    float lrate;
 
     s = (S*)ccSpadAlloc(sizeof(S));
     sceVu0CopyVector(s->pos, eff->pos);
@@ -1610,12 +1691,12 @@ void ccEnemyBrPart::explode()
     s->spd[0] *= 0.5f;
     s->spd[1] *= 0.5f;
     s->spd[2] *= 0.5f;
-    effSmoke(s->pos, s->spd, eff->scaleX * cosf(ccPiLimit(1.5707964f * rate - 0.7853982f)), 8, binfo->effType, 0x200, 0x20);
+    lrad = 1.5707964f * rate;
+    lrad -= 0.7853982f;
+    ccPiLimit(&lrad);
+    effSmoke(s->pos, s->spd, eff->scaleX * cosf(lrad), 8, binfo->effType, 0x200, 0x20);
     ccSys->spadAdrs = (unsigned int)s;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", explode__13ccEnemyBrPartFv);
-#endif
 
 ccEnemyBreath::ccEnemyBreath()
 {
