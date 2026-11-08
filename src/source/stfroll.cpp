@@ -499,7 +499,22 @@ void ccThStaffRollCtrl::BuildPage(int page)
     }
 }
 
-#ifdef NON_MATCHING
+// Fills a line with random printable characters, replacing the # and % escape characters.
+inline void SetRandomStr(char* buffer)
+{
+    int j;
+
+    for (j = 0; j < 44; j++) {
+        buffer[j] = abs(ccRand()) % 94 + 33;
+        if ((unsigned char)buffer[j] == '#') {
+            buffer[j] = '$';
+        }
+        if ((unsigned char)buffer[j] == '%') {
+            buffer[j] = '&';
+        }
+    }
+    buffer[44] = 0;
+}
 
 void ccThStaffRollCtrl::_Random()
 {
@@ -542,16 +557,7 @@ void ccThStaffRollCtrl::_Random()
     m_transparency = t;
     m_layer->SetFrame(0.0f, 0.0f, w, h, cx, cy, ax, ay);
     for (i = 0; i < 19; i++) {
-        for (stopNum = 0; stopNum < 44; stopNum++) {
-            lineBuffer[stopNum] = abs(ccRand()) % 94 + 33;
-            if ((unsigned char)lineBuffer[stopNum] == '#') {
-                lineBuffer[stopNum] = '$';
-            }
-            if ((unsigned char)lineBuffer[stopNum] == '%') {
-                lineBuffer[stopNum] = '&';
-            }
-        }
-        lineBuffer[44] = 0;
+        SetRandomStr(lineBuffer);
         line->m_transparency = t;
         line->Draw(lineBuffer);
         line++;
@@ -589,9 +595,6 @@ void ccThStaffRollCtrl::_Random()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/stfroll", _Random__17ccThStaffRollCtrlFv);
-#endif
 
 void ccThStaffRollCtrl::_Fix()
 {
