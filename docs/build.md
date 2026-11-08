@@ -89,6 +89,8 @@ Targets are `main`, `gcmn`, `demo`, `desktop`, and `toppage`. `-m` builds and
 `-w` watches. Use a linker symbol name; add `--unit` for file-local or unlinked
 functions. Explicit `-f OBJECT -F REFERENCE` paths also work. Relocation aliases
 can differ despite resolving to the same address; check the map and linked bytes.
+MWCC's repeated `.text` sections can leave target-only jump-table annotations.
+Use `-R` to hide those annotations and check the table's relocations in objdiff.
 
 Omit `-o` to compare a linked image by symbol or ROM offset:
 

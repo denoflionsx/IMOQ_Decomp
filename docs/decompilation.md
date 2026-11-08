@@ -24,8 +24,8 @@ python tools/m2c/m2c.py -t mipsee-mwcc-c++ \
 
 The pseudocode and expanded context stay together in ignored `build/m2c/`.
 Use `mipsee-mwcc-c++` for the EE ABI and Metrowerks C++ symbols.
-The analysis copy uses physical register numbers for Splat's O32 `t0`–`t7`
-aliases. Without this conversion, m2c mistakes EE arguments in registers 8–11
+The analysis copy uses physical register numbers for Splat's O32 `t0`â€“`t7`
+aliases. Without this conversion, m2c mistakes EE arguments in registers 8â€“11
 for temporaries and can report unset arguments after `$a3`.
 
 For another function, prepare a small C context from its headers and retail DWARF,
@@ -579,6 +579,16 @@ coordinates before converting them to sprite floats. `KanjiDraw`'s `pointX` and
 
 Boss04's inferred pi constant preserves angle-expression evaluation order.
 An unused definition does not reproduce that effect.
+Its prediction-layer constructor uses inferred screen-size constants and derives
+the center from half the dimensions; unused definitions still mismatch.
+The inferred `ChangePatternTbl` helper shares normal, super, and epitaph pattern
+setup between the constructor, `Affect`, and `OnThinkDrain`, keeping the table
+pointer inside the inline call.
+`OnThinkTransfer` reuses its `t` opacity local across both fades and shares the
+radius assignment between `genR` and `outR`. Its unused afterimage setup remains
+because retail code and DWARF retain it.
+Boss04 still has labeled provisional declarations in `OnThinkDmg`, `OnThinkWave`,
+and `OnMeteoSworm`; their existing matches remain unresolved reconstructions.
 
 `NameCount` and `SetRealName` in NameEntry are inferred inline helper names.
 Their bodies restore the repeated name-length calculation and real-name setter;
@@ -606,7 +616,7 @@ Their names are inferred from the accessed fields and existing getter convention
 
 `SetDungeonTexClut` retains an event lookup whose result is unused. Its `flag`
 local first supplies the default palette value, then receives the unused event
-flag. The first server's field switch includes empty cases 2–7 and 9; those labels
+flag. The first server's field switch includes empty cases 2â€“7 and 9; those labels
 preserve the eleven-entry jump table rather than a four-case comparison chain.
 
 The desktopMode notification predicates, active-camera selection, reset setter,
@@ -633,6 +643,8 @@ them preserves `WriteMail`'s argument-copy order.
 Retail `PreviewMail` and `ReplyMail` repeat the state-7 test after dispatch.
 Those checks have distinct source-line records (1077 and 1153).
 `PreviewRes` likewise repeats its state-19 check at source line 1691.
+`ResWindow_Control` repeats its state-15 check at line 1548. Its inferred
+`SetMailStatus` helper retains the saved-data pointer after `A_Point` is read.
 
 A switch compiled as a compare chain tests its cases in reverse source order,
 while the case bodies follow source order: `ccOpening_Control::MOVEcount` tests 3
@@ -654,9 +666,9 @@ written in place does not, and no float node's `hascall` byte changes it.
 When call arguments repeat, check the inline wrappers before tuning order. In enemy's
 `actEscape`, `actMove(dirc[2], p, t, p, ...)` is `actSlide(t, p, ...)`; only the wrapper
 reproduces retail's argument order. `actFollow` likewise expands to `actMove(t, p, t, p, ...)`.
-`kyviaCore::Action` supplies the zero minimum speed inside the inferred
+`kyviaCore::Action` similarly supplies the zero minimum speed inside the inferred
 `StopMotion` wrapper, so the caller binds the slowdown rate first.
-`GetGomoraState` reuses `GomoraActNum` for the action number and `CheckExit`
+`GetGomoraState` reuses `GomoraActNum` for the action number and the `CheckExit`
 results; limiting it to the first loop changes register allocation.
 `kyviaGomora::Action` uses an inferred slowdown constant and `ChangeActionAndSlow`
 wrapper. Unused definitions alone do not reproduce retail's argument order.
@@ -751,14 +763,9 @@ after the declared locals. Retail DWARF records the register of the first range 
 DWARF puts a loop bound in a saved register, that local was not used earlier in the
 function (`SetScreenModeMain`'s `tailAdrs`).
 
-Coalescing a copy keeps the lower of the two indices, and a load's code-generation temp
-always outranks every declared local. A local is therefore colored after any plain load it
-interferes with. To give it the lower register, hold those loads in optimizer temps with
-smaller indices: a common subexpression, or an inline helper's local that the optimizer
-cannot propagate away (`NextCmnd`). An inline helper's own local is numbered above all CSE
-temps of its body, so a per-call helper gives each call its own cursor. `ccDeleteCmnd`
-matches only with its three list walks in `ccUnlinkCmnd`; a single `cmndt` shared by the
-three walks coalesces with the later lists' CSE temps.
+Copy coalescing keeps the lower virtual-register index. Per-call inline locals
+can separate live ranges, but byte agreement does not establish an inline boundary.
+Preserve the local scope supported by retail evidence.
 
 An inline argument built only from variable reads, constants and arithmetic is substituted
 into the body; element 0 of a local array (`lc[0]`) counts as a variable read. Other
@@ -770,19 +777,6 @@ the chained copy's source in round 1, `p` interferes with it. A `p` that dies at
 call is coalesced into the argument register instead, which leaves an early `move a0` and a
 `move a1, a0`. In a test build, a dead store of the expression placed earlier became the
 first occurrence and was removed after CSE, which avoided the copy.
-
-A `sw $zero, 0x0($zero)` followed by a `nop` is `ccHalt()` from `cchalt.h`. Writing the
-null store directly drops the `nop` and shifts the alignment of later loop labels
-(`WORLD_MAN::GO`).
-
-Retail compiled `SetShadowNormal2` with `#pragma schedule on` and `#pragma
-global_optimizer off`: delay slots are filled, but there is no IR optimizer CSE. Without
-the IR optimizer, a `long` product of two `int` loads becomes an inline `mult`/`mult1`
-with an `mfhi`/`mflo` combine, and the backend CSE still merges the repeated loads. With
-the optimizer on, the shared `(long)` casts become 64-bit temps and MWCC calls
-`__muldi3`. Also without the IR optimizer, `a[i]` and `i + p` are built base-first, and
-the heavier operand is evaluated first. An index-first address needs integer arithmetic,
-and a table read through an inline accessor is loaded in its own earlier statement.
 
 Loading a constant through an otherwise eliminated local (`lp = 2.0f; lp = 10.0f *
 crisisRate * lp;`) evaluates it first and gives it its own register. Under `#pragma
@@ -862,14 +856,22 @@ tested cases. The archive was inspected, not imported
 
 Byte +5 is the float node's `hascall` flag; a stale nonzero value moves that call
 argument earlier. Nodes come from a bump arena (`0x433320`) that `0x433410` rewinds
-after each function without clearing, so the byte is whatever earlier arena use in
-the TU left at that address. Each TU starts with new blocks, and under wibo memory
+after top-level declarations without clearing, so the byte is whatever earlier arena
+use in the TU left at that address. Each TU starts with new blocks, and under wibo memory
 past the TU's earlier arena use reads as zero. Setting the byte under gdb (break at
 `0x4694EB` once wibo has resolved imports) gives retail's order for the affected
 calls in the `EVENTAREA03` and `EVENTAREA05` constructors, `EVENTAREA02::ChangeBlock`'s
 second fog call, `ccGimEtc::ctrlFountain`'s dust-ring and window-offset calls, and
 `Audio_control::MainAudio_control`. Several affected nodes lie beyond the TU's
 earlier arena use in the inspected compilations.
+
+Optimizer-created float nodes can be explicitly cleared. Check the allocation
+path before attributing an argument-order mismatch to stale bytes.
+
+The host can affect this flag. In `ccBoss05::OnThinkEpitaphWave`, the folded screen
+width has flag `0x6C` under pinned Wibo and zero under native Windows, changing
+`EntryFlash` argument order. The documented Wibo build matches; native Windows
+is diagnostic and does not reproduce every function.
 
 An inline function's float nodes are allocated when its definition is parsed, so its
 position in the TU decides which garbage its constants read. Statements before a call
@@ -886,11 +888,9 @@ constructor, both `SetFrame` calls follow the `IconScale = 1.0f` node's byte rat
 than their own `1.0f`. Unguarding that constructor also moved later functions to a
 new arena block, so recheck every matched function after it.
 
-`cameraShockAbsorber` clears its offset with an EE `sq` operation. The inline
-assembly inhibits Global CSE, preserving retail's register allocation and the
-separate old-angle sign conversions. An equivalent C quadword store shares those
-conversions instead. The function now matches and links from source; the older
-camera optimizer scopes remain inferred.
+Inline assembly inhibits Global CSE in `cameraShockAbsorber`. Clearing its
+vector offset with `sq` preserves the separate old-angle conversions and retail
+register allocation; a C quadword store shares the conversions instead.
 
 A file-scope `static const float` is not interchangeable with its literal. In
 `cameraMain`, `0.25f * (970.0f - d)` evaluates the multiplier first, while
@@ -907,6 +907,9 @@ retail's run-time `(0x30 + 0xF) & ~0xF`.
 Changed literal order can also change hazard NOPs and function size: debugger-only
 flag changes recover `moveELG`'s two missing NOPs. Such output is diagnostic and
 does not count as a source match.
+`OnThunderStorm` also matches after diagnostic changes to its float-argument flags.
+Its source retains upstream's explicit `this->OffDraw()` spelling, which reproduces
+the required order with the unmodified compiler.
 
 In a scheduled function, MWCC also reorders instructions inside an `asm` block;
 libcc3d's VU0 bounding-box test moved `vcallmsr` above a load until the block
@@ -951,7 +954,7 @@ text/data/BSS sizes (+12/+16/+20), initializer bounds (+24/+28), and name (+32).
 
 Sony markers include `libkernl2430`, `libmc 2430`, `libcdvd 2420`, `libpad 2410`,
 `libdma 2400`, `libsdr 2400`, and `libgraph2400`. They support a 2.4.x SDK family,
-not one version for every library member. Library code remains assembly.
+not one version for every library member.
 
 ## References
 
@@ -979,35 +982,32 @@ destruction uses the verified inline-depth setting above.
 
 ## World initialization reconstruction
 
-`WORLD_MAN::GO` and its small BSS now link from C++, completing `world_man.cpp`.
-The function restores layer allocation, town and field selection, dungeon
-generation, and shadow setup. The invalid event-area case uses the existing
-`ccHalt()` helper, preserving the intentional null store and following `nop`;
-the later event lookup then retains its retail instruction alignment.
+`WORLD_MAN::GO` reconstructs layer allocation, town and field selection, dungeon
+generation, and shadow setup. The inferred four-argument `ccLayer::SetFrame`
+overload centers its view at half its dimensions. The shadow setters and
+`ccDrawEnv::SetShadowPacket` preserve receiver evaluation before stores and
+buffer-address calculation. Their names are inferred from the fields.
 
-The inferred four-argument `ccLayer::SetFrame` overload centers its view at half
-its dimensions. The shadow setters and `ccDrawEnv::SetShadowPacket` preserve
-receiver evaluation before stores and buffer-address calculation. Their names
-are inferred from the fields. These APIs remain scoped to `WORLD_MAN_INIT_API`,
-which the world-management translation unit enables, because unused inline
-bodies can disturb MWCC literal ordering in other translation units.
+The invalid event-area case uses `ccHalt`, retaining the trap's explicit `nop`.
+Compiled small BSS owns `worldman`, `randcnt`, and the local fog initialization
+state. The inferred APIs remain scoped to `WORLD_MAN_INIT_API`; extra definitions
+can disturb MWCC literal ordering in other translation units.
+
 
 ## Shadow normal reconstruction
 
-`system/shadow.cpp` includes a `NON_MATCHING` reconstruction of
-`SetShadowNormal2`, with the retail `Spad00` scratchpad layout. The helper
+`SetShadowNormal2` uses the retail `Spad00` scratchpad layout. The helper
 subtracts the first vertex from the other two, forms an integer cross product,
 and normalizes it to find an existing direction whose dot product exceeds
 `0.99609375f`. New directions retain the integer normal and a floating-point
 copy scaled by `1 / 16777216`; the latter comes from VU0 `vitof12` followed by
 division by 4096. Its fourth component is cleared after conversion.
 
-The current source uses 64-bit products to preserve the retail cross product's
-wide intermediates. MWCC emits `__muldi3` calls for these expressions, while
-retail uses paired `mult`/`mult1` instructions and reads both product halves.
-The original inline integer-vector API still needs reconstruction. The attempt
-remains excluded from linked code and progress; use
-`--nonmatching main/system/shadow` to compare it.
+The inferred integer-vector cross-product helper computes three 64-bit components
+before writing its output, allowing in-place use. The in-function VU conversion
+inhibits Global CSE; moving it into an inline helper changes widening multiplication
+and loop induction. The caller's local names, types, order, and debug locations
+match retail.
 
 ## Shiftability
 
@@ -1312,7 +1312,6 @@ append a NUL. Reboot reserves space for `rom0:UDNL ` and the terminator, so its
 functions agree with retail instructions apart from the external data spelling;
 the reboot length-scan structure still differs. YAML and both data regions remain
 assembly, and the draft earns no linked source credit.
-
 
 `sdk/sceResetttyinit.c` is an unlinked EE GCC 2.9 draft of sixteen terminal,
 VSync, heap-growth, and syscall-shim functions. Typed m2c recovers lazy TTY

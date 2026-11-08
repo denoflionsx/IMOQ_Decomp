@@ -17,6 +17,7 @@ This is a matching PS2 decompilation of USA SLUS_202.67. See
 - Retail checksums do not prove shiftability. Keep pointers relocatable, derive boundaries from linked symbols, and document unresolved cross-image bindings rather than hiding them with fixed addresses.
 - Follow [PaRappa 2](https://github.com/parappadev/parappa2)'s standard of plausible source reconstruction and minimal custom tooling.
 - Before committing, update README's matched code bytes and percentages for main, each overlay, and the total.
+- Prefer batching matches and related cleanup by translation unit; verify and commit the combined changes.
 
 ## Repository layout
 

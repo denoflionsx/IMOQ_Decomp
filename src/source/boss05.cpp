@@ -1609,9 +1609,7 @@ int ccBoss05::EntrySlave(int sn, int on)
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss05", lit2074_5EC260);
 
 #ifdef NON_MATCHING
-// The affect-type switch, flag checks, and ChangeAction's char argument still differ.
-// Handles a brother's report: damage and healing are shared across the boss and both brothers,
-// and the other messages wait until both brothers have sent the same one.
+// Shares damage, healing, and state transitions between the boss and both brothers.
 void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
 {
     short hp;
@@ -2109,16 +2107,12 @@ void ccBoss05Brother::OnThinkEpitaphWave()
 }
 
 #ifdef NON_MATCHING
-// m_fRad's address for RotMatrixZ is hoisted into a register; retail loads it directly.
-// Fades out, spins around the boss with growing speed, then fades back in.
+// Fades out and back in, then spins around the boss with increasing speed.
 void ccBoss05Brother::OnThinkTornade()
 {
     sceVu0FVECTOR mpP;
     float distB;
     float dircB;
-    float t;
-    sceVu0FMATRIX mat;
-    float rad;
 
     sceVu0CopyVector(mpP, m_parent->posP);
     distB = ccGetDist(posP, mpP);
@@ -2127,6 +2121,8 @@ void ccBoss05Brother::OnThinkTornade()
     switch (actProccess) {
     case 0:
         if (actCount++ >= 15) {
+            float t;
+
             if (actCount == 16) {
                 ccSeOnNote(0x39, 0x37);
             }
@@ -2148,6 +2144,8 @@ void ccBoss05Brother::OnThinkTornade()
         break;
     case 1:
         if (actCount++ >= 15) {
+            float t;
+
             if (actCount == 16) {
                 ccSeOnNote(0x39, 0x37);
             }
@@ -2163,6 +2161,9 @@ void ccBoss05Brother::OnThinkTornade()
         break;
     case 2:
         if (actCount++ < 211) {
+            sceVu0FMATRIX mat;
+            float rad;
+
             sceVu0UnitMatrix(mat);
             sceVu0RotMatrixZ(mat, mat, m_fRad);
             sceVu0ApplyMatrix(m_posB, mat, m_posB);

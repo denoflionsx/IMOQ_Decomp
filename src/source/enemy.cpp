@@ -474,26 +474,25 @@ void ccEnemy::routineEnemy()
     }
 }
 
-// Inferred inline API; the name follows boss.cpp.
+// Inferred inline APIs; the names are ours.
 inline ccChar* PersonOf(ccChar* c)
 {
     return c->affectPerson;
 }
 
-// FAKEMATCH: the accessors' inline temps keep the loads known sign-extended and give retail's saved-register order.
-inline signed short MaxHPOf(ccEnemy* e)
+static inline short MaxHPOf(ccChar* character)
 {
-    return e->maxHP;
+    return character->maxHP;
 }
 
-inline signed short MaxSPOf(ccEnemy* e)
+static inline short MaxSPOf(ccChar* character)
 {
-    return e->maxSP;
+    return character->maxSP;
 }
 
-inline signed short AffectParamOf(ccEnemy* e)
+static inline short Param0Of(ccChar* character)
 {
-    return e->affectParam[0];
+    return character->affectParam[0];
 }
 
 // Applies a queued affect (damage, healing, SP changes). Returns 1 for affect 13.
@@ -516,7 +515,7 @@ unsigned char ccEnemy::affectEnemy()
     mhp = MaxHPOf(this);
     nsp = SP;
     msp = MaxSPOf(this);
-    afp = AffectParamOf(this);
+    afp = Param0Of(this);
     switch (affectType) {
     case 13:
         return 1;
@@ -526,12 +525,6 @@ unsigned char ccEnemy::affectEnemy()
         if (nhp > mhp) {
             nhp = mhp;
         }
-        // FAKEMATCH: the dead statements shift arena state for the font call's float order.
-        if (0) {
-        }
-        (void)0;
-        (void)0;
-        (void)0;
         sceVu0CopyVector(dpos, pos);
         ccEntryFlyFontNew(20, afp, dpos, this, 1.0f, 1.0f);
         break;
@@ -613,19 +606,7 @@ unsigned char ccEnemy::affectEnemy()
     return 0;
 }
 
-// FAKEMATCH: these helpers and their dead statements set arena state for ccSetDist's float order.
-inline void SettleHitSpd(ccEnemy* e)
-{
-    int dummy;
-
-    ccSetDist(&e->hitSpd, 1.0f, 0.06f);
-}
-
-inline void SlowHitSpd(ccEnemy* e)
-{
-    ccSetDist(&e->hitSpd, 0.8f, 0.06f);
-}
-
+#ifdef NON_MATCHING
 // Moves along mdirc at speed, retrying with a narrower hit body and a turned
 // direction while the body collides, then steers away from the obstruction.
 void ccEnemy::moveEnemy()
@@ -691,9 +672,6 @@ void ccEnemy::moveEnemy()
         float ap[4];
         float bp[4];
         float lf;
-        // FAKEMATCH: za and zb are colored after lf, which leaves lf retail's $f0.
-        float za;
-        float zb;
 
         sceVu0CopyVector(hp1, lpos);
         ccTransPosW2P(lposP, pos);
@@ -701,11 +679,8 @@ void ccEnemy::moveEnemy()
         sceVu0CopyVector(ap, lpos);
         sceVu0CopyVector(bp, hp1);
         lf = bParam->height / 2.0f;
-        za = ap[2];
-        za += lf;
-        ap[2] = za;
-        zb = bp[2];
-        bp[2] = zb + lf;
+        ap[2] += lf;
+        bp[2] += lf;
         if (-1.0f != ccHitCheckLM2(ap, bp, 0x40000002)) {
             *(u_long128*)mvec = 0;
         }
@@ -772,11 +747,11 @@ void ccEnemy::moveEnemy()
         }
         if (retry) {
             for (i = 0; i < retry; i++) {
-                SlowHitSpd(this);
+                ccSetDist(&hitSpd, 0.8f, 0.06f);
             }
         }
         else {
-            SettleHitSpd(this);
+            ccSetDist(&hitSpd, 1.0f, 0.06f);
         }
     }
     bodyHit.radius = bParam->width;
@@ -785,6 +760,9 @@ void ccEnemy::moveEnemy()
     sceVu0CopyVector(posP, lposP);
     sceVu0CopyVector(bodyHit.pos, pos);
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", moveEnemy__7ccEnemyFv);
+#endif
 
 // Changes the animation when anmNum changes and sets its speed, in 1/256 frame units.
 void ccEnemy::animEnemy()
@@ -1684,7 +1662,7 @@ inline ccChar* NextPc(ccChar* c)
 // 1 the lowest HP and 2 the lowest level. Charm and confusion override it.
 unsigned char ccEnemy::selectTarget(int lttype)
 {
-    class S0 {
+    class S1 {
     public:
         float dist;
         signed short hp;
@@ -1694,15 +1672,15 @@ unsigned char ccEnemy::selectTarget(int lttype)
         signed short mAtk;
         signed short mDef;
     };
-    class S1 {
+    class S0 {
     public:
         sceVu0FVECTOR work;
         sceVu0FVECTOR tpos;
         sceVu0FVECTOR mpos;
-        S0 list[6];
+        S1 list[6];
     };
-    S0* s0;
     S1* sw;
+    S0* s0;
     int index;
     ccBattleAbility* tba;
     ccCondition* tcon;
@@ -1754,27 +1732,27 @@ unsigned char ccEnemy::selectTarget(int lttype)
             return 1;
         }
     }
-    sw = (S1*)ccSpadAlloc(sizeof(S1));
-    sceVu0CopyVector(sw->mpos, pos);
+    s0 = (S0*)ccSpadAlloc(sizeof(S0));
+    sceVu0CopyVector(s0->mpos, pos);
     tt = cmndPcRoot;
     for (index = 0; index < pcnum; index++) {
-        s0 = &sw->list[index];
-        sceVu0CopyVector(sw->tpos, tt->pos);
-        s0->dist = ccGetDist(sw->mpos, sw->tpos);
-        s0->hp = tt->HP;
-        if (!tt->condition.dead && s0->dist < tParam->viewRange) {
+        sw = &s0->list[index];
+        sceVu0CopyVector(s0->tpos, tt->pos);
+        sw->dist = ccGetDist(s0->mpos, s0->tpos);
+        sw->hp = tt->HP;
+        if (!tt->condition.dead && sw->dist < tParam->viewRange) {
             if (((ccEntryObj*)tt)->ccs2Flag && pcnum != 1) {
-                s0->dist = 0.0f;
+                sw->dist = 0.0f;
             }
-            s0->level = tt->base->level;
+            sw->level = tt->base->level;
             tba = &((ccSpcParam*)tt->personality)->real.battleAbility;
-            s0->pAtk = tba->pAtk;
-            s0->pDef = tba->pDef;
-            s0->mAtk = tba->mAtk;
-            s0->mDef = tba->mDef;
+            sw->pAtk = tba->pAtk;
+            sw->pDef = tba->pDef;
+            sw->mAtk = tba->mAtk;
+            sw->mDef = tba->mDef;
         }
         else {
-            s0->dist = 0.0f;
+            sw->dist = 0.0f;
         }
         tt = tt->cmndLink;
     }
@@ -1782,8 +1760,8 @@ unsigned char ccEnemy::selectTarget(int lttype)
         fmin = tParam->viewRange;
         min_index = -1;
         for (index = 0; index < pcnum; index++) {
-            s0 = &sw->list[index];
-            fart = s0->dist;
+            sw = &s0->list[index];
+            fart = sw->dist;
             if (fart && fart < fmin) {
                 fmin = fart;
                 min_index = index;
@@ -1794,16 +1772,16 @@ unsigned char ccEnemy::selectTarget(int lttype)
         min = 0x7FFF;
         min_index = -1;
         for (index = 0; index < pcnum; index++) {
-            s0 = &sw->list[index];
-            if (s0->dist) {
+            sw = &s0->list[index];
+            if (sw->dist) {
                 switch (lttype) {
                 case 0:
                     break;
                 case 1:
-                    art = s0->hp;
+                    art = sw->hp;
                     break;
                 case 2:
-                    art = s0->level;
+                    art = sw->level;
                     break;
                 }
                 if (art < min) {
@@ -1828,7 +1806,7 @@ unsigned char ccEnemy::selectTarget(int lttype)
         }
         targetPtr = tt;
     }
-    ccSys->spadAdrs = (unsigned int)sw;
+    ccSys->spadAdrs = (unsigned int)s0;
     if (targetFlag) {
         checkEnemy();
         return 1;

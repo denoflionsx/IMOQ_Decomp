@@ -941,7 +941,7 @@ int MailList_control::ResWindow_Control(ccMailData* mail)
                 ResMode = 13;
                 return ResNo;
             }
-            if (ResNo == 2) {
+            else if (ResNo == 2) {
                 ResMode = 15;
                 lock = 1;
                 return 4;
@@ -1024,11 +1024,13 @@ int MailList_control::ResWindow_Control(ccMailData* mail)
             if (checkNo == 1) {
                 if (ResNo == 0) {
                     PreviewRes(&mail->oneRes, checkNo);
-                    saveData->SetMailStatus(mail->NO, 5);
+                    A_Point = mail->NO;
+                    saveData->SetMailStatus(A_Point, 5);
                 }
                 if (ResNo == 1) {
                     PreviewRes(&mail->twoRes, checkNo);
-                    saveData->SetMailStatus(mail->NO, 6);
+                    A_Point = mail->NO;
+                    saveData->SetMailStatus(A_Point, 6);
                 }
                 if (ResNo == 0) {
                     PreviewRes(&mail->oneRes, checkNo);
