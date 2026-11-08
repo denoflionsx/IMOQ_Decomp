@@ -188,7 +188,23 @@ void ccBoss08_b::ChangeNextPattern()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", SetPatternMode__10ccBoss08_bFi);
+void ccBoss08_b::SetPatternMode(int m)
+{
+    int* tbl;
+
+    tbl = 0;
+    switch (m) {
+    case 0:
+        tbl = boss08BNormalActTbl;
+        break;
+    case 1:
+        tbl = boss08BSuperActTbl;
+        break;
+    }
+    SetPatternTbl(tbl);
+    m_patMode = m;
+    patIndex = ExecPatternIndex(tbl, 0);
+}
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", ExecPatternIndex__10ccBoss08_bFPii);
 
@@ -199,7 +215,22 @@ void ccBoss08_b::ChangeAction(short n, short forbid, int af)
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", PreDrawAnm__10ccBoss08_bFv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", IsValidArea__10ccBoss08_bFPf);
+int ccBoss08_b::IsValidArea(float* _posP)
+{
+    float left;
+    float right;
+    float top;
+    float bottom;
+
+    left = centerPosP[0] - 2500.0f;
+    right = 2500.0f + centerPosP[0];
+    top = centerPosP[1] - 2500.0f;
+    bottom = 2500.0f + centerPosP[1];
+    if (left <= _posP[0] && right >= _posP[0] && top <= _posP[1] && bottom >= _posP[1]) {
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnMagicCamera__10ccBoss08_bFPfPfPfi);
 
@@ -232,7 +263,22 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", _EntryElement__10ccBoss08_b
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", _DrawElement__10ccBoss08_bFv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", _InitElement__10ccBoss08_bFv);
+// Gives every body element the boss's current animation and clears it.
+void ccBoss08_b::_InitElement()
+{
+    BODYELEMENT_T* tbl;
+    int i;
+    ccAnm* a;
+
+    tbl = m_elementTbl;
+    for (i = 0; i < 16; i++) {
+        a = &tbl->anm;
+        a->SetAnm(anm->anmChunk, 0);
+        a->AnimateForward();
+        tbl->status = 0;
+        tbl++;
+    }
+}
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_b", lit2101_6AB7A0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_b", lit2102_6AB7B0);
@@ -247,7 +293,11 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", EntryRoot__10ccBoss08_bFv);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", __ct__12ccBoss08RootFv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", __dt__12ccBoss08RootFv);
+ccBoss08Root::~ccBoss08Root()
+{
+    delete anm;
+    anm = 0;
+}
 
 void ccBoss08Root::Order(int order)
 {
