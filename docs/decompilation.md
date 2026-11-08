@@ -208,6 +208,10 @@ fields in the C SDK view. Its coordinates use 16 subpixels per pixel, with an
 eight-subpixel half-field adjustment. Keeping the Y subpixel conversion before
 the branch preserves the retail allocation and packing order, as the permuter
 showed. The SDK entry point returns `void`; both header views declare it that way.
+`_printf_r` forwards its explicit reentrancy pointer to `_vfprintf_r`. The plain
+`printf` wrapper first stores `_impure_ptr` in stdout's `_data` at `0x54`, then
+calls `vfprintf`. The stream record in `newlib_reent.h` follows the same newlib
+1.9 layout as the reentrancy prefix.
 `fprintf` uses EE's single-float EABI `va_list`, a pointer into the saved GPR
 arguments. `ee_stdarg.h` restores the compiler builtins used by
 [GCC's MIPS variadic interface](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/ginclude/va-mips.h).

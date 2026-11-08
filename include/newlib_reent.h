@@ -3,6 +3,36 @@
 
 struct __sFILE;
 struct _Bigint;
+struct _reent;
+
+struct __sbuf {
+    unsigned char* _base;
+    int _size;
+};
+
+struct __sFILE {
+    /* 0x00 */ unsigned char* _p;
+    /* 0x04 */ int _r;
+    /* 0x08 */ int _w;
+    /* 0x0C */ short _flags;
+    /* 0x0E */ short _file;
+    /* 0x10 */ struct __sbuf _bf;
+    /* 0x18 */ int _lbfsize;
+    /* 0x1C */ void* _cookie;
+    /* 0x20 */ int (*_read)(void* cookie, char* buf, int n);
+    /* 0x24 */ int (*_write)(void* cookie, const char* buf, int n);
+    /* 0x28 */ long (*_seek)(void* cookie, long offset, int whence);
+    /* 0x2C */ int (*_close)(void* cookie);
+    /* 0x30 */ struct __sbuf _ub;
+    /* 0x38 */ unsigned char* _up;
+    /* 0x3C */ int _ur;
+    /* 0x40 */ unsigned char _ubuf[3];
+    /* 0x43 */ unsigned char _nbuf[1];
+    /* 0x44 */ struct __sbuf _lb;
+    /* 0x4C */ int _blksize;
+    /* 0x50 */ int _offset;
+    /* 0x54 */ struct _reent* _data;
+}; /* size 0x58 */
 
 struct tm {
     int tm_sec;
