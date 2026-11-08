@@ -1643,7 +1643,7 @@ void ccEnemy::clearTarget()
 }
 
 #ifdef NON_MATCHING
-// tt, pcnum, index and sw take different saved registers.
+// tt and one other pointer take swapped saved registers (/).
 // Chooses a player target. lttype 0 picks the nearest player in view range,
 // 1 the lowest HP and 2 the lowest level. Charm and confusion override it.
 unsigned char ccEnemy::selectTarget(int lttype)
@@ -1679,9 +1679,10 @@ unsigned char ccEnemy::selectTarget(int lttype)
     signed short min;
     signed short art;
 
+    tt = cmndPcRoot;
     pcnum = 0;
     alivenum = 0;
-    for (tt = cmndPcRoot; tt; tt = tt->cmndLink) {
+    for (; tt; tt = tt->cmndLink) {
         tcon = &tt->condition;
         if (!tcon->dead) {
             alivenum++;
