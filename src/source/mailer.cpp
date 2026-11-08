@@ -261,13 +261,13 @@ MailList_control::~MailList_control()
     delete resmask;
 }
 
-#ifdef NON_MATCHING
 void MailList_control::SetBack(ccStream* ccsc, ccLayer* layer, ccMask* mask1)
 {
     mask = mask1;
     kanjiLayer = layer;
-    SetViewFrame(kanjiLayer, laysize.x, laysize.y, laysize.wid, laysize.hi, 0.85714287f);
-    MailnumKanji->layer = kanjiLayer;
+    // The explicit this-> sets MWCC's float-argument order for the SetFrame call.
+    this->SetViewFrameAx(kanjiLayer, laysize.x, laysize.y, laysize.wid, laysize.hi, 1.0f, 0.85714287f);
+    SetLayer(MailnumKanji, kanjiLayer);
     MailnumKanji->SetColor(7);
     MailviewList = "ANM_xddphot0";
     Mailview = new ccAnm;
@@ -275,9 +275,6 @@ void MailList_control::SetBack(ccStream* ccsc, ccLayer* layer, ccMask* mask1)
     Mailview->AnimateForward();
     Tempstream = ccsc;
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/mailer", SetBack__16MailList_controlFP8ccStreamP7ccLayerP6ccMask);
-#endif
 
 void MailList_control::DrawBack()
 {

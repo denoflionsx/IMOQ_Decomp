@@ -123,6 +123,11 @@ public:
     {
         l->SetFrame(x, y, w, h, w / 2.0f, h / 2.0f, 1.0f, ay);
     }
+    // As SetViewFrame, with horizontal aspect ax as well. The name is ours.
+    void SetViewFrameAx(ccLayer* l, float x, float y, float w, float h, float ax, float ay)
+    {
+        l->SetFrame(x, y, w, h, w / 2.0f, h / 2.0f, ax, ay);
+    }
 }; /* size 0x18C */
 typedef char check_size_MailList_control[sizeof(MailList_control) == 0x18C ? 1 : -1];
 
