@@ -7,6 +7,9 @@
 #include "math.h"
 #include "source/gamectrl.h"
 #include "source/party.h"
+#include "system/libccs.h"
+#include "source/world_man.h"
+#include "source/area.h"
 #include "source/player.h"
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
@@ -16,6 +19,8 @@ inline void CopyPosOf(float* d, ccChar* c)
 {
     sceVu0CopyVector(d, c->pos);
 }
+
+class ccDummyPosChunk;
 
 extern ccParticleGeneratorParam CoreGenerator[];
 extern ccParticleForceFieldParam CoreGeneratorForceField[];
@@ -31,7 +36,57 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyviaCore", lit1149_6ABE50);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyviaCore", lit1150_6ABE58);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyviaCore", lit1151_6ABE60);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", InitData__9kyviaCoreFv);
+void kyviaCore::InitData()
+{
+    int no;
+
+    KyviaExFlg = 0;
+    StFlg = 1;
+    Alpha = 0.0f;
+    endFlg = 1;
+    NO = 0;
+    time = 0.0f;
+    timeCount = 0.005f;
+    timeFlg = 1.0f;
+    timeMode = 1;
+    NowGomoraNum = -1;
+    Gomorahold = 0;
+    CoreState = 0;
+    GomoraMeter = 0;
+    GomoraLock = 1;
+    ThinkProccess = 0;
+    ImgFlg = 0;
+    AFcou = 0;
+    AFtiming = 10;
+    NowDmgtime = 0;
+    DmgCount = 0;
+    DmgWait = 1000;
+    Dmgtime = 5400;
+    AtkMeter = 30;
+    ThinkLock = 0;
+    FadeFlg = 1;
+    GomoraMode = 0;
+    DeadFlg = 0;
+    GsCount = 0;
+    GsRimit = 30;
+    GomoraCount = 0;
+    GcuntRimit = 60;
+    Aura = 0;
+    Aura2 = 0;
+    DeadCount = 0;
+    Myattribute = 0;
+    kAtkFlg = 0;
+    kDmgFlg = 0;
+    ConeVoiceCou = 0;
+    for (no = 0; no < 5; no++) {
+        GomoraFlg[no] = 0;
+    }
+    ZERO_VECTOR(SpVec1);
+    ZERO_VECTOR(SpVec2);
+    ZERO_VECTOR(SpVec3);
+    ZERO_VECTOR(SpVec4);
+}
+
 void kyviaCore::ResetData()
 {
     int no;
@@ -139,7 +194,45 @@ void kyviaCore::StartInit()
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", ActionStart__9kyviaCoreFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", ActionStart_K__9kyviaCoreFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", KyviaExModeOn__9kyviaCoreFv);
+// Switches to the final form at the DMY_marker01 position and converts every slave.
+void kyviaCore::KyviaExModeOn()
+{
+    float OffSetPos[4];
+    float dummypos[4];
+    ccDummyPosChunk* dmy;
+    int i;
+    kyviaGomora* slv;
+    int sn;
+
+    KyviaExFlg = 1;
+    CoreState = 10;
+    Alpha = 1.0f;
+    OffDraw();
+    ZERO_VECTOR(pos);
+    ZERO_VECTOR(OffSetPos);
+    ZERO_VECTOR(dummypos);
+    OffSetPos[1] = -700.0f;
+    OffSetPos[2] = 900.0f;
+    dmy = (ccDummyPosChunk*)worldman->eventmap->ccs->GetChunkAdrsF("DMY_marker01", 0);
+    sceVu0AddVector(dummypos, dummypos, OffSetPos);
+    sceVu0CopyVector(pos, dummypos);
+    ZERO_VECTOR(dirc);
+    ChangeAction(0, 1, 4);
+    GomoraKpos[0] = 190.0f;
+    GomoraKpos[1] = -2154.0f;
+    GomoraKpos[2] = 950.0f;
+    GomoraKpos[3] = 1.0f;
+    for (i = 0; i < 4; i++) {
+        if (slaveNum[i]) {
+            slv = (kyviaGomora*)slaveCtrl[i];
+            for (sn = 0; sn < slaveNum[i]; sn++) {
+                slv->KyviaExModeOn_G();
+                slv++;
+            }
+        }
+    }
+}
+
 void kyviaCore::CoreVoice(int Mode)
 {
     ConeVoiceCou++;
