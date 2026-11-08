@@ -29,7 +29,10 @@ PATCHER = 'tools/buildtools/elf_patcher.py'
 CONTEXT = 'tools/buildtools/mwcc_context.cpp'
 BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -str readonly -Iinclude'
 DEFAULT_FLAGS = '-O2,p -inline auto'
-GCC_FLAGS = {'sdk/__errno': '-O2 -G0', 'sdk/sceGifPkInit': '-O2 -G0', 'sdk/sceGifPkReset': '-O2 -G0'}
+GCC_FLAGS = {
+    'sdk/__errno': '-O2 -G0', 'sdk/sceGifPkInit': '-O2 -G0',
+    'sdk/sceGifPkReset': '-O2 -G0', 'sdk/acosf': '-O2 -G0',
+}
 FILE_FLAGS = {
     'source/mwUtils_PS2': '-O2', 'system/main': '-O2',
     'source/MediaTbl': '-O2', 'source/NameCodeTbl': '-O2',
@@ -487,7 +490,7 @@ def configure(noclean, objdiff, nonmatching=()):
         compile_command = (f'$python -m tools.buildtools.mwcc --compiler {COMPILER} --wibo {WIBO} '
                            f'$context $assembly $names --source $in --output $out --raw $raw -- {BASE_FLAGS} $flags $link_command')
         ninja.rule('mwcc', compile_command, description='MWCC $in', depfile='$out.d', deps='gcc')
-        gcc_command = (f'$python -m tools.buildtools.ee_gcc --compiler {GCC} --cpp {GCC_CPP} --wibo {WIBO} '
+        gcc_command = (f'$python -m tools.buildtools.ee_gcc --compiler {GCC} --cpp {GCC_CPP} '
                        '--source $in --output $out --raw $raw -- $flags $link_command')
         ninja.rule('ee_gcc', gcc_command, description='EE GCC $in', depfile='$out.d', deps='gcc')
         ninja.rule('mwld', f'$python -m tools.buildtools.mwld --linker {LINKER} --wibo {WIBO} '

@@ -119,11 +119,15 @@ data ownership or resolve cross-image imports. Overlapping addresses alone do
 not establish an overlay-to-overlay dependency.
 
 Complete C units listed in `configure.py`'s `GCC_FLAGS` use the pinned EE GCC
-2.9-ee-991111 preprocessor and frontend, followed by the existing GNU assembler.
+2.96-ee-001003-1 Linux preprocessor and frontend, followed by the existing GNU assembler.
 `__errno` matches with `-O2 -G0`; MWCC retains a different address register even
 when instruction scheduling recovers its delay slot. This match does not establish
-the historical compiler version for other SDK units. Partial units continue to
-use MWCC and unmodified mwccgap.
+the historical compiler version for other SDK units. GCC 2.96 also retains
+the stack-frame tail call in `acosf`; the tested 2.9 frontend emits a normal call.
+The frontend requires its input before `-o`. Partial units continue to use MWCC
+and unmodified mwccgap.
+Link copies omit GCC's empty `.mdebug.eabi64` marker; MWLD otherwise reports
+its section symbol as referenced but unwritten.
 
 ## Metrowerks compatibility
 
