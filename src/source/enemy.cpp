@@ -806,7 +806,92 @@ ccChar* ccEnemy::selectSkillTarget(int sid, ccSkillParam* spp)
     return ret;
 }
 
+#ifdef NON_MATCHING
+// The weighted pick jumps to the chosen entry with bc1f/b instead of bc1t.
+// Picks the next attack. Charm and confusion force the basic attack; an interrupt
+// skill takes priority; otherwise the choice is weighted by percentage.
+unsigned char ccEnemy::selectAttack()
+{
+    ccEnemySkill* lst;
+    int i;
+    int lsnum;
+    float lper;
+    float lsp[6];
+    float lpt;
+    int lsi;
+
+    if (mycon->paralysis || mycon->sleep) {
+        return 0;
+    }
+    lsnum = checkSkillList();
+    if (mycon->charm || mycon->confusion) {
+        lst = &skillList[0];
+        if (lst->atkFlag) {
+            skillId = -1;
+            skillParam = lst->skiParam;
+            skillTarget = targetPtr;
+            atkNum = anmNum = lst->atkId;
+        }
+        else {
+            return 0;
+        }
+        return 1;
+    }
+    if (!lsnum) {
+        return 0;
+    }
+    for (i = 0; i < skillNum; i++) {
+        lst = &skillList[i];
+        if (lst->intFlag && lst->atkFlag) {
+            skillId = lst->skiId;
+            skillParam = lst->skiParam;
+            skillTarget = lst->skiTarget;
+            atkNum = anmNum = lst->atkId;
+            return 1;
+        }
+    }
+    lpt = 0.0f;
+    for (i = 0; i < skillNum; i++) {
+        lst = &skillList[i];
+        if (lst->atkFlag) {
+            lpt += lst->percentage;
+        }
+    }
+    for (i = 0; i < skillNum; i++) {
+        lst = &skillList[i];
+        if (lst->atkFlag) {
+            lsp[i] = lst->percentage / lpt;
+        }
+        else {
+            lsp[i] = 0.0f;
+        }
+    }
+    lper = 0.5f + ccRandF(0.5f);
+    lpt = 0.0f;
+    for (lsi = 0; lsi < skillNum; lsi++) {
+        if (lsp[lsi]) {
+            lpt += lsp[lsi];
+            if (lper < lpt) {
+                goto found;
+            }
+        }
+    }
+    return 0;
+found:
+    lst = &skillList[lsi];
+    if (lst->atkFlag) {
+        skillId = lst->skiId;
+        skillParam = lst->skiParam;
+        skillTarget = lst->skiTarget;
+        atkNum = anmNum = lst->atkId;
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", selectAttack__7ccEnemyFv);
+#endif
+
 void ccEnemy::setInterval()
 {
     atkDellay = tParam->attackDelay + ccCheckActiveEnemy() * 8;
