@@ -191,6 +191,8 @@ public:
 typedef char check_size_ccBoss04[sizeof(ccBoss04) == 0x29580 ? 1 : -1];
 
 void ccSeOnNote(int code, char note);
+ccEffect* effSkillStart(ccChar* ch, int id, int p0, int p1);
+void ccItemSkillCompel(ccChar* cp, ccChar* tp, int id, int anm);
 void ccBossEffWaveShockCreate(float* pos, float* dirc, float scale);
 void ccBossEffMagicSquareCreate(float* pos, int type);
 int ccBossEffRockTowerCreate(float* pos, int n);
@@ -1046,7 +1048,67 @@ void ccBoss04::OnThinkDead()
     }
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit2048_5EBEF0);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkSkill__8ccBoss04Fv);
+void ccBoss04::OnThinkSkill()
+{
+    float vp[4];
+    float d[4];
+    float offset[4];
+    float h;
+
+    ccSetDirc(&dirc[2], targetDirc, 0x100);
+    switch (actProccess) {
+    case 0:
+        targetChar = SelectTarget(0, 999999.0f);
+        if (!ccCheckTarget(targetChar)) {
+            ExecPattern(2, -1, 0, 0);
+            break;
+        }
+        h = 200.0f;
+        sceVu0CopyVector(vp, targetPos);
+        vp[2] = h;
+        ClearVector(d);
+        d[2] = targetDirc;
+        ClearVector(offset);
+        offset[0] = 1000.0f;
+        OnMagicCamera(vp, d, offset, 3);
+        {
+            int tbl[3] = { 0x9D, 0x9E, 0xA0 };
+
+            m_skillID = tbl[abs(ccRand() % 3)];
+        }
+        m_effStart = effSkillStart(this, m_skillID, 0, 0);
+        EraseCmndTarget();
+        LockPlayer(1);
+        actProccess++;
+        break;
+    case 1:
+        if (m_effStart && m_effStart->endFlag) {
+            m_effStart = 0;
+        }
+        if (actCount++ >= 30 && !m_effStart) {
+            EntryCmndTarget();
+            ccItemSkillCompel(this, targetChar, m_skillID, 0);
+            EraseCmndTarget();
+            actCount = 0;
+            actProccess++;
+        }
+        break;
+    case 2:
+        if (actCount++ == 50) {
+            actCount = 0;
+            actProccess++;
+        }
+        break;
+    case 3:
+        if (actCount++ == 15) {
+            UnlockPlayer();
+            EntryCmndTarget();
+            changeCamera(2);
+            ChangeNextPattern();
+        }
+        break;
+    }
+}
+
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit2081_5EBF00);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkMagic__8ccBoss04Fv);
