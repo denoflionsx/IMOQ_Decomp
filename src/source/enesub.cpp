@@ -72,6 +72,7 @@ public:
     /* 0x5C */ ccPrimPacket packetL;
     /* 0x70 */ ccEnemyWeapon* next;
 
+    void init(int stype);
     void initCell(ccEnemyCell* c);
     void initCellColorHSV(ccEnemyCell* c);
 }; /* size 0x74 */
@@ -114,7 +115,21 @@ inline void SetCoordPos(ccCoord* c, float* pos)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", hsv2rgb__FUi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ccFractionalRgba__FUiUif);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ccFractionalHsv__FUiff);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", eneSplineB__FPfPfPfPfPff);
+// Cubic Bezier through p0..p3 at t.
+void eneSplineB(float* dp, float* p0, float* p1, float* p2, float* p3, float t)
+{
+    float T = 1.0f - t;
+    float b0 = T * (T * T);
+    float b1 = t * (3.0f * T * T);
+    float b2 = t * (3.0f * T * t);
+    float b3 = t * (t * t);
+
+    dp[0] = p0[0] * b0 + p1[0] * b1 + p2[0] * b2 + p3[0] * b3;
+    dp[1] = p0[1] * b0 + p1[1] * b1 + p2[1] * b2 + p3[1] * b3;
+    dp[2] = p0[2] * b0 + p1[2] * b1 + p2[2] * b2 + p3[2] * b3;
+    dp[3] = 1.0f;
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", eneSplineH__FPfPfPfPfPfff);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", makePacket__12ccPrimPacketF5cczQW5cczQW5cczQW5cczQWi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", sendPacket__12ccPrimPacketFi);
@@ -143,7 +158,20 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", create__13ccPrimRadiateFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", createPlate__13ccPrimRadiateFPA4_f);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", createRing__13ccPrimRadiateFPA4_f);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", disp__13ccPrimRadiateFP10ccPrimPart);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", main__13ccPrimRadiateFv);
+void ccPrimRadiate::main()
+{
+    if (radFlag) {
+        ctrl();
+        create();
+        if (part) {
+            disp(part);
+        }
+        if (partC) {
+            disp(partC);
+        }
+    }
+}
+
 void ccPrimRadiate::ctrl()
 {
 }
@@ -181,7 +209,28 @@ float ccPiLimit(float rot)
     return rot;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", lwmat2lmat__FPA4_fi);
+void lwmat2lmat(float (*lmat)[4], int type)
+{
+    float ltrans[4];
+    float lrot[4];
+    float umat[4][4];
+
+    sceVu0CopyVector(ltrans, lmat[3]);
+    switch (type) {
+    case 0:
+        lrot[0] = 1.5707964f;
+        lrot[1] = 1.5707964f;
+        lrot[2] = 0.0f;
+        lrot[3] = 1.0f;
+        sceVu0UnitMatrix(umat);
+        sceVu0RotMatrix(umat, umat, lrot);
+        sceVu0MulMatrix(lmat, lmat, umat);
+        break;
+    case 1:
+        break;
+    }
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ccSetMat2Rot__FPA4_fPf);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", mov2rot__FPfPfPf);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", init__13ccEnemyBrPartFPA4_fP14ccEnemyBrParam);
@@ -205,7 +254,21 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ctrl__11ccGimBoxRadFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ctrl__16ccEnemyWeaponRadFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", __ct__13ccEnemyWeaponFP13ccEnemyWpInfoP10ccEntryObj);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", __dt__13ccEnemyWeaponFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", init__13ccEnemyWeaponFi);
+void ccEnemyWeapon::init(int stype)
+{
+    int i;
+
+    attr = stype;
+    flashFlag = 0;
+    flashType = 0;
+    flashLife = 0;
+    for (i = 0; i < cellNum; i++) {
+        initCell(&cell[i]);
+    }
+    cellActive = 0;
+    head = tail = 0;
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", setEdgeRate__13ccEnemyWeaponFv);
 void ccEnemyWeapon::initCell(ccEnemyCell* c)
 {
