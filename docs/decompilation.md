@@ -178,9 +178,9 @@ overwritten value is never used by the surrounding C code.
 and `longlong.h`. Their notices are retained in the source, with the GPL text in
 `licenses/GPL-2.0.txt`; that adapted source is subject to its own notices.
 `srand` and `rand` confirm newlib's 64-bit `_new._reent._rand_next` at `0xA8`.
-The prefix in `newlib_reent.h` follows the
+The record in `newlib_reent.h` follows the
 [newlib 1.9 layout](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/include/sys/reent.h),
-through that field; it does not model the rest of the reentrancy object.
+including its compatibility storage and stream glue.
 Retail `__unpack_f` flushes exponent-zero inputs to `CLASS_ZERO`, including
 nonzero subnormal fractions. Every nonzero exponent follows the normal-number
 path; the fraction gains seven guard bits and an implicit one at bit 30.
@@ -243,6 +243,11 @@ progress credit. The semaphore initializer's store order and `_setup`'s native
 register sequence remain unresolved. The syscall gates use actual register-bound
 inline assembly, while `_setup` keeps the table indexing in C. Future integration
 must preserve the handwritten boundaries and relocatable syscall-handler pointer.
+
+`_fwalk` confirms `__sglue` at `0x1D8` and the `0x58` stream stride.
+`newlib_reent.h` now includes the compatibility allocator union, atexit table,
+signal table, and initial streams from newlib 1.9. Its `0x2F0` full-state size
+agrees with the retail `impure_data` symbol.
 
 ## Native startup assembly
 

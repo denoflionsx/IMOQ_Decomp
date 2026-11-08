@@ -210,7 +210,7 @@ segments:
   - [0x30e40, asm, sdk/_free_r]
   - [0x312a8, c, sdk/_fstat_r]
   - [0x31308, asm, sdk/__sfvwrite]
-  - [0x316e8, asm, sdk/_fwalk]
+  - [0x316e8, c, sdk/_fwalk]
   - [0x31780, asm, sdk/_setlocale_r]
   - [0x31868, c, sdk/_lseek_r]
   - [0x318c8, asm, sdk/__smakebuf]
