@@ -229,10 +229,10 @@ saved DMA environment at offset `0x4C`, confirmed by both callbacks and the IPU
 register saves. The callbacks have no defined return value even though the public
 callback type returns `int`; the [IPU entry points return `void`](https://github.com/ethteck/kh1/blob/0df3b6586d2d0b4dab39d1eb7e9859c464934e19/include/sdk/ee/libipu.h#L476).
 
-`__fixsfdi` and `__fixunsdfdi` use the GCC 2.9 assembler with the GCC 2.96
-compiler through `GCC_AS_VERSIONS`. This preserves the software floating-point
+`__fixsfdi`, `__fixunsdfdi`, and `__fixunssfdi` use the GCC 2.9 assembler with
+the GCC 2.96 compiler through `GCC_AS_VERSIONS`. This preserves the software floating-point
 helper calls' delay slots. For `__fixunsdfdi`, the GCC 2.96 assembler also matches
-when given `-g`; the selected profile uses the older assembler without debug flags.
+when given `-g`; its selected profile uses the older assembler without debug flags.
 
 m2c's signed-shift folding assumes 32 bits: `dsll32` followed by `bltz` can fail
 with a negative shift count. Skipping that fold for an analysis invocation avoids

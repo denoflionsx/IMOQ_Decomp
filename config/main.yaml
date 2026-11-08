@@ -170,7 +170,7 @@ segments:
   - [0x296d0, c, sdk/__floatdidf]
   - [0x29778, c, sdk/__floatdisf]
   - [0x29860, c, sdk/__fixunsdfdi]
-  - [0x29978, asm, sdk/__fixunssfdi]
+  - [0x29978, c, sdk/__fixunssfdi]
   - [0x29aa0, c, sdk/__fixsfdi]
   - [0x29ae8, c, sdk/__pack_f]
   - [0x29bb8, c, sdk/__unpack_f]
