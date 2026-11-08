@@ -100,6 +100,9 @@ public:
     void initEnemy(ccEntry* ent);
     void defaultThink();
     unsigned char selectAttack();
+    void setInterval();
+    unsigned char selectTarget(int lttype);
+    unsigned char selectTarget();
 #ifdef CCENEMY_INIT_SKILL_LIST
     // Provisional header boundary: extra declarations change MWCC literal ordering.
     void initSkillList();

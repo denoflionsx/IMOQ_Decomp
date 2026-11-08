@@ -49,6 +49,11 @@ public:
     int CompDungeon();
     void SetInBattle(int n);
 
+    void SetInBattleDist(float distance)
+    {
+        inBattleDist = distance;
+    }
+
     int GetArea()
     {
         return area;
