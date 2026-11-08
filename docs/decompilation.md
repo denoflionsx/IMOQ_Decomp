@@ -342,6 +342,11 @@ fold to the same immediates. A same-TU caller compiled earlier with copy propaga
 on can substitute the literal before the callee is compiled. `ccThCamera`'s draft did
 that until its `opt_propagation off` region was restored.
 
+An inline helper nested inside another inlined function keeps its own arithmetic.
+`ccDrawEnv::SetLightColor` compiles the same with `ccSpadAlloc(sizeof(S))` or a direct
+`spadAdrs` bump. Inlined into `InitCCSys`, though, only `ccSpadAlloc` reproduces
+retail's run-time `(0x30 + 0xF) & ~0xF`.
+
 Changed literal order can also change hazard NOPs and function size: debugger-only
 flag changes recover `moveELG`'s two missing NOPs. Such output is diagnostic and
 does not count as a source match.

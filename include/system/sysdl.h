@@ -19,6 +19,13 @@ public:
     /* 0x08 */ ccDrawPacketTag* workTop;
     /* 0x0C */ ccDrawPacketTag* workEnd;
 
+    ccDrawPacket()
+    {
+    }
+    ccDrawPacket(int size)
+    {
+        Init(size);
+    }
     void Init(int size);
     static void UnifyFreeWorkAll();
     ccDrawPacketTag* GetFreeWork(int size, ccDrawPacketTag*& grpRoot);
