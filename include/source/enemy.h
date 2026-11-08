@@ -120,6 +120,11 @@ public:
     void actSlide(float tMd, float pMd, float tSpd, float pSpd, float pRed);
 #endif
 #ifdef ENEMY_CPP
+    unsigned char checkSkillTarget();
+    void checkCrisisRate();
+    void startSkill();
+    void affectSkill();
+    unsigned char checkSkillRange(ccChar* ch, float range);
     unsigned char affectEnemy();
     void routineEnemy();
     void entryDrainEnemy();
