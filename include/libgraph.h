@@ -446,7 +446,7 @@ int (*sceGsSyncVCallback(int (*func)(int)))(int);
 int sceGsSyncPath(int mode, unsigned short timeout);
 void sceGsResetPath(void);
 void sceGsResetGraph(short mode, short inter, short omode, short ffmode);
-int sceGsSetDefDBuff(sceGsDBuff* dp, short psm, short w, short h, short ztest, short zpsm, short clear);
+void sceGsSetDefDBuff(sceGsDBuff* dp, short psm, short w, short h, short ztest, short zpsm, short clear);
 int sceGsSwapDBuff(sceGsDBuff* db, int id);
 void sceGsSetHalfOffset(sceGsDrawEnv1* draw, short centerx, short centery, short halfoff);
 #ifdef __cplusplus
