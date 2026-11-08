@@ -87,6 +87,16 @@ public:
 }; /* size 0x24 */
 typedef char check_size_ICONPOS[sizeof(ICONPOS) == 0x24 ? 1 : -1];
 
+// The town map window origin on screen. The names are ours.
+static const float mapX = 340.0f;
+static const float mapY = 36.0f;
+
+// The player marker's x position on the map, in screen pixels.
+static inline int IconX(float x)
+{
+    return (int)(68.0f + (mapX + x));
+}
+
 inline void* GetSubst(ccAnm* anm, char* name)
 {
     return anm->GetSubstAdrsF(name, 0);
@@ -334,9 +344,6 @@ void ROOTTOWN02::DrawFloor()
     floorTexGrp->MakePacketLoadData(ccLayer::active);
 }
 
-#ifdef NON_MATCHING
-// Derived from ROOTTOWN04::DrawMap: the frame is 0x30 bytes larger and several
-// coordinate expressions are evaluated in a different order.
 void ROOTTOWN02::DrawMap()
 {
     int bx1;
@@ -405,12 +412,12 @@ void ROOTTOWN02::DrawMap()
     map[2]->SetTexPos(0, 0, 1);
     SetScale(map[2], 16.0f, 16.0f);
     SetTexSize(map[2], 16, 16);
-    map[2]->SetPos(68.0f + (340.0f + x), 116.0f + y - 14.0f);
+    map[2]->SetPos(68.0f + (mapX + x), 116.0f + y - 14.0f);
     map[2]->rot = direc[2];
     map[2]->SetCenter(-8.0f, -10.0f);
     map[2]->SetAlpha(alpha);
     map[2]->MakePacketS(0, 1);
-    px = (int)(68.0f + (340.0f + x));
+    px = IconX(x);
     py = (int)(116.0f + y - 14.0f);
     map[1]->SetCenter(0.0f, 0.0f);
     for (i = 0; i < sizeof(RT02ICONPOS) / sizeof(ICONPOS); i++) {
@@ -419,14 +426,14 @@ void ROOTTOWN02::DrawMap()
             SetTexSize(map[1], 54, 59);
             SetScale(map[1], 54.0f, 59.0f);
             if (RT02ICONPOS[i].x > mapw / 2) {
-                map[1]->SetPos(340.0f + RT02ICONPOS[i].x, 36.0f + RT02ICONPOS[i].y - cy - addy - 59.0f);
-                RT02ICONPOS[i].tmpx = (int)(340.0f + RT02ICONPOS[i].x);
-                RT02ICONPOS[i].tmpy = (int)(36.0f + RT02ICONPOS[i].y - cy - addy - 59.0f);
+                map[1]->SetPos(mapX + RT02ICONPOS[i].x, mapY + RT02ICONPOS[i].y - cy - addy - 59.0f);
+                RT02ICONPOS[i].tmpx = (int)(mapX + RT02ICONPOS[i].x);
+                RT02ICONPOS[i].tmpy = (int)(mapY + RT02ICONPOS[i].y - cy - addy - 59.0f);
             }
             else {
-                map[1]->SetPos(6.0f + (340.0f + RT02ICONPOS[i].x) - 54.0f, 36.0f + RT02ICONPOS[i].y - cy - addy - 59.0f);
-                RT02ICONPOS[i].tmpx = (int)(6.0f + (340.0f + RT02ICONPOS[i].x) - 54.0f);
-                RT02ICONPOS[i].tmpy = (int)(36.0f + RT02ICONPOS[i].y - cy - addy);
+                map[1]->SetPos(6.0f + (mapX + RT02ICONPOS[i].x) - 54.0f, mapY + RT02ICONPOS[i].y - cy - addy - 59.0f);
+                RT02ICONPOS[i].tmpx = (int)(6.0f + (mapX + RT02ICONPOS[i].x) - 54.0f);
+                RT02ICONPOS[i].tmpy = (int)(mapY + RT02ICONPOS[i].y - cy - addy - 59.0f);
                 map[1]->ctrl |= 0x20;
             }
             bx1 = RT02ICONPOS[i].tmpx;
@@ -451,20 +458,14 @@ void ROOTTOWN02::DrawMap()
             SetScale(map[1], 25.0f, 24.0f);
             SetTexSize(map[1], 25, 24);
             if (RT02ICONPOS[i].x > mapw / 2) {
-                map[1]->SetPos(15.0f + (340.0f + RT02ICONPOS[i].x), 14.0f + (36.0f + RT02ICONPOS[i].y - cy - addy - 59.0f));
-                RT02ICONPOS[i].tmpx2 = (int)(15.0f + (340.0f + RT02ICONPOS[i].x));
-                RT02ICONPOS[i].tmpy2 = (int)(14.0f + (36.0f + RT02ICONPOS[i].y - cy - addy - 59.0f));
+                map[1]->SetPos(15.0f + (mapX + RT02ICONPOS[i].x), 14.0f + (mapY + RT02ICONPOS[i].y - cy - addy - 59.0f));
+                RT02ICONPOS[i].tmpx2 = (int)(15.0f + (mapX + RT02ICONPOS[i].x));
+                RT02ICONPOS[i].tmpy2 = (int)(14.0f + (mapY + RT02ICONPOS[i].y - cy - addy - 59.0f));
             }
             else {
-                map[1]->SetPos(6.0f + (15.0f + (340.0f + RT02ICONPOS[i].x) - 54.0f), 14.0f + (36.0f + RT02ICONPOS[i].y - cy - addy - 59.0f));
-                RT02ICONPOS[i].tmpx2 = (int)(6.0f + (15.0f + (340.0f + RT02ICONPOS[i].x) - 54.0f));
-                RT02ICONPOS[i].tmpy2 = (int)(14.0f + (36.0f + RT02ICONPOS[i].y - cy - addy - 59.0f));
-            }
-            if (bx1 <= px && bx2 >= px && by1 <= py && by2 >= py) {
-                alpha2 = 64;
-            }
-            else {
-                alpha2 = 128;
+                map[1]->SetPos(6.0f + (15.0f + (mapX + RT02ICONPOS[i].x) - 54.0f), 14.0f + (mapY + RT02ICONPOS[i].y - cy - addy - 59.0f));
+                RT02ICONPOS[i].tmpx2 = (int)(6.0f + (15.0f + (mapX + RT02ICONPOS[i].x) - 54.0f));
+                RT02ICONPOS[i].tmpy2 = (int)(14.0f + (mapY + RT02ICONPOS[i].y - cy - addy - 59.0f));
             }
             if (alpha2 == 128) {
                 map[1]->SetAlpha(RT02ICONPOS[i].alpha);
@@ -530,7 +531,7 @@ void ROOTTOWN02::DrawMap()
     SetRot(map[0], 1.5707964f);
     map[0]->SetCenter(-12.0f, -70.0f);
     coveralpha = 128;
-    if (39 <= addy) {
+    if (addy > 38) {
         coveralpha = ((cy - addy) << 7) / 10;
     }
     map[0]->SetAlpha(coveralpha);
@@ -539,11 +540,7 @@ void ROOTTOWN02::DrawMap()
     map[0]->SendPacketS();
     map[1]->SendPacketS();
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/town02", DrawMap__10ROOTTOWN02Fv);
-INCLUDE_RODATA("asm/main/nonmatchings/source/town02", r$1488);
-INCLUDE_RODATA("asm/main/nonmatchings/source/town02", init$1489);
-#endif
+
 inline void SetUVOf(ccAnm* a, float u, float v, int n)
 {
     unsigned short iu = Ftoi12(u);
