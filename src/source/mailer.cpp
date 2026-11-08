@@ -41,11 +41,6 @@ static char* STR_MAIL = "You have \0 new mail.\0No new mail.\0 new mails.\0";
 
 #include "source/namemsg.h"
 
-static inline void SetViewFrame(ccLayer* l, float x, float y, float w, float h)
-{
-    l->view->SetFrame(x, y, w, h, w / 2.0f, h / 2.0f, 1.0f, 0.85714287f);
-}
-
 static inline float GetTransparency(ccCoord* c)
 {
     if (c->flag & 1) {
@@ -184,8 +179,8 @@ MailList_control::MailList_control()
     reLaysize.y = 270.0f;
     reLaysize.wid = 224.0f;
     reLaysize.hi = 80.0f;
-    SetViewFrame(resLayer, reLaysize.x, reLaysize.y, reLaysize.wid, reLaysize.hi);
-    SetViewFrame(reskLayer, reLaysize.x, reLaysize.y, reLaysize.wid, reLaysize.hi);
+    SetViewFrame(resLayer, reLaysize.x, reLaysize.y, reLaysize.wid, reLaysize.hi, 0.85714287f);
+    SetViewFrame(reskLayer, reLaysize.x, reLaysize.y, reLaysize.wid, reLaysize.hi, 0.85714287f);
     resmask = new ccMask(300, 0);
     resmask->layer = resLayer;
     resmask->SetTex("xddesk01", "TEX_xddcurs1", 1);
@@ -271,7 +266,7 @@ void MailList_control::SetBack(ccStream* ccsc, ccLayer* layer, ccMask* mask1)
 {
     mask = mask1;
     kanjiLayer = layer;
-    SetViewFrame(kanjiLayer, laysize.x, laysize.y, laysize.wid, laysize.hi);
+    SetViewFrame(kanjiLayer, laysize.x, laysize.y, laysize.wid, laysize.hi, 0.85714287f);
     MailnumKanji->layer = kanjiLayer;
     MailnumKanji->SetColor(7);
     MailviewList = "ANM_xddphot0";
@@ -769,7 +764,6 @@ void MailList_control::PreviewMail(ccMailData* mail)
     }
 }
 
-#ifdef NON_MATCHING
 void MailList_control::ReplyMail(ccMailData* mail)
 {
     switch (preMode) {
@@ -777,41 +771,40 @@ void MailList_control::ReplyMail(ccMailData* mail)
         preMode = 6;
         SetMailData(mail);
         alpha = 0;
-        SetViewFrame(resLayer, reLaysize.x, reLaysize.y, reLaysize.wid, reLaysize.hi);
+        SetViewFrame(resLayer, reLaysize.x, reLaysize.y, reLaysize.wid, reLaysize.hi, 0.85714287f);
     case 6:
         SubReplyMail(mail);
         break;
     case 7:
-        if (Redel != 1) {
-            Redel = 1;
-            break;
-        }
-        if (lock != 1) {
-            if ((ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1) {
-                SetPhot();
-                pushflg = 0;
-                pushcnt = 0;
-            }
-            else {
-                if (alpha == 0) {
-                    ccSeOn(15);
-                }
-                alpha += 5;
-                if (alpha >= 128) {
-                    alpha = 128;
-                }
-                SetA(InfoKanji, alpha);
-                InfoWindowEnd();
+        if (preMode == 7) {
+            if (Redel != 1) {
+                Redel = 1;
                 break;
             }
+            if (lock != 1) {
+                if ((ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1) {
+                    SetPhot();
+                    pushflg = 0;
+                    pushcnt = 0;
+                }
+                else {
+                    if (alpha == 0) {
+                        ccSeOn(15);
+                    }
+                    alpha += 5;
+                    if (alpha >= 128) {
+                        alpha = 128;
+                    }
+                    SetA(InfoKanji, alpha);
+                    InfoWindowEnd();
+                    break;
+                }
+            }
+            ReplyMailDel(mail);
         }
-        ReplyMailDel(mail);
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/mailer", ReplyMail__16MailList_controlFP10ccMailData);
-#endif
 
 void MailList_control::ReplyMailDel(ccMailData* mail)
 {
@@ -1484,7 +1477,7 @@ void MailList_control::CheckList(int CheckNo)
 #ifdef NON_MATCHING
 int MailList_control::InfoWindow()
 {
-    SetViewFrame(resLayer, 160.0f, 50.0f, ressize.wid, ressize.hi);
+    SetViewFrame(resLayer, 160.0f, 50.0f, ressize.wid, ressize.hi, 0.85714287f);
     InfoKanji->SetPos(48.0f, 28.0f);
     InfoKanji->Disp(STR_NEWMAIL, -1, 1.0f, 1.0f);
     ResWindow(0, 0);
@@ -1499,7 +1492,7 @@ INCLUDE_ASM("asm/desktop/nonmatchings/source/mailer", InfoWindow__16MailList_con
 #ifdef NON_MATCHING
 void MailList_control::InfoWindowEnd()
 {
-    SetViewFrame(resLayer, 200.0f, 150.0f, ressize.wid, ressize.hi);
+    SetViewFrame(resLayer, 200.0f, 150.0f, ressize.wid, ressize.hi, 0.85714287f);
     InfoKanji->SetPos(72.0f, 30.0f);
     InfoKanji->Disp(STR_SEND_COMP, -1, 1.0f, 1.0f);
     ResWindow(0, 0);

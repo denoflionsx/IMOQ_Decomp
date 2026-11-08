@@ -3,6 +3,7 @@
 
 #include "msl_vector.h"
 #include "source/rect.h"
+#include "system/syslayer.h"
 
 class ccAnm;
 class ccClump;
@@ -116,6 +117,11 @@ public:
     ccKanji* ResKanji()
     {
         return reskanji;
+    }
+    // Frames l's view at (x, y, w, h), centred, with vertical aspect ay. The name is ours.
+    void SetViewFrame(ccLayer* l, float x, float y, float w, float h, float ay)
+    {
+        l->SetFrame(x, y, w, h, w / 2.0f, h / 2.0f, 1.0f, ay);
     }
 }; /* size 0x18C */
 typedef char check_size_MailList_control[sizeof(MailList_control) == 0x18C ? 1 : -1];
