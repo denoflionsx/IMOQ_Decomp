@@ -2,6 +2,7 @@
 #include "source/kyviaCore.h"
 #include "source/kyviaGomora.h"
 #include "source/calc.h"
+#include "source/sndlib.h"
 #include "stdlib.h"
 
 static char* kyviaCoreAnmTbl[18] = {
@@ -20,7 +21,16 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", ResetData__9kyviaCoreFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", CoreInit__9kyviaCoreFs);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", SetCoreBaseParam__9kyviaCoreFii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", __ct__9kyviaCoreFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", __dt__9kyviaCoreFv);
+kyviaCore::~kyviaCore()
+{
+    if (clump) {
+        delete clump;
+    }
+    delete anm;
+    delete anmw;
+    delete[] (kyviaGomora*)slaveCtrl[0];
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", Action__9kyviaCoreFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", Main__9kyviaCoreFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", Affect__9kyviaCoreFv);
@@ -28,7 +38,33 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", StartInit__9kyviaCoreFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", ActionStart__9kyviaCoreFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", ActionStart_K__9kyviaCoreFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", KyviaExModeOn__9kyviaCoreFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", CoreVoice__9kyviaCoreFi);
+void kyviaCore::CoreVoice(int Mode)
+{
+    ConeVoiceCou++;
+    if (Mode) {
+        if (ConeVoiceCou == 1) {
+            ccSeOn3DNote(0xC1, pos, 0x3A);
+        }
+        if (ConeVoiceCou == 5) {
+            ccSeOn3DNote(0xC2, pos, 0x40);
+        }
+        if (ConeVoiceCou == 12) {
+            ccSeOn3DNote(0xC1, pos, 0x39);
+        }
+    }
+    else {
+        if (ConeVoiceCou == 1) {
+            ccSeOn3DNote(0xC1, pos, 0x38);
+        }
+        if (ConeVoiceCou == 5) {
+            ccSeOn3DNote(0xC2, pos, 0x3C);
+        }
+        if (ConeVoiceCou == 12) {
+            ccSeOn3DNote(0xC1, pos, 0x3A);
+        }
+    }
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", Think__9kyviaCoreFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", ThinkESCAPE__9kyviaCoreFv);
 // Toggles the core's attribute and reloads its parameters, keeping HP and death state.
@@ -179,7 +215,38 @@ void kyviaCore::StepAllGomoraList()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", KillGomora__9kyviaCoreFv);
+// Kills every living slave and returns how many slaves had not exited.
+int kyviaCore::KillGomora()
+{
+    int DeadCou;
+    int i;
+    int voiceFlg;
+    kyviaGomora* slv;
+
+    DeadCou = 0;
+    voiceFlg = 1;
+    GomoraCount = 0;
+    Gomorahold = 0;
+    GomoraMeter = 0;
+    slv = (kyviaGomora*)slaveCtrl[0];
+    for (i = 0; i < slaveNum[0]; i++) {
+        if (!slv->CheckExit()) {
+            if (slv->state != 2 && slv->state != 3) {
+                slv->HP = 0;
+                slv->ChangeAction(14, 2, 4);
+                slv->DeadVoiceFlg = 0;
+                if (voiceFlg) {
+                    ccSeOn3DNote(0xC2, pos, 0x30);
+                    voiceFlg = 0;
+                }
+            }
+            DeadCou++;
+        }
+        slv++;
+    }
+    return DeadCou;
+}
+
 // Orders every living slave to attack.
 int kyviaCore::AtkGomora()
 {
@@ -226,7 +293,27 @@ void kyviaCore::FadeInGomora()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", EntryGomora__9kyviaCoreFv);
+// Revives the first dead slave at DiscPos, skipping attribute 4 slaves.
+void kyviaCore::EntryGomora()
+{
+    kyviaGomora* slv;
+    int i;
+
+    slv = (kyviaGomora*)slaveCtrl[0];
+    for (i = 0; i < slaveNum[0]; i++) {
+        if (slv->GetAttribute() == 4) {
+            slv++;
+            continue;
+        }
+        if (slv->state == 2 || slv->state == 3) {
+            slv->SetDiscPos(DiscPos);
+            NowGomoraNum = EntrySlave(0, 1);
+            return;
+        }
+        slv++;
+    }
+}
+
 void kyviaCore::StartGomora()
 {
     kyviaGomora* slv;
