@@ -204,7 +204,7 @@ segments:
   - [0x171ae0, asm, source/skill]
   - [0x1792d0, cpp, source/lattice]
   - [0x179ec8, pad, pad_179EC8]
-  - [0x179ed0, asm, source/useitem]
+  - [0x179ed0, cpp, source/useitem]
   - [0x17bdf0, asm, source/personal]
   - [0x196fd0, asm, source/player]
   - [0x19c600, cpp, source/party]
@@ -479,7 +479,7 @@ segments:
   - [0x2df748, rodata, source/menu]
   - [0x2e08a0, rodata, source/common]
   - [0x2e0998, rodata, source/skill]
-  - [0x2e0d40, rodata, source/useitem]
+  - [0x2e0d40, .rodata, source/useitem]
   - {start: 0x2e1890, type: rodata, name: source/spcchat, linker_entry: false}
   - {start: auto, type: o, name: src/source/spcchat.cpp, section: .rodata, linker_section_order: .rodata}
   - [0x2ef8a0, rodata, source/personal]
