@@ -863,3 +863,12 @@ source. Adding unused kernel prototypes to shared `eekernel.h` changes MWCC
 arena state in unrelated C++ units; upstream observed this in enemy4's
 `moveE4` floating-point argument order when exposing `SetGsCrt`/`GsPutIMR`.
 Those declarations are likewise kept in their GS C implementation.
+
+`sdk/dpdiv.c` restores libgcc's inline `_fpdiv_parts` API and NaN accessor
+with EE GCC 2.96. The typed m2c flow agrees with fp-bit's classification,
+sign/exponent handling, bitwise quotient construction, and remainder-aware
+guard-byte rounding. The NaN accessor refers to linked `__thenan_df`, still
+owned by the multiplication unit's rodata; it introduces no duplicate constant
+or fixed address. The adapted source retains GCC's notice and runtime linking
+exception, with GPL text in `licenses/GPL-2.0.txt`. Compiler-only code matches
+without fallbacks.

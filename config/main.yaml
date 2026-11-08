@@ -182,7 +182,7 @@ segments:
   - [0x29ea0, c, sdk/__unpack_d]
   - [0x29f50, asm, sdk/_fpadd_parts]
   - [0x2a270, asm, sdk/dpmul]
-  - [0x2a520, asm, sdk/dpdiv]
+  - [0x2a520, c, sdk/dpdiv]
   - [0x2a698, c, sdk/__fpcmp_parts_d]
   - [0x2a7b8, c, sdk/dpcmp]
   - [0x2a808, c, sdk/litodp]
