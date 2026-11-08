@@ -4,11 +4,19 @@
 #include "system/font.h"
 #include "system/sprite.h"
 #include "system/syslayer.h"
+#include "system/syslayer_ctor.h"
+#include "source/sndlib.h"
 
 #include "stdlib.h"
 #include "source/mother.h"
 
-class ccBufferReverce {};
+// Draws the frame buffer mirrored.
+class ccBufferReverce {
+public:
+    ccBufferReverce();
+    void Init();
+    void MakePacket();
+}; /* size 0x1 */
 
 // Horizontal wave distortion of the frame buffer, one offset per line band.
 class ccRasterNoize {
@@ -35,11 +43,48 @@ public:
     /* 0x54 */ unsigned int moveY;
     /* 0x58 */ unsigned int offsY;
     /* 0x5C */ unsigned int posY;
+
+    ccRasterNoizeMenuSD()
+    {
+    }
 }; /* size 0x60 */
 
 class ccRasterNoizeMenuSDM {
 public:
     /* 0x000 */ ccRasterNoizeMenuSD noize[8];
+
+    ccRasterNoizeMenuSDM(ccLayer* layer)
+    {
+        int i;
+
+        for (i = 0; i < 8; i++) {
+            ccRasterNoizeMenuSD* n = &noize[i];
+
+            n->Init(layer);
+            n->moveY = 0;
+            n->offsY = 0;
+            n->posY = 0;
+        }
+    }
+
+    // The names of these inline helpers are ours.
+    void SetTex(unsigned int fx, unsigned int fy)
+    {
+        int i;
+
+        for (i = 0; i < 8; i++) {
+            noize[i].SetTex(fx, fy);
+        }
+    }
+
+    void MakePacket()
+    {
+        int i;
+
+        for (i = 0; i < 8; i++) {
+            noize[i].MakePacket();
+        }
+    }
 }; /* size 0x300 */
 
 class ccFacePanel {
@@ -296,7 +341,19 @@ ccMenuList::ccMenuList()
     index = 0;
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", __ct__6ccNoizFv);
+ccNoiz::ccNoiz()
+{
+    cntRn = 0;
+    cntBs = 0;
+    cntBsRem = 0;
+    cntBr = 0;
+    noizLayer = new ccLayer(0xF1, sysLayer.view);
+    raster = new ccRasterNoizeMenuSDM(noizLayer);
+    raster->SetTex(0x380, 0);
+    bsample = new ccBufferSampling;
+    breverse = new ccBufferReverce;
+}
+
 ccNoiz::~ccNoiz()
 {
     delete bsample;
@@ -359,8 +416,76 @@ void ccNoiz::SetNoizBr(int br)
     }
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", SetNoiz__6ccNoizFiii);
-INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", Draw__6ccNoizFv);
+void ccNoiz::SetNoiz(int rn, int bs, int br)
+{
+    int i;
+
+    if (rn || bs || br) {
+        ccSeOn(0x5E);
+    }
+    if (rn > 0) {
+        ccRasterNoizeMenuSDM* r;
+
+        cntRn = rn;
+        r = raster;
+        for (i = 0; i < 8; i++) {
+            ccRasterNoizeMenuSD* n;
+            int y;
+            int h;
+
+            y = rand() % 50;
+            y += i * 48;
+            h = rand() % 11 + 2;
+            n = &r->noize[i];
+            n->offsY = 0;
+            n->posY = y;
+            n->moveY = rand() % 32 - 16;
+            n->SetYH(y, h);
+        }
+    }
+    else if (rn == 0) {
+        cntRn = 0;
+    }
+    SetNoizBs(bs);
+    SetNoizBr(br);
+}
+
+void ccNoiz::Draw()
+{
+    ccLayer* old = ccLayer::active;
+
+    ccLayer::active = noizLayer;
+    if (cntRn) {
+        cntRn--;
+        if (cntRn < 0) {
+            cntRn = 0;
+        }
+        raster->MakePacket();
+    }
+    if (cntBs) {
+        cntBs--;
+        if (cntBs < 0) {
+            cntBs = 0;
+        }
+        bsample->MakePacket(noizLayer);
+    }
+    else if (cntBsRem) {
+        int a = (cntBsRem * 80) / 6;
+
+        bsample->SetReflex(1.028f, 0.0f, (a << 24) | 0x808080);
+        bsample->MakePacket(noizLayer);
+        cntBsRem--;
+    }
+    if (cntBr) {
+        cntBr--;
+        if (cntBr < 0) {
+            cntBr = 0;
+        }
+        breverse->MakePacket();
+    }
+    ccLayer::active = old;
+}
+
 ccFacePanel::ccFacePanel(ccLayer* layer)
 {
     face = new ccSprite;
