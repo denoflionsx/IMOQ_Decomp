@@ -9,7 +9,10 @@
 #include "source/enethink.h"
 #include "source/entctrl.h"
 #include "source/event.h"
+#include "source/gamectrl.h"
+#include "math.h"
 #include "system/libccs2.h"
+#include "system/system.h"
 
 static ccEnemy* ccEnemyNoteChar;
 
@@ -17,6 +20,11 @@ int ccCheckActiveEnemy();
 int ccGetDrainId(int id);
 unsigned char ccCheckDrainEnemy(int id);
 ccEffect* effAfterDrain(ccChar* target, int size);
+int ccSkillRangeCheck(ccSkillParam* param, float dist);
+int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* param, int flag);
+ccEffect* effSkillStart(ccChar* tp, ccSkillParam* param, int item, int sw);
+void ccSkillRequest(ccChar* cp, ccChar* tp, int id);
+int ccSkillCostConsume(ccChar* cp, ccSkillParam* param);
 
 void ccEnemyInfluence(ccChar* ch)
 {
@@ -61,7 +69,32 @@ void ccEnemy::clearConditionEnemy()
     ClearConditionEffect();
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", checkCrisisRate__7ccEnemyFv);
+// Raises crisisRate as the target closes inside atkRangeA.
+void ccEnemy::checkCrisisRate()
+{
+    if (0.0f != tParam->atkRangeA) {
+        if (eventMng->puppetShow) {
+            crisisRate = 0.0f;
+        }
+        else {
+            crisisRate = targetDist / tParam->atkRangeA;
+            if (crisisRate > 1.0f) {
+                crisisRate = 1.0f;
+            }
+            if (crisisRate < 0.0f) {
+                crisisRate = 0.0f;
+            }
+            crisisRate = 1.0f - crisisRate;
+            if (crisisRate < 0.1f) {
+                crisisRate = 0.1f;
+            }
+            if (crisisRate > 1.0f) {
+                crisisRate = 0.99f;
+            }
+        }
+    }
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", checkEnemy__7ccEnemyFv);
 void ccEnemy::routineEnemy()
 {
@@ -118,8 +151,45 @@ void ccEnemy::entryDrainEnemy()
     effAfterDrain(ch, -1);
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", startSkill__7ccEnemyFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", affectSkill__7ccEnemyFv);
+void ccEnemy::startSkill()
+{
+    if (atkNum != 0 && atkNum != 1) {
+        effSkillStart(this, skillParam, 0, 0);
+        switch (atkNum) {
+        case 2:
+        case 3:
+            ccSkillRequest(this, skillTarget, skillId);
+            break;
+        case 4:
+        case 5:
+            ccSkillCostConsume(this, skillParam);
+            break;
+        }
+    }
+}
+
+// Returns whether the skill target can still be affected; skill 180 may target the dead.
+inline unsigned char ccEnemy::checkSkillTarget()
+{
+    ccChar* t = skillTarget;
+
+    if (ccCheckTarget(t) == 0) {
+        return 0;
+    }
+    if (skillId != 180 && t->condition.dead) {
+        return 0;
+    }
+    return 1;
+}
+
+void ccEnemy::affectSkill()
+{
+    if (checkSkillTarget() != 0 && ccSkillRangeCheck(skillParam, targetDist)) {
+        // FAKEMATCH: the redundant cast changes argument evaluation order.
+        ccSkillDamage(this, (ccChar*)skillTarget, skillParam, 0);
+    }
+}
+
 void ccEnemy::clearSkillList()
 {
     int i;
@@ -141,7 +211,39 @@ void ccEnemy::clearSkillList()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", initSkillList__7ccEnemyFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", setSkillRate__7ccEnemyFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", checkSkillList__7ccEnemyFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", checkSkillRange__7ccEnemyFP6ccCharf);
+unsigned char ccEnemy::checkSkillRange(ccChar* ch, float range)
+{
+    class S0 {
+    public:
+        float dist;
+        sceVu0FVECTOR pos;
+        sceVu0FVECTOR vec;
+    };
+    S0* s0;
+    unsigned char ret;
+
+    ret = 0;
+    s0 = (S0*)ccSpadAlloc(sizeof(S0));
+    sceVu0CopyVector(s0->pos, posP);
+    if (!ch->condition.dead) {
+        if (ch == this) {
+            ret = 1;
+        }
+        else {
+            sceVu0CopyVector(s0->vec, ch->posP);
+            sceVu0SubVector(s0->vec, s0->vec, s0->pos);
+            s0->vec[2] = 0.0f;
+            s0->vec[3] = 1.0f;
+            s0->dist = sqrtf(sceVu0InnerProduct(s0->vec, s0->vec));
+            if (s0->dist < range) {
+                ret = 1;
+            }
+        }
+    }
+    ccSys->spadAdrs = (unsigned int)s0;
+    return ret;
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", selectSkillTarget__7ccEnemyFiP12ccSkillParam);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", selectAttack__7ccEnemyFv);
 void ccEnemy::setInterval()

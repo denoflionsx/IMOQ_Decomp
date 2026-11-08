@@ -964,6 +964,7 @@ void ccCtrlFlyFont(int t)
                 font->MakeSignedNum(sn, ff->num);
             }
             else {
+                // FAKEMATCH: the redundant cast changes argument evaluation order.
                 font->MakePacketStr((char*)ff->str, 0);
             }
         }
