@@ -154,8 +154,8 @@ Two alignment adjustments remain explicit:
 
 - mwccgap writes `sh_addralign = 2` as though the ELF field were an exponent.
   The adapter restores compiler alignment for C/C++ literals and assembly alignment
-  for imported writable data. Imported strings use eight-byte alignment and jump
-  tables use MWCC's sixteen-byte array alignment. Extracted blocks preserve raw
+  for imported writable data. Imported literals use eight-byte alignment; jump
+  tables and objects of sixteen bytes or more use MWCC's sixteen-byte alignment. Extracted blocks preserve raw
   padding and use their own origin for assembly alignment directives.
 - Small literal sections receive an eight-byte minimum alignment in the link copy.
   This is an inferred retail layout requirement, not a proven MWLD default:
