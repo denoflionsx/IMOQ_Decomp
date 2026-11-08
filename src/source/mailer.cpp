@@ -127,130 +127,127 @@ int MailList_control::MainMailer()
     return 0;
 }
 
-#ifdef NON_MATCHING
 MailList_control::MailList_control()
 {
     int n;
 
-    reflg = 0;
-    mailnumber = 0;
-    mail = 0;
-    preMode = 5;
-    MailMode = 1;
-    mailNO = 0;
-    pushflg = 0;
-    pushcnt = 0;
-    counter = 0;
-    kanji = 0;
-    Numremit = 14;
-    Mailview = 0;
-    kMail = 0;
-    NowPhot = 0;
-    OldPhot = 0;
-    kMail = 0;
-    sentence = 0;
-    ResSentence = 0;
-    ResSen = 0;
-    shiftRemit = 9;
-    UpRemit = 4;
-    IconScale = 1.0f;
-    IconSFlg = 1;
-    NewMailNum = 0;
-    reskanji = 0;
-    RepeatCount = 30;
-    tmp_ResSen = 0;
-    tmp_ResSentence = 0;
+    // The explicit this-> on each store sets MWCC's float-constant order for the SetFrame calls.
+    this->reflg = 0;
+    this->mailnumber = 0;
+    this->mail = 0;
+    this->preMode = 5;
+    this->MailMode = 1;
+    this->mailNO = 0;
+    this->pushflg = 0;
+    this->pushcnt = 0;
+    this->counter = 0;
+    this->kanji = 0;
+    this->Numremit = 14;
+    this->Mailview = 0;
+    this->kMail = 0;
+    this->NowPhot = 0;
+    this->OldPhot = 0;
+    this->kMail = 0;
+    this->sentence = 0;
+    this->ResSentence = 0;
+    this->ResSen = 0;
+    this->shiftRemit = 9;
+    this->UpRemit = 4;
+    this->IconScale = 1.0f;
+    this->IconSFlg = 1;
+    this->NewMailNum = 0;
+    this->reskanji = 0;
+    this->RepeatCount = 30;
+    this->tmp_ResSen = 0;
+    this->tmp_ResSentence = 0;
     Resetmail();
-    laysize.x = 167.0f;
-    laysize.y = 70.0f;
-    laysize.wid = 318.0f;
-    laysize.hi = 250.0f;
-    scrsize.x = 5.0f;
-    scrsize.y = 0.0f;
-    scrsize.wid = 4.0f;
-    scrsize.hi = 224.0f;
-    resLayer = new ccLayer(128, 0);
-    reskLayer = new ccLayer(129, 0);
-    ressize.x = 90.0f;
-    ressize.y = 230.0f;
-    ressize.wid = 224.0f;
-    ressize.hi = 72.0f;
-    reLaysize.x = 90.0f;
-    reLaysize.y = 270.0f;
-    reLaysize.wid = 224.0f;
-    reLaysize.hi = 80.0f;
+    this->laysize.x = 167.0f;
+    this->laysize.y = 70.0f;
+    this->laysize.wid = 318.0f;
+    this->laysize.hi = 250.0f;
+    this->scrsize.x = 5.0f;
+    this->scrsize.y = 0.0f;
+    this->scrsize.wid = 4.0f;
+    this->scrsize.hi = 224.0f;
+    this->resLayer = new ccLayer(128, 0);
+    this->reskLayer = new ccLayer(129, 0);
+    this->ressize.x = 90.0f;
+    this->ressize.y = 230.0f;
+    this->ressize.wid = 224.0f;
+    this->ressize.hi = 72.0f;
+    this->reLaysize.x = 90.0f;
+    this->reLaysize.y = 270.0f;
+    this->reLaysize.wid = 224.0f;
+    this->reLaysize.hi = 80.0f;
     SetViewFrame(resLayer, reLaysize.x, reLaysize.y, reLaysize.wid, reLaysize.hi, 0.85714287f);
     SetViewFrame(reskLayer, reLaysize.x, reLaysize.y, reLaysize.wid, reLaysize.hi, 0.85714287f);
-    resmask = new ccMask(300, 0);
+    this->resmask = new ccMask(300, 0);
     resmask->layer = resLayer;
     resmask->SetTex("xddesk01", "TEX_xddcurs1", 1);
-    InfoKanji = new ccKanji[1];
+    this->InfoKanji = new ccKanji[1];
     for (n = 0; n < 1; n++) {
-        InfoKanji[n].layer = resLayer;
+        SetLayer(&InfoKanji[n], resLayer);
         InfoKanji[n].SetColor(7);
     }
-    MailnumKanji = new ccKanji;
-    PhotName[0] = "CMP_xddphot01";
-    PhotName[1] = "CMP_xddphot02";
-    PhotName[2] = "CMP_xddphot03";
-    PhotName[3] = "CMP_xddphot04";
-    PhotName[4] = "CMP_xddphot05";
-    PhotName[5] = "CMP_xddphot06";
-    PhotName[6] = "CMP_xddphot07";
-    PhotName[7] = "CMP_xddphot08";
-    PhotName[8] = "CMP_xddphot09";
-    PhotName[9] = "CMP_xddphot10";
-    PhotName[10] = "CMP_xddphot11";
-    PhotName[11] = "CMP_xddphot12";
-    PhotName[12] = "CMP_xddphot13";
-    PhotName[13] = "CMP_xddphot14";
-    PhotName[14] = "CMP_xddphot15";
-    PhotName[15] = "CMP_xddphot16";
-    PhotName[16] = "CMP_xddphot17";
-    PhotName[17] = "CMP_xddphot18";
-    PhotName[18] = "CMP_xddphot19";
-    PhotName[19] = "CMP_xddphot20";
-    PhotName[20] = "CMP_xddphot21";
-    PhotName[21] = "CMP_xddphot22";
-    PhotName[22] = "CMP_xddphot23";
-    PhotName[23] = "CMP_xddphot24";
-    PhotName[24] = "CMP_xddphot25";
-    PhotName[25] = "CMP_xddphot26";
-    PhotName[26] = "CMP_xddphot27";
+    this->MailnumKanji = new ccKanji;
+    this->PhotName[0] = "CMP_xddphot01";
+    this->PhotName[1] = "CMP_xddphot02";
+    this->PhotName[2] = "CMP_xddphot03";
+    this->PhotName[3] = "CMP_xddphot04";
+    this->PhotName[4] = "CMP_xddphot05";
+    this->PhotName[5] = "CMP_xddphot06";
+    this->PhotName[6] = "CMP_xddphot07";
+    this->PhotName[7] = "CMP_xddphot08";
+    this->PhotName[8] = "CMP_xddphot09";
+    this->PhotName[9] = "CMP_xddphot10";
+    this->PhotName[10] = "CMP_xddphot11";
+    this->PhotName[11] = "CMP_xddphot12";
+    this->PhotName[12] = "CMP_xddphot13";
+    this->PhotName[13] = "CMP_xddphot14";
+    this->PhotName[14] = "CMP_xddphot15";
+    this->PhotName[15] = "CMP_xddphot16";
+    this->PhotName[16] = "CMP_xddphot17";
+    this->PhotName[17] = "CMP_xddphot18";
+    this->PhotName[18] = "CMP_xddphot19";
+    this->PhotName[19] = "CMP_xddphot20";
+    this->PhotName[20] = "CMP_xddphot21";
+    this->PhotName[21] = "CMP_xddphot22";
+    this->PhotName[22] = "CMP_xddphot23";
+    this->PhotName[23] = "CMP_xddphot24";
+    this->PhotName[24] = "CMP_xddphot25";
+    this->PhotName[25] = "CMP_xddphot26";
+    this->PhotName[26] = "CMP_xddphot27";
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/mailer", __ct__16MailList_controlFv);
-#endif
 
 MailList_control::~MailList_control()
 {
-    if (kanji) {
+    if (kanji != 0) {
         delete[] kanji;
     }
-    if (Mailview) {
+    if (Mailview != 0) {
         delete Mailview;
     }
-    if (OldPhot) {
+    if (OldPhot != 0) {
         delete OldPhot;
         OldPhot = 0;
     }
-    if (NowPhot) {
+    if (NowPhot != 0) {
         delete NowPhot;
         NowPhot = 0;
     }
-    if (reskanji) {
+    if (reskanji != 0) {
         delete[] reskanji;
     }
-    if (sentence) {
+    if (sentence != 0) {
         delete[] sentence;
     }
-    if (kMail) {
+    if (kMail != 0) {
         delete[] kMail;
     }
-    if (ResSentence) {
+    if (ResSentence != 0) {
         delete[] ResSentence;
     }
-    if (ResSen) {
+    if (ResSen != 0) {
         delete[] ResSen;
     }
     TempResDataDel();
@@ -263,9 +260,10 @@ MailList_control::~MailList_control()
 
 void MailList_control::SetBack(ccStream* ccsc, ccLayer* layer, ccMask* mask1)
 {
-    mask = mask1;
-    kanjiLayer = layer;
-    // The explicit this-> sets MWCC's float-argument order for the SetFrame call.
+    // The explicit this-> here and the destructor's != 0 tests set MWCC's float-argument order
+    // for the SetFrame call.
+    this->mask = mask1;
+    this->kanjiLayer = layer;
     this->SetViewFrameAx(kanjiLayer, laysize.x, laysize.y, laysize.wid, laysize.hi, 1.0f, 0.85714287f);
     SetLayer(MailnumKanji, kanjiLayer);
     MailnumKanji->SetColor(7);
