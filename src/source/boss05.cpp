@@ -138,6 +138,36 @@ public:
 }; /* size 0x294E0 */
 typedef char check_size_ccBoss05Brother[sizeof(ccBoss05Brother) == 0x294E0 ? 1 : -1];
 
+class ccAnimateObject {
+public:
+    /* 0x00 */ float m_startFade;
+    /* 0x04 */ float m_endFade;
+    /* 0x08 */ float m_fadeSpd;
+    /* 0x0C */ float m_fadeAccel;
+    /* 0x10 */ int m_fadeFlag;
+    /* 0x20 */ sceVu0FVECTOR m_startScale;
+    /* 0x30 */ sceVu0FVECTOR m_endScale;
+    /* 0x40 */ sceVu0FVECTOR m_scaleSpd;
+    /* 0x50 */ sceVu0FVECTOR m_scaleAccel;
+    /* 0x60 */ int m_scaleFlag;
+    /* 0x70 */ sceVu0FVECTOR m_accel;
+    /* 0x80 */ sceVu0FVECTOR m_startSpeed;
+    /* 0x90 */ sceVu0FVECTOR m_endSpeed;
+    /* 0xA0 */ int m_posFlag;
+    /* 0xA4 */ int m_accelFlag;
+    /* 0xB0 */ sceVu0FVECTOR m_pos;
+    /* 0xC0 */ sceVu0FVECTOR m_dirc;
+    /* 0xD0 */ sceVu0FVECTOR m_offset;
+    /* 0xE0 */ sceVu0FVECTOR m_speed;
+    /* 0xF0 */ sceVu0FVECTOR m_sp;
+    /* 0x100 */ sceVu0FVECTOR m_ep;
+    /* 0x110 */ sceVu0FVECTOR m_scale;
+    /* 0x120 */ float m_transparency;
+}; /* size 0x130 */
+
+class ccEffectElement : public ccAnimateObject {
+};
+
 class ccBossEffManager {
 public:
     int IsValidAdrs(ccIBossEff* eff);
@@ -156,6 +186,12 @@ int ccBossEffDeadCreate(float* pos, float* dirc, int n);
 void ccBossEffWaveShockCreate(float* pos, float* dirc, float scale);
 void ccAddParamElement(ccCharParamElement* d, ccCharParamElement* s, int max, int min);
 void effProtect(ccChar* ch, int sw, int type);
+ccEffectElement* effResistantShield(ccChar* ch, int type, int t);
+int ccSkillCheckType(int id);
+class ccDamUprStr;
+ccDamUprStr* ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
+void ccHitMarkDisp(ccChar* v, ccChar* p);
+extern int compulsionGameOver;
 
 // Opens the boss menu stream for party member n. The name is ours.
 inline void OpenBossMenu(ccMenuCtrl* m, int stream, int n)
@@ -188,6 +224,16 @@ inline void MagicCamera(float* vp, float* d, float* offset)
     changeCamera(3);
     cameraSetPos(cp, 3);
     cameraSetView(vp, 3);
+}
+
+inline short Param0Of(ccChar* c)
+{
+    return c->affectParam[0];
+}
+
+inline ccChar* PersonOf(ccChar* c)
+{
+    return c->affectPerson;
 }
 
 // Inferred inline API; the name is ours.
@@ -1295,7 +1341,72 @@ void ccBoss05Brother::OnThinkDead()
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", Order__15ccBoss05BrotherFi);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", Affect__15ccBoss05BrotherFv);
+// Any hit, except a hold during the epitaph, is reported to the boss. Each brother shields
+// against its own skill type.
+void ccBoss05Brother::Affect()
+{
+    if (affectType == 13) {
+        if (!CheckEpitaph()) {
+            m_sendMsgFlag[0] = 1;
+            m_parent->SendMessage(this, 0);
+        }
+    }
+    else {
+        m_sendMsgFlag[0] = 1;
+        m_parent->SendMessage(this, 0);
+    }
+    switch (affectType) {
+    case 1:
+    case 3:
+        switch (base->id) {
+        case 40:
+            if (ccSkillCheckType(affectParam[1]) == 0) {
+                ccEffectElement* eff;
+                sceVu0FVECTOR v;
+
+                eff = effResistantShield(this, 0, -1);
+                if (eff) {
+                    sceVu0CopyVector(v, eff->m_scale);
+                    v[0] *= 0.5f;
+                    v[2] *= 1.3f;
+                    sceVu0CopyVector(eff->m_scale, v);
+                    sceVu0CopyVector(v, eff->m_offset);
+                    v[2] += 200.0f;
+                    sceVu0CopyVector(eff->m_offset, v);
+                }
+            }
+            break;
+        case 41:
+            if (ccSkillCheckType(affectParam[1]) == 1) {
+                ccEffectElement* eff;
+                sceVu0FVECTOR v;
+
+                eff = effResistantShield(this, 1, -1);
+                if (eff) {
+                    sceVu0CopyVector(v, eff->m_scale);
+                    v[0] *= 0.5f;
+                    v[2] *= 1.3f;
+                    sceVu0CopyVector(eff->m_scale, v);
+                    sceVu0CopyVector(v, eff->m_offset);
+                    v[2] += 200.0f;
+                    sceVu0CopyVector(eff->m_offset, v);
+                }
+            }
+            break;
+        }
+        if (!checkPartyAnnihilation() && !compulsionGameOver) {
+            ccEntryFlyFontNew(2, Param0Of(this), pos, this, 1.0f, 1.0f);
+            ccHitMarkDisp(this, PersonOf(this));
+        }
+        break;
+    case 5:
+        stop = 1;
+        break;
+    case 6:
+        stop = 0;
+        break;
+    }
+}
 
 void ccBoss05Brother::OnExit()
 {
