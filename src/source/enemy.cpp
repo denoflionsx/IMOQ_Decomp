@@ -19,6 +19,7 @@
 #include "source/mother.h"
 #include "source/player.h"
 #include "source/skillparam.h"
+#include "source/spcchar.h"
 #include "source/world_man.h"
 #include "math.h"
 #include "string.h"
@@ -40,6 +41,10 @@ int ccCheckObjectSize(ccChar* tptr);
 int ccCheckDustColor(ccChar* tp);
 void ccGetEnemyRace(int id, int* race, int* raceId);
 ccEnemyParamData* ccGetEnemyParam(int i);
+void ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
+void ccHitMarkDisp(ccChar* v, ccChar* p);
+int ccSkillCheckType(int id);
+void effResistantShield(ccChar* ch, int type, int t);
 int ccCheckMiddleBoss(int lid);
 void ccGetNameBossAnm(char* src, char* dst);
 void ccEnemyInfluence(ccChar* ch);
@@ -464,7 +469,128 @@ void ccEnemy::routineEnemy()
     }
 }
 
+// Inferred inline API; the name follows boss.cpp.
+inline ccChar* PersonOf(ccChar* c)
+{
+    return c->affectPerson;
+}
+
+#ifdef NON_MATCHING
+// mhp and nsp take each other's saved registers; the 1.0f font scale is scheduled early.
+// Applies a queued affect (damage, healing, SP changes). Returns 1 for affect 13.
+unsigned char ccEnemy::affectEnemy()
+{
+    signed short nhp;
+    signed short mhp;
+    signed short nsp;
+    signed short msp;
+    signed short afp;
+    float dpos[4];
+    ccChar* afc;
+    signed short lsid;
+    int lexd;
+    ccEnemyParamData* lep;
+    ccBattleAbility* tbt;
+    ccBattleAbility* tbtElm;
+
+    nhp = HP;
+    mhp = maxHP;
+    nsp = SP;
+    msp = maxSP;
+    afp = affectParam[0];
+    switch (affectType) {
+    case 13:
+        return 1;
+    case 7:
+    case 9:
+        nhp += afp;
+        if (nhp > mhp) {
+            nhp = mhp;
+        }
+        sceVu0CopyVector(dpos, pos);
+        ccEntryFlyFontNew(20, afp, dpos, this, 1.0f, 1.0f);
+        break;
+    case 1:
+    case 3:
+        sceVu0CopyVector(dpos, pos);
+        ccEntryFlyFontNew(2, afp, dpos, this, 1.0f, 1.0f);
+        ccHitMarkDisp(this, PersonOf(this));
+        if (afp >= 0) {
+            afc = affectPerson;
+            if ((afc->base->type & 4) && !((ccSpcChar*)afc)->partyFlag) {
+                afp = 0;
+            }
+            if (virusFlag) {
+                nhp -= afp / 10;
+                if (nhp < mhp / 2) {
+                    nhp = mhp / 2;
+                }
+            }
+            else {
+                nhp -= afp;
+                if (nhp < 0) {
+                    nhp = 0;
+                }
+            }
+        }
+        selectTarget();
+        break;
+    case 10:
+        nsp += afp;
+        if (nsp > msp) {
+            nsp = msp;
+        }
+        sceVu0CopyVector(dpos, pos);
+        ccEntryFlyFontNew(5, afp, dpos, this, 1.0f, 1.0f);
+        break;
+    case 4:
+        nsp -= afp;
+        if (nsp < 0) {
+            nsp = 0;
+        }
+        sceVu0CopyVector(dpos, pos);
+        ccEntryFlyFontNew(3, afp, dpos, this, 1.0f, 1.0f);
+        break;
+    case 20:
+        if (mycon->dead == 2) {
+            nhp = mhp;
+            nsp = 0;
+        }
+        break;
+    case 0:
+    default:
+        break;
+    }
+    HP = nhp;
+    SP = nsp;
+    switch (affectType) {
+    case 1:
+        lep = ccGetEnemyParam(eneId);
+        tbt = &eParam.real.battleAbility;
+        tbtElm = &lep->elm.battleAbility;
+        lexd = lep->Exdefense;
+        lsid = affectParam[1];
+        switch (ccSkillCheckType(lsid)) {
+        case 0:
+        default:
+            if ((lexd & 1) && tbt->pDef >= tbtElm->pDef) {
+                effResistantShield(this, 0, -1);
+            }
+            break;
+        case 1:
+            if ((lexd & 2) && tbt->mDef >= tbtElm->mDef) {
+                effResistantShield(this, 1, -1);
+            }
+            break;
+        }
+        break;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", affectEnemy__7ccEnemyFv);
+#endif
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", moveEnemy__7ccEnemyFv);
 #ifdef NON_MATCHING
 // strcpy computes the source before the destination address.
