@@ -142,6 +142,10 @@ public:
     {
         return mailList[number];
     }
+    void SetMailStatus(int number, int status)
+    {
+        mailList[number] = status;
+    }
     int GetMailOrder(int no) const
     {
         return mailOrderList[no];
