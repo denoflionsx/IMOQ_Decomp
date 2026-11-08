@@ -5,8 +5,10 @@
 #define CCCHAR_ENEMY_PARAM
 #include "include_asm.h"
 #include "source/calc.h"
+#include "source/camera.h"
 #include "source/effect.h"
 #include "source/enemy.h"
+#include "source/enesub.h"
 #include "source/enethink.h"
 #include "source/enetable.h"
 #include "source/entctrl.h"
@@ -29,6 +31,7 @@ int ccCheckDustColor(ccChar* tp);
 void ccGetEnemyRace(int id, int* race, int* raceId);
 ccEnemyParamData* ccGetEnemyParam(int i);
 void ccEnemyInfluence(ccChar* ch);
+void ccSeSetParamEnemy(unsigned int param, ccChar* ch, int category);
 int ccGetDrainId(int id);
 unsigned char ccCheckDrainEnemy(int id);
 ccEffect* effAfterDrain(ccChar* target, int size);
@@ -48,7 +51,52 @@ void ccEnemyInfluence(ccChar* ch)
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", ccEnemyCheckNote__FP9ccAnmNote);
+// Animation note handler for the enemy whose notes are being processed.
+void ccEnemyCheckNote(ccAnmNote* note)
+{
+    ccEnemy* ene;
+    int ctg;
+    float lpos[4];
+
+    ene = ccEnemyNoteChar;
+    ctg = ccEntryRaceTbl[ene->race].seCategory;
+    switch (note->event) {
+    case 0x8001:
+    case 0x8004:
+    case 3:
+        break;
+    case 0x8002:
+        sceVu0CopyVector(lpos, ene->pos);
+        if (checkCameraShakeRange(lpos)) {
+            switch (note->param) {
+            case 0:
+                cameraShake(0, 2, 20, 2);
+                break;
+            case 1:
+                cameraShake(1, 2, 20, 2);
+                break;
+            case 2:
+                cameraShake(2, 2, 20, 2);
+                break;
+            }
+        }
+        break;
+    case 0x8003:
+        ene->startSkill();
+        break;
+    case 0x8005:
+        ene->affectSkill();
+        break;
+    case 1:
+        ccSeSetParamEnemy(note->param, ene, ctg);
+        break;
+    case 2:
+        ccSeSetParamEnemy(note->param, ene, ctg);
+        break;
+    }
+    ene->note(note);
+}
+
 void ccEnemy::note(ccAnmNote* note)
 {
 }
@@ -525,4 +573,52 @@ void ccEnemy::actEscape()
 }
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", actEscape__7ccEnemyFif);
+#ifdef NON_MATCHING
+// Constant and move order differs at both actMove call sites.
+// Escape for race 0: flee faster and wider as crisisRate rises.
+void ccEnemy::actEscapeX()
+{
+    float crisisDirc;
+    float crisisSpeed;
+    float crisisParam;
+    float crisisRaise;
+    float escapeParam;
+    float lp;
+
+    if (actCnt > 60) {
+        if (selectAttack()) {
+            setAct(6);
+            actFollow(targetDirc, 0.3f, 0.0f, 0.3f, 0.0f);
+        }
+        else {
+            setAct(5);
+        }
+        return;
+    }
+    crisisRaise = 1.1f + ccRandF(0.2f);
+    crisisParam = 10.0f * crisisRate;
+    crisisParam = crisisRaise * (crisisParam * crisisParam) / 100.0f;
+    crisisSpeed = maxSpd + maxSpd * crisisParam;
+    crisisDirc = ccPiLimit(3.1415927f + targetDirc);
+    if (crisisRate < 0.4f) {
+        lp = 1.2566371f * (1.0f - crisisRate) + ccRandF(0.31415927f);
+        if ((eneRand >> 1) & 1) {
+            lp *= -1.0f;
+        }
+    }
+    else if (crisisRate < 0.8f) {
+        lp = 1.2566371f * crisisRate;
+        if (!((eneRand >> 1) & 1)) {
+            lp *= -1.0f;
+        }
+    }
+    else {
+        lp = 0.0f;
+    }
+    crisisDirc = ccPiLimit(crisisDirc + lp);
+    actMove(crisisDirc, 0.2f, crisisDirc, 0.5f, crisisSpeed, crisisRate, 2.0f);
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", actEscapeX__7ccEnemyFv);
+#endif
+
