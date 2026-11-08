@@ -182,6 +182,10 @@ def bind_placeholders(data):
         target = defined.get(symbol.name)
         if symbol['st_shndx'] != 'SHN_UNDEF' or target is None:
             continue
+        # Calls from C++ to an exported assembly fallback resolve at link time;
+        # binding them would localize the function for every other image.
+        if target['st_info']['type'] == 'STT_FUNC' and target['st_info']['bind'] == 'STB_GLOBAL':
+            continue
         struct.pack_into('<II', data, offset + 4, target['st_value'], target['st_size'])
         data[offset + 12] = (STB_GLOBAL << 4) | 1  # STT_OBJECT; objcopy localizes the alias below.
         struct.pack_into('<H', data, offset + 14, target['st_shndx'])

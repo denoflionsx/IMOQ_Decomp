@@ -91,7 +91,9 @@ so embedded NUL bytes are retained and alignment is excluded.
 The match must be unique; relocated data and unused pools are excluded, and the
 alias stays local. mwccgap gives data placeholders fresh undefined references, so a
 table that points at a literal or another table defined by `INCLUDE_RODATA` in the
-same TU binds to that placeholder instead. Fallback references to named local writable
+same TU binds to that placeholder instead. Calls from C/C++ to an exported assembly
+fallback stay undefined and resolve at link time, so other images can still reach it.
+Fallback references to named local writable
 data also bind to their compiled definitions through the retail symbol-name map.
 Only unique local definitions and address-suffixed assembler spellings qualify;
 the aliases retain local binding and relocatable section offsets. Standalone rodata
