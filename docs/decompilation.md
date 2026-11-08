@@ -633,6 +633,8 @@ them preserves `WriteMail`'s argument-copy order.
 Retail `PreviewMail` and `ReplyMail` repeat the state-7 test after dispatch.
 Those checks have distinct source-line records (1077 and 1153).
 `PreviewRes` likewise repeats its state-19 check at source line 1691.
+`ResWindow_Control` repeats its state-15 check at line 1548. Its inferred
+`SetMailStatus` helper retains the saved-data pointer after `A_Point` is read.
 
 A switch compiled as a compare chain tests its cases in reverse source order,
 while the case bodies follow source order: `ccOpening_Control::MOVEcount` tests 3
