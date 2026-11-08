@@ -64,6 +64,7 @@ GCC_FLAGS = {
     'sdk/_write_r': '-O2 -G0',
     'sdk/strlwr': '-O2 -G0',
     'sdk/strupr': '-O2 -G0',
+    'sdk/_fstat_r': '-O2 -G0',
 }
 GCC_VERSIONS = {'sdk/_defStopDMA': '2.9', 'sdk/sceGsResetPath': '2.9', 'sdk/sceGifPkCnt': '2.9', 'sdk/sceGifPkEnd': '2.9'}
 GCC_AS_VERSIONS = {'sdk/__fixsfdi': '2.9', 'sdk/sceGsResetPath': '2.96'}
