@@ -597,6 +597,11 @@ keeps its lowest member's index. Routing a value through a later-declared local
 (`moveEnemy`'s `za`/`zb`) or a one-line inline accessor (`selectTarget`'s `NextPc`,
 `ccSelectTarget`'s `InBattle`/`TypeOf`) moves it down that order. A demoted node can also
 leave the graph a pass earlier, which changes which saved register its neighbors get.
+Spill candidates are chosen by cost over degree. Each reference is weighted by its
+statement's lexical loop depth, so a `do { ... } while (0);` around a few statements
+raises their nodes' costs without emitting code. In `ROOTTOWN03::DrawMap` this makes the
+alpha-pointer temp more expensive than the loop counter, so the counter spills second,
+as in retail.
 In a translation unit that still has assembly fallbacks, tune float-order knobs against the
 linked `.asm.o`: its placeholders leave different arena garbage than the C-only object.
 
