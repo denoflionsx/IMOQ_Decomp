@@ -563,7 +563,186 @@ void ccEnemyG::moveEGG()
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", moveEGG__8ccEnemyGFv);
 #endif
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", checkGold__8ccEnemyGFv);
+
+void ccEnemyG::checkGold()
+{
+    switch (eneId) {
+    case 0x83:
+    case 0x84:
+    case 0x8C:
+    case 0x93:
+    case 0x9A:
+        goldVolume = 1;
+        break;
+    case 0x85:
+    case 0x86:
+    case 0x8D:
+    case 0x94:
+    case 0x9B:
+        goldVolume = 2;
+        break;
+    case 0x87:
+    case 0x88:
+    case 0x8E:
+    case 0x95:
+    case 0x9C:
+        goldVolume = 3;
+        break;
+    case 0x89:
+    case 0x8A:
+    case 0x8F:
+    case 0x96:
+    case 0x9D:
+        goldVolume = 4;
+        break;
+    }
+    switch (eneType) {
+    case 1:
+        switch (eneId) {
+        case 0x83:
+        case 0x85:
+        case 0x87:
+        case 0x89:
+            goldType = 1;
+            break;
+        case 0x84:
+        case 0x86:
+        case 0x88:
+        case 0x8A:
+            goldType = 2;
+            break;
+        }
+        break;
+    case 2:
+        goldType = 3;
+        break;
+    case 3:
+        goldType = 4;
+        break;
+    case 4:
+        goldType = 5;
+        break;
+    }
+    switch (goldVolume) {
+    case 3:
+    case 4:
+        tParam->area = 50000.0f;
+        tParam->territory = 50000.0f;
+        tParam->viewRange = 50000.0f;
+        break;
+    }
+    switch (goldVolume) {
+    case 1:
+        goldParam[0] = 0;
+        goldParam[1] = 0;
+        goldParam[2] = 80;
+        goldParam[3] = 80;
+        break;
+    case 2:
+        switch (goldType) {
+        case 1:
+            goldParam[0] = 1;
+            goldParam[1] = 1;
+            goldParam[2] = 120;
+            goldParam[3] = 120;
+            break;
+        case 2:
+            goldParam[0] = 2;
+            goldParam[1] = 1;
+            goldParam[2] = 150;
+            goldParam[3] = 150;
+            break;
+        case 3:
+            goldParam[0] = 2;
+            goldParam[1] = 1;
+            goldParam[2] = 150;
+            goldParam[3] = 150;
+            break;
+        case 4:
+            goldParam[0] = 2;
+            goldParam[1] = 1;
+            goldParam[2] = 160;
+            goldParam[3] = 160;
+            break;
+        case 5:
+            goldParam[0] = 2;
+            goldParam[1] = 1;
+            goldParam[2] = 140;
+            goldParam[3] = 140;
+            break;
+        }
+        break;
+    case 3:
+        switch (goldType) {
+        case 1:
+            goldParam[0] = enePart & 1;
+            goldParam[1] = enePart & 1;
+            goldParam[2] = ccRandS() % 30 + 180;
+            goldParam[3] = ccRandS() % 20 + 180;
+            break;
+        case 2:
+            goldParam[0] = enePart % 3;
+            goldParam[1] = enePart & 1;
+            goldParam[2] = ccRandS() % 30 + 200;
+            goldParam[3] = ccRandS() % 20 + 200;
+            break;
+        case 3:
+            goldParam[0] = (ccRandS() & 1) + 1;
+            goldParam[1] = (enePart & 1) + 1;
+            goldParam[2] = ccRandS() % 30 + 160;
+            goldParam[3] = ccRandS() % 20 + 160;
+            break;
+        case 4:
+            goldParam[0] = ccRandS() % 3;
+            goldParam[1] = (enePart & 1) + 1;
+            goldParam[2] = ccRandS() % 30 + 170;
+            goldParam[3] = ccRandS() % 20 + 170;
+            break;
+        case 5:
+            goldParam[0] = (ccRandS() & 1) + 1;
+            goldParam[1] = (enePart & 1) + 1;
+            goldParam[2] = ccRandS() % 30 + 170;
+            goldParam[3] = ccRandS() % 20 + 170;
+            break;
+        }
+        break;
+    case 4:
+        switch (goldType) {
+        case 1:
+            goldParam[0] = enePart & 1;
+            goldParam[1] = enePart & 1;
+            goldParam[2] = ccRandS() % 30 + 200;
+            goldParam[3] = ccRandS() % 20 + 210;
+            break;
+        case 2:
+            goldParam[0] = enePart % 3;
+            goldParam[1] = enePart & 1;
+            goldParam[2] = ccRandS() % 30 + 220;
+            goldParam[3] = ccRandS() % 20 + 230;
+            break;
+        case 3:
+            goldParam[0] = (ccRandS() & 1) + 1;
+            goldParam[1] = (enePart & 1) + 1;
+            goldParam[2] = ccRandS() % 30 + 180;
+            goldParam[3] = ccRandS() % 20 + 190;
+            break;
+        case 4:
+            goldParam[0] = ccRandS() % 3;
+            goldParam[1] = (enePart & 1) + 1;
+            goldParam[2] = ccRandS() % 30 + 190;
+            goldParam[3] = ccRandS() % 20 + 200;
+            break;
+        case 5:
+            goldParam[0] = (ccRandS() & 1) + 1;
+            goldParam[1] = (enePart & 1) + 1;
+            goldParam[2] = ccRandS() % 30 + 190;
+            goldParam[3] = ccRandS() % 20 + 200;
+            break;
+        }
+        break;
+    }
+}
+
 void ccEnemyG::setActGold(int act)
 {
     short actNumOld = actNum;
