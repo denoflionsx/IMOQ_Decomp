@@ -185,6 +185,17 @@ inline void MagicCamera(float* vp, float* d, float* offset)
     cameraSetView(vp, 3);
 }
 
+// Inferred inline API; the name is ours.
+inline ccBossParam* BossParamOf(ccChar* c)
+{
+    return (ccBossParam*)c->personality;
+}
+
+inline void SetForbid(short f, ccMenuCtrl* m)
+{
+    m->forbid = f;
+}
+
 static char* Boss05AnmTbl[25] = {
     0, 0, 0, "ANM_ex51act1", 0, 0, 0, 0, 0, 0, 0, 0, "ANM_ex5xnut", "ANM_ex5xact", "ANM_ex5xdea0", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
@@ -326,7 +337,83 @@ void ccBoss05::Affect()
 {
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", Main__8ccBoss05Fv);
+// ccBoss::Main, with the brothers sharing hold and PP and drawn by Slave.
+void ccBoss05::Main()
+{
+    int i;
+    ccChar* ch;
+
+    if (!exit) {
+        CalcRealEx(0);
+        CalcTargetInfo();
+        ccTransPosW2P(centerPosP, centerPos);
+        centerDist = ccGetDist(posP, centerPosP);
+        centerDirc = ccGetDirc(posP, centerPosP);
+        if (stop) {
+            stopCount++;
+            if (stopCount > 60) {
+                stopCount = 0;
+                stop = 0;
+            }
+            moveSpd = 0.0f;
+        }
+        else {
+            stopCount = 0;
+        }
+        if (m_brotherP->condition.hold || m_brotherM->condition.hold) {
+            condition.hold = 1;
+        }
+        else {
+            condition.hold = 0;
+        }
+        Think();
+        Action();
+        if (lockPlayer) {
+            for (i = 0; i < 3; i++) {
+                ch = ccPartyManager.memberChar[i];
+                if (ccCheckTarget(ch)) {
+                    ch->EntryAffect(this, 5, 0x7FFF, 0, 0);
+                }
+            }
+            if ((bReserveForbidMenu == 1 ? 1 : 0) && !ccMenu->forbid && ccMenu->CheckMenuType() == -1) {
+                SetForbid(1, ccMenu);
+                if (bReserveForbidChatExcept) {
+                    ccMenu->forbidChatExcept = 1;
+                }
+                bReserveForbidMenu = 0;
+                bReserveForbidChatExcept = 0;
+            }
+            {
+                short* pp = &((ccBossParam*)personality)->PPcount;
+
+                if (*pp > 0) {
+                    (*pp)++;
+                }
+            }
+        }
+        else if ((bReserveForbidMenu == -1 ? 1 : 0) && ccMenu->CheckMenuType() == -1) {
+            ccMenu->forbid = 0;
+            ccMenu->forbidChatExcept = 0;
+            bReserveForbidMenu = 0;
+            bReserveForbidChatExcept = 0;
+        }
+        Move();
+        if (bossCam && bossCamSW) {
+            bossCam->CamMain();
+        }
+        BossParamOf(m_brotherP)->PPcount = BossParamOf(this)->PPcount;
+        BossParamOf(m_brotherM)->PPcount = BossParamOf(this)->PPcount;
+        Slave();
+        m_slaveHold = 0;
+        if (effSW) {
+            DrawBossEffect();
+        }
+        if (stageSW) {
+            DrawStageEffect();
+        }
+        condition.hold = 0;
+    }
+}
 
 void ccBoss05::Move()
 {
