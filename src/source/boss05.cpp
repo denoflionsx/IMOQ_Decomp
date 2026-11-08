@@ -434,7 +434,63 @@ void ccBoss05::OnThinkDrain()
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkDead__8ccBoss05Fv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkEscape__8ccBoss05Fv);
+// Runs sideways from the target, turning back toward the center at the edge.
+void ccBoss05::OnThinkEscape()
+{
+    int cnt;
+    float d;
+    float md;
+
+    cnt = actCount++;
+    if (!(cnt & 0x1F)) {
+        d = targetDirc - centerDirc;
+        if ((float)fabs(d) < 1.5707964f) {
+            md = targetDirc - 1.5707964f;
+        }
+        else {
+            md = 1.5707964f + targetDirc;
+        }
+        // The game never wraps a direction above pi.
+        if (md > 3.1415927f) {
+            md = md; // FAKEMATCH
+        }
+        else if (md < -3.1415927f) {
+            md += 6.2831855f;
+        }
+        actDirc[2] = md;
+    }
+    if (!IsValidArea(posP)) {
+        actDirc[2] = centerDirc;
+    }
+    ccSetDirc(&moveDirc, actDirc[2], 0x100);
+    switch (actProccess) {
+    case 0:
+        targetChar = SelectTarget(0, 999999.0f);
+        if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+            ExecPattern(2, -1, 0, 0);
+            break;
+        }
+        CalcTargetInfo();
+        if (!IsValidArea(posP)) {
+            moveDirc = centerDirc;
+        }
+        moveSpd = 100.0f;
+        actProccess++;
+        break;
+    case 1:
+        if (cnt >= 60) {
+            moveSpd = 30.0f;
+        }
+        if (cnt == 300) {
+            ChangeNextPattern();
+            break;
+        }
+        if (stop || condition.hold) {
+            moveSpd = 0.0f;
+        }
+        break;
+    }
+}
 
 #ifdef NON_MATCHING
 // SpdDown's constants load in the opposite order (float-node arena state).
@@ -516,7 +572,49 @@ void ccBoss05::OnThinkDataDrainAtk()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkDashCenter__8ccBoss05Fv);
+// Dashes to dashPos, knocking the brothers along with afterimages.
+void ccBoss05::OnThinkDashCenter()
+{
+    sceVu0FVECTOR tpP;
+
+    SpdUp(50.0f, 50.0f);
+    switch (actProccess) {
+    case 0:
+        m_brotherP->EraseCmndTarget();
+        m_brotherM->EraseCmndTarget();
+        actProccess++;
+        ccSeOn3D(0xE5, pos);
+        break;
+    case 1:
+        if ((actCount & 3) == 3) {
+            m_brotherM->EntryAfterImage(0);
+            m_brotherP->EntryAfterImage(0);
+            if (actCount == 3) {
+                ccSeOn3D(0x39, pos);
+            }
+        }
+        if (actCount > 120) {
+            actProccess++;
+            break;
+        }
+        m_brotherP->EntryAffect(this, 5, 0, 0, 0);
+        m_brotherM->EntryAffect(this, 5, 0, 0, 0);
+        sceVu0CopyVector(tpP, dashPos);
+        ccTransPosW2P(tpP, tpP);
+        moveDirc = ccGetDirc(posP, tpP);
+        if (ccGetDist(posP, tpP) < 200.0f) {
+            actProccess++;
+        }
+        dirc[2] = moveDirc;
+        actCount++;
+        break;
+    case 2:
+        m_brotherP->EntryCmndTarget();
+        m_brotherM->EntryCmndTarget();
+        ChangeNextPattern();
+        break;
+    }
+}
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkTornade__8ccBoss05Fv);
 
