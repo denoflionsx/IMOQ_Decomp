@@ -106,7 +106,8 @@ def main():
                         section = elf.get_section(index)
                         jump_table = any(symbol['st_value'] <= offset < symbol['st_value'] + symbol['st_size']
                                          for offset in jump_entries.get(index, ()))
-                        minimum = 16 if jump_table else 8
+                        # MWCC aligns jump tables and objects of 16 bytes or more to 16.
+                        minimum = 16 if jump_table or symbol['st_size'] >= 16 else 8
                         if section.name in ('.sdata', '.sbss'):
                             alignment[symbol.name] = section['sh_addralign']
                         else:

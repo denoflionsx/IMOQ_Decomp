@@ -151,6 +151,7 @@ class ccDamUprStr;
 ccDamUprStr* ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
 void ccHitMarkDisp(ccChar* v, ccChar* p);
 void ccClearSpcCondition();
+void ccBossEffWaveShockCreate(float* pos, float* dirc, float scale);
 extern int compulsionGameOver;
 
 inline short MaxHPOf(ccChar* c)
@@ -239,8 +240,119 @@ void ccBoss06::SetPatternMode(int m)
     patIndex = ExecPatternIndex(tbl[m], 0);
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss06", lit1198_5EC3F0);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", ExecPatternIndex__8ccBoss06FPii);
+int ccBoss06::ExecPatternIndex(int* _patTbl, int _index)
+{
+    int index;
+    int pattern;
+    int af;
+    short an;
+    int st;
+    ccChar* chTbl[3];
+    int chNum;
+    int i;
+
+    index = _index;
+    pattern = _patTbl[index++];
+    // The restart shares this otherwise unused flag's constant.
+    af = 1;
+    moveSpd = 0.0f;
+    ZERO_VECTOR(moveVector);
+    if (pattern == -1) {
+        pattern = _patTbl[0];
+        index = 1;
+    }
+    patNum = pattern;
+    switch (pattern) {
+    case 2:
+        st = patTbl[index++];
+        if (st == -1 && checkPartyAnnihilation() == 0) {
+            st = 30;
+        }
+        m_stopTime = st;
+        m_stopCounter = 0;
+        if (CheckEpitaph()) {
+            ChangeAction(12, 3, 1);
+        }
+        else {
+            ChangeAction(0, 1, 1);
+        }
+        break;
+    case 14:
+        ChangeAction(3, 3, 1);
+        break;
+    case 15:
+        ChangeAction(5, 3, 1);
+        break;
+    case 16:
+        ChangeAction(6, 3, 1);
+        break;
+    case 1:
+        if (CheckEpitaph()) {
+            ChangeAction(13, 3, 1);
+        }
+        else {
+            ChangeAction(4, 3, 1);
+        }
+        break;
+    case 9:
+    case 11:
+    case 10:
+        if (pattern == 9 || pattern == 10) {
+            int target = patTbl[index++];
+
+            if (target < 0) {
+                abs(ccRand());
+                chNum = 0;
+                for (i = 0; i < 3; i++) {
+                    ccChar* ch = ccPartyManager.memberChar[i];
+
+                    if (ccCheckTarget(ch) && ch->condition.dead == 0) {
+                        chTbl[chNum++] = ch;
+                    }
+                }
+                if (chNum == 0) {
+                    ExecPattern(2, -1, 0, 0);
+                    break;
+                }
+                targetChar = chTbl[abs(ccRand()) % chNum];
+            }
+            else {
+                targetChar = SelectTarget(target, 999999.0f);
+            }
+        }
+        if (!ccCheckTarget(targetChar) || targetChar->condition.dead != 0) {
+            targetChar = SelectTarget(3, 999999.0f);
+            if (!ccCheckTarget(targetChar) || targetChar->condition.dead != 0) {
+                ExecPattern(2, 30, 0, 0);
+                return _index;
+            }
+        }
+        CalcTargetInfo();
+        if (pattern == 10) {
+            int s[3] = { 0x9D, 0x9E, 0xA0 };
+
+            s[abs(ccRand() % 3)];
+            ChangeAction(22, 3, 1);
+        }
+        else {
+            int id = patTbl[index++];
+
+            ccItemSkillRequest(this, pattern == 9 ? targetChar : this, id, 1);
+            ExecPattern(2, -2, 0, 0);
+        }
+        break;
+    case 17:
+        ChangeAction(23, 3, 1);
+        break;
+    case 18:
+        ChangeAction(24, 3, 1);
+        break;
+    default:
+        index = ccBoss::ExecPatternIndex(_patTbl, _index);
+        break;
+    }
+    return index;
+}
 void ccBoss06::Main()
 {
     ccBoss::Main();
@@ -527,9 +639,65 @@ void ccBoss06::OnThinkEscape()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", OnThinkTransfer__8ccBoss06Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", OnThinkBackDash__8ccBoss06Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", OnThinkLightBall__8ccBoss06Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", OnThinkWave__8ccBoss06Fv);
+void ccBoss06::OnThinkWave()
+{
+    unsigned int frameNow;
+    int aws;
+    float p[4];
+    float s[4];
+    float v[4];
+
+    switch (actProccess) {
+    case 0:
+        anmw->SetAnm(ccscEff, "ANM_xx11wave", 0);
+        anmw->frameSpd = 0x200;
+        actProccess++;
+        break;
+    case 1:
+        frameNow = anm->frameNow;
+        if (frameNow < 40) {
+            break;
+        }
+        if (frameNow == 40) {
+            // FAKEMATCH: a provisional declaration alters MWCC's float argument order.
+            struct zzSw_0 {
+                int a;
+            };
+            struct zzSw_1 {
+                int a;
+            };
+            ccBossEffWaveShockCreate(pos, dirc, 1.0f);
+            scFadeDef->EntryFlash(15, 0x00E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+        }
+        else if (actCount++ == 15) {
+            condition.drainSP = 100;
+            ccBossSkillDamage(this, pos, 22);
+            condition.drainHP = 0;
+            condition.drainSP = 0;
+        }
+        aws = anmw->AnimateForward();
+        sceVu0CopyVector(p, pos);
+        p[2] += 50.0f;
+        s[0] = s[1] = s[2] = 2.0f;
+        s[3] = 1.0f;
+        anmw->SetMatrix_PosRotZYXScale(p, dirc, s);
+        DrawParts(anmw, 0);
+        if (aws && anmStatus) {
+            ChangeNextPattern();
+        }
+        if (checkCameraShakeRange(pos)) {
+            v[0] = 35.0f;
+            v[1] = 35.0f;
+            v[2] = 35.0f;
+            v[3] = 1.0f;
+            if (bossCam) {
+                bossCam->QuakeCam(v);
+            }
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", OnThinkCharm__8ccBoss06Fv);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss06", lit1693_6AB538);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", OnThinkEyeLaser__8ccBoss06Fv);
 void ccBoss06::OnThinkDead()
 {
@@ -584,7 +752,53 @@ void ccBoss06::OnThinkEpitaph()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", OnThinkEpitaphWave__8ccBoss06Fv);
+void ccBoss06::OnThinkEpitaphWave()
+{
+    int aws;
+    float v[4];
+
+    switch (actProccess) {
+    case 0:
+        anmw->SetAnm(ccscEff, "ANM_xx11wave", 0);
+        anmw->frameSpd = 0x200;
+        actProccess++;
+        break;
+    case 1:
+        if (anm->frameNow < 35) {
+            break;
+        }
+        if (actCount++ == 0) {
+            ccBossEffWaveShockCreate(pos, dirc, 2.0f);
+            // FAKEMATCH: a provisional declaration alters MWCC's float argument order.
+            struct zzSw_0 {
+                int a;
+            };
+            scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+        }
+        else if (actCount == 15) {
+            condition.drainSP = 100;
+            ccBossSkillDamage(this, pos, 22);
+            condition.drainHP = 0;
+            condition.drainSP = 0;
+        }
+        aws = anmw->AnimateForward();
+        anmw->SetMatrix_PosRotZYX(pos, dirc);
+        anmw->Draw();
+        if (anmStatus && aws) {
+            ChangeAction(12, 3, 1);
+        }
+        if (checkCameraShakeRange(pos)) {
+            v[0] = 35.0f;
+            v[1] = 35.0f;
+            v[2] = 35.0f;
+            v[3] = 1.0f;
+            if (bossCam) {
+                bossCam->QuakeCam(v);
+            }
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", OnThinkDataDrainAtk__8ccBoss06Fv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss06", lit1913_5EC410);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", OnThinkMagic__8ccBoss06Fv);
