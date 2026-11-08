@@ -881,7 +881,176 @@ void ccEnemy::dispEnemy()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", dispEnemy__7ccEnemyFv);
 #endif
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", defaultThink__7ccEnemyFv);
+// Default action state machine, indexed by actNum.
+void ccEnemy::defaultThink()
+{
+    if (0.0f != tParam->atkRangeA && (actCnt & 3) == 1 && actNum != 6) {
+        selectTarget(0);
+        if (targetDist > tParam->atkRangeA) {
+            selectTarget();
+        }
+    }
+    switch (actNum) {
+    case 0:
+        actCnt++;
+        if (mycon->paralysis || mycon->sleep || (mycon->hold && eventMng->puppetShow)) {
+            break;
+        }
+        if (mycon->hold) {
+            if (damageCnt && !atkDellay && targetFlag && targetDist < tParam->atkRangeC && raceId) {
+                setAct(6);
+            }
+            break;
+        }
+        if (targetFlag) {
+            if (targetDist > tParam->atkRangeC) {
+                if (actCnt > 30) {
+                    setAct(3);
+                }
+            }
+            else if (tParam->atkRangeA && targetDist < tParam->atkRangeA) {
+                setAct(1);
+            }
+            else if (!atkDellay) {
+                setAct(6);
+            }
+        }
+        else if (selectTarget()) {
+            setAct(3);
+        }
+        else if ((actCnt & 0x3F) == 0x3F && (ccRand() & 1)) {
+            setAct(2);
+        }
+        break;
+    case 1:
+        actCnt++;
+        if (targetFlag) {
+            if (targetDist > tParam->atkRangeB && actCnt > 16) {
+                if (!raceId) {
+                    setAct(6);
+                }
+                else if (!atkDellay || lifeRate < 0.5f || (ccRand() & 1)) {
+                    setAct(6);
+                }
+                else {
+                    atkDellay >>= 1;
+                    setAct(5);
+                }
+            }
+            if (actCnt > 240 || (actCnt > 90 && hitCnt > 90)) {
+                setAct(6);
+                if (actNum == 6) {
+                    hitCnt = 0;
+                }
+            }
+            if (!atkDellay && raceId && actCnt > 16) {
+                if (!mycon->hold) {
+                    if (selectAttack()) {
+                        setAct(6);
+                    }
+                }
+                else if (damageCnt) {
+                    setAct(6);
+                }
+            }
+        }
+        else {
+            setAct(5);
+        }
+        break;
+    case 2:
+        actCnt++;
+        if (!(actCnt & 0xFF) && (ccRand() & 3)) {
+            setAct(5);
+        }
+        if (selectTarget()) {
+            setAct(3);
+        }
+        break;
+    case 3:
+        actCnt++;
+        if (targetFlag) {
+            if (targetDist < tParam->atkRangeB) {
+                setAct(5);
+            }
+        }
+        else {
+            setAct(5);
+        }
+        if (actCnt > 240 && !(ccRand() & 7)) {
+            setAct(5);
+        }
+        break;
+    case 4:
+        actCnt++;
+        if (baseDist > tParam->territory) {
+            if (actCnt > 240 && !(actCnt & 0x1F) && (ccRand() & 1)) {
+                setAct(5);
+            }
+        }
+        else {
+            setAct(5);
+        }
+        break;
+    case 5:
+        actCnt++;
+        if (speed < 1.0f) {
+            speed = 0.0f;
+            setAct(0);
+        }
+        break;
+    case 6:
+        if (!actCnt) {
+            actionFlag = 0;
+        }
+        actCnt++;
+        if ((atkNum == 4 || atkNum == 5) && ccSkillRangeCheck(skillParam, targetDist)) {
+            targetPtr->EntryAffect(this, 5, 0, 0, 0);
+        }
+        if (actionFlag || actCnt > 240) {
+            setAct(0);
+            actionFlag = 0;
+            setInterval();
+        }
+        break;
+    case 7:
+        if (!actCnt) {
+            actionFlag = 0;
+        }
+        actCnt++;
+        damageCnt++;
+        if (actionFlag) {
+            if (mycon->paralysis || mycon->sleep || (mycon->hold && eventMng->puppetShow)) {
+                setAct(0);
+            }
+            else if (0.0f != tParam->atkRangeA) {
+                if (!raceId || lifeRate < 0.5f || !(ccRand() & 3)) {
+                    selectTarget(ccRand() % 3);
+                    setAct(1);
+                }
+                else {
+                    setAct(0);
+                }
+            }
+            else if (!atkDellay && selectTarget()) {
+                setAct(6);
+            }
+            else {
+                setAct(0);
+            }
+            actionFlag = 0;
+        }
+        else if (actCnt > 240) {
+            setAct(0);
+        }
+        break;
+    case 8:
+    case 9:
+        actCnt++;
+        break;
+    }
+}
+
 // Overrides the current action for range limits, conditions, damage and death.
 void ccEnemy::interruptThink()
 {
