@@ -543,7 +543,66 @@ void ccBoss05::OnThinkDrain()
     patIndex = ExecPatternIndex(tbl, 0);
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkDead__8ccBoss05Fv);
+// Places a brother at boss-local posB. The name is ours.
+inline void SetBrotherPos(ccBoss05Brother* br, float* posB)
+{
+    ((ccBoss05*)br->master)->TransPosB2W(br->pos, posB);
+    sceVu0CopyVector(br->m_posB, posB);
+}
+
+// Places the brothers on either side of the boss and frames the death with the event camera.
+void ccBoss05::OnThinkDead()
+{
+    sceVu0FVECTOR posB;
+    float d;
+    sceVu0FMATRIX mat;
+    sceVu0FVECTOR vp;
+    sceVu0FVECTOR offset;
+    sceVu0FVECTOR dirc;
+
+    switch (actProccess) {
+    case 0:
+        OffBodyHit();
+        m_brotherP->Order(14);
+        m_brotherM->Order(14);
+        // FAKEMATCH: loading centerDirc into d first keeps retail's register.
+        d = centerDirc;
+        d = 1.5707964f + d;
+        if (d > 3.1415927f) {
+            d -= 6.2831855f;
+        }
+        ClearVector(posB);
+        posB[0] = 300.0f;
+        sceVu0UnitMatrix(mat);
+        sceVu0RotMatrixZ(mat, mat, 1.5707964f);
+        sceVu0RotMatrixZ(mat, mat, d);
+        sceVu0ApplyMatrix(posB, mat, posB);
+        SetBrotherPos(m_brotherP, posB);
+        d = centerDirc - 1.5707964f;
+        if (d < -3.1415927f) {
+            d += 6.2831855f;
+        }
+        ClearVector(posB);
+        posB[0] = 300.0f;
+        sceVu0UnitMatrix(mat);
+        sceVu0RotMatrixZ(mat, mat, 1.5707964f);
+        sceVu0RotMatrixZ(mat, mat, d);
+        sceVu0ApplyMatrix(posB, mat, posB);
+        SetBrotherPos(m_brotherM, posB);
+        ClearVector(dirc);
+        ClearVector(offset);
+        sceVu0CopyVector(vp, pos);
+        offset[0] = 3000.0f;
+        offset[2] = 100.0f;
+        vp[2] += 500.0f;
+        dirc[2] = centerDirc;
+        MagicCamera(vp, dirc, offset);
+        actProccess++;
+        break;
+    case 1:
+        break;
+    }
+}
 
 // Runs sideways from the target, turning back toward the center at the edge.
 void ccBoss05::OnThinkEscape()
