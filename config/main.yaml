@@ -79,7 +79,7 @@ segments:
   - [0x10038, asm, sdk/sceDevVif0Reset]
   - [0x10368, c, sdk/sceGifPkInit]
   - [0x10378, c, sdk/sceGifPkReset]
-  - [0x10388, asm, sdk/sceGifPkTerminate]
+  - [0x10388, c, sdk/sceGifPkTerminate]
   - [0x103e0, c, sdk/sceGifPkCnt]
   - [0x10458, asm, sdk/sceGifPkRef]
   - [0x104f0, c, sdk/sceGifPkEnd]
