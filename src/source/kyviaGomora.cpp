@@ -3,6 +3,10 @@
 #include "source/calc.h"
 #include "stdlib.h"
 
+#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
+
+extern ccChar* cmndPcRoot;
+
 static signed short GomoList1_1[5] = { 3, 3, 3, 2, 0 };
 static signed short GomoList1_2[5] = { 0, 1, 1, 1, 2 };
 static signed short GomoList1_3[5] = { 3, 3, 0, 1, 2 };
@@ -68,8 +72,29 @@ int kyviaGomora::GetAttribute()
 }
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", StartInit__11kyviaGomoraFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", __ct__11kyviaGomoraFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", __dt__11kyviaGomoraFv);
+kyviaGomora::kyviaGomora()
+{
+    t.color = -1;
+    t.colorAlpha = 0.0f;
+    t.colorSpd = 0.0f;
+    t.maxFrame = 0.0f;
+    t.transparency = 0.0f;
+    t.transSpd = 0.0f;
+    ZERO_VECTOR(t.ss);
+    ZERO_VECTOR(t.es);
+    t.scaleTime = 0.0f;
+    InitData();
+}
+
+kyviaGomora::~kyviaGomora()
+{
+    if (clump) {
+        delete clump;
+    }
+    delete anm;
+    delete anmw;
+}
+
 void kyviaGomora::SetGomoraState(int sta)
 {
     switch (sta) {
@@ -101,7 +126,28 @@ void kyviaGomora::NextGList()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", ListStepUp__11kyviaGomoraFi);
+// Selects move list num for the current level when it exists.
+void kyviaGomora::ListStepUp(int num)
+{
+    switch (KyviaLV) {
+    case 1:
+        if (AllGomoraList_1[num]) {
+            MasterList = AllGomoraList_1[num];
+        }
+        break;
+    case 2:
+        if (AllGomoraList_2[num]) {
+            MasterList = AllGomoraList_2[num];
+        }
+        break;
+    case 4:
+        if (AllGomoraList_4[num]) {
+            MasterList = AllGomoraList_4[num];
+        }
+        break;
+    }
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", Think__11kyviaGomoraFv);
 void kyviaGomora::TargetSetting()
 {
@@ -127,7 +173,42 @@ void kyviaGomora::ActionDecision()
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", TimeAuraCount__11kyviaGomoraFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", CheckCountAtkTime__11kyviaGomoraFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", RndTarget__11kyviaGomoraFv);
+// Picks a random target; falls back to the first living player.
+ccChar* kyviaGomora::RndTarget()
+{
+    ccChar* target;
+    int Retake;
+    int num;
+    int CharFlg;
+    int n;
+    ccChar* pc;
+
+    Retake = 0;
+    num = 0;
+    for (pc = cmndPcRoot; pc; pc = pc->cmndLink) {
+        num++;
+    }
+retry:
+    CharFlg = abs(ccRand() % 15);
+    target = SelectTarget(CharFlg, 999999.0f);
+    if (Retake > 0 && !target) {
+        Retake--;
+        ccInitRand();
+        goto retry;
+    }
+    if (Retake <= 0 && !target) {
+        pc = cmndPcRoot;
+        for (n = 0; n < num; n++) {
+            if (pc->HP > 0) {
+                target = pc;
+                break;
+            }
+            pc = pc->cmndLink;
+        }
+    }
+    return target;
+}
+
 // Picks a random skill ID from the support (1) or debuff (2) list.
 int kyviaGomora::GetRndSkill(int type)
 {
