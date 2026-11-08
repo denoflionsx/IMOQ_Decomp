@@ -242,7 +242,7 @@ segments:
   - [0x34b60, asm, sdk/strstr]
   - [0x34be8, asm, sdk/strupr]
   - [0x34c38, asm, sdk/__sprint]
-  - [0x366b0, asm, sdk/_write_r]
+  - [0x366b0, c, sdk/_write_r]
   - [0x36710, asm, sdk/__swsetup]
   - [0x36820, asm, system/libcc3d]
   - [0x400e0, cpp, system/shadow]
