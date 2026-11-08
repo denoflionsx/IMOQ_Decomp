@@ -8,6 +8,7 @@ class ccBossParam;
 class ccBossParamData;
 #endif
 class ccNpcParam;
+class ccEnemyParam;
 class ccAnm;
 class ccClump;
 class ccSpcParam;
@@ -232,6 +233,9 @@ public:
     int Draw();
     int CalcBattleDamage(ccChar* t, int s, float mag, int h);
     void EntryAffect(ccChar* ch, short t, short p0, short p1, short p2);
+#ifdef CCCHAR_ENEMY_PARAM
+    void ClearCondition(ccEnemyParam* ep);
+#endif
 }; /* size 0xe0 */
 
 class ccCharHit {
