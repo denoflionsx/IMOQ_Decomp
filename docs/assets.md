@@ -27,7 +27,7 @@ rebuild byte for byte. Packing reruns only when a file or folder under `disc/` c
 | `VOICE*/SPC*.BIN`, `BGM.BIN`, `FOOD*.BIN` | `<bank>.json` and one WAV per line (48 kHz; `BGM` is stereo); `VOICE/seWavTbl.json` maps GCMN's line tables to the files |
 | other `VOICE*` banks | one WAV per bank |
 | `STREAM/*.BIN` | `STREAM/streams.json` (members, retail tables) and one CCS folder per member under `STREAM/<archive>/` |
-| executable text | `TEXT/<unit>.json`: message tables decoded to UTF-8 (so far `strmsg`, the cutscene subtitles, `evmsg`, the event dialogue, GCMN's `msgtbl`, field, shop, and character messages, DESKTOP's mail (`mailtbl`, `mailtblp`), TOPPAGE's message board (`bbsmsg`, `bbsmsgP`), the menus' text (`menumsg`), the party members' chat (`spcchat`), the town players' speech bubbles (`rtownnpc`'s chat tables), and GCMN's item and equipment tables (`itemtbl`, `equiptbl`)) |
+| executable text | `TEXT/<unit>.json`: message tables decoded to UTF-8 (so far `strmsg`, the cutscene subtitles, `evmsg`, the event dialogue, GCMN's `msgtbl`, field, shop, and character messages, DESKTOP's mail (`mailtbl`, `mailtblp`), TOPPAGE's message board (`bbsmsg`, `bbsmsgP`), the menus' text (`menumsg`), the party members' chat (`spcchat`), the town players' speech bubbles (`rtownnpc`'s chat tables), and GCMN's parameter tables: items, equipment, skills, enemies, bosses, town characters, and field objects (`itemtbl`, `equiptbl`, `skilltbl`, `enemytbl`, `bosstbl`, `npctbl`, `gimtbl`)) |
 | `SNDDATA.BIN`, `PSS`, `MODULES`, `ICON.BIN`, `OUTSIDE.BIN` | copied unchanged |
 
 The pipeline lives in `tools/assets/`:
@@ -204,7 +204,22 @@ battle effects (`"beff"`), `"level"`, and three `"skillID"`s. Codes are four-cha
 constants such as `"R000"`, written to C as `'R000'`. Descriptions are lists of lines
 when they have more than one. The last literal of a unit reaches the next object:
 `equiptbl`'s last description keeps an extra NUL that places `gameover`'s 8-aligned
-literals. With names and descriptions case-swapped and written into RAM from the free-roam
+literals.
+
+`skilltbl` (`skillTbl`), `bosstbl` (`bossTbl`), `enemytbl` (`ccEntryRaceTbl` and
+`enemyTbl`), `npctbl` (`npcTbl`), and `gimtbl` (`gimmickTbl`) work the same way. Floats
+are written as the shortest decimal that gives back the same value. Pointers name their
+symbol: an entry function by its unmangled name (`"ccEntryRtownMerchant"`), a message
+table in `msgtbl` (`"weaponMsg"`), or an enemy's animation table (`"e1x1AnmTbl"`); the
+include declares each one it uses, so a pointer can name any of the same kind. `"clut"`
+is a `char[30]` held in the entry, so it must stay under 30 bytes. Enemies' attacks
+and skills (`"skill"`) are whole `ccSkillParam`s, with their own names.
+With skill names and descriptions case-swapped and written into RAM from the free-roam
+savestate, the Skills menu listed "tIGER cLAWS" ("sPIN LIKE A TOP AND SLASH AT HIGH SPEED.").
+A name pooled with a model or file name must change with it, or the pool splits and the
+rodata grows.
+
+With names and descriptions case-swapped and written into RAM from the free-roam
 savestate, the Items menu listed "hEALTH dRINK" ("rESTORE 150 hp.") and Equipment showed
 "sTEEL bLADES".
 

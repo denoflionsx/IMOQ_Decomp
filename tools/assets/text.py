@@ -31,8 +31,9 @@ are static and sit among its other data; only they are generated. A string with 
 enough for the small data section land there, as the compiler places them; the JSON lists every object in source
 order, recovered by taking next whichever object first uses the next string in the retail layout.
 
-Parameter units (itemtbl, equiptbl in GCMN) hold ccItemParam and ccEquipmentParam: names, models, and descriptions
-among stats, item codes (four-character constants such as 'R000'), and prices. Every field is kept by its DWARF name.
+Parameter units (itemtbl, equiptbl, skilltbl, enemytbl, bosstbl, npctbl, gimtbl in GCMN) hold arrays of classes
+whose names, models, and descriptions sit among stats, item codes (four-character constants such as 'R000'), prices,
+and pointers to entry functions, messages, and animations. Every field is kept by its DWARF name.
 
 Retail strings sometimes carry extra NULs that the game never reads but that keep each string's size, which
 MWCC aligns to 16 bytes from 16 bytes up and to 8 below. Unpacking recovers them from the retail layout:
@@ -90,11 +91,16 @@ class StringUnit:
 
 class ParamUnit:
     """Arrays of a parameter class whose fields mix strings with numbers, given as (name, field) pairs: 's' a
-    string, 'i' an int, 'c' an int given as a four-character code, 'h' a short, a (field, count) tuple an array, and a list of pairs a member class."""
+    string, 'aN' a string in a char[N], 'i' an int, 'c' an int given as a four-character code, 'h' a short, 'f' a
+    float, 'p' a pointer to a symbol (a function by its unmangled name), 'xN' N bytes of the compiler's alignment
+    padding, 'z' an int member the header declares over a gap the DWARF leaves (always zero), a (field, count) tuple
+    an array, and a list of pairs a member class. A table is a name, or (name, class, fields) when it differs from the
+    unit's. externs gives the declaration of each symbol a pointer field (by its dotted path) may name."""
     kind = 'params'
 
-    def __init__(self, cls, fields, tables, header, overlay):
-        self.cls, self.fields, self.tables, self.header, self.overlay = cls, fields, tables, header, overlay
+    def __init__(self, cls, fields, tables, header, overlay, externs=None):
+        self.tables = [(t, cls, fields) if isinstance(t, str) else t for t in tables]
+        self.header, self.overlay, self.externs = header, overlay, externs or {}
 
 
 ITEM_FIELDS = [('name', 's'), ('code', 'c'), ('skillID', 'i'), ('price', 'i'), ('str', 's')]
@@ -105,10 +111,33 @@ EQUIPMENT_FIELDS = [
              ('tolerance', [('spirit', 'h'), ('body', 'h')])]),
     ('beff', [(name, 'h') for name in 'drainHP drainSP critical dying invincible'.split()]),
     ('code', 'c'), ('level', 'h'), ('skillID', ('h', 3)), ('price', 'i'), ('str', 's')]
+CHAR_BASE_FIELDS = [('name', 's'), ('ccsname', 's'), ('type', 'i'), ('id', 'h'), ('level', 'h'), ('exp', 'h'), (None, 'x2'),
+                    ('gold', 'i'), ('height', 'f'), ('width', 'f'), ('msg', 'p')]
+BOSS_FIELDS = [
+    ('base', CHAR_BASE_FIELDS), ('maxHP', 'h'), ('maxSP', 'h'), ('elm', EQUIPMENT_FIELDS[3][1]), ('beff', EQUIPMENT_FIELDS[4][1]),
+    ('maxPP', 'h'), ('pDefPP', 'h'), ('mDefPP', 'h'), ('item', ('i', 3)), ('Exdefense', 'h'), (None, 'x2')]
+ENTRY_FIELDS = [('exist', 'i'), ('func', 'p'), ('esize', 'i'), ('ep', 'p'), ('ccsc', 'p'), ('ccsc2', 'p'), ('anm', 'p'), (None, 'z'),
+                ('clut', 'a30'), (None, 'x2'), ('fileList', [('category', 'i'), ('name', 's')])]
+ENTRY_EXTERNS = {'param.base.msg': 'extern ccEvMsgData {}[];', 'entry.func': 'ccChar* {}(ccEntry* entry);',
+                 'entry.anm': 'extern char {}[][30];', 'func': 'ccChar* {}(ccEntry* entry);'}
+SKILL_FIELDS = [
+    ('name', 's'), ('filename', 's'), ('atk', 'h'), ('hit', 'h'),
+    ('attribute', [(name, 'h') for name in 'soil water fire wind thunder dark'.split()]),
+    ('condition', 'i'), ('triggerRange', 'f'), ('targetRange', 'f'), ('targetType', 'i'), ('cost', 'i'), ('type', 'i'),
+    ('level', 'h'), ('dmgRate', 'h'), ('str', 's')]
+
+NPC_FIELDS = [('param', [('base', CHAR_BASE_FIELDS)]), (None, 'z'), ('entry', ENTRY_FIELDS)]
+ENEMY_FIELDS = [
+    ('param', BOSS_FIELDS), ('entry', ENTRY_FIELDS),
+    ('think', [(name, 'f') for name in 'area territory viewRange atkRangeA atkRangeB atkRangeC'.split()]
+     + [('attackDelay', 'i'), ('maxSpd', 'f'), ('anmSpd', 'f'), ('targetType', 'i')]),
+    ('skill', [('atc0', SKILL_FIELDS), ('atc1', SKILL_FIELDS), ('mag0', 'i'), ('mag1', 'i'), ('ski0', SKILL_FIELDS),
+               ('ski1', SKILL_FIELDS)])]
+RACE_FIELDS = [('func', 'p'), ('raceNum', 'i'), ('seCategory', 'i')]
 
 
 def field_format(fields):
-    """The packed struct format of fields; the classes here need no padding between members."""
+    """The packed struct format of fields, with their padding given as fields."""
     out = ''
     for _, field in fields:
         if isinstance(field, list):
@@ -116,7 +145,8 @@ def field_format(fields):
         elif isinstance(field, tuple):
             out += field_format([(None, field[0])] * field[1])
         else:
-            out += {'s': 'I', 'i': 'i', 'c': 'i', 'h': 'h'}[field]
+            out += f'{field[1:]}{field[0].replace("a", "s")}' if field[0] in 'xa' else {
+                's': 'I', 'i': 'i', 'z': 'i', 'c': 'i', 'h': 'h', 'f': 'f', 'p': 'I'}[field]
     return out
 
 
@@ -174,6 +204,30 @@ UNITS = {
         [('rtpcChatTbl', 'rtpc4ChatTbl')],
         ["// Town players' speech bubbles: general, by shop (weapon, magic, item, elf, record, gate), and conversations."],
         overlay=('DATA/GCMN.PRG', GCMN_BASE), static=True),
+    'enemytbl': ParamUnit(
+        'ccEnemyTable', ENEMY_FIELDS, [('ccEntryRaceTbl', 'ccEnemyRace', RACE_FIELDS), 'enemyTbl'],
+        ['// Enemies: each race\'s entry function, then every enemy\'s parameters (name, model, stats), entry (entry',
+         '// function, animations, colour table, file), behaviour, and attacks and skills.'],
+        ('DATA/GCMN.PRG', GCMN_BASE), ENTRY_EXTERNS),
+    'bosstbl': ParamUnit(
+        'ccBossParamData', BOSS_FIELDS, ['bossTbl'],
+        ['// Bosses: name, model, type, ID, level, experience, gold, size, stats, battle effects, PP, items, and Exdefense.'],
+        ('DATA/GCMN.PRG', GCMN_BASE)),
+    'npctbl': ParamUnit(
+        'ccNpcTable', NPC_FIELDS, ['npcTbl'],
+        ['// Town characters: name, model, size, and messages, then the entry (entry function, animations, colour table,',
+         '// file).'],
+        ('DATA/GCMN.PRG', GCMN_BASE), ENTRY_EXTERNS),
+    'gimtbl': ParamUnit(
+        'ccGimmickTable', NPC_FIELDS, ['gimmickTbl'],
+        ['// Field objects (treasure, food, idols, gates): name, model, and size, then the entry (entry function,',
+         '// animations, colour table, file).'],
+        ('DATA/GCMN.PRG', GCMN_BASE), ENTRY_EXTERNS),
+    'skilltbl': ParamUnit(
+        'ccSkillParam', SKILL_FIELDS, ['skillTbl'],
+        ['// Skills: name, file, attack, hit, attributes, condition, ranges, target type, cost, type, level, damage rate,',
+         '// and description.'],
+        ('DATA/GCMN.PRG', GCMN_BASE)),
     'itemtbl': ParamUnit(
         'ccItemParam', ITEM_FIELDS, 'itemTblR itemTblD itemTblU itemTblX itemTblT itemTblE'.split(),
         ['// Items by category: name, item code, skill, price, and description.'],
@@ -450,16 +504,17 @@ def unpack_strings(elf, memory, unit):
 
 
 def unpack_params(elf, memory, unit):
-    form = '<' + field_format(unit.fields)
-    size, records = struct.calcsize(form), {}
-    for table in unit.tables:
+    records = {}
+    for table, _, fields in unit.tables:
+        form = '<' + field_format(fields)
         entry = symbol(elf, table)
         raw = memory.read(entry['st_value'], entry['st_size'])
-        records[table] = [struct.unpack_from(form, raw, i) for i in range(0, len(raw), size)]
+        records[table] = [struct.unpack_from(form, raw, i) for i in range(0, len(raw), struct.calcsize(form))]
+    fields_of = {table: fields for table, _, fields in unit.tables}
     # A string runs to the next one, and the last to its first empty line; NULs inside separate its lines. The
     # last string's padding reaches the next object, a literal aligned by its own size.
-    strings = sorted({value for rows in records.values() for row in rows for value, kind in zip(row, kinds(unit.fields))
-                      if kind == 's' and value})
+    strings = sorted({value for table, rows in records.items() for row in rows
+                      for value, kind in zip(row, kinds(fields_of[table])) if kind == 's' and value})
     literals, decoded = Literals(), {}
     for address, following in zip(strings, strings[1:] + [None]):
         raw = memory.read(address, following - address) if following else memory.read(address, 4096).split(b'\0\0')[0] + b'\0'
@@ -469,9 +524,15 @@ def unpack_params(elf, memory, unit):
     following = next(entry for entry in objects(elf) if entry['st_value'] > strings[-1])
     literals.place((following['st_value'], alignment(following['st_size'])))
 
+    names = {entry['st_value']: entry.name.split('__F')[0] if entry['st_info']['type'] == 'STT_FUNC' else entry.name
+             for entry in elf.get_section_by_name('.symtab').iter_symbols()
+             if entry['st_info']['type'] in ('STT_OBJECT', 'STT_FUNC') and entry['st_value']}
+
     def build(fields, values):
         row = {}
         for name, field in fields:
+            if isinstance(field, str) and field[0] == 'x':
+                continue
             if isinstance(field, list):
                 row[name] = build(field, values)
             elif isinstance(field, tuple):
@@ -481,10 +542,26 @@ def unpack_params(elf, memory, unit):
                 row[name] = string_value(decoded[address]['lines'], decoded[address]['pad']) if address else None
             elif field == 'c':
                 row[name] = tag(next(values))
+            elif field == 'f':
+                row[name] = short_float(next(values))
+            elif field == 'p':
+                address = next(values)
+                if address and address not in names:
+                    raise ValueError(f'{name}: {address:#x} is not the start of a symbol')
+                row[name] = names[address] if address else None
+            elif field == 'z':
+                if next(values):
+                    raise ValueError('a member over a DWARF gap is not zero')
+            elif field[0] == 'a':
+                raw = next(values)
+                text = raw.split(b'\0')[0]
+                if raw[len(text):].strip(b'\0'):
+                    raise ValueError(f'{name}: {raw!r} has bytes after its NUL')
+                row[name] = decode(text)
             else:
                 row[name] = next(values)
         return row
-    return {table: [build(unit.fields, iter(row)) for row in rows] for table, rows in records.items()}
+    return {table: [build(fields_of[table], iter(row)) for row in rows] for table, rows in records.items()}
 
 
 def kinds(fields):
@@ -495,9 +572,19 @@ def kinds(fields):
             out += kinds(field)
         elif isinstance(field, tuple):
             out += [field[0]] * field[1]
-        else:
-            out.append(field)
+        elif field[0] != 'x':
+            out.append(field[0] if field[0] == 'a' else field)
     return out
+
+
+def short_float(value):
+    """The shortest decimal that gives back the same single-precision float."""
+    exact = struct.pack('<f', value)
+    for digits in range(1, 10):
+        text = f'{value:.{digits}g}'
+        if struct.pack('<f', float(text)) == exact:
+            return float(text)
+    return value
 
 
 def tag(value):
@@ -637,6 +724,11 @@ def include_strings(unit, name, tables):
 def initialiser(fields, row, where):
     parts = []
     for name, field in fields:
+        if isinstance(field, str) and field[0] == 'x':
+            continue
+        if field == 'z':
+            parts.append('0')
+            continue
         value = row[name]
         if isinstance(field, list):
             parts.append(initialiser(field, value, where))
@@ -648,16 +740,53 @@ def initialiser(fields, row, where):
             if len(value.encode('ascii')) != 4:
                 raise ValueError(f'{where} {name}: {value!r} is not four characters')
             parts.append(f"'{value}'")
+        elif field == 'f':
+            parts.append(c_float(value))
+        elif field == 'p':
+            parts.append(value or '0')
+        elif field[0] == 'a':
+            raw = encode(value, f'{where} {name}')
+            if len(raw) >= int(field[1:]):
+                raise ValueError(f'{where} {name}: {value!r} does not fit in char[{field[1:]}] with its NUL')
+            parts.append(c_literal(raw))
         else:
             parts.append(str(value))
     return '{ ' + ', '.join(parts) + ' }'
 
 
+def c_float(value):
+    text = repr(float(value))
+    return (text if 'e' in text or '.' in text else text + '.0') + 'f'
+
+
+def pointers(fields, row, path=''):
+    """(field path, symbol) for each pointer that names a symbol."""
+    for name, field in fields:
+        if isinstance(field, list):
+            yield from pointers(field, row[name], f'{path}{name}.')
+        elif field == 'p' and row[name]:
+            yield path + name, row[name]
+        elif isinstance(field, tuple) and field[0] == 'p':
+            raise ValueError('pointer arrays are not supported')
+
+
 def include_params(unit, name, tables):
     lines = unit.header + [GENERATED, '']
+    declared, classes = [], {table: (cls, fields) for table, cls, fields in unit.tables}
     for table, rows in tables.items():
-        lines.append(f'{unit.cls} {table}[{len(rows)}] = {{')
-        lines += [f'    {initialiser(unit.fields, row, f"TEXT/{name}.json {table}[{i}]")},' for i, row in enumerate(rows)]
+        for i, row in enumerate(rows):
+            for path, target in pointers(classes[table][1], row):
+                if path not in unit.externs:
+                    raise ValueError(f'TEXT/{name}.json {table}[{i}] {path}: this field must stay null')
+                if unit.externs[path].format(target) not in declared:
+                    declared.append(unit.externs[path].format(target))
+    # Functions first, then data, each in order of first use.
+    declared.sort(key=lambda line: line.startswith('extern'))
+    lines += declared + ([''] if declared else [])
+    for table, rows in tables.items():
+        cls, fields = classes[table]
+        lines.append(f'{cls} {table}[{len(rows)}] = {{')
+        lines += [f'    {initialiser(fields, row, f"TEXT/{name}.json {table}[{i}]")},' for i, row in enumerate(rows)]
         lines += ['};', '']
     return lines
 
