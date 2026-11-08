@@ -1603,7 +1603,26 @@ NameEntry_Control::~NameEntry_Control()
     Delete();
 }
 
-#ifdef NON_MATCHING
+inline void SetLayer(ccSprite* sprite, ccLayer* layer)
+{
+    sprite->layer = layer;
+}
+
+inline void SetFont(ccKanji* kanji, int type)
+{
+    kanji->kt = type;
+}
+
+inline void FillName(char* name, int count)
+{
+    int n;
+
+    for (n = 0; n < count; n++) {
+        name[n] = '_';
+    }
+    name[n] = 0;
+}
+
 void NameEntry_Control::Init()
 {
     int n;
@@ -1638,14 +1657,8 @@ void NameEntry_Control::Init()
     strcpy(m_TempName, "\0");
     strcpy(m_TrueName, "\0");
     strcpy(m_TrueGameName, "\0");
-    for (n = 0; n < 7; n++) {
-        m_MyName[n] = '_';
-    }
-    m_MyName[n] = 0;
-    for (n = 0; n < 18; n++) {
-        m_SurName[n] = '_';
-    }
-    m_SurName[n] = 0;
+    FillName(m_MyName, 7);
+    FillName(m_SurName, 18);
     strcpy(m_GameName, "Kite");
     for (n = strlen("Kite"); n < 14; n++) {
         m_GameName[n] = '_';
@@ -1657,17 +1670,17 @@ void NameEntry_Control::Init()
     m_MainAct = 0;
     ReserveACT = -1;
     m_menu = new ccKanji;
-    m_menu->layer = m_KanjiLayer;
+    SetLayer(m_menu, m_KanjiLayer);
     m_menu->SetColor(7);
     m_kanjiName = new ccKanji;
-    m_kanjiName->layer = m_KanjiLayer;
+    SetLayer(m_kanjiName, m_KanjiLayer);
     m_kanjiName->SetColor(7);
-    m_kanjiName->kt = 3;
+    SetFont(m_kanjiName, 3);
     m_EnterEnd = new ccKanji;
-    m_EnterEnd->layer = m_KanjiLayer;
+    SetLayer(m_EnterEnd, m_KanjiLayer);
     m_EnterEnd->SetColor(7);
     m_KanjiInfo = new ccKanji;
-    m_KanjiInfo->layer = m_KanjiLayer;
+    SetLayer(m_KanjiInfo, m_KanjiLayer);
     m_KanjiInfo->SetColor(18);
     m_KanjiInfo->ctrl &= ~0x10;
     m_Blockbuf = new char[1][14];
@@ -1678,16 +1691,16 @@ void NameEntry_Control::Init()
     SearchPoint();
     m_RealName = new ccKanji[2];
     for (n = 0; n < 2; n++) {
-        m_RealName[n].layer = m_KanjiLayer;
+        SetLayer(&m_RealName[n], m_KanjiLayer);
         m_RealName[n].SetColor(7);
-        m_RealName[n].kt = 3;
+        SetFont(&m_RealName[n], 3);
     }
     m_KanjiList = new ccKanji[6];
     m_BreakNum = 0;
     for (n = 0; n < 6; n++) {
-        m_KanjiList[n].layer = m_KanjiLayer;
+        SetLayer(&m_KanjiList[n], m_KanjiLayer);
         m_KanjiList[n].SetColor(7);
-        m_KanjiList[n].kt = 3;
+        SetFont(&m_KanjiList[n], 3);
     }
     m_RemitLine = 6;
     m_dat = new ExtCutInData;
@@ -1697,40 +1710,40 @@ void NameEntry_Control::Init()
     ccInitMenuWindow(m_KanjiLayer);
     m_Windows = new ccMenuWindow;
     m_Windows->SetPrim(300, 0);
-    m_Windows->layer = m_KanjiLayer;
+    SetLayer(m_Windows, m_KanjiLayer);
     m_Windows->SetType(1);
     m_Windows->InitCursol(0);
     m_WinWaku = new ccMenuWindow;
     m_WinWaku->SetPrim(300, 0);
-    m_WinWaku->layer = m_KanjiLayer;
+    SetLayer(m_WinWaku, m_KanjiLayer);
     m_WinWaku->SetType(1);
     m_Face = new ccFacePanel(m_KanjiLayer);
     m_Info = new ccKanji[4];
     m_NameInfo = new ccKanji[4];
     for (n = 0; n < 4; n++) {
-        m_Info[n].layer = m_KanjiLayer;
+        SetLayer(&m_Info[n], m_KanjiLayer);
         m_Info[n].SetColor(7);
-        m_Info[n].kt = 2;
-        m_NameInfo[n].layer = m_KanjiLayer;
+        SetFont(&m_Info[n], 2);
+        SetLayer(&m_NameInfo[n], m_KanjiLayer);
         m_NameInfo[n].SetColor(7);
-        m_NameInfo[n].kt = 2;
+        SetFont(&m_NameInfo[n], 2);
     }
     m_List = new ccKanji[18];
     m_DamyList = new ccKanji[18];
     for (n = 0; n < 18; n++) {
-        m_List[n].layer = m_KanjiLayer;
+        SetLayer(&m_List[n], m_KanjiLayer);
         m_List[n].SetColor(7);
-        m_List[n].kt = 3;
-        m_DamyList[n].layer = m_KanjiLayer;
+        SetFont(&m_List[n], 3);
+        SetLayer(&m_DamyList[n], m_KanjiLayer);
         m_DamyList[n].SetColor(7);
-        m_DamyList[n].kt = 3;
+        SetFont(&m_DamyList[n], 3);
     }
     m_NamePrev = new ccKanji[6];
     for (n = 0; n < 6; n++) {
-        m_NamePrev[n].layer = m_KanjiLayer;
+        SetLayer(&m_NamePrev[n], m_KanjiLayer);
         m_NamePrev[n].SetColor(7);
-        if (n >= 3) {
-            m_NamePrev[n].kt = 3;
+        if (n > 2) {
+            SetFont(&m_NamePrev[n], 3);
         }
     }
     m_Tlans_Act = 2;
@@ -1739,9 +1752,6 @@ void NameEntry_Control::Init()
     m_winTrans = 128;
     ccPortVolSet(0, hdSynPortVol[0]);
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/NameEntry", Init__17NameEntry_ControlFv);
-#endif
 
 void NameEntry_Control::Delete()
 {

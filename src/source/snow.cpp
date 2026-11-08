@@ -382,16 +382,18 @@ CLOUD::~CLOUD()
     delete eff;
 }
 
-// Converts degrees through the 16-bit angle representation.
+// Converts degrees through the 16-bit angle representation. The angle is stored and
+// reloaded as a short, as libccs does; the pointer keeps it in memory.
 static inline float CloudRad(float deg)
 {
     signed short t;
+    signed short* p;
 
-    t = 182.04445f * deg;
-    return 9.58738e-05f * t;
+    p = &t;
+    *p = 182.04445f * deg;
+    return 9.58738e-05f * *p;
 }
 
-#ifdef NON_MATCHING
 void CLOUD::SetPos()
 {
     int p;
@@ -461,9 +463,6 @@ void CLOUD::SetPos()
     eff->rotate = CloudRad(rot);
     patNum = fieldrand(eff->patNum);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/snow", SetPos__5CLOUDFv);
-#endif
 
 void CLOUD::Init(ccStream* ccs, int t)
 {
@@ -488,7 +487,6 @@ void CLOUD::Init(ccStream* ccs, int t)
     SetPos();
 }
 
-#ifdef NON_MATCHING
 void CLOUD::Move()
 {
     sceVu0FVECTOR lp;
@@ -539,9 +537,6 @@ void CLOUD::Move()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/snow", Move__5CLOUDFv);
-#endif
 
 void CLOUD::Draw()
 {
