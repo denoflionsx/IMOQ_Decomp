@@ -109,6 +109,28 @@ inline void SetFrameOf(ccLayer* l, float x, float y, float w, float h, float cx,
     l->view->SetFrame(x, y, w, h, cx, cy, sx, sy);
 }
 
+// The town map window. The name is ours.
+inline void SetMapFrame(ccLayer* l)
+{
+    // FAKEMATCH: the dead statements shift arena state for the SetFrame copy order.
+    if (0) {
+    }
+    {
+    }
+    l->view[0].SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
+}
+
+// The town fog. The name is ours.
+inline void SetTownFog(unsigned int color)
+{
+    // FAKEMATCH: the dead statements shift arena state for SetFog's float order.
+    {
+    }
+    (void)0;
+    (void)0;
+    cc3d->SetFog(1500.0f, 10000.0f, 0.0f, 30.0f, color);
+}
+
 inline void SetScale(ccSprite* s, float w, float h)
 {
     s->sx = w;
@@ -142,8 +164,6 @@ inline long Ftoi12(float f)
     return fixed_point;
 }
 
-#ifdef NON_MATCHING
-
 ROOTTOWN04::ROOTTOWN04()
 {
     int i;
@@ -160,7 +180,7 @@ ROOTTOWN04::ROOTTOWN04()
     townCode = 3;
     cloudFlag = 0;
     worldman->mapLayer = new ccLayer(50, 0);
-    SetFrameOf(worldman->mapLayer, 340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
+    SetMapFrame(worldman->mapLayer);
     mapw = 140;
     maph = 256;
     stepw = 0.8f;
@@ -175,7 +195,7 @@ ROOTTOWN04::ROOTTOWN04()
     g = 0xF0;
     b = 0xC8;
     fogcolor = r | (g << 8) | (b << 16);
-    cc3d->SetFog(1500.0f, 10000.0f, 0.0f, 30.0f, fogcolor);
+    SetTownFog(fogcolor);
     SetBgColor(ccSys, fogcolor);
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
@@ -263,11 +283,6 @@ ROOTTOWN04::ROOTTOWN04()
     }
     lensflare = new LENSFLARE(effccs);
 }
-#else
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town04", lit975_5D5530);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town04", lit976_5D5540);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/town04", __ct__10ROOTTOWN04Fv);
-#endif
 
 ROOTTOWN04::~ROOTTOWN04()
 {
