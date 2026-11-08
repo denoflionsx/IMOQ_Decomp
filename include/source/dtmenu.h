@@ -27,6 +27,8 @@ public:
     /* 0x1A */ signed short sy;
     /* 0x1C */ signed short dy;
     /* 0x1E */ signed short my;
+
+    ccMenuList();
 }; /* size 0x20 */
 typedef char check_size_ccMenuList[sizeof(ccMenuList) == 0x20 ? 1 : -1];
 
