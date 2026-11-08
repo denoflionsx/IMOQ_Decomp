@@ -185,7 +185,7 @@ segments:
   - [0x2a520, asm, sdk/dpdiv]
   - [0x2a698, asm, sdk/__fpcmp_parts_d]
   - [0x2a7b8, c, sdk/dpcmp]
-  - [0x2a808, asm, sdk/litodp]
+  - [0x2a808, c, sdk/litodp]
   - [0x2a8c0, c, sdk/dptoli]
   - [0x2a960, c, sdk/__make_dp]
   - [0x2a990, c, sdk/dptofp]
