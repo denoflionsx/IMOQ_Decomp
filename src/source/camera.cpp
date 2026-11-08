@@ -47,6 +47,8 @@ float ccSetGroundHeight(float x, float y);
 
 static const float shakePowerTbl[3] = { 10.0f, 20.0f, 30.0f };
 static const unsigned short shakeCycleTbl[3] = { 8, 6, 4 };
+// The distance a camera reset eases back to. The name is ours.
+static const float camResetDist = 970.0f;
 
 extern CAMERA tcam;
 extern CAMERA bcam;
@@ -159,7 +161,7 @@ void cameraInit(int type)
         }
         tcam.rot[0] = DEG2RAD(tcam.deg[1]);
         if (camDResetD || allResetFlag) {
-            tcam.dist = 970.0f;
+            tcam.dist = camResetDist;
         }
         *(u_long128*)tcam.rot2 = 0;
         *(u_long128*)tcam.rot3 = 0;
@@ -185,8 +187,6 @@ int checkCameraType()
 {
     return activeCamPtr->type;
 }
-
-#ifdef NON_MATCHING
 
 void cameraMain()
 {
@@ -259,19 +259,16 @@ reset:
         tcam.deg[1] += (short)((0x5E8 - tcam.deg[1]) >> 2);
         tcam.rot[2] = DEG2RAD(tcam.deg[0]);
         tcam.rot[0] = DEG2RAD(tcam.deg[1]);
-        if (fabs(970.0f - tcam.dist) < 4.0) {
-            tcam.dist = 970.0f;
+        if (fabs(camResetDist - tcam.dist) < 4.0) {
+            tcam.dist = camResetDist;
         }
-        tcam.dist += 0.25f * (970.0f - tcam.dist);
-        if (tcam.deg[0] == memDircZ && tcam.deg[1] == 0x5E8 && 970.0f == tcam.dist) {
+        tcam.dist += 0.25f * (camResetDist - tcam.dist);
+        if (tcam.deg[0] == memDircZ && tcam.deg[1] == 0x5E8 && camResetDist == tcam.dist) {
             camResetFlag = 0;
         }
     }
     cameraShockAbsorber();
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/camera", cameraMain__Fv);
-#endif
 
 void setCameraCtrlType(int n)
 {
@@ -633,7 +630,7 @@ void cameraSetEyeLevel(float* pos, float* rot)
         tcam.rot2[2] = r2;
         tcam.deg[0] = deg[0];
         tcam.deg[1] = 0x5E8;
-        tcam.dist = 970.0f;
+        tcam.dist = camResetDist;
         view[2] += 280.0f * sinf(r0);
         dd = 280.0f * cosf(r0);
         view[0] += dd * sinf(r2);
@@ -926,7 +923,7 @@ void cameraSoftReset()
     sceVu0FVECTOR t;
 
     sceVu0CopyVector(t, plw.pw->dirc);
-    cameraSoftResetParam(RAD2DEG(t[2]), 0x5E8, 970.0f);
+    cameraSoftResetParam(RAD2DEG(t[2]), 0x5E8, camResetDist);
 }
 
 void cameraSoftResetParam(short dz, short dx, float dist)
@@ -936,7 +933,7 @@ void cameraSoftResetParam(short dz, short dx, float dist)
     float df;
 
     if (dist == -1.0f) {
-        dist = 970.0f;
+        dist = camResetDist;
     }
     if (dist < 280.0f) {
         dist = 280.0f;
