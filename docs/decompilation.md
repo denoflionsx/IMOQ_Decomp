@@ -648,6 +648,9 @@ shift the call's argument nodes: in the `ccView` constructor each `this->` on a 
 store moves them by -0x10 and `this->SetFrame(...)` by +0x80. Comment text can also
 move them under `-g`, and the compiler-only build can differ from the linked build
 because assembly placeholders change earlier arena use; check both objects.
+A repeated block written as a macro allocates its nodes at each use instead. In
+`ccFellow::Action`, the face-target block as an inline function moved the `1.0f`
+argument in the following `CheckNote`; as a macro, both match.
 
 The deciding node is not always the call's own literal. In the `MailList_control`
 constructor, both `SetFrame` calls follow the `IconScale = 1.0f` node's byte rather
