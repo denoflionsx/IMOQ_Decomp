@@ -1,4 +1,6 @@
 #define CCCHAR_BOSS_PARAM
+#define CCCHAR_CONDITION_EFFECT
+#define CCMENU_SET_PROTECT
 
 #include "cchalt.h"
 #include "include_asm.h"
@@ -16,6 +18,7 @@
 #include "source/gamectrl.h"
 #include "source/menu.h"
 #include "source/menuwin.h"
+#include "source/mother.h"
 #include "source/party.h"
 #include "source/player.h"
 #include "source/skill.h"
@@ -151,6 +154,8 @@ inline int IsBossEffValid(ccIBossEff* eff)
 ccIBossEff* ccGetBossEffAdrs(int id);
 int ccBossEffDeadCreate(float* pos, float* dirc, int n);
 void ccBossEffWaveShockCreate(float* pos, float* dirc, float scale);
+void ccAddParamElement(ccCharParamElement* d, ccCharParamElement* s, int max, int min);
+void effProtect(ccChar* ch, int sw, int type);
 
 // Opens the boss menu stream for party member n. The name is ours.
 inline void OpenBossMenu(ccMenuCtrl* m, int stream, int n)
@@ -265,7 +270,54 @@ ccBoss05::~ccBoss05()
     delete[] (ccBoss05Brother*)slaveCtrl[0];
 }
 
+#ifdef NON_MATCHING
+// Retail copies the parameter structs with loops; this unrolls them.
+// Recomputes battle parameters; when PP runs out the brothers become protected again.
+void ccBoss05::CalcRealEx(int flag)
+{
+    int siz;
+    ccBossParam* b;
+    ccBossParamData* dt;
+
+    dt = ccGetBossParam(base->id);
+    b = (ccBossParam*)personality;
+    b->real.battleAbility = dt->elm.battleAbility;
+    b->real.attribute = dt->elm.attribute;
+    b->real.tolerance = dt->elm.tolerance;
+    if (!flag) {
+        ConditionTimeCount();
+    }
+    ConditionBattleEffect();
+    ccAddParamElement(&b->real, &b->temp, 0x7FFF, 0);
+    if (!flag && b->PPcount && b->PP >= 0) {
+        b->PPcount--;
+        if (b->PPcount <= 0) {
+            b->PPcount = 0;
+            b->PPrestore++;
+            if (b->PPrestore >= 2) {
+                b->PPrestore = 2;
+                b->PP = dt->maxPP * 3 / 4;
+            }
+            else {
+                b->PP = dt->maxPP / 2;
+            }
+            siz = 2;
+            if (!base->id) {
+                siz = 1;
+            }
+            effProtect(m_brotherP, 1, siz);
+            ccMenu->SetProtect(1, m_brotherP);
+            effProtect(m_brotherM, 1, siz);
+            ccMenu->SetProtect(1, m_brotherM);
+        }
+    }
+    if (!flag && game->area) {
+        DispConditionEffect();
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", CalcRealEx__8ccBoss05Fi);
+#endif
 
 // Transforms i from boss-local to world coordinates.
 void ccBoss05::TransPosB2W(float* o, float* i)

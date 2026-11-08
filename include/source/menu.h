@@ -111,6 +111,10 @@ public:
     // Provisional header boundary: extra declarations change MWCC literal ordering.
     void SetPanelBure(int n, short t);
 #endif
+#ifdef CCMENU_SET_PROTECT
+    // Provisional header boundary: extra declarations change MWCC literal ordering.
+    void SetProtect(int sw, ccChar* ch);
+#endif
 }; /* size 0x240 */
 typedef char check_size_ccMenuCtrl[sizeof(ccMenuCtrl) == 0x240 ? 1 : -1];
 
