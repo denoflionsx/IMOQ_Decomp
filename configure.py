@@ -103,6 +103,7 @@ GCC_FLAGS = {
     'sdk/modff': '-O2 -G0',
     'sdk/sceGsPutDispEnv': '-O2 -G0',
     'sdk/__floatdidf': '-O2 -G0 -g',
+    'sdk/__floatdisf': '-O2 -G0 -g',
     'sdk/__malloc_lock': '-O2 -G0',
     'sdk/TerminateLibrary': '-O2 -G0',
 }
