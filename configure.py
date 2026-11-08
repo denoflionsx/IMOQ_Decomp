@@ -75,6 +75,7 @@ GCC_FLAGS = {
     'sdk/_printf_r': '-O2 -G0',
     'sdk/tanf': '-O2 -G0',
     'sdk/fptosi': '-O2 -G0',
+    'sdk/TerminateLibrary': '-O2 -G0',
 }
 GCC_VERSIONS = {
     'sdk/_defStopDMA': '2.9', 'sdk/sceGsResetPath': '2.9',
@@ -82,6 +83,7 @@ GCC_VERSIONS = {
     'sdk/sceGsSwapDBuff': '2.9',
     'sdk/sceGifPkRef': '2.9',
     'sdk/sceGsSetHalfOffset': '2.9',
+    'sdk/TerminateLibrary': '2.9',
 }
 GCC_AS_VERSIONS = {'sdk/__fixsfdi': '2.9', 'sdk/sceGsResetPath': '2.96'}
 FILE_FLAGS = {
