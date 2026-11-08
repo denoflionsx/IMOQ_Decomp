@@ -579,6 +579,16 @@ coordinates before converting them to sprite floats. `KanjiDraw`'s `pointX` and
 
 Boss04's inferred pi constant preserves angle-expression evaluation order.
 An unused definition does not reproduce that effect.
+Its prediction-layer constructor uses inferred screen-size constants and derives
+the center from half the dimensions; unused definitions still mismatch.
+The inferred `ChangePatternTbl` helper shares normal, super, and epitaph pattern
+setup between the constructor, `Affect`, and `OnThinkDrain`, keeping the table
+pointer inside the inline call.
+`OnThinkTransfer` reuses its `t` opacity local across both fades and shares the
+radius assignment between `genR` and `outR`. Its unused afterimage setup remains
+because retail code and DWARF retain it.
+Boss04 still has labeled provisional declarations in `OnThinkDmg`, `OnThinkWave`,
+and `OnMeteoSworm`; their existing matches remain unresolved reconstructions.
 
 `NameCount` and `SetRealName` in NameEntry are inferred inline helper names.
 Their bodies restore the repeated name-length calculation and real-name setter;
@@ -864,8 +874,8 @@ tested cases. The archive was inspected, not imported
 
 Byte +5 is the float node's `hascall` flag; a stale nonzero value moves that call
 argument earlier. Nodes come from a bump arena (`0x433320`) that `0x433410` rewinds
-after each function without clearing, so the byte is whatever earlier arena use in
-the TU left at that address. Each TU starts with new blocks, and under wibo memory
+after top-level declarations without clearing, so the byte is whatever earlier arena
+use in the TU left at that address. Each TU starts with new blocks, and under wibo memory
 past the TU's earlier arena use reads as zero. Setting the byte under gdb (break at
 `0x4694EB` once wibo has resolved imports) gives retail's order for the affected
 calls in the `EVENTAREA03` and `EVENTAREA05` constructors, `EVENTAREA02::ChangeBlock`'s
@@ -909,6 +919,9 @@ retail's run-time `(0x30 + 0xF) & ~0xF`.
 Changed literal order can also change hazard NOPs and function size: debugger-only
 flag changes recover `moveELG`'s two missing NOPs. Such output is diagnostic and
 does not count as a source match.
+`OnThunderStorm` also matches after diagnostic changes to its float-argument flags.
+Its source retains upstream's explicit `this->OffDraw()` spelling, which reproduces
+the required order with the unmodified compiler.
 
 In a scheduled function, MWCC also reorders instructions inside an `asm` block;
 libcc3d's VU0 bounding-box test moved `vcallmsr` above a load until the block

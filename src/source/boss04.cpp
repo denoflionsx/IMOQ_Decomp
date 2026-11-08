@@ -33,6 +33,9 @@
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
 static const float sPi = 3.1415927f;
+static const float sScreenWidth = 512.0f;
+static const float sScreenHeight = 384.0f;
+static const float sTransparencyStep = 0.016666668f;
 
 inline void CopyPosOf(float* d, ccChar* c)
 {
@@ -122,10 +125,7 @@ public:
     {
         layer = new ccLayer;
         layer->Init(0xFE, sysLayer.view);
-        // FAKEMATCH: the empty block shifts arena state for SetFrame's float order.
-        {
-        }
-        layer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+        layer->SetFrame(0.0f, 0.0f, sScreenWidth, sScreenHeight, sScreenWidth / 2.0f, sScreenHeight / 2.0f, 1.0f, 1.0f);
         ZERO_VECTOR(pos);
         ZERO_VECTOR(dirc);
     }
@@ -258,8 +258,7 @@ static int boss04SuperActTbl[50] = { 2, 60, 16, 3, 17, 2, 30, 10, 0, 2, 90, 6, 1
 
 static int boss04EpitaphActTbl[31] = { 2, 60, 6, 1000, 3, 18, 2, 90, 4, 1, 3, 3, 10, 0, 2, 90, 17, 3, 18, 2, 90, 1, 3, 17, 3, 11, 151, 2, 60, 3, -1 };
 
-// Switches to pattern table tbl and starts it, unless a prediction is reserved. The name is ours.
-// Retail DWARF has no caller-side table local; the copy keeps tbl in a saved register.
+// Inferred helper: switches patterns without overriding a reserved prediction.
 inline void ccBoss04::ChangePatternTbl(int* tbl, int mode)
 {
     int* t;
@@ -308,6 +307,7 @@ inline void PRED_TEXT::Set(int id)
     ccEvVoiceRequest(-40, voice[id]);
 }
 
+
 static char* boss0xAnmTbl[26] = {
     "ANM_ex41nut", 0, 0, 0, "ANM_ex41act2", 0, 0, 0, 0, 0, 0, 0, "ANM_ex4xnut", "ANM_ex4xact1", "ANM_ex4xdea0", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
@@ -336,6 +336,7 @@ void ccThBoss04(ccTscb* tscb)
         tscb->Breath(1);
     }
 }
+
 
 ccBoss04::ccBoss04()
 {
@@ -740,18 +741,15 @@ inline void PredictionCamPos(float* cp, float* p, float d)
 
 void ccBoss04::OnThinkPrediction()
 {
-    float cp[4];
-    float vp[4];
-    float vp3[4];
-    float d3[4];
-    float off3[4];
     int cnt;
-    int i;
 
     cnt = actCount++;
     switch (actProccess) {
     case 0:
         if (cnt == 0) {
+            float cp[4];
+            float vp[4];
+
             targetChar = SelectTarget(0, 999999.0f);
             if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
                 ExecPattern(2, -1, 0, 0);
@@ -785,35 +783,44 @@ void ccBoss04::OnThinkPrediction()
         m_predTxt.Set(m_predId);
         actProccess++;
         break;
-    case 3:
-        if (m_predTxt.Draw()) {
+    case 3: {
+        int anmEnd;
+
+        anmEnd = m_predTxt.Draw();
+        if (anmEnd) {
             ccChar* ch = SelectTarget(0, 999999.0f);
 
             if (ccCheckTarget(ch) && !ch->condition.dead) {
+                float vp[4];
+                float d[4];
+                float offset[4];
+
                 targetChar = ch;
                 CalcTargetInfo();
-                sceVu0CopyVector(vp3, ch->pos);
-                ZERO_VECTOR(d3);
-                ZERO_VECTOR(off3);
-                d3[2] = targetDirc;
-                off3[0] = 1500.0f;
-                off3[2] = 100.0f;
-                vp3[2] += 200.0f;
-                OnMagicCamera(vp3, d3, off3, 3);
+                sceVu0CopyVector(vp, ch->pos);
+                ZERO_VECTOR(d);
+                ZERO_VECTOR(offset);
+                d[2] = targetDirc;
+                offset[0] = 1500.0f;
+                offset[2] = 100.0f;
+                vp[2] += 200.0f;
+                OnMagicCamera(vp, d, offset, 3);
             }
             actCount = 0;
             actProccess++;
         }
         break;
+    }
     case 4:
         if (cnt == 0) {
-            int sk[4] = { 0xAB, 0xAA, 0xAD, 0xA9 };
+            int idTbl[4] = { 0xAB, 0xAA, 0xAD, 0xA9 };
+            int i;
 
             for (i = 0; i < 3; i++) {
                 ccChar* ch = ccPartyManager.memberChar[i];
 
                 if (ccCheckTarget(ch) && !ch->condition.dead) {
-                    ccItemSkillCompel(this, ch, sk[m_predId], 0);
+                    ccItemSkillCompel(this, ch, idTbl[m_predId], 0);
                 }
             }
         }
@@ -1026,6 +1033,10 @@ int ccBoss04::OnMeteoSworm()
             cview[2] += 200.0f;
             cameraSetPos(cpos, camID);
             cameraSetView(cview, camID);
+            // FAKEMATCH: a provisional declaration alters MWCC's float argument order.
+            struct zzSw_0 {
+                int a;
+            };
             m_effMagic = ccGetBossEffAdrs(ccBossEffMeteoSwormCreate(cp, tp, 50, 500.0f, 50.0f, &m_predInfo.camView));
             actSubProccess++;
         }
@@ -1130,7 +1141,7 @@ int ccBoss04::OnIceBreak()
                 m_effMagic = ccGetBossEffAdrs(ccBossEffIceBreakCreate(targetPos, 2.0f));
             }
             l = new ccLayer(1, sysLayer.view);
-            l->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+            l->SetFrame(0.0f, 0.0f, sScreenWidth, sScreenHeight, sScreenWidth / 2.0f, sScreenHeight / 2.0f, 1.0f, 1.0f);
             m_predInfo.revLayer = l;
             m_br = new ccBufferReverce;
             OffDraw();
@@ -1184,7 +1195,6 @@ int ccBoss04::OnThunderStorm()
             m_effMagic = ccGetBossEffAdrs(id);
             actSubProccess++;
             actSubCount = 0;
-            // The explicit this-> sets MWCC's float-argument order for EntryFlash.
             this->OffDraw();
             scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
             sceVu0CopyVector(vp, targetPos);
@@ -1207,6 +1217,7 @@ int ccBoss04::OnThunderStorm()
     }
     return 0;
 }
+
 
 int ccBoss04::OnGroundQuake()
 {
@@ -1484,6 +1495,8 @@ void ccBoss04::OnThinkEscape()
 
 void ccBoss04::OnThinkTransfer()
 {
+    float t;
+
     switch (actProccess) {
     case 0:
         LockPlayer(0);
@@ -1493,10 +1506,9 @@ void ccBoss04::OnThinkTransfer()
         actProccess++;
         break;
     case 1: {
-        float t;
         float rotZ;
 
-        t = m_transparency - 0.016666668f;
+        t = m_transparency - sTransparencyStep;
         if (t < 0.0f) {
             t = 0.0f;
             actProccess++;
@@ -1521,8 +1533,8 @@ void ccBoss04::OnThinkTransfer()
             t.maxFrame = 0.0f;
             t.transparency = 0.0f;
             t.transSpd = 0.0f;
-            ZERO_VECTOR(t.ss);
-            ZERO_VECTOR(t.es);
+            ClearVector(t.ss);
+            ClearVector(t.es);
             t.scaleTime = 0.0f;
             t.color = -1;
             t.transSpd = (m_transparency - 1.0f) / 15.0f;
@@ -1537,7 +1549,7 @@ void ccBoss04::OnThinkTransfer()
         float offset[4];
         float mat[4][4];
 
-        ClearVector(offset);
+        ZERO_VECTOR(offset);
         sceVu0UnitMatrix(mat);
         sceVu0AddVector(posP, centerPosP, offset);
         posP[2] = 1000.0f;
@@ -1571,12 +1583,12 @@ void ccBoss04::OnThinkTransfer()
         float rot;
         float p[4];
 
-        rot = m_transparency;
-        rot += 0.016666668f;
-        if (rot > 1.0f) {
-            rot = 1.0f;
+        t = m_transparency;
+        t += sTransparencyStep;
+        if (t > 1.0f) {
+            t = 1.0f;
         }
-        m_transparency = rot;
+        m_transparency = t;
         rot = m_rotZ;
         rot += 0.62831855f;
         if (rot > 3.1415927f) {
