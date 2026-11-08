@@ -3,6 +3,7 @@
 
 #include "libgraph.h"
 #include "libvu0.h"
+#include "system/renderstate.h"
 #include "system/syshelper.h"
 
 class ccChunkIndex;
@@ -39,11 +40,6 @@ public:
 }; /* size 0x18 */
 typedef char check_size_ccMaterial[sizeof(ccMaterial) == 0x18 ? 1 : -1];
 
-// Render-state switches (DWARF from system/libcc3d.cpp; values as dumped).
-enum CC_RENDER_STATE_TYPE {
-    S_ZENABLE = 0x52434300,
-    S_ZWRITEENABLE = 0x52434301,
-};
 
 class ccEff {
 public:
