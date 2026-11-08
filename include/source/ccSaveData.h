@@ -151,6 +151,23 @@ public:
         return mailOrderList[no];
     }
 #endif
+#ifdef CCSAVEDATA_ENEMY_KILL
+    // Inferred inline APIs; their names are ours.
+    void AddEnemyKill(int id)
+    {
+        enemyKillCount[id]++;
+        if (enemyKillCount[id] > 99) {
+            enemyKillCount[id] = 99;
+        }
+    }
+    void SetEnemyKillArea(int id, int server, int a, int b, int c)
+    {
+        enemyKillArea[id][0] = server;
+        enemyKillArea[id][1] = a;
+        enemyKillArea[id][2] = b;
+        enemyKillArea[id][3] = c;
+    }
+#endif
     void SetFountain(int w);
 }; /* size 0x8530 */
 typedef char check_size_ccSaveData[sizeof(ccSaveData) == 0x8530 ? 1 : -1];
