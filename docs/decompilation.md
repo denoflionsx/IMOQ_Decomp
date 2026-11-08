@@ -755,3 +755,11 @@ walks the streams through `fflush`. The typed m2c result agrees with newlib
 This software was developed by the University of California, Berkeley; its
 redistribution terms remain in `licenses/BSD-UC-1990.txt`. All six compiler-only
 functions match without assembly fallbacks.
+
+`sdk/__fpcmp_parts_d.c` uses the existing libgcc classification predicates.
+Its paired-infinity and paired-zero checks precede the individual-operand
+checks, as in [GCC's fp-bit comparator](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/config/fp-bit.c#L1059).
+That control flow preserves separate conditional moves for infinity and zero
+results. EE GCC 2.96 matches the complete function. The adapted source retains
+GCC's original notice and runtime linking exception; GPL text is in
+`licenses/GPL-2.0.txt`.
