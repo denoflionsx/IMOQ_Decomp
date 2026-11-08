@@ -25,10 +25,17 @@ public:
     /* 0x38 */ float sy;
 }; /* size 0x40 */
 
+extern ccChar* cmndPcRoot;
+extern ccChar* cmndPcLast;
+extern ccChar* cmndEneRoot;
+extern ccChar* cmndEneLast;
+extern ccChar* cmndObjRoot;
+extern ccChar* cmndObjLast;
 extern ccChar* cmndTarget;
 extern ccChar* cmndTargetPrev;
 extern ccRecoveryReq recoveryReq[16];
 extern ccFlyFont flyFontCtrl[16];
+extern char ffMissStr[5];
 
 static int Int2StrFF(char* str, int r, int k);
 
@@ -36,7 +43,44 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccThGameCtrl__FP6ccTscb);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccSortCmnd__FP6ccChar);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccSelectTarget__Fi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccCheckTargetRange__FP6ccChar);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccEntryCmnd__FP6ccChar);
+// Appends cmnd to the command list for its character type.
+void ccEntryCmnd(ccChar* cmnd)
+{
+    int ct;
+
+    if (!ccCheckTarget(cmnd)) {
+        ct = cmnd->base->type;
+        if (ct & 7) {
+            if (!cmndPcLast) {
+                cmndPcRoot = cmnd;
+            }
+            else {
+                cmndPcLast->cmndLink = cmnd;
+            }
+            cmndPcLast = cmnd;
+        }
+        else if (ct & 0xE0) {
+            if (!cmndEneLast) {
+                cmndEneRoot = cmnd;
+            }
+            else {
+                cmndEneLast->cmndLink = cmnd;
+            }
+            cmndEneLast = cmnd;
+        }
+        else {
+            if (!cmndObjLast) {
+                cmndObjRoot = cmnd;
+            }
+            else {
+                cmndObjLast->cmndLink = cmnd;
+            }
+            cmndObjLast = cmnd;
+        }
+        cmnd->cmndLink = 0;
+    }
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccDeleteCmnd__FP6ccChar);
 void ccChangeCmndTarget(ccChar* cmnd)
 {
@@ -51,7 +95,32 @@ void ccChangeCmndTarget(ccChar* cmnd)
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccCheckTarget__FP6ccChar);
+// Returns whether cmnd is in one of the command lists.
+unsigned char ccCheckTarget(ccChar* cmnd)
+{
+    ccChar* cmndt;
+
+    if (!cmnd) {
+        return 0;
+    }
+    for (cmndt = cmndPcRoot; cmndt; cmndt = cmndt->cmndLink) {
+        if (cmndt == cmnd) {
+            return 1;
+        }
+    }
+    for (cmndt = cmndEneRoot; cmndt; cmndt = cmndt->cmndLink) {
+        if (cmndt == cmnd) {
+            return 1;
+        }
+    }
+    for (cmndt = cmndObjRoot; cmndt; cmndt = cmndt->cmndLink) {
+        if (cmndt == cmnd) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccCheckTargetTypeId__Fii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccSearchNearPerson__FP6ccChariif);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccCheckInAreaCmnd__FP6ccChariif);
@@ -132,7 +201,32 @@ void ccInitFlyFont()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccEntryFlyFontNum__FiiPfffi);
+void ccEntryFlyFontNum(int col, int num, float* pos, float x, float y, int xofs)
+{
+    ccFlyFont* ff;
+    int i;
+
+    for (ff = flyFontCtrl, i = 0; i < 16; i++, ff++) {
+        if (!ff->cnt) {
+            ff->cnt = 40;
+            ff->color = col;
+            if (num == -1) {
+                strcpy(ff->str, ffMissStr);
+            }
+            else {
+                ff->num = num;
+                ff->str[0] = 0;
+            }
+            sceVu0CopyVector(ff->pos, pos);
+            ff->pos[2] += 140.0f;
+            ff->sx = x;
+            ff->sy = y;
+            ff->xofs = xofs;
+            break;
+        }
+    }
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccCtrlFlyFont__Fi);
 // Writes r as fly-font digit glyphs, k digits wide; returns the length.
 static int Int2StrFF(char* str, int r, int k)
