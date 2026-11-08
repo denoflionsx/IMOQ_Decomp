@@ -116,7 +116,7 @@ segments:
   - [0x223a0, asm, sdk/DIntr]
   - [0x22400, asm, sdk/supplement_crt0]
   - [0x22540, asm, sdk/setup]
-  - [0x226c0, asm, sdk/TerminateLibrary]
+  - [0x226c0, c, sdk/TerminateLibrary]
   - [0x227d0, asm, sdk/sceSdRemoteInit]
   - [0x22b00, asm, sdk/__ieee754_atan2]
   - [0x22e40, asm, sdk/__ieee754_fmod]

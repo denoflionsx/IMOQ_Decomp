@@ -56,6 +56,12 @@ int iDisableDmac(int channel);
 void iFlushCache(int operation);
 int AddIntcHandler(int cause, int (*handler)(int), int next);
 int EnableIntc(int cause);
+void InitTLB(void);
+void TerminateLibrary(void);
+int ExecPS2(void* entry, void* gp, int argc, char* argv[]);
+void LoadExecPS2(const char* filename, int argc, char* argv[]);
+void Exit(int status);
+void ExecOSD(int argc, char* argv[]);
 #ifdef __cplusplus
 }
 #endif
