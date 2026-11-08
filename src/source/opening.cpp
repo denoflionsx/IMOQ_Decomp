@@ -1,10 +1,16 @@
 #include "include_asm.h"
+#include "source/DataControl.h"
 #include "source/ccSaveData.h"
+#include "source/dtmenu.h"
 #include "source/mother.h"
 #include "source/opening.h"
+#include "source/sndlib.h"
+#include "system/fade.h"
+#include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/syslayer.h"
 #include "system/sysview.h"
+#include "system/system.h"
 
 #include "source/namemsg.h"
 
@@ -20,17 +26,103 @@ inline void SetActiveView(const ccCam& cam)
 
 INCLUDE_ASM("asm/demo/nonmatchings/source/opening", Main__17ccOpening_ControlFv);
 INCLUDE_ASM("asm/demo/nonmatchings/source/opening", LogoMain__17ccOpening_ControlFv);
-INCLUDE_ASM("asm/demo/nonmatchings/source/opening", MOVEcount__17ccOpening_ControlFv);
+void ccOpening_Control::MOVEcount()
+{
+    switch (m_MainAct) {
+    case 14:
+    case 3:
+        m_DemoCount++;
+        break;
+    }
+    if (m_DemoCount == 2380) {
+        m_MainAct = 14;
+        scFadeDef->EntryFlash3(20, 1, 1, 0x80000000);
+    }
+    if (m_DemoCount == 2400) {
+        m_MainAct = 15;
+        m_StartMode = 5;
+    }
+}
 INCLUDE_ASM("asm/demo/nonmatchings/source/opening", AllAnimate__17ccOpening_ControlFv);
 INCLUDE_ASM("asm/demo/nonmatchings/source/opening", AllTransparency__17ccOpening_ControlFv);
 INCLUDE_ASM("asm/demo/nonmatchings/source/opening", AllDraw__17ccOpening_ControlFv);
-INCLUDE_ASM("asm/demo/nonmatchings/source/opening", ChangeMainAct__17ccOpening_ControlFi);
-INCLUDE_ASM("asm/demo/nonmatchings/source/opening", SetVolCcs__17ccOpening_ControlFv);
+void ccOpening_Control::ChangeMainAct(int mode)
+{
+    switch (m_NowVol) {
+    case 1:
+        switch (mode) {
+        case 0:
+            m_MainAct = 4;
+            break;
+        case 1:
+            m_MainAct = 6;
+            break;
+        case 2:
+            m_MainAct = 8;
+            break;
+        case 3:
+        case 4:
+            m_MainAct = 12;
+            break;
+        case 5:
+            m_MainAct = 2;
+            break;
+        case 6:
+            m_MainAct = 15;
+            break;
+        }
+        break;
+    case 2:
+    case 3:
+    case 4:
+        switch (mode) {
+        case 0:
+            m_MainAct = 4;
+            break;
+        case 1:
+            m_MainAct = 6;
+            break;
+        case 2:
+            m_MainAct = 8;
+            break;
+        case 3:
+            m_MainAct = 10;
+            break;
+        case 4:
+            m_MainAct = 12;
+            break;
+        case 5:
+            m_MainAct = 2;
+            break;
+        case 6:
+            m_MainAct = 15;
+            break;
+        }
+        break;
+    }
+    m_FlashFlg = 1;
+}
+void ccOpening_Control::SetVolCcs()
+{
+    ccStream* ccs;
+
+    switch (m_NowVol) {
+    case 1:
+        ccs = ccStream::GetCCSAdrs("title1");
+        break;
+    case 2:
+        ccs = ccStream::GetCCSAdrs("title2");
+        break;
+    case 3:
+        ccs = ccStream::GetCCSAdrs("title3");
+        break;
+    case 4:
+        ccs = ccStream::GetCCSAdrs("title4");
+        break;
+    }
+    SetStream(ccs);
+}
 INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit1777_40E380);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit1758_40EFB0);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit1759_40EFB8);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit1760_40EFC0);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit1761_40EFC8);
 INCLUDE_ASM("asm/demo/nonmatchings/source/opening", Init__17ccOpening_ControlFv);
 INCLUDE_ASM("asm/demo/nonmatchings/source/opening", Delete__17ccOpening_ControlFv);
 ccOpening_Control::ccOpening_Control()
@@ -44,7 +136,22 @@ ccOpening_Control::~ccOpening_Control()
 }
 INCLUDE_ASM("asm/demo/nonmatchings/source/opening", PlayOpeningStream__17ccOpening_ControlFv);
 INCLUDE_ASM("asm/demo/nonmatchings/source/opening", PlayBootMemCard__17ccOpening_ControlFv);
-INCLUDE_ASM("asm/demo/nonmatchings/source/opening", PlayNeutral__17ccOpening_ControlFv);
+void ccOpening_Control::PlayNeutral()
+{
+    switch (m_NutAct) {
+    case 0:
+        MoveCurNut();
+        if (ccSys->pad[0].push & saveData->assignPADok) {
+            m_NutAct++;
+            ccSeOn(4);
+        }
+        break;
+    case 1:
+        ChangeMainAct(m_Nut_CurNo);
+        m_NutAct = 0;
+        break;
+    }
+}
 void ccOpening_Control::PlayNewGame()
 {
     if (m_Ne_SW) {
@@ -62,9 +169,132 @@ void ccOpening_Control::PlayParodyGame()
     }
     SetParodyFlag(saveData);
 }
-INCLUDE_ASM("asm/demo/nonmatchings/source/opening", PlayDataLoad__17ccOpening_ControlFv);
-INCLUDE_ASM("asm/demo/nonmatchings/source/opening", PlayOption__17ccOpening_ControlFv);
-INCLUDE_ASM("asm/demo/nonmatchings/source/opening", PlayNextData__17ccOpening_ControlFv);
+void ccOpening_Control::PlayDataLoad()
+{
+    int ret;
+
+    switch (m_DatAct) {
+    case 0:
+        if (m_Dat_SW) {
+            ret = m_APP_DataLoad->Main_Control();
+            if (ret == -1) {
+                m_DatAct = 1;
+            }
+            if (ret == 1) {
+                m_DatAct = 2;
+                m_FlashCount = 0;
+                scFadeDef->EntryFlash3(20, 1, 1, 0x80000000);
+            }
+        }
+        break;
+    case 1:
+        SetDataLoad();
+        m_DatAct = 3;
+        m_Dat_SW = 0;
+        m_LoadSW = 0;
+        break;
+    case 2:
+        if (m_FlashCount++ == 20) {
+            m_DatAct = 3;
+            m_Dat_SW = 1;
+            m_LoadSW = 1;
+        }
+        break;
+    case 3:
+        if (m_Dat_SW == 1) {
+            m_DatAct = 0;
+            EndDataLoad();
+            if (m_LoadSW) {
+                ChangeMainAct(6);
+            }
+            else {
+                ChangeMainAct(5);
+            }
+            m_LoadSW = 0;
+        }
+        break;
+    }
+}
+void ccOpening_Control::PlayOption()
+{
+    switch (m_OptAct) {
+    case 0:
+        if (m_OptSW) {
+            m_OptAct = 1;
+        }
+        break;
+    case 1:
+        dtMenu->openReqNum = 1;
+        m_OptAct++;
+        break;
+    case 2:
+        if (dtMenu->CheckMenuType() == 1 && (ccSys->pad[0].push & saveData->assignPADcancel)) {
+            m_OptAct++;
+        }
+        break;
+    case 3:
+        if (dtMenu->CheckMenuType() == -1) {
+            m_OptAct++;
+            SetOption(1);
+        }
+        break;
+    case 4:
+        if (m_OptSW) {
+            m_OptAct = 0;
+            ChangeMainAct(5);
+            m_Transparency = m_Transparency_ico = 1.0f;
+            m_Mask |= 2;
+        }
+        break;
+    }
+}
+void ccOpening_Control::PlayNextData()
+{
+    int ret;
+
+    switch (m_NextAct) {
+    case 0:
+        if (m_NextSW) {
+            ret = m_APP_NextDataLoad->Main_Control();
+            if (ret == -1) {
+                m_NextAct = 1;
+            }
+            if (ret == 1) {
+                m_NextAct = 2;
+                m_LoadSW = 1;
+                m_FlashCount = 0;
+                scFadeDef->EntryFlash3(20, 1, 1, 0x80000000);
+            }
+        }
+        break;
+    case 1:
+        SetNextData(1);
+        m_NextAct = 3;
+        m_NextSW = 0;
+        m_LoadSW = 0;
+        break;
+    case 2:
+        if (m_FlashCount++ == 20) {
+            m_NextAct = 3;
+            m_NextSW = 0;
+            m_LoadSW = 1;
+        }
+        break;
+    case 3:
+        if (m_NextSW == 1) {
+            m_NextAct = 0;
+            if (m_LoadSW) {
+                ChangeMainAct(6);
+            }
+            else {
+                ChangeMainAct(5);
+            }
+            m_StartMode = 4;
+            m_LoadSW = 0;
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/demo/nonmatchings/source/opening", MoveCurNut__17ccOpening_ControlFv);
 INCLUDE_ASM("asm/demo/nonmatchings/source/opening", SwitchCur__17ccOpening_ControlFi);
 void ccOpening_Control::EndDataLoad()
@@ -108,7 +338,18 @@ INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2330_40F210);
 INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2331_40F220);
 INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2332_40F230);
 INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2333_40F240);
-INCLUDE_ASM("asm/demo/nonmatchings/source/opening", SetNewGame__17ccOpening_ControlFv);
+void ccOpening_Control::SetNewGame()
+{
+    m_MainAct = 5;
+    switch (m_NowVol) {
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+        m_A_APP->SetAnm(m_ccsc, "ANM_xdt_de00", 0);
+        break;
+    }
+}
 INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2430_40F260);
 INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2431_40F270);
 INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2432_40F280);
@@ -159,4 +400,17 @@ INCLUDE_ASM("asm/demo/nonmatchings/source/opening", SetOption__17ccOpening_Contr
 INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2564);
 INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2565);
 INCLUDE_ASM("asm/demo/nonmatchings/source/opening", SetNextData__17ccOpening_ControlFi);
-INCLUDE_ASM("asm/demo/nonmatchings/source/opening", SetParodyGame__17ccOpening_ControlFv);
+void ccOpening_Control::SetParodyGame()
+{
+    m_MainAct = 13;
+    switch (m_NowVol) {
+    case 1:
+        m_A_APP[3].SetAnm(m_ccsc, "ANM_xdt_de03", 0);
+        break;
+    case 2:
+    case 3:
+    case 4:
+        m_A_APP[4].SetAnm(m_ccsc, "ANM_xdt_de13", 0);
+        break;
+    }
+}
