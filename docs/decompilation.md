@@ -286,6 +286,12 @@ EE GCC 2.96 supports the quadword assignments, but saved destination allocation,
 loop scheduling, and byte-tail register reuse still differ from retail. GCC 2.9
 also differs, including additional induction pointers in its wide-copy loop.
 
+`sdk/__ieee754_sqrtf.c` is an unlinked draft with no source progress credit.
+It reconstructs the trial-subtraction root, exponent-zero passthrough, negative
+input operation, and final guard-bit rounding. R4000 assembler scheduling
+preserves the initial FPU transfer delay. Normalization scheduling and a constant
+addition's `addu`/`daddu` expansion still differ from retail with EE GCC 2.96.
+
 ## Native startup assembly
 
 `source/crt0` is a handwritten bootstrap, maintained as `src/source/crt0.s` with

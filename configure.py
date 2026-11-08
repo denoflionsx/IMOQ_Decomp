@@ -76,6 +76,7 @@ GCC_FLAGS = {
     'sdk/tanf': '-O2 -G0',
     'sdk/fptosi': '-O2 -G0',
     'sdk/fptoui': '-O2 -G0',
+    'sdk/__ieee754_sqrtf': '-O2 -G0',
     'sdk/sceCdStatus': '-O2 -G0',
     'sdk/memcpy': '-O2 -G0',
     'sdk/sceGsSetDefClear': '-O2 -G0',
@@ -120,7 +121,7 @@ GCC_VERSIONS = {
     'sdk/TerminateLibrary': '2.9',
 }
 GCC_AS_VERSIONS = {'sdk/__fixsfdi': '2.9', 'sdk/sceGsResetPath': '2.96'}
-GCC_AS_CPUS = {'sdk/modff': '4000'}
+GCC_AS_CPUS = {'sdk/modff': '4000', 'sdk/__ieee754_sqrtf': '4000'}
 FILE_FLAGS = {
     'mw/gcc_wrapper': '-O3,p -inline auto',
     'source/mwUtils_PS2': '-O2', 'system/main': '-O2',
