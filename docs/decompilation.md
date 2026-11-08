@@ -318,6 +318,13 @@ The native byte subtract builtin takes V16QImode. Its union transfers and
 64-bit reduction spill to the stack, unlike the retail register-only MMI path;
 register allocation and scheduling remain unresolved.
 
+`sdk/strcpy.c` is an unlinked draft with no source progress credit. It keeps
+the separate 16-byte packed and 8-byte scalar paths, testing for a zero byte
+before storing a wide word, then copies the terminator through the byte tail.
+The packed subtraction and high-bit masks use native MMI builtins. Union
+transfers for those masks and the two-half reduction spill to the stack;
+register allocation and loop scheduling remain unresolved.
+
 `sdk/__ieee754_sqrtf.c` is an unlinked draft with no source progress credit.
 It reconstructs the trial-subtraction root, exponent-zero passthrough, negative
 input operation, and final guard-bit rounding. R4000 assembler scheduling
