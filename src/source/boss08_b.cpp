@@ -6,6 +6,7 @@
 #include "source/boss.h"
 #include "source/bosscam.h"
 #include "source/calc.h"
+#include "source/world_man.h"
 #include "source/menu.h"
 #include "source/player.h"
 #include "source/camera.h"
@@ -19,6 +20,7 @@ class ccTscb;
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
+void ccBossEffWaveShockCreate(float* pos, float* dirc, float scale);
 void effRadiateSomething(float* pos, float* dirc, float scale, int a, int b);
 
 class ccBoss08Root : public ccBoss {
@@ -501,7 +503,55 @@ void ccBoss08_b::OnThinkEscape()
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkSybly__10ccBoss08_bFv);
 
+#ifdef NON_MATCHING
+// EntryFlash's float arguments load in a different order (float-node arena state).
+void ccBoss08_b::OnThinkWave()
+{
+    sceVu0FVECTOR v;
+    int aws;
+
+    switch (actProccess) {
+    case 0:
+        if (anm->frameNow == 1) {
+            targetChar = SelectTarget(0, 999999.0f);
+            if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+                ExecPattern(2, -1, 0, 0);
+                break;
+            }
+            CalcTargetInfo();
+            anm->SetAnm(ccsc, "ANM_ex8act3", 0);
+            anmw->SetAnm(anmw->anmChunk, 0);
+            anmw->frameSpd = 0x200;
+            actProccess++;
+        }
+        break;
+    case 1:
+        if (anm->frameNow >= 105) {
+            if (anm->frameNow == 105) {
+                scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+                ccBossEffWaveShockCreate(pos, dirc, 1.0f);
+            }
+            else if (anm->frameNow == 110) {
+                ccBossSkillDamage(this, pos, 28);
+            }
+            v[0] = v[1] = v[2] = 50.0f;
+            v[3] = 1.0f;
+            bossCam->QuakeCam(v);
+            aws = anmw->AnimateForward();
+            anmw->SetMatrix_PosRotZYX(pos, dirc);
+            worldman->SetActiveLayer(3);
+            anmw->Draw();
+            worldman->SetActiveLayer(0);
+            if (aws && anmStatus) {
+                ChangeNextPattern();
+            }
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkWave__10ccBoss08_bFv);
+#endif
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkStarDust__10ccBoss08_bFv);
 
