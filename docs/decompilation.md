@@ -294,6 +294,13 @@ TImode casts to these vector types are rejected. The typed union preserves the
 broadcast semantics but introduces stack spills absent from retail. Scalar/vector
 transfer, register allocation, and loop scheduling remain unresolved.
 
+`sdk/memchr.c` is an unlinked draft with no source progress credit. The
+aligned search XORs each quadword against the broadcast byte, then detects zero
+bytes with packed byte subtraction and high-bit masks before its scalar tail.
+The native byte subtract builtin takes V16QImode. Its union transfers and
+64-bit reduction spill to the stack, unlike the retail register-only MMI path;
+register allocation and scheduling remain unresolved.
+
 `sdk/__ieee754_sqrtf.c` is an unlinked draft with no source progress credit.
 It reconstructs the trial-subtraction root, exponent-zero passthrough, negative
 input operation, and final guard-bit rounding. R4000 assembler scheduling
