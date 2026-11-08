@@ -833,3 +833,12 @@ without changing the argument/result ABI. The patched alarm selectors (`0xFC`, `
 `-0xFE`, `-0xFF`), duplicate-selector gates, and existing RFU names remain
 unchanged. Typed m2c identifies the syscall as unsupported; native source is
 retained, with no C/C++ progress credit.
+
+`sdk/strncpy.c` is an unlinked draft with no source progress credit. Its
+first packed probe preserves retail's unusual `(~value - ones) & ~value`
+operand use, which conservatively falls back for many nonzero bytes. After
+one 16-byte copy, the later packed test joins the shared 8-byte copy loop;
+remaining bytes and terminator padding follow the scalar tail. These details
+are retained from the typed m2c control flow rather than normalized into a
+repeating quadword loop. EE GCC 2.9 still differs in register allocation,
+constant construction, reload width, and scheduling. Assembly retains ownership.
