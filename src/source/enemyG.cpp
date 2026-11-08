@@ -1013,13 +1013,17 @@ void ccEnemyG::thinkGold()
     }
 }
 
-#ifdef NON_MATCHING
-// Float literal scheduling differs in cases 0, 2 and 7.
 void ccEnemyG::moveGold()
 {
     switch (actNum) {
     case 0:
         if (targetFlag) {
+            // FAKEMATCH: the dead statements shift arena state for the float literal order.
+            int dummy;
+
+            (void)0;
+            (void)0;
+            (void)0;
             actFollow(targetDirc, 0.125f, 0.0f, 0.2f, 1.0f);
         }
         else {
@@ -1034,6 +1038,12 @@ void ccEnemyG::moveGold()
         break;
     case 3:
         if (targetFlag) {
+            // FAKEMATCH: the dead statements shift arena state for the float literal order.
+            {
+            }
+            (void)0;
+            (void)0;
+            (void)0;
             actFollow(targetDirc, 0.0625f, maxSpd, 0.03f, 1.0f);
         }
         break;
@@ -1078,10 +1088,16 @@ void ccEnemyG::moveGold()
         }
         break;
     case 4:
+        // FAKEMATCH: the empty block shifts arena state for the float literal order.
+        {
+        }
         actMove(baseDirc, 0.05f, mdirc[2], 0.2f, goldSpeed, goldAccel, 1.0f);
         break;
     case 5:
         if (targetFlag) {
+            // FAKEMATCH: the dead statements shift arena state for the float literal order.
+            (void)0;
+            (void)0;
             actFollow(targetDirc, 0.125f, 0.0f, 0.05f, 1.0f);
         }
         else {
@@ -1138,9 +1154,6 @@ void ccEnemyG::moveGold()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", moveGold__8ccEnemyGFv);
-#endif
 #ifdef NON_MATCHING
 // Float literal order differs in the crisis-rate terms.
 void ccEnemyG::actEscapeGold(float zoom)
