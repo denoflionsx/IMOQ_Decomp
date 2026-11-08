@@ -1472,9 +1472,13 @@ void MailList_control::CheckList(int CheckNo)
     TimeAlphaCurDraw(8, 49 - CheckNo * 17, 1, resmask);
 }
 
-#ifdef NON_MATCHING
 int MailList_control::InfoWindow()
 {
+    // FAKEMATCH: the dead local and empty if shift arena state for SetViewFrame's float order.
+    int dummy;
+
+    if (0) {
+    }
     SetViewFrame(resLayer, 160.0f, 50.0f, ressize.wid, ressize.hi, 0.85714287f);
     InfoKanji->SetPos(48.0f, 28.0f);
     InfoKanji->Disp(STR_NEWMAIL, -1, 1.0f, 1.0f);
@@ -1483,21 +1487,19 @@ int MailList_control::InfoWindow()
     counter++;
     return counter;
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/mailer", InfoWindow__16MailList_controlFv);
-#endif
 
-#ifdef NON_MATCHING
 void MailList_control::InfoWindowEnd()
 {
+    // FAKEMATCH: the dead local and empty if shift arena state for SetViewFrame's float order.
+    int dummy;
+
+    if (0) {
+    }
     SetViewFrame(resLayer, 200.0f, 150.0f, ressize.wid, ressize.hi, 0.85714287f);
     InfoKanji->SetPos(72.0f, 30.0f);
     InfoKanji->Disp(STR_SEND_COMP, -1, 1.0f, 1.0f);
     ResWindow(0, 0);
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/mailer", InfoWindowEnd__16MailList_controlFv);
-#endif
 
 int MailList_control::FlgCheck(ccMailData* flgmail)
 {
