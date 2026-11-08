@@ -1,5 +1,6 @@
 #define CCCHAR_BOSS_PARAM
 
+#include "cchalt.h"
 #include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"
@@ -317,7 +318,71 @@ void ccBoss05::ChangeAction(short act, short forbid, int af)
     m_actSubProccess = 0;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", Think__8ccBoss05Fv);
+void ccBoss05::Think()
+{
+    switch (actNum) {
+    case 0:
+        OnThinkNeutral();
+        break;
+    case 1:
+        OnThinkDmg();
+        break;
+    case 2:
+        OnThinkDmg();
+        break;
+    case 3:
+        OnThinkKerse();
+        break;
+    case 4:
+        OnThinkWave();
+        break;
+    case 5:
+        OnThinkTalk();
+        break;
+    case 6:
+        OnThinkDataDrainAtk();
+        break;
+    case 11:
+        OnThinkDrain();
+        break;
+    case 12:
+        OnThinkEpitaph();
+        break;
+    case 13:
+        OnThinkEpitaphWave();
+        break;
+    case 14:
+        OnThinkDead();
+        break;
+    case 15:
+        OnThinkNeutral();
+        break;
+    case 18:
+        OnThinkChase();
+        break;
+    case 16:
+        OnThinkEscape();
+        break;
+    case 20:
+        OnThinkSkill();
+        break;
+    case 21:
+        OnThinkTornade();
+        break;
+    case 7:
+        OnThinkDashCenter();
+        break;
+    case 8:
+        OnThinkWander();
+        break;
+    case 22:
+        OnThinkMagic();
+        break;
+    default:
+        ccHalt();
+        break;
+    }
+}
 
 void ccBoss05::OnThinkNeutral()
 {
@@ -379,7 +444,33 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkDmg__8ccBoss05Fv);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkKerse__8ccBoss05Fv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkWander__8ccBoss05Fv);
+// Walks in a random direction until the pattern advances.
+void ccBoss05::OnThinkWander()
+{
+    switch (actProccess) {
+    case 0:
+        actDirc[2] = ccRandF(3.1415927f);
+        actProccess++;
+        break;
+    case 1:
+        moveSpd = 30.0f;
+        if (!IsValidArea(posP)) {
+            ExecPattern(6, 500, 0, 0);
+            break;
+        }
+        if (stop || condition.hold) {
+            moveSpd = 0.0f;
+        }
+        else {
+            ccSetDirc(&moveDirc, actDirc[2], 0x100);
+            dirc[2] = moveDirc;
+        }
+        if (actCount++ == 120) {
+            ChangeNextPattern();
+        }
+        break;
+    }
+}
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss05", lit1672_5EC240);
 
@@ -401,7 +492,33 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkWave__8ccBoss05Fv);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkChase__8ccBoss05Fv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkEpitaph__8ccBoss05Fv);
+void ccBoss05::OnThinkEpitaph()
+{
+    actCount++;
+    moveSpd = 0.0f;
+    ZERO_VECTOR(moveVector);
+    ccSetDirc(&dirc[2], targetDirc, 0x100);
+    if (m_stopTime > 0) {
+        if (m_stopCounter++ <= m_stopTime) {
+            return;
+        }
+        m_stopTime = 0;
+    }
+    else if (m_stopTime == -1) {
+        return;
+    }
+    else if (m_stopTime == -2) {
+        if (skillID) {
+            return;
+        }
+        m_stopTime = 0;
+    }
+    targetChar = SelectTarget(0, 999999.0f);
+    if (ccCheckTarget(targetChar)) {
+        CalcTargetInfo();
+        ChangeNextPattern();
+    }
+}
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkEpitaphWave__8ccBoss05Fv);
 
