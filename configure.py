@@ -114,6 +114,7 @@ GCC_FLAGS = {
     'sdk/strcpy': '-O2 -G0',
     'sdk/strcat': '-O2 -G0',
     'sdk/strlen': '-O2 -G0',
+    'sdk/__kernel_cosf': '-O2 -G0',
     'sdk/__malloc_lock': '-O2 -G0',
     'sdk/TerminateLibrary': '-O2 -G0',
 }
@@ -139,7 +140,7 @@ GCC_VERSIONS = {
     'sdk/TerminateLibrary': '2.9',
 }
 GCC_AS_VERSIONS = {'sdk/__fixsfdi': '2.9', 'sdk/sceGsResetPath': '2.96', 'sdk/_sysbitInit': '2.96'}
-GCC_AS_CPUS = {'sdk/modff': '4000', 'sdk/__ieee754_sqrtf': '4000', 'sdk/__kernel_sinf': '4000', 'sdk/floorf': '4000'}
+GCC_AS_CPUS = {'sdk/modff': '4000', 'sdk/__ieee754_sqrtf': '4000', 'sdk/__kernel_sinf': '4000', 'sdk/floorf': '4000', 'sdk/__kernel_cosf': '4000'}
 FILE_FLAGS = {
     'mw/gcc_wrapper': '-O3,p -inline auto',
     'source/mwUtils_PS2': '-O2', 'system/main': '-O2',
