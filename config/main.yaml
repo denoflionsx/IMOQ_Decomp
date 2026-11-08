@@ -689,7 +689,8 @@ segments:
   - {start: auto, type: o, name: src/source/MediaTbl.cpp, section: .sdata, linker_section_order: .sdata}
   - {start: 0x2784cc, type: sdata, name: source/desktop, linker_entry: false}
   - {start: auto, type: o, name: src/source/desktop.cpp, section: .sdata, linker_section_order: .sdata}
-  - [0x278504, sdata, source/desktopMode]
+  - {start: 0x278504, type: sdata, name: source/desktopMode, linker_entry: false}
+  - {start: auto, type: o, name: src/source/desktopMode.cpp, section: .sdata, linker_section_order: .sdata}
   - {start: 0x27853c, type: sdata, name: source/acces, linker_entry: false}
   - {start: auto, type: o, name: src/source/acces.cpp, section: .sdata, linker_section_order: .sdata}
   - {start: 0x278574, type: sdata, name: source/audio, linker_entry: false}

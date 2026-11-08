@@ -84,6 +84,16 @@ public:
     void AddAllList();
     void SelectMode();
     void ChooseMode();
+#ifdef DESKTOP_CONTROL_DRAW
+    void NewIconDraw();
+    void DrawBack();
+    int DrawLogo();
+    void DrawMailer();
+    void DrawWebnews(int);
+    void DrawAccess();
+    void DrawAudio();
+    void DrawData();
+#endif
 }; /* size 0x1d0 */
 typedef char check_size_Desktop_control[sizeof(Desktop_control) == 0x1d0 ? 1 : -1];
 

@@ -171,6 +171,11 @@ those register mismatches.
 `ccGame::SetInBattleDist()` is also inferred. Calling it captures the game pointer
 before loading the distance constant in `thinkGold`.
 
+The desktopMode notification predicates, active-camera selection, reset setter,
+and full-screen fade helper are inferred inline APIs; their names are ours.
+They preserve the expression temporaries and fixed fade bounds seen in callers.
+Flattening the fade helper changes float-argument scheduling.
+
 The mailer's `ResKanji()` accessor and stream/name `ccClump` constructor overload
 are inferred inline APIs. The accessor preserves the array-base temporary in
 kanji draw arguments; the constructor performs the stream lookup after base
