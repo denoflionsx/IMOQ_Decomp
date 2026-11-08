@@ -857,7 +857,61 @@ void ccBoss05::OnThinkTalk()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkTalk__8ccBoss05Fv);
 #endif
 
+#ifdef NON_MATCHING
+// Same scheduling differences as OnThinkEpitaphWave.
+void ccBoss05::OnThinkWave()
+{
+    int cnt;
+    sceVu0FVECTOR v;
+    sceVu0FVECTOR bpos0;
+    sceVu0FVECTOR bpos1;
+    sceVu0FVECTOR bdirc0;
+    sceVu0FVECTOR bdirc1;
+
+    cnt = actCount++;
+    {
+        short* pp = &((ccBossParam*)personality)->PPcount;
+
+        if (*pp > 0) {
+            (*pp)++;
+        }
+    }
+    switch (actProccess) {
+    case 0:
+        m_brotherP->EraseCmndTarget();
+        m_brotherM->EraseCmndTarget();
+        m_brotherP->OffBodyHit();
+        m_brotherM->OffBodyHit();
+        actProccess++;
+        break;
+    case 1:
+        if (cnt < 115) {
+            break;
+        }
+        if (checkCameraShakeRange(pos)) {
+            v[0] = 15.0f;
+            v[1] = 15.0f;
+            v[2] = 15.0f;
+            v[3] = 1.0f;
+            if (bossCam) {
+                bossCam->QuakeCam(v);
+            }
+        }
+        if (cnt == 115) {
+            scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            sceVu0CopyVector(bpos0, m_brotherP->pos);
+            sceVu0CopyVector(bpos1, m_brotherM->pos);
+            sceVu0CopyVector(bdirc0, m_brotherP->m_dircB);
+            sceVu0CopyVector(bdirc1, m_brotherM->m_dircB);
+            ccBossEffWaveShockCreate(bpos0, dirc, 1.0f);
+            ccBossEffWaveShockCreate(bpos1, dirc, 1.0f);
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkWave__8ccBoss05Fv);
+#endif
 
 // Charges at the target with the brothers facing the same way.
 void ccBoss05::OnThinkChase()
