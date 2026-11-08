@@ -125,8 +125,17 @@ static void ccSortCmnd(ccChar* cmnd)
     }
 }
 
-#ifdef NON_MATCHING
-// Control flow matches; retail allocates f to $s3 and the counters to $s0/$s1.
+// FAKEMATCH: these accessors' inline result temps give retail's caller-saved and saved-register order.
+inline int InBattle(ccGame* g)
+{
+    return g->inBattle;
+}
+
+inline int TypeOf(ccChar* c)
+{
+    return c->base->type;
+}
+
 // Picks the next target in priority order: enemies, then objects, then party members.
 // f selects whether the wider arc counts; f == 2 cycles to the next candidate.
 static ccChar* ccSelectTarget(int f)
@@ -176,8 +185,10 @@ static ccChar* ccSelectTarget(int f)
                             }
                         }
                         else if (fn & 0xE0) {
+                            // FAKEMATCH: the redundant store keeps retail's branch for this empty arm.
+                            cset = 1;
                         }
-                        else if (fn && (!game->inBattle || f < 2)) {
+                        else if (fn && (!InBattle(game) || f < 2)) {
                             cset = 1;
                         }
                         if (cset) {
@@ -229,7 +240,7 @@ static ccChar* ccSelectTarget(int f)
                 int i;
 
                 for (i = 0; i < ci1; i++) {
-                    if (ct1[i] && !(ct1[i]->base->type & 0x70000EF)) {
+                    if (ct1[i] && !(TypeOf(ct1[i]) & 0x70000EF)) {
                         if (cia >= cmndTargetPriNum) {
                             return ct1[i];
                         }
@@ -242,7 +253,7 @@ static ccChar* ccSelectTarget(int f)
 
                 if (f) {
                     for (i = 0; i < ci2; i++) {
-                        if (ct2[i] && !(ct2[i]->base->type & 0x70000EF)) {
+                        if (ct2[i] && !(TypeOf(ct2[i]) & 0x70000EF)) {
                             if (cia >= cmndTargetPriNum) {
                                 return ct2[i];
                             }
@@ -255,7 +266,7 @@ static ccChar* ccSelectTarget(int f)
                 int i;
 
                 for (i = 0; i < ci1; i++) {
-                    if (ct1[i] && (ct1[i]->base->type & 0x700000F)) {
+                    if (ct1[i] && (TypeOf(ct1[i]) & 0x700000F)) {
                         if (cia >= cmndTargetPriNum) {
                             return ct1[i];
                         }
@@ -268,7 +279,7 @@ static ccChar* ccSelectTarget(int f)
 
                 if (f) {
                     for (i = 0; i < ci2; i++) {
-                        if (ct2[i] && (ct2[i]->base->type & 0x700000F)) {
+                        if (ct2[i] && (TypeOf(ct2[i]) & 0x700000F)) {
                             if (cia >= cmndTargetPriNum) {
                                 return ct2[i];
                             }
@@ -281,9 +292,6 @@ static ccChar* ccSelectTarget(int f)
     }
     return 0;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccSelectTarget__Fi);
-#endif
 
 // Returns 1 when cmnd is within the leader's targeting range and arc, 2 for the wider battle arc.
 #pragma opt_lifetimes on
