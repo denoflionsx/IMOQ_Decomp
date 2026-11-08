@@ -119,6 +119,10 @@ extern "C" void Duplicate__5ccObjFUi(ccObj* o, unsigned int dup);
 
 static AIRSHIP* town03Ship;
 
+// The town map window origin on screen. The names are ours.
+static const float mapX = 340.0f;
+static const float mapY = 36.0f;
+
 // VU0 conversion to signed 12-bit fixed point.
 inline long Ftoi12(float f)
 {
@@ -678,7 +682,6 @@ inline void SetPosI(ccSprite* s, int x, int y)
     s->dy = y;
 }
 
-#ifdef NON_MATCHING
 void ROOTTOWN03::DrawMap()
 {
     sceVu0FVECTOR direc;
@@ -695,187 +698,186 @@ void ROOTTOWN03::DrawMap()
     cy = (maph - 160) / 2;
     static float r = 0.0f;
 
-    if (worldman->townMapMode != 1) {
-        ccRotate(r, 0.31415927f);
-        alpha = (int)(64.0f * cosf(r)) + 80;
-        if (alpha > 128) {
-            alpha = 128;
+    if (worldman->townMapMode == 1) {
+        return;
+    }
+    ccRotate(r, 0.31415927f);
+    alpha = (int)(64.0f * cosf(r)) + 80;
+    if (alpha > 128) {
+        alpha = 128;
+    }
+    if (cy < 0) {
+        cy = 0;
+    }
+    map[0]->transp = worldman->GetMapAlpha();
+    map[1]->transp = worldman->GetMapAlpha();
+    map[2]->transp = worldman->GetMapAlpha();
+    sceVu0CopyVector(direc, plw.pw->dirc);
+    sceVu0CopyVector(pos, plw.pw->pos);
+    x = pos[0] / 100.0f;
+    x *= stepw;
+    x += 16.0f;
+    y = -1.0f * pos[1];
+    y /= 100.0f;
+    y *= steph;
+    y += 46.0f;
+    if (cy) {
+        addy = (int)y;
+        if (addy > cy) {
+            addy = cy;
+            y -= cy;
         }
-        if (cy < 0) {
-            cy = 0;
+        else if (addy < -cy) {
+            addy = -cy;
+            y += cy;
         }
-        map[0]->transp = worldman->GetMapAlpha();
-        map[1]->transp = worldman->GetMapAlpha();
-        map[2]->transp = worldman->GetMapAlpha();
-        sceVu0CopyVector(direc, plw.pw->dirc);
-        sceVu0CopyVector(pos, plw.pw->pos);
-        x = pos[0] / 100.0f;
-        x *= stepw;
-        x += 16.0f;
-        y = -1.0f * pos[1];
-        y /= 100.0f;
-        y *= steph;
-        y += 46.0f;
-        if (cy) {
-            addy = (int)y;
-            if (addy > cy) {
-                addy = cy;
-                y -= cy;
-            }
-            else if (addy < -cy) {
-                addy = -cy;
-                y += cy;
+        else {
+            y = 0.0f;
+        }
+    }
+    SetScale(map[0], 140.0f, 160.0f);
+    SetTexSize(map[0], 140, 160);
+    map[0]->SetTexPos(0, cy + addy, 1);
+    map[0]->SetPos(0.0f, 0.0f);
+    map[0]->SetCenter(0.0f, 0.0f);
+    map[0]->SetAlpha(128);
+    map[0]->MakePacket(0, 1);
+    map[2]->SetTexPos(0, 0, 1);
+    SetScale(map[2], 16.0f, 16.0f);
+    SetTexSize(map[2], 16, 16);
+    map[2]->SetPos(70.0f + x, 80.0f + y - 14.0f);
+    map[2]->rot = direc[2];
+    map[2]->SetCenter(-8.0f, -10.0f);
+    map[2]->SetAlpha(alpha);
+    map[2]->MakePacketS(0, 1);
+    map[1]->SetCenter(0.0f, 0.0f);
+    for (i = 0; i < sizeof(RT03ICONPOS) / sizeof(ICONPOS); i++) {
+        if (cy + addy < RT03ICONPOS[i].y) {
+            map[1]->SetTexPos(0xA4, 0, 1);
+            SetTexSize(map[1], 54, 59);
+            map[0]->SetCenter(-27.0f, -29.0f);
+            SetScale(map[1], 54.0f, 59.0f);
+            if (i == 3) {
+                SetScale(map[1], 54.0f, 59.0f);
+                map[1]->ctrl |= 0x20;
+                map[1]->ctrl |= 0x40;
             }
             else {
-                y = 0.0f;
-            }
-        }
-        SetScale(map[0], 140.0f, 160.0f);
-        SetTexSize(map[0], 140, 160);
-        map[0]->SetTexPos(0, cy + addy, 1);
-        map[0]->SetPos(0.0f, 0.0f);
-        map[0]->SetCenter(0.0f, 0.0f);
-        map[0]->SetAlpha(128);
-        map[0]->MakePacket(0, 1);
-        map[2]->SetTexPos(0, 0, 1);
-        SetScale(map[2], 16.0f, 16.0f);
-        SetTexSize(map[2], 16, 16);
-        map[2]->SetPos(70.0f + x, 80.0f + y - 14.0f);
-        map[2]->rot = direc[2];
-        map[2]->SetCenter(-8.0f, -10.0f);
-        map[2]->SetAlpha(alpha);
-        map[2]->MakePacketS(0, 1);
-        map[1]->SetCenter(0.0f, 0.0f);
-        for (i = 0; i < sizeof(RT03ICONPOS) / sizeof(ICONPOS); i++) {
-            if (cy + addy < RT03ICONPOS[i].y) {
-                map[1]->SetTexPos(0xA4, 0, 1);
-                SetTexSize(map[1], 54, 59);
-                map[0]->SetCenter(-27.0f, -29.0f);
-                SetScale(map[1], 54.0f, 59.0f);
-                if (i == 3) {
-                    SetScale(map[1], 54.0f, 59.0f);
-                    map[1]->ctrl |= 0x20;
-                    map[1]->ctrl |= 0x40;
-                }
-                else {
-                    map[1]->ctrl &= ~0x20;
-                    map[1]->ctrl &= ~0x40;
-                }
-                if (RT03ICONPOS[i].x > mapw / 2) {
-                    map[1]->SetPos(340.0f + (float)RT03ICONPOS[i].x, 36.0f + (float)RT03ICONPOS[i].y - (float)cy - (float)addy - 59.0f);
-                    RT03ICONPOS[i].tmpx = (int)(340.0f + (float)RT03ICONPOS[i].x);
-                    RT03ICONPOS[i].tmpy = (int)(36.0f + (float)RT03ICONPOS[i].y - (float)cy - (float)addy - 59.0f);
-                }
-                else {
-                    map[1]->SetPos(6.0f + (340.0f + (float)RT03ICONPOS[i].x) - 54.0f, 36.0f + (float)RT03ICONPOS[i].y - (float)cy - (float)addy - 59.0f);
-                    RT03ICONPOS[i].tmpx = (int)(6.0f + (340.0f + (float)RT03ICONPOS[i].x) - 54.0f);
-                    RT03ICONPOS[i].tmpy = (int)(36.0f + (float)RT03ICONPOS[i].y - (float)cy - (float)addy - 59.0f);
-                    map[1]->ctrl |= 0x20;
-                }
-                map[1]->SetAlpha(RT03ICONPOS[i].alpha);
-                map[1]->MakePacket(0, 1);
-                map[1]->ctrl &= ~0x20;
-                map[1]->SetTexPos(RT03ICONPOS[i].u, RT03ICONPOS[i].v, 1);
-                SetScale(map[1], 25.0f, 24.0f);
-                SetTexSize(map[1], 25, 24);
                 map[1]->ctrl &= ~0x20;
                 map[1]->ctrl &= ~0x40;
-                if (RT03ICONPOS[i].x > mapw / 2) {
-                    map[1]->SetPos(15.0f + (340.0f + (float)RT03ICONPOS[i].x), 14.0f + (36.0f + (float)RT03ICONPOS[i].y - (float)cy - (float)addy - 59.0f));
-                    RT03ICONPOS[i].tmpx2 = (int)(15.0f + (340.0f + (float)RT03ICONPOS[i].x));
-                    RT03ICONPOS[i].tmpy2 = (int)(14.0f + (36.0f + (float)RT03ICONPOS[i].y - (float)cy - (float)addy - 59.0f));
+            }
+            if (RT03ICONPOS[i].x > mapw / 2) {
+                map[1]->SetPos(mapX + RT03ICONPOS[i].x, mapY + RT03ICONPOS[i].y - cy - addy - 59.0f);
+                RT03ICONPOS[i].tmpx = (int)(mapX + RT03ICONPOS[i].x);
+                RT03ICONPOS[i].tmpy = (int)(mapY + RT03ICONPOS[i].y - cy - addy - 59.0f);
+            }
+            else {
+                map[1]->SetPos(6.0f + (mapX + RT03ICONPOS[i].x) - 54.0f, mapY + RT03ICONPOS[i].y - cy - addy - 59.0f);
+                RT03ICONPOS[i].tmpx = (int)(6.0f + (mapX + RT03ICONPOS[i].x) - 54.0f);
+                RT03ICONPOS[i].tmpy = (int)(mapY + RT03ICONPOS[i].y - cy - addy - 59.0f);
+                map[1]->ctrl |= 0x20;
+            }
+            map[1]->SetAlpha(RT03ICONPOS[i].alpha);
+            map[1]->MakePacket(0, 1);
+            map[1]->ctrl &= ~0x20;
+            map[1]->SetTexPos(RT03ICONPOS[i].u, RT03ICONPOS[i].v, 1);
+            SetScale(map[1], 25.0f, 24.0f);
+            SetTexSize(map[1], 25, 24);
+            map[1]->ctrl &= ~0x20;
+            map[1]->ctrl &= ~0x40;
+            if (RT03ICONPOS[i].x > mapw / 2) {
+                map[1]->SetPos(15.0f + (mapX + RT03ICONPOS[i].x), 14.0f + (mapY + RT03ICONPOS[i].y - cy - addy - 59.0f));
+                RT03ICONPOS[i].tmpx2 = (int)(15.0f + (mapX + RT03ICONPOS[i].x));
+                RT03ICONPOS[i].tmpy2 = (int)(14.0f + (mapY + RT03ICONPOS[i].y - cy - addy - 59.0f));
+            }
+            else {
+                if (i == 3) {
+                    map[1]->SetPos(
+                        6.0f + (15.0f + (mapX + RT03ICONPOS[i].x) - 54.0f),
+                        6.0f + (14.0f + (mapY + RT03ICONPOS[i].y - cy - addy - 59.0f))
+                    );
                 }
                 else {
-                    if (i == 3) {
-                        map[1]->SetPos(
-                            6.0f + (15.0f + (340.0f + (float)RT03ICONPOS[i].x) - 54.0f),
-                            6.0f + (14.0f + (36.0f + (float)RT03ICONPOS[i].y - (float)cy - (float)addy - 59.0f))
-                        );
-                    }
-                    else {
-                        map[1]->SetPos(
-                            6.0f + (15.0f + (340.0f + (float)RT03ICONPOS[i].x) - 54.0f),
-                            14.0f + (36.0f + (float)RT03ICONPOS[i].y - (float)cy - (float)addy - 59.0f)
-                        );
-                    }
-                    RT03ICONPOS[i].tmpx2 = (int)(6.0f + (15.0f + (340.0f + (float)RT03ICONPOS[i].x) - 54.0f));
-                    RT03ICONPOS[i].tmpy2 = (int)(14.0f + (36.0f + (float)RT03ICONPOS[i].y - (float)cy - (float)addy - 59.0f));
+                    map[1]->SetPos(
+                        6.0f + (15.0f + (mapX + RT03ICONPOS[i].x) - 54.0f),
+                        14.0f + (mapY + RT03ICONPOS[i].y - cy - addy - 59.0f)
+                    );
                 }
-                map[1]->SetAlpha(RT03ICONPOS[i].alpha);
-                map[1]->MakePacket(0, 1);
+                RT03ICONPOS[i].tmpx2 = (int)(6.0f + (15.0f + (mapX + RT03ICONPOS[i].x) - 54.0f));
+                RT03ICONPOS[i].tmpy2 = (int)(14.0f + (mapY + RT03ICONPOS[i].y - cy - addy - 59.0f));
+            }
+            map[1]->SetAlpha(RT03ICONPOS[i].alpha);
+            map[1]->MakePacket(0, 1);
+            // FAKEMATCH: the one-pass loop raises the alpha pointer's spill cost above i's, as in retail.
+            do {
                 if (RT03ICONPOS[i].alpha != 128) {
                     RT03ICONPOS[i].alpha += 4;
                     if (RT03ICONPOS[i].alpha > 128) {
                         RT03ICONPOS[i].alpha = 128;
                     }
                 }
-            }
-            else {
-                if (RT03ICONPOS[i].alpha != 0 && RT03ICONPOS[i].tmpx != -1) {
-                    map[1]->SetTexPos(0xA4, 0, 1);
-                    SetTexSize(map[1], 54, 59);
-                    SetScale(map[1], 54.0f, 59.0f);
-                    SetPosI(map[1], RT03ICONPOS[i].tmpx, RT03ICONPOS[i].tmpy);
-                    map[1]->SetAlpha(RT03ICONPOS[i].alpha);
-                    if (RT03ICONPOS[i].x > mapw / 2) {
-                        map[1]->ctrl &= ~0x20;
-                    }
-                    else {
-                        map[1]->ctrl |= 0x20;
-                    }
-                    map[1]->MakePacket(0, 1);
+            } while (0);
+        }
+        else {
+            if (RT03ICONPOS[i].alpha != 0 && RT03ICONPOS[i].tmpx != -1) {
+                map[1]->SetTexPos(0xA4, 0, 1);
+                SetTexSize(map[1], 54, 59);
+                SetScale(map[1], 54.0f, 59.0f);
+                SetPosI(map[1], RT03ICONPOS[i].tmpx, RT03ICONPOS[i].tmpy);
+                map[1]->SetAlpha(RT03ICONPOS[i].alpha);
+                if (RT03ICONPOS[i].x > mapw / 2) {
                     map[1]->ctrl &= ~0x20;
-                    map[1]->SetTexPos(RT03ICONPOS[i].u, RT03ICONPOS[i].v, 1);
-                    SetScale(map[1], 25.0f, 24.0f);
-                    SetTexSize(map[1], 25, 24);
-                    SetPosI(map[1], RT03ICONPOS[i].tmpx2, RT03ICONPOS[i].tmpy2);
-                    map[1]->SetAlpha(RT03ICONPOS[i].alpha);
-                    map[1]->MakePacket(0, 1);
-                    RT03ICONPOS[i].alpha -= 4;
-                    if (RT03ICONPOS[i].alpha < 0) {
-                        RT03ICONPOS[i].alpha = 0;
-                    }
                 }
                 else {
+                    map[1]->ctrl |= 0x20;
+                }
+                map[1]->MakePacket(0, 1);
+                map[1]->ctrl &= ~0x20;
+                map[1]->SetTexPos(RT03ICONPOS[i].u, RT03ICONPOS[i].v, 1);
+                SetScale(map[1], 25.0f, 24.0f);
+                SetTexSize(map[1], 25, 24);
+                SetPosI(map[1], RT03ICONPOS[i].tmpx2, RT03ICONPOS[i].tmpy2);
+                map[1]->SetAlpha(RT03ICONPOS[i].alpha);
+                map[1]->MakePacket(0, 1);
+                RT03ICONPOS[i].alpha -= 4;
+                if (RT03ICONPOS[i].alpha < 0) {
                     RT03ICONPOS[i].alpha = 0;
                 }
             }
+            else {
+                RT03ICONPOS[i].alpha = 0;
+            }
         }
-        coveralpha = 128;
-        map[0]->SetTexPos(0x8C, 0, 1);
-        SetScale(map[0], 24.0f, 140.0f);
-        SetTexSize(map[0], 24, 140);
-        map[0]->SetPos(71.0f, 12.0f);
-        SetRot(map[0], -1.5707964f);
-        map[0]->SetCenter(-12.0f, -70.0f);
-        if (cy + addy <= 9) {
-            coveralpha = ((cy + addy) << 7) / 10;
-        }
-        map[0]->SetAlpha(coveralpha);
-        map[0]->MakePacketS(0, 1);
-        map[0]->SetTexPos(0x8C, 0, 1);
-        SetScale(map[0], 24.0f, 140.0f);
-        SetTexSize(map[0], 24, 140);
-        map[0]->SetPos(71.0f, 148.0f);
-        SetRot(map[0], 1.5707964f);
-        map[0]->SetCenter(-12.0f, -70.0f);
-        coveralpha = 128;
-        if (39 <= addy) {
-            coveralpha = ((cy - addy) << 7) / 10;
-        }
-        map[0]->SetAlpha(coveralpha);
-        map[0]->MakePacketS(0, 1);
-        map[2]->SendPacketS();
-        map[0]->SendPacketS();
-        map[1]->SendPacketS();
     }
+    coveralpha = 128;
+    map[0]->SetTexPos(0x8C, 0, 1);
+    SetScale(map[0], 24.0f, 140.0f);
+    SetTexSize(map[0], 24, 140);
+    map[0]->SetPos(71.0f, 12.0f);
+    SetRot(map[0], -1.5707964f);
+    map[0]->SetCenter(-12.0f, -70.0f);
+    if (cy + addy <= 9) {
+        coveralpha = ((cy + addy) << 7) / 10;
+    }
+    map[0]->SetAlpha(coveralpha);
+    map[0]->MakePacketS(0, 1);
+    map[0]->SetTexPos(0x8C, 0, 1);
+    SetScale(map[0], 24.0f, 140.0f);
+    SetTexSize(map[0], 24, 140);
+    map[0]->SetPos(71.0f, 148.0f);
+    SetRot(map[0], 1.5707964f);
+    map[0]->SetCenter(-12.0f, -70.0f);
+    coveralpha = 128;
+    if (addy > 38) {
+        coveralpha = ((cy - addy) << 7) / 10;
+    }
+    map[0]->SetAlpha(coveralpha);
+    map[0]->MakePacketS(0, 1);
+    map[2]->SendPacketS();
+    map[0]->SendPacketS();
+    map[1]->SendPacketS();
 }
 
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/town03", DrawMap__10ROOTTOWN03Fv);
-INCLUDE_RODATA("asm/main/nonmatchings/source/town03", r$1569);
-INCLUDE_RODATA("asm/main/nonmatchings/source/town03", init$1570);
-#endif
 
 inline void SetUVOf(ccAnm* a, float u, float v, int n)
 {
