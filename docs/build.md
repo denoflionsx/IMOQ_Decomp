@@ -15,7 +15,8 @@ python tools/setup.py
 Setup verifies installed downloads and preserves unchanged extracted files.
 It installs MWCC 3.0.1 and EE GCC 2.96-ee-001003-1 / 2.9-ee-991111-01; source units
 select their compiler in `configure.py`. GCC profiles include their matching EE
-assembler. Existing game units use MWCC.
+assembler; `GCC_AS_VERSIONS` can select another pinned assembler independently.
+Existing game units use MWCC.
 
 Under WSL, keep the checkout on the Linux filesystem for faster linking and
 reliable file watching. Windows mounts such as `/mnt/c` may not deliver change events.

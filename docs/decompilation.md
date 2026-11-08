@@ -118,7 +118,7 @@ isolates mutually exclusive overlays in a shared context; it does not recover TU
 data ownership or resolve cross-image imports. Overlapping addresses alone do
 not establish an overlay-to-overlay dependency.
 
-Complete C units listed in `configure.py`'s `GCC_FLAGS` use the pinned EE GCC
+Complete C units listed in `configure.py`'s `GCC_FLAGS` default to the pinned EE GCC
 2.96-ee-001003-1 Linux preprocessor, frontend, and EE assembler.
 `__errno` matches with `-O2 -G0`; MWCC retains a different address register even
 when instruction scheduling recovers its delay slot. This match does not establish
@@ -144,6 +144,10 @@ Comparison copies normalize GCC's ELF ABI flags; link copies omit `.mdebug` and
 `.mdebug.eabi64`, which MWLD cannot place. Compiler-only raw objects stay untouched.
 The historical EE assembler expands `move` to `daddu`; current binutils use `or`.
 Both perform a move, but `abs` needs the former for an instruction-exact match.
+`GCC_AS_VERSIONS` independently selects the pinned assembler for a unit.
+`__fixsfdi` uses the 2.96 frontend with the 2.9 assembler: the latter retains
+the floating-point compare hazard nop, also preserving the retail branch-target
+alignment. The newer assembler omits that hazard nop for the EE CPU.
 `fprintf` uses EE's single-float EABI `va_list`, a pointer into the saved GPR
 arguments. `ee_stdarg.h` restores the compiler builtins used by
 [GCC's MIPS variadic interface](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/ginclude/va-mips.h).
