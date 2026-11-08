@@ -1,6 +1,7 @@
 #include "include_asm.h"
 #include "string.h"
 #include "source/common.h"
+#include "source/gamectrl.h"
 #include "source/uprollstr.h"
 
 class ccRecoveryReq {
@@ -22,10 +23,12 @@ public:
     /* 0x38 */ float sy;
 }; /* size 0x40 */
 
+extern ccChar* cmndTarget;
+extern ccChar* cmndTargetPrev;
 extern ccRecoveryReq recoveryReq[16];
 extern ccFlyFont flyFontCtrl[16];
 
-int Int2StrFF(char* str, int num, int clm);
+static int Int2StrFF(char* str, int r, int k);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccThGameCtrl__FP6ccTscb);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccSortCmnd__FP6ccChar);
@@ -33,7 +36,19 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccSelectTarget__Fi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccCheckTargetRange__FP6ccChar);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccEntryCmnd__FP6ccChar);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccDeleteCmnd__FP6ccChar);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccChangeCmndTarget__FP6ccChar);
+void ccChangeCmndTarget(ccChar* cmnd)
+{
+    if (cmnd != cmndTarget) {
+        cmndTargetPrev = cmndTarget;
+        if (ccCheckTarget(cmnd)) {
+            cmndTarget = cmnd;
+        }
+        else {
+            cmndTarget = 0;
+        }
+    }
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccCheckTarget__FP6ccChar);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccCheckTargetTypeId__Fii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccSearchNearPerson__FP6ccChariif);
@@ -50,7 +65,21 @@ void ccInitRecoveryReq()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccEntryRecoveryReq__FP6ccChari);
+void ccEntryRecoveryReq(ccChar* c, int r)
+{
+    ccRecoveryReq* rr;
+    int i;
+
+    for (rr = recoveryReq, i = 0; i < 16; i++, rr++) {
+        if (!rr->cmnd) {
+            rr->cmnd = c;
+            rr->recovery = r;
+            rr->cnt = 10;
+            break;
+        }
+    }
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccCtrlRecoveryReq__Fv);
 void ccInitFlyFont()
 {
@@ -64,7 +93,33 @@ void ccInitFlyFont()
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccEntryFlyFontNum__FiiPfffi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccCtrlFlyFont__Fi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", Int2StrFF__FPcii);
+// Writes r as fly-font digit glyphs, k digits wide; returns the length.
+static int Int2StrFF(char* str, int r, int k)
+{
+    int i = 0;
+    int f = 0;
+    int digTbl[9] = { 0, 1, 10, 100, 1000, 10000, 100000, 1000000, 10000000 };
+    int kk;
+    int rr;
+
+    if (r < 0) {
+        r = -r;
+        str[i++] = 0x37;
+    }
+    while (k) {
+        kk = digTbl[k];
+        rr = r / kk;
+        if (f || rr || k == 1) {
+            str[i++] = rr + 0x21;
+            f = 1;
+        }
+        r -= rr * kk;
+        k--;
+    }
+    str[i] = 0;
+    return i;
+}
+
 // Glyph indices in the fly-font sheet; the strings have no terminator.
 // Retail tables have eight-byte alignment.
 #pragma align(8)

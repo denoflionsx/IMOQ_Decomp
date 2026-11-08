@@ -333,7 +333,7 @@ segments:
   - [0x247850, data, source/shoplist]
   - [0x247e70, data, source/itemlist]
   - [0x2505a0, .data, source/gameover]
-  - [0x2505b0, data, source/gamectrl]
+  - [0x2505b0, .data, source/gamectrl]
   - [0x2505e0, data, source/menu]
   - [0x2510f0, data, source/common]
   - [0x251120, data, source/skill]
