@@ -70,6 +70,7 @@ GCC_FLAGS = {
     'sdk/_kill_r': '-O2 -G0',
     'sdk/sceGsSwapDBuff': '-O2 -G0',
     'sdk/sceGifPkRef': '-O2 -G0',
+    'sdk/malloc': '-O2 -G0',
 }
 GCC_VERSIONS = {
     'sdk/_defStopDMA': '2.9', 'sdk/sceGsResetPath': '2.9',
