@@ -335,6 +335,13 @@ store moves them by -0x10 and `this->SetFrame(...)` by +0x80. Comment text can a
 move them under `-g`, and the compiler-only build can differ from the linked build
 because assembly placeholders change earlier arena use; check both objects.
 
+A file-scope `static const float` is not interchangeable with its literal. In
+`cameraMain`, `0.25f * (970.0f - d)` evaluates the multiplier first, while
+`0.25f * (camResetDist - d)` evaluates the subtraction first, as retail does; both
+fold to the same immediates. A same-TU caller compiled earlier with copy propagation
+on can substitute the literal before the callee is compiled. `ccThCamera`'s draft did
+that until its `opt_propagation off` region was restored.
+
 Changed literal order can also change hazard NOPs and function size: debugger-only
 flag changes recover `moveELG`'s two missing NOPs. Such output is diagnostic and
 does not count as a source match.
