@@ -291,9 +291,8 @@ static ccChar* ccSelectTarget(int f)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccSelectTarget__Fi);
 #endif
 
-#ifdef NON_MATCHING
-// The distance is loaded late and the 2.0 limit before the inBattle test.
 // Returns 1 when cmnd is within the leader's targeting range and arc, 2 for the wider battle arc.
+#pragma opt_lifetimes on
 static int ccCheckTargetRange(ccChar* cmnd)
 {
     int ret;
@@ -307,10 +306,10 @@ static int ccCheckTargetRange(ccChar* cmnd)
         plbase = pl->base;
         base = cmnd->base;
         if (checkCameraType() != 1) {
-            float ds;
-            float dircPl[4];
-            float dirc;
             float rd;
+            float dirc;
+            float dircPl[4];
+            float ds;
 
             rd = 300.0f;
             if (game->inBattle) {
@@ -324,10 +323,11 @@ static int ccCheckTargetRange(ccChar* cmnd)
                     rd = 150.0f;
                 }
             }
-            if (cmnd->cmndDist <= 60.0f + plbase->width + base->width) {
+            ds = cmnd->cmndDist;
+            if (ds <= 60.0f + plbase->width + base->width) {
                 ret = 1;
             }
-            else if (cmnd->cmndDist <= base->width + (rd + plbase->width)) {
+            else if (ds <= base->width + (rd + plbase->width)) {
                 sceVu0CopyVector(dircPl, pl->dirc);
                 dirc = 1.5707964f + (cmnd->cmndDirc - dircPl[2]);
                 if (dirc > 3.1415927f) {
@@ -340,19 +340,19 @@ static int ccCheckTargetRange(ccChar* cmnd)
                 if (dirc <= ds && dirc >= -ds) {
                     ret = 1;
                 }
-                else {
+                else if (game->inBattle) {
                     ds = 2.0f;
-                    if (game->inBattle && dirc <= ds && dirc >= -ds) {
+                    if (dirc <= ds && dirc >= -ds) {
                         ret = 2;
                     }
                 }
             }
         }
         else {
-            float ds;
-            float dircPl[4];
-            float dirc;
             float rd;
+            float dirc;
+            float dircPl[4];
+            float ds;
 
             rd = 500.0f;
             if (game->inBattle) {
@@ -369,7 +369,8 @@ static int ccCheckTargetRange(ccChar* cmnd)
             else if (cmnd->base->type & 0x8001F00) {
                 rd = 300.0f;
             }
-            if (cmnd->cmndDist <= base->width + (rd + plbase->width)) {
+            ds = cmnd->cmndDist;
+            if (ds <= base->width + (rd + plbase->width)) {
                 sceVu0CopyVector(dircPl, pl->dirc);
                 dirc = 1.5707964f + (cmnd->cmndDirc - dircPl[2]);
                 if (dirc > 3.1415927f) {
@@ -387,9 +388,7 @@ static int ccCheckTargetRange(ccChar* cmnd)
     }
     return ret;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccCheckTargetRange__FP6ccChar);
-#endif
+#pragma opt_lifetimes reset
 
 // Appends cmnd to the command list for its character type.
 void ccEntryCmnd(ccChar* cmnd)
