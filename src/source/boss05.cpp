@@ -163,49 +163,156 @@ static int boss05EpitaphActTbl[26] = {
     19, -1,
 };
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", ccThBoss05Delete__FPv);
+static void ccThBoss05Delete(void* bs)
+{
+    delete (ccBoss05*)bs;
+}
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", ccThBoss05__FP6ccTscb);
+void ccThBoss05(ccTscb* tscb)
+{
+    ccBoss05* bs;
+
+    tscb->name = "BOSS05";
+    bs = new ccBoss05;
+    tscb->func = ccThBoss05Delete;
+    tscb->tmng = bs;
+    tscb->param[1] = (int)bs;
+    do {
+        tscb->Breath(1);
+        font->SetType(0);
+        bs->Main();
+    } while (!bs->CheckExit());
+    tscb->param[0] = 1;
+    for (;;) {
+        tscb->Breath(1);
+    }
+}
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss05", lit1106_6AB320);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", __ct__8ccBoss05Fv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", __dt__8ccBoss05Fv);
+ccBoss05::~ccBoss05()
+{
+    delete anm;
+    delete anmw;
+    delete clump;
+    delete[] (ccBoss05Brother*)slaveCtrl[0];
+}
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", CalcRealEx__8ccBoss05Fi);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", TransPosB2W__8ccBoss05FPfPf);
+// Transforms i from boss-local to world coordinates.
+void ccBoss05::TransPosB2W(float* o, float* i)
+{
+    ccBoss05* p;
+    sceVu0FVECTOR pvec;
+    sceVu0FMATRIX mat;
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", PreDrawAnm__8ccBoss05Fv);
+    sceVu0UnitMatrix(mat);
+    p = this;
+    sceVu0CopyVector(pvec, p->pos);
+    sceVu0TransMatrix(mat, mat, pvec);
+    sceVu0ApplyMatrix(o, mat, i);
+}
+
+void ccBoss05::PreDrawAnm()
+{
+    anmStatus = anm->AnimateForward();
+    anm->SetMatrix_PosRotZYX(pos, dirc);
+}
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss05", lit1261_5EC228);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", ExecPatternIndex__8ccBoss05FPii);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", SetPatternMode__8ccBoss05Fi);
+void ccBoss05::SetPatternMode(int m)
+{
+    int* tbl;
+
+    tbl = 0;
+    switch (m) {
+    case 0:
+        tbl = boss05NormalActTbl;
+        break;
+    case 1:
+        tbl = boss05SuperActTbl;
+        break;
+    case 2:
+        tbl = boss05EpitaphActTbl;
+        break;
+    }
+    SetPatternTbl(tbl);
+    m_patMode = m;
+    patIndex = ExecPatternIndex(tbl, 0);
+}
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", IsValidArea__8ccBoss05FPf);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", Affect__8ccBoss05Fv);
+void ccBoss05::Affect()
+{
+}
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", Main__8ccBoss05Fv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", Move__8ccBoss05Fv);
+void ccBoss05::Move()
+{
+    float spd;
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", ChangeAction__8ccBoss05Fssi);
+    ccTransPosW2P(posP, pos);
+    spd = moveSpd;
+    if (0.0f != spd) {
+        posP[0] += spd * sinf(moveDirc);
+        posP[1] -= spd * cosf(moveDirc);
+    }
+    sceVu0AddVector(posP, posP, moveVector);
+    ccTransPosP2W(pos, posP);
+}
+
+// The brothers follow every action change.
+void ccBoss05::ChangeAction(short act, short forbid, int af)
+{
+    ccBoss::ChangeAction(act, forbid, af);
+    m_brotherP->Order(act);
+    m_brotherM->Order(act);
+    m_actSubCount = 0;
+    m_actSubProccess = 0;
+}
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", Think__8ccBoss05Fv);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkNeutral__8ccBoss05Fv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkDrain__8ccBoss05Fv);
+void ccBoss05::OnThinkDrain()
+{
+    int* tbl;
+
+    ChangeAction(12, 3, 4);
+    tbl = boss05EpitaphActTbl;
+    SetPatternTbl(tbl);
+    m_patMode = 2;
+    patIndex = ExecPatternIndex(tbl, 0);
+}
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkDead__8ccBoss05Fv);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkEscape__8ccBoss05Fv);
 
+#ifdef NON_MATCHING
+// SpdDown's constants load in the opposite order (float-node arena state).
+void ccBoss05::OnThinkDmg()
+{
+    if (CheckEpitaph()) {
+        ChangeAction(12, 1, 4);
+    }
+    else {
+        ChangeAction(0, 1, 4);
+    }
+    SpdDown(0.0f, 5.0f);
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkDmg__8ccBoss05Fv);
+#endif
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkKerse__8ccBoss05Fv);
 
@@ -235,7 +342,23 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkEpitaph__8ccBoss05Fv);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkEpitaphWave__8ccBoss05Fv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", Slave__8ccBoss05Fv);
+// Turns both brothers toward the boss and runs them.
+void ccBoss05::Slave()
+{
+    ccBoss05Brother* br0;
+    ccBoss05Brother* br1;
+    sceVu0FVECTOR p0;
+    sceVu0FVECTOR p1;
+
+    br0 = m_brotherP;
+    br1 = m_brotherM;
+    sceVu0CopyVector(p0, br0->posP);
+    sceVu0CopyVector(p1, br1->posP);
+    br0->m_dircB[2] = ccGetDirc(p0, posP);
+    br1->m_dircB[2] = ccGetDirc(p1, posP);
+    br0->Main();
+    br1->Main();
+}
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", EntrySlave__8ccBoss05Fii);
 
@@ -245,7 +368,13 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", SendMessage__8ccBoss05FP15ccB
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", __ct__15ccBoss05BrotherFv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", __dt__15ccBoss05BrotherFv);
+ccBoss05Brother::~ccBoss05Brother()
+{
+    delete anmw;
+    anmw = 0;
+    delete anm;
+    anm = 0;
+}
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss05", lit2351_6AB3E0);
 
@@ -253,9 +382,42 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", Init__15ccBoss05BrotherFP8ccB
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", Move__15ccBoss05BrotherFv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", Main__15ccBoss05BrotherFv);
+void ccBoss05Brother::Main()
+{
+    ccBoss::Main();
+    condition.hold = 0;
+    if (m_parent->lockPlayer) {
+        short* pp = &((ccBossParam*)personality)->PPcount;
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", Think__15ccBoss05BrotherFv);
+        if (*pp > 0) {
+            (*pp)++;
+        }
+    }
+}
+
+void ccBoss05Brother::Think()
+{
+    switch (actNum) {
+    case 0:
+        OnThinkNeutral();
+        break;
+    case 12:
+        OnThinkEpitaph();
+        break;
+    case 4:
+        OnThinkWave();
+        break;
+    case 21:
+        OnThinkTornade();
+        break;
+    case 14:
+        OnThinkDead();
+        break;
+    case 13:
+        OnThinkEpitaphWave();
+        break;
+    }
+}
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkNeutral__15ccBoss05BrotherFv);
 
@@ -273,4 +435,9 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", Order__15ccBoss05BrotherFi);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", Affect__15ccBoss05BrotherFv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnExit__15ccBoss05BrotherFv);
+void ccBoss05Brother::OnExit()
+{
+    exit = 1;
+    ccDeleteCmnd(this);
+    OffBodyHit();
+}
