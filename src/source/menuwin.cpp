@@ -856,7 +856,160 @@ void ccMenuWindow::DispLineV(int v)
     MakePacket(18, 1);
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", DispButton__12ccMenuWindowFi);
+// Draws controller button icon bn, pulsing in size with the frame count.
+void ccMenuWindow::DispButton(int bn)
+{
+    float t;
+    float half;
+    float full;
+    float x;
+    float y;
+    int a;
+
+    if (ccSys->GetFrameRate() == 2) {
+        t = ccSys->count % 24;
+        half = 12.0f;
+        full = 24.0f;
+    }
+    else {
+        t = ccSys->count % 48;
+        half = 24.0f;
+        full = 48.0f;
+    }
+    if (!(t < half)) {
+        t = full - t;
+    }
+    t = 16.0f + 112.0f * t / half;
+    a = t;
+    t = 128.0f - a;
+    t /= 300.0f;
+    t += 1.0f;
+    x = dx;
+    y = dy;
+    switch (bn) {
+    case 4:
+        SetPos(x, y);
+        SetType(2);
+        SetCenter(-16.0f, -8.0f);
+        Scale(t);
+        MakePacket(32, 1);
+        SetPos(x, y);
+        SetType(2);
+        SetCenter(0.0f, -8.0f);
+        Scale(t);
+        MakePacket(33, 1);
+        break;
+    case 5:
+        SetPos(x, y);
+        SetType(2);
+        SetCenter(-16.0f, -8.0f);
+        Scale(t);
+        MakePacket(34, 1);
+        SetPos(x, y);
+        SetType(2);
+        SetCenter(0.0f, -8.0f);
+        Scale(t);
+        MakePacket(35, 1);
+        break;
+    case 6:
+        SetPos(x, y);
+        SetType(2);
+        SetCenter(-16.0f, -8.0f);
+        Scale(t);
+        MakePacket(36, 1);
+        SetPos(x, y);
+        SetType(2);
+        SetCenter(0.0f, -8.0f);
+        Scale(t);
+        MakePacket(37, 1);
+        break;
+    case 7:
+        SetPos(x, y);
+        SetType(2);
+        SetCenter(-16.0f, -8.0f);
+        Scale(t);
+        MakePacket(38, 1);
+        SetPos(x, y);
+        SetType(2);
+        SetCenter(0.0f, -8.0f);
+        Scale(t);
+        MakePacket(39, 1);
+        break;
+    case 0:
+        SetPos(x, y);
+        SetType(2);
+        SetCenter(-8.0f, -8.0f);
+        Scale(t);
+        MakePacket(16, 1);
+        break;
+    case 1:
+        SetPos(x, y);
+        SetType(2);
+        SetCenter(-8.0f, -8.0f);
+        Scale(t);
+        MakePacket(17, 1);
+        break;
+    case 2:
+        SetPos(x, y);
+        SetType(2);
+        SetCenter(-8.0f, -8.0f);
+        Scale(t);
+        MakePacket(18, 1);
+        break;
+    case 3:
+        SetPos(x, y);
+        SetType(2);
+        SetCenter(-8.0f, -8.0f);
+        Scale(t);
+        MakePacket(19, 1);
+        break;
+    case 8:
+        SetPos(x, y);
+        SetType(2);
+        SetCenter(-8.0f, -8.0f);
+        Scale(t);
+        MakePacket(8, 1);
+        break;
+    case 9:
+        SetPos(x, y);
+        SetType(2);
+        SetCenter(-8.0f, -8.0f);
+        Scale(t);
+        MakePacket(9, 1);
+        break;
+    case 10:
+        SetPos(x, y);
+        SetType(1);
+        SetCenter(-7.0f, -8.0f);
+        Scale(t);
+        MakePacket(24, 1);
+        break;
+    case 11:
+        SetPos(x, y);
+        SetType(1);
+        SetCenter(-7.0f, -8.0f);
+        Scale(t);
+        MakePacket(25, 1);
+        break;
+    case 12:
+        SetPos(x, y);
+        SetType(1);
+        SetCenter(-7.0f, -8.0f);
+        Scale(t);
+        MakePacket(26, 1);
+        break;
+    case 13:
+        SetPos(x, y);
+        SetType(1);
+        SetCenter(-7.0f, -8.0f);
+        Scale(t);
+        MakePacket(27, 1);
+        break;
+    }
+    cx = 0.0f;
+    cy = 0.0f;
+}
+
 void ccMenuWindow::DispTarget(int sn, int df)
 {
     float rest;
