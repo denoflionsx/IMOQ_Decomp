@@ -191,6 +191,7 @@ public:
 typedef char check_size_ccBoss04[sizeof(ccBoss04) == 0x29580 ? 1 : -1];
 
 void ccSeOnNote(int code, char note);
+void ccBossEffWaveShockCreate(float* pos, float* dirc, float scale);
 void ccBossEffMagicSquareCreate(float* pos, int type);
 int ccBossEffRockTowerCreate(float* pos, int n);
 int ccBossEffThunderStormCreate(float* pos, float r, int n);
@@ -402,8 +403,63 @@ void ccBoss04::OnThinkDmg()
     SpdDown(0.0f, 5.0f);
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1384_6AB258);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkWave__8ccBoss04Fv);
+void ccBoss04::OnThinkWave()
+{
+    int aws;
+    float v[4];
+
+    switch (actProccess) {
+    case 0:
+        anmw->SetAnm((ccAnmChunk*)ccscEff->GetChunkAdrsF("ANM_xx11wave", 0), 0);
+        anmw->frameSpd = 0x200;
+        actProccess++;
+        break;
+    case 1:
+        if (anm->frameNow == 25) {
+            ccSeOn3D(0xDF, pos);
+        }
+        else if (anm->frameNow == 42) {
+            ccSeOn3D(0xE0, pos);
+        }
+        if (anm->frameNow < 44) {
+            break;
+        }
+        if (anm->frameNow == 45) {
+            ccBossEffWaveShockCreate(pos, dirc, 1.0f);
+            // FAKEMATCH: a provisional declaration alters MWCC's float argument order.
+            struct zzSw_0 {
+                int a;
+            };
+            struct zzSw_1 {
+                int a;
+            };
+            struct zzSw_2 {
+                int a;
+            };
+            scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+        }
+        else if (anm->frameNow == 59) {
+            ccBossSkillDamage(this, pos, 13);
+        }
+        if (checkCameraShakeRange(pos)) {
+            v[0] = 15.0f;
+            v[1] = 15.0f;
+            v[2] = 15.0f;
+            v[3] = 1.0f;
+            if (bossCam) {
+                bossCam->QuakeCam(v);
+            }
+        }
+        aws = anmw->AnimateForward();
+        anmw->SetMatrix_PosRotZYX(pos, dirc);
+        DrawParts(anmw, 0);
+        if (anmStatus && aws) {
+            ChangeNextPattern();
+        }
+        break;
+    }
+}
+
 void ccBoss04::OnThinkDrain()
 {
     int* tbl;
