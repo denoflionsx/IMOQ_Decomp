@@ -2,10 +2,22 @@
 #include "source/kyviaGomora.h"
 #include "source/calc.h"
 #include "stdlib.h"
+#include "source/player.h"
+#include "math.h"
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
 extern ccChar* cmndPcRoot;
+
+// Inferred inline API and copy type; their names are ours.
+struct Vec4 {
+    float v[4];
+};
+
+inline void CopyVec4(float* d, float* s)
+{
+    *(Vec4*)d = *(Vec4*)s;
+}
 
 static signed short GomoList1_1[5] = { 3, 3, 3, 2, 0 };
 static signed short GomoList1_2[5] = { 0, 1, 1, 1, 2 };
@@ -45,7 +57,38 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyviaGomora", lit1143_6ABEF8);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyviaGomora", lit1144_6ABF00);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", InitData__11kyviaGomoraFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", ResetData__11kyviaGomoraFv);
+void kyviaGomora::ResetData()
+{
+    StFlg = 1;
+    Alpha = 0.0f;
+    NO = 0;
+    time = 0.0f;
+    timeCount = 0.005f;
+    timeFlg = 0;
+    timeMode = 1;
+    state = 2;
+    endFlg = 0;
+    EnyFlg = 1;
+    Enyint = 0;
+    Enyfloat = 0.0f;
+    endFlg = 1;
+    CorePos = 0;
+    AFcou = 0;
+    AFtiming = 3;
+    AtkWait = 0;
+    TmpAtkFlg = 0;
+    AtkFlg = 0;
+    DpCou = 0;
+    MyAuraGp = 0;
+    AuraLv = 0;
+    StopMoveCount = 0;
+    DeadVoiceFlg = 1;
+    ZERO_VECTOR(SpVec1);
+    ZERO_VECTOR(SpVec2);
+    ZERO_VECTOR(SpVec3);
+    ZERO_VECTOR(SpVec4);
+}
+
 void kyviaGomora::KyviaExModeOn_G()
 {
     KyviaExFlg = 1;
@@ -114,7 +157,29 @@ void kyviaGomora::SetGomoraState(int sta)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", Affect__11kyviaGomoraFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", Action__11kyviaGomoraFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", Main__11kyviaGomoraFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", Move__11kyviaGomoraFv);
+void kyviaGomora::Move()
+{
+    float spd;
+    float hitVec[4];
+
+    ccTransPosW2P(posP, pos);
+    spd = moveSpd;
+    if (0.0f != spd) {
+        posP[0] += spd * sinf(moveDirc);
+        posP[1] -= spd * cosf(moveDirc);
+    }
+    sceVu0AddVector(posP, posP, moveVector);
+    ccTransPosP2W(pos, posP);
+    sceVu0CopyVector(hitVec, pos);
+    hitVec[2] -= 100.0f;
+    CopyVec4(bodyHit.pos, hitVec);
+    if (bodyHit.CollisionDetection()) {
+        sceVu0AddVector(pos, pos, bodyHit.offset);
+        sceVu0AddVector(posP, posP, bodyHit.offset);
+        sceVu0CopyVector(bodyHit.pos, pos);
+    }
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", DepartureMove__11kyviaGomoraFv);
 void kyviaGomora::NextGList()
 {
@@ -240,7 +305,31 @@ void kyviaGomora::SwitchActionPattern()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", MoveSpline__11kyviaGomoraFPfPfPfPff);
+// Places the slave on the Catmull-Rom spline at SetT, or at time when SetT is 0.
+void kyviaGomora::MoveSpline(float* point1, float* point2, float* point3, float* point4, float SetT)
+{
+    float b1;
+    float b2;
+    float b3;
+    float b4;
+    float T2;
+    float T3;
+
+    if (0.0f == SetT) {
+        SetT = time;
+    }
+    T2 = SetT * SetT;
+    T3 = T2 * SetT;
+    b1 = -0.5f * T3 + T2 - 0.5f * SetT;
+    b2 = 1.0f + (1.5f * T3 + -2.5f * T2);
+    b3 = 0.5f * SetT + (-1.5f * T3 + 2.0f * T2);
+    b4 = 0.5f * T3 - 0.5f * T2;
+    pos[0] = point1[0] * b1 + point2[0] * b2 + point3[0] * b3 + point4[0] * b4;
+    pos[1] = point1[1] * b1 + point2[1] * b2 + point3[1] * b3 + point4[1] * b4;
+    pos[2] = point1[2] * b1 + point2[2] * b2 + point3[2] * b3 + point4[2] * b4;
+    pos[3] = 1.0f;
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", SetSpPoint__11kyviaGomoraFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", SetAtkPoint__11kyviaGomoraFv);
 void kyviaGomora::SetDiscPos(float* POS)
