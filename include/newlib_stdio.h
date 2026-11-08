@@ -8,6 +8,9 @@
 #include "newlib_reent.h"
 
 void __sinit(struct _reent* ptr);
+void __smakebuf(struct __sFILE* fp);
+int __swsetup(struct __sFILE* fp);
+void _free_r(struct _reent* ptr, void* p);
 int _fwalk(struct _reent* ptr, int (*callback)(struct __sFILE* fp));
 
 #define CHECK_INIT(fp) \
@@ -19,5 +22,14 @@ int _fwalk(struct _reent* ptr, int (*callback)(struct __sFILE* fp));
             __sinit((fp)->_data); \
         } \
     } while (0)
+
+#define HASUB(fp) ((fp)->_ub._base != 0)
+#define FREEUB(fp) \
+    { \
+        if ((fp)->_ub._base != (fp)->_ubuf) { \
+            _free_r((fp)->_data, (char*)(fp)->_ub._base); \
+        } \
+        (fp)->_ub._base = 0; \
+    }
 
 #endif

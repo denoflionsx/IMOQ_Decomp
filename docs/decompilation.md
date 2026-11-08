@@ -388,7 +388,7 @@ The stream callbacks in `__sread` narrow `_read_r` and `_write_r` results to
 32-bit `int`. `__sseek` retains the 64-bit `_lseek_r` result while caching only
 its low 32 bits in `__sFILE._offset`; the `__SOFF` flag tracks cache validity.
 
-`fflush` restores the scoped `CHECK_INIT` macro from
+`fflush` and `__swsetup` restore the scoped `CHECK_INIT` macro from
 [newlib 1.9's private stdio header](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/stdio/local.h).
 It binds an uninitialized stream to `_REENT` before testing `__sdidinit`.
 The shared reentrancy and locale globals remain assembly-backed dependencies:
@@ -401,7 +401,9 @@ to remove its empty compiler data section.
 Buffer state is reset before invoking the write callback so callback buffering
 changes or a `longjmp` do not leave stale output state. This stdio software was
 developed by the University of California, Berkeley; its copyright notice and
-terms are retained in `licenses/BSD-UC-1990.txt`.
+terms are retained in `licenses/BSD-UC-1990.txt`. `__swsetup` also restores
+`HASUB` and `FREEUB` so its read-to-write transition releases an allocated ungetc
+buffer while preserving the stream's inline `_ubuf`.
 
 ## Native startup assembly
 
