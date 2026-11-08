@@ -178,7 +178,213 @@ void ccMenuWindow::SetType(int t)
     }
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", DispLine__12ccMenuWindowFiiPc);
+// Draws one label character: digits, capitals, or a blank tile. The name is ours.
+inline void PutLabelChar(ccMenuWindow* w, char c)
+{
+    if (c >= '0' && c <= '9') {
+        w->MakePacket(c - 20, 1);
+    }
+    else if (c >= 'A' && c <= 'Z') {
+        w->MakePacket(c - 'A', 1);
+    }
+    else {
+        w->MakePacket(38, 1);
+    }
+}
+
+// Draws one row of a window. str holds tile codes ending in -1: 0 skips the next
+// byte's count of cells, and the row's stretch code repeats a tile that many cells.
+// Row 0 draws str as a label, and row 5 takes a width in place of str.
+void ccMenuWindow::DispLine(int cn, int len, char* str)
+{
+    float x = dx;
+    float y = dy;
+    int k;
+    char c;
+
+    switch (cn) {
+    case 0:
+        SetType(0);
+        dx -= 6.0f;
+        dy -= 8.0f;
+        MakePacket(26, 1);
+        MakePacket(38, 1);
+        len = 0;
+        if (str) {
+            for (;;) {
+                if ((k = *str++) == 0) {
+                    break;
+                }
+                PutLabelChar(this, k);
+                len++;
+            }
+        }
+        MakePacket(38, 1);
+        MakePacket(27, 1);
+        dx = x;
+        dy = y;
+        SetType(1);
+        break;
+    case 5:
+        su = 14;
+        sv = 16;
+        SetTexPos(176, 84, 4);
+        SetScale(su, sv);
+        MakePacket(1, 1);
+        SetScale(su * (int)str, sv);
+        MakePacket(2, 1);
+        SetScale(su, sv);
+        MakePacket(3, 1);
+        SetPos(x, dy + sv);
+        SetScale(su, sv);
+        MakePacket(4, 1);
+        SetScale(su * (int)str, sv);
+        MakePacket(5, 1);
+        SetScale(su, sv);
+        MakePacket(6, 1);
+        SetPos(x, dy + sv);
+        SetType(1);
+        break;
+    case 6:
+        for (;;) {
+            c = *str++;
+            if (c == -1) {
+                break;
+            }
+            if (c == 0) {
+                k = *str++;
+                dx += su * k;
+                continue;
+            }
+            if (c >= 110) {
+                SetTexPos(176, 68, 5);
+                su = 14;
+                sv = 16;
+            }
+            else if (c >= 100) {
+                SetTexPos(176, 48, 5);
+                su = 14;
+                sv = 20;
+            }
+            else {
+                SetTexPos(0, 0, 18);
+                su = 14;
+                sv = 16;
+            }
+            if (c == 'f' || c == 'p') {
+                k = *str++;
+                SetScale(su * k, sv);
+            }
+            else if (c == 6) {
+                k = *str++;
+                SetScale(su * k, sv);
+            }
+            else {
+                SetScale(su, sv);
+            }
+            if (c >= 110) {
+                c -= 110;
+            }
+            else if (c >= 100) {
+                c -= 100;
+            }
+            MakePacket(c, 1);
+        }
+        SetPos(x, y + sv);
+        SetType(1);
+        break;
+    case 1:
+        for (;;) {
+            c = *str++;
+            if (c == -1) {
+                break;
+            }
+            if (c == 0) {
+                k = *str++;
+                dx += su * k;
+                continue;
+            }
+            if (c == 6) {
+                k = *str++;
+                SetScale(su * k, sv);
+            }
+            else {
+                SetScale(su, sv);
+            }
+            MakePacket(c, 1);
+        }
+        SetPos(x, y + sv);
+        break;
+    case 2:
+        for (;;) {
+            c = *str++;
+            if (c == -1) {
+                break;
+            }
+            if (c == 0) {
+                k = *str++;
+                dx += su * k;
+                continue;
+            }
+            if (c == 7) {
+                k = *str++;
+                SetScale(su * k, sv);
+            }
+            else {
+                SetScale(su, sv);
+            }
+            MakePacket(c, 1);
+        }
+        SetPos(x, y + sv);
+        break;
+    case 3:
+        len = sv + (len - 1) * 20;
+        for (;;) {
+            c = *str++;
+            if (c == -1) {
+                break;
+            }
+            if (c == 0) {
+                k = *str++;
+                dx += su * k;
+                continue;
+            }
+            if (c == 1) {
+                k = *str++;
+                SetScale(su * k, len);
+            }
+            else {
+                SetScale(su, len);
+            }
+            MakePacket(c, 1);
+        }
+        SetPos(x, y + len);
+        break;
+    case 4:
+        for (;;) {
+            c = *str++;
+            if (c == -1) {
+                break;
+            }
+            if (c == 0) {
+                k = *str++;
+                dx += su * k;
+                continue;
+            }
+            if (c == 21) {
+                k = *str++;
+                SetScale(su * k, sv);
+            }
+            else {
+                SetScale(su, sv);
+            }
+            MakePacket(c, 1);
+        }
+        SetPos(x, y + sv);
+        break;
+    }
+}
+
 void ccMenuWindow::DispSquare(int w, int h, char* str)
 {
     float x = dx;
