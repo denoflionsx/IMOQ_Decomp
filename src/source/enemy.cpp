@@ -41,7 +41,34 @@ void ccEnemy::note(ccAnmNote* note)
 {
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", __ct__7ccEnemyFv);
+ccEnemy::ccEnemy()
+{
+    targetFlag = actionFlag = drainFlag = moveFlag = madFlag = virusFlag = 0;
+    optFlag0 = optFlag1 = 0;
+    targetPtr = 0;
+    targetDirc = targetDist = crisisRate = 0.0f;
+    transparency = 0.0f;
+    setTransparency = 0.0f;
+    fadeFlag = 1;
+    fadeCnt = 30;
+    hitSpd = 1.0f;
+    maxSpd = speed = radCnt = 0.0f;
+    hitCnt = 0;
+    atkNum = 0;
+    atkCnt = 0;
+    atkDellay = 0;
+    drainCnt = 0;
+    damageCnt = 0;
+    yoffs = zoffs = 0.0f;
+    frameNum = 0;
+    anmFlag = 0;
+    lifeRate = 1.0f;
+    skillId = 0;
+    skillParam = 0;
+    skillTarget = 0;
+    clearSkillList();
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", main__7ccEnemyFv);
 void ccEnemy::exclusive()
 {
@@ -62,7 +89,48 @@ unsigned char ccEnemy::freeze()
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", initEnemyCCS__7ccEnemyFP7ccEntry);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", initEnemy__7ccEnemyFP7ccEntry);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", setAct__7ccEnemyFi);
+void ccEnemy::setAct(int act)
+{
+    short actNumOld;
+
+    actNumOld = actNum;
+    switch (act) {
+    case 6:
+        if (selectAttack()) {
+            actNum = 6;
+        }
+        else if (targetDist > tParam->atkRangeB) {
+            actNum = 3;
+        }
+        else {
+            actNum = 0;
+        }
+        break;
+    case 1:
+        if (eventMng->puppetShow) {
+            if (!atkDellay && selectAttack()) {
+                actNum = 6;
+            }
+            else {
+                actNum = 0;
+            }
+        }
+        else if (raceId > 0 && !atkDellay && selectAttack()) {
+            actNum = 6;
+        }
+        else {
+            actNum = 1;
+        }
+        break;
+    default:
+        actNum = act;
+        break;
+    }
+    if (actNum != actNumOld) {
+        actCnt = 0;
+    }
+}
+
 void ccEnemy::clearConditionEnemy()
 {
     ClearCondition(&eParam);
