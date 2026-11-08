@@ -300,7 +300,109 @@ unsigned int hsv2rgb(unsigned int col)
     return dcol;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ccFractionalRgba__FUiUif);
+// Blends two packed RGBA colours by per.
+// The green and blue clamps write to r, as in retail.
+unsigned int ccFractionalRgba(unsigned int c0, unsigned int c1, float per)
+{
+    int r0;
+    int g0;
+    int b0;
+    int a0;
+    int r1;
+    int g1;
+    int b1;
+    int a1;
+    int r;
+    int g;
+    int b;
+    int a;
+    float af;
+    unsigned int ret;
+
+    r0 = c0 & 0xFF;
+    g0 = (c0 >> 8) & 0xFF;
+    b0 = (c0 >> 16) & 0xFF;
+    a0 = (c0 >> 24) & 0xFF;
+    r1 = c1 & 0xFF;
+    g1 = (c1 >> 8) & 0xFF;
+    b1 = (c1 >> 16) & 0xFF;
+    a1 = (c1 >> 24) & 0xFF;
+    if (a0 < a1) {
+        af = a1 - a0;
+        af *= per;
+        af += a0;
+        a = af;
+    }
+    else {
+        af = a0 - a1;
+        af *= per;
+        af += a1;
+        a = af;
+    }
+    if (a < 0) {
+        a = 0;
+    }
+    if (a > 255) {
+        a = 255;
+    }
+    if (r0 < r1) {
+        af = r1 - r0;
+        af *= per;
+        af += r0;
+        r = af;
+    }
+    else {
+        af = r0 - r1;
+        af *= per;
+        af += r1;
+        r = af;
+    }
+    if (r < 0) {
+        r = 0;
+    }
+    if (r > 255) {
+        r = 255;
+    }
+    if (g0 < g1) {
+        af = g1 - g0;
+        af *= per;
+        af += g0;
+        g = af;
+    }
+    else {
+        af = g0 - g1;
+        af *= per;
+        af += g1;
+        g = af;
+    }
+    if (g < 0) {
+        r = 0;
+    }
+    if (g > 255) {
+        r = 255;
+    }
+    if (b0 < b1) {
+        af = b1 - b0;
+        af *= per;
+        af += b0;
+        b = af;
+    }
+    else {
+        af = b0 - b1;
+        af *= per;
+        af += b1;
+        b = af;
+    }
+    if (b < 0) {
+        r = 0;
+    }
+    if (b > 255) {
+        r = 255;
+    }
+    ret = (a << 24) | (b << 16) | (g << 8) | r;
+    return ret;
+}
+
 // Scales an HSV colour's saturation by 1.4 - rate and its alpha by alpha.
 unsigned int ccFractionalHsv(unsigned int hsv, float rate, float alpha)
 {
