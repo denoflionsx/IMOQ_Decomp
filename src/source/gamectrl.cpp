@@ -1,0 +1,26 @@
+#include "include_asm.h"
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccThGameCtrl__FP6ccTscb);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccSortCmnd__FP6ccChar);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccSelectTarget__Fi);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccCheckTargetRange__FP6ccChar);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccEntryCmnd__FP6ccChar);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccDeleteCmnd__FP6ccChar);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccChangeCmndTarget__FP6ccChar);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccCheckTarget__FP6ccChar);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccCheckTargetTypeId__Fii);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccSearchNearPerson__FP6ccChariif);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccCheckInAreaCmnd__FP6ccChariif);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccCalcTagPosChar__FP6ccCharRA4_iPfi);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccCalcTagPos__FRA4_fRA4_iPf);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccInitRecoveryReq__Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccEntryRecoveryReq__FP6ccChari);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccCtrlRecoveryReq__Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccInitFlyFont__Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccEntryFlyFontNum__FiiPfffi);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccCtrlFlyFont__Fi);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", Int2StrFF__FPcii);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccEntryFlyFontNewExp__FiiPfP6ccChar);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccEntryFlyFontNewLevelDown__FiPfP6ccChar);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccEntryFlyFontNewMiss__FPfP6ccChar);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccEntryFlyFontNew__FiiPfP6ccCharff);

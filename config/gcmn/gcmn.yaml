@@ -184,7 +184,7 @@ segments:
   - [0x11621c, pad, pad_11621C]
   - [0x116220, cpp, source/gameover]
   - [0x116ff4, pad, pad_116FF4]
-  - [0x117000, asm, source/gamectrl]
+  - [0x117000, cpp, source/gamectrl]
   - {start: 0x11a8b0, type: cpp, name: source/uprollstr, linker_entry: false}
   # Separate selectors preserve linker order across the inline destructor.
   - {start: auto, type: o, name: src/source/uprollstr.cpp, section: .text.__ct__11ccUprollStrFv, linker_section_order: .text}
@@ -473,7 +473,7 @@ segments:
   - {start: auto, type: o, name: src/source/equiptbl.cpp, section: .rodata, linker_section_order: .rodata}
   - [0x2df660, .rodata, source/gameover]
   - [0x2df695, pad, pad_2DF695]
-  - [0x2df698, rodata, source/gamectrl]
+  - [0x2df698, .rodata, source/gamectrl]
   - [0x2df6f0, .rodata, source/uprollstr]
   - [0x2df744, pad, pad_2DF744]
   - [0x2df748, rodata, source/menu]
