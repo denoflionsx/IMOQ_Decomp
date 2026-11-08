@@ -258,6 +258,8 @@ public:
     }
     void Init(ccLightChunk* c);
     int CheckRange(ccLightSetInfo* info, float* pos);
+    void SetFar(float e, float e2);
+    void SetColor(unsigned int col, float rate);
 }; /* size 0xd0 */
 typedef char check_size_ccOmniLight[sizeof(ccOmniLight) == 0xd0 ? 1 : -1];
 

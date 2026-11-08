@@ -78,6 +78,7 @@ public:
     /* 0x0C */ unsigned int col1;
     /* 0x10 */ ccPrimVert vert[4];
 
+    void setColorPart(unsigned int c0, unsigned int c1);
     void setAlphaPart(float a);
 }; /* size 0xd0 */
 
@@ -687,7 +688,96 @@ void ccPrimRadiate::init()
     param[0] = param[1] = param[2] = param[3] = 0.0f;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", setColorRadiate__13ccPrimRadiateFUiUi);
+// Light helpers; the names are ours. SetColor drops the alpha byte.
+inline void ccOmniLight::SetFar(float e, float e2)
+{
+    farDownEnd = e;
+    farDownEnd2 = e2;
+}
+
+inline void ccOmniLight::SetColor(unsigned int col, float rate)
+{
+    ccSetColor(color, col & 0xFFFFFF, rate);
+}
+
+// Alternates the two colours around a part's vertices. The name is ours.
+inline void ccPrimPart::setColorPart(unsigned int c0, unsigned int c1)
+{
+    ccPrimVert* lv;
+    int j;
+
+    col0 = c0;
+    col1 = c1;
+    for (j = 0; j < 4; j++) {
+        lv = &vert[j];
+        if (j & 1) {
+            lv->color = col1;
+        }
+        else {
+            lv->color = col0;
+        }
+    }
+}
+
+void ccPrimRadiate::setColorRadiate(unsigned int col0, unsigned int col1)
+{
+    ccPrimPart* lc;
+    int i;
+    unsigned int col2;
+    float lrate;
+
+    if (type & 0x10) {
+        if (type & 0x20) {
+            if (partC) {
+                for (i = 0; i < pnum; i++) {
+                    lc = &partC[i];
+                    lc->setColorPart(col0, col0);
+                }
+            }
+            if (part) {
+                for (i = 0; i < pnum; i++) {
+                    lc = &part[i];
+                    lc->setColorPart(col0, col1);
+                }
+            }
+        }
+        else {
+            if (center && length) {
+                lrate = center / (center + length);
+                col2 = ccFractionalRgba(col0, col1, lrate);
+            }
+            else {
+                col2 = 0;
+            }
+            if (partC) {
+                for (i = 0; i < pnum; i++) {
+                    lc = &partC[i];
+                    lc->setColorPart(col0, col2);
+                }
+            }
+            if (part) {
+                for (i = 0; i < pnum; i++) {
+                    lc = &part[i];
+                    lc->setColorPart(col2, col1);
+                }
+            }
+        }
+    }
+    else {
+        if (part) {
+            for (i = 0; i < pnum; i++) {
+                lc = &part[i];
+                lc->setColorPart(col0, col1);
+            }
+        }
+    }
+    if (lgt) {
+        lgt->farDownStart = 0.0f;
+        lgt->SetFar(1000.0f, 1000000.0f);
+        lgt->SetColor(col0, 1.0f);
+    }
+}
+
 void ccPrimRadiate::setLight(float* pos)
 {
     ccTransPosFW2LW(pos, pos);
