@@ -107,6 +107,7 @@ GCC_FLAGS = {
     'sdk/__floatdidf': '-O2 -G0 -g',
     'sdk/__floatdisf': '-O2 -G0 -g',
     'sdk/__kernel_sinf': '-O2 -G0',
+    'sdk/__pack_f': '-O2 -G0',
     'sdk/__malloc_lock': '-O2 -G0',
     'sdk/TerminateLibrary': '-O2 -G0',
 }
