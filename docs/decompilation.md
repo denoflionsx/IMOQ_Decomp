@@ -169,6 +169,9 @@ path; the fraction gains seven guard bits and an implicit one at bit 30.
 The YAML keeps the retail assembly linked. The draft uses the status-mask order
 and loop alignment seen in [ps2sdk's kernel glue](https://github.com/ps2dev/ps2sdk/blob/master/ee/kernel/src/glue.c),
 with its notices retained and the license in `licenses/AFL-2.0.txt`.
+`_read_r` widens the syscall's `int` return to newlib's `long` result, which is
+64-bit under EE GCC. Declaring `read` itself as returning `long` changes the
+error-check and return scheduling, despite using the same return register.
 `fprintf` uses EE's single-float EABI `va_list`, a pointer into the saved GPR
 arguments. `ee_stdarg.h` restores the compiler builtins used by
 [GCC's MIPS variadic interface](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/ginclude/va-mips.h).

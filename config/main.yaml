@@ -225,7 +225,7 @@ segments:
   - [0x32938, asm, sdk/_Balloc]
   - [0x33950, asm, sdk/_printf_r]
   - [0x33a20, c, sdk/srand]
-  - [0x33aa0, asm, sdk/_read_r]
+  - [0x33aa0, c, sdk/_read_r]
   - [0x33b00, asm, sdk/_sbrk_r]
   - [0x33b58, asm, sdk/_init_signal_r]
   - [0x33e40, asm, sdk/_kill_r]
