@@ -195,7 +195,6 @@ void NameEntry_Control::MoveCur()
     }
 }
 
-#ifdef NON_MATCHING
 void NameEntry_Control::NormalMoveCur()
 {
     unsigned char PushFlg;
@@ -240,13 +239,13 @@ void NameEntry_Control::NormalMoveCur()
         PushFlg = 1;
         ccSeOn(7);
     }
-    if (!PushFlg && m_KanjiFlg == 0 && CurRepeat(0x800)) {
+    if (PushFlg == 0 && m_KanjiFlg == 0 && CurRepeat(0x800)) {
         m_CurPos.Y = m_Max.Y;
         m_CurAct = 3;
         ccSeOn(6);
     }
-    if (m_Max.Y < m_CurPos.Y && m_KanjiFlg == 0) {
-        if (m_CurPos.X < (m_Max.X + 1) / 3) {
+    if (m_CurPos.Y > m_Max.Y && m_KanjiFlg == 0) {
+        if ((m_Max.X + 1) / 3 > m_CurPos.X) {
             m_CurAct = 1;
         }
         else if (m_CurPos.X < ((m_Max.X + 1) / 3) * 2) {
@@ -259,7 +258,7 @@ void NameEntry_Control::NormalMoveCur()
         m_TmpX = m_CurPos.X;
     }
     if (m_CurPos.Y < m_Min.Y && m_KanjiFlg == 0) {
-        if (m_CurPos.X < (m_Max.X + 1) / 3) {
+        if ((m_Max.X + 1) / 3 > m_CurPos.X) {
             m_CurAct = 1;
         }
         else if (m_CurPos.X < ((m_Max.X + 1) / 3) * 2) {
@@ -271,7 +270,7 @@ void NameEntry_Control::NormalMoveCur()
         m_TmpCurAct = m_CurAct;
         m_TmpX = m_CurPos.X;
     }
-    if (m_Max.X < m_CurPos.X) {
+    if (m_CurPos.X > m_Max.X) {
         m_CurPos.X = m_Min.X;
     }
     if (m_CurPos.X < m_Min.X) {
@@ -284,9 +283,6 @@ void NameEntry_Control::NormalMoveCur()
         m_NowMode = 0;
     }
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/NameEntry", NormalMoveCur__17NameEntry_ControlFv);
-#endif
 
 #ifdef NON_MATCHING
 void NameEntry_Control::MenuMoveCUr()
