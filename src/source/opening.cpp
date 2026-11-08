@@ -1,4 +1,5 @@
 #define CCCOORD_ROT_XYZ
+#define CCSCFADE_DEFAULT_HEIGHT
 #include "include_asm.h"
 #include "source/DataControl.h"
 #include "source/ccSaveData.h"
@@ -793,7 +794,7 @@ ccOpening_Control::~ccOpening_Control()
 {
     Delete();
 }
-#ifdef NON_MATCHING
+
 void ccOpening_Control::PlayOpeningStream()
 {
     int MaxFlame;
@@ -854,7 +855,7 @@ void ccOpening_Control::PlayOpeningStream()
     FlashFlg = 1;
     while (1) {
         if ((ccSys->pad[0].push & saveData->assignPADcancel) && FlashFlg == 1) {
-            scFadeDef->EntryFlash(50, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            scFadeDef->EntryFlash(50, 0x80FFFFFF, 0.0f, 0.0f, 512.0f);
             FlashFlg = 0;
         }
         if (tsmStrm->param[0] == -1) {
@@ -869,9 +870,7 @@ void ccOpening_Control::PlayOpeningStream()
     }
     ccDeleteThread(tsmStrm);
 }
-#else
-INCLUDE_ASM("asm/demo/nonmatchings/source/opening", PlayOpeningStream__17ccOpening_ControlFv);
-#endif
+
 int ccOpening_Control::PlayBootMemCard()
 {
     int checkSW = 0;

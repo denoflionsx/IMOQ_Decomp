@@ -176,6 +176,9 @@ and full-screen fade helper are inferred inline APIs; their names are ours.
 They preserve the expression temporaries and fixed fade bounds seen in callers.
 Flattening the fade helper changes float-argument scheduling.
 
+`EntryFlash()`'s default height is inferred. Opening playback uses it to preserve
+argument-copy order; its declaration is scoped to retain other TUs' compiler state.
+
 The mailer's `ResKanji()` accessor and stream/name `ccClump` constructor overload
 are inferred inline APIs. The accessor preserves the array-base temporary in
 kanji draw arguments; the constructor performs the stream lookup after base
