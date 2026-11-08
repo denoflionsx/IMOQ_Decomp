@@ -35,7 +35,7 @@ def main():
         directory = Path(temporary).relative_to(Path.cwd())
         preprocessed = directory / 'source.i'
         assembly = directory / 'source.s'
-        cpp = [args.cpp, '-Iinclude']
+        cpp = [args.cpp, *('-D' + define for define in profile['cpp_defines']), '-Iinclude']
         subprocess.run([*cpp, str(args.source), str(preprocessed)], check=True)
         subprocess.run([args.compiler, '-quiet', *flags, str(preprocessed), '-o', str(assembly)], check=True)
         assembler_flags = ['-g'] if '-g' in flags else []
