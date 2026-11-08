@@ -1,4 +1,3 @@
-#include "include_asm.h"
 #include "libdma.h"
 #include "libvu0.h"
 #include "math.h"
@@ -123,6 +122,7 @@ public:
     void initCell(ccEnemyCell* c);
     void initCellColorHSV(ccEnemyCell* c);
     ccEnemyCell* getNewCell();
+    ccEnemyCell* insertCell(ccEnemyCell* lpre, ccEnemyCell* lnext, float t);
     void makePacketCell(ccPrimVert* lv, int kick);
     void getMatrix(float (*mat)[4]);
     void interpolateCell();
@@ -1932,8 +1932,6 @@ ccEnemyWeapon::ccEnemyWeapon(ccEnemyWpInfo* wi, ccEntryObj* op)
     wpRadiate = new ccEnemyWeaponRad(wpRadInfo, 0);
 }
 
-// Retail inlines the ccPrimRadiate destructor and its delLight call here, but getNewCell
-// keeps its initCell call, so this destructor takes its own inline depth.
 #pragma inline_depth(4)
 ccEnemyWeapon::~ccEnemyWeapon()
 {
@@ -2065,18 +2063,26 @@ ccEnemyCell* ccEnemyWeapon::getNewCell()
     return c;
 }
 
-#ifdef NON_MATCHING
-// Register pressure: retail keeps i in $fp and spills the lc[1]/lc[2] copies instead.
-// Clamps v to at least min. The name is ours.
-inline float ccLowerLimit(float v, float min)
+inline ccEnemyCell* ccEnemyWeapon::insertCell(ccEnemyCell* lpre, ccEnemyCell* lnext, float t)
 {
-    if (v < min) {
-        v = min;
+    ccEnemyCell* icp;
+    float life;
+
+    icp = getNewCell();
+    lpre->next = icp;
+    icp->pre = lpre;
+    icp->next = lnext;
+    lnext->pre = icp;
+    life = lpre->life - t * (lpre->life - lnext->life);
+    if (life < 1.0f) {
+        life = 1.0f;
     }
-    return v;
+    icp->life = life;
+    icp->insert = 1;
+    return icp;
 }
 
-// Inserts spline-interpolated cells between the two newest-but-one cells.
+// Inserts spline samples between the second and third newest cells.
 void ccEnemyWeapon::interpolateCell()
 {
     ccEnemyCell* lcp;
@@ -2090,7 +2096,8 @@ void ccEnemyWeapon::interpolateCell()
     float rate;
     int inum;
 
-    for (i = 0, lcp = head; i < 4; i++) {
+    lcp = head;
+    for (i = 0; i < 4; i++) {
         lc[3 - i] = lcp;
         lcp = lcp->next;
     }
@@ -2099,32 +2106,30 @@ void ccEnemyWeapon::interpolateCell()
     lnext = lc[1];
     rate = 1.0f / inum;
     for (i = 1; i < inum; i++) {
-        icp = getNewCell();
-        lpre->next = icp;
-        icp->pre = lpre;
-        icp->next = lnext;
-        lnext->pre = icp;
-        icp->life = ccLowerLimit(lpre->life - (lpre->life - lnext->life) * (rate * i), 1.0f);
-        icp->insert = 1;
+        icp = insertCell(lpre, lnext, rate * i);
         for (j = 0; j < edgeNum; j++) {
-            ccTransPosFW2LW(lc[0]->vert[j].pos, lc[0]->vert[j].pos);
-            ccTransPosFW2LW(lnext->vert[j].pos, lnext->vert[j].pos);
-            ccTransPosFW2LW(lc[2]->vert[j].pos, lc[2]->vert[j].pos);
-            ccTransPosFW2LW(lc[3]->vert[j].pos, lc[3]->vert[j].pos);
+            float* position[4];
+
+            position[0] = lc[0]->vert[j].pos;
+            position[1] = lc[1]->vert[j].pos;
+            position[2] = lc[2]->vert[j].pos;
+            position[3] = lc[3]->vert[j].pos;
+
+            ccTransPosFW2LW(position[0], position[0]);
+            ccTransPosFW2LW(position[1], position[1]);
+            ccTransPosFW2LW(position[2], position[2]);
+            ccTransPosFW2LW(position[3], position[3]);
             lvp = &icp->vert[j];
             if (type & 0x20) {
-                eneSplineB(lvp->pos, lc[3]->vert[j].pos, lc[2]->vert[j].pos, lnext->vert[j].pos, lc[0]->vert[j].pos, rate * i);
+                eneSplineB(lvp->pos, position[3], position[2], position[1], position[0], rate * i);
             }
             else {
-                eneSplineH(lvp->pos, lc[3]->vert[j].pos, lc[2]->vert[j].pos, lnext->vert[j].pos, lc[0]->vert[j].pos, rate * i, info->inpAlpha);
+                eneSplineH(lvp->pos, position[3], position[2], position[1], position[0], rate * i, info->inpAlpha);
             }
         }
         lpre = icp;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", interpolateCell__13ccEnemyWeaponFv);
-#endif
 
 // Raises a colour's alpha by 10%, clamped. The name is ours.
 inline unsigned int ccAlphaUp(unsigned int col)
