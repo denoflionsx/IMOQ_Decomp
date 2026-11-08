@@ -150,6 +150,7 @@ inline int IsBossEffValid(ccIBossEff* eff)
 
 ccIBossEff* ccGetBossEffAdrs(int id);
 int ccBossEffDeadCreate(float* pos, float* dirc, int n);
+void ccBossEffWaveShockCreate(float* pos, float* dirc, float scale);
 
 inline void OpenDrainMenu(ccMenuCtrl* m, int n)
 {
@@ -527,7 +528,39 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkTalk__8ccBoss05Fv);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkWave__8ccBoss05Fv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkChase__8ccBoss05Fv);
+// Charges at the target with the brothers facing the same way.
+void ccBoss05::OnThinkChase()
+{
+    switch (actProccess) {
+    case 0:
+        targetChar = SelectTarget(7, 999999.0f);
+        if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+            ExecPattern(2, -1, 0, 0);
+            break;
+        }
+        CalcTargetInfo();
+        moveSpd = 100.0f;
+        m_brotherP->EraseCmndTarget();
+        m_brotherM->EraseCmndTarget();
+        actProccess++;
+        break;
+    case 1:
+        dirc[2] = moveDirc = targetDirc;
+        sceVu0CopyVector(m_brotherP->dirc, dirc);
+        sceVu0CopyVector(m_brotherM->dirc, dirc);
+        if (actCount++ == 60 || targetDist < 300.0f) {
+            m_brotherP->EntryCmndTarget();
+            m_brotherM->EntryCmndTarget();
+            ChangeNextPattern();
+        }
+        else if (!IsValidArea(posP)) {
+            m_brotherP->EntryCmndTarget();
+            m_brotherM->EntryCmndTarget();
+            ExecPattern(6, 500, 0, 0);
+        }
+        break;
+    }
+}
 
 void ccBoss05::OnThinkEpitaph()
 {
@@ -557,7 +590,54 @@ void ccBoss05::OnThinkEpitaph()
     }
 }
 
+#ifdef NON_MATCHING
+// EntryFlash's float arguments and the second brother's m_dircB address schedule differently.
+void ccBoss05::OnThinkEpitaphWave()
+{
+    int cnt;
+    sceVu0FVECTOR v;
+    sceVu0FVECTOR bpos0;
+    sceVu0FVECTOR bpos1;
+    sceVu0FVECTOR bdirc0;
+    sceVu0FVECTOR bdirc1;
+
+    cnt = actCount++;
+    switch (actProccess) {
+    case 0:
+        m_brotherP->EraseCmndTarget();
+        m_brotherM->EraseCmndTarget();
+        m_brotherP->OffBodyHit();
+        m_brotherM->OffBodyHit();
+        actProccess++;
+        break;
+    case 1:
+        if (cnt < 115) {
+            break;
+        }
+        if (checkCameraShakeRange(pos)) {
+            v[0] = 15.0f;
+            v[1] = 15.0f;
+            v[2] = 15.0f;
+            v[3] = 1.0f;
+            if (bossCam) {
+                bossCam->QuakeCam(v);
+            }
+        }
+        if (cnt == 115) {
+            scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            sceVu0CopyVector(bpos0, m_brotherP->pos);
+            sceVu0CopyVector(bpos1, m_brotherM->pos);
+            sceVu0CopyVector(bdirc0, m_brotherP->m_dircB);
+            sceVu0CopyVector(bdirc1, m_brotherM->m_dircB);
+            ccBossEffWaveShockCreate(bpos0, dirc, 1.0f);
+            ccBossEffWaveShockCreate(bpos1, dirc, 1.0f);
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkEpitaphWave__8ccBoss05Fv);
+#endif
 
 // Turns both brothers toward the boss and runs them.
 void ccBoss05::Slave()
