@@ -59,6 +59,12 @@ public:
     void DispButton(int bn);
     void DispTarget(int sn, int df);
     void DispPageCursol(int f);
+
+    void SetScale(int w, int h)
+    {
+        sx = w;
+        sy = h;
+    }
 }; /* size 0x1b0 */
 typedef char check_size_ccMenuWindow[sizeof(ccMenuWindow) == 0x1b0 ? 1 : -1];
 

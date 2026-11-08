@@ -7,6 +7,8 @@
 #include "system/syslayer_ctor.h"
 #include "source/sndlib.h"
 
+#pragma inline_depth(4)
+
 #include "stdlib.h"
 #include "source/mother.h"
 
@@ -99,6 +101,8 @@ public:
 }; /* size 0xc */
 
 ccSprite* menuWin;
+
+
 
 ccMenuWindow::ccMenuWindow()
 {
@@ -250,8 +254,101 @@ void ccMenuWindow::DispSquareSB(int w, int h, int n0, int n1, int, char* str)
     DispScrollBar(w + 1, h, n0, n1);
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", DispScrollBar__12ccMenuWindowFiiii);
-INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", DispSlideBar__12ccMenuWindowFiii);
+void ccMenuWindow::DispScrollBar(int w, int h, int n, int m)
+{
+    float x = dx + (w + 1) * su;
+    float y = dy;
+    float len;
+
+    su = 8;
+    sv = 16;
+    SetTexPos(210, 0, 3);
+    len = (h - 1) * 20;
+    if (len < 0.0f) {
+        len = 0.0f;
+    }
+    sx = 8.0f;
+    sy = 12.0f;
+    dx = x;
+    dy = 8.0f + y;
+    MakePacket(3, 1);
+    sx = 8.0f;
+    sy = len;
+    dx = x;
+    dy = 20.0f + y;
+    MakePacket(4, 1);
+    sx = 8.0f;
+    sy = 12.0f;
+    dx = x;
+    dy = 20.0f + y + len;
+    MakePacket(5, 1);
+    if (h >= m) {
+        sx = 8.0f;
+        sy = 12.0f;
+        dx = x;
+        dy = 8.0f + y;
+        MakePacket(0, 1);
+        sx = 8.0f;
+        sy = 0.5f + len;
+        dx = x;
+        dy = 20.0f + y;
+        MakePacket(1, 1);
+        sx = 8.0f;
+        sy = 12.0f;
+        dx = x;
+        dy = 20.0f + y + len;
+        MakePacket(2, 1);
+    }
+    else {
+        y += n * len / m;
+        len = h * len / m;
+        sx = 8.0f;
+        sy = 12.0f;
+        dx = x;
+        dy = 8.0f + y;
+        MakePacket(0, 1);
+        sx = 8.0f;
+        sy = 0.5f + len;
+        dx = x;
+        y = 20.0f + y;
+        dy = y;
+        MakePacket(1, 1);
+        sx = 8.0f;
+        sy = 12.0f;
+        dx = x;
+        dy = y + len;
+        MakePacket(2, 1);
+    }
+}
+
+void ccMenuWindow::DispSlideBar(int w, int now, int m)
+{
+    float x = dx;
+    float y = dy;
+
+    SetType(1);
+    SetScale(su, sv);
+    MakePacket(11, 1);
+    SetScale(su * w, sv);
+    MakePacket(12, 1);
+    SetScale(su, sv);
+    MakePacket(13, 1);
+    dx = (x = 6.0f + x) - 5.0f + now * (su * w + 18) / m;
+    dy = 6.0f + y;
+    MakePacket(29, 1);
+    SetColor(22);
+    SetTexPos(84, 128, 1);
+    sx = now * (su * w + 18) / m;
+    sy = 8.0f;
+    su = 8;
+    sv = 8;
+    dx = x;
+    dy = 4.0f + y;
+    MakePacket(0, 1);
+    SetColor(7);
+    SetType(1);
+}
+
 void ccMenuWindow::DispLineH(int h)
 {
     float x = dx;
