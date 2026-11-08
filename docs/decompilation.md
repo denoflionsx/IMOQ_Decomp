@@ -249,6 +249,14 @@ must preserve the handwritten boundaries and relocatable syscall-handler pointer
 signal table, and initial streams from newlib 1.9. Its `0x2F0` full-state size
 agrees with the retail `impure_data` symbol.
 
+The DECI2 wrappers follow the argument-block interface in
+[ps2sdk's DECI2 implementation](https://github.com/ps2dev/ps2sdk/blob/d41ea62946e53d9a0c8788bb9eb8c8faf488b559/ee/kernel/src/deci2.c).
+Their AFL 2.0 attribution is retained, with the license in
+`licenses/AFL-2.0.txt`. Retail reserves 48 bytes for `userarea`; the modern
+ps2sdk implementation reserves 56 bytes and marks that size as uncertain.
+This reconstruction keeps the retail allocation and derives its uncached alias
+from the linked object.
+
 ## Native startup assembly
 
 `source/crt0` is a handwritten bootstrap, maintained as `src/source/crt0.s` with
