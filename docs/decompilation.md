@@ -257,6 +257,13 @@ ps2sdk implementation reserves 56 bytes and marks that size as uncertain.
 This reconstruction keeps the retail allocation and derives its uncached alias
 from the linked object.
 
+`sdk/memcmp.c` is an unlinked draft with no source progress credit. EE GCC 2.96
+rejects ordinary TImode integer XOR/comparison, but its R5900 MMI builtins accept
+V2DImode vectors. The draft uses `__builtin_mips5900_pxor` and a typed union to
+reduce both halves. The compiler spills that union; retail instead extracts the
+upper half with `pcpyud` and keeps the entire comparison in registers. The native
+vector extraction interface and scheduling still need to be recovered.
+
 ## Native startup assembly
 
 `source/crt0` is a handwritten bootstrap, maintained as `src/source/crt0.s` with
