@@ -1,4 +1,10 @@
 #include "include_asm.h"
+#include "source/ccSaveData.h"
+#include "source/menu.h"
+#include "source/message.h"
+#include "system/font.h"
+#include "system/system.h"
+#include "system/thread.h"
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/useitem", lit981_6E1540);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/useitem", lit982_6E15B0);
@@ -39,7 +45,128 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/useitem", lit1016_6E1EC0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/useitem", lit1017_6E1F20);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/useitem", lit1018_6E1F60);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/useitem", ccCheckItemUseful__Fii);
+int ccCheckItemUseful(int ca, int id)
+{
+    int ret;
+
+    ret = 0;
+    switch (ca) {
+    case 10:
+        ret = 1;
+        break;
+    case 11:
+        ret = 1;
+        break;
+    case 12:
+        ret = 2;
+        break;
+    case 13:
+        switch (id) {
+        case 0:
+            ret = 1;
+            break;
+        default:
+            ret = 2;
+            break;
+        }
+        break;
+    case 14:
+        break;
+    case 15:
+        switch (id) {
+        case 0x2A:
+        case 0x2B:
+        case 0x2C:
+        case 0x2D:
+        case 0x2E:
+        case 0x2F:
+        case 0x30:
+        case 0x44:
+        case 0x31:
+        case 0x3C:
+        case 0x3D:
+        case 0x45:
+        case 0x11F:
+        case 0x120:
+        case 0x121:
+        case 0x122:
+            ret = 2;
+            break;
+        case 0x111:
+        case 0x112:
+        case 0x113:
+        case 0x114:
+        case 0x115:
+        case 0x116:
+        case 0x117:
+        case 0x118:
+            ret = 2;
+            break;
+        }
+        break;
+    }
+    return ret;
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/useitem", ccCheckSkillUseful__Fi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/useitem", ccUseItemRequest__FP6ccCharP6ccCharii);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/useitem", ccEpitaphMsg__FPPci);
+// Returns the n-th separated string, or null when it is empty. The name is ours.
+inline char* ccStrSeparateOrNull(char* str, int n)
+{
+    char* s;
+
+    s = ccKanjiStrSeparate(str, n);
+    if (!*s) {
+        s = 0;
+    }
+    return s;
+}
+
+// Replaces the info window text and resets its fade. The name is ours.
+inline void ccMessage::ChangeEpitaph(char* m0, char* m1, char* m2)
+{
+    ChangeInfo(m0, m1, m2, 0, -1, -1);
+    windowStatus = 0;
+    windowAlpha = 0;
+}
+
+// Shows one epitaph page in the info window. The name is ours.
+inline void ccEpitaphPage(char** str)
+{
+    char* m0;
+    char* m1;
+    char* m2;
+
+    m0 = ccStrSeparateOrNull(*str, 0);
+    m1 = ccStrSeparateOrNull(*str, 1);
+    m2 = ccStrSeparateOrNull(*str, 2);
+    ccMsg->ChangeEpitaph(m0, m1, m2);
+}
+
+// Shows each epitaph page and waits for the confirm button.
+static void ccEpitaphMsg(char** estr0, int mn)
+{
+    int i;
+    int j;
+
+    for (i = 0; i < 8; i++) {
+        ccMenu->Disp();
+        ccBreathThread(1);
+    }
+    for (i = 0; i < mn; i++) {
+        ccEpitaphPage(estr0 + i);
+        for (j = 0; j < 5; j++) {
+            ccMenu->Disp();
+            ccBreathThread(1);
+        }
+        do {
+            ccMenu->Disp();
+            ccBreathThread(1);
+        } while (!(ccSys->pad[0].push & saveData->assignPADok));
+    }
+    ccMsg->Close();
+    for (i = 0; i < 8; i++) {
+        ccMenu->Disp();
+        ccBreathThread(1);
+    }
+}
