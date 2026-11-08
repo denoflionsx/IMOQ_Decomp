@@ -354,6 +354,16 @@ constant construction, register assignment, and loop scheduling differ from
 retail with both pinned compiler profiles. Disabling instruction scheduling
 changes the comparison without resolving those differences.
 
+`sdk/strcmp.c` is an unlinked draft with no source progress credit. It
+compares aligned 16-byte blocks using packed word subtraction, then checks
+for zero bytes before advancing. The 8-byte path uses the scalar zero-byte
+test, and the byte tail returns the unsigned character difference. The scalar
+MMI wrappers avoid vector-union spills; constant construction, register
+allocation, and loop scheduling remain unresolved. Native vector-to-vector
+casts compile for register operands in EE GCC 2.96, but folding a cast into a
+vector memory operand can cause an internal compiler error. No vector casts
+are needed by the selected scalar TImode draft.
+
 `sdk/memmove.c` is an unlinked draft with no source progress credit. It
 copies overlapping ranges backward and otherwise uses the aligned quadword-pair,
 8-byte, and byte loops. Its signed local length follows the existing `memcpy`

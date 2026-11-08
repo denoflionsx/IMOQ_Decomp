@@ -123,6 +123,7 @@ GCC_FLAGS = {
     'sdk/__fixunssfdi': '-O2 -G0',
     'sdk/fflush': '-O2 -G0',
     'sdk/__swsetup': '-O2 -G0',
+    'sdk/strcmp': '-O2 -G0',
     'sdk/__malloc_lock': '-O2 -G0',
     'sdk/TerminateLibrary': '-O2 -G0',
 }
