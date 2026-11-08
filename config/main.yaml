@@ -281,7 +281,7 @@ segments:
   - [0x9c460, cpp, source/world_man]
   - [0xa4580, cpp, source/message]
   - [0xa6c70, asm, source/evmng]
-  - [0xb7860, asm, source/menuwin]
+  - [0xb7860, cpp, source/menuwin]
   - [0xbc2f0, asm, source/particle]
   - [0xc2c30, asm, source/effect]
   - [0xd9620, cpp, source/calc]
@@ -460,7 +460,7 @@ segments:
   - {start: auto, type: o, name: src/source/evmsg.cpp, section: .rodata, linker_section_order: .rodata}
   - {start: 0x26d310, type: rodata, name: source/menumsg, linker_entry: false}
   - {start: auto, type: o, name: src/source/menumsg.cpp, section: .rodata, linker_section_order: .rodata}
-  - [0x272bc0, rodata, source/menuwin]
+  - [0x272bc0, .rodata, source/menuwin]
   - [0x272c78, rodata, source/particle]
   - [0x274560, rodata, source/effect]
   - {start: 0x275100, type: asm, name: system/system.sinit, linker_section: .init, linker_section_order: .init, linker_entry: false}
@@ -628,7 +628,7 @@ segments:
   - [0x277d60, sdata, source/evWav1]
   - {start: 0x277d70, type: sdata, name: source/menumsg, linker_entry: false}
   - {start: auto, type: o, name: src/source/menumsg.cpp, section: .sdata, linker_section_order: .sdata}
-  - [0x277e98, sdata, source/menuwin]
+  - [0x277e98, .sdata, source/menuwin]
   - [0x277ee8, sdata, source/effect]
   - [0x277fc0, sdata, source/evWav2]
   - [0x277fd0, .sdata, source/calc]
@@ -739,6 +739,7 @@ segments:
   - {start: 0x278880, type: .sbss, vram: 0x378a78, name: source/loaddisp}
   - {start: 0x278880, type: sbss, vram: 0x378a7c, name: source/world_man}
   - {start: 0x278880, type: sbss, vram: 0x378a8c, name: source/evmng}
+  - {start: 0x278880, type: .sbss, vram: 0x378a9c, name: source/menuwin}
   - {start: 0x278880, type: sbss, vram: 0x378aa0, name: source/particle}
   - {start: 0x278880, type: sbss, vram: 0x378abc, name: source/effect}
   - {start: 0x278880, type: .sbss, vram: 0x378aec, name: source/calc}
