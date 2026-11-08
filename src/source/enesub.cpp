@@ -1932,9 +1932,9 @@ ccEnemyWeapon::ccEnemyWeapon(ccEnemyWpInfo* wi, ccEntryObj* op)
     wpRadiate = new ccEnemyWeaponRad(wpRadInfo, 0);
 }
 
-#ifdef NON_MATCHING
-// Retail inlines the ccPrimRadiate destructor and its delLight call here, but
-// getNewCell keeps its initCell call; no single inline depth reproduces both.
+// Retail inlines the ccPrimRadiate destructor and its delLight call here, but getNewCell
+// keeps its initCell call, so this destructor takes its own inline depth.
+#pragma inline_depth(4)
 ccEnemyWeapon::~ccEnemyWeapon()
 {
     info = 0;
@@ -1952,9 +1952,7 @@ ccEnemyWeapon::~ccEnemyWeapon()
         wpRadiate = 0;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", __dt__13ccEnemyWeaponFv);
-#endif
+#pragma inline_depth(smart)
 
 void ccEnemyWeapon::init(int stype)
 {
