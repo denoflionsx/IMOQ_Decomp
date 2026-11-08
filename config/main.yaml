@@ -136,7 +136,7 @@ segments:
   - [0x26600, asm, sdk/__kernel_sinf]
   - [0x26728, asm, sdk/__kernel_tanf]
   - [0x269d0, asm, sdk/atan]
-  - [0x26e98, asm, sdk/copysign]
+  - [0x26e98, c, sdk/copysign]
   - [0x26ee0, asm, sdk/cos]
   - [0x27008, c, sdk/fabs]
   - [0x27040, asm, sdk/floor]

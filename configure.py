@@ -43,6 +43,7 @@ GCC_FLAGS = {
     'sdk/fabs': '-O2 -G0 -g',
     'sdk/copysignf': '-O2 -G0',
     'sdk/isnan': '-O2 -G0',
+    'sdk/copysign': '-O2 -G0',
 }
 GCC_VERSIONS = {'sdk/_defStopDMA': '2.9'}
 FILE_FLAGS = {
