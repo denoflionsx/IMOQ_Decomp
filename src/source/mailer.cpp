@@ -892,7 +892,6 @@ void MailList_control::SubReplyMail(ccMailData* Mail)
     }
 }
 
-#ifdef NON_MATCHING
 int MailList_control::ResWindow_Control(ccMailData* mail)
 {
     int endflg;
@@ -932,7 +931,7 @@ int MailList_control::ResWindow_Control(ccMailData* mail)
             ResNo++;
             ccSeOn(6);
         }
-        if (ResNo >= 3) {
+        if (ResNo > 2) {
             ResNo = 0;
         }
         if (ResNo < 0) {
@@ -942,13 +941,12 @@ int MailList_control::ResWindow_Control(ccMailData* mail)
             pushflg = 0;
             pushcnt = 0;
             ccSeOn(4);
-            switch (ResNo) {
-            case 0:
-            case 1:
+            if (ResNo == 0 || ResNo == 1) {
                 SetResPhot();
                 ResMode = 13;
                 return ResNo;
-            case 2:
+            }
+            if (ResNo == 2) {
                 ResMode = 15;
                 lock = 1;
                 return 4;
@@ -961,10 +959,8 @@ int MailList_control::ResWindow_Control(ccMailData* mail)
             lock = 1;
             return 2;
         }
-        else {
-            ResWindow(&reLaysize, 0);
-            ReplyList(mail, ResNo);
-        }
+        ResWindow(&reLaysize, 0);
+        ReplyList(mail, ResNo);
         break;
     case 13:
         if (ResNo == 0) {
@@ -1022,7 +1018,7 @@ int MailList_control::ResWindow_Control(ccMailData* mail)
             checkNo--;
             ccSeOn(6);
         }
-        if (checkNo >= 2) {
+        if (checkNo > 1) {
             checkNo = 0;
         }
         if (checkNo < 0) {
@@ -1033,11 +1029,11 @@ int MailList_control::ResWindow_Control(ccMailData* mail)
             if (checkNo == 1) {
                 if (ResNo == 0) {
                     PreviewRes(&mail->oneRes, checkNo);
-                    saveData->mailList[mail->NO] = 5;
+                    saveData->SetMailStatus(mail->NO, 5);
                 }
                 if (ResNo == 1) {
                     PreviewRes(&mail->twoRes, checkNo);
-                    saveData->mailList[mail->NO] = 6;
+                    saveData->SetMailStatus(mail->NO, 6);
                 }
                 if (ResNo == 0) {
                     PreviewRes(&mail->oneRes, checkNo);
@@ -1085,25 +1081,28 @@ int MailList_control::ResWindow_Control(ccMailData* mail)
         }
         break;
     case 15:
-        TempResDataDel();
-        if (lock == 1) {
-            endflg = 3;
-        }
-        ResMode = 8;
-        ResNo = 0;
-        checkNo = 0;
-        if (ResW_DEL_Flg) {
-            endflg = 1;
-        }
-        delete[] reskanji;
-        reskanji = 0;
-        switch (endflg) {
-        case 0:
-            return 2;
-        case 1:
-            return 3;
-        case 3:
-            return 5;
+        if (ResMode == 15) {
+            TempResDataDel();
+            if (lock == 1) {
+                endflg = 3;
+            }
+            ResMode = 8;
+            ResNo = 0;
+            checkNo = 0;
+            if (ResW_DEL_Flg) {
+                endflg = 1;
+            }
+            delete[] reskanji;
+            reskanji = 0;
+            if (endflg == 0) {
+                return 2;
+            }
+            if (endflg == 1) {
+                return 3;
+            }
+            if (endflg == 3) {
+                return 5;
+            }
         }
         break;
     }
@@ -1112,9 +1111,6 @@ int MailList_control::ResWindow_Control(ccMailData* mail)
     }
     return -1;
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/mailer", ResWindow_Control__16MailList_controlFP10ccMailData);
-#endif
 
 static inline void SetPosition(ccKanji* kanji, int x, int y)
 {
