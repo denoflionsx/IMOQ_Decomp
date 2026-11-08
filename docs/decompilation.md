@@ -249,7 +249,8 @@ together with its `InitCursol(0)` call, which the out-of-line constructor still 
 
 At `-O2,p`, labels inside structured loops receive eight-byte alignment
 (`0x49ADC0`). A backward `goto` does not establish the same loop context;
-rewriting it as `do`/`while` can add alignment NOPs, as in `HeuristicType1`.
+rewriting it as `do`/`while` can add alignment NOPs, as in `HeuristicType1` and
+`EXMoveCur`.
 
 Initialized function-local `static int` and `static float` variables generate a
 one-byte `init$...` guard, even for constants. Reconstruct the initializer rather
