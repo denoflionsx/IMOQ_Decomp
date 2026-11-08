@@ -38,6 +38,7 @@ FILE_FLAGS = {
     'system/oakdebug': '-O4,p', 'system/shadow': '-O4,p -inline auto',
     'source/water': '-O4,p -inline auto',
     'system/system': '-O2,p -inline auto -Isrc',
+    'source/menuwin': '-O2,p -inline auto -inline level=2',
 }
 DATA_SECTIONS = {'.data', '.rodata', '.sdata', '.sbss', '.bss', '.init', '.vtables'}
 AS_FLAGS = '-EL -march=r5900 -mabi=o64 -G0 -no-pad-sections -mno-pdr -mno-branch-relocs -Iinclude'

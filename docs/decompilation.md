@@ -243,6 +243,10 @@ is pinned in `tools/setup.py`. Both it and retail contain
 Flags remain empirical. Retail library RTTI exists despite the game-class
 `-RTTI off` setting.
 
+`-inline auto` does not inline a call inside an auto-inlined body. menuwin uses
+`-inline level=2`: `ccFacePanel`'s constructor expands `ccMenuWindow`'s constructor
+together with its `InitCursol(0)` call, which the out-of-line constructor still calls.
+
 At `-O2,p`, labels inside structured loops receive eight-byte alignment
 (`0x49ADC0`). A backward `goto` does not establish the same loop context;
 rewriting it as `do`/`while` can add alignment NOPs, as in `HeuristicType1`.
