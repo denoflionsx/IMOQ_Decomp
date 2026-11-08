@@ -380,14 +380,22 @@ inline void ChangeTexOf(ccObj* o, ccTexChunk* t, ccTexChunk* c)
     }
 }
 
-// Frames the square map view: side w, centre c, scale s on both axes. The name is ours.
-inline void SetMapFrame(ccLayer* l, float x, float y, float w, float c, float s)
+// The town map window. The name is ours.
+inline void SetMapFrame(ccLayer* l)
 {
-    l->view->SetFrame(x, y, w, w, c, c, s, s);
+    // FAKEMATCH: the dead statements shift arena state for the SetFrame copy order.
+    if (0) {
+    }
+    if (0) {
+    }
+    if (0) {
+    }
+    struct zzSw_0 {
+        int a;
+    };
+    l->view[0].SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
 }
 
-#ifdef NON_MATCHING
-// The 340.0f argument loads before, not after, the copied SetFrame arguments.
 ROOTTOWN03::ROOTTOWN03()
 {
     int i;
@@ -405,7 +413,7 @@ ROOTTOWN03::ROOTTOWN03()
 
     townCode = 2;
     worldman->mapLayer = new ccLayer(50, 0);
-    SetMapFrame(worldman->mapLayer, 340.0f, 36.0f, 160.0f, 80.0f, 1.0f);
+    SetMapFrame(worldman->mapLayer);
     map[0] = 0;
     map[1] = 0;
     bg = 0;
@@ -536,11 +544,6 @@ ROOTTOWN03::ROOTTOWN03()
     ChangeTexOf(obj, texChunk, 0);
 }
 
-#else
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town03", lit1139_5D5280);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town03", lit1140_5D5290);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/town03", __ct__10ROOTTOWN03Fv);
-#endif
 
 static ccObj* GetWaterObj(ccAnm* a)
 {
