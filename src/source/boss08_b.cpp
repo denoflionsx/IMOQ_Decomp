@@ -4,11 +4,14 @@
 #include "libvu0.h"
 #include "source/boss.h"
 #include "source/bosscam.h"
+#include "source/calc.h"
+#include "system/libcc3d.h"
 #include "system/libccs2.h"
 #include "system/thread.h"
 
-class ccObj;
 class ccTscb;
+
+void effRadiateSomething(float* pos, float* dirc, float scale, int a, int b);
 
 class ccBoss08Root : public ccBoss {
 public:
@@ -167,7 +170,20 @@ ccBoss08_b::BODYELEMENT_T::BODYELEMENT_T()
 {
 }
 
+#ifdef NON_MATCHING
+// Deleting m_cmpBarrier passes no deleting flag; ccObj's destructor is not declared yet.
+ccBoss08_b::~ccBoss08_b()
+{
+    delete anm;
+    delete anmw;
+    delete m_anmBarrier;
+    delete m_anmRootL;
+    delete m_cmpBarrier;
+    delete clump;
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", __dt__10ccBoss08_bFv);
+#endif
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", Main__10ccBoss08_bFv);
 
@@ -306,7 +322,27 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkRootDrain__10ccBoss0
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", SetupRoot__10ccBoss08_bFv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", EntryRoot__10ccBoss08_bFv);
+// Revives the first exited root; returns its index or -1.
+int ccBoss08_b::EntryRoot()
+{
+    int n;
+    int i;
+    ccBoss08Root* tbl;
+
+    tbl = m_rootTbl;
+    n = -1;
+    for (i = 0; i < 5; i++) {
+        if (tbl[i].CheckExit()) {
+            n = i;
+            break;
+        }
+    }
+    if (n == -1) {
+        return -1;
+    }
+    tbl[n].Order(3);
+    return n;
+}
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", __ct__12ccBoss08RootFv);
 
@@ -324,6 +360,34 @@ void ccBoss08Root::Order(int order)
     ChangeAction(order, 3, 4);
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", Think__12ccBoss08RootFv);
+void ccBoss08Root::Think()
+{
+    switch (actNum) {
+    case 3:
+        if (anmStatus) {
+            sceVu0FVECTOR d;
+
+            m_quakeTime = 30;
+            ClearVector(d);
+            d[1] = DEG2RAD(-0x4000);
+            effRadiateSomething(pos, d, 45.0f, 4, 4);
+            ChangeAction(0, 3, 4);
+        }
+        break;
+    case 14: {
+        float t;
+
+        t = transparency;
+        t -= 0.06666667f;
+        if (t <= 0.0f) {
+            t = 0.0f;
+            OnExit();
+        }
+        transparency = t;
+        setTransparency = t;
+        break;
+    }
+    }
+}
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", PreDrawAnm__12ccBoss08RootFv);
