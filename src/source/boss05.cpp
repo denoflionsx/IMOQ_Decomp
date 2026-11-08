@@ -27,12 +27,23 @@
 #include "system/fade.h"
 #include "system/font.h"
 #include "system/libcc3d.h"
+#include "system/libcc3d_clump.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/system.h"
 #include "system/thread.h"
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
+
+inline void CopyPosOf(float* d, ccChar* c)
+{
+    sceVu0CopyVector(d, c->pos);
+}
+
+inline void CopyDircOf(float* d, ccChar* c)
+{
+    sceVu0CopyVector(d, c->dirc);
+}
 
 class ccBoss05Brother;
 class ccTscb;
@@ -328,9 +339,59 @@ void ccThBoss05(ccTscb* tscb)
     }
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss05", lit1106_6AB320);
+ccBoss05::ccBoss05()
+{
+    sceVu0FVECTOR tr;
+    ccBoss05Brother* slv;
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", __ct__8ccBoss05Fv);
+    SetBaseParam(ccGetBossParam(4), &param);
+    actAnmTbl = Boss05AnmTbl;
+    OffExit();
+    OnDraw();
+    OnCheatHP();
+    CopyPosOf(pos, (ccChar*)plw.pw);
+    CopyDircOf(dirc, (ccChar*)plw.pw);
+    pos[1] -= 500.0f;
+    OffBodyHit();
+    sceVu0CopyVector(bodyHit.pos, pos);
+    bodyHit.radius = base->width;
+    bodyHit.height = base->height;
+    bodyHit.type = base->type;
+    bodyHit.SetHitSW(bodyHitSW);
+    ccsc = ccStream::GetCCSAdrs("x51");
+    clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
+    clumpx = 0;
+    clumpw = 0;
+    anm = new ccAnm;
+    anmw = new ccAnm;
+    m_effDead = 0;
+    slaveNum[0] = 2;
+    slaveCtrl[0] = new ccBoss05Brother[2];
+    slv = (ccBoss05Brother*)slaveCtrl[0];
+    ZERO_VECTOR(tr);
+    tr[0] = 300.0f;
+    slv->Init(this, tr, 0);
+    ((ccBoss05*)slv->master)->TransPosB2W(slv->pos, tr);
+    sceVu0CopyVector(slv->m_posB, tr);
+    sceVu0CopyVector(slv->dirc, dirc);
+    m_brotherP = slv;
+    slv++;
+    tr[0] = -300.0f;
+    slv->Init(this, tr, 1);
+    ((ccBoss05*)slv->master)->TransPosB2W(slv->pos, tr);
+    sceVu0CopyVector(slv->m_posB, tr);
+    sceVu0CopyVector(slv->dirc, dirc);
+    m_brotherM = slv;
+    m_effStart = 0;
+    m_skillID = 0;
+    EntrySlave(0, 0);
+    EntrySlave(0, 0);
+    InitCenterPos();
+    InitStageEffect();
+    InitBossCamera(200.0f, 1500.0f);
+    ChangeAction(0, 0, 4);
+    SetPatternMode(0);
+}
 
 ccBoss05::~ccBoss05()
 {
