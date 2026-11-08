@@ -1549,10 +1549,8 @@ ccChar* ccEnemy::selectSkillTarget(int sid, ccSkillParam* spp)
     return ret;
 }
 
-#ifdef NON_MATCHING
 // Picks the next attack. Charm and confusion force the basic attack; an interrupt
 // skill takes priority; otherwise the choice is weighted by percentage.
-// The weighted pick jumps to the chosen entry with bc1f/b instead of bc1t.
 unsigned char ccEnemy::selectAttack()
 {
     ccEnemySkill* lst;
@@ -1615,13 +1613,14 @@ unsigned char ccEnemy::selectAttack()
         if (lsp[lsi]) {
             lpt += lsp[lsi];
             if (lper < lpt) {
+                i = lsi;
                 goto found;
             }
         }
     }
     return 0;
 found:
-    lst = &skillList[lsi];
+    lst = &skillList[i];
     if (lst->atkFlag) {
         skillId = lst->skiId;
         skillParam = lst->skiParam;
@@ -1631,9 +1630,6 @@ found:
     }
     return 0;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", selectAttack__7ccEnemyFv);
-#endif
 
 void ccEnemy::setInterval()
 {
