@@ -126,6 +126,7 @@ public:
     void moveEnemy();
     void animEnemy();
     void interruptThink();
+    int checkSkillList();
     void actEscapeX();
     void setAct(int act);
     unsigned char checkSkillTarget(ccChar* t);
