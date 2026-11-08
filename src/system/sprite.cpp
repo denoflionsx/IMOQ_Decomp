@@ -1,5 +1,4 @@
 #include "cchalt.h"
-#include "include_asm.h"
 #include "libvu0.h"
 #include "system/fade.h"
 #include "system/libcc3d.h"
@@ -817,30 +816,28 @@ void ccSprite::Trans()
     }
 }
 
-static inline ccClutChunk* CheckClut(ccClutChunk* c)
+static inline ccClutChunk* ClutOf(ccChunkIndex* i)
 {
-    if (c == 0 || c == (ccClutChunk*)4) {
+    if (i->chunk == 0 || i->chunk == (ccChunkBasis*)4) {
         goto none;
     }
-    return c;
+    return static_cast<ccClutChunk*>(i->chunk);
 none:
     return 0;
 }
 
-static inline ccClutChunk* ClutOf(ccChunkIndex* i)
+static inline unsigned long Tex0Of(ccClutChunk* cc)
 {
-    return CheckClut(static_cast<ccClutChunk*>(i->chunk));
+    return *(unsigned long*)&cc->tex0;
 }
 
 static inline unsigned long Tex0Of(ccTexChunk* tc)
 {
     if (ClutOf(tc->clutIndex)) {
-        return *(unsigned long*)&ClutOf(tc->clutIndex)->tex0 | *(unsigned long*)&tc->tex0;
+        return Tex0Of(ClutOf(tc->clutIndex)) | *(unsigned long*)&tc->tex0;
     }
     return *(unsigned long*)&tc->tex0;
 }
-
-#ifdef NON_MATCHING
 
 void ccSprite::SetTex(char* ccs, char* chunk, int tr)
 {
@@ -854,12 +851,13 @@ void ccSprite::SetTex(char* ccs, char* chunk, int tr)
     if (tc) {
         cc = ClutOf(tc->clutIndex);
         if (cc) {
-            *(unsigned long*)&tex0 = *(unsigned long*)&cc->tex0 | Tex0Of(tc);
+            *(unsigned long*)&tex0 = Tex0Of(tc) | Tex0Of(cc);
+            tex1 = tc->tex1;
         }
         else {
             *(unsigned long*)&tex0 = Tex0Of(tc);
+            tex1 = tc->tex1;
         }
-        tex1 = tc->tex1;
     }
     else {
         *(unsigned long*)&tex0 = 0;
@@ -870,9 +868,6 @@ void ccSprite::SetTex(char* ccs, char* chunk, int tr)
         clutChunk = cc;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/sprite", SetTex__8ccSpriteFPcPci);
-#endif
 
 ccMask::ccMask(int m, int ms)
 {
