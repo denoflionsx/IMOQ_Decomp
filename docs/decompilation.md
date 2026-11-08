@@ -295,9 +295,10 @@ In `sceGszbufaddr`, EE GCC 2.9 combines the named `sceGsInterMode` and
 `sceGsFFMode` comparisons into one 64-bit masked load. The source retains the
 separate field comparisons and signed division for page rounding.
 
-`__unpack_d` uses packed IEEE fraction, exponent, and sign fields. Expressing
-those field reads as raw 64-bit shifts adds redundant exponent narrowing in
-EE GCC 2.96. The packed fields preserve the original extraction and class paths.
+`__unpack_d` and `__pack_d` use packed IEEE fraction, exponent, and sign fields.
+Expressing the unpacker's field reads as raw 64-bit shifts adds redundant exponent
+narrowing in EE GCC 2.96. The packed fields preserve its extraction and class
+paths, and the packer's sequence of masked updates.
 
 `_calloc_r` restores dlmalloc's scoped `MALLOC_ZERO` macro, rather than flattening
 its small-block clearing into the caller. The macro's local byte count affects
