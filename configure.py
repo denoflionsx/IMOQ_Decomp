@@ -135,6 +135,7 @@ GCC_FLAGS = {
     'sdk/sceGsSetDefDrawEnv': '-O2 -G0',
     'sdk/sceGsSetDefLoadImage': '-O2 -G0',
     'sdk/__fpcmp_parts_d': '-O2 -G0',
+    'sdk/dpdiv': '-O2 -G0',
     'sdk/_sceSDC': '-O2 -G0',
     'sdk/QueryIntrContext': '-O2 -G0',
     'sdk/__malloc_lock': '-O2 -G0',
