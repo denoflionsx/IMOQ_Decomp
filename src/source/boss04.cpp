@@ -145,7 +145,13 @@ public:
 }; /* size 0x40 */
 typedef char check_size_PREDICTION_T[sizeof(PREDICTION_T) == 0x40 ? 1 : -1];
 
-class ccBufferReverce;
+// Draws the frame buffer mirrored.
+class ccBufferReverce {
+public:
+    ccBufferReverce();
+    void Init();
+    void MakePacket();
+}; /* size 0x1 */
 
 class ccBoss04 : public ccBoss {
 public:
@@ -206,7 +212,9 @@ typedef char check_size_ccBoss04[sizeof(ccBoss04) == 0x29580 ? 1 : -1];
 void ccSeOnNote(int code, char note);
 void ccEntryCmnd(ccChar* cmnd);
 void ccBoss03BlurParamCB(float*, float*, unsigned int*);
-void ccBossEffForceGeneratorCreate(float* pos, float* rot, float spd, float r, float h, int n, int life, int type);
+int ccBossEffForceGeneratorCreate(float* pos, float* rot, float spd, float r, float h, int n, int life, int type);
+int ccBossEffAutoSamonRingCreate(float* pos, float* dirc, float* param, int n);
+int ccBossEffIceBreakCreate(float* pos, float scale);
 ccEffect* effSkillStart(ccChar* ch, int id, int p0, int p1);
 void ccItemSkillCompel(ccChar* cp, ccChar* tp, int id, int anm);
 void ccBossEffWaveShockCreate(float* pos, float* dirc, float scale);
@@ -896,7 +904,132 @@ int ccBoss04::OnMeteoSworm()
     return 0;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnIceBreak__8ccBoss04Fv);
+int ccBoss04::OnIceBreak()
+{
+    float rot[4];
+    float p[4];
+    float d[4];
+    float r[4];
+    float t[4];
+    float q[4];
+    float spd;
+    float rad;
+    int n;
+    int life;
+    int i;
+    int none;
+    ccLayer* l;
+
+    switch (actSubProccess) {
+    case 0:
+        if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+            targetChar = SelectTarget(0, 999999.0f);
+            if (!ccCheckTarget(targetChar)) {
+                ChangeNextPattern();
+                return 1;
+            }
+            CalcTargetInfo();
+        }
+        ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
+        m_stageEffId = BeginStageEffect(0x64000000, 15, 15, 0x7FFF);
+        ccBossEffMagicSquareCreate(pos, 0);
+        ccSeOn3D(0xE1, pos);
+        actSubProccess++;
+        break;
+    case 1:
+        if (actSubCount++ == 30) {
+            sceVu0CopyVector(p, targetPos);
+            p[2] = 1000.0f;
+            ZERO_VECTOR(rot);
+            rot[0] = 1.5707964f;
+            rot[3] = 1.0f;
+            spd = 10.0f;
+            rad = 200.0f;
+            n = 8;
+            life = 100;
+            for (i = 0; i < 3; i++) {
+                ccChar* ch = ccPartyManager.memberChar[i];
+
+                if (ccCheckTarget(ch) && !ch->condition.dead) {
+                    sceVu0CopyVector(p, ch->pos);
+                    p[2] = 1000.0f;
+                    m_effMagic = ccGetBossEffAdrs(ccBossEffForceGeneratorCreate(p, rot, spd, rad, rad, n, life, 8));
+                    ccSeOn3D(0xE2, pos);
+                }
+            }
+            actSubProccess++;
+        }
+        break;
+    case 2:
+        if (actSubCount++ == 130) {
+            ccSeOn3D(0xE3, pos);
+        }
+        if (!m_effMagic->m_bEnabled) {
+            sceVu0CopyVector(t, targetPos);
+            ZERO_VECTOR(d);
+            d[2] = targetDirc;
+            r[0] = 0.0f;
+            r[1] = 0.33333334f;
+            r[2] = 10.0f;
+            m_effMagic = ccGetBossEffAdrs(ccBossEffAutoSamonRingCreate(t, d, r, 35));
+            actSubCount = 0;
+            actSubProccess++;
+        }
+        break;
+    case 3:
+        if (!m_effMagic->m_bEnabled) {
+            none = 1;
+            for (int j = 0; j < 3; j++) {
+                ccChar* ch = ccPartyManager.memberChar[j];
+
+                if (ccCheckTarget(ch)) {
+                    sceVu0CopyVector(q, ch->pos);
+                    m_effMagic = ccGetBossEffAdrs(ccBossEffIceBreakCreate(q, 2.0f));
+                    none = 0;
+                }
+            }
+            if (none) {
+                m_effMagic = ccGetBossEffAdrs(ccBossEffIceBreakCreate(targetPos, 2.0f));
+            }
+            l = new ccLayer(1, sysLayer.view);
+            // FAKEMATCH: a provisional declaration alters MWCC's float argument order.
+            struct zzSw_0 {
+                int a;
+            };
+            l->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+            m_predInfo.revLayer = l;
+            m_br = new ccBufferReverce;
+            OffDraw();
+            ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
+            EndStageEffect(m_stageEffId, 0x64000000, 15);
+            ccSeOn(0xE4);
+            actSubProccess++;
+        }
+        break;
+    case 4:
+        actSubCount++;
+        if (!m_effMagic->m_bEnabled) {
+            OnDraw();
+            EntryCmndTarget();
+            UnlockPlayer();
+            m_effMagic = 0;
+            ccBossSkillDamage(this, targetPos, 2);
+            delete m_br;
+            delete m_predInfo.revLayer;
+            ccSeOn3DNote(0x42, pos, 0x34);
+            ccSeOn3D(0x41, pos);
+            ccSeOn3D(0x38, pos);
+            ChangeNextPattern();
+        }
+        else {
+            ccLayer::active = m_predInfo.revLayer;
+            m_br->MakePacket();
+        }
+        break;
+    }
+    return 0;
+}
+
 #ifdef NON_MATCHING
 // EntryFlash's float arguments are loaded in a different order.
 int ccBoss04::OnThunderStorm()
