@@ -341,7 +341,8 @@ segments:
   - [0x207010, data, source/sdmng]
   - [0x2071e0, data, source/sndlib]
   - [0x2073d0, .data, source/sndSYS]
-  - [0x207410, data, source/snddtbl]
+  - {start: 0x207410, type: data, name: source/snddtbl, linker_entry: false}
+  - {start: auto, type: o, name: src/source/snddtbl.cpp, section: .data, linker_section_order: .data}
   - [0x208db0, data, source/sndtbl]
   - [0x20bd80, data, source/strdemo]
   - {start: 0x20bf70, type: data, name: source/strtbl, linker_entry: false}
@@ -619,7 +620,8 @@ segments:
   - [0x277ba0, sdata, source/sdmng]
   - [0x277c74, .sdata, source/sndSYS]
   - [0x277cac, pad, pad_277CAC]
-  - [0x277cb0, sdata, source/snddtbl]
+  - {start: 0x277cb0, type: sdata, name: source/snddtbl, linker_entry: false}
+  - {start: auto, type: o, name: src/source/snddtbl.cpp, section: .sdata, linker_section_order: .sdata}
   - [0x277cf4, sdata, source/strdemo]
   - [0x277d20, sdata, source/world_man]
   - [0x277d28, sdata, source/evmng]
