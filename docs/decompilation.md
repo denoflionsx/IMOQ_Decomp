@@ -229,6 +229,10 @@ saved DMA environment at offset `0x4C`, confirmed by both callbacks and the IPU
 register saves. The callbacks have no defined return value even though the public
 callback type returns `int`; the [IPU entry points return `void`](https://github.com/ethteck/kh1/blob/0df3b6586d2d0b4dab39d1eb7e9859c464934e19/include/sdk/ee/libipu.h#L476).
 
+`__floatdidf` uses EE GCC 2.96 with `-g`, including the matching assembler
+option. Without debug information the assembler fills additional delay slots.
+The low-word mask remains explicit before the unsigned conversion, as in retail.
+
 ## Native startup assembly
 
 `source/crt0` is a handwritten bootstrap, maintained as `src/source/crt0.s` with
