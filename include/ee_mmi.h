@@ -19,6 +19,14 @@ static inline u_long128 ee_psubb(u_long128 a, u_long128 b)
     return result;
 }
 
+static inline u_long128 ee_psubw(u_long128 a, u_long128 b)
+{
+    u_long128 result;
+
+    __asm__("psubw %0,%1,%2" : "=r"(result) : "r"(a), "r"(b));
+    return result;
+}
+
 static inline u_long128 ee_pnot(u_long128 a)
 {
     u_long128 result;
