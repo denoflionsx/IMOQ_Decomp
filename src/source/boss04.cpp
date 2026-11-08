@@ -130,6 +130,21 @@ public:
     {
         delete layer;
     }
+
+    void Set(int id);
+
+    // Returns nonzero once the text animation has finished. The name is ours.
+    int Draw()
+    {
+        int aws;
+
+        cameraGetRot(dirc, camID);
+        aws = anmText.AnimateForward();
+        ccLayer::active = layer;
+        anmText.Draw();
+        worldman->SetActiveLayer(0);
+        return aws;
+    }
 }; /* size 0x140 */
 typedef char check_size_PRED_TEXT[sizeof(PRED_TEXT) == 0x140 ? 1 : -1];
 
@@ -239,12 +254,47 @@ static int boss04SuperActTbl[50] = { 2, 60, 16, 3, 17, 2, 30, 10, 0, 2, 90, 6, 1
 
 static int boss04EpitaphActTbl[31] = { 2, 60, 6, 1000, 3, 18, 2, 90, 4, 1, 3, 3, 10, 0, 2, 90, 17, 3, 18, 2, 90, 1, 3, 17, 3, 11, 151, 2, 60, 3, -1 };
 
+
+// Shows prediction text id in front of the camera and plays its voice. The name is ours.
+#ifdef NON_MATCHING
+inline void PRED_TEXT::Set(int id)
+{
+    char* anmName[4] = { "ANM_ex41txt1", "ANM_ex41txt2", "ANM_ex41txt4", "ANM_ex41txt3" };
+    float cpos[4];
+    float crot[4];
+    float ofs[4];
+    float mat[4][4];
+    float r;
+
+    anmText.SetAnm(ccStream::GetCCSAdrs("x41"), anmName[id], 0);
+    anmText.SetRenderState((CC_RENDER_STATE_TYPE)0, 0);
+    cameraGetPos(cpos, camID);
+    cpos[3] = 1.0f;
+    cameraGetRot(crot, camID);
+    crot[3] = 1.0f;
+    ccTransPosW2P(cpos, cpos);
+    ccTransPosW2P(crot, crot);
+    r = ccGetDirc(cpos, crot);
+    ZERO_VECTOR(ofs);
+    sceVu0CopyVector(pos, cpos);
+    ofs[0] = 1000.0f;
+    sceVu0UnitMatrix(mat);
+    sceVu0RotMatrixZ(mat, mat, r);
+    sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+    sceVu0ApplyMatrix(ofs, mat, ofs);
+    sceVu0AddVector(pos, pos, ofs);
+    ccTransPosP2W(pos, pos);
+    int voice[4] = { 0, 1, 3, 2 };
+    ccEvVoiceRequest(-40, voice[id]);
+}
+#else
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1034_6AB148);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1035_6AB158);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1036_6AB168);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1037_6AB178);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1038_5EBE40);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1039_5EBE50);
+#endif
 
 static char* boss0xAnmTbl[26] = {
     "ANM_ex41nut", 0, 0, 0, "ANM_ex41act2", 0, 0, 0, 0, 0, 0, 0, "ANM_ex4xnut", "ANM_ex4xact1", "ANM_ex4xdea0", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -696,8 +746,133 @@ void ccBoss04::OnThinkDrain()
     moveSpd = 0.0f;
 }
 
+// Places the camera 1500 units out along d from p. The name is ours.
+inline void PredictionCamPos(float* cp, float* p, float d)
+{
+    float op[4];
+    float mat[4][4];
+    float tp[4];
+
+    ZERO_VECTOR(op);
+    op[0] = 1500.0f;
+    op[2] = 50.0f;
+    sceVu0UnitMatrix(mat);
+    sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+    sceVu0RotMatrixZ(mat, mat, d);
+    sceVu0ApplyMatrix(op, mat, op);
+    ccTransPosW2P(tp, p);
+    sceVu0AddVector(cp, tp, op);
+    ccTransPosP2W(cp, cp);
+}
+
+#ifdef NON_MATCHING
+// Matches, but its "x41" literal is only shared with the constructor once that is C.
+void ccBoss04::OnThinkPrediction()
+{
+    float cp[4];
+    float vp[4];
+    float vp3[4];
+    float d3[4];
+    float off3[4];
+    int cnt;
+    int i;
+
+    cnt = actCount++;
+    switch (actProccess) {
+    case 0:
+        if (cnt == 0) {
+            targetChar = SelectTarget(0, 999999.0f);
+            if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+                ExecPattern(2, -1, 0, 0);
+                break;
+            }
+            CalcTargetInfo();
+            LockPlayer(0);
+            EraseCmndTarget();
+            sceVu0CopyVector(vp, pos);
+            vp[2] = 300.0f;
+            PredictionCamPos(cp, pos, targetDirc);
+            changeCamera(3);
+            cameraSetPos(cp, camID);
+            cameraSetView(vp, camID);
+        }
+        else if (cnt >= 45) {
+            ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
+            m_stageEffId = BeginStageEffect(0x64000000, 15, 15, 30000);
+            m_predId = ccSys->count % 4;
+            actCount = 0;
+            actProccess++;
+        }
+        break;
+    case 1:
+        if (cnt >= 15) {
+            ccEvVoiceStop();
+            actProccess++;
+        }
+        break;
+    case 2:
+        m_predTxt.Set(m_predId);
+        actProccess++;
+        break;
+    case 3:
+        if (m_predTxt.Draw()) {
+            ccChar* ch = SelectTarget(0, 999999.0f);
+
+            if (ccCheckTarget(ch) && !ch->condition.dead) {
+                targetChar = ch;
+                CalcTargetInfo();
+                sceVu0CopyVector(vp3, ch->pos);
+                ZERO_VECTOR(d3);
+                ZERO_VECTOR(off3);
+                d3[2] = targetDirc;
+                off3[0] = 1500.0f;
+                off3[2] = 100.0f;
+                vp3[2] += 200.0f;
+                OnMagicCamera(vp3, d3, off3, 3);
+            }
+            actCount = 0;
+            actProccess++;
+        }
+        break;
+    case 4:
+        if (cnt == 0) {
+            int sk[4] = { 0xAB, 0xAA, 0xAD, 0xA9 };
+
+            for (i = 0; i < 3; i++) {
+                ccChar* ch = ccPartyManager.memberChar[i];
+
+                if (ccCheckTarget(ch) && !ch->condition.dead) {
+                    ccItemSkillCompel(this, ch, sk[m_predId], 0);
+                }
+            }
+        }
+        else if (cnt == 60) {
+            actCount = 0;
+            actProccess++;
+        }
+        break;
+    case 5:
+        EndStageEffect(m_stageEffId, 0x64000000, 15);
+        actProccess++;
+        actCount = 0;
+        break;
+    case 6:
+        if (actCount++ == 15) {
+            ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
+            UnlockPlayer();
+            EntryCmndTarget();
+            changeCamera(2);
+            OffMagicCamera(0);
+            ChangeNextPattern();
+        }
+        break;
+    }
+}
+#else
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1441_5EBEE0);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkPrediction__8ccBoss04Fv);
+#endif
+
 void ccBoss04::OnThinkDrainAtk()
 {
     switch (actProccess) {

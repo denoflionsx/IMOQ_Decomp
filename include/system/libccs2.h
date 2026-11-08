@@ -2,6 +2,7 @@
 #define LIBCCS2_H
 
 #include "system/libcc3d.h"
+#include "system/renderstate.h"
 #include "system/ringbuff.h"
 #include "system/syshelper.h"
 
@@ -84,6 +85,7 @@ public:
     int _AnimateFrame(unsigned int frame);
     void NoteProcess();
     void Draw();
+    void SetRenderState(CC_RENDER_STATE_TYPE type, int value);
 
     int AnimateForward()
     {
