@@ -57,6 +57,7 @@ public:
     void SetMatrix_PosRotXYZ(float* pos, float* rot);
 #endif
     void SetMatrix_PosRotZYXScale(float* pos, float* rot, float* scale);
+    void SetMatrix_PosRotXYZScale(float* pos, float* rot, float* scale);
     void _SetLWMatrix();
 #ifdef CCCOORD_TRANSPARENCY
     float _GetTransparency();
