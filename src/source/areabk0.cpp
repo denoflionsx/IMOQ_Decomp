@@ -117,7 +117,6 @@ static char floatRockPos[10][10];
 
 static void SetFloatRockParam(FLOATROCK* rock);
 
-#ifdef NON_MATCHING
 static void SetFloatRockParam(FLOATROCK* rock)
 {
     int i;
@@ -180,14 +179,12 @@ static void SetFloatRockParam(FLOATROCK* rock)
     else {
         rock->pos[1] = 800.0f * rock->pos[1];
     }
-    rock->dirc = (int)fieldrand(15) / 1000.0f;
+    i = fieldrand(15);
+    rock->dirc = i / 1000.0f;
     if (fieldrand(100) > 50) {
         rock->dirc *= -1.0f;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/areabk0", SetFloatRockParam__FP9FLOATROCK);
-#endif
 
 EVENTAREAB8::EVENTAREAB8()
 {
@@ -207,8 +204,8 @@ EVENTAREAB8::EVENTAREAB8()
     ccCoord* coord;
     float diff[4];
 
-    for (j = 0; j < 10; j++) {
-        for (i = 0; i < 10; i++) {
+    for (j = 0; j < 10; ++j) {
+        for (i = 0; i < 10; ++i) {
             floatRockPos[i][j] = 0;
         }
     }
@@ -216,10 +213,6 @@ EVENTAREAB8::EVENTAREAB8()
     if (game->field == 12) {
         bodyccs = ccStream::GetCCSAdrs("se4_9");
     }
-    // FAKEMATCH: provisional declarations alter MWCC literal ordering.
-    enum {
-        zzE0_0 = 1
-    };
     cc3d->SetFog(6000.0f, 20000.0f, 0.0f, 90.0f, 0);
     SetBgColor(ccSys, 0);
     for (i = 0; i < 50; i++) {

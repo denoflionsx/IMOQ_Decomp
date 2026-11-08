@@ -41,6 +41,24 @@ Restore the C++ inheritance and inline method calls when lifting the output.
 Check inferred types, unknown accesses, and control flow against the assembly and
 DWARF, then apply the repository's source style and matching checks below.
 
+## Permuting a function
+
+[decomp-permuter](https://github.com/simonlindholm/decomp-permuter) works with
+these C++ sources when the function and its context fit pycparser's C subset:
+use `struct` types and plain declarations, and wrap C++-only text in `PERM_IGNORE`
+with a C stand-in in `PERM_PRETEND` (for example `extern "C"` blocks,
+`__attribute__` typedefs and `u_long128`). Set `func_name` to the source name.
+Point `objdump_command` at `tools/binutils/mips-ps2-decompals-objdump -drz -m mips:5900`.
+
+`compile.sh` copies the input to a `.cpp` file and compiles it with the build's
+MWCC flags, `-lang c++` and `tools/buildtools/mwcc_context.cpp`, as `tools/buildtools/mwcc.py` does.
+Assemble `target.o` from the function's `.s` with `include/macro.inc` and the build's
+`asflags`. Keep the permuter outside the repository.
+
+Treat its output as a hint. `SetFloatRockParam` matched once the permuter showed that
+reusing `i` for `fieldrand(15)` gives retail's coloring. Its other change, an extra
+float temporary, was not needed and has no DWARF support.
+
 ## Completing a translation unit
 
 1. Find its code and data boundaries in `config/main.yaml` or
