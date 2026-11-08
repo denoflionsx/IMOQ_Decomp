@@ -81,7 +81,13 @@ inline void SetBgColor(ccSystem* sys, unsigned int color)
     *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
 }
 
-#ifdef NON_MATCHING
+// FAKEMATCH: the helper and its dead local set arena state for EntryFlash's float order.
+inline void FlashScreen()
+{
+    int dummy;
+
+    scFadeDef->EntryFlash(30, 0x80000000, 0.0f, 0.0f, 512.0f, 384.0f);
+}
 
 int Audio_control::MainAudio_control()
 {
@@ -139,7 +145,7 @@ int Audio_control::MainAudio_control()
             ccSndMoviePlayer(1, NowNum);
             ccSys->SetFrameRate(1);
             tsmWake->mask &= ~2;
-            scFadeDef->EntryFlash(30, 0x80000000, 0.0f, 0.0f, 512.0f, 384.0f);
+            FlashScreen();
         }
         Strlist();
         if (--PreviewCount == -1) {
@@ -158,8 +164,9 @@ int Audio_control::MainAudio_control()
             return 0;
         }
         Wavelist();
-        break;
     case 3:
+        // FAKEMATCH: the dead copy keeps case 3's jump-table entry on the shared branch.
+        TempAccesmode = Accesmode;
         break;
     case 6:
         if (KillFlg == 0) {
@@ -172,9 +179,6 @@ int Audio_control::MainAudio_control()
     }
     return Accesmode;
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/audio", MainAudio_control__13Audio_controlFv);
-#endif
 
 Audio_control::Audio_control()
 {
@@ -298,6 +302,8 @@ void Audio_control::SetData()
 void Audio_control::ControlDataSet(ccLayer* TempLayer)
 {
     layer = TempLayer;
+    // FAKEMATCH: the dead statement shifts arena state for SetViewFrame's float order.
+    (void)0;
     SetViewFrame(layer, laysize.x, laysize.y, laysize.wid, laysize.hi, 0.85714287f);
     ClearFlg = saveData->clearFlag;
 }
