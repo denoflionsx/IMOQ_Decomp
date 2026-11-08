@@ -324,6 +324,14 @@ input operation, and final guard-bit rounding. R4000 assembler scheduling
 preserves the initial FPU transfer delay. Normalization scheduling and a constant
 addition's `addu`/`daddu` expansion still differ from retail with EE GCC 2.96.
 
+`sdk/floorf.c` is an unlinked draft with no source progress credit. EE GCC
+2.96 with R4000 assembler scheduling reproduces its integer operations, constants,
+and transfer delays. Two floating-point compares still differ: that assembler
+mode encodes MIPS `c.lt.s` with function code `0x3C`, while retail uses R5900's
+ordered comparison encoding `0x34`. R5900 scheduling emits the latter comparison
+but omits the retail FPU delays. The draft preserves the exponent-zero negative
+passthrough and exact single-precision huge constant without patching instructions.
+
 `scalbnf` spells the nearest single-precision values of `1e30` and `1e-30`
 as exact hexadecimal float literals. EE GCC 2.96 parses the decimal spellings
 one ULP toward zero, even without an `f` suffix; both pinned assemblers preserve
