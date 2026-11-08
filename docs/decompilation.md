@@ -228,6 +228,10 @@ Testing the inlined unsigned-byte result of `ccThStaffRollLine::IsAllStop()` wit
 `== 0` retains a byte mask that `!` omits. Preserve the explicit comparison when
 reconstructing its callers.
 
+The `_Random` draft also reads generated character bytes as unsigned before
+comparing ASCII format markers. Its remaining saved-register allocation difference
+reproduces in an isolated compilation, without earlier function bodies.
+
 The compiler reports **3.0.1**, runtime built **Jan 23 2002 19:54:36**; its checksum
 is pinned in `tools/setup.py`. Both it and retail contain
 `MW MIPS C Compiler (2.4.1.01)`, which identifies the backend, not the product version.
