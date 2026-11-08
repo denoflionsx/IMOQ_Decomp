@@ -54,11 +54,21 @@ int ccCalcTagPos(float (&pos)[4], int (&hv)[4], float* ofs);
 ccChar* ccCheckTargetTypeId(int type, int id);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccThGameCtrl__FP6ccTscb);
-// Records a character's distance and direction from the leader. The name is ours.
+// Inferred inline APIs; their names are ours.
 inline void SetCmndDist(ccChar* c, float dist, float dirc)
 {
     c->cmndDist = dist;
     c->cmndDirc = dirc;
+}
+
+inline ccChar* GetPartyMember(int index)
+{
+    return ccPartyManager.memberChar[index];
+}
+
+inline ccChar* NextSortedCharacter(ccChar* cmnd)
+{
+    return cmnd->cmndSort;
 }
 
 // Inserts each character within range into the distance-sorted list from the leader.
@@ -71,15 +81,14 @@ static void ccSortCmnd(ccChar* cmnd)
         sceVu0FVECTOR vec;
         sceVu0FVECTOR plpos;
     };
-    S* s;
     ccPlayer* pl;
+    S* s;
     ccChar* cmnds;
     ccChar* cmndn;
 
-    pl = (ccPlayer*)ccPartyManager.memberChar[0];
+    pl = (ccPlayer*)GetPartyMember(0);
     if (pl) {
-        s = (S*)ccSys->spadAdrs;
-        ccSys->spadAdrs += sizeof(S);
+        s = (S*)ccSpadAlloc(sizeof(S));
         sceVu0CopyVector(s->plpos, pl->posP);
         for (; cmnd; cmnd = cmnd->cmndLink) {
             if (cmnd == pl) {
@@ -105,7 +114,7 @@ static void ccSortCmnd(ccChar* cmnd)
                 }
                 else {
                     while (1) {
-                        cmndn = cmnds->cmndSort;
+                        cmndn = NextSortedCharacter(cmnds);
                         if (!cmndn) {
                             cmnds->cmndSort = cmnd;
                             cmnd->cmndSort = 0;
@@ -430,66 +439,82 @@ void ccEntryCmnd(ccChar* cmnd)
     }
 }
 
-inline void SetCmndLink(ccChar* c, ccChar* link)
-{
-    c->cmndLink = link;
-}
-
-inline ccChar* NextCmnd(ccChar* c)
-{
-    // FAKEMATCH: the local keeps the tail test's reload in its own temp below the cursor.
-    ccChar* next;
-
-    next = c->cmndLink;
-    return next;
-}
-
-// Removes cmnd from one command list, updating the list's root and last entry.
-// Retail DWARF lists cmndt as a ccDeleteCmnd local; the per-list helper is reconstructed from the register order.
-inline void ccUnlinkCmnd(ccChar*& root, ccChar*& last, ccChar* cmnd)
-{
-    ccChar* cmndt;
-
-    cmndt = root;
-    if (cmndt == cmnd) {
-        if (!(root = cmnd->cmndLink)) {
-            root = 0;
-            last = 0;
-        }
-    }
-    else {
-        for (; cmndt; cmndt = cmndt->cmndLink) {
-            if (cmndt->cmndLink == cmnd) {
-                SetCmndLink(cmndt, cmnd->cmndLink);
-                if (!NextCmnd(cmndt)) {
-                    last = cmndt;
-                }
-                break;
-            }
-        }
-    }
-}
-
+#ifdef NON_MATCHING
 void ccDeleteCmnd(ccChar* cmnd)
 {
+    ccChar* cmndt;
     int ct;
 
     if (ccCheckTarget(cmnd)) {
         ct = cmnd->base->type;
         if (ct & 7) {
-            ccUnlinkCmnd(cmndPcRoot, cmndPcLast, cmnd);
+            cmndt = cmndPcRoot;
+            if (cmndt == cmnd) {
+                if (!(cmndPcRoot = cmnd->cmndLink)) {
+                    cmndPcRoot = 0;
+                    cmndPcLast = 0;
+                }
+            }
+            else {
+                for (; cmndt; cmndt = cmndt->cmndLink) {
+                    if (cmndt->cmndLink == cmnd) {
+                        cmndt->cmndLink = cmnd->cmndLink;
+                        if (!cmndt->cmndLink) {
+                            cmndPcLast = cmndt;
+                        }
+                        break;
+                    }
+                }
+            }
         }
         else if (ct & 0xE0) {
-            ccUnlinkCmnd(cmndEneRoot, cmndEneLast, cmnd);
+            cmndt = cmndEneRoot;
+            if (cmndt == cmnd) {
+                if (!(cmndEneRoot = cmnd->cmndLink)) {
+                    cmndEneRoot = 0;
+                    cmndEneLast = 0;
+                }
+            }
+            else {
+                for (; cmndt; cmndt = cmndt->cmndLink) {
+                    if (cmndt->cmndLink == cmnd) {
+                        cmndt->cmndLink = cmnd->cmndLink;
+                        if (!cmndt->cmndLink) {
+                            cmndEneLast = cmndt;
+                        }
+                        break;
+                    }
+                }
+            }
         }
         else {
-            ccUnlinkCmnd(cmndObjRoot, cmndObjLast, cmnd);
+            cmndt = cmndObjRoot;
+            if (cmndt == cmnd) {
+                if (!(cmndObjRoot = cmnd->cmndLink)) {
+                    cmndObjRoot = 0;
+                    cmndObjLast = 0;
+                }
+            }
+            else {
+                for (; cmndt; cmndt = cmndt->cmndLink) {
+                    if (cmndt->cmndLink == cmnd) {
+                        cmndt->cmndLink = cmnd->cmndLink;
+                        if (!cmndt->cmndLink) {
+                            cmndObjLast = cmndt;
+                        }
+                        break;
+                    }
+                }
+            }
         }
         if (cmnd == cmndTarget) {
             ccChangeCmndTarget(0);
         }
     }
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccDeleteCmnd__FP6ccChar);
+#endif
 
 void ccChangeCmndTarget(ccChar* cmnd)
 {
@@ -588,7 +613,7 @@ ccChar* ccSearchNearPerson(ccChar* ch, int type, int dcon, float lim)
     sceVu0CopyVector(s->pos, ch->posP);
     s->min = -1.0f;
     if (type & 1) {
-        pl = (ccPlayer*)ccPartyManager.memberChar[0];
+        pl = (ccPlayer*)GetPartyMember(0);
         if (pl) {
             b = pl->base;
             if (ccCheckTargetTypeId(b->type, b->id) && (dcon == 6 || (dcon == 0 && pl->condition.dead == 0) || (dcon == 2 && pl->condition.dead == 2))) {
