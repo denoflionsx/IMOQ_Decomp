@@ -1,21 +1,171 @@
 #include "include_asm.h"
+#include "source/dtmenu.h"
 #include "source/menuwin.h"
+#include "system/font.h"
 #include "system/sprite.h"
+#include "system/syslayer.h"
+
+#include "stdlib.h"
+#include "source/mother.h"
+
+class ccBufferReverce {};
+
+// Horizontal wave distortion of the frame buffer, one offset per line band.
+class ccRasterNoize {
+public:
+    /* 0x00 */ ccLayer* layer;
+    /* 0x04 */ short y;
+    /* 0x06 */ short h;
+    /* 0x08 */ unsigned int color;
+    /* 0x0C */ unsigned short tbp0;
+    /* 0x0E */ unsigned short tbw;
+    /* 0x10 */ unsigned short tpsm;
+    /* 0x12 */ short ampli[32];
+
+    void Init(ccLayer* l_layer);
+    void SetYH(int l_y, int l_h);
+    void SetY(int l_y);
+    void SetTex(unsigned int fx, unsigned int fy);
+    void SetNoize(int max);
+    void MakePacket();
+}; /* size 0x54 */
+
+class ccRasterNoizeMenuSD : public ccRasterNoize {
+public:
+    /* 0x54 */ unsigned int moveY;
+    /* 0x58 */ unsigned int offsY;
+    /* 0x5C */ unsigned int posY;
+}; /* size 0x60 */
+
+class ccRasterNoizeMenuSDM {
+public:
+    /* 0x000 */ ccRasterNoizeMenuSD noize[8];
+}; /* size 0x300 */
+
+class ccFacePanel {
+public:
+    /* 0x0 */ ccSprite* face;
+    /* 0x4 */ ccMenuWindow* win;
+    /* 0x8 */ ccKanji* kanji;
+
+    ccFacePanel(ccLayer* layer);
+    ~ccFacePanel();
+    void Draw(float x, float y, int a);
+}; /* size 0xc */
 
 ccSprite* menuWin;
 
-INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", __ct__12ccMenuWindowFv);
-INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", InitCursol__12ccMenuWindowFi);
+ccMenuWindow::ccMenuWindow()
+{
+    CopyTex(menuWin);
+    InitCursol(0);
+}
+
+void ccMenuWindow::InitCursol(int f)
+{
+    int i;
+
+    if (f) {
+        cursolSelNum = -1;
+    }
+    else {
+        cursolSelNum = -2;
+    }
+    cursolIndex = 0;
+    for (i = 0; i < 12; i++) {
+        cursolAlpha[i] = 0;
+    }
+    pageCursolAlpha = 0;
+    pageCursolAlphaCnt = 0;
+}
+
 INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", DispSelectCursol__12ccMenuWindowFffiiii);
-INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", SetType__12ccMenuWindowFi);
+void ccMenuWindow::SetType(int t)
+{
+    switch (t) {
+    case 0:
+        su = 9;
+        sv = 16;
+        sx = 9.0f;
+        sy = 16.0f;
+        SetTexPos(0, 32, 28);
+        break;
+    case 2:
+        su = 16;
+        sv = 16;
+        sx = 16.0f;
+        sy = 16.0f;
+        SetTexPos(0, 48, 16);
+        break;
+    case 3:
+        su = 24;
+        sv = 24;
+        sx = 24.0f;
+        sy = 24.0f;
+        SetTexPos(128, 64, 2);
+        break;
+    case 1:
+    default:
+        su = 14;
+        sv = 16;
+        sx = 14.0f;
+        sy = 16.0f;
+        SetTexPos(0, 0, 18);
+        break;
+    }
+}
+
 INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", DispLine__12ccMenuWindowFiiPc);
-INCLUDE_RODATA("asm/main/nonmatchings/source/menuwin", lit1332_377E98);
-INCLUDE_RODATA("asm/main/nonmatchings/source/menuwin", lit1335_377EA0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/menuwin", lit1336_377EA8);
-INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", DispSquare__12ccMenuWindowFiiPc);
-INCLUDE_RODATA("asm/main/nonmatchings/source/menuwin", lit1347_377EB0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/menuwin", lit1348_377EB8);
-INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", DispSquareName__12ccMenuWindowFii);
+void ccMenuWindow::DispSquare(int w, int h, char* str)
+{
+    float x = dx;
+    float y = dy;
+
+    SetType(1);
+    {
+        char s[] = { 2, 6, w, 3, -1 };
+
+        DispLine(1, 0, s);
+    }
+    if (h > 0) {
+        char s[] = { 8, 1, w, 9, -1 };
+
+        DispLine(3, h, s);
+    }
+    {
+        char s[] = { 4, 7, w, 5, -1 };
+
+        DispLine(2, 0, s);
+    }
+    if (str) {
+        dx = x;
+        dy = y;
+        DispLine(0, w, str);
+    }
+}
+
+void ccMenuWindow::DispSquareName(int w, int h)
+{
+    float x = dx;
+    float y = dy;
+
+    SetType(1);
+    dy += 20.0f;
+    if (h > 0) {
+        char s[] = { 8, 1, w, 9, -1 };
+
+        DispLine(3, h + 1, s);
+    }
+    {
+        char s[] = { 4, 7, w, 5, -1 };
+
+        DispLine(2, 0, s);
+    }
+    dx = x;
+    dy = y;
+    DispLine(5, 0, (char*)w);
+}
+
 INCLUDE_RODATA("asm/main/nonmatchings/source/menuwin", lit1380_377EC0);
 INCLUDE_RODATA("asm/main/nonmatchings/source/menuwin", lit1381_377EC8);
 INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", DispSquareTag__12ccMenuWindowFiiiii);
@@ -26,21 +176,165 @@ INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", DispSquareW2__12ccMenuWindow
 INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", DispSquareSB__12ccMenuWindowFiiiiiPc);
 INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", DispScrollBar__12ccMenuWindowFiiii);
 INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", DispSlideBar__12ccMenuWindowFiii);
-INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", DispLineH__12ccMenuWindowFi);
-INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", DispLineV__12ccMenuWindowFi);
+void ccMenuWindow::DispLineH(int h)
+{
+    float x = dx;
+    float y = dy;
+    float w;
+
+    SetType(1);
+    w = 14.0f * h;
+    sx = 14.0f;
+    sy = 16.0f;
+    dx = x;
+    dy = y;
+    MakePacket(19, 1);
+    sx = w;
+    sy = 16.0f;
+    x = 14.0f + x;
+    dx = x;
+    dy = y;
+    MakePacket(21, 1);
+    sx = 14.0f;
+    sy = 16.0f;
+    dx = x + w;
+    dy = y;
+    MakePacket(20, 1);
+}
+
+void ccMenuWindow::DispLineV(int v)
+{
+    float x = dx;
+    float y = dy;
+    float h;
+
+    SetType(1);
+    h = v * 20;
+    sx = 14.0f;
+    sy = 16.0f;
+    dx = x;
+    dy = y;
+    MakePacket(10, 1);
+    sx = 14.0f;
+    sy = h;
+    dx = x;
+    y = 16.0f + y;
+    dy = y;
+    MakePacket(22, 1);
+    sx = 14.0f;
+    sy = 16.0f;
+    dx = x;
+    dy = y + h;
+    MakePacket(18, 1);
+}
+
 INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", DispButton__12ccMenuWindowFi);
 INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", DispTarget__12ccMenuWindowFii);
 INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", DispPageCursol__12ccMenuWindowFi);
-INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", ccInitMenuWindow__FP7ccLayer);
-INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", ccDelMenuWindow__Fv);
-INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", __ct__10ccMenuListFv);
+void ccInitMenuWindow(ccLayer* layer)
+{
+    menuWin = new ccSprite;
+    if (game->status != 1) {
+        menuWin->SetTex("xwindow", "TEX_xwindo00", 1);
+    }
+    else {
+        menuWin->SetTex("xwindo10", "TEX_xwindo10", 1);
+    }
+    menuWin->layer = layer;
+}
+
+void ccDelMenuWindow()
+{
+    delete menuWin;
+}
+
+ccMenuList::ccMenuList()
+{
+    element = 0;
+    data = 0;
+    prev = -1;
+    select = 0;
+    page = 0;
+    disp = 5;
+    x = 0;
+    y = 0;
+    sx = 0;
+    sy = 0;
+    dy = 0;
+    my = 0;
+    index = 0;
+}
+
 INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", __ct__6ccNoizFv);
-INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", __dt__6ccNoizFv);
-INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", SetNoizRn__6ccNoizFi);
-INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", SetNoizBs__6ccNoizFi);
-INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", SetNoizBr__6ccNoizFi);
+ccNoiz::~ccNoiz()
+{
+    delete bsample;
+    delete breverse;
+    delete raster;
+    delete noizLayer;
+}
+
+void ccNoiz::SetNoizRn(int rn)
+{
+    int i;
+
+    if (rn > 0) {
+        ccRasterNoizeMenuSDM* r;
+
+        cntRn = rn;
+        r = raster;
+        for (i = 0; i < 8; i++) {
+            int y = rand() % 50;
+            int h;
+            ccRasterNoizeMenuSD* n;
+
+            y += i * 48;
+            h = rand() % 11 + 2;
+            n = &r->noize[i];
+            n->offsY = 0;
+            n->posY = y;
+            n->moveY = rand() % 32 - 16;
+            n->SetYH(y, h);
+        }
+    }
+    else if (rn == 0) {
+        cntRn = 0;
+    }
+}
+
+void ccNoiz::SetNoizBs(int bs)
+{
+    if (bs > 0) {
+        cntBs = bs;
+        cntBsRem = 6;
+        // FAKEMATCH: a provisional declaration alters MWCC's float argument order.
+        struct zzSw_0 {
+            int a;
+        };
+        bsample->SetReflex(1.028f, 0.0f, 0x50808080);
+    }
+    else if (bs == 0) {
+        cntBs = 0;
+    }
+}
+
+void ccNoiz::SetNoizBr(int br)
+{
+    if (br >= 0) {
+        cntBr = br;
+    }
+    else if (br == 0) {
+        cntBr = 0;
+    }
+}
+
 INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", SetNoiz__6ccNoizFiii);
 INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", Draw__6ccNoizFv);
 INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", __ct__11ccFacePanelFP7ccLayer);
-INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", __dt__11ccFacePanelFv);
+ccFacePanel::~ccFacePanel()
+{
+    delete win;
+    delete face;
+}
+
 INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", Draw__11ccFacePanelFffi);

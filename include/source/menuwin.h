@@ -21,10 +21,11 @@ public:
 
     ccNoiz();
     ~ccNoiz();
-    void Draw();
-    void SetNoizBr(int br);
-    void SetNoizBs(int bs);
     void SetNoizRn(int rn);
+    void SetNoizBs(int bs);
+    void SetNoizBr(int br);
+    void SetNoiz(int rn, int bs, int br);
+    void Draw();
 }; /* size 0x20 */
 typedef char check_size_ccNoiz[sizeof(ccNoiz) == 0x20 ? 1 : -1];
 
@@ -42,13 +43,22 @@ public:
     /* 0x1AE */ signed short pageCursolAlphaCnt;
 
     ccMenuWindow();
-    void InitCursol(int n);
-    void DispSelectCursol(float x, float y, int w, int n, int a, int c);
+    void InitCursol(int f);
+    void DispSelectCursol(float x, float y, int w, int sn, int a, int df);
     void SetType(int t);
-    void DispLine(int x, int y, char* s);
-    void DispSquare(int w, int h, char* s);
+    void DispLine(int cn, int len, char* str);
+    void DispSquare(int w, int h, char* str);
     void DispSquareName(int w, int h);
-    void DispPageCursol(int t);
+    void DispSquareTag(int w, int h, int n, int m, int sn);
+    void DispSquareW2(int w0, int w1, int h, char* str);
+    void DispSquareSB(int w, int h, int n0, int n1, char* str);
+    void DispScrollBar(int w, int h, int n, int m);
+    void DispSlideBar(int w, int now, int m);
+    void DispLineH(int h);
+    void DispLineV(int v);
+    void DispButton(int bn);
+    void DispTarget(int sn, int df);
+    void DispPageCursol(int f);
 }; /* size 0x1b0 */
 typedef char check_size_ccMenuWindow[sizeof(ccMenuWindow) == 0x1b0 ? 1 : -1];
 
