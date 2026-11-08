@@ -136,10 +136,12 @@ GCC_FLAGS = {
     'sdk/sceGsSetDefLoadImage': '-O2 -G0',
     'sdk/__fpcmp_parts_d': '-O2 -G0',
     'sdk/_sceSDC': '-O2 -G0',
+    'sdk/QueryIntrContext': '-O2 -G0',
     'sdk/__malloc_lock': '-O2 -G0',
     'sdk/TerminateLibrary': '-O2 -G0',
 }
 GCC_VERSIONS = {
+    'sdk/QueryIntrContext': '2.9',
     'sdk/strncpy': '2.9',
     'sdk/sceGsSetDefDrawEnv': '2.9',
     'sdk/sceGsResetGraph': '2.9',

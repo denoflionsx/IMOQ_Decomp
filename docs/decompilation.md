@@ -842,3 +842,24 @@ remaining bytes and terminator padding follow the scalar tail. These details
 are retained from the typed m2c control flow rather than normalized into a
 repeating quadword loop. EE GCC 2.9 still differs in register allocation,
 constant construction, reload width, and scheduling. Assembly retains ownership.
+
+`sdk/QueryIntrContext.c` restores the 14 interrupt-control/alarm functions
+with EE GCC 2.9. CP0 status reads and `sync` remain hardware primitives;
+ordinary wrappers preserve the previous EIE state and the syscall result.
+The four private setup/copy gates retain their actual register-bound ABI,
+and the host `SysEntry` table owns a relocatable pointer to its private `kCopy`.
+
+The alarm patch payloads remain in `sdk/alarm_payload` assembly data:
+`srcfile` is copied to kernel address `0x80076000`, and `eenull` to `0x82000`.
+Their embedded kernel references remain separate-image bindings, without C
+progress credit. Explicit byte types prevent payload instruction words from
+being misread as pointers to game objects (including a false `particles`
+relocation). `InitAlarm` preserves the retail Timer 3 mode-bit `0x100` check,
+cache flushes, and dynamic syscall-handler installation. All 14 compiler-only
+functions match without fallbacks.
+
+Keep the interrupt/alarm unit's low-level syscall declarations local to its C
+source. Adding unused kernel prototypes to shared `eekernel.h` changes MWCC
+arena state in unrelated C++ units; upstream observed this in enemy4's
+`moveE4` floating-point argument order when exposing `SetGsCrt`/`GsPutIMR`.
+Those declarations are likewise kept in their GS C implementation.
