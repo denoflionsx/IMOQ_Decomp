@@ -336,6 +336,13 @@ accept `register_precision(s0, 128)` as a function attribute and emit a quadword
 save for that register; repeated attributes in a single declaration retain only
 the last one in the tested profiles. No save-width annotation is selected here.
 
+`sdk/strlen.c` is an unlinked draft with no source progress credit. Its
+16-byte packed path uses the same scalar MMI wrappers, alongside the 8-byte
+scalar path and final byte scan. It introduces no vector-union spills, but
+constant construction, register assignment, and loop scheduling differ from
+retail with both pinned compiler profiles. Disabling instruction scheduling
+changes the comparison without resolving those differences.
+
 `sdk/__ieee754_sqrtf.c` is an unlinked draft with no source progress credit.
 It reconstructs the trial-subtraction root, exponent-zero passthrough, negative
 input operation, and final guard-bit rounding. R4000 assembler scheduling
