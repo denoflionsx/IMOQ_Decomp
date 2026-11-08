@@ -4,6 +4,7 @@
 #include "source/dtmenu.h"
 #include "source/mother.h"
 #include "source/opening.h"
+#include "source/sdmng.h"
 #include "source/sndlib.h"
 #include "source/stream.h"
 #include "system/fade.h"
@@ -12,6 +13,7 @@
 #include "system/libccs2.h"
 #include "system/sprite.h"
 #include "system/syslayer.h"
+#include "system/syslayer_ctor.h"
 #include "system/sysview.h"
 #include "system/system.h"
 #include "system/thread.h"
@@ -51,6 +53,19 @@ static inline unsigned char CurRepeat(ccOpening_Control* p, unsigned int key)
         }
     }
     return 0;
+}
+
+// The name is ours.
+inline void SetLightPos(ccLight* light, float* pos)
+{
+    sceVu0UnitMatrix(light->matrix);
+    sceVu0TransMatrix(light->matrix, light->matrix, pos);
+    light->matCalcSW = 1;
+}
+
+inline void AddLight(ccLight* light)
+{
+    cc3d->lightGrp.AddGrp(light);
 }
 
 inline void DelLight(ccLight* light)
@@ -187,7 +202,140 @@ void ccOpening_Control::MOVEcount()
     }
 }
 INCLUDE_ASM("asm/demo/nonmatchings/source/opening", AllAnimate__17ccOpening_ControlFv);
-INCLUDE_ASM("asm/demo/nonmatchings/source/opening", AllTransparency__17ccOpening_ControlFv);
+void ccOpening_Control::AllTransparency()
+{
+    switch (m_MainAct) {
+    case 3:
+        break;
+    case 5:
+        break;
+    case 7:
+        if (m_DatAct == 0) {
+            m_Transparency -= m_Alpha;
+            if (m_Transparency < 0.0f) {
+                m_Transparency = 0.0f;
+            }
+            m_Transparency_ico = m_Transparency;
+        }
+        else if (m_Trans_Wait++ >= 30 && m_DatAct == 3) {
+            m_Transparency_ico += m_Alpha;
+            if (m_Transparency_ico > 1.0f) {
+                m_Transparency_ico = 1.0f;
+            }
+            m_Transparency += m_Alpha;
+            if (m_Transparency > 1.0f) {
+                m_Transparency = 1.0f;
+            }
+        }
+        m_A_ICO[0].localtp = m_Transparency_ico;
+        m_A_ICO[2].localtp = m_Transparency_ico;
+        m_A_APP[0].localtp = m_Transparency;
+        m_A_APP[2].localtp = m_Transparency;
+        break;
+    case 9:
+        if (m_OptAct == 0) {
+            m_Transparency -= m_Alpha;
+            if (m_Transparency < 0.0f) {
+                m_Transparency = 0.0f;
+            }
+            m_Transparency_ico = m_Transparency;
+        }
+        else if (m_OptAct == 2) {
+            if (dtMenu->CheckMenuType() == 1) {
+                m_Transparency_win += 2.0f * m_Alpha;
+                if (m_Transparency_win > 1.0f) {
+                    m_Transparency_win = 1.0f;
+                }
+            }
+            else {
+                m_Transparency_win -= 2.0f * m_Alpha;
+                if (m_Transparency_win < 0.0f) {
+                    m_Transparency_win = 0.0f;
+                }
+            }
+        }
+        else if (m_Trans_Wait++ >= 30 && m_OptAct == 4) {
+            m_Transparency_ico += m_Alpha;
+            if (m_Transparency_ico > 1.0f) {
+                m_Transparency_ico = 1.0f;
+            }
+            m_Transparency += m_Alpha;
+            if (m_Transparency > 1.0f) {
+                m_Transparency = 1.0f;
+            }
+            m_Transparency_win = 1.0f;
+        }
+        m_A_ICO[0].localtp = m_Transparency_ico;
+        m_A_ICO[1].localtp = m_Transparency_ico;
+        m_A_WIN->localtp = m_Transparency_win;
+        m_A_APP[0].localtp = m_Transparency;
+        m_A_APP[1].localtp = m_Transparency;
+        break;
+    case 11:
+        if (m_NextAct == 0) {
+            m_Transparency -= m_Alpha;
+            if (m_Transparency < 0.0f) {
+                m_Transparency = 0.0f;
+            }
+            m_Transparency_ico = m_Transparency;
+        }
+        else if (m_Trans_Wait++ >= 30 && m_NextAct == 3) {
+            m_Transparency_ico += m_Alpha;
+            if (m_Transparency_ico > 1.0f) {
+                m_Transparency_ico = 1.0f;
+            }
+            m_Transparency += m_Alpha;
+            if (m_Transparency > 1.0f) {
+                m_Transparency = 1.0f;
+            }
+        }
+        m_A_ICO[0].localtp = m_Transparency_ico;
+        m_A_ICO[1].localtp = m_Transparency_ico;
+        m_A_ICO[2].localtp = m_Transparency_ico;
+        m_A_APP[0].localtp = m_Transparency;
+        m_A_APP[1].localtp = m_Transparency;
+        m_A_APP[2].localtp = m_Transparency;
+        break;
+    }
+    switch (m_NowVol) {
+    case 1:
+        if (m_ParoFLG) {
+            m_A_ICO[3].localtp = m_Transparency_ico;
+            m_A_APP[3].localtp = m_Transparency;
+        }
+        break;
+    case 2:
+        if (m_MainAct != 11) {
+            m_A_ICO[3].localtp = m_Transparency_ico;
+            m_A_APP[3].localtp = m_Transparency;
+        }
+        if (m_ParoFLG) {
+            m_A_ICO[4].localtp = m_Transparency_ico;
+            m_A_APP[4].localtp = m_Transparency;
+        }
+        break;
+    case 3:
+        if (m_MainAct != 11) {
+            m_A_ICO[3].localtp = m_Transparency_ico;
+            m_A_APP[3].localtp = m_Transparency;
+        }
+        if (m_ParoFLG) {
+            m_A_ICO[4].localtp = m_Transparency_ico;
+            m_A_APP[4].localtp = m_Transparency;
+        }
+        break;
+    case 4:
+        if (m_MainAct != 11) {
+            m_A_ICO[3].localtp = m_Transparency_ico;
+            m_A_APP[3].localtp = m_Transparency;
+        }
+        if (m_ParoFLG) {
+            m_A_ICO[4].localtp = m_Transparency_ico;
+            m_A_APP[4].localtp = m_Transparency;
+        }
+        break;
+    }
+}
 void ccOpening_Control::AllDraw()
 {
     ccLayer::active = &sysLayer;
@@ -354,8 +502,80 @@ void ccOpening_Control::SetVolCcs()
     }
     SetStream(ccs);
 }
+#ifdef NON_MATCHING
+void ccOpening_Control::Init()
+{
+    sceVu0FVECTOR tepos;
+
+    m_ParoFLG = 0;
+    m_Pushflg = 0;
+    m_Pushcnt = 0;
+    m_Alpha = 0.05f;
+    m_Transparency = 1.0f;
+    m_Transparency_ico = 1.0f;
+    m_Transparency_win = 1.0f;
+    m_RepeatCount = 30;
+    m_MainAct = 2;
+    m_NutAct = 0;
+    m_DatAct = 0;
+    m_OptAct = 0;
+    m_NextAct = 0;
+    m_BootAct = 0;
+    m_LoadSW = 0;
+    m_Nut_CurNo = 1;
+    m_Trans_Wait = 0;
+    m_Mask = 0;
+    m_OptSW = 0;
+    m_FlashFlg = 0;
+    m_LogoAct = 0;
+    m_StartMode = 2;
+    m_A_BOOT = 0;
+    m_Max_CurNO = 3;
+    m_A_APP = new ccAnm[5];
+    m_A_ICO = new ccAnm[5];
+    m_A_BACK = new ccAnm[4];
+    m_A_WIN = new ccAnm;
+    m_A_ICO_D = new ccAnm[5];
+    m_A_APP_D = new ccAnm[5];
+    m_Camera = new ccAnm;
+    m_APP_DataLoad = new DataLoad_Control;
+    m_APP_BootMem = new BootMem_Control;
+    m_APP_NextDataLoad = new NextDataLoad_Control;
+    m_NutLock = 1;
+    saveSys->StartReq(1);
+    m_Layer = new ccLayer(0x82, 0);
+    m_Layer->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
+    m_Cur = new ccMask(10, 0);
+    m_Cur->layer = m_Layer;
+    switch (m_NowVol) {
+    case 1:
+        m_Cur->SetTex("title1", "TEX_xgtcur00", 1);
+        break;
+    case 2:
+        m_Cur->SetTex("title2", "TEX_xgtcur00", 1);
+        break;
+    case 3:
+        m_Cur->SetTex("title3", "TEX_xgtcur00", 1);
+        break;
+    case 4:
+        m_Cur->SetTex("title4", "TEX_xgtcur00", 1);
+        break;
+    }
+    ZERO_VECTOR(m_Rot_ICO);
+    ZERO_VECTOR(testPOS);
+    float amb[4] = { 0.4f, 0.4f, 0.4f, 1.0f };
+    ZERO_VECTOR(tepos);
+    tepos[0] = -8500.0f;
+    tepos[2] = 6500.0f;
+    m_O_light = new ccOmniLight;
+    AddLight(m_O_light);
+    ccSetColor(m_O_light->color, 0xFFFFFF, 1.0f);
+    SetLightPos(m_O_light, tepos);
+}
+#else
 INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit1777_40E380);
 INCLUDE_ASM("asm/demo/nonmatchings/source/opening", Init__17ccOpening_ControlFv);
+#endif
 void ccOpening_Control::Delete()
 {
     if (m_A_APP) {
