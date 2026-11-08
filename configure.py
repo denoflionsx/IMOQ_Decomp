@@ -76,6 +76,7 @@ GCC_FLAGS = {
     'sdk/tanf': '-O2 -G0',
     'sdk/fptosi': '-O2 -G0',
     'sdk/fptoui': '-O2 -G0',
+    'sdk/memcpy': '-O2 -G0',
     'sdk/sceGsSetDefClear': '-O2 -G0',
     'sdk/_calloc_r': '-O2 -G0',
     'sdk/dptoul': '-O2 -G0',
