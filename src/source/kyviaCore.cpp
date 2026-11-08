@@ -37,6 +37,16 @@ inline void SetPP(ccBossParam* p, short pp)
     p->PP = pp;
 }
 
+inline short MaxHPOf(ccChar* c)
+{
+    return c->maxHP;
+}
+
+inline short Param0Of(ccChar* c)
+{
+    return c->affectParam[0];
+}
+
 inline ccChar* PersonOf(ccChar* c)
 {
     return c->affectPerson;
@@ -537,8 +547,6 @@ void kyviaCore::Main()
     }
 }
 
-#ifdef NON_MATCHING
-// The 1.0f font scale is scheduled early, and affect 21 sign-extends mhp again.
 void kyviaCore::Affect()
 {
     signed short hp;
@@ -549,8 +557,8 @@ void kyviaCore::Affect()
 
     if (affectType == 21 || (actForbid != 2 && !lockPlayer)) {
         hp = HP;
-        mhp = maxHP;
-        p0 = affectParam[0];
+        mhp = MaxHPOf(this);
+        p0 = Param0Of(this);
         switch (affectType) {
         case 1:
         case 3:
@@ -589,7 +597,7 @@ void kyviaCore::Affect()
             break;
         case 7:
         case 9:
-            ccEntryFlyFontNew(20, p0, pos, this, 1.0f, 1.0f);
+            ccEntryFlyFontNew(20, (int)p0, pos, this, 1.0f, 1.0f);
             hp += p0;
             if (hp > mhp) {
                 hp = mhp;
@@ -621,9 +629,6 @@ void kyviaCore::Affect()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", Affect__9kyviaCoreFv);
-#endif
 
 // Places the core at a random angle around DiscPos and starts its aura.
 void kyviaCore::StartInit()
