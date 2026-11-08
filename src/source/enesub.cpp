@@ -979,7 +979,78 @@ void ccSetMat2Rot(float (*mat)[4], float* rot)
     ccSys->spadAdrs = (unsigned int)s;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", mov2rot__FPfPfPf);
+// Converts a movement vector to rotation angles.
+static void mov2rot(float* mov, float* rot, float*)
+{
+    float lmat[4][4];
+    float lvec[4];
+    float lrot[4];
+    float xx0;
+    float yy0;
+    float zz0;
+    float xx1;
+    float yy1;
+    float zz1;
+    float xx;
+    float yy;
+    float zz;
+    float xd;
+    float yd;
+    float zd;
+
+    ZERO_VECTOR(lrot);
+    lrot[2] = 1.5707964f;
+    sceVu0UnitMatrix(lmat);
+    sceVu0RotMatrix(lmat, lmat, lrot);
+    lvec[0] = mov[0];
+    lvec[1] = mov[1];
+    lvec[2] = mov[2];
+    lvec[3] = 0.0f;
+    sceVu0ApplyMatrix(lvec, lmat, lvec);
+    xx = lvec[0];
+    yy = lvec[1];
+    zz = lvec[2];
+    xd = 0.0f;
+    yd = atan2f(xx, zz) - 1.5707964f;
+    ccPiLimit(&yd);
+    *(u_long128*)lrot = 0;
+    lrot[1] = -yd;
+    sceVu0UnitMatrix(lmat);
+    sceVu0RotMatrix(lmat, lmat, lrot);
+    lvec[0] = xx;
+    lvec[1] = yy;
+    lvec[2] = zz;
+    lvec[3] = 0.0f;
+    sceVu0ApplyMatrix(lvec, lmat, lvec);
+    xx = lvec[0];
+    yy = lvec[1];
+    zz = lvec[2];
+    zd = atan2f(yy, xx);
+    *(u_long128*)lrot = 0;
+    lrot[2] = -zd;
+    sceVu0UnitMatrix(lmat);
+    sceVu0RotMatrix(lmat, lmat, lrot);
+    lvec[0] = xx;
+    lvec[1] = yy;
+    lvec[2] = zz;
+    lvec[3] = 0.0f;
+    sceVu0ApplyMatrix(lvec, lmat, lvec);
+    xx1 = lvec[0];
+    yy1 = lvec[1];
+    zz1 = lvec[2];
+    lrot[0] = yd;
+    lrot[1] = -xd;
+    lrot[2] = zd - 1.5707964f;
+    ccPiLimit(&lrot[2]);
+    xd = lrot[0];
+    yd = lrot[1];
+    zd = lrot[2];
+    rot[0] = xd;
+    rot[1] = yd;
+    rot[2] = zd;
+    rot[3] = 0.0f;
+}
+
 // Turns a breath frame to face along the mouth's axis. The name is ours.
 inline void ccSetBreathAxis(float (*lmat)[4], int axis)
 {
