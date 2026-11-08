@@ -268,6 +268,10 @@ In `sceGszbufaddr`, EE GCC 2.9 combines the named `sceGsInterMode` and
 `sceGsFFMode` comparisons into one 64-bit masked load. The source retains the
 separate field comparisons and signed division for page rounding.
 
+`__unpack_d` uses packed IEEE fraction, exponent, and sign fields. Expressing
+those field reads as raw 64-bit shifts adds redundant exponent narrowing in
+EE GCC 2.96. The packed fields preserve the original extraction and class paths.
+
 ## Native startup assembly
 
 `source/crt0` is a handwritten bootstrap, maintained as `src/source/crt0.s` with
