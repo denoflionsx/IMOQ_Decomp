@@ -171,6 +171,10 @@ those register mismatches.
 Lighting clears its four vectors in one native asm block. Separate C stores let
 the scheduler move call-argument setup between the stores.
 
+Testing the inlined unsigned-byte result of `ccThStaffRollLine::IsAllStop()` with
+`== 0` retains a byte mask that `!` omits. Preserve the explicit comparison when
+reconstructing its callers.
+
 The compiler reports **3.0.1**, runtime built **Jan 23 2002 19:54:36**; its checksum
 is pinned in `tools/setup.py`. Both it and retail contain
 `MW MIPS C Compiler (2.4.1.01)`, which identifies the backend, not the product version.
