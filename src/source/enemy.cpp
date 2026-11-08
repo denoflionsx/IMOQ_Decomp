@@ -16,6 +16,7 @@
 #include "source/entctrl.h"
 #include "source/event.h"
 #include "source/gamectrl.h"
+#include "source/hit.h"
 #include "source/mother.h"
 #include "source/player.h"
 #include "source/skillparam.h"
@@ -24,6 +25,7 @@
 #include "math.h"
 #include "string.h"
 #include "system/libccs2.h"
+#include "system/libhit.h"
 #include "system/libcc3d.h"
 #include "system/libcc3d_clump.h"
 #include "system/libccs.h"
@@ -46,6 +48,7 @@ void ccHitMarkDisp(ccChar* v, ccChar* p);
 int ccSkillCheckType(int id);
 void effResistantShield(ccChar* ch, int type, int t);
 ccChar* ccSearchNearPerson(ccChar* ch, int type, int mode, float range);
+void ccExpDistributor(short level);
 int ccSkillCostCheck(ccChar* ch, ccSkillParam* spp);
 int ccCheckMiddleBoss(int lid);
 void ccGetNameBossAnm(char* src, char* dst);
@@ -593,7 +596,164 @@ unsigned char ccEnemy::affectEnemy()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", affectEnemy__7ccEnemyFv);
 #endif
 
+#ifdef NON_MATCHING
+// Three float temporaries swap $f0/$f1, and the final ccSetDist loads 1.0f first.
+// Moves along mdirc at speed, retrying with a narrower hit body and a turned
+// direction while the body collides, then steers away from the obstruction.
+void ccEnemy::moveEnemy()
+{
+    int correctRate;
+    float overSpeed;
+    float ff;
+    float ss;
+    float mm;
+    float mvec[4];
+    float lpos[4];
+    float lposP[4];
+    int result;
+    int retry;
+
+    correctRate = 128;
+    overSpeed = speed / 30.0f;
+    if (overSpeed > 1.0f) {
+        bodyHit.radius *= 0.6f + overSpeed;
+        if (bodyHit.radius > 600.0f) {
+            bodyHit.radius = 600.0f;
+        }
+        correctRate = 32;
+    }
+    ss = speed;
+    ff = mdirc[2];
+    for (retry = 0; retry < 6; retry++) {
+        ZERO_VECTOR(mvec);
+        mvec[0] = ss * sinf(ff);
+        mvec[1] = -(ss * cosf(ff));
+        ccTransPosW2P(lposP, pos);
+        sceVu0AddVector(lposP, lposP, mvec);
+        lposP[3] = 1.0f;
+        ccTransPosP2W(lpos, lposP);
+        lpos[2] -= zoffs;
+        lpos[2] = lposP[2] = zoffs + ccLandHitCheck(lpos, 0x20000002);
+        sceVu0CopyVector(bodyHit.pos, lpos);
+        result = bodyHit.CollisionDetection();
+        if (!result) {
+            break;
+        }
+        sceVu0AddVector(lpos, mvec, bodyHit.offset);
+        sceVu0AddVector(lpos, lpos, pos);
+        lpos[3] = 1.0f;
+        mm = ccGetDirc(pos, lpos);
+        ccSetDirc(&ff, mm, correctRate);
+        ss *= 1.0f - 0.0005f * bParam->width;
+        if (retry == 4 && bodyHit.radius > 200.0f) {
+            bodyHit.radius = 200.0f;
+            ccSetDirc(&ff, mdirc[2], correctRate >> 1);
+            ss *= 2.0f;
+            correctRate >>= 2;
+        }
+        else {
+            bodyHit.radius *= 0.9f;
+        }
+        if (bParam->height >= 300.0f) {
+            bodyHit.height *= 0.9f;
+        }
+    }
+    {
+        float hp1[4];
+        float ap[4];
+        float bp[4];
+        float lf;
+
+        sceVu0CopyVector(hp1, lpos);
+        ccTransPosW2P(lposP, pos);
+        ccTransPosP2W(lpos, lposP);
+        sceVu0CopyVector(ap, lpos);
+        sceVu0CopyVector(bp, hp1);
+        lf = bParam->height / 2.0f;
+        ap[2] += lf;
+        bp[2] += lf;
+        if (-1.0f != ccHitCheckLM2(ap, bp, 0x40000002)) {
+            *(u_long128*)mvec = 0;
+        }
+        else {
+            sceVu0SubVector(mvec, hp1, lpos);
+        }
+    }
+    sceVu0AddVector(lpos, lpos, mvec);
+    sceVu0AddVector(lposP, lposP, mvec);
+    {
+        float lcc;
+        float lcd;
+        float lcs;
+        int cRateA;
+        int cRateB;
+        int i;
+
+        if (retry) {
+            if (result > 1) {
+                ccSetDist(&speed, 0.0f, 0.1f);
+                sceVu0ScaleVector(mvec, mvec, 0.5f);
+                sceVu0SubVector(lpos, lpos, mvec);
+                sceVu0SubVector(lposP, lposP, mvec);
+            }
+            lcc = ccGetDircChgF(ff, mm, correctRate);
+            lcd = 0.1308997f * retry;
+            if (lcc < 0.0f) {
+                lcd *= -1.0f;
+            }
+            lcs = speed / maxSpd;
+            if (lcs > 1.0f) {
+                lcs = 1.0f;
+            }
+            lcd *= lcs;
+            lcd *= 1.0f + 0.05f * hitCnt;
+            cRateB = correctRate;
+            switch (ccCheckObjectSize(this)) {
+            case 4:
+                cRateA = cRateB >> 2;
+                break;
+            case 3:
+                cRateA = cRateB >> 1;
+                cRateB <<= 1;
+                break;
+            case 1:
+            default:
+                cRateA = cRateB << 2;
+                cRateB <<= 4;
+                break;
+            }
+            lcd = ccPiLimit(mdirc[2] + lcd);
+            if (speed) {
+                ccSetDirc(&mdirc[2], ff, cRateA);
+                ccSetDirc(&mdirc[2], lcd, cRateB);
+            }
+        }
+        if (!retry) {
+            hitCnt = 0;
+            optFlag1 = ccRand() & 1;
+        }
+        else {
+            hitCnt++;
+        }
+        if (retry) {
+            for (i = 0; i < retry; i++) {
+                ccSetDist(&hitSpd, 0.8f, 0.06f);
+            }
+        }
+        else {
+            ccSetDist(&hitSpd, 1.0f, 0.06f);
+        }
+    }
+    bodyHit.radius = bParam->width;
+    bodyHit.height = bParam->height / 2.0f;
+    sceVu0CopyVector(pos, lpos);
+    sceVu0CopyVector(posP, lposP);
+    sceVu0CopyVector(bodyHit.pos, pos);
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", moveEnemy__7ccEnemyFv);
+#endif
+
 #ifdef NON_MATCHING
 // strcpy computes the source before the destination address.
 // Changes the animation when anmNum changes and sets its speed, in 1/256 frame units.
@@ -722,7 +882,123 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", dispEnemy__7ccEnemyFv);
 #endif
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", defaultThink__7ccEnemyFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", interruptThink__7ccEnemyFv);
+// Overrides the current action for range limits, conditions, damage and death.
+void ccEnemy::interruptThink()
+{
+    if (targetFlag && actNum != 6 && targetDist > tParam->viewRange) {
+        clearTarget();
+        speed = 0.0f;
+        setAct(0);
+    }
+    if (baseDist > tParam->area) {
+        switch (actNum) {
+        case 0:
+            clearTarget();
+            setAct(4);
+            break;
+        case 1:
+        case 2:
+        case 3:
+            clearTarget();
+            setAct(4);
+            break;
+        }
+    }
+    if (!madFlag) {
+        if (mycon->charm || mycon->confusion) {
+            madFlag = 1;
+        }
+    }
+    else if (!mycon->charm && !mycon->confusion) {
+        madFlag = 0;
+        selectTarget();
+    }
+    if (madFlag) {
+        selectTarget();
+        if (targetPtr == this) {
+            if (atkDellay > 0) {
+                atkDellay--;
+            }
+            if ((actNum == 1 || actNum == 3) && !atkDellay) {
+                setAct(6);
+            }
+        }
+    }
+    if (mycon->hold || mycon->paralysis || mycon->sleep) {
+        speed = 0.0f;
+    }
+    if ((mycon->paralysis || mycon->sleep || (mycon->hold && eventMng->puppetShow)) && actNum != 6 && actNum != 7 && actNum != 8 && actNum != 9) {
+        clearTarget();
+        setAct(0);
+    }
+    if (affectFlag) {
+        switch (affectType) {
+        case 1:
+            if (HP > 0) {
+                if (base->level > 30) {
+                    if (!damageCnt && affectParam[0] > 0 && actNum != 6 && actNum != 7) {
+                        setAct(7);
+                    }
+                }
+                else if (affectParam[0] > 0 && actNum != 6 && actNum != 7) {
+                    setAct(7);
+                }
+            }
+            else {
+                setAct(8);
+            }
+            break;
+        case 3:
+            if (HP <= 0) {
+                setAct(8);
+            }
+            break;
+        case 7:
+        case 9:
+        case 4:
+        case 10:
+            break;
+        case 20:
+            if (mycon->dead == 2) {
+                mycon->dead = 0;
+                setAct(0);
+            }
+            break;
+        case 0:
+            break;
+        }
+        affectFlag = 0;
+    }
+    if (HP <= 0 && actNum < 8) {
+        setAct(8);
+    }
+    switch (actNum) {
+    case 8:
+        if (!actCnt) {
+            mycon->dead = 2;
+            ClearCondition(&eParam);
+            ClearConditionEffect();
+        }
+        if (actCnt > 90) {
+            setAct(9);
+            ClearCondition(&eParam);
+            ClearConditionEffect();
+            deleteCmnd(1);
+            ccExpDistributor(base->level);
+            fadeFlag = 2;
+            fadeCnt = 30;
+            saveData->AddEnemyKill(eneId);
+            saveData->SetEnemyKillArea(eneId, game->server, worldman->A, worldman->B, worldman->C);
+        }
+        break;
+    case 9:
+        if (actCnt > 30) {
+            mycon->dead = 3;
+        }
+        break;
+    }
+}
+
 // Spawns the drained form of this enemy at its position.
 void ccEnemy::entryDrainEnemy()
 {
