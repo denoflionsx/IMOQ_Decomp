@@ -23,6 +23,29 @@ inline void SetForbid(short f, ccMenuCtrl* m)
     m->forbid = f;
 }
 
+inline void SetPP(ccBossParam* p, short pp)
+{
+    p->PP = pp;
+}
+
+inline short MaxHPOf(ccChar* c)
+{
+    return c->maxHP;
+}
+
+inline short Param0Of(ccChar* c)
+{
+    return c->affectParam[0];
+}
+
+inline ccChar* PersonOf(ccChar* c)
+{
+    return c->affectPerson;
+}
+
+void ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
+void ccHitMarkDisp(ccChar* v, ccChar* p);
+
 // Inferred inline API and copy type; their names are ours.
 struct Vec4 {
     float v[4];
@@ -260,7 +283,77 @@ void kyviaGomora::SetGomoraState(int sta)
     state = sta;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", Affect__11kyviaGomoraFv);
+void kyviaGomora::Affect()
+{
+    signed short hp;
+    signed short mhp;
+    signed short p0;
+
+    if (affectType == 21 || (actForbid != 2 && !lockPlayer)) {
+        hp = HP;
+        mhp = MaxHPOf(this);
+        p0 = Param0Of(this);
+        switch (affectType) {
+        case 1:
+        case 3:
+            ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
+            if (p0 >= 0) {
+                ccHitMarkDisp(this, PersonOf(this));
+                if (cheatHP) {
+                    hp -= p0 / 10;
+                    if (hp < mhp / 2) {
+                        hp = mhp / 2;
+                    }
+                }
+                else {
+                    hp -= p0;
+                }
+                if (hp <= 0) {
+                    hp = 0;
+                    ClearCondition();
+                    ChangeAction(14, 2, 4);
+                }
+                else if (affectType == 1) {
+                    ChangeAction((unsigned char)((ccSys->count & 1) ? 1 : 2), 0, 4);
+                }
+                HP = hp;
+            }
+            break;
+        case 7:
+        case 9:
+            ccEntryFlyFontNew(20, (int)p0, pos, this, 1.0f, 1.0f);
+            hp += p0;
+            if (hp > mhp) {
+                hp = mhp;
+            }
+            HP = hp;
+            break;
+        case 13:
+            ChangeAction(11, 2, 4);
+            affectType = 0;
+            break;
+        case 21:
+            maxHP = HP = mhp / 10;
+            SetPP((ccBossParam*)personality, -1);
+            ((ccBossParam*)personality)->PPcount = 0;
+            break;
+        case 5:
+            stop = 1;
+            break;
+        case 6:
+            stop = 0;
+            break;
+        case 2:
+        case 4:
+        case 8:
+        case 10:
+        case 20:
+        case 0:
+            break;
+        }
+    }
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", Action__11kyviaGomoraFv);
 void kyviaGomora::Main()
 {
