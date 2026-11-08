@@ -27,6 +27,16 @@ typedef struct {
     } fraction;
 } fp_number_type;
 
+static inline int isnan(fp_number_type* x)
+{
+    return x->class == CLASS_SNAN || x->class == CLASS_QNAN;
+}
+
+static inline int isinf(fp_number_type* x)
+{
+    return x->class == CLASS_INFINITY;
+}
+
 static inline int iszero(fp_number_type* x)
 {
     return x->class == CLASS_ZERO;
