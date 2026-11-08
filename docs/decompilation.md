@@ -184,6 +184,9 @@ are inferred inline APIs. The accessor preserves the array-base temporary in
 kanji draw arguments; the constructor performs the stream lookup after base
 initialization. Their declarations are scoped to avoid changing other TUs' compiler state.
 
+`ccSaveData::GetMailOrder()` is inferred. Its `int` return preserves the order-table
+load's temporary in `AddMailList`.
+
 A switch compiled as a compare chain tests its cases in reverse source order,
 while the case bodies follow source order: `ccOpening_Control::MOVEcount` tests 3
 before 14 because its source lists 14 first, and `Main` places cases 10 and 11

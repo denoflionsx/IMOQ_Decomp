@@ -138,6 +138,10 @@ public:
     void CheckWriteBbs(int& th, int& msg);
 #ifdef CCSAVEDATA_MAIL
     int CheckMail(int num);
+    int GetMailOrder(int no) const
+    {
+        return mailOrderList[no];
+    }
 #endif
     void SetFountain(int w);
 }; /* size 0x8530 */
