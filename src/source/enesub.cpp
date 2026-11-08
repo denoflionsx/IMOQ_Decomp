@@ -75,6 +75,7 @@ public:
     /* 0x5C */ ccPrimPacket packetL;
     /* 0x70 */ ccEnemyWeapon* next;
 
+    ccEnemyWeapon(ccEnemyWpInfo* wi, ccEntryObj* op);
     ~ccEnemyWeapon();
     void init(int stype);
     void initCell(ccEnemyCell* c);
@@ -89,6 +90,12 @@ public:
     /* 0x08 */ signed short frameNum;
     /* 0x0C */ ccEnemyDust* next;
 
+    ccEnemyDust(ccEnemyDustInfo* di, ccEntryObj* op)
+    {
+        info = di;
+        user = op;
+        frameNum = 0;
+    }
     ~ccEnemyDust()
     {
         info = 0;
@@ -172,9 +179,52 @@ void eneSplineB(float* dp, float* p0, float* p1, float* p2, float* p3, float t)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", eneSplineH__FPfPfPfPfPfff);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", makePacket__12ccPrimPacketF5cczQW5cczQW5cczQW5cczQWi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", sendPacket__12ccPrimPacketFi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", setAlphaPart__10ccPrimPartFf);
+void ccPrimPart::setAlphaPart(float rate)
+{
+    ccPrimVert* lv;
+    int ai;
+    float af;
+    int i;
+
+    for (i = 0; i < 4; i++) {
+        lv = &vert[i];
+        if (i & 1) {
+            ai = col1 >> 24;
+        }
+        else {
+            ai = col0 >> 24;
+        }
+        af = ai;
+        af *= rate;
+        ai = af;
+        if (ai > 255) {
+            ai = 255;
+        }
+        if (ai < 0) {
+            ai = 0;
+        }
+        lv->color &= 0xFFFFFF;
+        lv->color |= ai << 24;
+    }
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", __ct__13ccPrimRadiateFP13ccPrimRadInfoP6ccChar);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", __dt__13ccPrimRadiateFv);
+ccPrimRadiate::~ccPrimRadiate()
+{
+    user = 0;
+    info = 0;
+    if (part) {
+        delete[] part;
+    }
+    if (partC) {
+        delete[] partC;
+    }
+    if (lgt) {
+        delLight();
+        delete lgt;
+    }
+}
+
 void ccPrimRadiate::init()
 {
     ZERO_VECTOR(pos);
@@ -245,7 +295,30 @@ void ccEnemyEffDust(float* lpos, int num, float scale)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ccEnemyEffDust__FPfifii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ccEnemyEffDustRing__FPfffiii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ccEnemyEffDustRing__FP6ccCharPfffiii);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", __ct__15ccEnemyDustCtrlFiP15ccEnemyDustInfoP10ccEntryObj);
+ccEnemyDustCtrl::ccEnemyDustCtrl(int dn, ccEnemyDustInfo* di, ccEntryObj* op)
+{
+    ccEnemyDust* lds;
+    ccEnemyDust* pre;
+    int i;
+
+    dsNum = 0;
+    dsTop = 0;
+    for (i = 0; i < dn; i++) {
+        lds = new ccEnemyDust(di, op);
+        if (lds) {
+            if (i == 0) {
+                dsTop = lds;
+            }
+            else {
+                pre->next = lds;
+            }
+            pre = lds;
+            di++;
+            dsNum++;
+        }
+    }
+}
+
 ccEnemyDustCtrl::~ccEnemyDustCtrl()
 {
     ccEnemyDust* lds;
@@ -398,7 +471,30 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ctrlCell__13ccEnemyWeaponFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", dispCell__13ccEnemyWeaponFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ctrlRadiate__13ccEnemyWeaponFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", checkWeapon__13ccEnemyWeaponFii);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", __ct__17ccEnemyWeaponCtrlFiP13ccEnemyWpInfoP10ccEntryObj);
+ccEnemyWeaponCtrl::ccEnemyWeaponCtrl(int wn, ccEnemyWpInfo* wi, ccEntryObj* op)
+{
+    ccEnemyWeapon* lwp;
+    ccEnemyWeapon* pre;
+    int i;
+
+    wpNum = 0;
+    wpTop = 0;
+    for (i = 0; i < wn; i++) {
+        lwp = new ccEnemyWeapon(wi, op);
+        if (lwp) {
+            if (i == 0) {
+                wpTop = lwp;
+            }
+            else {
+                pre->next = lwp;
+            }
+            pre = lwp;
+            wi++;
+            wpNum++;
+        }
+    }
+}
+
 ccEnemyWeaponCtrl::~ccEnemyWeaponCtrl()
 {
     ccEnemyWeapon* lwp;
