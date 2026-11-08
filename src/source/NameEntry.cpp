@@ -284,14 +284,12 @@ void NameEntry_Control::NormalMoveCur()
     }
 }
 
-#ifdef NON_MATCHING
 void NameEntry_Control::MenuMoveCUr()
 {
     int n;
 
     if (CurRepeat(0x1000)) {
-        n = m_Max.X / 3;
-        n /= 2;
+        n = (m_Max.X / 3) / 2;
         if (m_TmpCurAct == m_CurAct) {
             m_CurPos.X = m_TmpX;
         }
@@ -312,8 +310,7 @@ void NameEntry_Control::MenuMoveCUr()
         ccSeOn(6);
     }
     else if (CurRepeat(0x4000)) {
-        n = m_Max.X / 3;
-        n /= 2;
+        n = (m_Max.X / 3) / 2;
         if (m_TmpCurAct == m_CurAct) {
             m_CurPos.X = m_TmpX;
         }
@@ -369,9 +366,6 @@ void NameEntry_Control::MenuMoveCUr()
         m_NowMode = 0;
     }
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/NameEntry", MenuMoveCUr__17NameEntry_ControlFv);
-#endif
 
 void NameEntry_Control::EXMoveCur(int key, int Cur_SW)
 {
