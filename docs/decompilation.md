@@ -323,6 +323,13 @@ second fog call, `ccGimEtc::ctrlFountain`'s dust-ring and window-offset calls, a
 `Audio_control::MainAudio_control`. Several affected nodes lie beyond the TU's
 earlier arena use in the inspected compilations.
 
+An inline function's float nodes are allocated when its definition is parsed, so its
+position in the TU decides which garbage its constants read. Statements before a call
+shift the call's argument nodes: in the `ccView` constructor each `this->` on a member
+store moves them by -0x10 and `this->SetFrame(...)` by +0x80. Comment text can also
+move them under `-g`, and the compiler-only build can differ from the linked build
+because assembly placeholders change earlier arena use; check both objects.
+
 Changed literal order can also change hazard NOPs and function size: debugger-only
 flag changes recover `moveELG`'s two missing NOPs. Such output is diagnostic and
 does not count as a source match.
