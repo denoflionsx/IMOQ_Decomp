@@ -495,6 +495,14 @@ Two alignment adjustments remain explicit:
 
 ## Verified compiler observations
 
+Enesub's weapon destructor uses an inferred `inline_depth(4)` scope to expand
+the derived destructor, base destructor, and light removal. Restoring `smart`
+afterward preserves `getNewCell`'s call to `initCell`.
+The inferred `insertCell` helper groups linking and lifetime interpolation.
+`interpolateCell` caches all four source positions before transforming them; MWCC
+eliminates the fixed-index array and preserves the retail locals and debug locations.
+The marked declaration in `ccEnemyBrPart::anim` remains provisional.
+
 A member object with a user-declared destructor makes the enclosing constructor
 keep `this` in a stack slot and reload it for every access. Enesub's empty
 `ccPrimPacket` destructor reproduces this in the `ccPrimRadiate` constructor.
