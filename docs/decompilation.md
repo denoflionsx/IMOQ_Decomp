@@ -740,3 +740,9 @@ the handler through `eret`. Context storage and handler tables remain owned by
 their extracted data sections, with symbol relocations retained. Typed m2c
 cannot reconstruct this nonstandard stack and exception-return ABI, so this
 native source receives no C/C++ progress credit.
+
+`sdk/cos.c` restores the double-precision fdlibm wrapper, including the
+nonfinite `x - x` path and the quadrant dispatch. Like the 64-bit conversion
+helpers, its EE GCC 2.96 output needs the pinned 2.9 assembler to preserve the
+retail helper-call delay slots. The source uses the original scoped high-word
+macro and ordinary double arithmetic; it has no assembly fallbacks.

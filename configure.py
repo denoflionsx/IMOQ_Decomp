@@ -124,6 +124,7 @@ GCC_FLAGS = {
     'sdk/fflush': '-O2 -G0',
     'sdk/__swsetup': '-O2 -G0',
     'sdk/strcmp': '-O2 -G0',
+    'sdk/cos': '-O2 -G0',
     'sdk/_sceSDC': '-O2 -G0',
     'sdk/__malloc_lock': '-O2 -G0',
     'sdk/TerminateLibrary': '-O2 -G0',
@@ -152,6 +153,7 @@ GCC_VERSIONS = {
     'sdk/TerminateLibrary': '2.9',
 }
 GCC_AS_VERSIONS = {
+    'sdk/cos': '2.9',
     'sdk/__fixsfdi': '2.9',
     'sdk/__fixunsdfdi': '2.9',
     'sdk/__fixunssfdi': '2.9',
