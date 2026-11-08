@@ -1826,7 +1826,109 @@ void ccBoss05Brother::OnThinkEpitaph()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkEpitaphWave__15ccBoss05BrotherFv);
+// Moves out from the boss, circles half a turn, then casts the wave and returns.
+void ccBoss05Brother::OnThinkEpitaphWave()
+{
+    int aws;
+    ccBoss05* parent;
+    sceVu0FVECTOR mposP;
+    sceVu0FMATRIX mat;
+    float rad;
+    float centerDircB;
+    float centerDircI;
+    float centerDistB;
+
+    parent = (ccBoss05*)master;
+    sceVu0CopyVector(mposP, parent->posP);
+    centerDircB = ccGetDirc(posP, mposP);
+    centerDircI = ccGetDirc(mposP, posP);
+    centerDistB = ccGetDist(posP, mposP);
+    sceVu0UnitMatrix(mat);
+    switch (actProccess) {
+    case 0:
+        m_fRadius = 20.0f;
+        m_fRad = 0.0f;
+        sceVu0CopyVector(m_prevPosB, m_posB);
+        anmw->SetAnm((ccAnmChunk*)ccscEff->GetChunkAdrsF("ANM_xx11wave", 0), 0);
+        EraseCmndTarget();
+        OffBodyHit();
+        actProccess++;
+        break;
+    case 1:
+        if (centerDistB > 500.0f) {
+            m_moveSpdB = 0.0f;
+            if (actCount++ == 30) {
+                actProccess++;
+                actCount = 0;
+                sceVu0CopyVector(m_prevPosB, m_posB);
+            }
+        }
+        else {
+            m_moveDircB = centerDircI;
+            m_moveSpdB = 50.0f;
+        }
+        break;
+    case 2:
+        if (actCount++ == 5) {
+            actCount = 0;
+            EntryAfterImage(&m_ai);
+        }
+        moveSpd = 0.0f;
+        m_fRad += 0.087266468f;
+        rad = m_fRad;
+        if (rad < -3.1415927f) {
+            rad += 6.2831855f;
+        }
+        if (rad > 3.1415927f) {
+            rad -= 6.2831855f;
+        }
+        if (m_fRad > 3.1415927f) {
+            actProccess++;
+            actCount = 0;
+            anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF("ANM_ex5xact", 0), 0);
+        }
+        sceVu0RotMatrixZ(mat, mat, rad);
+        sceVu0ApplyMatrix(m_posB, mat, m_prevPosB);
+        break;
+    case 3:
+        if (anm->frameNow == 15) {
+            ccSeOn3D(0xDF, pos);
+        }
+        else if (anm->frameNow == 35) {
+            ccSeOn3D(0xE0, pos);
+        }
+        else if (anm->frameNow >= 40) {
+            aws = anmw->AnimateForward();
+            anmw->frameSpd = 0x200;
+            anmw->SetMatrix_PosRotZYX(pos, dirc);
+            DrawParts(anmw, 0);
+            if (anm->frameNow == 55) {
+                ccBossSkillDamage(this, pos, 18);
+            }
+        }
+        if (anmStatus && aws) {
+            anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(actAnmTbl[12], 0), 0);
+            actProccess++;
+            actCount = 0;
+        }
+        break;
+    case 4:
+        if (actCount++ >= 15) {
+            m_moveSpdB = 50.0f;
+            m_moveDircB = centerDircB;
+            if (centerDistB <= 300.0f) {
+                m_bWaveEnd = 1;
+                m_sendMsgFlag[2] = 1;
+                m_parent->SendMessage(this, 2);
+                actProccess++;
+                actCount = 0;
+                m_moveSpdB = 0.0f;
+                EntryCmndTarget();
+            }
+        }
+        break;
+    }
+}
 
 #ifdef NON_MATCHING
 // m_fRad's address for RotMatrixZ is hoisted into a register; retail loads it directly.
