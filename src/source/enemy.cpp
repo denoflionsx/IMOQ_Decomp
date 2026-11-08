@@ -23,6 +23,8 @@
 #include "math.h"
 #include "system/libccs2.h"
 #include "system/libcc3d.h"
+#include "system/libcc3d_clump.h"
+#include "system/libccs.h"
 #include "system/system.h"
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
@@ -37,6 +39,8 @@ int ccCheckObjectSize(ccChar* tptr);
 int ccCheckDustColor(ccChar* tp);
 void ccGetEnemyRace(int id, int* race, int* raceId);
 ccEnemyParamData* ccGetEnemyParam(int i);
+int ccCheckMiddleBoss(int lid);
+void ccGetNameBossAnm(char* src, char* dst);
 void ccEnemyInfluence(ccChar* ch);
 void ccSeSetParamEnemy(unsigned int param, ccChar* ch, int category);
 ccSkillParam* ccGetSkillParam(int id);
@@ -211,7 +215,59 @@ unsigned char ccEnemy::freeze()
     return freezeFlag != 0;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", initEnemyCCS__7ccEnemyFP7ccEntry);
+typedef void (*ccNoteFunc)(ccAnmNote*);
+
+// Inferred inline APIs; their names are ours.
+inline void* GetChunk(ccStream* s, char* name)
+{
+    return s->GetChunkAdrsF(name, 0);
+}
+
+inline ccNoteFunc& NoteFunc(ccAnm* a)
+{
+    return a->funcNoteProcess;
+}
+
+// Builds the clump and animation; middle bosses also get a second set from ccsc2.
+void ccEnemy::initEnemyCCS(ccEntry* ent)
+{
+    int bid;
+    char anmName[30];
+    ccEnemyParamData* dt;
+
+    anmTbl = ent->anm;
+    clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_trall"));
+    ccEntryChangeCLUT(ent, clump);
+    anm = new ccAnm;
+    anm->ApplyClump(clump, ccsc);
+    anm->SetAnm((ccAnmChunk*)GetChunk(ccsc, ent->anm[6]), 0);
+    NoteFunc(anm) = ccEnemyCheckNote;
+    bid = ccCheckMiddleBoss(eneId);
+    if (bid >= 0) {
+        ccsc2 = ent->ccsc2;
+        clump2 = new ccClump((ccClumpChunk*)GetChunk(ccsc2, "CMP_trall"));
+        anm2 = new ccAnm;
+        anm2->ApplyClump(clump2, ccsc2);
+        ccGetNameBossAnm(anmTbl[6], anmName);
+        anm2->SetAnm((ccAnmChunk*)GetChunk(ccsc2, anmName), 0);
+        anm2->SetShadowSw(0);
+        ccs2Flag = 1;
+        fadeFlag = 0;
+        transparency = 1.0f;
+        setTransparency = 1.0f;
+        dt = ccGetEnemyParam(eneId);
+        if (dt->maxPP != -1) {
+            virusFlag = 1;
+        }
+    }
+    else {
+        ccsc2 = 0;
+        clump2 = 0;
+        anm2 = 0;
+        ccs2Flag = 0;
+    }
+}
+
 void ccEnemy::initEnemy(ccEntry* ent)
 {
     ccEntryParam* lep;
