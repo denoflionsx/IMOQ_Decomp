@@ -862,7 +862,78 @@ void ccBoss04::OnThinkEpitaph()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkEpitaphWave__8ccBoss04Fv);
+void ccBoss04::OnThinkEpitaphWave()
+{
+    int aws;
+    float v[4];
+
+    switch (actProccess) {
+    case 0:
+        anmw->SetAnm((ccAnmChunk*)ccscEff->GetChunkAdrsF("ANM_xx11wave", 0), 0);
+        anmw->frameSpd = 0x200;
+        actProccess++;
+        break;
+    case 1:
+        if (anm->frameNow == 25) {
+            ccSeOn3D(0xDF, pos);
+        }
+        else if (anm->frameNow == 35) {
+            ccSeOn3D(0xE0, pos);
+        }
+        if (anm->frameNow < 40) {
+            break;
+        }
+        if (anm->frameNow == 40) {
+            ccBossEffWaveShockCreate(pos, dirc, 1.0f);
+            // FAKEMATCH: a provisional declaration alters MWCC's float argument order.
+            struct zzSw_0 {
+                int a;
+            };
+            struct zzSw_1 {
+                int a;
+            };
+            struct zzSw_2 {
+                int a;
+            };
+            struct zzSw_3 {
+                int a;
+            };
+            struct zzSw_4 {
+                int a;
+            };
+            struct zzSw_5 {
+                int a;
+            };
+            struct zzSw_6 {
+                int a;
+            };
+            struct zzSw_7 {
+                int a;
+            };
+            scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+        }
+        else if (anm->frameNow == 55) {
+            ccBossSkillDamage(this, pos, 13);
+        }
+        if (checkCameraShakeRange(pos)) {
+            v[0] = 15.0f;
+            v[1] = 15.0f;
+            v[2] = 15.0f;
+            v[3] = 1.0f;
+            if (bossCam) {
+                bossCam->QuakeCam(v);
+            }
+        }
+        aws = anmw->AnimateForward();
+        anmw->SetMatrix_PosRotZYX(pos, dirc);
+        DrawParts(anmw, 0);
+        if (anmStatus && aws) {
+            ChangeNextPattern();
+        }
+        break;
+    }
+}
+
 void ccBoss04::OnThinkDashCenter()
 {
     float p[4];
