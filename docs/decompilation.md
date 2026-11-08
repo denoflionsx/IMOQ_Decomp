@@ -605,6 +605,21 @@ as in retail.
 In a translation unit that still has assembly fallbacks, tune float-order knobs against the
 linked `.asm.o`: its placeholders leave different arena garbage than the C-only object.
 
+A `switch` anywhere in a function, including one inside an inlined helper, leaves the
+basic blocks' predecessor lists empty for the whole function. The delay-slot filler then
+copies a branch target's first instruction into the slot and retargets the branch past
+it, instead of moving the instruction out of a single-predecessor block. Retail code with
+`beqz x, L+4` plus an unreachable copy before `L+4` in a plain if/else or `?:`
+therefore came from a function containing a switch; in `SetScreenModeMain` it is the
+inlined `ccGetFramePageNum`. A `default:` written before the cases puts the default body
+on the fall-through path after the compare chain.
+
+When one local is reused for unrelated live ranges, the use-def pass splits it. The local
+keeps its first range, and later ranges become new low-index temporaries that are colored
+after the declared locals. Retail DWARF records the register of the first range only. If
+DWARF puts a loop bound in a saved register, that local was not used earlier in the
+function (`SetScreenModeMain`'s `tailAdrs`).
+
 Loading a constant through an otherwise eliminated local (`lp = 2.0f; lp = 10.0f *
 crisisRate * lp;`) evaluates it first and gives it its own register. Under `#pragma
 opt_lifetimes on`, the local's later webs keep their own colors (`actEscapeGold`).
