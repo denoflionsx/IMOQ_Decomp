@@ -580,6 +580,14 @@ them. `ccEnemyF::action` and `ccEnemyV::action` move those calls into inline hel
 defined before the function, whose nodes sit low in a fresh arena. A helper parameter
 must be a plain variable such as `this`; passing a loaded value moves that load before
 the literals.
+A helper's literals are created once, at its definition, and every expansion reuses
+their `hascall` bytes. Each helper body starts at the same arena offset, so its garbage
+is whatever the previous helper left there. Solve helpers in definition order
+(`ccGimEtc::ctrlFountain`).
+
+A float truth test and an explicit zero compare differ in `c.eq.s` operand order:
+retail's `!springCnt` and `if (springCnt)` compare the variable first, while
+`springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
 
 Loading a constant through an otherwise eliminated local (`lp = 2.0f; lp = 10.0f *
 crisisRate * lp;`) evaluates it first and gives it its own register. Under `#pragma
