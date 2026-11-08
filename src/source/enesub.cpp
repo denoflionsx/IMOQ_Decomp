@@ -1346,8 +1346,101 @@ ccPrimRadiate* entryBoxRadiate(ccChar* user)
     return new ccGimBoxRad(boxRadInfo, user);
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ctrl__11ccGimBoxRadFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ctrl__16ccEnemyWeaponRadFv);
+void ccGimBoxRad::ctrl()
+{
+    unsigned int hsv;
+    unsigned int col0;
+    unsigned int col1;
+
+    switch (actNum) {
+    case 0:
+        sceVu0CopyVector(pos, user->pos);
+        rot[1] = -1.5707964f;
+        hsv = 0x802AFFFF;
+        col0 = ccFractionalHsv(hsv, 1.0f, 0.4f);
+        col1 = ccFractionalHsv(hsv, 0.0f, 0.0f);
+        setColorRadiate(col0, col1);
+        center = 0.0f;
+        bank = 0.0f;
+        length = 80.0f;
+        width = 60.0f;
+        fzoom = 4.0f;
+        dpBank = dpLength = 0.1f;
+        actNum++;
+        actCnt = 0;
+        param[0] = 0.0f;
+        param[1] = 0.0f;
+        param[2] = pos[2];
+    case 1:
+        rot[0] += 0.18f;
+        ccPiLimit(&rot[0]);
+        alpha = 0.5f * sinf(param[0]);
+        lgt->intensity = 3.0f * sinf(param[0]);
+        setLight(pos);
+        bank = 1.5707964f * sinf(param[1]);
+        pos[2] = param[2] - 10.0f + 60.0f * cosf(param[1]);
+        length = 30.0f + 60.0f * sinf(param[0]);
+        width = 30.0f + 30.0f * sinf(param[0]);
+        fzoom = 1.0f + 2.0f * sinf(param[0]);
+        dpLength = 0.2f * sinf(param[0]);
+        dpBank = 0.1f * sinf(param[0]);
+        param[0] += 0.062831856f;
+        param[1] += 0.031415928f;
+        if (actCnt++ > 50) {
+            actNum++;
+            actCnt = 0;
+        }
+        break;
+    case 2:
+        radFlag = 0;
+        delLight();
+        break;
+    }
+}
+
+void ccEnemyWeaponRad::ctrl()
+{
+    unsigned int hsv;
+    unsigned int col0;
+    unsigned int col1;
+
+    switch (actNum) {
+    case 0:
+        hsv = attrHsvTable[attr] | 0x80000000;
+        col0 = ccFractionalHsv(hsv, 1.0f, 0.7f);
+        col1 = ccFractionalHsv(hsv, 0.0f, 0.0f);
+        setColorRadiate(col0, col1);
+        length = 0.0f;
+        fzoom = 0.0f;
+        width = 6.2831855f / pnum;
+        param[0] = 0.0f;
+        param[1] = 0.0f;
+        actCnt = 0;
+        actNum++;
+    case 1:
+        rot[0] += 0.24f;
+        ccPiLimit(&rot[0]);
+        alpha = sinf(param[0]);
+        if (lgt) {
+            lgt->intensity = 1.5f * sinf(param[0]);
+            setLight(pos);
+        }
+        length = 40.0f * sinf(param[0]);
+        width = 20.0f * sinf(param[0]);
+        fzoom = 10.0f * sinf(param[0]);
+        param[0] += 3.1415927f / life;
+        if (actCnt++ > life) {
+            actNum++;
+            actCnt = 0;
+        }
+        break;
+    case 2:
+        radFlag = 0;
+        delLight();
+        break;
+    }
+}
+
 ccEnemyWeapon::ccEnemyWeapon(ccEnemyWpInfo* wi, ccEntryObj* op)
 {
     cell = 0;
