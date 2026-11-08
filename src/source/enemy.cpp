@@ -1657,8 +1657,12 @@ void ccEnemy::clearTarget()
     targetDirc = mdirc[2] = dirc[2];
 }
 
-#ifdef NON_MATCHING
-// tt and one other pointer take swapped saved registers (/).
+// FAKEMATCH: the inline result temp colors tt after the scratchpad pointer.
+inline ccChar* NextPc(ccChar* c)
+{
+    return c->cmndLink;
+}
+
 // Chooses a player target. lttype 0 picks the nearest player in view range,
 // 1 the lowest HP and 2 the lowest level. Charm and confusion override it.
 unsigned char ccEnemy::selectTarget(int lttype)
@@ -1697,7 +1701,7 @@ unsigned char ccEnemy::selectTarget(int lttype)
     tt = cmndPcRoot;
     pcnum = 0;
     alivenum = 0;
-    for (; tt; tt = tt->cmndLink) {
+    for (; tt; tt = NextPc(tt)) {
         tcon = &tt->condition;
         if (!tcon->dead) {
             alivenum++;
@@ -1761,7 +1765,8 @@ unsigned char ccEnemy::selectTarget(int lttype)
         fmin = tParam->viewRange;
         min_index = -1;
         for (index = 0; index < pcnum; index++) {
-            fart = sw->list[index].dist;
+            s0 = &sw->list[index];
+            fart = s0->dist;
             if (fart && fart < fmin) {
                 fmin = fart;
                 min_index = index;
@@ -1813,9 +1818,6 @@ unsigned char ccEnemy::selectTarget(int lttype)
     }
     return 0;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", selectTarget__7ccEnemyFi);
-#endif
 
 unsigned char ccEnemy::selectTarget()
 {
