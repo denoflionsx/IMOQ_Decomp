@@ -2,6 +2,7 @@
 #define CCCHAR_BOSS_PARAM
 #include "include_asm.h"
 #include "source/kyviaGomora.h"
+#include "source/kyviaCore.h"
 #include "source/calc.h"
 #include "stdlib.h"
 #include "source/sndlib.h"
@@ -57,6 +58,9 @@ inline ccChar* PersonOf(ccChar* c)
 void ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
 void ccHitMarkDisp(ccChar* v, ccChar* p);
 void ccEntryCmnd(ccChar* cmnd);
+void effSkillStart(ccChar* ch, int sid, int a, int b);
+void ccSkillRequestParam(ccChar* ch, ccChar* tg, int sid, int param);
+void ccItemSkillRequest(ccChar* ch, ccChar* tg, int sid, int param);
 
 // Inferred inline API and copy type; their names are ours.
 struct Vec4 {
@@ -668,7 +672,91 @@ void kyviaGomora::TimeAuraCount()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", CheckCountAtkTime__11kyviaGomoraFv);
+// Counts down the attack wait and, when it expires, attacks by attribute:
+// 0 a ripple skill, 1 and 2 a random item skill, 3 a charge.
+void kyviaGomora::CheckCountAtkTime()
+{
+    int num;
+    ccChar* pc;
+    int id;
+
+    sceVu0CopyVector(AuraPos, pos);
+    AuraPos[2] += 230.0f;
+    if (LifeFlg) {
+        switch (actNum) {
+        case 0:
+        case 1:
+            TimeAuraCount();
+            if (AtkWait-- != 0) {
+                break;
+            }
+            if (((kyviaCore*)master)->CheckGomoraSkillAct(slaveID)) {
+                AtkWait = 60;
+                break;
+            }
+            num = 0;
+            for (pc = cmndPcRoot; pc; pc = pc->cmndLink) {
+                num++;
+            }
+            if (!num) {
+                AtkWait = 2;
+                break;
+            }
+            switch (MyAttribute) {
+            case 0:
+                MyAuraGp->ParticleKill();
+                MyAuraGp = new ccParticleGenerator(&GomoraAuraGenerator[4], &GomoraAuraGeneratorForceField[0], 0, 0, 0);
+                sceVu0CopyVector(MyAuraGp->pos, AuraPos);
+                startParticleGenerator(MyAuraGp);
+                AtkWait = AtkTime;
+                AuraLv = 0;
+                effSkillStart(this, 0x127, 0, 0);
+                ccSkillRequestParam(this, master, 0x127, ripusNUM);
+                ChangeAction(4, 0, 4);
+                MyAuraGp = 0;
+                break;
+            case 1:
+                targetChar = RndTarget();
+                MyAuraGp->ParticleKill();
+                AtkWait = AtkTime;
+                AuraLv = 0;
+                MyAuraGp = 0;
+                MyAuraGp = new ccParticleGenerator(&GomoraAuraGenerator[5], &GomoraAuraGeneratorForceField[0], 0, 0, 0);
+                sceVu0CopyVector(MyAuraGp->pos, AuraPos);
+                startParticleGenerator(MyAuraGp);
+                ccItemSkillRequest(this, targetChar, GetRndSkill(1), 0);
+                ChangeAction(4, 0, 4);
+                MyAuraGp = 0;
+                break;
+            case 2:
+                targetChar = RndTarget();
+                MyAuraGp->ParticleKill();
+                AtkWait = AtkTime;
+                AuraLv = 0;
+                MyAuraGp = 0;
+                MyAuraGp = new ccParticleGenerator(&GomoraAuraGenerator[6], &GomoraAuraGeneratorForceField[0], 0, 0, 0);
+                sceVu0CopyVector(MyAuraGp->pos, AuraPos);
+                startParticleGenerator(MyAuraGp);
+                ccItemSkillRequest(this, targetChar, GetRndSkill(2), 0);
+                ChangeAction(4, 0, 4);
+                MyAuraGp = 0;
+                break;
+            case 3:
+                MyAuraGp->ParticleKill();
+                MyAuraGp = new ccParticleGenerator(&GomoraAuraGenerator[7], &GomoraAuraGeneratorForceField[0], 0, 0, 0);
+                sceVu0CopyVector(MyAuraGp->pos, AuraPos);
+                startParticleGenerator(MyAuraGp);
+                ChangeAction(3, 0, 4);
+                AtkWait = AtkTime;
+                AuraLv = 0;
+                MyAuraGp = 0;
+                break;
+            }
+            break;
+        }
+    }
+}
+
 // Picks a random target; falls back to the first living player.
 ccChar* kyviaGomora::RndTarget()
 {
