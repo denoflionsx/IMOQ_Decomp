@@ -25,13 +25,13 @@ Board units (bbsmsg, bbsmsgP in TOPPAGE) hold message-board posts (ccBBSMsgList:
 and body like a mail's) and threads (ccBBSThreadList: a title, the index of the thread's first post, and its
 post count).
 
-String units (menumsg in the executable; spcchat and rtownnpc in GCMN) hold arrays of strings and single
+String units (menumsg and loaddisp in the executable; spcchat and rtownnpc in GCMN) hold arrays of strings and single
 strings: menu labels and help, party members' chat, and the town players' speech bubbles. rtownnpc's chat tables
 are static and sit among its other data; only they are generated. A string with embedded NULs is a list of its lines. Objects small
 enough for the small data section land there, as the compiler places them; the JSON lists every object in source
 order, recovered by taking next whichever object first uses the next string in the retail layout.
 
-Parameter units (itemtbl, equiptbl, skilltbl, enemytbl, bosstbl, npctbl, gimtbl in GCMN) hold arrays of classes
+Parameter units (itemtbl, equiptbl, skilltbl, enemytbl, bosstbl, npctbl, gimtbl in GCMN; srdata in DESKTOP) hold arrays of classes
 whose names, models, and descriptions sit among stats, item codes (four-character constants such as 'R000'), prices,
 and pointers to entry functions, messages, and animations. Every field is kept by its DWARF name.
 
@@ -95,7 +95,8 @@ class ParamUnit:
     float, 'p' a pointer to a symbol (a function by its unmangled name), 'xN' N bytes of the compiler's alignment
     padding, 'z' an int member the header declares over a gap the DWARF leaves (always zero), a (field, count) tuple
     an array, and a list of pairs a member class. A table is a name, or (name, class, fields) when it differs from the
-    unit's. externs gives the declaration of each symbol a pointer field (by its dotted path) may name."""
+    unit's. externs gives the declaration of each symbol a pointer field (by its dotted path) may name, or None
+    for a table defined earlier in the unit."""
     kind = 'params'
 
     def __init__(self, cls, fields, tables, header, overlay, externs=None):
@@ -133,6 +134,12 @@ ENEMY_FIELDS = [
      + [('attackDelay', 'i'), ('maxSpd', 'f'), ('anmSpd', 'f'), ('targetType', 'i')]),
     ('skill', [('atc0', SKILL_FIELDS), ('atc1', SKILL_FIELDS), ('mag0', 'i'), ('mag1', 'i'), ('ski0', SKILL_FIELDS),
                ('ski1', SKILL_FIELDS)])]
+SR_FIELDS = [('x', 'i'), ('y', 'i'), ('str', 's')]
+SR_GROUP_FIELDS = [('data', 'p'), ('dataNum', 'i'), ('bgName', 's')]
+SR_TABLES = ['g_srData' + name for name in (
+    'CharacterDesign ScriptEditor Scenario RadioActor RadioActor2 RadioActor3 RadioActor4 RadioActor5 JpRec UsRec UsRec2 '
+    'Move CC_Plan_Graphic CC_Graphic2 CC_Program CC_Sound UsStaff WebDesign GrandDesign Producer Producer2 Manufacture '
+    'Manufacture2 Player ProjectName TobeContinued').split()]
 RACE_FIELDS = [('func', 'p'), ('raceNum', 'i'), ('seCategory', 'i')]
 
 
@@ -237,6 +244,15 @@ UNITS = {
         ['equipmentHeadTbl', 'equipmentBodyTbl', 'equipmentArmTbl', 'equipmentLegTbl'] + [f'equipmentWeapon{i}Tbl' for i in range(1, 7)],
         ['// Equipment by slot, weapons by class: name, model, stats, item code, level, skills, price, and description.'],
         ('DATA/GCMN.PRG', GCMN_BASE)),
+    'srdata': ParamUnit(
+        'ccSRData', SR_FIELDS, SR_TABLES + [('g_srDataGrp', 'ccSRDataGrp', SR_GROUP_FIELDS)],
+        ['// Staff roll: each page\'s lines (x, y, text), then the pages (lines, line count, background texture). Two',
+         '// pages\' lines (g_srDataTop and g_srDataHomePage in the DWARF) did not survive the link; their pointers are null.'],
+        ('DATA/DESKTOP.PRG', DESKTOP_BASE), {'data': None}),
+    'loaddisp': StringUnit(
+        [('townNameTbl', 'serverNameTbl')],
+        ["// Loading screen: each town's title, name, and server letter, and the server letters."],
+        shapes={'townNameTbl': (5, 3)}, static=True),
     'bbsmsg': BoardUnit('bbsMsgTbl', 'bbsThreadTbl', ('DATA/TOPPAGE.PRG', TOPPAGE_BASE)),
     'bbsmsgP': BoardUnit('bbsMsgTblP', 'bbsThreadTblP', ('DATA/TOPPAGE.PRG', TOPPAGE_BASE)),
 }
@@ -778,7 +794,10 @@ def include_params(unit, name, tables):
             for path, target in pointers(classes[table][1], row):
                 if path not in unit.externs:
                     raise ValueError(f'TEXT/{name}.json {table}[{i}] {path}: this field must stay null')
-                if unit.externs[path].format(target) not in declared:
+                if unit.externs[path] is None:
+                    if target not in list(tables)[:list(tables).index(table)]:
+                        raise ValueError(f'TEXT/{name}.json {table}[{i}] {path}: {target} is not a table before it')
+                elif unit.externs[path].format(target) not in declared:
                     declared.append(unit.externs[path].format(target))
     # Functions first, then data, each in order of first use.
     declared.sort(key=lambda line: line.startswith('extern'))

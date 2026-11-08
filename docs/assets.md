@@ -27,7 +27,7 @@ rebuild byte for byte. Packing reruns only when a file or folder under `disc/` c
 | `VOICE*/SPC*.BIN`, `BGM.BIN`, `FOOD*.BIN` | `<bank>.json` and one WAV per line (48 kHz; `BGM` is stereo); `VOICE/seWavTbl.json` maps GCMN's line tables to the files |
 | other `VOICE*` banks | one WAV per bank |
 | `STREAM/*.BIN` | `STREAM/streams.json` (members, retail tables) and one CCS folder per member under `STREAM/<archive>/` |
-| executable text | `TEXT/<unit>.json`: message tables decoded to UTF-8 (so far `strmsg`, the cutscene subtitles, `evmsg`, the event dialogue, GCMN's `msgtbl`, field, shop, and character messages, DESKTOP's mail (`mailtbl`, `mailtblp`), TOPPAGE's message board (`bbsmsg`, `bbsmsgP`), the menus' text (`menumsg`), the party members' chat (`spcchat`), the town players' speech bubbles (`rtownnpc`'s chat tables), and GCMN's parameter tables: items, equipment, skills, enemies, bosses, town characters, and field objects (`itemtbl`, `equiptbl`, `skilltbl`, `enemytbl`, `bosstbl`, `npctbl`, `gimtbl`)) |
+| executable text | `TEXT/<unit>.json`: message tables decoded to UTF-8 (so far `strmsg`, the cutscene subtitles, `evmsg`, the event dialogue, GCMN's `msgtbl`, field, shop, and character messages, DESKTOP's mail (`mailtbl`, `mailtblp`), TOPPAGE's message board (`bbsmsg`, `bbsmsgP`), the menus' text (`menumsg`), the party members' chat (`spcchat`), the town players' speech bubbles (`rtownnpc`'s chat tables), and GCMN's parameter tables: items, equipment, skills, enemies, bosses, town characters, and field objects (`itemtbl`, `equiptbl`, `skilltbl`, `enemytbl`, `bosstbl`, `npctbl`, `gimtbl`), DESKTOP's staff roll (`srdata`), and the loading screen's town names (`loaddisp`)) |
 | `SNDDATA.BIN`, `PSS`, `MODULES`, `ICON.BIN`, `OUTSIDE.BIN` | copied unchanged |
 
 The pipeline lives in `tools/assets/`:
@@ -218,6 +218,23 @@ With skill names and descriptions case-swapped and written into RAM from the fre
 savestate, the Skills menu listed "tIGER cLAWS" ("sPIN LIKE A TOP AND SLASH AT HIGH SPEED.").
 A name pooled with a model or file name must change with it, or the pool splits and the
 rodata grows.
+
+`srdata` is the staff roll: each page's lines (`g_srData*`: `"x"`, `"y"`, `"str"`) and
+the pages (`g_srDataGrp`: `"data"`, the page's line table by name, `"dataNum"`, and
+`"bgName"`, its background texture). The DWARF also names `g_srDataTop` and
+`g_srDataHomePage`, but they did not survive the link: the first and last pages point
+at null, and their lines are not in the game. `loaddisp` is a string unit like
+`rtownnpc`: each town's title, name, and server letter, and the server letters, static
+in `loaddisp.cpp`. With the titles and names case-swapped, a full boot to The World's
+login showed "aQUA cAPITAL" and "mAC aNU" on the loading screen.
+
+Text that stays in assembly for now: `book`'s strings (its small data is in the main
+image, and its code's literals follow the data's in its rodata), `world_man`'s area
+words (its strings are still `INCLUDE_RODATA` pieces among the code's), the desktop's
+name-entry messages in `namemsg.h` (each including unit keeps its own copy, and the
+screens that show them are still assembly), and strings written in code, such as
+`sdmng`'s memory card messages. They can move to the pipeline as their units are
+decompiled.
 
 With names and descriptions case-swapped and written into RAM from the free-roam
 savestate, the Items menu listed "hEALTH dRINK" ("rESTORE 150 hp.") and Equipment showed
