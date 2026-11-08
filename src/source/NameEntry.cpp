@@ -1516,19 +1516,18 @@ int NameEntry_Control::CheckName(char (*TmpName)[20], int NameAct)
     return 0;
 }
 
-#ifdef NON_MATCHING
 void NameEntry_Control::SetBufBlock()
 {
     switch (m_MainAct) {
     case 3:
-        m_NO = m_CurPos.Y + (m_CurPos.X / 5) * 6;
+        m_NO = m_CurPos.Y + (m_CurPos.X / 5) * 5 + (m_CurPos.X / 5);
         m_Blockbuf[0] = HiraBlock[m_NO];
         if (m_CurAct == 0) {
             CutInBlock(m_Blockbuf[0], m_CurPos.X % 5);
         }
         break;
     case 5:
-        m_NO = m_CurPos.Y + (m_CurPos.X / 5) * 6;
+        m_NO = m_CurPos.Y + (m_CurPos.X / 5) * 5 + (m_CurPos.X / 5);
         m_Blockbuf[0] = KanaBlock[m_NO];
         if (m_CurAct == 0) {
             CutInBlock(m_Blockbuf[0], m_CurPos.X % 5);
@@ -1566,9 +1565,6 @@ void NameEntry_Control::SetBufBlock()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/NameEntry", SetBufBlock__17NameEntry_ControlFv);
-#endif
 
 void NameEntry_Control::CutInBlock(char* cblk, int point)
 {
