@@ -224,7 +224,73 @@ inline void SetCoordPos(ccCoord* c, float* pos)
     c->matCalcSW = 1;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", hsv2rgb__FUi);
+// Converts a packed 8-bit HSV colour (V low, H high) to packed RGB.
+unsigned int hsv2rgb(unsigned int col)
+{
+    int ivec[4];
+    float fvec[4];
+    float p1;
+    float p2;
+    float p3;
+    float h;
+    float s;
+    float v;
+    unsigned int dcol;
+    float f;
+    float i;
+
+    ivec[0] = col & 0xFF;
+    ivec[1] = (col >> 8) & 0xFF;
+    ivec[2] = (col >> 16) & 0xFF;
+    ivec[3] = 0;
+    sceVu0ITOF0Vector(fvec, ivec);
+    sceVu0ScaleVector(fvec, fvec, 1.0f / 255.0f);
+    h = fvec[2];
+    s = fvec[1];
+    v = fvec[0];
+    h *= 6.0f;
+    f = modff(h, &i);
+    p1 = v * (1.0f - s);
+    p2 = v * (1.0f - s * f);
+    p3 = v * (1.0f - s * (1.0f - f));
+    switch ((int)i) {
+    case 0:
+        fvec[0] = v;
+        fvec[1] = p3;
+        fvec[2] = p1;
+        break;
+    case 1:
+        fvec[0] = p2;
+        fvec[1] = v;
+        fvec[2] = p1;
+        break;
+    case 2:
+        fvec[0] = p1;
+        fvec[1] = v;
+        fvec[2] = p3;
+        break;
+    case 3:
+        fvec[0] = p1;
+        fvec[1] = p2;
+        fvec[2] = v;
+        break;
+    case 4:
+        fvec[0] = p3;
+        fvec[1] = p1;
+        fvec[2] = v;
+        break;
+    case 5:
+        fvec[0] = v;
+        fvec[1] = p1;
+        fvec[2] = p2;
+        break;
+    }
+    sceVu0ScaleVector(fvec, fvec, 255.0f);
+    sceVu0FTOI0Vector(ivec, fvec);
+    dcol = ivec[0] | ivec[1] << 8 | ivec[2] << 16;
+    return dcol;
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ccFractionalRgba__FUiUif);
 // Scales an HSV colour's saturation by 1.4 - rate and its alpha by alpha.
 unsigned int ccFractionalHsv(unsigned int hsv, float rate, float alpha)
@@ -606,7 +672,47 @@ void ccEnemyEffDust(float* lpos, int num, float scale, int life, int ptcl)
     ccSys->spadAdrs = (unsigned int)s;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ccEnemyEffDustRing__FPfffiii);
+void ccEnemyEffDustRing(float* lpos, float scale, float radius, int div, int life, int ptcl)
+{
+    class S {
+    public:
+        float pos[4];
+        float vec[4];
+        float mat[4][4];
+    };
+    S* s;
+    float lrad;
+    int i;
+
+    if (div < 4) {
+        ccEnemyEffDust(lpos, div, scale, life, ptcl);
+        return;
+    }
+    s = (S*)ccSpadAlloc(sizeof(S));
+    lrad = ccRandF(3.1415927f);
+    for (i = 0; i < div; i++) {
+        sceVu0UnitMatrix(s->mat);
+        sceVu0RotMatrixZ(s->mat, s->mat, lrad);
+        ZERO_VECTOR(s->pos);
+        s->pos[0] = radius;
+        sceVu0ApplyMatrix(s->pos, s->mat, s->pos);
+        s->pos[0] += lpos[0];
+        s->pos[1] += lpos[1];
+        s->pos[2] += lpos[2];
+        s->pos[3] = 1.0f;
+        ZERO_VECTOR(s->vec);
+        s->vec[0] = scale;
+        sceVu0ApplyMatrix(s->vec, s->mat, s->vec);
+        s->vec[2] += scale / 4.0f;
+        effSmoke(s->pos, s->vec, scale, life, ptcl, 0x200, 0x20);
+        lrad += 6.2831855f / div;
+        if (lrad > 3.1415927f) {
+            lrad -= 6.2831855f;
+        }
+    }
+    ccSys->spadAdrs = (unsigned int)s;
+}
+
 void ccEnemyEffDustRing(ccChar* chr, float* opos, float scale, float radius, int div, int life, int ptcl)
 {
     class S {
