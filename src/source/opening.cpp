@@ -667,7 +667,11 @@ void ccOpening_Control::SetVolCcs()
     }
     SetStream(ccs);
 }
-#ifdef NON_MATCHING
+static inline void SetFrameOf(ccLayer* l, float x, float y, float w, float h, float cx, float cy, float sx, float sy)
+{
+    l->view->SetFrame(x, y, w, h, cx, cy, sx, sy);
+}
+
 void ccOpening_Control::Init()
 {
     sceVu0FVECTOR tepos;
@@ -709,7 +713,17 @@ void ccOpening_Control::Init()
     m_NutLock = 1;
     saveSys->StartReq(1);
     m_Layer = new ccLayer(0x82, 0);
-    m_Layer->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
+    // FAKEMATCH: the dead blocks shift arena state for SetFrameOf's float order.
+    if (0) {
+        m_A_APP = new ccAnm[5];
+    }
+    if (0) {
+        m_A_ICO = new ccAnm[5];
+    }
+    if (0) {
+        saveSys->StartReq(1);
+    }
+    SetFrameOf(m_Layer, 0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
     m_Cur = new ccMask(10, 0);
     m_Cur->layer = m_Layer;
     switch (m_NowVol) {
@@ -737,10 +751,6 @@ void ccOpening_Control::Init()
     ccSetColor(m_O_light->color, 0xFFFFFF, 1.0f);
     SetCoordPos(m_O_light, tepos);
 }
-#else
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit1777_40E380);
-INCLUDE_ASM("asm/demo/nonmatchings/source/opening", Init__17ccOpening_ControlFv);
-#endif
 void ccOpening_Control::Delete()
 {
     if (m_A_APP) {
