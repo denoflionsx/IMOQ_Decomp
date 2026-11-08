@@ -151,6 +151,15 @@ inline int IsBossEffValid(ccIBossEff* eff)
 ccIBossEff* ccGetBossEffAdrs(int id);
 int ccBossEffDeadCreate(float* pos, float* dirc, int n);
 
+inline void OpenDrainMenu(ccMenuCtrl* m, int n)
+{
+    m->streamNum = 72;
+    m->streamFlag = 1 << n;
+    m->openReqNum = 0x104A;
+    m->mode = 0;
+    m->firstTime = 1;
+}
+
 static char* Boss05AnmTbl[25] = {
     0, 0, 0, "ANM_ex51act1", 0, 0, 0, 0, 0, 0, 0, 0, "ANM_ex5xnut", "ANM_ex5xact", "ANM_ex5xdea0", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
@@ -476,7 +485,35 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss05", lit1672_5EC240);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkMagic__8ccBoss05Fv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkDataDrainAtk__8ccBoss05Fv);
+void ccBoss05::OnThinkDataDrainAtk()
+{
+    switch (actProccess) {
+    case 0:
+        targetChar = SelectTarget(0, 999999.0f);
+        if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+            ExecPattern(2, -1, 0, 0);
+            break;
+        }
+        CalcTargetInfo();
+        LockPlayer(0);
+        m_brotherP->EraseCmndTarget();
+        m_brotherM->EraseCmndTarget();
+        OpenDrainMenu(ccMenu, ccPartyManager.CheckMemberID(targetChar->base->id));
+        actProccess++;
+        break;
+    case 1:
+        if (ccMenu->CheckMenuType() == -1) {
+            if (ccCheckTarget(targetChar)) {
+                targetChar->EntryAffect(this, 13, 0, 0, 0);
+            }
+            UnlockPlayer();
+            m_brotherP->EntryCmndTarget();
+            m_brotherM->EntryCmndTarget();
+            ChangeNextPattern();
+        }
+        break;
+    }
+}
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkDashCenter__8ccBoss05Fv);
 
