@@ -98,7 +98,7 @@ segments:
   - [0x18e20, c, sdk/_defStopDMA]
   - [0x18e40, asm, sdk/setD3_CHCR]
   - [0x191b0, asm, sdk/setD4_CHCR]
-  - [0x19480, asm, sdk/RFU000_FullReset]
+  - [0x19480, hasm, sdk/RFU000_FullReset]
   - [0x19d20, asm, sdk/sceResetttyinit]
   - [0x1a0f0, c, sdk/_sceSDC]
   - [0x1a370, asm, sdk/QueryIntrContext]
