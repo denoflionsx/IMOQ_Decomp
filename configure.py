@@ -18,7 +18,7 @@ from splat.scripts import split
 from splat.util import symbols
 from tools.buildtools.elf_patcher import CROSS, read_elf, read_symbol_names, restore_names, symbols as elf_symbols
 from tools.buildtools.mwcc import source_lines
-from tools.setup import GCC, GCC_CPP, COMPILER, LINKER
+from tools.setup import COMPILER, GCC_TOOLCHAINS, LINKER
 
 TARGETS = {
     'main': 'SLUS_202.67', 'gcmn': 'GCMN.PRG', 'demo': 'DEMO.PRG',
@@ -36,7 +36,9 @@ GCC_FLAGS = {
     'sdk/atan2f': '-O2 -G0', 'sdk/fmod': '-O2 -G0',
     'sdk/fmodf': '-O2 -G0', 'sdk/sceGifPkReserve': '-O2 -G0',
     'sdk/sqrt': '-O2 -G0', 'sdk/sqrtf': '-O2 -G0',
+    'sdk/_defStopDMA': '-O2 -G0',
 }
+GCC_VERSIONS = {'sdk/_defStopDMA': '2.9'}
 FILE_FLAGS = {
     'source/mwUtils_PS2': '-O2', 'system/main': '-O2',
     'source/MediaTbl': '-O2', 'source/NameCodeTbl': '-O2',
@@ -331,7 +333,9 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units, nonm
                 raise ValueError(f'{unit}: EE GCC currently requires a complete C unit')
             rule = 'ee_gcc'
             variables['flags'] = GCC_FLAGS[unit]
-            dependencies += [GCC, GCC_CPP, 'tools/buildtools/ee_gcc.py']
+            profile = GCC_TOOLCHAINS[GCC_VERSIONS.get(unit, '2.96')]
+            variables.update(gcc=profile['compiler'], gcc_cpp=profile['cpp'])
+            dependencies += [profile['compiler'], profile['cpp'], 'tools/buildtools/ee_gcc.py']
         ninja.build(obj, rule, str(src), implicit=dependencies, implicit_outputs=[raw] + outputs, variables=variables)
         if unit in linked or report['name'] in nonmatching:
             report['base_path'] = obj
@@ -494,7 +498,7 @@ def configure(noclean, objdiff, nonmatching=()):
         compile_command = (f'$python -m tools.buildtools.mwcc --compiler {COMPILER} --wibo {WIBO} '
                            f'$context $assembly $names --source $in --output $out --raw $raw -- {BASE_FLAGS} $flags $link_command')
         ninja.rule('mwcc', compile_command, description='MWCC $in', depfile='$out.d', deps='gcc')
-        gcc_command = (f'$python -m tools.buildtools.ee_gcc --compiler {GCC} --cpp {GCC_CPP} '
+        gcc_command = ('$python -m tools.buildtools.ee_gcc --compiler $gcc --cpp $gcc_cpp '
                        '--source $in --output $out --raw $raw -- $flags $link_command')
         ninja.rule('ee_gcc', gcc_command, description='EE GCC $in', depfile='$out.d', deps='gcc')
         ninja.rule('mwld', f'$python -m tools.buildtools.mwld --linker {LINKER} --wibo {WIBO} '

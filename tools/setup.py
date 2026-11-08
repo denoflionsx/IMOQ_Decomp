@@ -10,12 +10,26 @@ REFERENCE = 'https://raw.githubusercontent.com/parappadev/parappa2/45694de3b6ed8
 COMPILER = 'tools/toolchain/mwcps2-3.0.1-020123/mwccps2.exe'
 COMPILER_URL = 'https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0.1-020123.tar.gz'
 COMPILER_HASH = '488675890770ef9940a0db12ae2181e729bad55bccd8991e0d370754e4a021b8'
-GCC_ROOT = 'tools/toolchain/ee-gcc2.96'
-GCC = GCC_ROOT + '/lib/gcc-lib/ee/2.96-ee-001003-1/cc1'
-GCC_CPP = GCC_ROOT + '/lib/gcc-lib/ee/2.96-ee-001003-1/cpp0'
-GCC_URL = 'https://github.com/decompme/compilers/releases/download/compilers/ee-gcc2.96.tar.xz'
-GCC_HASH = '59ec92b3f9f3513e0633331af304733e3094de30884e662a8cb584a51c1c42b5'
-GCC_CPP_HASH = 'f6f6b598f39649edfe171d6da8c7f91d07f2b87c2aeeffffbc5f566bfb1a39a9'
+GCC_TOOLCHAINS = {
+    '2.96': {
+        'root': 'tools/toolchain/ee-gcc2.96',
+        'compiler': 'tools/toolchain/ee-gcc2.96/lib/gcc-lib/ee/2.96-ee-001003-1/cc1',
+        'cpp': 'tools/toolchain/ee-gcc2.96/lib/gcc-lib/ee/2.96-ee-001003-1/cpp0',
+        'url': 'https://github.com/decompme/compilers/releases/download/compilers/ee-gcc2.96.tar.xz',
+        'archive_hash': '0590d2ca9da8f5903889d66761220d14b47a8d14ba987ca53db84a1650a1fd0a',
+        'compiler_hash': '59ec92b3f9f3513e0633331af304733e3094de30884e662a8cb584a51c1c42b5',
+        'cpp_hash': 'f6f6b598f39649edfe171d6da8c7f91d07f2b87c2aeeffffbc5f566bfb1a39a9',
+    },
+    '2.9': {
+        'root': 'tools/toolchain/ee-gcc2.9-991111a',
+        'compiler': 'tools/toolchain/ee-gcc2.9-991111a/lib/gcc-lib/ee/2.9-ee-991111-01/cc1',
+        'cpp': 'tools/toolchain/ee-gcc2.9-991111a/lib/gcc-lib/ee/2.9-ee-991111-01/cpp',
+        'url': 'https://github.com/decompme/compilers/releases/download/compilers/ee-gcc2.9-991111a.tar.xz',
+        'archive_hash': 'f07d1f38afa847197fb816237dbce64e79b2d37b738cb93fa4df3ac7aa1d16f3',
+        'compiler_hash': '9c86999a19f906edc86a05ed6c5ae5efcb49977d3deee8ca11a8022571d424a6',
+        'cpp_hash': 'b8aea7e60c9aaedc688e1eb27724ed01a7419cc931a287ba157dfd4b037781fa',
+    },
+}
 LINKER = 'tools/toolchain/mwldps2-2.4-001213/mwldps2.exe'
 LINKER_URL = 'https://github.com/decompme/compilers/releases/download/compilers/mwcps2-2.4-001213.tar.gz'
 LINKER_HASH = '9d161412e67bb96d3b0c6f75b89eb9ebc2b7601215cbd2565c6cb814c40e2737'
@@ -84,14 +98,15 @@ def main():
                 extract_changed(archive, path.parent)
             if not file_matches(path, expected):
                 raise ValueError(f'{label} executable checksum mismatch')
-    gcc_tools = ((GCC, GCC_HASH), (GCC_CPP, GCC_CPP_HASH))
-    if not all(file_matches(Path(path), expected) for path, expected in gcc_tools):
-        print('Downloading EE GCC 2.96-ee-001003-1...')
-        data = download(GCC_URL, '0590d2ca9da8f5903889d66761220d14b47a8d14ba987ca53db84a1650a1fd0a')
-        with tarfile.open(fileobj=io.BytesIO(data), mode='r:xz') as archive:
-            extract_changed(archive, GCC_ROOT)
+    for version, profile in GCC_TOOLCHAINS.items():
+        gcc_tools = ((profile['compiler'], profile['compiler_hash']), (profile['cpp'], profile['cpp_hash']))
         if not all(file_matches(Path(path), expected) for path, expected in gcc_tools):
-            raise ValueError('EE GCC executable checksum mismatch')
+            print(f'Downloading EE GCC {version}...')
+            data = download(profile['url'], profile['archive_hash'])
+            with tarfile.open(fileobj=io.BytesIO(data), mode='r:*') as archive:
+                extract_changed(archive, profile['root'])
+            if not all(file_matches(Path(path), expected) for path, expected in gcc_tools):
+                raise ValueError(f'EE GCC {version} executable checksum mismatch')
     for name, url, expected in FILES:
         path = Path(name)
         if not file_matches(path, expected):

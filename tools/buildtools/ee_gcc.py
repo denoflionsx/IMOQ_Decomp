@@ -5,7 +5,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from tools.setup import GCC_HASH, GCC_CPP_HASH, file_matches
+from tools.setup import GCC_TOOLCHAINS, file_matches
 from .elf_patcher import CROSS
 
 
@@ -18,9 +18,12 @@ def main():
     parser.add_argument('--raw', required=True, type=Path)
     parser.add_argument('flags', nargs=argparse.REMAINDER)
     args = parser.parse_args()
-    for path, expected in ((args.compiler, GCC_HASH), (args.cpp, GCC_CPP_HASH)):
+    profile = next((p for p in GCC_TOOLCHAINS.values() if p['compiler'] == args.compiler and p['cpp'] == args.cpp), None)
+    if profile is None:
+        parser.exit(1, 'Unknown EE GCC compiler/preprocessor pair\n')
+    for path, expected in ((args.compiler, profile['compiler_hash']), (args.cpp, profile['cpp_hash'])):
         if not file_matches(Path(path), expected):
-            parser.exit(1, 'EE GCC 2.96-ee-001003-1 checksum mismatch; run tools/setup.py\n')
+            parser.exit(1, 'EE GCC checksum mismatch; run tools/setup.py\n')
     flags = args.flags[1:] if args.flags[:1] == ['--'] else args.flags
     for output in (args.output, args.raw):
         output.parent.mkdir(parents=True, exist_ok=True)
