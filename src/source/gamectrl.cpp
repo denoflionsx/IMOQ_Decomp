@@ -1,7 +1,10 @@
 #include "include_asm.h"
+#include "math.h"
 #include "string.h"
 #include "source/common.h"
 #include "source/gamectrl.h"
+#include "source/party.h"
+#include "source/player.h"
 #include "source/uprollstr.h"
 #include "system/system.h"
 #include "system/syslayer.h"
@@ -32,6 +35,7 @@ extern ccChar* cmndEneRoot;
 extern ccChar* cmndEneLast;
 extern ccChar* cmndObjRoot;
 extern ccChar* cmndObjLast;
+extern ccChar* cmndSortRoot;
 extern ccChar* cmndTarget;
 extern ccChar* cmndTargetPrev;
 extern ccRecoveryReq recoveryReq[16];
@@ -42,7 +46,83 @@ static int Int2StrFF(char* str, int r, int k);
 int ccCalcTagPos(float (&pos)[4], int (&hv)[4], float* ofs);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccThGameCtrl__FP6ccTscb);
+#ifdef NON_MATCHING
+// Matches the compiler-only object; the linked build branches past the loop-alignment NOP
+// while ccThGameCtrl is still an assembly placeholder.
+// Records a character's distance and direction from the leader. The name is ours.
+inline void SetCmndDist(ccChar* c, float dist, float dirc)
+{
+    c->cmndDist = dist;
+    c->cmndDirc = dirc;
+}
+
+// Inserts each character within range into the distance-sorted list from the leader.
+static void ccSortCmnd(ccChar* cmnd)
+{
+    class S {
+    public:
+        float dist;
+        float dirc;
+        sceVu0FVECTOR vec;
+        sceVu0FVECTOR plpos;
+    };
+    S* s;
+    ccPlayer* pl;
+    ccChar* cmnds;
+    ccChar* cmndn;
+
+    pl = (ccPlayer*)ccPartyManager.memberChar[0];
+    if (pl) {
+        s = (S*)ccSys->spadAdrs;
+        ccSys->spadAdrs += sizeof(S);
+        sceVu0CopyVector(s->plpos, pl->posP);
+        for (; cmnd; cmnd = cmnd->cmndLink) {
+            if (cmnd == pl) {
+                continue;
+            }
+            sceVu0CopyVector(s->vec, cmnd->posP);
+            s->vec[0] -= s->plpos[0];
+            s->vec[1] -= s->plpos[1];
+            s->vec[2] = 0.0f;
+            s->vec[3] = 1.0f;
+            s->dist = sqrtf(sceVu0InnerProduct(s->vec, s->vec));
+            s->dirc = atan2f(s->vec[1], s->vec[0]);
+            SetCmndDist(cmnd, s->dist, s->dirc);
+            if (s->dist <= 3000.0f) {
+                if (!cmndSortRoot) {
+                    cmndSortRoot = cmnd;
+                    cmnd->cmndSort = 0;
+                }
+                else if (cmndSortRoot->cmndDist > s->dist) {
+                    cmnd->cmndSort = cmndSortRoot;
+                    cmndSortRoot = cmnd;
+                }
+                else {
+                    cmnds = cmndSortRoot;
+                    while (1) {
+                        cmndn = cmnds->cmndSort;
+                        if (!cmndn) {
+                            cmnds->cmndSort = cmnd;
+                            cmnd->cmndSort = 0;
+                            break;
+                        }
+                        if (cmndn->cmndDist > s->dist) {
+                            cmnds->cmndSort = cmnd;
+                            cmnd->cmndSort = cmndn;
+                            break;
+                        }
+                        cmnds = cmndn;
+                    }
+                }
+            }
+        }
+        ccSys->spadAdrs = (unsigned int)s;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccSortCmnd__FP6ccChar);
+#endif
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccSelectTarget__Fi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccCheckTargetRange__FP6ccChar);
 // Appends cmnd to the command list for its character type.
@@ -83,7 +163,84 @@ void ccEntryCmnd(ccChar* cmnd)
     }
 }
 
+#ifdef NON_MATCHING
+// Retail keeps the list cursor in $v1 and the loaded link in $a0; these are swapped here.
+void ccDeleteCmnd(ccChar* cmnd)
+{
+    int ct;
+    ccChar* cmndt;
+
+    if (ccCheckTarget(cmnd)) {
+        ct = cmnd->base->type;
+        if (ct & 7) {
+            cmndt = cmndPcRoot;
+            if (cmndt == cmnd) {
+                if (!(cmndPcRoot = cmnd->cmndLink)) {
+                    cmndPcRoot = 0;
+                    cmndPcLast = 0;
+                }
+            }
+            else {
+                for (; cmndt; cmndt = cmndt->cmndLink) {
+                    if (cmndt->cmndLink == cmnd) {
+                        cmndt->cmndLink = cmnd->cmndLink;
+                        if (!cmndt->cmndLink) {
+                            cmndPcLast = cmndt;
+                        }
+                        break;
+                    }
+                }
+            }
+        }
+        else if (ct & 0xE0) {
+            cmndt = cmndEneRoot;
+            if (cmndt == cmnd) {
+                if (!(cmndEneRoot = cmnd->cmndLink)) {
+                    cmndEneRoot = 0;
+                    cmndEneLast = 0;
+                }
+            }
+            else {
+                for (; cmndt; cmndt = cmndt->cmndLink) {
+                    if (cmndt->cmndLink == cmnd) {
+                        cmndt->cmndLink = cmnd->cmndLink;
+                        if (!cmndt->cmndLink) {
+                            cmndEneLast = cmndt;
+                        }
+                        break;
+                    }
+                }
+            }
+        }
+        else {
+            cmndt = cmndObjRoot;
+            if (cmndt == cmnd) {
+                if (!(cmndObjRoot = cmnd->cmndLink)) {
+                    cmndObjRoot = 0;
+                    cmndObjLast = 0;
+                }
+            }
+            else {
+                for (; cmndt; cmndt = cmndt->cmndLink) {
+                    if (cmndt->cmndLink == cmnd) {
+                        cmndt->cmndLink = cmnd->cmndLink;
+                        if (!cmndt->cmndLink) {
+                            cmndObjLast = cmndt;
+                        }
+                        break;
+                    }
+                }
+            }
+        }
+        if (cmnd == cmndTarget) {
+            ccChangeCmndTarget(0);
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccDeleteCmnd__FP6ccChar);
+#endif
+
 void ccChangeCmndTarget(ccChar* cmnd)
 {
     if (cmnd != cmndTarget) {
