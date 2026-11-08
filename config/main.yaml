@@ -231,7 +231,7 @@ segments:
   - [0x33b58, asm, sdk/_init_signal_r]
   - [0x33e40, c, sdk/_kill_r]
   - [0x33eb8, c, sdk/_sprintf_r]
-  - [0x33fd0, asm, sdk/__sread]
+  - [0x33fd0, c, sdk/__sread]
   - [0x34140, asm, sdk/strcat]
   - [0x34270, asm, sdk/strchr]
   - [0x34400, asm, sdk/strcmp]
