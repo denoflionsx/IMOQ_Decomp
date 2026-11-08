@@ -205,7 +205,7 @@ segments:
   - [0x30a20, c, sdk/__errno]
   - [0x30a30, asm, sdk/fflush]
   - [0x30b48, asm, sdk/std]
-  - [0x30de8, asm, sdk/fprintf]
+  - [0x30de8, c, sdk/fprintf]
   - [0x30e40, asm, sdk/_free_r]
   - [0x312a8, asm, sdk/_fstat_r]
   - [0x31308, asm, sdk/__sfvwrite]
