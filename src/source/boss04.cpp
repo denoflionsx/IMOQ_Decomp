@@ -221,6 +221,7 @@ public:
     void OnThinkDead();
     void OnThinkSkill();
     void OnThinkMagic();
+    void ChangePatternTbl(int* tbl, int mode);
 }; /* size 0x29580 */
 typedef char check_size_ccBoss04[sizeof(ccBoss04) == 0x29580 ? 1 : -1];
 
@@ -254,6 +255,23 @@ static int boss04SuperActTbl[50] = { 2, 60, 16, 3, 17, 2, 30, 10, 0, 2, 90, 6, 1
 
 static int boss04EpitaphActTbl[31] = { 2, 60, 6, 1000, 3, 18, 2, 90, 4, 1, 3, 3, 10, 0, 2, 90, 17, 3, 18, 2, 90, 1, 3, 17, 3, 11, 151, 2, 60, 3, -1 };
 
+// Switches to pattern table tbl and starts it, unless a prediction is reserved. The name is ours.
+// Retail DWARF has no caller-side table local; the copy keeps tbl in a saved register.
+inline void ccBoss04::ChangePatternTbl(int* tbl, int mode)
+{
+    int* t;
+
+    t = tbl;
+    SetPatternTbl(t);
+    m_patMode = mode;
+    if (!CheckEpitaph() && m_reservePred) {
+        ExecPattern(15, 0, 0, 0);
+    }
+    else {
+        m_reservePred = 0;
+        patIndex = ExecPatternIndex(t, 0);
+    }
+}
 
 // Shows prediction text id in front of the camera and plays its voice. The name is ours.
 #ifdef NON_MATCHING
@@ -329,8 +347,6 @@ void ccThBoss04(ccTscb* tscb)
 // The inlined layer SetFrame call loads its float arguments in a different order.
 ccBoss04::ccBoss04()
 {
-    int* tbl;
-
     m_eai.color = -1;
     m_eai.colorAlpha = 0.0f;
     m_eai.colorSpd = 0.0f;
@@ -393,27 +409,18 @@ ccBoss04::ccBoss04()
     InitBossCamera(200.0f, 1500.0f);
     InitAfterImage(anm, 32);
     {
-        ENTRYAFTERIMAGE_T* e = &m_eai;
+        ENTRYAFTERIMAGE_T* t = &m_eai;
 
-        e->maxFrame = 20.0f;
-        e->color = -1;
-        e->colorAlpha = 100.0f;
-        e->colorSpd = 0.0f;
-        e->transparency = 1.0f;
-        e->transSpd = -0.05f;
+        t->maxFrame = 20.0f;
+        t->color = -1;
+        t->colorAlpha = 100.0f;
+        t->colorSpd = 0.0f;
+        t->transparency = 1.0f;
+        t->transSpd = -0.05f;
     }
     bossBlur->Enable();
     SetBlurFunc(bossBlur, ccBoss03BlurParamCB);
-    tbl = boss04NormalActTbl;
-    SetPatternTbl(tbl);
-    m_patMode = 0;
-    if (!CheckEpitaph() && m_reservePred) {
-        ExecPattern(15, 0, 0, 0);
-    }
-    else {
-        m_reservePred = 0;
-        patIndex = ExecPatternIndex(tbl, 0);
-    }
+    ChangePatternTbl(boss04NormalActTbl, 0);
 }
 #else
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1150_6AB1E0);
@@ -428,8 +435,6 @@ ccBoss04::~ccBoss04()
 
 void ccBoss04::Affect()
 {
-    int* tbl;
-
     if (affectType == 21 || (actForbid != 2 && !lockPlayer)) {
         ccBoss::Affect();
         switch (affectType) {
@@ -441,16 +446,7 @@ void ccBoss04::Affect()
             if (m_patMode || GetPP() < GetMaxPP() >> 1) {
                 break;
             }
-            tbl = boss04SuperActTbl;
-            SetPatternTbl(tbl);
-            m_patMode = 1;
-            if (!CheckEpitaph() && m_reservePred) {
-                ExecPattern(15, 0, 0, 0);
-            }
-            else {
-                m_reservePred = 0;
-                patIndex = ExecPatternIndex(tbl, 0);
-            }
+            ChangePatternTbl(boss04SuperActTbl, 1);
             break;
         }
     }
@@ -729,19 +725,8 @@ void ccBoss04::OnThinkWave()
 
 void ccBoss04::OnThinkDrain()
 {
-    int* tbl;
-
     cheatHP = 0;
-    tbl = boss04EpitaphActTbl;
-    SetPatternTbl(tbl);
-    m_patMode = 2;
-    if (!CheckEpitaph() && m_reservePred) {
-        ExecPattern(15, 0, 0, 0);
-    }
-    else {
-        m_reservePred = 0;
-        patIndex = ExecPatternIndex(tbl, 0);
-    }
+    ChangePatternTbl(boss04EpitaphActTbl, 2);
     ChangeAction(12, 3, 4);
     moveSpd = 0.0f;
 }
