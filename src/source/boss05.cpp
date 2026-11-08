@@ -216,6 +216,7 @@ class ccDamUprStr;
 ccDamUprStr* ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
 void ccHitMarkDisp(ccChar* v, ccChar* p);
 extern int compulsionGameOver;
+void ccEntryCmnd(ccChar* cmnd);
 ccEffect* effSkillStart(ccChar* ch, int id, int p0, int p1);
 void ccItemSkillCompel(ccChar* cp, ccChar* tp, int id, int anm);
 void ccSeOnNote(int code, char note);
@@ -1648,9 +1649,61 @@ ccBoss05Brother::~ccBoss05Brother()
     anm = 0;
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss05", lit2351_6AB3E0);
+// Sets up a brother at boss-local offset; id 1 uses the minus brother's animations.
+void ccBoss05Brother::Init(ccBoss05* _master, float* offset, int id)
+{
+    ENTRYAFTERIMAGE_T* t;
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", Init__15ccBoss05BrotherFP8ccBoss05Pfi);
+    SetMaster(_master, id);
+    if (!id) {
+        SetBaseParam(ccGetBossParam(40), &param);
+    }
+    else {
+        SetBaseParam(ccGetBossParam(41), &param);
+    }
+    SetBrotherPos(this, offset);
+    _master->TransPosB2W(pos, offset);
+    if (id & 1) {
+        actAnmTbl = boss05SlaveAnmTbl2;
+    }
+    else {
+        actAnmTbl = boss05SlaveAnmTbl1;
+    }
+    sceVu0CopyVector(bodyHit.pos, pos);
+    bodyHit.radius = base->width;
+    bodyHit.height = base->height;
+    bodyHit.type = base->type;
+    bodyHit.SetHitSW(bodyHitSW);
+    ccsc = ccStream::GetCCSAdrs("x51");
+    clump = 0;
+    anm = new ccAnm;
+    ChangeAction(0, 0, 4);
+    anmw = new ccAnm;
+    anmw->SetAnm((ccAnmChunk*)ccscEff->GetChunkAdrsF("ANM_xx11wave", 0), 0);
+    m_effDead = 0;
+    m_parent = _master;
+    m_fRad = 0.0f;
+    m_bWaveEnd = 0;
+    m_bTransInvOffset = 0;
+    m_moveSpdB = 0.0f;
+    m_moveDircB = 0.0f;
+    m_effDead = 0;
+    m_fRadSpd = 0.087266468f;
+    m_fRadAccel = 0.17453294f;
+    m_bTornadeGenFlag = 0;
+    ZERO_VECTOR(m_moveVectorB);
+    ZERO_VECTOR(m_dircB);
+    ZERO_VECTOR(m_tornadeStartPos);
+    ccEntryCmnd(this);
+    InitAfterImage(anm, 30);
+    t = &m_ai;
+    t->maxFrame = 30.0f;
+    t->color = -1;
+    t->colorAlpha = 50.0f;
+    t->colorSpd = 0.0f;
+    t->transparency = 0.5f;
+    t->transSpd = (t->transparency - 1.0f) / t->maxFrame;
+}
 
 // Moves in the boss-local frame, then converts to world and applies the usual movement.
 void ccBoss05Brother::Move()
