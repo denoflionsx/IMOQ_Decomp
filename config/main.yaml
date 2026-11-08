@@ -83,7 +83,7 @@ segments:
   - [0x103e0, asm, sdk/sceGifPkCnt]
   - [0x10458, asm, sdk/sceGifPkRef]
   - [0x104f0, asm, sdk/sceGifPkEnd]
-  - [0x10568, asm, sdk/sceGifPkReserve]
+  - [0x10568, c, sdk/sceGifPkReserve]
   - [0x10580, asm, sdk/sceGifPkOpenGifTag]
   - [0x10598, asm, sdk/sceGifPkCloseGifTag]
   - [0x10640, asm, sdk/sceGifPkAddGsAD]
