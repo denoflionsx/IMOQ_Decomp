@@ -1440,7 +1440,86 @@ void kyviaCore::SetEnterPos(float* Setpos)
     sceVu0CopyVector(DiscPos, Setpos);
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", SetSpPoint__9kyviaCoreFv);
+// Picks a new spline path: a random target point around DiscPos, then one of three
+// random offset patterns for the middle and end points.
+void kyviaCore::SetSpPoint()
+{
+    float InitPos[4];
+    float NewPos[4];
+    float SetP[4];
+    float InitMat[4][4];
+
+    sceVu0UnitMatrix(InitMat);
+    ZERO_VECTOR(InitPos);
+    ZERO_VECTOR(SetP);
+    InitPos[1] = fabs(ccRandF(350.0f)) + fabs(ccRandF(150.0f));
+    sceVu0ApplyMatrix(InitPos, InitMat, InitPos);
+    sceVu0AddVector(NewPos, InitPos, DiscPos);
+    sceVu0CopyVector(SpVec1, pos);
+    sceVu0CopyVector(SpVec2, NewPos);
+    sceVu0CopyVector(SpVec3, NewPos);
+    sceVu0CopyVector(SpVec4, NewPos);
+    MovePattern = abs(ccRand() % 3);
+    switch (MovePattern) {
+    case 0:
+        SetP[0] = fabs(ccRandF(650.0f));
+        SetP[1] = fabs(ccRandF(100.0f));
+        SetP[2] = fabs(ccRandF(100.0f));
+        sceVu0AddVector(SpVec2, SpVec2, SetP);
+        SetP[0] = -100.0 + fabs(ccRandF(650.0f));
+        SetP[1] = -50.0 + -1.0 * fabs(ccRandF(300.0f));
+        SetP[2] = fabs(ccRandF(100.0f));
+        sceVu0AddVector(SpVec3, SpVec3, SetP);
+        SetP[0] = ccRandF(450.0f);
+        SetP[1] = fabs(ccRandF(100.0f));
+        SetP[2] = fabs(ccRandF(100.0f));
+        sceVu0AddVector(SpVec4, SpVec4, SetP);
+        break;
+    case 1:
+        SetP[0] = ccRandF(650.0f);
+        SetP[1] = -1.0 * fabs(ccRandF(700.0f));
+        SetP[2] = fabs(ccRandF(100.0f));
+        sceVu0AddVector(SpVec2, SpVec2, SetP);
+        SetP[0] = 100.0 + fabs(ccRandF(450.0f));
+        SetP[1] = fabs(ccRandF(100.0f));
+        SetP[2] = fabs(ccRandF(100.0f));
+        sceVu0AddVector(SpVec3, SpVec3, SetP);
+        SetP[0] = -100.0 + fabs(ccRandF(450.0f));
+        SetP[1] = -50.0 + -1.0 * fabs(ccRandF(500.0f));
+        SetP[2] = fabs(ccRandF(100.0f));
+        sceVu0AddVector(SpVec4, SpVec4, SetP);
+        break;
+    case 2:
+        SetP[0] = fabs(ccRandF(600.0f));
+        SetP[1] = -1.0 * fabs(ccRandF(800.0f));
+        SetP[2] = fabs(ccRandF(100.0f));
+        sceVu0AddVector(SpVec2, SpVec2, SetP);
+        SetP[0] = ccRandF(650.0f);
+        SetP[1] = fabs(ccRandF(100.0f));
+        SetP[2] = fabs(ccRandF(100.0f));
+        sceVu0AddVector(SpVec3, SpVec3, SetP);
+        SetP[0] = -100.0 + fabs(ccRandF(650.0f));
+        SetP[1] = -50.0 + -1.0 * fabs(ccRandF(700.0f));
+        SetP[2] = fabs(ccRandF(100.0f));
+        sceVu0AddVector(SpVec4, SpVec4, SetP);
+        break;
+    default:
+        SetP[0] = ccRandF(650.0f);
+        SetP[1] = -1.0 * fabs(ccRandF(500.0f));
+        SetP[2] = fabs(ccRandF(100.0f));
+        sceVu0AddVector(SpVec2, SpVec2, SetP);
+        SetP[0] = ccRandF(650.0f);
+        SetP[1] = 50.0 + fabs(ccRandF(100.0f));
+        SetP[2] = fabs(ccRandF(100.0f));
+        sceVu0AddVector(SpVec3, SpVec3, SetP);
+        SetP[0] = -100.0 + fabs(ccRandF(450.0f));
+        SetP[1] = -50.0 + -1.0 * fabs(ccRandF(600.0f));
+        SetP[2] = fabs(ccRandF(100.0f));
+        sceVu0AddVector(SpVec4, SpVec4, SetP);
+        break;
+    }
+}
+
 void kyviaCore::Slave()
 {
     int i;
