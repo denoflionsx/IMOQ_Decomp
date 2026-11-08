@@ -162,9 +162,19 @@ def split_data_assembly(segment, target):
             if alignment is None:
                 alignment = min(16, symbol.vram & -symbol.vram) if symbol.vram else 1
             path = directory / (symbol.getNameUnquoted() + '.s')
-            write_file(path, f'.section {section}\n.align {alignment.bit_length() - 1}\n' + symbol.disassemble())
+            write_file(path, f'.section {section}\n.align {alignment.bit_length() - 1}\n' + strip_zero_pads(symbol.disassemble()))
     finally:
         spimdisasm.common.GlobalConfig.DATA_STRING_GUESSER_LEVEL = string_guesser
+
+
+# Splat folds zero-filled pad blocks into the preceding small-data literal, but each
+# mwccgap placeholder holds one symbol; compiler alignment recreates the padding.
+ZERO_PAD = re.compile(r'\nnonmatching (D_\w+)\n\n/\* Automatically generated and unreferenced pad \*/\n'
+                      r'dlabel \1\n((?:[^\n]*\.(?:byte|short|word|space) 0x0+\n)+)enddlabel \1\n')
+
+
+def strip_zero_pads(text):
+    return ZERO_PAD.sub('\n', text)
 
 
 def build_target(ninja, target, basename, entries):
