@@ -485,6 +485,11 @@ callee's own loads, which recovers retail's order where a direct expression does
 not: toppage's and opening's `SetActiveView`, roottown's and opening's `DelLight`,
 and opening's coordinate helpers (`GetObjCoord`, `GetWorldPos`, `SetCoordPos`).
 
+An argument that contains an inline call is evaluated before the other arguments,
+including the receiver. Mailer's `ResWindow` computes its last `SetPos` y value before
+loading `resmask`; `BottomRowY(hi, Sety)` reproduces that, while the same arithmetic
+written in place does not, and no float node's `hascall` byte changes it.
+
 In `ccFacePanel::Draw`, assigning each label to the retail `name` local before
 `MakePacketStr()` keeps the string address ahead of the font-pointer load.
 
@@ -559,6 +564,11 @@ shift the call's argument nodes: in the `ccView` constructor each `this->` on a 
 store moves them by -0x10 and `this->SetFrame(...)` by +0x80. Comment text can also
 move them under `-g`, and the compiler-only build can differ from the linked build
 because assembly placeholders change earlier arena use; check both objects.
+
+The deciding node is not always the call's own literal. In the `MailList_control`
+constructor, both `SetFrame` calls follow the `IconScale = 1.0f` node's byte rather
+than their own `1.0f`. Unguarding that constructor also moved later functions to a
+new arena block, so recheck every matched function after it.
 
 A file-scope `static const float` is not interchangeable with its literal. In
 `cameraMain`, `0.25f * (970.0f - d)` evaluates the multiplier first, while
