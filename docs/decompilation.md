@@ -283,6 +283,10 @@ Two alignment adjustments remain explicit:
 
 ## Verified compiler observations
 
+A `__asm__ volatile` statement anywhere in a function stops constant folding
+through inlined helpers. `ccSpadAlloc(sizeof(S))` then emits `li`/`addiu 15`/`and`
+instead of a folded size, as in `ccLandHitCheck` and enesub's `ccSetMat2Rot`.
+
 The POD vector's reference-returning `begin()` is inferred from pointer-vector
 iteration. The pointer wrapper calls that accessor, and the base's `end()` uses
 its accessors, preserving the shared data-pointer address in audio's movie list.
