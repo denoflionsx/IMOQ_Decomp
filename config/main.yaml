@@ -100,7 +100,7 @@ segments:
   - [0x191b0, asm, sdk/setD4_CHCR]
   - [0x19480, asm, sdk/RFU000_FullReset]
   - [0x19d20, asm, sdk/sceResetttyinit]
-  - [0x1a0f0, asm, sdk/_sceSDC]
+  - [0x1a0f0, c, sdk/_sceSDC]
   - [0x1a370, asm, sdk/QueryIntrContext]
   - [0x1a6e0, asm, sdk/topThread]
   - [0x1aa40, c, sdk/sceDeci2Open]

@@ -723,3 +723,11 @@ MWLD 2.4 is not established as the original linker version. `_gp`, overlay heade
 initializer table starts, and the empty exception table are layout-derived. The
 initializer table contents and `linker_data` remain assembly. Keep unknown
 references fatal and check every image byte.
+
+The six `sdk/_sceSDC` cache functions use EE GCC 2.9. Small inline wrappers
+express cache operations, `sync`, and CP0 tag reads; the index loops and
+inclusive physical-address checks remain C. Each 64-byte index visits both
+cache ways. The interrupt-safe entry points preserve the original interrupt
+enable state, while the `i` variants only align the endpoints and tail-call
+the cache loop. Compiler-only objects match all six functions without assembly
+fallbacks.
