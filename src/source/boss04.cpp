@@ -718,7 +718,137 @@ void ccBoss04::OnThinkDrainAtk()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkExecPrediction__8ccBoss04Fv);
+void ccBoss04::OnThinkExecPrediction()
+{
+    float vp[4];
+    float cp[4];
+    float tp[4];
+    float mat[4][4];
+    float op[4];
+    float r;
+    int cnt;
+    int done;
+
+    cnt = actCount++;
+    switch (actProccess) {
+    case 0:
+        if (cnt == 0) {
+            targetChar = SelectTarget(0, 999999.0f);
+            if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+                ExecPattern(2, -1, 0, 0);
+                break;
+            }
+            CalcTargetInfo();
+            EraseCmndTarget();
+            LockPlayer(1);
+            sceVu0CopyVector(vp, targetChar->pos);
+            vp[2] += 200.0f;
+            r = targetDirc;
+            ZERO_VECTOR(op);
+            op[0] = 2000.0f;
+            op[2] = 50.0f;
+            sceVu0UnitMatrix(mat);
+            sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+            sceVu0RotMatrixZ(mat, mat, r);
+            sceVu0ApplyMatrix(op, mat, op);
+            ccTransPosW2P(tp, targetPos);
+            sceVu0AddVector(cp, tp, op);
+            ccTransPosP2W(cp, cp);
+            if (m_predId != 3) {
+                changeCamera(3);
+                cameraSetPos(cp, camID);
+                cameraSetView(vp, camID);
+            }
+            else {
+                bossCam->SetMode(5, 0.0f, 0, 0);
+                bossCam->SetFreeCamPosView(cp, vp);
+            }
+        }
+        else if (cnt == 30) {
+            anm->SetAnm(ccsc, "ANM_ex41act1", 0);
+            actSubCount = 0;
+            actCount = 0;
+            actProccess++;
+        }
+        break;
+    case 1:
+        if (anmStatus) {
+            actProccess++;
+            if (m_predId != 1) {
+                ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
+                m_stageEffId = BeginStageEffect(0x64000000, 15, 15, 0x7FFF);
+            }
+            actSubProccess = 0;
+            actSubCount = 0;
+            ZERO_VECTOR(m_predInfo.camPos);
+            ZERO_VECTOR(m_predInfo.camView);
+            m_predInfo.quakeSW = 0;
+            m_predInfo.quakeOffset = 0.0f;
+            m_predInfo.transparency = 1.0f;
+            m_predInfo.actCount = 0;
+            m_predInfo.revLayer = 0;
+            m_predInfo.transparency = 1.0f;
+        }
+        else {
+            switch (actSubCount++) {
+            case 0:
+                ccSeOn(0xE9);
+                break;
+            case 45:
+                ccSeOn(0xC4);
+                break;
+            case 70:
+                ccSeOnNote(0xC4, 0x41);
+                break;
+            }
+        }
+        break;
+    case 2:
+        done = 0;
+        switch (m_predId) {
+        case 0:
+            done = OnMeteoSworm();
+            break;
+        case 1:
+            done = OnIceBreak();
+            break;
+        case 2:
+            done = OnThunderStorm();
+            break;
+        case 3:
+            done = OnGroundQuake();
+            break;
+        }
+        if (done) {
+            actProccess++;
+            if (m_stageEffId >= 0) {
+                EndStageEffect(m_stageEffId, 0x64000000, 15);
+            }
+            m_stageEffId = -1;
+        }
+        break;
+    case 3:
+        r = m_predInfo.transparency;
+        r += 0.06666667f;
+        if (r >= 1.0f) {
+            r = 1.0f;
+            if (m_predId != 3) {
+                changeCamera(2);
+            }
+            else {
+                bossCam->SetMode(6, 0.0f, 0, 0);
+            }
+            ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
+            UnlockPlayer();
+            EntryCmndTarget();
+            ChangeNextPattern();
+        }
+        setTransparency = transparency = r;
+        m_predInfo.transparency = r;
+        break;
+    }
+}
+
 int ccBoss04::OnMeteoSworm()
 {
     float cp[4];
