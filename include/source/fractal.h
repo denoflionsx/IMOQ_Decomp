@@ -30,6 +30,59 @@ public:
     /* 0x10 */ int size;
     /* 0x14 */ int end;
 
+    NSPLINE()
+    {
+        end = 0;
+        path = 0;
+        size = 100;
+        keyNum = 4;
+        nowFrame = 0;
+        nowKey = 0;
+    }
+    ~NSPLINE()
+    {
+        if (path) {
+            delete[] path;
+        }
+    }
+    void SetKey(int index, float value)
+    {
+        if (index < keyNum) {
+            if (!path) {
+                path = new tagNSPLINEDATA[keyNum];
+            }
+            path[index].val = value;
+        }
+    }
+    void SetKeyNum(int num)
+    {
+        keyNum = num;
+    }
+    void SetSize(int length)
+    {
+        size = length;
+    }
+    float GetValue(float step)
+    {
+        float t;
+        float t2;
+        float t3;
+
+        end = 0;
+        nowFrame += step;
+        if (!(nowFrame < path[nowKey].frameno + path[nowKey].framespan)) {
+            nowKey++;
+            if (nowKey >= keyNum) {
+                nowKey = 0;
+                nowFrame = 0;
+                end = 1;
+            }
+        }
+        t = (nowFrame - path[nowKey].frameno) / path[nowKey].framespan;
+        t2 = t * t;
+        t3 = t2 * t;
+        return path[nowKey].d + (t3 * path[nowKey].a + t2 * path[nowKey].b + t * path[nowKey].c);
+    }
     void PreCalc();
 }; /* size 0x18 */
 typedef char check_size_NSPLINE[sizeof(NSPLINE) == 0x18 ? 1 : -1];
