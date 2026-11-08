@@ -1970,7 +1970,37 @@ void ccBoss05Brother::OnThinkDead()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", Order__15ccBoss05BrotherFi);
+// Follows the boss's action change.
+void ccBoss05Brother::Order(int on)
+{
+    switch (on) {
+    case 0:
+    case 15:
+        ChangeAction(0, 1, 4);
+        break;
+    case 4:
+        m_bWaveEnd = 0;
+        anmw->SetAnm((ccAnmChunk*)ccscEff->GetChunkAdrsF("ANM_xx11wave", 0), 0);
+        ChangeAction(4, 3, 4);
+        break;
+    case 3:
+    case 5:
+        ChangeAction(15, 3, 4);
+        break;
+    case 14:
+        ChangeAction(14, 3, 4);
+        break;
+    case 21:
+        ChangeAction(21, 3, 4);
+        break;
+    case 12:
+        ChangeAction(12, 3, 4);
+        break;
+    default:
+        ChangeAction(on, 3, 4);
+        break;
+    }
+}
 
 // Any hit, except a hold during the epitaph, is reported to the boss. Each brother shields
 // against its own skill type.
