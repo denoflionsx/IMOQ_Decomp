@@ -222,8 +222,9 @@ rodata grows.
 `srdata` is the staff roll: each page's lines (`g_srData*`: `"x"`, `"y"`, `"str"`) and
 the pages (`g_srDataGrp`: `"data"`, the page's line table by name, `"dataNum"`, and
 `"bgName"`, its background texture). The DWARF also names `g_srDataTop` and
-`g_srDataHomePage`, but they did not survive the link: the first and last pages point
-at null, and their lines are not in the game. `loaddisp` is a string unit like
+`g_srDataHomePage`, but they did not survive the link: the first page and the
+`TEX_xds_url0` page point at null, and their lines are not in the game. An all-zero
+page ends the list. `loaddisp` is a string unit like
 `rtownnpc`: each town's title, name, and server letter, and the server letters, static
 in `loaddisp.cpp`. With the titles and names case-swapped, a full boot to The World's
 login showed "aQUA cAPITAL" and "mAC aNU" on the loading screen.
