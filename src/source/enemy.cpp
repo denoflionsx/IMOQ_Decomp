@@ -1210,7 +1210,165 @@ void ccEnemy::clearTarget()
     targetDirc = mdirc[2] = dirc[2];
 }
 
+#ifdef NON_MATCHING
+// tt, pcnum, index and sw take different saved registers.
+// Chooses a player target. lttype 0 picks the nearest player in view range,
+// 1 the lowest HP and 2 the lowest level. Charm and confusion override it.
+unsigned char ccEnemy::selectTarget(int lttype)
+{
+    class S0 {
+    public:
+        float dist;
+        signed short hp;
+        signed short level;
+        signed short pAtk;
+        signed short pDef;
+        signed short mAtk;
+        signed short mDef;
+    };
+    class S1 {
+    public:
+        sceVu0FVECTOR work;
+        sceVu0FVECTOR tpos;
+        sceVu0FVECTOR mpos;
+        S0 list[6];
+    };
+    S0* s0;
+    S1* sw;
+    int index;
+    ccBattleAbility* tba;
+    ccCondition* tcon;
+    int pcnum;
+    ccChar* tt;
+    int min_index;
+    int alivenum;
+    float fmin;
+    float fart;
+    signed short min;
+    signed short art;
+
+    pcnum = 0;
+    alivenum = 0;
+    for (tt = cmndPcRoot; tt; tt = tt->cmndLink) {
+        tcon = &tt->condition;
+        if (!tcon->dead) {
+            alivenum++;
+        }
+        pcnum++;
+    }
+    if (pcnum > 6) {
+        pcnum = 6;
+    }
+    if ((!alivenum || !pcnum) && !actNum) {
+        targetFlag = 0;
+        targetDirc = mdirc[2] = dirc[2];
+        ClearCondition(&eParam);
+        ClearConditionEffect();
+        if (!pgRideFlag) {
+            actCnt = 1;
+        }
+        return 0;
+    }
+    if (mycon->charm) {
+        tt = ccSearchNearPerson(this, 0x60, 0, tParam->viewRange);
+        if (tt) {
+            targetFlag = 1;
+            targetPtr = tt;
+            return 1;
+        }
+    }
+    if (mycon->confusion) {
+        tt = ccSearchNearPerson(this, 0x63, 0, tParam->viewRange);
+        if (tt) {
+            targetFlag = 1;
+            targetPtr = tt;
+            return 1;
+        }
+    }
+    sw = (S1*)ccSpadAlloc(sizeof(S1));
+    sceVu0CopyVector(sw->mpos, pos);
+    tt = cmndPcRoot;
+    for (index = 0; index < pcnum; index++) {
+        s0 = &sw->list[index];
+        sceVu0CopyVector(sw->tpos, tt->pos);
+        s0->dist = ccGetDist(sw->mpos, sw->tpos);
+        s0->hp = tt->HP;
+        if (!tt->condition.dead && s0->dist < tParam->viewRange) {
+            if (((ccEntryObj*)tt)->ccs2Flag && pcnum != 1) {
+                s0->dist = 0.0f;
+            }
+            s0->level = tt->base->level;
+            tba = &((ccSpcParam*)tt->personality)->real.battleAbility;
+            s0->pAtk = tba->pAtk;
+            s0->pDef = tba->pDef;
+            s0->mAtk = tba->mAtk;
+            s0->mDef = tba->mDef;
+        }
+        else {
+            s0->dist = 0.0f;
+        }
+        tt = tt->cmndLink;
+    }
+    if (!lttype) {
+        fmin = tParam->viewRange;
+        min_index = -1;
+        for (index = 0; index < pcnum; index++) {
+            fart = sw->list[index].dist;
+            if (fart && fart < fmin) {
+                fmin = fart;
+                min_index = index;
+            }
+        }
+    }
+    else {
+        min = 0x7FFF;
+        min_index = -1;
+        for (index = 0; index < pcnum; index++) {
+            s0 = &sw->list[index];
+            if (s0->dist) {
+                switch (lttype) {
+                case 0:
+                    break;
+                case 1:
+                    art = s0->hp;
+                    break;
+                case 2:
+                    art = s0->level;
+                    break;
+                }
+                if (art < min) {
+                    min = art;
+                    min_index = index;
+                }
+            }
+        }
+    }
+    if (min_index < 0) {
+        tt = ccSearchNearPerson(this, 3, 0, tParam->viewRange);
+        if (tt) {
+            targetFlag = 1;
+            targetPtr = tt;
+        }
+    }
+    else {
+        targetFlag = 1;
+        tt = cmndPcRoot;
+        for (index = 0; index < min_index; index++) {
+            tt = tt->cmndLink;
+        }
+        targetPtr = tt;
+    }
+    ccSys->spadAdrs = (unsigned int)sw;
+    if (targetFlag) {
+        checkEnemy();
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", selectTarget__7ccEnemyFi);
+#endif
+
 unsigned char ccEnemy::selectTarget()
 {
     return selectTarget(tParam->targetType);
