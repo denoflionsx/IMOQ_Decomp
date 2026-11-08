@@ -1714,7 +1714,125 @@ void ccBoss05Brother::OnThinkEpitaph()
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkEpitaphWave__15ccBoss05BrotherFv);
 
+#ifdef NON_MATCHING
+// m_fRad's address for RotMatrixZ is hoisted into a register; retail loads it directly.
+// Fades out, spins around the boss with growing speed, then fades back in.
+void ccBoss05Brother::OnThinkTornade()
+{
+    sceVu0FVECTOR mpP;
+    float distB;
+    float dircB;
+    float t;
+    sceVu0FMATRIX mat;
+    float rad;
+
+    sceVu0CopyVector(mpP, m_parent->posP);
+    distB = ccGetDist(posP, mpP);
+    dircB = ccGetDirc(posP, mpP);
+    dirc[2] = dircB;
+    switch (actProccess) {
+    case 0:
+        if (actCount++ >= 15) {
+            if (actCount == 16) {
+                ccSeOnNote(0x39, 0x37);
+            }
+            t = setTransparency;
+            t -= 0.033333335f;
+            if (t <= 0.0f) {
+                m_sendMsgFlag[5] = 1;
+                m_parent->SendMessage(this, 5);
+                t = 0.0f;
+                actCount = 0;
+                actProccess++;
+            }
+            SetTransparencyOf(this, t);
+            m_fRad = 0.0f;
+            m_fRadSpd = 0.008726646f;
+            m_fRadAccel = 0.0034906587f;
+            m_bTornadeGenFlag = 0;
+        }
+        break;
+    case 1:
+        if (actCount++ >= 15) {
+            if (actCount == 16) {
+                ccSeOnNote(0x39, 0x37);
+            }
+            t = setTransparency;
+            t += 0.033333335f;
+            if (t > 1.0f) {
+                t = 1.0f;
+                actCount = 0;
+                actProccess++;
+            }
+            SetTransparencyOf(this, t);
+        }
+        break;
+    case 2:
+        if (actCount++ < 211) {
+            sceVu0UnitMatrix(mat);
+            sceVu0RotMatrixZ(mat, mat, m_fRad);
+            sceVu0ApplyMatrix(m_posB, mat, m_posB);
+            rad = m_fRadSpd;
+            if (rad < -3.1415927f) {
+                rad += 6.2831855f;
+            }
+            else if (rad > 3.1415927f) {
+                rad -= 6.2831855f;
+            }
+            m_fRad = rad;
+            rad = m_fRadSpd;
+            rad += m_fRadAccel;
+            if (rad >= 0.7853982f) {
+                rad = 0.7853982f;
+            }
+            if (actCount == 120 && !m_bTornadeGenFlag) {
+                m_bTornadeGenFlag = 1;
+                m_sendMsgFlag[7] = 1;
+                m_parent->SendMessage(this, 7);
+            }
+            m_fRadSpd = rad;
+            switch (actCount) {
+            case 32:
+            case 52:
+            case 72:
+            case 87:
+            case 99:
+            case 111:
+            case 121:
+            case 130:
+            case 139:
+            case 146:
+            case 152:
+            case 157:
+            case 162:
+            case 167:
+            case 171:
+            case 175:
+            case 179:
+            case 182:
+            case 186:
+            case 190:
+            case 193:
+            case 197:
+            case 201:
+            case 204:
+            case 207:
+            case 211:
+                ccSeOnNote(0xA9, 0x37);
+                break;
+            }
+        }
+        else {
+            actProccess++;
+            m_sendMsgFlag[6] = 1;
+            m_parent->SendMessage(this, 6);
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkTornade__15ccBoss05BrotherFv);
+#endif
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkWave__15ccBoss05BrotherFv);
 
