@@ -213,7 +213,7 @@ segments:
   - [0x31780, asm, sdk/_setlocale_r]
   - [0x31868, c, sdk/_lseek_r]
   - [0x318c8, asm, sdk/__smakebuf]
-  - [0x31a20, asm, sdk/malloc]
+  - [0x31a20, c, sdk/malloc]
   - [0x31ac0, asm, sdk/malloc_extend_top]
   - [0x32440, c, sdk/_mbtowc_r]
   - [0x32478, asm, sdk/memchr]

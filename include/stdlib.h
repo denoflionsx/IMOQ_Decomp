@@ -10,6 +10,8 @@ int abs(int n);
 int rand(void);
 void srand(unsigned int seed);
 void abort(void);
+void* malloc(unsigned int nbytes);
+void free(void* aptr);
 #ifdef __cplusplus
 }
 #endif
