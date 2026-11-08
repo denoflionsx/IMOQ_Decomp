@@ -601,7 +601,6 @@ unsigned char MailList_control::TempResDataDel()
     return flg;
 }
 
-#ifdef NON_MATCHING
 void MailList_control::WriteMail(int pos, ccMailData* mail)
 {
     int remitpos;
@@ -610,16 +609,16 @@ void MailList_control::WriteMail(int pos, ccMailData* mail)
     remitpos = 0;
     for (n = pos; n < mail->line; n++) {
         kMail[n].SetPos(8.0f, remitpos * 17 + 48);
-        kMail[n].Disp(sentence[n], -1, 1.0f, 1.0f);
+        kMail[n].Disp(sentence[n]);
         remitpos++;
         if (Numremit == remitpos) {
             break;
         }
     }
     kMail[mail->line].SetPos(140.0f, 24.0f);
-    kMail[mail->line].Disp(mail->title, -1, 1.0f, 1.0f);
+    kMail[mail->line].Disp(mail->title);
     (kMail + mail->line)[1].SetPos(22.0f, 24.0f);
-    (kMail + mail->line)[1].Disp(mail->from, -1, 1.0f, 1.0f);
+    (kMail + mail->line)[1].Disp(mail->from);
     if (mail->mailFlg == 0) {
         mask->SetTexPos(0, 13, 1);
         mask->SetSize(13, 10);
@@ -633,9 +632,6 @@ void MailList_control::WriteMail(int pos, ccMailData* mail)
         mask->MakePacket(0, 1);
     }
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/mailer", WriteMail__16MailList_controlFiP10ccMailData);
-#endif
 
 #ifdef NON_MATCHING
 void MailList_control::WriteTitle(int breakRemit)
