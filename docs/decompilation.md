@@ -793,3 +793,9 @@ then synchronizes before returning the six-quadword packet size. EE GCC 2.9
 recovers the operation sequence, but short-parameter conversion, register
 allocation, and tag-store scheduling remain unresolved. The switch table and
 size-error string remain owned by extracted assembly rodata.
+
+`sdk/sin.c` restores the corresponding double-precision fdlibm sine wrapper,
+including nonfinite subtraction and the reduced-angle quadrant calls. Like
+`cos`, it matches EE GCC 2.96 with the pinned 2.9 assembler's helper-call delay
+slots. Both wrappers retain the scoped high-word macro and ordinary double
+arithmetic, without assembly fallbacks.

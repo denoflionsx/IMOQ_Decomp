@@ -125,6 +125,7 @@ GCC_FLAGS = {
     'sdk/__swsetup': '-O2 -G0',
     'sdk/strcmp': '-O2 -G0',
     'sdk/cos': '-O2 -G0',
+    'sdk/sin': '-O2 -G0',
     'sdk/std': '-O2 -G0',
     'sdk/__smakebuf': '-O2 -G0',
     'sdk/sceGsExecLoadImage': '-O2 -G0',
@@ -160,6 +161,7 @@ GCC_VERSIONS = {
     'sdk/TerminateLibrary': '2.9',
 }
 GCC_AS_VERSIONS = {
+    'sdk/sin': '2.9',
     'sdk/cos': '2.9',
     'sdk/__fixsfdi': '2.9',
     'sdk/__fixunsdfdi': '2.9',
