@@ -711,7 +711,8 @@ segments:
   - {start: auto, type: o, name: src/source/wavetbl.cpp, section: .sdata, linker_section_order: .sdata}
   - {start: 0x278758, type: sdata, name: source/stfroll, linker_entry: false}
   - {start: auto, type: o, name: src/source/stfroll.cpp, section: .sdata, linker_section_order: .sdata}
-  - [0x278778, sdata, source/NameEntry]
+  - {start: 0x278778, type: sdata, name: source/NameEntry, linker_entry: false}
+  - {start: auto, type: o, name: src/source/NameEntry.cpp, section: .sdata, linker_section_order: .sdata}
   - {start: 0x2787d0, type: sdata, name: source/NameCodeTbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/NameCodeTbl.cpp, section: .sdata, linker_section_order: .sdata}
   - [0x278808, pad, pad_278808]
@@ -839,7 +840,8 @@ segments:
   - {start: 0x278880, type: sbss, vram: 0x378e10, name: source/walltbl, linker_entry: false}
   - {start: 0x278880, type: o, vram: 0x378e14, name: src/source/stfroll.cpp, section: .sbss, linker_section_order: .sbss}
   - {start: 0x278880, type: sbss, vram: 0x378e14, name: source/stfroll, linker_entry: false}
-  - {start: 0x278880, type: sbss, vram: 0x378e18, name: source/NameEntry}
+  - {start: 0x278880, type: o, vram: 0x378e18, name: src/source/NameEntry.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378e18, name: source/NameEntry, linker_entry: false}
   - {start: 0x278880, type: sbss, vram: 0x378e1c, name: source/toppage}
   - {start: 0x278880, type: bss, vram: 0x378e80, name: source/crt0}
   - {start: 0x278880, type: .bss, vram: 0x378fd0, name: system/system}

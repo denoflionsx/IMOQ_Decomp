@@ -322,6 +322,34 @@ def read_symbol_names(tables):
     return names
 
 
+def bind_local_data_names(data, names):
+    """Bind a fallback's assembler-safe spelling to a named local data definition."""
+    elf = read_elf(data)
+    entries = list(symbols(elf))
+    definitions = {}
+    for offset, symbol in entries:
+        index = symbol['st_shndx']
+        if (isinstance(index, int) and symbol['st_info']['bind'] == 'STB_LOCAL'
+                and symbol['st_info']['type'] == 'STT_OBJECT'
+                and elf.get_section(index).name in {'.data', '.sdata', '.bss', '.sbss'}):
+            definitions.setdefault(symbol.name, []).append(offset)
+    aliases = {}
+    for offset, symbol in entries:
+        real = names.get(symbol.name)
+        if (symbol['st_shndx'] == 'SHN_UNDEF' and real in definitions
+                and re.fullmatch(re.escape(real) + r'_[0-9A-Fa-f]{6,8}', symbol.name)):
+            aliases.setdefault(real, []).append(offset)
+    for real, offsets in aliases.items():
+        if len(offsets) != 1 or len(definitions[real]) != 1:
+            raise ValueError(f'ambiguous local data name: {real}')
+        definition = definitions[real][0]
+        # Objcopy localizes the alias and restores the symbol-table partition below.
+        data[offsets[0] + 4:offsets[0] + 16] = data[definition + 4:definition + 16]
+        data[offsets[0] + 12] = (STB_GLOBAL << 4) | 1
+    bound = {offsets[0] for offsets in aliases.values()}
+    return {symbol.name for offset, symbol in entries if offset in bound}
+
+
 def restore_names(path, names):
     """Undo assembler-safe spelling for stock objdiff; preserve ambiguous locals."""
     present = {symbol.name for _, symbol in symbols(read_elf(path.read_bytes()))}

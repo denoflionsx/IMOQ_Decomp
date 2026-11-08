@@ -13,11 +13,7 @@ class ccStream;
 
 #include "source/rect.h"
 
-class CUR_XY {
-public:
-    /* 0x0 */ int X;
-    /* 0x4 */ int Y;
-}; /* size 0x8 */
+#include "source/cur_xy.h"
 
 class SaveData_control {
 public:
