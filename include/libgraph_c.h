@@ -71,7 +71,30 @@ typedef struct {
 } sceGsGParam __attribute__((aligned(16))); /* size 0x10 */
 
 typedef struct {
-    unsigned long registers[2];
+    /* 0x00 bit 0 */ unsigned long NLOOP : 15;
+    /* 0x00 bit 15 */ unsigned long EOP : 1;
+    /* 0x00 bit 16 */ unsigned long pad16 : 16;
+    /* 0x00 bit 32 */ unsigned long id : 14;
+    /* 0x00 bit 46 */ unsigned long PRE : 1;
+    /* 0x00 bit 47 */ unsigned long PRIM : 11;
+    /* 0x00 bit 58 */ unsigned long FLG : 2;
+    /* 0x00 bit 60 */ unsigned long NREG : 4;
+    /* 0x08 bit 0 */ unsigned long REGS0 : 4;
+    /* 0x08 bit 4 */ unsigned long REGS1 : 4;
+    /* 0x08 bit 8 */ unsigned long REGS2 : 4;
+    /* 0x08 bit 12 */ unsigned long REGS3 : 4;
+    /* 0x08 bit 16 */ unsigned long REGS4 : 4;
+    /* 0x08 bit 20 */ unsigned long REGS5 : 4;
+    /* 0x08 bit 24 */ unsigned long REGS6 : 4;
+    /* 0x08 bit 28 */ unsigned long REGS7 : 4;
+    /* 0x08 bit 32 */ unsigned long REGS8 : 4;
+    /* 0x08 bit 36 */ unsigned long REGS9 : 4;
+    /* 0x08 bit 40 */ unsigned long REGS10 : 4;
+    /* 0x08 bit 44 */ unsigned long REGS11 : 4;
+    /* 0x08 bit 48 */ unsigned long REGS12 : 4;
+    /* 0x08 bit 52 */ unsigned long REGS13 : 4;
+    /* 0x08 bit 56 */ unsigned long REGS14 : 4;
+    /* 0x08 bit 60 */ unsigned long REGS15 : 4;
 } sceGifTag; /* size 0x10 */
 
 typedef struct {
