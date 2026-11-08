@@ -596,8 +596,19 @@ unsigned char ccEnemy::affectEnemy()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", affectEnemy__7ccEnemyFv);
 #endif
 
-#ifdef NON_MATCHING
-// Three float temporaries swap $f0/$f1, and the final ccSetDist loads 1.0f first.
+// FAKEMATCH: these helpers and their dead statements set arena state for ccSetDist's float order.
+inline void SettleHitSpd(ccEnemy* e)
+{
+    (void)0;
+    (void)0;
+    ccSetDist(&e->hitSpd, 1.0f, 0.06f);
+}
+
+inline void SlowHitSpd(ccEnemy* e)
+{
+    ccSetDist(&e->hitSpd, 0.8f, 0.06f);
+}
+
 // Moves along mdirc at speed, retrying with a narrower hit body and a turned
 // direction while the body collides, then steers away from the obstruction.
 void ccEnemy::moveEnemy()
@@ -663,6 +674,9 @@ void ccEnemy::moveEnemy()
         float ap[4];
         float bp[4];
         float lf;
+        // FAKEMATCH: za and zb are colored after lf, which leaves lf retail's $f0.
+        float za;
+        float zb;
 
         sceVu0CopyVector(hp1, lpos);
         ccTransPosW2P(lposP, pos);
@@ -670,8 +684,11 @@ void ccEnemy::moveEnemy()
         sceVu0CopyVector(ap, lpos);
         sceVu0CopyVector(bp, hp1);
         lf = bParam->height / 2.0f;
-        ap[2] += lf;
-        bp[2] += lf;
+        za = ap[2];
+        za += lf;
+        ap[2] = za;
+        zb = bp[2];
+        bp[2] = zb + lf;
         if (-1.0f != ccHitCheckLM2(ap, bp, 0x40000002)) {
             *(u_long128*)mvec = 0;
         }
@@ -706,7 +723,8 @@ void ccEnemy::moveEnemy()
                 lcs = 1.0f;
             }
             lcd *= lcs;
-            lcd *= 1.0f + 0.05f * hitCnt;
+            lcs = 1.0f + 0.05f * hitCnt;
+            lcd *= lcs;
             cRateB = correctRate;
             switch (ccCheckObjectSize(this)) {
             case 4:
@@ -737,11 +755,11 @@ void ccEnemy::moveEnemy()
         }
         if (retry) {
             for (i = 0; i < retry; i++) {
-                ccSetDist(&hitSpd, 0.8f, 0.06f);
+                SlowHitSpd(this);
             }
         }
         else {
-            ccSetDist(&hitSpd, 1.0f, 0.06f);
+            SettleHitSpd(this);
         }
     }
     bodyHit.radius = bParam->width;
@@ -750,9 +768,6 @@ void ccEnemy::moveEnemy()
     sceVu0CopyVector(posP, lposP);
     sceVu0CopyVector(bodyHit.pos, pos);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", moveEnemy__7ccEnemyFv);
-#endif
 
 // Changes the animation when anmNum changes and sets its speed, in 1/256 frame units.
 void ccEnemy::animEnemy()
