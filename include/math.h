@@ -20,6 +20,7 @@ float cosf(float x);
 float tanf(float x);
 float scalbnf(float x, int n);
 float fmodf(float x, float y);
+float floorf(float x);
 float modff(float x, float* iptr);
 #ifdef __cplusplus
 }
