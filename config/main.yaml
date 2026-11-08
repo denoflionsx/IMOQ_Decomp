@@ -59,7 +59,7 @@ segments:
   - {start: auto, type: o, name: src/system/system.cpp, section: .text.SetLightMatrix__9ccDrawEnvFPA4_fPA4_fPf, linker_section_order: .text}
   - [0xb624, asm, mw/runtime]
   - [0xd760, asm, msl/iostream]
-  - [0xdc48, asm, sdk/sceGsResetGraph]
+  - [0xdc48, c, sdk/sceGsResetGraph]
   - [0xdde8, c, sdk/sceGsResetPath]
   - [0xde50, asm, sdk/sceGsSetDefDispEnv]
   - [0xe0c0, c, sdk/sceGsPutDispEnv]
@@ -296,7 +296,7 @@ segments:
   - [0x1f5600, databin, vu/ef8x16]
   - [0x1f7200, .data, system/system]
   - [0x1f7420, data, mw/runtime]
-  - [0x1f7440, data, sdk/sceGsResetGraph]
+  - [0x1f7440, .data, sdk/sceGsResetGraph]
   - [0x1f7450, .data, sdk/sceGsResetPath]
   - [0x1f7470, data, sdk/memclr]
   - [0x1f7520, data, sdk/sceVu0ApplyMatrix]

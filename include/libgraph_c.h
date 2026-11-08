@@ -258,6 +258,7 @@ typedef struct {
 } sceGsLoadImage; /* size 0x60 */
 
 sceGsGParam* sceGsGetGParam(void);
+void sceGsResetGraph(short mode, short inter, short omode, short ffmode);
 void sceGsPutDispEnv(sceGsDispEnv* env);
 int sceGsPutDrawEnv(sceGifTag* env);
 int sceGsExecLoadImage(sceGsLoadImage* lp, u_long128* srcaddr);

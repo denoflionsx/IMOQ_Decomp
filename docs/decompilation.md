@@ -808,3 +808,12 @@ scalar TImode MMI interface adds a packed XOR primitive without vector-union
 spills. Both pinned compiler profiles differ in constant construction,
 register allocation, and packed-loop scheduling; the draft selects EE GCC 2.9
 but retains assembly ownership.
+
+`sdk/sceGsResetGraph.c` restores the reset/mode-change switch and
+`sceGsGetGParam` with EE GCC 2.9. The latter owns its initialized, aligned
+function-local `gp` record, emitted as the retail `gp.6`; the data is linked
+from C with no absolute alias. Full reset masks GS interrupts, removes an
+installed VSync callback, and updates the CRT mode. Mode 1 only writes the GS
+flush bit, while mode 5 updates parameters and CRT mode without resetting the
+GS. The kernel declarations follow the PS2SDK interfaces for `SetGsCrt` and
+64-bit `GsPutIMR`. Both compiler-only functions match without fallbacks.
