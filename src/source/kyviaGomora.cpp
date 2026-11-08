@@ -1,3 +1,4 @@
+#define CCCHAR_BOSS_PARAM
 #include "include_asm.h"
 #include "source/kyviaGomora.h"
 #include "source/calc.h"
@@ -53,7 +54,65 @@ static char* kyviaGomoraAnmTbl[15] = {
     "ANM_ex0gnut0", "ANM_ex0gdmg0", "ANM_ex0gdmg0", "ANM_ex0gatc0", "ANM_ex0gmag0", 0, 0, 0, 0, 0, 0, "ANM_ex0gnut0", 0, 0, "ANM_ex0gmag0",
 };
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", InitData__11kyviaGomoraFv);
+void kyviaGomora::InitData()
+{
+    ripusNUM = 0;
+    StFlg = 1;
+    Alpha = 0.0f;
+    endFlg = 1;
+    NO = 0;
+    time = 0.0f;
+    timeCount = 0.005f;
+    timeFlg = 0;
+    timeMode = 1;
+    state = 2;
+    CorePos = 0;
+    EnyFlg = 1;
+    Enyint = 0;
+    Enyfloat = 0.0f;
+    AFcou = 0;
+    AFtiming = 2;
+    AtkWait = 0;
+    AtkTime = 0;
+    TmpAtkFlg = 0;
+    AtkFlg = 0;
+    DpCou = 0;
+    NowListNum = 0;
+    MyAuraGp = 0;
+    AuraLv = 0;
+    DeadVoiceFlg = 1;
+    StopMoveCount = 0;
+    KyviaLV = 0;
+    KyviaStep = 1;
+    KyviaExFlg = 0;
+    ZERO_VECTOR(QuakeVector);
+    ZERO_VECTOR(SpVec1);
+    ZERO_VECTOR(SpVec2);
+    ZERO_VECTOR(SpVec3);
+    ZERO_VECTOR(SpVec4);
+    ZERO_VECTOR(AtkVec1);
+    ZERO_VECTOR(AtkVec2);
+    ZERO_VECTOR(AtkVec3);
+    ZERO_VECTOR(AtkVec4);
+    ZERO_VECTOR(AtkVec5);
+    ZERO_VECTOR(AtkVec6);
+    ZERO_VECTOR(AtkVec7);
+    ZERO_VECTOR(AtkVec8);
+    ZERO_VECTOR(OffSet);
+    t.color = 0x7B7B31;
+    t.colorAlpha = 30.0f;
+    t.colorSpd = 0.0f;
+    t.maxFrame = 80.0f;
+    t.transparency = 0.5f;
+    t.transSpd = -0.02f;
+    ZERO_VECTOR(HitOffSet);
+    HitOffSet[2] = -200.0f;
+    QuakeVector[0] = 10.0f;
+    QuakeVector[1] = 10.0f;
+    QuakeVector[2] = 20.0f;
+    SetBaseParam(ccGetBossParam(0x10), &param);
+}
+
 void kyviaGomora::ResetData()
 {
     StFlg = 1;
@@ -475,7 +534,29 @@ void kyviaGomora::MoveSpline(float* point1, float* point2, float* point3, float*
 }
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", SetSpPoint__11kyviaGomoraFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", SetAtkPoint__11kyviaGomoraFv);
+// Builds the attack path from the current position to AtkTarPos.
+void kyviaGomora::SetAtkPoint()
+{
+    float RndVec[4];
+
+    ZERO_VECTOR(RndVec);
+    sceVu0CopyVector(AtkVec1, pos);
+    sceVu0CopyVector(AtkVec2, pos);
+    sceVu0CopyVector(AtkVec3, pos);
+    sceVu0CopyVector(AtkVec7, pos);
+    sceVu0CopyVector(AtkVec8, pos);
+    sceVu0CopyVector(AtkVec4, AtkTarPos);
+    sceVu0CopyVector(AtkVec5, AtkTarPos);
+    sceVu0CopyVector(AtkVec6, AtkTarPos);
+    AtkVec3[0] += ccRand() % 4 * 15;
+    AtkVec3[1] += ccRand() % 4 * 15;
+    AtkVec3[2] += (float)fabs(ccRand() % 6 * 8);
+    AtkVec4[2] -= AtkTarBase->height / 2.0f;
+    sceVu0AddVector(AtkVec4, AtkVec4, RndVec);
+    sceVu0CopyVector(AtkVec5, AtkVec4);
+    sceVu0CopyVector(AtkVec6, AtkVec4);
+}
+
 void kyviaGomora::SetDiscPos(float* POS)
 {
     sceVu0CopyVector(DiscPos, POS);
