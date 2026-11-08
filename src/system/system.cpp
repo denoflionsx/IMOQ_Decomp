@@ -91,17 +91,22 @@ static unsigned char dma1trans;
 static unsigned int tick;
 static short interMode;
 
-inline int ccGetFramePageNum(unsigned char psm, unsigned short w, unsigned short h)
+inline int ccGetFramePageNum(unsigned char psm, unsigned short w, int h)
 {
     short bw;
     short bh;
 
     bw = (w + 63) / 64;
-    if (psm == PSMZ16S || psm == PSMZ16 || psm == PSMCT16S || psm == PSMCT16) {
-        bh = (h + 63) / 64;
-    }
-    else {
+    switch (psm) {
+    default:
         bh = (h + 31) / 32;
+        break;
+    case PSMCT16:
+    case PSMCT16S:
+    case PSMZ16:
+    case PSMZ16S:
+        bh = (h + 63) / 64;
+        break;
     }
     return bw * bh;
 }
@@ -476,7 +481,33 @@ void ccSystem::SetScreenMode(unsigned short w, unsigned short h, unsigned int hf
     vblankMode = 0;
 }
 
-#ifdef NON_MATCHING
+// Returns a buffer start at the VRAM tail and advances the tail past its size.
+inline int ReserveBuff(int& tail, int size)
+{
+    int top;
+
+    top = tail;
+    tail += size;
+    return top;
+}
+
+// Starts the free VRAM region at adrs; halts if pages are already allocated or VRAM overflows.
+inline void SetFreeTop(ccFrameBuffer* fb, int adrs)
+{
+    int end;
+
+    if (fb->page.size) {
+        ccHalt();
+    }
+    end = fb->free.adrs + fb->free.size;
+    if (end < adrs) {
+        ccHalt();
+    }
+    fb->free.size = end - adrs;
+    fb->free.adrs = adrs;
+    fb->page.adrs = adrs;
+}
+
 void ccSystem::SetScreenModeMain()
 {
     int hf;
@@ -501,26 +532,16 @@ void ccSystem::SetScreenModeMain()
         screenH >>= 1;
     }
     screenAspect = 4.0f / 3.0f * screenH / screenW;
+    adrs = ccGetFramePageNum(fbuffType, screenW, screenH) * 32;
     fbuffAdrs[0] = 0;
-    fbuffAdrs[1] = ccGetFramePageNum(fbuffType, screenW, screenH) * 32;
-    tailAdrs = ccGetFramePageNum(fbuffType, screenW, fh) * 64;
-    zbuffAdrs = tailAdrs;
-    tailAdrs += zbuffSw ? ccGetFramePageNum(fbuffType, screenW, fh) * 32 : 0;
-    sbuffAdrs = tailAdrs;
-    tailAdrs += sbuffSw ? ccGetFramePageNum(sbuffType, screenW, fh) * 32 : 0;
-    buffEndAdrs = tailAdrs;
-    if (frameBuffer.page.size) {
-        ccHalt();
-    }
-    if (frameBuffer.free.adrs + frameBuffer.free.size < tailAdrs) {
-        ccHalt();
-    }
-    frameBuffer.free.size = frameBuffer.free.adrs + frameBuffer.free.size - tailAdrs;
-    frameBuffer.free.adrs = tailAdrs;
-    frameBuffer.page.adrs = tailAdrs;
+    fbuffAdrs[1] = adrs;
+    adrs = ccGetFramePageNum(fbuffType, screenW, fh) * 64;
+    zbuffAdrs = ReserveBuff(adrs, zbuffSw ? ccGetFramePageNum(fbuffType, screenW, fh) * 32 : 0);
+    sbuffAdrs = ReserveBuff(adrs, sbuffSw ? ccGetFramePageNum(sbuffType, screenW, fh) * 32 : 0);
+    buffEndAdrs = adrs;
+    SetFreeTop(&frameBuffer, adrs);
     if (changeScreen_h <= 256) {
-        interMode = 0;
-        sceGsResetGraph(0, interMode, 2, 1);
+        sceGsResetGraph(0, interMode = 0, 2, 1);
     }
     else if (!hf) {
         interMode = 1;
@@ -530,7 +551,7 @@ void ccSystem::SetScreenModeMain()
         interMode = 1;
         sceGsResetGraph(0, interMode, 2, 1);
     }
-    sceGsSetDefDBuff(&db, fbuffType, screenW, screenH, zbuffSw ? 3 : 0, zbuffType, 1);
+    sceGsSetDefDBuff(&db, fbuffType, screenW, screenH, zbuffSw == 0 ? 0 : 3, zbuffType, 1);
     if (!hf) {
         db.disp[0].dispfb.FBP = fbuffAdrs[1] >> 5;
         db.draw1.frame1.FBP = fbuffAdrs[1] >> 5;
@@ -574,6 +595,3 @@ void ccSystem::SetScreenModeMain()
     ccResetViewFrameAll();
     changeScreen_hf = -1;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/system", SetScreenModeMain__8ccSystemFv);
-#endif
