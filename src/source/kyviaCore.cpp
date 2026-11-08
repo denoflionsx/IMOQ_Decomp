@@ -17,6 +17,13 @@
 #include "source/area.h"
 #include "source/player.h"
 
+// Inferred inline API; the name is ours.
+inline void SetSyncPos(ccParticleGenerator* gp, float* p)
+{
+    gp->syncPosType = 0;
+    gp->syncPos = p;
+}
+
 inline void SetForbid(short f, ccMenuCtrl* m)
 {
     m->forbid = f;
@@ -496,7 +503,70 @@ void kyviaCore::StartInit()
     ConeVoiceCou = 0;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", ActionStart__9kyviaCoreFv);
+// Starts the battle: creates both attribute auras, pausing the inactive one, and
+// sets the damage threshold.
+void kyviaCore::ActionStart()
+{
+    float OffSet[4];
+
+    ccEntryCmnd(this);
+    if (!Aura) {
+        ZERO_VECTOR(OffSet);
+        OffSet[2] = 250.0f;
+        Aura = new ccParticleGenerator(&CoreGenerator[7], &CoreGeneratorForceField[3], 0, 0, 0);
+        SetSyncPos(Aura, pos);
+        sceVu0CopyVector(Aura->offset, OffSet);
+        startParticleGenerator(Aura);
+        Aura2 = new ccParticleGenerator(&CoreGenerator[8], &CoreGeneratorForceField[3], 0, 0, 0);
+        SetSyncPos(Aura2, pos);
+        sceVu0CopyVector(Aura2->offset, OffSet);
+        startParticleGenerator(Aura2);
+    }
+    if (!Myattribute) {
+        if (Aura2) {
+            Aura2->pauseFlag = 1;
+        }
+    }
+    else if (Aura) {
+        Aura->pauseFlag = 1;
+    }
+    switch (KyviaLV) {
+    case 1:
+        DmgWait = 800;
+        break;
+    case 2:
+        if (DeadCount) {
+            DmgWait = 0.2f * maxHP;
+        }
+        else {
+            DmgWait = 0.25f * maxHP;
+        }
+        break;
+    case 3:
+        if (!DeadCount) {
+            DmgWait = 0.3f * maxHP;
+        }
+        else if (DeadCount == 1) {
+            DmgWait = 0.2f * maxHP;
+        }
+        else {
+            DmgWait = 0.18f * maxHP;
+        }
+        break;
+    case 4:
+        if (!DeadCount) {
+            DmgWait = 0.3f * maxHP;
+        }
+        else if (DeadCount == 1) {
+            DmgWait = 0.25f * maxHP;
+        }
+        else {
+            DmgWait = 0.22f * maxHP;
+        }
+        break;
+    }
+}
+
 // Starts the final form; the damage threshold scales with level and lost cores.
 void kyviaCore::ActionStart_K()
 {
