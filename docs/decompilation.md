@@ -825,3 +825,11 @@ Frame, Z-buffer, scissor, test, and XY offset packing use the original GS
 macros. The typed short return from `sceGszbufaddr` and short half-dimensions
 preserve the retail sign extensions before 64-bit register packing. The
 compiler-only function matches without assembly fallbacks.
+
+`sdk/RFU000_FullReset.s` restores the 138 native kernel syscall gates as an
+ordered `EE_SYSCALL` table. Every gate loads its signed selector into `v1`,
+executes `syscall`, and returns through the original `jr ra`/`nop` sequence
+without changing the argument/result ABI. The patched alarm selectors (`0xFC`, `0xFD`,
+`-0xFE`, `-0xFF`), duplicate-selector gates, and existing RFU names remain
+unchanged. Typed m2c identifies the syscall as unsupported; native source is
+retained, with no C/C++ progress credit.
