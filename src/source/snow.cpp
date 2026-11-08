@@ -487,7 +487,6 @@ void CLOUD::Init(ccStream* ccs, int t)
     SetPos();
 }
 
-#ifdef NON_MATCHING
 void CLOUD::Move()
 {
     sceVu0FVECTOR lp;
@@ -538,9 +537,6 @@ void CLOUD::Move()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/snow", Move__5CLOUDFv);
-#endif
 
 void CLOUD::Draw()
 {
