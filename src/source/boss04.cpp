@@ -190,6 +190,12 @@ public:
 }; /* size 0x29580 */
 typedef char check_size_ccBoss04[sizeof(ccBoss04) == 0x29580 ? 1 : -1];
 
+void ccBossEffMagicSquareCreate(float* pos, int type);
+int ccBossEffRockTowerCreate(float* pos, int n);
+int ccBossEffThunderStormCreate(float* pos, float r, int n);
+int ccBossEffMeteoSwormCreate(float* pos, float* tpos, int n, float r, float h, float (*view)[4]);
+ccIBossEff* ccGetBossEffAdrs(int id);
+
 inline void OpenDrainMenu(ccMenuCtrl* m, int n)
 {
     m->streamNum = 68;
@@ -379,10 +385,155 @@ void ccBoss04::OnThinkDrainAtk()
 }
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkExecPrediction__8ccBoss04Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnMeteoSworm__8ccBoss04Fv);
+int ccBoss04::OnMeteoSworm()
+{
+    float cp[4];
+    float tp[4];
+    float cpos[4];
+    float cview[4];
+
+    if (actSubProccess) {
+        cameraSetView(m_predInfo.camView, 3);
+    }
+    switch (actSubProccess) {
+    case 0:
+        if (actSubCount++ == 0) {
+            ccBossEffMagicSquareCreate(pos, 2);
+            OffDraw();
+        }
+        if (actSubCount >= 30) {
+            CalcEffectCameraPos(targetPos, -1000.0f, cp);
+            sceVu0CopyVector(tp, targetPos);
+            cp[2] = 3000.0f;
+            OnMagicCamera((ccChar*)0);
+            cameraGetPos(cpos, camID);
+            cpos[2] += 100.0f;
+            cameraGetView(cview, camID);
+            cview[2] += 200.0f;
+            cameraSetPos(cpos, camID);
+            cameraSetView(cview, camID);
+            // FAKEMATCH: a provisional declaration alters MWCC's float argument order.
+            struct zzSw_0 {
+                int a;
+            };
+            m_effMagic = ccGetBossEffAdrs(ccBossEffMeteoSwormCreate(cp, tp, 50, 500.0f, 50.0f, &m_predInfo.camView));
+            actSubProccess++;
+        }
+        break;
+    case 1:
+        if (!m_effMagic->m_bEnabled) {
+            ccBossSkillDamage(this, pos, 14);
+            OffMagicCamera(0);
+            OnDraw();
+            return 1;
+        }
+        break;
+    }
+    return 0;
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnIceBreak__8ccBoss04Fv);
+#ifdef NON_MATCHING
+// EntryFlash's float arguments are loaded in a different order.
+int ccBoss04::OnThunderStorm()
+{
+    float t[4];
+    float vp[4];
+    float d[4];
+    float offset[4];
+
+    sceVu0CopyVector(t, targetPos);
+    switch (actSubProccess) {
+    case 0:
+        if (actSubCount++ == 0) {
+            ccBossEffMagicSquareCreate(pos, 1);
+        }
+        else if (actSubCount == 30) {
+            t[2] = 1000.0f;
+            m_effMagic = ccGetBossEffAdrs(ccBossEffThunderStormCreate(targetPos, 200.0f, 16));
+            actSubProccess++;
+            actSubCount = 0;
+            OffDraw();
+            scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            sceVu0CopyVector(vp, targetPos);
+            sceVu0CopyVector(d, dirc);
+            ZERO_VECTOR(offset);
+            offset[0] = 1500.0f;
+            offset[2] = 100.0f;
+            vp[2] += 200.0f;
+            OnMagicCamera(vp, d, offset, 3);
+        }
+        break;
+    case 1:
+        if (!m_effMagic->m_bEnabled) {
+            ccBossSkillDamage(this, pos, 17);
+            OnDraw();
+            OffMagicCamera(0);
+            return 1;
+        }
+        break;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThunderStorm__8ccBoss04Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnGroundQuake__8ccBoss04Fv);
+#endif
+
+int ccBoss04::OnGroundQuake()
+{
+    float t[4];
+    float cp[4];
+    float vp[4];
+    float d[4];
+    float offset[4];
+    float q[4];
+    float tp[4];
+    float mat[4][4];
+    float op[4];
+    float r;
+
+    sceVu0CopyVector(t, targetPos);
+    switch (actSubProccess) {
+    case 0:
+        m_effMagic = ccGetBossEffAdrs(ccBossEffRockTowerCreate(t, 128));
+        OffDraw();
+        sceVu0CopyVector(vp, targetPos);
+        ZERO_VECTOR(d);
+        d[2] = targetDirc;
+        ZERO_VECTOR(offset);
+        offset[0] = 1000.0f;
+        offset[2] = 100.0f;
+        vp[2] = 0.0f;
+        r = centerDirc;
+        ZERO_VECTOR(op);
+        op[0] = 1000.0f;
+        op[2] = 500.0f;
+        sceVu0UnitMatrix(mat);
+        sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+        sceVu0RotMatrixZ(mat, mat, r);
+        sceVu0ApplyMatrix(op, mat, op);
+        ccTransPosW2P(tp, targetPos);
+        sceVu0AddVector(cp, tp, op);
+        ccTransPosP2W(cp, cp);
+        bossCam->SetFreeCamPosView(cp, vp);
+        actSubProccess++;
+        actSubCount = 0;
+        break;
+    case 1:
+        ZERO_VECTOR(q);
+        q[1] = 35.0f;
+        q[0] = 35.0f;
+        bossCam->QuakeCam(q);
+        if (!m_effMagic->m_bEnabled) {
+            OnDraw();
+            ccBossSkillDamage(this, pos, 16);
+            return 1;
+        }
+        break;
+    }
+    return 0;
+}
+
 void ccBoss04::OnMagicCamera(ccChar* tp)
 {
     float cp[4];
@@ -469,7 +620,52 @@ void ccBoss04::OnThinkWander()
 }
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkChase__8ccBoss04Fv);
+#ifdef NON_MATCHING
+// The targetDirc load is scheduled ahead of the pi constant in case 0.
+void ccBoss04::OnThinkEscape()
+{
+    float d;
+    int cnt;
+
+    switch (actProccess) {
+    case 0:
+        d = 3.1415927f + targetDirc;
+        if (d > 3.1415927f) {
+            d -= 6.2831855f;
+        }
+        else if (d < -3.1415927f) {
+            d += 6.2831855f;
+        }
+        if (IsValidArea(posP) && centerDist < 1500.0f) {
+            d = centerDirc;
+        }
+        moveSpd = 100.0f;
+        actProccess++;
+        break;
+    case 1:
+        cnt = actCount++;
+        if (cnt >= 150 || targetDist > 1500.0f) {
+            ChangeNextPattern();
+            return;
+        }
+        if (actCount > 60) {
+            moveSpd = 50.0f;
+        }
+        if (actCount >= 30 && !IsValidArea(posP)) {
+            ExecPattern(6, 1500, 0, 0);
+            return;
+        }
+        if (stop || condition.hold) {
+            moveSpd = 0.0f;
+        }
+        break;
+    }
+    ccSetDirc(&dirc[2], moveDirc, 0x100);
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkEscape__8ccBoss04Fv);
+#endif
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkTransfer__8ccBoss04Fv);
 void ccBoss04::OnThinkEpitaph()
 {
