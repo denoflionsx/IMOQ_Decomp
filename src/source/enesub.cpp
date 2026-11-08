@@ -837,7 +837,70 @@ ccEnemyDustCtrl::~ccEnemyDustCtrl()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ctrl__15ccEnemyDustCtrlFP10ccEntryObji);
+void ccEnemyDustCtrl::ctrl(ccEntryObj* lobj, int note)
+{
+    class S {
+    public:
+        float pos[4];
+        float vec[4];
+        float mat[4][4];
+    };
+    ccEnemy* ene;
+    ccEnemyDust* ldp;
+    ccEnemyDustInfo* info;
+    int i;
+    short fn;
+    short ft;
+    S* s;
+
+    ene = (ccEnemy*)lobj;
+    if (ene->dispSW) {
+        for (i = 0, ldp = dsTop; i < dsNum; i++) {
+            if (ldp) {
+                info = ldp->info;
+                if (info->anmNum == 2 || info->anmNum == 3) {
+                    if (ene->anmNum != 2 && ene->anmNum != 3) {
+                        goto next;
+                    }
+                }
+                else if (ene->anmNum != info->anmNum) {
+                    goto next;
+                }
+                ft = ene->frameNum;
+                if (ft < info->frame0 || ft > info->frame1) {
+                    goto next;
+                }
+                if (info->blank == 0) {
+                    if (note == 0) {
+                        goto next;
+                    }
+                }
+                else if (info->frame0 != info->frame1) {
+                    fn = info->frame0 + (ft - info->frame0) / info->blank * info->blank;
+                    if (fn == ldp->frameNum) {
+                        goto next;
+                    }
+                    ldp->frameNum = fn;
+                }
+                s = (S*)ccSpadAlloc(sizeof(S));
+                sceVu0CopyVector(s->vec, ene->dirc);
+                sceVu0UnitMatrix(s->mat);
+                sceVu0RotMatrix(s->mat, s->mat, s->vec);
+                sceVu0CopyVector(s->vec, info->opos);
+                sceVu0ApplyMatrix(s->vec, s->mat, s->vec);
+                sceVu0CopyVector(s->pos, ene->pos);
+                ccTransPosFW2LW(s->pos, s->pos);
+                sceVu0AddVector(s->pos, s->pos, s->vec);
+                s->pos[3] = 1.0f;
+                ccEnemyEffDustRing(s->pos, info->scale, info->radius, info->div, info->life, ene->eneSmoke);
+                ccSys->spadAdrs = (unsigned int)s;
+            next:
+                ldp = ldp->next;
+            }
+        }
+    }
+}
+
 void ccPiLimit(float* rot)
 {
     if (*rot > 3.1415927f) {
