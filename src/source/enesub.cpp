@@ -10,6 +10,7 @@
 #include "source/enesub.h"
 #include "source/hit.h"
 #include "source/player.h"
+#include "source/skillparam.h"
 #include "source/common.h"
 #include "source/world_man.h"
 #include "system/libcc3d.h"
@@ -23,6 +24,7 @@
 class ccDummyPosRotChunk;
 
 unsigned int hsv2rgb(unsigned int hsv);
+int ccSkillCheckTypeAttribute(int type);
 void ccPiLimit(float* rot);
 class ccEff;
 
@@ -117,6 +119,10 @@ public:
     void initCell(ccEnemyCell* c);
     void initCellColorHSV(ccEnemyCell* c);
     ccEnemyCell* getNewCell();
+    void setCell();
+    void ctrlCell();
+    void dispCell();
+    void ctrlRadiate();
     bool checkWeapon(int ev, int idx);
 }; /* size 0x74 */
 
@@ -1116,5 +1122,31 @@ ccEnemyWeaponCtrl::~ccEnemyWeaponCtrl()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ctrl__17ccEnemyWeaponCtrlFP10ccEntryObj);
+void ccEnemyWeaponCtrl::ctrl(ccEntryObj* lobj)
+{
+    ccEnemy* ene;
+    ccEnemyWeapon* lwp;
+    int i;
+    int st;
+
+    ene = (ccEnemy*)lobj;
+    for (i = 0, lwp = wpTop; i < wpNum; i++) {
+        if (lwp) {
+            lwp->ctrlCell();
+            if (ene->dispSW) {
+                if (lwp->checkWeapon(ene->actNum, ene->atkNum)) {
+                    if (!ene->actCnt) {
+                        st = ccSkillCheckTypeAttribute(ene->skillParam->type);
+                        lwp->init(st);
+                    }
+                    lwp->setCell();
+                }
+                lwp->dispCell();
+            }
+            lwp->ctrlRadiate();
+            lwp = lwp->next;
+        }
+    }
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", note__17ccEnemyWeaponCtrlFP10ccEntryObjP9ccAnmNote);
