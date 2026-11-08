@@ -202,7 +202,7 @@ segments:
   - [0x2f478, asm, sdk/_calloc_r]
   - [0x2f530, asm, sdk/_close_r]
   - [0x2f588, asm, sdk/quorem]
-  - [0x30a20, asm, sdk/__errno]
+  - [0x30a20, c, sdk/__errno]
   - [0x30a30, asm, sdk/fflush]
   - [0x30b48, asm, sdk/std]
   - [0x30de8, asm, sdk/fprintf]
