@@ -1,8 +1,14 @@
+#define CCCHAR_ENEMY_PARAM
 #define CCCHAR_BOSS_PARAM
 #include "include_asm.h"
 #include "source/kyviaGomora.h"
 #include "source/calc.h"
 #include "stdlib.h"
+#include "system/system.h"
+#include "source/party.h"
+#include "source/menu.h"
+#include "source/gamectrl.h"
+#include "source/bosscam.h"
 #include "system/libccs2.h"
 #include "system/libccs.h"
 #include "source/player.h"
@@ -11,6 +17,11 @@
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
 extern ccChar* cmndPcRoot;
+
+inline void SetForbid(short f, ccMenuCtrl* m)
+{
+    m->forbid = f;
+}
 
 // Inferred inline API and copy type; their names are ours.
 struct Vec4 {
@@ -251,7 +262,69 @@ void kyviaGomora::SetGomoraState(int sta)
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", Affect__11kyviaGomoraFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", Action__11kyviaGomoraFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", Main__11kyviaGomoraFv);
+void kyviaGomora::Main()
+{
+    int i;
+    ccChar* ch;
+
+    if (!exit) {
+        CalcReal(0);
+        CalcTargetInfo();
+        ccTransPosW2P(centerPosP, centerPos);
+        centerDist = ccGetDist(posP, centerPosP);
+        centerDirc = ccGetDirc(posP, centerPosP);
+        if (lockPlayer) {
+            for (i = 0; i < 3; i++) {
+                ch = ccPartyManager.memberChar[i];
+                if (ccCheckTarget(ch)) {
+                    ch->EntryAffect(this, 5, 0x7FFF, 0, 0);
+                }
+            }
+            if ((bReserveForbidMenu == 1 ? 1 : 0) && !ccMenu->forbid && ccMenu->CheckMenuType() == -1) {
+                SetForbid(1, ccMenu);
+                if (bReserveForbidChatExcept) {
+                    ccMenu->forbidChatExcept = 1;
+                }
+                bReserveForbidMenu = 0;
+                bReserveForbidChatExcept = 0;
+            }
+        }
+        else if ((bReserveForbidMenu == -1 ? 1 : 0) && ccMenu->CheckMenuType() == -1) {
+            ccMenu->forbid = 0;
+            ccMenu->forbidChatExcept = 0;
+            bReserveForbidMenu = 0;
+            bReserveForbidChatExcept = 0;
+        }
+        if (stop) {
+            stopCount++;
+            if (stopCount > 60) {
+                stopCount = 0;
+                stop = 0;
+            }
+            moveSpd = 0.0f;
+        }
+        else {
+            stopCount = 0;
+        }
+        FadeGomora();
+        Think();
+        Action();
+        Move();
+        if (bossCam) {
+            bossCam->CamMain();
+        }
+        if (stageSW) {
+            DrawStageEffect();
+        }
+        if (drawSW) {
+            PreDrawAnm();
+            setTransparency = transparency = Alpha;
+            Draw();
+            DrawAfterImages();
+        }
+    }
+}
+
 void kyviaGomora::Move()
 {
     float spd;
