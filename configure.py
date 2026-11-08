@@ -73,6 +73,7 @@ GCC_FLAGS = {
     'sdk/malloc': '-O2 -G0',
     'sdk/sceGsSetHalfOffset': '-O2 -G0',
     'sdk/_printf_r': '-O2 -G0',
+    'sdk/tanf': '-O2 -G0',
 }
 GCC_VERSIONS = {
     'sdk/_defStopDMA': '2.9', 'sdk/sceGsResetPath': '2.9',
