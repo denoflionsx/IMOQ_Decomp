@@ -211,7 +211,7 @@ segments:
   - [0x31308, asm, sdk/__sfvwrite]
   - [0x316e8, asm, sdk/_fwalk]
   - [0x31780, asm, sdk/_setlocale_r]
-  - [0x31868, asm, sdk/_lseek_r]
+  - [0x31868, c, sdk/_lseek_r]
   - [0x318c8, asm, sdk/__smakebuf]
   - [0x31a20, asm, sdk/malloc]
   - [0x31ac0, asm, sdk/malloc_extend_top]
