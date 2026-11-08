@@ -288,7 +288,52 @@ void ccBoss08_b::SetPatternMode(int m)
     patIndex = ExecPatternIndex(tbl, 0);
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", ExecPatternIndex__10ccBoss08_bFPii);
+int ccBoss08_b::ExecPatternIndex(int* _patTbl, int _index)
+{
+    int index;
+    int pattern;
+    int af;
+    short an;
+
+    index = _index;
+    pattern = _patTbl[index++];
+    // The restart shares this otherwise unused flag's constant.
+    af = 1;
+    moveSpd = 0.0f;
+    ZERO_VECTOR(moveVector);
+    if (pattern == -1) {
+        pattern = _patTbl[0];
+        index = 1;
+    }
+    patNum = pattern;
+    switch (pattern) {
+    case 19:
+        ChangeAction(23, 3, 4);
+        break;
+    case 18:
+        ChangeAction(22, 3, 4);
+        break;
+    case 17:
+        ChangeAction(21, 3, 4);
+        break;
+    case 15:
+        ChangeAction(5, 3, 4);
+        break;
+    case 16:
+        ChangeAction(4, 3, 4);
+        break;
+    case 14:
+        ChangeAction(6, 3, 4);
+        break;
+    case 1:
+        ChangeAction(3, 3, 4);
+        break;
+    default:
+        index = ccBoss::ExecPatternIndex(_patTbl, _index);
+        break;
+    }
+    return index;
+}
 
 void ccBoss08_b::ChangeAction(short n, short forbid, int af)
 {
