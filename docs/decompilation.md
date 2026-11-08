@@ -212,6 +212,9 @@ showed. The SDK entry point returns `void`; both header views declare it that wa
 `printf` wrapper first stores `_impure_ptr` in stdout's `_data` at `0x54`, then
 calls `vfprintf`. The stream record in `newlib_reent.h` follows the same newlib
 1.9 layout as the reentrancy prefix.
+`fptosi` uses libgcc's inline `iszero` predicate. Replacing it with a direct enum
+comparison changes the branch-register setup. The predicate is defined in
+`libgcc_fp.h` and emits no separate function.
 `fprintf` uses EE's single-float EABI `va_list`, a pointer into the saved GPR
 arguments. `ee_stdarg.h` restores the compiler builtins used by
 [GCC's MIPS variadic interface](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/ginclude/va-mips.h).
