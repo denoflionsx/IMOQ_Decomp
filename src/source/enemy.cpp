@@ -15,6 +15,7 @@
 #include "source/event.h"
 #include "source/gamectrl.h"
 #include "source/player.h"
+#include "source/skillparam.h"
 #include "source/world_man.h"
 #include "math.h"
 #include "system/libccs2.h"
@@ -32,6 +33,7 @@ void ccGetEnemyRace(int id, int* race, int* raceId);
 ccEnemyParamData* ccGetEnemyParam(int i);
 void ccEnemyInfluence(ccChar* ch);
 void ccSeSetParamEnemy(unsigned int param, ccChar* ch, int category);
+ccSkillParam* ccGetSkillParam(int id);
 int ccGetDrainId(int id);
 unsigned char ccCheckDrainEnemy(int id);
 ccEffect* effAfterDrain(ccChar* target, int size);
@@ -423,8 +425,130 @@ void ccEnemy::clearSkillList()
     skillNum = 0;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", initSkillList__7ccEnemyFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", setSkillRate__7ccEnemyFv);
+// Builds the usable skill list from the animation table and skill parameters.
+void ccEnemy::initSkillList()
+{
+    int num;
+    char* lanm;
+    int aflag;
+    int sflag;
+    ccEnemySkill* lst;
+    int sid;
+    ccSkillParam* spp;
+
+    skillNum = 0;
+    for (num = 0; num < 6; num++) {
+        lanm = anmTbl[num];
+        if (*lanm) {
+            aflag = 1;
+        }
+        else {
+            aflag = 0;
+        }
+        switch (num) {
+        case 0:
+        case 1:
+        case 4:
+        case 5:
+            sid = -1;
+            switch (num) {
+            case 0:
+                spp = &sParam->atc0;
+                break;
+            case 1:
+                spp = &sParam->atc1;
+                break;
+            case 4:
+                spp = &sParam->ski0;
+                break;
+            case 5:
+                spp = &sParam->ski1;
+                break;
+            }
+            if (spp->type == -1) {
+                sflag = 0;
+            }
+            else {
+                sflag = 1;
+            }
+            break;
+        case 2:
+            sid = sParam->mag0;
+            spp = ccGetSkillParam(sid);
+            if (!sid) {
+                sflag = 0;
+            }
+            else {
+                sflag = 1;
+            }
+            break;
+        case 3:
+            sid = sParam->mag1;
+            spp = ccGetSkillParam(sid);
+            if (!sid) {
+                sflag = 0;
+            }
+            else {
+                sflag = 1;
+            }
+            break;
+        }
+        if (aflag && sflag) {
+            lst = &skillList[skillNum];
+            lst->atkId = num;
+            lst->skiId = sid;
+            lst->skiParam = spp;
+            skillNum++;
+        }
+    }
+    setSkillRate();
+}
+
+// Splits the selection rate evenly, then weights it by skill.
+void ccEnemy::setSkillRate()
+{
+    ccEnemySkill* lst;
+    float lrate[6];
+    float ltotal;
+    int i;
+
+    ltotal = 0.0f;
+    for (i = 0; i < skillNum; i++) {
+        lrate[i] = 1.0f / skillNum;
+        lst = &skillList[i];
+        switch (lst->skiId) {
+        case 0x9C:
+        case 0x9D:
+        case 0x9E:
+        case 0x9F:
+        case 0xA0:
+        case 0xA1:
+        case 0xA2:
+            lrate[i] *= 1.3f;
+            break;
+        case 0xAF:
+        case 0xB0:
+        case 0xB1:
+            lrate[i] *= 1.5f;
+            break;
+        case 0x96:
+        case 0x97:
+        case 0x98:
+        case 0x99:
+        case 0x9A:
+        case 0x9B:
+        case 0xB4:
+            lrate[i] *= 0.0f;
+            break;
+        }
+        ltotal += lrate[i];
+    }
+    for (i = 0; i < skillNum; i++) {
+        lst = &skillList[i];
+        lst->percentage = lrate[i] / ltotal;
+    }
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", checkSkillList__7ccEnemyFv);
 unsigned char ccEnemy::checkSkillRange(ccChar* ch, float range)
 {
