@@ -182,6 +182,9 @@ public:
 
 class ccEnemyWeaponRad : public ccPrimRadiate {
 public:
+    ~ccEnemyWeaponRad()
+    {
+    }
     void ctrl();
 };
 
@@ -826,7 +829,30 @@ ccPrimRadiate* entryBoxRadiate(ccChar* user)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ctrl__11ccGimBoxRadFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ctrl__16ccEnemyWeaponRadFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", __ct__13ccEnemyWeaponFP13ccEnemyWpInfoP10ccEntryObj);
+#ifdef NON_MATCHING
+// Retail inlines the ccPrimRadiate destructor and its delLight call here, but
+// getNewCell keeps its initCell call; no single inline depth reproduces both.
+ccEnemyWeapon::~ccEnemyWeapon()
+{
+    info = 0;
+    user = 0;
+    dmyp = 0;
+    objp = 0;
+    tail = 0;
+    head = 0;
+    if (cell) {
+        delete[] cell;
+        cell = 0;
+    }
+    if (wpRadiate) {
+        delete (ccEnemyWeaponRad*)wpRadiate;
+        wpRadiate = 0;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", __dt__13ccEnemyWeaponFv);
+#endif
+
 void ccEnemyWeapon::init(int stype)
 {
     int i;
