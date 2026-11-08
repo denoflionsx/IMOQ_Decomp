@@ -1428,7 +1428,50 @@ void ccEnemyWeapon::init(int stype)
     head = tail = 0;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", setEdgeRate__13ccEnemyWeaponFv);
+// Sets each edge's position along the blade's longest axis, from 0 to 1.
+void ccEnemyWeapon::setEdgeRate()
+{
+    float lv0[4];
+    float lv1[4];
+    float xl;
+    float yl;
+    float zl;
+    float wl;
+    int i;
+    int ax;
+
+    for (i = 0; i < 4; i++) {
+        edgeRate[i] = 1.0f;
+    }
+    sceVu0CopyVector(lv0, info->pos[0]);
+    sceVu0CopyVector(lv1, info->pos[edgeNum - 1]);
+    xl = fabs(lv1[0] - lv0[0]);
+    yl = fabs(lv1[1] - lv0[1]);
+    zl = fabs(lv1[2] - lv0[2]);
+    if (xl >= yl && xl >= zl) {
+        wl = xl;
+        ax = 0;
+    }
+    else if (yl >= xl && yl >= zl) {
+        wl = yl;
+        ax = 1;
+    }
+    else if (zl >= xl && zl >= yl) {
+        wl = zl;
+        ax = 2;
+    }
+    else {
+        for (i = 0; i < edgeNum; i++) {
+            edgeRate[i] = 1.0f / edgeNum * i;
+        }
+        return;
+    }
+    for (i = 0; i < edgeNum; i++) {
+        sceVu0CopyVector(lv1, info->pos[i]);
+        edgeRate[i] = fabs(lv1[ax] - lv0[ax]) / wl;
+    }
+}
+
 void ccEnemyWeapon::initCell(ccEnemyCell* c)
 {
     c->life = 0;
@@ -1481,7 +1524,67 @@ ccEnemyCell* ccEnemyWeapon::getNewCell()
     return c;
 }
 
+#ifdef NON_MATCHING
+// Register pressure: retail keeps i in $fp and spills the lc[1]/lc[2] copies instead.
+// Clamps v to at least min. The name is ours.
+inline float ccLowerLimit(float v, float min)
+{
+    if (v < min) {
+        v = min;
+    }
+    return v;
+}
+
+// Inserts spline-interpolated cells between the two newest-but-one cells.
+void ccEnemyWeapon::interpolateCell()
+{
+    ccEnemyCell* lcp;
+    ccEnemyCell* lc[4];
+    int i;
+    int j;
+    ccEnemyCell* icp;
+    ccEnemyCell* lpre;
+    ccEnemyCell* lnext;
+    ccPrimVert* lvp;
+    float rate;
+    int inum;
+
+    for (i = 0, lcp = head; i < 4; i++) {
+        lc[3 - i] = lcp;
+        lcp = lcp->next;
+    }
+    inum = info->inpNum + 1;
+    lpre = lc[2];
+    lnext = lc[1];
+    rate = 1.0f / inum;
+    for (i = 1; i < inum; i++) {
+        icp = getNewCell();
+        lpre->next = icp;
+        icp->pre = lpre;
+        icp->next = lnext;
+        lnext->pre = icp;
+        icp->life = ccLowerLimit(lpre->life - (lpre->life - lnext->life) * (rate * i), 1.0f);
+        icp->insert = 1;
+        for (j = 0; j < edgeNum; j++) {
+            ccTransPosFW2LW(lc[0]->vert[j].pos, lc[0]->vert[j].pos);
+            ccTransPosFW2LW(lnext->vert[j].pos, lnext->vert[j].pos);
+            ccTransPosFW2LW(lc[2]->vert[j].pos, lc[2]->vert[j].pos);
+            ccTransPosFW2LW(lc[3]->vert[j].pos, lc[3]->vert[j].pos);
+            lvp = &icp->vert[j];
+            if (type & 0x20) {
+                eneSplineB(lvp->pos, lc[3]->vert[j].pos, lc[2]->vert[j].pos, lnext->vert[j].pos, lc[0]->vert[j].pos, rate * i);
+            }
+            else {
+                eneSplineH(lvp->pos, lc[3]->vert[j].pos, lc[2]->vert[j].pos, lnext->vert[j].pos, lc[0]->vert[j].pos, rate * i, info->inpAlpha);
+            }
+        }
+        lpre = icp;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", interpolateCell__13ccEnemyWeaponFv);
+#endif
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", makePacketCell__13ccEnemyWeaponFP10ccPrimVerti);
 // Builds the weapon's world matrix from its object and dummy. The name is ours.
 inline void ccEnemyWeapon::getMatrix(float (*mat)[4])
