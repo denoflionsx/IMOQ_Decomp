@@ -285,7 +285,49 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", CheckCountAtkTime__9kyviaC
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", CheckCountGomora__9kyviaCoreFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", CheckCountAtkTimeEX__9kyviaCoreFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", CheckCountGomoraEX__9kyviaCoreFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", SetCoreState__9kyviaCoreFi);
+void kyviaCore::SetCoreState(int ste)
+{
+    switch (ste) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+        break;
+    case 7:
+        if (CoreState != 7) {
+            FadeInGomora();
+            CoreState = 7;
+            if (!Myattribute) {
+                if (Aura) {
+                    Aura->pauseFlag = 0;
+                }
+            }
+            else if (Aura2) {
+                Aura2->pauseFlag = 0;
+            }
+        }
+        FadeFlg = 0;
+        break;
+    case 8:
+        // Retail tests with || here, so both conditions are always true.
+        if (CoreState != 8 || CoreState != 6) {
+            tempState = CoreState;
+        }
+        if (CoreState != 8 || CoreState != 6) {
+            timeFlg = 0.0f;
+            EraseCmndTarget();
+            CoreState = 8;
+            FadeOutGomora();
+        }
+        FadeFlg = 0;
+        break;
+    }
+    CoreState = ste;
+}
+
 int kyviaCore::GetActNum()
 {
     int check;
