@@ -36,7 +36,7 @@ GCC_FLAGS = {
     'sdk/atan2f': '-O2 -G0', 'sdk/fmod': '-O2 -G0',
     'sdk/fmodf': '-O2 -G0', 'sdk/sceGifPkReserve': '-O2 -G0',
     'sdk/sqrt': '-O2 -G0', 'sdk/sqrtf': '-O2 -G0',
-    'sdk/_defStopDMA': '-O2 -G0',
+    'sdk/_defStopDMA': '-O2 -G0', 'sdk/sceGifPkOpenGifTag': '-O2 -G0',
 }
 GCC_VERSIONS = {'sdk/_defStopDMA': '2.9'}
 FILE_FLAGS = {
