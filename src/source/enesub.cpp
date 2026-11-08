@@ -746,7 +746,76 @@ void ccPrimRadiate::create()
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", createPlate__13ccPrimRadiateFPA4_f);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", createRing__13ccPrimRadiateFPA4_f);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", disp__13ccPrimRadiateFP10ccPrimPart);
+// Starts a new double-buffered packet for pnum segments. The name is ours.
+inline bool ccPrimPacket::open(int pnum)
+{
+    packetNum = 0;
+    sortZ = 0.0f;
+    flip = (flip + 1) & 1;
+    packetSize = pnum * 4 + 6;
+    packetTop = (cczQW*)worldman->effLayer->packetCtrl.GetWork(packetSize * sizeof(cczQW) * 2);
+    return packetTop == 0 ? false : true;
+}
+
+// Packs a 32-bit colour into the RGBAQ register layout. The name is ours.
+inline u_long128 ccRgbaq(unsigned int col)
+{
+    cczQW q;
+    unsigned long lcol = col;
+
+    q.ul64[0] = (lcol & 0xFF) | ((lcol & 0xFF00) << 24);
+    q.ul64[1] = ((lcol & 0xFF0000) >> 16) | ((lcol & 0xFF000000) << 8);
+    return *(u_long128*)&q;
+}
+
+void ccPrimRadiate::disp(ccPrimPart* ptop)
+{
+    class S {
+    public:
+        cczQW v[4];
+        cczQW c[4];
+        float tp[4];
+    };
+    ccPrimPart* lc;
+    ccPrimVert* lv;
+    int i;
+    S* s;
+
+    if (packet.open(pnum * 2) == false) {
+        return;
+    }
+    worldman->SetActiveLayer(6);
+    s = (S*)ccSpadAlloc(sizeof(S));
+    for (i = 0; i < pnum; i++) {
+        lc = &ptop[i];
+        lv = &lc->vert[0];
+        ccTransPosFW2LW(lv->pos, lv->pos);
+        sceVu0CopyVector(s->tp, lv->pos);
+        sceVu0RotTransPers(s->v[0].i32, ccLayer::active->view->world_screen, s->tp, 0);
+        s->c[0].ul128 = ccRgbaq(lv->color);
+        lv = &lc->vert[1];
+        ccTransPosFW2LW(lv->pos, lv->pos);
+        sceVu0CopyVector(s->tp, lv->pos);
+        sceVu0RotTransPers(s->v[1].i32, ccLayer::active->view->world_screen, s->tp, 0);
+        s->c[1].ul128 = ccRgbaq(lv->color);
+        lv = &lc->vert[2];
+        ccTransPosFW2LW(lv->pos, lv->pos);
+        sceVu0CopyVector(s->tp, lv->pos);
+        sceVu0RotTransPers(s->v[2].i32, ccLayer::active->view->world_screen, s->tp, 0);
+        s->c[2].ul128 = ccRgbaq(lv->color);
+        lv = &lc->vert[3];
+        ccTransPosFW2LW(lv->pos, lv->pos);
+        sceVu0CopyVector(s->tp, lv->pos);
+        sceVu0RotTransPers(s->v[3].i32, ccLayer::active->view->world_screen, s->tp, 0);
+        s->c[3].ul128 = ccRgbaq(lv->color);
+        packet.makePacket(s->v[0], s->c[0], s->v[1], s->c[1], 0);
+        packet.makePacket(s->v[2], s->c[2], s->v[3], s->c[3], 1);
+    }
+    ccSys->spadAdrs = (unsigned int)s;
+    packet.sendPacket(0);
+    worldman->SetActiveLayer(0);
+}
+
 void ccPrimRadiate::main()
 {
     if (radFlag) {
@@ -1678,17 +1747,6 @@ void ccEnemyWeapon::interpolateCell()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", interpolateCell__13ccEnemyWeaponFv);
 #endif
 
-// Packs a 32-bit colour into the RGBAQ register layout. The name is ours.
-inline u_long128 ccRgbaq(unsigned int col)
-{
-    cczQW q;
-    unsigned long lcol = col;
-
-    q.ul64[0] = (lcol & 0xFF) | ((lcol & 0xFF00) << 24);
-    q.ul64[1] = ((lcol & 0xFF0000) >> 16) | ((lcol & 0xFF000000) << 8);
-    return *(u_long128*)&q;
-}
-
 // Raises a colour's alpha by 10%, clamped. The name is ours.
 inline unsigned int ccAlphaUp(unsigned int col)
 {
@@ -1906,17 +1964,6 @@ void ccEnemyWeapon::ctrlCell()
         }
         lc = lc->next;
     }
-}
-
-// Starts a new double-buffered packet for pnum segments. The name is ours.
-inline bool ccPrimPacket::open(int pnum)
-{
-    packetNum = 0;
-    sortZ = 0.0f;
-    flip = (flip + 1) & 1;
-    packetSize = pnum * 4 + 6;
-    packetTop = (cczQW*)worldman->effLayer->packetCtrl.GetWork(packetSize * sizeof(cczQW) * 2);
-    return packetTop == 0 ? false : true;
 }
 
 void ccEnemyWeapon::dispCell()
