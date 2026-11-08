@@ -309,7 +309,8 @@ segments:
   - [0x1ee010, .data, source/pgrider]
   - [0x1ee118, .data, source/ccnavi]
   - [0x1ee130, data, source/efftblB]
-  - [0x1f1560, data, source/enemytbl]
+  - {start: 0x1f1560, type: data, name: source/enemytbl, linker_entry: false}
+  - {start: auto, type: o, name: src/source/enemytbl.cpp, section: .data, linker_section_order: .data}
   - {start: 0x2128b0, type: data, name: source/bosstbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/bosstbl.cpp, section: .data, linker_section_order: .data}
   - [0x213ca0, data, source/navitbl]
@@ -454,7 +455,8 @@ segments:
   - [0x2ae358, .rodata, source/ccnavi]
   - [0x2ae360, .rodata, source/BreakMirror]
   - [0x2ae44d, pad, pad_2AE44D]
-  - [0x2ae450, rodata, source/enemytbl]
+  - {start: 0x2ae450, type: rodata, name: source/enemytbl, linker_entry: false}
+  - {start: auto, type: o, name: src/source/enemytbl.cpp, section: .rodata, linker_section_order: .rodata}
   - {start: 0x2b02d8, type: rodata, name: source/bosstbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/bosstbl.cpp, section: .rodata, linker_section_order: .rodata}
   - {start: 0x2b0478, type: rodata, name: source/npctbl, linker_entry: false}
