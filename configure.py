@@ -55,8 +55,9 @@ GCC_FLAGS = {
     'sdk/__muldi3': '-O2 -G0',
     'sdk/srand': '-O2 -G0',
     'sdk/__unpack_f': '-O2 -G0',
+    'sdk/sceGifPkCnt': '-O2 -G0',
 }
-GCC_VERSIONS = {'sdk/_defStopDMA': '2.9', 'sdk/sceGsResetPath': '2.9'}
+GCC_VERSIONS = {'sdk/_defStopDMA': '2.9', 'sdk/sceGsResetPath': '2.9', 'sdk/sceGifPkCnt': '2.9'}
 GCC_AS_VERSIONS = {'sdk/__fixsfdi': '2.9', 'sdk/sceGsResetPath': '2.96'}
 FILE_FLAGS = {
     'source/mwUtils_PS2': '-O2', 'system/main': '-O2',
