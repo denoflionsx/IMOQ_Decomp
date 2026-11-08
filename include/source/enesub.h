@@ -16,6 +16,18 @@ public:
     /* 0x08 */ int packetNum;
     /* 0x0C */ int packetSize;
     /* 0x10 */ cczQW* packetTop;
+
+    ccPrimPacket()
+    {
+        flip = 0;
+        sortZ = 0.0f;
+        packetNum = 0;
+        packetSize = 0;
+        packetTop = 0;
+    }
+    ~ccPrimPacket()
+    {
+    }
 }; /* size 0x14 */
 typedef char check_size_ccPrimPacket[sizeof(ccPrimPacket) == 0x14 ? 1 : -1];
 
