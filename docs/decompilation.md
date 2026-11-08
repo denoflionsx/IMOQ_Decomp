@@ -161,6 +161,9 @@ and `longlong.h`. Their notices are retained in the source, with the GPL text in
 The prefix in `newlib_reent.h` follows the
 [newlib 1.9 layout](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/include/sys/reent.h),
 through that field; it does not model the rest of the reentrancy object.
+Retail `__unpack_f` flushes exponent-zero inputs to `CLASS_ZERO`, including
+nonzero subnormal fractions. Every nonzero exponent follows the normal-number
+path; the fraction gains seven guard bits and an implicit one at bit 30.
 `fprintf` uses EE's single-float EABI `va_list`, a pointer into the saved GPR
 arguments. `ee_stdarg.h` restores the compiler builtins used by
 [GCC's MIPS variadic interface](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/ginclude/va-mips.h).
