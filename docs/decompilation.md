@@ -198,6 +198,11 @@ instead of an out-of-line function call.
 call's result through a local. `libgraph_c.h` preserves the named double-buffer
 members and SDK record sizes, with opaque register aggregates for this C caller;
 the detailed C++ bitfields remain in `libgraph.h`. `sceGsPutDispEnv` returns `void`.
+`mw/gcc_wrapper` uses MWCC's C frontend with `-O3,p`, which enables the retail
+delay-slot scheduling. Its unsigned conversion and comparison adapters follow
+the [CodeWarrior bridge in recvx-decomp](https://github.com/AshfordFamily/recvx-decomp/blob/23bc6cb06c1b0e1093eeba0abca566dadec69a64/src/ps2/veronica/prog/gcc_wrapper.c),
+with the MIT notice retained. `dpcmp` uses an ordinary `int` declaration; replacing
+the explicit calls with C double comparisons changes the generated tests.
 `fprintf` uses EE's single-float EABI `va_list`, a pointer into the saved GPR
 arguments. `ee_stdarg.h` restores the compiler builtins used by
 [GCC's MIPS variadic interface](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/ginclude/va-mips.h).
