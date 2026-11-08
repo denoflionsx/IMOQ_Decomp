@@ -144,6 +144,10 @@ Comparison copies normalize GCC's ELF ABI flags; link copies omit `.mdebug` and
 `.mdebug.eabi64`, which MWLD cannot place. Compiler-only raw objects stay untouched.
 The historical EE assembler expands `move` to `daddu`; current binutils use `or`.
 Both perform a move, but `abs` needs the former for an instruction-exact match.
+`fprintf` uses EE's single-float EABI `va_list`, a pointer into the saved GPR
+arguments. `ee_stdarg.h` restores the compiler builtins used by
+[GCC's MIPS variadic interface](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/ginclude/va-mips.h).
+The compiler supplies the GPR and FPR spills; they are not explicit source locals.
 
 `GCC_VERSIONS` selects EE GCC 2.9-ee-991111-01 for the default MPEG DMA callbacks;
 2.96 adds a stack frame to those calls. Their partial `MpegSys` type names the
