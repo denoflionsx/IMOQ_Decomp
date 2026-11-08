@@ -19,6 +19,7 @@ float sqrtf(float x);
 float cosf(float x);
 float tanf(float x);
 float fmodf(float x, float y);
+float modff(float x, float* iptr);
 #ifdef __cplusplus
 }
 #endif
