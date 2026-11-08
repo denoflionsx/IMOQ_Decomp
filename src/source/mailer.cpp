@@ -83,6 +83,13 @@ static inline float Div(float a, float b)
     return a / b;
 }
 
+// Y of a window's bottom tile row. The name is ours; retail inlines it, which makes MWCC
+// evaluate this SetPos argument before resmask.
+static inline float BottomRowY(float hi, int y)
+{
+    return hi - 8.0f + y;
+}
+
 
 int MailList_control::MainMailer()
 {
@@ -1204,7 +1211,6 @@ void MailList_control::SetA(ccKanji* kanji, int alpha)
     }
 }
 
-#ifdef NON_MATCHING
 void MailList_control::ResWindow(RECT* SetSize, int Sety)
 {
     int X;
@@ -1223,7 +1229,7 @@ void MailList_control::ResWindow(RECT* SetSize, int Sety)
         wid = SetSize->wid;
     }
     for (X = 0; X <= wid; X += 8) {
-        if (X >= 8) {
+        if (X > 7) {
             resmask->SetTexPos(8, 31, 1);
         }
         else {
@@ -1251,7 +1257,7 @@ void MailList_control::ResWindow(RECT* SetSize, int Sety)
         }
     }
     for (X = 0; X <= wid; X += 8) {
-        if (X >= 8) {
+        if (X > 7) {
             resmask->SetTexPos(8, 47, 1);
         }
         else {
@@ -1260,13 +1266,10 @@ void MailList_control::ResWindow(RECT* SetSize, int Sety)
         if (!(X < wid - 8.0f)) {
             resmask->SetTexPos(16, 47, 1);
         }
-        resmask->SetPos(X, hi - 8.0f + Sety);
+        resmask->SetPos(X, BottomRowY(hi, Sety));
         resmask->MakePacket(0, 1);
     }
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/mailer", ResWindow__16MailList_controlFP4RECTi);
-#endif
 
 void MailList_control::SetLength(int breakRemit)
 {
