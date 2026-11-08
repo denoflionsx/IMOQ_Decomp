@@ -59,7 +59,11 @@ public:
     ~ccScFade();
     void Init();
     void SendPacket();
+#ifdef CCSCFADE_DEFAULT_HEIGHT
+    int EntryFlash(int t, int c0, float dx, float dy, float sx, float sy = 384.0f);
+#else
     int EntryFlash(int t, int c0, float dx, float dy, float sx, float sy);
+#endif
     int EntryFlash2(int t0, int t1, int c0, float dx, float dy, float sx, float sy);
     int EntryFlash3(int t0, int t1, int t2, int c0, float dx = 0.0f, float dy = 0.0f, float sx = 512.0f, float sy = 384.0f);
     int EntryFade(int t, int c0, int c1, float dx, float dy, float sx, float sy);
