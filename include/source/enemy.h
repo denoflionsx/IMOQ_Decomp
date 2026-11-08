@@ -130,6 +130,7 @@ public:
     void startSkill();
     void affectSkill();
     unsigned char checkSkillRange(ccChar* ch, float range);
+    ccChar* selectSkillTarget(int sid, ccSkillParam* spp);
     unsigned char affectEnemy();
     void routineEnemy();
     void entryDrainEnemy();

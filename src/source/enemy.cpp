@@ -24,6 +24,9 @@
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
+extern ccChar* cmndPcRoot;
+extern ccChar* cmndEneRoot;
+
 static ccEnemy* ccEnemyNoteChar;
 
 int ccCheckActiveEnemy();
@@ -34,6 +37,8 @@ ccEnemyParamData* ccGetEnemyParam(int i);
 void ccEnemyInfluence(ccChar* ch);
 void ccSeSetParamEnemy(unsigned int param, ccChar* ch, int category);
 ccSkillParam* ccGetSkillParam(int id);
+int ccCheckConditionSkillSuccess(ccChar* ch, int sid);
+int ccCheckTargetConditionBySkill(ccChar* ch, int sid);
 int ccGetDrainId(int id);
 unsigned char ccCheckDrainEnemy(int id);
 ccEffect* effAfterDrain(ccChar* target, int size);
@@ -635,7 +640,59 @@ unsigned char ccEnemy::checkSkillRange(ccChar* ch, float range)
     return ret;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", selectSkillTarget__7ccEnemyFiP12ccSkillParam);
+// Picks a skill target by the skill's target type: the weakest enemy below half
+// life, the first affected enemy, or the player with the lowest tolerance.
+ccChar* ccEnemy::selectSkillTarget(int sid, ccSkillParam* spp)
+{
+    ccTolerance* tot;
+    float perMin;
+    float per;
+    ccChar* ret;
+    ccChar* cmnd;
+
+    ret = 0;
+    perMin = -1.0f;
+    if (sid == -1) {
+        return 0;
+    }
+    if (spp->type & 0x40000) {
+        for (cmnd = cmndEneRoot; cmnd; cmnd = cmnd->cmndLink) {
+            if (checkSkillRange(cmnd, spp->triggerRange)) {
+                per = ((ccEnemy*)cmnd)->lifeRate;
+                if (per < 0.5f && (perMin > per || perMin == -1.0f)) {
+                    ret = cmnd;
+                    perMin = per;
+                }
+            }
+        }
+    }
+    else if (spp->type & 0x10000) {
+        for (cmnd = cmndEneRoot; cmnd; cmnd = cmnd->cmndLink) {
+            if (checkSkillRange(cmnd, spp->triggerRange) && !ccCheckTargetConditionBySkill(cmnd, sid)) {
+                return cmnd;
+            }
+        }
+    }
+    else if (spp->type & 0x20000) {
+        for (cmnd = cmndPcRoot; cmnd; cmnd = cmnd->cmndLink) {
+            if (checkSkillRange(cmnd, spp->triggerRange) && !ccCheckTargetConditionBySkill(cmnd, sid) && ccCheckConditionSkillSuccess(cmnd, sid)) {
+                if (((ccEntryObj*)cmnd)->ccs2Flag) {
+                    per = 2000.0f;
+                }
+                else {
+                    tot = &((ccSpcParam*)cmnd->personality)->real.tolerance;
+                    per = tot->body + tot->spirit;
+                }
+                if (perMin > per || perMin == -1.0f) {
+                    ret = cmnd;
+                    perMin = per;
+                }
+            }
+        }
+    }
+    return ret;
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", selectAttack__7ccEnemyFv);
 void ccEnemy::setInterval()
 {
