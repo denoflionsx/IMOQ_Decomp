@@ -295,12 +295,15 @@ void ccThBoss06(ccTscb* tscb)
     }
 }
 
-#ifdef NON_MATCHING
-// The actAnmTbl store allocates this and the table address to swapped registers.
 ccBoss06::ccBoss06()
 {
     SetBaseParam(ccGetBossParam(5), &param);
-    actAnmTbl = BOSS06AnmTbl;
+    {
+        // FAKEMATCH: the local copy loads this before the table address, as retail does.
+        ccBoss06* b = this;
+
+        b->actAnmTbl = BOSS06AnmTbl;
+    }
     OffExit();
     OnDraw();
     OnBodyHit();
@@ -346,9 +349,6 @@ ccBoss06::ccBoss06()
     SetBlendTypeAfterImage(0);
     SetPatternMode(0);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", __ct__8ccBoss06Fv);
-#endif
 ccBoss06::~ccBoss06()
 {
     delete anm;
@@ -496,7 +496,6 @@ void ccBoss06::Action()
 {
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss06", lit1116_6AB4A8);
 void ccBoss06::Think()
 {
     switch (actNum) {
