@@ -89,7 +89,7 @@ segments:
   # Until the constructor is C, the ROOTTOWN inlines it emits are assembly and follow the compiler's inlines.
   - {start: auto, type: o, name: src/source/town01.cpp, section: .text.__ct__10ROOTTOWN01Fv .text.__dt__10ROOTTOWN01Fv .text.DrawBG__10ROOTTOWN01Fv .text.DrawObj__10ROOTTOWN01FPf .text.DrawObj2__10ROOTTOWN01FPf .text.DrawFloor__10ROOTTOWN01FPf .text.DrawMap__10ROOTTOWN01Fv .text.Draw__10ROOTTOWN01Fv .text.DrawObj__8ROOTTOWNFv .text.DrawObj2__8ROOTTOWNFv .text.DrawFloor__8ROOTTOWNFv, linker_section_order: .text}
   - {start: auto, type: o, name: src/source/town01.cpp, section: .text.DrawBG__8ROOTTOWNFv .text.DrawObj__8ROOTTOWNFPf .text.DrawObj2__8ROOTTOWNFPf .text.DrawFloor__8ROOTTOWNFPf .text.DrawMap__8ROOTTOWNFv, linker_section_order: .text}
-  - [0x238c0, asm, source/town02]
+  - [0x238c0, cpp, source/town02]
   - [0x26280, asm, source/town03]
   - [0x293c0, cpp, source/town04]
   - [0x2b850, cpp, source/town05]
@@ -252,7 +252,7 @@ segments:
   - [0x1d3df0, .data, source/fellow16]
   - [0x1d3e50, .data, source/fellow17]
   - [0x1d3eb0, .data, source/town01]
-  - [0x1d43b0, data, source/town02]
+  - [0x1d43b0, .data, source/town02]
   - [0x1d4770, data, source/town03]
   - [0x1d4ba0, .data, source/town04]
   - [0x1d4e50, .data, source/town05]
@@ -384,7 +384,7 @@ segments:
   - [0x2a5980, .rodata, source/fellow16]
   - [0x2a5a88, .rodata, source/fellow17]
   - [0x2a5b90, .rodata, source/town01]
-  - [0x2a6158, rodata, source/town02]
+  - [0x2a6158, .rodata, source/town02]
   - [0x2a6648, rodata, source/town03]
   - [0x2a6c70, .rodata, source/town04]
   - [0x2a7058, .rodata, source/town05]
