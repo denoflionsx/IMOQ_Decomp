@@ -3,11 +3,17 @@
 #include "source/enemy.h"
 #include "source/enesub.h"
 #include "source/player.h"
+#include "source/common.h"
+#include "source/world_man.h"
 #include "system/libcc3d.h"
+#include "system/libcc3d_eff.h"
+#include "system/system.h"
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
 class ccDummyPosRotChunk;
+
+unsigned int hsv2rgb(unsigned int hsv);
 class ccEff;
 
 class ccPrimVert {
@@ -121,6 +127,19 @@ public:
     /* 0x3C */ ccEnemyBrInfo* binfo;
     /* 0x40 */ ccEnemyBrParam* bparam;
     /* 0x44 */ ccEnemyBrPart* next;
+
+    void move();
+    void anim();
+
+    // Counts down the part's life and frees it at zero. The name is ours.
+    bool decLife()
+    {
+        if (--life == 0) {
+            status = 0;
+            return true;
+        }
+        return false;
+    }
 }; /* size 0x48 */
 
 class ccGimBoxRad : public ccPrimRadiate {
@@ -137,6 +156,8 @@ public:
     void ctrl();
 };
 
+extern unsigned int attrRgbTable[8];
+extern unsigned int attrHsvTable[8];
 extern ccPrimRadInfo boxRadInfo[1];
 extern ccPrimRadInfo wpRadInfo[1];
 
@@ -160,7 +181,42 @@ inline void SetCoordPos(ccCoord* c, float* pos)
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", hsv2rgb__FUi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ccFractionalRgba__FUiUif);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ccFractionalHsv__FUiff);
+// Scales an HSV colour's saturation by 1.4 - rate and its alpha by alpha.
+unsigned int ccFractionalHsv(unsigned int hsv, float rate, float alpha)
+{
+    int h;
+    int s;
+    int v;
+    int a;
+    float af;
+    unsigned int col;
+
+    v = hsv & 0xFF;
+    s = (hsv >> 8) & 0xFF;
+    h = (hsv >> 16) & 0xFF;
+    a = (hsv >> 24) & 0xFF;
+    af = s;
+    af *= 1.4f - rate;
+    s = af;
+    if (s < 0) {
+        s = 0;
+    }
+    if (s > 255) {
+        s = 255;
+    }
+    af = a;
+    af *= alpha;
+    a = af;
+    if (a < 0) {
+        a = 0;
+    }
+    if (a > 255) {
+        a = 255;
+    }
+    col = hsv2rgb((h << 16) | (s << 8) | v);
+    return (a << 24) | col;
+}
+
 // Cubic Bezier through p0..p3 at t.
 void eneSplineB(float* dp, float* p0, float* p1, float* p2, float* p3, float t)
 {
@@ -294,7 +350,31 @@ void ccEnemyEffDust(float* lpos, int num, float scale)
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ccEnemyEffDust__FPfifii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ccEnemyEffDustRing__FPfffiii);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ccEnemyEffDustRing__FP6ccCharPfffiii);
+void ccEnemyEffDustRing(ccChar* chr, float* opos, float scale, float radius, int div, int life, int ptcl)
+{
+    class S {
+    public:
+        float pos[4];
+        float vec[4];
+        float mat[4][4];
+    };
+    S* s;
+
+    s = (S*)ccSys->spadAdrs;
+    ccSys->spadAdrs += sizeof(S);
+    sceVu0CopyVector(s->vec, chr->dirc);
+    sceVu0UnitMatrix(s->mat);
+    sceVu0RotMatrix(s->mat, s->mat, s->vec);
+    sceVu0CopyVector(s->vec, opos);
+    sceVu0ApplyMatrix(s->vec, s->mat, s->vec);
+    sceVu0CopyVector(s->pos, chr->pos);
+    ccTransPosFW2LW(s->pos, s->pos);
+    sceVu0AddVector(s->pos, s->pos, s->vec);
+    s->pos[3] = 1.0f;
+    ccEnemyEffDustRing(s->pos, scale, radius, div, life, ptcl);
+    ccSys->spadAdrs = (unsigned int)s;
+}
+
 ccEnemyDustCtrl::ccEnemyDustCtrl(int dn, ccEnemyDustInfo* di, ccEntryObj* op)
 {
     ccEnemyDust* lds;
@@ -403,7 +483,26 @@ ccEnemyBreath::~ccEnemyBreath()
 }
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", initBreath__13ccEnemyBreathFP13ccEnemyBrInfo);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ctrlBreath__13ccEnemyBreathFv);
+void ccEnemyBreath::ctrlBreath()
+{
+    ccEnemyBrPart* bp;
+    int i;
+
+    for (i = 0, bp = bpart; i < 64; i++) {
+        if (bp->status) {
+            bp->move();
+            bp->anim();
+            worldman->SetActiveLayer(3);
+            bp->eff->Draw(bp->effAnmPat);
+            worldman->SetActiveLayer(0);
+            if (bp->decLife()) {
+                breathNum--;
+            }
+        }
+        bp = bp->next;
+    }
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", setBreath__13ccEnemyBreathFP14ccEnemyBrParamP10ccEntryObj);
 ccPrimRadiate* entryBoxRadiate(ccChar* user)
 {
@@ -439,7 +538,25 @@ void ccEnemyWeapon::initCell(ccEnemyCell* c)
     c->pre = c->next = 0;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", initCellColorHSV__13ccEnemyWeaponFP11ccEnemyCell);
+void ccEnemyWeapon::initCellColorHSV(ccEnemyCell* c)
+{
+    ccPrimVert* lv;
+    unsigned int hsv;
+    int i;
+
+    hsv = attrHsvTable[attr] | 0x80000000;
+    for (i = 0; i < edgeNum; i++) {
+        lv = &c->vert[i];
+        lv->calcFlag = 0;
+        if (type & 1) {
+            lv->color = attrRgbTable[attr];
+        }
+        else if (type & 2) {
+            lv->color = ccFractionalHsv(hsv, edgeRate[i], 0.7f * edgeRate[i]);
+        }
+    }
+}
+
 ccEnemyCell* ccEnemyWeapon::getNewCell()
 {
     ccEnemyCell* c;
