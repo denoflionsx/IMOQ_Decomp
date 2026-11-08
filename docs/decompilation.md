@@ -153,6 +153,10 @@ GIF reset store in the return delay slot. Its local `init_vif_regs.3` owns two
 aligned quadwords of VIF commands. The VU reset assembly's disposable zero-valued
 input operand is inferred from retail's scratch-register initialization; its
 overwritten value is never used by the surrounding C code.
+`__muldi3` matches the word-union algorithm and `umul_ppmm` primitive in
+[GCC's libgcc2](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/libgcc2.c#L290)
+and `longlong.h`. Their notices are retained in the source, with the GPL text in
+`licenses/GPL-2.0.txt`; that adapted source is subject to its own notices.
 `fprintf` uses EE's single-float EABI `va_list`, a pointer into the saved GPR
 arguments. `ee_stdarg.h` restores the compiler builtins used by
 [GCC's MIPS variadic interface](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/ginclude/va-mips.h).
