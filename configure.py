@@ -120,6 +120,7 @@ GCC_FLAGS = {
     'sdk/__fixunsdfdi': '-O2 -G0',
     'sdk/__pack_d': '-O2 -G0',
     'sdk/sinf': '-O2 -G0',
+    'sdk/__fixunssfdi': '-O2 -G0',
     'sdk/__malloc_lock': '-O2 -G0',
     'sdk/TerminateLibrary': '-O2 -G0',
 }
@@ -148,6 +149,7 @@ GCC_VERSIONS = {
 GCC_AS_VERSIONS = {
     'sdk/__fixsfdi': '2.9',
     'sdk/__fixunsdfdi': '2.9',
+    'sdk/__fixunssfdi': '2.9',
     'sdk/sceGsResetPath': '2.96',
     'sdk/_sysbitInit': '2.96',
 }
