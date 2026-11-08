@@ -178,6 +178,10 @@ iteration. The pointer wrapper calls that accessor, and the base's `end()` uses
 its accessors, preserving the shared data-pointer address in audio's movie list.
 The list and mode displays use `ccKanji::Disp`'s defaults to preserve literal-copy order.
 
+NameEntry's `FillName`, `SetLayer`, and `SetFont` are inferred inline helpers.
+In `NameEntry_Control::Init`, the fill helper keeps its counter separate from the
+caller's; the setters evaluate their arguments before loading fields.
+
 `NameCount` and `SetRealName` in NameEntry are inferred inline helper names.
 Their bodies restore the repeated name-length calculation and real-name setter;
 the inline boundaries retain argument and result temporaries.
