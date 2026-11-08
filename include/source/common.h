@@ -9,6 +9,7 @@ class ccBossParamData;
 #endif
 class ccNpcParam;
 class ccEnemyParam;
+class ccEnemyParamData;
 class ccAnm;
 class ccClump;
 class ccSpcParam;
@@ -236,6 +237,7 @@ public:
 #ifdef CCCHAR_ENEMY_PARAM
     void ClearCondition(ccEnemyParam* ep);
     void CalcReal(int flag);
+    void SetBaseParam(ccEnemyParamData* d, ccEnemyParam* b);
 #endif
 }; /* size 0xe0 */
 

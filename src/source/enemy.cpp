@@ -4,12 +4,15 @@
 #define ENEMY_ACT_MOVE
 #define CCCHAR_ENEMY_PARAM
 #include "include_asm.h"
+#include "source/calc.h"
 #include "source/effect.h"
 #include "source/enemy.h"
 #include "source/enethink.h"
+#include "source/enetable.h"
 #include "source/entctrl.h"
 #include "source/event.h"
 #include "source/gamectrl.h"
+#include "source/player.h"
 #include "math.h"
 #include "system/libccs2.h"
 #include "system/system.h"
@@ -17,6 +20,11 @@
 static ccEnemy* ccEnemyNoteChar;
 
 int ccCheckActiveEnemy();
+int ccCheckObjectSize(ccChar* tptr);
+int ccCheckDustColor(ccChar* tp);
+void ccGetEnemyRace(int id, int* race, int* raceId);
+ccEnemyParamData* ccGetEnemyParam(int i);
+void ccEnemyInfluence(ccChar* ch);
 int ccGetDrainId(int id);
 unsigned char ccCheckDrainEnemy(int id);
 ccEffect* effAfterDrain(ccChar* target, int size);
@@ -88,7 +96,44 @@ unsigned char ccEnemy::freeze()
 }
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", initEnemyCCS__7ccEnemyFP7ccEntry);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", initEnemy__7ccEnemyFP7ccEntry);
+void ccEnemy::initEnemy(ccEntry* ent)
+{
+    ccEntryParam* lep;
+    float lpos[4];
+    float lposP[4];
+
+    lep = ent->ep;
+    ccEntryParamCopy(&entParam, lep);
+    eneId = lep->id;
+    ccGetEnemyRace(eneId, &race, &raceId);
+    enePart = lep->param[3];
+    ccsc = ent->ccsc;
+    sceVu0CopyVector(lpos, lep->pos);
+    sceVu0CopyVector(pos, lpos);
+    ccTransPosW2P(lposP, lpos);
+    sceVu0CopyVector(posP, lposP);
+    sceVu0CopyVector(bpos, lpos);
+    sceVu0CopyVector(dirc, lep->dirc);
+    sceVu0CopyVector(mdirc, lep->dirc);
+    clearTarget();
+    SetBaseParam(ccGetEnemyParam(eneId), &eParam);
+    bParam = base;
+    tParam = &enemyTbl[eneId].think;
+    sParam = &enemyTbl[eneId].skill;
+    atkDellay = (ccRand() & 0x3F) + 32;
+    initEnemyCCS(ent);
+    sceVu0CopyVector(bodyHit.pos, pos);
+    bodyHit.radius = bParam->width;
+    bodyHit.height = bParam->height / 2.0f;
+    bodyHit.type = bParam->type;
+    bodyHit.mask2 = 0x40000002;
+    bodyHit.SetHitSW(1);
+    affectFunc = ccEnemyInfluence;
+    initSkillList();
+    eneSmoke = ccCheckDustColor(this);
+    eneRand = ccRand();
+}
+
 void ccEnemy::setAct(int act)
 {
     short actNumOld;
@@ -342,6 +387,48 @@ void ccEnemy::actSlide(float tMd, float pMd, float tSpd, float pSpd, float pRed)
     actMove(dirc[2], pMd, tMd, pMd, tSpd, pSpd, pRed);
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", actEscape__7ccEnemyFv);
+void ccEnemy::actEscape()
+{
+    float escReduce;
+    int escType;
+
+    if (!raceId) {
+        actEscapeX();
+        return;
+    }
+    switch (ccCheckObjectSize(this)) {
+    case 4:
+        escReduce = 1.0f;
+        break;
+    case 3:
+        escReduce = 0.8f;
+        break;
+    case 1:
+    default:
+        escReduce = 0.4f;
+        break;
+    }
+    if (!actCnt) {
+        optFlag0 = ccRand() & 1;
+        optFlag1 = ccRand() & 1;
+    }
+    switch (optFlag0) {
+    case 0:
+        escType = 0;
+        break;
+    case 1:
+        switch (optFlag1) {
+        case 0:
+            escType = 1;
+            break;
+        case 1:
+            escType = 2;
+            break;
+        }
+        break;
+    }
+    actEscape(escType, escReduce);
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", actEscape__7ccEnemyFif);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", actEscapeX__7ccEnemyFv);
