@@ -103,6 +103,33 @@ inline void SetFrameOf(ccLayer* l, float x, float y, float w, float h, float cx,
     l->view->SetFrame(x, y, w, h, cx, cy, sx, sy);
 }
 
+// The town map window. The name is ours.
+inline void SetMapFrame(ccLayer* l)
+{
+    // FAKEMATCH: the dead statements shift arena state for the SetFrame copy order.
+    if (0) {
+    }
+    if (0) {
+    }
+    (void)0;
+    struct zzSw_0 {
+        int a;
+    };
+    l->view[0].SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
+}
+
+// The town fog. The name is ours.
+inline void SetTownFog(unsigned int color)
+{
+    // FAKEMATCH: the dead local and statements shift arena state for SetFog's float order.
+    int dummy;
+
+    (void)0;
+    (void)0;
+    (void)0;
+    cc3d->SetFog(1500.0f, 10000.0f, 0.0f, 75.0f, color);
+}
+
 inline void SetScale(ccSprite* s, float w, float h)
 {
     s->sx = w;
@@ -126,8 +153,6 @@ inline void SetPosI(ccSprite* s, int x, int y)
     s->dy = y;
 }
 
-#ifdef NON_MATCHING
-
 ROOTTOWN05::ROOTTOWN05()
 {
     int i;
@@ -144,7 +169,7 @@ ROOTTOWN05::ROOTTOWN05()
     townCode = 4;
     cloudFlag = 0;
     worldman->mapLayer = new ccLayer(50, 0);
-    SetFrameOf(worldman->mapLayer, 340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
+    SetMapFrame(worldman->mapLayer);
     mapw = 140;
     maph = 256;
     stepw = 2.0f;
@@ -159,7 +184,7 @@ ROOTTOWN05::ROOTTOWN05()
     g = 0xC0;
     b = 0xF0;
     fogcolor = r | (g << 8) | (b << 16);
-    cc3d->SetFog(1500.0f, 10000.0f, 0.0f, 75.0f, fogcolor);
+    SetTownFog(fogcolor);
     SetBgColor(ccSys, fogcolor);
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
@@ -228,11 +253,6 @@ ROOTTOWN05::ROOTTOWN05()
     LensFlare[4] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sflenz_6", 0), 1);
     LensFlare[5] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sflenz_1", 0), 1);
 }
-#else
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town05", lit974_5D5780);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town05", lit975_5D5790);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/town05", __ct__10ROOTTOWN05Fv);
-#endif
 
 ROOTTOWN05::~ROOTTOWN05()
 {
