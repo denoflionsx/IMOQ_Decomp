@@ -144,7 +144,7 @@ segments:
   - [0x27258, c, sdk/isinf]
   - [0x272a0, c, sdk/isnan]
   - [0x272e0, asm, sdk/scalbn]
-  - [0x274c8, asm, sdk/sin]
+  - [0x274c8, c, sdk/sin]
   - [0x27600, asm, sdk/atanf]
   - [0x278a0, c, sdk/copysignf]
   - [0x278e0, c, sdk/cosf]
