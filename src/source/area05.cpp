@@ -80,7 +80,13 @@ LIGHT_INFO eventarea05Light[1] = {
     { 0, "LGT_se2_6lig1" },
 };
 
-#ifdef NON_MATCHING
+// The area fog. The name is ours.
+inline void SetAreaFog(unsigned int color)
+{
+    // FAKEMATCH: the dead statement shifts arena state for SetFog's float order.
+    (void)0;
+    cc3d->SetFog(9000.0f, 14000.0f, 0.0f, 70.0f, color);
+}
 
 EVENTAREA05::EVENTAREA05()
 {
@@ -121,7 +127,7 @@ EVENTAREA05::EVENTAREA05()
     g = 0xB9;
     b = 0xC8;
     unsigned int fogcolor = r | (g << 8) | (b << 16);
-    cc3d->SetFog(9000.0f, 14000.0f, 0.0f, 70.0f, fogcolor);
+    SetAreaFog(fogcolor);
     SetBgColor(ccSys, fogcolor);
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
@@ -178,10 +184,6 @@ EVENTAREA05::EVENTAREA05()
         cloud[i] = new CLOUD;
     }
 }
-#else
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/area05", lit961_5D2140);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/area05", __ct__11EVENTAREA05Fv);
-#endif
 
 EVENTAREA05::~EVENTAREA05()
 {
