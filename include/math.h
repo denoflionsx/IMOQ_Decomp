@@ -8,6 +8,7 @@ double fabs(double x);
 double copysign(double x, double y);
 float copysignf(float x, float y);
 int isnan(double x);
+int isinf(double x);
 double sqrt(double x);
 double atan2(double y, double x);
 float atan2f(float y, float x);
