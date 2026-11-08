@@ -1,6 +1,9 @@
 #ifndef NEWLIB_REENT_H
 #define NEWLIB_REENT_H
 
+#define __SWR 0x0008
+#define __SSTR 0x0200
+
 struct __sFILE;
 struct _Bigint;
 struct _reent;
