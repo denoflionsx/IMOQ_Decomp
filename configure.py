@@ -39,6 +39,7 @@ GCC_FLAGS = {
     'sdk/_defStopDMA': '-O2 -G0', 'sdk/sceGifPkOpenGifTag': '-O2 -G0',
     'sdk/abort': '-O2 -G0 -fno-optimize-sibling-calls', 'sdk/sceGifPkAddGsAD': '-O2 -G0',
     'sdk/abs': '-O2 -G0', 'sdk/fabsf': '-O2 -G0 -mcpu=r4000',
+    'sdk/__make_dp': '-O2 -G0',
 }
 GCC_VERSIONS = {'sdk/_defStopDMA': '2.9'}
 FILE_FLAGS = {
@@ -270,8 +271,10 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units, nonm
             if unit in linked:
                 raise ValueError(f'{unit}: linked source unit has no source file')
             continue
+        is_c = src.suffix.lower() == '.c'
         commands.append({'directory': str(Path.cwd()), 'file': str(src),
-                         'arguments': ['clang++', '-m32', '-std=c++98', '-Iinclude', '-Isrc', '-fsyntax-only', str(src)]})
+                         'arguments': ['clang' if is_c else 'clang++', '-m32', '-std=gnu89' if is_c else '-std=c++98',
+                                       '-Iinclude', '-Isrc', '-fsyntax-only', str(src)]})
         sources = set()
         has_assembly = re.search(r'^\s*INCLUDE_(?:ASM|RODATA)\(', ''.join(source_lines(src, sources)), re.M) is not None
         report['metadata'].update(complete=unit in linked and not has_assembly, source_path=str(src))

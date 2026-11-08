@@ -130,6 +130,9 @@ and unmodified mwccgap.
 call and live stack frame shown in retail.
 `fabsf` uses generic MIPS III scheduling (`-mcpu=r4000`) to retain the retail
 ordering of its sign-mask construction and word load.
+The soft-float parts layout in `libgcc_fp.h` follows the [libgcc fp-bit interface](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/config/fp-bit.c#L312).
+Retail `__make_dp`, `__pack_d`, and `fptodp` confirm the classification, sign,
+exponent, and 64-bit fraction at offsets `0`, `4`, `8`, and `0x10`.
 Comparison copies normalize GCC's ELF ABI flags; link copies omit `.mdebug` and
 `.mdebug.eabi64`, which MWLD cannot place. Compiler-only raw objects stay untouched.
 The historical EE assembler expands `move` to `daddu`; current binutils use `or`.
