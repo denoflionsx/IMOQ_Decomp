@@ -171,6 +171,11 @@ those register mismatches.
 `ccGame::SetInBattleDist()` is also inferred. Calling it captures the game pointer
 before loading the distance constant in `thinkGold`.
 
+The mailer's `ResKanji()` accessor and stream/name `ccClump` constructor overload
+are inferred inline APIs. The accessor preserves the array-base temporary in
+kanji draw arguments; the constructor performs the stream lookup after base
+initialization. Their declarations are scoped to avoid changing other TUs' compiler state.
+
 Lighting clears its four vectors in one native asm block. Separate C stores let
 the scheduler move call-argument setup between the stores.
 
