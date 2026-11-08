@@ -121,6 +121,7 @@ public:
     void initCell(ccEnemyCell* c);
     void initCellColorHSV(ccEnemyCell* c);
     ccEnemyCell* getNewCell();
+    void makePacketCell(ccPrimVert* lv, int kick);
     void getMatrix(float (*mat)[4]);
     void interpolateCell();
     void setEdgeRate();
@@ -1626,7 +1627,72 @@ void ccEnemyWeapon::ctrlCell()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", dispCell__13ccEnemyWeaponFv);
+// Starts a new double-buffered packet for pnum segments. The name is ours.
+inline bool ccPrimPacket::open(int pnum)
+{
+    packetNum = 0;
+    sortZ = 0.0f;
+    flip = (flip + 1) & 1;
+    packetSize = pnum * 4 + 6;
+    packetTop = (cczQW*)worldman->effLayer->packetCtrl.GetWork(packetSize * sizeof(cczQW) * 2);
+    return packetTop == 0 ? false : true;
+}
+
+void ccEnemyWeapon::dispCell()
+{
+    ccEnemyCell* lc;
+    ccPrimVert* lv;
+    int i;
+    int j;
+    int pnum;
+    ccEnemyCell* c_cell;
+    int c_edge;
+    int kick;
+
+    if (head != tail) {
+        pnum = 0;
+        for (i = 0; i < cellNum; i++) {
+            c_cell = &cell[i];
+            if (c_cell->life) {
+                for (j = 0; j < edgeNum - 1; j++) {
+                    pnum++;
+                }
+            }
+            for (j = 0; j < edgeNum; j++) {
+                lv = &c_cell->vert[j];
+                lv->calcFlag = 0;
+            }
+        }
+        if (type & 4) {
+            if (packet.open(pnum) == false) {
+                return;
+            }
+        }
+        if (type & 8) {
+            if (packetL.open(pnum) == false) {
+                return;
+            }
+        }
+        worldman->SetActiveLayer(6);
+        for (c_edge = 0, i = 0; i < edgeNum - 1; c_edge++, i++) {
+            c_cell = head;
+            for (j = 0; j < cellActive; j++) {
+                kick = j ? 1 : 0;
+                lv = &c_cell->vert[c_edge];
+                makePacketCell(lv, kick);
+                c_cell = c_cell->next;
+            }
+        }
+        if (type & 8) {
+            packetL.sendPacket(1);
+        }
+        if (type & 4) {
+            packet.sendPacket(0);
+        }
+        worldman->SetActiveLayer(0);
+    }
+}
+
 void ccEnemyWeapon::ctrlRadiate()
 {
     ccEnemyCell llc;
