@@ -180,7 +180,39 @@ void kyviaGomora::Move()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", DepartureMove__11kyviaGomoraFv);
+// Moves along the departure path; returns 1 once it is finished.
+int kyviaGomora::DepartureMove()
+{
+    if (KyviaExFlg) {
+        if (Alpha >= 1.0f) {
+            return 1;
+        }
+        return 0;
+    }
+    if (time > 1.0f) {
+        time = 0.0f;
+        timeMode++;
+    }
+    switch (timeMode) {
+    case 1:
+        MoveSpline(DpVec1, DpVec1, DpVec2, DpVec3, 0.0f);
+        break;
+    case 2:
+        MoveSpline(DpVec1, DpVec2, DpVec3, DpVec4, 0.0f);
+        break;
+    case 3:
+        MoveSpline(DpVec2, DpVec3, DpVec4, DpVec4, 0.0f);
+        break;
+    case 4:
+        timeFlg = 1;
+        return 1;
+    }
+    if (timeMode < 4) {
+        time += 30.0f * timeCount;
+    }
+    return 0;
+}
+
 void kyviaGomora::NextGList()
 {
     if (MasterList[NowListNum + 1]) {
@@ -291,7 +323,39 @@ int kyviaGomora::GetRndSkill(int type)
     return skill;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", MoveGomora__11kyviaGomoraFv);
+void kyviaGomora::MoveGomora()
+{
+    if (!state && !timeFlg) {
+        timeFlg = 1;
+    }
+    if (timeFlg) {
+        if (time > 1.0f) {
+            time = 0.0f;
+            timeMode++;
+        }
+        switch (timeMode) {
+        case 1:
+            MoveSpline(SpVec1, SpVec1, SpVec2, SpVec3, 0.0f);
+            break;
+        case 2:
+            MoveSpline(SpVec1, SpVec2, SpVec3, SpVec4, 0.0f);
+            break;
+        case 3:
+            MoveSpline(SpVec2, SpVec3, SpVec4, SpVec4, 0.0f);
+            break;
+        case 4:
+            SetSpPoint();
+            timeMode = 1;
+            break;
+        default:
+            timeMode = 1;
+            SetSpPoint();
+            break;
+        }
+        time += timeCount;
+    }
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", FadeGomora__11kyviaGomoraFv);
 void kyviaGomora::SwitchActionPattern()
 {
