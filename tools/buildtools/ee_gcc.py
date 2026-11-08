@@ -6,22 +6,24 @@ import tempfile
 from pathlib import Path
 
 from tools.setup import GCC_TOOLCHAINS, file_matches
-from .elf_patcher import CROSS
+from .elf_patcher import fix
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--compiler', required=True)
     parser.add_argument('--cpp', required=True)
+    parser.add_argument('--assembler', required=True)
     parser.add_argument('--source', required=True, type=Path)
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--raw', required=True, type=Path)
     parser.add_argument('flags', nargs=argparse.REMAINDER)
     args = parser.parse_args()
-    profile = next((p for p in GCC_TOOLCHAINS.values() if p['compiler'] == args.compiler and p['cpp'] == args.cpp), None)
+    profile = next((p for p in GCC_TOOLCHAINS.values() if p['compiler'] == args.compiler and p['cpp'] == args.cpp and p['assembler'] == args.assembler), None)
     if profile is None:
-        parser.exit(1, 'Unknown EE GCC compiler/preprocessor pair\n')
-    for path, expected in ((args.compiler, profile['compiler_hash']), (args.cpp, profile['cpp_hash'])):
+        parser.exit(1, 'Unknown EE GCC toolchain\n')
+    for tool in ('compiler', 'cpp', 'assembler'):
+        path, expected = profile[tool], profile[tool + '_hash']
         if not file_matches(Path(path), expected):
             parser.exit(1, 'EE GCC checksum mismatch; run tools/setup.py\n')
     flags = args.flags[1:] if args.flags[:1] == ['--'] else args.flags
@@ -34,10 +36,12 @@ def main():
         cpp = [args.cpp, '-Iinclude']
         subprocess.run([*cpp, str(args.source), str(preprocessed)], check=True)
         subprocess.run([args.compiler, '-quiet', *flags, str(preprocessed), '-o', str(assembly)], check=True)
-        subprocess.run([CROSS + 'as', '-EL', '-march=r5900', '-mabi=o64', '-G0', '-no-pad-sections',
-                        '-mno-pdr', '-mno-branch-relocs', '-o', str(args.raw), str(assembly)], check=True)
+        subprocess.run([args.assembler, '-EL', '-mcpu=5900', '-mips3', '-G0',
+                        '-o', str(args.raw), str(assembly)], check=True)
         dependencies = subprocess.check_output([*cpp, '-MM', str(args.source)], text=True)
-    args.output.write_bytes(args.raw.read_bytes())
+    diagnostic = bytearray(args.raw.read_bytes())
+    fix(diagnostic)
+    args.output.write_bytes(diagnostic)
     target = str(args.output).replace('$', '$$').replace('#', r'\#').replace(' ', r'\ ')
     Path(str(args.output) + '.d').write_text(target + ':' + dependencies.partition(':')[2])
 

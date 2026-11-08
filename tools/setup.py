@@ -13,6 +13,8 @@ COMPILER_HASH = '488675890770ef9940a0db12ae2181e729bad55bccd8991e0d370754e4a021b
 GCC_TOOLCHAINS = {
     '2.96': {
         'root': 'tools/toolchain/ee-gcc2.96',
+        'assembler': 'tools/toolchain/ee-gcc2.96/ee/bin/as',
+        'assembler_hash': 'b8cfdb6ecb6931642914020f92a62e653378f57230eed4895f69afa050d47b5e',
         'compiler': 'tools/toolchain/ee-gcc2.96/lib/gcc-lib/ee/2.96-ee-001003-1/cc1',
         'cpp': 'tools/toolchain/ee-gcc2.96/lib/gcc-lib/ee/2.96-ee-001003-1/cpp0',
         'url': 'https://github.com/decompme/compilers/releases/download/compilers/ee-gcc2.96.tar.xz',
@@ -22,6 +24,8 @@ GCC_TOOLCHAINS = {
     },
     '2.9': {
         'root': 'tools/toolchain/ee-gcc2.9-991111a',
+        'assembler': 'tools/toolchain/ee-gcc2.9-991111a/ee/bin/as',
+        'assembler_hash': 'b086aa22d765e505d4e5158158dd598db5fc99a81420e5e859827ea93ccfccb0',
         'compiler': 'tools/toolchain/ee-gcc2.9-991111a/lib/gcc-lib/ee/2.9-ee-991111-01/cc1',
         'cpp': 'tools/toolchain/ee-gcc2.9-991111a/lib/gcc-lib/ee/2.9-ee-991111-01/cpp',
         'url': 'https://github.com/decompme/compilers/releases/download/compilers/ee-gcc2.9-991111a.tar.xz',
@@ -99,7 +103,7 @@ def main():
             if not file_matches(path, expected):
                 raise ValueError(f'{label} executable checksum mismatch')
     for version, profile in GCC_TOOLCHAINS.items():
-        gcc_tools = ((profile['compiler'], profile['compiler_hash']), (profile['cpp'], profile['cpp_hash']))
+        gcc_tools = tuple((profile[tool], profile[tool + '_hash']) for tool in ('compiler', 'cpp', 'assembler'))
         if not all(file_matches(Path(path), expected) for path, expected in gcc_tools):
             print(f'Downloading EE GCC {version}...')
             data = download(profile['url'], profile['archive_hash'])

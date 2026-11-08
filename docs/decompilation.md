@@ -119,7 +119,7 @@ data ownership or resolve cross-image imports. Overlapping addresses alone do
 not establish an overlay-to-overlay dependency.
 
 Complete C units listed in `configure.py`'s `GCC_FLAGS` use the pinned EE GCC
-2.96-ee-001003-1 Linux preprocessor and frontend, followed by the existing GNU assembler.
+2.96-ee-001003-1 Linux preprocessor, frontend, and EE assembler.
 `__errno` matches with `-O2 -G0`; MWCC retains a different address register even
 when instruction scheduling recovers its delay slot. This match does not establish
 the historical compiler version for other SDK units. GCC 2.96 also retains
@@ -128,8 +128,10 @@ The frontend requires its input before `-o`. Partial units continue to use MWCC
 and unmodified mwccgap.
 `abort` disables sibling-call optimization to retain the non-returning `_exit`
 call and live stack frame shown in retail.
-Link copies omit GCC's empty `.mdebug.eabi64` marker; MWLD otherwise reports
-its section symbol as referenced but unwritten.
+Comparison copies normalize GCC's ELF ABI flags; link copies omit `.mdebug` and
+`.mdebug.eabi64`, which MWLD cannot place. Compiler-only raw objects stay untouched.
+The historical EE assembler expands `move` to `daddu`; current binutils use `or`.
+Both perform a move, but `abs` needs the former for an instruction-exact match.
 
 `GCC_VERSIONS` selects EE GCC 2.9-ee-991111-01 for the default MPEG DMA callbacks;
 2.96 adds a stack frame to those calls. Their partial `MpegSys` type names the
