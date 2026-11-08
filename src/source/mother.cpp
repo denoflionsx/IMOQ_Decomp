@@ -132,6 +132,14 @@ static inline void DecFlip(ccLayer* l)
     }
 }
 
+// Wakes the paused threads and restores flipping. The name is ours.
+static inline void WakeFlipOn(ccGame* g)
+{
+    ccWakeAllThread();
+    ccBreathThread(1);
+    FlipOn(g);
+}
+
 static inline void FlipOff(ccGame* g)
 {
     fontOffFlip();
@@ -430,13 +438,21 @@ static void ccThMotherDelete(void* data)
     delete eventMng;
 }
 
-#ifdef NON_MATCHING
+// Places the font cursor in character cells. The name is ours.
+static inline void SetCharPos(ccFont* f, float x, float y)
+{
+    f->dx = x * f->sx;
+    f->dy = y * f->sy;
+}
+
 void ccThMother(void* data)
 {
     ccTscb* tsm;
     int fn;
     ccFont* fb;
     ccTscb* evTscb;
+    // FAKEMATCH: holding the pad test in a local colors it after the status load and the shared 1.
+    int on;
 
     tsm = (ccTscb*)data;
     tsm->name = "MOTHER";
@@ -500,10 +516,13 @@ restart:
             ccDeleteAllThread();
             break;
         default:
-            if (eventMng->enablePhase >= 4 && !game->pauseFlag && !(ccSys->pad[0].status ? 1 : 0)) {
+            if (eventMng->enablePhase >= 4 && !game->pauseFlag && (on = ccSys->pad[0].status == 0 ? 0 : 1) == 0) {
                 FlipOff(game);
                 evTscb->mask &= ~2;
                 ccSleepThread(evTscb);
+                // FAKEMATCH: the dead statements shift arena state for EntryFade's float order.
+                (void)0;
+                (void)0;
                 fn = game->fade->EntryFade(1, 0, 0x58000000, 0.0f, 0.0f, 512.0f, 384.0f);
                 while (1) {
                     game->fade->SendPacket();
@@ -511,15 +530,13 @@ restart:
                     font = fontSys;
                     font->SetType(1);
                     font->SetAlpha(0x80);
-                    font->dx = 16.0f * font->sx;
-                    font->dy = 10.0f * font->sy;
+                    SetCharPos(font, 16.0f, 10.0f);
                     font->SetColor(20);
-                    font->MakePacketStr("P A U S E", 0);
+                    font->MakePacketStr((char*)"P A U S E", 0);
                     font->SetType(0);
-                    if (ccSys->pad[0].status ? 1 : 0) {
-                        font->dx = 18.0f * font->sx;
-                        font->dy = 16.0f * font->sy;
-                        font->MakePacketStr("START button: Retun to game", 0);
+                    if (ccSys->pad[0].status == 0 ? 0 : 1) {
+                        SetCharPos(font, 18.0f, 16.0f);
+                        font->MakePacketStr((char*)"START button: Retun to game", 0);
                         font->SetColor(7);
                         if (ccSys->pad[0].push & 0x800) {
                             break;
@@ -529,9 +546,7 @@ restart:
                     tsm->Breath(1);
                 }
                 game->fade->DeleteFade(fn);
-                ccWakeAllThread();
-                ccBreathThread(1);
-                FlipOn(game);
+                WakeFlipOn(game);
                 ccWakeThread(evTscb);
                 evTscb->mask |= 2;
             }
@@ -540,9 +555,6 @@ restart:
         tsm->Breath(1);
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/mother", ccThMother__FPv);
-#endif
 
 int ccLoadOverlay(int num, char* fn)
 {
