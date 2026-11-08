@@ -817,3 +817,11 @@ installed VSync callback, and updates the CRT mode. Mode 1 only writes the GS
 flush bit, while mode 5 updates parameters and CRT mode without resetting the
 GS. The kernel declarations follow the PS2SDK interfaces for `SetGsCrt` and
 64-bit `GsPutIMR`. Both compiler-only functions match without fallbacks.
+
+`sdk/sceGsSetDefDrawEnv.c` restores the eight-quadword drawing environment
+with EE GCC 2.9. The C header now mirrors the existing primitive-mode,
+color-clamp, and dithering bitfields, preserving their unused bits on updates.
+Frame, Z-buffer, scissor, test, and XY offset packing use the original GS
+macros. The typed short return from `sceGszbufaddr` and short half-dimensions
+preserve the retail sign extensions before 64-bit register packing. The
+compiler-only function matches without assembly fallbacks.
