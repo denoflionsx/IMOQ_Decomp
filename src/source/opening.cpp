@@ -1,3 +1,4 @@
+#define CCCOORD_ROT_XYZ
 #include "include_asm.h"
 #include "source/DataControl.h"
 #include "source/ccSaveData.h"
@@ -213,7 +214,158 @@ void ccOpening_Control::MOVEcount()
         m_StartMode = 5;
     }
 }
-INCLUDE_ASM("asm/demo/nonmatchings/source/opening", AllAnimate__17ccOpening_ControlFv);
+void ccOpening_Control::AllAnimate()
+{
+    int n;
+    int Max;
+
+    Max = 0;
+    m_A_BACK[0].AnimateForward();
+    m_A_BACK[1].AnimateForward();
+    m_A_BACK[2].AnimateForward();
+    m_A_APP[0].AnimateForward();
+    m_A_APP[1].AnimateForward();
+    m_A_APP[2].AnimateForward();
+    m_A_ICO[0].AnimateForward();
+    m_A_ICO[1].AnimateForward();
+    m_A_ICO[2].AnimateForward();
+    switch (m_NowVol) {
+    case 1:
+        if (m_ParoFLG) {
+            m_A_ICO[3].AnimateForward();
+            m_A_APP[3].AnimateForward();
+            Max = 4;
+        }
+        else {
+            Max = 3;
+        }
+        break;
+    case 2:
+        m_A_ICO[3].AnimateForward();
+        m_A_APP[3].AnimateForward();
+        if (m_ParoFLG) {
+            m_A_ICO[4].AnimateForward();
+            m_A_APP[4].AnimateForward();
+            Max = 5;
+        }
+        else {
+            Max = 4;
+        }
+        break;
+    case 3:
+        m_A_ICO[3].AnimateForward();
+        m_A_APP[3].AnimateForward();
+        if (m_ParoFLG) {
+            m_A_ICO[4].AnimateForward();
+            m_A_APP[4].AnimateForward();
+            Max = 5;
+        }
+        else {
+            Max = 4;
+        }
+        break;
+    case 4:
+        m_A_ICO[3].AnimateForward();
+        m_A_APP[3].AnimateForward();
+        if (m_ParoFLG) {
+            m_A_ICO[4].AnimateForward();
+            m_A_APP[4].AnimateForward();
+            Max = 5;
+        }
+        else {
+            Max = 4;
+        }
+        break;
+    }
+    switch (m_MainAct) {
+    case 3:
+        break;
+    case 4:
+    case 5:
+        m_Ne_SW = m_A_BACK[3].AnimateForward();
+        break;
+    case 7:
+        for (n = 0; n < Max; n++) {
+            m_A_ICO_D[n].AnimateForward();
+        }
+        for (n = 0; n < Max; n++) {
+            m_A_APP_D[n].AnimateForward();
+            GetWorldPos(m_app_Dvec[n], m_APP_coord[n]);
+            SetCoordPos(&m_A_APP[n], m_app_Dvec[n]);
+        }
+        if (m_DatAct == 0) {
+            if (m_MainAct == 7) {
+                m_Dat_SW = m_A_WIN->AnimateForward();
+            }
+            m_A_BACK[3].AnimateForward();
+        }
+        else if (m_DatAct == 3) {
+            if (m_MainAct == 7) {
+                m_A_WIN->AnimateForward();
+            }
+            m_Dat_SW = m_A_BACK[3].AnimateForward();
+        }
+        break;
+    case 9:
+        for (n = 0; n < Max; n++) {
+            m_A_ICO_D[n].AnimateForward();
+        }
+        for (n = 0; n < Max; n++) {
+            m_A_APP_D[n].AnimateForward();
+            GetWorldPos(m_app_Dvec[n], m_APP_coord[n]);
+            SetCoordPos(&m_A_APP[n], m_app_Dvec[n]);
+        }
+        if (m_OptAct == 0) {
+            if (m_MainAct == 9) {
+                m_OptSW = m_A_WIN->AnimateForward();
+            }
+            m_A_BACK[3].AnimateForward();
+        }
+        else if (m_OptAct == 4) {
+            if (m_MainAct == 9) {
+                m_A_WIN->AnimateForward();
+            }
+            m_OptSW = m_A_BACK[3].AnimateForward();
+        }
+        break;
+    case 11:
+        for (n = 0; n < Max; n++) {
+            m_A_ICO_D[n].AnimateForward();
+        }
+        for (n = 0; n < Max; n++) {
+            m_A_APP_D[n].AnimateForward();
+            GetWorldPos(m_app_Dvec[n], m_APP_coord[n]);
+            SetCoordPos(&m_A_APP[n], m_app_Dvec[n]);
+        }
+        if (m_NextAct == 0) {
+            if (m_MainAct == 11) {
+                m_NextSW = m_A_WIN->AnimateForward();
+            }
+            m_A_BACK[3].AnimateForward();
+        }
+        else if (m_NextAct == 3) {
+            if (m_MainAct == 11) {
+                m_A_WIN->AnimateForward();
+            }
+            m_NextSW = m_A_BACK[3].AnimateForward();
+        }
+        break;
+    case 13:
+        m_Ne_SW = m_A_BACK[3].AnimateForward();
+        break;
+    }
+    m_Rot_ICO[1] -= 0.03f;
+    if (m_Rot_ICO[1] > 3.1415927f) {
+        m_Rot_ICO[1] -= 6.2831855f;
+    }
+    if (m_Rot_ICO[1] < -3.1415927f) {
+        m_Rot_ICO[1] += 6.2831855f;
+    }
+    for (n = 0; n < Max; n++) {
+        GetWorldPos(m_ico_Dvec[n], m_coord[n]);
+        m_A_ICO[n].SetMatrix_PosRotXYZ(m_ico_Dvec[n], m_Rot_ICO);
+    }
+}
 void ccOpening_Control::AllTransparency()
 {
     switch (m_MainAct) {
