@@ -569,6 +569,21 @@ A dead copy can keep a branch MWCC would otherwise fold. In `ccEnemy::selectAtta
 `i = lsi; goto found;` (with `found` using `i`) gives retail's `bc1f` plus `b`; a bare
 `goto found` becomes `bc1t`. A redundant `(char*)` cast on `strcpy`'s destination array
 likewise makes `animEnemy` compute the destination before the source.
+A self-copy after an inner `if` (`lraise = lraise;` in `actEscapeGold`) keeps the `bnez`
+over that `if`'s dead body. An empty `case` has its jump-table entry threaded straight to
+the switch end. In `MainAudio_control`, a dead local copy in `case 3`, which case 1 falls
+into, keeps the entry on the shared `b`.
+
+Float-node garbage only reaches as far as earlier functions in the file used the arena.
+Calls whose literals sit past that point read zero, so dead statements cannot reorder
+them. `ccEnemyF::action` and `ccEnemyV::action` move those calls into inline helpers
+defined before the function, whose nodes sit low in a fresh arena. A helper parameter
+must be a plain variable such as `this`; passing a loaded value moves that load before
+the literals.
+
+Loading a constant through an otherwise eliminated local (`lp = 2.0f; lp = 10.0f *
+crisisRate * lp;`) evaluates it first and gives it its own register. Under `#pragma
+opt_lifetimes on`, the local's later webs keep their own colors (`actEscapeGold`).
 
 Inline asm placed directly in a function body (the `ZERO_VECTOR` macro) uses enough
 arena to push later float nodes into fresh memory. `ccEnemy::dispEnemy`'s `600.0f`
