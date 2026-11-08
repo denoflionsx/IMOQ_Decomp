@@ -1,3 +1,4 @@
+#define CCCHAR_BOSS_PARAM
 #include "include_asm.h"
 #include "source/kyviaCore.h"
 #include "source/kyviaGomora.h"
@@ -123,7 +124,76 @@ void kyviaCore::ResetData()
 }
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", CoreInit__9kyviaCoreFs);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", SetCoreBaseParam__9kyviaCoreFii);
+// Loads the parameters for level kLv; attribute picks which of the paired tables is used.
+void kyviaCore::SetCoreBaseParam(int kLv, int attribute)
+{
+    ccBossParamData* BossParam;
+    ccBossParamData* BossParam2;
+
+    switch (kLv) {
+    case 1:
+        if (!attribute) {
+            SetBaseParam(ccGetBossParam(0x20), &param);
+        }
+        else {
+            SetBaseParam(ccGetBossParam(0x21), &param);
+        }
+        break;
+    case 2:
+        if (!attribute) {
+            BossParam = ccGetBossParam(0x22);
+            BossParam2 = ccGetBossParam(0x23);
+        }
+        else {
+            BossParam = ccGetBossParam(0x23);
+            BossParam2 = ccGetBossParam(0x22);
+        }
+        if (DeadFlg) {
+            BossParam->maxHP += 3000;
+            BossParam2->maxHP += 3000;
+        }
+        SetBaseParam(BossParam, &param);
+        break;
+    case 3:
+        if (!attribute) {
+            BossParam = ccGetBossParam(0x24);
+            BossParam2 = ccGetBossParam(0x25);
+        }
+        else {
+            BossParam = ccGetBossParam(0x25);
+            BossParam2 = ccGetBossParam(0x24);
+        }
+        if (DeadFlg) {
+            BossParam->maxHP += 1500;
+            BossParam2->maxHP += 1500;
+        }
+        SetBaseParam(BossParam, &param);
+        break;
+    case 4:
+        if (!attribute) {
+            BossParam = ccGetBossParam(0x26);
+            BossParam2 = ccGetBossParam(0x27);
+        }
+        else {
+            BossParam = ccGetBossParam(0x27);
+            BossParam2 = ccGetBossParam(0x26);
+        }
+        if (DeadFlg) {
+            BossParam->maxHP += 1000;
+            BossParam2->maxHP += 1000;
+        }
+        SetBaseParam(BossParam, &param);
+        break;
+    case 5:
+        if (attribute == -1) {
+            BossParam = ccGetBossParam(0xF);
+            SetBaseParam(BossParam, &param);
+        }
+        break;
+    }
+    KyviaLV = kLv;
+}
+
 kyviaCore::kyviaCore()
 {
     ff.param = 0;
@@ -450,7 +520,52 @@ void kyviaCore::JudgmentDmgAnm()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", CheckCountAtkTime__9kyviaCoreFv);
+// Ends the slave phase after Dmgtime frames (kAtkFlg 2) or after DmgWait damage
+// (kAtkFlg 1) and moves the core to state 4.
+void kyviaCore::CheckCountAtkTime()
+{
+    int KillFlg;
+
+    KillFlg = 1;
+    if (Gomorahold == KillFlg || CoreState == 4 || Alpha < 1.0f) {
+        return;
+    }
+    if (NowDmgtime++ >= Dmgtime) {
+        timeFlg = 0.0f;
+        KillFlg = KillGomora();
+        EraseCmndTarget();
+        if (!KillFlg && !condition.hold && GetGomoraState(3)) {
+            timeFlg = 1.0f;
+            DmgCount = HP;
+            NowDmgtime = 0;
+            kDmgFlg = 0;
+            tempState = CoreState;
+            CoreState = 4;
+            EraseCmndTarget();
+            kAtkFlg = 2;
+            StepGomoraList();
+        }
+    }
+    else if (DmgCount - HP >= DmgWait) {
+        timeFlg = 0.0f;
+        KillFlg = KillGomora();
+        EraseCmndTarget();
+        if (!KillFlg && !condition.hold && GetGomoraState(3)) {
+            timeFlg = 1.0f;
+            DmgCount = HP;
+            NowDmgtime = 0;
+            kDmgFlg = 0;
+            kAtkFlg = 1;
+            StepGomoraList();
+            tempState = CoreState;
+            CoreState = 4;
+        }
+    }
+    if (DmgCount < HP) {
+        DmgCount = HP;
+    }
+}
+
 void kyviaCore::CheckCountGomora()
 {
     kyviaGomora* slv;
@@ -486,7 +601,52 @@ void kyviaCore::CheckCountGomora()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", CheckCountAtkTimeEX__9kyviaCoreFv);
+// Ends the slave phase after Dmgtime frames (kAtkFlg 2) or after DmgWait damage
+// (kAtkFlg 1) and moves the core to state 4.
+void kyviaCore::CheckCountAtkTimeEX()
+{
+    int KillFlg;
+
+    KillFlg = 1;
+    if (Gomorahold == KillFlg || CoreState == 4 || Alpha < 1.0f) {
+        return;
+    }
+    if (NowDmgtime++ >= Dmgtime) {
+        timeFlg = 0.0f;
+        KillFlg = KillGomora();
+        EraseCmndTarget();
+        if (!KillFlg && !condition.hold && GetGomoraState(3)) {
+            timeFlg = 1.0f;
+            DmgCount = HP;
+            NowDmgtime = 0;
+            kDmgFlg = 0;
+            tempState = CoreState;
+            CoreState = 4;
+            EraseCmndTarget();
+            kAtkFlg = 2;
+            StepGomoraList();
+        }
+    }
+    else if (DmgCount - HP >= DmgWait) {
+        timeFlg = 0.0f;
+        KillFlg = KillGomora();
+        EraseCmndTarget();
+        if (!KillFlg && !condition.hold && GetGomoraState(3)) {
+            timeFlg = 1.0f;
+            DmgCount = HP;
+            NowDmgtime = 0;
+            kDmgFlg = 0;
+            kAtkFlg = 1;
+            StepGomoraList();
+            tempState = CoreState;
+            CoreState = 4;
+        }
+    }
+    if (DmgCount < HP) {
+        DmgCount = HP;
+    }
+}
+
 void kyviaCore::CheckCountGomoraEX()
 {
     kyviaGomora* slv;
