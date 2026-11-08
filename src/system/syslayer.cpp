@@ -8,8 +8,6 @@
 #include "system/system.h"
 #include "stdlib.h"
 
-#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
-
 // VU0 conversion to a sign-extended integer.
 inline int Ftoi0(float f)
 {
@@ -200,6 +198,41 @@ void ccBufferSampling::Init()
     psm = 0;
 }
 
+static inline void ClearViewVector(float* v)
+{
+    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v));
+}
+
+// The default frame; the view is put on the view list. Defined ahead of its use in
+// ccLayer::Init; its position sets MWCC float-argument order for the SetFrame call.
+inline ccView::ccView()
+{
+    ClearViewVector(clipMin);
+    ClearViewVector(clipMax);
+    clipMax[0] = clipMax[1] = 4095.0f;
+    ClearViewVector(bboxClipMin);
+    ClearViewVector(bboxClipMax);
+    bboxClipMax[0] = bboxClipMax[1] = 4095.0f;
+    bboxClipMin[3] = 32.0f;
+    clipMin[3] = 32.0f;
+    bboxClipMax[3] = 1048576.0f;
+    clipMax[3] = 1048576.0f;
+    divZ = 1000.0f;
+    bboxClipMin[3] = 8.0f;
+    clipMin[3] = 8.0f;
+    bboxClipMax[3] = 1048576.0f;
+    clipMax[3] = 1048576.0f;
+    divZ = 1000.0f;
+    frot = 0.0f;
+    fcx = 0.0f;
+    fcy = 0.0f;
+    zmin = 1.0f;
+    zmax = 268435456.0f;
+    this->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+    next = root;
+    root = this;
+}
+
 void ccBufferSampling::SetReflex(float scale, float r, unsigned int abgr)
 {
     clamp = 5;
@@ -315,44 +348,15 @@ void ccDLSort::Add(float z, _sceDmaTag* headTag, _sceDmaTag* tailTag)
     }
 }
 
-#ifdef NON_MATCHING
-// The default frame; the view is put on the view list.
-inline ccView::ccView()
+#pragma global_optimizer off
+void ccLayer::Init(short pri, ccView* view)
 {
-    ZERO_VECTOR(clipMin);
-    ZERO_VECTOR(clipMax);
-    clipMax[0] = clipMax[1] = 4095.0f;
-    ZERO_VECTOR(bboxClipMin);
-    ZERO_VECTOR(bboxClipMax);
-    bboxClipMax[0] = bboxClipMax[1] = 4095.0f;
-    bboxClipMin[3] = 32.0f;
-    clipMin[3] = 32.0f;
-    bboxClipMax[3] = 1048576.0f;
-    clipMax[3] = 1048576.0f;
-    divZ = 1000.0f;
-    bboxClipMin[3] = 8.0f;
-    clipMin[3] = 8.0f;
-    bboxClipMax[3] = 1048576.0f;
-    clipMax[3] = 1048576.0f;
-    divZ = 1000.0f;
-    frot = 0.0f;
-    fcx = 0.0f;
-    fcy = 0.0f;
-    zmin = 1.0f;
-    zmax = 268435456.0f;
-    SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
-    next = root;
-    root = this;
-}
-
-void ccLayer::Init(short pri, ccView* v)
-{
-    if (v) {
-        view = v;
+    if (view) {
+        this->view = view;
         viewFlag = 0;
     }
     else {
-        view = new ccView;
+        this->view = new ccView;
         viewFlag = 1;
     }
     priority = pri;
@@ -361,9 +365,7 @@ void ccLayer::Init(short pri, ccView* v)
     page = 1;
     Refresh();
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/system", Init__7ccLayerFsP6ccView);
-#endif
+#pragma global_optimizer reset
 
 INCLUDE_ASM("asm/main/nonmatchings/system/system", __dt__7ccLayerFv);
 
