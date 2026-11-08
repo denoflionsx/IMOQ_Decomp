@@ -214,9 +214,9 @@ The list and mode displays use `ccKanji::Disp`'s defaults to preserve literal-co
 NameEntry's `FillName`, `SetLayer`, and `SetFont` are inferred inline helpers.
 In `NameEntry_Control::Init`, the fill helper keeps its counter separate from the
 caller's; the setters evaluate their arguments before loading fields.
-The inferred integer-coordinate `SetPosition` helper in `KanjiDraw` evaluates
-coordinates before converting them to sprite floats. Its `pointX` and `pointY`
-locals also hold the column and row quotients.
+The inferred `SetPosition` helpers in NameEntry and Mailer evaluate integer
+coordinates before converting them to sprite floats. `KanjiDraw`'s `pointX` and
+`pointY` locals also hold the column and row quotients.
 
 `NameCount` and `SetRealName` in NameEntry are inferred inline helper names.
 Their bodies restore the repeated name-length calculation and real-name setter;
@@ -257,6 +257,7 @@ them preserves `WriteMail`'s argument-copy order.
 
 Retail `PreviewMail` and `ReplyMail` repeat the state-7 test after dispatch.
 Those checks have distinct source-line records (1077 and 1153).
+`PreviewRes` likewise repeats its state-19 check at source line 1691.
 
 A switch compiled as a compare chain tests its cases in reverse source order,
 while the case bodies follow source order: `ccOpening_Control::MOVEcount` tests 3

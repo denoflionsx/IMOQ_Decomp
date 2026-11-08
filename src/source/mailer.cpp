@@ -1116,6 +1116,12 @@ int MailList_control::ResWindow_Control(ccMailData* mail)
 INCLUDE_ASM("asm/desktop/nonmatchings/source/mailer", ResWindow_Control__16MailList_controlFP10ccMailData);
 #endif
 
+static inline void SetPosition(ccKanji* kanji, int x, int y)
+{
+    kanji->dx = x;
+    kanji->dy = y;
+}
+
 inline void MailList_control::WriteMail(int pos, ccReMailData* mail)
 {
     int remitpos;
@@ -1123,20 +1129,19 @@ inline void MailList_control::WriteMail(int pos, ccReMailData* mail)
 
     remitpos = 0;
     for (n = pos; n < mail->line; n++) {
-        ResSen[n].SetPos(20.0f, remitpos * 17 + 48);
-        ResSen[n].Disp(ResSentence[n], -1, 1.0f, 1.0f);
+        SetPosition(&ResSen[n], 20, remitpos * 17 + 48);
+        ResSen[n].Disp(ResSentence[n]);
         remitpos++;
-        if (remitpos == Numremit) {
+        if (Numremit == remitpos) {
             break;
         }
     }
-    ResSen[mail->line].SetPos(139.0f, 22.0f);
-    ResSen[mail->line].Disp(mail->title, -1, 1.0f, 1.0f);
-    (ResSen + mail->line)[1].SetPos(20.0f, 22.0f);
-    (ResSen + mail->line)[1].Disp(mail->from, -1, 1.0f, 1.0f);
+    SetPosition(&ResSen[mail->line], 139, 22);
+    ResSen[mail->line].Disp(mail->title);
+    SetPosition(&(ResSen + mail->line)[1], 20, 22);
+    (ResSen + mail->line)[1].Disp(mail->from);
 }
 
-#ifdef NON_MATCHING
 void MailList_control::PreviewRes(ccReMailData* mail, int flg)
 {
     int remitpos;
@@ -1191,18 +1196,17 @@ void MailList_control::PreviewRes(ccReMailData* mail, int flg)
         }
         break;
     case 19:
-        mail->mailFlg = 1;
-        tmp_ResSen = ResSen;
-        tmp_ResSentence = ResSentence;
-        ResSentence = 0;
-        ResSen = 0;
-        PreResMode = 16;
+        if (PreResMode == 19) {
+            mail->mailFlg = 1;
+            tmp_ResSen = ResSen;
+            tmp_ResSentence = ResSentence;
+            ResSentence = 0;
+            ResSen = 0;
+            PreResMode = 16;
+        }
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/mailer", PreviewRes__16MailList_controlFP12ccReMailDatai);
-#endif
 
 void MailList_control::SetA(ccKanji* kanji, int alpha)
 {
