@@ -681,7 +681,8 @@ segments:
   - {start: auto, type: o, name: src/source/demo.cpp, section: .sdata, linker_section_order: .sdata}
   - {start: 0x2783ec, type: sdata, name: source/DataControl, linker_entry: false}
   - {start: auto, type: o, name: src/source/DataControl.cpp, section: .sdata, linker_section_order: .sdata}
-  - [0x278454, sdata, source/opening]
+  - {start: 0x278454, type: sdata, name: source/opening, linker_entry: false}
+  - {start: auto, type: o, name: src/source/opening.cpp, section: .sdata, linker_section_order: .sdata}
   - {start: 0x27848c, type: sdata, name: source/mpeg, linker_entry: false}
   - {start: auto, type: o, name: src/source/mpeg.cpp, section: .sdata, linker_section_order: .sdata}
   - {start: 0x278494, type: sdata, name: source/MediaTbl, linker_entry: false}
