@@ -1,0 +1,236 @@
+#define CCCHAR_BOSS_PARAM
+
+#include "include_asm.h"
+#include "libvu0.h"
+#include "source/boss.h"
+#include "system/libccs2.h"
+#include "system/thread.h"
+
+class ccObj;
+class ccTscb;
+
+class ccBoss08Root : public ccBoss {
+public:
+    /* 0x29350 */ int m_quakeTime;
+
+    ccBoss08Root();
+    ~ccBoss08Root();
+    void Order(int order);
+    void Think();
+    void PreDrawAnm();
+}; /* size 0x29360 */
+typedef char check_size_ccBoss08Root[sizeof(ccBoss08Root) == 0x29360 ? 1 : -1];
+
+class ccBoss08_b : public ccBoss {
+public:
+    class BODYELEMENT_T {
+    public:
+        /* 0x00 */ sceVu0FVECTOR pos;
+        /* 0x10 */ sceVu0FVECTOR sp;
+        /* 0x20 */ sceVu0FVECTOR ep;
+        /* 0x30 */ sceVu0FVECTOR v;
+        /* 0x40 */ int status;
+        /* 0x44 */ float transparency;
+        /* 0x50 */ ccAnm anm;
+        /* 0x160 */ int count;
+        /* 0x164 */ float rot;
+        /* 0x168 */ float rotFix;
+        /* 0x170 */ sceVu0FVECTOR dirc;
+
+        BODYELEMENT_T();
+        ~BODYELEMENT_T();
+    }; /* size 0x180 */
+
+    class RDINFO_T {
+    public:
+        /* 0x00 */ sceVu0FVECTOR tpos;
+        /* 0x10 */ float nextDirc;
+        /* 0x14 */ float speed;
+        /* 0x18 */ int aiCount;
+        /* 0x1C */ int proccessCount;
+    }; /* size 0x20 */
+
+    /* 0x29350 */ ccAnm* anmw;
+    /* 0x29354 */ ccAnm* m_anmBarrier;
+    /* 0x29358 */ ccObj* m_cmpBarrier;
+    /* 0x2935C */ int m_stageEff;
+    /* 0x29360 */ ccIBossEff* m_effStar;
+    /* 0x29364 */ ccIBossEff* m_bossEff;
+    /* 0x29370 */ ENTRYAFTERIMAGE_T m_eai;
+    /* 0x293C0 */ ENTRYAFTERIMAGE_T m_eaiRD;
+    /* 0x29410 */ int m_bBarriar;
+    /* 0x29414 */ int m_barriarAnmStatus;
+    /* 0x29418 */ int m_patMode;
+    /* 0x29420 */ sceVu0FVECTOR m_oldPos;
+    /* 0x29430 */ float m_rootTransparency;
+    /* 0x29434 */ int m_reserveSetupBarrier;
+    /* 0x29438 */ int m_flashBarrierFlag;
+    /* 0x2943C */ int m_lifeCounter;
+    /* 0x29440 */ sceVu0FVECTOR m_camPos;
+    /* 0x29450 */ sceVu0FVECTOR m_camView;
+    /* 0x29460 */ ENTRYAFTERIMAGE_T m_eaiBodyPress;
+    /* 0x294B0 */ int m_rootAnmStatus;
+    /* 0x294C0 */ ccBoss08Root m_rootTbl[5];
+    /* 0xF75A0 */ ccAnm* m_anmRootL;
+    /* 0xF75A4 */ int m_rootIndex;
+    /* 0xF75B0 */ BODYELEMENT_T m_elementTbl[16];
+    /* 0xF8DB0 */ BODYELEMENT_T m_aiElements[16];
+    /* 0xFA5B0 */ int m_bDrawElementsFlag;
+    /* 0xFA5C0 */ RDINFO_T m_rdInfo;
+
+    ccBoss08_b();
+    ~ccBoss08_b();
+    void Main();
+    void Slave();
+    void Affect();
+    void Think();
+    void ChangeNextPattern();
+    void SetPatternMode(int m);
+    int ExecPatternIndex(int* _patTbl, int _index);
+    void ChangeAction(short n, short forbid, int af);
+    void PreDrawAnm();
+    int IsValidArea(float* _posP);
+    void OnMagicCamera(float* vp, float* d, float* offset, int id);
+    void OnThinkNeutral();
+    void OnThinkDmg();
+    void OnThinkEscape();
+    void OnThinkSybly();
+    void OnThinkWave();
+    void OnThinkStarDust();
+    void OnThinkBodyPress();
+    void OnThinkDie();
+    void OnThinkMagic();
+    void OnThinkSetupBarrier();
+    void OnThinkRandomDrive();
+    void _EntryElement();
+    int _DrawElement();
+    void _InitElement();
+    void OnThinkRootDrain();
+    void SetupRoot();
+    int EntryRoot();
+}; /* size 0xFA5E0 */
+typedef char check_size_ccBoss08_b[sizeof(ccBoss08_b) == 0xFA5E0 ? 1 : -1];
+
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_b", lit1033_5EC720);
+
+static int boss08BNormalActTbl[21] = { 2, 60, 4, 1, 2, 90, 17, 2, 120, 16, 3, 18, 2, 150, 4, 1, 3, 14, 2, 150, -1 };
+
+static int boss08BSuperActTbl[18] = { 2, 60, 4, 1, 2, 90, 17, 3, 18, 2, 150, 4, 1, 3, 15, 2, 150, -1 };
+
+static char* boss08bAnmTbl[24] = {
+    "ANM_ex8nut2", 0, "ANM_ex8bdmg0", "ANM_ex8act3", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+
+static char* boss08RootAnmTblA[19] = {
+    "ANM_ex8nnut2", 0, 0, "ANM_ex8natc2", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+
+static char* boss08RootAnmTblB[19] = {
+    "ANM_ex8nnut3", 0, 0, "ANM_ex8natc3", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", boss08BBlurParamCB__FPfPfPUi);
+
+static void ccThBoss08bDelete(void* bs)
+{
+    delete (ccBoss08_b*)bs;
+}
+
+// Runs the second form until it exits, then deletes it and returns to the caller's thread.
+void ccThBoss08b_Main(ccTscb* tscb)
+{
+    ccBoss08_b* bs;
+
+    bs = new ccBoss08_b;
+    tscb->func = ccThBoss08bDelete;
+    tscb->tmng = bs;
+    tscb->param[1] = (int)bs;
+    do {
+        tscb->Breath(1);
+        bs->Main();
+    } while (!bs->CheckExit());
+    delete bs;
+}
+
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_b", lit1184_6AB720);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", __ct__10ccBoss08_bFv);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_b", lit1187_6AB748);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_b", lit1188_6AB758);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", __dt__Q210ccBoss08_b13BODYELEMENT_TFv);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", __ct__Q210ccBoss08_b13BODYELEMENT_TFv);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", __dt__10ccBoss08_bFv);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", Main__10ccBoss08_bFv);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", Slave__10ccBoss08_bFv);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", Affect__10ccBoss08_bFv);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", Think__10ccBoss08_bFv);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", ChangeNextPattern__10ccBoss08_bFv);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", SetPatternMode__10ccBoss08_bFi);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", ExecPatternIndex__10ccBoss08_bFPii);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", ChangeAction__10ccBoss08_bFssi);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", PreDrawAnm__10ccBoss08_bFv);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", IsValidArea__10ccBoss08_bFPf);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnMagicCamera__10ccBoss08_bFPfPfPfi);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkNeutral__10ccBoss08_bFv);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkDmg__10ccBoss08_bFv);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkEscape__10ccBoss08_bFv);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkSybly__10ccBoss08_bFv);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkWave__10ccBoss08_bFv);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkStarDust__10ccBoss08_bFv);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkBodyPress__10ccBoss08_bFv);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkDie__10ccBoss08_bFv);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkMagic__10ccBoss08_bFv);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkSetupBarrier__10ccBoss08_bFv);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkRandomDrive__10ccBoss08_bFv);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", _EntryElement__10ccBoss08_bFv);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", _DrawElement__10ccBoss08_bFv);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", _InitElement__10ccBoss08_bFv);
+
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_b", lit2101_6AB7A0);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_b", lit2102_6AB7B0);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_b", lit2103_6AB7C0);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_b", lit2104_5EC8E0);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkRootDrain__10ccBoss08_bFv);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", SetupRoot__10ccBoss08_bFv);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", EntryRoot__10ccBoss08_bFv);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", __ct__12ccBoss08RootFv);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", __dt__12ccBoss08RootFv);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", Order__12ccBoss08RootFi);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", Think__12ccBoss08RootFv);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", PreDrawAnm__12ccBoss08RootFv);
