@@ -81,6 +81,7 @@ public:
     void SetHitMatrix();
     void HitEnable();
     void SetFogSw(int sw);
+    void SetShadowSw(int sw);
     int _AnimateForward(unsigned int addframe);
     int _AnimateFrame(unsigned int frame);
     void NoteProcess();
