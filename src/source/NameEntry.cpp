@@ -377,74 +377,67 @@ void NameEntry_Control::MenuMoveCUr()
 INCLUDE_ASM("asm/desktop/nonmatchings/source/NameEntry", MenuMoveCUr__17NameEntry_ControlFv);
 #endif
 
-#ifdef NON_MATCHING
 void NameEntry_Control::EXMoveCur(int key, int Cur_SW)
 {
-    int Listremit;
-    int FLG;
     unsigned char ReFlg;
+    int FLG;
+    int Listremit;
 
     ReFlg = 0;
-    for (;;) {
-        if (CheckSpace()) {
-            switch (key) {
-            case -1:
-                m_CurPos.Y--;
-                ReFlg = 1;
-                break;
-            case 1:
-                m_CurPos.Y++;
-                ReFlg = 1;
-                break;
-            case 2:
-                m_CurPos.X--;
-                ReFlg = 1;
-                if (m_CurPos.X < m_Min.X) {
-                    m_CurPos.X = m_Max.X;
-                }
-                break;
-            case 3:
-                m_CurPos.X++;
-                ReFlg = 1;
-                if (m_Max.X < m_CurPos.X) {
-                    m_CurPos.X = m_Min.X;
-                }
-                break;
+retry:
+    if (CheckSpace()) {
+        switch (key) {
+        case -1:
+            m_CurPos.Y--;
+            ReFlg = 1;
+            break;
+        case 1:
+            m_CurPos.Y++;
+            ReFlg = 1;
+            break;
+        case 2:
+            m_CurPos.X--;
+            ReFlg = 1;
+            if (m_CurPos.X < m_Min.X) {
+                m_CurPos.X = m_Max.X;
             }
-        }
-        if (m_Max.Y < m_CurPos.Y) {
-            m_CurPos.Y = m_Min.Y;
-            m_BreakNum = 0;
-        }
-        if (m_CurPos.Y < m_Min.Y) {
-            if (m_BreakNum > 0) {
-                m_BreakNum = 0;
-                m_CurPos.Y = 1;
+            break;
+        case 3:
+            m_CurPos.X++;
+            ReFlg = 1;
+            if (m_CurPos.X > m_Max.X) {
+                m_CurPos.X = m_Min.X;
             }
-            else {
-                m_CurPos.Y = m_Max.Y;
-                m_BreakNum = m_CurPos.Y - 6;
-            }
-        }
-        Listremit = m_MaxLine - m_BreakNum;
-        FLG = m_CurPos.Y - m_BreakNum;
-        if (5 < FLG && Cur_SW == 1 && Listremit > 0) {
-            m_BreakNum++;
-        }
-        if (m_CurPos.Y < m_BreakNum) {
-            m_BreakNum--;
-        }
-        if (ReFlg) {
-            ReFlg = 0;
-        }
-        else {
             break;
         }
     }
+    if (m_CurPos.Y > m_Max.Y) {
+        m_CurPos.Y = m_Min.Y;
+        m_BreakNum = 0;
+    }
+    if (m_CurPos.Y < m_Min.Y) {
+        if (m_BreakNum > 0) {
+            m_BreakNum = 0;
+            m_CurPos.Y = 1;
+        }
+        else {
+            m_CurPos.Y = m_Max.Y;
+            m_BreakNum = m_CurPos.Y - 6;
+        }
+    }
+    Listremit = m_MaxLine - m_BreakNum;
+    FLG = m_CurPos.Y - m_BreakNum;
+    if (5 < FLG && Cur_SW == 1 && Listremit > 0) {
+        m_BreakNum++;
+    }
+    if (m_BreakNum > m_CurPos.Y) {
+        m_BreakNum--;
+    }
+    if (ReFlg) {
+        ReFlg = 0;
+        goto retry;
+    }
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/NameEntry", EXMoveCur__17NameEntry_ControlFii);
-#endif
 
 void NameEntry_Control::DiaMoveCur()
 {
