@@ -5,6 +5,7 @@
 #include "source/mother.h"
 #include "source/opening.h"
 #include "source/sndlib.h"
+#include "source/stream.h"
 #include "system/fade.h"
 #include "system/libcc3d.h"
 #include "system/libccs.h"
@@ -17,7 +18,11 @@
 
 #include "source/namemsg.h"
 
+// The VU0 zero register, stored as a vector clear.
+#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
+
 int ccDecodeMpeg(char* name, unsigned int flag);
+unsigned int ccGetStreamFrame();
 
 static inline void SetParodyFlag(ccSaveData* data)
 {
@@ -315,8 +320,133 @@ ccOpening_Control::~ccOpening_Control()
 {
     Delete();
 }
+#ifdef NON_MATCHING
+void ccOpening_Control::PlayOpeningStream()
+{
+    int MaxFlame;
+    int fn;
+    int FlashFlg;
+    ccStream* ccs;
+    ccTscb* tsmStrm;
+
+    tsmStrm = ccStartThread((void (*)(void*))ccThExecuteStream, 0x21, 0x1000);
+    switch (m_NowVol) {
+    case 1:
+        if (m_ParoFLG) {
+            tsmStrm->param[0] = 1;
+            MaxFlame = 450;
+        }
+        else {
+            tsmStrm->param[0] = 0;
+            MaxFlame = 410;
+        }
+        break;
+    case 2:
+        if (m_ParoFLG) {
+            tsmStrm->param[0] = 22;
+            MaxFlame = 490;
+        }
+        else {
+            tsmStrm->param[0] = 21;
+            MaxFlame = 450;
+        }
+        break;
+    case 3:
+        if (m_ParoFLG) {
+            tsmStrm->param[0] = 51;
+            MaxFlame = 490;
+        }
+        else {
+            tsmStrm->param[0] = 50;
+            MaxFlame = 450;
+        }
+        break;
+    case 4:
+        if (m_ParoFLG) {
+            tsmStrm->param[0] = 76;
+            MaxFlame = 490;
+        }
+        else {
+            tsmStrm->param[0] = 75;
+            MaxFlame = 450;
+        }
+        break;
+    }
+    while ((ccs = ccGetStreamAdrs()) == 0) {
+        ccBreathThread(1);
+    }
+    while (!(ccs->state & 8)) {
+        ccBreathThread(1);
+    }
+    FlashFlg = 1;
+    while (1) {
+        if ((ccSys->pad[0].push & saveData->assignPADcancel) && FlashFlg == 1) {
+            scFadeDef->EntryFlash(50, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            FlashFlg = 0;
+        }
+        if (tsmStrm->param[0] == -1) {
+            break;
+        }
+        fn = ccGetStreamFrame();
+        if (fn == MaxFlame - 20 && FlashFlg == 1) {
+            scFadeDef->EntryFlash3(20, 20, 5, 0x80FFFFFF);
+            FlashFlg = 0;
+        }
+        ccBreathThread(1);
+    }
+    ccDeleteThread(tsmStrm);
+}
+#else
 INCLUDE_ASM("asm/demo/nonmatchings/source/opening", PlayOpeningStream__17ccOpening_ControlFv);
-INCLUDE_ASM("asm/demo/nonmatchings/source/opening", PlayBootMemCard__17ccOpening_ControlFv);
+#endif
+int ccOpening_Control::PlayBootMemCard()
+{
+    int checkSW = 0;
+
+    switch (m_BootAct) {
+    case 0:
+        SetBootMemCard();
+        m_BootAct++;
+        break;
+    case 1:
+        checkSW = m_APP_BootMem->Main_Control();
+        if (checkSW == 1) {
+            m_BootAct = 3;
+            m_ErrFlg = 1;
+        }
+        if (checkSW == 2) {
+            m_BootAct++;
+            m_ErrFlg = 2;
+        }
+        if (checkSW == 0) {
+            m_ErrFlg = 0;
+        }
+        break;
+    case 2:
+        checkSW = m_A_BACK[3].AnimateForward();
+        if (checkSW) {
+            m_BootAct++;
+        }
+        break;
+    case 3:
+        if (m_A_BOOT) {
+            delete m_A_BOOT;
+            m_A_BOOT = 0;
+        }
+        return 1;
+    }
+    if (m_ErrFlg == 0 || m_ErrFlg == 2) {
+        m_A_BACK[0].AnimateForward();
+        m_A_BACK[1].AnimateForward();
+        m_A_BACK[2].AnimateForward();
+        m_A_BACK[0].Draw();
+        m_A_BACK[1].Draw();
+        m_A_BACK[2].Draw();
+        m_A_BACK[3].Draw();
+        m_A_BOOT->Draw();
+    }
+    return 0;
+}
 void ccOpening_Control::PlayNeutral()
 {
     switch (m_NutAct) {
@@ -517,17 +647,54 @@ void ccOpening_Control::SetStream(ccStream* ccs)
     m_Camera->AnimateForward();
     SetActiveView(*m_Camera->cam);
 }
-INCLUDE_ASM("asm/demo/nonmatchings/source/opening", SetBootMemCard__17ccOpening_ControlFv);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2190_40EFF0);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2191_40F000);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2192_40F010);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2193_40F020);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2194_40F030);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2195_40F040);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2196_40F050);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2197_40F060);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2198_40F070);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2199_40F080);
+void ccOpening_Control::SetBootMemCard()
+{
+    int no;
+    sceVu0FVECTOR Pos;
+    sceVu0FVECTOR Rot;
+    sceVu0FVECTOR Sca;
+
+    ccLayer::active = &sysLayer;
+    ZERO_VECTOR(Pos);
+    ZERO_VECTOR(Rot);
+    ZERO_VECTOR(Sca);
+    m_back[2] = "ANM_xdt_ne09";
+    m_back[3] = "ANM_xdt_ou00";
+    m_BootAct = 0;
+    m_ErrFlg = 1;
+    m_A_BOOT = new ccAnm;
+    switch (m_NowVol) {
+    case 1:
+        m_back[0] = "ANM_xdt_ne01";
+        m_back[1] = "ANM_xdt_ne00";
+        break;
+    case 2:
+        m_back[0] = "ANM_xdt_ne11";
+        m_back[1] = "ANM_xdt_ne10";
+        break;
+    case 3:
+        m_back[0] = "ANM_xdt_ne21";
+        m_back[1] = "ANM_xdt_ne20";
+        break;
+    case 4:
+        m_back[0] = "ANM_xdt_ne31";
+        m_back[1] = "ANM_xdt_ne30";
+        break;
+    }
+    Sca[0] = 1.0f;
+    Sca[1] = 0.5f;
+    Sca[2] = 1.0f;
+    m_A_BACK[0].SetAnm(m_ccsc, m_back[0], 0);
+    m_A_BACK[1].SetAnm(m_ccsc, m_back[1], 0);
+    m_A_BACK[2].SetAnm(m_ccsc, m_back[2], 0);
+    m_A_BACK[3].SetAnm(m_ccsc, m_back[3], 0);
+    m_A_BOOT->SetAnm(m_ccsc, m_back[3], 0);
+    m_A_BOOT->SetMatrix_PosRotXYZScale(Pos, Rot, Sca);
+    for (no = 0; no < 30; no++) {
+        m_A_BACK[3].AnimateForward();
+        m_A_BOOT->AnimateForward();
+    }
+}
 INCLUDE_ASM("asm/demo/nonmatchings/source/opening", SetNeutral__17ccOpening_ControlFv);
 INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2318_40F150);
 INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2319_40F160);
