@@ -127,12 +127,14 @@ GCC_FLAGS = {
     'sdk/cos': '-O2 -G0',
     'sdk/std': '-O2 -G0',
     'sdk/__smakebuf': '-O2 -G0',
+    'sdk/sceGsExecLoadImage': '-O2 -G0',
     'sdk/__fpcmp_parts_d': '-O2 -G0',
     'sdk/_sceSDC': '-O2 -G0',
     'sdk/__malloc_lock': '-O2 -G0',
     'sdk/TerminateLibrary': '-O2 -G0',
 }
 GCC_VERSIONS = {
+    'sdk/sceGsExecLoadImage': '2.9',
     'sdk/_sceSDC': '2.9',
     'sdk/setup': '2.9',
     'sdk/_sysbitInit': '2.9',
