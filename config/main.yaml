@@ -91,7 +91,7 @@ segments:
   - [0x10668, asm, sdk/sceVu0ApplyMatrix]
   - [0x113b0, asm, sdk/_motionComp0]
   - [0x16010, asm, sdk/_doCSC]
-  - [0x167d0, asm, sdk/_sysbitInit]
+  - [0x167d0, c, sdk/_sysbitInit]
   - [0x169e0, asm, sdk/_type2id]
   - [0x177e8, asm, sdk/sceMpegInit]
   - [0x18338, asm, sdk/_initSeqAgain]

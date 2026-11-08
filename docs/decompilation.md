@@ -233,6 +233,12 @@ callback type returns `int`; the [IPU entry points return `void`](https://github
 option. Without debug information the assembler fills additional delay slots.
 The low-word mask remains explicit before the unsigned conversion, as in retail.
 
+`_sysbitInit` uses the GCC 2.9 compiler with the GCC 2.96 assembler through
+`GCC_AS_VERSIONS`. The latter places `_sysbitNext`'s final signed narrowing in
+the return delay slot; the GCC 2.9 assembler leaves a separate nop. The private
+bit-reader record is reconstructed from the SDK's field accesses; no corresponding
+retail DWARF type was found.
+
 `modff` and `__kernel_sinf` use the GCC 2.96 assembler's R4000 scheduling,
 selected through `GCC_AS_CPUS`. This preserves the FPU transfer delays and their
 effect on local branch alignment; R5900 scheduling omits those delays.

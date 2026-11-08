@@ -109,11 +109,13 @@ GCC_FLAGS = {
     'sdk/__kernel_sinf': '-O2 -G0',
     'sdk/__pack_f': '-O2 -G0',
     'sdk/setup': '-O2 -G0',
+    'sdk/_sysbitInit': '-O2 -G0',
     'sdk/__malloc_lock': '-O2 -G0',
     'sdk/TerminateLibrary': '-O2 -G0',
 }
 GCC_VERSIONS = {
     'sdk/setup': '2.9',
+    'sdk/_sysbitInit': '2.9',
     'sdk/sceCdStatus': '2.9',
     'sdk/sceGsSetDefClear': '2.9',
     'sdk/sceGszbufaddr': '2.9',
@@ -132,7 +134,7 @@ GCC_VERSIONS = {
     'sdk/sceGsSetHalfOffset': '2.9',
     'sdk/TerminateLibrary': '2.9',
 }
-GCC_AS_VERSIONS = {'sdk/__fixsfdi': '2.9', 'sdk/sceGsResetPath': '2.96'}
+GCC_AS_VERSIONS = {'sdk/__fixsfdi': '2.9', 'sdk/sceGsResetPath': '2.96', 'sdk/_sysbitInit': '2.96'}
 GCC_AS_CPUS = {'sdk/modff': '4000', 'sdk/__ieee754_sqrtf': '4000', 'sdk/__kernel_sinf': '4000'}
 FILE_FLAGS = {
     'mw/gcc_wrapper': '-O3,p -inline auto',
