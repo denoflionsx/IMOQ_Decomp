@@ -61,6 +61,11 @@ extern ccLayer* fontLayer;
 extern ccChunkIndex nullTexIndex;
 extern ccChunkIndex nullClutIndex;
 
+// Members not declared in the shared headers, by their mangled names.
+extern "C" void SetUV__5ccAnmFiiP15ccMaterialChunki(ccAnm* a, int u, int v, ccMaterialChunk* mat, int n);
+
+int waterUVModifi2(ccObj* obj, float* camPos, float clp);
+
 class LIGHT_INFO {
 public:
     /* 0x00 */ int type;
@@ -178,7 +183,11 @@ LIGHT_INFO town02Light[6] = {
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town02", lit988_5D4E50);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town02", lit989_5D4E60);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/town02", __ct__10ROOTTOWN02Fv);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town02", lit1319_6A6DD8);
+// The water surface the constructor and Draw use. The name is ours.
+static ccObj* GetWaterObj(ccAnm* a)
+{
+    return (ccObj*)a->GetSubstAdrsF("OBJ_sr2wat00", 0);
+}
 ROOTTOWN02::~ROOTTOWN02()
 {
     int i;
@@ -328,6 +337,64 @@ void ROOTTOWN02::DrawFloor()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/town02", DrawMap__10ROOTTOWN02Fv);
 INCLUDE_RODATA("asm/main/nonmatchings/source/town02", r$1488);
 INCLUDE_RODATA("asm/main/nonmatchings/source/town02", init$1489);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/town02", Draw__10ROOTTOWN02Fv);
-INCLUDE_RODATA("asm/main/nonmatchings/source/town02", u$1777);
-INCLUDE_RODATA("asm/main/nonmatchings/source/town02", init$1778);
+inline void SetUVOf(ccAnm* a, float u, float v, int n)
+{
+    unsigned short iu = Ftoi12(u);
+    unsigned short iv = Ftoi12(v);
+
+    SetUV__5ccAnmFiiP15ccMaterialChunki(a, iu, iv, 0, n);
+}
+
+void ROOTTOWN02::Draw()
+{
+    static float u = 0.0f;
+    int i;
+    ccObj* obj;
+    sceVu0FVECTOR camPos;
+
+    if (!cloudFlag) {
+        cloudFlag = 1;
+        for (i = 0; i < 25; i++) {
+            cloud[i]->Init(effccs, 0);
+        }
+    }
+    cameraGetPos(camPos, camID);
+    worldman->SetActiveLayer(1);
+    SetUVOf(waterAnm[1], u, 0.0f, 2);
+    SetUVOf(waterAnm[2], 0.0f, u, 1);
+    worldman->SetActiveLayer(3);
+    obj = GetWaterObj(waterAnm[0]);
+    waterUVModifi2(obj, camPos, 32000.0f);
+    waterAnm[2]->AnimateForward();
+    waterAnm[2]->Draw();
+    waterAnm[1]->AnimateForward();
+    waterAnm[1]->Draw();
+    worldman->SetActiveLayer(1);
+    waterAnm[0]->AnimateForward();
+    waterAnm[0]->Draw();
+    worldman->objLayer->MakePacketDrawBuffTrans(texChunk);
+    u += 0.005f;
+    if (u >= 1.0f) {
+        u = 0.0f;
+    }
+    DrawBG();
+    worldman->SetActiveLayer(1);
+    DrawObj2();
+    DrawObj();
+    DrawFloor();
+    DrawMap();
+    for (i = 0; i < sizeof(RT_MODELTABLE02) / sizeof(STATIC_MODEL_INFO); i++) {
+        if (modelArray[i]->type == 0) {
+            modelArray[i]->Draw();
+        }
+    }
+    worldman->SetActiveLayer(3);
+    lensflare->Draw(ccs, "DMY_sr2lig_1point", 0);
+    if (cloudFlag) {
+        for (i = 0; i < 25; i++) {
+            cloud[i]->Move();
+            cloud[i]->Draw();
+        }
+    }
+    worldman->SetActiveLayer(0);
+}
