@@ -116,6 +116,20 @@ public:
 }; /* size 0xc */
 typedef char check_size_ccEquipment[sizeof(ccEquipment) == 0xc ? 1 : -1];
 
+// A party character's starting parameters.
+class ccSpcParamData {
+public:
+    /* 0x00 */ ccCharBaseParam base;
+    /* 0x24 */ signed short maxHP;
+    /* 0x26 */ signed short maxSP;
+    /* 0x28 */ ccCharParamElement elm;
+    /* 0x48 */ ccEquipment equipment;
+    /* 0x54 */ float velocity;
+    /* 0x58 */ signed short job;
+    /* 0x5A */ signed short friendship;
+}; /* size 0x5c */
+typedef char check_size_ccSpcParamData[sizeof(ccSpcParamData) == 0x5c ? 1 : -1];
+
 class ccSpcParam {
 public:
     /* 0x00 */ ccCharBaseParam base;

@@ -59,12 +59,14 @@ segments:
   - [0x95f0, cpp, source/mpeg]
   - [0xd380, pad, pad_D380]
   - [0xd400, .data, source/demo]
-  - [0xd480, data, source/chartbl]
+  - {start: 0xd480, type: data, name: source/chartbl, linker_entry: false}
+  - {start: auto, type: o, name: src/source/chartbl.cpp, section: .data, linker_section_order: .data}
   - [0xdb00, .data, source/DataControl]
   - [0xdb40, .data, source/opening]
   - [0xdb90, .data, source/mpeg]
   - [0xdc00, .rodata, source/demo]
-  - [0xded0, rodata, source/chartbl]
+  - {start: 0xded0, type: rodata, name: source/chartbl, linker_entry: false}
+  - {start: auto, type: o, name: src/source/chartbl.cpp, section: .rodata, linker_section_order: .rodata}
   - [0xe0a8, .rodata, source/DataControl]
   - [0xe430, .rodata, source/opening]
   - [0xedb0, .rodata, source/mpeg]
