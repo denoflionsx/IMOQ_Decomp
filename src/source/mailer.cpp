@@ -724,7 +724,6 @@ void MailList_control::WriteTitle(int breakRemit)
 INCLUDE_ASM("asm/desktop/nonmatchings/source/mailer", WriteTitle__16MailList_controlFi);
 #endif
 
-#ifdef NON_MATCHING
 void MailList_control::PreviewMail(ccMailData* mail)
 {
     int breakRemit;
@@ -745,35 +744,34 @@ void MailList_control::PreviewMail(ccMailData* mail)
         }
         break;
     case 7:
-        if (Redel < 3) {
-            SetLength(PrePos, 0, mail);
-            Redel++;
-        }
-        else {
-            SetLength(PrePos, 0, mail);
-            Redel = 0;
-            PrePos = 0;
-            check = saveData->mailList[mail->NO];
-            if (check != 5 && check != 6) {
-                saveData->mailList[mail->NO] = 4;
+        if (preMode == 7) {
+            if (Redel < 3) {
+                SetLength(PrePos, 0, mail);
+                Redel++;
             }
-            if (mail->mailFlg == 0) {
-                NewMailNum--;
+            else {
+                SetLength(PrePos, 0, mail);
+                Redel = 0;
+                PrePos = 0;
+                check = saveData->GetMailStatus(mail->NO);
+                if (check != 5 && check != 6) {
+                    saveData->mailList[mail->NO] = 4;
+                }
+                if (mail->mailFlg == 0) {
+                    NewMailNum--;
+                }
+                mail->mailFlg = 1;
+                delete[] sentence;
+                delete[] kMail;
+                sentence = 0;
+                kMail = 0;
+                preMode = 5;
+                MailMode = 1;
             }
-            mail->mailFlg = 1;
-            delete[] sentence;
-            delete[] kMail;
-            sentence = 0;
-            kMail = 0;
-            preMode = 5;
-            MailMode = 1;
         }
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/mailer", PreviewMail__16MailList_controlFP10ccMailData);
-#endif
 
 #ifdef NON_MATCHING
 void MailList_control::ReplyMail(ccMailData* mail)

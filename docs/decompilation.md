@@ -200,9 +200,14 @@ initialization. Their declarations are scoped to avoid changing other TUs' compi
 
 `ccSaveData::GetMailOrder()` is inferred. Its `int` return preserves the order-table
 load's temporary in `AddMailList`.
+`GetMailStatus()` is also inferred; it reads status without `CheckMail()`'s
+new-mail transition.
 
 `ccKanji::Disp()`'s default color (`-1`) and unit scales are inferred. Omitting
 them preserves `WriteMail`'s argument-copy order.
+
+Retail `PreviewMail` and `ReplyMail` repeat the state-7 test after dispatch.
+Those checks have distinct source-line records (1077 and 1153).
 
 A switch compiled as a compare chain tests its cases in reverse source order,
 while the case bodies follow source order: `ccOpening_Control::MOVEcount` tests 3
