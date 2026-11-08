@@ -239,6 +239,10 @@ public:
     void CalcReal(int flag);
     void SetBaseParam(ccEnemyParamData* d, ccEnemyParam* b);
 #endif
+#ifdef CCCHAR_CHECK_LEVEL_UP
+    // Provisional header boundary: extra declarations change MWCC literal ordering.
+    int CheckLevelUp();
+#endif
 }; /* size 0xe0 */
 
 class ccCharHit {

@@ -120,6 +120,7 @@ public:
     }
     ~ccFellow();
     void Initialize(char** mtbl);
+    void Action();
     void Brains();
     void Move();
     void Privately();

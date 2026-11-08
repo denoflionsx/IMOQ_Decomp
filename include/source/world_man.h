@@ -118,6 +118,11 @@ public:
     WORDPARAM* GetWordParamPtr(int type, int index, int id);
     void SimGenerateCode(int w0, int w1, int w2);
     void SetDungeonTypeFromField();
+#ifdef WORLD_MAN_TRANS_CENTER
+    // Provisional header boundary: extra declarations change MWCC literal ordering.
+    int GetTransMode();
+    void GetTransCenter(float* center);
+#endif
     void Get2DMapInfo(int* mm);
     unsigned char* Get2DMapPtr();
     void Get2DPos(float* p, float* m);
