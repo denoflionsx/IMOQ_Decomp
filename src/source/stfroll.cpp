@@ -536,7 +536,7 @@ void ccThStaffRollCtrl::_Random()
     m_ax = ax;
     m_ay = ay;
     t += 1.0f / SR_RND_FADEIN_TIME;
-    if (t > 1.0f) {
+    if (!(t <= 1.0f)) {
         t = 1.0f;
     }
     m_transparency = t;
@@ -562,17 +562,17 @@ void ccThStaffRollCtrl::_Random()
         m_prevCount = m_count;
         line = m_lineTbl;
         for (i = 0; i < 19; i++) {
-            if (!line->IsAllStop()) {
+            if (line->IsAllStop() == 0) {
                 allStop = 0;
                 line->StopChar(stopNum);
             }
             line++;
         }
     }
-    else if (SR_RND_FADEIN_TIME < m_count + m_stopTimeRate) {
+    else if (m_count + m_stopTimeRate > SR_RND_FADEIN_TIME) {
         line = m_lineTbl;
         for (i = 0; i < 19; i++) {
-            if (!line->IsAllStop()) {
+            if (line->IsAllStop() == 0) {
                 line->StopChar(44);
             }
             line++;
