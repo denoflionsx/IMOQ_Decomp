@@ -777,3 +777,10 @@ uses the fixed `BUFSIZ`/block size of 1024 rather than `HAVE_BLKSIZE` handling.
 The [original makebuf source](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/stdio/makebuf.c)
 was developed by the University of California, Berkeley; redistribution terms
 remain in `licenses/BSD-UC-1990.txt`.
+
+`sceGsExecLoadImage` uses EE GCC 2.9 and the existing typed GS packet layout.
+It submits six setup quadwords before the image data described by
+`giftag1.NLOOP`. Both DMA waits share one timeout counter; the image transfer
+itself remains asynchronous. Restored C GS register records mirror the existing
+C++ declarations. The timeout string is owned by this unit's compiled rodata,
+and scratchpad DMA addresses retain the retail low-address mask and SPR flag.

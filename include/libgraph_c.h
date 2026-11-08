@@ -205,9 +205,62 @@ typedef struct {
     /* 0x1D0 */ sceGsClear clear1;
 } sceGsDBuff; /* size 0x230 */
 
+typedef struct {
+    /* 0x00 bit 0 */ unsigned long SBP : 14;
+    /* 0x00 bit 14 */ unsigned long pad14 : 2;
+    /* 0x00 bit 16 */ unsigned long SBW : 6;
+    /* 0x00 bit 22 */ unsigned long pad22 : 2;
+    /* 0x00 bit 24 */ unsigned long SPSM : 6;
+    /* 0x00 bit 30 */ unsigned long pad30 : 2;
+    /* 0x00 bit 32 */ unsigned long DBP : 14;
+    /* 0x00 bit 46 */ unsigned long pad46 : 2;
+    /* 0x00 bit 48 */ unsigned long DBW : 6;
+    /* 0x00 bit 54 */ unsigned long pad54 : 2;
+    /* 0x00 bit 56 */ unsigned long DPSM : 6;
+    /* 0x00 bit 62 */ unsigned long pad62 : 2;
+} sceGsBitbltbuf; /* size 0x8 */
+
+typedef struct {
+    /* 0x00 bit 0 */ unsigned long RRW : 12;
+    /* 0x00 bit 12 */ unsigned long pad12 : 20;
+    /* 0x00 bit 32 */ unsigned long RRH : 12;
+    /* 0x00 bit 44 */ unsigned long pad44 : 20;
+} sceGsTrxreg; /* size 0x8 */
+
+typedef struct {
+    /* 0x00 bit 0 */ unsigned long SSAX : 11;
+    /* 0x00 bit 11 */ unsigned long pad11 : 5;
+    /* 0x00 bit 16 */ unsigned long SSAY : 11;
+    /* 0x00 bit 27 */ unsigned long pad27 : 5;
+    /* 0x00 bit 32 */ unsigned long DSAX : 11;
+    /* 0x00 bit 43 */ unsigned long pad43 : 5;
+    /* 0x00 bit 48 */ unsigned long DSAY : 11;
+    /* 0x00 bit 59 */ unsigned long DIR : 2;
+    /* 0x00 bit 61 */ unsigned long pad61 : 3;
+} sceGsTrxpos; /* size 0x8 */
+
+typedef struct {
+    /* 0x00 bit 0 */ unsigned long XDR : 2;
+    /* 0x00 bit 2 */ unsigned long pad02 : 62;
+} sceGsTrxdir; /* size 0x8 */
+
+typedef struct {
+    /* 0x00 */ sceGifTag giftag0;
+    /* 0x10 */ sceGsBitbltbuf bitbltbuf;
+    /* 0x18 */ long bitbltbufaddr;
+    /* 0x20 */ sceGsTrxpos trxpos;
+    /* 0x28 */ long trxposaddr;
+    /* 0x30 */ sceGsTrxreg trxreg;
+    /* 0x38 */ long trxregaddr;
+    /* 0x40 */ sceGsTrxdir trxdir;
+    /* 0x48 */ long trxdiraddr;
+    /* 0x50 */ sceGifTag giftag1;
+} sceGsLoadImage; /* size 0x60 */
+
 sceGsGParam* sceGsGetGParam(void);
 void sceGsPutDispEnv(sceGsDispEnv* env);
 int sceGsPutDrawEnv(sceGifTag* env);
+int sceGsExecLoadImage(sceGsLoadImage* lp, u_long128* srcaddr);
 int sceGsSyncV(int mode);
 int (*sceGsSyncVCallback(int (*func)(int)))(int);
 int sceGsSwapDBuff(sceGsDBuff* db, int id);
