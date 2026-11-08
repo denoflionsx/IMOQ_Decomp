@@ -19,11 +19,13 @@ def main():
     parser.add_argument('--raw', required=True, type=Path)
     parser.add_argument('flags', nargs=argparse.REMAINDER)
     args = parser.parse_args()
-    profile = next((p for p in GCC_TOOLCHAINS.values() if p['compiler'] == args.compiler and p['cpp'] == args.cpp and p['assembler'] == args.assembler), None)
-    if profile is None:
+    profile = next((p for p in GCC_TOOLCHAINS.values() if p['compiler'] == args.compiler and p['cpp'] == args.cpp), None)
+    assembler_profile = next((p for p in GCC_TOOLCHAINS.values() if p['assembler'] == args.assembler), None)
+    if profile is None or assembler_profile is None:
         parser.exit(1, 'Unknown EE GCC toolchain\n')
     for tool in ('compiler', 'cpp', 'assembler'):
-        path, expected = profile[tool], profile[tool + '_hash']
+        selected = assembler_profile if tool == 'assembler' else profile
+        path, expected = selected[tool], selected[tool + '_hash']
         if not file_matches(Path(path), expected):
             parser.exit(1, 'EE GCC checksum mismatch; run tools/setup.py\n')
     flags = args.flags[1:] if args.flags[:1] == ['--'] else args.flags

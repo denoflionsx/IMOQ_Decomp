@@ -50,8 +50,10 @@ GCC_FLAGS = {
     'sdk/fprintf': '-O2 -G0',
     'sdk/dpcmp': '-O2 -G0',
     'sdk/dptofp': '-O2 -G0',
+    'sdk/__fixsfdi': '-O2 -G0',
 }
 GCC_VERSIONS = {'sdk/_defStopDMA': '2.9'}
+GCC_AS_VERSIONS = {'sdk/__fixsfdi': '2.9'}
 FILE_FLAGS = {
     'source/mwUtils_PS2': '-O2', 'system/main': '-O2',
     'source/MediaTbl': '-O2', 'source/NameCodeTbl': '-O2',
@@ -349,8 +351,9 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units, nonm
             rule = 'ee_gcc'
             variables['flags'] = GCC_FLAGS[unit]
             profile = GCC_TOOLCHAINS[GCC_VERSIONS.get(unit, '2.96')]
-            variables.update(gcc=profile['compiler'], gcc_cpp=profile['cpp'], gcc_as=profile['assembler'])
-            dependencies += [profile['compiler'], profile['cpp'], profile['assembler'], 'tools/buildtools/ee_gcc.py']
+            assembler_profile = GCC_TOOLCHAINS[GCC_AS_VERSIONS.get(unit, GCC_VERSIONS.get(unit, '2.96'))]
+            variables.update(gcc=profile['compiler'], gcc_cpp=profile['cpp'], gcc_as=assembler_profile['assembler'])
+            dependencies += [profile['compiler'], profile['cpp'], assembler_profile['assembler'], 'tools/buildtools/ee_gcc.py']
         ninja.build(obj, rule, str(src), implicit=dependencies, implicit_outputs=[raw] + outputs, variables=variables)
         if unit in linked or report['name'] in nonmatching:
             report['base_path'] = obj
