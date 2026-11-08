@@ -286,6 +286,14 @@ EE GCC 2.96 supports the quadword assignments, but saved destination allocation,
 loop scheduling, and byte-tail register reuse still differ from retail. GCC 2.9
 also differs, including additional induction pointers in its wide-copy loop.
 
+`sdk/memset.c` is an unlinked draft with no source progress credit. It
+reconstructs the aligned 32-byte pair stores, 8-byte remainder stores, and byte
+tail. The byte broadcast uses the native `pcpyh` and `pcpyld` vector builtins.
+EE GCC 2.96 requires V8HImode for `pcpyh` and V2DImode for `pcpyld`; scalar
+TImode casts to these vector types are rejected. The typed union preserves the
+broadcast semantics but introduces stack spills absent from retail. Scalar/vector
+transfer, register allocation, and loop scheduling remain unresolved.
+
 `sdk/__ieee754_sqrtf.c` is an unlinked draft with no source progress credit.
 It reconstructs the trial-subtraction root, exponent-zero passthrough, negative
 input operation, and final guard-bit rounding. R4000 assembler scheduling
