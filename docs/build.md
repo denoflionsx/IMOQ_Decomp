@@ -13,8 +13,8 @@ python tools/setup.py
 ```
 
 Setup verifies installed downloads and preserves unchanged extracted files.
-It installs MWCC 3.0.1 and EE GCC 2.96-ee-001003-1; source units select their compiler
-in `configure.py`. Existing game units use MWCC.
+It installs MWCC 3.0.1 and EE GCC 2.96-ee-001003-1 / 2.9-ee-991111-01; source units
+select their compiler in `configure.py`. Existing game units use MWCC.
 
 Under WSL, keep the checkout on the Linux filesystem for faster linking and
 reliable file watching. Windows mounts such as `/mnt/c` may not deliver change events.

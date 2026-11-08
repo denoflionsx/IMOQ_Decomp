@@ -129,6 +129,12 @@ and unmodified mwccgap.
 Link copies omit GCC's empty `.mdebug.eabi64` marker; MWLD otherwise reports
 its section symbol as referenced but unwritten.
 
+`GCC_VERSIONS` selects EE GCC 2.9-ee-991111-01 for the default MPEG DMA callbacks;
+2.96 adds a stack frame to those calls. Their partial `MpegSys` type names the
+saved DMA environment at offset `0x4C`, confirmed by both callbacks and the IPU
+register saves. The callbacks have no defined return value even though the public
+callback type returns `int`; the [IPU entry points return `void`](https://github.com/ethteck/kh1/blob/0df3b6586d2d0b4dab39d1eb7e9859c464934e19/include/sdk/ee/libipu.h#L476).
+
 ## Metrowerks compatibility
 
 `mwcc.py` runs the pinned compiler under Wibo. An empirical context TU precedes the
