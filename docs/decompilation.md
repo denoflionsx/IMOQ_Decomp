@@ -194,6 +194,10 @@ The EE GCC wrapper supplies the compiler identity macros shown by each pinned
 driver's `-v -E` command. Direct `cpp` invocation does not define `__GNUC__` by
 itself. `strlwr` needs that identity to select newlib's scoped `tolower` macro
 instead of an out-of-line function call.
+`sceGsSwapDBuff` uses the 2.9 frontend and returns the selected draw-environment
+call's result through a local. `libgraph_c.h` preserves the named double-buffer
+members and SDK record sizes, with opaque register aggregates for this C caller;
+the detailed C++ bitfields remain in `libgraph.h`. `sceGsPutDispEnv` returns `void`.
 `fprintf` uses EE's single-float EABI `va_list`, a pointer into the saved GPR
 arguments. `ee_stdarg.h` restores the compiler builtins used by
 [GCC's MIPS variadic interface](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/ginclude/va-mips.h).

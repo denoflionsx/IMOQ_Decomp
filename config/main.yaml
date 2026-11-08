@@ -67,7 +67,7 @@ segments:
   - [0xe430, asm, sdk/sceGsSetDefClear]
   - [0xe538, asm, sdk/sceGsPutDrawEnv]
   - [0xe620, asm, sdk/sceGsSetDefDBuff]
-  - [0xe8b8, asm, sdk/sceGsSwapDBuff]
+  - [0xe8b8, c, sdk/sceGsSwapDBuff]
   - [0xe918, asm, sdk/sceGsSyncV]
   - [0xe9b0, asm, sdk/sceGsSyncPath]
   - [0xecc8, asm, sdk/sceGsSetDefLoadImage]
