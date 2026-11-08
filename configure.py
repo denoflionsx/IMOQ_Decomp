@@ -32,7 +32,7 @@ DEFAULT_FLAGS = '-O2,p -inline auto'
 GCC_FLAGS = {
     'sdk/__errno': '-O2 -G0', 'sdk/sceGifPkInit': '-O2 -G0',
     'sdk/sceGifPkReset': '-O2 -G0', 'sdk/acosf': '-O2 -G0',
-    'sdk/asinf': '-O2 -G0',
+    'sdk/asinf': '-O2 -G0', 'sdk/atan2': '-O2 -G0',
 }
 FILE_FLAGS = {
     'source/mwUtils_PS2': '-O2', 'system/main': '-O2',

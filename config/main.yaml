@@ -153,7 +153,7 @@ segments:
   - [0x27b60, asm, sdk/scalbnf]
   - [0x27c28, asm, sdk/sinf]
   - [0x27d10, asm, sdk/tanf]
-  - [0x27d88, asm, sdk/atan2]
+  - [0x27d88, c, sdk/atan2]
   - [0x27da0, asm, sdk/fmod]
   - [0x27db8, asm, sdk/sqrt]
   - [0x27dd0, c, sdk/acosf]
