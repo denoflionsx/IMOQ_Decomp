@@ -70,7 +70,16 @@ LIGHT_INFO eventarea03Light[1] = {
     { 0, "LGT_se2_1lig1" },
 };
 
-#ifdef NON_MATCHING
+// The area fog. The name is ours.
+inline void SetAreaFog(unsigned int color)
+{
+    // FAKEMATCH: the dead local and statement shift arena state for SetFog's float order.
+    int dummy;
+
+    (void)0;
+    cc3d->SetFog(150.0f, 4000.0f, 0.0f, 80.0f, color);
+}
+
 EVENTAREA03::EVENTAREA03()
 {
     int i;
@@ -90,7 +99,7 @@ EVENTAREA03::EVENTAREA03()
     g = 30;
     b = 30;
     unsigned int fogcolor = r | (g << 8) | (b << 16);
-    cc3d->SetFog(150.0f, 4000.0f, 0.0f, 80.0f, fogcolor);
+    SetAreaFog(fogcolor);
     SetBgColor(ccSys, fogcolor);
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
@@ -137,12 +146,6 @@ EVENTAREA03::EVENTAREA03()
     float tpos[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
     worldman->SetStartPos(tpos);
 }
-#else
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/area03", lit946_5D1E30);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/area03", lit947_5D1E40);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/area03", lit978_5D1E50);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/area03", __ct__11EVENTAREA03Fv);
-#endif
 
 EVENTAREA03::~EVENTAREA03()
 {

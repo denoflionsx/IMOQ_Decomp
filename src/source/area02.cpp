@@ -157,7 +157,26 @@ EVENTAREA02::~EVENTAREA02()
     }
 }
 
-#ifdef NON_MATCHING
+// The block fogs. The names are ours.
+inline void SetBlock0Fog()
+{
+    // FAKEMATCH: the dead blocks shift arena state for SetFog's float order.
+    if (0) {
+    }
+    if (0) {
+    }
+
+    cc3d->SetFog(250.0f, 7800.0f, 0.0f, 90.0f, 0x323232);
+}
+
+inline void SetBlock1Fog()
+{
+    // FAKEMATCH: the empty block shifts arena state for SetFog's float order.
+    {
+    }
+
+    cc3d->SetFog(10000.0f, 15000.0f, 0.0f, 90.0f, 0x323232);
+}
 
 void EVENTAREA02::ChangeBlock(int block)
 {
@@ -189,7 +208,7 @@ void EVENTAREA02::ChangeBlock(int block)
     delete revAnm;
     revAnm = 0;
     if (block == 0) {
-        cc3d->SetFog(250.0f, 7800.0f, 0.0f, 90.0f, 0x323232);
+        SetBlock0Fog();
         modelNum = 4;
         anmNum = 0;
         for (i = 0; i < modelNum; i++) {
@@ -240,7 +259,7 @@ void EVENTAREA02::ChangeBlock(int block)
         worldman->SetStartPos(dmy->pos);
     }
     else {
-        cc3d->SetFog(10000.0f, 15000.0f, 0.0f, 90.0f, 0x323232);
+        SetBlock1Fog();
         modelNum = 7;
         anmNum = 1;
         for (i = 0; i < modelNum; i++) {
@@ -287,9 +306,6 @@ void EVENTAREA02::ChangeBlock(int block)
         revAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se1_2la1a", 0), 0);
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/area02", ChangeBlock__11EVENTAREA02Fi);
-#endif
 
 void EVENTAREA02::DrawLensFlare()
 {
