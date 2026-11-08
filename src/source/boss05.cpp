@@ -807,7 +807,40 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss05", lit2351_6AB3E0);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", Init__15ccBoss05BrotherFP8ccBoss05Pfi);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", Move__15ccBoss05BrotherFv);
+// Moves in the boss-local frame, then converts to world and applies the usual movement.
+void ccBoss05Brother::Move()
+{
+    float spdB;
+    float moveDircB;
+    sceVu0FMATRIX mat;
+    ccBoss05* parent;
+    float spd;
+
+    spdB = m_moveSpdB;
+    moveDircB = m_moveDircB;
+    parent = (ccBoss05*)master;
+    if (0.0f != spdB) {
+        m_posB[0] += spdB * sinf(moveDircB);
+        m_posB[1] -= spdB * cosf(moveDircB);
+    }
+    sceVu0UnitMatrix(mat);
+    sceVu0TransMatrix(mat, mat, m_moveVectorB);
+    sceVu0ApplyMatrix(m_posB, mat, m_posB);
+    parent->TransPosB2W(pos, m_posB);
+    ccTransPosW2P(posP, pos);
+    spd = moveSpd;
+    if (0.0f != spd) {
+        posP[0] += spd * sinf(moveDirc);
+        posP[1] -= spd * cosf(moveDirc);
+    }
+    sceVu0AddVector(posP, posP, moveVector);
+    ccTransPosP2W(pos, posP);
+    if (m_bTransInvOffset) {
+        sceVu0SubVector(pos, pos, m_invOffset);
+        sceVu0SubVector(posP, posP, m_invOffset);
+        m_bTransInvOffset = 0;
+    }
+}
 
 void ccBoss05Brother::Main()
 {
