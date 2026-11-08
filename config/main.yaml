@@ -200,7 +200,7 @@ segments:
   - [0x2f448, c, sdk/abort]
   - [0x2f460, c, sdk/abs]
   - [0x2f478, asm, sdk/_calloc_r]
-  - [0x2f530, asm, sdk/_close_r]
+  - [0x2f530, c, sdk/_close_r]
   - [0x2f588, asm, sdk/quorem]
   - [0x30a20, c, sdk/__errno]
   - [0x30a30, asm, sdk/fflush]
