@@ -240,7 +240,36 @@ void ccEnemyV::think()
     defaultThink();
 }
 
-#ifdef NON_MATCHING
+// FAKEMATCH: these helpers and their dead statements set arena state for actFollow's float order.
+inline void FollowWander2(ccEnemyV* e)
+{
+    {
+    }
+    (void)0;
+    e->actFollow(e->targetDirc, 0.005f, 0.5f * e->maxSpd, 0.06f, 2.0f);
+}
+
+inline void FollowWander1(ccEnemyV* e)
+{
+    {
+    }
+    (void)0;
+    (void)0;
+    (void)0;
+    e->actFollow(e->targetDirc, 0.02f, 0.5f * e->maxSpd, 0.06f, 1.5f);
+}
+
+inline void FollowWait(ccEnemyV* e)
+{
+    if (0) {
+    }
+    e->actFollow(e->targetDirc, 0.08f, 0.0f, 0.2f, 0.0f);
+}
+
+inline void FollowTarget(ccEnemyV* e)
+{
+    e->actFollow(e->targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
+}
 
 void ccEnemyV::action()
 {
@@ -253,6 +282,8 @@ void ccEnemyV::action()
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
         else {
+            // FAKEMATCH: the dead statement shifts arena state for the float literal order.
+            (void)0;
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
@@ -266,16 +297,27 @@ void ccEnemyV::action()
         switch (eneType) {
         case 0:
             actFollow(targetDirc, 0.05f, 0.5f * maxSpd, 0.06f, 1.0f);
+            // FAKEMATCH: the dead statements shift arena state for the float literal order.
+            (void)0;
+            if (0) {
+            }
+            if (0) {
+            }
             break;
         case 2:
-            actFollow(targetDirc, 0.005f, 0.5f * maxSpd, 0.06f, 2.0f);
+            FollowWander2(this);
             break;
         case 1:
         case 4:
-            actFollow(targetDirc, 0.02f, 0.5f * maxSpd, 0.06f, 1.5f);
+            FollowWander1(this);
             break;
         case 3:
             actFollow(targetDirc, 0.005f, 0.5f * maxSpd, 0.03f, 0.8f);
+            // FAKEMATCH: the dead statements shift arena state for the float literal order.
+            if (0) {
+            }
+            if (0) {
+            }
             break;
         }
         break;
@@ -303,7 +345,7 @@ void ccEnemyV::action()
         break;
     case 5:
         if (targetFlag) {
-            actFollow(targetDirc, 0.08f, 0.0f, 0.2f, 0.0f);
+            FollowWait(this);
         }
         else {
             ccSetDist(&speed, 0.0f, 0.2f);
@@ -330,7 +372,7 @@ void ccEnemyV::action()
                 }
                 break;
             default:
-                actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
+                FollowTarget(this);
                 break;
             }
         }
@@ -360,9 +402,6 @@ void ccEnemyV::action()
         moveFlag = 0;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyV", action__8ccEnemyVFv);
-#endif
 
 void ccEnemyV::exclusive()
 {
