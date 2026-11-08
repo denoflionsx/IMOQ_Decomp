@@ -220,6 +220,7 @@ void ccEntryCmnd(ccChar* cmnd);
 ccEffect* effSkillStart(ccChar* ch, int id, int p0, int p1);
 void ccItemSkillCompel(ccChar* cp, ccChar* tp, int id, int anm);
 void ccSeOnNote(int code, char note);
+void ccClearSpcCondition();
 int ccBossEffFinalPhotonFlashCreate(float* pos);
 
 // Opens the boss menu stream for party member n. The name is ours.
@@ -1624,7 +1625,201 @@ int ccBoss05::EntrySlave(int sn, int on)
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss05", lit2074_5EC260);
 
+#ifdef NON_MATCHING
+// The affect-type switch, flag checks, and ChangeAction's char argument still differ.
+// Handles a brother's report: damage and healing are shared across the boss and both brothers,
+// and the other messages wait until both brothers have sent the same one.
+void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
+{
+    short hp;
+    short mhp;
+    short p0;
+    short atype;
+
+    hp = br->HP;
+    mhp = br->maxHP;
+    p0 = br->affectParam[0];
+    atype = br->affectType;
+    switch (msg) {
+    case 0:
+        switch (atype) {
+        case 1:
+        case 3:
+            if (checkPartyAnnihilation() || compulsionGameOver) {
+                break;
+            }
+            if (cheatHP) {
+                hp -= (short)(p0 / 10);
+                if (hp < mhp / 2) {
+                    hp = mhp / 2;
+                }
+                if (BossParamOf(br)->PPcount >= 0) {
+                    BossParamOf(this)->PPcount = BossParamOf(br)->PPcount;
+                }
+                if (BossParamOf(br)->PPcount == 300) {
+                    ccBoss05Brother* p = m_brotherP;
+
+                    if (br == p) {
+                        p = m_brotherM;
+                    }
+                    effProtect(p, 0, 2);
+                    BossParamOf(p)->PP = 0;
+                    BossParamOf(p)->PPcount = 300;
+                }
+                BossParamOf(this)->PP = br->GetPP();
+                if (br == m_brotherP) {
+                    BossParamOf(m_brotherM)->PP = br->GetPP();
+                }
+                else {
+                    BossParamOf(m_brotherP)->PP = br->GetPP();
+                }
+            }
+            else {
+                hp -= p0;
+            }
+            if (hp <= 0) {
+                hp = 0;
+                OffBossCamera();
+                ccClearSpcCondition();
+                LockPlayer(0);
+                m_brotherP->EraseCmndTarget();
+                m_brotherM->EraseCmndTarget();
+                ccSqFade(0, 0, 30, 3);
+                ChangeAction(14, 2, 4);
+            }
+            else if (affectType == 1) {
+                ChangeAction((ccSys->count & 1) ? 1 : 2, 0, 4);
+            }
+            HP = hp;
+            m_brotherP->HP = hp;
+            m_brotherM->HP = hp;
+            if (m_patMode) {
+                break;
+            }
+            if (GetPP() < GetMaxPP() >> 1) {
+                break;
+            }
+            SetPatternTbl(boss05SuperActTbl);
+            m_patMode = 1;
+            patIndex = ExecPatternIndex(boss05SuperActTbl, 0);
+            break;
+        case 7:
+        case 9:
+            ccEntryFlyFontNew(20, p0, m_brotherP->pos, this, 1.0f, 1.0f);
+            ccEntryFlyFontNew(20, p0, m_brotherM->pos, this, 1.0f, 1.0f);
+            hp += p0;
+            if (hp > mhp) {
+                hp = mhp;
+            }
+            HP = hp;
+            m_brotherP->HP = hp;
+            m_brotherM->HP = hp;
+            break;
+        case 13:
+            ChangeAction(11, 2, 4);
+            br->affectType = 0;
+            cheatHP = 0;
+            break;
+        case 21:
+            m_brotherP->SetBaseParam(ccGetBossParam(4), &param);
+            m_brotherM->SetBaseParam(ccGetBossParam(4), &param);
+            HP = 6000;
+            maxHP = 6000;
+            BossParamOf(this)->PP = -1;
+            BossParamOf(this)->PPcount = 0;
+            BossParamOf(m_brotherP)->PP = -1;
+            BossParamOf(m_brotherM)->PP = -1;
+            BossParamOf(m_brotherP)->PPcount = 0;
+            BossParamOf(m_brotherM)->PPcount = 0;
+            m_brotherP->HP = 6000;
+            m_brotherM->HP = 6000;
+            m_brotherP->maxHP = 6000;
+            m_brotherM->maxHP = 6000;
+            break;
+        }
+        break;
+    case 1: {
+        sceVu0FVECTOR hitOffset;
+        ccBoss05Brother* p;
+
+        sceVu0CopyVector(hitOffset, br->bodyHit.offset);
+        if (br == m_brotherP) {
+            p = m_brotherM;
+        }
+        else {
+            p = m_brotherP;
+        }
+        p->m_bTransInvOffset = 1;
+        sceVu0CopyVector(p->m_invOffset, hitOffset);
+        break;
+    }
+    case 5:
+        if (m_brotherP->m_sendMsgFlag[msg] && m_brotherM->m_sendMsgFlag[msg]) {
+            sceVu0FVECTOR vp;
+            sceVu0FVECTOR cp;
+
+            sceVu0CopyVector(m_prevPos, pos);
+            sceVu0CopyVector(pos, targetPos);
+            sceVu0CopyVector(vp, pos);
+            CalcEffectCameraPos(vp, 1500.0f, cp);
+            cp[2] += 100.0f;
+            vp[2] += 200.0f;
+            cameraSetPos(cp, 3);
+            cameraSetView(vp, 3);
+            m_brotherP->m_sendMsgFlag[msg] = 0;
+            m_brotherM->m_sendMsgFlag[msg] = 0;
+        }
+        break;
+    case 6:
+        if (m_brotherP->m_sendMsgFlag[msg] && m_brotherM->m_sendMsgFlag[msg]) {
+            changeCamera(2);
+            UnlockPlayer();
+            m_brotherP->EntryCmndTarget();
+            m_brotherM->EntryCmndTarget();
+            ChangeNextPattern();
+        }
+        break;
+    case 7:
+        if (m_brotherP->m_sendMsgFlag[msg] && m_brotherM->m_sendMsgFlag[msg]) {
+            int tbl[4] = { 0xC8, 0xD4, 0xE8, 0x108 };
+
+            if (ccCheckTarget(targetChar) && !targetChar->condition.dead) {
+                ccItemSkillRequest(m_brotherM, targetChar, tbl[abs(ccRand() & 3)], 0);
+            }
+            m_brotherP->m_sendMsgFlag[msg] = 0;
+            m_brotherM->m_sendMsgFlag[msg] = 0;
+        }
+        break;
+    case 2:
+        if (m_brotherP->m_sendMsgFlag[msg] && m_brotherM->m_sendMsgFlag[msg]) {
+            UnlockPlayer();
+            m_brotherP->EntryCmndTarget();
+            m_brotherM->EntryCmndTarget();
+            m_brotherP->m_sendMsgFlag[msg] = 0;
+            m_brotherM->m_sendMsgFlag[msg] = 0;
+            ChangeNextPattern();
+        }
+        break;
+    case 4:
+        if (m_brotherP->m_sendMsgFlag[msg] && m_brotherM->m_sendMsgFlag[msg]) {
+            OnExit();
+            m_brotherP->m_sendMsgFlag[msg] = 0;
+            m_brotherM->m_sendMsgFlag[msg] = 0;
+        }
+        break;
+    case 3:
+        if (br == m_brotherP) {
+            m_brotherM->EntryAffect(br, 5, 0, 0, 0);
+        }
+        else {
+            m_brotherP->EntryAffect(br, 5, 0, 0, 0);
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", SendMessage__8ccBoss05FP15ccBoss05Brotheri);
+#endif
 
 ccBoss05Brother::ccBoss05Brother()
 {
