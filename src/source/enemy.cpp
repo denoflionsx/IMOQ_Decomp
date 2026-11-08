@@ -754,8 +754,6 @@ void ccEnemy::moveEnemy()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", moveEnemy__7ccEnemyFv);
 #endif
 
-#ifdef NON_MATCHING
-// strcpy computes the source before the destination address.
 // Changes the animation when anmNum changes and sets its speed, in 1/256 frame units.
 void ccEnemy::animEnemy()
 {
@@ -767,7 +765,8 @@ void ccEnemy::animEnemy()
     signed short lact;
 
     if (anmNumOld != anmNum) {
-        strcpy(anmName1, anmTbl[anmNum]);
+        // The cast makes MWCC compute the destination before the source, as retail does.
+        strcpy((char*)anmName1, anmTbl[anmNum]);
         anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmName1, 0), 0);
         if (ccs2Flag) {
             ccGetNameBossAnm(anmName1, anmName2);
@@ -820,9 +819,6 @@ void ccEnemy::animEnemy()
         anm2->AnimateForward();
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", animEnemy__7ccEnemyFv);
-#endif
 
 void ccEnemy::noteEnemy()
 {
@@ -830,8 +826,6 @@ void ccEnemy::noteEnemy()
     anm->NoteProcess();
 }
 
-#ifdef NON_MATCHING
-// The 600.0f argument is loaded after the base parameters instead of first.
 void ccEnemy::dispEnemy()
 {
     class S {
@@ -848,7 +842,7 @@ void ccEnemy::dispEnemy()
 
     sceVu0UnitMatrix(lmat);
     sceVu0RotMatrixZ(lmat, lmat, DEG2RAD(-0x4000));
-    ZERO_VECTOR(lofs);
+    ClearVector(lofs);
     lofs[0] = yoffs;
     sceVu0ApplyMatrix(lofs, lmat, lofs);
     s = (S*)ccSpadAlloc(sizeof(S));
@@ -877,9 +871,6 @@ void ccEnemy::dispEnemy()
     }
     Draw();
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", dispEnemy__7ccEnemyFv);
-#endif
 
 // Default action state machine, indexed by actNum.
 void ccEnemy::defaultThink()
