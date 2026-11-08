@@ -131,8 +131,46 @@ typedef struct {
 } sceGsDrawEnv1; /* size 0x80 */
 
 typedef struct {
-    unsigned long registers[12];
-} sceGsClear; /* size 0x60 */
+    /* 0x00 bit 0 */ unsigned long PRIM : 3;
+    /* 0x00 bit 3 */ unsigned long IIP : 1;
+    /* 0x00 bit 4 */ unsigned long TME : 1;
+    /* 0x00 bit 5 */ unsigned long FGE : 1;
+    /* 0x00 bit 6 */ unsigned long ABE : 1;
+    /* 0x00 bit 7 */ unsigned long AA1 : 1;
+    /* 0x00 bit 8 */ unsigned long FST : 1;
+    /* 0x00 bit 9 */ unsigned long CTXT : 1;
+    /* 0x00 bit 10 */ unsigned long FIX : 1;
+    /* 0x00 bit 11 */ unsigned long pad11 : 53;
+} sceGsPrim; /* size 0x8 */
+
+typedef struct {
+    /* 0x00 bit 0 */ unsigned int R : 8;
+    /* 0x00 bit 8 */ unsigned int G : 8;
+    /* 0x00 bit 16 */ unsigned int B : 8;
+    /* 0x00 bit 24 */ unsigned int A : 8;
+    /* 0x04 */ float Q;
+} sceGsRgbaq; /* size 0x8 */
+
+typedef struct {
+    /* 0x00 bit 0 */ unsigned long X : 16;
+    /* 0x00 bit 16 */ unsigned long Y : 16;
+    /* 0x00 bit 32 */ unsigned long Z : 32;
+} sceGsXyz; /* size 0x8 */
+
+typedef struct {
+    /* 0x00 */ sceGsTest testa;
+    /* 0x08 */ long testaaddr;
+    /* 0x10 */ sceGsPrim prim;
+    /* 0x18 */ long primaddr;
+    /* 0x20 */ sceGsRgbaq rgbaq;
+    /* 0x28 */ long rgbaqaddr;
+    /* 0x30 */ sceGsXyz xyz2a;
+    /* 0x38 */ long xyz2aaddr;
+    /* 0x40 */ sceGsXyz xyz2b;
+    /* 0x48 */ long xyz2baddr;
+    /* 0x50 */ sceGsTest testb;
+    /* 0x58 */ long testbaddr;
+} sceGsClear __attribute__((aligned(16))); /* size 0x60 */
 
 typedef struct {
     /* 0x000 */ sceGsDispEnv disp[2];
@@ -150,8 +188,23 @@ int sceGsPutDrawEnv(sceGifTag* env);
 int sceGsSyncV(int mode);
 int (*sceGsSyncVCallback(int (*func)(int)))(int);
 int sceGsSwapDBuff(sceGsDBuff* db, int id);
+int sceGsSetDefClear(
+    sceGsClear* cp,
+    short ztest,
+    short x,
+    short y,
+    short w,
+    short h,
+    unsigned char r,
+    unsigned char g,
+    unsigned char b,
+    unsigned char a,
+    unsigned int z
+);
 void sceGsSetHalfOffset(sceGsDrawEnv1* draw, short centerx, short centery, short halfoff);
 
+#define SCE_GS_SET_RGBAQ(r, g, b, a, q) ((u_long)(r) | ((u_long)(g) << 8) | ((u_long)(b) << 16) | ((u_long)(a) << 24) | ((u_long)(q) << 32))
+#define SCE_GS_SET_XYZ(x, y, z) ((u_long)(x) | ((u_long)(y) << 16) | ((u_long)(z) << 32))
 #define SCE_GS_SET_XYOFFSET(ofx, ofy) ((u_long)(ofx) | ((u_long)(ofy) << 32))
 
 #endif
