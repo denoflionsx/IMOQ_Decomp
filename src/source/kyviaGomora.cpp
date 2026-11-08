@@ -4,6 +4,7 @@
 #include "source/kyviaGomora.h"
 #include "source/calc.h"
 #include "stdlib.h"
+#include "source/particle.h"
 #include "system/system.h"
 #include "source/party.h"
 #include "source/menu.h"
@@ -17,6 +18,15 @@
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
 extern ccChar* cmndPcRoot;
+extern ccParticleGeneratorParam GomoraAuraGenerator[];
+extern ccParticleForceFieldParam GomoraAuraGeneratorForceField[];
+
+// Inferred inline API; the name is ours.
+inline void SetSyncPos(ccParticleGenerator* gp, float* p)
+{
+    gp->syncPosType = 0;
+    gp->syncPos = p;
+}
 
 inline void SetForbid(short f, ccMenuCtrl* m)
 {
@@ -529,7 +539,31 @@ void kyviaGomora::ActionDecision()
     endFlg = 2;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", TimeAuraCount__11kyviaGomoraFv);
+// Strengthens the aura as the attack wait runs down: below 80%, 50%, and 30% of AtkTime.
+void kyviaGomora::TimeAuraCount()
+{
+    if (0.3 * AtkTime > AtkWait && AuraLv == 2) {
+        MyAuraGp->ParticleKill();
+        MyAuraGp = new ccParticleGenerator(&GomoraAuraGenerator[MyAttribute], &GomoraAuraGeneratorForceField[2], 0, 0, 0);
+        SetSyncPos(MyAuraGp, AuraPos);
+        startParticleGenerator(MyAuraGp);
+        AuraLv++;
+    }
+    else if (0.5 * AtkTime > AtkWait && AuraLv == 1) {
+        MyAuraGp->ParticleKill();
+        MyAuraGp = new ccParticleGenerator(&GomoraAuraGenerator[MyAttribute], &GomoraAuraGeneratorForceField[1], 0, 0, 0);
+        SetSyncPos(MyAuraGp, AuraPos);
+        startParticleGenerator(MyAuraGp);
+        AuraLv++;
+    }
+    else if (0.8 * AtkTime > AtkWait && AuraLv == 0) {
+        MyAuraGp = new ccParticleGenerator(&GomoraAuraGenerator[MyAttribute], &GomoraAuraGeneratorForceField[0], 0, 0, 0);
+        SetSyncPos(MyAuraGp, AuraPos);
+        startParticleGenerator(MyAuraGp);
+        AuraLv++;
+    }
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", CheckCountAtkTime__11kyviaGomoraFv);
 // Picks a random target; falls back to the first living player.
 ccChar* kyviaGomora::RndTarget()
