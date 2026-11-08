@@ -55,12 +55,24 @@ static inline unsigned char CurRepeat(ccOpening_Control* p, unsigned int key)
     return 0;
 }
 
-// The name is ours.
-inline void SetLightPos(ccLight* light, float* pos)
+// The names are ours.
+inline ccCoord* GetObjCoord(ccAnm* a, char* name)
 {
-    sceVu0UnitMatrix(light->matrix);
-    sceVu0TransMatrix(light->matrix, light->matrix, pos);
-    light->matCalcSW = 1;
+    return (ccCoord*)a->GetSubstAdrsF(name, 0);
+}
+
+inline void GetWorldPos(float* pos, ccCoord* c)
+{
+    c->UpdateLWMatrix();
+    sceVu0CopyVector(pos, c->lwMatrix[3]);
+}
+
+// Places a coordinate frame at pos. The name is ours.
+inline void SetCoordPos(ccCoord* c, float* pos)
+{
+    sceVu0UnitMatrix(c->matrix);
+    sceVu0TransMatrix(c->matrix, c->matrix, pos);
+    c->matCalcSW = 1;
 }
 
 inline void AddLight(ccLight* light)
@@ -570,7 +582,7 @@ void ccOpening_Control::Init()
     m_O_light = new ccOmniLight;
     AddLight(m_O_light);
     ccSetColor(m_O_light->color, 0xFFFFFF, 1.0f);
-    SetLightPos(m_O_light, tepos);
+    SetCoordPos(m_O_light, tepos);
 }
 #else
 INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit1777_40E380);
@@ -1064,23 +1076,189 @@ void ccOpening_Control::SetBootMemCard()
         m_A_BOOT->AnimateForward();
     }
 }
-INCLUDE_ASM("asm/demo/nonmatchings/source/opening", SetNeutral__17ccOpening_ControlFv);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2318_40F150);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2319_40F160);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2320_40F170);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2321_40F180);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2322_40F190);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2323_40F1A0);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2324_40F1B0);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2325_40F1C0);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2326_40F1D0);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2327_40F1E0);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2328_40F1F0);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2329_40F200);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2330_40F210);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2331_40F220);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2332_40F230);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2333_40F240);
+void ccOpening_Control::SetNeutral()
+{
+    char* TestChar[5];
+    int n;
+    int MaxNum;
+    int StartSel;
+    sceVu0FVECTOR Dummy;
+
+    MaxNum = 3;
+    StartSel = 1;
+    ZERO_VECTOR(Dummy);
+    m_menu[0] = "ANM_xdt_ne02";
+    m_menu[1] = "ANM_xdt_ne03";
+    m_menu[2] = "ANM_xdt_ne04";
+    m_menu_Sel[0] = "ANM_xdt_ch00";
+    m_menu_Sel[1] = "ANM_xdt_ch01";
+    m_menu_Sel[2] = "ANM_xdt_ch02";
+    m_ico[0] = "ANM_xdt_ic00";
+    m_ico[1] = "ANM_xdt_ic01";
+    m_ico[2] = "ANM_xdt_ic02";
+    m_ico_D[0] = "ANM_xdt_dn00";
+    m_ico_D[1] = "ANM_xdt_dn01";
+    m_ico_D[2] = "ANM_xdt_dn02";
+    TestChar[0] = "OBJ_dam_ico_00_";
+    TestChar[1] = "OBJ_dam_ico_10_";
+    TestChar[2] = "OBJ_dam_ico_20_";
+    m_back[2] = "ANM_xdt_ne09";
+    m_back[3] = "ANM_xdt_ou00";
+    m_DemoCount = 0;
+    switch (m_NowVol) {
+    case 1:
+        m_back[0] = "ANM_xdt_ne01";
+        m_back[1] = "ANM_xdt_ne00";
+        m_menu[3] = "ANM_xdt_ne05";
+        m_menu[4] = 0;
+        m_menu_Sel[3] = "ANM_xdt_ch03";
+        m_menu_Sel[4] = 0;
+        m_ico[3] = "ANM_xdt_ic03";
+        m_ico[4] = 0;
+        m_ico_D[3] = "ANM_xdt_dn03";
+        m_ico_D[4] = 0;
+        TestChar[3] = "OBJ_dam_ico_30_";
+        TestChar[4] = "OBJ_dam_ico_40_";
+        if (m_ParoFLG) {
+            MaxNum = 4;
+        }
+        break;
+    case 2:
+        m_back[0] = "ANM_xdt_ne11";
+        m_back[1] = "ANM_xdt_ne10";
+        m_menu[3] = "ANM_xdt_ne06";
+        m_menu[4] = "ANM_xdt_ne15";
+        m_menu_Sel[3] = "ANM_xdt_ch04";
+        m_menu_Sel[4] = "ANM_xdt_ch13";
+        m_ico[3] = "ANM_xdt_ic04";
+        m_ico[4] = "ANM_xdt_ic03";
+        m_ico_D[3] = "ANM_xdt_dn04";
+        m_ico_D[4] = "ANM_xdt_dn13";
+        TestChar[3] = "OBJ_dam_ico_40_";
+        TestChar[4] = "OBJ_dam_ico_30_";
+        if (m_ParoFLG) {
+            MaxNum = 5;
+        }
+        else {
+            MaxNum = 4;
+        }
+        break;
+    case 3:
+        m_back[0] = "ANM_xdt_ne21";
+        m_back[1] = "ANM_xdt_ne20";
+        m_menu[3] = "ANM_xdt_ne06";
+        m_menu[4] = "ANM_xdt_ne15";
+        m_menu_Sel[3] = "ANM_xdt_ch04";
+        m_menu_Sel[4] = "ANM_xdt_ch13";
+        m_ico[3] = "ANM_xdt_ic04";
+        m_ico[4] = "ANM_xdt_ic03";
+        m_ico_D[3] = "ANM_xdt_dn04";
+        m_ico_D[4] = "ANM_xdt_dn13";
+        TestChar[3] = "OBJ_dam_ico_40_";
+        TestChar[4] = "OBJ_dam_ico_30_";
+        if (m_ParoFLG) {
+            MaxNum = 5;
+        }
+        else {
+            MaxNum = 4;
+        }
+        break;
+    case 4:
+        m_back[0] = "ANM_xdt_ne31";
+        m_back[1] = "ANM_xdt_ne30";
+        m_menu[3] = "ANM_xdt_ne06";
+        m_menu[4] = "ANM_xdt_ne15";
+        m_menu_Sel[3] = "ANM_xdt_ch04";
+        m_menu_Sel[4] = "ANM_xdt_ch13";
+        m_ico[3] = "ANM_xdt_ic04";
+        m_ico[4] = "ANM_xdt_ic03";
+        m_ico_D[3] = "ANM_xdt_dn04";
+        m_ico_D[4] = "ANM_xdt_dn13";
+        TestChar[3] = "OBJ_dam_ico_40_";
+        TestChar[4] = "OBJ_dam_ico_30_";
+        if (m_ParoFLG) {
+            MaxNum = 5;
+        }
+        else {
+            MaxNum = 4;
+        }
+        break;
+    }
+    m_MainAct = 3;
+    m_A_ICO[0].localtp = m_Transparency_ico;
+    m_A_ICO[2].localtp = m_Transparency_ico;
+    m_A_APP[0].localtp = m_Transparency;
+    m_A_APP[2].localtp = m_Transparency;
+    if (m_NutLock) {
+        m_A_BACK[1].SetAnm(m_ccsc, m_back[1], 0);
+        m_A_BACK[2].SetAnm(m_ccsc, m_back[2], 0);
+        for (n = 0; n < MaxNum; n++) {
+            m_A_ICO[n].SetAnm(m_ccsc, m_ico[n], 0);
+        }
+        m_NutLock = 0;
+    }
+    m_A_BACK[0].SetAnm(m_ccsc, m_back[0], 0);
+    m_A_BACK[3].SetAnm(m_ccsc, m_back[3], 0);
+    for (n = 0; n < MaxNum; n++) {
+        SetCoordPos(&m_A_APP[n], Dummy);
+        if (m_Nut_CurNo != n) {
+            m_A_APP[n].SetAnm(m_ccsc, m_menu[n], 0);
+        }
+        else {
+            m_A_APP[n].SetAnm(m_ccsc, m_menu_Sel[n], 0);
+        }
+    }
+    if (m_ParoFLG) {
+        m_A_APP[MaxNum - 1].SetAnm(m_ccsc, m_menu[MaxNum - 1], 0);
+    }
+    for (n = 0; n < MaxNum; n++) {
+        m_A_ICO_D[n].SetAnm(m_ccsc, m_ico_D[n], 0);
+        m_A_ICO_D[n].AnimateForward();
+        m_coord[n] = GetObjCoord(&m_A_ICO_D[n], TestChar[n]);
+        GetWorldPos(m_ico_Dvec[n], m_coord[n]);
+        SetCoordPos(&m_A_ICO[n], m_ico_Dvec[n]);
+    }
+    switch (m_NowVol) {
+    case 1:
+        switch (m_Nut_CurNo) {
+        case 0:
+            m_A_APP[0]._AnimateFrame(0x1E00);
+            break;
+        case 1:
+            m_A_APP[1]._AnimateFrame(0x1E00);
+            break;
+        case 2:
+            m_A_APP[2]._AnimateFrame(0x1E00);
+            break;
+        case 3:
+        case 4:
+            m_A_APP[4]._AnimateFrame(0x1E00);
+            break;
+        }
+        break;
+    case 2:
+    case 3:
+    case 4:
+        switch (m_Nut_CurNo) {
+        case 0:
+            m_A_APP[0]._AnimateFrame(0x1E00);
+            break;
+        case 1:
+            m_A_APP[1]._AnimateFrame(0x1E00);
+            break;
+        case 2:
+            m_A_APP[2]._AnimateFrame(0x1E00);
+            break;
+        case 3:
+            m_A_APP[3]._AnimateFrame(0x1E00);
+            break;
+        case 4:
+            m_A_APP[4]._AnimateFrame(0x1E00);
+            break;
+        }
+        break;
+    }
+}
 void ccOpening_Control::SetNewGame()
 {
     m_MainAct = 5;
