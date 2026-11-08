@@ -3,7 +3,10 @@
 
 #define __SLBF 0x0001
 #define __SNBF 0x0002
+#define __SRD 0x0004
 #define __SWR 0x0008
+#define __SRW 0x0010
+#define __SEOF 0x0020
 #define __SERR 0x0040
 #define __SAPP 0x0100
 #define __SSTR 0x0200

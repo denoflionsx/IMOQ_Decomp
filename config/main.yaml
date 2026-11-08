@@ -244,7 +244,7 @@ segments:
   - [0x34be8, c, sdk/strupr]
   - [0x34c38, asm, sdk/__sprint]
   - [0x366b0, c, sdk/_write_r]
-  - [0x36710, asm, sdk/__swsetup]
+  - [0x36710, c, sdk/__swsetup]
   - [0x36820, asm, system/libcc3d]
   - [0x400e0, cpp, system/shadow]
   - [0x437e0, asm, system/libccs]
