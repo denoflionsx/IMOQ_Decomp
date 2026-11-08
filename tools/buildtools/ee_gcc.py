@@ -36,7 +36,8 @@ def main():
         cpp = [args.cpp, '-Iinclude']
         subprocess.run([*cpp, str(args.source), str(preprocessed)], check=True)
         subprocess.run([args.compiler, '-quiet', *flags, str(preprocessed), '-o', str(assembly)], check=True)
-        subprocess.run([args.assembler, '-EL', '-mcpu=5900', '-mips3', '-G0',
+        assembler_flags = ['-g'] if '-g' in flags else []
+        subprocess.run([args.assembler, '-EL', '-mcpu=5900', '-mips3', '-G0', *assembler_flags,
                         '-o', str(args.raw), str(assembly)], check=True)
         dependencies = subprocess.check_output([*cpp, '-MM', str(args.source)], text=True)
     diagnostic = bytearray(args.raw.read_bytes())

@@ -40,6 +40,7 @@ GCC_FLAGS = {
     'sdk/abort': '-O2 -G0 -fno-optimize-sibling-calls', 'sdk/sceGifPkAddGsAD': '-O2 -G0',
     'sdk/abs': '-O2 -G0', 'sdk/fabsf': '-O2 -G0 -mcpu=r4000',
     'sdk/__make_dp': '-O2 -G0', 'sdk/__make_fp': '-O2 -G0',
+    'sdk/fabs': '-O2 -G0 -g',
 }
 GCC_VERSIONS = {'sdk/_defStopDMA': '2.9'}
 FILE_FLAGS = {

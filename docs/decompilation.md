@@ -130,6 +130,11 @@ and unmodified mwccgap.
 call and live stack frame shown in retail.
 `fabsf` uses generic MIPS III scheduling (`-mcpu=r4000`) to retain the retail
 ordering of its sign-mask construction and word load.
+`fabs` uses the scoped word-conversion macros from
+[fdlibm](https://github.com/mirror/newlib-cygwin/blob/master/newlib/libm/common/fdlibm.h).
+Their `do` scopes affect GCC's instruction ordering. Its `-g` option also reaches
+the historical assembler, which retains the final move before the return instead
+of moving it into the delay slot.
 The soft-float parts layout in `libgcc_fp.h` follows the [libgcc fp-bit interface](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/config/fp-bit.c#L312).
 Retail `__make_dp`, `__pack_d`, and `fptodp` confirm the classification, sign,
 exponent, and 64-bit fraction at offsets `0`, `4`, `8`, and `0x10`.
