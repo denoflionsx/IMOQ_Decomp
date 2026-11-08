@@ -16,6 +16,7 @@
 #include "system/libcc3d.h"
 #include "system/libcc3d_eff.h"
 #include "system/libccs.h"
+#include "system/libccs2.h"
 #include "system/syslayer.h"
 #include "system/system.h"
 
@@ -25,6 +26,7 @@ class ccDummyPosRotChunk;
 
 unsigned int hsv2rgb(unsigned int hsv);
 int ccSkillCheckTypeAttribute(int type);
+int ccCheckNameExtObject(const char* name);
 void ccPiLimit(float* rot);
 class ccEff;
 
@@ -119,6 +121,7 @@ public:
     void initCell(ccEnemyCell* c);
     void initCellColorHSV(ccEnemyCell* c);
     ccEnemyCell* getNewCell();
+    void setEdgeRate();
     void setCell();
     void ctrlCell();
     void dispCell();
@@ -192,6 +195,10 @@ public:
 
 class ccEnemyWeaponRad : public ccPrimRadiate {
 public:
+    ccEnemyWeaponRad(ccPrimRadInfo* info, ccChar* user)
+        : ccPrimRadiate(info, user)
+    {
+    }
     ~ccEnemyWeaponRad()
     {
     }
@@ -343,7 +350,60 @@ void eneSplineB(float* dp, float* p0, float* p1, float* p2, float* p3, float t)
     dp[3] = 1.0f;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", eneSplineH__FPfPfPfPfPfff);
+// Hermite spline between p1 and p2; alpha is the tangent tension.
+void eneSplineH(float* dp, float* p0, float* p1, float* p2, float* p3, float t, float alpha)
+{
+    float t2;
+    float t3;
+    float m0[4];
+    float m1[4];
+    float b0[4];
+    float b1[4];
+    float b2[4];
+    float b3[4];
+    float lf;
+
+    t2 = t * t;
+    t3 = t2 * t;
+    lf = (1.0f - alpha) / 2.0f;
+    sceVu0SubVector(b0, p1, p0);
+    sceVu0AddVector(b0, b0, p2);
+    sceVu0SubVector(m0, b0, p1);
+    m0[0] *= lf;
+    m0[1] *= lf;
+    m0[2] *= lf;
+    sceVu0SubVector(b0, p2, p1);
+    sceVu0AddVector(b0, b0, p3);
+    sceVu0SubVector(m1, b0, p2);
+    m1[0] *= lf;
+    m1[1] *= lf;
+    m1[2] *= lf;
+    lf = 1.0f + (2.0f * t3 - 3.0f * t2);
+    sceVu0CopyVector(b0, p1);
+    b0[0] *= lf;
+    b0[1] *= lf;
+    b0[2] *= lf;
+    lf = t + (t3 - 2.0f * t2);
+    sceVu0CopyVector(b1, m0);
+    b1[0] *= lf;
+    b1[1] *= lf;
+    b1[2] *= lf;
+    lf = t3 - t2;
+    sceVu0CopyVector(b2, m1);
+    b2[0] *= lf;
+    b2[1] *= lf;
+    b2[2] *= lf;
+    lf = -2.0f * t3 + 3.0f * t2;
+    sceVu0CopyVector(b3, p2);
+    b3[0] *= lf;
+    b3[1] *= lf;
+    b3[2] *= lf;
+    sceVu0AddVector(dp, b0, b1);
+    sceVu0AddVector(dp, dp, b2);
+    sceVu0AddVector(dp, dp, b3);
+    dp[3] = 1.0f;
+}
+
 void ccPrimPacket::makePacket(cczQW v1, cczQW c1, cczQW v2, cczQW c2, int k)
 {
     class S {
@@ -1049,7 +1109,47 @@ ccPrimRadiate* entryBoxRadiate(ccChar* user)
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ctrl__11ccGimBoxRadFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ctrl__16ccEnemyWeaponRadFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", __ct__13ccEnemyWeaponFP13ccEnemyWpInfoP10ccEntryObj);
+ccEnemyWeapon::ccEnemyWeapon(ccEnemyWpInfo* wi, ccEntryObj* op)
+{
+    cell = 0;
+    info = 0;
+    user = 0;
+    dmyp = 0;
+    objp = 0;
+    tail = 0;
+    head = 0;
+    wpRadiate = 0;
+    next = 0;
+    info = wi;
+    user = op;
+    if (wi->life < 2) {
+        cellNum = 1;
+    }
+    else {
+        cellNum = wi->life * (wi->inpNum + 1);
+    }
+    cell = new ccEnemyCell[cellNum];
+    edgeNum = wi->edgeNum;
+    type = wi->type;
+    setEdgeRate();
+    init(0);
+    if (*wi->dmyName) {
+        dmyp = (ccDummyPosRotChunk*)op->ccsc->GetChunkAdrsF(wi->dmyName, 1);
+    }
+    if (ccCheckNameExtObject(wi->objName)) {
+        objp = (ccObj*)op->anm->GetSubstAdrsF(wi->objName, false);
+        extObjFlag = 1;
+    }
+    else {
+        objp = (ccObj*)op->clump->GetObjAdrsF(wi->objName, 0, 0);
+        extObjFlag = 0;
+    }
+    flashFlag = 0;
+    flashType = 0;
+    flashLife = 0;
+    wpRadiate = new ccEnemyWeaponRad(wpRadInfo, 0);
+}
+
 #ifdef NON_MATCHING
 // Retail inlines the ccPrimRadiate destructor and its delLight call here, but
 // getNewCell keeps its initCell call; no single inline depth reproduces both.
@@ -1255,4 +1355,62 @@ void ccEnemyWeaponCtrl::ctrl(ccEntryObj* lobj)
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", note__17ccEnemyWeaponCtrlFP10ccEntryObjP9ccAnmNote);
+void ccEnemyWeaponCtrl::note(ccEntryObj* lobj, ccAnmNote* note)
+{
+    ccEnemy* ene;
+    ccEnemyWeapon* lwp;
+    int afw;
+    int sw;
+    int i;
+
+    sw = 0;
+    ene = (ccEnemy*)lobj;
+    switch (ene->atkNum) {
+    case 0:
+    case 1:
+    case 4:
+    case 5:
+        if (note->event == 0x8005) {
+            sw = 1;
+        }
+        break;
+    case 2:
+    case 3:
+        if (note->event == 0x8003) {
+            sw = 2;
+        }
+        break;
+    }
+    switch (sw) {
+    case 1:
+        afw = note->param;
+        if (afw < 1) {
+            afw = 1;
+        }
+        if (afw > wpNum) {
+            afw = wpNum;
+        }
+        for (i = 0, lwp = wpTop; i < afw - 1; i++) {
+            lwp = lwp->next;
+        }
+        if (lwp && lwp->checkWeapon(ene->actNum, ene->atkNum)) {
+            lwp->flashFlag = 1;
+            lwp->flashType = 0;
+            lwp->flashLife = 20;
+        }
+        break;
+    case 2:
+        for (i = 0, lwp = wpTop; i < wpNum; i++) {
+            if (lwp) {
+                if (lwp->checkWeapon(ene->actNum, ene->atkNum)) {
+                    lwp->flashFlag = 1;
+                    lwp->flashType = 1;
+                    lwp->flashLife = 80;
+                }
+                lwp = lwp->next;
+            }
+        }
+        break;
+    }
+}
+
