@@ -13,9 +13,13 @@
 #include "source/event.h"
 #include "source/gamectrl.h"
 #include "source/player.h"
+#include "source/world_man.h"
 #include "math.h"
 #include "system/libccs2.h"
+#include "system/libcc3d.h"
 #include "system/system.h"
+
+#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
 static ccEnemy* ccEnemyNoteChar;
 
@@ -234,7 +238,57 @@ void ccEnemy::noteEnemy()
     anm->NoteProcess();
 }
 
+#ifdef NON_MATCHING
+// The 600.0f argument is loaded after the base parameters instead of first.
+void ccEnemy::dispEnemy()
+{
+    class S {
+    public:
+        float m1[4][4];
+        float v1[4];
+        float r1[4];
+        float p1[4];
+    };
+    float lofs[4];
+    float lmat[4][4];
+    S* s;
+    float ltrans;
+
+    sceVu0UnitMatrix(lmat);
+    sceVu0RotMatrixZ(lmat, lmat, DEG2RAD(-0x4000));
+    ZERO_VECTOR(lofs);
+    lofs[0] = yoffs;
+    sceVu0ApplyMatrix(lofs, lmat, lofs);
+    s = (S*)ccSpadAlloc(sizeof(S));
+    sceVu0UnitMatrix(s->m1);
+    sceVu0RotMatrix(s->m1, s->m1, dirc);
+    sceVu0CopyVector(s->v1, lofs);
+    sceVu0ApplyMatrix(s->v1, s->m1, s->v1);
+    sceVu0CopyVector(s->p1, pos);
+    sceVu0AddVector(s->p1, s->v1, s->p1);
+    s->p1[3] = 1.0f;
+    sceVu0TransMatrix(anm->matrix, s->m1, s->p1);
+    anm->matCalcSW = 1;
+    if (ccs2Flag) {
+        sceVu0TransMatrix(anm2->matrix, s->m1, s->p1);
+        anm2->matCalcSW = 1;
+    }
+    ccSys->spadAdrs = (unsigned int)s;
+    if (ccs2Flag) {
+        ltrans = ccGetCameraTransparency(pos, bParam->width, bParam->height, 7000.0f, 600.0f);
+        anm2->localtp = ltrans * setTransparency;
+    }
+    if (ccs2Flag) {
+        worldman->SetActiveLayer(5);
+        anm2->Draw();
+        worldman->SetActiveLayer(0);
+    }
+    Draw();
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", dispEnemy__7ccEnemyFv);
+#endif
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", defaultThink__7ccEnemyFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", interruptThink__7ccEnemyFv);
 // Spawns the drained form of this enemy at its position.
@@ -376,7 +430,47 @@ unsigned char ccEnemy::selectTarget()
     return selectTarget(tParam->targetType);
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", actMove__7ccEnemyFfffffff);
+void ccEnemy::actMove(float targetMd, float paramMd, float targetDd, float paramDd, float targetSpd, float paramSpd, float paramReduce)
+{
+    float rad0;
+    float rad1;
+    float radS;
+
+    if (paramReduce) {
+        rad0 = mdirc[2];
+        rad1 = rad0;
+        if (paramMd < 0.0f) {
+            ccSetRad(&rad1, targetMd, -0.3f);
+        }
+        else {
+            ccSetRad(&rad1, targetMd, 0.3f);
+        }
+        radS = rad1 - rad0;
+        if (radS > 3.1415927f) {
+            radS -= 6.2831855f;
+        }
+        if (radS < -3.1415927f) {
+            radS += 6.2831855f;
+        }
+        if (radS < 0.0f) {
+            radS = -radS;
+        }
+        targetSpd -= targetSpd * (radS / (3.1415927f * paramReduce));
+        if (targetSpd < 0.0f) {
+            targetSpd = 0.0f;
+        }
+    }
+    if (paramSpd) {
+        ccSetDist(&speed, targetSpd, paramSpd);
+    }
+    if (paramMd) {
+        ccSetRad(&mdirc[2], targetMd, paramMd);
+    }
+    if (paramDd) {
+        ccSetRad(&dirc[2], targetDd, paramDd);
+    }
+}
+
 void ccEnemy::actFollow(float tMd, float pMd, float tSpd, float pSpd, float pRed)
 {
     actMove(tMd, pMd, tMd, pMd, tSpd, pSpd, pRed);

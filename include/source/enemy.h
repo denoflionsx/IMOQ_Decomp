@@ -120,6 +120,7 @@ public:
     void actSlide(float tMd, float pMd, float tSpd, float pSpd, float pRed);
 #endif
 #ifdef ENEMY_CPP
+    void dispEnemy();
     void initEnemyCCS(ccEntry* ent);
     void actEscapeX();
     void setAct(int act);
