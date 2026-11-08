@@ -236,7 +236,7 @@ segments:
   - [0x34400, asm, sdk/strcmp]
   - [0x34548, asm, sdk/strcpy]
   - [0x34660, asm, sdk/strlen]
-  - [0x34798, asm, sdk/strlwr]
+  - [0x34798, c, sdk/strlwr]
   - [0x347e8, asm, sdk/strncmp]
   - [0x349a0, asm, sdk/strncpy]
   - [0x34b60, asm, sdk/strstr]

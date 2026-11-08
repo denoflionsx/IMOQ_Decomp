@@ -12,6 +12,7 @@ COMPILER_URL = 'https://github.com/decompme/compilers/releases/download/compiler
 COMPILER_HASH = '488675890770ef9940a0db12ae2181e729bad55bccd8991e0d370754e4a021b8'
 GCC_TOOLCHAINS = {
     '2.96': {
+        'cpp_defines': ['__GNUC__=2', '__GNUC_MINOR__=96', '__GNUC_PATCHLEVEL__=0'],
         'root': 'tools/toolchain/ee-gcc2.96',
         'assembler': 'tools/toolchain/ee-gcc2.96/ee/bin/as',
         'assembler_hash': 'b8cfdb6ecb6931642914020f92a62e653378f57230eed4895f69afa050d47b5e',
@@ -23,6 +24,7 @@ GCC_TOOLCHAINS = {
         'cpp_hash': 'f6f6b598f39649edfe171d6da8c7f91d07f2b87c2aeeffffbc5f566bfb1a39a9',
     },
     '2.9': {
+        'cpp_defines': ['__GNUC__=2', '__GNUC_MINOR__=9'],
         'root': 'tools/toolchain/ee-gcc2.9-991111a',
         'assembler': 'tools/toolchain/ee-gcc2.9-991111a/ee/bin/as',
         'assembler_hash': 'b086aa22d765e505d4e5158158dd598db5fc99a81420e5e859827ea93ccfccb0',

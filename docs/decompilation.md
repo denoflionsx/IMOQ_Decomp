@@ -172,6 +172,10 @@ with its notices retained and the license in `licenses/AFL-2.0.txt`.
 `_read_r` widens the syscall's `int` return to newlib's `long` result, which is
 64-bit under EE GCC. Declaring `read` itself as returning `long` changes the
 error-check and return scheduling, despite using the same return register.
+The EE GCC wrapper supplies the compiler identity macros shown by each pinned
+driver's `-v -E` command. Direct `cpp` invocation does not define `__GNUC__` by
+itself. `strlwr` needs that identity to select newlib's scoped `tolower` macro
+instead of an out-of-line function call.
 `fprintf` uses EE's single-float EABI `va_list`, a pointer into the saved GPR
 arguments. `ee_stdarg.h` restores the compiler builtins used by
 [GCC's MIPS variadic interface](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/ginclude/va-mips.h).
