@@ -1,0 +1,243 @@
+#define CCCHAR_BOSS_PARAM
+
+#include "include_asm.h"
+#include "libvu0.h"
+#include "math.h"
+#include "stdlib.h"
+#include "source/area.h"
+#include "source/boss.h"
+#include "source/bosscam.h"
+#include "source/calc.h"
+#include "source/camera.h"
+#include "source/common.h"
+#include "source/effect.h"
+#include "source/gamectrl.h"
+#include "source/menu.h"
+#include "source/menuwin.h"
+#include "source/party.h"
+#include "source/player.h"
+#include "source/skill.h"
+#include "source/sndlib.h"
+#include "source/world_man.h"
+#include "system/fade.h"
+#include "system/font.h"
+#include "system/libcc3d.h"
+#include "system/libccs.h"
+#include "system/libccs2.h"
+#include "system/system.h"
+#include "system/thread.h"
+
+#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
+
+inline void CopyPosOf(float* d, ccChar* c)
+{
+    sceVu0CopyVector(d, c->pos);
+}
+
+inline void CopyDircOf(float* d, ccChar* c)
+{
+    sceVu0CopyVector(d, c->dirc);
+}
+
+class ccBossBlur {
+public:
+    /* 0x00 */ ccLayer* m_defLayer;
+    /* 0x04 */ ccLayer* m_setLayer;
+    /* 0x08 */ ccBufferSampling* m_bs;
+    /* 0x0C */ float m_scale;
+    /* 0x10 */ float m_endScale;
+    /* 0x14 */ float m_rot;
+    /* 0x18 */ float m_endRot;
+    /* 0x1C */ unsigned int m_abgr;
+    /* 0x20 */ unsigned int m_endAbgr;
+    /* 0x24 */ int m_enabled;
+    /* 0x28 */ int m_exit;
+    /* 0x2C */ void (*m_func)(float*, float*, unsigned int*);
+
+    void Enable()
+    {
+        m_enabled = 1;
+        m_exit = 0;
+    }
+
+    // Holds the current parameters while the blur fades out. The name is ours.
+    void Disable()
+    {
+        m_enabled = 0;
+        m_endScale = m_scale;
+        m_endRot = m_rot;
+        m_endAbgr = m_abgr;
+    }
+}; /* size 0x30 */
+
+inline void SetBlurFunc(ccBossBlur* b, void (*f)(float*, float*, unsigned int*))
+{
+    b->m_func = f;
+}
+
+class ccEffect {
+public:
+    /* 0x00 */ char unk_00[0x60]; // not reconstructed yet
+    /* 0x60 */ unsigned char distSW : 1;
+    unsigned char dispSW : 1;
+    unsigned char pauseSW : 1;
+    unsigned char endFlag : 1;
+}; /* size 0xc0 */
+
+class ccBossEffManager {
+public:
+    int IsEnabledEffect(ccIBossEff* eff);
+};
+
+extern ccBossEffManager* _g_bossEffManager;
+
+inline int IsBossEffEnabled(ccIBossEff* eff)
+{
+    return _g_bossEffManager->IsEnabledEffect(eff);
+}
+
+inline void SetPP(ccBossParam* p, short pp)
+{
+    p->PP = pp;
+}
+
+class EVENTAREAB0 : public EVENTAREA {
+public:
+    void SwitchLayer();
+};
+
+class PRED_TEXT {
+public:
+    /* 0x000 */ ccLayer* layer;
+    /* 0x010 */ ccAnm anmText;
+    /* 0x120 */ sceVu0FVECTOR pos;
+    /* 0x130 */ sceVu0FVECTOR dirc;
+}; /* size 0x140 */
+typedef char check_size_PRED_TEXT[sizeof(PRED_TEXT) == 0x140 ? 1 : -1];
+
+class PREDICTION_T {
+public:
+    /* 0x00 */ sceVu0FVECTOR camPos;
+    /* 0x10 */ sceVu0FVECTOR camView;
+    /* 0x20 */ char quakeSW;
+    /* 0x24 */ float quakeOffset;
+    /* 0x28 */ float transparency;
+    /* 0x2C */ int actCount;
+    /* 0x30 */ ccLayer* revLayer;
+}; /* size 0x40 */
+typedef char check_size_PREDICTION_T[sizeof(PREDICTION_T) == 0x40 ? 1 : -1];
+
+class ccBufferReverce;
+
+class ccBoss04 : public ccBoss {
+public:
+    /* 0x29350 */ ccClump* clumpx;
+    /* 0x29354 */ ccClump* clumpw;
+    /* 0x29360 */ PRED_TEXT m_predTxt;
+    /* 0x294A0 */ ccAnm* anmw;
+    /* 0x294A4 */ ccIBossEff* m_effMagic;
+    /* 0x294A8 */ ccIBossEff* m_effDead;
+    /* 0x294AC */ ccBufferReverce* m_br;
+    /* 0x294B0 */ ENTRYAFTERIMAGE_T m_eai;
+    /* 0x29500 */ ccEffect* m_effStart;
+    /* 0x29504 */ int actSubProccess;
+    /* 0x29508 */ int actSubCount;
+    /* 0x2950C */ int m_stageEffId;
+    /* 0x29510 */ int m_predId;
+    /* 0x29514 */ int m_reservePred;
+    /* 0x29518 */ float m_rotZ;
+    /* 0x2951C */ float m_transparency;
+    /* 0x29520 */ int m_skillID;
+    /* 0x29530 */ PREDICTION_T m_predInfo;
+    /* 0x29570 */ int m_patMode;
+
+    ccBoss04();
+    ~ccBoss04();
+    void Affect();
+    void Think();
+    int ExecPatternIndex(int* patTbl, int index);
+    void OnThinkNeutral();
+    void OnThinkDmg();
+    void OnThinkWave();
+    void OnThinkDrain();
+    void OnThinkPrediction();
+    void OnThinkDrainAtk();
+    void OnThinkExecPrediction();
+    int OnMeteoSworm();
+    int OnIceBreak();
+    int OnThunderStorm();
+    int OnGroundQuake();
+    void OnMagicCamera(ccChar* tp);
+    void OnMagicCamera(float* vp, float* d, float* offset, short cameraID);
+    void OffMagicCamera(int resetMode);
+    void OnThinkBackDash();
+    void OnThinkJump();
+    void OnThinkWander();
+    void OnThinkChase();
+    void OnThinkEscape();
+    void OnThinkTransfer();
+    void OnThinkEpitaph();
+    void OnThinkEpitaphWave();
+    void OnThinkDashCenter();
+    void OnThinkDead();
+    void OnThinkSkill();
+    void OnThinkMagic();
+}; /* size 0x29580 */
+typedef char check_size_ccBoss04[sizeof(ccBoss04) == 0x29580 ? 1 : -1];
+
+static int boss04NormalActTbl[52] = { 2, 60, 4, 1, 2, 90, 17, 3, 10, 0, 2, 60, 1, 6, 1000, 3, 14, 3, 17, 10, 0, 2, 60, 4, 2, 60, 1, 3, 6, 1000, 10, 0, 2, 60, 17, 2, 90, 15, 2, 30, 6, 1000, 2, 90, 4, 2, 90, 1, 2, 120, 17, -1 };
+
+static int boss04SuperActTbl[50] = { 2, 60, 16, 3, 17, 2, 30, 10, 0, 2, 90, 6, 1500, 4, 2, 60, 1, 2, 60, 14, 2, 60, 17, 10, 0, 2, 60, 17, 10, 0, 2, 60, 17, 2, 90, 15, 2, 30, 6, 1000, 2, 90, 4, 2, 90, 1, 2, 120, 17, -1 };
+
+static int boss04EpitaphActTbl[31] = { 2, 60, 6, 1000, 3, 18, 2, 90, 4, 1, 3, 3, 10, 0, 2, 90, 17, 3, 18, 2, 90, 1, 3, 17, 3, 11, 151, 2, 60, 3, -1 };
+
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1034_6AB148);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1035_6AB158);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1036_6AB168);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1037_6AB178);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1038_5EBE40);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1039_5EBE50);
+
+static char* boss0xAnmTbl[26] = {
+    "ANM_ex41nut", 0, 0, 0, "ANM_ex41act2", 0, 0, 0, 0, 0, 0, 0, "ANM_ex4xnut", "ANM_ex4xact1", "ANM_ex4xdea0", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", ccThBoss04Delete__FPv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", ccThBoss04__FP6ccTscb);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1150_6AB1E0);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", __ct__8ccBoss04Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", __dt__8ccBoss04Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", Affect__8ccBoss04Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", Think__8ccBoss04Fv);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1272_5EBEC8);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", ExecPatternIndex__8ccBoss04FPii);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkNeutral__8ccBoss04Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkDmg__8ccBoss04Fv);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1384_6AB258);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkWave__8ccBoss04Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkDrain__8ccBoss04Fv);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1441_5EBEE0);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkPrediction__8ccBoss04Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkDrainAtk__8ccBoss04Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkExecPrediction__8ccBoss04Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnMeteoSworm__8ccBoss04Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnIceBreak__8ccBoss04Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThunderStorm__8ccBoss04Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnGroundQuake__8ccBoss04Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnMagicCamera__8ccBoss04FP6ccChar);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnMagicCamera__8ccBoss04FPfPfPfs);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OffMagicCamera__8ccBoss04Fi);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkBackDash__8ccBoss04Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkJump__8ccBoss04Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkWander__8ccBoss04Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkChase__8ccBoss04Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkEscape__8ccBoss04Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkTransfer__8ccBoss04Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkEpitaph__8ccBoss04Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkEpitaphWave__8ccBoss04Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkDashCenter__8ccBoss04Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkDead__8ccBoss04Fv);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit2048_5EBEF0);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkSkill__8ccBoss04Fv);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit2081_5EBF00);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkMagic__8ccBoss04Fv);
