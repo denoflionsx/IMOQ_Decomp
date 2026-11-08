@@ -215,9 +215,100 @@ void ccMenuWindow::DispSquareName(int w, int h)
     DispLine(5, 0, (char*)w);
 }
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/menuwin", lit1380_377EC0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/menuwin", lit1381_377EC8);
-INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", DispSquareTag__12ccMenuWindowFiiiii);
+// Draws a box with m tabs above it; tab n is selected and sn cells wide.
+void ccMenuWindow::DispSquareTag(int w, int h, int n, int m, int sn)
+{
+    char tag[32];
+    char line[32];
+    int ti;
+    int li;
+    int used;
+    int i;
+
+    SetType(1);
+    tag[0] = 0;
+    tag[1] = 1;
+    line[0] = 2;
+    ti = 2;
+    li = 1;
+    used = 1;
+    for (i = 0; i < m; i++) {
+        if (i < n) {
+            if (i) {
+                tag[ti++] = 0x65;
+                line[li++] = 6;
+                line[li++] = 1;
+                used++;
+            }
+            else {
+                tag[ti++] = 0x64;
+                line[li++] = 6;
+                line[li++] = 1;
+                used++;
+            }
+        }
+        else if (i == n) {
+            if (i) {
+                tag[ti++] = 0x65;
+                line[li++] = 0x6F;
+                used++;
+            }
+            else {
+                tag[ti++] = 0x64;
+                line[li++] = 0x6F;
+                used++;
+            }
+            tag[ti++] = 0x66;
+            tag[ti++] = sn;
+            line[li++] = 0x70;
+            line[li++] = sn;
+            used += sn;
+            if (i != m - 1) {
+                tag[ti++] = 0x67;
+                line[li++] = 0x71;
+                used++;
+            }
+            else {
+                tag[ti++] = 0x68;
+                line[li++] = 0x71;
+                used++;
+            }
+        }
+        else if (i == m - 1) {
+            tag[ti++] = 0x68;
+            line[li++] = 6;
+            line[li++] = 1;
+            used++;
+        }
+        else if (i < m - 1) {
+            tag[ti++] = 0x67;
+            line[li++] = 6;
+            line[li++] = 1;
+            used++;
+        }
+    }
+    tag[ti] = -1;
+    line[li++] = 6;
+    line[li++] = w + 1 - used;
+    line[li++] = 3;
+    line[li] = -1;
+    dy -= 20.0f;
+    DispLine(6, 0, tag);
+    DispLine(6, 0, line);
+    sx = 14.0f;
+    sy = 16.0f;
+    if (h > 0) {
+        char s[] = { 8, 1, w, 9, -1 };
+
+        DispLine(3, h, s);
+    }
+    {
+        char s[] = { 4, 7, w, 5, -1 };
+
+        DispLine(2, 0, s);
+    }
+}
+
 void ccMenuWindow::DispSquareW2(int w0, int w1, int h, char* str)
 {
     float x = dx;
