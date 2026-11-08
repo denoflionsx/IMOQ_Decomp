@@ -155,7 +155,7 @@ segments:
   - [0x27d10, asm, sdk/tanf]
   - [0x27d88, c, sdk/atan2]
   - [0x27da0, c, sdk/fmod]
-  - [0x27db8, asm, sdk/sqrt]
+  - [0x27db8, c, sdk/sqrt]
   - [0x27dd0, c, sdk/acosf]
   - [0x27de8, c, sdk/asinf]
   - [0x27e00, c, sdk/atan2f]
