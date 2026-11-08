@@ -217,6 +217,7 @@ calls `vfprintf`. The stream record in `newlib_reent.h` follows the same newlib
 `fptosi` uses libgcc's inline `iszero` predicate. Replacing it with a direct enum
 comparison changes the branch-register setup. The predicate is defined in
 `libgcc_fp.h` and emits no separate function.
+
 `fprintf` uses EE's single-float EABI `va_list`, a pointer into the saved GPR
 arguments. `ee_stdarg.h` restores the compiler builtins used by
 [GCC's MIPS variadic interface](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/ginclude/va-mips.h).
@@ -227,6 +228,16 @@ The compiler supplies the GPR and FPR spills; they are not explicit source local
 saved DMA environment at offset `0x4C`, confirmed by both callbacks and the IPU
 register saves. The callbacks have no defined return value even though the public
 callback type returns `int`; the [IPU entry points return `void`](https://github.com/ethteck/kh1/blob/0df3b6586d2d0b4dab39d1eb7e9859c464934e19/include/sdk/ee/libipu.h#L476).
+
+## Native startup assembly
+
+`source/crt0` is a handwritten bootstrap, maintained as `src/source/crt0.s` with
+Splat's `hasm` type. It clears BSS through linked symbols, sets GP and the stack
+through the kernel setup syscalls, initializes the runtime, and enters `main`.
+Its `_exit` stub discards the status and calls `Exit(0)`; `_root` exits the thread.
+The native source keeps its actual instructions and alignment, including the
+reserved leading label. It receives no C/C++ matched-source progress credit.
+The kernel argument area remains owned by the existing assembly BSS segment.
 
 ## Metrowerks compatibility
 

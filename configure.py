@@ -131,7 +131,7 @@ def source_path(unit):
     # Case affects MWCC's __sinit_* symbol, notably sndSYS.CPP.
     parent = Path('src', unit).parent
     return next((p for p in parent.glob(Path(unit).name + '.*')
-                 if p.suffix.lower() in ('.c', '.cpp')), None)
+                 if p.suffix.lower() in ('.c', '.cpp', '.s')), None)
 
 
 def symbol_name_files(target):
@@ -251,11 +251,11 @@ def build_target(ninja, target, basename, entries):
         if seg.type in ('o', 'pad'):
             continue
         kind, unit = seg.type, seg.name
-        if kind in ('asm', 'c', 'cpp'):
+        if kind in ('asm', 'c', 'cpp', 'hasm'):
             if not unit.endswith('.sinit'):
                 code_units.append(unit)
-            path = Path(f'asm/{target}/{unit}.s')
-            if source_path(unit) is not None:
+            path = seg.asm_out_path() if kind == 'hasm' else Path(f'asm/{target}/{unit}.s')
+            if kind != 'hasm' and source_path(unit) is not None:
                 literals[unit] = split_function_assembly(seg, target, data)
         elif hasattr(seg, 'asm_out_path'):
             path = seg.asm_out_path()
@@ -315,6 +315,10 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units, nonm
         if src is None:
             if unit in linked:
                 raise ValueError(f'{unit}: linked source unit has no source file')
+            continue
+        if src.suffix.lower() == '.s':
+            # Native bootstrap assembly is linked by Splat, without C/C++ progress credit.
+            report['metadata']['source_path'] = str(src)
             continue
         is_c = src.suffix.lower() == '.c'
         commands.append({'directory': str(Path.cwd()), 'file': str(src),
@@ -584,9 +588,11 @@ def configure(noclean, objdiff, nonmatching=()):
                 if piece['unit'] in owned_vtables and piece['section'] == '.vtables' and piece['path'] is not None:
                     owned_vtables[piece['unit']].update(context['names'].get(name, name) for name in asm_labels(piece['path']))
         linked = {f'build/src/{unit}.{kind}.o' for context in contexts for unit, kind in context['linked'].items()}
+        native = {str(entry.object_path) for context in contexts for entry in context['entries']
+                  if entry.segment.type == 'hasm' and entry.object_path is not None and str(entry.object_path).startswith('build/src/')}
         actual = {path for context in contexts for path in context['link_objects'] if path.startswith('build/src/')}
-        if actual != linked:
-            raise ValueError(f'source units and linked objects disagree: {sorted(actual ^ linked)}')
+        if actual != linked | native:
+            raise ValueError(f'source units and linked objects disagree: {sorted(actual ^ (linked | native))}')
         commands = []
         for context in contexts:
             commands += build_units(ninja, context, owned_sections, owned_vtables, units, nonmatching)

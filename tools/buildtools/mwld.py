@@ -64,7 +64,7 @@ def stage(manifest, directory):
     for obj in objects:
         source, staged = Path(obj['path']), directory / obj['name']
         shutil.copyfile(source, staged)
-        if obj['path'].startswith('build/asm/'):
+        if obj['path'].startswith('build/asm/') or obj['path'].endswith('.s.o'):
             drop = [*GNU_ONLY, *unused_sections(staged)]
             objcopy(staged, [argument for name in drop for argument in ('--remove-section', name)],
                     multidefs=multidefs[obj['target']])

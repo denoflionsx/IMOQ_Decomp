@@ -11,6 +11,7 @@ options:
   asm_path: asm/main
   asset_path: assets/main
   src_path: src
+  hasm_in_src_path: true
   build_path: build
   ld_script_path: build/SLUS_202.67.ld
   symbol_addrs_path: [config/main.symbol_addrs.txt, config/undefined_syms.txt]
@@ -49,7 +50,7 @@ segments:
   align: 0x1
   bss_size: 0x87f80
   subsegments:
-  - [0x0, asm, source/crt0]
+  - [0x0, hasm, source/crt0]
   - [0xd0, c, mw/gcc_wrapper]
   - [0x180, c, source/mwUtils_PS2]
   - [0x368, pad, pad_368]
