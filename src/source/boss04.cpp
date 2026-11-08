@@ -734,7 +734,59 @@ void ccBoss04::OffMagicCamera(int resetMode)
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkBackDash__8ccBoss04Fv);
+void ccBoss04::OnThinkBackDash()
+{
+    float rot[4];
+    float rot2[4];
+    float spd[4];
+
+    if (actCount++ == 0) {
+        EraseCmndTarget();
+        SpdUp(150.0f, 150.0f);
+        if (!IsValidArea(posP)) {
+            cameraGetRot(rot, camID);
+            moveDirc = 3.1415927f + rot[2];
+            if (moveDirc < -3.1415927f) {
+                moveDirc += 6.2831855f;
+            }
+            else if (moveDirc > 3.1415927f) {
+                moveDirc -= 6.2831855f;
+            }
+        }
+    }
+    else {
+        if (!IsValidArea(posP)) {
+            moveDirc = centerDirc;
+        }
+        if (actCount % 10 == 0) {
+            cameraGetRot(rot2, camID);
+            if (actProccess) {
+                moveDirc = 1.0471976f + rot2[2];
+            }
+            else {
+                moveDirc = rot2[2] - 1.0471976f;
+            }
+            actProccess ^= 1;
+            if (moveDirc < -3.1415927f) {
+                moveDirc += 6.2831855f;
+            }
+            else if (moveDirc > 3.1415927f) {
+                moveDirc -= 6.2831855f;
+            }
+            ClearVector(spd);
+            spd[0] = 3.0f * cosf(moveDirc);
+            spd[1] = 3.0f * sinf(moveDirc);
+            effSmoke(pos, spd, 8.0f, 60, 0x72, 0x200, 0x20);
+        }
+        if (actCount > 30) {
+            EntryCmndTarget();
+            moveSpd = 0.0f;
+            ClearVector(moveVector);
+            ChangeNextPattern();
+        }
+    }
+}
+
 void ccBoss04::OnThinkJump()
 {
 }
