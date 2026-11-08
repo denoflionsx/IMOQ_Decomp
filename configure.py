@@ -41,6 +41,7 @@ GCC_FLAGS = {
     'sdk/abs': '-O2 -G0', 'sdk/fabsf': '-O2 -G0 -mcpu=r4000',
     'sdk/__make_dp': '-O2 -G0', 'sdk/__make_fp': '-O2 -G0',
     'sdk/fabs': '-O2 -G0 -g',
+    'sdk/copysignf': '-O2 -G0',
 }
 GCC_VERSIONS = {'sdk/_defStopDMA': '2.9'}
 FILE_FLAGS = {
