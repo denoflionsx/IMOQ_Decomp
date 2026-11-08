@@ -5,6 +5,7 @@
 extern "C" {
 #endif
 double fabs(double x);
+double copysign(double x, double y);
 float copysignf(float x, float y);
 int isnan(double x);
 double sqrt(double x);
