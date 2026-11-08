@@ -5,7 +5,7 @@ analysis tools. asm-differ also needs GNU MIPS objdump 2.42 or newer:
 
 ```sh
 git submodule update --init --recursive
-sudo apt install python3-venv binutils-mips-linux-gnu cpp p7zip-full less
+sudo apt install python3-venv binutils-mips-linux-gnu cpp p7zip-full less libc6-i386
 python3 -m venv .venv
 . .venv/bin/activate
 pip install -r requirements.txt
@@ -13,7 +13,7 @@ python tools/setup.py
 ```
 
 Setup verifies installed downloads and preserves unchanged extracted files.
-It installs MWCC 3.0.1 and EE GCC 2.9-ee-991111; source units select their compiler
+It installs MWCC 3.0.1 and EE GCC 2.96-ee-001003-1; source units select their compiler
 in `configure.py`. Existing game units use MWCC.
 
 Under WSL, keep the checkout on the Linux filesystem for faster linking and
