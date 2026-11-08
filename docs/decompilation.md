@@ -64,11 +64,17 @@ Configuration pairs function fallbacks with their rodata. `INCLUDE_RODATA` suppl
 standalone literals and initializer pools in source order, retaining `.data`,
 `.sdata`, and NOBITS `.bss`/`.sbss` ownership. A shared fallback literal binds
 to one live compiler literal in the same TU, using Splat's symbol extents and
-retail bytes.
+retail bytes. Explicit symbol sizes take precedence over disassembly extents,
+so embedded NUL bytes are retained and alignment is excluded.
 The match must be unique; relocated data and unused pools are excluded, and the
 alias stays local. mwccgap gives data placeholders fresh undefined references, so a
 table that points at a literal or another table defined by `INCLUDE_RODATA` in the
-same TU binds to that placeholder instead. Omit Splat's zero-filled
+same TU binds to that placeholder instead. Fallback references to named local writable
+data also bind to their compiled definitions through the retail symbol-name map.
+Only unique local definitions and address-suffixed assembler spellings qualify;
+the aliases retain local binding and relocatable section offsets. Standalone rodata
+fallbacks carry their retail symbol alignment, just like writable data fallbacks.
+Omit Splat's zero-filled
 "unreferenced pad" blocks; compiler alignment recreates them.
 
 ## Layout and ownership
@@ -162,6 +168,14 @@ Two alignment adjustments remain explicit:
   MWLD 2.4 places `ungzip`'s three-byte literals at four-byte alignment.
 
 ## Verified compiler observations
+
+`NameCount` and `SetRealName` in NameEntry are inferred inline helper names.
+Their bodies restore the repeated name-length calculation and real-name setter;
+the inline boundaries retain argument and result temporaries.
+
+MWCC accepts assignment between fixed-size arrays. NameEntry's 38-byte character
+row copy uses this extension and emits an inline two-byte copy loop; `memcpy`
+emits a library call with the current headers and flags.
 
 `ccLayer::GetActive()`, `ccTscb::SetParam()`, and `ccLight::GetNext()` are inferred
 SDK accessor names. Their calls preserve inline expression temporaries in sprite

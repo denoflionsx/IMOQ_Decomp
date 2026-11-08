@@ -105,7 +105,10 @@ def split_function_assembly(segment, target, image):
             if not symbol_names(target).get(name, name).startswith('@'):
                 continue
             value = image[symbol.vromStart:symbol.vromEnd]
-            if symbol.isString() and b'\0' in value:
+            size = symbol.contextSym.userDeclaredSize
+            if size is not None:
+                value = image[symbol.vromStart:symbol.vromStart + size]
+            elif symbol.isString() and b'\0' in value:
                 end = value.index(0) + 1
                 if not any(value[end:]):
                     value = value[:end]
@@ -138,7 +141,10 @@ def split_function_assembly(segment, target, image):
             else:
                 for symbol in entry.rodataSyms + entry.lateRodataSyms:
                     path = directory / (symbol.getNameUnquoted() + '.s')
-                    write_file(path, '.section .rodata\n' + symbol.disassemble())
+                    alignment = symbol.contextSym.getAlignment()
+                    if alignment is None:
+                        alignment = min(16, symbol.vram & -symbol.vram) if symbol.vram else 1
+                    write_file(path, f'.section .rodata\n.align {alignment.bit_length() - 1}\n' + symbol.disassemble())
     finally:
         spimdisasm.common.GlobalConfig.RODATA_STRING_GUESSER_LEVEL = string_guesser
     return literals

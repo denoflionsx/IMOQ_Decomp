@@ -10,7 +10,7 @@ from io import StringIO
 from pathlib import Path
 
 from tools.setup import COMPILER_HASH, file_matches
-from .elf_patcher import CROSS, fix, make_undefined, objcopy, read_elf, read_symbol_names, rename_sections, restore_alignment, symbols
+from .elf_patcher import CROSS, bind_local_data_names, fix, make_undefined, objcopy, read_elf, read_symbol_names, rename_sections, restore_alignment, symbols
 
 
 def source_lines(path, dependencies):
@@ -111,7 +111,7 @@ def main():
                         if section.name in ('.sdata', '.sbss'):
                             alignment[symbol.name] = section['sh_addralign']
                         else:
-                            alignment[symbol.name] = minimum if section.name == '.rodata' else max(minimum, section['sh_addralign'])
+                            alignment[symbol.name] = max(minimum, section['sh_addralign'])
                         if index in sections:
                             imported_data[symbol.name] = (section.name, section['sh_type'], section['sh_flags'])
                 if sections:
@@ -181,9 +181,10 @@ def main():
             renamed.update({index: '.rel' + sections[section['sh_info']][0] for index, section in enumerate(elf.iter_sections())
                             if section['sh_type'] == 'SHT_REL' and section['sh_info'] in sections})
             rename_sections(data, renamed)
-        args.asm_output.write_bytes(data)
         names = read_symbol_names(args.symbol_names)
-        local = {symbol.name for _, symbol in symbols(read_elf(data))
+        bound_local_names = bind_local_data_names(data, names)
+        args.asm_output.write_bytes(data)
+        local = bound_local_names | {symbol.name for _, symbol in symbols(read_elf(data))
                  if symbol.name in alignment and names.get(symbol.name, symbol.name).startswith('@')
                  and symbol['st_shndx'] != 'SHN_UNDEF' and symbol['st_info']['bind'] != 'STB_LOCAL'}
         if local:

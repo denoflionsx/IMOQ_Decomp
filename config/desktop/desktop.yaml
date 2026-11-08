@@ -59,7 +59,7 @@ segments:
   - [0xc9d0, cpp, source/webnews]
   - [0xe5e0, cpp, source/savedata]
   - [0x11c10, cpp, source/stfroll]
-  - [0x13b10, asm, source/NameEntry]
+  - [0x13b10, cpp, source/NameEntry]
   - {start: 0x1ae00, type: data, name: source/MediaTbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/MediaTbl.cpp, section: .data, linker_section_order: .data}
   - [0x1b280, .data, source/desktop]
@@ -82,7 +82,7 @@ segments:
   - [0x2b3d0, .data, source/stfroll]
   - {start: 0x2b400, type: data, name: source/srdata, linker_entry: false}
   - {start: auto, type: o, name: src/source/srdata.cpp, section: .data, linker_section_order: .data}
-  - [0x2be60, data, source/NameEntry]
+  - [0x2be60, .data, source/NameEntry]
   - {start: 0x2bf20, type: data, name: source/NameCodeTbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/NameCodeTbl.cpp, section: .data, linker_section_order: .data}
   - {start: 0x2c100, type: rodata, name: source/MediaTbl, linker_entry: false}
@@ -107,7 +107,7 @@ segments:
   - [0x5e718, .rodata, source/stfroll]
   - {start: 0x5e770, type: rodata, name: source/srdata, linker_entry: false}
   - {start: auto, type: o, name: src/source/srdata.cpp, section: .rodata, linker_section_order: .rodata}
-  - [0x60498, rodata, source/NameEntry]
+  - [0x60498, .rodata, source/NameEntry]
   - {start: 0x60b80, type: rodata, name: source/NameCodeTbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/NameCodeTbl.cpp, section: .rodata, linker_section_order: .rodata}
   - {start: 0x60e00, type: asm, name: source/MediaTbl.sinit, linker_section: .init, linker_section_order: .init, linker_entry: false}
@@ -137,7 +137,8 @@ segments:
   - {start: auto, type: o, name: src/source/walltbl.cpp, section: .init, linker_section_order: .init}
   - {start: 0x695b0, type: asm, name: source/wavetbl.sinit, linker_section: .init, linker_section_order: .init, linker_entry: false}
   - {start: auto, type: o, name: src/source/wavetbl.cpp, section: .init, linker_section_order: .init}
-  - {start: 0x69660, type: asm, name: source/NameEntry.sinit, linker_section: .init, linker_section_order: .init}
+  - {start: 0x69660, type: asm, name: source/NameEntry.sinit, linker_section: .init, linker_section_order: .init, linker_entry: false}
+  - {start: auto, type: o, name: src/source/NameEntry.cpp, section: .init, linker_section_order: .init}
   - {start: 0x69710, type: asm, name: source/NameCodeTbl.sinit, linker_section: .init, linker_section_order: .init, linker_entry: false}
   - {start: auto, type: o, name: src/source/NameCodeTbl.cpp, section: .init, linker_section_order: .init}
   - [0x697c0, data, static_init]
