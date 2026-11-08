@@ -177,7 +177,7 @@ segments:
   - [0x29c18, c, sdk/fptosi]
   - [0x29c98, c, sdk/__make_fp]
   - [0x29cc8, c, sdk/fptodp]
-  - [0x29d08, asm, sdk/fptoui]
+  - [0x29d08, c, sdk/fptoui]
   - [0x29d88, asm, sdk/__pack_d]
   - [0x29ea0, asm, sdk/__unpack_d]
   - [0x29f50, asm, sdk/_fpadd_parts]
