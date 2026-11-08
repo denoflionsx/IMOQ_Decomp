@@ -261,6 +261,7 @@ sceGsGParam* sceGsGetGParam(void);
 void sceGsPutDispEnv(sceGsDispEnv* env);
 int sceGsPutDrawEnv(sceGifTag* env);
 int sceGsExecLoadImage(sceGsLoadImage* lp, u_long128* srcaddr);
+int sceGsSetDefLoadImage(sceGsLoadImage* lp, short dbp, short dbw, short dpsm, short x, short y, short w, short h);
 int sceGsSyncV(int mode);
 int (*sceGsSyncVCallback(int (*func)(int)))(int);
 int sceGsSwapDBuff(sceGsDBuff* db, int id);
@@ -278,6 +279,12 @@ int sceGsSetDefClear(
     unsigned int z
 );
 void sceGsSetHalfOffset(sceGsDrawEnv1* draw, short centerx, short centery, short halfoff);
+
+#define SCE_GS_SET_BITBLTBUF(sbp, sbw, spsm, dbp, dbw, dpsm) \
+    ((u_long)(sbp) | ((u_long)(sbw) << 16) | ((u_long)(spsm) << 24) | ((u_long)(dbp) << 32) | ((u_long)(dbw) << 48) | ((u_long)(dpsm) << 56))
+#define SCE_GS_SET_TRXPOS(ssax, ssay, dsax, dsay, dir) \
+    ((u_long)(ssax) | ((u_long)(ssay) << 16) | ((u_long)(dsax) << 32) | ((u_long)(dsay) << 48) | ((u_long)(dir) << 59))
+#define SCE_GS_SET_TRXREG(rrw, rrh) ((u_long)(rrw) | ((u_long)(rrh) << 32))
 
 #define SCE_GS_SET_RGBAQ(r, g, b, a, q) ((u_long)(r) | ((u_long)(g) << 8) | ((u_long)(b) << 16) | ((u_long)(a) << 24) | ((u_long)(q) << 32))
 #define SCE_GS_SET_XYZ(x, y, z) ((u_long)(x) | ((u_long)(y) << 16) | ((u_long)(z) << 32))

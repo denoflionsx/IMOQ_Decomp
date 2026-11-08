@@ -784,3 +784,12 @@ It submits six setup quadwords before the image data described by
 itself remains asynchronous. Restored C GS register records mirror the existing
 C++ declarations. The timeout string is owned by this unit's compiled rodata,
 and scratchpad DMA addresses retain the retail low-address mask and SPR flag.
+
+`sdk/sceGsSetDefLoadImage.c` is an unlinked draft with no source progress
+credit. The pixel-format switch computes quadword counts for 32-, 24-, 16-,
+8-, and 4-bit transfers; unsupported formats retain the retail zero count.
+The initializer uses typed GIF tag fields and GS register packing macros,
+then synchronizes before returning the six-quadword packet size. EE GCC 2.9
+recovers the operation sequence, but short-parameter conversion, register
+allocation, and tag-store scheduling remain unresolved. The switch table and
+size-error string remain owned by extracted assembly rodata.
