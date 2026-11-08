@@ -4,6 +4,7 @@
 #include "libvu0.h"
 #include "math.h"
 #include "stdlib.h"
+#include "string.h"
 #include "source/area.h"
 #include "source/boss.h"
 #include "source/bosscam.h"
@@ -26,6 +27,8 @@
 #include "system/libccs2.h"
 #include "system/system.h"
 #include "system/thread.h"
+
+#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
 class ccBoss05Brother;
 class ccEffect;
@@ -316,7 +319,32 @@ void ccBoss05::ChangeAction(short act, short forbid, int af)
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", Think__8ccBoss05Fv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkNeutral__8ccBoss05Fv);
+void ccBoss05::OnThinkNeutral()
+{
+    moveSpd = 0.0f;
+    ZERO_VECTOR(moveVector);
+    ccSetDirc(&dirc[2], targetDirc, 0x100);
+    if (m_stopTime > 0) {
+        if (m_stopCounter++ <= m_stopTime) {
+            return;
+        }
+        m_stopTime = 0;
+    }
+    else if (m_stopTime == -1) {
+        return;
+    }
+    else if (m_stopTime == -2) {
+        if (skillID) {
+            return;
+        }
+        m_stopTime = 0;
+    }
+    targetChar = SelectTarget(0, 999999.0f);
+    if (ccCheckTarget(targetChar)) {
+        CalcTargetInfo();
+        ChangeNextPattern();
+    }
+}
 
 void ccBoss05::OnThinkDrain()
 {
@@ -395,13 +423,45 @@ void ccBoss05::Slave()
     br1->Main();
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", EntrySlave__8ccBoss05Fii);
+// Revives the first exited slave in group sn with order on; returns its slave ID or -1.
+int ccBoss05::EntrySlave(int sn, int on)
+{
+    int ret;
+    ccBoss05Brother* slv;
+    int i;
+
+    ret = -1;
+    slv = (ccBoss05Brother*)slaveCtrl[sn];
+    for (i = 0; i < slaveNum[sn]; slv++, i++) {
+        if (slv->CheckExit()) {
+            slv->OffExit();
+            slv->OnDraw();
+            slv->Order(on);
+            ret = slv->CheckSlaveID();
+            break;
+        }
+    }
+    return ret;
+}
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss05", lit2074_5EC260);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", SendMessage__8ccBoss05FP15ccBoss05Brotheri);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", __ct__15ccBoss05BrotherFv);
+ccBoss05Brother::ccBoss05Brother()
+{
+    m_ai.color = -1;
+    m_ai.colorAlpha = 0.0f;
+    m_ai.colorSpd = 0.0f;
+    m_ai.maxFrame = 0.0f;
+    m_ai.transparency = 0.0f;
+    m_ai.transSpd = 0.0f;
+    ZERO_VECTOR(m_ai.ss);
+    ZERO_VECTOR(m_ai.es);
+    m_ai.scaleTime = 0.0f;
+    m_parent = 0;
+    memset(m_sendMsgFlag, 0, sizeof(m_sendMsgFlag));
+}
 
 ccBoss05Brother::~ccBoss05Brother()
 {
