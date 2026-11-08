@@ -115,6 +115,7 @@ GCC_FLAGS = {
     'sdk/strcat': '-O2 -G0',
     'sdk/strlen': '-O2 -G0',
     'sdk/__kernel_cosf': '-O2 -G0',
+    'sdk/cosf': '-O2 -G0',
     'sdk/__malloc_lock': '-O2 -G0',
     'sdk/TerminateLibrary': '-O2 -G0',
 }
