@@ -121,6 +121,8 @@ public:
     void initCell(ccEnemyCell* c);
     void initCellColorHSV(ccEnemyCell* c);
     ccEnemyCell* getNewCell();
+    void getMatrix(float (*mat)[4]);
+    void interpolateCell();
     void setEdgeRate();
     void setCell();
     void ctrlCell();
@@ -1378,7 +1380,94 @@ ccEnemyCell* ccEnemyWeapon::getNewCell()
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", interpolateCell__13ccEnemyWeaponFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", makePacketCell__13ccEnemyWeaponFP10ccPrimVerti);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", setCell__13ccEnemyWeaponFv);
+// Builds the weapon's world matrix from its object and dummy. The name is ours.
+inline void ccEnemyWeapon::getMatrix(float (*mat)[4])
+{
+    float wmat[4][4];
+    float rmat[4][4];
+    float wpos[4];
+
+    if (objp) {
+        sceVu0CopyMatrix(wmat, objp->lwMatrix);
+    }
+    else {
+        sceVu0UnitMatrix(wmat);
+    }
+    if (dmyp) {
+        sceVu0CopyVector(wpos, dmyp->pos);
+        sceVu0ApplyMatrix(wpos, wmat, wpos);
+        sceVu0UnitMatrix(rmat);
+        sceVu0RotMatrix(rmat, rmat, dmyp->rot);
+        sceVu0MulMatrix(wmat, wmat, rmat);
+        sceVu0CopyVector(wmat[3], wpos);
+    }
+    sceVu0CopyMatrix(mat, wmat);
+}
+
+// Restarts the radiate effect at p. The name is ours.
+inline void ccPrimRadiate::start(float* p, int a, int l, float sc)
+{
+    init();
+    sceVu0CopyVector(pos, p);
+    attr = a;
+    life = l;
+    scale = sc;
+    radFlag = 1;
+}
+
+void ccEnemyWeapon::setCell()
+{
+    ccEnemyCell* lc;
+    ccPrimVert* lv;
+    float lpos[4];
+    float lmat[4][4];
+    int i;
+    ccPrimVert* lv0;
+    ccPrimVert* lv1;
+
+    lc = getNewCell();
+    if (!tail) {
+        tail = lc;
+    }
+    if (head) {
+        head->pre = lc;
+    }
+    lc->pre = 0;
+    lc->next = head;
+    head = lc;
+    lc->life = info->life;
+    lc->alpha = 1.0f;
+    getMatrix(lmat);
+    for (i = 0; i < edgeNum; i++) {
+        sceVu0CopyVector(lpos, info->pos[i]);
+        sceVu0ApplyMatrix(lpos, lmat, lpos);
+        lv = &lc->vert[i];
+        sceVu0CopyVector(lv->pos, lpos);
+    }
+    if (((type & 0x20) || (type & 0x40)) && cellActive > 3) {
+        interpolateCell();
+    }
+    if (type & 0x10) {
+        if (edgeNum < 2) {
+            lv0 = &lc->vert[edgeNum - 1];
+            sceVu0CopyVector(lpos, lv0->pos);
+        }
+        else {
+            lv0 = &lc->vert[edgeNum - 1];
+            lv1 = &lc->vert[edgeNum - 2];
+            sceVu0AddVector(lpos, lv0->pos, lv1->pos);
+            sceVu0ScaleVector(lpos, lpos, 0.5f);
+            lpos[3] = 1.0f;
+        }
+        if (flashFlag) {
+            if (wpRadiate) {
+                wpRadiate->start(lpos, attr, flashLife, info->scale);
+            }
+            flashFlag = 0;
+        }
+    }
+}
+
 void ccEnemyWeapon::ctrlCell()
 {
     ccEnemyCell* lc;
@@ -1436,7 +1525,42 @@ void ccEnemyWeapon::ctrlCell()
 }
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", dispCell__13ccEnemyWeaponFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ctrlRadiate__13ccEnemyWeaponFv);
+void ccEnemyWeapon::ctrlRadiate()
+{
+    ccEnemyCell llc;
+    ccPrimVert* lv;
+    float lpos[4];
+    float lmat[4][4];
+    int i;
+    ccPrimVert* lv0;
+    ccPrimVert* lv1;
+
+    if (wpRadiate) {
+        if (flashType) {
+            getMatrix(lmat);
+            for (i = 0; i < edgeNum; i++) {
+                sceVu0CopyVector(lpos, info->pos[i]);
+                sceVu0ApplyMatrix(lpos, lmat, lpos);
+                lv = &llc.vert[i];
+                sceVu0CopyVector(lv->pos, lpos);
+            }
+            if (edgeNum < 2) {
+                lv0 = &llc.vert[edgeNum - 1];
+                sceVu0CopyVector(lpos, lv0->pos);
+            }
+            else {
+                lv0 = &llc.vert[edgeNum - 1];
+                lv1 = &llc.vert[edgeNum - 2];
+                sceVu0AddVector(lpos, lv0->pos, lv1->pos);
+                sceVu0ScaleVector(lpos, lpos, 0.5f);
+                lpos[3] = 1.0f;
+            }
+            sceVu0CopyVector(wpRadiate->pos, lpos);
+        }
+        wpRadiate->main();
+    }
+}
+
 bool ccEnemyWeapon::checkWeapon(int ev, int idx)
 {
     bool ret = false;

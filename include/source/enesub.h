@@ -86,6 +86,7 @@ public:
     void createRing(float (*mat0)[4]);
     void disp(ccPrimPart* ptop);
     void main();
+    void start(float* p, int a, int l, float sc);
     virtual void ctrl();
     /* 0x98: vtable pointer */
 }; /* size 0xa0 */
