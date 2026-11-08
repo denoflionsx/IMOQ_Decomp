@@ -56,12 +56,6 @@ static char* kyviaCoreAnmTbl[18] = {
     0, 0, 0, "ANM_ex0cnut0", 0, "ANM_ex0cdwn0", 0, "ANM_ex0cnut0", "ANM_ex0cnut0",
 };
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyviaCore", lit1147_6ABE40);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyviaCore", lit1148_6ABE48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyviaCore", lit1149_6ABE50);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyviaCore", lit1150_6ABE58);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyviaCore", lit1151_6ABE60);
-
 void kyviaCore::InitData()
 {
     int no;
@@ -148,7 +142,69 @@ void kyviaCore::ResetData()
     ZERO_VECTOR(SpVec4);
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", CoreInit__9kyviaCoreFs);
+// Loads the core for level kLv and creates its five slaves.
+void kyviaCore::CoreInit(signed short kLv)
+{
+    kyviaGomora* slv;
+    int i;
+
+    SetCoreBaseParam(kLv, Myattribute);
+    switch (kLv) {
+    case 1:
+        actAnmTbl = kyviaCoreAnmTbl;
+        ccsc = ccStream::GetCCSAdrs("x01");
+        DmgCount = maxHP;
+        anm = new ccAnm;
+        anm->SetAnm(ccsc, "ANM_ex0cnut0", 0);
+        ChangeAction(0, 0, 4);
+        break;
+    case 2:
+        actAnmTbl = kyviaCoreAnmTbl;
+        ccsc = ccStream::GetCCSAdrs("x02");
+        DmgCount = maxHP;
+        anm = new ccAnm;
+        anm->SetAnm(ccsc, "ANM_ex0cnut0", 0);
+        ChangeAction(0, 0, 4);
+        break;
+    case 3:
+        actAnmTbl = kyviaCoreAnmTbl;
+        ccsc = ccStream::GetCCSAdrs("x03");
+        DmgCount = maxHP;
+        anm = new ccAnm;
+        anm->SetAnm(ccsc, "ANM_ex0cnut0", 0);
+        ChangeAction(0, 0, 4);
+        break;
+    case 4:
+        actAnmTbl = kyviaCoreAnmTbl;
+        ccsc = ccStream::GetCCSAdrs("x04");
+        DmgCount = maxHP;
+        anm = new ccAnm;
+        anm->SetAnm(ccsc, "ANM_ex0cnut0", 0);
+        ChangeAction(0, 0, 4);
+        break;
+    }
+    slaveNum[0] = 5;
+    slaveCtrl[0] = new kyviaGomora[5];
+    slv = (kyviaGomora*)slaveCtrl[0];
+    for (i = 0; i < 5; i++) {
+        slv->DammyBossCam = DammyBossCam;
+        slv->GomoraInit(kLv);
+        slv->SetMaster(this, i);
+        slv->state = 2;
+        // Retail stores whether the flag's address is non-null, not the flag itself.
+        slv->LifeFlg = &GomoraFlg[i] != 0;
+        slv++;
+    }
+    sceVu0CopyVector(bodyHit.pos, pos);
+    bodyHit.radius = base->width;
+    bodyHit.height = base->height;
+    bodyHit.type = base->type;
+    bodyHit.SetHitSW(bodyHitSW);
+    anmw = new ccAnm;
+    anmw->SetAnm(ccscEff, "ANM_xx11wave", 0);
+    InitAfterImage(anm, 40);
+}
+
 // Loads the parameters for level kLv; attribute picks which of the paired tables is used.
 void kyviaCore::SetCoreBaseParam(int kLv, int attribute)
 {
