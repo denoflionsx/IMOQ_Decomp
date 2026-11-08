@@ -29,6 +29,8 @@
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
+static const float sPi = 3.1415927f;
+
 inline void CopyPosOf(float* d, ccChar* c)
 {
     sceVu0CopyVector(d, c->pos);
@@ -841,21 +843,18 @@ void ccBoss04::OnThinkChase()
     dirc[2] = moveDirc;
 }
 
-#ifdef NON_MATCHING
-// The targetDirc load is scheduled ahead of the pi constant in case 0.
 void ccBoss04::OnThinkEscape()
 {
     float d;
-    int cnt;
 
     switch (actProccess) {
     case 0:
-        d = 3.1415927f + targetDirc;
-        if (d > 3.1415927f) {
-            d -= 6.2831855f;
+        d = sPi + targetDirc;
+        if (d > sPi) {
+            d -= 2.0f * sPi;
         }
-        else if (d < -3.1415927f) {
-            d += 6.2831855f;
+        else if (d < -sPi) {
+            d += 2.0f * sPi;
         }
         if (IsValidArea(posP) && centerDist < 1500.0f) {
             d = centerDirc;
@@ -864,8 +863,7 @@ void ccBoss04::OnThinkEscape()
         actProccess++;
         break;
     case 1:
-        cnt = actCount++;
-        if (cnt >= 150 || targetDist > 1500.0f) {
+        if (actCount++ >= 150 || targetDist > 1500.0f) {
             ChangeNextPattern();
             return;
         }
@@ -883,9 +881,6 @@ void ccBoss04::OnThinkEscape()
     }
     ccSetDirc(&dirc[2], moveDirc, 0x100);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkEscape__8ccBoss04Fv);
-#endif
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkTransfer__8ccBoss04Fv);
 void ccBoss04::OnThinkEpitaph()
@@ -939,31 +934,6 @@ void ccBoss04::OnThinkEpitaphWave()
         }
         if (anm->frameNow == 40) {
             ccBossEffWaveShockCreate(pos, dirc, 1.0f);
-            // FAKEMATCH: a provisional declaration alters MWCC's float argument order.
-            struct zzSw_0 {
-                int a;
-            };
-            struct zzSw_1 {
-                int a;
-            };
-            struct zzSw_2 {
-                int a;
-            };
-            struct zzSw_3 {
-                int a;
-            };
-            struct zzSw_4 {
-                int a;
-            };
-            struct zzSw_5 {
-                int a;
-            };
-            struct zzSw_6 {
-                int a;
-            };
-            struct zzSw_7 {
-                int a;
-            };
             scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
         }
         else if (anm->frameNow == 55) {

@@ -226,6 +226,9 @@ The inferred `SetPosition` helpers in NameEntry and Mailer evaluate integer
 coordinates before converting them to sprite floats. `KanjiDraw`'s `pointX` and
 `pointY` locals also hold the column and row quotients.
 
+Boss04's inferred pi constant preserves angle-expression evaluation order.
+An unused definition does not reproduce that effect.
+
 `NameCount` and `SetRealName` in NameEntry are inferred inline helper names.
 Their bodies restore the repeated name-length calculation and real-name setter;
 the inline boundaries retain argument and result temporaries.
