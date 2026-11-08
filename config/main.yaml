@@ -132,7 +132,7 @@ segments:
   - [0x24b88, asm, sdk/__kernel_cos]
   - [0x24e60, asm, sdk/__kernel_rem_pio2]
   - [0x259b0, asm, sdk/__kernel_sin]
-  - [0x25be8, asm, sdk/__kernel_cosf]
+  - [0x25be8, c, sdk/__kernel_cosf]
   - [0x25d58, asm, sdk/__kernel_rem_pio2f]
   - [0x26600, c, sdk/__kernel_sinf]
   - [0x26728, asm, sdk/__kernel_tanf]

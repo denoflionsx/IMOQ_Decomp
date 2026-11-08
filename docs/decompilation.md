@@ -239,8 +239,8 @@ the return delay slot; the GCC 2.9 assembler leaves a separate nop. The private
 bit-reader record is reconstructed from the SDK's field accesses; no corresponding
 retail DWARF type was found.
 
-`modff` and `__kernel_sinf` use the GCC 2.96 assembler's R4000 scheduling,
-selected through `GCC_AS_CPUS`. This preserves the FPU transfer delays and their
+`modff`, `__kernel_sinf`, and `__kernel_cosf` use the GCC 2.96 assembler's R4000
+scheduling, selected through `GCC_AS_CPUS`. This preserves the FPU transfer delays and their
 effect on local branch alignment; R5900 scheduling omits those delays.
 
 `sdk/supplement_crt0.c` is an unlinked GCC 2.9 draft. The layout retains the
