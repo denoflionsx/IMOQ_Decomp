@@ -93,6 +93,7 @@ public:
     /* 0x38 */ ccEntryObj* npcHead;
     /* 0x3C */ ccEntryObj* npcFoot;
 
+    ccEntryObj* entryObject(ccEntryParam* ep, int objNum);
     ccEntryObj* entryObject(ccEntryParam* ep);
     void deleteEventEntry(ccEntryParam* ep);
     void entryCircleObject(ccEntryObj* obj);
