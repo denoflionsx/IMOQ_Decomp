@@ -118,6 +118,13 @@ isolates mutually exclusive overlays in a shared context; it does not recover TU
 data ownership or resolve cross-image imports. Overlapping addresses alone do
 not establish an overlay-to-overlay dependency.
 
+Complete C units listed in `configure.py`'s `GCC_FLAGS` use the pinned EE GCC
+2.9-ee-991111 preprocessor and frontend, followed by the existing GNU assembler.
+`__errno` matches with `-O2 -G0`; MWCC retains a different address register even
+when instruction scheduling recovers its delay slot. This match does not establish
+the historical compiler version for other SDK units. Partial units continue to
+use MWCC and unmodified mwccgap.
+
 ## Metrowerks compatibility
 
 `mwcc.py` runs the pinned compiler under Wibo. An empirical context TU precedes the

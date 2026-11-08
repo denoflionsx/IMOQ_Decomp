@@ -10,6 +10,12 @@ REFERENCE = 'https://raw.githubusercontent.com/parappadev/parappa2/45694de3b6ed8
 COMPILER = 'tools/toolchain/mwcps2-3.0.1-020123/mwccps2.exe'
 COMPILER_URL = 'https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0.1-020123.tar.gz'
 COMPILER_HASH = '488675890770ef9940a0db12ae2181e729bad55bccd8991e0d370754e4a021b8'
+GCC_ROOT = 'tools/toolchain/ee-gcc2.9-991111'
+GCC = GCC_ROOT + '/lib/gcc-lib/ee/2.9-ee-991111/cc1.exe'
+GCC_CPP = GCC_ROOT + '/lib/gcc-lib/ee/2.9-ee-991111/cpp.exe'
+GCC_URL = 'https://github.com/decompme/compilers/releases/download/compilers/ee-gcc2.9-991111.tar.gz'
+GCC_HASH = '124f7c6870b7facbaecbc51f0b87c0aad46db5f6ed491c21638e1da991e45be5'
+GCC_CPP_HASH = '8f282abc89a6d2281e87617a7de7ebb0edbdc8dbb02d3e0a9ecc5d4825146a19'
 LINKER = 'tools/toolchain/mwldps2-2.4-001213/mwldps2.exe'
 LINKER_URL = 'https://github.com/decompme/compilers/releases/download/compilers/mwcps2-2.4-001213.tar.gz'
 LINKER_HASH = '9d161412e67bb96d3b0c6f75b89eb9ebc2b7601215cbd2565c6cb814c40e2737'
@@ -78,6 +84,14 @@ def main():
                 extract_changed(archive, path.parent)
             if not file_matches(path, expected):
                 raise ValueError(f'{label} executable checksum mismatch')
+    gcc_tools = ((GCC, GCC_HASH), (GCC_CPP, GCC_CPP_HASH))
+    if not all(file_matches(Path(path), expected) for path, expected in gcc_tools):
+        print('Downloading EE GCC 2.9-ee-991111...')
+        data = download(GCC_URL, '9ebbb042eb1e5d33d772293c5e9286a54dbec29865a3d7fbb398c97436f33583')
+        with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as archive:
+            extract_changed(archive, GCC_ROOT)
+        if not all(file_matches(Path(path), expected) for path, expected in gcc_tools):
+            raise ValueError('EE GCC executable checksum mismatch')
     for name, url, expected in FILES:
         path = Path(name)
         if not file_matches(path, expected):
