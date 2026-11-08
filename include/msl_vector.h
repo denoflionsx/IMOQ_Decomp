@@ -37,13 +37,13 @@ public:
             ::operator delete(data_);
         }
     }
-    T* begin()
+    T*& begin()
     {
         return data_;
     }
     T* end()
     {
-        return data_ + size_;
+        return begin() + size();
     }
     unsigned int size() const
     {
@@ -92,7 +92,7 @@ public:
     }
     T* begin()
     {
-        return (T*)this->data_;
+        return (T*)__vector_pod<unsigned int, allocator<unsigned int> >::begin();
     }
     T* end()
     {
