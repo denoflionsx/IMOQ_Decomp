@@ -4,6 +4,7 @@
 #include "system/font.h"
 #include "system/sprite.h"
 #include "system/syslayer.h"
+#include "system/system.h"
 #include "system/syslayer_ctor.h"
 #include "source/sndlib.h"
 
@@ -493,8 +494,198 @@ void ccMenuWindow::DispLineV(int v)
 }
 
 INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", DispButton__12ccMenuWindowFi);
-INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", DispTarget__12ccMenuWindowFii);
-INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", DispPageCursol__12ccMenuWindowFi);
+void ccMenuWindow::DispTarget(int sn, int df)
+{
+    float rest;
+    float w;
+
+    if (!df) {
+        SetTexPos(0, 96, 6);
+        su = 16;
+        sv = 24;
+        sx = 16.0f;
+        sy = 24.0f;
+        MakePacket(0, 1);
+        rest = 130.0f;
+        if (sn) {
+            sx = 16.0f;
+            sy = 24.0f;
+            MakePacket(3, 1);
+            w = 8.0f * (sn - 1) - 10.0f;
+            if (w > 0.0f) {
+                sx = w;
+                sy = 24.0f;
+                MakePacket(4, 1);
+            }
+            sx = 16.0f;
+            sy = 24.0f;
+            MakePacket(5, 1);
+            rest -= 32.0f + w;
+        }
+        if (rest > 0.0f) {
+            sx = rest;
+            sy = 24.0f;
+            MakePacket(1, 1);
+        }
+        sx = 16.0f;
+        sy = 24.0f;
+        MakePacket(2, 1);
+    }
+    else {
+        float x = dx;
+        float y = dy;
+
+        SetTexPos(64, 192, 2);
+        su = 90;
+        sv = 44;
+        sx = 90.0f;
+        sy = 44.0f;
+        dx = x;
+        dy = 44.0f + y;
+        MakePacket(1, 1);
+        dx = x;
+        dy = y;
+        MakePacket(0, 1);
+        SetTexPos(0, 96, 6);
+        su = 16;
+        sv = 24;
+        dx = 90.0f + x - 40.0f;
+        dy = y;
+        rest = 100.0f;
+        if (sn) {
+            w = 8.0f * (sn - 1) - 4.0f;
+            if (w > 0.0f) {
+                sx = w;
+                sy = 24.0f;
+                MakePacket(4, 1);
+                rest -= w;
+            }
+        }
+        sx = 16.0f;
+        sy = 24.0f;
+        MakePacket(5, 1);
+        if (rest > 0.0f) {
+            sx = rest;
+            sy = 24.0f;
+            MakePacket(1, 1);
+        }
+        SetTexPos(40, 96, 1);
+        su = 8;
+        sv = 24;
+        sx = 8.0f;
+        sy = 24.0f;
+        MakePacket(0, 1);
+    }
+}
+
+void ccMenuWindow::DispPageCursol(int f)
+{
+    SetType(1);
+    pageCursolAlpha += pageCursolAlphaCnt;
+    if (pageCursolAlpha <= 0) {
+        if (ccSys->GetFrameRate() == 2) {
+            pageCursolAlphaCnt = 16;
+        }
+        else {
+            pageCursolAlphaCnt = 8;
+        }
+        pageCursolAlpha = 0;
+    }
+    else if (pageCursolAlpha >= 128) {
+        if (ccSys->GetFrameRate() == 2) {
+            pageCursolAlphaCnt = -8;
+        }
+        else {
+            pageCursolAlphaCnt = -4;
+        }
+        pageCursolAlpha = 128;
+    }
+    if (!f) {
+        float w = 20.0f * pageCursolAlpha / 128.0f;
+        float h = 6.0f * pageCursolAlpha / 128.0f;
+
+        SetType(1);
+        SetAlpha(pageCursolAlpha);
+        sx = w;
+        sy = 20.0f;
+        SetPos(dx - w / 2.0f, dy + h);
+        MakePacket(24, 1);
+    }
+    else {
+        int a;
+        float fa;
+        float w;
+        float h;
+        float x;
+        float y;
+
+        SetType(0);
+        SetAlpha(pageCursolAlpha);
+        a = pageCursolAlpha;
+        fa = a;
+        w = 1.0 + 0.2f * fa / 128.0f;
+        h = 1.0 + 0.1f * a / 128.0f;
+        x = dx;
+        y = dy;
+        SetPos(x, y);
+        SetCenter(-27.0f, -8.0f);
+        sx = 9.0f;
+        sy = 16.0f;
+        sx *= w;
+        sy *= h;
+        cx *= w;
+        cy *= h;
+        MakePacket(26, 1);
+        SetPos(x, y);
+        SetCenter(-18.0f, -8.0f);
+        sx = 9.0f;
+        sy = 16.0f;
+        sx *= w;
+        sy *= h;
+        cx *= w;
+        cy *= h;
+        MakePacket(22, 1);
+        SetPos(x, y);
+        SetCenter(-9.0f, -8.0f);
+        sx = 9.0f;
+        sy = 16.0f;
+        sx *= w;
+        sy *= h;
+        cx *= w;
+        cy *= h;
+        MakePacket(0, 1);
+        SetPos(x, y);
+        SetCenter(0.0f, -8.0f);
+        sx = 9.0f;
+        sy = 16.0f;
+        sx *= w;
+        sy *= h;
+        cx *= w;
+        cy *= h;
+        MakePacket(8, 1);
+        SetPos(x, y);
+        SetCenter(9.0f, -8.0f);
+        sx = 9.0f;
+        sy = 16.0f;
+        sx *= w;
+        sy *= h;
+        cx *= w;
+        cy *= h;
+        MakePacket(19, 1);
+        SetPos(x, y);
+        SetCenter(18.0f, -8.0f);
+        sx = 9.0f;
+        sy = 16.0f;
+        sx *= w;
+        sy *= h;
+        cx *= w;
+        cy *= h;
+        MakePacket(27, 1);
+        cx = 0.0f;
+        cy = 0.0f;
+    }
+}
+
 void ccInitMenuWindow(ccLayer* layer)
 {
     menuWin = new ccSprite;
