@@ -223,7 +223,7 @@ segments:
   - [0x327a8, asm, sdk/memset]
   - [0x32868, asm, sdk/__malloc_lock]
   - [0x32938, asm, sdk/_Balloc]
-  - [0x33950, asm, sdk/_printf_r]
+  - [0x33950, c, sdk/_printf_r]
   - [0x33a20, c, sdk/srand]
   - [0x33aa0, c, sdk/_read_r]
   - [0x33b00, c, sdk/_sbrk_r]
