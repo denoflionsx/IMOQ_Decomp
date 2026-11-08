@@ -124,6 +124,7 @@ public:
     void Get3DPos(float* p, float* m);
     void SetLastStage();
     void SetCharPosition(float* p0, float* p1, float* p2, float* p3);
+    int ShowMap();
 }; /* size 0x4e0 */
 typedef char check_size_WORLD_MAN[sizeof(WORLD_MAN) == 0x4e0 ? 1 : -1];
 
