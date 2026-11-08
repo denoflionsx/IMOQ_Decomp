@@ -23,6 +23,8 @@ inline void CopyPosOf(float* d, ccChar* c)
 
 class ccDummyPosChunk;
 
+void ccEntryCmnd(ccChar* cmnd);
+
 extern ccParticleGeneratorParam CoreGenerator[];
 extern ccParticleForceFieldParam CoreGeneratorForceField[];
 
@@ -263,7 +265,50 @@ void kyviaCore::StartInit()
 }
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", ActionStart__9kyviaCoreFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", ActionStart_K__9kyviaCoreFv);
+// Starts the final form; the damage threshold scales with level and lost cores.
+void kyviaCore::ActionStart_K()
+{
+    ccEntryCmnd(this);
+    switch (KyviaLV) {
+    case 1:
+        DmgWait = 800;
+        break;
+    case 2:
+        if (DeadCount) {
+            DmgWait = 0.2f * maxHP;
+        }
+        else {
+            DmgWait = 0.25f * maxHP;
+        }
+        break;
+    case 3:
+        if (!DeadCount) {
+            DmgWait = 0.3f * maxHP;
+        }
+        else if (DeadCount == 1) {
+            DmgWait = 0.2f * maxHP;
+        }
+        else {
+            DmgWait = 0.18f * maxHP;
+        }
+        break;
+    case 4:
+        if (!DeadCount) {
+            DmgWait = 0.3f * maxHP;
+        }
+        else if (DeadCount == 1) {
+            DmgWait = 0.25f * maxHP;
+        }
+        else {
+            DmgWait = 0.22f * maxHP;
+        }
+        break;
+    case 5:
+        DmgWait = 900;
+        break;
+    }
+}
+
 // Switches to the final form at the DMY_marker01 position and converts every slave.
 void kyviaCore::KyviaExModeOn()
 {
@@ -330,7 +375,77 @@ void kyviaCore::CoreVoice(int Mode)
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", Think__9kyviaCoreFv);
+void kyviaCore::Think()
+{
+    if (!KyviaExFlg) {
+        if (StFlg == 1) {
+            CoreVoice(0);
+            if (0.0f == Alpha) {
+                StartInit();
+            }
+            Alpha += 0.02f;
+            if (Alpha >= 1.0f) {
+                StFlg = 0;
+                Alpha = 1.0f;
+                ActionStart();
+            }
+        }
+        dirc[2] += 0.03f;
+        if (dirc[2] > 3.1415927f) {
+            dirc[2] -= 6.2831855f;
+        }
+        if (dirc[2] < -3.1415927f) {
+            dirc[2] += 6.2831855f;
+        }
+        JudgmentDmgAnm();
+        CheckCountGomora();
+        CheckCountAtkTime();
+    }
+    else {
+        if (StFlg == 1) {
+            DeadFlg = 0;
+            timeMode = 0;
+            ConeVoiceCou = 0;
+            Dmgtime = 600;
+            StFlg = 0;
+            Alpha = 1.0f;
+            ActionStart_K();
+        }
+        JudgmentDmgAnm();
+        CheckCountGomoraEX();
+        CheckCountAtkTimeEX();
+    }
+    switch (actNum) {
+    case 0:
+        if (!endFlg) {
+            ActionEnd();
+        }
+        if (endFlg == 1) {
+            ActionDecision();
+        }
+        if (!condition.hold) {
+            SwitchActionPattern();
+        }
+        break;
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 21:
+    case 20:
+    case 11:
+    case 12:
+    case 13:
+    case 14:
+        break;
+    default:
+        ChangeAction(0, 0, 4);
+        break;
+    }
+    condition.hold = 0;
+}
+
 // Speeds up along the path and fades out, then returns with the other attribute.
 void kyviaCore::ThinkESCAPE()
 {
