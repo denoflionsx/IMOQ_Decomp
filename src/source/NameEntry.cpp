@@ -71,10 +71,6 @@ static char* InfoMsg[] = {
 static char* ResetMsg[] = { STR_NAME_RESET, STR_SURNAME_RESET, STR_GAMENAME_RESET };
 static char* StrMsg[] = { STR_NAME, STR_SUR_NAME, STR_GAME_NAME, STR_ERR_NAME };
 
-#ifndef NON_MATCHING
-INCLUDE_RODATA("asm/desktop/nonmatchings/source/NameEntry", MenuBlockE$1831);
-#endif
-
 int NameEntry_Control::Main()
 {
     if (saveData->newGameFlag) {
@@ -874,21 +870,26 @@ void NameEntry_Control::DrawWindow()
 INCLUDE_ASM("asm/desktop/nonmatchings/source/NameEntry", DrawWindow__17NameEntry_ControlFv);
 #endif
 
-#ifdef NON_MATCHING
+static inline void SetPosition(ccKanji* kanji, int x, int y)
+{
+    kanji->dx = x;
+    kanji->dy = y;
+}
+
 void NameEntry_Control::KanjiDraw()
 {
-    ccKanji* mlist;
-    int DmyMain;
-    unsigned char AffName;
-    unsigned char MsgFlg;
-    unsigned char EntEndFlg;
-    unsigned char MenuFlg;
-    unsigned char NameFlg;
-    char EntEndList[38];
-    char TempList[80];
-    int pointY;
-    int pointX;
     int n;
+    int pointX;
+    int pointY;
+    char TempList[80];
+    char EntEndList[38];
+    unsigned char NameFlg;
+    unsigned char MenuFlg;
+    unsigned char EntEndFlg;
+    unsigned char MsgFlg;
+    unsigned char AffName;
+    int DmyMain;
+    ccKanji* mlist;
     static char* MenuBlockE[4] = {
         "Default        One Back        Enter",
         "#GDefault#W        One Back        Enter",
@@ -903,8 +904,12 @@ void NameEntry_Control::KanjiDraw()
     MsgFlg = 0;
     AffName = 0;
     DmyMain = m_MainAct;
-    if (DmyMain == 16 || DmyMain == 14 || DmyMain == 12) {
+    switch (DmyMain) {
+    case 12:
+    case 14:
+    case 16:
         DmyMain = m_TempMainAct;
+        break;
     }
     switch (DmyMain) {
     case 3:
@@ -913,36 +918,38 @@ void NameEntry_Control::KanjiDraw()
         MsgFlg = 1;
         if (ReserveACT == -1) {
             for (n = 0; n < 18; n++) {
-                m_List[n].SetPos(m_ListPos.X + 20 + (n / 6) * 120, m_ListPos.Y + m_hi * (pointY));
+                pointX = n / 6;
+                SetPosition(&m_List[n], m_ListPos.X + 20 + pointX * 120, m_ListPos.Y + m_hi * pointY);
                 if (n == m_NO) {
                     strcpy(TempList, m_Blockbuf[0]);
-                    m_DispCurPos.X = m_ListPos.X + (n / 6) * 120 + (m_CurPos.X % 5) * 20;
-                    m_DispCurPos.Y = m_ListPos.Y + m_hi * (pointY) - 10;
+                    m_DispCurPos.X = m_ListPos.X + pointX * 120 + (m_CurPos.X % 5) * 20;
+                    m_DispCurPos.Y = m_ListPos.Y + m_hi * pointY - 10;
                 }
                 else {
                     strcpy(TempList, HiraBlock[n]);
                 }
-                m_List[n].Disp(TempList, -1, 1.0f, 1.0f);
+                m_List[n].Disp(TempList);
                 pointY++;
-                if (pointY >= 6) {
+                if (pointY > 5) {
                     pointY = 0;
                 }
             }
         }
         else {
             for (n = 0; n < 18; n++) {
-                m_DamyList[n].SetPos(m_ListPos.X + 20 + (n / 6) * 120, m_ListPos.Y + m_hi * (pointY));
+                pointX = n / 6;
+                SetPosition(&m_DamyList[n], m_ListPos.X + 20 + pointX * 120, m_ListPos.Y + m_hi * pointY);
                 if (n == m_NO) {
                     strcpy(TempList, m_Blockbuf[0]);
-                    m_DispCurPos.X = m_ListPos.X + (n / 6) * 120 + (m_CurPos.X % 5) * 20;
-                    m_DispCurPos.Y = m_ListPos.Y + m_hi * (pointY) - 10;
+                    m_DispCurPos.X = m_ListPos.X + pointX * 120 + (m_CurPos.X % 5) * 20;
+                    m_DispCurPos.Y = m_ListPos.Y + m_hi * pointY - 10;
                 }
                 else {
                     strcpy(TempList, HiraBlock[n]);
                 }
-                m_DamyList[n].Disp(TempList, -1, 1.0f, 1.0f);
+                m_DamyList[n].Disp(TempList);
                 pointY++;
-                if (pointY >= 6) {
+                if (pointY > 5) {
                     pointY = 0;
                 }
             }
@@ -954,36 +961,38 @@ void NameEntry_Control::KanjiDraw()
         MsgFlg = 1;
         if (ReserveACT == -1) {
             for (n = 0; n < 18; n++) {
-                m_List[n].SetPos(m_ListPos.X + 20 + (n / 6) * 120, m_ListPos.Y + m_hi * (pointY));
+                pointX = n / 6;
+                SetPosition(&m_List[n], m_ListPos.X + 20 + pointX * 120, m_ListPos.Y + m_hi * pointY);
                 if (n == m_NO) {
                     strcpy(TempList, m_Blockbuf[0]);
-                    m_DispCurPos.X = m_ListPos.X + (n / 6) * 120 + (m_CurPos.X % 5) * 20;
-                    m_DispCurPos.Y = m_ListPos.Y + m_hi * (pointY) - 10;
+                    m_DispCurPos.X = m_ListPos.X + pointX * 120 + (m_CurPos.X % 5) * 20;
+                    m_DispCurPos.Y = m_ListPos.Y + m_hi * pointY - 10;
                 }
                 else {
                     strcpy(TempList, KanaBlock[n]);
                 }
-                m_List[n].Disp(TempList, -1, 1.0f, 1.0f);
+                m_List[n].Disp(TempList);
                 pointY++;
-                if (pointY >= 6) {
+                if (pointY > 5) {
                     pointY = 0;
                 }
             }
         }
         else {
             for (n = 0; n < 18; n++) {
-                m_DamyList[n].SetPos(m_ListPos.X + 20 + (n / 6) * 120, m_ListPos.Y + m_hi * (pointY));
+                pointX = n / 6;
+                SetPosition(&m_DamyList[n], m_ListPos.X + 20 + pointX * 120, m_ListPos.Y + m_hi * pointY);
                 if (n == m_NO) {
                     strcpy(TempList, m_Blockbuf[0]);
-                    m_DispCurPos.X = m_ListPos.X + (n / 6) * 120 + (m_CurPos.X % 5) * 20;
-                    m_DispCurPos.Y = m_ListPos.Y + m_hi * (pointY) - 10;
+                    m_DispCurPos.X = m_ListPos.X + pointX * 120 + (m_CurPos.X % 5) * 20;
+                    m_DispCurPos.Y = m_ListPos.Y + m_hi * pointY - 10;
                 }
                 else {
                     strcpy(TempList, KanaBlock[n]);
                 }
-                m_DamyList[n].Disp(TempList, -1, 1.0f, 1.0f);
+                m_DamyList[n].Disp(TempList);
                 pointY++;
-                if (pointY >= 6) {
+                if (pointY > 5) {
                     pointY = 0;
                 }
             }
@@ -1000,18 +1009,19 @@ void NameEntry_Control::KanjiDraw()
             mlist = m_DamyList;
         }
         for (n = 0; n < 18; n++) {
-            mlist[n].SetPos(m_ListPos.X + 18 + pointX * 120, m_ListPos.Y - 4 + m_hi * (n / 3));
+            pointY = n / 3;
+            SetPosition(&mlist[n], m_ListPos.X + 18 + pointX * 120, m_ListPos.Y - 4 + m_hi * pointY);
             if (n == m_NO) {
                 strcpy(TempList, m_Blockbuf[0]);
                 m_DispCurPos.X = (m_CurPos.X % 5) * 24 + (m_ListPos.X - 6 + pointX * 120);
-                m_DispCurPos.Y = m_ListPos.Y - 14 + m_hi * (n / 3);
+                m_DispCurPos.Y = m_ListPos.Y - 14 + m_hi * pointY;
             }
             else {
                 strcpy(TempList, EigoBlock[n]);
             }
-            mlist[n].Disp(TempList, -1, 1.0f, 1.0f);
+            mlist[n].Disp(TempList);
             pointX++;
-            if (pointX >= 3) {
+            if (pointX > 2) {
                 pointX = 0;
             }
         }
@@ -1022,7 +1032,7 @@ void NameEntry_Control::KanjiDraw()
         MsgFlg = 1;
         if (ReserveACT == -1) {
             for (n = 0; n < 15; n++) {
-                m_List[n].SetPos(m_ListPos.X + 50 + pointX * 100, m_ListPos.Y + m_hi * (n / 3));
+                SetPosition(&m_List[n], m_ListPos.X + 50 + pointX * 100, m_ListPos.Y + m_hi * (n / 3));
                 if (n == m_NO) {
                     strcpy(TempList, m_Blockbuf[0]);
                     m_DispCurPos.X = m_ListPos.X + 30 + pointX * 100 + (m_CurPos.X % 5) * 20;
@@ -1031,16 +1041,16 @@ void NameEntry_Control::KanjiDraw()
                 else {
                     strcpy(TempList, KigouBlock[n]);
                 }
-                m_List[n].Disp(TempList, -1, 1.0f, 1.0f);
+                m_List[n].Disp(TempList);
                 pointX++;
-                if (pointX >= 3) {
+                if (pointX > 2) {
                     pointX = 0;
                 }
             }
         }
         else {
             for (n = 0; n < 15; n++) {
-                m_DamyList[n].SetPos(m_ListPos.X + 50 + pointX * 100, m_ListPos.Y + m_hi * (n / 3));
+                SetPosition(&m_DamyList[n], m_ListPos.X + 50 + pointX * 100, m_ListPos.Y + m_hi * (n / 3));
                 if (n == m_NO) {
                     strcpy(TempList, m_Blockbuf[0]);
                     m_DispCurPos.X = m_ListPos.X + 30 + pointX * 100 + (m_CurPos.X % 5) * 20;
@@ -1049,9 +1059,9 @@ void NameEntry_Control::KanjiDraw()
                 else {
                     strcpy(TempList, KigouBlock[n]);
                 }
-                m_DamyList[n].Disp(TempList, -1, 1.0f, 1.0f);
+                m_DamyList[n].Disp(TempList);
                 pointX++;
-                if (pointX >= 3) {
+                if (pointX > 2) {
                     pointX = 0;
                 }
             }
@@ -1064,53 +1074,55 @@ void NameEntry_Control::KanjiDraw()
             MsgFlg = 1;
             if (ReserveACT == -1) {
                 for (n = 0; n < 10; n++) {
-                    m_List[n].SetPos(m_ListPos.X + 80 + (n / 5) * 120, m_ListPos.Y + m_hi * (pointY));
+                    pointX = n / 5;
+                    SetPosition(&m_List[n], m_ListPos.X + 80 + pointX * 120, m_ListPos.Y + m_hi * pointY);
                     if (n == m_NO) {
                         strcpy(TempList, m_Blockbuf[0]);
-                        m_DispCurPos.X = m_ListPos.X + 60 + (n / 5) * 120 + (m_CurPos.X % 5) * 20;
-                        m_DispCurPos.Y = m_ListPos.Y + m_hi * (pointY) - 10;
+                        m_DispCurPos.X = m_ListPos.X + 60 + pointX * 120 + (m_CurPos.X % 5) * 20;
+                        m_DispCurPos.Y = m_ListPos.Y + m_hi * pointY - 10;
                     }
                     else {
                         strcpy(TempList, KanjiBlock[n]);
                     }
-                    m_List[n].Disp(TempList, -1, 1.0f, 1.0f);
+                    m_List[n].Disp(TempList);
                     pointY++;
-                    if (pointY >= 5) {
+                    if (pointY > 4) {
                         pointY = 0;
                     }
                 }
             }
             else {
                 for (n = 0; n < 10; n++) {
-                    m_DamyList[n].SetPos(m_ListPos.X + 80 + (n / 5) * 120, m_ListPos.Y + m_hi * (pointY));
+                    pointX = n / 5;
+                    SetPosition(&m_DamyList[n], m_ListPos.X + 80 + pointX * 120, m_ListPos.Y + m_hi * pointY);
                     if (n == m_NO) {
                         strcpy(TempList, m_Blockbuf[0]);
-                        m_DispCurPos.X = m_ListPos.X + 60 + (n / 5) * 120 + (m_CurPos.X % 5) * 20;
-                        m_DispCurPos.Y = m_ListPos.Y + m_hi * (pointY) - 10;
+                        m_DispCurPos.X = m_ListPos.X + 60 + pointX * 120 + (m_CurPos.X % 5) * 20;
+                        m_DispCurPos.Y = m_ListPos.Y + m_hi * pointY - 10;
                     }
                     else {
                         strcpy(TempList, KanjiBlock[n]);
                     }
-                    m_DamyList[n].Disp(TempList, -1, 1.0f, 1.0f);
+                    m_DamyList[n].Disp(TempList);
                     pointY++;
-                    if (pointY >= 5) {
+                    if (pointY > 4) {
                         pointY = 0;
                     }
                 }
             }
-            m_KanjiInfo->SetPos(m_KanjiInfoPos.X, m_KanjiInfoPos.Y);
-            m_KanjiInfo->Disp(STR_WARNING, -1, 1.0f, 1.0f);
+            SetPosition(m_KanjiInfo, m_KanjiInfoPos.X, m_KanjiInfoPos.Y);
+            m_KanjiInfo->Disp(STR_WARNING);
         }
         else {
             NameFlg = 1;
             EntEndFlg = 0;
             MsgFlg = 1;
             for (n = 0; n < 6; n++) {
-                if (n + m_BreakNum >= m_MaxLine) {
+                if (m_MaxLine <= n + m_BreakNum) {
                     break;
                 }
                 if (m_ListNum[n + m_BreakNum] == -1) {
-                    m_KanjiList[n].SetPos(m_ListPos.X, m_ListPos.Y + m_hi * n);
+                    SetPosition(&m_KanjiList[n], m_ListPos.X, m_ListPos.Y + m_hi * n);
                     if (m_NO == n + m_BreakNum) {
                         strcpy(TempList, m_Blockbuf_L[0]);
                         m_DispCurPos.X = m_ListPos.X + m_CurPos.X * 20;
@@ -1119,77 +1131,77 @@ void NameEntry_Control::KanjiDraw()
                     else {
                         strcpy(TempList, KanjiCodeBlock[n + m_BreakNum]);
                     }
-                    m_KanjiList[n].Disp(TempList, -1, 1.0f, 1.0f);
+                    m_KanjiList[n].Disp(TempList);
                 }
                 else {
-                    m_KanjiList[n].SetPos(m_ListPos.X, m_ListPos.Y + m_hi * n);
+                    SetPosition(&m_KanjiList[n], m_ListPos.X, m_ListPos.Y + m_hi * n);
                     strcpy(TempList, KanjiList[m_ListNum[n + m_BreakNum]]);
-                    m_KanjiList[n].Disp(TempList, -1, 1.0f, 1.0f);
+                    m_KanjiList[n].Disp(TempList);
                 }
             }
         }
         break;
     case 13:
-        m_Info[0].SetPos(m_InfoPos.X - 35, m_InfoPos.Y + 7);
-        m_Info[0].Disp(ccKanjiStrSeparate(InfoMsg[m_InfoCount], 0), -1, 1.0f, 1.0f);
+        SetPosition(&m_Info[0], m_InfoPos.X - 35, m_InfoPos.Y + 7);
+        m_Info[0].Disp(ccKanjiStrSeparate(InfoMsg[m_InfoCount], 0));
         break;
     case 15:
-        m_Info[0].SetPos(m_InfoPos.X - 21, m_InfoPos.Y);
-        m_Info[0].Disp(ccKanjiStrSeparate(InfoMsg[m_InfoCount], 0), -1, 1.0f, 1.0f);
-        m_Info[1].SetPos(m_InfoPos.X - 21, m_InfoPos.Y + 20);
-        m_Info[1].Disp(ccKanjiStrSeparate(InfoMsg[m_InfoCount], 1), -1, 1.0f, 1.0f);
+        SetPosition(&m_Info[0], m_InfoPos.X - 21, m_InfoPos.Y);
+        m_Info[0].Disp(ccKanjiStrSeparate(InfoMsg[m_InfoCount], 0));
+        SetPosition(&m_Info[1], m_InfoPos.X - 21, m_InfoPos.Y + 20);
+        m_Info[1].Disp(ccKanjiStrSeparate(InfoMsg[m_InfoCount], 1));
         break;
     case 17:
         AffName = 1;
-        m_NameInfo[0].SetPos(m_NameInfoPos.X, m_NameInfoPos.Y);
-        m_NameInfo[0].Disp(STR_ENTRY_NAME, -1, 1.0f, 1.0f);
-        m_NameInfo[1].SetPos(m_NameInfoPos.X, m_NameInfoPos.Y + 50);
-        m_NameInfo[1].Disp(STR_ENTRY_GAME_NAME, -1, 1.0f, 1.0f);
-        m_Info[0].SetPos(m_F_AffPos.X, m_F_AffPos.Y);
-        m_Info[0].Disp(ccKanjiStrSeparate(STR_AFFIRMATION2, 0), -1, 1.0f, 1.0f);
-        m_Info[1].SetPos(m_F_AffPos.X, m_F_AffPos.Y + 20);
-        m_Info[1].Disp(ccKanjiStrSeparate(STR_AFFIRMATION2, 1), -1, 1.0f, 1.0f);
-        m_Info[2].SetPos(m_F_AffPos.X + 80, m_F_AffPos.Y + 70);
-        m_Info[2].Disp(STR_YES_J, -1, 1.0f, 1.0f);
-        m_Info[3].SetPos(m_F_AffPos.X + 80, m_F_AffPos.Y + 90);
-        m_Info[3].Disp(STR_NO_J, -1, 1.0f, 1.0f);
+        SetPosition(&m_NameInfo[0], m_NameInfoPos.X, m_NameInfoPos.Y);
+        m_NameInfo[0].Disp(STR_ENTRY_NAME);
+        SetPosition(&m_NameInfo[1], m_NameInfoPos.X, m_NameInfoPos.Y + 50);
+        m_NameInfo[1].Disp(STR_ENTRY_GAME_NAME);
+        SetPosition(&m_Info[0], m_F_AffPos.X, m_F_AffPos.Y);
+        m_Info[0].Disp(ccKanjiStrSeparate(STR_AFFIRMATION2, 0));
+        SetPosition(&m_Info[1], m_F_AffPos.X, m_F_AffPos.Y + 20);
+        m_Info[1].Disp(ccKanjiStrSeparate(STR_AFFIRMATION2, 1));
+        SetPosition(&m_Info[2], m_F_AffPos.X + 80, m_F_AffPos.Y + 70);
+        m_Info[2].Disp(STR_YES_J);
+        SetPosition(&m_Info[3], m_F_AffPos.X + 80, m_F_AffPos.Y + 90);
+        m_Info[3].Disp(STR_NO_J);
         break;
-    case 19:
     case 1:
+    case 19:
         switch (m_InfoCount) {
         case 0:
-            m_Info[0].SetPos(m_InfoPos.X + 18, m_InfoPos.Y);
-            m_Info[0].Disp(ccKanjiStrSeparate(InfoMsg[m_InfoCount], 0), -1, 1.0f, 1.0f);
-            m_Info[1].SetPos(m_InfoPos.X + 26, m_InfoPos.Y + 20);
-            m_Info[1].Disp(ccKanjiStrSeparate(InfoMsg[m_InfoCount], 1), -1, 1.0f, 1.0f);
+            SetPosition(&m_Info[0], m_InfoPos.X + 18, m_InfoPos.Y);
+            m_Info[0].Disp(ccKanjiStrSeparate(InfoMsg[m_InfoCount], 0));
+            SetPosition(&m_Info[1], m_InfoPos.X + 26, m_InfoPos.Y + 20);
+            m_Info[1].Disp(ccKanjiStrSeparate(InfoMsg[m_InfoCount], 1));
             break;
         case 1:
-            m_Info[0].SetPos(m_InfoPos.X + 4, m_InfoPos.Y);
-            m_Info[0].Disp(ccKanjiStrSeparate(InfoMsg[m_InfoCount], 0), -1, 1.0f, 1.0f);
-            m_Info[1].SetPos(m_InfoPos.X + 56, m_InfoPos.Y + 20);
-            m_Info[1].Disp(ccKanjiStrSeparate(InfoMsg[m_InfoCount], 1), -1, 1.0f, 1.0f);
+            SetPosition(&m_Info[0], m_InfoPos.X + 4, m_InfoPos.Y);
+            m_Info[0].Disp(ccKanjiStrSeparate(InfoMsg[m_InfoCount], 0));
+            SetPosition(&m_Info[1], m_InfoPos.X + 56, m_InfoPos.Y + 20);
+            m_Info[1].Disp(ccKanjiStrSeparate(InfoMsg[m_InfoCount], 1));
             break;
         case 2:
-            m_Info[0].SetPos(m_InfoPos.X - 10, m_InfoPos.Y + 10);
-            m_Info[0].Disp(ccKanjiStrSeparate(InfoMsg[m_InfoCount], 0), -1, 1.0f, 1.0f);
+            SetPosition(&m_Info[0], m_InfoPos.X - 10, m_InfoPos.Y + 10);
+            m_Info[0].Disp(ccKanjiStrSeparate(InfoMsg[m_InfoCount], 0));
             break;
         case 3:
-            m_Info[0].SetPos(m_InfoPos.X + 12, m_InfoPos.Y);
-            m_Info[0].Disp(ccKanjiStrSeparate(InfoMsg[m_InfoCount], 0), -1, 1.0f, 1.0f);
-            m_Info[1].SetPos(m_InfoPos.X - 18, m_InfoPos.Y + 20);
-            m_Info[1].Disp(ccKanjiStrSeparate(InfoMsg[m_InfoCount], 1), -1, 1.0f, 1.0f);
+            SetPosition(&m_Info[0], m_InfoPos.X + 12, m_InfoPos.Y);
+            m_Info[0].Disp(ccKanjiStrSeparate(InfoMsg[m_InfoCount], 0));
+            SetPosition(&m_Info[1], m_InfoPos.X - 18, m_InfoPos.Y + 20);
+            m_Info[1].Disp(ccKanjiStrSeparate(InfoMsg[m_InfoCount], 1));
             break;
         case 4:
-            m_Info[0].SetPos(m_InfoPos.X + 10, m_InfoPos.Y + 10);
-            m_Info[0].Disp(ccKanjiStrSeparate(InfoMsg[m_InfoCount], 0), -1, 1.0f, 1.0f);
+            SetPosition(&m_Info[0], m_InfoPos.X + 10, m_InfoPos.Y + 10);
+            m_Info[0].Disp(ccKanjiStrSeparate(InfoMsg[m_InfoCount], 0));
             break;
         }
         break;
     }
     if (EntEndFlg) {
         strcpy(EntEndList, MenuBlockE[m_CurAct]);
-        m_EnterEnd->SetPos(m_EnterEndPos.X, m_EnterEndPos.Y);
-        m_EnterEnd->Disp(EntEndList, -1, 1.0f, 1.0f);
+        SetPosition(m_EnterEnd, m_EnterEndPos.X, m_EnterEndPos.Y);
+        m_EnterEnd->Disp(EntEndList);
         switch (m_CurAct) {
         case 1:
             m_DispCurPos.X = m_EnterEndPos.X - 26;
@@ -1207,95 +1219,84 @@ void NameEntry_Control::KanjiDraw()
     }
     if (MsgFlg) {
         if (m_Err != 0) {
-            m_Info[0].SetPos(m_MsgInfoPos.X + 7, m_MsgInfoPos.Y);
-            m_Info[1].SetPos(m_MsgInfoPos.X + 7, m_MsgInfoPos.Y + 20);
+            SetPosition(&m_Info[0], m_MsgInfoPos.X + 7, m_MsgInfoPos.Y);
+            SetPosition(&m_Info[1], m_MsgInfoPos.X + 7, m_MsgInfoPos.Y + 20);
             switch (m_Err) {
             case 1:
-                m_Info[0].Disp(ccKanjiStrSeparate(StrMsg[3], 0), -1, 1.0f, 1.0f);
+                m_Info[0].Disp(ccKanjiStrSeparate(StrMsg[3], 0));
                 break;
             case 2:
-                m_Info[0].Disp(ccKanjiStrSeparate(StrMsg[3], 1), -1, 1.0f, 1.0f);
+                m_Info[0].Disp(ccKanjiStrSeparate(StrMsg[3], 1));
                 break;
             case 3:
-                m_Info[0].Disp(ccKanjiStrSeparate(StrMsg[3], 2), -1, 1.0f, 1.0f);
-                m_Info[1].Disp(ccKanjiStrSeparate(StrMsg[3], 3), -1, 1.0f, 1.0f);
+                m_Info[0].Disp(ccKanjiStrSeparate(StrMsg[3], 2));
+                m_Info[1].Disp(ccKanjiStrSeparate(StrMsg[3], 3));
                 break;
             }
         }
         else {
             switch (m_CurAct) {
             case 1:
-                m_Info[0].SetPos(m_MsgInfoPos.X + 7, m_MsgInfoPos.Y);
-                m_Info[0].Disp(ResetMsg[m_NameAct], -1, 1.0f, 1.0f);
+                SetPosition(&m_Info[0], m_MsgInfoPos.X + 7, m_MsgInfoPos.Y);
+                m_Info[0].Disp(ResetMsg[m_NameAct]);
                 break;
             case 2:
-                m_Info[0].SetPos(m_MsgInfoPos.X + 7, m_MsgInfoPos.Y);
-                m_Info[0].Disp(STR_ALLNAME_RESET, -1, 1.0f, 1.0f);
+                SetPosition(&m_Info[0], m_MsgInfoPos.X + 7, m_MsgInfoPos.Y);
+                m_Info[0].Disp(STR_ALLNAME_RESET);
                 break;
             case 3:
-                m_Info[0].SetPos(m_MsgInfoPos.X + 7, m_MsgInfoPos.Y);
-                m_Info[0].Disp(STR_ENTER2, -1, 1.0f, 1.0f);
+                SetPosition(&m_Info[0], m_MsgInfoPos.X + 7, m_MsgInfoPos.Y);
+                m_Info[0].Disp(STR_ENTER2);
                 break;
             default:
-                m_Info[0].SetPos(m_MsgInfoPos.X + 7, m_MsgInfoPos.Y);
-                m_Info[0].Disp(ccKanjiStrSeparate(StrMsg[m_NameAct], 0), -1, 1.0f, 1.0f);
-                m_Info[1].SetPos(m_MsgInfoPos.X + 7, m_MsgInfoPos.Y + 20);
-                m_Info[1].Disp(ccKanjiStrSeparate(StrMsg[m_NameAct], 1), -1, 1.0f, 1.0f);
+                SetPosition(&m_Info[0], m_MsgInfoPos.X + 7, m_MsgInfoPos.Y);
+                m_Info[0].Disp(ccKanjiStrSeparate(StrMsg[m_NameAct], 0));
+                SetPosition(&m_Info[1], m_MsgInfoPos.X + 7, m_MsgInfoPos.Y + 20);
+                m_Info[1].Disp(ccKanjiStrSeparate(StrMsg[m_NameAct], 1));
                 break;
             }
         }
     }
     if (AffName) {
         switch (m_NameAct) {
-        case 1:
         case 0:
+        case 1:
             break;
         case 2:
-            m_RealName[0].SetPos(m_NameInfoPos.X, m_NameInfoPos.Y + 20);
-            m_RealName[0].Disp(m_EntryName, -1, 1.0f, 1.0f);
-            m_RealName[1].SetPos(m_NameInfoPos.X, m_NameInfoPos.Y + 70);
-            m_RealName[1].Disp(m_EntryGameName, -1, 1.0f, 1.0f);
+            SetPosition(&m_RealName[0], m_NameInfoPos.X, m_NameInfoPos.Y + 20);
+            m_RealName[0].Disp(m_EntryName);
+            SetPosition(&m_RealName[1], m_NameInfoPos.X, m_NameInfoPos.Y + 70);
+            m_RealName[1].Disp(m_EntryGameName);
             break;
         }
     }
     if (NameFlg) {
-        m_NamePrev[1].SetPos(m_NamePrevPos.X, m_NamePrevPos.Y);
-        m_NamePrev[1].Disp(ccKanjiStrSeparate(NameInfoBlock[m_NameAct], 1), -1, 1.0f, 1.0f);
-        m_NamePrev[2].SetPos(m_NamePrevPos.X, m_NamePrevPos.Y + 45);
-        m_NamePrev[2].Disp(ccKanjiStrSeparate(NameInfoBlock[m_NameAct], 2), -1, 1.0f, 1.0f);
+        SetPosition(&m_NamePrev[1], m_NamePrevPos.X, m_NamePrevPos.Y);
+        m_NamePrev[1].Disp(ccKanjiStrSeparate(NameInfoBlock[m_NameAct], 1));
+        SetPosition(&m_NamePrev[2], m_NamePrevPos.X, m_NamePrevPos.Y + 45);
+        m_NamePrev[2].Disp(ccKanjiStrSeparate(NameInfoBlock[m_NameAct], 2));
         switch (m_NameAct) {
         case 0:
-            m_NamePrev[4].SetPos(m_NamePrevPos.X, m_NamePrevPos.Y + 20);
-            m_NamePrev[4].Disp(m_SurName, -1, 1.0f, 1.0f);
-            m_NamePrev[5].SetPos(m_NamePrevPos.X, m_NamePrevPos.Y + 60);
-            m_NamePrev[5].Disp(m_GameName, -1, 1.0f, 1.0f);
+            SetPosition(&m_NamePrev[4], m_NamePrevPos.X, m_NamePrevPos.Y + 20);
+            m_NamePrev[4].Disp(m_SurName);
+            SetPosition(&m_NamePrev[5], m_NamePrevPos.X, m_NamePrevPos.Y + 60);
+            m_NamePrev[5].Disp(m_GameName);
             return;
         case 1:
-            m_NamePrev[4].SetPos(m_NamePrevPos.X, m_NamePrevPos.Y + 20);
-            m_NamePrev[4].Disp(m_TempName, -1, 1.0f, 1.0f);
-            m_NamePrev[5].SetPos(m_NamePrevPos.X, m_NamePrevPos.Y + 60);
-            m_NamePrev[5].Disp(m_GameName, -1, 1.0f, 1.0f);
+            SetPosition(&m_NamePrev[4], m_NamePrevPos.X, m_NamePrevPos.Y + 20);
+            m_NamePrev[4].Disp(m_TempName);
+            SetPosition(&m_NamePrev[5], m_NamePrevPos.X, m_NamePrevPos.Y + 60);
+            m_NamePrev[5].Disp(m_GameName);
             return;
         case 2:
-            m_NamePrev[4].SetPos(m_NamePrevPos.X, m_NamePrevPos.Y + 20);
-            m_NamePrev[4].Disp(m_SurName, -1, 1.0f, 1.0f);
-            m_NamePrev[5].SetPos(m_NamePrevPos.X, m_NamePrevPos.Y + 60);
-            m_NamePrev[5].Disp(m_TempName, -1, 1.0f, 1.0f);
+            SetPosition(&m_NamePrev[4], m_NamePrevPos.X, m_NamePrevPos.Y + 20);
+            m_NamePrev[4].Disp(m_SurName);
+            SetPosition(&m_NamePrev[5], m_NamePrevPos.X, m_NamePrevPos.Y + 60);
+            m_NamePrev[5].Disp(m_TempName);
             break;
         }
     }
 }
-#else
-INCLUDE_RODATA("asm/desktop/nonmatchings/source/NameEntry", lit1832_461100);
-
-INCLUDE_RODATA("asm/desktop/nonmatchings/source/NameEntry", lit1833_461130);
-
-INCLUDE_RODATA("asm/desktop/nonmatchings/source/NameEntry", lit1834_461160);
-
-INCLUDE_RODATA("asm/desktop/nonmatchings/source/NameEntry", lit1835_461190);
-
-INCLUDE_ASM("asm/desktop/nonmatchings/source/NameEntry", KanjiDraw__17NameEntry_ControlFv);
-#endif
 
 void NameEntry_Control::DrawCur()
 {

@@ -202,6 +202,9 @@ The list and mode displays use `ccKanji::Disp`'s defaults to preserve literal-co
 NameEntry's `FillName`, `SetLayer`, and `SetFont` are inferred inline helpers.
 In `NameEntry_Control::Init`, the fill helper keeps its counter separate from the
 caller's; the setters evaluate their arguments before loading fields.
+The inferred integer-coordinate `SetPosition` helper in `KanjiDraw` evaluates
+coordinates before converting them to sprite floats. Its `pointX` and `pointY`
+locals also hold the column and row quotients.
 
 `NameCount` and `SetRealName` in NameEntry are inferred inline helper names.
 Their bodies restore the repeated name-length calculation and real-name setter;
