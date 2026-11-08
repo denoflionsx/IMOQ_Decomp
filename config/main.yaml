@@ -189,7 +189,7 @@ segments:
   - [0x2a8c0, c, sdk/dptoli]
   - [0x2a960, c, sdk/__make_dp]
   - [0x2a990, c, sdk/dptofp]
-  - [0x2a9e8, asm, sdk/dptoul]
+  - [0x2a9e8, c, sdk/dptoul]
   - [0x2aa88, asm, sdk/CB_DelayTh]
   - [0x2bda0, asm, sdk/sceCdRead]
   - [0x2bf80, c, sdk/sceCdGetError]
