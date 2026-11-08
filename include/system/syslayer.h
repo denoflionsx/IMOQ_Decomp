@@ -39,6 +39,14 @@ public:
         view->SetFrame(x, y, w, h, cx, cy, ax, ay);
     }
 
+#ifdef WORLD_MAN_INIT_API
+    void SetFrame(float x, float y, float w, float h)
+    {
+        view->SetFrame(x, y, w, h, w / 2.0f, h / 2.0f, 1.0f, 1.0f);
+    }
+
+#endif
+
     ccLayer();
     ccLayer(short pri, ccView* v);
     ~ccLayer();

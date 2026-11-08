@@ -185,6 +185,48 @@ extern unsigned long alphaBlendTbl[];
 
 static void FillTexBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char tw, unsigned char th, unsigned int color, int alpha, unsigned int mask);
 
+class ccShadowPolyWork;
+class ccShadowVertWork;
+class ccShadowWork;
+
+class Spad00 {
+public:
+    /* 0x00 */ sceVu0FVECTOR min;
+    /* 0x10 */ sceVu0FVECTOR max;
+    /* 0x20 */ sceVu0FVECTOR rv1;
+    /* 0x30 */ sceVu0FVECTOR rv2;
+    /* 0x40 */ sceVu0FVECTOR rv3;
+    /* 0x50 */ sceVu0FVECTOR v1;
+    /* 0x60 */ sceVu0FVECTOR v2;
+    /* 0x70 */ sceVu0FVECTOR v3;
+    /* 0x80 */ sceVu0FVECTOR n;
+    /* 0x90 */ sceVu0FVECTOR n1;
+    /* 0xA0 */ float (*nTbl)[4];
+    /* 0xB0 */ sceVu0IVECTOR iv1;
+    /* 0xC0 */ sceVu0IVECTOR iv2;
+    /* 0xD0 */ sceVu0IVECTOR iv3;
+    /* 0xE0 */ sceVu0IVECTOR in;
+    /* 0xF0 */ sceVu0IVECTOR in1;
+    /* 0x100 */ int (*inTbl)[4];
+    /* 0x104 */ ccShadowPolyWork* pTbl;
+    /* 0x108 */ ccShadowVertWork* vTbl;
+    /* 0x10C */ ccShadowWork* wTbl;
+    /* 0x110 */ int id1;
+    /* 0x114 */ int id2;
+    /* 0x118 */ int id3;
+    /* 0x11C */ int idx;
+    /* 0x120 */ int idmax;
+    /* 0x124 */ short error;
+    /* 0x126 */ short nNum;
+    /* 0x128 */ int vNum;
+    /* 0x12C */ int wNum;
+    /* 0x130 */ int iNum;
+    /* 0x134 */ int nf0;
+    /* 0x138 */ int nf1;
+    /* 0x13C */ int nf2;
+}; /* size 0x140 */
+typedef char check_size_Spad00[sizeof(Spad00) == 0x140 ? 1 : -1];
+
 class Spad01 {
 public:
     /* 0x000 */ unsigned char work[0x400];
@@ -215,7 +257,68 @@ inline void AddPacketFront(ccDrawPacketCtrl* c, _sceDmaTag* head, _sceDmaTag* ta
     }
 }
 
+#ifdef NON_MATCHING
+inline void ITOF12Vector(float* dst, int* src)
+{
+    asm {
+        lqc2 vf4, 0(src)
+        vitof12.xyzw vf5, vf4
+        sqc2 vf5, 0(dst)
+    }
+}
+
+static int SetShadowNormal2(Spad00* s)
+{
+    float f;
+    int i;
+
+    // Form two edges relative to the first vertex.
+    s->iv2[0] = s->iv2[0] - s->iv1[0];
+    s->iv2[1] = s->iv2[1] - s->iv1[1];
+    s->iv2[2] = s->iv2[2] - s->iv1[2];
+    s->iv2[3] = s->iv2[3] - s->iv1[3];
+    s->iv3[0] = s->iv3[0] - s->iv1[0];
+    s->iv3[1] = s->iv3[1] - s->iv1[1];
+    s->iv3[2] = s->iv3[2] - s->iv1[2];
+    s->iv3[3] = s->iv3[3] - s->iv1[3];
+    s->in[0] = s->iv2[0] - s->iv3[0];
+    s->in[1] = s->iv2[1] - s->iv3[1];
+    s->in[2] = s->iv2[2] - s->iv3[2];
+    s->in[3] = s->iv2[3] - s->iv3[3];
+    {
+        int x = s->in[0];
+        int y = s->in[1];
+        int z = s->in[2];
+
+        s->in[0] = (long)y * (long)s->iv3[2] - (long)z * (long)s->iv3[1];
+        s->in[1] = (long)z * (long)s->iv3[0] - (long)x * (long)s->iv3[2];
+        s->in[2] = (long)x * (long)s->iv3[1] - (long)y * (long)s->iv3[0];
+    }
+    s->in[3] = 1;
+    sceVu0ITOF0Vector(s->v1, s->in);
+    sceVu0Normalize(s->v1, s->v1);
+    for (i = 0; i < s->nNum; i++) {
+        sceVu0ITOF0Vector(s->v2, s->inTbl[i]);
+        sceVu0Normalize(s->v2, s->v2);
+        f = sceVu0InnerProduct(s->v1, s->v2);
+        // Reuse nearly parallel normals.
+        if (f > 0.99609375f) {
+            return i;
+        }
+    }
+    s->inTbl[s->nNum][0] = s->in[0];
+    s->inTbl[s->nNum][1] = s->in[1];
+    s->inTbl[s->nNum][2] = s->in[2];
+    s->inTbl[s->nNum][3] = s->in[3];
+    ITOF12Vector(s->n, s->in);
+    sceVu0DivVector(s->nTbl[s->nNum], s->n, 4096.0f);
+    s->nTbl[s->nNum][3] = 0.0f;
+    return s->nNum++;
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/system/shadow", SetShadowNormal2__FP6Spad00);
+#endif
+
 INCLUDE_ASM("asm/main/nonmatchings/system/shadow", SetShadowWork2__FP6Spad00iP12ccChunkIndex);
 INCLUDE_ASM("asm/main/nonmatchings/system/shadow", DecodeShadowModel__FP11ccMmatChunkP12ccChunkIndexP14ccStreamReaderR14ccVertexMinMum);
 INCLUDE_ASM("asm/main/nonmatchings/system/shadow", Draw__13ccShadowModelFP16ccDrawModelParam);
