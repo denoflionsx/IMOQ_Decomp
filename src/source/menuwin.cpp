@@ -142,7 +142,151 @@ void ccMenuWindow::InitCursol(int f)
     pageCursolAlphaCnt = 0;
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", DispSelectCursol__12ccMenuWindowFffiiii);
+// Draws the selection cursor for item sn at (x, y), w cells wide. Bit 1 of df draws
+// fading bars behind recent selections, bit 0 the trailing wings, bit 2 the arrow.
+void ccMenuWindow::DispSelectCursol(float x, float y, int w, int sn, int a, int df)
+{
+    int i;
+
+    if (cursolSelNum == -2) {
+        int j;
+
+        for (j = 0; j < 6; j++) {
+            wingX[j] = x - 16.0f;
+            wingY[j] = y - 18.0f;
+        }
+    }
+    if (sn != cursolSelNum) {
+        short m;
+        int j;
+
+        cursolSelNum = sn;
+        m = 0xFF;
+        for (j = 0; j < 12; j++) {
+            if (m > cursolAlpha[j]) {
+                m = cursolAlpha[j];
+                cursolIndex = j;
+            }
+        }
+        cursolAlpha[cursolIndex] = 128;
+        cursolW[cursolIndex] = (w - 1) * 14;
+        cursolX[cursolIndex] = 6.0f + x;
+        cursolY[cursolIndex] = y - 2.0f;
+    }
+    SetTexPos(96, 96, 3);
+    su = 16;
+    sv = 20;
+    for (i = 0; i < 12; i++) {
+        if (!cursolAlpha[i]) {
+            continue;
+        }
+        if (i == cursolIndex) {
+            if (cursolAlpha[i] < 48) {
+                cursolAlpha[i] = 96;
+            }
+            else {
+                int d = (32 - cursolAlpha[i]) / 16;
+
+                d /= 3 - ccSys->GetFrameRate();
+                if (d >= 0) {
+                    d = -1;
+                }
+                cursolAlpha[i] += d;
+            }
+        }
+        else {
+            int d = cursolAlpha[i] / 8;
+
+            d /= 3 - ccSys->GetFrameRate();
+            if (d < 4) {
+                d = 4;
+            }
+            cursolAlpha[i] -= d;
+            if (cursolAlpha[i] < 8) {
+                cursolAlpha[i] = 0;
+                continue;
+            }
+        }
+        if (cursolAlpha[i] > a) {
+            cursolAlpha[i] = a;
+        }
+        if (df & 2) {
+            SetAlpha(cursolAlpha[i]);
+            sx = 16.0f;
+            sy = 20.0f;
+            SetPos(cursolX[i], cursolY[i]);
+            MakePacket(0, 1);
+            sx = cursolW[i];
+            sy = 20.0f;
+            SetPos(16.0f + cursolX[i], cursolY[i]);
+            MakePacket(1, 1);
+            sx = 16.0f;
+            sy = 20.0f;
+            SetPos(16.0f + cursolX[i] + cursolW[i], cursolY[i]);
+            MakePacket(2, 1);
+        }
+    }
+    if (df & 1) {
+        float s;
+
+        SetAlpha(a);
+        SetType(2);
+        sx = 20.0f;
+        sy = 20.0f;
+        s = cursolAlpha[cursolIndex];
+        if (s > 96.0) {
+            s /= 10.0f;
+        }
+        else {
+            s /= 12.0f;
+            s -= 4.0f;
+        }
+        x += s - 16.0f;
+        y += s - 18.0f;
+        for (i = 5; i >= 0; i--) {
+            if (i) {
+                float f = 3.0f - ccSys->GetFrameRate();
+                int c;
+                int al;
+
+                wingX[i] = wingX[i - 1] + (x - wingX[i - 1]) / ((10.0f - i) * f);
+                wingY[i] = wingY[i - 1] + (y - wingY[i - 1]) / ((10.0f - i) * f);
+                c = 128 - i * 8;
+                c = c << 16 | c << 8 | c;
+                SetColor((unsigned long)c);
+                al = 48 - i * 8;
+                if (a < al) {
+                    al = a;
+                }
+                SetAlpha(al);
+            }
+            else {
+                wingX[0] += (x - wingX[0]) / (4.5f / ccSys->GetFrameRate());
+                wingY[0] += (y - wingY[0]) / (4.5f / ccSys->GetFrameRate());
+                SetColor(7);
+                SetAlpha(a);
+            }
+            SetPos(wingX[i], wingY[i]);
+            MakePacket(10, 1);
+        }
+    }
+    if (df & 4) {
+        float sc;
+
+        SetAlpha(a);
+        sc = cursolAlpha[cursolIndex];
+        sc /= 96.0f;
+        sc += 1.0f;
+        SetPos(x - 10.0f, 8.0f + y);
+        SetType(1);
+        SetCenter(-7.0f, -8.0f);
+        Scale(sc);
+        MakePacket(26, 1);
+        cx = 0.0f;
+        cy = 0.0f;
+    }
+}
+
 void ccMenuWindow::SetType(int t)
 {
     switch (t) {
