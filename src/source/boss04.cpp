@@ -190,6 +190,7 @@ public:
 }; /* size 0x29580 */
 typedef char check_size_ccBoss04[sizeof(ccBoss04) == 0x29580 ? 1 : -1];
 
+void ccSeOnNote(int code, char note);
 void ccBossEffMagicSquareCreate(float* pos, int type);
 int ccBossEffRockTowerCreate(float* pos, int n);
 int ccBossEffThunderStormCreate(float* pos, float r, int n);
@@ -285,7 +286,75 @@ void ccBoss04::Affect()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", Think__8ccBoss04Fv);
+void ccBoss04::Think()
+{
+    switch (actNum) {
+    case 0:
+        OnThinkNeutral();
+        break;
+    case 7:
+        OnThinkDashCenter();
+        break;
+    case 1:
+        OnThinkDmg();
+        break;
+    case 2:
+        OnThinkDmg();
+        break;
+    case 5:
+        OnThinkExecPrediction();
+        break;
+    case 4:
+        OnThinkWave();
+        break;
+    case 3:
+        OnThinkPrediction();
+        break;
+    case 6:
+        OnThinkDrainAtk();
+        break;
+    case 11:
+        OnThinkDrain();
+        break;
+    case 12:
+        OnThinkEpitaph();
+        break;
+    case 13:
+        OnThinkEpitaphWave();
+        break;
+    case 14:
+        OnThinkDead();
+        break;
+    case 20:
+        OnThinkWander();
+        break;
+    case 21:
+        OnThinkTransfer();
+        break;
+    case 22:
+        OnThinkBackDash();
+        break;
+    case 23:
+        OnThinkJump();
+        break;
+    case 16:
+        OnThinkEscape();
+        break;
+    case 18:
+        OnThinkChase();
+        break;
+    case 24:
+        OnThinkSkill();
+        break;
+    case 25:
+        OnThinkMagic();
+        break;
+    default:
+        ChangeAction(0, 0, 4);
+        break;
+    }
+}
+
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1272_5EBEC8);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", ExecPatternIndex__8ccBoss04FPii);
 void ccBoss04::OnThinkNeutral()
@@ -619,7 +688,49 @@ void ccBoss04::OnThinkWander()
     ChangeNextPattern();
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkChase__8ccBoss04Fv);
+void ccBoss04::OnThinkChase()
+{
+    int cnt;
+
+    switch (actProccess) {
+    case 0:
+        if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+            targetChar = SelectTarget(0, 999999.0f);
+            if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+                ChangeNextPattern();
+                return;
+            }
+        }
+        CalcTargetInfo();
+        EraseCmndTarget();
+        ccSeOnNote(0x39, 0x37);
+        moveDirc = targetDirc;
+        moveSpd = 100.0f;
+        actProccess++;
+        break;
+    case 1:
+        cnt = actCount++;
+        if (targetDist < 200.0f || cnt > 150) {
+            EntryCmndTarget();
+            ChangeNextPattern();
+            return;
+        }
+        if (!IsValidArea(posP)) {
+            EntryCmndTarget();
+            ExecPattern(6, 500, 0, 0);
+            return;
+        }
+        if ((cnt & 3) == 0) {
+            EntryAfterImage(&m_eai);
+            if (cnt == 0) {
+                ccSeOn(0xE5);
+            }
+        }
+        break;
+    }
+    dirc[2] = moveDirc;
+}
+
 #ifdef NON_MATCHING
 // The targetDirc load is scheduled ahead of the pi constant in case 0.
 void ccBoss04::OnThinkEscape()
