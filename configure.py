@@ -112,6 +112,7 @@ GCC_FLAGS = {
     'sdk/_sysbitInit': '-O2 -G0',
     'sdk/floorf': '-O2 -G0',
     'sdk/strcpy': '-O2 -G0',
+    'sdk/strcat': '-O2 -G0',
     'sdk/__malloc_lock': '-O2 -G0',
     'sdk/TerminateLibrary': '-O2 -G0',
 }
