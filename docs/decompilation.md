@@ -589,6 +589,17 @@ A float truth test and an explicit zero compare differ in `c.eq.s` operand order
 retail's `!springCnt` and `if (springCnt)` compare the variable first, while
 `springCnt == 0.0f` and `springCnt != 0.0f` put the constant first.
 
+The graph colorer pushes simplifiable nodes in ascending virtual-register index and colors
+them in reverse, so within a pass a higher index gets the lower register. Indices rise
+from CSE and other optimizer temporaries, through inline-call results and declared locals
+(the first declared is highest), to plain code-generation temporaries. A coalesced group
+keeps its lowest member's index. Routing a value through a later-declared local
+(`moveEnemy`'s `za`/`zb`) or a one-line inline accessor (`selectTarget`'s `NextPc`,
+`ccSelectTarget`'s `InBattle`/`TypeOf`) moves it down that order. A demoted node can also
+leave the graph a pass earlier, which changes which saved register its neighbors get.
+In a translation unit that still has assembly fallbacks, tune float-order knobs against the
+linked `.asm.o`: its placeholders leave different arena garbage than the C-only object.
+
 Loading a constant through an otherwise eliminated local (`lp = 2.0f; lp = 10.0f *
 crisisRate * lp;`) evaluates it first and gives it its own register. Under `#pragma
 opt_lifetimes on`, the local's later webs keep their own colors (`actEscapeGold`).
