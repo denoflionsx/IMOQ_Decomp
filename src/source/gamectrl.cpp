@@ -7,6 +7,7 @@
 #include "source/mother.h"
 #include "source/party.h"
 #include "source/player.h"
+#include "source/spcchar.h"
 #include "source/uprollstr.h"
 #include "system/system.h"
 #include "system/font.h"
@@ -42,10 +43,12 @@ extern ccChar* cmndObjLast;
 extern ccChar* cmndSortRoot;
 extern ccChar* cmndTarget;
 extern ccChar* cmndTargetPrev;
+extern int cmndTargetPriNum;
 extern ccRecoveryReq recoveryReq[16];
 extern ccFlyFont flyFontCtrl[16];
 extern char ffMissStr[5];
 
+static int ccCheckTargetRange(ccChar* cmnd);
 static int Int2StrFF(char* str, int r, int k);
 int ccCalcTagPos(float (&pos)[4], int (&hv)[4], float* ofs);
 ccChar* ccCheckTargetTypeId(int type, int id);
@@ -128,7 +131,166 @@ static void ccSortCmnd(ccChar* cmnd)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccSortCmnd__FP6ccChar);
 #endif
 
+#ifdef NON_MATCHING
+// Control flow matches; retail allocates f to $s3 and the counters to $s0/$s1.
+// Picks the next target in priority order: enemies, then objects, then party members.
+// f selects whether the wider arc counts; f == 2 cycles to the next candidate.
+static ccChar* ccSelectTarget(int f)
+{
+    ccCondition* con;
+    ccChar* ct1[8];
+    ccChar* ct2[8];
+    int i;
+    ccChar* cmnd;
+    int ci1;
+    int ci2;
+    int tr;
+    int cset;
+    int fn;
+    ccSpcChar* spc;
+    int cia;
+    int cn;
+
+    if (ccCheckTarget(plw.pw)) {
+        con = &plw.pw->condition;
+        if (!con->dead && !con->sleep && !con->confusion && !con->charm && !con->paralysis) {
+            for (i = 0; i < 8; i++) {
+                ct1[i] = 0;
+                ct2[i] = 0;
+            }
+            for (cmnd = cmndSortRoot, ci1 = 0, ci2 = 0; cmnd; cmnd = cmnd->cmndSort) {
+                if (!cmnd->condition.dead) {
+                    tr = ccCheckTargetRange(cmnd);
+                    if (tr) {
+                        cset = 1;
+                        fn = cmnd->base->type;
+                        if (fn & 0x700000F) {
+                            if (game->inBattle) {
+                                cset = 0;
+                            }
+                            if (game->field > 0 && game->field < 13) {
+                                cset = 0;
+                            }
+                            if (cmnd->condition.confusion || cmnd->condition.charm || cmnd->condition.sleep || cmnd->condition.paralysis) {
+                                cset = 0;
+                            }
+                            if (fn & 4) {
+                                spc = (ccSpcChar*)cmnd;
+                                if (spc->actNum == 12 || spc->actNum == 13 || spc->actNum == 14) {
+                                    cset = 0;
+                                }
+                            }
+                        }
+                        else if (fn & 0xE0) {
+                        }
+                        else if (fn && (!game->inBattle || f < 2)) {
+                            cset = 1;
+                        }
+                        if (cset) {
+                            if (tr == 1) {
+                                ct1[ci1++] = cmnd;
+                            }
+                            else if (tr == 2) {
+                                ct2[ci2++] = cmnd;
+                            }
+                        }
+                    }
+                }
+            }
+            cn = ci1 + ci2;
+            if (f == 2 && cn) {
+                cmndTargetPriNum++;
+                if (cmndTargetPriNum >= cn) {
+                    cmndTargetPriNum = 0;
+                }
+            }
+            cia = 0;
+            {
+                int i;
+
+                for (i = 0; i < ci1; i++) {
+                    if (ct1[i] && (ct1[i]->base->type & 0xE0)) {
+                        if (cia >= cmndTargetPriNum) {
+                            return ct1[i];
+                        }
+                        cia++;
+                    }
+                }
+            }
+            {
+                int i;
+
+                if (f) {
+                    for (i = 0; i < ci2; i++) {
+                        if (ct2[i] && (ct2[i]->base->type & 0xE0)) {
+                            if (cia >= cmndTargetPriNum) {
+                                return ct2[i];
+                            }
+                            cia++;
+                        }
+                    }
+                }
+            }
+            {
+                int i;
+
+                for (i = 0; i < ci1; i++) {
+                    if (ct1[i] && !(ct1[i]->base->type & 0x70000EF)) {
+                        if (cia >= cmndTargetPriNum) {
+                            return ct1[i];
+                        }
+                        cia++;
+                    }
+                }
+            }
+            {
+                int i;
+
+                if (f) {
+                    for (i = 0; i < ci2; i++) {
+                        if (ct2[i] && !(ct2[i]->base->type & 0x70000EF)) {
+                            if (cia >= cmndTargetPriNum) {
+                                return ct2[i];
+                            }
+                            cia++;
+                        }
+                    }
+                }
+            }
+            {
+                int i;
+
+                for (i = 0; i < ci1; i++) {
+                    if (ct1[i] && (ct1[i]->base->type & 0x700000F)) {
+                        if (cia >= cmndTargetPriNum) {
+                            return ct1[i];
+                        }
+                        cia++;
+                    }
+                }
+            }
+            {
+                int i;
+
+                if (f) {
+                    for (i = 0; i < ci2; i++) {
+                        if (ct2[i] && (ct2[i]->base->type & 0x700000F)) {
+                            if (cia >= cmndTargetPriNum) {
+                                return ct2[i];
+                            }
+                            cia++;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccSelectTarget__Fi);
+#endif
+
 #ifdef NON_MATCHING
 // The distance is loaded late and the 2.0 limit before the inBattle test.
 // Returns 1 when cmnd is within the leader's targeting range and arc, 2 for the wider battle arc.
