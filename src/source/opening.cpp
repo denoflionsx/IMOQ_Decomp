@@ -6,17 +6,51 @@
 #include "source/opening.h"
 #include "source/sndlib.h"
 #include "system/fade.h"
+#include "system/libcc3d.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
+#include "system/sprite.h"
 #include "system/syslayer.h"
 #include "system/sysview.h"
 #include "system/system.h"
+#include "system/thread.h"
 
 #include "source/namemsg.h"
+
+int ccDecodeMpeg(char* name, unsigned int flag);
 
 static inline void SetParodyFlag(ccSaveData* data)
 {
     data->parodyFlag = 1;
+}
+
+// Data_Control::CurRepeat without its OK/cancel exclusion: true on a press, then repeating after 30 frames held
+// and every 9 after that.
+static inline unsigned char CurRepeat(ccOpening_Control* p, unsigned int key)
+{
+    if (ccSys->pad[0].push & key) {
+        p->m_Pushflg = 1;
+        return 1;
+    }
+    else if (ccSys->pad[0].unpush & key) {
+        p->m_RepeatCount = 30;
+        p->m_Pushflg = 0;
+        return 0;
+    }
+    else if (ccSys->pad[0].repeat & key) {
+        p->m_Pushcnt++;
+        if (p->m_Pushcnt == p->m_RepeatCount) {
+            p->m_RepeatCount = 9;
+            p->m_Pushcnt = 2;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+inline void DelLight(ccLight* light)
+{
+    cc3d->lightGrp.DelGrp(light);
 }
 
 inline void SetActiveView(const ccCam& cam)
@@ -24,8 +58,112 @@ inline void SetActiveView(const ccCam& cam)
     ccLayer::active->view->SetView(cam, 0);
 }
 
-INCLUDE_ASM("asm/demo/nonmatchings/source/opening", Main__17ccOpening_ControlFv);
-INCLUDE_ASM("asm/demo/nonmatchings/source/opening", LogoMain__17ccOpening_ControlFv);
+int ccOpening_Control::Main()
+{
+    switch (m_MainAct) {
+    case 2:
+        SetNeutral();
+        break;
+    case 3:
+        PlayNeutral();
+        break;
+    case 4:
+        SetNewGame();
+        break;
+    case 5:
+        PlayNewGame();
+        break;
+    case 6:
+        SetDataLoad();
+        break;
+    case 7:
+        PlayDataLoad();
+        break;
+    case 10:
+        SetNextData(0);
+        break;
+    case 11:
+        PlayNextData();
+        break;
+    case 8:
+        SetOption(0);
+        break;
+    case 9:
+        PlayOption();
+        break;
+    case 12:
+        SetParodyGame();
+        break;
+    case 13:
+        PlayParodyGame();
+        break;
+    case 15:
+        m_Nut_CurNo = 1;
+        SetNeutral();
+        return m_StartMode;
+    }
+    if (!(m_Mask & 1)) {
+        AllAnimate();
+    }
+    if (!(m_Mask & 2)) {
+        AllTransparency();
+    }
+    AllDraw();
+    MOVEcount();
+    m_Mask = 0;
+    return 0;
+}
+int ccOpening_Control::LogoMain()
+{
+    static const char openingFile[12] = "opening.pss";
+    int br;
+
+    switch (m_LogoAct) {
+    case 0:
+        if (ccDecodeMpeg("logo_b.pss", 0) == 0) {
+            m_LogoAct = 1;
+        }
+        else {
+            m_LogoAct = 4;
+        }
+        break;
+    case 1:
+        if (ccDecodeMpeg("logo_c.pss", 0) == 0) {
+            m_LogoAct = 2;
+        }
+        else {
+            m_LogoAct = 4;
+        }
+        break;
+    case 2:
+        if (ccDecodeMpeg("logo_h.pss", 0) == 0) {
+            m_LogoAct = 3;
+        }
+        else {
+            m_LogoAct = 4;
+        }
+        break;
+    case 3:
+        if (ccDecodeMpeg((char*)openingFile, 1) == 0) {
+            m_LogoAct = 4;
+        }
+        else {
+            m_LogoAct = 4;
+        }
+        break;
+    case 4:
+        ccSetMainVol(saveData->mainVol);
+        ccSqPlay(0);
+        m_LogoAct = 0;
+        return 1;
+    }
+    if (m_LogoAct == 4) {
+        for (br = 0; br < 60; br++) {
+            ccBreathThread(1);
+        }
+    }
+    return 0;
+}
 void ccOpening_Control::MOVEcount()
 {
     switch (m_MainAct) {
@@ -124,7 +262,50 @@ void ccOpening_Control::SetVolCcs()
 }
 INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit1777_40E380);
 INCLUDE_ASM("asm/demo/nonmatchings/source/opening", Init__17ccOpening_ControlFv);
-INCLUDE_ASM("asm/demo/nonmatchings/source/opening", Delete__17ccOpening_ControlFv);
+void ccOpening_Control::Delete()
+{
+    if (m_A_APP) {
+        delete[] m_A_APP;
+        m_A_APP = 0;
+    }
+    if (m_A_ICO) {
+        delete[] m_A_ICO;
+        m_A_ICO = 0;
+    }
+    if (m_A_BACK) {
+        delete[] m_A_BACK;
+        m_A_BACK = 0;
+    }
+    if (m_A_WIN) {
+        delete m_A_WIN;
+        m_A_WIN = 0;
+    }
+    if (m_A_BOOT) {
+        delete m_A_BOOT;
+        m_A_BOOT = 0;
+    }
+    if (m_A_ICO_D) {
+        delete[] m_A_ICO_D;
+        m_A_ICO_D = 0;
+    }
+    if (m_A_APP_D) {
+        delete[] m_A_APP_D;
+        m_A_APP_D = 0;
+    }
+    delete m_Cur;
+    delete m_Layer;
+    if (m_Camera) {
+        delete m_Camera;
+        m_Camera = 0;
+    }
+    delete m_APP_DataLoad;
+    delete m_APP_NextDataLoad;
+    if (m_APP_BootMem) {
+        delete m_APP_BootMem;
+    }
+    DelLight(m_O_light);
+    delete m_O_light;
+}
 ccOpening_Control::ccOpening_Control()
 {
     m_NowVol = volumeNum;
@@ -295,7 +476,33 @@ void ccOpening_Control::PlayNextData()
         break;
     }
 }
-INCLUDE_ASM("asm/demo/nonmatchings/source/opening", MoveCurNut__17ccOpening_ControlFv);
+void ccOpening_Control::MoveCurNut()
+{
+    int moved = 0;
+
+    if (CurRepeat(this, 0x1000)) {
+        m_Nut_CurNo--;
+        moved = 1;
+        m_DemoCount = 0;
+    }
+    if (CurRepeat(this, 0x4000)) {
+        m_Nut_CurNo++;
+        moved = 1;
+        m_DemoCount = 0;
+    }
+    if (m_Nut_CurNo < 0) {
+        m_Nut_CurNo = 0;
+        moved = 0;
+    }
+    if (m_Nut_CurNo > m_Max_CurNO - 1) {
+        m_Nut_CurNo = m_Max_CurNO - 1;
+        moved = 0;
+    }
+    if (moved) {
+        SwitchCur(m_Nut_CurNo);
+        ccSeOn(2);
+    }
+}
 INCLUDE_ASM("asm/demo/nonmatchings/source/opening", SwitchCur__17ccOpening_ControlFi);
 void ccOpening_Control::EndDataLoad()
 {
