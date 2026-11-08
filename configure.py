@@ -38,7 +38,7 @@ GCC_FLAGS = {
     'sdk/sqrt': '-O2 -G0', 'sdk/sqrtf': '-O2 -G0',
     'sdk/_defStopDMA': '-O2 -G0', 'sdk/sceGifPkOpenGifTag': '-O2 -G0',
     'sdk/abort': '-O2 -G0 -fno-optimize-sibling-calls', 'sdk/sceGifPkAddGsAD': '-O2 -G0',
-    'sdk/abs': '-O2 -G0',
+    'sdk/abs': '-O2 -G0', 'sdk/fabsf': '-O2 -G0 -mcpu=r4000',
 }
 GCC_VERSIONS = {'sdk/_defStopDMA': '2.9'}
 FILE_FLAGS = {
