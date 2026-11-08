@@ -60,16 +60,6 @@ typedef struct {
     int flag;
 } MSIN_BUFF;
 
-class SQ_LOAD {
-public:
-    /* 0x00 */ int ofs;
-    /* 0x04 */ int hdSize;
-    /* 0x08 */ int sqSize1;
-    /* 0x0C */ int sqSize2;
-    /* 0x10 */ int sqSize3;
-    /* 0x14 */ int bdSize;
-}; /* size 0x18 */
-
 class SND_STATUS {
 public:
     /* 0x00 */ sceHSynChStat cSt[3];
