@@ -83,6 +83,7 @@ GCC_FLAGS = {
     'sdk/sceCdStatus': '-O2 -G0',
     'sdk/memcpy': '-O2 -G0',
     'sdk/memset': '-O2 -G0',
+    'sdk/memchr': '-O2 -G0',
     'sdk/sceGsSetDefClear': '-O2 -G0',
     'sdk/_calloc_r': '-O2 -G0',
     'sdk/dptoul': '-O2 -G0',
