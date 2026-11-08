@@ -1,10 +1,20 @@
 #include "include_asm.h"
+#include "source/boss.h"
+#include "source/calc.h"
 #include "source/ccSaveData.h"
+#include "source/common.h"
+#include "source/enemy.h"
 #include "source/menu.h"
 #include "source/message.h"
+#include "source/party.h"
+#include "source/skillparam.h"
 #include "system/font.h"
 #include "system/system.h"
 #include "system/thread.h"
+
+extern ccChar* cmndSortRoot;
+
+ccSkillParam* ccGetSkillParam(int id);
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/useitem", lit981_6E1540);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/useitem", lit982_6E15B0);
@@ -108,7 +118,71 @@ int ccCheckItemUseful(int ca, int id)
     return ret;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/useitem", ccCheckSkillUseful__Fi);
+int ccCheckSkillUseful(int sid)
+{
+    int ret;
+    ccSkillParam* sk;
+    ccChar* cmnd;
+    int i;
+    float pos[4];
+    float dist;
+    int type;
+
+    ret = 0;
+    if (sid > 0) {
+        sk = ccGetSkillParam(sid);
+        if (sk->targetType & 3) {
+            for (i = 0; i < 3; i++) {
+                cmnd = ccPartyManager.memberChar[i];
+                if (cmnd) {
+                    if (sid != 0xB4 || (cmnd->condition.dead != 0 && cmnd->condition.dead != 5)) {
+                        ret = 1;
+                        break;
+                    }
+                }
+            }
+        }
+        else {
+            cmnd = cmndSortRoot;
+            while (cmnd) {
+                type = cmnd->base->type;
+                if (sk->targetType & type) {
+                    dist = cmnd->cmndDist;
+                    if (dist <= sk->triggerRange + cmnd->base->width) {
+                        if (cmnd->condition.dead == 0) {
+                            sceVu0CopyVector(pos, cmnd->pos);
+                            if (ccCheckCameraDeg(pos, 0x1400)) {
+                                if (sid == 2 || sid == 3 || sid == 4 || sid == 5) {
+                                    if (cmnd->base->type & 0x60) {
+                                        ccBossParam* ep = (ccBossParam*)cmnd->personality;
+
+                                        if (ep->PPcount == 0) {
+                                            cmnd = cmnd->cmndSort;
+                                            continue;
+                                        }
+                                    }
+                                    else if (cmnd->base->type & 0x80) {
+                                        ccEnemyParam* ep = (ccEnemyParam*)cmnd->personality;
+
+                                        if (ep->PPcount == 0) {
+                                            cmnd = cmnd->cmndSort;
+                                            continue;
+                                        }
+                                    }
+                                }
+                                ret = 1;
+                                break;
+                            }
+                        }
+                    }
+                }
+                cmnd = cmnd->cmndSort;
+            }
+        }
+    }
+    return ret;
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/useitem", ccUseItemRequest__FP6ccCharP6ccCharii);
 // Returns the n-th separated string, or null when it is empty. The name is ours.
 inline char* ccStrSeparateOrNull(char* str, int n)
