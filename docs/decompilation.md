@@ -164,6 +164,11 @@ through that field; it does not model the rest of the reentrancy object.
 Retail `__unpack_f` flushes exponent-zero inputs to `CLASS_ZERO`, including
 nonzero subnormal fractions. Every nonzero exponent follows the normal-number
 path; the fraction gains seven guard bits and an implicit one at bit 30.
+`sdk/DIntr` has an unlinked C draft. Compiler-only `EIntr` matches all 24 bytes;
+`DIntr` still differs in loop scheduling, mask hoisting, and register allocation.
+The YAML keeps the retail assembly linked. The draft uses the status-mask order
+and loop alignment seen in [ps2sdk's kernel glue](https://github.com/ps2dev/ps2sdk/blob/master/ee/kernel/src/glue.c),
+with its notices retained and the license in `licenses/AFL-2.0.txt`.
 `fprintf` uses EE's single-float EABI `va_list`, a pointer into the saved GPR
 arguments. `ee_stdarg.h` restores the compiler builtins used by
 [GCC's MIPS variadic interface](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/ginclude/va-mips.h).
