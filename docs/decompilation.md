@@ -799,3 +799,12 @@ including nonfinite subtraction and the reduced-angle quadrant calls. Like
 `cos`, it matches EE GCC 2.96 with the pinned 2.9 assembler's helper-call delay
 slots. Both wrappers retain the scoped high-word macro and ordinary double
 arithmetic, without assembly fallbacks.
+
+`sdk/strchr.c` is an unlinked draft with no source progress credit. It
+broadcasts the requested unsigned byte, checks aligned 16-byte packed or
+8-byte scalar blocks for zero bytes and matches, then searches the candidate
+block byte by byte. Searching for zero returns the string terminator. The
+scalar TImode MMI interface adds a packed XOR primitive without vector-union
+spills. Both pinned compiler profiles differ in constant construction,
+register allocation, and packed-loop scheduling; the draft selects EE GCC 2.9
+but retains assembly ownership.
