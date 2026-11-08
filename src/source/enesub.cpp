@@ -1678,7 +1678,92 @@ void ccEnemyWeapon::interpolateCell()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", interpolateCell__13ccEnemyWeaponFv);
 #endif
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", makePacketCell__13ccEnemyWeaponFP10ccPrimVerti);
+// Packs a 32-bit colour into the RGBAQ register layout. The name is ours.
+inline u_long128 ccRgbaq(unsigned int col)
+{
+    cczQW q;
+    unsigned long lcol = col;
+
+    q.ul64[0] = (lcol & 0xFF) | ((lcol & 0xFF00) << 24);
+    q.ul64[1] = ((lcol & 0xFF0000) >> 16) | ((lcol & 0xFF000000) << 8);
+    return *(u_long128*)&q;
+}
+
+// Raises a colour's alpha by 10%, clamped. The name is ours.
+inline unsigned int ccAlphaUp(unsigned int col)
+{
+    int r;
+    int g;
+    int b;
+    int a;
+    float af;
+
+    r = col & 0xFF;
+    g = (col >> 8) & 0xFF;
+    b = (col >> 16) & 0xFF;
+    a = (col >> 24) & 0xFF;
+    af = a;
+    af *= 1.1f;
+    a = af;
+    if (a < 0) {
+        a = 0;
+    }
+    if (a > 255) {
+        a = 255;
+    }
+    return (a << 24) | (b << 16) | (g << 8) | r;
+}
+
+void ccEnemyWeapon::makePacketCell(ccPrimVert* lv0, int k)
+{
+    class S {
+    public:
+        cczQW v1;
+        cczQW v2;
+        cczQW c1;
+        cczQW c2;
+        float tp[4];
+    };
+    S* s;
+    ccPrimVert* lv1;
+    ccPrimVert* lv2;
+    unsigned int kick;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    lv2 = lv0 + 1;
+    if (lv0->calcFlag) {
+        sceVu0CopyVector(s->v1.fv, (float*)lv0->pos2);
+    }
+    else {
+        ccTransPosFW2LW(lv0->pos, lv0->pos);
+        sceVu0CopyVector(s->tp, lv0->pos);
+        sceVu0RotTransPers(s->v1.i32, ccLayer::active->view->world_screen, s->tp, 0);
+        sceVu0CopyVector((float*)lv0->pos2, s->v1.fv);
+        lv0->calcFlag = 1;
+    }
+    s->c1.ul128 = ccRgbaq(lv0->color);
+    if (lv2->calcFlag) {
+        sceVu0CopyVector(s->v2.fv, (float*)lv2->pos2);
+    }
+    else {
+        ccTransPosFW2LW(lv2->pos, lv2->pos);
+        sceVu0CopyVector(s->tp, lv2->pos);
+        sceVu0RotTransPers(s->v2.i32, ccLayer::active->view->world_screen, s->tp, 0);
+        sceVu0CopyVector((float*)lv2->pos2, s->v2.fv);
+        lv2->calcFlag = 1;
+    }
+    s->c2.ul128 = ccRgbaq(lv2->color);
+    if (type & 4) {
+        packet.makePacket(s->v1, s->c1, s->v2, s->c2, k);
+    }
+    if (type & 8) {
+        s->c1.ul128 = ccRgbaq(ccAlphaUp(lv0->color));
+        s->c2.ul128 = ccRgbaq(ccAlphaUp(lv2->color));
+        packetL.makePacket(s->v1, s->c1, s->v2, s->c2, k);
+    }
+    ccSys->spadAdrs = (unsigned int)s;
+}
+
 // Builds the weapon's world matrix from its object and dummy. The name is ours.
 inline void ccEnemyWeapon::getMatrix(float (*mat)[4])
 {
