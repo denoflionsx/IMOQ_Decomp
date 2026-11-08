@@ -25,7 +25,41 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyviaCore", lit1150_6ABE58);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyviaCore", lit1151_6ABE60);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", InitData__9kyviaCoreFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", ResetData__9kyviaCoreFv);
+void kyviaCore::ResetData()
+{
+    int no;
+
+    StFlg = 1;
+    Alpha = 0.0f;
+    endFlg = 1;
+    NO = 0;
+    time = 0.0f;
+    timeCount = 0.005f;
+    timeFlg = 1.0f;
+    timeMode = 1;
+    kAtkFlg = 0;
+    kDmgFlg = 0;
+    CoreState = 0;
+    GomoraMeter = 0;
+    GomoraLock = 0;
+    Myattribute = 0;
+    SetCoreBaseParam(KyviaLV, Myattribute);
+    DmgCount = maxHP;
+    ImgFlg = 0;
+    AFcou = 0;
+    AtkMeter = 30;
+    ThinkLock = 0;
+    FadeFlg = 1;
+    kDmgFlg = 0;
+    for (no = 0; no < 5; no++) {
+        GomoraFlg[no] = 0;
+    }
+    ZERO_VECTOR(SpVec1);
+    ZERO_VECTOR(SpVec2);
+    ZERO_VECTOR(SpVec3);
+    ZERO_VECTOR(SpVec4);
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", CoreInit__9kyviaCoreFs);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", SetCoreBaseParam__9kyviaCoreFii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", __ct__9kyviaCoreFv);
@@ -248,7 +282,29 @@ void kyviaCore::ActionDecision()
 }
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", SwitchActionPattern__9kyviaCoreFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", MoveSpline__9kyviaCoreFPfPfPfPf);
+// Places the core on the Catmull-Rom spline through the four points at parameter time.
+void kyviaCore::MoveSpline(float* point1, float* point2, float* point3, float* point4)
+{
+    float bVec[4];
+    float T2;
+    float T3;
+    float mat[4][4];
+
+    T2 = time * time;
+    T3 = T2 * time;
+    sceVu0UnitMatrix(mat);
+    bVec[0] = -0.5f * T3 + T2 - 0.5f * time;
+    bVec[1] = 1.0f + (1.5f * T3 + -2.5f * T2);
+    bVec[2] = 0.5f * time + (-1.5f * T3 + 2.0f * T2);
+    bVec[3] = 0.5f * T3 - 0.5f * T2;
+    sceVu0CopyVector(mat[0], point1);
+    sceVu0CopyVector(mat[1], point2);
+    sceVu0CopyVector(mat[2], point3);
+    sceVu0CopyVector(mat[3], point4);
+    sceVu0ApplyMatrix(pos, mat, bVec);
+    pos[3] = 1.0f;
+}
+
 void kyviaCore::SetEnterPos(float* Setpos)
 {
     sceVu0CopyVector(DiscPos, Setpos);
