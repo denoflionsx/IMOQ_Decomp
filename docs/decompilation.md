@@ -233,9 +233,9 @@ callback type returns `int`; the [IPU entry points return `void`](https://github
 option. Without debug information the assembler fills additional delay slots.
 The low-word mask remains explicit before the unsigned conversion, as in retail.
 
-`modff` uses the GCC 2.96 assembler's R4000 scheduling, selected through
-`GCC_AS_CPUS`. This preserves the FPU transfer delays and their effect on local
-branch alignment; R5900 scheduling omits those delays.
+`modff` and `__kernel_sinf` use the GCC 2.96 assembler's R4000 scheduling,
+selected through `GCC_AS_CPUS`. This preserves the FPU transfer delays and their
+effect on local branch alignment; R5900 scheduling omits those delays.
 
 `sdk/supplement_crt0.c` is an unlinked GCC 2.9 draft. The layout retains the
 retail assembly and its semaphore state; objdiff gives this draft no source
