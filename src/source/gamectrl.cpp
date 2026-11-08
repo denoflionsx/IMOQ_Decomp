@@ -3,6 +3,7 @@
 #include "source/common.h"
 #include "source/gamectrl.h"
 #include "source/uprollstr.h"
+#include "system/system.h"
 #include "system/syslayer.h"
 #include "system/sysview.h"
 
@@ -38,6 +39,7 @@ extern ccFlyFont flyFontCtrl[16];
 extern char ffMissStr[5];
 
 static int Int2StrFF(char* str, int r, int k);
+int ccCalcTagPos(float (&pos)[4], int (&hv)[4], float* ofs);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccThGameCtrl__FP6ccTscb);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccSortCmnd__FP6ccChar);
@@ -121,10 +123,76 @@ unsigned char ccCheckTarget(ccChar* cmnd)
     return 0;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccCheckTargetTypeId__Fii);
+// Finds a listed character matching the type mask and id.
+ccChar* ccCheckTargetTypeId(int type, int id)
+{
+    ccChar* cmnd;
+
+    if (type & 7) {
+        for (cmnd = cmndPcRoot; cmnd; cmnd = cmnd->cmndLink) {
+            ccCharBaseParam* base = cmnd->base;
+
+            if ((type & base->type) && base->id == id) {
+                return cmnd;
+            }
+        }
+    }
+    if (type & 0xE0) {
+        for (cmnd = cmndEneRoot; cmnd; cmnd = cmnd->cmndLink) {
+            ccCharBaseParam* base = cmnd->base;
+
+            if ((type & base->type) && base->id == id) {
+                return cmnd;
+            }
+        }
+    }
+    if (type & ~0xE7) {
+        for (cmnd = cmndObjRoot; cmnd; cmnd = cmnd->cmndLink) {
+            ccCharBaseParam* base = cmnd->base;
+
+            if ((type & base->type) && base->id == id) {
+                return cmnd;
+            }
+        }
+    }
+    return 0;
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccSearchNearPerson__FP6ccChariif);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccCheckInAreaCmnd__FP6ccChariif);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccCalcTagPosChar__FP6ccCharRA4_iPfi);
+// Returns 1 when the tag is on screen; with fl set, 2 when it is outside the inner margin.
+int ccCalcTagPosChar(ccChar* cmnd, int (&hv)[4], float* ofs, int fl)
+{
+    class S {
+    public:
+        float pos[4];
+        int hv[4];
+    };
+    S* s;
+    int ret;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    ret = 0;
+    sceVu0CopyVector(s->pos, cmnd->pos);
+    if (ccCalcTagPos(s->pos, s->hv, ofs)) {
+        hv[0] = s->hv[0];
+        hv[1] = s->hv[1];
+        if (!fl) {
+            if (s->hv[0] > -128 && s->hv[0] < 640 && s->hv[1] > -32 && s->hv[1] < 480) {
+                ret = 1;
+            }
+        }
+        else if (s->hv[0] > -20 && s->hv[0] < 532 && s->hv[1] > -16 && s->hv[1] < 464) {
+            ret = 1;
+        }
+        else {
+            ret = 2;
+        }
+    }
+    ccSys->spadAdrs = (unsigned int)s;
+    return ret;
+}
+
 // Projects pos + ofs to screen coordinates for a name tag; returns whether it is in front of the camera.
 int ccCalcTagPos(float (&pos)[4], int (&hv)[4], float* ofs)
 {
