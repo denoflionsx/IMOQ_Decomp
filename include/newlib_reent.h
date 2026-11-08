@@ -2,7 +2,9 @@
 #define NEWLIB_REENT_H
 
 #define __SWR 0x0008
+#define __SAPP 0x0100
 #define __SSTR 0x0200
+#define __SOFF 0x1000
 
 struct __sFILE;
 struct _Bigint;

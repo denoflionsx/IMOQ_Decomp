@@ -300,6 +300,10 @@ constants without changing the compiler or its generated instructions. They are
 function-local constants; file-scope statics add unused rodata that retail does
 not own.
 
+The stream callbacks in `__sread` narrow `_read_r` and `_write_r` results to
+32-bit `int`. `__sseek` retains the 64-bit `_lseek_r` result while caching only
+its low 32 bits in `__sFILE._offset`; the `__SOFF` flag tracks cache validity.
+
 ## Native startup assembly
 
 `source/crt0` is a handwritten bootstrap, maintained as `src/source/crt0.s` with
