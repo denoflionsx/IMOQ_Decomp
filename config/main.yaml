@@ -134,7 +134,7 @@ segments:
   - [0x259b0, asm, sdk/__kernel_sin]
   - [0x25be8, asm, sdk/__kernel_cosf]
   - [0x25d58, asm, sdk/__kernel_rem_pio2f]
-  - [0x26600, asm, sdk/__kernel_sinf]
+  - [0x26600, c, sdk/__kernel_sinf]
   - [0x26728, asm, sdk/__kernel_tanf]
   - [0x269d0, asm, sdk/atan]
   - [0x26e98, c, sdk/copysign]
