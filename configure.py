@@ -69,11 +69,13 @@ GCC_FLAGS = {
     'sdk/sceGifPkTerminate': '-O2 -G0',
     'sdk/_kill_r': '-O2 -G0',
     'sdk/sceGsSwapDBuff': '-O2 -G0',
+    'sdk/sceGifPkRef': '-O2 -G0',
 }
 GCC_VERSIONS = {
     'sdk/_defStopDMA': '2.9', 'sdk/sceGsResetPath': '2.9',
     'sdk/sceGifPkCnt': '2.9', 'sdk/sceGifPkEnd': '2.9', 'sdk/sceGifPkTerminate': '2.9',
     'sdk/sceGsSwapDBuff': '2.9',
+    'sdk/sceGifPkRef': '2.9',
 }
 GCC_AS_VERSIONS = {'sdk/__fixsfdi': '2.9', 'sdk/sceGsResetPath': '2.96'}
 FILE_FLAGS = {
