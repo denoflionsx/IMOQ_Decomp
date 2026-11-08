@@ -5,6 +5,8 @@
 #include "source/boss.h"
 #include "source/bosscam.h"
 #include "source/calc.h"
+#include "source/player.h"
+#include "source/camera.h"
 #include "source/gamectrl.h"
 #include "system/libcc3d.h"
 #include "system/libccs2.h"
@@ -268,7 +270,35 @@ int ccBoss08_b::IsValidArea(float* _posP)
     return 0;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnMagicCamera__10ccBoss08_bFPfPfPfi);
+// Places the camera at offset from vp, rotated by d. id 3 uses the event camera and 2 the boss
+// camera's free mode.
+void ccBoss08_b::OnMagicCamera(float* vp, float* d, float* offset, int id)
+{
+    sceVu0FMATRIX mat;
+    sceVu0FVECTOR cp;
+    sceVu0FVECTOR op;
+    sceVu0FVECTOR vpP;
+    sceVu0FVECTOR cpP;
+
+    sceVu0UnitMatrix(mat);
+    sceVu0RotMatrixX(mat, mat, d[0]);
+    sceVu0RotMatrixY(mat, mat, d[1]);
+    sceVu0RotMatrixZ(mat, mat, d[2]);
+    sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+    sceVu0ApplyMatrix(op, mat, offset);
+    ccTransPosW2P(vpP, vp);
+    sceVu0AddVector(cpP, op, vpP);
+    ccTransPosP2W(cp, cpP);
+    if (id == 3) {
+        changeCamera(3);
+        cameraSetPos(cp, 3);
+        cameraSetView(vp, 3);
+    }
+    else if (bossCam && id == 2) {
+        bossCam->SetMode(5, 0.0f, 0, 0);
+        bossCam->SetFreeCamPosView(cp, vp);
+    }
+}
 
 void ccBoss08_b::OnThinkNeutral()
 {
