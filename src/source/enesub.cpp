@@ -3,6 +3,8 @@
 #include "libvu0.h"
 #include "math.h"
 #include "stdlib.h"
+#include "source/calc.h"
+#include "source/effect.h"
 #include "source/enemy.h"
 #include "source/enesub.h"
 #include "source/player.h"
@@ -154,6 +156,7 @@ public:
     /* 0x40 */ ccEnemyBrParam* bparam;
     /* 0x44 */ ccEnemyBrPart* next;
 
+    void init(float (*lmat)[4], ccEnemyBrParam* pa);
     void move();
     void anim();
 
@@ -485,7 +488,37 @@ void ccEnemyEffDust(float* lpos, int num, float scale)
     ccEnemyEffDust(lpos, num, scale, 30, 0x6D);
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ccEnemyEffDust__FPfifii);
+void ccEnemyEffDust(float* lpos, int num, float scale, int life, int ptcl)
+{
+    class S {
+    public:
+        float pos[4];
+        float vec[4];
+        float mat[4][4];
+    };
+    S* s;
+    int i;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    for (i = 0; i < num; i++) {
+        sceVu0UnitMatrix(s->mat);
+        sceVu0RotMatrixZ(s->mat, s->mat, ccRandF(3.1415927f));
+        ZERO_VECTOR(s->pos);
+        s->pos[0] = 10.0f * scale;
+        sceVu0ApplyMatrix(s->pos, s->mat, s->pos);
+        s->pos[0] += lpos[0];
+        s->pos[1] += lpos[1];
+        s->pos[2] += lpos[2];
+        s->pos[3] = 1.0f;
+        ZERO_VECTOR(s->vec);
+        s->vec[0] = scale / 2.0f;
+        sceVu0ApplyMatrix(s->vec, s->mat, s->vec);
+        s->vec[2] += scale / 4.0f;
+        effSmoke(s->pos, s->vec, scale, life, ptcl, 0x200, 0x20);
+    }
+    ccSys->spadAdrs = (unsigned int)s;
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ccEnemyEffDustRing__FPfffiii);
 void ccEnemyEffDustRing(ccChar* chr, float* opos, float scale, float radius, int div, int life, int ptcl)
 {
@@ -631,8 +664,91 @@ void ccSetMat2Rot(float (*mat)[4], float* rot)
 }
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", mov2rot__FPfPfPf);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", init__13ccEnemyBrPartFPA4_fP14ccEnemyBrParam);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", anim__13ccEnemyBrPartFv);
+// Turns a breath frame to face along the mouth's axis. The name is ours.
+inline void ccSetBreathAxis(float (*lmat)[4], int axis)
+{
+    float tpos[4];
+    float rot[4];
+    float mat[4][4];
+
+    sceVu0CopyVector(tpos, lmat[3]);
+    switch (axis) {
+    case 0:
+        rot[0] = 1.5707964f;
+        rot[1] = 1.5707964f;
+        rot[2] = 0.0f;
+        rot[3] = 1.0f;
+        sceVu0UnitMatrix(mat);
+        sceVu0RotMatrix(mat, mat, rot);
+        sceVu0MulMatrix(lmat, lmat, mat);
+        break;
+    case 1:
+        break;
+    }
+    lmat[3][2] = 0.0f;
+    lmat[3][1] = 0.0f;
+    lmat[3][0] = 0.0f;
+}
+
+void ccEnemyBrPart::init(float (*lmat)[4], ccEnemyBrParam* pa)
+{
+    float lpos[4];
+
+    status = 1;
+    actNum = 1;
+    actCnt = 0;
+    landFlag = 0;
+    wallFlag = 0;
+    effAnmPat = 0;
+    bparam = pa;
+    life = pa->life;
+    velocity[0] = pa->param0[0];
+    velocity[1] = pa->param0[1];
+    velocity[2] = pa->param0[2];
+    velocity[3] = 0.0f;
+    eff->scaleX = eff->scaleY = pa->param0[3];
+    transparency = 0.0f;
+    eff->transparency = transparency;
+    eff->rotate = 0.0f;
+    ZERO_VECTOR(lpos);
+    sceVu0CopyVector(lpos, lmat[3]);
+    sceVu0CopyVector(eff->pos, lpos);
+    ccSetBreathAxis(lmat, binfo->axis);
+    ccSetMat2Rot(lmat, mdirc);
+}
+
+void ccEnemyBrPart::anim()
+{
+    switch (actNum) {
+    case 1:
+        effAnmPat++;
+        effAnmPat++;
+        effAnmPat++;
+        effAnmPat++;
+        if (effAnmPat > 15) {
+            effAnmPat = 0;
+        }
+        eff->scaleX += bparam->param1[3];
+        eff->scaleY += bparam->param1[3];
+        ccSetDist(&transparency, 1.0f, 0.36f);
+        eff->transparency = transparency;
+        break;
+    case 2:
+        effAnmPat++;
+        if (effAnmPat > 31) {
+            effAnmPat = 31;
+        }
+        eff->scaleX += bparam->param2[3];
+        eff->scaleY += bparam->param2[3];
+        ccSetDist(&transparency, -0.5f, 0.02f);
+        if (transparency < 0.01f) {
+            transparency = 0.0f;
+        }
+        eff->transparency = transparency;
+        break;
+    }
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", move__13ccEnemyBrPartFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", explode__13ccEnemyBrPartFv);
 ccEnemyBreath::ccEnemyBreath()
