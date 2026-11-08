@@ -633,7 +633,6 @@ void MailList_control::WriteMail(int pos, ccMailData* mail)
     }
 }
 
-#ifdef NON_MATCHING
 void MailList_control::WriteTitle(int breakRemit)
 {
     int counter = 0;
@@ -666,17 +665,17 @@ void MailList_control::WriteTitle(int breakRemit)
             if (mailNO == counter + breakRemit) {
                 strcat(colortitle, mail->title);
                 kanji[n].SetPos(139.0f, counter * 17 + 48);
-                kanji[n].Disp(colortitle, -1, 1.0f, 1.0f);
+                kanji[n].Disp(colortitle);
                 strcat(colorfrom, mail->from);
                 (kanji + n)[1].SetPos(20.0f, counter * 17 + 48);
-                (kanji + n)[1].Disp(colorfrom, -1, 1.0f, 1.0f);
+                (kanji + n)[1].Disp(colorfrom);
                 csr = counter;
             }
             else {
                 kanji[n].SetPos(139.0f, counter * 17 + 48);
-                kanji[n].Disp(mail->title, -1, 1.0f, 1.0f);
+                kanji[n].Disp(mail->title);
                 (kanji + n)[1].SetPos(20.0f, counter * 17 + 48);
-                (kanji + n)[1].Disp(mail->from, -1, 1.0f, 1.0f);
+                (kanji + n)[1].Disp(mail->from);
             }
             if (mail->mailFlg == 0) {
                 mask->SetTexPos(0, 13, 1);
@@ -712,17 +711,14 @@ void MailList_control::WriteTitle(int breakRemit)
             sprintf(STR, "%s%s%s", ccKanjiStrSeparate(STR_MAIL, 0), NUM, ccKanjiStrSeparate(STR_MAIL, 3));
         }
         MailnumKanji->SetPos(20.0f, 3.0f);
-        MailnumKanji->Disp(STR, -1, 1.0f, 1.0f);
+        MailnumKanji->Disp(STR);
     }
     else {
         MailnumKanji->SetPos(20.0f, 3.0f);
-        MailnumKanji->Disp(ccKanjiStrSeparate(STR_MAIL, 2), -1, 1.0f, 1.0f);
+        MailnumKanji->Disp(ccKanjiStrSeparate(STR_MAIL, 2));
     }
     TimeAlphaCurDraw(0, csr * 17 + 53, 0, 0);
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/mailer", WriteTitle__16MailList_controlFi);
-#endif
 
 void MailList_control::PreviewMail(ccMailData* mail)
 {
@@ -1524,11 +1520,3 @@ int MailList_control::FlgCheck(ccMailData* flgmail)
     }
     return flgmail->reFlg;
 }
-
-
-#ifndef NON_MATCHING
-INCLUDE_RODATA("asm/desktop/nonmatchings/source/mailer", lit2227_46A140);
-INCLUDE_RODATA("asm/desktop/nonmatchings/source/mailer", lit2228_46A170);
-INCLUDE_RODATA("asm/desktop/nonmatchings/source/mailer", lit2252_46A188);
-INCLUDE_RODATA("asm/desktop/nonmatchings/source/mailer", lit2253_46A1A0);
-#endif
