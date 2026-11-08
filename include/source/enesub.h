@@ -1,13 +1,24 @@
 #ifndef ENESUB_H
 #define ENESUB_H
 
+#include "eetypes.h"
 #include "libvu0.h"
 
 class ccChar;
 class ccOmniLight;
 class ccPrimPart;
 class ccPrimRadInfo;
-class cczQW;
+class cczQW {
+public:
+    union {
+        /* 0x00 */ u_long128 ul128;
+        /* 0x00 */ unsigned long ul64[2];
+        /* 0x00 */ unsigned int ui32[4];
+        /* 0x00 */ int i32[4];
+        /* 0x00 */ float fv[4];
+    };
+}; /* size 0x10 */
+typedef char check_size_cczQW[sizeof(cczQW) == 0x10 ? 1 : -1];
 
 class ccPrimPacket {
 public:
@@ -28,6 +39,8 @@ public:
     ~ccPrimPacket()
     {
     }
+    void makePacket(cczQW v1, cczQW c1, cczQW v2, cczQW c2, int k);
+    void sendPacket(int sw);
 }; /* size 0x14 */
 typedef char check_size_ccPrimPacket[sizeof(ccPrimPacket) == 0x14 ? 1 : -1];
 
