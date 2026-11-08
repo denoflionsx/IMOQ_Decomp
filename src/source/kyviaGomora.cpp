@@ -2,6 +2,8 @@
 #include "source/kyviaGomora.h"
 #include "source/calc.h"
 #include "stdlib.h"
+#include "system/libccs2.h"
+#include "system/libccs.h"
 #include "source/player.h"
 #include "math.h"
 
@@ -51,10 +53,6 @@ static char* kyviaGomoraAnmTbl[15] = {
     "ANM_ex0gnut0", "ANM_ex0gdmg0", "ANM_ex0gdmg0", "ANM_ex0gatc0", "ANM_ex0gmag0", 0, 0, 0, 0, 0, 0, "ANM_ex0gnut0", 0, 0, "ANM_ex0gmag0",
 };
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyviaGomora", lit1141_6ABEE8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyviaGomora", lit1142_6ABEF0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyviaGomora", lit1143_6ABEF8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyviaGomora", lit1144_6ABF00);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", InitData__11kyviaGomoraFv);
 void kyviaGomora::ResetData()
@@ -104,7 +102,46 @@ void kyviaGomora::KyviaExModeOn_G()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", GomoraInit__11kyviaGomoraFi);
+void kyviaGomora::GomoraInit(int kLv)
+{
+    switch (kLv) {
+    case 1:
+        actAnmTbl = kyviaGomoraAnmTbl;
+        ccsc = ccStream::GetCCSAdrs("x01");
+        MasterList = AllGomoraList_1[0];
+        KyviaLV = kLv;
+        break;
+    case 2:
+        actAnmTbl = kyviaGomoraAnmTbl;
+        ccsc = ccStream::GetCCSAdrs("x02");
+        MasterList = AllGomoraList_2[0];
+        KyviaLV = kLv;
+        break;
+    case 3:
+        actAnmTbl = kyviaGomoraAnmTbl;
+        ccsc = ccStream::GetCCSAdrs("x03");
+        MasterList = AllGomoraList_1[0];
+        KyviaLV = kLv;
+        break;
+    case 4:
+        actAnmTbl = kyviaGomoraAnmTbl;
+        ccsc = ccStream::GetCCSAdrs("x04");
+        MasterList = AllGomoraList_4[0];
+        KyviaLV = kLv;
+        break;
+    }
+    ZERO_VECTOR(pos);
+    ZERO_VECTOR(dirc);
+    dirc[0] = 1.5707964f;
+    clump = 0;
+    anm = new ccAnm;
+    anm->SetAnm(ccsc, "ANM_ex0gnut0", 0);
+    ChangeAction(0, 0, 4);
+    anmw = new ccAnm;
+    anmw->SetAnm(ccscEff, "ANM_xx11wave", 0);
+    bossCamSW = 0;
+}
+
 // Returns this slave's entry in the current move list.
 int kyviaGomora::GetAttribute()
 {
@@ -356,7 +393,51 @@ void kyviaGomora::MoveGomora()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", FadeGomora__11kyviaGomoraFv);
+// Fades the slave in (states 1 and 5) or out (state 6, or while dying).
+void kyviaGomora::FadeGomora()
+{
+    if (!timeFlg) {
+        switch (state) {
+        case 1:
+            Alpha += 0.05f;
+            if (Alpha >= 1.0f) {
+                Alpha = 1.0f;
+            }
+            break;
+        case 5:
+            Alpha += 0.05f;
+            if (Alpha > 1.0f) {
+                if (!tmpstate) {
+                    timeFlg = 1;
+                    state = 0;
+                    FadeFlg = 1;
+                    EntryCmndTarget();
+                }
+                else {
+                    state = tmpstate;
+                    FadeFlg = 1;
+                }
+                Alpha = 1.0f;
+            }
+            break;
+        case 6:
+            Alpha -= 0.05f;
+            if (Alpha < 0.0f) {
+                Alpha = 0.0f;
+                state = 4;
+                FadeFlg = 1;
+            }
+            break;
+        }
+    }
+    else if (actNum == 14) {
+        Alpha -= 0.05f;
+        if (Alpha < 0.0f) {
+            Alpha = 0.0f;
+        }
+    }
+}
+
 void kyviaGomora::SwitchActionPattern()
 {
     if (!state) {
