@@ -7,6 +7,8 @@
 #include "source/player.h"
 #include "source/uprollstr.h"
 #include "system/system.h"
+#include "system/font.h"
+#include "system/sprite.h"
 #include "system/syslayer.h"
 #include "system/sysview.h"
 
@@ -452,7 +454,73 @@ void ccEntryFlyFontNum(int col, int num, float* pos, float x, float y, int xofs)
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccCtrlFlyFont__Fi);
+// Scales a sprite and its center separately in x and y. The name is ours.
+inline void ScaleOf(ccSprite* sp, float x, float y)
+{
+    sp->sx *= x;
+    sp->sy *= y;
+    sp->cx *= x;
+    sp->cy *= y;
+}
+
+// Draws the floating damage numbers; t pauses their countdown.
+void ccCtrlFlyFont(int t)
+{
+    class S {
+    public:
+        int hv[4];
+    };
+    S* s;
+    ccFlyFont* ff;
+    int i;
+    int sn;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    for (ff = flyFontCtrl, i = 0; i < 16; i++, ff++) {
+        if (!ff->cnt) {
+            continue;
+        }
+        if (!t) {
+            ff->cnt--;
+        }
+        if (!ccCalcTagPos(ff->pos, s->hv, FZeroVector)) {
+            continue;
+        }
+        s->hv[0] += ff->xofs;
+        s->hv[1] += -(40 - ff->cnt) * 3 / 2;
+        if (s->hv[0] > -64 && s->hv[0] < 576) {
+            font->SetType(2);
+            ScaleOf(font, ff->sx, ff->sy);
+            font->SetColor(ff->color);
+            font->SetPos(s->hv[0], s->hv[1]);
+            if (ff->cnt < 20) {
+                font->SetAlpha(ff->cnt * 128 / 20);
+            }
+            else {
+                font->SetAlpha(0x80);
+            }
+            font->ctrl |= 0x10;
+            if (!ff->str[0]) {
+                sn = 4;
+                if (ff->num < 10) {
+                    sn = 1;
+                }
+                else if (ff->num < 100) {
+                    sn = 2;
+                }
+                else if (ff->num < 1000) {
+                    sn = 3;
+                }
+                font->MakeSignedNum(sn, ff->num);
+            }
+            else {
+                font->MakePacketStr((char*)ff->str, 0);
+            }
+        }
+    }
+    ccSys->spadAdrs = (unsigned int)s;
+}
+
 // Writes r as fly-font digit glyphs, k digits wide; returns the length.
 static int Int2StrFF(char* str, int r, int k)
 {
