@@ -1900,9 +1900,8 @@ void ccEnemy::actEscape()
     actEscape(escType, escReduce);
 }
 
-#ifdef NON_MATCHING
-// Arguments are scheduled differently at the escType 0 and 2 actMove calls.
 // Flees from the target; escType picks how the move and turn are damped.
+// The explicit this-> on actEscapeX sets MWCC's float-argument order for the escType 0 actMove.
 void ccEnemy::actEscape(int escType, float escReduce)
 {
     float crisisDirc;
@@ -1915,7 +1914,7 @@ void ccEnemy::actEscape(int escType, float escReduce)
         crisisRate = 0.8f;
     }
     if (!raceId) {
-        actEscapeX();
+        this->actEscapeX();
         return;
     }
     if (mycon->hold) {
@@ -1951,15 +1950,12 @@ void ccEnemy::actEscape(int escType, float escReduce)
         actMove(crisisDirc, crisisRate / 5.0f * escReduce, targetDirc, 0.05f * escReduce, crisisSpeed, crisisRate / 10.0f * escReduce, escReduce);
         break;
     case 2:
-        actMove(dirc[2], 0.05f * escReduce, crisisDirc, 0.05f * escReduce, crisisSpeed, crisisRate / 10.0f * escReduce, escReduce);
+        actSlide(crisisDirc, 0.05f * escReduce, crisisSpeed, crisisRate / 10.0f * escReduce, escReduce);
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", actEscape__7ccEnemyFif);
-#endif
 // Escape for race 0: flee faster and wider as crisisRate rises.
-// The explicit this-> on member calls sets MWCC's float-argument order for actMove.
+// The explicit this-> spellings set MWCC's float-argument order for actFollow and actMove.
 void ccEnemy::actEscapeX()
 {
     float crisisDirc;
@@ -1969,10 +1965,10 @@ void ccEnemy::actEscapeX()
     float escapeParam;
     float lp;
 
-    if (actCnt > 60) {
+    if (this->actCnt > 60) {
         if (this->selectAttack()) {
-            this->setAct(6);
-            this->actFollow(targetDirc, 0.3f, 0.0f, 0.3f, 0.0f);
+            setAct(6);
+            actFollow(targetDirc, 0.3f, 0.0f, 0.3f, 0.0f);
         }
         else {
             this->setAct(5);
@@ -1990,7 +1986,7 @@ void ccEnemy::actEscapeX()
             lp *= -1.0f;
         }
     }
-    else if (crisisRate < 0.8f) {
+    else if (this->crisisRate < 0.8f) {
         lp = 1.2566371f * crisisRate;
         if (!((eneRand >> 1) & 1)) {
             lp *= -1.0f;
@@ -2000,6 +1996,6 @@ void ccEnemy::actEscapeX()
         lp = 0.0f;
     }
     crisisDirc = ccPiLimit(crisisDirc + lp);
-    this->actMove(crisisDirc, 0.2f, crisisDirc, 0.5f, crisisSpeed, crisisRate, 2.0f);
+    actMove(crisisDirc, 0.2f, crisisDirc, 0.5f, crisisSpeed, crisisRate, 2.0f);
 }
 
