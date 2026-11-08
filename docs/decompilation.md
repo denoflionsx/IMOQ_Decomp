@@ -292,6 +292,14 @@ input operation, and final guard-bit rounding. R4000 assembler scheduling
 preserves the initial FPU transfer delay. Normalization scheduling and a constant
 addition's `addu`/`daddu` expansion still differ from retail with EE GCC 2.96.
 
+`scalbnf` spells the nearest single-precision values of `1e30` and `1e-30`
+as exact hexadecimal float literals. EE GCC 2.96 parses the decimal spellings
+one ULP toward zero, even without an `f` suffix; both pinned assemblers preserve
+that already-rounded compiler value. Hexadecimal literals preserve the retail
+constants without changing the compiler or its generated instructions. They are
+function-local constants; file-scope statics add unused rodata that retail does
+not own.
+
 ## Native startup assembly
 
 `source/crt0` is a handwritten bootstrap, maintained as `src/source/crt0.s` with
