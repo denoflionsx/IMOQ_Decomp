@@ -192,7 +192,7 @@ segments:
   - [0x2a9e8, asm, sdk/dptoul]
   - [0x2aa88, asm, sdk/CB_DelayTh]
   - [0x2bda0, asm, sdk/sceCdRead]
-  - [0x2bf80, asm, sdk/sceCdGetError]
+  - [0x2bf80, c, sdk/sceCdGetError]
   - [0x2c018, asm, sdk/sceCdStatus]
   - [0x2c0d0, asm, sdk/sceCdStInit]
   - [0x2c5b0, asm, sdk/_send_to_iop]
