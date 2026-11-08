@@ -278,6 +278,14 @@ EE GCC 2.96 register allocation and `memset` argument preparation. The chunk
 fields and macro follow Doug Lea's public-domain malloc 2.6.4 in
 [newlib 1.9](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/stdlib/mallocr.c).
 
+`sdk/memcpy.c` is an unlinked draft with no source progress credit. It recovers
+the aligned 32-byte quadword-pair loop, 8-byte remainder loop, and byte tail.
+The signed local length follows the
+[newlib 1.9 implementation](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/string/memcpy.c).
+EE GCC 2.96 supports the quadword assignments, but saved destination allocation,
+loop scheduling, and byte-tail register reuse still differ from retail. GCC 2.9
+also differs, including additional induction pointers in its wide-copy loop.
+
 ## Native startup assembly
 
 `source/crt0` is a handwritten bootstrap, maintained as `src/source/crt0.s` with
