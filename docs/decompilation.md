@@ -128,6 +128,8 @@ The frontend requires its input before `-o`. Partial units continue to use MWCC
 and unmodified mwccgap.
 `abort` disables sibling-call optimization to retain the non-returning `_exit`
 call and live stack frame shown in retail.
+`fabsf` uses generic MIPS III scheduling (`-mcpu=r4000`) to retain the retail
+ordering of its sign-mask construction and word load.
 Comparison copies normalize GCC's ELF ABI flags; link copies omit `.mdebug` and
 `.mdebug.eabi64`, which MWLD cannot place. Compiler-only raw objects stay untouched.
 The historical EE assembler expands `move` to `daddu`; current binutils use `or`.
