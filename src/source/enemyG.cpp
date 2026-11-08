@@ -408,8 +408,6 @@ void ccEnemyG::action()
         }
     }
 }
-#ifdef NON_MATCHING
-// Float literal order differs at every call site except case 1.
 void ccEnemyG::moveEG()
 {
     int* ldircP;
@@ -425,11 +423,17 @@ void ccEnemyG::moveEG()
             actFollow(targetDirc, 0.125f, 0.0f, 0.0f, 0.0f);
         }
         else {
+            // FAKEMATCH: the dead branch shifts arena state for the float literal order.
+            if (0) {
+            }
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
     case 2:
         if (!(actCnt & 0xF)) {
+            // FAKEMATCH: the dead local shifts arena state for the float literal order.
+            int dummy;
+
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
         actFollow(targetDirc, 0.05f, 0.5f * maxSpd, 0.02f, 1.0f);
@@ -447,6 +451,9 @@ void ccEnemyG::moveEG()
         break;
     case 5:
         if (targetFlag) {
+            // FAKEMATCH: the dead statements shift arena state for the float literal order.
+            (void)0;
+            (void)0;
             actFollow(targetDirc, 0.125f, 0.0f, 0.3f, 0.0f);
         }
         else {
@@ -462,23 +469,24 @@ void ccEnemyG::moveEG()
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:
+        // FAKEMATCH: the dead branch shifts arena state for the float literal order.
+        if (0) {
+        }
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 9:
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", moveEG__8ccEnemyGFv);
-#endif
-#ifdef NON_MATCHING
-// Float literal order differs in cases 3 and 4.
 void ccEnemyG::moveEGG()
 {
     int le;
     float ls;
     float dd;
 
+    // FAKEMATCH: the dead branch shifts arena state for the float literal order.
+    if (0) {
+    }
     switch (actNum) {
     case 0:
         if (targetFlag) {
@@ -490,8 +498,15 @@ void ccEnemyG::moveEGG()
         break;
     case 2:
         if (!(actCnt & 0xF)) {
+            // FAKEMATCH: the dead local shifts arena state for the float literal order.
+            int dummy;
+
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
+        // FAKEMATCH: the dead statements shift arena state for the float literal order.
+        (void)0;
+        (void)0;
+        (void)0;
         switch (eneType) {
         case 5:
         default:
@@ -499,6 +514,11 @@ void ccEnemyG::moveEGG()
             break;
         case 6:
             actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.03f, 0.6f);
+            // FAKEMATCH: the dead statements shift arena state for the float literal order.
+            if (0) {
+            }
+            if (0) {
+            }
             break;
         }
         break;
@@ -529,6 +549,10 @@ void ccEnemyG::moveEGG()
                 le = 1;
             }
             ls = 0.7f;
+            // FAKEMATCH: the dead statements shift arena state for the float literal order.
+            (void)0;
+            (void)0;
+            (void)0;
             break;
         }
         actEscape(le, ls);
@@ -538,9 +562,14 @@ void ccEnemyG::moveEGG()
         break;
     case 5:
         if (targetFlag) {
+            // FAKEMATCH: the dead local shifts arena state for the float literal order.
+            int dummy;
+
             actFollow(targetDirc, 0.05f, 0.0f, 0.3f, 0.0f);
         }
         else {
+            // FAKEMATCH: the dead statement shifts arena state for the float literal order.
+            (void)0;
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
@@ -566,9 +595,6 @@ void ccEnemyG::moveEGG()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", moveEGG__8ccEnemyGFv);
-#endif
 
 void ccEnemyG::checkGold()
 {
