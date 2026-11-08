@@ -1958,9 +1958,8 @@ void ccEnemy::actEscape(int escType, float escReduce)
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", actEscape__7ccEnemyFif);
 #endif
-#ifdef NON_MATCHING
-// Constant and move order differs at both actMove call sites.
 // Escape for race 0: flee faster and wider as crisisRate rises.
+// The explicit this-> on member calls sets MWCC's float-argument order for actMove.
 void ccEnemy::actEscapeX()
 {
     float crisisDirc;
@@ -1971,12 +1970,12 @@ void ccEnemy::actEscapeX()
     float lp;
 
     if (actCnt > 60) {
-        if (selectAttack()) {
-            setAct(6);
-            actFollow(targetDirc, 0.3f, 0.0f, 0.3f, 0.0f);
+        if (this->selectAttack()) {
+            this->setAct(6);
+            this->actFollow(targetDirc, 0.3f, 0.0f, 0.3f, 0.0f);
         }
         else {
-            setAct(5);
+            this->setAct(5);
         }
         return;
     }
@@ -2001,9 +2000,6 @@ void ccEnemy::actEscapeX()
         lp = 0.0f;
     }
     crisisDirc = ccPiLimit(crisisDirc + lp);
-    actMove(crisisDirc, 0.2f, crisisDirc, 0.5f, crisisSpeed, crisisRate, 2.0f);
+    this->actMove(crisisDirc, 0.2f, crisisDirc, 0.5f, crisisSpeed, crisisRate, 2.0f);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", actEscapeX__7ccEnemyFv);
-#endif
 
