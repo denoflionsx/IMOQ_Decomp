@@ -872,3 +872,13 @@ owned by the multiplication unit's rodata; it introduces no duplicate constant
 or fixed address. The adapted source retains GCC's notice and runtime linking
 exception, with GPL text in `licenses/GPL-2.0.txt`. Compiler-only code matches
 without fallbacks.
+
+`sdk/sceDevVif0Reset.c` restores all eight VIF0 control functions with the
+EE GCC 2.9 frontend and pinned 2.96 assembler. The local `Vif0Condition`
+layout is inferred from register reads and stores, rather than a recovered
+DWARF type name. It retains the cycle read before the sync-state check and
+the mixed word/halfword/byte snapshot fields. FIFO submission uses the retail
+signed decrement loop and returns the quadwords written when the retail
+status-bit check stops submission; error setup returns the value retained in `v0`. Local
+interface declarations avoid shared-header MWCC state changes. All eight
+compiler-only functions match without fallbacks.

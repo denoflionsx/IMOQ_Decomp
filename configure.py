@@ -132,6 +132,7 @@ GCC_FLAGS = {
     'sdk/__smakebuf': '-O2 -G0',
     'sdk/sceGsExecLoadImage': '-O2 -G0',
     'sdk/sceGsResetGraph': '-O2 -G0',
+    'sdk/sceDevVif0Reset': '-O2 -G0',
     'sdk/sceGsSetDefDrawEnv': '-O2 -G0',
     'sdk/sceGsSetDefLoadImage': '-O2 -G0',
     'sdk/__fpcmp_parts_d': '-O2 -G0',
@@ -142,6 +143,7 @@ GCC_FLAGS = {
     'sdk/TerminateLibrary': '-O2 -G0',
 }
 GCC_VERSIONS = {
+    'sdk/sceDevVif0Reset': '2.9',
     'sdk/QueryIntrContext': '2.9',
     'sdk/strncpy': '2.9',
     'sdk/sceGsSetDefDrawEnv': '2.9',
@@ -172,6 +174,7 @@ GCC_VERSIONS = {
     'sdk/TerminateLibrary': '2.9',
 }
 GCC_AS_VERSIONS = {
+    'sdk/sceDevVif0Reset': '2.96',
     'sdk/sin': '2.9',
     'sdk/cos': '2.9',
     'sdk/__fixsfdi': '2.9',
