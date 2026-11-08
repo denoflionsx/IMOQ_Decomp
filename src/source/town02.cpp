@@ -82,6 +82,55 @@ public:
 }; /* size 0x24 */
 typedef char check_size_ICONPOS[sizeof(ICONPOS) == 0x24 ? 1 : -1];
 
+inline void* GetSubst(ccAnm* anm, char* name)
+{
+    return anm->GetSubstAdrsF(name, 0);
+}
+
+inline void SetBgColor(ccSystem* sys, unsigned int color)
+{
+    sys->bgColor = color;
+    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
+}
+
+inline void SetFrameOf(ccLayer* l, float x, float y, float w, float h, float cx, float cy, float sx, float sy)
+{
+    l->view->SetFrame(x, y, w, h, cx, cy, sx, sy);
+}
+
+inline void SetScale(ccSprite* s, float w, float h)
+{
+    s->sx = w;
+    s->sy = h;
+}
+
+inline void SetTexSize(ccSprite* s, int u, int v)
+{
+    s->su = u;
+    s->sv = v;
+}
+
+inline void SetRot(ccSprite* s, float r)
+{
+    s->rot = r;
+}
+
+inline void SetPosI(ccSprite* s, int x, int y)
+{
+    s->dx = x;
+    s->dy = y;
+}
+
+// VU0 conversion to signed 12-bit fixed point.
+inline long Ftoi12(float f)
+{
+    long fixed_point;
+
+    __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll32 %0, %0, 0; dsra32 %0, %0, 0"
+                     : "=r"(fixed_point) : "r"(f));
+    return fixed_point;
+}
+
 STATIC_MODEL_INFO RT_MODELTABLE02[20] = {
     { 1, "MDL_floor_01", 2, "DMY_floor_01pos", 100000.0f },
     { 1, "MDL_floor_02", 2, "DMY_floor_02pos", 100000.0f },
@@ -130,7 +179,6 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town02", lit988_5D4E50);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town02", lit989_5D4E60);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/town02", __ct__10ROOTTOWN02Fv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town02", lit1319_6A6DD8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town02", lit1340_6A6DF0);
 ROOTTOWN02::~ROOTTOWN02()
 {
     int i;
@@ -149,9 +197,72 @@ ROOTTOWN02::~ROOTTOWN02()
     delete texChunk;
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town02", lit1344_5D4E70);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town02", lit1345_5D4E80);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/town02", DrawBG__10ROOTTOWN02Fv);
+// The light point the background sun and the lens flare sit at. The name is ours.
+static ccDummyPosChunk* GetLightPoint(ccStream* s)
+{
+    return (ccDummyPosChunk*)s->GetChunkAdrsF("DMY_sr2lig_1point", 0);
+}
+
+void ROOTTOWN02::DrawBG()
+{
+    static float v[2] = { 0.0f, 0.0f };
+    ccMaterial* mat;
+    ccDummyPosChunk* dmy;
+    sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
+    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
+    static float v2 = 0.0f;
+
+    v[0] += 0.01f;
+    v[1] += 0.02f;
+    v2 += 0.001f;
+    if (v[0] > 1.0f) {
+        v[0] = 0.0f;
+    }
+    if (v[1] > 1.0f) {
+        v[1] = 0.0f;
+    }
+    if (v2 > 1.0f) {
+        v2 = 0.0f;
+    }
+    mat = (ccMaterial*)ccs->GetSubstAdrsF("MAT_sr2clo_1", 0);
+    mat->v = Ftoi12(v[0]) - mat->chunk->cropV;
+    mat = (ccMaterial*)ccs->GetSubstAdrsF("MAT_sr2clo_2", 0);
+    mat->v = Ftoi12(v[1]) - mat->chunk->cropV;
+    pos[0] = 0.0f;
+    pos[1] = 0.0f;
+    pos[2] = 0.0f;
+    ccLayer::active = worldman->bgLayer[0];
+    bg2[0]->SetMatrix_PosRotZYX(pos, rot);
+    bg2[0]->Draw();
+    ccLayer::active = worldman->bgLayer[1];
+    dmy = GetLightPoint(ccs);
+    bg2[3]->SetMatrix_PosRotZYX(dmy->pos, rot);
+    bg2[3]->Draw();
+    pos[0] = 0.0f;
+    pos[1] = 0.0f;
+    pos[2] = 0.0f;
+    worldman->SetActiveLayer(3);
+    bg2[1]->SetMatrix_PosRotZYX(pos, rot);
+    bg2[1]->Draw();
+    bg2[2]->SetMatrix_PosRotZYX(pos, rot);
+    bg2[2]->Draw();
+    if (saveData->crisis) {
+        mat = (ccMaterial*)ccs->GetSubstAdrsF("MAT_sr2dat1_2", 0);
+        mat->u = Ftoi12(v2) - mat->chunk->cropU;
+        mat = (ccMaterial*)ccs->GetSubstAdrsF("MAT_sr2dat1_3", 0);
+        mat->u = Ftoi12(v2) - mat->chunk->cropU;
+        mat->v = Ftoi12(v2) - mat->chunk->cropV;
+        ccLayer::active = worldman->bgLayer[2];
+        cbg[0]->SetMatrix_PosRotZYX(pos, rot);
+        cbg[0]->Draw();
+        ccLayer::active = worldman->bgLayer[3];
+        cbg[1]->SetMatrix_PosRotZYX(pos, rot);
+        cbg[1]->Draw();
+        ccLayer::active = worldman->bgLayer[4];
+        cbg[2]->SetMatrix_PosRotZYX(pos, rot);
+        cbg[2]->Draw();
+    }
+}
 
 ICONPOS RT02ICONPOS[6] = {
     { 65, 58, 231, 120, -1, -1, -1, -1, 128 },
@@ -215,4 +326,8 @@ void ROOTTOWN02::DrawFloor()
 }
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/town02", DrawMap__10ROOTTOWN02Fv);
+INCLUDE_RODATA("asm/main/nonmatchings/source/town02", r$1488);
+INCLUDE_RODATA("asm/main/nonmatchings/source/town02", init$1489);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/town02", Draw__10ROOTTOWN02Fv);
+INCLUDE_RODATA("asm/main/nonmatchings/source/town02", u$1777);
+INCLUDE_RODATA("asm/main/nonmatchings/source/town02", init$1778);
