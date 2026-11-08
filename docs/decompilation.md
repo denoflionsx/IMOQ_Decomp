@@ -187,6 +187,9 @@ initialization. Their declarations are scoped to avoid changing other TUs' compi
 `ccSaveData::GetMailOrder()` is inferred. Its `int` return preserves the order-table
 load's temporary in `AddMailList`.
 
+`ccKanji::Disp()`'s default color (`-1`) and unit scales are inferred. Omitting
+them preserves `WriteMail`'s argument-copy order.
+
 A switch compiled as a compare chain tests its cases in reverse source order,
 while the case bodies follow source order: `ccOpening_Control::MOVEcount` tests 3
 before 14 because its source lists 14 first, and `Main` places cases 10 and 11
