@@ -153,6 +153,10 @@ LIGHT_INFO town00Light[6] = {
     { 1, "LGT_sr1omn05" },
 };
 
+// The town map window origin on screen. The names are ours.
+static const float mapX = 340.0f;
+static const float mapY = 36.0f;
+
 // Inline helpers: the game evaluates their arguments before the pointer they
 // act on. The names are ours.
 inline void* GetSubst(ccAnm* anm, char* name)
@@ -548,7 +552,6 @@ void ROOTTOWN01::DrawFloor(float* camPos)
     floorTexGrp->MakePacketLoadData(ccLayer::active);
 }
 
-#ifdef NON_MATCHING
 void ROOTTOWN01::DrawMap()
 {
     sceVu0FVECTOR direc;
@@ -622,14 +625,14 @@ void ROOTTOWN01::DrawMap()
             SetTexSize(map[1], 54, 59);
             SetScale(map[1], 54.0f, 59.0f);
             if (RT01ICONPOS[i].x > mapw / 2) {
-                map[1]->SetPos(340.0f + RT01ICONPOS[i].x, 36.0f + RT01ICONPOS[i].y - cy - addy - 59.0f);
-                RT01ICONPOS[i].tmpx = (int)(340.0f + RT01ICONPOS[i].x);
-                RT01ICONPOS[i].tmpy = (int)(36.0f + RT01ICONPOS[i].y - cy - addy - 59.0f);
+                map[1]->SetPos(mapX + RT01ICONPOS[i].x, mapY + RT01ICONPOS[i].y - cy - addy - 59.0f);
+                RT01ICONPOS[i].tmpx = (int)(mapX + RT01ICONPOS[i].x);
+                RT01ICONPOS[i].tmpy = (int)(mapY + RT01ICONPOS[i].y - cy - addy - 59.0f);
             }
             else {
-                map[1]->SetPos(6.0f + (340.0f + RT01ICONPOS[i].x) - 54.0f, 36.0f + RT01ICONPOS[i].y - cy - addy - 59.0f);
-                RT01ICONPOS[i].tmpx = (int)(6.0f + (340.0f + RT01ICONPOS[i].x) - 54.0f);
-                RT01ICONPOS[i].tmpy = (int)(36.0f + RT01ICONPOS[i].y - cy - addy - 59.0f);
+                map[1]->SetPos(6.0f + (mapX + RT01ICONPOS[i].x) - 54.0f, mapY + RT01ICONPOS[i].y - cy - addy - 59.0f);
+                RT01ICONPOS[i].tmpx = (int)(6.0f + (mapX + RT01ICONPOS[i].x) - 54.0f);
+                RT01ICONPOS[i].tmpy = (int)(mapY + RT01ICONPOS[i].y - cy - addy - 59.0f);
                 map[1]->ctrl |= 0x20;
             }
             map[1]->SetAlpha(RT01ICONPOS[i].alpha);
@@ -639,14 +642,14 @@ void ROOTTOWN01::DrawMap()
             SetScale(map[1], 25.0f, 24.0f);
             SetTexSize(map[1], 25, 24);
             if (RT01ICONPOS[i].x > mapw / 2) {
-                map[1]->SetPos(15.0f + (340.0f + RT01ICONPOS[i].x), 14.0f + (36.0f + RT01ICONPOS[i].y - cy - addy - 59.0f));
-                RT01ICONPOS[i].tmpx2 = (int)(15.0f + (340.0f + RT01ICONPOS[i].x));
-                RT01ICONPOS[i].tmpy2 = (int)(14.0f + (36.0f + RT01ICONPOS[i].y - cy - addy - 59.0f));
+                map[1]->SetPos(15.0f + (mapX + RT01ICONPOS[i].x), 14.0f + (mapY + RT01ICONPOS[i].y - cy - addy - 59.0f));
+                RT01ICONPOS[i].tmpx2 = (int)(15.0f + (mapX + RT01ICONPOS[i].x));
+                RT01ICONPOS[i].tmpy2 = (int)(14.0f + (mapY + RT01ICONPOS[i].y - cy - addy - 59.0f));
             }
             else {
-                map[1]->SetPos(6.0f + (15.0f + (340.0f + RT01ICONPOS[i].x) - 54.0f), 14.0f + (36.0f + RT01ICONPOS[i].y - cy - addy - 59.0f));
-                RT01ICONPOS[i].tmpx2 = (int)(6.0f + (15.0f + (340.0f + RT01ICONPOS[i].x) - 54.0f));
-                RT01ICONPOS[i].tmpy2 = (int)(14.0f + (36.0f + RT01ICONPOS[i].y - cy - addy - 59.0f));
+                map[1]->SetPos(6.0f + (15.0f + (mapX + RT01ICONPOS[i].x) - 54.0f), 14.0f + (mapY + RT01ICONPOS[i].y - cy - addy - 59.0f));
+                RT01ICONPOS[i].tmpx2 = (int)(6.0f + (15.0f + (mapX + RT01ICONPOS[i].x) - 54.0f));
+                RT01ICONPOS[i].tmpy2 = (int)(14.0f + (mapY + RT01ICONPOS[i].y - cy - addy - 59.0f));
             }
             map[1]->SetAlpha(RT01ICONPOS[i].alpha);
             map[1]->MakePacket(0, 1);
@@ -718,9 +721,6 @@ void ROOTTOWN01::DrawMap()
     map[0]->SendPacketS();
     map[1]->SendPacketS();
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/town01", DrawMap__10ROOTTOWN01Fv);
-#endif
 
 // Scrolls an animation's texture by a 0 to 1 offset. Inline: the offsets are
 // loaded before the animation. The name is ours.
