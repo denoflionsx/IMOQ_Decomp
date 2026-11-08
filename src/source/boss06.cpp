@@ -10,6 +10,7 @@
 #include "source/calc.h"
 #include "source/camera.h"
 #include "source/common.h"
+#include "source/effect.h"
 #include "source/gamectrl.h"
 #include "source/menu.h"
 #include "source/menuwin.h"
@@ -748,7 +749,67 @@ void ccBoss06::OnThinkTransfer()
     }
     ccSetDirc(&dirc[2], targetDirc, 0x100);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", OnThinkBackDash__8ccBoss06Fv);
+void ccBoss06::OnThinkBackDash()
+{
+    float rot[4];
+    float rot2[4];
+    float spd[4];
+
+    if (actCount++ == 0) {
+        EraseCmndTarget();
+        // FAKEMATCH: a provisional declaration alters MWCC's float argument order.
+        struct zzSw_0 {
+            int a;
+        };
+        SpdUp(150.0f, 150.0f);
+        if (!IsValidArea(posP)) {
+            cameraGetRot(rot, camID);
+            moveDirc = 3.1415927f + rot[2];
+            if (moveDirc < -3.1415927f) {
+                moveDirc += 6.2831855f;
+            }
+            else if (moveDirc > 3.1415927f) {
+                moveDirc -= 6.2831855f;
+            }
+        }
+    }
+    else {
+        if (!IsValidArea(posP)) {
+            EntryCmndTarget();
+            moveSpd = 0.0f;
+            ClearVector(moveVector);
+            ChangeAction(0, 1, 0);
+            return;
+        }
+        if (actCount % 10 == 0) {
+            cameraGetRot(rot2, camID);
+            if (actProccess) {
+                moveDirc = 1.0471976f + rot2[2];
+            }
+            else {
+                moveDirc = rot2[2] - 1.0471976f;
+            }
+            actProccess ^= 1;
+            if (moveDirc < -3.1415927f) {
+                moveDirc += 6.2831855f;
+            }
+            else if (moveDirc > 3.1415927f) {
+                moveDirc -= 6.2831855f;
+            }
+            ClearVector(spd);
+            spd[0] = 3.0f * cosf(moveDirc);
+            spd[1] = 3.0f * sinf(moveDirc);
+            effSmoke(pos, spd, 8.0f, 60, 0x72, 0x200, 0x20);
+        }
+        if (actCount > 30) {
+            EntryCmndTarget();
+            moveSpd = 0.0f;
+            ClearVector(moveVector);
+            ChangeAction(0, 3, 0);
+        }
+    }
+    dirc[2] = moveDirc;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", OnThinkLightBall__8ccBoss06Fv);
 void ccBoss06::OnThinkWave()
 {
@@ -775,6 +836,9 @@ void ccBoss06::OnThinkWave()
                 int a;
             };
             struct zzSw_1 {
+                int a;
+            };
+            struct zzSw_2 {
                 int a;
             };
             ccBossEffWaveShockCreate(pos, dirc, 1.0f);
