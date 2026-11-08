@@ -212,7 +212,51 @@ void ccBoss08_b::Slave()
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", Affect__10ccBoss08_bFv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", Think__10ccBoss08_bFv);
+void ccBoss08_b::Think()
+{
+    switch (actNum) {
+    case 0:
+        OnThinkNeutral();
+        break;
+    case 1:
+    case 2:
+        OnThinkDmg();
+        break;
+    case 3:
+        OnThinkWave();
+        break;
+    case 4:
+        OnThinkBodyPress();
+        break;
+    case 5:
+        OnThinkStarDust();
+        break;
+    case 14:
+        OnThinkDie();
+        break;
+    case 20:
+        OnThinkRandomDrive();
+        break;
+    case 6:
+        OnThinkMagic();
+        break;
+    case 21:
+        OnThinkSybly();
+        break;
+    case 16:
+        OnThinkEscape();
+        break;
+    case 22:
+        OnThinkRootDrain();
+        break;
+    case 23:
+        OnThinkSetupBarrier();
+        break;
+    default:
+        ChangeAction(0, 1, 4);
+        break;
+    }
+}
 
 // A reserved barrier setup runs before the next pattern.
 void ccBoss08_b::ChangeNextPattern()
