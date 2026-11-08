@@ -38,7 +38,7 @@ ASSET_TABLES = [f'{ASSET_INCLUDE}/source/{name}' for name in ('datatbl_files.inc
                                                                     'mailtbl_text.inc', 'mailtblp_text.inc',
                                                                     'bbsmsg_text.inc', 'bbsmsgP_text.inc', 'menumsg_text.inc', 'spcchat_text.inc', 'rtownnpc_text.inc',
                                                                     'itemtbl_text.inc', 'equiptbl_text.inc', 'skilltbl_text.inc', 'bosstbl_text.inc',
-                                                                    'enemytbl_text.inc', 'npctbl_text.inc', 'gimtbl_text.inc', 'srdata_text.inc', 'loaddisp_text.inc',
+                                                                    'enemytbl_text.inc', 'npctbl_text.inc', 'gimtbl_text.inc', 'srdata_text.inc', 'loaddisp_text.inc', 'chartbl_text.inc',
                                                                     'snddtbl_tables.inc')]
 BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -enum min -str readonly' + (f' -I{ASSET_INCLUDE}' if Path('disc').is_dir() else '') + ' -Iinclude -Isrc'
 # Retail precompiled the engine headers: their inlines have no debug records, unit names start past them.
@@ -527,7 +527,7 @@ def build_units(ninja, image, owned_sections, retail_names, objdiff_units):
                                                     'source/mailtbl', 'source/mailtblp',
                                                     'source/bbsmsg', 'source/bbsmsgP', 'source/menumsg', 'source/spcchat', 'source/rtownnpc',
                                                     'source/itemtbl', 'source/equiptbl', 'source/skilltbl', 'source/bosstbl',
-                                                    'source/enemytbl', 'source/npctbl', 'source/gimtbl', 'source/srdata', 'source/loaddisp', 'source/snddtbl'):
+                                                    'source/enemytbl', 'source/npctbl', 'source/gimtbl', 'source/srdata', 'source/loaddisp', 'source/snddtbl', 'source/chartbl'):
             dependencies = dependencies + ASSET_TABLES
         ninja.build(obj, rule, str(src), implicit=dependencies, implicit_outputs=[raw] + outputs, variables=variables)
     return commands

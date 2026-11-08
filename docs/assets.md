@@ -27,7 +27,7 @@ rebuild byte for byte. Packing reruns only when a file or folder under `disc/` c
 | `VOICE*/SPC*.BIN`, `BGM.BIN`, `FOOD*.BIN` | `<bank>.json` and one WAV per line (48 kHz; `BGM` is stereo); `VOICE/seWavTbl.json` maps GCMN's line tables to the files |
 | other `VOICE*` banks | one WAV per bank |
 | `STREAM/*.BIN` | `STREAM/streams.json` (members, retail tables) and one CCS folder per member under `STREAM/<archive>/` |
-| executable text | `TEXT/<unit>.json`: message tables decoded to UTF-8 (so far `strmsg`, the cutscene subtitles, `evmsg`, the event dialogue, GCMN's `msgtbl`, field, shop, and character messages, DESKTOP's mail (`mailtbl`, `mailtblp`), TOPPAGE's message board (`bbsmsg`, `bbsmsgP`), the menus' text (`menumsg`), the party members' chat (`spcchat`), the town players' speech bubbles (`rtownnpc`'s chat tables), and GCMN's parameter tables: items, equipment, skills, enemies, bosses, town characters, and field objects (`itemtbl`, `equiptbl`, `skilltbl`, `enemytbl`, `bosstbl`, `npctbl`, `gimtbl`), DESKTOP's staff roll (`srdata`), and the loading screen's town names (`loaddisp`)) |
+| executable text | `TEXT/<unit>.json`: message tables decoded to UTF-8 (so far `strmsg`, the cutscene subtitles, `evmsg`, the event dialogue, GCMN's `msgtbl`, field, shop, and character messages, DESKTOP's mail (`mailtbl`, `mailtblp`), TOPPAGE's message board (`bbsmsg`, `bbsmsgP`), the menus' text (`menumsg`), the party members' chat (`spcchat`), the town players' speech bubbles (`rtownnpc`'s chat tables), and GCMN's parameter tables: items, equipment, skills, enemies, bosses, town characters, and field objects (`itemtbl`, `equiptbl`, `skilltbl`, `enemytbl`, `bosstbl`, `npctbl`, `gimtbl`), DEMO's party characters (`chartbl`), DESKTOP's staff roll (`srdata`), and the loading screen's town names (`loaddisp`)) |
 | `DATA/SNDDATA.BIN` | `DATA/SNDDATA/SNDDATA.json` (banks in file order, `snddtbl`'s tables) and one folder per bank: `bank.json`, one WAV per sample, one MIDI file per sequence |
 | `PSS`, `MODULES`, `ICON.BIN`, `OUTSIDE.BIN` | copied unchanged |
 
@@ -220,6 +220,12 @@ With skill names and descriptions case-swapped and written into RAM from the fre
 savestate, the Skills menu listed "tIGER cLAWS" ("sPIN LIKE A TOP AND SLASH AT HIGH SPEED.").
 A name pooled with a model or file name must change with it, or the pool splits and the
 rodata grows.
+
+`chartbl` (`charTbl`, in DEMO) holds the 18 party characters' starting parameters:
+name, model, size, stats, starting equipment, walking speed, class, and friendship.
+Each character's `"msg"` names its chat table in `msgtbl` (`"spcMsg1"`, …); Kite's is
+null. With every name case-swapped, a full boot to Mac Anu listed "oRCA" in
+the party's member addresses; Kite's own name comes from the save.
 
 `srdata` is the staff roll: each page's lines (`g_srData*`: `"x"`, `"y"`, `"str"`) and
 the pages (`g_srDataGrp`: `"data"`, the page's line table by name, `"dataNum"`, and

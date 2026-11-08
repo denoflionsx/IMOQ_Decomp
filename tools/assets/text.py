@@ -31,9 +31,9 @@ are static and sit among its other data; only they are generated. A string with 
 enough for the small data section land there, as the compiler places them; the JSON lists every object in source
 order, recovered by taking next whichever object first uses the next string in the retail layout.
 
-Parameter units (itemtbl, equiptbl, skilltbl, enemytbl, bosstbl, npctbl, gimtbl in GCMN; srdata in DESKTOP) hold arrays of classes
-whose names, models, and descriptions sit among stats, item codes (four-character constants such as 'R000'), prices,
-and pointers to entry functions, messages, and animations. Every field is kept by its DWARF name.
+Parameter units (itemtbl, equiptbl, skilltbl, enemytbl, bosstbl, npctbl, gimtbl in GCMN; chartbl in DEMO; srdata in
+DESKTOP) hold arrays of classes whose names, models, and descriptions sit among stats, item codes (four-character
+constants such as 'R000'), prices, and pointers to entry functions, messages, and animations. Every field is kept by its DWARF name.
 
 Retail strings sometimes carry extra NULs that the game never reads but that keep each string's size, which
 MWCC aligns to 16 bytes from 16 bytes up and to 8 below. Unpacking recovers them from the retail layout:
@@ -51,6 +51,7 @@ LINES = 3
 GENERATED = '// tools/assets/assets.py regenerates this file.'
 DESKTOP_BASE = 0x400800
 TOPPAGE_BASE = 0x400800
+DEMO_BASE = 0x400800
 
 
 class Unit:
@@ -141,6 +142,10 @@ SR_TABLES = ['g_srData' + name for name in (
     'Move CC_Plan_Graphic CC_Graphic2 CC_Program CC_Sound UsStaff WebDesign GrandDesign Producer Producer2 Manufacture '
     'Manufacture2 Player ProjectName TobeContinued').split()]
 RACE_FIELDS = [('func', 'p'), ('raceNum', 'i'), ('seCategory', 'i')]
+SPC_FIELDS = [
+    ('base', CHAR_BASE_FIELDS), ('maxHP', 'h'), ('maxSP', 'h'), ('elm', EQUIPMENT_FIELDS[3][1]),
+    ('equipment', [(name, 'h') for name in 'head body arm leg weapon shield'.split()]), ('velocity', 'f'), ('job', 'h'),
+    ('friendship', 'h')]
 
 
 def field_format(fields):
@@ -244,6 +249,10 @@ UNITS = {
         ['equipmentHeadTbl', 'equipmentBodyTbl', 'equipmentArmTbl', 'equipmentLegTbl'] + [f'equipmentWeapon{i}Tbl' for i in range(1, 7)],
         ['// Equipment by slot, weapons by class: name, model, stats, item code, level, skills, price, and description.'],
         ('DATA/GCMN.PRG', GCMN_BASE)),
+    'chartbl': ParamUnit(
+        'ccSpcParamData', SPC_FIELDS, ['charTbl'],
+        ['// Party characters: name, model, size, stats, starting equipment, walking speed, class, and friendship.'],
+        ('DATA/DEMO.PRG', DEMO_BASE), {'base.msg': 'extern ccEvMsgData* {}[];'}),
     'srdata': ParamUnit(
         'ccSRData', SR_FIELDS, SR_TABLES + [('g_srDataGrp', 'ccSRDataGrp', SR_GROUP_FIELDS)],
         ['// Staff roll: each page\'s lines (x, y, text), then the pages (lines, line count, background texture). Two',
