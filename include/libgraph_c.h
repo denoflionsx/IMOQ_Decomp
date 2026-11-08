@@ -148,6 +148,7 @@ sceGsGParam* sceGsGetGParam(void);
 void sceGsPutDispEnv(sceGsDispEnv* env);
 int sceGsPutDrawEnv(sceGifTag* env);
 int sceGsSyncV(int mode);
+int (*sceGsSyncVCallback(int (*func)(int)))(int);
 int sceGsSwapDBuff(sceGsDBuff* db, int id);
 void sceGsSetHalfOffset(sceGsDrawEnv1* draw, short centerx, short centery, short halfoff);
 

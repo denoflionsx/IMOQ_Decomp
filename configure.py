@@ -76,6 +76,7 @@ GCC_FLAGS = {
     'sdk/tanf': '-O2 -G0',
     'sdk/fptosi': '-O2 -G0',
     'sdk/fptoui': '-O2 -G0',
+    'sdk/sceGsSyncVCallback': '-O2 -G0',
     'sdk/dptoli': '-O2 -G0',
     'sdk/_setlocale_r': '-O2 -G0',
     'sdk/sceGifPkCloseGifTag': '-O2 -G0',
@@ -92,6 +93,7 @@ GCC_FLAGS = {
     'sdk/TerminateLibrary': '-O2 -G0',
 }
 GCC_VERSIONS = {
+    'sdk/sceGsSyncVCallback': '2.9',
     'sdk/sceGifPkCloseGifTag': '2.9',
     'sdk/sceCdGetError': '2.9',
     'sdk/supplement_crt0': '2.9',
