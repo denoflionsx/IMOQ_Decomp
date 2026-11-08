@@ -131,6 +131,22 @@ public:
 }; /* size 0x294E0 */
 typedef char check_size_ccBoss05Brother[sizeof(ccBoss05Brother) == 0x294E0 ? 1 : -1];
 
+class ccBossEffManager {
+public:
+    int IsValidAdrs(ccIBossEff* eff);
+};
+
+extern ccBossEffManager* _g_bossEffManager;
+
+// Inferred inline API; the name is ours.
+inline int IsBossEffValid(ccIBossEff* eff)
+{
+    return _g_bossEffManager->IsValidAdrs(eff);
+}
+
+ccIBossEff* ccGetBossEffAdrs(int id);
+int ccBossEffDeadCreate(float* pos, float* dirc, int n);
+
 static char* Boss05AnmTbl[25] = {
     0, 0, 0, "ANM_ex51act1", 0, 0, 0, 0, 0, 0, 0, 0, "ANM_ex5xnut", "ANM_ex5xact", "ANM_ex5xdea0", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
@@ -247,7 +263,26 @@ void ccBoss05::SetPatternMode(int m)
     patIndex = ExecPatternIndex(tbl, 0);
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", IsValidArea__8ccBoss05FPf);
+int ccBoss05::IsValidArea(float* _posP)
+{
+    float mx;
+    float my;
+    float x;
+    float y;
+    sceVu0FVECTOR _pos;
+    // FAKEMATCH: as in ccBoss::IsValidArea, a shared constant local loads 3000.0f first.
+    const float w = 3000.0f;
+
+    ccTransPosP2W(_pos, _posP);
+    mx = w + centerPos[0] - 500.0f;
+    my = w + centerPos[1] - 500.0f;
+    x = fabs(_pos[0]);
+    y = fabs(_pos[1]);
+    if (x < mx && y < my) {
+        return 1;
+    }
+    return 0;
+}
 
 void ccBoss05::Affect()
 {
@@ -419,9 +454,54 @@ void ccBoss05Brother::Think()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkNeutral__15ccBoss05BrotherFv);
+// Faces the boss and circles it by one degree per frame.
+void ccBoss05Brother::OnThinkNeutral()
+{
+    float centerDirc;
+    sceVu0FVECTOR vm;
+    ccBoss05* parent;
+    sceVu0FMATRIX mat;
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkEpitaph__15ccBoss05BrotherFv);
+    parent = (ccBoss05*)master;
+    moveSpd = 0.0f;
+    if (stop || condition.hold) {
+        m_sendMsgFlag[3] = 1;
+        m_parent->SendMessage(this, 3);
+    }
+    else {
+        sceVu0CopyVector(vm, parent->posP);
+        centerDirc = ccGetDirc(posP, vm);
+        ccSetDirc(&dirc[2], centerDirc, 0x100);
+        sceVu0UnitMatrix(mat);
+        sceVu0RotMatrixZ(mat, mat, 0.017453292f);
+        sceVu0ApplyMatrix(m_posB, mat, m_posB);
+        m_posB[3] = 1.0f;
+    }
+}
+
+void ccBoss05Brother::OnThinkEpitaph()
+{
+    float centerDirc;
+    sceVu0FVECTOR vm;
+    ccBoss05* parent;
+    sceVu0FMATRIX mat;
+
+    parent = (ccBoss05*)master;
+    moveSpd = 0.0f;
+    sceVu0CopyVector(vm, parent->posP);
+    centerDirc = ccGetDirc(posP, vm);
+    ccSetDirc(&dirc[2], centerDirc, 0x100);
+    if (stop || condition.hold) {
+        m_sendMsgFlag[3] = 1;
+        m_parent->SendMessage(this, 3);
+    }
+    else {
+        sceVu0UnitMatrix(mat);
+        sceVu0RotMatrixZ(mat, mat, 0.017453292f);
+        sceVu0ApplyMatrix(m_posB, mat, m_posB);
+        m_posB[3] = 1.0f;
+    }
+}
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkEpitaphWave__15ccBoss05BrotherFv);
 
@@ -429,7 +509,25 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkTornade__15ccBoss05Bro
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkWave__15ccBoss05BrotherFv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkDead__15ccBoss05BrotherFv);
+void ccBoss05Brother::OnThinkDead()
+{
+    switch (actProccess) {
+    case 0:
+        m_effDead = ccGetBossEffAdrs(ccBossEffDeadCreate(pos, pos, 0));
+        ccDeleteCmnd(this);
+        actProccess++;
+        break;
+    case 1:
+        if (!IsBossEffValid(m_effDead)) {
+            m_sendMsgFlag[4] = 1;
+            m_parent->SendMessage(this, 4);
+            OnExit();
+            m_effDead = 0;
+            actProccess++;
+        }
+        break;
+    }
+}
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", Order__15ccBoss05BrotherFi);
 
