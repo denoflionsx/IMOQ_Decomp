@@ -77,6 +77,16 @@ LIGHT_INFO town05Light[20] = {
     { 1, "LGT_omni14" },    { 1, "LGT_omni15" }, { 1, "LGT_omni16" }, { 1, "LGT_omni17" }, { 1, "LGT_omni18" }, { 1, "LGT_omni19" },
 };
 
+// The town map window origin on screen. The names are ours.
+static const float mapX = 340.0f;
+static const float mapY = 36.0f;
+
+// The player marker's x position on the map, in screen pixels.
+static inline int IconX(float x)
+{
+    return (int)(87.0f + (mapX + x));
+}
+
 inline void* GetSubst(ccAnm* anm, char* name)
 {
     return anm->GetSubstAdrsF(name, 0);
@@ -315,8 +325,6 @@ void ROOTTOWN05::DrawFloor()
     floorTexGrp->MakePacketLoadData(ccLayer::active);
 }
 
-#ifdef NON_MATCHING
-
 void ROOTTOWN05::DrawMap()
 {
     int bx1;
@@ -390,7 +398,7 @@ void ROOTTOWN05::DrawMap()
     map[2]->SetCenter(-8.0f, -10.0f);
     map[2]->SetAlpha(alpha);
     map[2]->MakePacketS(0, 1);
-    px = (int)(87.0f + (340.0f + x));
+    px = IconX(x);
     py = (int)(128.0f + y - 14.0f);
     map[1]->SetCenter(0.0f, 0.0f);
     for (i = 0; i < sizeof(RT05ICONPOS) / sizeof(ICONPOS); i++) {
@@ -400,14 +408,14 @@ void ROOTTOWN05::DrawMap()
             map[0]->SetCenter(-27.0f, -29.0f);
             SetScale(map[1], 54.0f, 59.0f);
             if (RT05ICONPOS[i].x > mapw / 2) {
-                map[1]->SetPos(340.0f + RT05ICONPOS[i].x, 36.0f + RT05ICONPOS[i].y - cy - addy - 59.0f);
-                RT05ICONPOS[i].tmpx = (int)(340.0f + RT05ICONPOS[i].x);
-                RT05ICONPOS[i].tmpy = (int)(36.0f + RT05ICONPOS[i].y - cy - addy - 59.0f);
+                map[1]->SetPos(mapX + RT05ICONPOS[i].x, mapY + RT05ICONPOS[i].y - cy - addy - 59.0f);
+                RT05ICONPOS[i].tmpx = (int)(mapX + RT05ICONPOS[i].x);
+                RT05ICONPOS[i].tmpy = (int)(mapY + RT05ICONPOS[i].y - cy - addy - 59.0f);
             }
             else {
-                map[1]->SetPos(6.0f + (340.0f + RT05ICONPOS[i].x) - 54.0f, 36.0f + RT05ICONPOS[i].y - cy - addy - 59.0f);
-                RT05ICONPOS[i].tmpx = (int)(6.0f + (340.0f + RT05ICONPOS[i].x) - 54.0f);
-                RT05ICONPOS[i].tmpy = (int)(36.0f + RT05ICONPOS[i].y - cy - addy);
+                map[1]->SetPos(6.0f + (mapX + RT05ICONPOS[i].x) - 54.0f, mapY + RT05ICONPOS[i].y - cy - addy - 59.0f);
+                RT05ICONPOS[i].tmpx = (int)(6.0f + (mapX + RT05ICONPOS[i].x) - 54.0f);
+                RT05ICONPOS[i].tmpy = (int)(mapY + RT05ICONPOS[i].y - cy - addy - 59.0f);
                 map[1]->ctrl |= 0x20;
             }
             bx1 = RT05ICONPOS[i].tmpx;
@@ -432,14 +440,14 @@ void ROOTTOWN05::DrawMap()
             SetScale(map[1], 25.0f, 24.0f);
             SetTexSize(map[1], 25, 24);
             if (RT05ICONPOS[i].x > mapw / 2) {
-                map[1]->SetPos(15.0f + (340.0f + RT05ICONPOS[i].x), 14.0f + (36.0f + RT05ICONPOS[i].y - cy - addy - 59.0f));
-                RT05ICONPOS[i].tmpx2 = (int)(15.0f + (340.0f + RT05ICONPOS[i].x));
-                RT05ICONPOS[i].tmpy2 = (int)(14.0f + (36.0f + RT05ICONPOS[i].y - cy - addy - 59.0f));
+                map[1]->SetPos(15.0f + (mapX + RT05ICONPOS[i].x), 14.0f + (mapY + RT05ICONPOS[i].y - cy - addy - 59.0f));
+                RT05ICONPOS[i].tmpx2 = (int)(15.0f + (mapX + RT05ICONPOS[i].x));
+                RT05ICONPOS[i].tmpy2 = (int)(14.0f + (mapY + RT05ICONPOS[i].y - cy - addy - 59.0f));
             }
             else {
-                map[1]->SetPos(6.0f + (15.0f + (340.0f + RT05ICONPOS[i].x) - 54.0f), 14.0f + (36.0f + RT05ICONPOS[i].y - cy - addy - 59.0f));
-                RT05ICONPOS[i].tmpx2 = (int)(6.0f + (15.0f + (340.0f + RT05ICONPOS[i].x) - 54.0f));
-                RT05ICONPOS[i].tmpy2 = (int)(14.0f + (36.0f + RT05ICONPOS[i].y - cy - addy - 59.0f));
+                map[1]->SetPos(6.0f + (15.0f + (mapX + RT05ICONPOS[i].x) - 54.0f), 14.0f + (mapY + RT05ICONPOS[i].y - cy - addy - 59.0f));
+                RT05ICONPOS[i].tmpx2 = (int)(6.0f + (15.0f + (mapX + RT05ICONPOS[i].x) - 54.0f));
+                RT05ICONPOS[i].tmpy2 = (int)(14.0f + (mapY + RT05ICONPOS[i].y - cy - addy - 59.0f));
             }
             if (bx1 + 8 <= px && bx2 >= px && by1 <= py && by2 >= py) {
                 alpha2 = 64;
@@ -511,7 +519,7 @@ void ROOTTOWN05::DrawMap()
     SetRot(map[0], 1.5707964f);
     map[0]->SetCenter(-12.0f, -70.0f);
     coveralpha = 128;
-    if (39 <= addy) {
+    if (addy > 38) {
         coveralpha = ((cy - addy) << 7) / 10;
     }
     map[0]->SetAlpha(coveralpha);
@@ -520,11 +528,6 @@ void ROOTTOWN05::DrawMap()
     map[0]->SendPacketS();
     map[1]->SendPacketS();
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/town05", DrawMap__10ROOTTOWN05Fv);
-INCLUDE_RODATA("asm/main/nonmatchings/source/town05", r$1313);
-INCLUDE_RODATA("asm/main/nonmatchings/source/town05", init$1314);
-#endif
 
 void ROOTTOWN05::Draw()
 {
