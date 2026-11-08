@@ -80,7 +80,8 @@ segments:
   - {start: 0x2aeb0, type: data, name: source/wavetbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/wavetbl.cpp, section: .data, linker_section_order: .data}
   - [0x2b3d0, .data, source/stfroll]
-  - [0x2b400, data, source/srdata]
+  - {start: 0x2b400, type: data, name: source/srdata, linker_entry: false}
+  - {start: auto, type: o, name: src/source/srdata.cpp, section: .data, linker_section_order: .data}
   - [0x2be60, data, source/NameEntry]
   - {start: 0x2bf20, type: data, name: source/NameCodeTbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/NameCodeTbl.cpp, section: .data, linker_section_order: .data}
@@ -104,7 +105,8 @@ segments:
   - {start: 0x5dd70, type: rodata, name: source/wavetbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/wavetbl.cpp, section: .rodata, linker_section_order: .rodata}
   - [0x5e718, .rodata, source/stfroll]
-  - [0x5e770, rodata, source/srdata]
+  - {start: 0x5e770, type: rodata, name: source/srdata, linker_entry: false}
+  - {start: auto, type: o, name: src/source/srdata.cpp, section: .rodata, linker_section_order: .rodata}
   - [0x60498, rodata, source/NameEntry]
   - {start: 0x60b80, type: rodata, name: source/NameCodeTbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/NameCodeTbl.cpp, section: .rodata, linker_section_order: .rodata}
