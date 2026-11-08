@@ -1073,7 +1073,64 @@ void ccEnemy::actEscape()
     actEscape(escType, escReduce);
 }
 
+#ifdef NON_MATCHING
+// Arguments are scheduled differently at the escType 0 and 2 actMove calls.
+// Flees from the target; escType picks how the move and turn are damped.
+void ccEnemy::actEscape(int escType, float escReduce)
+{
+    float crisisDirc;
+    float crisisSpeed;
+    float crisisRaise;
+    float escapeParam;
+    float lp;
+
+    if (tParam->atkRangeA < 100.0f) {
+        crisisRate = 0.8f;
+    }
+    if (!raceId) {
+        actEscapeX();
+        return;
+    }
+    if (mycon->hold) {
+        escReduce /= 1.5f;
+    }
+    crisisRaise = 1.0f;
+    escapeParam = 10.0f * crisisRate;
+    escapeParam = crisisRaise * (escapeParam * escapeParam) / 100.0f;
+    crisisSpeed = maxSpd + maxSpd * escapeParam;
+    crisisDirc = ccPiLimit(3.1415927f + targetDirc);
+    if (crisisRate < 0.4f) {
+        lp = 1.2566371f * (1.0f - crisisRate) + ccRandF(0.31415927f);
+        if ((eneRand >> 1) & 1) {
+            lp *= -1.0f;
+        }
+    }
+    else if (crisisRate < 0.8f) {
+        lp = 1.2566371f * crisisRate;
+        if (!((eneRand >> 1) & 1)) {
+            lp *= -1.0f;
+        }
+    }
+    else {
+        lp = 0.0f;
+    }
+    crisisDirc = ccPiLimit(crisisDirc + lp);
+    switch (escType) {
+    case 0:
+    default:
+        actMove(crisisDirc, crisisRate / 5.0f * escReduce, crisisDirc, 0.1f * escReduce, crisisSpeed, crisisRate / 10.0f * escReduce, escReduce);
+        break;
+    case 1:
+        actMove(crisisDirc, crisisRate / 5.0f * escReduce, targetDirc, 0.05f * escReduce, crisisSpeed, crisisRate / 10.0f * escReduce, escReduce);
+        break;
+    case 2:
+        actMove(dirc[2], 0.05f * escReduce, crisisDirc, 0.05f * escReduce, crisisSpeed, crisisRate / 10.0f * escReduce, escReduce);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", actEscape__7ccEnemyFif);
+#endif
 #ifdef NON_MATCHING
 // Constant and move order differs at both actMove call sites.
 // Escape for race 0: flee faster and wider as crisisRate rises.
