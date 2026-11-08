@@ -189,6 +189,12 @@ public:
     void SetAmbient(unsigned int amb);
     unsigned int GetAmbient();
     void GetAmbient(float* amb);
+#ifdef WORLD_MAN_INIT_API
+    void SetShadowPacket(ccShadowPacket* packet)
+    {
+        shadowPacket = packet;
+    }
+#endif
     void SetFogBlend(float rate, unsigned int color);
     void ResetFogBlend();
     void SetFog(float fogNear, float fogFar, float fogMin, float fogMax, unsigned int color);
@@ -236,6 +242,10 @@ public:
     /* 0xD0 */ sceVu0FVECTOR dirc;
 
     void GetDirc(float* d);
+    void SetIntensity(float value)
+    {
+        intensity = value;
+    }
     float* GetColor()
     {
         return color;

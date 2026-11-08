@@ -181,6 +181,8 @@ public:
     void MenuBan();
     int CheckOperate(int num, int flag);
     void MenuClr();
+    void SetEventPoint(int floor, int block, int evnum);
+    void SetEventPos(int floor, int block, int posnum, float dirc, float* pos);
 }; /* size 0x7e0 */
 typedef char check_size_ccEvent[sizeof(ccEvent) == 0x7e0 ? 1 : -1];
 
