@@ -169,9 +169,17 @@ inline void* GetChunk(ccStream* s, char* name)
     return s->GetChunkAdrsF(name, 0);
 }
 
+// FAKEMATCH: unused; its parse keeps the arena state SetMapFrame's float order needs.
 inline void SetFrameOf(ccLayer* l, float x, float y, float w, float h, float cx, float cy, float sx, float sy)
 {
     l->view->SetFrame(x, y, w, h, cx, cy, sx, sy);
+}
+
+// The town map window. The name is ours.
+// FAKEMATCH: the indexed view access sets MWCC's float order for the SetFrame copies.
+inline void SetMapFrame(ccLayer* l)
+{
+    l->view[0].SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
 }
 
 inline void ChangeTexOf(ccObj* o, ccTexChunk* t, ccTexChunk* c)
@@ -215,9 +223,6 @@ inline long Ftoi12(float f)
     return i;
 }
 
-#ifdef NON_MATCHING
-// Loads 36.0f before, not after, the copies of the repeated SetFrame arguments. The
-// layout links ROOTTOWN's vtable and the inlines this emits as assembly until it matches.
 ROOTTOWN01::ROOTTOWN01()
 {
     int i;
@@ -234,7 +239,7 @@ ROOTTOWN01::ROOTTOWN01()
 
     townCode = 0;
     worldman->mapLayer = new ccLayer(50, 0);
-    SetFrameOf(worldman->mapLayer, 340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
+    SetMapFrame(worldman->mapLayer);
     mapw = 140;
     maph = 256;
     stepw = 1.55f;
@@ -358,11 +363,6 @@ ROOTTOWN01::ROOTTOWN01()
     objTexGrp2 = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj2", 0);
     floorTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_floor", 0);
 }
-#else
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town01", lit1030_5D4A90);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town01", lit1031_5D4AA0);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/town01", __ct__10ROOTTOWN01Fv);
-#endif
 
 ROOTTOWN01::~ROOTTOWN01()
 {
