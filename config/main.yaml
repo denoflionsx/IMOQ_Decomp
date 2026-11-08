@@ -675,7 +675,8 @@ segments:
   - [0x278228, sdata, source/gamectrl]
   - [0x278230, sdata, source/menu]
   - [0x278258, sdata, source/skill]
-  - [0x278270, sdata, source/useitem]
+  - {start: 0x278270, type: sdata, name: source/useitem, linker_entry: false}
+  - {start: auto, type: o, name: src/source/useitem.cpp, section: .sdata, linker_section_order: .sdata}
   - [0x2782a0, sdata, source/personal]
   - [0x2782b0, sdata, source/player]
   - {start: 0x2782c0, type: sdata, name: source/spc, linker_entry: false}
