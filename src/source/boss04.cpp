@@ -112,6 +112,11 @@ public:
     /* 0x010 */ ccAnm anmText;
     /* 0x120 */ sceVu0FVECTOR pos;
     /* 0x130 */ sceVu0FVECTOR dirc;
+
+    ~PRED_TEXT()
+    {
+        delete layer;
+    }
 }; /* size 0x140 */
 typedef char check_size_PRED_TEXT[sizeof(PRED_TEXT) == 0x140 ? 1 : -1];
 
@@ -202,20 +207,109 @@ static char* boss0xAnmTbl[26] = {
     "ANM_ex41nut", 0, 0, 0, "ANM_ex41act2", 0, 0, 0, 0, 0, 0, 0, "ANM_ex4xnut", "ANM_ex4xact1", "ANM_ex4xdea0", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", ccThBoss04Delete__FPv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", ccThBoss04__FP6ccTscb);
+static void ccThBoss04Delete(void* bs)
+{
+    delete (ccBoss04*)bs;
+}
+
+void ccThBoss04(ccTscb* tscb)
+{
+    ccBoss04* bs;
+
+    tscb->name = "BOSS04";
+    bs = new ccBoss04;
+    tscb->func = ccThBoss04Delete;
+    tscb->tmng = bs;
+    tscb->param[1] = (int)bs;
+    do {
+        tscb->Breath(1);
+        font->SetType(0);
+        bs->Main();
+    } while (!bs->CheckExit());
+    tscb->param[0] = 1;
+    for (;;) {
+        tscb->Breath(1);
+    }
+}
+
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1150_6AB1E0);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", __ct__8ccBoss04Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", __dt__8ccBoss04Fv);
+ccBoss04::~ccBoss04()
+{
+    delete anm;
+    delete anmw;
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", Affect__8ccBoss04Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", Think__8ccBoss04Fv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1272_5EBEC8);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", ExecPatternIndex__8ccBoss04FPii);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkNeutral__8ccBoss04Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkDmg__8ccBoss04Fv);
+void ccBoss04::OnThinkNeutral()
+{
+    moveSpd = 0.0f;
+    ZERO_VECTOR(moveVector);
+    ccSetDirc(&dirc[2], targetDirc, 0x100);
+    if (m_stopTime > 0) {
+        if (m_stopCounter++ <= m_stopTime) {
+            return;
+        }
+        m_stopTime = 0;
+    }
+    else if (m_stopTime == -1) {
+        return;
+    }
+    else if (m_stopTime == -2) {
+        if (skillID) {
+            return;
+        }
+        m_stopTime = 0;
+    }
+    targetChar = SelectTarget(0, 999999.0f);
+    if (ccCheckTarget(targetChar)) {
+        CalcTargetInfo();
+        ChangeNextPattern();
+    }
+}
+
+void ccBoss04::OnThinkDmg()
+{
+    if (CheckEpitaph()) {
+        ChangeAction(12, 1, 4);
+    }
+    else {
+        ChangeAction(0, 1, 4);
+    }
+    // FAKEMATCH: a provisional declaration alters MWCC's float argument order.
+    struct zzSw_0 {
+        int a;
+    };
+    struct zzSw_1 {
+        int a;
+    };
+    SpdDown(0.0f, 5.0f);
+}
+
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1384_6AB258);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkWave__8ccBoss04Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkDrain__8ccBoss04Fv);
+void ccBoss04::OnThinkDrain()
+{
+    int* tbl;
+
+    cheatHP = 0;
+    tbl = boss04EpitaphActTbl;
+    SetPatternTbl(tbl);
+    m_patMode = 2;
+    if (!CheckEpitaph() && m_reservePred) {
+        ExecPattern(15, 0, 0, 0);
+    }
+    else {
+        m_reservePred = 0;
+        patIndex = ExecPatternIndex(tbl, 0);
+    }
+    ChangeAction(12, 3, 4);
+    moveSpd = 0.0f;
+}
+
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1441_5EBEE0);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkPrediction__8ccBoss04Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkDrainAtk__8ccBoss04Fv);
@@ -226,17 +320,86 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThunderStorm__8ccBoss04Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnGroundQuake__8ccBoss04Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnMagicCamera__8ccBoss04FP6ccChar);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnMagicCamera__8ccBoss04FPfPfPfs);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OffMagicCamera__8ccBoss04Fi);
+void ccBoss04::OffMagicCamera(int resetMode)
+{
+    if (resetMode) {
+        if (bossCam) {
+            bossCam->SetMode(6, 0.0f, 0, 0);
+        }
+    }
+    else {
+        changeCamera(2);
+    }
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkBackDash__8ccBoss04Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkJump__8ccBoss04Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkWander__8ccBoss04Fv);
+void ccBoss04::OnThinkJump()
+{
+}
+
+void ccBoss04::OnThinkWander()
+{
+    ChangeNextPattern();
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkChase__8ccBoss04Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkEscape__8ccBoss04Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkTransfer__8ccBoss04Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkEpitaph__8ccBoss04Fv);
+void ccBoss04::OnThinkEpitaph()
+{
+    actCount++;
+    moveSpd = 0.0f;
+    ZERO_VECTOR(moveVector);
+    ccSetDirc(&dirc[2], targetDirc, 0x100);
+    if (m_stopTime > 0) {
+        if (m_stopCounter++ <= m_stopTime) {
+            return;
+        }
+        m_stopTime = 0;
+    }
+    else if (m_stopTime == -1) {
+        return;
+    }
+    else if (m_stopTime == -2) {
+        if (skillID) {
+            return;
+        }
+        m_stopTime = 0;
+    }
+    targetChar = SelectTarget(0, 999999.0f);
+    if (ccCheckTarget(targetChar)) {
+        CalcTargetInfo();
+        ChangeNextPattern();
+    }
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkEpitaphWave__8ccBoss04Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkDashCenter__8ccBoss04Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkDead__8ccBoss04Fv);
+void ccBoss04::OnThinkDead()
+{
+    switch (actProccess) {
+    case 0:
+        moveSpd = 0.0f;
+        ZERO_VECTOR(moveVector);
+        ccDeleteCmnd(this);
+        // FAKEMATCH: a provisional declaration alters MWCC's float argument order.
+        struct zzSw_0 {
+            int a;
+        };
+        m_effDead = BeginDeadEffect(2000.0f, 2000.0f);
+        actProccess++;
+        break;
+    case 1:
+        if (m_effDead && !m_effDead->m_bEnabled) {
+            m_effDead = 0;
+        }
+        if (anmStatus && !m_effDead) {
+            OnExit();
+        }
+        break;
+    }
+}
+
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit2048_5EBEF0);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkSkill__8ccBoss04Fv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit2081_5EBF00);
