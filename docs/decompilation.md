@@ -241,6 +241,9 @@ callee's own loads, which recovers retail's order where a direct expression does
 not: toppage's and opening's `SetActiveView`, roottown's and opening's `DelLight`,
 and opening's coordinate helpers (`GetObjCoord`, `GetWorldPos`, `SetCoordPos`).
 
+In `ccFacePanel::Draw`, assigning each label to the retail `name` local before
+`MakePacketStr()` keeps the string address ahead of the font-pointer load.
+
 Lighting clears its four vectors in one native asm block. Separate C stores let
 the scheduler move call-argument setup between the stores.
 

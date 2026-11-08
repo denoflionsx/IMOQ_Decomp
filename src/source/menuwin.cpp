@@ -1,4 +1,3 @@
-#include "include_asm.h"
 #include "source/ccSaveData.h"
 #include "source/dtmenu.h"
 #include "source/menuwin.h"
@@ -1399,68 +1398,73 @@ ccFacePanel::~ccFacePanel()
     delete face;
 }
 
-#ifdef NON_MATCHING
-// The font reloads before both MakePacketStr calls are scheduled ahead of the string address.
 void ccFacePanel::Draw(float x, float y, int a)
 {
-    float bx;
-    int len;
+    char* name;
+    int n0;
+    float hsx;
+    int hp;
+    int mhp;
+    int sp;
+    int msp;
 
-    ccKanjiStrlen(saveData->spcParam[0].base.name);
+    n0 = ccKanjiStrlen(saveData->spcParam[0].base.name);
     win->SetColor(7);
     win->SetAlpha(a);
     win->SetPos(x, y);
     win->DispTarget(8, 1);
-    bx = 74.0f + x;
+    hsx = 74.0f + x;
     win->SetTexPos(68, 128, 2);
     SetTexSize(win, 8, 16);
     SetScale(win, 8.0f, 25.0f);
     win->ctrl |= 0x20;
-    win->SetPos(bx, 6.0f + (24.0f + y));
+    win->SetPos(hsx, 6.0f + (24.0f + y));
     win->MakePacket(1, 1);
-    win->SetPos(10.0f + bx, 6.0f + (52.0f + y));
+    win->SetPos(10.0f + hsx, 6.0f + (52.0f + y));
     win->MakePacket(1, 1);
     win->ctrl &= ~0x20;
     SetScale(win, 80.0f, 25.0f);
-    win->SetPos(8.0f + bx, 6.0f + (24.0f + y));
+    win->SetPos(8.0f + hsx, 6.0f + (24.0f + y));
     win->MakePacket(0, 1);
     SetScale(win, 60.0f, 25.0f);
-    win->SetPos(8.0f + (10.0f + bx), 6.0f + (52.0f + y));
+    win->SetPos(8.0f + (10.0f + hsx), 6.0f + (52.0f + y));
     win->MakePacket(0, 1);
     SetScale(win, 8.0f, 25.0f);
-    win->SetPos(80.0f + (8.0f + bx), 6.0f + (24.0f + y));
+    win->SetPos(80.0f + (8.0f + hsx), 6.0f + (24.0f + y));
     win->MakePacket(1, 1);
-    win->SetPos(60.0f + (8.0f + (10.0f + bx)), 6.0f + (52.0f + y));
+    win->SetPos(60.0f + (8.0f + (10.0f + hsx)), 6.0f + (52.0f + y));
     win->MakePacket(1, 1);
     win->SetTexPos(0, 128, 1);
     SetScale(win, 84.0f, 16.0f);
     SetTexSize(win, 84, 16);
-    win->SetPos(6.0f + bx, 24.0f + y);
+    win->SetPos(6.0f + hsx, 24.0f + y);
     win->MakePacket(0, 1);
-    win->SetPos(6.0f + bx, 52.0f + y);
+    win->SetPos(6.0f + hsx, 52.0f + y);
     win->MakePacket(1, 1);
     win->SetTexPos(84, 128, 1);
     SetTexSize(win, 8, 8);
-    len = saveData->spcParam[0].maxHP * 56 / saveData->spcParam[0].maxHP;
-    SetScale(win, len, 8.0f);
-    win->SetPos(84.0f + (6.0f + bx) - 56.0f - 2.0f, 4.0f + (24.0f + y));
+    hp = mhp = saveData->spcParam[0].maxHP;
+    n0 = hp * 56 / mhp;
+    SetScale(win, n0, 8.0f);
+    win->SetPos(84.0f + (6.0f + hsx) - 56.0f - 2.0f, 4.0f + (24.0f + y));
     win->SetColor(0x508030ul);
     win->SetAlpha(a);
     win->MakePacket(0, 1);
-    if (len < 56) {
-        SetScale(win, 56 - len, 8.0f);
+    if (n0 < 56) {
+        SetScale(win, 56 - n0, 8.0f);
         win->SetColor(18);
         win->SetAlpha(a);
         win->MakePacket(0, 1);
     }
-    len = saveData->spcParam[0].maxSP * 56 / saveData->spcParam[0].maxSP;
-    SetScale(win, len, 8.0f);
-    win->SetPos(84.0f + (6.0f + bx) - 56.0f - 2.0f, 4.0f + (52.0f + y));
+    sp = msp = saveData->spcParam[0].maxSP;
+    n0 = sp * 56 / msp;
+    SetScale(win, n0, 8.0f);
+    win->SetPos(84.0f + (6.0f + hsx) - 56.0f - 2.0f, 4.0f + (52.0f + y));
     win->SetColor(0x805030ul);
     win->SetAlpha(a);
     win->MakePacket(0, 1);
-    if (len < 56) {
-        SetScale(win, 56 - len, 8.0f);
+    if (n0 < 56) {
+        SetScale(win, 56 - n0, 8.0f);
         win->SetColor(18);
         win->SetAlpha(a);
         win->MakePacket(0, 1);
@@ -1469,12 +1473,14 @@ void ccFacePanel::Draw(float x, float y, int a)
     font->SetType(2);
     font->SetColor(22);
     font->SetAlpha(a);
-    font->ccSprite::SetPos(16.0f + (6.0f + bx) - 10.0f, 38.0f + y);
-    font->MakePacketStr("---/---", 0);
+    font->ccSprite::SetPos(16.0f + (6.0f + hsx) - 10.0f, 38.0f + y);
+    name = "---/---";
+    font->MakePacketStr(name, 0);
     font->SetColor(22);
     font->SetAlpha(a);
-    font->ccSprite::SetPos(16.0f + (6.0f + bx) - 10.0f, 66.0f + y);
-    font->MakePacketStr("---/---", 0);
+    font->ccSprite::SetPos(16.0f + (6.0f + hsx) - 10.0f, 66.0f + y);
+    name = "---/---";
+    font->MakePacketStr(name, 0);
     face->SetColor(7);
     face->SetAlpha(a);
     face->SetPos(x, y);
@@ -1484,7 +1490,3 @@ void ccFacePanel::Draw(float x, float y, int a)
     win->SendPacket();
     face->SendPacket();
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", Draw__11ccFacePanelFffi);
-#endif
-
