@@ -31,7 +31,30 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", KyviaExModeOn__9kyviaCoreF
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", CoreVoice__9kyviaCoreFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", Think__9kyviaCoreFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", ThinkESCAPE__9kyviaCoreFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", ChangeAttribute__9kyviaCoreFv);
+// Toggles the core's attribute and reloads its parameters, keeping HP and death state.
+void kyviaCore::ChangeAttribute()
+{
+    int TempDead;
+
+    if (!KyviaExFlg) {
+        TempDead = 0;
+        if (condition.dead == 1) {
+            TempDead = 1;
+        }
+        if (!Myattribute) {
+            Myattribute = 1;
+        }
+        else {
+            Myattribute = 0;
+        }
+        SetCoreBaseParam(KyviaLV, Myattribute);
+        HP = DmgCount;
+        if (TempDead) {
+            condition.dead = 1;
+        }
+    }
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", CharHoldON__9kyviaCoreFPfii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", FadeCore__9kyviaCoreFv);
 void kyviaCore::EndFadeEX()
@@ -113,7 +136,23 @@ void kyviaCore::SetEnterPos(float* Setpos)
 }
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", SetSpPoint__9kyviaCoreFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", Slave__9kyviaCoreFv);
+void kyviaCore::Slave()
+{
+    int i;
+    kyviaGomora* slv;
+    int sn;
+
+    for (i = 0; i < 4; i++) {
+        if (slaveNum[i]) {
+            slv = (kyviaGomora*)slaveCtrl[i];
+            for (sn = 0; sn < slaveNum[i]; sn++) {
+                slv->Main();
+                slv++;
+            }
+        }
+    }
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", EntrySlave__9kyviaCoreFii);
 void kyviaCore::StepGomoraList()
 {
@@ -127,7 +166,19 @@ void kyviaCore::StepGomoraList()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", StepAllGomoraList__9kyviaCoreFv);
+void kyviaCore::StepAllGomoraList()
+{
+    kyviaGomora* slv;
+    int i;
+
+    slv = (kyviaGomora*)slaveCtrl[0];
+    for (i = 0; i < 5; i++) {
+        slv->ListStepUp(DeadCount);
+        slv->KyviaStep++;
+        slv++;
+    }
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", KillGomora__9kyviaCoreFv);
 // Orders every living slave to attack.
 int kyviaCore::AtkGomora()
@@ -147,8 +198,61 @@ int kyviaCore::AtkGomora()
     return DeadCou;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", FadeOutGomora__9kyviaCoreFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", FadeInGomora__9kyviaCoreFv);
+void kyviaCore::FadeOutGomora()
+{
+    kyviaGomora* slv;
+    int i;
+
+    slv = (kyviaGomora*)slaveCtrl[0];
+    for (i = 0; i < slaveNum[0]; i++) {
+        if (slv->state != 2 && slv->state != 3) {
+            slv->SetGomoraState(6);
+        }
+        slv++;
+    }
+}
+
+void kyviaCore::FadeInGomora()
+{
+    kyviaGomora* slv;
+    int i;
+
+    slv = (kyviaGomora*)slaveCtrl[0];
+    for (i = 0; i < slaveNum[0]; i++) {
+        if (slv->state != 2 && slv->state != 3) {
+            slv->SetGomoraState(5);
+        }
+        slv++;
+    }
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", EntryGomora__9kyviaCoreFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", StartGomora__9kyviaCoreFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", CheckGomoraSkillAct__9kyviaCoreFi);
+void kyviaCore::StartGomora()
+{
+    kyviaGomora* slv;
+    kyviaGomora* now;
+
+    slv = (kyviaGomora*)slaveCtrl[0];
+    if (slv[NowGomoraNum].GetAttribute() != 4) {
+        now = &slv[NowGomoraNum];
+        now->timeFlg = 1;
+        now->state = 1;
+    }
+}
+
+// Returns 1 if a slave other than ID is in action 4.
+int kyviaCore::CheckGomoraSkillAct(int ID)
+{
+    kyviaGomora* slv;
+    int i;
+
+    slv = (kyviaGomora*)slaveCtrl[0];
+    for (i = 0; i < slaveNum[0]; i++) {
+        if (i != ID && slv->CheckActNum() == 4) {
+            return 1;
+        }
+        slv++;
+    }
+    return 0;
+}
+
