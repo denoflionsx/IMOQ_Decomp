@@ -272,6 +272,12 @@ separate field comparisons and signed division for page rounding.
 those field reads as raw 64-bit shifts adds redundant exponent narrowing in
 EE GCC 2.96. The packed fields preserve the original extraction and class paths.
 
+`_calloc_r` restores dlmalloc's scoped `MALLOC_ZERO` macro, rather than flattening
+its small-block clearing into the caller. The macro's local byte count affects
+EE GCC 2.96 register allocation and `memset` argument preparation. The chunk
+fields and macro follow Doug Lea's public-domain malloc 2.6.4 in
+[newlib 1.9](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/stdlib/mallocr.c).
+
 ## Native startup assembly
 
 `source/crt0` is a handwritten bootstrap, maintained as `src/source/crt0.s` with
