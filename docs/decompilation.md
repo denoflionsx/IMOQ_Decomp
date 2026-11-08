@@ -551,6 +551,19 @@ including the receiver. Mailer's `ResWindow` computes its last `SetPos` y value 
 loading `resmask`; `BottomRowY(hi, Sety)` reproduces that, while the same arithmetic
 written in place does not, and no float node's `hascall` byte changes it.
 
+When call arguments repeat, check the inline wrappers before tuning order. In enemy's
+`actEscape`, `actMove(dirc[2], p, t, p, ...)` is `actSlide(t, p, ...)`; only the wrapper
+reproduces retail's argument order. `actFollow` likewise expands to `actMove(t, p, t, p, ...)`.
+
+A dead copy can keep a branch MWCC would otherwise fold. In `ccEnemy::selectAttack`,
+`i = lsi; goto found;` (with `found` using `i`) gives retail's `bc1f` plus `b`; a bare
+`goto found` becomes `bc1t`. A redundant `(char*)` cast on `strcpy`'s destination array
+likewise makes `animEnemy` compute the destination before the source.
+
+Inline asm placed directly in a function body (the `ZERO_VECTOR` macro) uses enough
+arena to push later float nodes into fresh memory. `ccEnemy::dispEnemy`'s `600.0f`
+argument order needed the `ClearVector` inline instead.
+
 In `ccFacePanel::Draw`, assigning each label to the retail `name` local before
 `MakePacketStr()` keeps the string address ahead of the font-pointer load.
 
