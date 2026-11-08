@@ -190,6 +190,15 @@ public:
 }; /* size 0x29580 */
 typedef char check_size_ccBoss04[sizeof(ccBoss04) == 0x29580 ? 1 : -1];
 
+inline void OpenDrainMenu(ccMenuCtrl* m, int n)
+{
+    m->streamNum = 68;
+    m->streamFlag = 1 << n;
+    m->openReqNum = 0x104A;
+    m->mode = 0;
+    m->firstTime = 1;
+}
+
 static int boss04NormalActTbl[52] = { 2, 60, 4, 1, 2, 90, 17, 3, 10, 0, 2, 60, 1, 6, 1000, 3, 14, 3, 17, 10, 0, 2, 60, 4, 2, 60, 1, 3, 6, 1000, 10, 0, 2, 60, 17, 2, 90, 15, 2, 30, 6, 1000, 2, 90, 4, 2, 90, 1, 2, 120, 17, -1 };
 
 static int boss04SuperActTbl[50] = { 2, 60, 16, 3, 17, 2, 30, 10, 0, 2, 90, 6, 1500, 4, 2, 60, 1, 2, 60, 14, 2, 60, 17, 10, 0, 2, 60, 17, 10, 0, 2, 60, 17, 2, 90, 15, 2, 30, 6, 1000, 2, 90, 4, 2, 90, 1, 2, 120, 17, -1 };
@@ -240,7 +249,36 @@ ccBoss04::~ccBoss04()
     delete anmw;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", Affect__8ccBoss04Fv);
+void ccBoss04::Affect()
+{
+    int* tbl;
+
+    if (affectType == 21 || (actForbid != 2 && !lockPlayer)) {
+        ccBoss::Affect();
+        switch (affectType) {
+        case 21:
+            maxHP = HP = 5000;
+            break;
+        case 1:
+        case 3:
+            if (m_patMode || GetPP() < GetMaxPP() >> 1) {
+                break;
+            }
+            tbl = boss04SuperActTbl;
+            SetPatternTbl(tbl);
+            m_patMode = 1;
+            if (!CheckEpitaph() && m_reservePred) {
+                ExecPattern(15, 0, 0, 0);
+            }
+            else {
+                m_reservePred = 0;
+                patIndex = ExecPatternIndex(tbl, 0);
+            }
+            break;
+        }
+    }
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", Think__8ccBoss04Fv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1272_5EBEC8);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", ExecPatternIndex__8ccBoss04FPii);
@@ -312,7 +350,34 @@ void ccBoss04::OnThinkDrain()
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1441_5EBEE0);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkPrediction__8ccBoss04Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkDrainAtk__8ccBoss04Fv);
+void ccBoss04::OnThinkDrainAtk()
+{
+    switch (actProccess) {
+    case 0:
+        targetChar = SelectTarget(0, 999999.0f);
+        if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+            ExecPattern(2, -1, 0, 0);
+            break;
+        }
+        CalcTargetInfo();
+        LockPlayer(0);
+        EraseCmndTarget();
+        OpenDrainMenu(ccMenu, ccPartyManager.CheckMemberID(targetChar->base->id));
+        actProccess++;
+        break;
+    case 1:
+        if (ccMenu->CheckMenuType() == -1) {
+            if (ccCheckTarget(targetChar) && !targetChar->condition.dead) {
+                targetChar->EntryAffect(this, 13, 0, 0, 0);
+            }
+            UnlockPlayer();
+            EntryCmndTarget();
+            ChangeNextPattern();
+        }
+        break;
+    }
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkExecPrediction__8ccBoss04Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnMeteoSworm__8ccBoss04Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnIceBreak__8ccBoss04Fv);
@@ -435,7 +500,45 @@ void ccBoss04::OnThinkEpitaph()
 }
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkEpitaphWave__8ccBoss04Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkDashCenter__8ccBoss04Fv);
+void ccBoss04::OnThinkDashCenter()
+{
+    float p[4];
+
+    SpdUp(50.0f, 50.0f);
+    switch (actProccess) {
+    case 0:
+        EraseCmndTarget();
+        actProccess++;
+        ccSeOn3D(0xE5, pos);
+        break;
+    case 1:
+        if ((actCount & 3) == 3) {
+            EntryAfterImage(&m_eai);
+            if (actCount == 3) {
+                ccSeOn3DNote(0x39, pos, 0x37);
+                ccSeOn3D(0xE5, pos);
+            }
+        }
+        if (actCount > 120) {
+            actProccess++;
+            break;
+        }
+        sceVu0CopyVector(p, dashPos);
+        ccTransPosW2P(p, p);
+        moveDirc = ccGetDirc(posP, p);
+        if (ccGetDist(posP, p) < 200.0f) {
+            actProccess++;
+        }
+        dirc[2] = moveDirc;
+        actCount++;
+        break;
+    case 2:
+        EntryCmndTarget();
+        ChangeNextPattern();
+        break;
+    }
+}
+
 void ccBoss04::OnThinkDead()
 {
     switch (actProccess) {
