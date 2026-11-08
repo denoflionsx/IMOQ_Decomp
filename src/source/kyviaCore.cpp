@@ -4,6 +4,14 @@
 #include "source/calc.h"
 #include "source/sndlib.h"
 #include "stdlib.h"
+#include "math.h"
+#include "source/gamectrl.h"
+#include "source/party.h"
+
+#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
+
+extern ccParticleGeneratorParam CoreGenerator[];
+extern ccParticleForceFieldParam CoreGeneratorForceField[];
 
 static char* kyviaCoreAnmTbl[18] = {
     "ANM_ex0cnut0", "ANM_ex0cdmg0", "ANM_ex0cdmg0", "ANM_ex0cmag0", "ANM_ex0cmag0", 0, 0, 0, 0,
@@ -34,7 +42,35 @@ kyviaCore::~kyviaCore()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", Action__9kyviaCoreFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", Main__9kyviaCoreFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", Affect__9kyviaCoreFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", StartInit__9kyviaCoreFv);
+// Places the core at a random angle around DiscPos and starts its aura.
+void kyviaCore::StartInit()
+{
+    float InitPos[4];
+    float InitMat[4][4];
+    ccParticleGenerator* gp;
+
+    sceVu0UnitMatrix(InitMat);
+    ZERO_VECTOR(InitPos);
+    if (KyviaLV > 4) {
+        InitPos[1] = 500.0f;
+    }
+    else {
+        InitPos[1] = 5.0f;
+    }
+    sceVu0RotMatrixZ(InitMat, InitMat, ccRandF(3.1415927f));
+    sceVu0ApplyMatrix(InitPos, InitMat, InitPos);
+    sceVu0AddVector(pos, InitPos, DiscPos);
+    OnDraw();
+    gp = new ccParticleGenerator(CoreGenerator, CoreGeneratorForceField, 0, 0, 0);
+    gp->syncPosType = 0;
+    gp->syncPos = pos;
+    startParticleGenerator(gp);
+    DeadFlg = 0;
+    timeMode = 1;
+    SetSpPoint();
+    ConeVoiceCou = 0;
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", ActionStart__9kyviaCoreFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", ActionStart_K__9kyviaCoreFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", KyviaExModeOn__9kyviaCoreFv);
@@ -91,8 +127,55 @@ void kyviaCore::ChangeAttribute()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", CharHoldON__9kyviaCoreFPfii);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", FadeCore__9kyviaCoreFv);
+// Holds party members within RangeX by RangeY of Vec.
+void kyviaCore::CharHoldON(float* Vec, int RangeX, int RangeY)
+{
+    ccChar* ch;
+    float X;
+    float Y;
+    float pos[4];
+    int i;
+
+    for (i = 0; i < 3; i++) {
+        ch = ccPartyManager.memberChar[i];
+        if (ccCheckTarget(ch)) {
+            sceVu0CopyVector(pos, ch->pos);
+            X = fabs(pos[0] - Vec[0]);
+            Y = fabs(pos[1] - Vec[1]);
+            if (X < RangeX && Y < RangeY) {
+                ch->EntryAffect(this, 5, -1, 0, 0);
+            }
+        }
+    }
+}
+
+// Fades the core in (state 7) or out (state 8) by 0.05 per frame.
+void kyviaCore::FadeCore()
+{
+    if (0.0f == timeFlg) {
+        switch (CoreState) {
+        case 7:
+            Alpha += 0.05f;
+            if (Alpha > 1.0f) {
+                timeFlg = 1.0f;
+                CoreState = tempState;
+                Alpha = 1.0f;
+                FadeFlg = 1;
+                EntryCmndTarget();
+            }
+            break;
+        case 8:
+            Alpha -= 0.05f;
+            if (Alpha < 0.0f) {
+                Alpha = 0.0f;
+                FadeFlg = 1;
+                CoreState = 6;
+            }
+            break;
+        }
+    }
+}
+
 void kyviaCore::EndFadeEX()
 {
     timeFlg = 1.0f;
@@ -189,7 +272,33 @@ void kyviaCore::Slave()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", EntrySlave__9kyviaCoreFii);
+// Starts the first exited slave in group sn with order on; returns its slave ID or -1.
+int kyviaCore::EntrySlave(int sn, int on)
+{
+    int ret;
+    kyviaGomora* slv;
+    int i;
+
+    ret = -1;
+    slv = (kyviaGomora*)slaveCtrl[sn];
+    for (i = 0; i < slaveNum[sn]; i++) {
+        if (slv->CheckExit()) {
+            if (!KyviaExFlg) {
+                slv->SetMasterPos(&pos);
+            }
+            else {
+                slv->SetMasterPos(&GomoraKpos);
+            }
+            slv->OffExit();
+            slv->Order(on);
+            ret = slv->CheckSlaveID();
+            break;
+        }
+        slv++;
+    }
+    return ret;
+}
+
 void kyviaCore::StepGomoraList()
 {
     int i;

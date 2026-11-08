@@ -3,7 +3,23 @@
 
 #include "libvu0.h"
 
-class ccParticleForceFieldParam;
+class ccLayer;
+
+class ccParticleGeneratorParam {
+public:
+    /* 0x00 */ char unk_00[0x38]; // not reconstructed yet
+}; /* size 0x38 */
+
+class ccParticleForceFieldParam {
+public:
+    /* 0x00 bit 0 */ unsigned char calcType : 1;
+    /* 0x01 */ unsigned char fieldType;
+    /* 0x02 */ unsigned char forceType;
+    /* 0x04 */ unsigned short rotate;
+    /* 0x08 */ float radius;
+    /* 0x10 */ sceVu0FVECTOR force;
+}; /* size 0x20 */
+typedef char check_size_ccParticleForceFieldParam[sizeof(ccParticleForceFieldParam) == 0x20 ? 1 : -1];
 
 class ccParticleForceField {
 public:
@@ -12,6 +28,51 @@ public:
     /* 0x20 */ sceVu0FVECTOR scale;
 }; /* size 0x30 */
 typedef char check_size_ccParticleForceField[sizeof(ccParticleForceField) == 0x30 ? 1 : -1];
+
+class ccParticleGenerator {
+public:
+    /* 0x00 */ ccParticleGeneratorParam* param;
+    /* 0x04 bit 0 */ unsigned char distSW : 1;
+    /* 0x04 bit 1 */ unsigned char gSyncFlag : 1;
+    /* 0x04 bit 2 */ unsigned char pSyncFlag : 1;
+    /* 0x04 bit 3 */ unsigned char pStopFlag : 1;
+    /* 0x04 bit 4 */ unsigned char syncPosType : 1;
+    /* 0x04 bit 5 */ unsigned char syncPosType2 : 1;
+    /* 0x04 bit 6 */ int strFlag : 2;
+    /* 0x05 bit 0 */ unsigned char pauseFlag : 1;
+    /* 0x06 */ signed short pCnt;
+    /* 0x08 */ signed short gAge;
+    /* 0x0A */ signed short gLife;
+    /* 0x0C */ signed short pLife;
+    /* 0x0E */ signed short pNum;
+    /* 0x10 */ signed short regularlyOfst;
+    /* 0x14 */ void* syncRot;
+    /* 0x18 */ void* syncPos;
+    /* 0x1C */ void* syncPos2;
+    /* 0x20 */ int* syncSW;
+    /* 0x24 */ float gRate;
+    /* 0x28 */ float gRateCnt;
+    /* 0x2C */ signed short pTexMod;
+    /* 0x30 */ ccParticleGenerator* next;
+    /* 0x34 */ ccParticleForceField* ff[4];
+    /* 0x44 */ ccLayer* layer;
+    /* 0x50 */ sceVu0FVECTOR rot;
+    /* 0x60 */ sceVu0FVECTOR pos;
+    /* 0x70 */ sceVu0FVECTOR pos2;
+    /* 0x80 */ sceVu0FVECTOR offset;
+    /* 0x90 */ sceVu0FVECTOR offset2;
+    /* 0xA0 */ sceVu0FVECTOR velocity;
+    /* 0xB0 */ sceVu0FMATRIX mat;
+    /* 0xF0 */ char killFlag;
+    /* 0xF1 */ char endFlag;
+    /* 0xF4 */ unsigned int sn;
+
+    ccParticleGenerator(ccParticleGeneratorParam* gen, ccParticleForceFieldParam* ff0, ccParticleForceFieldParam* ff1, ccParticleForceFieldParam* ff2,
+                        ccParticleForceFieldParam* ff3);
+}; /* size 0x100 */
+typedef char check_size_ccParticleGenerator[sizeof(ccParticleGenerator) == 0x100 ? 1 : -1];
+
+void startParticleGenerator(ccParticleGenerator* gp);
 
 void ccParticleExplode(float* pos, float* speed, float scale, int type);
 
