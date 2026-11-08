@@ -84,13 +84,37 @@ public:
     /* 0x23C */ BootMem_Control* m_APP_BootMem;
     /* 0x240 */ NextDataLoad_Control* m_APP_NextDataLoad;
 
+    int Main();
+    int LogoMain();
+    void MOVEcount();
+    void AllAnimate();
+    void AllTransparency();
+    void AllDraw();
+    void ChangeMainAct(int mode);
+    void SetVolCcs();
+    void Init();
+    void Delete();
     ccOpening_Control();
     ~ccOpening_Control();
-    void SetVolCcs();
-    int PlayBootMemCard();
-    int LogoMain();
     void PlayOpeningStream();
-    int Main();
+    int PlayBootMemCard();
+    void PlayNeutral();
+    void PlayNewGame();
+    void PlayParodyGame();
+    void PlayDataLoad();
+    void PlayOption();
+    void PlayNextData();
+    void MoveCurNut();
+    void SwitchCur(int cur);
+    void EndDataLoad();
+    void SetStream(ccStream* ccs);
+    void SetBootMemCard();
+    void SetNeutral();
+    void SetNewGame();
+    void SetDataLoad();
+    void SetOption(int mode);
+    void SetNextData(int mode);
+    void SetParodyGame();
 }; /* size 0x250 */
 typedef char check_size_ccOpening_Control[sizeof(ccOpening_Control) == 0x250 ? 1 : -1];
 
