@@ -1289,10 +1289,6 @@ void ccNoiz::SetNoizBs(int bs)
     if (bs > 0) {
         cntBs = bs;
         cntBsRem = 6;
-        // FAKEMATCH: a provisional declaration alters MWCC's float argument order.
-        struct zzSw_0 {
-            int a;
-        };
         bsample->SetReflex(1.028f, 0.0f, 0x50808080);
     }
     else if (bs == 0) {
