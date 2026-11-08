@@ -235,6 +235,7 @@ public:
     void EntryAffect(ccChar* ch, short t, short p0, short p1, short p2);
 #ifdef CCCHAR_ENEMY_PARAM
     void ClearCondition(ccEnemyParam* ep);
+    void CalcReal(int flag);
 #endif
 }; /* size 0xe0 */
 
