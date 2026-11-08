@@ -5,11 +5,14 @@
 #include "source/boss.h"
 #include "source/bosscam.h"
 #include "source/calc.h"
+#include "source/gamectrl.h"
 #include "system/libcc3d.h"
 #include "system/libccs2.h"
 #include "system/thread.h"
 
 class ccTscb;
+
+#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
 void effRadiateSomething(float* pos, float* dirc, float scale, int a, int b);
 
@@ -267,7 +270,32 @@ int ccBoss08_b::IsValidArea(float* _posP)
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnMagicCamera__10ccBoss08_bFPfPfPfi);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkNeutral__10ccBoss08_bFv);
+void ccBoss08_b::OnThinkNeutral()
+{
+    moveSpd = 0.0f;
+    ZERO_VECTOR(moveVector);
+    ccSetDirc(&dirc[2], targetDirc, 0x100);
+    if (m_stopTime > 0) {
+        if (m_stopCounter++ <= m_stopTime) {
+            return;
+        }
+        m_stopTime = 0;
+    }
+    else if (m_stopTime == -1) {
+        return;
+    }
+    else if (m_stopTime == -2) {
+        if (skillID) {
+            return;
+        }
+        m_stopTime = 0;
+    }
+    targetChar = SelectTarget(0, 999999.0f);
+    if (ccCheckTarget(targetChar)) {
+        CalcTargetInfo();
+        ChangeNextPattern();
+    }
+}
 
 void ccBoss08_b::OnThinkDmg()
 {
