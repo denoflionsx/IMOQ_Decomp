@@ -163,6 +163,8 @@ void ccHitMarkDisp(ccChar* v, ccChar* p);
 void ccClearSpcCondition();
 void ccBossEffWaveShockCreate(float* pos, float* dirc, float scale);
 int ccBossEffLaserShotCreate(float* pos, float* tpos, float speed);
+void ccBoss03BlurParamCB(float*, float*, unsigned int*);
+void ccEntryCmnd(ccChar* cmnd);
 ccIBossEff* ccGetBossEffAdrs(int id);
 extern int compulsionGameOver;
 
@@ -185,6 +187,29 @@ inline void GetWorldPos(float* pos, ccCoord* c)
 {
     c->UpdateLWMatrix();
     sceVu0CopyVector(pos, c->lwMatrix[3]);
+}
+
+// Points the event camera at vp from offset, rotated by d. The name is ours.
+inline void MagicCamera(float* vp, float* d, float* offset)
+{
+    sceVu0FMATRIX mat;
+    sceVu0FVECTOR cp;
+    sceVu0FVECTOR op;
+    sceVu0FVECTOR vpP;
+    sceVu0FVECTOR cpP;
+
+    sceVu0UnitMatrix(mat);
+    sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+    sceVu0RotMatrixX(mat, mat, d[0]);
+    sceVu0RotMatrixY(mat, mat, d[1]);
+    sceVu0RotMatrixZ(mat, mat, d[2]);
+    sceVu0ApplyMatrix(op, mat, offset);
+    ccTransPosW2P(vpP, vp);
+    sceVu0AddVector(cpP, op, vpP);
+    ccTransPosP2W(cp, cpP);
+    changeCamera(3);
+    cameraSetPos(cp, 3);
+    cameraSetView(vp, 3);
 }
 
 inline void OpenDrainMenu(ccMenuCtrl* m, int n)
@@ -249,7 +274,60 @@ void ccThBoss06(ccTscb* tscb)
     }
 }
 
+#ifdef NON_MATCHING
+// The actAnmTbl store allocates this and the table address to swapped registers.
+ccBoss06::ccBoss06()
+{
+    SetBaseParam(ccGetBossParam(5), &param);
+    actAnmTbl = BOSS06AnmTbl;
+    OffExit();
+    OnDraw();
+    OnBodyHit();
+    OnCheatHP();
+    CopyPosOf(pos, (ccChar*)plw.pw);
+    CopyDircOf(dirc, (ccChar*)plw.pw);
+    pos[1] -= 500.0f;
+    pos[2] += 50.0f;
+    sceVu0CopyVector(bodyHit.pos, pos);
+    bodyHit.radius = base->width;
+    bodyHit.height = base->height;
+    bodyHit.type = base->type;
+    bodyHit.SetHitSW(bodyHitSW);
+    ccsc = ccStream::GetCCSAdrs("x61");
+    anm = new ccAnm;
+    ChangeAction(0, 0, 1);
+    anmw = new ccAnm;
+    anmBall = new ccAnm;
+    anmBallCharge = new ccAnm;
+    m_light = 0;
+    ccEntryCmnd(this);
+    m_effLaser = 0;
+    m_effMagic = 0;
+    m_effDead = 0;
+    m_light = 0;
+    m_lightRot = 0.0f;
+    m_stageEff = -1;
+    ClearVector(m_ballPos);
+    m_bLaserEnd = 0;
+    m_skillID = 0;
+    m_effStart = 0;
+    m_effDead = 0;
+    m_prevActNum = 0;
+    m_orgBlurParamFunc = 0;
+    InitCenterPos();
+    InitAfterImage(anm, 32);
+    InitBossEffect(32);
+    InitStageEffect();
+    InitBossCamera(250.0f, 1000.0f);
+    sceVu0CopyVector(m_transferPos, centerPos);
+    bossBlur->Enable();
+    SetBlurFunc(bossBlur, ccBoss03BlurParamCB);
+    SetBlendTypeAfterImage(0);
+    SetPatternMode(0);
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", __ct__8ccBoss06Fv);
+#endif
 ccBoss06::~ccBoss06()
 {
     delete anm;
@@ -1031,5 +1109,77 @@ void ccBoss06::OnThinkDataDrainAtk()
         break;
     }
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss06", lit1913_5EC410);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss06", OnThinkMagic__8ccBoss06Fv);
+void ccBoss06::OnThinkMagic()
+{
+    int cnt;
+    float vp[4];
+    float d[4];
+    float offset[4];
+    int wt;
+    float h;
+
+    cnt = actCount++;
+    switch (actProccess) {
+    case 0:
+        targetChar = SelectTarget(0, 999999.0f);
+        if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+            ExecPattern(2, -1, 0, 0);
+            break;
+        }
+        CalcTargetInfo();
+        ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
+        m_stageEff = BeginStageEffect(0x64000000, 15, 15, 3000);
+        LockPlayer(1);
+        EraseCmndTarget();
+        h = 200.0f;
+        sceVu0CopyVector(vp, targetPos);
+        vp[2] = h;
+        ClearVector(d);
+        d[2] = targetDirc;
+        ClearVector(offset);
+        offset[0] = 1000.0f;
+        MagicCamera(vp, d, offset);
+        actProccess++;
+        break;
+    case 1:
+        if (cnt == 15) {
+            int tbl[4] = { 0xE4, 0xDC, 0xCC, 0x104 };
+
+            m_skillID = tbl[abs(ccSys->count % 4)];
+            ccItemSkillRequest(this, targetChar, m_skillID, 1);
+            actCount = 0;
+            actProccess++;
+        }
+        break;
+    case 2:
+        switch (m_skillID) {
+        case 0xE4:
+            wt = 90;
+            break;
+        case 0xDC:
+            wt = 120;
+            break;
+        case 0xCC:
+            wt = 150;
+            break;
+        case 0x104:
+            wt = 120;
+            break;
+        }
+        if (cnt == wt) {
+            EndStageEffect(m_stageEff, 0x64000000, 15);
+            actCount = 0;
+            actProccess++;
+        }
+        break;
+    case 3:
+        if (cnt == 15) {
+            EntryCmndTarget();
+            ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
+            UnlockPlayer();
+            changeCamera(2);
+            ChangeNextPattern();
+        }
+        break;
+    }
+}
