@@ -331,7 +331,50 @@ void kyviaCore::CoreVoice(int Mode)
 }
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", Think__9kyviaCoreFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", ThinkESCAPE__9kyviaCoreFv);
+// Speeds up along the path and fades out, then returns with the other attribute.
+void kyviaCore::ThinkESCAPE()
+{
+    switch (ThinkProccess) {
+    case 0:
+        TempTimeMode = timeMode;
+        ThinkProccess++;
+        TempTime = timeCount;
+        timeCount = 5.0f * timeCount;
+        EraseCmndTarget();
+        EscapeCou = 0;
+        if (!Myattribute) {
+            if (Aura) {
+                Aura->pauseFlag = 1;
+            }
+        }
+        else if (Aura2) {
+            Aura2->pauseFlag = 1;
+        }
+        break;
+    case 1:
+        AFcou++;
+        Alpha -= 0.015f;
+        if (Alpha <= 0.0f) {
+            Alpha = 0.0f;
+        }
+        if (AFcou > AFtiming) {
+            AFcou = 0;
+        }
+        if (AFcou == 1) {
+            t.transparency = Alpha;
+            EntryAfterImage(&t);
+        }
+        if (0.0f == Alpha && EscapeCou == 2) {
+            CoreState = 0;
+            timeCount = TempTime;
+            ThinkProccess = 0;
+            ChangeAttribute();
+            ChangeAction(0, 0, 4);
+        }
+        break;
+    }
+}
+
 // Toggles the core's attribute and reloads its parameters, keeping HP and death state.
 void kyviaCore::ChangeAttribute()
 {
@@ -752,7 +795,55 @@ void kyviaCore::ActionDecision()
     targetChar = SelectTarget(CharFlg, 999999.0f);
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", SwitchActionPattern__9kyviaCoreFv);
+// Moves the core along its spline path, one segment per timeMode.
+void kyviaCore::SwitchActionPattern()
+{
+    switch (CoreState) {
+    case 0:
+        break;
+    case 4:
+        ThinkESCAPE();
+        break;
+    case 6:
+    case 7:
+    case 8:
+        return;
+    case 10:
+        break;
+    }
+    if (!KyviaExFlg) {
+        if (time > 1.0f) {
+            time = 0.0f;
+            timeMode++;
+            if (CoreState == 4) {
+                EscapeCou++;
+            }
+            ThinkLock = 1;
+        }
+        switch (timeMode) {
+        case 1:
+            MoveSpline(SpVec1, SpVec1, SpVec2, SpVec3);
+            break;
+        case 2:
+            MoveSpline(SpVec1, SpVec2, SpVec3, SpVec4);
+            break;
+        case 3:
+            MoveSpline(SpVec2, SpVec3, SpVec4, SpVec4);
+            break;
+        case 4:
+            SetSpPoint();
+            timeMode = 1;
+            break;
+        }
+        if (timeFlg) {
+            time += timeCount;
+        }
+    }
+    else {
+        EscapeCou = 2;
+    }
+}
+
 // Places the core on the Catmull-Rom spline through the four points at parameter time.
 void kyviaCore::MoveSpline(float* point1, float* point2, float* point3, float* point4)
 {
