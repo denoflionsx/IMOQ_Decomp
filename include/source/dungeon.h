@@ -91,6 +91,32 @@ public:
 }; /* size 0x4c */
 typedef char check_size_ROOMDATA[sizeof(ROOMDATA) == 0x4c ? 1 : -1];
 
+class GIMMICKDATA {
+public:
+    /* 0x00 */ int floor;
+    /* 0x04 */ int index;
+    /* 0x08 */ int x;
+    /* 0x0C */ int y;
+    /* 0x10 */ int type;
+    /* 0x14 */ int kind;
+    /* 0x18 */ int flag;
+    /* 0x1C */ int direc;
+}; /* size 0x20 */
+typedef char check_size_GIMMICKDATA[sizeof(GIMMICKDATA) == 0x20 ? 1 : -1];
+
+class EDITDUNGEON {
+public:
+    /* 0x00 */ int evNumber;
+    /* 0x04 */ int index;
+    /* 0x08 */ ROOMDATA* roomname;
+    /* 0x0C */ int roomnum;
+    /* 0x10 */ GIMMICKDATA* gimname;
+    /* 0x14 */ int gimnum;
+}; /* size 0x18 */
+typedef char check_size_EDITDUNGEON[sizeof(EDITDUNGEON) == 0x18 ? 1 : -1];
+
+EDITDUNGEON* GetEditDungeonPtr(int evNumber);
+
 class DUNGEON {
 public:
     /* 0x00 */ int code;
@@ -165,6 +191,33 @@ public:
     /* 0xD38A8 */ FIREFLY* firefly[5];
     /* 0xD38BC */ ccAnm* tree;
     /* 0xD38C0 */ LEAF* leaf[20];
+
+    DUNGEON(int n);
+    ~DUNGEON();
+    void Generate();
+    void GetStartPosition(float* pos);
+    int GotoNextRoom(float* nxt, float* now);
+    int GetLevel()
+    {
+        return level;
+    }
+    int GetDownRoom()
+    {
+        return DownRoom[level];
+    }
+    void Draw();
+    void SetCenter(float x, float y);
+    void AddCenter(float x, float y);
+    float GetHeight(float x, float y);
+    void GetRoom2DPos(int* pos2d);
+    void ClearRoom();
+    void SetRoom(int floor, int block);
+    void RoomSelect(float* nxt, int floor, int block);
+    int ShowMap();
+    void SetIDOL();
+    void SetItemBox();
+    void SetMagicCircle();
+    void EntryBreakObject();
 }; /* size 0xd3910 */
 typedef char check_size_DUNGEON[sizeof(DUNGEON) == 0xd3910 ? 1 : -1];
 

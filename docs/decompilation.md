@@ -34,6 +34,11 @@ the relevant types, globals, and mangled function prototypes. Preserve field
 offsets and alignment. Use fixed-width types for MWCC's 64-bit `long` fields:
 m2c's context model treats `long` as 32-bit even with this target.
 
+If Splat names a switch table `litNNN`, rename it to `jtbl_NNN` in the ignored
+analysis copy, including its references. m2c recognizes jump tables by name;
+leaving the literal name can prevent it from resolving an indirect jump.
+Keep the generated assembly and project symbols unchanged.
+
 m2c parses C declarations. The [sprite context](../tools/m2c_context/sprite.c)
 embeds `ccSprite` as `ccMask`'s base and represents whole GS registers as `u64`.
 The example's opaque-pointer warnings are expected.
@@ -101,7 +106,17 @@ fallbacks carry their retail symbol alignment, just like writable data fallbacks
 Omit Splat's zero-filled
 "unreferenced pad" blocks; compiler alignment recreates them.
 
+A compiled member call can also leave an undefined symbol beside a same-named
+function fallback. Keep the function exported and let MWLD resolve that reference;
+localizing both symbols breaks callers in other units. The ELF adapter's local
+placeholder binding does not localize exported function definitions.
+
 ## Layout and ownership
+
+Event-area and town classes have shared headers with their recovered layouts.
+Their base destructors are nonvirtual, so world management selects concrete
+derived types when deleting them. Sharing the declarations preserves those
+destructor bindings without duplicating class layouts in the manager.
 
 `configure.py` generates one Metrowerks linker command file (LCF) from Splat's
 entries. `ld_legacy_generation` keeps ROM order, including initializer code after
@@ -519,6 +534,19 @@ those register mismatches.
 `ccGame::SetInBattleDist()` is also inferred. Calling it captures the game pointer
 before loading the distance constant in `thinkGold`.
 
+World management's `FindEventAreaInfo()`, `FindEventAreaCCS()`, and
+`GetLastRoom()` are inferred inline helpers. The lookup captures the event code before scanning the table; the room
+accessor evaluates the destination before loading the scene-change receiver.
+
+The inferred inline `DUNGEON::GetLevel` and `GetDownRoom` accessors preserve
+argument evaluation in `WORLD_MAN::Enter`; the latter selects `DownRoom[level]`.
+Their names are inferred from the accessed fields and existing getter conventions.
+
+`SetDungeonTexClut` retains an event lookup whose result is unused. Its `flag`
+local first supplies the default palette value, then receives the unused event
+flag. The first server's field switch includes empty cases 2–7 and 9; those labels
+preserve the eleven-entry jump table rather than a four-case comparison chain.
+
 The desktopMode notification predicates, active-camera selection, reset setter,
 and full-screen fade helper are inferred inline APIs; their names are ours.
 They preserve the expression temporaries and fixed fade bounds seen in callers.
@@ -681,6 +709,13 @@ leaves an empty block once coalesced; its alignment NOP then sits before the loo
 label, and the back edge branches past it. `ccSortCmnd` matches with the copy
 hoisted above the `if` chain, where retail's back edge lands on the NOP.
 
+`source/fractal` uses `-inline auto,level=8`. Retail's `FIREFLY2` destructor
+contains nine copies of its recursive body before the remaining destructor call;
+the default depth produces two. Depth eight matches the reconstructed destructor
+and the other reconstructed functions in the unit without an explicit `inline`
+on its definition. Check both compiler-only and placeholder objects when changing
+this setting.
+
 Initialized function-local `static int` and `static float` variables generate a
 one-byte `init$...` guard, even for constants. Reconstruct the initializer rather
 than declaring the compiler's flag in C++.
@@ -773,6 +808,55 @@ not one version for every library member. Library code remains assembly.
 - [SPPS](https://github.com/Daniel-McCarthy/SPPS/blob/main/Makefile) and [memory-of-alessa](https://github.com/dreamingmoths/memory-of-alessa/blob/main/Makefile): native MWLD integration.
 
 Progress includes SDK code that PaRappa excludes, so percentages are not directly comparable.
+
+## Firefly motion reconstruction
+
+`source/fractal` reconstructs the firefly effects and natural-spline helpers.
+The spline advances its integer frame by a float step, wraps to key zero after
+the last key, and evaluates the current cubic segment. The firefly retains a
+position trail and spawns short-lived child effects with randomized directions.
+Signed random temporaries in the motion routines differ from the unsigned
+conversion used to choose a new base position.
+
+The stream/name overload of `ccEff`'s constructor is inferred. It performs the
+stream lookup before initializing the effect. Its inline boundary preserves the
+argument evaluation order at the two allocations in `FIREFLY2::Move`; flattening
+the lookup into the caller changes the stream/name load order. The declaration
+is scoped to this unit to preserve compiler state in other units. Recursive child
+destruction uses the verified inline-depth setting above.
+
+## World initialization reconstruction
+
+`WORLD_MAN::GO` has a guarded reconstruction of its layer allocation, town and
+field selection, dungeon generation, and shadow setup. The inferred four-argument
+`ccLayer::SetFrame` overload centers its view at half its dimensions. The inferred
+shadow setters and `ccDrawEnv::SetShadowPacket` preserve receiver evaluation before
+stores and buffer-address calculation. Their names are inferred from the fields.
+
+Compiler-only comparison leaves two retail `nop` instructions unresolved: one
+following the invalid event-area null write and one in the following event lookup.
+The assembly fallback remains linked, and this function is excluded from progress.
+The tentative inline APIs are scoped to `WORLD_MAN_INIT_API`, which the guarded
+draft enables; unneeded inline definitions can disturb MWCC literal ordering in
+other translation units.
+
+
+## Shadow normal reconstruction
+
+`system/shadow.cpp` includes a `NON_MATCHING` reconstruction of
+`SetShadowNormal2`, with the retail `Spad00` scratchpad layout. The helper
+subtracts the first vertex from the other two, forms an integer cross product,
+and normalizes it to find an existing direction whose dot product exceeds
+`0.99609375f`. New directions retain the integer normal and a floating-point
+copy scaled by `1 / 16777216`; the latter comes from VU0 `vitof12` followed by
+division by 4096. Its fourth component is cleared after conversion.
+
+The current source uses 64-bit products to preserve the retail cross product's
+wide intermediates. MWCC emits `__muldi3` calls for these expressions, while
+retail uses paired `mult`/`mult1` instructions and reads both product halves.
+The original inline integer-vector API still needs reconstruction. The attempt
+remains excluded from linked code and progress; use
+`--nonmatching main/system/shadow` to compare it.
 
 ## Shiftability
 

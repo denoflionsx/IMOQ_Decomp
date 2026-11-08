@@ -68,7 +68,18 @@ public:
     {
         Init(chunk, n);
     }
+#ifdef CCEFF_STREAM_CONSTRUCTOR
+    ccEff(class ccStream* stream, char* name, int n);
+#endif
     void Init(ccEffChunk* chunk, int n);
+    int GetPrim()
+    {
+        return prim;
+    }
+    void SetPrim(int value)
+    {
+        prim = value;
+    }
     void Draw(float* pos, unsigned short frame);
     void Draw(unsigned short frame);
     void SetRenderState(CC_RENDER_STATE_TYPE type, int value);

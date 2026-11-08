@@ -64,6 +64,16 @@ public:
         return field;
     }
 
+    int GetTown()
+    {
+        return town;
+    }
+
+    int GetServer()
+    {
+        return server;
+    }
+
     int GetFieldPrev()
     {
         return fieldPrev;
@@ -77,6 +87,11 @@ public:
     int GetDungeonPrev()
     {
         return dungeonPrev;
+    }
+
+    int GetBlock()
+    {
+        return block;
     }
 
     int GetFloor()

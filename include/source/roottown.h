@@ -38,9 +38,7 @@ public:
     void SetCenter(float x, float y);
     void AddCenter(float x, float y);
     float GetHeight(float x, float y);
-    virtual void Draw()
-    {
-    }
+    virtual void Draw();
     virtual void DrawBG()
     {
     }

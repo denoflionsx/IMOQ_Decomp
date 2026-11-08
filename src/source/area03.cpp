@@ -14,20 +14,7 @@
 #include "system/syslayer.h"
 #include "system/system.h"
 
-class EVENTAREA03 : public EVENTAREA {
-public:
-    /* 0x1C4 */ int cnt;
-    /* 0x1C8 */ int flag;
-
-    EVENTAREA03();
-    ~EVENTAREA03();
-    void DrawBG();
-    void DrawObj();
-    void DrawObj2();
-    void DrawFloor();
-    void Draw();
-}; /* size 0x1cc */
-typedef char check_size_EVENTAREA03[sizeof(EVENTAREA03) == 0x1cc ? 1 : -1];
+#include "source/area03.h"
 
 class LIGHT_INFO {
 public:

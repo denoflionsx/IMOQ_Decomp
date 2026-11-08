@@ -628,7 +628,7 @@ segments:
   - {start: 0x277cb0, type: sdata, name: source/snddtbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/snddtbl.cpp, section: .sdata, linker_section_order: .sdata}
   - [0x277cf4, sdata, source/strdemo]
-  - [0x277d20, sdata, source/world_man]
+  - [0x277d20, .sdata, source/world_man]
   - [0x277d28, sdata, source/evmng]
   - [0x277d60, sdata, source/evWav1]
   - {start: 0x277d70, type: sdata, name: source/menumsg, linker_entry: false}
