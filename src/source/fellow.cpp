@@ -3,6 +3,10 @@
 #define WORLD_MAN_TRANS_CENTER
 #include "include_asm.h"
 #include "math.h"
+#include "stdlib.h"
+#include "system/libcc3d_clump.h"
+#include "system/libccs.h"
+#include "source/mother.h"
 #include "source/common.h"
 #include "source/gamectrl.h"
 #include "source/world_man.h"
@@ -62,6 +66,39 @@ public:
 extern ccFellow* nowFellowPtr;
 extern int SelectAttackSkillResult;
 extern ccSPC ccSpcManager;
+extern int gateHackingOutID;
+
+// Only the members this file uses; see spc.cpp.
+class STPOS {
+public:
+    /* 0x00 */ float type;
+    /* 0x04 */ float xp;
+    /* 0x08 */ float yp;
+    /* 0x0C */ float zp;
+    /* 0x10 */ float rot_z;
+    /* 0x20 */ sceVu0FVECTOR pos;
+    /* 0x30 */ sceVu0FVECTOR dirc;
+}; /* size 0x40 */
+
+extern STPOS StartPos[5];
+
+typedef void (*ccNoteFunc)(ccAnmNote*);
+
+// Inferred inline APIs; their names are ours.
+inline void* GetChunk(ccStream* s, char* name)
+{
+    return s->GetChunkAdrsF(name, 0);
+}
+
+inline ccNoteFunc& NoteFunc(ccAnm* a)
+{
+    return a->funcNoteProcess;
+}
+
+inline void CopyVec(float* d, float* s)
+{
+    sceVu0CopyVector(d, s);
+}
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
@@ -69,6 +106,8 @@ void ccSkillRequest(ccChar* cmnd, ccChar* target, int id);
 void effLevelUp(ccChar* ch);
 void ccEntryCmnd(ccChar* cmnd);
 int ccCheckGtHackAnm();
+int ccCheckGtHack();
+void ccRestoreSpcCondition(ccChar* ch);
 void ccSeSetParamSPC(unsigned int param, ccChar* ch);
 void ccEffPawSmoke(ccChar* ch, float spd);
 ccItemParam* ccGetItemParam(int i);
@@ -96,7 +135,140 @@ ccFellow::~ccFellow()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/fellow", Initialize__8ccFellowFPPc);
+void ccFellow::Initialize(char** mtbl)
+{
+    EVENTAREA_INFO* info;
+
+    partyFlag = ccSpcManager.registry[SpcListNum].partyFlag;
+    id = ccSpcManager.registry[SpcListNum].id;
+    if (partyFlag == 1) {
+        ccRestoreSpcCondition(this);
+    }
+    speed = ((ccSpcParam*)personality)->velocity;
+    followSW = 1;
+    targetChar = 0;
+    targetFlag = 0;
+    dispWait = 0;
+    atkDellay = (rand() >> 3) & 0x1F;
+    if (!HP) {
+        SP = 0;
+        condition.dead = 4;
+        ghostFlag = 1;
+        cloak = 0.5f;
+    }
+    switch (condition.dead) {
+    case 5:
+        condition.dead = 0;
+        ghostFlag = 0;
+        break;
+    case 2:
+    case 3:
+    case 4:
+        condition.dead = 4;
+        ghostFlag = 1;
+        cloak = 0.5f;
+        break;
+    }
+    skillID = 0;
+    skillStatus = 0;
+    *(u_long128*)diskOffset = 0;
+    CopyVec(pos, StartPos[SpcListNum].pos);
+    CopyVec(dirc, StartPos[SpcListNum].dirc);
+    if (worldman->GetTransMode()) {
+        worldman->GetTransCenter(diskOffset);
+        sceVu0SubVector(diskOffset, pos, diskOffset);
+        diskOffset[3] = 1.0f;
+    }
+    sceVu0CopyVector(bodyHit.pos, pos);
+    bodyHit.radius = ((ccSpcParam*)personality)->base.width;
+    bodyHit.height = ((ccSpcParam*)personality)->base.height / 2.0f;
+    bodyHit.type = 6;
+    bodyHit.mask2 = 0x40000001;
+    bodyHit.HitDisable();
+    ccsc = ccSpcManager.registry[SpcListNum].body;
+    clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
+    anm = new ccAnm;
+    anm->ApplyClump(clump, ccsc);
+    if (worldman->GetFieldType() == 4 && !game->dungeon) {
+        goto town;
+    }
+    switch (game->area) {
+    case 1:
+    town:
+        if (!game->areaPrev) {
+            info = worldman->GetEventAreaInfo();
+            if (ccCheckGtHack() && gateHackingOutID != -1 && volumeNum < 4) {
+                dispSW = 0;
+                dispWait = 0x41;
+                SetActNum(2);
+                if (!condition.dead) {
+                    bodyHit.HitEnable();
+                }
+            }
+            else {
+                transferLag = rand() % 4 * 5;
+                SetActNum(13);
+            }
+        }
+        else if (game->areaPrev == 2) {
+            SetActNum(2);
+            if (!condition.dead) {
+                bodyHit.HitEnable();
+            }
+        }
+        else {
+            SetActNum(2);
+            if (!condition.dead) {
+                bodyHit.HitEnable();
+            }
+        }
+        break;
+    case 0:
+        transferLag = rand() % 4 * 5;
+        SetActNum(13);
+        break;
+    case 2:
+        if (worldman->warpFlag) {
+            SetActNum(13);
+        }
+        else {
+            SetActNum(2);
+            if (!condition.dead) {
+                bodyHit.HitEnable();
+            }
+        }
+        break;
+    default:
+        SetActNum(2);
+        if (!condition.dead) {
+            bodyHit.HitEnable();
+        }
+        break;
+    }
+    motionTbl = mtbl;
+    anm->SetAnm((ccAnmChunk*)GetChunk(ccsc, motionTbl[actNum]), 0);
+    NoteFunc(anm) = ccFellowCheckNote;
+    objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
+    if (((ccSpcParam*)personality)->job == 4) {
+        objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_weaponr", 0, 0);
+    }
+    else {
+        objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
+    }
+    EquipWeapon();
+    if (dispSW && !(CheckBootStatus() & 4)) {
+        ccEntryCmnd(this);
+    }
+    if (CheckBootStatus() & 4) {
+        ccCheckGtHack();
+    }
+    affectFunc = fellowsAffectFunc;
+    SetBootStatus(CheckBootStatus());
+    if (actNum != 2) {
+        restraintSW = 1;
+    }
+}
+
 void ccFellow::Main()
 {
     float dc[4];

@@ -122,6 +122,7 @@ public:
     // Provisional header boundary: extra declarations change MWCC literal ordering.
     int GetTransMode();
     void GetTransCenter(float* center);
+    class EVENTAREA_INFO* GetEventAreaInfo();
 #endif
     void Get2DMapInfo(int* mm);
     unsigned char* Get2DMapPtr();
