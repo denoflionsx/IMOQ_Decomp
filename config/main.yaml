@@ -63,7 +63,7 @@ segments:
   - [0xdde8, c, sdk/sceGsResetPath]
   - [0xde50, asm, sdk/sceGsSetDefDispEnv]
   - [0xe0c0, c, sdk/sceGsPutDispEnv]
-  - [0xe180, asm, sdk/sceGszbufaddr]
+  - [0xe180, c, sdk/sceGszbufaddr]
   - [0xe248, asm, sdk/sceGsSetDefDrawEnv]
   - [0xe430, asm, sdk/sceGsSetDefClear]
   - [0xe538, asm, sdk/sceGsPutDrawEnv]
