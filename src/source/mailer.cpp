@@ -461,7 +461,6 @@ void MailList_control::Resetmail()
     }
 }
 
-#ifdef NON_MATCHING
 int MailList_control::AddMailList()
 {
     int Flg;
@@ -473,7 +472,7 @@ int MailList_control::AddMailList()
     NewFlg = 0;
     parodyFlag = saveData->parodyFlag;
     for (no = 0; no < 326; no++) {
-        mn = saveData->mailOrderList[no];
+        mn = saveData->GetMailOrder(no);
         if (mn < 0) {
             break;
         }
@@ -513,9 +512,6 @@ int MailList_control::AddMailList()
     }
     return NewFlg;
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/mailer", AddMailList__16MailList_controlFv);
-#endif
 
 ccMailData* MailList_control::MailList()
 {
