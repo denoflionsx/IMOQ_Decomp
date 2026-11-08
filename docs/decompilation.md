@@ -613,7 +613,10 @@ out-of-line constructor still calls.
 At `-O2,p`, labels inside structured loops receive eight-byte alignment
 (`0x49ADC0`). A backward `goto` does not establish the same loop context;
 rewriting it as `do`/`while` can add alignment NOPs, as in `HeuristicType1` and
-`EXMoveCur`.
+`EXMoveCur`. A copy at the top of an `else` that only feeds the following loop
+leaves an empty block once coalesced; its alignment NOP then sits before the loop
+label, and the back edge branches past it. `ccSortCmnd` matches with the copy
+hoisted above the `if` chain, where retail's back edge lands on the NOP.
 
 Initialized function-local `static int` and `static float` variables generate a
 one-byte `init$...` guard, even for constants. Reconstruct the initializer rather
