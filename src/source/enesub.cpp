@@ -4,9 +4,11 @@
 #include "math.h"
 #include "stdlib.h"
 #include "source/calc.h"
+#include "source/camera.h"
 #include "source/effect.h"
 #include "source/enemy.h"
 #include "source/enesub.h"
+#include "source/hit.h"
 #include "source/player.h"
 #include "source/common.h"
 #include "source/world_man.h"
@@ -21,6 +23,7 @@
 class ccDummyPosRotChunk;
 
 unsigned int hsv2rgb(unsigned int hsv);
+void ccPiLimit(float* rot);
 class ccEff;
 
 class cczEffDlVert {
@@ -463,7 +466,46 @@ void ccPrimRadiate::delLight()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", create__13ccPrimRadiateFv);
+void ccPrimRadiate::create()
+{
+    class S {
+    public:
+        float rot[4];
+        float crot[4];
+        float mat[4][4];
+    };
+    S* s;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    sceVu0CopyVector(s->rot, rot);
+    if (type & 1) {
+        if (checkCameraType() == 1) {
+            cameraGetRot2(s->crot, camID);
+        }
+        else {
+            cameraGetRot(s->crot, camID);
+        }
+        s->rot[1] = -s->crot[0];
+        ccPiLimit(&s->rot[1]);
+        s->rot[2] = 1.5707964f + s->crot[2];
+        ccPiLimit(&s->rot[2]);
+        s->rot[3] = 0.0f;
+    }
+    sceVu0UnitMatrix(s->mat);
+    sceVu0RotMatrixX(s->mat, s->mat, s->rot[0]);
+    sceVu0RotMatrixY(s->mat, s->mat, s->rot[1]);
+    sceVu0RotMatrixZ(s->mat, s->mat, s->rot[2]);
+    if (part) {
+        if (type & 4) {
+            createPlate(s->mat);
+        }
+        else if (type & 8) {
+            createRing(s->mat);
+        }
+    }
+    ccSys->spadAdrs = (unsigned int)s;
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", createPlate__13ccPrimRadiateFPA4_f);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", createRing__13ccPrimRadiateFPA4_f);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", disp__13ccPrimRadiateFP10ccPrimPart);
@@ -485,7 +527,42 @@ void ccPrimRadiate::ctrl()
 {
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ccCheckDustColor__FP6ccChar);
+// Picks the dust particle type from the ground attribute under a character.
+int ccCheckDustColor(ccChar* tp)
+{
+    float p[4];
+    int ha;
+    int c;
+
+    sceVu0CopyVector(p, tp->pos);
+    ccLandHitCheck(p, 0x20000000);
+    ha = checkHitResultAttlibute() & 0xF0F0F0;
+    switch (ha) {
+    case 0x606060:
+    case 0x505050:
+    case 0x404040:
+    case 0xE0E0E0:
+    case 0xD0D0D0:
+    case 0xC0C0C0:
+    case 0x90B0C0:
+    case 0x7090A0:
+    case 0x507080:
+    case 0x405060:
+    case 0x304050:
+        c = 0x74;
+        break;
+    case 0x8080F0:
+    case 0x70C0E0:
+    case 0x60B0D0:
+    case 0xC0D000:
+    case 0xB0C000:
+    default:
+        c = 0x75;
+        break;
+    }
+    return c;
+}
+
 void ccEnemyEffDust(float* lpos, int num, float scale)
 {
     ccEnemyEffDust(lpos, num, scale, 30, 0x6D);
