@@ -18,6 +18,7 @@ float sinf(float x);
 float sqrtf(float x);
 float cosf(float x);
 float tanf(float x);
+float scalbnf(float x, int n);
 float fmodf(float x, float y);
 float modff(float x, float* iptr);
 #ifdef __cplusplus
