@@ -126,6 +126,7 @@ GCC_FLAGS = {
     'sdk/strcmp': '-O2 -G0',
     'sdk/cos': '-O2 -G0',
     'sdk/std': '-O2 -G0',
+    'sdk/__smakebuf': '-O2 -G0',
     'sdk/__fpcmp_parts_d': '-O2 -G0',
     'sdk/_sceSDC': '-O2 -G0',
     'sdk/__malloc_lock': '-O2 -G0',

@@ -763,3 +763,14 @@ That control flow preserves separate conditional moves for infinity and zero
 results. EE GCC 2.96 matches the complete function. The adapted source retains
 GCC's original notice and runtime linking exception; GPL text is in
 `licenses/GPL-2.0.txt`.
+
+`sdk/__smakebuf.c` restores newlib's stream-buffer allocation and terminal
+line-buffering path with EE GCC 2.96. `newlib_stat.h` follows the non-SVR4
+[newlib stat layout](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/include/sys/stat.h),
+with the [underlying types](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/include/sys/types.h)
+using 64-bit EE `long` for file sizes, times, and block fields. Its `0x68`-byte
+extent and mode at `0x4` reproduce the retail stack frame and access. Retail
+uses the fixed `BUFSIZ`/block size of 1024 rather than `HAVE_BLKSIZE` handling.
+The [original makebuf source](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/stdio/makebuf.c)
+was developed by the University of California, Berkeley; redistribution terms
+remain in `licenses/BSD-UC-1990.txt`.
