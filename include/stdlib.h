@@ -1,6 +1,8 @@
 #ifndef STDLIB_H
 #define STDLIB_H
 
+#define RAND_MAX 0x7FFFFFFF
+
 #ifdef __cplusplus
 extern "C" {
 #endif
