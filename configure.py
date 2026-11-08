@@ -121,6 +121,7 @@ GCC_FLAGS = {
     'sdk/__pack_d': '-O2 -G0',
     'sdk/sinf': '-O2 -G0',
     'sdk/__fixunssfdi': '-O2 -G0',
+    'sdk/fflush': '-O2 -G0',
     'sdk/__malloc_lock': '-O2 -G0',
     'sdk/TerminateLibrary': '-O2 -G0',
 }
