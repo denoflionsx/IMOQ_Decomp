@@ -409,10 +409,16 @@ void ccEnemyG::action()
     }
 }
 #ifdef NON_MATCHING
-// Float literal order differs in cases 2 and 3.
+// Float literal order differs at every call site except case 1.
 void ccEnemyG::moveEG()
 {
-    *(int*)&targetDirc &= 0xFFE00000;
+    int* ldircP;
+    int ldirc;
+
+    ldircP = (int*)&targetDirc;
+    ldirc = *ldircP;
+    ldirc &= 0xFFE00000;
+    *ldircP = ldirc;
     switch (actNum) {
     case 0:
         if (targetFlag) {
@@ -469,9 +475,9 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", moveEG__8ccEnemyGFv);
 // Float literal order differs in cases 3 and 4.
 void ccEnemyG::moveEGG()
 {
-    float dd;
-    float ls;
     int le;
+    float ls;
+    float dd;
 
     switch (actNum) {
     case 0:
@@ -1139,13 +1145,13 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyG", moveGold__8ccEnemyGFv);
 // Float literal order differs in the crisis-rate terms.
 void ccEnemyG::actEscapeGold(float zoom)
 {
-    float crisisAccel;
-    float crisisSpeed;
+    float lraise;
+    float lp;
+    float crisisDirc;
     float crisisRotate;
     float crazyParam;
-    float crisisDirc;
-    float lp;
-    float lraise;
+    float crisisSpeed;
+    float crisisAccel;
 
     switch (goldParam[0]) {
     case 0:
