@@ -73,7 +73,7 @@ segments:
   - [0xecc8, asm, sdk/sceGsSetDefLoadImage]
   - [0xeeb0, asm, sdk/sceGsExecLoadImage]
   - [0xf030, asm, sdk/sceGsSyncVCallback]
-  - [0xf0d0, asm, sdk/sceGsSetHalfOffset]
+  - [0xf0d0, c, sdk/sceGsSetHalfOffset]
   - [0xf158, asm, sdk/memclr]
   - [0xfc28, asm, sdk/sceDevVu0CheckBusy]
   - [0x10038, asm, sdk/sceDevVif0Reset]
