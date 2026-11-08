@@ -52,6 +52,7 @@ GCC_FLAGS = {
     'sdk/dptofp': '-O2 -G0',
     'sdk/__fixsfdi': '-O2 -G0',
     'sdk/sceGsResetPath': '-O2 -G0',
+    'sdk/__muldi3': '-O2 -G0',
 }
 GCC_VERSIONS = {'sdk/_defStopDMA': '2.9', 'sdk/sceGsResetPath': '2.9'}
 GCC_AS_VERSIONS = {'sdk/__fixsfdi': '2.9', 'sdk/sceGsResetPath': '2.96'}

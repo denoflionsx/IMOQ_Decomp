@@ -161,7 +161,7 @@ segments:
   - [0x27e00, c, sdk/atan2f]
   - [0x27e18, c, sdk/fmodf]
   - [0x27e30, c, sdk/sqrtf]
-  - [0x27e48, asm, sdk/__muldi3]
+  - [0x27e48, c, sdk/__muldi3]
   - [0x27ec0, asm, sdk/__divdi3]
   - [0x28558, asm, sdk/__moddi3]
   - [0x28be8, asm, sdk/__udivdi3]
