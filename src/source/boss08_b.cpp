@@ -5,10 +5,12 @@
 #include "source/boss.h"
 #include "source/bosscam.h"
 #include "source/calc.h"
+#include "source/menu.h"
 #include "source/player.h"
 #include "source/camera.h"
 #include "source/gamectrl.h"
 #include "system/libcc3d.h"
+#include "system/fade.h"
 #include "system/libccs2.h"
 #include "system/thread.h"
 
@@ -121,6 +123,26 @@ public:
 typedef char check_size_ccBoss08_b[sizeof(ccBoss08_b) == 0xFA5E0 ? 1 : -1];
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_b", lit1033_5EC720);
+
+static inline int CheckFadeOf(int id)
+{
+    return scFadeDef->CheckFade(id);
+}
+
+static inline void DeleteFadeOf(int id)
+{
+    scFadeDef->DeleteFade(id);
+}
+
+// Opens a menu stream. The name is ours.
+inline void OpenMenuStream(ccMenuCtrl* m, int stream, int flag)
+{
+    m->streamNum = stream;
+    m->streamFlag = flag;
+    m->openReqNum = 0x104A;
+    m->mode = 0;
+    m->firstTime = 1;
+}
 
 static int boss08BNormalActTbl[21] = { 2, 60, 4, 1, 2, 90, 17, 2, 120, 16, 3, 18, 2, 150, 4, 1, 3, 14, 2, 150, -1 };
 
@@ -431,7 +453,50 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkStarDust__10ccBoss08
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkBodyPress__10ccBoss08_bFv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkDie__10ccBoss08_bFv);
+void ccBoss08_b::OnThinkDie()
+{
+    int count;
+    sceVu0FVECTOR p;
+    sceVu0FVECTOR d;
+    sceVu0FVECTOR offset;
+
+    switch (actProccess) {
+    case 0:
+        EraseCmndTarget();
+        LockPlayer(0);
+        sceVu0CopyVector(p, pos);
+        p[2] += 200.0f;
+        ZERO_VECTOR(offset);
+        offset[0] = 1500.0f;
+        offset[2] = 200.0f;
+        sceVu0CopyVector(d, dirc);
+        OnMagicCamera(p, d, offset, 2);
+        m_stageEff = scFadeDef->EntryFlash3(90, 0x7FFF, 1, 0x80FFFFFF);
+        actProccess++;
+        break;
+    case 1:
+        count = actCount++;
+        if (condition.hold || ccMenu->CheckMenuType() != -1) {
+            break;
+        }
+        if (CheckFadeOf(m_stageEff)) {
+            DeleteFadeOf(m_stageEff);
+        }
+        OpenMenuStream(ccMenu, 0x55, 0);
+        OffDraw();
+        actProccess++;
+        break;
+    case 2:
+        if (ccMenu->CheckMenuType() == -1) {
+            if (bossCam) {
+                bossCam->SetMode(6, 0.0f, 0, 0);
+            }
+            OnExit();
+            ccDeleteCmnd(this);
+        }
+        break;
+    }
+}
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkMagic__10ccBoss08_bFv);
 
