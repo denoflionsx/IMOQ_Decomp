@@ -193,6 +193,7 @@ public:
 typedef char check_size_ccBoss04[sizeof(ccBoss04) == 0x29580 ? 1 : -1];
 
 void ccSeOnNote(int code, char note);
+void ccBossEffForceGeneratorCreate(float* pos, float* rot, float spd, float r, float h, int n, int life, int type);
 ccEffect* effSkillStart(ccChar* ch, int id, int p0, int p1);
 void ccItemSkillCompel(ccChar* cp, ccChar* tp, int id, int anm);
 void ccBossEffWaveShockCreate(float* pos, float* dirc, float scale);
@@ -882,7 +883,135 @@ void ccBoss04::OnThinkEscape()
     ccSetDirc(&dirc[2], moveDirc, 0x100);
 }
 
+#ifdef NON_MATCHING
+// ccBossEffForceGeneratorCreate's float arguments are loaded in a different order.
+void ccBoss04::OnThinkTransfer()
+{
+    ENTRYAFTERIMAGE_T t;
+    float ofs[4];
+    float mat[4][4];
+    float rot[4];
+    float p[4];
+    ENTRYAFTERIMAGE_T t2;
+    float a;
+    float r;
+
+    switch (actProccess) {
+    case 0:
+        LockPlayer(0);
+        EraseCmndTarget();
+        m_transparency = 1.0f;
+        m_rotZ = 0.0f;
+        actProccess++;
+        break;
+    case 1:
+        a = m_transparency - 0.016666668f;
+        if (a < 0.0f) {
+            a = 0.0f;
+            actProccess++;
+        }
+        m_transparency = a;
+        r = m_rotZ;
+        r += 0.62831855f;
+        if (r < -3.1415927f) {
+            r += 6.2831855f;
+        }
+        if (r > 3.1415927f) {
+            r -= 6.2831855f;
+        }
+        m_rotZ = r;
+        moveVector[1] = 16.666666f;
+        if (actCount++ == 10) {
+            t.color = -1;
+            t.colorAlpha = 0.0f;
+            t.colorSpd = 0.0f;
+            t.maxFrame = 0.0f;
+            t.transparency = 0.0f;
+            t.transSpd = 0.0f;
+            ClearVector(t.ss);
+            ClearVector(t.es);
+            t.scaleTime = 0.0f;
+            t.color = -1;
+            t.transSpd = (m_transparency - 1.0f) / 15.0f;
+            t.colorAlpha = 0.0f;
+            t.colorSpd = 0.0f;
+            t.transparency = m_transparency;
+            actCount = 0;
+        }
+        break;
+    case 2:
+        ZERO_VECTOR(ofs);
+        sceVu0UnitMatrix(mat);
+        sceVu0AddVector(posP, centerPosP, ofs);
+        posP[2] = 1000.0f;
+        ccTransPosP2W(pos, posP);
+        actProccess++;
+        break;
+    case 3:
+        ZERO_VECTOR(rot);
+        rot[0] = 1.5707964f;
+        rot[3] = -1.0f;
+        ccBossEffForceGeneratorCreate(pos, rot, 16.666666f, 1000.0f, 1000.0f, 16, 120, 5);
+        actCount = 0;
+        actProccess++;
+        break;
+    case 4:
+        a = m_transparency;
+        a += 0.016666668f;
+        if (a > 1.0f) {
+            a = 1.0f;
+        }
+        m_transparency = a;
+        r = m_rotZ;
+        r += 0.62831855f;
+        if (r > 3.1415927f) {
+            r -= 6.2831855f;
+        }
+        if (r < 3.1415927f) {
+            r += 6.2831855f;
+        }
+        m_rotZ = r;
+        moveVector[2] = -16.666666f;
+        sceVu0CopyVector(p, posP);
+        sceVu0AddVector(p, p, moveVector);
+        if (p[2] < 0.0f) {
+            ClearVector(moveVector);
+            posP[2] = 0.0f;
+            actProccess++;
+        }
+        if (actCount++ == 10) {
+            t2.color = -1;
+            t2.colorAlpha = 0.0f;
+            t2.colorSpd = 0.0f;
+            t2.maxFrame = 0.0f;
+            t2.transparency = 0.0f;
+            t2.transSpd = 0.0f;
+            ClearVector(t2.ss);
+            ClearVector(t2.es);
+            t2.scaleTime = 0.0f;
+            t2.color = -1;
+            t2.transSpd = (m_transparency - 1.0f) / 15.0f;
+            t2.colorAlpha = 0.0f;
+            t2.colorSpd = 0.0f;
+            t2.transparency = m_transparency;
+            actCount = 0;
+        }
+        break;
+    case 5:
+        ccTransPosP2W(pos, posP);
+        m_transparency = 1.0f;
+        UnlockPlayer();
+        EntryCmndTarget();
+        ChangeAction(0, 3, 4);
+        break;
+    }
+    setTransparency = transparency = m_transparency;
+    dirc[2] = m_rotZ;
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkTransfer__8ccBoss04Fv);
+#endif
+
 void ccBoss04::OnThinkEpitaph()
 {
     actCount++;
