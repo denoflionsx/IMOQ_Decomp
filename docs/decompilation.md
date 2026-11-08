@@ -264,6 +264,10 @@ reduce both halves. The compiler spills that union; retail instead extracts the
 upper half with `pcpyud` and keeps the entire comparison in registers. The native
 vector extraction interface and scheduling still need to be recovered.
 
+In `sceGszbufaddr`, EE GCC 2.9 combines the named `sceGsInterMode` and
+`sceGsFFMode` comparisons into one 64-bit masked load. The source retains the
+separate field comparisons and signed division for page rounding.
+
 ## Native startup assembly
 
 `source/crt0` is a handwritten bootstrap, maintained as `src/source/crt0.s` with
