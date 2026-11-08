@@ -343,6 +343,14 @@ constant construction, register assignment, and loop scheduling differ from
 retail with both pinned compiler profiles. Disabling instruction scheduling
 changes the comparison without resolving those differences.
 
+`sdk/memmove.c` is an unlinked draft with no source progress credit. It
+copies overlapping ranges backward and otherwise uses the aligned quadword-pair,
+8-byte, and byte loops. Its signed local length follows the existing `memcpy`
+draft. EE GCC 2.9 retains extra induction pointers and differs in saved destination,
+counter allocation, and scheduling; disabling strength reduction and GCSE removes
+some differences without recovering the retail object. Neither optimization
+setting is selected for this draft.
+
 `sdk/__ieee754_sqrtf.c` is an unlinked draft with no source progress credit.
 It reconstructs the trial-subtraction root, exponent-zero passthrough, negative
 input operation, and final guard-bit rounding. R4000 assembler scheduling
