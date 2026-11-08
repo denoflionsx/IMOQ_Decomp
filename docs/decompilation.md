@@ -168,6 +168,9 @@ SDK accessor names. Their calls preserve inline expression temporaries in sprite
 text rendering, file loading, and lighting. Unused definitions do not resolve
 those register mismatches.
 
+`ccGame::SetInBattleDist()` is also inferred. Calling it captures the game pointer
+before loading the distance constant in `thinkGold`.
+
 Lighting clears its four vectors in one native asm block. Separate C stores let
 the scheduler move call-argument setup between the stores.
 
