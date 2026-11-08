@@ -318,8 +318,69 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnMeteoSworm__8ccBoss04Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnIceBreak__8ccBoss04Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThunderStorm__8ccBoss04Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnGroundQuake__8ccBoss04Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnMagicCamera__8ccBoss04FP6ccChar);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnMagicCamera__8ccBoss04FPfPfPfs);
+void ccBoss04::OnMagicCamera(ccChar* tp)
+{
+    float cp[4];
+    float tpos[4];
+    float vp[4];
+
+    if (!tp) {
+        tp = targetChar;
+    }
+    changeCamera(3);
+    if (tp == targetChar || !ccCheckTarget(tp)) {
+        sceVu0CopyVector(tpos, targetPos);
+    }
+    else {
+        sceVu0CopyVector(tpos, tp->pos);
+    }
+    sceVu0CopyVector(vp, tpos);
+    vp[2] += 200.0f;
+    CalcEffectCameraPos(tpos, 1500.0f, cp);
+    cameraSetPos(cp, 3);
+    cameraSetView(vp, 3);
+    ZERO_VECTOR(m_predInfo.camPos);
+    ZERO_VECTOR(m_predInfo.camView);
+    m_predInfo.quakeSW = 0;
+    m_predInfo.quakeOffset = 0.0f;
+    m_predInfo.transparency = 1.0f;
+    m_predInfo.actCount = 0;
+    m_predInfo.revLayer = 0;
+    sceVu0CopyVector(m_predInfo.camPos, cp);
+    sceVu0CopyVector(m_predInfo.camView, tpos);
+}
+
+void ccBoss04::OnMagicCamera(float* vp, float* d, float* offset, short cameraID)
+{
+    sceVu0FMATRIX mat;
+    sceVu0FVECTOR cp;
+    sceVu0FVECTOR op;
+    sceVu0FVECTOR vpP;
+    sceVu0FVECTOR cpP;
+
+    sceVu0UnitMatrix(mat);
+    sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+    sceVu0RotMatrixX(mat, mat, d[0]);
+    sceVu0RotMatrixY(mat, mat, d[1]);
+    sceVu0RotMatrixZ(mat, mat, d[2]);
+    sceVu0ApplyMatrix(op, mat, offset);
+    ccTransPosW2P(vpP, vp);
+    sceVu0AddVector(cpP, op, vpP);
+    ccTransPosP2W(cp, cpP);
+    if (cameraID == 2) {
+        if (bossCam) {
+            bossCam->SetMode(5, 0.0f, 0, 0);
+            bossCam->SetFreeCamPosView(cp, vp);
+            cameraSetPos(cp, 3);
+        }
+    }
+    else {
+        changeCamera(cameraID);
+        cameraSetPos(cp, cameraID);
+        cameraSetView(vp, cameraID);
+    }
+}
+
 void ccBoss04::OffMagicCamera(int resetMode)
 {
     if (resetMode) {
@@ -382,10 +443,6 @@ void ccBoss04::OnThinkDead()
         moveSpd = 0.0f;
         ZERO_VECTOR(moveVector);
         ccDeleteCmnd(this);
-        // FAKEMATCH: a provisional declaration alters MWCC's float argument order.
-        struct zzSw_0 {
-            int a;
-        };
         m_effDead = BeginDeadEffect(2000.0f, 2000.0f);
         actProccess++;
         break;
