@@ -760,7 +760,24 @@ void NameEntry_Control::AllTlans()
     }
 }
 
-#ifdef NON_MATCHING
+static inline void SetPosition(ccSprite* s, int x, int y)
+{
+    s->dx = x;
+    s->dy = y;
+}
+
+static inline void SetScale(ccSprite* s, float w, float h)
+{
+    s->sx = w;
+    s->sy = h;
+}
+
+static inline void SetTexSize(ccSprite* s, int u, int v)
+{
+    s->su = u;
+    s->sv = v;
+}
+
 void NameEntry_Control::DrawWindow()
 {
     float hi;
@@ -779,66 +796,59 @@ void NameEntry_Control::DrawWindow()
         x = m_NamePrevPos.X - 6;
         y = m_NamePrevPos.Y - 4;
         wid = 200.0f;
+        hi = 16.0f;
         break;
     case 2:
         x = m_NamePrevPos.X - 6;
         y = m_NamePrevPos.Y + 41;
         wid = 160.0f;
+        hi = 16.0f;
         break;
     }
     switch (m_WinAct) {
     case 0:
-        m_Windows->SetPos(m_InfoPos.X - 49, m_InfoPos.Y - 14);
+        SetPosition(m_Windows, m_InfoPos.X - 49, m_InfoPos.Y - 14);
         m_Windows->DispSquare(25, 2, 0);
-        m_Windows->SetPos(m_InfoPos.X + 140, m_InfoPos.Y + 40);
+        SetPosition(m_Windows, m_InfoPos.X + 140, m_InfoPos.Y + 40);
         m_Windows->DispPageCursol(0);
         break;
     case 1:
-        m_Windows->SetPos(m_NamePrevPos.X - 10, m_NamePrevPos.Y - 14);
+        SetPosition(m_Windows, m_NamePrevPos.X - 10, m_NamePrevPos.Y - 14);
         m_Windows->DispSquare(15, 4, 0);
-        m_Windows->SetPos(m_ListPos.X - 14, m_ListPos.Y - 14);
+        SetPosition(m_Windows, m_ListPos.X - 14, m_ListPos.Y - 14);
         m_Windows->DispSquare(27, 7, 0);
-        m_Windows->SetPos(m_MsgInfoPos.X - 14, m_MsgInfoPos.Y - 14);
+        SetPosition(m_Windows, m_MsgInfoPos.X - 14, m_MsgInfoPos.Y - 14);
         m_Windows->DispSquare(27, 2, 0);
         m_WinWaku->SetTexPos(0, 216, 4);
-        m_WinWaku->su = 16;
-        m_WinWaku->sv = 16;
-        m_WinWaku->SetPos(x, y);
-        m_WinWaku->sx = 16.0f;
-        m_WinWaku->sy = hi;
+        SetTexSize(m_WinWaku, 16, 16);
+        SetPosition(m_WinWaku, x, y);
+        SetScale(m_WinWaku, 16.0f, 16.0f);
         m_WinWaku->MakePacket(0, 1);
-        m_WinWaku->sx = wid;
-        m_WinWaku->sy = hi;
+        SetScale(m_WinWaku, wid, hi);
         m_WinWaku->MakePacket(4, 1);
-        m_WinWaku->sx = 16.0f;
-        m_WinWaku->sy = hi;
+        SetScale(m_WinWaku, 16.0f, 16.0f);
         m_WinWaku->MakePacket(1, 1);
-        m_WinWaku->SetPos(x, y + 16);
-        m_WinWaku->sx = 16.0f;
-        m_WinWaku->sy = hi;
+        SetPosition(m_WinWaku, x, y + 16);
+        SetScale(m_WinWaku, 16.0f, 16.0f);
         m_WinWaku->MakePacket(2, 1);
-        m_WinWaku->SetPos((int)(x + 16 + wid), y + 16);
-        m_WinWaku->sx = 16.0f;
-        m_WinWaku->sy = hi;
+        SetPosition(m_WinWaku, (int)(x + 16 + wid), y + 16);
+        SetScale(m_WinWaku, 16.0f, 16.0f);
         m_WinWaku->MakePacket(3, 1);
-        m_WinWaku->SetPos(x, y + 32);
-        m_WinWaku->sx = 16.0f;
-        m_WinWaku->sy = hi;
+        SetPosition(m_WinWaku, x, y + 32);
+        SetScale(m_WinWaku, 16.0f, 16.0f);
         m_WinWaku->MakePacket(6, 1);
-        m_WinWaku->sx = wid;
-        m_WinWaku->sy = hi;
+        SetScale(m_WinWaku, wid, hi);
         m_WinWaku->MakePacket(5, 1);
-        m_WinWaku->sx = 16.0f;
-        m_WinWaku->sy = hi;
+        SetScale(m_WinWaku, 16.0f, 16.0f);
         m_WinWaku->MakePacket(7, 1);
         m_Face->Draw(m_FacePos.X, m_FacePos.Y, m_Transparency);
         break;
     case 2:
-        m_Windows->SetPos(m_NamePos.X - 40, m_NamePos.Y - 14);
+        SetPosition(m_Windows, m_NamePos.X - 40, m_NamePos.Y - 14);
         m_Windows->DispSquare(10, 1, 0);
-        m_Windows->SetPos(m_AffPos.X - 14, m_AffPos.Y - 14);
+        SetPosition(m_Windows, m_AffPos.X - 14, m_AffPos.Y - 14);
         m_Windows->DispSquare(15, 2, 0);
-        m_Windows->SetPos(m_AffPos.X + 45, m_AffPos.Y + 60);
+        SetPosition(m_Windows, m_AffPos.X + 45, m_AffPos.Y + 60);
         m_Windows->DispSquare(6, 2, 0);
         if (m_dialog == 0) {
             m_Windows->DispSelectCursol(m_AffPos.X + 45, m_AffPos.Y + 92, 6, 0, m_Transparency, 3);
@@ -848,11 +858,11 @@ void NameEntry_Control::DrawWindow()
         }
         break;
     case 3:
-        m_Windows->SetPos(m_F_AffPos.X - 14, m_F_AffPos.Y - 14);
+        SetPosition(m_Windows, m_F_AffPos.X - 14, m_F_AffPos.Y - 14);
         m_Windows->DispSquare(17, 2, 0);
-        m_Windows->SetPos(m_NameInfoPos.X - 14, m_NameInfoPos.Y - 14);
+        SetPosition(m_Windows, m_NameInfoPos.X - 14, m_NameInfoPos.Y - 14);
         m_Windows->DispSquare(17, 5, 0);
-        m_Windows->SetPos(m_F_AffPos.X + 55, m_F_AffPos.Y + 60);
+        SetPosition(m_Windows, m_F_AffPos.X + 55, m_F_AffPos.Y + 60);
         m_Windows->DispSquare(6, 2, 0);
         if (m_dialog == 0) {
             m_Windows->DispSelectCursol(m_F_AffPos.X + 55, m_F_AffPos.Y + 92, 6, 0, m_Transparency, 3);
@@ -866,9 +876,6 @@ void NameEntry_Control::DrawWindow()
     m_Windows->SendPacket();
     menuWin->Trans();
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/NameEntry", DrawWindow__17NameEntry_ControlFv);
-#endif
 
 static inline void SetPosition(ccKanji* kanji, int x, int y)
 {
