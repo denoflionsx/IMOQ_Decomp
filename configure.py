@@ -80,6 +80,7 @@ GCC_VERSIONS = {
 }
 GCC_AS_VERSIONS = {'sdk/__fixsfdi': '2.9', 'sdk/sceGsResetPath': '2.96'}
 FILE_FLAGS = {
+    'mw/gcc_wrapper': '-O3,p -inline auto',
     'source/mwUtils_PS2': '-O2', 'system/main': '-O2',
     'source/MediaTbl': '-O2', 'source/NameCodeTbl': '-O2',
     'source/desktop': '-O2', 'source/htmltbl': '-O2',

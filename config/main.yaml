@@ -50,7 +50,7 @@ segments:
   bss_size: 0x87f80
   subsegments:
   - [0x0, asm, source/crt0]
-  - [0xd0, asm, mw/gcc_wrapper]
+  - [0xd0, c, mw/gcc_wrapper]
   - [0x180, c, source/mwUtils_PS2]
   - [0x368, pad, pad_368]
   - [0x370, cpp, system/system]
