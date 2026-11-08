@@ -283,6 +283,10 @@ Two alignment adjustments remain explicit:
 
 ## Verified compiler observations
 
+A member object with a user-declared destructor makes the enclosing constructor
+keep `this` in a stack slot and reload it for every access. Enesub's empty
+`ccPrimPacket` destructor reproduces this in the `ccPrimRadiate` constructor.
+
 A `__asm__ volatile` statement anywhere in a function stops constant folding
 through inlined helpers. `ccSpadAlloc(sizeof(S))` then emits `li`/`addiu 15`/`and`
 instead of a folded size, as in `ccLandHitCheck` and enesub's `ccSetMat2Rot`.

@@ -267,7 +267,24 @@ void ccPrimPart::setAlphaPart(float rate)
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", __ct__13ccPrimRadiateFP13ccPrimRadInfoP6ccChar);
+ccPrimRadiate::ccPrimRadiate(ccPrimRadInfo* inf, ccChar* chr)
+{
+    user = 0;
+    info = 0;
+    part = 0;
+    partC = 0;
+    lgt = 0;
+    user = chr;
+    info = inf;
+    init();
+    part = new ccPrimPart[info->pnum];
+    if (inf->type & 0x10) {
+        partC = new ccPrimPart[info->pnum];
+    }
+    lgt = new ccOmniLight;
+    init();
+}
+
 ccPrimRadiate::~ccPrimRadiate()
 {
     user = 0;
