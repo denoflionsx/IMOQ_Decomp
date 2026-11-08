@@ -242,6 +242,7 @@ public:
 #ifdef CCCHAR_CHECK_LEVEL_UP
     // Provisional header boundary: extra declarations change MWCC literal ordering.
     int CheckLevelUp();
+    void ClearCondition(ccSpcParam* sp);
 #endif
 }; /* size 0xe0 */
 
