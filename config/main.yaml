@@ -240,7 +240,7 @@ segments:
   - [0x347e8, asm, sdk/strncmp]
   - [0x349a0, asm, sdk/strncpy]
   - [0x34b60, asm, sdk/strstr]
-  - [0x34be8, asm, sdk/strupr]
+  - [0x34be8, c, sdk/strupr]
   - [0x34c38, asm, sdk/__sprint]
   - [0x366b0, c, sdk/_write_r]
   - [0x36710, asm, sdk/__swsetup]
