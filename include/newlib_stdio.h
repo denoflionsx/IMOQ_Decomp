@@ -8,6 +8,14 @@
 #include "newlib_reent.h"
 
 void __sinit(struct _reent* ptr);
+struct _glue* __sfmoreglue(struct _reent* ptr, int n);
+struct __sFILE* __sfp(struct _reent* ptr);
+void _cleanup_r(struct _reent* ptr);
+void _cleanup(void);
+int __sread(void* cookie, char* buf, int n);
+int __swrite(void* cookie, const char* buf, int n);
+long __sseek(void* cookie, long offset, int whence);
+int __sclose(void* cookie);
 void __smakebuf(struct __sFILE* fp);
 int __swsetup(struct __sFILE* fp);
 void _free_r(struct _reent* ptr, void* p);

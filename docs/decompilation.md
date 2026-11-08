@@ -746,3 +746,12 @@ nonfinite `x - x` path and the quadrant dispatch. Like the 64-bit conversion
 helpers, its EE GCC 2.96 output needs the pinned 2.9 assembler to preserve the
 retail helper-call delay slots. The source uses the original scoped high-word
 macro and ordinary double arithmetic; it has no assembly fallbacks.
+
+`sdk/std.c` restores the six newlib FILE initialization/allocation functions
+with EE GCC 2.96. The private `std` helper installs the existing stream
+callbacks; `__sfmoreglue` allocates four-record batches for `__sfp`, and cleanup
+walks the streams through `fflush`. The typed m2c result agrees with newlib
+1.9.0's [`findfp.c`](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/stdio/findfp.c).
+This software was developed by the University of California, Berkeley; its
+redistribution terms remain in `licenses/BSD-UC-1990.txt`. All six compiler-only
+functions match without assembly fallbacks.
