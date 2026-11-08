@@ -519,7 +519,95 @@ ccChar* ccSearchNearPerson(ccChar* ch, int type, int dcon, float lim)
     return ret;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccCheckInAreaCmnd__FP6ccChariif);
+// Returns whether any character of the given types with a matching death state is within lim; lim < 0 accepts any distance.
+static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim)
+{
+    class S {
+    public:
+        float dist;
+        sceVu0FVECTOR pos;
+        sceVu0FVECTOR vec;
+    };
+    S* s;
+    ccChar* cmnd;
+    ccCharBaseParam* b;
+
+    s = (S*)ccSys->spadAdrs;
+    ccSys->spadAdrs += sizeof(S);
+    sceVu0CopyVector(s->pos, ch->posP);
+    if (type & 1) {
+        cmnd = ccPartyManager.memberChar[0];
+        if (cmnd) {
+            b = cmnd->base;
+            if (ccCheckTargetTypeId(b->type, b->id) && (dcon == 6 || (dcon == 0 && cmnd->condition.dead == 0) || (dcon == 2 && cmnd->condition.dead == 2))) {
+                sceVu0CopyVector(s->vec, cmnd->posP);
+                s->vec[0] -= s->pos[0];
+                s->vec[1] -= s->pos[1];
+                s->vec[2] = 0.0f;
+                s->vec[3] = 1.0f;
+                s->dist = sqrtf(sceVu0InnerProduct(s->vec, s->vec));
+                if (lim < 0.0f || s->dist < lim) {
+                    ccSys->spadAdrs = (unsigned int)s;
+                    return 1;
+                }
+            }
+        }
+    }
+    if ((type & 6) && cmndPcRoot) {
+        for (cmnd = cmndPcRoot->cmndLink; cmnd; cmnd = cmnd->cmndLink) {
+            b = cmnd->base;
+            if ((type & b->type) && cmnd != ch && (dcon == 6 || (dcon == 0 && cmnd->condition.dead == 0) || (dcon == 2 && cmnd->condition.dead == 2))) {
+                sceVu0CopyVector(s->vec, cmnd->posP);
+                s->vec[0] -= s->pos[0];
+                s->vec[1] -= s->pos[1];
+                s->vec[2] = 0.0f;
+                s->vec[3] = 1.0f;
+                s->dist = sqrtf(sceVu0InnerProduct(s->vec, s->vec));
+                if (lim < 0.0f || s->dist < lim) {
+                    ccSys->spadAdrs = (unsigned int)s;
+                    return 1;
+                }
+            }
+        }
+    }
+    if (type & 0xE0) {
+        for (cmnd = cmndEneRoot; cmnd; cmnd = cmnd->cmndLink) {
+            b = cmnd->base;
+            if ((type & b->type) && cmnd != ch && (dcon == 6 || (dcon == 0 && cmnd->condition.dead == 0) || (dcon == 2 && cmnd->condition.dead == 2))) {
+                sceVu0CopyVector(s->vec, cmnd->posP);
+                s->vec[0] -= s->pos[0];
+                s->vec[1] -= s->pos[1];
+                s->vec[2] = 0.0f;
+                s->vec[3] = 1.0f;
+                s->dist = sqrtf(sceVu0InnerProduct(s->vec, s->vec));
+                if (lim < 0.0f || s->dist < lim) {
+                    ccSys->spadAdrs = (unsigned int)s;
+                    return 1;
+                }
+            }
+        }
+    }
+    if (type & ~0xE7) {
+        for (cmnd = cmndObjRoot; cmnd; cmnd = cmnd->cmndLink) {
+            b = cmnd->base;
+            if ((type & b->type) && cmnd != ch && (dcon == 6 || (dcon == 0 && cmnd->condition.dead == 0) || (dcon == 2 && cmnd->condition.dead == 2))) {
+                sceVu0CopyVector(s->vec, cmnd->posP);
+                s->vec[0] -= s->pos[0];
+                s->vec[1] -= s->pos[1];
+                s->vec[2] = 0.0f;
+                s->vec[3] = 1.0f;
+                s->dist = sqrtf(sceVu0InnerProduct(s->vec, s->vec));
+                if (lim < 0.0f || s->dist < lim) {
+                    ccSys->spadAdrs = (unsigned int)s;
+                    return 1;
+                }
+            }
+        }
+    }
+    ccSys->spadAdrs = (unsigned int)s;
+    return 0;
+}
+
 // Returns 1 when the tag is on screen; with fl set, 2 when it is outside the inner margin.
 int ccCalcTagPosChar(ccChar* cmnd, int (&hv)[4], float* ofs, int fl)
 {
