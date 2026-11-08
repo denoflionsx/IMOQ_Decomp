@@ -605,8 +605,8 @@ Banks unpack to `DATA/SNDDATA/<bank>/`, named after the first table entry that l
 them (`commse` for the shared bank, `sqDataTitle0`, `sqDataTown3`, and so on), with
 `bank.json` holding the `Smpl`, `Sset`, and `Prog` entries as hex.
 
-Samples are WAVs at their own rate (around 44.1, 22.05, or 11.025 kHz; rates near
-44.1 kHz tune individual instruments). All 1,013 begin with a silent
+Samples are WAVs at their own rate (44.1, 22.05, or 11.025 kHz, and some a few hertz
+off 44.1 kHz). All 1,013 begin with a silent
 block; a looped sample (314) flags its blocks 2, with 6 at the loop start and 3 on its
 last block, and the others end with a block flagged 1 and a fixed end block. A WAV
 keeps its loop in a standard `smpl` chunk and its blocks' filter and shift bytes in a
@@ -632,6 +632,10 @@ Packing lays the banks out again and regenerates `snddtbl_tables.inc` for
 which of the bank's sequences fills each slot, or is null (all -1) or 0 (all zero);
 `typeI[2]` loads 57,280 bytes more body than its bank holds, kept as `bdExtra`. All
 79 banks, 1,013 samples, and 150 sequences rebuild byte for byte.
+With a `commse` sample lengthened by 3,200 bytes (moving every later bank by two
+sectors) and the title music's tempo doubled, a full boot loaded the title, desktop,
+and Mac Anu banks from their new offsets; `sndSYS` waits for each body transfer to
+match its table size.
 
 The voice banks are headerless 16-bit PCM. Character banks (`SPC00`–`SPC17`) are
 mono; `BGM.BIN` is stereo with alternating samples. `SEWORDS.IRX` streams them by
