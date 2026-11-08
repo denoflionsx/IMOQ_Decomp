@@ -122,6 +122,9 @@ public:
     {
         layer = new ccLayer;
         layer->Init(0xFE, sysLayer.view);
+        // FAKEMATCH: the empty block shifts arena state for SetFrame's float order.
+        {
+        }
         layer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
         ZERO_VECTOR(pos);
         ZERO_VECTOR(dirc);
@@ -274,7 +277,6 @@ inline void ccBoss04::ChangePatternTbl(int* tbl, int mode)
 }
 
 // Shows prediction text id in front of the camera and plays its voice. The name is ours.
-#ifdef NON_MATCHING
 inline void PRED_TEXT::Set(int id)
 {
     char* anmName[4] = { "ANM_ex41txt1", "ANM_ex41txt2", "ANM_ex41txt4", "ANM_ex41txt3" };
@@ -305,14 +307,6 @@ inline void PRED_TEXT::Set(int id)
     int voice[4] = { 0, 1, 3, 2 };
     ccEvVoiceRequest(-40, voice[id]);
 }
-#else
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1034_6AB148);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1035_6AB158);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1036_6AB168);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1037_6AB178);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1038_5EBE40);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1039_5EBE50);
-#endif
 
 static char* boss0xAnmTbl[26] = {
     "ANM_ex41nut", 0, 0, 0, "ANM_ex41act2", 0, 0, 0, 0, 0, 0, 0, "ANM_ex4xnut", "ANM_ex4xact1", "ANM_ex4xdea0", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -343,8 +337,6 @@ void ccThBoss04(ccTscb* tscb)
     }
 }
 
-#ifdef NON_MATCHING
-// The inlined layer SetFrame call loads its float arguments in a different order.
 ccBoss04::ccBoss04()
 {
     m_eai.color = -1;
@@ -422,10 +414,6 @@ ccBoss04::ccBoss04()
     SetBlurFunc(bossBlur, ccBoss03BlurParamCB);
     ChangePatternTbl(boss04NormalActTbl, 0);
 }
-#else
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1150_6AB1E0);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", __ct__8ccBoss04Fv);
-#endif
 
 ccBoss04::~ccBoss04()
 {
@@ -689,14 +677,14 @@ void ccBoss04::OnThinkWave()
         }
         if (anm->frameNow == 45) {
             ccBossEffWaveShockCreate(pos, dirc, 1.0f);
-            // FAKEMATCH: a provisional declaration alters MWCC's float argument order.
-            struct zzSw_0 {
-                int a;
-            };
+            // FAKEMATCH: provisional declarations alter MWCC's float argument order.
             struct zzSw_1 {
                 int a;
             };
             struct zzSw_2 {
+                int a;
+            };
+            struct zzSw_3 {
                 int a;
             };
             scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
@@ -750,8 +738,6 @@ inline void PredictionCamPos(float* cp, float* p, float d)
     ccTransPosP2W(cp, cp);
 }
 
-#ifdef NON_MATCHING
-// Matches, but its "x41" literal is only shared with the constructor once that is C.
 void ccBoss04::OnThinkPrediction()
 {
     float cp[4];
@@ -853,10 +839,6 @@ void ccBoss04::OnThinkPrediction()
         break;
     }
 }
-#else
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1441_5EBEE0);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", OnThinkPrediction__8ccBoss04Fv);
-#endif
 
 void ccBoss04::OnThinkDrainAtk()
 {
@@ -1044,10 +1026,6 @@ int ccBoss04::OnMeteoSworm()
             cview[2] += 200.0f;
             cameraSetPos(cpos, camID);
             cameraSetView(cview, camID);
-            // FAKEMATCH: a provisional declaration alters MWCC's float argument order.
-            struct zzSw_0 {
-                int a;
-            };
             m_effMagic = ccGetBossEffAdrs(ccBossEffMeteoSwormCreate(cp, tp, 50, 500.0f, 50.0f, &m_predInfo.camView));
             actSubProccess++;
         }
@@ -1152,10 +1130,6 @@ int ccBoss04::OnIceBreak()
                 m_effMagic = ccGetBossEffAdrs(ccBossEffIceBreakCreate(targetPos, 2.0f));
             }
             l = new ccLayer(1, sysLayer.view);
-            // FAKEMATCH: a provisional declaration alters MWCC's float argument order.
-            struct zzSw_0 {
-                int a;
-            };
             l->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
             m_predInfo.revLayer = l;
             m_br = new ccBufferReverce;
