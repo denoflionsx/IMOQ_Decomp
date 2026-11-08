@@ -237,6 +237,8 @@ void ccEnemy::clearConditionEnemy()
 }
 
 // Raises crisisRate as the target closes inside atkRangeA.
+// checkEnemy calls it out of line, although -inline auto would expand it.
+#pragma dont_inline on
 void ccEnemy::checkCrisisRate()
 {
     if (0.0f != tParam->atkRangeA) {
@@ -261,8 +263,72 @@ void ccEnemy::checkCrisisRate()
         }
     }
 }
+#pragma dont_inline reset
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", checkEnemy__7ccEnemyFv);
+// Returns whether the skill target can still be affected; skill 180 may target the dead.
+inline unsigned char ccEnemy::checkSkillTarget(ccChar* t)
+{
+    if (ccCheckTarget(t) == 0) {
+        return 0;
+    }
+    if (skillId != 180 && t->condition.dead) {
+        return 0;
+    }
+    return 1;
+}
+
+// Refreshes the base and target direction and distance in plane coordinates.
+void ccEnemy::checkEnemy()
+{
+    float mp[4];
+    float tp[4];
+    ccChar* ltg;
+    ccCharBaseParam* lbp;
+
+    ccTransPosW2P(posP, pos);
+    ccTransPosP2W(pos, posP);
+    sceVu0CopyVector(mp, posP);
+    ccTransPosW2P(tp, bpos);
+    baseDirc = ccGetDirc(mp, tp);
+    baseDist = ccGetDist(mp, tp) - bParam->width;
+    if (targetFlag) {
+        if (actNum == 6 && skillTarget && skillTarget != this) {
+            ltg = skillTarget;
+        }
+        else {
+            ltg = targetPtr;
+        }
+        if (checkSkillTarget(ltg) == 0) {
+            clearTarget();
+            return;
+        }
+        if (ltg == this) {
+            if (!(actCnt & 4)) {
+                switch (ccCheckObjectSize(this)) {
+                case 4:
+                    ccSetRadDisperse(&targetDirc, 1.5707964f);
+                    break;
+                case 3:
+                    ccSetRadDisperse(&targetDirc, 0.7853982f);
+                    break;
+                case 1:
+                    ccSetRadDisperse(&targetDirc, 0.31415927f);
+                    break;
+                }
+            }
+            targetDist = 0.0f;
+            crisisRate = 0.5f;
+            return;
+        }
+        sceVu0CopyVector(tp, ltg->posP);
+        targetDirc = ccGetDirc(mp, tp);
+        targetDist = ccGetDist(mp, tp);
+        lbp = ltg->base;
+        targetDist -= bParam->width + lbp->width;
+        checkCrisisRate();
+    }
+}
+
 void ccEnemy::routineEnemy()
 {
     CalcReal(0);
@@ -385,23 +451,9 @@ void ccEnemy::startSkill()
     }
 }
 
-// Returns whether the skill target can still be affected; skill 180 may target the dead.
-inline unsigned char ccEnemy::checkSkillTarget()
-{
-    ccChar* t = skillTarget;
-
-    if (ccCheckTarget(t) == 0) {
-        return 0;
-    }
-    if (skillId != 180 && t->condition.dead) {
-        return 0;
-    }
-    return 1;
-}
-
 void ccEnemy::affectSkill()
 {
-    if (checkSkillTarget() != 0 && ccSkillRangeCheck(skillParam, targetDist)) {
+    if (checkSkillTarget(skillTarget) != 0 && ccSkillRangeCheck(skillParam, targetDist)) {
         // FAKEMATCH: the redundant cast changes argument evaluation order.
         ccSkillDamage(this, (ccChar*)skillTarget, skillParam, 0);
     }

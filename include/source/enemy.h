@@ -122,9 +122,10 @@ public:
 #ifdef ENEMY_CPP
     void dispEnemy();
     void initEnemyCCS(ccEntry* ent);
+    void checkEnemy();
     void actEscapeX();
     void setAct(int act);
-    unsigned char checkSkillTarget();
+    unsigned char checkSkillTarget(ccChar* t);
     void checkCrisisRate();
     void startSkill();
     void affectSkill();

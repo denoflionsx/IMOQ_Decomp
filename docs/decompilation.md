@@ -486,6 +486,11 @@ is pinned in `tools/setup.py`. Both it and retail contain
 Flags remain empirical. Retail library RTTI exists despite the game-class
 `-RTTI off` setting.
 
+`-inline auto` expands a small, earlier-defined member such as
+`ccEnemy::checkCrisisRate` into its caller, but retail `checkEnemy` calls it with
+`jal`. `#pragma dont_inline on` around the callee's definition reproduces the call,
+as in syslayer's `StoreDLNode`; switching the unit to `-inline on` breaks other images.
+
 `-inline auto` does not inline a call inside an auto-inlined body. Like sprite,
 menuwin sets `#pragma inline_depth(4)`: `ccFacePanel`'s constructor expands
 `ccMenuWindow`'s constructor together with its `InitCursol(0)` call, which the
