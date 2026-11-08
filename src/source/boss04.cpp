@@ -24,6 +24,9 @@
 #include "system/libcc3d.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
+#include "system/syslayer.h"
+#include "system/syslayer_ctor.h"
+#include "system/sysview.h"
 #include "system/system.h"
 #include "system/thread.h"
 
@@ -115,6 +118,14 @@ public:
     /* 0x120 */ sceVu0FVECTOR pos;
     /* 0x130 */ sceVu0FVECTOR dirc;
 
+    PRED_TEXT()
+    {
+        layer = new ccLayer;
+        layer->Init(0xFE, sysLayer.view);
+        layer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+        ZERO_VECTOR(pos);
+        ZERO_VECTOR(dirc);
+    }
     ~PRED_TEXT()
     {
         delete layer;
@@ -193,6 +204,8 @@ public:
 typedef char check_size_ccBoss04[sizeof(ccBoss04) == 0x29580 ? 1 : -1];
 
 void ccSeOnNote(int code, char note);
+void ccEntryCmnd(ccChar* cmnd);
+void ccBoss03BlurParamCB(float*, float*, unsigned int*);
 void ccBossEffForceGeneratorCreate(float* pos, float* rot, float spd, float r, float h, int n, int life, int type);
 ccEffect* effSkillStart(ccChar* ch, int id, int p0, int p1);
 void ccItemSkillCompel(ccChar* cp, ccChar* tp, int id, int anm);
@@ -254,8 +267,101 @@ void ccThBoss04(ccTscb* tscb)
     }
 }
 
+#ifdef NON_MATCHING
+// The inlined layer SetFrame call loads its float arguments in a different order.
+ccBoss04::ccBoss04()
+{
+    int* tbl;
+
+    m_eai.color = -1;
+    m_eai.colorAlpha = 0.0f;
+    m_eai.colorSpd = 0.0f;
+    m_eai.maxFrame = 0.0f;
+    m_eai.transparency = 0.0f;
+    m_eai.transSpd = 0.0f;
+    ZERO_VECTOR(m_eai.ss);
+    ZERO_VECTOR(m_eai.es);
+    m_eai.scaleTime = 0.0f;
+    ZERO_VECTOR(m_predInfo.camPos);
+    ZERO_VECTOR(m_predInfo.camView);
+    m_predInfo.quakeSW = 0;
+    m_predInfo.quakeOffset = 0.0f;
+    m_predInfo.transparency = 1.0f;
+    m_predInfo.actCount = 0;
+    m_predInfo.revLayer = 0;
+
+    SetBaseParam(ccGetBossParam(3), &param);
+    actAnmTbl = boss0xAnmTbl;
+    OffExit();
+    OnDraw();
+    OnBodyHit();
+    OnCheatHP();
+    CopyPosOf(pos, (ccChar*)plw.pw);
+    CopyDircOf(dirc, (ccChar*)plw.pw);
+    pos[1] -= 500.0f;
+    pos[2] += 10.0f;
+    sceVu0CopyVector(bodyHit.pos, pos);
+    bodyHit.radius = base->width;
+    bodyHit.height = base->height;
+    bodyHit.type = base->type;
+    bodyHit.SetHitSW(bodyHitSW);
+    ccsc = ccStream::GetCCSAdrs("x41");
+    clump = 0;
+    clumpx = 0;
+    clumpw = 0;
+    anm = new ccAnm;
+    ChangeAction(0, 0, 4);
+    anmw = new ccAnm;
+    m_effMagic = 0;
+    actSubCount = 0;
+    actSubProccess = 0;
+    ZERO_VECTOR(m_predInfo.camPos);
+    ZERO_VECTOR(m_predInfo.camView);
+    m_predInfo.quakeSW = 0;
+    m_predInfo.quakeOffset = 0.0f;
+    m_predInfo.transparency = 1.0f;
+    m_predInfo.actCount = 0;
+    m_predInfo.revLayer = 0;
+    m_stageEffId = -1;
+    m_effDead = 0;
+    m_effMagic = 0;
+    m_skillID = 0;
+    m_effStart = 0;
+    m_reservePred = 0;
+    ccEntryCmnd(this);
+    InitBossEffect(32);
+    InitCenterPos();
+    InitStageEffect();
+    InitBossCamera(200.0f, 1500.0f);
+    InitAfterImage(anm, 32);
+    {
+        ENTRYAFTERIMAGE_T* e = &m_eai;
+
+        e->maxFrame = 20.0f;
+        e->color = -1;
+        e->colorAlpha = 100.0f;
+        e->colorSpd = 0.0f;
+        e->transparency = 1.0f;
+        e->transSpd = -0.05f;
+    }
+    bossBlur->Enable();
+    SetBlurFunc(bossBlur, ccBoss03BlurParamCB);
+    tbl = boss04NormalActTbl;
+    SetPatternTbl(tbl);
+    m_patMode = 0;
+    if (!CheckEpitaph() && m_reservePred) {
+        ExecPattern(15, 0, 0, 0);
+    }
+    else {
+        m_reservePred = 0;
+        patIndex = ExecPatternIndex(tbl, 0);
+    }
+}
+#else
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss04", lit1150_6AB1E0);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss04", __ct__8ccBoss04Fv);
+#endif
+
 ccBoss04::~ccBoss04()
 {
     delete anm;
