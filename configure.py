@@ -108,10 +108,12 @@ GCC_FLAGS = {
     'sdk/__floatdisf': '-O2 -G0 -g',
     'sdk/__kernel_sinf': '-O2 -G0',
     'sdk/__pack_f': '-O2 -G0',
+    'sdk/setup': '-O2 -G0',
     'sdk/__malloc_lock': '-O2 -G0',
     'sdk/TerminateLibrary': '-O2 -G0',
 }
 GCC_VERSIONS = {
+    'sdk/setup': '2.9',
     'sdk/sceCdStatus': '2.9',
     'sdk/sceGsSetDefClear': '2.9',
     'sdk/sceGszbufaddr': '2.9',
@@ -393,7 +395,7 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units, nonm
             keep_local = f'build/{target}/keep/{unit}.local.txt'
             if target == 'main':
                 local_names = {name for piece in pieces if piece['unit'] != unit and piece['asmsection'] != '.text'
-                               and piece['path'] is not None for name in asm_labels(piece['path'])}
+                               and piece['path'] is not None for name in asm_labels(piece['path'])} | image['duplicate_names']
             else:
                 local_names = image['main_names'] | image['duplicate_names']
             write_file(keep_local, ''.join(name + '\n' for name in sorted(local_names)))

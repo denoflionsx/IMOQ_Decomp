@@ -72,8 +72,8 @@ def align_literals(data, minimum):
                 struct.pack_into('<I', data, offset + 32, minimum)
 
 
-def local_symbols(data, exported_data):
-    """Export local functions and requested static data, excluding literals."""
+def local_symbols(data, exported_data, keep_local):
+    """Export requested definitions while preserving ambiguous file-local names."""
     names = []
     elf = read_elf(data)
     for _, symbol in symbols(elf):
@@ -82,7 +82,7 @@ def local_symbols(data, exported_data):
         if isinstance(symbol['st_shndx'], int) and elf.get_section(symbol['st_shndx']).name == '.discard':
             continue
         kind, name = symbol['st_info']['type'], symbol.name
-        if kind == 'STT_FUNC' or (kind == 'STT_OBJECT' and name in exported_data and not name.startswith('@')):
+        if (kind == 'STT_FUNC' and name not in keep_local) or (kind == 'STT_OBJECT' and name in exported_data and not name.startswith('@')):
             names.append(name)
     return names
 
@@ -391,8 +391,9 @@ def main():
     arguments = [argument for name in sorted(bound) for argument in ('--localize-symbol', name)]
     for section in [*gone, '.discard', '.ctor', '.debug', '.line', '.mdebug', '.mdebug.eabi64']:
         arguments += ['--remove-section', section, '--remove-section', '.rel' + section]
-    exported_data = set(args.globalize_names.read_text().splitlines()) - set(args.keep_local_names.read_text().splitlines())
-    arguments += [argument for name in local_symbols(data, exported_data) for argument in ('--globalize-symbol', name)]
+    keep_local = set(args.keep_local_names.read_text().splitlines())
+    exported_data = set(args.globalize_names.read_text().splitlines()) - keep_local
+    arguments += [argument for name in local_symbols(data, exported_data, keep_local) for argument in ('--globalize-symbol', name)]
     objcopy(args.output, arguments)
 
 

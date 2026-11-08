@@ -257,6 +257,17 @@ ps2sdk implementation reserves 56 bytes and marks that size as uncertain.
 This reconstruction keeps the retail allocation and derives its uncached alias
 from the linked object.
 
+`sdk/setup` keeps the early-kernel patch payload `osdsrc` in assembly data.
+It is copied to the fixed kernel execution address `0x80074000`; its embedded
+kernel addresses remain unresolved bindings within that separate image. The
+host syscall table and library marker are owned by C, with the `kCopy` handler
+stored as a linked function pointer. The syscall gates retain file scope; the
+link adapter preserves local functions whose names collide with another SDK
+copy instead of exporting them. Compiler-only objects retain their native scope. `PatchIsNeeded` preserves and restores the
+OSD configuration around its version-field probe. The four-byte `ConfigParam`
+layout follows [ps2sdk's OSD configuration header](https://github.com/ps2dev/ps2sdk/blob/d41ea62946e53d9a0c8788bb9eb8c8faf488b559/ee/kernel/include/osd_config.h),
+with its AFL 2.0 attribution retained in `include/osd_config.h`.
+
 `sdk/memcmp.c` is an unlinked draft with no source progress credit. EE GCC 2.96
 rejects ordinary TImode integer XOR/comparison, but its R5900 MMI builtins accept
 V2DImode vectors. The draft uses `__builtin_mips5900_pxor` and a typed union to
