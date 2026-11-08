@@ -362,7 +362,83 @@ unsigned char kyviaCore::FadeCheck()
     return FadeFlg;
 }
 
+#ifdef NON_MATCHING
+// The CheckCase 0 loop loads actNum into $v1 instead of $v0.
+// Returns 1 when every slave satisfies CheckCase: 0 idle, 1 exited, 2 exited or
+// alive, 3 exited.
+unsigned char kyviaCore::GetGomoraState(int CheckCase)
+{
+    unsigned char Gomorastate;
+    kyviaGomora* slv;
+
+    Gomorastate = 0;
+    slv = (kyviaGomora*)slaveCtrl[0];
+    if (CheckCase == 0) {
+        int i;
+        int GomoraActNum;
+
+        for (i = 0; i < slaveNum[0]; i++) {
+            GomoraActNum = slv->actNum;
+            if (GomoraActNum == 0 || GomoraActNum == 14) {
+                Gomorastate = 1;
+            }
+            else {
+                return 0;
+            }
+            slv++;
+        }
+    }
+    else if (CheckCase == 1) {
+        int i;
+
+        for (i = 0; i < slaveNum[0]; i++) {
+            if (slv->CheckExit() == CheckCase) {
+                Gomorastate = 1;
+            }
+            else {
+                return 0;
+            }
+            slv++;
+        }
+    }
+    else if (CheckCase == 2) {
+        int i;
+
+        for (i = 0; i < slaveNum[0]; i++) {
+            if (slv->CheckExit()) {
+                slv++;
+                Gomorastate = 1;
+            }
+            else {
+                if (slv->LifeFlg) {
+                    Gomorastate = 1;
+                }
+                else {
+                    return 0;
+                }
+                slv++;
+            }
+        }
+    }
+    else if (CheckCase == 3) {
+        int i;
+
+        for (i = 0; i < slaveNum[0]; i++) {
+            if (slv->CheckExit()) {
+                slv++;
+                Gomorastate = 1;
+            }
+            else {
+                return 0;
+            }
+        }
+    }
+    return Gomorastate;
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", GetGomoraState__9kyviaCoreFi);
+#endif
+
 void kyviaCore::JudgmentDmgAnm()
 {
     switch (actNum) {
@@ -375,9 +451,77 @@ void kyviaCore::JudgmentDmgAnm()
 }
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", CheckCountAtkTime__9kyviaCoreFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", CheckCountGomora__9kyviaCoreFv);
+void kyviaCore::CheckCountGomora()
+{
+    kyviaGomora* slv;
+    int i;
+
+    if (CoreState == 4 || Alpha < 1.0f) {
+        return;
+    }
+    if (Gomorahold < 2 && GcuntRimit <= GomoraCount) {
+        if (GomoraMeter < 5 && GsCount++ == GsRimit) {
+            EntryGomora();
+            StartGomora();
+            GsCount = 0;
+            GomoraMeter++;
+            Gomorahold = 1;
+        }
+        else if (GomoraMeter >= 5) {
+            Gomorahold = 2;
+        }
+    }
+    else {
+        GomoraCount++;
+    }
+    if (Gomorahold == 2 && GomoraMeter && GetGomoraState(1)) {
+        GomoraMeter = 0;
+        GomoraCount = 0;
+        NowDmgtime += 1200;
+        slv = (kyviaGomora*)slaveCtrl[0];
+        for (i = 0; i < 5; i++) {
+            slv->NextGList();
+            slv++;
+        }
+    }
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", CheckCountAtkTimeEX__9kyviaCoreFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", CheckCountGomoraEX__9kyviaCoreFv);
+void kyviaCore::CheckCountGomoraEX()
+{
+    kyviaGomora* slv;
+    int i;
+
+    if (CoreState == 4 || Alpha < 1.0f) {
+        return;
+    }
+    if (Gomorahold < 2 && GcuntRimit <= GomoraCount) {
+        if (GomoraMeter < 5 && GsCount++ == GsRimit) {
+            EntryGomora();
+            StartGomora();
+            GsCount = 0;
+            GomoraMeter++;
+            Gomorahold = 1;
+        }
+        else if (GomoraMeter >= 5) {
+            Gomorahold = 2;
+        }
+    }
+    else {
+        GomoraCount++;
+    }
+    if (Gomorahold == 2 && GomoraMeter && GetGomoraState(1)) {
+        GomoraMeter = 0;
+        GomoraCount = 0;
+        NowDmgtime += 1200;
+        slv = (kyviaGomora*)slaveCtrl[0];
+        for (i = 0; i < 5; i++) {
+            slv->NextGList();
+            slv++;
+        }
+    }
+}
+
 void kyviaCore::SetCoreState(int ste)
 {
     switch (ste) {
