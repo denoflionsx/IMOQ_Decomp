@@ -45,6 +45,8 @@ void ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float
 void ccHitMarkDisp(ccChar* v, ccChar* p);
 int ccSkillCheckType(int id);
 void effResistantShield(ccChar* ch, int type, int t);
+ccChar* ccSearchNearPerson(ccChar* ch, int type, int mode, float range);
+int ccSkillCostCheck(ccChar* ch, ccSkillParam* spp);
 int ccCheckMiddleBoss(int lid);
 void ccGetNameBossAnm(char* src, char* dst);
 void ccEnemyInfluence(ccChar* ch);
@@ -915,7 +917,116 @@ void ccEnemy::setSkillRate()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", checkSkillList__7ccEnemyFv);
+// Refreshes each entry's interrupt, range, cost and usable flags and picks its
+// target. Returns the number of usable entries.
+int ccEnemy::checkSkillList()
+{
+    ccEnemySkill* lst;
+    int sid;
+    ccSkillParam* spp;
+    ccChar* ltg;
+    int i;
+    int lsnum;
+
+    lsnum = 0;
+    for (i = 0; i < skillNum; i++) {
+        lst = &skillList[i];
+        switch (lst->atkId) {
+        case 0:
+            sid = -1;
+            spp = lst->skiParam;
+            break;
+        case 1:
+            sid = -1;
+            spp = lst->skiParam;
+            break;
+        case 2:
+            sid = lst->skiId;
+            spp = ccGetSkillParam(sid);
+            break;
+        case 3:
+            sid = lst->skiId;
+            spp = ccGetSkillParam(sid);
+            break;
+        case 4:
+            sid = -1;
+            spp = lst->skiParam;
+            break;
+        case 5:
+            sid = -1;
+            spp = lst->skiParam;
+            break;
+        }
+        if (sid == 180) {
+            lst->intFlag = 1;
+            ltg = ccSearchNearPerson(this, 0x60, 2, spp->triggerRange);
+            if (ltg) {
+                lst->rangeFlag = 1;
+            }
+            else {
+                lst->rangeFlag = 0;
+            }
+        }
+        else if (spp->type & 0x40000) {
+            lst->intFlag = 1;
+            ltg = selectSkillTarget(sid, spp);
+            if (ltg) {
+                lst->rangeFlag = 1;
+            }
+            else {
+                lst->rangeFlag = 0;
+            }
+        }
+        else if (spp->type & 0x20000) {
+            lst->intFlag = 0;
+            ltg = selectSkillTarget(sid, spp);
+            if (ltg) {
+                lst->rangeFlag = 1;
+            }
+            else {
+                lst->rangeFlag = 0;
+            }
+        }
+        else if (spp->type & 0x10000) {
+            lst->intFlag = 0;
+            ltg = selectSkillTarget(sid, spp);
+            if (ltg) {
+                lst->rangeFlag = 1;
+            }
+            else {
+                lst->rangeFlag = 0;
+            }
+        }
+        else {
+            lst->intFlag = 0;
+            ltg = targetPtr;
+            if (ccSkillRangeCheck(spp, targetDist)) {
+                lst->rangeFlag = 1;
+            }
+            else {
+                lst->rangeFlag = 0;
+            }
+        }
+        if (ccSkillCostCheck(this, spp)) {
+            lst->costFlag = 1;
+        }
+        else {
+            lst->costFlag = 0;
+        }
+        if (lst->rangeFlag && lst->costFlag) {
+            lst->atkFlag = 1;
+            lst->skiId = sid;
+            lst->skiParam = spp;
+            lst->skiTarget = ltg;
+            lsnum++;
+        }
+        else {
+            lst->atkFlag = 0;
+        }
+    }
+    return lsnum;
+}
+
 unsigned char ccEnemy::checkSkillRange(ccChar* ch, float range)
 {
     class S0 {
