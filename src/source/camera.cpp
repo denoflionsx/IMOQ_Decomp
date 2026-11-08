@@ -81,8 +81,8 @@ camShockForce sfList[8];
 sceVu0FVECTOR vibrateOffset;
 sceVu0FMATRIX vibrateMatrix;
 
-#ifdef NON_MATCHING
-
+#pragma opt_propagation off
+#pragma inline_depth(10)
 void ccThCamera(void* data)
 {
     int i;
@@ -97,7 +97,8 @@ void ccThCamera(void* data)
     camResetFlag = 0;
     camTypeLock = 0;
     for (i = 0; i < 8; i++) {
-        sfList[i].power = -1;
+        area = i;
+        sfList[area].power = -1;
         sfList[i].cycle = 0;
         sfList[i].time = 0;
         sfList[i].dirc = 0;
@@ -107,8 +108,7 @@ void ccThCamera(void* data)
     tcam.cptr->viewRange = 45.0f;
     cameraInit(0);
     tcam.resetFlag = 0;
-    ecam = tcam;
-    bcam = ecam;
+    bcam = ecam = tcam;
     tsm->func = ccThCameraDelete;
     tsm->tmng = 0;
     while (1) {
@@ -116,9 +116,8 @@ void ccThCamera(void* data)
         cameraMain();
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/camera", ccThCamera__FPv);
-#endif
+#pragma inline_depth(reset)
+#pragma opt_propagation reset
 
 void ccThCameraDelete(void*)
 {
