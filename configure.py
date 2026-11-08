@@ -118,6 +118,7 @@ GCC_FLAGS = {
     'sdk/cosf': '-O2 -G0',
     'sdk/memmove': '-O2 -G0',
     'sdk/__fixunsdfdi': '-O2 -G0',
+    'sdk/__pack_d': '-O2 -G0',
     'sdk/__malloc_lock': '-O2 -G0',
     'sdk/TerminateLibrary': '-O2 -G0',
 }
