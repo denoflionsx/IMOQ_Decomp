@@ -1379,7 +1379,62 @@ ccEnemyCell* ccEnemyWeapon::getNewCell()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", interpolateCell__13ccEnemyWeaponFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", makePacketCell__13ccEnemyWeaponFP10ccPrimVerti);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", setCell__13ccEnemyWeaponFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ctrlCell__13ccEnemyWeaponFv);
+void ccEnemyWeapon::ctrlCell()
+{
+    ccEnemyCell* lc;
+    int i;
+    int j;
+    int ac;
+    ccPrimVert* lv;
+    unsigned int ai;
+    float af;
+
+    if (extObjFlag && user && info) {
+        objp = (ccObj*)user->anm->GetSubstAdrsF(info->objName, false);
+    }
+    ac = cellActive;
+    lc = head;
+    for (i = 0; i < ac; i++) {
+        lc->alpha -= 0.4f / (unsigned int)info->life;
+        if (lc->alpha < 0.0f) {
+            lc->alpha = 0.0f;
+        }
+        for (j = 0; j < edgeNum; j++) {
+            lv = &lc->vert[j];
+            ai = lv->color >> 24;
+            af = ai;
+            af *= lc->alpha;
+            ai = af;
+            lv->color &= 0xFFFFFF;
+            lv->color |= ai << 24;
+        }
+        lc->life--;
+        if (lc->life <= 0) {
+            lc->life = 0;
+            cellActive--;
+            if (lc->pre == 0) {
+                if (lc->next) {
+                    lc->next->pre = 0;
+                }
+                head = lc->next;
+            }
+            else {
+                lc->pre->next = lc->next;
+            }
+            if (lc->next == 0) {
+                if (lc->pre) {
+                    lc->pre->next = 0;
+                }
+                tail = lc->pre;
+            }
+            else {
+                lc->next->pre = lc->pre;
+            }
+        }
+        lc = lc->next;
+    }
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", dispCell__13ccEnemyWeaponFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ctrlRadiate__13ccEnemyWeaponFv);
 bool ccEnemyWeapon::checkWeapon(int ev, int idx)
