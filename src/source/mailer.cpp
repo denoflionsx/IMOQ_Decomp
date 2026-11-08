@@ -300,7 +300,7 @@ void MailList_control::DrawBack()
     mask->SendPacket();
     resmask->SendPacket();
 }
-#ifdef NON_MATCHING
+
 void MailList_control::TimeAlphaCurDraw(int x, int y, int Modeflg, ccMask* MaskData)
 {
     int TmpAlpha;
@@ -344,10 +344,6 @@ void MailList_control::TimeAlphaCurDraw(int x, int y, int Modeflg, ccMask* MaskD
     TempMask->SendPacket();
     TempMask->SetAlpha(0x80);
 }
-#else
-INCLUDE_ASM("asm/desktop/nonmatchings/source/mailer", TimeAlphaCurDraw__16MailList_controlFiiiP6ccMask);
-#endif
-
 
 unsigned char MailList_control::CurRepeat(unsigned int key)
 {

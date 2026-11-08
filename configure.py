@@ -248,7 +248,7 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units, nonm
         has_assembly = re.search(r'^\s*INCLUDE_(?:ASM|RODATA)\(', ''.join(source_lines(src, sources)), re.M) is not None
         report['metadata'].update(complete=unit in linked and not has_assembly, source_path=str(src))
         dependencies = image['source_dependencies'].copy()
-        context = '' if unit == 'source/webnews' else f'--context {CONTEXT}'
+        context = '' if unit in ('source/mailer', 'source/webnews') else f'--context {CONTEXT}'
         if context:
             dependencies.append(CONTEXT)
         variables = {'flags': FILE_FLAGS.get(unit, DEFAULT_FLAGS), 'context': context,
