@@ -237,6 +237,13 @@ The low-word mask remains explicit before the unsigned conversion, as in retail.
 `GCC_AS_CPUS`. This preserves the FPU transfer delays and their effect on local
 branch alignment; R5900 scheduling omits those delays.
 
+`sdk/supplement_crt0.c` is an unlinked GCC 2.9 draft. The layout retains the
+retail assembly and its semaphore state; objdiff gives this draft no source
+progress credit. The semaphore initializer's store order and `_setup`'s native
+register sequence remain unresolved. The syscall gates use actual register-bound
+inline assembly, while `_setup` keeps the table indexing in C. Future integration
+must preserve the handwritten boundaries and relocatable syscall-handler pointer.
+
 ## Native startup assembly
 
 `source/crt0` is a handwritten bootstrap, maintained as `src/source/crt0.s` with
