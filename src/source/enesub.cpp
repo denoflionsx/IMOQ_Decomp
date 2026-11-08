@@ -162,6 +162,7 @@ public:
     void init(float (*lmat)[4], ccEnemyBrParam* pa);
     void move();
     void anim();
+    void explode();
 
     // Counts down the part's life and frees it at zero. The name is ours.
     bool decLife()
@@ -830,7 +831,38 @@ void ccEnemyBrPart::anim()
 }
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", move__13ccEnemyBrPartFv);
+#ifdef NON_MATCHING
+// The angle product lands in $f1 instead of the cosf argument register.
+void ccEnemyBrPart::explode()
+{
+    class S {
+    public:
+        float mat[4][4];
+        float vec[4];
+        float pos[4];
+        float spd[4];
+    };
+    S* s;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    sceVu0CopyVector(s->pos, eff->pos);
+    s->pos[0] += ccRandF(50.0f);
+    s->pos[1] += ccRandF(50.0f);
+    s->pos[2] += ccRandF(50.0f);
+    sceVu0UnitMatrix(s->mat);
+    sceVu0RotMatrix(s->mat, s->mat, mdirc);
+    sceVu0CopyVector(s->vec, velocity);
+    sceVu0ApplyMatrix(s->spd, s->mat, s->vec);
+    s->spd[0] *= 0.5f;
+    s->spd[1] *= 0.5f;
+    s->spd[2] *= 0.5f;
+    effSmoke(s->pos, s->spd, eff->scaleX * cosf(ccPiLimit(1.5707964f * rate - 0.7853982f)), 8, binfo->effType, 0x200, 0x20);
+    ccSys->spadAdrs = (unsigned int)s;
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", explode__13ccEnemyBrPartFv);
+#endif
+
 ccEnemyBreath::ccEnemyBreath()
 {
 }
