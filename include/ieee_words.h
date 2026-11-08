@@ -44,6 +44,14 @@ typedef union {
         (i) = gh_u.parts.msw; \
     } while (0)
 
+#define EXTRACT_WORDS(ix0, ix1, d) \
+    do { \
+        ieee_double_shape_type ew_u; \
+        ew_u.value = (d); \
+        (ix0) = ew_u.parts.msw; \
+        (ix1) = ew_u.parts.lsw; \
+    } while (0)
+
 #define SET_HIGH_WORD(d, v) \
     do { \
         ieee_double_shape_type sh_u; \
