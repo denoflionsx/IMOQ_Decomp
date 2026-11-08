@@ -176,6 +176,18 @@ are inferred inline APIs. The accessor preserves the array-base temporary in
 kanji draw arguments; the constructor performs the stream lookup after base
 initialization. Their declarations are scoped to avoid changing other TUs' compiler state.
 
+A switch compiled as a compare chain tests its cases in reverse source order,
+while the case bodies follow source order: `ccOpening_Control::MOVEcount` tests 3
+before 14 because its source lists 14 first, and `Main` places cases 10 and 11
+before 8 and 9. With 2 as the lowest case, `Main`'s and `AllDraw`'s jump tables
+start at 0; `AllDraw` needs its empty `case 2: case 3:` for that, and
+`AllAnimate` needs an empty `case 3:` that retail tests.
+
+Small inlines that take an object or value as an argument evaluate it before the
+callee's own loads, which recovers retail's order where a direct expression does
+not: toppage's and opening's `SetActiveView`, roottown's and opening's `DelLight`,
+and opening's coordinate helpers (`GetObjCoord`, `GetWorldPos`, `SetCoordPos`).
+
 Lighting clears its four vectors in one native asm block. Separate C stores let
 the scheduler move call-argument setup between the stores.
 
