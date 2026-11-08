@@ -215,7 +215,7 @@ segments:
   - [0x318c8, asm, sdk/__smakebuf]
   - [0x31a20, asm, sdk/malloc]
   - [0x31ac0, asm, sdk/malloc_extend_top]
-  - [0x32440, asm, sdk/_mbtowc_r]
+  - [0x32440, c, sdk/_mbtowc_r]
   - [0x32478, asm, sdk/memchr]
   - [0x32558, asm, sdk/memcmp]
   - [0x325f0, asm, sdk/memcpy]
