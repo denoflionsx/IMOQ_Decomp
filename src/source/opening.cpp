@@ -188,7 +188,96 @@ void ccOpening_Control::MOVEcount()
 }
 INCLUDE_ASM("asm/demo/nonmatchings/source/opening", AllAnimate__17ccOpening_ControlFv);
 INCLUDE_ASM("asm/demo/nonmatchings/source/opening", AllTransparency__17ccOpening_ControlFv);
-INCLUDE_ASM("asm/demo/nonmatchings/source/opening", AllDraw__17ccOpening_ControlFv);
+void ccOpening_Control::AllDraw()
+{
+    ccLayer::active = &sysLayer;
+    m_A_BACK[0].Draw();
+    m_A_BACK[1].Draw();
+    m_A_BACK[2].Draw();
+    m_A_APP[0].Draw();
+    m_A_APP[1].Draw();
+    m_A_APP[2].Draw();
+    m_A_ICO[0].Draw();
+    m_A_ICO[1].Draw();
+    m_A_ICO[2].Draw();
+    switch (m_NowVol) {
+    case 1:
+        if (m_ParoFLG) {
+            m_A_ICO[3].Draw();
+        }
+        if (m_ParoFLG) {
+            m_A_APP[3].Draw();
+        }
+        break;
+    case 2:
+        m_A_ICO[3].Draw();
+        m_A_APP[3].Draw();
+        if (m_ParoFLG) {
+            m_A_ICO[4].Draw();
+        }
+        if (m_ParoFLG) {
+            m_A_APP[4].Draw();
+        }
+        break;
+    case 3:
+        m_A_ICO[3].Draw();
+        m_A_APP[3].Draw();
+        if (m_ParoFLG) {
+            m_A_ICO[4].Draw();
+        }
+        if (m_ParoFLG) {
+            m_A_APP[4].Draw();
+        }
+        break;
+    case 4:
+        m_A_ICO[3].Draw();
+        m_A_APP[3].Draw();
+        if (m_ParoFLG) {
+            m_A_ICO[4].Draw();
+        }
+        if (m_ParoFLG) {
+            m_A_APP[4].Draw();
+        }
+        break;
+    }
+    switch (m_MainAct) {
+    case 2:
+    case 3:
+        break;
+    case 4:
+    case 5:
+        m_A_BACK[3].Draw();
+        break;
+    case 6:
+    case 7:
+        m_A_BACK[3].Draw();
+        if (m_MainAct == 7) {
+            m_A_WIN->Draw();
+        }
+        break;
+    case 8:
+    case 9:
+        m_A_BACK[3].Draw();
+        if (m_MainAct == 9) {
+            m_A_WIN->Draw();
+        }
+        break;
+    case 10:
+    case 11:
+        m_A_BACK[3].Draw();
+        if (m_MainAct == 11) {
+            m_A_WIN->Draw();
+        }
+        break;
+    case 12:
+    case 13:
+        m_A_BACK[3].Draw();
+        break;
+    case 15:
+        m_A_BACK[3].Draw();
+        break;
+    }
+}
 void ccOpening_Control::ChangeMainAct(int mode)
 {
     switch (m_NowVol) {
@@ -633,7 +722,67 @@ void ccOpening_Control::MoveCurNut()
         ccSeOn(2);
     }
 }
-INCLUDE_ASM("asm/demo/nonmatchings/source/opening", SwitchCur__17ccOpening_ControlFi);
+void ccOpening_Control::SwitchCur(int cur)
+{
+    switch (m_NowVol) {
+    case 1:
+        switch (cur) {
+        case 0:
+            m_A_APP[0].SetAnm(m_ccsc, m_menu_Sel[0], 0);
+            m_A_APP[1].SetAnm(m_ccsc, m_menu[1], 0);
+            break;
+        case 1:
+            m_A_APP[0].SetAnm(m_ccsc, m_menu[0], 0);
+            m_A_APP[1].SetAnm(m_ccsc, m_menu_Sel[1], 0);
+            m_A_APP[2].SetAnm(m_ccsc, m_menu[2], 0);
+            break;
+        case 2:
+            m_A_APP[1].SetAnm(m_ccsc, m_menu[1], 0);
+            m_A_APP[2].SetAnm(m_ccsc, m_menu_Sel[2], 0);
+            if (m_ParoFLG) {
+                m_A_APP[3].SetAnm(m_ccsc, m_menu[3], 0);
+            }
+            break;
+        case 3:
+        case 4:
+            m_A_APP[2].SetAnm(m_ccsc, m_menu[2], 0);
+            m_A_APP[3].SetAnm(m_ccsc, m_menu_Sel[3], 0);
+            break;
+        }
+        break;
+    case 2:
+    case 3:
+    case 4:
+        switch (cur) {
+        case 0:
+            m_A_APP[0].SetAnm(m_ccsc, m_menu_Sel[0], 0);
+            m_A_APP[1].SetAnm(m_ccsc, m_menu[1], 0);
+            break;
+        case 1:
+            m_A_APP[0].SetAnm(m_ccsc, m_menu[0], 0);
+            m_A_APP[1].SetAnm(m_ccsc, m_menu_Sel[1], 0);
+            m_A_APP[2].SetAnm(m_ccsc, m_menu[2], 0);
+            break;
+        case 2:
+            m_A_APP[1].SetAnm(m_ccsc, m_menu[1], 0);
+            m_A_APP[2].SetAnm(m_ccsc, m_menu_Sel[2], 0);
+            m_A_APP[3].SetAnm(m_ccsc, m_menu[3], 0);
+            break;
+        case 3:
+            m_A_APP[2].SetAnm(m_ccsc, m_menu[2], 0);
+            m_A_APP[3].SetAnm(m_ccsc, m_menu_Sel[3], 0);
+            if (m_ParoFLG) {
+                m_A_APP[4].SetAnm(m_ccsc, m_menu[4], 0);
+            }
+            break;
+        case 4:
+            m_A_APP[3].SetAnm(m_ccsc, m_menu[3], 0);
+            m_A_APP[4].SetAnm(m_ccsc, m_menu_Sel[4], 0);
+            break;
+        }
+        break;
+    }
+}
 void ccOpening_Control::EndDataLoad()
 {
     m_Transparency = m_Transparency_ico = 1.0f;
