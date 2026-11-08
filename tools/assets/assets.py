@@ -21,12 +21,13 @@ from elftools.elf.elffile import ELFFile
 
 import archive
 import iso
+import sound
 import stream
 import text
 import voice
 
 # Files the pipeline does not unpack yet; they are copied as they are.
-PASSTHROUGH = ['SYSTEM.CNF', 'IOPRP243.IMG', 'OUTSIDE.BIN', 'DATA/ICON.BIN', 'DATA/SNDDATA.BIN', 'MODULES', 'PSS']
+PASSTHROUGH = ['SYSTEM.CNF', 'IOPRP243.IMG', 'OUTSIDE.BIN', 'DATA/ICON.BIN', 'MODULES', 'PSS']
 RETAIL_IMAGE = Path('iso/game.iso')
 RETAIL_EXECUTABLE = Path('iso/SLUS_202.67')
 # The overlays build as complete files; the executable builds as its main load image.
@@ -48,6 +49,7 @@ def unpack(disc, elf, out):
     with ProcessPoolExecutor() as pool:
         archive.unpack_data_bin(disc, elf, out, pool)
         stream.unpack(disc, elf, out, pool)
+        sound.unpack(disc, elf, out, pool)
     voice.unpack(disc, elf, out)
     text.unpack(disc, elf, out)
     copy_tree(disc, out, PASSTHROUGH)
@@ -59,6 +61,7 @@ def pack(src, out, depfile=None, include=None):
     with ProcessPoolExecutor() as pool:
         archive.pack_data_bin(src, out, pool, include)
         stream.pack(src, out, pool, include)
+        sound.pack(src, out, pool, include)
     voice.pack(src, out, include)
     if include:
         text.pack(src, include)

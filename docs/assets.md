@@ -28,7 +28,8 @@ rebuild byte for byte. Packing reruns only when a file or folder under `disc/` c
 | other `VOICE*` banks | one WAV per bank |
 | `STREAM/*.BIN` | `STREAM/streams.json` (members, retail tables) and one CCS folder per member under `STREAM/<archive>/` |
 | executable text | `TEXT/<unit>.json`: message tables decoded to UTF-8 (so far `strmsg`, the cutscene subtitles, `evmsg`, the event dialogue, GCMN's `msgtbl`, field, shop, and character messages, DESKTOP's mail (`mailtbl`, `mailtblp`), TOPPAGE's message board (`bbsmsg`, `bbsmsgP`), the menus' text (`menumsg`), the party members' chat (`spcchat`), the town players' speech bubbles (`rtownnpc`'s chat tables), and GCMN's parameter tables: items, equipment, skills, enemies, bosses, town characters, and field objects (`itemtbl`, `equiptbl`, `skilltbl`, `enemytbl`, `bosstbl`, `npctbl`, `gimtbl`), DESKTOP's staff roll (`srdata`), and the loading screen's town names (`loaddisp`)) |
-| `SNDDATA.BIN`, `PSS`, `MODULES`, `ICON.BIN`, `OUTSIDE.BIN` | copied unchanged |
+| `DATA/SNDDATA.BIN` | `DATA/SNDDATA/SNDDATA.json` (banks in file order, `snddtbl`'s tables) and one folder per bank: `bank.json`, one WAV per sample, one MIDI file per sequence |
+| `PSS`, `MODULES`, `ICON.BIN`, `OUTSIDE.BIN` | copied unchanged |
 
 The pipeline lives in `tools/assets/`:
 
@@ -38,6 +39,7 @@ The pipeline lives in `tools/assets/`:
 | `archive.py` | gzip members and `DATA.BIN` |
 | `stream.py` | `STREAM/*.BIN` and the stream tables |
 | `voice.py` | voice banks and `seWavTbl` |
+| `sound.py`, `adpcm.py`, `midi.py` | `SNDDATA.BIN`'s sound banks and `snddtbl`, SPU ADPCM, and SQ sequences as MIDI |
 | `text.py` | message tables in the executable |
 | `iso.py` | the disc image |
 | `executable.py` | tables read from the retail executable, and the generated includes |
@@ -587,11 +589,49 @@ byte for byte.
 
 ## Sound
 
-`SNDDATA.BIN` holds 79 Sony sound banks (an HD header with `Vers`, `Head`,
-`Prog`, `Sset`, `Smpl`, and `Vagi` chunks, then a VAG body) and 150 SQ
-sequences (`Sequ`, `Midi`). The tags are stored byte-reversed (`IECSdaeH`).
-`snddtbl` gives each bank's offset and header and body sizes; `commseTbl` matches
-the first bank.
+`SNDDATA.BIN` holds 79 Sony sound banks, each starting on a sector: an HD header, the
+bank's SQ sequences (none to three, 150 in all), 0xFF fill to the next sector, then
+the BD body of ADPCM samples, filled with 0xFF to the next sector. Chunk tags are two
+byte-reversed words (`IECSsreV` is `SCEI` `Vers`). The header's Head chunk gives the
+header and body sizes and where its four indexed chunks start: `Vagi` (each sample's
+offset in the body, rate, and loop flag), `Smpl`, `Sset`, and `Prog` (0x24 bytes plus
+0x14 per split). An indexed chunk is its last index, an offset table (-1 for an empty
+slot), and its entries in order. `snddtbl`'s `SQ_LOAD` entries give each bank's
+offset and the sizes of its header, three sequence slots, and body; `sndSYS` loads
+the header and sequences as one block, a slot after the last, so an empty slot takes
+no space. `commseTbl` gives the shared sound effect bank, the first.
+
+Banks unpack to `DATA/SNDDATA/<bank>/`, named after the first table entry that loads
+them (`commse` for the shared bank, `sqDataTitle0`, `sqDataTown3`, and so on), with
+`bank.json` holding the `Smpl`, `Sset`, and `Prog` entries as hex.
+
+Samples are WAVs at their own rate (around 44.1, 22.05, or 11.025 kHz; rates near
+44.1 kHz tune individual instruments). All 1,013 begin with a silent
+block; a looped sample (314) flags its blocks 2, with 6 at the loop start and 3 on its
+last block, and the others end with a block flagged 1 and a fixed end block. A WAV
+keeps its loop in a standard `smpl` chunk and its blocks' filter and shift bytes in a
+`vagh` chunk. Decoding keeps everything a nibble holds, so while a WAV's samples match
+its `vagh` chunk, packing rebuilds its retail blocks; the few blocks where a decoded
+value was clamped are kept whole in the chunk. Sound editors drop unknown chunks, so
+a saved WAV is encoded afresh (choosing each block's filter and shift for the least
+error) with the loop from its `smpl` chunk, rounded down to a 28-sample block.
+
+Sequences are format 0 MIDI files at 480 ticks per quarter note. SQ streams differ
+from MIDI tracks in that a note-off has only its key, and an event whose last data
+byte has its top bit set is followed by the next with no delta time. Under running
+status a one-byte event cannot carry that flag; the game's sequences also write
+10,875 other zero deltas out, with no rule the events show, so `bank.json` records
+them with a hash of the events, and they apply while the events are unchanged. A meta
+event ends running status. Packing accepts format 0 and 1 files, merging tracks,
+dropping note-off velocities, and keeping only tempo and end-of-track meta events,
+the only ones the game's sequences use. The end of track's time is kept: sequences
+loop on it.
+
+Packing lays the banks out again and regenerates `snddtbl_tables.inc` for
+`src/source/snddtbl.cpp`. An `SQ_LOAD` entry in `SNDDATA.json` names its bank and
+which of the bank's sequences fills each slot, or is null (all -1) or 0 (all zero);
+`typeI[2]` loads 57,280 bytes more body than its bank holds, kept as `bdExtra`. All
+79 banks, 1,013 samples, and 150 sequences rebuild byte for byte.
 
 The voice banks are headerless 16-bit PCM. Character banks (`SPC00`–`SPC17`) are
 mono; `BGM.BIN` is stereo with alternating samples. `SEWORDS.IRX` streams them by
@@ -616,6 +656,7 @@ in silence, and the last line of each table ends at its bank's end.
 - Materials whose textures are not in the same file, as in `TOWN03`.
 - The code that loads `RTPC1`–`3`.
 - Line tables for the other voice banks (`PARTY`, `INU`, `FOOD`, `SPCTALK`, …).
+- The fields of the sound banks' `Smpl`, `Sset`, and `Prog` entries, and the play types in `snddtbl`.
 
 [imoqReader](https://github.com/CharlesEnding/imoqReader),
 [StudioCCS](https://github.com/NCDyson/StudioCCS), and the
