@@ -54,9 +54,6 @@ int ccCalcTagPos(float (&pos)[4], int (&hv)[4], float* ofs);
 ccChar* ccCheckTargetTypeId(int type, int id);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccThGameCtrl__FP6ccTscb);
-#ifdef NON_MATCHING
-// Matches the compiler-only object; the linked build branches past the loop-alignment NOP
-// while ccThGameCtrl is still an assembly placeholder.
 // Records a character's distance and direction from the leader. The name is ours.
 inline void SetCmndDist(ccChar* c, float dist, float dirc)
 {
@@ -97,16 +94,16 @@ static void ccSortCmnd(ccChar* cmnd)
             s->dirc = atan2f(s->vec[1], s->vec[0]);
             SetCmndDist(cmnd, s->dist, s->dirc);
             if (s->dist <= 3000.0f) {
-                if (!cmndSortRoot) {
+                cmnds = cmndSortRoot;
+                if (!cmnds) {
                     cmndSortRoot = cmnd;
                     cmnd->cmndSort = 0;
                 }
-                else if (cmndSortRoot->cmndDist > s->dist) {
-                    cmnd->cmndSort = cmndSortRoot;
+                else if (cmnds->cmndDist > s->dist) {
+                    cmnd->cmndSort = cmnds;
                     cmndSortRoot = cmnd;
                 }
                 else {
-                    cmnds = cmndSortRoot;
                     while (1) {
                         cmndn = cmnds->cmndSort;
                         if (!cmndn) {
@@ -127,9 +124,6 @@ static void ccSortCmnd(ccChar* cmnd)
         ccSys->spadAdrs = (unsigned int)s;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccSortCmnd__FP6ccChar);
-#endif
 
 #ifdef NON_MATCHING
 // Control flow matches; retail allocates f to $s3 and the counters to $s0/$s1.
