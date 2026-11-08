@@ -60,6 +60,10 @@ DWARF, then apply the repository's source style and matching checks below.
    before marking the unit complete.
 
 Assembly includes must start in column one, as upstream mwccgap's parser requires.
+For fallback string pools, explicit `u8` symbol types retain byte padding and
+prevent ASCII words from becoming false pointer relocations. `char` emits
+`.asciz` and alignment directives; mwccgap ignores those alignments when sizing
+its placeholders, so mixed string lengths can corrupt the transplanted pool.
 Configuration pairs function fallbacks with their rodata. `INCLUDE_RODATA` supplies
 standalone literals and initializer pools in source order, retaining `.data`,
 `.sdata`, and NOBITS `.bss`/`.sbss` ownership. A shared fallback literal binds
