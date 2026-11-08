@@ -49,6 +49,7 @@ GCC_FLAGS = {
     'sdk/_mbtowc_r': '-O2 -G0',
     'sdk/fprintf': '-O2 -G0',
     'sdk/dpcmp': '-O2 -G0',
+    'sdk/dptofp': '-O2 -G0',
 }
 GCC_VERSIONS = {'sdk/_defStopDMA': '2.9'}
 FILE_FLAGS = {

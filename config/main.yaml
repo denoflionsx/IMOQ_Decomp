@@ -187,7 +187,7 @@ segments:
   - [0x2a808, asm, sdk/litodp]
   - [0x2a8c0, asm, sdk/dptoli]
   - [0x2a960, c, sdk/__make_dp]
-  - [0x2a990, asm, sdk/dptofp]
+  - [0x2a990, c, sdk/dptofp]
   - [0x2a9e8, asm, sdk/dptoul]
   - [0x2aa88, asm, sdk/CB_DelayTh]
   - [0x2bda0, asm, sdk/sceCdRead]
