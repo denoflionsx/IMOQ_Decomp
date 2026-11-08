@@ -1271,56 +1271,551 @@ void ccOpening_Control::SetNewGame()
         break;
     }
 }
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2430_40F260);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2431_40F270);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2432_40F280);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2433_40F290);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2434_40F2A0);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2435_40F2B0);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2436_40F2C0);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2437_40F2D0);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2438_40F2E0);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2439_40F2F0);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2440_40F300);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2441_40F310);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2442_40F320);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2443_40F330);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2444_40F340);
-INCLUDE_ASM("asm/demo/nonmatchings/source/opening", SetDataLoad__17ccOpening_ControlFv);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2446_40F360);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2447_40F370);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2448_40F380);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2449_40F390);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2450_40F3A0);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2451_40F3B0);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2452_40F3C0);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2453_40F3D0);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2454_40F3E0);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2455_40F3F0);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2456_40F400);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2457_40F410);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2458_40F420);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2459_40F430);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2460_40F440);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2461_40F450);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2462_40F460);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2463_40F470);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2464_40F480);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2465_40F490);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2466_40F4A0);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2467);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2468);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2469);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2470);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2471);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2472_40F500);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2473);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2474);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2475);
-INCLUDE_ASM("asm/demo/nonmatchings/source/opening", SetOption__17ccOpening_ControlFi);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2564);
-INCLUDE_RODATA("asm/demo/nonmatchings/source/opening", lit2565);
-INCLUDE_ASM("asm/demo/nonmatchings/source/opening", SetNextData__17ccOpening_ControlFi);
+void ccOpening_Control::SetDataLoad()
+{
+    char* TestChar[5];
+    char* TestChar2[5];
+    int MaxNum;
+    int n;
+
+    MaxNum = 4;
+    m_Trans_Wait = 0;
+    switch (m_DatAct) {
+    case 0:
+        m_MainAct = 7;
+        m_ico_D[0] = "ANM_xdt_do08";
+        m_ico_D[1] = "ANM_xdt_do00";
+        m_ico_D[2] = "ANM_xdt_do01";
+        m_menu_D[0] = "ANM_xdt_do09";
+        m_menu_D[1] = "ANM_xdt_do04";
+        m_menu_D[2] = "ANM_xdt_do05";
+        m_window[0] = "ANM_xdt_op01";
+        break;
+    case 1:
+        m_ico_D[0] = "ANM_xdt_dc08";
+        m_ico_D[1] = "ANM_xdt_dc00";
+        m_ico_D[2] = "ANM_xdt_dc01";
+        m_menu_D[0] = "ANM_xdt_dc09";
+        m_menu_D[1] = "ANM_xdt_dc04";
+        m_menu_D[2] = "ANM_xdt_dc05";
+        m_window[0] = "ANM_xdt_cl01";
+        break;
+    }
+    m_menu[0] = "ANM_xdt_de05";
+    m_menu[1] = "ANM_xdt_de01";
+    m_menu[2] = "ANM_xdt_de12";
+    TestChar[0] = "OBJ_dam_ico_00_";
+    TestChar[1] = "OBJ_dam_ico_10_";
+    TestChar[2] = "OBJ_dam_ico_20_";
+    TestChar2[0] = "OBJ_dam_men_00_";
+    TestChar2[1] = "OBJ_dam_men_10_";
+    TestChar2[2] = "OBJ_dam_men_20_";
+    switch (m_NowVol) {
+    case 1:
+        switch (m_DatAct) {
+        case 0:
+            m_ico_D[3] = "ANM_xdt_do02";
+            m_ico_D[4] = 0;
+            m_menu_D[3] = "ANM_xdt_do06";
+            m_menu_D[4] = 0;
+            m_back[0] = "ANM_xdt_op00";
+            m_back[3] = "ANM_xdt_op03";
+            break;
+        case 1:
+            m_ico_D[3] = "ANM_xdt_dc02";
+            m_ico_D[4] = 0;
+            m_menu_D[3] = "ANM_xdt_dc06";
+            m_menu_D[4] = 0;
+            m_back[0] = "ANM_xdt_cl00";
+            m_back[3] = "ANM_xdt_cl03";
+            break;
+        }
+        m_menu[3] = "ANM_xdt_de06";
+        m_menu[4] = 0;
+        TestChar[3] = "OBJ_dam_ico_30_";
+        TestChar[4] = "OBJ_dam_ico_40_";
+        TestChar2[3] = "OBJ_dam_men_30_";
+        TestChar2[4] = "OBJ_dam_men_40_";
+        if (m_ParoFLG) {
+            MaxNum = 4;
+        }
+        else {
+            MaxNum = 3;
+        }
+        break;
+    case 2:
+        switch (m_DatAct) {
+        case 0:
+            m_ico_D[3] = "ANM_xdt_do03";
+            m_ico_D[4] = "ANM_xdt_do12";
+            m_menu_D[3] = "ANM_xdt_do07";
+            m_menu_D[4] = "ANM_xdt_do16";
+            m_back[0] = "ANM_xdt_op10";
+            m_back[3] = "ANM_xdt_op03";
+            break;
+        case 1:
+            m_ico_D[3] = "ANM_xdt_dc03";
+            m_ico_D[4] = "ANM_xdt_dc12";
+            m_menu_D[3] = "ANM_xdt_dc07";
+            m_menu_D[4] = "ANM_xdt_dc16";
+            m_back[0] = "ANM_xdt_cl10";
+            m_back[3] = "ANM_xdt_cl03";
+            break;
+        }
+        m_menu[3] = "ANM_xdt_de14";
+        m_menu[4] = "ANM_xdt_de06";
+        TestChar[3] = "OBJ_dam_ico_40_";
+        TestChar[4] = "OBJ_dam_ico_30_";
+        TestChar2[3] = "OBJ_dam_men_40_";
+        TestChar2[4] = "OBJ_dam_men_30_";
+        if (m_ParoFLG) {
+            MaxNum = 5;
+        }
+        break;
+    case 3:
+        switch (m_DatAct) {
+        case 0:
+            m_ico_D[3] = "ANM_xdt_do03";
+            m_ico_D[4] = "ANM_xdt_do12";
+            m_menu_D[3] = "ANM_xdt_do07";
+            m_menu_D[4] = "ANM_xdt_do16";
+            m_back[0] = "ANM_xdt_op20";
+            m_back[3] = "ANM_xdt_op03";
+            break;
+        case 1:
+            m_ico_D[3] = "ANM_xdt_dc03";
+            m_ico_D[4] = "ANM_xdt_dc12";
+            m_menu_D[3] = "ANM_xdt_dc07";
+            m_menu_D[4] = "ANM_xdt_dc16";
+            m_back[0] = "ANM_xdt_cl20";
+            m_back[3] = "ANM_xdt_cl03";
+            break;
+        }
+        m_menu[3] = "ANM_xdt_de14";
+        m_menu[4] = "ANM_xdt_de06";
+        TestChar[3] = "OBJ_dam_ico_40_";
+        TestChar[4] = "OBJ_dam_ico_30_";
+        TestChar2[3] = "OBJ_dam_men_40_";
+        TestChar2[4] = "OBJ_dam_men_30_";
+        if (m_ParoFLG) {
+            MaxNum = 5;
+        }
+        break;
+    case 4:
+        switch (m_DatAct) {
+        case 0:
+            m_ico_D[3] = "ANM_xdt_do03";
+            m_ico_D[4] = "ANM_xdt_do12";
+            m_menu_D[3] = "ANM_xdt_do07";
+            m_menu_D[4] = "ANM_xdt_do16";
+            m_back[0] = "ANM_xdt_op30";
+            m_back[3] = "ANM_xdt_op03";
+            break;
+        case 1:
+            m_ico_D[3] = "ANM_xdt_dc03";
+            m_ico_D[4] = "ANM_xdt_dc12";
+            m_menu_D[3] = "ANM_xdt_dc07";
+            m_menu_D[4] = "ANM_xdt_dc16";
+            m_back[0] = "ANM_xdt_cl30";
+            m_back[3] = "ANM_xdt_cl03";
+            break;
+        }
+        m_menu[3] = "ANM_xdt_de14";
+        m_menu[4] = "ANM_xdt_de06";
+        TestChar[3] = "OBJ_dam_ico_40_";
+        TestChar[4] = "OBJ_dam_ico_30_";
+        TestChar2[3] = "OBJ_dam_men_40_";
+        TestChar2[4] = "OBJ_dam_men_30_";
+        if (m_ParoFLG) {
+            MaxNum = 5;
+        }
+        break;
+    }
+    m_A_WIN->SetAnm(m_ccsc, m_window[0], 0);
+    for (n = 0; n < MaxNum; n++) {
+        m_A_APP[n].SetAnm(m_ccsc, m_menu[n], 0);
+    }
+    m_A_BACK[0].SetAnm(m_ccsc, m_back[0], 0);
+    m_A_BACK[3].SetAnm(m_ccsc, m_back[3], 0);
+    for (n = 0; n < MaxNum; n++) {
+        m_A_ICO_D[n].SetAnm(m_ccsc, m_ico_D[n], 0);
+        m_A_ICO_D[n].AnimateForward();
+        m_coord[n] = GetObjCoord(&m_A_ICO_D[n], TestChar[n]);
+        GetWorldPos(m_ico_Dvec[n], m_coord[n]);
+        SetCoordPos(&m_A_ICO[n], m_ico_Dvec[n]);
+    }
+    for (n = 0; n < MaxNum; n++) {
+        m_A_APP_D[n].SetAnm(m_ccsc, m_menu_D[n], 0);
+        m_A_APP_D[n].AnimateForward();
+        m_APP_coord[n] = GetObjCoord(&m_A_APP_D[n], TestChar2[n]);
+        GetWorldPos(m_app_Dvec[n], m_APP_coord[n]);
+        SetCoordPos(&m_A_APP[n], m_app_Dvec[n]);
+    }
+}
+void ccOpening_Control::SetOption(int mode)
+{
+    char* TestChar[5];
+    char* TestChar2[5];
+    int MaxNum;
+    int n;
+
+    MaxNum = 4;
+    m_Trans_Wait = 0;
+    m_OptSW = 0;
+    switch (mode) {
+    case 0:
+        m_MainAct = 9;
+        m_ico_D[0] = "ANM_xdt_do08";
+        m_ico_D[1] = "ANM_xdt_do00";
+        m_ico_D[2] = "ANM_xdt_do01";
+        m_menu_D[0] = "ANM_xdt_do09";
+        m_menu_D[1] = "ANM_xdt_do04";
+        m_menu_D[2] = "ANM_xdt_do05";
+        m_window[0] = "ANM_xdt_op02";
+        break;
+    case 1:
+        m_ico_D[0] = "ANM_xdt_dc08";
+        m_ico_D[1] = "ANM_xdt_dc00";
+        m_ico_D[2] = "ANM_xdt_dc01";
+        m_menu_D[0] = "ANM_xdt_dc09";
+        m_menu_D[1] = "ANM_xdt_dc04";
+        m_menu_D[2] = "ANM_xdt_dc05";
+        m_window[0] = "ANM_xdt_cl02";
+        break;
+    }
+    m_menu[0] = "ANM_xdt_de05";
+    m_menu[1] = "ANM_xdt_de11";
+    m_menu[2] = "ANM_xdt_de02";
+    TestChar[0] = "OBJ_dam_ico_00_";
+    TestChar[1] = "OBJ_dam_ico_10_";
+    TestChar[2] = "OBJ_dam_ico_20_";
+    TestChar2[0] = "OBJ_dam_men_00_";
+    TestChar2[1] = "OBJ_dam_men_10_";
+    TestChar2[2] = "OBJ_dam_men_20_";
+    switch (m_NowVol) {
+    case 1:
+        switch (mode) {
+        case 0:
+            m_ico_D[3] = "ANM_xdt_do02";
+            m_ico_D[4] = 0;
+            m_menu_D[3] = "ANM_xdt_do06";
+            m_menu_D[4] = 0;
+            m_back[0] = "ANM_xdt_op00";
+            m_back[3] = "ANM_xdt_op03";
+            break;
+        case 1:
+            m_ico_D[3] = "ANM_xdt_dc02";
+            m_ico_D[4] = 0;
+            m_menu_D[3] = "ANM_xdt_dc06";
+            m_menu_D[4] = 0;
+            m_back[0] = "ANM_xdt_cl00";
+            m_back[3] = "ANM_xdt_cl03";
+            break;
+        }
+        m_menu[3] = "ANM_xdt_de06";
+        m_menu[4] = 0;
+        TestChar[3] = "OBJ_dam_ico_30_";
+        TestChar[4] = "OBJ_dam_ico_40_";
+        TestChar2[3] = "OBJ_dam_men_30_";
+        TestChar2[4] = "OBJ_dam_men_40_";
+        if (m_ParoFLG) {
+            MaxNum = 4;
+        }
+        else {
+            MaxNum = 3;
+        }
+        break;
+    case 2:
+        switch (mode) {
+        case 0:
+            m_ico_D[3] = "ANM_xdt_do03";
+            m_ico_D[4] = "ANM_xdt_do12";
+            m_menu_D[3] = "ANM_xdt_do07";
+            m_menu_D[4] = "ANM_xdt_do16";
+            m_back[0] = "ANM_xdt_op10";
+            m_back[3] = "ANM_xdt_op03";
+            break;
+        case 1:
+            m_ico_D[3] = "ANM_xdt_dc03";
+            m_ico_D[4] = "ANM_xdt_dc12";
+            m_menu_D[3] = "ANM_xdt_dc07";
+            m_menu_D[4] = "ANM_xdt_dc16";
+            m_back[0] = "ANM_xdt_cl10";
+            m_back[3] = "ANM_xdt_cl03";
+            break;
+        }
+        m_menu[3] = "ANM_xdt_de14";
+        m_menu[4] = "ANM_xdt_de06";
+        TestChar[3] = "OBJ_dam_ico_40_";
+        TestChar[4] = "OBJ_dam_ico_30_";
+        TestChar2[3] = "OBJ_dam_men_40_";
+        TestChar2[4] = "OBJ_dam_men_30_";
+        if (m_ParoFLG) {
+            MaxNum = 5;
+        }
+        break;
+    case 3:
+        switch (mode) {
+        case 0:
+            m_ico_D[3] = "ANM_xdt_do03";
+            m_ico_D[4] = "ANM_xdt_do12";
+            m_menu_D[3] = "ANM_xdt_do07";
+            m_menu_D[4] = "ANM_xdt_do16";
+            m_back[0] = "ANM_xdt_op20";
+            m_back[3] = "ANM_xdt_op03";
+            break;
+        case 1:
+            m_ico_D[3] = "ANM_xdt_dc03";
+            m_ico_D[4] = "ANM_xdt_dc12";
+            m_menu_D[3] = "ANM_xdt_dc07";
+            m_menu_D[4] = "ANM_xdt_dc16";
+            m_back[0] = "ANM_xdt_cl20";
+            m_back[3] = "ANM_xdt_cl03";
+            break;
+        }
+        m_menu[3] = "ANM_xdt_de14";
+        m_menu[4] = "ANM_xdt_de06";
+        TestChar[3] = "OBJ_dam_ico_40_";
+        TestChar[4] = "OBJ_dam_ico_30_";
+        TestChar2[3] = "OBJ_dam_men_40_";
+        TestChar2[4] = "OBJ_dam_men_30_";
+        if (m_ParoFLG) {
+            MaxNum = 5;
+        }
+        break;
+    case 4:
+        switch (mode) {
+        case 0:
+            m_ico_D[3] = "ANM_xdt_do03";
+            m_ico_D[4] = "ANM_xdt_do12";
+            m_menu_D[3] = "ANM_xdt_do07";
+            m_menu_D[4] = "ANM_xdt_do16";
+            m_back[0] = "ANM_xdt_op30";
+            m_back[3] = "ANM_xdt_op03";
+            break;
+        case 1:
+            m_ico_D[3] = "ANM_xdt_dc03";
+            m_ico_D[4] = "ANM_xdt_dc12";
+            m_menu_D[3] = "ANM_xdt_dc07";
+            m_menu_D[4] = "ANM_xdt_dc16";
+            m_back[0] = "ANM_xdt_cl30";
+            m_back[3] = "ANM_xdt_cl03";
+            break;
+        }
+        m_menu[3] = "ANM_xdt_de14";
+        m_menu[4] = "ANM_xdt_de06";
+        TestChar[3] = "OBJ_dam_ico_40_";
+        TestChar[4] = "OBJ_dam_ico_30_";
+        TestChar2[3] = "OBJ_dam_men_40_";
+        TestChar2[4] = "OBJ_dam_men_30_";
+        if (m_ParoFLG) {
+            MaxNum = 5;
+        }
+        break;
+    }
+    m_A_WIN->SetAnm(m_ccsc, m_window[0], 0);
+    for (n = 0; n < MaxNum; n++) {
+        m_A_APP[n].SetAnm(m_ccsc, m_menu[n], 0);
+    }
+    m_A_BACK[0].SetAnm(m_ccsc, m_back[0], 0);
+    m_A_BACK[3].SetAnm(m_ccsc, m_back[3], 0);
+    for (n = 0; n < MaxNum; n++) {
+        m_A_ICO_D[n].SetAnm(m_ccsc, m_ico_D[n], 0);
+        m_A_ICO_D[n].AnimateForward();
+        m_coord[n] = GetObjCoord(&m_A_ICO_D[n], TestChar[n]);
+        GetWorldPos(m_ico_Dvec[n], m_coord[n]);
+        SetCoordPos(&m_A_ICO[n], m_ico_Dvec[n]);
+    }
+    for (n = 0; n < MaxNum; n++) {
+        m_A_APP_D[n].SetAnm(m_ccsc, m_menu_D[n], 0);
+        m_A_APP_D[n].AnimateForward();
+        m_APP_coord[n] = GetObjCoord(&m_A_APP_D[n], TestChar2[n]);
+        GetWorldPos(m_app_Dvec[n], m_APP_coord[n]);
+        SetCoordPos(&m_A_APP[n], m_app_Dvec[n]);
+    }
+}
+void ccOpening_Control::SetNextData(int mode)
+{
+    char* TestChar[5];
+    char* TestChar2[5];
+    int MaxNum;
+    int n;
+
+    MaxNum = 4;
+    m_Trans_Wait = 0;
+    m_OptSW = 0;
+    switch (mode) {
+    case 0:
+        m_MainAct = 11;
+        m_ico_D[0] = "ANM_xdt_do08";
+        m_ico_D[1] = "ANM_xdt_do00";
+        m_ico_D[2] = "ANM_xdt_do01";
+        m_menu_D[0] = "ANM_xdt_do09";
+        m_menu_D[1] = "ANM_xdt_do04";
+        m_menu_D[2] = "ANM_xdt_do05";
+        m_window[0] = "ANM_xdt_op01";
+        break;
+    case 1:
+        m_ico_D[0] = "ANM_xdt_dc08";
+        m_ico_D[1] = "ANM_xdt_dc00";
+        m_ico_D[2] = "ANM_xdt_dc01";
+        m_menu_D[0] = "ANM_xdt_dc09";
+        m_menu_D[1] = "ANM_xdt_dc04";
+        m_menu_D[2] = "ANM_xdt_dc05";
+        m_window[0] = "ANM_xdt_cl01";
+        break;
+    }
+    m_menu[0] = "ANM_xdt_de05";
+    m_menu[1] = "ANM_xdt_de11";
+    m_menu[2] = "ANM_xdt_de12";
+    TestChar[0] = "OBJ_dam_ico_00_";
+    TestChar[1] = "OBJ_dam_ico_10_";
+    TestChar[2] = "OBJ_dam_ico_20_";
+    TestChar2[0] = "OBJ_dam_men_00_";
+    TestChar2[1] = "OBJ_dam_men_10_";
+    TestChar2[2] = "OBJ_dam_men_20_";
+    switch (m_NowVol) {
+    case 1:
+        switch (mode) {
+        case 0:
+            m_ico_D[3] = "ANM_xdt_do02";
+            m_ico_D[4] = 0;
+            m_menu_D[3] = "ANM_xdt_do06";
+            m_menu_D[4] = 0;
+            m_back[0] = "ANM_xdt_op00";
+            m_back[3] = "ANM_xdt_op03";
+            break;
+        case 1:
+            m_ico_D[3] = "ANM_xdt_dc02";
+            m_ico_D[4] = 0;
+            m_menu_D[3] = "ANM_xdt_dc06";
+            m_menu_D[4] = 0;
+            m_back[0] = "ANM_xdt_cl00";
+            m_back[3] = "ANM_xdt_cl03";
+            break;
+        }
+        m_menu[3] = "ANM_xdt_de06";
+        m_menu[4] = 0;
+        TestChar[3] = "OBJ_dam_ico_30_";
+        TestChar[4] = "OBJ_dam_ico_40_";
+        TestChar2[3] = "OBJ_dam_men_30_";
+        TestChar2[4] = "OBJ_dam_men_40_";
+        if (m_ParoFLG) {
+            MaxNum = 4;
+        }
+        else {
+            MaxNum = 3;
+        }
+        break;
+    case 2:
+        switch (mode) {
+        case 0:
+            m_ico_D[3] = "ANM_xdt_do03";
+            m_ico_D[4] = "ANM_xdt_do12";
+            m_menu_D[3] = "ANM_xdt_do07";
+            m_menu_D[4] = "ANM_xdt_do16";
+            m_back[0] = "ANM_xdt_op10";
+            m_back[3] = "ANM_xdt_op03";
+            break;
+        case 1:
+            m_ico_D[3] = "ANM_xdt_dc03";
+            m_ico_D[4] = "ANM_xdt_dc12";
+            m_menu_D[3] = "ANM_xdt_dc07";
+            m_menu_D[4] = "ANM_xdt_dc16";
+            m_back[0] = "ANM_xdt_cl10";
+            m_back[3] = "ANM_xdt_cl03";
+            break;
+        }
+        m_menu[3] = "ANM_xdt_de04";
+        m_menu[4] = "ANM_xdt_de06";
+        TestChar[3] = "OBJ_dam_ico_40_";
+        TestChar[4] = "OBJ_dam_ico_30_";
+        TestChar2[3] = "OBJ_dam_men_40_";
+        TestChar2[4] = "OBJ_dam_men_30_";
+        if (m_ParoFLG) {
+            MaxNum = 5;
+        }
+        break;
+    case 3:
+        switch (mode) {
+        case 0:
+            m_ico_D[3] = "ANM_xdt_do03";
+            m_ico_D[4] = "ANM_xdt_do12";
+            m_menu_D[3] = "ANM_xdt_do07";
+            m_menu_D[4] = "ANM_xdt_do16";
+            m_back[0] = "ANM_xdt_op20";
+            m_back[3] = "ANM_xdt_op03";
+            break;
+        case 1:
+            m_ico_D[3] = "ANM_xdt_dc03";
+            m_ico_D[4] = "ANM_xdt_dc12";
+            m_menu_D[3] = "ANM_xdt_dc07";
+            m_menu_D[4] = "ANM_xdt_dc16";
+            m_back[0] = "ANM_xdt_cl20";
+            m_back[3] = "ANM_xdt_cl03";
+            break;
+        }
+        m_menu[3] = "ANM_xdt_de04";
+        m_menu[4] = "ANM_xdt_de06";
+        TestChar[3] = "OBJ_dam_ico_40_";
+        TestChar[4] = "OBJ_dam_ico_30_";
+        TestChar2[3] = "OBJ_dam_men_40_";
+        TestChar2[4] = "OBJ_dam_men_30_";
+        if (m_ParoFLG) {
+            MaxNum = 5;
+        }
+        break;
+    case 4:
+        switch (mode) {
+        case 0:
+            m_ico_D[3] = "ANM_xdt_do03";
+            m_ico_D[4] = "ANM_xdt_do12";
+            m_menu_D[3] = "ANM_xdt_do07";
+            m_menu_D[4] = "ANM_xdt_do16";
+            m_back[0] = "ANM_xdt_op30";
+            m_back[3] = "ANM_xdt_op03";
+            break;
+        case 1:
+            m_ico_D[3] = "ANM_xdt_dc03";
+            m_ico_D[4] = "ANM_xdt_dc12";
+            m_menu_D[3] = "ANM_xdt_dc07";
+            m_menu_D[4] = "ANM_xdt_dc16";
+            m_back[0] = "ANM_xdt_cl30";
+            m_back[3] = "ANM_xdt_cl03";
+            break;
+        }
+        m_menu[3] = "ANM_xdt_de04";
+        m_menu[4] = "ANM_xdt_de06";
+        TestChar[3] = "OBJ_dam_ico_40_";
+        TestChar[4] = "OBJ_dam_ico_30_";
+        TestChar2[3] = "OBJ_dam_men_40_";
+        TestChar2[4] = "OBJ_dam_men_30_";
+        if (m_ParoFLG) {
+            MaxNum = 5;
+        }
+        break;
+    }
+    m_A_WIN->SetAnm(m_ccsc, m_window[0], 0);
+    for (n = 0; n < MaxNum; n++) {
+        m_A_APP[n].SetAnm(m_ccsc, m_menu[n], 0);
+    }
+    m_A_BACK[0].SetAnm(m_ccsc, m_back[0], 0);
+    m_A_BACK[3].SetAnm(m_ccsc, m_back[3], 0);
+    for (n = 0; n < MaxNum; n++) {
+        m_A_ICO_D[n].SetAnm(m_ccsc, m_ico_D[n], 0);
+        m_A_ICO_D[n].AnimateForward();
+        m_coord[n] = GetObjCoord(&m_A_ICO_D[n], TestChar[n]);
+        GetWorldPos(m_ico_Dvec[n], m_coord[n]);
+        SetCoordPos(&m_A_ICO[n], m_ico_Dvec[n]);
+    }
+    for (n = 0; n < MaxNum; n++) {
+        m_A_APP_D[n].SetAnm(m_ccsc, m_menu_D[n], 0);
+        m_A_APP_D[n].AnimateForward();
+        m_APP_coord[n] = GetObjCoord(&m_A_APP_D[n], TestChar2[n]);
+        GetWorldPos(m_app_Dvec[n], m_APP_coord[n]);
+        SetCoordPos(&m_A_APP[n], m_app_Dvec[n]);
+    }
+}
 void ccOpening_Control::SetParodyGame()
 {
     m_MainAct = 13;
