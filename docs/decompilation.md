@@ -169,6 +169,11 @@ Two alignment adjustments remain explicit:
 
 ## Verified compiler observations
 
+The POD vector's reference-returning `begin()` is inferred from pointer-vector
+iteration. The pointer wrapper calls that accessor, and the base's `end()` uses
+its accessors, preserving the shared data-pointer address in audio's movie list.
+The list and mode displays use `ccKanji::Disp`'s defaults to preserve literal-copy order.
+
 `NameCount` and `SetRealName` in NameEntry are inferred inline helper names.
 Their bodies restore the repeated name-length calculation and real-name setter;
 the inline boundaries retain argument and result temporaries.

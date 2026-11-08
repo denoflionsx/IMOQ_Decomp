@@ -441,43 +441,43 @@ int Audio_control::SelectMode()
     case 1:
         strcat(colortitle, STR_SND_MODE);
         Infokanji[0].SetPos(34.0f, 60.0f);
-        Infokanji[0].Disp(colortitle, -1, 1.0f, 1.0f);
+        Infokanji[0].Disp(colortitle);
         Infokanji[1].SetPos(34.0f, 95.0f);
-        Infokanji[1].Disp(STR_STR_MODE, -1, 1.0f, 1.0f);
+        Infokanji[1].Disp(STR_STR_MODE);
         TimeAlphaCurDraw(21, 65, 0);
         Infokanji[2].SetPos(165.0f, 140.0f);
-        Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 5), -1, 1.0f, 1.0f);
+        Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 5));
         Infokanji[3].SetPos(165.0f, 157.0f);
-        Infokanji[3].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 6), -1, 1.0f, 1.0f);
+        Infokanji[3].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 6));
         break;
     case 2:
         strcat(colortitle, STR_STR_MODE);
         Infokanji[0].SetPos(34.0f, 60.0f);
-        Infokanji[0].Disp(STR_SND_MODE, -1, 1.0f, 1.0f);
+        Infokanji[0].Disp(STR_SND_MODE);
         Infokanji[1].SetPos(34.0f, 95.0f);
-        Infokanji[1].Disp(colortitle, -1, 1.0f, 1.0f);
+        Infokanji[1].Disp(colortitle);
         TimeAlphaCurDraw(21, 100, 0);
         if (saveData->clearFlag >= volumeNum) {
             Infokanji[2].SetPos(165.0f, 140.0f);
-            Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 3), -1, 1.0f, 1.0f);
+            Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 3));
             Infokanji[3].SetPos(165.0f, 157.0f);
-            Infokanji[3].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 4), -1, 1.0f, 1.0f);
+            Infokanji[3].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 4));
         }
         else if (saveData->parodyFlag) {
             Infokanji[2].SetPos(165.0f, 140.0f);
-            Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 9), -1, 1.0f, 1.0f);
+            Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 9));
             Infokanji[3].SetPos(165.0f, 157.0f);
-            Infokanji[3].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 10), -1, 1.0f, 1.0f);
+            Infokanji[3].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 10));
         }
         else {
             dec2sjis(volumeNum, NO, 2, 0);
             Infokanji[2].SetPos(165.0f, 140.0f);
-            Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 0), -1, 1.0f, 1.0f);
+            Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 0));
             strcpy(STR, ccKanjiStrSeparate(STR_STR_LOCK, 1));
             strcat(STR, NO);
             strcat(STR, ccKanjiStrSeparate(STR_STR_LOCK, 2));
             Infokanji[3].SetPos(165.0f, 157.0f);
-            Infokanji[3].Disp(STR, -1, 1.0f, 1.0f);
+            Infokanji[3].Disp(STR);
         }
         break;
     }
@@ -690,8 +690,6 @@ void Audio_control::SetLength(int MinMax, int Number)
     scrmask->MakePacket(0, 1);
 }
 
-#ifdef NON_MATCHING
-
 void Audio_control::WriteStrList(int listNO, int MinMax)
 {
     int counter;
@@ -707,42 +705,40 @@ void Audio_control::WriteStrList(int listNO, int MinMax)
     strcpy(colorfrom, "#G");
     for (theIterator = StrList.begin() + MinMax; theIterator != StrList.end(); theIterator++) {
         strList = *theIterator;
-        if (StrNumList.begin()[n + MinMax] <= ClearFlg) {
+        if (StrNumList[n + MinMax] <= ClearFlg) {
             if (listNO == n + MinMax) {
                 strcat(colortitle, strList->name);
-                csr = n * 17;
-                Strkanji[n].SetPos(32.0f, csr + 5);
-                Strkanji[n].Disp(colortitle, -1, 1.0f, 1.0f);
-                csr += 10;
+                Strkanji[n].SetPos(32.0f, n * 17 + 5);
+                Strkanji[n].Disp(colortitle);
+                csr = n * 17 + 10;
                 TempStr = strList;
                 Infokanji[2].SetPos(165.0f, 140.0f);
-                Infokanji[2].Disp(strList->comment, -1, 1.0f, 1.0f);
+                Infokanji[2].Disp(strList->comment);
                 Infokanji[3].SetPos(165.0f, 157.0f);
-                Infokanji[3].Disp(ccKanjiStrSeparate(strList->comment, 1), -1, 1.0f, 1.0f);
+                Infokanji[3].Disp(ccKanjiStrSeparate(strList->comment, 1));
             }
             else {
                 SetColorOf(&Strkanji[n], 7);
                 Strkanji[n].SetPos(32.0f, n * 17 + 5);
-                Strkanji[n].Disp(strList->name, -1, 1.0f, 1.0f);
+                Strkanji[n].Disp(strList->name);
             }
         }
         else {
             if (listNO == n + MinMax) {
                 strcat(colortitle, strList->name);
-                csr = n * 17;
-                Strkanji[n].SetPos(32.0f, csr + 5);
-                Strkanji[n].Disp(colortitle, -1, 1.0f, 1.0f);
-                csr += 10;
+                Strkanji[n].SetPos(32.0f, n * 17 + 5);
+                Strkanji[n].Disp(colortitle);
+                csr = n * 17 + 10;
                 TempStr = strList;
                 Infokanji[2].SetPos(165.0f, 140.0f);
-                Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 7), -1, 1.0f, 1.0f);
+                Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 7));
                 Infokanji[3].SetPos(165.0f, 157.0f);
-                Infokanji[3].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 8), -1, 1.0f, 1.0f);
+                Infokanji[3].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 8));
             }
             else {
                 SetColorOf(&Strkanji[n], 0);
                 Strkanji[n].SetPos(32.0f, n * 17 + 5);
-                Strkanji[n].Disp(strList->name, -1, 1.0f, 1.0f);
+                Strkanji[n].Disp(strList->name);
                 SetColorOf(&Strkanji[n], 7);
             }
         }
@@ -753,11 +749,6 @@ void Audio_control::WriteStrList(int listNO, int MinMax)
     }
     TimeAlphaCurDraw(20, csr + 1, 0);
 }
-#else
-INCLUDE_RODATA("asm/desktop/nonmatchings/source/audio", lit2413_46A0A0);
-INCLUDE_RODATA("asm/desktop/nonmatchings/source/audio", lit2414_46A0D0);
-INCLUDE_ASM("asm/desktop/nonmatchings/source/audio", WriteStrList__13Audio_controlFii);
-#endif
 
 void Audio_control::WriteList()
 {
@@ -775,16 +766,16 @@ void Audio_control::WriteList()
         if (listNO == n + MinMax) {
             strcat(colortitle, TempWave->title);
             kanji[n].SetPos(32.0f, n * 17 + 5);
-            kanji[n].Disp(colortitle, -1, 1.0f, 1.0f);
+            kanji[n].Disp(colortitle);
             csr = n * 17 + 10;
             Infokanji[2].SetPos(165.0f, 140.0f);
-            Infokanji[2].Disp(TempWave->comment, -1, 1.0f, 1.0f);
+            Infokanji[2].Disp(TempWave->comment);
             Infokanji[3].SetPos(165.0f, 157.0f);
-            Infokanji[3].Disp(ccKanjiStrSeparate(TempWave->comment, 1), -1, 1.0f, 1.0f);
+            Infokanji[3].Disp(ccKanjiStrSeparate(TempWave->comment, 1));
         }
         else {
             kanji[n].SetPos(32.0f, n * 17 + 5);
-            kanji[n].Disp(TempWave->title, -1, 1.0f, 1.0f);
+            kanji[n].Disp(TempWave->title);
         }
         n++;
         if (n == Numremit) {
