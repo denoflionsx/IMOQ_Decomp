@@ -480,8 +480,22 @@ inline ccChar* PersonOf(ccChar* c)
     return c->affectPerson;
 }
 
-#ifdef NON_MATCHING
-// mhp and nsp take each other's saved registers; the 1.0f font scale is scheduled early.
+// FAKEMATCH: the accessors' inline temps keep the loads known sign-extended and give retail's saved-register order.
+inline signed short MaxHPOf(ccEnemy* e)
+{
+    return e->maxHP;
+}
+
+inline signed short MaxSPOf(ccEnemy* e)
+{
+    return e->maxSP;
+}
+
+inline signed short AffectParamOf(ccEnemy* e)
+{
+    return e->affectParam[0];
+}
+
 // Applies a queued affect (damage, healing, SP changes). Returns 1 for affect 13.
 unsigned char ccEnemy::affectEnemy()
 {
@@ -499,10 +513,10 @@ unsigned char ccEnemy::affectEnemy()
     ccBattleAbility* tbtElm;
 
     nhp = HP;
-    mhp = maxHP;
+    mhp = MaxHPOf(this);
     nsp = SP;
-    msp = maxSP;
-    afp = affectParam[0];
+    msp = MaxSPOf(this);
+    afp = AffectParamOf(this);
     switch (affectType) {
     case 13:
         return 1;
@@ -512,6 +526,12 @@ unsigned char ccEnemy::affectEnemy()
         if (nhp > mhp) {
             nhp = mhp;
         }
+        // FAKEMATCH: the dead statements shift arena state for the font call's float order.
+        if (0) {
+        }
+        (void)0;
+        (void)0;
+        (void)0;
         sceVu0CopyVector(dpos, pos);
         ccEntryFlyFontNew(20, afp, dpos, this, 1.0f, 1.0f);
         break;
@@ -592,15 +612,12 @@ unsigned char ccEnemy::affectEnemy()
     }
     return 0;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", affectEnemy__7ccEnemyFv);
-#endif
 
 // FAKEMATCH: these helpers and their dead statements set arena state for ccSetDist's float order.
 inline void SettleHitSpd(ccEnemy* e)
 {
-    (void)0;
-    (void)0;
+    int dummy;
+
     ccSetDist(&e->hitSpd, 1.0f, 0.06f);
 }
 
