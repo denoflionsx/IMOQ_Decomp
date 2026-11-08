@@ -76,6 +76,7 @@ GCC_FLAGS = {
     'sdk/tanf': '-O2 -G0',
     'sdk/fptosi': '-O2 -G0',
     'sdk/fptoui': '-O2 -G0',
+    'sdk/sceGsSyncV': '-O2 -G0',
     'sdk/_sprintf_r': '-O2 -G0',
     'sdk/modff': '-O2 -G0',
     'sdk/sceGsPutDispEnv': '-O2 -G0',
@@ -84,6 +85,7 @@ GCC_FLAGS = {
     'sdk/TerminateLibrary': '-O2 -G0',
 }
 GCC_VERSIONS = {
+    'sdk/sceGsSyncV': '2.9',
     'sdk/sceGsPutDispEnv': '2.9',
     'sdk/_defStopDMA': '2.9', 'sdk/sceGsResetPath': '2.9',
     'sdk/sceGifPkCnt': '2.9', 'sdk/sceGifPkEnd': '2.9', 'sdk/sceGifPkTerminate': '2.9',
