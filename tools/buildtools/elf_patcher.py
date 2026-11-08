@@ -385,7 +385,7 @@ def main():
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_bytes(data)
     arguments = [argument for name in sorted(bound) for argument in ('--localize-symbol', name)]
-    for section in [*gone, '.discard', '.ctor', '.debug', '.line', '.mdebug.eabi64']:
+    for section in [*gone, '.discard', '.ctor', '.debug', '.line', '.mdebug', '.mdebug.eabi64']:
         arguments += ['--remove-section', section, '--remove-section', '.rel' + section]
     exported_data = set(args.globalize_names.read_text().splitlines()) - set(args.keep_local_names.read_text().splitlines())
     arguments += [argument for name in local_symbols(data, exported_data) for argument in ('--globalize-symbol', name)]
