@@ -35,7 +35,6 @@
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
 class ccBoss05Brother;
-class ccEffect;
 class ccTscb;
 
 class ccBoss05 : public ccBoss {
@@ -138,6 +137,15 @@ public:
 }; /* size 0x294E0 */
 typedef char check_size_ccBoss05Brother[sizeof(ccBoss05Brother) == 0x294E0 ? 1 : -1];
 
+class ccEffect {
+public:
+    /* 0x00 */ char unk_00[0x60]; // not reconstructed yet
+    /* 0x60 */ unsigned char distSW : 1;
+    unsigned char dispSW : 1;
+    unsigned char pauseSW : 1;
+    unsigned char endFlag : 1;
+}; /* size 0xc0 */
+
 class EVENTAREAB0 : public EVENTAREA {
 public:
     void SwitchLayer();
@@ -197,6 +205,8 @@ class ccDamUprStr;
 ccDamUprStr* ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
 void ccHitMarkDisp(ccChar* v, ccChar* p);
 extern int compulsionGameOver;
+ccEffect* effSkillStart(ccChar* ch, int id, int p0, int p1);
+void ccItemSkillCompel(ccChar* cp, ccChar* tp, int id, int anm);
 
 // Opens the boss menu stream for party member n. The name is ours.
 inline void OpenBossMenu(ccMenuCtrl* m, int stream, int n)
@@ -978,9 +988,90 @@ void ccBoss05::OnThinkTornade()
     }
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss05", lit1777_5EC250);
+// One brother charges a random skill; it fires when the start effect ends.
+void ccBoss05::OnThinkSkill()
+{
+    ccSetDirc(&dirc[2], targetDirc, 0x100);
+    switch (actProccess) {
+    case 0:
+        targetChar = SelectTarget(0, 999999.0f);
+        if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+            ExecPattern(2, -1, 0, 0);
+            break;
+        }
+        ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
+        m_stageEff = BeginStageEffect(0x64000000, 15, 15, 30000);
+        {
+            int s[4] = { 0x9D, 0x9E, 0x9F, 0xA0 };
+            int id;
+            ccBoss* creator;
+            sceVu0FVECTOR vp;
+            sceVu0FVECTOR d;
+            sceVu0FVECTOR offset;
+            float height;
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkSkill__8ccBoss05Fv);
+            id = abs(ccRand() & 3);
+            m_skillID = s[id];
+            if (id < 2) {
+                creator = m_brotherP;
+            }
+            else {
+                creator = m_brotherM;
+            }
+            m_effStart = effSkillStart(creator, m_skillID, 0, 0);
+            height = 200.0f;
+            sceVu0CopyVector(vp, targetPos);
+            vp[2] = height;
+            ClearVector(d);
+            d[2] = targetDirc;
+            ClearVector(offset);
+            offset[0] = 1000.0f;
+            MagicCamera(vp, d, offset);
+        }
+        m_brotherP->EraseCmndTarget();
+        m_brotherM->EraseCmndTarget();
+        LockPlayer(1);
+        actProccess++;
+        break;
+    case 1:
+        if (actCount++ >= 15 && m_effStart && m_effStart->endFlag) {
+            ccBoss* creator;
+            int id;
+
+            id = m_skillID;
+            if (id == 0x9D || id == 0x9E) {
+                creator = m_brotherP;
+            }
+            else {
+                creator = m_brotherM;
+            }
+            creator->EntryCmndTarget();
+            ccItemSkillCompel(creator, targetChar, id, 0);
+            creator->EraseCmndTarget();
+            m_effStart = 0;
+            actCount = 0;
+            actProccess++;
+        }
+        break;
+    case 2:
+        if (actCount++ == 50) {
+            EndStageEffect(m_stageEff, 0x64000000, 15);
+            actCount = 0;
+            actProccess++;
+        }
+        break;
+    case 3:
+        if (actCount++ == 15) {
+            UnlockPlayer();
+            m_brotherP->EntryCmndTarget();
+            m_brotherM->EntryCmndTarget();
+            ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
+            changeCamera(2);
+            ChangeNextPattern();
+        }
+        break;
+    }
+}
 
 #ifdef NON_MATCHING
 // EntryFlash's float arguments load in a different order (float-node arena state).
