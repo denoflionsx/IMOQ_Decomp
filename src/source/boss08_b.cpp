@@ -158,9 +158,13 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", __ct__10ccBoss08_bFv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_b", lit1187_6AB748);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_b", lit1188_6AB758);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", __dt__Q210ccBoss08_b13BODYELEMENT_TFv);
+ccBoss08_b::BODYELEMENT_T::~BODYELEMENT_T()
+{
+}
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", __ct__Q210ccBoss08_b13BODYELEMENT_TFv);
+ccBoss08_b::BODYELEMENT_T::BODYELEMENT_T()
+{
+}
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", __dt__10ccBoss08_bFv);
 
@@ -172,13 +176,26 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", Affect__10ccBoss08_bFv);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", Think__10ccBoss08_bFv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", ChangeNextPattern__10ccBoss08_bFv);
+// A reserved barrier setup runs before the next pattern.
+void ccBoss08_b::ChangeNextPattern()
+{
+    if (m_reserveSetupBarrier) {
+        m_reserveSetupBarrier = 0;
+        ExecPattern(19, 0, 0, 0);
+    }
+    else {
+        ccBoss::ChangeNextPattern();
+    }
+}
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", SetPatternMode__10ccBoss08_bFi);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", ExecPatternIndex__10ccBoss08_bFPii);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", ChangeAction__10ccBoss08_bFssi);
+void ccBoss08_b::ChangeAction(short n, short forbid, int af)
+{
+    ccBoss::ChangeAction(n, forbid, af);
+}
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", PreDrawAnm__10ccBoss08_bFv);
 
@@ -188,7 +205,10 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnMagicCamera__10ccBoss08_b
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkNeutral__10ccBoss08_bFv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkDmg__10ccBoss08_bFv);
+void ccBoss08_b::OnThinkDmg()
+{
+    ChangeAction(0, 1, 0);
+}
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkEscape__10ccBoss08_bFv);
 
@@ -229,7 +249,13 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", __ct__12ccBoss08RootFv);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", __dt__12ccBoss08RootFv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", Order__12ccBoss08RootFi);
+void ccBoss08Root::Order(int order)
+{
+    transparency = 1.0f;
+    setTransparency = 1.0f;
+    OffExit();
+    ChangeAction(order, 3, 4);
+}
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", Think__12ccBoss08RootFv);
 
