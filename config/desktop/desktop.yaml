@@ -55,7 +55,7 @@ segments:
   - [0x200, asm, source/desktopMode]
   - [0x3440, cpp, source/acces]
   - [0x4f00, cpp, source/audio]
-  - [0x7b50, asm, source/mailer]
+  - [0x7b50, cpp, source/mailer]
   - [0xc9d0, cpp, source/webnews]
   - [0xe5e0, cpp, source/savedata]
   - [0x11c10, cpp, source/stfroll]
@@ -66,7 +66,7 @@ segments:
   - [0x1b2d0, data, source/desktopMode]
   - [0x1b310, .data, source/acces]
   - [0x1b380, .data, source/audio]
-  - [0x1b3d0, data, source/mailer]
+  - [0x1b3d0, .data, source/mailer]
   - [0x1b410, .data, source/webnews]
   - [0x1b450, .data, source/savedata]
   - {start: 0x1b490, type: data, name: source/htmltbl, linker_entry: false}
@@ -91,7 +91,7 @@ segments:
   - [0x2d710, rodata, source/desktopMode]
   - [0x2de30, .rodata, source/acces]
   - [0x2e240, .rodata, source/audio]
-  - [0x2e5e0, rodata, source/mailer]
+  - [0x2e5e0, .rodata, source/mailer]
   - [0x2eb30, .rodata, source/webnews]
   - [0x2edf8, .rodata, source/savedata]
   - {start: 0x2f1c0, type: rodata, name: source/htmltbl, linker_entry: false}
@@ -120,7 +120,8 @@ segments:
   - {start: auto, type: o, name: src/source/acces.cpp, section: .init, linker_section_order: .init}
   - {start: 0x610c0, type: asm, name: source/audio.sinit, linker_section: .init, linker_section_order: .init, linker_entry: false}
   - {start: auto, type: o, name: src/source/audio.cpp, section: .init, linker_section_order: .init}
-  - {start: 0x61170, type: asm, name: source/mailer.sinit, linker_section: .init, linker_section_order: .init}
+  - {start: 0x61170, type: asm, name: source/mailer.sinit, linker_section: .init, linker_section_order: .init, linker_entry: false}
+  - {start: auto, type: o, name: src/source/mailer.cpp, section: .init, linker_section_order: .init}
   - {start: 0x61220, type: asm, name: source/webnews.sinit, linker_section: .init, linker_section_order: .init, linker_entry: false}
   - {start: auto, type: o, name: src/source/webnews.cpp, section: .init, linker_section_order: .init}
   - {start: 0x612d0, type: asm, name: source/savedata.sinit, linker_section: .init, linker_section_order: .init, linker_entry: false}
@@ -141,7 +142,7 @@ segments:
   - [0x697c0, data, static_init]
   - {start: 0x69800, type: .bss, vram: 0x46a000, name: source/acces}
   - {start: 0x69800, type: .bss, vram: 0x46a050, name: source/audio}
-  - {start: 0x69800, type: bss, vram: 0x46a140, name: source/mailer}
+  - {start: 0x69800, type: .bss, vram: 0x46a140, name: source/mailer}
   - {start: 0x69800, type: .bss, vram: 0x46a1f0, name: source/webnews}
   - {start: 0x69800, type: .bss, vram: 0x46a238, name: source/savedata}
 - [0x69800]

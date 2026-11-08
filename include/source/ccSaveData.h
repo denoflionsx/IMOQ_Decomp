@@ -136,6 +136,9 @@ public:
     void ConvGame();
 
     void CheckWriteBbs(int& th, int& msg);
+#ifdef CCSAVEDATA_MAIL
+    int CheckMail(int num);
+#endif
     void SetFountain(int w);
 }; /* size 0x8530 */
 typedef char check_size_ccSaveData[sizeof(ccSaveData) == 0x8530 ? 1 : -1];

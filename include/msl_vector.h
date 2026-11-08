@@ -76,6 +76,17 @@ public:
 // Four-byte POD and pointer vectors.
 template <class T> class vector : public __vector_imp<T> {
 public:
+#ifdef MSL_VECTOR_INSERT
+    using __vector_imp<T>::insert;
+
+    T* insert(T* position, const T& x)
+    {
+        unsigned int offset = position - begin();
+
+        __vector_pod<unsigned int, allocator<unsigned int> >::insert((unsigned int*)position, 1, (const unsigned int&)x);
+        return begin() + offset;
+    }
+#endif
     ~vector()
     {
     }

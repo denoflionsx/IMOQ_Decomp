@@ -694,7 +694,8 @@ segments:
   - {start: auto, type: o, name: src/source/acces.cpp, section: .sdata, linker_section_order: .sdata}
   - {start: 0x278574, type: sdata, name: source/audio, linker_entry: false}
   - {start: auto, type: o, name: src/source/audio.cpp, section: .sdata, linker_section_order: .sdata}
-  - [0x2785b8, sdata, source/mailer]
+  - {start: 0x2785b8, type: sdata, name: source/mailer, linker_entry: false}
+  - {start: auto, type: o, name: src/source/mailer.cpp, section: .sdata, linker_section_order: .sdata}
   - {start: 0x278610, type: sdata, name: source/webnews, linker_entry: false}
   - {start: auto, type: o, name: src/source/webnews.cpp, section: .sdata, linker_section_order: .sdata}
   - {start: 0x278648, type: sdata, name: source/savedata, linker_entry: false}

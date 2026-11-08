@@ -35,6 +35,9 @@ class ccModifier;
 class ccShadowPacket;
 class ccTexChunk;
 class ccView;
+#ifdef CCCLUMP_STREAM_CTOR
+class ccStream;
+#endif
 
 class ccCoord {
 public:
@@ -55,6 +58,9 @@ public:
 #endif
     void SetMatrix_PosRotZYXScale(float* pos, float* rot, float* scale);
     void _SetLWMatrix();
+#ifdef CCCOORD_TRANSPARENCY
+    float _GetTransparency();
+#endif
 
     void UpdateLWMatrix()
     {
@@ -77,6 +83,9 @@ public:
     /* 0x9A bit 0 */ unsigned short dupObj : 1;
 
     ccClump(ccClumpChunk* chunk);
+#ifdef CCCLUMP_STREAM_CTOR
+    ccClump(ccStream* ccsc, char* name);
+#endif
     ~ccClump();
     void Init(ccClumpChunk* chunk);
     void SetFogSw(int sw);
