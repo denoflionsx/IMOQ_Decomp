@@ -52,10 +52,15 @@ public:
 
     ccPrimRadiate(ccPrimRadInfo* info, ccChar* user);
     ~ccPrimRadiate();
-    void main();
-    void setLight(float* pos);
+    void init();
     void setColorRadiate(unsigned int col0, unsigned int col1);
+    void setLight(float* pos);
     void delLight();
+    void create();
+    void createPlate(float (*mat0)[4]);
+    void createRing(float (*mat0)[4]);
+    void disp(ccPrimPart* ptop);
+    void main();
     virtual void ctrl();
     /* 0x98: vtable pointer */
 }; /* size 0xa0 */
