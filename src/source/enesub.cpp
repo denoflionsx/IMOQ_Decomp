@@ -834,8 +834,188 @@ void ccPrimRadiate::create()
     ccSys->spadAdrs = (unsigned int)s;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", createPlate__13ccPrimRadiateFPA4_f);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", createRing__13ccPrimRadiateFPA4_f);
+void ccPrimRadiate::createPlate(float (*mat0)[4])
+{
+    ccPrimPart* lc;
+    float vec[4];
+    float mat1[4][4];
+    float bmat0[4][4];
+    float bmat[4][4];
+    float ang;
+    float yoffs;
+    float zoffs;
+    float coffs;
+    float fz;
+    int i;
+
+    yoffs = width / 2.0f * scale;
+    zoffs = scale * (length * lscale);
+    coffs = center * scale;
+    fz = fzoom;
+    sceVu0UnitMatrix(bmat0);
+    sceVu0RotMatrixY(bmat0, bmat0, bank);
+    for (i = 0; i < pnum; i++) {
+        if (dpLength) {
+            zoffs = scale * (lscale * (length + ccRandF(length * dpLength)));
+        }
+        sceVu0CopyMatrix(bmat, bmat0);
+        if (dpBank) {
+            sceVu0RotMatrixY(bmat, bmat, ccRandF(bank * dpBank));
+        }
+        lc = &part[i];
+        sceVu0UnitMatrix(mat1);
+        ang = angle * i;
+        ccPiLimit(&ang);
+        sceVu0RotMatrixX(mat1, mat1, ang);
+        sceVu0MulMatrix(mat1, mat0, mat1);
+        sceVu0CopyVector(mat1[3], pos);
+        ZERO_VECTOR(vec);
+        vec[1] = -yoffs;
+        vec[2] = coffs;
+        sceVu0ApplyMatrix(vec, mat1, vec);
+        sceVu0CopyVector(lc->vert[0].pos, vec);
+        ZERO_VECTOR(vec);
+        vec[1] = -yoffs * fz;
+        vec[2] = coffs + zoffs;
+        if (!(type & 1)) {
+            sceVu0ApplyMatrix(vec, bmat, vec);
+        }
+        sceVu0ApplyMatrix(vec, mat1, vec);
+        sceVu0CopyVector(lc->vert[1].pos, vec);
+        ZERO_VECTOR(vec);
+        vec[1] = yoffs;
+        vec[2] = coffs;
+        sceVu0ApplyMatrix(vec, mat1, vec);
+        sceVu0CopyVector(lc->vert[2].pos, vec);
+        ZERO_VECTOR(vec);
+        vec[1] = yoffs * fz;
+        vec[2] = coffs + zoffs;
+        if (!(type & 1)) {
+            sceVu0ApplyMatrix(vec, bmat, vec);
+        }
+        sceVu0ApplyMatrix(vec, mat1, vec);
+        sceVu0CopyVector(lc->vert[3].pos, vec);
+        lc->setAlphaPart(alpha);
+        if (partC) {
+            lc = &partC[i];
+            sceVu0UnitMatrix(mat1);
+            ang = angle * i;
+            ccPiLimit(&ang);
+            sceVu0RotMatrixX(mat1, mat1, ang);
+            sceVu0MulMatrix(mat1, mat0, mat1);
+            sceVu0CopyVector(mat1[3], pos);
+            ZERO_VECTOR(vec);
+            if (!(type & 1)) {
+                vec[1] = -yoffs;
+                vec[2] = coffs;
+                sceVu0ApplyMatrix(vec, bmat, vec);
+                vec[0] = -vec[0];
+                vec[1] = 0.0f;
+                vec[2] = 0.0f;
+                vec[3] = 1.0f;
+            }
+            sceVu0ApplyMatrix(vec, mat1, vec);
+            sceVu0CopyVector(lc->vert[0].pos, vec);
+            ZERO_VECTOR(vec);
+            vec[1] = -yoffs;
+            vec[2] = coffs;
+            sceVu0ApplyMatrix(vec, mat1, vec);
+            sceVu0CopyVector(lc->vert[1].pos, vec);
+            sceVu0UnitMatrix(mat1);
+            ang = angle * (i + 1);
+            ccPiLimit(&ang);
+            sceVu0RotMatrixX(mat1, mat1, ang);
+            sceVu0MulMatrix(mat1, mat0, mat1);
+            sceVu0CopyVector(mat1[3], pos);
+            ZERO_VECTOR(vec);
+            if (!(type & 1)) {
+                vec[1] = yoffs;
+                vec[2] = coffs;
+                sceVu0ApplyMatrix(vec, bmat, vec);
+                vec[0] = -vec[0];
+                vec[1] = 0.0f;
+                vec[2] = 0.0f;
+                vec[3] = 1.0f;
+            }
+            sceVu0ApplyMatrix(vec, mat1, vec);
+            sceVu0CopyVector(lc->vert[2].pos, vec);
+            ZERO_VECTOR(vec);
+            vec[1] = yoffs;
+            vec[2] = coffs;
+            sceVu0ApplyMatrix(vec, mat1, vec);
+            sceVu0CopyVector(lc->vert[3].pos, vec);
+            lc->setAlphaPart(alpha);
+        }
+    }
+}
+
+void ccPrimRadiate::createRing(float (*mat0)[4])
+{
+    ccPrimPart* lc;
+    float vec[4];
+    float mat1[4][4];
+    float bmat[4][4];
+    float bmat0[4][4];
+    float ang;
+    float zoffs;
+    float coffs;
+    int i;
+
+    zoffs = scale * (length * lscale);
+    coffs = center * scale;
+    sceVu0UnitMatrix(bmat0);
+    sceVu0RotMatrixY(bmat0, bmat0, bank);
+    for (i = 0; i < pnum; i++) {
+        if (dpLength) {
+            zoffs = lscale * (length + ccRandF(length * dpLength));
+        }
+        sceVu0CopyMatrix(bmat, bmat0);
+        if (dpBank) {
+            sceVu0RotMatrixY(bmat, bmat, ccRandF(bank * dpBank));
+        }
+        lc = &part[i];
+        sceVu0UnitMatrix(mat1);
+        ang = angle * i;
+        ccPiLimit(&ang);
+        sceVu0RotMatrixX(mat1, mat1, ang);
+        sceVu0MulMatrix(mat1, mat0, mat1);
+        sceVu0CopyVector(mat1[3], pos);
+        ZERO_VECTOR(vec);
+        vec[1] = 0.0f;
+        vec[2] = coffs;
+        sceVu0ApplyMatrix(vec, mat1, vec);
+        sceVu0CopyVector(lc->vert[0].pos, vec);
+        ZERO_VECTOR(vec);
+        vec[1] = 0.0f;
+        vec[2] = coffs + zoffs;
+        if (!(type & 1)) {
+            sceVu0ApplyMatrix(vec, bmat, vec);
+        }
+        sceVu0ApplyMatrix(vec, mat1, vec);
+        sceVu0CopyVector(lc->vert[1].pos, vec);
+        sceVu0UnitMatrix(mat1);
+        ang = angle * (i + 1);
+        ccPiLimit(&ang);
+        sceVu0RotMatrixX(mat1, mat1, ang);
+        sceVu0MulMatrix(mat1, mat0, mat1);
+        sceVu0CopyVector(mat1[3], pos);
+        ZERO_VECTOR(vec);
+        vec[1] = 0.0f;
+        vec[2] = coffs;
+        sceVu0ApplyMatrix(vec, mat1, vec);
+        sceVu0CopyVector(lc->vert[2].pos, vec);
+        ZERO_VECTOR(vec);
+        vec[1] = 0.0f;
+        vec[2] = coffs + zoffs;
+        if (!(type & 1)) {
+            sceVu0ApplyMatrix(vec, bmat, vec);
+        }
+        sceVu0ApplyMatrix(vec, mat1, vec);
+        sceVu0CopyVector(lc->vert[3].pos, vec);
+        lc->setAlphaPart(alpha);
+    }
+}
+
 // Starts a new double-buffered packet for pnum segments. The name is ours.
 inline bool ccPrimPacket::open(int pnum)
 {
@@ -1391,6 +1571,10 @@ void ccEnemyBrPart::anim()
         }
         eff->scaleX += bparam->param2[3];
         eff->scaleY += bparam->param2[3];
+        // FAKEMATCH: a provisional declaration alters MWCC's float argument order.
+        struct zzSw_0 {
+            int a;
+        };
         ccSetDist(&transparency, -0.5f, 0.02f);
         if (transparency < 0.01f) {
             transparency = 0.0f;
