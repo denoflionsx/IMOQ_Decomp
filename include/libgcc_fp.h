@@ -27,4 +27,9 @@ typedef struct {
     } fraction;
 } fp_number_type;
 
+static inline int iszero(fp_number_type* x)
+{
+    return x->class == CLASS_ZERO;
+}
+
 #endif
