@@ -152,13 +152,37 @@ ccIBossEff* ccGetBossEffAdrs(int id);
 int ccBossEffDeadCreate(float* pos, float* dirc, int n);
 void ccBossEffWaveShockCreate(float* pos, float* dirc, float scale);
 
-inline void OpenDrainMenu(ccMenuCtrl* m, int n)
+// Opens the boss menu stream for party member n. The name is ours.
+inline void OpenBossMenu(ccMenuCtrl* m, int stream, int n)
 {
-    m->streamNum = 72;
+    m->streamNum = stream;
     m->streamFlag = 1 << n;
     m->openReqNum = 0x104A;
     m->mode = 0;
     m->firstTime = 1;
+}
+
+// Points the event camera at vp from offset, rotated by d. The name is ours.
+inline void MagicCamera(float* vp, float* d, float* offset)
+{
+    sceVu0FMATRIX mat;
+    sceVu0FVECTOR cp;
+    sceVu0FVECTOR op;
+    sceVu0FVECTOR vpP;
+    sceVu0FVECTOR cpP;
+
+    sceVu0UnitMatrix(mat);
+    sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+    sceVu0RotMatrixX(mat, mat, d[0]);
+    sceVu0RotMatrixY(mat, mat, d[1]);
+    sceVu0RotMatrixZ(mat, mat, d[2]);
+    sceVu0ApplyMatrix(op, mat, offset);
+    ccTransPosW2P(vpP, vp);
+    sceVu0AddVector(cpP, op, vpP);
+    ccTransPosP2W(cp, cpP);
+    changeCamera(3);
+    cameraSetPos(cp, 3);
+    cameraSetView(vp, 3);
 }
 
 static char* Boss05AnmTbl[25] = {
@@ -555,7 +579,7 @@ void ccBoss05::OnThinkDataDrainAtk()
         LockPlayer(0);
         m_brotherP->EraseCmndTarget();
         m_brotherM->EraseCmndTarget();
-        OpenDrainMenu(ccMenu, ccPartyManager.CheckMemberID(targetChar->base->id));
+        OpenBossMenu(ccMenu, 72, ccPartyManager.CheckMemberID(targetChar->base->id));
         actProccess++;
         break;
     case 1:
@@ -616,13 +640,76 @@ void ccBoss05::OnThinkDashCenter()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkTornade__8ccBoss05Fv);
+void ccBoss05::OnThinkTornade()
+{
+    sceVu0FVECTOR vp;
+    sceVu0FVECTOR offset;
+    sceVu0FVECTOR d;
+
+    switch (actProccess) {
+    case 0:
+        targetChar = SelectTarget(3, 999999.0f);
+        if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+            ExecPattern(2, -1, 0, 0);
+            break;
+        }
+        CalcTargetInfo();
+        LockPlayer(1);
+        m_brotherP->EraseCmndTarget();
+        m_brotherM->EraseCmndTarget();
+        ClearVector(d);
+        ClearVector(offset);
+        sceVu0CopyVector(vp, targetPos);
+        vp[2] += 200.0f;
+        d[2] = targetDirc;
+        offset[0] = 1500.0f;
+        MagicCamera(vp, d, offset);
+        actCount = 0;
+        actProccess++;
+        break;
+    }
+}
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss05", lit1777_5EC250);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkSkill__8ccBoss05Fv);
 
+#ifdef NON_MATCHING
+// EntryFlash's float arguments load in a different order (float-node arena state).
+void ccBoss05::OnThinkTalk()
+{
+    int pn;
+
+    switch (actProccess) {
+    case 0:
+        targetChar = SelectTarget(2, 999999.0f);
+        if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+            ExecPattern(2, -1, 0, 0);
+            break;
+        }
+        CalcTargetInfo();
+        pn = ccPartyManager.CheckMemberID(targetChar->base->id);
+        OpenBossMenu(ccMenu, 71, pn);
+        LockPlayer(0);
+        m_brotherP->EraseCmndTarget();
+        m_brotherM->EraseCmndTarget();
+        actProccess++;
+        break;
+    case 1:
+        if (ccMenu->CheckMenuType() == -1) {
+            ccBossSkillDamage(m_brotherM, targetChar, 20);
+            scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            UnlockPlayer();
+            m_brotherP->EntryCmndTarget();
+            m_brotherM->EntryCmndTarget();
+            ChangeNextPattern();
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkTalk__8ccBoss05Fv);
+#endif
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkWave__8ccBoss05Fv);
 
