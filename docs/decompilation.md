@@ -148,6 +148,11 @@ Both perform a move, but `abs` needs the former for an instruction-exact match.
 `__fixsfdi` uses the 2.96 frontend with the 2.9 assembler: the latter retains
 the floating-point compare hazard nop, also preserving the retail branch-target
 alignment. The newer assembler omits that hazard nop for the EE CPU.
+`sceGsResetPath` uses the 2.9 frontend and 2.96 assembler, which places the final
+GIF reset store in the return delay slot. Its local `init_vif_regs.3` owns two
+aligned quadwords of VIF commands. The VU reset assembly's disposable zero-valued
+input operand is inferred from retail's scratch-register initialization; its
+overwritten value is never used by the surrounding C code.
 `fprintf` uses EE's single-float EABI `va_list`, a pointer into the saved GPR
 arguments. `ee_stdarg.h` restores the compiler builtins used by
 [GCC's MIPS variadic interface](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/ginclude/va-mips.h).

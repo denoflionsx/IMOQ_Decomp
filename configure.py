@@ -51,9 +51,10 @@ GCC_FLAGS = {
     'sdk/dpcmp': '-O2 -G0',
     'sdk/dptofp': '-O2 -G0',
     'sdk/__fixsfdi': '-O2 -G0',
+    'sdk/sceGsResetPath': '-O2 -G0',
 }
-GCC_VERSIONS = {'sdk/_defStopDMA': '2.9'}
-GCC_AS_VERSIONS = {'sdk/__fixsfdi': '2.9'}
+GCC_VERSIONS = {'sdk/_defStopDMA': '2.9', 'sdk/sceGsResetPath': '2.9'}
+GCC_AS_VERSIONS = {'sdk/__fixsfdi': '2.9', 'sdk/sceGsResetPath': '2.96'}
 FILE_FLAGS = {
     'source/mwUtils_PS2': '-O2', 'system/main': '-O2',
     'source/MediaTbl': '-O2', 'source/NameCodeTbl': '-O2',
