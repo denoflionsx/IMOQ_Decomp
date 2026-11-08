@@ -1,6 +1,11 @@
 #include "libgraph_c.h"
 #include "eekernel.h"
 
+// Declared here rather than in eekernel.h: the extra header declarations shift MWCC's
+// float-constant order in enemy4's moveE4 and break the GCMN checksum.
+extern void SetGsCrt(short inter, short omode, short ffmode);
+extern unsigned long GsPutIMR(unsigned long imr);
+
 #define GS_CSR ((volatile unsigned long*)0x12001000)
 
 void sceGsResetGraph(short mode, short inter, short omode, short ffmode)

@@ -48,8 +48,6 @@ void iSyncDCache(void* start, void* end);
 void InvalidDCache(void* start, void* end);
 void iInvalidDCache(void* start, void* end);
 void FlushCache(int operation);
-void SetGsCrt(short inter, short omode, short ffmode);
-unsigned long GsPutIMR(unsigned long imr);
 int SuspendThread(int tid);
 int iSuspendThread(int tid);
 int RotateThreadReadyQueue(int prio);
