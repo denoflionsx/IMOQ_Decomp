@@ -159,7 +159,7 @@ segments:
   - [0x27dd0, c, sdk/acosf]
   - [0x27de8, c, sdk/asinf]
   - [0x27e00, c, sdk/atan2f]
-  - [0x27e18, asm, sdk/fmodf]
+  - [0x27e18, c, sdk/fmodf]
   - [0x27e30, asm, sdk/sqrtf]
   - [0x27e48, asm, sdk/__muldi3]
   - [0x27ec0, asm, sdk/__divdi3]
