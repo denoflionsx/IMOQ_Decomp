@@ -113,7 +113,7 @@ segments:
   - [0x20af8, asm, sdk/_lf_bind]
   - [0x21858, asm, sdk/sceSifResetIop]
   - [0x21b08, asm, sdk/SetTLBHandler]
-  - [0x22040, asm, sdk/_kTLBException]
+  - [0x22040, hasm, sdk/_kTLBException]
   - [0x223a0, asm, sdk/DIntr]
   - [0x22400, asm, sdk/supplement_crt0]
   - [0x22540, c, sdk/setup]

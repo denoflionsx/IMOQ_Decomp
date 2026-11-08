@@ -731,3 +731,12 @@ cache ways. The interrupt-safe entry points preserve the original interrupt
 enable state, while the `i` variants only align the endpoints and tail-call
 the cache loop. Compiler-only objects match all six functions without assembly
 fallbacks.
+
+`sdk/_kTLBException.s` preserves native TLB/debug exception entry and return.
+The shared save macro uses `k0` to reach the linked `hstack` context without
+using the interrupted stack; the reserved `k0`/`k1` slots remain unsaved.
+Local continuation labels replace function-plus-offset references when entering
+the handler through `eret`. Context storage and handler tables remain owned by
+their extracted data sections, with symbol relocations retained. Typed m2c
+cannot reconstruct this nonstandard stack and exception-return ABI, so this
+native source receives no C/C++ progress credit.
