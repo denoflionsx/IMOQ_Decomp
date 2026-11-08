@@ -8,6 +8,21 @@ struct __sFILE;
 struct _Bigint;
 struct _reent;
 
+#define _ATEXIT_SIZE 32
+#define _N_LISTS 30
+
+struct _glue {
+    struct _glue* _next;
+    int _niobs;
+    struct __sFILE* _iobs;
+}; /* size 0xC */
+
+struct _atexit {
+    struct _atexit* _next;
+    int _ind;
+    void (*_fns[_ATEXIT_SIZE])(void);
+}; /* size 0x88 */
+
 struct __sbuf {
     unsigned char* _base;
     int _size;
@@ -49,7 +64,6 @@ struct tm {
     int tm_isdst;
 };
 
-// Partial newlib state through the random-number seed.
 struct _reent {
     /* 0x00 */ int _errno;
     /* 0x04 */ struct __sFILE* _stdin;
@@ -76,8 +90,17 @@ struct _reent {
             int _gamma_signgam;
             /* 0x50 */ unsigned long long _rand_next;
         } _reent;
+        struct {
+            unsigned char* _nextf[_N_LISTS];
+            unsigned int _nmalloc[_N_LISTS];
+        } _unused;
     } _new;
-};
+    /* 0x148 */ struct _atexit* _atexit;
+    /* 0x14C */ struct _atexit _atexit0;
+    /* 0x1D4 */ void (**_sig_func)(int);
+    /* 0x1D8 */ struct _glue __sglue;
+    /* 0x1E4 */ struct __sFILE __sf[3];
+}; /* size 0x2F0 */
 
 extern struct _reent* _impure_ptr;
 
