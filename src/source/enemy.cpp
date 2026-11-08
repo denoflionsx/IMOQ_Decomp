@@ -3,8 +3,10 @@
 #define ENEMY_ACT_ESCAPE_TYPE
 #define ENEMY_ACT_MOVE
 #define CCCHAR_ENEMY_PARAM
+#define CCSAVEDATA_ENEMY_KILL
 #include "include_asm.h"
 #include "source/calc.h"
+#include "source/ccSaveData.h"
 #include "source/camera.h"
 #include "source/effect.h"
 #include "source/enemy.h"
@@ -14,6 +16,7 @@
 #include "source/entctrl.h"
 #include "source/event.h"
 #include "source/gamectrl.h"
+#include "source/mother.h"
 #include "source/player.h"
 #include "source/skillparam.h"
 #include "source/world_man.h"
@@ -136,7 +139,61 @@ ccEnemy::ccEnemy()
     clearSkillList();
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", main__7ccEnemyFv);
+// Runs one frame. Returns 1 once the enemy has been released or drained.
+unsigned char ccEnemy::main()
+{
+    mycon = &condition;
+    if (drainCnt) {
+        drainCnt--;
+        if (drainCnt) {
+            mycon->hold = 1;
+        }
+        else {
+            mycon->dead = 0;
+        }
+    }
+    if (mycon->dead == 3) {
+        g_entCtrl->entryEnemyObject(this);
+        return 1;
+    }
+    if (freeze()) {
+        clearConditionEnemy();
+        if (cmndFlag == 1) {
+            return 1;
+        }
+        if (mycon->dead == 2 || mycon->dead == 3) {
+            return 1;
+        }
+        clearTarget();
+        setAct(0);
+        speed = 0.0f;
+        anmNum = 6;
+        anmNumOld = 0;
+        return 0;
+    }
+    routineEnemy();
+    checkEnemy();
+    if (drainFlag) {
+        saveData->AddEnemyKill(eneId);
+        saveData->SetEnemyKillArea(eneId, game->server, worldman->A, worldman->B, worldman->C);
+        clearConditionEnemy();
+        deleteCmnd(1);
+        entryDrainEnemy();
+        return 1;
+    }
+    think();
+    interruptThink();
+    action();
+    condition.hold = 0;
+    moveEnemy();
+    animEnemy();
+    if (dispSW) {
+        dispEnemy();
+    }
+    exclusive();
+    return 0;
+}
+
 void ccEnemy::exclusive()
 {
 }

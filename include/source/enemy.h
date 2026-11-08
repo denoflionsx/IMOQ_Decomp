@@ -123,6 +123,9 @@ public:
     void dispEnemy();
     void initEnemyCCS(ccEntry* ent);
     void checkEnemy();
+    void moveEnemy();
+    void animEnemy();
+    void interruptThink();
     void actEscapeX();
     void setAct(int act);
     unsigned char checkSkillTarget(ccChar* t);
