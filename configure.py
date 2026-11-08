@@ -76,6 +76,7 @@ GCC_FLAGS = {
     'sdk/tanf': '-O2 -G0',
     'sdk/fptosi': '-O2 -G0',
     'sdk/fptoui': '-O2 -G0',
+    'sdk/_setlocale_r': '-O2 -G0',
     'sdk/sceGifPkCloseGifTag': '-O2 -G0',
     'sdk/sceCdGetError': '-O2 -G0',
     'sdk/_fwalk': '-O2 -G0',
