@@ -103,7 +103,7 @@ segments:
   - [0x1a0f0, asm, sdk/_sceSDC]
   - [0x1a370, asm, sdk/QueryIntrContext]
   - [0x1a6e0, asm, sdk/topThread]
-  - [0x1aa40, asm, sdk/sceDeci2Open]
+  - [0x1aa40, c, sdk/sceDeci2Open]
   - [0x1ac20, asm, sdk/QueueInit]
   - [0x1b140, asm, sdk/kputchar]
   - [0x1bab8, asm, sdk/_set_sreg]
@@ -854,7 +854,7 @@ segments:
   - {start: 0x278880, type: bss, vram: 0x379bc0, name: mw/runtime}
   - {start: 0x278880, type: bss, vram: 0x379c00, name: sdk/_motionComp0}
   - {start: 0x278880, type: bss, vram: 0x379e00, name: sdk/topThread}
-  - {start: 0x278880, type: bss, vram: 0x37a610, name: sdk/sceDeci2Open}
+  - {start: 0x278880, type: .bss, vram: 0x37a610, name: sdk/sceDeci2Open}
   - {start: 0x278880, type: bss, vram: 0x37a640, name: sdk/QueueInit}
   - {start: 0x278880, type: bss, vram: 0x37aa00, name: sdk/kputchar}
   - {start: 0x278880, type: bss, vram: 0x37aa80, name: sdk/_set_sreg}
