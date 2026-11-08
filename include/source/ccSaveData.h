@@ -138,6 +138,10 @@ public:
     void CheckWriteBbs(int& th, int& msg);
 #ifdef CCSAVEDATA_MAIL
     int CheckMail(int num);
+    int GetMailStatus(int number) const
+    {
+        return mailList[number];
+    }
     int GetMailOrder(int no) const
     {
         return mailOrderList[no];
