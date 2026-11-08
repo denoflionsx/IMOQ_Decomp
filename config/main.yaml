@@ -798,7 +798,8 @@ segments:
   - {start: 0x278880, type: o, vram: 0x378b98, name: src/source/town05.cpp, section: .sbss, linker_section_order: .sbss}
   - {start: 0x278880, type: sbss, vram: 0x378b98, name: source/town05, linker_entry: false}
   - {start: 0x278880, type: sbss, vram: 0x378ba8, name: source/entctrl}
-  - {start: 0x278880, type: sbss, vram: 0x378bac, name: source/enemy}
+  - {start: 0x278880, type: o, vram: 0x378bac, name: src/source/enemy.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378bac, name: source/enemy, linker_entry: false}
   - {start: 0x278880, type: o, vram: 0x378bb0, name: src/source/enesub.cpp, section: .sbss, linker_section_order: .sbss}
   - {start: 0x278880, type: sbss, vram: 0x378bb0, name: source/enesub, linker_entry: false}
   - {start: 0x278880, type: o, vram: 0x378bb8, name: src/source/gmgate.cpp, section: .sbss, linker_section_order: .sbss}

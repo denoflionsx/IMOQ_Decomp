@@ -119,6 +119,11 @@ public:
     void actMove(float targetMd, float paramMd, float targetDd, float paramDd, float targetSpd, float paramSpd, float paramReduce);
     void actSlide(float tMd, float pMd, float tSpd, float pSpd, float pRed);
 #endif
+#ifdef ENEMY_CPP
+    void clearTarget();
+    void noteEnemy();
+    void clearConditionEnemy();
+#endif
 }; /* size 0x340 */
 typedef char check_size_ccEnemy[sizeof(ccEnemy) == 0x340 ? 1 : -1];
 
