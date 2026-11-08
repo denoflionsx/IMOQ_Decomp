@@ -138,6 +138,11 @@ public:
 }; /* size 0x294E0 */
 typedef char check_size_ccBoss05Brother[sizeof(ccBoss05Brother) == 0x294E0 ? 1 : -1];
 
+class EVENTAREAB0 : public EVENTAREA {
+public:
+    void SwitchLayer();
+};
+
 class ccAnimateObject {
 public:
     /* 0x00 */ float m_startFade;
@@ -806,9 +811,68 @@ void ccBoss05::OnThinkWander()
     }
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss05", lit1672_5EC240);
+// The minus brother casts a random item skill at the target under the event camera.
+void ccBoss05::OnThinkMagic()
+{
+    sceVu0FVECTOR vp;
+    sceVu0FVECTOR d;
+    sceVu0FVECTOR offset;
+    int id;
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkMagic__8ccBoss05Fv);
+    switch (actProccess) {
+    case 0:
+        targetChar = SelectTarget(0, 999999.0f);
+        if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+            ExecPattern(2, -1, 0, 0);
+            break;
+        }
+        CalcTargetInfo();
+        ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
+        m_stageEff = BeginStageEffect(0x64000000, 15, 15, 30000);
+        LockPlayer(1);
+        m_brotherP->EraseCmndTarget();
+        m_brotherM->EraseCmndTarget();
+        actProccess++;
+        sceVu0CopyVector(vp, targetPos);
+        ClearVector(d);
+        ClearVector(offset);
+        d[2] = targetDirc;
+        offset[0] = 1500.0f;
+        offset[2] = 100.0f;
+        vp[2] += 200.0f;
+        MagicCamera(vp, d, offset);
+        break;
+    case 1:
+        if (actCount++ == 15) {
+            int tbl[4] = { 0xC8, 0xD4, 0xE8, 0x108 };
+
+            id = tbl[abs(ccRand()) & 3];
+            ccItemSkillRequest(m_brotherM, targetChar, id, 0);
+            actCount = 0;
+            actProccess++;
+        }
+        break;
+    case 2:
+        if (actCount++ == 60) {
+            m_brotherP->EntryCmndTarget();
+            m_brotherM->EntryCmndTarget();
+            actCount = 0;
+            actProccess++;
+        }
+        break;
+    case 3:
+        if (actCount++ == 15) {
+            ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
+            changeCamera(2);
+            EndStageEffect(m_stageEff, 0x64000000, 15);
+            UnlockPlayer();
+            m_brotherP->EntryCmndTarget();
+            m_brotherM->EntryCmndTarget();
+            ChangeNextPattern();
+        }
+        break;
+    }
+}
 
 void ccBoss05::OnThinkDataDrainAtk()
 {
