@@ -400,9 +400,114 @@ void ccBoss05::PreDrawAnm()
     anm->SetMatrix_PosRotZYX(pos, dirc);
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss05", lit1261_5EC228);
+int ccBoss05::ExecPatternIndex(int* patTbl, int index)
+{
+    int _index;
+    int pattern;
+    int af;
+    short an;
+    ccChar* chTbl[3];
+    int chNum;
+    int i;
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", ExecPatternIndex__8ccBoss05FPii);
+    _index = index;
+    pattern = patTbl[index++];
+    // The restart shares this otherwise unused flag's constant.
+    af = 1;
+    moveSpd = 0.0f;
+    ZERO_VECTOR(moveVector);
+    if (pattern == -1) {
+        pattern = patTbl[0];
+        index = 1;
+    }
+    patNum = pattern;
+    switch (pattern) {
+    case 1:
+        if (CheckEpitaph()) {
+            ChangeAction(13, 3, 4);
+        }
+        else {
+            ChangeAction(4, 3, 4);
+        }
+        break;
+    case 15:
+        ChangeAction(3, 3, 4);
+        break;
+    case 16:
+        ChangeAction(5, 3, 4);
+        break;
+    case 10:
+        index++;
+        ChangeAction(20, 3, 4);
+        break;
+    case 9:
+    case 11:
+        if (pattern == 9 || pattern == 10) {
+            int target = patTbl[index++];
+
+            if (target < 0) {
+                abs(ccRand());
+                chNum = 0;
+                for (i = 0; i < 3; i++) {
+                    ccChar* ch = ccPartyManager.memberChar[i];
+
+                    if (ccCheckTarget(ch) && ch->condition.dead == 0) {
+                        chTbl[chNum++] = ch;
+                    }
+                }
+                if (chNum == 0) {
+                    ExecPattern(2, -1, 0, 0);
+                    break;
+                }
+                targetChar = chTbl[abs(ccRand()) % chNum];
+            }
+            else {
+                targetChar = SelectTarget(target, 999999.0f);
+            }
+        }
+        if (!ccCheckTarget(targetChar) || targetChar->condition.dead != 0) {
+            targetChar = SelectTarget(3, 999999.0f);
+            if (!ccCheckTarget(targetChar) || targetChar->condition.dead != 0) {
+                ExecPattern(2, 30, 0, 0);
+                return _index;
+            }
+        }
+        CalcTargetInfo();
+        if (pattern == 10) {
+            int s[3] = { 0x9D, 0x9E, 0xA0 };
+
+            s[abs(ccRand() % 3)];
+            ChangeAction(20, 3, 4);
+        }
+        else {
+            int id = patTbl[index++];
+            ccChar* target = pattern == 9 ? targetChar : this;
+
+            if (pattern == 11) {
+                ccItemSkillRequest(m_brotherM, m_brotherP, id, 0);
+                ccItemSkillRequest(m_brotherM, m_brotherM, id, 0);
+            }
+            else {
+                ccItemSkillRequest(m_brotherM, target, id, 0);
+            }
+            ExecPattern(2, 60, 0, 0);
+        }
+        break;
+    case 17:
+        ChangeAction(21, 3, 4);
+        break;
+    case 18:
+        ChangeAction(6, 3, 4);
+        break;
+    case 19:
+        ChangeAction(22, 3, 4);
+        break;
+    default:
+        index = ccBoss::ExecPatternIndex(patTbl, _index);
+        break;
+    }
+    return index;
+}
 
 void ccBoss05::SetPatternMode(int m)
 {
