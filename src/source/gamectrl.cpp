@@ -48,6 +48,7 @@ extern char ffMissStr[5];
 
 static int Int2StrFF(char* str, int r, int k);
 int ccCalcTagPos(float (&pos)[4], int (&hv)[4], float* ofs);
+ccChar* ccCheckTargetTypeId(int type, int id);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccThGameCtrl__FP6ccTscb);
 #ifdef NON_MATCHING
@@ -418,7 +419,106 @@ ccChar* ccCheckTargetTypeId(int type, int id)
     return 0;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccSearchNearPerson__FP6ccChariif);
+// Returns the nearest character of the given types within lim whose death state matches dcon.
+ccChar* ccSearchNearPerson(ccChar* ch, int type, int dcon, float lim)
+{
+    class S {
+    public:
+        float dist;
+        float min;
+        sceVu0FVECTOR pos;
+        sceVu0FVECTOR vec;
+    };
+    ccChar* ret;
+    S* s;
+    ccChar* cmnd;
+    ccPlayer* pl;
+    ccCharBaseParam* b;
+    ccCondition* con;
+
+    s = (S*)ccSys->spadAdrs;
+    ccSys->spadAdrs += sizeof(S);
+    ret = 0;
+    sceVu0CopyVector(s->pos, ch->posP);
+    s->min = -1.0f;
+    if (type & 1) {
+        pl = (ccPlayer*)ccPartyManager.memberChar[0];
+        if (pl) {
+            b = pl->base;
+            if (ccCheckTargetTypeId(b->type, b->id) && (dcon == 6 || (dcon == 0 && pl->condition.dead == 0) || (dcon == 2 && pl->condition.dead == 2))) {
+                sceVu0CopyVector(s->vec, pl->posP);
+                sceVu0SubVector(s->vec, s->vec, s->pos);
+                s->vec[2] = 0.0f;
+                s->vec[3] = 1.0f;
+                s->dist = sqrtf(sceVu0InnerProduct(s->vec, s->vec));
+                if (s->dist < lim && (s->min >= s->dist || s->min < 0.0f)) {
+                    ret = pl;
+                    s->min = s->dist;
+                }
+            }
+        }
+    }
+    if (type & 6) {
+        cmnd = cmndPcRoot;
+        if (cmnd) {
+            for (; cmnd; cmnd = cmnd->cmndLink) {
+                b = cmnd->base;
+                if ((type & b->type) && cmnd != ch && (dcon == 6 || (dcon == 0 && cmnd->condition.dead == 0) || (dcon == 2 && cmnd->condition.dead == 2))) {
+                    sceVu0CopyVector(s->vec, cmnd->posP);
+                    sceVu0SubVector(s->vec, s->vec, s->pos);
+                    s->vec[2] = 0.0f;
+                    s->vec[3] = 1.0f;
+                    s->dist = sqrtf(sceVu0InnerProduct(s->vec, s->vec));
+                    if (s->dist < lim && (s->min >= s->dist || s->min < 0.0f)) {
+                        ret = cmnd;
+                        s->min = s->dist;
+                    }
+                }
+            }
+        }
+    }
+    if (type & 0xE0) {
+        for (cmnd = cmndEneRoot; cmnd; cmnd = cmnd->cmndLink) {
+            b = cmnd->base;
+            if ((type & b->type) && cmnd != ch && (dcon == 6 || (dcon == 0 && cmnd->condition.dead == 0) || (dcon == 2 && cmnd->condition.dead == 2))) {
+                sceVu0CopyVector(s->vec, cmnd->posP);
+                sceVu0SubVector(s->vec, s->vec, s->pos);
+                s->vec[2] = 0.0f;
+                s->vec[3] = 1.0f;
+                s->dist = sqrtf(sceVu0InnerProduct(s->vec, s->vec));
+                if (s->dist < lim && (s->min >= s->dist || s->min < 0.0f)) {
+                    ret = cmnd;
+                    s->min = s->dist;
+                }
+            }
+        }
+    }
+    if (type & ~0xE7) {
+        for (cmnd = cmndObjRoot; cmnd; cmnd = cmnd->cmndLink) {
+            b = cmnd->base;
+            if ((type & b->type) && cmnd != ch && (dcon == 6 || (dcon == 0 && cmnd->condition.dead == 0) || (dcon == 2 && cmnd->condition.dead == 2))) {
+                sceVu0CopyVector(s->vec, cmnd->posP);
+                sceVu0SubVector(s->vec, s->vec, s->pos);
+                s->vec[2] = 0.0f;
+                s->vec[3] = 1.0f;
+                s->dist = sqrtf(sceVu0InnerProduct(s->vec, s->vec));
+                if (s->dist < lim && (s->min >= s->dist || s->min < 0.0f)) {
+                    ret = cmnd;
+                    s->min = s->dist;
+                }
+            }
+        }
+    }
+    if (!ret) {
+        con = &ch->condition;
+        if (con->charm || con->confusion) {
+            ret = ch;
+        }
+    }
+    ccSys->spadAdrs = (unsigned int)s;
+    return ret;
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccCheckInAreaCmnd__FP6ccChariif);
 // Returns 1 when the tag is on screen; with fl set, 2 when it is outside the inner margin.
 int ccCalcTagPosChar(ccChar* cmnd, int (&hv)[4], float* ofs, int fl)
