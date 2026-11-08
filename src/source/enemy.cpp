@@ -21,6 +21,7 @@
 #include "source/skillparam.h"
 #include "source/world_man.h"
 #include "math.h"
+#include "string.h"
 #include "system/libccs2.h"
 #include "system/libcc3d.h"
 #include "system/libcc3d_clump.h"
@@ -465,7 +466,76 @@ void ccEnemy::routineEnemy()
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", affectEnemy__7ccEnemyFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", moveEnemy__7ccEnemyFv);
+#ifdef NON_MATCHING
+// strcpy computes the source before the destination address.
+// Changes the animation when anmNum changes and sets its speed, in 1/256 frame units.
+void ccEnemy::animEnemy()
+{
+    char anmName1[30];
+    char anmName2[30];
+    float lspf;
+    unsigned short lspd;
+    float lcr;
+    signed short lact;
+
+    if (anmNumOld != anmNum) {
+        strcpy(anmName1, anmTbl[anmNum]);
+        anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmName1, 0), 0);
+        if (ccs2Flag) {
+            ccGetNameBossAnm(anmName1, anmName2);
+            anm2->SetAnm((ccAnmChunk*)ccsc2->GetChunkAdrsF(anmName2, 0), 0);
+        }
+    }
+    lspd = 256;
+    lspf = tParam->anmSpd;
+    if (1.0f != lspf) {
+        switch (moveFlag) {
+        case 0:
+        default:
+            if (!mycon->dead && actNum != 6) {
+                lspd = 256.0f * (1.0f + crisisRate);
+            }
+            break;
+        case 1:
+            lspd = lspf * (256.0f * (speed / maxSpd));
+            break;
+        case 2:
+            lact = actNum;
+            actNum = 0;
+            selectTarget(0);
+            lcr = targetDist / 400.0f;
+            if (lcr > 1.0f) {
+                lcr = 1.0f;
+            }
+            if (lcr < 0.0f) {
+                lcr = 0.0f;
+            }
+            lcr = 1.0f - lcr;
+            lspd = 256.0f + 512.0f * lcr;
+            actNum = lact;
+            selectTarget();
+            break;
+        }
+    }
+    if (lspd < 64) {
+        lspd = 64;
+    }
+    anm->frameSpd = lspd;
+    if (ccs2Flag) {
+        anm2->frameSpd = lspd;
+    }
+    frameNum = anm->frameNow;
+    anmFlag = anm->AnimateForward();
+    noteEnemy();
+    anmNumOld = anmNum;
+    if (ccs2Flag) {
+        anm2->AnimateForward();
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", animEnemy__7ccEnemyFv);
+#endif
+
 void ccEnemy::noteEnemy()
 {
     ccEnemyNoteChar = this;
@@ -807,9 +877,9 @@ ccChar* ccEnemy::selectSkillTarget(int sid, ccSkillParam* spp)
 }
 
 #ifdef NON_MATCHING
-// The weighted pick jumps to the chosen entry with bc1f/b instead of bc1t.
 // Picks the next attack. Charm and confusion force the basic attack; an interrupt
 // skill takes priority; otherwise the choice is weighted by percentage.
+// The weighted pick jumps to the chosen entry with bc1f/b instead of bc1t.
 unsigned char ccEnemy::selectAttack()
 {
     ccEnemySkill* lst;
