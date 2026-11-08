@@ -3,6 +3,7 @@
 #include "include_asm.h"
 #include "libvu0.h"
 #include "source/boss.h"
+#include "source/bosscam.h"
 #include "system/libccs2.h"
 #include "system/thread.h"
 
@@ -170,7 +171,23 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", __dt__10ccBoss08_bFv);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", Main__10ccBoss08_bFv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", Slave__10ccBoss08_bFv);
+// Runs the roots; a root's quake timer shakes the boss camera.
+void ccBoss08_b::Slave()
+{
+    ccBoss08Root* roots;
+    int i;
+    float v[4];
+
+    roots = m_rootTbl;
+    for (i = 0; i < 5; roots++, i++) {
+        roots->Main();
+        if (roots->m_quakeTime > 0) {
+            roots->m_quakeTime--;
+            v[0] = v[1] = 30.0f;
+            bossCam->QuakeCam(v);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", Affect__10ccBoss08_bFv);
 
