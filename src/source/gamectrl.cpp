@@ -3,6 +3,8 @@
 #include "source/common.h"
 #include "source/gamectrl.h"
 #include "source/uprollstr.h"
+#include "system/syslayer.h"
+#include "system/sysview.h"
 
 class ccRecoveryReq {
 public:
@@ -54,7 +56,26 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccCheckTargetTypeId__Fii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccSearchNearPerson__FP6ccChariif);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccCheckInAreaCmnd__FP6ccChariif);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccCalcTagPosChar__FP6ccCharRA4_iPfi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccCalcTagPos__FRA4_fRA4_iPf);
+// Projects pos + ofs to screen coordinates for a name tag; returns whether it is in front of the camera.
+int ccCalcTagPos(float (&pos)[4], int (&hv)[4], float* ofs)
+{
+    int ret;
+
+    ret = 0;
+    sceVu0AddVector(pos, pos, ofs);
+    pos[3] = 1.0f;
+    sceVu0RotTransPers(hv, sysLayer.view->world_screen, pos, 0);
+    if ((unsigned int)hv[2] < 0xFFFFFFF && hv[2] > 0) {
+        hv[0] = hv[0] - 28672.0f;
+        hv[0] /= 16;
+        hv[1] -= 0x8000;
+        hv[1] += 0xE00;
+        hv[1] /= 16;
+        ret = 1;
+    }
+    return ret;
+}
+
 void ccInitRecoveryReq()
 {
     ccRecoveryReq* rr;
@@ -80,7 +101,27 @@ void ccEntryRecoveryReq(ccChar* c, int r)
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccCtrlRecoveryReq__Fv);
+void ccCtrlRecoveryReq()
+{
+    ccRecoveryReq* rr;
+    int i;
+
+    for (rr = recoveryReq, i = 0; i < 16; i++, rr++) {
+        if (rr->cmnd) {
+            if (ccCheckTarget(rr->cmnd) && !rr->cmnd->condition.dead) {
+                rr->cnt--;
+                if (rr->cnt <= 0) {
+                    rr->cmnd->EntryAffect(rr->cmnd, 7, rr->recovery, 0, 0);
+                    rr->cmnd = 0;
+                }
+            }
+            else {
+                rr->cmnd = 0;
+            }
+        }
+    }
+}
+
 void ccInitFlyFont()
 {
     ccFlyFont* ff;
@@ -148,4 +189,23 @@ ccDamUprStr* ccEntryFlyFontNewMiss(float*, ccChar* ch)
     return ccDamUprStr::AddStr(ffstrMISS, 0, 3, ch, 1.0f, 1.0f);
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccEntryFlyFontNew__FiiPfP6ccCharff);
+ccDamUprStr* ccEntryFlyFontNew(int col, int num, float*, ccChar* ch, float sx, float sy)
+{
+    char str[16];
+
+    if (num == -1) {
+        return ccDamUprStr::AddStr(ffstrMISS, 0, 3, ch, 1.0f, 1.0f);
+    }
+    Int2StrFF(str, num, 5);
+    if (num >= 1000) {
+        sy = sx = 1.6f;
+    }
+    else if (num >= 100) {
+        sy = sx = 1.3f;
+    }
+    else {
+        sy = sx = 1.0f;
+    }
+    return ccDamUprStr::AddStr(str, col, 3, ch, sx, sy);
+}
+
