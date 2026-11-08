@@ -73,7 +73,7 @@ public:
     unsigned char ctrlEntrance();
     virtual unsigned char main();
 
-    int CheckStruck()
+    unsigned char CheckStruck()
     {
         if (affectFlag) {
             affectFlag = 0;
@@ -380,7 +380,80 @@ void ccGimEtc::delLight()
     }
 }
 
-#ifdef NON_MATCHING
+// Light helpers; the names are ours. SetFarDown sets the far fade distance and its square.
+inline void SetFarDown(ccOmniLight* l, float e)
+{
+    l->farDownEnd = e;
+    l->farDownEnd2 = e * e;
+}
+
+inline void AddLight(ccLight* l)
+{
+    cc3d->lightGrp.AddGrp(l);
+}
+
+inline void SetWorldPos(ccCoord* c, float* p)
+{
+    sceVu0UnitMatrix(c->matrix);
+    sceVu0TransMatrix(c->matrix, c->matrix, p);
+    c->matCalcSW = 1;
+}
+
+// FAKEMATCH: these helpers and their dead statements set arena state for the float literals' order.
+inline void FlashIn()
+{
+    int dummy;
+
+    if (0) {
+    }
+    scFadeDef->EntryFlash2(30, 30, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+}
+
+inline void HoldDist(ccGimEtc* g)
+{
+    if (0) {
+    }
+    if (0) {
+    }
+    ccSetDist(&g->pos[2], 150.0f, 0.1f);
+}
+
+inline void FlashOut()
+{
+    int dummy;
+
+    scFadeDef->EntryFlash(10, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+}
+
+inline void ShrinkScale(float* s)
+{
+    {
+    }
+    ccSetDist(s, 0.0f, 0.12f);
+}
+
+inline void DustRing(float* p)
+{
+    {
+    }
+    (void)0;
+    (void)0;
+    ccEnemyEffDustRing(p, 3.0f, 30.0f, 4, 35, 110);
+}
+
+inline void LowerWindow(ccGimEtc* g)
+{
+    {
+    }
+    ccSetDist(&g->windowOfs, 0.0f, 0.01f);
+}
+
+inline void RaiseWindow(ccGimEtc* g)
+{
+    {
+    }
+    ccSetDist(&g->windowOfs, 150.0f, 0.04f);
+}
 
 unsigned char ccGimEtc::ctrlFountain()
 {
@@ -407,7 +480,7 @@ unsigned char ccGimEtc::ctrlFountain()
             ccSeOn(0xD9);
             break;
         case 10:
-            scFadeDef->EntryFlash2(30, 30, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            FlashIn();
             break;
         case 60:
             actNum++;
@@ -430,8 +503,7 @@ unsigned char ccGimEtc::ctrlFountain()
             ccSeOn(0xD7);
             for (i = 0; i < 2; i++) {
                 lgt[i]->farDownStart = 0.0f;
-                lgt[i]->farDownEnd = 1500.0f;
-                lgt[i]->farDownEnd2 = 2250000.0f;
+                SetFarDown(lgt[i], 1500.0f);
                 switch (spiritType) {
                 case 0:
                     ccSetColor(lgt[i]->color, 0xFF8080, 1.0f);
@@ -456,15 +528,17 @@ unsigned char ccGimEtc::ctrlFountain()
         }
         break;
     case 3:
-        if (actCnt++ == 0) {
+        switch (actCnt++) {
+        case 0:
             bounceCnt = 1;
+            break;
         }
-        if (springCnt == 0.0f && !(ccRand() & 7)) {
+        if (!springCnt && !(ccRand() & 7)) {
             springCnt = (ccRand() + 1) & 3;
             springZoom = 0.2f / springCnt;
             springDec = springCnt / 60.0f;
         }
-        ccSetDist(&pos[2], 150.0f, 0.1f);
+        HoldDist(this);
         ccSetDirc(&dirc[2], plDirc, 0x80);
         if (CheckStruck()) {
             actNum++;
@@ -472,7 +546,6 @@ unsigned char ccGimEtc::ctrlFountain()
         }
         break;
     case 4:
-    case 8:
         switch (actCnt++) {
         case 0:
             SetSpring(7.0f, 0.5f, 90.0f);
@@ -484,9 +557,9 @@ unsigned char ccGimEtc::ctrlFountain()
         }
         break;
     case 5:
-    case 7:
-    case 9:
-        if (actCnt++ == 0) {
+        switch (actCnt++) {
+        case 0:
+            break;
         }
         if (CheckStruck()) {
             actNum++;
@@ -514,6 +587,37 @@ unsigned char ccGimEtc::ctrlFountain()
             actCnt = 0;
         }
         break;
+    case 7:
+        switch (actCnt++) {
+        case 0:
+            break;
+        }
+        if (CheckStruck()) {
+            actNum++;
+            actCnt = 0;
+        }
+        break;
+    case 8:
+        switch (actCnt++) {
+        case 0:
+            SetSpring(7.0f, 0.5f, 90.0f);
+            break;
+        case 30:
+            actNum++;
+            actCnt = 0;
+            break;
+        }
+        break;
+    case 9:
+        switch (actCnt++) {
+        case 0:
+            break;
+        }
+        if (CheckStruck()) {
+            actNum++;
+            actCnt = 0;
+        }
+        break;
     case 10:
         switch (actCnt++) {
         case 0:
@@ -529,7 +633,7 @@ unsigned char ccGimEtc::ctrlFountain()
             ccSeOn(0xD7);
             break;
         case 90:
-            scFadeDef->EntryFlash(10, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            FlashOut();
             actNum++;
             actCnt = 0;
             break;
@@ -540,11 +644,11 @@ unsigned char ccGimEtc::ctrlFountain()
         else {
             ccSetDist(&pos[2], 1800.0f, 0.08f);
             bounceCnt = 0;
-            ccSetDist(&scale0[0], 0.0f, 0.12f);
-            ccSetDist(&scale0[1], 0.0f, 0.12f);
-            ccSetDist(&scale0[2], 0.0f, 0.12f);
+            ShrinkScale(&scale0[0]);
+            ShrinkScale(&scale0[1]);
+            ShrinkScale(&scale0[2]);
         }
-        if (actCnt >= 6 && actCnt < 60 && (actCnt & 3) == 2) {
+        if (actCnt > 5 && actCnt < 60 && (actCnt & 3) == 2) {
             effOpenBox(pos);
         }
         break;
@@ -564,14 +668,14 @@ unsigned char ccGimEtc::ctrlFountain()
         expPos[0] += expSpd[0];
         expPos[1] += expSpd[1];
         expPos[2] = -50.0f;
-        ccEnemyEffDustRing(expPos, 3.0f, 30.0f, 4, 35, 110);
+        DustRing(expPos);
     }
     sceVu0CopyVector(vpos, pos);
-    if (actNum < 3 || actNum >= 11) {
-        ccSetDist(&windowOfs, 0.0f, 0.01f);
+    if (actNum < 3 || actNum > 10) {
+        LowerWindow(this);
     }
     else {
-        ccSetDist(&windowOfs, 150.0f, 0.04f);
+        RaiseWindow(this);
     }
     vpos[2] += windowOfs;
     if (bounceCnt) {
@@ -585,7 +689,7 @@ unsigned char ccGimEtc::ctrlFountain()
         bounceOfs = 20.0f * sinf(DEG2RAD(bounceDeg[3]));
         vpos[2] += bounceOfs;
     }
-    if (springCnt != 0.0f) {
+    if (springCnt) {
         if (springCnt < 0.01f) {
             springCnt = 0.0f;
         }
@@ -617,21 +721,15 @@ unsigned char ccGimEtc::ctrlFountain()
                     break;
                 }
                 lgt[i]->intensity = 0.5 + (1.0f + sinf(DEG2RAD(bounceDeg[3])));
-                lgt[i]->farDownEnd = 1000.0f + 1000.0f * (1.0f + sinf(DEG2RAD(bounceDeg[3])));
-                lgt[i]->farDownEnd2 = lgt[i]->farDownEnd * lgt[i]->farDownEnd;
-                sceVu0UnitMatrix(lgt[i]->matrix);
-                sceVu0TransMatrix(lgt[i]->matrix, lgt[i]->matrix, lpos);
-                lgt[i]->matCalcSW = 1;
-                cc3d->lightGrp.AddGrp(lgt[i]);
+                SetFarDown(lgt[i], 1000.0f + 1000.0f * (1.0f + sinf(DEG2RAD(bounceDeg[3]))));
+                SetWorldPos(lgt[i], lpos);
+                AddLight(lgt[i]);
             }
             lgtFlag = 1;
         }
     }
     return 0;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/gmetc", ctrlFountain__8ccGimEtcFv);
-#endif
 
 unsigned char ccGimEtc::ctrlEntrance()
 {
