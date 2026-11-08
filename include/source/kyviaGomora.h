@@ -106,6 +106,7 @@ public:
     void TimeAuraCount();
     void CheckCountAtkTime();
     ccChar* RndTarget();
+    int GetRndSkill(int type);
     void MoveGomora();
     void FadeGomora();
     void SwitchActionPattern();
