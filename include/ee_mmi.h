@@ -43,6 +43,14 @@ static inline u_long128 ee_pand(u_long128 a, u_long128 b)
     return result;
 }
 
+static inline u_long128 ee_pxor(u_long128 a, u_long128 b)
+{
+    u_long128 result;
+
+    __asm__("pxor %0,%1,%2" : "=r"(result) : "r"(a), "r"(b));
+    return result;
+}
+
 static inline unsigned long ee_reduce_or(u_long128 a)
 {
     unsigned long upper;
