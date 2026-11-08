@@ -169,11 +169,42 @@ void ccMenuWindow::DispSquareName(int w, int h)
 INCLUDE_RODATA("asm/main/nonmatchings/source/menuwin", lit1380_377EC0);
 INCLUDE_RODATA("asm/main/nonmatchings/source/menuwin", lit1381_377EC8);
 INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", DispSquareTag__12ccMenuWindowFiiiii);
-INCLUDE_RODATA("asm/main/nonmatchings/source/menuwin", lit1408_377ED0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/menuwin", lit1411_377ED8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/menuwin", lit1412_377EE0);
-INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", DispSquareW2__12ccMenuWindowFiiiPc);
-INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", DispSquareSB__12ccMenuWindowFiiiiiPc);
+void ccMenuWindow::DispSquareW2(int w0, int w1, int h, char* str)
+{
+    float x = dx;
+    float y = dy;
+
+    DispSquare(w0 + w1 + 1, h, str);
+    dx = x;
+    dy = y;
+    {
+        char s[] = { 0, w0 + 1, 10, 0, w1 + 1, -1 };
+
+        DispLine(1, 0, s);
+    }
+    if (h > 0) {
+        char s[] = { 0, w0 + 1, 22, 0, w1 + 1, -1 };
+
+        DispLine(3, h, s);
+    }
+    {
+        char s[] = { 0, w0 + 1, 18, 0, w1 + 1, -1 };
+
+        DispLine(2, 0, s);
+    }
+}
+
+void ccMenuWindow::DispSquareSB(int w, int h, int n0, int n1, int, char* str)
+{
+    float x = dx;
+    float y = dy;
+
+    DispSquare(w + 1, h, str);
+    dx = x;
+    dy = y;
+    DispScrollBar(w + 1, h, n0, n1);
+}
+
 INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", DispScrollBar__12ccMenuWindowFiiii);
 INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", DispSlideBar__12ccMenuWindowFiii);
 void ccMenuWindow::DispLineH(int h)
@@ -330,7 +361,18 @@ void ccNoiz::SetNoizBr(int br)
 
 INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", SetNoiz__6ccNoizFiii);
 INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", Draw__6ccNoizFv);
-INCLUDE_ASM("asm/main/nonmatchings/source/menuwin", __ct__11ccFacePanelFP7ccLayer);
+ccFacePanel::ccFacePanel(ccLayer* layer)
+{
+    face = new ccSprite;
+    face->SetPrim(2, 0);
+    face->layer = layer;
+    face->SetTex("xwin_f00", "TEX_xwin_f18", 1);
+    face->SetTexPos(0, 0, 1);
+    win = new ccMenuWindow;
+    win->SetPrim(32, 0);
+    win->layer = layer;
+}
+
 ccFacePanel::~ccFacePanel()
 {
     delete win;
