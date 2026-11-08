@@ -35,6 +35,8 @@ public:
         return fileNum;
     }
     ccSaveSys();
+    void StartReq(int op);
+    void EndReq();
     void SlotSelectReq();
     void LoadInfoReq(int pn);
     void LoadInfoPrevReq(int pn);
