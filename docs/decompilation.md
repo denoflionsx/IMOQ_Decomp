@@ -620,6 +620,15 @@ after the declared locals. Retail DWARF records the register of the first range 
 DWARF puts a loop bound in a saved register, that local was not used earlier in the
 function (`SetScreenModeMain`'s `tailAdrs`).
 
+Coalescing a copy keeps the lower of the two indices, and a load's code-generation temp
+always outranks every declared local. A local is therefore colored after any plain load it
+interferes with. To give it the lower register, hold those loads in optimizer temps with
+smaller indices: a common subexpression, or an inline helper's local that the optimizer
+cannot propagate away (`NextCmnd`). An inline helper's own local is numbered above all CSE
+temps of its body, so a per-call helper gives each call its own cursor. `ccDeleteCmnd`
+matches only with its three list walks in `ccUnlinkCmnd`; a single `cmndt` shared by the
+three walks coalesces with the later lists' CSE temps.
+
 Loading a constant through an otherwise eliminated local (`lp = 2.0f; lp = 10.0f *
 crisisRate * lp;`) evaluates it first and gives it its own register. Under `#pragma
 opt_lifetimes on`, the local's later webs keep their own colors (`actEscapeGold`).
