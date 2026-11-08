@@ -1,5 +1,6 @@
 #include "include_asm.h"
 #include "libvu0.h"
+#include "math.h"
 #include "source/enemy.h"
 #include "source/enesub.h"
 #include "source/player.h"
@@ -7,6 +8,7 @@
 #include "source/world_man.h"
 #include "system/libcc3d.h"
 #include "system/libcc3d_eff.h"
+#include "system/libccs.h"
 #include "system/system.h"
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
@@ -87,6 +89,7 @@ public:
     void initCell(ccEnemyCell* c);
     void initCellColorHSV(ccEnemyCell* c);
     ccEnemyCell* getNewCell();
+    bool checkWeapon(int ev, int idx);
 }; /* size 0x74 */
 
 class ccEnemyDust {
@@ -458,7 +461,41 @@ void lwmat2lmat(float (*lmat)[4], int type)
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ccSetMat2Rot__FPA4_fPf);
+// Recovers XYZ rotation angles from a rotation matrix.
+void ccSetMat2Rot(float (*mat)[4], float* rot)
+{
+    struct S {
+        sceVu0FMATRIX m;
+        sceVu0FVECTOR t;
+        sceVu0FVECTOR pos;
+    };
+    S* s;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    sceVu0CopyMatrix(s->m, mat);
+    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(s->t));
+    s->t[1] = 1.0f;
+    s->t[2] = 1.0f;
+    sceVu0ApplyMatrix(s->t, s->m, s->t);
+    s->pos[0] = atan2f(s->t[2], s->t[1]);
+    sceVu0RotMatrixX(s->m, s->m, -s->pos[0]);
+    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(s->t));
+    s->t[0] = 1.0f;
+    sceVu0ApplyMatrix(s->t, s->m, s->t);
+    s->pos[1] = -atan2f(s->t[2], s->t[0]);
+    sceVu0RotMatrixY(s->m, s->m, -s->pos[1]);
+    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(s->t));
+    s->t[0] = 1.0f;
+    sceVu0ApplyMatrix(s->t, s->m, s->t);
+    s->pos[2] = atan2f(s->t[1], s->t[0]);
+    sceVu0RotMatrixZ(s->m, s->m, -s->pos[2]);
+    rot[0] = s->pos[0];
+    rot[1] = s->pos[1];
+    rot[2] = s->pos[2];
+    rot[3] = 0.0f;
+    ccSys->spadAdrs = (unsigned int)s;
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", mov2rot__FPfPfPf);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", init__13ccEnemyBrPartFPA4_fP14ccEnemyBrParam);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", anim__13ccEnemyBrPartFv);
@@ -482,7 +519,34 @@ ccEnemyBreath::~ccEnemyBreath()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", initBreath__13ccEnemyBreathFP13ccEnemyBrInfo);
+void ccEnemyBreath::initBreath(ccEnemyBrInfo* bi)
+{
+    ccEnemyBrPart* bp0;
+    ccEnemyBrPart* bp;
+    int i;
+
+    breathNum = 0;
+    binfo = bi;
+    objMouth = bi->objp;
+    for (i = 0; i < 64; i++) {
+        bp = new ccEnemyBrPart;
+        if (i == 0) {
+            bpart = bp;
+            bp0 = bp;
+        }
+        bp->status = 0;
+        bp->binfo = bi;
+        bp->eff = new ccEff((ccEffChunk*)bi->ccsc->GetChunkAdrsF(bi->effName, 0), 0);
+        if (*bi->cltName) {
+            ccStream* sc = bi->ccsc;
+            ccEff* eff = bp->eff;
+            eff->tex.clutChunk = (ccClutChunk*)sc->GetChunkAdrsF(bi->cltName, 0);
+        }
+        bp0->next = bp;
+        bp0 = bp;
+    }
+}
+
 void ccEnemyBreath::ctrlBreath()
 {
     ccEnemyBrPart* bp;
@@ -587,7 +651,47 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", setCell__13ccEnemyWeaponFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ctrlCell__13ccEnemyWeaponFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", dispCell__13ccEnemyWeaponFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", ctrlRadiate__13ccEnemyWeaponFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", checkWeapon__13ccEnemyWeaponFii);
+bool ccEnemyWeapon::checkWeapon(int ev, int idx)
+{
+    bool ret = false;
+
+    if (ev == 6) {
+        switch (idx) {
+        case 0:
+            if (type & 0x80) {
+                ret = true;
+            }
+            break;
+        case 1:
+            if (type & 0x100) {
+                ret = true;
+            }
+            break;
+        case 2:
+            if (type & 0x200) {
+                ret = true;
+            }
+            break;
+        case 3:
+            if (type & 0x400) {
+                ret = true;
+            }
+            break;
+        case 4:
+            if (type & 0x800) {
+                ret = true;
+            }
+            break;
+        case 5:
+            if (type & 0x1000) {
+                ret = true;
+            }
+            break;
+        }
+    }
+    return ret;
+}
+
 ccEnemyWeaponCtrl::ccEnemyWeaponCtrl(int wn, ccEnemyWpInfo* wi, ccEntryObj* op)
 {
     ccEnemyWeapon* lwp;
