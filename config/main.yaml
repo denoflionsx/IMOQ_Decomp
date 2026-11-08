@@ -150,7 +150,7 @@ segments:
   - [0x278e0, asm, sdk/cosf]
   - [0x279b8, c, sdk/fabsf]
   - [0x279e0, asm, sdk/floorf]
-  - [0x27ad0, asm, sdk/modff]
+  - [0x27ad0, c, sdk/modff]
   - [0x27b60, asm, sdk/scalbnf]
   - [0x27c28, asm, sdk/sinf]
   - [0x27d10, c, sdk/tanf]

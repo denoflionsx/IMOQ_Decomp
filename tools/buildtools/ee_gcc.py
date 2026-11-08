@@ -14,6 +14,7 @@ def main():
     parser.add_argument('--compiler', required=True)
     parser.add_argument('--cpp', required=True)
     parser.add_argument('--assembler', required=True)
+    parser.add_argument('--assembler-cpu', choices=('4000', '5900'), default='5900')
     parser.add_argument('--source', required=True, type=Path)
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--raw', required=True, type=Path)
@@ -39,7 +40,7 @@ def main():
         subprocess.run([*cpp, str(args.source), str(preprocessed)], check=True)
         subprocess.run([args.compiler, '-quiet', *flags, str(preprocessed), '-o', str(assembly)], check=True)
         assembler_flags = ['-g'] if '-g' in flags else []
-        subprocess.run([args.assembler, '-EL', '-mcpu=5900', '-mips3', '-G0', *assembler_flags,
+        subprocess.run([args.assembler, '-EL', '-mcpu=' + args.assembler_cpu, '-mips3', '-G0', *assembler_flags,
                         '-o', str(args.raw), str(assembly)], check=True)
         dependencies = subprocess.check_output([*cpp, '-MM', str(args.source)], text=True)
     diagnostic = bytearray(args.raw.read_bytes())

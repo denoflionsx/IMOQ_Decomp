@@ -233,6 +233,10 @@ callback type returns `int`; the [IPU entry points return `void`](https://github
 option. Without debug information the assembler fills additional delay slots.
 The low-word mask remains explicit before the unsigned conversion, as in retail.
 
+`modff` uses the GCC 2.96 assembler's R4000 scheduling, selected through
+`GCC_AS_CPUS`. This preserves the FPU transfer delays and their effect on local
+branch alignment; R5900 scheduling omits those delays.
+
 ## Native startup assembly
 
 `source/crt0` is a handwritten bootstrap, maintained as `src/source/crt0.s` with
