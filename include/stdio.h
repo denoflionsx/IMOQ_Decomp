@@ -1,6 +1,7 @@
 #ifndef STDIO_H
 #define STDIO_H
 
+#define BUFSIZ 1024
 #define EOF (-1)
 #define SEEK_SET 0
 #define SEEK_CUR 1
