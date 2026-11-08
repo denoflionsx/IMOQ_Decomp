@@ -126,6 +126,8 @@ the historical compiler version for other SDK units. GCC 2.96 also retains
 the stack-frame tail call in `acosf`; the tested 2.9 frontend emits a normal call.
 The frontend requires its input before `-o`. Partial units continue to use MWCC
 and unmodified mwccgap.
+`abort` disables sibling-call optimization to retain the non-returning `_exit`
+call and live stack frame shown in retail.
 Link copies omit GCC's empty `.mdebug.eabi64` marker; MWLD otherwise reports
 its section symbol as referenced but unwritten.
 
