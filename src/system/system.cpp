@@ -222,7 +222,6 @@ static void VSyncCallBack()
 // Inline the full menu-item constructor chain.
 #pragma inline_depth(4)
 
-#ifdef NON_MATCHING
 // Inline system, view, draw-environment and layer initialization.
 void InitCCSys()
 {
@@ -262,12 +261,9 @@ void InitCCSys()
     ccSys->vif1Pcount = 0;
     ccSys->cpuPcount = 0;
     dma0 = sceDmaGetChan(0);
-    dma0->chcr |= 0x40;
+    dma0->chcr.TTE = 1;
     sceDmaSend(dma0, ccInitDL_dsmE);
-    ccSys->sysPacket = (ccDrawPacket*)_ccMalloc(0, sizeof(ccDrawPacket), 0, 0);
-    if (ccSys->sysPacket) {
-        ccSys->sysPacket->Init(0x300000);
-    }
+    ccSys->sysPacket = new ccDrawPacket(0x300000);
     sysLayer.Init(0, 0);
     ccLayer::active = &sysLayer;
     ccSys->debugLayer.Init(0x7FFE, 0);
@@ -280,9 +276,6 @@ void InitCCSys()
     cc3d = new ccDrawEnv;
     ccDrawEnv::active = cc3d;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/system", InitCCSys__Fv);
-#endif
 
 void ccSystem::Ctrl()
 {
