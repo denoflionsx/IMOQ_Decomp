@@ -325,6 +325,17 @@ The packed subtraction and high-bit masks use native MMI builtins. Union
 transfers for those masks and the two-half reduction spill to the stack;
 register allocation and loop scheduling remain unresolved.
 
+`sdk/strcat.c` is an unlinked draft with no source progress credit. It
+reconstructs the aligned packed/scalar destination scans, byte tail, and `strcpy`
+call. `ee_mmi.h` expresses the packed operations on scalar TImode values with
+small hardware-instruction wrappers; the two-half reduction uses an early-clobber
+output because its first instruction must preserve the input for the second.
+These wrappers avoid vector-union spills, but constant placement, loop scheduling,
+and retail's full-width saved registers remain unresolved. The native compilers
+accept `register_precision(s0, 128)` as a function attribute and emit a quadword
+save for that register; repeated attributes in a single declaration retain only
+the last one in the tested profiles. No save-width annotation is selected here.
+
 `sdk/__ieee754_sqrtf.c` is an unlinked draft with no source progress credit.
 It reconstructs the trial-subtraction root, exponent-zero passthrough, negative
 input operation, and final guard-bit rounding. R4000 assembler scheduling
