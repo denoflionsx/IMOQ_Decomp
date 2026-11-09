@@ -33,6 +33,7 @@
 #include "system/libcc3d_clump.h"
 #include "system/libcc3d_eff.h"
 #include "system/libccs.h"
+#include "system/libhit.h"
 #include "system/libccs2.h"
 #include "system/system.h"
 #include "system/thread.h"
@@ -73,6 +74,7 @@ ccDamUprStr* ccEntryFlyFontNum(int col, int num, float* pos, float sx, float sy,
 void ccSeOffLoop(int code, int id);
 void ccSeOnNote(int code, char note);
 void ccHitMarkDisp(ccChar* v, ccChar* p);
+void effSmokeRock(float* pos, float* rot, float scale, int num, int type, int life);
 void ccEnemyEffDust(float* lpos, int num, float scale);
 extern ccParticleForceFieldParam g_leafMarkerFF[];
 
@@ -2173,7 +2175,53 @@ void ccBoss03LaserShock::SetDirc(float* d)
 {
     sceVu0CopyVector(dirc, d);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Draw__18ccBoss03LaserShockFv);
+float ccBoss03LaserShock::Draw()
+{
+    int ret = 0;
+    sceVu0FVECTOR p;
+    sceVu0FVECTOR v;
+    sceVu0FVECTOR lp;
+    sceVu0FMATRIX m;
+    sceVu0FVECTOR spd;
+    sceVu0FVECTOR rot;
+
+    CopyWorldPos(p, obj);
+    CopyWorldPos(lp, leaf);
+    sceVu0CopyVector(v, p);
+    v[2] -= 2000.0f;
+    sceVu0SubVector(v, v, p);
+    sceVu0RotMatrix(m, leaf->matrix, dirc);
+    sceVu0ApplyMatrix(v, m, v);
+    sceVu0AddVector(v, v, p);
+    if (ccHitCheckLM(p, v, 0x20000000) != -1.0f) {
+        transparency -= 0.01f;
+        if (transparency < 0.0f) {
+            ret = 1;
+            transparency = 0.0f;
+        }
+        eff->eff.transparency = transparency;
+        eff->eff.scaleX = eff->eff.scaleY = 6.0f;
+        SetFramePos(eff, v);
+        eff->UpdateLWMatrix();
+        eff->eff.Draw(eff->lwMatrix[3], 0);
+        if (m_actCount++ == 5 && m_index % 3 == 0) {
+            float scale = 45.0f;
+
+            ZERO_VECTOR(rot);
+            ZERO_VECTOR(spd);
+            spd[2] = 10.0f;
+            ccParticleExplode(v, spd, 5.0f, 1);
+            spd[2] = 15.0f;
+            ccParticleExplode(v, spd, 5.0f, 1);
+            rot[0] = DEG2RAD(-0x4000);
+            rot[2] = ccRandF(3.1415927f);
+            effSmokeRock(v, rot, scale, 2, 2, -1);
+            m_actCount = 0;
+        }
+    }
+    m_bDraw = ret;
+    return ret;
+}
 ccLeafMark::ccLeafMark()
 {
     m_gpSmoke = 0;
