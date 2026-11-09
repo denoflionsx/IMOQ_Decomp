@@ -1,4 +1,108 @@
 #include "include_asm.h"
+#include "libvu0.h"
+#include "source/entctrl.h"
+#include "source/gimmick.h"
+#include "source/sndlib.h"
+#include "system/libcc3d.h"
+#include "system/libccs.h"
+#include "system/libccs2.h"
+
+class GROWTH_PARAM {
+public:
+    /* 0x00 */ signed short level;
+    /* 0x02 */ signed short size;
+    /* 0x04 */ signed short smell;
+    /* 0x06 */ signed short crooked;
+    /* 0x08 */ signed short cruel;
+    /* 0x0A */ signed short iq;
+    /* 0x0C */ signed short pure;
+    /* 0x0E */ signed short type[3];
+    /* 0x14 */ int foodNum;
+}; /* size 0x18 */
+
+class ccPGuso : public ccGimmick {
+public:
+    /* 0x1E0 */ ccClump* clumpB;
+    /* 0x1E4 */ ccAnm* anmB;
+    /* 0x1E8 */ ccStream* ccscB;
+    /* 0x1EC */ ccClump* clumpC;
+    /* 0x1F0 */ ccAnm* anmC;
+    /* 0x1F4 */ ccStream* ccscC;
+    /* 0x200 */ sceVu0FVECTOR nextPos;
+    /* 0x210 */ sceVu0FVECTOR oldPos;
+    /* 0x220 */ sceVu0FVECTOR scale;
+    /* 0x230 */ sceVu0FVECTOR plPos;
+    /* 0x240 */ sceVu0FVECTOR plDir;
+    /* 0x250 */ sceVu0FVECTOR camPos;
+    /* 0x260 */ sceVu0FVECTOR camView;
+    /* 0x270 */ int inuID;
+    /* 0x274 */ int localID;
+    /* 0x278 */ int actNum;
+    /* 0x27C */ int actNumOld;
+    /* 0x280 */ int actChange;
+    /* 0x284 */ int actProcess;
+    /* 0x288 */ int actCnt;
+    /* 0x28C */ int anmNum;
+    /* 0x290 */ int discNum;
+    /* 0x294 */ signed short bodyHitFlag;
+    /* 0x296 */ signed short bodyHitCnt;
+    /* 0x298 */ signed short posCnt;
+    /* 0x29A */ signed short foodKind;
+    /* 0x29C */ signed short foodNum;
+    /* 0x29E */ signed short gpSub[5];
+    /* 0x2A8 */ signed short adultType;
+    /* 0x2AA */ signed short dmylevel;
+    /* 0x2AC */ unsigned short spdeg;
+    /* 0x2AE */ char growthNum;
+    /* 0x2AF */ char msgNum;
+    /* 0x2B0 */ float dist;
+    /* 0x2B4 */ float speed;
+    /* 0x2B8 */ float pgScale;
+    /* 0x2BC */ float camdist;
+    /* 0x2C0 */ float camdeg;
+    /* 0x2C4 */ char** markPos;
+    /* 0x2C8 */ char** markPosRes;
+    /* 0x2CC */ char** anmTbl;
+    /* 0x2D0 */ GROWTH_PARAM grow;
+    /* 0x2E8 */ GROWTH_PARAM* gSaveParam;
+    /* 0x2EC */ int camFlag;
+    /* 0x2F0 */ int delFlag;
+    /* 0x2F4 */ int evolevel;
+    /* 0x2F8 */ int evonum;
+    /* 0x2FC */ int evocnt;
+    /* 0x300 */ int chatcnt;
+    /* 0x304 */ unsigned char evoflag;
+    /* 0x305 */ unsigned char exist;
+    /* 0x306 */ unsigned char chatFlag;
+    /* 0x307 */ unsigned char foodMode;
+    /* 0x308 */ float transrate[2];
+    /* 0x310 */ int selFood;
+    /* 0x314 */ float testScale;
+    /* 0x320 */ sceVu0FVECTOR testpos;
+
+    ccPGuso(ccEntry* ent);
+    unsigned char main();
+    void adultMain();
+    void move();
+    void paramCalc();
+    void evoAct();
+    void evoActChibi2();
+    void evoActPon1();
+    void evoActPon2();
+    void evoActAdult();
+    void runAway();
+    void pgDead();
+    void adultSetup();
+    void changeAnmPG(int anmNo, int level);
+    void burpEff();
+    void evoEff();
+    void effect();
+    void moveCam();
+    void testDisp();
+}; /* size 0x330 */
+typedef char check_size_ccPGuso[sizeof(ccPGuso) == 0x330 ? 1 : -1];
+
+static ccPGuso* pgPtr;
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit968_6AE0C0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit969_6AE0D0);
@@ -145,15 +249,45 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", ccAddRequestFileListInu__Fv)
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1078_6AE800);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1079_6AE810);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", ccRegisterInu__Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", ccEntryChibiGuso__FP7ccEntry);
+ccChar* ccEntryChibiGuso(ccEntry* ent)
+{
+    ccPGuso* inu;
+
+    inu = new ccPGuso(ent);
+    return inu;
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1327_6AE820);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", __ct__7ccPGusoFP7ccEntry);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", ccDestPGuso__FP10ccEntryObj);
+static void ccDestPGuso(ccEntryObj* obj)
+{
+    ccPGuso* pg;
+
+    pg = (ccPGuso*)obj;
+    delete pg->anmB;
+    delete pg->clumpB;
+    if (pg->delFlag) {
+        delete pg->anmC;
+        delete pg->clumpC;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", main__7ccPGusoFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", adultMain__7ccPGusoFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", move__7ccPGusoFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", paramCalc__7ccPGusoFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", evoAct__7ccPGusoFv);
+void ccPGuso::evoAct()
+{
+    switch (evolevel) {
+    case 1:
+        evoActChibi2();
+        break;
+    case 2:
+        evoActPon1();
+        break;
+    case 3:
+        evoActPon2();
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", evoActChibi2__7ccPGusoFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", evoActPon1__7ccPGusoFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", evoActPon2__7ccPGusoFv);
@@ -173,4 +307,6 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", evoEff__7ccPGusoFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", effect__7ccPGusoFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", moveCam__7ccPGusoFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", ccPgAdultCheck__Fii);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", testDisp__7ccPGusoFv);
+void ccPGuso::testDisp()
+{
+}

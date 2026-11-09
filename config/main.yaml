@@ -835,7 +835,8 @@ segments:
   - {start: 0x278880, type: sbss, vram: 0x378c08, name: source/rtownnpc, linker_entry: false}
   - {start: 0x278880, type: o, vram: 0x378c18, name: src/source/dog.cpp, section: .sbss, linker_section_order: .sbss}
   - {start: 0x278880, type: sbss, vram: 0x378c18, name: source/dog, linker_entry: false}
-  - {start: 0x278880, type: sbss, vram: 0x378c20, name: source/pgbreed}
+  - {start: 0x278880, type: o, vram: 0x378c20, name: src/source/pgbreed.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378c20, name: source/pgbreed, linker_entry: false}
   - {start: 0x278880, type: o, vram: 0x378c24, name: src/source/pgrider.cpp, section: .sbss, linker_section_order: .sbss}
   - {start: 0x278880, type: sbss, vram: 0x378c24, name: source/pgrider, linker_entry: false}
   - {start: 0x278880, type: o, vram: 0x378c30, name: src/source/ccnavi.cpp, section: .sbss, linker_section_order: .sbss}
