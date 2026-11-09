@@ -21,7 +21,6 @@
 #include "system/system.h"
 #include "system/thread.h"
 
-extern ccFileList flContMenu;
 extern ccSprite* menuWin; // source/menuwin.cpp
 extern char* voiceMenuInfo[];
 extern char* dialogVoice;
@@ -142,10 +141,27 @@ static inline void DecFlip(ccLayer* l)
     }
 }
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", defOptionMenu);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", defTitleOptionMenu);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", defDialogMenu);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", dtMenuElementData);
+// Each list starts with its disp type, width, and item count, followed by the item pages.
+static signed short defOptionMenu[10] = { 7, 9, 7, 2, 3, 4, 5, 10, 11, 6 };
+static signed short defTitleOptionMenu[9] = { 5, 9, 6, 2, 3, 4, 5, 10, 11 };
+static signed short defDialogMenu[5] = { 11, 6, 2, -1, -1 };
+static signed short defNothingMenu[3] = { 4, 0, 0 };
+static ccMenuElement dtMenuElementData[13] = {
+    { "Options", "OPTION", defOptionMenu },
+    { "Options", 0, defTitleOptionMenu },
+    { "Controller", 0, defNothingMenu },
+    { "Vibrate", 0, defNothingMenu },
+    { "Adjust Screen", 0, defNothingMenu },
+    { "Sound", 0, defNothingMenu },
+    { "Title Screen", 0, defDialogMenu },
+    { "\x83\x74\x83\x46\x81\x5B\x83\x68", 0, defNothingMenu },
+    { "\x83\x5A\x81\x5B\x83\x75\x91\x49\x91\xF0", 0, defDialogMenu },
+    { "\x83\x5A\x81\x5B\x83\x75", 0, defNothingMenu },
+    { "Voiceover", 0, defNothingMenu },
+    { "Movie Text", 0, defNothingMenu },
+    { 0, 0, defNothingMenu },
+};
+static ccFileList flContMenu = { 5, "XCONTROL.CCS" };
 
 void ccThDtMenuDelete(void* p)
 {
@@ -228,7 +244,19 @@ ccDtMenu::~ccDtMenu()
     delete menuWin;
     delete menuLayer;
 }
-INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", InitMenuList__8ccDtMenuFv);
+// Binds each page to its element and reads the disp type, width, and item count from its list.
+void ccDtMenu::InitMenuList()
+{
+    int i;
+
+    for (i = 0; i < 13; i++) {
+        menuListDt[i].element = &dtMenuElementData[i];
+        menuListDt[i].data = dtMenuElementData[i].data;
+        menuListDt[i].disp = *menuListDt[i].data++;
+        menuListDt[i].x = *menuListDt[i].data++;
+        menuListDt[i].y = *menuListDt[i].data++;
+    }
+}
 // Fades the window in and out with menuStatus and draws the list pages.
 void ccDtMenu::Disp()
 {
@@ -483,19 +511,6 @@ void ccDtMenu::SelectXY(int xmin, int xmax, int ymin, int ymax, int flag, int dx
         }
     }
 }
-INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit984);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit985);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit986);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit987);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit988_34BF80);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit989);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit990);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit991);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit992);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit993);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit994);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit995);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit1006);
 // Inferred inline API; the name is ours. Switches pages once the old one has closed.
 static inline void ChangeMenu(ccDtMenu* m)
 {
