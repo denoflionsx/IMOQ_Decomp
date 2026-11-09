@@ -88,8 +88,10 @@ public:
 }; /* size 0x1038 */
 
 extern ccBossEffManager* _g_bossEffManager;
+extern int compulsionGameOver;
 
 ccIBossEff* ccBossEffTransformCreate(float* pos);
+ccIBossEff* ccBossEffRootDrainCreate(float* pos);
 int ccBossEffStarDustFlashCreate(float* pos, float* tpos);
 ccIBossEff* ccGetBossEffAdrs(int id);
 void ccItemSkillCompel(ccChar* cp, ccChar* tp, int id, int anm);
@@ -1705,12 +1707,316 @@ void ccBoss08_b::_InitElement()
     }
 }
 
+// Returns (x, 0, z) rotated by d in the ground plane. The name is ours.
+static inline void GetOffsetVec(float* out, float d, float x, float z)
+{
+    sceVu0FVECTOR offset;
+    sceVu0FMATRIX mat;
+    sceVu0FVECTOR tposP;
+
+    ZERO_VECTOR(out);
+    ZERO_VECTOR(offset);
+    offset[0] = x;
+    offset[2] = z;
+    sceVu0UnitMatrix(mat);
+    sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+    sceVu0RotMatrixZ(mat, mat, d);
+    sceVu0ApplyMatrix(offset, mat, offset);
+    ccTransPosW2P(tposP, out);
+    sceVu0AddVector(out, tposP, offset);
+    ccTransPosP2W(out, out);
+}
+
+// Places a frame at pos with no rotation. The name is ours.
+static inline void SetFramePos(ccCoord* c, float* pos)
+{
+    sceVu0UnitMatrix(c->matrix);
+    sceVu0TransMatrix(c->matrix, c->matrix, pos);
+    c->matCalcSW = 1;
+}
+
+#ifdef NON_MATCHING
+// The fade loop's t and the camera helper's direction swap f20 and f21.
+// Charges at the target, raises the roots, and drains the party while the effect runs.
+void ccBoss08_b::OnThinkRootDrain()
+{
+    char* anmTbl[3] = { "ANM_ex8natc0", "ANM_ex8nnut0", "ANM_ex8nend0" };
+    int count;
+
+    count = actCount++;
+    switch (actProccess) {
+    case 0: {
+        float d;
+        sceVu0FVECTOR tposP;
+
+        targetChar = SelectTarget(1, 999999.0f);
+        if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+            ExecPattern(2, -1, 0, 0);
+            return;
+        }
+        CalcTargetInfo();
+        LockPlayer(1);
+        EraseCmndTarget();
+        m_anmRootL->SetAnm(ccsc, "ANM_ex8natc4", 0);
+        m_rootTransparency = 0.0f;
+        m_rootAnmStatus = 0;
+        sceVu0CopyVector(m_oldPos, pos);
+        ccTransPosW2P(tposP, targetPos);
+        d = ccGetDirc(tposP, centerPosP);
+        GetOffsetPos(actPos, targetPos, d, 1500.0f, 0.0f);
+        actCount = 0;
+        actProccess++;
+        break;
+    }
+    case 1: {
+        sceVu0FVECTOR tposP;
+
+        moveSpd = 100.0f;
+        ccTransPosW2P(tposP, actPos);
+        dirc[2] = moveDirc = ccGetDirc(posP, tposP);
+        if (ccGetDist(posP, tposP) <= 120.0f) {
+            moveSpd = 0.0f;
+            actCount = 0;
+            actProccess++;
+        }
+        if (!(count & 1)) {
+            EntryAfterImage(0);
+        }
+        break;
+    }
+    case 2:
+        if (count >= 60) {
+            sceVu0FVECTOR tposP;
+            float d;
+            sceVu0FVECTOR cp;
+            sceVu0FVECTOR vp;
+
+            sceVu0CopyVector(pos, actPos);
+            ccTransPosW2P(posP, pos);
+            ccTransPosW2P(tposP, targetPos);
+            d = ccGetDirc(posP, tposP);
+            GetOffsetPos(cp, pos, d, 1000.0f, 50.0f);
+            GetOffsetPos(vp, cp, d, -100.0f, 0.0f);
+            bossCam->SetMode(5, 0.0f, 0, 0);
+            bossCam->SetFreeCamPosView(cp, vp);
+            moveSpd = 0.0f;
+            dirc[2] = centerDirc;
+            actCount = 0;
+            actProccess++;
+        }
+        break;
+    case 3:
+        dirc[2] = centerDirc;
+        if (anm->frameNow == 1) {
+            anm->SetAnm(ccsc, anmTbl[0], 0);
+            actProccess++;
+        }
+        break;
+    case 4:
+        if (anm->frameNow == 29) {
+            sceVu0FVECTOR d;
+            sceVu0FVECTOR v;
+            int i;
+
+            ZERO_VECTOR(d);
+            d[1] = DEG2RAD(-0x4000);
+            effRadiateSomething(pos, d, 45.0f, 4, 4);
+            for (i = 0; i < 4; i++) {
+                ZERO_VECTOR(v);
+                v[2] = 7.853982f * i;
+                effSmoke(pos, v, 8.0f, 60, 0x72, 0x200, 0x20);
+            }
+            ZERO_VECTOR(v);
+            v[0] = v[1] = 30.0f;
+            v[2] = 50.0f;
+            bossCam->QuakeCam(v);
+        }
+        if (anmStatus) {
+            anm->SetAnm(ccsc, anmTbl[1], 0);
+            SetupRoot();
+            cameraGetPos(m_camPos, camID);
+            cameraGetView(m_camView, camID);
+            actCount = 0;
+            actProccess++;
+        }
+        break;
+    case 5:
+        if (!(count & 7)) {
+            int index;
+
+            index = EntryRoot();
+            if (index == -1) {
+                m_rootTransparency = 1.0f;
+            }
+        }
+        if (count >= 15 && count <= 40) {
+            sceVu0FVECTOR v;
+            sceVu0FVECTOR cp;
+            sceVu0FVECTOR vp;
+
+            if (count == 15) {
+                bossBlur->SetFunc(boss08BBlurParamCB);
+            }
+            else if (count == 40) {
+                bossBlur->SetFunc(0);
+                actCount = 0;
+                actProccess++;
+                break;
+            }
+            ZERO_VECTOR(v);
+            GetOffsetPos(v, v, targetDirc, 50.0f, 0.0f);
+            sceVu0CopyVector(vp, bossCam->CamView);
+            ccTransPosW2P(vp, vp);
+            sceVu0AddVector(vp, vp, v);
+            ccTransPosP2W(vp, vp);
+            sceVu0CopyVector(cp, bossCam->CamPos);
+            ccTransPosW2P(cp, cp);
+            sceVu0AddVector(cp, cp, v);
+            ccTransPosP2W(cp, cp);
+            ZERO_VECTOR(actDirc);
+            bossCam->SetFreeCamPosView(cp, vp);
+        }
+        break;
+    case 6:
+        if (count >= 60) {
+            sceVu0FVECTOR cp;
+            sceVu0FVECTOR vp;
+            sceVu0FVECTOR v;
+            sceVu0FVECTOR cpP;
+            sceVu0FVECTOR vpP;
+            float d;
+
+            if (count == 60) {
+                sceVu0CopyVector(cp, bossCam->CamPos);
+                GetOffsetPos(actPos, pos, targetDirc, 800.0f, cp[2]);
+                actDirc[2] = targetDirc;
+                ccTransPosW2P(cpP, cp);
+                ccTransPosW2P(vpP, actPos);
+                actDirc[0] = ccGetDist(cpP, vpP);
+            }
+            sceVu0CopyVector(vp, actPos);
+            d = actDirc[2] + 0.017453292f;
+            if (d > 3.1415927f) {
+                d -= 6.2831855f;
+            }
+            actDirc[2] = d;
+            ZERO_VECTOR(v);
+            actDirc[0] += 23.333334f;
+            GetOffsetPos(cp, actPos, d, actDirc[0], 0.0f);
+            bossCam->SetFreeCamPosView(cp, vp);
+        }
+        if (m_rootAnmStatus && count == 90) {
+            m_bossEff = ccBossEffRootDrainCreate(targetPos);
+            sceVu0CopyVector(m_camPos, bossCam->CamPos);
+            sceVu0CopyVector(m_camView, bossCam->CamView);
+            actCount = 0;
+            actProccess++;
+        }
+        break;
+    case 7: {
+        int i;
+        ccBoss08Root* roots;
+        sceVu0FVECTOR oldcpP;
+        sceVu0FVECTOR oldvpP;
+        sceVu0FVECTOR v;
+        sceVu0FVECTOR cp;
+
+        if (m_bossEff) {
+            if (!m_bossEff->m_bEnabled) {
+                m_bossEff = 0;
+            }
+            else if (count >= 45 && count < 96 && count % 5 == 0) {
+                condition.drainHP = 100;
+                condition.drainSP = 100;
+                ccBossSkillDamage(this, targetChar, 57);
+                condition.drainHP = 0;
+                condition.drainSP = 0;
+                if (checkPartyAnnihilation() || compulsionGameOver) {
+                    roots = m_rootTbl;
+                    for (i = 0; i < 5; i++) {
+                        roots[i].OnExit();
+                    }
+                    goto finish;
+                }
+            }
+        }
+        ccTransPosW2P(oldcpP, m_camPos);
+        ccTransPosW2P(oldvpP, m_camView);
+        GetOffsetVec(v, ccGetDirc(oldvpP, oldcpP), 3.3333333f, 0.0f);
+        sceVu0CopyVector(cp, bossCam->CamPos);
+        ccTransPosW2P(cp, cp);
+        cp[2] += 1.6666666f;
+        ccTransPosP2W(cp, cp);
+        if (bossCam->ResetFlg == 5) {
+            sceVu0CopyVector(bossCam->CamPos, cp);
+        }
+        if (!m_bossEff) {
+            int i;
+            ccBoss08Root* roots;
+            float t;
+            sceVu0FVECTOR cp;
+            sceVu0FVECTOR vp;
+
+            roots = m_rootTbl;
+            for (i = 0; i < 5; i++) {
+                t = roots[i].transparency;
+                t -= 0.033333335f;
+                if (t <= 0.0f) {
+                    t = 0.0f;
+                    roots[i].OnExit();
+                }
+                roots[i].transparency = t;
+                roots[i].setTransparency = t;
+            }
+            t = m_rootTransparency;
+            t -= 0.033333335f;
+            if (t <= 0.0f) {
+                t = 0.0f;
+            }
+            if (t > 0.0f) {
+                actCount = 0;
+            }
+            if (t == 0.0f && count == 45) {
+                actCount = 0;
+                actProccess++;
+                GetOffsetPos(cp, pos, targetDirc, 1000.0f, 50.0f);
+                GetOffsetPos(vp, pos, targetDirc, 0.0f, 200.0f);
+                bossCam->SetFreeCamPosView(cp, vp);
+            }
+            m_rootTransparency = t;
+        }
+        break;
+    }
+    case 8:
+        if (count == 30) {
+            anm->SetAnm(ccsc, anmTbl[2], 0);
+        }
+        if (anmStatus) {
+        finish:
+            UnlockPlayer();
+            EntryCmndTarget();
+            if (bossCam) {
+                bossCam->SetMode(6, 0.0f, 0, 0);
+            }
+            ChangeNextPattern();
+        }
+        break;
+    }
+    if (m_rootTransparency > 0.0f) {
+        m_rootAnmStatus = m_anmRootL->AnimateForward();
+        SetFramePos(m_anmRootL, targetPos);
+        m_anmRootL->localtp = m_rootTransparency;
+        m_anmRootL->Draw();
+    }
+}
+#else
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_b", lit2101_6AB7A0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_b", lit2102_6AB7B0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_b", lit2103_6AB7C0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_b", lit2104_5EC8E0);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkRootDrain__10ccBoss08_bFv);
+#endif
 
 // Spaces the roots along the line to the target, each with a small random side offset.
 void ccBoss08_b::SetupRoot()
