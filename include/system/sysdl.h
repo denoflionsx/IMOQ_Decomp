@@ -60,6 +60,51 @@ public:
     void AddPacketBack(sceDmaTag*, sceDmaTag*);
 }; /* size 0x20 */
 
+#ifdef CC_SYSTEM_INLINE_API
+// A DMA tag pair whose second tag holds a function to call when the chain
+// reaches it.
+class ccDmaFuncTag {
+public:
+    /* 0x00 */ sceDmaTag dmaTag;
+    /* 0x10 */ sceDmaTag dmaTag2;
+}; /* size 0x20 */
+
+inline ccDrawPacketCtrl::~ccDrawPacketCtrl()
+{
+    ccDrawPacketTag* tag;
+    ccDrawPacketTag** root;
+
+    for (tag = useGrp->grpRoot; tag; tag = tag->next) {
+        tag->grpRootPtr = 0;
+    }
+    tag = drawGrp->grpRoot;
+    if (tag) {
+        root = &ccDrawPacket::delGrpTbl[ccDrawPacket::delGrpNum];
+        *root = tag;
+        for (; tag; tag = tag->next) {
+            tag->grpRootPtr = root;
+        }
+        ccDrawPacket::delGrpNum++;
+    }
+}
+
+// Inferred packet-group swap API; the name is ours.
+inline void FlipPacketGroups(ccDrawPacketCtrl* ctrl)
+{
+    ccDrawPacketTag* tag;
+
+    ctrl->drawGrp->dtag0 = 0;
+    ctrl->drawGrp->dtag1 = 0;
+    for (tag = ctrl->drawGrp->grpRoot; tag; tag = tag->next) {
+        tag->grpRootPtr = 0;
+    }
+    ctrl->drawGrp->grpRoot = 0;
+    ctrl->useGrp = ctrl->drawGrp;
+    ctrl->drawGrp = ctrl->drawGrp == &ctrl->grp[0] ? &ctrl->grp[1] : &ctrl->grp[0];
+}
+
+#endif
+
 // Included before optimization_level 4 so this body retains -O2.
 inline void ccDrawPacketCtrl::AddPacketBack(sceDmaTag* head, sceDmaTag* tail)
 {
