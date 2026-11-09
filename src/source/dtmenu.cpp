@@ -1326,7 +1326,6 @@ void ccDtMenu::ScreenMenu()
     }
 }
 // Shows the offset and draws a blinking frame of edge markers.
-// Retail loads some marker positions before the preceding scale stores.
 void ccDtMenu::ScreenMenuDisp()
 {
     ccMenuList* ml = &menuListDt[menu];
