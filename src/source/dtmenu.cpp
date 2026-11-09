@@ -4,6 +4,7 @@
 #include "source/dtmenu.h"
 #include "source/filelib.h"
 #include "source/menuwin.h"
+#include "source/message.h"
 #include "source/mother.h"
 #include "source/sndlib.h"
 #include "system/fade.h"
@@ -13,6 +14,7 @@
 #include "system/thread.h"
 
 extern ccFileList flContMenu;
+extern ccSprite* menuWin; // source/menuwin.cpp
 
 void fontOnFlip();
 void fontOffFlip();
@@ -46,7 +48,24 @@ void ccThDtMenuDeleteInstant(void* p)
     }
 }
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", __ct__8ccDtMenuFv);
-INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", __dt__8ccDtMenuFv);
+ccDtMenu::~ccDtMenu()
+{
+    int i;
+
+    delete ccMsg;
+    delete menuNoiz;
+    delete menuMask;
+    delete menuFade;
+    delete menuFont;
+    for (i = 0; i < 4; i++) {
+        delete settingKanji[i];
+    }
+    delete menuKanji;
+    delete menuWindowA;
+    delete menuWindow;
+    delete menuWin;
+    delete menuLayer;
+}
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", InitMenuList__8ccDtMenuFv);
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", Disp__8ccDtMenuFv);
 void ccDtMenu::ExceptionDisp()
@@ -143,7 +162,60 @@ void ccDtMenu::Select(int a, int flag)
         }
     }
 }
-INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", SelectXY__8ccDtMenuFiiiiiii);
+// Moves a 2D cursor; flag bit 0 clamps x and bit 1 clamps y instead of wrapping.
+void ccDtMenu::SelectXY(int xmin, int xmax, int ymin, int ymax, int flag, int dx, int dy)
+{
+    ccMenuList* ml = &menuListDt[menu];
+
+    if (ccSys->pad[0].repeat & 0x4000) {
+        ccSeOn(0x11);
+        ml->sy += dy;
+        if (ml->sy > ymax) {
+            if (flag & 2) {
+                ml->sy = ymax;
+            }
+            else {
+                ml->sy = ymin;
+            }
+        }
+    }
+    else if (ccSys->pad[0].repeat & 0x1000) {
+        ccSeOn(0x11);
+        ml->sy -= dy;
+        if (ml->sy < ymin) {
+            if (flag & 2) {
+                ml->sy = ymin;
+            }
+            else {
+                ml->sy = ymax;
+            }
+        }
+    }
+    if (ccSys->pad[0].repeat & 0x2000) {
+        ccSeOn(0x11);
+        ml->sx += dx;
+        if (ml->sx > xmax) {
+            if (flag & 1) {
+                ml->sx = xmax;
+            }
+            else {
+                ml->sx = xmin;
+            }
+        }
+    }
+    else if (ccSys->pad[0].repeat & 0x8000) {
+        ccSeOn(0x11);
+        ml->sx -= dx;
+        if (ml->sx < xmin) {
+            if (flag & 1) {
+                ml->sx = xmin;
+            }
+            else {
+                ml->sx = xmax;
+            }
+        }
+    }
+}
 INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit984);
 INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit985);
 INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit986);
