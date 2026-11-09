@@ -71,6 +71,11 @@ static inline void OpenBossMenu(ccMenuCtrl* m, int stream, int flag)
     m->firstTime = 1;
 }
 
+static inline short HPOf(ccChar* c)
+{
+    return c->HP;
+}
+
 static inline void SetZrotControl(ccBossCam* c, unsigned char f)
 {
     c->ZrotControlFlg = f;
@@ -514,7 +519,72 @@ void ccBossKyvia03::Think()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", SwitchActionPattern__13ccBossKyvia03Fv);
+// Picks the next attack from the pattern step and the disc stage; at the last stage the cycle
+// only advances past step 3 once HP is below 70% of the maximum.
+void ccBossKyvia03::SwitchActionPattern()
+{
+    SwitchDeadCheck();
+    if (SlaveCore->kAtkFlg == 2 && !SlaveCore->CoreState) {
+        switch (AtkPatMode) {
+        case 1:
+            switch (DiscLV) {
+            case 1:
+                ChangeAction(3, 0, 4);
+                break;
+            case 2:
+                ChangeAction(3, 0, 4);
+                break;
+            case 3:
+                ChangeAction(6, 0, 4);
+                ThunderType = 1;
+                break;
+            }
+            AtkPatMode++;
+            break;
+        case 2:
+            switch (DiscLV) {
+            case 1:
+                ChangeAction(3, 0, 4);
+                break;
+            case 2:
+                ChangeAction(6, 0, 4);
+                ThunderType = 1;
+                break;
+            case 3:
+                ChangeAction(4, 0, 4);
+                break;
+            }
+            AtkPatMode++;
+            break;
+        case 3:
+            switch (DiscLV) {
+            case 1:
+                ChangeAction(6, 0, 4);
+                ThunderType = 1;
+                break;
+            case 2:
+                ChangeAction(6, 0, 4);
+                ThunderType = 2;
+                break;
+            case 3:
+                ChangeAction(5, 0, 4);
+                break;
+            }
+            if (DiscLV == 3 && HPOf(SlaveCore) < 0.7 * MaxHP) {
+                AtkPatMode++;
+            }
+            else {
+                AtkPatMode = 1;
+            }
+            break;
+        case 4:
+            ChangeAction(20, 0, 4);
+            AtkPatMode = 2;
+            break;
+        }
+        SlaveCore->kAtkFlg = 0;
+    }
+}
 void ccBossKyvia03::SwitchDeadCheck()
 {
     if (SlaveCore->kAtkFlg == 2) {
