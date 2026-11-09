@@ -670,6 +670,7 @@ public:
     void StartAnm();
     void EndAnm();
     int CheckAnimate();
+    void SetTransparency(float t);
 }; /* size 0x110 */
 
 inline void ccModel::HitEnable(int type)
@@ -2596,12 +2597,12 @@ void ccStream::DecodeFrameSection()
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", DecodeFrameSection__8ccStreamFv);
 #endif
 
-#ifdef NON_MATCHING
 unsigned int ccStream::DecodeFrameChunk(unsigned int nowf, unsigned int decf, int over)
 {
-    unsigned short fchunk;
-    unsigned int dp;
     int oberCheckSave;
+    unsigned int dp;
+    unsigned short fchunk;
+
     oberCheckSave = overCheck;
     overCheck = over;
     if (readBuff) {
@@ -2649,22 +2650,21 @@ unsigned int ccStream::DecodeFrameChunk(unsigned int nowf, unsigned int decf, in
         case 0x608:
             DecodeF_OmniLight();
             break;
-        case 0x2201:
-            DecodeF_Pcm();
-            break;
         case 0x108:
             DecodeF_Note(nowf);
             break;
         case 0xFF01: {
-            unsigned int* tbl = frameOffsetTbl;
             nowf = DecodeF_Top();
-            if (tbl && nowf < frameMax) {
-                tbl[nowf] = dp;
+            if (frameOffsetTbl && nowf < frameMax) {
+                frameOffsetTbl[nowf] = dp;
             }
             break;
         }
         case 5:
             Decode_Frame();
+            break;
+        case 0x2201:
+            DecodeF_Pcm();
             break;
         default:
             ccHalt();
@@ -2677,9 +2677,6 @@ unsigned int ccStream::DecodeFrameChunk(unsigned int nowf, unsigned int decf, in
     }
     return nowf;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", DecodeFrameChunk__8ccStreamFUiUii);
-#endif
 
 void ccStream::Decode_Frame()
 {
@@ -2839,21 +2836,27 @@ inline void ccCoord::SetTransparency(float t)
     }
 }
 
-#ifdef NON_MATCHING
+inline void ccEffObj::SetTransparency(float t)
+{
+    ccCoord::SetTransparency(t);
+    eff.transparency = t;
+}
+
 void ccStream::DecodeF_Obj()
 {
-    ccEffObj* eff;
-    ccObj* obj;
-    ccCoord* coord;
-    CCSTRM_FSET_OBJ s[1];
     class S2 {
     public:
         sceVu0FVECTOR pos;
         sceVu0FVECTOR rot;
         sceVu0FVECTOR scale;
     } s2[1];
+    CCSTRM_FSET_OBJ s[1];
+    ccCoord* coord;
+    ccObj* obj;
+    ccEffObj* eff;
+
     readBuff->ReadStruct(s, sizeof(s));
-    coord = anmIndex ? (ccCoord*)anmIndex[s->myID].subst : 0;
+    coord = static_cast<ccCoord*>(SubstOf(this, s->myID));
     if (coord) {
         s2->pos[0] = s->tx;
         s2->pos[1] = s->ty;
@@ -2905,7 +2908,6 @@ void ccStream::DecodeF_Obj()
             sceVu0TransMatrix(eff->matrix, eff->matrix, s2->pos);
             eff->matCalcSW = 1;
             eff->SetTransparency(s->transparency);
-            eff->eff.transparency = s->transparency;
             eff->eff.rotate = s2->rot[2];
             eff->eff.scaleX = s2->scale[0];
             eff->eff.scaleY = s2->scale[1];
@@ -2916,9 +2918,6 @@ void ccStream::DecodeF_Obj()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", DecodeF_Obj__8ccStreamFv);
-#endif
 
 void ccStream::DecodeF_Camera()
 {
@@ -3587,7 +3586,6 @@ void ccAnm::SetAnmCtrlWork(ccAnmCtrlWork* wp, int time)
             sceVu0CopyMatrix(eff->matrix, s->m0);
             eff->matCalcSW = 1;
             eff->SetTransparency(s->tp);
-            eff->eff.transparency = s->tp;
             eff->eff.scaleX = s->m1[0][0];
             eff->eff.scaleY = s->m1[1][1];
             break;
@@ -4187,15 +4185,21 @@ int ccAnm::_AnimateFrame(unsigned int frame)
     return fn;
 }
 
-#ifdef NON_MATCHING
+// Inferred inline API; the name is ours.
+static inline ccView* ActiveViewOf()
+{
+    return ccLayer::active->view;
+}
+
 void ccAnm::Draw()
 {
-    unsigned int saveAmbient;
-    ccView* localView;
-    ccView* saveView;
     int i;
+    ccView* saveView;
+    ccView* localView;
+    unsigned int saveAmbient;
+
     if (cam) {
-        saveView = ccLayer::active->view;
+        saveView = ActiveViewOf();
         localView = (ccView*)ccMalloc(sizeof(ccView));
         *localView = *saveView;
         ccLayer::active->view = localView;
@@ -4227,9 +4231,6 @@ void ccAnm::Draw()
     }
     ccDrawEnv::active->localLightGrp = 0;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", Draw__5ccAnmFv);
-#endif
 
 void ccAnm::GetAmbient(float* amb)
 {
