@@ -214,7 +214,16 @@ void ccChar::EntryAffect(ccChar* ch, short t, short p0, short p1, short p2)
     }
 }
 
-#ifdef NON_MATCHING
+inline void SetShadowAlpha(ccDrawEnv* e, float a)
+{
+    e->shadowAlpha = ((int)(256.0f * a) + 1) >> 1;
+}
+
+inline void ResetShadowAlpha(ccDrawEnv* e, int a)
+{
+    e->shadowAlpha = a;
+}
+
 int ccChar::Draw()
 {
     int result;
@@ -226,7 +235,7 @@ int ccChar::Draw()
     sceVu0FVECTOR ambs;
     result = 0;
     worldman->SetActiveLayer(5);
-    if (condition.dead && condition.dead != 1) {
+    if (condition.dead != 0 && condition.dead != 1) {
         if (condition.dead == 4) {
             ccDrawEnv::active->SetFogBlend(60.0f, 0xC0C060);
         }
@@ -292,7 +301,7 @@ int ccChar::Draw()
     if (!transDist || checkCameraType() == 1) {
         near = 1;
     }
-    if (!game->area) {
+    if (game->area == 0) {
         rate = ccGetCameraTransparency(pos, base->width, base->height, 4000.0f, 400.0f, near);
     }
     else {
@@ -300,10 +309,10 @@ int ccChar::Draw()
     }
     transparency = setTransparency * rate;
     if (near) {
-        ccDrawEnv::active->shadowAlpha = ((int)(256.0f * setTransparency) + 1) >> 1;
+        SetShadowAlpha(ccDrawEnv::active, setTransparency);
     }
     else {
-        ccDrawEnv::active->shadowAlpha = ((int)(256.0f * transparency) + 1) >> 1;
+        SetShadowAlpha(ccDrawEnv::active, transparency);
     }
     anm->localtp = transparency;
     if (!(transparency < 0.05f) || near) {
@@ -324,14 +333,11 @@ int ccChar::Draw()
         }
         result = 1;
     }
-    ccDrawEnv::active->shadowAlpha = 128;
+    ResetShadowAlpha(ccDrawEnv::active, 0x80);
     ccDrawEnv::active->ResetFogBlend();
     worldman->SetActiveLayer(0);
     return result;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/common", Draw__6ccCharFv);
-#endif
 
 void ccChar::SetBaseParam(ccSpcParam* b)
 {
