@@ -665,6 +665,17 @@ temps of its body, so a per-call helper gives each call its own cursor. `ccDelet
 matches only with its three list walks in `ccUnlinkCmnd`; a single `cmndt` shared by the
 three walks coalesces with the later lists' CSE temps.
 
+An inline argument built only from variable reads, constants and arithmetic is substituted
+into the body; element 0 of a local array (`lc[0]`) counts as a variable read. Other
+arguments become parameter temps, assigned right to left before the body. A common
+subexpression's definition is chained into its first occurrence (`p = (@cse = e)`) unless
+two occurrences share one expression tree; then it moves to their common ancestor as a
+comma. Coalescing then runs in rounds over copies in program order. After `@cse` absorbs
+the chained copy's source in round 1, `p` interferes with it. A `p` that dies at the next
+call is coalesced into the argument register instead, which leaves an early `move a0` and a
+`move a1, a0`. A dead store of the expression placed earlier becomes the first occurrence
+and is removed after CSE (`interpolateCell`).
+
 Loading a constant through an otherwise eliminated local (`lp = 2.0f; lp = 10.0f *
 crisisRate * lp;`) evaluates it first and gives it its own register. Under `#pragma
 opt_lifetimes on`, the local's later webs keep their own colors (`actEscapeGold`).
