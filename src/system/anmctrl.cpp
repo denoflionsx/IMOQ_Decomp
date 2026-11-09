@@ -66,7 +66,54 @@ void ccAnmCtrlColor_Set(float* val, char*& work, unsigned int time, unsigned int
 #else
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ccAnmCtrlColor_Set__FPfRPcUiUi);
 #endif
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ccAnmCtrlColor_SetCtrl__FP14ccStreamReaderRPUcUiUi);
+// Color keys hold absolute values; the rest keys repeat the neighboring color.
+void* ccAnmCtrlColor_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, unsigned int flag, unsigned int frameMax)
+{
+    unsigned int i;
+    void* fix;
+    unsigned int time;
+    unsigned int tf;
+    ccAnmCtrlColorLiner* liner;
+    ccAnmCtrlColorLinerKey* key;
+    unsigned int num;
+    unsigned int val;
+
+    switch (flag & 7) {
+    case 1:
+        fix = dataPtr;
+        *((unsigned int*&)dataPtr)++ = readPtr->ReadU32();
+        return fix;
+    case 2: {
+        unsigned int keyNum;
+
+        num = readPtr->ReadU32();
+        time = readPtr->ReadU32() << 8;
+        val = readPtr->ReadU32();
+        tf = time ? 1 : 0;
+        keyNum = num + tf;
+        liner = (ccAnmCtrlColorLiner*)ccMalloc((keyNum + 1) * sizeof(ccAnmCtrlColorLinerKey) + sizeof(unsigned int));
+        key = liner->keyTbl;
+        liner->keyTbl[0].time = 0;
+        liner->keyTbl[0].val = val;
+        key++;
+        if (tf) {
+            key->time = time;
+            key->val = val;
+            key++;
+        }
+        for (i = 1; i < num; i++) {
+            time += key->time = (readPtr->ReadU32() << 8) - time;
+            key->val = val = readPtr->ReadU32();
+            key++;
+        }
+        liner->keyNum = keyNum + (time < frameMax << 8 ? 1 : 0);
+        key->time = (frameMax << 8) - time;
+        key->val = val;
+        return liner;
+    }
+    }
+    return 0;
+}
 unsigned int ccAnmCtrlFloat_GetSize(unsigned int flag)
 {
     switch (flag) {
@@ -246,7 +293,62 @@ void ccAnmCtrlFVec3_Set(float* vec, char*& work, unsigned int time, unsigned int
     }
 }
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ccAnmCtrlFVec3_Set__FPA4_fRPcUiUi);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ccAnmCtrlFVec3_SetCtrl__FP14ccStreamReaderRPUcUiUi);
+void* ccAnmCtrlFVec3_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, unsigned int flag, unsigned int frameMax)
+{
+    unsigned int i;
+    void* fix;
+    ccAnmCtrlFVec3Liner* liner;
+    unsigned int time;
+    unsigned int tf;
+    float x;
+    float y;
+    float z;
+    ccAnmCtrlFVec3LinerKey* key;
+
+    switch (flag & 7) {
+    case 1:
+        fix = dataPtr;
+        *((float*&)dataPtr)++ = readPtr->ReadFloat();
+        *((float*&)dataPtr)++ = readPtr->ReadFloat();
+        *((float*&)dataPtr)++ = readPtr->ReadFloat();
+        return fix;
+    case 2: {
+        unsigned int num = readPtr->ReadU32();
+        unsigned int keyNum;
+
+        time = readPtr->ReadU32() << 8;
+        x = readPtr->ReadFloat();
+        y = readPtr->ReadFloat();
+        z = readPtr->ReadFloat();
+        tf = time ? 1 : 0;
+        keyNum = num + tf;
+        liner = (ccAnmCtrlFVec3Liner*)ccMalloc((keyNum + 1) * sizeof(ccAnmCtrlFVec3LinerKey) + sizeof(unsigned int));
+        key = liner->keyTbl;
+        liner->keyTbl[0].time = 0;
+        liner->keyTbl[0].x = x;
+        liner->keyTbl[0].y = y;
+        liner->keyTbl[0].z = z;
+        key++;
+        if (tf) {
+            key->time = time;
+            key->x = key->y = key->z = 0.0f;
+            key++;
+        }
+        for (i = 1; i < num; i++) {
+            time += key->time = (readPtr->ReadU32() << 8) - time;
+            x += key->x = readPtr->ReadFloat() - x;
+            y += key->y = readPtr->ReadFloat() - y;
+            z += key->z = readPtr->ReadFloat() - z;
+            key++;
+        }
+        liner->keyNum = keyNum + (time < frameMax << 8 ? 1 : 0);
+        key->time = (frameMax << 8) - time;
+        key->x = key->y = key->z = 0.0f;
+        return liner;
+    }
+    }
+    return 0;
+}
 unsigned int ccAnmCtrlRot_GetSize(unsigned int flag)
 {
     switch (flag) {
