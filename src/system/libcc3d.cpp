@@ -2506,5 +2506,65 @@ void ccClump::Draw()
         }
     }
 }
+
+#ifdef NON_MATCHING
+static inline float ccAbs(float x)
+{
+    if (x < 0.0f) {
+        x = -x;
+    }
+    return x;
+}
+
+// Retail loads the pivot magnitude before the candidate.
+// General 4x4 inverse by Gauss-Jordan elimination with partial pivoting.
+void sceVu0InversMatrix2(sceVu0FMATRIX m0, sceVu0FMATRIX m2)
+{
+    float m1[4][4];
+    unsigned int r;
+    unsigned int c;
+    unsigned int cc;
+    unsigned int rowMax;
+    unsigned int row;
+    float tmp;
+
+    sceVu0CopyMatrix(m1, m2);
+    sceVu0UnitMatrix(m0);
+    for (c = 0; c < 4; c++) {
+        rowMax = c;
+        for (r = c + 1; r < 4; r++) {
+            if (ccAbs(m1[c][r]) > ccAbs(m1[c][rowMax])) {
+                rowMax = r;
+            }
+        }
+        if (m1[rowMax][c] == 0.0f) {
+            sceVu0UnitMatrix(m0);
+        }
+        for (cc = 0; cc < 4; cc++) {
+            tmp = m1[cc][c];
+            m1[cc][c] = m1[cc][rowMax];
+            m1[cc][rowMax] = tmp;
+            tmp = m0[cc][c];
+            m0[cc][c] = m0[cc][rowMax];
+            m0[cc][rowMax] = tmp;
+        }
+        tmp = 1.0f / m1[c][c];
+        for (cc = 0; cc < 4; cc++) {
+            m1[cc][c] *= tmp;
+            m0[cc][c] *= tmp;
+        }
+        for (row = 0; row < 4; row++) {
+            if (row != c) {
+                tmp = m1[c][row];
+                for (cc = 0; cc < 4; cc++) {
+                    m1[cc][row] -= tmp * m1[cc][c];
+                    m0[cc][row] -= tmp * m0[cc][c];
+                }
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", sceVu0InversMatrix2__FPA4_fPA4_f);
+#endif
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", DrawBoneType__7ccModelFP16ccDrawModelParam);
