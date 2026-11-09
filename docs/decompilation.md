@@ -1531,3 +1531,29 @@ the high-word trial-bit load with a much later increment and invented
 `D_00200001`; ignoring that false symbol keeps `0x00200000` and `1` as
 independent integer constants. The complete function links from C and
 has no separately owned data.
+
+
+`sdk/__ieee754_rem_pio2f.c` is an unlinked range-reduction draft from typed
+m2c and the
+[fdlibm float implementation](https://github.com/mirror/newlib-cygwin/blob/master/newlib/libm/math/ef_rem_pio2.c).
+It restores the one-step signed pi/2 cases, cancellation-driven second and
+third corrections, and three base-256 chunks passed to the kernel reducer.
+The modern reference's nonfinite-input guard is absent from retail and is
+not added. Exact hexadecimal floats retain all ten scalar constants. The
+Sun notice and float-conversion attribution remain.
+
+EE GCC 2.96 with `-fno-builtin` preserves the `fabsf` call. R4000 assembler
+scheduling reproduces the function except for one indexed-address macro:
+`lw` expands with `daddu`, while retail uses `addu`. R5900 scheduling changes
+that expansion but drops retail FPU-transfer delays. The standard ABI and
+assembler options do not remove the difference. The normal typed array
+access remains; no pointer-arithmetic substitute or generated instruction
+patch is introduced. YAML remains assembly and the draft earns no linked
+source credit.
+
+The reducer owns 198 base-256 digits of 2/pi, 32 cancellation keys, and ten
+floats: a 960-byte read-only prefix ending at `0x00349AE0`. Retail ELF
+section symbols identify the following `one` and `C1` through `C6` as the
+next cosine object's static constants, distinct from its later literal
+pool. They are not copied into this draft. All read-only data remains in
+its existing assembly layout.
