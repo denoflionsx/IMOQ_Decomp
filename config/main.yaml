@@ -252,7 +252,7 @@ segments:
   - {start: auto, type: o, name: src/system/libcc3d.cpp, section: .text.__ct__9ccBltDataFv, linker_section_order: .text}
   - {start: auto, type: o, name: src/system/libcc3d.cpp, section: .text.AddBltGrp__10ccTexChunkFP12ccChunkIndex, linker_section_order: .text}
   - [0x400e0, cpp, system/shadow]
-  - [0x437e0, asm, system/libccs]
+  - [0x437e0, cpp, system/libccs]
   - [0x49990, asm, system/libccs2]
   - [0x52ec0, cpp, system/libhit]
   - [0x55c60, cpp, system/ringbuff]
@@ -336,7 +336,7 @@ segments:
   - [0x1fb0f0, .data, sdk/__malloc_lock]
   - [0x1fb100, .data, system/libcc3d]
   - [0x1fb130, .data, system/shadow]
-  - [0x1fb180, data, system/libccs]
+  - [0x1fb180, .data, system/libccs]
   - [0x1fb190, data, system/libccs2]
   - [0x1fb290, .data, system/libhit]
   - [0x1fb2b0, .data, system/ungzip]
@@ -437,7 +437,7 @@ segments:
   - [0x24a8b8, .rodata, sdk/_Balloc]
   - [0x24a9e0, rodata, sdk/__sprint]
   - [0x24abf0, .rodata, system/libcc3d]
-  - [0x24ac50, rodata, system/libccs]
+  - [0x24ac50, .rodata, system/libccs]
   - [0x24ac70, rodata, system/libccs2]
   - [0x24aca0, .rodata, system/ungzip]
   - [0x24b10b, pad, pad_24B10B]
