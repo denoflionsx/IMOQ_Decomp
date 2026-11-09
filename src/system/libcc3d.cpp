@@ -1,9 +1,11 @@
 #define CCCOORD_ROT_XYZ
 #define CCCOORD_ROT_ZYX
 #define CCCOORD_TRANSPARENCY
+#define LIBCC3D_IMPL
 
 #include "include_asm.h"
 #include "libvu0.h"
+#include "system/syshelper.h"
 #include "system/libcc3d.h"
 #include "system/system.h"
 
@@ -189,20 +191,130 @@ INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccBbox_SetBox__FP6ccBboxP14c
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccCreateLight__FP12ccLightChunk);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccSetColor__FPfUif);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccSetBlendColor__FPfUiUif);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", __ct__7ccLightFsSc);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", __ct__7ccLightFP12ccLightChunkSc);
+ccLight::ccLight(short typ, signed char pri)
+{
+    chunk = 0;
+    type = typ;
+    priority = pri;
+    grpRoot = 0;
+}
+ccLight::ccLight(ccLightChunk* c, signed char pri)
+{
+    chunk = c;
+    type = c->type;
+    priority = pri;
+    grpRoot = 0;
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", __dt__7ccLightFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", AddNext__10ccLightGrpFP7ccLightP7ccLight);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", AddGrp__10ccLightGrpFP7ccLight);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", DelGrp__10ccLightGrpFP7ccLight);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Init__14ccDistantLightFP12ccLightChunk);
+// Links light after prev, or at the head when prev is null.
+void ccLightGrp::AddNext(ccLight* prev, ccLight* light)
+{
+    if (light->grpRoot) {
+        return;
+    }
+    light->grpRoot = this;
+    if (!prev) {
+        light->before = 0;
+        light->next = begin;
+        if (begin) {
+            begin->before = light;
+        }
+        begin = light;
+    }
+    else {
+        light->before = prev;
+        light->next = prev->next;
+        if (prev->next) {
+            prev->next->before = light;
+        }
+        prev->next = light;
+    }
+    if (!light->next) {
+        end = light;
+    }
+}
+// Inserts a light after every light of equal or higher priority.
+void ccLightGrp::AddGrp(ccLight* light)
+{
+    ccLight* prev;
+    ccLight* l;
+
+    if (light->grpRoot) {
+        return;
+    }
+    prev = 0;
+    for (l = begin; l; l = l->next) {
+        if (light->priority > l->priority) {
+            break;
+        }
+        prev = l;
+    }
+    AddNext(prev, light);
+}
+void ccLightGrp::DelGrp(ccLight* light)
+{
+    if (!light->grpRoot || light->grpRoot != this) {
+        return;
+    }
+    if (light->next) {
+        light->next->before = light->before;
+    }
+    else {
+        end = light->before;
+    }
+    if (light->before) {
+        light->before->next = light->next;
+    }
+    else {
+        begin = light->next;
+    }
+    light->grpRoot = 0;
+    light->before = 0;
+    light->next = 0;
+}
+void ccDistantLight::Init(ccLightChunk* c)
+{
+    sceVu0CopyVector(color, ccDefBlackColor);
+    intensity = 1.0f;
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", CheckRange__14ccDistantLightFP14ccLightSetInfoPf);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", GetDirc__14ccDistantLightFPf);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Init__13ccDirectLightFP12ccLightChunk);
+void ccDistantLight::GetDirc(float* d)
+{
+    CalcDirc();
+    sceVu0CopyVector(d, dirc);
+}
+void ccDirectLight::Init(ccLightChunk* c)
+{
+    sceVu0UnitMatrix(matrix);
+    sceVu0UnitMatrix(invertMatrix);
+    sceVu0CopyVector(color, ccDefBlackColor);
+    intensity = 1.0f;
+    farDownEnd = 0.0f;
+    farDownStart = 0.0f;
+    hotSpot = 1000.0f;
+    fallOff = 2000.0f;
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", CheckRange__13ccDirectLightFP14ccLightSetInfoPf);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Init__11ccSpotLightFP12ccLightChunk);
+void ccSpotLight::Init(ccLightChunk* c)
+{
+    sceVu0UnitMatrix(matrix);
+    sceVu0UnitMatrix(invertMatrix);
+    sceVu0CopyVector(color, ccDefBlackColor);
+    intensity = 1.0f;
+    farDownEnd = 0.0f;
+    farDownStart = 0.0f;
+    hotSpot = 1000.0f;
+    fallOff = 2000.0f;
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", CheckRange__11ccSpotLightFP14ccLightSetInfoPf);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Init__11ccOmniLightFP12ccLightChunk);
+void ccOmniLight::Init(ccLightChunk* c)
+{
+    type = 4;
+    sceVu0CopyVector(color, ccDefBlackColor);
+    intensity = 1.0f;
+    farDownEnd = 0.0f;
+    farDownStart = 0.0f;
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", CheckRange__11ccOmniLightFP14ccLightSetInfoPf);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Init__10ccMaterialFP15ccMaterialChunk);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Init__6ccMmatFP11ccMmatChunk);
