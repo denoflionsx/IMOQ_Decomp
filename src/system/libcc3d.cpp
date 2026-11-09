@@ -88,6 +88,11 @@ class ccPart : public ccCoord {
 public:
     /* 0x90 */ ccChunkIndex* index;
 
+    ccPart(ccPartChunk* chunk, ccCoordChunk* coord)
+    {
+        Init(chunk);
+        index = coord->index;
+    }
     void Init(ccPartChunk* chunk);
 }; /* size 0xa0 */
 
@@ -116,6 +121,7 @@ public:
     /* 0x104 */ unsigned char partFlag;
     /* 0x106 */ unsigned short pat;
 
+    ccEffObj(ccEffChunk* chunk, ccCoordChunk* coord);
     void Init(ccEffChunk* chunk);
     void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* chunk);
     void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
@@ -1592,7 +1598,99 @@ int ccEffObj::CheckAnimate()
 {
     return (pat == 0xFFFF) ? 0 : 1;
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Init__7ccClumpFP12ccClumpChunk);
+// Builds an object from its shared chunk, then applies the instance's coordinate chunk.
+inline ccObj::ccObj(ccCoordChunk* coord, ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum)
+{
+    Init(chunk, boneObjTbl, boneObjNum);
+    index = coord->index;
+    if (coord->succession & 1) {
+        flag |= 1;
+    }
+    if (coord->succession & 2) {
+        partFlag = 1;
+    }
+    else {
+        partFlag = 0;
+    }
+}
+
+inline ccEffObj::ccEffObj(ccEffChunk* chunk, ccCoordChunk* coord)
+    : eff(chunk, 1)
+{
+    ccstag = 0xE00;
+    pat = 0;
+    if (chunk->succession & 1) {
+        flag |= 1;
+    }
+    if (chunk->succession & 2) {
+        partFlag = 1;
+    }
+    else {
+        partFlag = 0;
+    }
+    index = coord->index;
+    if (coord->succession & 1) {
+        flag |= 1;
+    }
+    if (coord->succession & 2) {
+        partFlag = 1;
+    }
+    else {
+        partFlag = 0;
+    }
+}
+
+// Links each object to its parent from the clump chunk; root objects hang off the clump.
+inline void ccClump::SetParent()
+{
+    int i;
+
+    for (i = 0; i < objNum; i++) {
+        if (((ccClumpChunk*)index->chunk)->parentTbl[i] != -1) {
+            objTbl[i]->parent = objTbl[((ccClumpChunk*)index->chunk)->parentTbl[i]];
+        }
+        else {
+            objTbl[i]->parent = this;
+        }
+    }
+}
+
+void ccClump::Init(ccClumpChunk* chunk)
+{
+    ccChunkIndex* objIndex;
+    ccChunkIndex* baseIndex;
+    int i;
+
+    index = chunk->index;
+    ccstag = 0x900;
+    if (chunk) {
+        dupObj = 1;
+        objTbl = (ccCoord**)ccMalloc(chunk->objNum * sizeof(ccCoord*));
+        objNum = chunk->objNum;
+        for (i = 0; i < objNum; i++) {
+            objIndex = chunk->objIndexTbl[i];
+            if ((baseIndex = ccGetExternalIndex(objIndex)) != 0) {
+                switch (baseIndex->ccstag) {
+                case 0x100:
+                    objTbl[i] = new ccObj((ccCoordChunk*)objIndex->chunk, (ccObjChunk*)baseIndex->chunk, objTbl, objNum);
+                    break;
+                case 0xE00:
+                    objTbl[i] = new ccEffObj((ccEffChunk*)baseIndex->chunk, (ccCoordChunk*)objIndex->chunk);
+                    break;
+                case 0xD00:
+                    objTbl[i] = new ccPart((ccPartChunk*)baseIndex->chunk, (ccCoordChunk*)objIndex->chunk);
+                    break;
+                }
+            }
+        }
+        SetParent();
+    }
+    else {
+        objTbl = 0;
+        objNum = 0;
+        dupObj = 0;
+    }
+}
 ccClump::~ccClump()
 {
     int i;
