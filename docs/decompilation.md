@@ -1647,3 +1647,20 @@ the remaining bin/consolidation code matches. GCC 2.9 and the tested
 optimization toggles do not resolve this difference. The whole translation
 unit remains assembly-linked, so neither function earns linked source
 credit yet. Allocator state stays owned by `sdk/malloc_extend_top`.
+
+`sdk/__ieee754_atan2.c` restores double-precision quadrant reduction from
+typed m2c and Sun's
+[fdlibm implementation](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/e_atan2.c),
+with its notice preserved. The software-double interface retains NaN
+propagation through addition, signed-zero and infinity cases, exponent-gap
+shortcuts, and the high-word sign change. Unlike the EE single-precision
+variant, the double implementation tests both words and retains the
+standard special-value paths.
+
+EE GCC 2.96 with `-fno-builtin` and the 2.9 assembler reproduces the entire
+function and its 176-byte read-only section. Disabling builtins retains
+the explicit `fabs` call. Six file-local constants remain in retail order,
+followed by compiler-generated literal pools, including repeated values.
+ELF section symbols establish that the section starts at `tiny`, before
+the previous split boundary, and ends before `sdk/__ieee754_fmod`'s `one`.
+The YAML now follows those actual translation-unit boundaries.
