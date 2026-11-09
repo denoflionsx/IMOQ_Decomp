@@ -1826,3 +1826,30 @@ streams retain the newline-distance state across partial writes and flush
 when the newline is consumed. Write/flush failures preserve the remaining
 residual and set `__SERR`. The default EE GCC 2.96 profile reproduces the
 entire function exactly; it owns no separate data or read-only section.
+
+`sdk/sceMpegInit.c` reconstructs all thirty-five MPEG public-control,
+callback, arena-allocation, and picture-dispatch routines from typed m2c.
+The [SDK declarations](https://github.com/ethteck/kh1/blob/master/include/sdk/ee/libmpeg.h)
+confirm that callback registration returns the previous callback pointer;
+`libmpeg.h` now retains that interface. The
+[archive reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libmpeg/mpeg.c)
+corroborates the arena and decoder flow, although retail here stores state
+per decoder, clears the work area before alignment, and requires `0x10C0`
+bytes before the dynamic arena. The decoder layout includes the nine
+reference-image views and the complete IPU tag workspace.
+
+Picture dispatch preserves frame/field skipping, second-field retries,
+reference flushing, callback ordering, and termination when either a
+picture is output or end-of-stream is reached. Both display-offset getters
+return the X-offset array in retail. Initialization, successful creation,
+and reset leave their declared integer results unspecified; the draft
+does not invent success values. Arena alignment uses unsigned division,
+including its native division-by-zero trap, rather than assuming a
+power-of-two alignment.
+
+The GCC 2.9 frontend with the 2.96 assembler reproduces twenty-nine
+functions exactly. Creation, callback registration, arena allocation,
+picture selection, and frame/field decoding still differ in scheduling,
+register allocation, and branch layout. Text and the three strings/switch table
+remain assembly-linked. This whole-unit draft earns no linked source
+credit.
