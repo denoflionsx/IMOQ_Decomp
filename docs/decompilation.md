@@ -2770,10 +2770,9 @@ The skinned-model decoder constructs VIF/GIF packets in batches constrained by
 VU memory. Its `mc03b`/`mc03m` entry references still need a mapping to the VU
 program exports before that draft can link; they are not main-memory pointers.
 
-The shared declaration changes also expose the old literal-order dependencies in
-EnemyD's `moveED`, `moveEDD`, and `exclusive`. Their existing provisional bodies
-remain labeled `FAKEMATCH` and guarded, with retail fallbacks linked. No new
-compiler-arena adjustments were added to preserve those matches.
+EnemyD's `moveED`, `moveEDD`, and `exclusive` remain guarded for float argument
+scheduling. `exclusive` matches with both movement bodies compiled but differs
+with their assembly placeholders.
 
 ### Shared character parameters and damage
 
