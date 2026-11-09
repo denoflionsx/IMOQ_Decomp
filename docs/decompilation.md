@@ -766,6 +766,12 @@ constructor, both `SetFrame` calls follow the `IconScale = 1.0f` node's byte rat
 than their own `1.0f`. Unguarding that constructor also moved later functions to a
 new arena block, so recheck every matched function after it.
 
+The guarded `cameraShockAbsorber` draft chains its sentinel initialization.
+Unlike separate assignments, this preserves the retail register comparison
+against `t` without disabling copy propagation. A compound oscillator update
+also preserves the old short value's sign conversion. Register allocation and
+one repeated sign conversion remain unresolved; its fallback still links.
+
 A file-scope `static const float` is not interchangeable with its literal. In
 `cameraMain`, `0.25f * (970.0f - d)` evaluates the multiplier first, while
 `0.25f * (camResetDist - d)` evaluates the subtraction first, as retail does; both
