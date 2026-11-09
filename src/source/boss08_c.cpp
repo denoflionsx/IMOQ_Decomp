@@ -1,5 +1,6 @@
 #define CCCHAR_BOSS_PARAM
 #define CCCOORD_ROT_XYZ
+#define ENTRYAFTERIMAGE_T_CTOR
 
 #include "include_asm.h"
 #include "libvu0.h"
@@ -917,7 +918,34 @@ void ccBoss08_c::CalcLaserTurningPoints(ccChar** chTbl, int* ptNum)
         *chTbl++ = &eye[index];
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", __ct__11ccBoss08EyeFv);
+ccBoss08Eye::ccBoss08Eye()
+{
+    int i;
+
+    SetBaseParam(ccGetBossParam(9), &param);
+    actAnmTbl = boss08EyeAnmTbl;
+    OffExit();
+    OnDraw();
+    sceVu0CopyVector(bodyHit.pos, pos);
+    bodyHit.radius = base->width;
+    bodyHit.height = base->height;
+    bodyHit.type = base->type;
+    bodyHit.SetHitSW(bodyHitSW);
+    ccsc = ccStream::GetCCSAdrs("x81");
+    anm = new ccAnm;
+    ChangeAction(0, 0, 4);
+    ZERO_VECTOR(pos);
+    ccTransPosW2P(posP, pos);
+    ZERO_VECTOR(m_posB);
+    ZERO_VECTOR(m_posBP);
+    ZERO_VECTOR(m_moveVectorB);
+    m_moveSpdB = 0.0f;
+    m_moveDircB = 0.0f;
+    ZERO_VECTOR(m_rotDirc);
+    for (i = 0; i < 3; i++) {
+        m_rotDirc[i] = ccRandF(0.017453292f);
+    }
+}
 ccBoss08Eye::~ccBoss08Eye()
 {
     delete anm;
@@ -1058,7 +1086,31 @@ static int boss08KillerEyeActTbl[4] = { 2, 240, 17, -1 };
 static int boss08DownnerEyeActTbl[4] = { 2, 480, 17, -1 };
 static int boss08RipsEyeActTbl[4] = { 2, 960, 17, -1 };
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", __ct__17ccBoss08KillerEyeFv);
+ccBoss08KillerEye::ccBoss08KillerEye()
+{
+    SetBaseParam(ccGetBossParam(9), &param);
+    actAnmTbl = boss08KillerEyeAnmTbl;
+    OnExit();
+    CopyPosOf(pos, (ccChar*)plw.pw);
+    CopyDircOf(dirc, (ccChar*)plw.pw);
+    pos[1] -= 500.0f;
+    sceVu0CopyVector(bodyHit.pos, pos);
+    bodyHit.radius = base->width;
+    bodyHit.height = base->height;
+    bodyHit.type = base->type;
+    bodyHit.SetHitSW(bodyHitSW);
+    ccsc = ccStream::GetCCSAdrs("x81");
+    anm = new ccAnm;
+    anm->SetAnm(ccsc, actAnmTbl[0], 0);
+    InitAfterImage(anm, 64);
+    SetBlendTypeAfterImage(1);
+    {
+        ENTRYAFTERIMAGE_T& t = m_eai;
+
+        t.color = -1;
+    }
+    m_pauseFlag = 0;
+}
 ccBoss08KillerEye::~ccBoss08KillerEye()
 {
     if (anm) {
