@@ -4,7 +4,6 @@
 #define ENEMY_ACT_MOVE
 #define CCCHAR_ENEMY_PARAM
 #define CCSAVEDATA_ENEMY_KILL
-#include "include_asm.h"
 #include "source/calc.h"
 #include "source/ccSaveData.h"
 #include "source/camera.h"
@@ -65,6 +64,11 @@ int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* param, int fla
 ccEffect* effSkillStart(ccChar* tp, ccSkillParam* param, int item, int sw);
 void ccSkillRequest(ccChar* cp, ccChar* tp, int id);
 int ccSkillCostConsume(ccChar* cp, ccSkillParam* param);
+
+static inline void RecoverHitSpeed(ccEnemy* enemy, float target)
+{
+    ccSetDist(&enemy->hitSpd, target, 0.06f);
+}
 
 void ccEnemyInfluence(ccChar* ch)
 {
@@ -606,7 +610,6 @@ unsigned char ccEnemy::affectEnemy()
     return 0;
 }
 
-#ifdef NON_MATCHING
 // Moves along mdirc at speed, retrying with a narrower hit body and a turned
 // direction while the body collides, then steers away from the obstruction.
 void ccEnemy::moveEnemy()
@@ -681,7 +684,8 @@ void ccEnemy::moveEnemy()
         lf = bParam->height / 2.0f;
         ap[2] += lf;
         bp[2] += lf;
-        if (-1.0f != ccHitCheckLM2(ap, bp, 0x40000002)) {
+        lf = ccHitCheckLM2(ap, bp, 0x40000002);
+        if (-1.0f != lf) {
             *(u_long128*)mvec = 0;
         }
         else {
@@ -751,7 +755,7 @@ void ccEnemy::moveEnemy()
             }
         }
         else {
-            ccSetDist(&hitSpd, 1.0f, 0.06f);
+            RecoverHitSpeed(this, 1.0f);
         }
     }
     bodyHit.radius = bParam->width;
@@ -760,9 +764,6 @@ void ccEnemy::moveEnemy()
     sceVu0CopyVector(posP, lposP);
     sceVu0CopyVector(bodyHit.pos, pos);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemy", moveEnemy__7ccEnemyFv);
-#endif
 
 // Changes the animation when anmNum changes and sets its speed, in 1/256 frame units.
 void ccEnemy::animEnemy()

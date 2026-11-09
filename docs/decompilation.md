@@ -701,10 +701,10 @@ The graph colorer pushes simplifiable nodes in ascending virtual-register index 
 them in reverse, so within a pass a higher index gets the lower register. Indices rise
 from CSE and other optimizer temporaries, through inline-call results and declared locals
 (the first declared is highest), to plain code-generation temporaries. A coalesced group
-keeps its lowest member's index. Routing a value through a later-declared local
-(`moveEnemy`'s `za`/`zb`) or a one-line inline accessor (`selectTarget`'s `NextPc`,
-`ccSelectTarget`'s `InBattle`/`TypeOf`) moves it down that order. A demoted node can also
-leave the graph a pass earlier, which changes which saved register its neighbors get.
+keeps its lowest member's index. An inline accessor (`selectTarget`'s `NextPc`
+or `ccSelectTarget`'s `InBattle`/`TypeOf`) moves the value down that order.
+A demoted node can also leave the graph a pass earlier, changing which saved
+register its neighbors get.
 Spill candidates are chosen by cost over degree. Each reference is weighted by its
 statement's lexical loop depth, so a `do { ... } while (0);` around a few statements
 raises their nodes' costs without emitting code. In `ROOTTOWN03::DrawMap` this makes the
@@ -811,6 +811,12 @@ is pinned in `tools/setup.py`. Both it and retail contain
 `MW MIPS C Compiler (2.4.1.01)`, which identifies the backend, not the product version.
 Flags remain empirical. Retail library RTTI exists despite the game-class
 `-RTTI off` setting.
+
+`ccEnemy::moveEnemy` reuses `lf` for the line-collision result. Its inferred
+`RecoverHitSpeed` inline API owns the smoothing rate while the caller supplies
+the target. Defining it before the TU's functions preserves recovery-call
+argument order; its literals still depend on MWCC's arena state. The 21 retail
+local names, types, and locations agree.
 
 `-inline auto` expands a small, earlier-defined member such as
 `ccEnemy::checkCrisisRate` into its caller, but retail `checkEnemy` calls it with
