@@ -10,7 +10,9 @@
 #include "source/filelib.h"
 #include "source/gimmick.h"
 #include "source/hit.h"
+#include "source/message.h"
 #include "source/mother.h"
+#include "source/player.h"
 #include "source/roottown.h"
 #include "source/sndlib.h"
 #include "source/world_man.h"
@@ -117,6 +119,11 @@ public:
 typedef char check_size_ccPGuso[sizeof(ccPGuso) == 0x330 ? 1 : -1];
 
 static ccPGuso* pgPtr;
+
+static inline void SetPlayerPos(float* p)
+{
+    sceVu0CopyVector(plw.pw->pos, p);
+}
 
 static inline ccSaveData* SaveOf()
 {
@@ -572,7 +579,97 @@ void ccSetChibiGuso()
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", ccSetChibiGuso__Fv);
 #endif
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", dogAction__FP6ccChar_50F390);
+// Reacts to the chick's commands; action 8 (evolving) ignores them.
+static void dogAction(ccChar* p)
+{
+    ccPGuso* inu;
+
+    inu = (ccPGuso*)p;
+    switch (inu->affectType) {
+    case 15:
+        if (inu->actNum != 8) {
+            inu->actNum = 2;
+            inu->actProcess = 0;
+            if (inu->grow.level == 4) {
+                inu->msgNum = 7;
+            }
+            else if (inu->grow.size == 0) {
+                inu->msgNum = 2;
+            }
+            else {
+                inu->msgNum = inu->grow.foodNum;
+            }
+            inu->chatFlag = 0;
+            ccChat->CloseChat();
+        }
+        break;
+    case 14:
+        if (inu->actNum != 8) {
+            inu->actNum = 0;
+            inu->actProcess = 0;
+            inu->selFood = 0;
+            if (inu->grow.level == 4) {
+                inu->msgNum = 0;
+            }
+            inu->chatFlag = 0;
+        }
+        break;
+    case 0:
+        if (inu->actNum != 8) {
+            inu->actNum = 3;
+            inu->actProcess = 0;
+            ccChat->CloseChat();
+            inu->msgNum = 0;
+        }
+        break;
+    case 11:
+        if (!inu->camFlag) {
+            sceVu0CopyVector(inu->camPos, camPosDef[inu->discNum]);
+            sceVu0CopyVector(inu->camView, camViewDef[inu->discNum]);
+            changeCamera(3);
+            cameraSetPos(inu->camPos, camID);
+            cameraSetView(inu->camView, camID);
+            inu->camFlag = 1;
+            inu->actNum = 4;
+            sceVu0CopyVector(inu->pos, inuPos[inu->discNum]);
+            sceVu0CopyVector(inu->bodyHit.pos, inu->pos);
+            SetPlayerPos(playerPos[inu->discNum]);
+            {
+                float deg;
+                float d[4];
+
+                deg = ccGetDirc0(playerPos[inu->discNum], inuPos[inu->discNum]);
+                sceVu0CopyVector(d, plw.pw->dirc);
+                d[2] = deg;
+                sceVu0CopyVector(plw.pw->dirc, d);
+                deg = ccGetDirc0(inuPos[inu->discNum], playerPos[inu->discNum]);
+                sceVu0CopyVector(d, inu->dirc);
+                d[2] = deg;
+                sceVu0CopyVector(inu->dirc, d);
+            }
+        }
+        else {
+            changeCamera(1);
+            inu->camFlag = 0;
+            if (inu->evonum == 7 && inu->grow.level == 4) {
+                inu->deleteCmnd(1);
+            }
+        }
+        break;
+    case 19:
+        if (inu->actNum != 8) {
+            inu->actNum = 6;
+            inu->actProcess = 0;
+            inu->foodKind = inu->affectParam[0];
+            inu->foodNum = inu->affectParam[1];
+            inu->growthNum = 1;
+            inu->chatFlag = 0;
+            ccChat->CloseChat();
+            inu->chatcnt = 0;
+        }
+        break;
+    }
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2321_5EE6F0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2323_5EE700);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2325_5EE710);
