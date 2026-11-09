@@ -9,6 +9,8 @@
 
 #include "ieee_words.h"
 
+static const double huge = 0x1.7e43c8800759cp+996;
+
 extern const double D_00349D78;
 
 double floor(double x)
