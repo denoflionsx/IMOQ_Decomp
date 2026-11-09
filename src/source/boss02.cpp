@@ -746,11 +746,10 @@ void ccBoss02::Affect()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", Affect__8ccBoss02Fv);
 #endif
 
-#ifdef NON_MATCHING
 void ccBoss02::Think()
 {
     AFcou++;
-    if (AFtiming < AFcou) {
+    if (AFcou > AFtiming) {
         AFcou = 0;
     }
     DmgCheckCount();
@@ -765,7 +764,7 @@ void ccBoss02::Think()
             }
         }
         if (ccCheckTarget(targetChar)) {
-            if (ActionStartFlg != 0.0f) {
+            if (ActionStartFlg) {
                 if (condition.hold == 0 || ExSpinBackFlg || Escape) {
                     SwitchActionPattern(MoveFlg);
                     return;
@@ -806,7 +805,7 @@ void ccBoss02::Think()
             }
         }
         if (ccCheckTarget(targetChar)) {
-            if (ActionStartFlg != 0.0f) {
+            if (ActionStartFlg) {
                 if (condition.hold == 0 || ExSpinBackFlg || Escape) {
                     SwitchActionPattern(MoveFlg);
                     return;
@@ -827,14 +826,20 @@ void ccBoss02::Think()
             }
         }
         break;
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 13:
+    case 14:
+        break;
     default:
         ChangeAction(0, 0, 4);
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", Think__8ccBoss02Fv);
-#endif
 
 void ccBoss02::ResetData()
 {
