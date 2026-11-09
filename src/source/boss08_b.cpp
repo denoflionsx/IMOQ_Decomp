@@ -4,6 +4,7 @@
 #include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"
+#include "stdlib.h"
 #include "source/area.h"
 #include "source/boss.h"
 #include "source/bosscam.h"
@@ -11,6 +12,7 @@
 #include "source/effect.h"
 #include "source/world_man.h"
 #include "source/menu.h"
+#include "source/party.h"
 #include "source/player.h"
 #include "source/camera.h"
 #include "source/gamectrl.h"
@@ -77,6 +79,7 @@ extern ccBossEffManager* _g_bossEffManager;
 ccIBossEff* ccBossEffTransformCreate(float* pos);
 int ccBossEffStarDustFlashCreate(float* pos, float* tpos);
 ccIBossEff* ccGetBossEffAdrs(int id);
+void ccItemSkillCompel(ccChar* cp, ccChar* tp, int id, int anm);
 
 class ccBoss08Root : public ccBoss {
 public:
@@ -556,7 +559,65 @@ void ccBoss08_b::OnThinkEscape()
     dirc[2] = moveDirc;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkSybly__10ccBoss08_bFv);
+void ccBoss08_b::OnThinkSybly()
+{
+    sceVu0FVECTOR p;
+    sceVu0FVECTOR offset;
+    sceVu0FVECTOR d;
+    ccChar* ch;
+    int num;
+    int i;
+
+    switch (actProccess) {
+    case 0:
+        targetChar = SelectTarget(0, 999999.0f);
+        if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+            ExecPattern(2, -1, 0, 0);
+            return;
+        }
+        CalcTargetInfo();
+        EraseCmndTarget();
+        LockPlayer(1);
+        ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
+        m_stageEff = BeginStageEffect(0x64000000, 15, 15, 3000);
+        sceVu0CopyVector(p, targetChar->pos);
+        ZERO_VECTOR(d);
+        d[2] = centerDirc;
+        ZERO_VECTOR(offset);
+        offset[0] = 1500.0f;
+        offset[2] = 300.0f;
+        p[2] += 100.0f;
+        OnMagicCamera(p, d, offset, 3);
+        actProccess++;
+        break;
+    case 1:
+        if (actCount++ == 15) {
+            num = abs(ccRand()) % 3 + 1;
+            for (i = 0; i < num; i++) {
+                ch = ccPartyManager.memberChar[i];
+                if (ccCheckTarget(ch) && !ch->condition.dead) {
+                    ccItemSkillCompel(this, ch, 0x9D, 0);
+                }
+            }
+            actCount = 0;
+            actProccess++;
+        }
+        break;
+    case 2:
+        actCount++;
+        if (actCount == 45) {
+            EndStageEffect(m_stageEff, 0x64000000, 15);
+        }
+        else if (actCount == 60) {
+            ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
+            EntryCmndTarget();
+            UnlockPlayer();
+            changeCamera(2);
+            ChangeNextPattern();
+        }
+        break;
+    }
+}
 
 #ifdef NON_MATCHING
 // EntryFlash's float arguments load in a different order (float-node arena state).
