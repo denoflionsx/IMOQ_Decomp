@@ -2235,18 +2235,18 @@ void ccSkill::HealingSystem()
     }
 }
 
-#ifdef NON_MATCHING
 void ccSkill::RecoverySystem()
 {
-    int n;
-    int affect;
-    int charType;
-    ccCharParamElement* baTime;
-    ccCharParamElement* baTemp;
     ccCondition* cp;
+    ccCharParamElement* baTemp;
+    ccCharParamElement* baTime;
+    int charType;
+    int affect;
+    int n;
     affect = 0;
     if (ccCheckTarget(target) && (!target->condition.dead || ID == 180)) {
         if (count == 0 && ccCheckConditionSkillSuccess(target, ID)) {
+            cp = &target->condition;
             charType = target->base->type;
             if (charType & 0x60) {
                 baTemp = &((ccEnemyParam*)target->personality)->temp;
@@ -2263,12 +2263,11 @@ void ccSkill::RecoverySystem()
             else {
                 ccHalt();
             }
-            cp = &target->condition;
             switch (ID) {
             case 0xB2:
                 if (cp->poison != 0) {
                     cp->poison = 0;
-                    affect = 1;
+                    affect += 1;
                 }
                 if (cp->paralysis != 0) {
                     cp->paralysis = 0;
@@ -2332,7 +2331,7 @@ void ccSkill::RecoverySystem()
             case 0xB3:
                 if (cp->charm != 0) {
                     cp->charm = 0;
-                    affect = 1;
+                    affect += 1;
                 }
                 if (cp->confusion != 0) {
                     cp->confusion = 0;
@@ -2367,7 +2366,7 @@ void ccSkill::RecoverySystem()
                 }
                 break;
             case 0xB4:
-                if (!(checkPartyAnnihilation())) {
+                if (checkPartyAnnihilation() == 0) {
                     target->HP = target->maxHP;
                     target->SP = 0;
                     effResurrect(target);
@@ -2376,11 +2375,11 @@ void ccSkill::RecoverySystem()
                 break;
             }
             if (creator && (creator->base->type & 5) && type == 0) {
-                n = creator->SP - ccGetSkillParam(ID)->cost;
+                n = SPOf(creator) - ccGetSkillParam(ID)->cost;
                 if (n < 0) {
                     n = 0;
                 }
-                creator->SP = n;
+                SetSP(creator, n);
             }
         }
         if (creator && (type == 0 || type == 2) && (creator->base->type & 5)) {
@@ -2395,9 +2394,6 @@ void ccSkill::RecoverySystem()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", RecoverySystem__7ccSkillFv);
-#endif
 
 #ifdef NON_MATCHING
 void ccSkill::TornadoSystem()
