@@ -31,6 +31,7 @@ extern char* dialogDefault;
 extern char* clearFlagStr[];
 extern char* ctrlMenuStr;
 extern char* ctrlMenuHelp[];
+extern char* resetMenuInfo[];
 
 void ccThControllerMenu(ccTscb* tscb);
 
@@ -864,7 +865,128 @@ void ccDtMenu::SoundMenu()
     }
 }
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", SoundMenuDisp__8ccDtMenuFv);
-INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", ResetMenu__8ccDtMenuFv);
+// Two confirmations; the second requests a return to the title.
+void ccDtMenu::ResetMenu()
+{
+    ccMenuList* ml = &menuListDt[menu];
+    int key;
+    char* str;
+    char* m1;
+
+    switch (proccess) {
+    case 0:
+        str = dialogDefault;
+        menuKanji->Extract(str);
+        ml->select = 1;
+        waitCount = 0;
+        str = resetMenuInfo[0];
+        ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
+        proccess++;
+        break;
+    case 1:
+        Select(0, 0);
+        if (ccSys->pad[0].push & saveData->assignPADcancel) {
+            if (GameStatus(game) != 1) {
+                ccSeOn(0x13);
+            }
+            else {
+                ccSeOn(7);
+            }
+            key = saveData->assignPADcancel;
+        }
+        else if (ccSys->pad[0].push & saveData->assignPADok) {
+            if (GameStatus(game) != 1) {
+                ccSeOn(0x12);
+            }
+            else {
+                ccSeOn(4);
+            }
+            key = saveData->assignPADok;
+        }
+        else {
+            key = 0;
+        }
+        if (key == saveData->assignPADok) {
+            ccMsg->Close();
+            if (ml->select == 1) {
+                menuNext = menuListDt[menu].prev;
+                menuStatus = 3;
+                proccess = 0;
+                waitCount = 0;
+                menuWindow->InitCursol(1);
+            }
+            else {
+                menuStatus = 3;
+                proccess++;
+            }
+        }
+        else if (key == saveData->assignPADcancel) {
+            ccMsg->Close();
+            menuNext = menuListDt[menu].prev;
+            menuStatus = 3;
+            proccess = 0;
+            waitCount = 0;
+            menuWindow->InitCursol(1);
+        }
+        break;
+    case 2:
+        if (menuStatus == 0) {
+            menuStatus = 1;
+            m1 = ccKanjiStrSeparate(resetMenuInfo[1], 1);
+            ccMsg->OpenInfo(ccKanjiStrSeparate(resetMenuInfo[1], 0), m1, 0, 0, -1, -1);
+            ml->select = 1;
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 3:
+        Select(0, 0);
+        if (ccSys->pad[0].push & saveData->assignPADcancel) {
+            if (GameStatus(game) != 1) {
+                ccSeOn(0x13);
+            }
+            else {
+                ccSeOn(7);
+            }
+            key = saveData->assignPADcancel;
+        }
+        else if (ccSys->pad[0].push & saveData->assignPADok) {
+            if (GameStatus(game) != 1) {
+                ccSeOn(0x12);
+            }
+            else {
+                ccSeOn(4);
+            }
+            key = saveData->assignPADok;
+        }
+        else {
+            key = 0;
+        }
+        if (key == saveData->assignPADok) {
+            ccMsg->Close();
+            if (ml->select == 1) {
+                menuNext = menuListDt[menu].prev;
+                menuStatus = 3;
+                proccess = 0;
+                waitCount = 0;
+                menuWindow->InitCursol(1);
+            }
+            else {
+                game->ChangeRequest(1, 7);
+                proccess++;
+            }
+        }
+        else if (key == saveData->assignPADcancel) {
+            ccMsg->Close();
+            menuNext = menuListDt[menu].prev;
+            menuStatus = 3;
+            proccess = 0;
+            waitCount = 0;
+            menuWindow->InitCursol(1);
+        }
+        break;
+    }
+}
 // Closing: dims the screen, waits for the caller to finish, then fades back in.
 void ccDtMenu::FadeMenu()
 {
