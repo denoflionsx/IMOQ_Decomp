@@ -176,7 +176,16 @@ void ccSetMainVol(int vol)
     }
 }
 
-#ifdef NON_MATCHING
+static inline int BgmVolOf(ccSound* s)
+{
+    return s->bgmVol;
+}
+
+static inline int SeVolOf(ccSound* s)
+{
+    return s->seVol;
+}
+
 void ccSetBgmVol(int vol)
 {
     int volume = vol;
@@ -186,16 +195,12 @@ void ccSetBgmVol(int vol)
     if (vol > 256) {
         volume = 256;
     }
-    if (vol != ccSnd->bgmVol) {
+    if (vol != BgmVolOf(ccSnd)) {
         ccSnd->bgmVol = volume;
         ccSnd->changeBgmVol = 1;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccSetBgmVol__Fi);
-#endif
 
-#ifdef NON_MATCHING
 void ccSetSeVol(int vol)
 {
     int volume = vol;
@@ -205,14 +210,11 @@ void ccSetSeVol(int vol)
     if (vol > 256) {
         volume = 256;
     }
-    if (vol != ccSnd->seVol) {
+    if (vol != SeVolOf(ccSnd)) {
         ccSnd->seVol = volume;
         ccSnd->changeSeVol = 1;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccSetSeVol__Fi);
-#endif
 
 void ccSetInputVol(int vol)
 {
@@ -649,7 +651,6 @@ void ccSeOffLoop(int code, int id)
     ccSnd->loopID[id] = -1;
 }
 
-#ifdef NON_MATCHING
 void ccSeOnPCStep(ccChar* pc)
 {
     char note;
@@ -664,7 +665,8 @@ void ccSeOnPCStep(ccChar* pc)
     name = pc->base->id;
     code = seHitAttr(hitAttr);
     if (code == 202) {
-        ccSeOn3DNote(code, pos, 67);
+        note = 67;
+        ccSeOn3DNote(code, pos, note);
         return;
     }
     switch (name) {
@@ -674,9 +676,9 @@ void ccSeOnPCStep(ccChar* pc)
     case 1:
         note = 62;
         break;
-    case 3:
-    case 8:
     case 2:
+    case 8:
+    case 3:
         note = 58;
         break;
     case 6:
@@ -694,11 +696,7 @@ void ccSeOnPCStep(ccChar* pc)
     }
     ccSeOn3DNote(code, pos, note);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccSeOnPCStep__FP6ccChar);
-#endif
 
-#ifdef NON_MATCHING
 static int seHitAttr(int hitAttr)
 {
     int code;
@@ -723,9 +721,9 @@ static int seHitAttr(int hitAttr)
         return 0x19;
     case 0x60B0D0:
         return 0x1A;
-    case 0x5030:
-    case 0x6040:
     case 0x4080:
+    case 0x6040:
+    case 0x5030:
         return 0x18;
     case 0x3060:
         return 0x18;
@@ -749,11 +747,7 @@ static int seHitAttr(int hitAttr)
         return 0xCA;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", seHitAttr__Fi);
-#endif
 
-#ifdef NON_MATCHING
 void ccSeSetParamSPC(unsigned int param, ccChar* ch)
 {
     sceVu0FVECTOR pos;
@@ -761,23 +755,22 @@ void ccSeSetParamSPC(unsigned int param, ccChar* ch)
     ccCharBaseParam* bp = ch->base;
     sceVu0CopyVector(pos, ch->pos);
     setbl = spcSeTbl[bp->id];
-    if (setbl && setbl[param].code >= 0) {
-        if (param == 0) {
-            ccSeOnPCStep(ch);
-        }
-        else if (setbl[param].note) {
-            ccSeOn3DNote(setbl[param].code, pos, setbl[param].note);
-        }
-        else {
-            ccSeOn3D(setbl[param].code, pos);
+    if (setbl) {
+        setbl += param;
+        if (setbl->code >= 0) {
+            if (param == 0) {
+                ccSeOnPCStep(ch);
+            }
+            else if (setbl->note) {
+                ccSeOn3DNote(setbl->code, pos, setbl->note);
+            }
+            else {
+                ccSeOn3D(setbl->code, pos);
+            }
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccSeSetParamSPC__FUiP6ccChar);
-#endif
 
-#ifdef NON_MATCHING
 void ccSeSetParamPC(unsigned int param, ccChar* ch, int ccstype)
 {
     char note;
@@ -790,7 +783,8 @@ void ccSeSetParamPC(unsigned int param, ccChar* ch, int ccstype)
         sceVu0CopyVector(pos, ch->pos);
         code = seHitAttr(hitAttr);
         if (code == 202) {
-            ccSeOn3DNote(code, pos, 67);
+            note = 67;
+            ccSeOn3DNote(code, pos, note);
             return;
         }
         switch (ccstype) {
@@ -810,11 +804,7 @@ void ccSeSetParamPC(unsigned int param, ccChar* ch, int ccstype)
         ccSeOn3DNote(code, pos, note);
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccSeSetParamPC__FUiP6ccChari);
-#endif
 
-#ifdef NON_MATCHING
 void ccSeSetParamEnemy(unsigned int param, ccChar* ch, int category)
 {
     sceVu0FVECTOR pos;
@@ -822,18 +812,18 @@ void ccSeSetParamEnemy(unsigned int param, ccChar* ch, int category)
     ccCharBaseParam* bp = ch->base;
     sceVu0CopyVector(pos, ch->pos);
     setbl = enemySeTbl[category];
-    if (setbl && setbl[param].code >= 0) {
-        if (setbl[param].note) {
-            ccSeOn3DNote(setbl[param].code, pos, setbl[param].note);
-        }
-        else {
-            ccSeOn3D(setbl[param].code, pos);
+    if (setbl) {
+        setbl += param;
+        if (setbl->code >= 0) {
+            if (setbl->note) {
+                ccSeOn3DNote(setbl->code, pos, setbl->note);
+            }
+            else {
+                ccSeOn3D(setbl->code, pos);
+            }
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccSeSetParamEnemy__FUiP6ccChari);
-#endif
 
 #ifdef NON_MATCHING
 void ccSeSetParamInu(unsigned int param, ccChar* ch)
@@ -1537,7 +1527,6 @@ INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2835);
 INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2836);
 INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2837);
 
-#ifdef NON_MATCHING
 int ccWordsPlay(int code, ccChar* cp)
 {
     ccCharBaseParam* bp;
@@ -1554,14 +1543,11 @@ int ccWordsPlay(int code, ccChar* cp)
     ccSnd->selWordsBuf[ccSnd->skillVoiceNum].charType = bp->id;
     ccSnd->selWordsBuf[ccSnd->skillVoiceNum].skillID = code;
     ccSnd->skillVoiceNum++;
-    if (ccSnd->skillVoiceNum >= 4) {
+    if (ccSnd->skillVoiceNum > 3) {
         ccSnd->skillVoiceNum = 3;
     }
     return 0;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccWordsPlay__FiP6ccChar);
-#endif
 
 #ifdef NON_MATCHING
 void skillVoicePlay()
@@ -1864,7 +1850,6 @@ void ccEvVoiceRequest(int evNum, int mesNum)
 INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccEvVoiceRequest__Fii);
 #endif
 
-#ifdef NON_MATCHING
 void ccMesVoicePlay()
 {
     int i;
@@ -1872,13 +1857,10 @@ void ccMesVoicePlay()
     for (i = 0; i < 2; i++) {
         if (ccSnd->voiceCmdBuf[i] == -1) {
             ccSnd->voiceCmdBuf[i] = 0x80E0;
-            return;
+            break;
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccMesVoicePlay__Fv);
-#endif
 
 #ifdef NON_MATCHING
 void evVoicePlay()
@@ -1917,7 +1899,6 @@ void evVoicePlay()
 INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", evVoicePlay__Fv);
 #endif
 
-#ifdef NON_MATCHING
 void ccEvVoiceStop()
 {
     int i;
@@ -1925,13 +1906,10 @@ void ccEvVoiceStop()
     for (i = 0; i < 2; i++) {
         if (ccSnd->voiceCmdBuf[i] == -1) {
             ccSnd->voiceCmdBuf[i] = 0x120;
-            return;
+            break;
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccEvVoiceStop__Fv);
-#endif
 
 #ifdef NON_MATCHING
 void ccVoiceRequest(int id, int mesNum)
@@ -2183,7 +2161,6 @@ void ccVoiceRequest(int id, int mesNum)
 INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccVoiceRequest__Fii);
 #endif
 
-#ifdef NON_MATCHING
 int ccCheckVoiceGrp(int grp)
 {
     switch (grp) {
@@ -2223,9 +2200,6 @@ int ccCheckVoiceGrp(int grp)
         return -1;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccCheckVoiceGrp__Fi);
-#endif
 
 #ifdef NON_MATCHING
 void ccVoicePgFood(int id)
