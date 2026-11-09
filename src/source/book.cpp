@@ -492,9 +492,23 @@ void BOOK::CheckItemGet02()
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", PadControl02__4BOOKFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", CheckItemGet03__4BOOKFv);
+void BOOK::CheckItemGet03()
+{
+    if (!isSubWinOpen && wait == 1) {
+        GetBookItem(Book30Item, checkValue[0], type, 1);
+        GetBookItem(Book32Item, checkValue[2], type, 2);
+        GetBookItem(Book31Item, checkValue[1], type, 0);
+        GetBookItem(Book33Item, checkValue[3], type, 3);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", PadControl03__4BOOKFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", CheckItemGet04__4BOOKFv);
+void BOOK::CheckItemGet04()
+{
+    if (!isSubWinOpen && wait == 1) {
+        GetBookItem(Book40Item, checkValue[0], type, 0);
+        GetBookItem(Book41Item, checkValue[1], type, 1);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", PadControl04__4BOOKFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", PadControl05__4BOOKFv);
 void BOOK::CheckItemGet05()
@@ -503,10 +517,35 @@ void BOOK::CheckItemGet05()
         GetBookItem(Book50Item, checkValue[0], type, 0);
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", CheckItemGet06__4BOOKFv);
+void BOOK::CheckItemGet06()
+{
+    if (wait == 1) {
+        GetBookItem(Book60Item, checkValue[0], type, 0);
+        GetBookItem(Book61Item, checkValue[1], type, 1);
+        GetBookItem(Book62Item, checkValue[2], type, 2);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", PadControl06__4BOOKFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", CheckItemGet07__4BOOKFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", CheckItemGet08__4BOOKFv);
+void BOOK::CheckItemGet07()
+{
+    if (wait == 1) {
+        GetBookItem(Book70Item, checkValue[0], type, 0);
+        GetBookItem(Book71Item, checkValue[1], type, 1);
+        GetBookItem(Book72Item, checkValue[2], type, 2);
+    }
+}
+void BOOK::CheckItemGet08()
+{
+    if (wait == 1 && isSubWinOpen) {
+        if (isSubWinOpen == 1) {
+            GetBookItem(Book80Item, checkValue[0], type, 0);
+        }
+        else {
+            GetBookItem(Book81Item, checkValue[0], type, 1);
+            GetBookItem(Book82Item, checkValue[1], type, 2);
+        }
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", PadControl07__4BOOKFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", PadControl08__4BOOKFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Disp02__4BOOKFv);
