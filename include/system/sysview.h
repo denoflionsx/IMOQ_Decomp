@@ -23,6 +23,11 @@ public:
         Init(0);
     }
     void Init(ccCamChunk* chunk);
+#ifdef LIBCC3D_IMPL
+    // Provisional header boundary: extra declarations change MWCC literal ordering.
+    void SetMatrix_PosRotXYZDebug(float* pos, float* rot, float (*debugMat)[4]);
+    void SetMatrix_PosRotXYZ(float* pos, float* rot);
+#endif
     void SetMatrix_PosTarget(float* pos, float* target);
 }; /* size 0x50 */
 typedef char check_size_ccCam[sizeof(ccCam) == 0x50 ? 1 : -1];
