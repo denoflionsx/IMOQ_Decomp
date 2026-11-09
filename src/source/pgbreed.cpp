@@ -4,6 +4,7 @@
 #include "stdlib.h"
 #include "source/calc.h"
 #include "source/camera.h"
+#include "source/ccSaveData.h"
 #include "source/effect.h"
 #include "source/entctrl.h"
 #include "source/filelib.h"
@@ -19,19 +20,6 @@
 #include "system/syshelper.h"
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
-
-class GROWTH_PARAM {
-public:
-    /* 0x00 */ signed short level;
-    /* 0x02 */ signed short size;
-    /* 0x04 */ signed short smell;
-    /* 0x06 */ signed short crooked;
-    /* 0x08 */ signed short cruel;
-    /* 0x0A */ signed short iq;
-    /* 0x0C */ signed short pure;
-    /* 0x0E */ signed short type[3];
-    /* 0x14 */ int foodNum;
-}; /* size 0x18 */
 
 class FOOD_PARAM {
 public:
@@ -126,6 +114,16 @@ public:
 typedef char check_size_ccPGuso[sizeof(ccPGuso) == 0x330 ? 1 : -1];
 
 static ccPGuso* pgPtr;
+
+static inline ccSaveData* SaveOf()
+{
+    return saveData;
+}
+
+static inline GROWTH_PARAM* GrowthOf(int townNum)
+{
+    return &SaveOf()->growth[townNum];
+}
 
 inline ccDummyPosChunk* GetMarker(char* name)
 {
@@ -441,7 +439,92 @@ static void setDog(int id)
     }
     g_entCtrl->entryObject(&ep);
 }
+#ifdef NON_MATCHING
+// The town number and save pointer swap registers.
+// Spawns this town's young pigs, and the adult unless a raised one has gone missing.
+void ccSetChibiGuso()
+{
+    int i;
+    GROWTH_PARAM* gp;
+
+    if (game->area) {
+        return;
+    }
+    gp = GrowthOf(game->town);
+    if (game->town <= 0) {
+        return;
+    }
+    for (i = 0; i < 3; i++) {
+        if (gp->type[i]) {
+            switch (i) {
+            case 0:
+                setDog(0x91);
+                break;
+            case 1:
+                switch (game->town) {
+                case 1:
+                    setDog(0x92);
+                    break;
+                case 2:
+                    setDog(0x94);
+                    break;
+                case 3:
+                    setDog(0x96);
+                    break;
+                case 4:
+                    setDog(0x98);
+                    break;
+                }
+                break;
+            case 2:
+                switch (game->town) {
+                case 1:
+                    setDog(0x93);
+                    break;
+                case 2:
+                    setDog(0x95);
+                    break;
+                case 3:
+                    setDog(0x97);
+                    break;
+                case 4:
+                    setDog(0x99);
+                    break;
+                }
+                break;
+            }
+        }
+    }
+    if (gp->level == 4) {
+        if (gp->type[0] && gp->type[1] && gp->type[2]) {
+            return;
+        }
+        gp->level = 0;
+        gp->size = 0;
+        gp->smell = 0;
+        gp->crooked = 0;
+        gp->cruel = 0;
+        gp->iq = 0;
+        gp->pure = 0;
+    }
+    switch (gp->level) {
+    case 0:
+        setDog(0x9A);
+        break;
+    case 1:
+        setDog(0x9B);
+        break;
+    case 2:
+        setDog(0x9C);
+        break;
+    case 3:
+        setDog(0x9D);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", ccSetChibiGuso__Fv);
+#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", dogAction__FP6ccChar_50F390);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2321_5EE6F0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2323_5EE700);
@@ -607,7 +690,96 @@ void ccPGuso::moveCam()
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", moveCam__7ccPGusoFv);
 #endif
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", ccPgAdultCheck__Fii);
+// Returns which pig (0-2) the town's raised adult came from, or a negative value.
+int ccPgAdultCheck(int townNum, int pgType)
+{
+    int result;
+    GROWTH_PARAM* gp;
+
+    result = -1;
+    if (townNum == 0) {
+        return result;
+    }
+    if (pgType > 2) {
+        return result;
+    }
+    gp = &SaveOf()->growth[townNum];
+    switch (townNum) {
+    case 1:
+        if (gp->type[pgType]) {
+            switch (pgType) {
+            case 0:
+                result = 0x91;
+                break;
+            case 1:
+                result = 0x92;
+                break;
+            case 2:
+                result = 0x93;
+                break;
+            }
+        }
+        else {
+            return result;
+        }
+        break;
+    case 2:
+        if (gp->type[pgType]) {
+            switch (pgType) {
+            case 0:
+                result = 0x91;
+                break;
+            case 1:
+                result = 0x94;
+                break;
+            case 2:
+                result = 0x95;
+                break;
+            }
+        }
+        else {
+            return result;
+        }
+        break;
+    case 3:
+        if (gp->type[pgType]) {
+            switch (pgType) {
+            case 0:
+                result = 0x91;
+                break;
+            case 1:
+                result = 0x96;
+                break;
+            case 2:
+                result = 0x97;
+                break;
+            }
+        }
+        else {
+            return result;
+        }
+        break;
+    case 4:
+        if (gp->type[pgType]) {
+            switch (pgType) {
+            case 0:
+                result = 0x91;
+                break;
+            case 1:
+                result = 0x98;
+                break;
+            case 2:
+                result = 0x99;
+                break;
+            }
+        }
+        else {
+            return result;
+        }
+        break;
+    }
+    return result - 0x91;
+}
 void ccPGuso::testDisp()
 {
 }
