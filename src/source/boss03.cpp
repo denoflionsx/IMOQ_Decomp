@@ -66,6 +66,7 @@ ccSkillParam* ccGetBossSkillParam(int skillID);
 int ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* sp);
 int ccSeOn3DLoop(int code, float* pos);
 void ccBossEffWaveShockCreate(float* pos, float* dirc, float scale);
+void ccBossEffNeedleCreate(float* pos, float rot, float spd, float scale, int life, short num, short w, short h);
 class ccDamUprStr;
 ccDamUprStr* ccEntryFlyFontNum(int col, int num, float* pos, float sx, float sy, int dy);
 void ccSeOffLoop(int code, int id);
@@ -822,7 +823,58 @@ void ccBoss03::OnThinkDataDrainAtk()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkNeedle__8ccBoss03Fv);
+void ccBoss03::OnThinkNeedle()
+{
+    sceVu0FVECTOR p;
+    sceVu0FVECTOR v;
+    sceVu0FMATRIX m;
+    sceVu0FVECTOR np[3];
+    sceVu0FVECTOR tpos;
+
+    sceVu0UnitMatrix(m);
+    p[0] = 0.0f;
+    p[1] = -465.0f;
+    p[2] = 200.0f;
+    p[3] = 1.0f;
+    sceVu0TransMatrix(m, m, p);
+    sceVu0RotMatrixZ(m, m, dirc[2]);
+    sceVu0TransMatrix(m, m, posP);
+    ZERO_VECTOR(v);
+    sceVu0ApplyMatrix(v, m, v);
+    ccTransPosP2W(p, v);
+    switch (actProccess) {
+    case 0:
+        if (ccCheckTarget(targetChar) == 0) {
+            targetChar = SelectTarget(0, 999999.0f);
+            if (!targetChar) {
+                ChangeAction(0, 3, 0);
+                break;
+            }
+        }
+        actProccess++;
+        break;
+    case 1:
+        if (actCount++ > 20) {
+            sceVu0CopyVector(tpos, targetPos);
+            sceVu0CopyVector(np[0], tpos);
+            ZERO_VECTOR(np[2]);
+            ZERO_VECTOR(np[1]);
+            np[1][0] = 500.0f;
+            ccBossEffNeedleCreate(p, 0.0f, 50.0f, 0.3f, 0x80, 3, 15, 15);
+            actProccess++;
+            actCount = 0;
+        }
+        break;
+    case 2:
+        if (actCount++ == 2) {
+            ccBossSkillDamage(this, p, 11);
+        }
+        if (actCount >= 35) {
+            ChangeAction(0, 3, 4);
+        }
+        break;
+    }
+}
 void ccBoss03::OnThinkDie()
 {
     switch (actProccess) {
@@ -964,7 +1016,48 @@ void ccBoss03::OnThinkDash()
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkEscape__8ccBoss03Fv);
+#ifdef NON_MATCHING
+// Float argument setup for EntryFlash and SpdDown is scheduled differently.
+void ccBoss03::OnThinkWave()
+{
+    int aws;
+
+    switch (actProccess) {
+    case 0:
+        if (actCount++ == 0) {
+            ccSeOn3D(0xDF, pos);
+        }
+        else if (actCount == 30) {
+            ccSeOn3D(0xE0, pos);
+        }
+        if (actCount == 35) {
+            m_anmw->SetAnm(ccscEff, "ANM_xx11wave", 0);
+            actCount = 0;
+            actProccess++;
+            scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            ccBossEffWaveShockCreate(pos, dirc, 1.0f);
+        }
+        break;
+    case 1:
+        if (actCount++ == 25) {
+            ccBossSkillDamage(this, pos, 12);
+        }
+        m_anmw->frameSpd = 0x200;
+        aws = m_anmw->AnimateForward();
+        m_anmw->SetMatrix_PosRotZYX(pos, dirc);
+        worldman->SetActiveLayer(3);
+        m_anmw->Draw();
+        worldman->SetActiveLayer(5);
+        if (anmStatus && aws) {
+            ChangeAction(0, 3, 4);
+        }
+        break;
+    }
+    SpdDown(0.0f, 5.0f);
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkWave__8ccBoss03Fv);
+#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkLeafDrop__8ccBoss03Fv);
 void ccBoss03::OnThinkLeafCountDown()
 {
