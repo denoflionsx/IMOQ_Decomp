@@ -492,6 +492,8 @@ static char* Boss03AnmTbl[32] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, "ANM_ex31atc2", "ANM_ex31grow", 0, 0, 0, 0, 0,
 };
 
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit1538_5EBBA0);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit2301_5EBBB0);
 static void ccThBoss03Delete(void* bs)
 {
     delete (ccBoss03*)bs;
@@ -1011,6 +1013,7 @@ void ccBoss03::Slave()
         }
     }
 }
+#ifdef NON_MATCHING
 int ccBoss03::ExecPatternIndex(int* tbl, int _index)
 {
     int index;
@@ -1022,11 +1025,6 @@ int ccBoss03::ExecPatternIndex(int* tbl, int _index)
     pattern = tbl[index++];
     if (pattern == -1) {
         _index = index = 1;
-        // FAKEMATCH: dead statements shift float-node arena garbage for the argument order.
-        (void)0;
-        {
-            int dummy;
-        }
         pattern = tbl[0];
     }
     patNum = pattern;
@@ -1086,6 +1084,9 @@ int ccBoss03::ExecPatternIndex(int* tbl, int _index)
     }
     return index;
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", ExecPatternIndex__8ccBoss03FPii);
+#endif
 void ccBoss03::ChangeAction(short n, short forbid, int af)
 {
     int chg;
@@ -1514,6 +1515,7 @@ void ccBoss03::OnThinkChase()
         break;
     }
 }
+#ifdef NON_MATCHING
 void ccBoss03::OnThinkEpitaphWave()
 {
     int aws;
@@ -1533,14 +1535,6 @@ void ccBoss03::OnThinkEpitaphWave()
         }
         if (actCount >= 35) {
             if (actCount == 36) {
-                // FAKEMATCH: dead statements shift float-node arena garbage for the argument order.
-                (void)0;
-                if (0) {
-                }
-                if (0) {
-                }
-                if (0) {
-                }
                 ccBossEffWaveShockCreate(pos, dirc, 1.0f);
                 scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
             }
@@ -1556,6 +1550,9 @@ void ccBoss03::OnThinkEpitaphWave()
     }
     SpdDown(0.0f, 5.0f);
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkEpitaphWave__8ccBoss03Fv);
+#endif
 void ccBoss03::OnThinkDataDrainAtk()
 {
     int pn;
@@ -1665,7 +1662,6 @@ void ccBoss03::OnThinkDie()
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkDie__8ccBoss03Fv);
 #endif
-
 void ccBoss03::OnThinkReturn()
 {
     SpdUp(10.0f, 10.0f);
@@ -1827,6 +1823,7 @@ void ccBoss03::OnThinkEscape()
     }
     dirc[2] = moveDirc;
 }
+#ifdef NON_MATCHING
 void ccBoss03::OnThinkWave()
 {
     int aws;
@@ -1843,17 +1840,6 @@ void ccBoss03::OnThinkWave()
             m_anmw->SetAnm(ccscEff, "ANM_xx11wave", 0);
             actCount = 0;
             actProccess++;
-            // FAKEMATCH: dead statements shift float-node arena garbage for the argument order.
-            if (0) {
-            }
-            if (0) {
-            }
-            if (0) {
-            }
-            if (0) {
-            }
-            if (0) {
-            }
             scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
             ccBossEffWaveShockCreate(pos, dirc, 1.0f);
         }
@@ -1875,11 +1861,12 @@ void ccBoss03::OnThinkWave()
     }
     SpdDown(0.0f, 5.0f);
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkWave__8ccBoss03Fv);
+#endif
+#ifdef NON_MATCHING
 void ccBoss03::OnThinkLeafDrop()
 {
-    // FAKEMATCH: dead statements shift float-node arena garbage for the argument order.
-    if (0) {
-    }
     SpdUp(10.0f, 10.0f);
     m_bDropping = 1;
     ccSetDirc(&dirc[2], moveDirc, 0x100);
@@ -1933,6 +1920,9 @@ void ccBoss03::OnThinkLeafDrop()
         }
     }
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkLeafDrop__8ccBoss03Fv);
+#endif
 void ccBoss03::OnThinkLeafCountDown()
 {
     if (m_actCnt++ >= 0) {
@@ -2219,6 +2209,7 @@ void ccBoss03::OnThinkFall()
     }
     }
 }
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit2059_6AB070);
 static char* Boss03SlaveAnmTbl[24] = {
     "ANM_ex31atc0", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "ANM_ex31atc0", 0, 0, 0, 0,
 };
