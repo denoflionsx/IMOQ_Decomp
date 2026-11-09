@@ -1978,3 +1978,29 @@ The default EE GCC 2.96 profile reproduces the complete `0x57C` function
 and 256-byte lookup table. Both the new quotient unit and the existing
 remainder unit retain exact compiler-only comparisons after sharing the
 header. Both text and tables link from C.
+
+`sdk/_Balloc.c` restores all seventeen multiple-precision conversion
+helpers from typed m2c and David M. Gay's
+[newlib 1.9 implementation](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/stdlib/mprec.c).
+The AT&T notice is retained in the source/header and
+[`licenses/AT&T-dtoa.txt`](../licenses/AT&T-dtoa.txt).
+`newlib_mprec.h` restores the 24-byte `_Bigint`, the reentrant freelist
+and cached powers-of-five interfaces, and the original packed-word,
+union-word, and copy macros. Limbs and carry/borrow temporaries are
+explicitly 32-bit, independently of EE's 64-bit `long`.
+
+The default EE GCC 2.96 frontend with the 2.9 assembler reproduces all
+seventeen instruction streams. The older assembler retains the shift
+scheduling in `_ulp` and `_ratio`. The raw power-of-five comparison has
+only the name difference for `p05[i - 1]`'s negative table addend; the
+source retains the indexed array access and the function-local table.
+The subtraction helper preserves signed halfword borrow propagation,
+and the double helpers reconstruct both union words before returning.
+
+The private three-integer table and three global power-of-ten tables
+own 296 read-only bytes. Exact hexadecimal doubles preserve every retail
+encoding. ELF section symbols put the start at `p05.0`, `0x0034A8B8`;
+the preceding zero belongs to the locale object's alignment gap. The
+YAML now follows that boundary. There is no separately owned writable
+state: freelists and cached powers remain in `_reent`. Text and the
+constant tables link from C.
