@@ -1560,15 +1560,14 @@ void ccBoss02::Pattern11(int dist)
     SpdUp(250.0f, 5.0f);
 }
 
-#ifdef NON_MATCHING
 void ccBoss02::SkillAttack()
 {
-    float Z;
-    sceVu0FVECTOR tempView;
-    sceVu0FVECTOR tempPos;
-    ccParticleGenerator* gp;
     int Skilltype;
-    if (!ccCheckTarget(targetChar)) {
+    ccParticleGenerator* gp;
+    sceVu0FVECTOR tempPos;
+    sceVu0FVECTOR tempView;
+    float Z;
+    if (ccCheckTarget(targetChar) == 0) {
         UnlockPlayer();
         ResetData();
         EntryCmndTarget();
@@ -1583,11 +1582,10 @@ void ccBoss02::SkillAttack()
         EntryCmndTarget();
         return;
     }
-    switch (cou) {
-    case 60:
+    if (cou == 60) {
         ccItemSkillRequest(this, targetChar, SkillID, 0);
-        return;
-    case 30:
+    }
+    else if (cou == 30) {
         ClearVector(ZoomVec);
         ZoomVec[2] += 250.0f;
         sceVu0AddVector(ZoomVec, ZoomVec, targetPos);
@@ -1600,8 +1598,8 @@ void ccBoss02::SkillAttack()
         ccSeOn3D(225, targetPos);
         ccSeOn3D(225, targetPos);
         ccSeOn3D(235, targetPos);
-        return;
-    case 1:
+    }
+    else if (cou == 1) {
         LockPlayer(0);
         ClearVector(ZoomVec);
         ClearVector(ZoomView);
@@ -1631,15 +1629,11 @@ void ccBoss02::SkillAttack()
             SkillID = GetRndSkill_INIS(Skilltype);
             return;
         }
-        break;
-    default:
+    }
+    else {
         bossCam->Xrot = 0.01f + bossCam->Xrot;
-        return;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", SkillAttack__8ccBoss02Fv);
-#endif
 
 void ccBoss02::DataDrainAtk()
 {
@@ -1975,15 +1969,20 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", EnemyAttack__8ccBoss02Fv);
 #endif
 
 #ifdef NON_MATCHING
+static inline void FullScreenFlash(int time, int color)
+{
+    scFadeDef->EntryFlash(time, color, 0.0f, 0.0f, 512.0f, 384.0f);
+}
+
 void ccBoss02::AllAttack()
 {
-    int aws;
-    ccParticleGenerator* gp;
-    int ID;
-    sceVu0FVECTOR Spoint;
-    sceVu0FVECTOR Tsca;
-    sceVu0FVECTOR Trot;
     ccEffSamonRing* Sub1;
+    sceVu0FVECTOR Trot;
+    sceVu0FVECTOR Tsca;
+    sceVu0FVECTOR Spoint;
+    int ID;
+    ccParticleGenerator* gp;
+    int aws;
     switch (flg) {
     case 1:
         if (pos[2] <= -4.0f) {
@@ -1999,7 +1998,6 @@ void ccBoss02::AllAttack()
         }
         if (temphi) {
             moveVector[2] = -100.0f;
-            return;
         }
         return;
     case 2: {
@@ -2019,15 +2017,15 @@ void ccBoss02::AllAttack()
             bossCam->QuakeCam(QuakeVector);
         }
         if (actCount == 3) {
-            scFadeDef->EntryFlash(30, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            FullScreenFlash(30, 0x80FFFFFF);
             ccBossEffWaveShockCreate(pos, dirc, 1.0f);
             EnyFlg = 0;
         }
         if (actCount == 30) {
             ClearVector(Trot);
             ClearVector(Tsca);
-            Tsca[3] = Tsca[2] = Tsca[1] = Tsca[0] = 1.0f;
-            Spoint[3] = Spoint[2] = Spoint[1] = Spoint[0] = 0.5f;
+            Tsca[0] = Tsca[1] = Tsca[2] = Tsca[3] = 1.0f;
+            Spoint[0] = Spoint[1] = Spoint[2] = Spoint[3] = 0.5f;
             ID = ccBossEffSamonRingCreate(pos, Trot, Tsca, 192);
             Sub1 = (ccEffSamonRing*)ccGetBossEffAdrs(ID);
             Sub1->BurstTransparency(0.02f);
