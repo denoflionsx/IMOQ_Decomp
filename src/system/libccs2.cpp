@@ -816,6 +816,11 @@ void ccSetHitData(HIT_POLYGON* hit, float (*vt)[4], int, unsigned int attlibute)
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", ccSetHitData__FP11HIT_POLYGONPA4_fiUi);
 #endif
 
+static inline ccChunkIndex* ChunkIndexOf(ccStream* stream, unsigned int id)
+{
+    return &stream->chunkIndex[id];
+}
+
 void ccStream::DecodeHeaderSection()
 {
     int i;
@@ -1002,48 +1007,41 @@ void ccStream::Decode_Setup()
 {
 }
 
-#ifdef NON_MATCHING
 void ccStream::Decode_FBPage()
 {
-    int i;
-    CCSTRM_FB_PAGE_INFO s1[1];
     CCSTRM_FB_PAGE s0[1];
+    CCSTRM_FB_PAGE_INFO s1[1];
+    int i;
+
     readBuff->ReadStruct(s0, sizeof(s0));
-    chunkIndex[s0->myID].ccstag = 0x1200;
+    ChunkIndexOf(this, s0->myID)->ccstag = 0x1200;
     for (i = 0; i < s0->infoNum; i++) {
         readBuff->ReadStruct(s1, sizeof(s1));
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", Decode_FBPage__8ccStreamFv);
-#endif
 
-#ifdef NON_MATCHING
 void ccStream::Decode_FBRect()
 {
     CCSTRM_FB_RECT s0[1];
-    readBuff->ReadStruct(s0, sizeof(s0));
-    chunkIndex[s0->myID].ccstag = 0x1100;
-}
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", Decode_FBRect__8ccStreamFv);
-#endif
 
-#ifdef NON_MATCHING
+    readBuff->ReadStruct(s0, sizeof(s0));
+    ChunkIndexOf(this, s0->myID)->ccstag = 0x1100;
+}
+
 void ccStream::Decode_BltGrp()
 {
-    int i;
     CCSTRM_BLT_GRP s0[1];
+    int i;
+    ccChunkIndex* index;
+
     readBuff->ReadStruct(s0, sizeof(s0));
-    chunkIndex[s0->myID].ccstag = 0x1000;
-    chunkIndex[s0->myID].chunk = 0;
+    index = ChunkIndexOf(this, s0->myID);
+    index->ccstag = 0x1000;
+    index->chunk = 0;
     for (i = 0; i < s0->texNum; i++) {
         readBuff->ReadU32();
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", Decode_BltGrp__8ccStreamFv);
-#endif
 
 void ccStream::Decode_Bbox()
 {
@@ -1615,19 +1613,18 @@ void ccStream::Decode_Model()
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", Decode_Model__8ccStreamFv);
 #endif
 
-#ifdef NON_MATCHING
 void ccStream::Decode_Anime()
 {
-    unsigned int* data;
-    unsigned int frameMax;
-    unsigned int size;
     ccAnmChunk* chunk;
+    unsigned int size;
+    unsigned int frameMax;
+    unsigned int* data;
     ccChunkIndex* index;
+
     index = &chunkIndex[readBuff->ReadU32()];
     frameMax = readBuff->ReadU32();
     size = readBuff->ReadU32();
     chunk = (ccAnmChunk*)ccMalloc(sizeof(ccAnmChunk) + size * 4);
-    data = (unsigned int*)(chunk + 1);
     index->ccstag = 0x700;
     index->chunk = chunk;
     index->subst = 0;
@@ -1640,14 +1637,11 @@ void ccStream::Decode_Anime()
     chunk->flag = 0;
     chunk->frameMax = frameMax;
     chunk->size = size;
-    chunk->data = data;
+    chunk->data = data = (unsigned int*)(chunk + 1);
     chunk->stream = this;
     chunk->ambient = 0x80000000;
     MakeAnimeIndex(chunk);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", Decode_Anime__8ccStreamFv);
-#endif
 
 #ifdef NON_MATCHING
 void ccStream::Decode_Clump()
@@ -2229,12 +2223,12 @@ void ccStream::Decode_Camera()
     index->chunk = chunk;
 }
 
-#ifdef NON_MATCHING
 void ccStream::Decode_Light()
 {
-    ccChunkIndex* index;
     short type;
     ccLightChunk* chunk;
+    ccChunkIndex* index;
+
     index = &chunkIndex[readBuff->ReadU32()];
     type = readBuff->ReadS16();
     readBuff->ReadPadding(4);
@@ -2246,9 +2240,6 @@ void ccStream::Decode_Light()
     index->chunk = chunk;
     index->ccstag = 0x600;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", Decode_Light__8ccStreamFv);
-#endif
 
 void ccStream::Decode_DummyPos()
 {
@@ -3014,7 +3005,6 @@ void ccStream::DecodeF_Camera()
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", DecodeF_Camera__8ccStreamFv);
 #endif
 
-#ifdef NON_MATCHING
 void ccStream::DecodeF_Ambient()
 {
     struct S {
@@ -3023,17 +3013,15 @@ void ccStream::DecodeF_Ambient()
         unsigned int rgb;
     };
     S s[1];
+
     s->rgb = readBuff->ReadU32();
     s->ivec[0] = s->rgb & 0xFF;
     s->ivec[1] = (s->rgb >> 8) & 0xFF;
-    s->ivec[3] = 0;
     s->ivec[2] = (s->rgb >> 16) & 0xFF;
+    s->ivec[3] = 0;
     sceVu0ITOF0Vector(s->fvec, s->ivec);
     sceVu0MulVector(ambient, s->fvec, col255to1Vector);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", DecodeF_Ambient__8ccStreamFv);
-#endif
 
 void ccStream::DecodeF_DistantLight()
 {

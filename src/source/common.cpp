@@ -170,10 +170,9 @@ ccChar::~ccChar()
     }
 }
 
-#ifdef NON_MATCHING
 void ccChar::EntryAffect(ccChar* ch, short t, short p0, short p1, short p2)
 {
-    if (ccCheckTarget(this) && (!(base->type & 0xE0) || affectType != 13)) {
+    if (ccCheckTarget(this) != 0 && (!(base->type & 0xE0) || affectType != 13)) {
         if (t == 5) {
             condition.hold = 1;
             return;
@@ -214,9 +213,6 @@ void ccChar::EntryAffect(ccChar* ch, short t, short p0, short p1, short p2)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/common", EntryAffect__6ccCharFP6ccCharssss);
-#endif
 
 #ifdef NON_MATCHING
 int ccChar::Draw()
@@ -485,10 +481,10 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/common", CalcReal__6ccCharFi);
 #ifdef NON_MATCHING
 void ccChar::ConditionTimeCount()
 {
-    ccCharParamElement* time;
-    ccCharParamElement* temp;
-    int t;
     int sv;
+    int t;
+    ccCharParamElement* temp;
+    ccCharParamElement* time;
     t = base->type;
     if (t & 7) {
         ccSpcParam* b = (ccSpcParam*)personality;
@@ -509,8 +505,7 @@ void ccChar::ConditionTimeCount()
         return;
     }
     if (time->battleAbility.pAtk > 0) {
-        time->battleAbility.pAtk--;
-        if (!time->battleAbility.pAtk) {
+        if (!--time->battleAbility.pAtk) {
             temp->battleAbility.pAtk = 0;
         }
     }
@@ -519,8 +514,7 @@ void ccChar::ConditionTimeCount()
         temp->battleAbility.pAtk = 0;
     }
     if (time->battleAbility.pDef > 0) {
-        time->battleAbility.pDef--;
-        if (!time->battleAbility.pDef) {
+        if (!--time->battleAbility.pDef) {
             temp->battleAbility.pDef = 0;
         }
     }
@@ -529,8 +523,7 @@ void ccChar::ConditionTimeCount()
         temp->battleAbility.pDef = 0;
     }
     if (time->battleAbility.pHit > 0) {
-        time->battleAbility.pHit--;
-        if (!time->battleAbility.pHit) {
+        if (!--time->battleAbility.pHit) {
             temp->battleAbility.pHit = 0;
         }
     }
@@ -539,8 +532,7 @@ void ccChar::ConditionTimeCount()
         temp->battleAbility.pHit = 0;
     }
     if (time->battleAbility.mAtk > 0) {
-        time->battleAbility.mAtk--;
-        if (!time->battleAbility.mAtk) {
+        if (!--time->battleAbility.mAtk) {
             temp->battleAbility.mAtk = 0;
         }
     }
@@ -549,8 +541,7 @@ void ccChar::ConditionTimeCount()
         temp->battleAbility.mAtk = 0;
     }
     if (time->battleAbility.mDef > 0) {
-        time->battleAbility.mDef--;
-        if (!time->battleAbility.mDef) {
+        if (!--time->battleAbility.mDef) {
             temp->battleAbility.mDef = 0;
         }
     }
@@ -559,8 +550,7 @@ void ccChar::ConditionTimeCount()
         temp->battleAbility.mDef = 0;
     }
     if (time->battleAbility.mHit > 0) {
-        time->battleAbility.mHit--;
-        if (!time->battleAbility.mHit) {
+        if (!--time->battleAbility.mHit) {
             temp->battleAbility.mHit = 0;
         }
     }
@@ -569,8 +559,7 @@ void ccChar::ConditionTimeCount()
         temp->battleAbility.mHit = 0;
     }
     if (time->attribute.soil > 0) {
-        time->attribute.soil--;
-        if (!time->attribute.soil) {
+        if (!--time->attribute.soil) {
             temp->attribute.soil = 0;
         }
     }
@@ -579,8 +568,7 @@ void ccChar::ConditionTimeCount()
         temp->attribute.soil = 0;
     }
     if (time->attribute.water > 0) {
-        time->attribute.water--;
-        if (!time->attribute.water) {
+        if (!--time->attribute.water) {
             temp->attribute.water = 0;
         }
     }
@@ -589,8 +577,7 @@ void ccChar::ConditionTimeCount()
         temp->attribute.water = 0;
     }
     if (time->attribute.fire > 0) {
-        time->attribute.fire--;
-        if (!time->attribute.fire) {
+        if (!--time->attribute.fire) {
             temp->attribute.fire = 0;
         }
     }
@@ -599,8 +586,7 @@ void ccChar::ConditionTimeCount()
         temp->attribute.fire = 0;
     }
     if (time->attribute.wind > 0) {
-        time->attribute.wind--;
-        if (!time->attribute.wind) {
+        if (!--time->attribute.wind) {
             temp->attribute.wind = 0;
         }
     }
@@ -609,8 +595,7 @@ void ccChar::ConditionTimeCount()
         temp->attribute.wind = 0;
     }
     if (time->attribute.thunder > 0) {
-        time->attribute.thunder--;
-        if (!time->attribute.thunder) {
+        if (!--time->attribute.thunder) {
             temp->attribute.thunder = 0;
         }
     }
@@ -619,8 +604,7 @@ void ccChar::ConditionTimeCount()
         temp->attribute.thunder = 0;
     }
     if (time->attribute.dark > 0) {
-        time->attribute.dark--;
-        if (!time->attribute.dark) {
+        if (!--time->attribute.dark) {
             temp->attribute.dark = 0;
         }
     }
@@ -767,12 +751,11 @@ void ccChar::ConditionTimeCount()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/common", ConditionTimeCount__6ccCharFv);
 #endif
 
-#ifdef NON_MATCHING
 void ccChar::ConditionBattleEffect()
 {
-    ccEquipmentParam* eqp;
-    ccEquipment* eq;
     int t;
+    ccEquipment* eq;
+    ccEquipmentParam* eqp;
     condition.drainHP = 0;
     condition.drainSP = 0;
     condition.critical = 0;
@@ -781,9 +764,12 @@ void ccChar::ConditionBattleEffect()
     t = base->type;
     if (t & 7) {
         eq = &((ccSpcParam*)personality)->equipment;
-        ccSetBeffToCondition(&condition, &ccGetEquipHeadParam(eq->head)->beff);
-        ccSetBeffToCondition(&condition, &ccGetEquipBodyParam(eq->body)->beff);
-        ccSetBeffToCondition(&condition, &ccGetEquipArmParam(eq->arm)->beff);
+        eqp = ccGetEquipHeadParam(eq->head);
+        ccSetBeffToCondition(&condition, &eqp->beff);
+        eqp = ccGetEquipBodyParam(eq->body);
+        ccSetBeffToCondition(&condition, &eqp->beff);
+        eqp = ccGetEquipArmParam(eq->arm);
+        ccSetBeffToCondition(&condition, &eqp->beff);
         eqp = ccGetEquipLegParam(eq->leg);
         ccSetBeffToCondition(&condition, &eqp->beff);
         switch (((ccSpcParam*)personality)->job) {
@@ -817,9 +803,6 @@ void ccChar::ConditionBattleEffect()
         ccSetBeffToCondition(&condition, &dt->beff);
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/common", ConditionBattleEffect__6ccCharFv);
-#endif
 
 void ccChar::ClearCondition()
 {
@@ -873,15 +856,14 @@ void ccStoreSpcCondition()
     }
 }
 
-#ifdef NON_MATCHING
 void ccStoreSpcConditionOne(ccChar* ch)
 {
     ccStoreCondition* con;
     ccSpcParam* param;
     int i;
+    con = storeCondition;
     param = (ccSpcParam*)ch->personality;
     i = ch->base->id;
-    con = storeCondition;
     con[i].condition.dead = ch->condition.dead;
     con[i].condition.hold = ch->condition.hold;
     con[i].condition.drainHP = ch->condition.drainHP;
@@ -907,20 +889,21 @@ void ccStoreSpcConditionOne(ccChar* ch)
     con[i].maxSP = ch->maxSP;
     con[i].conditionNum = ch->conditionNum;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/common", ccStoreSpcConditionOne__FP6ccChar);
-#endif
 
-#ifdef NON_MATCHING
+inline int FieldOf(ccGame* g)
+{
+    return g->field;
+}
+
 void ccRestoreSpcCondition(ccChar* ch)
 {
     int i;
     ccStoreCondition* con;
     ccSpcParam* param;
-    if ((game->area != 1 || game->field != 13 || saveData->eventStatus[39] != 1) && game->area != 0 && game->areaPrev != -1) {
+    if ((game->area != 1 || FieldOf(game) != 13 || saveData->eventStatus[39] != 1) && game->area != 0 && game->areaPrev != -1) {
+        con = storeCondition;
         i = ch->base->id;
         param = (ccSpcParam*)ch->personality;
-        con = storeCondition;
         ch->condition.dead = con[i].condition.dead;
         ch->condition.hold = con[i].condition.hold;
         ch->condition.drainHP = con[i].condition.drainHP;
@@ -947,18 +930,14 @@ void ccRestoreSpcCondition(ccChar* ch)
         ch->conditionNum = con[i].conditionNum;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/common", ccRestoreSpcCondition__FP6ccChar);
-#endif
 
-#ifdef NON_MATCHING
 void ccClearSpcCondition()
 {
     int i;
     int id;
+    int df;
     ccSpcChar* ch;
     ccCondition* con;
-    int df;
     ccSpcConditionEffectOFF();
     for (i = 0; i < 18; i++) {
         id = ccSpcManager.CheckSpc(i);
@@ -977,9 +956,6 @@ void ccClearSpcCondition()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/common", ccClearSpcCondition__Fv);
-#endif
 
 int ccChar::CheckLevelUp()
 {
@@ -2178,19 +2154,23 @@ void ccChar::ClearConditionEffect()
     conditionNum = -1;
 }
 
-#ifdef NON_MATCHING
+inline int TypeOf(ccChar* c)
+{
+    return c->base->type;
+}
+
 int ccChar::CheckCharAttribute(int flag)
 {
     ccAttribute* att;
     int mn;
     int an;
-    if (base->type & 4) {
+    if (TypeOf(this) & 4) {
         att = &ccGetCharParam(base->id)->elm.attribute;
     }
-    else if (base->type & 0x60) {
+    else if (TypeOf(this) & 0x60) {
         att = &ccGetEnemyParam(base->id)->elm.attribute;
     }
-    else if (base->type & 0x80) {
+    else if (TypeOf(this) & 0x80) {
         att = &ccGetBossParam(base->id)->elm.attribute;
     }
     else {
@@ -2234,32 +2214,27 @@ int ccChar::CheckCharAttribute(int flag)
         an = -1;
     }
     if (an >= 0 && flag) {
-        switch (an) {
-        case 2:
+        if (an == 2) {
             an = 5;
-            break;
-        case 5:
+        }
+        else if (an == 5) {
             an = 2;
-            break;
-        case 3:
+        }
+        else if (an == 3) {
             an = 4;
-            break;
-        case 4:
+        }
+        else if (an == 4) {
             an = 3;
-            break;
-        case 6:
+        }
+        else if (an == 6) {
             an = 7;
-            break;
-        case 7:
+        }
+        else if (an == 7) {
             an = 6;
-            break;
         }
     }
     return an;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/common", CheckCharAttribute__6ccCharFi);
-#endif
 
 void ccClearParamElement(ccCharParamElement* p)
 {
@@ -2562,14 +2537,13 @@ ccSkillParam* ccGetSkillParam(int i)
     return &skillTbl[i];
 }
 
-#ifdef NON_MATCHING
 ccItemParam* ccGetItemParam(int i)
 {
-    ccItemParam* it;
-    int low;
     int hi;
-    low = i & 0xFFFF;
+    int low;
+    ccItemParam* it;
     hi = i >> 16;
+    low = i & 0xFFFF;
     switch (hi) {
     case 10:
         it = itemTblR;
@@ -2592,9 +2566,6 @@ ccItemParam* ccGetItemParam(int i)
     }
     return &it[low];
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/common", ccGetItemParam__Fi);
-#endif
 
 ccEquipmentParam* ccGetEquipHeadParam(int i)
 {
@@ -2685,18 +2656,14 @@ ccEquipmentParam* ccGetEquipParam(int type, int i)
     return eq;
 }
 
-#ifdef NON_MATCHING
 ccEquipmentParam* ccGetEquipParam(int i)
 {
-    int low;
     int hi;
-    low = i & 0xFFFF;
+    int low;
     hi = i >> 16;
+    low = i & 0xFFFF;
     return ccGetEquipParam(hi, low);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/common", ccGetEquipParam__Fi);
-#endif
 
 ccEquipmentParam* ccGetJobWeaponParam(int job, int i)
 {
@@ -2952,7 +2919,8 @@ void ccSetLevelParam(ccSpcParam* p, int lvs)
         p->maxSP += tbl->maxSP * lv;
     }
     else if (lv < 0) {
-        for (i = 0; i < -lv; i++) {
+        lv = -lv;
+        for (i = 0; i < lv; i++) {
             p->base.level--;
             if (p->base.level <= 0) {
                 p->base.level = 1;

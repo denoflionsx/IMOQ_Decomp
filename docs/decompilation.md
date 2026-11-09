@@ -2732,7 +2732,7 @@ accessor preserves argument evaluation before the synchronization setter.
 ### CCS chunk and animation decoding
 
 `system/libccs2.cpp` reconstructs all 77 native bodies. The partial unit links
-31 compiler-exact functions; 46 retain typed drafts under `NON_MATCHING`.
+37 compiler-exact functions; 40 retain typed drafts under `NON_MATCHING`.
 Its profile is `-O4,p -inline auto`, as in the matched `libccs` and `libcc3d`
 siblings. Their chunk layouts, `ccCoord::SetTransparency`, model hit helpers,
 and animation-controller interfaces restore the shared structure. Stream data,
