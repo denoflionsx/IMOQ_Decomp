@@ -593,7 +593,20 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2370_5EE7E0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2372_5EE7F0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2374_5EE800);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", dogActionAdult__FP6ccChar);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", inuCheckNote__FP9ccAnmNote_50FEC0);
+static void inuCheckNote(ccAnmNote* note)
+{
+    switch (note->event) {
+    case 1:
+    case 2:
+        if (note->param < 2) {
+            pgPtr->effect();
+        }
+        else {
+            ccSeSetParamInu(note->param, pgPtr);
+        }
+        break;
+    }
+}
 void ccPGuso::burpEff()
 {
     float p[4];
