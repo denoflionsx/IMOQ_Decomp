@@ -4,7 +4,37 @@
 #include "source/common.h"
 #include "source/particle.h"
 
-class ccParticle;
+class ccParticle {
+public:
+    /* 0x00 */ char flags[4]; // style, display, fade, and animation bits
+    /* 0x04 */ ccParticleGenerator* gene;
+    /* 0x08 */ void* pChar;
+    /* 0x0C */ ccLayer* layer;
+    /* 0x10 */ unsigned int sn;
+    /* 0x14 */ unsigned short anmPat;
+    /* 0x16 */ signed short texID;
+    /* 0x20 */ sceVu0FVECTOR pos;
+    /* 0x30 */ sceVu0FVECTOR rot;
+    /* 0x40 */ sceVu0FVECTOR offset;
+    /* 0x50 */ sceVu0FVECTOR dirc;
+    /* 0x60 */ sceVu0FVECTOR scale;
+    /* 0x70 */ sceVu0FVECTOR velocity;
+    /* 0x80 */ float transparency;
+    /* 0x84 */ float speed;
+    /* 0x88 */ float size;
+    /* 0x8C */ float temp;
+    /* 0x90 */ signed short color;
+    /* 0x92 */ signed short fadeInD;
+    /* 0x94 */ signed short fadeOutD;
+    /* 0x96 */ signed short lifeTime;
+    /* 0x98 */ signed short age;
+    /* 0x9A */ signed short cnt;
+    /* 0x9C */ unsigned short rotate[4];
+    /* 0xA4 */ signed short ofstD;
+    /* 0xA6 */ signed short ofstR;
+
+    void Setup(ccParticleGenerator* gp, int t, int x, int flag);
+}; /* size 0xb0 */
 
 class ccParticleCtrl {
 public:
@@ -21,7 +51,21 @@ public:
     ~ccParticleCtrl();
     void InitParticleCtrl(int strFlag);
     void FreeParticleCtrl();
-    void GenerateParticle();
+    ccParticle* GenerateParticle();
+    int SearchGenerator(ccParticleGenerator* gp)
+    {
+        ccParticleGenerator* g;
+
+        if (!gTop || !gp) {
+            return 0;
+        }
+        for (g = gTop; g; g = g->next) {
+            if (g == gp) {
+                return 1;
+            }
+        }
+        return 0;
+    }
     void DelGenerator(ccParticleGenerator* gp);
     void AddGenerator(ccParticleGenerator* gp)
     {
@@ -53,6 +97,8 @@ extern void* particleCcsAdrs[245];
 extern ccParticleGeneratorParam particleGeneratorTbl[];
 
 void ccParticleCtrlAddGenerator(ccParticleGenerator* gp);
+void ccParticleCtrlParticleCountUp();
+ccParticle* ccParticleCtrlGenerateParticle();
 
 // Inferred inline API; the name is ours.
 inline void SetSyncPos(ccParticleGenerator* gp, float* p)
@@ -365,7 +411,31 @@ ccParticleCtrl::~ccParticleCtrl()
 }
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", InitParticleCtrl__14ccParticleCtrlFi);
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", FreeParticleCtrl__14ccParticleCtrlFv);
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", GenerateParticle__14ccParticleCtrlFv);
+// Searches for a free particle (texID -1), alternating direction on each call.
+ccParticle* ccParticleCtrl::GenerateParticle()
+{
+    ccParticle* p;
+    int i;
+
+    particleSearch = (unsigned short)(particleSearch ? 0 : 1);
+    if (particleSearch) {
+        p = pWork;
+        for (i = 0; i < pMax; i++, p++) {
+            if (p->texID == -1) {
+                return p;
+            }
+        }
+    }
+    else {
+        p = &pWork[pMax - 1];
+        for (i = pMax - 1; i > -1; i--, p--) {
+            if (p->texID == -1) {
+                return p;
+            }
+        }
+    }
+    return 0;
+}
 #ifdef NON_MATCHING
 // Retail enters the predecessor search directly from the head test.
 void ccParticleCtrl::DelGenerator(ccParticleGenerator* gp)
@@ -431,7 +501,19 @@ void startParticleGenerator(ccParticleGenerator* gp)
 {
     ccParticleCtrlAddGenerator(gp);
 }
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleSetup__FiPfiiP19ccParticleGenerator);
+ccParticle* ccParticleSetup(int t, float* pos, int life, int x, ccParticleGenerator* gp)
+{
+    ccParticle* p = ccParticleCtrlGenerateParticle();
+
+    if (p) {
+        p->Setup(gp, t, x, 1);
+        sceVu0CopyVector(p->pos, pos);
+        p->lifeTime = life;
+        ccParticleCtrlParticleCountUp();
+        p2Num++;
+    }
+    return p;
+}
 void* ccParticleAdrs(int t)
 {
     return particleCcsAdrs[t];
@@ -454,13 +536,20 @@ void ccParticleCtrlParticleCountUp()
         particleSystem->pNum++;
     }
 }
-void ccParticleCtrlGenerateParticle()
+ccParticle* ccParticleCtrlGenerateParticle()
 {
     if (particleThreadStrFlag) {
-        particleSystemStr->GenerateParticle();
+        return particleSystemStr->GenerateParticle();
     }
-    else {
-        particleSystem->GenerateParticle();
-    }
+    return particleSystem->GenerateParticle();
 }
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccCheckParticleGenerator__FP19ccParticleGenerator);
+int ccCheckParticleGenerator(ccParticleGenerator* gp)
+{
+    if (particleSystem && particleSystem->SearchGenerator(gp)) {
+        return 1;
+    }
+    if (particleSystemStr && particleSystemStr->SearchGenerator(gp)) {
+        return 1;
+    }
+    return 0;
+}
