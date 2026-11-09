@@ -732,25 +732,10 @@ of that store, and the original store stays at the join.
 candidate with `ccAbs` written as `return x < 0.0f ? -x : x;`. The equivalent `if`
 form changes operand evaluation order.
 
-An inline function's modified parameters and locals are numbered in the order they first
-appear in its body; the earliest is colored first. libcc3d's `AddPacketAfter` copies
-`tail` into a local `end` before its tag test, so `ccSetModelPacket` colors the tail
-cursor before the tag cursor, as retail does. The tag step is pointer arithmetic
-(`tag += tag->qwc + 1`); the byte-offset form reads `qwc` through the copied tag.
-
 A cast in an inline helper's argument path can stop the IR optimizer from sharing a
 load while still sharing its base. `ccEnemyL::animColor` passes its `ccObj` to a helper
 taking `ccCoord*` and casts back. The 8/9 case then reloads `model` through the shared
 `bobj0`, while the default case reuses the first load.
-
-Dead-statement knobs shift every float node after them by a fixed amount: 128 bytes for
-`(void)0;` and 56 for `{}` here. To pick one, dump the arena above the call's first node
-when it is created (`arenadump.sh`), compute the shifts that put nonzero `hascall` bytes
-under the nodes that must move, and build that shift from knobs. This placed
-`ccEnemyL::moveELG`'s case 4 and `ccBoss08_c::OnThinkLaser`'s `EntryFlash`.
-A node in an arena block first allocated by the current function is fresh: its byte is
-zero under Wibo whatever the shift. That is why `ccBoss08_b::OnThinkRandomDrive`'s
-`SpdDown(0.0f, 5.0f)` order cannot be reproduced.
 
 When one local is reused for unrelated live ranges, the use-def pass splits it. The local
 keeps its first range, and later ranges become new low-index temporaries that are colored
@@ -896,7 +881,9 @@ register allocation; a C quadword store shares the conversions instead.
 
 `ccEnemyL`'s inferred far-down setter defaults to a radius of 1500 and derives
 the squared bound. This preserves `initELG` after reconstructing `animColor`.
-The light-update attempt remains guarded without its dead-statement workaround.
+`setLight` uses an inferred jitter helper for its three random offsets and
+includes the texture header for the complete `ccClutChunk` type. `moveELG`
+remains guarded; its float-argument setup still differs.
 
 `ccBoss08_b::OnThinkWave` preserves float-argument order with explicit member
 accesses. `OnThinkRootDrain` uses an inferred root-transparency getter; direct
@@ -904,10 +891,10 @@ field access changes its saved floating-point registers. RootDrain preserves
 retail local names and types; optimized debug-record order and root-cursor
 locations differ.
 
-`ccBoss08_b::OnThinkRandomDrive` remains guarded. Both stop calls have a zero
-`hascall` byte on their `5.0f` argument in the inspected compilation. Setting
-only those bytes in a debugger reproduces retail argument order; that diagnostic
-does not establish a source match.
+`ccBoss08_b::OnThinkRandomDrive` shares an inferred `StopBoss` inline that owns
+both slowdown constants. Defining it with the TU's other helpers reproduces
+both `SpdDown` argument sequences; a definition beside the caller does not.
+All eight caller debug records retain retail names, types, and locations.
 
 `ccBoss08_c::OnThinkSlaveAttack` uses an inferred attack-mode getter.
 `ccBoss08KillerEye::OnThinkGenerate` uses a transparency getter and inlined
@@ -2369,22 +2356,39 @@ matcher agree with the
 That reference is CC0. The four array routines preserve the 16-byte
 allocation header and reverse destruction; the construction guard keeps
 its completed-element count in memory for cleanup.
+The exception-table search and shared action decoders follow the CC0
+[TWEWY runtime reconstruction](https://github.com/Yotona/twewy/blob/3f916f1a2d31f29bd7ec6fd89f3a87b696e79b9b/libs/runtime/src/ExceptionHandler.cpp),
+with PS2 integer widths and signed return-address adjustment.
 
-The selected profile is MWCC `-O3,p -inline auto -sdatathreshold 0`, with
+The selected profile is MWCC 3.0 (November 26, 2001), with
+`-O3,p -inline auto -sdatathreshold 0`,
 ordinary runtime call frames retained and small-data addressing disabled.
-The compact-number decoders remain out of line. `__SetupFrameInfo`
+The unmodified released compiler reproduces `__end__catch` and
+`__throw_catch_compare` directly; 3.0.1 differs in their delay slots.
+All 17 previously matched runtime bodies remain identical. This supports
+the runtime profile without establishing the compiler for other units.
+The preceding compiler context does not change runtime code or symbolic bindings
+and is omitted. The compact-number decoders and `std::terminate` remain out of line.
+`__SetupFrameInfo`
 returns void; treating its incidental final register value as a pointer
 changes call-argument scheduling. Catch offsets are 64-bit `long` on EE.
 The context models 32 full-width general registers and 32 floating-point
-register bit patterns, including the callee-saved slots used by the two
-assembly register-transfer entry points.
+register bit patterns in a nested register context. Retail copies that
+aggregate as 21 pairs of quadwords. The saved GPR count is signed.
+`ExceptionInfo` ends with a four-byte `TargetExceptionInfo`; its float field
+has no known purpose beyond the observed `lwc1`/`swc1` aggregate copy.
+The two assembly register-transfer entry points retain the same field offsets.
 
-Seventeen routines match from C++; nine remaining ordinary routines
+Twenty-four routines match from C++; two remaining ordinary routines
 have `NON_MATCHING` drafts. Their unresolved differences include
-aggregate-copy shape, action decoding, and scheduling. `__throw` and
+catch-record decoding and scheduling. `__throw` and
 `__TransferControl` retain their ABI assembly fallbacks. Retail BSS and
 the fallback RTTI/jump tables remain assembly-backed; the terminate
 handler pointer and `what()` string are source-owned.
+
+Retail catch-block decoding includes a null-checked pointer copy whose purpose
+is unresolved. The two catch handlers remain guarded rather than crediting
+a pointer identity expression as recovered source.
 
 The leading 12 bytes at `0x10b624` are alignment padding, with no retail
 function symbol or return instruction. The layout now models them as
@@ -2550,11 +2554,10 @@ their padding and jump tables in retail order. The compiled partial
 unit owns its fallback rodata; linking the extracted assembly rodata alongside
 it would define the same literal symbols twice.
 
-The expanded shared stream declarations invalidate the old provisional
-scheduling in `ccEnemyL::setExtendSkill` and the provisional arena-dependent
-`moveELG` match. Their C++ bodies remain available under `NON_MATCHING`, with
-retail fallbacks linked until scheduling is recovered
-without further compiler-state workarounds.
+`ccEnemyL::setExtendSkill` remains native. The light-colour setup in
+`initELG` uses the declared `ccOmniLight::SetColor` inline API; passing the
+light object preserves the load before its rate argument. `moveELG` retains
+a clean `NON_MATCHING` draft pending reconstruction of its action helpers.
 
 `ccPlayer::Attack` retains the trailing integer parameter present in its retail
 mangled name, although DWARF omits it and the body does not read it. Its item

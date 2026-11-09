@@ -18,7 +18,7 @@ from splat.scripts import split
 from splat.util import symbols
 from tools.buildtools.elf_patcher import CROSS, read_elf, read_symbol_names, restore_names, symbols as elf_symbols
 from tools.buildtools.mwcc import source_lines
-from tools.setup import COMPILER, GCC_TOOLCHAINS, LINKER
+from tools.setup import GCC_TOOLCHAINS, LINKER, MWCC_TOOLCHAINS
 
 TARGETS = {
     'main': 'SLUS_202.67', 'gcmn': 'GCMN.PRG', 'demo': 'DEMO.PRG',
@@ -29,6 +29,7 @@ PATCHER = 'tools/buildtools/elf_patcher.py'
 CONTEXT = 'tools/buildtools/mwcc_context.cpp'
 BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -str readonly -Iinclude'
 DEFAULT_FLAGS = '-O2,p -inline auto'
+MWCC_VERSIONS = {'mw/runtime': '3.0'}
 GCC_FLAGS = {
     'sdk/__sprint': '-O2 -G0',
     'sdk/_motionComp0': '-O2 -G0',
@@ -525,7 +526,7 @@ def build_target(ninja, target, basename, entries):
     main_names = declared_symbols('main')
     safe_names = declared_symbols(target)
     duplicate_names = {re.sub(r'_[0-9A-F]{6,8}$', '', n) for n in safe_names if re.search(r'_[0-9A-F]{6,8}$', n)} & safe_names
-    source_dependencies = sorted({COMPILER, WIBO, CROSS + 'as', CROSS + 'objcopy',
+    source_dependencies = sorted({WIBO, CROSS + 'as', CROSS + 'objcopy',
                                   'tools/buildtools/mwcc.py', 'tools/setup.py', PATCHER,
                                   *map(str, symbol_name_files(target)),
                                   *map(str, Path('include').rglob('*.h')),
@@ -562,10 +563,12 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units, nonm
         has_assembly = re.search(r'^\s*INCLUDE_(?:ASM|RODATA)\(', ''.join(source_lines(src, sources)), re.M) is not None
         report['metadata'].update(complete=unit in linked and not has_assembly, source_path=str(src))
         dependencies = image['source_dependencies'].copy()
-        context = '' if unit in ('source/mailer', 'source/webnews', 'system/libcc3d') else f'--context {CONTEXT}'
+        context = '' if unit in ('source/mailer', 'source/webnews', 'system/libcc3d', 'mw/runtime') else f'--context {CONTEXT}'
         if context:
             dependencies.append(CONTEXT)
-        variables = {'flags': FILE_FLAGS.get(unit, DEFAULT_FLAGS), 'context': context,
+        compiler = MWCC_TOOLCHAINS[MWCC_VERSIONS.get(unit, '3.0.1')]['compiler']
+        dependencies.append(compiler)
+        variables = {'compiler': compiler, 'flags': FILE_FLAGS.get(unit, DEFAULT_FLAGS), 'context': context,
                      'names': ' '.join('--symbol-names ' + str(path) for path in symbol_name_files(target))}
         obj = f'build/{target}/{src}.o'
         raw = str(Path(obj).with_suffix('.raw.o'))
@@ -786,7 +789,7 @@ def configure(noclean, objdiff, nonmatching=()):
         ninja.variable('python', shlex.quote(str(python)))
         ninja.variable('asflags', AS_FLAGS)
         ninja.rule('ee_as', '${cross}as $asflags $align -o $out $in', description='AS $in')
-        compile_command = (f'$python -m tools.buildtools.mwcc --compiler {COMPILER} --wibo {WIBO} '
+        compile_command = (f'$python -m tools.buildtools.mwcc --compiler $compiler --wibo {WIBO} '
                            f'$context $assembly $names --source $in --output $out --raw $raw -- {BASE_FLAGS} $flags $link_command')
         ninja.rule('mwcc', compile_command, description='MWCC $in', depfile='$out.d', deps='gcc')
         gcc_command = ('$python -m tools.buildtools.ee_gcc --compiler $gcc --cpp $gcc_cpp --assembler $gcc_as '

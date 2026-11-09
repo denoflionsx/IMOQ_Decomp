@@ -214,6 +214,11 @@ public:
 }; /* size 0xFA5E0 */
 typedef char check_size_ccBoss08_b[sizeof(ccBoss08_b) == 0xFA5E0 ? 1 : -1];
 
+static inline void StopBoss(ccBoss* boss)
+{
+    boss->SpdDown(0.0f, 5.0f);
+}
+
 static inline int CheckFadeOf(int id)
 {
     return scFadeDef->CheckFade(id);
@@ -1453,8 +1458,6 @@ void ccBoss08_b::OnThinkSetupBarrier()
     }
 }
 
-#ifdef NON_MATCHING
-// The first SpdDown call loads its float arguments in a different order (float-node arena state).
 // Drives in a star pattern: one 150-degree turn, then three 120-degree turns.
 void ccBoss08_b::OnThinkRandomDrive()
 {
@@ -1553,12 +1556,12 @@ void ccBoss08_b::OnThinkRandomDrive()
             ChangeAction(0, 1, 0);
         }
         else if (rnd < 0xF0) {
-            SpdDown(0.0f, 5.0f);
+            StopBoss(this);
             ChangeAction(4, 3, 4);
             actCount = 0;
         }
         else {
-            SpdDown(0.0f, 5.0f);
+            StopBoss(this);
             ChangeAction(5, 3, 4);
             actCount = 0;
         }
@@ -1570,9 +1573,6 @@ void ccBoss08_b::OnThinkRandomDrive()
     }
     ccSetDirc(&dirc[2], moveDirc, 0x100);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkRandomDrive__10ccBoss08_bFv);
-#endif
 
 // Spawns one free body element on a random arc around the target.
 void ccBoss08_b::_EntryElement()

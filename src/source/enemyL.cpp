@@ -13,6 +13,7 @@
 #include "source/skillparam.h"
 #include "system/libcc3d.h"
 #include "system/libcc3d_eff.h"
+#include "system/libcc3d_tex.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/sysmem.h"
@@ -1114,8 +1115,6 @@ void ccEnemyL::animTexture()
         break;
     }
 }
-#ifdef NON_MATCHING
-// The first flicker call still evaluates its arguments in a different order.
 // Inferred light-position and range APIs; the names are ours.
 inline void SetLightPosition(ccOmniLight* light, float* pos)
 {
@@ -1137,9 +1136,11 @@ inline void AddSceneLight(ccOmniLight* light)
 }
 
 // Inferred light-flicker API; the name is ours.
-inline float RandomLightOffset(float bias)
+static inline void AddLightJitter(float* position)
 {
-    return ccRandF(30.0f, bias);
+    position[0] += ccRandF(30.0f, 10.0f);
+    position[1] += ccRandF(30.0f, 10.0f);
+    position[2] += ccRandF(10.0f, 5.0f);
 }
 
 void ccEnemyL::setLight()
@@ -1165,9 +1166,7 @@ void ccEnemyL::setLight()
         }
         sceVu0ApplyMatrix(lvec, lmat, lvec);
         sceVu0CopyVector(lpos, bobj0->lwMatrix[3]);
-        lpos[0] += RandomLightOffset(10.0f);
-        lpos[1] += RandomLightOffset(10.0f);
-        lpos[2] += ccRandF(10.0f, 5.0f);
+        AddLightJitter(lpos);
         ccTransPosFW2LW(lpos, lpos);
         sceVu0AddVector(lpos, lpos, lvec);
         lpos[3] = 1.0f;
@@ -1178,10 +1177,6 @@ void ccEnemyL::setLight()
     }
     lgtFlag = 1;
 }
-
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyL", setLight__8ccEnemyLFv);
-#endif
 
 void ccEnemyL::delLight()
 {
@@ -1204,7 +1199,6 @@ static const int elgSkillTbl[3][8] = {
     { 0xE4, 0xE8, 0xEC, 0xF0, 0x114, 0x118, 0x11C, 0x120 },
 };
 
-#ifdef NON_MATCHING
 void ccEnemyL::setExtendSkill()
 {
     ccEnemySkill* lst;
@@ -1263,9 +1257,6 @@ void ccEnemyL::setExtendSkill()
     }
     SP = 999;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyL", setExtendSkill__8ccEnemyLFv);
-#endif
 
 inline void* DupMem(void* src, int n, int es)
 {
@@ -1282,6 +1273,11 @@ inline void SetFarDown(ccOmniLight* l, float end = 1500.0f)
 {
     l->farDownEnd = end;
     l->farDownEnd2 = end * end;
+}
+
+inline void ccOmniLight::SetColor(unsigned int col, float rate)
+{
+    ccSetColor(color, col, rate);
 }
 
 void ccEnemyL::initELG()
@@ -1329,7 +1325,7 @@ void ccEnemyL::initELG()
             for (i = 0; i < 2; i++) {
                 lgt[i]->farDownStart = 0.0f;
                 SetFarDown(lgt[i]);
-                ccSetColor(lgt[i]->color, m1, 1.0f);
+                lgt[i]->SetColor(m1, 1.0f);
             }
         }
         break;
@@ -1344,20 +1340,12 @@ void ccEnemyL::initELG()
     maxSP = 999;
 }
 
-
 #ifdef NON_MATCHING
 void ccEnemyL::moveELG()
 {
     switch (actNum) {
     case 0:
         if (targetFlag) {
-            // FAKEMATCH: dead statements shift float-node arena garbage for the argument order.
-            if (0) {
-            }
-            if (0) {
-            }
-            {
-            }
             actFollow(targetDirc, 0.02f, 0.0f, 0.3f, 0.0f);
         }
         else {
@@ -1372,8 +1360,6 @@ void ccEnemyL::moveELG()
         break;
     case 3:
         if (targetFlag) {
-            // FAKEMATCH: dead statements shift float-node arena garbage for the argument order.
-            (void)0;
             actFollow(targetDirc, 0.02f, maxSpd, 0.02f, 1.5f);
         }
         break;
@@ -1381,32 +1367,13 @@ void ccEnemyL::moveELG()
         actEscape(1, 0.3f);
         break;
     case 4:
-        // FAKEMATCH: dead statements shift float-node arena garbage for the argument order.
-        (void)0;
-        (void)0;
-        (void)0;
-        (void)0;
-        (void)0;
-        (void)0;
-        (void)0;
         actFollow(baseDirc, 0.02f, 0.5f * maxSpd, 0.06f, 0.0f);
         break;
     case 5:
         if (targetFlag) {
-            // FAKEMATCH: dead statements shift float-node arena garbage for the argument order.
-            (void)0;
-            if (0) {
-            }
-            {
-                int dummy;
-            }
             actFollow(targetDirc, 0.02f, 0.0f, 0.3f, 0.0f);
         }
         else {
-            // FAKEMATCH: dead statements shift float-node arena garbage for the argument order.
-            (void)0;
-            {
-            }
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;

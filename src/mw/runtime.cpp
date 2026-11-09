@@ -29,6 +29,16 @@ struct CatchInfo {
     void* pointerValue;
     char* action;
 }; /* size 0x18 */
+struct RegisterContext {
+    /* 0x000 */ u_long128 regs[32];
+    /* 0x200 */ unsigned int frameSize;
+    /* 0x204 */ unsigned int regOffset;
+    /* 0x208 */ int regCount;
+    /* 0x20C */ int flags10;
+    /* 0x210 */ int usesFp;
+    /* 0x214 */ unsigned int fpCount;
+    /* 0x218 */ unsigned int fpregs[32];
+}; /* size 0x2A0 */
 struct ThrowContext {
     /* 0x000 */ const char* type;
     /* 0x004 */ void* object;
@@ -38,27 +48,25 @@ struct ThrowContext {
     /* 0x014 */ char* sp;
     /* 0x018 */ char* frame;
     /* 0x01C */ char* originalSp;
-    /* 0x020 */ u_long128 regs[32];
-    /* 0x220 */ unsigned int frameSize;
-    /* 0x224 */ unsigned int regOffset;
-    /* 0x228 */ unsigned int regCount;
-    /* 0x22C */ int flags10;
-    /* 0x230 */ int usesFp;
-    /* 0x234 */ unsigned int fpCount;
-    /* 0x238 */ unsigned int fpregs[32];
+    /* 0x020 */ RegisterContext registers;
 }; /* size 0x2C0 */
+
 struct ExceptionRecord {
     char* start;
     unsigned int length;
     char* unwind;
 }; /* size 0xC */
+struct TargetExceptionInfo {
+    /* 0x00 */ float field0;
+}; /* size 0x4 */
+
 struct ExceptionInfo {
     char* function;
     char* unwind;
     char* action;
     ExceptionRecord* begin;
     ExceptionRecord* end;
-    unsigned int field14;
+    /* 0x14 */ TargetExceptionInfo target;
 }; /* size 0x18 */
 struct ActionIterator {
     ExceptionInfo info;
@@ -213,10 +221,10 @@ void* operator new[](unsigned int size)
     return ::operator new(size);
 }
 
-#ifdef NON_MATCHING
 extern "C" char __throw_catch_compare(const char* throwtype, const char* catchtype, long* offset_result)
 {
-    const char *cptr1, *cptr2;
+    const char* cptr1;
+    const char* cptr2;
 
     *offset_result = 0;
 
@@ -308,14 +316,15 @@ extern "C" char __throw_catch_compare(const char* throwtype, const char* catchty
 
     return false;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/mw/runtime", __throw_catch_compare);
-#endif
+
+#pragma dont_inline on
 
 void std::terminate()
 {
     thandler();
 }
+
+#pragma dont_inline off
 
 static void std::dthandler()
 {
@@ -387,7 +396,6 @@ char* __DecodeSignedNumber(char* stream, int* result)
 
 #pragma dont_inline off
 
-#ifdef NON_MATCHING
 extern "C" void __end__catch(CatchInfo* info)
 {
     void* object = info->object;
@@ -398,9 +406,6 @@ extern "C" void __end__catch(CatchInfo* info)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/mw/runtime", __end__catch);
-#endif
 
 // Unwind records encode pointers as four little-endian bytes without alignment.
 static inline unsigned int ReadUnalignedWord(const char* p)
@@ -411,7 +416,378 @@ static inline unsigned int ReadUnalignedWord(const char* p)
 
 static inline unsigned char CurrentAction(ActionIterator* iterator)
 {
-    return iterator->info.action ? *iterator->info.action & 31 : 0;
+    return iterator->info.action ? *(unsigned char*)iterator->info.action & 31 : 0;
+}
+
+enum {
+    SKIP = 0,
+    APPLY = 1,
+    REGPTR = 0x20,
+    REGCOND = 0x40,
+    EXACTION_MASK = 31,
+    EXACTION_ENDBIT = 0x80
+};
+
+typedef void (*DeleteFunc)(void*);
+typedef unsigned char exaction_type;
+typedef char local_cond_type;
+typedef char vbase_ctor_arg_type;
+
+static inline char* DecodeAddress(char* p, void** result)
+{
+    unsigned int address = ReadUnalignedWord(p);
+    *result = (void*)address;
+    return p + 4;
+}
+
+static inline void Branch(ExceptionInfo* info)
+{
+    int offset;
+    __DecodeSignedNumber(info->action + 1, &offset);
+    info->action += offset;
+}
+
+static inline void DestroyLocal(int apply, ExceptionInfo* info, ThrowContext* context)
+{
+    char* ap = info->action;
+    int local;
+    void* dtor;
+
+    ap += sizeof(exaction_type);
+    ap = __DecodeSignedNumber(ap, &local);
+    dtor = (void*)(((unsigned char*)ap)[0] | (((unsigned char*)ap)[1] << 8) | (((unsigned char*)ap)[2] << 16) | (((unsigned char*)ap)[3] << 24));
+
+    if (apply) {
+        DTORCALL_COMPLETE(dtor, (context->frame + local));
+    }
+
+    info->action = ap + 4;
+}
+
+static inline void DestroyLocalCond(int apply, ExceptionInfo* info, ThrowContext* context)
+{
+    char* ap = info->action;
+    int regcond;
+    int cond, local;
+    void* dtor;
+    local_cond_type destroyIt;
+
+    regcond = *(exaction_type*)ap & REGCOND;
+    ap += sizeof(exaction_type);
+    ap = __DecodeSignedNumber(ap, &cond);
+    ap = __DecodeSignedNumber(ap, &local);
+    ap = DecodeAddress(ap, &dtor);
+
+    if (apply) {
+        if (regcond) {
+            destroyIt = (local_cond_type)context->registers.regs[cond];
+        }
+        else {
+            destroyIt = *(local_cond_type*)(context->frame + cond);
+        }
+
+        if (destroyIt) {
+            DTORCALL_COMPLETE(dtor, (context->frame + local));
+        }
+    }
+
+    info->action = ap;
+}
+
+static inline void DestroyLocalPointer(int apply, ExceptionInfo* info, ThrowContext* context)
+{
+    char* ap = info->action;
+    int regptr;
+    int ptr;
+    void* dtor;
+    void* objectptr;
+
+    regptr = *(exaction_type*)ap & REGPTR;
+    ap += sizeof(exaction_type);
+    ap = __DecodeSignedNumber(ap, &ptr);
+    ap = DecodeAddress(ap, &dtor);
+
+    if (apply) {
+        if (regptr) {
+            objectptr = (void*)context->registers.regs[ptr];
+        }
+        else {
+            objectptr = *(void**)(context->frame + ptr);
+        }
+
+        DTORCALL_COMPLETE(dtor, objectptr);
+    }
+
+    info->action = ap;
+}
+
+static inline void DestroyLocalArray(int apply, ExceptionInfo* info, ThrowContext* context)
+{
+    char* ap = info->action;
+    int array;
+    unsigned int nelements, elemsize, i;
+    void* dtor;
+    char* arrayptr;
+
+    ap += sizeof(exaction_type);
+    ap = __DecodeSignedNumber(ap, &array);
+    ap = __DecodeUnsignedNumber(ap, &nelements);
+    ap = __DecodeUnsignedNumber(ap, &elemsize);
+    ap = DecodeAddress(ap, &dtor);
+
+    if (apply) {
+        arrayptr = (char*)(context->frame + array);
+        for (arrayptr += nelements * elemsize, i = nelements; i > 0; i--) {
+            arrayptr -= elemsize;
+            DTORCALL_COMPLETE(dtor, arrayptr);
+        }
+    }
+
+    info->action = ap;
+}
+
+static inline void DestroyBase(int apply, ExceptionInfo* info, ThrowContext* context)
+{
+    char* ap = info->action;
+    int regptr;
+    int ptr, offset;
+    void* dtor;
+    char* objectptr;
+
+    regptr = *(exaction_type*)ap & REGPTR;
+    ap += sizeof(exaction_type);
+    ap = __DecodeSignedNumber(ap, &ptr);
+    ap = __DecodeSignedNumber(ap, &offset);
+    ap = DecodeAddress(ap, &dtor);
+
+    if (apply) {
+        if (regptr) {
+            objectptr = (char*)context->registers.regs[ptr];
+        }
+        else {
+            objectptr = *(char**)(context->frame + ptr);
+        }
+
+        ((ObjectCallback)dtor)(objectptr + offset, 0);
+    }
+
+    info->action = ap;
+}
+
+static inline void DestroyMember(int apply, ExceptionInfo* info, ThrowContext* context)
+{
+    char* ap = info->action;
+    int regptr;
+    int ptr, offset;
+    void* dtor;
+    char* objectptr;
+
+    regptr = *(exaction_type*)ap & REGPTR;
+    ap += sizeof(exaction_type);
+    ap = __DecodeSignedNumber(ap, &ptr);
+    ap = __DecodeSignedNumber(ap, &offset);
+    ap = DecodeAddress(ap, &dtor);
+
+    if (apply) {
+        if (regptr) {
+            objectptr = (char*)context->registers.regs[ptr];
+        }
+        else {
+            objectptr = *(char**)(context->frame + ptr);
+        }
+
+        DTORCALL_COMPLETE(dtor, objectptr + offset);
+    }
+
+    info->action = ap;
+}
+
+static inline void DestroyMemberCond(int apply, ExceptionInfo* info, ThrowContext* context)
+{
+    char* ap = info->action;
+    int regptr, regcond;
+    int cond, ptr, offset;
+    void* dtor;
+    char* objectptr;
+    vbase_ctor_arg_type destroyIt;
+
+    regcond = *(exaction_type*)ap & REGCOND;
+    regptr = *(exaction_type*)ap & REGPTR;
+    ap += sizeof(exaction_type);
+    ap = __DecodeSignedNumber(ap, &cond);
+    ap = __DecodeSignedNumber(ap, &ptr);
+    ap = __DecodeSignedNumber(ap, &offset);
+    ap = DecodeAddress(ap, &dtor);
+
+    if (apply) {
+        if (regcond) {
+            destroyIt = (vbase_ctor_arg_type)context->registers.regs[cond];
+        }
+        else {
+            destroyIt = *(vbase_ctor_arg_type*)(context->frame + cond);
+        }
+
+        if (destroyIt) {
+            if (regptr) {
+                objectptr = (char*)context->registers.regs[ptr];
+            }
+            else {
+                objectptr = *(char**)(context->frame + ptr);
+            }
+
+            DTORCALL_COMPLETE(dtor, objectptr + offset);
+        }
+    }
+
+    info->action = ap;
+}
+
+static inline void DestroyMemberArray(int apply, ExceptionInfo* info, ThrowContext* context)
+{
+    char* ap = info->action;
+    int regptr;
+    int ptr, offset;
+    unsigned int nelements, elemsize, i;
+    void* dtor;
+    char* arrayptr;
+
+    regptr = *(exaction_type*)ap & REGPTR;
+    ap += sizeof(exaction_type);
+    ap = __DecodeSignedNumber(ap, &ptr);
+    ap = __DecodeSignedNumber(ap, &offset);
+    ap = __DecodeUnsignedNumber(ap, &nelements);
+    ap = __DecodeUnsignedNumber(ap, &elemsize);
+    ap = DecodeAddress(ap, &dtor);
+
+    if (apply) {
+        if (regptr) {
+            arrayptr = (char*)context->registers.regs[ptr] + offset;
+        }
+        else {
+            arrayptr = *(char**)(context->frame + ptr) + offset;
+        }
+
+        for (arrayptr += nelements * elemsize, i = nelements; i > 0; i--) {
+            arrayptr -= elemsize;
+            DTORCALL_COMPLETE(dtor, arrayptr);
+        }
+    }
+
+    info->action = ap;
+}
+
+static inline void DeletePointer(int apply, ExceptionInfo* info, ThrowContext* context)
+{
+    char* ap = info->action;
+    int ptr;
+    void* deletefunc;
+    char* objectptr;
+    int regptr;
+
+    regptr = *(exaction_type*)ap & REGPTR;
+    ap += sizeof(exaction_type);
+    ap = __DecodeSignedNumber(ap, &ptr);
+    ap = DecodeAddress(ap, &deletefunc);
+
+    if (apply) {
+        if (regptr) {
+            objectptr = (char*)context->registers.regs[ptr];
+        }
+        else {
+            objectptr = *(char**)(context->frame + ptr);
+        }
+
+        ((DeleteFunc)deletefunc)(objectptr);
+    }
+
+    info->action = ap;
+}
+
+static inline void DeletePointerCond(int apply, ExceptionInfo* info, ThrowContext* context)
+{
+    char* ap = info->action;
+    int cond, ptr;
+    void* deletefunc;
+    char* objectptr;
+    int regptr, regcond;
+    local_cond_type deleteIt;
+
+    regcond = *(exaction_type*)ap & REGCOND;
+    regptr = *(exaction_type*)ap & REGPTR;
+    ap += sizeof(exaction_type);
+    ap = __DecodeSignedNumber(ap, &cond);
+    ap = __DecodeSignedNumber(ap, &ptr);
+    ap = DecodeAddress(ap, &deletefunc);
+
+    if (apply) {
+        if (regcond) {
+            deleteIt = (local_cond_type)context->registers.regs[cond];
+        }
+        else {
+            deleteIt = *(local_cond_type*)(context->frame + cond);
+        }
+
+        if (deleteIt) {
+            if (regptr) {
+                objectptr = (char*)context->registers.regs[ptr];
+            }
+            else {
+                objectptr = *(char**)(context->frame + ptr);
+            }
+
+            ((DeleteFunc)deletefunc)(objectptr);
+        }
+    }
+
+    info->action = ap;
+}
+
+static inline void ActiveCatchBlock(int apply, ExceptionInfo* info, ThrowContext* context)
+{
+    char* ap = info->action;
+    int cinfo_ref;
+    CatchInfo* catchinfo;
+
+    ap += sizeof(exaction_type);
+    ap = __DecodeSignedNumber(ap, &cinfo_ref);
+
+    if (apply) {
+        catchinfo = (CatchInfo*)(context->frame + cinfo_ref);
+        if (catchinfo->destructor) {
+            if (context->object == catchinfo->object) {
+                context->destructor = catchinfo->destructor;
+            }
+            else {
+                DTORCALL_COMPLETE(catchinfo->destructor, catchinfo->object);
+            }
+        }
+    }
+
+    info->action = ap;
+}
+
+static inline void SkipCatchBlock(ExceptionInfo* info)
+{
+    char* p = info->action;
+    char* type;
+    unsigned int target;
+    int offset;
+    p += 1;
+    p = DecodeAddress(p, (void**)&type);
+    p = __DecodeUnsignedNumber(p, &target);
+    p = __DecodeSignedNumber(p, &offset);
+    info->action = p;
+}
+
+static inline void SkipSpecification(ExceptionInfo* info)
+{
+    char* p = info->action;
+    unsigned int count, target;
+    int offset;
+    p = __DecodeUnsignedNumber(p + 1, &count);
+    p = __DecodeUnsignedNumber(p, &target);
+    p = __DecodeSignedNumber(p, &offset);
+    info->action = p + count * 4;
 }
 
 #ifdef NON_MATCHING
@@ -527,7 +903,6 @@ static char* FindExceptionHandler(ThrowContext* context, ExceptionInfo* info, lo
 INCLUDE_ASM("asm/main/nonmatchings/mw/runtime", FindExceptionHandler__FP12ThrowContextP13ExceptionInfoPl);
 #endif
 
-#ifdef NON_MATCHING
 static CatchInfo* FindMostRecentException(ThrowContext* context, ExceptionInfo* info)
 {
     ActionIterator iterator;
@@ -536,7 +911,8 @@ static CatchInfo* FindMostRecentException(ThrowContext* context, ExceptionInfo* 
     unsigned char action = CurrentAction(&iterator);
     for (;;) {
         switch (action) {
-        case 13:
+        default:
+            std::terminate();
             break;
         case 0:
         case 2:
@@ -553,8 +929,7 @@ static CatchInfo* FindMostRecentException(ThrowContext* context, ExceptionInfo* 
         case 15:
             action = NextAction(&iterator);
             continue;
-        default:
-            std::terminate();
+        case 13:
             break;
         }
         break;
@@ -568,436 +943,213 @@ static CatchInfo* FindMostRecentException(ThrowContext* context, ExceptionInfo* 
     context->recent = caught;
     return caught;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/mw/runtime", FindMostRecentException__FP12ThrowContextP13ExceptionInfo);
-#endif
 
-#ifdef NON_MATCHING
-// Low five bits select the action; 0x20/0x40 select saved-register operands.
-// Bit 0x80 ends the action list after this cleanup.
 static void UnwindStack(ThrowContext* context, ExceptionInfo* info, char* handler)
 {
+    unsigned char action;
     for (;;) {
-        while (!info->action) {
+        if (!info->action) {
             FindExceptionRecord(__PopStackFrame(context, info), info);
             if (!info->unwind) {
                 std::terminate();
             }
             __SetupFrameInfo(context, info);
+            if (!info->action) {
+                continue;
+            }
         }
-        char* action = info->action;
-        unsigned char flags = *action;
-        switch (flags & 31) {
-        case 1: {
-            int offset;
-            __DecodeSignedNumber(action + 1, &offset);
-            info->action += offset;
+        action = *(unsigned char*)info->action;
+        switch (action & EXACTION_MASK) {
+        case 1:
+            Branch(info);
             break;
-        }
-        case 2: {
-            int offset;
-            char* data = __DecodeSignedNumber(action + 1, &offset);
-            ConstructorDestructor dtor = (ConstructorDestructor)ReadUnalignedWord(data);
-            DTORCALL_COMPLETE(dtor, context->frame + offset);
-            info->action = data + 4;
+        case 2:
+            DestroyLocal(APPLY, info, context);
             break;
-        }
-        case 3: {
-            int condition;
-            int offset;
-            char* data = __DecodeSignedNumber(action + 1, &condition);
-            data = __DecodeSignedNumber(data, &offset);
-            ConstructorDestructor dtor = (ConstructorDestructor)ReadUnalignedWord(data);
-            char* next = data + 4;
-            char value;
-            if (flags & 0x40) {
-                value = (char)context->regs[condition];
-            }
-            else {
-                value = *(char*)(context->frame + condition);
-            }
-            if (value) {
-                DTORCALL_COMPLETE(dtor, context->frame + offset);
-            }
-            info->action = next;
+        case 3:
+            DestroyLocalCond(APPLY, info, context);
             break;
-        }
-        case 4: {
-            int offset;
-            char* data = __DecodeSignedNumber(action + 1, &offset);
-            ConstructorDestructor dtor = (ConstructorDestructor)ReadUnalignedWord(data);
-            char* next = data + 4;
-            void* object;
-            if (flags & 0x20) {
-                object = (void*)context->regs[offset];
-            }
-            else {
-                object = *(void**)(context->frame + offset);
-            }
-            DTORCALL_COMPLETE(dtor, object);
-            info->action = next;
+        case 4:
+            DestroyLocalPointer(APPLY, info, context);
             break;
-        }
-        case 5: {
-            int offset;
-            unsigned int count;
-            unsigned int size;
-            char* data = __DecodeSignedNumber(action + 1, &offset);
-            data = __DecodeUnsignedNumber(data, &count);
-            data = __DecodeUnsignedNumber(data, &size);
-            ConstructorDestructor dtor = (ConstructorDestructor)ReadUnalignedWord(data);
-            char* object = context->frame + offset + count * size;
-            while (count) {
-                object -= size;
-                DTORCALL_COMPLETE(dtor, object);
-                count--;
-            }
-            info->action = data + 4;
+        case 5:
+            DestroyLocalArray(APPLY, info, context);
             break;
-        }
         case 6:
-        case 7: {
-            int pointerOffset;
-            int objectOffset;
-            char* data = __DecodeSignedNumber(action + 1, &pointerOffset);
-            data = __DecodeSignedNumber(data, &objectOffset);
-            ConstructorDestructor dtor = (ConstructorDestructor)ReadUnalignedWord(data);
-            char* next = data + 4;
-            char* object;
-            if (flags & 0x20) {
-                object = (char*)context->regs[pointerOffset];
-            }
-            else {
-                object = *(char**)(context->frame + pointerOffset);
-            }
-            ((ObjectCallback)dtor)(object + objectOffset, (flags & 31) == 6 ? 0 : -1);
-            info->action = next;
+            DestroyBase(APPLY, info, context);
             break;
-        }
-        case 8: {
-            int condition;
-            int pointerOffset;
-            int objectOffset;
-            char* data = __DecodeSignedNumber(action + 1, &condition);
-            data = __DecodeSignedNumber(data, &pointerOffset);
-            data = __DecodeSignedNumber(data, &objectOffset);
-            ConstructorDestructor dtor = (ConstructorDestructor)ReadUnalignedWord(data);
-            char* next = data + 4;
-            char value;
-            if (flags & 0x40) {
-                value = (char)context->regs[condition];
-            }
-            else {
-                value = *(char*)(context->frame + condition);
-            }
-            if (value) {
-                char* object;
-                if (flags & 0x20) {
-                    object = (char*)context->regs[pointerOffset];
-                }
-                else {
-                    object = *(char**)(context->frame + pointerOffset);
-                }
-                DTORCALL_COMPLETE(dtor, object + objectOffset);
-            }
-            info->action = next;
+        case 7:
+            DestroyMember(APPLY, info, context);
             break;
-        }
-        case 9: {
-            int pointerOffset;
-            int objectOffset;
-            unsigned int count;
-            unsigned int size;
-            char* data = __DecodeSignedNumber(action + 1, &pointerOffset);
-            data = __DecodeSignedNumber(data, &objectOffset);
-            data = __DecodeUnsignedNumber(data, &count);
-            data = __DecodeUnsignedNumber(data, &size);
-            ConstructorDestructor dtor = (ConstructorDestructor)ReadUnalignedWord(data);
-            char* next = data + 4;
-            char* object;
-            if (flags & 0x20) {
-                object = (char*)context->regs[pointerOffset];
-            }
-            else {
-                object = *(char**)(context->frame + pointerOffset);
-            }
-            object += objectOffset + count * size;
-            while (count) {
-                object -= size;
-                DTORCALL_COMPLETE(dtor, object);
-                count--;
-            }
-            info->action = next;
+        case 8:
+            DestroyMemberCond(APPLY, info, context);
             break;
-        }
-        case 10: {
-            int offset;
-            char* data = __DecodeSignedNumber(action + 1, &offset);
-            void (*cleanup)(void*) = (void (*)(void*))ReadUnalignedWord(data);
-            char* next = data + 4;
-            void* object;
-            if (flags & 0x20) {
-                object = (void*)context->regs[offset];
-            }
-            else {
-                object = *(void**)(context->frame + offset);
-            }
-            cleanup(object);
-            info->action = next;
+        case 9:
+            DestroyMemberArray(APPLY, info, context);
             break;
-        }
-        case 11: {
-            int condition;
-            int pointerOffset;
-            char* data = __DecodeSignedNumber(action + 1, &condition);
-            data = __DecodeSignedNumber(data, &pointerOffset);
-            void (*cleanup)(void*) = (void (*)(void*))ReadUnalignedWord(data);
-            char value;
-            if (flags & 0x40) {
-                value = (char)context->regs[condition];
-            }
-            else {
-                value = *(char*)(context->frame + condition);
-            }
-            if (value) {
-                void* object;
-                if (flags & 0x20) {
-                    object = (void*)context->regs[pointerOffset];
-                }
-                else {
-                    object = *(void**)(context->frame + pointerOffset);
-                }
-                cleanup(object);
-            }
-            info->action = data + 4;
+        case 10:
+            DeletePointer(APPLY, info, context);
             break;
-        }
-        case 12: {
-            if (handler == action) {
+        case 11:
+            DeletePointerCond(APPLY, info, context);
+            break;
+        case 12:
+            if (handler == info->action) {
                 return;
             }
-            const char* type = (const char*)ReadUnalignedWord(action + 1);
-            unsigned int target;
-            int offset;
-            char* data = __DecodeUnsignedNumber(action + 5, &target);
-            info->action = __DecodeSignedNumber(data, &offset);
+            SkipCatchBlock(info);
             break;
-        }
-        case 13: {
-            int offset;
-            char* next = __DecodeSignedNumber(action + 1, &offset);
-            CatchInfo* caught = (CatchInfo*)(context->frame + offset);
-            if (caught->destructor) {
-                if (context->object == caught->object) {
-                    context->destructor = caught->destructor;
-                }
-                else {
-                    DTORCALL_COMPLETE(caught->destructor, caught->object);
-                }
-            }
-            info->action = next;
+        case 13:
+            ActiveCatchBlock(APPLY, info, context);
             break;
-        }
-        case 15: {
-            if (handler == action) {
+        case 15:
+            if (handler == info->action) {
                 return;
             }
-            unsigned int count;
-            unsigned int target;
-            int offset;
-            char* data = __DecodeUnsignedNumber(action + 1, &count);
-            data = __DecodeUnsignedNumber(data, &target);
-            info->action = __DecodeSignedNumber(data, &offset) + count * 4;
+            SkipSpecification(info);
             break;
-        }
         default:
             std::terminate();
             break;
         }
-        if (flags & 0x80) {
+        if (action & EXACTION_ENDBIT) {
             info->action = 0;
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/mw/runtime", UnwindStack__FP12ThrowContextP13ExceptionInfoPc);
-#endif
 
-#ifdef NON_MATCHING
 static unsigned char NextAction(ActionIterator* iterator)
 {
-    char* action;
+    ExceptionInfo* info = &iterator->info;
+    ThrowContext* context = &iterator->context;
+    unsigned char action;
     for (;;) {
-        action = iterator->info.action;
-        if (action && !(*action & 0x80)) {
-            break;
-        }
-        FindExceptionRecord(__PopStackFrame(&iterator->context, &iterator->info), &iterator->info);
-        if (!iterator->info.unwind) {
-            std::terminate();
-        }
-        __SetupFrameInfo(&iterator->context, &iterator->info);
-        if (iterator->info.action) {
-            goto follow_jumps;
-        }
-    }
-    switch (*action & 31) {
-    case 2: {
-        int offset;
-        iterator->info.action = __DecodeSignedNumber(action + 1, &offset) + 4;
-        break;
-    }
-    case 3: {
-        int condition, offset;
-        char* data = __DecodeSignedNumber(action + 1, &condition);
-        iterator->info.action = __DecodeSignedNumber(data, &offset) + 4;
-        break;
-    }
-    case 4: {
-        int offset;
-        iterator->info.action = __DecodeSignedNumber(action + 1, &offset) + 4;
-        break;
-    }
-    case 5: {
-        int offset;
-        unsigned int count, size;
-        char* data = __DecodeSignedNumber(action + 1, &offset);
-        data = __DecodeUnsignedNumber(data, &count);
-        iterator->info.action = __DecodeUnsignedNumber(data, &size) + 4;
-        break;
-    }
-    case 6:
-    case 7: {
-        int pointerOffset, objectOffset;
-        char* data = __DecodeSignedNumber(action + 1, &pointerOffset);
-        iterator->info.action = __DecodeSignedNumber(data, &objectOffset) + 4;
-        break;
-    }
-    case 8: {
-        int condition, pointerOffset, objectOffset;
-        char* data = __DecodeSignedNumber(action + 1, &condition);
-        data = __DecodeSignedNumber(data, &pointerOffset);
-        iterator->info.action = __DecodeSignedNumber(data, &objectOffset) + 4;
-        break;
-    }
-    case 9: {
-        int pointerOffset, objectOffset;
-        unsigned int count, size;
-        char* data = __DecodeSignedNumber(action + 1, &pointerOffset);
-        data = __DecodeSignedNumber(data, &objectOffset);
-        data = __DecodeUnsignedNumber(data, &count);
-        iterator->info.action = __DecodeUnsignedNumber(data, &size) + 4;
-        break;
-    }
-    case 10: {
-        int offset;
-        iterator->info.action = __DecodeSignedNumber(action + 1, &offset) + 4;
-        break;
-    }
-    case 11: {
-        int condition, pointerOffset;
-        char* data = __DecodeSignedNumber(action + 1, &condition);
-        iterator->info.action = __DecodeSignedNumber(data, &pointerOffset) + 4;
-        break;
-    }
-    case 12: {
-        const char* type = (const char*)ReadUnalignedWord(action + 1);
-        unsigned int target;
-        int offset;
-        char* data = __DecodeUnsignedNumber(action + 5, &target);
-        iterator->info.action = __DecodeSignedNumber(data, &offset);
-        break;
-    }
-    case 13: {
-        int offset;
-        iterator->info.action = __DecodeSignedNumber(action + 1, &offset);
-        break;
-    }
-    case 15: {
-        unsigned int count, target;
-        int offset;
-        char* data = __DecodeUnsignedNumber(action + 1, &count);
-        data = __DecodeUnsignedNumber(data, &target);
-        iterator->info.action = __DecodeSignedNumber(data, &offset) + count * 4;
-        break;
-    }
-    default:
-        std::terminate();
-        break;
-    }
-follow_jumps:
-    while ((*iterator->info.action & 31) == 1) {
-        int offset;
-        __DecodeSignedNumber(iterator->info.action + 1, &offset);
-        iterator->info.action += offset;
-    }
-    return *iterator->info.action & 31;
-}
-#else
-INCLUDE_ASM("asm/main/nonmatchings/mw/runtime", NextAction__FP14ActionIterator);
-#endif
-
-#ifdef NON_MATCHING
-static void FindExceptionRecord(char* pc, ExceptionInfo* info)
-{
-    info->unwind = 0;
-    info->action = 0;
-    if (__FindExceptionTable(info, pc)) {
-        pc = (char*)((unsigned int)pc & ~1);
-        int low = 0;
-        int high = info->end - info->begin - 1;
-        ExceptionRecord* record = 0;
-        while (low <= high) {
-            int middle = (low + high) >> 1;
-            ExceptionRecord* current = &info->begin[middle];
-            if (pc < current->start) {
-                high = middle - 1;
+        if (!info->action || (*(unsigned char*)info->action & EXACTION_ENDBIT)) {
+            FindExceptionRecord(__PopStackFrame(context, info), info);
+            if (!info->unwind) {
+                std::terminate();
             }
-            else if (pc > current->start + (current->length & ~1)) {
-                low = middle + 1;
+            __SetupFrameInfo(context, info);
+            if (!info->action) {
+                continue;
             }
-            else {
-                record = current;
+        }
+        else {
+            switch (*(unsigned char*)info->action & EXACTION_MASK) {
+            case 2:
+                DestroyLocal(SKIP, info, context);
+                break;
+            case 3:
+                DestroyLocalCond(SKIP, info, context);
+                break;
+            case 4:
+                DestroyLocalPointer(SKIP, info, context);
+                break;
+            case 5:
+                DestroyLocalArray(SKIP, info, context);
+                break;
+            case 6:
+                DestroyBase(SKIP, info, context);
+                break;
+            case 7:
+                DestroyMember(SKIP, info, context);
+                break;
+            case 8:
+                DestroyMemberCond(SKIP, info, context);
+                break;
+            case 9:
+                DestroyMemberArray(SKIP, info, context);
+                break;
+            case 10:
+                DeletePointer(SKIP, info, context);
+                break;
+            case 11:
+                DeletePointerCond(SKIP, info, context);
+                break;
+            case 12:
+                SkipCatchBlock(info);
+                break;
+            case 13:
+                ActiveCatchBlock(SKIP, info, context);
+                break;
+            case 15:
+                SkipSpecification(info);
+                break;
+            default:
+                std::terminate();
                 break;
             }
         }
-        if (record) {
-            char* unwind;
-            if (record->length & 1) {
-                unwind = (char*)&record->unwind;
-            }
-            else {
-                unwind = record->unwind;
-            }
-            info->unwind = unwind;
-            info->function = record->start;
-            unsigned int position = pc - record->start;
-            char* data = __SkipUnwindInfo(info->unwind);
-            unsigned int end = 0;
-            for (;;) {
-                unsigned int gap, size, offset;
-                data = __DecodeUnsignedNumber(data, &gap);
-                if (!gap) {
-                    break;
-                }
-                unsigned int start = end + gap;
-                data = __DecodeUnsignedNumber(data, &size);
-                data = __DecodeUnsignedNumber(data, &offset);
-                if (position < start) {
-                    break;
-                }
-                end = start + size;
-                if (position <= end) {
-                    info->action = info->unwind + offset;
-                    break;
-                }
-            }
+        while ((action = *(unsigned char*)info->action & EXACTION_MASK) == 1) {
+            Branch(info);
         }
+        return action;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/mw/runtime", FindExceptionRecord__FPcP13ExceptionInfo);
-#endif
+
+static inline ExceptionRecord* BinarySearch(ExceptionRecord* table, unsigned int count, char* pc)
+{
+    int low = 0;
+    int middle;
+    int high = count - 1;
+    while (low <= high) {
+        middle = (low + high) >> 1;
+        ExceptionRecord* record = &table[middle];
+        if (pc < record->start) {
+            high = middle - 1;
+        }
+        else if (pc > record->start + (record->length & ~1)) {
+            low = middle + 1;
+        }
+        else {
+            return record;
+        }
+    }
+    return 0;
+}
+
+static void FindExceptionRecord(char* pc, ExceptionInfo* info)
+{
+    ExceptionRecord* record;
+    char* data;
+    unsigned int position, currentPC, gap, size, offset;
+
+    info->unwind = 0;
+    info->action = 0;
+    if (!__FindExceptionTable(info, pc)) {
+        return;
+    }
+    pc = (char*)((long)(int)pc & ~1);
+    if (!(record = BinarySearch(info->begin, info->end - info->begin, pc))) {
+        return;
+    }
+    if (record->length & 1) {
+        info->unwind = (char*)&record->unwind;
+    }
+    else {
+        info->unwind = record->unwind;
+    }
+    info->function = record->start;
+    position = pc - record->start;
+    data = __SkipUnwindInfo(info->unwind);
+    for (currentPC = 0;;) {
+        data = __DecodeUnsignedNumber(data, &gap);
+        if (!gap) {
+            return;
+        }
+        data = __DecodeUnsignedNumber(data, &size);
+        data = __DecodeUnsignedNumber(data, &offset);
+        currentPC += gap;
+        if (position < currentPC) {
+            return;
+        }
+        currentPC += size;
+        if (position <= currentPC) {
+            break;
+        }
+    }
+    info->action = info->unwind + offset;
+}
 
 INCLUDE_ASM("asm/main/nonmatchings/mw/runtime", __TransferControl__FP12ThrowContextP13ExceptionInfoPc);
 
@@ -1026,70 +1178,66 @@ void __SetupFrameInfo(ThrowContext* context, ExceptionInfo* info)
 {
     char* data = info->unwind;
     int hasFloats = *data & 0x40;
-    context->usesFp = *data & 0x20;
-    context->flags10 = *data & 0x10;
-    context->regCount = *data & 15;
-    data = __DecodeUnsignedNumber(data + 1, &context->frameSize);
-    data = __DecodeUnsignedNumber(data, &context->regOffset);
-    if (context->usesFp) {
-        context->frame = (char*)context->regs[30];
+    context->registers.usesFp = *data & 0x20;
+    context->registers.flags10 = *data & 0x10;
+    context->registers.regCount = *data & 15;
+    data = __DecodeUnsignedNumber(data + 1, &context->registers.frameSize);
+    data = __DecodeUnsignedNumber(data, &context->registers.regOffset);
+    if (context->registers.usesFp) {
+        context->frame = (char*)context->registers.regs[30];
     }
     else {
         context->frame = context->sp;
     }
     if (hasFloats) {
-        __DecodeUnsignedNumber(data, &context->fpCount);
+        __DecodeUnsignedNumber(data, &context->registers.fpCount);
     }
     else {
-        context->fpCount = 0;
+        context->registers.fpCount = 0;
     }
 }
 
-#ifdef NON_MATCHING
 char* __PopStackFrame(ThrowContext* context, ExceptionInfo* info)
 {
-    unsigned long regCount = context->regCount;
+    unsigned long regOffset = context->registers.regOffset;
     int hasFloats = *info->unwind & 0x40;
-    unsigned long frameSize = context->frameSize;
-    unsigned long regOffset = context->regOffset;
+    unsigned long frameSize = context->registers.frameSize;
+    unsigned long regCount = context->registers.regCount;
+    u_long128* registers;
+    int i;
     unsigned long fpCount;
-    char* floatEnd;
-    char* savedEnd;
+    unsigned int* floats;
+    char* pc;
+
     if (hasFloats) {
-        fpCount = context->fpCount;
-        floatEnd = context->frame + (int)regOffset + (int)((fpCount * 4 + 15) & ~15UL);
-        savedEnd = (char*)((unsigned long)floatEnd + regCount * 16);
+        fpCount = context->registers.fpCount;
+        floats = (unsigned int*)(context->frame + (int)regOffset + (int)((fpCount * 4 + 15) & ~15UL));
+        registers = (u_long128*)((unsigned long)floats + regCount * 16);
     }
     else {
-        savedEnd = context->frame + (int)regOffset + (int)(regCount * 16);
+        registers = (u_long128*)(context->frame + (int)regOffset + (int)(regCount * 16));
     }
-    if (context->usesFp) {
-        savedEnd += 16;
+    if (context->registers.usesFp) {
+        registers++;
     }
-    char* pc = *(char**)savedEnd;
-    if (context->usesFp) {
-        savedEnd -= 16;
-        context->regs[30] = *(u_long128*)savedEnd;
+    pc = *(char**)registers;
+    if (context->registers.usesFp) {
+        context->registers.regs[30] = *--registers;
     }
     else if (regCount == 9) {
-        savedEnd -= 16;
+        context->registers.regs[30] = *--registers;
         regCount--;
-        context->regs[30] = *(u_long128*)savedEnd;
     }
-    u_long128* registers = (u_long128*)(savedEnd - (int)regCount * 16);
-    int i;
+    registers -= regCount;
     for (i = 0; i < regCount; i++) {
-        context->regs[16 + i] = registers[i];
+        context->registers.regs[16 + i] = *registers++;
     }
     context->sp = context->frame + (int)frameSize;
     if (hasFloats) {
-        unsigned int* floats = (unsigned int*)(floatEnd - (int)fpCount * 4);
+        floats -= fpCount;
         for (i = 0; i < fpCount; i++) {
-            context->fpregs[20 + i] = floats[i];
+            context->registers.fpregs[20 + i] = *floats++;
         }
     }
     return pc;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/mw/runtime", __PopStackFrame__FP12ThrowContextP13ExceptionInfo);
-#endif
