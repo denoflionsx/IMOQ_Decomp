@@ -1225,3 +1225,13 @@ updates the queued length before copying bytes. Six compiler-only functions
 match exactly. The initializer retains distinct outer-validation and per-buffer
 error paths, but register allocation and delay-slot scheduling remain unresolved.
 YAML remains assembly, and the draft earns no linked source credit.
+
+
+`sdk/__kernel_sin.c` restores the fdlibm double-precision sine kernel, including
+the tiny-input conversion and optional tail correction. Typed m2c agrees with
+the [newlib reference](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/k_sin.c).
+Exact hexadecimal coefficients preserve the retail double words. EE GCC 2.96
+with the GCC 2.9 assembler preserves software floating-point call delay slots
+and the seven literal-pool entries, including the repeated `S1` coefficient.
+The following `init_jk_349C28` table belongs to `__kernel_rem_pio2f`; a separate
+assembly rodata segment preserves that ownership.
