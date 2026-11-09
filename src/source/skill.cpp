@@ -477,28 +477,44 @@ void ccSkillRequestParam(ccChar* cp, ccChar* tp, int id, int param)
     }
 }
 
-#ifdef NON_MATCHING
+static inline short SPOf(ccChar* c)
+{
+    return c->SP;
+}
+
+static inline void SetSP(ccChar* c, short sp)
+{
+    c->SP = sp;
+}
+
+static inline void SetNoteProcess(ccAnm* a, void (*func)(ccAnmNote*))
+{
+    a->funcNoteProcess = func;
+}
+
 ccSkill* _ccSkillRequest(ccChar* cp, ccChar* tp, int id, int type)
 {
-    ccBattleAbility* tbtElm;
-    ccBattleAbility* tbt;
-    int adef;
-    int atr;
-    char name[20];
-    int sf;
-    ccSkill* np;
     ccSkill* sp;
+    ccSkill* np;
+    int sf;
+    int ii;
+    char name[20];
+    int atr;
+    int adef;
+    ccBattleAbility* tbt;
+    ccBattleAbility* tbtElm;
     if (type == 0 || type == 2) {
-        np = SkillEntryTop;
-        while (np) {
-            if (np->creator == cp && np->ID == 1) {
+        sp = SkillEntryTop;
+        while (sp) {
+            np = sp->next;
+            if (sp->creator == cp && sp->ID == 1) {
                 cp->skillStatus = 0;
-                np->endFlag = 1;
+                sp->endFlag = 1;
             }
-            np = np->next;
+            sp = np;
         }
-        if (type == 0 && id >= 2 && !(ccGetSkillParam(id)->type & 0x50000) && id != 178 && id != 179 && id != 180) {
-            cp->SP -= ccGetSkillParam(id)->cost;
+        if (type == 0 && id > 1 && !(ccGetSkillParam(id)->type & 0x50000) && id != 178 && id != 179 && id != 180) {
+            SetSP(cp, SPOf(cp) - ccGetSkillParam(id)->cost);
         }
     }
     sp = 0;
@@ -550,7 +566,7 @@ ccSkill* _ccSkillRequest(ccChar* cp, ccChar* tp, int id, int type)
             strcpy(name, "ANM_");
             strcat(name, ccGetSkillParam(id)->filename);
             sp->nTrack->SetAnm((ccAnmChunk*)sp->nCcs->GetChunkAdrsF(name, 0), 0);
-            sp->nTrack->funcNoteProcess = ccSkillCheckNote;
+            SetNoteProcess(sp->nTrack, ccSkillCheckNote);
         }
         if (id != 1 && !(sp->skillType & 0x70000) && (type == 0 || type == 2) && (cp->base->type & 5) && ccCheckTarget(tp)) {
             if (tp->base->type & 0xE0) {
@@ -565,7 +581,7 @@ ccSkill* _ccSkillRequest(ccChar* cp, ccChar* tp, int id, int type)
                     adef = ccGetBossParam(tp->base->id)->Exdefense;
                 }
                 else {
-                    return sp;
+                    goto end;
                 }
                 if ((!(adef & 1) || !(sp->skillType & 1) || tbtElm->pDef < tbt->pDef) && (!(adef & 2) || !(sp->skillType & 2) || tbtElm->mDef < tbt->mDef)) {
                     atr = ccSkillAttributeCheck(ccGetSkillParam(id));
@@ -576,11 +592,9 @@ ccSkill* _ccSkillRequest(ccChar* cp, ccChar* tp, int id, int type)
             }
         }
     }
+end:
     return sp;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", _ccSkillRequest__FP6ccCharP6ccCharii);
-#endif
 
 int ccSkillEntryCheck(ccSkill* ptr)
 {
@@ -2152,16 +2166,6 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", _ccSkillModifyCondition__FP6ccCharP6ccChari);
 #endif
-
-static inline short SPOf(ccChar* c)
-{
-    return c->SP;
-}
-
-static inline void SetSP(ccChar* c, short sp)
-{
-    c->SP = sp;
-}
 
 void ccSkill::ConditionModifySystem()
 {
