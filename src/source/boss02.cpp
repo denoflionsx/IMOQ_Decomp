@@ -1775,7 +1775,6 @@ void ccBoss02::UnLockTarget()
     ResetData();
 }
 
-#ifdef NON_MATCHING
 void ccBoss02::DmgCheckCount()
 {
     if (actNum == 11 && EPITAPH_FLG == 0) {
@@ -1801,12 +1800,8 @@ void ccBoss02::DmgCheckCount()
                 return;
             }
         }
-        else {
-            if (DmgCount - HP < 0) {
-                DmgCount = HP;
-                return;
-            }
-            return;
+        else if (DmgCount - HP < 0) {
+            DmgCount = HP;
         }
         break;
     case 1:
@@ -1828,9 +1823,6 @@ void ccBoss02::DmgCheckCount()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", DmgCheckCount__8ccBoss02Fv);
-#endif
 
 void ccBoss02::MagicSquare()
 {
@@ -2467,11 +2459,10 @@ void ccBoss02Slave::SetStartPosition()
     }
 }
 
-#ifdef NON_MATCHING
 void ccBoss02Slave::Think()
 {
-    sceVu0FVECTOR sub;
     sceVu0FVECTOR Test;
+    sceVu0FVECTOR sub;
     ClearVector(Test);
     switch (actNum) {
     case 0:
@@ -2499,7 +2490,7 @@ void ccBoss02Slave::Think()
         SetStartPosition();
         return;
     case 7:
-        if (StartCount > 0) {
+        if (0 < StartCount) {
             StartCount--;
         }
         targetDirc = ccGetDirc(pos, TargetPOS);
@@ -2548,9 +2539,6 @@ void ccBoss02Slave::Think()
         return;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", Think__13ccBoss02SlaveFv);
-#endif
 
 #ifdef NON_MATCHING
 void ccBoss02Slave::EnemyBurst()
