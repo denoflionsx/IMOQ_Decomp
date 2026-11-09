@@ -19,6 +19,8 @@
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
+static const float sSlowdownRate = 5.0f;
+
 extern ccChar* cmndPcRoot;
 extern ccParticleGeneratorParam GomoraGenerator[];
 extern ccParticleForceFieldParam GomoraGeneratorForceField[];
@@ -519,8 +521,13 @@ void kyviaGomora::Affect()
     }
 }
 
-#ifdef NON_MATCHING
-// Actions 1 and 5 load the SpdDown arguments in the opposite order.
+// Inferred transition API; the name is ours.
+static inline void ChangeActionAndSlow(ccBoss* boss, int action, int forbid, int anm)
+{
+    boss->ChangeAction(action, forbid, anm);
+    boss->SpdDown(0.0f, 5.0f);
+}
+
 void kyviaGomora::Action()
 {
     ccParticleGenerator* gp;
@@ -542,7 +549,7 @@ void kyviaGomora::Action()
         if (anmStatus) {
             ChangeAction(0, 0, 4);
         }
-        SpdDown(0.0f, 5.0f);
+        SpdDown(0.0f, sSlowdownRate);
         break;
     case 2:
         switch (actProccess) {
@@ -555,7 +562,7 @@ void kyviaGomora::Action()
         if (anmStatus) {
             ChangeAction(0, 0, 4);
         }
-        SpdDown(0.0f, 5.0f);
+        SpdDown(0.0f, sSlowdownRate);
         break;
     case 3:
         if (actProccess) {
@@ -676,7 +683,7 @@ void kyviaGomora::Action()
         }
         break;
     case 4:
-        SpdDown(0.0f, 5.0f);
+        SpdDown(0.0f, sSlowdownRate);
         dirc[1] -= 0.16f;
         if (dirc[1] > 3.1415927f) {
             dirc[1] -= 6.2831855f;
@@ -689,8 +696,7 @@ void kyviaGomora::Action()
         }
         break;
     case 5:
-        ChangeAction(0, 1, 4);
-        SpdDown(0.0f, 5.0f);
+        ChangeActionAndSlow(this, 0, 1, 4);
         break;
     case 11:
         ChangeAction(0, 1, 4);
@@ -741,9 +747,6 @@ void kyviaGomora::Action()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaGomora", Action__11kyviaGomoraFv);
-#endif
 
 void kyviaGomora::Main()
 {
