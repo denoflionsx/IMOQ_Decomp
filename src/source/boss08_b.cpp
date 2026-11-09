@@ -101,7 +101,14 @@ public:
     ~ccBoss08Root();
     void Order(int order);
     void Think();
-    void PreDrawAnm();
+
+    void PreDrawAnm()
+    {
+        float s[4] = { 1.5f, 1.5f, 1.5f, 1.0f };
+
+        anmStatus = anm->AnimateForward();
+        anm->SetMatrix_PosRotZYXScale(pos, dirc, s);
+    }
 }; /* size 0x29360 */
 typedef char check_size_ccBoss08Root[sizeof(ccBoss08Root) == 0x29360 ? 1 : -1];
 
@@ -194,8 +201,6 @@ public:
     int EntryRoot();
 }; /* size 0xFA5E0 */
 typedef char check_size_ccBoss08_b[sizeof(ccBoss08_b) == 0xFA5E0 ? 1 : -1];
-
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_b", lit1033_5EC720);
 
 static inline int CheckFadeOf(int id)
 {
@@ -1584,5 +1589,3 @@ void ccBoss08Root::Think()
     }
     }
 }
-
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", PreDrawAnm__12ccBoss08RootFv);
