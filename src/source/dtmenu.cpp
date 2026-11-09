@@ -11,6 +11,7 @@
 #include "source/menuwin.h"
 #include "source/message.h"
 #include "source/mother.h"
+#include "source/sdmng.h"
 #include "source/sndlib.h"
 #include "system/fade.h"
 #include "system/font.h"
@@ -115,6 +116,22 @@ static inline void SetScale(ccSprite* s, float x, float y)
 {
     s->sx = x;
     s->sy = y;
+}
+
+// Inferred ccSaveSys accessors; the names are ours.
+static inline int GetPort(ccSaveSys* s)
+{
+    return s->port;
+}
+
+static inline int GetFileNum(ccSaveSys* s)
+{
+    return s->fileNum;
+}
+
+static inline void SetCursol(ccMessage* m, int c)
+{
+    m->cursol = c;
 }
 
 static inline void SetDeleteFunc(ccTscb* t, void (*f)(void*), void* p)
@@ -1486,7 +1503,330 @@ void ccDtMenu::SaveSelMenu()
     m1 = ccKanjiStrSeparate(str, 1);
     ccMsg->DispInfo(ccKanjiStrSeparate(str, 0), m1, m2, 0);
 }
-INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", SaveMenu__8ccDtMenuFv);
+// Drives ccSaveSys: pick a card slot, then a file, then save. Results with 0x3000 or 0x8000 set
+// are prompts that wait for a confirmation before the save system continues.
+void ccDtMenu::SaveMenu()
+{
+    ccMenuList* ml = &menuListDt[menu];
+    int key;
+    char* msg;
+    char* m0;
+    char* m1;
+    char* m2;
+    char* m3;
+    ccMsgData m;
+
+    switch (proccess) {
+    case 0:
+        saveSys->StartReq(3);
+        menuStatus = 0;
+        ml->disp = 4;
+        ml->index = GetPort(saveSys);
+        ml->page = GetFileNum(saveSys);
+        ml->select = ml->index;
+        ml->sx = 4;
+        waitCount = 0;
+        proccess++;
+    case 1:
+        if (menuStatus == 0 && waitCount == 0) {
+            exceptionDisp = 1;
+            menuStatus = 1;
+            ml->disp = 4;
+            ml->x = 11;
+            ml->y = 2;
+            saveSys->SlotSelectReq();
+            menuWindow->InitCursol(1);
+            proccess++;
+        }
+        break;
+    case 2:
+        ml->select = ml->index;
+        Select(0, 0);
+        ml->index = ml->select;
+        if (ccSys->pad[0].push & saveData->assignPADcancel) {
+            if (GameStatus(game) != 1) {
+                ccSeOn(0x13);
+            }
+            else {
+                ccSeOn(7);
+            }
+            key = saveData->assignPADcancel;
+        }
+        else if (ccSys->pad[0].push & saveData->assignPADok) {
+            if (GameStatus(game) != 1) {
+                ccSeOn(0x12);
+            }
+            else {
+                ccSeOn(4);
+            }
+            key = saveData->assignPADok;
+        }
+        else {
+            key = 0;
+        }
+        if (key == saveData->assignPADok) {
+            menuWindow->InitCursol(1);
+            saveSys->LoadInfoReq(ml->index);
+            menuStatus = 3;
+            ml->select = 0;
+            waitCount = 10;
+            proccess++;
+        }
+        else if (key == saveData->assignPADcancel) {
+            menuWindow->InitCursol(1);
+            proccess = 100;
+        }
+        break;
+    case 3:
+        if (saveSys->result == 1) {
+            proccess++;
+        }
+        break;
+    case 4:
+        if (menuStatus == 0 && waitCount == 0) {
+            exceptionDisp = 0;
+            ml->disp = 4;
+            ml->x = 24;
+            ml->y = 12;
+            ml->select = ml->page;
+            menuWindow->InitCursol(1);
+            saveSys->SaveSelectReq();
+            proccess++;
+        }
+        break;
+    case 5:
+        if (saveSys->result == 0x19) {
+            exceptionDisp = 2;
+            menuStatus = 1;
+            ml->select = ml->page;
+            Select(0, 0);
+            ml->page = ml->select;
+            if (ccSys->pad[0].push & saveData->assignPADcancel) {
+                if (GameStatus(game) != 1) {
+                    ccSeOn(0x13);
+                }
+                else {
+                    ccSeOn(7);
+                }
+                key = saveData->assignPADcancel;
+            }
+            else if (ccSys->pad[0].push & saveData->assignPADok) {
+                if (GameStatus(game) != 1) {
+                    ccSeOn(0x12);
+                }
+                else {
+                    ccSeOn(4);
+                }
+                key = saveData->assignPADok;
+            }
+            else {
+                key = 0;
+            }
+            if (key == saveData->assignPADok) {
+                menuWindow->InitCursol(1);
+                saveSys->SaveDataReq(ml->page);
+                menuStatus = 3;
+                ml->select = 0;
+                waitCount = 10;
+                proccess++;
+            }
+            else if (key == saveData->assignPADcancel) {
+                menuWindow->InitCursol(1);
+                menuStatus = 3;
+                waitCount = 10;
+                proccess = 1;
+            }
+        }
+        break;
+    case 6:
+        if (saveSys->result == 1) {
+            proccess++;
+        }
+        break;
+    case 7:
+        if (waitCount == 0 && saveSys->result == 1) {
+            proccess = 4;
+        }
+        break;
+    case 100:
+        saveSys->EndReq();
+        menuStatus = 3;
+        proccess++;
+        break;
+    case 101:
+        if (menuStatus == 0) {
+            exceptionDisp = 0;
+            menuNext = -1;
+            menuStatus = 3;
+            if (still == 1) {
+                ccWakeAllThread();
+                Disp();
+                ccBreathThread(1);
+                still = 0;
+                fontOnFlip();
+                menuLayer->OnFlipExcept();
+            }
+        }
+        break;
+    }
+    if (waitCount > 0) {
+        waitCount--;
+    }
+    else {
+        waitCount = 0;
+    }
+    if (proccess < 100) {
+        int result;
+        int code;
+        int ask;
+
+        result = saveSys->result;
+        code = result & 0xFFF;
+        if (code == 0 && proccess != 1) {
+            saveSys->NextProccess(0);
+            menuStatus = 3;
+            waitCount = 10;
+            proccess = 1;
+        }
+        if (code == 2) {
+            saveSys->LoadInfoReq(ml->index);
+        }
+        // ml->sx remembers the last result so each error sounds once.
+        if (code == 0x1C) {
+            if (result != ml->sx) {
+                ccSeOn(0x4A);
+                waitCount = 10;
+            }
+        }
+        else if (code == 0x26) {
+            if (result != ml->sx) {
+                ccSeOn(0x4A);
+                waitCount = 10;
+            }
+        }
+        else if (code == 0x22) {
+            if (result != ml->sx) {
+                ccSeOn(0x4A);
+                waitCount = 10;
+            }
+        }
+        code = result & 0x3000;
+        if (code) {
+            if (menuStatus != 0 && menuStatus != 3) {
+                menuStatus = 3;
+                waitCount = 10;
+            }
+            if (waitCount == 0) {
+                int ok;
+
+                if (ccSys->pad[0].push & saveData->assignPADok) {
+                    if (GameStatus(game) != 1) {
+                        ccSeOn(0x12);
+                    }
+                    else {
+                        ccSeOn(4);
+                    }
+                    ok = saveData->assignPADok;
+                }
+                else {
+                    ok = 0;
+                }
+                if (ok) {
+                    saveSys->NextProccess(0);
+                    waitCount = 10;
+                    SetCursol(ccMsg, 0);
+                }
+            }
+        }
+        ask = result & 0x8000;
+        if (ask) {
+            if (menuStatus == 0 && waitCount == 0) {
+                exceptionDisp = 0;
+                menuStatus = 1;
+                ml->disp = 11;
+                ml->x = 6;
+                ml->y = 2;
+                ml->select = 1;
+                menuWindow->InitCursol(1);
+                msg = dialogDefault;
+                menuKanji->Extract(msg);
+            }
+            if (waitCount == 0) {
+                Select(0, 0);
+                if (ccSys->pad[0].push & saveData->assignPADcancel) {
+                    if (GameStatus(game) != 1) {
+                        ccSeOn(0x13);
+                    }
+                    else {
+                        ccSeOn(7);
+                    }
+                    key = saveData->assignPADcancel;
+                }
+                else if (ccSys->pad[0].push & saveData->assignPADok) {
+                    if (GameStatus(game) != 1) {
+                        ccSeOn(0x12);
+                    }
+                    else {
+                        ccSeOn(4);
+                    }
+                    key = saveData->assignPADok;
+                }
+                else {
+                    key = 0;
+                }
+                if (key == saveData->assignPADok) {
+                    saveSys->NextProccess(1 - ml->select);
+                    menuStatus = 3;
+                    waitCount = 10;
+                }
+                else if (key == saveData->assignPADcancel) {
+                    saveSys->NextProccess(0);
+                    menuStatus = 3;
+                    waitCount = 10;
+                }
+            }
+        }
+        ml->sx = result;
+        if (waitCount == 0) {
+            msg = saveSys->GetMessage(result);
+            if (msg) {
+                if (result & 0x1B000) {
+                    m0 = ccKanjiStrSeparate(msg, 0);
+                    m1 = ccKanjiStrSeparate(msg, 1);
+                    m2 = ccKanjiStrSeparate(msg, 2);
+                    m3 = ccKanjiStrSeparate(msg, 3);
+                    if (!*m0) {
+                        m0 = 0;
+                    }
+                    if (!*m1) {
+                        m1 = 0;
+                    }
+                    if (!*m2) {
+                        m2 = 0;
+                    }
+                    if (!*m3) {
+                        m3 = 0;
+                    }
+                    ccMsg->DispInfo(m0, m1, m2, m3);
+                    if (code) {
+                        SetCursol(ccMsg, 1);
+                    }
+                    else if (!ask) {
+                        SetCursol(ccMsg, 3);
+                    }
+                }
+                else if (menuStatus) {
+                    m.emode = 0x100;
+                    m.str[0] = 0;
+                    m.str[1] = ccKanjiStrSeparate(msg, 0);
+                    m.str[2] = ccKanjiStrSeparate(msg, 1);
+                    m.str[3] = ccKanjiStrSeparate(msg, 2);
+                    ccMsg->DispMsg(&m, 0);
+                }
+            }
+        }
+    }
+}
 #ifndef NON_MATCHING
 INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit2394);
 INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit2395);
