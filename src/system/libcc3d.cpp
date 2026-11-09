@@ -74,6 +74,11 @@ public:
 
 extern unsigned long alphaBlendTbl[];
 
+class ccShadowModel : public ccModel {
+public:
+    /* 0x40 */ ccCoord* coord;
+}; /* size 0x44 */
+
 class ccModifier {
 public:
     /* 0x00 */ ccModifier* next;
@@ -1249,8 +1254,24 @@ void ccMorpher::SetTargetNum(int num)
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Modify__9ccMorpherFP16ccDrawModelParam);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Duplicate__5ccObjFUi);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Init__5ccObjFP10ccObjChunkPP7ccCoordUi);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", __dt__5ccObjFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetModel__5ccObjFP7ccModel);
+ccObj::~ccObj()
+{
+    if (dupModel && model) {
+        delete model;
+    }
+    if (dupShadow && shadow) {
+        delete shadow;
+    }
+}
+void ccObj::SetModel(ccModel* model)
+{
+    if (this->model && dupModel) {
+        delete this->model;
+    }
+    dispSW = model ? 3 : 0;
+    dupModel = 0;
+    this->model = model;
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetRenderState__5ccObjF20CC_RENDER_STATE_TYPEi);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Init__6ccPartFP11ccPartChunk);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Init__5ccEffFP10ccEffChunki);
