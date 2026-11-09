@@ -588,7 +588,57 @@ void ccStream::MakeAnimeIndex(ccAnmChunk* anmChunk)
 #else
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", MakeAnimeIndex__8ccStreamFP10ccAnmChunk);
 #endif
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", CompleteIndexChunkAdrs__8ccStreamFv);
+// External references (chunk == 4) are resolved by path against the other loaded
+// streams, both into this stream and from earlier streams still waiting on it.
+void ccStream::CompleteIndexChunkAdrs()
+{
+    ccStream* ccs;
+    ccChunkIndex* index;
+    int i;
+    int j;
+    unsigned int l_chunkIndexNum;
+
+    for (ccs = ccscRoot; ccs; ccs = ccs->next) {
+        if (ccs != this && ccs->chunkFlag) {
+            chunkFlag = 0;
+            for (i = 0; i < ccs->chunkIndexNum; i++) {
+                index = &ccs->chunkIndex[i];
+                if ((int)index->chunk == 4) {
+                    for (j = 0; j < chunkIndexNum; j++) {
+                        if (ccCmpChunkPathName(index->path, index->name, &chunkIndex[j], 2)) {
+                            index->ccstag = chunkIndex[j].ccstag;
+                            index->chunk = chunkIndex[j].chunk;
+                            goto found;
+                        }
+                    }
+                    chunkFlag = 1;
+                }
+            found:;
+            }
+            ccs->chunkFlag = chunkFlag;
+        }
+    }
+    chunkFlag = 0;
+    l_chunkIndexNum = chunkIndexNum;
+    for (i = 0; i < l_chunkIndexNum; i++) {
+        index = &chunkIndex[i];
+        if ((int)index->chunk == 4) {
+            for (ccs = ccscRoot; ccs; ccs = ccs->next) {
+                if (ccs != this) {
+                    for (j = 0; j < ccs->chunkIndexNum; j++) {
+                        if (ccCmpChunkPathName(index->path, index->name, &ccs->chunkIndex[j], 2)) {
+                            index->ccstag = ccs->chunkIndex[j].ccstag;
+                            index->chunk = ccs->chunkIndex[j].chunk;
+                            goto resolved;
+                        }
+                    }
+                }
+            }
+            chunkFlag = 1;
+        }
+    resolved:;
+    }
+}
 #ifdef NON_MATCHING
 // The index and chunk pointers take each other's registers.
 // Index links are stored as (index << 2) | 1 until resolved. The name is ours.
