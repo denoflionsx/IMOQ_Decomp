@@ -16,6 +16,12 @@
 #include "system/sysmem.h"
 #include "system/system.h"
 
+void ccModelDmaTag_SetTag(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type);
+void ccModelDmaTag_SetVertex(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaVertex* vertexData);
+void ccModelDmaTag_SetNormal(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaNormal* normalData);
+void ccModelDmaTag_SetColor(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaColor* colorData);
+void ccModelDmaTag_SetST(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaST* stData);
+
 float lightVector[4] = { 0.0f, 0.0f, -1.0f, 0.0f };
 
 void ccClutChunk::Init(ccChunkIndex* index, ccClutChunkDesc* desc)
@@ -648,18 +654,56 @@ INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ChangeClut__7ccClumpFP11ccCl
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetFogSw__7ccClumpFi);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetShadowSw__7ccClumpFi);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetTransparency__7ccClumpFf);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccModelDmaTag_GetUseSize__FUiUs);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccModelDmaVertex_GetUseSize__FUi);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccModelDmaNormal_GetUseSize__FUi);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccModelDmaColor_GetUseSize__FUi);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccModelDmaST_GetUseSize__FUi);
+// DMA tag bytes for vertexNum vertices, sent in 48-vertex blocks.
+unsigned int ccModelDmaTag_GetUseSize(unsigned int vertexNum, unsigned short type)
+{
+    unsigned int n;
+
+    n = (vertexNum + 47) / 48;
+    return (n * (((type & 1) ? 1 : 2) + 5 + ((type & 1) ? 0 : 1) + ((type & 0x400) ? 0 : 1)) + 2) * 16;
+}
+unsigned int ccModelDmaVertex_GetUseSize(unsigned int vertexNum)
+{
+    unsigned int size;
+
+    size = (vertexNum * sizeof(ccModelDmaVertex) + 15) & ~15;
+    return size;
+}
+unsigned int ccModelDmaNormal_GetUseSize(unsigned int vertexNum)
+{
+    unsigned int size;
+
+    size = (vertexNum * 4 + 15) & ~15;
+    return size;
+}
+unsigned int ccModelDmaColor_GetUseSize(unsigned int vertexNum)
+{
+    unsigned int size;
+
+    size = (vertexNum * sizeof(ccModelDmaColor) + 15) & ~15;
+    return size;
+}
+unsigned int ccModelDmaST_GetUseSize(unsigned int vertexNum)
+{
+    unsigned int size;
+
+    size = (vertexNum * sizeof(ccModelDmaST) + 15) & ~15;
+    return size;
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccModelDmaTag_SetTag__FP10_sceDmaTagUiUs);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccModelDmaTag_SetVertex__FP10_sceDmaTagUiUsP16ccModelDmaVertex);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccModelDmaTag_SetNormal__FP10_sceDmaTagUiUsP16ccModelDmaNormal);
 INCLUDE_RODATA("asm/main/nonmatchings/system/libcc3d", defaultDmaColorData$5149);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccModelDmaTag_SetColor__FP10_sceDmaTagUiUsP15ccModelDmaColor);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccModelDmaTag_SetST__FP10_sceDmaTagUiUsP12ccModelDmaST);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccModelDmaData_SetDmaTag__FP6ccMmatUs);
+void ccModelDmaData_SetDmaTag(ccMmat* mmat, unsigned short type)
+{
+    ccModelDmaTag_SetTag(mmat->dmaTagData, mmat->vertexNum, type);
+    ccModelDmaTag_SetVertex(mmat->dmaTagData, mmat->vertexNum, type, mmat->vertexData);
+    ccModelDmaTag_SetNormal(mmat->dmaTagData, mmat->vertexNum, type, mmat->normalData);
+    ccModelDmaTag_SetColor(mmat->dmaTagData, mmat->vertexNum, type, mmat->colorData);
+    ccModelDmaTag_SetST(mmat->dmaTagData, mmat->vertexNum, type, mmat->stData);
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccSetFogBlendColor__FRfRUifi);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccSetModelPacket__FP16ccDrawModelParam);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccSetMatrixPacket__FP16ccDrawModelParam);
