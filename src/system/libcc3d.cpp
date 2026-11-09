@@ -1712,7 +1712,97 @@ ccClump::~ccClump()
         ccFree(objTbl);
     }
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Duplicate__7ccClumpFUi);
+inline ccCoord::ccCoord(ccCoord& orig)
+{
+    sceVu0CopyMatrix(matrix, orig.matrix);
+    sceVu0CopyMatrix(lwMatrix, orig.lwMatrix);
+    parent = orig.parent;
+    ccstag = orig.ccstag;
+    matCalcSW = orig.matCalcSW;
+    flag = orig.flag;
+    localtp = orig.localtp;
+    worldtp = orig.worldtp;
+}
+
+// Shares the source's model and shadow; Duplicate decides what to copy.
+inline ccObj::ccObj(ccObj& orig)
+    : ccCoord(orig)
+{
+    index = orig.index;
+    model = orig.model;
+    shadow = orig.shadow;
+    dispSW = orig.dispSW;
+    shadowSW = orig.shadowSW;
+    fogSW = orig.fogSW;
+    aa1SW = orig.aa1SW;
+    dupModel = 0;
+    dupShadow = 0;
+    partFlag = orig.partFlag;
+}
+
+// Points a boned model at its clump's object table.
+inline void ccModel::SetBoneObjTbl(ccCoord** boneObjTbl, unsigned int boneObjNum)
+{
+    if (type & 4) {
+        objTbl = boneObjTbl;
+        objNum = boneObjNum;
+    }
+}
+
+inline void ccObj::SetBoneObjTbl(ccCoord** boneObjTbl, unsigned int boneObjNum)
+{
+    if (model) {
+        model->SetBoneObjTbl(boneObjTbl, boneObjNum);
+    }
+}
+
+void ccClump::Duplicate(unsigned int dup)
+{
+    ccCoord** oldObjTbl;
+    int i;
+
+    if (dup & 0x8000) {
+        oldObjTbl = objTbl;
+        objTbl = (ccCoord**)ccMalloc(objNum * sizeof(ccCoord*));
+        for (i = 0; i < objNum; i++) {
+            if (oldObjTbl[i]) {
+                switch (oldObjTbl[i]->ccstag) {
+                case 0x100:
+                    objTbl[i] = new ccObj(*(ccObj*)oldObjTbl[i]);
+                    if (dupObj) {
+                        ccHalt();
+                        delete (ccObj*)oldObjTbl[i];
+                    }
+                    break;
+                case 0xE00:
+                    ccHalt();
+                    break;
+                case 0xD00:
+                    ccHalt();
+                    break;
+                }
+            }
+        }
+        SetParent();
+        dupObj = 1;
+    }
+    for (i = 0; i < objNum; i++) {
+        if (objTbl[i]) {
+            switch (objTbl[i]->ccstag) {
+            case 0x100:
+                ((ccObj*)objTbl[i])->Duplicate(dup);
+                ((ccObj*)objTbl[i])->SetBoneObjTbl(objTbl, objNum);
+                break;
+            case 0xE00:
+                ccHalt();
+                break;
+            case 0xD00:
+                ccHalt();
+                break;
+            }
+        }
+    }
+}
 void ccClump::HitEnable()
 {
     int i;
