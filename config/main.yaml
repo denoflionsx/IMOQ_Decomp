@@ -634,7 +634,7 @@ segments:
   - [0x277b28, .sdata, system/thread]
   - [0x277b2c, .sdata, source/camera]
   - [0x277b34, .sdata, source/mother]
-  - [0x277b90, sdata, source/dtmenu]
+  - [0x277b90, .sdata, source/dtmenu]
   - [0x277ba0, sdata, source/sdmng]
   - [0x277c74, .sdata, source/sndSYS]
   - [0x277cac, pad, pad_277CAC]
