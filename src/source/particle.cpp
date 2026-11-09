@@ -1,6 +1,7 @@
 #define PARTICLE_IMPL
 
 #include "include_asm.h"
+#include "math.h"
 #include "source/common.h"
 #include "source/particle.h"
 #include "system/libcc3d.h"
@@ -101,6 +102,22 @@ public:
     }
 }; /* size 0x18 */
 
+class ccEffect {
+public:
+    /* 0x00 */ sceVu0FVECTOR pos;
+    /* 0x10 */ sceVu0FVECTOR offset;
+    /* 0x20 */ sceVu0FVECTOR rot;
+    /* 0x30 */ sceVu0FVECTOR speed;
+    /* 0x40 */ sceVu0FVECTOR scale;
+    /* 0x50 */ sceVu0FVECTOR posT;
+    /* 0x60 bit 0 */ unsigned char distSW : 1;
+    /* 0x60 bit 1 */ unsigned char dispSW : 1;
+    /* 0x60 bit 2 */ unsigned char pauseSW : 1;
+    /* 0x60 bit 3 */ unsigned char endFlag : 1;
+    /* 0x64 */ char unk64[0xB0 - 0x64]; // not reconstructed yet
+    /* 0xB0 */ unsigned int sn;
+}; /* size 0xc0 */
+
 // Status particles shown on a character, one generator per condition.
 class ccConditionEffect {
 public:
@@ -121,6 +138,7 @@ extern ccParticleGeneratorParam particleGeneratorTbl[];
 void ccParticleCtrlAddGenerator(ccParticleGenerator* gp);
 void ccParticleCtrlParticleCountUp();
 ccParticle* ccParticleCtrlGenerateParticle();
+ccParticle* ccParticleSetup(int t, float* pos, int life, int x, ccParticleGenerator* gp);
 
 // Inferred inline API; the name is ours.
 inline void SetSyncPos(ccParticleGenerator* gp, float* p)
@@ -421,7 +439,36 @@ INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleDying__FP6ccChar)
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleNoDamage__FP6ccChar);
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleAttributeCritical__FP6ccChar);
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleAttributeGuard__FP6ccCharP6ccChar);
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleExplode__FPfPffi);
+void ccParticleExplode(float* pos, float* speed, float scale, int type)
+{
+    int pt;
+    ccParticle* pp;
+
+    switch (type) {
+    case 0:
+        pt = 10;
+        break;
+    case 1:
+        pt = 155;
+        break;
+    case 2:
+        pt = 44;
+        break;
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+        pt = type + 202;
+        break;
+    }
+    pp = ccParticleSetup(pt, pos, -1, 0, 0);
+    if (pp) {
+        sceVu0CopyVector(pp->velocity, speed);
+        pp->speed = fabs(sqrtf(sceVu0InnerProduct(pp->velocity, pp->velocity)));
+        pp->scale[0] = pp->scale[1] = scale;
+    }
+}
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", Calc__20ccParticleForceFieldFPv);
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", __ct__19ccParticleGeneratorFP24ccParticleGeneratorParamP25ccParticleForceFieldParamP25ccParticleForceFieldParamP25ccParticleForceFieldParamP25ccParticleForceFieldParam);
 ccParticleGenerator::~ccParticleGenerator()
@@ -576,7 +623,28 @@ INCLUDE_ASM("asm/main/nonmatchings/source/particle", DelGenerator__14ccParticleC
 #endif
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", Main__14ccParticleCtrlFv);
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", __ct__17ccConditionEffectFP6ccChari);
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", __dt__17ccConditionEffectFv);
+// now is 0 to fade the generators out, or -1 to remove them at once.
+ccConditionEffect::~ccConditionEffect()
+{
+    int i;
+    ccEffect* ep;
+
+    for (i = 0; i < 5; i++) {
+        if (gene[i]) {
+            if (now == 0) {
+                gene[i]->ParticleKill();
+            }
+            else if (now == -1) {
+                gene[i]->ParticleDelete();
+            }
+            gene[i] = 0;
+        }
+    }
+    ep = (ccEffect*)eff;
+    if (ep && effSN == ep->sn) {
+        ep->endFlag = 1;
+    }
+}
 #ifdef NON_MATCHING
 // Retail loads conditionNum before setting up the constructor's other arguments.
 ccConditionEffect* setConditionEffect(ccChar* cp)
