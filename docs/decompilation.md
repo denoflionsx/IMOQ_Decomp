@@ -1344,3 +1344,17 @@ All writable state remains assembly, including the DMA descriptor's relocatable
 assembler-named reference and unresolved callback-stack allocation. YAML and
 the diagnostic literal remain assembly; neighboring unused math constants
 receive no source credit. The draft earns no linked source credit.
+
+
+`sdk/sceGsSetDefDispEnv.c` is an unlinked EE GCC 2.9 draft of default display
+setup. Typed m2c recovers NTSC/PAL origins, interlace and frame-mode handling,
+horizontal magnification, framebuffer width, and background clearing. The
+[reference SDK declaration](https://github.com/parappadev/parappa2/blob/main/include/rtl/ee/libgraph.h)
+returns `void`; the existing double-buffer caller's unused `int` declaration
+is ABI-compatible. The packed words preserve retail's explicit coordinate
+masks and unmasked dimension shifts rather than assigning individual bitfields.
+A local raw display packer keeps the runtime video-mode origins explicit.
+
+Division placement, multiply scheduling, and packed-expression register
+allocation remain unresolved. YAML and the diagnostic literal stay assembly,
+and the draft earns no linked source credit.
