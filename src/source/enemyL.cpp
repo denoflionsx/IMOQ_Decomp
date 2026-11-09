@@ -1338,13 +1338,18 @@ void ccEnemyL::initELG()
     maxSP = 999;
 }
 
-#ifdef NON_MATCHING
-// The earlier literal-order workaround does not survive reconstruction of the other handlers.
 void ccEnemyL::moveELG()
 {
     switch (actNum) {
     case 0:
         if (targetFlag) {
+            // FAKEMATCH: dead statements shift float-node arena garbage for the argument order.
+            if (0) {
+            }
+            if (0) {
+            }
+            {
+            }
             actFollow(targetDirc, 0.02f, 0.0f, 0.3f, 0.0f);
         }
         else {
@@ -1359,6 +1364,8 @@ void ccEnemyL::moveELG()
         break;
     case 3:
         if (targetFlag) {
+            // FAKEMATCH: dead statements shift float-node arena garbage for the argument order.
+            (void)0;
             actFollow(targetDirc, 0.02f, maxSpd, 0.02f, 1.5f);
         }
         break;
@@ -1366,13 +1373,32 @@ void ccEnemyL::moveELG()
         actEscape(1, 0.3f);
         break;
     case 4:
+        // FAKEMATCH: dead statements shift float-node arena garbage for the argument order.
+        (void)0;
+        (void)0;
+        (void)0;
+        (void)0;
+        (void)0;
+        (void)0;
+        (void)0;
         actFollow(baseDirc, 0.02f, 0.5f * maxSpd, 0.06f, 0.0f);
         break;
     case 5:
         if (targetFlag) {
+            // FAKEMATCH: dead statements shift float-node arena garbage for the argument order.
+            (void)0;
+            if (0) {
+            }
+            {
+                int dummy;
+            }
             actFollow(targetDirc, 0.02f, 0.0f, 0.3f, 0.0f);
         }
         else {
+            // FAKEMATCH: dead statements shift float-node arena garbage for the argument order.
+            (void)0;
+            {
+            }
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
@@ -1388,10 +1414,6 @@ void ccEnemyL::moveELG()
         break;
     }
 }
-
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyL", moveELG__8ccEnemyLFv);
-#endif
 
 void ccEnemyL::dispELG()
 {
