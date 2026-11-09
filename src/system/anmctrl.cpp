@@ -126,7 +126,54 @@ void ccAnmCtrlFloat_Set(float& val, char*& work, unsigned int time, unsigned int
     }
     }
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ccAnmCtrlFloat_SetCtrl__FP14ccStreamReaderRPUcUiUi);
+// Builds a control from stream data: fixed values are stored inline, keyed ones
+// become deltas in 24.8 fixed-point frames, padded with rest keys at either end.
+void* ccAnmCtrlFloat_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, unsigned int flag, unsigned int frameMax)
+{
+    unsigned int i;
+    void* fix;
+    ccAnmCtrlFloatLiner* liner;
+    unsigned int time;
+    unsigned int tf;
+    float val;
+    ccAnmCtrlFloatLinerKey* key;
+
+    switch (flag & 7) {
+    case 1:
+        fix = dataPtr;
+        *((float*&)dataPtr)++ = readPtr->ReadFloat();
+        return fix;
+    case 2: {
+        unsigned int num = readPtr->ReadU32();
+        unsigned int keyNum;
+
+        time = readPtr->ReadU32() << 8;
+        val = readPtr->ReadFloat();
+        tf = time ? 1 : 0;
+        keyNum = num + tf;
+        liner = (ccAnmCtrlFloatLiner*)ccMalloc((keyNum + 1) * sizeof(ccAnmCtrlFloatLinerKey) + sizeof(unsigned int));
+        key = liner->keyTbl;
+        liner->keyTbl[0].time = 0;
+        liner->keyTbl[0].val = val;
+        key++;
+        if (tf) {
+            key->time = time;
+            key->val = 0.0f;
+            key++;
+        }
+        for (i = 1; i < num; i++) {
+            time += key->time = (readPtr->ReadU32() << 8) - time;
+            val += key->val = readPtr->ReadFloat() - val;
+            key++;
+        }
+        liner->keyNum = keyNum + (time < frameMax << 8 ? 1 : 0);
+        key->time = (frameMax << 8) - time;
+        key->val = 0.0f;
+        return liner;
+    }
+    }
+    return 0;
+}
 unsigned int ccAnmCtrlFVec3_GetSize(unsigned int flag)
 {
     switch (flag) {
