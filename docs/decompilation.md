@@ -1376,3 +1376,13 @@ the GCC 2.9 assembler retains the software floating-point call delay slots.
 The complete kernel and its constants link from C. The following `init_jk`
 table is referenced by `__kernel_rem_pio2`, so a separate assembly segment
 preserves its ownership.
+
+
+`sdk/dpmul.c` restores software double multiplication from typed m2c and
+[GCC's fp-bit implementation](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/config/fp-bit.c).
+The four products of 32-bit significand halves, cross-product carry, normalization,
+and guard-byte tie handling match with EE GCC 2.96. The low accumulator retains
+the reference implementation's conditional right shift during normalization.
+The shared `__thenan_df` record is read-only and remains relocatable for the
+division and addition helpers. The complete function and record link from C.
+The GNU notice and linking exception are retained.
