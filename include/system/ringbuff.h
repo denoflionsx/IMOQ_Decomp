@@ -78,6 +78,10 @@ public:
     ccStreamReader();
     ~ccStreamReader();
     void SetStreamBuffer(void* adrs, int bsize, short bnum, short (*check)(), short flag);
+#ifdef LIBCCS_IMPL
+    // Provisional header boundary: extra declarations change MWCC literal ordering.
+    void SetDataAdrs(void* adrs);
+#endif
 }; /* size 0x40 */
 typedef char check_size_ccStreamReader[sizeof(ccStreamReader) == 0x40 ? 1 : -1];
 
