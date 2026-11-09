@@ -621,7 +621,7 @@ segments:
   - {start: 0x277a70, type: data, name: source/DataControl.vt, linker_section_order: .vtables}
   - [0x277af0, sdata, linker_data]
   - [0x277b00, .sdata, system/system]
-  - [0x277b18, sdata, system/libcc3d]
+  - [0x277b18, .sdata, system/libcc3d]
   - [0x277b20, .sdata, system/ungzip]
   - [0x277b28, .sdata, system/thread]
   - [0x277b2c, .sdata, source/camera]

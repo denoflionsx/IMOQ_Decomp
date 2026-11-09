@@ -197,6 +197,12 @@ public:
     /* 0x3 */ signed char s;
 }; /* size 0x4 */
 
+// VU1 microprogram entry points, linked as absolute addresses.
+extern char D_130[];
+extern char D_170[];
+extern char D_A08[];
+extern char D_A40[];
+
 class ccVertexMinMum {
 public:
     /* 0x00 */ signed int minx;
@@ -214,6 +220,8 @@ void ccModelDmaTag_SetColor(_sceDmaTag* dp, unsigned int vertexNum, unsigned sho
 void ccModelDmaTag_SetST(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaST* stData);
 
 float lightVector[4] = { 0.0f, 0.0f, -1.0f, 0.0f };
+// VU1 ITOP values for the two double-buffered triangle blocks.
+static int triOffsTbl[2] = { 0x276, 0xEC };
 
 void ccClutChunk::Init(ccChunkIndex* index, ccClutChunkDesc* desc)
 {
@@ -2096,7 +2104,57 @@ unsigned int ccModelDmaST_GetUseSize(unsigned int vertexNum)
     size = (vertexNum * sizeof(ccModelDmaST) + 15) & ~15;
     return size;
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccModelDmaTag_SetTag__FP10_sceDmaTagUiUs);
+// Builds the per-block VIF/GIF headers and MSCAL tags; the data REF tags are filled by the Set* functions.
+void ccModelDmaTag_SetTag(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type)
+{
+    int sk2;
+    int cnt;
+    int num;
+
+    sk2 = ((type & 1) ? 1 : 2) + 1 + ((type & 0x400) ? 0 : 1) + ((type & 1) ? 0 : 1);
+    *(u_long128*)dp = 0;
+    dp->id = 0x10;
+    dp->qwc = 0;
+    dp->p[0] = 0x030000EC;
+    dp->p[1] = 0x0200018A;
+    dp++;
+    cnt = 0;
+    if ((int)vertexNum > 0) {
+        do {
+            num = ((int)vertexNum < 48) ? vertexNum : 48;
+            *(u_long128*)dp = 0;
+            dp->id = 0x10;
+            dp->qwc = 2;
+            ((unsigned int*)&dp[1])[0] = 0;
+            ((unsigned int*)&dp[1])[1] = 0x10000000;
+            ((unsigned int*)&dp[1])[2] = 0x05000000;
+            ((unsigned int*)&dp[1])[3] = 0x6C01C000;
+            *(u_long128*)&dp[2] = 0;
+            ((unsigned long*)&dp[2])[0] = (long)num | 0x8000 | (4L << 60);
+            ((unsigned long*)&dp[2])[1] = 0x512A;
+            dp += 3;
+            dp += sk2;
+            *(u_long128*)dp = 0;
+            dp->id = 0x10;
+            dp->qwc = 0;
+            dp->p[0] = triOffsTbl[cnt & 1] | 0x04000000;
+            if (type & 1) {
+                dp->p[1] = ((int)(cnt == 0 ? D_A08 : D_A40) >> 3) | 0x14000000;
+            }
+            else {
+                dp->p[1] = ((int)(cnt == 0 ? D_130 : D_170) >> 3) | 0x14000000;
+            }
+            vertexNum -= 48;
+            dp += 1;
+            cnt++;
+        } while ((int)vertexNum > 0);
+    }
+    *(u_long128*)dp = 0;
+    dp->id = 0x60;
+    dp->qwc = 0;
+    dp->p[0] = 0;
+    dp->p[1] = 0x01000404;
+}
 // Fills each 48-vertex block's REF tag that unpacks positions as V3-16.
 void ccModelDmaTag_SetVertex(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaVertex* vertexData)
 {
