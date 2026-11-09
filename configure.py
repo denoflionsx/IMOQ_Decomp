@@ -30,6 +30,7 @@ CONTEXT = 'tools/buildtools/mwcc_context.cpp'
 BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -str readonly -Iinclude'
 DEFAULT_FLAGS = '-O2,p -inline auto'
 GCC_FLAGS = {
+    'sdk/sceVu0ApplyMatrix': '-O2 -G0',
     'sdk/__ieee754_rem_pio2f': '-O2 -G0 -fno-builtin',
     'sdk/__ieee754_sqrt': '-O2 -G0',
     'sdk/QueueInit': '-O2 -G0',
@@ -175,6 +176,7 @@ GCC_FLAGS = {
     'sdk/TerminateLibrary': '-O2 -G0',
 }
 GCC_VERSIONS = {
+    'sdk/sceVu0ApplyMatrix': '2.9',
     'sdk/QueueInit': '2.9',
     'sdk/sceGsSyncPath': '2.9',
     'sdk/sceCdStInit': '2.9',
@@ -223,6 +225,7 @@ GCC_VERSIONS = {
     'sdk/TerminateLibrary': '2.9',
 }
 GCC_AS_VERSIONS = {
+    'sdk/sceVu0ApplyMatrix': '2.96',
     'sdk/__ieee754_sqrt': '2.9',
     'sdk/QueueInit': '2.96',
     'sdk/sceGsSyncPath': '2.96',
