@@ -74,6 +74,7 @@ ccDamUprStr* ccEntryFlyFontNum(int col, int num, float* pos, float sx, float sy,
 void ccSeOffLoop(int code, int id);
 void ccSeOnNote(int code, char note);
 void ccHitMarkDisp(ccChar* v, ccChar* p);
+void ccItemSkillCompel(ccChar* cp, ccChar* tp, int id, int anm);
 void effSmokeRock(float* pos, float* rot, float scale, int num, int type, int life);
 void ccEnemyEffDust(float* lpos, int num, float scale);
 extern ccParticleForceFieldParam g_leafMarkerFF[];
@@ -845,7 +846,81 @@ void ccBoss03::Slave()
         }
     }
 }
+#ifdef NON_MATCHING
+// SelectTarget's float argument loads after the pattern index.
+int ccBoss03::ExecPatternIndex(int* tbl, int _index)
+{
+    int index;
+    int pattern;
+    int id;
+    ccChar* cp;
+
+    index = _index;
+    pattern = tbl[index++];
+    if (pattern == -1) {
+        _index = index = 1;
+        pattern = tbl[0];
+    }
+    patNum = pattern;
+    switch (pattern) {
+    case 2: {
+        int st = tbl[index++];
+
+        m_stopTime = st;
+        m_stopCounter = 0;
+        ChangeAction(12, 3, 4);
+    }
+        break;
+    case 1:
+        if (CheckEpitaph()) {
+            ChangeAction(13, 3, 4);
+        }
+        else {
+            ChangeAction(4, 3, 4);
+        }
+        break;
+    case 9:
+    case 11:
+    case 10:
+        if (pattern == 9 || pattern == 10) {
+            targetChar = SelectTarget(patTbl[index++], 999999.0f);
+        }
+        if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+            targetChar = SelectTarget(3, 999999.0f);
+            if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+                ExecPattern(2, 30, 0, 0);
+                return _index;
+            }
+        }
+        CalcTargetInfo();
+        if (pattern == 10) {
+            int s[3] = { 0x9D, 0x9E, 0xA0 };
+
+            id = s[abs(ccRand() % 3)];
+            cp = this;
+        }
+        else {
+            id = patTbl[index++];
+            // FAKEMATCH: both arms pick the boss, but retail keeps the pattern 9 test.
+            if (pattern == 9) {
+                cp = this;
+            }
+            else {
+                cp = this;
+            }
+        }
+        ccItemSkillCompel(cp, targetChar, id, 1);
+        ExecPattern(2, -2, 0, 0);
+        break;
+    default:
+        index = ccBoss::ExecPatternIndex(tbl, _index);
+        break;
+    }
+    return index;
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", ExecPatternIndex__8ccBoss03FPii);
+#endif
 void ccBoss03::ChangeAction(short n, short forbid, int af)
 {
     int chg;
