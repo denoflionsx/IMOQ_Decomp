@@ -2554,3 +2554,32 @@ starts falling at frame 22, reaches zero at frame 41, and completes at frame
 141. Transfer-in timing differs for warp and ordinary entry, and ghost opacity
 is capped at one half. Animation playback speed converts through an unsigned
 integer before the halfword store.
+
+### Sound command and voice selection drafts
+
+`sndlib` reconstructs sequence playback, MIDI messages, spatial attenuation,
+loop slots, stream transitions, and voice requests. Its partial build retains
+retail fallbacks for functions with compiler-only differences; the original
+assembly still owns its data and BSS.
+
+Event voice tables use the volume's event-number origin, such as
+`evVoiceDataVol2M[evNum - 100]`. Retail address folding can make the disassembly
+label the adjusted table base as an unrelated nearby object. Recover the
+actual table and index from DWARF ownership and the linked address, rather than
+carrying those misleading names into C++. Negative voice-group requests use
+the named per-character voice arrays in GCMN.
+
+The stream sound dispatcher reads `STREAMDATA::size` at offset 8 for its two
+control bits, despite the separate `flag` member at offset 14. Water ambience
+also preserves the reference-position initialization that writes z first as
+zero and then as one. Both accesses are present in the retail instructions.
+Spatial pan results pack the MIDI pan value into the high halfword and the
+camera-relative angle into the low halfword; rear-facing sounds additionally
+send the retail filter message.
+
+The two voice-filename pools are referenced by static pointer tables in data,
+so function fallback migration alone does not retain them. Explicit rodata
+fallbacks preserve their positions between the event-request jump table and
+skill-voice literals, and between the WAV literals and voice-group jump table.
+Their symbol types are bytes, preventing ASCII words from becoming pointer
+relocations during fallback transplantation.
