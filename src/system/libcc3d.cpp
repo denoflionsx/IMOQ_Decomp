@@ -995,6 +995,14 @@ inline void ccTex::Set(ccTexChunk* t)
     }
 }
 
+inline void ccTex::Change(ccTexChunk* t)
+{
+    texChunk = t;
+    if (texChunk->clutIndex && (int)texChunk->clutIndex->chunk != 4) {
+        clutChunk = (ccClutChunk*)GetChunk(texChunk->clutIndex);
+    }
+}
+
 #ifdef NON_MATCHING
 // The CLUT and dupFlag stores fill different delay slots.
 void ccMaterial::Init(ccMaterialChunk* chunk)
@@ -1217,26 +1225,16 @@ void ccModel::ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check)
         }
     }
 }
-#ifdef NON_MATCHING
-// Register allocation and branch layout differ.
 void ccModel::ChangeTex(ccTexChunk* texChunk, ccTexChunk* check)
 {
     int i;
 
     for (i = 0; i < mmatNum; i++) {
         if (!check || check == mmat[i].material->tex.texChunk) {
-            mmat[i].material->tex.texChunk = texChunk;
-            if (mmat[i].material->tex.texChunk->clutIndex && (int)mmat[i].material->tex.texChunk->clutIndex->chunk != 4) {
-                mmat[i].material->tex.clutChunk = (mmat[i].material->tex.texChunk->clutIndex->chunk && (int)mmat[i].material->tex.texChunk->clutIndex->chunk != 4)
-                    ? (ccClutChunk*)mmat[i].material->tex.texChunk->clutIndex->chunk
-                    : 0;
-            }
+            mmat[i].material->tex.Change(texChunk);
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ChangeTex__7ccModelFP10ccTexChunkP10ccTexChunk);
-#endif
 void ccModel::SetUV(int u, int v, ccMaterialChunk* check, int mask)
 {
     int i;
@@ -1685,8 +1683,50 @@ void ccClump::SetHitMatrix(float m[4][4])
     }
 }
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", GetObjAdrsF__7ccClumpFPCciP19ccSubstSearchResult);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ChangeTex__7ccClumpFP10ccTexChunkP15ccMaterialChunk);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ChangeClut__7ccClumpFP11ccClutChunkP11ccClutChunk);
+inline void ccModel::ChangeTex(ccTexChunk* texChunk, ccMaterialChunk* check)
+{
+    int i;
+
+    for (i = 0; i < useMatNum; i++) {
+        if (check == useMatTbl[i]->chunk) {
+            useMatTbl[i]->tex.Change(texChunk);
+        }
+    }
+}
+
+void ccClump::ChangeTex(ccTexChunk* texChunk, ccMaterialChunk* check)
+{
+    int i;
+
+    for (i = 0; i < objNum; i++) {
+        switch (objTbl[i]->ccstag) {
+        case 0x100:
+            if (((ccObj*)objTbl[i])->model) {
+                ((ccObj*)objTbl[i])->model->ChangeTex(texChunk, check);
+            }
+            break;
+        case 0xE00:
+            break;
+        }
+    }
+}
+void ccClump::ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check)
+{
+    int i;
+
+    for (i = 0; i < objNum; i++) {
+        switch (objTbl[i]->ccstag) {
+        case 0x100:
+            if (((ccObj*)objTbl[i])->model) {
+                ((ccObj*)objTbl[i])->model->ChangeClut(clutChunk, check);
+            }
+            break;
+        case 0xE00:
+            ((ccEffObj*)objTbl[i])->ChangeClut(clutChunk, check);
+            break;
+        }
+    }
+}
 inline void ccModel::ChangeClut(ccClutChunk* clutChunk, ccMaterialChunk* check)
 {
     int i;

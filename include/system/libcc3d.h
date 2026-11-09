@@ -117,6 +117,7 @@ public:
     void HitEnable();
     void HitDisable();
 #ifdef LIBCC3D_IMPL
+    void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
     void HitEnable(int type);
     void SetHitMatrix(float m[4][4]);
     void SetShadowSw(int sw);
@@ -497,6 +498,7 @@ public:
     void HitEnable(int type);
     void SetHitMatrix(ccCoord* coord);
     void ChangeClut(ccClutChunk* clutChunk, ccMaterialChunk* check);
+    void ChangeTex(ccTexChunk* texChunk, ccMaterialChunk* check);
 #endif
 }; /* size 0x40 */
 typedef char check_size_ccModel[sizeof(ccModel) == 0x40 ? 1 : -1];
