@@ -8,11 +8,14 @@
 #include "source/filelib.h"
 #include "source/gimmick.h"
 #include "source/hit.h"
+#include "source/mother.h"
+#include "source/roottown.h"
 #include "source/sndlib.h"
 #include "source/world_man.h"
 #include "system/libcc3d.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
+#include "system/syshelper.h"
 
 class GROWTH_PARAM {
 public:
@@ -120,6 +123,11 @@ public:
 typedef char check_size_ccPGuso[sizeof(ccPGuso) == 0x330 ? 1 : -1];
 
 static ccPGuso* pgPtr;
+
+inline ccDummyPosChunk* GetMarker(char* name)
+{
+    return (ccDummyPosChunk*)worldman->roottown->ccs->GetChunkAdrsF(name, 0);
+}
 
 static char* pgAnmTblA[5] = { "ANM_cdganut0", "ANM_cdganut1", "ANM_cdgaeat0", "ANM_cdgawal0", "ANM_cdgaevo0" };
 static char* pgAnmTblB[5] = { "ANM_cdgbnut0", "ANM_cdgbnut1", "ANM_cdgbeat0", "ANM_cdgbwal0", "ANM_cdgbevo0" };
@@ -233,26 +241,6 @@ static ccFileList chibiFileList[4] = {
     { 11, "cdogbod0.ccs" },
     { -1, 0 },
 };
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1899_5EE6B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2143_5EE6E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2321_5EE6F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2323_5EE700);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2325_5EE710);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2327_5EE720);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2329_5EE730);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2331_5EE740);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2333_5EE750);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2335_5EE760);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2337_5EE770);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2358_5EE780);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2360_5EE790);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2362_5EE7A0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2364_5EE7B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2366_5EE7C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2368_5EE7D0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2370_5EE7E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2372_5EE7F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2374_5EE800);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", ccAddRequestFileListInu__Fv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1078_6AE800);
@@ -319,6 +307,7 @@ void ccPGuso::evoAct()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", evoActChibi2__7ccPGusoFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", evoActPon1__7ccPGusoFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", evoActPon2__7ccPGusoFv);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1899_5EE6B0);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", evoActAdult__7ccPGusoFv);
 // Flees toward nextPos, bouncing on a half sine wave.
 void ccPGuso::runAway()
@@ -361,11 +350,91 @@ void ccPGuso::pgDead()
     effSmoke(p, s, 10.0f, 30, 1, 0x200, 0x20);
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", adultSetup__7ccPGusoFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", changeAnmPG__7ccPGusoFii);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", setDog__Fi);
+// Levels 0-1 animate the chick, 2-3 the young pig, and 4 the adult form.
+void ccPGuso::changeAnmPG(int anmNo, int level)
+{
+    switch (level) {
+    case 0:
+    case 1:
+        anmTbl = pgAnmPtr[level];
+        anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[anmNo], 0), 0);
+        break;
+    case 2:
+    case 3:
+        anmTbl = pgAnmPtr[level];
+        anmB->SetAnm((ccAnmChunk*)ccscB->GetChunkAdrsF(anmTbl[anmNo], 0), 0);
+        break;
+    case 4:
+        anmTbl = pgAnmPtrAdult[localID];
+        anmC->SetAnm((ccAnmChunk*)ccscC->GetChunkAdrsF(anmTbl[anmNo], 0), 0);
+        break;
+    }
+    anmNum = anmNo;
+}
+static void setDog(int id)
+{
+    ccEntryParam ep;
+    ccDummyPosRotChunk* dmy;
+    char** markPos;
+    GROWTH_PARAM* gp;
+    int townNum;
+    float deg[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
+    int inuID;
+
+    ccEntryParamClear(&ep);
+    ep.type = 2;
+    ep.id = id;
+    ep.area = 0;
+    ep.areaNum = game->town;
+    ep.floor = game->floor;
+    ep.block = game->block;
+    ep.entRoot = -1;
+    ep.param[0] = 0;
+    townNum = game->town;
+    if (id > 0x99) {
+        markPos = markPosTbl[(townNum - 1) * 2];
+        dmy = (ccDummyPosRotChunk*)GetMarker(markPos[0]);
+        sceVu0CopyVector(ep.pos, dmy->pos);
+        sceVu0CopyVector(ep.dirc, deg);
+    }
+    else {
+        markPos = markPosTbl[(townNum - 1) * 2 + 1];
+        if (id > 0x91) {
+            inuID = id - 0x92;
+            if (inuID % 2 == 0) {
+                markPos += 1;
+            }
+            else {
+                markPos += 2;
+            }
+        }
+        dmy = (ccDummyPosRotChunk*)GetMarker(*markPos);
+        sceVu0CopyVector(ep.pos, dmy->pos);
+        sceVu0CopyVector(ep.dirc, dmy->rot);
+    }
+    g_entCtrl->entryObject(&ep);
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", ccSetChibiGuso__Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", dogAction__FP6ccChar_50F390);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2321_5EE6F0);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2323_5EE700);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2325_5EE710);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2327_5EE720);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2329_5EE730);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2331_5EE740);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2333_5EE750);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2335_5EE760);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2337_5EE770);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", dogAction2__FP6ccChar);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2358_5EE780);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2360_5EE790);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2362_5EE7A0);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2364_5EE7B0);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2366_5EE7C0);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2368_5EE7D0);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2370_5EE7E0);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2372_5EE7F0);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2374_5EE800);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", dogActionAdult__FP6ccChar);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", inuCheckNote__FP9ccAnmNote_50FEC0);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", burpEff__7ccPGusoFv);
