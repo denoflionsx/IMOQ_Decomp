@@ -90,6 +90,11 @@ static inline void SetAtkFlg(kyviaCore* c, short f)
     c->kAtkFlg = f;
 }
 
+static inline short HPOf(ccChar* c)
+{
+    return c->HP;
+}
+
 class ccAnm;
 class ccBufferSampling;
 class ccClump;
@@ -871,9 +876,7 @@ void ccBossKyvia01::CheckDiscMove()
         }
     }
 }
-#ifdef NON_MATCHING
 // Each time HP drops past another SwitchHp step, starts a smoke generator near the body.
-// Retail materializes the HP compare in $v0 instead of $at.
 int ccBossKyvia01::CheckDmgSmokeEff()
 {
     int dmyProccess;
@@ -881,7 +884,7 @@ int ccBossKyvia01::CheckDmgSmokeEff()
     sceVu0FVECTOR DmgOffset;
 
     dmyProccess = HpProccess + 1;
-    if (SlaveCore->HP <= MaxHP - SwitchHp * dmyProccess) {
+    if (MaxHP - SwitchHp * dmyProccess >= HPOf(SlaveCore)) {
         if (DmgGp[HpProccess]) {
             return -1;
         }
@@ -902,9 +905,6 @@ int ccBossKyvia01::CheckDmgSmokeEff()
     HpProccess++;
     return HpProccess;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", CheckDmgSmokeEff__13ccBossKyvia01Fv);
-#endif
 // Magic damage callback: hits every live, targetable party member.
 int ccBossKyvia01::KyviaMagicDamage(float* pos)
 {
