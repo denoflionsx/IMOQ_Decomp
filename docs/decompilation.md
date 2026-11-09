@@ -1682,3 +1682,30 @@ followed by compiler-generated literal pools, including repeated values.
 ELF section symbols establish that the section starts at `tiny`, before
 the previous split boundary, and ends before `sdk/__ieee754_fmod`'s `one`.
 The YAML now follows those actual translation-unit boundaries.
+
+`sdk/_doCSC.c` is an unlinked draft of all five IPU color-conversion and
+DMA feeder routines from typed m2c. Partial decoder/reference-image types
+cover the observed buffer, callback-owner, and macroblock-dimension fields.
+The [SDK reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libmpeg/csc.c)
+corroborates the channel roles and chunk sizes; retail here passes decoder
+and per-transfer state explicitly instead of using that version's globals.
+The four helper functions retain file-local scope.
+
+Channel 3 transfers RGB output in 1,023-macroblock chunks, each containing
+64 quadwords per macroblock. Channel 4 feeds reference-image data in
+65,535-quadword chunks. Physical addresses retain the native 28-bit wrap.
+The transfer records are stack-owned and registered with `AddDmacHandler2`;
+channel-3 completion is volatile because its handler publishes each count.
+The error word remains nonvolatile: retail reads it before the completion
+poll, so this draft retains that behavior. Exact multiples of 1,023 also
+retain the native extra final conversion rather than adding a new guard.
+Stop/restart callbacks bracket reference-image conversion, and background
+callbacks run after conversion starts. DMA setup retains interrupt masking,
+and the channel-3 handler ends with the hardware sync/EI primitives.
+
+EE GCC 2.9 with the 2.96 assembler reproduces `_doCSC`, `_ch3dmaCSC`, and
+`_ch4dma` exactly. `_doCSC2` retains one MMIO store-scheduling difference
+and the error-string relocation name; `_csc_storeRefImage` differs in a
+control-register test's temporary allocation. The scoped initial quadword
+count recovers channel-3 setup register allocation. All text and the error
+string remain assembly-linked, with no linked source credit.
