@@ -58,6 +58,30 @@ public:
     /* 0x100 */ sceVu0FVECTOR m_ep;
     /* 0x110 */ sceVu0FVECTOR m_scale;
     /* 0x120 */ float m_transparency;
+
+    ccAnimateObject()
+    {
+        ZERO_VECTOR(m_pos);
+        ZERO_VECTOR(m_dirc);
+        ZERO_VECTOR(m_speed);
+        ZERO_VECTOR(m_sp);
+        ZERO_VECTOR(m_ep);
+        ZERO_VECTOR(m_offset);
+        ZERO_VECTOR(m_startScale);
+        ZERO_VECTOR(m_endScale);
+        ZERO_VECTOR(m_scaleAccel);
+        ZERO_VECTOR(m_accel);
+        ZERO_VECTOR(m_startSpeed);
+        ZERO_VECTOR(m_endSpeed);
+        m_transparency = m_scale[0] = m_scale[1] = m_scale[2] = m_scale[3] = 1.0f;
+        m_fadeFlag = 0;
+        m_scaleFlag = 0;
+        m_startFade = 0.0f;
+        m_accelFlag = 0;
+        m_posFlag = 0;
+        m_endFade = 0.0f;
+        m_fadeAccel = 0.0f;
+    }
 }; /* size 0x130 */
 
 class ccLeafMark : public ccAnimateObject {
@@ -262,6 +286,20 @@ public:
 }; /* size 0x52A60 */
 typedef char check_size_ccBoss03[sizeof(ccBoss03) == 0x52A60 ? 1 : -1];
 
+inline void CopyWorldPos(float* d, ccCoord* c)
+{
+    c->UpdateLWMatrix();
+    sceVu0CopyVector(d, c->lwMatrix[3]);
+}
+
+// Outside the epitaph, the boss reacts to each leaf it loses.
+static inline void NotifyLeafExit(ccBoss03* m)
+{
+    if (!m->CheckEpitaph()) {
+        m->OnExitLeaf();
+    }
+}
+
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", boss03EpitaphActTbl);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", Boss03AnmTbl);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit1538_5EBBA0);
@@ -357,10 +395,23 @@ void ccBoss03Leaf::OnThinkDestroy()
         OnExit();
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnExit__12ccBoss03LeafFv);
+void ccBoss03Leaf::OnExit()
+{
+    exit = 1;
+    NotifyLeafExit((ccBoss03*)master);
+    ccDeleteCmnd(this);
+    m_bPrepareExplode = 0;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", PrepareExplode__12ccBoss03LeafFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Order__12ccBoss03LeafFi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", ChangeAction__12ccBoss03LeafFssi);
+void ccBoss03Leaf::ChangeAction(short act, short forbid, int af)
+{
+    ccBoss::ChangeAction(act, forbid, af);
+    if (af && actNum == 21) {
+        anm->SetAnm((ccAnmChunk*)ccscEff->GetChunkAdrsF("ANM_ex31exp1", 0), 0);
+    }
+    anmStatus = 0;
+}
 int ccBoss03Leaf::CheckBlink()
 {
     if (m_blinkInterval-- <= 0) {
@@ -377,7 +428,11 @@ void ccBoss03Leaf::SetBlinkTime(unsigned int t)
 }
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit3131_6AB120);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", __ct__19ccBoss03LeafExplodeFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", __dt__19ccBoss03LeafExplodeFv);
+ccBoss03LeafExplode::~ccBoss03LeafExplode()
+{
+    delete m_eff;
+    delete m_exp;
+}
 void ccBoss03LeafExplode::Init()
 {
     m_stEff.alpha = m_stEff.baseAlpha = 0.8f;
@@ -395,14 +450,31 @@ void ccBoss03LeafExplode::SetMatrix_PosRotZYX(float* _pos, float* _rot)
     sceVu0CopyVector(dirc, _rot);
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", __ct__18ccBoss03LaserShockFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", __dt__18ccBoss03LaserShockFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Init__18ccBoss03LaserShockFP5ccObjP5ccObji);
+ccBoss03LaserShock::~ccBoss03LaserShock()
+{
+    delete eff;
+}
+void ccBoss03LaserShock::Init(ccObj* o, ccObj* l, int idx)
+{
+    m_index = idx;
+    obj = o;
+    leaf = l;
+    transparency = 1.0f;
+    CopyWorldPos(basePos, obj);
+    m_bDraw = 0;
+    m_actCount = 0;
+}
 void ccBoss03LaserShock::SetDirc(float* d)
 {
     sceVu0CopyVector(dirc, d);
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Draw__18ccBoss03LaserShockFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", __ct__10ccLeafMarkFv);
+ccLeafMark::ccLeafMark()
+{
+    m_gpSmoke = 0;
+    m_gpSmoke2 = 0;
+    m_bInitAtOnce = 0;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", __dt__10ccLeafMarkFv);
 void ccLeafMark::Draw()
 {
