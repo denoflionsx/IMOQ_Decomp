@@ -672,7 +672,8 @@ segments:
   - {start: auto, type: o, name: src/source/boss06.cpp, section: .sdata, linker_section_order: .sdata}
   - {start: 0x2781e0, type: sdata, name: source/boss07, linker_entry: false}
   - {start: auto, type: o, name: src/source/boss07.cpp, section: .sdata, linker_section_order: .sdata}
-  - [0x2781e8, sdata, source/boss08_b]
+  - {start: 0x2781e8, type: sdata, name: source/boss08_b, linker_entry: false}
+  - {start: auto, type: o, name: src/source/boss08_b.cpp, section: .sdata, linker_section_order: .sdata}
   - {start: 0x2781f0, type: sdata, name: source/kyviaGomora, linker_entry: false}
   - {start: auto, type: o, name: src/source/kyviaGomora.cpp, section: .sdata, linker_section_order: .sdata}
   - [0x2781f8, sdata, source/effect2]
