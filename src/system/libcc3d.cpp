@@ -9,6 +9,7 @@
 #include "system/libcc3d.h"
 #include "system/libcc3d_blt.h"
 #include "system/libcc3d_tex.h"
+#include "system/libcc3d_eff.h"
 // Retail emits ccBltData's inline members unscheduled.
 #pragma schedule off
 #include "system/sysblt.h"
@@ -18,6 +19,26 @@
 #include "system/system.h"
 
 extern "C" void sceVu0CameraMatrix(sceVu0FMATRIX m, sceVu0FVECTOR p, sceVu0FVECTOR zd, sceVu0FVECTOR yd);
+
+class ccMmatChunk : public ccChunkBasis {
+public:
+    /* 0x08 */ ccChunkIndex* materialIndex;
+    /* 0x0C */ unsigned int vertexNum;
+    /* 0x10 */ unsigned short dmaTagSize;
+    /* 0x14 */ _sceDmaTag* dmaTagData;
+    /* 0x18 */ ccModelDmaVertex* vertexData;
+    /* 0x1C */ ccModelDmaNormal* normalData;
+    /* 0x20 */ ccModelDmaColor* colorData;
+    /* 0x24 */ ccModelDmaST* stData;
+    /* 0x28 */ ccChunkIndex** boneData;
+    /* 0x2C */ unsigned int boneNum;
+    /* 0x30 */ ccBoneData* offsetTbl;
+    /* 0x34 */ unsigned int offsetNum;
+    /* 0x38 */ ccBoneData** bone2Id;
+    /* 0x3C */ unsigned short matrixNum;
+    /* 0x40 */ void* csBoneData;
+    /* 0x44 */ unsigned int csBoneSize;
+}; /* size 0x48 */
 
 class ccCamChunk : public ccChunkBasis {
 public:
@@ -586,9 +607,115 @@ void ccBbox_SetBox(ccBbox* bbox, ccVertexMinMum* vmm, float scale)
     bbox->vertex[1][3] = 1.0f;
     bbox->vertex[0][3] = 1.0f;
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccCreateLight__FP12ccLightChunk);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccSetColor__FPfUif);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccSetBlendColor__FPfUiUif);
+ccLight* ccCreateLight(ccLightChunk* chunk)
+{
+    switch (chunk->type) {
+    case 1:
+        return new ccDistantLight(chunk);
+    case 2:
+        return new ccDirectLight(chunk);
+    case 3:
+        return new ccSpotLight(chunk);
+    case 4:
+        return new ccOmniLight(chunk);
+    }
+    return 0;
+}
+// Unpacks an RGB color, or an HSV one when the top byte is set, scaled by rate.
+void ccSetColor(float* vec, unsigned int col, float rate)
+{
+    if (!(col >> 24)) {
+        class S {
+        public:
+            int iv[4];
+            sceVu0FVECTOR fv;
+        };
+        S* s;
+
+        s = (S*)ccSpadAlloc(sizeof(S));
+        s->iv[0] = col & 0xFF;
+        s->iv[1] = (col >> 8) & 0xFF;
+        s->iv[2] = (col >> 16) & 0xFF;
+        s->iv[3] = 0;
+        sceVu0ITOF0Vector(s->fv, s->iv);
+        if (rate == 1.0f) {
+            sceVu0ScaleVector(vec, s->fv, 0.003921569f);
+        }
+        else {
+            sceVu0ScaleVector(vec, s->fv, rate / 255.0f);
+        }
+        ccSys->spadAdrs = (unsigned int)s;
+    }
+    else {
+        float h;
+        float s;
+        float v;
+        float p1;
+        float p2;
+        float p3;
+        int i;
+
+        i = (int)(col & 0xFF) * 6;
+        h = i & 0xFF;
+        s = (col >> 8) & 0xFF;
+        v = (col >> 16) & 0xFF;
+        h *= 1.0f / 256.0f;
+        s *= 1.0f / 255.0f;
+        v *= rate / 255.0f;
+        p1 = v * (1.0f - s);
+        p2 = v * (1.0f - s * h);
+        p3 = v * (1.0f + s * h - s);
+        switch (i / 256) {
+        case 0:
+            vec[0] = v;
+            vec[1] = p3;
+            vec[2] = p1;
+            break;
+        case 1:
+            vec[0] = p2;
+            vec[1] = v;
+            vec[2] = p1;
+            break;
+        case 2:
+            vec[0] = p1;
+            vec[1] = v;
+            vec[2] = p3;
+            break;
+        case 3:
+            vec[0] = p1;
+            vec[1] = p2;
+            vec[2] = v;
+            break;
+        case 4:
+            vec[0] = p3;
+            vec[1] = p1;
+            vec[2] = v;
+            break;
+        case 5:
+            vec[0] = v;
+            vec[1] = p1;
+            vec[2] = p2;
+            break;
+        }
+    }
+}
+void ccSetBlendColor(float* color, unsigned int col1, unsigned int col2, float rate)
+{
+    class S {
+    public:
+        sceVu0FVECTOR v0;
+        sceVu0FVECTOR v1;
+    };
+    S* s;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    ccSetColor(s->v0, col1, 1.0f - rate);
+    ccSetColor(s->v1, col2, rate);
+    color[0] = s->v0[0] + s->v1[0];
+    color[1] = s->v0[1] + s->v1[1];
+    color[2] = s->v0[2] + s->v1[2];
+    ccSys->spadAdrs = (unsigned int)s;
+}
 ccLight::ccLight(short typ, signed char pri)
 {
     chunk = 0;
@@ -714,12 +841,121 @@ void ccOmniLight::Init(ccLightChunk* c)
     farDownStart = 0.0f;
 }
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", CheckRange__11ccOmniLightFP14ccLightSetInfoPf);
+inline void ccTex::Set(ccTexChunk* t)
+{
+    ccChunkBasis* clut;
+
+    texChunk = t;
+    if (t && t->clutIndex) {
+        clut = t->clutIndex->chunk;
+        clutChunk = (!clut || (int)clut == 4) ? 0 : (ccClutChunk*)clut;
+        dupFlag = 0;
+    }
+    else {
+        clutChunk = 0;
+        dupFlag = 0;
+    }
+}
+
+#ifdef NON_MATCHING
+// The CLUT and dupFlag stores fill different delay slots.
+void ccMaterial::Init(ccMaterialChunk* chunk)
+{
+    if (chunk) {
+        this->chunk = chunk;
+        transparency = chunk->transparency;
+        u = 0;
+        v = 0;
+        if (chunk->texIndex && (int)chunk->texIndex->chunk != 4) {
+            tex.Set((ccTexChunk*)chunk->texIndex->chunk);
+        }
+        else {
+            tex.texChunk = 0;
+            tex.clutChunk = 0;
+            tex.dupFlag = 0;
+        }
+    }
+    else {
+        this->chunk = 0;
+        u = 0;
+        v = 0;
+        transparency = 1.0f;
+        tex.texChunk = 0;
+        tex.clutChunk = 0;
+        tex.dupFlag = 0;
+    }
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Init__10ccMaterialFP15ccMaterialChunk);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Init__6ccMmatFP11ccMmatChunk);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Copy__6ccMmatFRC6ccMmat);
+#endif
+void ccMmat::Init(ccMmatChunk* chunk)
+{
+    vertexNum = chunk->vertexNum;
+    if (chunk->materialIndex->subst) {
+        material = (ccMaterial*)chunk->materialIndex->subst;
+    }
+    else {
+        material = 0;
+    }
+    dmaTagSize = chunk->dmaTagSize;
+    dmaTagData = chunk->dmaTagData;
+    vertexData = chunk->vertexData;
+    normalData = chunk->normalData;
+    colorData = chunk->colorData;
+    stData = chunk->stData;
+    boneNum = 0;
+    offsetNum = 0;
+    offsetTbl = 0;
+    bone2Id = 0;
+    csBoneData = chunk->csBoneData;
+    csBoneSize = chunk->csBoneSize;
+    dupFlag = 0;
+}
+void ccMmat::Copy(const ccMmat& orig)
+{
+    vertexNum = orig.vertexNum;
+    material = orig.material;
+    dmaTagSize = orig.dmaTagSize;
+    dmaTagData = orig.dmaTagData;
+    vertexData = orig.vertexData;
+    normalData = orig.normalData;
+    colorData = orig.colorData;
+    stData = orig.stData;
+    boneNum = 0;
+    offsetNum = 0;
+    offsetTbl = 0;
+    bone2Id = 0;
+    csBoneData = orig.csBoneData;
+    csBoneSize = orig.csBoneSize;
+    dupFlag = 0;
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Duplicate__6ccMmatFUiUs);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Init__7ccModelFP12ccModelChunkPP7ccCoordUi);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", __dt__6ccMmatFv);
+// Frees the buffers this copy owns; dupFlag marks each duplicated one.
+ccMmat::~ccMmat()
+{
+    if ((dupFlag & 0xF) && csBoneData) {
+        ccFree(csBoneData);
+    }
+    if ((dupFlag & 1) && vertexData) {
+        ccFree(vertexData);
+    }
+    if ((dupFlag & 2) && normalData) {
+        ccFree(normalData);
+    }
+    if ((dupFlag & 4) && colorData) {
+        ccFree(colorData);
+    }
+    if ((dupFlag & 8) && stData) {
+        ccFree(stData);
+    }
+    if ((dupFlag & 0x100) && dmaTagData) {
+        ccFree(dmaTagData);
+    }
+    if ((dupFlag & 0x2000) && material) {
+        delete material;
+    }
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", __ct__6ccMmatFv);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", __dt__7ccModelFv);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Copy__7ccModelFRC7ccModel);
