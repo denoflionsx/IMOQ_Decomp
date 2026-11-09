@@ -2250,3 +2250,27 @@ confirmed by the retail section and local symbols; the current assembly
 interval includes them. Future integration must split that ownership
 and keep the tangent constants in their own source object. All linked
 code and constants remain assembly-owned for now.
+
+`sdk/sceMcInit.c` reconstructs the complete memory-card RPC library from
+retail assembly, typed m2c, and the
+[ICO libmc reference](https://github.com/nathanialf/ico-pc/blob/main/sce/libmc/libmc.c).
+Retail identifies this release as `PsIIlibmc   2430`; it includes
+`sceMcEnd` and `sceMcUdCheckNewCard`, and requires mcserv 0x20A and
+mcman 0x20E. EE GCC 2.9 reproduces all 28 routines. The compiler-only
+comparison's remaining differences are private string/interior-buffer
+references and disassembler-inferred uncached-offset symbols.
+
+The command and filename requests are typed 48- and 1044-byte records.
+The file-information copy uses a byte-aligned 64-byte record, preserving
+retail's unaligned transfers. Read completion copies the two partial
+cache lines through the uncached alias; get-info completion interprets
+the same 192-byte reply storage with its own layout. The asynchronous
+request keeps its semaphore until `sceMcSync` observes completion.
+`_lmcGetClientPtr` uses pointer output parameters, without the reference's
+integer-alias workaround. Its instructions still match retail.
+
+The source owns the library stamp at `0x2fa980`, its two state words,
+the four diagnostic strings, and the full BSS interval
+`0x37f700..0x380d00`. The stamp previously fell inside the preceding
+libpad data interval. The following `_ctype_` table at `0x34a708` remains
+assembly-owned under `sdk/ctype`; it is not part of libmc.
