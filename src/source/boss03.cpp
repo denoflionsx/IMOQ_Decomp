@@ -592,7 +592,80 @@ void ccBoss03::Action()
 {
 }
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit1367_6AAFB8);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Think__8ccBoss03Fv);
+void ccBoss03::Think()
+{
+    switch (actNum) {
+    case 0:
+        OnThinkNeutral();
+        break;
+    case 1:
+        OnThinkDmg0();
+        break;
+    case 2:
+        OnThinkDmg0();
+        break;
+    case 7:
+        OnThinkDash();
+        break;
+    case 20:
+        OnThinkLeafDrop();
+        break;
+    case 23:
+        OnThinkLeafCountDown();
+        break;
+    case 4:
+        OnThinkWave();
+        break;
+    case 25:
+        OnThinkLaser();
+        break;
+    case 12:
+        OnThinkEpitaph();
+        break;
+    case 14:
+        OnThinkDie();
+        break;
+    case 26:
+        OnThinkLeafGrow();
+        break;
+    case 21:
+        OnThinkWander();
+        break;
+    case 27:
+        OnThinkRise();
+        break;
+    case 28:
+        OnThinkFall();
+        break;
+    case 22:
+        OnThinkStop();
+        break;
+    case 16:
+        OnThinkEscape();
+        break;
+    case 29:
+        OnThinkReturn();
+        break;
+    case 30:
+        OnThinkDestroyLeaf();
+        break;
+    case 31:
+        OnThinkNeedle();
+        break;
+    case 5:
+        OnThinkDataDrainAtk();
+        break;
+    case 18:
+        OnThinkChase();
+        break;
+    case 11:
+        OnThinkDataDrain();
+        break;
+    case 13:
+        OnThinkEpitaphWave();
+        break;
+    }
+}
 void ccBoss03::Slave()
 {
     int i;
