@@ -74,6 +74,7 @@ public:
     float _GetTransparency();
 #endif
 #ifdef LIBCC3D_IMPL
+    ccCoord(ccCoord& orig);
     void SetTransparency(float t);
 #endif
 
@@ -500,6 +501,7 @@ public:
     void SetHitMatrix(ccCoord* coord);
     void ChangeClut(ccClutChunk* clutChunk, ccMaterialChunk* check);
     void ChangeTex(ccTexChunk* texChunk, ccMaterialChunk* check);
+    void SetBoneObjTbl(ccCoord** boneObjTbl, unsigned int boneObjNum);
 #endif
 }; /* size 0x40 */
 typedef char check_size_ccModel[sizeof(ccModel) == 0x40 ? 1 : -1];
@@ -528,6 +530,8 @@ public:
 #endif
 #ifdef LIBCC3D_IMPL
     ccObj(ccCoordChunk* coord, ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum);
+    ccObj(ccObj& orig);
+    void SetBoneObjTbl(ccCoord** boneObjTbl, unsigned int boneObjNum);
     void Duplicate(unsigned int dup);
     void SetModel(ccModel* model);
     void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
