@@ -124,7 +124,7 @@ segments:
   - [0x22e40, asm, sdk/__ieee754_fmod]
   - [0x23260, asm, sdk/__ieee754_rem_pio2]
   - [0x23818, asm, sdk/__ieee754_sqrt]
-  - [0x23b38, asm, sdk/__ieee754_acosf]
+  - [0x23b38, c, sdk/__ieee754_acosf]
   - [0x23f78, asm, sdk/__ieee754_asinf]
   - [0x24330, c, sdk/__ieee754_atan2f]
   - [0x24518, asm, sdk/__ieee754_fmodf]

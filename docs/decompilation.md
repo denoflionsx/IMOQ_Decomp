@@ -1452,3 +1452,16 @@ code `0x3C` where retail uses `0x34`. As with `floorf`, R5900 scheduling fixes
 that encoding but removes retail FPU transfer delays; neither `-g` nor
 `-O0` restores them. The source remains an unlinked draft, with YAML assembly
 ownership and no linked source credit.
+
+
+`sdk/__ieee754_acosf.c` restores inverse cosine from typed m2c and the
+[fdlibm float implementation](https://github.com/mirror/newlib-cygwin/blob/master/newlib/libm/math/ef_acos.c).
+The three approximation regions preserve the split pi/2 correction and
+positive-input square-root residual, including truncation of the root's
+low twelve mantissa bits. The nearest-float endpoint sums are explicit
+hexadecimal constants: folding `pi + 2 * pio2_lo` or `pio2_hi + pio2_lo`
+with the pinned compiler otherwise rounds one ULP below retail.
+
+EE GCC 2.96 with R4000 assembler scheduling matches the complete function,
+which links from C. This unit has no separate read-only data to migrate.
+The Sun notice and float-conversion attribution remain.
