@@ -957,3 +957,13 @@ callbacks agree with [newlib's signal implementation](https://github.com/mirror/
 originally by G. Haley. GCC reverses the source's forward initialization loop
 into the descending retail stores. Interface declarations remain local to this
 C unit. All eight compiler-only functions match without fallbacks.
+
+`sdk/sceSifInitIopHeap.c` restores the six IOP heap RPC functions with EE GCC
+2.9. The requests retain the size/mode/address word order and the load request's
+252-byte, explicitly terminated filename. The binding retry uses an empty
+countdown loop; the compiler inserts its retail pipeline-delay NOPs. Splat's
+inferred `D_FFFFF` address is a counter constant, so symbol metadata suppresses
+that false relocation. The RPC client and request/reply buffers retain their
+64-byte alignment and linked data/BSS ownership. Explicit BSS section
+attributes keep this older GCC profile from emitting the buffers as COMMON
+or zero-filled initialized data.
