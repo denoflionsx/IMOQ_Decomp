@@ -3,6 +3,7 @@
 
 #include "include_asm.h"
 #include "libvu0.h"
+#include "system/anmctrl.h"
 #include "system/libcc3d.h"
 #include "system/libccs.h"
 #include "system/ringbuff.h"
@@ -147,23 +148,7 @@ INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ConvALCNum_Camera__FP14ccStre
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ConvALCNum_ModelVertex__FP14ccStreamReaderRPUcP16ccAnmIndexCntTblRUi);
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ConvALCNum_FsetMatCtrl__FP14ccStreamReaderRPUcP16ccAnmIndexCntTblRUiUi);
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ConvLCNum2ALCNum__10ccAnmChunkFP14ccStreamReaderRPUcP16ccAnmIndexCntTblRUiUs);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ccAnmCtrlColor_GetSize__FUi);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ccAnmCtrlColor_Init__FRPcPvUi);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ccAnmCtrlColor_Set__FPfRPcUiUi);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ccAnmCtrlColor_SetCtrl__FP14ccStreamReaderRPUcUiUi);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ccAnmCtrlFloat_GetSize__FUi);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ccAnmCtrlFloat_Init__FRPcPvUi);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ccAnmCtrlFloat_Set__FRfRPcUiUif);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ccAnmCtrlFloat_SetCtrl__FP14ccStreamReaderRPUcUiUi);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ccAnmCtrlFVec3_GetSize__FUi);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ccAnmCtrlFVec3_Init__FRPcPvUi);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ccAnmCtrlFVec3_Set__FPfRPcUiUi);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ccAnmCtrlFVec3_Set__FPA4_fRPcUiUi);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ccAnmCtrlFVec3_SetCtrl__FP14ccStreamReaderRPUcUiUi);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ccAnmCtrlRot_GetSize__FUi);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ccAnmCtrlRot_Init__FRPcPvUi);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ccAnmCtrlRot_Set__FPA4_fRPcUiUi);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ccAnmCtrlRot_SetCtrl__FP14ccStreamReaderRPUcUiUi);
+#include "system/anmctrl.cpp"
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", MakeAnimeIndex__8ccStreamFP10ccAnmChunk);
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", CompleteIndexChunkAdrs__8ccStreamFv);
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", CompleteChunkAdrs__8ccStreamFv);
