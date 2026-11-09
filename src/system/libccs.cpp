@@ -459,7 +459,70 @@ void* ccStream::GetSubstAdrsF(const char* name, int f)
     }
     return 0;
 }
+#ifdef NON_MATCHING
+// The lookup swaps the local-number and table-offset registers.
+// Maps a local chunk number to its slot in tbl, adding it if new. The name is ours.
+static inline unsigned int GetALCNum(ccAnmIndexCntTbl* tbl, unsigned int& num, unsigned int lcnum)
+{
+    unsigned int i;
+
+    for (i = 0; i < num; i++) {
+        if (tbl[i].lcnum == lcnum) {
+            goto found;
+        }
+    }
+    tbl[i].lcnum = lcnum;
+    tbl[i].ctrl = 0;
+    num = i + 1;
+found:
+    return i;
+}
+
+// Object frames carry a flag word; each clear bit means a value follows.
+static void ConvALCNum_Obj(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num)
+{
+    unsigned int flag;
+    unsigned int alc = GetALCNum(tbl, num, readPtr->ReadU32() * 4 + 1);
+
+    *((unsigned int*&)dataPtr)++ = alc;
+    *((unsigned int*&)dataPtr)++ = flag = readPtr->ReadU32();
+    if (!(flag & 0x2)) {
+        *((float*&)dataPtr)++ = readPtr->ReadFloat();
+    }
+    if (!(flag & 0x4)) {
+        *((float*&)dataPtr)++ = readPtr->ReadFloat();
+    }
+    if (!(flag & 0x8)) {
+        *((float*&)dataPtr)++ = readPtr->ReadFloat();
+    }
+    if (!(flag & 0x10)) {
+        *((float*&)dataPtr)++ = readPtr->ReadFloat();
+    }
+    if (!(flag & 0x20)) {
+        *((float*&)dataPtr)++ = readPtr->ReadFloat();
+    }
+    if (!(flag & 0x40)) {
+        *((float*&)dataPtr)++ = readPtr->ReadFloat();
+    }
+    if (!(flag & 0x80)) {
+        *((float*&)dataPtr)++ = readPtr->ReadFloat();
+    }
+    if (!(flag & 0x100)) {
+        *((float*&)dataPtr)++ = readPtr->ReadFloat();
+    }
+    if (!(flag & 0x200)) {
+        *((float*&)dataPtr)++ = readPtr->ReadFloat();
+    }
+    if (!(flag & 0x400)) {
+        *((float*&)dataPtr)++ = readPtr->ReadFloat();
+    }
+    if (!(flag & 0x800)) {
+        *((unsigned int*&)dataPtr)++ = readPtr->ReadU32();
+    }
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ConvALCNum_Obj__FP14ccStreamReaderRPUcP16ccAnmIndexCntTblRUi);
+#endif
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ConvALCNum_Camera__FP14ccStreamReaderRPUcP16ccAnmIndexCntTblRUi);
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ConvALCNum_ModelVertex__FP14ccStreamReaderRPUcP16ccAnmIndexCntTblRUi);
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ConvALCNum_FsetMatCtrl__FP14ccStreamReaderRPUcP16ccAnmIndexCntTblRUiUi);
