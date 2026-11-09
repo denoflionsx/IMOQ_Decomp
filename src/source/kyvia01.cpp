@@ -7,6 +7,7 @@
 #include "source/boss.h"
 #include "source/bosscam.h"
 #include "source/calc.h"
+#include "source/camera.h"
 #include "source/gamectrl.h"
 #include "source/kyviaCore.h"
 #include "source/menu.h"
@@ -751,7 +752,138 @@ void ccBossKyvia01::SetBPos()
     LPoint[4][2] += 100.0 + fabs(ccRandF(550.0f));
     LPoint[5][2] += 100.0 + fabs(ccRandF(400.0f));
 }
+#ifdef NON_MATCHING
+// The hand sweeps in front of the camera; the hit lands on frame 48.
+// The code matches; it shares the constructor's "ANM_ex0batc0" literal, so it waits for that.
+void ccBossKyvia01::HandAtk()
+{
+    int view;
+    sceVu0FVECTOR tmpPOS;
+    sceVu0FMATRIX mat;
+    ccChar* ch;
+    int i;
+
+    switch (actProccess) {
+    case 0:
+        if (!SlaveCore->CoreState && SlaveCore->GetActNum()) {
+            SlaveCore->SetCoreState(8);
+            actProccess++;
+            bossBlur->Enable();
+            bossBlur->SetAbgr(DefaultARGB);
+            LockPlayer(0);
+        }
+        break;
+    case 1:
+        if (SlaveCore->CoreState == 6) {
+            actProccess++;
+        }
+        break;
+    case 2:
+        if (bossCam) {
+            bossCam->SetMode(3, 3100.0f, 0, 0);
+        }
+        actProccess++;
+        break;
+    case 3:
+        if (bossCam) {
+            if (!bossCam->ResetFlg) {
+                actProccess++;
+            }
+        }
+        else {
+            actProccess++;
+        }
+        break;
+    case 4:
+        sceVu0UnitMatrix(mat);
+        ClearVector(tmpPOS);
+        cameraGetPos(tesPOS, camID);
+        cameraGetRot(tesDIRC, camID);
+        tmpPOS[0] = -110.0f;
+        tmpPOS[1] = -2200.0f;
+        sceVu0RotMatrixZ(mat, mat, tesDIRC[2]);
+        sceVu0ApplyMatrix(tmpPOS, mat, tmpPOS);
+        tesDIRC[0] = 0.0f;
+        tesDIRC[1] = 0.0f;
+        tesDIRC[2] -= 3.1415927f;
+        if (tesDIRC[2] > 3.1415927f) {
+            tesDIRC[2] -= 6.2831855f;
+        }
+        if (tesDIRC[2] < -3.1415927f) {
+            tesDIRC[2] += 6.2831855f;
+        }
+        sceVu0AddVector(tesPOS, tesPOS, tmpPOS);
+        anmw->SetMatrix_PosRotZYX(tesPOS, tesDIRC);
+        actProccess++;
+        ClearVector(SndPOS_L);
+        ClearVector(SndPOS_R);
+        SndPOS_L[0] = -500.0f;
+        SndPOS_R[0] = 500.0f;
+        sceVu0ApplyMatrix(SndPOS_L, mat, SndPOS_L);
+        sceVu0ApplyMatrix(SndPOS_R, mat, SndPOS_R);
+        sceVu0AddVector(SndPOS_L, tesPOS, SndPOS_L);
+        sceVu0AddVector(SndPOS_R, tesPOS, SndPOS_R);
+        ccSeOn3DNote(0x28, pos, 60);
+        break;
+    case 5:
+        if (AFcou == AFtiming) {
+            EntryAfterImageAnm(anmw, tesPOS, tesDIRC, &t);
+        }
+        QuakeVector[0] = 20.0f;
+        QuakeVector[1] = 30.0f;
+        QuakeVector[2] = 40.0f;
+        if (anmw->frameNow == 20) {
+            ccSeOn3DNote(0xCE, SndPOS_R, 0x44);
+        }
+        if (anmw->frameNow == 12) {
+            ccSeOn3DNote(0xCE, SndPOS_L, 0x44);
+        }
+        view = anmw->AnimateForward();
+        DrawParts(anmw, 0);
+        if (anmw->frameNow == 48) {
+            for (i = 0; i < 3; i++) {
+                ch = ccPartyManager.memberChar[i];
+                if (ccCheckTarget(ch) && ch->HP > 0) {
+                    ccBossSkillDamage(CORE_THIS, ch, 0x21);
+                }
+            }
+            ccSeOn3DNote(0x38, DiscPos, 0x48);
+            ccSeOn3D(0x28, DiscPos);
+        }
+        if (bossCam) {
+            bossCam->QuakeCam(QuakeVector);
+        }
+        if (view) {
+            if (bossCam) {
+                bossCam->SetMode(4, 0.0f, 0, 0);
+            }
+            SlaveCore->SetCoreState(7);
+            anmw->SetAnm(ccsc, "ANM_ex0batc0", 0);
+            actProccess++;
+        }
+        break;
+    case 6:
+        if (bossCam) {
+            if (!bossCam->ResetFlg) {
+                actProccess++;
+                bossBlur->SetAbgr(DefaultARGB);
+            }
+        }
+        else {
+            actProccess++;
+        }
+        break;
+    case 7:
+        if (anmStatus && SlaveCore->FadeCheck()) {
+            ChangeAction(0, 1, 4);
+            UnlockPlayer();
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", HandAtk__13ccBossKyvia01Fv);
+#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", LightAtk__13ccBossKyvia01Fv);
 void ccBossKyvia01::MegidFlame()
 {
