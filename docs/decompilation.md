@@ -2449,3 +2449,33 @@ text; the draft's relocatable constant is in rodata, so that placement remains
 unresolved. The extracted reference treats this mixed code/data function as
 data and currently reports 64 functions for the 65 entry points. YAML text
 and data ownership remain with the original assembly, with no source credit.
+
+## Buffered formatted output
+
+`sdk/__sprint.c` reconstructs the vector flush helper, buffered-stream wrapper,
+`vfprintf`, `_vfprintf_r`, decimal conversion adapter, and exponent formatter
+from typed m2c and [newlib 1.9.0](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/stdio/vfprintf.c).
+The Berkeley notice is retained in the source and
+[`licenses/BSD-UC-1990.txt`](../licenses/BSD-UC-1990.txt).
+The shared stream and I/O-vector records retain their native layouts.
+The temporary unbuffered-stream wrapper copies the owning reentrant state,
+write callback, and cookie before using its 1024-byte stack buffer.
+
+The local variadic reader advances eight bytes for every argument, including
+32-bit integers and pointers; EE `long` arguments use the full 64-bit slot.
+This build parses `ll` and `q` flags without enabling the separate quad-integer
+extraction path. The float path retains locale decimal-point selection,
+negative zero, infinity/NaN text, exponent choice, and `_dtoa_r`'s trailing-zero
+handling. The exponent helper uses a 308-byte scratch buffer in retail,
+rather than the reference's 40 bytes. Its function size and frame match with
+that native bound. Floating state, exponent size, and hexadecimal digit
+pointers are assigned on their consuming paths; no speculative initializers
+are added to the native data flow.
+
+The 160-byte padding/string prefix of rodata matches retail exactly; the
+switch table retains compiler-generated relocatable branch targets.
+EE GCC 2.96 with assembler 2.9 reproduces five routines exactly in the raw
+compiler object. `_vfprintf_r` retains differences in allocation and scheduling
+around argument extraction, vector flushing, and padding. The whole unit
+remains an unlinked C draft, with original assembly ownership and no source
+credit. No functions are split out to obtain partial GCC progress.
