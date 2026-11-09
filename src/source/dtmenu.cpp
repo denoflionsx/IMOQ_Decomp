@@ -3,6 +3,7 @@
 #define CCSAVEDATA_SOUND_ENV
 
 #include "include_asm.h"
+#include "source/camera.h"
 #include "source/ccSaveData.h"
 #include "source/dtmenu.h"
 #include "source/filelib.h"
@@ -12,6 +13,7 @@
 #include "source/sndlib.h"
 #include "system/fade.h"
 #include "system/font.h"
+#include "system/libccs.h"
 #include "system/sprite.h"
 #include "system/syslayer.h"
 #include "system/system.h"
@@ -26,6 +28,10 @@ extern char* dialogOnOff;
 extern char* vibrationMenuInfo[];
 extern char* dialogDefault;
 extern char* clearFlagStr[];
+extern char* ctrlMenuStr;
+extern char* ctrlMenuHelp[];
+
+void ccThControllerMenu(ccTscb* tscb);
 
 void fontOnFlip();
 void fontOffFlip();
@@ -40,6 +46,23 @@ static inline void SetScreenOffset(ccSaveData* sd, int x, int y)
 {
     sd->screenX = x;
     sd->screenY = y;
+}
+
+// Inferred inline APIs; the names are ours.
+static inline void SetMsgPos(ccMessage* m, float x, float y)
+{
+    m->dx = x;
+    m->dy = y;
+}
+
+static inline void SetCamType(ccSaveData* sd, int t)
+{
+    sd->camType = t;
+}
+
+static inline void SetThreadParam(ccTscb* t, int p)
+{
+    t->param[0] = p;
 }
 
 static inline void DecFlip(ccLayer* l)
@@ -249,7 +272,107 @@ INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit995);
 INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit1006);
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", ccThDtMenu__FPv);
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", SystemMenu__8ccDtMenuFv);
-INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", ControllerMenu__8ccDtMenuFv);
+// Loads the controller diagram on its own thread, then picks a camera control type.
+void ccDtMenu::ControllerMenu()
+{
+    ccMenuList* ml = &menuListDt[menu];
+    int key;
+    char* str;
+    char* m1;
+
+    switch (proccess) {
+    case 0:
+        exceptionDisp = 0;
+        menuStatus = 3;
+        str = ctrlMenuStr;
+        menuKanji->Extract(str);
+        ml->select = saveData->camType;
+        ml->index = ml->select;
+        ml->x = 6;
+        ml->y = 4;
+        proccess++;
+        break;
+    case 1:
+        tscb = ccStartThread((void (*)(void*))ccThControllerMenu, 0x22, 0x800);
+        SetThreadParam(tscb, 1);
+        for (;;) {
+            if (!tscb->param[0]) {
+                ccDeleteThread(tscb);
+                break;
+            }
+            Disp();
+            ccBreathThread(1);
+        }
+        ccStream::GetCCSAdrs("xcontrol");
+        menuMask->SetTex("xcontrol", "TEX_xcontrol", 1);
+        menuStatus = 1;
+        exceptionDisp = 1;
+        str = ctrlMenuHelp[ml->index];
+        m1 = ccKanjiStrSeparate(str, 1);
+        ccMsg->ChangeInfo(ccKanjiStrSeparate(str, 0), m1, 0, 0, -1, -1);
+        SetMsgPos(ccMsg, 39.0f, 444.0f);
+        proccess++;
+        break;
+    case 2:
+        Select(0, 0);
+        if (ccSys->pad[0].push & saveData->assignPADcancel) {
+            if (GameStatus(game) != 1) {
+                ccSeOn(0x13);
+            }
+            else {
+                ccSeOn(7);
+            }
+            key = saveData->assignPADcancel;
+        }
+        else if (ccSys->pad[0].push & saveData->assignPADok) {
+            if (GameStatus(game) != 1) {
+                ccSeOn(0x12);
+            }
+            else {
+                ccSeOn(4);
+            }
+            key = saveData->assignPADok;
+        }
+        else {
+            key = 0;
+        }
+        if (key == saveData->assignPADcancel) {
+            menuWindow->InitCursol(1);
+            ccMsg->Close();
+            menuStatus = 3;
+            proccess++;
+        }
+        else if (key == saveData->assignPADok) {
+            menuWindow->InitCursol(1);
+            ml->index = ml->select;
+            SetCamType(saveData, ml->select);
+            setCameraCtrlType(ml->select);
+            {
+                char* help = ctrlMenuHelp[ml->index];
+                char* line1 = ccKanjiStrSeparate(help, 1);
+
+                ccMsg->ChangeInfo(ccKanjiStrSeparate(help, 0), line1, 0, 0, -1, -1);
+            }
+            SetMsgPos(ccMsg, 39.0f, 444.0f);
+        }
+        break;
+    case 3:
+        if (!menuStatus) {
+            exceptionDisp = 0;
+            Disp();
+            ccBreathThread(1);
+            Disp();
+            ccBreathThread(1);
+            ccFileListDeleteOne(&flContMenu);
+            menuNext = menuListDt[menu].prev;
+            menuStatus = 3;
+            proccess = 0;
+            waitCount = 0;
+            menuWindow->InitCursol(1);
+        }
+        break;
+    }
+}
 void ccThControllerMenu(ccTscb* tscb)
 {
     tscb->mask |= 2;
