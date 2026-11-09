@@ -1305,3 +1305,18 @@ EE GCC 2.96 with the GCC 2.9 assembler matches the complete function. The
 constant at `D_00349D78`, previously grouped with `atan` data, now links with
 its owning function. The following unreferenced scaling constants stay in a
 separate assembly segment; they earn no source credit.
+
+
+`sdk/atanf.c` is an unlinked EE GCC 2.96 draft of float arctangent. Typed m2c
+and the
+[newlib reference](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/sf_atan.c)
+recover four range reductions, the split polynomial, and high/low angle tables.
+Retail omits the general NaN branch. Exact hexadecimal values recover all
+nineteen table entries and the two scalar constants. `-fno-builtin` preserves
+the `fabsf` call.
+
+With the GCC 2.9 EE assembler, two FPU-transfer NOPs and the resulting branch
+alignment differ. R4000 scheduling retains those delays but changes the compare
+encoding and indexed-address expansion; the GCC 2.96 assembler also expands
+those indexed loads differently. No generated instructions are patched. YAML
+and all constants remain assembly, and the draft earns no linked source credit.
