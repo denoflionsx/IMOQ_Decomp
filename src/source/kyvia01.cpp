@@ -8,11 +8,16 @@
 #include "source/gamectrl.h"
 #include "source/kyviaCore.h"
 #include "source/menu.h"
+#include "source/particle.h"
 #include "source/party.h"
 #include "source/player.h"
+#include "source/sndlib.h"
 #include "system/thread.h"
+#include "math.h"
 
 extern int compulsionGameOver;
+extern ccParticleGeneratorParam KyviaDmgGenerator;
+extern ccParticleForceFieldParam KyviaDmgGeneratorForceField[];
 
 void ccClearSpcCondition();
 
@@ -158,7 +163,67 @@ ccBossKyvia01::~ccBossKyvia01()
 }
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia01", lit1130_6AB920);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", Action__13ccBossKyvia01Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", DeadKyviaVoice__13ccBossKyvia01Fv);
+// Death cry: SE 0xBF/0xC0 at timed frames with varying notes.
+void ccBossKyvia01::DeadKyviaVoice()
+{
+    if (actCount == 30) {
+        ccSeOn3DNote(0xC0, pos, 60);
+    }
+    if (actCount == 50) {
+        ccSeOn3DNote(0xC0, pos, 48);
+    }
+    if (actCount == 70) {
+        ccSeOn3DNote(0xBF, pos, 72);
+    }
+    if (actCount == 90) {
+        ccSeOn3DNote(0xBF, pos, 69);
+    }
+    if (actCount == 100) {
+        ccSeOn3DNote(0xC0, pos, 69);
+    }
+    if (actCount == 120) {
+        ccSeOn3DNote(0xBF, pos, 69);
+    }
+    if (actCount == 130) {
+        ccSeOn3DNote(0xC0, pos, 58);
+    }
+    if (actCount == 150) {
+        ccSeOn3DNote(0xC0, pos, 48);
+    }
+    if (actCount == 170) {
+        ccSeOn3DNote(0xBF, pos, 72);
+    }
+    if (actCount == 190) {
+        ccSeOn3DNote(0xBF, pos, 69);
+    }
+    if (actCount == 200) {
+        ccSeOn3DNote(0xC0, pos, 65);
+    }
+    if (actCount == 220) {
+        ccSeOn3DNote(0xBF, pos, 72);
+    }
+    if (actCount == 230) {
+        ccSeOn3DNote(0xC0, pos, 61);
+    }
+    if (actCount == 250) {
+        ccSeOn3DNote(0xC0, pos, 48);
+    }
+    if (actCount == 270) {
+        ccSeOn3DNote(0xBF, pos, 72);
+    }
+    if (actCount == 290) {
+        ccSeOn3DNote(0xBF, pos, 69);
+    }
+    if (actCount == 300) {
+        ccSeOn3DNote(0xC0, pos, 72);
+    }
+    if (actCount == 320) {
+        ccSeOn3DNote(0xBF, pos, 69);
+    }
+    if (actCount == 330) {
+        ccSeOn3DNote(0xC0, pos, 72);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", DeadKyviaCam__13ccBossKyvia01Fv);
 void ccBossKyvia01::Main()
 {
@@ -297,7 +362,40 @@ void ccBossKyvia01::SwitchDeadCheck()
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", CheckDiscMove__13ccBossKyvia01Fv);
+#ifdef NON_MATCHING
+// Each time HP drops past another SwitchHp step, starts a smoke generator near the body.
+// Retail materializes the HP compare in $v0 instead of $at.
+int ccBossKyvia01::CheckDmgSmokeEff()
+{
+    int dmyProccess;
+    sceVu0FMATRIX mat;
+    sceVu0FVECTOR DmgOffset;
+
+    dmyProccess = HpProccess + 1;
+    if (SlaveCore->HP <= MaxHP - SwitchHp * dmyProccess) {
+        if (DmgGp[HpProccess]) {
+            return -1;
+        }
+    }
+    else {
+        return -1;
+    }
+    ClearVector(DmgOffset);
+    sceVu0UnitMatrix(mat);
+    DmgOffset[1] = -fabs(ccRandF(300.0f));
+    sceVu0RotMatrixZ(mat, mat, fabs(ccRandF(3.1415927f)));
+    sceVu0ApplyMatrix(DmgOffset, mat, DmgOffset);
+    DmgOffset[2] += 500.0f;
+    sceVu0AddVector(DmgOffset, DmgOffset, pos);
+    DmgGp[HpProccess] = new ccParticleGenerator(&KyviaDmgGenerator, &KyviaDmgGeneratorForceField[0], &KyviaDmgGeneratorForceField[1], 0, 0);
+    sceVu0CopyVector(DmgGp[HpProccess]->pos, DmgOffset);
+    startParticleGenerator(DmgGp[HpProccess]);
+    HpProccess++;
+    return HpProccess;
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", CheckDmgSmokeEff__13ccBossKyvia01Fv);
+#endif
 // Magic damage callback: hits every live, targetable party member.
 int ccBossKyvia01::KyviaMagicDamage(float* pos)
 {
