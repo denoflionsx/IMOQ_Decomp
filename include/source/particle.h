@@ -72,6 +72,7 @@ public:
     void ParticleKill();
 #ifdef PARTICLE_IMPL
     ~ccParticleGenerator();
+    void Main();
     void ParticleDelete();
 #endif
 }; /* size 0x100 */
