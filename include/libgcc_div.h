@@ -131,6 +131,21 @@ typedef union {
 #define udiv_qrnnd __udiv_qrnnd_c
 #define UDIV_NEEDS_NORMALIZATION 1
 
+#if defined(L_moddi3) || defined(L_divdi3)
+typedef int word_type __attribute__((mode(__word__)));
+
+static inline DItype __negdi2(DItype u)
+{
+    DIunion w;
+    DIunion uu;
+
+    uu.ll = u;
+    w.s.low = -uu.s.low;
+    w.s.high = -uu.s.high - ((USItype)w.s.low > 0);
+    return w.ll;
+}
+#endif
+
 static const UQItype __clz_tab[] = {
     0, 1, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6,
     6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7,

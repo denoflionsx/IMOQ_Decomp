@@ -2033,3 +2033,16 @@ Three private 2,048-byte DMA tables retain 64-byte alignment, followed by
 the 44-byte runtime record. The split labels inside `_free_buffer` are
 interior references, not additional allocations. The initialized check
 word remains `.data`. All runtime code and state remain assembly-owned.
+
+`sdk/__moddi3.c` restores the signed remainder wrapper from typed m2c
+and libgcc2. It normalizes both operands, requests the unsigned remainder,
+and restores only the dividend's sign. `libgcc_div.h` now includes the
+original word-by-word `__negdi2` inline helper under the signed-wrapper
+selection macros, preserving its low-word borrow instead of substituting
+a native 64-bit negation. The flag retains GCC's machine-word type.
+
+The default EE GCC 2.96 profile reproduces all `0x690` instruction bytes
+and the private 256-byte lookup table. The negation helper remains inline;
+no additional runtime function is emitted or exported. Existing unsigned
+quotient and remainder units retain their original header configuration.
+The entire signed remainder unit links from C.
