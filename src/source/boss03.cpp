@@ -1660,7 +1660,80 @@ void ccBoss03LeafExplode::Init()
     m_stExp = m_stEff;
     m_stExp.alpha = 1.0f;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Draw__19ccBoss03LeafExplodeFv);
+// Places a frame at a translation and marks it for recalculation. The name is ours.
+static inline void SetFramePos(ccCoord* c, float* p)
+{
+    sceVu0UnitMatrix(c->matrix);
+    sceVu0TransMatrix(c->matrix, c->matrix, p);
+    c->matCalcSW = 1;
+}
+
+// Copies a matrix into a frame and marks it for recalculation. The name is ours.
+static inline void SetFrameMatrix(ccCoord* c, sceVu0FMATRIX m)
+{
+    sceVu0CopyMatrix(c->matrix, m);
+    c->matCalcSW = 1;
+}
+
+// Sets a frame's transparency, deferring the world value when it is derived. The name is ours.
+static inline void SetFrameTransparency(ccCoord* c, float t)
+{
+    c->localtp = t;
+    if (c->flag & 1) {
+        c->flag |= 4;
+    }
+    else {
+        c->worldtp = t;
+    }
+}
+
+int ccBoss03LeafExplode::Draw()
+{
+    sceVu0FMATRIX m;
+    sceVu0FVECTOR v;
+
+    m_stEff.scale += m_stEff.scaleSpd;
+    if (m_stEff.scale >= m_stEff.scaleMax) {
+        m_stEff.alpha += m_stEff.alphaSpd;
+    }
+    if (!(m_stEff.alpha <= 1.0f)) {
+        m_stEff.alpha = 1.0f;
+    }
+    else if (m_stEff.alpha < 0.0f) {
+        m_stEff.alpha = 0.0f;
+    }
+    sceVu0UnitMatrix(m);
+    sceVu0CopyVector(v, pos);
+    v[2] += 100.0f;
+    m[0][0] = m[1][1] = m[2][2] = m_stEff.scale;
+    m_eff->eff.transparency = m_stEff.alpha;
+    m_eff->eff.scaleX = m_stEff.scale;
+    m_eff->eff.scaleY = m_stEff.scale;
+    SetFramePos(m_eff, v);
+    m_eff->UpdateLWMatrix();
+    m_eff->eff.Draw(m_eff->lwMatrix[3], 0);
+
+    m_stExp.scale += m_stExp.scaleSpd;
+    if (m_stExp.scale >= m_stExp.scaleMax) {
+        m_stExp.alpha += m_stExp.alphaSpd;
+    }
+    if (!(m_stExp.alpha <= 1.0f)) {
+        m_stExp.alpha = 1.0f;
+    }
+    else if (m_stExp.alpha < 0.0f) {
+        m_stExp.alpha = 0.0f;
+    }
+    m[0][0] = m[1][1] = m[2][2] = m_stExp.scale;
+    SetFramePos(m_exp, pos);
+    sceVu0MulMatrix(m, m_exp->matrix, m);
+    SetFrameMatrix(m_exp, m);
+    SetFrameTransparency(m_exp, m_stExp.alpha);
+    m_exp->Draw(1.0f);
+    if (m_stExp.alpha) {
+        return 0;
+    }
+    return 1;
+}
 void ccBoss03LeafExplode::SetMatrix_PosRotZYX(float* _pos, float* _rot)
 {
     sceVu0CopyVector(pos, _pos);
