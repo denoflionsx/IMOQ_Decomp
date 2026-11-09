@@ -275,7 +275,7 @@ segments:
   - [0x65630, cpp, source/mcard]
   - [0x67180, cpp, source/mother]
   - [0x69b00, cpp, source/dtmenu]
-  - [0x715e0, asm, source/sdmng]
+  - [0x715e0, cpp, source/sdmng]
   - [0x794b0, cpp, source/sndlib]
   - [0x80e40, cpp, source/sndSYS]
   - [0x8414c, pad, pad_8414C]
@@ -453,7 +453,7 @@ segments:
   - [0x24b670, .rodata, source/mcard]
   - [0x24b980, .rodata, source/mother]
   - [0x24bf58, .rodata, source/dtmenu]
-  - [0x24c0b0, rodata, source/sdmng]
+  - [0x24c0b0, .rodata, source/sdmng]
   - {start: 0x24d350, type: rodata, name: source/sndlib, linker_entry: false}
   - {start: auto, type: o, name: src/source/sndlib.cpp, section: .rodata, linker_section_order: .rodata}
   - [0x24dde0, .rodata, source/sndSYS]

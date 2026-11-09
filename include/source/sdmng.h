@@ -34,6 +34,12 @@ public:
     {
         return fileNum;
     }
+#ifdef SDMNG_IMPL
+    void InitInfo();
+    int CheckRightInfo(ccSaveDataInfo* inf);
+    void BootCheckProccess();
+    void MainProccess();
+#endif
     ccSaveSys();
     void StartReq(int op);
     void EndReq();
