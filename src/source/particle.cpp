@@ -9,6 +9,8 @@
 #include "system/libcc3d_eff.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
+#include "source/world_man.h"
+#include "system/syslayer.h"
 #include "system/thread.h"
 
 class ccParticle {
@@ -49,6 +51,8 @@ public:
     /* 0xA6 */ signed short ofstR;
 
     void Setup(ccParticleGenerator* gp, int t, int x, int flag);
+    void Main();
+    void MainStr();
 }; /* size 0xb0 */
 typedef char check_size_ccParticle[sizeof(ccParticle) == 0xb0 ? 1 : -1];
 
@@ -698,7 +702,48 @@ void ccParticleCtrl::DelGenerator(ccParticleGenerator* gp)
 #else
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", DelGenerator__14ccParticleCtrlFP19ccParticleGenerator);
 #endif
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", Main__14ccParticleCtrlFv);
+void ccParticleCtrl::Main()
+{
+    int i;
+    ccParticleGenerator* gp;
+    ccParticleGenerator* gpNext;
+    ccParticle* p2;
+    ccLayer* alp;
+
+    for (gp = gTop; gp; gp = gpNext) {
+        gp->Main();
+        gpNext = gp->next;
+        if (gp->endFlag) {
+            DelGenerator(gp);
+            delete gp;
+        }
+    }
+    alp = ccLayer::active;
+    for (p2 = pWork, i = 0; i < pMax; i++, p2++) {
+        if (p2->texID != -1) {
+            if (p2->layer) {
+                ccLayer::active = p2->layer;
+            }
+            else {
+                ccLayer::active = worldman->effLayer;
+            }
+            if (p2->strFlag) {
+                p2->MainStr();
+            }
+            else {
+                p2->Main();
+            }
+            // A particle that finished this frame releases its counts.
+            if (p2->texID == -1) {
+                if (p2->gene) {
+                    p2->gene->pCnt--;
+                }
+                pNum--;
+            }
+        }
+    }
+    ccLayer::active = alp;
+}
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", __ct__17ccConditionEffectFP6ccChari);
 // now is 0 to fade the generators out, or -1 to remove them at once.
 ccConditionEffect::~ccConditionEffect()
