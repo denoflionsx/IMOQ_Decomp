@@ -3,6 +3,8 @@
 #include "include_asm.h"
 #include "source/dtmenu.h"
 #include "source/filelib.h"
+#include "source/menuwin.h"
+#include "source/mother.h"
 #include "source/sndlib.h"
 #include "system/font.h"
 #include "system/syslayer.h"
@@ -12,6 +14,19 @@
 extern ccFileList flContMenu;
 
 void fontOnFlip();
+void fontOffFlip();
+
+static inline int GameStatus(ccGame* g)
+{
+    return g->status;
+}
+
+static inline void DecFlip(ccLayer* l)
+{
+    if (--l->flipFlag < 0) {
+        l->flipFlag = 0;
+    }
+}
 
 INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", defOptionMenu);
 INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", defTitleOptionMenu);
@@ -65,7 +80,32 @@ void ccDtMenu::StillOff()
     fontOnFlip();
     menuLayer->OnFlipExcept();
 }
-INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", OpenMenu__8ccDtMenuFs);
+// Opening outside play also stills the game: threads sleep and its layers stop flipping.
+void ccDtMenu::OpenMenu(short n)
+{
+    openReqNum = -1;
+    menu = menuNext = n;
+    menuListDt[menu].prev = -1;
+    menuStatus = 1;
+    proccess = 0;
+    waitCount = 0;
+    if (GameStatus(game) != 1) {
+        if (!still) {
+            ccSleepAllThread();
+            still = 1;
+            fontOffFlip();
+            menuLayer->OffFlipExcept();
+            DecFlip(menuNoiz->noizLayer);
+            DecFlip(&ccSys->stillLayer);
+            DecFlip(game->layer);
+        }
+        if (menu != 7) {
+            ccSeOn(0x10);
+        }
+    }
+    menuWindow->InitCursol(0);
+    externFlag = 0;
+}
 int ccDtMenu::CheckMenuType()
 {
     return menu != menuNext ? 12 : menu;
