@@ -4,7 +4,9 @@
 #include "math.h"
 #include "source/common.h"
 #include "source/particle.h"
+#include "source/camera.h"
 #include "system/libcc3d.h"
+#include "system/libcc3d_eff.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/thread.h"
@@ -114,7 +116,16 @@ public:
     /* 0x60 bit 1 */ unsigned char dispSW : 1;
     /* 0x60 bit 2 */ unsigned char pauseSW : 1;
     /* 0x60 bit 3 */ unsigned char endFlag : 1;
-    /* 0x64 */ char unk64[0xB0 - 0x64]; // not reconstructed yet
+    /* 0x64 */ char unk64[0x70 - 0x64]; // not reconstructed yet
+    /* 0x70 */ signed short lifeTime;
+    /* 0x72 */ char unk72[0x80 - 0x72]; // not reconstructed yet
+    /* 0x80 */ float velocity;
+    /* 0x84 */ float transparency;
+    /* 0x88 */ ccChar* targetPtr;
+    /* 0x8C */ ccEff* effPtr;
+    /* 0x90 */ char unk90[0x9C - 0x90]; // not reconstructed yet
+    /* 0x9C */ ccLayer* layer;
+    /* 0xA0 */ int temp[4];
     /* 0xB0 */ unsigned int sn;
 }; /* size 0xc0 */
 
@@ -139,6 +150,8 @@ void ccParticleCtrlAddGenerator(ccParticleGenerator* gp);
 void ccParticleCtrlParticleCountUp();
 ccParticle* ccParticleCtrlGenerateParticle();
 ccParticle* ccParticleSetup(int t, float* pos, int life, int x, ccParticleGenerator* gp);
+ccEffect* ccNewEffect(int e);
+extern ccLayer* effSBL;
 
 // Inferred inline API; the name is ours.
 inline void SetSyncPos(ccParticleGenerator* gp, float* p)
@@ -434,9 +447,73 @@ void ccParticleHeal(ccChar* cp, int)
     gp->syncPos = p;
     ccParticleCtrlAddGenerator(gp);
 }
+#ifdef NON_MATCHING
+// The generator result and &v[2] are kept in different registers.
+void ccParticleCritical(ccChar* cp)
+{
+    sceVu0FVECTOR v;
+    ccParticleGenerator* gp;
+    ccEffect* ep;
+
+    *(u_long128*)v = 0;
+    v[2] = 0.5f * cp->base->height;
+    gp = new ccParticleGenerator(&particleGeneratorTbl[59], 0, 0, 0, 0);
+    SetSyncPos(gp, cp->pos);
+    sceVu0CopyVector(gp->offset, v);
+    ccParticleCtrlAddGenerator(gp);
+    ep = ccNewEffect(0x97);
+    if (ep) {
+        sceVu0CopyVector(v, cp->pos);
+        v[2] += 0.5f * cp->base->height;
+        sceVu0CopyVector(ep->offset, v);
+        ep->lifeTime = 50;
+        ep->velocity = 10.0f;
+        ep->temp[0] = 0;
+        ep->effPtr->SetRenderState(S_ZENABLE, 0);
+        ep->layer = effSBL;
+    }
+    sceVu0CopyVector(v, cp->pos);
+    if (checkCameraShakeRange(v)) {
+        cameraShake(0, 2, 2, 0);
+    }
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleCritical__FP6ccChar);
+#endif
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleDying__FP6ccChar);
+#ifdef NON_MATCHING
+// The generator result and &v[2] are kept in different registers.
+void ccParticleNoDamage(ccChar* cp)
+{
+    sceVu0FVECTOR v;
+    ccParticleGenerator* gp;
+    ccEffect* ep;
+
+    *(u_long128*)v = 0;
+    v[2] = 15.0f + cp->base->height;
+    gp = new ccParticleGenerator(&particleGeneratorTbl[207], 0, 0, 0, 0);
+    SetSyncPos(gp, cp->pos);
+    sceVu0CopyVector(gp->offset, v);
+    ccParticleCtrlAddGenerator(gp);
+    gp = new ccParticleGenerator(&particleGeneratorTbl[208], 0, 0, 0, 0);
+    SetSyncPos(gp, cp->pos);
+    sceVu0CopyVector(gp->offset, v);
+    ccParticleCtrlAddGenerator(gp);
+    ep = ccNewEffect(0x98);
+    if (ep) {
+        sceVu0CopyVector(v, cp->pos);
+        v[2] += 0.5f * cp->base->height;
+        sceVu0CopyVector(ep->offset, v);
+        ep->lifeTime = 50;
+        ep->velocity = 10.0f;
+        ep->temp[0] = 0;
+        ep->effPtr->SetRenderState(S_ZENABLE, 0);
+        ep->layer = effSBL;
+    }
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleNoDamage__FP6ccChar);
+#endif
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleAttributeCritical__FP6ccChar);
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleAttributeGuard__FP6ccCharP6ccChar);
 void ccParticleExplode(float* pos, float* speed, float scale, int type)
