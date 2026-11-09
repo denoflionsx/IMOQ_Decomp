@@ -1203,7 +1203,6 @@ int ccSkillDamage(ccChar* attacker, float* tPos, int tType, int skillID)
     return ccSkillDamage(attacker, tPos, tType, ccGetSkillParam(skillID), skillID);
 }
 
-#ifdef NON_MATCHING
 int ccSkillDamage(ccChar* attacker, float* tPos, int tType, ccSkillParam* skillParam, int sid)
 {
     struct S {
@@ -1211,20 +1210,26 @@ int ccSkillDamage(ccChar* attacker, float* tPos, int tType, ccSkillParam* skillP
         sceVu0FVECTOR pos0;
         sceVu0FVECTOR pos1;
     };
+    short damage;
     float range;
+    int halfDmgFlag;
     int result;
+    int rType;
     ccChar* cmnd;
     S* s;
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (S*)ccSys->spadAdrs;
+    ccSys->spadAdrs += sizeof(S);
     result = 0;
     if (!ccCheckTarget(attacker) || (attacker->condition.dead != 0 && attacker->condition.dead != 1)) {
         ccSys->spadAdrs = (unsigned int)s;
         return 0;
     }
+    halfDmgFlag = skillParam->type & 0x8000;
+    rType = skillParam->type & 0x2000;
     range = skillParam->targetRange;
     if (!(range <= 0.0f)) {
-        if (skillParam->type & 0x2000) {
+        if (rType) {
             sceVu0CopyVector(s->pos0, attacker->posP);
         }
         else {
@@ -1248,25 +1253,20 @@ int ccSkillDamage(ccChar* attacker, float* tPos, int tType, ccSkillParam* skillP
                 s->pos1[3] = 1.0f;
                 s->dist = DistXY(s->pos1, cmnd->base);
                 if (s->dist <= range) {
-                    cmnd->EntryAffect(
-                        attacker,
-                        1,
-                        CalcBattleDamage__6ccCharFP6ccCharP12ccSkillParamfi(attacker, cmnd, skillParam, (skillParam->type & 0x8000) ? 0.5f : 1.0f, -1),
-                        sid,
-                        0
-                    );
+                    damage = CalcBattleDamage__6ccCharFP6ccCharP12ccSkillParamfi(attacker, cmnd, skillParam, halfDmgFlag ? 0.5f : 1.0f, -1);
+                    cmnd->EntryAffect(attacker, 1, damage, sid, 0);
                     result++;
                 }
             }
             cmnd = NextPc(cmnd);
         }
     }
+    else {
+        result = 0;
+    }
     ccSys->spadAdrs = (unsigned int)s;
     return result;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", ccSkillDamage__FP6ccCharPfiP12ccSkillParami);
-#endif
 
 int ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, short& acFlag, int skillID)
 {
@@ -1755,7 +1755,6 @@ int ccSkillModifyCondition(ccChar* caster, ccChar* target, int skillID, int item
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", ccSkillModifyCondition__FP6ccCharP6ccChariii);
 #endif
 
-#ifdef NON_MATCHING
 int ccSkillModifyCondition(ccChar* caster, float* tPos, int tType, int skillID, int item, int successFlag)
 {
     struct S {
@@ -1769,7 +1768,8 @@ int ccSkillModifyCondition(ccChar* caster, float* tPos, int tType, int skillID, 
     ccChar* cmnd;
     S* s;
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (S*)ccSys->spadAdrs;
+    ccSys->spadAdrs += sizeof(S);
     result = 0;
     range = ccGetSkillParam(skillID)->targetRange;
     eType = item == 2 ? 1 : 0;
@@ -1807,12 +1807,12 @@ int ccSkillModifyCondition(ccChar* caster, float* tPos, int tType, int skillID, 
             cmnd = NextPc(cmnd);
         }
     }
+    else {
+        result = 0;
+    }
     ccSys->spadAdrs = (unsigned int)s;
     return result;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", ccSkillModifyCondition__FP6ccCharPfiiii);
-#endif
 
 #ifdef NON_MATCHING
 void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
@@ -2153,7 +2153,16 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", _ccSkillModifyCondition__FP6ccCharP6ccChari);
 #endif
 
-#ifdef NON_MATCHING
+static inline short SPOf(ccChar* c)
+{
+    return c->SP;
+}
+
+static inline void SetSP(ccChar* c, short sp)
+{
+    c->SP = sp;
+}
+
 void ccSkill::ConditionModifySystem()
 {
     int n;
@@ -2166,11 +2175,11 @@ void ccSkill::ConditionModifySystem()
         }
         if (ccCheckTarget(creator) && type == 0) {
             if ((creator->base->type & 5) && (skillType & 0x50000)) {
-                n = creator->SP - ccGetSkillParam(ID)->cost;
+                n = SPOf(creator) - ccGetSkillParam(ID)->cost;
                 if (n < 0) {
                     n = 0;
                 }
-                creator->SP = n;
+                SetSP(creator, n);
             }
         }
     }
@@ -2185,11 +2194,7 @@ void ccSkill::ConditionModifySystem()
         endFlag = 1;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", ConditionModifySystem__7ccSkillFv);
-#endif
 
-#ifdef NON_MATCHING
 void ccSkill::HealingSystem()
 {
     int n;
@@ -2217,11 +2222,11 @@ void ccSkill::HealingSystem()
         }
         if (creator && (type == 0 || type == 2)) {
             if (type == 0) {
-                n = creator->SP - ccGetSkillParam(ID)->cost;
+                n = SPOf(creator) - ccGetSkillParam(ID)->cost;
                 if (n < 0) {
                     n = 0;
                 }
-                creator->SP = n;
+                SetSP(creator, n);
             }
             creator->skillID = 0;
             creator->skillStatus = 0;
@@ -2229,22 +2234,19 @@ void ccSkill::HealingSystem()
         endFlag = 1;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", HealingSystem__7ccSkillFv);
-#endif
 
-#ifdef NON_MATCHING
 void ccSkill::RecoverySystem()
 {
-    int n;
-    int affect;
-    int charType;
-    ccCharParamElement* baTime;
-    ccCharParamElement* baTemp;
     ccCondition* cp;
+    ccCharParamElement* baTemp;
+    ccCharParamElement* baTime;
+    int charType;
+    int affect;
+    int n;
     affect = 0;
     if (ccCheckTarget(target) && (!target->condition.dead || ID == 180)) {
         if (count == 0 && ccCheckConditionSkillSuccess(target, ID)) {
+            cp = &target->condition;
             charType = target->base->type;
             if (charType & 0x60) {
                 baTemp = &((ccEnemyParam*)target->personality)->temp;
@@ -2261,12 +2263,11 @@ void ccSkill::RecoverySystem()
             else {
                 ccHalt();
             }
-            cp = &target->condition;
             switch (ID) {
             case 0xB2:
                 if (cp->poison != 0) {
                     cp->poison = 0;
-                    affect = 1;
+                    affect += 1;
                 }
                 if (cp->paralysis != 0) {
                     cp->paralysis = 0;
@@ -2330,7 +2331,7 @@ void ccSkill::RecoverySystem()
             case 0xB3:
                 if (cp->charm != 0) {
                     cp->charm = 0;
-                    affect = 1;
+                    affect += 1;
                 }
                 if (cp->confusion != 0) {
                     cp->confusion = 0;
@@ -2365,7 +2366,7 @@ void ccSkill::RecoverySystem()
                 }
                 break;
             case 0xB4:
-                if (!(checkPartyAnnihilation())) {
+                if (checkPartyAnnihilation() == 0) {
                     target->HP = target->maxHP;
                     target->SP = 0;
                     effResurrect(target);
@@ -2374,11 +2375,11 @@ void ccSkill::RecoverySystem()
                 break;
             }
             if (creator && (creator->base->type & 5) && type == 0) {
-                n = creator->SP - ccGetSkillParam(ID)->cost;
+                n = SPOf(creator) - ccGetSkillParam(ID)->cost;
                 if (n < 0) {
                     n = 0;
                 }
-                creator->SP = n;
+                SetSP(creator, n);
             }
         }
         if (creator && (type == 0 || type == 2) && (creator->base->type & 5)) {
@@ -2393,9 +2394,6 @@ void ccSkill::RecoverySystem()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", RecoverySystem__7ccSkillFv);
-#endif
 
 #ifdef NON_MATCHING
 void ccSkill::TornadoSystem()
@@ -3063,12 +3061,12 @@ void ccSkill::SummonsSystem()
     }
 }
 
-#ifdef NON_MATCHING
 int ccCheckTargetConditionBySkill(ccChar* tp, int sid)
 {
-    ccAttribute* at;
     ccBattleAbility* ba;
+    ccAttribute* at;
     ccCondition* cd;
+    cd = &tp->condition;
     if (tp->base->type & 0x60) {
         ba = &((ccEnemyParam*)tp->personality)->temp.battleAbility;
         at = &((ccEnemyParam*)tp->personality)->temp.attribute;
@@ -3084,7 +3082,6 @@ int ccCheckTargetConditionBySkill(ccChar* tp, int sid)
     else {
         return -1;
     }
-    cd = &tp->condition;
     switch (sid) {
     case 156:
         if (cd->poison > 0) {
@@ -3253,6 +3250,3 @@ int ccCheckTargetConditionBySkill(ccChar* tp, int sid)
     }
     return 0;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", ccCheckTargetConditionBySkill__FP6ccChari);
-#endif

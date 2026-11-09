@@ -58,8 +58,8 @@ public:
     /* 0x4E */ signed short zoffs;
     /* 0x50 */ unsigned short type;
     /* 0x52 */ unsigned short mmatNum;
-    /* 0x60 */ ccMmatChunk mmat[1];
-};
+    /* 0x60 */ ccMmatChunk mmat[0];
+}; /* size 0x60 */
 
 extern ccStream* ccscRoot;
 
@@ -656,13 +656,11 @@ void ccStream::CompleteIndexChunkAdrs()
     resolved:;
     }
 }
-#ifdef NON_MATCHING
-// The index and chunk pointers take each other's registers.
 // Index links are stored as (index << 2) | 1 until resolved. The name is ours.
-static inline void ResolveIndex(ccStream* ccs, ccChunkIndex*& index)
+static inline void ResolveIndex(ccStream* ccs, unsigned int& index)
 {
-    if ((unsigned int)index & 1) {
-        index = &ccs->chunkIndex[(unsigned int)index >> 2];
+    if (index & 1) {
+        index = reinterpret_cast<unsigned int>(&ccs->chunkIndex[index >> 2]);
     }
 }
 
@@ -683,12 +681,10 @@ void ccStream::CompleteChunkAdrs()
         switch (index->ccstag) {
         case 0x800:
             if (chunk) {
-                ccModelChunk* model = (ccModelChunk*)chunk;
-
-                for (mmat = model->mmat; mmat < &model->mmat[model->mmatNum]; mmat++) {
-                    ResolveIndex(this, mmat->materialIndex);
+                for (mmat = ((ccModelChunk*)chunk)->mmat; mmat < &((ccModelChunk*)chunk)->mmat[((ccModelChunk*)chunk)->mmatNum]; mmat++) {
+                    ResolveIndex(this, reinterpret_cast<unsigned int&>(mmat->materialIndex));
                     for (j = 0; j < mmat->boneNum; j++) {
-                        ResolveIndex(this, mmat->boneData[j]);
+                        ResolveIndex(this, reinterpret_cast<unsigned int&>(mmat->boneData[j]));
                     }
                 }
             }
@@ -696,9 +692,6 @@ void ccStream::CompleteChunkAdrs()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", CompleteChunkAdrs__8ccStreamFv);
-#endif
 #ifdef NON_MATCHING
 // Delay-slot filling and the clump parent search registers differ.
 // A resolved chunk pointer, or 0 while it is missing or still external (4). The name is ours.

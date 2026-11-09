@@ -593,7 +593,6 @@ void ccBoss02::Action()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", Action__8ccBoss02Fv);
 #endif
 
-#ifdef NON_MATCHING
 inline void SetForbid(short f, ccMenuCtrl* m)
 {
     m->forbid = f;
@@ -653,8 +652,7 @@ void ccBoss02::Main()
         }
         if (drawSW) {
             anmStatus = anm->AnimateForward();
-            transparency = Alpha;
-            setTransparency = Alpha;
+            setTransparency = transparency = Alpha;
             anm->SetMatrix_PosRotZYX(pos, dirc);
             Draw();
             DrawAfterImages();
@@ -664,9 +662,6 @@ void ccBoss02::Main()
         condition.hold = 0;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", Main__8ccBoss02Fv);
-#endif
 
 #ifdef NON_MATCHING
 void ccBoss02::Affect()
@@ -1304,13 +1299,12 @@ void ccBoss02::Pattern06()
     }
 }
 
-#ifdef NON_MATCHING
 void ccBoss02::Pattern07()
 {
-    float RotPoint;
-    sceVu0FVECTOR sub;
-    sceVu0FVECTOR Test;
     sceVu0FMATRIX Mat;
+    sceVu0FVECTOR Test;
+    sceVu0FVECTOR sub;
+    float RotPoint;
     ClearVector(Test);
     ClearVector(sub);
     sceVu0UnitMatrix(Mat);
@@ -1323,27 +1317,27 @@ void ccBoss02::Pattern07()
         Enyint = ccRand() % 2;
         Enyint = abs(Enyint);
         EnyFlg = 0;
-        ClearVector(RotVec);
         ClearVector(SubVec);
+        ClearVector(RotVec);
         sceVu0CopyVector(RotVec, pos);
         if (targetChar) {
             sceVu0CopyVector(SubVec, targetChar->pos);
         }
     }
     if (Enyint == 1) {
-        Rot += 3.1415927f / RotPoint;
+        Rot += static_cast<float>(3.1415927f / RotPoint);
     }
     else {
-        Rot -= 3.1415927f / RotPoint;
+        Rot -= static_cast<float>(3.1415927f / RotPoint);
     }
-    SubRot += 3.1415927f / RotPoint;
+    SubRot += static_cast<float>(3.1415927f / RotPoint);
     if (!(Rot <= 3.1415927f)) {
         Rot -= 6.2831855f;
     }
     if (Rot < -3.1415927f) {
         Rot += 6.2831855f;
     }
-    if (6.2831855f - 3.1415927f / RotPoint < SubRot) {
+    if (6.2831855f - static_cast<float>(3.1415927f / RotPoint) < SubRot) {
         ResetData();
     }
     sceVu0SubVector(sub, RotVec, SubVec);
@@ -1351,9 +1345,6 @@ void ccBoss02::Pattern07()
     sceVu0ApplyMatrix(Test, Mat, sub);
     sceVu0AddVector(pos, Test, SubVec);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", Pattern07__8ccBoss02Fv);
-#endif
 
 void ccBoss02::Pattern08()
 {
@@ -1687,43 +1678,40 @@ unsigned char ccBoss02::CheckRange(float* pos)
     return PosFlg;
 }
 
-#ifdef NON_MATCHING
 ccChar* ccBoss02::RndTarget()
 {
+    ccChar* target;
+    int Retake;
+    int num;
+    int CharFlg;
     int n;
     ccChar* pc;
-    int CharFlg;
-    int num = 0;
-    int Retake = 0;
-    ccChar* target;
-    pc = cmndPcRoot;
-    while (pc) {
+
+    Retake = 0;
+    num = 0;
+    for (pc = cmndPcRoot; pc; pc = pc->cmndLink) {
         num++;
-        pc = pc->cmndLink;
     }
-    for (;;) {
-        CharFlg = abs(ccRand() % 15);
-        target = SelectTarget(CharFlg, 999999.0f);
-        if (Retake > 0 && !target) {
-            Retake--;
-            ccInitRand();
-            continue;
-        }
-        if (Retake <= 0 && !target) {
-            pc = cmndPcRoot;
-            for (n = 0; n < num; n++) {
-                if (pc->HP > 0) {
-                    return pc;
-                }
-                pc = pc->cmndLink;
+retry:
+    CharFlg = abs(ccRand() % 15);
+    target = SelectTarget(CharFlg, 999999.0f);
+    if (Retake > 0 && !target) {
+        Retake--;
+        ccInitRand();
+        goto retry;
+    }
+    if (Retake <= 0 && !target) {
+        pc = cmndPcRoot;
+        for (n = 0; n < num; n++) {
+            if (pc->HP > 0) {
+                target = pc;
+                break;
             }
+            pc = pc->cmndLink;
         }
-        return target;
     }
+    return target;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", RndTarget__8ccBoss02Fv);
-#endif
 
 void ccBoss02::ParticularCount()
 {
@@ -1934,9 +1922,15 @@ void ccBoss02::MagicSquare()
     }
 }
 
-#ifdef NON_MATCHING
+// Inferred camera API; the name is ours.
+inline void ResetBossCamera(ccBoss02* boss)
+{
+    boss->bossCam->SetMode(6, 0.0f, 0, 0);
+}
+
 int ccBoss02::MagicDamage(float*, int mode)
 {
+    int flg;
     if (THIS->Enyint == 0) {
         ccBossSkillDamage(THIS, THIS->targetChar, mode);
     }
@@ -1947,31 +1941,32 @@ int ccBoss02::MagicDamage(float*, int mode)
     if (THIS->Enyint == 60) {
         THIS->ChangeAction(0, 1, 4);
         THIS->UnlockPlayer();
-        THIS->bossCam->SetMode(6, 0.0f, 0, 0);
-        return 1;
+        ResetBossCamera(THIS);
+        flg = 1;
     }
-    return 0;
+    else {
+        flg = 0;
+    }
+    return flg;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", MagicDamage__8ccBoss02FPfi);
-#endif
 
-#ifdef NON_MATCHING
 void ccBoss02::EnemyAttack()
 {
     unsigned char flg;
 
-    if (bdata->maxPP / 2 <= bparam->PP && (float)fabs((double)(ccRand() % 101)) < 30.0f) {
-        flg = 1;
+    if (bdata->maxPP / 2 <= bparam->PP) {
+        if ((float)fabs((double)(ccRand() % 101)) < 30.0f) {
+            flg = 1;
+        }
+        else {
+            flg = 0;
+        }
     }
     else {
         flg = 0;
     }
     ChangeAction(5, 3, 4);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", EnemyAttack__8ccBoss02Fv);
-#endif
 
 #ifdef NON_MATCHING
 static inline void FullScreenFlash(int time, int color)
@@ -2075,55 +2070,67 @@ void ccBoss02::AllAttack()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", AllAttack__8ccBoss02Fv);
 #endif
 
-#ifdef NON_MATCHING
 void ccBoss02::IceAttack()
 {
-    int n;
-    float Rot2;
-    float Rot;
-    float Z;
-    float Y;
-    sceVu0FMATRIX Vec;
     sceVu0FMATRIX Mat;
+    sceVu0FMATRIX Vec;
+    float Y;
+    float Z;
+    float Rot;
+    float Rot2;
+    int n;
     sceVu0UnitMatrix(Mat);
     ClearVector(Vec[0]);
     ClearVector(Vec[1]);
     ClearVector(Vec[2]);
     ClearVector(Vec[3]);
-    Rot = dirc[2] + ccRandF(0.2f);
-    if (!(Rot <= 3.1415927f)) {
-        Rot -= 6.2831855f;
+    Y = dirc[2] + ccRandF(0.2f);
+    if (!(Y <= 3.1415927f)) {
+        Y -= 6.2831855f;
     }
-    if (Rot < -3.1415927f) {
-        Rot += 6.2831855f;
+    if (Y < -3.1415927f) {
+        Y += 6.2831855f;
     }
     sceVu0CopyVector(Vec[0], pos);
     for (n = 0; n < 3; n++) {
         sceVu0UnitMatrix(Mat);
-        Vec[1][0] = abs((int)(float)((ccRand() % 5) * 100 + 1200));
-        Vec[2][0] = abs((int)(float)((ccRand() % 6) * 100));
-        Vec[1][2] = 500.0f + abs((int)(float)((ccRand() % 5) * 100));
-        Vec[2][2] = 800.0f + abs((int)(float)((ccRand() % 5) * 100));
+        Y = (ccRand() % 5) * 100 + 1200;
+        Y = abs(Y);
+        Vec[1][0] = Y;
+        Z = (ccRand() % 6) * 100;
+        Z = abs(Z);
+        Vec[2][0] = Z;
+        Y = (ccRand() % 5) * 100;
+        Y = abs(Y);
+        Vec[1][2] = 500.0f + Y;
+        Z = (ccRand() % 5) * 100;
+        Z = abs(Z);
+        Vec[2][2] = 800.0f + Z;
         sceVu0CopyVector(Vec[3], targetChar->pos);
         Vec[3][2] = 10.0f;
         switch (n) {
         case 0:
+            Vec[1][0] = Vec[1][0];
             Vec[2][0] = abs(ccRand() % 5) * 100 + 900;
             break;
         case 1:
             Vec[1][0] = -Vec[1][0];
-            Vec[2][0] = abs(ccRand() % 5) * -100 - 900;
+            Vec[2][0] = -abs(ccRand() % 5) * 100 - 900;
             break;
         case 2:
-            Vec[1][0] *= 0.5 + (double)ccRandF(1.0f);
+            Vec[1][0] = Vec[1][0] * (0.5 + ccRandF(1.0f));
             Vec[2][0] *= ccRandF(0.3f);
-            Vec[1][2] = 50.0f + (abs(ccRand() % 5) * 100 + 1200);
-            Vec[2][2] = 100.0f + abs(ccRand() % 5) * 100;
+            Y = abs(ccRand() % 5) * 100 + 1200;
+            Vec[1][2] = 50.0f + Y;
+            Z = abs(ccRand() % 5) * 100;
+            Vec[2][2] = 100.0f + Z;
             break;
         }
-        sceVu0RotMatrixZ(Mat, Mat, dirc[2]);
+        Rot = dirc[2];
+        sceVu0RotMatrixZ(Mat, Mat, Rot);
         sceVu0ApplyMatrix(Vec[1], Mat, Vec[1]);
-        sceVu0RotMatrixZ(Mat, Mat, -3.1415927f);
+        Rot2 = -3.1415927f;
+        sceVu0RotMatrixZ(Mat, Mat, Rot2);
         sceVu0ApplyMatrix(Vec[2], Mat, Vec[2]);
         sceVu0AddVector(Vec[1], Vec[1], pos);
         sceVu0AddVector(Vec[2], Vec[2], Vec[3]);
@@ -2135,20 +2142,16 @@ void ccBoss02::IceAttack()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", IceAttack__8ccBoss02Fv);
-#endif
 
-#ifdef NON_MATCHING
 void ccBoss02::ThunderAttack()
 {
-    int n;
-    float Rot2;
-    float Rot;
-    float Z;
-    float Y;
-    sceVu0FMATRIX Vec;
     sceVu0FMATRIX Mat;
+    sceVu0FMATRIX Vec;
+    float Y;
+    float Z;
+    float Rot;
+    float Rot2;
+    int n;
     sceVu0UnitMatrix(Mat);
     ClearVector(Vec[0]);
     ClearVector(Vec[1]);
@@ -2164,26 +2167,38 @@ void ccBoss02::ThunderAttack()
     sceVu0CopyVector(Vec[0], pos);
     for (n = 0; n < 3; n++) {
         sceVu0UnitMatrix(Mat);
-        Vec[1][0] = abs((int)(float)((ccRand() % 5) * 100 + 1200));
-        Vec[2][0] = abs((int)(float)((ccRand() % 6) * 100));
-        Vec[1][2] = 500.0f + abs((int)(float)((ccRand() % 5) * 100));
-        Vec[2][2] = 800.0f + abs((int)(float)((ccRand() % 5) * 100));
+        Y = (ccRand() % 5) * 100 + 1200;
+        Y = abs(Y);
+        Vec[1][0] = Y;
+        Z = (ccRand() % 6) * 100;
+        Z = abs(Z);
+        Vec[2][0] = Z;
+        Y = (ccRand() % 5) * 100;
+        Y = abs(Y);
+        Vec[1][2] = 500.0f + Y;
+        Z = (ccRand() % 5) * 100;
+        Z = abs(Z);
+        Vec[2][2] = 800.0f + Z;
         sceVu0CopyVector(Vec[3], targetChar->pos);
         Vec[3][2] = 10.0f;
         switch (n) {
         case 0:
+            Vec[1][0] = Vec[1][0];
             Vec[2][0] = (ccRand() % 5) * 100 + 200;
             break;
         case 1:
             Vec[1][0] = -Vec[1][0];
-            Vec[2][0] = (ccRand() % 5) * -100 + 200;
+            Vec[2][0] = -(ccRand() % 5) * 100 + 200;
             break;
         case 2:
-            Vec[1][0] *= 0.5 + (double)ccRandF(1.0f);
+            Vec[1][0] = Vec[1][0] * (0.5 + ccRandF(1.0f));
             Vec[2][0] *= ccRandF(0.3f);
             Rot = dirc[2];
-            Vec[1][2] = 50.0f + abs((int)(float)((ccRand() % 5) * 100 + 800));
-            Vec[2][2] = 100.0f + abs(ccRand() % 5) * 100;
+            Y = (ccRand() % 5) * 100 + 800;
+            Y = abs(Y);
+            Vec[1][2] = 50.0f + Y;
+            Z = abs(ccRand() % 5) * 100;
+            Vec[2][2] = 100.0f + Z;
             break;
         }
         sceVu0RotMatrixZ(Mat, Mat, Rot);
@@ -2199,20 +2214,16 @@ void ccBoss02::ThunderAttack()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", ThunderAttack__8ccBoss02Fv);
-#endif
 
-#ifdef NON_MATCHING
 void ccBoss02::BlazeAttack()
 {
-    int n;
-    float Rot2;
-    float Rot;
-    float Z;
-    float Y;
-    sceVu0FMATRIX Vec;
     sceVu0FMATRIX Mat;
+    sceVu0FMATRIX Vec;
+    float Y;
+    float Z;
+    float Rot;
+    float Rot2;
+    int n;
     sceVu0UnitMatrix(Mat);
     ClearVector(Vec[0]);
     ClearVector(Vec[1]);
@@ -2228,26 +2239,38 @@ void ccBoss02::BlazeAttack()
     sceVu0CopyVector(Vec[0], pos);
     for (n = 0; n < 3; n++) {
         sceVu0UnitMatrix(Mat);
-        Vec[1][0] = abs((int)(float)((ccRand() % 5) * 100 + 1200));
-        Vec[2][0] = abs((int)(float)((ccRand() % 6) * 100));
-        Vec[1][2] = 500.0f + abs((int)(float)((ccRand() % 5) * 100));
-        Vec[2][2] = 800.0f + abs((int)(float)((ccRand() % 5) * 100));
+        Y = (ccRand() % 5) * 100 + 1200;
+        Y = abs(Y);
+        Vec[1][0] = Y;
+        Z = (ccRand() % 6) * 100;
+        Z = abs(Z);
+        Vec[2][0] = Z;
+        Y = (ccRand() % 5) * 100;
+        Y = abs(Y);
+        Vec[1][2] = 500.0f + Y;
+        Z = (ccRand() % 5) * 100;
+        Z = abs(Z);
+        Vec[2][2] = 800.0f + Z;
         sceVu0CopyVector(Vec[3], targetChar->pos);
         Vec[3][2] = 10.0f;
         switch (n) {
         case 0:
+            Vec[1][0] = Vec[1][0];
             Vec[2][0] = abs(ccRand() % 5) * 100 + 400;
             break;
         case 1:
             Vec[1][0] = -Vec[1][0];
-            Vec[2][0] = abs(ccRand() % 5) * -100 - 400;
+            Vec[2][0] = -abs(ccRand() % 5) * 100 - 400;
             break;
         case 2:
-            Vec[1][0] *= 0.5 + (double)ccRandF(1.0f);
+            Vec[1][0] = Vec[1][0] * (0.5 + ccRandF(1.0f));
             Vec[2][0] *= ccRandF(0.3f);
             Rot = dirc[2];
-            Vec[1][2] = 50.0f + abs((int)(float)((ccRand() % 5) * 100 + 800));
-            Vec[2][2] = 100.0f + abs(ccRand() % 5) * 100;
+            Y = (ccRand() % 5) * 100 + 800;
+            Y = abs(Y);
+            Vec[1][2] = 50.0f + Y;
+            Z = abs(ccRand() % 5) * 100;
+            Vec[2][2] = 100.0f + Z;
             break;
         }
         sceVu0RotMatrixZ(Mat, Mat, Rot);
@@ -2263,9 +2286,6 @@ void ccBoss02::BlazeAttack()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", BlazeAttack__8ccBoss02Fv);
-#endif
 
 void ccBoss02::Slave()
 {
@@ -2355,36 +2375,30 @@ void ccBoss02Slave::SetMonster(int ID)
     samonID = ID;
 }
 
-#ifdef NON_MATCHING
+// Inferred menu-opening API; the name is ours.
+inline void OpenBossMenuStream(ccMenuCtrl* menu, int stream)
+{
+    menu->streamNum = stream;
+    menu->streamFlag = 0;
+    menu->openReqNum = 0x104A;
+    menu->mode = 0;
+    menu->firstTime = 1;
+}
+
 void ccBoss02Slave::EnemyAttackStream(int ID)
 {
     switch (ID) {
     case 0:
-        ccMenu->streamNum = 39;
-        ccMenu->streamFlag = 0;
-        ccMenu->openReqNum = 0x104A;
-        ccMenu->mode = 0;
-        ccMenu->firstTime = 1;
+        OpenBossMenuStream(ccMenu, 39);
         return;
     case 1:
-        ccMenu->streamNum = 40;
-        ccMenu->streamFlag = 0;
-        ccMenu->openReqNum = 0x104A;
-        ccMenu->mode = 0;
-        ccMenu->firstTime = 1;
+        OpenBossMenuStream(ccMenu, 40);
         return;
     case 2:
-        ccMenu->streamNum = 41;
-        ccMenu->streamFlag = 0;
-        ccMenu->openReqNum = 0x104A;
-        ccMenu->mode = 0;
-        ccMenu->firstTime = 1;
+        OpenBossMenuStream(ccMenu, 41);
         return;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", EnemyAttackStream__13ccBoss02SlaveFi);
-#endif
 
 ccBoss02Slave::~ccBoss02Slave()
 {

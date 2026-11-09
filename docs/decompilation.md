@@ -2687,10 +2687,10 @@ The burst routine's local integer initializer remains in extracted data until
 that routine matches. Character bytes are marked as byte symbols to avoid
 accidental pointer relocation.
 
-The linked partial unit contains 20 compiler-exact functions; the other 34
-retain typed C++ drafts under `NON_MATCHING`. `Pattern06` matches in the full
-draft but differs in the partial compilation, so it retains its retail fallback.
-Both compiler-only and placeholder comparisons verify the linked C++ bodies.
+The linked partial unit contains 47 compiler-exact functions; the other 7
+retain typed C++ drafts under `NON_MATCHING`. Compiler-only and placeholder
+comparisons verify the linked C++ bodies. Retail debug information retains
+`EnemyAttack`'s unused byte flag.
 
 ### Skill dispatch, conditions, and effect systems
 
@@ -2738,8 +2738,13 @@ accessor preserves argument evaluation before the synchronization setter.
 
 ### CCS chunk and animation decoding
 
+`system/libccs.cpp` links 55 compiler-exact functions. `CompleteChunkAdrs`
+resolves the model's encoded material and bone index words into pointers.
+`ccModelChunk` has a `0x60`-byte header followed by `mmat[0]`, matching retail
+and the decoder TU's layout.
+
 `system/libccs2.cpp` reconstructs all 77 native bodies. The partial unit links
-61 compiler-exact functions; 16 retain typed drafts under `NON_MATCHING`.
+63 compiler-exact functions; 14 retain typed drafts under `NON_MATCHING`.
 Its profile is `-O4,p -inline auto`, as in the matched `libccs` and `libcc3d`
 siblings. Their chunk layouts, `ccCoord::SetTransparency`, model hit helpers,
 and animation-controller interfaces restore the shared structure. Stream data,
@@ -2793,19 +2798,17 @@ retains its native member symbol pending a shared AI interface declaration.
 
 ### Saved games, inventory, and town trades
 
-`source/sdmng.cpp` reconstructs all 78 native bodies. Its partial integration
-links 64 functions and retains 14 typed drafts. Of the linked functions, 53
-compare exactly in the compiler-only object; the other 11 differ only in symbol
-names for relocated bindings. The linked ELF establishes each named table and
-callee at the address represented by the reference object's numeric alias.
-The memory-card manager and save-menu callers agree on the slot information,
-request states, and save-data layouts.
+`source/sdmng.cpp` links 76 of its 78 native functions. `MainProccess` and
+`NextProccess` remain guarded drafts. Compiler-only comparisons and the linked
+ELF verify the reconstructed bodies, named tables, and callees. The memory-card
+manager and save-menu callers agree on the slot information, request states,
+and save-data layouts.
 
-The object owns its rodata, including 53 message-string fallbacks. The request
+The object owns its rodata, including 53 message-string fallbacks, and the
+local-array initializers for `AddFriendship` and `AddLvErosion`. The request
 thread name and reconstructed switches retain their native ordering. Message
-pointers, message-table initialization, inventory-category tables, local-array
-initializers, and name-buffer BSS remain assembly-owned. `AddFriendship` has an
-exact draft but stays guarded until its local initializer's data ownership moves.
+pointers, message-table initialization, inventory-category tables, and name-buffer
+BSS remain assembly-owned.
 
 `MainProccess` copies loaded data through typed `ccSaveData` assignments; their
 field and array expansion accounts for most of its native instruction count.
