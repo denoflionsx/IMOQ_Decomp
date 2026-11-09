@@ -28,6 +28,8 @@
 extern int compulsionGameOver;
 extern ccChar* cmndPcRoot;
 extern ccParticleGeneratorParam KyviaDmgGenerator[];
+extern ccParticleGeneratorParam KyviaGenerator[];
+extern ccParticleForceFieldParam KyviaGeneratorForceField[];
 extern ccParticleForceFieldParam KyviaDmgGeneratorForceField[];
 
 void ccClearSpcCondition();
@@ -294,6 +296,7 @@ public:
     ccChar* KyviaRndTarget();
     void SwitchGateON(int n);
     void HellE_Atk();
+    void DeadKyviaRipus();
     void SwitchGateOFF(int n);
     void Main();
     void Think();
@@ -466,7 +469,56 @@ void ccBossKyvia04::DeadKyviaCam()
         bossCam->SetFreeCamPosView(Atk_vec, LOffset);
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", DeadKyviaRipus__13ccBossKyvia04Fv);
+// Death bursts around the body at fixed frames.
+void ccBossKyvia04::DeadKyviaRipus()
+{
+    ccParticleGenerator* gp;
+    float OffSet[4];
+    float GpPos[4];
+
+    if (actCount == 30) {
+        ClearVector(OffSet);
+        OffSet[1] = -700.0f;
+        OffSet[2] = 1500.0f;
+        sceVu0AddVector(GpPos, OffSet, pos);
+        gp = new ccParticleGenerator(&KyviaGenerator[12], &KyviaGeneratorForceField[21], &KyviaGeneratorForceField[20], 0, 0);
+        sceVu0CopyVector(gp->pos, GpPos);
+        gp->distSW = 0;
+        startParticleGenerator(gp);
+    }
+    if (actCount == 50) {
+        ClearVector(OffSet);
+        OffSet[1] = -700.0f;
+        OffSet[2] = 1500.0f;
+        sceVu0AddVector(GpPos, OffSet, pos);
+        gp = new ccParticleGenerator(&KyviaGenerator[13], &KyviaGeneratorForceField[2], 0, 0, 0);
+        sceVu0CopyVector(gp->pos, GpPos);
+        gp->distSW = 0;
+        startParticleGenerator(gp);
+        gp = new ccParticleGenerator(&KyviaGenerator[14], &KyviaGeneratorForceField[2], 0, 0, 0);
+        sceVu0CopyVector(gp->pos, GpPos);
+        gp->distSW = 0;
+        startParticleGenerator(gp);
+    }
+    if (actCount == 170) {
+        ClearVector(OffSet);
+        OffSet[1] = -700.0f;
+        OffSet[2] = 1500.0f;
+        sceVu0AddVector(GpPos, OffSet, pos);
+        gp = new ccParticleGenerator(&KyviaGenerator[15], &KyviaGeneratorForceField[22], 0, 0, 0);
+        sceVu0CopyVector(gp->pos, GpPos);
+        gp->distSW = 0;
+        startParticleGenerator(gp);
+        gp = new ccParticleGenerator(&KyviaGenerator[16], &KyviaGeneratorForceField[21], &KyviaGeneratorForceField[20], 0, 0);
+        sceVu0CopyVector(gp->pos, GpPos);
+        gp->distSW = 0;
+        startParticleGenerator(gp);
+        gp = new ccParticleGenerator(&KyviaGenerator[16], &KyviaGeneratorForceField[20], 0, 0, 0);
+        sceVu0CopyVector(gp->pos, GpPos);
+        gp->distSW = 0;
+        startParticleGenerator(gp);
+    }
+}
 void ccBossKyvia04::Move()
 {
     float spd;
