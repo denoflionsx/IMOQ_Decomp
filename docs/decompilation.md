@@ -1557,3 +1557,40 @@ section symbols identify the following `one` and `C1` through `C6` as the
 next cosine object's static constants, distinct from its later literal
 pool. They are not copied into this draft. All read-only data remains in
 its existing assembly layout.
+
+
+`sdk/sceVu0ApplyMatrix.c` is an unlinked draft of all 42 VU0 library
+functions, starting from individually generated typed m2c. Interfaces
+follow `libvu0.h` and the
+[SDK declarations](https://github.com/parappadev/parappa2/blob/main/include/rtl/ee/libvu0.h);
+the [archive reconstruction](https://github.com/nathanialf/ico-pc/blob/master/sce/libvu0/libvu0.c)
+corroborates the matrix setup and hardware sequences. VU macro primitives
+retain VF channel masks, ACC arithmetic, Q reciprocal/square-root waits,
+and clip-status latency. CPU/FPU transfers retain the native caller-saved
+scratch registers with compiler operands and clobbers. Scalar matrix
+construction, vector iteration, and conditionals are C; packed transpose
+and rigid affine inversion use typed quadwords and MMI primitives.
+
+Vector operations preserve their retail W behavior: XYZ interpolation, scaling,
+and division retain the input W, normalization and cross product clear W,
+and CopyVectorXYZ leaves the destination W untouched. Projection converts
+all lanes to four fractional bits, then optionally converts Z/W to
+integers. ClipAll retains its next-vector prefetch, even after the last
+requested vector, before reading sticky clip flags. Batched projection
+and clipping preserve the native first-iteration behavior for their
+positive-count interfaces.
+
+EE GCC 2.9 and the 2.96 assembler reproduce 26 functions exactly in raw
+comparisons. The remaining differences include GPR allocation for
+quadword copies/transposes, handwritten trapping-ADDI loops, scalar
+projection/shadow scheduling, clip-bound construction, and the rotation
+helper's private calling convention. `_sceVu0ecossin` retains its VU
+polynomial interface but passes the sign through a normal C argument;
+retail uses `a3` and preserves its return address in `a2`. The native
+internal branch labels in the axis rotations are not separate C functions.
+
+The sine coefficient vector and the two-quadword VIF0 reset packet retain
+private scope and 16-byte alignment. Their 48 bytes match retail. The
+reset uses volatile VIF0 registers, the COP2 reset primitive, and aligned
+FIFO writes. Both tables remain relocatable in the draft. Text and data
+still link from assembly, with no linked source credit.
