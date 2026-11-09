@@ -1593,7 +1593,27 @@ int ccEffObj::CheckAnimate()
     return (pat == 0xFFFF) ? 0 : 1;
 }
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Init__7ccClumpFP12ccClumpChunk);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", __dt__7ccClumpFv);
+ccClump::~ccClump()
+{
+    int i;
+
+    if (dupObj) {
+        for (i = 0; i < objNum; i++) {
+            switch (objTbl[i]->ccstag) {
+            case 0x100:
+                delete (ccObj*)objTbl[i];
+                break;
+            case 0xE00:
+                delete (ccEffObj*)objTbl[i];
+                break;
+            case 0xD00:
+                delete (ccPart*)objTbl[i];
+                break;
+            }
+        }
+        ccFree(objTbl);
+    }
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Duplicate__7ccClumpFUi);
 void ccClump::HitEnable()
 {
@@ -1868,6 +1888,20 @@ INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Draw__7ccModelFP16ccDrawMode
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Modify__10ccModifierFP16ccDrawModelParam);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Draw__5ccObjFf);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", CheckBoundingBox__5ccObjFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Draw__7ccClumpFv);
+void ccClump::Draw()
+{
+    int i;
+
+    for (i = 0; i < objNum; i++) {
+        switch (objTbl[i]->ccstag) {
+        case 0x100:
+            ((ccObj*)objTbl[i])->Draw(1.0f);
+            break;
+        case 0xE00:
+            ((ccEffObj*)objTbl[i])->DrawNoAnm();
+            break;
+        }
+    }
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", sceVu0InversMatrix2__FPA4_fPA4_f);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", DrawBoneType__7ccModelFP16ccDrawModelParam);
