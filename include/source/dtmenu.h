@@ -73,6 +73,7 @@ public:
     void ScreenMenu();
     void VoiceMenu();
     void StrwinMenu();
+    void VibrationMenu();
     void Disp();
     void ExceptionDisp();
     void ControllerMenuDisp();
