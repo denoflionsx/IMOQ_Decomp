@@ -8,6 +8,7 @@
 #include "string.h"
 #include "system/syshelper.h"
 #include "system/anmctrl.h"
+#include "system/font.h"
 #include "system/libcc3d.h"
 #include "system/libcc3d_eff.h"
 #include "system/libccs.h"
@@ -731,4 +732,26 @@ void ccStream::ResetScene()
         }
     }
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", PrtDebugStatus__8ccStreamFii);
+static inline void SetFontLocate(ccFont* f, float x, float y)
+{
+    f->dx = x * f->sx;
+    f->dy = y * f->sy;
+}
+
+void ccStream::PrtDebugStatus(int lx, int ly)
+{
+    font->SetColor(7);
+    SetFontLocate(font, lx, ly);
+    if (state & 0x20) {
+        font->MakePacketStr("  END(", 0);
+    }
+    else if (ctrl & 1) {
+        font->MakePacketStr("PAUSE(", 0);
+    }
+    else {
+        font->MakePacketStr(" PLAY(", 0);
+    }
+    font->MakeNum(0, 4, frameNow);
+    font->MakePacketStr(")", 0);
+    font->MakePacketStr(ccsName, 0);
+}
