@@ -37,9 +37,15 @@ static inline void SetForbid(short f, ccMenuCtrl* m)
 }
 
 // Inferred inline API; the name is ours.
-static inline void StopMotion(ccBoss* boss, float rate)
+static inline void StopBoss(ccBoss* boss)
 {
-    boss->SpdDown(0.0f, rate);
+    boss->SpdDown(0.0f, 5.0f);
+}
+
+// Inferred inline API; the name is ours.
+static inline float XrotOf(ccBossCam* cam)
+{
+    return cam->Xrot;
 }
 
 inline void SetSyncPos(ccParticleGenerator* gp, float* p)
@@ -354,8 +360,6 @@ ccBossKyvia01::~ccBossKyvia01()
     delete anmw;
     delete[] (kyviaCore*)slaveCtrl[0];
 }
-#ifdef NON_MATCHING
-// Retail loads the SpdDown 5.0f before 0.0f after the attack calls and the Xrot 1.0f first.
 void ccBossKyvia01::Action()
 {
     int Note;
@@ -421,7 +425,7 @@ void ccBossKyvia01::Action()
         if (DmgAnmFlg) {
             bossCam->QuakeCam(QuakeVector);
         }
-        StopMotion(this, 5.0f);
+        StopBoss(this);
         break;
     case 2:
         switch (actProccess) {
@@ -447,18 +451,18 @@ void ccBossKyvia01::Action()
                 SlaveCore->kDmgFlg = 0;
             }
         }
-        SpdDown(0.0f, 5.0f);
+        StopBoss(this);
         break;
     case 3:
         HandAtk();
         break;
     case 4:
         LightAtk();
-        SpdDown(0.0f, 5.0f);
+        StopBoss(this);
         break;
     case 5:
         MegidFlame();
-        SpdDown(0.0f, 5.0f);
+        StopBoss(this);
         break;
     case 11:
     case 12:
@@ -499,9 +503,10 @@ void ccBossKyvia01::Action()
                 DedDmgVec[0] += 1.0f;
                 DedDmgVec[2] -= 0.15f;
             }
-            if (1.0f < 100.0f * bossCam->Xrot) {
-                dmyX = bossCam->Xrot / 20.0f;
-                bossCam->Xrot -= dmyX;
+            if (1.0f < 100.0f * XrotOf(bossCam)) {
+                dmyX = XrotOf(bossCam) / 20.0f;
+                dmyX = XrotOf(bossCam) - dmyX;
+                bossCam->Xrot = dmyX;
             }
             DeadKyviaVoice();
             DeadKyviaCam();
@@ -531,9 +536,6 @@ void ccBossKyvia01::Action()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", Action__13ccBossKyvia01Fv);
-#endif
 // Death cry: SE 0xBF/0xC0 at timed frames with varying notes.
 void ccBossKyvia01::DeadKyviaVoice()
 {
