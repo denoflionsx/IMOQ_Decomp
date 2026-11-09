@@ -1399,3 +1399,24 @@ and the shared NaN reference resolves to `dpmul`'s read-only record.
 
 All three functions match with EE GCC 2.96 and link from C. The GNU notice
 and linking exception are retained.
+
+
+`sdk/SetTLBHandler.c` is an unlinked EE GCC 2.9 draft of nineteen TLB and debug
+functions. Typed m2c supplies vector registration, index validation, syscall
+installation, and the 32 MB mapping phases. The
+[PS2SDK interface](https://github.com/ps2dev/ps2sdk/blob/master/ee/kernel/include/kernel.h)
+confirms the gate arguments, including the four-argument probe and five-argument
+get-entry calls. Register-bound assembly describes only the actual syscall and
+CP0 Wired primitives. The installer copies the relocatable `tlbsrc` payload to
+the kernel's fixed execution address. Its syscall table retains linked function
+pointers; the full kernel payload and mapping tables remain assembly.
+
+Seventeen compiler-only functions match exactly. The two unresolved functions
+are `InitTLB`, where sibling-call selection differs, and the handwritten
+`InitTLB32MB`, whose persistent counter uses `t9` across syscall calls. The C
+draft reconstructs that counter as an ordinary local, writes the wired count
+before extended mappings, clears remaining slots in 8 KiB steps, and preserves
+the byte-scaled return value. Counts are signed as in retail. Unlike the
+[modern implementation](https://github.com/ps2dev/ps2sdk/blob/master/ee/kernel/src/tlbfunc.c),
+retail updates `NumWiredEntries` and returns the shifted index. YAML and all
+data remain assembly, and the draft earns no linked source credit.
