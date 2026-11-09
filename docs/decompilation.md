@@ -1709,3 +1709,28 @@ and the error-string relocation name; `_csc_storeRefImage` differs in a
 control-register test's temporary allocation. The scoped initial quadword
 count recovers channel-3 setup register allocation. All text and the error
 string remain assembly-linked, with no linked source credit.
+
+`msl/iostream.cpp` reconstructs the four surviving text functions from typed
+m2c and the retail MSL DWARF: unsigned-int POD-vector insertion, the
+`length_error` and `logic_error` destructors, and `logic_error::what()`.
+The vector retains its capacity/size/data layout, alias adjustment before
+backward shifting, saturating capacity doubling, and allocation/copy/free
+order. The exception declarations restore `_MSLstring` and its nested
+`_RefCountedPtr<char>`, including reference-counted release and cleanup if
+allocating the reference count throws. These are partial declarations of
+the methods used here, not a replacement public MSL implementation.
+
+Optimization level 4 and `inline_depth(4)` reproduce both destructors and
+`what()` exactly. Exception support retains the vector's native temporary
+and rethrow paths; RTTI supplies the exception hierarchy. Insertion still
+differs in constructor cleanup scheduling, temporary allocation, and copy
+loop selection. Its compiler-only reconstruction is separate from the
+native fallback and earns no source credit.
+
+The unit remains unlinked. A partial-link probe exposed the distinction
+between the assembler-safe template spelling and the compiler's angle-
+bracket spelling in fallback ownership, as well as duplicate exception
+vtables when their assembly sections remain linked. Resolving those
+bindings and the complete RTTI/vtable layout is still required. The
+native initializer, its guard, and all unit data remain assembly-owned.
+No tool or compiler binary was changed for this investigation.

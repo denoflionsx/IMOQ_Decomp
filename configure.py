@@ -265,6 +265,7 @@ GCC_AS_CPUS = {
     'sdk/__kernel_cosf': '4000',
 }
 FILE_FLAGS = {
+    'msl/iostream': '-O4,p -inline auto -Cpp_exceptions on -RTTI on',
     'mw/gcc_wrapper': '-O3,p -inline auto',
     'source/mwUtils_PS2': '-O2', 'system/main': '-O2',
     'source/MediaTbl': '-O2', 'source/NameCodeTbl': '-O2',
