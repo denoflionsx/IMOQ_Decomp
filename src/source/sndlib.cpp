@@ -1264,13 +1264,27 @@ void ccSndStreamSE(ccAnmNote* note)
     }
 }
 
-#ifdef NON_MATCHING
+static inline void SqFadeIn(int sqId, unsigned short per, int t)
+{
+    if (sqId < 3) {
+        ccSqPlayVol(sqId, 0);
+        ccSqFade(sqId, per, t, 1);
+    }
+}
+
+static inline void SqCrossFade(int out, int in, int t)
+{
+    ccSqFade(out, 0, t, 3);
+    SqFadeIn(in, 256, t);
+}
+
 void ccSndStreamBGM(int)
 {
     CCSND_STR_BGM* bgm = ccSnd->strsndtbl.strbgm;
     if (bgm->bgm1 < 0) {
         if (bgm->param != 5) {
             ccSnd->strsndtbl.strbgm++;
+            return;
         }
         return;
     }
@@ -1288,27 +1302,17 @@ void ccSndStreamBGM(int)
         }
         break;
     case 2:
-        if (bgm->bgm1 < 3) {
-            ccSqPlayVol(bgm->bgm1, 0);
-            ccSqFade(bgm->bgm1, bgm->vol1, bgm->fadeTime, 1);
-        }
+        SqFadeIn(bgm->bgm1, bgm->vol1, bgm->fadeTime);
         break;
     case 3:
         ccSqFade(bgm->bgm1, bgm->vol1, bgm->fadeTime, 3);
         break;
     case 4:
-        ccSqFade(bgm->bgm1, 0, bgm->fadeTime, 3);
-        if (bgm->bgm2 < 3) {
-            ccSqPlayVol(bgm->bgm2, 0);
-            ccSqFade(bgm->bgm2, 256, bgm->fadeTime, 1);
-        }
+        SqCrossFade(bgm->bgm1, bgm->bgm2, bgm->fadeTime);
         break;
     }
     ccSnd->strsndtbl.strbgm++;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccSndStreamBGM__Fi);
-#endif
 
 void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
 {
