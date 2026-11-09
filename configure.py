@@ -30,6 +30,7 @@ CONTEXT = 'tools/buildtools/mwcc_context.cpp'
 BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -str readonly -Iinclude'
 DEFAULT_FLAGS = '-O2,p -inline auto'
 GCC_FLAGS = {
+    'sdk/__kernel_cos': '-O2 -G0',
     'sdk/sceGsSetDefDispEnv': '-O2 -G0',
     'sdk/sceSdRemoteInit': '-O2 -G0',
     'sdk/atanf': '-O2 -G0 -fno-builtin',
@@ -208,6 +209,7 @@ GCC_VERSIONS = {
     'sdk/TerminateLibrary': '2.9',
 }
 GCC_AS_VERSIONS = {
+    'sdk/__kernel_cos': '2.9',
     'sdk/atanf': '2.9',
     'sdk/floor': '2.9',
     'sdk/__kernel_sin': '2.9',

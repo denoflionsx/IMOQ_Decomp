@@ -1,0 +1,46 @@
+/*
+ * Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+ *
+ * Developed at SunPro, a Sun Microsystems, Inc. business.
+ * Permission to use, copy, modify, and distribute this
+ * software is freely granted, provided that this notice
+ * is preserved.
+ */
+
+#include "ieee_words.h"
+
+double __kernel_cos(double x, double y)
+{
+    const double C1 = 0x1.555555555554cp-5;
+    const double C2 = -0x1.6c16c16c15177p-10;
+    const double C3 = 0x1.a01a019cb1590p-16;
+    const double C4 = -0x1.27e4f809c52adp-22;
+    const double C5 = 0x1.1ee9ebdb4b1c4p-29;
+    const double C6 = -0x1.8fae9be8838d4p-37;
+    double a, hz, z, r, qx;
+    int ix;
+
+    GET_HIGH_WORD(ix, x);
+    ix &= 0x7FFFFFFF;
+    if (ix < 0x3E400000) {
+        if ((int)x == 0) {
+            return 1.0;
+        }
+    }
+    z = x * x;
+    r = z * (C1 + z * (C2 + z * (C3 + z * (C4 + z * (C5 + z * C6)))));
+    if (ix < 0x3FD33333) {
+        return 1.0 - (0.5 * z - (z * r - x * y));
+    }
+    else {
+        if (ix > 0x3FE90000) {
+            qx = 0.28125;
+        }
+        else {
+            INSERT_WORDS(qx, ix - 0x00200000, 0);
+        }
+        hz = 0.5 * z - qx;
+        a = 1.0 - qx;
+        return a - (hz - (z * r - x * y));
+    }
+}

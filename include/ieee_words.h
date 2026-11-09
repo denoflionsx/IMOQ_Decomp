@@ -52,6 +52,14 @@ typedef union {
         (ix1) = ew_u.parts.lsw; \
     } while (0)
 
+#define INSERT_WORDS(d, ix0, ix1) \
+    do { \
+        ieee_double_shape_type iw_u; \
+        iw_u.parts.msw = (ix0); \
+        iw_u.parts.lsw = (ix1); \
+        (d) = iw_u.value; \
+    } while (0)
+
 #define SET_HIGH_WORD(d, v) \
     do { \
         ieee_double_shape_type sh_u; \
