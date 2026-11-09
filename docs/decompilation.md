@@ -696,6 +696,19 @@ call is coalesced into the argument register instead, which leaves an early `mov
 `move a1, a0`. In a test build, a dead store of the expression placed earlier became the
 first occurrence and was removed after CSE, which avoided the copy.
 
+A `sw $zero, 0x0($zero)` followed by a `nop` is `ccHalt()` from `cchalt.h`. Writing the
+null store directly drops the `nop` and shifts the alignment of later loop labels
+(`WORLD_MAN::GO`).
+
+Retail compiled `SetShadowNormal2` with `#pragma schedule on` and `#pragma
+global_optimizer off`: delay slots are filled, but there is no IR optimizer CSE. Without
+the IR optimizer, a `long` product of two `int` loads becomes an inline `mult`/`mult1`
+with an `mfhi`/`mflo` combine, and the backend CSE still merges the repeated loads. With
+the optimizer on, the shared `(long)` casts become 64-bit temps and MWCC calls
+`__muldi3`. Also without the IR optimizer, `a[i]` and `i + p` are built base-first, and
+the heavier operand is evaluated first. An index-first address needs integer arithmetic,
+and a table read through an inline accessor is loaded in its own earlier statement.
+
 Loading a constant through an otherwise eliminated local (`lp = 2.0f; lp = 10.0f *
 crisisRate * lp;`) evaluates it first and gives it its own register. Under `#pragma
 opt_lifetimes on`, the local's later webs keep their own colors (`actEscapeGold`).
