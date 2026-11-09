@@ -75,6 +75,11 @@ static inline void SetCamRotXLimit(ccBoss* b)
     b->bossCam->SetRotXLimit(0.6f);
 }
 
+static inline void SetDammyCam(kyviaCore* c, ccBossCam* cam)
+{
+    c->DammyBossCam = cam;
+}
+
 static inline void SetZrotControl(ccBossCam* c, unsigned char f)
 {
     c->ZrotControlFlg = f;
@@ -249,9 +254,6 @@ void ccThKyvia01(ccTscb* tscb)
         tscb->Breath(1);
     }
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia01", lit1127_6AB8F8);
-#ifdef NON_MATCHING
-// Retail keeps kLv in $s1 and the loop counter in $s2.
 ccBossKyvia01::ccBossKyvia01(int kLv)
 {
     ccDummyPosChunk* dmy;
@@ -322,7 +324,7 @@ ccBossKyvia01::ccBossKyvia01(int kLv)
     SlaveCore = slv;
     CORE_THIS = SlaveCore;
     for (i = 0; i < 1; i++) {
-        slv->DammyBossCam = bossCam;
+        SetDammyCam(slv, bossCam);
         slv->CoreInit(kLv);
         slv->SetMaster(this, i);
         slv->kAtkFlg = 0;
@@ -338,9 +340,6 @@ ccBossKyvia01::ccBossKyvia01(int kLv)
         DmgGp[n] = 0;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", __ct__13ccBossKyvia01Fi);
-#endif
 ccBossKyvia01::~ccBossKyvia01()
 {
     if (clump) {
@@ -350,7 +349,6 @@ ccBossKyvia01::~ccBossKyvia01()
     delete anmw;
     delete[] (kyviaCore*)slaveCtrl[0];
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia01", lit1130_6AB920);
 #ifdef NON_MATCHING
 // Retail loads the SpdDown 5.0f before 0.0f after the attack calls and the Xrot 1.0f first.
 void ccBossKyvia01::Action()
@@ -949,9 +947,7 @@ void ccBossKyvia01::SetBPos()
     LPoint[4][2] += 100.0 + fabs(ccRandF(550.0f));
     LPoint[5][2] += 100.0 + fabs(ccRandF(400.0f));
 }
-#ifdef NON_MATCHING
 // The hand sweeps in front of the camera; the hit lands on frame 48.
-// The code matches; it shares the constructor's "ANM_ex0batc0" literal, so it waits for that.
 void ccBossKyvia01::HandAtk()
 {
     int view;
@@ -1078,9 +1074,6 @@ void ccBossKyvia01::HandAtk()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", HandAtk__13ccBossKyvia01Fv);
-#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", LightAtk__13ccBossKyvia01Fv);
 void ccBossKyvia01::MegidFlame()
 {
