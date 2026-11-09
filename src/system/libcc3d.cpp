@@ -346,14 +346,61 @@ ccTexChunk::~ccTexChunk()
         bltGrpChunk->DelChunk(this);
     }
 }
+#ifndef NON_MATCHING
+// Emitted by the compiler for SetBltData's new[].
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", __ct__9ccBltDataFv);
+#endif
 void ccTexChunk::AddBltGrp(ccChunkIndex* index)
 {
     bltGrpChunk = ccBltGrpChunk::SearchChunk(index);
     bltGrpChunk->AddChunk(this);
     dupGrpChunk = 1;
 }
+#ifdef NON_MATCHING
+// The width and height shifts use different registers.
+void ccTexChunk::SetBltData(ccTexChunkDesc* desc)
+{
+    unsigned short w;
+    unsigned short h;
+    int i;
+
+    flag = desc->flag & 0x1D;
+    w = 1 << desc->tw;
+    h = 1 << desc->th;
+    this->w = w;
+    this->h = h;
+    mipmap = desc->mipmap;
+    psm = desc->psm;
+    aref = desc->aref;
+    tw = desc->tw;
+    th = desc->th;
+    if (desc->flag & 0x10) {
+        *(unsigned long*)&clamp = 5;
+    }
+    else {
+        *(unsigned long*)&clamp = 0;
+    }
+    if (dupBltData && bltData) {
+        delete[] bltData;
+    }
+    if (~desc->flag & 0x40) {
+        bltData = new ccBltData[mipmap + 1];
+        for (i = 0; i <= mipmap; i++) {
+            bltData[i].Init(0, desc->psm, w, h);
+            w >>= 1;
+            h >>= 1;
+        }
+        dupBltData = 1;
+    }
+    else {
+        bltData = 0;
+        dupBltData = 0;
+    }
+    SetBuffAdrs(desc->pos);
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetBltData__10ccTexChunkFP14ccTexChunkDesc);
+#endif
 void ccTexChunk::DelBltData()
 {
     if (dupBltData && bltData) {
