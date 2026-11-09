@@ -1,0 +1,35 @@
+#include "include_asm.h"
+
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia03", Kyvia03AnmTbl);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", ccThKyvia03Delete__FPv);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia03", lit1028_6ABBA8);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia03", lit1029_6ABBB8);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia03", lit1030_6ABBC8);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia03", lit1031_6ABBD8);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", ccThKyvia03__FP6ccTscb);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia03", lit1128_6ABBF0);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", __ct__13ccBossKyvia03Fi);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", __dt__13ccBossKyvia03Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", Action__13ccBossKyvia03Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", DeadKyviaVoice__13ccBossKyvia03Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", DeadKyviaCam__13ccBossKyvia03Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", Main__13ccBossKyvia03Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", Think__13ccBossKyvia03Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", SwitchActionPattern__13ccBossKyvia03Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", SwitchDeadCheck__13ccBossKyvia03Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", CheckDiscMove__13ccBossKyvia03Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", CheckDmgSmokeEff__13ccBossKyvia03Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", KyviaMagicDamage__13ccBossKyvia03FPf);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", KyviaMagicalBallDamage__13ccBossKyvia03FPfi);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", SetBPos__13ccBossKyvia03Fv);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia03", lit1131_6ABC18);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", HandAtk__13ccBossKyvia03Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", LightAtk__13ccBossKyvia03Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", MegidFlame__13ccBossKyvia03Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", MagicBallAtk__13ccBossKyvia03Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", ThunderboltAtk__13ccBossKyvia03Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", ThunderDmg__13ccBossKyvia03Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", ThunderSound__13ccBossKyvia03Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", Slave__13ccBossKyvia03Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", EntrySlave__13ccBossKyvia03Fii);
