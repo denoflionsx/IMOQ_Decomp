@@ -2274,3 +2274,21 @@ the four diagnostic strings, and the full BSS interval
 `0x37f700..0x380d00`. The stamp previously fell inside the preceding
 libpad data interval. The following `_ctype_` table at `0x34a708` remains
 assembly-owned under `sdk/ctype`; it is not part of libmc.
+
+`sdk/__kernel_rem_pio2.c` reconstructs the double large-argument pi/2
+reduction kernel from typed m2c and
+[newlib's fdlibm source](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/k_rem_pio2.c).
+It retains the 24-bit digit products, quotient modulo eight, complement
+and carry handling, recomputation after cancellation, and all four
+precision compression paths. Software-double helper prototypes are used
+only for m2c analysis; production source uses ordinary double arithmetic.
+The Sun permission notice is preserved.
+
+EE GCC 2.96 with the GCC 2.9 assembler reproduces the complete 0xB4C-byte
+function. The 112 constant bytes from `0x349b48` also match retail,
+including the initial precision table and eight pi/2 chunks. The next
+`half` and `S1` through `S6` constants belong to the sine kernel, as
+confirmed by retail local symbols. They now precede that source's existing
+literal pool; its function and literal-pool bytes remain unchanged.
+The section boundaries reflect those owners rather than retaining the
+sine constants inside the reduction kernel's old assembly interval.
