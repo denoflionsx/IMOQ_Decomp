@@ -20,7 +20,21 @@ public:
     ccParticleCtrl(int strFlag);
     ~ccParticleCtrl();
     void InitParticleCtrl(int strFlag);
+    void FreeParticleCtrl();
     void GenerateParticle();
+    void DelGenerator(ccParticleGenerator* gp);
+    void AddGenerator(ccParticleGenerator* gp)
+    {
+        gp->next = 0;
+        if (!gTop) {
+            gTop = gp;
+        }
+        if (gTail) {
+            gTail->next = gp;
+        }
+        gTail = gp;
+        gNum++;
+    }
 }; /* size 0x18 */
 
 // Status particles shown on a character, one generator per condition.
@@ -36,8 +50,17 @@ public:
 }; /* size 0x20 */
 
 extern void* particleCcsAdrs[245];
+extern ccParticleGeneratorParam particleGeneratorTbl[];
 
 void ccParticleCtrlAddGenerator(ccParticleGenerator* gp);
+
+// Inferred inline API; the name is ours.
+inline void SetSyncPos(ccParticleGenerator* gp, float* p)
+{
+    gp->syncPosType = 0;
+    gp->syncPos = p;
+}
+
 int ccCheckParticleGenerator(ccParticleGenerator* gp);
 
 // File-local in retail; the assembly .sbss still owns them because MWCC packs
@@ -281,8 +304,22 @@ void ccThParticleStrDelete(void*)
     particleSystemStr = 0;
     particleThreadStrFlag = 0;
 }
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleHitMark__FPf);
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleHeal__FP6ccChari);
+void ccParticleHitMark(float* pos)
+{
+    ccParticleGenerator* gp = new ccParticleGenerator(&particleGeneratorTbl[1], 0, 0, 0, 0);
+
+    sceVu0CopyVector(gp->pos, pos);
+    ccParticleCtrlAddGenerator(gp);
+}
+void ccParticleHeal(ccChar* cp, int)
+{
+    ccParticleGenerator* gp = new ccParticleGenerator(&particleGeneratorTbl[2], 0, 0, 0, 0);
+    float* p = cp->pos;
+
+    gp->syncPosType = 0;
+    gp->syncPos = p;
+    ccParticleCtrlAddGenerator(gp);
+}
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleCritical__FP6ccChar);
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleDying__FP6ccChar);
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleNoDamage__FP6ccChar);
@@ -291,7 +328,16 @@ INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleAttributeGuard__F
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleExplode__FPfPffi);
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", Calc__20ccParticleForceFieldFPv);
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", __ct__19ccParticleGeneratorFP24ccParticleGeneratorParamP25ccParticleForceFieldParamP25ccParticleForceFieldParamP25ccParticleForceFieldParamP25ccParticleForceFieldParam);
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", __dt__19ccParticleGeneratorFv);
+ccParticleGenerator::~ccParticleGenerator()
+{
+    int i;
+
+    for (i = 0; i < 4; i++) {
+        if (ff[i]) {
+            delete ff[i];
+        }
+    }
+}
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", Generate__19ccParticleGeneratorFv);
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", Main__19ccParticleGeneratorFv);
 void ccParticleGenerator::ParticleKill()
@@ -313,11 +359,43 @@ ccParticleCtrl::ccParticleCtrl(int strFlag)
 {
     InitParticleCtrl(strFlag);
 }
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", __dt__14ccParticleCtrlFv);
+ccParticleCtrl::~ccParticleCtrl()
+{
+    FreeParticleCtrl();
+}
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", InitParticleCtrl__14ccParticleCtrlFi);
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", FreeParticleCtrl__14ccParticleCtrlFv);
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", GenerateParticle__14ccParticleCtrlFv);
+#ifdef NON_MATCHING
+// Retail enters the predecessor search directly from the head test.
+void ccParticleCtrl::DelGenerator(ccParticleGenerator* gp)
+{
+    ccParticleGenerator* prev;
+
+    if (!gTop) {
+        return;
+    }
+    if (gTop == gp) {
+        gTop = gTop->next;
+        if (!gTop) {
+            gTail = 0;
+        }
+    }
+    else {
+        ccParticleGenerator* g;
+
+        for (prev = gTop; (g = prev->next) != gp; prev = g) {
+        }
+        prev->next = g->next;
+        if (!prev->next) {
+            gTail = prev;
+        }
+    }
+    gNum--;
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", DelGenerator__14ccParticleCtrlFP19ccParticleGenerator);
+#endif
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", Main__14ccParticleCtrlFv);
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", __ct__17ccConditionEffectFP6ccChari);
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", __dt__17ccConditionEffectFv);
@@ -358,7 +436,15 @@ void* ccParticleAdrs(int t)
 {
     return particleCcsAdrs[t];
 }
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleCtrlAddGenerator__FP19ccParticleGenerator);
+void ccParticleCtrlAddGenerator(ccParticleGenerator* gp)
+{
+    if (particleThreadStrFlag) {
+        particleSystemStr->AddGenerator(gp);
+    }
+    else {
+        particleSystem->AddGenerator(gp);
+    }
+}
 void ccParticleCtrlParticleCountUp()
 {
     if (particleThreadStrFlag) {
