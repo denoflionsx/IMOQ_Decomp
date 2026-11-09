@@ -728,7 +728,6 @@ int ccPlayer::ControlMove()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/player", ControlMove__8ccPlayerFv);
 #endif
 
-#ifdef NON_MATCHING
 float ccPlayer::PadLeverPower(float p)
 {
     signed short jd;
@@ -749,7 +748,7 @@ float ccPlayer::PadLeverPower(float p)
         }
     }
     else if (jd >= 128) {
-        cd = jd;
+        cd = (int)jd;
         if (targetCount < 4) {
             targetCount++;
             if (cmndTarget) {
@@ -759,9 +758,6 @@ float ccPlayer::PadLeverPower(float p)
     }
     return cd;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/player", PadLeverPower__8ccPlayerFf);
-#endif
 
 #ifdef NON_MATCHING
 void ccPlayer::AnimCtrl()
