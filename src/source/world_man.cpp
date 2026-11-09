@@ -1,7 +1,6 @@
-#ifdef NON_MATCHING
 #define WORLD_MAN_INIT_API
-#endif
 
+#include "cchalt.h"
 #include "include_asm.h"
 #include "string.h"
 #include "system/libcc3d.h"
@@ -653,6 +652,8 @@ char* tobjName[5] = {
 
 unsigned int seed = 13;
 static int eventAreaInfoNum = sizeof(eventAreaInfo) / sizeof(EVENTAREA_INFO);
+WORLD_MAN* worldman;
+int randcnt;
 
 // Linear congruential generator behind all field and dungeon generation.
 unsigned int fieldrand(unsigned int range)
@@ -1967,7 +1968,6 @@ void WORLD_MAN::SetDungeonTexClut()
         break;
     }
 }
-#ifdef NON_MATCHING
 void WORLD_MAN::GO(int f)
 {
     static int fogflag = 0;
@@ -2194,7 +2194,7 @@ void WORLD_MAN::GO(int f)
                         eventmap = new EVENTAREA03();
                         break;
                     default:
-                        *(int*)0 = 0;
+                        ccHalt();
                         break;
                     }
                 }
@@ -2251,9 +2251,6 @@ void WORLD_MAN::GO(int f)
     ccDrawEnv::active->SetShadowPacket(shadow);
     sceVu0CopyVector(ccDrawEnv::active->shadowVector, lightDirc);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/world_man", GO__9WORLD_MANFi);
-#endif
 void EVENTAREA::Draw()
 {
 }
