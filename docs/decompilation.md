@@ -2356,6 +2356,9 @@ matcher agree with the
 That reference is CC0. The four array routines preserve the 16-byte
 allocation header and reverse destruction; the construction guard keeps
 its completed-element count in memory for cleanup.
+The exception-table search and shared action decoders follow the CC0
+[TWEWY runtime reconstruction](https://github.com/Yotona/twewy/blob/3f916f1a2d31f29bd7ec6fd89f3a87b696e79b9b/libs/runtime/src/ExceptionHandler.cpp),
+with PS2 integer widths and signed return-address adjustment.
 
 The selected profile is MWCC 3.0 (November 26, 2001), with
 `-O3,p -inline auto -sdatathreshold 0`,
@@ -2371,17 +2374,21 @@ returns void; treating its incidental final register value as a pointer
 changes call-argument scheduling. Catch offsets are 64-bit `long` on EE.
 The context models 32 full-width general registers and 32 floating-point
 register bit patterns in a nested register context. Retail copies that
-aggregate as 21 pairs of quadwords. `ExceptionInfo::field14` has no known purpose:
-its one-element float array follows the observed `lwc1`/`swc1` copy through
-an array address. The two assembly register-transfer entry points retain
-the same field offsets.
+aggregate as 21 pairs of quadwords. The saved GPR count is signed.
+`ExceptionInfo` ends with a four-byte `TargetExceptionInfo`; its float field
+has no known purpose beyond the observed `lwc1`/`swc1` aggregate copy.
+The two assembly register-transfer entry points retain the same field offsets.
 
-Twenty routines match from C++; six remaining ordinary routines
+Twenty-four routines match from C++; two remaining ordinary routines
 have `NON_MATCHING` drafts. Their unresolved differences include
-aggregate-copy shape, action decoding, and scheduling. `__throw` and
+catch-record decoding and scheduling. `__throw` and
 `__TransferControl` retain their ABI assembly fallbacks. Retail BSS and
 the fallback RTTI/jump tables remain assembly-backed; the terminate
 handler pointer and `what()` string are source-owned.
+
+Retail catch-block decoding includes a null-checked pointer copy whose purpose
+is unresolved. The two catch handlers remain guarded rather than crediting
+a pointer identity expression as recovered source.
 
 The leading 12 bytes at `0x10b624` are alignment padding, with no retail
 function symbol or return instruction. The layout now models them as
