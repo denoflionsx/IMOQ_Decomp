@@ -615,7 +615,8 @@ segments:
   - {start: auto, type: o, name: src/source/rtownnpc.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x277a30, type: data, name: source/dog.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/source/dog.cpp, section: .vtables, linker_section_order: .vtables}
-  - {start: 0x277a40, type: data, name: source/pgbreed.vt, linker_section_order: .vtables}
+  - {start: 0x277a40, type: data, name: source/pgbreed.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/pgbreed.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x277a50, type: data, name: source/player.vt, linker_section_order: .vtables}
   - {start: 0x277a60, type: data, name: source/spc.vt, linker_section_order: .vtables}
   - {start: 0x277a70, type: data, name: source/DataControl.vt, linker_section_order: .vtables}
