@@ -1,4 +1,6 @@
 #include "include_asm.h"
+#include "source/book.h"
+
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", book01CountLimit);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", book02CountLimit);
@@ -57,27 +59,259 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookItemMsg81);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookItemMsg81_comp);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", bookItemList);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookOfs);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", Book10Item);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", Book11Item);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", Book20Item);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", Book21Item);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", Book22Item);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", Book30Item);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", Book32Item);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", Book31Item);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", Book33Item);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", Book40Item);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", Book41Item);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", Book50Item);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", Book60Item);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", Book61Item);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", Book62Item);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", Book70Item);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", Book71Item);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", Book72Item);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", Book80Item);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", Book81Item);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", Book82Item);
+BOOKITEM Book10Item[22] = {
+    { 10, 1, 0 },
+    { 20, 1, 1 },
+    { 30, 1, 2 },
+    { 40, 1, 3 },
+    { 50, 1, 4 },
+    { 60, 1, 5 },
+    { 70, 1, 6 },
+    { 80, 1, 7 },
+    { 90, 1, 8 },
+    { 100, 1, 8 },
+    { 110, 1, 8 },
+    { 120, 1, 8 },
+    { 130, 1, 8 },
+    { 140, 1, 8 },
+    { 150, 1, 8 },
+    { 160, 1, 8 },
+    { 170, 1, 8 },
+    { 180, 1, 8 },
+    { 190, 1, 8 },
+    { 200, 1, 8 },
+    { 210, 1, 8 },
+    { -1, -1, -1 },
+};
+BOOKITEM Book11Item[12] = {
+    { 50000, 1, 0 },
+    { 100000, 1, 0 },
+    { 150000, 1, 0 },
+    { 200000, 1, 0 },
+    { 250000, 1, 0 },
+    { 300000, 1, 0 },
+    { 350000, 1, 0 },
+    { 400000, 1, 0 },
+    { 450000, 1, 0 },
+    { 500000, 1, 0 },
+    { 600000, 1, 0 },
+    { -1, -1, -1 },
+};
+BOOKITEM Book20Item[21] = {
+    { 50, 1, 0 },
+    { 100, 1, 0 },
+    { 150, 1, 0 },
+    { 200, 1, 0 },
+    { 300, 1, 0 },
+    { 400, 1, 0 },
+    { 450, 1, 0 },
+    { 500, 1, 0 },
+    { 550, 1, 0 },
+    { 600, 1, 0 },
+    { 700, 1, 0 },
+    { 800, 1, 0 },
+    { 900, 1, 0 },
+    { 1000, 1, 0 },
+    { 1100, 1, 0 },
+    { 1200, 1, 0 },
+    { 1400, 1, 0 },
+    { 1500, 1, 0 },
+    { 1600, 1, 0 },
+    { 1700, 1, 0 },
+    { -1, -1, -1 },
+};
+BOOKITEM Book21Item[9] = {
+    { 5, 1, 0 },
+    { 10, 1, 0 },
+    { 15, 1, 0 },
+    { 20, 1, 0 },
+    { 25, 1, 0 },
+    { 30, 1, 0 },
+    { 35, 1, 0 },
+    { 40, 1, 0 },
+    { -1, -1, -1 },
+};
+BOOKITEM Book22Item[9] = {
+    { 10, 1, 0 },
+    { 15, 1, 0 },
+    { 25, 1, 0 },
+    { 35, 1, 0 },
+    { 45, 1, 0 },
+    { 55, 1, 0 },
+    { 65, 1, 0 },
+    { 75, 1, 0 },
+    { -1, -1, -1 },
+};
+BOOKITEM Book30Item[7] = {
+    { 20, 0, 786433 },
+    { 30, 0, 786434 },
+    { 40, 0, 786435 },
+    { 50, 0, 786436 },
+    { 60, 0, 786437 },
+    { 999999999, 0, 786456 },
+    { -1, -1, -1 },
+};
+BOOKITEM Book32Item[2] = {
+    { 999999999, 0, 786456 },
+    { -1, -1, -1 },
+};
+BOOKITEM Book31Item[12] = {
+    { 5, 0, 786444 },
+    { 10, 0, 786445 },
+    { 15, 0, 786446 },
+    { 20, 0, 786447 },
+    { 25, 0, 786448 },
+    { 30, 0, 786449 },
+    { 35, 0, 786444 },
+    { 40, 0, 786445 },
+    { 45, 0, 786446 },
+    { 50, 0, 786447 },
+    { 999999999, 0, 786457 },
+    { -1, -1, -1 },
+};
+BOOKITEM Book33Item[2] = {
+    { 999999999, 0, 786457 },
+    { -1, -1, -1 },
+};
+BOOKITEM Book40Item[8] = {
+    { 40, 0, 786438 },
+    { 80, 0, 786439 },
+    { 120, 0, 786440 },
+    { 160, 0, 786441 },
+    { 200, 0, 786442 },
+    { 240, 0, 786443 },
+    { 280, 0, 786460 },
+    { -1, -1, -1 },
+};
+BOOKITEM Book41Item[2] = {
+    { 999999999, 0, 786461 },
+    { -1, -1, -1 },
+};
+BOOKITEM Book50Item[10] = {
+    { 20000, 0, 786438 },
+    { 50000, 0, 786439 },
+    { 80000, 0, 786440 },
+    { 120000, 0, 786441 },
+    { 150000, 0, 786442 },
+    { 200000, 0, 786443 },
+    { 250000, 0, 786460 },
+    { 300000, 0, 786460 },
+    { 350000, 0, 786460 },
+    { -1, -1, -1 },
+};
+BOOKITEM Book60Item[16] = {
+    { 50, 0, 786438 },
+    { 150, 0, 786439 },
+    { 300, 0, 786440 },
+    { 400, 0, 786441 },
+    { 500, 0, 786442 },
+    { 600, 0, 786443 },
+    { 700, 0, 786460 },
+    { 800, 0, 786460 },
+    { 900, 0, 786460 },
+    { 1000, 0, 786460 },
+    { 1100, 0, 786460 },
+    { 1200, 0, 786460 },
+    { 1300, 0, 786460 },
+    { 1400, 0, 786460 },
+    { 1500, 0, 786460 },
+    { -1, -1, -1 },
+};
+BOOKITEM Book61Item[16] = {
+    { 50, 0, 786438 },
+    { 100, 0, 786439 },
+    { 200, 0, 786440 },
+    { 300, 0, 786441 },
+    { 400, 0, 786442 },
+    { 500, 0, 786443 },
+    { 600, 0, 786460 },
+    { 700, 0, 786460 },
+    { 800, 0, 786460 },
+    { 900, 0, 786460 },
+    { 1000, 0, 786460 },
+    { 1100, 0, 786460 },
+    { 1200, 0, 786460 },
+    { 1300, 0, 786460 },
+    { 1400, 0, 786460 },
+    { -1, -1, -1 },
+};
+BOOKITEM Book62Item[10] = {
+    { 5, 0, 786438 },
+    { 15, 0, 786439 },
+    { 25, 0, 786440 },
+    { 35, 0, 786441 },
+    { 45, 0, 786442 },
+    { 55, 0, 786443 },
+    { 65, 0, 786460 },
+    { 75, 0, 786460 },
+    { 85, 0, 786460 },
+    { -1, -1, -1 },
+};
+BOOKITEM Book70Item[11] = {
+    { 5, 0, 786438 },
+    { 10, 0, 786439 },
+    { 15, 0, 786440 },
+    { 20, 0, 786441 },
+    { 25, 0, 786442 },
+    { 30, 0, 786443 },
+    { 40, 0, 786460 },
+    { 45, 0, 786460 },
+    { 50, 0, 786460 },
+    { 55, 0, 786460 },
+    { -1, -1, -1 },
+};
+BOOKITEM Book71Item[11] = {
+    { 5, 0, 786438 },
+    { 10, 0, 786439 },
+    { 15, 0, 786440 },
+    { 20, 0, 786441 },
+    { 25, 0, 786442 },
+    { 30, 0, 786443 },
+    { 40, 0, 786460 },
+    { 45, 0, 786460 },
+    { 50, 0, 786460 },
+    { 55, 0, 786460 },
+    { -1, -1, -1 },
+};
+BOOKITEM Book72Item[16] = {
+    { 5, 0, 786438 },
+    { 10, 0, 786439 },
+    { 20, 0, 786440 },
+    { 30, 0, 786441 },
+    { 40, 0, 786442 },
+    { 50, 0, 786443 },
+    { 60, 0, 786460 },
+    { 70, 0, 786460 },
+    { 80, 0, 786460 },
+    { 90, 0, 786460 },
+    { 100, 0, 786460 },
+    { 110, 0, 786460 },
+    { 120, 0, 786460 },
+    { 130, 0, 786460 },
+    { 140, 0, 786460 },
+    { -1, -1, -1 },
+};
+BOOKITEM Book80Item[2] = {
+    { 999999999, 0, 786456 },
+    { -1, -1, -1 },
+};
+BOOKITEM Book81Item[11] = {
+    { 50, 0, 786438 },
+    { 70, 0, 786439 },
+    { 90, 0, 786440 },
+    { 110, 0, 786441 },
+    { 130, 0, 786442 },
+    { 150, 0, 786443 },
+    { 170, 0, 786460 },
+    { 190, 0, 786460 },
+    { 210, 0, 786460 },
+    { 230, 0, 786460 },
+    { -1, -1, -1 },
+};
+BOOKITEM Book82Item[2] = {
+    { 999999999, 0, 786438 },
+    { -1, -1, -1 },
+};
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookHelp30);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookHelp40);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit5345);
@@ -241,16 +475,34 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", GetBook08Item__4BOOKFP8BOOKITEM
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit2514);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", GetBookItem__4BOOKFP8BOOKITEMiii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Disp01__4BOOKFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", CheckItemGet01__4BOOKFv);
+void BOOK::CheckItemGet01()
+{
+    if (wait == 1 || wait == 0) {
+        GetBookItem(Book10Item, checkValue[0], type, 0);
+        GetBookItem(Book11Item, checkValue[1], type, 1);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", PadControl01__4BOOKFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", CheckItemGet02__4BOOKFv);
+void BOOK::CheckItemGet02()
+{
+    if (wait == 1) {
+        GetBookItem(Book20Item, checkValue[0], type, 0);
+        GetBookItem(Book21Item, checkValue[1], type, 1);
+        GetBookItem(Book22Item, checkValue[2], type, 2);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", PadControl02__4BOOKFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", CheckItemGet03__4BOOKFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", PadControl03__4BOOKFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", CheckItemGet04__4BOOKFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", PadControl04__4BOOKFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", PadControl05__4BOOKFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", CheckItemGet05__4BOOKFv);
+void BOOK::CheckItemGet05()
+{
+    if (wait == 1) {
+        GetBookItem(Book50Item, checkValue[0], type, 0);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", CheckItemGet06__4BOOKFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", PadControl06__4BOOKFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", CheckItemGet07__4BOOKFv);
