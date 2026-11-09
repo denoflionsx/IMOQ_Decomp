@@ -17,6 +17,7 @@
 #include "source/party.h"
 #include "source/player.h"
 #include "source/skill.h"
+#include "source/sndlib.h"
 #include "source/camera.h"
 #include "source/gamectrl.h"
 #include "system/libcc3d.h"
@@ -25,6 +26,7 @@
 #include "system/thread.h"
 
 class ccBossEffCinemaFade;
+class ccDamUprStr;
 class ccBufferSampling;
 class ccTscb;
 
@@ -83,6 +85,9 @@ ccIBossEff* ccBossEffTransformCreate(float* pos);
 int ccBossEffStarDustFlashCreate(float* pos, float* tpos);
 ccIBossEff* ccGetBossEffAdrs(int id);
 void ccItemSkillCompel(ccChar* cp, ccChar* tp, int id, int anm);
+ccDamUprStr* ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
+ccDamUprStr* ccEntryFlyFontNum(int col, int num, float* pos, float sx, float sy, int dy);
+void ccHitMarkDisp(ccChar* v, ccChar* p);
 
 class ccBoss08Root : public ccBoss {
 public:
@@ -224,6 +229,9 @@ static char* boss08RootAnmTblB[19] = {
     "ANM_ex8nnut3", 0, 0, "ANM_ex8natc3", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
 
+// The barrier animation for a hit. DWARF also lists unused neutral and wave barrier names.
+static char* boss08DmgBarriar = "ANM_ex8bdmg0";
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", boss08BBlurParamCB__FPfPfPUi);
 
 static void ccThBoss08bDelete(void* bs)
@@ -275,6 +283,32 @@ ccBoss08_b::~ccBoss08_b()
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", __dt__10ccBoss08_bFv);
 #endif
+
+inline short MaxHPOf(ccChar* c)
+{
+    return c->maxHP;
+}
+
+inline short Param0Of(ccChar* c)
+{
+    return c->affectParam[0];
+}
+
+inline ccChar* PersonOf(ccChar* c)
+{
+    return c->affectPerson;
+}
+
+// Starts a barrier animation. The name is ours.
+inline void SetBarrierAnm(ccBoss08_b* b, char* name)
+{
+    b->m_anmBarrier->SetAnm(b->ccsc, name, 0);
+}
+
+inline void SetPP(ccBossParam* p, short pp)
+{
+    p->PP = pp;
+}
 
 inline void SetForbid(short f, ccMenuCtrl* m)
 {
@@ -362,7 +396,79 @@ void ccBoss08_b::Slave()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", Affect__10ccBoss08_bFv);
+void ccBoss08_b::Affect()
+{
+    signed short hp;
+    signed short mhp;
+    signed short p0;
+
+    if ((actNum == 22 && (affectType == 7 || affectType == 9)) || (actForbid != 2 && !lockPlayer)) {
+        hp = HP;
+        mhp = MaxHPOf(this);
+        p0 = Param0Of(this);
+        switch (affectType) {
+        case 1:
+        case 3:
+            ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
+            if (m_bBarriar) {
+                m_lifeCounter--;
+                if (m_lifeCounter <= 0) {
+                    ChangeAction(14, 2, 4);
+                    break;
+                }
+                SetBarrierAnm(this, boss08DmgBarriar);
+                m_flashBarrierFlag = 1;
+                ccSeOn3D(99, pos);
+                break;
+            }
+            if (p0 < 0) {
+                break;
+            }
+            ccHitMarkDisp(this, PersonOf(this));
+            hp -= p0;
+            if (hp > 0) {
+                if (!m_patMode && hp <= mhp / 2) {
+                    SetPatternMode(1);
+                }
+                if (hp <= mhp / 5) {
+                    m_reserveSetupBarrier = 1;
+                    m_lifeCounter = 50;
+                }
+            }
+            HP = hp;
+            break;
+        case 7:
+        case 9:
+            ccEntryFlyFontNum(20, p0, pos, 1.4f, 1.5f, -20);
+            hp += p0;
+            if (hp > mhp) {
+                hp = mhp;
+            }
+            HP = hp;
+            break;
+        case 13:
+            ChangeAction(11, 2, 4);
+            affectType = 0;
+            maxHP = HP = mhp / 10;
+            SetPP((ccBossParam*)personality, -1);
+            ((ccBossParam*)personality)->PPcount = 0;
+            break;
+        case 5:
+            stop = 1;
+            break;
+        case 6:
+            stop = 0;
+            break;
+        case 2:
+        case 4:
+        case 8:
+        case 10:
+        case 20:
+        case 0:
+            break;
+        }
+    }
+}
 
 void ccBoss08_b::Think()
 {
