@@ -2580,9 +2580,15 @@ void ccBossKyvia04::HellE_Atk()
         break;
     }
 }
-#ifdef NON_MATCHING
+// Inferred inline API; the name is ours.
+static inline int KyviaRndSkill()
+{
+    int num = 7;
+
+    return Skill_KYVIA_VARIOUS[abs(ccRand() % num)];
+}
+
 // The core casts five random spells at random targets.
-// Retail loads the modulus into $s0 before each ccRand call.
 void ccBossKyvia04::Skill_Atk()
 {
     float OffSetPos[4];
@@ -2625,23 +2631,23 @@ void ccBossKyvia04::Skill_Atk()
         actCount++;
         if (actCount == 3) {
             targetChar = KyviaRndTarget();
-            ccItemSkillRequest(SlaveCore, targetChar, Skill_KYVIA_VARIOUS[abs(ccRand() % 7)], 0);
+            ccItemSkillRequest(SlaveCore, targetChar, KyviaRndSkill(), 0);
         }
         if (actCount == 10) {
             targetChar = KyviaRndTarget();
-            ccItemSkillRequest(SlaveCore, targetChar, Skill_KYVIA_VARIOUS[abs(ccRand() % 7)], 0);
+            ccItemSkillRequest(SlaveCore, targetChar, KyviaRndSkill(), 0);
         }
         if (actCount == 20) {
             targetChar = KyviaRndTarget();
-            ccItemSkillRequest(SlaveCore, targetChar, Skill_KYVIA_VARIOUS[abs(ccRand() % 7)], 0);
+            ccItemSkillRequest(SlaveCore, targetChar, KyviaRndSkill(), 0);
         }
         if (actCount == 40) {
             targetChar = KyviaRndTarget();
-            ccItemSkillRequest(SlaveCore, targetChar, Skill_KYVIA_VARIOUS[abs(ccRand() % 7)], 0);
+            ccItemSkillRequest(SlaveCore, targetChar, KyviaRndSkill(), 0);
         }
         if (actCount == 50) {
             targetChar = KyviaRndTarget();
-            ccItemSkillRequest(SlaveCore, targetChar, Skill_KYVIA_VARIOUS[abs(ccRand() % 7)], 0);
+            ccItemSkillRequest(SlaveCore, targetChar, KyviaRndSkill(), 0);
         }
         if (anmStatus) {
             actProccess++;
@@ -2655,9 +2661,6 @@ void ccBossKyvia04::Skill_Atk()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", Skill_Atk__13ccBossKyvia04Fv);
-#endif
 // Thunder strikes on a per-type schedule; the last one lands at ThunderTime.
 void ccBossKyvia04::ThunderDmg()
 {
