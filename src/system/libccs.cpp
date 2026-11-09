@@ -171,6 +171,23 @@ inline void ccCoord::SetTransparency(float t)
     }
 }
 
+class ccBboxChunk : public ccChunkBasis {
+public:
+    /* 0x08 */ ccBboxChunk* next;
+    /* 0x0C */ ccChunkIndex* modelIndex;
+    /* 0x10 */ ccBbox bbox;
+}; /* size 0x40 */
+
+class ccObjChunk : public ccCoordChunk {
+public:
+    /* 0x10 */ ccObjChunk* next;
+    /* 0x14 */ ccChunkIndex* modelIndex;
+    /* 0x18 */ ccChunkIndex* shadowIndex;
+    /* 0x1C */ ccChunkIndex* modifierIndex;
+    /* 0x20 */ ccChunkIndex* layerIndex;
+    /* 0x24 */ ccChunkIndex* slayerIndex;
+}; /* size 0x28 */
+
 class ccHitChunk : public ccChunkBasis {
 public:
     /* 0x08 */ ccHitChunk* next;
@@ -682,7 +699,111 @@ void ccStream::CompleteChunkAdrs()
 #else
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", CompleteChunkAdrs__8ccStreamFv);
 #endif
+#ifdef NON_MATCHING
+// Delay-slot filling and the clump parent search registers differ.
+// A resolved chunk pointer, or 0 while it is missing or still external (4). The name is ours.
+static inline ccChunkBasis* LoadedChunk(ccChunkIndex* index)
+{
+    return (index->chunk == 0 || (int)index->chunk == 4) ? 0 : index->chunk;
+}
+
+void ccStream::CompleteChunk()
+{
+    int i;
+    int j;
+    ccHitChunk* hitChunk;
+    ccBboxChunk* bboxChunk;
+    ccBboxChunk* next;
+    ccChunkIndex* objIndex;
+    ccClumpChunk* clumpChunk;
+    ccStream* ccs;
+    ccChunkIndex* modelIndex;
+    ccChunkIndex* parentObjIndex;
+    int checkFlag;
+    int n;
+    ccModelChunk* model;
+
+    for (hitChunk = hitChunkRoot; hitChunk; hitChunk = hitChunk->next) {
+        if (LoadedChunk(hitChunk->modelIndex)) {
+            ((ccModelChunk*)LoadedChunk(hitChunk->modelIndex))->hitIndex = hitChunk->index;
+        }
+    }
+    // Bounding boxes are copied into their models and their chunks released.
+    for (bboxChunk = bboxChunkRoot; bboxChunk; bboxChunk = next) {
+        if (LoadedChunk(bboxChunk->modelIndex)) {
+            ((ccModelChunk*)LoadedChunk(bboxChunk->modelIndex))->bbox = bboxChunk->bbox;
+        }
+        next = bboxChunk->next;
+        bboxChunk->index->chunk = 0;
+        ccFree(bboxChunk);
+    }
+    bboxChunkRoot = 0;
+    for (clumpChunk = clumpChunkRoot; clumpChunk; clumpChunk = clumpChunk->next) {
+        clumpChunk->parentTbl = (signed short*)ccMalloc(clumpChunk->objNum * sizeof(signed short));
+        for (i = 0; i < clumpChunk->objNum; i++) {
+            objIndex = clumpChunk->objIndexTbl[i];
+            if (objIndex->ccstag == 0x100) {
+                model = (ccModelChunk*)LoadedChunk(((ccObjChunk*)objIndex->chunk)->modelIndex);
+                if (model && (model->type & 6)) {
+                    model->objIndexTbl = clumpChunk->objIndexTbl;
+                    model->objIndexNum = clumpChunk->objNum;
+                }
+            }
+            n = clumpChunk->objNum;
+            for (j = 0; j < n; j++) {
+                if (((ccCoordChunk*)objIndex->chunk)->parentIndex == clumpChunk->objIndexTbl[j]) {
+                    clumpChunk->parentTbl[i] = j;
+                    break;
+                }
+            }
+            if (j == n) {
+                j = -1;
+            }
+            clumpChunk->parentTbl[i] = j;
+        }
+    }
+    // Shadow models in clumps become their parent object's shadow and leave the clump.
+    for (ccs = ccscRoot; ccs; ccs = ccs->next) {
+        if (ccs->shadowChunkFlag) {
+            for (clumpChunk = ccs->clumpChunkRoot; clumpChunk; clumpChunk = clumpChunk->next) {
+                if (clumpChunk->shadowCheckFlag) {
+                    checkFlag = 0;
+                    for (i = 0; i < clumpChunk->objNum; i++) {
+                        objIndex = ccGetExternalIndex(clumpChunk->objIndexTbl[i]);
+                        if (!objIndex) {
+                            checkFlag = 1;
+                        }
+                        else if (objIndex->ccstag == 0x100) {
+                            modelIndex = ((ccObjChunk*)objIndex->chunk)->modelIndex;
+                            if (modelIndex->chunk && (((ccModelChunk*)modelIndex->chunk)->type & 8)) {
+                                parentObjIndex = ccGetExternalIndex(clumpChunk->objIndexTbl[clumpChunk->parentTbl[i]]);
+                                if (parentObjIndex && parentObjIndex->ccstag == 0x100) {
+                                    ((ccObjChunk*)parentObjIndex->chunk)->shadowIndex = modelIndex;
+                                }
+                                clumpChunk->objNum--;
+                                for (j = i; j < clumpChunk->objNum; j++) {
+                                    n = clumpChunk->parentTbl[j + 1];
+                                    if (n >= i) {
+                                        n--;
+                                    }
+                                    clumpChunk->parentTbl[j] = n;
+                                    clumpChunk->objIndexTbl[j] = clumpChunk->objIndexTbl[j + 1];
+                                }
+                                i--;
+                            }
+                        }
+                    }
+                    clumpChunk->shadowCheckFlag = checkFlag;
+                }
+            }
+        }
+    }
+    for (model = modelChunkRoot; model; model = model->next) {
+    }
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", CompleteChunk__8ccStreamFv);
+#endif
 void ccStream::CompleteDecodeSetup()
 {
     CompleteIndexChunkAdrs();
