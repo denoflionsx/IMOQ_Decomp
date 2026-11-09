@@ -1790,7 +1790,6 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/common", CalcBattleDamage__6ccCharFP6ccCharP12ccSkillParamfi);
 #endif
 
-#ifdef NON_MATCHING
 void ccChar::DispConditionEffect()
 {
     int selectEffect;
@@ -1799,7 +1798,7 @@ void ccChar::DispConditionEffect()
     ccCharParamElement* time;
     selectEffect = -1;
     cep = (ccConditionEffect*)conditionEffect;
-    if (condition.dead && condition.dead != 1) {
+    if (condition.dead != 0 && condition.dead != 1) {
         if (cep) {
             killConditionEffect(cep);
             conditionEffect = 0;
@@ -1807,7 +1806,7 @@ void ccChar::DispConditionEffect()
         }
         return;
     }
-    if ((base->type & 4) && (!ccSpcConditionEffectSW() || (base->id == 0 && checkCameraType() == 1))) {
+    if ((base->type & 4) && (ccSpcConditionEffectSW() == 0 || (base->id == 0 && checkCameraType() == 1))) {
         if (cep) {
             deleteConditionEffect(cep);
             conditionEffect = 0;
@@ -1866,19 +1865,19 @@ void ccChar::DispConditionEffect()
         }
     }
     if (base->type & 7) {
-        ccSpcParam* b = (ccSpcParam*)personality;
-        temp = &b->temp;
-        time = &b->time;
+        ccSpcParam* spcP = (ccSpcParam*)personality;
+        temp = &spcP->temp;
+        time = &spcP->time;
     }
     else if (base->type & 0x60) {
-        ccEnemyParam* b = (ccEnemyParam*)personality;
-        temp = &b->temp;
-        time = &b->time;
+        ccEnemyParam* enemyP = (ccEnemyParam*)personality;
+        temp = &enemyP->temp;
+        time = &enemyP->time;
     }
     else if (base->type & 0x80) {
-        ccBossParam* b = (ccBossParam*)personality;
-        temp = &b->temp;
-        time = &b->time;
+        ccBossParam* enemyP = (ccBossParam*)personality;
+        temp = &enemyP->temp;
+        time = &enemyP->time;
     }
     if (time->battleAbility.pAtk) {
         if (temp->battleAbility.pAtk > 0) {
@@ -2133,11 +2132,11 @@ void ccChar::DispConditionEffect()
         conditionEffect = 0;
         conditionNum = -1;
     }
-    if (selectEffect != -1) {
-        conditionNum = selectEffect;
-        goto createEffect;
+    if (selectEffect == -1) {
+        return;
     }
-    return;
+    conditionNum = selectEffect;
+    goto createEffect;
 
 keepEffect:
     if (cep) {
@@ -2149,9 +2148,6 @@ keepEffect:
 createEffect:
     conditionEffect = setConditionEffect(this);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/common", DispConditionEffect__6ccCharFv);
-#endif
 
 void ccChar::ClearConditionEffect()
 {
