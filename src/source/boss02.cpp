@@ -593,7 +593,6 @@ void ccBoss02::Action()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", Action__8ccBoss02Fv);
 #endif
 
-#ifdef NON_MATCHING
 inline void SetForbid(short f, ccMenuCtrl* m)
 {
     m->forbid = f;
@@ -653,8 +652,7 @@ void ccBoss02::Main()
         }
         if (drawSW) {
             anmStatus = anm->AnimateForward();
-            transparency = Alpha;
-            setTransparency = Alpha;
+            setTransparency = transparency = Alpha;
             anm->SetMatrix_PosRotZYX(pos, dirc);
             Draw();
             DrawAfterImages();
@@ -664,9 +662,6 @@ void ccBoss02::Main()
         condition.hold = 0;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", Main__8ccBoss02Fv);
-#endif
 
 #ifdef NON_MATCHING
 void ccBoss02::Affect()
