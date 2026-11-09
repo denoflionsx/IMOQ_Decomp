@@ -23,6 +23,7 @@
 #include "system/system.h"
 #pragma schedule on
 
+unsigned short ccGetTexTransW(unsigned char psm, unsigned short w); // system/sysframe.cpp
 extern "C" void sceVu0CameraMatrix(sceVu0FMATRIX m, sceVu0FVECTOR p, sceVu0FVECTOR zd, sceVu0FVECTOR yd);
 
 class ccModelHitChunk : public ccChunkBasis {
@@ -410,7 +411,41 @@ void ccTexChunk::DelBltData()
     bltData = 0;
     flag &= ~3;
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetBuffAdrs__10ccTexChunkFPs);
+// Points the transfers and TEX0/MIPTBP1 at the given buffer addresses, one per mip level.
+void ccTexChunk::SetBuffAdrs(short* buffAdrs)
+{
+    unsigned int i;
+    unsigned short w;
+
+    if (bltData) {
+        for (i = 0; i <= mipmap; i++) {
+            bltData[i].SetBuffAdrs(buffAdrs[i]);
+        }
+    }
+    w = 1 << tw;
+    for (i = 0; i <= mipmap; i++) {
+        switch (i) {
+        case 0:
+            *(unsigned long*)&tex0 = SCE_GS_SET_TEX0(buffAdrs[0], ccGetTexTransW(psm, w), psm, tw, th, 1, 0, 0, 0, 0, 0, 0);
+            *(unsigned long*)&tex1 = SCE_GS_SET_TEX1(0, mipmap, 0, 0, 0, 0, 0);
+            *(unsigned long*)&miptbp1 = 0;
+            break;
+        case 1:
+            miptbp1.TBP1 = buffAdrs[1];
+            miptbp1.TBW1 = ccGetTexTransW(psm, w);
+            break;
+        case 2:
+            miptbp1.TBP2 = buffAdrs[2];
+            miptbp1.TBW2 = ccGetTexTransW(psm, w);
+            break;
+        case 3:
+            miptbp1.TBP3 = buffAdrs[3];
+            miptbp1.TBW3 = ccGetTexTransW(psm, w);
+            break;
+        }
+        w >>= 1;
+    }
+}
 void ccTexChunk::SetBuffAdrs(ccBuffPos* pos)
 {
     short buffAdrs[4];
