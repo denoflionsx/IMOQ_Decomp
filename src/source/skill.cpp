@@ -1075,7 +1075,21 @@ int ccSkillDamage(ccChar* attacker, ccChar* target, short& acFlag, int skillID)
     return ccSkillDamage(attacker, target, ccGetSkillParam(skillID), acFlag, skillID);
 }
 
-#ifdef NON_MATCHING
+inline int TypeOf(ccChar* c)
+{
+    return c->base->type;
+}
+
+inline ccChar* NextPc(ccChar* c)
+{
+    return c->cmndLink;
+}
+
+inline float DistXY(float* v, ccCharBaseParam* b)
+{
+    return sqrtf(sceVu0InnerProduct(v, v)) - b->width;
+}
+
 int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* skillParam, short& acFlag, int sid)
 {
     struct S {
@@ -1101,10 +1115,11 @@ int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* skillParam, sh
         return 0;
     }
     halfDmgFlag = skillParam->type & 0x8000;
+    rType = skillParam->type & 0x2000;
     tType = target->base->type;
     range = skillParam->targetRange;
     if (!(range <= 0.0f)) {
-        if (skillParam->type & 0x2000) {
+        if (rType) {
             sceVu0CopyVector(s->pos0, attacker->posP);
         }
         else {
@@ -1126,7 +1141,7 @@ int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* skillParam, sh
                 sceVu0SubVector(s->pos1, s->pos1, s->pos0);
                 s->pos1[2] = 0.0f;
                 s->pos1[3] = 1.0f;
-                s->dist = sqrtf(sceVu0InnerProduct(s->pos1, s->pos1)) - cmnd->base->width;
+                s->dist = DistXY(s->pos1, cmnd->base);
                 if (s->dist <= range) {
                     if (target == cmnd && acFlag == 1) {
                         ccParticleAttributeCritical(target);
@@ -1157,7 +1172,7 @@ int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* skillParam, sh
                     result++;
                 }
             }
-            cmnd = cmnd->cmndLink;
+            cmnd = NextPc(cmnd);
         }
     }
     else {
@@ -1182,9 +1197,6 @@ int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* skillParam, sh
     ccSys->spadAdrs = (unsigned int)s;
     return result;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", ccSkillDamage__FP6ccCharP6ccCharP12ccSkillParamRsi);
-#endif
 
 int ccSkillDamage(ccChar* attacker, float* tPos, int tType, int skillID)
 {
@@ -1234,7 +1246,7 @@ int ccSkillDamage(ccChar* attacker, float* tPos, int tType, ccSkillParam* skillP
                 sceVu0SubVector(s->pos1, s->pos1, s->pos0);
                 s->pos1[2] = 0.0f;
                 s->pos1[3] = 1.0f;
-                s->dist = sqrtf(sceVu0InnerProduct(s->pos1, s->pos1)) - cmnd->base->width;
+                s->dist = DistXY(s->pos1, cmnd->base);
                 if (s->dist <= range) {
                     cmnd->EntryAffect(
                         attacker,
@@ -1246,7 +1258,7 @@ int ccSkillDamage(ccChar* attacker, float* tPos, int tType, ccSkillParam* skillP
                     result++;
                 }
             }
-            cmnd = cmnd->cmndLink;
+            cmnd = NextPc(cmnd);
         }
     }
     ccSys->spadAdrs = (unsigned int)s;
@@ -1261,7 +1273,6 @@ int ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, sho
     return ccSkillDamage2(attacker, target, tPos, tType, ccGetSkillParam(skillID), acFlag, skillID);
 }
 
-#ifdef NON_MATCHING
 int ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, ccSkillParam* skillParam, short& acFlag, int sid)
 {
     struct S {
@@ -1286,9 +1297,10 @@ int ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, ccS
         return 0;
     }
     halfDmgFlag = skillParam->type & 0x8000;
+    rType = skillParam->type & 0x2000;
     range = skillParam->targetRange;
     if (!(range <= 0.0f)) {
-        if (skillParam->type & 0x2000) {
+        if (rType) {
             sceVu0CopyVector(s->pos0, attacker->posP);
         }
         else {
@@ -1310,7 +1322,7 @@ int ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, ccS
                 sceVu0SubVector(s->pos1, s->pos1, s->pos0);
                 s->pos1[2] = 0.0f;
                 s->pos1[3] = 1.0f;
-                s->dist = sqrtf(sceVu0InnerProduct(s->pos1, s->pos1)) - cmnd->base->width;
+                s->dist = DistXY(s->pos1, cmnd->base);
                 if (s->dist <= range) {
                     if (target == cmnd && ccCheckTarget(target) && acFlag == 1) {
                         ccParticleAttributeCritical(target);
@@ -1341,7 +1353,7 @@ int ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, ccS
                     result++;
                 }
             }
-            cmnd = cmnd->cmndLink;
+            cmnd = NextPc(cmnd);
         }
     }
     else if (ccCheckTarget(target)) {
@@ -1366,11 +1378,7 @@ int ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, ccS
     ccSys->spadAdrs = (unsigned int)s;
     return result;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", ccSkillDamage2__FP6ccCharP6ccCharPfiP12ccSkillParamRsi);
-#endif
 
-#ifdef NON_MATCHING
 int ccSkillRecovery(ccChar* creator, ccChar* target, int id, int param)
 {
     struct S {
@@ -1378,14 +1386,14 @@ int ccSkillRecovery(ccChar* creator, ccChar* target, int id, int param)
         sceVu0FVECTOR pos0;
         sceVu0FVECTOR pos1;
     };
-    float range;
-    int result;
-    int tType;
-    int rType;
-    int recovery;
-    ccSkillParam* skillParam;
-    ccChar* cmnd;
     S* s;
+    ccChar* cmnd;
+    ccSkillParam* skillParam;
+    int recovery;
+    int rType;
+    int tType;
+    int result;
+    float range;
 
     s = (S*)ccSpadAlloc(sizeof(S));
     result = 0;
@@ -1395,9 +1403,10 @@ int ccSkillRecovery(ccChar* creator, ccChar* target, int id, int param)
     }
     skillParam = ccGetSkillParam(id);
     tType = creator->base->type;
+    rType = skillParam->type & 0x2000;
     range = skillParam->targetRange;
     if (!(range <= 0.0f)) {
-        if (skillParam->type & 0x2000) {
+        if (rType) {
             sceVu0CopyVector(s->pos0, creator->posP);
         }
         else {
@@ -1419,7 +1428,7 @@ int ccSkillRecovery(ccChar* creator, ccChar* target, int id, int param)
                 sceVu0SubVector(s->pos1, s->pos1, s->pos0);
                 s->pos1[2] = 0.0f;
                 s->pos1[3] = 1.0f;
-                s->dist = sqrtf(sceVu0InnerProduct(s->pos1, s->pos1)) - cmnd->base->width;
+                s->dist = DistXY(s->pos1, cmnd->base);
                 if (s->dist <= range) {
                     switch (id) {
                     case 150:
@@ -1443,7 +1452,7 @@ int ccSkillRecovery(ccChar* creator, ccChar* target, int id, int param)
                     result++;
                 }
             }
-            cmnd = cmnd->cmndLink;
+            cmnd = NextPc(cmnd);
         }
     }
     else {
@@ -1471,11 +1480,7 @@ int ccSkillRecovery(ccChar* creator, ccChar* target, int id, int param)
     ccSys->spadAdrs = (unsigned int)s;
     return result;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", ccSkillRecovery__FP6ccCharP6ccCharii);
-#endif
 
-#ifdef NON_MATCHING
 int ccSkillRecovery(ccChar* creator, float* tPos, int id, int param)
 {
     struct S {
@@ -1483,14 +1488,14 @@ int ccSkillRecovery(ccChar* creator, float* tPos, int id, int param)
         sceVu0FVECTOR pos0;
         sceVu0FVECTOR pos1;
     };
-    float range;
-    int result;
-    int tType;
-    int rType;
-    int recovery;
-    ccSkillParam* skillParam;
-    ccChar* cmnd;
     S* s;
+    ccChar* cmnd;
+    ccSkillParam* skillParam;
+    int recovery;
+    int rType;
+    int tType;
+    int result;
+    float range;
 
     s = (S*)ccSpadAlloc(sizeof(S));
     result = 0;
@@ -1500,9 +1505,10 @@ int ccSkillRecovery(ccChar* creator, float* tPos, int id, int param)
     }
     skillParam = ccGetSkillParam(id);
     tType = creator->base->type;
+    rType = skillParam->type & 0x2000;
     range = skillParam->targetRange;
     if (!(range <= 0.0f)) {
-        if (skillParam->type & 0x2000) {
+        if (rType) {
             sceVu0CopyVector(s->pos0, creator->posP);
         }
         else {
@@ -1524,7 +1530,7 @@ int ccSkillRecovery(ccChar* creator, float* tPos, int id, int param)
                 sceVu0SubVector(s->pos1, s->pos1, s->pos0);
                 s->pos1[2] = 0.0f;
                 s->pos1[3] = 1.0f;
-                s->dist = sqrtf(sceVu0InnerProduct(s->pos1, s->pos1)) - cmnd->base->width;
+                s->dist = DistXY(s->pos1, cmnd->base);
                 if (s->dist <= range) {
                     switch (id) {
                     case 150:
@@ -1548,22 +1554,18 @@ int ccSkillRecovery(ccChar* creator, float* tPos, int id, int param)
                     result++;
                 }
             }
-            cmnd = cmnd->cmndLink;
+            cmnd = NextPc(cmnd);
         }
     }
     ccSys->spadAdrs = (unsigned int)s;
     return result;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", ccSkillRecovery__FP6ccCharPfii);
-#endif
 
 int ccSkillHold(ccChar* attacker, ccChar* target, int skillID)
 {
     return ccSkillHold(attacker, target, ccGetSkillParam(skillID));
 }
 
-#ifdef NON_MATCHING
 int ccSkillHold(ccChar* attacker, ccChar* target, ccSkillParam* skillParam)
 {
     struct S {
@@ -1571,18 +1573,20 @@ int ccSkillHold(ccChar* attacker, ccChar* target, ccSkillParam* skillParam)
         sceVu0FVECTOR pos0;
         sceVu0FVECTOR pos1;
     };
-    float range;
-    int result;
-    int tType;
-    ccChar* cmnd;
     S* s;
+    int rType;
+    int result;
+    ccChar* cmnd;
+    int tType;
+    float range;
 
     s = (S*)ccSpadAlloc(sizeof(S));
     result = 0;
-    tType = target->base->type;
+    rType = skillParam->type & 0x2000;
+    tType = TypeOf(target);
     range = skillParam->targetRange;
     if (!(range <= 0.0f)) {
-        if (skillParam->type & 0x2000) {
+        if (rType) {
             sceVu0CopyVector(s->pos0, attacker->posP);
         }
         else {
@@ -1604,13 +1608,13 @@ int ccSkillHold(ccChar* attacker, ccChar* target, ccSkillParam* skillParam)
                 sceVu0SubVector(s->pos1, s->pos1, s->pos0);
                 s->pos1[2] = 0.0f;
                 s->pos1[3] = 1.0f;
-                s->dist = sqrtf(sceVu0InnerProduct(s->pos1, s->pos1)) - cmnd->base->width;
+                s->dist = DistXY(s->pos1, cmnd->base);
                 if (s->dist <= range) {
                     cmnd->EntryAffect(attacker, 5, 0, 0, 0);
                     result++;
                 }
             }
-            cmnd = cmnd->cmndLink;
+            cmnd = NextPc(cmnd);
         }
     }
     else {
@@ -1620,16 +1624,12 @@ int ccSkillHold(ccChar* attacker, ccChar* target, ccSkillParam* skillParam)
     ccSys->spadAdrs = (unsigned int)s;
     return result;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", ccSkillHold__FP6ccCharP6ccCharP12ccSkillParam);
-#endif
 
 int ccSkillHold(ccChar* caster, float* tPos, int tType, int skillID)
 {
     return ccSkillHold(caster, tPos, tType, ccGetSkillParam(skillID));
 }
 
-#ifdef NON_MATCHING
 int ccSkillHold(ccChar* caster, float* tPos, int tType, ccSkillParam* skillParam)
 {
     struct S {
@@ -1638,15 +1638,17 @@ int ccSkillHold(ccChar* caster, float* tPos, int tType, ccSkillParam* skillParam
         sceVu0FVECTOR pos1;
     };
     float range;
+    int rType;
     int result;
     ccChar* cmnd;
     S* s;
 
     s = (S*)ccSpadAlloc(sizeof(S));
     result = 0;
+    rType = skillParam->type & 0x2000;
     range = skillParam->targetRange;
     if (!(range <= 0.0f)) {
-        if (skillParam->type & 0x2000) {
+        if (rType) {
             sceVu0CopyVector(s->pos0, caster->posP);
         }
         else {
@@ -1668,21 +1670,18 @@ int ccSkillHold(ccChar* caster, float* tPos, int tType, ccSkillParam* skillParam
                 sceVu0SubVector(s->pos1, s->pos1, s->pos0);
                 s->pos1[2] = 0.0f;
                 s->pos1[3] = 1.0f;
-                s->dist = sqrtf(sceVu0InnerProduct(s->pos1, s->pos1)) - cmnd->base->width;
+                s->dist = DistXY(s->pos1, cmnd->base);
                 if (s->dist <= range) {
                     cmnd->EntryAffect(caster, 5, 0, 0, 0);
                     result++;
                 }
             }
-            cmnd = cmnd->cmndLink;
+            cmnd = NextPc(cmnd);
         }
     }
     ccSys->spadAdrs = (unsigned int)s;
     return result;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", ccSkillHold__FP6ccCharPfiP12ccSkillParam);
-#endif
 
 #ifdef NON_MATCHING
 int ccSkillModifyCondition(ccChar* caster, ccChar* target, int skillID, int item, int successFlag)
@@ -1722,7 +1721,7 @@ int ccSkillModifyCondition(ccChar* caster, ccChar* target, int skillID, int item
                 sceVu0SubVector(s->pos1, s->pos1, s->pos0);
                 s->pos1[2] = 0.0f;
                 s->pos1[3] = 1.0f;
-                s->dist = sqrtf(sceVu0InnerProduct(s->pos1, s->pos1)) - cmnd->base->width;
+                s->dist = DistXY(s->pos1, cmnd->base);
                 if (s->dist <= range) {
                     if (successFlag || (item == 1 && (skillID == 156 || skillID == 162)) || ccCheckConditionSkillSuccess(cmnd, skillID)) {
                         _ccSkillModifyCondition(caster, cmnd, skillID);
@@ -1735,7 +1734,7 @@ int ccSkillModifyCondition(ccChar* caster, ccChar* target, int skillID, int item
                     }
                 }
             }
-            cmnd = cmnd->cmndLink;
+            cmnd = NextPc(cmnd);
         }
     }
     else {
@@ -1792,7 +1791,7 @@ int ccSkillModifyCondition(ccChar* caster, float* tPos, int tType, int skillID, 
                 sceVu0SubVector(s->pos1, s->pos1, s->pos0);
                 s->pos1[2] = 0.0f;
                 s->pos1[3] = 1.0f;
-                s->dist = sqrtf(sceVu0InnerProduct(s->pos1, s->pos1)) - cmnd->base->width;
+                s->dist = DistXY(s->pos1, cmnd->base);
                 if (s->dist <= range) {
                     if (successFlag || (item == 1 && (skillID == 156 || skillID == 162)) || ccCheckConditionSkillSuccess(cmnd, skillID)) {
                         _ccSkillModifyCondition(caster, cmnd, skillID);
@@ -1805,7 +1804,7 @@ int ccSkillModifyCondition(ccChar* caster, float* tPos, int tType, int skillID, 
                     }
                 }
             }
-            cmnd = cmnd->cmndLink;
+            cmnd = NextPc(cmnd);
         }
     }
     ccSys->spadAdrs = (unsigned int)s;

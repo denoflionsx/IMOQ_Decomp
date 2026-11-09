@@ -1316,7 +1316,6 @@ void ccSndStreamBGM(int)
 INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccSndStreamBGM__Fi);
 #endif
 
-#ifdef NON_MATCHING
 void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
 {
     int i;
@@ -1326,8 +1325,8 @@ void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
         if (param == 0) {
             if (sflag & 1) {
                 switch (code) {
-                case 0x3A:
                 case 0x8:
+                case 0x3A:
                     ccSnd->stageParam = 0;
                     hdSynPortVol[2] = 256;
                     ccPortVolSet(2, hdSynPortVol[2]);
@@ -1335,8 +1334,8 @@ void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
                     sqStatus[1] = 1;
                     ccSqFade(0, 0, 30, 3);
                     break;
-                case 0x1A:
                 case 0x19:
+                case 0x1A:
                     ccSqFade(0, 0, 30, 1);
                     break;
                 case 0x38:
@@ -1348,14 +1347,14 @@ void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
                 case 0x39:
                     ccSqFade(1, 0, 30, 3);
                     break;
-                case 0x77:
-                case 0x76:
-                case 0x75:
-                case 0x74:
-                case 0x73:
-                case 0x72:
-                case 0x71:
                 case 0x70:
+                case 0x71:
+                case 0x72:
+                case 0x73:
+                case 0x74:
+                case 0x75:
+                case 0x76:
+                case 0x77:
                     ccSqFade(0, 128, 30, 1);
                     break;
                 }
@@ -1371,6 +1370,8 @@ void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
                 ccSqStop(0);
                 ccSqStop(1);
                 break;
+            case 0x9:
+                break;
             case 0xC:
                 ccSqPlay(1);
                 break;
@@ -1383,8 +1384,8 @@ void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
                     }
                 }
                 break;
-            case 0x1A:
             case 0x19:
+            case 0x1A:
                 ccSqPlayVol(0, 0);
                 ccSqFade(0, 256, 30, 1);
                 break;
@@ -1394,23 +1395,20 @@ void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
                     ccSqPlay(2);
                 }
                 break;
-            case 0x77:
-            case 0x76:
-            case 0x75:
-            case 0x74:
-            case 0x73:
-            case 0x72:
-            case 0x71:
             case 0x70:
+            case 0x71:
+            case 0x72:
+            case 0x73:
+            case 0x74:
+            case 0x75:
+            case 0x76:
+            case 0x77:
                 ccSqFade(0, 256, 30, 1);
                 break;
             }
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccSndStreamCtrl__FiP10STREAMDATAi);
-#endif
 
 #ifdef NON_MATCHING
 void ccSndEvRequest(int cmd, int param1, int param2, int param3)
