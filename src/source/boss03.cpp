@@ -314,23 +314,20 @@ static inline void NotifyLeafExit(ccBoss03* m)
     }
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", boss03EpitaphActTbl);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", Boss03AnmTbl);
+static int boss03EpitaphActTbl[30] = {
+    3, 2, 30, 10, 3, 2, 30, 4, 2, 30, 1, 2, 30, 3, 2, 30, 9, 3, 250, 6, 1500, 2, 30, 4, 2, 30, 1, 2, 30, -1,
+};
+static char* Boss03AnmTbl[32] = {
+    "ANM_ex31nut0", 0, 0, 0, "ANM_ex31atc3", 0, 0, 0, 0, 0, 0, 0, "ANM_ex3xnut0", "ANM_ex3xatc0", "ANM_ex3xdea0", 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, "ANM_ex31atc2", "ANM_ex31grow", 0, 0, 0, 0, 0,
+};
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit1538_5EBBA0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit2301_5EBBB0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", Boss03SlaveAnmTbl);
 
 static void ccThBoss03Delete(void* bs)
 {
     delete (ccBoss03*)bs;
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit1048_6AAF38);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit1049_6AAF48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit1050_6AAF58);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit1051_6AAF68);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit1052_6AAF78);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit1053_6AAF88);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit1054_6AAF98);
 void ccThBoss03(ccTscb* tscb)
 {
     ccBoss03* bs;
@@ -412,7 +409,9 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkLaser__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkRise__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkFall__8ccBoss03Fv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit2059_6AB070);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit2545);
+static char* Boss03SlaveAnmTbl[24] = {
+    "ANM_ex31atc0", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "ANM_ex31atc0", 0, 0, 0, 0,
+};
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", __ct__12ccBoss03LeafFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", __dt__12ccBoss03LeafFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Move__12ccBoss03LeafFv);
