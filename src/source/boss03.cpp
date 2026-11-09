@@ -1,4 +1,5 @@
 #define CCCHAR_BOSS_PARAM
+#define CCCHAR_ENEMY_PARAM
 #define CCEFF_DEFAULT_CTOR
 #define CCOBJ_DRAW
 #define CCOBJ_CHUNK_CTOR
@@ -578,9 +579,57 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", SetupLeafObjPtr__8ccBoss03Fv)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", _GetLeafIndex__8ccBoss03FP16ccSubstSearchTbl);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnFireEnd__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", PreDrawAnm__8ccBoss03Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnExitLeaf__8ccBoss03Fv);
+void ccBoss03::OnExitLeaf()
+{
+    int i;
+    ccBoss03Leaf* leaf = (ccBoss03Leaf*)slaveCtrl[0];
+    int act = CheckActNum();
+
+    if (act == 27 || act == 28) {
+        return;
+    }
+    for (i = 0; i < 12; i++) {
+        if (!leaf->m_bDrop || !leaf->CheckExit()) {
+            return;
+        }
+        leaf++;
+    }
+    leaf = (ccBoss03Leaf*)slaveCtrl[0];
+    for (i = 0; i < 12; i++) {
+        leaf->m_bDrop = 0;
+        leaf++;
+    }
+    ChangeAction(26, 3, 4);
+    m_bNoLeaf = 0;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkNeutral__8ccBoss03Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkEpitaph__8ccBoss03Fv);
+void ccBoss03::OnThinkEpitaph()
+{
+    actCount++;
+    moveSpd = 0.0f;
+    ZERO_VECTOR(moveVector);
+    ccSetDirc(&dirc[2], targetDirc, 0x100);
+    if (m_stopTime > 0) {
+        if (m_stopCounter++ <= m_stopTime) {
+            return;
+        }
+        m_stopTime = 0;
+    }
+    else if (m_stopTime == -1) {
+        return;
+    }
+    else if (m_stopTime == -2) {
+        if (skillID) {
+            return;
+        }
+        m_stopTime = 0;
+    }
+    targetChar = SelectTarget(0, 999999.0f);
+    if (ccCheckTarget(targetChar)) {
+        CalcTargetInfo();
+        ChangeNextPattern();
+    }
+}
 void ccBoss03::OnThinkDataDrain()
 {
     ccBoss03Leaf* leaf;
@@ -765,7 +814,33 @@ void ccBoss03Leaf::Move()
         }
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Main__12ccBoss03LeafFv);
+void ccBoss03Leaf::Main()
+{
+    if (!exit) {
+        CalcReal(0);
+        CalcTargetInfo();
+        if (stop) {
+            stopCount++;
+            if (stopCount > 60) {
+                stopCount = 0;
+                stop = 0;
+            }
+            moveSpd = 0.0f;
+        }
+        else {
+            stopCount = 0;
+        }
+        Think();
+        Action();
+        Move();
+        if (drawSW) {
+            PreDrawAnm();
+            Draw();
+            DrawAfterImages();
+        }
+        Slave();
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", PreDrawAnm__12ccBoss03LeafFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Affect__12ccBoss03LeafFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Think__12ccBoss03LeafFv);
