@@ -1202,7 +1202,47 @@ int ccBossKyvia04::KyviaScene()
     }
     return 0;
 }
+#ifdef NON_MATCHING
+// Each time HP drops past another SwitchHp step, starts a smoke generator near the body.
+// Retail materializes the HP compare in $v0 instead of $at.
+int ccBossKyvia04::CheckDmgSmokeEff()
+{
+    int dmyProccess;
+    sceVu0FMATRIX mat;
+    sceVu0FVECTOR DmgOffset;
+    sceVu0FVECTOR dmy;
+
+    dmyProccess = HpProccess + 1;
+    if (DiscLV != DiscMaxLV) {
+        return -1;
+    }
+    if (SlaveCore->HP <= MaxHP - SwitchHp * dmyProccess) {
+        if (DmgGp[HpProccess]) {
+            return -1;
+        }
+    }
+    else {
+        return -1;
+    }
+    ClearVector(DmgOffset);
+    ClearVector(dmy);
+    sceVu0UnitMatrix(mat);
+    dmy[1] = -1100.0f;
+    DmgOffset[1] = -fabs(ccRandF(300.0f));
+    sceVu0RotMatrixZ(mat, mat, fabs(ccRandF(3.1415927f)));
+    sceVu0ApplyMatrix(DmgOffset, mat, DmgOffset);
+    DmgOffset[2] += 1200.0f;
+    sceVu0AddVector(DmgOffset, DmgOffset, pos);
+    sceVu0AddVector(DmgOffset, DmgOffset, dmy);
+    DmgGp[HpProccess] = new ccParticleGenerator(KyviaDmgGenerator, &KyviaDmgGeneratorForceField[4], &KyviaDmgGeneratorForceField[1], 0, 0);
+    sceVu0CopyVector(DmgGp[HpProccess]->pos, DmgOffset);
+    startParticleGenerator(DmgGp[HpProccess]);
+    HpProccess++;
+    return HpProccess;
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", CheckDmgSmokeEff__13ccBossKyvia04Fv);
+#endif
 // Picks a random target; falls back to the first living party member.
 ccChar* ccBossKyvia04::KyviaRndTarget()
 {
