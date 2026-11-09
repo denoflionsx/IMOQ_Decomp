@@ -349,7 +349,8 @@ segments:
   - [0x206be0, .data, source/mcard]
   - [0x206d80, .data, source/mother]
   - [0x206f20, .data, source/dtmenu]
-  - [0x207010, data, source/sdmng]
+  - [0x207010, data, source/sdmng.tables]
+  - [0x207180, .data, source/sdmng]
   - [0x2071e0, data, source/sndlib]
   - [0x2073d0, .data, source/sndSYS]
   - {start: 0x207410, type: data, name: source/snddtbl, linker_entry: false}

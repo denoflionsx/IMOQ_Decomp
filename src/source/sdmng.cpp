@@ -2325,7 +2325,6 @@ int ccSaveData::GetPlItemNum(int ca, int iid)
     return ret;
 }
 
-#ifdef NON_MATCHING
 void ccSaveData::AddFriendship(int sid, int num)
 {
     int lim[5] = { 1000, 250, 500, 750, 1000 };
@@ -2339,9 +2338,6 @@ void ccSaveData::AddFriendship(int sid, int num)
         d->friendship = lim[volumeNum];
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sdmng", AddFriendship__10ccSaveDataFii);
-#endif
 
 void ccSaveData::DelSpcTradeList(int pid, int n)
 {
@@ -2549,7 +2545,6 @@ void ccSaveData::AddTradeCount(int charType, int id)
     }
 }
 
-#ifdef NON_MATCHING
 void ccSaveData::AddLvErosion(int n, float f)
 {
     int erosionTbl[16] = { 7, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 20 };
@@ -2559,14 +2554,11 @@ void ccSaveData::AddLvErosion(int n, float f)
     else if (n > 10) {
         n = 10;
     }
-    erosion += (short)(f * erosionTbl[n + 5]);
+    erosion += static_cast<short>(static_cast<int>(f * erosionTbl[static_cast<int>(n + 5)]));
     if (erosion > 100) {
         erosion = 100;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sdmng", AddLvErosion__10ccSaveDataFif);
-#endif
 
 void ccSaveData::SetTimeIdolRank(int r, char* n, char* t)
 {

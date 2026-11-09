@@ -2793,19 +2793,17 @@ retains its native member symbol pending a shared AI interface declaration.
 
 ### Saved games, inventory, and town trades
 
-`source/sdmng.cpp` reconstructs all 78 native bodies. Its partial integration
-links 64 functions and retains 14 typed drafts. Of the linked functions, 53
-compare exactly in the compiler-only object; the other 11 differ only in symbol
-names for relocated bindings. The linked ELF establishes each named table and
-callee at the address represented by the reference object's numeric alias.
-The memory-card manager and save-menu callers agree on the slot information,
-request states, and save-data layouts.
+`source/sdmng.cpp` links 76 of its 78 native functions. `MainProccess` and
+`NextProccess` remain guarded drafts. Compiler-only comparisons and the linked
+ELF verify the reconstructed bodies, named tables, and callees. The memory-card
+manager and save-menu callers agree on the slot information, request states,
+and save-data layouts.
 
-The object owns its rodata, including 53 message-string fallbacks. The request
+The object owns its rodata, including 53 message-string fallbacks, and the
+local-array initializers for `AddFriendship` and `AddLvErosion`. The request
 thread name and reconstructed switches retain their native ordering. Message
-pointers, message-table initialization, inventory-category tables, local-array
-initializers, and name-buffer BSS remain assembly-owned. `AddFriendship` has an
-exact draft but stays guarded until its local initializer's data ownership moves.
+pointers, message-table initialization, inventory-category tables, and name-buffer
+BSS remain assembly-owned.
 
 `MainProccess` copies loaded data through typed `ccSaveData` assignments; their
 field and array expansion accounts for most of its native instruction count.
