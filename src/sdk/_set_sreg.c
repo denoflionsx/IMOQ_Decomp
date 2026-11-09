@@ -1,0 +1,350 @@
+#include "eekernel.h"
+#include "sifrpc.h"
+#include "eetypes.h"
+
+typedef struct {
+    /* 0x00 bit 0 */ unsigned int psize : 8;
+    /* 0x00 bit 8 */ unsigned int dsize : 24;
+    /* 0x04 */ unsigned int dest;
+    /* 0x08 */ int cid;
+    /* 0x0C */ unsigned int opt;
+} SifCmdHeader; /* size 0x10 */
+
+typedef struct {
+    /* 0x00 */ SifCmdHeader header;
+    /* 0x10 */ int index;
+    /* 0x14 */ unsigned int value;
+} SifCmdSRegData; /* size 0x18 */
+
+typedef struct {
+    /* 0x00 */ SifCmdHeader header;
+    /* 0x10 */ void* newaddr;
+} SifCmdChangeAddrData; /* size 0x14 */
+
+typedef void (*SifCmdHandler)(void* packet, void* data);
+
+typedef struct {
+    /* 0x00 */ SifCmdHandler func;
+    /* 0x04 */ void* data;
+} SifCmdHandlerData; /* size 0x8 */
+
+typedef struct {
+    /* 0x00 */ SifCmdHeader* pktbuf;
+    /* 0x04 */ void* cbuf;
+    /* 0x08 */ void* iopbuf;
+    /* 0x0C */ SifCmdHandlerData* sys_cmd_handlers;
+    /* 0x10 */ int nr_sys_handlers;
+    /* 0x14 */ SifCmdHandlerData* usr_cmd_handlers;
+    /* 0x18 */ int nr_usr_handlers;
+    /* 0x1C */ unsigned int* sregs;
+} SifCmdData; /* size 0x20 */
+
+#define UNCACHED(ptr) ((void*)((unsigned int)(ptr) | 0x20000000))
+#define DMAC_STAT (*(volatile unsigned int*)0x1000E010)
+#define DMAC_SIF0_CHCR (*(volatile unsigned int*)0x1000C000)
+#define CACHE_SYNC() __asm__ volatile("sync" : : : "memory")
+#define CACHE_WRITEBACK(ptr, offset) __asm__ volatile("cache 0x18," #offset "(%0)" : : "r"(ptr) : "memory")
+
+static int _cmd_init_check __attribute__((section(".data"))) = 0;
+static unsigned char _pckt_buffer[128] __attribute__((section(".bss")));
+static unsigned char _send_buffer[64] __attribute__((section(".bss")));
+static SifCmdChangeAddrData _csdata __attribute__((section(".bss")));
+static int sif0_handleid __attribute__((section(".bss")));
+static SifCmdData _data_table __attribute__((section(".bss")));
+static SifCmdHandlerData _sys_buffer[32] __attribute__((section(".bss"), aligned(64)));
+static unsigned int soft_reg[32] __attribute__((section(".bss")));
+
+static void _set_sreg(SifCmdSRegData* packet, SifCmdData* cmd);
+static void _change_addr(SifCmdChangeAddrData* packet, SifCmdData* cmd);
+unsigned int sceSifGetSreg(int index);
+unsigned int sceSifSetSreg(int index, unsigned int value);
+SifCmdData* sceSifGetDataTable(void);
+void sceSifInitCmd(void);
+void sceSifExitCmd(void);
+SifCmdHandlerData* sceSifSetCmdBuffer(SifCmdHandlerData* buffer, int count);
+SifCmdHandlerData* sceSifSetSysCmdBuffer(SifCmdHandlerData* buffer, int count);
+void sceSifAddCmdHandler(int cid, SifCmdHandler handler, void* data);
+void sceSifRemoveCmdHandler(int cid);
+static unsigned int _sceSifSendCmd(int cid, int mode, void* packet, int packet_size, void* src, void* dest, int size);
+unsigned int sceSifSendCmd(int cid, void* packet, int packet_size, void* src, void* dest, int size);
+unsigned int isceSifSendCmd(int cid, void* packet, int packet_size, void* src, void* dest, int size);
+static int _sceSifCmdIntrHdlr(int channel);
+void sceSifWriteBackDCache(void* ptr, int size);
+void sceSifSetDChain(void);
+void isceSifSetDChain(void);
+unsigned int isceSifSetDma(sceSifDmaData* sdd, int count);
+unsigned int sceSifGetReg(unsigned int reg);
+int sceSifSetReg(unsigned int reg, unsigned int value);
+
+static void _set_sreg(SifCmdSRegData* packet, SifCmdData* cmd)
+{
+    cmd->sregs[packet->index] = packet->value;
+}
+
+static void _change_addr(SifCmdChangeAddrData* packet, SifCmdData* cmd)
+{
+    cmd->iopbuf = packet->newaddr;
+}
+
+unsigned int sceSifGetSreg(int index)
+{
+    return soft_reg[index];
+}
+
+unsigned int sceSifSetSreg(int index, unsigned int value)
+{
+    return soft_reg[index] = value;
+}
+
+SifCmdData* sceSifGetDataTable(void)
+{
+    return &_data_table;
+}
+
+void sceSifInitCmd(void)
+{
+    int i;
+
+    DIntr();
+    if (_cmd_init_check) {
+        EIntr();
+        return;
+    }
+    _cmd_init_check = 1;
+    _data_table.pktbuf = UNCACHED(_pckt_buffer);
+    _data_table.cbuf = UNCACHED(_send_buffer);
+    _data_table.iopbuf = 0;
+    _data_table.sys_cmd_handlers = _sys_buffer;
+    _data_table.nr_sys_handlers = 32;
+    _data_table.usr_cmd_handlers = 0;
+    _data_table.nr_usr_handlers = 0;
+    _data_table.sregs = soft_reg;
+    for (i = 0; i < 32; i++) {
+        _sys_buffer[i].func = 0;
+        _sys_buffer[i].data = 0;
+    }
+    for (i = 0; i < 32; i++) {
+        soft_reg[i] = 0;
+    }
+    _sys_buffer[0].func = (SifCmdHandler)_change_addr;
+    _sys_buffer[0].data = &_data_table;
+    _sys_buffer[1].func = (SifCmdHandler)_set_sreg;
+    _sys_buffer[1].data = &_data_table;
+    EIntr();
+    FlushCache(0);
+    if (DMAC_STAT & 0x20) {
+        DMAC_STAT = 0x20;
+    }
+    if (!(DMAC_SIF0_CHCR & 0x100)) {
+        sceSifSetDChain();
+    }
+    sif0_handleid = AddDmacHandler(5, _sceSifCmdIntrHdlr, 0);
+    EnableDmac(5);
+    _data_table.iopbuf = (void*)sceSifGetReg(0x80000000);
+    if (_data_table.iopbuf) {
+        _csdata.newaddr = _pckt_buffer;
+        sceSifSendCmd(0x80000000, &_csdata, sizeof(_csdata), 0, 0, 0);
+        return;
+    }
+    while (!(sceSifGetReg(4) & 0x20000)) {
+    }
+    _data_table.iopbuf = (void*)sceSifGetReg(2);
+    sceSifSetReg(0x80000000, (unsigned int)_data_table.iopbuf);
+    sceSifSetReg(0x80000001, (unsigned int)&_data_table);
+    _csdata.newaddr = _pckt_buffer;
+    _csdata.header.opt = 0;
+    sceSifSendCmd(0x80000002, &_csdata, sizeof(_csdata), 0, 0, 0);
+}
+
+void sceSifExitCmd(void)
+{
+    DisableDmac(5);
+    RemoveDmacHandler(5, sif0_handleid);
+    _cmd_init_check = 0;
+}
+
+SifCmdHandlerData* sceSifSetCmdBuffer(SifCmdHandlerData* buffer, int count)
+{
+    SifCmdHandlerData* old = _data_table.usr_cmd_handlers;
+
+    _data_table.usr_cmd_handlers = buffer;
+    _data_table.nr_usr_handlers = count;
+    return old;
+}
+
+SifCmdHandlerData* sceSifSetSysCmdBuffer(SifCmdHandlerData* buffer, int count)
+{
+    SifCmdHandlerData* old = _data_table.sys_cmd_handlers;
+
+    _data_table.sys_cmd_handlers = buffer;
+    _data_table.nr_sys_handlers = count;
+    return old;
+}
+
+// EE table offsets discard the system-command bit when eight-byte entries are indexed.
+void sceSifAddCmdHandler(int cid, SifCmdHandler handler, void* data)
+{
+    if (cid < 0) {
+        _data_table.sys_cmd_handlers[cid].func = handler;
+        _data_table.sys_cmd_handlers[cid].data = data;
+    }
+    else {
+        _data_table.usr_cmd_handlers[cid].func = handler;
+        _data_table.usr_cmd_handlers[cid].data = data;
+    }
+}
+
+void sceSifRemoveCmdHandler(int cid)
+{
+    if (cid < 0) {
+        _data_table.sys_cmd_handlers[cid].func = 0;
+    }
+    else {
+        _data_table.usr_cmd_handlers[cid].func = 0;
+    }
+}
+
+static unsigned int _sceSifSendCmd(int cid, int mode, void* packet, int packet_size, void* src, void* dest, int size)
+{
+    // The caller owns opt; data DMA precedes the command-header DMA.
+    sceSifDmaData dmat[2];
+    SifCmdHeader* header = packet;
+    int count;
+
+    if ((unsigned int)(packet_size - 16) > 96) {
+        return 0;
+    }
+    count = 0;
+    if (size > 0) {
+        dmat[0].data = (unsigned int)src;
+        dmat[0].addr = (unsigned int)dest;
+        dmat[0].size = size;
+        dmat[0].mode = 0;
+        header->dsize = size;
+        header->dest = (unsigned int)dest;
+        count = 1;
+        if (mode & 4) {
+            sceSifWriteBackDCache(src, size);
+        }
+    }
+    else {
+        header->dsize = 0;
+        header->dest = 0;
+    }
+    dmat[count].data = (unsigned int)packet;
+    dmat[count].addr = (unsigned int)_data_table.iopbuf;
+    dmat[count].size = packet_size;
+    header->cid = cid;
+    header->psize = packet_size;
+    dmat[count].mode = 0x44;
+    count++;
+    sceSifWriteBackDCache(packet, packet_size);
+    if (mode & 1) {
+        return isceSifSetDma(dmat, count);
+    }
+    return sceSifSetDma(dmat, count);
+}
+
+unsigned int sceSifSendCmd(int cid, void* packet, int packet_size, void* src, void* dest, int size)
+{
+    return _sceSifSendCmd(cid, 0, packet, packet_size, src, dest, size);
+}
+
+unsigned int isceSifSendCmd(int cid, void* packet, int packet_size, void* src, void* dest, int size)
+{
+    return _sceSifSendCmd(cid, 1, packet, packet_size, src, dest, size);
+}
+
+static int _sceSifCmdIntrHdlr(int channel)
+{
+    u_long128 packet[7];
+    SifCmdData* cmd = &_data_table;
+    volatile SifCmdHeader* header;
+    u_long128* src;
+    SifCmdHandler func;
+    int n;
+    int i;
+
+    EIntr();
+    header = cmd->pktbuf;
+    n = header->psize;
+    if (n == 0) {
+        return 0;
+    }
+    n = (n + 15) / 16;
+    // Release the receive slot before copying; handlers see the cleared size byte.
+    header->psize = 0;
+    src = (u_long128*)header;
+    for (i = 0; i < n; i++) {
+        packet[i] = *src++;
+    }
+    isceSifSetDChain();
+    header = (volatile SifCmdHeader*)packet;
+    if (header->cid < 0) {
+        n = header->cid & 0x7FFFFFFF;
+        if (n < cmd->nr_sys_handlers) {
+            func = cmd->sys_cmd_handlers[n].func;
+            if (func) {
+                func(packet, cmd->sys_cmd_handlers[n].data);
+            }
+        }
+    }
+    else {
+        n = header->cid;
+        if (n < cmd->nr_usr_handlers) {
+            func = cmd->usr_cmd_handlers[n].func;
+            if (func) {
+                func(packet, cmd->usr_cmd_handlers[n].data);
+            }
+        }
+    }
+    __asm__ volatile("sync\n\tei" : : : "memory");
+    return 0;
+}
+
+void sceSifWriteBackDCache(void* ptr, int size)
+{
+    unsigned int start;
+    unsigned int end;
+    unsigned int lines;
+    int remainder;
+    int blocks;
+
+    if (size <= 0) {
+        return;
+    }
+    // CACHE 0x18 writes back a 64-byte line; sync orders each operation.
+    start = (unsigned int)ptr & ~63U;
+    end = ((unsigned int)ptr + size - 1) & ~63U;
+    lines = ((end - start) >> 6) + 1;
+    remainder = lines & 7;
+    blocks = lines >> 3;
+    while (remainder > 0) {
+        CACHE_SYNC();
+        CACHE_WRITEBACK(start, 0);
+        CACHE_SYNC();
+        remainder--;
+        start += 64;
+    }
+    while (blocks > 0) {
+        blocks--;
+        CACHE_SYNC();
+        CACHE_WRITEBACK(start, 0);
+        CACHE_SYNC();
+        CACHE_WRITEBACK(start, 64);
+        CACHE_SYNC();
+        CACHE_WRITEBACK(start, 128);
+        CACHE_SYNC();
+        CACHE_WRITEBACK(start, 192);
+        CACHE_SYNC();
+        CACHE_WRITEBACK(start, 256);
+        CACHE_SYNC();
+        CACHE_WRITEBACK(start, 320);
+        CACHE_SYNC();
+        CACHE_WRITEBACK(start, 384);
+        CACHE_SYNC();
+        CACHE_WRITEBACK(start, 448);
+        CACHE_SYNC();
+        start += 512;
+    }
+}

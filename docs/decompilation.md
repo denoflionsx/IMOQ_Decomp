@@ -1594,3 +1594,40 @@ private scope and 16-byte alignment. Their 48 bytes match retail. The
 reset uses volatile VIF0 registers, the COP2 reset primitive, and aligned
 FIFO writes. Both tables remain relocatable in the draft. Text and data
 still link from assembly, with no linked source credit.
+
+
+`sdk/_set_sreg.c` is an unlinked draft of all sixteen SIF command functions
+from typed m2c. Existing DMA and kernel interfaces provide the surrounding
+context; the
+[SDK reconstruction](https://github.com/denzi-gh/crashwoc-decomp-ps2/blob/main/src/sdk/sce/sifcmd.c)
+corroborates the packet, handler, and control-record layouts. The 16-byte
+header retains its 8-bit command size and 24-bit data size. Data DMA
+precedes command DMA; command sizes are limited to 16 through 112 bytes,
+optional data writeback follows the mode flag, and the caller's option
+word remains intact. Callback registration keeps EE's wrapped eight-byte
+indexing of system command IDs. Dispatch clears that system bit explicitly
+and checks table limits before invoking a nonnull handler.
+
+The receive header is volatile because DMA publishes it through an
+uncached alias. The interrupt handler clears the receive-size byte before
+copying complete quadwords to its 112-byte local packet, restarts the DMA
+chain before dispatch, and retains the final sync/EI sequence. The cleared
+size byte is also present in the callback's packet. Initialization retains
+its interrupt-enable behavior, both IOP handshake paths, and relocatable
+callback/data bindings.
+
+EE GCC 2.9 reproduces ten functions exactly. Handler registration/removal
+and the packet builder differ only in names for control-record interior
+references. Initialization still differs in store scheduling; interrupt
+dispatch has one register-allocation difference. Cache writeback is
+reconstructed as C line/group loops around the actual cache and sync
+primitives, preserving leading partial groups and eight-line batches. Its
+registers and loop scheduling differ from the handwritten kernel, whose
+unreachable trailing return remains in retail assembly.
+
+Private BSS types cover the complete 640-byte region: receive/send
+buffers, address-change packet, handler ID, 32-byte control record,
+64-byte-aligned system handler table, and soft registers. The initialized
+check word remains private data. All file-local pointers derive from
+linked symbols. Text and data remain assembly, and the draft earns no
+linked source credit.
