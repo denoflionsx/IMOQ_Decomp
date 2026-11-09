@@ -47,9 +47,21 @@ static inline void SetForbid(short f, ccMenuCtrl* m)
 }
 
 // Inferred inline API; the name is ours.
-static inline void StopMotion(ccBoss* boss, float rate)
+static inline void StopBoss(ccBoss* boss)
 {
-    boss->SpdDown(0.0f, rate);
+    boss->SpdDown(0.0f, 5.0f);
+}
+
+// Inferred inline API; the name is ours.
+static inline float XrotOf(ccBossCam* cam)
+{
+    return cam->Xrot;
+}
+
+// Inferred inline API; the name is ours.
+static inline void SetCursolOff(short f, ccMenuCtrl* m)
+{
+    m->cursolOff = f;
 }
 
 inline void SetSyncPos(ccParticleGenerator* gp, float* p)
@@ -555,9 +567,6 @@ ccBossKyvia04::~ccBossKyvia04()
     delete anmw;
     delete[] (kyviaCore*)slaveCtrl[0];
 }
-#ifdef NON_MATCHING
-// Retail loads the SpdDown 5.0f before 0.0f in actions 2 and 4, and 1.0f before 100.0f in the
-// death camera check.
 void ccBossKyvia04::Action()
 {
     int Note;
@@ -649,14 +658,14 @@ void ccBossKyvia04::Action()
                 SlaveCore->kDmgFlg = 0;
             }
         }
-        SpdDown(0.0f, 5.0f);
+        StopBoss(this);
         break;
     case 3:
         HandAtk();
         break;
     case 4:
         LightAtk();
-        SpdDown(0.0f, 5.0f);
+        StopBoss(this);
         break;
     case 5:
         MegidFlame();
@@ -686,7 +695,7 @@ void ccBossKyvia04::Action()
         case 0:
             LockPlayer(0);
             ccMenu->dummyTarget = this;
-            ccMenu->cursolOff = 1;
+            SetCursolOff(1, ccMenu);
             HP = SlaveCore->HP;
             DeadGp = 0;
             actProccess++;
@@ -726,9 +735,10 @@ void ccBossKyvia04::Action()
                 DedDmgVec[0] += 1.0f;
                 DedDmgVec[1] -= 0.5f;
             }
-            if (1.0f < 100.0f * bossCam->Xrot) {
-                dmyX = bossCam->Xrot / 20.0f;
-                bossCam->Xrot -= dmyX;
+            if (1.0f < 100.0f * XrotOf(bossCam)) {
+                dmyX = XrotOf(bossCam) / 20.0f;
+                dmyX = XrotOf(bossCam) - dmyX;
+                bossCam->Xrot = dmyX;
             }
             DeadKyviaVoice();
             DeadKyviaCam();
@@ -757,7 +767,7 @@ void ccBossKyvia04::Action()
             OnExit();
             UnlockPlayer();
             ccMenu->dummyTarget = 0;
-            ccMenu->cursolOff = 0;
+            SetCursolOff(0, ccMenu);
             break;
         }
         break;
@@ -766,9 +776,6 @@ void ccBossKyvia04::Action()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", Action__13ccBossKyvia04Fv);
-#endif
 // Death cry: SE 0xBF/0xC0 at timed frames with varying notes.
 void ccBossKyvia04::DeadKyviaVoice()
 {
