@@ -2089,11 +2089,64 @@ unsigned int ccModelDmaST_GetUseSize(unsigned int vertexNum)
     return size;
 }
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccModelDmaTag_SetTag__FP10_sceDmaTagUiUs);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccModelDmaTag_SetVertex__FP10_sceDmaTagUiUsP16ccModelDmaVertex);
+// Fills each 48-vertex block's REF tag that unpacks positions as V3-16.
+void ccModelDmaTag_SetVertex(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaVertex* vertexData)
+{
+    int sk2;
+    int num;
+    int i;
+
+    sk2 = ((type & 1) ? 1 : 2) + ((type & 1) ? 0 : 1) + ((type & 0x400) ? 0 : 1) + 1;
+    dp++;
+    i = 0;
+    if ((int)vertexNum > 0) {
+        do {
+            num = ((int)vertexNum < 48) ? vertexNum : 48;
+            *(u_long128*)&dp[3] = 0;
+            dp[3].id = 0x30;
+            dp[3].qwc = (num * sizeof(ccModelDmaVertex) + 15) >> 4;
+            dp[3].next = (_sceDmaTag*)&vertexData[i * 48];
+            dp[3].p[0] = 0x05000000;
+            dp[3].p[1] = 0x69008009 | (num << 16);
+            vertexNum -= 48;
+            dp += 4;
+            dp += sk2;
+            i++;
+        } while ((int)vertexNum > 0);
+    }
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccModelDmaTag_SetNormal__FP10_sceDmaTagUiUsP16ccModelDmaNormal);
 INCLUDE_RODATA("asm/main/nonmatchings/system/libcc3d", defaultDmaColorData$5149);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccModelDmaTag_SetColor__FP10_sceDmaTagUiUsP15ccModelDmaColor);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccModelDmaTag_SetST__FP10_sceDmaTagUiUsP12ccModelDmaST);
+// Fills each 48-vertex block's REF tag that unpacks texture coordinates as V2-16.
+void ccModelDmaTag_SetST(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaST* stData)
+{
+    int sk1;
+    int num;
+    int i;
+
+    if (type & 0x400) {
+        return;
+    }
+    sk1 = ((type & 1) ? 1 : 2) + 4 + ((type & 1) ? 0 : 1);
+    dp++;
+    i = 0;
+    if ((int)vertexNum > 0) {
+        do {
+            num = ((int)vertexNum < 48) ? vertexNum : 48;
+            dp += sk1;
+            *(u_long128*)dp = 0;
+            dp->id = 0x30;
+            dp->qwc = (num * sizeof(ccModelDmaST) + 15) >> 4;
+            dp->next = (_sceDmaTag*)&stData[i * 48];
+            dp->p[0] = 0x05000001;
+            dp->p[1] = 0x6500C00B | (num << 16);
+            vertexNum -= 48;
+            dp += 2;
+            i++;
+        } while ((int)vertexNum > 0);
+    }
+}
 void ccModelDmaData_SetDmaTag(ccMmat* mmat, unsigned short type)
 {
     ccModelDmaTag_SetTag(mmat->dmaTagData, mmat->vertexNum, type);
