@@ -3,6 +3,8 @@
 #define CCCOORD_TRANSPARENCY
 #define LIBCC3D_IMPL
 
+// Retail emits the headers' inline members out of line without scheduling.
+#pragma schedule off
 #include "include_asm.h"
 #include "libvu0.h"
 #include "system/syshelper.h"
@@ -10,15 +12,30 @@
 #include "system/libcc3d_blt.h"
 #include "system/libcc3d_tex.h"
 #include "system/libcc3d_eff.h"
-// Retail emits ccBltData's inline members unscheduled.
-#pragma schedule off
 #include "system/sysblt.h"
-#pragma schedule on
 #include "system/sysmem.h"
 #include "system/sysview.h"
 #include "system/system.h"
+#pragma schedule on
 
 extern "C" void sceVu0CameraMatrix(sceVu0FMATRIX m, sceVu0FVECTOR p, sceVu0FVECTOR zd, sceVu0FVECTOR yd);
+
+class ccModelHitChunk : public ccChunkBasis {
+public:
+    /* 0x08 */ ccModelHitChunk* next;
+    /* 0x0C */ int unk0C;
+    /* 0x10 */ void* data;
+};
+
+class ccModelHit {
+public:
+    /* 0x00 */ char unk00[0xC];
+    /* 0x0C */ void* data;
+    /* 0x10 */ char unk10[0x90];
+
+    ccModelHit();
+    ~ccModelHit();
+}; /* size 0xa0 */
 
 class ccMmatChunk : public ccChunkBasis {
 public:
@@ -38,7 +55,24 @@ public:
     /* 0x3C */ unsigned short matrixNum;
     /* 0x40 */ void* csBoneData;
     /* 0x44 */ unsigned int csBoneSize;
-}; /* size 0x48 */
+} __attribute__((aligned(16))); /* size 0x50 */
+
+class ccModelChunk : public ccChunkBasis {
+public:
+    /* 0x08 */ ccModelChunk* next;
+    /* 0x0C */ ccChunkIndex* hitIndex;
+    /* 0x10 */ ccBbox bbox;
+    /* 0x40 */ float vertexScale;
+    /* 0x44 */ ccChunkIndex** objIndexTbl;
+    /* 0x48 */ signed int objIndexNum;
+    /* 0x4C */ unsigned char blendType;
+    /* 0x4E */ signed short zoffs;
+    /* 0x50 */ unsigned short type;
+    /* 0x52 */ unsigned short mmatNum;
+    /* 0x60 */ class ccMmatChunk mmat[1];
+};
+
+extern unsigned long alphaBlendTbl[];
 
 class ccCamChunk : public ccChunkBasis {
 public:
@@ -930,9 +964,8 @@ void ccMmat::Copy(const ccMmat& orig)
     dupFlag = 0;
 }
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Duplicate__6ccMmatFUiUs);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Init__7ccModelFP12ccModelChunkPP7ccCoordUi);
 // Frees the buffers this copy owns; dupFlag marks each duplicated one.
-ccMmat::~ccMmat()
+inline ccMmat::~ccMmat()
 {
     if ((dupFlag & 0xF) && csBoneData) {
         ccFree(csBoneData);
@@ -956,15 +989,187 @@ ccMmat::~ccMmat()
         delete material;
     }
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", __ct__6ccMmatFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", __dt__7ccModelFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Copy__7ccModelFRC7ccModel);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Duplicate__7ccModelFUi);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ChangeClut__7ccModelFP11ccClutChunkP11ccClutChunk);
+
+void ccModel::Init(ccModelChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum)
+{
+    int i;
+    int blendType;
+
+    index = chunk->index;
+    vertexScale = chunk->vertexScale;
+    objTbl = boneObjTbl;
+    objNum = boneObjNum;
+    type = chunk->type;
+    mmatNum = chunk->mmatNum;
+    mmat = new ccMmat[chunk->mmatNum];
+    zoffs = chunk->zoffs;
+    useMatNum = 0;
+    useMatTbl = 0;
+    dupFlag = 0;
+    boneFlag = 0;
+    flag = 0;
+    test = 0x50000;
+    blendType = chunk->blendType;
+    *(unsigned long*)&alpha = alphaBlendTbl[blendType];
+    if (!blendType) {
+        SetRenderState(S_ZWRITEENABLE, 1);
+        flag &= ~0x20;
+    }
+    else {
+        SetRenderState(S_ZWRITEENABLE, 0);
+        flag |= 0x20;
+    }
+    if (type & 6) {
+        bbox = 0;
+    }
+    else {
+        bbox = &chunk->bbox;
+    }
+    if (chunk->hitIndex) {
+        hit = new ccModelHit;
+        hit->data = ((ccModelHitChunk*)chunk->hitIndex->chunk)->data;
+    }
+    else {
+        hit = 0;
+    }
+    for (i = 0; i < mmatNum; i++) {
+        mmat[i].Init(&chunk->mmat[i]);
+    }
+    SetUseMaterialTbl();
+}
+ccModel::~ccModel()
+{
+    if (useMatTbl) {
+        delete[] useMatTbl;
+    }
+    if ((dupFlag & 0x40) && objTbl) {
+        ccFree(objTbl);
+    }
+    if ((dupFlag & 0x20) && bbox) {
+        delete bbox;
+    }
+    if (hit) {
+        delete hit;
+    }
+    if (mmat) {
+        delete[] mmat;
+    }
+}
+void ccModel::Copy(const ccModel& orig)
+{
+    int i;
+
+    if (orig.mmat) {
+        mmat = new ccMmat[orig.mmatNum];
+        for (i = 0; i < orig.mmatNum; i++) {
+            mmat[i].Copy(orig.mmat[i]);
+        }
+    }
+    if (orig.useMatTbl) {
+        useMatTbl = 0;
+        useMatNum = 0;
+        SetUseMaterialTbl();
+    }
+    index = orig.index;
+    bbox = orig.bbox;
+    vertexScale = orig.vertexScale;
+    objTbl = orig.objTbl;
+    objNum = orig.objNum;
+    flag = orig.flag;
+    boneFlag = orig.boneFlag;
+    zoffs = orig.zoffs;
+    type = orig.type;
+    mmatNum = orig.mmatNum;
+    dupFlag = 0;
+    alpha = orig.alpha;
+    test = orig.test;
+    hit = 0;
+}
+void ccModel::Duplicate(unsigned int dup)
+{
+    ccBbox* b;
+    int i;
+
+    if ((dup & 0x20) && (b = bbox)) {
+        bbox = new ccBbox;
+        *bbox = *b;
+        if (dupFlag & 0x20) {
+            delete b;
+        }
+        dupFlag |= 0x20;
+    }
+    for (i = 0; i < mmatNum; i++) {
+        mmat[i].Duplicate(dup, type);
+    }
+    SetUseMaterialTbl();
+}
+void ccModel::ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check)
+{
+    int i;
+
+    for (i = 0; i < mmatNum; i++) {
+        if (!check || check == mmat[i].material->tex.clutChunk) {
+            mmat[i].material->tex.clutChunk = clutChunk;
+        }
+    }
+}
+#ifdef NON_MATCHING
+// Register allocation and branch layout differ.
+void ccModel::ChangeTex(ccTexChunk* texChunk, ccTexChunk* check)
+{
+    int i;
+
+    for (i = 0; i < mmatNum; i++) {
+        if (!check || check == mmat[i].material->tex.texChunk) {
+            mmat[i].material->tex.texChunk = texChunk;
+            if (mmat[i].material->tex.texChunk->clutIndex && (int)mmat[i].material->tex.texChunk->clutIndex->chunk != 4) {
+                mmat[i].material->tex.clutChunk = (mmat[i].material->tex.texChunk->clutIndex->chunk && (int)mmat[i].material->tex.texChunk->clutIndex->chunk != 4)
+                    ? (ccClutChunk*)mmat[i].material->tex.texChunk->clutIndex->chunk
+                    : 0;
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ChangeTex__7ccModelFP10ccTexChunkP10ccTexChunk);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetUV__7ccModelFiiP15ccMaterialChunki);
+#endif
+void ccModel::SetUV(int u, int v, ccMaterialChunk* check, int mask)
+{
+    int i;
+
+    for (i = 0; i < useMatNum; i++) {
+        if (!check || check == useMatTbl[i]->chunk) {
+            if (!(mask & 1)) {
+                useMatTbl[i]->u = u - (short)useMatTbl[i]->chunk->cropU;
+            }
+            if (!(mask & 2)) {
+                useMatTbl[i]->v = v - (short)useMatTbl[i]->chunk->cropV;
+            }
+        }
+    }
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetUseMaterialTbl__7ccModelFv);
+#ifdef NON_MATCHING
+// Retail keeps a dead copy of the S_ZENABLE shift after filling the branch delay slot.
+void ccModel::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
+{
+    switch (state) {
+    case S_ZENABLE:
+        test = (test & ~0x10000) | (value << 16);
+        break;
+    case S_ZWRITEENABLE:
+        if (!value) {
+            test = (test & ~0x300F) | 0x1001;
+        }
+        else {
+            test = (test & ~0x300F) | 0x100B;
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetRenderState__7ccModelF20CC_RENDER_STATE_TYPEi);
+#endif
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetTarget__9ccMorpherFP7ccModelfi);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetTargetNum__9ccMorpherFi);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Modify__9ccMorpherFP16ccDrawModelParam);
