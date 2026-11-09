@@ -52,6 +52,12 @@ public:
     void Attack();
     void OnThinkNeutral();
     void OnThinkGenerate();
+
+    float GetTransparency() const
+    {
+        return transparency;
+    }
+
     void OnThinkBodyPress();
     void OnThinkDead();
 }; /* size 0x293c0 */
@@ -124,10 +130,12 @@ public:
     void OnThinkWave();
     void OnThinkTeraLaser();
     void OnThinkSlaveAttack();
-    int GetSlvAtkMode()
+
+    int GetSlaveAttackMode() const
     {
         return m_slvAtkMode;
     }
+
     void OnThinkWander();
     void OnThinkLaser();
     void SetupSlave();
@@ -1218,7 +1226,6 @@ void ccBoss08_c::OnThinkTeraLaser()
     }
 }
 
-// Asks a living killer eye of the chosen type to attack, then waits for it.
 void ccBoss08_c::OnThinkSlaveAttack()
 {
     ccBoss08KillerEye* eye;
@@ -1232,7 +1239,7 @@ void ccBoss08_c::OnThinkSlaveAttack()
     switch (actProccess) {
     case 0:
         OnPauseSlave();
-        if (GetSlvAtkMode() == 1) {
+        if (GetSlaveAttackMode() == 1) {
             if (checkPartyAnnihilation() || compulsionGameOver) {
                 ExecPattern(2, -1, 0, 0);
             }
@@ -1266,7 +1273,7 @@ void ccBoss08_c::OnThinkSlaveAttack()
         }
         break;
     case 2:
-        if (GetSlvAtkMode() == 1) {
+        if (GetSlaveAttackMode() == 1) {
             OffPauseSlave();
             ChangeNextPattern();
         }
@@ -1294,6 +1301,8 @@ void ccBoss08_c::OnThinkWander()
     }
     dirc[2] = moveDirc;
 }
+#ifdef NON_MATCHING
+// EntryFlash's float arguments load in a different order (float-node arena state).
 // Fades the orbiting eyes out, charges, then fires reflecting lasers at the party.
 void ccBoss08_c::OnThinkLaser()
 {
@@ -1385,15 +1394,6 @@ void ccBoss08_c::OnThinkLaser()
     case 4:
         if (count == 60) {
             m_genEnergy->ParticleKill();
-            // FAKEMATCH: dead statements shift float-node arena garbage for EntryFlash's argument order.
-            (void)0;
-            (void)0;
-            (void)0;
-            (void)0;
-            if (0) {
-            }
-            if (0) {
-            }
             scFadeDef->EntryFlash(10, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
             OffDraw();
             actProccess++;
@@ -1476,6 +1476,10 @@ void ccBoss08_c::OnThinkLaser()
     }
     }
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkLaser__10ccBoss08_cFv);
+#endif
+
 void ccBoss08_c::ChangeAction(short n, short forbid, int af)
 {
     int chg;
@@ -2219,8 +2223,25 @@ void ccBoss08KillerEye::OnThinkNeutral()
     }
 }
 
-// Fades in while drifting, launches outward, bounces to rest, then rises and starts
-// its pattern by slaveID.
+static inline void BeginKillerEyePattern(ccBoss08KillerEye* eye)
+{
+    int* tbl;
+
+    switch (eye->slaveID % 3) {
+    case 0:
+        tbl = boss08KillerEyeActTbl;
+        break;
+    case 1:
+        tbl = boss08DownnerEyeActTbl;
+        break;
+    case 2:
+        tbl = boss08RipsEyeActTbl;
+        break;
+    }
+    eye->SetPatternTbl(tbl);
+    eye->patIndex = eye->ExecPatternIndex(tbl, 0);
+}
+
 void ccBoss08KillerEye::OnThinkGenerate()
 {
     int count;
@@ -2234,9 +2255,11 @@ void ccBoss08KillerEye::OnThinkGenerate()
     case 0:
         ClearVector(moveVector);
         if (count < 91) {
-            t = transparency;
+            t = GetTransparency();
             t += 0.011111111f;
-            t = t >= 1.0f ? 1.0f : t;
+            if (t >= 1.0f) {
+                t = 1.0f;
+            }
             ClearVector(moveVector);
             DriftPos(moveVector, moveVector, dirc[2]);
             setTransparency = transparency = t;
@@ -2296,21 +2319,7 @@ void ccBoss08KillerEye::OnThinkGenerate()
             ccSetDirc(&dirc[0], atan2f(posP[2] - targetPosP[2], ccGetDist(posP, targetPosP)), 256);
             ccSetDist(&pos[2], 200.0f, 0.05f);
             if (count >= 90) {
-                int* tbl;
-
-                switch (slaveID % 3) {
-                case 0:
-                    tbl = boss08KillerEyeActTbl;
-                    break;
-                case 1:
-                    tbl = boss08DownnerEyeActTbl;
-                    break;
-                case 2:
-                    tbl = boss08RipsEyeActTbl;
-                    break;
-                }
-                SetPatternTbl(tbl);
-                patIndex = ExecPatternIndex(tbl, 0);
+                BeginKillerEyePattern(this);
                 OnDraw();
                 OffExit();
                 OnBodyHit();

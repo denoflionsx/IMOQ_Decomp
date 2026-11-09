@@ -903,6 +903,12 @@ locations differ.
 only those bytes in a debugger reproduces retail argument order; that diagnostic
 does not establish a source match.
 
+`ccBoss08_c::OnThinkSlaveAttack` uses an inferred attack-mode getter.
+`ccBoss08KillerEye::OnThinkGenerate` uses a transparency getter and inlined
+pattern selection; retail records no caller-local table pointer. The recovered
+locals retain retail names and types. Optimized record order and the slave-type
+debug location differ.
+
 A file-scope `static const float` is not interchangeable with its literal. In
 `cameraMain`, `0.25f * (970.0f - d)` evaluates the multiplier first, while
 `0.25f * (camResetDist - d)` evaluates the subtraction first, as retail does; both
