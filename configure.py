@@ -30,6 +30,8 @@ CONTEXT = 'tools/buildtools/mwcc_context.cpp'
 BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -str readonly -Iinclude'
 DEFAULT_FLAGS = '-O2,p -inline auto'
 GCC_FLAGS = {
+    'sdk/__kernel_sin': '-O2 -G0',
+    'sdk/sceMSIn_Init': '-O2 -G0',
     'sdk/sceResetttyinit': '-O2 -G0',
     'sdk/sceSifResetIop': '-O2 -G0',
     'sdk/__ieee754_fmodf': '-O2 -G0',
@@ -155,6 +157,7 @@ GCC_FLAGS = {
     'sdk/TerminateLibrary': '-O2 -G0',
 }
 GCC_VERSIONS = {
+    'sdk/sceMSIn_Init': '2.9',
     'sdk/sceResetttyinit': '2.9',
     'sdk/sceSifResetIop': '2.9',
     'sdk/sceGsSetDefDBuff': '2.9',
@@ -195,6 +198,7 @@ GCC_VERSIONS = {
     'sdk/TerminateLibrary': '2.9',
 }
 GCC_AS_VERSIONS = {
+    'sdk/__kernel_sin': '2.9',
     'sdk/__ieee754_fmodf': '2.9',
     'sdk/scalbn': '2.9',
     'sdk/sceDevVif0Reset': '2.96',
