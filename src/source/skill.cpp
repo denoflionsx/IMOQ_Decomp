@@ -2153,7 +2153,16 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", _ccSkillModifyCondition__FP6ccCharP6ccChari);
 #endif
 
-#ifdef NON_MATCHING
+static inline short SPOf(ccChar* c)
+{
+    return c->SP;
+}
+
+static inline void SetSP(ccChar* c, short sp)
+{
+    c->SP = sp;
+}
+
 void ccSkill::ConditionModifySystem()
 {
     int n;
@@ -2166,11 +2175,11 @@ void ccSkill::ConditionModifySystem()
         }
         if (ccCheckTarget(creator) && type == 0) {
             if ((creator->base->type & 5) && (skillType & 0x50000)) {
-                n = creator->SP - ccGetSkillParam(ID)->cost;
+                n = SPOf(creator) - ccGetSkillParam(ID)->cost;
                 if (n < 0) {
                     n = 0;
                 }
-                creator->SP = n;
+                SetSP(creator, n);
             }
         }
     }
@@ -2185,11 +2194,7 @@ void ccSkill::ConditionModifySystem()
         endFlag = 1;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", ConditionModifySystem__7ccSkillFv);
-#endif
 
-#ifdef NON_MATCHING
 void ccSkill::HealingSystem()
 {
     int n;
@@ -2217,11 +2222,11 @@ void ccSkill::HealingSystem()
         }
         if (creator && (type == 0 || type == 2)) {
             if (type == 0) {
-                n = creator->SP - ccGetSkillParam(ID)->cost;
+                n = SPOf(creator) - ccGetSkillParam(ID)->cost;
                 if (n < 0) {
                     n = 0;
                 }
-                creator->SP = n;
+                SetSP(creator, n);
             }
             creator->skillID = 0;
             creator->skillStatus = 0;
@@ -2229,9 +2234,6 @@ void ccSkill::HealingSystem()
         endFlag = 1;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", HealingSystem__7ccSkillFv);
-#endif
 
 #ifdef NON_MATCHING
 void ccSkill::RecoverySystem()
