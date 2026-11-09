@@ -495,6 +495,15 @@ Two alignment adjustments remain explicit:
 
 ## Verified compiler observations
 
+Boss07's thirteen newly recovered handlers match in compiler-only comparisons.
+Its defense-mode update copies the complete parameter element; sacrifice and
+data-drain handlers share an inferred menu-opening API. The spike handler tests
+the low byte of the effect-manager result. Escape retains retail's positive-angle
+overflow branch without correcting the angle; its self-copy is labeled `FAKEMATCH`.
+The older `OnThinkEpitaphWave` reconstruction now remains guarded: its provisional
+unused type declarations do not preserve flash argument order in the rebuilt TU.
+Those declarations are removed, and the fallback earns no matched-source credit.
+
 Boss05 copies the complete `ccCharParamElement` in `CalcRealEx`; assigning its
 three members separately changes the copy loops. Its inferred screen dimensions,
 slowdown constant, and brother-direction accessor preserve argument order in five
