@@ -1,4 +1,5 @@
 void ccSetColor(float* vec, unsigned int col, float rate);
+void a2m(float (*m)[4], float* axis);
 void ccSetBlendColor(float* vec, unsigned int col0, unsigned int col1, float rate);
 
 unsigned int ccAnmCtrlColor_GetSize(unsigned int flag)
@@ -292,7 +293,47 @@ void ccAnmCtrlFVec3_Set(float* vec, char*& work, unsigned int time, unsigned int
     }
     }
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ccAnmCtrlFVec3_Set__FPA4_fRPcUiUi);
+// Matrix form: the vector becomes a scale on the diagonal.
+void ccAnmCtrlFVec3_Set(float (*m1)[4], char*& work, unsigned int time, unsigned int flag)
+{
+    sceVu0UnitMatrix(m1);
+    switch (flag) {
+    case 0:
+        break;
+    case 1: {
+        ccAnmCtrlFVec3Fix* fix = ((ccAnmCtrlFVec3FixWork*)work)->fix;
+
+        m1[0][0] = fix->x;
+        m1[1][1] = fix->y;
+        m1[2][2] = fix->z;
+        work += sizeof(ccAnmCtrlFVec3FixWork);
+        break;
+    }
+    case 2: {
+        ccAnmCtrlFVec3LinerKey* key;
+        ccAnmCtrlFVec3LinerWork* w = (ccAnmCtrlFVec3LinerWork*)work;
+        float t;
+
+        time += w->fcnt;
+        key = w->key;
+        while (time > key->time) {
+            w->x += key->x;
+            w->y += key->y;
+            w->z += key->z;
+            time -= key->time;
+            key++;
+            w->key = key;
+        }
+        w->fcnt = time;
+        t = (float)time / (float)key->time;
+        m1[0][0] = w->x + key->x * t;
+        m1[1][1] = w->y + key->y * t;
+        m1[2][2] = w->z + key->z * t;
+        work += sizeof(ccAnmCtrlFVec3LinerWork);
+        break;
+    }
+    }
+}
 void* ccAnmCtrlFVec3_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, unsigned int flag, unsigned int frameMax)
 {
     unsigned int i;
@@ -386,5 +427,41 @@ void ccAnmCtrlRot_Init(char*& work, void* ctrl, unsigned int flag)
     }
     }
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ccAnmCtrlRot_Set__FPA4_fRPcUiUi);
+// Linear rotation keys are axis-angle steps accumulated into the work matrix.
+void ccAnmCtrlRot_Set(float (*m0)[4], char*& work, unsigned int time, unsigned int flag)
+{
+    sceVu0UnitMatrix(m0);
+    switch (flag) {
+    case 1:
+        sceVu0CopyMatrix(m0, ((ccAnmCtrlRotFixWork*)work)->mat);
+        work += sizeof(ccAnmCtrlRotFixWork);
+        break;
+    case 2: {
+        ccAnmCtrlRotLinerKey* key;
+        ccAnmCtrlRotLinerWork* w = (ccAnmCtrlRotLinerWork*)work;
+        sceVu0FVECTOR axis;
+        float rate;
+
+        time += w->fcnt;
+        key = w->key;
+        while (time > key->time) {
+            a2m(m0, key->axis);
+            sceVu0MulMatrix(w->mat, m0, w->mat);
+            time -= key->time;
+            key++;
+            w->key = key;
+        }
+        w->fcnt = time;
+        rate = (float)time / (float)key->time;
+        axis[0] = key->axis[0];
+        axis[1] = key->axis[1];
+        axis[2] = key->axis[2];
+        axis[3] = key->axis[3] * rate;
+        a2m(m0, axis);
+        sceVu0MulMatrix(m0, m0, w->mat);
+        work += sizeof(ccAnmCtrlRotLinerWork);
+        break;
+    }
+    }
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ccAnmCtrlRot_SetCtrl__FP14ccStreamReaderRPUcUiUi);
