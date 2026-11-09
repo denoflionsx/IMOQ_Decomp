@@ -1631,3 +1631,19 @@ buffers, address-change packet, handler ID, 32-byte control record,
 check word remains private data. All file-local pointers derive from
 linked symbols. Text and data remain assembly, and the draft earns no
 linked source credit.
+
+`sdk/_free_r.c` reconstructs free-list consolidation and heap trimming from
+typed m2c and Doug Lea's public-domain
+[malloc 2.6.4 in newlib 1.9](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/stdlib/mallocr.c).
+The existing 32-bit chunk header is retained alongside EE's 64-bit long
+arithmetic for thresholds, bin-block masks, and page trimming. Bin sentinels
+use the allocator's original overlapping chunk-header layout. Consolidation
+preserves the last-remainder bin, and failed negative sbrk calls remeasure
+the current break before repairing the top size and arena accounting.
+
+EE GCC 2.96 reproduces `_malloc_trim_r` exactly. `_free_r` differs around
+the merged-top header stores, trim-threshold load, and argument scheduling;
+the remaining bin/consolidation code matches. GCC 2.9 and the tested
+optimization toggles do not resolve this difference. The whole translation
+unit remains assembly-linked, so neither function earns linked source
+credit yet. Allocator state stays owned by `sdk/malloc_extend_top`.
