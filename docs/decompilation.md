@@ -673,8 +673,8 @@ two occurrences share one expression tree; then it moves to their common ancesto
 comma. Coalescing then runs in rounds over copies in program order. After `@cse` absorbs
 the chained copy's source in round 1, `p` interferes with it. A `p` that dies at the next
 call is coalesced into the argument register instead, which leaves an early `move a0` and a
-`move a1, a0`. A dead store of the expression placed earlier becomes the first occurrence
-and is removed after CSE (`interpolateCell`).
+`move a1, a0`. In a test build, a dead store of the expression placed earlier became the
+first occurrence and was removed after CSE, which avoided the copy.
 
 Loading a constant through an otherwise eliminated local (`lp = 2.0f; lp = 10.0f *
 crisisRate * lp;`) evaluates it first and gives it its own register. Under `#pragma
