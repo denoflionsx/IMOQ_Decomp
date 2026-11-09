@@ -720,10 +720,9 @@ instead of moving the instruction out of a single-predecessor block. Retail code
 `beqz x, L+4` plus an unreachable copy before `L+4` therefore came from such a function;
 in `SetScreenModeMain` it is the inlined `ccGetFramePageNum`. A `default:` written before
 the cases puts the default body on the fall-through path after the compare chain.
-In small tests at `-O4,p`, a switch empties the lists when its default precedes the cases
-with a body or leaves through `return`. A switch without a default, an empty
-`default: break;`, or a trailing default with a body keeps them. The libcc3d
-`SetRenderState` functions end their switches with `default: return;`.
+The effect depends on the switch's exits. At `-O4,p`, libcc3d's `SetRenderState`
+methods retain the copies with case breaks and `default: return;`, or with returns
+from their cases. Case breaks without a default remove the copies.
 
 An unconditional branch to an empty block keeps a `nop` in its delay slot: the filler
 looks only at the target block's first instruction. A coalesced `?:` arm leaves such a
@@ -731,11 +730,9 @@ block. `ccMaterial::Init`'s inlined `ccTex::Set` matches with `GetChunk` instead
 ternary, and with `dupFlag = 0;` after its if/else. The then-arm's `b` then carries a copy
 of that store, and the original store stays at the join.
 
-An inline whose body is a single `?:` return is expanded as a comma expression. Code
-generation then evaluates a comparison's heavier operand first; an inline with an `if`
-statement is expanded in source order. `sceVu0InversMatrix2`'s pivot test loads the
-current maximum's index-shifted element before the candidate only with `ccAbs` written as
-`return x < 0.0f ? -x : x;`.
+`sceVu0InversMatrix2`'s pivot test loads the current maximum's element before the
+candidate with `ccAbs` written as `return x < 0.0f ? -x : x;`. The equivalent `if`
+form changes operand evaluation order.
 
 An inline function's modified parameters and locals are numbered in the order they first
 appear in its body; the earliest is colored first. libcc3d's `AddPacketAfter` copies
@@ -851,8 +848,9 @@ Stock 3.0.1 retains runtime-helper register masks between files. A preceding
 double-add TU changes `EigenVector`'s instructions; disassembly at `0x4A5390`
 shows an empty reset loop. This supports the explicit compiler context without
 establishing the historical invocation.
-Mailer, web-news, and libcc3d match without that preceding context TU. With it,
-`ccSetMaterialPacket` keeps its GIF tag constant out of `a0`/`a1`, where retail uses `a0`.
+Mailer, web-news, and libcc3d match without that preceding context TU. In libcc3d,
+the context adds interference edges against `a0` and `a1`, changing the fog-color
+temporary and GIF tag constant allocations.
 
 Float-node entropy is separate: allocation at `0x4694B0` leaves byte +5 uninitialized.
 The supplied `MQCompiler_Decomp.zip` study attributes literal ordering to earlier
@@ -942,16 +940,23 @@ after a `b` pseudo-op, so `_SetLWMatrix` uses `beq zero, zero`. A trailing NOP
 becomes the return's delay slot, so retail's final branch NOP needs a second one.
 
 libcc3d switches on `CC_RENDER_STATE_TYPE` as a byte (`andi 0xff`), so
-`renderstate.h` declares it under `#pragma enumsalwaysint off`. Its render-state
-setters return from each switch case. Replacing those returns with `break`
-removes the retail dead copies around branch delay slots. The forwarding
-methods and `SetBlendType` inline these setters.
+`renderstate.h` declares it under `#pragma enumsalwaysint off`. The render-state
+setters use case breaks and `default: return;`; the forwarding methods and
+`SetBlendType` inline them.
 
 `ccTexChunk::SetBltData` initializes its width and height before the flags.
 Its `new[]` emits the empty `ccBltData` constructor after the function; retail
 places it before `AddBltGrp`. Two text selectors reorder that three-function
 group in the link copy, preserving instruction bytes and symbolic relocations.
 The texture-upload helper binds the mip count before checking the upload lock.
+
+The model-packet initializer and DMA-chain helper interfaces are inferred. They
+bind data and tail pointers before tag writes, pass the anchor last, and advance
+in `_sceDmaTag` elements. Retail has no caller-local packed UV value.
+`SetFogSw` uses an inferred `FogPrim(int, int)` inline to update the GS fog bit.
+Its result binding preserves the invariant setup and the retail field types.
+Optimized debug locations still differ for the fog-depth locals and the material's
+texture pointer; their code matches.
 
 `objdump -d` prints runs of zero words as `...`; use `-dz` when comparing
 NOP-heavy functions.
