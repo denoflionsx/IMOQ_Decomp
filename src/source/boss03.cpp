@@ -65,6 +65,7 @@ extern ccParticleGeneratorParam g_leafMarkerGen;
 ccSkillParam* ccGetBossSkillParam(int skillID);
 int ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* sp);
 int ccSeOn3DLoop(int code, float* pos);
+void ccBossEffWaveShockCreate(float* pos, float* dirc, float scale);
 class ccDamUprStr;
 ccDamUprStr* ccEntryFlyFontNum(int col, int num, float* pos, float sx, float sy, int dy);
 void ccSeOffLoop(int code, int id);
@@ -91,16 +92,6 @@ inline void SetSyncPos(ccParticleGenerator* gp, float* p)
 inline void SetTexMod(ccParticleGenerator* gp, signed short m)
 {
     gp->pTexMod = m;
-}
-
-inline short MaxHPOf(ccChar* c)
-{
-    return c->maxHP;
-}
-
-inline short Param0Of(ccChar* c)
-{
-    return c->affectParam[0];
 }
 
 inline void CopyPosOf(float* d, ccChar* c)
@@ -764,7 +755,45 @@ void ccBoss03::OnThinkDataDrain()
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkChase__8ccBoss03Fv);
+#ifdef NON_MATCHING
+// Float argument setup for EntryFlash and SpdDown is scheduled differently.
+void ccBoss03::OnThinkEpitaphWave()
+{
+    int aws;
+
+    switch (actProccess) {
+    case 0:
+        m_anmw->SetAnm((ccAnmChunk*)ccscEff->GetChunkAdrsF("ANM_xx11wave", 0), 0);
+        actProccess++;
+        ccSeOn3D(0xDF, pos);
+        break;
+    case 1:
+        if (actCount++ == 60) {
+            ccBossSkillDamage(this, pos, 12);
+        }
+        if (anm->frameNow == 30) {
+            ccSeOn3D(0xE0, pos);
+        }
+        if (actCount >= 35) {
+            if (actCount == 36) {
+                ccBossEffWaveShockCreate(pos, dirc, 1.0f);
+                scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            }
+            aws = m_anmw->AnimateForward();
+            m_anmw->frameSpd = 0x200;
+            m_anmw->SetMatrix_PosRotZYX(pos, dirc);
+            DrawParts(m_anmw, 0);
+            if (aws && anmStatus) {
+                ChangeAction(12, 3, 4);
+            }
+        }
+        break;
+    }
+    SpdDown(0.0f, 5.0f);
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkEpitaphWave__8ccBoss03Fv);
+#endif
 void ccBoss03::OnThinkDataDrainAtk()
 {
     int pn;
@@ -1172,7 +1201,43 @@ void ccBoss03Leaf::Main()
         Slave();
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", PreDrawAnm__12ccBoss03LeafFv);
+// Inferred inline API; the name is ours.
+inline void SetLocalTp(ccCoord* c, float t)
+{
+    c->localtp = t;
+}
+
+void ccBoss03Leaf::PreDrawAnm()
+{
+    switch (actNum) {
+    case 19:
+        SetLocalTp(anm, 1.0f);
+        anmStatus = anm->AnimateForward();
+        anm->SetMatrix_PosRotZYX(pos, m_vecRot);
+        break;
+    case 21:
+        m_exp.SetMatrix_PosRotZYX(pos, dirc);
+        anmStatus = m_exp.Draw();
+        break;
+    case 14:
+        anmStatus = anm->AnimateForward();
+        SetLocalTp(anm, 0.0f);
+        break;
+    case 23:
+        m_transparency -= m_transSpd;
+        if (m_transparency < 0.0f) {
+            m_transparency = 0.0f;
+        }
+        setTransparency = transparency = m_transparency;
+        anmStatus = anm->AnimateForward();
+        anm->SetMatrix_PosRotZYX(pos, m_vecRot);
+        break;
+    default:
+        anmStatus = anm->AnimateForward();
+        anm->SetMatrix_PosRotZYX(pos, dirc);
+        break;
+    }
+}
 void ccBoss03Leaf::Affect()
 {
     signed short hp;
@@ -1180,13 +1245,13 @@ void ccBoss03Leaf::Affect()
     signed short p0;
 
     if (!lockPlayer) {
-        mhp = MaxHPOf(this);
+        mhp = maxHP;
         hp = HP;
-        p0 = Param0Of(this);
+        p0 = affectParam[0];
         switch (affectType) {
         case 1:
         case 3:
-            ccEntryFlyFontNum(2, p0, pos, 1.4f, 1.5f, -20);
+            ccEntryFlyFontNum(2, (int)p0, pos, 1.4f, 1.5f, -20);
             if (p0 >= 0) {
                 if (cheatHP) {
                     hp -= p0 / 10;
