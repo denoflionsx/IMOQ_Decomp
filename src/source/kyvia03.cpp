@@ -485,7 +485,35 @@ void ccBossKyvia03::Main()
         Slave();
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", Think__13ccBossKyvia03Fv);
+void ccBossKyvia03::Think()
+{
+    AFcou++;
+    if (AFcou > AFtiming) {
+        AFcou = 0;
+    }
+    CheckDiscMove();
+    switch (actNum) {
+    case 0:
+        SwitchActionPattern();
+        break;
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 20:
+    case 21:
+    case 11:
+    case 12:
+    case 13:
+    case 14:
+        break;
+    default:
+        ChangeAction(0, 0, 4);
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", SwitchActionPattern__13ccBossKyvia03Fv);
 void ccBossKyvia03::SwitchDeadCheck()
 {
