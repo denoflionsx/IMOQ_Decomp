@@ -17,6 +17,7 @@
 #include "system/libccs.h"
 #include "system/sprite.h"
 #include "system/syslayer.h"
+#include "system/syslayer_ctor.h"
 #include "system/system.h"
 #include "system/thread.h"
 
@@ -33,7 +34,10 @@ extern char* ctrlMenuStr;
 extern char* ctrlMenuHelp[];
 extern char* resetMenuInfo[];
 
+extern ccSprite* fontTex;
+
 void ccThControllerMenu(ccTscb* tscb);
+void ccInitMenuWindow(ccLayer* layer);
 
 void ccKanjiStrcat(char* s0, char* s1, int m);
 void fontOnFlip();
@@ -86,6 +90,21 @@ static inline char* NextName(ccDtMenu* m, short*& d)
     return l->element->str;
 }
 
+static inline void SetLayer(ccSprite* s, ccLayer* l)
+{
+    s->layer = l;
+}
+
+static inline void SetLayer(ccScFade* f, ccLayer* l)
+{
+    f->layer = l;
+}
+
+static inline void SetAlphaBlendType(ccSprite* s, int t)
+{
+    s->alphaBlendType = t;
+}
+
 static inline void SetDeleteFunc(ccTscb* t, void (*f)(void*), void* p)
 {
     t->func = f;
@@ -127,7 +146,58 @@ void ccThDtMenuDeleteInstant(void* p)
         ((ccDtMenu*)p)->StillOff();
     }
 }
+#ifdef NON_MATCHING
+ccDtMenu::ccDtMenu()
+{
+    int i;
+
+    menuNext = menu = -1;
+    menuStatus = 0;
+    proccess = 0;
+    waitCount = 0;
+    externFlag = 0;
+    openReqNum = -1;
+    still = 0;
+    alpha = 0;
+    noiz = 0;
+    fade = -1;
+    forbid = 0;
+    dispFlag = 1;
+    menuLayer = new ccLayer(0xF2, 0);
+    ccLayer::active = menuLayer;
+    menuLayer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
+    ccInitMenuWindow(menuLayer);
+    menuWindow = new ccMenuWindow;
+    menuWindow->SetPrim(0xC0, 0);
+    SetLayer(menuWindow, menuLayer);
+    menuWindowA = new ccSprite;
+    menuWindowA->SetPrim(0x30, 0);
+    menuWindowA->CopyTex(menuWin);
+    SetLayer(menuWindowA, menuLayer);
+    SetAlphaBlendType(menuWindowA, 1);
+    menuKanji = new ccKanji(3, 0x18);
+    SetLayer(menuKanji, menuLayer);
+    for (i = 0; i < 4; i++) {
+        settingKanji[i] = new ccKanji(3, 0x20);
+        SetLayer(settingKanji[i], menuLayer);
+    }
+    menuFont = new ccFont;
+    menuFont->SetPrim(0x140, 0);
+    menuFont->CopyTex(fontTex);
+    SetLayer(menuFont, menuLayer);
+    menuFade = new ccScFade;
+    SetLayer(menuFade, menuLayer);
+    menuMask = new ccSprite;
+    menuMask->SetPrim(0x40, 0);
+    SetLayer(menuMask, menuLayer);
+    menuNoiz = new ccNoiz;
+    ccMsg = new ccMessage;
+    ccMsg->layer = menuLayer;
+    InitMenuList();
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", __ct__8ccDtMenuFv);
+#endif
 ccDtMenu::~ccDtMenu()
 {
     int i;

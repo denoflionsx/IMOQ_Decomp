@@ -72,6 +72,7 @@ public:
 #ifdef DTMENU_IMPL
     ccDtMenu();
     ~ccDtMenu();
+    void InitMenuList();
     void StillOff();
     void Select(int a, int flag);
     void SelectXY(int xmin, int xmax, int ymin, int ymax, int flag, int dx, int dy);
