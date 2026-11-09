@@ -1,4 +1,266 @@
+#define CCCHAR_BOSS_PARAM
+#define CCOBJ_DRAW
+
 #include "include_asm.h"
+#include "libvu0.h"
+#include "math.h"
+#include "stdlib.h"
+#include "source/area.h"
+#include "source/boss.h"
+#include "source/bosscam.h"
+#include "source/calc.h"
+#include "source/camera.h"
+#include "source/common.h"
+#include "source/effect.h"
+#include "source/gamectrl.h"
+#include "source/menu.h"
+#include "source/particle.h"
+#include "source/party.h"
+#include "source/player.h"
+#include "source/skill.h"
+#include "source/sndlib.h"
+#include "source/world_man.h"
+#include "system/fade.h"
+#include "system/font.h"
+#include "system/libcc3d.h"
+#include "system/libccs.h"
+#include "system/libccs2.h"
+#include "system/system.h"
+#include "system/thread.h"
+
+#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
+
+class ccEffObj;
+class ccSubstSearchTbl;
+
+class ccAnimateObject {
+public:
+    /* 0x00 */ float m_startFade;
+    /* 0x04 */ float m_endFade;
+    /* 0x08 */ float m_fadeSpd;
+    /* 0x0C */ float m_fadeAccel;
+    /* 0x10 */ int m_fadeFlag;
+    /* 0x20 */ sceVu0FVECTOR m_startScale;
+    /* 0x30 */ sceVu0FVECTOR m_endScale;
+    /* 0x40 */ sceVu0FVECTOR m_scaleSpd;
+    /* 0x50 */ sceVu0FVECTOR m_scaleAccel;
+    /* 0x60 */ int m_scaleFlag;
+    /* 0x70 */ sceVu0FVECTOR m_accel;
+    /* 0x80 */ sceVu0FVECTOR m_startSpeed;
+    /* 0x90 */ sceVu0FVECTOR m_endSpeed;
+    /* 0xA0 */ int m_posFlag;
+    /* 0xA4 */ int m_accelFlag;
+    /* 0xB0 */ sceVu0FVECTOR m_pos;
+    /* 0xC0 */ sceVu0FVECTOR m_dirc;
+    /* 0xD0 */ sceVu0FVECTOR m_offset;
+    /* 0xE0 */ sceVu0FVECTOR m_speed;
+    /* 0xF0 */ sceVu0FVECTOR m_sp;
+    /* 0x100 */ sceVu0FVECTOR m_ep;
+    /* 0x110 */ sceVu0FVECTOR m_scale;
+    /* 0x120 */ float m_transparency;
+}; /* size 0x130 */
+
+class ccLeafMark : public ccAnimateObject {
+public:
+    /* 0x130 */ ccParticleGenerator* m_gpSmoke;
+    /* 0x134 */ ccParticleGenerator* m_gpSmoke2;
+    /* 0x138 */ int m_forbid;
+    /* 0x13C */ int m_bInitAtOnce;
+
+    ccLeafMark();
+    ~ccLeafMark();
+    void Draw();
+    void InitAtOnce();
+}; /* size 0x140 */
+
+class DRAWSTATUS {
+public:
+    /* 0x00 */ float alpha;
+    /* 0x04 */ float baseAlpha;
+    /* 0x08 */ float alphaSpd;
+    /* 0x0C */ float scaleMax;
+    /* 0x10 */ float scaleSpd;
+    /* 0x14 */ float scale;
+}; /* size 0x18 */
+
+class ccBoss03LeafExplode {
+public:
+    /* 0x00 */ ccStream* ccs;
+    /* 0x04 */ ccEffObj* m_eff;
+    /* 0x08 */ ccObj* m_exp;
+    /* 0x10 */ sceVu0FVECTOR pos;
+    /* 0x20 */ sceVu0FVECTOR dirc;
+    /* 0x30 */ DRAWSTATUS m_stEff;
+    /* 0x48 */ DRAWSTATUS m_stExp;
+
+    ccBoss03LeafExplode();
+    virtual ~ccBoss03LeafExplode();
+    void Init();
+    int Draw();
+    void SetMatrix_PosRotZYX(float* _pos, float* _rot);
+}; /* size 0x70 */
+typedef char check_size_ccBoss03LeafExplode[sizeof(ccBoss03LeafExplode) == 0x70 ? 1 : -1];
+
+class ccBoss03LaserShock {
+public:
+    /* 0x00 */ ccStream* m_ccs;
+    /* 0x04 */ ccObj* obj;
+    /* 0x08 */ ccEffObj* eff;
+    /* 0x0C */ ccObj* leaf;
+    /* 0x10 */ sceVu0FVECTOR dirc;
+    /* 0x20 */ sceVu0FVECTOR basePos;
+    /* 0x30 */ int m_index;
+    /* 0x34 */ float transparency;
+    /* 0x38 */ int m_bDraw;
+    /* 0x3C */ int m_actCount;
+
+    ccBoss03LaserShock();
+    ~ccBoss03LaserShock();
+    void Init(ccObj* o, ccObj* l, int idx);
+    void SetDirc(float* d);
+    float Draw();
+}; /* size 0x40 */
+
+class ccBoss03Leaf : public ccBoss {
+public:
+    /* 0x29350 */ ccObj* m_objLeaf;
+    /* 0x29354 */ ccObj* m_objLight;
+    /* 0x29358 */ ccClump* m_cmpLeaf;
+    /* 0x2935C */ ccEffObj* m_effExp;
+    /* 0x29360 */ ccClump* m_cmpShock;
+    /* 0x29370 */ ccLeafMark m_leafMarker;
+    /* 0x294B0 */ ccAnimateObject m_animateBlink;
+    /* 0x295E0 */ ccBoss03LeafExplode m_exp;
+    /* 0x29650 */ ccParticleGenerator* m_charge;
+    /* 0x29660 */ ENTRYAFTERIMAGE_T m_eai;
+    /* 0x296B0 */ int m_actCnt;
+    /* 0x296B4 */ int m_bAnmEnd;
+    /* 0x296B8 */ int m_expCntr;
+    /* 0x296BC */ float m_expAlpha;
+    /* 0x296C0 */ float m_expAlphaSpd;
+    /* 0x296C4 */ float m_expBaseAlpha;
+    /* 0x296C8 */ float m_expScale;
+    /* 0x296CC */ float m_expScaleSpd;
+    /* 0x296D0 */ sceVu0FVECTOR m_vecRot;
+    /* 0x296E0 */ sceVu0FVECTOR m_matDrop[4];
+    /* 0x29720 */ sceVu0FVECTOR m_matLeaf[4];
+    /* 0x29760 */ sceVu0FVECTOR m_matScale[4];
+    /* 0x297A0 */ sceVu0FVECTOR m_matExp[4];
+    /* 0x297E0 */ int m_bPrepareExplode;
+    /* 0x297E4 */ int m_bDrop;
+    /* 0x297E8 */ int m_blinkInterval;
+    /* 0x297EC */ int m_blinkBaseTime;
+    /* 0x297F0 */ int m_bBlink;
+    /* 0x297F4 */ int m_bExplode;
+    /* 0x297F8 */ float m_fShockScale;
+    /* 0x297FC */ float m_transparency;
+    /* 0x29800 */ float m_transSpd;
+    /* 0x29804 */ float m_exitAlpha;
+
+    ccBoss03Leaf();
+    ~ccBoss03Leaf();
+    void Move();
+    void Main();
+    void PreDrawAnm();
+    void Affect();
+    void Think();
+    void DeadEffect();
+    void OnThinkDie();
+    void Init();
+    void OnThinkDrop();
+    void OnThinkFire();
+    void OnThinkCountDown();
+    void OnThinkDestroy();
+    void OnExit();
+    void PrepareExplode();
+    void Order(int n);
+    void ChangeAction(short act, short forbid, int af);
+    int CheckBlink();
+    void SetBlinkTime(unsigned int t);
+}; /* size 0x29810 */
+
+class ccBoss03 : public ccBoss {
+public:
+    /* 0x29350 */ ccClump* m_clumpx;
+    /* 0x29354 */ ccClump* m_clumpw;
+    /* 0x29358 */ ccAnm* m_anmw;
+    /* 0x2935C */ ccEffObj* m_effShock;
+    /* 0x29360 */ ENTRYAFTERIMAGE_T m_aiLaser;
+    /* 0x293B0 */ ccBossAfterImageManager m_aiMngr;
+    /* 0x52400 */ ccIBossEff* m_effDead;
+    /* 0x52410 */ ccAnimateObject m_animateDead;
+    /* 0x52540 */ ccAnimateObject m_animateChase;
+    /* 0x52670 */ ENTRYAFTERIMAGE_T m_eai;
+    /* 0x526C0 */ int m_actCnt;
+    /* 0x526C4 */ int m_atkCount[3];
+    /* 0x526D0 */ int m_bIsNeutralAnm;
+    /* 0x526D4 */ int m_atkWait;
+    /* 0x526D8 */ float m_fPrevRise;
+    /* 0x526DC */ int m_laserFlash;
+    /* 0x526E0 */ unsigned int m_growInterval;
+    /* 0x526E4 */ int m_bEpitaph;
+    /* 0x526E8 */ int m_camID;
+    /* 0x526EC */ int m_shockIdx;
+    /* 0x526F0 */ int m_bPrepareExplodeAll;
+    /* 0x526F4 */ int m_bDropping;
+    /* 0x526F8 */ int m_breserveLaser;
+    /* 0x526FC */ int m_bExplosion;
+    /* 0x52700 */ int m_dmgCount;
+    /* 0x52704 */ int m_bHighDrive;
+    /* 0x52708 */ int m_bLaserOnece;
+    /* 0x5270C */ int m_bReserveLeafDrop;
+    /* 0x52710 */ int m_explodeLeafNum;
+    /* 0x52714 */ int m_laserCount;
+    /* 0x52718 */ int m_laserChargeSE;
+    /* 0x5271C */ int m_leafGrowSE;
+    /* 0x52720 */ float m_blurRad;
+    /* 0x52724 */ float m_blurScale;
+    /* 0x52730 */ ccBoss03LaserShock m_laserShock[12];
+    /* 0x52A30 */ int m_bNoLeaf;
+    /* 0x52A34 */ int m_camCount;
+    /* 0x52A40 */ sceVu0FVECTOR m_vecPrevLaser;
+    /* 0x52A50 */ sceVu0FVECTOR m_vecPrevDirc;
+
+    ccBoss03();
+    ~ccBoss03();
+    void CalcCamera();
+    void SetupLaserShock();
+    void Main();
+    void Affect();
+    int CheckEpitaph();
+    void Action();
+    void Think();
+    void Slave();
+    int ExecPatternIndex(int* tbl, int _index);
+    void ChangeAction(short n, short forbid, int af);
+    void SetupLeafObjPtr();
+    void OnFireEnd();
+    void PreDrawAnm();
+    void OnExitLeaf();
+    void OnThinkNeutral();
+    void OnThinkEpitaph();
+    void OnThinkDataDrain();
+    void OnThinkChase();
+    void OnThinkEpitaphWave();
+    void OnThinkDataDrainAtk();
+    void OnThinkNeedle();
+    void OnThinkDie();
+    void OnThinkReturn();
+    void OnThinkStop();
+    void OnThinkWander();
+    void OnThinkDash();
+    void OnThinkEscape();
+    void OnThinkWave();
+    void OnThinkLeafDrop();
+    void OnThinkLeafCountDown();
+    void OnThinkLeafGrow();
+    void OnThinkDmg0();
+    void OnThinkDestroyLeaf();
+    void OnThinkLaser();
+    void OnThinkRise();
+    void OnThinkFall();
+}; /* size 0x52A60 */
+typedef char check_size_ccBoss03[sizeof(ccBoss03) == 0x52A60 ? 1 : -1];
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", boss03EpitaphActTbl);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", Boss03AnmTbl);
@@ -6,7 +268,10 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit1538_5EBBA0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit2301_5EBBB0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", Boss03SlaveAnmTbl);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", ccThBoss03Delete__FPv);
+static void ccThBoss03Delete(void* bs)
+{
+    delete (ccBoss03*)bs;
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit1048_6AAF38);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit1049_6AAF48);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit1050_6AAF58);
@@ -21,8 +286,13 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", CalcCamera__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", SetupLaserShock__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Main__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Affect__8ccBoss03Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", CheckEpitaph__8ccBoss03Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Action__8ccBoss03Fv);
+int ccBoss03::CheckEpitaph()
+{
+    return m_bEpitaph;
+}
+void ccBoss03::Action()
+{
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit1197_6AAFB0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit1367_6AAFB8);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Think__8ccBoss03Fv);
@@ -51,7 +321,9 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkWave__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkLeafDrop__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkLeafCountDown__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkLeafGrow__8ccBoss03Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkDmg0__8ccBoss03Fv);
+void ccBoss03::OnThinkDmg0()
+{
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkDestroyLeaf__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkLaser__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkRise__8ccBoss03Fv);
@@ -71,27 +343,68 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit2624);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit2625);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Init__12ccBoss03LeafFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkDrop__12ccBoss03LeafFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkFire__12ccBoss03LeafFv);
+void ccBoss03Leaf::OnThinkFire()
+{
+    if (anmStatus) {
+        OnExit();
+        ((ccBoss03*)master)->OnFireEnd();
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkCountDown__12ccBoss03LeafFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkDestroy__12ccBoss03LeafFv);
+void ccBoss03Leaf::OnThinkDestroy()
+{
+    if (anmStatus) {
+        OnExit();
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnExit__12ccBoss03LeafFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", PrepareExplode__12ccBoss03LeafFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Order__12ccBoss03LeafFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", ChangeAction__12ccBoss03LeafFssi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", CheckBlink__12ccBoss03LeafFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", SetBlinkTime__12ccBoss03LeafFUi);
+int ccBoss03Leaf::CheckBlink()
+{
+    if (m_blinkInterval-- <= 0) {
+        m_blinkInterval = 0;
+        m_bBlink ^= 1;
+        return 1;
+    }
+    return 0;
+}
+void ccBoss03Leaf::SetBlinkTime(unsigned int t)
+{
+    m_blinkInterval = t;
+    m_blinkBaseTime = t;
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit3131_6AB120);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", __ct__19ccBoss03LeafExplodeFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", __dt__19ccBoss03LeafExplodeFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Init__19ccBoss03LeafExplodeFv);
+void ccBoss03LeafExplode::Init()
+{
+    m_stEff.alpha = m_stEff.baseAlpha = 0.8f;
+    m_stEff.alphaSpd = -0.05f;
+    m_stEff.scaleMax = 60.0f;
+    m_stEff.scaleSpd = 5.0f;
+    m_stEff.scale = 0.0f;
+    m_stExp = m_stEff;
+    m_stExp.alpha = 1.0f;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Draw__19ccBoss03LeafExplodeFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", SetMatrix_PosRotZYX__19ccBoss03LeafExplodeFPfPf);
+void ccBoss03LeafExplode::SetMatrix_PosRotZYX(float* _pos, float* _rot)
+{
+    sceVu0CopyVector(pos, _pos);
+    sceVu0CopyVector(dirc, _rot);
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", __ct__18ccBoss03LaserShockFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", __dt__18ccBoss03LaserShockFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Init__18ccBoss03LaserShockFP5ccObjP5ccObji);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", SetDirc__18ccBoss03LaserShockFPf);
+void ccBoss03LaserShock::SetDirc(float* d)
+{
+    sceVu0CopyVector(dirc, d);
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Draw__18ccBoss03LaserShockFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", __ct__10ccLeafMarkFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", __dt__10ccLeafMarkFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Draw__10ccLeafMarkFv);
+void ccLeafMark::Draw()
+{
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", InitAtOnce__10ccLeafMarkFv);
