@@ -61,6 +61,13 @@ public:
 };
 
 extern ccStream* ccscRoot;
+
+class ccAnmIndexTbl {
+public:
+    /* 0x00 */ ccChunkIndex* index;
+    /* 0x04 */ ccAnmCtrl* ctrl;
+}; /* size 0x8 */
+
 extern void (*funcDefaultNoteProcess)(ccAnmNote*);
 extern float ccDefAmbientColor[4];
 extern ccCam defaultCamera;
@@ -458,7 +465,65 @@ INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ConvALCNum_ModelVertex__FP14c
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ConvALCNum_FsetMatCtrl__FP14ccStreamReaderRPUcP16ccAnmIndexCntTblRUiUi);
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ConvLCNum2ALCNum__10ccAnmChunkFP14ccStreamReaderRPUcP16ccAnmIndexCntTblRUiUs);
 #include "system/anmctrl.cpp"
+#ifdef NON_MATCHING
+extern ccAnmIndexCntTbl ALCNumTbl[1024]; // file-local static; still owned by the assembly BSS
+
+// Loop counters and the trimmed-size temporary use different registers.
+// Converts an animation's local index numbers, trims the chunk, and links each
+// animated coordinate to its parent's slot.
+void ccStream::MakeAnimeIndex(ccAnmChunk* anmChunk)
+{
+    ccAnmIndexCntTbl* tbl;
+    unsigned int num;
+    unsigned char* readPtr;
+    unsigned int i;
+    unsigned int j;
+    ccChunkIndex* index;
+    unsigned int resize;
+    ccCoordChunk* coord;
+
+    tbl = ALCNumTbl;
+    num = 0;
+    readPtr = (unsigned char*)anmChunk->data;
+    anmChunk->ConvLCNum2ALCNum(readBuff, readPtr, tbl, num, version);
+    resize = (((unsigned int)readPtr + 15) & ~15) - (unsigned int)anmChunk;
+    if (resize > 0x20) {
+        ccMemReduce(anmChunk, resize);
+    }
+    anmChunk->indexNum = num;
+    anmChunk->indexTbl = (ccAnmIndexTbl*)ccMalloc(num * sizeof(ccAnmIndexTbl));
+    for (i = 0; i < num; i++) {
+        anmChunk->indexTbl[i].index = &chunkIndex[tbl[i].lcnum >> 2];
+        anmChunk->indexTbl[i].ctrl = tbl[i].ctrl;
+    }
+    anmChunk->matNum = 0;
+    anmChunk->parentTbl = (signed short*)ccMalloc(num * sizeof(signed short));
+    for (i = 0; i < anmChunk->indexNum; i++) {
+        index = anmChunk->indexTbl[i].index;
+        switch (index->ccstag) {
+        case 0x100:
+        case 0xA00:
+        case 0xE00:
+        case 0xD00:
+            coord = (ccCoordChunk*)index->chunk;
+            for (j = 0; j < anmChunk->indexNum; j++) {
+                if (coord->parentIndex == anmChunk->indexTbl[j].index) {
+                    anmChunk->parentTbl[i] = j;
+                    goto next;
+                }
+            }
+            break;
+        case 0x200:
+            anmChunk->matNum++;
+            break;
+        }
+        anmChunk->parentTbl[i] = -1;
+    next:;
+    }
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", MakeAnimeIndex__8ccStreamFP10ccAnmChunk);
+#endif
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", CompleteIndexChunkAdrs__8ccStreamFv);
 #ifdef NON_MATCHING
 // The index and chunk pointers take each other's registers.
