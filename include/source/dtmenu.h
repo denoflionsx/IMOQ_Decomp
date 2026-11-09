@@ -63,6 +63,10 @@ public:
 
     void SetDispFlag(short f);
     int CheckMenuType();
+#ifdef DTMENU_IMPL
+    ~ccDtMenu();
+    void StillOff();
+#endif
 }; /* size 0x234 */
 typedef char check_size_ccDtMenu[sizeof(ccDtMenu) == 0x234 ? 1 : -1];
 
