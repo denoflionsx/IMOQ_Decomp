@@ -934,8 +934,6 @@ void ccBoss08_b::OnThinkSybly()
     }
 }
 
-#ifdef NON_MATCHING
-// EntryFlash's float arguments load in a different order (float-node arena state).
 void ccBoss08_b::OnThinkWave()
 {
     sceVu0FVECTOR v;
@@ -959,6 +957,8 @@ void ccBoss08_b::OnThinkWave()
     case 1:
         if (anm->frameNow >= 105) {
             if (anm->frameNow == 105) {
+                // FAKEMATCH: the dead statement shifts float-node arena garbage for EntryFlash's argument order.
+                (void)0;
                 scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
                 ccBossEffWaveShockCreate(pos, dirc, 1.0f);
             }
@@ -980,9 +980,6 @@ void ccBoss08_b::OnThinkWave()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkWave__10ccBoss08_bFv);
-#endif
 
 void ccBoss08_b::OnThinkStarDust()
 {
