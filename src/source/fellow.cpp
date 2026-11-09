@@ -131,7 +131,7 @@ void ccEntryCmnd(ccChar* cmnd);
 int ccCheckGtHackAnm();
 int ccCheckGtHack();
 void ccRestoreSpcCondition(ccChar* ch);
-void ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
+void ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx = 1.0f, float sy = 1.0f);
 void ccHitMarkDisp(ccChar* v, ccChar* p);
 int ccSkillCheck(ccChar* ch);
 void effAfterDrain(ccChar* ch, int type);
@@ -455,29 +455,71 @@ void ccFellow::Move()
     nowSpeed = condition.speedValue * spd * (rate * speedRate);
 }
 
-#ifdef NON_MATCHING
-// hp, sp, con, and p0 take different saved registers from retail.
-// Applies a queued affect to a party member: damage, healing, drain, revival and
-// AI chat reactions.
+// Inferred inline accessors.
+static inline short HPOf(ccChar* character)
+{
+    return character->HP;
+}
+
+static inline short SPOf(ccChar* character)
+{
+    return character->SP;
+}
+
+static inline short Param0Of(ccChar* character)
+{
+    return character->affectParam[0];
+}
+
+static inline ccCondition* ConditionOf(ccChar* character)
+{
+    return &character->condition;
+}
+
+static inline short MaxHPOf(ccChar* character)
+{
+    return character->maxHP;
+}
+
+static inline short MaxSPOf(ccChar* character)
+{
+    return character->maxSP;
+}
+
+static inline ccChar* PersonOf(ccChar* character)
+{
+    return character->affectPerson;
+}
+
+static inline short CharacterIDOf(ccChar* character)
+{
+    return character->base->id;
+}
+
+static inline short Param1Of(ccChar* character)
+{
+    return character->affectParam[1];
+}
+
 void ccFellow::Influence()
 {
+    ccCondition* cd;
+    signed short p0;
     signed short hp;
     signed short sp;
-    int p0;
-    ccCondition* con;
 
-    hp = HP;
-    sp = SP;
-    con = &condition;
-    p0 = affectParam[0];
+    hp = HPOf(this);
+    sp = SPOf(this);
+    cd = ConditionOf(this);
+    p0 = Param0Of(this);
     switch (affectType) {
     case 1:
     case 3:
-        ccEntryFlyFontNew(2, p0, pos, this, 1.0f, 1.0f);
+        ccEntryFlyFontNew(2, p0, pos, this);
         if (p0 == -1) {
             break;
         }
-        ccHitMarkDisp(this, affectPerson);
+        ccHitMarkDisp(this, PersonOf(this));
         hp -= p0;
         if (hp < 0) {
             hp = 0;
@@ -499,9 +541,10 @@ void ccFellow::Influence()
         if (ccSkillCheck(this) == 1) {
             ccSkillRequest(this, 0, 0);
         }
-        if (hp > 0 || (hp == 0 && base->exp >= 1000) || noDeathFlag) {
+        if (hp > 0 || (hp == 0 && base->exp > 999)) {
+react:
             if (actNum < 7 && affectType == 1) {
-                SetActNum(7 + ((rand() >> 3) & 1));
+                SetActNum(static_cast<short>(7 + ((rand() >> 3) & 1)));
                 pauseSW = 1;
                 stopFlag = 1;
                 moveFlag = 0;
@@ -510,35 +553,37 @@ void ccFellow::Influence()
             if (ai && (affectPerson->base->type & 0xE0)) {
                 ai->ChatMessageDamage(p0);
             }
+            break;
         }
-        else {
-            SetActNum(9);
-            pauseSW = 1;
-            stopFlag = 1;
-            moveFlag = 0;
-            skillStatus = 0;
-            skillID = 0;
-            restraintSW = 0;
-            attack = 0;
-            trajectorySW = 0;
-            armsEffectSW = 0;
-            con->dead = 2;
-            cnt = 90;
-            bodyHit.HitDisable();
-            ClearCondition((ccSpcParam*)personality);
-            sp = 0;
-            ClearConditionEffect();
-            ai->ChatMessageResurrectPlz();
-            ccAISysMsgSendP(0x1000C, -1, CheckSysMsgID(), 0xFFFF, 0, 30, -1, this);
+        if (noDeathFlag) {
+            goto react;
         }
+        SetActNum(9);
+        pauseSW = 1;
+        stopFlag = 1;
+        moveFlag = 0;
+        skillStatus = 0;
+        skillID = 0;
+        restraintSW = 0;
+        attack = 0;
+        trajectorySW = 0;
+        armsEffectSW = 0;
+        cd->dead = 2;
+        cnt = 90;
+        bodyHit.HitDisable();
+        ClearCondition((ccSpcParam*)personality);
+        sp = 0;
+        ClearConditionEffect();
+        ai->ChatMessageResurrectPlz();
+        ccAISysMsgSendP(0x1000C, -1, CheckSysMsgID(), 0xFFFF, 0, 30, -1, this);
         break;
     case 2:
     case 4:
-        ccEntryFlyFontNew(3, p0, pos, this, 1.0f, 1.0f);
+        ccEntryFlyFontNew(3, p0, pos, this);
         if (p0 == -1) {
             break;
         }
-        ccHitMarkDisp(this, affectPerson);
+        ccHitMarkDisp(this, PersonOf(this));
         if (condition.dead) {
             break;
         }
@@ -552,15 +597,15 @@ void ccFellow::Influence()
         if (condition.dead) {
             p0 = -1;
         }
-        ccEntryFlyFontNew(20, p0, pos, this, 1.0f, 1.0f);
+        ccEntryFlyFontNew(20, p0, pos, this);
         if (p0 == -1) {
             break;
         }
         hp += p0;
-        if (hp > maxHP) {
-            hp = maxHP;
+        if (hp > MaxHPOf(this)) {
+            hp = MaxHPOf(this);
         }
-        if (base->id != affectPerson->base->id) {
+        if (CharacterIDOf(affectPerson) != CharacterIDOf(this)) {
             ai->AffectMessages(affectType, affectPerson, hp);
         }
         break;
@@ -569,54 +614,17 @@ void ccFellow::Influence()
         if (condition.dead) {
             p0 = -1;
         }
-        ccEntryFlyFontNew(5, p0, pos, this, 1.0f, 1.0f);
+        ccEntryFlyFontNew(5, p0, pos, this);
         if (p0 == -1) {
             break;
         }
         sp += p0;
-        if (sp > maxSP) {
-            sp = maxSP;
-        }
-        break;
-    case 13:
-        effAfterDrain(this, 0);
-        effDrainCtrl(affectPerson, this, 0, 5, 3);
-        effDrainCtrl(affectPerson, this, 1, 5, 3);
-        con->poison = 5400;
-        con->paralysis = 450;
-        conditionNum = 1;
-        con->sleep = 450;
-        con->confusion = 300;
-        con->charm = 300;
-        con->speed = 900;
-        con->speedValue = 0.5f;
-        con->curse = 5400;
-        if (hp > maxHP / 2) {
-            hp = maxHP / 2;
-        }
-        if (sp > maxSP / 2) {
-            sp = maxSP / 2;
-        }
-        break;
-    case 14:
-        ai->Greeting(affectPerson, 0);
-        break;
-    case 15:
-        ai->Greeting(affectPerson, 1);
-        break;
-    case 16:
-    case 17:
-        if (ccCheckTarget(affectPerson) && base->id != affectPerson->base->id) {
-            ai->AffectMessages(affectType, affectPerson, 0);
-        }
-        break;
-    case 18:
-        if (ccCheckTarget(affectPerson) && base->id != affectPerson->base->id) {
-            ai->AffectMessages(affectType, affectPerson, affectParam[1]);
+        if (sp > MaxSPOf(this)) {
+            sp = MaxSPOf(this);
         }
         break;
     case 20:
-        if (!condition.dead || condition.dead == 5) {
+        if (condition.dead == 0 || condition.dead == 5) {
             break;
         }
         if (actNum == 9 || actNum == 10) {
@@ -624,14 +632,51 @@ void ccFellow::Influence()
         }
         skillID = 0;
         skillStatus = 0;
-        con->dead = 5;
+        cd->dead = 5;
         bodyHit.HitEnable();
         cnt = 0;
         cloak = 0.0f;
-        if (ccCheckTarget(affectPerson) && base->id != affectPerson->base->id) {
+        if (ccCheckTarget(affectPerson) && CharacterIDOf(affectPerson) != CharacterIDOf(this)) {
             ai->AffectMessages(affectType, affectPerson, 0);
         }
         ccAISysMsgDeleteDelay(0x1000D, CheckSysMsgID(), CheckSysMsgID());
+        break;
+    case 16:
+    case 17:
+        if (ccCheckTarget(affectPerson) && CharacterIDOf(affectPerson) != CharacterIDOf(this)) {
+            ai->AffectMessages(affectType, affectPerson, 0);
+        }
+        break;
+    case 18:
+        if (ccCheckTarget(affectPerson) && CharacterIDOf(affectPerson) != CharacterIDOf(this)) {
+            ai->AffectMessages(affectType, affectPerson, Param1Of(this));
+        }
+        break;
+    case 14:
+        ai->Greeting(PersonOf(this), 0);
+        break;
+    case 15:
+        ai->Greeting(PersonOf(this), 1);
+        break;
+    case 13:
+        effAfterDrain(this, 0);
+        effDrainCtrl(affectPerson, this, 0, 5, 3);
+        effDrainCtrl(affectPerson, this, 1, 5, 3);
+        cd->poison = 5400;
+        cd->paralysis = 450;
+        conditionNum = 1;
+        cd->sleep = 450;
+        cd->confusion = 300;
+        cd->charm = 300;
+        cd->speed = 900;
+        cd->speedValue = 0.5f;
+        cd->curse = 5400;
+        if (hp > MaxHPOf(this) / 2) {
+            hp = MaxHPOf(this) / 2;
+        }
+        if (sp > MaxSPOf(this) / 2) {
+            sp = MaxSPOf(this) / 2;
+        }
         break;
     case 0:
         ai->talkFlag = 0;
@@ -650,9 +695,7 @@ void ccFellow::Influence()
         SP = sp;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/fellow", Influence__8ccFellowFv);
-#endif
+
 
 // Runs skill and attack phases, idle reactions, death and revival fades, and the animation.
 void ccFellow::Action()
