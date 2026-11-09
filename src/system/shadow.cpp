@@ -257,7 +257,6 @@ inline void AddPacketFront(ccDrawPacketCtrl* c, _sceDmaTag* head, _sceDmaTag* ta
     }
 }
 
-#ifdef NON_MATCHING
 inline void ITOF12Vector(float* dst, int* src)
 {
     asm {
@@ -267,6 +266,36 @@ inline void ITOF12Vector(float* dst, int* src)
     }
 }
 
+// Integer cross product with 64-bit intermediate products; dst may alias a.
+inline void OuterProductInt(int* dst, int* a, int* b)
+{
+    long x;
+    long y;
+    long z;
+
+    x = (long)a[1] * (long)b[2] - (long)a[2] * (long)b[1];
+    y = (long)a[2] * (long)b[0] - (long)a[0] * (long)b[2];
+    z = (long)a[0] * (long)b[1] - (long)a[1] * (long)b[0];
+    dst[0] = x;
+    dst[1] = y;
+    dst[2] = z;
+}
+
+inline sceVu0FVECTOR* NTblOf(Spad00* s)
+{
+    return (sceVu0FVECTOR*)s->nTbl;
+}
+
+inline void CopyIVector(int* dst, int* src)
+{
+    dst[0] = src[0];
+    dst[1] = src[1];
+    dst[2] = src[2];
+    dst[3] = src[3];
+}
+
+#pragma schedule on
+#pragma global_optimizer off
 static int SetShadowNormal2(Spad00* s)
 {
     float f;
@@ -285,15 +314,7 @@ static int SetShadowNormal2(Spad00* s)
     s->in[1] = s->iv2[1] - s->iv3[1];
     s->in[2] = s->iv2[2] - s->iv3[2];
     s->in[3] = s->iv2[3] - s->iv3[3];
-    {
-        int x = s->in[0];
-        int y = s->in[1];
-        int z = s->in[2];
-
-        s->in[0] = (long)y * (long)s->iv3[2] - (long)z * (long)s->iv3[1];
-        s->in[1] = (long)z * (long)s->iv3[0] - (long)x * (long)s->iv3[2];
-        s->in[2] = (long)x * (long)s->iv3[1] - (long)y * (long)s->iv3[0];
-    }
+    OuterProductInt(s->in, s->in, s->iv3);
     s->in[3] = 1;
     sceVu0ITOF0Vector(s->v1, s->in);
     sceVu0Normalize(s->v1, s->v1);
@@ -306,18 +327,15 @@ static int SetShadowNormal2(Spad00* s)
             return i;
         }
     }
-    s->inTbl[s->nNum][0] = s->in[0];
-    s->inTbl[s->nNum][1] = s->in[1];
-    s->inTbl[s->nNum][2] = s->in[2];
-    s->inTbl[s->nNum][3] = s->in[3];
+    CopyIVector(s->inTbl[s->nNum], s->in);
     ITOF12Vector(s->n, s->in);
     sceVu0DivVector(s->nTbl[s->nNum], s->n, 4096.0f);
-    s->nTbl[s->nNum][3] = 0.0f;
+    // FAKEMATCH: retail adds the row offset before the table base, which loads first.
+    ((float*)((s->nNum << 4) + (int)NTblOf(s)))[3] = 0.0f;
     return s->nNum++;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/shadow", SetShadowNormal2__FP6Spad00);
-#endif
+#pragma schedule reset
+#pragma global_optimizer reset
 
 INCLUDE_ASM("asm/main/nonmatchings/system/shadow", SetShadowWork2__FP6Spad00iP12ccChunkIndex);
 INCLUDE_ASM("asm/main/nonmatchings/system/shadow", DecodeShadowModel__FP11ccMmatChunkP12ccChunkIndexP14ccStreamReaderR14ccVertexMinMum);
