@@ -9462,3 +9462,6 @@ D_0037A800 = 0x0037A800; // ignore:true
 
 // Independent sqrt trial-bit and carry constants, not an address.
 D_00200001 = 0x00200001; // ignore:true
+
+// libdma timeout countdown, not a data pointer.
+D_FFFFFF = 0x00FFFFFF; // ignore:true
