@@ -940,7 +940,141 @@ void ccBossKyvia03::MagicBallAtk()
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", ThunderboltAtk__13ccBossKyvia03Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", ThunderDmg__13ccBossKyvia03Fv);
+// Thunder strikes on a per-type schedule; the last one lands at ThunderTime.
+void ccBossKyvia03::ThunderDmg()
+{
+    switch (ThunderType) {
+    case 0:
+        if (actCount == 10) {
+            ThunderFlash(10, 0x50FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x2F);
+            ccSeOn3D(0x44, DiscPos);
+            ccSeOn3D(0x44, DiscPos);
+            ccSeOn3DNote(0x27, DiscPos, 0x41);
+        }
+        if (actCount == 25) {
+            ThunderFlash(10, 0x60FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x2F);
+            ccSeOn3D(0x44, DiscPos);
+            ccSeOn3D(0x44, DiscPos);
+            ccSeOn3DNote(0x27, DiscPos, 0x41);
+        }
+        if (actCount == 30) {
+            ThunderFlash(15, 0x30FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x2F);
+            ccSeOn3D(0x44, DiscPos);
+            ccSeOn3D(0x44, DiscPos);
+            ccSeOn3DNote(0x27, DiscPos, 0x41);
+        }
+        if (actCount == 50) {
+            ThunderFlash(10, 0x50FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x2F);
+            ccSeOn3D(0x44, DiscPos);
+            ccSeOn3D(0x44, DiscPos);
+            ccSeOn3DNote(0x27, DiscPos, 0x41);
+        }
+        if (actCount == 78) {
+            ThunderFlash(5, 0x60FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x2F);
+            ccSeOn3D(0x44, DiscPos);
+            ccSeOn3D(0x44, DiscPos);
+            ccSeOn3DNote(0x27, DiscPos, 0x41);
+        }
+        if (actCount == ThunderTime) {
+            ThunderFlash(10, 0x08FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x2F);
+            ccSeOn3D(0x44, DiscPos);
+            ccSeOn3DNote(0x23, DiscPos, 0x2D);
+        }
+        break;
+    case 1:
+        if (actCount == 5) {
+            ThunderFlash(10, 0x50FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x2F);
+            ccSeOn3D(0x44, DiscPos);
+            ccSeOn3D(0x44, DiscPos);
+            ccSeOn3DNote(0x27, DiscPos, 0x41);
+        }
+        if (actCount == 20) {
+            ThunderFlash(10, 0x60FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x2F);
+            ccSeOn3D(0x44, DiscPos);
+            ccSeOn3D(0x44, DiscPos);
+            ccSeOn3DNote(0x27, DiscPos, 0x41);
+        }
+        if (actCount == 40) {
+            ThunderFlash(15, 0x30FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x2F);
+            ccSeOn3D(0x44, DiscPos);
+            ccSeOn3D(0x44, DiscPos);
+            ccSeOn3DNote(0x27, DiscPos, 0x41);
+        }
+        if (actCount == 55) {
+            ThunderFlash(10, 0x50FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x2F);
+            ccSeOn3D(0x44, DiscPos);
+            ccSeOn3D(0x44, DiscPos);
+            ccSeOn3DNote(0x27, DiscPos, 0x41);
+        }
+        if (actCount == 80) {
+            ThunderFlash(5, 0x60FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x30);
+            ccSeOn3D(0x44, DiscPos);
+            ccSeOn3D(0x44, DiscPos);
+            ccSeOn3DNote(0x27, DiscPos, 0x41);
+        }
+        if (actCount == ThunderTime) {
+            ThunderFlash(10, 0x08FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x30);
+            ccSeOn3D(0x44, DiscPos);
+            ccSeOn3DNote(0x23, DiscPos, 0x2D);
+        }
+        break;
+    case 2:
+        if (actCount == 25) {
+            ThunderFlash(10, 0x50FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x2F);
+            ccSeOn3D(0x44, DiscPos);
+            ccSeOn3D(0x44, DiscPos);
+            ccSeOn3DNote(0x27, DiscPos, 0x41);
+        }
+        if (actCount == 50) {
+            ThunderFlash(10, 0x60FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x2F);
+            ccSeOn3D(0x44, DiscPos);
+            ccSeOn3D(0x44, DiscPos);
+            ccSeOn3DNote(0x27, DiscPos, 0x41);
+        }
+        if (actCount == 75) {
+            ThunderFlash(15, 0x30FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x30);
+            ccSeOn3D(0x44, DiscPos);
+            ccSeOn3D(0x44, DiscPos);
+            ccSeOn3DNote(0x27, DiscPos, 0x41);
+        }
+        if (actCount == 80) {
+            ThunderFlash(10, 0x50FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x30);
+            ccSeOn3D(0x44, DiscPos);
+            ccSeOn3D(0x44, DiscPos);
+            ccSeOn3DNote(0x27, DiscPos, 0x41);
+        }
+        if (actCount == 90) {
+            ThunderFlash(5, 0x60FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x30);
+            ccSeOn3D(0x44, DiscPos);
+            ccSeOn3D(0x44, DiscPos);
+            ccSeOn3DNote(0x27, DiscPos, 0x41);
+        }
+        if (actCount == ThunderTime) {
+            ThunderFlash(10, 0x08FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x30);
+            ccSeOn3D(0x44, DiscPos);
+            ccSeOn3DNote(0x23, DiscPos, 0x2D);
+        }
+        break;
+    }
+}
 #ifdef NON_MATCHING
 // Lightning flashes and thunder; returns 1 when the sequence ends.
 // Retail loads the flash width before mirroring the zero y.
