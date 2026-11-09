@@ -1853,3 +1853,17 @@ picture selection, and frame/field decoding still differ in scheduling,
 register allocation, and branch layout. Text and the three strings/switch table
 remain assembly-linked. This whole-unit draft earns no linked source
 credit.
+
+`sdk/__ieee754_fmod.c` restores double-precision remainder from typed m2c
+and Sun's [fdlibm implementation](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/e_fmod.c),
+with its notice preserved. The high/low-word shift-and-subtract reduction
+retains subnormal normalization, borrow propagation, signed-zero returns,
+and the exceptional multiply/divide path. The shared word macros rebuild
+the result without introducing an uninitialized C value; the temporary
+register reads in retail arise from the compiler's union-field updates.
+
+EE GCC 2.96 with the 2.9 assembler reproduces all `0x41C` code bytes and
+the 24-byte read-only section. The file-local `one` and signed `Zero`
+array retain retail order and scope. The assembler profile preserves the
+indexed-load expansion used by the signed-zero lookup. The whole unit
+links from C.
