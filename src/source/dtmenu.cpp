@@ -34,6 +34,7 @@ extern char* ctrlMenuStr;
 extern char* ctrlMenuHelp[];
 extern char* resetMenuInfo[];
 extern char* soundMenuStr;
+extern char* recordMenuStr;
 
 extern ccSprite* fontTex;
 
@@ -1820,7 +1821,135 @@ void ccDtMenu::SaveMenu()
 INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit2394);
 INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit2395);
 #endif
-INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", SaveMenuDisp__8ccDtMenuFv);
+// exceptionDisp 1 lists the card slots; 2 lists the files with name, level, and play time.
+void ccDtMenu::SaveMenuDisp()
+{
+    ccMenuList* ml = &menuListDt[menu];
+    int i;
+    int k;
+    ccSaveDataInfo* info;
+    int col;
+    int x;
+    int t;
+    int h;
+    int m;
+    int sec;
+    ccSaveSys* ss;
+    char buf[192];
+
+    switch (exceptionDisp) {
+    case 1:
+        menuKanji->Extract(recordMenuStr);
+        menuKanji->SetClm(16, 0, 0, 1);
+        menuWindow->SetType(1);
+        menuWindow->SetColor(7);
+        menuWindow->SetAlpha(alpha);
+        menuWindow->SetPos(179.0f, 136.0f);
+        menuWindow->DispSquare(ml->x, ml->y, 0);
+        for (i = 0; i < ml->y; i++) {
+            if (ml->index == i) {
+                menuWindow->DispSelectCursol(179.0f, i * 20 + 152, 11, ml->index, alpha, 3);
+            }
+            menuKanji->SetColor(7);
+            menuKanji->SetAlpha(alpha);
+            menuKanji->SetPos(193.0f, i * 20 + 152);
+            menuKanji->MakePacket(4, 1);
+            menuKanji->SetPos(289.0f, i * 20 + 152);
+            menuKanji->MakePacket(i, 1);
+        }
+        break;
+    case 2:
+        x = 256 - (ml->x + 2) * 14 / 2;
+        menuWindow->SetType(1);
+        menuWindow->SetColor(7);
+        menuWindow->SetAlpha(alpha);
+        menuWindow->SetPos(x, 80.0f);
+        menuWindow->DispSquare(ml->x, ml->y, 0);
+        font->SetType(1);
+        font->ctrl &= ~0x10;
+        // Each settingKanji holds eight file names.
+        k = 0;
+        for (i = 0; i < 12; i++) {
+            col = i % 8;
+            if (col == 0) {
+                buf[0] = 0;
+                settingKanji[k]->SetClm(16, 0, 0, 1);
+            }
+            if (ml->page == i) {
+                menuWindow->DispSelectCursol(x, i * 20 + 96, ml->x, ml->page, alpha, 3);
+            }
+            ss = saveSys;
+            info = &ss->info[i];
+            if (info->clearFlag >= volumeNum) {
+                settingKanji[k]->SetColor(6);
+                font->SetColor(6);
+            }
+            else if (info->parodyFlag) {
+                settingKanji[k]->SetColor(18);
+                font->SetColor(18);
+            }
+            else {
+                settingKanji[k]->SetColor(7);
+                font->SetColor(7);
+            }
+            settingKanji[k]->SetAlpha(alpha);
+            font->SetAlpha(alpha);
+            font->SetPos(x + 14, i * 20 + 96);
+            font->MakeNum(0, 2, i + 1);
+            font->MakePacketStr((char*)":", 0);
+            if (info->status) {
+                ccKanjiStrcat(buf, info->name, 16);
+                settingKanji[k]->SetPos(x + 56, i * 20 + 96);
+                settingKanji[k]->MakePacket(col, 1);
+                font->SetPos(x + 182, i * 20 + 96);
+                font->MakePacketStr((char*)"LV", 0);
+                if (info->level < 10) {
+                    font->MakeNum(0, 1, info->level);
+                }
+                else {
+                    font->MakeNum(0, 2, info->level);
+                }
+                font->SetPos(x + 238, i * 20 + 96);
+                // Play time counts frames at 60 per second; values of 100+ print a leading zero.
+                if (info->playtime < 999 * 216000 + 59 * 3600 + 59 * 60) {
+                    t = info->playtime;
+                    h = t / 216000;
+                    t -= h * 216000;
+                    m = t / 3600;
+                    t -= m * 3600;
+                    sec = t / 60;
+                    if (m < 10) {
+                        m += 100;
+                    }
+                    if (sec < 10) {
+                        sec += 100;
+                    }
+                    font->MakeNum(0, 3, h);
+                    font->MakePacketStr((char*)":", 0);
+                    font->MakeNum(0, 2, m);
+                    font->MakePacketStr((char*)":", 0);
+                    font->MakeNum(0, 2, sec);
+                }
+                else {
+                    font->MakePacketStr((char*)"999:59:59", 0);
+                }
+            }
+            else {
+                ccKanjiStrcat(buf, recordMenuStr + 32, 16);
+                settingKanji[k]->SetPos(x + 56, i * 20 + 96);
+                settingKanji[k]->MakePacket(col, 1);
+            }
+            if (col == 7) {
+                settingKanji[k]->Extract(buf);
+                k++;
+            }
+        }
+        if (i % 8) {
+            settingKanji[k]->Extract(buf);
+        }
+        break;
+    }
+}
 void ccDtMenu::VoiceMenu()
 {
     ccMenuList* ml = &menuListDt[menu];
