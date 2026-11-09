@@ -2379,3 +2379,30 @@ The receive handler still differs in its request-slot loop, and
 assignments or integer aliases were added to force those instructions.
 The whole GCC unit remains an unlinked C draft with no source credit;
 all linked code and data remain assembly-owned.
+
+## Decimal conversion
+
+`sdk/quorem.c` restores the bigint quotient helper and `_dtoa_r` from typed
+m2c and [newlib 1.9.0's dtoa implementation](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/stdlib/dtoa.c).
+The AT&T notice is retained in the source and
+[`licenses/AT&T-dtoa.txt`](../licenses/AT&T-dtoa.txt).
+The shared bigint layout uses 32-bit limbs; EE `long` is 64-bit and would
+change the packed-halfword subtraction and digit rounding. Analysis contexts
+represent software-double arguments and return values as 64-bit integer bits;
+production uses ordinary double arithmetic.
+
+Modes 0/1 select a shortest representation, 2/4 cap significant digits, and
+3/5 cap decimal places. Modes 6-9 use the corresponding digit limits without
+the floating-point fast path. The reentrant result allocation is reused on
+subsequent calls. The reconstruction retains subnormal normalization,
+signed zero, infinity/NaN strings, decimal exponent correction, and ties-to-even
+rounding.
+
+EE GCC 2.96 with the 2.9 assembler reproduces both instruction sequences.
+Exact hexadecimal literals preserve the two logarithm coefficients that its
+decimal parser otherwise rounds one bit below retail. Both routines link from
+C, including their strings, coefficients, and switch table; all five image
+checksums pass.
+The native rodata ends after the six-entry switch table at `0x34A868`.
+Retail section symbols place the following `"C"` string with `impure_data`;
+the YAML now assigns that interval to the existing `sdk/impure` data unit.
