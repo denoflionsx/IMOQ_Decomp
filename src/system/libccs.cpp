@@ -1,27 +1,143 @@
+#define LIBCCS_IMPL
+#define CCSHADOWCHUNK_CTOR
+
 #include "include_asm.h"
+#include "libvu0.h"
+#include "system/libcc3d.h"
+#include "system/libccs.h"
+#include "system/ringbuff.h"
+#include "system/shadow.h"
+#include "system/syshelper.h"
+#include "system/sysmem.h"
+
+class _sceDmaTag;
+class ccBoneData;
+class ccModelDmaNormal;
+class HIT_MODEL;
+
+class ccMmatChunk : public ccChunkBasis {
+public:
+    /* 0x08 */ ccChunkIndex* materialIndex;
+    /* 0x0C */ unsigned int vertexNum;
+    /* 0x10 */ unsigned short dmaTagSize;
+    /* 0x14 */ _sceDmaTag* dmaTagData;
+    /* 0x18 */ ccModelDmaVertex* vertexData;
+    /* 0x1C */ ccModelDmaNormal* normalData;
+    /* 0x20 */ ccModelDmaColor* colorData;
+    /* 0x24 */ ccModelDmaST* stData;
+    /* 0x28 */ ccChunkIndex** boneData;
+    /* 0x2C */ unsigned int boneNum;
+    /* 0x30 */ ccBoneData* offsetTbl;
+    /* 0x34 */ unsigned int offsetNum;
+    /* 0x38 */ ccBoneData** bone2Id;
+    /* 0x3C */ unsigned short matrixNum;
+    /* 0x40 */ void* csBoneData;
+    /* 0x44 */ unsigned int csBoneSize;
+} __attribute__((aligned(16))); /* size 0x50 */
+
+class ccModelChunk : public ccChunkBasis {
+public:
+    /* 0x08 */ ccModelChunk* next;
+    /* 0x0C */ ccChunkIndex* hitIndex;
+    /* 0x10 */ ccBbox bbox;
+    /* 0x40 */ float vertexScale;
+    /* 0x44 */ ccChunkIndex** objIndexTbl;
+    /* 0x48 */ signed int objIndexNum;
+    /* 0x4C */ unsigned char blendType;
+    /* 0x4E */ signed short zoffs;
+    /* 0x50 */ unsigned short type;
+    /* 0x52 */ unsigned short mmatNum;
+    /* 0x60 */ ccMmatChunk mmat[1];
+};
+
+class ccHitChunk : public ccChunkBasis {
+public:
+    /* 0x08 */ ccHitChunk* next;
+    /* 0x0C */ ccChunkIndex* modelIndex;
+    /* 0x10 */ HIT_MODEL* hitModel;
+}; /* size 0x14 */
 
 INCLUDE_RODATA("asm/main/nonmatchings/system/libccs", lit3285);
 
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", __ct__14ccStreamReaderFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", __dt__14ccStreamReaderFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", SetStreamBuffer__14ccStreamReaderFPvisPFv_ss);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", SetDataAdrs__14ccStreamReaderFPv);
+ccStreamReader::ccStreamReader()
+{
+}
+ccStreamReader::~ccStreamReader()
+{
+}
+void ccStreamReader::SetStreamBuffer(void* blockAdrs, int blockSize, short blockNum, short (*check)(), short flag)
+{
+    OpenBuffer(blockAdrs, blockSize, blockNum);
+}
+void ccStreamReader::SetDataAdrs(void* dataAdrs)
+{
+    OpenData(dataAdrs);
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", Init__8ccStreamFP14ccStreamReader);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", __ct__8ccStreamFP14ccStreamReader);
+ccStream::ccStream(ccStreamReader* reader)
+{
+    Init(reader);
+    dataTop = 0;
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", GetCCSAdrs__8ccStreamFPCc);
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", GetCCSAdrsNE__8ccStreamFPCc);
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", GetCCSAdrs__8ccStreamFP8ccStream);
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", __dt__8ccStreamFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", DelBboxChunk__8ccStreamFP11ccBboxChunk);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", DelModelChunk__8ccStreamFP12ccModelChunk);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", DelClumpChunk__8ccStreamFP12ccClumpChunk);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", DelPartChunk__8ccStreamFP11ccPartChunk);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", DelObjChunk__8ccStreamFP10ccObjChunk);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", DelEffChunk__8ccStreamFP10ccEffChunk);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", DelHitChunk__8ccStreamFP10ccHitChunk);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", DelMaterialChunk__8ccStreamFP15ccMaterialChunk);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", DelCamChunk__8ccStreamFP10ccCamChunk);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", DelLightChunk__8ccStreamFPv);
+void ccStream::DelBboxChunk(ccBboxChunk* chunk)
+{
+    ccFree(chunk);
+}
+void ccStream::DelModelChunk(ccModelChunk* modelChunk)
+{
+    ccMmatChunk* mmatChunk;
+
+    for (mmatChunk = modelChunk->mmat; mmatChunk < &modelChunk->mmat[modelChunk->mmatNum]; mmatChunk++) {
+        ccFree(mmatChunk->csBoneData);
+        ccFree(mmatChunk->stData);
+        ccFree(mmatChunk->colorData);
+        ccFree(mmatChunk->normalData);
+        ccFree(mmatChunk->vertexData);
+        ccFree(mmatChunk->dmaTagData);
+        ccFree(mmatChunk->offsetTbl);
+        ccFree(mmatChunk->boneData);
+        ccFree(mmatChunk->bone2Id);
+    }
+    ccFree(modelChunk);
+}
+void ccStream::DelClumpChunk(ccClumpChunk* chunk)
+{
+    ccFree(chunk->parentTbl);
+    ccFree(chunk);
+}
+void ccStream::DelPartChunk(ccPartChunk* chunk)
+{
+    ccFree(chunk);
+}
+void ccStream::DelObjChunk(ccObjChunk* chunk)
+{
+    ccFree(chunk);
+}
+void ccStream::DelEffChunk(ccEffChunk* chunk)
+{
+    ccFree(chunk);
+}
+void ccStream::DelHitChunk(ccHitChunk* chunk)
+{
+    ccFree(chunk->hitModel);
+    ccFree(chunk);
+}
+void ccStream::DelMaterialChunk(ccMaterialChunk* chunk)
+{
+    ccFree(chunk);
+}
+void ccStream::DelCamChunk(ccCamChunk* chunk)
+{
+    ccFree(chunk);
+}
+void ccStream::DelLightChunk(void* chunk)
+{
+    ccFree(chunk);
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", DecodeSetup__8ccStreamFv);
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", GetChunkAdrs__8ccStreamFPCcP19ccChunkSearchResult);
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", GetChunkAdrsF__8ccStreamFPCci);
@@ -59,7 +175,13 @@ INCLUDE_ASM("asm/main/nonmatchings/system/libccs", DelSceneObject__8ccStreamFv);
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", __dt__21ccStreamDrawLayerListFv);
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", Draw__21ccStreamDrawLayerListFv);
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", SetTransparency__21ccStreamDrawLayerListFf);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", __ct__13ccShadowChunkFv);
+ccShadowChunk::ccShadowChunk()
+{
+    pri = buffx = buffy = buffw = buffh = zbuffx = zbuffy = 0;
+    multi = 1;
+    shift = 0;
+    length = 1000.0f;
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", InitScene__8ccStreamFP7ccLayerP9ccDrawEnv);
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ccStream_PlaySceneThread__FP6ccTscb);
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", PlayScene__8ccStreamFUiPvUi);

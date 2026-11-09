@@ -23,6 +23,10 @@ public:
     /* 0x16 */ unsigned char multi;
     /* 0x17 */ unsigned char shift;
     /* 0x18 */ float length;
+
+#ifdef CCSHADOWCHUNK_CTOR
+    ccShadowChunk();
+#endif
 }; /* size 0x1c */
 
 class ccShadowPacketList {
