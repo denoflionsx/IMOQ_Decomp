@@ -186,6 +186,23 @@ public:
     void Modify(ccDrawModelParam* param);
 }; /* size 0x94 */
 
+class ccModel_ModelD0 {
+public:
+    /* 0x00 */ _sceDmaTag callTag;
+    /* 0x10 */ unsigned int vif0[8];
+}; /* size 0x30 */
+
+class ccModel_ModelD1 {
+public:
+    /* 0x00 */ _sceDmaTag nextTag;
+}; /* size 0x10 */
+
+class ccModel_ModelPacket {
+public:
+    /* 0x00 */ ccModel_ModelD0 d0;
+    /* 0x30 */ ccModel_ModelD1 d1;
+}; /* size 0x40 */
+
 class ccCamChunk : public ccChunkBasis {
 public:
     /* 0x08 */ ccCamChunk* next;
@@ -2454,7 +2471,69 @@ static void ccSetFogBlendColor(float& fog, unsigned int& fogCol, float zz, int f
 #else
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccSetFogBlendColor__FRfRUifi);
 #endif
+// Splices head..tail into the DMA chain after tag, stepping past CNT/REF-style payloads.
+inline void AddPacketAfter(_sceDmaTag* tag, _sceDmaTag* head, _sceDmaTag* tail)
+{
+    if ((1 << (tag->id >> 4)) & 0x39) {
+        tag = (_sceDmaTag*)((char*)tag + (tag->qwc + 1) * 16);
+    }
+    if ((1 << (tail->id >> 4)) & 0x39) {
+        tail = (_sceDmaTag*)((char*)tail + (tail->qwc + 1) * 16);
+    }
+    tail->next = tag->next;
+    tag->next = head;
+}
+
+// Material UV offset, packed as u | v << 16.
+static inline unsigned int GetMaterialUV(ccMaterial* material)
+{
+    return material ? *(unsigned int*)&material->u : 0;
+}
+
+#ifdef NON_MATCHING
+// Retail hoists the tag constants and the chain-tail address above the tag stores.
+// Builds the mesh's DMA tags on first use, then queues a CALL with the texture-offset row.
+_sceDmaTag* ccSetModelPacket(ccDrawModelParam* param)
+{
+    ccModel_ModelPacket* pk;
+    unsigned int uv;
+
+    if (!param->dmaTagData) {
+        param->dmaTagData = (_sceDmaTag*)param->layer->packetCtrl.GetWork(ccModelDmaTag_GetUseSize(param->vertexNum, param->type));
+        if (!param->dmaTagData) {
+            return 0;
+        }
+        ccModelDmaTag_SetTag(param->dmaTagData, param->vertexNum, param->type);
+        ccModelDmaTag_SetVertex(param->dmaTagData, param->vertexNum, param->type, param->vertexData);
+        ccModelDmaTag_SetNormal(param->dmaTagData, param->vertexNum, param->type, param->normalData);
+        ccModelDmaTag_SetColor(param->dmaTagData, param->vertexNum, param->type, param->colorData);
+        ccModelDmaTag_SetST(param->dmaTagData, param->vertexNum, param->type, param->stData);
+    }
+    pk = (ccModel_ModelPacket*)param->layer->packetCtrl.GetWork(sizeof(ccModel_ModelPacket));
+    if (pk) {
+        uv = GetMaterialUV(param->mmat->material);
+        *(u_long128*)&pk->d0.callTag = 0;
+        pk->d0.callTag.id = 0x50;
+        pk->d0.callTag.qwc = 2;
+        pk->d0.callTag.next = param->dmaTagData;
+        *(u_long128*)&pk->d1.nextTag = 0;
+        pk->d1.nextTag.id = 0x20;
+        pk->d1.nextTag.qwc = 0;
+        AddPacketAfter(&pk->d0.callTag, &pk->d1.nextTag, &pk->d1.nextTag);
+        pk->d0.vif0[0] = 0x11000000;
+        pk->d0.vif0[1] = 0x05000000;
+        pk->d0.vif0[2] = 0x01000104;
+        pk->d0.vif0[3] = 0x30000000;
+        pk->d0.vif0[4] = (uv >> 4) & 0xFF;
+        pk->d0.vif0[5] = (uv >> 20) & 0xFF;
+        *(float*)&pk->d0.vif0[6] = 1.0f / 16.0f;
+        *(float*)&pk->d0.vif0[7] = 1.0f;
+    }
+    return &pk->d0.callTag;
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccSetModelPacket__FP16ccDrawModelParam);
+#endif
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccSetMatrixPacket__FP16ccDrawModelParam);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccSetMaterialPacket__FP16ccDrawModelParam);
 // Runs the VU0 bounding-box microprogram at func; VI1 returns the visibility result.
