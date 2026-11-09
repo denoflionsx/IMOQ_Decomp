@@ -232,7 +232,19 @@ static char* boss08RootAnmTblB[19] = {
 // The barrier animation for a hit. DWARF also lists unused neutral and wave barrier names.
 static char* boss08DmgBarriar = "ANM_ex8bdmg0";
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", boss08BBlurParamCB__FPfPfPUi);
+// Screen blur parameters: a slow scale and rotation wobble at a fixed color.
+static void boss08BBlurParamCB(float* s, float* r, unsigned int* abgr)
+{
+    static float blurRad = 0.0f;
+
+    blurRad += 0.10471976f;
+    if (blurRad > 3.1415927f) {
+        blurRad -= 6.2831855f;
+    }
+    *s = 1.0f + 0.01f * sinf(blurRad);
+    *r = 3.1415927f * (sinf(blurRad) / 1800.0f);
+    *abgr = 0x48808080;
+}
 
 static void ccThBoss08bDelete(void* bs)
 {
