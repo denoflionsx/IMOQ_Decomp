@@ -3,8 +3,10 @@
 #include "include_asm.h"
 #include "source/dtmenu.h"
 #include "source/filelib.h"
+#include "source/sndlib.h"
 #include "system/font.h"
 #include "system/syslayer.h"
+#include "system/system.h"
 #include "system/thread.h"
 
 extern ccFileList flContMenu;
@@ -31,7 +33,32 @@ INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", __ct__8ccDtMenuFv);
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", __dt__8ccDtMenuFv);
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", InitMenuList__8ccDtMenuFv);
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", Disp__8ccDtMenuFv);
-INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", ExceptionDisp__8ccDtMenuFv);
+void ccDtMenu::ExceptionDisp()
+{
+    switch (menu) {
+    case 2:
+        ControllerMenuDisp();
+        break;
+    case 3:
+        VibrationMenuDisp();
+        break;
+    case 4:
+        ScreenMenuDisp();
+        break;
+    case 5:
+        SoundMenuDisp();
+        break;
+    case 9:
+        SaveMenuDisp();
+        break;
+    case 10:
+        VoiceMenuDisp();
+        break;
+    case 11:
+        StrwinMenuDisp();
+        break;
+    }
+}
 void ccDtMenu::StillOff()
 {
     still = 0;
@@ -43,7 +70,38 @@ int ccDtMenu::CheckMenuType()
 {
     return menu != menuNext ? 12 : menu;
 }
-INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", Select__8ccDtMenuFii);
+// Moves the cursor with up/down; flag bit 1 clamps instead of wrapping.
+void ccDtMenu::Select(int a, int flag)
+{
+    ccMenuList* ml = &menuListDt[menu];
+
+    if (ml->y > 0) {
+        if (ccSys->pad[0].repeat & 0x1000) {
+            ml->select--;
+            ccSeOn(0x11);
+        }
+        else if (ccSys->pad[0].repeat & 0x4000) {
+            ml->select++;
+            ccSeOn(0x11);
+        }
+        if (ml->select < 0) {
+            if (flag & 2) {
+                ml->select = 0;
+            }
+            else {
+                ml->select = ml->y - 1;
+            }
+        }
+        else if (ml->select >= ml->y) {
+            if (flag & 2) {
+                ml->select = ml->y - 1;
+            }
+            else {
+                ml->select = 0;
+            }
+        }
+    }
+}
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", SelectXY__8ccDtMenuFiiiiiii);
 INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit984);
 INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit985);
