@@ -136,6 +136,7 @@ public:
     void DelLightChunk(void* chunk);
     void GetChunkAdrs(const char* name, ccChunkSearchResult* result);
     void PlaySceneMain(ccTscb* tscb, void* func, unsigned int flag);
+    void ResetScene();
 #endif
 }; /* size 0x190 */
 typedef char check_size_ccStream[sizeof(ccStream) == 0x190 ? 1 : -1];

@@ -58,6 +58,20 @@ public:
 
 extern ccStream* ccscRoot;
 
+class ccAnmIndex {
+public:
+    /* 0x00 */ void* work;
+    /* 0x04 */ void* subst;
+    /* 0x08 */ unsigned short ccstag;
+    /* 0x0A */ unsigned char flag;
+}; /* size 0xc */
+
+// Only the animation hook is needed here; the layout lives in libcc3d.
+class ccEffObj {
+public:
+    void EndAnm();
+};
+
 class ccHitChunk : public ccChunkBasis {
 public:
     /* 0x08 */ ccHitChunk* next;
@@ -179,9 +193,74 @@ void ccStream::DelLightChunk(void* chunk)
     ccFree(chunk);
 }
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", DecodeSetup__8ccStreamFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", GetChunkAdrs__8ccStreamFPCcP19ccChunkSearchResult);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", GetChunkAdrsF__8ccStreamFPCci);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", GetSubstAdrsF__8ccStreamFPCci);
+// Chunk names starting with '#' are external references and never match.
+void ccStream::GetChunkAdrs(const char* name, ccChunkSearchResult* result)
+{
+    int i;
+    ccChunkIndex* index;
+    ccSearchChunkName tmp;
+
+    ccSetSearchChunkName(tmp, name);
+    for (i = 0; i < chunkIndexNum; i++) {
+        if (chunkIndex[i].path[0] != '#') {
+            index = ccMatchIndex(tmp, &chunkIndex[i]);
+            if (index) {
+                result->SetTbl(index->chunk);
+            }
+        }
+    }
+}
+// Halts on a missing chunk unless f is set.
+ccChunkBasis* ccStream::GetChunkAdrsF(const char* name, int f)
+{
+    int i;
+    ccChunkIndex* index;
+    ccSearchChunkName tmp;
+
+    ccSetSearchChunkName(tmp, name);
+    for (i = 0; i < chunkIndexNum; i++) {
+        if (chunkIndex[i].path[0] != '#') {
+            index = ccMatchIndex(tmp, &chunkIndex[i]);
+            if (index) {
+                return index->chunk;
+            }
+        }
+    }
+    if (!f) {
+        ccHalt();
+    }
+    return 0;
+}
+// While a scene plays, substitutes come from its animation index instead.
+void* ccStream::GetSubstAdrsF(const char* name, int f)
+{
+    ccSearchChunkName tmp;
+    ccChunkIndex* index;
+    unsigned int l_chunkIndexNum;
+    ccChunkIndex* l_chunkIndex;
+    ccAnmIndex* l_anmIndex;
+    unsigned int i;
+
+    l_chunkIndexNum = chunkIndexNum;
+    l_chunkIndex = chunkIndex;
+    l_anmIndex = anmIndex;
+    ccSetSearchChunkName(tmp, name);
+    for (i = 0; i < l_chunkIndexNum; i++) {
+        if (l_chunkIndex[i].path[0] != '#') {
+            index = ccMatchIndex(tmp, &l_chunkIndex[i]);
+            if (index) {
+                if (state & 8) {
+                    return l_anmIndex[i].subst;
+                }
+                return l_chunkIndex[i].subst;
+            }
+        }
+    }
+    if (!f) {
+        ccHalt();
+    }
+    return 0;
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ConvALCNum_Obj__FP14ccStreamReaderRPUcP16ccAnmIndexCntTblRUi);
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ConvALCNum_Camera__FP14ccStreamReaderRPUcP16ccAnmIndexCntTblRUi);
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ConvALCNum_ModelVertex__FP14ccStreamReaderRPUcP16ccAnmIndexCntTblRUi);
@@ -253,5 +332,27 @@ void ccStream::EndScene()
     }
     state &= ~8;
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ResetScene__8ccStreamFv);
+void ccStream::ResetScene()
+{
+    ccAnmIndex* l_anmIndex;
+    int l_indexNum;
+    int i;
+
+    if (frameOffsetTbl) {
+        readBuff = reader;
+        frameCnt = 0;
+        frameNow = 0;
+        error = 0;
+        ctrl = 0x20;
+        section = 2;
+        state &= ~0x34;
+        l_indexNum = chunkIndexNum;
+        l_anmIndex = anmIndex;
+        for (i = 0; i < l_indexNum; i++) {
+            if (l_anmIndex[i].ccstag == 0xE00 && l_anmIndex[i].subst) {
+                ((ccEffObj*)l_anmIndex[i].subst)->EndAnm();
+            }
+        }
+    }
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", PrtDebugStatus__8ccStreamFii);
