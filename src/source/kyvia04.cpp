@@ -95,6 +95,12 @@ static inline void SetDammyCam(kyviaCore* c, ccBossCam* cam)
     c->DammyBossCam = cam;
 }
 
+// Inferred inline API; the name is ours.
+static inline void SetPause(ccParticleGenerator* gp, int f)
+{
+    gp->pauseFlag = f;
+}
+
 static inline void SetZrotControl(ccBossCam* c, unsigned char f)
 {
     c->ZrotControlFlg = f;
@@ -275,6 +281,8 @@ public:
     static void Kyvia_HellE_Damage(ccChar* target);
     int CheckCorePoint();
     ccChar* KyviaRndTarget();
+    void SwitchGateON(int n);
+    void SwitchGateOFF(int n);
     void Main();
     void Think();
     void SwitchActionPattern();
@@ -649,8 +657,70 @@ int ccBossKyvia04::CheckCorePoint()
     }
     return 0;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", SwitchGateON__13ccBossKyvia04Fi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", SwitchGateOFF__13ccBossKyvia04Fi);
+// Closes gate n: its wall effect resumes and the next gate's effects pause.
+void ccBossKyvia04::SwitchGateON(int n)
+{
+    switch (n) {
+    case 1:
+        ((EVENTAREAB8*)worldman->eventmap)->HitDisable(0);
+        SetPause(WallGp[0], 1);
+        SetPause(WallGp2[0], 1);
+        SetPause(WallGp[1], 0);
+        SetPause(WallGp2[1], 0);
+        SetPause(CoreAppGp[1], 0);
+        SetPause(CoreAppGp2[1], 0);
+        break;
+    case 2:
+        ((EVENTAREAB8*)worldman->eventmap)->HitDisable(1);
+        SetPause(WallGp[1], 1);
+        SetPause(WallGp2[1], 1);
+        SetPause(WallGp[2], 0);
+        SetPause(WallGp2[2], 0);
+        SetPause(CoreAppGp[2], 0);
+        SetPause(CoreAppGp2[2], 0);
+        break;
+    case 3:
+        ((EVENTAREAB8*)worldman->eventmap)->HitDisable(2);
+        SetPause(WallGp[2], 1);
+        SetPause(WallGp2[2], 1);
+        SetPause(WallGp[3], 0);
+        if (WallGp2[3]) {
+            SetPause(WallGp2[3], 0);
+        }
+        SetPause(CoreAppGp[3], 0);
+        SetPause(CoreAppGp2[3], 0);
+        break;
+    }
+}
+// Opens gate n and removes the previous gate's wall effects.
+void ccBossKyvia04::SwitchGateOFF(int n)
+{
+    switch (n) {
+    case 2:
+        ((EVENTAREAB8*)worldman->eventmap)->HitEnable(0);
+        SetPause(WallGp[0], 0);
+        SetPause(WallGp2[0], 0);
+        break;
+    case 3:
+        ((EVENTAREAB8*)worldman->eventmap)->HitEnable(1);
+        SetPause(WallGp[1], 0);
+        SetPause(WallGp2[1], 0);
+        WallGp[0]->ParticleKill();
+        WallGp2[0]->ParticleKill();
+        break;
+    case 4:
+        ((EVENTAREAB8*)worldman->eventmap)->HitEnable(2);
+        SetPause(WallGp[2], 0);
+        SetPause(WallGp2[2], 0);
+        WallGp[1]->ParticleKill();
+        WallGp2[1]->ParticleKill();
+        WallGp[3]->ParticleKill();
+        if (WallGp2[3]) {
+            WallGp2[3]->ParticleKill();
+        }
+        break;
+    }
+}
 // Pulls each party member to a random point around Pos.
 void ccBossKyvia04::TogetherCharPos(float* Pos, int ExFlg)
 {
