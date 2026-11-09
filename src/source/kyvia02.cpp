@@ -29,6 +29,7 @@ extern ccParticleGeneratorParam KyviaDmgGenerator[];
 extern ccParticleForceFieldParam KyviaDmgGeneratorForceField[];
 
 void ccClearSpcCondition();
+void ccSeOnNote(int code, char note);
 int ccBossEffMeteoriteMissileCreate(float (*pos)[4], float r, int n, int type, int (*func)(float*), ccBossCam* cam);
 
 // Inferred inline APIs; the names are ours.
@@ -234,7 +235,7 @@ public:
     void Slave();
     void ThunderboltAtk();
     void ThunderDmg();
-    int ThunderSound();
+    unsigned char ThunderSound();
     int EntrySlave(int sn, int on);
 
     // Follows the disc from behind. The name is ours.
@@ -267,6 +268,12 @@ typedef char check_size_ccBossKyvia02[sizeof(ccBossKyvia02) == 0x29730 ? 1 : -1]
 
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia02", Kyvia02AnmTbl);
+
+// Full-screen lightning flash. The name is ours.
+static inline void ThunderFlash(int t, int c)
+{
+    scFadeDef->EntryFlash(t, c, 0.0f, 0.0f, 512.0f, 384.0f);
+}
 
 void ccThKyvia02Delete(void* bs)
 {
@@ -1002,36 +1009,160 @@ void ccBossKyvia02::MegidFlame()
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia02", ThunderboltAtk__13ccBossKyvia02Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia02", ThunderDmg__13ccBossKyvia02Fv);
-#ifdef NON_MATCHING
+// Thunder strikes on a per-type schedule; the last one lands at ThunderTime.
+void ccBossKyvia02::ThunderDmg()
+{
+    switch (ThunderType) {
+    case 0:
+        if (actCount == 10) {
+            ThunderFlash(10, 0x50FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x2D);
+            ccSeOn(0x44);
+            ccSeOn(0x44);
+            ccSeOnNote(0x27, 0x41);
+        }
+        if (actCount == 25) {
+            ThunderFlash(10, 0x60FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x2D);
+            ccSeOn(0x44);
+            ccSeOn(0x44);
+            ccSeOnNote(0x27, 0x41);
+        }
+        if (actCount == 30) {
+            ThunderFlash(15, 0x30FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x2D);
+            ccSeOn(0x44);
+            ccSeOn(0x44);
+            ccSeOnNote(0x27, 0x41);
+        }
+        if (actCount == 50) {
+            ThunderFlash(10, 0x50FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x2D);
+            ccSeOn(0x44);
+            ccSeOn(0x44);
+            ccSeOnNote(0x27, 0x41);
+        }
+        if (actCount == 78) {
+            ThunderFlash(5, 0x60FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x2D);
+            ccSeOn(0x44);
+            ccSeOn(0x44);
+            ccSeOnNote(0x27, 0x41);
+        }
+        if (actCount == ThunderTime) {
+            ThunderFlash(10, 0x08FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x2D);
+            ccSeOn(0x44);
+            ccSeOnNote(0x23, 0x2D);
+        }
+        break;
+    case 1:
+        if (actCount == 5) {
+            ThunderFlash(10, 0x50FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x2D);
+            ccSeOn(0x44);
+            ccSeOn(0x44);
+            ccSeOnNote(0x27, 0x41);
+        }
+        if (actCount == 20) {
+            ThunderFlash(10, 0x60FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x2D);
+            ccSeOn(0x44);
+            ccSeOn(0x44);
+            ccSeOnNote(0x27, 0x41);
+        }
+        if (actCount == 40) {
+            ThunderFlash(15, 0x30FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x2D);
+            ccSeOn(0x44);
+            ccSeOn(0x44);
+            ccSeOnNote(0x27, 0x41);
+        }
+        if (actCount == 55) {
+            ThunderFlash(10, 0x50FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x2D);
+            ccSeOn(0x44);
+            ccSeOn(0x44);
+            ccSeOnNote(0x27, 0x41);
+        }
+        if (actCount == 80) {
+            ThunderFlash(5, 0x60FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x2E);
+            ccSeOn(0x44);
+            ccSeOn(0x44);
+            ccSeOnNote(0x27, 0x41);
+        }
+        if (actCount == ThunderTime) {
+            ThunderFlash(10, 0x08FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x2E);
+            ccSeOn(0x44);
+            ccSeOnNote(0x23, 0x2D);
+        }
+        break;
+    case 2:
+        if (actCount == 25) {
+            ThunderFlash(10, 0x50FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x2D);
+            ccSeOn(0x44);
+            ccSeOnNote(0x27, 0x41);
+        }
+        if (actCount == 50) {
+            ThunderFlash(10, 0x60FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x2D);
+            ccSeOn(0x44);
+            ccSeOnNote(0x27, 0x41);
+        }
+        if (actCount == 75) {
+            ThunderFlash(15, 0x30FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x2E);
+            ccSeOn(0x44);
+            ccSeOnNote(0x27, 0x41);
+        }
+        if (actCount == 80) {
+            ThunderFlash(10, 0x50FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x2E);
+            ccSeOn(0x44);
+            ccSeOnNote(0x27, 0x41);
+        }
+        if (actCount == 90) {
+            ThunderFlash(5, 0x60FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x2E);
+            ccSeOn(0x44);
+            ccSeOnNote(0x27, 0x41);
+        }
+        if (actCount == ThunderTime) {
+            ThunderFlash(10, 0x08FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x2E);
+            ccSeOn(0x44);
+            ccSeOnNote(0x23, 0x2D);
+        }
+        break;
+    }
+}
 // Lightning flashes and thunder; returns 1 when the sequence ends.
-// Retail loads the flash width before mirroring the zero y.
-int ccBossKyvia02::ThunderSound()
+unsigned char ccBossKyvia02::ThunderSound()
 {
     actCount++;
     if (actCount == 10) {
-        scFadeDef->EntryFlash(10, 0x50FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+        ThunderFlash(10, 0x50FFFFFF);
         ccSeOn(0x29);
     }
     if (actCount == 25) {
-        scFadeDef->EntryFlash(2, 0x60FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+        ThunderFlash(2, 0x60FFFFFF);
     }
     if (actCount == 30) {
-        scFadeDef->EntryFlash(10, 0x30FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+        ThunderFlash(10, 0x30FFFFFF);
     }
     if (actCount == 50) {
-        scFadeDef->EntryFlash(6, 0x50FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+        ThunderFlash(6, 0x50FFFFFF);
     }
     if (actCount == 80) {
-        scFadeDef->EntryFlash(5, 0x60FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+        ThunderFlash(5, 0x60FFFFFF);
         actCount = 0;
         return 1;
     }
     return 0;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia02", ThunderSound__13ccBossKyvia02Fv);
-#endif
 void ccBossKyvia02::Slave()
 {
     int sn;
