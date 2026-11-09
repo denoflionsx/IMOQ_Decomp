@@ -25,6 +25,8 @@
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
 class ccParticleGenerator;
+class ccBufferSampling;
+class ccLayer;
 class ccTscb;
 
 class ccBoss08KillerEye : public ccBoss {
@@ -132,6 +134,52 @@ extern int compulsionGameOver;
 
 void ccEntryCmnd(ccChar* cmnd);
 void ccItemSkillCompel(ccChar* cp, ccChar* tp, int id, int anm);
+
+class ccBossBlur {
+public:
+    /* 0x00 */ ccLayer* m_defLayer;
+    /* 0x04 */ ccLayer* m_setLayer;
+    /* 0x08 */ ccBufferSampling* m_bs;
+    /* 0x0C */ float m_scale;
+    /* 0x10 */ float m_endScale;
+    /* 0x14 */ float m_rot;
+    /* 0x18 */ float m_endRot;
+    /* 0x1C */ unsigned int m_abgr;
+    /* 0x20 */ unsigned int m_endAbgr;
+    /* 0x24 */ int m_enabled;
+    /* 0x28 */ int m_exit;
+    /* 0x2C */ void (*m_func)(float*, float*, unsigned int*);
+
+    // Helper names are ours; DWARF records no inline blur methods.
+    void Hold()
+    {
+        m_enabled = 0;
+        m_endScale = m_scale;
+        m_endRot = m_rot;
+        m_endAbgr = m_abgr;
+    }
+
+    void SetFunc(void (*func)(float*, float*, unsigned int*))
+    {
+        m_func = func;
+    }
+
+    void SetAbgr(unsigned int abgr)
+    {
+        m_abgr = abgr;
+    }
+
+    void SetScale(float scale)
+    {
+        m_scale = scale;
+    }
+
+    void Resume()
+    {
+        m_enabled = 1;
+        m_exit = 0;
+    }
+}; /* size 0x30 */
 
 class ccBossEffManager {
 public:
@@ -245,8 +293,66 @@ void _RefrectLaserCB(ccChar* ch)
     eye = (ccBoss08Eye*)ch;
     eye->Order(23);
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_c", lit1152_6AB828);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", __ct__10ccBoss08_cFv);
+inline void CopyPosOf(float* d, ccChar* c)
+{
+    sceVu0CopyVector(d, c->pos);
+}
+
+inline void CopyDircOf(float* d, ccChar* c)
+{
+    sceVu0CopyVector(d, c->dirc);
+}
+
+ccBoss08_c::ccBoss08_c()
+{
+    int i;
+    ccBoss08KillerEye* eye;
+
+    SetBaseParam(ccGetBossParam(9), &param);
+    actAnmTbl = boss08cAnmTbl;
+    OffExit();
+    OnDraw();
+    OnBodyHit();
+    OnCheatHP();
+    CopyPosOf(pos, (ccChar*)plw.pw);
+    CopyDircOf(dirc, (ccChar*)plw.pw);
+    pos[1] -= 500.0f;
+    sceVu0CopyVector(bodyHit.pos, pos);
+    bodyHit.radius = base->width;
+    bodyHit.height = base->height;
+    bodyHit.type = base->type;
+    bodyHit.SetHitSW(bodyHitSW);
+    ccsc = ccStream::GetCCSAdrs("x81");
+    anm = new ccAnm;
+    anm->SetAnm(ccsc, actAnmTbl[0], 0);
+    dmyEye = (ccDummyPosChunk*)ccsc->GetChunkAdrsF("DMY_dummy1", 0);
+    anmw = new ccAnm;
+    anmw->SetAnm(ccscEff, "ANM_xx11wave", 0);
+    ccEntryCmnd(this);
+    SetupSlave();
+    InitCenterPos();
+    InitStageEffect();
+    ChangeAction(0, 0, 1);
+    cheatHP = 0;
+    SetPatternMode(0);
+    m_bossEff = 0;
+    ZERO_VECTOR(m_camSpeed);
+    ZERO_VECTOR(m_eyeCenterOffset);
+    OffPauseSlave();
+    m_slvAtkMode = 1;
+    m_attackIndex = 0;
+    cmn_thisPtr = this;
+    InitBossCamera(450.0f, 1000.0f);
+    bossCam->Xrot = atan2f(350.0f, 1000.0f);
+    bossBlur->Resume();
+    bossBlur->SetAbgr(0x48808080);
+    bossBlur->SetScale(1.01f);
+    eye = m_killerEyeTbl;
+    for (i = 0; i < 3; i++) {
+        eye->SetMaster(this, i);
+        eye++;
+    }
+}
 ccBoss08_c::~ccBoss08_c()
 {
     ccBoss08Eye* eyeTbl;
