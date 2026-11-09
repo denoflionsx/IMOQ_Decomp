@@ -75,6 +75,7 @@ void ccSeOffLoop(int code, int id);
 void ccSeOnNote(int code, char note);
 void ccHitMarkDisp(ccChar* v, ccChar* p);
 void ccItemSkillCompel(ccChar* cp, ccChar* tp, int id, int anm);
+int ccCalcTagPos(float (&pos)[4], int (&scr)[4], float* offset);
 void effSmokeRock(float* pos, float* rot, float scale, int num, int type, int life);
 void ccEnemyEffDust(float* lpos, int num, float scale);
 extern ccParticleForceFieldParam g_leafMarkerFF[];
@@ -2327,7 +2328,94 @@ void ccBoss03Leaf::OnThinkFire()
         ((ccBoss03*)master)->OnFireEnd();
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkCountDown__12ccBoss03LeafFv);
+void ccBoss03Leaf::OnThinkCountDown()
+{
+    ccBoss03* boss = (ccBoss03*)master;
+    sceVu0FVECTOR p;
+    sceVu0FVECTOR offset;
+    int fp[4];
+    sceVu0FVECTOR mp;
+    sceVu0FVECTOR scale;
+
+    if (!m_bPrepareExplode && actCount++ >= 0) {
+        if (CheckBlink()) {
+            SetBlinkTime((unsigned int)(m_expCntr * 15 * 2) / 450);
+            if (m_bBlink) {
+                // FAKEMATCH: retail computes and clamps this note but never uses it.
+                char n = 10 - (char)(m_expCntr * 10 / 450 / 2);
+
+                if (n > 10) {
+                    n = 10;
+                }
+            }
+            EntryAfterImageAnm(anm, pos, dirc, &m_eai);
+        }
+        if (m_blinkBaseTime) {
+            m_expAlphaSpd = (100.0f - m_expBaseAlpha) / m_blinkBaseTime;
+            m_expScaleSpd = 0.5f / m_blinkBaseTime;
+        }
+        if (m_bBlink) {
+            m_expAlpha -= m_expAlphaSpd;
+            m_expScale -= m_expScaleSpd;
+        }
+        else {
+            m_expAlpha += m_expAlphaSpd;
+            m_expScale += m_expScaleSpd;
+        }
+        if (m_expScale < 1.0f) {
+            m_expScale = 1.0f;
+        }
+        m_expBaseAlpha += 0.11111111f;
+        if (!(m_expBaseAlpha <= 50.0f)) {
+            m_expBaseAlpha = 50.0f;
+        }
+        if (!(m_expAlpha <= 100.0f)) {
+            m_expAlpha = 100.0f;
+        }
+        else if (m_expAlpha < m_expBaseAlpha) {
+            m_expAlpha = m_expBaseAlpha;
+        }
+        if (m_expCntr-- == 0) {
+            m_expCntr = 0;
+            PrepareExplode();
+            if (boss->CheckActNum() != 27) {
+                boss->m_fPrevRise = boss->pos[2];
+                if (boss->CheckActNum() == 4) {
+                    boss->m_bPrepareExplodeAll = 1;
+                }
+                else if (boss->stop || boss->condition.hold) {
+                    boss->m_bPrepareExplodeAll = 1;
+                }
+                else {
+                    boss->m_bExplosion = 1;
+                    boss->moveSpd = 0.0f;
+                    boss->ChangeAction(27, 3, 4);
+                    boss->m_bPrepareExplodeAll = 0;
+                }
+            }
+            ccDeleteCmnd(this);
+        }
+    }
+    ZERO_VECTOR(offset);
+    sceVu0CopyVector(p, pos);
+    offset[2] += 100.0f;
+    if (ccCalcTagPos(p, fp, offset)) {
+        font->SetType(1);
+        font->SetColor(7);
+        font->SetPos(fp[0], fp[1]);
+        font->ctrl |= 0x10;
+        font->MakeSignedNum(2, (long)((m_expCntr + 29) / 30.0f));
+    }
+    ZERO_VECTOR(offset);
+    ZERO_VECTOR(scale);
+    ZERO_VECTOR(mp);
+    sceVu0CopyVector(mp, pos);
+    scale[0] = scale[1] = scale[2] = 3.0f;
+    m_leafMarker.m_transparency = m_expAlpha / 100.0f;
+    sceVu0CopyVector(m_leafMarker.m_pos, mp);
+    sceVu0CopyVector(m_leafMarker.m_scale, scale);
+    m_leafMarker.Draw();
+}
 void ccBoss03Leaf::OnThinkDestroy()
 {
     if (anmStatus) {
