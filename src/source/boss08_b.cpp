@@ -1132,7 +1132,126 @@ void ccBoss08_b::OnThinkSetupBarrier()
     }
 }
 
+#ifdef NON_MATCHING
+// The first SpdDown call loads its float arguments in a different order (float-node arena state).
+// Drives in a star pattern: one 150-degree turn, then three 120-degree turns.
+void ccBoss08_b::OnThinkRandomDrive()
+{
+    float next;
+    sceVu0FMATRIX mat;
+    sceVu0FVECTOR offset;
+    sceVu0FVECTOR tposP;
+    unsigned int rnd;
+
+    if (stop || condition.hold) {
+        moveSpd = 0.0f;
+        ZERO_VECTOR(moveVector);
+        return;
+    }
+    switch (actProccess) {
+    case 0:
+        if (bossCam) {
+            bossCam->lock = 1;
+        }
+        LockPlayer(1);
+        moveSpd = 0.0f;
+        actProccess++;
+        ZERO_VECTOR(m_rdInfo.tpos);
+        m_rdInfo.nextDirc = 0.0f;
+        m_rdInfo.speed = 0.0f;
+        m_rdInfo.proccessCount = 0;
+        m_rdInfo.aiCount = 0;
+        next = ccGetDirc(centerPosP, posP);
+        m_rdInfo.nextDirc = next;
+        m_rdInfo.speed = 10.0f;
+        ZERO_VECTOR(offset);
+        offset[0] = 250.0f;
+        sceVu0UnitMatrix(mat);
+        sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+        sceVu0RotMatrixZ(mat, mat, next);
+        sceVu0ApplyMatrix(offset, mat, offset);
+        sceVu0AddVector(m_rdInfo.tpos, posP, offset);
+        ccTransPosP2W(m_rdInfo.tpos, m_rdInfo.tpos);
+        break;
+    case 1:
+        switch (m_rdInfo.proccessCount) {
+        case 0:
+            ccTransPosW2P(tposP, m_rdInfo.tpos);
+            if (actCount++ == 25) {
+                float d;
+
+                actCount = 0;
+                d = m_rdInfo.nextDirc;
+                d += 2.617994f;
+                if (d > 3.1415927f) {
+                    d -= 6.2831855f;
+                }
+                if (d < -3.1415927f) {
+                    d += 6.2831855f;
+                }
+                m_rdInfo.nextDirc = d;
+                m_rdInfo.proccessCount++;
+                m_rdInfo.speed = 50.0f;
+            }
+            break;
+        case 1:
+        case 2:
+        case 3:
+            if (actCount++ == 30) {
+                float d;
+
+                d = m_rdInfo.nextDirc;
+                d += 2.0943952f;
+                if (d > 3.1415927f) {
+                    d -= 6.2831855f;
+                }
+                actCount = 0;
+                m_rdInfo.nextDirc = d;
+                m_rdInfo.proccessCount++;
+            }
+            break;
+        case 4:
+            ZERO_VECTOR(moveVector);
+            actProccess++;
+            return;
+        }
+        ZERO_VECTOR(offset);
+        offset[0] = m_rdInfo.speed;
+        sceVu0UnitMatrix(mat);
+        sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+        sceVu0RotMatrixZ(mat, mat, m_rdInfo.nextDirc);
+        sceVu0ApplyMatrix(moveVector, mat, offset);
+        if (m_rdInfo.aiCount++ == 2) {
+            m_rdInfo.aiCount = 0;
+            EntryAfterImage(&m_eaiRD);
+        }
+        break;
+    case 2:
+        rnd = ccRand() & 0xFF;
+        if (rnd < 0x80) {
+            ChangeAction(0, 1, 0);
+        }
+        else if (rnd < 0xF0) {
+            SpdDown(0.0f, 5.0f);
+            ChangeAction(4, 3, 4);
+            actCount = 0;
+        }
+        else {
+            SpdDown(0.0f, 5.0f);
+            ChangeAction(5, 3, 4);
+            actCount = 0;
+        }
+        UnlockPlayer();
+        if (bossCam) {
+            bossCam->lock = 0;
+        }
+        break;
+    }
+    ccSetDirc(&dirc[2], moveDirc, 0x100);
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkRandomDrive__10ccBoss08_bFv);
+#endif
 
 // Spawns one free body element on a random arc around the target.
 void ccBoss08_b::_EntryElement()
