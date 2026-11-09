@@ -19,6 +19,9 @@
 #include "system/libccs2.h"
 #include "system/syshelper.h"
 
+void ccVoiceRequest(int grp, int num); // source/sndlib.cpp
+void effEvolvePG(ccChar* p);          // source/effect.cpp
+
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
 class FOOD_PARAM {
@@ -329,7 +332,51 @@ void ccPGuso::evoAct()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", evoActChibi2__7ccPGusoFv);
+// Grows the chick into a young pig.
+void ccPGuso::evoActChibi2()
+{
+    switch (evonum) {
+    case 0:
+        dmylevel = 1;
+        SetBaseParam(ccGetNpcParam(0x9B));
+        inuID = 0x9B;
+        changeAnmPG(4, pgPtr->dmylevel);
+        evonum++;
+        ccVoiceRequest(-2, 0x25);
+        break;
+    case 1:
+        if (anm->frameNow >= 60) {
+            grow.level = dmylevel;
+            changeAnmPG(0, dmylevel);
+            scale[0] = pgScale = 1.5f;
+            scale[1] = pgScale;
+            scale[2] = pgScale;
+            *gSaveParam = grow;
+            evonum++;
+            evocnt = 0;
+        }
+        else {
+            if (anm->frameNow < 30) {
+                scale[1] += 0.01f;
+                scale[2] += 0.04f;
+            }
+            else {
+                scale[1] += 0.01f;
+                scale[2] -= 0.02f;
+            }
+            if (anm->frameNow == 30) {
+                effEvolvePG(this);
+            }
+        }
+        break;
+    case 2:
+        if (evocnt++ > 90) {
+            actProcess = 3;
+            evonum++;
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", evoActPon1__7ccPGusoFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", evoActPon2__7ccPGusoFv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1899_5EE6B0);
