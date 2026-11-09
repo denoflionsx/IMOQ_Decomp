@@ -30,6 +30,7 @@ CONTEXT = 'tools/buildtools/mwcc_context.cpp'
 BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -str readonly -Iinclude'
 DEFAULT_FLAGS = '-O2,p -inline auto'
 GCC_FLAGS = {
+    'sdk/malloc_extend_top': '-O2 -G0',
     'sdk/CB_DelayTh': '-O2 -G0',
     'sdk/kputchar': '-O2 -G0',
     'sdk/__divdi3': '-O2 -G0',

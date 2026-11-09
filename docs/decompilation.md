@@ -2171,3 +2171,26 @@ ncmd send 4096, read completion 144, read position 16, scmd receive 1056,
 and scmd send 1032 bytes. The current YAML places the leading stamp in
 the preceding data interval; integration must restore that ownership
 boundary. All linked code and state remain assembly-owned for now.
+
+
+`sdk/malloc_extend_top.c` restores both `malloc_extend_top` and
+`_malloc_r` from typed m2c and newlib's public-domain
+[dlmalloc 2.6.4](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/stdlib/mallocr.c).
+The allocator retains 32-bit chunk words, 16-byte alignment, 4,096-byte
+heap pages, and EE's 64-bit `long` accounting. The original
+`SIZE_T_SMALLER_THAN_LONG` subtraction avoids unsigned wrap when a bin
+chunk is smaller than the request. The 16-byte alignment configuration
+also skips adjacent small bins that cannot contain aligned chunk sizes.
+
+The extension helper preserves foreign-sbrk detection, alignment
+correction, double fenceposts, old-top release, and both high-water
+marks. Allocation retains exact-bin selection, last-remainder splitting,
+ordered large bins, block-bit scanning, and top-chunk fallback. The bin
+initializer uses the original relocatable self-references rather than
+fixed addresses.
+
+The default EE GCC 2.96 profile reproduces both routines exactly:
+`0x258` and `0x728` instruction bytes. The complete unit, including the
+128 bin heads and all allocator configuration/statistics data, links
+from C. Existing free/trim source and its separate matching status are
+unchanged.
