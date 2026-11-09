@@ -1934,3 +1934,34 @@ Restoring that type reproduces every instruction with the default
 EE GCC 2.96 profile. The complete unit links from C, including its private
 256-byte leading-zero lookup table. No runtime helper is exported merely
 to recover its inlined code.
+
+`sdk/_lf_bind.c` reconstructs all eighteen SIF loadfile routines from typed
+m2c and the shared RPC interface. The
+[SDK reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libkernl/eeloadfile.c)
+corroborates the global request buffer and version-stamp protocol; retail
+here also has stop/unload and module-search calls. A 512-byte buffer is
+shared between requests and replies. Its 252-byte argument block uses a
+record assignment when clamped, reproducing the aligned/unaligned copy
+paths without handwritten CPU assembly. Shorter copies retain `memcpy`.
+
+Binding retains the empty retry delay, publishes the bound state before
+querying the server stamp, and propagates that query's failure. Version
+checks accept either matching stamps or the four-dot wildcard. Module
+result pointers remain unconditional writes; wrapper calls supply their
+own local result slot. ELF loading copies only entry point and GP, and
+IOP memory access retains byte/halfword/word widths and distinct invalid-
+type errors. Negative argument lengths retain retail's unchecked copy
+behavior rather than adding validation.
+
+EE GCC 2.9 reproduces the instruction stream. Initializing the local
+library-stamp pointer before the server-stamp pointer restores version-
+check address scheduling. Raw comparisons retain private-buffer interior
+and string-pool relocation-name differences; linked verification covers
+the actual addresses. The private buffer/client retain 64-byte alignment,
+followed by the four-byte server stamp. Their `0x22C` BSS bytes precede
+next-section alignment; the eight data bytes and twelve string bytes
+retain order and ownership. The state word retains eight-byte alignment.
+The following IOP reset packet needs 64-byte alignment, corroborated by
+its DMA/cache-line role and the SDK reconstruction; its extraction
+metadata now preserves that boundary instead of relying on the previous
+BSS span to supply the gap. All text and data link from C.

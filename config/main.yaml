@@ -111,7 +111,7 @@ segments:
   - [0x1c200, asm, sdk/sceSifInitRpc]
   - [0x1d160, asm, sdk/_sceFsIobSemaMK]
   - [0x207f8, c, sdk/sceSifInitIopHeap]
-  - [0x20af8, asm, sdk/_lf_bind]
+  - [0x20af8, c, sdk/_lf_bind]
   - [0x21858, asm, sdk/sceSifResetIop]
   - [0x21b08, asm, sdk/SetTLBHandler]
   - [0x22040, hasm, sdk/_kTLBException]
@@ -315,7 +315,7 @@ segments:
   - [0x1f7f98, data, sdk/sceSifInitRpc]
   - [0x1f7fa0, data, sdk/_sceFsIobSemaMK]
   - [0x1f8038, .data, sdk/sceSifInitIopHeap]
-  - [0x1f8040, data, sdk/_lf_bind]
+  - [0x1f8040, .data, sdk/_lf_bind]
   - [0x1f8048, data, sdk/SetTLBHandler]
   - [0x1f8688, data, sdk/supplement_crt0]
   - [0x1f86a0, data, sdk/osdsrc]
@@ -394,7 +394,7 @@ segments:
   - [0x2490c8, .rodata, sdk/QueueInit]
   - [0x249140, rodata, sdk/kputchar]
   - [0x2492a0, rodata, sdk/_sceFsIobSemaMK]
-  - [0x249310, rodata, sdk/_lf_bind]
+  - [0x249310, .rodata, sdk/_lf_bind]
   - [0x249320, rodata, sdk/sceSifResetIop]
   - [0x249350, rodata, sdk/SetTLBHandler]
   - [0x2493d0, rodata, sdk/sceSdRemoteInit]
@@ -875,7 +875,7 @@ segments:
   - {start: 0x278880, type: bss, vram: 0x37ad00, name: sdk/sceSifInitRpc}
   - {start: 0x278880, type: bss, vram: 0x37c540, name: sdk/_sceFsIobSemaMK}
   - {start: 0x278880, type: .bss, vram: 0x37d900, name: sdk/sceSifInitIopHeap}
-  - {start: 0x278880, type: bss, vram: 0x37dac0, name: sdk/_lf_bind}
+  - {start: 0x278880, type: .bss, vram: 0x37dac0, name: sdk/_lf_bind}
   - {start: 0x278880, type: bss, vram: 0x37dd00, name: sdk/sceSifResetIop}
   - {start: 0x278880, type: bss, vram: 0x37ed80, name: sdk/_kTLBException}
   - {start: 0x278880, type: bss, vram: 0x37efc0, name: sdk/sceSdRemoteInit}
