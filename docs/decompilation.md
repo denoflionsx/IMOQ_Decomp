@@ -1239,3 +1239,14 @@ with the GCC 2.9 assembler preserves software floating-point call delay slots
 and the seven literal-pool entries, including the repeated `S1` coefficient.
 The following `init_jk_349C28` table belongs to `__kernel_rem_pio2f`; a separate
 assembly rodata segment preserves that ownership.
+
+
+`sdk/__ieee754_atan2f.c` restores the float quadrant reduction and tail
+correction from typed m2c. The
+[newlib reference](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/ef_atan2.c)
+confirms the quadrant logic and sign-bit flip. Retail treats subnormals
+as zero and omits the general NaN/infinity cases. Exact hexadecimal constants
+retain its quadrant results, including the rounded half-pi correction used
+when the exponent difference exceeds 60. EE GCC 2.96 uses `-fno-builtin` to
+retain the `fabsf` call, and R4000 assembler scheduling preserves the FPU-transfer
+delays. The complete function links from C.
