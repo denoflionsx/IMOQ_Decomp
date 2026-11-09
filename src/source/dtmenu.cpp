@@ -32,6 +32,7 @@ extern char* clearFlagStr[];
 extern char* ctrlMenuStr;
 extern char* ctrlMenuHelp[];
 extern char* resetMenuInfo[];
+extern char* soundMenuStr;
 
 extern ccSprite* fontTex;
 
@@ -1147,7 +1148,101 @@ void ccDtMenu::SoundMenu()
         break;
     }
 }
-INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", SoundMenuDisp__8ccDtMenuFv);
+// Three volume bars, then the mono/stereo choice; the cursor row for output adds the current mode.
+void ccDtMenu::SoundMenuDisp()
+{
+    ccMenuList* ml = &menuListDt[menu];
+    float x;
+    float y;
+
+    menuWindow->SetType(1);
+    menuWindow->SetColor(7);
+    menuWindow->SetAlpha(alpha);
+    x = 152.0f;
+    y = 96.0f;
+    menuWindow->SetPos(x, y);
+    menuWindow->DispSquare(12, 10, 0);
+    x += 14.0f;
+    menuKanji->Extract(soundMenuStr);
+    menuKanji->SetClm(16, 0, 0, 1);
+    y += 20.0f;
+    menuWindow->SetPos(12.0f + x, 16.0f + y);
+    menuWindow->DispSlideBar(8, temp[0], 32);
+    menuKanji->SetPos(x, y);
+    menuKanji->SetColor(7);
+    if (ml->select == 0) {
+        if (GameStatus(game) != 1) {
+            menuWindow->DispSelectCursol(x - 14.0f, y, 12, ml->select, alpha, 3);
+        }
+        else {
+            menuKanji->SetColor(20);
+        }
+    }
+    menuKanji->SetAlpha(alpha);
+    menuKanji->MakePacket(0, 1);
+    y += 50.0f;
+    menuWindow->SetPos(12.0f + x, 16.0f + y);
+    menuWindow->DispSlideBar(8, temp[1], 32);
+    menuKanji->SetPos(x, y);
+    menuKanji->SetColor(7);
+    if (ml->select == 1) {
+        if (GameStatus(game) != 1) {
+            menuWindow->DispSelectCursol(x - 14.0f, y, 12, ml->select, alpha, 3);
+        }
+        else {
+            menuKanji->SetColor(20);
+        }
+    }
+    menuKanji->SetAlpha(alpha);
+    menuKanji->MakePacket(1, 1);
+    y += 50.0f;
+    menuWindow->SetPos(12.0f + x, 16.0f + y);
+    menuWindow->DispSlideBar(8, temp[2], 32);
+    menuKanji->SetPos(x, y);
+    menuKanji->SetColor(7);
+    if (ml->select == 2) {
+        if (GameStatus(game) != 1) {
+            menuWindow->DispSelectCursol(x - 14.0f, y, 12, ml->select, alpha, 3);
+        }
+        else {
+            menuKanji->SetColor(20);
+        }
+    }
+    menuKanji->SetAlpha(alpha);
+    menuKanji->MakePacket(2, 1);
+    y += 48.0f;
+    menuKanji->SetPos(x, y);
+    menuKanji->SetColor(7);
+    if (ml->select == 3 && GameStatus(game) == 1) {
+        menuKanji->SetColor(20);
+    }
+    menuKanji->SetAlpha(alpha);
+    menuKanji->MakePacket(3, 1);
+    if (saveData->output == 0) {
+        menuKanji->SetColor(22);
+        if (ml->select == 3 && GameStatus(game) != 1) {
+            menuWindow->DispSelectCursol(12.0f + x - 14.0f, 16.0f + y, 4, ml->select + saveData->output, alpha, 3);
+        }
+    }
+    else {
+        menuKanji->SetColor(16);
+    }
+    menuKanji->SetAlpha(alpha);
+    menuKanji->SetPos(12.0f + x, 16.0f + y);
+    menuKanji->MakePacket(4, 1);
+    if (saveData->output == 1) {
+        menuKanji->SetColor(22);
+        if (ml->select == 3 && GameStatus(game) != 1) {
+            menuWindow->DispSelectCursol(72.0f + (12.0f + x) - 14.0f, 16.0f + y, 4, ml->select + saveData->output, alpha, 3);
+        }
+    }
+    else {
+        menuKanji->SetColor(16);
+    }
+    menuKanji->SetAlpha(alpha);
+    menuKanji->SetPos(72.0f + (12.0f + x), 16.0f + y);
+    menuKanji->MakePacket(5, 1);
+}
 // Two confirmations; the second requests a return to the title.
 void ccDtMenu::ResetMenu()
 {
@@ -1275,7 +1370,8 @@ void ccDtMenu::FadeMenu()
 {
     switch (proccess) {
     case 0:
-        if (fade == -1) {
+        // FAKEMATCH: this-> shifts float-node arena use so EntryFade keeps retail's argument order.
+        if (this->fade == -1) {
             fade = menuFade->EntryFade(6, 0, 0x60000000, 0.0f, 0.0f, 512.0f, 448.0f);
         }
         menuStatus = 0;
