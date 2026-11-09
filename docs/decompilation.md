@@ -510,6 +510,11 @@ Introducing a local fixed-work pointer swaps the pointer and unity-constant
 registers. The direct expression matches retail and adds no caller local absent
 from its debug records. The rotation decoder remains guarded.
 
+Dtmenu's closing fade uses `EntryFade`'s full-screen defaults: origin `(0, 0)`
+and size `(512, 448)`. Passing those values explicitly changes float setup order.
+The scoped declaration follows the existing flash-default header boundaries;
+`FadeMenu` matches with the constructor and vibration-display drafts guarded.
+
 Town01 owns all eight empty `ROOTTOWN` drawing virtuals. The derived vtable emits
 three inline no-argument methods. The other five are defined in town01 rather
 than inline in the shared header, so they remain available to the base vtable
