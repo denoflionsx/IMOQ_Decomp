@@ -1,9 +1,11 @@
 #ifndef LIBCC3D_H
 #define LIBCC3D_H
 
-#ifdef LIBCC3D_IMPL
+#if defined(LIBCC3D_IMPL) || defined(CCMODEL_RENDER_STATE)
 #include "system/renderstate.h"
+#endif
 
+#ifdef LIBCC3D_IMPL
 class ccClutChunk;
 class ccMaterialChunk;
 #endif
@@ -496,7 +498,11 @@ public:
     void ChangeTex(ccTexChunk* texChunk, ccTexChunk* check);
     void SetUV(int u, int v, ccMaterialChunk* check, int mask);
     void SetUseMaterialTbl();
+#endif
+#if defined(LIBCC3D_IMPL) || defined(CCMODEL_RENDER_STATE)
     void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
+#endif
+#ifdef LIBCC3D_IMPL
     void HitEnable(int type);
     void SetHitMatrix(ccCoord* coord);
     void ChangeClut(ccClutChunk* clutChunk, ccMaterialChunk* check);

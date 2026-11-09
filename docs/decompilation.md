@@ -34,6 +34,12 @@ the relevant types, globals, and mangled function prototypes. Preserve field
 offsets and alignment. Use fixed-width types for MWCC's 64-bit `long` fields:
 m2c's context model treats `long` as 32-bit even with this target.
 
+EE software-double calls pass and return their 64-bit values in general-purpose
+registers. Represent `fptodp`, `dpadd`, `dpmul`, and related helper values as
+`unsigned long long` bit patterns in m2c contexts. Native `double` declarations
+can incorrectly route those analysis calls through floating-point registers.
+Restore the ordinary double-precision math APIs in the reconstructed C++.
+
 If Splat names a switch table `litNNN`, rename it to `jtbl_NNN` in the ignored
 analysis copy, including its references. m2c recognizes jump tables by name;
 leaving the literal name can prevent it from resolving an indirect jump.
@@ -496,6 +502,18 @@ Two alignment adjustments remain explicit:
   MWLD 2.4 places `ungzip`'s three-byte literals at four-byte alignment.
 
 ## Verified compiler observations
+
+EnemyL's breath-height wrappers preserve the rise and descent argument order.
+Its scale animation combines double-precision trigonometry with float spring
+motion. Texture animation retains distinct sine inputs and outputs, and its
+second mesh loop loads the unsigned texture coordinate before evaluating the
+scroll factor. Four recovered functions match; color and light remain guarded.
+The older `moveELG` now stays guarded because its dead-statement workaround no
+longer preserves stopping-call argument order. Its 648 bytes are excluded from
+source credit, and those dead statements are removed from the draft.
+The color draft uses a scoped `CCMODEL_RENDER_STATE` declaration and a packed
+GS alpha word view. Its address calculation and registers still differ; the light
+draft has one remaining flicker argument-order mismatch. Helper names are inferred.
 
 Boss07's thirteen newly recovered handlers match in compiler-only comparisons.
 Its defense-mode update copies the complete parameter element; sacrifice and

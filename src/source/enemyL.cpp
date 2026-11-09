@@ -1,12 +1,15 @@
+#define CCMODEL_RENDER_STATE
 #define CCCLUMP_CHANGE_CLUT
 #define CCENEMY_INIT_SKILL_LIST
 #define ENEMY_ACT_ESCAPE_TYPE
 
 #include "include_asm.h"
+#include "math.h"
 #include "string.h"
 #include "source/calc.h"
 #include "source/enemy.h"
 #include "source/enesub.h"
+#include "source/player.h"
 #include "source/skillparam.h"
 #include "system/libcc3d.h"
 #include "system/libcc3d_eff.h"
@@ -788,11 +791,395 @@ void ccEnemyL::exclELW()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyL", exclELD__8ccEnemyLFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyL", animScale__8ccEnemyLFv);
+// Inferred breath-height API; the name is ours.
+inline void ApproachBreathHeight(float* height, float rate)
+{
+    ccSetDist(height, 300.0f, rate);
+}
+
+inline void ApproachGroundHeight(float* height, float rate)
+{
+    ccSetDist(height, 0.0f, rate);
+}
+
+void ccEnemyL::exclELD()
+{
+    ccEnemyBrParam* bp;
+
+    if (dispSW) {
+        if (actNum == 6 && atkNum == 4) {
+            if (actCnt < 190) {
+                ApproachBreathHeight(&yoffs, 0.04f);
+            }
+            else {
+                ApproachGroundHeight(&yoffs, 0.1f);
+            }
+        }
+        else {
+            ApproachGroundHeight(&yoffs, 0.1f);
+        }
+        if (br) {
+            br->ctrlBreath();
+            if (targetFlag && actNum == 6 && (atkNum == 4 || atkNum == 5)) {
+                switch (atkNum) {
+                case 4:
+                    bp = &elBrParam[0];
+                    break;
+                case 5:
+                    bp = &elBrParam[1];
+                    break;
+                }
+                br->setBreath(bp, this);
+            }
+        }
+    }
+}
+void ccEnemyL::animScale()
+{
+    sceVu0FVECTOR scale0;
+    sceVu0FVECTOR scale1;
+    float lcv;
+    float lzm;
+
+    scale0[0] = scale0[1] = scale0[2] = scale0[3] = 1.0f;
+    sceVu0CopyVector(scale1, scale0);
+    lcv = 0.12f;
+    scaleDeg[0] += 1092;
+    scale0[0] = 1.0f + (float)(lcv * ((1.0 + cos(DEG2RAD(scaleDeg[0]))) / 2.0));
+    scaleDeg[1] += 1092;
+    scale0[1] = 1.0f + (float)(lcv * ((1.0 + sin(DEG2RAD(scaleDeg[1]))) / 2.0));
+    scaleDeg[2] += 728;
+    lzm = (float)(lcv * ((1.0 - sin(DEG2RAD(scaleDeg[2]))) / 2.0));
+    scale0[2] = 1.0f + lzm;
+    scaleOfs = lzm;
+    switch (actNum) {
+    case 6:
+        switch (atkNum) {
+        case 0:
+        case 1:
+            if (actCnt == 0) {
+                springCnt = 6.0f;
+                springZoom = 0.1f / springCnt;
+                springDec = springCnt / 30.0f;
+            }
+            break;
+        case 2:
+        case 3:
+            if (actCnt == 0) {
+                springCnt = 12.0f;
+                springZoom = 0.15f / springCnt;
+                springDec = springCnt / 120.0f;
+            }
+            break;
+        }
+        break;
+    case 7:
+        if (actCnt == 0) {
+            springCnt = 12.0f;
+            springZoom = 0.1f / springCnt;
+            springDec = springCnt / 40.0f;
+        }
+        break;
+    }
+    if (springCnt < 0.01f) {
+        springCnt = 0.0f;
+    }
+    if (springCnt) {
+        springCnt -= springDec;
+        scale1[0] = 1.0f + springZoom * springCnt * sinf(1.5707964f + 6.2831855f * springCnt);
+        scale1[1] = 1.0f + springZoom * springCnt * cosf(1.5707964f + 6.2831855f * springCnt);
+        scale1[2] = 1.0f + springZoom * springCnt * sinf(6.2831855f * springCnt);
+    }
+    scale[0] = scale0[0] * scale1[0];
+    scale[1] = scale0[1] * scale1[1];
+    scale[2] = scale0[2] * scale1[2];
+}
+#ifdef NON_MATCHING
+// Packed-state address calculation, flag checks, and register allocation still differ.
+extern unsigned long alphaBlendTbl[];
+
+// Inferred blend-selection API; the name is ours.
+inline void SetModelBlendType(ccModel* model, int type)
+{
+    if (model) {
+        *(unsigned long*)&model->alpha = alphaBlendTbl[type];
+        model->SetRenderState(S_ZWRITEENABLE, 0);
+        model->flag |= 0x20;
+    }
+}
+
+inline void SetObjectBlendType(ccObj* obj, int type)
+{
+    SetModelBlendType(obj->model, type);
+}
+
+void ccEnemyL::animColor()
+{
+    ccModel* lmod;
+    float lf;
+    unsigned int* lip;
+    unsigned long* llp;
+    int lfix;
+
+    lmod = bobj0->model;
+    lip = (unsigned int*)&lmod->alpha;
+    llp = (unsigned long*)lip;
+    switch (actNum) {
+    default:
+        SetModelBlendType(lmod, 3);
+        SetObjectBlendType(bobj1, 3);
+        break;
+    case 8:
+    case 9:
+        SetObjectBlendType(bobj0, 1);
+        SetObjectBlendType(bobj1, 1);
+        break;
+    case 6:
+        if (actCnt == 0) {
+            attackType = ccRand() & 3;
+        }
+        switch (attackType) {
+        case 0:
+            SetObjectBlendType(bobj1, 1);
+            break;
+        case 1:
+            SetObjectBlendType(bobj1, 3);
+            break;
+        case 2:
+            SetObjectBlendType(bobj1, 2);
+            break;
+        case 3:
+            *llp = ((unsigned long)0x40 << 32) | 0x61;
+            break;
+        }
+        break;
+    case 7:
+        if (actCnt == 0) {
+            damageDeg = 0;
+            damageNum = 0;
+            damageCnt = 0;
+        }
+        else {
+            damageDeg += 1092;
+            damageCnt++;
+            switch (damageNum) {
+            case 0:
+                if (damageDeg >= 0x4000) {
+                    damageNum++;
+                    damageCnt = 0;
+                }
+                break;
+            case 1:
+                if (damageDeg >= 0x8000) {
+                    damageNum++;
+                    damageCnt = 0;
+                }
+                break;
+            case 2:
+                if (damageDeg >= 0xC000) {
+                    damageNum++;
+                    damageCnt = 0;
+                }
+                break;
+            case 3:
+                break;
+            }
+        }
+        switch (damageNum) {
+        case 0:
+            if (damageCnt == 0) {
+                damageBlink = ccRand() % 3 + 6;
+            }
+            if (damageCnt % damageBlink < damageBlink / 2) {
+                lf = 96.0f + 32.0f * sinf(DEG2RAD(damageDeg));
+                lfix = (int)lf;
+                *llp = ((unsigned long)lfix << 32) | 0x69;
+            }
+            else {
+                lf = 128.0f * (1.0f + cosf(DEG2RAD(damageDeg)));
+                lfix = (int)lf;
+                *llp = ((unsigned long)lfix << 32) | 0x61;
+            }
+            break;
+        case 1:
+            if (damageCnt == 0) {
+                damageBlink = ccRand() % 3 + 6;
+            }
+            if (damageCnt % damageBlink < damageBlink / 2) {
+                lf = 64.0f + 64.0f * cosf(DEG2RAD(damageDeg));
+                lfix = (int)lf;
+                *llp = ((unsigned long)lfix << 32) | 0x69;
+            }
+            else {
+                lf = 128.0f * (1.0f + cosf(DEG2RAD(damageDeg)));
+                lfix = (int)lf;
+                *llp = ((unsigned long)lfix << 32) | 0x61;
+            }
+            break;
+        case 2:
+            if (damageCnt == 0) {
+                damageBlink = ccRand() % 3 + 6;
+            }
+            if (damageCnt % damageBlink < damageBlink / 2) {
+                lf = 48.0f + 16.0f * sinf(DEG2RAD(damageDeg));
+                lfix = (int)lf;
+                *llp = ((unsigned long)lfix << 32) | 0x68;
+            }
+            else {
+                lf = 96.0f + 48.0f * sinf(DEG2RAD(damageDeg));
+                lfix = (int)lf;
+                *llp = ((unsigned long)lfix << 32) | 0x61;
+            }
+            break;
+        case 3:
+            if (damageCnt == 0) {
+                damageBlink = ccRand() % 3 + 6;
+            }
+            if (damageCnt % damageBlink < damageBlink / 2) {
+                lf = 96.0f + 64.0f * sinf(DEG2RAD(damageDeg));
+                lfix = (int)lf;
+                *llp = ((unsigned long)lfix << 32) | 0x68;
+            }
+            else {
+                lf = 96.0f + 48.0f * sinf(DEG2RAD(damageDeg));
+                lfix = (int)lf;
+                *llp = ((unsigned long)lfix << 32) | 0x61;
+            }
+            break;
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyL", animColor__8ccEnemyLFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyL", animTexture__8ccEnemyLFv);
+#endif
+
+void ccEnemyL::animTexture()
+{
+    ccModel* lmod;
+    ccMmat* lmat;
+    ccMaterial* lm;
+    int lvnum;
+    ccModelDmaST* stData;
+    float lf;
+    unsigned short ls;
+    int i;
+    short lt;
+    float lfs;
+    float lft;
+
+    lmod = bobj0->model;
+    lmat = lmod->mmat;
+    lm = lmat->material;
+    surfaceDeg += 512;
+    lf = lm->u;
+    lf += 16.0f + 16.0f * (1.0f + sinf(DEG2RAD(surfaceDeg)));
+    lm->u = lf;
+    lm->u &= 0xFFF;
+    lvnum = lmat->vertexNum;
+    stData = lmat->stData;
+    for (i = 0; i < lvnum; i++) {
+        ls = stBuf0[i].s;
+        lt = stBuf0[i].t;
+        lfs = 6.2831855f * ((256.0f - ls) / 128.0f);
+        lfs = sinf(lfs);
+        lft = 3.1415927f * ((256.0f - lt) / 128.0f);
+        lft = sinf(lft);
+        lf = 8.0f * lfs * lft * (1.2f * sinf(DEG2RAD(surfaceDeg)));
+        lf *= ls;
+        if (lf >= 255.0f) {
+            lf -= 255.0f;
+        }
+        if (lf < 0.0f) {
+            lf += 255.0f;
+        }
+        stData[i].s = lf;
+    }
+    switch (actNum) {
+    case 6:
+        lmod = bobj1->model;
+        lmat = lmod->mmat;
+        lvnum = lmat->vertexNum;
+        stData = lmat->stData;
+        for (i = 0; i < lvnum; i++) {
+            ls = stData[i].s;
+            lf = 1.3f * ls;
+            if (lf > 255.0f) {
+                lf -= 128.0f;
+            }
+            stData[i].s = lf;
+        }
+        break;
+    }
+}
+#ifdef NON_MATCHING
+// The first flicker call still evaluates its arguments in a different order.
+// Inferred light-position and range APIs; the names are ours.
+inline void SetLightPosition(ccOmniLight* light, float* pos)
+{
+    sceVu0UnitMatrix(light->matrix);
+    sceVu0TransMatrix(light->matrix, light->matrix, pos);
+    light->matCalcSW = 1;
+}
+
+inline void SetLightRange(ccOmniLight* light, float range)
+{
+    light->farDownEnd = range;
+    light->farDownEnd2 = range * range;
+}
+
+// Inferred scene-light API; the name is ours.
+inline void AddSceneLight(ccOmniLight* light)
+{
+    cc3d->lightGrp.AddGrp(light);
+}
+
+// Inferred light-flicker API; the name is ours.
+inline float RandomLightOffset(float bias)
+{
+    return ccRandF(30.0f, bias);
+}
+
+void ccEnemyL::setLight()
+{
+    sceVu0FVECTOR lvec;
+    sceVu0FVECTOR lpos;
+    sceVu0FMATRIX lmat;
+    int i;
+
+    lgtDeg += (ccRandS() & 0x7F) + 1110;
+    for (i = 0; i < 2; i++) {
+        sceVu0CopyVector(lvec, dirc);
+        sceVu0UnitMatrix(lmat);
+        sceVu0RotMatrix(lmat, lmat, lvec);
+        __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(lvec));
+        switch (i) {
+        case 0:
+            lvec[0] = 180.0f;
+            break;
+        case 1:
+            lvec[0] = -180.0f;
+            break;
+        }
+        sceVu0ApplyMatrix(lvec, lmat, lvec);
+        sceVu0CopyVector(lpos, bobj0->lwMatrix[3]);
+        lpos[0] += RandomLightOffset(10.0f);
+        lpos[1] += RandomLightOffset(10.0f);
+        lpos[2] += ccRandF(10.0f, 5.0f);
+        ccTransPosFW2LW(lpos, lpos);
+        sceVu0AddVector(lpos, lpos, lvec);
+        lpos[3] = 1.0f;
+        SetLightPosition(lgt[i], lpos);
+        lgt[i]->intensity = 0.5f * (1.0f + sinf(DEG2RAD(lgtDeg)));
+        SetLightRange(lgt[i], 1000.0f + 1000.0f * (1.0f + sinf(DEG2RAD(lgtDeg))));
+        AddSceneLight(lgt[i]);
+    }
+    lgtFlag = 1;
+}
+
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyL", setLight__8ccEnemyLFv);
+#endif
 
 void ccEnemyL::delLight()
 {
@@ -951,14 +1338,13 @@ void ccEnemyL::initELG()
     maxSP = 999;
 }
 
+#ifdef NON_MATCHING
+// The earlier literal-order workaround does not survive reconstruction of the other handlers.
 void ccEnemyL::moveELG()
 {
     switch (actNum) {
     case 0:
         if (targetFlag) {
-            // FAKEMATCH: the dead statements shift arena state for the float literal order.
-            (void)0;
-            (void)0;
             actFollow(targetDirc, 0.02f, 0.0f, 0.3f, 0.0f);
         }
         else {
@@ -969,12 +1355,6 @@ void ccEnemyL::moveELG()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 0.7853982f);
         }
-        // FAKEMATCH: the dead statements shift arena state for the float literal order.
-        if (0) {
-        }
-        if (0) {
-        }
-        (void)0;
         actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
@@ -986,25 +1366,10 @@ void ccEnemyL::moveELG()
         actEscape(1, 0.3f);
         break;
     case 4:
-        // FAKEMATCH: the dead statements shift arena state for the float literal order.
-        {
-        }
-        if (0) {
-        }
-        if (0) {
-        }
-        (void)0;
-        (void)0;
-        (void)0;
         actFollow(baseDirc, 0.02f, 0.5f * maxSpd, 0.06f, 0.0f);
         break;
     case 5:
         if (targetFlag) {
-            // FAKEMATCH: the dead statements shift arena state for the float literal order.
-            {
-            }
-            if (0) {
-            }
             actFollow(targetDirc, 0.02f, 0.0f, 0.3f, 0.0f);
         }
         else {
@@ -1024,7 +1389,38 @@ void ccEnemyL::moveELG()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyL", dispELG__8ccEnemyLFv);
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyL", moveELG__8ccEnemyLFv);
+#endif
+
+void ccEnemyL::dispELG()
+{
+    if (plDist > 7000.0f) {
+        dispSW = 0;
+        return;
+    }
+    dispSW = 1;
+    switch (elgType) {
+    case 0:
+        anm->SetMatrix_PosRotZYX(pos, dirc);
+        Draw();
+        break;
+    case 1:
+    case 2: {
+        sceVu0FVECTOR drawPos;
+
+        sceVu0CopyVector(drawPos, pos);
+        drawPos[2] += scaleOfs;
+        anm->SetMatrix_PosRotZYXScale(drawPos, dirc, scale);
+        Draw();
+        break;
+    }
+    case 3:
+        anm->SetMatrix_PosRotZYX(pos, dirc);
+        Draw();
+        break;
+    }
+}
 
 void ccEnemyL::exclELG()
 {
