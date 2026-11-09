@@ -1,5 +1,6 @@
 #define CCCHAR_BOSS_PARAM
 #define CCCOORD_ROT_XYZ
+#define CCOBJ_DRAW
 
 #include "include_asm.h"
 #include "libvu0.h"
@@ -424,7 +425,55 @@ void ccBoss08_b::ChangeAction(short n, short forbid, int af)
     ccBoss::ChangeAction(n, forbid, af);
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", PreDrawAnm__10ccBoss08_bFv);
+// Copies a matrix into a frame and marks it for recalculation. The name is ours.
+static inline void SetFrameMatrix(ccCoord* c, sceVu0FMATRIX m)
+{
+    sceVu0CopyMatrix(c->matrix, m);
+    c->matCalcSW = 1;
+}
+
+// Sets a frame's transparency, deferring the world value when it is derived. The name is ours.
+static inline void SetFrameTransparency(ccCoord* c, float t)
+{
+    c->localtp = t;
+    if (c->flag & 1) {
+        c->flag |= 4;
+    }
+    else {
+        c->worldtp = t;
+    }
+}
+
+void ccBoss08_b::PreDrawAnm()
+{
+    unsigned char banm;
+
+    banm = actNum == 4 && actProccess != 0;
+    if (!banm) {
+        anmStatus = anm->AnimateForward();
+    }
+    anm->SetMatrix_PosRotZYX(pos, dirc);
+    if (!m_bBarriar) {
+        return;
+    }
+    if (m_flashBarrierFlag) {
+        m_barriarAnmStatus = m_anmBarrier->AnimateForward();
+        if (!m_barriarAnmStatus) {
+            ccObj* obj = (ccObj*)anm->GetSubstAdrsF("OBJ_ex8body2", 0);
+            SetFrameMatrix(m_anmBarrier, obj->lwMatrix);
+            m_anmBarrier->localtp = setTransparency;
+            m_anmBarrier->Draw();
+            return;
+        }
+        m_flashBarrierFlag = 0;
+    }
+    {
+        ccObj* obj = (ccObj*)anm->GetSubstAdrsF("OBJ_ex8body2", 0);
+        SetFrameMatrix(m_cmpBarrier, obj->lwMatrix);
+        SetFrameTransparency(m_cmpBarrier, setTransparency);
+        m_cmpBarrier->Draw(1.0f);
+    }
+}
 
 int ccBoss08_b::IsValidArea(float* _posP)
 {
