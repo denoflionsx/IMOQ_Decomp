@@ -487,7 +487,6 @@ void ccChar::CalcReal(int flag)
     }
 }
 
-#ifdef NON_MATCHING
 void ccChar::ConditionTimeCount()
 {
     int sv;
@@ -646,8 +645,7 @@ void ccChar::ConditionTimeCount()
         condition.paralysis = 0;
     }
     if (condition.speed > 0) {
-        condition.speed--;
-        if (!condition.speed) {
+        if (!--condition.speed) {
             condition.speedValue = 1.0f;
         }
     }
@@ -668,7 +666,11 @@ void ccChar::ConditionTimeCount()
     if (condition.poison && ccMenu && ccMenu->CheckMenuType() == -1) {
         condition.poison--;
         if (!(condition.poison % 90)) {
-            if (!((t & 7) && ((ccSpcChar*)this)->noDeathFlag)) {
+            sv = 0;
+            if ((t & 7) && ((ccSpcChar*)this)->noDeathFlag) {
+                sv = -1;
+            }
+            if (!sv) {
                 sv = maxHP / 100;
                 if (!sv) {
                     sv = 1;
@@ -756,9 +758,6 @@ void ccChar::ConditionTimeCount()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/common", ConditionTimeCount__6ccCharFv);
-#endif
 
 void ccChar::ConditionBattleEffect()
 {
