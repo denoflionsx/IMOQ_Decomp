@@ -866,18 +866,17 @@ destruction uses the verified inline-depth setting above.
 
 ## World initialization reconstruction
 
-`WORLD_MAN::GO` has a guarded reconstruction of its layer allocation, town and
+`WORLD_MAN::GO` reconstructs its layer allocation, town and
 field selection, dungeon generation, and shadow setup. The inferred four-argument
 `ccLayer::SetFrame` overload centers its view at half its dimensions. The inferred
 shadow setters and `ccDrawEnv::SetShadowPacket` preserve receiver evaluation before
 stores and buffer-address calculation. Their names are inferred from the fields.
 
-Compiler-only comparison leaves two retail `nop` instructions unresolved: one
-following the invalid event-area null write and one in the following event lookup.
-The assembly fallback remains linked, and this function is excluded from progress.
-The tentative inline APIs are scoped to `WORLD_MAN_INIT_API`, which the guarded
-draft enables; unneeded inline definitions can disturb MWCC literal ordering in
-other translation units.
+Restoring the existing `ccHalt` inline API at the invalid event-area case
+resolves the remaining instruction differences. The function and its small BSS
+now link from C++. The inferred inline APIs remain scoped to
+`WORLD_MAN_INIT_API`, enabled by this unit; unneeded inline definitions can
+disturb MWCC literal ordering in other translation units.
 
 
 ## Shadow normal reconstruction
@@ -1200,3 +1199,16 @@ append a NUL. Reboot reserves space for `rom0:UDNL ` and the terminator, so its
 functions agree with retail instructions apart from the external data spelling;
 the reboot length-scan structure still differs. YAML and both data regions remain
 assembly, and the draft earns no linked source credit.
+
+
+`sdk/sceResetttyinit.c` is an unlinked EE GCC 2.9 draft of sixteen terminal,
+VSync, heap-growth, and syscall-shim functions. Typed m2c recovers lazy TTY
+initialization, supported descriptors, error results, and the interrupt-preserving
+heap update. The VSync flag and 64-bit timestamp are volatile interrupt mailboxes;
+this keeps the final timestamp read after interrupt restoration. `open` and
+`ioctl` use fixed arguments, preserving their retail prologues. Heap initialization
+uses the linked `_end` symbol, and reading the previous heap pointer only on the
+successful branch preserves the return-register allocation. Pointer locals precede
+interrupt-state locals. Fifteen compiler-only functions match exactly; `sbrk`
+still has one extra compiler-inserted NOP in the EIE-clear loop. YAML and the two
+private data words remain assembly, and the draft earns no linked source credit.
