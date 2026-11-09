@@ -10,6 +10,7 @@
 #include "libvu0.h"
 #include "system/syshelper.h"
 #include "system/libcc3d.h"
+#include "system/libcc3d_clump.h"
 #include "system/libcc3d_blt.h"
 #include "system/libcc3d_tex.h"
 #include "system/libcc3d_eff.h"
@@ -1645,8 +1646,43 @@ void ccClump::HitDisable()
         }
     }
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetHitMatrix__7ccClumpFP7ccCoord);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetHitMatrix__7ccClumpFPA4_f);
+inline void ccModel::SetHitMatrix(ccCoord* coord)
+{
+    if (hit) {
+        coord->UpdateLWMatrix();
+        sceVu0CopyMatrix(hit->rm, coord->lwMatrix);
+        sceVu0InversMatrix(hit->im, coord->lwMatrix);
+    }
+}
+
+void ccClump::SetHitMatrix(ccCoord* coord)
+{
+    int i;
+
+    for (i = 0; i < objNum; i++) {
+        switch (objTbl[i]->ccstag) {
+        case 0x100:
+            if (((ccObj*)objTbl[i])->model) {
+                ((ccObj*)objTbl[i])->model->SetHitMatrix(coord);
+            }
+            break;
+        }
+    }
+}
+void ccClump::SetHitMatrix(float m[4][4])
+{
+    int i;
+
+    for (i = 0; i < objNum; i++) {
+        switch (objTbl[i]->ccstag) {
+        case 0x100:
+            if (((ccObj*)objTbl[i])->model) {
+                ((ccObj*)objTbl[i])->model->SetHitMatrix(m);
+            }
+            break;
+        }
+    }
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", GetObjAdrsF__7ccClumpFPCciP19ccSubstSearchResult);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ChangeTex__7ccClumpFP10ccTexChunkP15ccMaterialChunk);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ChangeClut__7ccClumpFP11ccClutChunkP11ccClutChunk);
