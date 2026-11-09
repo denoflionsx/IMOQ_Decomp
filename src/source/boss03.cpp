@@ -78,6 +78,8 @@ void ccItemSkillCompel(ccChar* cp, ccChar* tp, int id, int anm);
 void effSmokeRock(float* pos, float* rot, float scale, int num, int type, int life);
 void ccEnemyEffDust(float* lpos, int num, float scale);
 extern ccParticleForceFieldParam g_leafMarkerFF[];
+extern ccParticleGeneratorParam g_energyChargeGenerator[];
+extern ccParticleForceFieldParam g_energyChargeForceField[];
 
 // Inferred inline API; the name is ours.
 inline void OpenBossMenu(ccMenuCtrl* menu, int stream, int member)
@@ -330,6 +332,12 @@ public:
     void ChangeAction(short act, short forbid, int af);
     int CheckBlink();
     void SetBlinkTime(unsigned int t);
+    // Fades from t to zero over the current animation. The name is ours.
+    void SetFadeOut(float t)
+    {
+        m_transparency = t;
+        m_transSpd = t / anm->anmChunk->frameMax;
+    }
 }; /* size 0x29810 */
 
 class ccBoss03 : public ccBoss {
@@ -2193,7 +2201,80 @@ void ccBoss03Leaf::PrepareExplode()
     m_leafMarker.SetForbid(1);
     ClearCondition();
 }
+#ifdef NON_MATCHING
+// Order 28 materializes 1.0f after the frame-count conversion instead of before.
+void ccBoss03Leaf::Order(int n)
+{
+    orderNum = n;
+    switch (n) {
+    case 24:
+        m_actCnt = 0;
+        ChangeAction(19, 3, 4);
+        Init();
+        ccSeOn3DNote(0xA9, pos, 0x32);
+        m_leafMarker.InitAtOnce();
+        sceVu0CopyVector(m_leafMarker.m_pos, pos);
+        setTransparency = transparency = 1.0f;
+        break;
+    case 25:
+        SetBlinkTime(30);
+        m_expCntr = 450;
+        m_expAlpha = 0.0f;
+        m_expBaseAlpha = 0.0f;
+        m_expAlphaSpd = 100.0f / m_expCntr;
+        m_actCnt = 0;
+        m_bPrepareExplode = 0;
+        m_expScale = 1.0f;
+        m_expScaleSpd = 1.0f / m_expCntr;
+        SetBlinkTime(30);
+        ChangeAction(22, 3, 4);
+        break;
+    case 26:
+        m_actCnt = 0;
+        m_bExplode = 1;
+        PrepareExplode();
+        ChangeAction(21, 3, 4);
+        ccSeOnNote(0x23, 0x35);
+        ccSeOn(0x38);
+        break;
+    case 27:
+        if (m_charge && ccCheckParticleGenerator(m_charge)) {
+            m_charge->ParticleKill();
+            m_charge = 0;
+        }
+        m_leafMarker.SetForbid(1);
+        OnExit();
+        break;
+    case 28:
+        Init();
+        SetFadeOut(1.0f);
+        ChangeAction(23, 3, 4);
+        break;
+    case 29: {
+        sceVu0FVECTOR p;
+        ccParticleForceFieldParam* ff;
+
+        ff = g_energyChargeForceField;
+        if (m_charge && ccCheckParticleGenerator(m_charge)) {
+            m_charge->ParticleKill();
+        }
+        CopyWorldPos(p, m_objLeaf);
+        m_charge = new ccParticleGenerator(&g_energyChargeGenerator[1], ff, ff + 3, 0, 0);
+        sceVu0CopyVector(m_charge->pos, p);
+        startParticleGenerator(m_charge);
+        break;
+    }
+    case 30:
+        if (m_charge && ccCheckParticleGenerator(m_charge)) {
+            m_charge->ParticleKill();
+            m_charge = 0;
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Order__12ccBoss03LeafFi);
+#endif
 void ccBoss03Leaf::ChangeAction(short act, short forbid, int af)
 {
     ccBoss::ChangeAction(act, forbid, af);
