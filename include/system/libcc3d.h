@@ -77,6 +77,8 @@ public:
 #endif
 #ifdef LIBCC3D_IMPL
     ccCoord(ccCoord& orig);
+#endif
+#if defined(LIBCC3D_IMPL) || defined(LIBCCS_IMPL)
     void SetTransparency(float t);
 #endif
 
@@ -322,12 +324,14 @@ public:
 }; /* size 0xd0 */
 typedef char check_size_ccOmniLight[sizeof(ccOmniLight) == 0xd0 ? 1 : -1];
 
-#ifdef LIBCC3D_IMPL
+#if defined(LIBCC3D_IMPL) || defined(LIBCCS_IMPL)
 class ccLightChunk : public ccChunkBasis {
 public:
     /* 0x08 */ ccLightChunk* next;
     /* 0x0C */ signed short type;
 }; /* size 0x10 */
+#endif
+#ifdef LIBCC3D_IMPL
 
 class ccDirectLight : public ccLight {
 public:

@@ -1,19 +1,22 @@
 #define LIBCCS_IMPL
+#define CCOBJ_DRAW
 #define CCSHADOWCHUNK_CTOR
 
 #include "cchalt.h"
 #include "include_asm.h"
 #include "libvu0.h"
 #include "string.h"
+#include "system/syshelper.h"
 #include "system/anmctrl.h"
 #include "system/libcc3d.h"
+#include "system/libcc3d_eff.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/ringbuff.h"
 #include "system/shadow.h"
 #include "system/syspcm.h"
 #include "system/thread.h"
-#include "system/syshelper.h"
+#include "system/syslayer.h"
 #include "system/sysmem.h"
 
 class _sceDmaTag;
@@ -66,11 +69,79 @@ public:
     /* 0x0A */ unsigned char flag;
 }; /* size 0xc */
 
-// Only the animation hook is needed here; the layout lives in libcc3d.
-class ccEffObj {
+class ccEffObj : public ccCoord {
 public:
+    /* 0x090 */ ccEff eff;
+    /* 0x100 */ ccChunkIndex* index;
+    /* 0x104 */ unsigned char partFlag;
+    /* 0x106 */ unsigned short pat;
+
+    void DrawNoAnm();
     void EndAnm();
-};
+}; /* size 0x110 */
+
+class ccStreamShadow : public ccShadowPacket {
+public:
+    /* 0x160 */ sceVu0FVECTOR dirc;
+    /* 0x170 */ float length;
+    /* 0x174 */ float alpha;
+}; /* size 0x180 */
+
+class ccStreamDrawObj {
+public:
+    /* 0x00 */ ccStreamDrawObj* next;
+    /* 0x04 */ ccCoord* coord;
+    /* 0x08 */ ccStreamShadow* shadow;
+}; /* size 0xc */
+
+class ccStreamDrawLayer {
+public:
+    /* 0x00 */ ccStreamDrawLayer* next;
+    /* 0x04 */ ccLayer* layer;
+    /* 0x08 */ ccStreamDrawObj* root;
+
+    ~ccStreamDrawLayer()
+    {
+        ccStreamDrawObj* nxt;
+        ccStreamDrawObj* now;
+
+        for (now = root; now; now = nxt) {
+            nxt = now->next;
+            delete now;
+        }
+        root = 0;
+    }
+}; /* size 0xc */
+
+class ccStreamDrawLayerList {
+public:
+    /* 0x00 */ ccStreamDrawLayer* root;
+
+    ~ccStreamDrawLayerList();
+    void Draw();
+    void SetTransparency(float t);
+}; /* size 0x4 */
+
+ccLight* ccCreateLight(ccLightChunk* chunk);
+
+inline void SetShadowAlpha(ccDrawEnv* e, float a)
+{
+    e->shadowAlpha = ((int)(256.0f * a) + 1) >> 1;
+}
+
+// A derived world transparency is deferred until the frame is recalculated.
+inline void ccCoord::SetTransparency(float t)
+{
+    unsigned char* f = &flag;
+
+    localtp = t;
+    if (*f & 1) {
+        *f |= 4;
+    }
+    else {
+        worldtp = t;
+    }
+}
 
 class ccHitChunk : public ccChunkBasis {
 public:
@@ -271,7 +342,18 @@ INCLUDE_ASM("asm/main/nonmatchings/system/libccs", MakeAnimeIndex__8ccStreamFP10
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", CompleteIndexChunkAdrs__8ccStreamFv);
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", CompleteChunkAdrs__8ccStreamFv);
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", CompleteChunk__8ccStreamFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", CompleteDecodeSetup__8ccStreamFv);
+void ccStream::CompleteDecodeSetup()
+{
+    CompleteIndexChunkAdrs();
+    CompleteChunkAdrs();
+    CompleteChunk();
+    for (ccMaterialChunk* mc = materialChunkRoot; mc; mc = mc->next) {
+        mc->index->subst = new ccMaterial(mc);
+    }
+    for (ccLightChunk* lc = lightChunkRoot; lc; lc = lc->next) {
+        lc->index->subst = ccCreateLight(lc);
+    }
+}
 void ccAnmNote::DelAll()
 {
     ccAnmNote* nxt;
@@ -284,9 +366,68 @@ void ccAnmNote::DelAll()
 }
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", DeleteAnmIndex__8ccStreamFv);
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", DelSceneObject__8ccStreamFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", __dt__21ccStreamDrawLayerListFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", Draw__21ccStreamDrawLayerListFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", SetTransparency__21ccStreamDrawLayerListFf);
+ccStreamDrawLayerList::~ccStreamDrawLayerList()
+{
+    ccStreamDrawLayer* now;
+    ccStreamDrawLayer* nxt;
+
+    for (now = root; now; now = nxt) {
+        nxt = now->next;
+        delete now;
+    }
+    root = 0;
+}
+void ccStreamDrawLayerList::Draw()
+{
+    ccStreamDrawLayer* now;
+    ccStreamDrawObj* onow;
+    ccCoord* coord;
+
+    for (now = root; now; now = now->next) {
+        ccLayer::active = now->layer;
+        if (now->layer->flipFlag > 0 ? 0 : 1) {
+            for (onow = now->root; onow; onow = onow->next) {
+                coord = onow->coord;
+                switch (coord->ccstag) {
+                case 0x100:
+                    if (onow->shadow) {
+                        ccDrawEnv::active->shadowPacket = onow->shadow;
+                        ccDrawEnv::active->shadowLength = onow->shadow->length;
+                        sceVu0CopyVector(ccDrawEnv::active->shadowVector, onow->shadow->dirc);
+                        SetShadowAlpha(ccDrawEnv::active, onow->shadow->alpha);
+                    }
+                    ((ccObj*)coord)->Draw(1.0f);
+                    break;
+                case 0xE00:
+                    ((ccEffObj*)coord)->DrawNoAnm();
+                    break;
+                }
+            }
+        }
+    }
+}
+void ccStreamDrawLayerList::SetTransparency(float t)
+{
+    ccStreamDrawLayer* now;
+    ccStreamDrawObj* onow;
+    ccCoord* coord;
+
+    for (now = root; now; now = now->next) {
+        ccLayer::active = now->layer;
+        for (onow = now->root; onow; onow = onow->next) {
+            coord = onow->coord;
+            switch (coord->ccstag) {
+            case 0x100:
+                coord->SetTransparency(t);
+                break;
+            case 0xE00:
+                coord->SetTransparency(t);
+                ((ccEffObj*)coord)->eff.transparency = t;
+                break;
+            }
+        }
+    }
+}
 ccShadowChunk::ccShadowChunk()
 {
     pri = buffx = buffy = buffw = buffh = zbuffx = zbuffy = 0;
