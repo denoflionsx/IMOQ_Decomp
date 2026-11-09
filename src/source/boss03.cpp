@@ -858,7 +858,45 @@ void ccBoss03::OnThinkStop()
         m_stopCounter = 0;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkWander__8ccBoss03Fv);
+void ccBoss03::OnThinkWander()
+{
+    SpdUp(10.0f, 10.0f);
+    if (stop || condition.hold) {
+        moveSpd = 0.0f;
+        return;
+    }
+    if (!IsValidArea(posP)) {
+        if (!CheckEpitaph()) {
+            ChangeAction(29, 3, 4);
+            return;
+        }
+        goto next;
+    }
+    if (actCount++ == 0) {
+        moveDirc = centerDirc + ccRandF();
+        if (moveDirc < -3.1415927f) {
+            moveDirc += 6.2831855f;
+        }
+        if (moveDirc > 3.1415927f) {
+            moveDirc -= 6.2831855f;
+        }
+        actProccess = (ccRand() & 0x1F) + 90;
+    }
+    if (actCount >= actProccess) {
+        moveSpd = 0.0f;
+        if (!CheckEpitaph()) {
+            m_stopTime = 0;
+            m_stopCounter = 0;
+            ChangeAction(22, 3, 4);
+            return;
+        }
+        goto next;
+    }
+    ccSetDirc(&dirc[2], moveDirc, 0x100);
+    return;
+next:
+    ChangeNextPattern();
+}
 void ccBoss03::OnThinkDash()
 {
     sceVu0FVECTOR v;
@@ -979,7 +1017,57 @@ void ccBoss03::OnThinkDestroyLeaf()
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkLaser__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkRise__8ccBoss03Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkFall__8ccBoss03Fv);
+void ccBoss03::OnThinkFall()
+{
+    switch (actProccess) {
+    case 0:
+        moveVector[2] = -50.0f;
+        if (pos[2] <= 0.0f) {
+            moveVector[2] = 0.0f;
+            actProccess++;
+            pos[2] = m_fPrevRise;
+        }
+        break;
+    case 1:
+        moveVector[2] = 0.0f;
+        if (actCount++ >= 30) {
+            actProccess++;
+            actCount = 0;
+        }
+        break;
+    case 2: {
+        int cnt;
+        int i;
+        ccBoss03Leaf* p;
+        ccBoss03Leaf* leaf;
+
+        changeCamera(1);
+        m_camID = 1;
+        UnlockPlayer();
+        EntryCmndTarget();
+        pos[2] = 0.0f;
+        leaf = (ccBoss03Leaf*)slaveCtrl[0];
+        p = leaf;
+        for (i = 0, cnt = 0; i < 12; i++) {
+            if (p->m_bDrop) {
+                cnt++;
+            }
+            p++;
+        }
+        if (cnt == 12) {
+            for (i = 0; i < 12; i++) {
+                leaf[i].m_bDrop = 0;
+            }
+            ChangeAction(26, 3, 4);
+        }
+        else {
+            ChangeAction(0, 3, 4);
+        }
+        actProccess++;
+        break;
+    }
+    }
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit2059_6AB070);
 static char* Boss03SlaveAnmTbl[24] = {
     "ANM_ex31atc0", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "ANM_ex31atc0", 0, 0, 0, 0,
