@@ -60,7 +60,7 @@ extern "C" {
 int sceMpegInit(void);
 int sceMpegCreate(sceMpeg* mp, unsigned char* work_area, int work_area_size);
 int sceMpegDelete(sceMpeg* mp);
-int sceMpegAddCallback(sceMpeg* mp, sceMpegCbType type, sceMpegCallback callback, void* anyData);
+sceMpegCallback sceMpegAddCallback(sceMpeg* mp, sceMpegCbType type, sceMpegCallback callback, void* anyData);
 int sceMpegAddStrCallback(sceMpeg* mp, int strType, int ch, sceMpegCallback callback, void* anyData);
 int sceMpegGetPicture(sceMpeg* mp, sceIpuRGB32* rgb32, int mbcount);
 int sceMpegReset(sceMpeg* mp);
