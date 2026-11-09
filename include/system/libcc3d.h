@@ -16,6 +16,7 @@ class ccMaterialChunk;
 class ccShadowModel;
 class ccSubstSearchResult;
 class ccModelChunk;
+class ccObjChunk;
 class ccModelHit;
 class ccBbox;
 class ccCoord;
@@ -372,6 +373,7 @@ public:
     int CheckBoundingBox();
 #ifdef CCOBJ_DRAW
     // Provisional header boundary: extra declarations change MWCC literal ordering.
+    void Init(ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum);
     void Draw(float t);
 #endif
 }; /* size 0xb0 */
