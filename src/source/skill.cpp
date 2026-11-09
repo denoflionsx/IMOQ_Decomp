@@ -285,12 +285,11 @@ void ccSeSetParamSPC(unsigned int, ccChar*);
 ccSkillParam* ccGetSkillParam(int);
 int ccSkillCheckType(int);
 
-#ifdef NON_MATCHING
 void ccThSkill(void* data)
 {
-    ccSkill* np;
-    ccSkill* sp;
     ccTscb* tsm;
+    ccSkill* sp;
+    ccSkill* np;
     tsm = (ccTscb*)data;
     tsm->name = "SKILL";
     tsm->func = ccThSkillDelete;
@@ -311,9 +310,6 @@ void ccThSkill(void* data)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", ccThSkill__FPv);
-#endif
 
 void ccThSkillDelete(void*)
 {
@@ -327,11 +323,10 @@ void ccThSkillDelete(void*)
     }
 }
 
-#ifdef NON_MATCHING
 int ccSkillCheck(ccChar* cp)
 {
-    ccSkill* np;
     ccSkill* sp;
+    ccSkill* np;
     sp = SkillEntryTop;
     while (sp) {
         np = sp->next;
@@ -344,9 +339,6 @@ int ccSkillCheck(ccChar* cp)
     }
     return 0;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", ccSkillCheck__FP6ccChar);
-#endif
 
 int ccSkillCostCheck(ccChar* cp, int id)
 {
@@ -672,13 +664,11 @@ ccSkill::~ccSkill()
     SkillEntryNum--;
 }
 
-#ifdef NON_MATCHING
 int ccSkill::Main()
 {
     int flag;
-    flag = endFlag;
-    if (flag) {
-        return (char)flag;
+    if (endFlag) {
+        return (char)endFlag;
     }
     if (creator && (!ccCheckTarget(creator) || (creator->condition.dead != 0 && creator->condition.dead != 1))) {
         if (ID == 1) {
@@ -911,11 +901,7 @@ int ccSkill::Main()
     count++;
     return endFlag;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", Main__7ccSkillFv);
-#endif
 
-#ifdef NON_MATCHING
 void ccSkill::NoteEventAffect(unsigned int a)
 {
     short p3;
@@ -933,10 +919,10 @@ void ccSkill::NoteEventAffect(unsigned int a)
         break;
     case 2:
     case 4:
+        p3 = 0;
+        p2 = 0;
+        p1 = 1;
         if (ccCheckTarget(target)) {
-            p3 = 0;
-            p2 = 0;
-            p1 = 1;
             target->EntryAffect(creator, a, p1, p2, p3);
         }
         break;
@@ -948,11 +934,14 @@ void ccSkill::NoteEventAffect(unsigned int a)
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", NoteEventAffect__7ccSkillFUi);
-#endif
 
-#ifdef NON_MATCHING
+static inline void SpcSeOn(ccChar* ch, unsigned int param)
+{
+    if (ch->base->type & 7) {
+        ccSeSetParamSPC(param, ch);
+    }
+}
+
 void ccSkillCheckNote(ccAnmNote* note)
 {
     ccSkill* sp;
@@ -963,22 +952,17 @@ void ccSkillCheckNote(ccAnmNote* note)
     case 0x8002:
         effPhysicalSkillHitShockWave(sp->tPos, atr);
         break;
+    case 0x8003:
+        break;
     case 0x8005:
         sp->NoteEventAffect(note->param);
         break;
     case 1:
     case 2:
-        if (sp->creator->base->type & 7) {
-            ccSeSetParamSPC(note->param, sp->creator);
-        }
-        break;
-    case 0x8003:
+        SpcSeOn(sp->creator, note->param);
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", ccSkillCheckNote__FP9ccAnmNote);
-#endif
 
 int ccSkillCheckTypeAttribute(int type)
 {
@@ -2518,18 +2502,17 @@ void ccSkill::TornadoSystem()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", TornadoSystem__7ccSkillFv);
 #endif
 
-#ifdef NON_MATCHING
 void ccSkill::FallSystem()
 {
-    int i;
-    float zz;
-    float r;
-    float rr;
-    float f;
-    int n;
-    sceVu0FVECTOR p;
-    int TC2;
     int TC1;
+    int TC2;
+    sceVu0FVECTOR p;
+    int n;
+    float f;
+    float rr;
+    float r;
+    float zz;
+    int i;
     TC1 = 20;
     TC2 = 21;
     if (count == 0) {
@@ -2609,7 +2592,7 @@ void ccSkill::FallSystem()
             endFlag = 1;
         }
     }
-    else if (count >= TC2) {
+    else if (count > TC1) {
         for (i = 0; i < 8; i++) {
             if (effPtr[i] && effPtr[i]->endFlag) {
                 effPtr[i] = 0;
@@ -2623,9 +2606,6 @@ void ccSkill::FallSystem()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", FallSystem__7ccSkillFv);
-#endif
 
 #ifdef NON_MATCHING
 void ccSkill::ConvergenceSystem()
@@ -2921,22 +2901,22 @@ void ccSkill::UpheavalSystem()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", UpheavalSystem__7ccSkillFv);
 #endif
 
-#ifdef NON_MATCHING
 void ccSkill::SummonsSystem()
 {
-    int s;
-    sceVu0FVECTOR vp;
-    int FREE;
-    int sp;
-    int END;
-    int DAMAGE;
     int START;
+    int DAMAGE;
+    int END;
+    int sp;
+    int FREE;
+    sceVu0FVECTOR vp;
+    int s;
     DAMAGE = 52;
     END = 62;
     sp = 0;
+    FREE = 150;
     START = 30;
     if (ID == 289) {
-        DAMAGE = 150;
+        DAMAGE = FREE;
         END = 190;
     }
     if (ID == 290) {
@@ -3004,6 +2984,7 @@ void ccSkill::SummonsSystem()
             if (ccCheckTarget(target)) {
                 switch (ccCheckObjectSize(target)) {
                 case 4:
+                    s = 0;
                     break;
                 case 3:
                     s = 1;
@@ -3081,9 +3062,6 @@ void ccSkill::SummonsSystem()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", SummonsSystem__7ccSkillFv);
-#endif
 
 #ifdef NON_MATCHING
 int ccCheckTargetConditionBySkill(ccChar* tp, int sid)

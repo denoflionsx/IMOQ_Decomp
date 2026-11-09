@@ -590,6 +590,11 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", Action__8ccBoss02Fv);
 #endif
 
 #ifdef NON_MATCHING
+inline void SetForbid(short f, ccMenuCtrl* m)
+{
+    m->forbid = f;
+}
+
 void ccBoss02::Main()
 {
     int i;
@@ -608,7 +613,7 @@ void ccBoss02::Main()
                 }
             }
             if ((bReserveForbidMenu == 1 ? 1 : 0) && !ccMenu->forbid && ccMenu->CheckMenuType() == -1) {
-                ccMenu->forbid = 1;
+                SetForbid(1, ccMenu);
                 if (bReserveForbidChatExcept) {
                     ccMenu->forbidChatExcept = 1;
                 }
@@ -616,17 +621,15 @@ void ccBoss02::Main()
                 bReserveForbidChatExcept = 0;
             }
         }
-        else {
-            if ((bReserveForbidMenu == -1 ? 1 : 0) && ccMenu->CheckMenuType() == -1) {
-                ccMenu->forbid = 0;
-                ccMenu->forbidChatExcept = 0;
-                bReserveForbidMenu = 0;
-                bReserveForbidChatExcept = 0;
-            }
+        else if ((bReserveForbidMenu == -1 ? 1 : 0) && ccMenu->CheckMenuType() == -1) {
+            ccMenu->forbid = 0;
+            ccMenu->forbidChatExcept = 0;
+            bReserveForbidMenu = 0;
+            bReserveForbidChatExcept = 0;
         }
         if (stop) {
             stopCount++;
-            if (stopCount >= 61) {
+            if (stopCount > 60) {
                 stopCount = 0;
                 stop = 0;
             }
@@ -852,7 +855,6 @@ void ccBoss02::ResetData()
     EscapeActCou = 0;
 }
 
-#ifdef NON_MATCHING
 void ccBoss02::ActionDecision()
 {
     int CharFlg;
@@ -890,8 +892,7 @@ void ccBoss02::ActionDecision()
     if (MoveFlg == 7) {
         cou = 20;
     }
-    switch (LockTargetFlg) {
-    case 2:
+    if (LockTargetFlg == 2) {
         targetChar = RndTarget();
         if (targetChar) {
             moveDirc = targetDirc;
@@ -899,8 +900,8 @@ void ccBoss02::ActionDecision()
         if (targetChar) {
             PosA = targetDist;
         }
-        break;
-    case 0:
+    }
+    else if (LockTargetFlg == 0) {
         targetChar = RndTarget();
         if (targetChar) {
             moveDirc = targetDirc;
@@ -909,9 +910,8 @@ void ccBoss02::ActionDecision()
             PosA = targetDist;
         }
         LockTargetFlg = 1;
-        break;
-    case 1:
-    case 3:
+    }
+    else if (LockTargetFlg == 1 || LockTargetFlg == 3) {
         if (!ccCheckTarget(targetChar)) {
             targetChar = RndTarget();
             if (targetChar) {
@@ -925,7 +925,6 @@ void ccBoss02::ActionDecision()
         else if (LockTargetFlg == 3) {
             LockTargetFlg = 1;
         }
-        break;
     }
     cou = 0;
     SubNO = 0;
@@ -941,9 +940,6 @@ void ccBoss02::ActionDecision()
         Escape = 0;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", ActionDecision__8ccBoss02Fv);
-#endif
 
 void ccBoss02::ActionEnd()
 {
@@ -1195,7 +1191,6 @@ void ccBoss02::Pattern01()
     }
 }
 
-#ifdef NON_MATCHING
 void ccBoss02::Pattern02()
 {
     int SwitchFlg;
@@ -1207,11 +1202,12 @@ void ccBoss02::Pattern02()
         PFlg = 0;
         Rand = ccRand() % 2 != 0;
         cameraGetRot(tp, camID);
+        dd = tp[2];
         if (Rand == 1) {
-            moveDirc = tp[2] - 1.0471976f;
+            moveDirc = dd - 1.0471976f;
         }
         else {
-            moveDirc = 1.0471976f + tp[2];
+            moveDirc = 1.0471976f + dd;
         }
     }
     SpdUp(150.0f, 5.0f);
@@ -1226,9 +1222,6 @@ void ccBoss02::Pattern02()
         ResetData();
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", Pattern02__8ccBoss02Fv);
-#endif
 
 void ccBoss02::Pattern03(int time)
 {
@@ -1243,7 +1236,6 @@ void ccBoss02::Pattern03(int time)
     }
 }
 
-#ifdef NON_MATCHING
 void ccBoss02::Pattern05(int dist)
 {
     float dd;
@@ -1252,11 +1244,12 @@ void ccBoss02::Pattern05(int dist)
         pDist = targetDist;
         PFlg = 0;
         cameraGetRot(tp, camID);
+        dd = tp[2];
         if (ActionFlg == 0) {
-            moveDirc = tp[2];
+            moveDirc = dd;
         }
         else {
-            moveDirc = 3.1415927f + tp[2];
+            moveDirc = 3.1415927f + dd;
         }
         if (!(moveDirc <= 3.1415927f)) {
             moveDirc -= 6.2831855f;
@@ -1277,11 +1270,7 @@ void ccBoss02::Pattern05(int dist)
         ResetData();
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", Pattern05__8ccBoss02Fi);
-#endif
 
-#ifdef NON_MATCHING
 void ccBoss02::Pattern06()
 {
     moveDirc = targetDirc;
@@ -1299,9 +1288,6 @@ void ccBoss02::Pattern06()
         Enyint = 30;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", Pattern06__8ccBoss02Fv);
-#endif
 
 #ifdef NON_MATCHING
 void ccBoss02::Pattern07()
@@ -1354,7 +1340,6 @@ void ccBoss02::Pattern07()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", Pattern07__8ccBoss02Fv);
 #endif
 
-#ifdef NON_MATCHING
 void ccBoss02::Pattern08()
 {
     int SwitchFlg;
@@ -1363,7 +1348,7 @@ void ccBoss02::Pattern08()
         ActionFlg = 1;
     }
     SpdUp(150.0f, 150.0f);
-    if (cou >= 31) {
+    if (cou > 30) {
         ResetData();
         return;
     }
@@ -1399,9 +1384,6 @@ void ccBoss02::Pattern08()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", Pattern08__8ccBoss02Fv);
-#endif
 
 #ifdef NON_MATCHING
 void ccBoss02::Pattern10()
@@ -1523,7 +1505,6 @@ void ccBoss02::Pattern10()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", Pattern10__8ccBoss02Fv);
 #endif
 
-#ifdef NON_MATCHING
 void ccBoss02::Pattern11(int dist)
 {
     float dd;
@@ -1543,11 +1524,12 @@ void ccBoss02::Pattern11(int dist)
         pDist = targetDist;
         PFlg = 0;
         cameraGetRot(tp, camID);
+        dd = tp[2];
         if (ActionFlg == 0) {
-            moveDirc = tp[2];
+            moveDirc = dd;
         }
         else {
-            moveDirc = 3.1415927f + tp[2];
+            moveDirc = 3.1415927f + dd;
         }
         if (!(moveDirc <= 3.1415927f)) {
             moveDirc -= 6.2831855f;
@@ -1567,9 +1549,6 @@ void ccBoss02::Pattern11(int dist)
     }
     SpdUp(250.0f, 5.0f);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", Pattern11__8ccBoss02Fi);
-#endif
 
 #ifdef NON_MATCHING
 void ccBoss02::SkillAttack()
@@ -1682,13 +1661,12 @@ void ccBoss02::Checkstate()
     ResetData();
 }
 
-#ifdef NON_MATCHING
 unsigned char ccBoss02::CheckRange(float* pos)
 {
-    float MaxY;
-    float MaxX;
-    float PY;
     float PX;
+    float PY;
+    float MaxX;
+    float MaxY;
     unsigned char PosFlg = 0;
     PX = fabs((double)pos[0]);
     PY = fabs((double)pos[1]);
@@ -1699,9 +1677,6 @@ unsigned char ccBoss02::CheckRange(float* pos)
     }
     return PosFlg;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", CheckRange__8ccBoss02FPf);
-#endif
 
 #ifdef NON_MATCHING
 ccChar* ccBoss02::RndTarget()
@@ -1741,7 +1716,6 @@ ccChar* ccBoss02::RndTarget()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", RndTarget__8ccBoss02Fv);
 #endif
 
-#ifdef NON_MATCHING
 void ccBoss02::ParticularCount()
 {
     switch (MoveFlg) {
@@ -1751,22 +1725,19 @@ void ccBoss02::ParticularCount()
     case 5:
         cou++;
         return;
-    case 15:
     case 14:
+    case 15:
         cou++;
         return;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", ParticularCount__8ccBoss02Fv);
-#endif
 
-#ifdef NON_MATCHING
 void ccBoss02::SetCameraEyes()
 {
     float Yrot;
     cameraGetRot(CamRot, camID);
-    Yrot = CamRot[2] + 3.1415927f;
+    Yrot = CamRot[2];
+    Yrot += 3.1415927f;
     if (!(Yrot <= 3.1415927f)) {
         Yrot -= 6.2831855f;
     }
@@ -1775,9 +1746,6 @@ void ccBoss02::SetCameraEyes()
     }
     ccSetDirc(&dirc[2], Yrot, 256);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", SetCameraEyes__8ccBoss02Fv);
-#endif
 
 void ccBoss02::CharALLHold()
 {
@@ -1803,7 +1771,6 @@ void ccBoss02::UnLockTarget()
     ResetData();
 }
 
-#ifdef NON_MATCHING
 void ccBoss02::DmgCheckCount()
 {
     if (actNum == 11 && EPITAPH_FLG == 0) {
@@ -1829,12 +1796,8 @@ void ccBoss02::DmgCheckCount()
                 return;
             }
         }
-        else {
-            if (DmgCount - HP < 0) {
-                DmgCount = HP;
-                return;
-            }
-            return;
+        else if (DmgCount - HP < 0) {
+            DmgCount = HP;
         }
         break;
     case 1:
@@ -1856,18 +1819,14 @@ void ccBoss02::DmgCheckCount()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", DmgCheckCount__8ccBoss02Fv);
-#endif
 
-#ifdef NON_MATCHING
 void ccBoss02::MagicSquare()
 {
-    int n;
-    float Z;
-    sceVu0FVECTOR ansVec;
-    sceVu0FVECTOR tempView;
     sceVu0FVECTOR tempPos;
+    sceVu0FVECTOR tempView;
+    sceVu0FVECTOR ansVec;
+    float Z;
+    int n;
     switch (cou) {
     case 0:
         LockPlayer(0);
@@ -1965,9 +1924,6 @@ void ccBoss02::MagicSquare()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", MagicSquare__8ccBoss02Fv);
-#endif
 
 #ifdef NON_MATCHING
 int ccBoss02::MagicDamage(float*, int mode)
@@ -1994,12 +1950,15 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", MagicDamage__8ccBoss02FPfi);
 #ifdef NON_MATCHING
 void ccBoss02::EnemyAttack()
 {
-    if (bparam->PP >= bdata->maxPP / 2 && (float)fabs((double)(ccRand() % 101)) < 30.0f) {
-        ChangeAction(5, 3, 4);
+    unsigned char flg;
+
+    if (bdata->maxPP / 2 <= bparam->PP && (float)fabs((double)(ccRand() % 101)) < 30.0f) {
+        flg = 1;
     }
     else {
-        ChangeAction(5, 3, 4);
+        flg = 0;
     }
+    ChangeAction(5, 3, 4);
 }
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", EnemyAttack__8ccBoss02Fv);
@@ -2295,12 +2254,11 @@ void ccBoss02::BlazeAttack()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", BlazeAttack__8ccBoss02Fv);
 #endif
 
-#ifdef NON_MATCHING
 void ccBoss02::Slave()
 {
-    int sn;
-    ccBoss02Slave* slv;
     int i;
+    ccBoss02Slave* slv;
+    int sn;
     for (i = 0; i < 4; i++) {
         if (slaveNum[i]) {
             slv = (ccBoss02Slave*)slaveCtrl[i];
@@ -2311,31 +2269,25 @@ void ccBoss02::Slave()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", Slave__8ccBoss02Fv);
-#endif
 
-#ifdef NON_MATCHING
 int ccBoss02::EntrySlave(int sn, int on)
 {
-    int i;
+    int ret;
     ccBoss02Slave* slv;
-    int ret = -1;
+    int i;
+
+    ret = -1;
     slv = (ccBoss02Slave*)slaveCtrl[sn];
-    for (i = 0; i < slaveNum[sn]; i++) {
+    for (i = 0; i < slaveNum[sn]; slv++, i++) {
         if (slv->CheckExit()) {
             slv->OffExit();
             slv->Order(on);
             ret = slv->CheckSlaveID();
             break;
         }
-        slv++;
     }
     return ret;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", EntrySlave__8ccBoss02Fii);
-#endif
 
 static char* Mon1[15] = { "ANM_ex21mon1" };
 static char* Mon2[15] = { "ANM_ex21mon2" };
@@ -2434,14 +2386,13 @@ ccBoss02Slave::~ccBoss02Slave()
     }
 }
 
-#ifdef NON_MATCHING
 void ccBoss02Slave::SetStartPosition()
 {
-    float Yrot;
-    float ObjRot;
-    sceVu0FVECTOR CamRot;
-    sceVu0FVECTOR spd;
     sceVu0FMATRIX Mat;
+    sceVu0FVECTOR spd;
+    sceVu0FVECTOR CamRot;
+    float ObjRot;
+    float Yrot;
     cameraGetRot(CamRot, camID);
     Yrot = 3.1415927f + CamRot[2];
     if (!(Yrot <= 3.1415927f)) {
@@ -2506,15 +2457,11 @@ void ccBoss02Slave::SetStartPosition()
         return;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", SetStartPosition__13ccBoss02SlaveFv);
-#endif
 
-#ifdef NON_MATCHING
 void ccBoss02Slave::Think()
 {
-    sceVu0FVECTOR sub;
     sceVu0FVECTOR Test;
+    sceVu0FVECTOR sub;
     ClearVector(Test);
     switch (actNum) {
     case 0:
@@ -2542,7 +2489,7 @@ void ccBoss02Slave::Think()
         SetStartPosition();
         return;
     case 7:
-        if (StartCount > 0) {
+        if (0 < StartCount) {
             StartCount--;
         }
         targetDirc = ccGetDirc(pos, TargetPOS);
@@ -2591,9 +2538,6 @@ void ccBoss02Slave::Think()
         return;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", Think__13ccBoss02SlaveFv);
-#endif
 
 #ifdef NON_MATCHING
 void ccBoss02Slave::EnemyBurst()

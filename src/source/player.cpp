@@ -125,7 +125,7 @@ char* ccGateHackOutCcsName();
 ccEffect* effLevelUp(ccChar* t);
 int effOpenBox(float* pos);
 int ccAISysMsgSend(int name, short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, unsigned short time);
-ccDamUprStr* ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
+ccDamUprStr* ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx = 1.0f, float sy = 1.0f);
 void ccHitMarkDisp(ccChar* v, ccChar* p);
 ccEffect* effAfterDrain(ccChar* target, int size);
 ccEffect* effDrainCtrl(ccChar* ap, ccChar* bp, int type, int time, int num);
@@ -148,6 +148,56 @@ static const char playerAnimTbl[26][21] = {
     "ANM_ctu1dwn0", "ANM_ctu1dwn0", "ANM_ctu1nut2", "ANM_ctu1nut2", "ANM_ctu1nut2", "ANM_ctu1nut2", "ANM_ctu1atc0",  "ANM_ctu1atc1", "ANM_ctu1mag0",
     "ANM_ctu1mag1", "ANM_ctu1ski2", "ANM_ctu1ski3", "ANM_ctu1ski4", "ANM_ctu1nut2", "ANM_ctu1nut2", "ANM_ctu1hac4b", "ANM_ctu1atc0",
 };
+
+static inline int AffectTypeOf(ccChar* p)
+{
+    return p->affectType;
+}
+
+static inline int DeadStateOf(ccChar* p)
+{
+    return p->condition.dead;
+}
+
+static inline short HPOf(ccChar* character)
+{
+    return character->HP;
+}
+
+static inline short SPOf(ccChar* character)
+{
+    return character->SP;
+}
+
+static inline short Param0Of(ccChar* character)
+{
+    return character->affectParam[0];
+}
+
+static inline ccCondition* ConditionOf(ccChar* character)
+{
+    return &character->condition;
+}
+
+static inline short MaxHPOf(ccChar* character)
+{
+    return character->maxHP;
+}
+
+static inline short MaxSPOf(ccChar* character)
+{
+    return character->maxSP;
+}
+
+static inline ccChar* PersonOf(ccChar* character)
+{
+    return character->affectPerson;
+}
+
+inline ccCharBaseParam* ccChar::GetBaseParam()
+{
+    return base;
+}
 
 void ccThPlayer(void* data)
 {
@@ -657,6 +707,7 @@ int ccPlayer::ControlMove()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/player", ControlMove__8ccPlayerFv);
 #endif
 
+#ifdef NON_MATCHING
 float ccPlayer::PadLeverPower(float p)
 {
     signed short jd;
@@ -677,7 +728,7 @@ float ccPlayer::PadLeverPower(float p)
         }
     }
     else if (jd >= 128) {
-        cd = (int)jd;
+        cd = jd;
         if (targetCount < 4) {
             targetCount++;
             if (cmndTarget) {
@@ -687,6 +738,9 @@ float ccPlayer::PadLeverPower(float p)
     }
     return cd;
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/player", PadLeverPower__8ccPlayerFf);
+#endif
 
 #ifdef NON_MATCHING
 void ccPlayer::AnimCtrl()
@@ -1162,16 +1216,13 @@ void ccPlayer::SetTargetDirc()
     }
 }
 
-inline float DistXY(float* v, ccCharBaseParam* b)
-{
-    return sqrtf(sceVu0InnerProduct(v, v)) - b->width;
-}
-
 void ccPlayer::SetTargetDist()
 {
-    ccChar* tp = targetChar;
+    ccChar* tp;
     sceVu0FVECTOR ap;
     sceVu0FVECTOR bp;
+
+    tp = targetChar;
 
     if (ccCheckTarget(tp)) {
         if (!tp->condition.dead) {
@@ -1180,7 +1231,7 @@ void ccPlayer::SetTargetDist()
             sceVu0SubVector(ap, bp, ap);
             ap[2] = 0.0f;
             ap[3] = 1.0f;
-            distTg = DistXY(ap, tp->base);
+            distTg = sqrtf(sceVu0InnerProduct(ap, ap)) - tp->GetBaseParam()->width;
         }
         else {
             targetChar = 0;
@@ -1188,140 +1239,147 @@ void ccPlayer::SetTargetDist()
     }
 }
 
-#ifdef NON_MATCHING
 static void Influence(ccChar* p)
 {
     ccPlayer* pw = (ccPlayer*)p;
     ccCondition* cd;
-    short hp = p->HP;
-    short sp = p->SP;
+    short hp = HPOf(p);
+    short sp = SPOf(p);
     short p0;
     sceVu0FVECTOR pos;
 
     sceVu0CopyVector(pos, p->pos);
-    cd = &p->condition;
-    p0 = p->affectParam[0];
-    switch (p->affectType) {
-    case 3:
-    case 1:
-        ccEntryFlyFontNew(2, p0, pos, p, 1.0f, 1.0f);
-        if (p0 != -1) {
-            ccHitMarkDisp(p, p->affectPerson);
+    cd = ConditionOf(p);
+    p0 = Param0Of(p);
+    if (AffectTypeOf(p)) {
+        switch (AffectTypeOf(p)) {
+        case 1:
+        case 3:
+            ccEntryFlyFontNew(2, p0, pos, p);
+            if (p0 == -1) {
+                break;
+            }
+            ccHitMarkDisp(p, PersonOf(p));
             pw->DamageActuate(p0);
             if (pw->partyFlag && pw->actNum != 14 && ccMenu) {
                 ccMenu->SetPanelBure(0, 10);
             }
-            if (!cd->dead) {
-                hp -= p0;
-                if (hp < 0) {
-                    hp = 0;
+            if (DeadStateOf(p)) {
+                break;
+            }
+            hp -= p0;
+            if (hp < 0) {
+                hp = 0;
+            }
+            if (hp > 0 && AffectTypeOf(p) != 1) {
+                break;
+            }
+            if (ccSkillCheck(p) == 1) {
+                ccSkillRequest(p, 0, 0);
+            }
+            if (hp > 0 || (hp == 0 && p->base->exp > 999)) {
+react:
+                if (pw->actNum < 7 && AffectTypeOf(p) == 1) {
+                    pw->SetActNum((short)(((rand() >> 3) & 1) + 7));
+                    pw->restraintSW = 1;
+                    pw->stopFlag = 1;
+                    pw->moveFlag = 0;
+                    pw->trajectorySW = 0;
                 }
-                if (hp <= 0 || p->affectType == 1) {
-                    if (ccSkillCheck(p) == 1) {
-                        ccSkillRequest(p, 0, 0);
-                    }
-                    if (hp > 0 || (hp == 0 && p->base->exp >= 1000) || pw->noDeathFlag) {
-                        if (pw->actNum < 7 && p->affectType == 1) {
-                            pw->SetActNum((short)(((rand() >> 3) & 1) + 7));
-                            pw->restraintSW = 1;
-                            pw->stopFlag = 1;
-                            pw->moveFlag = 0;
-                            pw->trajectorySW = 0;
-                        }
-                    }
-                    else {
-                        pw->SetActNum(9);
-                        pw->restraintSW = 1;
-                        pw->stopFlag = 1;
-                        pw->moveFlag = 0;
-                        p->skillStatus = 0;
-                        p->skillID = 0;
-                        pw->trajectorySW = 0;
-                        pw->armsEffectSW = 0;
-                        cd->dead = 2;
-                        pw->cnt = 90;
-                        pw->bodyHit.HitDisable();
-                        p->ClearCondition((ccSpcParam*)p->personality);
-                        sp = 0;
-                        p->ClearConditionEffect();
-                        ccAISysMsgSendP(0x1000C, -1, pw->CheckSysMsgID(), 0xFFFF, 0, 30, -1, p);
-                    }
-                }
+                break;
             }
-        }
-        break;
-    case 4:
-    case 2:
-        ccEntryFlyFontNew(3, p0, pos, p, 1.0f, 1.0f);
-        if (p0 != -1) {
-            ccHitMarkDisp(p, p->affectPerson);
-            if (!cd->dead) {
-                sp -= p0;
-                if (sp < 0) {
-                    sp = 0;
-                }
+            if (pw->noDeathFlag) {
+                goto react;
             }
-        }
-        break;
-    case 9:
-    case 7:
-        if (cd->dead) {
-            p0 = -1;
-        }
-        ccEntryFlyFontNew(20, p0, pos, p, 1.0f, 1.0f);
-        if (p0 != -1) {
-            hp += p0;
-            if (hp > p->maxHP) {
-                hp = p->maxHP;
-            }
-        }
-        break;
-    case 10:
-    case 8:
-        if (cd->dead) {
-            p0 = -1;
-        }
-        ccEntryFlyFontNew(5, p0, pos, p, 1.0f, 1.0f);
-        if (p0 != -1) {
-            sp += p0;
-            if (sp > p->maxSP) {
-                sp = p->maxSP;
-            }
-        }
-        break;
-    case 20:
-        if (cd->dead && cd->dead != 5) {
-            if (pw->actNum == 9 || pw->actNum == 10) {
-                pw->SetActNum(2);
-            }
-            p->skillID = 0;
+            pw->SetActNum(9);
+            pw->restraintSW = 1;
+            pw->stopFlag = 1;
+            pw->moveFlag = 0;
             p->skillStatus = 0;
-            cd->dead = 5;
-            pw->bodyHit.HitEnable();
-            pw->cnt = 0;
-            pw->cloak = 0;
+            p->skillID = 0;
+            pw->trajectorySW = 0;
+            pw->armsEffectSW = 0;
+            cd->dead = 2;
+            pw->cnt = 90;
+            pw->bodyHit.HitDisable();
+            p->ClearCondition((ccSpcParam*)p->personality);
+            sp = 0;
+            p->ClearConditionEffect();
+            ccAISysMsgSendP(0x1000C, -1, pw->CheckSysMsgID(), 0xFFFF, 0, 30, -1, p);
+            break;
+        case 2:
+        case 4:
+            ccEntryFlyFontNew(3, p0, pos, p);
+            if (p0 != -1) {
+                ccHitMarkDisp(p, PersonOf(p));
+                if (!DeadStateOf(p)) {
+                    sp -= p0;
+                    if (sp < 0) {
+                        sp = 0;
+                    }
+                }
+            }
+            break;
+        case 7:
+        case 9:
+            if (DeadStateOf(p)) {
+                p0 = -1;
+            }
+            ccEntryFlyFontNew(20, p0, pos, p);
+            if (p0 != -1) {
+                hp += p0;
+                if (hp > MaxHPOf(p)) {
+                    hp = MaxHPOf(p);
+                }
+            }
+            break;
+        case 8:
+        case 10:
+            if (DeadStateOf(p)) {
+                p0 = -1;
+            }
+            ccEntryFlyFontNew(5, p0, pos, p);
+            if (p0 != -1) {
+                sp += p0;
+                if (sp > MaxSPOf(p)) {
+                    sp = MaxSPOf(p);
+                }
+            }
+            break;
+        case 20:
+            if (DeadStateOf(p) && DeadStateOf(p) != 5) {
+                if (pw->actNum == 9 || pw->actNum == 10) {
+                    pw->SetActNum(2);
+                }
+                p->skillID = 0;
+                p->skillStatus = 0;
+                cd->dead = 5;
+                pw->bodyHit.HitEnable();
+                pw->cnt = 0;
+                pw->cloak = 0;
+            }
+            break;
+        case 13:
+            effAfterDrain(p, 0);
+            effDrainCtrl(PersonOf(p), p, 0, 5, 3);
+            effDrainCtrl(PersonOf(p), p, 1, 5, 3);
+            cd->poison = 5400;
+            cd->paralysis = 450;
+            p->conditionNum = 1;
+            cd->sleep = 450;
+            cd->confusion = 300;
+            cd->charm = 300;
+            cd->speed = 900;
+            cd->speedValue = 0.5f;
+            cd->curse = 5400;
+            if (hp > MaxHPOf(p) / 2) {
+                hp = MaxHPOf(p) / 2;
+            }
+            if (sp > MaxSPOf(p) / 2) {
+                sp = MaxSPOf(p) / 2;
+            }
+            break;
         }
-        break;
-    case 13:
-        effAfterDrain(p, 0);
-        effDrainCtrl(p->affectPerson, p, 0, 5, 3);
-        effDrainCtrl(p->affectPerson, p, 1, 5, 3);
-        cd->poison = 5400;
-        cd->paralysis = 450;
-        p->conditionNum = 1;
-        cd->sleep = 450;
-        cd->confusion = 300;
-        cd->charm = 300;
-        cd->speed = 900;
-        cd->speedValue = 0.5f;
-        cd->curse = 5400;
-        if (hp > p->maxHP / 2) {
-            hp = p->maxHP / 2;
-        }
-        if (sp > p->maxSP / 2) {
-            sp = p->maxSP / 2;
-        }
-        break;
     }
     if (pw->noDeathFlag) {
         if (p->HP < hp) {
@@ -1336,9 +1394,6 @@ static void Influence(ccChar* p)
         p->SP = sp;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/player", Influence__FP6ccChar);
-#endif
 
 void ccPlayer::CollisionTest()
 {
@@ -1478,22 +1533,20 @@ int ccTransPosFW2LW(float* lw, float* fw)
     return plw.pw->P2WPos(lw, lw);
 }
 
-#ifdef NON_MATCHING
 void ccPlayer::CameraPosCalc()
 {
+    float playerCamOffset = 140.0f;
+
     if (!cameraFlag) {
         sceVu0CopyVector(posView, pos);
-        posView[2] += 140.0f;
+        posView[2] += playerCamOffset;
         posView[3] = 1.0f;
         sceVu0CopyVector(posEye, pos);
-        posEye[2] += 140.0f;
+        posEye[2] += playerCamOffset;
         posEye[3] = 1.0f;
         angle[2] = dirc[2];
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/player", CameraPosCalc__8ccPlayerFv);
-#endif
 
 void ccPlayer::CameraPosSet()
 {
