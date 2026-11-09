@@ -64,6 +64,7 @@ public:
         return field;
     }
 
+#ifndef MOTHER_LEGACY_API
     int GetTown()
     {
         return town;
@@ -73,6 +74,8 @@ public:
     {
         return server;
     }
+
+#endif
 
     int GetFieldPrev()
     {
@@ -89,10 +92,13 @@ public:
         return dungeonPrev;
     }
 
+#ifndef MOTHER_LEGACY_API
     int GetBlock()
     {
         return block;
     }
+
+#endif
 
     int GetFloor()
     {

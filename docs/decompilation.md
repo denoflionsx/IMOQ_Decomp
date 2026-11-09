@@ -1133,3 +1133,10 @@ to the byte loop, so mismatches beyond a shared NUL do not affect the result. Bo
 compiler profiles still differ in packed-register allocation, mask construction,
 and instruction ordering. YAML remains assembly and the draft earns no linked
 source credit.
+
+The additional `ccGame` town, server, and block accessors changed MWCC's literal
+ordering in `ccEnemyG::moveEGG`, producing an eight-byte GCMN regression after
+the shared-header merge. `MOTHER_LEGACY_API` preserves that unit's prior accessor
+subset while other units retain the expanded interface. The source marks this
+inferred header boundary `FAKEMATCH`; the underlying class layout and accessor
+bodies are unchanged. The compiler-only function matches again.
