@@ -1,4 +1,6 @@
 #include "include_asm.h"
+// Auto-inlined ccSqPlay calls also expand ccPortVolSet (ccSndMoviePlayer).
+#pragma inline_depth(4)
 #include "source/sndlib.h"
 #include "source/sndSYS.h"
 #include "libsdr.h"
@@ -326,23 +328,24 @@ void ccSqPlayVol(int sqId, unsigned short vol)
 {
     int midiport;
     int hdport;
-    if (sqId < ccSnd->sqNum) {
-        if (sqStatus[sqId] == 1 || sqStatus[sqId] == 3) {
-            return;
-        }
-        hdport = ccSnd->sqtbl[sqId].hdPort;
-        midiport = ccSnd->sqtbl[sqId].midiPort;
-        if (vol < 0) {
-            vol = 0;
-        }
-        if (vol > ccSnd->sqtbl[sqId].vol) {
-            vol = ccSnd->sqtbl[sqId].vol;
-        }
-        hdSynPortVol[hdport] = vol;
-        ccPortVolSet(hdport, hdSynPortVol[hdport]);
-        ccSndCmd3(midiport + 0x110, 0);
-        sqStatus[sqId] = 1;
+    if (sqId >= ccSnd->sqNum) {
+        return;
     }
+    if (sqStatus[sqId] == 1 || sqStatus[sqId] == 3) {
+        return;
+    }
+    hdport = ccSnd->sqtbl[sqId].hdPort;
+    midiport = ccSnd->sqtbl[sqId].midiPort;
+    if (vol < 0) {
+        vol = 0;
+    }
+    if (vol > ccSnd->sqtbl[sqId].vol) {
+        vol = ccSnd->sqtbl[sqId].vol;
+    }
+    hdSynPortVol[hdport] = vol;
+    ccPortVolSet(hdport, hdSynPortVol[hdport]);
+    ccSndCmd3(midiport + 0x110, 0);
+    sqStatus[sqId] = 1;
 }
 
 void ccSqStop(int sqId)
@@ -1166,17 +1169,16 @@ void tobjSeLoop(float* pos, float alpha)
     }
 }
 
-#ifdef NON_MATCHING
 void bgmChurch()
 {
-    int volume;
-    int block;
-    float xpos;
-    float per;
-    unsigned short vol;
-    float dist;
-    sceVu0FVECTOR pos2;
     sceVu0FVECTOR pos1;
+    sceVu0FVECTOR pos2;
+    float dist;
+    unsigned short vol;
+    float per;
+    float xpos;
+    int block;
+    int volume;
     block = game->block;
     if (ccSnd->free[0] == 0) {
         ccSqPlayVol(0, 0);
@@ -1187,9 +1189,7 @@ void bgmChurch()
     if (ccSnd->free[1] != block) {
         if (block == 1) {
             hdSynPortVol[2] = 256;
-            volume = (hdSynPortVol[2] * ccSnd->bgmVol) >> 8;
-            hdSynPortVol[2] = volume;
-            ccSndCmd(0xB2, volume);
+            ccPortVolSet(2, hdSynPortVol[2]);
             ccSndCmd3(0x130, 0);
             sqStatus[1] = 1;
             ccSqFade(0, 0, 30, 3);
@@ -1215,15 +1215,11 @@ void bgmChurch()
         vol = (unsigned int)(2.56f * per);
         volume = (vol * ccSnd->bgmVol) >> 8;
         if (hdSynPortVol[1] != volume) {
-            hdSynPortVol[1] = volume;
-            ccSndCmd(0xB1, volume);
+            ccPortVolSet(1, vol);
         }
     }
     ccSnd->free[1] = block;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", bgmChurch__Fv);
-#endif
 
 #ifdef NON_MATCHING
 void bgmBreed()
@@ -1423,8 +1419,12 @@ void ccSndEvRequest(int cmd, int param1, int param2, int param3)
     case 0:
         ccSqPlay(param1);
         break;
+    case 1:
+        break;
     case 2:
         ccSqFade(param1, param2, param3, 3);
+        break;
+    case 3:
         break;
     case 4:
         if (param2 == -1) {
@@ -2202,7 +2202,6 @@ void ccPgBgmInit()
     ccSqFade(1, 0, 8, 3);
 }
 
-#ifdef NON_MATCHING
 void ccPgBgmEnd(int f)
 {
     ccBgmStop();
@@ -2222,9 +2221,6 @@ void ccPgBgmEnd(int f)
     }
     ccSnd->bgmChangeFlag = 0;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccPgBgmEnd__Fi);
-#endif
 
 void ccSndGameOver()
 {
@@ -2251,10 +2247,11 @@ void ccSndGateHack(int f)
     }
 }
 
-#ifdef NON_MATCHING
 void ccSndGateHackCtrl()
 {
     switch (ccSnd->gateHackFlag) {
+    case 0:
+        break;
     case 1:
         ccSnd->ccSceneFade();
         break;
@@ -2268,35 +2265,32 @@ void ccSndGateHackCtrl()
     case 3:
         ccSnd->ccSceneFade();
         break;
-    case 0:
-        break;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccSndGateHackCtrl__Fv);
-#endif
 
-#ifdef NON_MATCHING
 void ccSndMoviePlayer(int sw, int bgm)
 {
     if (sw == 0) {
-        if (bgm != 27 && bgm != 7) {
-            ccSqStop(0);
-        }
-        else {
+        switch (bgm) {
+        case 7:
+        case 27:
             ccSqStop(1);
+            break;
+        default:
+            ccSqStop(0);
+            break;
         }
         ccSnd->moviePlayerFlag = 1;
         return;
     }
-    if (bgm != 27 && bgm != 7) {
-        ccSqPlay(0);
-    }
-    else {
+    switch (bgm) {
+    case 7:
+    case 27:
         ccSqPlay(1);
+        break;
+    default:
+        ccSqPlay(0);
+        break;
     }
     ccSnd->moviePlayerFlag = 0;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccSndMoviePlayer__Fii);
-#endif
