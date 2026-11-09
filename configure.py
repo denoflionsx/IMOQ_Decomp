@@ -30,6 +30,7 @@ CONTEXT = 'tools/buildtools/mwcc_context.cpp'
 BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -str readonly -Iinclude'
 DEFAULT_FLAGS = '-O2,p -inline auto'
 GCC_FLAGS = {
+    'sdk/sceCdRead': '-O2 -G0',
     'sdk/strncmp': '-O2 -G0',
     'sdk/setD4_CHCR': '-O2 -G0',
     'sdk/scalbn': '-O2 -G0',
@@ -150,6 +151,7 @@ GCC_FLAGS = {
     'sdk/TerminateLibrary': '-O2 -G0',
 }
 GCC_VERSIONS = {
+    'sdk/sceCdRead': '2.9',
     'sdk/strncmp': '2.9',
     'sdk/setD4_CHCR': '2.9',
     'sdk/setD3_CHCR': '2.9',

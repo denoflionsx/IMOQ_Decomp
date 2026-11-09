@@ -1140,3 +1140,14 @@ the shared-header merge. `MOTHER_LEGACY_API` preserves that unit's prior accesso
 subset while other units retain the expanded interface. The source marks this
 inferred header boundary `FAKEMATCH`; the underlying class layout and accessor
 bodies are unchanged. The compiler-only function matches again.
+
+`sdk/sceCdRead.c` is an unlinked EE GCC 2.9 draft of asynchronous read RPC
+submission. Typed m2c supplies the 24-byte request layout, mode flags, cache
+writebacks, callback-state updates, and failure semaphore release. A typed view
+covers the shared 4096-byte command buffer's request prefix without migrating
+its ownership. Sector patterns 1 and 2 select 2328 and 2340 bytes; other values
+use 2048. Callback flags use volatile accesses to retain their observed update
+order; the semaphore ID remains an ordinary global, as in the existing command
+wrappers. The format-switch edge and semaphore-path scheduling still differ.
+YAML and debug strings remain assembly, and the draft earns no linked source
+credit.
