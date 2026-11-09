@@ -3,16 +3,25 @@
 #include "include_asm.h"
 #include "libvu0.h"
 #include "source/boss.h"
+#include "source/bosscam.h"
+#include "source/calc.h"
 #include "source/gamectrl.h"
 #include "source/kyviaCore.h"
+#include "source/menu.h"
 #include "source/party.h"
+#include "source/player.h"
 #include "system/thread.h"
 
 extern int compulsionGameOver;
 
 void ccClearSpcCondition();
 
-// Inferred inline API; the name is ours.
+// Inferred inline APIs; the names are ours.
+static inline void SetForbid(short f, ccMenuCtrl* m)
+{
+    m->forbid = f;
+}
+
 static inline void SetAtkFlg(kyviaCore* c, short f)
 {
     c->kAtkFlg = f;
@@ -151,7 +160,70 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia01", lit1130_6AB920);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", Action__13ccBossKyvia01Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", DeadKyviaVoice__13ccBossKyvia01Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", DeadKyviaCam__13ccBossKyvia01Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", Main__13ccBossKyvia01Fv);
+void ccBossKyvia01::Main()
+{
+    int i;
+    ccChar* ch;
+
+    if (!exit) {
+        CalcReal(0);
+        CalcTargetInfo();
+        ccTransPosW2P(centerPosP, centerPos);
+        centerDist = ccGetDist(posP, centerPosP);
+        centerDirc = ccGetDirc(posP, centerPosP);
+        if (lockPlayer) {
+            for (i = 0; i < 3; i++) {
+                ch = ccPartyManager.memberChar[i];
+                if (ccCheckTarget(ch)) {
+                    ch->EntryAffect(this, 5, 0x7FFF, 0, 0);
+                }
+            }
+            if ((bReserveForbidMenu == 1 ? 1 : 0) && !ccMenu->forbid && ccMenu->CheckMenuType() == -1) {
+                SetForbid(1, ccMenu);
+                if (bReserveForbidChatExcept) {
+                    ccMenu->forbidChatExcept = 1;
+                }
+                bReserveForbidMenu = 0;
+                bReserveForbidChatExcept = 0;
+            }
+        }
+        else if ((bReserveForbidMenu == -1 ? 1 : 0) && ccMenu->CheckMenuType() == -1) {
+            ccMenu->forbid = 0;
+            ccMenu->forbidChatExcept = 0;
+            bReserveForbidMenu = 0;
+            bReserveForbidChatExcept = 0;
+        }
+        if (stop) {
+            stopCount++;
+            if (stopCount > 60) {
+                stopCount = 0;
+                stop = 0;
+            }
+            moveSpd = 0.0f;
+        }
+        else {
+            stopCount = 0;
+        }
+        Think();
+        Action();
+        Move();
+        if (bossCam && bossCamSW) {
+            bossCam->CamMain();
+        }
+        if (stageSW) {
+            DrawStageEffect();
+        }
+        if (drawSW) {
+            PreDrawAnm();
+            Draw();
+            DrawAfterImages();
+        }
+        if (effSW) {
+            DrawBossEffect();
+        }
+        Slave();
+    }
+}
 void ccBossKyvia01::Think()
 {
     AFcou++;
