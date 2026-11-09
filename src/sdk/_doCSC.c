@@ -52,7 +52,7 @@ static int _ch4dma(int channel, StoreDma* data);
 
 static void _doCSC(MpegDecoder* decoder, unsigned int addr, int n)
 {
-    sceMpegCbData buf[8];
+    sceMpegCbData buf;
 
     while (*IPU_CTRL < 0) {
     }
@@ -62,8 +62,8 @@ static void _doCSC(MpegDecoder* decoder, unsigned int addr, int n)
     *D3_CHCR = 0x100;
     EIntr();
     _sendIpuCommand(decoder, n | 0x70000000);
-    buf[0].type = sceMpegCbBackground;
-    _dispatchMpegCallback(decoder->mpeg, buf);
+    buf.type = sceMpegCbBackground;
+    _dispatchMpegCallback(decoder->mpeg, &buf);
     while ((*D3_CHCR >> 8) & 1) {
     }
     while (*IPU_CTRL < 0) {
@@ -102,7 +102,7 @@ static int _ch3dmaCSC(int channel, CscDma* data)
 
 static void _doCSC2(MpegDecoder* decoder, unsigned int addr, int n)
 {
-    sceMpegCbData buf[8];
+    sceMpegCbData buf;
     CscDma data;
     int id;
     int qwc = 0xFFC0;
@@ -123,8 +123,8 @@ static void _doCSC2(MpegDecoder* decoder, unsigned int addr, int n)
     *D3_CHCR = 0x100;
     EIntr();
     *IPU_CMD = 0x700003FF;
-    buf[0].type = sceMpegCbBackground;
-    _dispatchMpegCallback(decoder->mpeg, buf);
+    buf.type = sceMpegCbBackground;
+    _dispatchMpegCallback(decoder->mpeg, &buf);
     while (data.count < data.chunks) {
     }
     if (data.error) {
@@ -164,16 +164,16 @@ static int _ch4dma(int channel, StoreDma* data)
 
 void _csc_storeRefImage(MpegDecoder* decoder, RefImage* image)
 {
-    sceMpegCbData buf[8];
+    sceMpegCbData buf;
     StoreDma data;
     int n;
     unsigned int addr;
     unsigned int qwc;
     int hid;
 
-    buf[0].type = sceMpegCbStopDMA;
+    buf.type = sceMpegCbStopDMA;
     n = image->width * image->height;
-    _dispatchMpegCallback(decoder->mpeg, buf);
+    _dispatchMpegCallback(decoder->mpeg, &buf);
     if (*IPU_CTRL & 0x4000) {
         *IPU_CTRL = 0x40000000;
     }
@@ -220,6 +220,6 @@ void _csc_storeRefImage(MpegDecoder* decoder, RefImage* image)
             _doCSC2(decoder, decoder->imageBuff, n);
         }
     }
-    buf[0].type = sceMpegCbRestartDMA;
-    _dispatchMpegCallback(decoder->mpeg, buf);
+    buf.type = sceMpegCbRestartDMA;
+    _dispatchMpegCallback(decoder->mpeg, &buf);
 }

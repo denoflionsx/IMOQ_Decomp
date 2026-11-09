@@ -408,10 +408,10 @@ int _dispatchMpegCallback(sceMpeg* mp, sceMpegCbData* data)
 
 void _dispatchMpegCbNodata(sceMpeg* mp)
 {
-    sceMpegCbData data[8];
+    sceMpegCbData data;
 
-    data[0].type = sceMpegCbNodata;
-    _dispatchMpegCallback(mp, data);
+    data.type = sceMpegCbNodata;
+    _dispatchMpegCallback(mp, &data);
 }
 
 void sceMpegSetDefaultPtsGap(sceMpeg* mp, long long gap)

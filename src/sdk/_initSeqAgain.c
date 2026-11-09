@@ -389,10 +389,10 @@ static void _initRefImages(
 
 static void _setDefaultQM(MpegDecoder* decoder, unsigned int cmd, unsigned char* qm)
 {
-    sceMpegCbData buf[8];
+    sceMpegCbData buf;
 
-    buf[0].type = sceMpegCbStopDMA;
-    _dispatchMpegCallback(decoder->mpeg, buf);
+    buf.type = sceMpegCbStopDMA;
+    _dispatchMpegCallback(decoder->mpeg, &buf);
     _waitIpuIdle(decoder);
     *IPU_CMD = 0;
     _waitIpuIdle(decoder);
@@ -403,8 +403,8 @@ static void _setDefaultQM(MpegDecoder* decoder, unsigned int cmd, unsigned char*
     EIntr();
     _sendIpuCommand(decoder, cmd);
     _waitIpuIdle(decoder);
-    buf[0].type = sceMpegCbRestartDMA;
-    _dispatchMpegCallback(decoder->mpeg, buf);
+    buf.type = sceMpegCbRestartDMA;
+    _dispatchMpegCallback(decoder->mpeg, &buf);
 }
 
 void _sequenceExtension(MpegDecoder* decoder)
