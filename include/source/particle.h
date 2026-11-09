@@ -70,6 +70,9 @@ public:
     ccParticleGenerator(ccParticleGeneratorParam* gen, ccParticleForceFieldParam* ff0, ccParticleForceFieldParam* ff1, ccParticleForceFieldParam* ff2,
                         ccParticleForceFieldParam* ff3);
     void ParticleKill();
+#ifdef PARTICLE_IMPL
+    void ParticleDelete();
+#endif
 }; /* size 0x100 */
 typedef char check_size_ccParticleGenerator[sizeof(ccParticleGenerator) == 0x100 ? 1 : -1];
 
