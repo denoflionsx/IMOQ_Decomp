@@ -535,6 +535,12 @@ public:
     void Init(ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum);
     void Draw(float t);
 #endif
+#ifdef CCOBJ_CHUNK_CTOR
+    ccObj(ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum)
+    {
+        Init(chunk, boneObjTbl, boneObjNum);
+    }
+#endif
 #ifdef LIBCC3D_IMPL
     ccObj(ccCoordChunk* coord, ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum);
     ccObj(ccObj& orig);

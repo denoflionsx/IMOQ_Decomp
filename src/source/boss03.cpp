@@ -1,6 +1,7 @@
 #define CCCHAR_BOSS_PARAM
 #define CCEFF_DEFAULT_CTOR
 #define CCOBJ_DRAW
+#define CCOBJ_CHUNK_CTOR
 #define ENTRYAFTERIMAGE_T_CTOR
 
 #include "include_asm.h"
@@ -647,8 +648,13 @@ void ccBoss03Leaf::SetBlinkTime(unsigned int t)
     m_blinkInterval = t;
     m_blinkBaseTime = t;
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit3131_6AB120);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", __ct__19ccBoss03LeafExplodeFv);
+ccBoss03LeafExplode::ccBoss03LeafExplode()
+{
+    ccStream* ccsc = ccStream::GetCCSAdrs("xeffect");
+
+    m_eff = new ccEffObj((ccEffChunk*)ccsc->GetChunkAdrsF("EFF_ex31exp2", 0));
+    m_exp = new ccObj((ccObjChunk*)ccsc->GetChunkAdrsF("OBJ_ex31exp1", 0), 0, 0);
+}
 ccBoss03LeafExplode::~ccBoss03LeafExplode()
 {
     delete m_eff;
@@ -670,7 +676,14 @@ void ccBoss03LeafExplode::SetMatrix_PosRotZYX(float* _pos, float* _rot)
     sceVu0CopyVector(pos, _pos);
     sceVu0CopyVector(dirc, _rot);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", __ct__18ccBoss03LaserShockFv);
+ccBoss03LaserShock::ccBoss03LaserShock()
+{
+    m_ccs = ccStream::GetCCSAdrs("xeffect");
+    obj = 0;
+    eff = 0;
+    transparency = 1.0f;
+    eff = new ccEffObj((ccEffChunk*)m_ccs->GetChunkAdrsF("EFF_ex31les2", 0));
+}
 ccBoss03LaserShock::~ccBoss03LaserShock()
 {
     delete eff;
