@@ -1,8 +1,7 @@
 #ifndef LIBCCS_H
 #define LIBCCS_H
 
-// Members are unrecovered; use through pointers only.
-class ccChunkBasis; /* size 0x190 */
+class ccChunkBasis;
 
 class ccAnm;
 class ccAnmChunk;

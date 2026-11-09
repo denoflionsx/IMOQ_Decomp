@@ -896,7 +896,9 @@ register allocation; a C quadword store shares the conversions instead.
 
 `ccEnemyL`'s inferred far-down setter defaults to a radius of 1500 and derives
 the squared bound. This preserves `initELG` after reconstructing `animColor`.
-The light-update attempt remains guarded without its dead-statement workaround.
+`setLight` uses an inferred jitter helper for its three random offsets and
+includes the texture header for the complete `ccClutChunk` type. `moveELG`
+remains guarded; its float-argument setup still differs.
 
 `ccBoss08_b::OnThinkWave` preserves float-argument order with explicit member
 accesses. `OnThinkRootDrain` uses an inferred root-transparency getter; direct
