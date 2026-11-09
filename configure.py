@@ -540,7 +540,8 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units, nonm
             keep = f'build/{target}/keep/{unit}.txt'
             code = Path(f'asm/{target}/{unit}.s')
             functions = re.findall(r'^glabel (\S+)', code.read_text(), re.M) if code.exists() else []
-            keep_names = [names.get(function, function) for function in functions] + sorted(owned_vtables[unit])
+            # Assembly fallbacks keep address-suffixed names until their source definition replaces them.
+            keep_names = list(dict.fromkeys([names.get(function, function) for function in functions] + functions)) + sorted(owned_vtables[unit])
             write_file(keep, ''.join(name + '\n' for name in keep_names))
             keep_local = f'build/{target}/keep/{unit}.local.txt'
             if target == 'main':
