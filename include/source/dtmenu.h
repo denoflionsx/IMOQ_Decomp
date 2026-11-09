@@ -67,6 +67,7 @@ public:
     ~ccDtMenu();
     void StillOff();
     void Select(int a, int flag);
+    void SelectXY(int xmin, int xmax, int ymin, int ymax, int flag, int dx, int dy);
     void OpenMenu(short n);
     void FadeMenu();
     void Disp();
