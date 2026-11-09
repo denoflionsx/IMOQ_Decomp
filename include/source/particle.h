@@ -7,8 +7,31 @@ class ccLayer;
 
 class ccParticleGeneratorParam {
 public:
-    /* 0x00 */ char unk_00[0x38]; // not reconstructed yet
+    /* 0x00 bit 0 */ unsigned short gType : 4;
+    /* 0x00 bit 4 */ unsigned short rType : 4;
+    /* 0x00 bit 8 */ unsigned short dType : 4;
+    /* 0x01 */ unsigned char gSync : 1;
+    /* 0x01 */ unsigned char pSync : 1;
+    /* 0x01 */ unsigned char pRotRnd : 1;
+    /* 0x02 */ unsigned short pPatRnd : 4;
+    /* 0x04 */ signed short gLife;
+    /* 0x08 */ float gRadius;
+    /* 0x0C */ signed short pLife;
+    /* 0x0E */ signed short pTex;
+    /* 0x10 */ signed short pDirc;
+    /* 0x12 */ signed short pRange;
+    /* 0x14 */ float pIV;
+    /* 0x18 */ float pGenRate;
+    /* 0x1C */ float gRadiusRR;
+    /* 0x20 */ float pLifeRR;
+    /* 0x24 */ float pIVRR;
+    /* 0x28 */ signed short pDircRR;
+    /* 0x2A */ signed short pRangeRR;
+    /* 0x2C */ signed short pFadeIn;
+    /* 0x2E */ signed short pFadeOut;
+    /* 0x30 */ signed short ffNum[4];
 }; /* size 0x38 */
+typedef char check_size_ccParticleGeneratorParam[sizeof(ccParticleGeneratorParam) == 0x38 ? 1 : -1];
 
 class ccParticleForceFieldParam {
 public:
