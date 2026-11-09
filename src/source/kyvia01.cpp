@@ -2,6 +2,7 @@
 #define CCCHAR_BOSS_PARAM
 #include "include_asm.h"
 #include "libvu0.h"
+#include "source/areabk0.h"
 #include "source/boss.h"
 #include "source/bosscam.h"
 #include "source/calc.h"
@@ -12,6 +13,9 @@
 #include "source/party.h"
 #include "source/player.h"
 #include "source/sndlib.h"
+#include "source/world_man.h"
+#include "system/libcc3d.h"
+#include "system/libccs2.h"
 #include "system/thread.h"
 #include "math.h"
 
@@ -25,6 +29,17 @@ void ccClearSpcCondition();
 static inline void SetForbid(short f, ccMenuCtrl* m)
 {
     m->forbid = f;
+}
+
+inline void CopyWorldPos(float* d, ccCoord* c)
+{
+    c->UpdateLWMatrix();
+    sceVu0CopyVector(d, c->lwMatrix[3]);
+}
+
+static inline void SetInitLock(ccBossCam* c, unsigned char f)
+{
+    c->InitLock = f;
 }
 
 static inline void SetAtkFlg(kyviaCore* c, short f)
@@ -53,9 +68,25 @@ public:
     /* 0x28 */ int m_exit;
     /* 0x2C */ void (*m_func)(float*, float*, unsigned int*);
 
+    void Enable()
+    {
+        m_enabled = 1;
+        m_exit = 0;
+    }
+    void Disable()
+    {
+        m_enabled = 0;
+        m_endScale = m_scale;
+        m_endRot = m_rot;
+        m_endAbgr = m_abgr;
+    }
     void SetAbgr(unsigned int abgr)
     {
         m_abgr = abgr;
+    }
+    void SetScale(float scale)
+    {
+        m_scale = scale;
     }
 }; /* size 0x30 */
 
@@ -423,7 +454,110 @@ void ccBossKyvia01::SwitchDeadCheck()
         ChangeAction(14, 2, 4);
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", CheckDiscMove__13ccBossKyvia01Fv);
+// Tracks the disc. When the core goes down, shakes the camera and moves the disc to the next
+// stage; while it moves, the camera follows from behind, and on arrival a new core is sent out.
+void ccBossKyvia01::CheckDiscMove()
+{
+    float tempDiscPos[4];
+    float offMat[4][4];
+    float offSet[4];
+    float offSet2[4];
+    float offPos[4];
+    unsigned int nowFrame;
+
+    CopyWorldPos(tempDiscPos, coord);
+    sceVu0AddVector(DiscPos, tempDiscPos, pos);
+    if (StFlg == 1) {
+        if (!((EVENTAREAB8*)worldman->eventmap)->IsMove()) {
+            if (WaitDiscCount == 0) {
+                bossBlur->Enable();
+                bossBlur->SetScale(1.05f);
+                bossBlur->SetAbgr(ExARGB);
+                QuakeVector[0] = 20.0f;
+                QuakeVector[1] = 20.0f;
+                QuakeVector[2] = 20.0f;
+                ccSeOn3DNote(0x38, pos, 60);
+                bossCam->SetMode(6, 0.0f, 0, 0);
+                SetInitLock(bossCam, 1);
+                DiscExFlg = 1;
+            }
+            WaitDiscCount++;
+            if (WaitDiscCount < 21) {
+                if (bossCam) {
+                    bossCam->QuakeCam(QuakeVector);
+                }
+                bossBlur->SetScale(1.03f);
+            }
+            if (WaitDiscCount == 21) {
+                bossBlur->SetAbgr(DefaultARGB);
+            }
+            if (WaitDiscCount == 35) {
+                bossBlur->SetScale(1.01f);
+            }
+            if (WaitDiscCount == 50) {
+                StFlg = 0;
+                WaitDiscCount = 0;
+                EntrySlave(0, 1);
+                bossBlur->SetScale(1.0f);
+            }
+        }
+        else {
+            if (DiscExFlg) {
+                bossCam->SetMode(5, 0.0f, 0, 0);
+                DiscExFlg = 0;
+            }
+            sceVu0CopyVector(offPos, DiscPos);
+            ClearVector(offSet);
+            ClearVector(offSet2);
+            sceVu0UnitMatrix(offMat);
+            offSet[1] = 1500.0f;
+            offSet[2] = 500.0f;
+            offSet2[2] = 150.0f;
+            sceVu0RotMatrixZ(offMat, offMat, ccGetDirc(offPos, pos));
+            sceVu0ApplyMatrix(offSet, offMat, offSet);
+            sceVu0AddVector(offSet, offSet, offPos);
+            sceVu0AddVector(offSet2, offSet2, offPos);
+            bossCam->SetFreeCamPosView(offSet, offSet2);
+            if (actNum == 0) {
+                nowFrame = anm->frameNow;
+                if (nowFrame == 20 || nowFrame == 60) {
+                    ccSeOn3D(0xE8, pos);
+                }
+            }
+        }
+    }
+    else if (SlaveCore->DeadFlg) {
+        if (DiscLV < DiscMaxLV) {
+            WaitDiscCount++;
+            switch (WaitDiscCount) {
+            case 1:
+                QuakeVector[0] = 20.0f;
+                QuakeVector[1] = 20.0f;
+                QuakeVector[2] = 20.0f;
+                ccSeOn3DNote(0x38, pos, 60);
+                break;
+            case 41:
+                bossBlur->Enable();
+                break;
+            case 60:
+                StFlg = 1;
+                DiscLV++;
+                WaitDiscCount = 0;
+                ((EVENTAREAB8*)worldman->eventmap)->Move();
+                bossBlur->Disable();
+                break;
+            default:
+                if (WaitDiscCount > 40 && bossCam) {
+                    bossCam->QuakeCam(QuakeVector);
+                }
+                break;
+            }
+        }
+        else if (LiveFlg) {
+            LiveFlg = 0;
+        }
+    }
+}
 #ifdef NON_MATCHING
 // Each time HP drops past another SwitchHp step, starts a smoke generator near the body.
 // Retail materializes the HP compare in $v0 instead of $at.
