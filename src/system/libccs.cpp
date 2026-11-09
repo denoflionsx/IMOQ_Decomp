@@ -83,6 +83,22 @@ public:
     void EndAnm();
 }; /* size 0x110 */
 
+class ccDrawModelParam;
+
+class ccModifier {
+public:
+    /* 0x00 */ ccModifier* next;
+    /* 0x04 */ ccModifier* back;
+    /* 0x08 */ unsigned short type;
+
+    virtual ~ccModifier()
+    {
+    }
+    virtual void Modify(ccDrawModelParam* param);
+}; /* size 0x10 */
+
+class ccAnmModifyMatAll;
+
 class ccStreamShadow : public ccShadowPacket {
 public:
     /* 0x160 */ sceVu0FVECTOR dirc;
@@ -443,7 +459,49 @@ INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ConvLCNum2ALCNum__10ccAnmChun
 #include "system/anmctrl.cpp"
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", MakeAnimeIndex__8ccStreamFP10ccAnmChunk);
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", CompleteIndexChunkAdrs__8ccStreamFv);
+#ifdef NON_MATCHING
+// The index and chunk pointers take each other's registers.
+// Index links are stored as (index << 2) | 1 until resolved. The name is ours.
+static inline void ResolveIndex(ccStream* ccs, ccChunkIndex*& index)
+{
+    if ((unsigned int)index & 1) {
+        index = &ccs->chunkIndex[(unsigned int)index >> 2];
+    }
+}
+
+void ccStream::CompleteChunkAdrs()
+{
+    int i;
+    int j;
+    ccChunkIndex* index;
+    ccChunkBasis* chunk;
+    ccMmatChunk* mmat;
+
+    for (i = 0; i < chunkIndexNum; i++) {
+        index = &chunkIndex[i];
+        chunk = index->chunk;
+        if ((int)chunk == 4) {
+            continue;
+        }
+        switch (index->ccstag) {
+        case 0x800:
+            if (chunk) {
+                ccModelChunk* model = (ccModelChunk*)chunk;
+
+                for (mmat = model->mmat; mmat < &model->mmat[model->mmatNum]; mmat++) {
+                    ResolveIndex(this, mmat->materialIndex);
+                    for (j = 0; j < mmat->boneNum; j++) {
+                        ResolveIndex(this, mmat->boneData[j]);
+                    }
+                }
+            }
+            break;
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", CompleteChunkAdrs__8ccStreamFv);
+#endif
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", CompleteChunk__8ccStreamFv);
 void ccStream::CompleteDecodeSetup()
 {
@@ -467,8 +525,82 @@ void ccAnmNote::DelAll()
         delete now;
     }
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", DeleteAnmIndex__8ccStreamFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", DelSceneObject__8ccStreamFv);
+// Deletes the scene objects the animation index owns (flag bit 0).
+void ccStream::DeleteAnmIndex()
+{
+    ccAnmIndex* l_anmIndex;
+    unsigned int l_indexNum;
+    unsigned int i;
+
+    l_indexNum = chunkIndexNum;
+    l_anmIndex = anmIndex;
+    for (i = 0; i < l_indexNum; i++) {
+        if (l_anmIndex[i].flag & 1) {
+            switch (l_anmIndex[i].ccstag) {
+            case 0x900:
+                delete (ccClump*)l_anmIndex[i].subst;
+                break;
+            case 0x800:
+                delete (ccModel*)l_anmIndex[i].subst;
+                break;
+            case 0x1800:
+                delete (ccStreamShadow*)l_anmIndex[i].subst;
+                break;
+            case 0x1700:
+                delete (ccLayer*)l_anmIndex[i].subst;
+                break;
+            case 0x1900:
+                delete (ccModifier*)l_anmIndex[i].subst;
+                break;
+            case 0x500:
+                if (l_anmIndex[i].subst) {
+                    delete (ccCam*)l_anmIndex[i].subst;
+                }
+                break;
+            }
+        }
+    }
+    ccFree(anmIndex);
+    anmIndex = 0;
+}
+void ccStream::DelSceneObject()
+{
+    ccLightChunk* lightChunk;
+
+    state &= ~0x40;
+    ccFree(frameOffsetTbl);
+    frameOffsetTbl = 0;
+    for (lightChunk = lightChunkRoot; lightChunk; lightChunk = lightChunk->next) {
+        drawEnv->lightGrp.DelGrp((ccLight*)lightChunk->index->subst);
+    }
+    if (noteRoot) {
+        noteRoot->DelAll();
+        noteRoot = 0;
+    }
+    if (drawLayerList) {
+        delete drawLayerList;
+    }
+    if (anmIndex) {
+        DeleteAnmIndex();
+    }
+    if (modifyMat) {
+        delete modifyMat;
+    }
+    if (defaultShadow && (dupFlag & 8)) {
+        delete defaultShadow;
+    }
+    if (defaultLayer && (dupFlag & 4)) {
+        delete defaultLayer;
+    }
+    if (drawEnv && (dupFlag & 1)) {
+        delete drawEnv;
+    }
+    drawLayerList = 0;
+    defaultLayer = 0;
+    defaultShadow = 0;
+    modifyMat = 0;
+    dupFlag &= ~0xD;
+}
 ccStreamDrawLayerList::~ccStreamDrawLayerList()
 {
     ccStreamDrawLayer* now;
