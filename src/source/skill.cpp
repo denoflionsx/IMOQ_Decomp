@@ -2502,18 +2502,17 @@ void ccSkill::TornadoSystem()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", TornadoSystem__7ccSkillFv);
 #endif
 
-#ifdef NON_MATCHING
 void ccSkill::FallSystem()
 {
-    int i;
-    float zz;
-    float r;
-    float rr;
-    float f;
-    int n;
-    sceVu0FVECTOR p;
-    int TC2;
     int TC1;
+    int TC2;
+    sceVu0FVECTOR p;
+    int n;
+    float f;
+    float rr;
+    float r;
+    float zz;
+    int i;
     TC1 = 20;
     TC2 = 21;
     if (count == 0) {
@@ -2593,7 +2592,7 @@ void ccSkill::FallSystem()
             endFlag = 1;
         }
     }
-    else if (count >= TC2) {
+    else if (count > TC1) {
         for (i = 0; i < 8; i++) {
             if (effPtr[i] && effPtr[i]->endFlag) {
                 effPtr[i] = 0;
@@ -2607,9 +2606,6 @@ void ccSkill::FallSystem()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", FallSystem__7ccSkillFv);
-#endif
 
 #ifdef NON_MATCHING
 void ccSkill::ConvergenceSystem()
@@ -2905,22 +2901,22 @@ void ccSkill::UpheavalSystem()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", UpheavalSystem__7ccSkillFv);
 #endif
 
-#ifdef NON_MATCHING
 void ccSkill::SummonsSystem()
 {
-    int s;
-    sceVu0FVECTOR vp;
-    int FREE;
-    int sp;
-    int END;
-    int DAMAGE;
     int START;
+    int DAMAGE;
+    int END;
+    int sp;
+    int FREE;
+    sceVu0FVECTOR vp;
+    int s;
     DAMAGE = 52;
     END = 62;
     sp = 0;
+    FREE = 150;
     START = 30;
     if (ID == 289) {
-        DAMAGE = 150;
+        DAMAGE = FREE;
         END = 190;
     }
     if (ID == 290) {
@@ -2988,6 +2984,7 @@ void ccSkill::SummonsSystem()
             if (ccCheckTarget(target)) {
                 switch (ccCheckObjectSize(target)) {
                 case 4:
+                    s = 0;
                     break;
                 case 3:
                     s = 1;
@@ -3065,9 +3062,6 @@ void ccSkill::SummonsSystem()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", SummonsSystem__7ccSkillFv);
-#endif
 
 #ifdef NON_MATCHING
 int ccCheckTargetConditionBySkill(ccChar* tp, int sid)
