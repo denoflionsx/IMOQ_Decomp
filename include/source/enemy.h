@@ -114,6 +114,10 @@ public:
 
     void actEscape(int escType, float escReduce);
 #endif
+#ifdef CCENEMY_CLEAR_CONDITION
+
+    void clearConditionEnemy();
+#endif
 #ifdef ENEMY_ACT_MOVE
 
     void actMove(float targetMd, float paramMd, float targetDd, float paramDd, float targetSpd, float paramSpd, float paramReduce);
