@@ -835,8 +835,6 @@ void ccBoss03::Main()
         leaf++;
     }
 }
-#ifdef NON_MATCHING
-// The PP reset swaps the personality pointer and -1 registers.
 inline ccChar* PersonOf(ccChar* c)
 {
     return c->affectPerson;
@@ -845,6 +843,11 @@ inline ccChar* PersonOf(ccChar* c)
 inline void SetPP(ccBossParam* p, short pp)
 {
     p->PP = pp;
+}
+
+inline void SetPPCount(ccBossParam* p, short n)
+{
+    p->PPcount = n;
 }
 
 void ccBoss03::Affect()
@@ -864,7 +867,7 @@ void ccBoss03::Affect()
             HP = 4500;
             maxHP = 4500;
             SetPP((ccBossParam*)personality, -1);
-            ((ccBossParam*)personality)->PPcount = 0;
+            SetPPCount((ccBossParam*)personality, 0);
             if (m_leafGrowSE != -1) {
                 ccSeOffLoop(0xE6, m_leafGrowSE);
             }
@@ -906,9 +909,6 @@ void ccBoss03::Affect()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Affect__8ccBoss03Fv);
-#endif
 int ccBoss03::CheckEpitaph()
 {
     return m_bEpitaph;
