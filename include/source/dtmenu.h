@@ -67,6 +67,7 @@ public:
     ~ccDtMenu();
     void StillOff();
     void Select(int a, int flag);
+    void OpenMenu(short n);
     void ExceptionDisp();
     void ControllerMenuDisp();
     void VibrationMenuDisp();
