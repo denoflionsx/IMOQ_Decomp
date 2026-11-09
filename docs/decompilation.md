@@ -1511,3 +1511,23 @@ also link from C. `0x0037A800` is the `FILEDATA.ofs` value for
 `CW2HSW04.CCS`, not a pointer into `wbuf`; marking that inferred symbol
 ignored prevents an analysis-only file table from exporting private TTY
 data. The file table already stores the archive offset as an integer.
+
+
+`sdk/__ieee754_sqrt.c` restores the software double square root from typed
+m2c and the
+[fdlibm implementation](https://github.com/mirror/newlib-cygwin/blob/master/newlib/libm/math/e_sqrt.c).
+The analysis context represents software-double arguments and results as
+64-bit GPR values so m2c can follow the `dpadd`, `dpsub`, `dpmul`, `dpdiv`,
+and `dpcmp` ABI; production source retains ordinary double operations.
+Normalization, both trial-subtraction loops, cross-word carries, and final
+rounding follow the retail word arithmetic. `INSERT_WORDS` reconstructs
+the result without an uninitialized value or an absolute data binding.
+The Sun notice remains.
+
+EE GCC 2.96 with the 2.9 assembler reproduces the complete instruction
+stream. The nonvolatile local rounding constants fold to immediate one
+while the software comparison calls remain, as in retail. Splat had paired
+the high-word trial-bit load with a much later increment and invented
+`D_00200001`; ignoring that false symbol keeps `0x00200000` and `1` as
+independent integer constants. The complete function links from C and
+has no separately owned data.

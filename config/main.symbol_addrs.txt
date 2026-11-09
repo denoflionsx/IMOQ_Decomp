@@ -9459,3 +9459,6 @@ D_FFFFF = 0x000FFFFF; // ignore:true
 
 // FILEDATA.ofs for CW2HSW04.CCS, not a pointer into the TTY send buffer.
 D_0037A800 = 0x0037A800; // ignore:true
+
+// Independent sqrt trial-bit and carry constants, not an address.
+D_00200001 = 0x00200001; // ignore:true
