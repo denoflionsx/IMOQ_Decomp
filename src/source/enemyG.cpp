@@ -1,3 +1,5 @@
+// FAKEMATCH: retain this unit's earlier game declaration boundary.
+#define MOTHER_LEGACY_API
 #define CCCLUMP_CHANGE_CLUT
 #define ENEMY_ACT_ESCAPE_TYPE
 #define ENEMY_ACT_MOVE
