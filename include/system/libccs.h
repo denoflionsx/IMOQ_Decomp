@@ -35,6 +35,10 @@ class ccStreamReader;
 class ccStreamShadow;
 class ccTexChunk;
 class ccTscb;
+#ifdef LIBCCS2_IMPL
+class ccMmatChunk;
+class ccVertexMinMum;
+#endif
 
 class CCS_DEBUG_CAM {
 public:
@@ -148,6 +152,52 @@ public:
     void PrtDebugStatus(int lx, int ly);
     void MakeAnimeIndex(ccAnmChunk* anmChunk);
     void DecodeFrameSection();
+#endif
+#ifdef LIBCCS2_IMPL
+    void Decode_Setup();
+    void Decode_FBPage();
+    void Decode_FBRect();
+    void Decode_BltGrp();
+    void Decode_Bbox();
+    void Decode_Mmat02(ccModelChunk*, ccMmatChunk*, unsigned short, ccVertexMinMum&);
+    void Decode_Mmat01(ccModelChunk*, ccMmatChunk*, unsigned short, ccVertexMinMum&);
+    void Decode_Model();
+    void Decode_Anime();
+    void Decode_Clump();
+    void Decode_Particle();
+    void Decode_Shadow();
+    void Decode_Morpher();
+    void Decode_Layer();
+    void Decode_Obj2();
+    void Decode_Obj();
+    void Decode_ExtObj();
+    void Decode_Eff();
+    void Decode_Hit();
+    void Decode_Material();
+    void Decode_Camera();
+    void Decode_Light();
+    void Decode_DummyPos();
+    void Decode_DummyPosRot();
+    void Decode_Clut();
+    void Decode_Texture();
+    void Decode_Pcm();
+    unsigned int DecodeFrameChunk(unsigned int, unsigned int, int);
+    void Decode_Frame();
+    unsigned int DecodeF_Top();
+    void DecodeF_Pcm();
+    void DecodeF_Material();
+    void DecodeF_Morpher();
+    void DecodeF_Shadow();
+    void DecodeF_Obj();
+    void DecodeF_Camera();
+    void DecodeF_Ambient();
+    void DecodeF_DistantLight();
+    void DecodeF_DirectLight();
+    void DecodeF_SpotLight();
+    void DecodeF_OmniLight();
+    void DecodeF_Note(unsigned int);
+    void DecodeF_ModelVertex();
+    void DecodeF_ModelNormal();
 #endif
 }; /* size 0x190 */
 typedef char check_size_ccStream[sizeof(ccStream) == 0x190 ? 1 : -1];

@@ -23,6 +23,12 @@ public:
         Init(0);
     }
     void Init(ccCamChunk* chunk);
+#ifdef LIBCCS2_IMPL
+    ccCam(ccCamChunk* chunk)
+    {
+        Init(chunk);
+    }
+#endif
 #if defined(LIBCC3D_IMPL) || defined(LIBCCS_IMPL)
     // Provisional header boundary: extra declarations change MWCC literal ordering.
     void SetMatrix_PosRotXYZDebug(float* pos, float* rot, float (*debugMat)[4]);

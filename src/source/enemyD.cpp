@@ -328,6 +328,7 @@ void ccEnemyD::action()
     }
 }
 
+#ifdef NON_MATCHING
 // FAKEMATCH: provisional declarations alter MWCC literal ordering.
 void ccEnemyD::moveED()
 {
@@ -447,6 +448,12 @@ void ccEnemyD::moveED()
     }
 }
 
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyD", moveED__8ccEnemyDFv);
+#endif
+
+#ifdef NON_MATCHING
+// FAKEMATCH: provisional declarations alter MWCC literal ordering.
 void ccEnemyD::moveEDD()
 {
     float ls;
@@ -545,6 +552,12 @@ void ccEnemyD::moveEDD()
     }
 }
 
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyD", moveEDD__8ccEnemyDFv);
+#endif
+
+#ifdef NON_MATCHING
+// FAKEMATCH: provisional declarations alter MWCC literal ordering.
 void ccEnemyD::exclusive()
 {
     if (wc) {
@@ -571,6 +584,10 @@ void ccEnemyD::exclusive()
         break;
     }
 }
+
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyD", exclusive__8ccEnemyDFv);
+#endif
 
 void ccEnemyD::note(ccAnmNote* note)
 {

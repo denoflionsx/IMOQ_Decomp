@@ -328,6 +328,7 @@ FILE_FLAGS = {
     'system/oakdebug': '-O4,p', 'system/shadow': '-O4,p -inline auto',
     'system/libcc3d': '-O4,p -inline auto',
     'system/libccs': '-O4,p -inline auto -Isrc',
+    'system/libccs2': '-O4,p -inline auto',
     'source/water': '-O4,p -inline auto',
     'source/fractal': '-O2,p -inline auto,level=8',
     'system/system': '-O2,p -inline auto -Isrc',

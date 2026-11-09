@@ -18,9 +18,12 @@ class ccAnmNote;
 class ccCam;
 class ccStream;
 
+#pragma enumsalwaysint off
 enum ccAnmOption {
-    ccAnmOption_1 = 1
-}; // Enum values could not be recovered from DWARF.
+    LIGHT_ENV_LOCAL = 0,
+    LIGHT_ENV_GLOBAL = 1,
+};
+#pragma enumsalwaysint reset
 
 class ccAnmChunk : public ccChunkBasis {
 public:
@@ -78,6 +81,16 @@ public:
 
     ccAnm();
     ~ccAnm();
+#ifdef LIBCCS2_IMPL
+    void DeleteAnmIndex();
+    void ResetAnmCtrlWork(ccAnmCtrlWork*);
+    void InitAnmCtrlWork(class ccAnmCtrl*, ccAnmIndex*);
+    void SetAnmCtrlWork(ccAnmCtrlWork*, int);
+    void HitEnable(int);
+    void HitDisable();
+    void ChangeClut(class ccClutChunk*, class ccClutChunk*);
+    void SetUV(int, int, class ccMaterialChunk*, int);
+#endif
     void SetLightEnv(ccAnmOption opt);
     void* GetSubstAdrsF(const char* name, bool f);
     void GetSubstAdrs(const char* name, ccSubstSearchResult* result);
