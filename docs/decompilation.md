@@ -2618,3 +2618,32 @@ The linked partial unit contains 20 compiler-exact functions; the other 34
 retain typed C++ drafts under `NON_MATCHING`. `Pattern06` matches in the full
 draft but differs in the partial compilation, so it retains its retail fallback.
 Both compiler-only and placeholder comparisons verify the linked C++ bodies.
+
+### Skill dispatch, conditions, and effect systems
+
+`skill` restores all 54 C++ bodies and the native `ccSkill` layout (`0xB0`),
+including its signed type/end bitfields and separate hold/success flags. The
+linked partial unit contains 28 compiler-exact functions; the other 26 remain
+under `NON_MATCHING`. Compiler-only and placeholder comparisons agree on the
+linked bodies, and all five retail image hashes pass.
+
+The character-target and position-target overloads use the same native
+scratchpad traversal: allocate a local `S`, compare planar distance minus target
+width, and restore `spadAdrs` on every exit. Damage routines preserve critical
+state across the primary target and neighboring targets, including the shared
+hit-rate override and the half-damage flag. Condition application uses the
+native enemy, boss, and party parameter layouts rather than offset aliases.
+
+Falling effects index `FallSystemLevelTbl` and `fsDelay` by `level - 1`. The
+extracted instructions name the preceding symbols plus six bytes; the C++
+indices preserve those addresses while retaining relocatable table references.
+The tables and effect-system local initializers remain assembly-owned until
+their guarded routines match. Explicit byte types and function ownership retain
+the thread/request strings and their native rodata padding.
+
+The upheaval routine's final lifetime checks are a sequence of level tests.
+m2c structures them as a switch containing only level 1, which would lose the
+level-2 and higher-level completion paths. The draft follows the native branch
+destinations directly. Vector clears also distinguish stores of VU `vf0`
+(`0,0,0,1`) from a zero quadword; treating either as one scalar store loses the
+remaining components.
