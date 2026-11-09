@@ -1,5 +1,4 @@
 #define DTMENU_IMPL
-#define CCKANJI_EXTRACT
 #define CCSAVEDATA_SOUND_ENV
 
 #include "include_asm.h"
