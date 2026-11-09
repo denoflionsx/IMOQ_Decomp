@@ -837,6 +837,24 @@ Changed literal order can also change hazard NOPs and function size: debugger-on
 flag changes recover `moveELG`'s two missing NOPs. Such output is diagnostic and
 does not count as a source match.
 
+In a scheduled function, MWCC also reorders instructions inside an `asm` block;
+libcc3d's VU0 bounding-box test moved `vcallmsr` above a load until the block
+began with `.set noreorder`. Under `noreorder`, the six COP2 wait NOPs and the
+second NOP after each `bc2t` are written explicitly. MWCC drops the instruction
+after a `b` pseudo-op, so `_SetLWMatrix` uses `beq zero, zero`. A trailing NOP
+becomes the return's delay slot, so retail's final branch NOP needs a second one.
+
+libcc3d switches on `CC_RENDER_STATE_TYPE` as a byte (`andi 0xff`), so
+`renderstate.h` declares it under `#pragma enumsalwaysint off`. The out-of-line
+`ccModel::SetRenderState` and `ccEff::SetRenderState` keep a dead copy of each
+instruction hoisted into a branch delay slot, but their inlined copies do not.
+`schedule`, `peephole`, the `opt_*` pragmas, `optimization_level 3`, and an
+`inline` definition do not reproduce it, so both and their three inlining
+callers remain drafts.
+
+`objdump -d` prints runs of zero words as `...`; use `-dz` when comparing
+NOP-heavy functions.
+
 To inspect the compiler and retail metadata:
 
 ```sh
