@@ -63,39 +63,6 @@ public:
     void MakePacket();
 }; /* size 0x1 */
 
-// DMA tag pairs invoke a callback when reached by the chain.
-class bsPacket0 {
-public:
-    /* 0x000 */ sceDmaTag df[2];
-    /* 0x020 */ sceDmaTag nextTag;
-    /* 0x030 */ unsigned long giftag[2];
-    /* 0x040 */ int texflush[2]; // the low word holds the page to sample
-    /* 0x048 */ long texflushaddr;
-    /* 0x050 */ unsigned long tex0;
-    /* 0x058 */ long tex0addr;
-    /* 0x060 */ unsigned long rest[34];
-}; /* size 0x170 */
-
-class bsPacket1 {
-public:
-    /* 0x000 */ sceDmaTag df[2];
-    /* 0x020 */ sceDmaTag nextTag;
-    /* 0x030 */ unsigned long giftag[2];
-    /* 0x040 */ unsigned long pabe;
-    /* 0x048 */ long pabeaddr;
-    /* 0x050 */ unsigned long fba1;
-    /* 0x058 */ long fba1addr;
-    /* 0x060 */ unsigned long texa;
-    /* 0x068 */ long texaaddr;
-    /* 0x070 */ int texflush[2]; // the low word holds the page to sample
-    /* 0x078 */ long texflushaddr;
-    /* 0x080 */ unsigned long tex0;
-    /* 0x088 */ long tex0addr;
-    /* 0x090 */ unsigned long rest1[54];
-    /* 0x240 */ unsigned long frame1; // bs2.frame1
-    /* 0x248 */ unsigned long rest2[17];
-}; /* size 0x2d0 */
-
 class sceGsUv {
 public:
     /* 0x00 bit 0 */ unsigned long U : 14;
@@ -108,6 +75,128 @@ class sceGsTexflush {
 public:
     /* 0x00 */ unsigned long pad00;
 }; /* size 0x8 */
+
+class sceGsTexa {
+public:
+    /* 0x00 bit 0 */ unsigned long TA0 : 8;
+    /* 0x00 bit 8 */ unsigned long pad08 : 7;
+    /* 0x00 bit 15 */ unsigned long AEM : 1;
+    /* 0x00 bit 16 */ unsigned long pad16 : 16;
+    /* 0x00 bit 32 */ unsigned long TA1 : 8;
+    /* 0x00 bit 40 */ unsigned long pad40 : 24;
+}; /* size 0x8 */
+
+class ccBufferSamplingBox {
+public:
+    /* 0x00 */ sceGsUv uv;
+    /* 0x08 */ long uvaddr;
+    /* 0x10 */ sceGsXyz xyz;
+    /* 0x18 */ long xyzaddr;
+}; /* size 0x20 */
+
+class ccBufferSamplingPacket0 {
+public:
+    /* 0x00 */ sceDmaTag nextTag;
+    /* 0x10 */ sceGifTag giftag;
+    /* 0x20 */ sceGsTexflush texflush;
+    /* 0x28 */ long texflushaddr;
+    /* 0x30 */ sceGsTex0 tex0;
+    /* 0x38 */ long tex0addr;
+    /* 0x40 */ sceGsTex1 tex1;
+    /* 0x48 */ long tex1addr;
+    /* 0x50 */ sceGsClamp clamp1;
+    /* 0x58 */ long clamp1addr;
+    /* 0x60 */ sceGsAlpha alpha1;
+    /* 0x68 */ long alpha1addr;
+    /* 0x70 */ sceGsPabe pabe;
+    /* 0x78 */ long pabeaddr;
+    /* 0x80 */ sceGsTexa texa;
+    /* 0x88 */ long texaaddr;
+    /* 0x90 */ sceGsRgbaq rgbaq;
+    /* 0x98 */ long rgbaqaddr;
+    /* 0xA0 */ sceGsFba fba1;
+    /* 0xA8 */ long fba1addr;
+    /* 0xB0 */ sceGsZbuf zbuf;
+    /* 0xB8 */ unsigned long zbufaddr;
+    /* 0xC0 */ sceGsTest test;
+    /* 0xC8 */ long testaddr;
+    /* 0xD0 */ ccBufferSamplingBox box[4];
+}; /* size 0x150 */
+
+class ccBufferSamplingPacket1 {
+public:
+    /* 0x00 */ sceDmaTag nextTag;
+    /* 0x10 */ sceGifTag giftag;
+    /* 0x20 */ sceGsPabe pabe;
+    /* 0x28 */ long pabeaddr;
+    /* 0x30 */ sceGsFba fba1;
+    /* 0x38 */ long fba1addr;
+    /* 0x40 */ sceGsTexa texa;
+    /* 0x48 */ long texaaddr;
+    /* 0x50 */ sceGsTexflush texflush;
+    /* 0x58 */ long texflushaddr;
+    /* 0x60 */ sceGsTex0 tex0;
+    /* 0x68 */ long tex0addr;
+    /* 0x70 */ sceGsTex1 tex1;
+    /* 0x78 */ long tex1addr;
+    /* 0x80 */ sceGsClamp clamp1;
+    /* 0x88 */ long clamp1addr;
+    /* 0x90 */ sceGsTest test;
+    /* 0x98 */ long testaddr;
+    /* 0xA0 */ sceGsRgbaq rgbaq;
+    /* 0xA8 */ long rgbaqaddr;
+    /* 0xB0 */ sceGsXyoffset xyoffs;
+    /* 0xB8 */ long xyoffsaddr;
+    /* 0xC0 */ sceGsScissor scissor;
+    /* 0xC8 */ long scissoraddr;
+    /* 0xD0 */ sceGsZbuf zbuf;
+    /* 0xD8 */ unsigned long zbufaddr;
+    /* 0xE0 */ sceGsFrame frame1;
+    /* 0xE8 */ long frame1addr;
+    /* 0xF0 */ ccBufferSamplingBox box[4];
+}; /* size 0x170 */
+
+class ccBufferSamplingPacket2 {
+public:
+    /* 0x00 */ sceDmaTag nextTag;
+    /* 0x10 */ sceGifTag giftag;
+    /* 0x20 */ sceGsFba fba1;
+    /* 0x28 */ long fba1addr;
+    /* 0x30 */ sceGsTexflush texflush;
+    /* 0x38 */ long texflushaddr;
+    /* 0x40 */ sceGsTex0 tex0;
+    /* 0x48 */ long tex0addr;
+    /* 0x50 */ sceGsTex1 tex1;
+    /* 0x58 */ long tex1addr;
+    /* 0x60 */ sceGsClamp clamp1;
+    /* 0x68 */ long clamp1addr;
+    /* 0x70 */ sceGsAlpha alpha1;
+    /* 0x78 */ long alpha1addr;
+    /* 0x80 */ sceGsTest test;
+    /* 0x88 */ long testaddr;
+    /* 0x90 */ sceGsRgbaq rgbaq;
+    /* 0x98 */ long rgbaqaddr;
+    /* 0xA0 */ sceGsZbuf zbuf;
+    /* 0xA8 */ unsigned long zbufaddr;
+    /* 0xB0 */ sceGsFrame frame1;
+    /* 0xB8 */ long frame1addr;
+    /* 0xC0 */ ccBufferSamplingBox box[4];
+}; /* size 0x140 */
+
+class bsPacket0 {
+public:
+    /* 0x000 */ ccDmaFuncTag df;
+    /* 0x020 */ ccBufferSamplingPacket0 bs0;
+}; /* size 0x170 */
+typedef char check_size_bsPacket0[sizeof(bsPacket0) == 0x170 ? 1 : -1];
+
+class bsPacket1 {
+public:
+    /* 0x000 */ ccDmaFuncTag df;
+    /* 0x020 */ ccBufferSamplingPacket1 bs1;
+    /* 0x190 */ ccBufferSamplingPacket2 bs2;
+}; /* size 0x2D0 */
+typedef char check_size_bsPacket1[sizeof(bsPacket1) == 0x2D0 ? 1 : -1];
 
 class BuffTransGif0 {
 public:
@@ -547,19 +636,300 @@ inline short FBuffAdrs(ccSystem* sys, int n)
 
 static void iFuncBuffSampling0(bsPacket0* pk0)
 {
-    pk0->tex0 = (long)FBuffAdrs(ccSys, pk0->texflush[0] + 1) | (0x64020000 | ((long)2 << 32));
+    *(unsigned long*)&pk0->bs0.tex0 = (long)FBuffAdrs(ccSys, *(int*)&pk0->bs0.texflush + 1) | (0x64020000 | ((long)2 << 32));
 }
 
 static void iFuncBuffSampling1(bsPacket1* pk1)
 {
     unsigned long tbp;
 
-    tbp = FBuffAdrs(ccSys, pk1->texflush[0] + 1);
-    pk1->tex0 = tbp | (0x64020000 | ((long)2 << 32));
-    pk1->frame1 = (tbp >> 5) | 0x80000;
+    tbp = FBuffAdrs(ccSys, *(int*)&pk1->bs1.texflush + 1);
+    *(unsigned long*)&pk1->bs1.tex0 = tbp | (0x64020000 | ((long)2 << 32));
+    *(unsigned long*)&pk1->bs2.frame1 = (tbp >> 5) | 0x80000;
 }
 
+#ifdef NON_MATCHING
+extern const unsigned long alphaBlendTbl[9];
+
+#pragma inline_depth(3)
+// Temporary-texture setup still differs in scheduling and registers.
+void ccBufferSampling::MakePacket(ccLayer* layer)
+{
+    struct S {
+        int wpos[4];
+        float spos[4];
+        float m0[4][4];
+        float v0[4];
+        float v1[4];
+        float v2[4];
+        float v3[4];
+        int i0[4];
+    };
+    ccView* view;
+
+    view = layer->view;
+    if (texuse) {
+        bsPacket1* pk1;
+        ccBufferSamplingPacket1* bs1;
+        ccBufferSamplingPacket2* bs2;
+        S* s;
+        int iw;
+        int ih;
+        float w;
+        float h;
+        int thw;
+
+        pk1 = (bsPacket1*)GetWorkSub(sizeof(bsPacket1), layer->packetCtrl.useGrp->grpRoot, ccDrawPacket::checkSize);
+        if (pk1) {
+            *(u_long128*)&pk1->bs2.nextTag = 0;
+            pk1->bs2.nextTag.id = 0x20;
+            pk1->bs2.nextTag.qwc = 0x13;
+            AddLayerPacketFront(layer, &pk1->bs2.nextTag, &pk1->bs2.nextTag);
+            *(u_long128*)&pk1->bs1.nextTag = 0;
+            pk1->bs1.nextTag.id = 0x20;
+            pk1->bs1.nextTag.qwc = 0x16;
+            AddLayerPacketFront(layer, &pk1->bs1.nextTag, &pk1->bs1.nextTag);
+            s = (S*)ccSpadAlloc(sizeof(S));
+            bs1 = &pk1->bs1;
+            bs2 = &pk1->bs2;
+            view->GetWindowPos(s->wpos);
+            view->GetScreenClip(s->spos);
+            bs1->box[0].uv.U = bs1->box[2].uv.U = s->wpos[0];
+            bs1->box[1].uv.U = bs1->box[3].uv.U = s->wpos[2];
+            bs1->box[0].uv.V = bs1->box[1].uv.V = s->wpos[1];
+            bs1->box[2].uv.V = bs1->box[3].uv.V = s->wpos[3];
+            bs1->box[0].uvaddr = bs1->box[1].uvaddr = bs1->box[2].uvaddr = bs1->box[3].uvaddr = 3;
+            bs1->box[0].xyz.Z = bs1->box[1].xyz.Z = bs1->box[2].xyz.Z = bs1->box[3].xyz.Z = 0xFFFFFFFF;
+            iw = (1 << tw) << 4;
+            ih = (1 << th) << 4;
+            bs1->box[0].xyz.X = bs1->box[2].xyz.X = 8;
+            bs1->box[1].xyz.X = bs1->box[3].xyz.X = iw + 8;
+            bs1->box[0].xyz.Y = bs1->box[1].xyz.Y = 8;
+            bs1->box[2].xyz.Y = bs1->box[3].xyz.Y = ih + 8;
+            bs1->box[0].xyzaddr = bs1->box[1].xyzaddr = 13;
+            bs1->box[2].xyzaddr = bs1->box[3].xyzaddr = 5;
+            bs2->box[0].uv.U = bs2->box[2].uv.U = 0;
+            bs2->box[1].uv.U = bs2->box[3].uv.U = iw;
+            bs2->box[0].uv.V = bs2->box[1].uv.V = 0;
+            bs2->box[2].uv.V = bs2->box[3].uv.V = ih;
+            bs2->box[0].uvaddr = bs2->box[1].uvaddr = bs2->box[2].uvaddr = bs2->box[3].uvaddr = 3;
+            sceVu0UnitMatrix(s->m0);
+            w = s->spos[2] - s->spos[0];
+            h = s->spos[3] - s->spos[1];
+            s->m0[0][0] = 8.0f * (sx * w);
+            s->m0[1][1] = 8.0 * (sy * h);
+            sceVu0RotMatrixZ(s->m0, s->m0, roll);
+            s->m0[3][0] = 8.0f * (s->spos[2] + s->spos[0]) + w * ox;
+            s->m0[3][1] = 8.0f * (s->spos[3] + s->spos[1]) + h * oy;
+            s->v0[0] = s->v2[0] = -1.0f - cx;
+            s->v1[0] = s->v3[0] = 1.0f - cx;
+            s->v0[1] = s->v1[1] = -1.0f - cy;
+            s->v2[1] = s->v3[1] = 1.0f - cy;
+            s->v0[2] = s->v1[2] = s->v2[2] = s->v3[2] = 0.0f;
+            s->v0[3] = s->v1[3] = s->v2[3] = s->v3[3] = 1.0f;
+            sceVu0ApplyMatrix(s->v0, s->m0, s->v0);
+            sceVu0ApplyMatrix(s->v1, s->m0, s->v1);
+            sceVu0ApplyMatrix(s->v2, s->m0, s->v2);
+            sceVu0ApplyMatrix(s->v3, s->m0, s->v3);
+            sceVu0FTOI0Vector(s->i0, s->v0);
+            bs2->box[0].xyz.X = s->i0[0] - 8;
+            bs2->box[0].xyz.Y = s->i0[1] - 8;
+            sceVu0FTOI0Vector(s->i0, s->v1);
+            bs2->box[1].xyz.X = s->i0[0] - 8;
+            bs2->box[1].xyz.Y = s->i0[1] - 8;
+            sceVu0FTOI0Vector(s->i0, s->v2);
+            bs2->box[2].xyz.X = s->i0[0] - 8;
+            bs2->box[2].xyz.Y = s->i0[1] - 8;
+            sceVu0FTOI0Vector(s->i0, s->v3);
+            bs2->box[3].xyz.X = s->i0[0] - 8;
+            bs2->box[3].xyz.Y = s->i0[1] - 8;
+            s->v0[0] = 0.0f;
+            s->v0[1] = 0.0f;
+            s->v0[2] = z;
+            s->v0[3] = 1.0f;
+            sceVu0ApplyMatrix(s->v0, view->view_screen, s->v0);
+            s->v0[2] /= s->v0[3];
+            sceVu0FTOI4Vector(s->i0, s->v0);
+            bs2->box[0].xyz.Z = bs2->box[1].xyz.Z = bs2->box[2].xyz.Z = bs2->box[3].xyz.Z = s->i0[2];
+            ccSys->spadAdrs = (unsigned int)s;
+            bs2->box[0].xyzaddr = bs2->box[1].xyzaddr = 13;
+            bs2->box[2].xyzaddr = bs2->box[3].xyzaddr = 5;
+            thw = (1 << tw) >> 6;
+            if (thw == 0) {
+                thw = 1;
+            }
+            bs1->nextTag.p[0] = 0x11000000;
+            bs1->nextTag.p[1] = 0x50000000 | bs1->nextTag.qwc;
+            *(unsigned long*)&bs1->giftag = 0x118A400000008000UL | (long)(bs1->nextTag.qwc - 1);
+            ((unsigned long*)&bs1->giftag)[1] = 14;
+            *(unsigned long*)&bs1->pabe = 0;
+            bs1->pabeaddr = 0x49;
+            *(unsigned long*)&bs1->fba1 = 1;
+            bs1->fba1addr = 0x4B;
+            *(unsigned long*)&bs1->texa = 0x810000807FUL;
+            bs1->texaaddr = 0x3B;
+            *(unsigned long*)&bs1->texflush = page;
+            bs1->texflushaddr = 0x3F;
+            *(unsigned long*)&bs1->tex0 = (long)FBuffAdrs(ccSys, page) | 0x264020000UL;
+            bs1->tex0addr = 7;
+            *(unsigned long*)&bs1->tex1 = 0x60;
+            bs1->tex1addr = 0x15;
+            *(unsigned long*)&bs1->clamp1 = 5;
+            bs1->clamp1addr = 9;
+            *(unsigned long*)&bs1->test = 0;
+            bs1->testaddr = 0x48;
+            *(unsigned long*)&bs1->rgbaq = 0x3F80000080808080UL;
+            bs1->rgbaqaddr = 1;
+            *(unsigned long*)&bs1->xyoffs = 0x1000000010UL;
+            bs1->xyoffsaddr = 0x19;
+            *(unsigned long*)&bs1->scissor = ((long)((1 << tw) - 1) << 16) | ((long)((1 << th) - 1) << 48);
+            bs1->scissoraddr = 0x41;
+            *(unsigned long*)&bs1->zbuf = 1UL << 32;
+            bs1->zbufaddr = 0x4F;
+            *(unsigned long*)&bs1->frame1 = (long)(tbp / 32) | ((long)thw << 16) | ((long)psm << 24);
+            bs1->frame1addr = 0x4D;
+            bs2->nextTag.p[0] = 0x11000000;
+            bs2->nextTag.p[1] = 0x50000000 | bs2->nextTag.qwc;
+            *(unsigned long*)&bs2->giftag = 0x10AA400000008000UL | (long)(bs2->nextTag.qwc - 1);
+            ((unsigned long*)&bs2->giftag)[1] = 14;
+            *(unsigned long*)&bs2->fba1 = 1;
+            bs2->fba1addr = 0x4A;
+            *(unsigned long*)&bs2->texflush = 0;
+            bs2->texflushaddr = 0x3F;
+            *(unsigned long*)&bs2->tex0 = (long)tbp | ((long)thw << 14) | ((long)psm << 20) | ((long)tw << 26) | ((long)th << 30);
+            bs2->tex0addr = 6;
+            *(unsigned long*)&bs2->tex1 = 0x60;
+            bs2->tex1addr = 0x14;
+            *(unsigned long*)&bs2->clamp1 = clamp;
+            bs2->clamp1addr = 8;
+            *(unsigned long*)&bs2->alpha1 = alphaBlendTbl[blend];
+            bs2->alpha1addr = 0x42;
+            *(unsigned long*)&bs2->test = 0x51001;
+            bs2->testaddr = 0x47;
+            *(unsigned long*)&bs2->rgbaq = color | 0x3F80000000000000UL;
+            bs2->rgbaqaddr = 1;
+            *(unsigned long*)&bs2->zbuf = ccSys->zbuf_1 | (1UL << 32);
+            bs2->zbufaddr = 0x4E;
+            *(unsigned long*)&bs2->frame1 = (long)(FBuffAdrs(ccSys, page) / 32) | 0x80000;
+            bs2->frame1addr = 0x7F;
+            *(u_long128*)&pk1->df.dmaTag = 0;
+            pk1->df.dmaTag.id = 0x70;
+            pk1->df.dmaTag.qwc = 0;
+            *(u_long128*)&pk1->df.dmaTag2 = 0;
+            pk1->df.dmaTag2.id = 0x20;
+            pk1->df.dmaTag2.qwc = 0;
+            pk1->df.dmaTag.next = (sceDmaTag*)1;
+            pk1->df.dmaTag2.p[0] = (unsigned int)iFuncBuffSampling1;
+            pk1->df.dmaTag2.p[1] = (unsigned int)pk1;
+            AddLayerPacketFront(layer, &pk1->df.dmaTag, &pk1->df.dmaTag2);
+        }
+    }
+    else {
+        bsPacket0* pk0;
+        ccBufferSamplingPacket0* bs0;
+        S* s;
+        float w;
+        float h;
+
+        pk0 = (bsPacket0*)GetWorkSub(sizeof(bsPacket0), layer->packetCtrl.useGrp->grpRoot, ccDrawPacket::checkSize);
+        if (pk0) {
+            *(u_long128*)&pk0->bs0.nextTag = 0;
+            pk0->bs0.nextTag.id = 0x20;
+            pk0->bs0.nextTag.qwc = 0x14;
+            AddLayerPacketFront(layer, &pk0->bs0.nextTag, &pk0->bs0.nextTag);
+            bs0 = &pk0->bs0;
+            s = (S*)ccSpadAlloc(sizeof(S));
+            view->GetWindowPos(s->wpos);
+            view->GetScreenClip(s->spos);
+            bs0->box[0].uv.U = bs0->box[2].uv.U = s->wpos[0];
+            bs0->box[1].uv.U = bs0->box[3].uv.U = s->wpos[2];
+            bs0->box[0].uv.V = bs0->box[1].uv.V = s->wpos[1];
+            bs0->box[2].uv.V = bs0->box[3].uv.V = s->wpos[3];
+            sceVu0UnitMatrix(s->m0);
+            w = s->spos[2] - s->spos[0];
+            h = s->spos[3] - s->spos[1];
+            s->m0[0][0] = 8.0f * (sx * w);
+            s->m0[1][1] = 8.0 * (sy * h);
+            sceVu0RotMatrixZ(s->m0, s->m0, roll);
+            s->m0[3][0] = 8.0f * (s->spos[2] + s->spos[0]) + w * ox;
+            s->m0[3][1] = 8.0f * (s->spos[3] + s->spos[1]) + h * oy;
+            s->v0[0] = s->v2[0] = -1.0f - cx;
+            s->v1[0] = s->v3[0] = 1.0f - cx;
+            s->v0[1] = s->v1[1] = -1.0f - cy;
+            s->v2[1] = s->v3[1] = 1.0f - cy;
+            s->v0[2] = s->v1[2] = s->v2[2] = s->v3[2] = 0.0f;
+            s->v0[3] = s->v1[3] = s->v2[3] = s->v3[3] = 1.0f;
+            sceVu0ApplyMatrix(s->v0, s->m0, s->v0);
+            sceVu0ApplyMatrix(s->v1, s->m0, s->v1);
+            sceVu0ApplyMatrix(s->v2, s->m0, s->v2);
+            sceVu0ApplyMatrix(s->v3, s->m0, s->v3);
+            sceVu0FTOI0Vector(s->i0, s->v0);
+            bs0->box[0].xyz.X = s->i0[0] - 8;
+            bs0->box[0].xyz.Y = s->i0[1] - 8;
+            sceVu0FTOI0Vector(s->i0, s->v1);
+            bs0->box[1].xyz.X = s->i0[0] - 8;
+            bs0->box[1].xyz.Y = s->i0[1] - 8;
+            sceVu0FTOI0Vector(s->i0, s->v2);
+            bs0->box[2].xyz.X = s->i0[0] - 8;
+            bs0->box[2].xyz.Y = s->i0[1] - 8;
+            sceVu0FTOI0Vector(s->i0, s->v3);
+            bs0->box[3].xyz.X = s->i0[0] - 8;
+            bs0->box[3].xyz.Y = s->i0[1] - 8;
+            s->v0[0] = 0.0f;
+            s->v0[1] = 0.0f;
+            s->v0[2] = z;
+            s->v0[3] = 1.0f;
+            sceVu0ApplyMatrix(s->v0, view->view_screen, s->v0);
+            s->v0[2] /= s->v0[3];
+            sceVu0FTOI4Vector(s->i0, s->v0);
+            bs0->box[0].xyz.Z = bs0->box[1].xyz.Z = bs0->box[2].xyz.Z = bs0->box[3].xyz.Z = s->i0[2];
+            ccSys->spadAdrs = (unsigned int)s;
+            bs0->nextTag.p[0] = 0x11000000;
+            bs0->nextTag.p[1] = 0x50000000 | bs0->nextTag.qwc;
+            *(unsigned long*)&bs0->giftag = 0x10AA400000008000UL | (long)(bs0->nextTag.qwc - 1);
+            ((unsigned long*)&bs0->giftag)[1] = 14;
+            bs0->texflushaddr = 0x3F;
+            bs0->tex0addr = 6;
+            bs0->tex1addr = 0x14;
+            bs0->clamp1addr = 8;
+            *(unsigned long*)&bs0->texflush = page;
+            *(unsigned long*)&bs0->tex0 = (long)FBuffAdrs(ccSys, page) | 0x264020000UL;
+            *(unsigned long*)&bs0->tex1 = 0x60;
+            *(unsigned long*)&bs0->clamp1 = clamp;
+            bs0->alpha1addr = 0x42;
+            bs0->pabeaddr = 0x49;
+            bs0->texaaddr = 0x3B;
+            bs0->fba1addr = 0x4A;
+            *(unsigned long*)&bs0->alpha1 = alphaBlendTbl[blend];
+            *(unsigned long*)&bs0->pabe = 0;
+            *(unsigned long*)&bs0->texa = 0x810000807FUL;
+            *(unsigned long*)&bs0->fba1 = 1;
+            bs0->rgbaqaddr = 1;
+            *(unsigned long*)&bs0->rgbaq = color | 0x3F80000000000000UL;
+            bs0->testaddr = 0x47;
+            *(unsigned long*)&bs0->test = 0x51001;
+            bs0->zbufaddr = 0x4E;
+            *(unsigned long*)&bs0->zbuf = ccSys->zbuf_1 | (1UL << 32);
+            bs0->box[0].uvaddr = bs0->box[1].uvaddr = bs0->box[2].uvaddr = bs0->box[3].uvaddr = 3;
+            bs0->box[0].xyzaddr = bs0->box[1].xyzaddr = 13;
+            bs0->box[2].xyzaddr = bs0->box[3].xyzaddr = 5;
+            *(u_long128*)&pk0->df.dmaTag = 0;
+            pk0->df.dmaTag.id = 0x70;
+            pk0->df.dmaTag.qwc = 0;
+            *(u_long128*)&pk0->df.dmaTag2 = 0;
+            pk0->df.dmaTag2.id = 0x20;
+            pk0->df.dmaTag2.qwc = 0;
+            pk0->df.dmaTag.next = (sceDmaTag*)1;
+            pk0->df.dmaTag2.p[0] = (unsigned int)iFuncBuffSampling0;
+            pk0->df.dmaTag2.p[1] = (unsigned int)pk0;
+            AddLayerPacketFront(layer, &pk0->df.dmaTag, &pk0->df.dmaTag2);
+        }
+    }
+}
+#pragma inline_depth(smart)
+#else
 INCLUDE_ASM("asm/main/nonmatchings/system/system", MakePacket__16ccBufferSamplingFP7ccLayer);
+#endif
 
 #pragma dont_inline on
 void ccDLSortNode::StoreDLNode(ccDrawPacketCtrl* packetCtrl)
