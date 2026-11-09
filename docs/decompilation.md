@@ -1320,3 +1320,27 @@ alignment differ. R4000 scheduling retains those delays but changes the compare
 encoding and indexed-address expansion; the GCC 2.96 assembler also expands
 those indexed loads differently. No generated instructions are patched. YAML
 and all constants remain assembly, and the draft earns no linked source credit.
+
+
+`sdk/sceSdRemoteInit.c` is an unlinked EE GCC 2.9 draft of four sound RPC
+functions. Typed m2c recovers binding, DMA submission and polling, callback
+replacement, and command-specific transfer layouts. The
+[reference SDK header](https://github.com/parappadev/parappa2/blob/main/include/rtl/ee/libsdr.h)
+confirms one fixed `sceSdRemote` argument followed by varargs. The dispatcher
+reads the function and six words from eight-byte EE argument slots. Its integer
+vararg reader remains local to this unit. The existing two-fixed-argument
+caller declaration is ABI-compatible for these integer calls.
+
+The binding delay is an empty counted loop; explicit NOP assembly adds
+instructions absent from retail. DMA and callback functions match exactly,
+and binding agrees apart from its string relocation name. The dispatcher
+retains callback registration order and an unspecified return on the `0x8140`
+receive path, but its stack reservation and prologue scheduling still differ.
+The full-EABI structured argument-list variant from
+[GCC's header](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/ginclude/va-mips.h)
+changes the frame size but also adds stores absent from retail.
+
+All writable state remains assembly, including the DMA descriptor's relocatable
+assembler-named reference and unresolved callback-stack allocation. YAML and
+the diagnostic literal remain assembly; neighboring unused math constants
+receive no source credit. The draft earns no linked source credit.
