@@ -752,13 +752,27 @@ void ccSeSetParamSPC(unsigned int param, ccChar* ch)
     }
 }
 
+inline char SeStepNote(int ccstype)
+{
+    switch (ccstype) {
+    case 0:
+        return 60;
+    case 1:
+        return 65;
+    case 2:
+        return 58;
+    default:
+        return 61;
+    }
+}
+
 void ccSeSetParamPC(unsigned int param, ccChar* ch, int ccstype)
 {
-    char note;
-    int code;
-    int hitAttr;
-    sceVu0FVECTOR pos;
     ccCharBaseParam* bp = ch->base;
+    sceVu0FVECTOR pos;
+    int hitAttr;
+    int code;
+    char note;
     if (param == 0) {
         hitAttr = ch->hitAttribute;
         sceVu0CopyVector(pos, ch->pos);
@@ -768,20 +782,7 @@ void ccSeSetParamPC(unsigned int param, ccChar* ch, int ccstype)
             ccSeOn3DNote(code, pos, note);
             return;
         }
-        switch (ccstype) {
-        case 0:
-            note = 60;
-            break;
-        case 1:
-            note = 65;
-            break;
-        case 2:
-            note = 58;
-            break;
-        default:
-            note = 61;
-            break;
-        }
+        note = SeStepNote(ccstype);
         ccSeOn3DNote(code, pos, note);
     }
 }
@@ -806,29 +807,26 @@ void ccSeSetParamEnemy(unsigned int param, ccChar* ch, int category)
     }
 }
 
-#ifdef NON_MATCHING
 void ccSeSetParamInu(unsigned int param, ccChar* ch)
 {
-    sceVu0FVECTOR pos;
-    SE_NT* setbl;
     ccCharBaseParam* bp = ch->base;
+    SE_NT* setbl;
+    sceVu0FVECTOR pos;
     sceVu0CopyVector(pos, ch->pos);
-    setbl = inuSeData;
-    if (setbl[param].code >= 0) {
+    setbl = &inuSeData[param];
+    if (setbl->code >= 0) {
         if (param < 2) {
             ccSeSetParamPC(0, ch, 0);
+            return;
         }
-        else if (setbl[param].note) {
-            ccSeOn3DNote(setbl[param].code, pos, setbl[param].note);
+        if (setbl->note) {
+            ccSeOn3DNote(setbl->code, pos, setbl->note);
         }
         else {
-            ccSeOn3D(setbl[param].code, pos);
+            ccSeOn3D(setbl->code, pos);
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccSeSetParamInu__FUiP6ccChar);
-#endif
 
 void ccPortVolSet(int port, unsigned short vol)
 {

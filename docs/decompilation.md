@@ -2657,6 +2657,12 @@ loop slots, stream transitions, and voice requests. Its partial build retains
 retail fallbacks for functions with compiler-only differences; the original
 assembly still owns its data and BSS.
 
+`ccSeSetParamInu` auto-inlines `ccSeSetParamPC` and returns after the footstep
+path. `SeStepNote` is an inferred inline helper; its name is ours. Factoring
+note selection preserves the standalone PC function and permits auto-inlining
+without forcing compiler flags. `inuSeData` remains owned by GCMN; the extracted
+main object calls it `D_63A8A0`.
+
 Event voice tables use the volume's event-number origin, such as
 `evVoiceDataVol2M[evNum - 100]`. Retail address folding can make the disassembly
 label the adjusted table base as an unrelated nearby object. Recover the
