@@ -2785,7 +2785,6 @@ void ccExpDistributor(short lv)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/common", ccExpDistributor__Fs);
 #endif
 
-#ifdef NON_MATCHING
 void ccHitMarkDisp(ccChar* v, ccChar* p)
 {
     sceVu0FVECTOR pos;
@@ -2808,8 +2807,8 @@ void ccHitMarkDisp(ccChar* v, ccChar* p)
     sceVu0ScaleVector(pos, pos, v->base->width);
     sceVu0AddVector(pos, pos, a);
     effHitMark(pos);
-    rot[0] = 0.0f;
-    v->hitFlip = !v->hitFlip;
+    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(rot));
+    v->hitFlip = (bool)(v->hitFlip ? 0 : 1);
     flip = v->hitFlip ? 0x1000 : -0x1000;
     rot[1] = DEG2RAD(flip);
     if (v == p) {
@@ -2844,9 +2843,6 @@ void ccHitMarkDisp(ccChar* v, ccChar* p)
     rot[0] = DEG2RAD(-0x1000);
     effHitPhoton(pos, rot);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/common", ccHitMarkDisp__FP6ccCharP6ccChar);
-#endif
 
 int ccCheckConditionSkillSuccess(ccChar* t, int s)
 {
