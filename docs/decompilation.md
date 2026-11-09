@@ -510,10 +510,19 @@ Introducing a local fixed-work pointer swaps the pointer and unity-constant
 registers. The direct expression matches retail and adds no caller local absent
 from its debug records. The rotation decoder remains guarded.
 
-Dtmenu's closing fade uses `EntryFade`'s full-screen defaults: origin `(0, 0)`
-and size `(512, 448)`. Passing those values explicitly changes float setup order.
-The scoped declaration follows the existing flash-default header boundaries;
-`FadeMenu` matches with the constructor and vibration-display drafts guarded.
+Dtmenu has no assembly fallbacks. Its closing fade uses `EntryFade`'s full-screen
+defaults: origin `(0, 0)` and size `(512, 448)`. Passing those values explicitly
+changes float setup order. The scoped declaration follows the existing
+flash-default header boundaries.
+
+The constructor scopes the layer pointer, origin, and horizontal frame values
+before `SetFrame`. The vibration cursor similarly assigns its x coordinate
+before the row coordinate is converted for the draw call. These locals preserve
+retail setup through the inline APIs.
+
+Compare both compiler-only and fallback-placeholder compilations for partial
+units. Dtmenu's direct-literal cursor draft matched the former while its linked
+call setup still differed; retail image hashes exposed the discrepancy.
 
 Town01 owns all eight empty `ROOTTOWN` drawing virtuals. The derived vtable emits
 three inline no-argument methods. The other five are defined in town01 rather
