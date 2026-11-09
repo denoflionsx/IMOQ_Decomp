@@ -944,14 +944,13 @@ void ccRestoreSpcCondition(ccChar* ch)
     }
 }
 
-#ifdef NON_MATCHING
 void ccClearSpcCondition()
 {
     int i;
     int id;
+    int df;
     ccSpcChar* ch;
     ccCondition* con;
-    int df;
     ccSpcConditionEffectOFF();
     for (i = 0; i < 18; i++) {
         id = ccSpcManager.CheckSpc(i);
@@ -970,9 +969,6 @@ void ccClearSpcCondition()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/common", ccClearSpcCondition__Fv);
-#endif
 
 int ccChar::CheckLevelUp()
 {
@@ -2555,14 +2551,13 @@ ccSkillParam* ccGetSkillParam(int i)
     return &skillTbl[i];
 }
 
-#ifdef NON_MATCHING
 ccItemParam* ccGetItemParam(int i)
 {
-    ccItemParam* it;
-    int low;
     int hi;
-    low = i & 0xFFFF;
+    int low;
+    ccItemParam* it;
     hi = i >> 16;
+    low = i & 0xFFFF;
     switch (hi) {
     case 10:
         it = itemTblR;
@@ -2585,9 +2580,6 @@ ccItemParam* ccGetItemParam(int i)
     }
     return &it[low];
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/common", ccGetItemParam__Fi);
-#endif
 
 ccEquipmentParam* ccGetEquipHeadParam(int i)
 {
@@ -2941,7 +2933,8 @@ void ccSetLevelParam(ccSpcParam* p, int lvs)
         p->maxSP += tbl->maxSP * lv;
     }
     else if (lv < 0) {
-        for (i = 0; i < -lv; i++) {
+        lv = -lv;
+        for (i = 0; i < lv; i++) {
             p->base.level--;
             if (p->base.level <= 0) {
                 p->base.level = 1;
