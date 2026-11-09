@@ -789,9 +789,9 @@ struct, or reference-parameter short is promoted to a register and truncated wit
 `dsll32`/`dsra32`; with copy propagation on, it also repeats the `fptosi`. Writing
 and reading the short through a pointer to it keeps it in memory.
 
-Testing the inlined unsigned-byte result of `ccThStaffRollLine::IsAllStop()` with
-`== 0` retains a byte mask that `!` omits. Preserve the explicit comparison when
-reconstructing its callers.
+`== 0` on the inlined unsigned-byte result of
+`ccThStaffRollLine::IsAllStop()` and `f == false` in
+`ccAnm::GetSubstAdrsF` retain byte masks that `!` omits.
 
 The `_Random` draft also reads generated character bytes as unsigned before
 comparing ASCII format markers. Its remaining saved-register allocation difference
@@ -2732,7 +2732,7 @@ accessor preserves argument evaluation before the synchronization setter.
 ### CCS chunk and animation decoding
 
 `system/libccs2.cpp` reconstructs all 77 native bodies. The partial unit links
-37 compiler-exact functions; 40 retain typed drafts under `NON_MATCHING`.
+44 compiler-exact functions; 33 retain typed drafts under `NON_MATCHING`.
 Its profile is `-O4,p -inline auto`, as in the matched `libccs` and `libcc3d`
 siblings. Their chunk layouts, `ccCoord::SetTransparency`, model hit helpers,
 and animation-controller interfaces restore the shared structure. Stream data,

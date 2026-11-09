@@ -821,6 +821,16 @@ static inline ccChunkIndex* ChunkIndexOf(ccStream* stream, unsigned int id)
     return &stream->chunkIndex[id];
 }
 
+static inline void* SubstOf(ccStream* stream, unsigned int id)
+{
+    return stream->anmIndex ? stream->anmIndex[id].subst : 0;
+}
+
+static inline ccChunkIndex* OptionalChunkIndexOf(ccStream* stream, unsigned int id)
+{
+    return id ? &stream->chunkIndex[id] : 0;
+}
+
 void ccStream::DecodeHeaderSection()
 {
     int i;
@@ -1643,13 +1653,13 @@ void ccStream::Decode_Anime()
     MakeAnimeIndex(chunk);
 }
 
-#ifdef NON_MATCHING
 void ccStream::Decode_Clump()
 {
-    int i;
-    unsigned int objNum;
     ccClumpChunk* chunk;
+    unsigned int objNum;
+    int i;
     ccChunkIndex* index;
+
     index = &chunkIndex[readBuff->ReadU32()];
     objNum = readBuff->ReadU16();
     readBuff->ReadPadding(4);
@@ -1673,9 +1683,6 @@ void ccStream::Decode_Clump()
     chunk->next = clumpChunkRoot;
     clumpChunkRoot = chunk;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", Decode_Clump__8ccStreamFv);
-#endif
 
 void ccStream::Decode_Particle()
 {
@@ -1697,32 +1704,37 @@ void ccStream::Decode_Particle()
     }
 }
 
-#ifdef NON_MATCHING
 void ccStream::Decode_Shadow()
 {
-    ccShadowChunk* chunk;
     class S {
     public:
         CCSTRM_SHADOW shd;
     } s[1];
+    ccShadowChunk* chunk;
     ccChunkIndex* index;
+
     readBuff->ReadStruct(s, sizeof(s));
     index = &chunkIndex[s->shd.myID];
     if (s->shd.myID) {
         chunk = (ccShadowChunk*)index->chunk;
-        if (!chunk || chunk == (ccShadowChunk*)4) {
+        switch (reinterpret_cast<unsigned int>(chunk)) {
+        case 4:
+        case 0:
             chunk = (ccShadowChunk*)ccMalloc(sizeof(ccShadowChunk));
             ((ccChunkBasis*)chunk)->index = index;
             index->ccstag = 0x1800;
             index->chunk = (ccChunkBasis*)chunk;
             chunk->pri = 0;
+            break;
         }
     }
     else {
-        if (!layerChunkTbl) {
+        ccLayerChunkTbl* table = layerChunkTbl;
+
+        if (!table) {
             ccHalt();
         }
-        chunk = layerChunkTbl->defaultShadowChunk;
+        chunk = table->defaultShadowChunk;
     }
     chunk->buffx = s->shd.buffx;
     chunk->buffy = s->shd.buffy;
@@ -1734,9 +1746,6 @@ void ccStream::Decode_Shadow()
     chunk->shift = s->shd.shift;
     chunk->length = s->shd.length;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", Decode_Shadow__8ccStreamFv);
-#endif
 
 ccLayerChunkTbl::~ccLayerChunkTbl()
 {
@@ -1917,28 +1926,25 @@ void ccStream::Decode_Obj2()
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", Decode_Obj2__8ccStreamFv);
 #endif
 
-#ifdef NON_MATCHING
 void ccStream::Decode_Obj()
 {
-    ccObjChunk* chunk;
-    ccObj2Chunk* obj2chunk;
-    ccChunkIndex* slayerIndex;
-    ccChunkIndex* layerIndex;
-    ccChunkIndex* modifierIndex;
-    unsigned int succession;
     ccChunkIndex* shadowIndex;
+    unsigned int succession;
+    ccChunkIndex* modifierIndex;
+    ccChunkIndex* layerIndex;
+    ccChunkIndex* slayerIndex;
+    ccObj2Chunk* obj2chunk;
+    ccObjChunk* chunk;
     ccChunkIndex* index;
     ccChunkIndex* parentIndex;
     ccChunkIndex* objectIndex;
+
     index = &chunkIndex[readBuff->ReadU32()];
     parentIndex = &chunkIndex[readBuff->ReadU32()];
     objectIndex = &chunkIndex[readBuff->ReadU32()];
     shadowIndex = 0;
     if (version >= 0x96) {
-        unsigned int id = readBuff->ReadU32();
-        if (id) {
-            shadowIndex = &chunkIndex[id];
-        }
+        shadowIndex = OptionalChunkIndexOf(this, readBuff->ReadU32());
     }
     succession = 0;
     modifierIndex = 0;
@@ -1946,10 +1952,10 @@ void ccStream::Decode_Obj()
     slayerIndex = 0;
     if (index->ccstag == 0x2000) {
         obj2chunk = (ccObj2Chunk*)index->chunk;
+        succession = obj2chunk->succession;
         modifierIndex = obj2chunk->modifierIndex;
         layerIndex = obj2chunk->layerIndex;
         slayerIndex = obj2chunk->slayerIndex;
-        succession = obj2chunk->succession;
         delete obj2chunk;
     }
     chunk = (ccObjChunk*)ccMalloc(sizeof(ccObjChunk));
@@ -1966,22 +1972,19 @@ void ccStream::Decode_Obj()
     chunk->modelIndex = objectIndex;
     chunk->shadowIndex = shadowIndex;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", Decode_Obj__8ccStreamFv);
-#endif
 
-#ifdef NON_MATCHING
 void ccStream::Decode_ExtObj()
 {
-    ccExtObjChunk* chunk;
-    ccObj2Chunk* obj2chunk;
-    ccChunkIndex* slayerIndex;
-    ccChunkIndex* layerIndex;
-    ccChunkIndex* modifierIndex;
     unsigned int succession;
+    ccChunkIndex* modifierIndex;
+    ccChunkIndex* layerIndex;
+    ccChunkIndex* slayerIndex;
+    ccObj2Chunk* obj2chunk;
+    ccExtObjChunk* chunk;
     ccChunkIndex* index;
     ccChunkIndex* parentIndex;
     ccChunkIndex* objectIndex;
+
     index = &chunkIndex[readBuff->ReadU32()];
     parentIndex = &chunkIndex[readBuff->ReadU32()];
     objectIndex = &chunkIndex[readBuff->ReadU32()];
@@ -1991,10 +1994,10 @@ void ccStream::Decode_ExtObj()
     slayerIndex = 0;
     if (index->ccstag == 0x2000) {
         obj2chunk = (ccObj2Chunk*)index->chunk;
+        succession = obj2chunk->succession;
         modifierIndex = obj2chunk->modifierIndex;
         layerIndex = obj2chunk->layerIndex;
         slayerIndex = obj2chunk->slayerIndex;
-        succession = obj2chunk->succession;
         delete obj2chunk;
     }
     chunk = (ccExtObjChunk*)ccMalloc(sizeof(ccExtObjChunk));
@@ -2013,9 +2016,6 @@ void ccStream::Decode_ExtObj()
     chunk->parentIndex = parentIndex;
     chunk->objIndex = objectIndex;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", Decode_ExtObj__8ccStreamFv);
-#endif
 
 #ifdef NON_MATCHING
 void ccStream::Decode_Eff()
@@ -2179,15 +2179,15 @@ void ccStream::Decode_Hit()
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", Decode_Hit__8ccStreamFv);
 #endif
 
-#ifdef NON_MATCHING
 void ccStream::Decode_Material()
 {
-    ccMaterialChunk* chunk;
-    ccChunkIndex* index;
-    ccChunkIndex* tex;
     float transparency;
     unsigned short cropU;
     unsigned short cropV;
+    ccMaterialChunk* chunk;
+    ccChunkIndex* index;
+    ccChunkIndex* tex;
+
     index = &chunkIndex[readBuff->ReadU32()];
     tex = &chunkIndex[readBuff->ReadU32()];
     transparency = readBuff->ReadFloat();
@@ -2206,9 +2206,6 @@ void ccStream::Decode_Material()
         index->chunk = chunk;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", Decode_Material__8ccStreamFv);
-#endif
 
 void ccStream::Decode_Camera()
 {
@@ -2821,10 +2818,8 @@ void ccStream::DecodeF_Morpher()
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", DecodeF_Morpher__8ccStreamFv);
 #endif
 
-#ifdef NON_MATCHING
 void ccStream::DecodeF_Shadow()
 {
-    ccStreamShadow* shadow;
     class S {
     public:
         CCSTRM_FSET_SHADOW f;
@@ -2833,8 +2828,10 @@ void ccStream::DecodeF_Shadow()
         sceVu0FVECTOR vec;
         float tp;
     } s[1];
+    ccStreamShadow* shadow;
+
     readBuff->ReadStruct(&s->f, sizeof(s->f));
-    shadow = anmIndex ? (ccStreamShadow*)anmIndex[s->f.myID].subst : 0;
+    shadow = static_cast<ccStreamShadow*>(SubstOf(this, s->f.myID));
     if (!shadow) {
         shadow = defaultShadow;
     }
@@ -2851,9 +2848,6 @@ void ccStream::DecodeF_Shadow()
         shadow->alpha = s->f.transparency;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", DecodeF_Shadow__8ccStreamFv);
-#endif
 
 inline void ccCoord::SetTransparency(float t)
 {
@@ -4017,25 +4011,22 @@ void ccAnm::GetSubstAdrs(const char* name, ccSubstSearchResult* result)
     }
 }
 
-#ifdef NON_MATCHING
 void* ccAnm::GetSubstAdrsF(const char* name, bool f)
 {
     int i;
     ccSearchChunkName tmp;
+
     ccSetSearchChunkName(tmp, name);
     for (i = 0; i < anmChunk->indexNum; i++) {
         if (ccMatchIndex(tmp, anmChunk->indexTbl[i].index)) {
             return anmIndex[i].subst;
         }
     }
-    if (!f) {
+    if (f == false) {
         ccHalt();
     }
     return 0;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", GetSubstAdrsF__5ccAnmFPCcb);
-#endif
 
 void ccAnm::HitEnable()
 {
