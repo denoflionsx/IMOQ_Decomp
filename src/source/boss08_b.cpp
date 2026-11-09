@@ -109,6 +109,11 @@ public:
     void Order(int order);
     void Think();
 
+    float GetTransparency() const
+    {
+        return transparency;
+    }
+
     void PreDrawAnm()
     {
         float s[4] = { 1.5f, 1.5f, 1.5f, 1.0f };
@@ -939,42 +944,40 @@ void ccBoss08_b::OnThinkWave()
     sceVu0FVECTOR v;
     int aws;
 
-    switch (actProccess) {
+    switch (this->actProccess) {
     case 0:
-        if (anm->frameNow == 1) {
-            targetChar = SelectTarget(0, 999999.0f);
-            if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
-                ExecPattern(2, -1, 0, 0);
+        if (this->anm->frameNow == 1) {
+            this->targetChar = this->SelectTarget(0, 999999.0f);
+            if (!ccCheckTarget(this->targetChar) || this->targetChar->condition.dead) {
+                this->ExecPattern(2, -1, 0, 0);
                 break;
             }
-            CalcTargetInfo();
-            anm->SetAnm(ccsc, "ANM_ex8act3", 0);
-            anmw->SetAnm(anmw->anmChunk, 0);
-            anmw->frameSpd = 0x200;
-            actProccess++;
+            this->CalcTargetInfo();
+            this->anm->SetAnm(this->ccsc, "ANM_ex8act3", 0);
+            this->anmw->SetAnm(this->anmw->anmChunk, 0);
+            this->anmw->frameSpd = 0x200;
+            this->actProccess++;
         }
         break;
     case 1:
-        if (anm->frameNow >= 105) {
-            if (anm->frameNow == 105) {
-                // FAKEMATCH: the dead statement shifts float-node arena garbage for EntryFlash's argument order.
-                (void)0;
+        if (this->anm->frameNow >= 105) {
+            if (this->anm->frameNow == 105) {
                 scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
-                ccBossEffWaveShockCreate(pos, dirc, 1.0f);
+                ccBossEffWaveShockCreate(this->pos, this->dirc, 1.0f);
             }
-            else if (anm->frameNow == 110) {
-                ccBossSkillDamage(this, pos, 28);
+            else if (this->anm->frameNow == 110) {
+                ccBossSkillDamage(this, this->pos, 28);
             }
             v[0] = v[1] = v[2] = 50.0f;
             v[3] = 1.0f;
-            bossCam->QuakeCam(v);
-            aws = anmw->AnimateForward();
-            anmw->SetMatrix_PosRotZYX(pos, dirc);
+            this->bossCam->QuakeCam(v);
+            aws = this->anmw->AnimateForward();
+            this->anmw->SetMatrix_PosRotZYX(this->pos, this->dirc);
             worldman->SetActiveLayer(3);
-            anmw->Draw();
+            this->anmw->Draw();
             worldman->SetActiveLayer(0);
-            if (aws && anmStatus) {
-                ChangeNextPattern();
+            if (aws && this->anmStatus) {
+                this->ChangeNextPattern();
             }
         }
         break;
@@ -1732,9 +1735,6 @@ static inline void SetFramePos(ccCoord* c, float* pos)
     c->matCalcSW = 1;
 }
 
-#ifdef NON_MATCHING
-// The fade loop's t and the camera helper's direction swap f20 and f21.
-// Charges at the target, raises the roots, and drains the party while the effect runs.
 void ccBoss08_b::OnThinkRootDrain()
 {
     char* anmTbl[3] = { "ANM_ex8natc0", "ANM_ex8nnut0", "ANM_ex8nend0" };
@@ -1956,7 +1956,7 @@ void ccBoss08_b::OnThinkRootDrain()
 
             roots = m_rootTbl;
             for (i = 0; i < 5; i++) {
-                t = roots[i].transparency;
+                t = roots[i].GetTransparency();
                 t -= 0.033333335f;
                 if (t <= 0.0f) {
                     t = 0.0f;
@@ -2006,14 +2006,6 @@ void ccBoss08_b::OnThinkRootDrain()
         m_anmRootL->Draw();
     }
 }
-#else
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_b", lit2101_6AB7A0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_b", lit2102_6AB7B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_b", lit2103_6AB7C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_b", lit2104_5EC8E0);
-
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkRootDrain__10ccBoss08_bFv);
-#endif
 
 // Spaces the roots along the line to the target, each with a small random side offset.
 void ccBoss08_b::SetupRoot()

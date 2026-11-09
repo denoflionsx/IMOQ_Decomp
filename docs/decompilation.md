@@ -892,6 +892,17 @@ Inline assembly inhibits Global CSE in `cameraShockAbsorber`. Clearing its
 vector offset with `sq` preserves the separate old-angle conversions and retail
 register allocation; a C quadword store shares the conversions instead.
 
+`ccBoss08_b::OnThinkWave` preserves float-argument order with explicit member
+accesses. `OnThinkRootDrain` uses an inferred root-transparency getter; direct
+field access changes its saved floating-point registers. RootDrain preserves
+retail local names and types; optimized debug-record order and root-cursor
+locations differ.
+
+`ccBoss08_b::OnThinkRandomDrive` remains guarded. Both stop calls have a zero
+`hascall` byte on their `5.0f` argument in the inspected compilation. Setting
+only those bytes in a debugger reproduces retail argument order; that diagnostic
+does not establish a source match.
+
 A file-scope `static const float` is not interchangeable with its literal. In
 `cameraMain`, `0.25f * (970.0f - d)` evaluates the multiplier first, while
 `0.25f * (camResetDist - d)` evaluates the subtraction first, as retail does; both
