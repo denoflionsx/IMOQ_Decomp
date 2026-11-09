@@ -831,7 +831,23 @@ void __ThrowHandler(ThrowContext* context)
 INCLUDE_ASM("asm/main/nonmatchings/mw/runtime", __ThrowHandler__FP12ThrowContext);
 #endif
 
-#ifdef NON_MATCHING
+// Whether the thrown type appears in an exception specification's type list. The name is ours.
+static inline int IsSpecifiedType(const char* type, char* specs, unsigned int* count)
+{
+    unsigned int i;
+
+    for (i = 0; i < *count; specs += 4, i++) {
+        const char* spectype;
+        long unused;
+
+        DecodeAddress(specs, (void**)&spectype);
+        if (__throw_catch_compare(type, spectype, &unused)) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
 static char* FindExceptionHandler(ThrowContext* context, ExceptionInfo* info, long* offset)
 {
     ActionIterator iterator;
@@ -841,41 +857,40 @@ static char* FindExceptionHandler(ThrowContext* context, ExceptionInfo* info, lo
     for (;;) {
         switch (action) {
         case 12: {
+            struct {
+                const char* type;
+                unsigned int target;
+                int catchOffset;
+            } catchblock;
             char* data = iterator.info.action;
-            const char* type = (const char*)ReadUnalignedWord(data + 1);
-            unsigned int target;
-            int catchOffset;
-            data = __DecodeUnsignedNumber(data + 5, &target);
-            __DecodeSignedNumber(data, &catchOffset);
-            if (__throw_catch_compare(context->type, type, offset)) {
-                return iterator.info.action;
+            data = DecodeAddress(data + 1, (void**)&catchblock.type);
+            catchblock.type = catchblock.type ? catchblock.type : 0;
+            data = __DecodeUnsignedNumber(data, &catchblock.target);
+            __DecodeSignedNumber(data, &catchblock.catchOffset);
+            if (!__throw_catch_compare(context->type, catchblock.type, offset)) {
+                break;
             }
-            break;
+            goto found;
         }
         case 15: {
-            unsigned int count;
-            unsigned int target;
-            int catchOffset;
-            char* data = __DecodeUnsignedNumber(iterator.info.action + 1, &count);
-            data = __DecodeUnsignedNumber(data, &target);
-            data = __DecodeSignedNumber(data, &catchOffset);
-            const char* type = context->type;
-            unsigned int i;
-            long unusedOffset;
-            for (i = 0; i < count; i++, data += 4) {
-                if (__throw_catch_compare(type, (const char*)ReadUnalignedWord(data), &unusedOffset)) {
-                    break;
-                }
-            }
-            if (i == count) {
+            struct {
+                unsigned int count;
+                unsigned int target;
+                int catchOffset;
+                char* specs;
+            } spec;
+            char* data = __DecodeUnsignedNumber(iterator.info.action + 1, &spec.count);
+            data = __DecodeUnsignedNumber(data, &spec.target);
+            spec.specs = __DecodeSignedNumber(data, &spec.catchOffset);
+            if (!IsSpecifiedType(context->type, spec.specs, &spec.count)) {
                 char* handler = iterator.info.action;
                 UnwindStack(context, info, handler);
-                CatchInfo* caught = (CatchInfo*)(context->frame + catchOffset);
+                CatchInfo* caught = (CatchInfo*)(context->frame + spec.catchOffset);
                 caught->object = context->object;
                 caught->type = context->type;
                 caught->destructor = context->destructor;
                 caught->action = handler;
-                __TransferControl(context, info, info->function + target);
+                __TransferControl(context, info, info->function + spec.target);
             }
             break;
         }
@@ -894,14 +909,13 @@ static char* FindExceptionHandler(ThrowContext* context, ExceptionInfo* info, lo
             break;
         default:
             std::terminate();
-            return iterator.info.action;
+            goto found;
         }
         action = NextAction(&iterator);
     }
+found:
+    return iterator.info.action;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/mw/runtime", FindExceptionHandler__FP12ThrowContextP13ExceptionInfoPl);
-#endif
 
 static CatchInfo* FindMostRecentException(ThrowContext* context, ExceptionInfo* info)
 {
