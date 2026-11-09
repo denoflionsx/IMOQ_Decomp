@@ -55,6 +55,7 @@ public:
 class ccSubstSearchTbl;
 
 void ccEntryCmnd(ccChar* cmnd); // source/gamectrl.cpp
+int ccCheckParticleGenerator(ccParticleGenerator* gp);
 
 inline void CopyPosOf(float* d, ccChar* c)
 {
@@ -486,7 +487,12 @@ ccBoss03::ccBoss03()
     SetPatternTbl(boss03EpitaphActTbl);
     m_bReserveLeafDrop = 1;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", __dt__8ccBoss03Fv);
+ccBoss03::~ccBoss03()
+{
+    delete anm;
+    delete m_anmw;
+    delete[] (ccBoss03Leaf*)slaveCtrl[0];
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", CalcCamera__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", SetupLaserShock__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Main__8ccBoss03Fv);
@@ -593,7 +599,13 @@ ccBoss03Leaf::ccBoss03Leaf()
     }
     InitAfterImage(anm, 0x100);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", __dt__12ccBoss03LeafFv);
+ccBoss03Leaf::~ccBoss03Leaf()
+{
+    delete anm;
+    delete m_effExp;
+    delete m_cmpShock;
+    delete clump;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Move__12ccBoss03LeafFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Main__12ccBoss03LeafFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", PreDrawAnm__12ccBoss03LeafFv);
@@ -709,7 +721,17 @@ ccLeafMark::ccLeafMark()
     m_gpSmoke2 = 0;
     m_bInitAtOnce = 0;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", __dt__10ccLeafMarkFv);
+ccLeafMark::~ccLeafMark()
+{
+    if (m_gpSmoke && ccCheckParticleGenerator(m_gpSmoke)) {
+        m_gpSmoke->pauseFlag = 0;
+        m_gpSmoke->ParticleKill();
+    }
+    if (m_gpSmoke2 && ccCheckParticleGenerator(m_gpSmoke2)) {
+        m_gpSmoke2->pauseFlag = 0;
+        m_gpSmoke2->ParticleKill();
+    }
+}
 void ccLeafMark::Draw()
 {
 }
