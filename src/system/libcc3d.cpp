@@ -14,7 +14,25 @@
 #include "system/sysblt.h"
 #pragma schedule on
 #include "system/sysmem.h"
+#include "system/sysview.h"
 #include "system/system.h"
+
+extern "C" void sceVu0CameraMatrix(sceVu0FMATRIX m, sceVu0FVECTOR p, sceVu0FVECTOR zd, sceVu0FVECTOR yd);
+
+class ccCamChunk : public ccChunkBasis {
+public:
+    /* 0x08 */ ccCamChunk* next;
+}; /* size 0x10 */
+
+class ccVertexMinMum {
+public:
+    /* 0x00 */ signed int minx;
+    /* 0x04 */ signed int maxx;
+    /* 0x08 */ signed int miny;
+    /* 0x0C */ signed int maxy;
+    /* 0x10 */ signed int minz;
+    /* 0x14 */ signed int maxz;
+}; /* size 0x18 */
 
 void ccModelDmaTag_SetTag(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type);
 void ccModelDmaTag_SetVertex(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaVertex* vertexData);
@@ -465,12 +483,109 @@ float ccCoord::_GetTransparency()
     ccSys->spadAdrs = (unsigned int)s;
     return tp;
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Init__5ccCamFP10ccCamChunk);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetMatrix_PosRotXYZDebug__5ccCamFPfPfPA4_f);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetMatrix_PosRotXYZ__5ccCamFPfPf);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetMatrix_PosTarget__5ccCamFPfPf);
+void ccCam::Init(ccCamChunk* chunk)
+{
+    viewRange = 45.0f;
+    index = chunk ? chunk->index : 0;
+    next = 0;
+    parent = 0;
+    sceVu0UnitMatrix(matrix);
+}
+void ccCam::SetMatrix_PosRotXYZDebug(float* pos, float* rot, float (*debugMat)[4])
+{
+    class S {
+    public:
+        sceVu0FVECTOR v0;
+        sceVu0FMATRIX m0;
+    };
+    S* s;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    sceVu0UnitMatrix(s->m0);
+    sceVu0RotMatrixX(s->m0, s->m0, 3.1415927f);
+    if (debugMat) {
+        sceVu0MulMatrix(s->m0, s->m0, debugMat);
+    }
+    sceVu0RotMatrixX(s->m0, s->m0, rot[0]);
+    sceVu0RotMatrixY(s->m0, s->m0, rot[1]);
+    sceVu0RotMatrixZ(s->m0, s->m0, rot[2]);
+    s->v0[0] = pos[0];
+    s->v0[1] = pos[1];
+    s->v0[2] = pos[2];
+    s->v0[3] = 1.0f;
+    sceVu0TransMatrix(s->m0, s->m0, s->v0);
+    sceVu0InversMatrix(s->m0, s->m0);
+    sceVu0CopyMatrix(matrix, s->m0);
+    ccSys->spadAdrs = (unsigned int)s;
+}
+void ccCam::SetMatrix_PosRotXYZ(float* pos, float* rot)
+{
+    class S {
+    public:
+        sceVu0FVECTOR v0;
+        sceVu0FMATRIX m0;
+    };
+    S* s;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    sceVu0UnitMatrix(s->m0);
+    sceVu0RotMatrixX(s->m0, s->m0, 3.1415927f);
+    sceVu0RotMatrixX(s->m0, s->m0, rot[0]);
+    sceVu0RotMatrixY(s->m0, s->m0, rot[1]);
+    sceVu0RotMatrixZ(s->m0, s->m0, rot[2]);
+    s->v0[0] = pos[0];
+    s->v0[1] = pos[1];
+    s->v0[2] = pos[2];
+    s->v0[3] = 1.0f;
+    sceVu0TransMatrix(s->m0, s->m0, s->v0);
+    sceVu0InversMatrix(s->m0, s->m0);
+    sceVu0CopyMatrix(matrix, s->m0);
+    ccSys->spadAdrs = (unsigned int)s;
+}
+void ccCam::SetMatrix_PosTarget(float* pos, float* view)
+{
+    class S {
+    public:
+        sceVu0FVECTOR v0;
+        sceVu0FVECTOR v1;
+    };
+    S* s;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    sceVu0SubVector(s->v0, view, pos);
+    // Looking straight down needs a different up vector.
+    if (s->v0[0] == 0.0f && s->v0[1] == 0.0f) {
+        s->v1[0] = 1.0f;
+        s->v1[1] = 0.0f;
+        s->v1[2] = 0.0f;
+        s->v1[3] = 0.0f;
+    }
+    else {
+        s->v1[0] = 0.0f;
+        s->v1[1] = 0.0f;
+        s->v1[2] = -1.0f;
+        s->v1[3] = 0.0f;
+    }
+    sceVu0CameraMatrix(matrix, pos, s->v0, s->v1);
+    ccSys->spadAdrs = (unsigned int)s;
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", __dt__5ccCamFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccBbox_SetBox__FP6ccBboxP14ccVertexMinMumf);
+// Converts a 12-bit fixed-point vertex range to a float bounding box.
+void ccBbox_SetBox(ccBbox* bbox, ccVertexMinMum* vmm, float scale)
+{
+    bbox->center[0] = scale / 4096.0f * ((vmm->minx + vmm->maxx) >> 1);
+    bbox->center[1] = scale / 4096.0f * ((vmm->miny + vmm->maxy) >> 1);
+    bbox->center[2] = scale / 4096.0f * ((vmm->minz + vmm->maxz) >> 1);
+    bbox->center[3] = 1.0f;
+    bbox->vertex[0][0] = vmm->minx * (scale / 4096.0f);
+    bbox->vertex[1][0] = vmm->maxx * (scale / 4096.0f);
+    bbox->vertex[0][1] = vmm->miny * (scale / 4096.0f);
+    bbox->vertex[1][1] = vmm->maxy * (scale / 4096.0f);
+    bbox->vertex[0][2] = vmm->minz * (scale / 4096.0f);
+    bbox->vertex[1][2] = vmm->maxz * (scale / 4096.0f);
+    bbox->vertex[1][3] = 1.0f;
+    bbox->vertex[0][3] = 1.0f;
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccCreateLight__FP12ccLightChunk);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccSetColor__FPfUif);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccSetBlendColor__FPfUiUif);
