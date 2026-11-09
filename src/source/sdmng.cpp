@@ -1489,7 +1489,6 @@ void ccSaveData::SetDefaultWord()
     }
 }
 
-#ifdef NON_MATCHING
 void ccSaveData::InitSpcParam()
 {
     int i;
@@ -1500,8 +1499,7 @@ void ccSaveData::InitSpcParam()
     if (newGameFlag == 0 || newGameFlag == 2) {
         for (i = 1; i < 18; i++) {
             if (newGameFlag == 0 || !(partyMemberFlag & (1 << i))) {
-                spc = &spcParam[i];
-                ChangeEquipment(i, ccGetJobWeaponCategory(spc->job), -1);
+                ChangeEquipment(i, ccGetJobWeaponCategory(spcParam[i].job), -1);
                 ChangeEquipment(i, 6, -1);
                 ChangeEquipment(i, 7, -1);
                 ChangeEquipment(i, 8, -1);
@@ -1564,9 +1562,6 @@ void ccSaveData::InitSpcParam()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sdmng", InitSpcParam__10ccSaveDataFv);
-#endif
 
 void ccSaveData::SetSpcBaseMsg()
 {
@@ -2206,7 +2201,6 @@ int ccSaveData::GetPlItemSlot()
     return ret;
 }
 
-#ifdef NON_MATCHING
 void ccSaveData::DelItem(int pid, int ca, int iid, int n)
 {
     int n0;
@@ -2218,26 +2212,24 @@ void ccSaveData::DelItem(int pid, int ca, int iid, int n)
             n0 = 0;
         }
         impItemList[iid] = n0;
-        return;
     }
-    il = itemList[pid];
-    for (i = 0; i < 40; il++, i++) {
-        if (il->id == iid && il->category == ca) {
-            if (il->num > n) {
-                il->num -= n;
+    else {
+        il = itemList[pid];
+        for (i = 0; i < 40; il++, i++) {
+            if (il->id == iid && il->category == ca) {
+                if (il->num > n) {
+                    il->num -= n;
+                }
+                else {
+                    il->id = -1;
+                    il->category = -1;
+                    il->num = 0;
+                }
+                break;
             }
-            else {
-                il->id = -1;
-                il->category = -1;
-                il->num = 0;
-            }
-            break;
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sdmng", DelItem__10ccSaveDataFiiii);
-#endif
 
 #ifdef NON_MATCHING
 void ccSaveData::AddPlItem(int ca, int iid, int n)
@@ -2893,7 +2885,6 @@ int ccGetItemTradeRate(short* tbl, int category, int id)
     return ret;
 }
 
-#ifdef NON_MATCHING
 int ccGetItemEditCode(int code)
 {
     int hi;
@@ -3014,8 +3005,6 @@ int ccGetItemEditCode(int code)
         hi = 0;
         low = 0;
     }
-    return (hi << 16) | low;
+    code = (hi << 16) | low;
+    return code;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sdmng", ccGetItemEditCode__Fi);
-#endif
