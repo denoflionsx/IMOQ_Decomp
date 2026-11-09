@@ -20,6 +20,8 @@ extern ccFileList flContMenu;
 extern ccSprite* menuWin; // source/menuwin.cpp
 extern char* voiceMenuInfo[];
 extern char* dialogVoice;
+extern char* strwinMenuInfo[];
+extern char* dialogOnOff;
 
 void fontOnFlip();
 void fontOffFlip();
@@ -510,7 +512,74 @@ void ccDtMenu::VoiceMenuDisp()
 #else
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", VoiceMenuDisp__8ccDtMenuFv);
 #endif
-INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", StrwinMenu__8ccDtMenuFv);
+void ccDtMenu::StrwinMenu()
+{
+    ccMenuList* ml = &menuListDt[menu];
+    int key;
+    char* str;
+
+    switch (proccess) {
+    case 0:
+        str = dialogOnOff;
+        menuKanji->Extract(str);
+        ml->select = saveData->strWinMode ? 0 : 1;
+        ml->x = 6;
+        ml->y = 2;
+        if (saveData->strWinMode) {
+            str = ccKanjiStrSeparate(strwinMenuInfo[0], 0);
+        }
+        else {
+            str = ccKanjiStrSeparate(strwinMenuInfo[1], 0);
+        }
+        ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
+        exceptionDisp = 1;
+        proccess++;
+    case 1:
+        Select(0, 0);
+        if (ccSys->pad[0].push & saveData->assignPADcancel) {
+            if (GameStatus(game) != 1) {
+                ccSeOn(0x13);
+            }
+            else {
+                ccSeOn(7);
+            }
+            key = saveData->assignPADcancel;
+        }
+        else if (ccSys->pad[0].push & saveData->assignPADok) {
+            if (GameStatus(game) != 1) {
+                ccSeOn(0x12);
+            }
+            else {
+                ccSeOn(4);
+            }
+            key = saveData->assignPADok;
+        }
+        else {
+            key = 0;
+        }
+        if (key == saveData->assignPADcancel) {
+            ccMsg->Close();
+            menuNext = menuListDt[menu].prev;
+            menuStatus = 3;
+            proccess = 0;
+            waitCount = 0;
+            menuWindow->InitCursol(1);
+        }
+        else if (key == saveData->assignPADok) {
+            if (ml->select == 0) {
+                saveData->strWinMode = 1;
+                str = ccKanjiStrSeparate(strwinMenuInfo[0], 0);
+            }
+            else {
+                saveData->strWinMode = 0;
+                str = ccKanjiStrSeparate(strwinMenuInfo[1], 0);
+            }
+            ccMsg->ChangeInfo(str, 0, 0, 0, -1, -1);
+            menuWindow->InitCursol(1);
+        }
+        break;
+    }
+}
 #ifdef NON_MATCHING
 // The cursor call loads its x before computing the row y.
 void ccDtMenu::StrwinMenuDisp()

@@ -72,6 +72,7 @@ public:
     void FadeMenu();
     void ScreenMenu();
     void VoiceMenu();
+    void StrwinMenu();
     void Disp();
     void ExceptionDisp();
     void ControllerMenuDisp();
