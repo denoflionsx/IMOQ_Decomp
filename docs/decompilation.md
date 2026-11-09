@@ -2768,10 +2768,15 @@ accessor preserves argument evaluation before the synchronization setter.
 
 ### CCS chunk and animation decoding
 
-`system/libccs.cpp` links 55 compiler-exact functions. `CompleteChunkAdrs`
+`system/libccs.cpp` links 56 compiler-exact functions. `CompleteChunkAdrs`
 resolves the model's encoded material and bone index words into pointers.
 `ccModelChunk` has a `0x60`-byte header followed by `mmat[0]`, matching retail
 and the decoder TU's layout.
+
+`ConvALCNum_Obj` uses an inferred `GetObjectALCNum` inline. It encodes raw local
+numbers as `lcnum * 4 + 1` before lookup; the modified-parameter temporary
+preserves retail's register allocation. Retail records only the converter's
+parameters; its source locals are inferred.
 
 `system/libccs2.cpp` reconstructs all 77 native bodies. The partial unit links
 71 compiler-exact functions; 6 retain typed drafts under `NON_MATCHING`.
