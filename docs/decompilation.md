@@ -1734,3 +1734,39 @@ vtables when their assembly sections remain linked. Resolving those
 bindings and the complete RTTI/vtable layout is still required. The
 native initializer, its guard, and all unit data remain assembly-owned.
 No tool or compiler binary was changed for this investigation.
+
+`sdk/_initSeqAgain.c` reconstructs all nineteen MPEG sequence, reset,
+error, and DMA helpers from typed m2c. The partial decoder records cover
+only identified members and explicitly padded unknown ranges. The
+[SDK reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libmpeg/init.c)
+corroborates the sequence parser and frame/field views; retail here keeps
+that state per decoder and additionally accepts profile/level `0x44`.
+Frame dimensions are rounded to macroblocks, with paired field rows for
+interlaced MPEG-2 sequences. Frame buffers are reallocated only when the
+rounded dimensions change, and nine reference-image records retain their
+frame/top/bottom layout and accelerated uncached aliases.
+
+The bitstream feeder aligns the decoder's tag storage to 16 bytes, splits
+input into at most `0xFFF40` bytes, rounds each quadword count upward, and
+uses REF tags followed by a REFE tag. Each 64-bit header store retains the
+native sync; the tag's upper quadword half stays untouched. Cache flushing
+precedes the interrupt-masked channel-4 chain start. Nonpositive sizes
+retain the native chain-start behavior without initializing any tag.
+Error reporting preserves the owner load before the decoder-null check,
+callback fallback, and fixed 256-byte formatting buffer. Unsupported
+extensions report errors without inventing bitstream skipping behavior.
+
+EE GCC 2.9 with the 2.96 assembler reproduces ten functions exactly. Eight
+more differ only in string-pool relocation names; `_initSeq` still differs
+in scheduling around dimension changes and buffer allocation. The
+uncached-address helper's inline boundary retains the native repeated
+field-offset multiplications; a macro folds them into one. Initializing
+the scratchpad base before `_ipuSetMPEG1` also recovers the native saved
+register while the scheduler places the constant load after the call.
+
+Both 64-byte quantizer tables match retail exactly and retain global
+scope. Their data section ends before the following IPU library-info
+record, as the retail ELF section symbols establish. The nine strings
+match all 323 emitted bytes; the native span includes five additional
+alignment bytes. Text, strings, and tables remain assembly-linked, so
+this draft earns no linked source credit.
