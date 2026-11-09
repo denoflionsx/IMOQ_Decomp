@@ -2018,8 +2018,6 @@ void ccDtMenu::VoiceMenu()
         break;
     }
 }
-#ifdef NON_MATCHING
-// The cursor call loads its x before computing the row y.
 void ccDtMenu::VoiceMenuDisp()
 {
     ccMenuList* ml = &menuListDt[menu];
@@ -2040,7 +2038,7 @@ void ccDtMenu::VoiceMenuDisp()
         }
         else {
             if (ml->select == i) {
-                menuWindow->DispSelectCursol(200.0f, i * 20 + 264, w, ml->select, alpha, 3);
+                menuWindow->DispSelectCursol(200, i * 20 + 264, w, ml->select, alpha, 3);
             }
             // The highlighted choice is the current setting.
             if (i == 0) {
@@ -2065,9 +2063,6 @@ void ccDtMenu::VoiceMenuDisp()
         menuKanji->MakePacket(i, 1);
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", VoiceMenuDisp__8ccDtMenuFv);
-#endif
 void ccDtMenu::StrwinMenu()
 {
     ccMenuList* ml = &menuListDt[menu];
@@ -2136,8 +2131,6 @@ void ccDtMenu::StrwinMenu()
         break;
     }
 }
-#ifdef NON_MATCHING
-// The cursor call loads its x before computing the row y.
 void ccDtMenu::StrwinMenuDisp()
 {
     ccMenuList* ml = &menuListDt[menu];
@@ -2158,7 +2151,7 @@ void ccDtMenu::StrwinMenuDisp()
         }
         else {
             if (ml->select == i) {
-                menuWindow->DispSelectCursol(200.0f, i * 20 + 264, w, ml->select, alpha, 3);
+                menuWindow->DispSelectCursol(200, i * 20 + 264, w, ml->select, alpha, 3);
             }
             // The highlighted choice is the current setting.
             if (i == 0) {
@@ -2183,6 +2176,3 @@ void ccDtMenu::StrwinMenuDisp()
         menuKanji->MakePacket(i, 1);
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", StrwinMenuDisp__8ccDtMenuFv);
-#endif
