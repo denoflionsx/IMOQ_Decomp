@@ -30,6 +30,7 @@ CONTEXT = 'tools/buildtools/mwcc_context.cpp'
 BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -str readonly -Iinclude'
 DEFAULT_FLAGS = '-O2,p -inline auto'
 GCC_FLAGS = {
+    'sdk/__sfvwrite': '-O2 -G0',
     'sdk/memclr': '-O2 -G0',
     'sdk/_initSeqAgain': '-O2 -G0',
     'sdk/_doCSC': '-O2 -G0',

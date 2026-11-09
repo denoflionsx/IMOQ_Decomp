@@ -1810,3 +1810,19 @@ arrays/library info retain their original scope. The disassembler's
 `D_FFFFFF` is the countdown's immediate `0x00FFFFFF`, not a pointer; symbol
 metadata now ignores that false address. All text and data remain
 assembly-linked, with no linked source credit for the draft.
+
+`sdk/__sfvwrite.c` restores newlib's vector stream writer from typed m2c
+and the [newlib 1.9 implementation](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/stdio/fvwrite.c).
+The BSD notice is retained. `newlib_fvwrite.h` supplies the eight-byte
+`__siov` and twelve-byte `__suio` records, including the signed residual
+count. The original `GETIOV`, `COPY`, and write-setup macros preserve empty
+vector skipping, overlap-safe buffer copies, and the existing stream ABI.
+
+Unbuffered streams cap each write at `BUFSIZ`. Fully buffered streams
+fill/flush a partial buffer or write a whole buffer-sized chunk directly.
+String streams copy only the prefix that fits but consume the entire
+input count, preserving bounded-formatting length behavior. Line-buffered
+streams retain the newline-distance state across partial writes and flush
+when the newline is consumed. Write/flush failures preserve the remaining
+residual and set `__SERR`. The default EE GCC 2.96 profile reproduces the
+entire function exactly; it owns no separate data or read-only section.
