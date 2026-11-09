@@ -1,8 +1,14 @@
 #include "include_asm.h"
 #include "libvu0.h"
+#include "math.h"
+#include "stdlib.h"
+#include "source/calc.h"
+#include "source/effect.h"
 #include "source/entctrl.h"
 #include "source/gimmick.h"
+#include "source/hit.h"
 #include "source/sndlib.h"
+#include "source/world_man.h"
 #include "system/libcc3d.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
@@ -271,7 +277,26 @@ static void ccDestPGuso(ccEntryObj* obj)
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", main__7ccPGusoFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", adultMain__7ccPGusoFv);
+void ccPGuso::adultMain()
+{
+    sceVu0CopyVector(bodyHit.pos, pos);
+    if (bodyHit.CollisionDetection()) {
+        sceVu0AddVector(pos, pos, bodyHit.offset);
+        sceVu0AddVector(posP, posP, bodyHit.offset);
+        sceVu0CopyVector(bodyHit.pos, pos);
+        bodyHitFlag = 1;
+        bodyHitCnt++;
+    }
+    else {
+        bodyHitFlag = 0;
+        bodyHitCnt = 0;
+    }
+    anm->NoteProcess();
+    anm->AnimateForward();
+    anm->SetMatrix_PosRotZYX(pos, dirc);
+    Draw();
+    worldman->SetActiveLayer(0);
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", move__7ccPGusoFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", paramCalc__7ccPGusoFv);
 void ccPGuso::evoAct()
@@ -292,8 +317,46 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", evoActChibi2__7ccPGusoFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", evoActPon1__7ccPGusoFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", evoActPon2__7ccPGusoFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", evoActAdult__7ccPGusoFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", runAway__7ccPGusoFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", pgDead__7ccPGusoFv);
+// Flees toward nextPos, bouncing on a half sine wave.
+void ccPGuso::runAway()
+{
+    float ds;
+    float deg;
+    float deg3;
+    unsigned short deg0;
+    unsigned short deg1;
+
+    ds = ccGetDist3D(pos, nextPos);
+    deg = ccGetDirc(pos, nextPos);
+    deg0 = RAD2DEG(dirc[2]);
+    deg1 = RAD2DEG(deg);
+    deg0 += (unsigned short)ccGetDircChg(deg0, deg1, 0x100);
+    dirc[2] = DEG2RAD(deg0);
+    pos[0] += 12.0f * sinf(deg);
+    pos[1] -= 12.0f * cosf(deg);
+    pos[2] += 20.0f * sinf(DEG2RAD(spdeg));
+    spdeg += 0x40;
+    if (spdeg > 0x8000) {
+        spdeg = 0x8000;
+    }
+    hitAttribute = checkHitResultAttlibute();
+}
+void ccPGuso::pgDead()
+{
+    float p[4];
+    float s[4];
+    float m[4][4];
+
+    sceVu0UnitMatrix(m);
+    sceVu0RotMatrixZ(m, m, dirc[2]);
+    sceVu0CopyVector(p, pos);
+    p[2] += 40.0f;
+    p[3] = 1.0f;
+    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(s));
+    s[1] = 0.1f * (0.075f * (-1.0f * speed) * (10 - rand() % 5));
+    sceVu0ApplyMatrix(s, m, s);
+    effSmoke(p, s, 10.0f, 30, 1, 0x200, 0x20);
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", adultSetup__7ccPGusoFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", changeAnmPG__7ccPGusoFii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", setDog__Fi);
