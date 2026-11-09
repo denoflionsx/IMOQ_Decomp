@@ -2687,10 +2687,10 @@ The burst routine's local integer initializer remains in extracted data until
 that routine matches. Character bytes are marked as byte symbols to avoid
 accidental pointer relocation.
 
-The linked partial unit contains 20 compiler-exact functions; the other 34
-retain typed C++ drafts under `NON_MATCHING`. `Pattern06` matches in the full
-draft but differs in the partial compilation, so it retains its retail fallback.
-Both compiler-only and placeholder comparisons verify the linked C++ bodies.
+The linked partial unit contains 44 compiler-exact functions; the other 10
+retain typed C++ drafts under `NON_MATCHING`. Compiler-only and placeholder
+comparisons verify the linked C++ bodies. Retail debug information retains
+`EnemyAttack`'s unused byte flag.
 
 ### Skill dispatch, conditions, and effect systems
 

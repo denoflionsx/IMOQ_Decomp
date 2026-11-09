@@ -1299,13 +1299,12 @@ void ccBoss02::Pattern06()
     }
 }
 
-#ifdef NON_MATCHING
 void ccBoss02::Pattern07()
 {
-    float RotPoint;
-    sceVu0FVECTOR sub;
-    sceVu0FVECTOR Test;
     sceVu0FMATRIX Mat;
+    sceVu0FVECTOR Test;
+    sceVu0FVECTOR sub;
+    float RotPoint;
     ClearVector(Test);
     ClearVector(sub);
     sceVu0UnitMatrix(Mat);
@@ -1318,27 +1317,27 @@ void ccBoss02::Pattern07()
         Enyint = ccRand() % 2;
         Enyint = abs(Enyint);
         EnyFlg = 0;
-        ClearVector(RotVec);
         ClearVector(SubVec);
+        ClearVector(RotVec);
         sceVu0CopyVector(RotVec, pos);
         if (targetChar) {
             sceVu0CopyVector(SubVec, targetChar->pos);
         }
     }
     if (Enyint == 1) {
-        Rot += 3.1415927f / RotPoint;
+        Rot += static_cast<float>(3.1415927f / RotPoint);
     }
     else {
-        Rot -= 3.1415927f / RotPoint;
+        Rot -= static_cast<float>(3.1415927f / RotPoint);
     }
-    SubRot += 3.1415927f / RotPoint;
+    SubRot += static_cast<float>(3.1415927f / RotPoint);
     if (!(Rot <= 3.1415927f)) {
         Rot -= 6.2831855f;
     }
     if (Rot < -3.1415927f) {
         Rot += 6.2831855f;
     }
-    if (6.2831855f - 3.1415927f / RotPoint < SubRot) {
+    if (6.2831855f - static_cast<float>(3.1415927f / RotPoint) < SubRot) {
         ResetData();
     }
     sceVu0SubVector(sub, RotVec, SubVec);
@@ -1346,9 +1345,6 @@ void ccBoss02::Pattern07()
     sceVu0ApplyMatrix(Test, Mat, sub);
     sceVu0AddVector(pos, Test, SubVec);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", Pattern07__8ccBoss02Fv);
-#endif
 
 void ccBoss02::Pattern08()
 {
@@ -1682,43 +1678,40 @@ unsigned char ccBoss02::CheckRange(float* pos)
     return PosFlg;
 }
 
-#ifdef NON_MATCHING
 ccChar* ccBoss02::RndTarget()
 {
+    ccChar* target;
+    int Retake;
+    int num;
+    int CharFlg;
     int n;
     ccChar* pc;
-    int CharFlg;
-    int num = 0;
-    int Retake = 0;
-    ccChar* target;
-    pc = cmndPcRoot;
-    while (pc) {
+
+    Retake = 0;
+    num = 0;
+    for (pc = cmndPcRoot; pc; pc = pc->cmndLink) {
         num++;
-        pc = pc->cmndLink;
     }
-    for (;;) {
-        CharFlg = abs(ccRand() % 15);
-        target = SelectTarget(CharFlg, 999999.0f);
-        if (Retake > 0 && !target) {
-            Retake--;
-            ccInitRand();
-            continue;
-        }
-        if (Retake <= 0 && !target) {
-            pc = cmndPcRoot;
-            for (n = 0; n < num; n++) {
-                if (pc->HP > 0) {
-                    return pc;
-                }
-                pc = pc->cmndLink;
+retry:
+    CharFlg = abs(ccRand() % 15);
+    target = SelectTarget(CharFlg, 999999.0f);
+    if (Retake > 0 && !target) {
+        Retake--;
+        ccInitRand();
+        goto retry;
+    }
+    if (Retake <= 0 && !target) {
+        pc = cmndPcRoot;
+        for (n = 0; n < num; n++) {
+            if (pc->HP > 0) {
+                target = pc;
+                break;
             }
+            pc = pc->cmndLink;
         }
-        return target;
     }
+    return target;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", RndTarget__8ccBoss02Fv);
-#endif
 
 void ccBoss02::ParticularCount()
 {
@@ -1929,9 +1922,15 @@ void ccBoss02::MagicSquare()
     }
 }
 
-#ifdef NON_MATCHING
+// Inferred camera API; the name is ours.
+inline void ResetBossCamera(ccBoss02* boss)
+{
+    boss->bossCam->SetMode(6, 0.0f, 0, 0);
+}
+
 int ccBoss02::MagicDamage(float*, int mode)
 {
+    int flg;
     if (THIS->Enyint == 0) {
         ccBossSkillDamage(THIS, THIS->targetChar, mode);
     }
@@ -1942,31 +1941,32 @@ int ccBoss02::MagicDamage(float*, int mode)
     if (THIS->Enyint == 60) {
         THIS->ChangeAction(0, 1, 4);
         THIS->UnlockPlayer();
-        THIS->bossCam->SetMode(6, 0.0f, 0, 0);
-        return 1;
+        ResetBossCamera(THIS);
+        flg = 1;
     }
-    return 0;
+    else {
+        flg = 0;
+    }
+    return flg;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", MagicDamage__8ccBoss02FPfi);
-#endif
 
-#ifdef NON_MATCHING
 void ccBoss02::EnemyAttack()
 {
     unsigned char flg;
 
-    if (bdata->maxPP / 2 <= bparam->PP && (float)fabs((double)(ccRand() % 101)) < 30.0f) {
-        flg = 1;
+    if (bdata->maxPP / 2 <= bparam->PP) {
+        if ((float)fabs((double)(ccRand() % 101)) < 30.0f) {
+            flg = 1;
+        }
+        else {
+            flg = 0;
+        }
     }
     else {
         flg = 0;
     }
     ChangeAction(5, 3, 4);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", EnemyAttack__8ccBoss02Fv);
-#endif
 
 #ifdef NON_MATCHING
 static inline void FullScreenFlash(int time, int color)
@@ -2350,36 +2350,30 @@ void ccBoss02Slave::SetMonster(int ID)
     samonID = ID;
 }
 
-#ifdef NON_MATCHING
+// Inferred menu-opening API; the name is ours.
+inline void OpenBossMenuStream(ccMenuCtrl* menu, int stream)
+{
+    menu->streamNum = stream;
+    menu->streamFlag = 0;
+    menu->openReqNum = 0x104A;
+    menu->mode = 0;
+    menu->firstTime = 1;
+}
+
 void ccBoss02Slave::EnemyAttackStream(int ID)
 {
     switch (ID) {
     case 0:
-        ccMenu->streamNum = 39;
-        ccMenu->streamFlag = 0;
-        ccMenu->openReqNum = 0x104A;
-        ccMenu->mode = 0;
-        ccMenu->firstTime = 1;
+        OpenBossMenuStream(ccMenu, 39);
         return;
     case 1:
-        ccMenu->streamNum = 40;
-        ccMenu->streamFlag = 0;
-        ccMenu->openReqNum = 0x104A;
-        ccMenu->mode = 0;
-        ccMenu->firstTime = 1;
+        OpenBossMenuStream(ccMenu, 40);
         return;
     case 2:
-        ccMenu->streamNum = 41;
-        ccMenu->streamFlag = 0;
-        ccMenu->openReqNum = 0x104A;
-        ccMenu->mode = 0;
-        ccMenu->firstTime = 1;
+        OpenBossMenuStream(ccMenu, 41);
         return;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", EnemyAttackStream__13ccBoss02SlaveFi);
-#endif
 
 ccBoss02Slave::~ccBoss02Slave()
 {
