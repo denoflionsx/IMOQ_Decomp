@@ -76,6 +76,7 @@ void ccSeOnNote(int code, char note);
 void ccHitMarkDisp(ccChar* v, ccChar* p);
 void ccItemSkillCompel(ccChar* cp, ccChar* tp, int id, int anm);
 void ccBossEffThunderCreate(float* pos);
+extern ccChar* cmndPcRoot; // source/gamectrl.cpp
 int ccCalcTagPos(float (&pos)[4], int (&scr)[4], float* offset);
 void effSmokeRock(float* pos, float* rot, float scale, int num, int type, int life);
 void ccEnemyEffDust(float* lpos, int num, float scale);
@@ -610,7 +611,126 @@ ccBoss03::~ccBoss03()
     delete m_anmw;
     delete[] (ccBoss03Leaf*)slaveCtrl[0];
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", CalcCamera__8ccBoss03Fv);
+void ccBoss03::CalcCamera()
+{
+    sceVu0FVECTOR v;
+    sceVu0FMATRIX m;
+    sceVu0FVECTOR neg;
+    sceVu0FVECTOR view;
+    sceVu0FVECTOR p;
+    sceVu0FVECTOR view2;
+    sceVu0FVECTOR off;
+    sceVu0FMATRIX m2;
+    sceVu0FVECTOR view3;
+    sceVu0FVECTOR view4;
+    float rot;
+
+    if (m_camID != 3) {
+        return;
+    }
+    rot = 5.759587f + dirc[2];
+    switch (actNum) {
+    case 27:
+        if (!(rot <= 3.1415927f)) {
+            rot -= 6.2831855f;
+        }
+        if (rot < -3.1415927f) {
+            rot += 6.2831855f;
+        }
+        neg[0] = -pos[0];
+        neg[1] = -pos[1];
+        neg[2] = -pos[2];
+        neg[3] = 1.0f;
+        sceVu0UnitMatrix(m);
+        sceVu0TransMatrix(m, m, neg);
+        sceVu0RotMatrixY(m, m, 0.2617994f);
+        sceVu0RotMatrixZ(m, m, rot);
+        sceVu0TransMatrix(m, m, pos);
+        sceVu0CopyVector(v, pos);
+        sceVu0CopyVector(view, pos);
+        v[0] += 1.0f;
+        v[1] += 1.0f;
+        v[2] += 1500.0f;
+        sceVu0ApplyMatrix(v, m, v);
+        cameraSetPos(v, 3);
+        cameraSetView(view, 3);
+        break;
+    case 28:
+        ZERO_VECTOR(off);
+        sceVu0UnitMatrix(m2);
+        off[0] = 2000.0f;
+        sceVu0RotMatrixZ(m2, m2, -1.5707964f);
+        sceVu0RotMatrixZ(m2, m2, targetDirc);
+        sceVu0ApplyMatrix(off, m2, off);
+        sceVu0AddVector(p, pos, off);
+        p[2] = 100.0f;
+        sceVu0CopyVector(view2, pos);
+        cameraSetPos(p, 3);
+        cameraSetView(view2, 3);
+        break;
+    case 25:
+        if (actProccess == 0) {
+            dirc[2] = centerDirc;
+            sceVu0UnitMatrix(m2);
+            sceVu0RotMatrixZ(m2, m2, dirc[2]);
+            sceVu0CopyVector(v, pos);
+            v[0] += 0.1f;
+            v[1] -= 1000.0f;
+            v[2] = 50.0f;
+            sceVu0SubVector(v, v, pos);
+            sceVu0ApplyMatrix(v, m2, v);
+            sceVu0AddVector(v, v, pos);
+            cameraSetPos(v, 3);
+            cameraSetView(pos, 3);
+        }
+        else if (actProccess == 2) {
+            if (anm->frameNow < 135 && actCount++ == 15) {
+                actCount = 0;
+            }
+            else if (anm->frameNow == 135) {
+                sceVu0CopyVector(m_vecPrevLaser, pos);
+                sceVu0CopyVector(v, cmndPcRoot->pos);
+                pos[0] = v[0];
+                pos[1] = v[1];
+                ccSetDirc(&dirc[2], centerDirc, 0x100);
+                m_camID = 3;
+                sceVu0UnitMatrix(m2);
+                sceVu0RotMatrixZ(m2, m2, dirc[2]);
+                sceVu0CopyVector(v, pos);
+                v[0] += 0.1f;
+                v[1] -= 1000.0f;
+                v[2] = 50.0f;
+                sceVu0SubVector(v, v, pos);
+                sceVu0ApplyMatrix(v, m2, v);
+                sceVu0AddVector(v, v, pos);
+                cameraSetPos(v, 3);
+                sceVu0CopyVector(view3, pos);
+                view3[2] = 10.0f;
+                cameraSetView(view3, 3);
+                m_camCount = 0;
+                m_laserFlash = scFadeDef->EntryFlash3(80, 80, 20, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            }
+            ccRand();
+            if (anm->frameNow >= 150) {
+                float r;
+
+                m_camCount++;
+                r = ccRandF();
+                if (r < -3.1415927f) {
+                    r += 6.2831855f;
+                }
+                if (!(r <= 3.1415927f)) {
+                    r -= 6.2831855f;
+                }
+                sceVu0CopyVector(view4, pos);
+                view4[2] = 10.0f;
+                view4[2] += 100.0f * sinf(r);
+                cameraSetView(view4, 3);
+            }
+        }
+        break;
+    }
+}
 #ifdef NON_MATCHING
 // The loop counter and this pointer take each other's saved registers.
 // Pairs each laser-shock frame, named by a two-digit angle, with its neighboring leaf.
