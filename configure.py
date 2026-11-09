@@ -30,6 +30,7 @@ CONTEXT = 'tools/buildtools/mwcc_context.cpp'
 BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -str readonly -Iinclude'
 DEFAULT_FLAGS = '-O2,p -inline auto'
 GCC_FLAGS = {
+    'sdk/__udivdi3': '-O2 -G0',
     'sdk/_lf_bind': '-O2 -G0',
     'sdk/__umoddi3': '-O2 -G0',
     'sdk/__ieee754_rem_pio2': '-O2 -G0 -fno-builtin',
