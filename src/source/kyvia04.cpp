@@ -14,6 +14,7 @@
 #include "source/particle.h"
 #include "source/party.h"
 #include "source/player.h"
+#include "source/skill.h"
 #include "source/sndlib.h"
 #include "source/world_man.h"
 #include "system/fade.h"
@@ -29,6 +30,8 @@ extern int compulsionGameOver;
 extern ccChar* cmndPcRoot;
 extern ccParticleGeneratorParam KyviaDmgGenerator[];
 extern ccParticleGeneratorParam KyviaGenerator[];
+extern ccParticleGeneratorParam MissileSmokeGenerator[];
+extern ccParticleForceFieldParam MissileSmokeForceField[];
 extern ccParticleForceFieldParam KyviaGeneratorForceField[];
 extern ccParticleForceFieldParam KyviaDmgGeneratorForceField[];
 
@@ -297,6 +300,7 @@ public:
     void SwitchGateON(int n);
     void HellE_Atk();
     int KyviaScene();
+    void Skill_Atk();
     void DeadKyviaRipus();
     void SwitchGateOFF(int n);
     void Main();
@@ -325,7 +329,7 @@ typedef char check_size_ccBossKyvia04[sizeof(ccBossKyvia04) == 0x29890 ? 1 : -1]
 
 
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia04", Skill_KYVIA_VARIOUS);
+static signed short Skill_KYVIA_VARIOUS[7] = { 0x9C, 0x9D, 0x9E, 0x9F, 0xA0, 0xA1, 0xA2 };
 static char* Kyvia04AnmTbl[24] = {
     "ANM_ex04nut0", "ANM_ex04dmg0", "ANM_ex04dmg0", "ANM_ex04nut0", "ANM_ex04nut0", "ANM_ex04nut0", 0, 0, 0, 0, 0, 0,
     "ANM_ex04nut0", 0, "ANM_ex04atc0", 0, 0, 0, 0, 0, "ANM_ex04nut0", "ANM_ex04nut0", "ANM_ex04nut0", "ANM_ex04nut0",
@@ -1310,7 +1314,84 @@ void ccBossKyvia04::HellE_Atk()
         break;
     }
 }
+#ifdef NON_MATCHING
+// The core casts five random spells at random targets.
+// Retail loads the modulus into $s0 before each ccRand call.
+void ccBossKyvia04::Skill_Atk()
+{
+    float OffSetPos[4];
+    float dummypos[4];
+    ccDummyPosChunk* dmy;
+    ccParticleGenerator* gp;
+    float View[4];
+    float dmyPos[4];
+    float rot;
+    float Mat[4][4];
+
+    switch (actProccess) {
+    case 0:
+        actProccess++;
+        ClearVector(OffSetPos);
+        ClearVector(dummypos);
+        OffSetPos[1] = -900.0f;
+        OffSetPos[2] = 1500.0f;
+        dmy = (ccDummyPosChunk*)worldman->eventmap->ccs->GetChunkAdrsF("DMY_marker01", 0);
+        sceVu0AddVector(dummypos, dummypos, OffSetPos);
+        dummypos[3] = 1.0f;
+        gp = new ccParticleGenerator(&MissileSmokeGenerator[29], &MissileSmokeForceField[10], &MissileSmokeForceField[21], 0, 0);
+        sceVu0CopyVector(gp->pos, dummypos);
+        gp->distSW = 0;
+        startParticleGenerator(gp);
+        LockPlayer(0);
+        bossCam->SetMode(5, 0.0f, 0, 0);
+        sceVu0UnitMatrix(Mat);
+        ClearVector(View);
+        dmyPos[2] = 800.0f;
+        dmyPos[1] = -4500.0f;
+        rot = ccRandF(0.15f);
+        sceVu0CopyVector(View, SlaveCore->pos);
+        sceVu0RotMatrixZ(Mat, Mat, rot);
+        sceVu0ApplyMatrix(dmyPos, Mat, dmyPos);
+        sceVu0AddVector(dmyPos, dmyPos, View);
+        bossCam->SetFreeCamPosView(dmyPos, View);
+        break;
+    case 1:
+        actCount++;
+        if (actCount == 3) {
+            targetChar = KyviaRndTarget();
+            ccItemSkillRequest(SlaveCore, targetChar, Skill_KYVIA_VARIOUS[abs(ccRand() % 7)], 0);
+        }
+        if (actCount == 10) {
+            targetChar = KyviaRndTarget();
+            ccItemSkillRequest(SlaveCore, targetChar, Skill_KYVIA_VARIOUS[abs(ccRand() % 7)], 0);
+        }
+        if (actCount == 20) {
+            targetChar = KyviaRndTarget();
+            ccItemSkillRequest(SlaveCore, targetChar, Skill_KYVIA_VARIOUS[abs(ccRand() % 7)], 0);
+        }
+        if (actCount == 40) {
+            targetChar = KyviaRndTarget();
+            ccItemSkillRequest(SlaveCore, targetChar, Skill_KYVIA_VARIOUS[abs(ccRand() % 7)], 0);
+        }
+        if (actCount == 50) {
+            targetChar = KyviaRndTarget();
+            ccItemSkillRequest(SlaveCore, targetChar, Skill_KYVIA_VARIOUS[abs(ccRand() % 7)], 0);
+        }
+        if (anmStatus) {
+            actProccess++;
+        }
+        break;
+    case 2:
+        bossCam->SetMode(6, 0.0f, 0, 0);
+        UnlockPlayer();
+        ChangeAction(0, 0, 4);
+        SlaveCore->EndFadeEX();
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", Skill_Atk__13ccBossKyvia04Fv);
+#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", ThunderDmg__13ccBossKyvia04Fv);
 // Lightning flashes and thunder; returns 1 when the sequence ends.
 unsigned char ccBossKyvia04::ThunderSound()
