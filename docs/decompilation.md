@@ -495,6 +495,13 @@ Two alignment adjustments remain explicit:
 
 ## Verified compiler observations
 
+Fellow's inferred `HPOf`, `SPOf`, parameter, condition, maximum-value, person,
+and character-ID accessors preserve the saved-register allocation in `Influence`.
+Its `p0` local is a signed short and its condition pointer is `cd`, as in retail
+DWARF. Omitting the fly-font call's unit-scale defaults preserves argument
+evaluation order. These helper names are inferred; existing provisional casts
+elsewhere in the file remain labeled.
+
 The `sysblt` packet builders compile inside the combined `system` TU at
 optimization level 4. Their inferred `inline_depth(3)` scopes expand both the
 `GetWork` wrapper and its allocator helper; restoring `smart` afterward preserves
