@@ -69,6 +69,12 @@ static inline void OpenBossMenu(ccMenuCtrl* m, int stream, int flag)
     m->firstTime = 1;
 }
 
+// Inferred inline API; the name is ours.
+static inline void SetCamRotXLimit(ccBoss* b)
+{
+    b->bossCam->SetRotXLimit(0.6f);
+}
+
 static inline void SetZrotControl(ccBossCam* c, unsigned char f)
 {
     c->ZrotControlFlg = f;
@@ -245,7 +251,7 @@ void ccThKyvia01(ccTscb* tscb)
 }
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia01", lit1127_6AB8F8);
 #ifdef NON_MATCHING
-// Retail loads the SetRotXLimit argument before bossCam and keeps kLv in $s1.
+// Retail keeps kLv in $s1 and the loop counter in $s2.
 ccBossKyvia01::ccBossKyvia01(int kLv)
 {
     ccDummyPosChunk* dmy;
@@ -292,7 +298,7 @@ ccBossKyvia01::ccBossKyvia01(int kLv)
     InitBossCamera(450.0f, 1050.0f);
     CamRotX = 0.26f;
     bossCam->Xrot = CamRotX;
-    bossCam->SetRotXLimit(0.6f);
+    SetCamRotXLimit(this);
     SetZrotControl(bossCam, 1);
     anmw = new ccAnm;
     anmw->SetAnm(ccsc, "ANM_ex0batc0", 0);
