@@ -59,6 +59,10 @@ public:
 #endif
     void SetMatrix_PosRotZYXScale(float* pos, float* rot, float* scale);
     void SetMatrix_PosRotXYZScale(float* pos, float* rot, float* scale);
+#ifdef CCCOORD_ROT_ZYX
+    // Provisional header boundary: extra declarations change MWCC literal ordering.
+    void SetMatrix_RotZYX(float* rot);
+#endif
     void _SetLWMatrix();
 #ifdef CCCOORD_TRANSPARENCY
     float _GetTransparency();

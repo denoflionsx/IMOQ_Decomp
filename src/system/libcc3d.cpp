@@ -1,6 +1,11 @@
+#define CCCOORD_ROT_XYZ
+#define CCCOORD_ROT_ZYX
+#define CCCOORD_TRANSPARENCY
+
 #include "include_asm.h"
 #include "libvu0.h"
 #include "system/libcc3d.h"
+#include "system/system.h"
 
 float lightVector[4] = { 0.0f, 0.0f, -1.0f, 0.0f };
 
@@ -31,12 +36,100 @@ INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", DelChunk__13ccBltGrpChunkFP1
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", LockBlt__13ccBltGrpChunkFv);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", UnlockBlt__13ccBltGrpChunkFv);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", MakePacketLoadData__13ccBltGrpChunkFP7ccLayer);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", __ct__7ccCoordFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetMatrix_PosRotXYZScale__7ccCoordFPfPfPf);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetMatrix_PosRotZYXScale__7ccCoordFPfPfPf);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetMatrix_RotZYX__7ccCoordFPf);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetMatrix_PosRotXYZ__7ccCoordFPfPf);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetMatrix_PosRotZYX__7ccCoordFPfPf);
+ccCoord::ccCoord()
+{
+    sceVu0UnitMatrix(matrix);
+    sceVu0UnitMatrix(lwMatrix);
+    parent = 0;
+    flag = 0;
+    matCalcSW = 1;
+    worldtp = 1.0f;
+    localtp = 1.0f;
+}
+void ccCoord::SetMatrix_PosRotXYZScale(float* pos, float* rot, float* scale)
+{
+    class S {
+    public:
+        sceVu0FMATRIX m;
+    };
+    S* s;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    sceVu0UnitMatrix(s->m);
+    s->m[0][0] = scale[0];
+    s->m[1][1] = scale[1];
+    s->m[2][2] = scale[2];
+    sceVu0RotMatrixX(s->m, s->m, rot[0]);
+    sceVu0RotMatrixY(s->m, s->m, rot[1]);
+    sceVu0RotMatrixZ(s->m, s->m, rot[2]);
+    sceVu0TransMatrix(matrix, s->m, pos);
+    matCalcSW = 1;
+    ccSys->spadAdrs = (unsigned int)s;
+}
+void ccCoord::SetMatrix_PosRotZYXScale(float* pos, float* rot, float* scale)
+{
+    class S {
+    public:
+        sceVu0FMATRIX m;
+    };
+    S* s;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    sceVu0UnitMatrix(s->m);
+    s->m[0][0] = scale[0];
+    s->m[1][1] = scale[1];
+    s->m[2][2] = scale[2];
+    sceVu0RotMatrix(s->m, s->m, rot);
+    sceVu0TransMatrix(matrix, s->m, pos);
+    matCalcSW = 1;
+    ccSys->spadAdrs = (unsigned int)s;
+}
+void ccCoord::SetMatrix_RotZYX(float* rot)
+{
+    class S {
+    public:
+        sceVu0FMATRIX m;
+    };
+    S* s;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    sceVu0UnitMatrix(s->m);
+    sceVu0RotMatrix(matrix, s->m, rot);
+    matCalcSW = 1;
+    ccSys->spadAdrs = (unsigned int)s;
+}
+void ccCoord::SetMatrix_PosRotXYZ(float* pos, float* rot)
+{
+    class S {
+    public:
+        sceVu0FMATRIX m;
+    };
+    S* s;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    sceVu0UnitMatrix(s->m);
+    sceVu0RotMatrixX(s->m, s->m, rot[0]);
+    sceVu0RotMatrixY(s->m, s->m, rot[1]);
+    sceVu0RotMatrixZ(s->m, s->m, rot[2]);
+    sceVu0TransMatrix(matrix, s->m, pos);
+    matCalcSW = 1;
+    ccSys->spadAdrs = (unsigned int)s;
+}
+void ccCoord::SetMatrix_PosRotZYX(float* pos, float* rot)
+{
+    class S {
+    public:
+        sceVu0FMATRIX m;
+    };
+    S* s;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    sceVu0UnitMatrix(s->m);
+    sceVu0RotMatrix(s->m, s->m, rot);
+    sceVu0TransMatrix(matrix, s->m, pos);
+    matCalcSW = 1;
+    ccSys->spadAdrs = (unsigned int)s;
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", _SetLWMatrix__7ccCoordFv);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", _GetTransparency__7ccCoordFv);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Init__5ccCamFP10ccCamChunk);
