@@ -144,6 +144,8 @@ public:
     void DecodeHeaderSection();
     void DecodeIndexSection();
     void DecodeSetupSection();
+    void DeleteAnmIndex();
+    void DelSceneObject();
 #endif
 }; /* size 0x190 */
 typedef char check_size_ccStream[sizeof(ccStream) == 0x190 ? 1 : -1];
