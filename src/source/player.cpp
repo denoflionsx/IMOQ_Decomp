@@ -118,9 +118,7 @@ void ccPlayerCheckNote(ccAnmNote* note);
 void ccRestoreSpcCondition(ccChar* ch);
 void ccEntryCmnd(ccChar* cmnd);
 int ccCheckGtHack();
-#ifdef NON_MATCHING
 static void Influence(ccChar* p);
-#endif
 char* ccGateHackOutCcsName();
 ccEffect* effLevelUp(ccChar* t);
 int effOpenBox(float* pos);
@@ -194,6 +192,28 @@ static inline ccChar* PersonOf(ccChar* character)
     return character->affectPerson;
 }
 
+static inline ccSpcParam* SpcParamOf(ccChar* p)
+{
+    return static_cast<ccSpcParam*>(p->personality);
+}
+
+static inline float* StartPosOf(int index)
+{
+    return StartPos[index].pos;
+}
+
+static inline float* StartDircOf(int index)
+{
+    return StartPos[index].dirc;
+}
+
+typedef void (*ccPlayerNoteFunc)(ccAnmNote*);
+
+inline ccPlayerNoteFunc& NoteFunc(ccAnm* a)
+{
+    return a->funcNoteProcess;
+}
+
 inline ccCharBaseParam* ccChar::GetBaseParam()
 {
     return base;
@@ -238,7 +258,6 @@ void ccThPlayerDelete(void*)
     delete plw.pw;
 }
 
-#ifdef NON_MATCHING
 ccPlayer::ccPlayer(int listNum)
 {
     EVENTAREA_INFO* info;
@@ -254,7 +273,7 @@ ccPlayer::ccPlayer(int listNum)
     if (partyFlag == 1) {
         ccRestoreSpcCondition(this);
     }
-    speed = ((ccSpcParam*)personality)->velocity;
+    speed = SpcParamOf(this)->velocity;
     cameraFlag = 0;
     progCtrlFlag = 0;
     ctrlType = 0;
@@ -274,9 +293,9 @@ ccPlayer::ccPlayer(int listNum)
         condition.dead = 0;
         ghostFlag = 0;
         break;
-    case 4:
-    case 3:
     case 2:
+    case 3:
+    case 4:
         condition.dead = 4;
         ghostFlag = 1;
         cloak = 0.5f;
@@ -286,8 +305,8 @@ ccPlayer::ccPlayer(int listNum)
     skillStatus = 0;
     *(u_long128*)diskOffset = 0;
     sceVu0CopyVector(posP, FZeroPosition);
-    sceVu0CopyVector(pos, StartPos[SpcListNum].pos);
-    sceVu0CopyVector(dirc, StartPos[SpcListNum].dirc);
+    sceVu0CopyVector(pos, StartPosOf(SpcListNum));
+    sceVu0CopyVector(dirc, StartDircOf(SpcListNum));
     worldman->SetCenter(pos[0], pos[1]);
     ZERO_VECTOR(angle);
     ZERO_VECTOR(movePos);
@@ -297,7 +316,7 @@ ccPlayer::ccPlayer(int listNum)
         diskOffset[3] = 1.0f;
     }
     sceVu0CopyVector(bodyHit.pos, pos);
-    bodyHit.radius = ((ccSpcParam*)personality)->base.width;
+    bodyHit.radius = SpcParamOf(this)->base.width;
     bodyHit.height = 95.0f;
     bodyHit.type = 7;
     bodyHit.mask2 = 0x40000001;
@@ -307,14 +326,13 @@ ccPlayer::ccPlayer(int listNum)
     anm = new ccAnm;
     anm->ApplyClump(clump, ccsc);
     ghoCam = 0;
-    switch (worldman->GetFieldType() == 4 && game->dungeon == 0 ? 1 : game->area) {
-    case 0:
-        transferLag = 1;
-        SetActNum(13);
-        break;
+    if (worldman->GetFieldType() == 4 && game->dungeon == 0) {
+        goto startTown;
+    }
+    switch (game->area) {
     case 1:
-        switch (game->areaPrev) {
-        case 0:
+startTown:
+        if (game->areaPrev == 0) {
             info = worldman->GetEventAreaInfo();
             if (ccCheckGtHack() && gateHackingOutID != -1 && volumeNum < 4) {
                 ghoFlag = 1;
@@ -327,20 +345,23 @@ ccPlayer::ccPlayer(int listNum)
                 transferLag = 1;
                 SetActNum(13);
             }
-            break;
-        case 2:
-            SetActNum(2);
-            if (!condition.dead) {
-                bodyHit.HitEnable();
-            }
-            break;
-        default:
-            SetActNum(2);
-            if (!condition.dead) {
-                bodyHit.HitEnable();
-            }
-            break;
         }
+        else if (game->areaPrev == 2) {
+            SetActNum(2);
+            if (!condition.dead) {
+                bodyHit.HitEnable();
+            }
+        }
+        else {
+            SetActNum(2);
+            if (!condition.dead) {
+                bodyHit.HitEnable();
+            }
+        }
+        break;
+    case 0:
+        transferLag = 1;
+        SetActNum(13);
         break;
     case 2:
         if (worldman->warpFlag) {
@@ -362,7 +383,7 @@ ccPlayer::ccPlayer(int listNum)
         break;
     }
     anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(playerAnimTbl[actNum], 0), 0);
-    anm->funcNoteProcess = ccPlayerCheckNote;
+    NoteFunc(anm) = ccPlayerCheckNote;
     objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
     objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
     EquipWeapon();
@@ -379,16 +400,16 @@ ccPlayer::ccPlayer(int listNum)
         adrs0 = (ccClutChunk*)ccsc->GetChunkAdrsF("CLT_ctu1body", 0);
         adrs1 = (ccClutChunk*)ccsc->GetChunkAdrsF("CLT_ctu1bodyc1", 0);
         clp = anm->clumpListRoot;
-        do {
+        for (;;) {
             clp->clump->Duplicate(0x3800);
             clp->clump->ChangeClut(adrs1, adrs0);
+            if (!clp->next) {
+                break;
+            }
             clp = clp->next;
-        } while (clp);
+        }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/player", __ct__8ccPlayerFi);
-#endif
 
 ccPlayer::~ccPlayer()
 {
