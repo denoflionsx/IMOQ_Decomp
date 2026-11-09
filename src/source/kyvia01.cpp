@@ -1,0 +1,30 @@
+#include "include_asm.h"
+
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia01", Kyvia01AnmTbl);
+
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", ccThKyvia01Delete__FPv);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia01", lit1027_6AB8B0);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia01", lit1028_6AB8C0);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia01", lit1029_6AB8D0);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia01", lit1030_6AB8E0);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", ccThKyvia01__FP6ccTscb);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia01", lit1127_6AB8F8);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", __ct__13ccBossKyvia01Fi);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", __dt__13ccBossKyvia01Fv);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia01", lit1130_6AB920);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", Action__13ccBossKyvia01Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", DeadKyviaVoice__13ccBossKyvia01Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", DeadKyviaCam__13ccBossKyvia01Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", Main__13ccBossKyvia01Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", Think__13ccBossKyvia01Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", SwitchActionPattern__13ccBossKyvia01Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", SwitchDeadCheck__13ccBossKyvia01Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", CheckDiscMove__13ccBossKyvia01Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", CheckDmgSmokeEff__13ccBossKyvia01Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", KyviaMagicDamage__13ccBossKyvia01FPf);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", SetBPos__13ccBossKyvia01Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", HandAtk__13ccBossKyvia01Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", LightAtk__13ccBossKyvia01Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", MegidFlame__13ccBossKyvia01Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", Slave__13ccBossKyvia01Fv);
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", EntrySlave__13ccBossKyvia01Fii);
