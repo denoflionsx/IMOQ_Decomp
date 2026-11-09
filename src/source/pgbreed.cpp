@@ -3,6 +3,7 @@
 #include "math.h"
 #include "stdlib.h"
 #include "source/calc.h"
+#include "source/camera.h"
 #include "source/effect.h"
 #include "source/entctrl.h"
 #include "source/filelib.h"
@@ -244,9 +245,33 @@ static ccFileList chibiFileList[4] = {
     { -1, 0 },
 };
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", ccAddRequestFileListInu__Fv);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1078_6AE800);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1079_6AE810);
+void ccAddRequestFileListInu()
+{
+    switch (game->town) {
+    case 0:
+        break;
+    case 1:
+        ccAddFileList(chibiFileList);
+        ccAddFileListName(11, "cdogbod2.ccs");
+        ccAddFileListName(11, "cdogbod3.ccs");
+        break;
+    case 2:
+        ccAddFileList(chibiFileList);
+        ccAddFileListName(11, "cdogbod4.ccs");
+        ccAddFileListName(11, "cdogbod5.ccs");
+        break;
+    case 3:
+        ccAddFileList(chibiFileList);
+        ccAddFileListName(11, "cdogbod6.ccs");
+        ccAddFileListName(11, "cdogbod7.ccs");
+        break;
+    case 4:
+        ccAddFileList(chibiFileList);
+        ccAddFileListName(11, "cdogbod8.ccs");
+        ccAddFileListName(11, "cdogbod9.ccs");
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", ccRegisterInu__Fv);
 ccChar* ccEntryChibiGuso(ccEntry* ent)
 {
@@ -556,7 +581,32 @@ void ccPGuso::effect()
         ccSeOn3D(0x35, pos);
     }
 }
+#ifdef NON_MATCHING
+// In the level 0 block, retail loads the rate before the raised height.
+void ccPGuso::moveCam()
+{
+    switch (grow.level) {
+    case 0:
+        ccSetDist(&camView[0], pos[0], 0.1f);
+        ccSetDist(&camView[1], pos[1], 0.1f);
+        ccSetDist(&camView[2], pos[2] + 50.0f, 0.1f);
+    case 1:
+        ccSetDist(&camView[0], pos[0] - 10.0f, 0.1f);
+        ccSetDist(&camView[1], pos[1], 0.1f);
+        ccSetDist(&camView[2], 50.0f + pos[2], 0.1f);
+        break;
+    case 2:
+    case 3:
+        ccSetDist(&camView[0], pos[0] - 20.0f, 0.1f);
+        ccSetDist(&camView[1], pos[1], 0.1f);
+        ccSetDist(&camView[2], 80.0f + pos[2], 0.1f);
+        break;
+    }
+    cameraSetView(camView, camID);
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", moveCam__7ccPGusoFv);
+#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", ccPgAdultCheck__Fii);
 void ccPGuso::testDisp()
 {
