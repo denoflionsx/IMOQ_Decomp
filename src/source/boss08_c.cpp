@@ -6,6 +6,7 @@
 #include "math.h"
 #include "source/boss.h"
 #include "source/calc.h"
+#include "source/menu.h"
 #include "source/party.h"
 #include "source/player.h"
 #include "system/thread.h"
@@ -125,6 +126,31 @@ extern int compulsionGameOver;
 void ccEntryCmnd(ccChar* cmnd);
 void ccItemSkillCompel(ccChar* cp, ccChar* tp, int id, int anm);
 
+class ccBossEffManager {
+public:
+    int IsEnabledEffect(ccIBossEff* eff);
+};
+
+extern ccBossEffManager* _g_bossEffManager;
+
+inline int IsBossEffEnabled(ccIBossEff* eff)
+{
+    return _g_bossEffManager->IsEnabledEffect(eff);
+}
+
+// Opens a menu stream. The name is ours.
+inline void OpenMenuStream(ccMenuCtrl* m, int stream, int flag)
+{
+    m->streamNum = stream;
+    m->streamFlag = flag;
+    m->openReqNum = 0x104A;
+    m->mode = 0;
+    m->firstTime = 1;
+}
+
+ccIBossEff* ccBossEffRootDrainCreate(float* pos);
+int ccBossEffAutoSamonRingCreate(float* pos, float* rot, float* scale, int life);
+
 // Moves cp 2.22 units along d from tpos. The name is ours.
 inline void DriftPos(float* cp, float* tpos, float d)
 {
@@ -187,16 +213,62 @@ void ccThBoss08c_Main(ccTscb* tscb)
         bs->Main();
     } while (!bs->CheckExit());
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", _RefrectLaserCB__FP6ccChar);
+// Rings a hit eye with summoning circles and tells it to flash.
+void _RefrectLaserCB(ccChar* ch)
+{
+    sceVu0FVECTOR pos;
+    sceVu0FVECTOR d;
+    sceVu0FVECTOR param;
+    int i;
+    int type;
+    ccBoss08Eye* eye;
+
+    sceVu0CopyVector(pos, ch->pos);
+    for (i = 0; i < 3; i++) {
+        ZERO_VECTOR(param);
+        ZERO_VECTOR(d);
+        d[0] = ccRandF(3.1415927f);
+        d[2] = ccRandF(3.1415927f);
+        type = abs(ccRand()) & 7;
+        param[0] = 0.5f;
+        param[1] = 1.0f;
+        param[3] = 40.0f;
+        ccBossEffAutoSamonRingCreate(pos, d, param, type + 190);
+    }
+    eye = (ccBoss08Eye*)ch;
+    eye->Order(23);
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_c", lit1152_6AB828);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", __ct__10ccBoss08_cFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", __dt__10ccBoss08_cFv);
+ccBoss08_c::~ccBoss08_c()
+{
+    ccBoss08Eye* eyeTbl;
+
+    eyeTbl = (ccBoss08Eye*)slaveCtrl[0];
+    delete anm;
+    delete[] eyeTbl;
+    delete anmw;
+}
 int ccBoss08_c::TeraLaserDamageCB(float* p)
 {
     ccBossSkillDamage(cmn_thisPtr, p, 56);
     return 1;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", Affect__10ccBoss08_cFv);
+void ccBoss08_c::Affect()
+{
+    ccBoss::Affect();
+    switch (affectType) {
+    case 1:
+    case 3:
+        if (!CheckExit() && HP <= 0) {
+            OpenMenuStream(ccMenu, 0x56, 0);
+            ccDeleteCmnd(this);
+            OffDraw();
+            OnExit();
+        }
+        break;
+    }
+}
 void ccBoss08_c::OnExit()
 {
     ccBoss08KillerEye* eye;
@@ -336,10 +408,50 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_c", lit1714_5ECA50);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkSlaveAttack__10ccBoss08_cFv);
 #endif
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkWander__10ccBoss08_cFv);
+void ccBoss08_c::OnThinkWander()
+{
+    int count;
+
+    count = actCount++;
+    if (count >= 150) {
+        moveSpd = 0.0f;
+        ChangeNextPattern();
+    }
+    else {
+        if (!IsValidArea(pos)) {
+            moveDirc = centerDirc;
+        }
+        else if (count % 80 == 0) {
+            moveDirc = ccRandF(3.1415927f);
+        }
+        moveSpd = 30.0f;
+    }
+    dirc[2] = moveDirc;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkLaser__10ccBoss08_cFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", ChangeAction__10ccBoss08_cFssi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", Slave__10ccBoss08_cFv);
+void ccBoss08_c::Slave()
+{
+    ccBoss08Eye* tbl;
+    int m;
+    ccBoss08KillerEye* eye;
+
+    tbl = (ccBoss08Eye*)slaveCtrl[0];
+    m = 16;
+    while (m--) {
+        tbl->targetDirc = targetDirc;
+        tbl->targetDist = targetDist;
+        tbl->targetChar = targetChar;
+        tbl->Main();
+        tbl++;
+    }
+    m = 3;
+    eye = m_killerEyeTbl;
+    while (m--) {
+        eye->Main();
+        eye++;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", SetupSlave__10ccBoss08_cFv);
 // Regenerates every killer eye that has exited.
 void ccBoss08_c::EntryKiller(int n)
@@ -627,7 +739,20 @@ void ccBoss08KillerEye::Think()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", Attack__17ccBoss08KillerEyeFv);
+void ccBoss08KillerEye::Attack()
+{
+    switch (base->id) {
+    case 45:
+        ExecPattern(14, 0, 0, 0);
+        break;
+    case 47:
+        ExecPattern(16, 0, 0, 0);
+        break;
+    case 46:
+        ExecPattern(15, 0, 0, 0);
+        break;
+    }
+}
 void ccBoss08KillerEye::ChangeNextPattern()
 {
     if (((ccBoss08_c*)master)->m_pauseSlaveFlag) {
@@ -801,4 +926,28 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkGenerate__17ccBoss08
 #endif
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkBodyPress__17ccBoss08KillerEyeFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkDead__17ccBoss08KillerEyeFv);
+void ccBoss08KillerEye::OnThinkDead()
+{
+    float t;
+
+    switch (actProccess) {
+    case 0:
+        ZERO_VECTOR(moveVector);
+        moveSpd = 0.0f;
+        m_bossEff = ccBossEffRootDrainCreate(pos);
+        ccDeleteCmnd(this);
+        actProccess++;
+        break;
+    case 1:
+        t = transparency - 0.016666668f;
+        if (t <= 0.0f) {
+            t = 0.0f;
+        }
+        transparency = t;
+        setTransparency = t;
+        if (!IsBossEffEnabled(m_bossEff)) {
+            OnExit();
+        }
+        break;
+    }
+}
