@@ -866,11 +866,11 @@ destruction uses the verified inline-depth setting above.
 
 ## World initialization reconstruction
 
-`WORLD_MAN::GO` now links from C++, completing `world_man.cpp`. It restores layer
-allocation, town and field selection, dungeon generation, and shadow setup. The
-invalid event-area case uses the existing `ccHalt()` helper, preserving the
-intentional null store and following `nop`; the later event lookup then retains
-its retail instruction alignment.
+`WORLD_MAN::GO` and its small BSS now link from C++, completing `world_man.cpp`.
+The function restores layer allocation, town and field selection, dungeon
+generation, and shadow setup. The invalid event-area case uses the existing
+`ccHalt()` helper, preserving the intentional null store and following `nop`;
+the later event lookup then retains its retail instruction alignment.
 
 The inferred four-argument `ccLayer::SetFrame` overload centers its view at half
 its dimensions. The shadow setters and `ccDrawEnv::SetShadowPacket` preserve
@@ -1199,3 +1199,16 @@ append a NUL. Reboot reserves space for `rom0:UDNL ` and the terminator, so its
 functions agree with retail instructions apart from the external data spelling;
 the reboot length-scan structure still differs. YAML and both data regions remain
 assembly, and the draft earns no linked source credit.
+
+
+`sdk/sceResetttyinit.c` is an unlinked EE GCC 2.9 draft of sixteen terminal,
+VSync, heap-growth, and syscall-shim functions. Typed m2c recovers lazy TTY
+initialization, supported descriptors, error results, and the interrupt-preserving
+heap update. The VSync flag and 64-bit timestamp are volatile interrupt mailboxes;
+this keeps the final timestamp read after interrupt restoration. `open` and
+`ioctl` use fixed arguments, preserving their retail prologues. Heap initialization
+uses the linked `_end` symbol, and reading the previous heap pointer only on the
+successful branch preserves the return-register allocation. Pointer locals precede
+interrupt-state locals. Fifteen compiler-only functions match exactly; `sbrk`
+still has one extra compiler-inserted NOP in the EIE-clear loop. YAML and the two
+private data words remain assembly, and the draft earns no linked source credit.
