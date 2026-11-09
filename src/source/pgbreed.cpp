@@ -17,6 +17,7 @@
 #include "source/sndlib.h"
 #include "source/world_man.h"
 #include "system/libcc3d.h"
+#include "system/libcc3d_clump.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/syshelper.h"
@@ -119,6 +120,18 @@ public:
 typedef char check_size_ccPGuso[sizeof(ccPGuso) == 0x330 ? 1 : -1];
 
 static ccPGuso* pgPtr;
+
+static void ccDestPGuso(ccEntryObj* obj);
+static void dogAction(ccChar* p);
+static void dogAction2(ccChar* p);
+static void inuCheckNote(ccAnmNote* note);
+
+typedef void (*ccNoteFunc)(ccAnmNote*);
+
+inline ccNoteFunc& NoteFunc(ccAnm* a)
+{
+    return a->funcNoteProcess;
+}
 
 static inline void SetPlayerPos(float* p)
 {
@@ -288,8 +301,119 @@ ccChar* ccEntryChibiGuso(ccEntry* ent)
     inu = new ccPGuso(ent);
     return inu;
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1327_6AE820);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", __ct__7ccPGusoFP7ccEntry);
+// Adults (IDs 0x91-0x99) start idle; chicks wander between their markers.
+ccPGuso::ccPGuso(ccEntry* ent)
+{
+    ccEntryParam* lep;
+    ccDummyPosChunk* dmy;
+
+    lep = ent->ep;
+    ccEntryParamCopy(&entParam, lep);
+    sceVu0CopyVector(pos, lep->pos);
+    sceVu0CopyVector(dirc, lep->dirc);
+    inuID = lep->id;
+    if (inuID > 0x99) {
+        affectFunc = dogAction;
+    }
+    else {
+        affectFunc = dogAction2;
+    }
+    SetBaseParam(ccGetNpcParam(inuID));
+    sceVu0CopyVector(bodyHit.pos, pos);
+    bodyHit.radius = 65.0f;
+    bodyHit.height = 60.0f;
+    bodyHit.type = 2;
+    bodyHit.HitEnable();
+    gSaveParam = GrowthOf(game->town);
+    grow = *gSaveParam;
+    if (inuID > 0x99) {
+        anmTbl = pgAnmPtr[grow.level];
+    }
+    else {
+        anmTbl = pgAnmPtrAdult[(unsigned int)(inuID - 0x91)];
+    }
+    ccsc = ent->ccsc;
+    clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
+    ccscB = ccStream::GetCCSAdrs("cdogbodb");
+    clumpB = new ccClump((ccClumpChunk*)ccscB->GetChunkAdrsF("CMP_trall", 0));
+    anmNum = 0;
+    anm = new ccAnm;
+    anmB = new ccAnm;
+    anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[anmNum], 0), 0);
+    NoteFunc(anm) = inuCheckNote;
+    anmB->SetAnm((ccAnmChunk*)ccscB->GetChunkAdrsF(pgAnmTblB[anmNum], 0), 0);
+    NoteFunc(anmB) = inuCheckNote;
+    actChange = -1;
+    actProcess = 0;
+    bodyHitFlag = 0;
+    bodyHitCnt = 0;
+    actCnt = 0;
+    if (inuID > 0x99) {
+        markPos = markPosTbl[(game->town - 1) * 2];
+        markPosRes = markPos;
+        markPos++;
+        dmy = GetMarker(*markPos);
+        sceVu0CopyVector(nextPos, dmy->pos);
+        dirc[2] = ccGetDirc(pos, nextPos);
+        actNum = actNumOld = 3;
+        switch (grow.level) {
+        case 0:
+            pgScale = 1.0f;
+            break;
+        case 1:
+            pgScale = 1.5f;
+            break;
+        case 2:
+            pgScale = 1.0f;
+            break;
+        case 3:
+            pgScale = 1.2f;
+            break;
+        }
+    }
+    else {
+        actNum = actNumOld = 9;
+        pgScale = 1.0f;
+    }
+    camFlag = 0;
+    delFlag = 0;
+    scale[0] = pgScale;
+    scale[1] = pgScale;
+    scale[2] = pgScale;
+    scale[3] = 1.0f;
+    growthNum = 0;
+    msgNum = 0;
+    adultType = -1;
+    dmylevel = grow.level;
+    evoflag = 0;
+    exist = 0;
+    chatcnt = 0;
+    chatFlag = 0;
+    foodMode = 0;
+    switch (game->town) {
+    case 1:
+        discNum = 0;
+        break;
+    case 2:
+        discNum = 1;
+        break;
+    case 3:
+        discNum = 2;
+        break;
+    case 4:
+        discNum = 3;
+        break;
+    }
+    selFood = 0;
+    testScale = 1.0f;
+    pgPtr = this;
+    gpSub[0] = adultGusoParam[0].smell - grow.smell;
+    gpSub[1] = adultGusoParam[0].crooked - grow.crooked;
+    gpSub[2] = adultGusoParam[0].cruel - grow.cruel;
+    gpSub[3] = adultGusoParam[0].iq - grow.iq;
+    gpSub[4] = adultGusoParam[0].pure - grow.pure;
+    destFunc = ccDestPGuso;
+}
 static void ccDestPGuso(ccEntryObj* obj)
 {
     ccPGuso* pg;
