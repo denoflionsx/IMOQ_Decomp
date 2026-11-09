@@ -2343,3 +2343,39 @@ exception vtable cannot bind to iostream's same-named private record.
 The following `PsIIlibgraph2400` stamp belongs to `sceGsResetGraph`, as
 confirmed by its retail section symbols; it now precedes that source's
 existing `gp` data, with the intervening alignment gap kept in the layout.
+
+`sdk/_sceFsIobSemaMK.c` reconstructs the complete 40-routine EE file-I/O
+RPC unit from typed m2c, retail assembly, and the
+[ICO filestub reference](https://github.com/nathanialf/ico-pc/blob/main/sce/libkernl/filestub.c).
+Named request views replace the reference's word-indexed command buffer.
+The shared send allocation is 0xC40 bytes; the 0x440-byte reply packet
+models its unaligned wire words, read-alignment tails, directory/stat
+records, and bounded control replies. The interrupt-shared no-wait slot
+table is volatile; no per-access volatile casts are needed.
+
+Retail adds power-off callback registration and its interrupt wrapper,
+guards the initial reply copy for negative request identifiers, keeps
+the open flag mask `0x6fffffff`, and releases the FS semaphore on invalid
+`Ioctl2`/`Devctl` lengths. These differences from the reference are
+retained. `sceDopen` initializes the library before reserving a descriptor.
+The `sceDread` RPC-error semaphore wait and `sceReadlink`'s oversized
+transfer length also follow the native implementation. `sceOpen` uses
+the shared EE varargs macros instead of a fixed stack displacement.
+
+The function-local `rcv_adr` in `sceFsInit` and `ip0` in `sceIoctl` precede
+the file's tentative BSS definitions. The resulting 0x13C0-byte BSS layout
+matches every native object offset, including the 32-entry descriptor table,
+RPC buffers, client, version word, and command-handler data. The named
+no-wait helper retains the unsigned-short mode test; its compiler static
+suffixes differ from retail without changing those objects' offsets.
+The wildcard definition follows the reply handler, preserving the native
+jump-table/string order. All non-pointer initialized state bytes match;
+the wildcard pointer and jump-table entries remain relocatable.
+
+With EE GCC 2.9, 25 compiler-only routines match exactly. Thirteen more
+differ only at private/interior addresses or shared HI16 references.
+The receive handler still differs in its request-slot loop, and
+`sceIoctl` differs in constant placement and scheduling. No dead
+assignments or integer aliases were added to force those instructions.
+The whole GCC unit remains an unlinked C draft with no source credit;
+all linked code and data remain assembly-owned.
