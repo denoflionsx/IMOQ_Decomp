@@ -7,9 +7,20 @@ from pathlib import Path
 from urllib.request import urlopen
 
 REFERENCE = 'https://raw.githubusercontent.com/parappadev/parappa2/45694de3b6ed8d8bb0514e27bcaf091198698faf/'
-COMPILER = 'tools/toolchain/mwcps2-3.0.1-020123/mwccps2.exe'
-COMPILER_URL = 'https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0.1-020123.tar.gz'
-COMPILER_HASH = '488675890770ef9940a0db12ae2181e729bad55bccd8991e0d370754e4a021b8'
+MWCC_TOOLCHAINS = {
+    '3.0.1': {
+        'compiler': 'tools/toolchain/mwcps2-3.0.1-020123/mwccps2.exe',
+        'url': 'https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0.1-020123.tar.gz',
+        'archive_hash': '72d823d85943c92ca13378e93d56ac1870298ccbfda0ef8a2efb9650692e968c',
+        'compiler_hash': '488675890770ef9940a0db12ae2181e729bad55bccd8991e0d370754e4a021b8',
+    },
+    '3.0': {
+        'compiler': 'tools/toolchain/mwcps2-3.0-011126/mwccps2.exe',
+        'url': 'https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0-011126.tar.gz',
+        'archive_hash': 'b83fef398fd765aaeb48576dae0fa0751bf9c1496036d0d878e7a2a0e71c2a7f',
+        'compiler_hash': '0e16a5d6205101f840f85c02664f21cd63b39a0dec2dff417b3a61b4477f0e00',
+    },
+}
 GCC_TOOLCHAINS = {
     '2.96': {
         'cpp_defines': ['__GNUC__=2', '__GNUC_MINOR__=96', '__GNUC_PATCHLEVEL__=0'],
@@ -89,12 +100,13 @@ def extract_changed(archive, directory, members=None):
 def main():
     if not Path('configure.py').is_file():
         raise SystemExit('Run from the repository root.')
-    for executable, url, package_hash, expected, label in (
-        (COMPILER, COMPILER_URL,
-         '72d823d85943c92ca13378e93d56ac1870298ccbfda0ef8a2efb9650692e968c', COMPILER_HASH, 'MWCC 3.0.1'),
+    packages = [(profile['compiler'], profile['url'], profile['archive_hash'], profile['compiler_hash'], f'MWCC {version}')
+                for version, profile in MWCC_TOOLCHAINS.items()]
+    packages.append(
         (LINKER, LINKER_URL,
-         '0ebe09436b4163c3a109b0431517281501d2de1bd5a0b049d33057710a943e3e', LINKER_HASH, 'MWLD 2.4'),
-    ):
+         '0ebe09436b4163c3a109b0431517281501d2de1bd5a0b049d33057710a943e3e', LINKER_HASH, 'MWLD 2.4')
+    )
+    for executable, url, package_hash, expected, label in packages:
         path = Path(executable)
         if not file_matches(path, expected):
             print(f'Downloading {label}...')

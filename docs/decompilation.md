@@ -2372,16 +2372,26 @@ That reference is CC0. The four array routines preserve the 16-byte
 allocation header and reverse destruction; the construction guard keeps
 its completed-element count in memory for cleanup.
 
-The selected profile is MWCC `-O3,p -inline auto -sdatathreshold 0`, with
+The selected profile is MWCC 3.0 (November 26, 2001), with
+`-O3,p -inline auto -sdatathreshold 0`,
 ordinary runtime call frames retained and small-data addressing disabled.
-The compact-number decoders remain out of line. `__SetupFrameInfo`
+The unmodified released compiler reproduces `__end__catch` and
+`__throw_catch_compare` directly; 3.0.1 differs in their delay slots.
+All 17 previously matched runtime bodies remain identical. This supports
+the runtime profile without establishing the compiler for other units.
+The preceding compiler context does not change runtime code or symbolic bindings
+and is omitted. The compact-number decoders and `std::terminate` remain out of line.
+`__SetupFrameInfo`
 returns void; treating its incidental final register value as a pointer
 changes call-argument scheduling. Catch offsets are 64-bit `long` on EE.
 The context models 32 full-width general registers and 32 floating-point
-register bit patterns, including the callee-saved slots used by the two
-assembly register-transfer entry points.
+register bit patterns in a nested register context. Retail copies that
+aggregate as 21 pairs of quadwords. `ExceptionInfo::field14` has no known purpose:
+its one-element float array follows the observed `lwc1`/`swc1` copy through
+an array address. The two assembly register-transfer entry points retain
+the same field offsets.
 
-Seventeen routines match from C++; nine remaining ordinary routines
+Twenty routines match from C++; six remaining ordinary routines
 have `NON_MATCHING` drafts. Their unresolved differences include
 aggregate-copy shape, action decoding, and scheduling. `__throw` and
 `__TransferControl` retain their ABI assembly fallbacks. Retail BSS and

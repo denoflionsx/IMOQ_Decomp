@@ -29,6 +29,16 @@ struct CatchInfo {
     void* pointerValue;
     char* action;
 }; /* size 0x18 */
+struct RegisterContext {
+    /* 0x000 */ u_long128 regs[32];
+    /* 0x200 */ unsigned int frameSize;
+    /* 0x204 */ unsigned int regOffset;
+    /* 0x208 */ unsigned int regCount;
+    /* 0x20C */ int flags10;
+    /* 0x210 */ int usesFp;
+    /* 0x214 */ unsigned int fpCount;
+    /* 0x218 */ unsigned int fpregs[32];
+}; /* size 0x2A0 */
 struct ThrowContext {
     /* 0x000 */ const char* type;
     /* 0x004 */ void* object;
@@ -38,15 +48,9 @@ struct ThrowContext {
     /* 0x014 */ char* sp;
     /* 0x018 */ char* frame;
     /* 0x01C */ char* originalSp;
-    /* 0x020 */ u_long128 regs[32];
-    /* 0x220 */ unsigned int frameSize;
-    /* 0x224 */ unsigned int regOffset;
-    /* 0x228 */ unsigned int regCount;
-    /* 0x22C */ int flags10;
-    /* 0x230 */ int usesFp;
-    /* 0x234 */ unsigned int fpCount;
-    /* 0x238 */ unsigned int fpregs[32];
+    /* 0x020 */ RegisterContext registers;
 }; /* size 0x2C0 */
+
 struct ExceptionRecord {
     char* start;
     unsigned int length;
@@ -58,7 +62,7 @@ struct ExceptionInfo {
     char* action;
     ExceptionRecord* begin;
     ExceptionRecord* end;
-    unsigned int field14;
+    float field14[1];
 }; /* size 0x18 */
 struct ActionIterator {
     ExceptionInfo info;
@@ -213,10 +217,10 @@ void* operator new[](unsigned int size)
     return ::operator new(size);
 }
 
-#ifdef NON_MATCHING
 extern "C" char __throw_catch_compare(const char* throwtype, const char* catchtype, long* offset_result)
 {
-    const char *cptr1, *cptr2;
+    const char* cptr1;
+    const char* cptr2;
 
     *offset_result = 0;
 
@@ -308,14 +312,15 @@ extern "C" char __throw_catch_compare(const char* throwtype, const char* catchty
 
     return false;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/mw/runtime", __throw_catch_compare);
-#endif
+
+#pragma dont_inline on
 
 void std::terminate()
 {
     thandler();
 }
+
+#pragma dont_inline off
 
 static void std::dthandler()
 {
@@ -387,7 +392,6 @@ char* __DecodeSignedNumber(char* stream, int* result)
 
 #pragma dont_inline off
 
-#ifdef NON_MATCHING
 extern "C" void __end__catch(CatchInfo* info)
 {
     void* object = info->object;
@@ -398,9 +402,6 @@ extern "C" void __end__catch(CatchInfo* info)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/mw/runtime", __end__catch);
-#endif
 
 // Unwind records encode pointers as four little-endian bytes without alignment.
 static inline unsigned int ReadUnalignedWord(const char* p)
@@ -411,7 +412,7 @@ static inline unsigned int ReadUnalignedWord(const char* p)
 
 static inline unsigned char CurrentAction(ActionIterator* iterator)
 {
-    return iterator->info.action ? *iterator->info.action & 31 : 0;
+    return iterator->info.action ? *(unsigned char*)iterator->info.action & 31 : 0;
 }
 
 #ifdef NON_MATCHING
@@ -527,7 +528,6 @@ static char* FindExceptionHandler(ThrowContext* context, ExceptionInfo* info, lo
 INCLUDE_ASM("asm/main/nonmatchings/mw/runtime", FindExceptionHandler__FP12ThrowContextP13ExceptionInfoPl);
 #endif
 
-#ifdef NON_MATCHING
 static CatchInfo* FindMostRecentException(ThrowContext* context, ExceptionInfo* info)
 {
     ActionIterator iterator;
@@ -536,7 +536,8 @@ static CatchInfo* FindMostRecentException(ThrowContext* context, ExceptionInfo* 
     unsigned char action = CurrentAction(&iterator);
     for (;;) {
         switch (action) {
-        case 13:
+        default:
+            std::terminate();
             break;
         case 0:
         case 2:
@@ -553,8 +554,7 @@ static CatchInfo* FindMostRecentException(ThrowContext* context, ExceptionInfo* 
         case 15:
             action = NextAction(&iterator);
             continue;
-        default:
-            std::terminate();
+        case 13:
             break;
         }
         break;
@@ -568,9 +568,6 @@ static CatchInfo* FindMostRecentException(ThrowContext* context, ExceptionInfo* 
     context->recent = caught;
     return caught;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/mw/runtime", FindMostRecentException__FP12ThrowContextP13ExceptionInfo);
-#endif
 
 #ifdef NON_MATCHING
 // Low five bits select the action; 0x20/0x40 select saved-register operands.
@@ -611,7 +608,7 @@ static void UnwindStack(ThrowContext* context, ExceptionInfo* info, char* handle
             char* next = data + 4;
             char value;
             if (flags & 0x40) {
-                value = (char)context->regs[condition];
+                value = (char)context->registers.regs[condition];
             }
             else {
                 value = *(char*)(context->frame + condition);
@@ -629,7 +626,7 @@ static void UnwindStack(ThrowContext* context, ExceptionInfo* info, char* handle
             char* next = data + 4;
             void* object;
             if (flags & 0x20) {
-                object = (void*)context->regs[offset];
+                object = (void*)context->registers.regs[offset];
             }
             else {
                 object = *(void**)(context->frame + offset);
@@ -665,7 +662,7 @@ static void UnwindStack(ThrowContext* context, ExceptionInfo* info, char* handle
             char* next = data + 4;
             char* object;
             if (flags & 0x20) {
-                object = (char*)context->regs[pointerOffset];
+                object = (char*)context->registers.regs[pointerOffset];
             }
             else {
                 object = *(char**)(context->frame + pointerOffset);
@@ -685,7 +682,7 @@ static void UnwindStack(ThrowContext* context, ExceptionInfo* info, char* handle
             char* next = data + 4;
             char value;
             if (flags & 0x40) {
-                value = (char)context->regs[condition];
+                value = (char)context->registers.regs[condition];
             }
             else {
                 value = *(char*)(context->frame + condition);
@@ -693,7 +690,7 @@ static void UnwindStack(ThrowContext* context, ExceptionInfo* info, char* handle
             if (value) {
                 char* object;
                 if (flags & 0x20) {
-                    object = (char*)context->regs[pointerOffset];
+                    object = (char*)context->registers.regs[pointerOffset];
                 }
                 else {
                     object = *(char**)(context->frame + pointerOffset);
@@ -716,7 +713,7 @@ static void UnwindStack(ThrowContext* context, ExceptionInfo* info, char* handle
             char* next = data + 4;
             char* object;
             if (flags & 0x20) {
-                object = (char*)context->regs[pointerOffset];
+                object = (char*)context->registers.regs[pointerOffset];
             }
             else {
                 object = *(char**)(context->frame + pointerOffset);
@@ -737,7 +734,7 @@ static void UnwindStack(ThrowContext* context, ExceptionInfo* info, char* handle
             char* next = data + 4;
             void* object;
             if (flags & 0x20) {
-                object = (void*)context->regs[offset];
+                object = (void*)context->registers.regs[offset];
             }
             else {
                 object = *(void**)(context->frame + offset);
@@ -754,7 +751,7 @@ static void UnwindStack(ThrowContext* context, ExceptionInfo* info, char* handle
             void (*cleanup)(void*) = (void (*)(void*))ReadUnalignedWord(data);
             char value;
             if (flags & 0x40) {
-                value = (char)context->regs[condition];
+                value = (char)context->registers.regs[condition];
             }
             else {
                 value = *(char*)(context->frame + condition);
@@ -762,7 +759,7 @@ static void UnwindStack(ThrowContext* context, ExceptionInfo* info, char* handle
             if (value) {
                 void* object;
                 if (flags & 0x20) {
-                    object = (void*)context->regs[pointerOffset];
+                    object = (void*)context->registers.regs[pointerOffset];
                 }
                 else {
                     object = *(void**)(context->frame + pointerOffset);
@@ -926,12 +923,12 @@ static unsigned char NextAction(ActionIterator* iterator)
         break;
     }
 follow_jumps:
-    while ((*iterator->info.action & 31) == 1) {
+    while ((*(unsigned char*)iterator->info.action & 31) == 1) {
         int offset;
         __DecodeSignedNumber(iterator->info.action + 1, &offset);
         iterator->info.action += offset;
     }
-    return *iterator->info.action & 31;
+    return *(unsigned char*)iterator->info.action & 31;
 }
 #else
 INCLUDE_ASM("asm/main/nonmatchings/mw/runtime", NextAction__FP14ActionIterator);
@@ -1026,66 +1023,66 @@ void __SetupFrameInfo(ThrowContext* context, ExceptionInfo* info)
 {
     char* data = info->unwind;
     int hasFloats = *data & 0x40;
-    context->usesFp = *data & 0x20;
-    context->flags10 = *data & 0x10;
-    context->regCount = *data & 15;
-    data = __DecodeUnsignedNumber(data + 1, &context->frameSize);
-    data = __DecodeUnsignedNumber(data, &context->regOffset);
-    if (context->usesFp) {
-        context->frame = (char*)context->regs[30];
+    context->registers.usesFp = *data & 0x20;
+    context->registers.flags10 = *data & 0x10;
+    context->registers.regCount = *data & 15;
+    data = __DecodeUnsignedNumber(data + 1, &context->registers.frameSize);
+    data = __DecodeUnsignedNumber(data, &context->registers.regOffset);
+    if (context->registers.usesFp) {
+        context->frame = (char*)context->registers.regs[30];
     }
     else {
         context->frame = context->sp;
     }
     if (hasFloats) {
-        __DecodeUnsignedNumber(data, &context->fpCount);
+        __DecodeUnsignedNumber(data, &context->registers.fpCount);
     }
     else {
-        context->fpCount = 0;
+        context->registers.fpCount = 0;
     }
 }
 
 #ifdef NON_MATCHING
 char* __PopStackFrame(ThrowContext* context, ExceptionInfo* info)
 {
-    unsigned long regCount = context->regCount;
+    unsigned long regCount = context->registers.regCount;
     int hasFloats = *info->unwind & 0x40;
-    unsigned long frameSize = context->frameSize;
-    unsigned long regOffset = context->regOffset;
+    unsigned long frameSize = context->registers.frameSize;
+    unsigned long regOffset = context->registers.regOffset;
     unsigned long fpCount;
     char* floatEnd;
     char* savedEnd;
     if (hasFloats) {
-        fpCount = context->fpCount;
+        fpCount = context->registers.fpCount;
         floatEnd = context->frame + (int)regOffset + (int)((fpCount * 4 + 15) & ~15UL);
         savedEnd = (char*)((unsigned long)floatEnd + regCount * 16);
     }
     else {
         savedEnd = context->frame + (int)regOffset + (int)(regCount * 16);
     }
-    if (context->usesFp) {
+    if (context->registers.usesFp) {
         savedEnd += 16;
     }
     char* pc = *(char**)savedEnd;
-    if (context->usesFp) {
+    if (context->registers.usesFp) {
         savedEnd -= 16;
-        context->regs[30] = *(u_long128*)savedEnd;
+        context->registers.regs[30] = *(u_long128*)savedEnd;
     }
     else if (regCount == 9) {
         savedEnd -= 16;
         regCount--;
-        context->regs[30] = *(u_long128*)savedEnd;
+        context->registers.regs[30] = *(u_long128*)savedEnd;
     }
     u_long128* registers = (u_long128*)(savedEnd - (int)regCount * 16);
     int i;
     for (i = 0; i < regCount; i++) {
-        context->regs[16 + i] = registers[i];
+        context->registers.regs[16 + i] = registers[i];
     }
     context->sp = context->frame + (int)frameSize;
     if (hasFloats) {
         unsigned int* floats = (unsigned int*)(floatEnd - (int)fpCount * 4);
         for (i = 0; i < fpCount; i++) {
-            context->fpregs[20 + i] = floats[i];
+            context->registers.fpregs[20 + i] = floats[i];
         }
     }
     return pc;
