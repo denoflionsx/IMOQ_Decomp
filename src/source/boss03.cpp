@@ -60,6 +60,21 @@ int ccCheckParticleGenerator(ccParticleGenerator* gp);
 int ccBossEffAutoSamonRingCreate(float* pos, float* rot, float* prm, int n);
 extern ccParticleGeneratorParam g_leafDeadGen;
 extern ccParticleForceFieldParam g_leafDeadFF;
+extern ccParticleGeneratorParam g_leafMarkerGen;
+extern ccParticleForceFieldParam g_leafMarkerFF[];
+
+// Inferred inline API; the name is ours.
+inline void SetSyncPos(ccParticleGenerator* gp, float* p)
+{
+    gp->syncPosType = 0;
+    gp->syncPos = p;
+}
+
+// Inferred inline API; the name is ours.
+inline void SetTexMod(ccParticleGenerator* gp, signed short m)
+{
+    gp->pTexMod = m;
+}
 
 inline void CopyPosOf(float* d, ccChar* c)
 {
@@ -150,6 +165,8 @@ public:
         m_endFade = 0.0f;
         m_fadeAccel = 0.0f;
     }
+    void SetFade(float s, float e, float t);
+    int AnimateFade();
 }; /* size 0x130 */
 
 class ccLeafMark : public ccAnimateObject {
@@ -161,16 +178,20 @@ public:
 
     ccLeafMark();
     ~ccLeafMark();
+    void SetPause(int sw)
+    {
+        ccParticleGenerator* gp;
+
+        gp = m_gpSmoke;
+        gp->pauseFlag = sw;
+        gp = m_gpSmoke2;
+        gp->pauseFlag = sw;
+    }
     void SetForbid(int sw)
     {
         if (m_bInitAtOnce) {
-            ccParticleGenerator* gp;
-
             m_forbid = sw;
-            gp = m_gpSmoke;
-            gp->pauseFlag = sw;
-            gp = m_gpSmoke2;
-            gp->pauseFlag = sw;
+            SetPause(sw);
         }
     }
     void Draw();
@@ -649,7 +670,35 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkChase__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkEpitaphWave__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkDataDrainAtk__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkNeedle__8ccBoss03Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkDie__8ccBoss03Fv);
+void ccBoss03::OnThinkDie()
+{
+    switch (actProccess) {
+    case 0:
+        ccDeleteCmnd(this);
+        moveSpd = 0.0f;
+        ZERO_VECTOR(moveVector);
+        m_effDead = BeginDeadEffect(2500.0f, 2500.0f);
+        // FAKEMATCH: a provisional declaration alters MWCC's float argument order.
+        struct zzSw_0 {
+            int a;
+        };
+        m_animateDead.SetFade(1.0f, 0.0f, 30.0f);
+        actProccess++;
+        break;
+    case 1:
+        if (m_effDead && !m_effDead->m_bEnabled) {
+            m_effDead = 0;
+            actProccess++;
+        }
+        break;
+    case 2:
+        setTransparency = transparency = m_animateDead.m_transparency;
+        if (m_animateDead.AnimateFade()) {
+            OnExit();
+        }
+        break;
+    }
+}
 void ccBoss03::OnThinkReturn()
 {
     SpdUp(10.0f, 10.0f);
@@ -867,7 +916,30 @@ void ccBoss03Leaf::DeadEffect()
     v[2] += 50.0f;
     ccBossEffAutoSamonRingCreate(v, dirc, param, 0xC3);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkDie__12ccBoss03LeafFv);
+void ccBoss03Leaf::OnThinkDie()
+{
+    switch (actProccess) {
+    case 0:
+        m_exitAlpha = 1.0f;
+        actProccess++;
+        ccDeleteCmnd(this);
+        m_leafMarker.SetForbid(1);
+        ClearCondition();
+        DeadEffect();
+        break;
+    case 1:
+        m_exitAlpha -= 1.0f / 30.0f;
+        if (m_exitAlpha < 0.0f) {
+            m_exitAlpha = 0.0f;
+            OnExit();
+        }
+        setTransparency = transparency = m_exitAlpha;
+        break;
+    default:
+        actProccess = 1;
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Init__12ccBoss03LeafFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkDrop__12ccBoss03LeafFv);
 void ccBoss03Leaf::OnThinkFire()
@@ -1002,4 +1074,24 @@ ccLeafMark::~ccLeafMark()
 void ccLeafMark::Draw()
 {
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", InitAtOnce__10ccLeafMarkFv);
+void ccLeafMark::InitAtOnce()
+{
+    if (!m_bInitAtOnce) {
+        ccParticleGeneratorParam* gen;
+        ccParticleForceFieldParam* ff;
+
+        m_bInitAtOnce = 1;
+        gen = &g_leafMarkerGen;
+        ff = g_leafMarkerFF;
+        m_gpSmoke = new ccParticleGenerator(gen, ff++, ff, 0, 0);
+        SetSyncPos(m_gpSmoke, m_pos);
+        SetTexMod(m_gpSmoke, 0x66);
+        m_gpSmoke2 = new ccParticleGenerator(gen, ff++, ff, 0, 0);
+        m_gpSmoke2->gSyncFlag = 1;
+        SetSyncPos(m_gpSmoke2, m_pos);
+        SetTexMod(m_gpSmoke2, 0x66);
+        startParticleGenerator(m_gpSmoke);
+        startParticleGenerator(m_gpSmoke2);
+        SetPause(1);
+    }
+}
