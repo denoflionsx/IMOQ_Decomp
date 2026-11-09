@@ -47,6 +47,10 @@ public:
         m_enabled = 1;
         m_exit = 0;
     }
+    void SetAbgr(unsigned int abgr)
+    {
+        m_abgr = abgr;
+    }
 }; /* size 0x30 */
 
 class ccBossEffCinemaFade;
@@ -953,12 +957,16 @@ void ccBoss02::ActionEnd()
     }
 }
 
-#ifdef NON_MATCHING
 void ccBoss02::SwitchActionPattern(int pattern)
 {
     SetCameraEyes();
     if (ddFlg == 0) {
-        sceVu0FVECTOR tempoff = { 0.0f, 0.0f, 200.0f, 1.0f };
+        sceVu0FVECTOR tempoff;
+
+        tempoff[0] = 0.0f;
+        tempoff[1] = 0.0f;
+        tempoff[2] = 200.0f;
+        tempoff[3] = 1.0f;
         ccParticleGenerator* gp;
         gp = new ccParticleGenerator(&InisFieldGenerator[2], &InisFieldForceField[0], &InisFieldForceField[1], 0, 0);
         sceVu0CopyVector(gp->pos, tempoff);
@@ -969,7 +977,12 @@ void ccBoss02::SwitchActionPattern(int pattern)
         ddFlg = 1;
     }
     if (ddFlg == 1) {
-        sceVu0FVECTOR tempoff = { 0.0f, 0.0f, 200.0f, 1.0f };
+        sceVu0FVECTOR tempoff;
+
+        tempoff[0] = 0.0f;
+        tempoff[1] = 0.0f;
+        tempoff[2] = 200.0f;
+        tempoff[3] = 1.0f;
         ccParticleGenerator* gp;
         gp = new ccParticleGenerator(&InisFieldGenerator[0], &InisFieldForceField[0], &InisFieldForceField[1], 0, 0);
         sceVu0CopyVector(gp->pos, tempoff);
@@ -1123,7 +1136,7 @@ void ccBoss02::SwitchActionPattern(int pattern)
         if (EntryFlg != -1) {
             EntryFlg = 1;
         }
-        bossBlur->m_abgr = ExARGB;
+        bossBlur->SetAbgr(ExARGB);
         LockPlayer(0);
         ResetData();
         break;
@@ -1131,7 +1144,7 @@ void ccBoss02::SwitchActionPattern(int pattern)
         if (EntryFlg != -1) {
             EntryFlg = 1;
         }
-        bossBlur->m_abgr = DefaultARGB;
+        bossBlur->SetAbgr(DefaultARGB);
         ResetData();
         UnlockPlayer();
         break;
@@ -1177,9 +1190,6 @@ void ccBoss02::SwitchActionPattern(int pattern)
         EntryFlg = -1;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", SwitchActionPattern__8ccBoss02Fi);
-#endif
 
 void ccBoss02::Pattern01()
 {
