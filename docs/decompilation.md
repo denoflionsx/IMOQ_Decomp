@@ -2759,7 +2759,7 @@ resolves the model's encoded material and bone index words into pointers.
 and the decoder TU's layout.
 
 `system/libccs2.cpp` reconstructs all 77 native bodies. The partial unit links
-69 compiler-exact functions; 8 retain typed drafts under `NON_MATCHING`.
+70 compiler-exact functions; 7 retain typed drafts under `NON_MATCHING`.
 Its profile is `-O4,p -inline auto`, as in the matched `libccs` and `libcc3d`
 siblings. Their chunk layouts, `ccCoord::SetTransparency`, model hit helpers,
 and animation-controller interfaces restore the shared structure. Stream data,

@@ -1506,21 +1506,20 @@ void ccStream::Decode_Mmat01(ccModelChunk*, ccMmatChunk* mmat, unsigned short ty
     }
 }
 
-#ifdef NON_MATCHING
 void ccStream::Decode_Model()
 {
-    int c;
-    ccChunkIndex* mmatIndex;
-    ccVertexMinMum vmm;
-    ccMmatChunk* mmat;
-    ccModelChunk* chunk;
-    short zoffs;
-    unsigned short mmatNum;
-    unsigned short flag;
-    unsigned short mtype;
     float vertexScale;
+    unsigned short mtype;
+    unsigned short flag;
+    unsigned short mmatNum;
+    short zoffs;
+    ccModelChunk* chunk;
+    ccMmatChunk* mmat;
+    ccVertexMinMum vmm;
+    ccChunkIndex* mmatIndex;
+    int c;
     ccChunkIndex* index;
-    index = &chunkIndex[readBuff->ReadU32()];
+    index = ChunkIndexOf(this, readBuff->ReadU32());
     vertexScale = readBuff->ReadFloat();
     mtype = readBuff->ReadU16();
     mmatNum = readBuff->ReadU16();
@@ -1532,14 +1531,14 @@ void ccStream::Decode_Model()
         mtype &= 0xFF;
     }
     index->ccstag = 0x800;
-    if (!mmatNum) {
+    if (mmatNum == 0) {
         index->chunk = 0;
         return;
     }
-    if (index->chunk && index->chunk != (ccChunkBasis*)4) {
+    if (index->chunk && index->chunk != reinterpret_cast<ccChunkBasis*>(4)) {
         ccHalt();
     }
-    chunk = (ccModelChunk*)ccMalloc(sizeof(ccModelChunk) + mmatNum * sizeof(ccMmatChunk));
+    chunk = static_cast<ccModelChunk*>(ccMalloc(sizeof(ccModelChunk) + mmatNum * sizeof(ccMmatChunk)));
     index->chunk = chunk;
     chunk->next = modelChunkRoot;
     modelChunkRoot = chunk;
@@ -1552,8 +1551,8 @@ void ccStream::Decode_Model()
     chunk->hitIndex = 0;
     chunk->objIndexTbl = 0;
     chunk->objIndexNum = 0;
-    vmm.minz = vmm.miny = vmm.minx = 0x10000;
-    vmm.maxz = vmm.maxy = vmm.maxx = -0x10000;
+    vmm.minx = vmm.miny = vmm.minz = 0x10000;
+    vmm.maxx = vmm.maxy = vmm.maxz = -0x10000;
     for (mmat = chunk->mmat; mmat < chunk->mmat + mmatNum; mmat++) {
         if (chunk->type & 2) {
             mmatIndex = &chunkIndex[readBuff->ReadU32()];
@@ -1603,24 +1602,17 @@ void ccStream::Decode_Model()
     }
     if (mtype & 6) {
         c = -((vmm.maxx - vmm.minx) >> 1);
-        vmm.minx = vmm.minx * 2 + c;
-        vmm.maxx = vmm.maxx * 2 + c;
-    }
-    if (mtype & 6) {
+        vmm.minx = (vmm.minx << 1) + c;
+        vmm.maxx = (vmm.maxx << 1) + c;
         c = -((vmm.maxy - vmm.miny) >> 1);
-        vmm.miny = vmm.miny * 2 + c;
-        vmm.maxy = vmm.maxy * 2 + c;
-    }
-    if (mtype & 6) {
+        vmm.miny = (vmm.miny << 1) + c;
+        vmm.maxy = (vmm.maxy << 1) + c;
         c = -((vmm.maxz - vmm.minz) >> 1);
-        vmm.minz = vmm.minz * 2 + c;
-        vmm.maxz = vmm.maxz * 2 + c;
+        vmm.minz = (vmm.minz << 1) + c;
+        vmm.maxz = (vmm.maxz << 1) + c;
     }
     ccBbox_SetBox(&chunk->bbox, &vmm, chunk->vertexScale);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", Decode_Model__8ccStreamFv);
-#endif
 
 void ccStream::Decode_Anime()
 {
