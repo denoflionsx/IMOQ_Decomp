@@ -120,6 +120,45 @@ extern int compulsionGameOver;
 void ccEntryCmnd(ccChar* cmnd);
 void ccItemSkillCompel(ccChar* cp, ccChar* tp, int id, int anm);
 
+// Moves cp 2.22 units along d from tpos. The name is ours.
+inline void DriftPos(float* cp, float* tpos, float d)
+{
+    float op[4];
+    float mat[4][4];
+    float tp[4];
+
+    ZERO_VECTOR(op);
+    op[0] = 2.2222223f;
+    op[2] = 0.0f;
+    sceVu0UnitMatrix(mat);
+    sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+    sceVu0RotMatrixZ(mat, mat, d);
+    sceVu0ApplyMatrix(op, mat, op);
+    ccTransPosW2P(tp, tpos);
+    sceVu0AddVector(cp, tp, op);
+    ccTransPosP2W(cp, cp);
+}
+
+// Launches an eye along the rotation r at speed v, spinning randomly. The name
+// follows boss08.cpp's LaunchSeed.
+inline void LaunchEye(ccBoss08KillerEye* s, float* r, float v)
+{
+    int rnd = rand() >> 3;
+    sceVu0FVECTOR d;
+    sceVu0FMATRIX m;
+
+    ZERO_VECTOR(d);
+    d[0] = 1.0f;
+    sceVu0UnitMatrix(m);
+    sceVu0RotMatrixX(m, m, r[0]);
+    sceVu0RotMatrixY(m, m, -r[1]);
+    sceVu0RotMatrixZ(m, m, r[2]);
+    sceVu0ApplyMatrix(d, m, d);
+    sceVu0ScaleVector(s->moveVector, d, v);
+    s->m_rotSpeed[0] = (rnd >> 4) & 0xF000;
+    s->m_rotSpeed[2] = (rnd >> 8) & 0xF000;
+}
+
 static char* boss08cAnmTbl[23] = { "ANM_ex8lnut1", 0, 0, 0, 0, 0, "ANM_ex8tea1", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 static char* boss08KillerEyeAnmTbl[20] = { "ANM_ex8nut7", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 static int boss08CNormalActTbl[44] = { 2, 90, 17, 7, 18, 45, 2, 150, 1, 2, 300, 18, 47, 7, 2, 150, 2, -3, 14, 2, 150, 1, 2, 150, 18, 45, 2, 150, 18, 46, 7, 2, 150, 2, -3, 16, 2, 150, 17, 7, 2, -3, 15, -1 };
@@ -139,8 +178,18 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", Think__10ccBoss08_cFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", SetPatternMode__10ccBoss08_cFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", ExecPatternIndex__10ccBoss08_cFPii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnMagicCamera__10ccBoss08_cFPfPfPfi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnPauseSlave__10ccBoss08_cFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OffPauseSlave__10ccBoss08_cFv);
+
+void ccBoss08_c::OnPauseSlave()
+{
+    m_pauseSlaveFlag = 1;
+}
+
+
+void ccBoss08_c::OffPauseSlave()
+{
+    m_pauseSlaveFlag = 0;
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", IsValidArea__10ccBoss08_cFPf);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkNeutral__10ccBoss08_cFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkDmg__10ccBoss08_cFv);
@@ -148,8 +197,69 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkDataDrain__10ccBoss0
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkEntryEye__10ccBoss08_cFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkWave__10ccBoss08_cFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkTeraLaser__10ccBoss08_cFv);
+
+#ifdef NON_MATCHING
+// The shared constant 1 and the m_slvAtkMode load swap v1 and a0.
+// Asks a living killer eye of the chosen type to attack, then waits for it.
+void ccBoss08_c::OnThinkSlaveAttack()
+{
+    ccBoss08KillerEye* eye;
+    int bFind;
+    int i;
+    int slaveType;
+    int id;
+
+    bFind = 0;
+    slaveType = m_attackSlave;
+    switch (actProccess) {
+    case 0:
+        OnPauseSlave();
+        if (m_slvAtkMode == 1) {
+            if (checkPartyAnnihilation() || compulsionGameOver) {
+                ExecPattern(2, -1, 0, 0);
+            }
+            else {
+                actProccess++;
+            }
+        }
+        break;
+    case 1:
+        eye = m_killerEyeTbl;
+        if (slaveType == -1) {
+            int types[3] = { 45, 47, 46 };
+
+            id = abs(ccRand() % 3);
+            slaveType = types[id];
+        }
+        for (i = 0; i < 3; i++) {
+            if (!eye->CheckExit() && eye->base->id == slaveType) {
+                eye->Attack();
+                bFind = 1;
+                break;
+            }
+            eye++;
+        }
+        if (bFind) {
+            actProccess++;
+        }
+        else {
+            OffPauseSlave();
+            ChangeNextPattern();
+        }
+        break;
+    case 2:
+        if (m_slvAtkMode == 1) {
+            OffPauseSlave();
+            ChangeNextPattern();
+        }
+        break;
+    }
+}
+#else
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_c", lit1714_5ECA50);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkSlaveAttack__10ccBoss08_cFv);
+#endif
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkWander__10ccBoss08_cFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkLaser__10ccBoss08_cFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", ChangeAction__10ccBoss08_cFssi);
@@ -158,12 +268,163 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", SetupSlave__10ccBoss08_cFv)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", EntryKiller__10ccBoss08_cFi);
 static char* boss08EyeAnmTbl[15] = { "ANM_ex8nut6", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_c", lit1979_5ECAA0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_c", lit1980_5ECAB0);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", CalcTeraLaserPos__10ccBoss08_cFv);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_c", lit2016_5ECAC0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_c", lit2017_5ECAD0);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", SetupRefrectLaserPos__10ccBoss08_cFv);
+
+// Places the sixteen eyes in rings of 3, 5, and 8 around the target.
+void ccBoss08_c::CalcTeraLaserPos()
+{
+    int i;
+    float tpos[4];
+    float tposP[4];
+    float p[4];
+    float offset[4];
+    float mat[4][4];
+    ccBoss08Eye* eye = (ccBoss08Eye*)slaveCtrl[0];
+    float RT[3] = { 1000.0f, 1500.0f, 2000.0f };
+    float HD[4] = { 1000.0f, 750.0f, 500.0f, 250.0f };
+    float rot;
+
+    sceVu0CopyVector(tpos, targetPos);
+    ccTransPosW2P(tposP, tpos);
+    rot = 0.0f;
+    for (i = 0; i < 3; i++) {
+        ZERO_VECTOR(offset);
+        sceVu0UnitMatrix(mat);
+        offset[0] = RT[0];
+        offset[2] = HD[1];
+        sceVu0RotMatrixZ(mat, mat, rot);
+        sceVu0ApplyMatrix(offset, mat, offset);
+        sceVu0AddVector(p, tposP, offset);
+        ccTransPosP2W(p, p);
+        sceVu0CopyVector(eye[i].pos, p);
+        rot += 2.0943952f;
+        if (rot > 3.1415927f) {
+            rot -= 6.2831855f;
+        }
+    }
+    rot = 0.0f;
+    for (i = 3; i < 8; i++) {
+        ZERO_VECTOR(offset);
+        sceVu0UnitMatrix(mat);
+        offset[0] = RT[1];
+        offset[2] = HD[2];
+        sceVu0RotMatrixZ(mat, mat, rot);
+        sceVu0ApplyMatrix(offset, mat, offset);
+        sceVu0AddVector(p, tposP, offset);
+        ccTransPosP2W(p, p);
+        sceVu0CopyVector(eye[i].pos, p);
+        rot += 1.2566371f;
+        if (rot > 3.1415927f) {
+            rot -= 6.2831855f;
+        }
+    }
+    sceVu0CopyVector(p, tpos);
+    rot = 0.0f;
+    for (i = 8; i < 16; i++) {
+        ZERO_VECTOR(offset);
+        sceVu0UnitMatrix(mat);
+        offset[0] = RT[2];
+        offset[2] = HD[3];
+        sceVu0RotMatrixZ(mat, mat, rot);
+        sceVu0ApplyMatrix(offset, mat, offset);
+        sceVu0AddVector(p, tposP, offset);
+        ccTransPosP2W(p, p);
+        sceVu0CopyVector(eye[i].pos, p);
+        rot += 0.7853982f;
+        if (rot > 3.1415927f) {
+            rot -= 6.2831855f;
+        }
+    }
+}
+
+
+// Places the sixteen eyes in rings of 3, 5, and 8 facing away from the target for
+// the reflected laser, keeping their previous positions in actPos.
+void ccBoss08_c::SetupRefrectLaserPos()
+{
+    int i;
+    float tpos[4];
+    float tposP[4];
+    float p[4];
+    float offset[4];
+    float mat[4][4];
+    ccBoss08Eye* eye = (ccBoss08Eye*)slaveCtrl[0];
+    float RT[3] = { 1000.0f, 1500.0f, 2000.0f };
+    float HD[4] = { 1000.0f, 2000.0f, 1000.0f, 250.0f };
+    float rot;
+    float BR;
+
+    for (i = 0; i < 16; i++) {
+        sceVu0CopyVector(eye[i].actPos, eye[i].pos);
+    }
+    sceVu0CopyVector(tpos, targetPos);
+    ccTransPosW2P(tposP, tpos);
+    BR = targetDirc - 3.1415927f;
+    if (BR < -3.1415927f) {
+        BR += 6.2831855f;
+    }
+    rot = BR - 1.5707964f;
+    if (rot < -3.1415927f) {
+        rot += 6.2831855f;
+    }
+    for (i = 0; i < 3; i++) {
+        ZERO_VECTOR(offset);
+        sceVu0UnitMatrix(mat);
+        offset[0] = RT[0];
+        offset[2] = HD[1];
+        sceVu0RotMatrixZ(mat, mat, rot);
+        sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+        sceVu0ApplyMatrix(offset, mat, offset);
+        sceVu0AddVector(p, tposP, offset);
+        ccTransPosP2W(p, p);
+        sceVu0CopyVector(eye[i].pos, p);
+        rot += 1.5707964f;
+        if (rot > 3.1415927f) {
+            rot -= 6.2831855f;
+        }
+    }
+    rot = BR - 1.5707964f;
+    if (rot < -3.1415927f) {
+        rot += 6.2831855f;
+    }
+    for (i = 3; i < 8; i++) {
+        ZERO_VECTOR(offset);
+        sceVu0UnitMatrix(mat);
+        offset[0] = RT[1];
+        offset[2] = HD[2];
+        sceVu0RotMatrixZ(mat, mat, rot);
+        sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+        sceVu0ApplyMatrix(offset, mat, offset);
+        sceVu0AddVector(p, tposP, offset);
+        ccTransPosP2W(p, p);
+        sceVu0CopyVector(eye[i].pos, p);
+        rot += 0.7853982f;
+        if (rot > 3.1415927f) {
+            rot -= 6.2831855f;
+        }
+    }
+    sceVu0CopyVector(p, tpos);
+    rot = BR - 1.5707964f;
+    if (rot < -3.1415927f) {
+        rot += 6.2831855f;
+    }
+    for (i = 8; i < 16; i++) {
+        ZERO_VECTOR(offset);
+        sceVu0UnitMatrix(mat);
+        offset[0] = RT[2];
+        offset[2] = HD[3];
+        sceVu0RotMatrixZ(mat, mat, rot);
+        sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+        sceVu0ApplyMatrix(offset, mat, offset);
+        sceVu0AddVector(p, tposP, offset);
+        ccTransPosP2W(p, p);
+        sceVu0CopyVector(eye[i].pos, p);
+        rot += 0.44879895f;
+        if (rot > 3.1415927f) {
+            rot -= 6.2831855f;
+        }
+    }
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", ResetRefrectLaserPos__10ccBoss08_cFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", CalcLaserTurningPoints__10ccBoss08_cFPP6ccCharPi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", __ct__11ccBoss08EyeFv);
@@ -189,11 +450,166 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", Generate__17ccBoss08KillerE
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", Think__17ccBoss08KillerEyeFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", Attack__17ccBoss08KillerEyeFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", ChangeNextPattern__17ccBoss08KillerEyeFv);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_c", lit2388_5ECB10);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_c", lit2391_5ECB48);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", ExecPatternIndex__17ccBoss08KillerEyeFPii);
+
+int ccBoss08KillerEye::ExecPatternIndex(int* _patTbl, int _index)
+{
+    int index;
+    int pattern;
+    int af;
+    short an;
+
+    index = _index;
+    pattern = _patTbl[index++];
+    // FAKEMATCH: an and af are unread, as in ccBoss::ExecPatternIndex.
+    an = 0;
+    af = 1;
+    moveSpd = 0.0f;
+    ClearVector(moveVector);
+    if (pattern == -1) {
+        pattern = _patTbl[0];
+        index = 1;
+    }
+    patNum = pattern;
+    switch (pattern) {
+    case 14: {
+        int tbl[13] = { 196, 228, 260, 276, 200, 212, 232, 244, 264, 216, 236, 248, 268 };
+        int num = 13;
+
+        ccItemSkillRequest(this, targetChar, tbl[abs(ccRand() % num)], 0);
+        break;
+    }
+    case 16:
+        ccItemSkillRequest(this, master, 0x9A, 0);
+        break;
+    case 15: {
+        int tbl[3] = { 157, 160, 161 };
+        int num = 3;
+
+        ccItemSkillCompel(this, targetChar, tbl[abs(ccRand() % num)], 0);
+        break;
+    }
+    case 17:
+        ChangeAction(4, 3, 4);
+        break;
+    default:
+        index = ccBoss::ExecPatternIndex(_patTbl, _index);
+        break;
+    }
+    return index;
+}
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkNeutral__17ccBoss08KillerEyeFv);
+
+#ifdef NON_MATCHING
+// The fade value and DriftPos's direction swap f20 and f21.
+// Fades in while drifting, launches outward, bounces to rest, then rises and starts
+// its pattern by slaveID.
+void ccBoss08KillerEye::OnThinkGenerate()
+{
+    int count;
+    float t;
+    float d;
+    float odds;
+    float r[4];
+
+    count = actCount++;
+    switch (actProccess) {
+    case 0:
+        ClearVector(moveVector);
+        if (count < 91) {
+            t = transparency;
+            t += 0.011111111f;
+            if (t >= 1.0f) {
+                t = 1.0f;
+            }
+            ClearVector(moveVector);
+            DriftPos(moveVector, moveVector, dirc[2]);
+            setTransparency = transparency = t;
+        }
+        else if (count == 120) {
+            float oddsTbl[3] = { -1.0f, 0.0f, 1.0f };
+
+            odds = oddsTbl[slaveID % 3];
+            d = dirc[2] - 1.5707964f + 0.7853982f * odds;
+            if (d > 3.1415927f) {
+                d -= 6.2831855f;
+            }
+            else if (d < -3.1415927f) {
+                d += 6.2831855f;
+            }
+            ZERO_VECTOR(r);
+            r[2] = d;
+            LaunchEye(this, r, 30.0f);
+            actProccess++;
+            actCount = 0;
+        }
+        break;
+    case 1:
+        if (moveVector[2] < -7.0f && pos[2] <= 50.0f) {
+            pos[2] = 50.0f;
+            m_rotSpeed[0] = 0.8f * m_rotSpeed[0];
+            m_rotSpeed[2] = 0.8f * m_rotSpeed[2];
+            if (abs(m_rotSpeed[0]) < 16) {
+                m_rotSpeed[0] = 0;
+            }
+            if (abs(m_rotSpeed[2]) < 16) {
+                m_rotSpeed[2] = 0;
+            }
+            moveVector[0] *= 0.8f;
+            moveVector[1] *= 0.8f;
+            moveVector[2] *= -0.5f;
+            if (fabs(moveVector[0]) < 4.0) {
+                moveVector[0] = 0.0f;
+            }
+            if (fabs(moveVector[1]) < 4.0) {
+                moveVector[1] = 0.0f;
+            }
+            if (fabs(moveVector[2]) < 16.0) {
+                ClearVector(moveVector);
+                actCount = 0;
+                actProccess++;
+                break;
+            }
+        }
+        moveVector[2] -= 4.0f;
+        dirc[0] = DEG2RAD(RAD2DEG(dirc[0]) + m_rotSpeed[0]);
+        dirc[2] = DEG2RAD(RAD2DEG(dirc[2]) + m_rotSpeed[2]);
+        break;
+    case 2:
+        if (count >= 60) {
+            ccSetDirc(&dirc[2], targetDirc, 256);
+            ccSetDirc(&dirc[0], atan2f(posP[2] - targetPosP[2], ccGetDist(posP, targetPosP)), 256);
+            ccSetDist(&pos[2], 200.0f, 0.05f);
+            if (count >= 90) {
+                int* tbl;
+
+                switch (slaveID % 3) {
+                case 0:
+                    tbl = boss08KillerEyeActTbl;
+                    break;
+                case 1:
+                    tbl = boss08DownnerEyeActTbl;
+                    break;
+                case 2:
+                    tbl = boss08RipsEyeActTbl;
+                    break;
+                }
+                SetPatternTbl(tbl);
+                patIndex = ExecPatternIndex(tbl, 0);
+                OnDraw();
+                OffExit();
+                OnBodyHit();
+                ccEntryCmnd(this);
+                HP = maxHP;
+            }
+        }
+        break;
+    }
+}
+#else
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_c", lit2448_5ECB58);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkGenerate__17ccBoss08KillerEyeFv);
+#endif
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkBodyPress__17ccBoss08KillerEyeFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkDead__17ccBoss08KillerEyeFv);
