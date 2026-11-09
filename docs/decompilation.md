@@ -2094,3 +2094,15 @@ whole unit remains an unlinked draft with no source credit. The orphan
 `tPadDma Structure Invalid` diagnostic remains in assembly; no artificial
 branch or unused object was added to emit it. The following `PsIIlibmc`
 stamp belongs to the memory-card library, not libpad's writable state.
+
+
+`sdk/__divdi3.c` restores libgcc2's signed quotient wrapper from typed
+m2c and the existing shared division context. Both negative operands
+complement the machine-word sign flag; the quotient is negated exactly
+when their signs differ. The original word-by-word negation and null
+remainder destination remain, allowing the compiler to discard unused
+remainder work without replacing the division algorithm.
+
+EE GCC 2.96 reproduces all `0x694` instruction bytes and the private
+256-byte leading-zero table. The entire unit links from C using the
+same shared header configuration as the other division wrappers.
