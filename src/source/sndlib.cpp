@@ -231,7 +231,6 @@ void ccSetOutputMode(int mode)
     }
 }
 
-#ifdef NON_MATCHING
 void ccSndChangeOption()
 {
     int area;
@@ -258,8 +257,8 @@ void ccSndChangeOption()
                     ccPortVolSet(3, ccSnd->sqtbl[2].vol);
                 }
                 break;
-            case 2:
             case 1:
+            case 2:
                 if (ccSnd->stageParam == 2) {
                     if (ccSnd->free[1] != 1) {
                         ccPortVolSet(2, ccSnd->sqtbl[1].vol);
@@ -271,15 +270,18 @@ void ccSndChangeOption()
                 }
                 else {
                     playtype = ccSnd->playtype;
-                    if ((playtype != 2) && (playtype != 1)) {
+                    switch (playtype) {
+                    case 1:
+                    case 2:
                         ccPortVolSet(1, ccSnd->sqtbl[0].vol);
                         ccPortVolSet(2, ccSnd->sqtbl[1].vol);
                         ccPortVolSet(3, ccSnd->sqtbl[2].vol);
-                    }
-                    else {
+                        break;
+                    default:
                         ccPortVolSet(1, ccSnd->sqtbl[0].vol);
                         ccPortVolSet(2, ccSnd->sqtbl[1].vol);
                         ccPortVolSet(3, ccSnd->sqtbl[2].vol);
+                        break;
                     }
                 }
                 break;
@@ -302,9 +304,6 @@ void ccSndChangeOption()
         ccSnd->changeSeVol = 0;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccSndChangeOption__Fv);
-#endif
 
 void ccSqPlay(int sqId)
 {
@@ -359,7 +358,6 @@ void ccSqStop(int sqId)
     }
 }
 
-#ifdef NON_MATCHING
 void ccSqFade(int sqId, unsigned short per, int t, unsigned char sw)
 {
     int midiport;
@@ -367,10 +365,10 @@ void ccSqFade(int sqId, unsigned short per, int t, unsigned char sw)
     int endVol;
     int nowVol;
     if (sqId < ccSnd->sqNum) {
+        hdport = ccSnd->sqtbl[sqId].hdPort;
         midiport = ccSnd->sqtbl[sqId].midiPort;
         ccSnd->fade[midiport].fadeSw = sw;
         ccSnd->fade[midiport].time = t;
-        hdport = ccSnd->sqtbl[sqId].hdPort;
         nowVol = hdSynPortVol[hdport] << 8;
         endVol = (ccSnd->sqtbl[sqId].vol * per) & 0x1FF00;
         ccSnd->fade[midiport].rate = (nowVol - endVol) / t;
@@ -378,9 +376,6 @@ void ccSqFade(int sqId, unsigned short per, int t, unsigned char sw)
         ccSnd->fade[midiport].endVol = endVol >> 8;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccSqFade__FiUsiUc);
-#endif
 
 void ccSeOn(int code)
 {
@@ -405,14 +400,13 @@ void ccSeOnNote(int code, char note)
     }
 }
 
-#ifdef NON_MATCHING
 void ccSeOn3D(int code, float* pos)
 {
-    unsigned short cdeg;
-    int panpot;
-    int velocity;
-    SETBL* se;
     sceMSInHsMsg hsMsg;
+    SETBL* se;
+    int velocity;
+    int panpot;
+    unsigned short cdeg;
 
     se = &seData[code];
     velocity = calcVel(pos, se);
@@ -449,18 +443,14 @@ void ccSeOn3D(int code, float* pos)
     hsMsg.d[6] = 0;
     sceMSIn_PutHsMsg(msinCtxPtr, se->port, &hsMsg);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccSeOn3D__FiPf);
-#endif
 
-#ifdef NON_MATCHING
 void ccSeOn3DNote(int code, float* pos, char note)
 {
-    unsigned short cdeg;
-    int panpot;
-    int velocity;
-    SETBL* se;
     sceMSInHsMsg hsMsg;
+    SETBL* se;
+    int velocity;
+    int panpot;
+    unsigned short cdeg;
 
     se = &seData[code];
     if (note < 0 || note > 127) {
@@ -499,20 +489,16 @@ void ccSeOn3DNote(int code, float* pos, char note)
     hsMsg.d[6] = 0;
     sceMSIn_PutHsMsg(msinCtxPtr, se->port, &hsMsg);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccSeOn3DNote__FiPfc);
-#endif
 
-#ifdef NON_MATCHING
 int ccSeOn3DLoop(int code, float* pos)
 {
-    int i;
-    int id;
-    unsigned short cdeg;
-    int panpot;
-    int velocity;
-    SETBL* se;
     sceMSInHsMsg hsMsg;
+    SETBL* se;
+    int velocity;
+    int panpot;
+    unsigned short cdeg;
+    int id;
+    int i;
 
     se = &seData[code];
     velocity = calcVel(pos, se);
@@ -556,21 +542,18 @@ int ccSeOn3DLoop(int code, float* pos)
     sceMSIn_PutHsMsg(msinCtxPtr, se->port, &hsMsg);
     return id;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccSeOn3DLoop__FiPf);
-#endif
 
 #ifdef NON_MATCHING
 static int calcVel(float* pos, SETBL* se)
 {
-    float decay;
-    float per;
-    int velocity;
-    float z;
-    float y;
-    float x;
-    float dist;
     sceVu0FVECTOR cpos;
+    float dist;
+    float x;
+    float y;
+    float z;
+    int velocity;
+    float per;
+    float decay;
     if ((int)activeCamPtr <= 0) {
         return 127;
     }
@@ -588,7 +571,7 @@ static int calcVel(float* pos, SETBL* se)
     if (velocity <= 0) {
         return -1;
     }
-    if (velocity >= 128) {
+    if (velocity > 127) {
         velocity = 127;
     }
     return velocity;
@@ -597,22 +580,21 @@ static int calcVel(float* pos, SETBL* se)
 INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", calcVel__FPfP5SETBL);
 #endif
 
-#ifdef NON_MATCHING
 static int calcPan(float* pos)
 {
-    int param;
-    int panpot;
-    float pandeg;
-    short degCam2;
-    float degCam;
-    unsigned short cdeg;
-    float z;
-    float y;
-    float x;
-    short deg2;
-    float deg;
-    sceVu0FVECTOR viewPos;
     sceVu0FVECTOR cpos;
+    sceVu0FVECTOR viewPos;
+    float deg;
+    short deg2;
+    float x;
+    float y;
+    float z;
+    unsigned short cdeg;
+    float degCam;
+    short degCam2;
+    float pandeg;
+    int panpot;
+    int param;
     if ((int)activeCamPtr <= 0) {
         return 0x3F0000;
     }
@@ -623,7 +605,9 @@ static int calcPan(float* pos)
         return 0x3F0000;
     }
     deg2 = RAD2DEG(deg);
-    degCam = atan2f(viewPos[1] - cpos[1], viewPos[0] - cpos[0]);
+    x = viewPos[0] - cpos[0];
+    y = viewPos[1] - cpos[1];
+    degCam = atan2f(y, x);
     degCam2 = RAD2DEG(degCam);
     cdeg = deg2 - degCam2;
     pandeg = DEG2RAD(cdeg);
@@ -631,9 +615,6 @@ static int calcPan(float* pos)
     param = (panpot << 16) + cdeg;
     return param;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", calcPan__FPf);
-#endif
 
 void ccSeOffLoop(int code, int id)
 {
@@ -849,29 +830,24 @@ void ccSeSetParamInu(unsigned int param, ccChar* ch)
 INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccSeSetParamInu__FUiP6ccChar);
 #endif
 
-#ifdef NON_MATCHING
 void ccPortVolSet(int port, unsigned short vol)
 {
     int volume;
     int portParam;
+    portParam = port + 0xB0;
     switch (port) {
     case 0:
-        vol = ccSnd->seVol;
+        volume = (256 * SeVolOf(ccSnd)) >> 8;
         break;
-    case 3:
-    case 2:
     case 1:
-        vol = (vol * ccSnd->bgmVol) >> 8;
+    case 2:
+    case 3:
+        volume = (vol * BgmVolOf(ccSnd)) >> 8;
         break;
     }
-    hdSynPortVol[port] = vol;
-    volume = vol;
-    portParam = port + 0xB0;
+    hdSynPortVol[port] = volume;
     ccSndCmd(portParam, volume);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccPortVolSet__FiUs);
-#endif
 
 void ccAllSoundOff()
 {
@@ -1089,13 +1065,12 @@ void waterTest()
 INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", waterTest__Fv);
 #endif
 
-#ifdef NON_MATCHING
 void tobjSeLoopStart(float*)
 {
-    int id;
-    int i;
-    SETBL* se;
     sceMSInHsMsg hsMsg;
+    SETBL* se;
+    int i;
+    int id;
     if (!ccSnd->tobjFlag) {
         se = &seData[44];
         for (i = 0; i < 8; i++) {
@@ -1126,32 +1101,29 @@ void tobjSeLoopStart(float*)
         hsMsg.d[6] = 0;
         sceMSIn_PutHsMsg(msinCtxPtr, se->port, &hsMsg);
         looptest = id;
-        if (id >= 0) {
+        if (id > -1) {
             ccSnd->tobjFlag = 1;
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", tobjSeLoopStart__FPf);
-#endif
 
 #ifdef NON_MATCHING
 void tobjSeLoop(float* pos, float alpha)
 {
-    unsigned short cdeg;
-    int panpot;
-    SETBL* se;
-    float decay;
-    float per;
-    int velocity;
-    float z;
-    float y;
-    float x;
-    float dist;
-    sceVu0FVECTOR cpos;
     sceMSInHsMsg hsMsg;
+    sceVu0FVECTOR cpos;
+    float dist;
+    float x;
+    float y;
+    float z;
+    int velocity;
+    float per;
+    float decay;
+    SETBL* se;
+    int panpot;
+    unsigned short cdeg;
     if (ccSnd->tobjFlag) {
-        if (looptest >= 0) {
+        if (looptest > -1) {
             ccSnd->tobjFlag = 1;
         }
         se = &seData[44];
@@ -1169,7 +1141,7 @@ void tobjSeLoop(float* pos, float alpha)
         if (velocity <= 0) {
             velocity = 0;
         }
-        if (velocity >= 128) {
+        if (velocity > 127) {
             velocity = 127;
         }
         velocity = velocity * alpha;
@@ -1862,42 +1834,39 @@ void ccMesVoicePlay()
     }
 }
 
-#ifdef NON_MATCHING
 void evVoicePlay()
 {
     int i;
-    if (ccSnd->evVoiceFlag) {
-        for (i = 0; i < 2; i++) {
-            switch (ccSnd->voiceCmdBuf[i]) {
-            case -1:
-                break;
-            case 0x80E0:
-                vBank.ofs = vdRequest->ofs;
-                vBank.siz = vdRequest->siz;
-                vBank.mode = 0;
-                vBank.vol = 0x6FFF6FFF;
-                if (saveData->voice == 0) {
-                    strcpy(vBank.fName, evVoiceFile[voiceFile]);
-                }
-                else {
-                    strcpy(vBank.fName, evVoiceFileE[voiceFile]);
-                }
-                sewordCmd(0x80E0, (int)&vBank);
-                ccSnd->evVoiceFlag = 0;
-                ccSnd->voiceCmdBuf[i] = -1;
-                break;
-            case 0x120:
-                sewordCmd(0x120, 0);
-                ccSnd->evVoiceFlag = 0;
-                ccSnd->voiceCmdBuf[i] = -1;
-                break;
+    if (!ccSnd->evVoiceFlag) {
+        return;
+    }
+    for (i = 0; i < 2; i++) {
+        switch (ccSnd->voiceCmdBuf[i]) {
+        case 0x80E0:
+            vBank.ofs = vdRequest->ofs;
+            vBank.siz = vdRequest->siz;
+            vBank.mode = 0;
+            vBank.vol = 0x6FFF6FFF;
+            if (saveData->voice == 0) {
+                strcpy(vBank.fName, evVoiceFile[voiceFile]);
             }
+            else {
+                strcpy(vBank.fName, evVoiceFileE[voiceFile]);
+            }
+            sewordCmd(0x80E0, (int)&vBank);
+            ccSnd->evVoiceFlag = 0;
+            ccSnd->voiceCmdBuf[i] = -1;
+            break;
+        case 0x120:
+            sewordCmd(0x120, 0);
+            ccSnd->evVoiceFlag = 0;
+            ccSnd->voiceCmdBuf[i] = -1;
+            break;
+        case -1:
+            break;
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", evVoicePlay__Fv);
-#endif
 
 void ccEvVoiceStop()
 {
@@ -1911,7 +1880,6 @@ void ccEvVoiceStop()
     }
 }
 
-#ifdef NON_MATCHING
 void ccVoiceRequest(int id, int mesNum)
 {
     switch (id) {
@@ -2157,9 +2125,6 @@ void ccVoiceRequest(int id, int mesNum)
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccVoiceRequest__Fii);
-#endif
 
 int ccCheckVoiceGrp(int grp)
 {
@@ -2201,7 +2166,6 @@ int ccCheckVoiceGrp(int grp)
     }
 }
 
-#ifdef NON_MATCHING
 void ccVoicePgFood(int id)
 {
     if (game->inBattle == 0) {
@@ -2214,12 +2178,10 @@ void ccVoicePgFood(int id)
         if (vdRequest && vdRequest->ofs != -1) {
             voiceFile = 18;
             ccMesVoicePlay();
+            return;
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccVoicePgFood__Fi);
-#endif
 
 #ifdef NON_MATCHING
 void ccPgBgmInit()
@@ -2256,7 +2218,6 @@ void ccPgBgmEnd(int f)
 INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccPgBgmEnd__Fi);
 #endif
 
-#ifdef NON_MATCHING
 void ccSndGameOver()
 {
     ccSnd->gameInterrupt();
@@ -2264,11 +2225,7 @@ void ccSndGameOver()
     ccSqFade(1, 0, 20, 3);
     ccSqFade(2, 0, 20, 3);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccSndGameOver__Fv);
-#endif
 
-#ifdef NON_MATCHING
 void ccSndGateHack(int f)
 {
     switch (f) {
@@ -2285,9 +2242,6 @@ void ccSndGateHack(int f)
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccSndGateHack__Fi);
-#endif
 
 #ifdef NON_MATCHING
 void ccSndGateHackCtrl()

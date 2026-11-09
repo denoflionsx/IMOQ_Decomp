@@ -2683,3 +2683,18 @@ level-2 and higher-level completion paths. The draft follows the native branch
 destinations directly. Vector clears also distinguish stores of VU `vf0`
 (`0,0,0,1`) from a zero quadword; treating either as one scalar store loses the
 remaining components.
+
+### Particle controller data
+
+`particleCcsAnmTbl` is a read-only `P_CCS[245]` table with 215 unique string
+literals. C++ owns the table and its strings; remaining assembly references
+bind to those literals. All 490 table pointers retain relocations.
+
+`ccParticleCtrl::DelGenerator` stays out of line because retail `Main` calls
+it. The initializer retains separate CCS and chunk lookups and the original
+particle-pool limits.
+
+The impact effects use the full retail `ccEffect` layout, including its bitfields
+and `FreeTemp` union. Vector clearing uses `sq $zero`; an ordinary 128-bit C++
+store causes MWCC to retain extra addresses across calls. The inferred `PosOf`
+accessor preserves argument evaluation before the synchronization setter.
