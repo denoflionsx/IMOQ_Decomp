@@ -156,6 +156,12 @@ public:
 
 extern ccBossEffManager* _g_bossEffManager;
 
+// Full-screen lightning flash. The name is ours.
+static inline void ThunderFlash(int t, int c)
+{
+    scFadeDef->EntryFlash(t, c, 0.0f, 0.0f, 512.0f, 384.0f);
+}
+
 class ThunderData {
 public:
     /* 0x00 */ float DefaultAngle;
@@ -260,6 +266,8 @@ public:
     void DeadKyviaVoice();
     void DeadKyviaCam();
     void Move();
+    void DeadCheck();
+    int CheckCorePoint();
     void Main();
     void Think();
     void SwitchActionPattern();
@@ -282,12 +290,6 @@ public:
 typedef char check_size_ccBossKyvia04[sizeof(ccBossKyvia04) == 0x29890 ? 1 : -1];
 
 
-
-// Full-screen lightning flash. The name is ours.
-static inline void ThunderFlash(int t, int c)
-{
-    scFadeDef->EntryFlash(t, c, 0.0f, 0.0f, 512.0f, 384.0f);
-}
 
 
 
@@ -438,7 +440,28 @@ void ccBossKyvia04::DeadKyviaCam()
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", DeadKyviaRipus__13ccBossKyvia04Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", Move__13ccBossKyvia04Fv);
+void ccBossKyvia04::Move()
+{
+    float spd;
+
+    ccTransPosW2P(posP, pos);
+    spd = moveSpd;
+    if (spd != 0.0f) {
+        posP[0] += spd * sinf(moveDirc);
+        posP[1] -= spd * cosf(moveDirc);
+    }
+    sceVu0AddVector(posP, posP, moveVector);
+    ccTransPosP2W(pos, posP);
+    bodyHit.SetHitSW(bodyHitSW);
+    if (bodyHitSW) {
+        sceVu0CopyVector(bodyHit.pos, pos);
+        if (bodyHit.CollisionDetection()) {
+            sceVu0AddVector(pos, pos, bodyHit.offset);
+            sceVu0AddVector(posP, posP, bodyHit.offset);
+            sceVu0CopyVector(bodyHit.pos, pos);
+        }
+    }
+}
 void ccBossKyvia04::Main()
 {
     int i;
@@ -506,7 +529,14 @@ void ccBossKyvia04::Main()
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", Think__13ccBossKyvia04Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", InitWallGpStart__13ccBossKyvia04Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", DeadCheck__13ccBossKyvia04Fv);
+void ccBossKyvia04::DeadCheck()
+{
+    if (FightFlg && LiveFlg && SlaveCore->HP == 0 && !checkPartyAnnihilation() && !compulsionGameOver) {
+        ccClearSpcCondition();
+        ChangeAction(14, 2, 4);
+        LiveFlg = 0;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", KyviaSwitchActionPattern__13ccBossKyvia04Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", SwitchActionPattern__13ccBossKyvia04Fv);
 void ccBossKyvia04::SwitchDeadCheck()
@@ -533,7 +563,14 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", CheckDiscMove__13ccBossKyvia
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", KyviaScene__13ccBossKyvia04Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", CheckDmgSmokeEff__13ccBossKyvia04Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", KyviaRndTarget__13ccBossKyvia04Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", CheckCorePoint__13ccBossKyvia04Fv);
+// Returns 1 once the disc is within 250 of the next core's appearance point.
+int ccBossKyvia04::CheckCorePoint()
+{
+    if (DiscLV >= CoreLvCount && 250.0f > ccGetDist(DiscPos, CoreAppearPos[CoreLvCount])) {
+        return 1;
+    }
+    return 0;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", SwitchGateON__13ccBossKyvia04Fi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", SwitchGateOFF__13ccBossKyvia04Fi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", TogetherCharPos__13ccBossKyvia04FPfi);
@@ -609,7 +646,30 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", BIGMegidFlame__13ccBossKyvia
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", HellE_Atk__13ccBossKyvia04Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", Skill_Atk__13ccBossKyvia04Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", ThunderDmg__13ccBossKyvia04Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", ThunderSound__13ccBossKyvia04Fv);
+// Lightning flashes and thunder; returns 1 when the sequence ends.
+unsigned char ccBossKyvia04::ThunderSound()
+{
+    actCount++;
+    if (actCount == 10) {
+        ThunderFlash(10, 0x50FFFFFF);
+        ccSeOn3D(0x29, DiscPos);
+    }
+    if (actCount == 25) {
+        ThunderFlash(2, 0x60FFFFFF);
+    }
+    if (actCount == 30) {
+        ThunderFlash(10, 0x30FFFFFF);
+    }
+    if (actCount == 50) {
+        ThunderFlash(6, 0x50FFFFFF);
+    }
+    if (actCount == 80) {
+        ThunderFlash(5, 0x60FFFFFF);
+        actCount = 0;
+        return 1;
+    }
+    return 0;
+}
 void ccBossKyvia04::Slave()
 {
     int sn;
@@ -626,4 +686,31 @@ void ccBossKyvia04::Slave()
         }
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", EntrySlave__13ccBossKyvia04Fii);
+// Starts the first idle core of group sn at the next appearance point; returns its slave ID or -1.
+int ccBossKyvia04::EntrySlave(int sn, int on)
+{
+    int ret;
+    kyviaCore* slv;
+    int i;
+
+    ret = -1;
+    slv = (kyviaCore*)slaveCtrl[sn];
+    for (i = 0; i < slaveNum[sn]; i++) {
+        if (slv->CheckExit()) {
+            slv->OffExit();
+            slv->Order(on);
+            if (FightFlg) {
+                slv->KyviaExModeOn();
+                slv->SetEnterPos(CoreAppearPos[CoreLvCount]);
+            }
+            else {
+                slv->SetEnterPos(CoreAppearPos[CoreLvCount]);
+            }
+            CoreLvCount++;
+            ret = slv->CheckSlaveID();
+            break;
+        }
+        slv++;
+    }
+    return ret;
+}
