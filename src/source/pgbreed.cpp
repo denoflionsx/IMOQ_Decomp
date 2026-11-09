@@ -17,6 +17,8 @@
 #include "system/libccs2.h"
 #include "system/syshelper.h"
 
+#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
+
 class GROWTH_PARAM {
 public:
     /* 0x00 */ signed short level;
@@ -344,7 +346,7 @@ void ccPGuso::pgDead()
     sceVu0CopyVector(p, pos);
     p[2] += 40.0f;
     p[3] = 1.0f;
-    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(s));
+    ZERO_VECTOR(s);
     s[1] = 0.1f * (0.075f * (-1.0f * speed) * (10 - rand() % 5));
     sceVu0ApplyMatrix(s, m, s);
     effSmoke(p, s, 10.0f, 30, 1, 0x200, 0x20);
@@ -437,9 +439,123 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2372_5EE7F0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2374_5EE800);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", dogActionAdult__FP6ccChar);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", inuCheckNote__FP9ccAnmNote_50FEC0);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", burpEff__7ccPGusoFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", evoEff__7ccPGusoFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", effect__7ccPGusoFv);
+void ccPGuso::burpEff()
+{
+    float p[4];
+    float s[4];
+    float offset[4];
+    float m[4][4];
+    float burpSize;
+
+    sceVu0UnitMatrix(m);
+    sceVu0RotMatrixZ(m, m, dirc[2]);
+    ZERO_VECTOR(offset);
+    switch (grow.level) {
+    case 0:
+        offset[1] = -50.0f;
+        offset[2] = 45.0f;
+        burpSize = 1.0f;
+        break;
+    case 1:
+        offset[1] = -80.0f;
+        offset[2] = 55.0f;
+        burpSize = 1.2f;
+        break;
+    case 2:
+        offset[1] = -80.0f;
+        offset[2] = 65.0f;
+        burpSize = 2.0f;
+        break;
+    case 3:
+        offset[1] = -100.0f;
+        offset[2] = 85.0f;
+        burpSize = 2.5f;
+        break;
+    }
+    sceVu0CopyVector(p, pos);
+    sceVu0ApplyMatrix(offset, m, offset);
+    p[0] += offset[0];
+    p[1] += offset[1];
+    p[2] += offset[2];
+    p[3] = 1.0f;
+    ZERO_VECTOR(s);
+    s[1] = -2.0f;
+    s[2] = 0.5f;
+    sceVu0ApplyMatrix(s, m, s);
+    effSmoke(p, s, burpSize, 5, 0x72, 0x200, 0x20);
+}
+void ccPGuso::evoEff()
+{
+    float p[4];
+    float s[4];
+    float offset[4];
+    float m[4][4];
+
+    sceVu0UnitMatrix(m);
+    sceVu0RotMatrixZ(m, m, dirc[2]);
+    ZERO_VECTOR(offset);
+    switch (grow.level) {
+    case 0:
+        offset[1] = -100.0f;
+        offset[2] = 25.0f;
+        break;
+    case 1:
+        offset[1] = -100.0f;
+        offset[2] = 50.0f;
+        break;
+    case 2:
+        offset[1] = -120.0f;
+        offset[2] = 70.0f;
+        break;
+    case 3:
+        offset[1] = -170.0f;
+        offset[2] = 70.0f;
+        break;
+    }
+    offset[0] = ccRandF(63.0f, 31.0f) - 32.0f;
+    sceVu0CopyVector(p, pos);
+    sceVu0ApplyMatrix(offset, m, offset);
+    p[0] += offset[0];
+    p[1] += offset[1];
+    p[2] += offset[2];
+    p[3] = 1.0f;
+    ZERO_VECTOR(s);
+    s[1] = 0.5f;
+    s[2] = 3.0f;
+    sceVu0ApplyMatrix(s, m, s);
+    effSmoke(p, s, 4.0f, 10, 0x6D, 0x200, 0x20);
+}
+// Kicks up dust behind the running adult.
+void ccPGuso::effect()
+{
+    float p[4];
+    float s[4];
+    float offset[4];
+    float m[4][4];
+    ccObj* op;
+
+    if (transparency > 0.05f && grow.level >= 4 && evonum == 6) {
+        speed = 10.0f;
+        sceVu0UnitMatrix(m);
+        sceVu0RotMatrixZ(m, m, dirc[2]);
+        ZERO_VECTOR(offset);
+        offset[0] = 0.0f;
+        offset[1] = 200.0f;
+        offset[2] = 50.0f;
+        sceVu0ApplyMatrix(offset, m, offset);
+        op = (ccObj*)clump->GetObjAdrsF("OBJ_t0 fl leg2", 0, 0);
+        sceVu0CopyVector(p, pos);
+        p[0] += offset[0];
+        p[1] += offset[1];
+        p[2] += offset[2];
+        p[3] = 1.0f;
+        ZERO_VECTOR(s);
+        s[1] = 0.1f * (0.075f * (-1.0f * speed) * (10 - rand() % 5));
+        sceVu0ApplyMatrix(s, m, s);
+        effSmoke(p, s, 3.0f, 10, 1, 0x200, 0x20);
+        ccSeOn3D(0x35, pos);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", moveCam__7ccPGusoFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", ccPgAdultCheck__Fii);
 void ccPGuso::testDisp()
