@@ -1,3 +1,5 @@
+#define CCSAVEDATA_ITEM_NUM
+
 #include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"
@@ -25,6 +27,8 @@
 
 void ccVoiceRequest(int grp, int num); // source/sndlib.cpp
 void effEvolvePG(ccChar* p);          // source/effect.cpp
+void effGrowPG(ccChar* p);            // source/effect.cpp
+int ccCheckVoiceGrp(int id);          // source/sndlib.cpp
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
@@ -126,6 +130,7 @@ static void ccDestPGuso(ccEntryObj* obj);
 static void dogAction(ccChar* p);
 static void dogAction2(ccChar* p);
 static void inuCheckNote(ccAnmNote* note);
+static void dogActionAdult(ccChar* p);
 
 typedef void (*ccNoteFunc)(ccAnmNote*);
 
@@ -1467,8 +1472,254 @@ void ccPGuso::evoActPon2()
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", evoActPon2__7ccPGusoFv);
 #endif
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1899_5EE6B0);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", evoActAdult__7ccPGusoFv);
+// Plays the adult's reveal, then it either stays or runs off and vanishes.
+void ccPGuso::evoActAdult()
+{
+    ccAnm* anmNow;
+    int pgItemMsg[9] = { 14, 11, 13, 11, 12, 13, 11, 11, 16 };
+    float deg;
+    unsigned short deg0;
+    unsigned short deg1;
+    unsigned short deg2;
+
+    switch (evonum) {
+    case 0:
+        if (grow.level < 2) {
+            changeAnmPG(0, 0);
+            evonum++;
+        }
+        else {
+            changeAnmPG(0, 2);
+            evonum++;
+        }
+        evocnt = 0;
+        break;
+    case 1:
+        if (evocnt == 30) {
+            growthNum = 2;
+        }
+        if (evocnt > 120) {
+            if (grow.level < 2) {
+                changeAnmPG(4, 0);
+                evonum++;
+            }
+            else {
+                changeAnmPG(4, 2);
+                evonum++;
+            }
+            switch (localID) {
+            case 0:
+                ccVoiceRequest(ccCheckVoiceGrp(0x91), 0x17);
+                break;
+            case 1:
+                ccVoiceRequest(ccCheckVoiceGrp(0x92), 0x14);
+                break;
+            case 2:
+                ccVoiceRequest(ccCheckVoiceGrp(0x93), 0x17);
+                break;
+            case 3:
+                ccVoiceRequest(ccCheckVoiceGrp(0x94), 0x15);
+                break;
+            case 4:
+                ccVoiceRequest(ccCheckVoiceGrp(0x95), 0x19);
+                break;
+            case 5:
+                ccVoiceRequest(ccCheckVoiceGrp(0x96), 0x17);
+                break;
+            case 6:
+                ccVoiceRequest(ccCheckVoiceGrp(0x97), 0x15);
+                break;
+            case 7:
+                ccVoiceRequest(ccCheckVoiceGrp(0x98), 0x15);
+                break;
+            case 8:
+                ccVoiceRequest(ccCheckVoiceGrp(0x99), 0x1A);
+                break;
+            }
+        }
+        if (evocnt == 20) {
+            effGrowPG(this);
+        }
+        evocnt++;
+        break;
+    case 2:
+        if (grow.level < 2) {
+            anmNow = anm;
+        }
+        else {
+            anmNow = anmB;
+        }
+        if (anmNow->frameNow >= 60) {
+            grow.level = dmylevel = 4;
+            changeAnmPG(0, dmylevel);
+            scale[0] = pgScale = 1.0f;
+            scale[1] = pgScale;
+            scale[2] = pgScale;
+            evonum++;
+            if (exist) {
+                msgNum = 5;
+            }
+            else if (saveData->GetItemNum(0, 15, 0x31) > 0) {
+                msgNum = pgItemMsg[localID];
+            }
+            else {
+                msgNum = 1;
+            }
+            ccEvVoiceStop();
+            growthNum = 3;
+            evocnt = 0;
+            *gSaveParam = grow;
+        }
+        else {
+            if (anmNow->frameNow < 30) {
+                scale[1] += 0.01f;
+                scale[2] += 0.04f;
+            }
+            else {
+                scale[1] += 0.01f;
+                scale[2] -= 0.02f;
+            }
+            if (anmNow->frameNow == 50) {
+                effEvolvePG(this);
+            }
+        }
+        break;
+    case 3:
+        if (evocnt++ > 15) {
+            evonum++;
+        }
+        break;
+    case 4:
+        if (growthNum == 4) {
+            msgNum = 0;
+            if (exist) {
+                evonum++;
+                switch (game->town) {
+                case 0:
+                case 1:
+                case 2:
+                case 4:
+                    nextPos[0] = -1036.42f;
+                    nextPos[1] = -8516.26f;
+                    nextPos[2] = 1198.51f;
+                    break;
+                case 3:
+                    nextPos[0] = 3389.29f;
+                    nextPos[1] = -8353.67f;
+                    nextPos[2] = 1198.51f;
+                    break;
+                }
+                evocnt = 0;
+                changeAnmPG(3, grow.level);
+            }
+            else {
+                actNum = 3;
+                affectFunc = dogActionAdult;
+            }
+        }
+        break;
+    case 5:
+        deg = ccGetDirc(pos, nextPos);
+        deg0 = RAD2DEG(dirc[2]);
+        deg1 = RAD2DEG(deg);
+        deg0 += (unsigned short)ccGetDircChg(deg0, deg1, 0x100);
+        dirc[2] = DEG2RAD(deg0);
+        evocnt++;
+        if (evocnt == 60) {
+            changeAnmPG(1, grow.level);
+            switch (localID) {
+            case 0:
+                ccVoiceRequest(ccCheckVoiceGrp(0x91), 0x14);
+                break;
+            case 1:
+                ccVoiceRequest(ccCheckVoiceGrp(0x92), 0x11);
+                break;
+            case 2:
+                ccVoiceRequest(ccCheckVoiceGrp(0x93), 0x13);
+                break;
+            case 3:
+                ccVoiceRequest(ccCheckVoiceGrp(0x94), 0x11);
+                break;
+            case 4:
+                ccVoiceRequest(ccCheckVoiceGrp(0x95), 0x12);
+                break;
+            case 5:
+                ccVoiceRequest(ccCheckVoiceGrp(0x96), 0x13);
+                break;
+            case 6:
+                ccVoiceRequest(ccCheckVoiceGrp(0x97), 0x11);
+                break;
+            case 7:
+                ccVoiceRequest(ccCheckVoiceGrp(0x98), 0x11);
+                break;
+            case 8:
+                ccVoiceRequest(ccCheckVoiceGrp(0x99), 0x16);
+                break;
+            }
+        }
+        if (evocnt > 150) {
+            evonum++;
+            changeAnmPG(2, grow.level);
+            evocnt = 0;
+            spdeg = 0;
+        }
+        break;
+    case 6:
+        runAway();
+        ccSetDist(&camView[0], pos[0], 0.1f);
+        ccSetDist(&camView[1], pos[1], 0.1f);
+        ccSetDist(&camView[2], pos[2], 0.1f);
+        cameraSetView(camView, camID);
+        if (evocnt > 80) {
+            scale[1] -= 0.1f;
+            if (scale[1] < 0.0f) {
+                scale[1] = 0.0f;
+                if (evocnt % 4 == 0) {
+                    pgDead();
+                }
+            }
+        }
+        if (evocnt == 50) {
+            switch (localID) {
+            case 0:
+                ccVoiceRequest(ccCheckVoiceGrp(0x91), 0x1A);
+                break;
+            case 1:
+                ccVoiceRequest(ccCheckVoiceGrp(0x92), 0x17);
+                break;
+            case 2:
+                ccVoiceRequest(ccCheckVoiceGrp(0x93), 0x19);
+                break;
+            case 3:
+                ccVoiceRequest(ccCheckVoiceGrp(0x94), 0x17);
+                break;
+            case 4:
+                ccVoiceRequest(ccCheckVoiceGrp(0x95), 0x1B);
+                break;
+            case 5:
+                ccVoiceRequest(ccCheckVoiceGrp(0x96), 0x19);
+                break;
+            case 6:
+                ccVoiceRequest(ccCheckVoiceGrp(0x97), 0x17);
+                break;
+            case 7:
+                ccVoiceRequest(ccCheckVoiceGrp(0x98), 0x17);
+                break;
+            case 8:
+                ccVoiceRequest(ccCheckVoiceGrp(0x99), 0x1C);
+                break;
+            }
+        }
+        if (evocnt++ > 120) {
+            evonum++;
+            growthNum = 5;
+            evocnt = 0;
+        }
+        break;
+    case 10:
+        break;
+    }
+}
 // Flees toward nextPos, bouncing on a half sine wave.
 void ccPGuso::runAway()
 {

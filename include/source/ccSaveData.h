@@ -136,6 +136,9 @@ public:
     void ConvGame();
 
     void CheckWriteBbs(int& th, int& msg);
+#ifdef CCSAVEDATA_ITEM_NUM
+    int GetItemNum(int pid, int ca, int iid);
+#endif
 #ifdef CCSAVEDATA_MAIL
     int CheckMail(int num);
     int GetMailStatus(int number) const
