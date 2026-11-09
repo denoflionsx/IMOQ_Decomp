@@ -1002,3 +1002,14 @@ GCC retains the retail relocatable memory loads rather than folding the values
 into `li.d` pseudos; the usual decimal spellings also parse one bit below retail
 in this compiler. The early underflow expression evaluates `x` before its
 constant. Compiler-only code and the owned read-only data match without fallbacks.
+
+
+`sdk/setD4_CHCR.c` restores IPU initialization and its private channel-control
+writer with EE GCC 2.9. Typed m2c recovers the command/poll sequence and FIFO
+uploads. The aligned quadword tables retain their bytes and mutable-data
+ownership; volatile table reads preserve the retail reload before every FIFO
+submission, including four reads of the flat non-intra matrix. A word/quadword
+union initializes those tables without unsupported 128-bit constant arithmetic.
+The adjacent kernel-library marker remains separately extracted assembly data.
+An explicit YAML pad preserves the zero-filled `0x30` bytes before the syscall
+block. Both compiler-only functions match without fallbacks.
