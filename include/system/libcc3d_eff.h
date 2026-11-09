@@ -17,6 +17,11 @@ public:
     /* 0x0 */ ccTexChunk* texChunk;
     /* 0x4 */ ccClutChunk* clutChunk;
     /* 0x8 */ unsigned int dupFlag;
+
+#ifdef LIBCC3D_IMPL
+    // Binds a texture and its CLUT, skipping unresolved chunk links. The name is ours.
+    void Set(ccTexChunk* t);
+#endif
 }; /* size 0xc */
 typedef char check_size_ccTex[sizeof(ccTex) == 0xc ? 1 : -1];
 
@@ -37,6 +42,11 @@ public:
     /* 0x10 */ float transparency;
     /* 0x14 */ unsigned short u;
     /* 0x16 */ unsigned short v;
+
+#ifdef LIBCC3D_IMPL
+    // Provisional header boundary: extra declarations change MWCC literal ordering.
+    void Init(ccMaterialChunk* chunk);
+#endif
 }; /* size 0x18 */
 typedef char check_size_ccMaterial[sizeof(ccMaterial) == 0x18 ? 1 : -1];
 

@@ -255,6 +255,11 @@ public:
 
     void GetDirc(float* d);
 #ifdef LIBCC3D_IMPL
+    ccDistantLight(ccLightChunk* c)
+        : ccLight(c, -1)
+    {
+        Init(c);
+    }
     void Init(ccLightChunk* c);
     int CheckRange(ccLightSetInfo* info, float* pos);
 
@@ -284,6 +289,13 @@ public:
     {
         Init(chunk);
     }
+#ifdef LIBCC3D_IMPL
+    ccOmniLight(ccLightChunk* c)
+        : ccLight(c, 0)
+    {
+        Init(c);
+    }
+#endif
     void Init(ccLightChunk* c);
     int CheckRange(ccLightSetInfo* info, float* pos);
     void SetFar(float e, float e2);
@@ -300,6 +312,12 @@ public:
 
 class ccDirectLight : public ccLight {
 public:
+    ccDirectLight(ccLightChunk* c)
+        : ccLight(c, 0)
+    {
+        Init(c);
+    }
+
     /* 0xB0 */ sceVu0FMATRIX matrix;
     /* 0xF0 */ sceVu0FMATRIX invertMatrix;
     /* 0x130 */ sceVu0FVECTOR color;
@@ -316,6 +334,12 @@ public:
 
 class ccSpotLight : public ccLight {
 public:
+    ccSpotLight(ccLightChunk* c)
+        : ccLight(c, 0)
+    {
+        Init(c);
+    }
+
     /* 0xB0 */ sceVu0FMATRIX matrix;
     /* 0xF0 */ sceVu0FMATRIX invertMatrix;
     /* 0x130 */ sceVu0FVECTOR color;
@@ -401,6 +425,16 @@ public:
     /* 0x2C */ ccBoneData** bone2Id;
     /* 0x30 */ void* csBoneData;
     /* 0x34 */ unsigned int csBoneSize;
+#ifdef LIBCC3D_IMPL
+    // Provisional header boundary: extra declarations change MWCC literal ordering.
+    ccMmat()
+    {
+    }
+    ~ccMmat();
+    void Init(class ccMmatChunk* chunk);
+    void Copy(const ccMmat& orig);
+    void Duplicate(unsigned int dup, unsigned short type);
+#endif
 } __attribute__((aligned(16))); /* size 0x40 */ // DWARF rounds the 0x38-byte members to a 0x40-byte size.
 typedef char check_size_ccMmat[sizeof(ccMmat) == 0x40 ? 1 : -1];
 
