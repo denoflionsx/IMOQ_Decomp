@@ -620,7 +620,84 @@ void ccCoord::SetMatrix_PosRotZYX(float* pos, float* rot)
     matCalcSW = 1;
     ccSys->spadAdrs = (unsigned int)s;
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", _SetLWMatrix__7ccCoordFv);
+// Rebuilds stale local-to-world matrices from the root down. VU0 memory holds the parent chain:
+// VI1 pushes frames, VI2 marks the topmost frame whose matCalcSW is set.
+void ccCoord::_SetLWMatrix()
+{
+    asm {
+        .set noreorder
+        viaddi vi1, vi0, 1
+        viaddi vi2, vi0, 1
+    push:
+        lb t0, 0x8D(a0)
+        beqz t0, skip
+        nop
+        viadd vi2, vi0, vi1
+    skip:
+        qmtc2.ni a0, vf1
+        vsqi.xyzw vf1, (vi1++)
+        lw a0, 0x80(a0)
+        bnez a0, push
+        nop
+        vsqi.xyzw vf0, (vi1++)
+        viaddi vi1, vi2, 1
+        vlqi.xyzw vf21, (vi1++)
+        vlqi.xyzw vf20, (vi2++)
+        viaddi vi2, vi2, -1
+        qmfc2.ni t0, vf21
+        beqz t0, root
+        nop
+        lqc2 vf5, 0x0(t0)
+        lqc2 vf6, 0x10(t0)
+        lqc2 vf7, 0x20(t0)
+        beq zero, zero, child
+        lqc2 vf8, 0x30(t0)
+    root:
+        qmfc2.ni a0, vf20
+        lqc2 vf5, 0x40(a0)
+        lqc2 vf6, 0x50(a0)
+        lqc2 vf7, 0x60(a0)
+        beq zero, zero, store
+        lqc2 vf8, 0x70(a0)
+    child:
+        qmfc2.ni a0, vf20
+        lqc2 vf9, 0x40(a0)
+        lqc2 vf10, 0x50(a0)
+        lqc2 vf11, 0x60(a0)
+        lqc2 vf12, 0x70(a0)
+        vmulax.xyzw ACC, vf5, vf9x
+        vmadday.xyzw ACC, vf6, vf9y
+        vmaddaz.xyzw ACC, vf7, vf9z
+        vmaddw.xyzw vf1, vf8, vf9w
+        vmulax.xyzw ACC, vf5, vf10x
+        vmadday.xyzw ACC, vf6, vf10y
+        vmaddaz.xyzw ACC, vf7, vf10z
+        vmaddw.xyzw vf2, vf8, vf10w
+        vmulax.xyzw ACC, vf5, vf11x
+        vmadday.xyzw ACC, vf6, vf11y
+        vmaddaz.xyzw ACC, vf7, vf11z
+        vmaddw.xyzw vf3, vf8, vf11w
+        vmulax.xyzw ACC, vf5, vf12x
+        vmadday.xyzw ACC, vf6, vf12y
+        vmaddaz.xyzw ACC, vf7, vf12z
+        vmaddw.xyzw vf8, vf8, vf12w
+        vmove.xyzw vf5, vf1
+        vmove.xyzw vf6, vf2
+        vmove.xyzw vf7, vf3
+    store:
+        vlqd.x vf20, (--vi2)
+        addu t0, zero, zero
+        sqc2 vf5, 0x0(a0)
+        sqc2 vf6, 0x10(a0)
+        sqc2 vf7, 0x20(a0)
+        sqc2 vf8, 0x30(a0)
+        sb zero, 0x8D(a0)
+        cfc2.ni t0, vi2
+        bnez t0, child
+        nop
+        nop
+    }
+}
 // Resolves a frame's world transparency through its parent chain, refreshing stale links.
 float ccCoord::_GetTransparency()
 {
