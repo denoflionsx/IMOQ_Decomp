@@ -1884,3 +1884,25 @@ section symbols put the next object's private `huge` at `0x00349D70`;
 that constant now belongs to `sdk/floor.c`, ahead of its existing literal.
 The layout follows those translation-unit boundaries and both units link
 from C.
+
+`sdk/__ieee754_rem_pio2.c` is an unlinked double-precision range-reduction
+draft from typed m2c and Sun's
+[fdlibm implementation](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/e_rem_pio2.c),
+with its notice preserved. It retains the direct small-input result,
+signed one-step reductions, cancellation-driven second/third corrections,
+nonfinite-input handling, and three base-`2^24` chunks for the kernel
+reducer. The scaled double is reconstructed through both initialized
+union fields, with its low word assigned before its new exponent word.
+
+EE GCC 2.96 with `-fno-builtin` and the 2.9 assembler reproduces the reduction
+and arithmetic paths apart from literal-pool names, but large-input word
+reconstruction still differs in temporary allocation and scheduling.
+Alternative initialized word-update forms do not resolve the difference.
+The draft remains assembly-linked and earns no source credit.
+
+The two integer tables, ten scalar doubles, and repeated literal pools
+cover 592 bytes ending at `0x00349710`. Their constants retain exact
+hexadecimal encodings. Retail ELF section symbols assign the following
+four-byte `one`, padding, and `Zero` array to the float remainder unit;
+that unused `one` is not added to this draft. Existing assembly data
+remains linked.
