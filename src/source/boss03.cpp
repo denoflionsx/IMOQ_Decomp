@@ -65,6 +65,8 @@ extern ccParticleGeneratorParam g_leafMarkerGen;
 ccSkillParam* ccGetBossSkillParam(int skillID);
 int ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* sp);
 int ccSeOn3DLoop(int code, float* pos);
+class ccDamUprStr;
+ccDamUprStr* ccEntryFlyFontNum(int col, int num, float* pos, float sx, float sy, int dy);
 void ccSeOffLoop(int code, int id);
 extern ccParticleForceFieldParam g_leafMarkerFF[];
 
@@ -89,6 +91,16 @@ inline void SetSyncPos(ccParticleGenerator* gp, float* p)
 inline void SetTexMod(ccParticleGenerator* gp, signed short m)
 {
     gp->pTexMod = m;
+}
+
+inline short MaxHPOf(ccChar* c)
+{
+    return c->maxHP;
+}
+
+inline short Param0Of(ccChar* c)
+{
+    return c->affectParam[0];
 }
 
 inline void CopyPosOf(float* d, ccChar* c)
@@ -610,7 +622,55 @@ void ccBoss03::Slave()
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", ExecPatternIndex__8ccBoss03FPii);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", ChangeAction__8ccBoss03Fssi);
+void ccBoss03::ChangeAction(short n, short forbid, int af)
+{
+    int chg;
+
+    chg = 0;
+    switch (forbid) {
+    case 0:
+        if (!actForbid) {
+            chg = 1;
+        }
+        break;
+    case 1:
+        actForbid = 0;
+        chg = 1;
+        break;
+    case 2:
+        actForbid = forbid;
+        chg = 1;
+        break;
+    case 3:
+        actForbid = forbid;
+        chg = 1;
+        break;
+    }
+    if (chg) {
+        actNum = n;
+        actProccess = 0;
+        actCount = 0;
+        if (af && actNum != 25 && actAnmTbl[actNum]) {
+            anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(actAnmTbl[actNum], 0), 0);
+            if (!CheckEpitaph()) {
+                SetupLeafObjPtr();
+            }
+            if (actNum == 0) {
+                m_bIsNeutralAnm = 1;
+            }
+            else if (actNum == 12) {
+                if (m_bUseAfterImage) {
+                    int max = m_aiMngr.maxAfterImgs;
+
+                    InitAfterImage(anm, max);
+                }
+            }
+            else {
+                m_bIsNeutralAnm = 0;
+            }
+        }
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", SetupLeafObjPtr__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", _GetLeafIndex__8ccBoss03FP16ccSubstSearchTbl);
 void ccBoss03::OnFireEnd()
@@ -1025,8 +1085,83 @@ void ccBoss03Leaf::Main()
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", PreDrawAnm__12ccBoss03LeafFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Affect__12ccBoss03LeafFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Think__12ccBoss03LeafFv);
+void ccBoss03Leaf::Affect()
+{
+    signed short hp;
+    signed short mhp;
+    signed short p0;
+
+    if (!lockPlayer) {
+        mhp = MaxHPOf(this);
+        hp = HP;
+        p0 = Param0Of(this);
+        switch (affectType) {
+        case 1:
+        case 3:
+            ccEntryFlyFontNum(2, p0, pos, 1.4f, 1.5f, -20);
+            if (p0 >= 0) {
+                if (cheatHP) {
+                    hp -= p0 / 10;
+                    if (hp < mhp / 2) {
+                        hp = mhp / 2;
+                    }
+                }
+                else {
+                    hp -= p0;
+                }
+                if (hp <= 0) {
+                    hp = 0;
+                    ClearCondition();
+                    ChangeAction(14, 2, 4);
+                }
+                else if (affectType == 1) {
+                    ChangeAction((unsigned char)((ccSys->count & 1) ? 1 : 2), 0, 4);
+                }
+                HP = hp;
+            }
+            break;
+        default:
+            ccBoss::Affect();
+            break;
+        }
+    }
+}
+void ccBoss03Leaf::Think()
+{
+    switch (actNum) {
+    case 0:
+        if (orderNum) {
+            sceVu0CopyVector(pos, master->pos);
+            sceVu0CopyVector(dirc, master->dirc);
+            OnDraw();
+            m_actCnt = 0;
+            ChangeAction(19, 3, 4);
+        }
+        break;
+    case 7:
+        if (actCount++ > 120) {
+            OnExit();
+            OffDraw();
+            ChangeAction(0, 3, 4);
+        }
+        break;
+    case 14:
+        OnThinkDie();
+        break;
+    case 19:
+        OnThinkDrop();
+        break;
+    case 21:
+        OnThinkFire();
+        break;
+    case 22:
+        OnThinkCountDown();
+        break;
+    case 23:
+        OnThinkDestroy();
+        break;
+    }
+}
 void ccBoss03Leaf::DeadEffect()
 {
     ccParticleGenerator* gp;
