@@ -1778,24 +1778,23 @@ void ccPlayerCheckNote(ccAnmNote* note)
     plw.pw->CheckNote(note);
 }
 
-#ifdef NON_MATCHING
 int ccPlayer::Attack(ccChar* tp, int)
 {
-    float dist;
-    int itemUse = 0;
-    int result = 1;
     int n;
+    int result = 1;
+    int itemUse = 0;
+    float dist;
 
-    if (skillID >= 2) {
+    if (skillID > 1) {
         return 1;
     }
     if (cycle % 180 == 0 && !condition.confusion && !condition.charm && (CheckAction(6) || CheckAction(7)) && (ai->CheckSkillMask() & 3)) {
-        n = ai->SelectAttackSkill(tp);
-        if (n < 0) {
+        result = ai->SelectAttackSkill(tp);
+        if (result < 0) {
             result = 1;
         }
         else {
-            if (n == 2) {
+            if (result == 2) {
                 itemUse = 1;
             }
             result = SelectAttackSkillResult;
@@ -1822,19 +1821,19 @@ int ccPlayer::Attack(ccChar* tp, int)
             }
         }
         else {
+            ccAI* a = ai;
             unsigned char hit;
 
-            if (dist == -1.0f) {
-                hit = ai->distTg <= ai->param->armsRange;
+            if (-1.0f == dist) {
+                hit = a->distTg <= a->param->armsRange;
             }
             else {
-                hit = dist <= ai->param->armsRange;
+                hit = dist <= a->param->armsRange;
             }
-            if (!hit) {
+            if (hit == 0) {
                 return -1;
             }
         }
-        ccSkillRequest(this, targetChar, result);
     }
     else if (itemUse) {
         if (!CheckAction(7)) {
@@ -1847,6 +1846,7 @@ int ccPlayer::Attack(ccChar* tp, int)
             return 0;
         }
         ai->UseItem(result, tp);
+        goto counted;
     }
     else {
         if (!CheckAction(6)) {
@@ -1858,8 +1858,9 @@ int ccPlayer::Attack(ccChar* tp, int)
         if (tp->condition.dead == 1) {
             return 0;
         }
-        ccSkillRequest(this, targetChar, result);
     }
+    ccSkillRequest(this, targetChar, result);
+counted:
     ai->atkTargetCnt++;
     if (itemUse) {
         ccAISysMsgSendP(0x10008, -1, CheckSysMsgID(), CheckSysMsgID(), 0, 0, ccSkillDamageValue(this, targetChar, ccGetItemParam(result)->skillID), targetChar);
@@ -1869,9 +1870,6 @@ int ccPlayer::Attack(ccChar* tp, int)
     }
     return 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/player", Attack__8ccPlayerFP6ccChari);
-#endif
 
 void ccPlayer::DamageActuate(int dmg)
 {
