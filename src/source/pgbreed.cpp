@@ -183,6 +183,11 @@ static inline GROWTH_PARAM* GrowthOf(int townNum)
     return &SaveOf()->growth[townNum];
 }
 
+static inline int TownOf(ccGame* g)
+{
+    return g->town;
+}
+
 inline ccDummyPosChunk* GetMarker(char* name)
 {
     return (ccDummyPosChunk*)worldman->roottown->ccs->GetChunkAdrsF(name, 0);
@@ -328,15 +333,13 @@ void ccAddRequestFileListInu()
         break;
     }
 }
-#ifdef NON_MATCHING
-// The town number and save pointer swap registers, as in ccSetChibiGuso.
 // Registers the NPC data for this town's pigs before entry.
 void ccRegisterInu()
 {
     int i;
     GROWTH_PARAM* gp;
 
-    gp = GrowthOf(game->town);
+    gp = GrowthOf(TownOf(game));
     switch (game->town) {
     case 0:
         break;
@@ -486,9 +489,6 @@ void ccRegisterInu()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", ccRegisterInu__Fv);
-#endif
 ccChar* ccEntryChibiGuso(ccEntry* ent)
 {
     ccPGuso* inu;
@@ -1866,8 +1866,6 @@ static void setDog(int id)
     }
     g_entCtrl->entryObject(&ep);
 }
-#ifdef NON_MATCHING
-// The town number and save pointer swap registers.
 // Spawns this town's young pigs, and the adult unless a raised one has gone missing.
 void ccSetChibiGuso()
 {
@@ -1877,7 +1875,7 @@ void ccSetChibiGuso()
     if (game->area) {
         return;
     }
-    gp = GrowthOf(game->town);
+    gp = GrowthOf(TownOf(game));
     if (game->town <= 0) {
         return;
     }
@@ -1949,9 +1947,6 @@ void ccSetChibiGuso()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", ccSetChibiGuso__Fv);
-#endif
 // Reacts to the chick's commands; action 8 (evolving) ignores them.
 static void dogAction(ccChar* p)
 {
@@ -2374,10 +2369,13 @@ void ccPGuso::effect()
         ccSeOn3D(0x35, pos);
     }
 }
-#ifdef NON_MATCHING
-// In the level 0 block, retail loads the rate before the raised height.
 void ccPGuso::moveCam()
 {
+    // FAKEMATCH: dead statements shift float-node arena garbage for the argument order.
+    (void)0;
+    {
+        int dummy;
+    }
     switch (grow.level) {
     case 0:
         ccSetDist(&camView[0], pos[0], 0.1f);
@@ -2397,9 +2395,6 @@ void ccPGuso::moveCam()
     }
     cameraSetView(camView, camID);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", moveCam__7ccPGusoFv);
-#endif
 // Returns which pig (0-2) the town's raised adult came from, or a negative value.
 int ccPgAdultCheck(int townNum, int pgType)
 {
