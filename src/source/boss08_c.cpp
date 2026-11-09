@@ -1,8 +1,10 @@
+#define CCCHAR_BOSS_PARAM
 #define CCCOORD_ROT_XYZ
 
 #include "include_asm.h"
 #include "libvu0.h"
 #include "stdlib.h"
+#include "string.h"
 #include "source/gamectrl.h"
 #include "source/skill.h"
 #include "math.h"
@@ -401,7 +403,46 @@ int ccBoss08_c::IsValidArea(float* p)
     }
     return 1;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkNeutral__10ccBoss08_cFv);
+void ccBoss08_c::OnThinkNeutral()
+{
+    int i;
+    ccBoss08KillerEye* eye;
+
+    moveSpd = 0.0f;
+    ZERO_VECTOR(moveVector);
+    ccSetDirc(&dirc[2], targetDirc, 0x100);
+    if (m_stopTime > 0) {
+        if (m_stopCounter++ <= m_stopTime) {
+            return;
+        }
+        m_stopTime = 0;
+    }
+    else if (m_stopTime == -1) {
+        return;
+    }
+    else if (m_stopTime == -2) {
+        if (skillID) {
+            return;
+        }
+        m_stopTime = 0;
+    }
+    else if (m_stopTime == -3) {
+        // Waits while any living killer eye is still acting.
+        eye = m_killerEyeTbl;
+        for (i = 0; i < 3; i++) {
+            if (!eye->CheckExit() && eye->CheckActNum()) {
+                return;
+            }
+            eye++;
+        }
+    }
+    targetChar = SelectTarget(0, 999999.0f);
+    if (ccCheckTarget(targetChar)) {
+        CalcTargetInfo();
+        ChangeNextPattern();
+        ccSetDirc(&dirc[2], targetDirc, 0x100);
+    }
+}
 void ccBoss08_c::OnThinkDmg()
 {
     ChangeAction(0, 1, 0);
@@ -745,7 +786,31 @@ void ccBoss08_c::ResetRefrectLaserPos()
         sceVu0CopyVector(eye->pos, eye->actPos);
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", CalcLaserTurningPoints__10ccBoss08_cFPP6ccCharPi);
+// Picks three to five distinct eyes for the reflected laser to bounce between.
+void ccBoss08_c::CalcLaserTurningPoints(ccChar** chTbl, int* ptNum)
+{
+    int num;
+    ccBoss08Eye* eye;
+    int index;
+    int indexTbl[16];
+
+    eye = (ccBoss08Eye*)slaveCtrl[0];
+    num = abs(ccRand()) % 3 + 3;
+    *ptNum = num;
+    memset(indexTbl, 0, sizeof(indexTbl));
+    while (num--) {
+        index = abs(ccRand() % 16);
+        if (indexTbl[index]) {
+            for (index = 0; index < 16; index++) {
+                if (!indexTbl[index]) {
+                    break;
+                }
+            }
+        }
+        indexTbl[index] = 1;
+        *chTbl++ = &eye[index];
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", __ct__11ccBoss08EyeFv);
 ccBoss08Eye::~ccBoss08Eye()
 {
@@ -900,7 +965,26 @@ void ccBoss08KillerEye::Main()
     ccBoss::Main();
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", Affect__17ccBoss08KillerEyeFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", Generate__17ccBoss08KillerEyeFv);
+// Spawns this eye at the boss's eye point, aimed at its assigned party member.
+void ccBoss08KillerEye::Generate()
+{
+    ccBoss08_c* parent;
+
+    targetChar = ccPartyManager.memberChar[slaveID % 3];
+    if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+        targetChar = SelectTarget(0, 999999.0f);
+    }
+    parent = (ccBoss08_c*)master;
+    sceVu0ApplyMatrix(pos, parent->anm->lwMatrix, parent->dmyEye->pos);
+    sceVu0CopyVector(dirc, parent->dirc);
+    SetBaseParam(ccGetBossParam(slaveID % 3 + 45), &param);
+    OnDraw();
+    OffExit();
+    OffBodyHit();
+    transparency = 0.0f;
+    setTransparency = 0.0f;
+    ChangeAction(3, 3, 4);
+}
 void ccBoss08KillerEye::Think()
 {
     switch (actNum) {
