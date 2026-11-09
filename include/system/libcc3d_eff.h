@@ -93,6 +93,9 @@ public:
     void Draw(float* pos, unsigned short frame);
     void Draw(unsigned short frame);
     void SetRenderState(CC_RENDER_STATE_TYPE type, int value);
+#ifdef LIBCC3D_IMPL
+    void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
+#endif
 }; /* size 0x70 */
 typedef char check_size_ccEff[sizeof(ccEff) == 0x70 ? 1 : -1];
 

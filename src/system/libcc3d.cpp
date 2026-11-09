@@ -85,6 +85,19 @@ public:
     /* 0x24 */ ccChunkIndex* slayerIndex;
 }; /* size 0x28 */
 
+class ccPartChunk : public ccChunkBasis {
+public:
+    /* 0x08 */ ccPartChunk* next;
+    /* 0x0C */ ccChunkIndex* parentIndex;
+}; /* size 0x10 */
+
+class ccPart : public ccCoord {
+public:
+    /* 0x90 */ ccChunkIndex* index;
+
+    void Init(ccPartChunk* chunk);
+}; /* size 0xa0 */
+
 class ccShadowModel : public ccModel {
 public:
     /* 0x40 */ ccCoord* coord;
@@ -1381,12 +1394,28 @@ void ccObj::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
 #else
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetRenderState__5ccObjF20CC_RENDER_STATE_TYPEi);
 #endif
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Init__6ccPartFP11ccPartChunk);
+void ccPart::Init(ccPartChunk* chunk)
+{
+    ccstag = 0xD00;
+    index = chunk->index;
+    parent = 0;
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Init__5ccEffFP10ccEffChunki);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ChangeClut__5ccEffFP11ccClutChunkP11ccClutChunk);
+void ccEff::ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check)
+{
+    if (check == tex.clutChunk) {
+        tex.clutChunk = clutChunk;
+    }
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetRenderState__5ccEffF20CC_RENDER_STATE_TYPEi);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetBlendType__5ccEffFi);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Draw__5ccEffFPfUs);
+void ccEff::Draw(float* pos, unsigned short frame)
+{
+    this->pos[0] = pos[0];
+    this->pos[1] = pos[1];
+    this->pos[2] = pos[2];
+    Draw(frame);
+}
 INCLUDE_RODATA("asm/main/nonmatchings/system/libcc3d", lit3922);
 INCLUDE_RODATA("asm/main/nonmatchings/system/libcc3d", lit3923);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Draw__5ccEffFUs);
