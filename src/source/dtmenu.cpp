@@ -118,17 +118,6 @@ static inline void SetScale(ccSprite* s, float x, float y)
     s->sy = y;
 }
 
-// Inferred ccSaveSys accessors; the names are ours.
-static inline int GetPort(ccSaveSys* s)
-{
-    return s->port;
-}
-
-static inline int GetFileNum(ccSaveSys* s)
-{
-    return s->fileNum;
-}
-
 static inline void SetCursol(ccMessage* m, int c)
 {
     m->cursol = c;
@@ -1521,8 +1510,8 @@ void ccDtMenu::SaveMenu()
         saveSys->StartReq(3);
         menuStatus = 0;
         ml->disp = 4;
-        ml->index = GetPort(saveSys);
-        ml->page = GetFileNum(saveSys);
+        ml->index = saveSys->GetPort();
+        ml->page = saveSys->GetFileNum();
         ml->select = ml->index;
         ml->sx = 4;
         waitCount = 0;
