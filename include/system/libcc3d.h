@@ -370,6 +370,10 @@ public:
     /* 0xA2 */ unsigned char dispSW;
 
     int CheckBoundingBox();
+#ifdef CCOBJ_DRAW
+    // Provisional header boundary: extra declarations change MWCC literal ordering.
+    void Draw(float t);
+#endif
 }; /* size 0xb0 */
 typedef char check_size_ccObj[sizeof(ccObj) == 0xb0 ? 1 : -1];
 
