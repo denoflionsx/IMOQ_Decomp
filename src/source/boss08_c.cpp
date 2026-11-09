@@ -478,7 +478,66 @@ void ccBoss08_c::SetPatternMode(int m)
     m_patMode = m;
     patIndex = ExecPatternIndex(tbl, 0);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", ExecPatternIndex__10ccBoss08_cFPii);
+int ccBoss08_c::ExecPatternIndex(int* _patTbl, int _index)
+{
+    int index;
+    int pattern;
+    int af;
+    short an;
+    int slave;
+    int i;
+    ccBoss08KillerEye* eye;
+
+    index = _index;
+retry:
+    pattern = _patTbl[index++];
+    moveSpd = 0.0f;
+    ZERO_VECTOR(moveVector);
+    if (pattern == -1) {
+        pattern = _patTbl[0];
+        index = 1;
+    }
+    patNum = pattern;
+    OffPauseSlave();
+    // The restart shares this otherwise unused flag's constant.
+    af = 1;
+    switch (pattern) {
+    case 18:
+        slave = _patTbl[index++];
+        m_attackSlave = slave;
+        ChangeAction(21, 3, 1);
+        break;
+    case 16:
+        OnPauseSlave();
+        ChangeAction(5, 3, 1);
+        break;
+    case 14:
+        OnPauseSlave();
+        ChangeAction(3, 3, 1);
+        break;
+    case 15:
+        OnPauseSlave();
+        ChangeAction(4, 3, 1);
+        break;
+    case 17:
+        // Skips the summon while any killer eye is still alive.
+        eye = m_killerEyeTbl;
+        for (i = 0; i < 3; i++) {
+            if (!eye[i].CheckExit()) {
+                goto retry;
+            }
+        }
+        ChangeAction(20, 3, 1);
+        break;
+    case 1:
+        ChangeAction(6, 3, 1);
+        break;
+    default:
+        index = ccBoss::ExecPatternIndex(_patTbl, _index);
+        break;
+    }
+    return index;
+}
 void ccBoss08_c::OnMagicCamera(float* vp, float* d, float* offset, int id)
 {
     sceVu0FMATRIX mat;
