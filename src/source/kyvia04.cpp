@@ -58,6 +58,11 @@ inline void SetSyncPos(ccParticleGenerator* gp, float* p)
     gp->syncPos = p;
 }
 
+inline void CopyPosOf(float* d, ccChar* c)
+{
+    sceVu0CopyVector(d, c->pos);
+}
+
 inline void CopyWorldPos(float* d, ccCoord* c)
 {
     c->UpdateLWMatrix();
@@ -933,7 +938,64 @@ void ccBossKyvia04::SwitchDeadCheck()
         SlaveCore->kDmgFlg = 0;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", CheckDiscMove__13ccBossKyvia04Fv);
+// The disc carries the player. At each core point the next core appears; after the last floor the
+// intro scene starts the final form.
+void ccBossKyvia04::CheckDiscMove()
+{
+    CopyPosOf(DiscPos, (ccChar*)plw.pw);
+    if (StFlg == 1) {
+        if (CheckCorePoint() == 1) {
+            WaitDiscCount++;
+            if (WaitDiscCount == 1) {
+                ChangeAction(0, 0, 4);
+                scFadeDef->EntryFlash3(10, 5, 10, 0x80FFFFFF);
+                LockPlayer(0);
+                if (DiscLV > CoreLvCount) {
+                    CoreAppGp[CoreLvCount]->ParticleKill();
+                    CoreAppGp2[CoreLvCount]->ParticleKill();
+                    CoreAppGp[CoreLvCount] = 0;
+                    CoreAppGp2[CoreLvCount] = 0;
+                }
+            }
+            if (WaitDiscCount == 20) {
+                TogetherCharPos(CoreAppearPos[DiscLV - 1], 0);
+            }
+            if (DiscMaxLV > CoreLvCount + 1 && WaitDiscCount == 30) {
+                StFlg = 0;
+                WaitDiscCount = 0;
+                EntrySlave(0, 1);
+                MaxHP = SlaveCore->maxHP;
+                SwitchHp = MaxHP / 5;
+                UnlockPlayer();
+                SwitchGateOFF(DiscLV);
+            }
+            if (KyviaScene()) {
+                StFlg = 0;
+                WaitDiscCount = 0;
+                FightFlg = 1;
+                SlaveCore->SetCoreBaseParam(5, -1);
+                EntrySlave(0, 1);
+                MaxHP = SlaveCore->maxHP;
+                SwitchHp = MaxHP / 5;
+                actAnmTbl = Kyvia04AnmTbl_EX;
+                ChangeAction(0, 0, 4);
+                UnlockPlayer();
+            }
+        }
+    }
+    else if (SlaveCore->DeadFlg && DiscLV < DiscMaxLV) {
+        WaitDiscCount++;
+        switch (WaitDiscCount) {
+        case 1:
+            SwitchGateON(DiscLV);
+            StFlg = 1;
+            DiscLV++;
+            WaitDiscCount = 0;
+            AtkPatMode = 1;
+            break;
+        }
+    }
+}
 // Final-form intro: opens the gate, frames the disc, and drifts the camera; returns 1 when done.
 int ccBossKyvia04::KyviaScene()
 {
