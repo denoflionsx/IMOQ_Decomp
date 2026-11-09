@@ -72,6 +72,7 @@ class ccDamUprStr;
 ccDamUprStr* ccEntryFlyFontNum(int col, int num, float* pos, float sx, float sy, int dy);
 void ccSeOffLoop(int code, int id);
 void ccSeOnNote(int code, char note);
+void ccHitMarkDisp(ccChar* v, ccChar* p);
 void ccEnemyEffDust(float* lpos, int num, float scale);
 extern ccParticleForceFieldParam g_leafMarkerFF[];
 
@@ -586,7 +587,80 @@ void ccBoss03::Main()
         leaf++;
     }
 }
+#ifdef NON_MATCHING
+// The PP reset swaps the personality pointer and -1 registers.
+inline ccChar* PersonOf(ccChar* c)
+{
+    return c->affectPerson;
+}
+
+inline void SetPP(ccBossParam* p, short pp)
+{
+    p->PP = pp;
+}
+
+void ccBoss03::Affect()
+{
+    signed short hp;
+    signed short mhp;
+    signed short p0;
+
+    mhp = maxHP;
+    hp = HP;
+    p0 = affectParam[0];
+    if (!lockPlayer) {
+        switch (affectType) {
+        case 13:
+            ChangeAction(11, 2, 4);
+            affectType = 0;
+            HP = 4500;
+            maxHP = 4500;
+            SetPP((ccBossParam*)personality, -1);
+            ((ccBossParam*)personality)->PPcount = 0;
+            if (m_leafGrowSE != -1) {
+                ccSeOffLoop(0xE6, m_leafGrowSE);
+            }
+            break;
+        case 1:
+        case 3:
+            ccEntryFlyFontNum(2, (int)p0, pos, 1.4f, 1.5f, -20);
+            if (p0 >= 0) {
+                ccHitMarkDisp(this, PersonOf(this));
+                if (cheatHP) {
+                    hp -= p0 / 10;
+                    if (hp < mhp / 2) {
+                        hp = mhp / 2;
+                    }
+                }
+                else {
+                    hp -= p0;
+                }
+                if (hp <= 0) {
+                    hp = 0;
+                    ClearCondition();
+                    ChangeAction(14, 2, 4);
+                }
+                else if (affectType == 1) {
+                    ChangeAction((unsigned char)((ccSys->count & 1) ? 1 : 2), 0, 4);
+                }
+                HP = hp;
+            }
+            if (!CheckEpitaph() && !m_bHighDrive) {
+                if (GetPP() >= GetMaxPP() >> 1) {
+                    m_breserveLaser = 1;
+                    m_bHighDrive = 1;
+                }
+            }
+            break;
+        default:
+            ccBoss::Affect();
+            break;
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Affect__8ccBoss03Fv);
+#endif
 int ccBoss03::CheckEpitaph()
 {
     return m_bEpitaph;
