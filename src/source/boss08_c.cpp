@@ -17,6 +17,8 @@
 #include "source/menu.h"
 #include "source/party.h"
 #include "source/player.h"
+#include "system/fade.h"
+#include "source/world_man.h"
 #include "system/thread.h"
 #include "system/font.h"
 #include "system/syshelper.h"
@@ -206,6 +208,7 @@ inline void OpenMenuStream(ccMenuCtrl* m, int stream, int flag)
 }
 
 ccIBossEff* ccBossEffRootDrainCreate(float* pos);
+void ccBossEffWaveShockCreate(float* pos, float* dirc, float scale);
 int ccBossEffAutoSamonRingCreate(float* pos, float* rot, float* scale, int life);
 
 ccDamUprStr* ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
@@ -634,9 +637,113 @@ void ccBoss08_c::OnThinkDmg()
 {
     ChangeAction(0, 1, 0);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkDataDrain__10ccBoss08_cFv);
+// Removes every living killer eye from the command targets. The name is ours.
+inline void EraseEyeTargets(ccBoss08_c* b)
+{
+    ccBoss08KillerEye* eye;
+    int i;
+
+    eye = b->m_killerEyeTbl;
+    for (i = 0; i < 3; i++) {
+        if (!eye->CheckExit()) {
+            eye->EraseCmndTarget();
+        }
+        eye++;
+    }
+}
+
+// Restores every living killer eye as a command target. The name is ours.
+inline void EntryEyeTargets(ccBoss08_c* b)
+{
+    ccBoss08KillerEye* eye;
+    int i;
+
+    eye = b->m_killerEyeTbl;
+    for (i = 0; i < 3; i++) {
+        if (!eye->CheckExit()) {
+            eye->EntryCmndTarget();
+        }
+        eye++;
+    }
+}
+
+// Drains the target's data through the menu while every eye is untargetable.
+void ccBoss08_c::OnThinkDataDrain()
+{
+    int pn;
+
+    switch (actProccess) {
+    case 0:
+        targetChar = SelectTarget(0, 999999.0f);
+        if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+            ExecPattern(2, -1, 0, 0);
+            break;
+        }
+        CalcTargetInfo();
+        LockPlayer(0);
+        EraseEyeTargets(this);
+        EraseCmndTarget();
+        OnPauseSlave();
+        pn = ccPartyManager.CheckMemberID(targetChar->base->id);
+        OpenMenuStream(ccMenu, 0x65, 1 << pn);
+        actProccess++;
+        break;
+    case 1:
+        if (ccMenu->CheckMenuType() == -1) {
+            OffPauseSlave();
+            if (ccCheckTarget(targetChar) && !targetChar->condition.dead) {
+                targetChar->EntryAffect(this, 13, 0, 0, 0);
+            }
+            UnlockPlayer();
+            EntryEyeTargets(this);
+            EntryCmndTarget();
+            ChangeNextPattern();
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkEntryEye__10ccBoss08_cFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkWave__10ccBoss08_cFv);
+void ccBoss08_c::OnThinkWave()
+{
+    sceVu0FVECTOR v;
+    int aws;
+
+    switch (actProccess) {
+    case 0:
+        targetChar = SelectTarget(0, 999999.0f);
+        if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+            ExecPattern(2, -1, 0, 0);
+            break;
+        }
+        CalcTargetInfo();
+        anmw->SetAnm(anmw->anmChunk, 0);
+        anmw->frameSpd = 0x200;
+        actProccess++;
+        break;
+    case 1:
+        if (anm->frameNow >= 70) {
+            if (anm->frameNow == 70) {
+                scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+                ccBossEffWaveShockCreate(pos, dirc, 1.0f);
+            }
+            else if (anm->frameNow == 85) {
+                ccBossSkillDamage(this, pos, 59);
+            }
+            v[0] = v[1] = v[2] = 50.0f;
+            v[3] = 1.0f;
+            bossCam->QuakeCam(v);
+            aws = anmw->AnimateForward();
+            anmw->SetMatrix_PosRotZYX(pos, dirc);
+            worldman->SetActiveLayer(3);
+            anmw->Draw();
+            worldman->SetActiveLayer(0);
+            if (aws && anmStatus) {
+                ChangeNextPattern();
+            }
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkTeraLaser__10ccBoss08_cFv);
 
 #ifdef NON_MATCHING
