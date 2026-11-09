@@ -3,6 +3,7 @@
 #define CCEFF_DEFAULT_CTOR
 #define CCOBJ_DRAW
 #define CCOBJ_CHUNK_CTOR
+#define CCSCFADE_FLASH2_DEFAULTS
 #define ENTRYAFTERIMAGE_T_CTOR
 
 #include "include_asm.h"
@@ -70,6 +71,8 @@ void ccBossEffNeedleCreate(float* pos, float rot, float spd, float scale, int li
 class ccDamUprStr;
 ccDamUprStr* ccEntryFlyFontNum(int col, int num, float* pos, float sx, float sy, int dy);
 void ccSeOffLoop(int code, int id);
+void ccSeOnNote(int code, char note);
+void ccEnemyEffDust(float* lpos, int num, float scale);
 extern ccParticleForceFieldParam g_leafMarkerFF[];
 
 // Inferred inline API; the name is ours.
@@ -1312,7 +1315,62 @@ void ccBoss03::OnThinkDestroyLeaf()
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkLaser__8ccBoss03Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkRise__8ccBoss03Fv);
+void ccBoss03::OnThinkRise()
+{
+    switch (actProccess) {
+    case 0:
+        if (actCount++ == 0) {
+            m_explodeLeafNum = 0;
+            bossBlur->SetAbgr(0x60808080);
+            changeCamera(3);
+            m_camID = 3;
+            ZERO_VECTOR(moveVector);
+            moveSpd = 0.0f;
+            LockPlayer(1);
+            EraseCmndTarget();
+            ccSeOnNote(0x3D, 0x24);
+        }
+        moveVector[2] = 250.0f;
+        if (pos[2] >= 5000.0f) {
+            moveVector[2] = 0.0f;
+            actProccess++;
+            actCount = 0;
+        }
+        else if (pos[2] >= 2000.0f) {
+            moveVector[2] = 10.0f + (5000.0f - pos[2]) / 6.0f;
+        }
+        break;
+    case 1:
+        moveVector[2] = 0.0f;
+        if (actCount++ >= 15) {
+            actCount = 0;
+            actProccess++;
+        }
+        break;
+    default:
+        actCount++;
+        if (actProccess == 2 && actCount >= 5) {
+            scFadeDef->EntryFlash2(60, 60, 0x80E0FFFF);
+            actProccess++;
+        }
+        if (actCount == 5) {
+            ccBoss03Leaf* leaf;
+            int i;
+
+            actCount = 0;
+            leaf = (ccBoss03Leaf*)slaveCtrl[0];
+            for (i = 0; i < 12; i++) {
+                if (!leaf->CheckExit() && leaf->m_bDrop && !leaf->m_bExplode) {
+                    leaf->Order(26);
+                    m_explodeLeafNum++;
+                    return;
+                }
+                leaf++;
+            }
+        }
+        break;
+    }
+}
 void ccBoss03::OnThinkFall()
 {
     switch (actProccess) {
@@ -1653,7 +1711,52 @@ void ccBoss03Leaf::Init()
     m_bDrop = 1;
     m_bExplode = 0;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkDrop__12ccBoss03LeafFv);
+void ccBoss03Leaf::OnThinkDrop()
+{
+    float d;
+    sceVu0FVECTOR dp;
+    sceVu0FVECTOR v;
+    sceVu0FVECTOR p;
+
+    if (anmStatus) {
+        SetBlinkTime(30);
+        m_expCntr = 450;
+        m_expAlpha = 0.0f;
+        m_expBaseAlpha = 0.0f;
+        m_expAlphaSpd = 100.0f / m_expCntr;
+        m_actCnt = 0;
+        m_bPrepareExplode = 0;
+        m_expScale = 1.0f;
+        m_expScaleSpd = 1.0f / m_expCntr;
+        SetBlinkTime(30);
+        ChangeAction(22, 3, 4);
+        ZERO_VECTOR(v);
+        if (CheckSlaveID() & 1) {
+            d = 137.6f;
+        }
+        else {
+            d = -137.6f;
+        }
+        v[0] = d * cosf(dirc[2]);
+        v[1] = d * sinf(dirc[2]);
+        ccTransPosW2P(p, pos);
+        sceVu0AddVector(p, p, v);
+        ccTransPosP2W(pos, p);
+        sceVu0CopyVector(posP, p);
+        sceVu0CopyVector(bodyHit.pos, pos);
+        sceVu0CopyVector(dp, pos);
+        if (CheckSlaveID() & 1) {
+            anm->SetAnm(ccsc, "ANM_ex31lea1", 0);
+        }
+        else {
+            anm->SetAnm(ccsc, "ANM_ex31lea0", 0);
+        }
+        ccEnemyEffDust(dp, 30, 4.0f);
+        ccSeOn3DNote(0x38, pos, 0x48);
+        m_leafMarker.SetForbid(0);
+        ccEntryCmnd(this);
+    }
+}
 void ccBoss03Leaf::OnThinkFire()
 {
     if (anmStatus) {
