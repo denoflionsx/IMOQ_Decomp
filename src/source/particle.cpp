@@ -3,10 +3,22 @@
 #include "include_asm.h"
 #include "source/common.h"
 #include "source/particle.h"
+#include "system/libcc3d.h"
+#include "system/libccs.h"
+#include "system/libccs2.h"
+#include "system/thread.h"
 
 class ccParticle {
 public:
-    /* 0x00 */ char flags[4]; // style, display, fade, and animation bits
+    /* 0x00 bit 0 */ signed int style : 3;
+    /* 0x00 bit 3 */ unsigned char distSW : 1;
+    /* 0x00 bit 4 */ unsigned char dispSW : 1;
+    /* 0x00 bit 5 */ unsigned char endFlag : 1;
+    /* 0x00 bit 6 */ unsigned char killFlag : 1;
+    /* 0x00 bit 7 */ unsigned char syncFlag : 1;
+    /* 0x01 bit 0 */ signed int fadeFlag : 4;
+    /* 0x01 bit 4 */ signed int anmType : 4;
+    /* 0x02 bit 0 */ signed int strFlag : 4;
     /* 0x04 */ ccParticleGenerator* gene;
     /* 0x08 */ void* pChar;
     /* 0x0C */ ccLayer* layer;
@@ -35,6 +47,13 @@ public:
 
     void Setup(ccParticleGenerator* gp, int t, int x, int flag);
 }; /* size 0xb0 */
+typedef char check_size_ccParticle[sizeof(ccParticle) == 0xb0 ? 1 : -1];
+
+class P_CCS {
+public:
+    /* 0x00 */ char* ccs;
+    /* 0x04 */ char* anm;
+}; /* size 0x8 */
 
 class ccParticleCtrl {
 public:
@@ -51,6 +70,7 @@ public:
     ~ccParticleCtrl();
     void InitParticleCtrl(int strFlag);
     void FreeParticleCtrl();
+    void Main();
     ccParticle* GenerateParticle();
     int SearchGenerator(ccParticleGenerator* gp)
     {
@@ -94,6 +114,8 @@ public:
 }; /* size 0x20 */
 
 extern void* particleCcsAdrs[245];
+extern ccParticle particles[2000];
+extern ccParticle particlesStr[150];
 extern ccParticleGeneratorParam particleGeneratorTbl[];
 
 void ccParticleCtrlAddGenerator(ccParticleGenerator* gp);
@@ -338,7 +360,35 @@ INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1044_3739B0);
 INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1045_3739C0);
 INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1046_3739D0);
 INCLUDE_RODATA("asm/main/nonmatchings/source/particle", particleCcsAnmTbl);
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccThParticle__FPv);
+void ccThParticleDelete(void*);
+void ccThParticleStrDelete(void*);
+
+void ccThParticle(void* data)
+{
+    ccTscb* tsm = (ccTscb*)data;
+    ccParticleCtrl* pcp;
+    int strFlag;
+
+    strFlag = tsm->param[0];
+    pcp = new ccParticleCtrl(strFlag);
+    if (strFlag) {
+        particleSystemStr = pcp;
+        tsm->name = "PARTICLE(STR)";
+        tsm->func = ccThParticleStrDelete;
+        tsm->tmng = 0;
+        particleThreadStrFlag = 1;
+    }
+    else {
+        particleSystem = pcp;
+        tsm->name = "PARTICLE";
+        tsm->func = ccThParticleDelete;
+        tsm->tmng = 0;
+    }
+    for (;;) {
+        tsm->Breath(1);
+        pcp->Main();
+    }
+}
 void ccThParticleDelete(void*)
 {
     delete particleSystem;
@@ -409,8 +459,66 @@ ccParticleCtrl::~ccParticleCtrl()
 {
     FreeParticleCtrl();
 }
+#ifdef NON_MATCHING
+// Needs particleCcsAnmTbl migrated from its INCLUDE_RODATA blob.
+void ccParticleCtrl::InitParticleCtrl(int strFlag)
+{
+    ccParticle* p;
+    int i;
+
+    for (i = 0; i < 245; i++) {
+        particleCcsAdrs[i] = ccStream::GetCCSAdrs(particleCcsAnmTbl[i].ccs)->GetChunkAdrsF(particleCcsAnmTbl[i].anm, 0);
+    }
+    gTop = 0;
+    gTail = 0;
+    this->strFlag = strFlag;
+    if (strFlag) {
+        pWork = particlesStr;
+        pMax = 150;
+    }
+    else {
+        pWork = particles;
+        pMax = 2000;
+    }
+    gNum = 0;
+    pNum = 0;
+    particleSearch = 0;
+    for (i = 0, p = pWork; i < pMax; i++, p++) {
+        p->texID = -1;
+    }
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", InitParticleCtrl__14ccParticleCtrlFi);
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", FreeParticleCtrl__14ccParticleCtrlFv);
+#endif
+void ccParticleCtrl::FreeParticleCtrl()
+{
+    ccParticleGenerator* gp;
+    ccParticleGenerator* next;
+    int i;
+    ccParticle* p;
+
+    for (gp = gTop; gp; gp = next) {
+        next = gp->next;
+        DelGenerator(gp);
+        delete gp;
+    }
+    for (p = pWork, i = 0; i < pMax; i++, p++) {
+        if (pWork[i].texID != -1 && p->pChar) {
+            switch (p->style) {
+            case 0:
+                delete p->pChar;
+                break;
+            case 1:
+                delete (ccClump*)p->pChar;
+                break;
+            case 2:
+                delete (ccAnm*)p->pChar;
+                break;
+            }
+            p->pChar = 0;
+        }
+    }
+}
 // Searches for a free particle (texID -1), alternating direction on each call.
 ccParticle* ccParticleCtrl::GenerateParticle()
 {
