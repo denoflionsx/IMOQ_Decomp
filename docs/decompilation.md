@@ -2004,3 +2004,32 @@ the preceding zero belongs to the locale object's alignment gap. The
 YAML now follows that boundary. There is no separately owned writable
 state: freelists and cached powers remain in `_reent`. Text and the
 constant tables link from C.
+
+`sdk/sceSifInitRpc.c` is an unlinked draft of all twenty-two SIF RPC
+routines from typed m2c. `sifrpc.h` now includes the receive, server,
+queue, and callback declarations from the
+[SDK interfaces](https://github.com/ethteck/kh1/blob/master/include/sdk/ee/sifrpc.h).
+Existing client field types remain intact. Private 64-byte packet slots,
+bind/call/data/reply views, and the runtime table cover the observed
+layouts. The [SDK reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libkernl/sifrpc.c)
+corroborates the protocol; this draft uses typed packet/record fields
+rather than its raw integer alias views or volatile client temporaries.
+
+The draft preserves interrupt masking around allocation and queue edits,
+uncached buffer aliases, packet-ID rollover behavior, semaphore cleanup
+on submission failures, asynchronous callbacks, FIFO server requests,
+and both command and direct-DMA replies. Shared send/receive buffers
+write back the larger range. Direct DMA retries retain the native empty
+delay, without inserting NOPs or introducing volatile loop counters.
+Server removal retains the predecessor/head return behavior.
+
+EE GCC 2.9 reproduces sixteen routines exactly. Reply handling, incoming
+data/bind/call handlers, client calls, and server registration still
+differ in load/store ordering and register allocation. The normal SDK
+pointer and callback types remain; the compiler-only draft is separate
+from the assembly and earns no linked source credit.
+
+Three private 2,048-byte DMA tables retain 64-byte alignment, followed by
+the 44-byte runtime record. The split labels inside `_free_buffer` are
+interior references, not additional allocations. The initialized check
+word remains `.data`. All runtime code and state remain assembly-owned.
