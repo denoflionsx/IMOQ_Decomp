@@ -2224,3 +2224,29 @@ in callback-record load/store scheduling. The complete unit remains an
 unlinked draft with no source credit. The 160-byte stream table and the
 emitted parser constants match retail bytes; alignment padding and all
 linked ownership remain with assembly.
+
+
+`sdk/__kernel_rem_pio2f.c` reconstructs the float large-argument
+pi/2 reduction kernel from typed m2c and
+[newlib's fdlibm float conversion](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/kf_rem_pio2.c).
+It retains base-256 input digits, quotient reduction modulo eight,
+carry/complement handling, extra-term recomputation after cancellation,
+and compensated output compression. The Sun notice and Ian Lance Taylor
+float-conversion attribution are preserved.
+
+EE GCC 2.96 reproduces the non-NOP instruction sequence. The R5900
+assembler profiles differ in floating-point hazard and alignment NOPs;
+compiler-only matching is 97.10669%. The R4000 profile rejects the two
+conditional moves, and selecting compiler MIPS IV introduces indexed
+loads and fused arithmetic absent from retail. No forced NOPs or
+instruction rewrites were added. The whole function remains an unlinked
+C draft with no source credit.
+
+The emitted 76 constant bytes match retail from `0x349c28`: the three
+initial precision counts, eleven pi/2 chunks, and four scalar constants.
+The final four bytes before `0x349c78` align the next object's rodata.
+The following `one`, `pio4`, and `pio4lo` belong to `__kernel_tanf`, as
+confirmed by the retail section and local symbols; the current assembly
+interval includes them. Future integration must split that ownership
+and keep the tangent constants in their own source object. All linked
+code and constants remain assembly-owned for now.
