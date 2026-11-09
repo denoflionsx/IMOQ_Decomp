@@ -296,6 +296,7 @@ public:
     ccChar* KyviaRndTarget();
     void SwitchGateON(int n);
     void HellE_Atk();
+    int KyviaScene();
     void DeadKyviaRipus();
     void SwitchGateOFF(int n);
     void Main();
@@ -929,7 +930,83 @@ void ccBossKyvia04::SwitchDeadCheck()
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", CheckDiscMove__13ccBossKyvia04Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", KyviaScene__13ccBossKyvia04Fv);
+// Final-form intro: opens the gate, frames the disc, and drifts the camera; returns 1 when done.
+int ccBossKyvia04::KyviaScene()
+{
+    ccParticleGenerator* gp;
+    float cView[4];
+    float cPos[4];
+    float OffSetPos[4];
+    float dummypos[4];
+
+    if (WaitDiscCount % 40 == 0) {
+        ccSeOn(0xE8);
+    }
+    if (WaitDiscCount == 10) {
+        SwitchGateOFF(DiscLV);
+    }
+    if (WaitDiscCount == 30) {
+        ccDummyPosChunk* dmy;
+
+        ClearVector(OffSetPos);
+        ClearVector(dummypos);
+        ClearVector(cView);
+        ClearVector(cPos);
+        OffSetPos[1] = -700.0f;
+        OffSetPos[2] = 1100.0f;
+        dmy = (ccDummyPosChunk*)worldman->eventmap->ccs->GetChunkAdrsF("DMY_marker01", 0);
+        sceVu0AddVector(dummypos, dummypos, OffSetPos);
+        dummypos[3] = 1.0f;
+        sceVu0CopyVector(cView, dummypos);
+        ClearVector(OffSetPos);
+        OffSetPos[1] = -2000.0f;
+        OffSetPos[2] = 100.0f;
+        sceVu0AddVector(cPos, cView, OffSetPos);
+        bossBlur->SetScale(1.02f);
+        bossBlur->SetAbgr(ExARGB);
+        bossCam->SetMode(5, 0.0f, 0, 0);
+        bossCam->SetFreeCamPosView(cPos, cView);
+    }
+    if (WaitDiscCount >= 40) {
+        ClearVector(OffSetPos);
+        ClearVector(cPos);
+        sceVu0CopyVector(cPos, bossCam->CamPos);
+        if (WaitDiscCount < 155) {
+            OffSetPos[1] = 5.0f;
+        }
+        else {
+            OffSetPos[1] = 3.0f;
+        }
+        sceVu0AddVector(cPos, cPos, OffSetPos);
+        if (bossCam->ResetFlg == 5) {
+            sceVu0CopyVector(bossCam->CamPos, cPos);
+        }
+    }
+    if (WaitDiscCount == 155) {
+        ccDummyPosChunk* dmy;
+
+        ClearVector(OffSetPos);
+        ClearVector(dummypos);
+        ClearVector(cView);
+        ClearVector(cPos);
+        OffSetPos[1] = -700.0f;
+        OffSetPos[2] = 1100.0f;
+        dmy = (ccDummyPosChunk*)worldman->eventmap->ccs->GetChunkAdrsF("DMY_marker01", 0);
+        sceVu0AddVector(dummypos, dummypos, OffSetPos);
+        dummypos[3] = 1.0f;
+        gp = new ccParticleGenerator(&KyviaGenerator[27], &KyviaGeneratorForceField[7], &KyviaGeneratorForceField[25], 0, 0);
+        sceVu0CopyVector(gp->pos, dummypos);
+        gp->distSW = 0;
+        startParticleGenerator(gp);
+        anm->SetAnm(ccsc, "ANM_ex04act0", 0);
+    }
+    if (WaitDiscCount == 280) {
+        bossBlur->SetAbgr(DefaultARGB);
+        bossCam->SetMode(6, 0.0f, 0, 0);
+        return 1;
+    }
+    return 0;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", CheckDmgSmokeEff__13ccBossKyvia04Fv);
 // Picks a random target; falls back to the first living party member.
 ccChar* ccBossKyvia04::KyviaRndTarget()
