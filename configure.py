@@ -30,6 +30,9 @@ CONTEXT = 'tools/buildtools/mwcc_context.cpp'
 BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -str readonly -Iinclude'
 DEFAULT_FLAGS = '-O2,p -inline auto'
 GCC_FLAGS = {
+    'sdk/scalbn': '-O2 -G0',
+    'sdk/setD3_CHCR': '-O2 -G0',
+    'sdk/sceDevVu0CheckBusy': '-O2 -G0',
     'sdk/sceSifInitIopHeap': '-O2 -G0 -fno-common',
     'sdk/__errno': '-O2 -G0', 'sdk/sceGifPkInit': '-O2 -G0',
     'sdk/sceGifPkReset': '-O2 -G0', 'sdk/acosf': '-O2 -G0',
@@ -145,6 +148,8 @@ GCC_FLAGS = {
     'sdk/TerminateLibrary': '-O2 -G0',
 }
 GCC_VERSIONS = {
+    'sdk/setD3_CHCR': '2.9',
+    'sdk/sceDevVu0CheckBusy': '2.9',
     'sdk/sceSifInitIopHeap': '2.9',
     'sdk/sceDevVif0Reset': '2.9',
     'sdk/QueryIntrContext': '2.9',
@@ -177,6 +182,7 @@ GCC_VERSIONS = {
     'sdk/TerminateLibrary': '2.9',
 }
 GCC_AS_VERSIONS = {
+    'sdk/scalbn': '2.9',
     'sdk/sceDevVif0Reset': '2.96',
     'sdk/sin': '2.9',
     'sdk/cos': '2.9',
