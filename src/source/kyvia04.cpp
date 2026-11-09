@@ -186,6 +186,12 @@ static inline void ThunderFlash(int t, int c)
     scFadeDef->EntryFlash(t, c, 0.0f, 0.0f, 512.0f, 384.0f);
 }
 
+// Inferred inline API; the name is ours.
+static inline int CheckFadeOf(int id)
+{
+    return scFadeDef->CheckFade(id);
+}
+
 class ThunderData {
 public:
     /* 0x00 */ float DefaultAngle;
@@ -1687,7 +1693,133 @@ void ccBossKyvia04::MegidFlame()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", MagicBallAtk__13ccBossKyvia04Fv);
+void ccBossKyvia04::MagicBallAtk()
+{
+    ccParticleGenerator* gp;
+    float View[4];
+    float dmyPos[4];
+    float rot;
+    float Mat[4][4];
+
+    switch (actProccess) {
+    case 0:
+        if (!actCount) {
+            gp = new ccParticleGenerator(&KyviaGenerator[8], &KyviaGeneratorForceField[13], 0, 0, 0);
+            sceVu0CopyVector(gp->pos, DiscPos);
+            startParticleGenerator(gp);
+        }
+        if (actCount == 20) {
+            actProccess++;
+            actCount = 0;
+            FadeNum = scFadeDef->EntryFlash3(10, 5, 10, 0x80FFFFFF);
+            LockPlayer(0);
+        }
+        actCount++;
+        break;
+    case 1:
+        if (actCount == 11) {
+            TogetherCharPos(CoreAppearPos[DiscLV - 1], 0);
+        }
+        if (actCount == 35) {
+            actProccess++;
+            actCount = 0;
+            gp = new ccParticleGenerator(&KyviaGenerator[8], &KyviaGeneratorForceField[14], 0, 0, 0);
+            sceVu0CopyVector(gp->pos, DiscPos);
+            startParticleGenerator(gp);
+        }
+        actCount++;
+        break;
+    case 2:
+        if (!CheckFadeOf(FadeNum)) {
+            actProccess = 5;
+        }
+        break;
+    case 5:
+        if (!FightFlg) {
+            if (!SlaveCore->CoreState && SlaveCore->GetActNum()) {
+                SlaveCore->SetCoreState(8);
+                actProccess++;
+            }
+        }
+        else {
+            actProccess++;
+        }
+        break;
+    case 6:
+        if (!FightFlg) {
+            if (SlaveCore->CoreState == 6) {
+                actProccess++;
+                if (bossCam) {
+                    bossCam->SetMode(3, ccGetDist(pos, DiscPos) + 2000.0f, 0, 0);
+                }
+                bossBlur->SetAbgr(0x60808080);
+            }
+        }
+        else {
+            actProccess++;
+            bossCam->SetMode(5, 0.0f, 0, 0);
+            bossBlur->SetAbgr(0x60808080);
+            sceVu0UnitMatrix(Mat);
+            ClearVector(View);
+            dmyPos[2] = 800.0f;
+            dmyPos[1] = -4500.0f;
+            rot = ccRandF(0.15f);
+            sceVu0CopyVector(View, SlaveCore->pos);
+            sceVu0RotMatrixZ(Mat, Mat, rot);
+            sceVu0ApplyMatrix(dmyPos, Mat, dmyPos);
+            sceVu0AddVector(dmyPos, dmyPos, View);
+            bossCam->SetFreeCamPosView(dmyPos, View);
+        }
+        break;
+    case 7:
+        if (!FightFlg) {
+            if (!bossCam->ResetFlg) {
+                actProccess++;
+                ccBossEffMagicalBallCreate(40.0f, DiscPos, bossBlur, KyviaMagicalBallDamage);
+            }
+        }
+        else {
+            actProccess++;
+            ccBossEffMagicalBallCreate(40.0f, DiscPos, bossBlur, KyviaMagicalBallDamage);
+            QuakeVector[0] = 10.0f;
+            QuakeVector[1] = 10.0f;
+            QuakeVector[2] = 10.0f;
+        }
+        break;
+    case 8:
+        actCount++;
+        if (FightFlg && actCount > 35) {
+            bossCam->QuakeCam(QuakeVector);
+        }
+        break;
+    case 9:
+        if (!FightFlg) {
+            if (!bossCam->ResetFlg) {
+                actProccess++;
+                bossBlur->SetAbgr(DefaultARGB);
+            }
+        }
+        else {
+            actProccess++;
+            bossBlur->SetAbgr(DefaultARGB);
+        }
+        break;
+    case 10:
+        if (!FightFlg) {
+            if (SlaveCore->FadeCheck()) {
+                ChangeAction(0, 1, 4);
+                UnlockPlayer();
+            }
+        }
+        else {
+            bossCam->SetMode(6, 0.0f, 0, 0);
+            SlaveCore->EndFadeEX();
+            ChangeAction(0, 1, 4);
+            UnlockPlayer();
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", ThunderboltAtk__13ccBossKyvia04Fv);
 #ifdef NON_MATCHING
 // Megid Flame at full strength: a long flash, then the blast hits the party leader.
