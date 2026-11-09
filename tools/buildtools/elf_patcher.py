@@ -327,15 +327,16 @@ def read_symbol_names(tables):
 
 
 def bind_local_data_names(data, names):
-    """Bind a fallback's assembler-safe spelling to a named local data definition."""
+    """Bind a fallback's assembler-safe spelling to a named local data or function definition."""
     elf = read_elf(data)
     entries = list(symbols(elf))
     definitions = {}
     for offset, symbol in entries:
         index = symbol['st_shndx']
-        if (isinstance(index, int) and symbol['st_info']['bind'] == 'STB_LOCAL'
-                and symbol['st_info']['type'] == 'STT_OBJECT'
-                and elf.get_section(index).name in {'.data', '.sdata', '.bss', '.sbss'}):
+        if not isinstance(index, int) or symbol['st_info']['bind'] != 'STB_LOCAL':
+            continue
+        kind, section = symbol['st_info']['type'], elf.get_section(index).name
+        if (kind == 'STT_OBJECT' and section in {'.data', '.sdata', '.bss', '.sbss'}) or (kind == 'STT_FUNC' and section == '.text'):
             definitions.setdefault(symbol.name, []).append(offset)
     aliases = {}
     for offset, symbol in entries:
@@ -345,7 +346,7 @@ def bind_local_data_names(data, names):
             aliases.setdefault(real, []).append(offset)
     for real, offsets in aliases.items():
         if len(offsets) != 1 or len(definitions[real]) != 1:
-            raise ValueError(f'ambiguous local data name: {real}')
+            raise ValueError(f'ambiguous local name: {real}')
         definition = definitions[real][0]
         # Objcopy localizes the alias and restores the symbol-table partition below.
         data[offsets[0] + 4:offsets[0] + 16] = data[definition + 4:definition + 16]

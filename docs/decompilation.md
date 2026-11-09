@@ -99,7 +99,9 @@ table that points at a literal or another table defined by `INCLUDE_RODATA` in t
 same TU binds to that placeholder instead. Calls from C/C++ to an exported assembly
 fallback stay undefined and resolve at link time, so other images can still reach it.
 Fallback references to named local writable
-data also bind to their compiled definitions through the retail symbol-name map.
+data and static functions also bind to their compiled definitions through the
+retail symbol-name map. A static function still in assembly keeps its
+address-suffixed name, so C callers must wait until it is compiled.
 Only unique local definitions and address-suffixed assembler spellings qualify;
 the aliases retain local binding and relocatable section offsets. Standalone rodata
 fallbacks carry their retail symbol alignment, just like writable data fallbacks.
