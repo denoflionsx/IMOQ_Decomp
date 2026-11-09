@@ -521,14 +521,12 @@ The color draft uses a scoped `CCMODEL_RENDER_STATE` declaration and a packed
 GS alpha word view. Its address calculation and registers still differ; the light
 draft has one remaining flicker argument-order mismatch. Helper names are inferred.
 
-Boss07's thirteen newly recovered handlers match in compiler-only comparisons.
-Its defense-mode update copies the complete parameter element; sacrifice and
-data-drain handlers share an inferred menu-opening API. The spike handler tests
-the low byte of the effect-manager result. Escape retains retail's positive-angle
-overflow branch without correcting the angle; its self-copy is labeled `FAKEMATCH`.
-The older `OnThinkEpitaphWave` reconstruction now remains guarded: its provisional
-unused type declarations do not preserve flash argument order in the rebuilt TU.
-Those declarations are removed, and the fallback earns no matched-source credit.
+Boss07 has no assembly fallbacks. Its defense-mode update copies the complete
+parameter element; sacrifice and data-drain handlers share an inferred menu-opening
+API. The spike handler tests the low byte of the effect-manager result.
+`OnThinkEpitaphWave` uses an inferred full-screen flash wrapper and the existing
+flash-height default to preserve argument order. Escape still has a labeled
+`FAKEMATCH` for its uncorrected positive-angle branch.
 
 Boss05 copies the complete `ccCharParamElement` in `CalcRealEx`; assigning its
 three members separately changes the copy loops. Its inferred screen dimensions,

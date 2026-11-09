@@ -1,3 +1,4 @@
+#define CCSCFADE_DEFAULT_HEIGHT
 #define CCCHAR_BOSS_PARAM
 
 #include "include_asm.h"
@@ -199,6 +200,11 @@ int boss07EpitaphActTbl[22] = {
 };
 
 ccBoss07* ccBoss07::cmn_thisPtr;
+
+static inline void FullScreenFlash(int time, int color)
+{
+    scFadeDef->EntryFlash(time, color, 0.0f, 0.0f, 512.0f);
+}
 
 static void ccThBoss07Delete(void* bs)
 {
@@ -1345,9 +1351,7 @@ void ccBoss07::OnThinkEpitaphWave()
         if (actCount++ >= 29) {
             if (actCount == 30) {
                 ccBossEffWaveShockCreate(pos, dirc, 1.0f);
-                // FAKEMATCH: the dead statement shifts float-node arena garbage for EntryFlash's argument order.
-                (void)0;
-                scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+                FullScreenFlash(15, 0x80E0FFFF);
             }
             else if (actCount == 45) {
                 ccBossSkillDamage(this, pos, 23);
