@@ -108,6 +108,16 @@ public:
     }
 }; /* size 0x18 */
 
+class FreeTemp {
+public:
+    union {
+        float f;
+        int i;
+        short s[2];
+        char c[4];
+    };
+}; /* size 0x4 */
+
 class ccEffect {
 public:
     /* 0x00 */ sceVu0FVECTOR pos;
@@ -120,18 +130,30 @@ public:
     /* 0x60 bit 1 */ unsigned char dispSW : 1;
     /* 0x60 bit 2 */ unsigned char pauseSW : 1;
     /* 0x60 bit 3 */ unsigned char endFlag : 1;
-    /* 0x64 */ char unk64[0x70 - 0x64]; // not reconstructed yet
-    /* 0x70 */ signed short lifeTime;
-    /* 0x72 */ char unk72[0x80 - 0x72]; // not reconstructed yet
+    /* 0x60 bit 4 */ unsigned char zyxFlag : 1;
+    /* 0x60 bit 5 */ int level : 4;
+    /* 0x64 */ int param;
+    /* 0x68 */ int flags;
+    /* 0x6C */ short id;
+    /* 0x6E */ short status;
+    /* 0x70 */ short lifeTime;
+    /* 0x72 */ short age;
+    /* 0x74 */ short cnt;
+    /* 0x76 */ unsigned short texAnmPat;
+    /* 0x78 */ unsigned short rotSpeed[4];
     /* 0x80 */ float velocity;
     /* 0x84 */ float transparency;
     /* 0x88 */ ccChar* targetPtr;
-    /* 0x8C */ ccEff* effPtr;
-    /* 0x90 */ char unk90[0x9C - 0x90]; // not reconstructed yet
+    /* 0x8C */ void* effPtr;
+    /* 0x90 */ float (*posPtr)[4];
+    /* 0x94 */ float (*rotPtr)[4];
+    /* 0x98 */ ccEffect* linkPtr;
     /* 0x9C */ ccLayer* layer;
-    /* 0xA0 */ int temp[4];
+    /* 0xA0 */ FreeTemp temp[4];
     /* 0xB0 */ unsigned int sn;
-}; /* size 0xc0 */
+}; /* size 0xC0 */
+typedef char check_size_ccEffect[sizeof(ccEffect) == 0xC0 ? 1 : -1];
+
 
 // Status particles shown on a character, one generator per condition.
 class ccConditionEffect {
@@ -169,6 +191,11 @@ ccEffect* ccNewEffect(int e);
 extern ccLayer* effSBL;
 
 // Inferred inline API; the name is ours.
+static inline float* PosOf(ccChar* c)
+{
+    return c->pos;
+}
+
 inline void SetSyncPos(ccParticleGenerator* gp, float* p)
 {
     gp->syncPosType = 0;
@@ -190,222 +217,253 @@ extern int strEffectStopFlag;
 INCLUDE_RODATA("asm/main/nonmatchings/source/particle", oneVector);
 INCLUDE_RODATA("asm/main/nonmatchings/source/particle", Polyhedron82Table);
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit832_372C78);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit833_372C88);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit834_372C98);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit835_372CA8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit836_372CB8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit837_372CC8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit838_372CD8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit839_372CE8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit840_372CF8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit841_372D08);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit842_372D18);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit843_372D28);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit844_372D38);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit845_372D48);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit846_372D58);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit847_372D68);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit848_372D78);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit849_372D88);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit850_372D98);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit851_372DA8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit852_372DB8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit853_372DC8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit854_372DD8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit855_372DE8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit856_372DF8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit857_372E08);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit858_372E18);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit859_372E28);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit860_372E38);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit861_372E48);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit862_372E58);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit863_372E68);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit864_372E78);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit865_372E88);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit866_372E98);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit867_372EA8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit868_372EB8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit869_372EC8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit870_372ED8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit871_372EE8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit872_372EF8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit873_372F08);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit874_372F18);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit875_372F28);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit876_372F38);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit877_372F48);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit878_372F58);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit879_372F68);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit880_372F78);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit881_372F88);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit882_372F90);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit883_372FA0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit884_372FB0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit885_372FC0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit886_372FD0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit887_372FE0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit888_372FF0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit889_373000);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit890_373010);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit891_373020);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit892_373030);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit893_373040);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit894_373050);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit895_373060);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit896_373070);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit897_373080);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit898_373090);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit899_3730A0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit900_3730B0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit901_3730C0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit902_3730D0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit903_3730E0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit904_3730F0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit905_373100);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit906_373110);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit907_373120);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit908_373130);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit909_373140);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit910_373150);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit911_373160);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit912_373170);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit913_373180);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit914_373190);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit915_3731A0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit916_3731B0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit917_3731C0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit918_3731D0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit919_3731E0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit920_3731F0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit921_373200);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit922_373210);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit923_373220);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit924_373230);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit925_373240);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit926_373250);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit927_373260);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit928_373270);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit929_373280);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit930_373290);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit931_3732A0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit932_3732B0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit933_3732C0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit934_3732D0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit935_3732E0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit936_3732F0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit937_373300);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit938_373310);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit939_373320);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit940_373330);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit941_373340);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit942_373350);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit943_373360);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit944_373370);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit945_373380);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit946_373390);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit947_3733A0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit948_3733B0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit949_3733C0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit950_3733D0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit951_3733E0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit952_3733F0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit953_373400);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit954_373410);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit955_373420);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit956_373430);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit957_373440);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit958_373450);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit959_373460);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit960_373470);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit961_373480);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit962_373490);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit963_3734A0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit964_3734B0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit965_3734C0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit966_3734D0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit967_3734E0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit968_3734F0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit969_373500);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit970_373510);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit971_373520);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit972_373530);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit973_373540);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit974_373550);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit975_373560);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit976_373570);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit977_373580);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit978_373590);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit979_3735A0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit980_3735B0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit981_3735C0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit982_3735D0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit983_3735E0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit984_3735F0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit985_373600);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit986_373610);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit987_373620);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit988_373630);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit989_373640);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit990_373650);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit991_373660);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit992_373670);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit993_373680);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit994_373690);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit995_3736A0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit996_3736B0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit997_3736C0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit998_3736D0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit999_3736E0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1000_3736F0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1001_373700);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1002_373710);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1003_373720);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1004_373730);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1005_373740);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1006_373750);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1007_373760);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1008_373770);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1009_373780);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1010_373790);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1011_3737A0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1012_3737B0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1013_3737C0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1014_3737D0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1015_3737E0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1016_3737F0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1017_373800);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1018_373810);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1019_373820);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1020_373830);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1021_373840);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1022_373850);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1023_373860);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1024_373870);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1025_373880);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1026_373890);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1027_3738A0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1028_3738B0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1029_3738C0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1030_3738D0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1031_3738E0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1032_3738F0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1033_373900);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1034_373910);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1035_373920);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1036_373930);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1037_373940);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1038_373950);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1039_373960);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1040_373970);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1041_373980);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1042_373990);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1043_3739A0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1044_3739B0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1045_3739C0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1046_3739D0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", particleCcsAnmTbl);
+static const P_CCS particleCcsAnmTbl[245] = {
+    { "particle", "EFF_x000" },
+    { "particle", "EFF_x001" },
+    { "particle", "EFF_x002" },
+    { "particle", "EFF_x003" },
+    { "particle", "EFF_x004" },
+    { "particle", "EFF_x005" },
+    { "particle", "EFF_x006" },
+    { "particle", "EFF_x007" },
+    { "particle", "EFF_x008" },
+    { "particle", "EFF_x009" },
+    { "particle", "EFF_x010" },
+    { "particle", "EFF_x011" },
+    { "particle", "CMP_x012" },
+    { "particle", "CMP_x013a" },
+    { "particle", "CMP_x013b" },
+    { "particle", "CMP_x013c" },
+    { "particle", "EFF_x014" },
+    { "particle", "EFF_x015" },
+    { "particle", "EFF_x016" },
+    { "particle", "EFF_x017" },
+    { "particle", "EFF_x018" },
+    { "particle", "EFF_x019" },
+    { "particle", "EFF_x020" },
+    { "particle", "EFF_x021" },
+    { "particle", "EFF_x022" },
+    { "particle", "EFF_x023" },
+    { "particle", "EFF_x024" },
+    { "particle", "EFF_x025" },
+    { "particle", "EFF_x026" },
+    { "particle", "EFF_x027" },
+    { "particle", "EFF_x028" },
+    { "particle", "EFF_x029" },
+    { "particle", "CMP_x030" },
+    { "particle", "CMP_x031" },
+    { "particle", "CMP_x032" },
+    { "particle", "CMP_x033" },
+    { "particle", "EFF_x034" },
+    { "particle", "EFF_x035" },
+    { "particle", "CMP_x036a" },
+    { "particle", "CMP_x036b" },
+    { "particle", "CMP_x036c" },
+    { "particle", "CMP_x036d" },
+    { "particle", "CMP_x037" },
+    { "particle", "CMP_x038" },
+    { "particle", "EFF_x039" },
+    { "particle", "ANM_x040" },
+    { "particle", "CMP_x041" },
+    { "particle", "CMP_x042" },
+    { "drain", "CMP_x043" },
+    { "drain", "EFF_x044" },
+    { "particle", "EFF_x047" },
+    { "particle", "CMP_x048" },
+    { "particle", "CMP_x049" },
+    { "particle", "CMP_x050" },
+    { "particle", "CMP_x051" },
+    { "particle", "ANM_x052" },
+    { "particle", "CMP_x053" },
+    { "particle", "EFF_x054" },
+    { "particle", "CMP_x060" },
+    { "particle", "EFF_x061" },
+    { "particle", "EFF_x063" },
+    { "particle", "EFF_x064" },
+    { "particle", "EFF_x065" },
+    { "particle", "EFF_x066" },
+    { "particle", "EFF_x067" },
+    { "particle", "EFF_x068" },
+    { "particle", "ANM_x071" },
+    { "particle", "CMP_x100" },
+    { "particle", "CMP_x101a" },
+    { "particle", "CMP_x101b" },
+    { "particle", "CMP_x101c" },
+    { "particle", "CMP_x101d" },
+    { "particle", "CMP_x102a" },
+    { "particle", "CMP_x102b" },
+    { "particle", "CMP_x102c" },
+    { "particle", "CMP_x102d" },
+    { "particle", "CMP_x201a" },
+    { "particle", "CMP_x201b" },
+    { "particle", "CMP_x201c" },
+    { "particle", "CMP_x201d" },
+    { "particle", "CMP_x202a" },
+    { "particle", "CMP_x202b" },
+    { "particle", "CMP_x202c" },
+    { "particle", "CMP_x202d" },
+    { "particle", "CMP_x300" },
+    { "particle", "CMP_x302" },
+    { "particle", "ANM_x305" },
+    { "particle", "CMP_x401a_1" },
+    { "particle", "CMP_x401b_1" },
+    { "particle", "CMP_x401c_1" },
+    { "particle", "CMP_x401d_1" },
+    { "particle", "EFF_x402" },
+    { "particle", "CMP_x403" },
+    { "particle", "CMP_x500" },
+    { "particle", "ANM_x501" },
+    { "particle", "ANM_x502" },
+    { "particle", "CMP_x601" },
+    { "particle", "CMP_x604" },
+    { "particle", "ANM_x603" },
+    { "particle", "EFF_x701" },
+    { "particle", "EFF_x702" },
+    { "particle", "CLT_x000" },
+    { "particle", "CLT_x000c1" },
+    { "particle", "CLT_x000c2" },
+    { "particle", "CLT_x000c3" },
+    { "particle", "CLT_x000c4" },
+    { "particle", "CLT_x000c5" },
+    { "particle", "CLT_x000c6" },
+    { "particle", "CLT_x000c7" },
+    { "particle", "CLT_x001" },
+    { "particle", "CLT_x001c1" },
+    { "particle", "CLT_x001c2" },
+    { "particle", "CLT_x001c3" },
+    { "particle", "CLT_x001c4" },
+    { "particle", "CLT_x001c5" },
+    { "particle", "CLT_x001c6" },
+    { "particle", "CLT_x001c7" },
+    { "particle", "CLT_x001c8" },
+    { "particle", "CLT_x002" },
+    { "particle", "CLT_x002c1" },
+    { "particle", "CLT_x002c2" },
+    { "particle", "CLT_x002c3" },
+    { "particle", "CLT_x002c4" },
+    { "particle", "CLT_x002c5" },
+    { "particle", "CLT_x002c6" },
+    { "particle", "CLT_x003" },
+    { "particle", "CLT_x003c1" },
+    { "particle", "CLT_x003c2" },
+    { "particle", "CLT_x003c3" },
+    { "particle", "CLT_x003c4" },
+    { "particle", "CLT_x003c5" },
+    { "particle", "CLT_x003c6" },
+    { "particle", "CLT_x004" },
+    { "particle", "CLT_x004c1" },
+    { "particle", "CLT_x005" },
+    { "particle", "CLT_x005c1" },
+    { "particle", "CLT_x005c2" },
+    { "particle", "CLT_x005c3" },
+    { "particle", "CLT_x005c4" },
+    { "particle", "CLT_x005c5" },
+    { "particle", "CLT_x005c6" },
+    { "particle", "CLT_x006" },
+    { "particle", "CLT_x006c1" },
+    { "particle", "CLT_x007" },
+    { "particle", "CLT_x007c1" },
+    { "particle", "CLT_x007c2" },
+    { "particle", "CLT_x007c3" },
+    { "particle", "CLT_x007c4" },
+    { "particle", "CLT_x008" },
+    { "particle", "CLT_x008c1" },
+    { "particle", "CLT_x009" },
+    { "particle", "CLT_x009c1" },
+    { "particle", "CLT_x009c2" },
+    { "particle", "CLT_x009c3" },
+    { "particle", "CLT_x010" },
+    { "particle", "CLT_x010c1" },
+    { "particle", "CLT_x011" },
+    { "particle", "CLT_x011c1" },
+    { "particle", "CLT_x011c2" },
+    { "particle", "CLT_x012" },
+    { "particle", "CLT_x012c1" },
+    { "particle", "CLT_x030" },
+    { "particle", "CLT_x030c1" },
+    { "particle", "CLT_x030c2" },
+    { "particle", "CLT_x030c3" },
+    { "particle", "CLT_x030c4" },
+    { "particle", "CLT_x030c5" },
+    { "particle", "CLT_x030c6" },
+    { "particle", "CLT_x031" },
+    { "particle", "CLT_x031c1" },
+    { "particle", "CLT_x031c2" },
+    { "particle", "CLT_x031c3" },
+    { "particle", "CLT_x031c4" },
+    { "particle", "CLT_x031c5" },
+    { "particle", "CLT_x031c6" },
+    { "particle", "CLT_x033" },
+    { "particle", "CLT_x033c1" },
+    { "particle", "CLT_x033c2" },
+    { "particle", "CLT_x033c3" },
+    { "particle", "CLT_x033c4" },
+    { "particle", "CLT_x033c5" },
+    { "particle", "CLT_x033c6" },
+    { "particle", "CLT_x036" },
+    { "particle", "CLT_x036c1" },
+    { "particle", "CLT_x036" },
+    { "particle", "CLT_x036c1" },
+    { "particle", "CLT_x036" },
+    { "particle", "CLT_x036c1" },
+    { "particle", "CLT_x036" },
+    { "particle", "CLT_x036c1" },
+    { "particle", "CLT_x037" },
+    { "particle", "CLT_x037c1" },
+    { "particle", "CLT_x037c2" },
+    { "particle", "CLT_x037c3" },
+    { "particle", "CLT_x037c4" },
+    { "particle", "CLT_x037c5" },
+    { "particle", "CLT_x037c6" },
+    { "particle", "CLT_x003" },
+    { "particle", "CLT_x003c1" },
+    { "particle", "CLT_x003c2" },
+    { "particle", "CLT_x003c3" },
+    { "particle", "CLT_x003c4" },
+    { "particle", "CLT_x003c5" },
+    { "particle", "CLT_x003c6" },
+    { "particle", "CLT_x039" },
+    { "particle", "CLT_x039c1" },
+    { "particle", "CLT_x039c2" },
+    { "particle", "CLT_x039c3" },
+    { "particle", "CLT_x039c4" },
+    { "particle", "CLT_x039c5" },
+    { "particle", "CLT_x041" },
+    { "particle", "CLT_x041c1" },
+    { "particle", "CLT_x041c2" },
+    { "particle", "CLT_x041c3" },
+    { "particle", "CLT_x041c4" },
+    { "particle", "CLT_x041c5" },
+    { "particle", "CLT_x041c6" },
+    { "particle", "CLT_x030" },
+    { "particle", "CLT_x030c1" },
+    { "particle", "CLT_x030c2" },
+    { "particle", "CLT_x030c3" },
+    { "particle", "CLT_x030c4" },
+    { "particle", "CLT_x030c5" },
+    { "particle", "CLT_x030c6" },
+    { "particle", "CLT_x031" },
+    { "particle", "CLT_x031c1" },
+    { "particle", "CLT_x031c2" },
+    { "particle", "CLT_x031c3" },
+    { "particle", "CLT_x031c4" },
+    { "particle", "CLT_x031c5" },
+    { "particle", "CLT_x031c6" },
+    { "particle", "CLT_x007" },
+    { "particle", "CLT_x007c1" },
+    { "particle", "CLT_x007c2" },
+    { "particle", "CLT_x007c3" },
+    { "particle", "CLT_x007c4" },
+    { "particle", "CLT_x007c5" },
+    { "particle", "CLT_x061" },
+    { "particle", "CLT_x061c1" },
+    { "particle", "CLT_x061c2" },
+    { "particle", "CLT_x061c3" },
+    { "particle", "CLT_x061c4" },
+    { "particle", "CLT_x061c5" },
+    { "particle", "CLT_x300" },
+    { "particle", "CLT_x300c1" },
+};
 void ccThParticleDelete(void*);
 void ccThParticleStrDelete(void*);
 
@@ -462,73 +520,65 @@ void ccParticleHeal(ccChar* cp, int)
     gp->syncPos = p;
     ccParticleCtrlAddGenerator(gp);
 }
-#ifdef NON_MATCHING
-// The generator result and &v[2] are kept in different registers.
-void ccParticleCritical(ccChar* cp)
+void ccParticleCritical(ccChar* target)
 {
-    sceVu0FVECTOR v;
     ccParticleGenerator* gp;
-    ccEffect* ep;
+    ccEffect* eff;
+    sceVu0FVECTOR pos;
 
-    *(u_long128*)v = 0;
-    v[2] = 0.5f * cp->base->height;
+    __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+    pos[2] = 0.5f * target->base->height;
     gp = new ccParticleGenerator(&particleGeneratorTbl[59], 0, 0, 0, 0);
-    SetSyncPos(gp, cp->pos);
-    sceVu0CopyVector(gp->offset, v);
+    SetSyncPos(gp, PosOf(target));
+    sceVu0CopyVector(gp->offset, pos);
     ccParticleCtrlAddGenerator(gp);
-    ep = ccNewEffect(0x97);
-    if (ep) {
-        sceVu0CopyVector(v, cp->pos);
-        v[2] += 0.5f * cp->base->height;
-        sceVu0CopyVector(ep->offset, v);
-        ep->lifeTime = 50;
-        ep->velocity = 10.0f;
-        ep->temp[0] = 0;
-        ep->effPtr->SetRenderState(S_ZENABLE, 0);
-        ep->layer = effSBL;
+    eff = ccNewEffect(0x97);
+    if (eff) {
+        sceVu0CopyVector(pos, target->pos);
+        pos[2] += 0.5f * target->base->height;
+        sceVu0CopyVector(eff->offset, pos);
+        eff->lifeTime = 50;
+        eff->velocity = 10.0f;
+        eff->temp[0].i = 0;
+        static_cast<ccEff*>(eff->effPtr)->SetRenderState(S_ZENABLE, 0);
+        eff->layer = effSBL;
     }
-    sceVu0CopyVector(v, cp->pos);
-    if (checkCameraShakeRange(v)) {
+    sceVu0CopyVector(pos, target->pos);
+    if (checkCameraShakeRange(pos)) {
         cameraShake(0, 2, 2, 0);
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleCritical__FP6ccChar);
-#endif
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleDying__FP6ccChar);
-#ifdef NON_MATCHING
-// The generator result and &v[2] are kept in different registers.
-void ccParticleNoDamage(ccChar* cp)
-{
-    sceVu0FVECTOR v;
-    ccParticleGenerator* gp;
-    ccEffect* ep;
 
-    *(u_long128*)v = 0;
-    v[2] = 15.0f + cp->base->height;
+INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleDying__FP6ccChar);
+void ccParticleNoDamage(ccChar* target)
+{
+    ccParticleGenerator* gp;
+    ccEffect* eff;
+    sceVu0FVECTOR pos;
+
+    __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+    pos[2] = 15.0f + target->base->height;
     gp = new ccParticleGenerator(&particleGeneratorTbl[207], 0, 0, 0, 0);
-    SetSyncPos(gp, cp->pos);
-    sceVu0CopyVector(gp->offset, v);
+    SetSyncPos(gp, PosOf(target));
+    sceVu0CopyVector(gp->offset, pos);
     ccParticleCtrlAddGenerator(gp);
     gp = new ccParticleGenerator(&particleGeneratorTbl[208], 0, 0, 0, 0);
-    SetSyncPos(gp, cp->pos);
-    sceVu0CopyVector(gp->offset, v);
+    SetSyncPos(gp, PosOf(target));
+    sceVu0CopyVector(gp->offset, pos);
     ccParticleCtrlAddGenerator(gp);
-    ep = ccNewEffect(0x98);
-    if (ep) {
-        sceVu0CopyVector(v, cp->pos);
-        v[2] += 0.5f * cp->base->height;
-        sceVu0CopyVector(ep->offset, v);
-        ep->lifeTime = 50;
-        ep->velocity = 10.0f;
-        ep->temp[0] = 0;
-        ep->effPtr->SetRenderState(S_ZENABLE, 0);
-        ep->layer = effSBL;
+    eff = ccNewEffect(0x98);
+    if (eff) {
+        sceVu0CopyVector(pos, target->pos);
+        pos[2] += 0.5f * target->base->height;
+        sceVu0CopyVector(eff->offset, pos);
+        eff->lifeTime = 50;
+        eff->velocity = 10.0f;
+        eff->temp[0].i = 0;
+        static_cast<ccEff*>(eff->effPtr)->SetRenderState(S_ZENABLE, 0);
+        eff->layer = effSBL;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleNoDamage__FP6ccChar);
-#endif
+
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleAttributeCritical__FP6ccChar);
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleAttributeGuard__FP6ccCharP6ccChar);
 void ccParticleExplode(float* pos, float* speed, float scale, int type)
@@ -598,20 +648,20 @@ ccParticleCtrl::~ccParticleCtrl()
 {
     FreeParticleCtrl();
 }
-#ifdef NON_MATCHING
-// Needs particleCcsAnmTbl migrated from its INCLUDE_RODATA blob.
-void ccParticleCtrl::InitParticleCtrl(int strFlag)
+void ccParticleCtrl::InitParticleCtrl(int sw)
 {
-    ccParticle* p;
     int i;
+    ccStream* ccs;
+    ccParticle* p2;
 
     for (i = 0; i < 245; i++) {
-        particleCcsAdrs[i] = ccStream::GetCCSAdrs(particleCcsAnmTbl[i].ccs)->GetChunkAdrsF(particleCcsAnmTbl[i].anm, 0);
+        ccs = ccStream::GetCCSAdrs(particleCcsAnmTbl[i].ccs);
+        particleCcsAdrs[i] = ccs->GetChunkAdrsF(particleCcsAnmTbl[i].anm, 0);
     }
     gTop = 0;
     gTail = 0;
-    this->strFlag = strFlag;
-    if (strFlag) {
+    this->strFlag = sw;
+    if (sw) {
         pWork = particlesStr;
         pMax = 150;
     }
@@ -622,13 +672,11 @@ void ccParticleCtrl::InitParticleCtrl(int strFlag)
     gNum = 0;
     pNum = 0;
     particleSearch = 0;
-    for (i = 0, p = pWork; i < pMax; i++, p++) {
-        p->texID = -1;
+    for (i = 0, p2 = pWork; i < pMax; i++, p2++) {
+        p2->texID = -1;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", InitParticleCtrl__14ccParticleCtrlFi);
-#endif
+
 void ccParticleCtrl::FreeParticleCtrl()
 {
     ccParticleGenerator* gp;
@@ -683,36 +731,35 @@ ccParticle* ccParticleCtrl::GenerateParticle()
     }
     return 0;
 }
-#ifdef NON_MATCHING
-// Retail enters the predecessor search directly from the head test.
-void ccParticleCtrl::DelGenerator(ccParticleGenerator* gp)
+#pragma dont_inline on
+
+void ccParticleCtrl::DelGenerator(ccParticleGenerator* p)
 {
-    ccParticleGenerator* prev;
+    ccParticleGenerator* gp;
 
-    if (!gTop) {
-        return;
-    }
-    if (gTop == gp) {
-        gTop = gTop->next;
-        if (!gTop) {
-            gTail = 0;
+    gp = gTop;
+    if (gp) {
+        if (gp == p) {
+            gTop = gp->next;
+            if (!gTop) {
+                gTail = 0;
+            }
         }
-    }
-    else {
-        ccParticleGenerator* g;
-
-        for (prev = gTop; (g = prev->next) != gp; prev = g) {
+        else {
+            while (gp->next != p) {
+                gp = gp->next;
+            }
+            gp->next = gp->next->next;
+            if (!gp->next) {
+                gTail = gp;
+            }
         }
-        prev->next = g->next;
-        if (!prev->next) {
-            gTail = prev;
-        }
+        gNum--;
     }
-    gNum--;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", DelGenerator__14ccParticleCtrlFP19ccParticleGenerator);
-#endif
+
+#pragma dont_inline off
+
 void ccParticleCtrl::Main()
 {
     int i;
@@ -790,6 +837,7 @@ ccConditionEffect* setConditionEffect(ccChar* cp)
     ep = new ccConditionEffect(cp, ConditionNumOf(cp));
     return ep;
 }
+
 void killConditionEffect(ccConditionEffect* ce)
 {
     if (ce) {
@@ -804,8 +852,6 @@ void deleteConditionEffect(ccConditionEffect* ce)
         delete ce;
     }
 }
-#ifdef NON_MATCHING
-// Retail recomputes the table index after each allocation.
 void startParticleEffect(ccChar* cp, int num)
 {
     int i;
@@ -822,7 +868,7 @@ void startParticleEffect(ccChar* cp, int num)
         if (ep->geneNum[i] != -1) {
             gp = new ccParticleGenerator(&particleGeneratorTbl[ep->geneNum[i]], 0, 0, 0, 0);
             if (gp->gSyncFlag) {
-                *(u_long128*)pos = 0;
+                __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
                 pos[2] = ep->offset[i];
                 if (ep->sync[i] == 2) {
                     pos[2] += head;
@@ -831,7 +877,7 @@ void startParticleEffect(ccChar* cp, int num)
                     pos[2] += half;
                 }
                 sceVu0CopyVector(gp->offset, pos);
-                SetSyncPos(gp, cp->pos);
+                SetSyncPos(gp, PosOf(cp));
             }
             else {
                 sceVu0CopyVector(pos, cp->pos);
@@ -842,9 +888,7 @@ void startParticleEffect(ccChar* cp, int num)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", startParticleEffect__FP6ccChari);
-#endif
+
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", startParticleEffect2__FPA4_fPA4_fiPi);
 void startParticleGenerator(ccParticleGenerator* gp)
 {
