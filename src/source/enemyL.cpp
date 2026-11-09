@@ -1275,6 +1275,11 @@ inline void SetFarDown(ccOmniLight* l, float end = 1500.0f)
     l->farDownEnd2 = end * end;
 }
 
+inline void ccOmniLight::SetColor(unsigned int col, float rate)
+{
+    ccSetColor(color, col, rate);
+}
+
 void ccEnemyL::initELG()
 {
     ccMaterialChunk* mater;
@@ -1320,7 +1325,7 @@ void ccEnemyL::initELG()
             for (i = 0; i < 2; i++) {
                 lgt[i]->farDownStart = 0.0f;
                 SetFarDown(lgt[i]);
-                ccSetColor(lgt[i]->color, m1, 1.0f);
+                lgt[i]->SetColor(m1, 1.0f);
             }
         }
         break;

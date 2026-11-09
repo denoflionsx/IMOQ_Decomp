@@ -732,25 +732,10 @@ of that store, and the original store stays at the join.
 candidate with `ccAbs` written as `return x < 0.0f ? -x : x;`. The equivalent `if`
 form changes operand evaluation order.
 
-An inline function's modified parameters and locals are numbered in the order they first
-appear in its body; the earliest is colored first. libcc3d's `AddPacketAfter` copies
-`tail` into a local `end` before its tag test, so `ccSetModelPacket` colors the tail
-cursor before the tag cursor, as retail does. The tag step is pointer arithmetic
-(`tag += tag->qwc + 1`); the byte-offset form reads `qwc` through the copied tag.
-
 A cast in an inline helper's argument path can stop the IR optimizer from sharing a
 load while still sharing its base. `ccEnemyL::animColor` passes its `ccObj` to a helper
 taking `ccCoord*` and casts back. The 8/9 case then reloads `model` through the shared
 `bobj0`, while the default case reuses the first load.
-
-Dead-statement knobs shift every float node after them by a fixed amount: 128 bytes for
-`(void)0;` and 56 for `{}` here. To pick one, dump the arena above the call's first node
-when it is created (`arenadump.sh`), compute the shifts that put nonzero `hascall` bytes
-under the nodes that must move, and build that shift from knobs. This placed
-`ccEnemyL::moveELG`'s case 4 and `ccBoss08_c::OnThinkLaser`'s `EntryFlash`.
-A node in an arena block first allocated by the current function is fresh: its byte is
-zero under Wibo whatever the shift. That is why `ccBoss08_b::OnThinkRandomDrive`'s
-`SpdDown(0.0f, 5.0f)` order cannot be reproduced.
 
 When one local is reused for unrelated live ranges, the use-def pass splits it. The local
 keeps its first range, and later ranges become new low-index temporaries that are colored
@@ -2562,11 +2547,10 @@ their padding and jump tables in retail order. The compiled partial
 unit owns its fallback rodata; linking the extracted assembly rodata alongside
 it would define the same literal symbols twice.
 
-The expanded shared stream declarations invalidate the old provisional
-scheduling in `ccEnemyL::setExtendSkill` and the provisional arena-dependent
-`moveELG` match. Their C++ bodies remain available under `NON_MATCHING`, with
-retail fallbacks linked until scheduling is recovered
-without further compiler-state workarounds.
+`ccEnemyL::setExtendSkill` remains native. The light-colour setup in
+`initELG` uses the declared `ccOmniLight::SetColor` inline API; passing the
+light object preserves the load before its rate argument. `moveELG` retains
+a clean `NON_MATCHING` draft pending reconstruction of its action helpers.
 
 `ccPlayer::Attack` retains the trailing integer parameter present in its retail
 mangled name, although DWARF omits it and the body does not read it. Its item
