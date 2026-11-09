@@ -13,6 +13,7 @@
 #include "system/libcc3d_blt.h"
 #include "system/libcc3d_tex.h"
 #include "system/libcc3d_eff.h"
+#include "system/libhit.h"
 #include "system/sysblt.h"
 #include "system/sysmem.h"
 #include "system/sysview.h"
@@ -25,18 +26,8 @@ class ccModelHitChunk : public ccChunkBasis {
 public:
     /* 0x08 */ ccModelHitChunk* next;
     /* 0x0C */ int unk0C;
-    /* 0x10 */ void* data;
+    /* 0x10 */ HIT_MODEL* data;
 };
-
-class ccModelHit {
-public:
-    /* 0x00 */ char unk00[0xC];
-    /* 0x0C */ void* data;
-    /* 0x10 */ char unk10[0x90];
-
-    ccModelHit();
-    ~ccModelHit();
-}; /* size 0xa0 */
 
 class ccMmatChunk : public ccChunkBasis {
 public:
@@ -1604,18 +1595,117 @@ int ccEffObj::CheckAnimate()
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Init__7ccClumpFP12ccClumpChunk);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", __dt__7ccClumpFv);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Duplicate__7ccClumpFUi);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", HitEnable__7ccClumpFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", HitEnable__7ccClumpFi);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", HitDisable__7ccClumpFv);
+void ccClump::HitEnable()
+{
+    int i;
+
+    for (i = 0; i < objNum; i++) {
+        switch (objTbl[i]->ccstag) {
+        case 0x100:
+            if (((ccObj*)objTbl[i])->model && ((ccObj*)objTbl[i])->model->hit) {
+                ((ccObj*)objTbl[i])->model->hit->HitEnable(0);
+            }
+            break;
+        }
+    }
+}
+inline void ccModel::HitEnable(int type)
+{
+    if (hit) {
+        hit->HitEnable(0);
+        hit->type = type;
+    }
+}
+
+void ccClump::HitEnable(int type)
+{
+    int i;
+
+    for (i = 0; i < objNum; i++) {
+        switch (objTbl[i]->ccstag) {
+        case 0x100:
+            if (((ccObj*)objTbl[i])->model) {
+                ((ccObj*)objTbl[i])->model->HitEnable(type);
+            }
+            break;
+        }
+    }
+}
+void ccClump::HitDisable()
+{
+    int i;
+
+    for (i = 0; i < objNum; i++) {
+        switch (objTbl[i]->ccstag) {
+        case 0x100:
+            if (((ccObj*)objTbl[i])->model && ((ccObj*)objTbl[i])->model->hit) {
+                ((ccObj*)objTbl[i])->model->hit->HitDisable();
+            }
+            break;
+        }
+    }
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetHitMatrix__7ccClumpFP7ccCoord);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetHitMatrix__7ccClumpFPA4_f);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", GetObjAdrsF__7ccClumpFPCciP19ccSubstSearchResult);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ChangeTex__7ccClumpFP10ccTexChunkP15ccMaterialChunk);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ChangeClut__7ccClumpFP11ccClutChunkP11ccClutChunk);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ChangeClut__7ccClumpFP11ccClutChunkP15ccMaterialChunk);
+#ifdef NON_MATCHING
+// Loop-invariant setup is hoisted in a different order.
+void ccClump::SetFogSw(int sw)
+{
+    int i;
+
+    for (i = 0; i < objNum; i++) {
+        switch (objTbl[i]->ccstag) {
+        case 0x100:
+            ((ccObj*)objTbl[i])->fogSW = sw;
+            break;
+        case 0xE00:
+            ((ccEffObj*)objTbl[i])->eff.SetPrim((((ccEffObj*)objTbl[i])->eff.GetPrim() & ~0x20) | ((sw & 0xFFFF) << 5));
+            break;
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetFogSw__7ccClumpFi);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetShadowSw__7ccClumpFi);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetTransparency__7ccClumpFf);
+#endif
+void ccClump::SetShadowSw(int sw)
+{
+    int i;
+
+    for (i = 0; i < objNum; i++) {
+        switch (objTbl[i]->ccstag) {
+        case 0x100:
+            ((ccObj*)objTbl[i])->shadowSW = sw;
+            break;
+        }
+    }
+}
+inline void ccCoord::SetTransparency(float t)
+{
+    localtp = t;
+    if (flag & 1) {
+        flag |= 4;
+    }
+    else {
+        worldtp = t;
+    }
+}
+
+void ccClump::SetTransparency(float t)
+{
+    int i;
+
+    for (i = 0; i < objNum; i++) {
+        switch (objTbl[i]->ccstag) {
+        case 0x100:
+            objTbl[i]->SetTransparency(t);
+            break;
+        }
+    }
+}
 // DMA tag bytes for vertexNum vertices, sent in 48-vertex blocks.
 unsigned int ccModelDmaTag_GetUseSize(unsigned int vertexNum, unsigned short type)
 {

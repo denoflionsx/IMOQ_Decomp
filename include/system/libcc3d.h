@@ -73,6 +73,9 @@ public:
 #ifdef CCCOORD_TRANSPARENCY
     float _GetTransparency();
 #endif
+#ifdef LIBCC3D_IMPL
+    void SetTransparency(float t);
+#endif
 
     void UpdateLWMatrix()
     {
@@ -113,6 +116,10 @@ public:
     void SetHitMatrix(ccCoord* coord);
     void HitEnable();
     void HitDisable();
+#ifdef LIBCC3D_IMPL
+    void HitEnable(int type);
+    void SetShadowSw(int sw);
+#endif
 }; /* size 0xa0 */
 typedef char check_size_ccClump[sizeof(ccClump) == 0xa0 ? 1 : -1];
 
@@ -486,6 +493,7 @@ public:
     void SetUV(int u, int v, ccMaterialChunk* check, int mask);
     void SetUseMaterialTbl();
     void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
+    void HitEnable(int type);
 #endif
 }; /* size 0x40 */
 typedef char check_size_ccModel[sizeof(ccModel) == 0x40 ? 1 : -1];
