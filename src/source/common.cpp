@@ -170,10 +170,9 @@ ccChar::~ccChar()
     }
 }
 
-#ifdef NON_MATCHING
 void ccChar::EntryAffect(ccChar* ch, short t, short p0, short p1, short p2)
 {
-    if (ccCheckTarget(this) && (!(base->type & 0xE0) || affectType != 13)) {
+    if (ccCheckTarget(this) != 0 && (!(base->type & 0xE0) || affectType != 13)) {
         if (t == 5) {
             condition.hold = 1;
             return;
@@ -214,9 +213,6 @@ void ccChar::EntryAffect(ccChar* ch, short t, short p0, short p1, short p2)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/common", EntryAffect__6ccCharFP6ccCharssss);
-#endif
 
 #ifdef NON_MATCHING
 int ccChar::Draw()
@@ -873,15 +869,14 @@ void ccStoreSpcCondition()
     }
 }
 
-#ifdef NON_MATCHING
 void ccStoreSpcConditionOne(ccChar* ch)
 {
     ccStoreCondition* con;
     ccSpcParam* param;
     int i;
+    con = storeCondition;
     param = (ccSpcParam*)ch->personality;
     i = ch->base->id;
-    con = storeCondition;
     con[i].condition.dead = ch->condition.dead;
     con[i].condition.hold = ch->condition.hold;
     con[i].condition.drainHP = ch->condition.drainHP;
@@ -907,20 +902,21 @@ void ccStoreSpcConditionOne(ccChar* ch)
     con[i].maxSP = ch->maxSP;
     con[i].conditionNum = ch->conditionNum;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/common", ccStoreSpcConditionOne__FP6ccChar);
-#endif
 
-#ifdef NON_MATCHING
+inline int FieldOf(ccGame* g)
+{
+    return g->field;
+}
+
 void ccRestoreSpcCondition(ccChar* ch)
 {
     int i;
     ccStoreCondition* con;
     ccSpcParam* param;
-    if ((game->area != 1 || game->field != 13 || saveData->eventStatus[39] != 1) && game->area != 0 && game->areaPrev != -1) {
+    if ((game->area != 1 || FieldOf(game) != 13 || saveData->eventStatus[39] != 1) && game->area != 0 && game->areaPrev != -1) {
+        con = storeCondition;
         i = ch->base->id;
         param = (ccSpcParam*)ch->personality;
-        con = storeCondition;
         ch->condition.dead = con[i].condition.dead;
         ch->condition.hold = con[i].condition.hold;
         ch->condition.drainHP = con[i].condition.drainHP;
@@ -947,9 +943,6 @@ void ccRestoreSpcCondition(ccChar* ch)
         ch->conditionNum = con[i].conditionNum;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/common", ccRestoreSpcCondition__FP6ccChar);
-#endif
 
 #ifdef NON_MATCHING
 void ccClearSpcCondition()
@@ -2685,18 +2678,14 @@ ccEquipmentParam* ccGetEquipParam(int type, int i)
     return eq;
 }
 
-#ifdef NON_MATCHING
 ccEquipmentParam* ccGetEquipParam(int i)
 {
-    int low;
     int hi;
-    low = i & 0xFFFF;
+    int low;
     hi = i >> 16;
+    low = i & 0xFFFF;
     return ccGetEquipParam(hi, low);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/common", ccGetEquipParam__Fi);
-#endif
 
 ccEquipmentParam* ccGetJobWeaponParam(int job, int i)
 {
