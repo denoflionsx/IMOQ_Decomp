@@ -1265,3 +1265,14 @@ EE GCC 2.9 reproduces all five functions. The worker and its queue, semaphore,
 C. Explicit BSS sections keep the zero-initialized objects out of this
 compiler profile's initialized data; the queue retains its eight-byte alignment.
 Only the semaphore fields and thread fields written by retail are initialized.
+
+
+`sdk/__kernel_tanf.c` restores the float tangent kernel and its thirteen
+coefficients. Typed m2c agrees with the
+[newlib reference](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/kf_tan.c),
+including the quarter-pi reduction and compensated reciprocal. The reciprocal
+path clears twelve low significand bits in both operands before evaluating
+the correction. Exact hexadecimal coefficients preserve the retail table.
+EE GCC 2.96 with `-fno-builtin` retains the tiny-input `fabsf` call, and R4000
+assembler scheduling preserves FPU-transfer delays. The complete function
+and coefficient table link from C.
