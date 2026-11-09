@@ -7,27 +7,144 @@
 #include "libvu0.h"
 #include "system/syshelper.h"
 #include "system/libcc3d.h"
+#include "system/libcc3d_blt.h"
+#include "system/libcc3d_tex.h"
+// Retail emits ccBltData's inline members unscheduled.
+#pragma schedule off
+#include "system/sysblt.h"
+#pragma schedule on
+#include "system/sysmem.h"
 #include "system/system.h"
 
 float lightVector[4] = { 0.0f, 0.0f, -1.0f, 0.0f };
 
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Init__11ccClutChunkFP12ccChunkIndexP15ccClutChunkDesc);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", __dt__11ccClutChunkFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", AddBltGrp__11ccClutChunkFP12ccChunkIndex);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetBltData__11ccClutChunkFP15ccClutChunkDesc);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", DelBltData__11ccClutChunkFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetBuffAdrs__11ccClutChunkFss);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", __dt__10ccClutRollFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ClearRollRange__10ccClutRollFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Init__10ccTexChunkFP12ccChunkIndexP12ccChunkIndexP14ccTexChunkDesc);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", __dt__10ccTexChunkFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", __dt__9ccBltDataFv);
+void ccClutChunk::Init(ccChunkIndex* index, ccClutChunkDesc* desc)
+{
+    this->index = index;
+    bltData = 0;
+    bltGrpChunk = 0;
+    dupBltData = 0;
+    dupGrpChunk = 0;
+    *(unsigned long*)&tex0 = SCE_GS_SET_TEX0(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1);
+    SetBltData(desc);
+}
+ccClutChunk::~ccClutChunk()
+{
+    if (dupBltData && bltData) {
+        delete bltData;
+    }
+    if (dupGrpChunk && bltGrpChunk) {
+        bltGrpChunk->DelChunk(this);
+    }
+}
+void ccClutChunk::AddBltGrp(ccChunkIndex* index)
+{
+    bltGrpChunk = ccBltGrpChunk::SearchChunk(index);
+    bltGrpChunk->AddChunk(this);
+    dupGrpChunk = 1;
+}
+void ccClutChunk::SetBltData(ccClutChunkDesc* desc)
+{
+    if (desc->psm == SCE_GS_PSMT8) {
+        w = 16;
+        h = 16;
+    }
+    else {
+        w = 8;
+        h = 2;
+    }
+    flag = desc->flag & 5;
+    cpsm = desc->cpsm;
+    psm = desc->psm;
+    tex0.CPSM = desc->cpsm;
+    if (dupBltData && bltData) {
+        delete bltData;
+    }
+    dupBltData = 1;
+    bltData = new ccBltData;
+    bltData->Init(1, desc->cpsm, w, h);
+    SetBuffAdrs(desc->pos.x, desc->pos.y);
+}
+void ccClutChunk::DelBltData()
+{
+    if (bltData && dupBltData) {
+        delete bltData;
+    }
+    bltData = 0;
+    dupBltData = 0;
+    flag &= ~3;
+}
+void ccClutChunk::SetBuffAdrs(short fx, short fy)
+{
+    short adrs;
+
+    adrs = ccGetBuffAdrs(cpsm, fx, fy);
+    if (bltData) {
+        bltData->SetBuffAdrs(adrs);
+    }
+    tex0.CBP = adrs;
+}
+ccClutRoll::~ccClutRoll()
+{
+    ClearRollRange();
+}
+void ccClutRoll::ClearRollRange()
+{
+    if (data) {
+        ccFree(data);
+        data = 0;
+    }
+    clutChunk = 0;
+    start = 0;
+    end = 0;
+}
+void ccTexChunk::Init(ccChunkIndex* index, ccChunkIndex* clutIndex, ccTexChunkDesc* desc)
+{
+    this->index = index;
+    this->clutIndex = clutIndex;
+    bltData = 0;
+    bltGrpChunk = 0;
+    dupBltData = 0;
+    dupGrpChunk = 0;
+    SetBltData(desc);
+}
+ccTexChunk::~ccTexChunk()
+{
+    if (dupBltData && bltData) {
+        delete[] bltData;
+    }
+    if (dupGrpChunk && bltGrpChunk) {
+        bltGrpChunk->DelChunk(this);
+    }
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", __ct__9ccBltDataFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", AddBltGrp__10ccTexChunkFP12ccChunkIndex);
+void ccTexChunk::AddBltGrp(ccChunkIndex* index)
+{
+    bltGrpChunk = ccBltGrpChunk::SearchChunk(index);
+    bltGrpChunk->AddChunk(this);
+    dupGrpChunk = 1;
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetBltData__10ccTexChunkFP14ccTexChunkDesc);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", DelBltData__10ccTexChunkFv);
+void ccTexChunk::DelBltData()
+{
+    if (dupBltData && bltData) {
+        delete[] bltData;
+    }
+    dupBltData = 0;
+    bltData = 0;
+    flag &= ~3;
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetBuffAdrs__10ccTexChunkFPs);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetBuffAdrs__10ccTexChunkFP9ccBuffPos);
+void ccTexChunk::SetBuffAdrs(ccBuffPos* pos)
+{
+    short buffAdrs[4];
+    int i;
+
+    for (i = 0; i <= mipmap; i++) {
+        buffAdrs[i] = ccGetBuffAdrs(psm, pos[i].x, pos[i].y);
+    }
+    SetBuffAdrs(buffAdrs);
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", __dt__10ccAnmChunkFv);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", __dt__13ccBltGrpChunkFv);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SearchChunk__13ccBltGrpChunkFP12ccChunkIndex);

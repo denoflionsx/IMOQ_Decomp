@@ -15,6 +15,15 @@ public:
     /* 0x30 */ ccBltGrpChunk* next;
     /* 0x34 */ int unk34; // Unknown field; retail size is 0x38.
 
+#ifdef LIBCC3D_IMPL
+    // Provisional header boundary: extra declarations change MWCC literal ordering.
+    ~ccBltGrpChunk();
+    static ccBltGrpChunk* SearchChunk(ccChunkIndex* index);
+    void AddChunk(class ccTexChunk* chunk);
+    void AddChunk(class ccClutChunk* chunk);
+    void DelChunk(class ccTexChunk* chunk);
+    void DelChunk(class ccClutChunk* chunk);
+#endif
     void LockBlt();
     void UnlockBlt();
     void MakePacketLoadData(ccLayer* layer);

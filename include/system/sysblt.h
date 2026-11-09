@@ -4,6 +4,9 @@
 #include "eetypes.h"
 #include "libdma.h"
 #include "libgraph.h"
+#ifdef LIBCC3D_IMPL
+#include "system/sysmem.h"
+#endif
 
 class ccLayer;
 
@@ -25,6 +28,25 @@ public:
     /* 0x18 */ sceGsTrxreg trxreg;
     /* 0x20 */ unsigned char dupFlag;
 
+#ifdef LIBCC3D_IMPL
+    // libcc3d was built against an earlier ccBltData: default construction,
+    // ccFree, and the global operator delete.
+    ccBltData()
+    {
+    }
+    ~ccBltData()
+    {
+        if (dupFlag) {
+            ccFree(dataAdrs);
+        }
+    }
+
+    // Points both transfer addresses at one VRAM block. The name is ours.
+    void SetBuffAdrs(short adrs)
+    {
+        bitbltbuf.DBP = bitbltbuf.SBP = adrs;
+    }
+#else
     ccBltData(unsigned char type, unsigned char psm, unsigned short w, unsigned short h)
     {
         Init(type, psm, w, h);
@@ -39,6 +61,7 @@ public:
     {
         _ccFree(p);
     }
+#endif
     void Init(unsigned char type, unsigned char psm, unsigned short w, unsigned short h);
     void MakePacketLoadDataSub(ccLayer* layer, int num, _sceDmaTag* tag);
     void MakePacketLoadDataSub(ccLayer* layer, _sceDmaTag* tag);
