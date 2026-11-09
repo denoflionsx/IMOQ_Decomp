@@ -1,4 +1,54 @@
+#define PARTICLE_IMPL
+
 #include "include_asm.h"
+#include "source/common.h"
+#include "source/particle.h"
+
+class ccParticle;
+
+class ccParticleCtrl {
+public:
+    /* 0x00 */ ccParticleGenerator* gTop;
+    /* 0x04 */ ccParticleGenerator* gTail;
+    /* 0x08 */ ccParticle* pWork;
+    /* 0x0C */ signed short gNum;
+    /* 0x0E */ signed short pNum;
+    /* 0x10 */ signed short pMax;
+    /* 0x12 */ signed short strFlag;
+    /* 0x14 */ signed int particleSearch;
+
+    ccParticleCtrl(int strFlag);
+    ~ccParticleCtrl();
+    void InitParticleCtrl(int strFlag);
+    void GenerateParticle();
+}; /* size 0x18 */
+
+// Status particles shown on a character, one generator per condition.
+class ccConditionEffect {
+public:
+    /* 0x00 */ ccParticleGenerator* gene[5];
+    /* 0x14 */ void* eff;
+    /* 0x18 */ unsigned int effSN;
+    /* 0x1C */ signed int now;
+
+    ccConditionEffect(ccChar* cp, int now);
+    ~ccConditionEffect();
+}; /* size 0x20 */
+
+extern void* particleCcsAdrs[245];
+
+void ccParticleCtrlAddGenerator(ccParticleGenerator* gp);
+int ccCheckParticleGenerator(ccParticleGenerator* gp);
+
+// File-local in retail; the assembly .sbss still owns them because MWCC packs
+// p2Num beside particleThreadStrFlag, while retail pads each short to a word.
+extern ccParticleCtrl* particleSystem;
+extern ccParticleCtrl* particleSystemStr;
+extern unsigned int generatorSerialNum;
+extern unsigned int particleSerialNum;
+extern unsigned short particleThreadStrFlag;
+extern unsigned short p2Num;
+extern int strEffectStopFlag;
 
 INCLUDE_RODATA("asm/main/nonmatchings/source/particle", oneVector);
 INCLUDE_RODATA("asm/main/nonmatchings/source/particle", Polyhedron82Table);
@@ -220,8 +270,17 @@ INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1045_3739C0);
 INCLUDE_RODATA("asm/main/nonmatchings/source/particle", lit1046_3739D0);
 INCLUDE_RODATA("asm/main/nonmatchings/source/particle", particleCcsAnmTbl);
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccThParticle__FPv);
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccThParticleDelete__FPv);
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccThParticleStrDelete__FPv);
+void ccThParticleDelete(void*)
+{
+    delete particleSystem;
+    particleSystem = 0;
+}
+void ccThParticleStrDelete(void*)
+{
+    delete particleSystemStr;
+    particleSystemStr = 0;
+    particleThreadStrFlag = 0;
+}
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleHitMark__FPf);
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleHeal__FP6ccChari);
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleCritical__FP6ccChar);
@@ -235,12 +294,25 @@ INCLUDE_ASM("asm/main/nonmatchings/source/particle", __ct__19ccParticleGenerator
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", __dt__19ccParticleGeneratorFv);
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", Generate__19ccParticleGeneratorFv);
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", Main__19ccParticleGeneratorFv);
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", ParticleKill__19ccParticleGeneratorFv);
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", ParticleDelete__19ccParticleGeneratorFv);
+void ccParticleGenerator::ParticleKill()
+{
+    if (ccCheckParticleGenerator(this)) {
+        killFlag = 2;
+    }
+}
+void ccParticleGenerator::ParticleDelete()
+{
+    if (ccCheckParticleGenerator(this)) {
+        killFlag = 3;
+    }
+}
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", Setup__10ccParticleFP19ccParticleGeneratoriii);
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", Main__10ccParticleFv);
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", MainStr__10ccParticleFv);
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", __ct__14ccParticleCtrlFi);
+ccParticleCtrl::ccParticleCtrl(int strFlag)
+{
+    InitParticleCtrl(strFlag);
+}
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", __dt__14ccParticleCtrlFv);
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", InitParticleCtrl__14ccParticleCtrlFi);
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", FreeParticleCtrl__14ccParticleCtrlFv);
@@ -249,15 +321,60 @@ INCLUDE_ASM("asm/main/nonmatchings/source/particle", DelGenerator__14ccParticleC
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", Main__14ccParticleCtrlFv);
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", __ct__17ccConditionEffectFP6ccChari);
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", __dt__17ccConditionEffectFv);
+#ifdef NON_MATCHING
+// Retail loads conditionNum before setting up the constructor's other arguments.
+ccConditionEffect* setConditionEffect(ccChar* cp)
+{
+    ccConditionEffect* ep;
+
+    ep = new ccConditionEffect(cp, cp->conditionNum);
+    return ep;
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", setConditionEffect__FP6ccChar);
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", killConditionEffect__FP17ccConditionEffect);
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", deleteConditionEffect__FP17ccConditionEffect);
+#endif
+void killConditionEffect(ccConditionEffect* ce)
+{
+    if (ce) {
+        ce->now = 0;
+        delete ce;
+    }
+}
+void deleteConditionEffect(ccConditionEffect* ce)
+{
+    if (ce) {
+        ce->now = -1;
+        delete ce;
+    }
+}
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", startParticleEffect__FP6ccChari);
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", startParticleEffect2__FPA4_fPA4_fiPi);
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", startParticleGenerator__FP19ccParticleGenerator);
+void startParticleGenerator(ccParticleGenerator* gp)
+{
+    ccParticleCtrlAddGenerator(gp);
+}
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleSetup__FiPfiiP19ccParticleGenerator);
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleAdrs__Fi);
+void* ccParticleAdrs(int t)
+{
+    return particleCcsAdrs[t];
+}
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleCtrlAddGenerator__FP19ccParticleGenerator);
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleCtrlParticleCountUp__Fv);
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleCtrlGenerateParticle__Fv);
+void ccParticleCtrlParticleCountUp()
+{
+    if (particleThreadStrFlag) {
+        particleSystemStr->pNum++;
+    }
+    else {
+        particleSystem->pNum++;
+    }
+}
+void ccParticleCtrlGenerateParticle()
+{
+    if (particleThreadStrFlag) {
+        particleSystemStr->GenerateParticle();
+    }
+    else {
+        particleSystem->GenerateParticle();
+    }
+}
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccCheckParticleGenerator__FP19ccParticleGenerator);
