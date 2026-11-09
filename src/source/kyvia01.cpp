@@ -472,7 +472,34 @@ int ccBossKyvia01::KyviaMagicDamage(float* pos)
     }
     return 1;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", SetBPos__13ccBossKyvia01Fv);
+// Scatters the six beam points around the disc.
+void ccBossKyvia01::SetBPos()
+{
+    sceVu0CopyVector(LPoint[0], DiscPos);
+    sceVu0CopyVector(LPoint[1], DiscPos);
+    sceVu0CopyVector(LPoint[2], DiscPos);
+    sceVu0CopyVector(LPoint[3], DiscPos);
+    sceVu0CopyVector(LPoint[4], DiscPos);
+    sceVu0CopyVector(LPoint[5], DiscPos);
+    LPoint[0][0] += ccRandF(700.0f);
+    LPoint[1][0] += ccRandF(650.0f);
+    LPoint[2][0] += ccRandF(520.0f);
+    LPoint[3][0] += ccRandF(500.0f);
+    LPoint[4][0] += ccRandF(750.0f);
+    LPoint[5][0] += ccRandF(650.0f);
+    LPoint[0][1] += ccRandF(400.0f);
+    LPoint[1][1] += ccRandF(450.0f);
+    LPoint[2][1] += ccRandF(590.0f);
+    LPoint[3][1] += ccRandF(300.0f);
+    LPoint[4][1] += ccRandF(550.0f);
+    LPoint[5][1] += ccRandF(400.0f);
+    LPoint[0][2] += 300.0f + ccRandF(340.0f);
+    LPoint[1][2] += 300.0f + ccRandF(350.0f);
+    LPoint[2][2] += 300.0f + ccRandF(390.0f);
+    LPoint[3][2] += 100.0 + fabs(ccRandF(300.0f));
+    LPoint[4][2] += 100.0 + fabs(ccRandF(550.0f));
+    LPoint[5][2] += 100.0 + fabs(ccRandF(400.0f));
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", HandAtk__13ccBossKyvia01Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", LightAtk__13ccBossKyvia01Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", MegidFlame__13ccBossKyvia01Fv);
