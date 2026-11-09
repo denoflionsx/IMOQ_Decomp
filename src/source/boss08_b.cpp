@@ -4,6 +4,7 @@
 #include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"
+#include "source/area.h"
 #include "source/boss.h"
 #include "source/bosscam.h"
 #include "source/calc.h"
@@ -24,6 +25,13 @@ class ccTscb;
 
 void ccBossEffWaveShockCreate(float* pos, float* dirc, float scale);
 void effRadiateSomething(float* pos, float* dirc, float scale, int a, int b);
+
+class EVENTAREAB0 : public EVENTAREA {
+public:
+    void SwitchLayer();
+};
+
+ccIBossEff* ccBossEffTransformCreate(float* pos);
 
 class ccBoss08Root : public ccBoss {
 public:
@@ -606,7 +614,55 @@ void ccBoss08_b::OnThinkDie()
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkMagic__10ccBoss08_bFv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkSetupBarrier__10ccBoss08_bFv);
+void ccBoss08_b::OnThinkSetupBarrier()
+{
+    sceVu0FVECTOR p;
+    sceVu0FVECTOR offset;
+    ccBossParamData* b;
+
+    switch (actProccess) {
+    case 0:
+        LockPlayer(1);
+        EraseCmndTarget();
+        sceVu0CopyVector(p, pos);
+        p[2] += 200.0f;
+        ZERO_VECTOR(offset);
+        offset[0] = 2000.0f;
+        offset[2] = 200.0f;
+        OnMagicCamera(p, dirc, offset, 2);
+        ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
+        m_stageEff = BeginStageEffect(0x64000000, 15, 15, 30000);
+        sceVu0CopyVector(p, pos);
+        p[2] += 450.0f;
+        m_bossEff = ccBossEffTransformCreate(p);
+        b = ccGetBossParam(48);
+        b->Exdefense = 3;
+        base = &b->base;
+        param.real = b->elm;
+        actProccess++;
+        break;
+    case 1:
+        if (m_bossEff && !m_bossEff->m_bEnabled) {
+            m_bossEff = 0;
+            m_bBarriar = 1;
+            EndStageEffect(m_stageEff, 0x64000000, 30);
+            actProccess++;
+        }
+        break;
+    case 2:
+        if (actCount++ < 30) {
+            break;
+        }
+        ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
+        if (bossCam) {
+            bossCam->SetMode(6, 0.0f, 0, 0);
+        }
+        UnlockPlayer();
+        EntryCmndTarget();
+        ChangeNextPattern();
+        break;
+    }
+}
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkRandomDrive__10ccBoss08_bFv);
 
