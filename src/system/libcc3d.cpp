@@ -17,6 +17,7 @@
 #include "system/libcc3d_eff.h"
 #include "system/libhit.h"
 #include "system/sysblt.h"
+#include "system/syslayer.h"
 #include "system/sysmem.h"
 #include "system/sysview.h"
 #include "system/system.h"
@@ -202,6 +203,10 @@ extern char D_130[];
 extern char D_170[];
 extern char D_A08[];
 extern char D_A40[];
+// VU0 microprogram entry point for the bounding-box test.
+extern char D_F8[];
+
+int _ccCheckBoundingBoxEx(float vec[][4], ccView* view, float localScreen[][4], int func);
 
 class ccVertexMinMum {
 public:
@@ -2332,7 +2337,28 @@ INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", _ccCheckBoundingBoxEx__FPA4_
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Draw__7ccModelFP16ccDrawModelParam);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Modify__10ccModifierFP16ccDrawModelParam);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Draw__5ccObjFf);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", CheckBoundingBox__5ccObjFv);
+inline int ccModel::CheckBoundingBox(float lw[4][4])
+{
+    sceVu0FMATRIX m;
+
+    if (bbox) {
+        sceVu0MulMatrix(m, ccLayer::active->view->world_screen, lw);
+        if (!_ccCheckBoundingBoxEx((float(*)[4])bbox, ccLayer::active->view, m, (int)D_F8 >> 3)) {
+            return 0;
+        }
+        return 1;
+    }
+    return 1;
+}
+
+int ccObj::CheckBoundingBox()
+{
+    if (model) {
+        UpdateLWMatrix();
+        return model->CheckBoundingBox(lwMatrix);
+    }
+    return 0;
+}
 void ccClump::Draw()
 {
     int i;

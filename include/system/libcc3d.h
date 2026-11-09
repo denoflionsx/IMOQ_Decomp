@@ -502,6 +502,7 @@ public:
     void ChangeClut(ccClutChunk* clutChunk, ccMaterialChunk* check);
     void ChangeTex(ccTexChunk* texChunk, ccMaterialChunk* check);
     void SetBoneObjTbl(ccCoord** boneObjTbl, unsigned int boneObjNum);
+    int CheckBoundingBox(float lw[4][4]);
 #endif
 }; /* size 0x40 */
 typedef char check_size_ccModel[sizeof(ccModel) == 0x40 ? 1 : -1];
