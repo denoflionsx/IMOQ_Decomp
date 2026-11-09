@@ -1114,6 +1114,8 @@ void ccEnemyL::animTexture()
         break;
     }
 }
+#ifdef NON_MATCHING
+// The first flicker call still evaluates its arguments in a different order.
 // Inferred light-position and range APIs; the names are ours.
 inline void SetLightPosition(ccOmniLight* light, float* pos)
 {
@@ -1162,10 +1164,6 @@ void ccEnemyL::setLight()
             break;
         }
         sceVu0ApplyMatrix(lvec, lmat, lvec);
-        // FAKEMATCH: dead statements shift float-node arena garbage for the ccRandF argument order.
-        (void)0;
-        (void)0;
-        (void)0;
         sceVu0CopyVector(lpos, bobj0->lwMatrix[3]);
         lpos[0] += RandomLightOffset(10.0f);
         lpos[1] += RandomLightOffset(10.0f);
@@ -1180,6 +1178,10 @@ void ccEnemyL::setLight()
     }
     lgtFlag = 1;
 }
+
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyL", setLight__8ccEnemyLFv);
+#endif
 
 void ccEnemyL::delLight()
 {
@@ -1276,10 +1278,10 @@ inline void* DupMem(void* src, int n, int es)
     return p;
 }
 
-inline void SetFarDown(ccOmniLight* l, float end, float end2)
+inline void SetFarDown(ccOmniLight* l, float end = 1500.0f)
 {
     l->farDownEnd = end;
-    l->farDownEnd2 = end2;
+    l->farDownEnd2 = end * end;
 }
 
 void ccEnemyL::initELG()
@@ -1326,7 +1328,7 @@ void ccEnemyL::initELG()
             }
             for (i = 0; i < 2; i++) {
                 lgt[i]->farDownStart = 0.0f;
-                SetFarDown(lgt[i], 1500.0f, 2250000.0f);
+                SetFarDown(lgt[i]);
                 ccSetColor(lgt[i]->color, m1, 1.0f);
             }
         }
