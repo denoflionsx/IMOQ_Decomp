@@ -35,6 +35,10 @@ public:
     /* 0x28 */ signed short* parentTbl;
     /* 0x2C */ unsigned short flag;
     /* 0x2E */ signed short matNum;
+
+#ifdef LIBCCS_IMPL
+    void ConvLCNum2ALCNum(class ccStreamReader* readPtr, unsigned char*& dataPtr, class ccAnmIndexCntTbl* tbl, unsigned int& num, unsigned short version);
+#endif
 }; /* size 0x30 */
 typedef char check_size_ccAnmChunk[sizeof(ccAnmChunk) == 0x30 ? 1 : -1];
 
