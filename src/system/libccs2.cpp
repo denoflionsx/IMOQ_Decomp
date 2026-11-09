@@ -2513,38 +2513,41 @@ void ccStream::Decode_Pcm()
     }
 }
 
-#ifdef NON_MATCHING
 void ccStream::DecodeFrameSection()
 {
-    int add;
-    unsigned int decf;
     unsigned int nowf;
+    unsigned int decf;
+    int add;
     noteRoot->DelAll();
     noteRoot = 0;
-    if (ctrl & 0x20) {
+    switch (ctrl & 0x20) {
+    default: {
         ctrl &= ~0x20;
         if (frameOffsetTbl) {
-            readBuff->SetReadPointer((void*)frameOffsetTbl[0]);
+            readBuff->SetReadPointer(reinterpret_cast<void*>(frameOffsetTbl[0]));
             if (frameSpd != 256) {
                 drawLayerList->SetTransparency(0.0f);
             }
             frameNow = 1;
             DecodeFrameChunk(0, 1, 0);
         }
+        return;
     }
-    else {
-        nowf = frameNow;
+    case 0: {
+        nowf = decf = frameNow;
         add = 0;
-        if ((ctrl & 4) || !(ctrl & 1)) {
-            if (ctrl & 4) {
-                ctrl &= ~4;
-            }
+        if (ctrl & 4) {
+            ctrl &= ~4;
+            goto advance;
+        }
+        if (~ctrl & 1) {
+advance:
             frameCnt += frameSpd;
             add = frameCnt >> 8;
-            frameCnt = (signed char)frameCnt;
+            frameCnt = static_cast<signed char>(frameCnt);
         }
         if (add >= 0) {
-            decf = nowf + add;
+            decf += add;
             if (decf > frameEnd) {
                 ctrl |= 1;
                 decf = frameEnd;
@@ -2554,7 +2557,7 @@ void ccStream::DecodeFrameSection()
                     unsigned int i;
                     for (i = decf; i > nowf; i--) {
                         if (frameOffsetTbl[i]) {
-                            readBuff->SetReadPointer((void*)frameOffsetTbl[i]);
+                            readBuff->SetReadPointer(reinterpret_cast<void*>(frameOffsetTbl[i]));
                             break;
                         }
                     }
@@ -2563,44 +2566,45 @@ void ccStream::DecodeFrameSection()
                     drawLayerList->SetTransparency(0.0f);
                 }
                 frameNow = decf;
-                switch (DecodeFrameChunk(nowf, decf, 0)) {
-                case (unsigned int)-1:
+                decf = DecodeFrameChunk(nowf, decf, 0);
+                if (decf == static_cast<unsigned int>(-1)) {
                     state |= 4;
                     state |= 0x10;
-                    break;
-                case (unsigned int)-2:
+                }
+                else if (decf == static_cast<unsigned int>(-2)) {
                     state |= 4;
                     state |= 0x10;
                     ResetScene();
-                    break;
                 }
             }
         }
         else {
-            if (nowf < (unsigned int)(1 - add)) {
+            if (decf < static_cast<unsigned int>(1 - add)) {
                 decf = 1;
                 ctrl |= 1;
             }
             else {
-                decf = nowf + add;
+                decf += add;
             }
             if (decf < nowf && frameOffsetTbl) {
                 unsigned int i;
-                for (i = decf; !frameOffsetTbl[i]; i--) {
+                for (i = decf;; i--) {
+                    if (frameOffsetTbl[i]) {
+                        readBuff->SetReadPointer(reinterpret_cast<void*>(frameOffsetTbl[i]));
+                        if (frameSpd != 256) {
+                            drawLayerList->SetTransparency(0.0f);
+                        }
+                        frameNow = decf;
+                        DecodeFrameChunk(i, decf, 0);
+                        break;
+                    }
                 }
-                readBuff->SetReadPointer((void*)frameOffsetTbl[i]);
-                if (frameSpd != 256) {
-                    drawLayerList->SetTransparency(0.0f);
-                }
-                frameNow = decf;
-                DecodeFrameChunk(i, decf, 0);
             }
         }
+        break;
+    }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", DecodeFrameSection__8ccStreamFv);
-#endif
 
 unsigned int ccStream::DecodeFrameChunk(unsigned int nowf, unsigned int decf, int over)
 {
