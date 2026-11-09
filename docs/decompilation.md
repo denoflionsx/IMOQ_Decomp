@@ -495,6 +495,11 @@ Two alignment adjustments remain explicit:
 
 ## Verified compiler observations
 
+Boss05 copies the complete `ccCharParamElement` in `CalcRealEx`; assigning its
+three members separately changes the copy loops. Its inferred screen dimensions,
+slowdown constant, and brother-direction accessor preserve argument order in five
+recovered functions. `SendMessage` and the brother's `OnThinkTornade` remain guarded.
+
 Fellow's inferred `HPOf`, `SPOf`, parameter, condition, maximum-value, person,
 and character-ID accessors preserve the saved-register allocation in `Influence`.
 Its `p0` local is a signed short and its condition pointer is `cd`, as in retail

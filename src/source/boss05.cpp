@@ -35,6 +35,10 @@
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
+static const float sSlowdownRate = 5.0f;
+static const float sScreenWidth = 512.0f;
+static const float sScreenHeight = 384.0f;
+
 inline void CopyPosOf(float* d, ccChar* c)
 {
     sceVu0CopyVector(d, c->pos);
@@ -403,20 +407,16 @@ ccBoss05::~ccBoss05()
     delete[] (ccBoss05Brother*)slaveCtrl[0];
 }
 
-#ifdef NON_MATCHING
-// Retail copies the parameter structs with loops; this unrolls them.
 // Recomputes battle parameters; when PP runs out the brothers become protected again.
 void ccBoss05::CalcRealEx(int flag)
 {
-    int siz;
-    ccBossParam* b;
     ccBossParamData* dt;
+    ccBossParam* b;
+    int siz;
 
     dt = ccGetBossParam(base->id);
-    b = (ccBossParam*)personality;
-    b->real.battleAbility = dt->elm.battleAbility;
-    b->real.attribute = dt->elm.attribute;
-    b->real.tolerance = dt->elm.tolerance;
+    b = BossParamOf(this);
+    b->real = dt->elm;
     if (!flag) {
         ConditionTimeCount();
     }
@@ -448,9 +448,6 @@ void ccBoss05::CalcRealEx(int flag)
         DispConditionEffect();
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", CalcRealEx__8ccBoss05Fi);
-#endif
 
 // Transforms i from boss-local to world coordinates.
 void ccBoss05::TransPosB2W(float* o, float* i)
@@ -952,8 +949,6 @@ void ccBoss05::OnThinkEscape()
     }
 }
 
-#ifdef NON_MATCHING
-// SpdDown's constants load in the opposite order (float-node arena state).
 void ccBoss05::OnThinkDmg()
 {
     if (CheckEpitaph()) {
@@ -962,11 +957,8 @@ void ccBoss05::OnThinkDmg()
     else {
         ChangeAction(0, 1, 4);
     }
-    SpdDown(0.0f, 5.0f);
+    SpdDown(0.0f, sSlowdownRate);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkDmg__8ccBoss05Fv);
-#endif
 
 // The brothers fade out while the boss curses the target at m_talkPos, then fade back in.
 void ccBoss05::OnThinkKerse()
@@ -1380,8 +1372,6 @@ void ccBoss05::OnThinkSkill()
     }
 }
 
-#ifdef NON_MATCHING
-// EntryFlash's float arguments load in a different order (float-node arena state).
 void ccBoss05::OnThinkTalk()
 {
     int pn;
@@ -1404,7 +1394,7 @@ void ccBoss05::OnThinkTalk()
     case 1:
         if (ccMenu->CheckMenuType() == -1) {
             ccBossSkillDamage(m_brotherM, targetChar, 20);
-            scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, sScreenWidth, sScreenHeight);
             UnlockPlayer();
             m_brotherP->EntryCmndTarget();
             m_brotherM->EntryCmndTarget();
@@ -1413,12 +1403,13 @@ void ccBoss05::OnThinkTalk()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkTalk__8ccBoss05Fv);
-#endif
 
-#ifdef NON_MATCHING
-// Same scheduling differences as OnThinkEpitaphWave.
+// Inferred inline API; the name is ours.
+static inline void CopyBrotherDirc(float* destination, ccBoss05Brother* brother)
+{
+    sceVu0CopyVector(destination, brother->m_dircB);
+}
+
 void ccBoss05::OnThinkWave()
 {
     int cnt;
@@ -1458,20 +1449,17 @@ void ccBoss05::OnThinkWave()
             }
         }
         if (cnt == 115) {
-            scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, sScreenWidth, sScreenHeight);
             sceVu0CopyVector(bpos0, m_brotherP->pos);
             sceVu0CopyVector(bpos1, m_brotherM->pos);
-            sceVu0CopyVector(bdirc0, m_brotherP->m_dircB);
-            sceVu0CopyVector(bdirc1, m_brotherM->m_dircB);
+            CopyBrotherDirc(bdirc0, m_brotherP);
+            CopyBrotherDirc(bdirc1, m_brotherM);
             ccBossEffWaveShockCreate(bpos0, dirc, 1.0f);
             ccBossEffWaveShockCreate(bpos1, dirc, 1.0f);
         }
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkWave__8ccBoss05Fv);
-#endif
 
 // Charges at the target with the brothers facing the same way.
 void ccBoss05::OnThinkChase()
@@ -1535,8 +1523,6 @@ void ccBoss05::OnThinkEpitaph()
     }
 }
 
-#ifdef NON_MATCHING
-// EntryFlash's float arguments and the second brother's m_dircB address schedule differently.
 void ccBoss05::OnThinkEpitaphWave()
 {
     int cnt;
@@ -1569,20 +1555,17 @@ void ccBoss05::OnThinkEpitaphWave()
             }
         }
         if (cnt == 115) {
-            scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, sScreenWidth, 384.0f);
             sceVu0CopyVector(bpos0, m_brotherP->pos);
             sceVu0CopyVector(bpos1, m_brotherM->pos);
-            sceVu0CopyVector(bdirc0, m_brotherP->m_dircB);
-            sceVu0CopyVector(bdirc1, m_brotherM->m_dircB);
+            CopyBrotherDirc(bdirc0, m_brotherP);
+            CopyBrotherDirc(bdirc1, m_brotherM);
             ccBossEffWaveShockCreate(bpos0, dirc, 1.0f);
             ccBossEffWaveShockCreate(bpos1, dirc, 1.0f);
         }
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkEpitaphWave__8ccBoss05Fv);
-#endif
 
 // Turns both brothers toward the boss and runs them.
 void ccBoss05::Slave()
