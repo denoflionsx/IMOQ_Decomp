@@ -268,6 +268,7 @@ GCC_VERSIONS = {
     'sdk/sceGifPkRef': '2.9',
     'sdk/sceGsSetHalfOffset': '2.9',
     'sdk/TerminateLibrary': '2.9',
+    'sdk/memcmp': '2.9',
 }
 GCC_AS_VERSIONS = {
     'sdk/__sprint': '2.9',
@@ -303,6 +304,7 @@ GCC_AS_VERSIONS = {
     'sdk/__fixunssfdi': '2.9',
     'sdk/sceGsResetPath': '2.96',
     'sdk/_sysbitInit': '2.96',
+    'sdk/memcmp': '2.96',
 }
 GCC_AS_CPUS = {
     'sdk/__ieee754_rem_pio2f': '4000',

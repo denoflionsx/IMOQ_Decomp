@@ -307,12 +307,12 @@ OSD configuration around its version-field probe. The four-byte `ConfigParam`
 layout follows [ps2sdk's OSD configuration header](https://github.com/ps2dev/ps2sdk/blob/d41ea62946e53d9a0c8788bb9eb8c8faf488b559/ee/kernel/include/osd_config.h),
 with its AFL 2.0 attribution retained in `include/osd_config.h`.
 
-`sdk/memcmp.c` is an unlinked draft with no source progress credit. EE GCC 2.96
-rejects ordinary TImode integer XOR/comparison, but its R5900 MMI builtins accept
-V2DImode vectors. The draft uses `__builtin_mips5900_pxor` and a typed union to
-reduce both halves. The compiler spills that union; retail instead extracts the
-upper half with `pcpyud` and keeps the entire comparison in registers. The native
-vector extraction interface and scheduling still need to be recovered.
+`sdk/memcmp.c` remains an unlinked draft with no source progress credit. Its
+scalar TImode MMI wrappers keep the quadword XOR and reduction in registers;
+EE GCC 2.9 with the 2.96 assembler reproduces the unsigned byte tail. The block
+loop still differs in cursor allocation and scheduling. The vector builtins
+accept V2DImode inputs, but vector-to-scalar casts fail and union views spill.
+The selected scalar draft avoids those conversions and spills.
 
 In `sceGszbufaddr`, EE GCC 2.9 combines the named `sceGsInterMode` and
 `sceGsFFMode` comparisons into one 64-bit masked load. The source retains the
