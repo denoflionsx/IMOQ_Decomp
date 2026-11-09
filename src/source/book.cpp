@@ -1,8 +1,15 @@
 #include "include_asm.h"
 #include "source/book.h"
+#include "source/enetable.h"
+#include "source/menu.h"
 #include "source/mother.h"
 #include "source/sndlib.h"
+#include "system/syslayer_ctor.h"
+#include "system/sysview.h"
 #include "system/system.h"
+#include "string.h"
+
+extern char* hiddenName;
 
 
 int book01CountLimit[6] = { 50, 150000, 100, 300000, 150, 450000 };
@@ -320,6 +327,7 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookHelp40);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit5345);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", SetCharInfo__FP8CHARINFO);
+static void SetCharInfo(CHARINFO* charinfo);
 #ifdef NON_MATCHING
 // Writes num as four digits, blanking leading zeros.
 // Retail keeps each remainder in a new register instead of reusing num.
@@ -614,8 +622,106 @@ int BOOK::CheckBookLimit(int idx, int val)
     }
     return val;
 }
+// Inferred inline API; the name is ours.
+static inline void SetLayer(ccSprite* s, ccLayer* l)
+{
+    s->layer = l;
+}
+
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1831_6A4DE0);
+#ifdef NON_MATCHING
+// Inferred inline API; the name is ours.
+static inline void OnCtrl(ccSprite* s, int f)
+{
+    s->ctrl |= f;
+}
+
+// Inferred inline counterpart of SetCharInfo; the name is ours.
+static inline void SetEnemyInfo(ENEMYINFO* enemyinfo)
+{
+    int i;
+    ENEMYINFO* info;
+
+    info = enemyinfo;
+
+    for (i = 0; i < 303; i++) {
+        strcpy(info->name, enemyTbl[i].param.base.name);
+        info->killCnt = saveData->enemyKillCount[i];
+        if (!info->killCnt) {
+            strcpy(info->name, hiddenName);
+        }
+        info++;
+    }
+}
+
+// Retail loads the SetFrame floats in a different order and the inline needs a pointer copy.
+BOOK::BOOK(int t)
+{
+    int i;
+
+    type = t;
+    exit = 0;
+    msgDispFlag = 0;
+    sel = 0;
+    scrollTop = 0;
+    isSubWinOpen = 0;
+    wait = 15;
+    helpDisp = 1;
+    keyWait = 0;
+    cancelFlag = 0;
+    bg = new ccMask(10, 10);
+    SetLayer(bg, ccMenu->menuLayer);
+    bg->SetTex("str8800e", "TEX_x800bac1", 1);
+    win = new ccMenuWindow();
+    win->SetPrim(0x100, 0);
+    SetLayer(win, ccMenu->menuLayer);
+    win->SetType(1);
+    buttonLayer = new ccLayer(0xF3, 0);
+    buttonLayer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
+    button = new ccMenuWindow();
+    button->SetPrim(0x100, 0);
+    SetLayer(button, buttonLayer);
+    button->SetType(1);
+    title = ccInitKanji(32, 2);
+    OnCtrl(title, 0x10);
+    SetLayer(title, ccMenu->menuLayer);
+    for (i = 0; i < 140; i++) {
+        msg[i] = ccInitKanji(16, 0);
+        OnCtrl(msg[i], 0x10);
+        SetLayer(msg[i], ccMenu->menuLayer);
+    }
+    SetCharInfo(charData);
+    SetEnemyInfo(enemyData);
+    switch (type) {
+    case 2:
+        selMax = 2;
+        scrollInfo.pageIndexNum = 7;
+        scrollInfo.allIndexNum = 67;
+        scrollInfo.pageIndex = 0;
+        scrollInfo.allIndex = 0;
+        scrollInfo.pageTop = 0;
+        break;
+    case 3:
+        selMax = 1;
+        scrollInfo.pageIndexNum = 9;
+        scrollInfo.allIndexNum = 303;
+        scrollInfo.pageIndex = 0;
+        scrollInfo.allIndex = 0;
+        scrollInfo.pageTop = 0;
+        break;
+    case 4:
+        selMax = 1;
+        scrollInfo.pageIndexNum = 9;
+        scrollInfo.allIndexNum = 17;
+        scrollInfo.pageIndex = 0;
+        scrollInfo.allIndex = 0;
+        scrollInfo.pageTop = 0;
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", __ct__4BOOKFi);
+#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Draw__4BOOKFv);
 void BOOK::CheckItemGet()
 {
