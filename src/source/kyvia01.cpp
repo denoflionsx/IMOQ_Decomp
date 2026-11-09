@@ -33,9 +33,31 @@ static inline void SetAtkFlg(kyviaCore* c, short f)
 }
 
 class ccAnm;
+class ccBufferSampling;
 class ccClump;
 class ccCoord;
 class ccParticleGenerator;
+
+class ccBossBlur {
+public:
+    /* 0x00 */ ccLayer* m_defLayer;
+    /* 0x04 */ ccLayer* m_setLayer;
+    /* 0x08 */ ccBufferSampling* m_bs;
+    /* 0x0C */ float m_scale;
+    /* 0x10 */ float m_endScale;
+    /* 0x14 */ float m_rot;
+    /* 0x18 */ float m_endRot;
+    /* 0x1C */ unsigned int m_abgr;
+    /* 0x20 */ unsigned int m_endAbgr;
+    /* 0x24 */ int m_enabled;
+    /* 0x28 */ int m_exit;
+    /* 0x2C */ void (*m_func)(float*, float*, unsigned int*);
+
+    void SetAbgr(unsigned int abgr)
+    {
+        m_abgr = abgr;
+    }
+}; /* size 0x30 */
 
 class ccBossKyvia01 : public ccBoss {
 public:
@@ -224,7 +246,47 @@ void ccBossKyvia01::DeadKyviaVoice()
         ccSeOn3DNote(0xC0, pos, 72);
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", DeadKyviaCam__13ccBossKyvia01Fv);
+// Death camera: two random orbit shots around the body, then a slow rise.
+void ccBossKyvia01::DeadKyviaCam()
+{
+    if (actCount == 70) {
+        bossBlur->SetAbgr(ExARGB);
+        ClearVector(LOffset);
+        ClearVector(MoveTransfer);
+        sceVu0CopyVector(LOffset, pos);
+        ClearVector(Atk_vec);
+        sceVu0UnitMatrix(Atk_mat);
+        LOffset[1] -= 350.0f;
+        LOffset[2] += 550.0f;
+        Atk_vec[1] = -800.0f;
+        bossCam->SetMode(5, 0.0f, 0, 0);
+        Z = -fabs(ccRandF(1.0f));
+        sceVu0RotMatrixZ(Atk_mat, Atk_mat, Z);
+        sceVu0ApplyMatrix(Atk_vec, Atk_mat, Atk_vec);
+        sceVu0AddVector(Atk_vec, LOffset, Atk_vec);
+        bossCam->SetFreeCamPosView(Atk_vec, LOffset);
+    }
+    if (actCount == 150) {
+        ClearVector(LOffset);
+        ClearVector(MoveTransfer);
+        sceVu0CopyVector(LOffset, pos);
+        ClearVector(Atk_vec);
+        sceVu0UnitMatrix(Atk_mat);
+        LOffset[1] -= 100.0f;
+        LOffset[2] += 150.0f;
+        Atk_vec[1] -= 1500.0f;
+        Atk_vec[2] += 200.0f;
+        Z = fabs(ccRandF(0.5f)) + 0.2;
+        sceVu0RotMatrixZ(Atk_mat, Atk_mat, Z);
+        sceVu0ApplyMatrix(Atk_vec, Atk_mat, Atk_vec);
+        sceVu0AddVector(Atk_vec, LOffset, Atk_vec);
+        bossCam->SetFreeCamPosView(Atk_vec, LOffset);
+    }
+    if (actCount > 160) {
+        Atk_vec[2] += 4.0f;
+        bossCam->SetFreeCamPosView(Atk_vec, LOffset);
+    }
+}
 void ccBossKyvia01::Main()
 {
     int i;
