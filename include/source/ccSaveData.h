@@ -136,6 +136,10 @@ public:
     void ConvGame();
 
     void CheckWriteBbs(int& th, int& msg);
+#ifdef CCSAVEDATA_SOUND_ENV
+    // Provisional header boundary: extra declarations change MWCC literal ordering.
+    void SetSoundEnv();
+#endif
 #ifdef CCSAVEDATA_ITEM_NUM
     int GetItemNum(int pid, int ca, int iid);
 #endif
