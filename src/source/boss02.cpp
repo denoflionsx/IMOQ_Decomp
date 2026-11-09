@@ -1195,7 +1195,6 @@ void ccBoss02::Pattern01()
     }
 }
 
-#ifdef NON_MATCHING
 void ccBoss02::Pattern02()
 {
     int SwitchFlg;
@@ -1207,11 +1206,12 @@ void ccBoss02::Pattern02()
         PFlg = 0;
         Rand = ccRand() % 2 != 0;
         cameraGetRot(tp, camID);
+        dd = tp[2];
         if (Rand == 1) {
-            moveDirc = tp[2] - 1.0471976f;
+            moveDirc = dd - 1.0471976f;
         }
         else {
-            moveDirc = 1.0471976f + tp[2];
+            moveDirc = 1.0471976f + dd;
         }
     }
     SpdUp(150.0f, 5.0f);
@@ -1226,9 +1226,6 @@ void ccBoss02::Pattern02()
         ResetData();
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", Pattern02__8ccBoss02Fv);
-#endif
 
 void ccBoss02::Pattern03(int time)
 {
@@ -1243,7 +1240,6 @@ void ccBoss02::Pattern03(int time)
     }
 }
 
-#ifdef NON_MATCHING
 void ccBoss02::Pattern05(int dist)
 {
     float dd;
@@ -1252,11 +1248,12 @@ void ccBoss02::Pattern05(int dist)
         pDist = targetDist;
         PFlg = 0;
         cameraGetRot(tp, camID);
+        dd = tp[2];
         if (ActionFlg == 0) {
-            moveDirc = tp[2];
+            moveDirc = dd;
         }
         else {
-            moveDirc = 3.1415927f + tp[2];
+            moveDirc = 3.1415927f + dd;
         }
         if (!(moveDirc <= 3.1415927f)) {
             moveDirc -= 6.2831855f;
@@ -1277,11 +1274,7 @@ void ccBoss02::Pattern05(int dist)
         ResetData();
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", Pattern05__8ccBoss02Fi);
-#endif
 
-#ifdef NON_MATCHING
 void ccBoss02::Pattern06()
 {
     moveDirc = targetDirc;
@@ -1299,9 +1292,6 @@ void ccBoss02::Pattern06()
         Enyint = 30;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", Pattern06__8ccBoss02Fv);
-#endif
 
 #ifdef NON_MATCHING
 void ccBoss02::Pattern07()
@@ -1519,7 +1509,6 @@ void ccBoss02::Pattern10()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", Pattern10__8ccBoss02Fv);
 #endif
 
-#ifdef NON_MATCHING
 void ccBoss02::Pattern11(int dist)
 {
     float dd;
@@ -1539,11 +1528,12 @@ void ccBoss02::Pattern11(int dist)
         pDist = targetDist;
         PFlg = 0;
         cameraGetRot(tp, camID);
+        dd = tp[2];
         if (ActionFlg == 0) {
-            moveDirc = tp[2];
+            moveDirc = dd;
         }
         else {
-            moveDirc = 3.1415927f + tp[2];
+            moveDirc = 3.1415927f + dd;
         }
         if (!(moveDirc <= 3.1415927f)) {
             moveDirc -= 6.2831855f;
@@ -1563,9 +1553,6 @@ void ccBoss02::Pattern11(int dist)
     }
     SpdUp(250.0f, 5.0f);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", Pattern11__8ccBoss02Fi);
-#endif
 
 #ifdef NON_MATCHING
 void ccBoss02::SkillAttack()
@@ -1733,7 +1720,6 @@ ccChar* ccBoss02::RndTarget()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", RndTarget__8ccBoss02Fv);
 #endif
 
-#ifdef NON_MATCHING
 void ccBoss02::ParticularCount()
 {
     switch (MoveFlg) {
@@ -1743,22 +1729,19 @@ void ccBoss02::ParticularCount()
     case 5:
         cou++;
         return;
-    case 15:
     case 14:
+    case 15:
         cou++;
         return;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", ParticularCount__8ccBoss02Fv);
-#endif
 
-#ifdef NON_MATCHING
 void ccBoss02::SetCameraEyes()
 {
     float Yrot;
     cameraGetRot(CamRot, camID);
-    Yrot = CamRot[2] + 3.1415927f;
+    Yrot = CamRot[2];
+    Yrot += 3.1415927f;
     if (!(Yrot <= 3.1415927f)) {
         Yrot -= 6.2831855f;
     }
@@ -1767,9 +1750,6 @@ void ccBoss02::SetCameraEyes()
     }
     ccSetDirc(&dirc[2], Yrot, 256);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", SetCameraEyes__8ccBoss02Fv);
-#endif
 
 void ccBoss02::CharALLHold()
 {
@@ -2299,27 +2279,24 @@ void ccBoss02::Slave()
     }
 }
 
-#ifdef NON_MATCHING
 int ccBoss02::EntrySlave(int sn, int on)
 {
-    int i;
+    int ret;
     ccBoss02Slave* slv;
-    int ret = -1;
+    int i;
+
+    ret = -1;
     slv = (ccBoss02Slave*)slaveCtrl[sn];
-    for (i = 0; i < slaveNum[sn]; i++) {
+    for (i = 0; i < slaveNum[sn]; slv++, i++) {
         if (slv->CheckExit()) {
             slv->OffExit();
             slv->Order(on);
             ret = slv->CheckSlaveID();
             break;
         }
-        slv++;
     }
     return ret;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", EntrySlave__8ccBoss02Fii);
-#endif
 
 static char* Mon1[15] = { "ANM_ex21mon1" };
 static char* Mon2[15] = { "ANM_ex21mon2" };
