@@ -14,6 +14,7 @@
 #include "source/menu.h"
 #include "source/party.h"
 #include "source/player.h"
+#include "source/skill.h"
 #include "source/camera.h"
 #include "source/gamectrl.h"
 #include "system/libcc3d.h"
@@ -778,7 +779,74 @@ void ccBoss08_b::OnThinkDie()
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkMagic__10ccBoss08_bFv);
+// Places the camera 1500 units behind tpos along d, 500 units up. The name is ours.
+static inline void GetCamPos(float* cp, float* tpos, float d)
+{
+    sceVu0FVECTOR offset;
+    sceVu0FMATRIX mat;
+    sceVu0FVECTOR tposP;
+
+    ZERO_VECTOR(offset);
+    offset[0] = 1500.0f;
+    offset[2] = 500.0f;
+    sceVu0UnitMatrix(mat);
+    sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+    sceVu0RotMatrixZ(mat, mat, d);
+    sceVu0ApplyMatrix(offset, mat, offset);
+    ccTransPosW2P(tposP, tpos);
+    sceVu0AddVector(cp, tposP, offset);
+    ccTransPosP2W(cp, cp);
+}
+
+void ccBoss08_b::OnThinkMagic()
+{
+    sceVu0FVECTOR cp;
+    sceVu0FVECTOR vp;
+
+    switch (actProccess) {
+    case 0:
+        targetChar = SelectTarget(0, 999999.0f);
+        if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+            ExecPattern(2, -1, 0, 0);
+            return;
+        }
+        CalcTargetInfo();
+        EraseCmndTarget();
+        LockPlayer(1);
+        ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
+        m_stageEff = BeginStageEffect(0x64000000, 15, 15, 3000);
+        sceVu0CopyVector(vp, targetPos);
+        GetCamPos(cp, targetPos, targetDirc);
+        bossCam->SetMode(5, 0.0f, 0, 0);
+        bossCam->SetFreeCamPosView(cp, vp);
+        actProccess++;
+        break;
+    case 1:
+        if (actCount++ == 15) {
+            ccItemSkillRequest(this, targetChar, 0xF4, 0);
+            actCount = 0;
+            actProccess++;
+        }
+        break;
+    case 2:
+        if (actCount++ == 150) {
+            EndStageEffect(m_stageEff, 0x64000000, 15);
+            actCount = 0;
+            actProccess++;
+        }
+        break;
+    case 3:
+        if (actCount++ == 15) {
+            UnlockPlayer();
+            EntryCmndTarget();
+            ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
+            bossCam->SetMode(6, 0.0f, 0, 0);
+            ChangeNextPattern();
+            actProccess++;
+        }
+        break;
+    }
+}
 
 void ccBoss08_b::OnThinkSetupBarrier()
 {
