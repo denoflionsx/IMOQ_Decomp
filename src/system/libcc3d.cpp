@@ -2626,8 +2626,12 @@ _sceDmaTag* ccSetModelPacket(ccDrawModelParam* param)
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccSetModelPacket__FP16ccDrawModelParam);
 #endif
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccSetMatrixPacket__FP16ccDrawModelParam);
-#ifdef NON_MATCHING
-// Block layout of the alpha-reference test and GS register store order differ.
+// Upper GIF tag word: NREG 4, PRE set, PRIM p.
+inline unsigned int PrimTag(int p)
+{
+    return p << 15 | 0x40004000;
+}
+
 // Queues the GS register writes for the material (texture, alpha, depth test) and the VU1 setup.
 _sceDmaTag* ccSetMaterialPacket(ccDrawModelParam* param)
 {
@@ -2651,7 +2655,7 @@ _sceDmaTag* ccSetMaterialPacket(ccDrawModelParam* param)
         if (param->type & 0x400) {
             texChunk = 0;
         }
-        if (!(param->flag & 0x20)) {
+        if ((param->flag & 0x20) == 0) {
             test1 = param->test | ((long)(texChunk ? (int)(texChunk->aref * param->t) : 0) << 4);
         }
         else {
@@ -2674,7 +2678,7 @@ _sceDmaTag* ccSetMaterialPacket(ccDrawModelParam* param)
             pk->gtagData[4][1] = 0x14;
         }
         else {
-            prim = param->prim | ((unsigned long)(param->t != 1.0f) << 6);
+            prim = param->prim | ((param->t == 1.0f ? 0L : 1L) << 6);
             pk->gtagData[1][1] = 0x7F;
             pk->gtagData[2][1] = 0x7F;
             pk->gtagData[3][1] = 0x7F;
@@ -2683,35 +2687,32 @@ _sceDmaTag* ccSetMaterialPacket(ccDrawModelParam* param)
         pk->gtagData[5][0] = param->alpha;
         pk->gtagData[5][1] = 0x42;
         if (test1 & 0x10000) {
-            pk->gtagData[6][0] = test1;
             pk->gtagData[6][1] = 0x47;
-            pk->gtagData[7][0] = ccSys->zbuf_1;
+            pk->gtagData[6][0] = test1;
             pk->gtagData[7][1] = 0x4E;
+            pk->gtagData[7][0] = ccSys->zbuf_1;
         }
         else {
-            pk->gtagData[6][0] = (test1 & ~0x70000L) | 0x30000;
             pk->gtagData[6][1] = 0x47;
-            pk->gtagData[7][0] = ccSys->zbuf_1 | (1L << 32);
+            pk->gtagData[6][0] = (test1 & ~0x70000L) | 0x30000;
             pk->gtagData[7][1] = 0x4E;
+            pk->gtagData[7][0] = ccSys->zbuf_1 | (1L << 32);
         }
         pk->vtag0[0] = 0x05000000;
         pk->vtag0[1] = 0x01000404;
         pk->vtag0[2] = 0x6C024008;
         *(float*)&pk->vtag0[3] = param->view->divZ;
-        pk->vtag0[4] = (((int)prim & ~7) + 5) << 15 | 0x40004000;
+        pk->vtag0[4] = PrimTag(((int)prim & ~7) + 5);
         pk->vtag0[5] = param->microCode;
         *(float*)&pk->vtag0[6] = param->t;
         pk->vtag0[7] = 0;
-        pk->vtag0[8] = prim << 15 | 0x40004000;
+        pk->vtag0[8] = PrimTag(prim);
         pk->vtag0[9] = 0;
         pk->vtag0[10] = 0;
         pk->vtag0[11] = ((int)D_110 >> 3) | 0x14000000;
     }
     return &pk->nextTag;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccSetMaterialPacket__FP16ccDrawModelParam);
-#endif
 // Runs the VU0 bounding-box microprogram at func; VI1 returns the visibility result.
 int _ccCheckBoundingBoxEx(float vec[][4], ccView* view, float localScreen[][4], int func)
 {

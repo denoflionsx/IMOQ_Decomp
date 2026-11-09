@@ -816,7 +816,8 @@ Stock 3.0.1 retains runtime-helper register masks between files. A preceding
 double-add TU changes `EigenVector`'s instructions; disassembly at `0x4A5390`
 shows an empty reset loop. This supports the explicit compiler context without
 establishing the historical invocation.
-Mailer and web-news match without that preceding context TU.
+Mailer, web-news, and libcc3d match without that preceding context TU. With it,
+`ccSetMaterialPacket` keeps its GIF tag constant out of `a0`/`a1`, where retail uses `a0`.
 
 Float-node entropy is separate: allocation at `0x4694B0` leaves byte +5 uninitialized.
 The supplied `MQCompiler_Decomp.zip` study attributes literal ordering to earlier
