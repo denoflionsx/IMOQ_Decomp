@@ -1420,3 +1420,19 @@ the byte-scaled return value. Counts are signed as in retail. Unlike the
 [modern implementation](https://github.com/ps2dev/ps2sdk/blob/master/ee/kernel/src/tlbfunc.c),
 retail updates `NumWiredEntries` and returns the shifted index. YAML and all
 data remain assembly, and the draft earns no linked source credit.
+
+
+`sdk/sceCdStInit.c` is an unlinked EE GCC 2.9 draft of ten streaming entry
+points. Typed m2c restores the command buffer's 20-byte prefix and mode-byte
+copy, cache writeback, command semaphore, and uncached reply read. The mode
+record's padding byte remains untouched. Blocking reads issue at least one
+request, retain the last nonzero error, and retry an empty successful reply
+after an eight-unit delay. An inactive stream returns without writing the
+caller's error word.
+
+Five wrappers match exactly in compiler-only comparisons. Pause, resume,
+status, and the RPC builder differ only in diagnostic-string relocation
+names. The read loop also differs in register allocation, including its
+initial state load. No compiler output has been patched: text, diagnostic
+strings, stream state, dummy mode, and the library marker remain assembly.
+The draft has no linked source credit.
