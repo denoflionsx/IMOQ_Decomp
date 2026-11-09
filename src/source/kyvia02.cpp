@@ -71,6 +71,12 @@ static inline void OpenBossMenu(ccMenuCtrl* m, int stream, int flag)
     m->firstTime = 1;
 }
 
+// Inferred inline API; the name is ours.
+static inline void SetCamRotXLimit(ccBoss* b)
+{
+    b->bossCam->SetRotXLimit(0.6f);
+}
+
 static inline void SetZrotControl(ccBossCam* c, unsigned char f)
 {
     c->ZrotControlFlg = f;
@@ -267,22 +273,20 @@ public:
 typedef char check_size_ccBossKyvia02[sizeof(ccBossKyvia02) == 0x29730 ? 1 : -1];
 
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia02", Kyvia02AnmTbl);
-
 // Full-screen lightning flash. The name is ours.
 static inline void ThunderFlash(int t, int c)
 {
     scFadeDef->EntryFlash(t, c, 0.0f, 0.0f, 512.0f, 384.0f);
 }
 
+static char* Kyvia02AnmTbl[15] = {
+    "ANM_ex02nut0", "ANM_ex02dmg0", "ANM_ex02dmg0", "ANM_ex02atc0", "ANM_ex02atc0", "ANM_ex02atc0", 0, 0, 0, 0, 0, 0, "ANM_ex02nut0", 0, "ANM_ex02dea0",
+};
+
 void ccThKyvia02Delete(void* bs)
 {
     delete (ccBossKyvia02*)bs;
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia02", lit1027_6ABA28);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia02", lit1028_6ABA38);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia02", lit1029_6ABA48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia02", lit1030_6ABA58);
 void ccThKyvia02(ccTscb* tscb)
 {
     ccBossKyvia02* bs;
@@ -301,8 +305,94 @@ void ccThKyvia02(ccTscb* tscb)
         tscb->Breath(1);
     }
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia02", lit1129_6ABA70);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia02", __ct__13ccBossKyvia02Fi);
+ccBossKyvia02::ccBossKyvia02(int kLv)
+{
+    ccDummyPosChunk* dmy;
+    kyviaCore* slv;
+    int i;
+    int n;
+
+    SetBaseParam(ccGetBossParam(13), &param);
+    StFlg = 1;
+    timeMode = 1;
+    bossCam = 0;
+    NowPoint = 1;
+    MaxPoint = 1;
+    WaitDiscCount = 0;
+    LiveFlg = 1;
+    AtkPatMode = 1;
+    DmgAnmFlg = 0;
+    DiscLV = 1;
+    DiscMaxLV = 2;
+    DiscExFlg = 1;
+    AFcou = 0;
+    AFtiming = 2;
+    actAnmTbl = Kyvia02AnmTbl;
+    OffExit();
+    OnDraw();
+    OnBodyHit();
+    OnCheatHP();
+    ClearVector(dirc);
+    sceVu0CopyVector(bodyHit.pos, pos);
+    bodyHit.radius = 400.0f;
+    bodyHit.height = base->height;
+    bodyHit.type = base->type;
+    bodyHit.SetHitSW(bodyHitSW);
+    ccsc = ccStream::GetCCSAdrs("x02");
+    clump = 0;
+    anm = new ccAnm;
+    anm->SetAnm(ccsc, "ANM_ex02nut0", 0);
+    ChangeAction(0, 0, 4);
+    dmy = (ccDummyPosChunk*)worldman->eventmap->ccs->GetChunkAdrsF("DMY_marker01", 0);
+    sceVu0CopyVector(dummypos, dmy->pos);
+    sceVu0CopyVector(pos, dummypos);
+    DiscAnm = ((EVENTAREAB8*)worldman->eventmap)->discAnm;
+    coord = (ccCoord*)DiscAnm->GetSubstAdrsF("OBJ_dummy3_3", 0);
+    InitBossCamera(450.0f, 1050.0f);
+    CamRotX = 0.26f;
+    bossCam->Xrot = CamRotX;
+    SetCamRotXLimit(this);
+    SetZrotControl(bossCam, 1);
+    anmw = new ccAnm;
+    anmw->SetAnm(ccsc, "ANM_ex0batc0", 0);
+    t.color = 0x525221;
+    t.colorAlpha = 30.0f;
+    t.colorSpd = 0.0f;
+    t.maxFrame = 80.0f;
+    t.transparency = 0.5f;
+    t.transSpd = -0.02f;
+    InitAfterImage(anmw, 40);
+    InitStageEffect();
+    DefaultARGB = 0x30808080;
+    ExARGB = 0x70808080;
+    bossBlur = &_g_bossEffManager->m_blur;
+    bossBlur->Enable();
+    bossBlur->SetScale(1.0f);
+    bossBlur->SetAbgr(DefaultARGB);
+    slaveNum[0] = 1;
+    slaveCtrl[0] = new kyviaCore[1];
+    slv = (kyviaCore*)slaveCtrl[0];
+    SlaveCore = slv;
+    CORE_THIS = SlaveCore;
+    for (i = 0; i < 1; i++) {
+        if (bossCam) {
+            slv->DammyBossCam = bossCam;
+        }
+        slv->CoreInit(kLv);
+        slv->SetMaster(this, i);
+        slv->kAtkFlg = 0;
+        slv++;
+    }
+    MaxHP = SlaveCore->maxHP;
+    SwitchHp = MaxHP / 5;
+    HpProccess = 0;
+    QuakeVector[0] = 10.0f;
+    QuakeVector[1] = 10.0f;
+    QuakeVector[2] = 10.0f;
+    for (n = 0; n < 4; n++) {
+        DmgGp[n] = 0;
+    }
+}
 ccBossKyvia02::~ccBossKyvia02()
 {
     if (clump) {
@@ -312,7 +402,6 @@ ccBossKyvia02::~ccBossKyvia02()
     delete anmw;
     delete[] (kyviaCore*)slaveCtrl[0];
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia02", lit1132_6ABA98);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia02", Action__13ccBossKyvia02Fv);
 // Death cry: SE 0xBF/0xC0 at timed frames with varying notes.
 void ccBossKyvia02::DeadKyviaVoice()
@@ -754,9 +843,7 @@ void ccBossKyvia02::SetBPos()
     LPoint[4][2] += 100.0 + fabs(ccRandF(550.0f));
     LPoint[5][2] += 100.0 + fabs(ccRandF(400.0f));
 }
-#ifdef NON_MATCHING
 // The hand sweeps in front of the camera; the hit lands on frame 48.
-// The code matches; it shares the constructor's "ANM_ex0batc0" literal, so it waits for that.
 void ccBossKyvia02::HandAtk()
 {
     int view;
@@ -892,9 +979,6 @@ void ccBossKyvia02::HandAtk()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia02", HandAtk__13ccBossKyvia02Fv);
-#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia02", LightAtk__13ccBossKyvia02Fv);
 void ccBossKyvia02::MegidFlame()
 {
