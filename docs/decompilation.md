@@ -1291,3 +1291,17 @@ the correction. Exact hexadecimal coefficients preserve the retail table.
 EE GCC 2.96 with `-fno-builtin` retains the tiny-input `fabsf` call, and R4000
 assembler scheduling preserves FPU-transfer delays. The complete function
 and coefficient table link from C.
+
+
+`sdk/floor.c` restores fdlibm's double-precision integer rounding from typed
+m2c and the
+[newlib reference](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/s_floor.c).
+The low word remains signed during extraction, while the carry comparison uses
+unsigned arithmetic. The final `INSERT_WORDS` union reconstructs the double
+without fixed-address references. Keeping `x` before the large constant in the
+inexact-raising additions preserves the retail helper argument order.
+
+EE GCC 2.96 with the GCC 2.9 assembler matches the complete function. The
+constant at `D_00349D78`, previously grouped with `atan` data, now links with
+its owning function. The following unreferenced scaling constants stay in a
+separate assembly segment; they earn no source credit.
