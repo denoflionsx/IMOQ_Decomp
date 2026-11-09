@@ -1,20 +1,48 @@
+#define DTMENU_IMPL
+
 #include "include_asm.h"
+#include "source/dtmenu.h"
+#include "source/filelib.h"
+#include "system/font.h"
+#include "system/syslayer.h"
+#include "system/thread.h"
+
+extern ccFileList flContMenu;
+
+void fontOnFlip();
 
 INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", defOptionMenu);
 INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", defTitleOptionMenu);
 INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", defDialogMenu);
 INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", dtMenuElementData);
 
-INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", ccThDtMenuDelete__FPv);
-INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", ccThDtMenuDeleteInstant__FPv);
+void ccThDtMenuDelete(void* p)
+{
+    delete (ccDtMenu*)p;
+    dtMenu = 0;
+}
+void ccThDtMenuDeleteInstant(void* p)
+{
+    if (((ccDtMenu*)p)->still) {
+        ((ccDtMenu*)p)->StillOff();
+    }
+}
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", __ct__8ccDtMenuFv);
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", __dt__8ccDtMenuFv);
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", InitMenuList__8ccDtMenuFv);
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", Disp__8ccDtMenuFv);
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", ExceptionDisp__8ccDtMenuFv);
-INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", StillOff__8ccDtMenuFv);
+void ccDtMenu::StillOff()
+{
+    still = 0;
+    fontOnFlip();
+    menuLayer->OnFlipExcept();
+}
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", OpenMenu__8ccDtMenuFs);
-INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", CheckMenuType__8ccDtMenuFv);
+int ccDtMenu::CheckMenuType()
+{
+    return menu != menuNext ? 12 : menu;
+}
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", Select__8ccDtMenuFii);
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", SelectXY__8ccDtMenuFiiiiiii);
 INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit984);
@@ -33,7 +61,16 @@ INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit1006);
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", ccThDtMenu__FPv);
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", SystemMenu__8ccDtMenuFv);
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", ControllerMenu__8ccDtMenuFv);
-INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", ccThControllerMenu__FP6ccTscb);
+void ccThControllerMenu(ccTscb* tscb)
+{
+    tscb->mask |= 2;
+    tscb->name = "CONTROLLER LOAD";
+    ccLoadFLAddOne(&flContMenu);
+    tscb->param[0] = 0;
+    for (;;) {
+        tscb->Breath(1);
+    }
+}
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", ControllerMenuDisp__8ccDtMenuFv);
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", VibrationMenu__8ccDtMenuFv);
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", VibrationMenuDisp__8ccDtMenuFv);
