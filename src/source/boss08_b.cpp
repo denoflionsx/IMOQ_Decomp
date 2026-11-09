@@ -608,7 +608,49 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkSetupBarrier__10ccBo
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkRandomDrive__10ccBoss08_bFv);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", _EntryElement__10ccBoss08_bFv);
+// Spawns one free body element on a random arc around the target.
+void ccBoss08_b::_EntryElement()
+{
+    sceVu0FVECTOR tposP;
+    sceVu0FVECTOR sp;
+    sceVu0FVECTOR ep;
+    sceVu0FVECTOR v;
+    int i;
+    BODYELEMENT_T* tbl;
+    sceVu0FVECTOR offset;
+    sceVu0FMATRIX mat;
+    float d;
+
+    tbl = m_elementTbl;
+    d = ccRandF(3.1415927f);
+    ccTransPosW2P(tposP, targetPos);
+    for (i = 0; i < 16; tbl++, i++) {
+        if (tbl->status == 0) {
+            tbl->status = 1;
+            ZERO_VECTOR(offset);
+            sceVu0UnitMatrix(mat);
+            offset[0] = 1000.0f;
+            sceVu0RotMatrixZ(mat, mat, d);
+            sceVu0ApplyMatrix(offset, mat, offset);
+            sceVu0AddVector(sp, tposP, offset);
+            sceVu0SubVector(ep, tposP, offset);
+            ZERO_VECTOR(offset);
+            sceVu0UnitMatrix(mat);
+            offset[0] = 133.33333f;
+            sceVu0RotMatrixZ(mat, mat, ccGetDirc(sp, ep));
+            sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+            sceVu0ApplyMatrix(v, mat, offset);
+            ccTransPosP2W(tbl->sp, sp);
+            ccTransPosP2W(tbl->ep, ep);
+            sceVu0CopyVector(tbl->pos, tbl->sp);
+            sceVu0CopyVector(tbl->v, v);
+            tbl->pos[2] += 100.0f;
+            tbl->transparency = 0.0f;
+            tbl->count = 0;
+            break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", _DrawElement__10ccBoss08_bFv);
 
