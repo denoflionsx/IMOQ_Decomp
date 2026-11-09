@@ -1310,8 +1310,12 @@ void ccPGuso::evoActPon1()
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", evoActPon1__7ccPGusoFv);
 #endif
-#ifdef NON_MATCHING
-// The 1.0 opacity and anmB swap registers at the end of the cross-fade.
+// Sets an animation's local opacity. The name is ours.
+static inline void SetLocalTp(ccAnm* a, float tp)
+{
+    a->localtp = tp;
+}
+
 // Grows the young pig into its final size. A chick skips straight here and cross-fades bodies.
 void ccPGuso::evoActPon2()
 {
@@ -1392,7 +1396,7 @@ void ccPGuso::evoActPon2()
             *gSaveParam = grow;
             evoflag = 0;
             transrate[0] = 0.0f;
-            anmB->localtp = transrate[1] = 1.0f;
+            SetLocalTp(anmB, transrate[1] = 1.0f);
         }
         else {
             if (anmNow->frameNow < 30) {
@@ -1469,9 +1473,6 @@ void ccPGuso::evoActPon2()
         worldman->SetActiveLayer(0);
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", evoActPon2__7ccPGusoFv);
-#endif
 // Plays the adult's reveal, then it either stays or runs off and vanishes.
 void ccPGuso::evoActAdult()
 {
