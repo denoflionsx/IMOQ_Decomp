@@ -1,11 +1,13 @@
 #define CCCHAR_BOSS_PARAM
 #define CCEFF_DEFAULT_CTOR
 #define CCOBJ_DRAW
+#define ENTRYAFTERIMAGE_T_CTOR
 
 #include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"
 #include "stdlib.h"
+#include "string.h"
 #include "source/area.h"
 #include "source/boss.h"
 #include "source/bosscam.h"
@@ -32,6 +34,9 @@
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
+class ccBufferSampling;
+class ccLayer;
+
 class ccEffObj : public ccCoord {
 public:
     /* 0x090 */ ccEff eff;
@@ -46,6 +51,48 @@ public:
     void Init(ccEffChunk* chunk);
 }; /* size 0x110 */
 class ccSubstSearchTbl;
+
+void ccEntryCmnd(ccChar* cmnd); // source/gamectrl.cpp
+
+inline void CopyPosOf(float* d, ccChar* c)
+{
+    sceVu0CopyVector(d, c->pos);
+}
+
+inline void CopyDircOf(float* d, ccChar* c)
+{
+    sceVu0CopyVector(d, c->dirc);
+}
+
+class ccBossBlur {
+public:
+    /* 0x00 */ ccLayer* m_defLayer;
+    /* 0x04 */ ccLayer* m_setLayer;
+    /* 0x08 */ ccBufferSampling* m_bs;
+    /* 0x0C */ float m_scale;
+    /* 0x10 */ float m_endScale;
+    /* 0x14 */ float m_rot;
+    /* 0x18 */ float m_endRot;
+    /* 0x1C */ unsigned int m_abgr;
+    /* 0x20 */ unsigned int m_endAbgr;
+    /* 0x24 */ int m_enabled;
+    /* 0x28 */ int m_exit;
+    /* 0x2C */ void (*m_func)(float*, float*, unsigned int*);
+
+    void Enable()
+    {
+        m_enabled = 1;
+        m_exit = 0;
+    }
+    void SetAbgr(unsigned int abgr)
+    {
+        m_abgr = abgr;
+    }
+    void SetScale(float scale)
+    {
+        m_scale = scale;
+    }
+}; /* size 0x30 */
 
 class ccAnimateObject {
 public:
@@ -194,6 +241,8 @@ public:
     /* 0x297FC */ float m_transparency;
     /* 0x29800 */ float m_transSpd;
     /* 0x29804 */ float m_exitAlpha;
+
+    static ccStream* cmn_ccsc;
 
     ccBoss03Leaf();
     ~ccBoss03Leaf();
@@ -346,7 +395,95 @@ void ccThBoss03(ccTscb* tscb)
         tscb->Breath(1);
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", __ct__8ccBoss03Fv);
+ccBoss03::ccBoss03()
+{
+    ccBoss03Leaf* leaf;
+    int i;
+
+    SetBaseParam(ccGetBossParam(2), &param);
+    actAnmTbl = Boss03AnmTbl;
+    OffExit();
+    OnDraw();
+    OnBodyHit();
+    OnCheatHP();
+    CopyPosOf(pos, (ccChar*)plw.pw);
+    CopyDircOf(dirc, (ccChar*)plw.pw);
+    pos[1] -= 500.0f;
+    sceVu0CopyVector(bodyHit.pos, pos);
+    bodyHit.radius = base->width;
+    bodyHit.height = base->height;
+    bodyHit.type = base->type;
+    bodyHit.SetHitSW(bodyHitSW);
+    ccsc = ccStream::GetCCSAdrs("x31");
+    clump = 0;
+    m_clumpx = 0;
+    m_clumpw = 0;
+    anm = new ccAnm;
+    m_anmw = new ccAnm;
+    m_actCnt = 0;
+    m_growInterval = 0;
+    m_bEpitaph = 0;
+    m_camID = 1;
+    m_bDropping = 0;
+    m_laserFlash = -1;
+    m_breserveLaser = 0;
+    m_bExplosion = 0;
+    m_bPrepareExplodeAll = 0;
+    m_bHighDrive = 0;
+    m_bLaserOnece = 0;
+    m_laserCount = 0;
+    memset(m_atkCount, 0, sizeof(m_atkCount));
+    m_atkWait = abs(ccRand() & 0x1F);
+    m_stopTime = 0;
+    m_stopCounter = 0;
+    m_dmgCount = 100;
+    m_bReserveLeafDrop = 0;
+    m_explodeLeafNum = 0;
+    m_leafGrowSE = -1;
+    m_bNoLeaf = 0;
+    ccBoss03Leaf::cmn_ccsc = ccscEff;
+    slaveNum[0] = 12;
+    slaveCtrl[0] = new ccBoss03Leaf[12];
+    leaf = (ccBoss03Leaf*)slaveCtrl[0];
+    for (i = 0; i < 12; i++) {
+        leaf->SetMaster(this, i);
+        leaf++;
+    }
+    ccEntryCmnd(this);
+    ChangeAction(0, 3, 4);
+    {
+        ENTRYAFTERIMAGE_T eai;
+
+        eai.color = 0xFFFFFF;
+        eai.colorAlpha = 100.0f;
+        eai.colorSpd = 0.0f;
+        eai.maxFrame = 60.0f;
+        eai.transparency = 0.5f;
+        eai.transSpd = (eai.transparency - 1.0f) / eai.maxFrame;
+        memcpy(&m_aiLaser, &eai, sizeof(ENTRYAFTERIMAGE_T));
+    }
+    {
+        ENTRYAFTERIMAGE_T* t = &m_eai;
+
+        t->maxFrame = 20.0f;
+        t->color = -1;
+        t->colorAlpha = 100.0f;
+        t->colorSpd = 0.0f;
+        t->transparency = 1.0f;
+        t->transSpd = -0.05f;
+    }
+    InitBossEffect(64);
+    InitCenterPos();
+    InitStageEffect();
+    InitAfterImage(anm, 5);
+    bossBlur->Enable();
+    bossBlur->SetAbgr(0x48808080);
+    bossBlur->SetScale(1.01f);
+    m_blurRad = 0.0f;
+    m_blurScale = 1.005f;
+    SetPatternTbl(boss03EpitaphActTbl);
+    m_bReserveLeafDrop = 1;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", __dt__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", CalcCamera__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", SetupLaserShock__8ccBoss03Fv);
@@ -359,7 +496,6 @@ int ccBoss03::CheckEpitaph()
 void ccBoss03::Action()
 {
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit1197_6AAFB0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit1367_6AAFB8);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Think__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Slave__8ccBoss03Fv);
