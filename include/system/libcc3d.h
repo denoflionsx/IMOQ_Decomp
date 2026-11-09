@@ -1,6 +1,12 @@
 #ifndef LIBCC3D_H
 #define LIBCC3D_H
 
+#ifdef LIBCC3D_IMPL
+#include "system/renderstate.h"
+
+class ccClutChunk;
+class ccMaterialChunk;
+#endif
 #include "libvu0.h"
 #include "libgraph.h"
 
@@ -464,6 +470,15 @@ public:
     void Init(ccModelChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum);
     void Draw(ccDrawModelParam* param);
     void Duplicate(unsigned int dup);
+#ifdef LIBCC3D_IMPL
+    // Provisional header boundary: extra declarations change MWCC literal ordering.
+    void Copy(const ccModel& orig);
+    void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
+    void ChangeTex(ccTexChunk* texChunk, ccTexChunk* check);
+    void SetUV(int u, int v, ccMaterialChunk* check, int mask);
+    void SetUseMaterialTbl();
+    void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
+#endif
 }; /* size 0x40 */
 typedef char check_size_ccModel[sizeof(ccModel) == 0x40 ? 1 : -1];
 
