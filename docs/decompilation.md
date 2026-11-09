@@ -692,6 +692,11 @@ results; limiting it to the first loop changes register allocation.
 `kyviaGomora::Action` uses an inferred slowdown constant and `ChangeActionAndSlow`
 wrapper. Unused definitions alone do not reproduce retail's argument order.
 
+`Kyvia_HellE_Damage` uses inferred `PartyMemberOf` and `HellDamageOf` inlines;
+their names are ours. They preserve the double-precision HP calculation and
+the caller's retail local records. `BIGMegidFlame` remains guarded for the
+flash call's float-argument setup.
+
 A dead copy can keep a branch MWCC would otherwise fold. In `ccEnemy::selectAttack`,
 `i = lsi; goto found;` (with `found` using `i`) gives retail's `bc1f` plus `b`; a bare
 `goto found` becomes `bc1t`. A redundant `(char*)` cast on `strcpy`'s destination array
