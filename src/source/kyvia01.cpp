@@ -1,13 +1,131 @@
+#define CCCHAR_ENEMY_PARAM
+#define CCCHAR_BOSS_PARAM
 #include "include_asm.h"
+#include "libvu0.h"
+#include "source/boss.h"
+#include "source/gamectrl.h"
+#include "source/kyviaCore.h"
+#include "source/party.h"
+#include "system/thread.h"
+
+class ccAnm;
+class ccClump;
+class ccCoord;
+class ccParticleGenerator;
+
+class ccBossKyvia01 : public ccBoss {
+public:
+    /* 0x29350 */ ccClump* clumpx;
+    /* 0x29354 */ ccClump* clumpw;
+    /* 0x29358 */ ccAnm* anmw;
+    /* 0x2935C */ ccAnm* DiscAnm;
+    /* 0x29360 */ sceVu0FVECTOR DiscPos;
+    /* 0x29370 */ signed short DiscLV;
+    /* 0x29372 */ signed short DiscMaxLV;
+    /* 0x29380 */ sceVu0FVECTOR CamPos;
+    /* 0x29390 */ sceVu0FVECTOR dummypos;
+    /* 0x293A0 */ sceVu0FVECTOR tesPOS;
+    /* 0x293B0 */ sceVu0FVECTOR tesDIRC;
+    /* 0x293C0 */ sceVu0FVECTOR SndPOS_L;
+    /* 0x293D0 */ sceVu0FVECTOR SndPOS_R;
+    /* 0x293E0 */ int AtkPatMode;
+    /* 0x293F0 */ sceVu0FVECTOR LPos;
+    /* 0x29400 */ sceVu0FVECTOR LOffset;
+    /* 0x29410 */ sceVu0FVECTOR LPoint[6];
+    /* 0x29470 */ sceVu0FVECTOR LChar[3];
+    /* 0x294A0 */ sceVu0FVECTOR LBpos[3];
+    /* 0x294D0 */ sceVu0FVECTOR LBposSub[3];
+    /* 0x29500 */ ccParticleGenerator* gp;
+    /* 0x29504 */ ccParticleGenerator* Bgp[3];
+    /* 0x29510 */ ccParticleGenerator* Bgp2[3];
+    /* 0x2951C */ float Btime;
+    /* 0x29520 */ float AddTime;
+    /* 0x29524 */ float SubBtime;
+    /* 0x29528 */ int MaxHP;
+    /* 0x2952C */ int SwitchHp;
+    /* 0x29530 */ int HpProccess;
+    /* 0x29534 */ int DmgAnmFlg;
+    /* 0x29540 */ sceVu0FVECTOR DedDmgVec;
+    /* 0x29550 */ ccParticleGenerator* DmgGp[4];
+    /* 0x29560 */ ccParticleGenerator* DeadGp;
+    /* 0x29564 */ float CamRotX;
+    /* 0x29568 */ unsigned char EffCameraFlg;
+    /* 0x29570 */ sceVu0FVECTOR MoveTransfer;
+    /* 0x29580 */ float Z;
+    /* 0x29584 */ float Y;
+    /* 0x29588 */ float X;
+    /* 0x29590 */ sceVu0FMATRIX Atk_mat;
+    /* 0x295D0 */ sceVu0FVECTOR Atk_vec;
+    /* 0x295E0 */ sceVu0FVECTOR QuakeVector;
+    /* 0x295F0 */ int timeMode;
+    /* 0x295F4 */ int BeamCount;
+    /* 0x29600 */ sceVu0FVECTOR SPoint;
+    /* 0x29610 */ kyviaCore* SlaveCore;
+    /* 0x29620 */ ENTRYAFTERIMAGE_T t;
+    /* 0x29670 */ unsigned char StFlg;
+    /* 0x29674 */ int AFcou;
+    /* 0x29678 */ int AFtiming;
+    /* 0x2967C */ unsigned int DefaultARGB;
+    /* 0x29680 */ unsigned int ExARGB;
+    /* 0x29684 */ ccCoord* coord;
+    /* 0x29688 */ signed short WaitDiscCount;
+    /* 0x2968A */ unsigned char LiveFlg;
+    /* 0x2968C */ signed short NowPoint;
+    /* 0x2968E */ signed short MaxPoint;
+    /* 0x29690 */ unsigned char DiscExFlg;
+
+    static ccBossKyvia01* CORE_THIS;
+
+    ccBossKyvia01(int kLv);
+    ~ccBossKyvia01();
+    void Action();
+    void DeadKyviaVoice();
+    void DeadKyviaCam();
+    void Main();
+    void Think();
+    void SwitchActionPattern();
+    void SwitchDeadCheck();
+    void CheckDiscMove();
+    int CheckDmgSmokeEff();
+    static int KyviaMagicDamage(float* pos);
+    void SetBPos();
+    void HandAtk();
+    void LightAtk();
+    void MegidFlame();
+    void Slave();
+    int EntrySlave(int sn, int on);
+}; /* size 0x296a0 */
+typedef char check_size_ccBossKyvia01[sizeof(ccBossKyvia01) == 0x296a0 ? 1 : -1];
+
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia01", Kyvia01AnmTbl);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", ccThKyvia01Delete__FPv);
+void ccThKyvia01Delete(void* bs)
+{
+    delete (ccBossKyvia01*)bs;
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia01", lit1027_6AB8B0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia01", lit1028_6AB8C0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia01", lit1029_6AB8D0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia01", lit1030_6AB8E0);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", ccThKyvia01__FP6ccTscb);
+void ccThKyvia01(ccTscb* tscb)
+{
+    ccBossKyvia01* bs;
+
+    tscb->name = "Kyvia01";
+    bs = new ccBossKyvia01(1);
+    tscb->func = ccThKyvia01Delete;
+    tscb->tmng = bs;
+    tscb->param[1] = (int)bs;
+    do {
+        tscb->Breath(1);
+        bs->Main();
+    } while (!bs->CheckExit());
+    tscb->param[0] = 1;
+    for (;;) {
+        tscb->Breath(1);
+    }
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia01", lit1127_6AB8F8);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", __ct__13ccBossKyvia01Fi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", __dt__13ccBossKyvia01Fv);
@@ -16,12 +134,50 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", Action__13ccBossKyvia01Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", DeadKyviaVoice__13ccBossKyvia01Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", DeadKyviaCam__13ccBossKyvia01Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", Main__13ccBossKyvia01Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", Think__13ccBossKyvia01Fv);
+void ccBossKyvia01::Think()
+{
+    AFcou++;
+    if (AFcou > AFtiming) {
+        AFcou = 0;
+    }
+    CheckDiscMove();
+    switch (actNum) {
+    case 0:
+        SwitchActionPattern();
+        break;
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 11:
+    case 12:
+    case 13:
+    case 14:
+        break;
+    default:
+        ChangeAction(0, 0, 4);
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", SwitchActionPattern__13ccBossKyvia01Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", SwitchDeadCheck__13ccBossKyvia01Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", CheckDiscMove__13ccBossKyvia01Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", CheckDmgSmokeEff__13ccBossKyvia01Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", KyviaMagicDamage__13ccBossKyvia01FPf);
+// Magic damage callback: hits every live, targetable party member.
+int ccBossKyvia01::KyviaMagicDamage(float* pos)
+{
+    int i;
+    ccChar* ch;
+
+    for (i = 0; i < 3; i++) {
+        ch = ccPartyManager.memberChar[i];
+        if (ccCheckTarget(ch) && ch->HP > 0) {
+            ccBossSkillDamage(CORE_THIS, ch, 0x22);
+        }
+    }
+    return 1;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", SetBPos__13ccBossKyvia01Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", HandAtk__13ccBossKyvia01Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", LightAtk__13ccBossKyvia01Fv);
