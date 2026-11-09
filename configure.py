@@ -30,6 +30,7 @@ CONTEXT = 'tools/buildtools/mwcc_context.cpp'
 BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -str readonly -Iinclude'
 DEFAULT_FLAGS = '-O2,p -inline auto'
 GCC_FLAGS = {
+    'sdk/__ieee754_asinf': '-O2 -G0 -fno-builtin',
     'sdk/sceCdStInit': '-O2 -G0',
     'sdk/SetTLBHandler': '-O2 -G0',
     'sdk/_fpadd_parts': '-O2 -G0',
@@ -230,7 +231,16 @@ GCC_AS_VERSIONS = {
     'sdk/sceGsResetPath': '2.96',
     'sdk/_sysbitInit': '2.96',
 }
-GCC_AS_CPUS = {'sdk/__kernel_tanf': '4000', 'sdk/__ieee754_atan2f': '4000', 'sdk/modff': '4000', 'sdk/__ieee754_sqrtf': '4000', 'sdk/__kernel_sinf': '4000', 'sdk/floorf': '4000', 'sdk/__kernel_cosf': '4000'}
+GCC_AS_CPUS = {
+    'sdk/__ieee754_asinf': '4000',
+    'sdk/__kernel_tanf': '4000',
+    'sdk/__ieee754_atan2f': '4000',
+    'sdk/modff': '4000',
+    'sdk/__ieee754_sqrtf': '4000',
+    'sdk/__kernel_sinf': '4000',
+    'sdk/floorf': '4000',
+    'sdk/__kernel_cosf': '4000',
+}
 FILE_FLAGS = {
     'mw/gcc_wrapper': '-O3,p -inline auto',
     'source/mwUtils_PS2': '-O2', 'system/main': '-O2',

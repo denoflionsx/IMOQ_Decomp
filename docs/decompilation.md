@@ -1436,3 +1436,19 @@ names. The read loop also differs in register allocation, including its
 initial state load. No compiler output has been patched: text, diagnostic
 strings, stream state, dummy mode, and the library marker remain assembly.
 The draft has no linked source credit.
+
+
+`sdk/__ieee754_asinf.c` reconstructs inverse sine from typed m2c and the
+[fdlibm float implementation](https://github.com/mirror/newlib-cygwin/blob/master/newlib/libm/math/ef_asin.c).
+The retail split pi/2 uses `0x3FC90FDA` and `0x33A22168`, rather than the
+newer reference's split. Exact hexadecimal floats preserve these and the
+rational approximation's coefficients. The compensated large-input path
+truncates the square root's low twelve mantissa bits before computing its
+residual. The original Sun notice and float-conversion attribution remain.
+
+EE GCC 2.96 with R4000 assembler scheduling reproduces every instruction
+except the small-input floating comparison: the assembler encodes function
+code `0x3C` where retail uses `0x34`. As with `floorf`, R5900 scheduling fixes
+that encoding but removes retail FPU transfer delays; neither `-g` nor
+`-O0` restores them. The source remains an unlinked draft, with YAML assembly
+ownership and no linked source credit.
