@@ -143,6 +143,18 @@ static inline ccSaveData* SaveOf()
     return saveData;
 }
 
+// Counts adults raised per pig, saturating at 10000.
+static inline void AddInuCount(int id)
+{
+    ccSaveData* sd;
+
+    sd = SaveOf();
+    sd->inuCount[id]++;
+    if (sd->inuCount[id] > 10000) {
+        sd->inuCount[id] = 10000;
+    }
+}
+
 static inline GROWTH_PARAM* GrowthOf(int townNum)
 {
     return &SaveOf()->growth[townNum];
@@ -552,7 +564,48 @@ void ccPGuso::pgDead()
     sceVu0ApplyMatrix(s, m, s);
     effSmoke(p, s, 10.0f, 30, 1, 0x200, 0x20);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", adultSetup__7ccPGusoFv);
+// Loads the adult body for the chosen pig and records the adult in the save data.
+void ccPGuso::adultSetup()
+{
+    char* ccsname;
+
+    switch (adultType) {
+    case 0:
+        localID = 0;
+        SetBaseParam(ccGetNpcParam(0x91));
+        grow.type[0] = 1;
+        if (gSaveParam->type[0] == 1) {
+            exist = 1;
+        }
+        break;
+    case 1:
+        localID = game->town * 2 - 1;
+        SetBaseParam(ccGetNpcParam(localID + 0x91));
+        grow.type[1] = 1;
+        if (gSaveParam->type[1] == 1) {
+            exist = 1;
+        }
+        break;
+    case 2:
+        localID = game->town * 2;
+        SetBaseParam(ccGetNpcParam(localID + 0x91));
+        grow.type[2] = 1;
+        if (gSaveParam->type[2] == 1) {
+            exist = 1;
+        }
+        break;
+    }
+    ccsname = ccsTblPG[localID];
+    ccscC = ccStream::GetCCSAdrs(ccsname);
+    clumpC = new ccClump((ccClumpChunk*)ccscC->GetChunkAdrsF("CMP_trall", 0));
+    anmC = new ccAnm;
+    anmTbl = pgAnmPtrAdult[localID];
+    anmC->SetAnm((ccAnmChunk*)ccscC->GetChunkAdrsF(anmTbl[0], 0), 0);
+    NoteFunc(anmC) = inuCheckNote;
+    delFlag = 1;
+    *gSaveParam = grow;
+    AddInuCount(localID);
+}
 // Levels 0-1 animate the chick, 2-3 the young pig, and 4 the adult form.
 void ccPGuso::changeAnmPG(int anmNo, int level)
 {
