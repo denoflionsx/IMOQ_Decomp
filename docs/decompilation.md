@@ -2687,7 +2687,7 @@ The burst routine's local integer initializer remains in extracted data until
 that routine matches. Character bytes are marked as byte symbols to avoid
 accidental pointer relocation.
 
-The linked partial unit contains 44 compiler-exact functions; the other 10
+The linked partial unit contains 47 compiler-exact functions; the other 7
 retain typed C++ drafts under `NON_MATCHING`. Compiler-only and placeholder
 comparisons verify the linked C++ bodies. Retail debug information retains
 `EnemyAttack`'s unused byte flag.
@@ -2737,6 +2737,11 @@ store causes MWCC to retain extra addresses across calls. The inferred `PosOf`
 accessor preserves argument evaluation before the synchronization setter.
 
 ### CCS chunk and animation decoding
+
+`system/libccs.cpp` links 55 compiler-exact functions. `CompleteChunkAdrs`
+resolves the model's encoded material and bone index words into pointers.
+`ccModelChunk` has a `0x60`-byte header followed by `mmat[0]`, matching retail
+and the decoder TU's layout.
 
 `system/libccs2.cpp` reconstructs all 77 native bodies. The partial unit links
 63 compiler-exact functions; 14 retain typed drafts under `NON_MATCHING`.
