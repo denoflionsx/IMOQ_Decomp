@@ -267,6 +267,10 @@ public:
     void DeadKyviaCam();
     void Move();
     void DeadCheck();
+    void InitWallGpStart();
+    void KyviaSwitchActionPattern();
+    void TogetherCharPos(float* Pos, int ExFlg);
+    static void Kyvia_HellE_Damage(ccChar* target);
     int CheckCorePoint();
     void Main();
     void Think();
@@ -527,7 +531,48 @@ void ccBossKyvia04::Main()
         condition.hold = 0;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", Think__13ccBossKyvia04Fv);
+void ccBossKyvia04::Think()
+{
+    if (WallGpFlg) {
+        InitWallGpStart();
+    }
+    AFcou++;
+    if (AFcou > AFtiming) {
+        AFcou = 0;
+    }
+    CheckDiscMove();
+    DeadCheck();
+    switch (actNum) {
+    case 0:
+        if (!checkPartyAnnihilation() && !compulsionGameOver) {
+            if (FightFlg) {
+                KyviaSwitchActionPattern();
+            }
+            else {
+                SwitchActionPattern();
+            }
+        }
+        break;
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 20:
+    case 21:
+    case 22:
+    case 23:
+    case 11:
+    case 12:
+    case 13:
+    case 14:
+        break;
+    default:
+        ChangeAction(0, 0, 4);
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", InitWallGpStart__13ccBossKyvia04Fv);
 void ccBossKyvia04::DeadCheck()
 {
@@ -573,7 +618,41 @@ int ccBossKyvia04::CheckCorePoint()
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", SwitchGateON__13ccBossKyvia04Fi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", SwitchGateOFF__13ccBossKyvia04Fi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", TogetherCharPos__13ccBossKyvia04FPfi);
+// Pulls each party member to a random point around Pos.
+void ccBossKyvia04::TogetherCharPos(float* Pos, int ExFlg)
+{
+    int i;
+    float rot;
+    ccChar* ch;
+    float Offset[4];
+    float TogetPos[4];
+    float TempPos[4];
+    float Mat[4][4];
+
+    for (i = 0; i < 3; i++) {
+        ch = ccPartyManager.memberChar[i];
+        if (ccCheckTarget(ch)) {
+            ClearVector(Offset);
+            sceVu0UnitMatrix(Mat);
+            rot = ccRandF(3.1415927f);
+            if (ExFlg == 0) {
+                Offset[1] = -150.0f;
+            }
+            else if (ExFlg == 1) {
+                Offset[1] = 15.0f;
+            }
+            else if (ExFlg == 2) {
+                Offset[1] = 15.0f;
+            }
+            sceVu0CopyVector(TempPos, ch->pos);
+            Pos[2] = TempPos[2];
+            sceVu0RotMatrixZ(Mat, Mat, rot);
+            sceVu0ApplyMatrix(Offset, Mat, Offset);
+            sceVu0AddVector(TogetPos, Offset, Pos);
+            sceVu0CopyVector(ch->pos, TogetPos);
+        }
+    }
+}
 // Magic damage callback: hits every live, targetable party member.
 int ccBossKyvia04::KyviaMagicDamage(float* pos)
 {
@@ -605,7 +684,35 @@ int ccBossKyvia04::KyviaMagicalBallDamage(float* pos, int n)
     }
     return 0;
 }
+#ifdef NON_MATCHING
+// Hell's Gate damage: 80% of HP to the target and 40% to the others, at least 400.
+// Retail keeps Damage in $a0 after the conversion.
+void ccBossKyvia04::Kyvia_HellE_Damage(ccChar* target)
+{
+    int i;
+    int Damage;
+    ccChar* ch;
+
+    for (i = 0; i < 3; i++) {
+        ch = ccPartyManager.memberChar[i];
+        if (ccCheckTarget(ch) && ch->HP > 0) {
+            if (ch == target) {
+                Damage = ch->HP * 0.8;
+            }
+            else {
+                Damage = ch->HP * 0.4;
+            }
+            if (Damage <= 400) {
+                Damage = 400;
+            }
+            ch->EntryAffect(KYVIATHIS, 1, Damage, 0, 0);
+        }
+    }
+    KYVIATHIS->actProccess = 5;
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", Kyvia_HellE_Damage__13ccBossKyvia04FP6ccChar);
+#endif
 // Scatters the six beam points around the disc.
 void ccBossKyvia04::SetBPos()
 {
