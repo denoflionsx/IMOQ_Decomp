@@ -701,7 +701,182 @@ void ccPGuso::move()
     }
     posCnt++;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", paramCalc__7ccPGusoFv);
+// Applies a meal to the stats, then evolves, picks the adult form, or names the food wanted next.
+void ccPGuso::paramCalc()
+{
+    FOOD_PARAM* fp;
+    GROWTH_PARAM* gp;
+    short food[6];
+    short tmp;
+    short tmp2;
+    int i;
+    int needFood;
+    short judge[6];
+    int typeSel;
+    char pgSize[4];
+
+    typeSel = 0;
+    fp = &foodTbl[foodKind];
+    grow.size += fp->size * foodNum;
+    grow.smell += fp->smell * foodNum;
+    grow.crooked += fp->crooked * foodNum;
+    grow.cruel += fp->cruel * foodNum;
+    grow.iq += fp->iq * foodNum;
+    grow.pure += fp->pure * foodNum;
+    switch (game->town) {
+    case 0:
+        break;
+    case 1:
+        gp = &adultGusoParam[0];
+        for (i = 0; i < 4; i++) {
+            pgSize[i] = pgSizeParam[0][i];
+        }
+        break;
+    case 2:
+        gp = &adultGusoParam[1];
+        for (i = 0; i < 4; i++) {
+            pgSize[i] = pgSizeParam[1][i];
+        }
+        break;
+    case 3:
+        gp = &adultGusoParam[2];
+        for (i = 0; i < 4; i++) {
+            pgSize[i] = pgSizeParam[2][i];
+        }
+        break;
+    case 4:
+        gp = &adultGusoParam[3];
+        for (i = 0; i < 4; i++) {
+            pgSize[i] = pgSizeParam[3][i];
+        }
+        break;
+    }
+    gpSub[0] = gp->smell - grow.smell;
+    gpSub[1] = gp->crooked - grow.crooked;
+    gpSub[2] = gp->cruel - grow.cruel;
+    gpSub[3] = gp->iq - grow.iq;
+    gpSub[4] = gp->pure - grow.pure;
+    changeAnmPG(0, dmylevel);
+    if (grow.size >= pgSize[0] && grow.size < pgSize[1]) {
+        if (grow.level <= 0) {
+            evolevel = 1;
+            evonum = 0;
+            evocnt = 0;
+            actProcess = 2;
+        }
+    }
+    else if (grow.size >= pgSize[1] && grow.size < pgSize[2]) {
+        if (grow.level < 2) {
+            evolevel = 2;
+            evonum = 0;
+            evocnt = 0;
+            actProcess = 2;
+        }
+    }
+    else if (grow.size >= pgSize[2] && grow.size < pgSize[3]) {
+        if (grow.level < 3) {
+            evolevel = 3;
+            evonum = 0;
+            evocnt = 0;
+            actProcess = 2;
+        }
+    }
+    else if (grow.size >= pgSize[3]) {
+        {
+            short smell = gp->smell - grow.smell;
+            short crooked = gp->crooked - grow.crooked;
+            short cruel = gp->cruel - grow.cruel;
+            short iq = gp->iq - grow.iq;
+            short pure = gp->pure - grow.pure;
+
+            // A stat counts as on target within 7 either way.
+            if (smell >= -7 && smell < 8) {
+                judge[0] = 1;
+            }
+            else {
+                judge[0] = 0;
+            }
+            if (crooked >= -7 && crooked < 8) {
+                judge[1] = 1;
+            }
+            else {
+                judge[1] = 0;
+            }
+            if (cruel >= -7 && cruel < 8) {
+                judge[2] = 1;
+            }
+            else {
+                judge[2] = 0;
+            }
+            if (iq >= -7 && iq < 8) {
+                judge[3] = 1;
+            }
+            else {
+                judge[3] = 0;
+            }
+            if (pure >= -7 && pure < 8) {
+                judge[4] = 1;
+            }
+            else {
+                judge[4] = 0;
+            }
+        }
+        judge[5] = 0;
+        for (i = 0; i < 5; i++) {
+            judge[5] += judge[i];
+        }
+        if (judge[5] == 5) {
+            adultType = 1;
+            adultSetup();
+        }
+        else {
+            for (i = 0; i < 5; i++) {
+                if (gpSub[i] < -10 || gpSub[i] > 10) {
+                    typeSel++;
+                    break;
+                }
+            }
+            if (typeSel) {
+                adultType = 0;
+            }
+            else {
+                adultType = 2;
+            }
+            adultSetup();
+        }
+        actProcess = 0;
+        actNum = 7;
+        evonum = 0;
+    }
+    food[0] = gp->smell - grow.smell;
+    food[1] = gp->crooked - grow.crooked;
+    food[2] = gp->cruel - grow.cruel;
+    food[3] = gp->iq - grow.iq;
+    food[4] = gp->pure - grow.pure;
+    tmp = food[0] < 0 ? (short)-food[0] : food[0];
+    needFood = 0;
+    for (i = 0; i < 4; i++) {
+        tmp2 = food[i + 1] < 0 ? (short)-food[i + 1] : food[i + 1];
+        if (tmp < tmp2) {
+            tmp = tmp2;
+            needFood = i + 1;
+        }
+    }
+    if (tmp < 7) {
+        msgNum = 0x21;
+    }
+    else {
+        msgNum = 3;
+        if (food[needFood] < 0) {
+            msgNum += (needFoodTbl2[needFood][rand() & 3] - 1) * 2;
+        }
+        else {
+            msgNum += (needFoodTbl1[needFood][rand() & 3] - 1) * 2;
+        }
+    }
+    grow.foodNum = msgNum;
+    *gSaveParam = grow;
+}
 void ccPGuso::evoAct()
 {
     switch (evolevel) {
