@@ -1158,3 +1158,13 @@ order; the semaphore ID remains an ordinary global, as in the existing command
 wrappers. The format-switch edge and semaphore-path scheduling still differ.
 YAML and debug strings remain assembly, and the draft earns no linked source
 credit.
+
+
+`sdk/sceGsSetDefDBuff.c` restores double-buffer environment setup with EE GCC
+2.9. Typed m2c recovers the two display/draw environments, optional clear packets,
+GIF-tag fields, and mode-dependent second framebuffer offset. The C frame record
+now exposes the existing C++ FBP/FBW/PSM/FBMSK bitfields alongside its packed-word
+view. Assigning each GIF tag's fields together preserves retail temporary
+allocation; the second display FBP is assigned before the first draw FBP.
+The existing integer API is retained, but retail leaves its return value
+unspecified. Compiler-only code matches without fallbacks.

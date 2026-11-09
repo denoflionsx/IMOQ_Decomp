@@ -97,9 +97,18 @@ typedef struct {
     /* 0x08 bit 60 */ unsigned long REGS15 : 4;
 } sceGifTag; /* size 0x10 */
 
-typedef struct {
+typedef union {
     unsigned long value;
-} sceGsFrame;
+    struct {
+        /* 0x00 bit 0 */ unsigned long FBP : 9;
+        /* 0x00 bit 9 */ unsigned long pad09 : 7;
+        /* 0x00 bit 16 */ unsigned long FBW : 6;
+        /* 0x00 bit 22 */ unsigned long pad22 : 2;
+        /* 0x00 bit 24 */ unsigned long PSM : 6;
+        /* 0x00 bit 30 */ unsigned long pad30 : 2;
+        /* 0x00 bit 32 */ unsigned long FBMSK : 32;
+    } bits;
+} sceGsFrame; /* size 0x8 */
 typedef struct {
     unsigned long value;
 } sceGsZbuf;
