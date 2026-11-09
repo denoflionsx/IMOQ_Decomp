@@ -926,16 +926,127 @@ static void dogAction2(ccChar* p)
         break;
     }
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2358_5EE780);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2360_5EE790);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2362_5EE7A0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2364_5EE7B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2366_5EE7C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2368_5EE7D0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2370_5EE7E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2372_5EE7F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2374_5EE800);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", dogActionAdult__FP6ccChar);
+static void dogActionAdult(ccChar* p)
+{
+    ccPGuso* inu;
+
+    inu = (ccPGuso*)p;
+    switch (inu->affectType) {
+    case 15:
+        if (inu->actNum != 8) {
+            inu->actNum = 2;
+            inu->actProcess = 0;
+            switch (inu->localID) {
+            case 0: {
+                int randMsg0[4] = { 7, 9, 10, 12 };
+
+                inu->msgNum = randMsg0[ccRand() & 3];
+                break;
+            }
+            case 1: {
+                int randMsg2[4] = { 7, 8, 9, 10 };
+
+                inu->msgNum = randMsg2[ccRand() & 3];
+                break;
+            }
+            case 2: {
+                int randMsg3[4] = { 7, 8, 10, 12 };
+
+                inu->msgNum = randMsg3[ccRand() & 3];
+                break;
+            }
+            case 3: {
+                int randMsg4[4] = { 7, 8, 9, 10 };
+
+                inu->msgNum = randMsg4[ccRand() & 3];
+                break;
+            }
+            case 4: {
+                int randMsg5[4] = { 7, 8, 9, 10 };
+
+                inu->msgNum = randMsg5[ccRand() & 3];
+                break;
+            }
+            case 5: {
+                int randMsg6[4] = { 7, 8, 9, 10 };
+
+                inu->msgNum = randMsg6[ccRand() & 3];
+                break;
+            }
+            case 6: {
+                int randMsg7[4] = { 7, 8, 9, 10 };
+
+                inu->msgNum = randMsg7[ccRand() & 3];
+                break;
+            }
+            case 7: {
+                int randMsg8[4] = { 7, 8, 9, 10 };
+
+                inu->msgNum = randMsg8[ccRand() & 3];
+                break;
+            }
+            case 8: {
+                int randMsg9[4] = { 7, 8, 10, 14 };
+
+                inu->msgNum = randMsg9[ccRand() & 3];
+                break;
+            }
+            default:
+                inu->msgNum = 7;
+                break;
+            }
+        }
+        break;
+    case 14:
+        if (inu->actNum != 8) {
+            inu->actNum = 0;
+            inu->actProcess = 0;
+            inu->selFood = 0;
+            inu->msgNum = 7;
+        }
+        break;
+    case 0:
+        if (inu->actNum != 8) {
+            inu->actNum = 3;
+            inu->actProcess = 0;
+        }
+        break;
+    case 11:
+        if (!inu->camFlag) {
+            sceVu0CopyVector(inu->camPos, camPosDef[inu->discNum]);
+            sceVu0CopyVector(inu->camView, camViewDef[inu->discNum]);
+            changeCamera(3);
+            cameraSetPos(inu->camPos, camID);
+            cameraSetView(inu->camView, camID);
+            inu->camFlag = 1;
+            inu->actNum = 4;
+            sceVu0CopyVector(inu->pos, inuPos[inu->discNum]);
+            sceVu0CopyVector(inu->bodyHit.pos, inu->pos);
+            SetPlayerPos(playerPos[inu->discNum]);
+            {
+                float deg;
+                float d[4];
+
+                deg = ccGetDirc0(playerPos[inu->discNum], inuPos[inu->discNum]);
+                sceVu0CopyVector(d, plw.pw->dirc);
+                d[2] = deg;
+                sceVu0CopyVector(plw.pw->dirc, d);
+                deg = ccGetDirc0(inuPos[inu->discNum], playerPos[inu->discNum]);
+                sceVu0CopyVector(d, inu->dirc);
+                d[2] = deg;
+                sceVu0CopyVector(inu->dirc, d);
+            }
+        }
+        else {
+            changeCamera(1);
+            inu->camFlag = 0;
+            if (inu->evonum == 7 && inu->grow.level == 4) {
+                inu->deleteCmnd(1);
+            }
+        }
+        break;
+    }
+}
 static void inuCheckNote(ccAnmNote* note)
 {
     switch (note->event) {
