@@ -791,11 +791,11 @@ constructor, both `SetFrame` calls follow the `IconScale = 1.0f` node's byte rat
 than their own `1.0f`. Unguarding that constructor also moved later functions to a
 new arena block, so recheck every matched function after it.
 
-The guarded `cameraShockAbsorber` draft chains its sentinel initialization.
-Unlike separate assignments, this preserves the retail register comparison
-against `t` without disabling copy propagation. A compound oscillator update
-also preserves the old short value's sign conversion. Register allocation and
-one repeated sign conversion remain unresolved; its fallback still links.
+`cameraShockAbsorber` clears its offset with an EE `sq` operation. The inline
+assembly inhibits Global CSE, preserving retail's register allocation and the
+separate old-angle sign conversions. An equivalent C quadword store shares those
+conversions instead. The function now matches and links from source; the older
+camera optimizer scopes remain inferred.
 
 A file-scope `static const float` is not interchangeable with its literal. In
 `cameraMain`, `0.25f * (970.0f - d)` evaluates the multiplier first, while
@@ -866,19 +866,18 @@ destruction uses the verified inline-depth setting above.
 
 ## World initialization reconstruction
 
-`WORLD_MAN::GO` has a guarded reconstruction of its layer allocation, town and
-field selection, dungeon generation, and shadow setup. The inferred four-argument
-`ccLayer::SetFrame` overload centers its view at half its dimensions. The inferred
-shadow setters and `ccDrawEnv::SetShadowPacket` preserve receiver evaluation before
-stores and buffer-address calculation. Their names are inferred from the fields.
+`WORLD_MAN::GO` now links from C++, completing `world_man.cpp`. It restores layer
+allocation, town and field selection, dungeon generation, and shadow setup. The
+invalid event-area case uses the existing `ccHalt()` helper, preserving the
+intentional null store and following `nop`; the later event lookup then retains
+its retail instruction alignment.
 
-Compiler-only comparison leaves two retail `nop` instructions unresolved: one
-following the invalid event-area null write and one in the following event lookup.
-The assembly fallback remains linked, and this function is excluded from progress.
-The tentative inline APIs are scoped to `WORLD_MAN_INIT_API`, which the guarded
-draft enables; unneeded inline definitions can disturb MWCC literal ordering in
-other translation units.
-
+The inferred four-argument `ccLayer::SetFrame` overload centers its view at half
+its dimensions. The shadow setters and `ccDrawEnv::SetShadowPacket` preserve
+receiver evaluation before stores and buffer-address calculation. Their names
+are inferred from the fields. These APIs remain scoped to `WORLD_MAN_INIT_API`,
+which the world-management translation unit enables, because unused inline
+bodies can disturb MWCC literal ordering in other translation units.
 
 ## Shadow normal reconstruction
 
