@@ -755,7 +755,59 @@ void ccBoss03::OnThinkDataDrain()
         leaf++;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkChase__8ccBoss03Fv);
+inline void FadeOutOf(ccAnimateObject* a, float s)
+{
+    a->SetFade(s, 0.5f, 15.0f);
+}
+
+void ccBoss03::OnThinkChase()
+{
+    int count = actCount++;
+
+    switch (actProccess) {
+    case 0:
+        SpdUp(150.0f, 150.0f);
+        EraseCmndTarget();
+        FadeOutOf(&m_animateChase, transparency);
+        ccSeOn3D(0xE5, pos);
+        actProccess++;
+        break;
+    case 1:
+        if ((count & 3) == 3) {
+            EntryAfterImage(&m_eai);
+            if (count == 6) {
+                ccSeOn3D(0x39, pos);
+            }
+        }
+        if (ccCheckTarget(targetChar)) {
+            moveDirc = targetDirc;
+            if (targetDist < 150.0f) {
+                ChangeNextPattern();
+                goto end;
+            }
+        }
+        else {
+            targetChar = SelectTarget(0, 999999.0f);
+            if (!ccCheckTarget(targetChar)) {
+                ExecPattern(2, -1, 0, 0);
+                goto end;
+            }
+            CalcTargetInfo();
+        }
+        if (count >= 120) {
+            actProccess++;
+        }
+        dirc[2] = moveDirc;
+        m_animateChase.AnimateFade();
+        setTransparency = m_animateChase.m_transparency;
+        break;
+    case 2:
+    end:
+        setTransparency = 1.0f;
+        EntryCmndTarget();
+        break;
+    }
+}
 #ifdef NON_MATCHING
 // Float argument setup for EntryFlash and SpdDown is scheduled differently.
 void ccBoss03::OnThinkEpitaphWave()
@@ -1015,7 +1067,56 @@ void ccBoss03::OnThinkDash()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkEscape__8ccBoss03Fv);
+void ccBoss03::OnThinkEscape()
+{
+    int count = actCount++;
+    float d;
+
+    if (count > 120) {
+        EntryCmndTarget();
+        ChangeNextPattern();
+        return;
+    }
+    moveSpd = 30.0f;
+    if (stop || condition.hold) {
+        moveSpd = 0.0f;
+        return;
+    }
+    if (count == 0) {
+        actDirc[0] = moveDirc = centerDirc + ccRandF(3.1415927f);
+        actDirc[2] = moveDirc;
+        if (!(moveDirc <= 3.1415927f)) {
+            moveDirc -= 6.2831855f;
+        }
+        else if (moveDirc < -3.1415927f) {
+            moveDirc += 6.2831855f;
+        }
+        sceVu0CopyVector(actPos, pos);
+    }
+    if ((count & 0x1F) == 0x1F) {
+        actProccess ^= 1;
+        if (actProccess) {
+            d = 0.5235988f + actDirc[2];
+        }
+        else {
+            d = actDirc[2] - 0.5235988f;
+        }
+        if (!(d <= 3.1415927f)) {
+            d -= 6.2831855f;
+        }
+        else if (d < -3.1415927f) {
+            d += 6.2831855f;
+        }
+        actDirc[0] = d;
+    }
+    // Retail steers toward dirc[0], not the actDirc[0] target computed above.
+    ccSetDirc(&moveDirc, dirc[0], 0x200);
+    if (!IsValidArea(posP)) {
+        ChangeNextPattern();
+        return;
+    }
+    dirc[2] = moveDirc;
+}
 #ifdef NON_MATCHING
 // Float argument setup for EntryFlash and SpdDown is scheduled differently.
 void ccBoss03::OnThinkWave()
