@@ -1250,3 +1250,18 @@ retain its quadrant results, including the rounded half-pi correction used
 when the exponent difference exceeds 60. EE GCC 2.96 uses `-fno-builtin` to
 retain the `fabsf` call, and R4000 assembler scheduling preserves the FPU-transfer
 delays. The complete function links from C.
+
+
+`sdk/topThread.c` restores the kernel's deferred interrupt requests. Typed m2c
+recovers the 512-entry ring, two-byte operation/argument records, worker
+dispatch, and initialization failure paths. Wake and suspend requests for the
+interrupted thread are queued; requests for another thread use the low-level
+syscalls directly. Rotate requests accept priorities below 128. The syscall
+unsupported by m2c is the inline interrupt-context thread-ID query, with the
+result in `v0` and signed syscall number `-0x2F` in `v1`.
+
+EE GCC 2.9 reproduces all five functions. The worker and its queue, semaphore,
+1 KiB local static stack, initial thread ID, and diagnostic literal link from
+C. Explicit BSS sections keep the zero-initialized objects out of this
+compiler profile's initialized data; the queue retains its eight-byte alignment.
+Only the semaphore fields and thread fields written by retail are initialized.

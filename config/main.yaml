@@ -103,7 +103,7 @@ segments:
   - [0x19d20, asm, sdk/sceResetttyinit]
   - [0x1a0f0, c, sdk/_sceSDC]
   - [0x1a370, c, sdk/QueryIntrContext]
-  - [0x1a6e0, asm, sdk/topThread]
+  - [0x1a6e0, c, sdk/topThread]
   - [0x1aa40, c, sdk/sceDeci2Open]
   - [0x1ac20, asm, sdk/QueueInit]
   - [0x1b140, asm, sdk/kputchar]
@@ -309,7 +309,7 @@ segments:
   - [0x1f77d0, data, sdk/sceResetttyinit]
   - [0x1f77d8, data, sdk/alarm_payload]
   - [0x1f7f40, .data, sdk/QueryIntrContext]
-  - [0x1f7f80, data, sdk/topThread]
+  - [0x1f7f80, .data, sdk/topThread]
   - [0x1f7f88, data, sdk/kputchar]
   - [0x1f7f90, data, sdk/_set_sreg]
   - [0x1f7f98, data, sdk/sceSifInitRpc]
@@ -390,7 +390,7 @@ segments:
   - [0x248e68, rodata, sdk/_type2id]
   - [0x248eb0, rodata, sdk/sceMpegInit]
   - [0x248f58, rodata, sdk/_initSeqAgain]
-  - [0x2490a0, rodata, sdk/topThread]
+  - [0x2490a0, .rodata, sdk/topThread]
   - [0x2490c8, rodata, sdk/QueueInit]
   - [0x249140, rodata, sdk/kputchar]
   - [0x2492a0, rodata, sdk/_sceFsIobSemaMK]
@@ -863,7 +863,7 @@ segments:
   - {start: 0x278880, type: .bss, vram: 0x378fd0, name: system/system}
   - {start: 0x278880, type: bss, vram: 0x379bc0, name: mw/runtime}
   - {start: 0x278880, type: bss, vram: 0x379c00, name: sdk/_motionComp0}
-  - {start: 0x278880, type: bss, vram: 0x379e00, name: sdk/topThread}
+  - {start: 0x278880, type: .bss, vram: 0x379e00, name: sdk/topThread}
   - {start: 0x278880, type: .bss, vram: 0x37a610, name: sdk/sceDeci2Open}
   - {start: 0x278880, type: bss, vram: 0x37a640, name: sdk/QueueInit}
   - {start: 0x278880, type: bss, vram: 0x37aa00, name: sdk/kputchar}
