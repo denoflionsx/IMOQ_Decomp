@@ -9470,3 +9470,6 @@ D_FFFFFF = 0x00FFFFFF; // ignore:true
 // SIF reply member offsets after selecting the uncached alias, not data pointers.
 D_20000010 = 0x20000010; // ignore:true
 D_20000050 = 0x20000050; // ignore:true
+
+// DMA tag stride and SIF reply offset after selecting the uncached alias.
+D_20000020 = 0x20000020; // ignore:true
