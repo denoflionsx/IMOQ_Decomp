@@ -30,6 +30,7 @@ CONTEXT = 'tools/buildtools/mwcc_context.cpp'
 BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -str readonly -Iinclude'
 DEFAULT_FLAGS = '-O2,p -inline auto'
 GCC_FLAGS = {
+    'sdk/sceGsSyncPath': '-O2 -G0',
     'sdk/__ieee754_acosf': '-O2 -G0 -fno-builtin',
     'sdk/__ieee754_asinf': '-O2 -G0 -fno-builtin',
     'sdk/sceCdStInit': '-O2 -G0',
@@ -171,6 +172,7 @@ GCC_FLAGS = {
     'sdk/TerminateLibrary': '-O2 -G0',
 }
 GCC_VERSIONS = {
+    'sdk/sceGsSyncPath': '2.9',
     'sdk/sceCdStInit': '2.9',
     'sdk/SetTLBHandler': '2.9',
     'sdk/sceGsSetDefDispEnv': '2.9',
@@ -217,6 +219,7 @@ GCC_VERSIONS = {
     'sdk/TerminateLibrary': '2.9',
 }
 GCC_AS_VERSIONS = {
+    'sdk/sceGsSyncPath': '2.96',
     'sdk/__kernel_cos': '2.9',
     'sdk/atanf': '2.9',
     'sdk/floor': '2.9',

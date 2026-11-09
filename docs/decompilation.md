@@ -1465,3 +1465,20 @@ with the pinned compiler otherwise rounds one ULP below retail.
 EE GCC 2.96 with R4000 assembler scheduling matches the complete function,
 which links from C. This unit has no separate read-only data to migrate.
 The Sun notice and float-conversion attribution remain.
+
+
+`sdk/sceGsSyncPath.c` reconstructs all five graphics-path waits from typed
+m2c, restoring volatile MMIO reads and the VPU status `cfc2` primitive.
+The public timeout argument is unused in retail; the waits share one
+post-incrementing counter with a fixed `0x01000000` limit. A timeout prints
+the failing stage and ten live DMA/VIF/GIF registers before returning -1.
+Nonblocking mode reports five independent busy bits in pipeline order.
+The [SDK reconstruction](https://github.com/nathanialf/ico-pc/blob/master/sce/libgraph/graph012.c)
+corroborates the interface and repeated diagnostic macro.
+
+The GCC 2.9 frontend and 2.96 assembler reproduce every instruction,
+including the conditional busy-bit updates. Pairing the fifteen diagnostic
+strings with the function resolves the raw diff's string-relocation names.
+Their 400 bytes match retail; the following object's 16-byte alignment
+supplies the remaining eight bytes of section padding. Code and strings
+link from C without assembly fallbacks.
