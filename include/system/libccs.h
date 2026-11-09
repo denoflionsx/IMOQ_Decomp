@@ -137,6 +137,10 @@ public:
     void GetChunkAdrs(const char* name, ccChunkSearchResult* result);
     void PlaySceneMain(ccTscb* tscb, void* func, unsigned int flag);
     void ResetScene();
+    void CompleteIndexChunkAdrs();
+    void CompleteChunkAdrs();
+    void CompleteChunk();
+    void CompleteDecodeSetup();
 #endif
 }; /* size 0x190 */
 typedef char check_size_ccStream[sizeof(ccStream) == 0x190 ? 1 : -1];

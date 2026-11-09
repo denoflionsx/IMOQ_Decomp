@@ -45,9 +45,15 @@ public:
     /* 0x14 */ unsigned short u;
     /* 0x16 */ unsigned short v;
 
-#ifdef LIBCC3D_IMPL
+#if defined(LIBCC3D_IMPL) || defined(LIBCCS_IMPL)
     // Provisional header boundary: extra declarations change MWCC literal ordering.
     void Init(ccMaterialChunk* chunk);
+#endif
+#ifdef LIBCCS_IMPL
+    ccMaterial(ccMaterialChunk* chunk)
+    {
+        Init(chunk);
+    }
 #endif
 }; /* size 0x18 */
 typedef char check_size_ccMaterial[sizeof(ccMaterial) == 0x18 ? 1 : -1];
