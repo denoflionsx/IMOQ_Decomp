@@ -60,6 +60,9 @@ public:
 };
 
 extern ccStream* ccscRoot;
+extern void (*funcDefaultNoteProcess)(ccAnmNote*);
+extern float ccDefAmbientColor[4];
+extern ccCam defaultCamera;
 
 class ccAnmIndex {
 public:
@@ -166,7 +169,70 @@ void ccStreamReader::SetDataAdrs(void* dataAdrs)
 {
     OpenData(dataAdrs);
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", Init__8ccStreamFP14ccStreamReader);
+void ccStream::Init(ccStreamReader* _reader)
+{
+    cpathIndex = 0;
+    chunkIndex = 0;
+    cpathIndexNum = 0;
+    chunkIndexNum = 0;
+    ccsName[0] = 0;
+    cnoObjRoot = 0;
+    cnoCameraRoot = 0;
+    cptr = &defaultCamera;
+    sceVu0CopyVector(ambient, ccDefAmbientColor);
+    defaultShadow = 0;
+    defaultLayer = 0;
+    bboxChunkRoot = 0;
+    clumpChunkRoot = 0;
+    texChunkRoot = 0;
+    clutChunkRoot = 0;
+    effChunkRoot = 0;
+    lightChunkRoot = 0;
+    materialChunkRoot = 0;
+    camChunkRoot = 0;
+    modelChunkRoot = 0;
+    objChunkRoot = 0;
+    extObjChunkRoot = 0;
+    hitChunkRoot = 0;
+    anmChunkRoot = 0;
+    partChunkRoot = 0;
+    dummyPointChunkRoot = 0;
+    dummyPosRotChunkRoot = 0;
+    layerChunkTbl = 0;
+    anmIndex = 0;
+    anm = 0;
+    funcNoteProcess = funcDefaultNoteProcess;
+    modifyMat = 0;
+    drawLayerList = 0;
+    chunkFlag = 1;
+    shadowChunkFlag = 1;
+    sceneSizeTbl = 0;
+    frameOffsetTbl = 0;
+    frameDataStart = 0;
+    dupFlag = 0;
+    noteRoot = 0;
+    frameNow = 0;
+    frameEnd = 0;
+    frameMax = 1;
+    frameSpd = 0x100;
+    frameCnt = 0;
+    ctrl = 0;
+    error = 0;
+    state = 0;
+    section = 0;
+    overCheck = 0;
+    sceneTscb = 0;
+    debugCam.spd = 0.0f;
+    sceVu0UnitMatrix(debugCam.mat);
+    if (!_reader) {
+        _reader = new ccStreamReader;
+        dupFlag |= 2;
+    }
+    reader = _reader;
+    readBuff = _reader;
+    next = ccscRoot;
+    ccscRoot = this;
+}
 ccStream::ccStream(ccStreamReader* reader)
 {
     Init(reader);
@@ -263,7 +329,44 @@ void ccStream::DelLightChunk(void* chunk)
 {
     ccFree(chunk);
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", DecodeSetup__8ccStreamFv);
+// Retail halts if the first word is 'CCSF' or its low half is not the header category (1).
+void ccStream::DecodeSetup()
+{
+    unsigned int vcheck;
+    unsigned short category;
+
+    if (dataTop) {
+        reader->OpenData(dataTop);
+    }
+    readBuff = reader;
+    readBuff->overCheck = overCheck;
+    vcheck = readBuff->ReadU32();
+    if (vcheck == 0x46534343) {
+        ccHalt();
+    }
+    version = 0x80;
+    readBuff->ReadU32();
+    category = vcheck;
+    if (category != 1) {
+        ccHalt();
+    }
+    readBuff->ReadU32();
+    DecodeHeaderSection();
+    category = readBuff->ReadU16();
+    readBuff->ReadU16();
+    readBuff->ReadU32();
+    if (category != 2) {
+        ccHalt();
+    }
+    DecodeIndexSection();
+    category = readBuff->ReadU16();
+    readBuff->ReadU16();
+    readBuff->ReadU32();
+    if (category != 3) {
+        ccHalt();
+    }
+    DecodeSetupSection();
+}
 // Chunk names starting with '#' are external references and never match.
 void ccStream::GetChunkAdrs(const char* name, ccChunkSearchResult* result)
 {

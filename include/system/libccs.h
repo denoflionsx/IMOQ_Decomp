@@ -141,6 +141,9 @@ public:
     void CompleteChunkAdrs();
     void CompleteChunk();
     void CompleteDecodeSetup();
+    void DecodeHeaderSection();
+    void DecodeIndexSection();
+    void DecodeSetupSection();
 #endif
 }; /* size 0x190 */
 typedef char check_size_ccStream[sizeof(ccStream) == 0x190 ? 1 : -1];
