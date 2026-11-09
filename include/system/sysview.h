@@ -76,6 +76,7 @@ public:
     /* 0x274 */ float fcy;
 
     ccView();
+    ~ccView();
     void GetWindowPos(int* pos);
     void GetScreenClip(float* pos);
     void GetScreenClip(int* pos);
@@ -88,6 +89,28 @@ public:
     static ccView* root;
 }; /* size 0x280 */
 typedef char check_size_ccView[sizeof(ccView) == 0x280 ? 1 : -1];
+
+#ifdef CC_SYSTEM_INLINE_API
+inline ccView::~ccView()
+{
+    ccView* now;
+    ccView* prev;
+
+    prev = 0;
+    for (now = root; now; now = now->next) {
+        if (this == now) {
+            if (prev) {
+                prev->next = now->next;
+            }
+            else {
+                root = now->next;
+            }
+            break;
+        }
+        prev = now;
+    }
+}
+#endif
 
 void ccSetViewScreenClipMatrix(
     float (*m)[4],

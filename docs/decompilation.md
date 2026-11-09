@@ -822,6 +822,12 @@ because its early returns put it over the limit, while `ccSqPlay` is expanded. A
 callee that is still an `INCLUDE_ASM` placeholder is never expanded, so match
 same-TU callees first: `ccVoiceRequest` dropped from 550 differences to 0 that way.
 
+The combined system unit parses packet-controller cleanup inlines at `-O2` before
+switching to `-O4`. This preserves alignment NOPs in the layer destructor and
+packet-group cleanup loops. Keep these bodies scoped to `CC_SYSTEM_INLINE_API`:
+exposing new inline bodies to unrelated units can change MWCC literal ordering.
+The view destructor is parsed later, at `-O4`, and has different loop alignment.
+
 `-inline auto` does not inline a call inside an auto-inlined body. Like sprite,
 menuwin sets `#pragma inline_depth(4)`: `ccFacePanel`'s constructor expands
 `ccMenuWindow`'s constructor together with its `InitCursol(0)` call, which the

@@ -1,3 +1,5 @@
+#define CC_SYSTEM_INLINE_API
+
 // Header inlines retain -O2; the combined system definitions use optimization level 4.
 #pragma sym off
 #include "system/libcc3d.h"
@@ -54,14 +56,6 @@
 
 #define DmaAddr(a) ((unsigned int)(a) & 0x0FFFFFFF)
 #define ExitHandler() asm volatile("sync.l; ei")
-
-// A DMA tag pair whose second tag holds a function to call when the chain
-// reaches it.
-class ccDmaFuncTag {
-public:
-    /* 0x00 */ sceDmaTag dmaTag;
-    /* 0x10 */ sceDmaTag dmaTag2;
-}; /* size 0x20 */
 
 struct ccIntcEntry {
     int cause;
