@@ -4096,14 +4096,11 @@ void ccAnm::NoteProcess()
     }
 }
 
-#ifdef NON_MATCHING
 int ccAnm::_AnimateForward(unsigned int addframe)
 {
     unsigned int fnow;
     unsigned int fdec;
     unsigned int fmax;
-    unsigned int decf;
-    unsigned int result;
     int flg;
     ccAnmCtrlWork* now;
     noteRoot->DelAll();
@@ -4122,16 +4119,15 @@ int ccAnm::_AnimateForward(unsigned int addframe)
             SetAnmCtrlWork(now, addframe);
         }
     }
-    decf = fdec >> 8;
     stream->readBuff = &reader;
     frameCnt = fdec & 0xFF;
-    frameNow = decf;
-    if (fnow != decf) {
+    frameNow = (fdec >>= 8);
+    if (fnow != fdec) {
         stream->anm = this;
         stream->anmIndex = anmIndex;
         flg = 0;
-        result = stream->DecodeFrameChunk(fnow, decf, 0);
-        if (result == (unsigned int)-2) {
+        fnow = stream->DecodeFrameChunk(fnow, fdec, 0);
+        if (fnow == static_cast<unsigned int>(-2)) {
             for (now = workRoot; now; now = now->next) {
                 ResetAnmCtrlWork(now);
             }
@@ -4139,15 +4135,12 @@ int ccAnm::_AnimateForward(unsigned int addframe)
             frameNow = 0;
             frameCnt = 0;
         }
-        else if (result == (unsigned int)-1) {
+        else if (fnow == static_cast<unsigned int>(-1)) {
             flg = 1;
         }
     }
     return flg;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", _AnimateForward__5ccAnmFUi);
-#endif
 
 int ccAnm::_AnimateFrame(unsigned int frame)
 {

@@ -755,6 +755,10 @@ after the declared locals. Retail DWARF records the register of the first range 
 DWARF puts a loop bound in a saved register, that local was not used earlier in the
 function (`SetScreenModeMain`'s `tailAdrs`).
 
+A chained store can preserve the local's register: `_AnimateForward` uses
+`frameNow = (fdec >>= 8)`. Separate assignments put the shifted value in a
+temporary instead.
+
 Retail DWARF lists a block's locals in reverse declaration order. Drafts that copy
 the DWARF order get registers and stack slots in the opposite rotation; reversing the
 declarations fixed sndlib's `ccSeOn3D`, `calcVel` and `ccSqFade`, player's `P2WPos`
@@ -2755,7 +2759,7 @@ resolves the model's encoded material and bone index words into pointers.
 and the decoder TU's layout.
 
 `system/libccs2.cpp` reconstructs all 77 native bodies. The partial unit links
-64 compiler-exact functions; 13 retain typed drafts under `NON_MATCHING`.
+65 compiler-exact functions; 12 retain typed drafts under `NON_MATCHING`.
 Its profile is `-O4,p -inline auto`, as in the matched `libccs` and `libcc3d`
 siblings. Their chunk layouts, `ccCoord::SetTransparency`, model hit helpers,
 and animation-controller interfaces restore the shared structure. Stream data,
