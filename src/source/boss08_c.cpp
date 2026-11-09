@@ -10,10 +10,12 @@
 #include "source/player.h"
 #include "system/thread.h"
 #include "system/font.h"
+#include "system/syshelper.h"
+#include "system/libcc3d.h"
+#include "system/libccs2.h"
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
-class ccDummyPosChunk;
 class ccParticleGenerator;
 class ccTscb;
 
@@ -195,14 +197,46 @@ int ccBoss08_c::TeraLaserDamageCB(float* p)
     return 1;
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", Affect__10ccBoss08_cFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnExit__10ccBoss08_cFv);
+void ccBoss08_c::OnExit()
+{
+    ccBoss08KillerEye* eye;
+    int i;
+
+    eye = m_killerEyeTbl;
+    for (i = 0; i < 3; i++) {
+        eye->OnExit();
+        ccDeleteCmnd(eye);
+        eye++;
+    }
+    exit = 1;
+}
 void ccBoss08_c::Main()
 {
     ccBoss::Main();
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", PreDrawAnm__10ccBoss08_cFv);
+void ccBoss08_c::PreDrawAnm()
+{
+    sceVu0FVECTOR p;
+
+    ccBoss::PreDrawAnm();
+    sceVu0ApplyMatrix(p, anm->lwMatrix, dmyEye->pos);
+    ccTransPosW2P(p, p);
+    sceVu0SubVector(m_eyeCenterOffset, p, posP);
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", Think__10ccBoss08_cFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", SetPatternMode__10ccBoss08_cFi);
+void ccBoss08_c::SetPatternMode(int m)
+{
+    int* tbl;
+
+    switch (m) {
+    case 0:
+        tbl = boss08CNormalActTbl;
+        break;
+    }
+    SetPatternTbl(tbl);
+    m_patMode = m;
+    patIndex = ExecPatternIndex(tbl, 0);
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", ExecPatternIndex__10ccBoss08_cFPii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnMagicCamera__10ccBoss08_cFPfPfPfi);
 
@@ -217,7 +251,19 @@ void ccBoss08_c::OffPauseSlave()
     m_pauseSlaveFlag = 0;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", IsValidArea__10ccBoss08_cFPf);
+int ccBoss08_c::IsValidArea(float* p)
+{
+    sceVu0FVECTOR pp;
+    sceVu0FVECTOR cp;
+
+    ZERO_VECTOR(cp);
+    ccTransPosW2P(pp, p);
+    ccTransPosW2P(cp, cp);
+    if (ccGetDist(cp, pp) >= 1000.0f) {
+        return 0;
+    }
+    return 1;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkNeutral__10ccBoss08_cFv);
 void ccBoss08_c::OnThinkDmg()
 {
@@ -295,7 +341,21 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkLaser__10ccBoss08_cF
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", ChangeAction__10ccBoss08_cFssi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", Slave__10ccBoss08_cFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", SetupSlave__10ccBoss08_cFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", EntryKiller__10ccBoss08_cFi);
+// Regenerates every killer eye that has exited.
+void ccBoss08_c::EntryKiller(int n)
+{
+    ccBoss08KillerEye* eye;
+    int alivedNum;
+    int i;
+
+    eye = m_killerEyeTbl;
+    for (i = 0; i < 3; i++) {
+        if (eye->CheckExit()) {
+            eye->Generate();
+        }
+        eye++;
+    }
+}
 static char* boss08EyeAnmTbl[15] = { "ANM_ex8nut6", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 
 
@@ -468,7 +528,10 @@ void ccBoss08_c::ResetRefrectLaserPos()
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", CalcLaserTurningPoints__10ccBoss08_cFPP6ccCharPi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", __ct__11ccBoss08EyeFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", __dt__11ccBoss08EyeFv);
+ccBoss08Eye::~ccBoss08Eye()
+{
+    delete anm;
+}
 void ccBoss08Eye::Main()
 {
     targetChar = master->targetChar;
@@ -476,10 +539,44 @@ void ccBoss08Eye::Main()
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", Move__11ccBoss08EyeFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", PreDrawAnm__11ccBoss08EyeFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", Think__11ccBoss08EyeFv);
+void ccBoss08Eye::Think()
+{
+    switch (actNum) {
+    case 0:
+        OnThinkNeutral();
+        break;
+    case 3:
+        OnThinkLaser();
+        break;
+    case 5:
+        OnThinkTeraLaser();
+        break;
+    default:
+        ChangeAction(0, 1, 4);
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkNeutral__11ccBoss08EyeFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkTeraLaser__11ccBoss08EyeFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkLaser__11ccBoss08EyeFv);
+void ccBoss08Eye::OnThinkTeraLaser()
+{
+    sceVu0FVECTOR tposP;
+
+    ccTransPosW2P(tposP, targetPos);
+    ZERO_VECTOR(dirc);
+    dirc[0] = atan2f(posP[2] - tposP[2], ccGetDist(posP, tposP));
+    dirc[2] = ccGetDirc(posP, tposP);
+}
+void ccBoss08Eye::OnThinkLaser()
+{
+    sceVu0FVECTOR p;
+
+    sceVu0CopyVector(p, master->posP);
+    ZERO_VECTOR(dirc);
+    dirc[0] = atan2f(posP[2] - p[2], ccGetDist(posP, p));
+    dirc[2] = ccGetDirc(posP, p);
+    ZERO_VECTOR(m_moveVectorB);
+    m_moveSpdB = 0.0f;
+}
 void ccBoss08Eye::Order(int cmd)
 {
     switch (cmd) {
@@ -497,16 +594,51 @@ static int boss08DownnerEyeActTbl[4] = { 2, 480, 17, -1 };
 static int boss08RipsEyeActTbl[4] = { 2, 960, 17, -1 };
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", __ct__17ccBoss08KillerEyeFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", __dt__17ccBoss08KillerEyeFv);
+ccBoss08KillerEye::~ccBoss08KillerEye()
+{
+    if (anm) {
+        delete anm;
+    }
+    anm = 0;
+}
 void ccBoss08KillerEye::Main()
 {
     ccBoss::Main();
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", Affect__17ccBoss08KillerEyeFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", Generate__17ccBoss08KillerEyeFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", Think__17ccBoss08KillerEyeFv);
+void ccBoss08KillerEye::Think()
+{
+    switch (actNum) {
+    case 0:
+        OnThinkNeutral();
+        break;
+    case 4:
+        OnThinkBodyPress();
+        break;
+    case 3:
+        OnThinkGenerate();
+        break;
+    case 14:
+        OnThinkDead();
+        break;
+    default:
+        OnThinkNeutral();
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", Attack__17ccBoss08KillerEyeFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", ChangeNextPattern__17ccBoss08KillerEyeFv);
+void ccBoss08KillerEye::ChangeNextPattern()
+{
+    if (((ccBoss08_c*)master)->m_pauseSlaveFlag) {
+        m_pauseFlag = 1;
+        ExecPattern(2, -1, 0, 0);
+    }
+    else {
+        m_pauseFlag = 0;
+        ccBoss::ChangeNextPattern();
+    }
+}
 
 int ccBoss08KillerEye::ExecPatternIndex(int* _patTbl, int _index)
 {
