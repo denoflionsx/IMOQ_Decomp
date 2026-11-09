@@ -1386,3 +1386,16 @@ the reference implementation's conditional right shift during normalization.
 The shared `__thenan_df` record is read-only and remains relocatable for the
 division and addition helpers. The complete function and record link from C.
 The GNU notice and linking exception are retained.
+
+
+`sdk/_fpadd_parts.c` restores software double addition and subtraction and
+their shared parts helper from typed m2c and
+[GCC's fp-bit implementation](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/config/fp-bit.c).
+The signed fraction difference remains 64-bit; narrower m2c temporaries do
+not describe the retail `dsubu` and signed test. Sticky shifts retain discarded
+low bits while aligning exponents. The two-zero case copies the whole parts
+record before combining signs. Normalization after cancellation preserves zero
+and the shared NaN reference resolves to `dpmul`'s read-only record.
+
+All three functions match with EE GCC 2.96 and link from C. The GNU notice
+and linking exception are retained.
