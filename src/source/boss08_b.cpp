@@ -19,6 +19,8 @@
 #include "system/libccs2.h"
 #include "system/thread.h"
 
+class ccBossEffCinemaFade;
+class ccBufferSampling;
 class ccTscb;
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
@@ -31,7 +33,50 @@ public:
     void SwitchLayer();
 };
 
+class ccBossBlur {
+public:
+    /* 0x00 */ ccLayer* m_defLayer;
+    /* 0x04 */ ccLayer* m_setLayer;
+    /* 0x08 */ ccBufferSampling* m_bs;
+    /* 0x0C */ float m_scale;
+    /* 0x10 */ float m_endScale;
+    /* 0x14 */ float m_rot;
+    /* 0x18 */ float m_endRot;
+    /* 0x1C */ unsigned int m_abgr;
+    /* 0x20 */ unsigned int m_endAbgr;
+    /* 0x24 */ int m_enabled;
+    /* 0x28 */ int m_exit;
+    /* 0x2C */ void (*m_func)(float*, float*, unsigned int*);
+
+    // Helper names are ours; DWARF records no inline blur methods.
+    void Hold()
+    {
+        m_enabled = 0;
+        m_endScale = m_scale;
+        m_endRot = m_rot;
+        m_endAbgr = m_abgr;
+    }
+
+    void Resume()
+    {
+        m_enabled = 1;
+        m_exit = 0;
+    }
+}; /* size 0x30 */
+
+class ccBossEffManager {
+public:
+    /* 0x00 */ ccBossEffCinemaFade* m_cinema;
+    /* 0x04 */ ccBossBlur m_blur;
+    /* 0x34 */ ccIBossEff* m_effTbl[1024];
+    /* 0x1034 */ unsigned char m_bInitialized;
+}; /* size 0x1038 */
+
+extern ccBossEffManager* _g_bossEffManager;
+
 ccIBossEff* ccBossEffTransformCreate(float* pos);
+int ccBossEffStarDustFlashCreate(float* pos, float* tpos);
+ccIBossEff* ccGetBossEffAdrs(int id);
 
 class ccBoss08Root : public ccBoss {
 public:
@@ -563,7 +608,67 @@ void ccBoss08_b::OnThinkWave()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkWave__10ccBoss08_bFv);
 #endif
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkStarDust__10ccBoss08_bFv);
+void ccBoss08_b::OnThinkStarDust()
+{
+    int id;
+    sceVu0FVECTOR p;
+    sceVu0FVECTOR d;
+    sceVu0FVECTOR offset;
+    sceVu0FVECTOR tpos;
+
+    switch (actProccess) {
+    case 0:
+        targetChar = SelectTarget(3, 999999.0f);
+        if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+            ExecPattern(2, -1, 0, 0);
+            return;
+        }
+        CalcTargetInfo();
+        sceVu0CopyVector(p, pos);
+        p[2] = 200.0f;
+        ZERO_VECTOR(d);
+        d[2] = centerDirc;
+        ZERO_VECTOR(offset);
+        offset[0] = 2000.0f;
+        offset[2] = 200.0f;
+        OnMagicCamera(p, d, offset, 2);
+        ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
+        m_stageEff = BeginStageEffect(0x64000000, 15, 15, 3000);
+        LockPlayer(1);
+        EraseCmndTarget();
+        actProccess++;
+        _g_bossEffManager->m_blur.Hold();
+        break;
+    case 1:
+        if (actCount++ == 15) {
+            sceVu0CopyVector(tpos, targetPos);
+            id = ccBossEffStarDustFlashCreate(pos, tpos);
+            m_effStar = ccGetBossEffAdrs(id);
+            actProccess++;
+        }
+        break;
+    case 2:
+        if (!m_effStar->m_bEnabled) {
+            EndStageEffect(m_stageEff, 0x64000000, 15);
+            ccBossSkillDamage(this, targetPos, 30);
+            actCount = 0;
+            actProccess++;
+        }
+        break;
+    case 3:
+        if (actCount++ == 30) {
+            ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
+            if (bossCam) {
+                bossCam->SetMode(6, 0.0f, 0, 0);
+            }
+            EntryCmndTarget();
+            UnlockPlayer();
+            _g_bossEffManager->m_blur.Resume();
+            ChangeNextPattern();
+        }
+        break;
+    }
+}
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", OnThinkBodyPress__10ccBoss08_bFv);
 
