@@ -436,6 +436,24 @@ static inline int StopCount(signed short t)
     return t;
 }
 
+// Inferred inline API; the name is ours.
+inline void SetLocalTp(ccCoord* c, float t)
+{
+    c->localtp = t;
+}
+
+// Sets a frame's transparency, deferring the world value when it is derived. The name is ours.
+static inline void SetFrameTransparency(ccCoord* c, float t)
+{
+    c->localtp = t;
+    if (c->flag & 1) {
+        c->flag |= 4;
+    }
+    else {
+        c->worldtp = t;
+    }
+}
+
 // Outside the epitaph, the boss reacts to each leaf it loses.
 static inline void NotifyLeafExit(ccBoss03* m)
 {
@@ -1081,7 +1099,70 @@ void ccBoss03::OnFireEnd()
     }
     bossBlur->SetAbgr(0x48808080);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", PreDrawAnm__8ccBoss03Fv);
+void ccBoss03::PreDrawAnm()
+{
+    switch (actNum) {
+    case 26:
+        if (m_growInterval-- == 0 ? 1 : 0) {
+            anmStatus = anm->AnimateForward();
+            m_growInterval = 3;
+        }
+        anm->SetMatrix_PosRotZYX(pos, dirc);
+        SetLocalTp(anm, 1.0f);
+        break;
+    case 25:
+        if (actProccess != 1) {
+            anmStatus = anm->AnimateForward();
+            anm->SetMatrix_PosRotZYX(pos, dirc);
+        }
+        if (actProccess == 2) {
+            ccBoss03LaserShock* shock = m_laserShock;
+            unsigned int frame = anm->frameNow;
+
+            if (frame >= 100) {
+                int i;
+                int n = (frame - 100) / 15 * 2;
+
+                if (n > 11) {
+                    n = 11;
+                }
+                for (i = 0; i < n + 1; i++) {
+                    shock->SetDirc(dirc);
+                    shock->Draw();
+                    shock++;
+                }
+            }
+        }
+        break;
+    default:
+        anmStatus = anm->AnimateForward();
+        anm->SetMatrix_PosRotZYX(pos, dirc);
+        break;
+    }
+    if (!CheckEpitaph() && actNum != 26) {
+        ccBoss03Leaf* leaf;
+        int i;
+
+        leaf = (ccBoss03Leaf*)slaveCtrl[0];
+        if (leaf->m_objLeaf) {
+            for (i = 0; i < 12; i++) {
+                if (leaf->m_bDrop) {
+                    SetFrameTransparency(leaf->m_objLeaf, 0.0f);
+                }
+                leaf++;
+            }
+        }
+        leaf = (ccBoss03Leaf*)slaveCtrl[0];
+        if (leaf->m_objLight) {
+            for (i = 0; i < 12; i++) {
+                if (leaf->m_bDrop) {
+                    SetFrameTransparency(leaf->m_objLight, 0.0f);
+                }
+                leaf++;
+            }
+        }
+    }
+}
 void ccBoss03::OnExitLeaf()
 {
     int i;
@@ -1936,12 +2017,6 @@ void ccBoss03Leaf::Main()
         Slave();
     }
 }
-// Inferred inline API; the name is ours.
-inline void SetLocalTp(ccCoord* c, float t)
-{
-    c->localtp = t;
-}
-
 void ccBoss03Leaf::PreDrawAnm()
 {
     switch (actNum) {
@@ -2332,18 +2407,6 @@ static inline void SetFrameMatrix(ccCoord* c, sceVu0FMATRIX m)
 {
     sceVu0CopyMatrix(c->matrix, m);
     c->matCalcSW = 1;
-}
-
-// Sets a frame's transparency, deferring the world value when it is derived. The name is ours.
-static inline void SetFrameTransparency(ccCoord* c, float t)
-{
-    c->localtp = t;
-    if (c->flag & 1) {
-        c->flag |= 4;
-    }
-    else {
-        c->worldtp = t;
-    }
 }
 
 int ccBoss03LeafExplode::Draw()
