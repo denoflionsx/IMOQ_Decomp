@@ -1075,9 +1075,7 @@ void ccBossKyvia03::ThunderDmg()
         break;
     }
 }
-#ifdef NON_MATCHING
 // Lightning flashes and thunder; returns 1 when the sequence ends.
-// Retail loads the flash width before mirroring the zero y.
 unsigned char ccBossKyvia03::ThunderSound()
 {
     actCount++;
@@ -1101,9 +1099,6 @@ unsigned char ccBossKyvia03::ThunderSound()
     }
     return 0;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", ThunderSound__13ccBossKyvia03Fv);
-#endif
 void ccBossKyvia03::Slave()
 {
     int sn;
