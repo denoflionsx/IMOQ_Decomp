@@ -30,6 +30,7 @@ CONTEXT = 'tools/buildtools/mwcc_context.cpp'
 BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -str readonly -Iinclude'
 DEFAULT_FLAGS = '-O2,p -inline auto'
 GCC_FLAGS = {
+    'sdk/_doCSC': '-O2 -G0',
     'sdk/__ieee754_atan2': '-O2 -G0 -fno-builtin',
     'sdk/_free_r': '-O2 -G0',
     'sdk/_set_sreg': '-O2 -G0',
@@ -179,6 +180,7 @@ GCC_FLAGS = {
     'sdk/TerminateLibrary': '-O2 -G0',
 }
 GCC_VERSIONS = {
+    'sdk/_doCSC': '2.9',
     'sdk/_set_sreg': '2.9',
     'sdk/sceVu0ApplyMatrix': '2.9',
     'sdk/QueueInit': '2.9',
@@ -229,6 +231,7 @@ GCC_VERSIONS = {
     'sdk/TerminateLibrary': '2.9',
 }
 GCC_AS_VERSIONS = {
+    'sdk/_doCSC': '2.96',
     'sdk/__ieee754_atan2': '2.9',
     'sdk/sceVu0ApplyMatrix': '2.96',
     'sdk/__ieee754_sqrt': '2.9',
