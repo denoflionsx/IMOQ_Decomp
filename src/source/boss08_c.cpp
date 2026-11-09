@@ -2217,8 +2217,6 @@ void ccBoss08KillerEye::OnThinkNeutral()
     }
 }
 
-#ifdef NON_MATCHING
-// The fade value and DriftPos's direction swap f20 and f21.
 // Fades in while drifting, launches outward, bounces to rest, then rises and starts
 // its pattern by slaveID.
 void ccBoss08KillerEye::OnThinkGenerate()
@@ -2236,9 +2234,7 @@ void ccBoss08KillerEye::OnThinkGenerate()
         if (count < 91) {
             t = transparency;
             t += 0.011111111f;
-            if (t >= 1.0f) {
-                t = 1.0f;
-            }
+            t = t >= 1.0f ? 1.0f : t;
             ClearVector(moveVector);
             DriftPos(moveVector, moveVector, dirc[2]);
             setTransparency = transparency = t;
@@ -2323,10 +2319,6 @@ void ccBoss08KillerEye::OnThinkGenerate()
         break;
     }
 }
-#else
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_c", lit2448_5ECB58);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkGenerate__17ccBoss08KillerEyeFv);
-#endif
 
 // Dives onto the target from above, then returns to where it started.
 void ccBoss08KillerEye::OnThinkBodyPress()
