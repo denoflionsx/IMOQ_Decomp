@@ -796,7 +796,35 @@ void ccBossKyvia03::MegidFlame()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", MagicBallAtk__13ccBossKyvia03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", ThunderboltAtk__13ccBossKyvia03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", ThunderDmg__13ccBossKyvia03Fv);
+#ifdef NON_MATCHING
+// Lightning flashes and thunder; returns 1 when the sequence ends.
+// Retail loads the flash width before mirroring the zero y.
+unsigned char ccBossKyvia03::ThunderSound()
+{
+    actCount++;
+    if (actCount == 10) {
+        ThunderFlash(10, 0x50FFFFFF);
+        ccSeOn(0x29);
+    }
+    if (actCount == 25) {
+        ThunderFlash(2, 0x60FFFFFF);
+    }
+    if (actCount == 30) {
+        ThunderFlash(10, 0x30FFFFFF);
+    }
+    if (actCount == 50) {
+        ThunderFlash(6, 0x50FFFFFF);
+    }
+    if (actCount == 80) {
+        ThunderFlash(5, 0x60FFFFFF);
+        actCount = 0;
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", ThunderSound__13ccBossKyvia03Fv);
+#endif
 void ccBossKyvia03::Slave()
 {
     int sn;
