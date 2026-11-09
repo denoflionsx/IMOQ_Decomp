@@ -657,12 +657,12 @@ int ccPlayer::ControlMove()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/player", ControlMove__8ccPlayerFv);
 #endif
 
-#ifdef NON_MATCHING
 float ccPlayer::PadLeverPower(float p)
 {
-    short cd;
-    short jd = p;
+    signed short jd;
+    signed short cd;
 
+    jd = p;
     if (jd < 64) {
         cd = 0;
         targetCount = 0;
@@ -677,7 +677,7 @@ float ccPlayer::PadLeverPower(float p)
         }
     }
     else if (jd >= 128) {
-        cd = jd;
+        cd = (int)jd;
         if (targetCount < 4) {
             targetCount++;
             if (cmndTarget) {
@@ -687,9 +687,6 @@ float ccPlayer::PadLeverPower(float p)
     }
     return cd;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/player", PadLeverPower__8ccPlayerFf);
-#endif
 
 #ifdef NON_MATCHING
 void ccPlayer::AnimCtrl()
@@ -1139,7 +1136,11 @@ activateSkill:
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/player", AnimCtrl__8ccPlayerFv);
 #endif
 
-#ifdef NON_MATCHING
+static inline float Atan2(float y, float x)
+{
+    return atan2f(y, x);
+}
+
 void ccPlayer::SetTargetDirc()
 {
     sceVu0FVECTOR tp;
@@ -1147,7 +1148,7 @@ void ccPlayer::SetTargetDirc()
     if (ccCheckTarget(targetChar) && targetChar != this) {
         if (!targetChar->condition.dead) {
             sceVu0CopyVector(tp, targetChar->pos);
-            dircTg = atan2f(tp[0] - pos[0], -1.0f * (tp[1] - pos[1]));
+            dircTg = Atan2(tp[0] - pos[0], -1.0f * (tp[1] - pos[1]));
             if (checkCameraType() != 1) {
                 dirc[2] = dircTg;
             }
@@ -1160,16 +1161,17 @@ void ccPlayer::SetTargetDirc()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/player", SetTargetDirc__8ccPlayerFv);
-#endif
 
-#ifdef NON_MATCHING
+inline float DistXY(float* v, ccCharBaseParam* b)
+{
+    return sqrtf(sceVu0InnerProduct(v, v)) - b->width;
+}
+
 void ccPlayer::SetTargetDist()
 {
-    sceVu0FVECTOR bp;
-    sceVu0FVECTOR ap;
     ccChar* tp = targetChar;
+    sceVu0FVECTOR ap;
+    sceVu0FVECTOR bp;
 
     if (ccCheckTarget(tp)) {
         if (!tp->condition.dead) {
@@ -1178,16 +1180,13 @@ void ccPlayer::SetTargetDist()
             sceVu0SubVector(ap, bp, ap);
             ap[2] = 0.0f;
             ap[3] = 1.0f;
-            distTg = sqrtf(sceVu0InnerProduct(ap, ap)) - tp->base->width;
+            distTg = DistXY(ap, tp->base);
         }
         else {
             targetChar = 0;
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/player", SetTargetDist__8ccPlayerFv);
-#endif
 
 #ifdef NON_MATCHING
 static void Influence(ccChar* p)
@@ -1417,13 +1416,12 @@ int ccPlayer::W2PPos(float* pp, float* wp)
     return result;
 }
 
-#ifdef NON_MATCHING
 int ccPlayer::P2WPos(float* wp, float* pp)
 {
-    sceVu0FVECTOR tp;
-    float halfY;
-    float halfX;
     int result = 0;
+    float halfX;
+    float halfY;
+    sceVu0FVECTOR tp;
 
     sceVu0AddVector(tp, pp, pos);
     tp[3] = 1.0f;
@@ -1453,9 +1451,6 @@ int ccPlayer::P2WPos(float* wp, float* pp)
     sceVu0CopyVector(wp, tp);
     return result;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/player", P2WPos__8ccPlayerFPfPf);
-#endif
 
 float ccSetGroundHeight(float x, float y)
 {
@@ -1673,10 +1668,14 @@ void ccPlayer::ResultOfConditions()
     }
 }
 
-#ifdef NON_MATCHING
 void ccPlayer::CheckNote(ccAnmNote* note)
 {
     switch (note->event) {
+    case 0x8001:
+    case 0x8002:
+    case 0x8003:
+    case 0x8004:
+        break;
     case 0x8005:
         if (ccCheckTarget(targetChar)) {
             if (!targetChar->condition.dead && targetChar->HP) {
@@ -1690,14 +1689,8 @@ void ccPlayer::CheckNote(ccAnmNote* note)
             }
         }
         break;
-    case 3:
-    case 0x8004:
-    case 0x8003:
-    case 0x8002:
-    case 0x8001:
-        break;
-    case 2:
     case 1:
+    case 2:
         if (dispSW) {
             ccSeSetParamSPC(note->param, this);
         }
@@ -1705,11 +1698,10 @@ void ccPlayer::CheckNote(ccAnmNote* note)
             ccEffPawSmoke(this, speed);
         }
         break;
+    case 3:
+        break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/player", CheckNote__8ccPlayerFP9ccAnmNote);
-#endif
 
 void ccPlayerCheckNote(ccAnmNote* note)
 {
@@ -1847,7 +1839,6 @@ void ccPlayer::AttackCancel()
     }
 }
 
-#ifdef NON_MATCHING
 void ccPlayer::BreakSomething(ccChar* tp)
 {
     SetActNum(25);
@@ -1861,22 +1852,18 @@ void ccPlayer::BreakSomething(ccChar* tp)
     SetTargetDirc();
     SetArmsEffectColor(1);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/player", BreakSomething__8ccPlayerFP6ccChar);
-#endif
 
 int ccCheckGtHackAnm()
 {
     return ghoFlag;
 }
 
-#ifdef NON_MATCHING
 int ccPlayerMenuCheck()
 {
     if (checkPartyAnnihilation()) {
         return 0;
     }
-    if (ccSkillCheck(plw.pw) >= 2) {
+    if (ccSkillCheck(plw.pw) > 1) {
         return 0;
     }
     if (plw.pw->actNum == 12 || plw.pw->actNum == 13) {
@@ -1884,6 +1871,3 @@ int ccPlayerMenuCheck()
     }
     return 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/player", ccPlayerMenuCheck__Fv);
-#endif
