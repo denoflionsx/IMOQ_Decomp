@@ -257,35 +257,6 @@ inline void AddPacketFront(ccDrawPacketCtrl* c, _sceDmaTag* head, _sceDmaTag* ta
     }
 }
 
-inline void ITOF12Vector(float* dst, int* src)
-{
-    asm {
-        lqc2 vf4, 0(src)
-        vitof12.xyzw vf5, vf4
-        sqc2 vf5, 0(dst)
-    }
-}
-
-// Integer cross product with 64-bit intermediate products; dst may alias a.
-inline void OuterProductInt(int* dst, int* a, int* b)
-{
-    long x;
-    long y;
-    long z;
-
-    x = (long)a[1] * (long)b[2] - (long)a[2] * (long)b[1];
-    y = (long)a[2] * (long)b[0] - (long)a[0] * (long)b[2];
-    z = (long)a[0] * (long)b[1] - (long)a[1] * (long)b[0];
-    dst[0] = x;
-    dst[1] = y;
-    dst[2] = z;
-}
-
-inline sceVu0FVECTOR* NTblOf(Spad00* s)
-{
-    return (sceVu0FVECTOR*)s->nTbl;
-}
-
 inline void CopyIVector(int* dst, int* src)
 {
     dst[0] = src[0];
@@ -294,14 +265,22 @@ inline void CopyIVector(int* dst, int* src)
     dst[3] = src[3];
 }
 
-#pragma schedule on
-#pragma global_optimizer off
+inline void OuterProductIVector(int* dst, int* a, int* b)
+{
+    long x = (long)a[1] * (long)b[2] - (long)a[2] * (long)b[1];
+    long y = (long)a[2] * (long)b[0] - (long)a[0] * (long)b[2];
+    long z = (long)a[0] * (long)b[1] - (long)a[1] * (long)b[0];
+
+    dst[0] = x;
+    dst[1] = y;
+    dst[2] = z;
+}
+
 static int SetShadowNormal2(Spad00* s)
 {
-    float f;
     int i;
+    float f;
 
-    // Form two edges relative to the first vertex.
     s->iv2[0] = s->iv2[0] - s->iv1[0];
     s->iv2[1] = s->iv2[1] - s->iv1[1];
     s->iv2[2] = s->iv2[2] - s->iv1[2];
@@ -314,7 +293,7 @@ static int SetShadowNormal2(Spad00* s)
     s->in[1] = s->iv2[1] - s->iv3[1];
     s->in[2] = s->iv2[2] - s->iv3[2];
     s->in[3] = s->iv2[3] - s->iv3[3];
-    OuterProductInt(s->in, s->in, s->iv3);
+    OuterProductIVector(s->in, s->in, s->iv3);
     s->in[3] = 1;
     sceVu0ITOF0Vector(s->v1, s->in);
     sceVu0Normalize(s->v1, s->v1);
@@ -328,14 +307,11 @@ static int SetShadowNormal2(Spad00* s)
         }
     }
     CopyIVector(s->inTbl[s->nNum], s->in);
-    ITOF12Vector(s->n, s->in);
+    __asm__ volatile("lqc2 $vf4, 0(%1); vitof12.xyzw $vf5, $vf4; sqc2 $vf5, 0(%0)" : : "r"(s->n), "r"(s->in) : "memory");
     sceVu0DivVector(s->nTbl[s->nNum], s->n, 4096.0f);
-    // FAKEMATCH: retail adds the row offset before the table base, which loads first.
-    ((float*)((s->nNum << 4) + (int)NTblOf(s)))[3] = 0.0f;
+    s->nTbl[s->nNum][3] = 0.0f;
     return s->nNum++;
 }
-#pragma schedule reset
-#pragma global_optimizer reset
 
 INCLUDE_ASM("asm/main/nonmatchings/system/shadow", SetShadowWork2__FP6Spad00iP12ccChunkIndex);
 INCLUDE_ASM("asm/main/nonmatchings/system/shadow", DecodeShadowModel__FP11ccMmatChunkP12ccChunkIndexP14ccStreamReaderR14ccVertexMinMum);

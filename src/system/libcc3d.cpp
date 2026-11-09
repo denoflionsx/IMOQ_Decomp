@@ -364,12 +364,10 @@ void ccTexChunk::AddBltGrp(ccChunkIndex* index)
 }
 void ccTexChunk::SetBltData(ccTexChunkDesc* desc)
 {
-    unsigned short w;
-    unsigned short h;
+    unsigned short w = 1 << desc->tw;
+    unsigned short h = 1 << desc->th;
     int i;
 
-    w = 1 << desc->tw;
-    h = 1 << desc->th;
     flag = desc->flag & 0x1D;
     this->w = w;
     this->h = h;
@@ -402,6 +400,7 @@ void ccTexChunk::SetBltData(ccTexChunkDesc* desc)
     }
     SetBuffAdrs(desc->pos);
 }
+
 void ccTexChunk::DelBltData()
 {
     if (dupBltData && bltData) {
@@ -539,6 +538,7 @@ void ccBltGrpChunk::DelChunk(ccTexChunk* chunk)
         delete this;
     }
 }
+
 void ccBltGrpChunk::DelChunk(ccClutChunk* chunk)
 {
     ccBltGrpClutList* now;
@@ -562,6 +562,7 @@ void ccBltGrpChunk::DelChunk(ccClutChunk* chunk)
         delete this;
     }
 }
+
 void ccBltGrpChunk::LockBlt()
 {
     ccBltGrpTexList* tnow;
@@ -594,22 +595,13 @@ void ccBltGrpChunk::UnlockBlt()
         }
     }
 }
-// Queues a transfer unless the data is locked.
-static inline void LoadUnlocked(ccBltData* blt, ccLayer* layer, int num)
+static inline void QueueTextureUpload(ccBltData* data, ccLayer* layer, int levels)
 {
-    if (~blt->flag & 2) {
-        blt->MakePacketLoadDataSub(layer, num, 0);
+    if (~data->flag & 2) {
+        data->MakePacketLoadDataSub(layer, levels, 0);
     }
 }
 
-static inline void LoadUnlocked(ccBltData* blt, ccLayer* layer)
-{
-    if (~blt->flag & 2) {
-        blt->MakePacketLoadDataSub(layer, 0);
-    }
-}
-
-// Queues uploads for every unlocked texture and CLUT in the group.
 void ccBltGrpChunk::MakePacketLoadData(ccLayer* layer)
 {
     ccBltGrpTexList* tnow;
@@ -617,15 +609,16 @@ void ccBltGrpChunk::MakePacketLoadData(ccLayer* layer)
 
     for (tnow = texRoot; tnow; tnow = tnow->next) {
         if (tnow->texChunk->bltData) {
-            LoadUnlocked(tnow->texChunk->bltData, layer, tnow->texChunk->mipmap + 1);
+            QueueTextureUpload(tnow->texChunk->bltData, layer, tnow->texChunk->mipmap + 1);
         }
     }
     for (cnow = clutRoot; cnow; cnow = cnow->next) {
-        if (cnow->clutChunk->bltData) {
-            LoadUnlocked(cnow->clutChunk->bltData, layer);
+        if (cnow->clutChunk->bltData && (~cnow->clutChunk->bltData->flag & 2)) {
+            cnow->clutChunk->bltData->MakePacketLoadDataSub(layer, 0);
         }
     }
 }
+
 ccCoord::ccCoord()
 {
     sceVu0UnitMatrix(matrix);
@@ -1230,6 +1223,7 @@ void ccMaterial::Init(ccMaterialChunk* chunk)
         tex.dupFlag = 0;
     }
 }
+
 void ccMmat::Init(ccMmatChunk* chunk)
 {
     vertexNum = chunk->vertexNum;
@@ -1506,6 +1500,7 @@ void ccModel::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
         return;
     }
 }
+
 void ccMorpher::SetTarget(ccModel* model, float rate, int num)
 {
     targetTbl[num].targetModel = model;
@@ -1608,6 +1603,7 @@ void ccObj::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
         model->SetRenderState(state, value);
     }
 }
+
 void ccPart::Init(ccPartChunk* chunk)
 {
     ccstag = 0xD00;
@@ -1655,9 +1651,9 @@ void ccEff::ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check)
         tex.clutChunk = clutChunk;
     }
 }
-void ccEff::SetRenderState(CC_RENDER_STATE_TYPE type, int value)
+void ccEff::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
 {
-    switch (type) {
+    switch (state) {
     case S_ZENABLE:
         test = (test & ~0x10000) | ((long)value << 16);
         break;
@@ -1673,6 +1669,7 @@ void ccEff::SetRenderState(CC_RENDER_STATE_TYPE type, int value)
         return;
     }
 }
+
 void ccEff::SetBlendType(int type)
 {
     *(unsigned long*)&alpha = alphaBlendTbl[type];
@@ -1685,6 +1682,7 @@ void ccEff::SetBlendType(int type)
         flag |= 0x20;
     }
 }
+
 void ccEff::Draw(float* pos, unsigned short frame)
 {
     this->pos[0] = pos[0];
@@ -1718,6 +1716,7 @@ void ccEffObj::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
 {
     eff.SetRenderState(state, value);
 }
+
 void ccEffObj::DrawNoAnm()
 {
     if (pat != 0xFFFF) {
@@ -2166,11 +2165,11 @@ void ccClump::ChangeClut(ccClutChunk* clutChunk, ccMaterialChunk* check)
         }
     }
 }
-// Sets the GS PRIM fog-enable bit (FGE, bit 5).
 inline int FogPrim(int prim, int sw)
 {
     return (prim & ~0x20) | ((sw & 0xFFFF) << 5);
 }
+
 void ccClump::SetFogSw(int sw)
 {
     int i;
@@ -2186,6 +2185,7 @@ void ccClump::SetFogSw(int sw)
         }
     }
 }
+
 void ccClump::SetShadowSw(int sw)
 {
     int i;
@@ -2518,18 +2518,17 @@ static void ccSetFogBlendColor(float& fog, unsigned int& fogCol, float zz, int f
     fogCol = r0 + (g0 << 8) + (b0 << 16);
     fog = 2.55f * (100.0f - ((br > fr) ? br : fr));
 }
-// Splices head..tail into the DMA chain after tag, stepping past CNT/REF-style payloads.
-inline void AddPacketAfter(_sceDmaTag* tag, _sceDmaTag* head, _sceDmaTag* tail)
-{
-    _sceDmaTag* end = tail;
 
+// Splices head..tail after tag, stepping past payloads selected by the tag ID.
+inline void AddPacketAfter(_sceDmaTag* head, _sceDmaTag* tail, _sceDmaTag* tag)
+{
     if ((1 << (tag->id >> 4)) & 0x39) {
         tag += tag->qwc + 1;
     }
-    if ((1 << (end->id >> 4)) & 0x39) {
-        end += end->qwc + 1;
+    if ((1 << (tail->id >> 4)) & 0x39) {
+        tail += tail->qwc + 1;
     }
-    end->next = tag->next;
+    tail->next = tag->next;
     tag->next = head;
 }
 
@@ -2539,24 +2538,24 @@ static inline unsigned int GetMaterialUV(ccMaterial* material)
     return material ? *(unsigned int*)&material->u : 0;
 }
 
-static inline void SetModelPacket(ccModel_ModelPacket* pk, _sceDmaTag* data, unsigned int uv)
+static inline void InitModelPacket(ccModel_ModelD0* d0, ccModel_ModelD1* d1, _sceDmaTag* data, unsigned int uv)
 {
-    *(u_long128*)&pk->d0.callTag = 0;
-    pk->d0.callTag.id = 0x50;
-    pk->d0.callTag.qwc = 2;
-    pk->d0.callTag.next = data;
-    *(u_long128*)&pk->d1.nextTag = 0;
-    pk->d1.nextTag.id = 0x20;
-    pk->d1.nextTag.qwc = 0;
-    AddPacketAfter(&pk->d0.callTag, &pk->d1.nextTag, &pk->d1.nextTag);
-    pk->d0.vif0[0] = 0x11000000;
-    pk->d0.vif0[1] = 0x05000000;
-    pk->d0.vif0[2] = 0x01000104;
-    pk->d0.vif0[3] = 0x30000000;
-    pk->d0.vif0[4] = (uv >> 4) & 0xFF;
-    pk->d0.vif0[5] = (uv >> 20) & 0xFF;
-    *(float*)&pk->d0.vif0[6] = 1.0f / 16.0f;
-    *(float*)&pk->d0.vif0[7] = 1.0f;
+    *(u_long128*)&d0->callTag = 0;
+    d0->callTag.id = 0x50;
+    d0->callTag.qwc = 2;
+    d0->callTag.next = data;
+    *(u_long128*)&d1->nextTag = 0;
+    d1->nextTag.id = 0x20;
+    d1->nextTag.qwc = 0;
+    AddPacketAfter(&d1->nextTag, &d1->nextTag, &d0->callTag);
+    d0->vif0[0] = 0x11000000;
+    d0->vif0[1] = 0x05000000;
+    d0->vif0[2] = 0x01000104;
+    d0->vif0[3] = 0x30000000;
+    d0->vif0[4] = (uv >> 4) & 0xFF;
+    d0->vif0[5] = (uv >> 20) & 0xFF;
+    *(float*)&d0->vif0[6] = 1.0f / 16.0f;
+    *(float*)&d0->vif0[7] = 1.0f;
 }
 
 // Builds the mesh's DMA tags on first use, then queues a CALL with the texture-offset row.
@@ -2577,10 +2576,11 @@ _sceDmaTag* ccSetModelPacket(ccDrawModelParam* param)
     }
     pk = (ccModel_ModelPacket*)param->layer->packetCtrl.GetWork(sizeof(ccModel_ModelPacket));
     if (pk) {
-        SetModelPacket(pk, param->dmaTagData, GetMaterialUV(param->mmat->material));
+        InitModelPacket(&pk->d0, &pk->d1, param->dmaTagData, GetMaterialUV(param->mmat->material));
     }
     return &pk->d0.callTag;
 }
+
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccSetMatrixPacket__FP16ccDrawModelParam);
 // Upper GIF tag word: NREG 4, PRE set, PRIM p.
 inline unsigned int PrimTag(int p)
@@ -2851,4 +2851,5 @@ void sceVu0InversMatrix2(sceVu0FMATRIX m0, sceVu0FMATRIX m2)
         }
     }
 }
+
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", DrawBoneType__7ccModelFP16ccDrawModelParam);

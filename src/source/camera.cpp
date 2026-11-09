@@ -1,5 +1,3 @@
-// The original optimizer settings for cameraInit, cameraPosCalc and cameraSetEyeLevel are unconfirmed.
-
 #include "libvu0.h"
 #include "math.h"
 #include "stdlib.h"

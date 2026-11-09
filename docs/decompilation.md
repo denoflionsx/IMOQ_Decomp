@@ -129,9 +129,9 @@ destructor bindings without duplicating class layouts in the manager.
 `configure.py` generates one Metrowerks linker command file (LCF) from Splat's
 entries. `ld_legacy_generation` keeps ROM order, including initializer code after
 rodata. A normal `c` or `cpp` entry links the TU's `.text` sections in compiler
-order. Only `uprollstr` and `DataControl` need explicit function selectors to
-reorder their link copies. These overrides remain provisional until the source
-emits retail order.
+order. Explicit function selectors handle remaining emission-order differences,
+including weak inline bodies. These overrides remain provisional until the
+source emits retail order.
 
 The LCF writes the 64-byte `MWo3` headers from `OVERLAYID`, `ADDR`, and linked
 boundaries. Text size excludes the header and includes padding; data includes
@@ -521,14 +521,12 @@ The color draft uses a scoped `CCMODEL_RENDER_STATE` declaration and a packed
 GS alpha word view. Its address calculation and registers still differ; the light
 draft has one remaining flicker argument-order mismatch. Helper names are inferred.
 
-Boss07's thirteen newly recovered handlers match in compiler-only comparisons.
-Its defense-mode update copies the complete parameter element; sacrifice and
-data-drain handlers share an inferred menu-opening API. The spike handler tests
-the low byte of the effect-manager result. Escape retains retail's positive-angle
-overflow branch without correcting the angle; its self-copy is labeled `FAKEMATCH`.
-The older `OnThinkEpitaphWave` reconstruction now remains guarded: its provisional
-unused type declarations do not preserve flash argument order in the rebuilt TU.
-Those declarations are removed, and the fallback earns no matched-source credit.
+Boss07 has no assembly fallbacks. Its defense-mode update copies the complete
+parameter element; sacrifice and data-drain handlers share an inferred menu-opening
+API. The spike handler tests the low byte of the effect-manager result.
+`OnThinkEpitaphWave` uses an inferred full-screen flash wrapper and the existing
+flash-height default to preserve argument order. Escape still has a labeled
+`FAKEMATCH` for its uncorrected positive-angle branch.
 
 Boss05 copies the complete `ccCharParamElement` in `CalcRealEx`; assigning its
 three members separately changes the copy loops. Its inferred screen dimensions,
@@ -701,10 +699,10 @@ The graph colorer pushes simplifiable nodes in ascending virtual-register index 
 them in reverse, so within a pass a higher index gets the lower register. Indices rise
 from CSE and other optimizer temporaries, through inline-call results and declared locals
 (the first declared is highest), to plain code-generation temporaries. A coalesced group
-keeps its lowest member's index. Routing a value through a later-declared local
-(`moveEnemy`'s `za`/`zb`) or a one-line inline accessor (`selectTarget`'s `NextPc`,
-`ccSelectTarget`'s `InBattle`/`TypeOf`) moves it down that order. A demoted node can also
-leave the graph a pass earlier, which changes which saved register its neighbors get.
+keeps its lowest member's index. An inline accessor (`selectTarget`'s `NextPc`
+or `ccSelectTarget`'s `InBattle`/`TypeOf`) moves the value down that order.
+A demoted node can also leave the graph a pass earlier, changing which saved
+register its neighbors get.
 Spill candidates are chosen by cost over degree. Each reference is weighted by its
 statement's lexical loop depth, so a `do { ... } while (0);` around a few statements
 raises their nodes' costs without emitting code. In `ROOTTOWN03::DrawMap` this makes the
@@ -720,10 +718,9 @@ instead of moving the instruction out of a single-predecessor block. Retail code
 `beqz x, L+4` plus an unreachable copy before `L+4` therefore came from such a function;
 in `SetScreenModeMain` it is the inlined `ccGetFramePageNum`. A `default:` written before
 the cases puts the default body on the fall-through path after the compare chain.
-In small tests at `-O4,p`, a switch empties the lists when its default precedes the cases
-with a body or leaves through `return`. A switch without a default, an empty
-`default: break;`, or a trailing default with a body keeps them. The libcc3d
-`SetRenderState` functions end their switches with `default: return;`.
+The effect depends on the switch's exits. At `-O4,p`, libcc3d's `SetRenderState`
+methods retain the copies with case breaks and `default: return;`, or with returns
+from their cases. Case breaks without a default remove the copies.
 
 An unconditional branch to an empty block keeps a `nop` in its delay slot: the filler
 looks only at the target block's first instruction. A coalesced `?:` arm leaves such a
@@ -731,11 +728,9 @@ block. `ccMaterial::Init`'s inlined `ccTex::Set` matches with `GetChunk` instead
 ternary, and with `dupFlag = 0;` after its if/else. The then-arm's `b` then carries a copy
 of that store, and the original store stays at the join.
 
-An inline whose body is a single `?:` return is expanded as a comma expression. Code
-generation then evaluates a comparison's heavier operand first; an inline with an `if`
-statement is expanded in source order. `sceVu0InversMatrix2`'s pivot test loads the
-current maximum's index-shifted element before the candidate only with `ccAbs` written as
-`return x < 0.0f ? -x : x;`.
+`sceVu0InversMatrix2`'s pivot test loads the current maximum's element before the
+candidate with `ccAbs` written as `return x < 0.0f ? -x : x;`. The equivalent `if`
+form changes operand evaluation order.
 
 An inline function's modified parameters and locals are numbered in the order they first
 appear in its body; the earliest is colored first. libcc3d's `AddPacketAfter` copies
@@ -812,6 +807,12 @@ is pinned in `tools/setup.py`. Both it and retail contain
 Flags remain empirical. Retail library RTTI exists despite the game-class
 `-RTTI off` setting.
 
+`ccEnemy::moveEnemy` reuses `lf` for the line-collision result. Its inferred
+`RecoverHitSpeed` inline API owns the smoothing rate while the caller supplies
+the target. Defining it before the TU's functions preserves recovery-call
+argument order; its literals still depend on MWCC's arena state. The 21 retail
+local names, types, and locations agree.
+
 `-inline auto` expands a small, earlier-defined member such as
 `ccEnemy::checkCrisisRate` into its caller, but retail `checkEnemy` calls it with
 `jal`. `#pragma dont_inline on` around the callee's definition reproduces the call,
@@ -845,8 +846,9 @@ Stock 3.0.1 retains runtime-helper register masks between files. A preceding
 double-add TU changes `EigenVector`'s instructions; disassembly at `0x4A5390`
 shows an empty reset loop. This supports the explicit compiler context without
 establishing the historical invocation.
-Mailer, web-news, and libcc3d match without that preceding context TU. With it,
-`ccSetMaterialPacket` keeps its GIF tag constant out of `a0`/`a1`, where retail uses `a0`.
+Mailer, web-news, and libcc3d match without that preceding context TU. In libcc3d,
+the context adds interference edges against `a0` and `a1`, changing the fog-color
+temporary and GIF tag constant allocations.
 
 Float-node entropy is separate: allocation at `0x4694B0` leaves byte +5 uninitialized.
 The supplied `MQCompiler_Decomp.zip` study attributes literal ordering to earlier
@@ -892,6 +894,23 @@ Inline assembly inhibits Global CSE in `cameraShockAbsorber`. Clearing its
 vector offset with `sq` preserves the separate old-angle conversions and retail
 register allocation; a C quadword store shares the conversions instead.
 
+`ccBoss08_b::OnThinkWave` preserves float-argument order with explicit member
+accesses. `OnThinkRootDrain` uses an inferred root-transparency getter; direct
+field access changes its saved floating-point registers. RootDrain preserves
+retail local names and types; optimized debug-record order and root-cursor
+locations differ.
+
+`ccBoss08_b::OnThinkRandomDrive` remains guarded. Both stop calls have a zero
+`hascall` byte on their `5.0f` argument in the inspected compilation. Setting
+only those bytes in a debugger reproduces retail argument order; that diagnostic
+does not establish a source match.
+
+`ccBoss08_c::OnThinkSlaveAttack` uses an inferred attack-mode getter.
+`ccBoss08KillerEye::OnThinkGenerate` uses a transparency getter and inlined
+pattern selection; retail records no caller-local table pointer. The recovered
+locals retain retail names and types. Optimized record order and the slave-type
+debug location differ.
+
 A file-scope `static const float` is not interchangeable with its literal. In
 `cameraMain`, `0.25f * (970.0f - d)` evaluates the multiplier first, while
 `0.25f * (camResetDist - d)` evaluates the subtraction first, as retail does; both
@@ -919,12 +938,23 @@ after a `b` pseudo-op, so `_SetLWMatrix` uses `beq zero, zero`. A trailing NOP
 becomes the return's delay slot, so retail's final branch NOP needs a second one.
 
 libcc3d switches on `CC_RENDER_STATE_TYPE` as a byte (`andi 0xff`), so
-`renderstate.h` declares it under `#pragma enumsalwaysint off`. The out-of-line
-`ccModel::SetRenderState` and `ccEff::SetRenderState` keep a dead copy of each
-instruction hoisted into a branch delay slot, but their inlined copies do not.
-`schedule`, `peephole`, the `opt_*` pragmas, `optimization_level 3`, and an
-`inline` definition do not reproduce it, so both and their three inlining
-callers remain drafts.
+`renderstate.h` declares it under `#pragma enumsalwaysint off`. The render-state
+setters use case breaks and `default: return;`; the forwarding methods and
+`SetBlendType` inline them.
+
+`ccTexChunk::SetBltData` initializes its width and height before the flags.
+Its `new[]` emits the empty `ccBltData` constructor after the function; retail
+places it before `AddBltGrp`. Two text selectors reorder that three-function
+group in the link copy, preserving instruction bytes and symbolic relocations.
+The texture-upload helper binds the mip count before checking the upload lock.
+
+The model-packet initializer and DMA-chain helper interfaces are inferred. They
+bind data and tail pointers before tag writes, pass the anchor last, and advance
+in `_sceDmaTag` elements. Retail has no caller-local packed UV value.
+`SetFogSw` uses an inferred `FogPrim(int, int)` inline to update the GS fog bit.
+Its result binding preserves the invariant setup and the retail field types.
+Optimized debug locations still differ for the fog-depth locals and the material's
+texture pointer; their code matches.
 
 `objdump -d` prints runs of zero words as `...`; use `-dz` when comparing
 NOP-heavy functions.
