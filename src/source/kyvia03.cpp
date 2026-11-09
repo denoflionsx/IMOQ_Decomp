@@ -811,9 +811,7 @@ void ccBossKyvia03::CheckDiscMove()
         }
     }
 }
-#ifdef NON_MATCHING
 // Each time HP drops past another SwitchHp step, starts a smoke generator near the body.
-// Retail materializes the HP compare in $v0 instead of $at.
 int ccBossKyvia03::CheckDmgSmokeEff()
 {
     int dmyProccess;
@@ -825,7 +823,7 @@ int ccBossKyvia03::CheckDmgSmokeEff()
     if (DiscLV != DiscMaxLV) {
         return -1;
     }
-    if (SlaveCore->HP <= MaxHP - SwitchHp * dmyProccess) {
+    if (MaxHP - SwitchHp * dmyProccess >= HPOf(SlaveCore)) {
         if (DmgGp[HpProccess]) {
             return -1;
         }
@@ -849,9 +847,6 @@ int ccBossKyvia03::CheckDmgSmokeEff()
     HpProccess++;
     return HpProccess;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", CheckDmgSmokeEff__13ccBossKyvia03Fv);
-#endif
 // Magic damage callback: hits every live, targetable party member.
 int ccBossKyvia03::KyviaMagicDamage(float* pos)
 {
