@@ -189,6 +189,14 @@ public:
     /* 0x08 */ ccCamChunk* next;
 }; /* size 0x10 */
 
+class ccModelDmaNormal {
+public:
+    /* 0x0 */ signed char x;
+    /* 0x1 */ signed char y;
+    /* 0x2 */ signed char z;
+    /* 0x3 */ signed char s;
+}; /* size 0x4 */
+
 class ccVertexMinMum {
 public:
     /* 0x00 */ signed int minx;
@@ -2115,9 +2123,112 @@ void ccModelDmaTag_SetVertex(_sceDmaTag* dp, unsigned int vertexNum, unsigned sh
         } while ((int)vertexNum > 0);
     }
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccModelDmaTag_SetNormal__FP10_sceDmaTagUiUsP16ccModelDmaNormal);
-INCLUDE_RODATA("asm/main/nonmatchings/system/libcc3d", defaultDmaColorData$5149);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccModelDmaTag_SetColor__FP10_sceDmaTagUiUsP15ccModelDmaColor);
+// Fills each block's normal REF tag. Unlit-color models first mask the fourth component with STMASK.
+void ccModelDmaTag_SetNormal(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaNormal* normalData)
+{
+    int sk2;
+    int num;
+    int i;
+
+    if (!normalData) {
+        return;
+    }
+    dp++;
+    sk2 = ((type & 1) ? 0 : 1) + ((type & 0x400) ? 0 : 1) + 1;
+    i = 0;
+    if ((int)vertexNum > 0) {
+        do {
+            num = ((int)vertexNum < 48) ? vertexNum : 48;
+            if (type & 1) {
+                *(u_long128*)&dp[4] = 0;
+                dp[4].id = 0x30;
+                dp[4].qwc = (num * sizeof(ccModelDmaNormal) + 15) >> 4;
+                dp[4].next = (_sceDmaTag*)&normalData[i * 48];
+                dp[4].p[0] = 0x05000000;
+                dp[4].p[1] = 0x6E00800A | (num << 16);
+                dp += 5;
+            }
+            else {
+                *(u_long128*)&dp[4] = 0;
+                dp[4].id = 0x10;
+                dp[4].qwc = 0;
+                dp[4].p[0] = 0x20000000;
+                dp[4].p[1] = 0x3F3F3F3F;
+                *(u_long128*)&dp[5] = 0;
+                dp[5].id = 0x30;
+                dp[5].qwc = (num * sizeof(ccModelDmaNormal) + 15) >> 4;
+                dp[5].next = (_sceDmaTag*)&normalData[i * 48];
+                dp[5].p[0] = 0x05000000;
+                dp[5].p[1] = 0x7E008009 | (num << 16);
+                dp += 6;
+            }
+            vertexNum -= 48;
+            dp += sk2;
+            i++;
+        } while ((int)vertexNum > 0);
+    }
+}
+// Fills each block's color REF tag. Models without vertex colors reuse a default 48-color block.
+void ccModelDmaTag_SetColor(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaColor* colorData)
+{
+    class colorTbl {
+    public:
+        /* 0x0 */ unsigned int col[4];
+    }; /* size 0x10 */
+
+    static const colorTbl defaultDmaColorData[4] = {
+        { 0x80808080, 0x80808080, 0x80808080, 0x80808080 },
+        { 0x80808080, 0x80808080, 0x80808080, 0x80808080 },
+        { 0x80808080, 0x80808080, 0x80808080, 0x80808080 },
+        { 0x80808080, 0x80808080, 0x80808080, 0x80808080 },
+    };
+    int sk2;
+    int sk1;
+    int num;
+    int i;
+
+    if (type & 1) {
+        return;
+    }
+    sk1 = ((type & 1) ? 1 : 2) + 4;
+    sk2 = ((type & 0x400) ? 0 : 1) + 1;
+    dp++;
+    if (type & 0x200) {
+        if ((int)vertexNum > 0) {
+            do {
+                dp += sk1;
+                vertexNum -= 48;
+                *(u_long128*)dp = 0;
+                dp->id = 0x30;
+                dp->qwc = 3;
+                dp->next = (_sceDmaTag*)defaultDmaColorData;
+                dp->p[0] = 0x05000000;
+                dp->p[1] = 0x6230C00A;
+                dp += 1;
+                dp += sk2;
+            } while ((int)vertexNum > 0);
+        }
+    }
+    else {
+        i = 0;
+        if ((int)vertexNum > 0) {
+            do {
+                num = ((int)vertexNum < 48) ? vertexNum : 48;
+                dp += sk1;
+                *(u_long128*)dp = 0;
+                dp->id = 0x30;
+                dp->qwc = (num * sizeof(ccModelDmaColor) + 15) >> 4;
+                dp->next = (_sceDmaTag*)&colorData[i * 48];
+                dp->p[0] = 0x05000000;
+                dp->p[1] = 0x6E00C00A | (num << 16);
+                vertexNum -= 48;
+                dp += 1;
+                dp += sk2;
+                i++;
+            } while ((int)vertexNum > 0);
+        }
+    }
+}
 // Fills each 48-vertex block's REF tag that unpacks texture coordinates as V2-16.
 void ccModelDmaTag_SetST(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaST* stData)
 {
