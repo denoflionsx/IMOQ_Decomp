@@ -361,6 +361,12 @@ inline void CopyWorldPos(float* d, ccCoord* c)
     sceVu0CopyVector(d, c->lwMatrix[3]);
 }
 
+// FAKEMATCH: retail tests m_stopTime as a halfword; the original helper is unknown.
+static inline int StopCount(signed short t)
+{
+    return t;
+}
+
 // Outside the epitaph, the boss reacts to each leaf it loses.
 static inline void NotifyLeafExit(ccBoss03* m)
 {
@@ -498,7 +504,32 @@ ccBoss03::~ccBoss03()
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", CalcCamera__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", SetupLaserShock__8ccBoss03Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Main__8ccBoss03Fv);
+void ccBoss03::Main()
+{
+    int i;
+    ccBoss03Leaf* leaf;
+
+    switch (actNum) {
+    case 0:
+    case 12:
+    case 22:
+    case 21:
+    case 29:
+        m_atkWait--;
+        if (m_atkWait < 0) {
+            m_atkWait = 0;
+        }
+        break;
+    }
+    ccBoss::Main();
+    CalcCamera();
+    condition.hold = 0;
+    leaf = (ccBoss03Leaf*)slaveCtrl[0];
+    for (i = 0; i < 12; i++) {
+        leaf->condition.hold = 0;
+        leaf++;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Affect__8ccBoss03Fv);
 int ccBoss03::CheckEpitaph()
 {
@@ -558,8 +589,41 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkEpitaphWave__8ccBoss03
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkDataDrainAtk__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkNeedle__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkDie__8ccBoss03Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkReturn__8ccBoss03Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkStop__8ccBoss03Fv);
+void ccBoss03::OnThinkReturn()
+{
+    SpdUp(10.0f, 10.0f);
+    if (stop || condition.hold) {
+        moveSpd = 0.0f;
+        return;
+    }
+    if (!IsValidArea(posP)) {
+        moveDirc = centerDirc;
+    }
+    else if (centerDist <= 100.0f) {
+        m_stopTime = 0;
+        m_stopCounter = 0;
+        ChangeAction(22, 3, 4);
+    }
+    ccSetDirc(&dirc[2], moveDirc, 0x100);
+}
+void ccBoss03::OnThinkStop()
+{
+    moveSpd = 0.0f;
+    ZERO_VECTOR(moveVector);
+    if (StopCount(m_stopTime) && m_stopTime) {
+        m_stopTime--;
+    }
+    if (!StopCount(m_stopTime) && !anm->frameNow) {
+        if (CheckEpitaph()) {
+            ChangeAction(12, 3, 4);
+        }
+        else {
+            ChangeAction(0, 3, 4);
+        }
+        m_stopTime = 0;
+        m_stopCounter = 0;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkWander__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkDash__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkEscape__8ccBoss03Fv);
