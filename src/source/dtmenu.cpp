@@ -6,6 +6,7 @@
 #include "source/camera.h"
 #include "source/ccSaveData.h"
 #include "source/dtmenu.h"
+#include "source/event.h"
 #include "source/filelib.h"
 #include "source/menuwin.h"
 #include "source/message.h"
@@ -33,6 +34,7 @@ extern char* ctrlMenuHelp[];
 
 void ccThControllerMenu(ccTscb* tscb);
 
+void ccKanjiStrcat(char* s0, char* s1, int m);
 void fontOnFlip();
 void fontOffFlip();
 
@@ -63,6 +65,42 @@ static inline void SetCamType(ccSaveData* sd, int t)
 static inline void SetThreadParam(ccTscb* t, int p)
 {
     t->param[0] = p;
+}
+
+// Inferred inline API; the name is ours.
+static inline ccMenuList* CurList(ccDtMenu* m)
+{
+    return &m->menuListDt[m->menu];
+}
+
+static inline ccMenuList* GetList(ccDtMenu* m, int n)
+{
+    return &m->menuListDt[n];
+}
+
+static inline char* NextName(ccDtMenu* m, short*& d)
+{
+    ccMenuList* l = &m->menuListDt[*d];
+    d++;
+    return l->element->str;
+}
+
+static inline void SetDeleteFunc(ccTscb* t, void (*f)(void*), void* p)
+{
+    t->func = f;
+    t->tmng = p;
+}
+
+static inline void SetInstantFunc(ccTscb* t, void (*f)(void*), void* p)
+{
+    t->funcI = f;
+    t->tmngI = p;
+}
+
+// Inferred inline API; the int return sign-extends the request for OpenMenu.
+static inline int OpenReqNum(ccDtMenu* m)
+{
+    return m->openReqNum;
 }
 
 static inline void DecFlip(ccLayer* l)
@@ -270,8 +308,195 @@ INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit993);
 INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit994);
 INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit995);
 INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit1006);
-INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", ccThDtMenu__FPv);
-INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", SystemMenu__8ccDtMenuFv);
+// Inferred inline API; the name is ours. Switches pages once the old one has closed.
+static inline void ChangeMenu(ccDtMenu* m)
+{
+    if (m->CheckMenuType() == 12) {
+        if (m->menuStatus == 0) {
+            m->menu = m->menuNext;
+            if (m->menu != -1) {
+                m->menuStatus = 1;
+            }
+        }
+        m->menuWindow->InitCursol(1);
+    }
+}
+
+// Owns the menu for the life of the thread and runs the current page each frame.
+void ccThDtMenu(void* data)
+{
+    ccTscb* tscb = (ccTscb*)data;
+
+    tscb->name = "DT MENU";
+    tscb->mask |= 2;
+    dtMenu = new ccDtMenu;
+    SetDeleteFunc(tscb, ccThDtMenuDelete, dtMenu);
+    SetInstantFunc(tscb, ccThDtMenuDeleteInstant, dtMenu);
+    while (1) {
+        tscb->Breath(1);
+        if (OpenReqNum(dtMenu) >= 0) {
+            dtMenu->OpenMenu(OpenReqNum(dtMenu));
+        }
+        ChangeMenu(dtMenu);
+        switch (dtMenu->CheckMenuType()) {
+        case -1:
+            if (game->enableReset && GameStatus(game) != 1 && (ccSys->pad[0].push & 0x800) && !dtMenu->forbid && eventMng->CheckOperate(11, 0)
+                && eventMng->CheckOperate(0x1C, 0)) {
+                dtMenu->OpenMenu(0);
+            }
+            break;
+        case 0:
+            dtMenu->SystemMenu();
+            break;
+        case 1:
+            dtMenu->SystemMenu();
+            break;
+        case 2:
+            dtMenu->ControllerMenu();
+            break;
+        case 3:
+            dtMenu->VibrationMenu();
+            break;
+        case 4:
+            dtMenu->ScreenMenu();
+            break;
+        case 5:
+            dtMenu->SoundMenu();
+            break;
+        case 6:
+            dtMenu->ResetMenu();
+            break;
+        case 10:
+            dtMenu->VoiceMenu();
+            break;
+        case 11:
+            dtMenu->StrwinMenu();
+            break;
+        case 7:
+            dtMenu->FadeMenu();
+            break;
+        case 8:
+            dtMenu->SaveSelMenu();
+            break;
+        case 9:
+            dtMenu->SaveMenu();
+            break;
+        case 12:
+            break;
+        }
+        if (dtMenu->dispFlag) {
+            dtMenu->Disp();
+        }
+    }
+}
+// Lists the submenu names in one string for the kanji renderer.
+void ccDtMenu::SystemMenu()
+{
+    ccMenuList* ml = &menuListDt[menu];
+    int key;
+    int i;
+    short n;
+    char* str;
+    short* data;
+
+    switch (proccess) {
+    case 0:
+        str = (char*)ccSys->spadAdrs;
+        ccSys->spadAdrs += 0xC0;
+        data = CurList(this)->data;
+        n = CurList(this)->y;
+        str[0] = 0;
+        for (i = 0; i < n; i++) {
+            ccKanjiStrcat(str, NextName(this, data), 16);
+        }
+        menuKanji->Extract(str);
+        ccSys->spadAdrs = (unsigned int)str;
+        if (GameStatus(game) != 1) {
+            if (fade == -1) {
+                fade = menuFade->EntryFade(6, 0, 0x60000000, 0.0f, 0.0f, 512.0f, 448.0f);
+            }
+        }
+        else {
+            fade = -1;
+        }
+        if (ml->select >= ml->y) {
+            ml->select = ml->y - 1;
+        }
+        if (ml->select < 0) {
+            ml->select = 0;
+        }
+        proccess++;
+        break;
+    case 1:
+        Select(0, 0);
+        if (ccSys->pad[0].push & saveData->assignPADcancel) {
+            if (GameStatus(game) != 1) {
+                ccSeOn(0x13);
+            }
+            else {
+                ccSeOn(7);
+            }
+            key = saveData->assignPADcancel;
+        }
+        else if (ccSys->pad[0].push & saveData->assignPADok) {
+            if (GameStatus(game) != 1) {
+                ccSeOn(0x12);
+            }
+            else {
+                ccSeOn(4);
+            }
+            key = saveData->assignPADok;
+        }
+        else {
+            key = 0;
+        }
+        if (key == saveData->assignPADcancel) {
+            menuWindow->InitCursol(1);
+            if (fade != -1) {
+                menuFade->ContinueFade(fade, 6, 0);
+                proccess++;
+            }
+            else {
+                menuNext = -1;
+                menuStatus = 3;
+                if (still == 1) {
+                    ccWakeAllThread();
+                    Disp();
+                    ccBreathThread(1);
+                    still = 0;
+                    fontOnFlip();
+                    menuLayer->OnFlipExcept();
+                }
+            }
+        }
+        else if (key == saveData->assignPADok) {
+            menuWindow->InitCursol(1);
+            if ((menuNext = CurList(this)->data[CurList(this)->select]) != -1) {
+                menuListDt[menuNext].prev = menu;
+                proccess = 0;
+                waitCount = 0;
+            }
+            menuStatus = 3;
+        }
+        break;
+    case 2:
+        if (!menuFade->CheckFade(fade)) {
+            menuFade->DeleteFade(fade);
+            fade = -1;
+            menuNext = -1;
+            menuStatus = 3;
+            if (still == 1) {
+                ccWakeAllThread();
+                Disp();
+                ccBreathThread(1);
+                still = 0;
+                fontOnFlip();
+                menuLayer->OnFlipExcept();
+            }
+        }
+        break;
+    }
+}
 // Loads the controller diagram on its own thread, then picks a camera control type.
 void ccDtMenu::ControllerMenu()
 {
@@ -740,14 +965,14 @@ void ccDtMenu::SaveSelMenu()
         else if (key == saveData->assignPADcancel) {
             menuNext = -1;
             menuStatus = 3;
-                if (still == 1) {
-                    ccWakeAllThread();
-                    Disp();
-                    ccBreathThread(1);
-                    still = 0;
-                    fontOnFlip();
-                    menuLayer->OnFlipExcept();
-                }
+            if (still == 1) {
+                ccWakeAllThread();
+                Disp();
+                ccBreathThread(1);
+                still = 0;
+                fontOnFlip();
+                menuLayer->OnFlipExcept();
+            }
         }
         break;
     }

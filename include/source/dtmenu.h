@@ -4,12 +4,18 @@
 class ccFont;
 class ccKanji;
 class ccLayer;
-class ccMenuElement;
 class ccMenuWindow;
 class ccNoiz;
 class ccScFade;
 class ccSprite;
 class ccTscb;
+
+class ccMenuElement {
+public:
+    /* 0x00 */ char* str;
+    /* 0x04 */ char* strT;
+    /* 0x08 */ signed short* data;
+}; /* size 0xC */
 
 class ccMenuList {
 public:
@@ -64,12 +70,16 @@ public:
     void SetDispFlag(short f);
     int CheckMenuType();
 #ifdef DTMENU_IMPL
+    ccDtMenu();
     ~ccDtMenu();
     void StillOff();
     void Select(int a, int flag);
     void SelectXY(int xmin, int xmax, int ymin, int ymax, int flag, int dx, int dy);
     void OpenMenu(short n);
     void FadeMenu();
+    void SystemMenu();
+    void ResetMenu();
+    void SaveMenu();
     void ScreenMenu();
     void VoiceMenu();
     void StrwinMenu();
