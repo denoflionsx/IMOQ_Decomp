@@ -495,6 +495,13 @@ Two alignment adjustments remain explicit:
 
 ## Verified compiler observations
 
+The `sysblt` packet builders compile inside the combined `system` TU at
+optimization level 4. Their inferred `inline_depth(3)` scopes expand both the
+`GetWork` wrapper and its allocator helper; restoring `smart` afterward preserves
+the following system functions. The recovered `ccLoadImageDL` is a 0x90-byte
+DMA/GIF transfer chain. Its front/after insertion helpers follow DMA tag IDs
+when finding the link field, rather than assuming every tag stores it directly.
+
 Enesub's weapon destructor uses an inferred `inline_depth(4)` scope to expand
 the derived destructor, base destructor, and light removal. Restoring `smart`
 afterward preserves `getNewCell`'s call to `initCell`.
