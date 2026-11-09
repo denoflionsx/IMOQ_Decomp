@@ -30,6 +30,7 @@ CONTEXT = 'tools/buildtools/mwcc_context.cpp'
 BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -str readonly -Iinclude'
 DEFAULT_FLAGS = '-O2,p -inline auto'
 GCC_FLAGS = {
+    'sdk/_sceFsIobSemaMK': '-O2 -G0',
     'sdk/__kernel_rem_pio2': '-O2 -G0',
     'sdk/sceMcInit': '-O2 -G0',
     'sdk/__kernel_rem_pio2f': '-O2 -G0',
@@ -202,6 +203,7 @@ GCC_FLAGS = {
     'sdk/TerminateLibrary': '-O2 -G0',
 }
 GCC_VERSIONS = {
+    'sdk/_sceFsIobSemaMK': '2.9',
     'sdk/sceMcInit': '2.9',
     'sdk/_type2id': '2.9',
     'sdk/CB_DelayTh': '2.9',
