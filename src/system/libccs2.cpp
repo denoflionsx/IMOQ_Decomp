@@ -2054,15 +2054,9 @@ void ccStream::Decode_Eff()
     }
 }
 
-#ifdef NON_MATCHING
 void ccStream::Decode_Hit()
 {
-    int i;
-    HIT_POLYGON* hitPolygon;
-    HIT_OBJECT* hitObject;
-    HIT_MODEL* hitModel;
-    ccHitChunk* chunk;
-    unsigned int vertexNum;
+    CCSTRM_HIT s[1];
     class H {
     public:
         sceVu0FVECTOR v[3];
@@ -2074,27 +2068,32 @@ void ccStream::Decode_Hit()
         float ymax;
         float zmax;
     } h[1];
-    CCSTRM_HIT s[1];
+    unsigned int vertexNum;
+    ccHitChunk* chunk;
+    HIT_MODEL* hitModel;
+    HIT_OBJECT* hitObject;
+    HIT_POLYGON* hitPolygon;
+    int i;
     ccChunkIndex* index;
     ccChunkIndex* modelIndex;
     readBuff->ReadStruct(s, sizeof(s));
-    index = &chunkIndex[s->myID];
-    modelIndex = &chunkIndex[s->parentID];
+    index = ChunkIndexOf(this, s->myID);
+    modelIndex = ChunkIndexOf(this, s->parentID);
     if (s->hmatNum) {
-        chunk = (ccHitChunk*)ccMalloc(sizeof(ccHitChunk));
+        chunk = static_cast<ccHitChunk*>(ccMalloc(sizeof(ccHitChunk)));
         chunk->next = hitChunkRoot;
         hitChunkRoot = chunk;
         chunk->index = index;
         chunk->modelIndex = modelIndex;
         index->ccstag = 0xB00;
         index->chunk = chunk;
-        h->v[0][3] = h->v[1][3] = h->v[2][3] = 0.0f;
-        h->zmin = h->ymin = h->xmin = 16777216.0f;
-        h->zmax = h->ymax = h->xmax = -16777216.0f;
+        h->v[2][3] = h->v[1][3] = h->v[0][3] = 0.0f;
+        h->xmin = h->ymin = h->zmin = 16777216.0f;
+        h->xmax = h->ymax = h->zmax = -16777216.0f;
         s->totalVertexNum /= 3;
-        hitModel = (HIT_MODEL*)ccMalloc(sizeof(HIT_MODEL) + sizeof(HIT_OBJECT) + s->totalVertexNum * sizeof(HIT_POLYGON));
-        hitObject = (HIT_OBJECT*)(hitModel + 1);
-        hitPolygon = (HIT_POLYGON*)(hitObject + 1);
+        hitModel = static_cast<HIT_MODEL*>(ccMalloc(sizeof(HIT_MODEL) + sizeof(HIT_OBJECT) + s->totalVertexNum * sizeof(HIT_POLYGON)));
+        hitObject = reinterpret_cast<HIT_OBJECT*>(hitModel + 1);
+        hitPolygon = reinterpret_cast<HIT_POLYGON*>(hitObject + 1);
         for (i = 0; i < s->hmatNum; i++) {
             vertexNum = readBuff->ReadU32();
             h->color = readBuff->ReadU32();
@@ -2161,9 +2160,6 @@ void ccStream::Decode_Hit()
         hitModel->objectNum = 1;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", Decode_Hit__8ccStreamFv);
-#endif
 
 void ccStream::Decode_Material()
 {
