@@ -26,6 +26,7 @@
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
 class ccParticleGenerator;
+class ccDamUprStr;
 class ccBufferSampling;
 class ccLayer;
 class ccTscb;
@@ -206,6 +207,26 @@ inline void OpenMenuStream(ccMenuCtrl* m, int stream, int flag)
 
 ccIBossEff* ccBossEffRootDrainCreate(float* pos);
 int ccBossEffAutoSamonRingCreate(float* pos, float* rot, float* scale, int life);
+
+ccDamUprStr* ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
+void ccHitMarkDisp(ccChar* v, ccChar* p);
+void effResistantShield(ccChar* ch, int type, int t);
+int ccSkillCheckType(int id);
+
+inline short MaxHPOf(ccChar* c)
+{
+    return c->maxHP;
+}
+
+inline short Param0Of(ccChar* c)
+{
+    return c->affectParam[0];
+}
+
+inline ccChar* PersonOf(ccChar* c)
+{
+    return c->affectPerson;
+}
 
 // Moves cp 2.22 units along d from tpos. The name is ours.
 inline void DriftPos(float* cp, float* tpos, float d)
@@ -707,7 +728,41 @@ void ccBoss08_c::Slave()
         eye++;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", SetupSlave__10ccBoss08_cFv);
+// Creates the sixteen orbiting eyes at random points on a shell around the boss.
+void ccBoss08_c::SetupSlave()
+{
+    ccBoss08Eye* eye;
+    int i;
+    sceVu0FMATRIX mat;
+    sceVu0FVECTOR offset;
+    float dircY;
+
+    ccTransPosW2P(posP, pos);
+    eye = new ccBoss08Eye[16];
+    slaveCtrl[0] = eye;
+    slaveNum[0] = 16;
+    for (i = 0; i < 16; i++) {
+        eye->SetMaster(this, i);
+        eye->OffExit();
+        eye->Order(0);
+        sceVu0UnitMatrix(mat);
+        ZERO_VECTOR(offset);
+        offset[0] = fabs(ccRandF(1000.0f)) + 2000.0;
+        dircY = ccRandF(3.1415927f);
+        if (dircY < 0.5235988f) {
+            dircY = 0.5235988f;
+        }
+        else if (dircY > 2.617994f) {
+            dircY = 2.617994f;
+        }
+        sceVu0RotMatrixY(mat, mat, -dircY);
+        sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
+        sceVu0ApplyMatrix(offset, mat, offset);
+        sceVu0CopyVector(eye->m_posB, offset);
+        ccTransPosW2P(eye->m_posBP, eye->m_posB);
+        eye++;
+    }
+}
 // Regenerates every killer eye that has exited.
 void ccBoss08_c::EntryKiller(int n)
 {
@@ -1122,7 +1177,63 @@ void ccBoss08KillerEye::Main()
 {
     ccBoss::Main();
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", Affect__17ccBoss08KillerEyeFv);
+void ccBoss08KillerEye::Affect()
+{
+    signed short hp;
+    signed short mhp;
+    signed short p0;
+    ccBossParamData* p;
+
+    hp = HP;
+    mhp = MaxHPOf(this);
+    p0 = Param0Of(this);
+    if (affectType == 21 || (actForbid != 2 && !lockPlayer)) {
+        p = ccGetBossParam(base->id);
+        switch (affectType) {
+        case 1:
+        case 3:
+            if (checkPartyAnnihilation() || compulsionGameOver) {
+                break;
+            }
+            ccEntryFlyFontNew(2, p0, pos, this, 1.0f, 1.0f);
+            if (p0 < 0) {
+                break;
+            }
+            ccHitMarkDisp(this, PersonOf(this));
+            if (cheatHP) {
+                hp -= (short)(p0 / 10);
+                if (hp < mhp / 2) {
+                    hp = mhp / 2;
+                }
+            }
+            else {
+                hp -= p0;
+            }
+            if (hp <= 0) {
+                hp = 0;
+                ClearCondition();
+                ChangeAction(14, 2, 4);
+            }
+            HP = hp;
+            switch (p->Exdefense) {
+            case 1:
+                if (ccSkillCheckType(affectParam[1]) == 0) {
+                    effResistantShield(this, 0, -1);
+                }
+                break;
+            case 2:
+                if (ccSkillCheckType(affectParam[1]) == 1) {
+                    effResistantShield(this, 0, -1);
+                }
+                break;
+            }
+            break;
+        default:
+            ccBoss::Affect();
+            break;
+        }
+    }
+}
 // Spawns this eye at the boss's eye point, aimed at its assigned party member.
 void ccBoss08KillerEye::Generate()
 {
@@ -1236,7 +1347,64 @@ int ccBoss08KillerEye::ExecPatternIndex(int* _patTbl, int _index)
     return index;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkNeutral__17ccBoss08KillerEyeFv);
+// Keeps close eyes inside the camera's view while waiting for the next pattern.
+void ccBoss08KillerEye::OnThinkNeutral()
+{
+    sceVu0FVECTOR rot;
+    float dmin;
+    float dmax;
+
+    moveSpd = 0.0f;
+    ZERO_VECTOR(moveVector);
+    ccSetDirc(&dirc[2], targetDirc, 0x100);
+    if (!stop && !condition.hold) {
+        if (targetDist >= 100.0f) {
+            moveSpd = 15.0f;
+            moveDirc = targetDirc;
+        }
+        else {
+            cameraGetRot(rot, camID);
+            moveSpd = 3.0f;
+            dmin = rot[2] - 1.5707964f;
+            dmax = 1.5707964f + rot[2];
+            if (dmin < -3.1415927f) {
+                dmin += 6.2831855f;
+            }
+            if (dmax > 3.1415927f) {
+                dmax -= 6.2831855f;
+            }
+            if (moveDirc > dmax) {
+                ccSetDirc(&moveDirc, dmax, 0x100);
+            }
+            else if (moveDirc < dmin) {
+                ccSetDirc(&moveDirc, dmin, 0x100);
+            }
+        }
+    }
+    if (((ccBoss08_c*)master)->m_pauseSlaveFlag) {
+        return;
+    }
+    if (m_stopTime > 0) {
+        if (m_stopCounter++ <= m_stopTime) {
+            return;
+        }
+        m_stopTime = 0;
+    }
+    else if (m_stopTime == -1) {
+        return;
+    }
+    else if (m_stopTime == -2) {
+        if (skillID) {
+            return;
+        }
+        m_stopTime = 0;
+    }
+    targetChar = SelectTarget(0, 999999.0f);
+    if (ccCheckTarget(targetChar)) {
+        CalcTargetInfo();
+        ChangeNextPattern();
+    }
+}
 
 #ifdef NON_MATCHING
 // The fade value and DriftPos's direction swap f20 and f21.
