@@ -476,6 +476,10 @@ public:
     {
         Init(chunk, boneObjTbl, boneObjNum);
     }
+    ccModel(const ccModel& orig)
+    {
+        Copy(orig);
+    }
     void Copy(const ccModel& orig);
     void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
     void ChangeTex(ccTexChunk* texChunk, ccTexChunk* check);
@@ -509,6 +513,7 @@ public:
     void Draw(float t);
 #endif
 #ifdef LIBCC3D_IMPL
+    void Duplicate(unsigned int dup);
     void SetModel(ccModel* model);
     void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
 #endif
