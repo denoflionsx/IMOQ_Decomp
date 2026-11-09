@@ -904,10 +904,10 @@ field access changes its saved floating-point registers. RootDrain preserves
 retail local names and types; optimized debug-record order and root-cursor
 locations differ.
 
-`ccBoss08_b::OnThinkRandomDrive` remains guarded. Both stop calls have a zero
-`hascall` byte on their `5.0f` argument in the inspected compilation. Setting
-only those bytes in a debugger reproduces retail argument order; that diagnostic
-does not establish a source match.
+`ccBoss08_b::OnThinkRandomDrive` shares an inferred `StopBoss` inline that owns
+both slowdown constants. Defining it with the TU's other helpers reproduces
+both `SpdDown` argument sequences; a definition beside the caller does not.
+All eight caller debug records retain retail names, types, and locations.
 
 `ccBoss08_c::OnThinkSlaveAttack` uses an inferred attack-mode getter.
 `ccBoss08KillerEye::OnThinkGenerate` uses a transparency getter and inlined
