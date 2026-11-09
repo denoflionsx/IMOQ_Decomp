@@ -439,7 +439,7 @@ segments:
   - [0x24a9e0, rodata, sdk/__sprint]
   - [0x24abf0, .rodata, system/libcc3d]
   - [0x24ac50, .rodata, system/libccs]
-  - [0x24ac70, rodata, system/libccs2]
+  - [0x24ac70, .rodata, system/libccs2]
   - [0x24aca0, .rodata, system/ungzip]
   - [0x24b10b, pad, pad_24B10B]
   - [0x24b110, .rodata, system/cdvd]

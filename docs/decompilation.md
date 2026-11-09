@@ -2759,11 +2759,15 @@ resolves the model's encoded material and bone index words into pointers.
 and the decoder TU's layout.
 
 `system/libccs2.cpp` reconstructs all 77 native bodies. The partial unit links
-70 compiler-exact functions; 7 retain typed drafts under `NON_MATCHING`.
+71 compiler-exact functions; 6 retain typed drafts under `NON_MATCHING`.
 Its profile is `-O4,p -inline auto`, as in the matched `libccs` and `libcc3d`
 siblings. Their chunk layouts, `ccCoord::SetTransparency`, model hit helpers,
 and animation-controller interfaces restore the shared structure. Stream data,
 small BSS, local animation model storage, and fallback rodata remain assembly-owned.
+
+`Decode_Texture` owns its four-entry fallback VRAM-position table. `TextureDataOf`
+is an inferred inline getter; its name is ours. Width and height are computed
+before the mip loop, and `dataSize` is reused for transfer sizes and input words.
 
 `ccAnmOption` has the native local/global values and byte-sized enum ABI.
 Controller reset/evaluation retain the member receiver even though their DWARF

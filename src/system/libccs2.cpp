@@ -821,6 +821,11 @@ void ccSetHitData(HIT_POLYGON* hit, float (*vt)[4], int, unsigned int attlibute)
     hit->d = -1.0f * sceVu0InnerProduct(hit->nv, hit->vp1);
 }
 
+static inline u_long128* TextureDataOf(ccTexChunk* chunk, int j)
+{
+    return chunk->bltData ? chunk->bltData[j].dataAdrs : 0;
+}
+
 static inline ccChunkIndex* ChunkIndexOf(ccStream* stream, unsigned int id)
 {
     return &stream->chunkIndex[id];
@@ -1086,6 +1091,9 @@ void ccStream::Decode_Bbox()
         chunk->bbox.center[3] = 1.0f;
     }
 }
+
+INCLUDE_RODATA("asm/main/nonmatchings/system/libccs2", transAdrs$1198);
+INCLUDE_RODATA("asm/main/nonmatchings/system/libccs2", transAdrs$1294);
 
 #ifdef NON_MATCHING
 void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned short, ccVertexMinMum& vmm)
@@ -2353,19 +2361,8 @@ void ccStream::Decode_Clut()
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", Decode_Clut__8ccStreamFv);
 #endif
 
-#ifdef NON_MATCHING
 void ccStream::Decode_Texture()
 {
-    int f;
-    unsigned int* dp;
-    unsigned int size;
-    int j;
-    unsigned int alpha;
-    unsigned int dataSize;
-    unsigned short h;
-    unsigned short w;
-    unsigned int i;
-    ccChunkIndex* bltIndex;
     class S {
     public:
         ccTexChunkDesc desc;
@@ -2375,15 +2372,25 @@ void ccStream::Decode_Texture()
         unsigned short w;
         unsigned short h;
     } s[1];
+    ccChunkIndex* bltIndex;
+    unsigned int i;
+    unsigned short w;
+    unsigned short h;
+    unsigned int dataSize;
+    unsigned int alpha;
+    int j;
+    unsigned int size;
+    unsigned int* dp;
+    int f;
     static const short warnPos[4][2] = { { 0x380, 0 }, { 0x3C0, 0 }, { 0x3C0, 0x200 }, { 0x3C0, 0x300 } };
     ccChunkIndex* index;
     ccChunkIndex* clutIndex;
     ccTexChunk* chunk;
     bltIndex = 0;
-    index = &chunkIndex[readBuff->ReadU32()];
-    clutIndex = &chunkIndex[readBuff->ReadU32()];
+    index = ChunkIndexOf(this, readBuff->ReadU32());
+    clutIndex = ChunkIndexOf(this, readBuff->ReadU32());
     if (version >= 0x92) {
-        bltIndex = &chunkIndex[readBuff->ReadU32()];
+        bltIndex = ChunkIndexOf(this, readBuff->ReadU32());
     }
     s->desc.flag = readBuff->ReadU8();
     s->desc.psm = readBuff->ReadU8();
@@ -2394,15 +2401,16 @@ void ccStream::Decode_Texture()
         s->desc.th = readBuff->ReadU8();
         readBuff->ReadPadding(4);
     }
+    w = 1 << s->desc.tw;
+    h = 1 << s->desc.th;
     s->dataSize = 0;
     for (i = 0; i <= s->desc.mipmap; i++) {
         s->desc.pos[i].x = 0;
         s->desc.pos[i].y = 0;
-        w = 1 << s->desc.tw;
-        h = 1 << s->desc.th;
-        s->dataSize += ccGetTexTransSize(s->desc.psm, w, h) * 4;
+        dataSize = ccGetTexTransSize(s->desc.psm, w, h) * 4;
+        s->dataSize += dataSize;
     }
-    if (index->chunk && index->chunk != (ccChunkBasis*)4) {
+    if (index->chunk && index->chunk != reinterpret_cast<ccChunkBasis*>(4)) {
         for (i = 0; i < s->dataSize; i++) {
             readBuff->ReadU32();
         }
@@ -2415,15 +2423,17 @@ void ccStream::Decode_Texture()
     index->ccstag = 0x300;
     alpha = 0;
     for (j = 0; j <= s->desc.mipmap; j++) {
-        dp = chunk->bltData ? (unsigned int*)chunk->bltData[j].dataAdrs : 0;
+        dp = reinterpret_cast<unsigned int*>(TextureDataOf(chunk, j));
         s->desc.pos[j].x = readBuff->ReadU16();
         s->desc.pos[j].y = readBuff->ReadU16();
         size = readBuff->ReadU32();
-        while (size) {
-            dataSize = readBuff->ReadU32();
-            *dp++ = dataSize;
-            size--;
-            alpha |= dataSize >> 24;
+        if (size) {
+            do {
+                dataSize = readBuff->ReadU32();
+                *dp++ = dataSize;
+                size--;
+                alpha |= dataSize >> 24;
+            } while (size);
         }
     }
     if (!clutIndex) {
@@ -2433,7 +2443,10 @@ void ccStream::Decode_Texture()
     }
     for (i = 0; i <= s->desc.mipmap; i++) {
         f = 0;
-        if (!(s->desc.pos[i].x | s->desc.pos[i].y) || s->desc.pos[i].x < 0x300) {
+        if (!(s->desc.pos[i].x | s->desc.pos[i].y)) {
+            f = 1;
+        }
+        else if (s->desc.pos[i].x < 0x300) {
             f = 1;
         }
         if (f) {
@@ -2444,8 +2457,9 @@ void ccStream::Decode_Texture()
         }
     }
     chunk->SetBuffAdrs(s->desc.pos);
+    j = 0;
     if (!(s->desc.flag & 1)) {
-        for (j = 0; j <= chunk->mipmap; j++) {
+        for (; j <= chunk->mipmap; j++) {
             chunk->bltData[j].LoadData();
         }
         chunk->DelBltData();
@@ -2455,9 +2469,6 @@ void ccStream::Decode_Texture()
         chunk->AddBltGrp(bltIndex);
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", Decode_Texture__8ccStreamFv);
-#endif
 
 void ccStream::Decode_Pcm()
 {
