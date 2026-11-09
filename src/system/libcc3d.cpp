@@ -137,6 +137,7 @@ class ccShadowModel : public ccModel {
 public:
     /* 0x40 */ ccCoord* coord;
 
+    void Draw(ccDrawModelParam* param);
     ccShadowModel(ccModelChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum)
         : ccModel(chunk, boneObjTbl, boneObjNum)
     {
@@ -2468,7 +2469,41 @@ int _ccCheckBoundingBoxEx(float vec[][4], ccView* view, float localScreen[][4], 
 }
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Draw__7ccModelFP16ccDrawModelParam);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Modify__10ccModifierFP16ccDrawModelParam);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Draw__5ccObjFf);
+// Draws the model while it is shown and visible enough, plus its shadow when enabled.
+void ccObj::Draw(float tp)
+{
+    unsigned int f;
+    ccDrawModelParam* param;
+
+    UpdateLWMatrix();
+    tp *= (flag & 1) ? _GetTransparency() : worldtp;
+    f = 0;
+    if (model && dispSW == 3 && tp > 1.0f / 128.0f) {
+        f |= 1;
+    }
+    if (shadow && shadowSW) {
+        f |= 2;
+    }
+    if (f) {
+        param = (ccDrawModelParam*)ccSys->spadAdrs;
+        ccSys->spadAdrs += sizeof(ccDrawModelParam);
+        param->modifier = modifier;
+        param->local_world = (float(*)[4][4])lwMatrix;
+        param->layer = ccLayer::active;
+        param->view = param->layer->view;
+        param->env = ccDrawEnv::active;
+        param->transparency = tp;
+        param->tex1 = *(unsigned long*)&param->env->tex1;
+        param->prim = ((unsigned long)fogSW << 5) | 0xC | ((unsigned long)aa1SW << 7);
+        if (f & 1) {
+            model->Draw(param);
+        }
+        if (f & 2) {
+            shadow->Draw(param);
+        }
+        ccSys->spadAdrs = (unsigned int)param;
+    }
+}
 inline int ccModel::CheckBoundingBox(float lw[4][4])
 {
     sceVu0FMATRIX m;
