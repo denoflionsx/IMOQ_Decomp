@@ -2715,8 +2715,10 @@ native enemy, boss, and party parameter layouts rather than offset aliases.
 Falling effects index `FallSystemLevelTbl` and `fsDelay` by `level - 1`. The
 extracted instructions name the preceding symbols plus six bytes; the C++
 indices preserve those addresses while retaining relocatable table references.
-The tables and effect-system local initializers remain assembly-owned until
-their guarded routines match. Explicit byte types and function ownership retain
+The tables remain assembly-owned. The unit's data is split around
+`ConvergenceSystem`'s three local-array initializers, which the C++ object now
+owns; the tornado and upheaval initializers stay assembly-owned until those
+routines match. Explicit byte types and function ownership retain
 the thread/request strings and their native rodata padding.
 
 The upheaval routine's final lifetime checks are a sequence of level tests.
