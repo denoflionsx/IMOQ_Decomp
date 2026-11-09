@@ -200,7 +200,6 @@ void ccThDtMenuDeleteInstant(void* p)
         ((ccDtMenu*)p)->StillOff();
     }
 }
-#ifdef NON_MATCHING
 ccDtMenu::ccDtMenu()
 {
     int i;
@@ -219,7 +218,15 @@ ccDtMenu::ccDtMenu()
     dispFlag = 1;
     menuLayer = new ccLayer(0xF2, 0);
     ccLayer::active = menuLayer;
-    menuLayer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
+    {
+        ccLayer* layer = menuLayer;
+        float origin = 0.0f;
+        float width = 512.0f;
+        float centerX = 256.0f;
+        float scaleX = 1.0f;
+
+        layer->SetFrame(origin, origin, width, 384.0f, centerX, 192.0f, scaleX, 0.85714287f);
+    }
     ccInitMenuWindow(menuLayer);
     menuWindow = new ccMenuWindow;
     menuWindow->SetPrim(0xC0, 0);
@@ -249,9 +256,6 @@ ccDtMenu::ccDtMenu()
     ccMsg->layer = menuLayer;
     InitMenuList();
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", __ct__8ccDtMenuFv);
-#endif
 ccDtMenu::~ccDtMenu()
 {
     int i;
@@ -1233,8 +1237,6 @@ void ccDtMenu::VibrationMenu()
         break;
     }
 }
-#ifdef NON_MATCHING
-// The cursor call loads its x before computing the row y.
 void ccDtMenu::VibrationMenuDisp()
 {
     ccMenuList* ml = &menuListDt[menu];
@@ -1255,7 +1257,9 @@ void ccDtMenu::VibrationMenuDisp()
         }
         else {
             if (ml->select == i) {
-                menuWindow->DispSelectCursol(200.0f, i * 20 + 264, w, ml->select, alpha, 3);
+                float x = 200.0f;
+
+                menuWindow->DispSelectCursol(x, i * 20 + 264, w, ml->select, alpha, 3);
             }
             // The highlighted choice is the current setting.
             if (i == 0) {
@@ -1280,9 +1284,6 @@ void ccDtMenu::VibrationMenuDisp()
         menuKanji->MakePacket(i, 1);
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", VibrationMenuDisp__8ccDtMenuFv);
-#endif
 // Adjusts the display offset; the cursor stores it biased by (48, 16).
 void ccDtMenu::ScreenMenu()
 {
