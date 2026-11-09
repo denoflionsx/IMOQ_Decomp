@@ -2720,11 +2720,11 @@ retail. The magic-square camera's frame-50 vector clear targets `ZoomVec`.
 The animation-name and pattern tables retain their native order, alignment,
 and static versus external scope. Their C++ definitions own the animation
 strings, while the guarded master constructor retains its remaining string fallbacks.
-The burst routine's local integer initializer remains in extracted data until
-that routine matches. Character bytes are marked as byte symbols to avoid
+The burst routine's local integer initializer is source-owned in `.data`.
+Character bytes are marked as byte symbols to avoid
 accidental pointer relocation.
 
-The linked partial unit contains 48 compiler-exact functions; the other 6
+The linked partial unit contains 49 compiler-exact functions; the other 5
 retain typed C++ drafts under `NON_MATCHING`. Compiler-only and placeholder
 comparisons verify the linked C++ bodies. Retail debug information retains
 `EnemyAttack`'s unused byte flag.

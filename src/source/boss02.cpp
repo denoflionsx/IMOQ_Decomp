@@ -2571,21 +2571,19 @@ void ccBoss02Slave::Think()
     }
 }
 
-#ifdef NON_MATCHING
 void ccBoss02Slave::EnemyBurst()
 {
-    int ringID;
-    int IDlist[3] = { 191, 193, 191 };
-    ccEffSamonRing* Sub2;
-    ccEffSamonRing* Sub1;
-    ccParticleGenerator* gp;
-    int ID;
-    sceVu0FVECTOR Vcam;
-    sceVu0FVECTOR Spoint;
-    sceVu0FVECTOR Tsca;
-    sceVu0FVECTOR Trot;
-    sceVu0FVECTOR Tpos;
     sceVu0FVECTOR offset;
+    sceVu0FVECTOR Tpos;
+    sceVu0FVECTOR Trot;
+    sceVu0FVECTOR Tsca;
+    sceVu0FVECTOR Spoint;
+    sceVu0FVECTOR Vcam;
+    int ID;
+    ccParticleGenerator* gp;
+    ccEffSamonRing* Sub1;
+    ccEffSamonRing* Sub2;
+
     gp = new ccParticleGenerator(&BurstGenerator[3], &BurstForceField[4], &BurstForceField[3], 0, 0);
     sceVu0CopyVector(gp->pos, TargetPOS);
     startParticleGenerator(gp);
@@ -2613,14 +2611,17 @@ void ccBoss02Slave::EnemyBurst()
     }
     sceVu0CopyVector(Tpos, Pos);
     sceVu0CopyVector(Tsca, scale);
-    Tsca[3] = Tsca[2] = Tsca[1] = Tsca[0] = 1.5f;
-    Spoint[3] = Spoint[2] = Spoint[1] = Spoint[0] = 0.5f;
+    Tsca[0] = Tsca[1] = Tsca[2] = Tsca[3] = 1.5f;
+    Spoint[0] = Spoint[1] = Spoint[2] = Spoint[3] = 0.5f;
+    int IDlist[3] = { 191, 193, 191 };
+    int ringID;
+
     ringID = IDlist[samonID];
     ID = ccBossEffSamonRingCreate(Tpos, Trot, Tsca, ringID);
-    Sub1 = (ccEffSamonRing*)ccGetBossEffAdrs(ID);
-    Sub1->BurstTransparency(0.04f);
-    Sub1->BurstScale(Spoint);
-    Sub1->EnyFlg = 1;
+    Sub2 = (ccEffSamonRing*)ccGetBossEffAdrs(ID);
+    Sub2->BurstTransparency(0.04f);
+    Sub2->BurstScale(Spoint);
+    Sub2->EnyFlg = 1;
     Trot[0] = -Trot[0];
     Trot[2] += 1.5707964f;
     if (!(Trot[2] <= 3.1415927f)) {
@@ -2630,16 +2631,13 @@ void ccBoss02Slave::EnemyBurst()
         Trot[2] += 6.2831855f;
     }
     ID = ccBossEffSamonRingCreate(Tpos, Trot, Tsca, ringID);
-    Sub2 = (ccEffSamonRing*)ccGetBossEffAdrs(ID);
-    Sub2->BurstTransparency(0.04f);
-    Sub2->BurstScale(Spoint);
-    Sub2->EnyFlg = 1;
+    Sub1 = (ccEffSamonRing*)ccGetBossEffAdrs(ID);
+    Sub1->BurstTransparency(0.04f);
+    Sub1->BurstScale(Spoint);
+    Sub1->EnyFlg = 1;
     ccSeOn3DNote(56, pos, 72);
     ccSeOn3DNote(66, pos, 45);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", EnemyBurst__13ccBoss02SlaveFv);
-#endif
 
 void ccBoss02Slave::GetPosRot(float (*Getpos)[4], float (*Getrot)[4])
 {
