@@ -10,6 +10,7 @@
 #include "source/sndlib.h"
 #include "system/fade.h"
 #include "system/font.h"
+#include "system/sprite.h"
 #include "system/syslayer.h"
 #include "system/system.h"
 #include "system/thread.h"
@@ -252,7 +253,56 @@ void ccThControllerMenu(ccTscb* tscb)
 }
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", ControllerMenuDisp__8ccDtMenuFv);
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", VibrationMenu__8ccDtMenuFv);
+#ifdef NON_MATCHING
+// The cursor call loads its x before computing the row y.
+void ccDtMenu::VibrationMenuDisp()
+{
+    ccMenuList* ml = &menuListDt[menu];
+    int w = ml->x;
+    int i;
+
+    menuWindow->SetPos(200.0f, 248.0f);
+    menuWindow->DispSquare(ml->x, ml->y, 0);
+    menuKanji->SetClm(16, 0, 0, 1);
+    for (i = 0; i < ml->y; i++) {
+        if (GameStatus(game) == 1) {
+            if (ml->select == i) {
+                menuKanji->SetColor(20);
+            }
+            else {
+                menuKanji->SetColor(7);
+            }
+        }
+        else {
+            if (ml->select == i) {
+                menuWindow->DispSelectCursol(200.0f, i * 20 + 264, w, ml->select, alpha, 3);
+            }
+            // The highlighted choice is the current setting.
+            if (i == 0) {
+                if (saveData->vibration) {
+                    menuKanji->SetColor(6);
+                }
+                else {
+                    menuKanji->SetColor(7);
+                }
+            }
+            else {
+                if (!saveData->vibration) {
+                    menuKanji->SetColor(6);
+                }
+                else {
+                    menuKanji->SetColor(7);
+                }
+            }
+        }
+        menuKanji->SetAlpha(alpha);
+        menuKanji->SetPos(214.0f, i * 20 + 264);
+        menuKanji->MakePacket(i, 1);
+    }
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", VibrationMenuDisp__8ccDtMenuFv);
+#endif
 // Adjusts the display offset; the cursor stores it biased by (48, 16).
 void ccDtMenu::ScreenMenu()
 {
@@ -340,6 +390,104 @@ INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit2394);
 INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit2395);
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", SaveMenuDisp__8ccDtMenuFv);
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", VoiceMenu__8ccDtMenuFv);
+#ifdef NON_MATCHING
+// The cursor call loads its x before computing the row y.
+void ccDtMenu::VoiceMenuDisp()
+{
+    ccMenuList* ml = &menuListDt[menu];
+    int w = ml->x;
+    int i;
+
+    menuWindow->SetPos(200.0f, 248.0f);
+    menuWindow->DispSquare(ml->x, ml->y, 0);
+    menuKanji->SetClm(16, 0, 0, 1);
+    for (i = 0; i < ml->y; i++) {
+        if (GameStatus(game) == 1) {
+            if (ml->select == i) {
+                menuKanji->SetColor(20);
+            }
+            else {
+                menuKanji->SetColor(7);
+            }
+        }
+        else {
+            if (ml->select == i) {
+                menuWindow->DispSelectCursol(200.0f, i * 20 + 264, w, ml->select, alpha, 3);
+            }
+            // The highlighted choice is the current setting.
+            if (i == 0) {
+                if (saveData->voice == 1) {
+                    menuKanji->SetColor(6);
+                }
+                else {
+                    menuKanji->SetColor(7);
+                }
+            }
+            else {
+                if (!saveData->voice) {
+                    menuKanji->SetColor(6);
+                }
+                else {
+                    menuKanji->SetColor(7);
+                }
+            }
+        }
+        menuKanji->SetAlpha(alpha);
+        menuKanji->SetPos(214.0f, i * 20 + 264);
+        menuKanji->MakePacket(i, 1);
+    }
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", VoiceMenuDisp__8ccDtMenuFv);
+#endif
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", StrwinMenu__8ccDtMenuFv);
+#ifdef NON_MATCHING
+// The cursor call loads its x before computing the row y.
+void ccDtMenu::StrwinMenuDisp()
+{
+    ccMenuList* ml = &menuListDt[menu];
+    int w = ml->x;
+    int i;
+
+    menuWindow->SetPos(200.0f, 248.0f);
+    menuWindow->DispSquare(ml->x, ml->y, 0);
+    menuKanji->SetClm(16, 0, 0, 1);
+    for (i = 0; i < ml->y; i++) {
+        if (GameStatus(game) == 1) {
+            if (ml->select == i) {
+                menuKanji->SetColor(20);
+            }
+            else {
+                menuKanji->SetColor(7);
+            }
+        }
+        else {
+            if (ml->select == i) {
+                menuWindow->DispSelectCursol(200.0f, i * 20 + 264, w, ml->select, alpha, 3);
+            }
+            // The highlighted choice is the current setting.
+            if (i == 0) {
+                if (saveData->strWinMode) {
+                    menuKanji->SetColor(6);
+                }
+                else {
+                    menuKanji->SetColor(7);
+                }
+            }
+            else {
+                if (!saveData->strWinMode) {
+                    menuKanji->SetColor(6);
+                }
+                else {
+                    menuKanji->SetColor(7);
+                }
+            }
+        }
+        menuKanji->SetAlpha(alpha);
+        menuKanji->SetPos(214.0f, i * 20 + 264);
+        menuKanji->MakePacket(i, 1);
+    }
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", StrwinMenuDisp__8ccDtMenuFv);
+#endif
