@@ -56,6 +56,9 @@ class ccSubstSearchTbl;
 
 void ccEntryCmnd(ccChar* cmnd); // source/gamectrl.cpp
 int ccCheckParticleGenerator(ccParticleGenerator* gp);
+int ccBossEffAutoSamonRingCreate(float* pos, float* rot, float* prm, int n);
+extern ccParticleGeneratorParam g_leafDeadGen;
+extern ccParticleForceFieldParam g_leafDeadFF;
 
 inline void CopyPosOf(float* d, ccChar* c)
 {
@@ -506,7 +509,26 @@ void ccBoss03::Action()
 }
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit1367_6AAFB8);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Think__8ccBoss03Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Slave__8ccBoss03Fv);
+void ccBoss03::Slave()
+{
+    int i;
+    ccBoss03Leaf* leaf;
+    int j;
+
+    for (i = 0; i < 4; i++) {
+        if (slaveNum[i]) {
+            leaf = (ccBoss03Leaf*)slaveCtrl[i];
+
+            for (j = 0; j < slaveNum[i]; j++) {
+                if (!leaf->CheckExit()) {
+                    leaf->OnDraw();
+                }
+                leaf->Main();
+                leaf++;
+            }
+        }
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", ExecPatternIndex__8ccBoss03FPii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", ChangeAction__8ccBoss03Fssi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", SetupLeafObjPtr__8ccBoss03Fv);
@@ -543,7 +565,22 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkDash__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkEscape__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkWave__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkLeafDrop__8ccBoss03Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkLeafCountDown__8ccBoss03Fv);
+void ccBoss03::OnThinkLeafCountDown()
+{
+    if (m_actCnt++ >= 0) {
+        int i;
+        ccBoss03Leaf* leaf = (ccBoss03Leaf*)slaveCtrl[0];
+
+        for (i = 0; i < 12; i++) {
+            if (leaf->m_bDrop && !leaf->CheckExit()) {
+                leaf->Order(25);
+            }
+            leaf++;
+        }
+        ChangeAction(0, 3, 4);
+        m_actCnt = 0;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkLeafGrow__8ccBoss03Fv);
 void ccBoss03::OnThinkDmg0()
 {
@@ -611,7 +648,29 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Main__12ccBoss03LeafFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", PreDrawAnm__12ccBoss03LeafFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Affect__12ccBoss03LeafFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Think__12ccBoss03LeafFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", DeadEffect__12ccBoss03LeafFv);
+void ccBoss03Leaf::DeadEffect()
+{
+    ccParticleGenerator* gp;
+    ccParticleGeneratorParam* gen;
+    ccParticleForceFieldParam* ff;
+    sceVu0FVECTOR param;
+    sceVu0FVECTOR v;
+
+    ccSeOn3DNote(0x68, pos, 0x24);
+    gen = &g_leafDeadGen;
+    ff = &g_leafDeadFF;
+    gp = new ccParticleGenerator(gen, ff, 0, 0, 0);
+    sceVu0CopyVector(gp->pos, pos);
+    gp->pTexMod = 0x6C;
+    startParticleGenerator(gp);
+    ZERO_VECTOR(param);
+    param[0] = 0.5f;
+    param[1] = 1.0f;
+    param[3] = 40.0f;
+    sceVu0CopyVector(v, pos);
+    v[2] += 50.0f;
+    ccBossEffAutoSamonRingCreate(v, dirc, param, 0xC3);
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkDie__12ccBoss03LeafFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Init__12ccBoss03LeafFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkDrop__12ccBoss03LeafFv);
