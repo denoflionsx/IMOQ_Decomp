@@ -46,6 +46,10 @@ public:
     /* 0x0C */ unsigned int time;
     /* 0x10 */ ccCoord* coord;
     /* 0x14 */ unsigned short ccstag;
+
+#ifdef LIBCCS_IMPL
+    void DelAll();
+#endif
 }; /* size 0x18 */
 typedef char check_size_ccAnmNote[sizeof(ccAnmNote) == 0x18 ? 1 : -1];
 

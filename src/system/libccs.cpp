@@ -1,13 +1,18 @@
 #define LIBCCS_IMPL
 #define CCSHADOWCHUNK_CTOR
 
+#include "cchalt.h"
 #include "include_asm.h"
 #include "libvu0.h"
+#include "string.h"
 #include "system/anmctrl.h"
 #include "system/libcc3d.h"
 #include "system/libccs.h"
+#include "system/libccs2.h"
 #include "system/ringbuff.h"
 #include "system/shadow.h"
+#include "system/syspcm.h"
+#include "system/thread.h"
 #include "system/syshelper.h"
 #include "system/sysmem.h"
 
@@ -51,6 +56,8 @@ public:
     /* 0x60 */ ccMmatChunk mmat[1];
 };
 
+extern ccStream* ccscRoot;
+
 class ccHitChunk : public ccChunkBasis {
 public:
     /* 0x08 */ ccHitChunk* next;
@@ -80,9 +87,41 @@ ccStream::ccStream(ccStreamReader* reader)
     Init(reader);
     dataTop = 0;
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", GetCCSAdrs__8ccStreamFPCc);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", GetCCSAdrsNE__8ccStreamFPCc);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", GetCCSAdrs__8ccStreamFP8ccStream);
+ccStream* ccStream::GetCCSAdrs(const char* name)
+{
+    ccStream* ccs;
+
+    for (ccs = ccscRoot; ccs; ccs = ccs->next) {
+        if (!strcmp(ccs->ccsName, name)) {
+            return ccs;
+        }
+    }
+    ccHalt();
+    return 0;
+}
+// Like GetCCSAdrs, but a missing stream is not fatal.
+ccStream* ccStream::GetCCSAdrsNE(const char* name)
+{
+    ccStream* ccs;
+
+    for (ccs = ccscRoot; ccs; ccs = ccs->next) {
+        if (!strcmp(ccs->ccsName, name)) {
+            return ccs;
+        }
+    }
+    return 0;
+}
+ccStream* ccStream::GetCCSAdrs(ccStream* check)
+{
+    ccStream* ccs;
+
+    for (ccs = ccscRoot; ccs; ccs = ccs->next) {
+        if (check == ccs) {
+            return ccs;
+        }
+    }
+    return 0;
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", __dt__8ccStreamFv);
 void ccStream::DelBboxChunk(ccBboxChunk* chunk)
 {
@@ -154,7 +193,16 @@ INCLUDE_ASM("asm/main/nonmatchings/system/libccs", CompleteIndexChunkAdrs__8ccSt
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", CompleteChunkAdrs__8ccStreamFv);
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", CompleteChunk__8ccStreamFv);
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", CompleteDecodeSetup__8ccStreamFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", DelAll__9ccAnmNoteFv);
+void ccAnmNote::DelAll()
+{
+    ccAnmNote* nxt;
+    ccAnmNote* now;
+
+    for (now = this; now; now = nxt) {
+        nxt = now->next;
+        delete now;
+    }
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", DeleteAnmIndex__8ccStreamFv);
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", DelSceneObject__8ccStreamFv);
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", __dt__21ccStreamDrawLayerListFv);
@@ -168,9 +216,42 @@ ccShadowChunk::ccShadowChunk()
     length = 1000.0f;
 }
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", InitScene__8ccStreamFP7ccLayerP9ccDrawEnv);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ccStream_PlaySceneThread__FP6ccTscb);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", PlayScene__8ccStreamFUiPvUi);
+static void ccStream_PlaySceneThread(ccTscb* tscb)
+{
+    ccStream* ccsc;
+    void* func;
+    unsigned int flag;
+
+    ccsc = (ccStream*)tscb->param[1];
+    func = (void*)tscb->param[2];
+    flag = tscb->param[3];
+    tscb->name = ccsc->ccsName;
+    ccsc->PlaySceneMain(tscb, func, flag);
+    ccDeleteThread(tscb);
+    for (;;) {
+        tscb->Breath(1);
+    }
+}
+ccTscb* ccStream::PlayScene(unsigned int pri, void* func, unsigned int flag)
+{
+    sceneTscb = ccStartThread((void (*)(void*))ccStream_PlaySceneThread, pri, 0x800);
+    sceneTscb->param[0] = 0;
+    sceneTscb->param[1] = (int)this;
+    sceneTscb->param[2] = (int)func;
+    sceneTscb->param[3] = flag;
+    return sceneTscb;
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", PlaySceneMain__8ccStreamFP6ccTscbPvUi);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", EndScene__8ccStreamFv);
+void ccStream::EndScene()
+{
+    if (state & 0x80) {
+        ccPcmSound::active->EndPlay();
+    }
+    if (sceneTscb) {
+        ctrl |= 0x10;
+        sceneTscb = 0;
+    }
+    state &= ~8;
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ResetScene__8ccStreamFv);
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", PrtDebugStatus__8ccStreamFii);

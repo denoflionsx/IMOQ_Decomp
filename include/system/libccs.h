@@ -116,7 +116,7 @@ public:
     void DecodeSetup();
     void EndScene();
     void InitScene(ccLayer* layer, ccDrawEnv* env);
-    void PlayScene(unsigned int pri, void* p, unsigned int flag);
+    ccTscb* PlayScene(unsigned int pri, void* func, unsigned int flag);
     static ccStream* GetCCSAdrs(const char* name);
     ccChunkBasis* GetChunkAdrsF(const char* name, int f);
     void* GetSubstAdrsF(const char* name, int f);
@@ -135,6 +135,7 @@ public:
     void DelCamChunk(ccCamChunk* chunk);
     void DelLightChunk(void* chunk);
     void GetChunkAdrs(const char* name, ccChunkSearchResult* result);
+    void PlaySceneMain(ccTscb* tscb, void* func, unsigned int flag);
 #endif
 }; /* size 0x190 */
 typedef char check_size_ccStream[sizeof(ccStream) == 0x190 ? 1 : -1];
