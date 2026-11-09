@@ -2583,3 +2583,38 @@ fallbacks preserve their positions between the event-request jump table and
 skill-voice literals, and between the WAV literals and voice-group jump table.
 Their symbol types are bytes, preventing ASCII words from becoming pointer
 relocations during fallback transplantation.
+
+### Boss02 master, slaves, and effect callbacks
+
+`boss02` restores the master and slave class layouts at sizes `0x295C0` and
+`0x29410`. The master owns a three-element slave array. Its thread lifecycle
+follows the reconstructed boss siblings; slave cleanup additionally owns the
+mirror and optional effect animation/clump. Fixed-array assignment in
+`GetPosRot` reproduces the native float loads and stores, unlike `memcpy` or
+interleaved element assignments.
+
+`ccBoss02::MagicDamage(float*, int)` is a static member callback. It receives
+no implicit object argument and uses the static `THIS` pointer. The two
+explicit arguments agree with the missile factory callback ABI, although the
+DWARF function description omits the unused vector parameter.
+
+The normal and epitaph pattern arrays drive separate action modes. Range
+checks retain double `fabs`, while burst-ring rotations retain double additions
+of float-derived pi constants. The main movement routine follows `ccBoss::Move`
+but restores `Hipos` after collision handling rather than clearing the collision
+offset's vertical component.
+
+The skill camera sequence initializes only the height of its temporary view
+vector before adding the boss position; the other components are left as in
+retail. The magic-square camera's frame-50 vector clear targets `ZoomVec`.
+The animation-name and pattern tables retain their native order, alignment,
+and static versus external scope. Their C++ definitions own the animation
+strings, while the guarded constructors retain their remaining string fallbacks.
+The burst routine's local integer initializer remains in extracted data until
+that routine matches. Character bytes are marked as byte symbols to avoid
+accidental pointer relocation.
+
+The linked partial unit contains 20 compiler-exact functions; the other 34
+retain typed C++ drafts under `NON_MATCHING`. `Pattern06` matches in the full
+draft but differs in the partial compilation, so it retains its retail fallback.
+Both compiler-only and placeholder comparisons verify the linked C++ bodies.
