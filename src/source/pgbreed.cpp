@@ -2370,13 +2370,9 @@ void ccPGuso::effect()
         ccSeOn3D(0x35, pos);
     }
 }
+#ifdef NON_MATCHING
 void ccPGuso::moveCam()
 {
-    // FAKEMATCH: dead statements shift float-node arena garbage for the argument order.
-    (void)0;
-    {
-        int dummy;
-    }
     switch (grow.level) {
     case 0:
         ccSetDist(&camView[0], pos[0], 0.1f);
@@ -2396,6 +2392,9 @@ void ccPGuso::moveCam()
     }
     cameraSetView(camView, camID);
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", moveCam__7ccPGusoFv);
+#endif
 // Returns which pig (0-2) the town's raised adult came from, or a negative value.
 int ccPgAdultCheck(int townNum, int pgType)
 {
