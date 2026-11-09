@@ -2070,3 +2070,27 @@ and the private 256-byte lookup table. The negation helper remains inline;
 no additional runtime function is emitted or exported. Existing unsigned
 quotient and remainder units retain their original header configuration.
 The entire signed remainder unit links from C.
+
+
+`sdk/_send_to_iop.c` reconstructs all thirty libpad routines from typed
+m2c and the [SDK reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libpad/libpad.c).
+The retail command record is 32 bytes, with eight command buffers rather
+than the reference's 64-byte slots. The 128-byte input frame includes the
+actuator, combination, mode, and button-mask fields; frame selection first
+invalidates both DMA frames and compares their signed sequence numbers.
+
+The send helper skips polling a zero DMA ID, retains the previous ID on
+submission failure, and returns success to `scePadSetActDirect`. Its local
+DMA array contains sixteen records although only one is submitted. Mode,
+alignment, button, and reference-voltage RPCs reload their reply word after
+`scePadSetReqState`; m2c incorrectly collapses those reloads, so the native
+assembly remains authoritative. `scePadSetWarningLevel` returns the RPC
+result rather than void, matching the SDK interface and retail code.
+
+EE GCC 2.9 reproduces twenty-five routines exactly. Four others differ
+only at private string references or the false `D_FFFF` countdown symbol.
+Port-open still differs in pointer calculation and store scheduling. The
+whole unit remains an unlinked draft with no source credit. The orphan
+`tPadDma Structure Invalid` diagnostic remains in assembly; no artificial
+branch or unused object was added to emit it. The following `PsIIlibmc`
+stamp belongs to the memory-card library, not libpad's writable state.

@@ -19,7 +19,7 @@ int scePadSetActAlign(int port, int slot, const unsigned char* data);
 int scePadSetActDirect(int port, int slot, const unsigned char* data);
 int scePadInfoPressMode(int port, int slot);
 int scePadEnterPressMode(int port, int slot);
-void scePadSetWarningLevel(int level);
+int scePadSetWarningLevel(int level);
 
 #ifdef __cplusplus
 }
