@@ -32,16 +32,13 @@ void ccAnmCtrlColor_Init(char*& work, void* ctrl, unsigned int flag)
     }
     }
 }
-#ifdef NON_MATCHING
 void ccAnmCtrlColor_Set(float* val, char*& work, unsigned int time, unsigned int flag)
 {
     switch (flag) {
     case 0:
         break;
     case 1: {
-        ccAnmCtrlColorFixWork* w = (ccAnmCtrlColorFixWork*)work;
-
-        ccSetColor(val, w->val, 1.0f);
+        ccSetColor(val, ((ccAnmCtrlColorFixWork*)work)->val, 1.0f);
         work += sizeof(ccAnmCtrlColorFixWork);
         break;
     }
@@ -64,9 +61,6 @@ void ccAnmCtrlColor_Set(float* val, char*& work, unsigned int time, unsigned int
     }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ccAnmCtrlColor_Set__FPfRPcUiUi);
-#endif
 // Color keys hold absolute values; the rest keys repeat the neighboring color.
 void* ccAnmCtrlColor_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, unsigned int flag, unsigned int frameMax)
 {
