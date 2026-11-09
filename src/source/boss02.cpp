@@ -1354,7 +1354,6 @@ void ccBoss02::Pattern07()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", Pattern07__8ccBoss02Fv);
 #endif
 
-#ifdef NON_MATCHING
 void ccBoss02::Pattern08()
 {
     int SwitchFlg;
@@ -1363,7 +1362,7 @@ void ccBoss02::Pattern08()
         ActionFlg = 1;
     }
     SpdUp(150.0f, 150.0f);
-    if (cou >= 31) {
+    if (cou > 30) {
         ResetData();
         return;
     }
@@ -1399,9 +1398,6 @@ void ccBoss02::Pattern08()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", Pattern08__8ccBoss02Fv);
-#endif
 
 #ifdef NON_MATCHING
 void ccBoss02::Pattern10()
@@ -1682,13 +1678,12 @@ void ccBoss02::Checkstate()
     ResetData();
 }
 
-#ifdef NON_MATCHING
 unsigned char ccBoss02::CheckRange(float* pos)
 {
-    float MaxY;
-    float MaxX;
-    float PY;
     float PX;
+    float PY;
+    float MaxX;
+    float MaxY;
     unsigned char PosFlg = 0;
     PX = fabs((double)pos[0]);
     PY = fabs((double)pos[1]);
@@ -1699,9 +1694,6 @@ unsigned char ccBoss02::CheckRange(float* pos)
     }
     return PosFlg;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", CheckRange__8ccBoss02FPf);
-#endif
 
 #ifdef NON_MATCHING
 ccChar* ccBoss02::RndTarget()
@@ -1860,14 +1852,13 @@ void ccBoss02::DmgCheckCount()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", DmgCheckCount__8ccBoss02Fv);
 #endif
 
-#ifdef NON_MATCHING
 void ccBoss02::MagicSquare()
 {
-    int n;
-    float Z;
-    sceVu0FVECTOR ansVec;
-    sceVu0FVECTOR tempView;
     sceVu0FVECTOR tempPos;
+    sceVu0FVECTOR tempView;
+    sceVu0FVECTOR ansVec;
+    float Z;
+    int n;
     switch (cou) {
     case 0:
         LockPlayer(0);
@@ -1965,9 +1956,6 @@ void ccBoss02::MagicSquare()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", MagicSquare__8ccBoss02Fv);
-#endif
 
 #ifdef NON_MATCHING
 int ccBoss02::MagicDamage(float*, int mode)
@@ -2295,12 +2283,11 @@ void ccBoss02::BlazeAttack()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", BlazeAttack__8ccBoss02Fv);
 #endif
 
-#ifdef NON_MATCHING
 void ccBoss02::Slave()
 {
-    int sn;
-    ccBoss02Slave* slv;
     int i;
+    ccBoss02Slave* slv;
+    int sn;
     for (i = 0; i < 4; i++) {
         if (slaveNum[i]) {
             slv = (ccBoss02Slave*)slaveCtrl[i];
@@ -2311,9 +2298,6 @@ void ccBoss02::Slave()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", Slave__8ccBoss02Fv);
-#endif
 
 #ifdef NON_MATCHING
 int ccBoss02::EntrySlave(int sn, int on)
@@ -2434,14 +2418,13 @@ ccBoss02Slave::~ccBoss02Slave()
     }
 }
 
-#ifdef NON_MATCHING
 void ccBoss02Slave::SetStartPosition()
 {
-    float Yrot;
-    float ObjRot;
-    sceVu0FVECTOR CamRot;
-    sceVu0FVECTOR spd;
     sceVu0FMATRIX Mat;
+    sceVu0FVECTOR spd;
+    sceVu0FVECTOR CamRot;
+    float ObjRot;
+    float Yrot;
     cameraGetRot(CamRot, camID);
     Yrot = 3.1415927f + CamRot[2];
     if (!(Yrot <= 3.1415927f)) {
@@ -2506,9 +2489,6 @@ void ccBoss02Slave::SetStartPosition()
         return;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", SetStartPosition__13ccBoss02SlaveFv);
-#endif
 
 #ifdef NON_MATCHING
 void ccBoss02Slave::Think()
