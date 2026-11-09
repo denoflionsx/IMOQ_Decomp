@@ -1325,7 +1325,6 @@ void ccDtMenu::ScreenMenu()
         break;
     }
 }
-#ifdef NON_MATCHING
 // Shows the offset and draws a blinking frame of edge markers.
 // Retail loads some marker positions before the preceding scale stores.
 void ccDtMenu::ScreenMenuDisp()
@@ -1333,6 +1332,8 @@ void ccDtMenu::ScreenMenuDisp()
     ccMenuList* ml = &menuListDt[menu];
     int n;
     char* str;
+    float x;
+    float y;
 
     menuWindow->SetType(1);
     menuWindow->SetColor(7);
@@ -1373,40 +1374,51 @@ void ccDtMenu::ScreenMenuDisp()
     SetScale(menuWindowA, 70.0f, 10.0f);
     menuWindowA->SetPos(10.0f, 0.0f);
     menuWindowA->MakePacket(0, 1);
+    x = 0.0f;
+    y = 368.0f;
     SetScale(menuWindowA, 10.0f, 80.0f);
-    menuWindowA->SetPos(0.0f, 368.0f);
+    menuWindowA->SetPos(x, y);
     menuWindowA->MakePacket(0, 1);
     SetScale(menuWindowA, 70.0f, 10.0f);
     menuWindowA->SetPos(10.0f, 438.0f);
     menuWindowA->MakePacket(0, 1);
+    x = 502.0f;
+    y = 0.0f;
     SetScale(menuWindowA, 10.0f, 80.0f);
-    menuWindowA->SetPos(502.0f, 0.0f);
+    menuWindowA->SetPos(x, y);
     menuWindowA->MakePacket(0, 1);
     SetScale(menuWindowA, 70.0f, 10.0f);
     menuWindowA->SetPos(432.0f, 0.0f);
     menuWindowA->MakePacket(0, 1);
+    x = 502.0f;
+    y = 368.0f;
     SetScale(menuWindowA, 10.0f, 80.0f);
-    menuWindowA->SetPos(502.0f, 368.0f);
+    menuWindowA->SetPos(x, y);
     menuWindowA->MakePacket(0, 1);
     SetScale(menuWindowA, 70.0f, 10.0f);
     menuWindowA->SetPos(432.0f, 438.0f);
     menuWindowA->MakePacket(0, 1);
+    x = 251.0f;
+    y = 112.0f;
     SetScale(menuWindowA, 10.0f, 48.0f);
-    menuWindowA->SetPos(251.0f, 112.0f);
+    menuWindowA->SetPos(x, y);
     menuWindowA->MakePacket(0, 1);
+    x = 251.0f;
+    y = 288.0f;
     SetScale(menuWindowA, 10.0f, 48.0f);
-    menuWindowA->SetPos(251.0f, 288.0f);
+    menuWindowA->SetPos(x, y);
     menuWindowA->MakePacket(0, 1);
+    x = 128.0f;
+    y = 219.0f;
     SetScale(menuWindowA, 48.0f, 10.0f);
-    menuWindowA->SetPos(128.0f, 219.0f);
+    menuWindowA->SetPos(x, y);
     menuWindowA->MakePacket(0, 1);
+    x = 336.0f;
+    y = 219.0f;
     SetScale(menuWindowA, 48.0f, 10.0f);
-    menuWindowA->SetPos(336.0f, 219.0f);
+    menuWindowA->SetPos(x, y);
     menuWindowA->MakePacket(0, 1);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", ScreenMenuDisp__8ccDtMenuFv);
-#endif
 // temp[0..2] hold the main, BGM, and SE volumes on a 0-32 scale; temp[3] is the output mode.
 void ccDtMenu::SoundMenu()
 {
@@ -2158,10 +2170,6 @@ void ccDtMenu::SaveMenu()
         }
     }
 }
-#ifndef NON_MATCHING
-INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit2394);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit2395);
-#endif
 // exceptionDisp 1 lists the card slots; 2 lists the files with name, level, and play time.
 void ccDtMenu::SaveMenuDisp()
 {
