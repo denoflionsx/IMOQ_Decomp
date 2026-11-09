@@ -74,6 +74,32 @@ public:
 
 extern unsigned long alphaBlendTbl[];
 
+class ccModifier {
+public:
+    /* 0x00 */ ccModifier* next;
+    /* 0x04 */ ccModifier* back;
+    /* 0x08 */ unsigned short type;
+
+    virtual ~ccModifier() {}
+    virtual void Modify(ccDrawModelParam* param);
+}; /* size 0x10 */
+
+class ccMorphTarget {
+public:
+    /* 0x00 */ ccModel* targetModel;
+    /* 0x04 */ float rate;
+}; /* size 0x8 */
+
+class ccMorpher : public ccModifier {
+public:
+    /* 0x10 */ unsigned short targetNum;
+    /* 0x14 */ ccMorphTarget targetTbl[16];
+
+    void SetTarget(ccModel* model, float rate, int num);
+    void SetTargetNum(int num);
+    void Modify(ccDrawModelParam* param);
+}; /* size 0x94 */
+
 class ccCamChunk : public ccChunkBasis {
 public:
     /* 0x08 */ ccCamChunk* next;
@@ -1148,7 +1174,48 @@ void ccModel::SetUV(int u, int v, ccMaterialChunk* check, int mask)
         }
     }
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetUseMaterialTbl__7ccModelFv);
+// Collects each distinct material used by the model's meshes.
+void ccModel::SetUseMaterialTbl()
+{
+    class CreateTbl {
+    public:
+        /* 0x00 */ ccMaterial* mat;
+    }; /* size 0x4 */
+
+    CreateTbl* create;
+    ccMaterial* mat;
+    int matNum;
+    int i;
+    int j;
+
+    if (useMatTbl) {
+        delete[] useMatTbl;
+    }
+    create = new CreateTbl[mmatNum];
+    matNum = 0;
+    for (i = 0; i < mmatNum; i++) {
+        mat = mmat[i].material;
+        if (mat) {
+            for (j = 0; j < matNum; j++) {
+                if (create[j].mat == mat) {
+                    goto next;
+                }
+            }
+            create[matNum].mat = mat;
+            matNum++;
+        }
+    next:;
+    }
+    useMatNum = matNum;
+    useMatTbl = 0;
+    if (matNum) {
+        useMatTbl = new ccMaterial*[matNum];
+        for (i = 0; i < matNum; i++) {
+            useMatTbl[i] = create[i].mat;
+        }
+    }
+    delete[] create;
+}
 #ifdef NON_MATCHING
 // Retail keeps a dead copy of the S_ZENABLE shift after filling the branch delay slot.
 void ccModel::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
@@ -1170,8 +1237,15 @@ void ccModel::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
 #else
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetRenderState__7ccModelF20CC_RENDER_STATE_TYPEi);
 #endif
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetTarget__9ccMorpherFP7ccModelfi);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetTargetNum__9ccMorpherFi);
+void ccMorpher::SetTarget(ccModel* model, float rate, int num)
+{
+    targetTbl[num].targetModel = model;
+    targetTbl[num].rate = rate;
+}
+void ccMorpher::SetTargetNum(int num)
+{
+    targetNum = num;
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Modify__9ccMorpherFP16ccDrawModelParam);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Duplicate__5ccObjFUi);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Init__5ccObjFP10ccObjChunkPP7ccCoordUi);
