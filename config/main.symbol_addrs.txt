@@ -9276,10 +9276,10 @@ stack.6 = 0x00379E00; //
 topSema = 0x0037A200; //
 topArg = 0x0037A208; //
 userarea = 0x0037A610; //
-q.3 = 0x0037A640; //
-tinfo = 0x0037A750; //
-wbuf = 0x0037A780; //
-rbuf = 0x0037A8C0; //
+q.3 = 0x0037A640; // size:0x110
+tinfo = 0x0037A750; // size:0x1C allow_addend:true
+wbuf = 0x0037A780; // size:0x140
+rbuf = 0x0037A8C0; // size:0x140
 linebuf = 0x0037AA00; //
 _pckt_buffer = 0x0037AA80; //
 _send_buffer = 0x0037AB00; //
@@ -9456,3 +9456,6 @@ errno = 0x00400780; // size:0x4
 
 // Decrementing retry counters are integer constants, not linked addresses.
 D_FFFFF = 0x000FFFFF; // ignore:true
+
+// FILEDATA.ofs for CW2HSW04.CCS, not a pointer into the TTY send buffer.
+D_0037A800 = 0x0037A800; // ignore:true

@@ -1482,3 +1482,32 @@ strings with the function resolves the raw diff's string-relocation names.
 Their 400 bytes match retail; the following object's 16-byte alignment
 supplies the remaining eight bytes of section padding. Code and strings
 link from C without assembly fallbacks.
+
+
+`sdk/QueueInit.c` restores the DECI2 terminal unit from typed m2c. The
+256-byte ring, twelve-byte packet header, and 28-byte control record follow
+their retail accesses; the
+[matching SDK reconstruction](https://github.com/denzi-gh/crashwoc-decomp-ps2/blob/main/src/sdk/sce/tty.c)
+corroborates the layouts and protocol. Queue helpers and the handler retain
+their retail private scope. The ring count and four shared control words
+are volatile because the DECI2 handler runs at interrupt level. The writer
+inserts CR before LF and counts consumed source bytes separately from
+packet bytes; the reader includes the terminating CR or LF in its result.
+Receive-size diagnostics preserve the retail continuation behavior.
+
+The GCC 2.9 frontend and 2.96 assembler reproduce the instruction stream,
+including the four NOPs emitted for the empty receive-queue wait. No NOPs
+are inserted in source. Six functions have exact raw comparisons;
+`sceTtyRead` still reports two HI16 name/addend differences when objdiff
+interprets the assembler's backward-loop relocation pairing. The typed
+`tinfo.queue` access and original relocation records remain intact. All
+seven functions link from C and the retail image hashes pass.
+
+BSS owns the function-local `q.3`, `tinfo`, and both 320-byte packet buffers
+in retail order. The buffers retain 64-byte alignment and uncached aliases
+remain derived from their linked symbols. `tinfo`'s size and addend metadata
+identify its queue pointer at offset `0x18`. The four diagnostic strings
+also link from C. `0x0037A800` is the `FILEDATA.ofs` value for
+`CW2HSW04.CCS`, not a pointer into `wbuf`; marking that inferred symbol
+ignored prevents an analysis-only file table from exporting private TTY
+data. The file table already stores the archive offset as an integer.
