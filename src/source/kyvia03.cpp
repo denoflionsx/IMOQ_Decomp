@@ -716,6 +716,8 @@ void ccBossKyvia03::CheckDiscMove()
     }
 }
 #ifdef NON_MATCHING
+// Each time HP drops past another SwitchHp step, starts a smoke generator near the body.
+// Retail materializes the HP compare in $v0 instead of $at.
 int ccBossKyvia03::CheckDmgSmokeEff()
 {
     int dmyProccess;
