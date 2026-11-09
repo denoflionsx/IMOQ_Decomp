@@ -1770,3 +1770,43 @@ record, as the retail ELF section symbols establish. The nine strings
 match all 323 emitted bytes; the native span includes five additional
 alignment bytes. Text, strings, and tables remain assembly-linked, so
 this draft earns no linked source credit.
+
+`sdk/memclr.c` reconstructs all seventeen libdma controller routines from
+typed m2c, the shared channel layout, and the
+[SDK declarations](https://github.com/ethteck/kh1/blob/master/include/sdk/ee/libdma.h).
+The [archive reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libdma/libdma.c)
+corroborates the word-level control masks and timeout flow, although its
+derived environment-field names and pause interface differ from retail
+here. The environment retains the SDK's STS/STD/MFD byte order, the
+four halfwords, and the ring-buffer address/mask, totaling twenty bytes.
+All five global control registers are read before validation, and invalid
+selectors return distinct negative codes without writing the environment.
+Reset leaves the three SIF channels alone and preserves the DMA-enable
+return value. Stall-address queries use `(void*)-1` as their sentinel.
+
+CHCR polling reads a complete volatile word. A volatile bitfield access
+instead generates a byte load under this compiler, so it is unsuitable
+for that hardware register. Updates use local `tD_CHCR` copies and retain
+the native single-word write. Address setters test the channel's existing
+address against the sentinel; they do not test the new argument. Blocking
+sync/watch retain the default countdown, repeated diagnostic behavior,
+and start-bit clearing rather than adding a timeout-error return. Watch
+polls MADR against the requested limit. Pause retains the DMA-enable
+register sequence and returns the previous full CHCR; restart reports
+its previous start bit.
+
+EE GCC 2.9 with the 2.96 assembler reproduces nine functions exactly:
+byte clearing, channel lookup, reset/debug, environment put/get, stall
+address access, pause, and restart. The eight transfer/polling functions
+still differ in local timeout-bitfield allocation and store scheduling,
+as well as the diagnostic relocation name. m2c's analysis copy combines
+unsupported unaligned doubleword pairs for typing; the C environment
+assignments reproduce the original LDL/LDR and SDL/SDR pairs themselves.
+
+The 172 data bytes and 22 diagnostic-string bytes match retail, with
+four and two trailing alignment bytes respectively supplied by the next
+section. Channel/debug/current-environment globals and private lookup
+arrays/library info retain their original scope. The disassembler's
+`D_FFFFFF` is the countdown's immediate `0x00FFFFFF`, not a pointer; symbol
+metadata now ignores that false address. All text and data remain
+assembly-linked, with no linked source credit for the draft.
