@@ -39,9 +39,7 @@ public:
     void AddCenter(float x, float y);
     float GetHeight(float x, float y);
     virtual void Draw();
-    virtual void DrawBG()
-    {
-    }
+    virtual void DrawBG();
     virtual void DrawObj()
     {
     }
@@ -51,18 +49,10 @@ public:
     virtual void DrawFloor()
     {
     }
-    virtual void DrawMap()
-    {
-    }
-    virtual void DrawObj(float*)
-    {
-    }
-    virtual void DrawObj2(float*)
-    {
-    }
-    virtual void DrawFloor(float*)
-    {
-    }
+    virtual void DrawMap();
+    virtual void DrawObj(float*);
+    virtual void DrawObj2(float*);
+    virtual void DrawFloor(float*);
     /* 0x1AC: vtable pointer */
 }; /* size 0x1b0 */
 typedef char check_size_ROOTTOWN[sizeof(ROOTTOWN) == 0x1b0 ? 1 : -1];

@@ -503,6 +503,12 @@ Two alignment adjustments remain explicit:
 
 ## Verified compiler observations
 
+Town01 owns all eight empty `ROOTTOWN` drawing virtuals. The derived vtable emits
+three inline no-argument methods. The other five are defined in town01 rather
+than inline in the shared header, so they remain available to the base vtable
+in main. Explicit text-section groups retain retail order after the derived
+methods; no town01 assembly fallbacks remain.
+
 EnemyL's breath-height wrappers preserve the rise and descent argument order.
 Its scale animation combines double-precision trigonometry with float spring
 motion. Texture animation retains distinct sine inputs and outputs, and its

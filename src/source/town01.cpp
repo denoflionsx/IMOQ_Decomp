@@ -1,6 +1,3 @@
-// Town 1: its models, objects, lights, water, background and minimap. Its
-// object file is also the first to emit ROOTTOWN's empty inline virtuals.
-
 #include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"
@@ -808,11 +805,22 @@ void ROOTTOWN01::Draw()
     }
 }
 
-#ifndef NON_MATCHING
-// Emitted by the C++ constructor along with ROOTTOWN's vtable.
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/town01", DrawBG__8ROOTTOWNFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/town01", DrawObj__8ROOTTOWNFPf);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/town01", DrawObj2__8ROOTTOWNFPf);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/town01", DrawFloor__8ROOTTOWNFPf);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/town01", DrawMap__8ROOTTOWNFv);
-#endif
+void ROOTTOWN::DrawBG()
+{
+}
+
+void ROOTTOWN::DrawObj(float*)
+{
+}
+
+void ROOTTOWN::DrawObj2(float*)
+{
+}
+
+void ROOTTOWN::DrawFloor(float*)
+{
+}
+
+void ROOTTOWN::DrawMap()
+{
+}
