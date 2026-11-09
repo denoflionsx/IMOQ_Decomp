@@ -498,11 +498,14 @@ public:
     /* 0xA2 */ unsigned char dispSW;
 
     int CheckBoundingBox();
-#ifdef CCOBJ_DRAW
+#if defined(CCOBJ_DRAW) || defined(LIBCC3D_IMPL)
     // Provisional header boundary: extra declarations change MWCC literal ordering.
     ~ccObj();
     void Init(ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum);
     void Draw(float t);
+#endif
+#ifdef LIBCC3D_IMPL
+    void SetModel(ccModel* model);
 #endif
 }; /* size 0xb0 */
 typedef char check_size_ccObj[sizeof(ccObj) == 0xb0 ? 1 : -1];
