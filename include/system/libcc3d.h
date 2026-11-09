@@ -118,6 +118,7 @@ public:
     void HitDisable();
 #ifdef LIBCC3D_IMPL
     void HitEnable(int type);
+    void SetHitMatrix(float m[4][4]);
     void SetShadowSw(int sw);
 #endif
 }; /* size 0xa0 */
@@ -494,6 +495,7 @@ public:
     void SetUseMaterialTbl();
     void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
     void HitEnable(int type);
+    void SetHitMatrix(ccCoord* coord);
 #endif
 }; /* size 0x40 */
 typedef char check_size_ccModel[sizeof(ccModel) == 0x40 ? 1 : -1];
