@@ -6,6 +6,9 @@
 #include "math.h"
 #include "source/boss.h"
 #include "source/calc.h"
+#include "system/libccs.h"
+#include "source/camera.h"
+#include "source/bosscam.h"
 #include "source/menu.h"
 #include "source/party.h"
 #include "source/player.h"
@@ -295,7 +298,41 @@ void ccBoss08_c::PreDrawAnm()
     ccTransPosW2P(p, p);
     sceVu0SubVector(m_eyeCenterOffset, p, posP);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", Think__10ccBoss08_cFv);
+void ccBoss08_c::Think()
+{
+    switch (actNum) {
+    case 0:
+        OnThinkNeutral();
+        break;
+    case 1:
+    case 2:
+        OnThinkDmg();
+        break;
+    case 14:
+        break;
+    case 3:
+        OnThinkLaser();
+        break;
+    case 4:
+        OnThinkDataDrain();
+        break;
+    case 5:
+        OnThinkTeraLaser();
+        break;
+    case 6:
+        OnThinkWave();
+        break;
+    case 20:
+        OnThinkEntryEye();
+        break;
+    case 21:
+        OnThinkSlaveAttack();
+        break;
+    case 8:
+        OnThinkWander();
+        break;
+    }
+}
 void ccBoss08_c::SetPatternMode(int m)
 {
     int* tbl;
@@ -310,7 +347,33 @@ void ccBoss08_c::SetPatternMode(int m)
     patIndex = ExecPatternIndex(tbl, 0);
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", ExecPatternIndex__10ccBoss08_cFPii);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnMagicCamera__10ccBoss08_cFPfPfPfi);
+void ccBoss08_c::OnMagicCamera(float* vp, float* d, float* offset, int id)
+{
+    sceVu0FMATRIX mat;
+    sceVu0FVECTOR cp;
+    sceVu0FVECTOR op;
+    sceVu0FVECTOR vpP;
+    sceVu0FVECTOR cpP;
+
+    sceVu0UnitMatrix(mat);
+    sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+    sceVu0RotMatrixX(mat, mat, d[0]);
+    sceVu0RotMatrixY(mat, mat, d[1]);
+    sceVu0RotMatrixZ(mat, mat, d[2]);
+    sceVu0ApplyMatrix(op, mat, offset);
+    ccTransPosW2P(vpP, vp);
+    sceVu0AddVector(cpP, op, vpP);
+    ccTransPosP2W(cp, cpP);
+    if (id == 3) {
+        changeCamera(3);
+        cameraSetPos(cp, 3);
+        cameraSetView(vp, 3);
+    }
+    else if (bossCam && id == 2) {
+        bossCam->SetMode(5, 0.0f, 0, 0);
+        bossCam->SetFreeCamPosView(cp, vp);
+    }
+}
 
 void ccBoss08_c::OnPauseSlave()
 {
@@ -429,7 +492,49 @@ void ccBoss08_c::OnThinkWander()
     dirc[2] = moveDirc;
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkLaser__10ccBoss08_cFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", ChangeAction__10ccBoss08_cFssi);
+void ccBoss08_c::ChangeAction(short n, short forbid, int af)
+{
+    int chg;
+    int i;
+    ccBoss08Eye* eye;
+
+    chg = 0;
+    switch (forbid) {
+    case 0:
+        if (!actForbid) {
+            chg = 1;
+        }
+        break;
+    case 1:
+        actForbid = 0;
+        chg = 1;
+        break;
+    case 2:
+        actForbid = forbid;
+        chg = 1;
+        break;
+    case 3:
+        actForbid = forbid;
+        chg = 1;
+        break;
+    }
+    if (chg) {
+        actNum = n;
+        actProccess = 0;
+        actCount = 0;
+        eye = (ccBoss08Eye*)slaveCtrl[0];
+        for (i = 0; i < 16; i++) {
+            eye->Order(n);
+            eye++;
+        }
+        if (af && actAnmTbl[actNum]) {
+            anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(actAnmTbl[actNum], 0), 0);
+            if (!epitaph && actNum == 12) {
+                epitaph = 1;
+            }
+        }
+    }
+}
 void ccBoss08_c::Slave()
 {
     ccBoss08Eye* tbl;
