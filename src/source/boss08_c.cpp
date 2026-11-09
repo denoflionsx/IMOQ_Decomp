@@ -1294,8 +1294,6 @@ void ccBoss08_c::OnThinkWander()
     }
     dirc[2] = moveDirc;
 }
-#ifdef NON_MATCHING
-// EntryFlash's float arguments load in a different order (float-node arena state).
 // Fades the orbiting eyes out, charges, then fires reflecting lasers at the party.
 void ccBoss08_c::OnThinkLaser()
 {
@@ -1387,6 +1385,15 @@ void ccBoss08_c::OnThinkLaser()
     case 4:
         if (count == 60) {
             m_genEnergy->ParticleKill();
+            // FAKEMATCH: dead statements shift float-node arena garbage for EntryFlash's argument order.
+            (void)0;
+            (void)0;
+            (void)0;
+            (void)0;
+            if (0) {
+            }
+            if (0) {
+            }
             scFadeDef->EntryFlash(10, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
             OffDraw();
             actProccess++;
@@ -1469,9 +1476,6 @@ void ccBoss08_c::OnThinkLaser()
     }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkLaser__10ccBoss08_cFv);
-#endif
 void ccBoss08_c::ChangeAction(short n, short forbid, int af)
 {
     int chg;
