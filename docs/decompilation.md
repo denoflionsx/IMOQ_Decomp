@@ -894,6 +894,10 @@ Inline assembly inhibits Global CSE in `cameraShockAbsorber`. Clearing its
 vector offset with `sq` preserves the separate old-angle conversions and retail
 register allocation; a C quadword store shares the conversions instead.
 
+`ccEnemyL`'s inferred far-down setter defaults to a radius of 1500 and derives
+the squared bound. This preserves `initELG` after reconstructing `animColor`.
+The light-update attempt remains guarded without its dead-statement workaround.
+
 `ccBoss08_b::OnThinkWave` preserves float-argument order with explicit member
 accesses. `OnThinkRootDrain` uses an inferred root-transparency getter; direct
 field access changes its saved floating-point registers. RootDrain preserves
