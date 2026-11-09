@@ -876,7 +876,129 @@ void BOOK::CheckItemGet04()
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", PadControl04__4BOOKFv);
+#ifdef NON_MATCHING
+// Inferred inline APIs; the names are ours.
+static inline int NextFriend(CHARINFO* data, int n)
+{
+    int i;
+
+    if (n >= 18) {
+        return -1;
+    }
+    for (i = n; i < 17; i++) {
+        if (data[i].isFriend > 0) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+static inline int PrevFriend(CHARINFO* data, int n)
+{
+    int i;
+
+    if (n < 0) {
+        return -1;
+    }
+    for (i = n; i >= 0; i--) {
+        if (data[i].isFriend > 0) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+static inline void ScrollTo(SCROLL_INFO* s, int target)
+{
+    if (s->allIndex != target) {
+        if (s->allIndex > target) {
+            do {
+                if (s->pageIndex) {
+                    s->pageIndex--;
+                    s->allIndex--;
+                }
+                else if (s->allIndex) {
+                    s->allIndex--;
+                    s->pageTop--;
+                }
+            } while (s->allIndex != target);
+        }
+        else if (s->allIndex < target) {
+            do {
+                if (s->pageIndex != s->pageIndexNum - 1) {
+                    s->pageIndex++;
+                    s->allIndex++;
+                }
+                else if (s->allIndexNum - 1 != s->allIndex) {
+                    s->allIndex++;
+                    s->pageTop++;
+                }
+            } while (s->allIndex != target);
+        }
+    }
+}
+
+// Retail has an extra nop after each branch over the scroll steps.
+void BOOK::PadControl05()
+{
+    int i;
+
+    if (!wait) {
+        if (!msgDispFlag) {
+            if (sel != selMax) {
+                if (keyWait) {
+                    keyWait--;
+                    return;
+                }
+                if (ccSys->pad[0].direct & 0x4000) {
+                    if (sel != selMax) {
+                        keyWait = 2;
+                        ccSeOn(0x11);
+                        sel++;
+                        if (sel == 1) {
+                            i = NextFriend(charData, scrollInfo.allIndex);
+                            if (i == -1) {
+                                sel--;
+                                return;
+                            }
+                            ScrollTo(&scrollInfo, i);
+                        }
+                    }
+                }
+                else if ((ccSys->pad[0].direct & 0x1000) && sel) {
+                    keyWait = 2;
+                    ccSeOn(0x11);
+                    sel--;
+                }
+            }
+            else if (ccSys->pad[0].repeat & 0x4000) {
+                i = NextFriend(charData, scrollInfo.allIndex + 1);
+                keyWait = 2;
+                ccSeOn(0x11);
+                if (i != -1) {
+                    ScrollTo(&scrollInfo, i);
+                }
+            }
+            else if (ccSys->pad[0].repeat & 0x1000) {
+                i = PrevFriend(charData, scrollInfo.allIndex - 1);
+                ccSeOn(0x11);
+                if (i != -1) {
+                    ScrollTo(&scrollInfo, i);
+                    keyWait = 2;
+                    return;
+                }
+                ScrollTo(&scrollInfo, 0);
+                sel--;
+            }
+        }
+    }
+    else {
+        wait--;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", PadControl05__4BOOKFv);
+#endif
 void BOOK::CheckItemGet05()
 {
     if (wait == 1) {
