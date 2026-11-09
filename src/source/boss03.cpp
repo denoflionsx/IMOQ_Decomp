@@ -1636,6 +1636,7 @@ void ccBoss03::OnThinkNeedle()
         break;
     }
 }
+#ifdef NON_MATCHING
 void ccBoss03::OnThinkDie()
 {
     switch (actProccess) {
@@ -1644,10 +1645,6 @@ void ccBoss03::OnThinkDie()
         moveSpd = 0.0f;
         ZERO_VECTOR(moveVector);
         m_effDead = BeginDeadEffect(2500.0f, 2500.0f);
-        // FAKEMATCH: a provisional declaration alters MWCC's float argument order.
-        struct zzSw_0 {
-            int a;
-        };
         m_animateDead.SetFade(1.0f, 0.0f, 30.0f);
         actProccess++;
         break;
@@ -1665,6 +1662,10 @@ void ccBoss03::OnThinkDie()
         break;
     }
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkDie__8ccBoss03Fv);
+#endif
+
 void ccBoss03::OnThinkReturn()
 {
     SpdUp(10.0f, 10.0f);
