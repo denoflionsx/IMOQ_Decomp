@@ -1,5 +1,6 @@
 #define DTMENU_IMPL
 #define CCKANJI_EXTRACT
+#define CCSAVEDATA_SOUND_ENV
 
 #include "include_asm.h"
 #include "source/ccSaveData.h"
@@ -425,7 +426,95 @@ void ccDtMenu::ScreenMenu()
     }
 }
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", ScreenMenuDisp__8ccDtMenuFv);
-INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", SoundMenu__8ccDtMenuFv);
+// temp[0..2] hold the main, BGM, and SE volumes on a 0-32 scale; temp[3] is the output mode.
+void ccDtMenu::SoundMenu()
+{
+    ccMenuList* ml = &menuListDt[menu];
+    int changed;
+    int max;
+    int key;
+
+    switch (proccess) {
+    case 0:
+        exceptionDisp = 1;
+        ml->y = 4;
+        temp[0] = saveData->mainVol * 32 / 256;
+        temp[1] = saveData->bgmVol * 32 / 256;
+        temp[2] = saveData->seVol * 32 / 256;
+        temp[3] = saveData->output;
+        proccess++;
+        break;
+    case 1:
+        Select(0, 0);
+        changed = 0;
+        if (ccSys->pad[0].repeat & 0x8000) {
+            if (temp[ml->select] > 0) {
+                temp[ml->select]--;
+                if (temp[ml->select] < 0) {
+                    temp[ml->select] = 0;
+                }
+                ccSeOn(0x11);
+                changed++;
+            }
+            else {
+                temp[ml->select] = 0;
+            }
+        }
+        else if (ccSys->pad[0].repeat & 0x2000) {
+            max = 0;
+            switch (ml->select) {
+            case 0:
+                max = 32;
+                break;
+            case 1:
+                max = 32;
+                break;
+            case 2:
+                max = 32;
+                break;
+            case 3:
+                max = 1;
+                break;
+            }
+            if (temp[ml->select] < max) {
+                temp[ml->select]++;
+                ccSeOn(0x11);
+                changed++;
+            }
+            else {
+                temp[ml->select] = max;
+            }
+        }
+        if (ccSys->pad[0].push & saveData->assignPADcancel) {
+            if (GameStatus(game) != 1) {
+                ccSeOn(0x13);
+            }
+            else {
+                ccSeOn(7);
+            }
+            key = saveData->assignPADcancel;
+        }
+        else {
+            key = 0;
+        }
+        if (key == saveData->assignPADcancel) {
+            menuWindow->InitCursol(1);
+            menuNext = menuListDt[menu].prev;
+            menuStatus = 3;
+            proccess = 0;
+            waitCount = 0;
+            menuWindow->InitCursol(1);
+        }
+        if (changed) {
+            saveData->mainVol = temp[0] * 256 / 32;
+            saveData->bgmVol = temp[1] * 256 / 32;
+            saveData->seVol = temp[2] * 256 / 32;
+            saveData->output = temp[3];
+            saveData->SetSoundEnv();
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", SoundMenuDisp__8ccDtMenuFv);
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", ResetMenu__8ccDtMenuFv);
 // Closing: dims the screen, waits for the caller to finish, then fades back in.
