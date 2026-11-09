@@ -489,6 +489,8 @@ Unknown references, address conflicts, and linker warnings fail.
 `gcmn.imports.txt` retains the pre-existing address for voicetbl's reference to
 fellow14's private animation-name literal. This binding still needs shared-literal
 ownership reconstruction; it is not evidence of shiftability.
+`main.imports.txt` binds sndlib's `bgmBreed` to GCMN's `plw` at its retail address,
+because main has no link-time owner for overlay data.
 
 Two alignment adjustments remain explicit:
 
