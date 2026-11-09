@@ -217,7 +217,112 @@ ccDtMenu::~ccDtMenu()
     delete menuLayer;
 }
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", InitMenuList__8ccDtMenuFv);
-INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", Disp__8ccDtMenuFv);
+// Fades the window in and out with menuStatus and draws the list pages.
+void ccDtMenu::Disp()
+{
+    ccMenuList* ml = &menuListDt[menu];
+    int i;
+    int x;
+    int y;
+    int w;
+    char* str;
+
+    font = menuFont;
+    switch (menuStatus) {
+    case 0:
+        alpha = 0;
+        break;
+    case 1:
+        alpha += 12;
+        if (alpha >= 128) {
+            alpha = 128;
+            menuStatus = 2;
+        }
+        break;
+    case 2:
+        alpha = 128;
+        break;
+    case 3:
+        alpha -= 14;
+        if (alpha <= 0) {
+            alpha = 0;
+            menuStatus = 0;
+        }
+        break;
+    }
+    menuWindow->SetAlpha(alpha);
+    menuWindow->SetType(1);
+    if (exceptionDisp) {
+        ExceptionDisp();
+    }
+    if (alpha) {
+        switch (ml->disp) {
+        case 4:
+            break;
+        case 5:
+            x = 0xC1;
+            y = 0x98;
+            if (GameStatus(game) == 1) {
+                y += 12;
+            }
+            w = ml->x;
+            break;
+        case 7:
+            x = 0xC1;
+            y = 0x98;
+            w = ml->x;
+            menuWindow->SetPos(179.0f, 136.0f);
+            str = ml->element->strT;
+            menuWindow->DispSquare(ml->x, ml->y, str);
+            break;
+        case 11:
+            x = 0xD6;
+            y = 0x108;
+            w = ml->x;
+            menuWindow->SetPos(200.0f, 248.0f);
+            menuWindow->DispSquare(ml->x, ml->y, 0);
+            break;
+        }
+        if (ml->disp != 4) {
+            menuKanji->SetClm(16, 0, 0, 1);
+            for (i = 0; i < ml->y; i++) {
+                menuKanji->SetColor(7);
+                if (ml->select == i) {
+                    if (ml->disp != 5) {
+                        menuWindow->DispSelectCursol(x - 14, y + i * 20, w, ml->select, alpha, 3);
+                    }
+                    if (GameStatus(game) == 1) {
+                        menuKanji->SetColor(20);
+                    }
+                }
+                menuKanji->SetAlpha(alpha);
+                if (GameStatus(game) == 1) {
+                    menuKanji->SetPos(x, y + i * 24);
+                }
+                else if (ml->disp == 10) {
+                    menuKanji->SetPos(x + 14, y + i * 20);
+                }
+                else {
+                    menuKanji->SetPos(x, y + i * 20);
+                }
+                menuKanji->MakePacket(i, 1);
+            }
+        }
+    }
+    ccMsg->Disp();
+    menuKanji->SendPacket();
+    for (i = 0; i < 4; i++) {
+        settingKanji[i]->SendPacket();
+    }
+    menuFont->SendPacket();
+    menuWindowA->SendPacket();
+    menuWindow->SendPacket();
+    menuMask->SendPacket();
+    menuWin->Trans();
+    menuFade->SendPacket();
+    menuNoiz->Draw();
+    font = fontDef;
+}
 void ccDtMenu::ExceptionDisp()
 {
     switch (menu) {
