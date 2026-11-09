@@ -4,26 +4,112 @@
 // Members are unrecovered; use through pointers only.
 class ccChunkBasis; /* size 0x190 */
 
+class ccAnm;
+class ccAnmChunk;
+class ccAnmIndex;
+class ccAnmModifyMatAll;
+class ccAnmNote;
+class ccBboxChunk;
+class ccCam;
+class ccCamChunk;
+class ccChunkIndex;
+class ccChunkSearchResult;
+class ccClumpChunk;
+class ccClutChunk;
+class ccCpathIndex;
 class ccDrawEnv;
+class ccDummyPosChunk;
+class ccDummyPosRotChunk;
+class ccEffChunk;
+class ccExtObjChunk;
+class ccHitChunk;
 class ccLayer;
+class ccLayerChunkTbl;
+class ccLightChunk;
+class ccMaterialChunk;
+class ccModelChunk;
+class ccObj;
+class ccObjChunk;
+class ccPartChunk;
+class ccStreamDrawLayerList;
 class ccStreamReader;
+class ccStreamShadow;
+class ccTexChunk;
+class ccTscb;
+
+class CCS_DEBUG_CAM {
+public:
+    /* 0x00 */ float mat[4][4] __attribute__((aligned(16)));
+    /* 0x40 */ float spd;
+}; /* size 0x50 */
 
 class ccStream {
 public:
     /* 0x00 */ ccStream* next;
     /* 0x04 */ ccStream* grpNext;
     /* 0x08 */ char ccsName[32];
-    /* 0x28 */ char pad28[0xB8 - 0x28];
+    /* 0x28 bit 0 */ unsigned int chunkFlag : 1;
+    /* 0x28 bit 1 */ unsigned int shadowChunkFlag : 1;
+    /* 0x2C */ ccCpathIndex* cpathIndex;
+    /* 0x30 */ ccChunkIndex* chunkIndex;
+    /* 0x34 */ unsigned int cpathIndexNum;
+    /* 0x38 */ unsigned int chunkIndexNum;
+    /* 0x3C */ unsigned int* sceneSizeTbl;
+    /* 0x40 */ unsigned int* sceneTbl;
+    /* 0x44 */ unsigned int sceneNum;
+    /* 0x48 */ unsigned int* frameOffsetTbl;
+    /* 0x4C */ ccTscb* sceneTscb;
+    /* 0x50 */ ccObj* cnoObjRoot;
+    /* 0x54 */ void* cnoCameraRoot;
+    /* 0x58 */ ccBboxChunk* bboxChunkRoot;
+    /* 0x5C */ ccClumpChunk* clumpChunkRoot;
+    /* 0x60 */ ccTexChunk* texChunkRoot;
+    /* 0x64 */ ccLightChunk* lightChunkRoot;
+    /* 0x68 */ ccMaterialChunk* materialChunkRoot;
+    /* 0x6C */ ccObjChunk* objChunkRoot;
+    /* 0x70 */ ccExtObjChunk* extObjChunkRoot;
+    /* 0x74 */ ccModelChunk* modelChunkRoot;
+    /* 0x78 */ ccCamChunk* camChunkRoot;
+    /* 0x7C */ ccClutChunk* clutChunkRoot;
+    /* 0x80 */ ccEffChunk* effChunkRoot;
+    /* 0x84 */ ccHitChunk* hitChunkRoot;
+    /* 0x88 */ ccAnmChunk* anmChunkRoot;
+    /* 0x8C */ ccPartChunk* partChunkRoot;
+    /* 0x90 */ ccDummyPosChunk* dummyPointChunkRoot;
+    /* 0x94 */ ccDummyPosRotChunk* dummyPosRotChunkRoot;
+    /* 0x98 */ ccLayerChunkTbl* layerChunkTbl;
+    /* 0x9C */ ccAnmIndex* anmIndex;
+    /* 0xA0 */ ccAnm* anm;
+    /* 0xA4 */ ccStreamReader* readBuff;
+    /* 0xA8 */ void (*funcNoteProcess)(ccAnmNote*);
+    /* 0xAC */ ccStreamDrawLayerList* drawLayerList;
+    /* 0xB0 */ ccAnmModifyMatAll* modifyMat;
+    /* 0xB4 */ ccAnmNote* noteRoot;
     /* 0xB8 */ ccStreamReader* reader;
-    /* 0xBC */ char padBC[0x158 - 0xBC];
+    /* 0xC0 */ CCS_DEBUG_CAM debugCam;
+    /* 0x110 */ float camRot[4] __attribute__((aligned(16)));
+    /* 0x120 */ float camPos[4] __attribute__((aligned(16)));
+    /* 0x130 */ ccCam* cptr;
+    /* 0x140 */ float ambient[4] __attribute__((aligned(16)));
+    /* 0x150 */ ccStreamShadow* defaultShadow;
+    /* 0x154 */ ccLayer* defaultLayer;
     /* 0x158 */ ccDrawEnv* drawEnv;
-    /* 0x15C */ char pad15C[0x164 - 0x15C];
+    /* 0x15C */ void* loadData;
+    /* 0x160 */ void* dataTop;
     /* 0x164 */ unsigned int frameNow;
-    /* 0x168 */ char pad168[0x170 - 0x168];
+    /* 0x168 */ unsigned int frameEnd;
+    /* 0x16C */ unsigned int frameMax;
     /* 0x170 */ signed short frameSpd;
-    /* 0x172 */ char pad172[0x17E - 0x172];
+    /* 0x172 */ signed short frameCnt;
+    /* 0x174 */ unsigned int* setupDataStart;
+    /* 0x178 */ unsigned int* frameDataStart;
+    /* 0x17C */ unsigned short ctrl;
     /* 0x17E */ unsigned short state;
-    /* 0x180 */ char pad180[0x190 - 0x180];
+    /* 0x180 */ unsigned short error;
+    /* 0x182 */ unsigned short section;
+    /* 0x184 */ unsigned short version;
+    /* 0x186 */ unsigned short dupFlag;
+    /* 0x188 */ unsigned short overCheck;
 
     ccStream(ccStreamReader* rb);
     ~ccStream();
@@ -34,6 +120,23 @@ public:
     static ccStream* GetCCSAdrs(const char* name);
     ccChunkBasis* GetChunkAdrsF(const char* name, int f);
     void* GetSubstAdrsF(const char* name, int f);
+#ifdef LIBCCS_IMPL
+    void Init(ccStreamReader* reader);
+    static ccStream* GetCCSAdrsNE(const char* name);
+    static ccStream* GetCCSAdrs(ccStream* check);
+    void DelBboxChunk(ccBboxChunk* chunk);
+    void DelModelChunk(ccModelChunk* chunk);
+    void DelClumpChunk(ccClumpChunk* chunk);
+    void DelPartChunk(ccPartChunk* chunk);
+    void DelObjChunk(ccObjChunk* chunk);
+    void DelEffChunk(ccEffChunk* chunk);
+    void DelHitChunk(ccHitChunk* chunk);
+    void DelMaterialChunk(ccMaterialChunk* chunk);
+    void DelCamChunk(ccCamChunk* chunk);
+    void DelLightChunk(void* chunk);
+    void GetChunkAdrs(const char* name, ccChunkSearchResult* result);
+#endif
 }; /* size 0x190 */
+typedef char check_size_ccStream[sizeof(ccStream) == 0x190 ? 1 : -1];
 
 #endif
