@@ -2,11 +2,10 @@
 #define BOOK_H
 
 #include "source/ccSaveData.h"
-
-class ccKanji;
-class ccLayer;
-class ccMask;
-class ccMenuWindow;
+#include "source/menuwin.h"
+#include "system/font.h"
+#include "system/sprite.h"
+#include "system/syslayer.h"
 
 class CHARINFO {
 public:
@@ -75,6 +74,19 @@ public:
     /* 0x4D20 */ int exit;
 
     BOOK(int t);
+    ~BOOK()
+    {
+        int i;
+
+        delete win;
+        delete button;
+        delete buttonLayer;
+        delete bg;
+        for (i = 0; i < 140; i++) {
+            delete msg[i];
+        }
+        delete title;
+    }
     int CheckBookLimit(int idx, int val);
     void Draw();
     void CheckItemGet();

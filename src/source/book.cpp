@@ -319,8 +319,96 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookHelp40);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit5345);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", SetCharInfo__FP8CHARINFO);
+#ifdef NON_MATCHING
+// Writes num as four digits, blanking leading zeros.
+// Retail keeps each remainder in a new register instead of reusing num.
+static void itoa(char* s0, int num)
+{
+    int flag;
+    int i;
+
+    flag = 0;
+    i = 0;
+    s0[i] = num / 1000 + '0';
+    if (s0[i] != '0') {
+        flag = 1;
+        i++;
+    }
+    else {
+        s0[i] = ' ';
+        i++;
+    }
+    num %= 1000;
+    s0[i] = num / 100 + '0';
+    if (flag == 1) {
+        i++;
+    }
+    else if (s0[i] != '0') {
+        flag = 1;
+        i++;
+    }
+    else {
+        s0[i] = ' ';
+        i++;
+    }
+    num %= 100;
+    s0[i] = num / 10 + '0';
+    if (flag == 1) {
+        i++;
+    }
+    else if (s0[i] != '0') {
+        flag = 1;
+        i++;
+    }
+    else {
+        s0[i] = ' ';
+        i++;
+    }
+    s0[i] = num % 10 + '0';
+    s0[i + 1] = 0;
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", itoa__FPci);
+#endif
+#ifdef NON_MATCHING
+// Writes num with up to four digits, dropping leading zeros.
+// Retail keeps each remainder in a new register instead of reusing num.
+static void itoa_ns(char* s0, int num)
+{
+    int flag;
+    int i;
+
+    flag = 0;
+    i = 0;
+    s0[i] = num / 1000 + '0';
+    if (s0[i] != '0') {
+        flag = 1;
+        i++;
+    }
+    num %= 1000;
+    s0[i] = num / 100 + '0';
+    if (flag == 1) {
+        i++;
+    }
+    else if (s0[i] != '0') {
+        flag = 1;
+        i++;
+    }
+    num %= 100;
+    s0[i] = num / 10 + '0';
+    if (flag == 1) {
+        i++;
+    }
+    else if (s0[i] != '0') {
+        flag = 1;
+        i++;
+    }
+    s0[i] = num % 10 + '0';
+    s0[i + 1] = 0;
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", itoa_ns__FPci);
+#endif
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit992_6A4038);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit993_6A4050);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit994_6A4070);
@@ -713,7 +801,11 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Disp06__4BOOKFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Disp07__4BOOKFv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit5297_6A4F78);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Disp08__4BOOKFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", ccThBookDelete__FPv);
+void ccThBookDelete(void*)
+{
+    delete book;
+    book = 0;
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit5337_6A4F90);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit5338);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit5339);
