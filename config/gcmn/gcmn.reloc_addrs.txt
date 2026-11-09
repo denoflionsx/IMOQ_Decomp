@@ -70,3 +70,36 @@ rom:0x2F51D4 reloc:MIPS_NONE symbol:none
 rom:0x2AAD5C reloc:MIPS_NONE symbol:none
 rom:0x2AAD6C reloc:MIPS_NONE symbol:none
 rom:0x2AA9E0 reloc:MIPS_NONE symbol:none
+// book indexes countStopMsg[volumeNum - 1] with the -1 folded into the address.
+rom:0x10168 reloc:MIPS_HI16 symbol:countStopMsg addend:-0x4
+rom:0x1016C reloc:MIPS_LO16 symbol:countStopMsg addend:-0x4
+rom:0x105C4 reloc:MIPS_HI16 symbol:countStopMsg addend:-0x4
+rom:0x105C8 reloc:MIPS_LO16 symbol:countStopMsg addend:-0x4
+rom:0x132F0 reloc:MIPS_HI16 symbol:countStopMsg addend:-0x4
+rom:0x132F4 reloc:MIPS_LO16 symbol:countStopMsg addend:-0x4
+rom:0x1366C reloc:MIPS_HI16 symbol:countStopMsg addend:-0x4
+rom:0x13670 reloc:MIPS_LO16 symbol:countStopMsg addend:-0x4
+rom:0x139E8 reloc:MIPS_HI16 symbol:countStopMsg addend:-0x4
+rom:0x139EC reloc:MIPS_LO16 symbol:countStopMsg addend:-0x4
+rom:0x14384 reloc:MIPS_HI16 symbol:countStopMsg addend:-0x4
+rom:0x14388 reloc:MIPS_LO16 symbol:countStopMsg addend:-0x4
+rom:0x148AC reloc:MIPS_HI16 symbol:countStopMsg addend:-0x4
+rom:0x148B0 reloc:MIPS_LO16 symbol:countStopMsg addend:-0x4
+rom:0x1578C reloc:MIPS_HI16 symbol:countStopMsg addend:-0x4
+rom:0x15790 reloc:MIPS_LO16 symbol:countStopMsg addend:-0x4
+rom:0x17230 reloc:MIPS_HI16 symbol:countStopMsg addend:-0x4
+rom:0x17234 reloc:MIPS_LO16 symbol:countStopMsg addend:-0x4
+rom:0x17B04 reloc:MIPS_HI16 symbol:countStopMsg addend:-0x4
+rom:0x17B08 reloc:MIPS_LO16 symbol:countStopMsg addend:-0x4
+rom:0x17E98 reloc:MIPS_HI16 symbol:countStopMsg addend:-0x4
+rom:0x17E9C reloc:MIPS_LO16 symbol:countStopMsg addend:-0x4
+rom:0x18200 reloc:MIPS_HI16 symbol:countStopMsg addend:-0x4
+rom:0x18204 reloc:MIPS_LO16 symbol:countStopMsg addend:-0x4
+rom:0x18808 reloc:MIPS_HI16 symbol:countStopMsg addend:-0x4
+rom:0x1880C reloc:MIPS_LO16 symbol:countStopMsg addend:-0x4
+rom:0x18B70 reloc:MIPS_HI16 symbol:countStopMsg addend:-0x4
+rom:0x18B74 reloc:MIPS_LO16 symbol:countStopMsg addend:-0x4
+rom:0x18ED8 reloc:MIPS_HI16 symbol:countStopMsg addend:-0x4
+rom:0x18EDC reloc:MIPS_LO16 symbol:countStopMsg addend:-0x4
+rom:0x19E70 reloc:MIPS_HI16 symbol:countStopMsg addend:-0x4
+rom:0x19E74 reloc:MIPS_LO16 symbol:countStopMsg addend:-0x4
