@@ -593,8 +593,121 @@ void ccBossKyvia04::DeadCheck()
         LiveFlg = 0;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", KyviaSwitchActionPattern__13ccBossKyvia04Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", SwitchActionPattern__13ccBossKyvia04Fv);
+// Final form: reacts to the core's attack and damage flags, then cycles five attacks.
+void ccBossKyvia04::KyviaSwitchActionPattern()
+{
+    signed short flg;
+
+    flg = SlaveCore->kAtkFlg;
+    if (flg == 2) {
+        CheckDmgSmokeEff();
+    }
+    else if (flg == 1) {
+        ChangeAction(1, 0, 4);
+        SetAtkFlg(SlaveCore, 3);
+    }
+    else if (flg == 3) {
+        SetAtkFlg(SlaveCore, 2);
+    }
+    else if (SlaveCore->kDmgFlg == 4) {
+        if (actNum != 2 && actNum != 1) {
+            ChangeAction(2, 0, 4);
+        }
+        SlaveCore->kDmgFlg = 0;
+        SlaveCore->ChangeAction(0, 0, 4);
+    }
+    if (flg == 2) {
+        switch (AtkPatMode) {
+        case 1:
+            AtkPatMode++;
+            ChangeAction(20, 0, 4);
+            break;
+        case 2:
+            AtkPatMode++;
+            ChangeAction(23, 0, 4);
+            break;
+        case 3:
+            AtkPatMode++;
+            ChangeAction(4, 0, 4);
+            break;
+        case 4:
+            AtkPatMode++;
+            ChangeAction(21, 0, 4);
+            break;
+        case 5:
+            ChangeAction(22, 0, 4);
+            AtkPatMode = 1;
+            break;
+        }
+        SlaveCore->kAtkFlg = 0;
+    }
+}
+void ccBossKyvia04::SwitchActionPattern()
+{
+    SwitchDeadCheck();
+    if (SlaveCore->kAtkFlg == 2 && !SlaveCore->CoreState) {
+        switch (AtkPatMode) {
+        case 1:
+            switch (DiscLV) {
+            case 1:
+                ChangeAction(3, 0, 4);
+                break;
+            case 2:
+                ChangeAction(3, 0, 4);
+                break;
+            case 3:
+                ChangeAction(20, 0, 4);
+                break;
+            case 4:
+                ChangeAction(20, 0, 4);
+                break;
+            }
+            AtkPatMode++;
+            break;
+        case 2:
+            switch (DiscLV) {
+            case 1:
+                ChangeAction(6, 0, 4);
+                ThunderType = 0;
+                break;
+            case 2:
+                ChangeAction(6, 0, 4);
+                ThunderType = 1;
+                break;
+            case 3:
+                ChangeAction(6, 0, 4);
+                ThunderType = 2;
+                break;
+            case 4:
+                break;
+            }
+            AtkPatMode++;
+            break;
+        case 3:
+            switch (DiscLV) {
+            case 1:
+                ChangeAction(6, 0, 4);
+                ThunderType = 0;
+                break;
+            case 2:
+                ChangeAction(20, 0, 4);
+                break;
+            case 3:
+                ChangeAction(21, 0, 4);
+                break;
+            case 4:
+                break;
+            }
+            AtkPatMode = 1;
+            break;
+        case 4:
+            ChangeAction(20, 0, 4);
+            AtkPatMode = 2;
+            break;
+        }
+        SlaveCore->kAtkFlg = 0;
+    }
+}
 void ccBossKyvia04::SwitchDeadCheck()
 {
     if (SlaveCore->kAtkFlg == 2) {
