@@ -940,7 +940,30 @@ void ccBoss03Leaf::OnThinkDie()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Init__12ccBoss03LeafFv);
+void ccBoss03Leaf::Init()
+{
+    sceVu0FVECTOR rot;
+
+    ZERO_VECTOR(rot);
+    CopyWorldPos(pos, m_objLeaf);
+    pos[2] = 0.0f;
+    sceVu0CopyVector(dirc, master->dirc);
+    sceVu0CopyVector(m_vecRot, dirc);
+    sceVu0UnitMatrix(m_matDrop);
+    rot[2] = dirc[2];
+    sceVu0RotMatrix(m_matDrop, m_matDrop, rot);
+    if (slaveID & 1) {
+        anm->SetAnm(ccsc, "ANM_ex31atc1", 0);
+    }
+    else {
+        anm->SetAnm(ccsc, "ANM_ex31atc0", 0);
+    }
+    sceVu0CopyMatrix(m_matLeaf, m_objLeaf->lwMatrix);
+    m_bAnmEnd = 0;
+    HP = maxHP;
+    m_bDrop = 1;
+    m_bExplode = 0;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkDrop__12ccBoss03LeafFv);
 void ccBoss03Leaf::OnThinkFire()
 {
