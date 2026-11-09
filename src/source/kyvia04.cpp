@@ -1552,7 +1552,90 @@ void ccBossKyvia04::Skill_Atk()
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", Skill_Atk__13ccBossKyvia04Fv);
 #endif
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", ThunderDmg__13ccBossKyvia04Fv);
+// Thunder strikes on a per-type schedule; the last one lands at ThunderTime.
+void ccBossKyvia04::ThunderDmg()
+{
+    switch (ThunderType) {
+    case 0:
+        if (actCount == 10) {
+            ThunderFlash(10, 0x50FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x31);
+        }
+        if (actCount == 25) {
+            ThunderFlash(10, 0x60FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x31);
+        }
+        if (actCount == 30) {
+            ThunderFlash(15, 0x30FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x31);
+        }
+        if (actCount == 50) {
+            ThunderFlash(10, 0x50FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x31);
+        }
+        if (actCount == 78) {
+            ThunderFlash(5, 0x60FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x31);
+        }
+        if (actCount == ThunderTime) {
+            ThunderFlash(10, 0x08FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x31);
+        }
+        break;
+    case 1:
+        if (actCount == 5) {
+            ThunderFlash(10, 0x50FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x31);
+        }
+        if (actCount == 20) {
+            ThunderFlash(10, 0x60FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x31);
+        }
+        if (actCount == 40) {
+            ThunderFlash(15, 0x30FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x31);
+        }
+        if (actCount == 55) {
+            ThunderFlash(10, 0x50FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x31);
+        }
+        if (actCount == 80) {
+            ThunderFlash(5, 0x60FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x32);
+        }
+        if (actCount == ThunderTime) {
+            ThunderFlash(10, 0x08FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x32);
+        }
+        break;
+    case 2:
+        if (actCount == 25) {
+            ThunderFlash(10, 0x50FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x31);
+        }
+        if (actCount == 50) {
+            ThunderFlash(10, 0x60FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x31);
+        }
+        if (actCount == 75) {
+            ThunderFlash(15, 0x30FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x32);
+        }
+        if (actCount == 80) {
+            ThunderFlash(10, 0x50FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x32);
+        }
+        if (actCount == 90) {
+            ThunderFlash(5, 0x60FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x32);
+        }
+        if (actCount == ThunderTime) {
+            ThunderFlash(10, 0x08FFFFFF);
+            ccBossSkillDamage(CORE_THIS, pos, 0x32);
+        }
+        break;
+    }
+}
 // Lightning flashes and thunder; returns 1 when the sequence ends.
 unsigned char ccBossKyvia04::ThunderSound()
 {
