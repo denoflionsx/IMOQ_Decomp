@@ -2699,6 +2699,9 @@ mirror and optional effect animation/clump. Fixed-array assignment in
 `GetPosRot` reproduces the native float loads and stores, unlike `memcpy` or
 interleaved element assignments.
 
+`Affect` shares the base boss's inferred HP/affect accessors and PP setter.
+Its fly-font calls omit the unit-scale defaults, as in player and fellow code.
+
 The slave constructor retains the retail `n`, `CMPSTR`, and `setP` locals.
 Its CCS name shares the relocatable `boss02CcsName` string with the guarded
 master constructor. `setP`'s native DWARF location is `$s0`; retail reports `$v0`.
@@ -2724,7 +2727,7 @@ The burst routine's local integer initializer is source-owned in `.data`.
 Character bytes are marked as byte symbols to avoid
 accidental pointer relocation.
 
-The linked partial unit contains 49 compiler-exact functions; the other 5
+The linked partial unit contains 50 compiler-exact functions; the other 4
 retain typed C++ drafts under `NON_MATCHING`. Compiler-only and placeholder
 comparisons verify the linked C++ bodies. Retail debug information retains
 `EnemyAttack`'s unused byte flag.

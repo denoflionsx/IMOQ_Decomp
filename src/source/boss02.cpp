@@ -67,7 +67,7 @@ void ccEntryCmnd(ccChar* ch);
 
 class ccDamUprStr;
 class ccEffectElement;
-ccDamUprStr* ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
+ccDamUprStr* ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx = 1.0f, float sy = 1.0f);
 void ccHitMarkDisp(ccChar* v, ccChar* p);
 void ccClearSpcCondition();
 int ccSkillCheckType(int id);
@@ -663,25 +663,45 @@ void ccBoss02::Main()
     }
 }
 
-#ifdef NON_MATCHING
+inline void SetPP(ccBossParam* p, short pp)
+{
+    p->PP = pp;
+}
+
+inline short MaxHPOf(ccChar* c)
+{
+    return c->maxHP;
+}
+
+inline short Param0Of(ccChar* c)
+{
+    return c->affectParam[0];
+}
+
+inline ccChar* PersonOf(ccChar* c)
+{
+    return c->affectPerson;
+}
+
 void ccBoss02::Affect()
 {
-    int skillType;
-    short skillID;
-    short p0;
-    short mhp;
     short hp;
+    short mhp;
+    short p0;
+    short skillID;
+    int skillType;
+
     if (affectType == 21 || (actForbid != 2 && !lockPlayer)) {
         hp = HP;
-        mhp = maxHP;
-        p0 = affectParam[0];
+        mhp = MaxHPOf(this);
+        p0 = Param0Of(this);
         switch (affectType) {
         case 1:
         case 3:
             if (!checkPartyAnnihilation() && !compulsionGameOver) {
-                ccEntryFlyFontNew(2, p0, pos, this, 1.0f, 1.0f);
+                ccEntryFlyFontNew(2, (int)p0, pos, this);
                 if (p0 >= 0) {
-                    ccHitMarkDisp(this, affectPerson);
+                    ccHitMarkDisp(this, PersonOf(this));
                     if (cheatHP) {
                         hp -= p0 / 10;
                         if (hp < mhp / 2) {
@@ -712,34 +732,38 @@ void ccBoss02::Affect()
             break;
         case 7:
         case 9:
-            ccEntryFlyFontNew(20, p0, pos, this, 1.0f, 1.0f);
+            ccEntryFlyFontNew(20, p0, pos, this);
             hp += p0;
             if (hp > mhp) {
                 hp = mhp;
             }
             HP = hp;
-            return;
+            break;
         case 13:
             ChangeAction(11, 2, 4);
             affectType = 0;
-            return;
+            break;
         case 21:
-            HP = maxHP = mhp / 10;
-            ((ccBossParam*)personality)->PP = -1;
+            maxHP = HP = mhp / 10;
+            SetPP((ccBossParam*)personality, -1);
             ((ccBossParam*)personality)->PPcount = 0;
-            return;
+            break;
         case 5:
             stop = 1;
-            return;
+            break;
         case 6:
             stop = 0;
+            break;
+        case 2:
+        case 4:
+        case 8:
+        case 10:
+        case 20:
+        case 0:
             break;
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", Affect__8ccBoss02Fv);
-#endif
 
 void ccBoss02::Think()
 {
