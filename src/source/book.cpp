@@ -1,17 +1,18 @@
 #include "include_asm.h"
 #include "source/book.h"
+#include "source/mother.h"
 #include "source/sndlib.h"
 #include "system/system.h"
 
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", book01CountLimit);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", book02CountLimit);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", book03CountLimit);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", book04CountLimit);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", book05CountLimit);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", book06CountLimit);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", book07CountLimit);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", book08CountLimit);
+int book01CountLimit[6] = { 50, 150000, 100, 300000, 150, 450000 };
+int book02CountLimit[9] = { 400, 10, 15, 800, 20, 35, 1200, 30, 55 };
+int book03CountLimit[6] = { 20, 10, 30, 25, 50, 35 };
+int book04CountLimit[3] = { 80, 160, 240 };
+int book05CountLimit[3] = { 50000, 120000, 200000 };
+int book06CountLimit[9] = { 300, 200, 15, 700, 600, 35, 1100, 1000, 55 };
+int book07CountLimit[9] = { 10, 10, 30, 25, 25, 70, 40, 40, 100 };
+int book08CountLimit[3] = { 50, 110, 170 };
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", bookServer);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", countStopMsg);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookCounterStopHelpMsg);
@@ -548,7 +549,71 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1127_6A4D60);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1128_6A4D88);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1587_6A4D98);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1592_6A4DA8);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", CheckBookLimit__4BOOKFii);
+// Clamps val to the current volume's count limit for this book and flags the overflow.
+int BOOK::CheckBookLimit(int idx, int val)
+{
+    int vol;
+
+    countOver = 0;
+    vol = volumeNum;
+    if (!vol) {
+        vol = 1;
+    }
+    vol--;
+    if (vol != 4) {
+        switch (type) {
+        case 0:
+            if (book01CountLimit[vol * 2 + idx] < val) {
+                countOver = 1;
+                return book01CountLimit[vol * 2 + idx];
+            }
+            break;
+        case 1:
+            if (book02CountLimit[vol * 3 + idx] < val) {
+                countOver = 1;
+                return book02CountLimit[vol * 3 + idx];
+            }
+            break;
+        case 2:
+            if (book03CountLimit[vol * 2 + idx] < val) {
+                countOver = 1;
+                return book03CountLimit[vol * 2 + idx];
+            }
+            break;
+        case 3:
+            if (book04CountLimit[vol + idx] < val) {
+                countOver = 1;
+                return book04CountLimit[vol + idx];
+            }
+            break;
+        case 4:
+            if (book05CountLimit[vol + idx] < val) {
+                countOver = 1;
+                return book05CountLimit[vol + idx];
+            }
+            break;
+        case 5:
+            if (book06CountLimit[vol * 3 + idx] < val) {
+                countOver = 1;
+                return book06CountLimit[vol * 3 + idx];
+            }
+            break;
+        case 6:
+            if (book07CountLimit[vol * 3 + idx] < val) {
+                countOver = 1;
+                return book07CountLimit[vol * 3 + idx];
+            }
+            break;
+        case 7:
+            if (book08CountLimit[vol + idx] < val) {
+                countOver = 1;
+                return book08CountLimit[vol + idx];
+            }
+            break;
+        }
+    }
+    return val;
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1831_6A4DE0);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", __ct__4BOOKFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Draw__4BOOKFv);
