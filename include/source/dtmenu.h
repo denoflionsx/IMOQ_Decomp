@@ -74,6 +74,7 @@ public:
     void VoiceMenu();
     void StrwinMenu();
     void VibrationMenu();
+    void SaveSelMenu();
     void Disp();
     void ExceptionDisp();
     void ControllerMenuDisp();

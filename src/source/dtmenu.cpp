@@ -23,6 +23,8 @@ extern char* dialogVoice;
 extern char* strwinMenuInfo[];
 extern char* dialogOnOff;
 extern char* vibrationMenuInfo[];
+extern char* dialogDefault;
+extern char* clearFlagStr[];
 
 void fontOnFlip();
 void fontOffFlip();
@@ -461,7 +463,91 @@ void ccDtMenu::FadeMenu()
         break;
     }
 }
-INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", SaveSelMenu__8ccDtMenuFv);
+// Asks whether to save before leaving; the help text depends on the volume.
+void ccDtMenu::SaveSelMenu()
+{
+    ccMenuList* ml = &menuListDt[menu];
+    int key;
+    char* str;
+    int n;
+    char* m1;
+    char* m2;
+
+    switch (proccess) {
+    case 0:
+        str = dialogDefault;
+        menuKanji->Extract(str);
+        ml->select = 0;
+        proccess++;
+        break;
+    case 1:
+        Select(0, 0);
+        if (ccSys->pad[0].push & saveData->assignPADcancel) {
+            if (GameStatus(game) != 1) {
+                ccSeOn(0x13);
+            }
+            else {
+                ccSeOn(7);
+            }
+            key = saveData->assignPADcancel;
+        }
+        else if (ccSys->pad[0].push & saveData->assignPADok) {
+            if (GameStatus(game) != 1) {
+                ccSeOn(0x12);
+            }
+            else {
+                ccSeOn(4);
+            }
+            key = saveData->assignPADok;
+        }
+        else {
+            key = 0;
+        }
+        if (key == saveData->assignPADok) {
+            if (ml->select == 1) {
+                menuNext = -1;
+                menuStatus = 3;
+                if (still == 1) {
+                    ccWakeAllThread();
+                    Disp();
+                    ccBreathThread(1);
+                    still = 0;
+                    fontOnFlip();
+                    menuLayer->OnFlipExcept();
+                }
+            }
+            else {
+                menuNext = 9;
+                menuListDt[menuNext].prev = menu;
+                proccess = 0;
+                waitCount = 0;
+                menuStatus = 3;
+                menuWindow->InitCursol(1);
+            }
+        }
+        else if (key == saveData->assignPADcancel) {
+            menuNext = -1;
+            menuStatus = 3;
+                if (still == 1) {
+                    ccWakeAllThread();
+                    Disp();
+                    ccBreathThread(1);
+                    still = 0;
+                    fontOnFlip();
+                    menuLayer->OnFlipExcept();
+                }
+        }
+        break;
+    }
+    n = volumeNum - 1;
+    if (n < 0) {
+        n = 0;
+    }
+    str = clearFlagStr[n];
+    m2 = ccKanjiStrSeparate(str, 2);
+    m1 = ccKanjiStrSeparate(str, 1);
+    ccMsg->DispInfo(ccKanjiStrSeparate(str, 0), m1, m2, 0);
+}
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", SaveMenu__8ccDtMenuFv);
 INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit2394);
 INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit2395);
