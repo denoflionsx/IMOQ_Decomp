@@ -472,6 +472,10 @@ public:
     void Duplicate(unsigned int dup);
 #ifdef LIBCC3D_IMPL
     // Provisional header boundary: extra declarations change MWCC literal ordering.
+    ccModel(ccModelChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum)
+    {
+        Init(chunk, boneObjTbl, boneObjNum);
+    }
     void Copy(const ccModel& orig);
     void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
     void ChangeTex(ccTexChunk* texChunk, ccTexChunk* check);
@@ -506,6 +510,7 @@ public:
 #endif
 #ifdef LIBCC3D_IMPL
     void SetModel(ccModel* model);
+    void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
 #endif
 }; /* size 0xb0 */
 typedef char check_size_ccObj[sizeof(ccObj) == 0xb0 ? 1 : -1];
