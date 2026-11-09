@@ -356,27 +356,21 @@ ccTexChunk::~ccTexChunk()
         bltGrpChunk->DelChunk(this);
     }
 }
-#ifndef NON_MATCHING
-// Emitted by the compiler for SetBltData's new[].
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", __ct__9ccBltDataFv);
-#endif
 void ccTexChunk::AddBltGrp(ccChunkIndex* index)
 {
     bltGrpChunk = ccBltGrpChunk::SearchChunk(index);
     bltGrpChunk->AddChunk(this);
     dupGrpChunk = 1;
 }
-#ifdef NON_MATCHING
-// The width and height shifts use different registers.
 void ccTexChunk::SetBltData(ccTexChunkDesc* desc)
 {
     unsigned short w;
     unsigned short h;
     int i;
 
-    flag = desc->flag & 0x1D;
     w = 1 << desc->tw;
     h = 1 << desc->th;
+    flag = desc->flag & 0x1D;
     this->w = w;
     this->h = h;
     mipmap = desc->mipmap;
@@ -408,9 +402,6 @@ void ccTexChunk::SetBltData(ccTexChunkDesc* desc)
     }
     SetBuffAdrs(desc->pos);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetBltData__10ccTexChunkFP14ccTexChunkDesc);
-#endif
 void ccTexChunk::DelBltData()
 {
     if (dupBltData && bltData) {
@@ -525,8 +516,6 @@ void ccBltGrpChunk::AddChunk(ccClutChunk* chunk)
     now->next = clutRoot;
     clutRoot = now;
 }
-#ifdef NON_MATCHING
-// The emptiness flag fills a different delay slot.
 void ccBltGrpChunk::DelChunk(ccTexChunk* chunk)
 {
     ccBltGrpTexList* now;
@@ -550,11 +539,6 @@ void ccBltGrpChunk::DelChunk(ccTexChunk* chunk)
         delete this;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", DelChunk__13ccBltGrpChunkFP10ccTexChunk);
-#endif
-#ifdef NON_MATCHING
-// The emptiness flag fills a different delay slot.
 void ccBltGrpChunk::DelChunk(ccClutChunk* chunk)
 {
     ccBltGrpClutList* now;
@@ -578,9 +562,6 @@ void ccBltGrpChunk::DelChunk(ccClutChunk* chunk)
         delete this;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", DelChunk__13ccBltGrpChunkFP11ccClutChunk);
-#endif
 void ccBltGrpChunk::LockBlt()
 {
     ccBltGrpTexList* tnow;
@@ -613,8 +594,21 @@ void ccBltGrpChunk::UnlockBlt()
         }
     }
 }
-#ifdef NON_MATCHING
-// Retail loads the mipmap count before the lock test.
+// Queues a transfer unless the data is locked.
+static inline void LoadUnlocked(ccBltData* blt, ccLayer* layer, int num)
+{
+    if (~blt->flag & 2) {
+        blt->MakePacketLoadDataSub(layer, num, 0);
+    }
+}
+
+static inline void LoadUnlocked(ccBltData* blt, ccLayer* layer)
+{
+    if (~blt->flag & 2) {
+        blt->MakePacketLoadDataSub(layer, 0);
+    }
+}
+
 // Queues uploads for every unlocked texture and CLUT in the group.
 void ccBltGrpChunk::MakePacketLoadData(ccLayer* layer)
 {
@@ -622,19 +616,16 @@ void ccBltGrpChunk::MakePacketLoadData(ccLayer* layer)
     ccBltGrpClutList* cnow;
 
     for (tnow = texRoot; tnow; tnow = tnow->next) {
-        if (tnow->texChunk->bltData && (~tnow->texChunk->bltData->flag & 2)) {
-            tnow->texChunk->bltData->MakePacketLoadDataSub(layer, tnow->texChunk->mipmap + 1, 0);
+        if (tnow->texChunk->bltData) {
+            LoadUnlocked(tnow->texChunk->bltData, layer, tnow->texChunk->mipmap + 1);
         }
     }
     for (cnow = clutRoot; cnow; cnow = cnow->next) {
-        if (cnow->clutChunk->bltData && (~cnow->clutChunk->bltData->flag & 2)) {
-            cnow->clutChunk->bltData->MakePacketLoadDataSub(layer, 0);
+        if (cnow->clutChunk->bltData) {
+            LoadUnlocked(cnow->clutChunk->bltData, layer);
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", MakePacketLoadData__13ccBltGrpChunkFP7ccLayer);
-#endif
 ccCoord::ccCoord()
 {
     sceVu0UnitMatrix(matrix);
@@ -1195,18 +1186,14 @@ void ccOmniLight::Init(ccLightChunk* c)
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", CheckRange__11ccOmniLightFP14ccLightSetInfoPf);
 inline void ccTex::Set(ccTexChunk* t)
 {
-    ccChunkBasis* clut;
-
     texChunk = t;
     if (t && t->clutIndex) {
-        clut = t->clutIndex->chunk;
-        clutChunk = (!clut || (int)clut == 4) ? 0 : (ccClutChunk*)clut;
-        dupFlag = 0;
+        clutChunk = (ccClutChunk*)GetChunk(t->clutIndex);
     }
     else {
         clutChunk = 0;
-        dupFlag = 0;
     }
+    dupFlag = 0;
 }
 
 inline void ccTex::Change(ccTexChunk* t)
@@ -1217,8 +1204,6 @@ inline void ccTex::Change(ccTexChunk* t)
     }
 }
 
-#ifdef NON_MATCHING
-// The CLUT and dupFlag stores fill different delay slots.
 void ccMaterial::Init(ccMaterialChunk* chunk)
 {
     if (chunk) {
@@ -1245,9 +1230,6 @@ void ccMaterial::Init(ccMaterialChunk* chunk)
         tex.dupFlag = 0;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Init__10ccMaterialFP15ccMaterialChunk);
-#endif
 void ccMmat::Init(ccMmatChunk* chunk)
 {
     vertexNum = chunk->vertexNum;
@@ -1506,8 +1488,6 @@ void ccModel::SetUseMaterialTbl()
     }
     delete[] create;
 }
-#ifdef NON_MATCHING
-// Retail keeps a dead copy of the S_ZENABLE shift after filling the branch delay slot.
 void ccModel::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
 {
     switch (state) {
@@ -1522,11 +1502,10 @@ void ccModel::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
             test = (test & ~0x300F) | 0x100B;
         }
         break;
+    default:
+        return;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetRenderState__7ccModelF20CC_RENDER_STATE_TYPEi);
-#endif
 void ccMorpher::SetTarget(ccModel* model, float rate, int num)
 {
     targetTbl[num].targetModel = model;
@@ -1623,17 +1602,12 @@ void ccObj::SetModel(ccModel* model)
     dupModel = 0;
     this->model = model;
 }
-#ifdef NON_MATCHING
-// Retail inlines ccModel::SetRenderState, which is still assembly.
 void ccObj::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
 {
     if (model) {
         model->SetRenderState(state, value);
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetRenderState__5ccObjF20CC_RENDER_STATE_TYPEi);
-#endif
 void ccPart::Init(ccPartChunk* chunk)
 {
     ccstag = 0xD00;
@@ -1681,8 +1655,6 @@ void ccEff::ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check)
         tex.clutChunk = clutChunk;
     }
 }
-#ifdef NON_MATCHING
-// Retail keeps dead copies of instructions moved into branch delay slots.
 void ccEff::SetRenderState(CC_RENDER_STATE_TYPE type, int value)
 {
     switch (type) {
@@ -1697,13 +1669,10 @@ void ccEff::SetRenderState(CC_RENDER_STATE_TYPE type, int value)
             test = (test & ~0x300F) | 0x100B;
         }
         break;
+    default:
+        return;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetRenderState__5ccEffF20CC_RENDER_STATE_TYPEi);
-#endif
-#ifdef NON_MATCHING
-// Matches once ccEff::SetRenderState is C, since retail inlines it.
 void ccEff::SetBlendType(int type)
 {
     *(unsigned long*)&alpha = alphaBlendTbl[type];
@@ -1716,9 +1685,6 @@ void ccEff::SetBlendType(int type)
         flag |= 0x20;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetBlendType__5ccEffFi);
-#endif
 void ccEff::Draw(float* pos, unsigned short frame)
 {
     this->pos[0] = pos[0];
@@ -1748,15 +1714,10 @@ void ccEffObj::ChangeClut(ccClutChunk* clutChunk, ccClutChunk* chunk)
 {
     eff.ChangeClut(clutChunk, chunk);
 }
-#ifdef NON_MATCHING
-// Retail inlines ccEff::SetRenderState, which is still assembly.
 void ccEffObj::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
 {
     eff.SetRenderState(state, value);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetRenderState__8ccEffObjF20CC_RENDER_STATE_TYPEi);
-#endif
 void ccEffObj::DrawNoAnm()
 {
     if (pat != 0xFFFF) {
@@ -2205,8 +2166,11 @@ void ccClump::ChangeClut(ccClutChunk* clutChunk, ccMaterialChunk* check)
         }
     }
 }
-#ifdef NON_MATCHING
-// Loop-invariant setup is hoisted in a different order.
+// Sets the GS PRIM fog-enable bit (FGE, bit 5).
+inline int FogPrim(int prim, int sw)
+{
+    return (prim & ~0x20) | ((sw & 0xFFFF) << 5);
+}
 void ccClump::SetFogSw(int sw)
 {
     int i;
@@ -2217,14 +2181,11 @@ void ccClump::SetFogSw(int sw)
             ((ccObj*)objTbl[i])->fogSW = sw;
             break;
         case 0xE00:
-            ((ccEffObj*)objTbl[i])->eff.SetPrim((((ccEffObj*)objTbl[i])->eff.GetPrim() & ~0x20) | ((sw & 0xFFFF) << 5));
+            ((ccEffObj*)objTbl[i])->eff.SetPrim(FogPrim(((ccEffObj*)objTbl[i])->eff.GetPrim(), sw));
             break;
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetFogSw__7ccClumpFi);
-#endif
 void ccClump::SetShadowSw(int sw)
 {
     int i;
@@ -2516,8 +2477,6 @@ void ccModelDmaData_SetDmaTag(ccMmat* mmat, unsigned short type)
     ccModelDmaTag_SetColor(mmat->dmaTagData, mmat->vertexNum, type, mmat->colorData);
     ccModelDmaTag_SetST(mmat->dmaTagData, mmat->vertexNum, type, mmat->stData);
 }
-#ifdef NON_MATCHING
-// The fog color is loaded into a different temporary register.
 // Mixes the blend and fog colors by depth. fog receives the GS fog coefficient (0-255).
 static void ccSetFogBlendColor(float& fog, unsigned int& fogCol, float zz, int flag)
 {
@@ -2559,9 +2518,6 @@ static void ccSetFogBlendColor(float& fog, unsigned int& fogCol, float zz, int f
     fogCol = r0 + (g0 << 8) + (b0 << 16);
     fog = 2.55f * (100.0f - ((br > fr) ? br : fr));
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccSetFogBlendColor__FRfRUifi);
-#endif
 // Splices head..tail into the DMA chain after tag, stepping past CNT/REF-style payloads.
 inline void AddPacketAfter(_sceDmaTag* tag, _sceDmaTag* head, _sceDmaTag* tail)
 {
@@ -2582,12 +2538,31 @@ static inline unsigned int GetMaterialUV(ccMaterial* material)
 }
 
 #ifdef NON_MATCHING
-// Retail hoists the tag constants and the chain-tail address above the tag stores.
+// Retail colors AddPacketAfter's tail before its tag.
+static inline void SetModelPacket(ccModel_ModelPacket* pk, _sceDmaTag* data, unsigned int uv)
+{
+    *(u_long128*)&pk->d0.callTag = 0;
+    pk->d0.callTag.id = 0x50;
+    pk->d0.callTag.qwc = 2;
+    pk->d0.callTag.next = data;
+    *(u_long128*)&pk->d1.nextTag = 0;
+    pk->d1.nextTag.id = 0x20;
+    pk->d1.nextTag.qwc = 0;
+    AddPacketAfter((_sceDmaTag*)&pk->d0, (_sceDmaTag*)&pk->d1, (_sceDmaTag*)&pk->d1);
+    pk->d0.vif0[0] = 0x11000000;
+    pk->d0.vif0[1] = 0x05000000;
+    pk->d0.vif0[2] = 0x01000104;
+    pk->d0.vif0[3] = 0x30000000;
+    pk->d0.vif0[4] = (uv >> 4) & 0xFF;
+    pk->d0.vif0[5] = (uv >> 20) & 0xFF;
+    *(float*)&pk->d0.vif0[6] = 1.0f / 16.0f;
+    *(float*)&pk->d0.vif0[7] = 1.0f;
+}
+
 // Builds the mesh's DMA tags on first use, then queues a CALL with the texture-offset row.
 _sceDmaTag* ccSetModelPacket(ccDrawModelParam* param)
 {
     ccModel_ModelPacket* pk;
-    unsigned int uv;
 
     if (!param->dmaTagData) {
         param->dmaTagData = (_sceDmaTag*)param->layer->packetCtrl.GetWork(ccModelDmaTag_GetUseSize(param->vertexNum, param->type));
@@ -2602,23 +2577,7 @@ _sceDmaTag* ccSetModelPacket(ccDrawModelParam* param)
     }
     pk = (ccModel_ModelPacket*)param->layer->packetCtrl.GetWork(sizeof(ccModel_ModelPacket));
     if (pk) {
-        uv = GetMaterialUV(param->mmat->material);
-        *(u_long128*)&pk->d0.callTag = 0;
-        pk->d0.callTag.id = 0x50;
-        pk->d0.callTag.qwc = 2;
-        pk->d0.callTag.next = param->dmaTagData;
-        *(u_long128*)&pk->d1.nextTag = 0;
-        pk->d1.nextTag.id = 0x20;
-        pk->d1.nextTag.qwc = 0;
-        AddPacketAfter(&pk->d0.callTag, &pk->d1.nextTag, &pk->d1.nextTag);
-        pk->d0.vif0[0] = 0x11000000;
-        pk->d0.vif0[1] = 0x05000000;
-        pk->d0.vif0[2] = 0x01000104;
-        pk->d0.vif0[3] = 0x30000000;
-        pk->d0.vif0[4] = (uv >> 4) & 0xFF;
-        pk->d0.vif0[5] = (uv >> 20) & 0xFF;
-        *(float*)&pk->d0.vif0[6] = 1.0f / 16.0f;
-        *(float*)&pk->d0.vif0[7] = 1.0f;
+        SetModelPacket(pk, param->dmaTagData, GetMaterialUV(param->mmat->material));
     }
     return &pk->d0.callTag;
 }
@@ -2843,16 +2802,11 @@ void ccClump::Draw()
     }
 }
 
-#ifdef NON_MATCHING
 static inline float ccAbs(float x)
 {
-    if (x < 0.0f) {
-        x = -x;
-    }
-    return x;
+    return x < 0.0f ? -x : x;
 }
 
-// Retail loads the pivot magnitude before the candidate.
 // General 4x4 inverse by Gauss-Jordan elimination with partial pivoting.
 void sceVu0InversMatrix2(sceVu0FMATRIX m0, sceVu0FMATRIX m2)
 {
@@ -2900,7 +2854,4 @@ void sceVu0InversMatrix2(sceVu0FMATRIX m0, sceVu0FMATRIX m2)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", sceVu0InversMatrix2__FPA4_fPA4_f);
-#endif
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", DrawBoneType__7ccModelFP16ccDrawModelParam);
