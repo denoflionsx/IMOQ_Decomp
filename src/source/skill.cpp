@@ -285,12 +285,11 @@ void ccSeSetParamSPC(unsigned int, ccChar*);
 ccSkillParam* ccGetSkillParam(int);
 int ccSkillCheckType(int);
 
-#ifdef NON_MATCHING
 void ccThSkill(void* data)
 {
-    ccSkill* np;
-    ccSkill* sp;
     ccTscb* tsm;
+    ccSkill* sp;
+    ccSkill* np;
     tsm = (ccTscb*)data;
     tsm->name = "SKILL";
     tsm->func = ccThSkillDelete;
@@ -311,9 +310,6 @@ void ccThSkill(void* data)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", ccThSkill__FPv);
-#endif
 
 void ccThSkillDelete(void*)
 {
@@ -327,11 +323,10 @@ void ccThSkillDelete(void*)
     }
 }
 
-#ifdef NON_MATCHING
 int ccSkillCheck(ccChar* cp)
 {
-    ccSkill* np;
     ccSkill* sp;
+    ccSkill* np;
     sp = SkillEntryTop;
     while (sp) {
         np = sp->next;
@@ -344,9 +339,6 @@ int ccSkillCheck(ccChar* cp)
     }
     return 0;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", ccSkillCheck__FP6ccChar);
-#endif
 
 int ccSkillCostCheck(ccChar* cp, int id)
 {
@@ -672,13 +664,11 @@ ccSkill::~ccSkill()
     SkillEntryNum--;
 }
 
-#ifdef NON_MATCHING
 int ccSkill::Main()
 {
     int flag;
-    flag = endFlag;
-    if (flag) {
-        return (char)flag;
+    if (endFlag) {
+        return (char)endFlag;
     }
     if (creator && (!ccCheckTarget(creator) || (creator->condition.dead != 0 && creator->condition.dead != 1))) {
         if (ID == 1) {
@@ -911,11 +901,7 @@ int ccSkill::Main()
     count++;
     return endFlag;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", Main__7ccSkillFv);
-#endif
 
-#ifdef NON_MATCHING
 void ccSkill::NoteEventAffect(unsigned int a)
 {
     short p3;
@@ -933,10 +919,10 @@ void ccSkill::NoteEventAffect(unsigned int a)
         break;
     case 2:
     case 4:
+        p3 = 0;
+        p2 = 0;
+        p1 = 1;
         if (ccCheckTarget(target)) {
-            p3 = 0;
-            p2 = 0;
-            p1 = 1;
             target->EntryAffect(creator, a, p1, p2, p3);
         }
         break;
@@ -948,11 +934,14 @@ void ccSkill::NoteEventAffect(unsigned int a)
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", NoteEventAffect__7ccSkillFUi);
-#endif
 
-#ifdef NON_MATCHING
+static inline void SpcSeOn(ccChar* ch, unsigned int param)
+{
+    if (ch->base->type & 7) {
+        ccSeSetParamSPC(param, ch);
+    }
+}
+
 void ccSkillCheckNote(ccAnmNote* note)
 {
     ccSkill* sp;
@@ -963,22 +952,17 @@ void ccSkillCheckNote(ccAnmNote* note)
     case 0x8002:
         effPhysicalSkillHitShockWave(sp->tPos, atr);
         break;
+    case 0x8003:
+        break;
     case 0x8005:
         sp->NoteEventAffect(note->param);
         break;
     case 1:
     case 2:
-        if (sp->creator->base->type & 7) {
-            ccSeSetParamSPC(note->param, sp->creator);
-        }
-        break;
-    case 0x8003:
+        SpcSeOn(sp->creator, note->param);
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", ccSkillCheckNote__FP9ccAnmNote);
-#endif
 
 int ccSkillCheckTypeAttribute(int type)
 {
