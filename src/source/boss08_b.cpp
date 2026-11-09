@@ -365,8 +365,6 @@ ccBoss08_b::BODYELEMENT_T::BODYELEMENT_T()
 {
 }
 
-#ifdef NON_MATCHING
-// Deleting m_cmpBarrier passes no deleting flag; ccObj's destructor is not declared yet.
 ccBoss08_b::~ccBoss08_b()
 {
     delete anm;
@@ -376,9 +374,6 @@ ccBoss08_b::~ccBoss08_b()
     delete m_cmpBarrier;
     delete clump;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", __dt__10ccBoss08_bFv);
-#endif
 
 inline short MaxHPOf(ccChar* c)
 {

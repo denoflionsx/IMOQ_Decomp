@@ -373,6 +373,7 @@ public:
     int CheckBoundingBox();
 #ifdef CCOBJ_DRAW
     // Provisional header boundary: extra declarations change MWCC literal ordering.
+    ~ccObj();
     void Init(ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum);
     void Draw(float t);
 #endif
