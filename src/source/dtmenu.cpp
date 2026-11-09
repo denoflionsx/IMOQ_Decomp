@@ -1,4 +1,5 @@
 #define DTMENU_IMPL
+#define CCSCFADE_FADE_DEFAULTS
 #define CCSAVEDATA_SOUND_ENV
 
 #include "include_asm.h"
@@ -641,7 +642,7 @@ void ccDtMenu::SystemMenu()
         ccSys->spadAdrs = (unsigned int)str;
         if (GameStatus(game) != 1) {
             if (fade == -1) {
-                fade = menuFade->EntryFade(6, 0, 0x60000000, 0.0f, 0.0f, 512.0f, 448.0f);
+                fade = menuFade->EntryFade(6, 0, 0x60000000);
             }
         }
         else {
@@ -1724,13 +1725,12 @@ void ccDtMenu::ResetMenu()
     }
 }
 // Closing: dims the screen, waits for the caller to finish, then fades back in.
-#ifdef NON_MATCHING
 void ccDtMenu::FadeMenu()
 {
     switch (proccess) {
     case 0:
         if (fade == -1) {
-            fade = menuFade->EntryFade(6, 0, 0x60000000, 0.0f, 0.0f, 512.0f, 448.0f);
+            fade = menuFade->EntryFade(6, 0, 0x60000000);
         }
         menuStatus = 0;
         proccess++;
@@ -1759,9 +1759,6 @@ void ccDtMenu::FadeMenu()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", FadeMenu__8ccDtMenuFv);
-#endif
 // Asks whether to save before leaving; the help text depends on the volume.
 void ccDtMenu::SaveSelMenu()
 {
