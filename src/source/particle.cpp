@@ -150,6 +150,17 @@ extern ccParticle particles[2000];
 extern ccParticle particlesStr[150];
 extern ccParticleGeneratorParam particleGeneratorTbl[];
 
+// Up to four generators per effect; sync 2 and 3 lift a synced generator to the
+// character's head or half its height.
+class ccParticleEffectParam {
+public:
+    /* 0x00 */ signed short sync[4];
+    /* 0x08 */ signed short geneNum[4];
+    /* 0x10 */ float offset[4];
+}; /* size 0x20 */
+
+extern ccParticleEffectParam particleEffectTbl[];
+
 void ccParticleCtrlAddGenerator(ccParticleGenerator* gp);
 void ccParticleCtrlParticleCountUp();
 ccParticle* ccParticleCtrlGenerateParticle();
@@ -793,7 +804,47 @@ void deleteConditionEffect(ccConditionEffect* ce)
         delete ce;
     }
 }
+#ifdef NON_MATCHING
+// Retail recomputes the table index after each allocation.
+void startParticleEffect(ccChar* cp, int num)
+{
+    int i;
+    ccParticleGenerator* gp;
+    sceVu0FVECTOR pos;
+    float head;
+    float half;
+    ccParticleEffectParam* ep;
+
+    head = cp->base->height;
+    half = 0.5f * head;
+    ep = &particleEffectTbl[num];
+    for (i = 0; i < 4; i++) {
+        if (ep->geneNum[i] != -1) {
+            gp = new ccParticleGenerator(&particleGeneratorTbl[ep->geneNum[i]], 0, 0, 0, 0);
+            if (gp->gSyncFlag) {
+                *(u_long128*)pos = 0;
+                pos[2] = ep->offset[i];
+                if (ep->sync[i] == 2) {
+                    pos[2] += head;
+                }
+                else if (ep->sync[i] == 3) {
+                    pos[2] += half;
+                }
+                sceVu0CopyVector(gp->offset, pos);
+                SetSyncPos(gp, cp->pos);
+            }
+            else {
+                sceVu0CopyVector(pos, cp->pos);
+                pos[2] += ep->offset[i];
+                sceVu0CopyVector(gp->pos, pos);
+            }
+            ccParticleCtrlAddGenerator(gp);
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", startParticleEffect__FP6ccChari);
+#endif
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", startParticleEffect2__FPA4_fPA4_fiPi);
 void startParticleGenerator(ccParticleGenerator* gp)
 {
