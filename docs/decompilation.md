@@ -2406,3 +2406,46 @@ checksums pass.
 The native rodata ends after the six-entry switch table at `0x34A868`.
 Retail section symbols place the following `"C"` string with `impure_data`;
 the YAML now assigns that interval to the existing `sdk/impure` data unit.
+
+## Motion compensation and picture decoding
+
+`sdk/_motionComp0.c` reconstructs all 65 entry points from typed m2c, retail
+assembly, and the [ICO MPEG reference](https://github.com/nathanialf/ico-pc/blob/main/sce/libmpeg/mpc.c).
+The game passes a decoder pointer where the reference uses globals. Typed
+records recover the `0x10C0` decoder, `0x68` reference image, `0x140`
+macroblock record, and `0x1C` interpolation descriptor. The 16 luma/chroma
+variants keep packed halfword arithmetic in MMI primitives and row/plane
+control in C. They retain zero-row handling for vertical interpolation,
+macroblock boundary skips, and the different signed-positive rounding biases.
+The `_rix_111` kernel changes its interpolation bias from two to one after
+the first output row, reusing the register for the averaging bias. The draft
+retains that behavior across the macroblock boundary. The two pixel-pack
+routines retain wrapping halfword addition and signed clamping to `0..255`.
+
+EE timestamps use `long`, matching the public MPEG declarations. Substituting
+`long long` changes alias analysis despite the identical 64-bit size: the
+presentation-timestamp store must precede the subsequent `ptsGap` reload.
+The native `_markOutput` has no consumed return value and matches as `void`.
+`_updateTempTackData` initializes its tracking locals on every call in this
+version; the reference's persistent locals would change behavior. DMA setup
+retains interrupt exclusion, and the reference-image chain keeps its `sync`
+before starting channel 9. Callback payloads use the shared typed union.
+
+The 168-byte writable data section retains the two private dispatch tables
+and the global `_isDirty` and `_showCount` arrays. Its 104 non-pointer bytes
+match retail, and all 16 pointers remain section-relative relocations. The
+function-local DMA tag buffer retains 512 bytes with 64-byte alignment.
+Splat's inferred `D_20000020` is a tag stride or reply-member offset after
+selecting an uncached alias, rather than a linked address; symbol metadata
+now ignores that false pointer alongside the existing adjacent offsets.
+
+EE GCC 2.9 with assembler 2.96 reproduces 24 ordinary decoder routines
+exactly in the compiler-only object. The whole unit remains an unlinked C draft: packed interpolation
+and packing differ in register allocation and scheduling, and the C vector
+kernels also leave a persistent GCC register-precision mask that changes
+some later saved registers from doubleword to quadword accesses. No compiler
+state workaround is selected. Retail embeds `_maxval` inside `_copyRefImage`'s
+text; the draft's relocatable constant is in rodata, so that placement remains
+unresolved. The extracted reference treats this mixed code/data function as
+data and currently reports 64 functions for the 65 entry points. YAML text
+and data ownership remain with the original assembly, with no source credit.
