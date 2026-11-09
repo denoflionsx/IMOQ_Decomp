@@ -1,5 +1,6 @@
 void ccSetColor(float* vec, unsigned int col, float rate);
 void a2m(float (*m)[4], float* axis);
+void m2a(float* a, float (*m)[4]);
 void ccSetBlendColor(float* vec, unsigned int col0, unsigned int col1, float rate);
 
 unsigned int ccAnmCtrlColor_GetSize(unsigned int flag)
@@ -464,4 +465,97 @@ void ccAnmCtrlRot_Set(float (*m0)[4], char*& work, unsigned int time, unsigned i
     }
     }
 }
+#ifdef NON_MATCHING
+// Retail spills frameMax and keeps &rot[1] and &rot[2] in saved registers.
+// Converts degrees through the 16-bit angle representation. The angle is stored and
+// reloaded as a short; the pointer keeps it in memory.
+static inline float AngleRad(float deg)
+{
+    signed short t;
+    signed short* p;
+
+    p = &t;
+    *p = 182.04445f * deg;
+    return 9.58738e-05f * *p;
+}
+
+// Keyed rotations are stored as the axis-angle step from each key to the next.
+void* ccAnmCtrlRot_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, unsigned int flag, unsigned int frameMax)
+{
+    unsigned int i;
+    unsigned int keyNum;
+    void* fix;
+    unsigned int t0;
+    unsigned int t1;
+    unsigned int tf;
+    ccAnmCtrlRotLiner* liner;
+    sceVu0FVECTOR rot;
+    sceVu0FMATRIX m0;
+    sceVu0FMATRIX m1;
+    sceVu0FMATRIX md;
+    sceVu0FVECTOR a;
+
+    switch (flag & 7) {
+    case 1:
+        fix = dataPtr;
+        *((float*&)dataPtr)++ = readPtr->ReadFloat();
+        *((float*&)dataPtr)++ = readPtr->ReadFloat();
+        *((float*&)dataPtr)++ = readPtr->ReadFloat();
+        return fix;
+    case 2: {
+        unsigned int total;
+
+        keyNum = readPtr->ReadU32() - 1;
+        t1 = readPtr->ReadU32() << 8;
+        tf = t1 ? 1 : 0;
+        total = keyNum + tf;
+        liner = (ccAnmCtrlRotLiner*)ccMalloc((total + 1) * sizeof(ccAnmCtrlRotLinerKey) + 0x50);
+        if (tf) {
+            liner->keyTbl[0].time = t1;
+            liner->keyTbl[0].axis[0] = 0.0f;
+            liner->keyTbl[0].axis[1] = 0.0f;
+            liner->keyTbl[0].axis[2] = 0.0f;
+            liner->keyTbl[0].axis[3] = 0.0f;
+        }
+        rot[0] = AngleRad(readPtr->ReadFloat());
+        rot[1] = AngleRad(readPtr->ReadFloat());
+        rot[2] = AngleRad(readPtr->ReadFloat());
+        rot[3] = 0.0f;
+        sceVu0UnitMatrix(m0);
+        sceVu0RotMatrix(m0, m0, rot);
+        liner->keyNum = keyNum;
+        sceVu0CopyMatrix(liner->mat, m0);
+        for (i = tf; i < total; i++) {
+            t0 = t1;
+            t1 = readPtr->ReadU32() << 8;
+            rot[0] = AngleRad(readPtr->ReadFloat());
+            rot[1] = AngleRad(readPtr->ReadFloat());
+            rot[2] = AngleRad(readPtr->ReadFloat());
+            sceVu0UnitMatrix(m1);
+            sceVu0RotMatrix(m1, m1, rot);
+            sceVu0TransposeMatrix(md, m0);
+            sceVu0MulMatrix(md, m1, md);
+            m2a(a, md);
+            liner->keyTbl[i].time = t1 - t0;
+            liner->keyTbl[i].axis[0] = a[0];
+            liner->keyTbl[i].axis[1] = a[1];
+            liner->keyTbl[i].axis[2] = a[2];
+            liner->keyTbl[i].axis[3] = a[3];
+            sceVu0CopyMatrix(m0, m1);
+        }
+        if (t1 < frameMax << 8) {
+            liner->keyNum++;
+            liner->keyTbl[i].time = t1 - (frameMax << 8);
+            liner->keyTbl[i].axis[0] = a[0];
+            liner->keyTbl[i].axis[1] = a[1];
+            liner->keyTbl[i].axis[2] = a[2];
+            liner->keyTbl[i].axis[3] = a[3];
+        }
+        return liner;
+    }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ccAnmCtrlRot_SetCtrl__FP14ccStreamReaderRPUcUiUi);
+#endif
