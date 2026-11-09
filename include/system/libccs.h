@@ -148,6 +148,7 @@ public:
     void DelSceneObject();
     void PrtDebugStatus(int lx, int ly);
     void MakeAnimeIndex(ccAnmChunk* anmChunk);
+    void DecodeFrameSection();
 #endif
 }; /* size 0x190 */
 typedef char check_size_ccStream[sizeof(ccStream) == 0x190 ? 1 : -1];

@@ -16,6 +16,7 @@
 #include "system/ringbuff.h"
 #include "system/shadow.h"
 #include "system/syspcm.h"
+#include "system/sysview.h"
 #include "system/thread.h"
 #include "system/syslayer.h"
 #include "system/sysmem.h"
@@ -825,7 +826,82 @@ ccTscb* ccStream::PlayScene(unsigned int pri, void* func, unsigned int flag)
     sceneTscb->param[3] = flag;
     return sceneTscb;
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", PlaySceneMain__8ccStreamFP6ccTscbPvUi);
+// flag bit 0 loops the scene, bit 1 prints its status, and bit 2 holds the last frame.
+void ccStream::PlaySceneMain(ccTscb* tscb, void* func, unsigned int flag)
+{
+    if (state & 0x80) {
+        ccPcmSound::active->StartPlay();
+    }
+    do {
+    top:
+        if (!(state & 0x10)) {
+            ccStreamDrawLayer* dl;
+
+            // Layers stay hidden while the frame is decoded.
+            for (dl = drawLayerList->root; dl; dl = dl->next) {
+                ccLayer* l = dl->layer;
+
+                if (++l->flipFlag > 126) {
+                    l->flipFlag = 126;
+                }
+            }
+            DecodeFrameSection();
+            for (ccStreamDrawLayer* dl2 = drawLayerList->root; dl2; dl2 = dl2->next) {
+                ccLayer* l = dl2->layer;
+
+                if (--l->flipFlag < 0) {
+                    l->flipFlag = 0;
+                }
+            }
+        }
+        tscb->Breath(1);
+        if (ctrl & 0x10) {
+            ctrl &= ~0x10;
+            goto end;
+        }
+        if (func) {
+            ((void (*)(ccStream*))func)(this);
+        }
+        if (funcNoteProcess) {
+            for (ccAnmNote* note = noteRoot; note; note = note->next) {
+                funcNoteProcess(note);
+            }
+        }
+        {
+            ccDrawEnv* env = ccDrawEnv::active;
+            ccLayer* layer = ccLayer::active;
+
+            ccDrawEnv::active = drawEnv;
+            ccLayer::active = defaultLayer;
+            cptr->SetMatrix_PosRotXYZDebug(camPos, camRot, debugCam.mat);
+            defaultLayer->view->SetView(*cptr, 0);
+            sceVu0CopyVector(drawEnv->lightColor[3], ambient);
+            if (drawLayerList) {
+                drawLayerList->Draw();
+            }
+            ccLayer::active = layer;
+            ccDrawEnv::active = env;
+        }
+        if (flag & 2) {
+            PrtDebugStatus(0, 26);
+        }
+        if (!(state & 0x10)) {
+            goto top;
+        }
+        if (flag & 1) {
+            ResetScene();
+            goto top;
+        }
+        // FAKEMATCH: retail tests the hold flag both here and in the loop condition.
+        if (!(flag & 4)) {
+            break;
+        }
+    } while (flag & 4);
+    tscb->Breath(2);
+end:
+    DelSceneObject();
+    state |= 0x20;
+}
 void ccStream::EndScene()
 {
     if (state & 0x80) {
