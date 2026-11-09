@@ -739,11 +739,11 @@ extern float col255to1Vector[4];
 
 extern void (*funcDefaultNoteProcess)(ccAnmNote*);
 
-#ifdef NON_MATCHING
 void ccSetHitData(HIT_POLYGON* hit, float (*vt)[4], int, unsigned int attlibute)
 {
-    unsigned short d;
     sceVu0FVECTOR t;
+    unsigned short d;
+    unsigned int nd;
     sceVu0CopyVector(hit->vp1, vt[0]);
     sceVu0CopyVector(hit->vp2, vt[1]);
     sceVu0CopyVector(hit->vp3, vt[2]);
@@ -795,16 +795,17 @@ void ccSetHitData(HIT_POLYGON* hit, float (*vt)[4], int, unsigned int attlibute)
     makeNormal(hit->vp1, hit->vp2, hit->vp3, hit->nv);
     sceVu0CopyVector(t, hit->nv);
     t[2] = 0.0f;
-    d = (unsigned int)((32768.0f * (3.1415927f + atan2f(hit->nv[2], sqrtf(sceVu0InnerProduct(t, t))))) / 3.1415927f - 32768.0f);
-    if (d >= 0x1C01 && d < 0x6400) {
-        hit->attlibute = (attlibute & 0x1FFFFFFF) | 0x20000000;
+    d = static_cast<unsigned int>((32768.0f * (3.1415927f + atan2f(hit->nv[2], sqrtf(sceVu0InnerProduct(t, t))))) / 3.1415927f - 32768.0f);
+    if (d > 0x1C00 && d < 0x6400) {
+        nd = 0x20000000;
     }
-    else if (d >= 0xA001 && d < 0xE000) {
-        hit->attlibute = (attlibute & 0x1FFFFFFF) | 0x80000000;
+    else if (d > 0xA000 && d < 0xE000) {
+        nd = 0x80000000;
     }
     else {
-        hit->attlibute = (attlibute & 0x1FFFFFFF) | 0x40000000;
+        nd = 0x40000000;
     }
+    hit->attlibute = (attlibute & 0x1FFFFFFF) | nd;
     sceVu0SubVector(hit->dv1, hit->vp2, hit->vp1);
     hit->dv1[3] = 1.0f;
     hit->dvs[0] = sqrtf(sceVu0InnerProduct(hit->dv1, hit->dv1));
@@ -819,9 +820,6 @@ void ccSetHitData(HIT_POLYGON* hit, float (*vt)[4], int, unsigned int attlibute)
     sceVu0Normalize(hit->dv3, hit->dv3);
     hit->d = -1.0f * sceVu0InnerProduct(hit->nv, hit->vp1);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", ccSetHitData__FP11HIT_POLYGONPA4_fiUi);
-#endif
 
 static inline ccChunkIndex* ChunkIndexOf(ccStream* stream, unsigned int id)
 {
