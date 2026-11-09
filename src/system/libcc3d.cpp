@@ -238,6 +238,7 @@ void ccClutChunk::Init(ccChunkIndex* index, ccClutChunkDesc* desc)
     *(unsigned long*)&tex0 = SCE_GS_SET_TEX0(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1);
     SetBltData(desc);
 }
+#pragma schedule on
 ccClutChunk::~ccClutChunk()
 {
     if (dupBltData && bltData) {
@@ -2333,7 +2334,61 @@ INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccSetFogBlendColor__FRfRUifi
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccSetModelPacket__FP16ccDrawModelParam);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccSetMatrixPacket__FP16ccDrawModelParam);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccSetMaterialPacket__FP16ccDrawModelParam);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", _ccCheckBoundingBoxEx__FPA4_fP6ccViewPA4_fi);
+// Runs the VU0 bounding-box microprogram at func; VI1 returns the visibility result.
+int _ccCheckBoundingBoxEx(float vec[][4], ccView* view, float localScreen[][4], int func)
+{
+    float(*clipMin)[4];
+    float(*clipMax)[4];
+    float(*scissorMin)[4];
+    float(*scissorMax)[4];
+    int res;
+
+    scissorMax = &view->bboxClipMax;
+    scissorMin = &view->bboxClipMin;
+    clipMax = &view->clipMax;
+    clipMin = &view->clipMin;
+    asm {
+        .set noreorder
+    wait0:
+        nop
+        nop
+        nop
+        nop
+        nop
+        nop
+        bc2t wait0
+        nop
+        nop
+        ctc2.ni func, vi27
+        lqc2 vf13, 0(clipMin)
+        lqc2 vf14, 0(clipMax)
+        lqc2 vf15, 0(scissorMin)
+        lqc2 vf16, 0(scissorMax)
+        lqc2 vf1, 0x0(localScreen)
+        lqc2 vf2, 0x10(localScreen)
+        lqc2 vf3, 0x20(localScreen)
+        lqc2 vf4, 0x30(localScreen)
+        lqc2 vf18, 0x0(vec)
+        lqc2 vf19, 0x10(vec)
+        lqc2 vf20, 0x20(vec)
+        vcallmsr vi27
+        nop
+        nop
+    wait1:
+        nop
+        nop
+        nop
+        nop
+        nop
+        nop
+        bc2t wait1
+        nop
+        nop
+        vnop
+        cfc2.ni res, vi1
+    }
+    return res;
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Draw__7ccModelFP16ccDrawModelParam);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Modify__10ccModifierFP16ccDrawModelParam);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Draw__5ccObjFf);
