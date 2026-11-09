@@ -561,7 +561,86 @@ ccBoss03::~ccBoss03()
     delete[] (ccBoss03Leaf*)slaveCtrl[0];
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", CalcCamera__8ccBoss03Fv);
+#ifdef NON_MATCHING
+// The loop counter and this pointer take each other's saved registers.
+// Pairs each laser-shock frame, named by a two-digit angle, with its neighboring leaf.
+void ccBoss03::SetupLaserShock()
+{
+    int i;
+    ccObj* obj;
+    ccBoss03Leaf* leaf = (ccBoss03Leaf*)slaveCtrl[0];
+    ccBoss03LaserShock* shock = m_laserShock;
+    ccChunkIndex* index;
+    ccSubstSearchResult res;
+
+    if (actNum != 25) {
+        return;
+    }
+    anm->GetSubstAdrs("OBJ_ex31les*", &res);
+    for (i = 0; i < res.num; i++) {
+        char* p;
+        int idx;
+
+        obj = (ccObj*)res.tbl[i].adrs;
+        index = obj->index;
+        p = index->name + (strlen(index->name) - 2);
+
+        if (p[0] == '0' && p[1] == '0') {
+            idx = 0;
+        }
+        else if (p[0] == '0' && p[1] == '5') {
+            idx = 1;
+        }
+        else if (p[0] == '1' && p[1] == '0') {
+            idx = 2;
+        }
+        else if (p[0] == '1' && p[1] == '5') {
+            idx = 3;
+        }
+        else if (p[0] == '2' && p[1] == '0') {
+            idx = 4;
+        }
+        else if (p[0] == '2' && p[1] == '5') {
+            idx = 5;
+        }
+        else if (p[0] == '3' && p[1] == '0') {
+            idx = 6;
+        }
+        else if (p[0] == '3' && p[1] == '5') {
+            idx = 7;
+        }
+        else if (p[0] == '4' && p[1] == '0') {
+            idx = 8;
+        }
+        else if (p[0] == '4' && p[1] == '5') {
+            idx = 9;
+        }
+        else if (p[0] == '5' && p[1] == '0') {
+            idx = 10;
+        }
+        else if (p[0] == '5' && p[1] == '5') {
+            idx = 11;
+        }
+        else {
+            idx = -1;
+        }
+        if (idx != -1) {
+            int pair;
+
+            if (idx & 1) {
+                pair = idx - 1;
+            }
+            else {
+                pair = idx + 1;
+            }
+            shock[idx].Init(obj, leaf[pair].m_objLeaf, idx);
+        }
+    }
+    m_shockIdx = 0;
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", SetupLaserShock__8ccBoss03Fv);
+#endif
 void ccBoss03::Main()
 {
     int i;
