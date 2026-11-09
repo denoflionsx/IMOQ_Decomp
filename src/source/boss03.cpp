@@ -421,6 +421,25 @@ public:
     void OnThinkLaser();
     void OnThinkRise();
     void OnThinkFall();
+    // Revives the first resting leaf with an order; returns its slave ID or -1. The name is ours.
+    int EntryLeaf(int on)
+    {
+        int id = -1;
+        ccBoss03Leaf* leaf = (ccBoss03Leaf*)slaveCtrl[0];
+        int i;
+
+        for (i = 0; i < slaveNum[0]; i++) {
+            if (!leaf->m_bDrop) {
+                leaf->m_actCnt = 0;
+                leaf->OffExit();
+                leaf->Order(on);
+                id = leaf->CheckSlaveID();
+                break;
+            }
+            leaf++;
+        }
+        return id;
+    }
 }; /* size 0x52A60 */
 typedef char check_size_ccBoss03[sizeof(ccBoss03) == 0x52A60 ? 1 : -1];
 
@@ -1726,7 +1745,66 @@ void ccBoss03::OnThinkWave()
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkWave__8ccBoss03Fv);
 #endif
+#ifdef NON_MATCHING
+// SpdUp's two equal float arguments load in the opposite order.
+void ccBoss03::OnThinkLeafDrop()
+{
+    SpdUp(10.0f, 10.0f);
+    m_bDropping = 1;
+    ccSetDirc(&dirc[2], moveDirc, 0x100);
+    if (stop || condition.hold) {
+        moveSpd = 0.0f;
+        ZERO_VECTOR(moveVector);
+        if (actProccess++ > 60) {
+            ChangeAction(4, 3, 4);
+            return;
+        }
+    }
+    if (centerDist > 1490.0f) {
+        moveDirc = 1.5707964f + centerDirc - 0.17453294f;
+        ccSetDirc(&dirc[2], moveDirc, 0x100);
+        return;
+    }
+    if (centerDist < 1480.0f) {
+        moveDirc = 1.5707964f + centerDirc + 1.5707964f * (1.0f - centerDist / 1500.0f);
+    }
+    else {
+        moveDirc = 1.5707964f + centerDirc;
+    }
+    if (m_actCnt++ >= 60) {
+        int id;
+
+        m_actCnt = 0;
+        if ((id = EntryLeaf(24)) == -1) {
+            m_actCnt = 0;
+            m_bNoLeaf = 1;
+            if (GetPP() > GetMaxPP() >> 2) {
+                m_breserveLaser = 1;
+            }
+            else {
+                m_bReserveLeafDrop = 1;
+            }
+            ChangeAction(0, 3, 4);
+            return;
+        }
+        if (abs(id % 6) == 0) {
+            ChangeAction(4, 3, 4);
+            return;
+        }
+        if (id == 5) {
+            int s[3] = { 0x9D, 0x9E, 0xA0 };
+
+            targetChar = SelectTarget(3, 999999.0f);
+            if (ccCheckTarget(targetChar) && !targetChar->condition.dead) {
+                ccItemSkillCompel(this, targetChar, s[abs(ccRand() % 3)], 0);
+            }
+            ChangeAction(22, 3, 4);
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkLeafDrop__8ccBoss03Fv);
+#endif
 void ccBoss03::OnThinkLeafCountDown()
 {
     if (m_actCnt++ >= 0) {
