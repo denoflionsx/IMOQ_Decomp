@@ -6,6 +6,7 @@
 // Retail emits the headers' inline members out of line without scheduling.
 #pragma schedule off
 #include "include_asm.h"
+#include "cchalt.h"
 #include "libvu0.h"
 #include "system/syshelper.h"
 #include "system/libcc3d.h"
@@ -91,6 +92,11 @@ public:
     ccShadowModel(ccModelChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum)
         : ccModel(chunk, boneObjTbl, boneObjNum)
     {
+    }
+    ccShadowModel(const ccShadowModel& orig)
+        : ccModel(orig)
+    {
+        coord = orig.coord;
     }
 } __attribute__((aligned(16))); /* size 0x50 */
 
@@ -1278,7 +1284,36 @@ void ccMorpher::SetTargetNum(int num)
     targetNum = num;
 }
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Modify__9ccMorpherFP16ccDrawModelParam);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Duplicate__5ccObjFUi);
+void ccObj::Duplicate(unsigned int dup)
+{
+    ccModel* m;
+    ccShadowModel* s;
+
+    if (model) {
+        if (dup & 0x4000) {
+            m = model;
+            model = new ccModel(*model);
+            if (dupModel) {
+                ccHalt();
+                delete m;
+            }
+            dupModel = 1;
+        }
+        model->Duplicate(dup);
+    }
+    if (shadow) {
+        if (dup & 0x4000) {
+            s = shadow;
+            shadow = new ccShadowModel(*shadow);
+            if (dupShadow) {
+                ccHalt();
+                delete s;
+            }
+            dupShadow = 1;
+        }
+        shadow->Duplicate(dup);
+    }
+}
 void ccObj::Init(ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum)
 {
     ccstag = 0x100;
