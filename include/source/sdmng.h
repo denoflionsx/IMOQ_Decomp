@@ -34,6 +34,18 @@ public:
     {
         return fileNum;
     }
+    int GetProccess()
+    {
+        return proccess;
+    }
+    ccSaveDataInfo* GetInfo(int n)
+    {
+        return &info[n];
+    }
+    ccSaveDataInfo* GetInfoPrev(int n)
+    {
+        return &infoPrev[n];
+    }
 #ifdef SDMNG_IMPL
     void InitInfo();
     int CheckRightInfo(ccSaveDataInfo* inf);
