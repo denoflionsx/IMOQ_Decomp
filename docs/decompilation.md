@@ -1867,3 +1867,20 @@ the 24-byte read-only section. The file-local `one` and signed `Zero`
 array retain retail order and scope. The assembler profile preserves the
 indexed-load expansion used by the signed-zero lookup. The whole unit
 links from C.
+
+`sdk/atan.c` restores double-precision arctangent from typed m2c and Sun's
+[fdlibm implementation](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/s_atan.c),
+with its notice preserved. The four reduction intervals, separate odd/even
+polynomials, high/low correction tables, NaN propagation, and signed
+large-input limits follow retail. Exact hexadecimal constants avoid the
+historical compiler's decimal conversion differences.
+
+EE GCC 2.96 with `-fno-builtin` and the 2.9 assembler reproduces the
+instruction stream; the raw comparison retains only a name difference
+for the generated `huge` literal pool. The flag preserves the explicit
+`fabs` call. All 176 read-only bytes match, including the three private
+tables, `one`, `huge`, and the repeated compiler literal. Retail ELF
+section symbols put the next object's private `huge` at `0x00349D70`;
+that constant now belongs to `sdk/floor.c`, ahead of its existing literal.
+The layout follows those translation-unit boundaries and both units link
+from C.
