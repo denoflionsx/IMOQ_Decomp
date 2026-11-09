@@ -1497,6 +1497,8 @@ void ccEff::SetRenderState(CC_RENDER_STATE_TYPE type, int value)
 #else
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetRenderState__5ccEffF20CC_RENDER_STATE_TYPEi);
 #endif
+#ifdef NON_MATCHING
+// Matches once ccEff::SetRenderState is C, since retail inlines it.
 void ccEff::SetBlendType(int type)
 {
     *(unsigned long*)&alpha = alphaBlendTbl[type];
@@ -1509,6 +1511,9 @@ void ccEff::SetBlendType(int type)
         flag |= 0x20;
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetBlendType__5ccEffFi);
+#endif
 void ccEff::Draw(float* pos, unsigned short frame)
 {
     this->pos[0] = pos[0];
