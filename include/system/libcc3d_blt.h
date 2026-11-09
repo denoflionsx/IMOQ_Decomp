@@ -7,6 +7,20 @@ class ccBltGrpClutList;
 class ccBltGrpTexList;
 class ccLayer;
 
+#ifdef LIBCC3D_IMPL
+class ccBltGrpTexList {
+public:
+    /* 0x00 */ ccBltGrpTexList* next;
+    /* 0x04 */ class ccTexChunk* texChunk;
+}; /* size 0x8 */
+
+class ccBltGrpClutList {
+public:
+    /* 0x00 */ ccBltGrpClutList* next;
+    /* 0x04 */ class ccClutChunk* clutChunk;
+}; /* size 0x8 */
+#endif
+
 class ccBltGrpChunk : public ccChunkBasis {
 public:
     /* 0x08 */ char name[30];
@@ -17,6 +31,20 @@ public:
 
 #ifdef LIBCC3D_IMPL
     // Provisional header boundary: extra declarations change MWCC literal ordering.
+    static ccBltGrpChunk* root;
+
+    ccBltGrpChunk(ccChunkIndex* index)
+    {
+        texRoot = 0;
+        clutRoot = 0;
+        name[0] = index->name[0];
+        next = root;
+        root = this;
+    }
+    int IsEmpty()
+    {
+        return (texRoot || clutRoot) ? 0 : 1;
+    }
     ~ccBltGrpChunk();
     static ccBltGrpChunk* SearchChunk(ccChunkIndex* index);
     void AddChunk(class ccTexChunk* chunk);

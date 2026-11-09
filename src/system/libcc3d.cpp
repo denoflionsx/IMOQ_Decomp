@@ -146,15 +146,175 @@ void ccTexChunk::SetBuffAdrs(ccBuffPos* pos)
     SetBuffAdrs(buffAdrs);
 }
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", __dt__10ccAnmChunkFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", __dt__13ccBltGrpChunkFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SearchChunk__13ccBltGrpChunkFP12ccChunkIndex);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", AddChunk__13ccBltGrpChunkFP10ccTexChunk);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", AddChunk__13ccBltGrpChunkFP11ccClutChunk);
+ccBltGrpChunk::~ccBltGrpChunk()
+{
+    ccBltGrpTexList* tnow;
+    ccBltGrpTexList* tnxt;
+    ccBltGrpClutList* cnow;
+    ccBltGrpClutList* cnxt;
+    ccBltGrpChunk* chunk;
+
+    for (tnow = texRoot; tnow; tnow = tnxt) {
+        tnxt = tnow->next;
+        delete tnow;
+    }
+    for (cnow = clutRoot; cnow; cnow = cnxt) {
+        cnxt = cnow->next;
+        delete cnow;
+    }
+    for (chunk = root; chunk; chunk = chunk->next) {
+        if (chunk == this) {
+            root = chunk->next;
+            break;
+        }
+    }
+}
+// Finds the transfer group named by index, creating it on first use.
+ccBltGrpChunk* ccBltGrpChunk::SearchChunk(ccChunkIndex* index)
+{
+    ccBltGrpChunk* chunk;
+
+    if ((int)index->chunk != 4) {
+        return (ccBltGrpChunk*)index->chunk;
+    }
+    for (chunk = root; chunk; chunk = chunk->next) {
+        if (ccCmpChunkName(chunk->name, index->name)) {
+            return chunk;
+        }
+    }
+    chunk = new ccBltGrpChunk(index);
+    index->chunk = chunk;
+    index->ccstag = 0x1000;
+    return chunk;
+}
+void ccBltGrpChunk::AddChunk(ccTexChunk* chunk)
+{
+    ccBltGrpTexList* now;
+
+    now = new ccBltGrpTexList;
+    now->texChunk = chunk;
+    now->next = texRoot;
+    texRoot = now;
+}
+void ccBltGrpChunk::AddChunk(ccClutChunk* chunk)
+{
+    ccBltGrpClutList* now;
+
+    now = new ccBltGrpClutList;
+    now->clutChunk = chunk;
+    now->next = clutRoot;
+    clutRoot = now;
+}
+#ifdef NON_MATCHING
+// The emptiness flag fills a different delay slot.
+void ccBltGrpChunk::DelChunk(ccTexChunk* chunk)
+{
+    ccBltGrpTexList* now;
+    ccBltGrpTexList* old;
+
+    old = 0;
+    for (now = texRoot; now; now = now->next) {
+        if (now->texChunk == chunk) {
+            if (!old) {
+                texRoot = now->next;
+            }
+            else {
+                old->next = now->next;
+            }
+            delete now;
+            break;
+        }
+        old = now;
+    }
+    if (IsEmpty()) {
+        delete this;
+    }
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", DelChunk__13ccBltGrpChunkFP10ccTexChunk);
+#endif
+#ifdef NON_MATCHING
+// The emptiness flag fills a different delay slot.
+void ccBltGrpChunk::DelChunk(ccClutChunk* chunk)
+{
+    ccBltGrpClutList* now;
+    ccBltGrpClutList* old;
+
+    old = 0;
+    for (now = clutRoot; now; now = now->next) {
+        if (now->clutChunk == chunk) {
+            if (!old) {
+                clutRoot = now->next;
+            }
+            else {
+                old->next = now->next;
+            }
+            delete now;
+            break;
+        }
+        old = now;
+    }
+    if (IsEmpty()) {
+        delete this;
+    }
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", DelChunk__13ccBltGrpChunkFP11ccClutChunk);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", LockBlt__13ccBltGrpChunkFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", UnlockBlt__13ccBltGrpChunkFv);
+#endif
+void ccBltGrpChunk::LockBlt()
+{
+    ccBltGrpTexList* tnow;
+    ccBltGrpClutList* cnow;
+
+    for (tnow = texRoot; tnow; tnow = tnow->next) {
+        if (tnow->texChunk->bltData) {
+            tnow->texChunk->bltData->flag |= 2;
+        }
+    }
+    for (cnow = clutRoot; cnow; cnow = cnow->next) {
+        if (cnow->clutChunk->bltData) {
+            cnow->clutChunk->bltData->flag |= 2;
+        }
+    }
+}
+void ccBltGrpChunk::UnlockBlt()
+{
+    ccBltGrpTexList* tnow;
+    ccBltGrpClutList* cnow;
+
+    for (tnow = texRoot; tnow; tnow = tnow->next) {
+        if (tnow->texChunk->bltData) {
+            tnow->texChunk->bltData->flag &= ~2;
+        }
+    }
+    for (cnow = clutRoot; cnow; cnow = cnow->next) {
+        if (cnow->clutChunk->bltData) {
+            cnow->clutChunk->bltData->flag &= ~2;
+        }
+    }
+}
+#ifdef NON_MATCHING
+// Retail loads the mipmap count before the lock test.
+// Queues uploads for every unlocked texture and CLUT in the group.
+void ccBltGrpChunk::MakePacketLoadData(ccLayer* layer)
+{
+    ccBltGrpTexList* tnow;
+    ccBltGrpClutList* cnow;
+
+    for (tnow = texRoot; tnow; tnow = tnow->next) {
+        if (tnow->texChunk->bltData && (~tnow->texChunk->bltData->flag & 2)) {
+            tnow->texChunk->bltData->MakePacketLoadDataSub(layer, tnow->texChunk->mipmap + 1, 0);
+        }
+    }
+    for (cnow = clutRoot; cnow; cnow = cnow->next) {
+        if (cnow->clutChunk->bltData && (~cnow->clutChunk->bltData->flag & 2)) {
+            cnow->clutChunk->bltData->MakePacketLoadDataSub(layer, 0);
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", MakePacketLoadData__13ccBltGrpChunkFP7ccLayer);
+#endif
 ccCoord::ccCoord()
 {
     sceVu0UnitMatrix(matrix);
