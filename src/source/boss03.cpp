@@ -384,6 +384,7 @@ public:
     int ExecPatternIndex(int* tbl, int _index);
     void ChangeAction(short n, short forbid, int af);
     void SetupLeafObjPtr();
+    int _GetLeafIndex(ccSubstSearchTbl* tbl);
     void OnFireEnd();
     void PreDrawAnm();
     void OnExitLeaf();
@@ -814,7 +815,85 @@ void ccBoss03::ChangeAction(short n, short forbid, int af)
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", SetupLeafObjPtr__8ccBoss03Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", _GetLeafIndex__8ccBoss03FP16ccSubstSearchTbl);
+// Leaf frames end in "af" or a two-digit number; returns that leaf's slot.
+int ccBoss03::_GetLeafIndex(ccSubstSearchTbl* tbl)
+{
+    ccChunkIndex* index;
+    char* name;
+    char* p;
+    int len;
+
+    switch (tbl->ccstag) {
+    case 0x900:
+        index = ((ccClump*)tbl->adrs)->index;
+        break;
+    case 0x100:
+        index = ((ccObj*)tbl->adrs)->index;
+        break;
+    case 0x800:
+        index = ((ccModel*)tbl->adrs)->index;
+        break;
+    case 0x200:
+        index = ((ccMaterial*)tbl->adrs)->chunk->index;
+        break;
+    case 0xB00:
+        // FAKEMATCH: retail keeps an empty block here; the original statement is unknown.
+        name = 0;
+        break;
+    case 0xE00:
+        index = ((ccEffObj*)tbl->adrs)->index;
+        break;
+    case 0xD00:
+        index = ((ccObj*)tbl->adrs)->index;
+        break;
+    default:
+        index = 0;
+        break;
+    }
+    name = index->name;
+    len = strlen(name);
+    if (len < 2) {
+        return -1;
+    }
+    p = name + (len - 2);
+    if (p[0] == 'a' && p[1] == 'f') {
+        return 0;
+    }
+    if (p[0] == '0' && p[1] == '1') {
+        return 1;
+    }
+    if (p[0] == '0' && p[1] == '2') {
+        return 2;
+    }
+    if (p[0] == '0' && p[1] == '3') {
+        return 3;
+    }
+    if (p[0] == '0' && p[1] == '4') {
+        return 4;
+    }
+    if (p[0] == '0' && p[1] == '5') {
+        return 5;
+    }
+    if (p[0] == '0' && p[1] == '6') {
+        return 6;
+    }
+    if (p[0] == '0' && p[1] == '7') {
+        return 7;
+    }
+    if (p[0] == '0' && p[1] == '8') {
+        return 8;
+    }
+    if (p[0] == '0' && p[1] == '9') {
+        return 9;
+    }
+    if (p[0] == '1' && p[1] == '0') {
+        return 10;
+    }
+    if (p[0] == '1' && p[1] == '1') {
+        return 11;
+    }
+    return -1;
+}
 void ccBoss03::OnFireEnd()
 {
     ccBoss03Leaf* leaf = (ccBoss03Leaf*)slaveCtrl[0];
