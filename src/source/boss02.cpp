@@ -2326,9 +2326,14 @@ static char* Mon1[15] = { "ANM_ex21mon1" };
 static char* Mon2[15] = { "ANM_ex21mon2" };
 static char* Mon3[15] = { "ANM_ex21mon3" };
 
-#ifdef NON_MATCHING
+extern const unsigned char boss02CcsName[];
+
 ccBoss02Slave::ccBoss02Slave()
 {
+    int n;
+    char* CMPSTR;
+    ccBoss02Slave* setP;
+
     samon = 0;
     flg = 0;
     EndFlg = 0;
@@ -2338,20 +2343,20 @@ ccBoss02Slave::ccBoss02Slave()
     Dist = 0.0f;
     Dirc = 0.0f;
     Transparency = 1.0f;
-    SetBaseParam(ccGetBossParam(10), &param);
+    setP = this;
+    n = 10;
+    SetBaseParam(ccGetBossParam(n), &setP->param);
     OffDraw();
-    ccsc = ccStream::GetCCSAdrs("x21");
+    CMPSTR = reinterpret_cast<char*>(const_cast<unsigned char*>(boss02CcsName));
+    ccsc = ccStream::GetCCSAdrs(CMPSTR);
     anm = new ccAnm;
     anm->SetAnm(ccsc, "ANM_ex21mon1", 0);
     Mirror = new BreakMirror;
-    Mirror->SlaveMaster = this;
+    Mirror->SlaveMaster = setP;
     QuakeVector[0] = 20.0f;
     QuakeVector[1] = 16.0f;
     QuakeVector[2] = 14.0f;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", __ct__13ccBoss02SlaveFv);
-#endif
 
 void ccBoss02Slave::SetMonster(int ID)
 {

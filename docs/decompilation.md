@@ -2699,6 +2699,10 @@ mirror and optional effect animation/clump. Fixed-array assignment in
 `GetPosRot` reproduces the native float loads and stores, unlike `memcpy` or
 interleaved element assignments.
 
+The slave constructor retains the retail `n`, `CMPSTR`, and `setP` locals.
+Its CCS name shares the relocatable `boss02CcsName` string with the guarded
+master constructor. `setP`'s native DWARF location is `$s0`; retail reports `$v0`.
+
 `ccBoss02::MagicDamage(float*, int)` is a static member callback. It receives
 no implicit object argument and uses the static `THIS` pointer. The two
 explicit arguments agree with the missile factory callback ABI, although the
@@ -2715,12 +2719,12 @@ vector before adding the boss position; the other components are left as in
 retail. The magic-square camera's frame-50 vector clear targets `ZoomVec`.
 The animation-name and pattern tables retain their native order, alignment,
 and static versus external scope. Their C++ definitions own the animation
-strings, while the guarded constructors retain their remaining string fallbacks.
+strings, while the guarded master constructor retains its remaining string fallbacks.
 The burst routine's local integer initializer remains in extracted data until
 that routine matches. Character bytes are marked as byte symbols to avoid
 accidental pointer relocation.
 
-The linked partial unit contains 47 compiler-exact functions; the other 7
+The linked partial unit contains 48 compiler-exact functions; the other 6
 retain typed C++ drafts under `NON_MATCHING`. Compiler-only and placeholder
 comparisons verify the linked C++ bodies. Retail debug information retains
 `EnemyAttack`'s unused byte flag.
