@@ -23,8 +23,10 @@
 #include "system/syshelper.h"
 #include "system/thread.h"
 #include "math.h"
+#include "stdlib.h"
 
 extern int compulsionGameOver;
+extern ccChar* cmndPcRoot;
 extern ccParticleGeneratorParam KyviaDmgGenerator[];
 extern ccParticleForceFieldParam KyviaDmgGeneratorForceField[];
 
@@ -272,6 +274,7 @@ public:
     void TogetherCharPos(float* Pos, int ExFlg);
     static void Kyvia_HellE_Damage(ccChar* target);
     int CheckCorePoint();
+    ccChar* KyviaRndTarget();
     void Main();
     void Think();
     void SwitchActionPattern();
@@ -607,7 +610,37 @@ void ccBossKyvia04::SwitchDeadCheck()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", CheckDiscMove__13ccBossKyvia04Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", KyviaScene__13ccBossKyvia04Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", CheckDmgSmokeEff__13ccBossKyvia04Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", KyviaRndTarget__13ccBossKyvia04Fv);
+// Picks a random target; falls back to the first living party member.
+ccChar* ccBossKyvia04::KyviaRndTarget()
+{
+    ccChar* target;
+    int Retake;
+    int num;
+    int n;
+    ccChar* pc;
+
+    Retake = 0;
+    num = 0;
+    for (pc = cmndPcRoot; pc; pc = pc->cmndLink) {
+        num++;
+    }
+retake:
+    target = SelectTarget(abs(ccRand() % 15), 999999.0f);
+    if (Retake > 0 && !target) {
+        Retake--;
+        ccInitRand();
+        goto retake;
+    }
+    if ((Retake <= 0 && !target) || !target->HP) {
+        for (pc = cmndPcRoot, n = 0; n < num; pc = pc->cmndLink, n++) {
+            if (pc->HP > 0) {
+                target = pc;
+                break;
+            }
+        }
+    }
+    return target;
+}
 // Returns 1 once the disc is within 250 of the next core's appearance point.
 int ccBossKyvia04::CheckCorePoint()
 {
