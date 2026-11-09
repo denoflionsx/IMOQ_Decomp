@@ -894,8 +894,6 @@ void ccEnemyL::animScale()
     scale[1] = scale0[1] * scale1[1];
     scale[2] = scale0[2] * scale1[2];
 }
-#ifdef NON_MATCHING
-// Packed-state address calculation, flag checks, and register allocation still differ.
 extern unsigned long alphaBlendTbl[];
 
 // Inferred blend-selection API; the name is ours.
@@ -908,9 +906,15 @@ inline void SetModelBlendType(ccModel* model, int type)
     }
 }
 
-inline void SetObjectBlendType(ccObj* obj, int type)
+inline void SetObjectBlendType(ccCoord* obj, int type)
 {
-    SetModelBlendType(obj->model, type);
+    SetModelBlendType(((ccObj*)obj)->model, type);
+}
+
+// On for the first half of each damage blink period. The name is ours.
+inline int IsBlinkOn(int cnt, int blink)
+{
+    return cnt % blink < blink / 2;
 }
 
 void ccEnemyL::animColor()
@@ -922,11 +926,12 @@ void ccEnemyL::animColor()
     int lfix;
 
     lmod = bobj0->model;
-    lip = (unsigned int*)&lmod->alpha;
-    llp = (unsigned long*)lip;
+    // llp is the 64-bit GS ALPHA value that follows dupFlag.
+    lip = (unsigned int*)&lmod->dupFlag;
+    llp = (unsigned long*)(lip + 1);
     switch (actNum) {
     default:
-        SetModelBlendType(lmod, 3);
+        SetObjectBlendType(bobj0, 3);
         SetObjectBlendType(bobj1, 3);
         break;
     case 8:
@@ -964,19 +969,19 @@ void ccEnemyL::animColor()
             damageCnt++;
             switch (damageNum) {
             case 0:
-                if (damageDeg >= 0x4000) {
+                if (damageDeg > 0x3FFF) {
                     damageNum++;
                     damageCnt = 0;
                 }
                 break;
             case 1:
-                if (damageDeg >= 0x8000) {
+                if (damageDeg > 0x7FFF) {
                     damageNum++;
                     damageCnt = 0;
                 }
                 break;
             case 2:
-                if (damageDeg >= 0xC000) {
+                if (damageDeg > 0xBFFF) {
                     damageNum++;
                     damageCnt = 0;
                 }
@@ -990,7 +995,7 @@ void ccEnemyL::animColor()
             if (damageCnt == 0) {
                 damageBlink = ccRand() % 3 + 6;
             }
-            if (damageCnt % damageBlink < damageBlink / 2) {
+            if (IsBlinkOn(damageCnt, damageBlink)) {
                 lf = 96.0f + 32.0f * sinf(DEG2RAD(damageDeg));
                 lfix = (int)lf;
                 *llp = ((unsigned long)lfix << 32) | 0x69;
@@ -1005,7 +1010,7 @@ void ccEnemyL::animColor()
             if (damageCnt == 0) {
                 damageBlink = ccRand() % 3 + 6;
             }
-            if (damageCnt % damageBlink < damageBlink / 2) {
+            if (IsBlinkOn(damageCnt, damageBlink)) {
                 lf = 64.0f + 64.0f * cosf(DEG2RAD(damageDeg));
                 lfix = (int)lf;
                 *llp = ((unsigned long)lfix << 32) | 0x69;
@@ -1020,7 +1025,7 @@ void ccEnemyL::animColor()
             if (damageCnt == 0) {
                 damageBlink = ccRand() % 3 + 6;
             }
-            if (damageCnt % damageBlink < damageBlink / 2) {
+            if (IsBlinkOn(damageCnt, damageBlink)) {
                 lf = 48.0f + 16.0f * sinf(DEG2RAD(damageDeg));
                 lfix = (int)lf;
                 *llp = ((unsigned long)lfix << 32) | 0x68;
@@ -1035,7 +1040,7 @@ void ccEnemyL::animColor()
             if (damageCnt == 0) {
                 damageBlink = ccRand() % 3 + 6;
             }
-            if (damageCnt % damageBlink < damageBlink / 2) {
+            if (IsBlinkOn(damageCnt, damageBlink)) {
                 lf = 96.0f + 64.0f * sinf(DEG2RAD(damageDeg));
                 lfix = (int)lf;
                 *llp = ((unsigned long)lfix << 32) | 0x68;
@@ -1050,9 +1055,6 @@ void ccEnemyL::animColor()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyL", animColor__8ccEnemyLFv);
-#endif
 
 void ccEnemyL::animTexture()
 {
@@ -1161,6 +1163,7 @@ void ccEnemyL::setLight()
         }
         sceVu0ApplyMatrix(lvec, lmat, lvec);
         // FAKEMATCH: dead statements shift float-node arena garbage for the ccRandF argument order.
+        (void)0;
         (void)0;
         (void)0;
         sceVu0CopyVector(lpos, bobj0->lwMatrix[3]);
