@@ -115,6 +115,10 @@ public:
     /* 0x00 */ ccLight* begin;
     /* 0x04 */ ccLight* end;
 
+#ifdef LIBCC3D_IMPL
+    // Provisional header boundary: extra declarations change MWCC literal ordering.
+    void AddNext(ccLight* prev, ccLight* light);
+#endif
     void AddGrp(ccLight* light);
     void DelGrp(ccLight* light);
 }; /* size 0x8 */
@@ -231,6 +235,9 @@ public:
     }
 
     ccLight(short typ, signed char pri);
+#ifdef LIBCC3D_IMPL
+    ccLight(ccLightChunk* c, signed char pri);
+#endif
     virtual ~ccLight();
     virtual int CheckRange(ccLightSetInfo*, float*)
     {
@@ -247,6 +254,12 @@ public:
     /* 0xD0 */ sceVu0FVECTOR dirc;
 
     void GetDirc(float* d);
+#ifdef LIBCC3D_IMPL
+    void Init(ccLightChunk* c);
+    int CheckRange(ccLightSetInfo* info, float* pos);
+
+    void CalcDirc();
+#endif
     void SetIntensity(float value)
     {
         intensity = value;
@@ -278,7 +291,68 @@ public:
 }; /* size 0xd0 */
 typedef char check_size_ccOmniLight[sizeof(ccOmniLight) == 0xd0 ? 1 : -1];
 
+#ifdef LIBCC3D_IMPL
+class ccLightChunk : public ccChunkBasis {
+public:
+    /* 0x08 */ ccLightChunk* next;
+    /* 0x0C */ signed short type;
+}; /* size 0x10 */
+
+class ccDirectLight : public ccLight {
+public:
+    /* 0xB0 */ sceVu0FMATRIX matrix;
+    /* 0xF0 */ sceVu0FMATRIX invertMatrix;
+    /* 0x130 */ sceVu0FVECTOR color;
+    /* 0x140 */ float intensity;
+    /* 0x144 */ float farDownStart;
+    /* 0x148 */ float farDownEnd;
+    /* 0x14C */ float hotSpot;
+    /* 0x150 */ float fallOff;
+    /* 0x154 */ float fallOff2;
+
+    void Init(ccLightChunk* c);
+    int CheckRange(ccLightSetInfo* info, float* pos);
+}; /* size 0x160 */
+
+class ccSpotLight : public ccLight {
+public:
+    /* 0xB0 */ sceVu0FMATRIX matrix;
+    /* 0xF0 */ sceVu0FMATRIX invertMatrix;
+    /* 0x130 */ sceVu0FVECTOR color;
+    /* 0x140 */ float intensity;
+    /* 0x144 */ float farDownStart;
+    /* 0x148 */ float farDownEnd;
+    /* 0x14C */ float hotSpot;
+    /* 0x150 */ float fallOff;
+    /* 0x154 */ float hotSpotTan;
+    /* 0x158 */ float fallOffTan;
+
+    void Init(ccLightChunk* c);
+    int CheckRange(ccLightSetInfo* info, float* pos);
+}; /* size 0x160 */
+#endif
+
 extern float lightVector[4]; // system/libcc3d.cpp
+#ifdef LIBCC3D_IMPL
+
+// Refreshes the world direction after the frame moves. The name is ours.
+inline void ccDistantLight::CalcDirc()
+{
+    if (matCalcSW) {
+        if (matCalcSW) {
+            matCalcSW = 1;
+            if (parent == 0) {
+                sceVu0CopyMatrix(lwMatrix, matrix);
+            }
+            else {
+                _SetLWMatrix();
+            }
+        }
+        sceVu0ApplyMatrix(dirc, lwMatrix, lightVector);
+        matCalcSW = 0;
+    }
+}
+#endif
 class ccBbox {
 public:
     /* 0x00 */ sceVu0FVECTOR vertex[2];
