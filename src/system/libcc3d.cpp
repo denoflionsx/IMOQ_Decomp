@@ -74,10 +74,36 @@ public:
 
 extern unsigned long alphaBlendTbl[];
 
+class ccObjChunk : public ccCoordChunk {
+public:
+    /* 0x10 */ ccObjChunk* next;
+    /* 0x14 */ ccChunkIndex* modelIndex;
+    /* 0x18 */ ccChunkIndex* shadowIndex;
+    /* 0x1C */ ccChunkIndex* modifierIndex;
+    /* 0x20 */ ccChunkIndex* layerIndex;
+    /* 0x24 */ ccChunkIndex* slayerIndex;
+}; /* size 0x28 */
+
 class ccShadowModel : public ccModel {
 public:
     /* 0x40 */ ccCoord* coord;
-}; /* size 0x44 */
+
+    ccShadowModel(ccModelChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum)
+        : ccModel(chunk, boneObjTbl, boneObjNum)
+    {
+    }
+} __attribute__((aligned(16))); /* size 0x50 */
+
+// Returns the chunk bound to an index, or null while it is unresolved.
+static inline ccChunkBasis* GetChunk(ccChunkIndex* index)
+{
+    if (index->chunk == 0 || index->chunk == (ccChunkBasis*)4) {
+        goto none;
+    }
+    return index->chunk;
+none:
+    return 0;
+}
 
 class ccModifier {
 public:
@@ -1253,7 +1279,44 @@ void ccMorpher::SetTargetNum(int num)
 }
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Modify__9ccMorpherFP16ccDrawModelParam);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Duplicate__5ccObjFUi);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Init__5ccObjFP10ccObjChunkPP7ccCoordUi);
+void ccObj::Init(ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum)
+{
+    ccstag = 0x100;
+    parent = 0;
+    if (GetChunk(chunk->modelIndex)) {
+        dupModel = 1;
+        model = new ccModel((ccModelChunk*)GetChunk(chunk->modelIndex), boneObjTbl, boneObjNum);
+        dispSW = 3;
+    }
+    else {
+        dupModel = 0;
+        model = 0;
+        dispSW = 0;
+    }
+    if (chunk->shadowIndex && GetChunk(chunk->shadowIndex)) {
+        dupShadow = 1;
+        shadow = new ccShadowModel((ccModelChunk*)GetChunk(chunk->shadowIndex), 0, 0);
+        shadowSW = 1;
+    }
+    else {
+        dupShadow = 0;
+        shadow = 0;
+        shadowSW = 0;
+    }
+    index = chunk->index;
+    modifier = 0;
+    fogSW = 1;
+    aa1SW = 0;
+    if (chunk->succession & 1) {
+        flag |= 1;
+    }
+    if (chunk->succession & 2) {
+        partFlag = 1;
+    }
+    else {
+        partFlag = 0;
+    }
+}
 ccObj::~ccObj()
 {
     if (dupModel && model) {
@@ -1272,7 +1335,17 @@ void ccObj::SetModel(ccModel* model)
     dupModel = 0;
     this->model = model;
 }
+#ifdef NON_MATCHING
+// Retail inlines ccModel::SetRenderState, which is still assembly.
+void ccObj::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
+{
+    if (model) {
+        model->SetRenderState(state, value);
+    }
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetRenderState__5ccObjF20CC_RENDER_STATE_TYPEi);
+#endif
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Init__6ccPartFP11ccPartChunk);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Init__5ccEffFP10ccEffChunki);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ChangeClut__5ccEffFP11ccClutChunkP11ccClutChunk);
