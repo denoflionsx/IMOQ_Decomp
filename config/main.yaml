@@ -96,7 +96,7 @@ segments:
   - [0x177e8, asm, sdk/sceMpegInit]
   - [0x18338, asm, sdk/_initSeqAgain]
   - [0x18e20, c, sdk/_defStopDMA]
-  - [0x18e40, asm, sdk/setD3_CHCR]
+  - [0x18e40, c, sdk/setD3_CHCR]
   - [0x191b0, asm, sdk/setD4_CHCR]
   - [0x19480, hasm, sdk/RFU000_FullReset]
   - [0x19d20, asm, sdk/sceResetttyinit]

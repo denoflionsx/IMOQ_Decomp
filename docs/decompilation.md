@@ -979,3 +979,14 @@ record type has a 16-byte-aligned vector area, six control words at `0x200`, and
 for its generated jump-table relocation name. The getter/setter retain register
 allocation differences, including the setter's second saved base pointer. YAML
 remains assembly, and this draft earns no linked source credit.
+
+
+`sdk/setD3_CHCR.c` restores five IPU DMA-control functions with EE GCC 2.9.
+The channel-control writers disable CPU interrupts, suspend DMA through the
+separate enable read/write registers, update CHCR, clear the suspend bit, and
+reenable interrupts. Stop/restart preserve the existing `sceIpuDmaEnv` layout;
+restart rewinds input MADR and increases QWC by the buffered quadwords recorded
+in IPU_BP before restoring the bit position. Declaring the adjusted MADR before
+QWC preserves the restart routine's temporary allocation. `sceIpuSync` retains
+its unused timeout argument and its blocking/polling mode distinction. All five
+compiler-only functions match without fallbacks.
