@@ -1702,7 +1702,42 @@ void ccClump::SetHitMatrix(float m[4][4])
         }
     }
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", GetObjAdrsF__7ccClumpFPCciP19ccSubstSearchResult);
+// Finds an object by chunk name. With a result, every match is collected and null is returned.
+ccCoord* ccClump::GetObjAdrsF(const char* name, int f, ccSubstSearchResult* result)
+{
+    ccChunkIndex* index;
+    int i;
+    ccSearchChunkName tmp;
+
+    ccSetSearchChunkName(tmp, name);
+    for (i = 0; i < objNum; i++) {
+        switch (objTbl[i]->ccstag) {
+        case 0x100:
+            index = ((ccObj*)objTbl[i])->index;
+            break;
+        case 0xE00:
+            index = ((ccEffObj*)objTbl[i])->index;
+            break;
+        case 0xD00:
+            index = ((ccPart*)objTbl[i])->index;
+            break;
+        default:
+            continue;
+        }
+        if (ccMatchIndex(tmp, index)) {
+            if (result) {
+                result->SetTbl(objTbl[i], objTbl[i]->ccstag);
+            }
+            else {
+                return objTbl[i];
+            }
+        }
+    }
+    if (!result && !f) {
+        ccHalt();
+    }
+    return 0;
+}
 inline void ccModel::ChangeTex(ccTexChunk* texChunk, ccMaterialChunk* check)
 {
     int i;
