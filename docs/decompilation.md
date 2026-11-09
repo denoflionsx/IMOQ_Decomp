@@ -743,6 +743,17 @@ after the declared locals. Retail DWARF records the register of the first range 
 DWARF puts a loop bound in a saved register, that local was not used earlier in the
 function (`SetScreenModeMain`'s `tailAdrs`).
 
+Retail DWARF lists a block's locals in reverse declaration order. Drafts that copy
+the DWARF order get registers and stack slots in the opposite rotation; reversing the
+declarations fixed sndlib's `ccSeOn3D`, `calcVel` and `ccSqFade`, player's `P2WPos`
+and `SetTargetDist`, and skill's `ccThSkill` and `ccSkillCheck`. Keep an initialized
+declaration after any declaration its initializer reads.
+
+`x > N` compiles to `slti $at, x, N + 1` with a `bnez`/`beqz` on `$at`, while
+`x >= N + 1` compiles to `slti` into a temporary. `0 < x` gives `slt $at, $zero, x`
+where `x > 0` gives `blez`, and `x > -1` gives `slti $at, x, 0` where `x >= 0` gives
+`bltz`. Read retail's `$at` compares back to these spellings.
+
 Copy coalescing keeps the lower virtual-register index. Per-call inline locals
 can separate live ranges, but byte agreement does not establish an inline boundary.
 Preserve the local scope supported by retail evidence.
@@ -803,6 +814,14 @@ local names, types, and locations agree.
 `jal`. `#pragma dont_inline on` around the callee's definition reproduces the call,
 as in syslayer's `StoreDLNode`; switching the unit to `-inline on` breaks other images.
 
+`-inline auto` only expands callees of at most about 14 non-label statements; a
+switch costs about four and each case two, and `inline_max_size`,
+`inline_max_total_size` and `inline_bottom_up` do not move the limit. So a callee's
+spelling decides whether its callers inline it: sndlib's `ccSqPlayVol` is called
+because its early returns put it over the limit, while `ccSqPlay` is expanded. A
+callee that is still an `INCLUDE_ASM` placeholder is never expanded, so match
+same-TU callees first: `ccVoiceRequest` dropped from 550 differences to 0 that way.
+
 `-inline auto` does not inline a call inside an auto-inlined body. Like sprite,
 menuwin sets `#pragma inline_depth(4)`: `ccFacePanel`'s constructor expands
 `ccMenuWindow`'s constructor together with its `InitCursol(0)` call, which the
@@ -854,6 +873,11 @@ earlier arena use in the inspected compilations.
 
 Optimizer-created float nodes can be explicitly cleared. Check the allocation
 path before attributing an argument-order mismatch to stale bytes.
+
+Output that depends on stale arena bytes can also depend on the checkout path. At
+one commit, with identical command lines and environment, `ccBoss08::OnThinkMagic`'s
+`40.0f`/`100.0f` argument loads swap between `~/imoq` and `~/imoq2`, so GCMN passes in
+one clone and fails in the other. Verify checksums from a single, fixed checkout path.
 
 The host can affect this flag. In `ccBoss05::OnThinkEpitaphWave`, the folded screen
 width has flag `0x6C` under pinned Wibo and zero under native Windows, changing
