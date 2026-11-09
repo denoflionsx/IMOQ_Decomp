@@ -1,6 +1,7 @@
 #define DTMENU_IMPL
 
 #include "include_asm.h"
+#include "source/ccSaveData.h"
 #include "source/dtmenu.h"
 #include "source/filelib.h"
 #include "source/menuwin.h"
@@ -22,6 +23,13 @@ void fontOffFlip();
 static inline int GameStatus(ccGame* g)
 {
     return g->status;
+}
+
+// Inferred inline API; the name is ours.
+static inline void SetScreenOffset(ccSaveData* sd, int x, int y)
+{
+    sd->screenX = x;
+    sd->screenY = y;
 }
 
 static inline void DecFlip(ccLayer* l)
@@ -245,7 +253,48 @@ void ccThControllerMenu(ccTscb* tscb)
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", ControllerMenuDisp__8ccDtMenuFv);
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", VibrationMenu__8ccDtMenuFv);
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", VibrationMenuDisp__8ccDtMenuFv);
-INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", ScreenMenu__8ccDtMenuFv);
+// Adjusts the display offset; the cursor stores it biased by (48, 16).
+void ccDtMenu::ScreenMenu()
+{
+    ccMenuList* ml = &menuListDt[menu];
+    int key;
+
+    switch (proccess) {
+    case 0:
+        ml->sx = saveData->screenX + 48;
+        ml->sy = saveData->screenY + 16;
+        exceptionDisp = 1;
+        waitCount = 0;
+        proccess++;
+        break;
+    case 1:
+        waitCount++;
+        waitCount %= 60;
+        SelectXY(0, 96, 0, 32, 3, 3, 1);
+        ccSys->SetDisplayOffset(ml->sx - 48, ml->sy - 16);
+        SetScreenOffset(saveData, ml->sx - 48, ml->sy - 16);
+        if (ccSys->pad[0].push & saveData->assignPADcancel) {
+            if (GameStatus(game) != 1) {
+                ccSeOn(0x13);
+            }
+            else {
+                ccSeOn(7);
+            }
+            key = saveData->assignPADcancel;
+        }
+        else {
+            key = 0;
+        }
+        if (key == saveData->assignPADcancel) {
+            menuNext = menuListDt[menu].prev;
+            menuStatus = 3;
+            proccess = 0;
+            waitCount = 0;
+            menuWindow->InitCursol(1);
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", ScreenMenuDisp__8ccDtMenuFv);
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", SoundMenu__8ccDtMenuFv);
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", SoundMenuDisp__8ccDtMenuFv);
