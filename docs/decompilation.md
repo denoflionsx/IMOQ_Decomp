@@ -2135,3 +2135,39 @@ in `kputchar` and `ftoi`; the R4000 assembler profile rejects the unit's
 EE multiply and conditional moves. No forced NOP, fixed floating-point
 register, or instruction rewrite was retained. The entire unit remains
 an unlinked C draft and earns no linked source credit.
+
+
+`sdk/CB_DelayTh.c` reconstructs all twenty-one libcdvd core routines
+from typed m2c and the
+[SDK reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libcdvd/cdvd000.c).
+The retail library is version 2420. Its power-off setup only installs
+command handler `0x80000012`, clears the initialization flag, and marks
+that setup complete; the older reference's power-off RPC client and
+binding loop do not belong in this version.
+
+The source retains callback-thread shutdown, semaphore cleanup on RPC
+failure, short polling delays, version checks, and uncached DMA replies.
+Callbacks use their function-pointer types. Shared callback numbers and
+the pending-callback flag retain volatile declarations; semaphore handles
+use ordinary typed variables rather than per-access volatile casts chosen
+to force scheduling. The read completion record describes two byte counts,
+two destinations, and two 64-byte bounce buffers. Search replies copy the
+complete byte-aligned 36-byte wire entry before using typed file fields.
+The native search diagnostic checks are nested.
+
+EE GCC 2.9 with assembler 2.96 reproduces nine routines exactly,
+including the delay handler. Its `sync`/`ei` hardware primitive follows
+the C semaphore call; no handwritten prologue or copied function body is
+needed. Two synchronization routines differ only at private strings;
+the read interrupt's two low-half `D_20000010`/`D_20000050` references are
+uncached-record offsets, not separate allocations. Other routines still
+differ in shared-state access and store scheduling, so the whole unit
+remains an unlinked draft with no source credit.
+
+The reconstructed writable data matches all `0x1a70` retail bytes from
+`0x2f8ec0`, including the library stamp, flags, function-local `c_cnt`,
+and DMA buffers. Buffer sizes follow retail symbols: ncmd receive 96,
+ncmd send 4096, read completion 144, read position 16, scmd receive 1056,
+and scmd send 1032 bytes. The current YAML places the leading stamp in
+the preceding data interval; integration must restore that ownership
+boundary. All linked code and state remain assembly-owned for now.
