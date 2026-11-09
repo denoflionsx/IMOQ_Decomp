@@ -1,0 +1,3 @@
+// sndlib's bgmBreed reads GCMN's player work (plw.pw). Main has no link-time owner for
+// overlay data, so this address binding remains explicit; it is not evidence of shiftability.
+plw = 0x007302E0;

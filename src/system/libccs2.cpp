@@ -670,6 +670,7 @@ public:
     void StartAnm();
     void EndAnm();
     int CheckAnimate();
+    void SetTransparency(float t);
 }; /* size 0x110 */
 
 inline void ccModel::HitEnable(int type)
@@ -854,14 +855,14 @@ void ccStream::DecodeHeaderSection()
     state |= 1;
 }
 
-#ifdef NON_MATCHING
 void ccStream::DecodeIndexSection()
 {
-    int i;
-    ccChunkIndex* l_chunkIndex;
-    ccCpathIndex* l_cpathIndex;
-    unsigned int l_chunkIndexNum;
     unsigned int l_cpathIndexNum;
+    unsigned int l_chunkIndexNum;
+    ccCpathIndex* l_cpathIndex;
+    ccChunkIndex* l_chunkIndex;
+    int i;
+
     l_cpathIndexNum = readBuff->ReadU32();
     l_chunkIndexNum = readBuff->ReadU32();
     l_cpathIndex = (ccCpathIndex*)ccMalloc(l_cpathIndexNum * sizeof(ccCpathIndex));
@@ -903,9 +904,6 @@ void ccStream::DecodeIndexSection()
     cpathIndexNum = l_cpathIndexNum;
     chunkIndexNum = l_chunkIndexNum;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", DecodeIndexSection__8ccStreamFv);
-#endif
 
 #ifdef NON_MATCHING
 void ccStream::DecodeSetupSection()
@@ -1870,7 +1868,6 @@ void ccStream::Decode_Layer()
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", Decode_Layer__8ccStreamFv);
 #endif
 
-#ifdef NON_MATCHING
 void ccStream::Decode_Obj2()
 {
     unsigned int succession;
@@ -1879,6 +1876,7 @@ void ccStream::Decode_Obj2()
     ccChunkIndex* layerIndex;
     ccChunkIndex* slayerIndex;
     unsigned int id;
+
     index = &chunkIndex[readBuff->ReadU32()];
     succession = readBuff->ReadU32();
     id = readBuff->ReadU32();
@@ -1887,30 +1885,26 @@ void ccStream::Decode_Obj2()
     layerIndex = id ? &chunkIndex[id] : 0;
     id = readBuff->ReadU32();
     slayerIndex = id ? &chunkIndex[id] : 0;
-    switch (index->ccstag) {
-    case 0x100: {
+    if (index->ccstag == 0x100) {
         ccObjChunk* chunk = (ccObjChunk*)index->chunk;
         chunk->succession = succession;
         chunk->modifierIndex = modifierIndex;
         chunk->layerIndex = layerIndex;
         chunk->slayerIndex = slayerIndex;
-        break;
     }
-    case 0xE00: {
+    else if (index->ccstag == 0xE00) {
         ccEffChunk* chunk = (ccEffChunk*)index->chunk;
         chunk->succession = succession;
         chunk->layerIndex = layerIndex;
-        break;
     }
-    case 0xA00: {
+    else if (index->ccstag == 0xA00) {
         ccExtObjChunk* chunk = (ccExtObjChunk*)index->chunk;
         chunk->succession = succession;
         chunk->modifierIndex = modifierIndex;
         chunk->layerIndex = layerIndex;
         chunk->slayerIndex = slayerIndex;
-        break;
     }
-    default: {
+    else {
         ccObj2Chunk* chunk = new ccObj2Chunk;
         chunk->succession = succession;
         chunk->modifierIndex = modifierIndex;
@@ -1918,13 +1912,8 @@ void ccStream::Decode_Obj2()
         chunk->slayerIndex = slayerIndex;
         index->ccstag = 0x2000;
         index->chunk = chunk;
-        break;
-    }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", Decode_Obj2__8ccStreamFv);
-#endif
 
 void ccStream::Decode_Obj()
 {
@@ -2017,17 +2006,17 @@ void ccStream::Decode_ExtObj()
     chunk->objIndex = objectIndex;
 }
 
-#ifdef NON_MATCHING
 void ccStream::Decode_Eff()
 {
-    int i;
-    ccEffChunk* chunk;
-    ccObj2Chunk* obj2chunk;
-    ccChunkIndex* layerIndex;
-    unsigned int succession;
     CCSTRM_EFF s[1];
+    unsigned int succession;
+    ccChunkIndex* layerIndex;
+    ccObj2Chunk* obj2chunk;
+    ccEffChunk* chunk;
+    int i;
     ccChunkIndex* index;
     ccChunkIndex* texIndex;
+
     readBuff->ReadStruct(s, sizeof(s));
     index = &chunkIndex[s->myID];
     texIndex = &chunkIndex[s->texID];
@@ -2035,8 +2024,8 @@ void ccStream::Decode_Eff()
     layerIndex = 0;
     if (index->ccstag == 0x2000) {
         obj2chunk = (ccObj2Chunk*)index->chunk;
-        layerIndex = obj2chunk->layerIndex;
         succession = obj2chunk->succession;
+        layerIndex = obj2chunk->layerIndex;
         delete obj2chunk;
     }
     chunk = (ccEffChunk*)ccMalloc(sizeof(ccEffChunk) + s->patNum * sizeof(ccEffUVPat));
@@ -2064,9 +2053,6 @@ void ccStream::Decode_Eff()
         readBuff->ReadPadding(4);
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", Decode_Eff__8ccStreamFv);
-#endif
 
 #ifdef NON_MATCHING
 void ccStream::Decode_Hit()
@@ -2485,17 +2471,17 @@ void ccStream::Decode_Texture()
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", Decode_Texture__8ccStreamFv);
 #endif
 
-#ifdef NON_MATCHING
 void ccStream::Decode_Pcm()
 {
-    unsigned int* adrs;
-    int j;
-    int i;
     class S {
     public:
         CCSTRM_PCM setPcm;
     } s;
+    int i;
+    int j;
+    unsigned int* adrs;
     ccPcmSound* pcm;
+
     readBuff->ReadStruct(&s, sizeof(s));
     state |= 0x80;
     pcm = ccPcmSound::active;
@@ -2521,9 +2507,6 @@ void ccStream::Decode_Pcm()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", Decode_Pcm__8ccStreamFv);
-#endif
 
 #ifdef NON_MATCHING
 void ccStream::DecodeFrameSection()
@@ -2614,12 +2597,12 @@ void ccStream::DecodeFrameSection()
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", DecodeFrameSection__8ccStreamFv);
 #endif
 
-#ifdef NON_MATCHING
 unsigned int ccStream::DecodeFrameChunk(unsigned int nowf, unsigned int decf, int over)
 {
-    unsigned short fchunk;
-    unsigned int dp;
     int oberCheckSave;
+    unsigned int dp;
+    unsigned short fchunk;
+
     oberCheckSave = overCheck;
     overCheck = over;
     if (readBuff) {
@@ -2667,22 +2650,21 @@ unsigned int ccStream::DecodeFrameChunk(unsigned int nowf, unsigned int decf, in
         case 0x608:
             DecodeF_OmniLight();
             break;
-        case 0x2201:
-            DecodeF_Pcm();
-            break;
         case 0x108:
             DecodeF_Note(nowf);
             break;
         case 0xFF01: {
-            unsigned int* tbl = frameOffsetTbl;
             nowf = DecodeF_Top();
-            if (tbl && nowf < frameMax) {
-                tbl[nowf] = dp;
+            if (frameOffsetTbl && nowf < frameMax) {
+                frameOffsetTbl[nowf] = dp;
             }
             break;
         }
         case 5:
             Decode_Frame();
+            break;
+        case 0x2201:
+            DecodeF_Pcm();
             break;
         default:
             ccHalt();
@@ -2695,9 +2677,6 @@ unsigned int ccStream::DecodeFrameChunk(unsigned int nowf, unsigned int decf, in
     }
     return nowf;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", DecodeFrameChunk__8ccStreamFUiUii);
-#endif
 
 void ccStream::Decode_Frame()
 {
@@ -2711,17 +2690,17 @@ unsigned int ccStream::DecodeF_Top()
     return frame;
 }
 
-#ifdef NON_MATCHING
 void ccStream::DecodeF_Pcm()
 {
-    unsigned int* adrs;
-    int j;
-    int i;
     class S {
     public:
         CCSTRM_FSET_PCM fsetPcm;
     } s;
+    int i;
+    int j;
+    unsigned int* adrs;
     ccPcmSound* pcm;
+
     readBuff->ReadStruct(&s, sizeof(s));
     pcm = ccPcmSound::active;
     for (i = 0; i < s.fsetPcm.dataNum; i++) {
@@ -2742,9 +2721,6 @@ void ccStream::DecodeF_Pcm()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", DecodeF_Pcm__8ccStreamFv);
-#endif
 
 #ifdef NON_MATCHING
 void ccStream::DecodeF_Material()
@@ -2860,21 +2836,27 @@ inline void ccCoord::SetTransparency(float t)
     }
 }
 
-#ifdef NON_MATCHING
+inline void ccEffObj::SetTransparency(float t)
+{
+    ccCoord::SetTransparency(t);
+    eff.transparency = t;
+}
+
 void ccStream::DecodeF_Obj()
 {
-    ccEffObj* eff;
-    ccObj* obj;
-    ccCoord* coord;
-    CCSTRM_FSET_OBJ s[1];
     class S2 {
     public:
         sceVu0FVECTOR pos;
         sceVu0FVECTOR rot;
         sceVu0FVECTOR scale;
     } s2[1];
+    CCSTRM_FSET_OBJ s[1];
+    ccCoord* coord;
+    ccObj* obj;
+    ccEffObj* eff;
+
     readBuff->ReadStruct(s, sizeof(s));
-    coord = anmIndex ? (ccCoord*)anmIndex[s->myID].subst : 0;
+    coord = static_cast<ccCoord*>(SubstOf(this, s->myID));
     if (coord) {
         s2->pos[0] = s->tx;
         s2->pos[1] = s->ty;
@@ -2926,7 +2908,6 @@ void ccStream::DecodeF_Obj()
             sceVu0TransMatrix(eff->matrix, eff->matrix, s2->pos);
             eff->matCalcSW = 1;
             eff->SetTransparency(s->transparency);
-            eff->eff.transparency = s->transparency;
             eff->eff.rotate = s2->rot[2];
             eff->eff.scaleX = s2->scale[0];
             eff->eff.scaleY = s2->scale[1];
@@ -2937,18 +2918,15 @@ void ccStream::DecodeF_Obj()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", DecodeF_Obj__8ccStreamFv);
-#endif
 
-#ifdef NON_MATCHING
 void ccStream::DecodeF_Camera()
 {
-    sceVu0FVECTOR rot;
     sceVu0FVECTOR pos;
+    sceVu0FVECTOR rot;
     unsigned int flag;
     unsigned int myID;
     ccCam* cam;
+
     myID = readBuff->ReadU32();
     flag = readBuff->ReadU32();
     cam = anmIndex ? (ccCam*)anmIndex[myID].subst : 0;
@@ -2995,9 +2973,6 @@ void ccStream::DecodeF_Camera()
         readBuff->ReadFloat();
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", DecodeF_Camera__8ccStreamFv);
-#endif
 
 void ccStream::DecodeF_Ambient()
 {
@@ -3054,10 +3029,8 @@ void ccStream::DecodeF_DistantLight()
     }
 }
 
-#ifdef NON_MATCHING
 void ccStream::DecodeF_DirectLight()
 {
-    ccDirectLight* light;
     class S {
     public:
         unsigned int myID;
@@ -3071,6 +3044,8 @@ void ccStream::DecodeF_DirectLight()
         float hotSpot;
         float fallOff;
     } s[1];
+    ccDirectLight* light;
+
     s->myID = readBuff->ReadU32();
     s->flag = readBuff->ReadU32();
     light = anmIndex ? (ccDirectLight*)anmIndex[s->myID].subst : 0;
@@ -3095,7 +3070,7 @@ void ccStream::DecodeF_DirectLight()
         light->farDownEnd = s->farDownEnd;
         light->hotSpot = s->hotSpot;
         light->fallOff = s->fallOff;
-        light->fallOff2 = s->fallOff * s->fallOff;
+        light->fallOff2 = light->fallOff * light->fallOff;
     }
     else {
         readBuff->ReadFloat();
@@ -3112,14 +3087,9 @@ void ccStream::DecodeF_DirectLight()
         readBuff->ReadFloat();
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", DecodeF_DirectLight__8ccStreamFv);
-#endif
 
-#ifdef NON_MATCHING
 void ccStream::DecodeF_SpotLight()
 {
-    ccSpotLight* light;
     class S {
     public:
         unsigned int myID;
@@ -3133,6 +3103,8 @@ void ccStream::DecodeF_SpotLight()
         float hotSpot;
         float fallOff;
     } s[1];
+    ccSpotLight* light;
+
     s->myID = readBuff->ReadU32();
     s->flag = readBuff->ReadU32();
     light = anmIndex ? (ccSpotLight*)anmIndex[s->myID].subst : 0;
@@ -3154,9 +3126,9 @@ void ccStream::DecodeF_SpotLight()
         ccSetColor(light->color, s->color, 1.0f);
         light->intensity = s->intensity;
         light->hotSpot = s->hotSpot;
-        light->hotSpotTan = tanf(s->hotSpot);
+        light->hotSpotTan = tanf(light->hotSpot);
         light->fallOff = s->fallOff;
-        light->fallOffTan = tanf(s->fallOff);
+        light->fallOffTan = tanf(light->fallOff);
         light->farDownStart = s->farDownStart;
         light->farDownEnd = s->farDownEnd;
     }
@@ -3175,14 +3147,9 @@ void ccStream::DecodeF_SpotLight()
         readBuff->ReadFloat();
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", DecodeF_SpotLight__8ccStreamFv);
-#endif
 
-#ifdef NON_MATCHING
 void ccStream::DecodeF_OmniLight()
 {
-    ccOmniLight* light;
     class S {
     public:
         unsigned int myID;
@@ -3193,6 +3160,8 @@ void ccStream::DecodeF_OmniLight()
         float farDownStart;
         float farDownEnd;
     } s[1];
+    ccOmniLight* light;
+
     s->myID = readBuff->ReadU32();
     s->flag = readBuff->ReadU32();
     light = anmIndex ? (ccOmniLight*)anmIndex[s->myID].subst : 0;
@@ -3212,7 +3181,7 @@ void ccStream::DecodeF_OmniLight()
         light->intensity = s->intensity;
         light->farDownStart = s->farDownStart;
         light->farDownEnd = s->farDownEnd;
-        light->farDownEnd2 = s->farDownEnd * s->farDownEnd;
+        light->farDownEnd2 = light->farDownEnd * light->farDownEnd;
     }
     else {
         readBuff->ReadFloat();
@@ -3224,9 +3193,6 @@ void ccStream::DecodeF_OmniLight()
         readBuff->ReadFloat();
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", DecodeF_OmniLight__8ccStreamFv);
-#endif
 
 void ccStream::DecodeF_Note(unsigned int time)
 {
@@ -3253,22 +3219,26 @@ void ccStream::DecodeF_Note(unsigned int time)
     }
 }
 
-#ifdef NON_MATCHING
 void ccStream::DecodeF_ModelVertex()
 {
-    ccMmat* mmat;
-    ccModel* model;
-    ccCoord* coord;
-    unsigned int j;
-    unsigned int i;
-    unsigned int vertexNum;
-    unsigned int mmatNum;
     unsigned int myID;
+    unsigned int mmatNum;
+    unsigned int vertexNum;
+    unsigned int i;
+    unsigned int j;
+    ccCoord* coord;
+    ccModel* model;
+    ccMmat* mmat;
+
     myID = readBuff->ReadU32();
     mmatNum = readBuff->ReadU32();
-    coord = anmIndex ? (ccCoord*)anmIndex[myID].subst : 0;
-    if (coord && coord->ccstag == 0x100) {
-        model = ((ccObj*)coord)->model;
+    coord = static_cast<ccCoord*>(SubstOf(this, myID));
+    if (!coord) {
+        goto skip;
+    }
+    switch (coord->ccstag) {
+    case 0x100:
+        model = static_cast<ccObj*>(coord)->model;
         if (model) {
             for (mmat = model->mmat; mmat < model->mmat + model->mmatNum; mmat++) {
                 vertexNum = readBuff->ReadU32();
@@ -3279,59 +3249,65 @@ void ccStream::DecodeF_ModelVertex()
                 }
                 readBuff->ReadPadding(4);
             }
-            return;
+            break;
         }
-    }
-    for (i = 0; i < mmatNum; i++) {
-        vertexNum = readBuff->ReadU32();
-        for (j = 0; j < vertexNum; j++) {
-            readBuff->ReadS16();
-            readBuff->ReadS16();
-            readBuff->ReadS16();
+        // Fall through.
+    default:
+skip:
+        for (i = 0; i < mmatNum; i++) {
+            vertexNum = readBuff->ReadU32();
+            for (j = 0; j < vertexNum; j++) {
+                readBuff->ReadS16();
+                readBuff->ReadS16();
+                readBuff->ReadS16();
+            }
+            readBuff->ReadPadding(4);
         }
-        readBuff->ReadPadding(4);
+        break;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", DecodeF_ModelVertex__8ccStreamFv);
-#endif
 
-#ifdef NON_MATCHING
 void ccStream::DecodeF_ModelNormal()
 {
-    ccMmat* mmat;
-    ccModel* model;
-    ccCoord* coord;
-    unsigned int j;
-    unsigned int i;
-    unsigned int vertexNum;
-    unsigned int mmatNum;
     unsigned int myID;
+    unsigned int mmatNum;
+    unsigned int vertexNum;
+    unsigned int i;
+    unsigned int j;
+    ccCoord* coord;
+    ccModel* model;
+    ccMmat* mmat;
+
     myID = readBuff->ReadU32();
     mmatNum = readBuff->ReadU32();
-    coord = anmIndex ? (ccCoord*)anmIndex[myID].subst : 0;
-    if (coord && coord->ccstag == 0x100) {
-        model = ((ccObj*)coord)->model;
+    coord = static_cast<ccCoord*>(SubstOf(this, myID));
+    if (!coord) {
+        goto skip;
+    }
+    switch (coord->ccstag) {
+    case 0x100:
+        model = static_cast<ccObj*>(coord)->model;
         if (model) {
             for (mmat = model->mmat; mmat < model->mmat + model->mmatNum; mmat++) {
                 vertexNum = readBuff->ReadU32();
                 for (j = 0; j < vertexNum; j++) {
-                    ((int*)mmat->normalData)[j] = readBuff->ReadS32();
+                    reinterpret_cast<int*>(mmat->normalData)[j] = readBuff->ReadS32();
                 }
             }
-            return;
+            break;
         }
-    }
-    for (i = 0; i < mmatNum; i++) {
-        vertexNum = readBuff->ReadU32();
-        for (j = 0; j < vertexNum; j++) {
-            readBuff->ReadS32();
+        // Fall through.
+    default:
+skip:
+        for (i = 0; i < mmatNum; i++) {
+            vertexNum = readBuff->ReadU32();
+            for (j = 0; j < vertexNum; j++) {
+                readBuff->ReadS32();
+            }
         }
+        break;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", DecodeF_ModelNormal__8ccStreamFv);
-#endif
 
 ccAnm::ccAnm()
 {
@@ -3387,12 +3363,12 @@ ccAnm::~ccAnm()
     }
 }
 
-#ifdef NON_MATCHING
 void ccAnm::DeleteAnmIndex()
 {
-    unsigned int i;
-    unsigned int l_indexNum;
     ccAnmIndex* l_anmIndex;
+    unsigned int l_indexNum;
+    unsigned int i;
+
     l_anmIndex = anmIndex;
     l_indexNum = anmChunk->indexNum;
     for (i = 0; i < l_indexNum; i++) {
@@ -3408,7 +3384,9 @@ void ccAnm::DeleteAnmIndex()
                 delete (ccEffObj*)l_anmIndex[i].subst;
                 break;
             case 0x500:
-                delete (ccCam*)l_anmIndex[i].subst;
+                if (l_anmIndex[i].subst) {
+                    delete (ccCam*)l_anmIndex[i].subst;
+                }
                 break;
             case 0x600:
                 delete (ccLight*)l_anmIndex[i].subst;
@@ -3424,9 +3402,6 @@ void ccAnm::DeleteAnmIndex()
     }
     ccFree(anmIndex);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", DeleteAnmIndex__5ccAnmFv);
-#endif
 
 void ccAnm::ApplyClump(ccClump* clump, ccStream*)
 {
@@ -3611,7 +3586,6 @@ void ccAnm::SetAnmCtrlWork(ccAnmCtrlWork* wp, int time)
             sceVu0CopyMatrix(eff->matrix, s->m0);
             eff->matCalcSW = 1;
             eff->SetTransparency(s->tp);
-            eff->eff.transparency = s->tp;
             eff->eff.scaleX = s->m1[0][0];
             eff->eff.scaleY = s->m1[1][1];
             break;
@@ -4096,24 +4070,23 @@ inline void ccModel::SetHitMatrix(ccCoord* coord)
     }
 }
 
-#ifdef NON_MATCHING
 void ccAnm::SetHitMatrix()
 {
     int i;
     ccObj* obj;
+
     for (i = 0; i < anmChunk->indexNum; i++) {
-        if (anmIndex[i].ccstag == 0x100) {
+        switch (anmIndex[i].ccstag) {
+        case 0x100:
             obj = (ccObj*)anmIndex[i].subst;
             if (obj->model) {
                 obj->UpdateLWMatrix();
                 obj->model->SetHitMatrix(obj);
             }
+            break;
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", SetHitMatrix__5ccAnmFv);
-#endif
 
 void ccAnm::NoteProcess()
 {
@@ -4212,15 +4185,21 @@ int ccAnm::_AnimateFrame(unsigned int frame)
     return fn;
 }
 
-#ifdef NON_MATCHING
+// Inferred inline API; the name is ours.
+static inline ccView* ActiveViewOf()
+{
+    return ccLayer::active->view;
+}
+
 void ccAnm::Draw()
 {
-    unsigned int saveAmbient;
-    ccView* localView;
-    ccView* saveView;
     int i;
+    ccView* saveView;
+    ccView* localView;
+    unsigned int saveAmbient;
+
     if (cam) {
-        saveView = ccLayer::active->view;
+        saveView = ActiveViewOf();
         localView = (ccView*)ccMalloc(sizeof(ccView));
         *localView = *saveView;
         ccLayer::active->view = localView;
@@ -4252,9 +4231,6 @@ void ccAnm::Draw()
     }
     ccDrawEnv::active->localLightGrp = 0;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", Draw__5ccAnmFv);
-#endif
 
 void ccAnm::GetAmbient(float* amb)
 {
@@ -4309,25 +4285,29 @@ void ccAnm::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
     }
 }
 
-#ifdef NON_MATCHING
+// Inferred inline API; the name is ours.
+static inline void SetModelBlendType(ccModel* model, int type)
+{
+    *reinterpret_cast<unsigned long*>(&model->alpha) = alphaBlendTbl[type];
+    if (type == 0) {
+        model->SetRenderState(S_ZWRITEENABLE, 1);
+        model->flag &= ~0x20;
+    }
+    else {
+        model->SetRenderState(S_ZWRITEENABLE, 0);
+        model->flag |= 0x20;
+    }
+}
+
 void ccAnm::SetBlendType(unsigned char type)
 {
     int i;
-    ccModel* model;
+
     for (i = 0; i < anmChunk->indexNum; i++) {
         switch (anmIndex[i].ccstag) {
         case 0x100:
-            model = ((ccObj*)anmIndex[i].subst)->model;
-            if (model) {
-                *(unsigned long*)&model->alpha = alphaBlendTbl[type];
-                if (!type) {
-                    model->SetRenderState(S_ZWRITEENABLE, 1);
-                    model->flag &= ~0x20;
-                }
-                else {
-                    model->SetRenderState(S_ZWRITEENABLE, 0);
-                    model->flag |= 0x20;
-                }
+            if (((ccObj*)anmIndex[i].subst)->model) {
+                SetModelBlendType(((ccObj*)anmIndex[i].subst)->model, type);
             }
             break;
         case 0xE00:
@@ -4336,9 +4316,6 @@ void ccAnm::SetBlendType(unsigned char type)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", SetBlendType__5ccAnmFUc);
-#endif
 
 void ccAnm::ChangeClut(ccClutChunk* clut1, ccClutChunk* clut2)
 {

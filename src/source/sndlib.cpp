@@ -1221,7 +1221,6 @@ void bgmChurch()
     ccSnd->free[1] = block;
 }
 
-#ifdef NON_MATCHING
 void bgmBreed()
 {
     ccDummyPosRotChunk* dmy;
@@ -1249,9 +1248,6 @@ void bgmBreed()
         ccSnd->free[0] = 0;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", bgmBreed__Fv);
-#endif
 
 void ccSndStreamSE(ccAnmNote* note)
 {

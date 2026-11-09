@@ -941,7 +941,26 @@ ccSaveData::~ccSaveData()
 {
 }
 
-#ifdef NON_MATCHING
+static inline int MainVolOf(ccSound* s)
+{
+    return s->mainVol;
+}
+
+static inline int SeVolOf(ccSound* s)
+{
+    return s->seVol;
+}
+
+static inline int BgmVolOf(ccSound* s)
+{
+    return s->bgmVol;
+}
+
+static inline int OutputModeOf(ccSound* s)
+{
+    return s->outputMode;
+}
+
 void ccSaveData::Init(int flag)
 {
     int i;
@@ -995,10 +1014,10 @@ void ccSaveData::Init(int flag)
         voice = 1;
         screenX = 0;
         screenY = 0;
-        mainVol = ccSnd->mainVol;
-        seVol = ccSnd->seVol;
-        bgmVol = ccSnd->bgmVol;
-        output = ccSnd->outputMode;
+        mainVol = MainVolOf(ccSnd);
+        seVol = SeVolOf(ccSnd);
+        bgmVol = BgmVolOf(ccSnd);
+        output = OutputModeOf(ccSnd);
         drainDemo = 1;
     }
     playTime = 0;
@@ -1147,11 +1166,7 @@ void ccSaveData::Init(int flag)
     }
     cameraMode = 3;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sdmng", Init__10ccSaveDataFi);
-#endif
 
-#ifdef NON_MATCHING
 void ccSaveData::NewGame(int f)
 {
     int i;
@@ -1189,8 +1204,7 @@ void ccSaveData::NewGame(int f)
         }
         if (base->name) {
             for (j = 0; j < 20; j++) {
-                nl[j] = base->name[j];
-                if (!nl[j]) {
+                if (!(nl[j] = base->name[j])) {
                     break;
                 }
             }
@@ -1202,8 +1216,7 @@ void ccSaveData::NewGame(int f)
         nl = ccsNameList[i];
         if (s->base.ccsname) {
             for (j = 0; j < 32; j++) {
-                nl[j] = base->ccsname[j];
-                if (!nl[j]) {
+                if (!(nl[j] = base->ccsname[j])) {
                     break;
                 }
             }
@@ -1237,11 +1250,7 @@ void ccSaveData::NewGame(int f)
     ccSys->SetDisplayOffset(screenX, screenY);
     SetSoundEnv();
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sdmng", NewGame__10ccSaveDataFi);
-#endif
 
-#ifdef NON_MATCHING
 void ccSaveData::LoadGame()
 {
     int i;
@@ -1261,8 +1270,7 @@ void ccSaveData::LoadGame()
         nl = ccsNameList[i];
         if (s->base.ccsname) {
             for (j = 0; j < 32; j++) {
-                nl[j] = s->base.ccsname[j];
-                if (!nl[j]) {
+                if (!(nl[j] = s->base.ccsname[j])) {
                     break;
                 }
             }
@@ -1279,9 +1287,6 @@ void ccSaveData::LoadGame()
     ccSys->SetDisplayOffset(screenX, screenY);
     SetSoundEnv();
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sdmng", LoadGame__10ccSaveDataFv);
-#endif
 
 void ccSaveData::ConvGame()
 {
@@ -1489,7 +1494,6 @@ void ccSaveData::SetDefaultWord()
     }
 }
 
-#ifdef NON_MATCHING
 void ccSaveData::InitSpcParam()
 {
     int i;
@@ -1500,8 +1504,7 @@ void ccSaveData::InitSpcParam()
     if (newGameFlag == 0 || newGameFlag == 2) {
         for (i = 1; i < 18; i++) {
             if (newGameFlag == 0 || !(partyMemberFlag & (1 << i))) {
-                spc = &spcParam[i];
-                ChangeEquipment(i, ccGetJobWeaponCategory(spc->job), -1);
+                ChangeEquipment(i, ccGetJobWeaponCategory(spcParam[i].job), -1);
                 ChangeEquipment(i, 6, -1);
                 ChangeEquipment(i, 7, -1);
                 ChangeEquipment(i, 8, -1);
@@ -1564,9 +1567,6 @@ void ccSaveData::InitSpcParam()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sdmng", InitSpcParam__10ccSaveDataFv);
-#endif
 
 void ccSaveData::SetSpcBaseMsg()
 {
@@ -1578,7 +1578,6 @@ void ccSaveData::SetSpcBaseMsg()
     }
 }
 
-#ifdef NON_MATCHING
 void ccSaveData::SetSpcItemTown()
 {
     int i;
@@ -1604,12 +1603,13 @@ void ccSaveData::SetSpcItemTown()
                 }
             }
             if (mn - 20 > 0) {
-                for (dn = 0; dn < mn - 20; dn++) {
+                for (dn = 0; mn - 20 > dn; dn++) {
+                    int j;
                     vp = 9999999;
                     vpn = -1;
                     il = il0;
                     for (j = 0; j < 40; j++, il++) {
-                        if (il->category >= 0 && !(il->category == 10 && il->id >= 0 && il->id < 6) && !(il->category == 10 && il->id >= 18 && il->id < 24)
+                        if (il->category >= 0 && !(il->category == 10 && il->id >= 0 && il->id <= 5) && !(il->category == 10 && il->id >= 18 && il->id <= 23)
                             && !(il->category == 13 && il->id == 1) && !(i == 1 && il->category == 14 && il->id == 10)) {
                             int vpr;
                             vpr = ccGetItemPrice(il->category, il->id);
@@ -1622,7 +1622,7 @@ void ccSaveData::SetSpcItemTown()
                     if (vpn < 0) {
                         break;
                     }
-                    il = &saveData->itemList[i][vpn];
+                    il = (ccItemList*)saveData->itemList[i] + vpn;
                     int pr;
                     pr = spc->base.gold + il->num * vp / 2;
                     if (pr > 9999999) {
@@ -1639,9 +1639,8 @@ void ccSaveData::SetSpcItemTown()
                     pr = 0;
                     n = GetItemNum(i, il1->category, il1->id);
                     if (n < il1->num) {
-                        n = il1->num - n;
-                        pr = n * ccGetItemPrice(il1->category, il1->id);
-                        AddItem(i, il1->category, il1->id, n);
+                        pr = (il1->num - n) * ccGetItemPrice(il1->category, il1->id);
+                        AddItem(i, il1->category, il1->id, il1->num - n);
                     }
                     pr = spc->base.gold - pr;
                     if (pr < 0) {
@@ -1653,9 +1652,6 @@ void ccSaveData::SetSpcItemTown()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sdmng", SetSpcItemTown__10ccSaveDataFv);
-#endif
 
 void ccSaveData::InitTradeItem()
 {
@@ -2081,7 +2077,6 @@ void ccDelSkill(short* sl, int n)
     }
 }
 
-#ifdef NON_MATCHING
 void ccSaveData::AddItem(int pid, int ca, int iid, int n)
 {
     ccItemList* il0;
@@ -2093,65 +2088,64 @@ void ccSaveData::AddItem(int pid, int ca, int iid, int n)
             n = 99;
         }
         impItemList[iid] = n;
-        return;
     }
-    il0 = itemList[pid];
-    il1 = 0;
-    for (int i = 0; i < 40; il0++, i++) {
-        ils[i] = *il0;
-        if (il0->id == iid && il0->category == ca) {
-            il1 = &ils[i];
+    else {
+        il0 = itemList[pid];
+        il1 = 0;
+        for (int i = 0; i < 40; il0++, i++) {
+            ils[i] = *il0;
+            if (il0->id == iid && il0->category == ca) {
+                il1 = &ils[i];
+            }
+            else if (!il1 && il0->id < 0) {
+                il1 = &ils[i];
+            }
+            il0->category = -1;
+            il0->id = -1;
+            il0->num = 0;
         }
-        else if (!il1 && il0->id < 0) {
-            il1 = &ils[i];
+        if (il1) {
+            int in;
+            il1->id = iid;
+            il1->category = ca;
+            in = il1->num + n;
+            if (in > 99) {
+                in = 99;
+            }
+            il1->num = in;
         }
-        il0->category = -1;
-        il0->id = -1;
-        il0->num = 0;
-    }
-    if (il1) {
-        il1->id = iid;
-        il1->category = ca;
-        n += il1->num;
-        if (n > 99) {
-            n = 99;
-        }
-        il1->num = n;
-    }
-    for (int in = 0; in < 15; in++) {
-        int c;
-        c = addItemCategoryTbl[in][0];
-        for (int i = 0; i < 40; i++) {
-            int ix;
-            iid = addItemCategoryTbl[in][1];
-            ix = -1;
-            for (int j = 0; j < 40; j++) {
-                if (c == ils[j].category && ils[j].id < iid) {
-                    iid = ils[j].id;
-                    n = ils[j].num;
-                    ix = j;
+        il0 = itemList[pid];
+        for (int c = 0; c < 15; c++) {
+            ca = addItemCategoryTbl[c][0];
+            for (int i = 0; i < 40; i++) {
+                int ix;
+                iid = addItemCategoryTbl[c][1];
+                ix = -1;
+                for (int j = 0; j < 40; j++) {
+                    if (ca == ils[j].category && ils[j].id < iid) {
+                        iid = ils[j].id;
+                        n = ils[j].num;
+                        ix = j;
+                    }
                 }
-            }
-            if (ix < 0) {
-                break;
-            }
-            ils[ix].category = -1;
-            ils[ix].id = -1;
-            ils[ix].num = 0;
-            for (int j = 0; j < 40; j++) {
-                if (itemList[pid][j].id < 0) {
-                    itemList[pid][j].category = c;
-                    itemList[pid][j].id = iid;
-                    itemList[pid][j].num = n;
+                if (ix < 0) {
                     break;
+                }
+                ils[ix].category = -1;
+                ils[ix].id = -1;
+                ils[ix].num = 0;
+                for (int j = 0; j < 40; j++) {
+                    if (il0[j].id < 0) {
+                        il0[j].category = ca;
+                        il0[j].id = iid;
+                        il0[j].num = n;
+                        break;
+                    }
                 }
             }
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sdmng", AddItem__10ccSaveDataFiiii);
-#endif
 
 int ccSaveData::GetItemNum(int pid, int ca, int iid)
 {
@@ -2206,7 +2200,6 @@ int ccSaveData::GetPlItemSlot()
     return ret;
 }
 
-#ifdef NON_MATCHING
 void ccSaveData::DelItem(int pid, int ca, int iid, int n)
 {
     int n0;
@@ -2218,28 +2211,25 @@ void ccSaveData::DelItem(int pid, int ca, int iid, int n)
             n0 = 0;
         }
         impItemList[iid] = n0;
-        return;
     }
-    il = itemList[pid];
-    for (i = 0; i < 40; il++, i++) {
-        if (il->id == iid && il->category == ca) {
-            if (il->num > n) {
-                il->num -= n;
+    else {
+        il = itemList[pid];
+        for (i = 0; i < 40; il++, i++) {
+            if (il->id == iid && il->category == ca) {
+                if (il->num > n) {
+                    il->num -= n;
+                }
+                else {
+                    il->id = -1;
+                    il->category = -1;
+                    il->num = 0;
+                }
+                break;
             }
-            else {
-                il->id = -1;
-                il->category = -1;
-                il->num = 0;
-            }
-            break;
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sdmng", DelItem__10ccSaveDataFiiii);
-#endif
 
-#ifdef NON_MATCHING
 void ccSaveData::AddPlItem(int ca, int iid, int n)
 {
     ccItemList* il0;
@@ -2267,15 +2257,15 @@ void ccSaveData::AddPlItem(int ca, int iid, int n)
             il1->num = 99;
         }
     }
-    for (ca = 0; ca < 15; ca++) {
-        int c;
-        c = addItemCategoryTbl[ca][0];
+    il0 = plItemList;
+    for (int c = 0; c < 15; c++) {
+        ca = addItemCategoryTbl[c][0];
         for (int i = 0; i < 99; i++) {
             int ix;
-            iid = addItemCategoryTbl[ca][1];
+            iid = addItemCategoryTbl[c][1];
             ix = -1;
             for (int j = 0; j < 99; j++) {
-                if (c == ils[j].category && ils[j].id < iid) {
+                if (ca == ils[j].category && ils[j].id < iid) {
                     iid = ils[j].id;
                     n = ils[j].num;
                     ix = j;
@@ -2288,19 +2278,16 @@ void ccSaveData::AddPlItem(int ca, int iid, int n)
             ils[ix].id = -1;
             ils[ix].num = 0;
             for (int j = 0; j < 99; j++) {
-                if (plItemList[j].id < 0) {
-                    plItemList[j].category = c;
-                    plItemList[j].id = iid;
-                    plItemList[j].num = n;
+                if (il0[j].id < 0) {
+                    il0[j].category = ca;
+                    il0[j].id = iid;
+                    il0[j].num = n;
                     break;
                 }
             }
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sdmng", AddPlItem__10ccSaveDataFiii);
-#endif
 
 void ccSaveData::DelPlItem(int ca, int iid, int n)
 {
@@ -2459,20 +2446,16 @@ int ccSaveData::CheckFountain(int w)
     return ret;
 }
 
-#ifdef NON_MATCHING
 void ccSaveData::SetFountain(int w)
 {
     if (!CheckFountain(w)) {
-        fountainRecord[fountainNum] = w | (game->server << 29);
+        fountainRecord[fountainNum] = w | (game->GetServer() << 29);
         fountainNum++;
-        if (fountainNum > 99) {
+        if (fountainNum >= 100) {
             fountainNum = 0;
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sdmng", SetFountain__10ccSaveDataFi);
-#endif
 
 int ccSaveData::CheckAreaBan(int field, int dungeon, int floor, int block)
 {
@@ -2893,7 +2876,6 @@ int ccGetItemTradeRate(short* tbl, int category, int id)
     return ret;
 }
 
-#ifdef NON_MATCHING
 int ccGetItemEditCode(int code)
 {
     int hi;
@@ -3014,8 +2996,6 @@ int ccGetItemEditCode(int code)
         hi = 0;
         low = 0;
     }
-    return (hi << 16) | low;
+    code = (hi << 16) | low;
+    return code;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sdmng", ccGetItemEditCode__Fi);
-#endif

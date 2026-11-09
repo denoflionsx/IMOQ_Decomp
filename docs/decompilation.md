@@ -489,6 +489,8 @@ Unknown references, address conflicts, and linker warnings fail.
 `gcmn.imports.txt` retains the pre-existing address for voicetbl's reference to
 fellow14's private animation-name literal. This binding still needs shared-literal
 ownership reconstruction; it is not evidence of shiftability.
+`main.imports.txt` binds sndlib's `bgmBreed` to GCMN's `plw` at its retail address,
+because main has no link-time owner for overlay data.
 
 Two alignment adjustments remain explicit:
 
@@ -2737,7 +2739,7 @@ accessor preserves argument evaluation before the synchronization setter.
 ### CCS chunk and animation decoding
 
 `system/libccs2.cpp` reconstructs all 77 native bodies. The partial unit links
-44 compiler-exact functions; 33 retain typed drafts under `NON_MATCHING`.
+61 compiler-exact functions; 16 retain typed drafts under `NON_MATCHING`.
 Its profile is `-O4,p -inline auto`, as in the matched `libccs` and `libcc3d`
 siblings. Their chunk layouts, `ccCoord::SetTransparency`, model hit helpers,
 and animation-controller interfaces restore the shared structure. Stream data,
