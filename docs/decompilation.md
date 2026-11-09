@@ -1111,3 +1111,14 @@ union initializes those tables without unsupported 128-bit constant arithmetic.
 The adjacent kernel-library marker remains separately extracted assembly data.
 An explicit YAML pad preserves the zero-filled `0x30` bytes before the syscall
 block. Both compiler-only functions match without fallbacks.
+
+
+`sdk/strncmp.c` is an unlinked EE GCC 2.9 draft. Typed m2c supplies the
+aligned 16-byte and 8-byte comparison loops and the bounded byte tail; existing
+MMI helpers restore packed subtraction, NUL detection, and lane reduction. Each
+matching chunk reduces the remaining length before its NUL check, and exhausted
+counts return zero without comparing another chunk. Chunk mismatches fall back
+to the byte loop, so mismatches beyond a shared NUL do not affect the result. Both
+compiler profiles still differ in packed-register allocation, mask construction,
+and instruction ordering. YAML remains assembly and the draft earns no linked
+source credit.
