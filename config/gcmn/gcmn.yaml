@@ -199,7 +199,7 @@ segments:
   - {start: auto, type: o, name: src/source/uprollstr.cpp, section: .text.ccConditionIconNum__FP6ccChar, linker_section_order: .text}
   - [0x11b8d4, pad, pad_11B8D4]
   - [0x11b8e0, asm, source/menu]
-  - [0x16a6f0, asm, source/common]
+  - [0x16a6f0, cpp, source/common]
   - [0x1715a0, cpp, source/hit]
   - [0x171ae0, cpp, source/skill]
   - [0x1792d0, cpp, source/lattice]
@@ -479,7 +479,7 @@ segments:
   - [0x2df6f0, .rodata, source/uprollstr]
   - [0x2df744, pad, pad_2DF744]
   - [0x2df748, rodata, source/menu]
-  - [0x2e08a0, rodata, source/common]
+  - [0x2e08a0, .rodata, source/common]
   - {start: 0x2e0998, type: rodata, name: source/skill, linker_entry: false}
   - {start: auto, type: o, name: src/source/skill.cpp, section: .rodata, linker_section_order: .rodata}
   - [0x2e0d40, .rodata, source/useitem]

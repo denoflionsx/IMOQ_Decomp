@@ -2749,3 +2749,31 @@ The shared declaration changes also expose the old literal-order dependencies in
 EnemyD's `moveED`, `moveEDD`, and `exclusive`. Their existing provisional bodies
 remain labeled `FAKEMATCH` and guarded, with retail fallbacks linked. No new
 compiler-arena adjustments were added to preserve those matches.
+
+### Shared character parameters and damage
+
+`source/common.cpp` reconstructs all 59 native bodies. Its partial integration
+links 42 compiler-exact functions and retains 17 typed drafts. Parameter layouts
+agree with the matched enemy, boss, player, skill, and party callers. The native
+experience table and saved-condition BSS remain assembly-owned. The partial
+object owns four fallback jump tables and three reconstructed switch tables,
+retaining all seven in retail order.
+
+Stat additions and multiplications narrow through their signed-short destination
+before clamping. Whole parameter-element assignments preserve the separate
+battle-ability, attribute, and tolerance copies. Saved conditions use a table-base
+pointer with the character ID as an index, rather than a precomputed element
+pointer; the native debug records and address formation support that distinction.
+
+The damage draft retains separate physical and magical paths, exceptional-defense
+checks, elemental recovery, protection break timers, and physical-hit effects.
+Physical boss protection damage clamps before the floating-point multiplier;
+the other protection paths clamp afterward. The invincibility path tests the
+target's flag but compares the attacker's chance, as retail does.
+
+Condition effects keep an existing effect while its condition remains active;
+otherwise the first eligible condition supplies its replacement. Item lookup
+uses categories 10 through 15 from the high halfword. m2c loses the item-table
+assignments when the switch's uninitialized default reaches its join, so those
+assignments are restored from the native branches. The AI remote-command call
+retains its native member symbol pending a shared AI interface declaration.

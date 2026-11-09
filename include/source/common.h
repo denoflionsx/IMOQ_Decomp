@@ -233,6 +233,11 @@ public:
 #endif
     int Draw();
     int CalcBattleDamage(ccChar* t, int s, float mag, int h);
+#ifdef COMMON_IMPL
+    int CalcBattleDamage(ccChar* t, class ccSkillParam* sk, float mag, int h);
+    void LevelDown();
+    int CheckCharAttribute(int flag);
+#endif
     void EntryAffect(ccChar* ch, short t, short p0, short p1, short p2);
 #ifdef CCCHAR_ENEMY_PARAM
     void ClearCondition(ccEnemyParam* ep);
