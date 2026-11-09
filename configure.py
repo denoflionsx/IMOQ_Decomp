@@ -30,6 +30,7 @@ CONTEXT = 'tools/buildtools/mwcc_context.cpp'
 BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -str readonly -Iinclude'
 DEFAULT_FLAGS = '-O2,p -inline auto'
 GCC_FLAGS = {
+    'sdk/dpmul': '-O2 -G0',
     'sdk/__kernel_cos': '-O2 -G0',
     'sdk/sceGsSetDefDispEnv': '-O2 -G0',
     'sdk/sceSdRemoteInit': '-O2 -G0',
