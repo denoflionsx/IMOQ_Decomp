@@ -8,6 +8,16 @@
 #include "source/party.h"
 #include "system/thread.h"
 
+extern int compulsionGameOver;
+
+void ccClearSpcCondition();
+
+// Inferred inline API; the name is ours.
+static inline void SetAtkFlg(kyviaCore* c, short f)
+{
+    c->kAtkFlg = f;
+}
+
 class ccAnm;
 class ccClump;
 class ccCoord;
@@ -168,8 +178,52 @@ void ccBossKyvia01::Think()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", SwitchActionPattern__13ccBossKyvia01Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", SwitchDeadCheck__13ccBossKyvia01Fv);
+// Cycles through the three attack actions each time the core asks for one.
+void ccBossKyvia01::SwitchActionPattern()
+{
+    SwitchDeadCheck();
+    if (SlaveCore->kAtkFlg == 2 && !SlaveCore->CoreState) {
+        switch (AtkPatMode) {
+        case 1:
+            ChangeAction(3, 0, 4);
+            AtkPatMode++;
+            break;
+        case 2:
+            ChangeAction(4, 0, 4);
+            AtkPatMode++;
+            break;
+        case 3:
+            ChangeAction(5, 0, 4);
+            AtkPatMode = 1;
+            break;
+        }
+        SlaveCore->kAtkFlg = 0;
+    }
+}
+void ccBossKyvia01::SwitchDeadCheck()
+{
+    if (SlaveCore->kAtkFlg == 2) {
+        CheckDmgSmokeEff();
+    }
+    else if (SlaveCore->kAtkFlg == 1) {
+        ChangeAction(1, 0, 4);
+        SetAtkFlg(SlaveCore, 3);
+    }
+    else if (SlaveCore->kAtkFlg == 3) {
+        SetAtkFlg(SlaveCore, 2);
+    }
+    else if (SlaveCore->kDmgFlg == 4) {
+        // Always true in retail.
+        if (actNum != 2 || actNum != 1) {
+            ChangeAction(2, 0, 4);
+        }
+        SlaveCore->kDmgFlg = 0;
+    }
+    if (!LiveFlg && !checkPartyAnnihilation() && !compulsionGameOver) {
+        ccClearSpcCondition();
+        ChangeAction(14, 2, 4);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", CheckDiscMove__13ccBossKyvia01Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", CheckDmgSmokeEff__13ccBossKyvia01Fv);
 // Magic damage callback: hits every live, targetable party member.
