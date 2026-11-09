@@ -129,9 +129,9 @@ destructor bindings without duplicating class layouts in the manager.
 `configure.py` generates one Metrowerks linker command file (LCF) from Splat's
 entries. `ld_legacy_generation` keeps ROM order, including initializer code after
 rodata. A normal `c` or `cpp` entry links the TU's `.text` sections in compiler
-order. Only `uprollstr` and `DataControl` need explicit function selectors to
-reorder their link copies. These overrides remain provisional until the source
-emits retail order.
+order. Explicit function selectors handle remaining emission-order differences,
+including weak inline bodies. These overrides remain provisional until the
+source emits retail order.
 
 The LCF writes the 64-byte `MWo3` headers from `OVERLAYID`, `ADDR`, and linked
 boundaries. Text size excludes the header and includes padding; data includes
@@ -942,12 +942,16 @@ after a `b` pseudo-op, so `_SetLWMatrix` uses `beq zero, zero`. A trailing NOP
 becomes the return's delay slot, so retail's final branch NOP needs a second one.
 
 libcc3d switches on `CC_RENDER_STATE_TYPE` as a byte (`andi 0xff`), so
-`renderstate.h` declares it under `#pragma enumsalwaysint off`. The out-of-line
-`ccModel::SetRenderState` and `ccEff::SetRenderState` keep a dead copy of each
-instruction hoisted into a branch delay slot, but their inlined copies do not.
-`schedule`, `peephole`, the `opt_*` pragmas, `optimization_level 3`, and an
-`inline` definition do not reproduce it, so both and their three inlining
-callers remain drafts.
+`renderstate.h` declares it under `#pragma enumsalwaysint off`. Its render-state
+setters return from each switch case. Replacing those returns with `break`
+removes the retail dead copies around branch delay slots. The forwarding
+methods and `SetBlendType` inline these setters.
+
+`ccTexChunk::SetBltData` initializes its width and height before the flags.
+Its `new[]` emits the empty `ccBltData` constructor after the function; retail
+places it before `AddBltGrp`. Two text selectors reorder that three-function
+group in the link copy, preserving instruction bytes and symbolic relocations.
+The texture-upload helper binds the mip count before checking the upload lock.
 
 `objdump -d` prints runs of zero words as `...`; use `-dz` when comparing
 NOP-heavy functions.
