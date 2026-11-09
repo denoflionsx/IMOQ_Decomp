@@ -1,4 +1,6 @@
 #include "include_asm.h"
+// Auto-inlined ccSqPlay calls also expand ccPortVolSet (ccSndMoviePlayer).
+#pragma inline_depth(4)
 #include "source/sndlib.h"
 #include "source/sndSYS.h"
 #include "libsdr.h"
@@ -326,23 +328,24 @@ void ccSqPlayVol(int sqId, unsigned short vol)
 {
     int midiport;
     int hdport;
-    if (sqId < ccSnd->sqNum) {
-        if (sqStatus[sqId] == 1 || sqStatus[sqId] == 3) {
-            return;
-        }
-        hdport = ccSnd->sqtbl[sqId].hdPort;
-        midiport = ccSnd->sqtbl[sqId].midiPort;
-        if (vol < 0) {
-            vol = 0;
-        }
-        if (vol > ccSnd->sqtbl[sqId].vol) {
-            vol = ccSnd->sqtbl[sqId].vol;
-        }
-        hdSynPortVol[hdport] = vol;
-        ccPortVolSet(hdport, hdSynPortVol[hdport]);
-        ccSndCmd3(midiport + 0x110, 0);
-        sqStatus[sqId] = 1;
+    if (sqId >= ccSnd->sqNum) {
+        return;
     }
+    if (sqStatus[sqId] == 1 || sqStatus[sqId] == 3) {
+        return;
+    }
+    hdport = ccSnd->sqtbl[sqId].hdPort;
+    midiport = ccSnd->sqtbl[sqId].midiPort;
+    if (vol < 0) {
+        vol = 0;
+    }
+    if (vol > ccSnd->sqtbl[sqId].vol) {
+        vol = ccSnd->sqtbl[sqId].vol;
+    }
+    hdSynPortVol[hdport] = vol;
+    ccPortVolSet(hdport, hdSynPortVol[hdport]);
+    ccSndCmd3(midiport + 0x110, 0);
+    sqStatus[sqId] = 1;
 }
 
 void ccSqStop(int sqId)
@@ -360,10 +363,10 @@ void ccSqStop(int sqId)
 
 void ccSqFade(int sqId, unsigned short per, int t, unsigned char sw)
 {
-    int midiport;
-    int hdport;
-    int endVol;
     int nowVol;
+    int endVol;
+    int hdport;
+    int midiport;
     if (sqId < ccSnd->sqNum) {
         hdport = ccSnd->sqtbl[sqId].hdPort;
         midiport = ccSnd->sqtbl[sqId].midiPort;
@@ -543,7 +546,6 @@ int ccSeOn3DLoop(int code, float* pos)
     return id;
 }
 
-#ifdef NON_MATCHING
 static int calcVel(float* pos, SETBL* se)
 {
     sceVu0FVECTOR cpos;
@@ -562,7 +564,8 @@ static int calcVel(float* pos, SETBL* se)
     y = pos[1] - cpos[1];
     z = pos[2] - cpos[2];
     dist = sqrtf(x * x + y * y + z * z);
-    decay = 5500.0f * se->decay / 256.0f - dist;
+    dist = 5500.0f * se->decay / 256.0f - dist;
+    decay = dist;
     if (decay < 0.0f) {
         decay = 0.0f;
     }
@@ -576,9 +579,6 @@ static int calcVel(float* pos, SETBL* se)
     }
     return velocity;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", calcVel__FPfP5SETBL);
-#endif
 
 static int calcPan(float* pos)
 {
@@ -859,16 +859,12 @@ void ccAllSoundOff()
     }
 }
 
-#ifdef NON_MATCHING
 void ccSoundFadeOut()
 {
     ccSqFade(0, 0, 8, 3);
     ccSqFade(1, 0, 8, 3);
     ccSqFade(2, 0, 8, 3);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccSoundFadeOut__Fv);
-#endif
 
 #ifdef NON_MATCHING
 void ccSndBgmCtrl()
@@ -951,23 +947,22 @@ void ccSndBgmCtrl()
 INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccSndBgmCtrl__Fv);
 #endif
 
-#ifdef NON_MATCHING
 void waterTest()
 {
-    ROOTTOWN01* rt;
-    int areaFlag = 0;
-    float xpos;
-    float decay;
-    float per;
-    int id;
-    int i;
-    unsigned short vol;
-    int velocity;
-    float dist;
-    sceVu0FVECTOR pos2;
-    sceVu0FVECTOR pos1;
-    SETBL* se;
     sceMSInHsMsg hsMsg;
+    SETBL* se;
+    sceVu0FVECTOR pos1;
+    sceVu0FVECTOR pos2;
+    float dist;
+    int velocity;
+    unsigned short vol;
+    int i;
+    int id;
+    float per;
+    float decay;
+    float xpos;
+    int areaFlag = 0;
+    ROOTTOWN01* rt;
     rt = (ROOTTOWN01*)worldman->roottown;
     if (rt && worldman->GetTownType() == 0 && (int)activeCamPtr > 0) {
         pos1[0] = 0.0f;
@@ -988,15 +983,16 @@ void waterTest()
         else {
             dist -= 1700.0f;
         }
-        per = decay - dist;
-        if (per < 0.0f) {
-            per = 0.0f;
+        dist = decay - dist;
+        if (dist < 0.0f) {
+            dist = 0.0f;
         }
-        velocity = se->velocity * (per / 10.0f) / 100.0f;
+        per = dist / 10.0f;
+        velocity = se->velocity * per / 100.0f;
         if (velocity <= 0) {
             velocity = 0;
         }
-        if (velocity >= 128) {
+        if (velocity > 127) {
             velocity = 127;
         }
         if (xpos < -3000.0f && areaFlag == 0 && velocity < 48) {
@@ -1008,6 +1004,7 @@ void waterTest()
         if (velocity > se->velocity) {
             velocity = se->velocity;
         }
+        vol = velocity;
         if (!ccSnd->waterFlag) {
             for (i = 0; i < 8; i++) {
                 if (ccSnd->loopID[i] == -1) {
@@ -1049,7 +1046,6 @@ void waterTest()
             hsMsg.d[5] = 60;
             hsMsg.d[6] = 0;
             sceMSIn_PutHsMsg(msinCtxPtr, se->port, &hsMsg);
-            vol = velocity;
             hsMsg.d[0] = 0xFD;
             hsMsg.d[1] = 0;
             hsMsg.d[2] = se->ch;
@@ -1061,9 +1057,6 @@ void waterTest()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", waterTest__Fv);
-#endif
 
 void tobjSeLoopStart(float*)
 {
@@ -1107,7 +1100,6 @@ void tobjSeLoopStart(float*)
     }
 }
 
-#ifdef NON_MATCHING
 void tobjSeLoop(float* pos, float alpha)
 {
     sceMSInHsMsg hsMsg;
@@ -1132,7 +1124,8 @@ void tobjSeLoop(float* pos, float alpha)
         y = pos[1] - cpos[1];
         z = pos[2] - cpos[2];
         dist = sqrtf(x * x + y * y + z * z);
-        decay = 15000.0f * se->decay / 256.0f - dist;
+        dist = 15000.0f * se->decay / 256.0f - dist;
+        decay = dist;
         if (decay < 0.0f) {
             decay = 0.0f;
         }
@@ -1175,21 +1168,17 @@ void tobjSeLoop(float* pos, float alpha)
         sceMSIn_PutHsMsg(msinCtxPtr, se->port, &hsMsg);
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", tobjSeLoop__FPff);
-#endif
 
-#ifdef NON_MATCHING
 void bgmChurch()
 {
-    int volume;
-    int block;
-    float xpos;
-    float per;
-    unsigned short vol;
-    float dist;
-    sceVu0FVECTOR pos2;
     sceVu0FVECTOR pos1;
+    sceVu0FVECTOR pos2;
+    float dist;
+    unsigned short vol;
+    float per;
+    float xpos;
+    int block;
+    int volume;
     block = game->block;
     if (ccSnd->free[0] == 0) {
         ccSqPlayVol(0, 0);
@@ -1200,9 +1189,7 @@ void bgmChurch()
     if (ccSnd->free[1] != block) {
         if (block == 1) {
             hdSynPortVol[2] = 256;
-            volume = (hdSynPortVol[2] * ccSnd->bgmVol) >> 8;
-            hdSynPortVol[2] = volume;
-            ccSndCmd(0xB2, volume);
+            ccPortVolSet(2, hdSynPortVol[2]);
             ccSndCmd3(0x130, 0);
             sqStatus[1] = 1;
             ccSqFade(0, 0, 30, 3);
@@ -1228,15 +1215,11 @@ void bgmChurch()
         vol = (unsigned int)(2.56f * per);
         volume = (vol * ccSnd->bgmVol) >> 8;
         if (hdSynPortVol[1] != volume) {
-            hdSynPortVol[1] = volume;
-            ccSndCmd(0xB1, volume);
+            ccPortVolSet(1, vol);
         }
     }
     ccSnd->free[1] = block;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", bgmChurch__Fv);
-#endif
 
 #ifdef NON_MATCHING
 void bgmBreed()
@@ -1436,8 +1419,12 @@ void ccSndEvRequest(int cmd, int param1, int param2, int param3)
     case 0:
         ccSqPlay(param1);
         break;
+    case 1:
+        break;
     case 2:
         ccSqFade(param1, param2, param3, 3);
+        break;
+    case 3:
         break;
     case 4:
         if (param2 == -1) {
@@ -1521,16 +1508,20 @@ int ccWordsPlay(int code, ccChar* cp)
     return 0;
 }
 
-#ifdef NON_MATCHING
+static inline SELECTSE* SelWordsOf(ccSound* s, int n)
+{
+    return &s->selWordsBuf[n];
+}
+
 void skillVoicePlay()
 {
-    unsigned char skillType;
-    int skillNum;
-    VOICE_DATA* vdata;
-    int selNum;
-    char* openfile;
-    int i;
     int playFlag = 0;
+    int i;
+    char* openfile;
+    int selNum;
+    VOICE_DATA* vdata;
+    int skillNum;
+    unsigned char skillType;
     short charType;
     short skillID;
     if (ccSnd->skillVoiceNum) {
@@ -1542,8 +1533,8 @@ void skillVoicePlay()
             }
         }
         if (playFlag) {
-            charType = ccSnd->selWordsBuf[selNum].charType;
-            skillID = ccSnd->selWordsBuf[selNum].skillID;
+            charType = SelWordsOf(ccSnd, selNum)->charType;
+            skillID = SelWordsOf(ccSnd, selNum)->skillID;
             if (saveData->voice == 0) {
                 openfile = spcVoiceData[charType];
             }
@@ -1558,12 +1549,17 @@ void skillVoicePlay()
                 else {
                     vdata = voiceDataE[charType];
                 }
-                skillType = !(ccGetSkillParam(skillID)->type & 1);
+                if (ccGetSkillParam(skillID)->type & 1) {
+                    skillType = 0;
+                }
+                else {
+                    skillType = 1;
+                }
                 switch (charType) {
                 case 0:
                 case 7:
                 case 11:
-                    if (skillType == 0) {
+                    if (!skillType) {
                         skillNum = skillID - 6;
                     }
                     else {
@@ -1575,7 +1571,7 @@ void skillVoicePlay()
                 case 3:
                 case 6:
                 case 12:
-                    if (skillType == 0) {
+                    if (!skillType) {
                         skillNum = skillID - 33;
                     }
                     else {
@@ -1584,7 +1580,7 @@ void skillVoicePlay()
                     break;
                 case 5:
                 case 13:
-                    if (skillType == 0) {
+                    if (!skillType) {
                         skillNum = skillID - 123;
                     }
                     else {
@@ -1593,7 +1589,7 @@ void skillVoicePlay()
                     break;
                 case 8:
                 case 14:
-                    if (skillType == 0) {
+                    if (!skillType) {
                         skillNum = skillID - 96;
                     }
                     else {
@@ -1602,7 +1598,7 @@ void skillVoicePlay()
                     break;
                 case 4:
                 case 15:
-                    if (skillType == 0) {
+                    if (!skillType) {
                         skillNum = skillID - 60;
                     }
                     else {
@@ -1613,7 +1609,7 @@ void skillVoicePlay()
                 case 10:
                 case 16:
                 case 17:
-                    if (skillType == 0) {
+                    if (!skillType) {
                         skillNum = 0;
                     }
                     else {
@@ -1640,9 +1636,6 @@ void skillVoicePlay()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", skillVoicePlay__Fv);
-#endif
 
 void ccBgmPlay(int code)
 {
@@ -1661,15 +1654,25 @@ void ccBgmStop()
     }
 }
 
-#ifdef NON_MATCHING
 void wavPlay()
 {
+    VOICE_DATA* vdata;
+    int volL;
+    int volR;
+    int volume;
+
     switch (bgmWavCmd) {
     case 0x8020:
-        vBank.ofs = bgmWavTbl[ccSnd->wavCode].ofs;
-        vBank.siz = bgmWavTbl[ccSnd->wavCode].siz;
+        vdata = &bgmWavTbl[ccSnd->wavCode];
+        vBank.ofs = vdata->ofs;
+        vBank.siz = vdata->siz;
         vBank.mode = bgmParam[ccSnd->wavCode][0];
-        vBank.vol = ((((bgmParam[ccSnd->wavCode][1] >> 16) * ccSnd->bgmVol) >> 8) << 16) + (((bgmParam[ccSnd->wavCode][1] & 0x7FFF) * ccSnd->bgmVol) >> 8);
+        volume = bgmParam[ccSnd->wavCode][1];
+        volL = volume >> 16;
+        volR = volume & 0x7FFF;
+        volL = (volL * ccSnd->bgmVol) >> 8;
+        volR = (volR * ccSnd->bgmVol) >> 8;
+        vBank.vol = (volL << 16) + volR;
         strcpy(vBank.fName, "cdrom0:\\VOICE\\");
         strcat(vBank.fName, "BGM.BIN");
         sewordCmd(0x80F0, (int)&vBank);
@@ -1680,9 +1683,6 @@ void wavPlay()
     }
     ccSnd->bgmWavFlag = 0;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", wavPlay__Fv);
-#endif
 
 INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3099);
 INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3100);
@@ -1725,7 +1725,6 @@ INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3136);
 INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3137);
 INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3138);
 
-#ifdef NON_MATCHING
 void ccEvVoiceRequest(int evNum, int mesNum)
 {
     int volNum;
@@ -1759,6 +1758,12 @@ void ccEvVoiceRequest(int evNum, int mesNum)
             }
             voiceFile = 7;
         }
+        if (vdRequest) {
+            vdRequest = &vdRequest[mesNum];
+            if (vdRequest->ofs != -1) {
+                ccMesVoicePlay();
+            }
+        }
         break;
     case 2:
         if (evNum < 150) {
@@ -1774,6 +1779,12 @@ void ccEvVoiceRequest(int evNum, int mesNum)
         else {
             vdRequest = evVoiceDataVol2S[evNum - 150];
             voiceFile = 10;
+        }
+        if (vdRequest) {
+            vdRequest = &vdRequest[mesNum];
+            if (vdRequest->ofs != -1) {
+                ccMesVoicePlay();
+            }
         }
         break;
     case 3:
@@ -1791,6 +1802,12 @@ void ccEvVoiceRequest(int evNum, int mesNum)
             vdRequest = evVoiceDataVol3S[evNum - 250];
             voiceFile = 13;
         }
+        if (vdRequest) {
+            vdRequest = &vdRequest[mesNum];
+            if (vdRequest->ofs != -1) {
+                ccMesVoicePlay();
+            }
+        }
         break;
     case 4:
         if (evNum < 350) {
@@ -1807,20 +1824,15 @@ void ccEvVoiceRequest(int evNum, int mesNum)
             vdRequest = evVoiceDataVol4S[evNum - 350];
             voiceFile = 16;
         }
-        break;
-    default:
-        return;
-    }
-    if (vdRequest) {
-        vdRequest = &vdRequest[mesNum];
-        if (vdRequest->ofs != -1) {
-            ccMesVoicePlay();
+        if (vdRequest) {
+            vdRequest = &vdRequest[mesNum];
+            if (vdRequest->ofs != -1) {
+                ccMesVoicePlay();
+            }
         }
+        break;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccEvVoiceRequest__Fii);
-#endif
 
 void ccMesVoicePlay()
 {
@@ -2183,18 +2195,13 @@ void ccVoicePgFood(int id)
     }
 }
 
-#ifdef NON_MATCHING
 void ccPgBgmInit()
 {
     ccEvVoiceStop();
     ccSqFade(0, 0, 8, 3);
     ccSqFade(1, 0, 8, 3);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccPgBgmInit__Fv);
-#endif
 
-#ifdef NON_MATCHING
 void ccPgBgmEnd(int f)
 {
     ccBgmStop();
@@ -2214,9 +2221,6 @@ void ccPgBgmEnd(int f)
     }
     ccSnd->bgmChangeFlag = 0;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccPgBgmEnd__Fi);
-#endif
 
 void ccSndGameOver()
 {
@@ -2243,10 +2247,11 @@ void ccSndGateHack(int f)
     }
 }
 
-#ifdef NON_MATCHING
 void ccSndGateHackCtrl()
 {
     switch (ccSnd->gateHackFlag) {
+    case 0:
+        break;
     case 1:
         ccSnd->ccSceneFade();
         break;
@@ -2260,35 +2265,32 @@ void ccSndGateHackCtrl()
     case 3:
         ccSnd->ccSceneFade();
         break;
-    case 0:
-        break;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccSndGateHackCtrl__Fv);
-#endif
 
-#ifdef NON_MATCHING
 void ccSndMoviePlayer(int sw, int bgm)
 {
     if (sw == 0) {
-        if (bgm != 27 && bgm != 7) {
-            ccSqStop(0);
-        }
-        else {
+        switch (bgm) {
+        case 7:
+        case 27:
             ccSqStop(1);
+            break;
+        default:
+            ccSqStop(0);
+            break;
         }
         ccSnd->moviePlayerFlag = 1;
         return;
     }
-    if (bgm != 27 && bgm != 7) {
-        ccSqPlay(0);
-    }
-    else {
+    switch (bgm) {
+    case 7:
+    case 27:
         ccSqPlay(1);
+        break;
+    default:
+        ccSqPlay(0);
+        break;
     }
     ccSnd->moviePlayerFlag = 0;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccSndMoviePlayer__Fii);
-#endif
