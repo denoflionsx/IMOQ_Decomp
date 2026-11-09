@@ -1212,3 +1212,16 @@ successful branch preserves the return-register allocation. Pointer locals prece
 interrupt-state locals. Fifteen compiler-only functions match exactly; `sbrk`
 still has one extra compiler-inserted NOP in the EIE-clear loop. YAML and the two
 private data words remain assembly, and the draft earns no linked source credit.
+
+
+`sdk/sceMSIn_Init.c` is an unlinked EE GCC 2.9 draft of seven MIDI input
+functions. Typed m2c and the retail context/buffer-group layouts recover buffer
+validation, packed channel messages, terminated exclusive messages, and the
+five- or seven-byte high-speed messages. The public signatures agree with the
+[reference SDK header](https://github.com/parappadev/parappa2/blob/main/include/rtl/common/modmsin.h).
+The reference `sceCslMidiStream` layout confirms the eight-byte
+allocation/used-length header; `put_message`
+updates the queued length before copying bytes. Six compiler-only functions
+match exactly. The initializer retains distinct outer-validation and per-buffer
+error paths, but register allocation and delay-slot scheduling remain unresolved.
+YAML remains assembly, and the draft earns no linked source credit.
