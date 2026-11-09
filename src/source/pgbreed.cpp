@@ -1150,8 +1150,6 @@ void ccPGuso::evoActChibi2()
         break;
     }
 }
-#ifdef NON_MATCHING
-// Retail passes deg - 0x200 to DEG2RAD without truncating it and recomputes it for the display.
 // Grows the chick into the middle form, circling the camera and cross-fading bodies.
 void ccPGuso::evoActPon1()
 {
@@ -1209,7 +1207,8 @@ void ccPGuso::evoActPon1()
             camdist -= 2.0f;
         }
         deg = RAD2DEG(camdeg);
-        camdeg = DEG2RAD(deg - 0x200);
+        deg -= 0x200;
+        camdeg = DEG2RAD(deg);
         pos1[0] = pos[0] + camdist * sin(camdeg);
         pos1[1] = pos[1] - camdist * cos(camdeg);
         pos1[2] = camPos[2];
@@ -1223,8 +1222,8 @@ void ccPGuso::evoActPon1()
         font->SetType(0);
         font->SetColor(7);
         SetFontLocate(font, 4.0f, 13.0f);
-        font->MakePacketStr((char*)"DEG :", 0);
-        font->MakeNum(4, 4, (short)(deg - 0x200));
+        font->MakePacketStr((char*)"DEG  :", 0);
+        font->MakeNum(4, 4, deg);
         evocnt++;
         if (evocnt > 128) {
             evonum++;
@@ -1307,9 +1306,6 @@ void ccPGuso::evoActPon1()
     }
     worldman->SetActiveLayer(0);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", evoActPon1__7ccPGusoFv);
-#endif
 // Sets an animation's local opacity. The name is ours.
 static inline void SetLocalTp(ccAnm* a, float tp)
 {

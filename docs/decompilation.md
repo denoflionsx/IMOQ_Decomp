@@ -755,6 +755,10 @@ after the declared locals. Retail DWARF records the register of the first range 
 DWARF puts a loop bound in a saved register, that local was not used earlier in the
 function (`SetScreenModeMain`'s `tailAdrs`).
 
+A chained store can preserve the local's register: `_AnimateForward` uses
+`frameNow = (fdec >>= 8)`. Separate assignments put the shifted value in a
+temporary instead.
+
 Retail DWARF lists a block's locals in reverse declaration order. Drafts that copy
 the DWARF order get registers and stack slots in the opposite rotation; reversing the
 declarations fixed sndlib's `ccSeOn3D`, `calcVel` and `ccSqFade`, player's `P2WPos`
@@ -988,6 +992,10 @@ in `_sceDmaTag` elements. Retail has no caller-local packed UV value.
 Its result binding preserves the invariant setup and the retail field types.
 Optimized debug locations still differ for the fog-depth locals and the material's
 texture pointer; their code matches.
+
+`ccAnm::SetFogSw` uses an inferred `SetEffectFog` inline and unsigned 64-bit
+operands in `FogPrim`. These retain the unsigned primitive load while preserving
+the caller's `int` flag and the stored `unsigned short` primitive.
 
 `objdump -d` prints runs of zero words as `...`; use `-dz` when comparing
 NOP-heavy functions.
@@ -2751,11 +2759,15 @@ resolves the model's encoded material and bone index words into pointers.
 and the decoder TU's layout.
 
 `system/libccs2.cpp` reconstructs all 77 native bodies. The partial unit links
-63 compiler-exact functions; 14 retain typed drafts under `NON_MATCHING`.
+71 compiler-exact functions; 6 retain typed drafts under `NON_MATCHING`.
 Its profile is `-O4,p -inline auto`, as in the matched `libccs` and `libcc3d`
 siblings. Their chunk layouts, `ccCoord::SetTransparency`, model hit helpers,
 and animation-controller interfaces restore the shared structure. Stream data,
 small BSS, local animation model storage, and fallback rodata remain assembly-owned.
+
+`Decode_Texture` owns its four-entry fallback VRAM-position table. `TextureDataOf`
+is an inferred inline getter; its name is ours. Width and height are computed
+before the mip loop, and `dataSize` is reused for transfer sizes and input words.
 
 `ccAnmOption` has the native local/global values and byte-sized enum ABI.
 Controller reset/evaluation retain the member receiver even though their DWARF

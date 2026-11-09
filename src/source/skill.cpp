@@ -477,28 +477,44 @@ void ccSkillRequestParam(ccChar* cp, ccChar* tp, int id, int param)
     }
 }
 
-#ifdef NON_MATCHING
+static inline short SPOf(ccChar* c)
+{
+    return c->SP;
+}
+
+static inline void SetSP(ccChar* c, short sp)
+{
+    c->SP = sp;
+}
+
+static inline void SetNoteProcess(ccAnm* a, void (*func)(ccAnmNote*))
+{
+    a->funcNoteProcess = func;
+}
+
 ccSkill* _ccSkillRequest(ccChar* cp, ccChar* tp, int id, int type)
 {
-    ccBattleAbility* tbtElm;
-    ccBattleAbility* tbt;
-    int adef;
-    int atr;
-    char name[20];
-    int sf;
-    ccSkill* np;
     ccSkill* sp;
+    ccSkill* np;
+    int sf;
+    int ii;
+    char name[20];
+    int atr;
+    int adef;
+    ccBattleAbility* tbt;
+    ccBattleAbility* tbtElm;
     if (type == 0 || type == 2) {
-        np = SkillEntryTop;
-        while (np) {
-            if (np->creator == cp && np->ID == 1) {
+        sp = SkillEntryTop;
+        while (sp) {
+            np = sp->next;
+            if (sp->creator == cp && sp->ID == 1) {
                 cp->skillStatus = 0;
-                np->endFlag = 1;
+                sp->endFlag = 1;
             }
-            np = np->next;
+            sp = np;
         }
-        if (type == 0 && id >= 2 && !(ccGetSkillParam(id)->type & 0x50000) && id != 178 && id != 179 && id != 180) {
-            cp->SP -= ccGetSkillParam(id)->cost;
+        if (type == 0 && id > 1 && !(ccGetSkillParam(id)->type & 0x50000) && id != 178 && id != 179 && id != 180) {
+            SetSP(cp, SPOf(cp) - ccGetSkillParam(id)->cost);
         }
     }
     sp = 0;
@@ -550,7 +566,7 @@ ccSkill* _ccSkillRequest(ccChar* cp, ccChar* tp, int id, int type)
             strcpy(name, "ANM_");
             strcat(name, ccGetSkillParam(id)->filename);
             sp->nTrack->SetAnm((ccAnmChunk*)sp->nCcs->GetChunkAdrsF(name, 0), 0);
-            sp->nTrack->funcNoteProcess = ccSkillCheckNote;
+            SetNoteProcess(sp->nTrack, ccSkillCheckNote);
         }
         if (id != 1 && !(sp->skillType & 0x70000) && (type == 0 || type == 2) && (cp->base->type & 5) && ccCheckTarget(tp)) {
             if (tp->base->type & 0xE0) {
@@ -565,7 +581,7 @@ ccSkill* _ccSkillRequest(ccChar* cp, ccChar* tp, int id, int type)
                     adef = ccGetBossParam(tp->base->id)->Exdefense;
                 }
                 else {
-                    return sp;
+                    goto end;
                 }
                 if ((!(adef & 1) || !(sp->skillType & 1) || tbtElm->pDef < tbt->pDef) && (!(adef & 2) || !(sp->skillType & 2) || tbtElm->mDef < tbt->mDef)) {
                     atr = ccSkillAttributeCheck(ccGetSkillParam(id));
@@ -576,11 +592,9 @@ ccSkill* _ccSkillRequest(ccChar* cp, ccChar* tp, int id, int type)
             }
         }
     }
+end:
     return sp;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", _ccSkillRequest__FP6ccCharP6ccCharii);
-#endif
 
 int ccSkillEntryCheck(ccSkill* ptr)
 {
@@ -1814,26 +1828,25 @@ int ccSkillModifyCondition(ccChar* caster, float* tPos, int tType, int skillID, 
     return result;
 }
 
-#ifdef NON_MATCHING
 void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
 {
-    int charType;
-    ccCharParamElement* baTime;
-    ccCharParamElement* baTemp;
     ccCondition* cp;
+    ccCharParamElement* baTemp;
+    ccCharParamElement* baTime;
+    int charType;
 
     cp = &target->condition;
     if (cp->dead == 0) {
         charType = target->base->type;
-        if (charType & 0x60) {
+        if ((charType & 0x60) != 0) {
             baTemp = &((ccEnemyParam*)target->personality)->temp;
             baTime = &((ccEnemyParam*)target->personality)->time;
         }
-        else if (charType & 0x80) {
+        else if ((charType & 0x80) != 0) {
             baTemp = &((ccBossParam*)target->personality)->temp;
             baTime = &((ccBossParam*)target->personality)->time;
         }
-        else if (charType & 7) {
+        else if ((charType & 7) != 0) {
             baTemp = &((ccSpcParam*)target->personality)->temp;
             baTime = &((ccSpcParam*)target->personality)->time;
         }
@@ -1851,7 +1864,7 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
                 target->EntryAffect(creator, 3, -1, ID, 0);
                 return;
             }
-            if (charType & 0xE0) {
+            if ((charType & 0xE0) != 0) {
                 cp->paralysis = 0x384;
             }
             else {
@@ -1861,7 +1874,7 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
             target->EntryAffect(creator, 0x12, 0, ID, 0);
             return;
         case 0x9E:
-            if (charType & 0xE0) {
+            if ((charType & 0xE0) != 0) {
                 cp->speed = 0x708;
             }
             else {
@@ -1882,7 +1895,7 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
                 target->EntryAffect(creator, 3, -1, ID, 0);
                 return;
             }
-            if (charType & 0xE0) {
+            if ((charType & 0xE0) != 0) {
                 cp->charm = 0x258;
             }
             else {
@@ -1896,7 +1909,7 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
                 target->EntryAffect(creator, 3, -1, ID, 0);
                 return;
             }
-            if (charType & 0xE0) {
+            if ((charType & 0xE0) != 0) {
                 cp->confusion = 0x258;
             }
             else {
@@ -1910,7 +1923,7 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
                 target->EntryAffect(creator, 3, -1, ID, 0);
                 return;
             }
-            if (charType & 0xE0) {
+            if ((charType & 0xE0) != 0) {
                 cp->sleep = 0x384;
             }
             else {
@@ -1925,7 +1938,7 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
             target->EntryAffect(creator, 0x12, 0, ID, 0);
             return;
         case 0xA3:
-            if (charType & 0xE0) {
+            if ((charType & 0xE0) != 0) {
                 baTime->battleAbility.pAtk = 0x708;
             }
             else {
@@ -1935,15 +1948,15 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
             target->conditionNum = 7;
             target->EntryAffect(creator, 0x12, 0, ID, 0);
             return;
-        case 0x12A:
         case 0xB5:
+        case 0x12A:
             baTemp->battleAbility.pAtk = ccGetSkillParam(ID)->atk;
             baTime->battleAbility.pAtk = 0x2328;
             target->conditionNum = 0x17;
             target->EntryAffect(creator, 0x11, 0, ID, 0);
             return;
         case 0xA4:
-            if (charType & 0xE0) {
+            if ((charType & 0xE0) != 0) {
                 baTime->battleAbility.pDef = 0x708;
             }
             else {
@@ -1953,15 +1966,15 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
             target->conditionNum = 8;
             target->EntryAffect(creator, 0x12, 0, ID, 0);
             return;
-        case 0x12B:
         case 0xB6:
+        case 0x12B:
             baTemp->battleAbility.pDef = ccGetSkillParam(ID)->atk;
             baTime->battleAbility.pDef = 0x2328;
             target->conditionNum = 0x18;
             target->EntryAffect(creator, 0x11, 0, ID, 0);
             return;
         case 0xA5:
-            if (charType & 0xE0) {
+            if ((charType & 0xE0) != 0) {
                 baTime->battleAbility.pHit = 0x708;
             }
             else {
@@ -1971,15 +1984,15 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
             target->conditionNum = 9;
             target->EntryAffect(creator, 0x12, 0, ID, 0);
             return;
-        case 0x12C:
         case 0xB7:
+        case 0x12C:
             baTemp->battleAbility.pHit = ccGetSkillParam(ID)->hit;
             baTime->battleAbility.pHit = 0x2328;
             target->conditionNum = 0x19;
             target->EntryAffect(creator, 0x11, 0, ID, 0);
             return;
         case 0xA6:
-            if (charType & 0xE0) {
+            if ((charType & 0xE0) != 0) {
                 baTime->battleAbility.mAtk = 0x708;
             }
             else {
@@ -1989,15 +2002,15 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
             target->conditionNum = 0xA;
             target->EntryAffect(creator, 0x12, 0, ID, 0);
             return;
-        case 0x12D:
         case 0xB8:
+        case 0x12D:
             baTemp->battleAbility.mAtk = ccGetSkillParam(ID)->atk;
             baTime->battleAbility.mAtk = 0x2328;
             target->conditionNum = 0x1A;
             target->EntryAffect(creator, 0x11, 0, ID, 0);
             return;
         case 0xA7:
-            if (charType & 0xE0) {
+            if ((charType & 0xE0) != 0) {
                 baTime->battleAbility.mDef = 0x708;
             }
             else {
@@ -2007,15 +2020,15 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
             target->conditionNum = 0xB;
             target->EntryAffect(creator, 0x12, 0, ID, 0);
             return;
-        case 0x12E:
         case 0xB9:
+        case 0x12E:
             baTemp->battleAbility.mDef = ccGetSkillParam(ID)->atk;
             baTime->battleAbility.mDef = 0x2328;
             target->conditionNum = 0x1B;
             target->EntryAffect(creator, 0x11, 0, ID, 0);
             return;
         case 0xA8:
-            if (charType & 0xE0) {
+            if ((charType & 0xE0) != 0) {
                 baTime->battleAbility.mHit = 0x708;
             }
             else {
@@ -2025,15 +2038,15 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
             target->conditionNum = 0xC;
             target->EntryAffect(creator, 0x12, 0, ID, 0);
             return;
-        case 0x12F:
         case 0xBA:
+        case 0x12F:
             baTemp->battleAbility.mHit = ccGetSkillParam(ID)->hit;
             baTime->battleAbility.mHit = 0x2328;
             target->conditionNum = 0x1C;
             target->EntryAffect(creator, 0x11, 0, ID, 0);
             return;
         case 0xA9:
-            if (charType & 0xE0) {
+            if ((charType & 0xE0) != 0) {
                 baTime->attribute.soil = 0x708;
             }
             else {
@@ -2050,7 +2063,7 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
             target->EntryAffect(creator, 0x11, 0, ID, 0);
             return;
         case 0xAA:
-            if (charType & 0xE0) {
+            if ((charType & 0xE0) != 0) {
                 baTime->attribute.water = 0x708;
             }
             else {
@@ -2067,7 +2080,7 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
             target->EntryAffect(creator, 0x11, 0, ID, 0);
             return;
         case 0xAB:
-            if (charType & 0xE0) {
+            if ((charType & 0xE0) != 0) {
                 baTime->attribute.fire = 0x708;
             }
             else {
@@ -2084,7 +2097,7 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
             target->EntryAffect(creator, 0x11, 0, ID, 0);
             return;
         case 0xAC:
-            if (charType & 0xE0) {
+            if ((charType & 0xE0) != 0) {
                 baTime->attribute.wind = 0x708;
             }
             else {
@@ -2101,7 +2114,7 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
             target->EntryAffect(creator, 0x11, 0, ID, 0);
             return;
         case 0xAD:
-            if (charType & 0xE0) {
+            if ((charType & 0xE0) != 0) {
                 baTime->attribute.thunder = 0x708;
             }
             else {
@@ -2118,7 +2131,7 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
             target->EntryAffect(creator, 0x11, 0, ID, 0);
             return;
         case 0xAE:
-            if (charType & 0xE0) {
+            if ((charType & 0xE0) != 0) {
                 baTime->attribute.dark = 0x708;
             }
             else {
@@ -2134,33 +2147,20 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
             target->conditionNum = 0x22;
             target->EntryAffect(creator, 0x11, 0, ID, 0);
             return;
-        case 0x128:
         case 0xAF:
+        case 0x128:
             cp->regeneHP = 0x1518;
             target->conditionNum = 0x14;
             target->EntryAffect(creator, 0x11, 0, ID, 0);
             return;
-        case 0x129:
         case 0xB0:
+        case 0x129:
             cp->regeneSP = 0x1518;
             target->conditionNum = 0x15;
             target->EntryAffect(creator, 0x11, 0, ID, 0);
             break;
         }
     }
-}
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", _ccSkillModifyCondition__FP6ccCharP6ccChari);
-#endif
-
-static inline short SPOf(ccChar* c)
-{
-    return c->SP;
-}
-
-static inline void SetSP(ccChar* c, short sp)
-{
-    c->SP = sp;
 }
 
 void ccSkill::ConditionModifySystem()

@@ -214,7 +214,16 @@ void ccChar::EntryAffect(ccChar* ch, short t, short p0, short p1, short p2)
     }
 }
 
-#ifdef NON_MATCHING
+inline void SetShadowAlpha(ccDrawEnv* e, float a)
+{
+    e->shadowAlpha = ((int)(256.0f * a) + 1) >> 1;
+}
+
+inline void ResetShadowAlpha(ccDrawEnv* e, int a)
+{
+    e->shadowAlpha = a;
+}
+
 int ccChar::Draw()
 {
     int result;
@@ -226,7 +235,7 @@ int ccChar::Draw()
     sceVu0FVECTOR ambs;
     result = 0;
     worldman->SetActiveLayer(5);
-    if (condition.dead && condition.dead != 1) {
+    if (condition.dead != 0 && condition.dead != 1) {
         if (condition.dead == 4) {
             ccDrawEnv::active->SetFogBlend(60.0f, 0xC0C060);
         }
@@ -292,7 +301,7 @@ int ccChar::Draw()
     if (!transDist || checkCameraType() == 1) {
         near = 1;
     }
-    if (!game->area) {
+    if (game->area == 0) {
         rate = ccGetCameraTransparency(pos, base->width, base->height, 4000.0f, 400.0f, near);
     }
     else {
@@ -300,10 +309,10 @@ int ccChar::Draw()
     }
     transparency = setTransparency * rate;
     if (near) {
-        ccDrawEnv::active->shadowAlpha = ((int)(256.0f * setTransparency) + 1) >> 1;
+        SetShadowAlpha(ccDrawEnv::active, setTransparency);
     }
     else {
-        ccDrawEnv::active->shadowAlpha = ((int)(256.0f * transparency) + 1) >> 1;
+        SetShadowAlpha(ccDrawEnv::active, transparency);
     }
     anm->localtp = transparency;
     if (!(transparency < 0.05f) || near) {
@@ -324,14 +333,11 @@ int ccChar::Draw()
         }
         result = 1;
     }
-    ccDrawEnv::active->shadowAlpha = 128;
+    ResetShadowAlpha(ccDrawEnv::active, 0x80);
     ccDrawEnv::active->ResetFogBlend();
     worldman->SetActiveLayer(0);
     return result;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/common", Draw__6ccCharFv);
-#endif
 
 void ccChar::SetBaseParam(ccSpcParam* b)
 {
@@ -487,7 +493,6 @@ void ccChar::CalcReal(int flag)
     }
 }
 
-#ifdef NON_MATCHING
 void ccChar::ConditionTimeCount()
 {
     int sv;
@@ -646,8 +651,7 @@ void ccChar::ConditionTimeCount()
         condition.paralysis = 0;
     }
     if (condition.speed > 0) {
-        condition.speed--;
-        if (!condition.speed) {
+        if (!--condition.speed) {
             condition.speedValue = 1.0f;
         }
     }
@@ -668,7 +672,11 @@ void ccChar::ConditionTimeCount()
     if (condition.poison && ccMenu && ccMenu->CheckMenuType() == -1) {
         condition.poison--;
         if (!(condition.poison % 90)) {
-            if (!((t & 7) && ((ccSpcChar*)this)->noDeathFlag)) {
+            sv = 0;
+            if ((t & 7) && ((ccSpcChar*)this)->noDeathFlag) {
+                sv = -1;
+            }
+            if (!sv) {
                 sv = maxHP / 100;
                 if (!sv) {
                     sv = 1;
@@ -756,9 +764,6 @@ void ccChar::ConditionTimeCount()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/common", ConditionTimeCount__6ccCharFv);
-#endif
 
 void ccChar::ConditionBattleEffect()
 {
@@ -1791,7 +1796,6 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/common", CalcBattleDamage__6ccCharFP6ccCharP12ccSkillParamfi);
 #endif
 
-#ifdef NON_MATCHING
 void ccChar::DispConditionEffect()
 {
     int selectEffect;
@@ -1800,7 +1804,7 @@ void ccChar::DispConditionEffect()
     ccCharParamElement* time;
     selectEffect = -1;
     cep = (ccConditionEffect*)conditionEffect;
-    if (condition.dead && condition.dead != 1) {
+    if (condition.dead != 0 && condition.dead != 1) {
         if (cep) {
             killConditionEffect(cep);
             conditionEffect = 0;
@@ -1808,7 +1812,7 @@ void ccChar::DispConditionEffect()
         }
         return;
     }
-    if ((base->type & 4) && (!ccSpcConditionEffectSW() || (base->id == 0 && checkCameraType() == 1))) {
+    if ((base->type & 4) && (ccSpcConditionEffectSW() == 0 || (base->id == 0 && checkCameraType() == 1))) {
         if (cep) {
             deleteConditionEffect(cep);
             conditionEffect = 0;
@@ -1867,19 +1871,19 @@ void ccChar::DispConditionEffect()
         }
     }
     if (base->type & 7) {
-        ccSpcParam* b = (ccSpcParam*)personality;
-        temp = &b->temp;
-        time = &b->time;
+        ccSpcParam* spcP = (ccSpcParam*)personality;
+        temp = &spcP->temp;
+        time = &spcP->time;
     }
     else if (base->type & 0x60) {
-        ccEnemyParam* b = (ccEnemyParam*)personality;
-        temp = &b->temp;
-        time = &b->time;
+        ccEnemyParam* enemyP = (ccEnemyParam*)personality;
+        temp = &enemyP->temp;
+        time = &enemyP->time;
     }
     else if (base->type & 0x80) {
-        ccBossParam* b = (ccBossParam*)personality;
-        temp = &b->temp;
-        time = &b->time;
+        ccBossParam* enemyP = (ccBossParam*)personality;
+        temp = &enemyP->temp;
+        time = &enemyP->time;
     }
     if (time->battleAbility.pAtk) {
         if (temp->battleAbility.pAtk > 0) {
@@ -2134,11 +2138,11 @@ void ccChar::DispConditionEffect()
         conditionEffect = 0;
         conditionNum = -1;
     }
-    if (selectEffect != -1) {
-        conditionNum = selectEffect;
-        goto createEffect;
+    if (selectEffect == -1) {
+        return;
     }
-    return;
+    conditionNum = selectEffect;
+    goto createEffect;
 
 keepEffect:
     if (cep) {
@@ -2150,9 +2154,6 @@ keepEffect:
 createEffect:
     conditionEffect = setConditionEffect(this);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/common", DispConditionEffect__6ccCharFv);
-#endif
 
 void ccChar::ClearConditionEffect()
 {
