@@ -5,6 +5,7 @@
 #include "source/calc.h"
 #include "source/effect.h"
 #include "source/entctrl.h"
+#include "source/filelib.h"
 #include "source/gimmick.h"
 #include "source/hit.h"
 #include "source/sndlib.h"
@@ -25,6 +26,16 @@ public:
     /* 0x0E */ signed short type[3];
     /* 0x14 */ int foodNum;
 }; /* size 0x18 */
+
+class FOOD_PARAM {
+public:
+    /* 0x0 */ signed short size;
+    /* 0x2 */ signed short smell;
+    /* 0x4 */ signed short crooked;
+    /* 0x6 */ signed short cruel;
+    /* 0x8 */ signed short iq;
+    /* 0xA */ signed short pure;
+}; /* size 0xc */
 
 class ccPGuso : public ccGimmick {
 public:
@@ -110,126 +121,118 @@ typedef char check_size_ccPGuso[sizeof(ccPGuso) == 0x330 ? 1 : -1];
 
 static ccPGuso* pgPtr;
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit968_6AE0C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit969_6AE0D0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit970_6AE0E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit971_6AE0F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit972_6AE100);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", pgAnmTblA);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit973_6AE110);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit974_6AE120);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit975_6AE130);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit976_6AE140);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit977_6AE150);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", pgAnmTblB);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit978_6AE160);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit979_6AE170);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit980_6AE180);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit981_6AE190);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", pgAnmTbl0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit982_6AE1A0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit983_6AE1B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit984_6AE1C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit985_6AE1D0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", pgAnmTbl2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit986_6AE1E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit987_6AE1F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit988_6AE200);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit989_6AE210);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", pgAnmTbl3);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit990_6AE220);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit991_6AE230);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit992_6AE240);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit993_6AE250);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", pgAnmTbl4);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit994_6AE260);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit995_6AE270);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit996_6AE280);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit997_6AE290);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", pgAnmTbl5);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit998_6AE2A0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit999_6AE2B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1000_6AE2C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1001_6AE2D0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", pgAnmTbl6);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1002_6AE2E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1003_6AE2F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1004_6AE300);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1005_6AE310);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", pgAnmTbl7);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1006_6AE320);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1007_6AE330);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1008_6AE340);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1009_6AE350);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", pgAnmTbl8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1010_6AE360);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1011_6AE370);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1012_6AE380);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1013_6AE390);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", pgAnmTbl9);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", pgAnmPtr);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", pgAnmPtrAdult);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1016_6AE3A0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1017_6AE3B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1018_6AE3C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1019_6AE3D0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1020_6AE3E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1021_6AE3F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1022_6AE400);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1023_6AE410);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1024_6AE420);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", ccsTblPG);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1025_6AE430);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1026_6AE440);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1027_6AE450);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", markerTbl1_5EE370);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1028_6AE460);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1029_6AE470);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1030_6AE480);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", markerTbl2_5EE380);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1031_6AE490);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1032_6AE4A0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1033_6AE4B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", markerTbl3_5EE390);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1034_6AE4C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1035_6AE4D0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1036_6AE4E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", markerTbl4_5EE3A0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1037_6AE4F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1038_6AE500);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1039_6AE510);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", markerTblAdult);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", markPosTbl_5EE3C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", adultGusoParam);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", pgSizeParam);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", foodTbl);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", needFoodTbl1);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", needFoodTbl2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", camPosDef);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", camViewDef);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", inuPos);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", playerPos);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1041_6AE520);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1042_6AE550);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1043_6AE580);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1044_6AE5A0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1045_6AE5C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1046_6AE5E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1047_6AE610);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1048_6AE640);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1049_6AE660);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1050_6AE680);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1051_6AE6A0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1052_6AE6C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1053_6AE6E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1054_6AE700);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1055_6AE730);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1056_6AE750);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", pgChatTbl);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1057_6AE770);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1058_6AE780);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1059_6AE790);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", chibiFileList);
+static char* pgAnmTblA[5] = { "ANM_cdganut0", "ANM_cdganut1", "ANM_cdgaeat0", "ANM_cdgawal0", "ANM_cdgaevo0" };
+static char* pgAnmTblB[5] = { "ANM_cdgbnut0", "ANM_cdgbnut1", "ANM_cdgbeat0", "ANM_cdgbwal0", "ANM_cdgbevo0" };
+static char* pgAnmTbl0[4] = { "ANM_cdg0nut0", "ANM_cdg0nut1", "ANM_cdg0run0", "ANM_cdg0wal0" };
+static char* pgAnmTbl2[4] = { "ANM_cdg2nut0", "ANM_cdg2nut1", "ANM_cdg2run0", "ANM_cdg2wal0" };
+static char* pgAnmTbl3[4] = { "ANM_cdg3nut0", "ANM_cdg3nut1", "ANM_cdg3run0", "ANM_cdg3wal0" };
+static char* pgAnmTbl4[4] = { "ANM_cdg4nut0", "ANM_cdg4nut1", "ANM_cdg4run0", "ANM_cdg4wal0" };
+static char* pgAnmTbl5[4] = { "ANM_cdg5nut0", "ANM_cdg5nut1", "ANM_cdg5run0", "ANM_cdg5wal0" };
+static char* pgAnmTbl6[4] = { "ANM_cdg6nut0", "ANM_cdg6nut1", "ANM_cdg6run0", "ANM_cdg6wal0" };
+static char* pgAnmTbl7[4] = { "ANM_cdg7nut0", "ANM_cdg7nut1", "ANM_cdg7run0", "ANM_cdg7wal0" };
+static char* pgAnmTbl8[4] = { "ANM_cdg8nut0", "ANM_cdg8nut1", "ANM_cdg8run0", "ANM_cdg8wal0" };
+static char* pgAnmTbl9[4] = { "ANM_cdg9nut0", "ANM_cdg9nut1", "ANM_cdg9run0", "ANM_cdg9wal0" };
+static char** pgAnmPtr[4] = { pgAnmTblA, pgAnmTblA, pgAnmTblB, pgAnmTblB };
+static char** pgAnmPtrAdult[9] = { pgAnmTbl0, pgAnmTbl2, pgAnmTbl3, pgAnmTbl4, pgAnmTbl5, pgAnmTbl6, pgAnmTbl7, pgAnmTbl8, pgAnmTbl9 };
+static char* ccsTblPG[9] = { "cdogbod0", "cdogbod2", "cdogbod3", "cdogbod4", "cdogbod5", "cdogbod6", "cdogbod7", "cdogbod8", "cdogbod9" };
+static char* markerTbl1[4] = { "DMY_marker34", "DMY_marker35", "DMY_marker36", 0 };
+static char* markerTbl2[4] = { "DMY_marker27", "DMY_marker26", "DMY_marker30", 0 };
+static char* markerTbl3[4] = { "DMY_marker118", "DMY_marker119", "DMY_marker120", 0 };
+static char* markerTbl4[4] = { "DMY_marker01", "DMY_marker02", "DMY_marker03", 0 };
+static char* markerTblAdult[4] = { "DMY_cdog0", "DMY_cdog1", "DMY_cdog2", 0 };
+static char** markPosTbl[8] = { markerTbl1, markerTblAdult, markerTbl2, markerTblAdult, markerTbl3, markerTblAdult, markerTbl4, markerTblAdult };
+static GROWTH_PARAM adultGusoParam[4] = {
+    { 0, 30, 10, 5, 20, 15, 5, { 0, 0, 0 }, 0 },
+    { 0, 40, 20, 10, 15, 15, 5, { 0, 0, 0 }, 0 },
+    { 0, 40, 15, 15, 5, 20, 10, { 0, 0, 0 }, 0 },
+    { 0, 40, 10, 15, 5, 15, 20, { 0, 0, 0 }, 0 },
+};
+static char pgSizeParam[4][4] = {
+    { 5, 10, 20, 30 },
+    { 7, 15, 25, 40 },
+    { 7, 15, 25, 40 },
+    { 7, 15, 25, 40 },
+};
+FOOD_PARAM foodTbl[16] = {
+    { 2, 0, 0, 0, 0, 0 },
+    { 1, 0, 4, -4, -2, -1 },
+    { 1, 4, 3, -3, 0, 1 },
+    { 1, 1, 5, -2, -1, 2 },
+    { 1, 3, 1, -1, 1, 0 },
+    { 1, 2, 2, 0, 2, 4 },
+    { 1, -1, 0, 1, 3, 5 },
+    { 1, -2, -1, 2, 0, 3 },
+    { 1, -3, -2, 3, 5, 0 },
+    { 1, -4, -3, 0, -3, -3 },
+    { 1, 5, 0, 4, -4, -4 },
+    { 1, 0, -4, 5, 4, -2 },
+    { 2, -3, -1, 3, 2, 1 },
+    { 2, -1, -3, 1, 2, 3 },
+    { 2, 3, 1, 0, -1, -3 },
+    { 2, 1, 3, 0, -3, -1 },
+};
+static char needFoodTbl1[5][4] = {
+    { 2, 4, 10, 14 },
+    { 1, 2, 3, 15 },
+    { 8, 10, 11, 12 },
+    { 6, 8, 11, 5 },
+    { 5, 6, 7, 13 },
+};
+static char needFoodTbl2[5][4] = {
+    { 7, 8, 9, 12 },
+    { 8, 9, 11, 13 },
+    { 1, 2, 3, 1 },
+    { 1, 9, 10, 15 },
+    { 9, 10, 11, 14 },
+};
+static float camPosDef[4][4] = {
+    { -2006.958f, -5058.859f, 152.4267f, 1.0f },
+    { -2981.531f, -3324.147f, 179.4688f, 1.0f },
+    { 97.25f, -7202.98f, -154.41f, 1.0f },
+    { 1095.294f, -3130.975f, 156.6264f, 1.0f },
+};
+static float camViewDef[4][4] = {
+    { -2110.715f, -5543.461f, 86.13396f, 1.0f },
+    { -3466.502f, -3421.387f, 106.3407f, 1.0f },
+    { 47.26f, -7683.18f, -284.44f, 1.0f },
+    { 846.3719f, -2705.281f, 74.02788f, 1.0f },
+};
+static float inuPos[4][4] = {
+    { -2021.7f, -5459.25f, 0.0f, 1.0f },
+    { -3536.7f, -3600.25f, 2.0f, 1.0f },
+    { 93.3f, -7669.33f, -337.99f, 1.0f },
+    { 848.56f, -2826.16f, 20.0f, 1.0f },
+};
+static float playerPos[4][4] = {
+    { -2088.34f, -5257.87f, 0.0f, 1.0f },
+    { -3486.2f, -3325.04f, 2.0f, 1.0f },
+    { -10.38f, -7470.14f, -337.99f, 1.0f },
+    { 1008.81f, -2881.62f, 0.0f, 1.0f },
+};
+static char* pgChatTbl[16] = {
+    "I wanna eat some Grunt Mints oink!",
+    "I wanna eat Twilight Onions oink!",
+    "I wanna eat Snaky Cactus oink!",
+    "I wanna eat Oh No Melon oink!",
+    "I wanna eat Cordyceps oink!",
+    "I wanna eat White Cherries oink!",
+    "I wanna eat Root Vegetables oink!",
+    "I wanna eat La Pumpkins oink!",
+    "I wanna eat Mushrooms oink!",
+    "I wanna eat Mandragoras oink!",
+    "I wanna eat Piney Apples oink!",
+    "I wanna eat Immature Eggs oink!",
+    "I wanna eat Bear Cat Eggs oink!",
+    "I wanna eat Invisible Eggs oink!",
+    "I wanna eat Bloody Eggs oink!",
+    "I wanna eat Golden Eggs oink!",
+};
+static ccFileList chibiFileList[4] = {
+    { 11, "cdogboda.ccs" },
+    { 11, "cdogbodb.ccs" },
+    { 11, "cdogbod0.ccs" },
+    { -1, 0 },
+};
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit1899_5EE6B0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2143_5EE6E0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2321_5EE6F0);
