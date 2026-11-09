@@ -2521,13 +2521,15 @@ static void ccSetFogBlendColor(float& fog, unsigned int& fogCol, float zz, int f
 // Splices head..tail into the DMA chain after tag, stepping past CNT/REF-style payloads.
 inline void AddPacketAfter(_sceDmaTag* tag, _sceDmaTag* head, _sceDmaTag* tail)
 {
+    _sceDmaTag* end = tail;
+
     if ((1 << (tag->id >> 4)) & 0x39) {
-        tag = (_sceDmaTag*)((char*)tag + (tag->qwc + 1) * 16);
+        tag += tag->qwc + 1;
     }
-    if ((1 << (tail->id >> 4)) & 0x39) {
-        tail = (_sceDmaTag*)((char*)tail + (tail->qwc + 1) * 16);
+    if ((1 << (end->id >> 4)) & 0x39) {
+        end += end->qwc + 1;
     }
-    tail->next = tag->next;
+    end->next = tag->next;
     tag->next = head;
 }
 
@@ -2537,8 +2539,6 @@ static inline unsigned int GetMaterialUV(ccMaterial* material)
     return material ? *(unsigned int*)&material->u : 0;
 }
 
-#ifdef NON_MATCHING
-// Retail colors AddPacketAfter's tail before its tag.
 static inline void SetModelPacket(ccModel_ModelPacket* pk, _sceDmaTag* data, unsigned int uv)
 {
     *(u_long128*)&pk->d0.callTag = 0;
@@ -2548,7 +2548,7 @@ static inline void SetModelPacket(ccModel_ModelPacket* pk, _sceDmaTag* data, uns
     *(u_long128*)&pk->d1.nextTag = 0;
     pk->d1.nextTag.id = 0x20;
     pk->d1.nextTag.qwc = 0;
-    AddPacketAfter((_sceDmaTag*)&pk->d0, (_sceDmaTag*)&pk->d1, (_sceDmaTag*)&pk->d1);
+    AddPacketAfter(&pk->d0.callTag, &pk->d1.nextTag, &pk->d1.nextTag);
     pk->d0.vif0[0] = 0x11000000;
     pk->d0.vif0[1] = 0x05000000;
     pk->d0.vif0[2] = 0x01000104;
@@ -2581,9 +2581,6 @@ _sceDmaTag* ccSetModelPacket(ccDrawModelParam* param)
     }
     return &pk->d0.callTag;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccSetModelPacket__FP16ccDrawModelParam);
-#endif
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccSetMatrixPacket__FP16ccDrawModelParam);
 // Upper GIF tag word: NREG 4, PRE set, PRIM p.
 inline unsigned int PrimTag(int p)
