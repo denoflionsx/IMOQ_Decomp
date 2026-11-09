@@ -1906,3 +1906,20 @@ hexadecimal encodings. Retail ELF section symbols assign the following
 four-byte `one`, padding, and `Zero` array to the float remainder unit;
 that unused `one` is not added to this draft. Existing assembly data
 remains linked.
+
+`sdk/__umoddi3.c` restores unsigned 64-bit remainder from typed m2c and
+[GCC 2.95.3's libgcc2](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/libgcc2.c),
+using the MIPS multiply primitive and generic C division, subtraction,
+and leading-zero macros from
+[longlong.h](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/longlong.h).
+The GNU notices and library exception remain. The normalized helper keeps
+its original inline boundary, quotient/remainder interface, correction
+steps, and intentional divide-by-zero trap. Only the actual multiply
+primitive uses assembly; normalization and division control flow are C.
+
+The halfword base is explicitly `USItype`: upstream's `1L` becomes a
+64-bit value under EE GCC, whereas retail uses 32-bit arithmetic here.
+Restoring that type reproduces every instruction with the default
+EE GCC 2.96 profile. The complete unit links from C, including its private
+256-byte leading-zero lookup table. No runtime helper is exported merely
+to recover its inlined code.
