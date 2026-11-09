@@ -2499,3 +2499,58 @@ compiler object. `_vfprintf_r` retains differences in allocation and scheduling
 around argument extraction, vector flushing, and padding. The whole unit
 remains an unlinked C draft, with original assembly ownership and no source
 credit. No functions are split out to obtain partial GCC progress.
+
+### Player virtual methods and literal fallbacks
+
+The retail `ccSpcChar` and `ccPlayer` vtables contain only `CheckAction` after
+their two header words. `ccFellow` adds the eight hooks from `Brains` through
+`UseSkill`. Those hooks are nonvirtual on `ccSpcChar` and explicitly virtual on
+`ccFellow`; declaring them virtual on the base incorrectly turns the player
+note callback into an indirect call. The corrected declarations preserve the
+retail class sizes and the fellow's existing virtual slots.
+
+The player's animation-name array and literal pools contain character bytes,
+including words that resemble addresses. Explicit byte symbol types prevent
+fallback transplantation from relocating those words. Literal strings retain
+their referencing function as `function_owner` with forced migration, keeping
+their padding and jump tables in retail order. The compiled partial
+unit owns its fallback rodata; linking the extracted assembly rodata alongside
+it would define the same literal symbols twice.
+
+The expanded shared stream declarations invalidate the old provisional
+scheduling in `ccEnemyL::setExtendSkill` and the provisional arena-dependent
+`moveELG` match. Their C++ bodies remain available under `NON_MATCHING`, with
+retail fallbacks linked until scheduling is recovered
+without further compiler-state workarounds.
+
+`ccPlayer::Attack` retains the trailing integer parameter present in its retail
+mangled name, although DWARF omits it and the body does not read it. Its item
+and skill notifications pass eight arguments in registers; retain the signed
+sender and four unsigned-short message fields from the native linkage.
+
+The player's static `Influence` callback performs HP/SP arithmetic through signed
+short locals, including narrowing before clamping. Its zero-HP branch also tests
+`base->exp >= 1000` before choosing the hit reaction or death state. Preserve
+that field access rather than substituting a health or level test. The main
+update uses `cnt-- < 0` for the death delay and invokes `effOpenBox` twice when
+that delay expires.
+
+`ControlMove` retains double `fabs` calls: the steering dead-zone comparison
+promotes `0.4f` to the double bits `0x3fd99999a0000000`, and the speed ratio uses
+double division before narrowing to float. Its turning and free-control paths
+update both `pos` and `movePos`; the main update subsequently applies `movePos`.
+The gate-hacking sequence retains the exact `0.029296875f` speed snap threshold
+and `1.25f` camera-offset interpolation gain.
+
+The player animation names form a flat read-only `char[26][21]` table, including
+zero-filled row tails. Its C initializer preserves all 546 bytes. The player's
+alternate-colour setup uses `ccClump::ChangeClut(ccClutChunk*, ccClutChunk*)`;
+this is a separate native overload from the material-based replacement API.
+
+`AnimCtrl` retains the retail movement-start sequence: when stopped movement
+resumes under restraint, it calls `SetActNum(5)` and then unconditionally
+`SetActNum(6)`. The latter call is not an `else` branch. Transfer-out opacity
+starts falling at frame 22, reaches zero at frame 41, and completes at frame
+141. Transfer-in timing differs for warp and ordinary entry, and ghost opacity
+is capped at one half. Animation playback speed converts through an unsigned
+integer before the halfword store.

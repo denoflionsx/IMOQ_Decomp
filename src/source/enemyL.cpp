@@ -1202,6 +1202,7 @@ static const int elgSkillTbl[3][8] = {
     { 0xE4, 0xE8, 0xEC, 0xF0, 0x114, 0x118, 0x11C, 0x120 },
 };
 
+#ifdef NON_MATCHING
 void ccEnemyL::setExtendSkill()
 {
     ccEnemySkill* lst;
@@ -1260,6 +1261,9 @@ void ccEnemyL::setExtendSkill()
     }
     SP = 999;
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyL", setExtendSkill__8ccEnemyLFv);
+#endif
 
 inline void* DupMem(void* src, int n, int es)
 {
@@ -1338,6 +1342,8 @@ void ccEnemyL::initELG()
     maxSP = 999;
 }
 
+
+#ifdef NON_MATCHING
 void ccEnemyL::moveELG()
 {
     switch (actNum) {
@@ -1414,6 +1420,10 @@ void ccEnemyL::moveELG()
         break;
     }
 }
+
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyL", moveELG__8ccEnemyLFv);
+#endif
 
 void ccEnemyL::dispELG()
 {
