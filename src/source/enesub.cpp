@@ -2065,8 +2065,6 @@ ccEnemyCell* ccEnemyWeapon::getNewCell()
     return c;
 }
 
-#ifdef NON_MATCHING
-// Register pressure: retail keeps i in $fp and spills the lc[1]/lc[2] copies instead.
 // Clamps v to at least min. The name is ours.
 inline float ccLowerLimit(float v, float min)
 {
@@ -2074,6 +2072,20 @@ inline float ccLowerLimit(float v, float min)
         v = min;
     }
     return v;
+}
+
+inline ccEnemyCell* CellAt(ccEnemyCell** lc, int k)
+{
+    return lc[k];
+}
+
+// Transforms four spline control points in place, last to first.
+inline void ccTransPosFW2LW4(float* p0, float* p1, float* p2, float* p3)
+{
+    ccTransPosFW2LW(p3, p3);
+    ccTransPosFW2LW(p2, p2);
+    ccTransPosFW2LW(p1, p1);
+    ccTransPosFW2LW(p0, p0);
 }
 
 // Inserts spline-interpolated cells between the two newest-but-one cells.
@@ -2090,7 +2102,7 @@ void ccEnemyWeapon::interpolateCell()
     float rate;
     int inum;
 
-    for (i = 0, lcp = head; i < 4; i++) {
+    for (lcp = head, i = 0; i < 4; i++) {
         lc[3 - i] = lcp;
         lcp = lcp->next;
     }
@@ -2104,27 +2116,24 @@ void ccEnemyWeapon::interpolateCell()
         icp->pre = lpre;
         icp->next = lnext;
         lnext->pre = icp;
-        icp->life = ccLowerLimit(lpre->life - (lpre->life - lnext->life) * (rate * i), 1.0f);
+        icp->life = ccLowerLimit(lpre->life - (rate * i) * (lpre->life - lnext->life), 1.0f);
         icp->insert = 1;
         for (j = 0; j < edgeNum; j++) {
-            ccTransPosFW2LW(lc[0]->vert[j].pos, lc[0]->vert[j].pos);
-            ccTransPosFW2LW(lnext->vert[j].pos, lnext->vert[j].pos);
-            ccTransPosFW2LW(lc[2]->vert[j].pos, lc[2]->vert[j].pos);
-            ccTransPosFW2LW(lc[3]->vert[j].pos, lc[3]->vert[j].pos);
+            // FAKEMATCH: the dead store and CellAt make lc[0]'s position the first common subexpression,
+            // computed ahead of the helper's arguments.
+            lvp = (ccPrimVert*)lc[0]->vert[j].pos;
+            ccTransPosFW2LW4(lc[3]->vert[j].pos, lc[2]->vert[j].pos, lc[1]->vert[j].pos, lc[0]->vert[j].pos);
             lvp = &icp->vert[j];
             if (type & 0x20) {
-                eneSplineB(lvp->pos, lc[3]->vert[j].pos, lc[2]->vert[j].pos, lnext->vert[j].pos, lc[0]->vert[j].pos, rate * i);
+                eneSplineB(lvp->pos, lc[3]->vert[j].pos, lc[2]->vert[j].pos, lc[1]->vert[j].pos, CellAt(lc, 0)->vert[j].pos, rate * i);
             }
             else {
-                eneSplineH(lvp->pos, lc[3]->vert[j].pos, lc[2]->vert[j].pos, lnext->vert[j].pos, lc[0]->vert[j].pos, rate * i, info->inpAlpha);
+                eneSplineH(lvp->pos, lc[3]->vert[j].pos, lc[2]->vert[j].pos, lc[1]->vert[j].pos, CellAt(lc, 0)->vert[j].pos, rate * i, info->inpAlpha);
             }
         }
         lpre = icp;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enesub", interpolateCell__13ccEnemyWeaponFv);
-#endif
 
 // Raises a colour's alpha by 10%, clamped. The name is ours.
 inline unsigned int ccAlphaUp(unsigned int col)
