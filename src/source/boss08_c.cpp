@@ -210,6 +210,7 @@ inline void OpenMenuStream(ccMenuCtrl* m, int stream, int flag)
 
 ccIBossEff* ccBossEffRootDrainCreate(float* pos);
 void ccBossEffWaveShockCreate(float* pos, float* dirc, float scale);
+int ccBossEffGenerateEyeCreate(float* pos);
 int ccBossEffAutoSamonRingCreate(float* pos, float* rot, float* scale, int life);
 
 ccDamUprStr* ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
@@ -230,6 +231,25 @@ inline short Param0Of(ccChar* c)
 inline ccChar* PersonOf(ccChar* c)
 {
     return c->affectPerson;
+}
+
+// Returns tpos plus (x, 0, z) rotated by d in the ground plane. The name is ours.
+static inline void GetOffsetPos(float* out, float* tpos, float d, float x, float z)
+{
+    sceVu0FVECTOR offset;
+    sceVu0FMATRIX mat;
+    sceVu0FVECTOR tposP;
+
+    ZERO_VECTOR(offset);
+    offset[0] = x;
+    offset[2] = z;
+    sceVu0UnitMatrix(mat);
+    sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+    sceVu0RotMatrixZ(mat, mat, d);
+    sceVu0ApplyMatrix(offset, mat, offset);
+    ccTransPosW2P(tposP, tpos);
+    sceVu0AddVector(out, tposP, offset);
+    ccTransPosP2W(out, out);
 }
 
 // Moves cp 2.22 units along d from tpos. The name is ours.
@@ -703,7 +723,82 @@ void ccBoss08_c::OnThinkDataDrain()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkEntryEye__10ccBoss08_cFv);
+// Summons the killer eyes from the boss's eye while the camera circles it.
+void ccBoss08_c::OnThinkEntryEye()
+{
+    int count;
+
+    count = actCount++;
+    switch (actProccess) {
+    case 0: {
+        sceVu0FVECTOR cp;
+        sceVu0FVECTOR vp;
+        float d;
+        sceVu0FVECTOR ep;
+
+        LockPlayer(1);
+        EraseEyeTargets(this);
+        EraseCmndTarget();
+        dirc[2] = centerDirc;
+        d = dirc[2] - 0.7853982f;
+        if (d < -3.1415927f) {
+            d += 6.2831855f;
+        }
+        else if (d > 3.1415927f) {
+            d -= 6.2831855f;
+        }
+        sceVu0ApplyMatrix(vp, anm->lwMatrix, dmyEye->pos);
+        GetOffsetPos(cp, vp, d, 1500.0f, -100.0f);
+        bossCam->SetMode(5, 0.0f, 0, 0);
+        bossCam->SetFreeCamPosView(cp, vp);
+        sceVu0ApplyMatrix(ep, anm->lwMatrix, dmyEye->pos);
+        ccBossEffGenerateEyeCreate(ep);
+        EntryKiller(3);
+        actCount = 0;
+        actProccess++;
+        break;
+    }
+    case 1: {
+        sceVu0FVECTOR cp;
+        sceVu0FVECTOR vp;
+        float d;
+        sceVu0FVECTOR v;
+
+        if (count >= 90) {
+            if (count == 90) {
+                d = dirc[2] - 0.5235988f;
+                if (d < -3.1415927f) {
+                    d += 6.2831855f;
+                }
+                sceVu0CopyVector(vp, pos);
+                vp[2] = 200.0f;
+                GetOffsetPos(cp, pos, d, 2000.0f, 50.0f);
+                bossCam->SetFreeCamPosView(cp, vp);
+            }
+            else if (count == 220) {
+                actProccess++;
+                actCount = 0;
+                break;
+            }
+            sceVu0CopyVector(cp, bossCam->CamPos);
+            ZERO_VECTOR(v);
+            GetOffsetPos(v, v, dirc[2], 6.6666665f, 0.0f);
+            sceVu0AddVector(cp, cp, v);
+            if (bossCam->ResetFlg == 5) {
+                sceVu0CopyVector(bossCam->CamPos, cp);
+            }
+        }
+        break;
+    }
+    case 2:
+        UnlockPlayer();
+        EntryEyeTargets(this);
+        EntryCmndTarget();
+        bossCam->SetMode(6, 0.0f, 0, 0);
+        ChangeNextPattern();
+        break;
+    }
+}
 void ccBoss08_c::OnThinkWave()
 {
     sceVu0FVECTOR v;
