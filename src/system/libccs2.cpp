@@ -612,7 +612,7 @@ public:
     /* 0x08 */ ccShadowChunk* defaultShadowChunk;
     /* 0x0C */ ccLayerChunk* defaultLayerChunk;
 
-    ccLayerChunkTbl(unsigned short lnum, unsigned short snum)
+    ccLayerChunkTbl(unsigned int lnum, unsigned int snum)
     {
         chunkNum = lnum + snum;
         layerChunkNum = lnum;
@@ -1777,24 +1777,23 @@ void ccStream::Decode_Morpher()
     chunk->modelIndex = model;
 }
 
-#ifdef NON_MATCHING
 void ccStream::Decode_Layer()
 {
-    ccShadowChunk* shadowChunk;
-    ccLayerChunk* layerChunk;
-    int pri;
-    unsigned int i;
-    unsigned int dsnum;
-    unsigned int snum;
-    unsigned int dlnum;
-    unsigned int lnum;
+    unsigned short layerNum;
     class StreamLayer {
     public:
-        unsigned char layerType;
-        ccChunkIndex* layerIndex;
-    }* sltbl;
-    unsigned short layerNum;
-    ccLayerChunkTbl* tbl;
+        /* 0x00 */ unsigned char layerType;
+        /* 0x04 */ ccChunkIndex* layerIndex;
+    }* sltbl; /* size 0x8 */
+    unsigned int lnum;
+    unsigned int dlnum;
+    unsigned int snum;
+    unsigned int dsnum;
+    unsigned int i;
+    int pri;
+    ccLayerChunk* layerChunk;
+    ccShadowChunk* shadowChunk;
+
     if (layerChunkTbl) {
         ccHalt();
     }
@@ -1808,8 +1807,7 @@ void ccStream::Decode_Layer()
     for (i = 0; i < layerNum; i++) {
         sltbl[i].layerType = readBuff->ReadU8();
         readBuff->ReadPadding(4);
-        unsigned int id = readBuff->ReadU32();
-        sltbl[i].layerIndex = id ? &chunkIndex[id] : 0;
+        sltbl[i].layerIndex = OptionalChunkIndexOf(this, readBuff->ReadU32());
         switch (sltbl[i].layerType) {
         case 0:
             if (!sltbl[i].layerIndex) {
@@ -1825,7 +1823,7 @@ void ccStream::Decode_Layer()
             break;
         }
     }
-    tbl = new ccLayerChunkTbl(lnum + 1 - dlnum, snum + 1 - dsnum);
+    ccLayerChunkTbl* tbl = new ccLayerChunkTbl(lnum + 1 - dlnum, snum + 1 - dsnum);
     pri = 0;
     if (!dlnum) {
         tbl->defaultLayerChunk = new ccLayerChunk;
@@ -1852,10 +1850,14 @@ void ccStream::Decode_Layer()
         case 1:
             if (sltbl[i].layerIndex) {
                 shadowChunk = (ccShadowChunk*)sltbl[i].layerIndex->chunk;
-                if (!shadowChunk || shadowChunk == (ccShadowChunk*)4) {
+                // 4 marks an index whose chunk has not been decoded.
+                switch (reinterpret_cast<unsigned int>(shadowChunk)) {
+                case 4:
+                case 0:
                     shadowChunk = new ccShadowChunk;
                     sltbl[i].layerIndex->ccstag = 0x1800;
-                    sltbl[i].layerIndex->chunk = (ccChunkBasis*)shadowChunk;
+                    sltbl[i].layerIndex->chunk = reinterpret_cast<ccChunkBasis*>(shadowChunk);
+                    break;
                 }
             }
             else {
@@ -1870,9 +1872,6 @@ void ccStream::Decode_Layer()
     layerChunkTbl = tbl;
     delete[] sltbl;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", Decode_Layer__8ccStreamFv);
-#endif
 
 void ccStream::Decode_Obj2()
 {
