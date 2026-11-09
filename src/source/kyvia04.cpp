@@ -111,6 +111,12 @@ static inline void SetPause(ccParticleGenerator* gp, int f)
     gp->pauseFlag = f;
 }
 
+// Inferred inline API; the name is ours.
+static inline void SetDistSW(ccParticleGenerator* gp, int f)
+{
+    gp->distSW = f;
+}
+
 static inline void SetZrotControl(ccBossCam* c, unsigned char f)
 {
     c->ZrotControlFlg = f;
@@ -795,7 +801,92 @@ void ccBossKyvia04::Think()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", InitWallGpStart__13ccBossKyvia04Fv);
+void ccBossKyvia04::InitWallGpStart()
+{
+    int Num;
+    float Setpos[4];
+    float Offset[4];
+
+    Num = 0;
+    Offset[2] = 30.0f;
+    for (; Num < 3; Num++) {
+        ClearVector(Offset);
+        sceVu0AddVector(Setpos, CoreAppearPos[Num], Offset);
+        CoreAppGp[Num] = new ccParticleGenerator(&KyviaGenerator[10], &KyviaGeneratorForceField[16], 0, 0, 0);
+        sceVu0CopyVector(CoreAppGp[Num]->pos, Setpos);
+        SetDistSW(CoreAppGp[Num], 0);
+        startParticleGenerator(CoreAppGp[Num]);
+        CoreAppGp2[Num] = new ccParticleGenerator(&KyviaGenerator[9], &KyviaGeneratorForceField[15], &KyviaGeneratorForceField[17], 0, 0);
+        sceVu0CopyVector(CoreAppGp2[Num]->pos, Setpos);
+        SetDistSW(CoreAppGp2[Num], 0);
+        startParticleGenerator(CoreAppGp2[Num]);
+        WallGp[Num] = 0;
+        WallGp2[Num] = 0;
+        sceVu0AddVector(Setpos, WallPos[Num], Offset);
+        WallGp[Num] = new ccParticleGenerator(&KyviaGenerator[11], &KyviaGeneratorForceField[18], &KyviaGeneratorForceField[6], 0, 0);
+        sceVu0CopyVector(WallGp[Num]->pos, WallPos[Num]);
+        sceVu0CopyVector(WallGp[Num]->pos2, WallPos2[Num]);
+        SetDistSW(WallGp[Num], 0);
+        startParticleGenerator(WallGp[Num]);
+        Offset[2] = 60.0f;
+        sceVu0AddVector(Setpos, WallPos[Num], Offset);
+        WallGp2[Num] = new ccParticleGenerator(&KyviaGenerator[18], &KyviaGeneratorForceField[18], &KyviaGeneratorForceField[6], 0, 0);
+        SetDistSW(WallGp2[Num], 0);
+        sceVu0CopyVector(WallGp2[Num]->pos, Setpos);
+        sceVu0AddVector(Setpos, WallPos2[Num], Offset);
+        sceVu0CopyVector(WallGp2[Num]->pos2, Setpos);
+        startParticleGenerator(WallGp2[Num]);
+    }
+
+    Num = 3;
+    ClearVector(Offset);
+    sceVu0AddVector(Setpos, CoreAppearPos[3], Offset);
+    CoreAppGp[Num] = new ccParticleGenerator(&KyviaGenerator[23], &KyviaGeneratorForceField[16], 0, 0, 0);
+    sceVu0CopyVector(CoreAppGp[Num]->pos, Setpos);
+    SetDistSW(CoreAppGp[Num], 0);
+    startParticleGenerator(CoreAppGp[Num]);
+    CoreAppGp2[Num] = new ccParticleGenerator(
+        &KyviaGenerator[24],
+        &KyviaGeneratorForceField[20],
+        &KyviaGeneratorForceField[7],
+        &KyviaGeneratorForceField[17],
+        0
+    );
+    sceVu0CopyVector(CoreAppGp2[Num]->pos, Setpos);
+    SetDistSW(CoreAppGp2[Num], 0);
+    startParticleGenerator(CoreAppGp2[Num]);
+    sceVu0AddVector(Setpos, CoreAppearPos[3], Offset);
+    WallGp[Num] = new ccParticleGenerator(&KyviaGenerator[25], &MissileSmokeForceField[17], 0, 0, 0);
+    sceVu0CopyVector(WallGp[Num]->pos, Setpos);
+    SetDistSW(WallGp[Num], 0);
+    startParticleGenerator(WallGp[Num]);
+    Offset[2] = 100.0f;
+    sceVu0AddVector(Setpos, CoreAppearPos[3], Offset);
+    WallGp2[Num] = new ccParticleGenerator(
+        &KyviaGenerator[26],
+        &KyviaGeneratorForceField[20],
+        &KyviaGeneratorForceField[7],
+        &KyviaGeneratorForceField[9],
+        0
+    );
+    SetDistSW(WallGp2[Num], 0);
+    sceVu0CopyVector(WallGp2[Num]->pos, Setpos);
+    sceVu0AddVector(Setpos, WallPos2[Num], Offset);
+    sceVu0CopyVector(WallGp2[Num]->pos2, Setpos);
+    startParticleGenerator(WallGp2[Num]);
+
+    for (Num = 1; Num < 4; Num++) {
+        if (WallGp[Num]) {
+            SetPause(WallGp[Num], 1);
+        }
+        if (WallGp2[Num]) {
+            SetPause(WallGp2[Num], 1);
+        }
+        SetPause(CoreAppGp[Num], 1);
+        SetPause(CoreAppGp2[Num], 1);
+    }
+    WallGpFlg = 0;
+}
 void ccBossKyvia04::DeadCheck()
 {
     if (FightFlg && LiveFlg && SlaveCore->HP == 0 && !checkPartyAnnihilation() && !compulsionGameOver) {
