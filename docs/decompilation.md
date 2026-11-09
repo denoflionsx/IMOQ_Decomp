@@ -2307,3 +2307,39 @@ confirmed by retail local symbols. They now precede that source's existing
 literal pool; its function and literal-pool bytes remain unchanged.
 The section boundaries reflect those owners rather than retaining the
 sine constants inside the reduction kernel's old assembly interval.
+
+`mw/runtime.cpp` reconstructs the Metrowerks array helpers, exception
+support, compact unwind actions, and frame restoration from typed m2c
+and retail ABI evidence. The array-construction guard and catch-type
+matcher agree with the
+[Metrowerks runtime reconstruction in TP](https://github.com/zeldaret/tp/blob/main/libs/PowerPC_EABI_Support/Runtime/Src/NMWException.cp).
+That reference is CC0. The four array routines preserve the 16-byte
+allocation header and reverse destruction; the construction guard keeps
+its completed-element count in memory for cleanup.
+
+The selected profile is MWCC `-O3,p -inline auto -sdatathreshold 0`, with
+ordinary runtime call frames retained and small-data addressing disabled.
+The compact-number decoders remain out of line. `__SetupFrameInfo`
+returns void; treating its incidental final register value as a pointer
+changes call-argument scheduling. Catch offsets are 64-bit `long` on EE.
+The context models 32 full-width general registers and 32 floating-point
+register bit patterns, including the callee-saved slots used by the two
+assembly register-transfer entry points.
+
+Seventeen routines match from C++; nine remaining ordinary routines
+have `NON_MATCHING` drafts. Their unresolved differences include
+aggregate-copy shape, action decoding, and scheduling. `__throw` and
+`__TransferControl` retain their ABI assembly fallbacks. Retail BSS and
+the fallback RTTI/jump tables remain assembly-backed; the terminate
+handler pointer and `what()` string are source-owned.
+
+The leading 12 bytes at `0x10b624` are alignment padding, with no retail
+function symbol or return instruction. The layout now models them as
+padding instead of crediting a one-NOP function. Exception-table start
+and end are distinct linker symbols even though the retail table is
+empty; relocation metadata identifies the start references explicitly.
+The runtime's RTTI record uses a distinct assembler-safe name so the
+exception vtable cannot bind to iostream's same-named private record.
+The following `PsIIlibgraph2400` stamp belongs to `sceGsResetGraph`, as
+confirmed by its retail section symbols; it now precedes that source's
+existing `gp` data, with the intervening alignment gap kept in the layout.
