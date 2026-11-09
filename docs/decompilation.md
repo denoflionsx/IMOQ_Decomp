@@ -1965,3 +1965,16 @@ The following IOP reset packet needs 64-byte alignment, corroborated by
 its DMA/cache-line role and the SDK reconstruction; its extraction
 metadata now preserves that boundary instead of relying on the previous
 BSS span to supply the gap. All text and data link from C.
+
+`sdk/__udivdi3.c` restores the unsigned quotient wrapper from typed m2c
+and the same libgcc normalized division helper as `__umoddi3`. The helper,
+its fixed-width types, arithmetic macros, and notices now live in
+`libgcc_div.h`. Each translation unit still owns a private leading-zero
+table and an inlined helper; no shared writable runtime state or new
+exported division helper is introduced. Passing a null remainder pointer
+lets the original optimizer discard remainder-only work.
+
+The default EE GCC 2.96 profile reproduces the complete `0x57C` function
+and 256-byte lookup table. Both the new quotient unit and the existing
+remainder unit retain exact compiler-only comparisons after sharing the
+header. Both text and tables link from C.
