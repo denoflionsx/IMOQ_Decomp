@@ -68,6 +68,8 @@ public:
     void StillOff();
     void Select(int a, int flag);
     void OpenMenu(short n);
+    void FadeMenu();
+    void Disp();
     void ExceptionDisp();
     void ControllerMenuDisp();
     void VibrationMenuDisp();

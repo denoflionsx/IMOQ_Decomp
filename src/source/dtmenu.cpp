@@ -6,6 +6,7 @@
 #include "source/menuwin.h"
 #include "source/mother.h"
 #include "source/sndlib.h"
+#include "system/fade.h"
 #include "system/font.h"
 #include "system/syslayer.h"
 #include "system/system.h"
@@ -177,7 +178,41 @@ INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", ScreenMenuDisp__8ccDtMenuFv);
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", SoundMenu__8ccDtMenuFv);
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", SoundMenuDisp__8ccDtMenuFv);
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", ResetMenu__8ccDtMenuFv);
-INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", FadeMenu__8ccDtMenuFv);
+// Closing: dims the screen, waits for the caller to finish, then fades back in.
+void ccDtMenu::FadeMenu()
+{
+    switch (proccess) {
+    case 0:
+        if (fade == -1) {
+            fade = menuFade->EntryFade(6, 0, 0x60000000, 0.0f, 0.0f, 512.0f, 448.0f);
+        }
+        menuStatus = 0;
+        proccess++;
+        break;
+    case 1:
+        if (externFlag) {
+            menuFade->ContinueFade(fade, 6, 0);
+            proccess++;
+        }
+        break;
+    case 2:
+        if (!menuFade->CheckFade(fade)) {
+            menuFade->DeleteFade(fade);
+            fade = -1;
+            menuNext = -1;
+            menuStatus = 3;
+            if (still == 1) {
+                ccWakeAllThread();
+                Disp();
+                ccBreathThread(1);
+                still = 0;
+                fontOnFlip();
+                menuLayer->OnFlipExcept();
+            }
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", SaveSelMenu__8ccDtMenuFv);
 INCLUDE_ASM("asm/main/nonmatchings/source/dtmenu", SaveMenu__8ccDtMenuFv);
 INCLUDE_RODATA("asm/main/nonmatchings/source/dtmenu", lit2394);
