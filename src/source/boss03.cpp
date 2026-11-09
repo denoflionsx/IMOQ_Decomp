@@ -26,6 +26,7 @@
 #include "system/fade.h"
 #include "system/font.h"
 #include "system/libcc3d.h"
+#include "system/libcc3d_clump.h"
 #include "system/libcc3d_eff.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
@@ -548,7 +549,49 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit2059_6AB070);
 static char* Boss03SlaveAnmTbl[24] = {
     "ANM_ex31atc0", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "ANM_ex31atc0", 0, 0, 0, 0,
 };
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", __ct__12ccBoss03LeafFv);
+ccBoss03Leaf::ccBoss03Leaf()
+{
+    SetBaseParam(ccGetBossParam(11), &param);
+    cheatHP = 0;
+    actAnmTbl = Boss03SlaveAnmTbl;
+    sceVu0CopyVector(bodyHit.pos, pos);
+    bodyHit.radius = 300.0f;
+    bodyHit.height = 300.0f;
+    bodyHit.type = base->type;
+    bodyHit.SetHitSW(bodyHitSW);
+    ccsc = ccStream::GetCCSAdrs("x31");
+    clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_ex31leaf", 0));
+    anm = new ccAnm;
+    anm->ApplyClump(clump, ccsc);
+    ChangeAction(0, 3, 4);
+    m_effExp = 0;
+    m_cmpShock = 0;
+    m_effExp = new ccEffObj((ccEffChunk*)ccscEff->GetChunkAdrsF("EFF_ex31exp2", 0));
+    m_cmpShock = new ccClump((ccClumpChunk*)ccscEff->GetChunkAdrsF("CMP_ex31les2", 0));
+    m_bAnmEnd = 0;
+    m_actCnt = 0;
+    m_bPrepareExplode = 0;
+    m_bBlink = 0;
+    m_blinkInterval = 0;
+    m_bExplode = 0;
+    m_charge = 0;
+    m_animateBlink.m_transparency = m_animateBlink.m_scale[0] = m_animateBlink.m_scale[1] = m_animateBlink.m_scale[2] = 0.0f;
+    m_bDrop = 0;
+    {
+        ENTRYAFTERIMAGE_T* t = &m_eai;
+
+        t->color = 0x5050FF;
+        t->transparency = 0.5f;
+        t->transSpd = -1.0f / 60.0f;
+        t->colorAlpha = 100.0f;
+        t->es[0] = t->ss[0] = t->ss[1] = t->ss[2] = t->ss[3] = 1.0f;
+        t->es[1] = 4.0f;
+        t->es[2] = 2.0f;
+        t->es[3] = 1.0f;
+        t->scaleTime = 30.0f;
+    }
+    InitAfterImage(anm, 0x100);
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", __dt__12ccBoss03LeafFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Move__12ccBoss03LeafFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Main__12ccBoss03LeafFv);
@@ -557,8 +600,6 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Affect__12ccBoss03LeafFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Think__12ccBoss03LeafFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", DeadEffect__12ccBoss03LeafFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkDie__12ccBoss03LeafFv);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit2624);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit2625);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Init__12ccBoss03LeafFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkDrop__12ccBoss03LeafFv);
 void ccBoss03Leaf::OnThinkFire()
