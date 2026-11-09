@@ -128,7 +128,15 @@ void ccThKyvia01(ccTscb* tscb)
 }
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia01", lit1127_6AB8F8);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", __ct__13ccBossKyvia01Fi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", __dt__13ccBossKyvia01Fv);
+ccBossKyvia01::~ccBossKyvia01()
+{
+    if (clump) {
+        delete clump;
+    }
+    delete anm;
+    delete anmw;
+    delete[] (kyviaCore*)slaveCtrl[0];
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia01", lit1130_6AB920);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", Action__13ccBossKyvia01Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", DeadKyviaVoice__13ccBossKyvia01Fv);
@@ -182,5 +190,40 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", SetBPos__13ccBossKyvia01Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", HandAtk__13ccBossKyvia01Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", LightAtk__13ccBossKyvia01Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", MegidFlame__13ccBossKyvia01Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", Slave__13ccBossKyvia01Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia01", EntrySlave__13ccBossKyvia01Fii);
+void ccBossKyvia01::Slave()
+{
+    int sn;
+    kyviaCore* slv;
+    int i;
+
+    for (sn = 0; sn < 1; sn++) {
+        if (slaveNum[sn]) {
+            slv = (kyviaCore*)slaveCtrl[sn];
+            for (i = 0; i < slaveNum[sn]; i++) {
+                slv->Main();
+                slv++;
+            }
+        }
+    }
+}
+// Starts the first idle core of group sn at the disc; returns its slave ID or -1.
+int ccBossKyvia01::EntrySlave(int sn, int on)
+{
+    int ret;
+    kyviaCore* slv;
+    int i;
+
+    ret = -1;
+    slv = (kyviaCore*)slaveCtrl[sn];
+    for (i = 0; i < slaveNum[sn]; i++) {
+        if (slv->CheckExit()) {
+            slv->OffExit();
+            slv->Order(on);
+            slv->SetEnterPos(DiscPos);
+            ret = slv->CheckSlaveID();
+            break;
+        }
+        slv++;
+    }
+    return ret;
+}
