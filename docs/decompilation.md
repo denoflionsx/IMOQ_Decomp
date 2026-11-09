@@ -2106,3 +2106,31 @@ remainder work without replacing the division algorithm.
 EE GCC 2.96 reproduces all `0x694` instruction bytes and the private
 256-byte leading-zero table. The entire unit links from C using the
 same shared header configuration as the other division wrappers.
+
+
+`sdk/kputchar.c` reconstructs all eight kernel-printing routines from
+scoped, typed m2c and the
+[SDK reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libkernl/kprintf.c).
+The UART polls its transmit status through volatile MMIO; serial output
+inserts CR before LF. DECI2 retains the 128-byte line buffer, flush limit,
+and shared output-sink swap around `scePrintf`. The EE varargs macros
+preserve eight-byte argument-save slots without hardcoding stack offsets.
+
+The formatter preserves its limited zero-padding, signed/unsigned
+integer widths, lowercase hexadecimal, and native string behavior:
+`%s` tests the first character rather than the pointer before printing
+`(null)`. `%e` and `%f` read a float from each argument slot, promote it
+for software-double formatting, and special-case zero. The floating
+helper retains its conversion to unsigned integer before calling `ftoi`;
+that surprising conversion is present in retail. Analysis uses 64-bit
+bit-pattern prototypes for software-double helpers; production uses C
+math expressions and the ordinary float-to-double conversion.
+
+EE GCC 2.9 with assembler 2.96 reproduces six routines exactly. The
+floating helper differs only at private literal references. `_printf`
+still lacks the retail floating-compare hazard NOP and its consequent
+alignment NOP. Assembler 2.9 restores those NOPs but changes scheduling
+in `kputchar` and `ftoi`; the R4000 assembler profile rejects the unit's
+EE multiply and conditional moves. No forced NOP, fixed floating-point
+register, or instruction rewrite was retained. The entire unit remains
+an unlinked C draft and earns no linked source credit.
