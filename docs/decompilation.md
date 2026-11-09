@@ -618,6 +618,8 @@ reproduces retail's argument order. `actFollow` likewise expands to `actMove(t, 
 `StopMotion` wrapper, so the caller binds the slowdown rate first.
 `GetGomoraState` reuses `GomoraActNum` for the action number and `CheckExit`
 results; limiting it to the first loop changes register allocation.
+`kyviaGomora::Action` uses an inferred slowdown constant and `ChangeActionAndSlow`
+wrapper. Unused definitions alone do not reproduce retail's argument order.
 
 A dead copy can keep a branch MWCC would otherwise fold. In `ccEnemy::selectAttack`,
 `i = lsi; goto found;` (with `found` using `i`) gives retail's `bc1f` plus `b`; a bare
