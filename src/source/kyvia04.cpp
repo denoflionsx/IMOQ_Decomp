@@ -325,18 +325,19 @@ typedef char check_size_ccBossKyvia04[sizeof(ccBossKyvia04) == 0x29890 ? 1 : -1]
 
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia04", Skill_KYVIA_VARIOUS);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia04", Kyvia04AnmTbl);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia04", Kyvia04AnmTbl_EX);
+static char* Kyvia04AnmTbl[24] = {
+    "ANM_ex04nut0", "ANM_ex04dmg0", "ANM_ex04dmg0", "ANM_ex04nut0", "ANM_ex04nut0", "ANM_ex04nut0", 0, 0, 0, 0, 0, 0,
+    "ANM_ex04nut0", 0, "ANM_ex04atc0", 0, 0, 0, 0, 0, "ANM_ex04nut0", "ANM_ex04nut0", "ANM_ex04nut0", "ANM_ex04nut0",
+};
+static char* Kyvia04AnmTbl_EX[24] = {
+    "ANM_ex04nut1", "ANM_ex04dmg0", "ANM_ex04dmg0", "ANM_ex04atc0", "ANM_ex04atc0", "ANM_ex04atc0", 0, "ANM_ex04act0", 0, 0, 0, 0,
+    "ANM_ex04nut0", 0, "ANM_ex04atc0", 0, 0, 0, 0, 0, "ANM_ex04atc0", "ANM_ex04atc0", "ANM_ex04atc0", "ANM_ex04atc0",
+};
 
 void ccThKyvia04Delete(void* bs)
 {
     delete (ccBossKyvia04*)bs;
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia04", lit1032_6ABCC8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia04", lit1033_6ABCD8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia04", lit1034_6ABCE8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia04", lit1035_6ABCF8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia04", lit1036_6ABD08);
 void ccThKyvia04(ccTscb* tscb)
 {
     ccBossKyvia04* bs;
@@ -355,7 +356,142 @@ void ccThKyvia04(ccTscb* tscb)
         tscb->Breath(1);
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", __ct__13ccBossKyvia04Fi);
+ccBossKyvia04::ccBossKyvia04(int kLv)
+{
+    ccDummyPosChunk* dmy;
+    kyviaCore* slv;
+    int i;
+    int n;
+
+    SetBaseParam(ccGetBossParam(15), &param);
+    StFlg = 1;
+    timeMode = 1;
+    bossCam = 0;
+    NowPoint = 1;
+    MaxPoint = 1;
+    WaitDiscCount = 0;
+    LiveFlg = 1;
+    AtkPatMode = 1;
+    DmgAnmFlg = 0;
+    WallGpFlg = 1;
+    FightFlg = 0;
+    DiscLV = 1;
+    DiscMaxLV = 4;
+    CoreLvCount = 0;
+    AFcou = 0;
+    AFtiming = 2;
+    actAnmTbl = Kyvia04AnmTbl;
+    OffExit();
+    OnDraw();
+    OnCheatHP();
+    ClearVector(dirc);
+    sceVu0CopyVector(bodyHit.pos, pos);
+    bodyHit.radius = 400.0f;
+    bodyHit.height = base->height;
+    bodyHit.type = base->type;
+    bodyHit.SetHitSW(bodyHitSW);
+    ccsc = ccStream::GetCCSAdrs("x04");
+    clump = 0;
+    anm = new ccAnm;
+    anm->SetAnm(ccsc, "ANM_ex04nut0", 0);
+    ChangeAction(0, 0, 4);
+    dmy = (ccDummyPosChunk*)worldman->eventmap->ccs->GetChunkAdrsF("DMY_marker01", 0);
+    sceVu0CopyVector(dummypos, dmy->pos);
+    ClearVector(pos);
+    DiscAnm = ((EVENTAREAB8*)worldman->eventmap)->discAnm;
+    InitBossCamera(250.0f, 700.0f);
+    CamRotX = 0.13f;
+    bossCam->Xrot = CamRotX;
+    SetZrotControl(bossCam, 1);
+    anmw = new ccAnm;
+    anmw->SetAnm(ccsc, "ANM_ex0batc0", 0);
+    transDist = 0;
+    t.color = 0x525221;
+    t.colorAlpha = 30.0f;
+    t.colorSpd = 0.0f;
+    t.maxFrame = 80.0f;
+    t.transparency = 0.5f;
+    t.transSpd = -0.02f;
+    InitAfterImage(anmw, 40);
+    InitStageEffect();
+    DefaultARGB = 0x30808080;
+    ExARGB = 0x70808080;
+    bossBlur = &_g_bossEffManager->m_blur;
+    bossBlur->Enable();
+    bossBlur->SetScale(1.0f);
+    bossBlur->SetAbgr(DefaultARGB);
+    KYVIATHIS = this;
+    slaveNum[0] = 1;
+    slaveCtrl[0] = new kyviaCore[1];
+    slv = (kyviaCore*)slaveCtrl[0];
+    SlaveCore = slv;
+    CORE_THIS = SlaveCore;
+    for (i = 0; i < 1; i++) {
+        SetDammyCam(slv, bossCam);
+        slv->CoreInit(kLv);
+        slv->SetMaster(this, i);
+        slv->kAtkFlg = 0;
+        slv++;
+    }
+    MaxHP = SlaveCore->maxHP;
+    SwitchHp = MaxHP / 5;
+    HpProccess = 0;
+    QuakeVector[0] = 10.0f;
+    QuakeVector[1] = 10.0f;
+    QuakeVector[2] = 10.0f;
+    for (n = 0; n < 4; n++) {
+        DmgGp[n] = 0;
+        WallGp[n] = 0;
+        ClearVector(CoreAppearPos[n]);
+        ClearVector(WallPos[n]);
+        ClearVector(WallPos2[n]);
+    }
+    // Core appearance points and the gate walls on each floor.
+    CoreAppearPos[0][0] = -576.0f;
+    CoreAppearPos[0][1] = -9903.0f;
+    CoreAppearPos[0][2] = 910.0f;
+    CoreAppearPos[0][3] = 1.0f;
+    CoreAppearPos[1][0] = -2975.0f;
+    CoreAppearPos[1][1] = -7733.0f;
+    CoreAppearPos[1][2] = 910.0f;
+    CoreAppearPos[1][3] = 1.0f;
+    CoreAppearPos[2][0] = -733.0f;
+    CoreAppearPos[2][1] = -4163.0f;
+    CoreAppearPos[2][2] = 900.0f;
+    CoreAppearPos[2][3] = 1.0f;
+    CoreAppearPos[3][0] = 145.0f;
+    CoreAppearPos[3][1] = -2176.0f;
+    CoreAppearPos[3][2] = 900.0f;
+    CoreAppearPos[3][3] = 1.0f;
+    WallPos[0][0] = -1633.0f;
+    WallPos[0][1] = -9180.0f;
+    WallPos[0][2] = 1000.0f;
+    WallPos[0][3] = 1.0f;
+    WallPos2[0][0] = -1205.0f;
+    WallPos2[0][1] = -8812.0f;
+    WallPos2[0][2] = 1000.0f;
+    WallPos2[0][3] = 1.0f;
+    WallPos[1][0] = -3061.0f;
+    WallPos[1][1] = -6186.0f;
+    WallPos[1][2] = 1000.0f;
+    WallPos[1][3] = 1.0f;
+    WallPos2[1][0] = -2593.0f;
+    WallPos2[1][1] = -6346.0f;
+    WallPos2[1][2] = 1000.0f;
+    WallPos2[1][3] = 1.0f;
+    WallPos[2][0] = -720.0f;
+    WallPos[2][1] = -3601.0f;
+    WallPos[2][2] = 1000.0f;
+    WallPos[2][3] = 1.0f;
+    WallPos2[2][0] = 16.0f;
+    WallPos2[2][1] = -4126.0f;
+    WallPos2[2][2] = 1000.0f;
+    WallPos2[2][3] = 1.0f;
+    DeadSetPos[0] = 7.0f;
+    DeadSetPos[1] = -1545.0f;
+    DeadSetPos[2] = 1000.0f;
+    DeadSetPos[3] = 1.0f;
+}
 ccBossKyvia04::~ccBossKyvia04()
 {
     if (clump) {
@@ -1021,9 +1157,6 @@ void ccBossKyvia04::SetBPos()
     LPoint[4][2] += 100.0 + fabs(ccRandF(550.0f));
     LPoint[5][2] += 100.0 + fabs(ccRandF(400.0f));
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia04", lit1138_6ABD20);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia04", lit1139_6ABD28);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/kyvia04", lit1140_6ABD38);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", HandAtk__13ccBossKyvia04Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", LightAtk__13ccBossKyvia04Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", MegidFlame__13ccBossKyvia04Fv);
