@@ -1051,17 +1051,18 @@ int ccGetArmsEffectAttribute(int a)
     return n;
 }
 
-#ifdef NON_MATCHING
+static inline int SkillIDOf(ccSkill* s)
+{
+    return s->ID;
+}
+
 int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkill* sp)
 {
     if (!ccSkillEntryCheck(sp)) {
         return 0;
     }
-    return ccSkillDamage(attacker, target, sp->param, sp->acFlag, sp->ID);
+    return ccSkillDamage(attacker, target, sp->param, sp->acFlag, SkillIDOf(sp));
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", ccSkillDamage__FP6ccCharP6ccCharP7ccSkill);
-#endif
 
 int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* skillParam, int skillID)
 {
