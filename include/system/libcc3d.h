@@ -496,6 +496,7 @@ public:
     void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
     void HitEnable(int type);
     void SetHitMatrix(ccCoord* coord);
+    void ChangeClut(ccClutChunk* clutChunk, ccMaterialChunk* check);
 #endif
 }; /* size 0x40 */
 typedef char check_size_ccModel[sizeof(ccModel) == 0x40 ? 1 : -1];

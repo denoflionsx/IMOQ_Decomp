@@ -2,6 +2,7 @@
 #define CCCOORD_ROT_ZYX
 #define CCCOORD_TRANSPARENCY
 #define LIBCC3D_IMPL
+#define CCCLUMP_CHANGE_CLUT
 
 // Retail emits the headers' inline members out of line without scheduling.
 #pragma schedule off
@@ -1686,7 +1687,33 @@ void ccClump::SetHitMatrix(float m[4][4])
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", GetObjAdrsF__7ccClumpFPCciP19ccSubstSearchResult);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ChangeTex__7ccClumpFP10ccTexChunkP15ccMaterialChunk);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ChangeClut__7ccClumpFP11ccClutChunkP11ccClutChunk);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ChangeClut__7ccClumpFP11ccClutChunkP15ccMaterialChunk);
+inline void ccModel::ChangeClut(ccClutChunk* clutChunk, ccMaterialChunk* check)
+{
+    int i;
+
+    for (i = 0; i < useMatNum; i++) {
+        if (check == useMatTbl[i]->chunk) {
+            useMatTbl[i]->tex.clutChunk = clutChunk;
+        }
+    }
+}
+
+void ccClump::ChangeClut(ccClutChunk* clutChunk, ccMaterialChunk* check)
+{
+    int i;
+
+    for (i = 0; i < objNum; i++) {
+        switch (objTbl[i]->ccstag) {
+        case 0x100:
+            if (((ccObj*)objTbl[i])->model) {
+                ((ccObj*)objTbl[i])->model->ChangeClut(clutChunk, check);
+            }
+            break;
+        case 0xE00:
+            break;
+        }
+    }
+}
 #ifdef NON_MATCHING
 // Loop-invariant setup is hoisted in a different order.
 void ccClump::SetFogSw(int sw)
