@@ -117,6 +117,7 @@ public:
     void HitEnable();
     void HitDisable();
 #ifdef LIBCC3D_IMPL
+    void SetParent();
     void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
     void HitEnable(int type);
     void SetHitMatrix(float m[4][4]);
@@ -526,6 +527,7 @@ public:
     void Draw(float t);
 #endif
 #ifdef LIBCC3D_IMPL
+    ccObj(ccCoordChunk* coord, ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum);
     void Duplicate(unsigned int dup);
     void SetModel(ccModel* model);
     void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
