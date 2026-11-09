@@ -2408,7 +2408,52 @@ void ccModelDmaData_SetDmaTag(ccMmat* mmat, unsigned short type)
     ccModelDmaTag_SetColor(mmat->dmaTagData, mmat->vertexNum, type, mmat->colorData);
     ccModelDmaTag_SetST(mmat->dmaTagData, mmat->vertexNum, type, mmat->stData);
 }
+#ifdef NON_MATCHING
+// The fog color is loaded into a different temporary register.
+// Mixes the blend and fog colors by depth. fog receives the GS fog coefficient (0-255).
+static void ccSetFogBlendColor(float& fog, unsigned int& fogCol, float zz, int flag)
+{
+    float nz;
+    float fz;
+    float br;
+    float fr;
+    float tr;
+    int r0;
+    int g0;
+    int b0;
+
+    if (flag) {
+        fog = 2.55f * (100.0f - ccDrawEnv::active->blendRate);
+        fogCol = ccDrawEnv::active->blendColor;
+        return;
+    }
+    nz = ccDrawEnv::active->fogNear;
+    fz = ccDrawEnv::active->fogFar;
+    if (nz >= zz) {
+        br = ccDrawEnv::active->blendRate;
+        fr = ccDrawEnv::active->nearRate;
+    }
+    else if (fz <= zz) {
+        br = 0.0f;
+        fr = ccDrawEnv::active->farRate;
+    }
+    else {
+        br = ccDrawEnv::active->blendRate * (fz - zz) / (fz - nz);
+        fr = (zz - nz) * (ccDrawEnv::active->farRate + ccDrawEnv::active->nearRate) / (fz - nz);
+    }
+    tr = 1.0f / (br + fr);
+    r0 = ccDrawEnv::active->fogColor & 0xFF;
+    g0 = (ccDrawEnv::active->fogColor >> 8) & 0xFF;
+    b0 = (ccDrawEnv::active->fogColor >> 16) & 0xFF;
+    r0 = tr * (br * (int)(ccDrawEnv::active->blendColor & 0xFF) + fr * r0);
+    g0 = tr * (br * (int)((ccDrawEnv::active->blendColor >> 8) & 0xFF) + fr * g0);
+    b0 = tr * (br * (int)((ccDrawEnv::active->blendColor >> 16) & 0xFF) + fr * b0);
+    fogCol = r0 + (g0 << 8) + (b0 << 16);
+    fog = 2.55f * (100.0f - ((br > fr) ? br : fr));
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccSetFogBlendColor__FRfRUifi);
+#endif
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccSetModelPacket__FP16ccDrawModelParam);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccSetMatrixPacket__FP16ccDrawModelParam);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccSetMaterialPacket__FP16ccDrawModelParam);
