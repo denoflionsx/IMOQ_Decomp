@@ -701,14 +701,29 @@ as in retail.
 In a translation unit that still has assembly fallbacks, tune float-order knobs against the
 linked `.asm.o`: its placeholders leave different arena garbage than the C-only object.
 
-A `switch` anywhere in a function, including one inside an inlined helper, leaves the
-basic blocks' predecessor lists empty for the whole function. The delay-slot filler then
-copies a branch target's first instruction into the slot and retargets the branch past
-it, instead of moving the instruction out of a single-predecessor block. Retail code with
-`beqz x, L+4` plus an unreachable copy before `L+4` in a plain if/else or `?:`
-therefore came from a function containing a switch; in `SetScreenModeMain` it is the
-inlined `ccGetFramePageNum`. A `default:` written before the cases puts the default body
-on the fall-through path after the compare chain.
+Some switches, including one inside an inlined helper, leave the basic blocks'
+predecessor lists empty for the whole function. The delay-slot filler then copies a
+branch target's first instruction into the slot and retargets the branch past it,
+instead of moving the instruction out of a single-predecessor block. Retail code with
+`beqz x, L+4` plus an unreachable copy before `L+4` therefore came from such a function;
+in `SetScreenModeMain` it is the inlined `ccGetFramePageNum`. A `default:` written before
+the cases puts the default body on the fall-through path after the compare chain.
+In small tests at `-O4,p`, a switch empties the lists when its default precedes the cases
+with a body or leaves through `return`. A switch without a default, an empty
+`default: break;`, or a trailing default with a body keeps them. The libcc3d
+`SetRenderState` functions end their switches with `default: return;`.
+
+An unconditional branch to an empty block keeps a `nop` in its delay slot: the filler
+looks only at the target block's first instruction. A coalesced `?:` arm leaves such a
+block. `ccMaterial::Init`'s inlined `ccTex::Set` matches with `GetChunk` instead of a
+ternary, and with `dupFlag = 0;` after its if/else. The then-arm's `b` then carries a copy
+of that store, and the original store stays at the join.
+
+An inline whose body is a single `?:` return is expanded as a comma expression. Code
+generation then evaluates a comparison's heavier operand first; an inline with an `if`
+statement is expanded in source order. `sceVu0InversMatrix2`'s pivot test loads the
+current maximum's index-shifted element before the candidate only with `ccAbs` written as
+`return x < 0.0f ? -x : x;`.
 
 When one local is reused for unrelated live ranges, the use-def pass splits it. The local
 keeps its first range, and later ranges become new low-index temporaries that are colored

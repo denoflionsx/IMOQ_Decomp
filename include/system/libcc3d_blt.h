@@ -43,7 +43,10 @@ public:
     }
     int IsEmpty()
     {
-        return (texRoot || clutRoot) ? 0 : 1;
+        if (texRoot == 0 && clutRoot == 0) {
+            return 1;
+        }
+        return 0;
     }
     ~ccBltGrpChunk();
     static ccBltGrpChunk* SearchChunk(ccChunkIndex* index);
