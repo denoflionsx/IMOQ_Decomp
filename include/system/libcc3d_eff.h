@@ -95,10 +95,12 @@ public:
     void Draw(float* pos, unsigned short frame);
     void Draw(unsigned short frame);
     void SetRenderState(CC_RENDER_STATE_TYPE type, int value);
-#ifdef LIBCC3D_IMPL
+#if defined(LIBCC3D_IMPL) || defined(CCEFF_DEFAULT_CTOR)
     ccEff()
     {
     }
+#endif
+#ifdef LIBCC3D_IMPL
     void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
     void SetBlendType(int type);
 #endif

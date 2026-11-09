@@ -1,4 +1,5 @@
 #define CCCHAR_BOSS_PARAM
+#define CCEFF_DEFAULT_CTOR
 #define CCOBJ_DRAW
 
 #include "include_asm.h"
@@ -23,6 +24,7 @@
 #include "system/fade.h"
 #include "system/font.h"
 #include "system/libcc3d.h"
+#include "system/libcc3d_eff.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/system.h"
@@ -30,7 +32,19 @@
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
-class ccEffObj;
+class ccEffObj : public ccCoord {
+public:
+    /* 0x090 */ ccEff eff;
+    /* 0x100 */ ccChunkIndex* index;
+    /* 0x104 */ unsigned char partFlag;
+    /* 0x106 */ unsigned short pat;
+
+    ccEffObj(ccEffChunk* chunk)
+    {
+        Init(chunk);
+    }
+    void Init(ccEffChunk* chunk);
+}; /* size 0x110 */
 class ccSubstSearchTbl;
 
 class ccAnimateObject {
@@ -317,7 +331,24 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit1051_6AAF68);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit1052_6AAF78);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit1053_6AAF88);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit1054_6AAF98);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", ccThBoss03__FP6ccTscb);
+void ccThBoss03(ccTscb* tscb)
+{
+    ccBoss03* bs;
+
+    tscb->name = "BOSS03";
+    bs = new ccBoss03;
+    tscb->func = ccThBoss03Delete;
+    tscb->tmng = bs;
+    tscb->param[1] = (int)bs;
+    do {
+        tscb->Breath(1);
+        bs->Main();
+    } while (!bs->CheckExit());
+    tscb->param[0] = 1;
+    for (;;) {
+        tscb->Breath(1);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", __ct__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", __dt__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", CalcCamera__8ccBoss03Fv);
@@ -344,7 +375,21 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", PreDrawAnm__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnExitLeaf__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkNeutral__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkEpitaph__8ccBoss03Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkDataDrain__8ccBoss03Fv);
+void ccBoss03::OnThinkDataDrain()
+{
+    ccBoss03Leaf* leaf;
+    int i;
+
+    cheatHP = 0;
+    m_bEpitaph = 1;
+    ChangeAction(12, 3, 4);
+    moveSpd = 0.0f;
+    leaf = (ccBoss03Leaf*)slaveCtrl[0];
+    for (i = 0; i < 12; i++) {
+        leaf->Order(0x1B);
+        leaf++;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkChase__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkEpitaphWave__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkDataDrainAtk__8ccBoss03Fv);
