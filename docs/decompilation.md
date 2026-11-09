@@ -1740,9 +1740,9 @@ callbacks run after conversion starts. DMA setup retains interrupt masking,
 and the channel-3 handler ends with the hardware sync/EI primitives.
 
 EE GCC 2.9 with the 2.96 assembler reproduces `_doCSC`, `_ch3dmaCSC`, and
-`_ch4dma` exactly. `_doCSC2` retains one MMIO store-scheduling difference
-and the error-string relocation name; `_csc_storeRefImage` differs in a
-control-register test's temporary allocation. The scoped initial quadword
+`_ch4dma` exactly. With the corrected callback union, `_doCSC2` differs
+only at the error-string relocation name; `_csc_storeRefImage` differs in
+a control-register test's temporary allocation. The scoped initial quadword
 count recovers channel-3 setup register allocation. All text and the error
 string remain assembly-linked, with no linked source credit.
 
@@ -2194,3 +2194,33 @@ The default EE GCC 2.96 profile reproduces both routines exactly:
 128 bin heads and all allocator configuration/statistics data, links
 from C. Existing free/trim source and its separate matching status are
 unchanged.
+
+
+`sdk/_type2id.c` reconstructs all eight PSS stream-mapping, demultiplexing,
+and packet-header routines from typed m2c and the
+[SDK reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libmpeg/pack.c).
+It retains the ten stream templates, ring-relative bit positions,
+stream-specific and fallback callbacks, 33-bit timestamps, scrambling
+flags, extension lengths, and private-stream payload adjustments.
+`_PES_packet` takes the decoder as its first argument for `_Error`;
+that argument is missing from the reference reconstruction.
+
+The [SDK header](https://github.com/ethteck/kh1/blob/master/include/sdk/ee/libmpeg.h)
+confirms `sceMpegCbData` is a 32-byte union and
+`sceMpegAddStrCallback` returns the previous callback pointer. The public
+header now reflects both declarations. Earlier MPEG drafts use one union
+record where they previously reserved eight four-byte callback records,
+preserving the native stack space. The init and sequence drafts retain
+identical text and data; the corrected record also removes the CSC draft's
+remaining `_doCSC2` scheduling differences, leaving only its private error
+string reference. Existing game callers ignore the
+registration return value. The native registration behavior increments
+the callback count even when replacing an existing entry; it is retained.
+
+EE GCC 2.9 reproduces six routines exactly. PES parsing differs only at
+its two private constants. The 16-byte header-length table is a local
+initialized array, copied from rodata on entry. Ring demux still differs
+in callback-record load/store scheduling. The complete unit remains an
+unlinked draft with no source credit. The 160-byte stream table and the
+emitted parser constants match retail bytes; alignment padding and all
+linked ownership remain with assembly.

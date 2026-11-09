@@ -26,10 +26,6 @@ typedef enum {
 
 typedef struct {
     sceMpegCbType type;
-} sceMpegCbData;
-
-typedef struct {
-    sceMpegCbType type;
     char* errMessage;
 } sceMpegCbDataError;
 
@@ -48,6 +44,13 @@ typedef struct {
     long dts;
 } sceMpegCbDataStr; /* size 0x20 */
 
+typedef union {
+    sceMpegCbType type;
+    sceMpegCbDataError error;
+    sceMpegCbDataTimeStamp ts;
+    sceMpegCbDataStr str;
+} sceMpegCbData; /* size 0x20 */
+
 typedef int (*sceMpegCallback)(sceMpeg* mp, sceMpegCbData* cbdata, void* anyData);
 
 typedef struct {
@@ -61,7 +64,7 @@ int sceMpegInit(void);
 int sceMpegCreate(sceMpeg* mp, unsigned char* work_area, int work_area_size);
 int sceMpegDelete(sceMpeg* mp);
 sceMpegCallback sceMpegAddCallback(sceMpeg* mp, sceMpegCbType type, sceMpegCallback callback, void* anyData);
-int sceMpegAddStrCallback(sceMpeg* mp, int strType, int ch, sceMpegCallback callback, void* anyData);
+sceMpegCallback sceMpegAddStrCallback(sceMpeg* mp, int strType, int ch, sceMpegCallback callback, void* anyData);
 int sceMpegGetPicture(sceMpeg* mp, sceIpuRGB32* rgb32, int mbcount);
 int sceMpegReset(sceMpeg* mp);
 int sceMpegIsEnd(sceMpeg* mp);
