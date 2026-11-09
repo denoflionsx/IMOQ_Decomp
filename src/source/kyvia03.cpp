@@ -30,6 +30,7 @@ extern ccParticleForceFieldParam KyviaDmgGeneratorForceField[];
 
 void ccClearSpcCondition();
 void ccSeOnNote(int code, char note);
+int ccBossEffMagicalBallCreate(float r, float* pos, ccBossBlur* blur, int (*func)(float*, int));
 int ccBossEffMeteoriteMissileCreate(float (*pos)[4], float r, int n, int type, int (*func)(float*), ccBossCam* cam);
 
 // Inferred inline APIs; the names are ours.
@@ -74,6 +75,11 @@ static inline void OpenBossMenu(ccMenuCtrl* m, int stream, int flag)
 static inline short HPOf(ccChar* c)
 {
     return c->HP;
+}
+
+static inline void SetBossCamMode(ccBoss* b, int m)
+{
+    b->bossCam->SetMode(m, 0.0f, 0, 0);
 }
 
 static inline void SetZrotControl(ccBossCam* c, unsigned char f)
@@ -221,6 +227,7 @@ public:
     /* 0x29724 */ int StageID;
 
     static kyviaCore* CORE_THIS;
+    static ccBossKyvia03* KYVIATHIS;
 
     ccBossKyvia03(int kLv);
     ~ccBossKyvia03();
@@ -723,7 +730,28 @@ int ccBossKyvia03::KyviaMagicDamage(float* pos)
     }
     return 1;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", KyviaMagicalBallDamage__13ccBossKyvia03FPfi);
+// Magical ball callback: n selects the hit (0 and 1), the end of the attack (2), or a shake (3).
+int ccBossKyvia03::KyviaMagicalBallDamage(float* pos, int n)
+{
+    if (n == 0) {
+        ccBossSkillDamage(CORE_THIS, pos, 0x28);
+    }
+    else if (n == 1) {
+        ccBossSkillDamage(CORE_THIS, pos, 0x29);
+    }
+    else if (n == 2) {
+        KYVIATHIS->actProccess++;
+        CORE_THIS->SetCoreState(7);
+        SetBossCamMode(KYVIATHIS, 4);
+        return 1;
+    }
+    else if (n == 3) {
+        KYVIATHIS->QuakeVector[0] = 30.0f;
+        KYVIATHIS->QuakeVector[1] = 30.0f;
+        KYVIATHIS->QuakeVector[2] = 30.0f;
+    }
+    return 0;
+}
 // Scatters the six beam points around the disc.
 void ccBossKyvia03::SetBPos()
 {
@@ -863,7 +891,54 @@ void ccBossKyvia03::MegidFlame()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", MagicBallAtk__13ccBossKyvia03Fv);
+void ccBossKyvia03::MagicBallAtk()
+{
+    switch (actProccess) {
+    case 0:
+        if (!SlaveCore->CoreState && SlaveCore->GetActNum()) {
+            SlaveCore->SetCoreState(8);
+            actProccess++;
+            LockPlayer(0);
+        }
+        break;
+    case 1:
+        if (SlaveCore->CoreState == 6) {
+            actProccess++;
+            if (bossCam) {
+                bossCam->SetMode(3, 5500.0f, 0, 0);
+            }
+            bossBlur->SetAbgr(0x60808080);
+        }
+        break;
+    case 2:
+        if (!bossCam->ResetFlg) {
+            actProccess++;
+            ccBossEffMagicalBallCreate(40.0f, DiscPos, bossBlur, KyviaMagicalBallDamage);
+            ClearVector(QuakeVector);
+        }
+        break;
+    case 3:
+        bossCam->QuakeCam(QuakeVector);
+        break;
+    case 4:
+        if (bossCam) {
+            if (!bossCam->ResetFlg) {
+                actProccess++;
+                bossBlur->SetAbgr(DefaultARGB);
+            }
+        }
+        else {
+            actProccess++;
+        }
+        break;
+    case 5:
+        if (SlaveCore->FadeCheck()) {
+            ChangeAction(0, 1, 4);
+            UnlockPlayer();
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", ThunderboltAtk__13ccBossKyvia03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", ThunderDmg__13ccBossKyvia03Fv);
 #ifdef NON_MATCHING
