@@ -1065,3 +1065,38 @@ that false relocation. The RPC client and request/reply buffers retain their
 64-byte alignment and linked data/BSS ownership. Explicit BSS section
 attributes keep this older GCC profile from emitting the buffers as COMMON
 or zero-filled initialized data.
+
+
+`sdk/sceDevVu0CheckBusy.c` is an unlinked EE GCC 2.9 draft of the thirteen
+VU0 control functions. Typed m2c recovers the state switch and condition-record
+fields; local COP2 accessors restore instructions unsupported by m2c. The getter
+leaves the vector-register area unchanged, while the setter loads all 32 vector
+registers before restoring the control and integer registers. The inferred
+record type has a 16-byte-aligned vector area, six control words at `0x200`, and
+16 halfwords at `0x218`. Ten functions match exactly; `Pause` also agrees except
+for its generated jump-table relocation name. The getter/setter retain register
+allocation differences, including the setter's second saved base pointer. YAML
+remains assembly, and this draft earns no linked source credit.
+
+
+`sdk/setD3_CHCR.c` restores five IPU DMA-control functions with EE GCC 2.9.
+The channel-control writers disable CPU interrupts, suspend DMA through the
+separate enable read/write registers, update CHCR, clear the suspend bit, and
+reenable interrupts. Stop/restart preserve the existing `sceIpuDmaEnv` layout;
+restart rewinds input MADR and increases QWC by the buffered quadwords recorded
+in IPU_BP before restoring the bit position. Declaring the adjusted MADR before
+QWC preserves the restart routine's temporary allocation. `sceIpuSync` retains
+its unused timeout argument and its blocking/polling mode distinction. All five
+compiler-only functions match without fallbacks.
+
+
+`sdk/scalbn.c` restores double-precision exponent scaling with EE GCC 2.96
+and the 2.9 assembler, including subnormal normalization, signed overflow and
+underflow, and NaN/infinity propagation. Typed m2c uses integer bit patterns for
+the soft-double call ABI; the source restores the double signature and IEEE
+word macros. The two read-only constants retain their extracted symbol names,
+order, and exact hexadecimal values. Their definitions follow the function so
+GCC retains the retail relocatable memory loads rather than folding the values
+into `li.d` pseudos; the usual decimal spellings also parse one bit below retail
+in this compiler. The early underflow expression evaluates `x` before its
+constant. Compiler-only code and the owned read-only data match without fallbacks.
