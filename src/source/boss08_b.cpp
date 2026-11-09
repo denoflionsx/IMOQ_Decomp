@@ -2,6 +2,7 @@
 #define CCCHAR_ENEMY_PARAM
 #define CCCOORD_ROT_XYZ
 #define CCOBJ_DRAW
+#define ENTRYAFTERIMAGE_T_CTOR
 
 #include "include_asm.h"
 #include "libvu0.h"
@@ -21,6 +22,8 @@
 #include "source/camera.h"
 #include "source/gamectrl.h"
 #include "system/libcc3d.h"
+#include "system/libcc3d_clump.h"
+#include "system/libccs.h"
 #include "system/fade.h"
 #include "system/libccs2.h"
 #include "system/thread.h"
@@ -88,6 +91,7 @@ void ccItemSkillCompel(ccChar* cp, ccChar* tp, int id, int anm);
 ccDamUprStr* ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
 ccDamUprStr* ccEntryFlyFontNum(int col, int num, float* pos, float sx, float sy, int dy);
 void ccHitMarkDisp(ccChar* v, ccChar* p);
+void ccEntryCmnd(ccChar* cmnd);
 
 class ccBoss08Root : public ccBoss {
 public:
@@ -267,11 +271,86 @@ void ccThBoss08b_Main(ccTscb* tscb)
     delete bs;
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_b", lit1184_6AB720);
+inline void CopyPosOf(float* d, ccChar* c)
+{
+    sceVu0CopyVector(d, c->pos);
+}
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", __ct__10ccBoss08_bFv);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_b", lit1187_6AB748);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_b", lit1188_6AB758);
+inline void CopyDircOf(float* d, ccChar* c)
+{
+    sceVu0CopyVector(d, c->dirc);
+}
+
+ccBoss08_b::ccBoss08_b()
+{
+    int i;
+    ccBoss08Root* roots;
+
+    SetBaseParam(ccGetBossParam(8), &param);
+    actAnmTbl = boss08bAnmTbl;
+    OffExit();
+    OnDraw();
+    OnBodyHit();
+    OnCheatHP();
+    CopyPosOf(pos, (ccChar*)plw.pw);
+    CopyDircOf(dirc, (ccChar*)plw.pw);
+    pos[1] -= 500.0f;
+    pos[2] += 10.0f;
+    sceVu0CopyVector(bodyHit.pos, pos);
+    bodyHit.radius = base->width;
+    bodyHit.height = base->height;
+    bodyHit.type = base->type;
+    bodyHit.SetHitSW(bodyHitSW);
+    ccsc = ccStream::GetCCSAdrs("x81");
+    clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall2", 0));
+    anm = new ccAnm;
+    anm->ApplyClump(clump, ccsc);
+    anmw = new ccAnm;
+    anmw->SetAnm(ccscEff, "ANM_xx11wave", 0);
+    m_anmRootL = new ccAnm;
+    m_anmRootL->SetAnm(ccsc, "ANM_ex8natc4", 0);
+    m_cmpBarrier = new ccObj;
+    m_cmpBarrier->Init((ccObjChunk*)ccsc->GetChunkAdrsF("OBJ_ex8bria", 0), 0, 0);
+    m_anmBarrier = new ccAnm;
+    m_anmBarrier->SetAnm(ccsc, (char*)boss08DmgBarriar, 0);
+    ChangeAction(0, 0, 4);
+    ccEntryCmnd(this);
+    InitCenterPos();
+    InitAfterImage(anm, 30);
+    InitStageEffect();
+    InitBossCamera(200.0f, 1000.0f);
+    bossBlur->Resume();
+    _InitElement();
+    m_bBarriar = 0;
+    m_reserveSetupBarrier = 0;
+    m_flashBarrierFlag = 0;
+    m_barriarAnmStatus = 0;
+    {
+        ENTRYAFTERIMAGE_T& eai = m_eaiRD;
+
+        eai.maxFrame = 20.0f;
+        eai.color = 0x505000;
+        eai.colorAlpha = 100.0f;
+        eai.colorSpd = 0.0f;
+        eai.transparency = 1.0f;
+        eai.transSpd = -0.05f;
+    }
+    {
+        ENTRYAFTERIMAGE_T* t = &m_eaiBodyPress;
+
+        t->maxFrame = 60.0f;
+        t->color = -1;
+        t->colorSpd = 0.0f;
+        t->colorAlpha = 0.0f;
+        t->transparency = 0.0f;
+        t->transSpd = 0.05f;
+    }
+    SetPatternMode(0);
+    roots = m_rootTbl;
+    for (i = 0; i < 5; i++) {
+        roots[i].SetMaster(this, i);
+    }
+}
 
 ccBoss08_b::BODYELEMENT_T::~BODYELEMENT_T()
 {
@@ -309,12 +388,6 @@ inline short Param0Of(ccChar* c)
 inline ccChar* PersonOf(ccChar* c)
 {
     return c->affectPerson;
-}
-
-// Starts a barrier animation. The name is ours.
-inline void SetBarrierAnm(ccBoss08_b* b, char* name)
-{
-    b->m_anmBarrier->SetAnm(b->ccsc, name, 0);
 }
 
 inline void SetPP(ccBossParam* p, short pp)
@@ -428,7 +501,7 @@ void ccBoss08_b::Affect()
                     ChangeAction(14, 2, 4);
                     break;
                 }
-                SetBarrierAnm(this, boss08DmgBarriar);
+                m_anmBarrier->SetAnm(ccsc, (char*)boss08DmgBarriar, 0);
                 m_flashBarrierFlag = 1;
                 ccSeOn3D(99, pos);
                 break;
