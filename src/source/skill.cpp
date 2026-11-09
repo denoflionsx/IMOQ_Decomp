@@ -2605,17 +2605,22 @@ void ccSkill::FallSystem()
     }
 }
 
+#ifdef NON_MATCHING
 void ccSkill::ConvergenceSystem()
 {
-    int START = 20;
-    int MOVE = 45;
-    int FIRE = START + 20;
-    sceVu0FVECTOR tp;
-    sceVu0FVECTOR sp;
-    int maxFragmentTbl[4] = { 6, 8, 10, 12 };
-    int maxSmokeObjTbl[4] = { 6, 8, 10, 12 };
     int maxChargeObjTbl[4] = { 8, 16, 24, 32 };
-    if (count == 0) {
+    int maxSmokeObjTbl[4] = { 6, 8, 10, 12 };
+    int maxFragmentTbl[4] = { 6, 8, 10, 12 };
+    sceVu0FVECTOR sp;
+    sceVu0FVECTOR tp;
+    int FIRE;
+    int MOVE;
+    int START;
+    FIRE = 45;
+    MOVE = 40;
+    START = 20;
+    switch (count) {
+    case 0:
         effPtr[0] = 0;
         if (ccCheckTarget(target)) {
             effMagicAttackSign(target, param->type & 0xFC);
@@ -2644,8 +2649,8 @@ void ccSkill::ConvergenceSystem()
             level = ID - 276;
             break;
         }
-    }
-    else if (count == START) {
+        break;
+    case 20:
         if (target && ccCheckTarget(target)) {
             sceVu0CopyVector(tp, target->pos);
             sceVu0CopyVector(tPos, target->pos);
@@ -2664,13 +2669,13 @@ void ccSkill::ConvergenceSystem()
                 creator->skillStatus = 0;
             }
         }
-    }
-    else if (count == MOVE) {
+        break;
+    case 45:
         if (level < 3) {
             ccSeOn3D(64, tPos);
         }
-    }
-    else if (count == FIRE) {
+        break;
+    case 40:
         atkCnt = 1;
         if (level < 3 && effPtr[0]) {
             effPtr[0]->temp[0].i = 1;
@@ -2679,8 +2684,8 @@ void ccSkill::ConvergenceSystem()
             creator->skillID = 0;
             creator->skillStatus = 0;
         }
-    }
-    else {
+        break;
+    default:
         if (level >= 3) {
             if (m_effElm && m_effElm->m_delFlag) {
                 endFlag = 1;
@@ -2689,9 +2694,9 @@ void ccSkill::ConvergenceSystem()
                 }
             }
         }
-        else if (effPtr[0] && effPtr[0]->temp[0].i > 1) {
+        else if (effPtr[0] && effPtr[0]->temp[0].i >= 2) {
             if (tempCnt == 0) {
-                if (tempCnt == 0 && target && ccCheckTarget(target)) {
+                if (target && ccCheckTarget(target)) {
                     sceVu0CopyVector(tp, target->pos);
                     tp[2] += 0.5f * target->base->height;
                     __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(sp));
@@ -2733,8 +2738,12 @@ void ccSkill::ConvergenceSystem()
                 endFlag = 1;
             }
         }
+        break;
     }
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", ConvergenceSystem__7ccSkillFv);
+#endif
 
 #ifdef NON_MATCHING
 void ccSkill::UpheavalSystem()
