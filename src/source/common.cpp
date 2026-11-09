@@ -398,23 +398,30 @@ void ccChar::SetBaseParam(ccBossParamData* d, ccBossParam* b)
     condition.dead = 0;
 }
 
-#ifdef NON_MATCHING
 void ccChar::CalcReal(int flag)
 {
     if (base->type & 7) {
-        ccSpcParam* b = (ccSpcParam*)personality;
+        ccCharParamElement* tune;
+        ccSpcParam* b;
         ccEquipmentParam* eq;
-        ccCharParamElement* elm = &b->elm;
-        ccCharParamElement* real = &b->real;
-        ccCharParamElement* tune = &b->tune;
-        *real = *elm;
+        ccCharParamElement* elm;
+        ccCharParamElement* real;
+        b = (ccSpcParam*)personality;
+        elm = &b->elm;
+        real = &b->real;
+        tune = &b->tune;
+        b->real = b->elm;
         eq = &equipmentHeadTbl[b->equipment.head];
         *tune = eq->elm;
-        ccAddParamElement(tune, &equipmentBodyTbl[b->equipment.body].elm, 999, -999);
-        ccAddParamElement(tune, &equipmentLegTbl[b->equipment.leg].elm, 999, -999);
-        ccAddParamElement(tune, &equipmentArmTbl[b->equipment.arm].elm, 999, -999);
-        ccAddParamElement(tune, &ccGetJobWeaponParam(b->job, b->equipment.weapon)->elm, 999, -999);
-        ccAddParamElement(&b->real, &b->tune, 999, -999);
+        eq = &equipmentBodyTbl[b->equipment.body];
+        ccAddParamElement(tune, &eq->elm, 999, -999);
+        eq = &equipmentLegTbl[b->equipment.leg];
+        ccAddParamElement(tune, &eq->elm, 999, -999);
+        eq = &equipmentArmTbl[b->equipment.arm];
+        ccAddParamElement(tune, &eq->elm, 999, -999);
+        eq = ccGetJobWeaponParam(b->job, b->equipment.weapon);
+        ccAddParamElement(tune, &eq->elm, 999, -999);
+        ccAddParamElement(real, &b->tune, 999, -999);
         maxHP = b->maxHP;
         maxSP = b->maxSP;
         if (!flag) {
@@ -447,6 +454,7 @@ void ccChar::CalcReal(int flag)
     else if (base->type & 0x80) {
         ccBossParamData* dt = ccGetBossParam(base->id);
         ccBossParam* b = (ccBossParam*)personality;
+        int siz;
         b->real = dt->elm;
         if (!flag) {
             ConditionTimeCount();
@@ -465,7 +473,11 @@ void ccChar::CalcReal(int flag)
                 else {
                     b->PP = dt->maxPP / 2;
                 }
-                effProtect(this, 1, base->id == 0 ? 1 : 2);
+                siz = 2;
+                if (base->id == 0) {
+                    siz = 1;
+                }
+                effProtect(this, 1, siz);
                 ccMenu->SetProtect(1, this);
             }
         }
@@ -474,9 +486,6 @@ void ccChar::CalcReal(int flag)
         DispConditionEffect();
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/common", CalcReal__6ccCharFi);
-#endif
 
 #ifdef NON_MATCHING
 void ccChar::ConditionTimeCount()
@@ -2839,14 +2848,13 @@ void ccHitMarkDisp(ccChar* v, ccChar* p)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/common", ccHitMarkDisp__FP6ccCharP6ccChar);
 #endif
 
-#ifdef NON_MATCHING
 int ccCheckConditionSkillSuccess(ccChar* t, int s)
 {
-    ccTolerance* tot;
     int ret;
-    int charType;
     ccSkillParam* sk;
-    if (!ccCheckTarget(t)) {
+    int charType;
+    ccTolerance* tot;
+    if (ccCheckTarget(t) == 0) {
         return 0;
     }
     ret = 1;
@@ -2863,29 +2871,25 @@ int ccCheckConditionSkillSuccess(ccChar* t, int s)
     else {
         return 0;
     }
-    if ((s >= 156 && s <= 158) || (s >= 163 && s <= 165) || (s >= 169 && s <= 173) || s == 174) {
+    if ((unsigned int)(s - 156) <= 2 || (unsigned int)(s - 163) <= 2 || (unsigned int)(s - 169) <= 4 || s == 174) {
         if (tot->body >= 1000) {
             ret = 0;
         }
-        else if (rand() % 1000 + 100 < tot->body) {
+        else if (tot->body > rand() % 1000 + 100) {
             ret = 0;
         }
     }
-    if ((s >= 159 && s <= 162) || (s >= 166 && s <= 167) || s == 168) {
+    if ((unsigned int)(s - 159) <= 3 || (unsigned int)(s - 166) <= 1 || s == 168) {
         if (tot->spirit >= 1000) {
             ret = 0;
         }
-        else if (rand() % 1000 + 100 < tot->spirit) {
+        else if (tot->spirit > rand() % 1000 + 100) {
             ret = 0;
         }
     }
     return ret;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/common", ccCheckConditionSkillSuccess__FP6ccChari);
-#endif
 
-#ifdef NON_MATCHING
 void ccSetLevelParam(ccSpcParam* p, int lvs)
 {
     ccCharBaseParam* base;
@@ -2895,9 +2899,11 @@ void ccSetLevelParam(ccSpcParam* p, int lvs)
     int i;
     ccBattleAbility ba;
     ccAttribute atr;
+    ccTolerance tol;
+    base = &p->base;
     elm = &p->elm;
-    tbl = &LevelUpParamTbl[p->base.id];
-    lv = lvs - p->base.level;
+    tbl = &LevelUpParamTbl[base->id];
+    lv = lvs - base->level;
     if (lv > 0) {
         ccMulBattleAbility(&elm->battleAbility, &tbl->battleAbility, lv);
         ccMulAttribute(&elm->attribute, &tbl->attribute, lv);
@@ -2921,9 +2927,9 @@ void ccSetLevelParam(ccSpcParam* p, int lvs)
     else if (lv < 0) {
         lv = -lv;
         for (i = 0; i < lv; i++) {
-            p->base.level--;
-            if (p->base.level <= 0) {
-                p->base.level = 1;
+            base->level--;
+            if (base->level <= 0) {
+                base->level = 1;
                 break;
             }
             ba.pAtk = -tbl->battleAbility.pAtk;
@@ -2942,20 +2948,9 @@ void ccSetLevelParam(ccSpcParam* p, int lvs)
             atr.thunder = -tbl->attribute.thunder;
             atr.dark = -tbl->attribute.dark;
             ccAddAttribute(&elm->attribute, &atr, 999, 0);
-            elm->tolerance.spirit += (short)-tbl->tolerance.spirit;
-            if (elm->tolerance.spirit > 999) {
-                elm->tolerance.spirit = 999;
-            }
-            else if (elm->tolerance.spirit < 0) {
-                elm->tolerance.spirit = 0;
-            }
-            elm->tolerance.body += (short)-tbl->tolerance.body;
-            if (elm->tolerance.body > 999) {
-                elm->tolerance.body = 999;
-            }
-            else if (elm->tolerance.body < 0) {
-                elm->tolerance.body = 0;
-            }
+            tol.spirit = -tbl->tolerance.spirit;
+            tol.body = -tbl->tolerance.body;
+            ccAddTolerance(&elm->tolerance, &tol, 999, 0);
             p->maxHP -= tbl->maxHP;
             p->maxSP -= tbl->maxSP;
         }
@@ -2972,8 +2967,5 @@ void ccSetLevelParam(ccSpcParam* p, int lvs)
     if (p->maxSP > 999) {
         p->maxSP = 999;
     }
-    p->base.level = lvs;
+    base->level = lvs;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/common", ccSetLevelParam__FP10ccSpcParami);
-#endif
