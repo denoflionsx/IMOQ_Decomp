@@ -50,19 +50,19 @@ void ccCoord::SetMatrix_PosRotXYZScale(float* pos, float* rot, float* scale)
 {
     class S {
     public:
-        sceVu0FMATRIX m;
+        sceVu0FMATRIX m1;
     };
     S* s;
 
     s = (S*)ccSpadAlloc(sizeof(S));
-    sceVu0UnitMatrix(s->m);
-    s->m[0][0] = scale[0];
-    s->m[1][1] = scale[1];
-    s->m[2][2] = scale[2];
-    sceVu0RotMatrixX(s->m, s->m, rot[0]);
-    sceVu0RotMatrixY(s->m, s->m, rot[1]);
-    sceVu0RotMatrixZ(s->m, s->m, rot[2]);
-    sceVu0TransMatrix(matrix, s->m, pos);
+    sceVu0UnitMatrix(s->m1);
+    s->m1[0][0] = scale[0];
+    s->m1[1][1] = scale[1];
+    s->m1[2][2] = scale[2];
+    sceVu0RotMatrixX(s->m1, s->m1, rot[0]);
+    sceVu0RotMatrixY(s->m1, s->m1, rot[1]);
+    sceVu0RotMatrixZ(s->m1, s->m1, rot[2]);
+    sceVu0TransMatrix(matrix, s->m1, pos);
     matCalcSW = 1;
     ccSys->spadAdrs = (unsigned int)s;
 }
@@ -70,17 +70,17 @@ void ccCoord::SetMatrix_PosRotZYXScale(float* pos, float* rot, float* scale)
 {
     class S {
     public:
-        sceVu0FMATRIX m;
+        sceVu0FMATRIX m1;
     };
     S* s;
 
     s = (S*)ccSpadAlloc(sizeof(S));
-    sceVu0UnitMatrix(s->m);
-    s->m[0][0] = scale[0];
-    s->m[1][1] = scale[1];
-    s->m[2][2] = scale[2];
-    sceVu0RotMatrix(s->m, s->m, rot);
-    sceVu0TransMatrix(matrix, s->m, pos);
+    sceVu0UnitMatrix(s->m1);
+    s->m1[0][0] = scale[0];
+    s->m1[1][1] = scale[1];
+    s->m1[2][2] = scale[2];
+    sceVu0RotMatrix(s->m1, s->m1, rot);
+    sceVu0TransMatrix(matrix, s->m1, pos);
     matCalcSW = 1;
     ccSys->spadAdrs = (unsigned int)s;
 }
@@ -88,13 +88,13 @@ void ccCoord::SetMatrix_RotZYX(float* rot)
 {
     class S {
     public:
-        sceVu0FMATRIX m;
+        sceVu0FMATRIX m1;
     };
     S* s;
 
     s = (S*)ccSpadAlloc(sizeof(S));
-    sceVu0UnitMatrix(s->m);
-    sceVu0RotMatrix(matrix, s->m, rot);
+    sceVu0UnitMatrix(s->m1);
+    sceVu0RotMatrix(matrix, s->m1, rot);
     matCalcSW = 1;
     ccSys->spadAdrs = (unsigned int)s;
 }
@@ -102,16 +102,16 @@ void ccCoord::SetMatrix_PosRotXYZ(float* pos, float* rot)
 {
     class S {
     public:
-        sceVu0FMATRIX m;
+        sceVu0FMATRIX m1;
     };
     S* s;
 
     s = (S*)ccSpadAlloc(sizeof(S));
-    sceVu0UnitMatrix(s->m);
-    sceVu0RotMatrixX(s->m, s->m, rot[0]);
-    sceVu0RotMatrixY(s->m, s->m, rot[1]);
-    sceVu0RotMatrixZ(s->m, s->m, rot[2]);
-    sceVu0TransMatrix(matrix, s->m, pos);
+    sceVu0UnitMatrix(s->m1);
+    sceVu0RotMatrixX(s->m1, s->m1, rot[0]);
+    sceVu0RotMatrixY(s->m1, s->m1, rot[1]);
+    sceVu0RotMatrixZ(s->m1, s->m1, rot[2]);
+    sceVu0TransMatrix(matrix, s->m1, pos);
     matCalcSW = 1;
     ccSys->spadAdrs = (unsigned int)s;
 }
@@ -119,19 +119,67 @@ void ccCoord::SetMatrix_PosRotZYX(float* pos, float* rot)
 {
     class S {
     public:
-        sceVu0FMATRIX m;
+        sceVu0FMATRIX m1;
     };
     S* s;
 
     s = (S*)ccSpadAlloc(sizeof(S));
-    sceVu0UnitMatrix(s->m);
-    sceVu0RotMatrix(s->m, s->m, rot);
-    sceVu0TransMatrix(matrix, s->m, pos);
+    sceVu0UnitMatrix(s->m1);
+    sceVu0RotMatrix(s->m1, s->m1, rot);
+    sceVu0TransMatrix(matrix, s->m1, pos);
     matCalcSW = 1;
     ccSys->spadAdrs = (unsigned int)s;
 }
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", _SetLWMatrix__7ccCoordFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", _GetTransparency__7ccCoordFv);
+// Resolves a frame's world transparency through its parent chain, refreshing stale links.
+float ccCoord::_GetTransparency()
+{
+    class S {
+    public:
+        ccCoord* cdTbl[64];
+        sceVu0FMATRIX m0;
+    };
+    S* s;
+    ccCoord* cp;
+    ccCoord** cpp;
+    ccCoord** cpp2;
+    int flag;
+    float tp;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    cpp = s->cdTbl;
+    cpp2 = s->cdTbl;
+    cp = this;
+    do {
+        if (cp->flag & 4) {
+            cpp2 = cpp;
+        }
+        *cpp++ = cp;
+        if (!(cp->flag & 1)) {
+            break;
+        }
+        cp = cp->parent;
+    } while (cp);
+    *cpp = 0;
+    cp = cpp2[0];
+    flag = cp->flag;
+    if (cpp2[1] && (flag & 1)) {
+        cp->worldtp = tp = cp->localtp * cpp2[1]->worldtp;
+    }
+    else {
+        tp = cp->worldtp;
+    }
+    cp->flag = flag & ~4;
+    for (cpp2--; cpp2 >= s->cdTbl; cpp2--) {
+        cp = *cpp2;
+        flag = cp->flag;
+        tp *= cp->localtp;
+        cp->worldtp = tp;
+        cp->flag = flag & ~4;
+    }
+    ccSys->spadAdrs = (unsigned int)s;
+    return tp;
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Init__5ccCamFP10ccCamChunk);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetMatrix_PosRotXYZDebug__5ccCamFPfPfPA4_f);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetMatrix_PosRotXYZ__5ccCamFPfPf);
