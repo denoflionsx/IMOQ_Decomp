@@ -124,6 +124,38 @@ public:
     /* 0x8431 */ char cameraMode;
     /* 0x8432 */ char reserved[250];
 
+#ifdef SDMNG_IMPL
+    void SetDefaultWord();
+    void InitTradeItem();
+    int GetEquipmentNum(int id, int type);
+    void ChangeEquipment(int id, int type, int e);
+    void AddSkill(int pid, int n);
+    void AddItem(int pid, int ca, int iid, int n);
+    int GetItemSlot(int pid);
+    int GetPlItemSlot();
+    void DelItem(int pid, int ca, int iid, int n);
+    void AddPlItem(int ca, int iid, int n);
+    void DelPlItem(int ca, int iid, int n);
+    int GetPlItemNum(int ca, int iid);
+    void AddFriendship(int sid, int num);
+    void DelSpcTradeList(int pid, int n);
+    void DelNpcTradeList(int pid, int n);
+    int CheckEventEntry(int num);
+    void ClearEventEntry(int num);
+    void SetGateList(int t, int n);
+    void SetGateRecord(int t, int n);
+    int CheckFountain(int w);
+    int CheckAreaBan(int field, int dungeon, int floor, int block);
+    void SetAreaBan(int field, int dungeon, int floor, int block);
+    void ClearAreaBan(int field, int dungeon, int floor, int block);
+    int CheckTradeCount(int charType, int id);
+    void AddTradeCount(int charType, int id);
+    void AddLvErosion(int n, float f);
+    void SetTimeIdolRank(int r, char* n, char* t);
+    int CheckTimeIdolRankIn(int t);
+    void NewMail(int num);
+    void ReadNewMail(int num);
+#endif
     ccSaveData();
     ~ccSaveData();
     void Init(int f);

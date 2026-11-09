@@ -2783,3 +2783,36 @@ uses categories 10 through 15 from the high halfword. m2c loses the item-table
 assignments when the switch's uninitialized default reaches its join, so those
 assignments are restored from the native branches. The AI remote-command call
 retains its native member symbol pending a shared AI interface declaration.
+
+### Saved games, inventory, and town trades
+
+`source/sdmng.cpp` reconstructs all 78 native bodies. Its partial integration
+links 64 functions and retains 14 typed drafts. Of the linked functions, 53
+compare exactly in the compiler-only object; the other 11 differ only in symbol
+names for relocated bindings. The linked ELF establishes each named table and
+callee at the address represented by the reference object's numeric alias.
+The memory-card manager and save-menu callers agree on the slot information,
+request states, and save-data layouts.
+
+The object owns its rodata, including 53 message-string fallbacks. The request
+thread name and reconstructed switches retain their native ordering. Message
+pointers, message-table initialization, inventory-category tables, local-array
+initializers, and name-buffer BSS remain assembly-owned. `AddFriendship` has an
+exact draft but stays guarded until its local initializer's data ownership moves.
+
+`MainProccess` copies loaded data through typed `ccSaveData` assignments; their
+field and array expansion accounts for most of its native instruction count.
+Checksums sum unsigned bytes into an unsigned short. The current-volume and
+previous-volume paths retain separate slot information and error handling.
+
+Inventory additions copy and clear the existing list, merge the requested item,
+then restore items by category and increasing ID. `ccAddSkill` reuses its `n` and
+`ix` locals while sorting rather than introducing separate minimum temporaries.
+Equipment changes retain skills supplied by another equipped item and update
+full-set bonuses. Town replenishment sells eligible low-price items before
+restoring the default consumables.
+
+Two retail behaviors are retained in the drafts and initialization code:
+`InitTradeItem` checks the first trade-list entry for all three switches, and
+`Init` clears 32 entries through the five-entry `protectArea` declaration,
+overwriting the start of the adjacent fountain records.
