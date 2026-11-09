@@ -1,3 +1,5 @@
+#define CCCOORD_ROT_XYZ
+
 #include "include_asm.h"
 #include "libvu0.h"
 #include "stdlib.h"
@@ -754,8 +756,47 @@ void ccBoss08Eye::Main()
     targetChar = master->targetChar;
     ccBoss::Main();
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", Move__11ccBoss08EyeFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", PreDrawAnm__11ccBoss08EyeFv);
+void ccBoss08Eye::Move()
+{
+    float spd;
+
+    if (!CheckActNum()) {
+        CalcMasterCoord();
+    }
+    ccTransPosW2P(posP, pos);
+    spd = moveSpd;
+    if (spd != 0.0f) {
+        posP[0] += spd * sinf(moveDirc);
+        posP[1] -= spd * cosf(moveDirc);
+    }
+    sceVu0AddVector(posP, posP, moveVector);
+    ccTransPosP2W(pos, posP);
+    bodyHit.SetHitSW(bodyHitSW);
+    if (bodyHitSW) {
+        sceVu0CopyVector(bodyHit.pos, pos);
+        if (bodyHit.CollisionDetection()) {
+            sceVu0AddVector(pos, pos, bodyHit.offset);
+            sceVu0AddVector(posP, posP, bodyHit.offset);
+            sceVu0CopyVector(bodyHit.pos, pos);
+        }
+    }
+}
+void ccBoss08Eye::PreDrawAnm()
+{
+    if (m_colorBlend) {
+        ccDrawEnv::active->SetFogBlend(m_colorBlend, 0xFFFFFF);
+        anmStatus = anm->AnimateForward();
+        anm->SetMatrix_PosRotXYZ(pos, dirc);
+        m_colorBlend -= 3.3333333f;
+        if (m_colorBlend < 0.0f) {
+            m_colorBlend = 0.0f;
+        }
+    }
+    else {
+        anmStatus = anm->AnimateForward();
+        anm->SetMatrix_PosRotXYZ(pos, dirc);
+    }
+}
 void ccBoss08Eye::Think()
 {
     switch (actNum) {
@@ -773,7 +814,25 @@ void ccBoss08Eye::Think()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkNeutral__11ccBoss08EyeFv);
+void ccBoss08Eye::OnThinkNeutral()
+{
+    sceVu0FVECTOR tposP;
+    sceVu0FMATRIX mat;
+    sceVu0FVECTOR offset;
+
+    sceVu0CopyVector(tposP, master->posP);
+    ZERO_VECTOR(dirc);
+    dirc[0] = atan2f(posP[2] - tposP[2], ccGetDist(posP, tposP));
+    dirc[2] = ccGetDirc(posP, tposP);
+    sceVu0CopyVector(offset, m_posB);
+    sceVu0UnitMatrix(mat);
+    sceVu0TransMatrix(mat, mat, offset);
+    sceVu0RotMatrixX(mat, mat, m_rotDirc[0]);
+    sceVu0RotMatrixY(mat, mat, m_rotDirc[1]);
+    sceVu0RotMatrixZ(mat, mat, m_rotDirc[2]);
+    ZERO_VECTOR(offset);
+    sceVu0ApplyMatrix(m_posB, mat, offset);
+}
 void ccBoss08Eye::OnThinkTeraLaser()
 {
     sceVu0FVECTOR tposP;
@@ -805,7 +864,25 @@ void ccBoss08Eye::Order(int cmd)
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", CalcMasterCoord__11ccBoss08EyeFv);
+// Follows the boss's eye dummy point, offset by this eye's own drift.
+void ccBoss08Eye::CalcMasterCoord()
+{
+    sceVu0FVECTOR mposP;
+    ccBoss08_c* parent;
+    float spd;
+
+    parent = (ccBoss08_c*)master;
+    spd = m_moveSpdB;
+    if (spd != 0.0f) {
+        m_posB[0] += spd * sinf(m_moveDircB);
+        m_posB[1] -= spd * cosf(m_moveDircB);
+    }
+    sceVu0AddVector(m_posB, m_posB, m_moveVectorB);
+    sceVu0ApplyMatrix(mposP, parent->anm->lwMatrix, parent->dmyEye->pos);
+    ccTransPosW2P(mposP, mposP);
+    sceVu0AddVector(posP, mposP, m_posB);
+    ccTransPosP2W(pos, posP);
+}
 static int boss08KillerEyeActTbl[4] = { 2, 240, 17, -1 };
 static int boss08DownnerEyeActTbl[4] = { 2, 480, 17, -1 };
 static int boss08RipsEyeActTbl[4] = { 2, 960, 17, -1 };
