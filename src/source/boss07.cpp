@@ -1330,8 +1330,6 @@ void ccBoss07::OnThinkEpitaph()
         ChangeNextPattern();
     }
 }
-#ifdef NON_MATCHING
-// Flash argument ordering remains unresolved after the other handlers are reconstructed.
 void ccBoss07::OnThinkEpitaphWave()
 {
     int aws;
@@ -1347,6 +1345,8 @@ void ccBoss07::OnThinkEpitaphWave()
         if (actCount++ >= 29) {
             if (actCount == 30) {
                 ccBossEffWaveShockCreate(pos, dirc, 1.0f);
+                // FAKEMATCH: the dead statement shifts float-node arena garbage for EntryFlash's argument order.
+                (void)0;
                 scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
             }
             else if (actCount == 45) {
@@ -1369,10 +1369,6 @@ void ccBoss07::OnThinkEpitaphWave()
         break;
     }
 }
-
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss07", OnThinkEpitaphWave__8ccBoss07Fv);
-#endif
 
 void ccBoss07::OnThinkPoison()
 {

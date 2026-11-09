@@ -124,6 +124,10 @@ public:
     void OnThinkWave();
     void OnThinkTeraLaser();
     void OnThinkSlaveAttack();
+    int GetSlvAtkMode()
+    {
+        return m_slvAtkMode;
+    }
     void OnThinkWander();
     void OnThinkLaser();
     void SetupSlave();
@@ -1214,8 +1218,6 @@ void ccBoss08_c::OnThinkTeraLaser()
     }
 }
 
-#ifdef NON_MATCHING
-// The shared constant 1 and the m_slvAtkMode load swap v1 and a0.
 // Asks a living killer eye of the chosen type to attack, then waits for it.
 void ccBoss08_c::OnThinkSlaveAttack()
 {
@@ -1230,7 +1232,7 @@ void ccBoss08_c::OnThinkSlaveAttack()
     switch (actProccess) {
     case 0:
         OnPauseSlave();
-        if (m_slvAtkMode == 1) {
+        if (GetSlvAtkMode() == 1) {
             if (checkPartyAnnihilation() || compulsionGameOver) {
                 ExecPattern(2, -1, 0, 0);
             }
@@ -1264,17 +1266,13 @@ void ccBoss08_c::OnThinkSlaveAttack()
         }
         break;
     case 2:
-        if (m_slvAtkMode == 1) {
+        if (GetSlvAtkMode() == 1) {
             OffPauseSlave();
             ChangeNextPattern();
         }
         break;
     }
 }
-#else
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss08_c", lit1714_5ECA50);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkSlaveAttack__10ccBoss08_cFv);
-#endif
 
 void ccBoss08_c::OnThinkWander()
 {

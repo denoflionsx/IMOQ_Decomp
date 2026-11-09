@@ -1112,8 +1112,6 @@ void ccEnemyL::animTexture()
         break;
     }
 }
-#ifdef NON_MATCHING
-// The first flicker call still evaluates its arguments in a different order.
 // Inferred light-position and range APIs; the names are ours.
 inline void SetLightPosition(ccOmniLight* light, float* pos)
 {
@@ -1162,6 +1160,9 @@ void ccEnemyL::setLight()
             break;
         }
         sceVu0ApplyMatrix(lvec, lmat, lvec);
+        // FAKEMATCH: dead statements shift float-node arena garbage for the ccRandF argument order.
+        (void)0;
+        (void)0;
         sceVu0CopyVector(lpos, bobj0->lwMatrix[3]);
         lpos[0] += RandomLightOffset(10.0f);
         lpos[1] += RandomLightOffset(10.0f);
@@ -1176,10 +1177,6 @@ void ccEnemyL::setLight()
     }
     lgtFlag = 1;
 }
-
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyL", setLight__8ccEnemyLFv);
-#endif
 
 void ccEnemyL::delLight()
 {
