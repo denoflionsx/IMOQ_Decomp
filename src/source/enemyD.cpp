@@ -329,18 +329,11 @@ void ccEnemyD::action()
 }
 
 #ifdef NON_MATCHING
-// FAKEMATCH: provisional declarations alter MWCC literal ordering.
 void ccEnemyD::moveED()
 {
     switch (actNum) {
     case 0:
         if (targetFlag) {
-            struct zzS6_0 {
-                int a;
-            };
-            struct zzS6_1 {
-                int a;
-            };
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
         else {
@@ -351,15 +344,10 @@ void ccEnemyD::moveED()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
-        struct zzS5_0 {
-            int a;
-        };
         actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
         if (targetFlag) {
-            typedef int zzT4_0;
-            typedef int zzT4_1;
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.0f);
         }
         break;
@@ -367,36 +355,10 @@ void ccEnemyD::moveED()
         actEscape();
         break;
     case 4:
-        enum {
-            zzE3_0 = 1
-        };
-        enum {
-            zzE3_1 = 1
-        };
-        enum {
-            zzE3_2 = 1
-        };
-        struct zzS3_3 {
-            int a;
-        };
-        struct zzS3_4 {
-            int a;
-        };
-        struct zzS3_5 {
-            int a;
-        };
-        struct zzS3_6 {
-            int a;
-        };
         actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
         if (targetFlag) {
-            struct zzS2_0 {
-                int a;
-            };
-            typedef int zzT2_1;
-            typedef int zzT2_2;
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
         }
         else {
@@ -408,26 +370,9 @@ void ccEnemyD::moveED()
             switch (eneId) {
             case 89:
                 if (atkCnt < 48 && targetDist > 200.0f) {
-                    enum {
-                        zzE1_0 = 1
-                    };
-                    struct zzS1_1 {
-                        int a;
-                    };
-                    struct zzS1_2 {
-                        int a;
-                    };
-                    struct zzS1_3 {
-                        int a;
-                    };
-                    struct zzS1_4 {
-                        int a;
-                    };
                     actFollow(targetDirc, 0.08f, 30.0f, 0.3f, 0.0f);
                 }
                 else {
-                    {
-                    }
                     actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
                 }
                 break;
@@ -453,7 +398,6 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyD", moveED__8ccEnemyDFv);
 #endif
 
 #ifdef NON_MATCHING
-// FAKEMATCH: provisional declarations alter MWCC literal ordering.
 void ccEnemyD::moveEDD()
 {
     float ls;
@@ -471,30 +415,10 @@ void ccEnemyD::moveEDD()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
-        enum {
-            zzE5_0 = 1
-        };
-        enum {
-            zzE5_1 = 1
-        };
-        struct zzS5_2 {
-            int a;
-        };
-        struct zzS5_3 {
-            int a;
-        };
-        struct zzS5_4 {
-            int a;
-        };
-        struct zzS5_5 {
-            int a;
-        };
         actFollow(targetDirc, 0.004f, 0.6f * maxSpd, 0.2f, 1.0f);
         break;
     case 3:
         if (targetFlag) {
-            typedef int zzT4_0;
-            typedef int zzT4_1;
             actFollow(targetDirc, 0.0625f, maxSpd, 0.3f, 1.0f);
         }
         break;
@@ -514,30 +438,18 @@ void ccEnemyD::moveEDD()
         }
         break;
     case 4:
-        typedef int zzT3_0;
         actFollow(baseDirc, 0.04f, 0.6f * maxSpd, 0.3f, 1.0f);
         break;
     case 5:
         if (targetFlag) {
-            struct zzS2_0 {
-                int a;
-            };
-            struct zzS2_1 {
-                int a;
-            };
-            typedef int zzT2_2;
             actFollow(targetDirc, 0.125f, 0.0f, 0.3f, 0.0f);
         }
         else {
-            typedef int zzT1_0;
             ccSetDist(&speed, 0.0f, 0.3f);
         }
         break;
     case 6:
         if (targetFlag) {
-            struct zzS0_0 {
-                int a;
-            };
             actFollow(targetDirc, 0.125f, 0.0f, 0.3f, 0.0f);
         }
         break;
@@ -557,7 +469,6 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyD", moveEDD__8ccEnemyDFv);
 #endif
 
 #ifdef NON_MATCHING
-// FAKEMATCH: provisional declarations alter MWCC literal ordering.
 void ccEnemyD::exclusive()
 {
     if (wc) {
@@ -571,10 +482,6 @@ void ccEnemyD::exclusive()
         switch (actNum) {
         case 8:
         case 9:
-            struct zzSx0_0 {
-                int a;
-            };
-            typedef int zzTx0_1;
             ccSetDist(&zoffs, -50.0f, 0.08f);
             break;
         default:
@@ -584,7 +491,6 @@ void ccEnemyD::exclusive()
         break;
     }
 }
-
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyD", exclusive__8ccEnemyDFv);
 #endif
