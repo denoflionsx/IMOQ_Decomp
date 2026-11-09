@@ -989,6 +989,10 @@ Its result binding preserves the invariant setup and the retail field types.
 Optimized debug locations still differ for the fog-depth locals and the material's
 texture pointer; their code matches.
 
+`ccAnm::SetFogSw` uses an inferred `SetEffectFog` inline and unsigned 64-bit
+operands in `FogPrim`. These retain the unsigned primitive load while preserving
+the caller's `int` flag and the stored `unsigned short` primitive.
+
 `objdump -d` prints runs of zero words as `...`; use `-dz` when comparing
 NOP-heavy functions.
 
@@ -2751,7 +2755,7 @@ resolves the model's encoded material and bone index words into pointers.
 and the decoder TU's layout.
 
 `system/libccs2.cpp` reconstructs all 77 native bodies. The partial unit links
-63 compiler-exact functions; 14 retain typed drafts under `NON_MATCHING`.
+64 compiler-exact functions; 13 retain typed drafts under `NON_MATCHING`.
 Its profile is `-O4,p -inline auto`, as in the matched `libccs` and `libcc3d`
 siblings. Their chunk layouts, `ccCoord::SetTransparency`, model hit helpers,
 and animation-controller interfaces restore the shared structure. Stream data,

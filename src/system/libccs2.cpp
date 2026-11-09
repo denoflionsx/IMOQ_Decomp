@@ -687,7 +687,7 @@ inline void ccModel::HitEnable(int type)
     }
 }
 
-inline int FogPrim(int prim, int sw)
+inline unsigned long FogPrim(unsigned long prim, unsigned long sw)
 {
     return (prim & ~0x20) | ((sw & 0xFFFF) << 5);
 }
@@ -2760,24 +2760,24 @@ void ccStream::DecodeF_Material()
 #ifdef NON_MATCHING
 void ccStream::DecodeF_Morpher()
 {
-    ccModel* targetModel;
-    int num;
-    ccMorpher* morpher;
-    int tnum;
-    int i;
     class S {
     public:
         CCSTRM_FSET_MORPHER f;
         CCSTRM_FSET_MORPHER_TBL t;
     } s[1];
+    int i;
+    int tnum;
+    ccMorpher* morpher;
+    int num;
+    ccModel* targetModel;
     readBuff->ReadStruct(&s->f, sizeof(s->f));
     tnum = s->f.targetNum;
-    morpher = anmIndex ? (ccMorpher*)anmIndex[s->f.myID].subst : 0;
+    morpher = static_cast<ccMorpher*>(SubstOf(this, s->f.myID));
     if (morpher) {
         num = 0;
         for (i = 0; i < tnum; i++) {
             readBuff->ReadStruct(&s->t, sizeof(s->t));
-            targetModel = anmIndex ? (ccModel*)anmIndex[s->t.targetID].subst : 0;
+            targetModel = static_cast<ccModel*>(SubstOf(this, s->t.targetID));
             if (targetModel) {
                 morpher->SetTarget(targetModel, s->t.blendRate, num++);
             }
@@ -4245,7 +4245,11 @@ void ccAnm::SetShadowSw(int sw)
     }
 }
 
-#ifdef NON_MATCHING
+static inline void SetEffectFog(ccEffObj* object, int sw)
+{
+    object->eff.SetPrim(FogPrim(object->eff.GetPrim(), sw));
+}
+
 void ccAnm::SetFogSw(int sw)
 {
     int i;
@@ -4255,14 +4259,11 @@ void ccAnm::SetFogSw(int sw)
             ((ccObj*)anmIndex[i].subst)->fogSW = sw;
             break;
         case 0xE00:
-            ((ccEffObj*)anmIndex[i].subst)->eff.SetPrim(FogPrim(((ccEffObj*)anmIndex[i].subst)->eff.GetPrim(), sw));
+            SetEffectFog(static_cast<ccEffObj*>(anmIndex[i].subst), sw);
             break;
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", SetFogSw__5ccAnmFi);
-#endif
 
 void ccAnm::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
 {
