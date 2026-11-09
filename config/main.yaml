@@ -253,7 +253,7 @@ segments:
   - {start: auto, type: o, name: src/system/libcc3d.cpp, section: .text.AddBltGrp__10ccTexChunkFP12ccChunkIndex, linker_section_order: .text}
   - [0x400e0, cpp, system/shadow]
   - [0x437e0, cpp, system/libccs]
-  - [0x49990, asm, system/libccs2]
+  - [0x49990, cpp, system/libccs2]
   - [0x52ec0, cpp, system/libhit]
   - [0x55c60, cpp, system/ringbuff]
   - [0x56ac8, pad, pad_56AC8]

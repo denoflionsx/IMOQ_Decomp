@@ -2698,3 +2698,30 @@ The impact effects use the full retail `ccEffect` layout, including its bitfield
 and `FreeTemp` union. Vector clearing uses `sq $zero`; an ordinary 128-bit C++
 store causes MWCC to retain extra addresses across calls. The inferred `PosOf`
 accessor preserves argument evaluation before the synchronization setter.
+
+### CCS chunk and animation decoding
+
+`system/libccs2.cpp` reconstructs all 77 native bodies. The partial unit links
+31 compiler-exact functions; 46 retain typed drafts under `NON_MATCHING`.
+Its profile is `-O4,p -inline auto`, as in the matched `libccs` and `libcc3d`
+siblings. Their chunk layouts, `ccCoord::SetTransparency`, model hit helpers,
+and animation-controller interfaces restore the shared structure. Stream data,
+small BSS, local animation model storage, and fallback rodata remain assembly-owned.
+
+`ccAnmOption` has the native local/global values and byte-sized enum ABI.
+Controller reset/evaluation retain the member receiver even though their DWARF
+function records omit it. DWARF also omits unused parameters in `ccSetHitData`,
+the material-mesh decoders, and animation binding; the mangled signatures and
+argument registers establish those parameters. Decode tail calls need their
+delay-slot receiver loads restored before interpreting m2c output.
+
+The drafts cover versioned chunks, forward/reverse frame scanning, sparse seeks,
+PCM uploads, collision polygons, shared materials, and bone/parent binding.
+The skinned-model decoder constructs VIF/GIF packets in batches constrained by
+VU memory. Its `mc03b`/`mc03m` entry references still need a mapping to the VU
+program exports before that draft can link; they are not main-memory pointers.
+
+The shared declaration changes also expose the old literal-order dependencies in
+EnemyD's `moveED`, `moveEDD`, and `exclusive`. Their existing provisional bodies
+remain labeled `FAKEMATCH` and guarded, with retail fallbacks linked. No new
+compiler-arena adjustments were added to preserve those matches.

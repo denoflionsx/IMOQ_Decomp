@@ -77,6 +77,12 @@ public:
     /* 0x26 bit 1 */ unsigned char dupGrpChunk : 1;
 
     void Init(ccChunkIndex* index, ccClutChunkDesc* desc);
+#ifdef LIBCCS2_IMPL
+    ccClutChunk(ccChunkIndex* index, ccClutChunkDesc* desc)
+    {
+        Init(index, desc);
+    }
+#endif
     ~ccClutChunk();
     void AddBltGrp(ccChunkIndex* index);
     void SetBltData(ccClutChunkDesc* desc);
@@ -120,6 +126,12 @@ public:
     /* 0x45 bit 1 */ unsigned char dupGrpChunk : 1;
 
     void Init(ccChunkIndex* index, ccChunkIndex* clutIndex, ccTexChunkDesc* desc);
+#ifdef LIBCCS2_IMPL
+    ccTexChunk(ccChunkIndex* index, ccChunkIndex* clutIndex, ccTexChunkDesc* desc)
+    {
+        Init(index, clutIndex, desc);
+    }
+#endif
     ~ccTexChunk();
     void AddBltGrp(ccChunkIndex* index);
     void SetBltData(ccTexChunkDesc* desc);

@@ -485,6 +485,16 @@ public:
     /* 0x38 */ ccMaterial** useMatTbl;
     /* 0x3C */ ccModelHit* hit;
 
+#if defined(LIBCCS2_IMPL) && !defined(LIBCC3D_IMPL)
+    void SetHitMatrix(ccCoord* coord);
+    ccModel(ccModelChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum)
+    {
+        Init(chunk, boneObjTbl, boneObjNum);
+    }
+    void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
+    void SetUV(int u, int v, ccMaterialChunk* check, int mask);
+    void HitEnable(int type);
+#endif
     ccModel(ccModelChunk* chunk);
     ~ccModel();
     void SetHitMatrix(float m[4][4]);
@@ -536,6 +546,9 @@ public:
     /* 0xA1 */ unsigned char partFlag;
     /* 0xA2 */ unsigned char dispSW;
 
+#if defined(LIBCCS2_IMPL) && !defined(LIBCC3D_IMPL)
+    void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
+#endif
     int CheckBoundingBox();
 #if defined(CCOBJ_DRAW) || defined(LIBCC3D_IMPL)
     // Provisional header boundary: extra declarations change MWCC literal ordering.
