@@ -69,6 +69,16 @@ void ccSeOffLoop(int code, int id);
 extern ccParticleForceFieldParam g_leafMarkerFF[];
 
 // Inferred inline API; the name is ours.
+inline void OpenBossMenu(ccMenuCtrl* menu, int stream, int member)
+{
+    menu->streamNum = stream;
+    menu->streamFlag = 1 << member;
+    menu->openReqNum = 0x104A;
+    menu->mode = 0;
+    menu->firstTime = 1;
+}
+
+// Inferred inline API; the name is ours.
 inline void SetSyncPos(ccParticleGenerator* gp, float* p)
 {
     gp->syncPosType = 0;
@@ -695,7 +705,34 @@ void ccBoss03::OnThinkDataDrain()
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkChase__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkEpitaphWave__8ccBoss03Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkDataDrainAtk__8ccBoss03Fv);
+void ccBoss03::OnThinkDataDrainAtk()
+{
+    int pn;
+
+    switch (actProccess) {
+    case 0:
+        targetChar = SelectTarget(0, 999999.0f);
+        if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+            ChangeAction(0, 3, 4);
+            break;
+        }
+        CalcTargetInfo();
+        LockPlayer(0);
+        pn = ccPartyManager.CheckMemberID(targetChar->base->id);
+        OpenBossMenu(ccMenu, 46, pn);
+        actProccess++;
+        break;
+    case 1:
+        if (ccMenu->CheckMenuType() == -1) {
+            if (ccCheckTarget(targetChar)) {
+                targetChar->EntryAffect(this, 13, 0, 0, 0);
+            }
+            UnlockPlayer();
+            ChangeAction(0, 3, 4);
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkNeedle__8ccBoss03Fv);
 void ccBoss03::OnThinkDie()
 {
@@ -762,7 +799,43 @@ void ccBoss03::OnThinkStop()
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkWander__8ccBoss03Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkDash__8ccBoss03Fv);
+void ccBoss03::OnThinkDash()
+{
+    sceVu0FVECTOR v;
+
+    SpdUp(50.0f, 50.0f);
+    switch (actProccess) {
+    case 0:
+        EraseCmndTarget();
+        actProccess++;
+        ccSeOn3D(0xE5, pos);
+    case 1:
+        if ((actCount & 3) == 3) {
+            EntryAfterImage(&m_eai);
+            if (actCount == 6) {
+                ccSeOn3D(0x39, pos);
+            }
+        }
+        if (actCount > 120) {
+            actProccess++;
+            break;
+        }
+        sceVu0CopyVector(v, dashPos);
+        ccTransPosW2P(v, v);
+        moveDirc = ccGetDirc(posP, v);
+        if (ccGetDist(posP, v) < 100.0f) {
+            actProccess++;
+        }
+        dirc[2] = moveDirc;
+        actCount++;
+        break;
+    case 2:
+        EntryCmndTarget();
+        ChangeNextPattern();
+        setTransparency = 1.0f;
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkEscape__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkWave__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkLeafDrop__8ccBoss03Fv);
