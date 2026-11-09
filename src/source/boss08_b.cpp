@@ -1523,7 +1523,23 @@ int ccBoss08_b::EntryRoot()
     return n;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_b", __ct__12ccBoss08RootFv);
+ccBoss08Root::ccBoss08Root()
+{
+    SetBaseParam(ccGetBossParam(8), &param);
+    if (ccRand() & 1) {
+        actAnmTbl = boss08RootAnmTblA;
+    }
+    else {
+        actAnmTbl = boss08RootAnmTblB;
+    }
+    ccsc = ccStream::GetCCSAdrs("x81");
+    anm = new ccAnm;
+    anm->frameSpd = 0x200;
+    OffBodyHit();
+    OnDraw();
+    OnExit();
+    m_quakeTime = 0;
+}
 
 ccBoss08Root::~ccBoss08Root()
 {
