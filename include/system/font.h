@@ -48,6 +48,10 @@ public:
     void Init(int l, int m);
     void Disp(char* str, int c = -1, float sx = 1.0f, float sy = 1.0f);
     void SetClm(int c, int u, int v, int wi);
+#ifdef CCKANJI_EXTRACT
+    // Provisional header boundary: extra declarations change MWCC literal ordering.
+    void Extract(char* str);
+#endif
 }; /* size 0xe8 */
 typedef char check_size_ccKanji[sizeof(ccKanji) == 0xe8 ? 1 : -1];
 
