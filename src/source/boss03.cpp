@@ -482,6 +482,12 @@ static inline void SetFrameTransparency(ccCoord* c, float t)
     }
 }
 
+// Inferred inline API; the name is ours.
+static inline void DropSpdUp(ccBoss03* b)
+{
+    b->SpdUp(10.0f, 10.0f);
+}
+
 // Outside the epitaph, the boss reacts to each leaf it loses.
 static inline void NotifyLeafExit(ccBoss03* m)
 {
@@ -499,7 +505,6 @@ static char* Boss03AnmTbl[32] = {
 };
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit1538_5EBBA0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit2301_5EBBB0);
 static void ccThBoss03Delete(void* bs)
 {
     delete (ccBoss03*)bs;
@@ -1870,10 +1875,9 @@ void ccBoss03::OnThinkWave()
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkWave__8ccBoss03Fv);
 #endif
-#ifdef NON_MATCHING
 void ccBoss03::OnThinkLeafDrop()
 {
-    SpdUp(10.0f, 10.0f);
+    DropSpdUp(this);
     m_bDropping = 1;
     ccSetDirc(&dirc[2], moveDirc, 0x100);
     if (stop || condition.hold) {
@@ -1896,10 +1900,10 @@ void ccBoss03::OnThinkLeafDrop()
         moveDirc = 1.5707964f + centerDirc;
     }
     if (m_actCnt++ >= 60) {
-        int id;
+        int num;
 
         m_actCnt = 0;
-        if ((id = EntryLeaf(24)) == -1) {
+        if ((num = EntryLeaf(24)) == -1) {
             m_actCnt = 0;
             m_bNoLeaf = 1;
             if (GetPP() > GetMaxPP() >> 2) {
@@ -1911,24 +1915,21 @@ void ccBoss03::OnThinkLeafDrop()
             ChangeAction(0, 3, 4);
             return;
         }
-        if (abs(id % 6) == 0) {
+        if (abs(num % 6) == 0) {
             ChangeAction(4, 3, 4);
             return;
         }
-        if (id == 5) {
-            int s[3] = { 0x9D, 0x9E, 0xA0 };
+        if (num == 5) {
+            int skillID[3] = { 0x9D, 0x9E, 0xA0 };
 
             targetChar = SelectTarget(3, 999999.0f);
             if (ccCheckTarget(targetChar) && !targetChar->condition.dead) {
-                ccItemSkillCompel(this, targetChar, s[abs(ccRand() % 3)], 0);
+                ccItemSkillCompel(this, targetChar, skillID[abs(ccRand() % 3)], 0);
             }
             ChangeAction(22, 3, 4);
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkLeafDrop__8ccBoss03Fv);
-#endif
 void ccBoss03::OnThinkLeafCountDown()
 {
     if (m_actCnt++ >= 0) {
