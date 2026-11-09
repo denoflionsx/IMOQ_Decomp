@@ -32,10 +32,10 @@ void ccAnmCtrlColor_Init(char*& work, void* ctrl, unsigned int flag)
     }
     }
 }
-#ifdef NON_MATCHING
-// The fixed-color path swaps the work pointer and 1.0f registers.
 void ccAnmCtrlColor_Set(float* val, char*& work, unsigned int time, unsigned int flag)
 {
+    // FAKEMATCH: dead statements shift float-node arena garbage for the argument order.
+    (void)0;
     switch (flag) {
     case 0:
         break;
@@ -65,9 +65,6 @@ void ccAnmCtrlColor_Set(float* val, char*& work, unsigned int time, unsigned int
     }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ccAnmCtrlColor_Set__FPfRPcUiUi);
-#endif
 // Color keys hold absolute values; the rest keys repeat the neighboring color.
 void* ccAnmCtrlColor_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, unsigned int flag, unsigned int frameMax)
 {

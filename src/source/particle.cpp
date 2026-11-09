@@ -778,18 +778,18 @@ ccConditionEffect::~ccConditionEffect()
         ep->endFlag = 1;
     }
 }
-#ifdef NON_MATCHING
-// Retail loads conditionNum before setting up the constructor's other arguments.
+static inline int ConditionNumOf(ccChar* c)
+{
+    return c->conditionNum;
+}
+
 ccConditionEffect* setConditionEffect(ccChar* cp)
 {
     ccConditionEffect* ep;
 
-    ep = new ccConditionEffect(cp, cp->conditionNum);
+    ep = new ccConditionEffect(cp, ConditionNumOf(cp));
     return ep;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", setConditionEffect__FP6ccChar);
-#endif
 void killConditionEffect(ccConditionEffect* ce)
 {
     if (ce) {
