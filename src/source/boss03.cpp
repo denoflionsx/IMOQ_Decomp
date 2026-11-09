@@ -160,6 +160,18 @@ public:
 
     ccLeafMark();
     ~ccLeafMark();
+    void SetForbid(int sw)
+    {
+        if (m_bInitAtOnce) {
+            ccParticleGenerator* gp;
+
+            m_forbid = sw;
+            gp = m_gpSmoke;
+            gp->pauseFlag = sw;
+            gp = m_gpSmoke2;
+            gp->pauseFlag = sw;
+        }
+    }
     void Draw();
     void InitAtOnce();
 }; /* size 0x140 */
@@ -649,7 +661,30 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkLeafGrow__8ccBoss03Fv)
 void ccBoss03::OnThinkDmg0()
 {
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkDestroyLeaf__8ccBoss03Fv);
+void ccBoss03::OnThinkDestroyLeaf()
+{
+    int i;
+
+    moveSpd = 0.0f;
+    ZERO_VECTOR(moveVector);
+    if (!anm->frameNow && actCount++ == 0) {
+        for (i = 0; i < 12; i++) {
+            ccBoss03Leaf* leaf = (ccBoss03Leaf*)slaveCtrl[0];
+            int j;
+
+            for (j = 0; j < slaveNum[0]; j++) {
+                if (!leaf->m_bDrop) {
+                    leaf->m_actCnt = 0;
+                    leaf->OffExit();
+                    leaf->Order(28);
+                    leaf->CheckSlaveID();
+                    break;
+                }
+                leaf++;
+            }
+        }
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkLaser__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkRise__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkFall__8ccBoss03Fv);
@@ -707,7 +742,29 @@ ccBoss03Leaf::~ccBoss03Leaf()
     delete m_cmpShock;
     delete clump;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Move__12ccBoss03LeafFv);
+void ccBoss03Leaf::Move()
+{
+    float spd;
+
+    ccTransPosW2P(posP, pos);
+    spd = moveSpd;
+    if (spd != 0.0f) {
+        posP[0] += spd * sinf(moveDirc);
+        posP[1] -= spd * cosf(moveDirc);
+    }
+    sceVu0AddVector(posP, posP, moveVector);
+    ccTransPosP2W(pos, posP);
+    bodyHit.SetHitSW(bodyHitSW);
+    if (bodyHitSW) {
+        sceVu0CopyVector(bodyHit.pos, pos);
+        if (bodyHit.CollisionDetection()) {
+            bodyHit.offset[2] = 0.0f;
+            sceVu0AddVector(pos, pos, bodyHit.offset);
+            sceVu0AddVector(posP, posP, bodyHit.offset);
+            sceVu0CopyVector(bodyHit.pos, pos);
+        }
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Main__12ccBoss03LeafFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", PreDrawAnm__12ccBoss03LeafFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Affect__12ccBoss03LeafFv);
@@ -759,7 +816,19 @@ void ccBoss03Leaf::OnExit()
     ccDeleteCmnd(this);
     m_bPrepareExplode = 0;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", PrepareExplode__12ccBoss03LeafFv);
+void ccBoss03Leaf::PrepareExplode()
+{
+    sceVu0UnitMatrix(m_matScale);
+    sceVu0CopyMatrix(m_matExp, m_matScale);
+    m_matScale[0][0] = m_matScale[1][1] = m_matScale[2][2] = 1.5f;
+    m_bPrepareExplode = 1;
+    ccDeleteCmnd(this);
+    m_fShockScale = 1.0f;
+    m_effExp->Init((ccEffChunk*)ccscEff->GetChunkAdrsF("EFF_ex31exp2", 0));
+    m_exp.Init();
+    m_leafMarker.SetForbid(1);
+    ClearCondition();
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Order__12ccBoss03LeafFi);
 void ccBoss03Leaf::ChangeAction(short act, short forbid, int af)
 {
