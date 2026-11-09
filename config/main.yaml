@@ -228,7 +228,7 @@ segments:
   - [0x33a20, c, sdk/srand]
   - [0x33aa0, c, sdk/_read_r]
   - [0x33b00, c, sdk/_sbrk_r]
-  - [0x33b58, asm, sdk/_init_signal_r]
+  - [0x33b58, c, sdk/_init_signal_r]
   - [0x33e40, c, sdk/_kill_r]
   - [0x33eb8, c, sdk/_sprintf_r]
   - [0x33fd0, c, sdk/__sread]

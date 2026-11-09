@@ -948,3 +948,12 @@ signed decrement loop and returns the quadwords written when the retail
 status-bit check stops submission; error setup returns the value retained in `v0`. Local
 interface declarations avoid shared-header MWCC state changes. All eight
 compiler-only functions match without fallbacks.
+
+`sdk/_init_signal_r.c` restores all eight newlib signal functions with EE GCC
+2.96. Typed function-pointer array indexing replaces m2c's inferred byte-offset
+arithmetic; callbacks take one signal argument. The 32-entry allocation,
+invalid-signal errno handling, sentinel results, and reset-to-default before
+callbacks agree with [newlib's signal implementation](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/signal/signal.c),
+originally by G. Haley. GCC reverses the source's forward initialization loop
+into the descending retail stores. Interface declarations remain local to this
+C unit. All eight compiler-only functions match without fallbacks.

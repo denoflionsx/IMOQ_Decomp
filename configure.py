@@ -129,6 +129,7 @@ GCC_FLAGS = {
     'sdk/cos': '-O2 -G0',
     'sdk/sin': '-O2 -G0',
     'sdk/std': '-O2 -G0',
+    'sdk/_init_signal_r': '-O2 -G0',
     'sdk/__smakebuf': '-O2 -G0',
     'sdk/sceGsExecLoadImage': '-O2 -G0',
     'sdk/sceGsResetGraph': '-O2 -G0',
