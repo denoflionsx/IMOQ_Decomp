@@ -98,6 +98,41 @@ public:
     void Init(ccPartChunk* chunk);
 }; /* size 0xa0 */
 
+class ccEffChunk : public ccChunkBasis {
+public:
+    /* 0x08 */ ccEffChunk* next;
+    /* 0x0C */ ccChunkIndex* texIndex;
+    /* 0x10 */ unsigned int succession;
+    /* 0x14 */ ccChunkIndex* layerIndex;
+    /* 0x18 */ unsigned short flag;
+    /* 0x1A */ signed short zoffs;
+    /* 0x1C */ unsigned short patNum;
+    /* 0x1E */ unsigned char blendType;
+    /* 0x20 */ float x0;
+    /* 0x24 */ float y0;
+    /* 0x28 */ float x1;
+    /* 0x2C */ float y1;
+    /* 0x30 */ unsigned int wh;
+    /* 0x34 */ ccEffUVPat* pat;
+}; /* size 0x38 */
+
+class ccEffObj : public ccCoord {
+public:
+    /* 0x090 */ ccEff eff;
+    /* 0x100 */ ccChunkIndex* index;
+    /* 0x104 */ unsigned char partFlag;
+    /* 0x106 */ unsigned short pat;
+
+    void Init(ccEffChunk* chunk);
+    void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* chunk);
+    void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
+    void DrawNoAnm();
+    int Animate(int frame);
+    void StartAnm();
+    void EndAnm();
+    int CheckAnimate();
+}; /* size 0x110 */
+
 class ccShadowModel : public ccModel {
 public:
     /* 0x40 */ ccCoord* coord;
@@ -1400,15 +1435,80 @@ void ccPart::Init(ccPartChunk* chunk)
     index = chunk->index;
     parent = 0;
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Init__5ccEffFP10ccEffChunki);
+void ccEff::Init(ccEffChunk* chunk, int fogSw)
+{
+    ccTexChunk* t;
+
+    index = chunk->index;
+    pos[0] = 0.0f;
+    pos[1] = 0.0f;
+    pos[2] = 0.0f;
+    pos[3] = 1.0f;
+    scaleX = 1.0f;
+    scaleY = 1.0f;
+    transparency = 1.0f;
+    rotate = 0.0f;
+    color = 0x808080;
+    patNum = chunk->patNum;
+    pat = chunk->pat;
+    wh = chunk->wh;
+    x0 = chunk->x0;
+    x1 = chunk->x1;
+    y0 = chunk->y0;
+    y1 = chunk->y1;
+    zoffs = chunk->zoffs;
+    flag = chunk->flag;
+    tex.texChunk = t = (ccTexChunk*)chunk->texIndex->chunk;
+    if (t && t->clutIndex) {
+        tex.clutChunk = (ccClutChunk*)GetChunk(t->clutIndex);
+    }
+    else {
+        tex.clutChunk = 0;
+    }
+    tex.dupFlag = 0;
+    prim = ((fogSw & 0xFFFF) << 5) | 0x54;
+    test = 0x50000;
+    SetBlendType(chunk->flag & 7);
+}
 void ccEff::ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check)
 {
     if (check == tex.clutChunk) {
         tex.clutChunk = clutChunk;
     }
 }
+#ifdef NON_MATCHING
+// Retail keeps dead copies of instructions moved into branch delay slots.
+void ccEff::SetRenderState(CC_RENDER_STATE_TYPE type, int value)
+{
+    switch (type) {
+    case S_ZENABLE:
+        test = (test & ~0x10000) | ((long)value << 16);
+        break;
+    case S_ZWRITEENABLE:
+        if (!value) {
+            test = (test & ~0x300F) | 0x1001;
+        }
+        else {
+            test = (test & ~0x300F) | 0x100B;
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetRenderState__5ccEffF20CC_RENDER_STATE_TYPEi);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetBlendType__5ccEffFi);
+#endif
+void ccEff::SetBlendType(int type)
+{
+    *(unsigned long*)&alpha = alphaBlendTbl[type];
+    if (!type) {
+        SetRenderState(S_ZWRITEENABLE, 1);
+        flag &= ~0x20;
+    }
+    else {
+        SetRenderState(S_ZWRITEENABLE, 0);
+        flag |= 0x20;
+    }
+}
 void ccEff::Draw(float* pos, unsigned short frame)
 {
     this->pos[0] = pos[0];
@@ -1419,14 +1519,83 @@ void ccEff::Draw(float* pos, unsigned short frame)
 INCLUDE_RODATA("asm/main/nonmatchings/system/libcc3d", lit3922);
 INCLUDE_RODATA("asm/main/nonmatchings/system/libcc3d", lit3923);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Draw__5ccEffFUs);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Init__8ccEffObjFP10ccEffChunk);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ChangeClut__8ccEffObjFP11ccClutChunkP11ccClutChunk);
+void ccEffObj::Init(ccEffChunk* chunk)
+{
+    eff.Init(chunk, 1);
+    ccstag = 0xE00;
+    pat = 0;
+    if (chunk->succession & 1) {
+        flag |= 1;
+    }
+    if (chunk->succession & 2) {
+        partFlag = 1;
+    }
+    else {
+        partFlag = 0;
+    }
+}
+void ccEffObj::ChangeClut(ccClutChunk* clutChunk, ccClutChunk* chunk)
+{
+    eff.ChangeClut(clutChunk, chunk);
+}
+#ifdef NON_MATCHING
+// Retail inlines ccEff::SetRenderState, which is still assembly.
+void ccEffObj::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
+{
+    eff.SetRenderState(state, value);
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", SetRenderState__8ccEffObjF20CC_RENDER_STATE_TYPEi);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", DrawNoAnm__8ccEffObjFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Animate__8ccEffObjFi);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", StartAnm__8ccEffObjFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", EndAnm__8ccEffObjFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", CheckAnimate__8ccEffObjFv);
+#endif
+void ccEffObj::DrawNoAnm()
+{
+    if (pat != 0xFFFF) {
+        if (!parent) {
+            sceVu0CopyMatrix(lwMatrix, matrix);
+            matCalcSW = 0;
+        }
+        else {
+            _SetLWMatrix();
+        }
+        eff.Draw(lwMatrix[3], pat);
+    }
+}
+int ccEffObj::Animate(int frame)
+{
+    if (pat == 0xFFFF) {
+        return -1;
+    }
+    if (pat == 0xFFFE) {
+        pat = frame - 1;
+    }
+    else {
+        pat += frame;
+    }
+    if (pat >= eff.patNum) {
+        pat = 0xFFFF;
+    }
+    return pat;
+}
+void ccEffObj::StartAnm()
+{
+    pat = 0xFFFE;
+}
+void ccEffObj::EndAnm()
+{
+    localtp = 0.0f;
+    if (flag & 1) {
+        flag |= 4;
+    }
+    else {
+        worldtp = 0.0f;
+    }
+    eff.transparency = 0.0f;
+    pat = 0xFFFF;
+}
+int ccEffObj::CheckAnimate()
+{
+    return (pat == 0xFFFF) ? 0 : 1;
+}
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Init__7ccClumpFP12ccClumpChunk);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", __dt__7ccClumpFv);
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Duplicate__7ccClumpFUi);
