@@ -1,6 +1,5 @@
 // The original optimizer settings for cameraInit, cameraPosCalc and cameraSetEyeLevel are unconfirmed.
 
-#include "include_asm.h"
 #include "libvu0.h"
 #include "math.h"
 #include "stdlib.h"
@@ -749,8 +748,6 @@ void cameraParamChange(float* view, float* pos)
     SetCamAngle(activeCamPtr, dist, RAD2DEG(deg0), RAD2DEG(deg1) - 0x4000);
 }
 
-#ifdef NON_MATCHING
-
 void cameraShockAbsorber()
 {
     int i;
@@ -762,7 +759,9 @@ void cameraShockAbsorber()
     int r;
     short os;
 
-    p = t = r = -1;
+    p = -1;
+    t = -1;
+    r = -1;
     for (i = 0; i < 8; i++) {
         if (sfList[i].power != -1 && sfList[i].power > p && sfList[i].time > t) {
             p = sfList[i].power;
@@ -785,8 +784,8 @@ void cameraShockAbsorber()
         sceVu0RotMatrixY(vibrateMatrix, vibrateMatrix, DEG2RAD(sfList[vibrateRotate].dirc));
     }
     os = oscillator;
-    oscillator += (short)(0x10000 / vibrateCycle);
-    *(u_long128*)vibrateOffset = 0;
+    oscillator = os + (short)(0x10000 / vibrateCycle);
+    __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(vibrateOffset) : "memory");
     vibrateOffset[2] = vibrateForce * sinf(DEG2RAD(oscillator));
     if ((os >= 0 && oscillator < 0) || (os < 0 && oscillator >= 0)) {
         vibrateForce *= 0.2f;
@@ -804,9 +803,6 @@ void cameraShockAbsorber()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/camera", cameraShockAbsorber__Fv);
-#endif
 
 void cameraShake(int power, int cycle, int time, int dirc)
 {
