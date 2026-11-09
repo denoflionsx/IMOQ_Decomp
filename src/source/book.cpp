@@ -1,5 +1,7 @@
 #include "include_asm.h"
 #include "source/book.h"
+#include "source/sndlib.h"
+#include "system/system.h"
 
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", book01CountLimit);
@@ -462,8 +464,67 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", CheckBookLimit__4BOOKFii);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1831_6A4DE0);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", __ct__4BOOKFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Draw__4BOOKFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", CheckItemGet__4BOOKFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", PadControl__4BOOKFv);
+void BOOK::CheckItemGet()
+{
+    switch (type) {
+    case 0:
+        CheckItemGet01();
+        break;
+    case 1:
+        CheckItemGet02();
+        break;
+    case 2:
+        CheckItemGet03();
+        break;
+    case 3:
+        CheckItemGet04();
+        break;
+    case 4:
+        CheckItemGet05();
+        break;
+    case 5:
+        CheckItemGet06();
+        break;
+    case 6:
+        CheckItemGet07();
+        break;
+    case 7:
+        CheckItemGet08();
+        break;
+    }
+}
+void BOOK::PadControl()
+{
+    switch (type) {
+    case 0:
+        PadControl01();
+        break;
+    case 1:
+        PadControl02();
+        break;
+    case 2:
+        PadControl03();
+        break;
+    case 3:
+        PadControl04();
+        break;
+    case 4:
+        PadControl05();
+        break;
+    case 5:
+        PadControl06();
+        break;
+    case 6:
+        PadControl07();
+        break;
+    case 7:
+        PadControl08();
+        break;
+    }
+    if (!isSubWinOpen && !cancelFlag && !wait && (ccSys->pad[0].push & saveData->assignPADcancel)) {
+        exit = 1;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", BookAddItem__4BOOKFP8BOOKITEM);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", GetBook01Item__4BOOKFP8BOOKITEMiiii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", GetBook02Item__4BOOKFP8BOOKITEMiiii);
@@ -482,7 +543,30 @@ void BOOK::CheckItemGet01()
         GetBookItem(Book11Item, checkValue[1], type, 1);
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", PadControl01__4BOOKFv);
+void BOOK::PadControl01()
+{
+    if (!wait) {
+        if (!msgDispFlag) {
+            if (ccSys->pad[0].push & 0x4000) {
+                if (!sel) {
+                    keyWait = 2;
+                    ccSeOn(0x11);
+                    sel++;
+                }
+            }
+            else if (ccSys->pad[0].push & 0x1000) {
+                if (sel == 1) {
+                    keyWait = 2;
+                    ccSeOn(0x11);
+                    sel--;
+                }
+            }
+        }
+    }
+    else {
+        wait--;
+    }
+}
 void BOOK::CheckItemGet02()
 {
     if (wait == 1) {
@@ -491,7 +575,30 @@ void BOOK::CheckItemGet02()
         GetBookItem(Book22Item, checkValue[2], type, 2);
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", PadControl02__4BOOKFv);
+void BOOK::PadControl02()
+{
+    if (!wait) {
+        if (!msgDispFlag) {
+            if (ccSys->pad[0].push & 0x4000) {
+                if (sel != 2) {
+                    keyWait = 2;
+                    ccSeOn(0x11);
+                    sel++;
+                }
+            }
+            else if (ccSys->pad[0].push & 0x1000) {
+                if (sel) {
+                    keyWait = 2;
+                    ccSeOn(0x11);
+                    sel--;
+                }
+            }
+        }
+    }
+    else {
+        wait--;
+    }
+}
 void BOOK::CheckItemGet03()
 {
     if (!isSubWinOpen && wait == 1) {
@@ -525,7 +632,30 @@ void BOOK::CheckItemGet06()
         GetBookItem(Book62Item, checkValue[2], type, 2);
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", PadControl06__4BOOKFv);
+void BOOK::PadControl06()
+{
+    if (!wait) {
+        if (!msgDispFlag) {
+            if (ccSys->pad[0].push & 0x4000) {
+                if (sel != 2) {
+                    keyWait = 2;
+                    ccSeOn(0x11);
+                    sel++;
+                }
+            }
+            else if (ccSys->pad[0].push & 0x1000) {
+                if (sel) {
+                    keyWait = 2;
+                    ccSeOn(0x11);
+                    sel--;
+                }
+            }
+        }
+    }
+    else {
+        wait--;
+    }
+}
 void BOOK::CheckItemGet07()
 {
     if (wait == 1) {
@@ -546,7 +676,30 @@ void BOOK::CheckItemGet08()
         }
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", PadControl07__4BOOKFv);
+void BOOK::PadControl07()
+{
+    if (!wait) {
+        if (!msgDispFlag) {
+            if (ccSys->pad[0].push & 0x4000) {
+                if (sel != 2) {
+                    keyWait = 2;
+                    ccSeOn(0x11);
+                    sel++;
+                }
+            }
+            else if (ccSys->pad[0].push & 0x1000) {
+                if (sel) {
+                    keyWait = 2;
+                    ccSeOn(0x11);
+                    sel--;
+                }
+            }
+        }
+    }
+    else {
+        wait--;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", PadControl08__4BOOKFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Disp02__4BOOKFv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit2963);
