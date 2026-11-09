@@ -239,6 +239,12 @@ public:
     /* 0x14 */ float scale;
 }; /* size 0x18 */
 
+// Inferred inline API; the name is ours.
+static inline unsigned int FrameMaxOf(ccAnm* a)
+{
+    return a->anmChunk->frameMax;
+}
+
 class ccBoss03LeafExplode {
 public:
     /* 0x00 */ ccStream* ccs;
@@ -339,7 +345,7 @@ public:
     void SetFadeOut(float t)
     {
         m_transparency = t;
-        m_transSpd = t / anm->anmChunk->frameMax;
+        m_transSpd = t / FrameMaxOf(anm);
     }
 }; /* size 0x29810 */
 
@@ -2659,8 +2665,6 @@ void ccBoss03Leaf::PrepareExplode()
     m_leafMarker.SetForbid(1);
     ClearCondition();
 }
-#ifdef NON_MATCHING
-// Order 28 materializes 1.0f after the frame-count conversion instead of before.
 void ccBoss03Leaf::Order(int n)
 {
     orderNum = n;
@@ -2730,9 +2734,6 @@ void ccBoss03Leaf::Order(int n)
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", Order__12ccBoss03LeafFi);
-#endif
 void ccBoss03Leaf::ChangeAction(short act, short forbid, int af)
 {
     ccBoss::ChangeAction(act, forbid, af);
