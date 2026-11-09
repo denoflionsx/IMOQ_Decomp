@@ -16,6 +16,7 @@
 #include "source/player.h"
 #include "source/sndlib.h"
 #include "source/world_man.h"
+#include "system/fade.h"
 #include "system/libcc3d.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
@@ -233,7 +234,7 @@ public:
     void Slave();
     void ThunderboltAtk();
     void ThunderDmg();
-    void ThunderSound();
+    int ThunderSound();
     int EntrySlave(int sn, int on);
 }; /* size 0x29730 */
 typedef char check_size_ccBossKyvia02[sizeof(ccBossKyvia02) == 0x29730 ? 1 : -1];
@@ -474,7 +475,46 @@ void ccBossKyvia02::Think()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia02", SwitchActionPattern__13ccBossKyvia02Fv);
+// Cycles the attacks; until the disc reaches its last stage, thunder replaces some of them.
+void ccBossKyvia02::SwitchActionPattern()
+{
+    SwitchDeadCheck();
+    if (SlaveCore->kAtkFlg == 2 && !SlaveCore->CoreState) {
+        switch (AtkPatMode) {
+        case 1:
+            ChangeAction(3, 0, 4);
+            AtkPatMode++;
+            break;
+        case 2:
+            if (DiscLV != DiscMaxLV) {
+                ChangeAction(6, 0, 4);
+                ThunderType = 0;
+            }
+            else {
+                ChangeAction(4, 0, 4);
+            }
+            AtkPatMode++;
+            break;
+        case 3:
+            if (DiscLV != DiscMaxLV) {
+                ChangeAction(6, 0, 4);
+                ThunderType = 1;
+                AtkPatMode = 1;
+            }
+            else {
+                ChangeAction(5, 0, 4);
+                AtkPatMode++;
+            }
+            break;
+        case 4:
+            ChangeAction(6, 0, 4);
+            ThunderType = 2;
+            AtkPatMode = 2;
+            break;
+        }
+        SlaveCore->kAtkFlg = 0;
+    }
+}
 void ccBossKyvia02::SwitchDeadCheck()
 {
     if (SlaveCore->kAtkFlg == 2) {
@@ -659,7 +699,35 @@ void ccBossKyvia02::MegidFlame()
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia02", ThunderboltAtk__13ccBossKyvia02Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia02", ThunderDmg__13ccBossKyvia02Fv);
+#ifdef NON_MATCHING
+// Lightning flashes and thunder; returns 1 when the sequence ends.
+// Retail loads the flash width before mirroring the zero y.
+int ccBossKyvia02::ThunderSound()
+{
+    actCount++;
+    if (actCount == 10) {
+        scFadeDef->EntryFlash(10, 0x50FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+        ccSeOn(0x29);
+    }
+    if (actCount == 25) {
+        scFadeDef->EntryFlash(2, 0x60FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+    }
+    if (actCount == 30) {
+        scFadeDef->EntryFlash(10, 0x30FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+    }
+    if (actCount == 50) {
+        scFadeDef->EntryFlash(6, 0x50FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+    }
+    if (actCount == 80) {
+        scFadeDef->EntryFlash(5, 0x60FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+        actCount = 0;
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia02", ThunderSound__13ccBossKyvia02Fv);
+#endif
 void ccBossKyvia02::Slave()
 {
     int sn;
