@@ -182,6 +182,17 @@ public:
     /* 0x30 */ sceVu0FVECTOR OffSet;
 }; /* size 0x40 */
 
+class HeDataSet {
+public:
+    /* 0x00 */ ccBossBlur* blur;
+    /* 0x04 */ ccBossCam* bossCam;
+    /* 0x08 */ void (*cbFunc)(ccChar*);
+    /* 0x0C */ ccChar* target;
+    /* 0x10 */ int KyviaLV;
+}; /* size 0x14 */
+
+int HellSpecialExpressCreate(float* pos, HeDataSet* data);
+
 class ccBossKyvia04 : public ccBoss {
 public:
     /* 0x29350 */ ccBossEffCinemaFade* CinemaFade;
@@ -282,6 +293,7 @@ public:
     int CheckCorePoint();
     ccChar* KyviaRndTarget();
     void SwitchGateON(int n);
+    void HellE_Atk();
     void SwitchGateOFF(int n);
     void Main();
     void Think();
@@ -966,7 +978,76 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", MegidFlame__13ccBossKyvia04F
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", MagicBallAtk__13ccBossKyvia04Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", ThunderboltAtk__13ccBossKyvia04Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", BIGMegidFlame__13ccBossKyvia04Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", HellE_Atk__13ccBossKyvia04Fv);
+// Hell's Gate: before the final form it opens at the current core point; afterwards, on a target.
+void ccBossKyvia04::HellE_Atk()
+{
+    switch (actProccess) {
+    case 0:
+        if (!FightFlg) {
+            if (SlaveCore->GetActNum()) {
+                SlaveCore->SetCoreState(8);
+                actProccess++;
+                LockPlayer(0);
+            }
+        }
+        else {
+            actProccess++;
+            LockPlayer(0);
+        }
+        break;
+    case 1:
+        if (!FightFlg) {
+            if (SlaveCore->CoreState == 6) {
+                HeDataSet hdata;
+
+                hdata.blur = bossBlur;
+                hdata.bossCam = bossCam;
+                hdata.cbFunc = Kyvia_HellE_Damage;
+                hdata.target = KyviaRndTarget();
+                hdata.KyviaLV = DiscLV - 1;
+                HellSpecialExpressCreate(CoreAppearPos[DiscLV - 1], &hdata);
+                TogetherCharPos(CoreAppearPos[DiscLV - 1], 1);
+                actProccess++;
+            }
+        }
+        else {
+            float testpos[4];
+            HeDataSet hdata;
+
+            hdata.blur = bossBlur;
+            hdata.bossCam = bossCam;
+            hdata.cbFunc = Kyvia_HellE_Damage;
+            hdata.target = KyviaRndTarget();
+            sceVu0CopyVector(testpos, hdata.target->pos);
+            hdata.KyviaLV = DiscLV - 1;
+            HellSpecialExpressCreate(testpos, &hdata);
+            TogetherCharPos(testpos, 0);
+            actProccess++;
+        }
+        break;
+    case 5:
+        if (actCount++ == 60) {
+            if (!FightFlg) {
+                SlaveCore->SetCoreState(7);
+            }
+            actProccess++;
+        }
+        break;
+    case 6:
+        if (!FightFlg) {
+            if (SlaveCore->FadeCheck()) {
+                ChangeAction(0, 1, 4);
+                UnlockPlayer();
+            }
+        }
+        else {
+            SlaveCore->EndFadeEX();
+            ChangeAction(0, 1, 4);
+            UnlockPlayer();
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", Skill_Atk__13ccBossKyvia04Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", ThunderDmg__13ccBossKyvia04Fv);
 // Lightning flashes and thunder; returns 1 when the sequence ends.
