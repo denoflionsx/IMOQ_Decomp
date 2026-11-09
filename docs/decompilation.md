@@ -614,6 +614,10 @@ written in place does not, and no float node's `hascall` byte changes it.
 When call arguments repeat, check the inline wrappers before tuning order. In enemy's
 `actEscape`, `actMove(dirc[2], p, t, p, ...)` is `actSlide(t, p, ...)`; only the wrapper
 reproduces retail's argument order. `actFollow` likewise expands to `actMove(t, p, t, p, ...)`.
+`kyviaCore::Action` supplies the zero minimum speed inside the inferred
+`StopMotion` wrapper, so the caller binds the slowdown rate first.
+`GetGomoraState` reuses `GomoraActNum` for the action number and `CheckExit`
+results; limiting it to the first loop changes register allocation.
 
 A dead copy can keep a branch MWCC would otherwise fold. In `ccEnemy::selectAttack`,
 `i = lsi; goto found;` (with `found` using `i`) gives retail's `bc1f` plus `b`; a bare

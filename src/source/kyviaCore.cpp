@@ -331,8 +331,12 @@ kyviaCore::~kyviaCore()
     delete[] (kyviaGomora*)slaveCtrl[0];
 }
 
-#ifdef NON_MATCHING
-// Action 2 loads the SpdDown arguments in the opposite order from action 1.
+// Inferred inline API; the name is ours.
+static inline void StopMotion(ccBoss* boss, float rate)
+{
+    boss->SpdDown(0.0f, rate);
+}
+
 void kyviaCore::Action()
 {
     int KillFlg;
@@ -355,7 +359,7 @@ void kyviaCore::Action()
         if (anmStatus) {
             ChangeAction(0, 0, 4);
         }
-        SpdDown(0.0f, 5.0f);
+        StopMotion(this, 5.0f);
         break;
     case 3:
         CharHoldON(DiscPos, 5000, 5000);
@@ -365,10 +369,11 @@ void kyviaCore::Action()
             actProccess++;
             break;
         case 1:
-            if (GetGomoraState(0) != 0) {
+            Gcheck = GetGomoraState(0);
+            if (Gcheck) {
                 ChangeAction(0, 1, 4);
             }
-            SpdDown(0.0f, 5.0f);
+            StopMotion(this, 5.0f);
             break;
         }
         break;
@@ -414,7 +419,7 @@ void kyviaCore::Action()
             }
             break;
         }
-        SpdDown(0.0f, 5.0f);
+        StopMotion(this, 5.0f);
         break;
     case 14:
         switch (actProccess) {
@@ -435,7 +440,7 @@ void kyviaCore::Action()
             actProccess++;
             break;
         case 1:
-            KillGomora();
+            KillFlg = KillGomora();
             if (GetGomoraState(3)) {
                 actProccess++;
             }
@@ -476,9 +481,6 @@ void kyviaCore::Action()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", Action__9kyviaCoreFv);
-#endif
 
 void kyviaCore::Main()
 {
@@ -1048,20 +1050,17 @@ unsigned char kyviaCore::FadeCheck()
     return FadeFlg;
 }
 
-#ifdef NON_MATCHING
-// The CheckCase 0 loop loads actNum into $v1 instead of $v0.
-// Returns 1 when every slave satisfies CheckCase: 0 idle, 1 exited, 2 exited or
-// alive, 3 exited.
+// CheckCase: 0 idle/dying, 1 or 3 exited, 2 exited or alive.
 unsigned char kyviaCore::GetGomoraState(int CheckCase)
 {
     unsigned char Gomorastate;
+    int GomoraActNum;
     kyviaGomora* slv;
 
     Gomorastate = 0;
     slv = (kyviaGomora*)slaveCtrl[0];
     if (CheckCase == 0) {
         int i;
-        int GomoraActNum;
 
         for (i = 0; i < slaveNum[0]; i++) {
             GomoraActNum = slv->actNum;
@@ -1078,7 +1077,8 @@ unsigned char kyviaCore::GetGomoraState(int CheckCase)
         int i;
 
         for (i = 0; i < slaveNum[0]; i++) {
-            if (slv->CheckExit() == CheckCase) {
+            GomoraActNum = slv->CheckExit();
+            if (CheckCase == GomoraActNum) {
                 Gomorastate = 1;
             }
             else {
@@ -1091,7 +1091,8 @@ unsigned char kyviaCore::GetGomoraState(int CheckCase)
         int i;
 
         for (i = 0; i < slaveNum[0]; i++) {
-            if (slv->CheckExit()) {
+            GomoraActNum = slv->CheckExit();
+            if (GomoraActNum) {
                 slv++;
                 Gomorastate = 1;
             }
@@ -1110,7 +1111,8 @@ unsigned char kyviaCore::GetGomoraState(int CheckCase)
         int i;
 
         for (i = 0; i < slaveNum[0]; i++) {
-            if (slv->CheckExit()) {
+            GomoraActNum = slv->CheckExit();
+            if (GomoraActNum) {
                 slv++;
                 Gomorastate = 1;
             }
@@ -1121,9 +1123,6 @@ unsigned char kyviaCore::GetGomoraState(int CheckCase)
     }
     return Gomorastate;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyviaCore", GetGomoraState__9kyviaCoreFi);
-#endif
 
 void kyviaCore::JudgmentDmgAnm()
 {
