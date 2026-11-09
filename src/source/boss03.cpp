@@ -23,6 +23,7 @@
 #include "source/party.h"
 #include "source/player.h"
 #include "source/skill.h"
+#include "source/skillparam.h"
 #include "source/sndlib.h"
 #include "source/world_man.h"
 #include "system/fade.h"
@@ -61,6 +62,10 @@ int ccBossEffAutoSamonRingCreate(float* pos, float* rot, float* prm, int n);
 extern ccParticleGeneratorParam g_leafDeadGen;
 extern ccParticleForceFieldParam g_leafDeadFF;
 extern ccParticleGeneratorParam g_leafMarkerGen;
+ccSkillParam* ccGetBossSkillParam(int skillID);
+int ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* sp);
+int ccSeOn3DLoop(int code, float* pos);
+void ccSeOffLoop(int code, int id);
 extern ccParticleForceFieldParam g_leafMarkerFF[];
 
 // Inferred inline API; the name is ours.
@@ -598,7 +603,29 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", ExecPatternIndex__8ccBoss03FP
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", ChangeAction__8ccBoss03Fssi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", SetupLeafObjPtr__8ccBoss03Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", _GetLeafIndex__8ccBoss03FP16ccSubstSearchTbl);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnFireEnd__8ccBoss03Fv);
+void ccBoss03::OnFireEnd()
+{
+    ccBoss03Leaf* leaf = (ccBoss03Leaf*)slaveCtrl[0];
+    int i;
+
+    for (i = 0; i < 12; i++) {
+        if (leaf->m_bDrop && !leaf->CheckExit()) {
+            return;
+        }
+        leaf++;
+    }
+    m_bExplosion = 0;
+    ChangeAction(28, 3, 4);
+    {
+        ccSkillParam sp;
+
+        sp = *ccGetBossSkillParam(10);
+
+        sp.atk = m_explodeLeafNum * 300 / 7;
+        ccBossSkillDamage(this, targetPos, &sp);
+    }
+    bossBlur->SetAbgr(0x48808080);
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", PreDrawAnm__8ccBoss03Fv);
 void ccBoss03::OnExitLeaf()
 {
@@ -755,7 +782,41 @@ void ccBoss03::OnThinkLeafCountDown()
         m_actCnt = 0;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkLeafGrow__8ccBoss03Fv);
+void ccBoss03::OnThinkLeafGrow()
+{
+    moveSpd = 0.0f;
+    ZERO_VECTOR(moveVector);
+    if (actCount == 1) {
+        ccBoss03Leaf* leaf;
+        int i;
+
+        SetupLeafObjPtr();
+        leaf = (ccBoss03Leaf*)slaveCtrl[0];
+        for (i = 0; i < 12; i++) {
+            leaf->Order(29);
+            leaf++;
+        }
+        m_leafGrowSE = ccSeOn3DLoop(0xE6, pos);
+    }
+    if (actCount++ == 0) {
+        m_growInterval = 0;
+    }
+    if (anmStatus) {
+        ccBoss03Leaf* leaf = (ccBoss03Leaf*)slaveCtrl[0];
+        int i;
+
+        for (i = 0; i < 12; i++) {
+            leaf->Order(30);
+            leaf++;
+        }
+        m_bDropping = 0;
+        if (m_leafGrowSE != -1) {
+            ccSeOffLoop(0xE6, m_leafGrowSE);
+        }
+        m_leafGrowSE = -1;
+        ChangeAction(0, 3, 4);
+    }
+}
 void ccBoss03::OnThinkDmg0()
 {
 }
