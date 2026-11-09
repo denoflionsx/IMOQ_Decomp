@@ -90,14 +90,14 @@ public:
     int CheckSysMsgID();
     int CheckControlMode();
     virtual int CheckAction(int actType);
-    virtual void Brains();
-    virtual void Move();
-    virtual void Privately();
-    virtual void Main();
-    virtual int Attack(ccChar* tp, int);
-    virtual void Influence();
-    virtual void CheckNote(ccAnmNote* note);
-    virtual int UseSkill(int sid, ccChar* tp);
+    void Brains();
+    void Move();
+    void Privately();
+    void Main();
+    int Attack(ccChar* tp, int);
+    void Influence();
+    void CheckNote(ccAnmNote* note);
+    int UseSkill(int sid, ccChar* tp);
     /* 0x1F4: vtable pointer */
 }; /* size 0x200 */
 typedef char check_size_ccSpcChar[sizeof(ccSpcChar) == 0x200 ? 1 : -1];
@@ -121,14 +121,14 @@ public:
     ~ccFellow();
     void Initialize(char** mtbl);
     void Action();
-    void Brains();
-    void Move();
-    void Privately();
-    void Main();
-    int Attack(ccChar* tp, int);
-    void Influence();
-    void CheckNote(ccAnmNote* note);
-    int UseSkill(int sid, ccChar* tp);
+    virtual void Brains();
+    virtual void Move();
+    virtual void Privately();
+    virtual void Main();
+    virtual int Attack(ccChar* tp, int);
+    virtual void Influence();
+    virtual void CheckNote(ccAnmNote* note);
+    virtual int UseSkill(int sid, ccChar* tp);
 }; /* size 0x250 */
 typedef char check_size_ccFellow[sizeof(ccFellow) == 0x250 ? 1 : -1];
 

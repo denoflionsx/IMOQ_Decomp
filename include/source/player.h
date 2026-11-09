@@ -40,6 +40,29 @@ public:
     /* 0x2E4 */ signed short targetCount;
     /* 0x2E6 */ signed short actOneTwoCnt;
     /* 0x2E8 */ signed short stressMeter;
+
+    ccPlayer(int listNum);
+    ~ccPlayer();
+    void Main();
+    int ControlMove();
+    float PadLeverPower(float p);
+    void AnimCtrl();
+    void SetTargetDirc();
+    void SetTargetDist();
+    void CollisionTest();
+    void MapLoopAdjustPos();
+    int W2MPos(float* mp, float* wp);
+    int W2PPos(float* pp, float* wp);
+    int P2WPos(float* wp, float* pp);
+    void CameraPosCalc();
+    void CameraPosSet();
+    void GateHackingOut();
+    void ResultOfConditions();
+    void CheckNote(ccAnmNote* note);
+    int Attack(ccChar* tp, int);
+    void DamageActuate(int dmg);
+    void AttackCancel();
+    void BreakSomething(ccChar* tp);
 }; /* size 0x2f0 */
 typedef char check_size_ccPlayer[sizeof(ccPlayer) == 0x2f0 ? 1 : -1];
 
@@ -62,5 +85,6 @@ float ccSetGroundHeight(float x, float y);
 int ccTransPosW2P(float* p, float* w);
 int ccTransPosFW2LW(float* lw, float* fw);
 int ccTransPosP2W(float* w, float* p);
+int ccCheckGtHackAnm();
 
 #endif

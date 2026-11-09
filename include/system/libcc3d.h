@@ -123,7 +123,11 @@ public:
     void HitDisable();
 #ifdef LIBCC3D_IMPL
     void SetParent();
+#endif
+#if defined(LIBCC3D_IMPL) || defined(CCCLUMP_CHANGE_CLUT)
     void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
+#endif
+#ifdef LIBCC3D_IMPL
     void HitEnable(int type);
     void SetHitMatrix(float m[4][4]);
     void SetShadowSw(int sw);
