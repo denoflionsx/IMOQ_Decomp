@@ -21,6 +21,8 @@ public:
 #ifdef LIBCC3D_IMPL
     // Binds a texture and its CLUT, skipping unresolved chunk links. The name is ours.
     void Set(ccTexChunk* t);
+    // Replaces the texture, keeping the CLUT when the new texture has none. The name is ours.
+    void Change(ccTexChunk* t);
 #endif
 }; /* size 0xc */
 typedef char check_size_ccTex[sizeof(ccTex) == 0xc ? 1 : -1];
