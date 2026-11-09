@@ -847,16 +847,85 @@ static void dogAction(ccChar* p)
         break;
     }
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2321_5EE6F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2323_5EE700);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2325_5EE710);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2327_5EE720);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2329_5EE730);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2331_5EE740);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2333_5EE750);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2335_5EE760);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2337_5EE770);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", dogAction2__FP6ccChar);
+// An adult answers its owner with a random line.
+static void dogAction2(ccChar* p)
+{
+    ccPGuso* inu;
+
+    inu = (ccPGuso*)p;
+    switch (inu->affectType) {
+    case 15:
+        switch (inu->inuID) {
+        case 0x91: {
+            int randMsg0[4] = { 7, 9, 10, 12 };
+
+            inu->msgNum = randMsg0[ccRand() & 3];
+            break;
+        }
+        case 0x92: {
+            int randMsg2[4] = { 7, 8, 9, 10 };
+
+            inu->msgNum = randMsg2[ccRand() & 3];
+            break;
+        }
+        case 0x93: {
+            int randMsg3[4] = { 7, 8, 10, 12 };
+
+            inu->msgNum = randMsg3[ccRand() & 3];
+            break;
+        }
+        case 0x94: {
+            int randMsg4[4] = { 7, 8, 9, 10 };
+
+            inu->msgNum = randMsg4[ccRand() & 3];
+            break;
+        }
+        case 0x95: {
+            int randMsg5[4] = { 7, 8, 9, 10 };
+
+            inu->msgNum = randMsg5[ccRand() & 3];
+            break;
+        }
+        case 0x96: {
+            int randMsg6[4] = { 7, 8, 9, 10 };
+
+            inu->msgNum = randMsg6[ccRand() & 3];
+            break;
+        }
+        case 0x97: {
+            int randMsg7[4] = { 7, 8, 9, 10 };
+
+            inu->msgNum = randMsg7[ccRand() & 3];
+            break;
+        }
+        case 0x98: {
+            int randMsg8[4] = { 7, 8, 9, 10 };
+
+            inu->msgNum = randMsg8[ccRand() & 3];
+            break;
+        }
+        case 0x99: {
+            int randMsg9[4] = { 7, 8, 10, 14 };
+
+            inu->msgNum = randMsg9[ccRand() & 3];
+            break;
+        }
+        default:
+            inu->msgNum = 7;
+            break;
+        }
+        break;
+    case 14:
+        inu->msgNum = 7;
+        break;
+    case 0:
+        break;
+    case 11:
+        break;
+    case 19:
+        break;
+    }
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2358_5EE780);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2360_5EE790);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/pgbreed", lit2362_5EE7A0);
