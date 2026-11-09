@@ -1358,3 +1358,16 @@ A local raw display packer keeps the runtime video-mode origins explicit.
 Division placement, multiply scheduling, and packed-expression register
 allocation remain unresolved. YAML and the diagnostic literal stay assembly,
 and the draft earns no linked source credit.
+
+
+`sdk/__kernel_cos.c` restores the double-precision cosine kernel, its tail
+correction, and the word-based quarter-argument split from typed m2c and the
+[newlib reference](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/k_cos.c).
+The `INSERT_WORDS` macro is shared with `floor` through `ieee_words.h`; both
+words are assigned before reading the union's double value. Exact hexadecimal
+coefficients preserve all six retail literal-pool entries. EE GCC 2.96 with
+the GCC 2.9 assembler retains the software floating-point call delay slots.
+
+The complete kernel and its constants link from C. The following `init_jk`
+table is referenced by `__kernel_rem_pio2`, so a separate assembly segment
+preserves its ownership.

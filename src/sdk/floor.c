@@ -9,14 +9,6 @@
 
 #include "ieee_words.h"
 
-#define INSERT_WORDS(d, ix0, ix1) \
-    do { \
-        ieee_double_shape_type iw_u; \
-        iw_u.parts.msw = (ix0); \
-        iw_u.parts.lsw = (ix1); \
-        (d) = iw_u.value; \
-    } while (0)
-
 extern const double D_00349D78;
 
 double floor(double x)
