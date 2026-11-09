@@ -1168,3 +1168,15 @@ view. Assigning each GIF tag's fields together preserves retail temporary
 allocation; the second display FBP is assigned before the first draw FBP.
 The existing integer API is retained, but retail leaves its return value
 unspecified. Compiler-only code matches without fallbacks.
+
+
+`sdk/__ieee754_fmodf.c` is an unlinked EE GCC 2.96 draft compared with the
+2.9 assembler. Typed m2c recovers signed-zero selection, exponent extraction,
+shift/subtract reduction, and result normalization. Unlike the general
+[newlib float implementation](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/ef_fmod.c),
+retail rejects zero and subnormal divisors at the first check, omits the general
+nonfinite-input checks, and computes exponents directly. The shared `n` variable
+also supplies the normalization shifts, preserving the integer register allocation.
+An FPU-transfer delay and exponent-instruction ordering remain unresolved. YAML
+and the signed-zero table remain assembly, and the draft earns no linked source
+credit. The Sun notice and Ian Lance Taylor conversion attribution are retained.
