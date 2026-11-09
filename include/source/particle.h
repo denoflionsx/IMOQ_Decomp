@@ -71,6 +71,7 @@ public:
                         ccParticleForceFieldParam* ff3);
     void ParticleKill();
 #ifdef PARTICLE_IMPL
+    ~ccParticleGenerator();
     void ParticleDelete();
 #endif
 }; /* size 0x100 */
