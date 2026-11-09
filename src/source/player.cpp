@@ -600,7 +600,6 @@ void ccPlayer::Main()
     cycle++;
 }
 
-#ifdef NON_MATCHING
 int ccPlayer::ControlMove()
 {
     sceVu0FVECTOR tp;
@@ -609,15 +608,19 @@ int ccPlayer::ControlMove()
     float sp;
     float dd;
     float pow;
-    short jd;
-    short cd;
-    short deg;
+    signed short xx;
+    signed short yy;
+    signed short jd;
+    signed short cd;
+    signed short deg;
 
     if (condition.hold || condition.sleep || condition.paralysis) {
         moveFlag = 0;
         return 0;
     }
-    deg = RAD2DEG(3.1415927f + dirc[2]) - 0x8000;
+    xx = yy = 0;
+    dd = 3.1415927f;
+    deg = RAD2DEG(dd + dirc[2]) - 0x8000;
     pow = PadLeverPower(ccSys->pad[0].powL);
     if (inactiveSW == 1) {
         pow = 0.0f;
@@ -632,7 +635,7 @@ int ccPlayer::ControlMove()
         if (skillID == 0 && (pauseSW || restraintSW)) {
             break;
         }
-        if (pow != 0.0f) {
+        if (pow) {
             if (skillStatus & 2) {
                 ccSkillRequest(this, 0, 0);
             }
@@ -645,8 +648,7 @@ int ccPlayer::ControlMove()
             }
             rr = ccSys->pad[0].dircL;
             if (activeCamPtr->resetFlag) {
-                jd = RAD2DEG(activeCamPtr->resetDirc);
-                cd = jd - RAD2DEG(rr);
+                cd = RAD2DEG(activeCamPtr->resetDirc) - RAD2DEG(rr);
                 if (cd > -2048 && cd < 2048) {
                     rr = 3.1415927f;
                 }
@@ -681,7 +683,10 @@ int ccPlayer::ControlMove()
         if (skillID >= 2 || (skillID == 0 && (pauseSW || restraintSW))) {
             break;
         }
-        if (pow != 0.0f) {
+        if (pow) {
+            // Retail DWARF lists no block local here; it may have been an inline helper local.
+            float dd;
+
             if (skillStatus) {
                 skillStatus = 0;
                 ccSkillRequest(this, 0, 0);
@@ -700,13 +705,12 @@ int ccPlayer::ControlMove()
             }
             sp = pow * -cosf(rr);
             speedRate = fabs(sp) / 255.0f;
-            deg += (int)dd;
+            deg += (short)dd;
             ff = DEG2RAD(deg);
-            sp /= 255.0f;
-            movePos[0] = condition.speedValue * speed * (sp * sinf(ff));
-            movePos[1] = condition.speedValue * -speed * (sp * cosf(ff));
-            pos[0] += condition.speedValue * speed * (sp * sinf(ff));
-            pos[1] -= condition.speedValue * speed * (sp * cosf(ff));
+            movePos[0] = condition.speedValue * speed * (sp / 255.0f * sinf(ff));
+            movePos[1] = condition.speedValue * -speed * (sp / 255.0f * cosf(ff));
+            pos[0] += condition.speedValue * speed * (sp / 255.0f * sinf(ff));
+            pos[1] -= condition.speedValue * speed * (sp / 255.0f * cosf(ff));
         }
         else {
             moveFlag = 0;
@@ -719,14 +723,11 @@ int ccPlayer::ControlMove()
         pos[1] -= condition.speedValue * speed * (pow * cosf(ccSys->pad[0].dircL));
         break;
     }
-    if (checkCameraType() != 1 && pow != 0.0f) {
+    if (checkCameraType() != 1 && pow) {
         dirc[2] = DEG2RAD(deg);
     }
     return 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/player", ControlMove__8ccPlayerFv);
-#endif
 
 float ccPlayer::PadLeverPower(float p)
 {
