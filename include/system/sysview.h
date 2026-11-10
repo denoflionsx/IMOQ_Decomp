@@ -35,6 +35,12 @@ public:
     void SetMatrix_PosRotXYZ(float* pos, float* rot);
 #endif
     void SetMatrix_PosTarget(float* pos, float* target);
+#ifdef LIBCCS_IMPL
+    // Retail's weak __dt__5ccCamFv is this empty body.
+    ~ccCam()
+    {
+    }
+#endif
 }; /* size 0x50 */
 typedef char check_size_ccCam[sizeof(ccCam) == 0x50 ? 1 : -1];
 

@@ -1080,6 +1080,11 @@ links the tail through `LinkTag(tail, dtag0)`. The same effect makes MWCC unroll
 Retail calls `ccSetModelPacket` from `Draw`, so its definition sits under
 `#pragma auto_inline off`; `dont_inline` would also stop its own helper inlines.
 
+`ccCam` has an empty destructor: libcc3d keeps its weak `__dt__5ccCamFv` copy.
+`ccStream::~ccStream` null-checks the camera both explicitly and inside `delete`, which
+only an inline destructor produces. With the destructor visible to libccs and libccs2,
+both `DeleteAnmIndex` functions use a plain `delete (ccCam*)`, as their light cases do.
+
 `ccTexChunk::SetBltData` initializes its width and height before the flags.
 Its `new[]` emits the empty `ccBltData` constructor after the function; retail
 places it before `AddBltGrp`. Two text selectors reorder that three-function
