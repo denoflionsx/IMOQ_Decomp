@@ -192,6 +192,8 @@ public:
     void DelItem(int pid, int ca, int iid, int n);
     void AddTradeCount(int charType, int id);
     int GetPlItemNum(int ca, int iid);
+    void SetTimeIdolRank(int r, char* n, char* t);
+    int CheckTimeIdolRankIn(int t);
 #endif
 #if defined(CCSAVEDATA_TRADE_COUNT) && !defined(SDMNG_IMPL)
     int CheckTradeCount(int charType, int id);

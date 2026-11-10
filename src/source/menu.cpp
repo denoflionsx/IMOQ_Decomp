@@ -94,6 +94,8 @@ extern char* dialogOnOff;
 extern char* fountainNameStr;
 extern char* breedingMenuStr;
 extern char* shopStr;
+extern char* timeIdolMenuStr;
+extern char* timeIdolMenuHelp[];
 extern char* breederMenuStr;
 extern char* deadInfo;
 extern char* optionMenuHelp[];
@@ -1771,7 +1773,8 @@ void ccMenuCtrl::SetPlItemList(int ca, ccItemList* itlist, int flag)
     }
 }
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", btInChatAct);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", timeIdolItem);
+// Prizes for the time ranking, first place first, as category << 16 | ID.
+static int timeIdolItem[5] = { 0x00000040, 0x00090042, 0x00080041, 0x00070042, 0x00060043 };
 // Hands num items to a party member. Scrolls are used at once (returns 2); better equipment
 // the member can wear is put on (returns 1) and the piece it replaces goes to their items.
 // tf plays the equip change.
@@ -4743,7 +4746,117 @@ void ccMenuCtrl::ItemIdolMenu()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TimeIdolMenu__10ccMenuCtrlFv);
+// Reads the dungeon clear time off the statue and awards the prizes for a new ranking.
+void ccMenuCtrl::TimeIdolMenu()
+{
+    int r;
+    int t;
+    int ro;
+    int tm;
+    int ts;
+    int th;
+    char strT[20];
+    char strTemp[33];
+    int i;
+    char str[3][64];
+    ccMsgData m;
+
+    switch (proccess) {
+    case 0:
+        cmndTargetFix = 1;
+        if (cmndTarget) {
+            cmndTarget->EntryAffect(plw.pw, 11, 0, 0, 0);
+        }
+        ccChangeCmndTarget(0);
+        waitCount = 0;
+        proccess++;
+        break;
+    case 1:
+        if (waitCount++ > 20) {
+            if (!still) {
+                mode = 0;
+                ccSleepAllThread();
+                StillOn();
+            }
+            bgStatus = 1;
+            proccess++;
+        }
+        break;
+    case 2:
+        t = game->gameCnt[2];
+        th = t / 216000;
+        if (th > 99) {
+            th = 99;
+        }
+        tm = t % 216000 / 3600;
+        ts = t % 3600 / 60;
+        dec2sjis(th, strTemp, 2, 2);
+        strcpy(strT, strTemp);
+        strcat(strT, ":");
+        dec2sjis(tm, strTemp, 2, 2);
+        strcat(strT, strTemp);
+        strcat(strT, ":");
+        dec2sjis(ts, strTemp, 2, 2);
+        strcat(strT, strTemp);
+        ro = saveData->timeIdolRank;
+        if (ro < 0) {
+            ro = 5;
+        }
+        r = saveData->CheckTimeIdolRankIn(t);
+        if (r >= 0) {
+            if (r < ro) {
+                // One prize for every place gained.
+                t = 2;
+                drainItemCnt = ro - r;
+                for (i = 0; i < drainItemCnt; i++) {
+                    drainItem[i] = timeIdolItem[r + i];
+                }
+                saveData->SetTimeIdolRank(r, saveData->plName, strT);
+                proccess++;
+            }
+            else {
+                t = 1;
+                drainItemCnt = 1;
+                drainItem[0] = 0xB0036;
+                if (r == ro) {
+                    saveData->SetTimeIdolRank(r, saveData->plName, strT);
+                }
+                proccess++;
+            }
+        }
+        else {
+            t = 0;
+            drainItemCnt = 1;
+            drainItem[0] = 0xB0038;
+            proccess++;
+        }
+        strcpy(str[0], ccKanjiStrSeparate(timeIdolMenuHelp[3], 0));
+        strcat(str[0], strT);
+        if (t == 2) {
+            strcpy(str[1], ccKanjiStrSeparate(timeIdolMenuHelp[t], 0));
+            strcat(str[1], ccKanjiStrSeparate(timeIdolMenuStr, r));
+            strcat(str[1], ccKanjiStrSeparate(timeIdolMenuHelp[t], 1));
+            strcpy(str[2], ccKanjiStrSeparate(timeIdolMenuHelp[t], 1));
+            strcpy(str[2], ccKanjiStrSeparate(timeIdolMenuStr, r + 5));
+        }
+        else {
+            strcpy(str[1], ccKanjiStrSeparate(timeIdolMenuHelp[t], 0));
+            strcpy(str[2], ccKanjiStrSeparate(timeIdolMenuHelp[t], 1));
+        }
+        m.emode = 0x100;
+        m.str[0] = 0;
+        m.str[1] = str[0];
+        m.str[2] = str[1];
+        m.str[3] = str[2];
+        ccMsg->Open(&m, 0, -1, -1);
+        break;
+    case 3:
+        if (ccMsg->Check(0)) {
+            ChangeMenu(67);
+        }
+        break;
+    }
+}
 // Asks whether to throw an item into the spring.
 void ccMenuCtrl::FountainMenu()
 {
@@ -4861,7 +4974,6 @@ void ccMenuCtrl::FountainMenu2()
         break;
     }
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit14442);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", FountainMenu3__10ccMenuCtrlFv);
 // Lists the player's equipment, the only items the spring accepts.
 void ccMenuCtrl::FountainMenuDisp2()
