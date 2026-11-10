@@ -61,6 +61,9 @@ public:
     void SendPacket();
 #ifdef CCSCFADE_DEFAULT_HEIGHT
     int EntryFlash(int t, int c0, float dx, float dy, float sx, float sy = 384.0f);
+#elif defined(CCSCFADE_FLASH_DEFAULTS)
+    // Full-screen defaults; world's thunder flash relies on them for its argument order.
+    int EntryFlash(int t, int c0, float dx = 0.0f, float dy = 0.0f, float sx = 512.0f, float sy = 384.0f);
 #else
     int EntryFlash(int t, int c0, float dx, float dy, float sx, float sy);
 #endif
