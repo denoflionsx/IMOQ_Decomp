@@ -4140,3 +4140,8 @@ without changing instructions.
 Message-table selection keeps the conditional row pointer inside its expression,
 then indexes the selected group. The executor retains the recorded `sm` without
 introducing a separate named table pointer in each message path.
+
+Radiator creation initializes its character pointer and declares its parameter
+object before reading the script record. Retail's executor debug information
+flattens its locals into one lexical block, so declaration ordering alone does
+not establish the remaining camera case scopes.

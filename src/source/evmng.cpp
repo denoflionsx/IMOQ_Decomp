@@ -3427,10 +3427,11 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             break;
         }
         case 0x2d: {
+            ccChar* ch = 0;
+            ccEntryParam param;
             ccEvRadiator* eos = (ccEvRadiator*)eot;
             eot = (signed short*)(eos + 1);
             if (lv >= 2) {
-                ccChar* ch = 0;
                 if (eos->type) {
                     int t = 1 << eos->type;
                     if (t & 4) {
@@ -3446,7 +3447,6 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         ch = ccCheckTargetTypeId(t, eos->code);
                     }
                 }
-                ccEntryParam param;
                 ccEntryParamClear(&param);
                 param.pos[0] = 10.0f * eos->px;
                 param.pos[1] = 10.0f * eos->py;
