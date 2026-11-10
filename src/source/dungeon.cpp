@@ -7552,11 +7552,6 @@ void DUNGEON::MoveDoor(int here)
     }
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8668);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8669);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8670);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8671);
-#ifdef NON_MATCHING
 int DUNGEON::MakeMiniMap(int here)
 {
     int i;
@@ -7584,8 +7579,7 @@ int DUNGEON::MakeMiniMap(int here)
         p2[0] = pos[level][here][0];
         p2[1] = pos[level][here][1];
         p2[2] = -500.0f;
-        ret = EventRoomType(edit, level, here);
-        if (!ret) {
+        if (!EventRoomType(edit, level, here)) {
             switch (minimap[level][here].size) {
             case 0:
                 x = 150.0f + (p[0] - 1800.0f);
@@ -7650,9 +7644,6 @@ int DUNGEON::MakeMiniMap(int here)
     }
     return 0;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", MakeMiniMap__7DUNGEONFi);
-#endif
 
 void DUNGEON::DrawEff()
 {
