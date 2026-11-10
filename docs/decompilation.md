@@ -3465,3 +3465,8 @@ wait loop before leaving that loop. Its typed script records advance with
 `eos + 1`, following matched `SetCurrentOpen`. Camera-path setup retains the
 recorded `lzp` pointer as it switches between the view and camera paths, and
 uses the recorded `lvec` name for its temporary vector.
+
+The SPC action, boot-parameter, and command-entry paths cache the promoted
+character code. Their all-party branches retain the recorded `j` loop and
+inner `code`, while registry searches reuse the root `i`. Negative member
+references update the outer `code` before searching the registry.
