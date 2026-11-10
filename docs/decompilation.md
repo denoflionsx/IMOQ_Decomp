@@ -3009,3 +3009,13 @@ has a separate layout name so configuration retains assembly ownership.
 `hitRot0250` stays at its readonly position rather than migrating to the later
 function placeholder. Explicit byte types keep fallback strings relocatable
 without interpreting their characters as pointers.
+
+### Effect controller integration
+
+`source/effect.cpp` links as a partial unit. Its readonly string pool is referenced
+only by the assembly-owned effect tables, so it stays an ordered `INCLUDE_RODATA`
+fallback with explicit byte types. Allocation callers inline
+`ccEffectCtrl::NewEffect` directly: an auto-inlined `ccNewEffect` does not expand
+the nested member, and retail hoists the controller pointer as the inline's `this`.
+The controller pointers, guard-entry table and stop flag remain assembly-owned
+small BSS and BSS.

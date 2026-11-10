@@ -289,7 +289,7 @@ segments:
   - [0xa6c70, asm, source/evmng]
   - [0xb7860, cpp, source/menuwin]
   - [0xbc2f0, cpp, source/particle]
-  - [0xc2c30, asm, source/effect]
+  - [0xc2c30, cpp, source/effect]
   - [0xd9620, cpp, source/calc]
   - [0xdabfc, pad, pad_DABFC]
   - [0xdac80, databin, vu/_vif_0]
@@ -479,7 +479,7 @@ segments:
   - {start: auto, type: o, name: src/source/menumsg.cpp, section: .rodata, linker_section_order: .rodata}
   - [0x272bc0, .rodata, source/menuwin]
   - [0x272c78, .rodata, source/particle]
-  - [0x274560, rodata, source/effect]
+  - [0x274560, .rodata, source/effect]
   - {start: 0x275100, type: asm, name: system/system.sinit, linker_section: .init, linker_section_order: .init, linker_entry: false}
   - {start: auto, type: o, name: src/system/system.cpp, section: .init, linker_section_order: .init}
   - {start: 0x2751f0, type: asm, name: msl/iostream.sinit, linker_section: .init, linker_section_order: .init}
