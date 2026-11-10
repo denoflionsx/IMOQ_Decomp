@@ -9,6 +9,7 @@
 #include "source/common.h"
 #include "source/entctrl.h"
 #include "source/gamectrl.h"
+#include "source/message.h"
 #include "source/mother.h"
 #include "source/party.h"
 #include "source/player.h"
@@ -81,6 +82,7 @@ int ccAISysMsgSendP(int name, short, unsigned short sender, unsigned short recei
 ccSkillParam* ccGetSkillParam(int id);
 ccItemParam* ccGetItemParam(int id);
 int ccSkillCheckType(ccSkillParam* param);
+int ccCheckGtHack();
 
 char* naviPointNameTable[8] = {
     0,
@@ -178,6 +180,21 @@ static inline int HealLine(int maxHP, int id)
     return maxHP * spcAIParam[id].healRate / 100;
 }
 
+static inline float TargetGap(float* v, ccCharBaseParam* t)
+{
+    return sqrtf(sceVu0InnerProduct(v, v)) - t->width;
+}
+
+inline ccCharBaseParam* ccChar::GetBaseParam()
+{
+    return base;
+}
+
+static inline void OpenChat(ccChar* c, char* m)
+{
+    ccChat->OpenChat(c, m);
+}
+
 // Retail widens the IDs before these calls.
 static inline int SysMsgSend(int name, int p, int sender, int receiver, int priority, int delayTime)
 {
@@ -210,7 +227,30 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", LeavePlayer__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", FollowTarget__4ccAIFP6ccChar);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", FollowTargetTown__4ccAIFP6ccChar);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", FollowBeacon__4ccAIFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", FollowTargetDirc__4ccAIFP6ccChar);
+void ccAI::FollowTargetDirc(ccChar* target)
+{
+    sceVu0FVECTOR ap;
+    sceVu0FVECTOR tp;
+    sceVu0FVECTOR posP;
+    sceVu0FVECTOR dirc;
+    short ds;
+
+    if (ccCheckTarget(target) != 0 && target->condition.dead != 1) {
+        sceVu0CopyVector(posP, bodyPtr->posP);
+        sceVu0CopyVector(dirc, bodyPtr->dirc);
+        sceVu0CopyVector(tp, target->posP);
+        sceVu0SubVector(ap, tp, posP);
+        ds = RAD2DEG(atan2f(ap[1], ap[0]));
+        ds += 0x4000;
+        dircTg = DEG2RAD(ds);
+        ap[2] = 0.0f;
+        distTg = (int)TargetGap(ap, target->base);
+        if (((ccSpcChar*)bodyPtr)->CheckAction(2) && distTg > param->noTurnRange) {
+            dirc[2] = dircTg;
+        }
+        sceVu0CopyVector(bodyPtr->dirc, dirc);
+    }
+}
 int ccAI::TownNavigator(float* goal, float* start, int dest)
 {
     ccNaviGetLandmarkPos(goal, ccNaviSearchLandmark(dest));
@@ -355,7 +395,40 @@ void ccAI::ChatMessage(char* message, char* temp, char* arg1, char* arg2)
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageModify__4ccAIFPcPcPcPc);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageSender__4ccAIFv);
+void ccAI::ChatMessageSender()
+{
+    if (checkPartyAnnihilation()) {
+        return;
+    }
+    if (chatRequest) {
+        OpenChat(bodyPtr, chatText);
+        chatRequest = 0;
+    }
+    if (arrivalChatCnt >= 0) {
+        if (arrivalChatCnt == 0 && !game->inBattle) {
+            switch (game->area) {
+            case 2:
+                if (worldman->GetFieldType() != 4 || game->dungeon) {
+                    break;
+                }
+            case 1:
+                if (!game->areaPrev) {
+                    if (ccCheckGtHack()) {
+                        ChatMessageEnteredField();
+                    }
+                    else {
+                        ChatMessageEnteredField();
+                    }
+                }
+                break;
+            case 0:
+                ChatMessageEnteredTown();
+                break;
+            }
+        }
+        arrivalChatCnt--;
+    }
+}
 // Thanks the caster after a heal, revive or buff, or comments on a status effect.
 void ccAI::AffectMessages(int words, ccChar* pp, int sid)
 {
@@ -377,7 +450,43 @@ void ccAI::AffectMessages(int words, ccChar* pp, int sid)
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", AttackTarget__4ccAIFP6ccChar);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchTarget__4ccAIFii);
+ccChar* ccAI::SearchTarget(int targetType, int forceFlag)
+{
+    ccChar* rp;
+
+    if (((ccSpcChar*)bodyPtr)->partyFlag == 1) {
+        switch (strategy) {
+        case 0:
+        case 3:
+            rp = SearchTargetNear(targetType, forceFlag);
+            break;
+        case 1:
+            rp = getPartyMenberChar(0)->targetChar;
+            if (ccCheckTarget(rp) && !rp->condition.dead) {
+                if (rp->GetBaseParam()->type & bodyPtr->GetBaseParam()->type) {
+                    rp = 0;
+                }
+            }
+            else {
+                rp = 0;
+            }
+            if (!rp) {
+                rp = SearchTargetNear(targetType, forceFlag);
+            }
+            break;
+        case 2:
+            rp = SearchTargetNear(targetType, forceFlag);
+            break;
+        default:
+            rp = SearchTargetNear(targetType, forceFlag);
+            break;
+        }
+    }
+    else {
+        rp = SearchTargetNear(targetType, forceFlag);
+    }
+    return rp;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchTargetNear__4ccAIFii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CountTargetInArea__4ccAIFif);
 // Reports a level change since the last check to the party: -1 for a loss, 1 for a gain.
@@ -1586,7 +1695,24 @@ ccChar* ccAI::CheckBossEntry(int n)
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckSolution__4ccAIFiP6ccChar);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckHealingSchedule__4ccAIFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckSchedule__4ccAIFv);
+int ccAI::CheckSchedule()
+{
+    int n;
+    unsigned short m;
+
+    m = sysMsg.id;
+    n = CheckHealingSchedule();
+    if (n) {
+        return n;
+    }
+    if (ccAISys->SearchMessage(0x60000, m)) {
+        return 0x60000;
+    }
+    if (ccAISys->SearchMessage(0x70000, m)) {
+        return 0x70000;
+    }
+    return 0;
+}
 // Queues a delayed note to this character's own queue about tp.
 int ccAI::SysMsgFromMeToMe(int n, ccChar* tp, int t, int p, ccChar* pp)
 {
