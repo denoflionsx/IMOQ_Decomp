@@ -3157,3 +3157,26 @@ migrated. The constructor's zero-vector initializer remains assembly BSS in GCMN
 The position, palette, matrix-angle, room-light setup, and gimmick registration
 helpers are inferred inline APIs; their names are ours. The default distant-light
 constructor's inline definition is kept separate from the shared class declaration.
+
+
+### Event manager integration
+
+`source/evmng.cpp` reconstructs all 51 native bodies, including the event
+condition reader and the 166-command execution loop. Its partial integration
+links 16 compiler-exact functions (1,972 retail bytes) and retains 35 guarded
+drafts. Compiler-only and mwccgap placeholder comparisons independently
+preserve the selected matches. The linked main image also matches retail.
+
+The manager, chat/message pointers, and gate-hack flag are source-owned small
+BSS in retail order. Readonly fallbacks preserve the original pool order;
+Execute's shared switch tables have explicit function ownership so their
+local branch targets remain paired with its assembly fallback. Writable
+message tables, small-data string pointers, and static initialization remain
+assembly-owned. Existing overlay imports and guarded cross-image calls still
+need relocation recovery before claiming shiftability.
+
+The local actor views retain the AI, merchant, and root-town fields supported
+by retail layouts. The shared event and menu declarations are scoped to this
+unit. `SetEnablePhase` is an inferred inline API; its name is ours. The boss08
+unit explicitly requests the distant-light API declarations that its matching
+compiler state requires.

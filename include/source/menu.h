@@ -107,6 +107,10 @@ public:
     void StillOn();
     void StillOff();
     int CheckMenuType();
+#ifdef EVMNG_IMPL
+    void SetMenuFace(int code);
+    int AddSpcItem(ccChar* spc, int ca, int id, int num, int tf);
+#endif
 #ifdef CCMENU_PANEL_BURE
     // Provisional header boundary: extra declarations change MWCC literal ordering.
     void SetPanelBure(int n, short t);
