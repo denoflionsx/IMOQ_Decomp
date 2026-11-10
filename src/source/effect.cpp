@@ -197,6 +197,11 @@ public:
     }
 }; /* size 0x1000 */
 
+extern int tableAbilityUpS1[7];
+extern int tableAbilityUpS2[7];
+extern int tableAbilityDownS1[7];
+extern int tableAbilityDownS2[7];
+
 // File-local in retail; the assembly .sbss and .bss still own them.
 extern ccEffectCtrl* effc;
 extern ccEffectCtrl* effcStr;
@@ -253,6 +258,7 @@ void ccParticleHitMark(float* pos);
 void* ccParticleAdrs(int t);
 void ccParticleHeal(ccChar* cp, int);
 int ccCheckObjectSize(ccChar* cp);
+int checkEffAbilityColor(int ab);
 ccParticle* ccParticleSetup(int t, float* pos, int life, int x, ccParticleGenerator* gp);
 int ccCheckTarget(ccChar* cp);
 ccEffect* ccNewEffect(int e);
@@ -283,13 +289,13 @@ INCLUDE_RODATA("asm/main/nonmatchings/source/effect", tt20Tbl);
 INCLUDE_RODATA("asm/main/nonmatchings/source/effect", tt30Tbl);
 INCLUDE_RODATA("asm/main/nonmatchings/source/effect", tt40Tbl);
 INCLUDE_RODATA("asm/main/nonmatchings/source/effect", tornadeThunderTbl);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", tableAbilityUpS1);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", tableAbilityUpS2);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", tableAbilityUpS3);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", tableAbilityUpS4);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", tableAbilityDownS1);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", tableAbilityDownS2);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", tableAbilityDownS3);
+int tableAbilityUpS1[7] = { 107, 0, 102, 104, 103, 105, 106 };
+int tableAbilityUpS2[7] = { 202, 198, 199, 43, 200, 201, 203 };
+int tableAbilityUpS3[7] = { 123, 2, 120, 119, 121, 122, 123 };
+int tableAbilityUpS4[7] = { 136, 5, 135, 137, 136, 138, 136 };
+int tableAbilityDownS1[7] = { 107, 0, 102, 104, 103, 105, 106 };
+int tableAbilityDownS2[7] = { 114, 110, 111, 112, 114, 113, 1 };
+int tableAbilityDownS3[7] = { 202, 198, 199, 43, 200, 201, 203 };
 INCLUDE_RODATA("asm/main/nonmatchings/source/effect", hitPhotonDummyF1);
 INCLUDE_RODATA("asm/main/nonmatchings/source/effect", hitPhotonDummyF2);
 INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1810);
@@ -1144,7 +1150,54 @@ ccEffect* effSanity(ccChar* tp)
     return eff;
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effProtect__FP6ccCharii);
+ccEffect* effProtect(ccChar* target, int sw, int size)
+{
+    ccEffect* eff;
+    int t;
+
+    if (size == -1) {
+        switch (ccCheckObjectSize(target)) {
+        case 4:
+            size = 0;
+            break;
+        case 3:
+            size = 1;
+            break;
+        case 1:
+            size = 2;
+            break;
+        }
+    }
+    if (sw) {
+        switch (size) {
+        case 0:
+        case 1:
+        case 2:
+            t = size + 0x16;
+            break;
+        }
+    }
+    else {
+        switch (size) {
+        case 0:
+        case 1:
+        case 2:
+            t = size + 0x13;
+            break;
+        }
+    }
+    eff = effc->NewEffect(t, 0);
+    if (eff) {
+        sceVu0CopyVector(eff->pos, target->pos);
+        eff->targetPtr = target;
+        sceVu0CopyVector(eff->posT, eff->targetPtr->pos);
+        eff->posPtr = (float (*)[4])target->pos;
+        if (sw) {
+            ccSeOn3D(0x50, eff->pos);
+        }
+    }
+    return eff;
+}
 ccEffect* effVirusCrystal(float* pos)
 {
     ccEffect* eff;
@@ -1440,9 +1493,46 @@ int effCrushCorpse(float* p, int c)
     }
     return 1;
 }
+ccEffect* effOpenTrapBox(float* p, int bc, int sc)
+{
+    float pp[4];
+    float tt[4];
+    int n = 15;
+    int m;
+    float r = 50.0f;
+    float v = 18.0f;
+    ccEffect* eff;
+    ccParticleGenerator* gp;
+
+    eff = effc->NewEffect(-5, 0);
+    if (eff) {
+        eff->lifeTime = 5;
+        sceVu0CopyVector(eff->pos, p);
+        if (sc == 0) {
+            m = 1;
+        }
+        else {
+            m = 0;
+        }
+        eff->param = m;
+        sceVu0CopyVector(pp, p);
+        pp[2] += r;
+        if (bc) {
+            ZeroVector(tt);
+            tt[0] = DEG2RAD(-0x4000);
+            effWoodFragment(p, tt, v, r, n, bc);
+        }
+        gp = new ccParticleGenerator(&particleGeneratorTbl[sc + 110], 0, 0, 0, 0);
+        if (gp) {
+            sceVu0CopyVector(gp->pos, p);
+            startParticleGenerator(gp);
+        }
+        ccSeOn3D(0x27, p);
+    }
+    return eff;
+}
 #pragma opt_propagation reset
 
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effOpenTrapBox__FPfii);
 ccEffect* effRemoveTrap(float* p, int t1, int t2)
 {
     int tx1 = 0x65;
@@ -1565,19 +1655,306 @@ int effGrowPG(ccChar* tp)
     return 1;
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effMagicAttackSign__FP6ccChari);
+int effMagicAttackSign(ccChar* tp, int atr)
+{
+    ccParticleGenerator* gp;
+    float pp[4];
+    int p1;
+    int p2;
+
+    switch (atr) {
+    case 0x4:
+        p1 = 0x88;
+        p2 = 0x8C;
+        break;
+    case 0x8:
+        p1 = 0x82;
+        p2 = 0x89;
+        break;
+    case 0x10:
+        p1 = 0x83;
+        p2 = 0x8B;
+        break;
+    case 0x20:
+        p1 = 0x85;
+        p2 = 0x8A;
+        break;
+    case 0x40:
+        p1 = 0x84;
+        p2 = 0x8C;
+        break;
+    case 0x80:
+        p1 = 0x86;
+        p2 = 0x8D;
+        break;
+    default:
+        return 0;
+    }
+    gp = new ccParticleGenerator(&particleGeneratorTbl[p1], 0, 0, 0, 0);
+    ZeroVector(pp);
+    pp[2] = 20.0f;
+    sceVu0CopyVector(gp->offset, pp);
+    SetSyncPos(gp, PosOf(tp));
+    startParticleGenerator(gp);
+    gp = new ccParticleGenerator(&particleGeneratorTbl[p2], 0, 0, 0, 0);
+    SetSyncPos(gp, PosOf(tp));
+    startParticleGenerator(gp);
+    return 1;
+}
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", effUpheavalFragment__FPfPffii);
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", effUpheavalFlash__FPfPffii);
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", effSummonsRing__FPfiii);
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effSummonsElement__FPfffii);
+ccEffect* effSummonsElement(float* p, float ofs, float dd, int atr, int sp)
+{
+    ccEffect* eff;
+    float pos[4];
+    int p2;
+
+    switch (atr) {
+    case 0x4:
+        p2 = 0x39;
+        break;
+    case 0x8:
+        p2 = 0x3A;
+        break;
+    case 0x10:
+        p2 = 0x3B;
+        break;
+    case 0x20:
+        p2 = 0x3C;
+        break;
+    case 0x40:
+        p2 = 0x3D;
+        break;
+    case 0x80:
+        p2 = 0x3E;
+        break;
+    default:
+        p2 = 0x3F;
+        if (sp == 1) {
+            p2 = 0xA4;
+        }
+        if (sp == 2) {
+            p2 = 0xA5;
+        }
+        break;
+    }
+    eff = effc->NewEffect(p2, 0);
+    if (eff) {
+        eff->lifeTime = 65;
+        sceVu0CopyVector(eff->pos, p);
+        pos[0] = 0.5f * ofs;
+        pos[1] = 50.0f + pos[0];
+        pos[0] = pos[0] + p[2];
+        sceVu0CopyVector(eff->offset, pos);
+        eff->rotSpeed[2] = RAD2DEG(dd);
+    }
+    return eff;
+}
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", effSummonsShockWave__FPfii);
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", effSmmonsFragment__FPfPffii);
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", effPhysicalSkillHitShockWave__FPfi);
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effSkillExecRing__FP6ccCharPfii);
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effSkillExecForceRing__FP6ccCharii);
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effSkillExecForceRing2__FP6ccCharii);
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effSkillExecSummonsCircle__FP6ccCharPfii);
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effSkillExecCircle__FP6ccCharPfii);
+ccEffect* effSkillExecRing(ccChar* tp, float* ofst, int atr, int flag)
+{
+    ccEffect* eff;
+    int p2;
+
+    switch (atr & 0xFC) {
+    case 0x4:
+        p2 = 0xC8;
+        break;
+    case 0x8:
+        p2 = 0xC6;
+        break;
+    case 0x10:
+        p2 = 0xC7;
+        break;
+    case 0x20:
+        p2 = 0;
+        break;
+    case 0x40:
+        p2 = 0xC8;
+        break;
+    case 0x80:
+        p2 = 0xC9;
+        break;
+    default:
+        p2 = 0xCB;
+        break;
+    }
+    eff = effc->NewEffect(0x52, 0);
+    if (eff) {
+        eff->lifeTime = 20;
+        eff->param = flag;
+        sceVu0CopyVector(eff->offset, ofst);
+        eff->posPtr = (float (*)[4])tp->pos;
+        if (p2) {
+            static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
+            static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(p2), (ccClutChunk*)ccParticleAdrs(0xC5));
+        }
+    }
+    return eff;
+}
+ccEffect* effSkillExecForceRing(ccChar* tp, int atr, int flag)
+{
+    ccEffect* eff;
+    int p2;
+
+    switch (atr & 0xFC) {
+    case 0x4:
+        p2 = 0xB5;
+        break;
+    case 0x8:
+        p2 = 0;
+        break;
+    case 0x10:
+        p2 = 0xB0;
+        break;
+    case 0x20:
+        p2 = 0xB2;
+        break;
+    case 0x40:
+        p2 = 0xB1;
+        break;
+    case 0x80:
+        p2 = 0xB3;
+        break;
+    default:
+        p2 = 0xB4;
+        break;
+    }
+    eff = effc->NewEffect(0x53, 0);
+    if (eff) {
+        eff->lifeTime = 30;
+        eff->param = flag;
+        eff->posPtr = (float (*)[4])tp->pos;
+        if (p2) {
+            static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
+            static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(p2), (ccClutChunk*)ccParticleAdrs(0xAF));
+        }
+    }
+    return eff;
+}
+ccEffect* effSkillExecForceRing2(ccChar* tp, int atr, int flag)
+{
+    ccEffect* eff;
+    int p2;
+
+    switch (atr & 0xFC) {
+    case 0x4:
+        p2 = 0xA7;
+        break;
+    case 0x8:
+        p2 = 0;
+        break;
+    case 0x10:
+        p2 = 0xA2;
+        break;
+    case 0x20:
+        p2 = 0xA4;
+        break;
+    case 0x40:
+        p2 = 0xA3;
+        break;
+    case 0x80:
+        p2 = 0xA5;
+        break;
+    default:
+        p2 = 0xA6;
+        break;
+    }
+    eff = effc->NewEffect(0x54, 0);
+    if (eff) {
+        eff->lifeTime = 30;
+        eff->param = flag;
+        eff->posPtr = (float (*)[4])tp->pos;
+        if (p2) {
+            static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
+            static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(p2), (ccClutChunk*)ccParticleAdrs(0xA1));
+        }
+    }
+    return eff;
+}
+ccEffect* effSkillExecSummonsCircle(ccChar* tp, float* ofst, int atr, int flag)
+{
+    ccEffect* eff;
+    int p2;
+
+    switch (atr & 0xFC) {
+    case 0x4:
+        p2 = 0xE6;
+        break;
+    case 0x8:
+        p2 = 0;
+        break;
+    case 0x10:
+        p2 = 0xE1;
+        break;
+    case 0x20:
+        p2 = 0xE3;
+        break;
+    case 0x40:
+        p2 = 0xE2;
+        break;
+    case 0x80:
+        p2 = 0xE4;
+        break;
+    default:
+        p2 = 0xE5;
+        break;
+    }
+    eff = effc->NewEffect(0x55, 0);
+    if (eff) {
+        eff->lifeTime = 25;
+        eff->param = flag;
+        sceVu0CopyVector(eff->offset, ofst);
+        eff->posPtr = (float (*)[4])tp->pos;
+        if (p2) {
+            static_cast<ccEff*>(eff->effPtr)->tex.clutChunk = (ccClutChunk*)ccParticleAdrs(p2);
+        }
+    }
+    return eff;
+}
+ccEffect* effSkillExecCircle(ccChar* tp, float* ofst, int atr, int flag)
+{
+    ccEffect* eff;
+    int p2;
+
+    switch (atr & 0xFC) {
+    case 0x4:
+        p2 = 0x82;
+        break;
+    case 0x8:
+        p2 = 0x7E;
+        break;
+    case 0x10:
+        p2 = 0x7F;
+        break;
+    case 0x20:
+        p2 = 0;
+        break;
+    case 0x40:
+        p2 = 0x80;
+        break;
+    case 0x80:
+        p2 = 0x81;
+        break;
+    default:
+        p2 = 0x83;
+        break;
+    }
+    eff = effc->NewEffect(0x56, 0);
+    if (eff) {
+        eff->lifeTime = 25;
+        eff->param = flag;
+        sceVu0CopyVector(eff->offset, ofst);
+        eff->posPtr = (float (*)[4])tp->pos;
+        if (p2) {
+            static_cast<ccEff*>(eff->effPtr)->tex.clutChunk = (ccClutChunk*)ccParticleAdrs(p2);
+        }
+    }
+    return eff;
+}
 ccEffect* effSkillStart(ccChar* tp, int id, int item, int sw)
 {
     return effSkillStart(tp, ccGetSkillParam(id), item, sw);
@@ -1929,8 +2306,65 @@ ccEffect* effSmokeSmoke(float* p, float* r, float v, float s, int n)
     }
     return eff;
 }
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effAbilityUp__FP6ccChari);
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effAbilityDown__FP6ccChari);
+ccEffect* effAbilityUp(ccChar* tp, int ab)
+{
+    ccParticleGenerator* gp;
+    ccEffect* eff;
+    float p[4];
+
+    eff = effc->NewEffect(-20, 0);
+    if (eff) {
+        eff->targetPtr = tp;
+        sceVu0CopyVector(eff->posT, eff->targetPtr->pos);
+        eff->param = ab;
+        gp = new ccParticleGenerator(&particleGeneratorTbl[212], 0, 0, 0, 0);
+        SetSyncPos(gp, PosOf(tp));
+        gp->pTexMod = tableAbilityUpS1[checkEffAbilityColor(ab)];
+        startParticleGenerator(gp);
+        gp = new ccParticleGenerator(&particleGeneratorTbl[213], 0, 0, 0, 0);
+        SetSyncPos(gp, PosOf(tp));
+        ZeroVector(p);
+        p[2] += 50.0f;
+        sceVu0CopyVector(gp->offset, p);
+        gp->pTexMod = tableAbilityUpS2[checkEffAbilityColor(ab)];
+        startParticleGenerator(gp);
+    }
+    eff = effc->NewEffect(-21, 0);
+    if (eff) {
+        eff->lifeTime = -1;
+        eff->targetPtr = tp;
+        sceVu0CopyVector(eff->posT, eff->targetPtr->pos);
+        eff->param = ab;
+    }
+    return eff;
+}
+ccEffect* effAbilityDown(ccChar* tp, int ab)
+{
+    ccParticleGenerator* gp;
+    ccEffect* eff;
+
+    gp = new ccParticleGenerator(&particleGeneratorTbl[217], 0, 0, 0, 0);
+    SetSyncPos(gp, PosOf(tp));
+    gp->pTexMod = tableAbilityDownS1[checkEffAbilityColor(ab)];
+    startParticleGenerator(gp);
+    gp = new ccParticleGenerator(&particleGeneratorTbl[218], 0, 0, 0, 0);
+    SetSyncPos(gp, PosOf(tp));
+    gp->pTexMod = tableAbilityDownS2[checkEffAbilityColor(ab)];
+    startParticleGenerator(gp);
+    // Retail reuses the second table for the third generator.
+    gp = new ccParticleGenerator(&particleGeneratorTbl[219], 0, 0, 0, 0);
+    SetSyncPos(gp, PosOf(tp));
+    gp->pTexMod = tableAbilityDownS2[checkEffAbilityColor(ab)];
+    startParticleGenerator(gp);
+    eff = effc->NewEffect(-22, 0);
+    if (eff) {
+        eff->lifeTime = -1;
+        eff->targetPtr = tp;
+        sceVu0CopyVector(eff->posT, eff->targetPtr->pos);
+        eff->param = ab;
+    }
+    return eff;
+}
 int checkEffAbilityColor(int ab)
 {
     int col = 6;
@@ -1970,7 +2404,48 @@ int checkEffAbilityColor(int ab)
     return col;
 }
 
+#ifdef NON_MATCHING
+// Retail colors the type, time and count parameters in a different order.
+ccEffect* effDrainCtrl(ccChar* ap, ccChar* bp, int type, int time, int num)
+{
+    ccEffect* eff;
+    float tp[4];
+    int en;
+
+    eff = effc->NewEffect(-24, 0);
+    if (eff) {
+        eff->param = type;
+        eff->lifeTime = (float)time;
+        eff->flags = num;
+        eff->targetPtr = ap;
+        sceVu0CopyVector(eff->posT, eff->targetPtr->pos);
+        eff->temp[0].i = (int)bp;
+        eff->temp[1].f = (float)num / (float)time;
+    }
+    switch (type) {
+    case 0:
+        en = 0x9A;
+        break;
+    case 1:
+        en = 0x99;
+        break;
+    }
+    eff = effc->NewEffect(en, 0);
+    if (eff) {
+        sceVu0CopyVector(tp, bp->pos);
+        tp[2] += 0.5f * bp->base->height;
+        sceVu0CopyVector(eff->offset, tp);
+        eff->lifeTime = 50;
+        eff->velocity = 10.0f;
+        eff->temp[0].f = 0.0f;
+        static_cast<ccEff*>(eff->effPtr)->SetRenderState(S_ZENABLE, 0);
+        eff->layer = effSBL;
+    }
+    return eff;
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", effDrainCtrl__FP6ccCharP6ccChariii);
+#endif
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", effDrain__FP6ccCharP6ccCharii);
 void effSkillBreakSE(float* pos, int attr)
 {
