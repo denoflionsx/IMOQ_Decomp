@@ -5,8 +5,10 @@
 #include "source/ccSaveData.h"
 #include "source/common.h"
 #include "source/dtmenu.h"
+#include "source/filelib.h"
 #include "source/mother.h"
 #include "source/party.h"
+#include "source/spcchar.h"
 #include "source/menuwin.h"
 #include "system/font.h"
 #include "system/libcc3d.h"
@@ -23,6 +25,7 @@ public:
 }; /* size 0x18 */
 
 extern ccMenuList menuList[89];
+extern ccFileList flGtHackMenu;
 
 void fontOnFlip();
 void fontOffFlip();
@@ -40,31 +43,126 @@ static inline void OnFlip(ccLayer* l)
 static void ccThMenuDelete(void* m);
 static void ccThMenuDeleteInstant(void* m);
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", defPersonalTownMenu);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", defPersonalFieldMenu);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", defPersonalDungeonMenu);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", defOptionMenu_650E40);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", defPartyMenu);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", defSkillMenu);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", defItemMenu);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", defSellMenu);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", defContMenu);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", defSpcMenu);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", defPcMenu);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", defVenderMenu);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", defRecorderMenu);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", defFairyshopMenu);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", defBreederMenu);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", defGateMenu);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", defOtonainuMenu);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", defInuMenu);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", defDialogMenu_650F70);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", defPersonalMenuT);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", defPartyMenuT);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", defGateMenuT);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", defPersonalMenuTS);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", defSkillMenuT);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", menuElementData);
+extern short defNorainuMenu[4];
+extern short defTargetMenu[3];
+extern short defNothingMenu_378240[3];
+
+static short defPersonalTownMenu[11] = { 7, 9, 8, 4, 5, 6, 7, 8, 63, 9, 11 };
+static short defPersonalFieldMenu[11] = { 7, 9, 8, 4, 5, 6, 7, 8, 63, 87, 10 };
+static short defPersonalDungeonMenu[10] = { 7, 9, 7, 4, 5, 6, 7, 8, 63, 87 };
+static short defOptionMenu[11] = { 7, 9, 8, 13, 14, 15, 16, 18, 19, 20, 17 };
+static short defPartyMenu[6] = { 7, 9, 3, 68, 69, 70 };
+static short defSkillMenu[11] = { 4, 16, 8, -1, -1, -1, -1, -1, -1, -1, -1 };
+static short defItemMenu[11] = { 4, 16, 8, -1, -1, -1, -1, -1, -1, -1, -1 };
+static short defSellMenu[11] = { 4, 18, 8, -1, -1, -1, -1, -1, -1, -1, -1 };
+static short defContMenu[7] = { 4, 6, 4, -1, -1, -1, -1 };
+static short defSpcMenu[6] = { 6, 9, 3, 47, 48, 50 };
+static short defPcMenu[5] = { 6, 9, 2, 47, 48 };
+static short defVenderMenu[6] = { 6, 9, 3, 47, 52, 51 };
+static short defRecorderMenu[5] = { 6, 9, 2, 47, 53 };
+static short defFairyshopMenu[6] = { 6, 9, 3, 47, 54, 55 };
+static short defBreederMenu[7] = { 6, 9, 4, 47, -1, -1, -1 };
+static short defGateMenu[8] = { 6, 9, 5, 57, 58, 59, 60, 61 };
+static short defOtonainuMenu[5] = { 6, 9, 2, 47, 48 };
+static short defInuMenu[5] = { 6, 9, 2, 47, 56 };
+static short defDialogMenu[5] = { 11, 6, 2, -1, -1 };
+static short defPersonalMenuT[11] = { 7, 9, 8, 4, 5, 6, 7, 8, 63, 76, 11 };
+static short defPartyMenuT[6] = { 7, 9, 3, 77, 69, 70 };
+static short defGateMenuT[8] = { 6, 9, 5, 57, 79, 59, 60, 61 };
+static short defPersonalMenuTS[11] = { 7, 9, 8, 81, 5, 6, 7, 8, 63, 87, 10 };
+static short defSkillMenuT[11] = { 4, 16, 8, -1, -1, -1, -1, -1, -1, -1, -1 };
+// Title (English, Japanese) and the layout record of each menu.
+static ccMenuElement menuElementData[89] = {
+    { 0, "PERSONAL", defPersonalTownMenu },
+    { 0, "PERSONAL", defPersonalFieldMenu },
+    { 0, "PERSONAL", defPersonalDungeonMenu },
+    { "Chat", "CHAT", defTargetMenu },
+    { "Skills", 0, defSkillMenu },
+    { "Items", 0, defItemMenu },
+    { "Key Items", 0, defItemMenu },
+    { "Discard Item", 0, defItemMenu },
+    { "Status", 0, defNothingMenu_378240 },
+    { "Party", "PARTY", defPartyMenu },
+    { "Gate Out", 0, defDialogMenu },
+    { "Log Out", 0, defDialogMenu },
+    { 0, "OPTION", defOptionMenu },
+    { "Controller", "CONTROLLER", defContMenu },
+    { "Vibrate", 0, defNothingMenu_378240 },
+    { "Adjust Screen", 0, defNothingMenu_378240 },
+    { "Sound", "SOUND", defNothingMenu_378240 },
+    { "Title Screen", 0, defDialogMenu },
+    { "Data Drain", 0, defNothingMenu_378240 },
+    { "Voiceover", 0, defNothingMenu_378240 },
+    { "Movie Text", 0, defNothingMenu_378240 },
+    { 0, 0, defSpcMenu },
+    { 0, 0, defPcMenu },
+    { 0, 0, defNothingMenu_378240 },
+    { 0, 0, defVenderMenu },
+    { 0, 0, defRecorderMenu },
+    { 0, 0, defFairyshopMenu },
+    { 0, 0, defBreederMenu },
+    { 0, 0, defGateMenu },
+    { 0, 0, defDialogMenu },
+    { 0, 0, defItemMenu },
+    { 0, 0, defItemMenu },
+    { 0, 0, defNothingMenu_378240 },
+    { 0, 0, defNothingMenu_378240 },
+    { 0, 0, defNothingMenu_378240 },
+    { 0, 0, defNothingMenu_378240 },
+    { 0, 0, defNothingMenu_378240 },
+    { 0, 0, defNothingMenu_378240 },
+    { 0, 0, defNothingMenu_378240 },
+    { 0, 0, defNothingMenu_378240 },
+    { 0, 0, defDialogMenu },
+    { 0, 0, defNothingMenu_378240 },
+    { 0, 0, defDialogMenu },
+    { 0, 0, defNothingMenu_378240 },
+    { 0, 0, defNorainuMenu },
+    { 0, 0, defOtonainuMenu },
+    { 0, 0, defInuMenu },
+    { "Talk", 0, defNothingMenu_378240 },
+    { "Trade", 0, defNothingMenu_378240 },
+    { 0, 0, defNothingMenu_378240 },
+    { "Gift", 0, defItemMenu },
+    { "Sell", 0, defSellMenu },
+    { "Buy", 0, defNothingMenu_378240 },
+    { "Save", 0, defNothingMenu_378240 },
+    { "Store Items", 0, defItemMenu },
+    { "Withdraw Items", 0, defItemMenu },
+    { "Give Food", "FOODS", defNothingMenu_378240 },
+    { "Random", 0, defNothingMenu_378240 },
+    { "New Keyword", 0, defNothingMenu_378240 },
+    { "Word List", 0, defNothingMenu_378240 },
+    { "Warp History", 0, defNothingMenu_378240 },
+    { "Other Servers", "SERVER", defTargetMenu },
+    { 0, 0, defNothingMenu_378240 },
+    { "Equipment", 0, defNothingMenu_378240 },
+    { 0, 0, defNothingMenu_378240 },
+    { 0, 0, defTargetMenu },
+    { 0, 0, defNothingMenu_378240 },
+    { 0, 0, defNothingMenu_378240 },
+    { "Add", "PARTY", defTargetMenu },
+    { "Remove", "PARTY", defTargetMenu },
+    { "Disband", "PARTY", defDialogMenu },
+    { 0, "CHAT", defTargetMenu },
+    { 0, "CHAT", defSkillMenu },
+    { 0, "CHAT", defTargetMenu },
+    { 0, 0, defNothingMenu_378240 },
+    { 0, "PERSONAL", defPersonalMenuT },
+    { "Party", "PARTY", defPartyMenuT },
+    { "Add", "PARTY", defTargetMenu },
+    { 0, 0, defGateMenuT },
+    { "New Keyword", 0, defNothingMenu_378240 },
+    { 0, "PERSONAL", defPersonalMenuTS },
+    { "Skills", 0, defSkillMenuT },
+    { 0, 0, defTargetMenu },
+    { "Chat", "CHAT", defTargetMenu },
+    { 0, 0, defNothingMenu_378240 },
+    { 0, 0, defNothingMenu_378240 },
+    { 0, 0, defNothingMenu_378240 },
+    { "Area Information", 0, defNothingMenu_378240 },
+    { 0, 0, defNothingMenu_378240 },
+};
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", dataDrainErosionTbl);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", virusCol);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit4694);
@@ -90,55 +188,23 @@ static void ccThMenuDeleteInstant(void* m)
         mc->StillOff();
     }
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1053_6DFF48);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1054_6DFF58);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1055_6DFF60);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1056_6DFF68);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1057_6DFF70);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1058_6DFF78);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1059_6DFF88);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1060_6DFF98);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1061_6DFFA0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1062_6DFFA8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1063_6DFFB0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1064_6DFFC0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1065_6DFFC8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1066_6DFFD0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1067_6DFFE0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1068_6DFFF0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1069_6DFFF8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1070_6E0008);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1071_6E0010);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1072_6E0018);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1073_6E0028);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1074_6E0038);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1075_6E0048);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1076_6E0058);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1077_6E0060);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1078_6E0068);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1079_6E0070);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1080_6E0078);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1081_6E0080);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1082_6E0088);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1083_6E0098);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1084_6E00A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1085_6E00B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1086_6E00C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1087_6E00C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1088_6E00D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1089_6E00E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1090_6E00F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1091_6E0108);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1092_6E0110);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1093_6E0120);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1094_6E0128);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1095_6E0130);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1096_6E0140);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1097_6E0158);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1098_6E0168);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", __ct__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", __dt__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", InitMenuList__10ccMenuCtrlFv);
+// Each element's data starts with the list's display count and position.
+void ccMenuCtrl::InitMenuList()
+{
+    int i;
+
+    for (i = 0; i < 89; i++) {
+        menuList[i].element = &menuElementData[i];
+        menuList[i].data = menuElementData[i].data;
+        menuList[i].disp = *menuList[i].data++;
+        menuList[i].x = *menuList[i].data++;
+        menuList[i].y = *menuList[i].data++;
+    }
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", panelFlashTbl);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit3233);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", Disp__10ccMenuCtrlFv);
@@ -192,7 +258,23 @@ void ccMenuCtrl::CloseMenu()
     }
     firstTime = 0;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", CloseMenuDisp__10ccMenuCtrlFv);
+void ccMenuCtrl::CloseMenuDisp()
+{
+    menuStatus = 3;
+    bgStatus = 3;
+    panelStatus = 1;
+    panelAlpha = -24;
+    if (still == 1) {
+        ccWakeAllThread();
+        Disp();
+        ccBreathThread(1);
+        StillOff();
+    }
+    else {
+        Disp();
+        ccBreathThread(1);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ChangeMenu__10ccMenuCtrlFv);
 void ccMenuCtrl::ChangeMenu(int m)
 {
@@ -282,14 +364,43 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", StatusMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", StatusMenuDisp__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", EquipmentMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", EquipmentMenuDisp__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ccThEquipMenu__FP6ccTscb);
+void ccThEquipMenu(ccTscb* tsm)
+{
+    int ne;
+    int en;
+    int ca;
+
+    tsm->mask |= 2;
+    tsm->name = "EQUIP CHANGE";
+    ne = tsm->param[3];
+    en = tsm->param[2];
+    ca = tsm->param[1];
+    ccSpcManager.ChangeEquip(ca, en, ne);
+    tsm->param[0] = 0;
+    for (;;) {
+        tsm->Breath(1);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ccEquipChangeMenuSub__FiP11ccConditionP18ccCharParamElementPsii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", EquipStatusMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", EquipStatusMenuDisp__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PartyMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PartyInMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PartyInMenuDisp__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ccThPartyAdd__FP6ccTscb);
+void ccThPartyAdd(ccTscb* tsm)
+{
+    int id;
+
+    tsm->mask |= 0x12;
+    tsm->name = "PARTY ADD";
+    id = tsm->param[1];
+    ccPartyManager.AddMember(id);
+    ccSleepNoSleepThread(3, 0);
+    tsm->param[0] = 0;
+    for (;;) {
+        tsm->Breath(1);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PartyOutMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PartyDisbandMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GateoutMenu__10ccMenuCtrlFv);
@@ -437,7 +548,16 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22361);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", Draw__10ccHackMenuFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", Select__10ccHackMenuFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtHackMenu__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ccThGtHackMenu__FP6ccTscb);
+void ccThGtHackMenu(ccTscb* tsm)
+{
+    tsm->mask |= 2;
+    tsm->name = "GATE HACK";
+    ccLoadFLAddOne(&flGtHackMenu);
+    tsm->param[0] = 0;
+    for (;;) {
+        tsm->Breath(1);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtHackMenuDisp__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PersonalMenuT__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PartyMenuT__10ccMenuCtrlFv);
