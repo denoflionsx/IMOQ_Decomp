@@ -1,5 +1,6 @@
 #define CCCHAR_CHECK_ATTRIBUTE
 #define CCCLUMP_CHANGE_CLUT
+#define CCPARTICLE_FORCE_FIELD_CTOR
 
 #include "include_asm.h"
 #include "libvu0.h"
@@ -14,7 +15,10 @@
 #include "system/libcc3d.h"
 #include "system/libcc3d_eff.h"
 #include "system/libcc3d_clump.h"
+#include "system/libccs.h"
 #include "system/libccs2.h"
+#include "system/syslayer_ctor.h"
+#include "source/mother.h"
 #include "system/thread.h"
 
 class ccLayer;
@@ -317,6 +321,22 @@ extern ccChar* effAttributeGuardEntry[20];
 extern int strEffectStopFlag;
 extern ccLayer* effSBL;
 extern unsigned int effectSerialNum;
+extern ccParticleGenerator hitPhotonDummyG;
+extern ccEffect effWork[500];
+extern ccEffect2 effWork2[100];
+extern ccEffect effStrWork[50];
+extern ccAnmChunk* effTCDrillNut;
+extern ccAnmChunk* effTCDrillAct;
+extern ccStream* effTCDrillCcs;
+extern ccClutChunk* hitMarkStrClut;
+extern ccClutChunk* hitRingStrClut1;
+extern ccClutChunk* hitRingStrClut2;
+extern ccParticleForceField ccpfSmoke1;
+extern ccParticleForceField ccpfSmoke2;
+extern ccParticleForceField ccpfSmoke3;
+extern ccParticleForceField ccpfSmoke4;
+extern ccParticleGenerator ccpgPawSmoke;
+extern ccParticleGenerator hitPhotonDummyStrG;
 extern ccClutChunk* WoodClt1;
 extern ccClutChunk* WoodClt2;
 
@@ -570,10 +590,10 @@ ccEffectTbl effectStrTbl[4] = {
     { "particle", "CMP_x032", 0 },
     { 0, 0, 6 },
 };
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", ccpffpSmoke1);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", ccpffpSmoke2);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", ccpffpSmoke3);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", ccpffpSmoke4);
+ccParticleForceFieldParam ccpffpSmoke1 = { 1, 0, 6, 0, 0.0f, { 0.5f, 20.0f, 900.0f, 1.0f } };
+ccParticleForceFieldParam ccpffpSmoke2 = { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, -0.02f, 1.0f } };
+ccParticleForceFieldParam ccpffpSmoke3 = { 1, 0, 11, 0xFFD0, 0.0f, { 0.0f, 0.0f, 0.0f, 1.0f } };
+ccParticleForceFieldParam ccpffpSmoke4 = { 1, 0, 11, 0xFF80, 0.0f, { 0.0f, 0.0f, 0.0f, 1.0f } };
 INCLUDE_RODATA("asm/main/nonmatchings/source/effect", skillTornadeSmokePFF1);
 INCLUDE_RODATA("asm/main/nonmatchings/source/effect", skillTornadeSmokePFF2);
 INCLUDE_RODATA("asm/main/nonmatchings/source/effect", skillTornadeSmokePFF3);
@@ -591,8 +611,8 @@ int tableAbilityUpS4[7] = { 136, 5, 135, 137, 136, 138, 136 };
 int tableAbilityDownS1[7] = { 107, 0, 102, 104, 103, 105, 106 };
 int tableAbilityDownS2[7] = { 114, 110, 111, 112, 114, 113, 1 };
 int tableAbilityDownS3[7] = { 202, 198, 199, 43, 200, 201, 203 };
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", hitPhotonDummyF1);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", hitPhotonDummyF2);
+ccParticleForceFieldParam hitPhotonDummyF1 = { 1, 0, 1, 0, 0.0f, { -0.2f, 0.0f, 0.0f, 1.0f } };
+ccParticleForceFieldParam hitPhotonDummyF2 = { 1, 0, 6, 0, 0.0f, { 4.0f, 1.0f, 30.0f, 1.0f } };
 INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1810);
 INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1811);
 INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1812);
@@ -723,8 +743,171 @@ void ccThEffectStrDelete(void*)
     delete effcStr;
 }
 
+#ifdef NON_MATCHING
+// Retail copies the last SetFrame float argument after the frame constants.
+ccEffectCtrl::ccEffectCtrl(int sw)
+{
+    int i;
+    int j;
+    ccStream* ccs;
+    ccEffectTbl* et;
+
+    strFlag = sw;
+    if (strFlag) {
+        et = effectStrTbl;
+        for (i = 0; i < 3; i++) {
+            if (et[i].type != 6) {
+                ccs = ccStream::GetCCSAdrs(et[i].ccs);
+                adrs[i] = ccs->GetChunkAdrsF(et[i].anm, 0);
+            }
+        }
+        eff = effStrWork;
+        for (i = 0; i < 50; i++) {
+            eff[i].status = 0;
+            eff[i].effPtr = 0;
+            eff[i].layer = 0;
+        }
+        ccs = ccStream::GetCCSAdrs(et[0].ccs);
+        hitMarkStrClut = (ccClutChunk*)ccs->GetChunkAdrsF("CLT_x007c1", 0);
+        ccs = ccStream::GetCCSAdrs(et[1].ccs);
+        hitRingStrClut1 = (ccClutChunk*)ccs->GetChunkAdrsF("CLT_x037", 0);
+        hitRingStrClut2 = (ccClutChunk*)ccs->GetChunkAdrsF("CLT_x037c1", 0);
+        eff2 = 0;
+    }
+    else {
+        if (!game->area) {
+            et = effectTbl2;
+            j = 4;
+        }
+        else {
+            et = effectTbl;
+            j = 173;
+        }
+        for (i = 0; i < j; i++) {
+            if (et[i].type != 6) {
+                ccs = ccStream::GetCCSAdrs(et[i].ccs);
+                adrs[i] = ccs->GetChunkAdrsF(et[i].anm, 0);
+            }
+        }
+        if (game->area) {
+            ccs = ccStream::GetCCSAdrs(et[25].ccs);
+            WoodClt1 = (ccClutChunk*)ccs->GetChunkAdrsF("CLT_x036", 0);
+            WoodClt2 = (ccClutChunk*)ccs->GetChunkAdrsF("CLT_x036c1", 0);
+            ccs = ccStream::GetCCSAdrs("x703");
+            effTCDrillCcs = ccs;
+            effTCDrillNut = (ccAnmChunk*)ccs->GetChunkAdrsF("ANM_x703nut0", 0);
+            effTCDrillAct = (ccAnmChunk*)ccs->GetChunkAdrsF("ANM_x703atc0", 0);
+        }
+        eff = effWork;
+        for (i = 0; i < 500; i++) {
+            eff[i].status = 0;
+            eff[i].effPtr = 0;
+        }
+        eff2 = effWork2;
+        for (i = 0; i < 100; i++) {
+            eff2[i].status = 0;
+            eff2[i].effPtr = 0;
+        }
+        for (i = 0; i < 20; i++) {
+            effAttributeGuardEntry[i] = 0;
+        }
+        effSBL = new ccLayer(60, sysLayer.view);
+        effSBL->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+    }
+    ccpfSmoke1.param = &ccpffpSmoke1;
+    ccpfSmoke2.param = &ccpffpSmoke2;
+    ccpfSmoke3.param = &ccpffpSmoke3;
+    ccpfSmoke4.param = &ccpffpSmoke4;
+    ccpgSmoke.ff[0] = &ccpfSmoke1;
+    ccpgSmoke.ff[1] = &ccpfSmoke2;
+    ccpgSmoke.ff[2] = &ccpfSmoke3;
+    ccpgPawSmoke.ff[0] = &ccpfSmoke1;
+    ccpgPawSmoke.ff[1] = &ccpfSmoke2;
+    ccpgPawSmoke.ff[2] = &ccpfSmoke4;
+    if (strFlag) {
+        hitPhotonDummyStrG.ff[0] = new ccParticleForceField(&hitPhotonDummyF1);
+        hitPhotonDummyStrG.ff[1] = new ccParticleForceField(&hitPhotonDummyF2);
+    }
+    else {
+        hitPhotonDummyG.ff[0] = new ccParticleForceField(&hitPhotonDummyF1);
+        hitPhotonDummyG.ff[1] = new ccParticleForceField(&hitPhotonDummyF2);
+    }
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", __ct__12ccEffectCtrlFi);
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", __dt__12ccEffectCtrlFv);
+#endif
+ccEffectCtrl::~ccEffectCtrl()
+{
+    int i;
+    int j;
+    ccEffectTbl* et;
+    ccThunderBoltElement* bep;
+
+    if (strFlag) {
+        j = 50;
+        et = effectStrTbl;
+    }
+    else {
+        j = 500;
+        et = effectTbl;
+    }
+    for (i = 0; i < j; i++) {
+        if (eff[i].effPtr) {
+            switch (et[eff[i].id].type) {
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+                delete (ccEff*)eff[i].effPtr;
+                break;
+            case 1:
+                delete (ccAnm*)eff[i].effPtr;
+                break;
+            case 0:
+                delete (ccClump*)eff[i].effPtr;
+                break;
+            }
+        }
+    }
+    if (!strFlag) {
+        for (i = 0; i < 100; i++) {
+            if (eff2[i].effPtr) {
+                switch (eff2[i].id) {
+                case 0:
+                case 1:
+                    bep = (ccThunderBoltElement*)eff2[i].effPtr;
+                    if (bep) {
+                        delete bep;
+                    }
+                    break;
+                }
+            }
+        }
+    }
+    if (strFlag) {
+        // Retail checks the first force field before deleting the second.
+        if (hitPhotonDummyStrG.ff[0]) {
+            delete hitPhotonDummyStrG.ff[0];
+        }
+        if (hitPhotonDummyStrG.ff[0]) {
+            delete hitPhotonDummyStrG.ff[1];
+        }
+        hitPhotonDummyStrG.ff[0] = 0;
+        hitPhotonDummyStrG.ff[1] = 0;
+    }
+    else {
+        if (hitPhotonDummyG.ff[0]) {
+            delete hitPhotonDummyG.ff[0];
+        }
+        if (hitPhotonDummyG.ff[0]) {
+            delete hitPhotonDummyG.ff[1];
+        }
+        hitPhotonDummyG.ff[0] = 0;
+        hitPhotonDummyG.ff[1] = 0;
+        delete effSBL;
+        effSBL = 0;
+    }
+}
 void ccEffectCtrl::Main()
 {
     int i;
