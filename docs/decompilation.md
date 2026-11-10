@@ -3258,7 +3258,7 @@ constructor's inline definition is kept separate from the shared class declarati
 
 `source/evmng.cpp` reconstructs all 51 native bodies, including the event
 condition reader and the 166-command execution loop. Its partial integration
-links 39 compiler-exact functions (11,172 retail bytes) and retains 12 guarded
+links 40 compiler-exact functions (13,748 retail bytes) and retains 11 guarded
 drafts. Compiler-only and mwccgap placeholder comparisons independently
 preserve the selected matches. The linked main image also matches retail.
 
@@ -3350,3 +3350,10 @@ registration-count updater; these names are ours. The monster code is read
 inside each type branch, retaining the native load position. The final count
 update consumes the SPC count before reading the event manager count, as in
 the native code. Its field-dispatch jump table is now source-owned.
+
+The entry manager uses the matched SPC registry-ID accessor and the town-marker
+lookup pattern shared by dog, personal, and breeding code. Its typed marker
+lookup returns a position/rotation chunk. Event-position access and entry-type
+and boss-ID setters are inferred APIs; their names are ours. Enemy setup clears
+`ccEntryParam::param[2]`, and monster entry tests the unused sentinel before
+accepting types zero or one.
