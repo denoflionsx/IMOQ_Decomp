@@ -80,6 +80,8 @@ extern ccFileList flContMenu_378250;
 extern int compulsionGameOver;
 extern ccEvMsgData* evMsgTblM1[];
 extern ccEvMsgData* evMsgTblM1p[];
+extern ccEvMsgData* breedTeachMsgTbl[];
+extern ccEvMsgData* breedTeachMsgTbl2[];
 extern ccEvMsgData* spcMsgPartyOut10[];
 extern ccEvMsgData* spcMsgPartyOut11[];
 extern int* idolSubItemList[];
@@ -92,6 +94,7 @@ extern char* dialogOnOff;
 extern char* fountainNameStr;
 extern char* breedingMenuStr;
 extern char* shopStr;
+extern char* breederMenuStr;
 extern char* deadInfo;
 extern char* optionMenuHelp[];
 extern char* personalMenuHelp[];
@@ -4069,7 +4072,106 @@ void ccMenuCtrl::FairyshopMenu()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", BreederMenu__10ccMenuCtrlFv);
+// The grunty breeder: trade, or one of three lessons (the first town has its own wording).
+void ccMenuCtrl::BreederMenu()
+{
+    ccMenuList* ml;
+    char str[177];
+    short* dt;
+    ccCharBaseParam* base;
+    ccEvMsgData** msg;
+    int i;
+
+    ml = &menuList[menu];
+    switch (proccess) {
+    case 0:
+        cmndTargetFix = 1;
+        if (ccCheckTarget(cmndTarget) == 0) {
+            CloseMenu();
+            break;
+        }
+        str[0] = 0;
+        dt = ml->data;
+        ccKanjiStrcat(str, NextListName(dt), 16);
+        ccKanjiStrcat(str, ccKanjiStrSeparate(breederMenuStr, 0), 16);
+        ccKanjiStrcat(str, ccKanjiStrSeparate(breederMenuStr, 1), 16);
+        ccKanjiStrcat(str, ccKanjiStrSeparate(breederMenuStr, 2), 16);
+        menuKanji->Extract(str);
+        if (firstTime) {
+            base = cmndTarget->base;
+            if (base->msg) {
+                cmndTarget->EntryAffect(plw.pw, 14, 0, 0, 0);
+                msg = (ccEvMsgData**)base->msg;
+                OpenTalk(msg[game->server], cmndTarget->base->name);
+            }
+            ml->select = 0;
+        }
+        if (saveData->GetItemNum(0, 15, 49) <= 0) {
+            talkNum = 1;
+        }
+        else {
+            talkNum = 3;
+        }
+        mapStatus = 3;
+        SetMerchantCamera();
+        proccess++;
+        break;
+    case 1:
+        Select(0, 0, 0);
+        if (!cmndTarget) {
+            changeCamera(1);
+            mapStatus = 1;
+            CloseMenu();
+            ccMsg->Close();
+        }
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            if (ccCheckTarget(cmndTarget)) {
+                cmndTarget->EntryAffect(plw.pw, 0, 0, 0, 0);
+            }
+            changeCamera(1);
+            mapStatus = 1;
+            CloseMenu();
+            ccMsg->Close();
+        }
+        else if (i == saveData->assignPADok) {
+            if (ml->select) {
+                menuStatus = 3;
+                proccess++;
+            }
+            else {
+                ChangeMenu();
+                ccMsg->Close();
+            }
+        }
+        break;
+    case 2:
+        if (ccCheckTarget(cmndTarget)) {
+            cmndTarget->EntryAffect(plw.pw, 15, 0, 0, 0);
+            if (game->town == 1) {
+                OpenTalk(breedTeachMsgTbl[ml->select - 1], cmndTarget->base->name);
+            }
+            else {
+                OpenTalk(breedTeachMsgTbl2[ml->select - 1], cmndTarget->base->name);
+            }
+        }
+        else {
+            changeCamera(1);
+            mapStatus = 1;
+            CloseMenu();
+            ccMsg->Close();
+        }
+        proccess++;
+        break;
+    case 3:
+        if (ccMsg->Check(1)) {
+            menuStatus = 1;
+            proccess = 0;
+            firstTime = 0;
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GetItemMenu__10ccMenuCtrlFv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit13687);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit13688);
