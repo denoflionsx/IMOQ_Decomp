@@ -1408,7 +1408,37 @@ void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
     }
 }
 
-#ifdef NON_MATCHING
+// FAKEMATCH: these copies of ccSeOn and ccSeOnNote keep a dead store on the busy path, which
+// preserves retail's branch through the inlined exit.
+static inline void SeOnEv(int code)
+{
+    SETBL* se = &seData[code];
+    if (sceMSIn_PutMsg(msinCtxPtr, se->port, ((se->ch | 0xC0) & 0xFF) | ((se->progNo & 0x7F) << 8)) == 0) {
+        sceMSIn_PutMsg(msinCtxPtr, se->port, ((se->ch | 0x90) & 0xFF) | ((se->note & 0x7F) << 8) | ((se->velocity & 0x7F) << 16));
+    }
+    else {
+        code = 0;
+    }
+}
+
+static inline void SeOnNoteEv(int code, char note)
+{
+    SETBL* se;
+    if (note < 0) {
+        note = 0;
+    }
+    if (note > 127) {
+        note = 127;
+    }
+    se = &seData[code];
+    if (sceMSIn_PutMsg(msinCtxPtr, se->port, ((se->ch | 0xC0) & 0xFF) | ((se->progNo & 0x7F) << 8)) == 0) {
+        sceMSIn_PutMsg(msinCtxPtr, se->port, ((se->ch | 0x90) & 0xFF) | ((note & 0x7F) << 8) | ((se->velocity & 0x7F) << 16));
+    }
+    else {
+        code = 0;
+    }
+}
+
 void ccSndEvRequest(int cmd, int param1, int param2, int param3)
 {
     switch (cmd) {
@@ -1424,10 +1454,10 @@ void ccSndEvRequest(int cmd, int param1, int param2, int param3)
         break;
     case 4:
         if (param2 == -1) {
-            ccSeOn(param1);
+            SeOnEv(param1);
         }
         else {
-            ccSeOnNote(param1, param2);
+            SeOnNoteEv(param1, param2);
         }
         break;
     case 7:
@@ -1441,9 +1471,6 @@ void ccSndEvRequest(int cmd, int param1, int param2, int param3)
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccSndEvRequest__Fiiii);
-#endif
 
 INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2802);
 INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2803);
