@@ -1301,8 +1301,12 @@ void ccBoss08_c::OnThinkWander()
     }
     dirc[2] = moveDirc;
 }
-#ifdef NON_MATCHING
-// EntryFlash's float arguments load in a different order (float-node arena state).
+// Inferred inline API; the name is ours.
+static inline void FlashRows(int time, unsigned int color, float y, float h)
+{
+    scFadeDef->EntryFlash(time, color, 0.0f, y, 512.0f, h);
+}
+
 // Fades the orbiting eyes out, charges, then fires reflecting lasers at the party.
 void ccBoss08_c::OnThinkLaser()
 {
@@ -1394,7 +1398,7 @@ void ccBoss08_c::OnThinkLaser()
     case 4:
         if (count == 60) {
             m_genEnergy->ParticleKill();
-            scFadeDef->EntryFlash(10, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            FlashRows(10, 0x80E0FFFF, 0.0f, 384.0f);
             OffDraw();
             actProccess++;
         }
@@ -1476,9 +1480,6 @@ void ccBoss08_c::OnThinkLaser()
     }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss08_c", OnThinkLaser__10ccBoss08_cFv);
-#endif
 
 void ccBoss08_c::ChangeAction(short n, short forbid, int af)
 {
