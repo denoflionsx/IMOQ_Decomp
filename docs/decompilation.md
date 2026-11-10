@@ -3163,7 +3163,7 @@ constructor's inline definition is kept separate from the shared class declarati
 
 `source/evmng.cpp` reconstructs all 51 native bodies, including the event
 condition reader and the 166-command execution loop. Its partial integration
-links 21 compiler-exact functions (3,032 retail bytes) and retains 30 guarded
+links 22 compiler-exact functions (3,304 retail bytes) and retains 29 guarded
 drafts. Compiler-only and mwccgap placeholder comparisons independently
 preserve the selected matches. The linked main image also matches retail.
 
