@@ -100,8 +100,8 @@ public:
     {
         offsY = 0;
         posY = py;
-        moveY = StrRand(32) - 16;
-        time = StrRand(15) + 5;
+        moveY = rand() % 32 - 16;
+        time = rand() % 15 + 5;
         SetYH(py, ph);
     }
 }; /* size 0x64 */
@@ -126,6 +126,19 @@ public:
             noize[i].SetTex(fx, fy);
         }
     }
+    void Setup()
+    {
+        int i;
+        int py;
+        int ph;
+
+        for (i = 0; i < 8; i++) {
+            py = rand() % 50;
+            py += i * 48;
+            ph = rand() % 11 + 2;
+            noize[i].Setup(py, ph);
+        }
+    }
 }; /* size 0x320 */
 
 class ccRasterNoizeSDM_sc : public ccRasterNoizeSDM {
@@ -133,6 +146,10 @@ public:
     /* 0x320 */ ccStream* ccs;
     /* 0x324 */ unsigned char flag;
 
+    void SetFlag(int f)
+    {
+        flag = f;
+    }
     ccRasterNoizeSDM_sc(ccStream* stream, ccLayer* layer)
     {
         Init(layer);
@@ -150,9 +167,9 @@ public:
             if (!(ccs->ctrl & 1)) {
                 for (i = 0; i < 8; i++) {
                     if (noize[i].Ctrl()) {
-                        py = StrRand(50);
+                        py = rand() % 50;
                         py += i * 48;
-                        ph = StrRand(11) + 2;
+                        ph = rand() % 11 + 2;
                         noize[i].Setup(py, ph);
                     }
                 }
@@ -164,16 +181,7 @@ public:
     }
     void Enable()
     {
-        int i;
-        int py;
-        int ph;
-
-        for (i = 0; i < 8; i++) {
-            py = StrRand(50);
-            py += i * 48;
-            ph = StrRand(11) + 2;
-            noize[i].Setup(py, ph);
-        }
+        Setup();
         flag = 1;
     }
 }; /* size 0x328 */
@@ -192,6 +200,10 @@ public:
     /* 0x04 */ ccLayer* layer;
     /* 0x08 */ unsigned char flag;
 
+    void SetFlag(int f)
+    {
+        flag = f;
+    }
     ccBufferReverce_sc(ccStream* stream, ccLayer* l_layer)
     {
         ccs = stream;
@@ -221,6 +233,10 @@ public:
     ccLayer* GetLayer()
     {
         return layer;
+    }
+    void SetFlag(int f)
+    {
+        flag = f;
     }
     ccBufferSampling_sc(ccStream* stream, ccLayer* l_layer)
     {
@@ -1253,8 +1269,6 @@ static void Func_str8800(ccTscb* tscb)
     }
 }
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit2832_34E2B0);
-#ifdef NON_MATCHING
 static void Func_str9001sub(unsigned int eventExNoteParam, ccStrEffectCtrl* ectrl, ccStream* ccs)
 {
     unsigned int tim;
@@ -1267,20 +1281,20 @@ static void Func_str9001sub(unsigned int eventExNoteParam, ccStrEffectCtrl* ectr
             ectrl->rn->Enable();
             break;
         case 2:
-            ectrl->rn->flag = 0;
+            ectrl->rn->SetFlag(0);
             break;
         case 3:
-            ectrl->br->flag = 1;
+            ectrl->br->SetFlag(1);
             break;
         case 4:
-            ectrl->br->flag = 0;
+            ectrl->br->SetFlag(0);
             break;
         case 5:
             ectrl->bs->Enable(1.0f, 0.0f, 0x48808080);
             ectrl->bs->FadeIn(60);
             break;
         case 6:
-            ectrl->bs->flag = 2;
+            ectrl->bs->SetFlag(2);
             break;
         case 7:
             ectrl->fd->Entry(1, 0xFFFFFF, 0x80FFFFFF);
@@ -1295,9 +1309,6 @@ static void Func_str9001sub(unsigned int eventExNoteParam, ccStrEffectCtrl* ectr
         ectrl->fd->Entry(tim, 0xFFFFFF, 0x80FFFFFF);
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str9001sub__FUiP15ccStrEffectCtrlP8ccStream);
-#endif
 
 #ifdef NON_MATCHING
 static void Func_str9001(ccTscb* tscb)
