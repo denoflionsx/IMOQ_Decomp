@@ -498,6 +498,10 @@ GCMN's assembly-owned player BSS exports `plw`. Main resolves it through the
 joint link; its former fixed import has been removed. The 14 HI16/LO16 pairs
 in retail `.relmain` retain `plw + 0x20` for `PLWORK::pw`. Main's relocation
 overrides reproduce those records for camera, sound, and event code.
+GCMN also exports `ccPartyManager` and `ccSpcManager` from its reconstructed
+party/SPC units. All 89 retail HI16/LO16 pairs to those objects are preserved:
+72 existing pairs were verified and 17 missing pairs were restored. Their
+member addends stay within the retail object sizes; main adds no definitions.
 
 Two alignment adjustments remain explicit:
 
@@ -3326,3 +3330,8 @@ fallback reads `*base` (`&Btime`) in its branch, which leaves the dead `c.eq.s` 
 `Btime` calls. A member `Spline` declaration also matches kyvia01 and kyvia02, but in
 kyvia03 it moves `ThunderDmg`'s float-argument copies, so the inline is file-static. `effEvolvePG` and `ccEffect::InitEffect` matched once the copy
 went through a value-parameter inline and the vector clears used `ZeroVector`.
+
+The guarded condition reader uses the verified game-scene, event-status, and
+flag accessors from `CheckCurrentOpen`. Its BBS state check uses the `SaveOf`
+and `BbsFlag` inline APIs from the matched BBS controller. These changes improve
+the draft comparison; `CheckOpen` remains an assembly fallback in the link.
