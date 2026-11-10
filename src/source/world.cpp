@@ -8,11 +8,17 @@
 #include "source/fractal.h"
 #include "source/mother.h"
 #include "source/snow.h"
+#include "source/tobj.h"
 #include "source/world.h"
 #include "source/world_man.h"
+#include "system/font.h"
 #include "system/libcc3d.h"
+#include "system/libcc3d_eff.h"
+#include "system/libcc3d_tex.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
+#include "system/sprite.h"
+#include "system/syslayer.h"
 
 class NAME_TABLE {
 public:
@@ -39,7 +45,86 @@ WORLD::~WORLD()
 {
     Quit();
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", Quit__5WORLDFv);
+void WORLD::Quit()
+{
+    int i;
+    int j;
+
+    delete mirageWall;
+    delete field;
+    delete minimap;
+    delete minimap2;
+    delete kanji;
+    delete eff2d;
+    delete cmnEff;
+    if (worldman->GetWeather() == 2 || worldman->GetWeather() == 3) {
+        for (i = 0; i < 50; i++) {
+            delete rain[i].eff;
+            delete rain[i].mark;
+        }
+    }
+    if (worldman->GetWeather() == 3) {
+        delete thunder.eff[0];
+        delete thunder.eff[1];
+        delete thunder.eff[2];
+        delete thunder.eff[3];
+    }
+    for (i = 0; i < 40; i++) {
+        for (j = 0; j < 40; j++) {
+            delete chip[i][j];
+            if (fobj[i][j] != 0) {
+                delete fobj[i][j];
+            }
+        }
+    }
+    for (i = 0; i < 40; i++) {
+        for (j = 0; j < 40; j++) {
+            if (fcover[i][j] != 0) {
+                delete fcover[i][j];
+            }
+        }
+    }
+    for (i = 0; i < 200; i++) {
+        if (fobj2[i] != 0) {
+            delete fobj2[i];
+        }
+    }
+    delete waterSurface;
+    delete waterSurface2;
+    delete waterSurface3;
+    for (i = 0; i < 5; i++) {
+        delete BG[i];
+    }
+    if (fieldType == 6) {
+        delete BG[5];
+    }
+    delete tobj;
+    delete bird;
+    delete worldman->mapLayer;
+    delete lgtAnm;
+    if ((worldman->GetTime() == 2 || isHacked == 3) && worldman->GetFieldType() != 9) {
+        for (i = 0; i < 5; i++) {
+            delete firefly[i];
+        }
+    }
+    if (worldman->GetFieldType() == 9) {
+        for (i = 0; i < 15; i++) {
+            delete firefly2[i];
+        }
+    }
+    delete lensflare;
+    delete texChunk;
+    if (worldman->GetWeather() == 4 || worldman->GetWeather() == 5) {
+        for (i = 0; i < 200; i++) {
+            delete snow[i];
+        }
+    }
+    if (fieldType == 0) {
+        for (i = 0; i < 200; i++) {
+            delete snow[i];
+        }
+    }
+}
 void CalcObjectVertexColor(float* amb, ccStream* ccs, ccObj* obj, ccDistantLight* light)
 {
     int i;

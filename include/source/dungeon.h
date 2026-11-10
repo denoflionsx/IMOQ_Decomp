@@ -23,13 +23,18 @@ class ccDirectLight;
 class ccKanji;
 class ccTexChunk;
 
+#ifndef CCBUFFPOS_DEFINED
+#define CCBUFFPOS_DEFINED
 class ccBuffPos {
 public:
     /* 0x00 */ signed short x;
     /* 0x02 */ signed short y;
 }; /* size 0x4 */
 typedef char check_size_ccBuffPos[sizeof(ccBuffPos) == 0x4 ? 1 : -1];
+#endif
 
+#ifndef CCTEXCHUNKDESC_DEFINED
+#define CCTEXCHUNKDESC_DEFINED
 class ccTexChunkDesc {
 public:
     /* 0x00 */ unsigned short flag;
@@ -41,6 +46,7 @@ public:
     /* 0x08 */ ccBuffPos pos[4];
 }; /* size 0x18 */
 typedef char check_size_ccTexChunkDesc[sizeof(ccTexChunkDesc) == 0x18 ? 1 : -1];
+#endif
 
 class MAP_INFO {
 public:
