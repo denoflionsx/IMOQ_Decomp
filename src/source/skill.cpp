@@ -2395,32 +2395,34 @@ void ccSkill::RecoverySystem()
     }
 }
 
-#ifdef NON_MATCHING
+// Retail DWARF omits START because it is fully propagated.
 void ccSkill::TornadoSystem()
 {
-    sceVu0FVECTOR offset;
-    int TC9;
-    int TC8;
-    int TC7;
-    int TC6;
-    int TC5;
-    int TC4;
-    int TC3;
-    int TC2;
-    int TC1;
-    int LAG;
+    int START;
     int BLUR;
-    BLUR = 40;
-    LAG = 30;
-    TC1 = 35;
-    TC2 = 40;
-    TC3 = 45;
-    TC4 = 50;
-    TC5 = 55;
-    TC6 = 60;
-    TC7 = 65;
-    TC8 = 70;
-    TC9 = 75;
+    int LAG;
+    int TC1;
+    int TC2;
+    int TC3;
+    int TC4;
+    int TC5;
+    int TC6;
+    int TC7;
+    int TC8;
+    int TC9;
+    sceVu0FVECTOR offset;
+    START = 30;
+    BLUR = START + 10;
+    LAG = 5;
+    TC1 = START + LAG;
+    TC2 = TC1 + LAG;
+    TC3 = TC2 + LAG;
+    TC4 = TC3 + LAG;
+    TC5 = TC4 + LAG;
+    TC6 = TC5 + LAG;
+    TC7 = TC6 + LAG;
+    TC8 = TC7 + LAG;
+    TC9 = TC8 + LAG;
     if (count == 0) {
         switch (param->type & 0xFC) {
         case 4:
@@ -2447,18 +2449,18 @@ void ccSkill::TornadoSystem()
         }
         else {
             endFlag = 1;
-            if (creator && (type == 0 || type == 2)) {
+            if (creator != 0 && (type == 0 || type == 2)) {
                 creator->skillID = 0;
                 creator->skillStatus = 0;
             }
         }
     }
-    if (m_effElm && level >= 3) {
-        if (m_effElm->m_delFlag) {
+    if (m_effElm != 0 && level >= 3) {
+        if (m_effElm->m_delFlag != 0) {
             m_effElm = 0;
             holdFlag = 0;
             endFlag = 1;
-            if (creator && (type == 0 || type == 2)) {
+            if (creator != 0 && (type == 0 || type == 2)) {
                 creator->skillID = 0;
                 creator->skillStatus = 0;
             }
@@ -2469,11 +2471,11 @@ void ccSkill::TornadoSystem()
             ZERO_VECTOR(offset);
             effSkillTornadeSmoke(tPos, offset, param->type & 0xFC, level);
         }
-        else if (count == LAG) {
+        else if (count == START) {
             int sndcode[4] = { 59, 59, 60, 61 };
             ccSeOn3D(sndcode[level - 1], tPos);
             effSkillTornadeRingsPos(tPos, param->type & 0xFC, level);
-            if (creator && (type == 0 || type == 2)) {
+            if (creator != 0 && (type == 0 || type == 2)) {
                 creator->skillID = 0;
                 creator->skillStatus = 0;
             }
@@ -2496,9 +2498,6 @@ void ccSkill::TornadoSystem()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", TornadoSystem__7ccSkillFv);
-#endif
 
 void ccSkill::FallSystem()
 {
