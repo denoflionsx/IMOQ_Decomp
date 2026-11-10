@@ -128,9 +128,10 @@ def dropped_rodata(elf, functions, keep):
 
 
 def bind_literals(data, literals):
-    """Resolve fallback labels to unique, live compiler literals in the same TU."""
+    """Share identical compiler literals and assembly fallbacks within a partial TU."""
     elf = read_elf(data)
     sections = list(elf.iter_sections())
+    entries = list(symbols(elf))
     references, used, relocated = set(), set(), set()
     for section in sections:
         if section['sh_type'] != 'SHT_REL':
@@ -145,15 +146,38 @@ def bind_literals(data, literals):
             references.add(relocation['r_info_sym'])
             used.add(table.get_symbol(relocation['r_info_sym'])['st_shndx'])
     pooled = {}
-    for _, symbol in symbols(elf):
+    for _, symbol in entries:
         index = symbol['st_shndx']
         if (symbol.name.startswith('@') and index in used and index not in relocated
                 and isinstance(index, int) and sections[index].name == '.rodata' and symbol['st_value'] == 0):
             pooled.setdefault(sections[index].data(), set()).add(index)
-    # bind_placeholders handles literals that only INCLUDE_RODATA defines.
-    placeholders = {symbol.name for _, symbol in symbols(elf) if isinstance(symbol['st_shndx'], int)}
+    placeholders = {symbol.name: symbol for _, symbol in entries if isinstance(symbol['st_shndx'], int)}
+    literal_counts = Counter(literals.values())
+    owners = {}
+    for name, symbol in placeholders.items():
+        index = symbol['st_shndx']
+        value = literals.get(name)
+        if (value and literal_counts[value] == 1 and value.endswith(b'\0') and all(32 <= byte < 127 for byte in value[:-1])
+                and index not in relocated and sections[index].name == '.rodata'
+                and symbol['st_value'] == 0 and symbol['st_size'] == sections[index]['sh_size']
+                and sections[index].data()[:len(value)] == value and not any(sections[index].data()[len(value):])):
+            owners.setdefault(value, set()).add(index)
+    folded = {}
+    for value, candidates in pooled.items():
+        targets = owners.get(value, set()) - candidates
+        if len(candidates) != 1 or len(targets) != 1:
+            continue
+        source, target = next(iter(candidates)), next(iter(targets))
+        if sections[target]['sh_addralign'] >= sections[source]['sh_addralign']:
+            folded[source] = target
+    if folded:
+        for offset, symbol in entries:
+            if symbol['st_shndx'] in folded:
+                struct.pack_into('<H', data, offset + 14, folded[symbol['st_shndx']])
+        rename_sections(data, dict.fromkeys(folded, '.discard'))
+        pooled = {value: {folded.get(index, index) for index in indices} for value, indices in pooled.items()}
     bound = set()
-    for index, (offset, symbol) in enumerate(symbols(elf)):
+    for index, (offset, symbol) in enumerate(entries):
         if index not in references or symbol['st_shndx'] != 'SHN_UNDEF' or symbol.name not in literals:
             continue
         value = literals[symbol.name]

@@ -183,6 +183,12 @@ public:
     /* 0x74 */ ccStream* Effccsc;
     /* 0x78 */ ccClump* EffCmp;
 
+    // Inferred flag setter.
+    void SetEnyFlg(unsigned char flag)
+    {
+        EnyFlg = flag;
+    }
+
     ccEffSamonRing(float* VP, float* VR, float* VS, int Mode);
     virtual ~ccEffSamonRing();
     virtual void Draw();
@@ -225,7 +231,7 @@ public:
         scale[0] = scale[1] = scale[2] = param[0];
         scale[3] = 1.0f;
         m_ring = new ccEffSamonRing(pos, dirc, scale, type);
-        m_ring->EnyFlg = 1;
+        m_ring->SetEnyFlg(1);
         m_scale = param[0];
         m_scaleSpd = param[1];
         m_maxScale = param[2];
@@ -1806,13 +1812,12 @@ ccEffSamonRing::~ccEffSamonRing()
 }
 
 
-#ifdef NON_MATCHING
 void ccEffSamonRing::SetModel(int Mode)
 {
 
     switch (Mode) {
-    case 0xA1:
     case 0x20:
+    case 0xA1:
         CMPSTR = "CMP_x030";
         CLUT = "CLT_x030";
         CLUTSTR = "CLT_x030";
@@ -1847,8 +1852,8 @@ void ccEffSamonRing::SetModel(int Mode)
         CLUT = "CLT_x030";
         CLUTSTR = "CLT_x030c6";
         break;
-    case 0xA8:
     case 0x21:
+    case 0xA8:
         CMPSTR = "CMP_x031";
         CLUT = "CLT_x031";
         CLUTSTR = "CLT_x031";
@@ -1886,8 +1891,8 @@ void ccEffSamonRing::SetModel(int Mode)
     case 0x22:
         CMPSTR = "CMP_x032";
         break;
-    case 0xAF:
     case 0x23:
+    case 0xAF:
         CMPSTR = "CMP_x033";
         CLUT = "CLT_x033";
         CLUTSTR = "CLT_x033";
@@ -1922,8 +1927,8 @@ void ccEffSamonRing::SetModel(int Mode)
         CLUT = "CLT_x033";
         CLUTSTR = "CLT_x033c6";
         break;
-    case 0xBE:
     case 0x2A:
+    case 0xBE:
         CMPSTR = "CMP_x037";
         CLUT = "CLT_x037";
         CLUTSTR = "CLT_x037";
@@ -1958,8 +1963,8 @@ void ccEffSamonRing::SetModel(int Mode)
         CLUT = "CLT_x037";
         CLUTSTR = "CLT_x037c6";
         break;
-    case 0xC5:
     case 0x2B:
+    case 0xC5:
         CMPSTR = "CMP_x038";
         CLUT = "CLT_x003";
         CLUTSTR = "CLT_x003";
@@ -1996,13 +2001,11 @@ void ccEffSamonRing::SetModel(int Mode)
         break;
     }
     CCSSTR = "particle";
-    if (((Mode >= 0xA1) && (Mode < 0xA8)) || ((Mode >= 0xAF) && (Mode < 0xB6)) || ((Mode >= 0xBE) && (Mode < 0xC5)) || ((Mode >= 0xC5) && (Mode < 0xCC))) {
+    if (((Mode >= 0xA1) && (Mode <= 0xA7)) || ((Mode >= 0xAF) && (Mode <= 0xB5)) || ((Mode >= 0xBE) && (Mode <= 0xC4)) || ((Mode >= 0xC5) && (Mode <= 0xCB))) {
         CCSSTR = "xeffect";
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", SetModel__14ccEffSamonRingFi);
-#endif
+
 
 ccEffSamonRing::ccEffSamonRing(float* VP, float* VR, float* VS, int Mode)
 {
@@ -2505,16 +2508,13 @@ ccBossEffExplode::~ccBossEffExplode()
     delete cmpDome;
 }
 
-#ifdef NON_MATCHING
 void ccBossEffExplode::Draw()
 {
     int aws;
     sceVu0FVECTOR dirc;
     sceVu0FVECTOR s;
     aws = anm->AnimateForward();
-    s[0] = 5.0f;
-    s[1] = 5.0f;
-    s[2] = 5.0f;
+    s[0] = s[1] = s[2] = 5.0f;
     s[3] = 1.0f;
     scale[0] += 1.5f;
     scale[1] += 1.5f;
@@ -2534,9 +2534,7 @@ void ccBossEffExplode::Draw()
         m_bEnabled = 0;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__16ccBossEffExplodeFv);
-#endif
+
 
 ccBossEffBlazeMissile::~ccBossEffBlazeMissile()
 {
@@ -8770,14 +8768,12 @@ int ccBossEffMagicalBallCreate(float ren, float* pos, ccBossBlur* blur, int (*cb
     return RegisterBossEff(new ccBossEffMagicalBall(ren, pos, blur, cbFunc));
 }
 
-#ifdef NON_MATCHING
+#pragma inline_depth(4)
 int ccBossEffDeadCreate(float* pos, float* ran, int time)
 {
     return RegisterBossEff(new ccBossEffDead(pos, ran, time));
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", ccBossEffDeadCreate__FPfPfi);
-#endif
+
 
 int ccBossEffRockTowerCreate(float* pos, int num)
 {
@@ -8789,14 +8785,12 @@ int ccBossEffForceGeneratorCreate(float* pos, float* dirc, float velocity, float
     return RegisterBossEff(new ccBossEffBrightMagicSquare(pos, dirc, velocity, genR, outR, num, life, type));
 }
 
-#ifdef NON_MATCHING
 int ccBossEffAutoSamonRingCreate(float* pos, float* dirc, float* param, int type)
 {
     return RegisterBossEff(new ccBossEffAutoSamonRing(pos, dirc, param, type));
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", ccBossEffAutoSamonRingCreate__FPfPfPfi);
-#endif
+#pragma inline_depth(smart)
+
 
 #ifdef NON_MATCHING
 int ccBossEffFinalPhotonFlashCreate(float* pos)
@@ -8949,14 +8943,14 @@ int ccBossEffPhantomCreate(float* pos, float dirc)
     return RegisterBossEff(new ccBossEffPhantom(pos, dirc));
 }
 
-#ifdef NON_MATCHING
 int ccBossEffWaveCreate(float* pos, void (*func)(ccAnm*, float*))
 {
-    return RegisterBossEff(new ccBossEffWave(pos, func));
+    ccBossEffWave* n;
+
+    n = new ccBossEffWave(pos, func);
+    return RegisterBossEff(n);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", ccBossEffWaveCreate__FPfPFP5ccAnmPf_v);
-#endif
+
 
 #ifdef NON_MATCHING
 int ccBossEffFlushCreate(float* pos, float ss, float es)
