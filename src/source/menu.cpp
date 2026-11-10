@@ -225,6 +225,11 @@ static inline ccItemList* ItemListOf(ccSaveData* s, int id)
     return s->itemList[id];
 }
 
+static inline char* ImpItemListOf(ccSaveData* s)
+{
+    return s->impItemList;
+}
+
 static inline ccItemList* PlItemListOf(ccSaveData* s)
 {
     return s->plItemList;
@@ -1019,7 +1024,80 @@ void ccMenuCtrl::SetItemList(int sid, int ca, ccItemList* itlist, int flag)
         }
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SetImportantItemList__10ccMenuCtrlFiP10ccItemListi);
+// Lists the key items held in tab ca; key items are category 15, numbered by slot.
+void ccMenuCtrl::SetImportantItemList(int ca, ccItemList* itlist, int flag)
+{
+    char* il;
+    int in;
+    int i;
+    ccMenuList* ml;
+    int sel;
+
+    il = ImpItemListOf(saveData);
+    in = 0;
+    for (i = 0; i < 291; i++) {
+        itlist[i].category = -1;
+        itlist[i].id = -1;
+        itlist[i].num = 0;
+        if (il[i] > 0) {
+            switch (ca) {
+            case 0:
+                if ((i >= 42 && i <= 73) || i >= 281) {
+                    itlist[in].category = 15;
+                    itlist[in].id = i;
+                    itlist[in].num = il[i];
+                    in++;
+                }
+                break;
+            case 1:
+                if (i >= 26 && i < 42) {
+                    itlist[in].category = 15;
+                    itlist[in].id = i;
+                    itlist[in].num = il[i];
+                    in++;
+                }
+                break;
+            case 2:
+                if (i >= 0 && i < 26) {
+                    itlist[in].category = 15;
+                    itlist[in].id = i;
+                    itlist[in].num = il[i];
+                    in++;
+                }
+                break;
+            case 3:
+                if (i >= 273 && i < 281) {
+                    itlist[in].category = 15;
+                    itlist[in].id = i;
+                    itlist[in].num = il[i];
+                    in++;
+                }
+                break;
+            }
+        }
+    }
+    if (flag) {
+        ml = &menuList[menu];
+        ml->my = in;
+        if (ml->my <= 0) {
+            ml->my = 1;
+        }
+        sel = ml->select - ml->dy;
+        if (ml->my - ml->y < ml->dy) {
+            ml->dy = ml->my - ml->y;
+            if (ml->dy < 0) {
+                ml->dy = 0;
+            }
+        }
+        ml->select = ml->dy + sel;
+        if (ml->select > ml->my - 1) {
+            ml->select = ml->my - 1;
+        }
+        else if (ml->select < 0) {
+            ml->select = 0;
+        }
+    }
+}
 // As SetItemList, from the shared storage.
 void ccMenuCtrl::SetPlItemList(int ca, ccItemList* itlist, int flag)
 {
