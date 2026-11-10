@@ -33,6 +33,7 @@ extern ccChar* cmndEneRoot;
 extern ccChar* cmndPcRoot;
 extern int ocarinaUseFlag;
 extern int partyStrategy;
+extern float aiOpenDirc;
 extern short spcBattleCondition;
 extern int checkSkillOtherSPCFlag;
 extern int SkillDamageValueAttributeCritical;
@@ -641,7 +642,111 @@ void ccAI::LeavePlayer()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", FollowTarget__4ccAIFP6ccChar);
+// Faces target and starts or stops moving toward it, detouring around obstacles: by path
+// finding in dungeons, by the open direction CheckFrontObstacleF reports on fields.
+void ccAI::FollowTarget(ccChar* target)
+{
+    sceVu0FVECTOR ap;
+    sceVu0FVECTOR tp;
+    sceVu0FVECTOR posP;
+    sceVu0FVECTOR dirc;
+    short ds;
+
+    if (ccCheckTarget(target) != 0) {
+        sceVu0CopyVector(posP, bodyPtr->posP);
+        sceVu0CopyVector(dirc, bodyPtr->dirc);
+        sceVu0CopyVector(tp, target->pos);
+        ccTransPosW2P(tp, tp);
+        sceVu0SubVector(ap, tp, posP);
+        ds = RAD2DEG(atan2f(ap[1], ap[0]));
+        ds += 0x4000;
+        dircTg = DEG2RAD(ds);
+        ap[2] = 0.0f;
+        distTg = (int)(sqrtf(sceVu0InnerProduct(ap, ap)) - bodyPtr->GetBaseParam()->width - target->GetBaseParam()->width);
+        if (((ccSpcChar*)bodyPtr)->CheckAction(2) && distTg > param->noTurnRange) {
+            dirc[2] = dircTg;
+        }
+        switch (game->area) {
+        case 2:
+            if (CheckFrontObstacle(dirc[2])) {
+                sceVu0FVECTOR s;
+                sceVu0FVECTOR g;
+
+                sceVu0CopyVector(s, bodyPtr->pos);
+                sceVu0CopyVector(g, target->pos);
+                if (navi.PathFindingInDungeon(s, g)) {
+                    return;
+                }
+                if (((ccSpcChar*)bodyPtr)->moveFlag) {
+                    SetMoveRun(this, 0);
+                }
+                return;
+            }
+            break;
+        case 1: {
+            int n;
+            sceVu0FVECTOR g;
+
+            sceVu0CopyVector(g, target->pos);
+            n = CheckFrontObstacleF(g);
+            if (n > 0) {
+                if (detourCnt <= 0) {
+                    dirc[2] = aiOpenDirc;
+                    sceVu0CopyVector(bodyPtr->dirc, dirc);
+                    if (n == 2) {
+                        detourCnt = 60;
+                    }
+                    else if (detourCnt <= 0) {
+                        detourCnt = 30;
+                    }
+                }
+                else if (n == 2) {
+                    detourCnt = 60;
+                }
+            }
+            else if (n == 0 && detourCnt > 5) {
+                detourCnt = 5;
+            }
+            break;
+        }
+        }
+        if (bodyPtr->skillID <= 1 && detourCnt <= 0) {
+            sceVu0CopyVector(bodyPtr->dirc, dirc);
+        }
+        if (mode == 2) {
+            if (((ccSpcChar*)bodyPtr)->moveFlag) {
+                if (distTg < param->stopRange) {
+                    SetMoveRun(this, 0);
+                    return;
+                }
+                if (DistanceToTarget(getPartyMenberChar(0)) >= param->territory) {
+                    SetMoveRun(this, 0);
+                    return;
+                }
+                ((ccSpcChar*)bodyPtr)->runFlag = 1;
+                return;
+            }
+            if (((ccSpcChar*)bodyPtr)->CheckAction(1) && (distTg > param->stopRange || DistanceToTarget(getPartyMenberChar(0)) < param->territory)) {
+                ((ccSpcChar*)bodyPtr)->moveFlag = 1;
+                ((ccSpcChar*)bodyPtr)->runFlag = 1;
+            }
+        }
+        else {
+            if (((ccSpcChar*)bodyPtr)->moveFlag) {
+                if (distTg < param->stopRange) {
+                    SetMoveRun(this, 0);
+                    return;
+                }
+                ((ccSpcChar*)bodyPtr)->runFlag = 1;
+                return;
+            }
+            if (((ccSpcChar*)bodyPtr)->CheckAction(1) && distTg > param->attackRange) {
+                ((ccSpcChar*)bodyPtr)->moveFlag = 1;
+                ((ccSpcChar*)bodyPtr)->runFlag = 1;
+            }
+        }
+    }
+}
 void ccAI::FollowTargetTown(ccChar* target)
 {
     sceVu0FVECTOR ap;
