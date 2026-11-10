@@ -85,6 +85,13 @@ extern char* openTrapBoxMessages[];
 extern char* gratsLevelUpMessages[];
 extern char* openTreasureBoxMessages[];
 extern char* walkingTalkMessages[][3];
+extern char* chatCmdStandbyAcceptMessages[];
+extern char* chatCmdUseAllAttackSkillAcceptMessages[][3];
+extern char* chatCmdUsePhysicalSkillAcceptMessages[];
+extern char* chatCmdUseMagicSkillAcceptMessages[];
+extern char* chatCmdNotUseSkillAcceptMessages[];
+extern char* chatCmdBuffAcceptMessages[];
+extern char* chatCmdDebuffAcceptMessages[];
 extern char* smallDamagedMessages[][3];
 extern char* damagedMessages[][3];
 extern char* fatalDamagedMessages[][3];
@@ -243,6 +250,41 @@ static inline int MsgID(ccAI* a)
 static inline ccAISysMsg* SearchMsg(unsigned int n, unsigned short r)
 {
     return ccAISys->SearchMessage(n, r);
+}
+
+// Inferred inline APIs for the per-command acknowledgements; the names are ours.
+static inline void SayLine(ccAI* a, char** table)
+{
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)a->bodyPtr;
+    if (bp->partyFlag == 1) {
+        a->ChatMessage(table[a->MessageIndex()], 0, 0, 0);
+    }
+}
+
+static inline void SkillUseAccept(ccAI* a)
+{
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)a->bodyPtr;
+    if (bp->partyFlag == 1) {
+        switch (a->chatCmd) {
+        case 0:
+            a->ChatMessage(chatCmdUseAllAttackSkillAcceptMessages[a->MessageIndex()][(rand() >> 3) % 3], 0, 0, 0);
+            break;
+        case 13:
+            if ((rand() >> 3) & 7) {
+                a->ChatMessage(chatCmdUsePhysicalSkillAcceptMessages[a->MessageIndex()], 0, 0, 0);
+            }
+            break;
+        case 14:
+            if ((rand() >> 3) & 7) {
+                a->ChatMessage(chatCmdUseMagicSkillAcceptMessages[a->MessageIndex()], 0, 0, 0);
+            }
+            break;
+        }
+    }
 }
 
 static inline ccDummyPosChunk* NaviPoint(char* name)
@@ -3847,7 +3889,48 @@ void ccAI::ChatMessageEnteredTown()
         }
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageChatCmdAccept__4ccAIFi);
+// Acknowledges chat command cmd with the line that fits it.
+void ccAI::ChatMessageChatCmdAccept(int cmd)
+{
+    switch (cmd) {
+    case 4:
+    case 10:
+        SayLine(this, chatCmdStandbyAcceptMessages);
+        break;
+    case 17:
+        SayLine(this, chatCmdDebuffAcceptMessages);
+        break;
+    case 18:
+        SayLine(this, chatCmdBuffAcceptMessages);
+        break;
+    case 0:
+    case 13:
+    case 14:
+        SkillUseAccept(this);
+        break;
+    case 15:
+        SayLine(this, chatCmdNotUseSkillAcceptMessages);
+        break;
+    case 16:
+        ChatMessageHealPlzAccept();
+        break;
+    case 5:
+        ChatMessageSkillAccept();
+        break;
+    case 11:
+        ChatMessageAssignAccept();
+        break;
+    case 1:
+    case 2:
+    case 3:
+    case 7:
+    case 8:
+    case 9:
+    default:
+        ChatMessageAccept();
+        break;
+    }
+}
 // Comments on every third hit taken. When the hit leaves HP under a third, schedules the delayed
 // 0x10016 note to itself; a light hit cancels it.
 void ccAI::ChatMessageDamage(int dmg)
