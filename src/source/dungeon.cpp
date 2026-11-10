@@ -7837,12 +7837,23 @@ void DUNGEON::DrawBG(int here)
     }
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9013);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9014);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9015);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9016);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9017);
-#ifdef NON_MATCHING
+// Block indices of two map-space offsets. Both arguments are evaluated before either conversion, x last.
+// Inferred inline; the name is ours.
+static inline void MapBlockOf(int& bx, int& by, float y, float x)
+{
+    bx = (int)(x / 750.0f);
+    by = (int)(y / 750.0f);
+}
+
+// Pixel data of a loaded texture chunk. Inferred inline; the name is ours.
+static inline unsigned char* TextureDataOf(ccTexChunk* tex)
+{
+    if (tex->bltData) {
+        return (unsigned char*)tex->bltData->dataAdrs;
+    }
+    return 0;
+}
+
 void DUNGEON::Draw()
 {
     int i;
@@ -7865,9 +7876,10 @@ void DUNGEON::Draw()
 
     GetRoom2DPos(pos2d);
     sceVu0CopyVector(p, plw.pw->pos);
-    xp = (int)((30000.0f + p[0]) / 750.0f);
-    yp = (int)((30000.0f + -1.0f * p[1]) / 750.0f);
-    here = realmap[level][(int)(p[0] / 750.0f)][(int)(p[1] / 750.0f)].here;
+    MapBlockOf(xp, yp, 30000.0f + -1.0f * p[1], 30000.0f + p[0]);
+    xp = (int)(p[0] / 750.0f);
+    yp = (int)(p[1] / 750.0f);
+    here = realmap[level][xp][yp].here;
     worldman->Get2DPos(p, postmp);
     DrawBG(here);
     worldman->SetActiveLayer(1);
@@ -7894,16 +7906,12 @@ void DUNGEON::Draw()
     }
     MoveDoor(here);
     worldman->SetActiveLayer(1);
-    if (MakeMiniMap(here)) {
+    ret = MakeMiniMap(here);
+    if (ret) {
         tex = (ccTexChunk*)ccs->GetChunkAdrsF("TEX_xdsmap02", 0);
-        if (tex->bltData) {
-            texp = (unsigned char*)tex->bltData->dataAdrs;
-        }
-        else {
-            texp = 0;
-        }
+        texp = TextureDataOf(tex);
         for (j = 0; j < 200; j++) {
-            for (i = 0, k = 199; i < 200; i++, k--) {
+            for (k = 199, i = 0; i < 200; k--, i++) {
                 switch (smallmap[level][i][j]) {
                 case 1:
                     texp[(255 - (j + 12)) * 256 + k + 12] = 0xFF;
@@ -7922,12 +7930,9 @@ void DUNGEON::Draw()
         }
     }
     if (room[level][here]) {
-        bgcol = fog;
-        if (bgcol != ccSys->bgColor) {
-            bgcol &= 0xFFFFFF;
-            ccSys->bgColor = bgcol;
-            *(unsigned long*)&ccSys->db.clear0.rgbaq = *(unsigned long*)&ccSys->db.clear1.rgbaq =
-                (unsigned long)(ccSys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
+        bgcol = ccSys->bgColor;
+        if (fog != bgcol) {
+            SetBgColor(ccSys, fog);
         }
         if (roomEnterFlag) {
             SetPathFindingMap();
@@ -7948,9 +7953,6 @@ void DUNGEON::Draw()
     }
     worldman->SetActiveLayer(0);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", Draw__7DUNGEONFv);
-#endif
 
 void DUNGEON::SetCenter(float x, float y)
 {
