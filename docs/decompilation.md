@@ -491,6 +491,10 @@ Remaining addresses come from Splat, shared linker constants in
 `config/undefined_syms.txt`, and explicit per-image `*.imports.txt` files.
 Unknown references, address conflicts, and linker warnings fail.
 
+`main.imports.txt` defines `D_0`, the VU1 microprogram entry at address zero that
+`ccSetMatrixPacket` starts with MSCAL. It is a fixed VU memory address, so it stays out of
+`undefined_syms.txt`: Splat would otherwise symbolize every zero data word as `D_0`.
+
 `gcmn.imports.txt` retains the pre-existing address for voicetbl's reference to
 fellow14's private animation-name literal. This binding still needs shared-literal
 ownership reconstruction; it is not evidence of shiftability.

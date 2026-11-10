@@ -213,6 +213,37 @@ public:
     /* 0xA0 */ unsigned int vtag0[12];
 }; /* size 0xd0 */
 
+class ccModel_MatrixD0 {
+public:
+    /* 0x000 */ _sceDmaTag nextTag;
+    /* 0x010 */ unsigned long gtag0[2];
+    /* 0x020 */ unsigned long gtagData[1][2];
+    /* 0x030 */ unsigned int vtag0[4];
+    /* 0x040 */ float localScreen[4][4];
+    /* 0x080 */ float lightColor[4][4];
+    /* 0x0C0 */ float localLight[4][4];
+    /* 0x100 */ float clipMin[4];
+    /* 0x110 */ float clipMax[4];
+    /* 0x120 */ float fogMin;
+    /* 0x124 */ float fogMax;
+    /* 0x128 */ float fogB;
+    /* 0x12C */ float fogA;
+    /* 0x130 */ float scissorMin[4];
+    /* 0x140 */ float scissorMax[4];
+    /* 0x150 */ unsigned int vtag1[4];
+}; /* size 0x160 */
+
+class ccModel_MatrixD1 {
+public:
+    /* 0x00 */ _sceDmaTag nextTag;
+}; /* size 0x10 */
+
+class ccModel_MatrixPacket {
+public:
+    /* 0x000 */ ccModel_MatrixD0 d0;
+    /* 0x160 */ ccModel_MatrixD1 d1;
+}; /* size 0x170 */
+
 class ccCamChunk : public ccChunkBasis {
 public:
     /* 0x08 */ ccCamChunk* next;
@@ -224,6 +255,7 @@ extern char D_170[];
 extern char D_A08[];
 extern char D_A40[];
 extern char D_110[];
+extern char D_0[];
 // VU0 microprogram entry point for the bounding-box test.
 extern char D_F8[];
 
@@ -2763,7 +2795,107 @@ _sceDmaTag* ccSetModelPacket(ccDrawModelParam* param)
     return &pk->d0.callTag;
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", ccSetMatrixPacket__FP16ccDrawModelParam);
+
+// Inferred inline API; the name is ours.
+static inline void SetScissor(ccModel_MatrixD0* d0, ccView* view, float* vec, float zMax, float zMin)
+{
+    vec[0] = 0.0f;
+    vec[1] = 0.0f;
+    vec[2] = zMax;
+    vec[3] = 1.0f;
+    sceVu0ApplyMatrix(vec, view->view_screen, vec);
+    d0->scissorMin[0] = -view->bboxClipMin[0];
+    d0->scissorMin[1] = -view->bboxClipMin[1];
+    d0->scissorMin[2] = vec[2] / -zMax;
+    d0->scissorMin[3] = -1.0f;
+    vec[0] = 0.0f;
+    vec[1] = 0.0f;
+    vec[2] = zMin;
+    vec[3] = 1.0f;
+    sceVu0ApplyMatrix(vec, view->view_screen, vec);
+    d0->scissorMax[0] = view->bboxClipMax[0];
+    d0->scissorMax[1] = view->bboxClipMax[1];
+    d0->scissorMax[2] = vec[2] / zMin;
+    d0->scissorMax[3] = 1.0f;
+}
+
+// Queues the VU1 transform block: local-to-screen and light matrices, clip and scissor
+// ranges, and fog parameters.
+static ccModel_MatrixPacket* ccSetMatrixPacket(ccDrawModelParam* param)
+{
+    class S {
+    public:
+        /* 0x00 */ float vec[4];
+        /* 0x10 */ float clip[4];
+        /* 0x20 */ float m0[4][4];
+        /* 0x60 */ float m1[4][4];
+    };
+    ccModel_MatrixPacket* pk;
+    ccView* view;
+    ccDrawEnv* env;
+    S* s;
+    unsigned int fogCol;
+    float fog;
+
+    pk = (ccModel_MatrixPacket*)param->layer->packetCtrl.GetWork(sizeof(ccModel_MatrixPacket));
+    if (pk) {
+        s = (S*)ccSys->spadAdrs;
+        ccSys->spadAdrs += sizeof(S);
+        view = param->layer->view;
+        env = param->env;
+        *(u_long128*)&pk->d0.nextTag = 0;
+        pk->d0.nextTag.id = 0x20;
+        pk->d0.nextTag.qwc = 0x15;
+        *(u_long128*)&pk->d1.nextTag = 0;
+        pk->d1.nextTag.id = 0x20;
+        pk->d1.nextTag.qwc = 0;
+        AddPacketAfter(&pk->d1.nextTag, &pk->d1.nextTag, &pk->d0.nextTag);
+        pk->d0.nextTag.p[0] = 0x11000000;
+        pk->d0.nextTag.p[1] = 0x50000002;
+        pk->d0.gtag0[0] = 1 | 0x8000 | (1L << 60);
+        pk->d0.gtag0[1] = 0xE;
+        pk->d0.gtagData[0][1] = 0x3D;
+        pk->d0.vtag0[0] = 0;
+        pk->d0.vtag0[1] = 0x05000000;
+        pk->d0.vtag0[2] = 0x01000404;
+        pk->d0.vtag0[3] = 0x6C114008;
+        sceVu0UnitMatrix(s->m0);
+        s->m0[0][0] = s->m0[1][1] = s->m0[2][2] = param->vertexScale;
+        sceVu0MulMatrix(s->m1, *param->local_world, s->m0);
+        sceVu0MulMatrix(pk->d0.localScreen, view->world_screen, s->m1);
+        if (param->type & 1) {
+            sceVu0MulMatrix(pk->d0.localLight, param->lightNormal, *param->local_world);
+            pk->d0.localLight[0][3] = pk->d0.localLight[1][3] = pk->d0.localLight[2][3] = 0.0f;
+            pk->d0.localLight[3][0] = pk->d0.localLight[3][1] = pk->d0.localLight[3][2] = 0.0f;
+            sceVu0CopyMatrix(pk->d0.lightColor, param->lightColor);
+        }
+        *(u_long128*)pk->d0.clipMin = *(u_long128*)view->clipMin;
+        *(u_long128*)pk->d0.clipMax = *(u_long128*)view->clipMax;
+        SetScissor(&pk->d0, view, s->vec, view->bboxClipMax[3], view->bboxClipMin[3]);
+        if (env->blendRate == 0.0f) {
+            pk->d0.fogA = env->fogA;
+            pk->d0.fogB = env->fogB;
+            pk->d0.fogMin = env->fMin;
+            pk->d0.fogMax = env->fMax;
+            pk->d0.gtagData[0][0] = env->fogColor;
+        }
+        else {
+            ccSetFogBlendColor(fog, fogCol, param->local_screen[3][3], (int)param->prim & 0x20);
+            pk->d0.fogB = 0.0f;
+            pk->d0.fogA = 0.0f;
+            pk->d0.fogMin = pk->d0.fogMax = fog;
+            pk->d0.gtagData[0][0] = fogCol;
+            param->prim |= 0x20;
+        }
+        pk->d0.vtag1[0] = ((int)D_0 >> 3) | 0x14000000;
+        pk->d0.vtag1[1] = 0x03000000;
+        pk->d0.vtag1[2] = 0x02000200;
+        pk->d0.vtag1[3] = 0;
+        ccSys->spadAdrs = (unsigned int)s;
+    }
+    return pk;
+}
+
 // Upper GIF tag word: NREG 4, PRE set, PRIM p.
 inline unsigned int PrimTag(int p)
 {
