@@ -42,6 +42,12 @@ public:
 extern ccMenuList menuList[89];
 extern ccFileList flGtHackMenu;
 extern int compulsionGameOver;
+extern int* idolSubItemList[];
+extern int* idolItemList[];
+extern int* areaItemList[];
+extern int* SukaItemBoxList[];
+extern int* DangerItemBoxList[];
+extern int* ItemBoxList[];
 extern char* dialogOnOff;
 extern char* fountainNameStr;
 extern char* breedingMenuStr;
@@ -233,6 +239,15 @@ static inline char* ImpItemListOf(ccSaveData* s)
 static inline ccItemList* PlItemListOf(ccSaveData* s)
 {
     return s->plItemList;
+}
+
+// Inferred inline API; the name is ours. Item tables hold six field attributes per server.
+static inline int AreaListIndex(int server)
+{
+    int attr;
+
+    attr = worldman->GetFieldAttrb();
+    return attr + server * 6;
 }
 
 // Inferred inline API; the name is ours. Releases one flip hold on a layer.
@@ -1796,7 +1811,57 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit12317);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit12318);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit13687);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit13688);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", AreaItem__10ccMenuCtrlFii);
+// Rolls an item from the area's table for source kind type when item is negative. The table is
+// indexed by area level and floor plus a 0..4 roll.
+int ccMenuCtrl::AreaItem(int item, int type)
+{
+    int ofs;
+    int* il;
+    EVENTAREA_INFO* info;
+    WORDPARAM* wp;
+
+    ofs = 0;
+    if (item < 0) {
+        switch (type) {
+        case 0:
+            il = ItemBoxList[AreaListIndex(game->server)];
+            break;
+        case 1:
+            il = DangerItemBoxList[AreaListIndex(game->server)];
+            break;
+        case 2:
+            il = SukaItemBoxList[game->server];
+            break;
+        case 3:
+        default:
+            il = areaItemList[AreaListIndex(game->server)];
+            break;
+        case 4:
+            il = idolItemList[AreaListIndex(game->server)];
+            break;
+        case 5:
+            il = idolSubItemList[game->server];
+            break;
+        }
+        if (game->field) {
+            info = worldman->GetEventAreaInfo();
+            ofs += info->item;
+        }
+        else {
+            wp = worldman->wordparam;
+            ofs += (wp->areaLevel - 1) * 25 + 10;
+            ofs += wp->itemOfs;
+        }
+        ofs += game->floor + 1;
+        ofs += rand() % 5;
+        if (ofs > 129) {
+            ofs = 129;
+        }
+        il += ofs;
+        item = *il;
+    }
+    return item;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ReplaceItemMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemStatusMenu__10ccMenuCtrlFv);
 // The item list with the name tag of the temp[0]-th party member present.
