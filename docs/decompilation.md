@@ -3475,3 +3475,7 @@ The SPC action, boot-parameter, and command-entry paths cache the promoted
 character code. Their all-party branches retain the recorded `j` loop and
 inner `code`, while registry searches reuse the root `i`. Negative member
 references update the outer `code` before searching the registry.
+
+The executor and camera use the matched common-code `PartyMemberOf` reader
+for party characters. Its inline boundary preserves the direct load into a
+saved register when a movement command uses a negative member reference.
