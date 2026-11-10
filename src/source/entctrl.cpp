@@ -12,6 +12,7 @@
 #include "source/enetable.h"
 #include "source/gamectrl.h"
 #include "source/hit.h"
+#include "source/mother.h"
 #include "source/player.h"
 #include "source/sndlib.h"
 #include "source/world_man.h"
@@ -708,7 +709,97 @@ unsigned char ccEntryCtrl::entryObjectCheck(ccEntryParam* ep, ccEntryObj* ret)
     }
     return 0;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", entryObject__11ccEntryCtrlFP12ccEntryParami);
+ccEntryObj* ccEntryCtrl::entryObject(ccEntryParam* ep, int objNum)
+{
+    ccEntryObj* ret;
+    float lpos[4];
+    float ldirc[4];
+    int i;
+    float czd;
+    float ezd;
+    float rzd;
+    float epos[4];
+    float lmat[4][4];
+    ccEntry* entT;
+    int lid;
+
+    ret = 0;
+    if (entryObjectCheck(ep, ret)) {
+        return ret;
+    }
+    if (objNum == 1) {
+        if (ep->land == -1) {
+            sceVu0CopyVector(lpos, ep->pos);
+            lpos[2] = ccLandHitCheck(lpos, 0x20000002);
+            sceVu0CopyVector(ep->pos, lpos);
+        }
+        switch (ep->type) {
+        case 0:
+            ep->param[3] = 0;
+            ret = entryEnemy(ep);
+            break;
+        case 1:
+            ret = entryGimmick(ep);
+            break;
+        case 2:
+            ret = entryNpc(ep);
+            break;
+        }
+    }
+    else {
+        sceVu0CopyVector(epos, ep->pos);
+        ezd = ep->dirc[2];
+        czd = DEG2RAD(RAD2DEG(6.2831855f / objNum));
+        ezd = DEG2RAD(RAD2DEG(ezd) - 0x4000);
+        for (i = 0; i < objNum; i++) {
+            sceVu0UnitMatrix(lmat);
+            rzd = ezd + czd * i + czd / 2.0f;
+            if (rzd > 3.1415927f) {
+                rzd -= 6.2831855f;
+            }
+            if (rzd < -3.1415927f) {
+                rzd += 6.2831855f;
+            }
+            sceVu0RotMatrixZ(lmat, lmat, rzd);
+            ClearVector(lpos);
+            lpos[0] = 300.0f;
+            sceVu0ApplyMatrix(lpos, lmat, lpos);
+            sceVu0AddVector(lpos, lpos, epos);
+            if (ep->land == -1) {
+                lpos[2] = ccLandHitCheck(lpos, 0x20000002);
+            }
+            ClearVector(ldirc);
+            ldirc[2] = DEG2RAD(RAD2DEG(rzd) + 0x4000);
+            sceVu0CopyVector(ep->pos, lpos);
+            sceVu0CopyVector(ep->dirc, ldirc);
+            switch (ep->type) {
+            case 0:
+                ep->param[3] = i;
+                ret = entryEnemy(ep);
+                if (ep->entRoot != 0 && ep->entRoot != 3) {
+                    lid = ccRandomRegisterEnemy();
+                    entT = &enemyTbl[lid].entry;
+                    switch (entT->esize) {
+                    case 4:
+                    case 3:
+                        ep->id = lid;
+                        break;
+                    case 1:
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                ret = entryGimmick(ep);
+                break;
+            case 2:
+                ret = entryNpc(ep);
+                break;
+            }
+        }
+    }
+    return ret;
+}
 ccEntryObj* ccEntryCtrl::entryObject(ccEntryParam* ep)
 {
     int objNum;
@@ -1032,7 +1123,81 @@ void ccEntryCtrl::deleteAllNpc()
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", ccThEntryCtrl__FPv);
+#ifdef NON_MATCHING
+// Temporaries land in v0 where retail keeps v0 free and uses v1.
+// Inferred helper: a field return keeps event-placed enemies.
+inline void ccDeleteFieldEnemy(ccEntryCtrl* entc)
+{
+    ccEntryObj* obj;
+    ccEntryObj* next;
+    int i;
+    int num;
+
+    obj = entc->enHead;
+    num = entc->enNum;
+    for (i = 0; i < num; i++) {
+        next = obj->next;
+        if (obj->entParam.entRoot != -1 && obj->entParam.entRoot != 0) {
+            entc->deleteEnemy(obj);
+        }
+        obj = next;
+    }
+}
+
+// Inferred helper: a field return also drops gimmicks that are fading out.
+inline void ccDeleteFieldGimmick(ccEntryCtrl* entc)
+{
+    ccEntryObj* obj;
+    ccEntryObj* next;
+    int i;
+    int num;
+
+    obj = entc->gimHead;
+    num = entc->gimNum;
+    for (i = 0; i < num; i++) {
+        next = obj->next;
+        if ((obj->entParam.entRoot != -1 && obj->entParam.entRoot != 0) || obj->fadeFlag == 2) {
+            entc->deleteGimmick(obj);
+        }
+        obj = next;
+    }
+}
+
+#pragma push
+#pragma inline_depth(4)
+void ccThEntryCtrlDelete(void* t)
+{
+    int gameSta;
+    ccEntryCtrl* entc;
+
+    entc = (ccEntryCtrl*)t;
+    gameSta = game->status;
+    if (game->CheckSceneReplace() || gameSta != 5) {
+        entc->deleteAllObject();
+    }
+    else {
+        ccDeleteFieldEnemy(entc);
+        ccDeleteFieldGimmick(entc);
+        entc->deleteAllNpc();
+    }
+    g_entryList.enNum = entc->enNum;
+    g_entryList.enHead = entc->enHead;
+    g_entryList.enFoot = entc->enFoot;
+    g_entryList.mcNum = entc->mcNum;
+    g_entryList.mcHead = entc->mcHead;
+    g_entryList.mcFoot = entc->mcFoot;
+    g_entryList.gimNum = entc->gimNum;
+    g_entryList.gimHead = entc->gimHead;
+    g_entryList.gimFoot = entc->gimFoot;
+    g_entryList.npcNum = entc->npcNum;
+    g_entryList.npcHead = entc->npcHead;
+    g_entryList.npcFoot = entc->npcFoot;
+    delete entc;
+}
+#pragma pop
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", ccThEntryCtrlDelete__FPv);
+#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", ccThDrainEnemy__FPv);
 void ccThDrainEnemyDelete(void* t)
 {
