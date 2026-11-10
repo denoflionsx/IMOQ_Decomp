@@ -773,8 +773,8 @@ void ccParticleExplode(float* pos, float* speed, float scale, int type)
 // Applies one force field to a particle. Returns 1 when a decelerating particle stops.
 int ccParticleForceField::Calc(void* p)
 {
-    ccParticleGenerator* gp;
     ccParticle* p2;
+    ccParticleGenerator* gp;
     float tt[4];
     float nv[4];
     float qq[4];
@@ -782,12 +782,12 @@ int ccParticleForceField::Calc(void* p)
     float f1;
     float f2;
     signed short ss;
-    int ff;
-    int nf;
     int i;
     int j;
     int k;
     int n[3];
+    int ff;
+    int nf;
     float rr;
 
     p2 = (ccParticle*)p;
