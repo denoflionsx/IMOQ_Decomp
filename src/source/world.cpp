@@ -1,9 +1,12 @@
 #define CCANM_HIT_DISABLE
 #include "include_asm.h"
+#include "source/calc.h"
+#include "source/entctrl.h"
 #include "source/field.h"
 #include "source/fieldmesh.h"
 #include "source/fobject.h"
 #include "source/fractal.h"
+#include "source/mother.h"
 #include "source/snow.h"
 #include "source/world.h"
 #include "source/world_man.h"
@@ -1714,7 +1717,104 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", AddCenter__5WORLDFff);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", GetHeight__5WORLDFff);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetFood__5WORLDFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetSpecialObj__5WORLDFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetMagicCircle__5WORLDFv);
+void WORLD::SetMagicCircle()
+{
+    int i;
+    int j;
+    int k;
+    int l;
+    int m;
+    int w;
+    int h;
+    int cnt;
+    ccEntryParam param;
+    int cNum;
+    int circle[16];
+    int circleNum;
+    float pos[16][4];
+    float dist;
+
+    cNum = 0;
+    circleNum = 12;
+    for (i = 0; i < 16; i++) {
+        circle[i] = 0;
+    }
+    switch (worldman->wordparam->circleOfs) {
+    case 0:
+        circleNum = 4;
+        break;
+    case 1:
+        circleNum = 8;
+        break;
+    case 2:
+        circleNum = 12;
+        break;
+    case 3:
+        return;
+    }
+    for (i = 0; i < circleNum; i++) {
+        do {
+            k = fieldrand(16);
+        } while (circle[k] == 1);
+        circle[k] = 1;
+    }
+    if (game->field != 0) {
+        for (i = 0; i < 16; i++) {
+            circle[i] = 1;
+        }
+    }
+    for (j = 0; j < 40; j += 10) {
+        for (i = 0; i < 40; i += 10) {
+            do {
+                cnt = 0;
+                w = fieldrand(10);
+                h = fieldrand(10);
+                if (field->check[i + w][j + h] == 0) {
+                    ccEntryParamClear(&param);
+                    field->CalcWorldMeshPosition(param.pos, i + w, j + h);
+                    param.pos[2] = GetHeight(param.pos[0], param.pos[1]);
+                    dist = ccGetDist(worldman->fieldStartPos, param.pos);
+                    for (m = 0; m < cNum; m++) {
+                        if (ccGetDist(pos[m], param.pos) < 6000.0f) {
+                            dist = 4000.0f;
+                        }
+                    }
+                    if (dist > 3500.0f) {
+                        sceVu0CopyVector(pos[cNum], param.pos);
+                        if (worldman->eventAreaNumber != 14) {
+                            if (circle[cNum]) {
+                                param.type = 1;
+                                param.id = 15;
+                                param.area = 1;
+                                param.entRoot = -1;
+                                param.areaNum = game->field;
+                                param.x = param.pos[0] / 600.0f;
+                                param.y = param.pos[1] / 600.0f;
+                                g_entCtrl->entryObject(&param);
+                            }
+                            else {
+                                param.type = 0;
+                                param.id = -1;
+                                param.area = 1;
+                                param.entRoot = -1;
+                                param.areaNum = game->field;
+                                g_entCtrl->entryObject(&param);
+                            }
+                        }
+                        cNum++;
+                        if (cNum == 16) {
+                            return;
+                        }
+                        break;
+                    }
+                }
+                else {
+                    cnt++;
+                }
+            } while (cnt != 100);
+        }
+    }
+}
 #ifdef NON_MATCHING
 // Code matches, but SmallMeshName is still an asm placeholder and cannot also be declared here.
 extern NAME_TABLE SmallMeshName[11];
