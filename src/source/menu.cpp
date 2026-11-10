@@ -5,10 +5,13 @@
 #include "source/ccSaveData.h"
 #include "source/common.h"
 #include "source/dtmenu.h"
+#include "source/event.h"
 #include "source/filelib.h"
 #include "source/mother.h"
 #include "source/party.h"
+#include "source/sndlib.h"
 #include "source/spcchar.h"
+#include "source/world_man.h"
 #include "source/menuwin.h"
 #include "system/font.h"
 #include "system/libcc3d.h"
@@ -31,6 +34,12 @@ void fontOnFlip();
 void fontOffFlip();
 char** ccCheckMenuFaceName(int n);
 static void ccThStrPartyDelete(void* t);
+
+// Inferred inline API; the name is ours. The data entry under a list's cursor.
+static inline int SelectedEntry(ccMenuList* l)
+{
+    return l->data[l->select];
+}
 
 // Inferred inline API; the name is ours. Releases one flip hold on a layer.
 static inline void OnFlip(ccLayer* l)
@@ -235,7 +244,27 @@ void ccMenuCtrl::StillOn()
     OnFlip(&ccSys->stillLayer);
     OnFlip(game->layer);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", OpenMenu__10ccMenuCtrlFi);
+void ccMenuCtrl::OpenMenu(int t)
+{
+    openReqNum = -1;
+    menu = menuNext = t;
+    menuList[menu].prev = -1;
+    menuStatus = 1;
+    panelStatus = 3;
+    proccess = 0;
+    waitCount = 0;
+    reverseHead = 0;
+    exceptionDisp = 0;
+    if (mode == 0 && !still) {
+        ccSleepAllThread();
+        StillOn();
+    }
+    if (t != 75 && t != 78 && t != 80 && t != 83 && t != 84 && t != 85) {
+        ccSeOn(16);
+    }
+    menuWindow->InitCursol(0);
+    menuWindowPr->InitCursol(0);
+}
 // Opens menu t without the window animation, freezing the scene when not already still.
 void ccMenuCtrl::OpenMenuNWD(int t)
 {
@@ -288,7 +317,33 @@ void ccMenuCtrl::CloseMenuDisp()
         ccBreathThread(1);
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ChangeMenu__10ccMenuCtrlFv);
+// Moves to the entry selected in the current list, closing the menu when the event forbids it.
+void ccMenuCtrl::ChangeMenu()
+{
+    int ev;
+
+    menuNext = SelectedEntry(&menuList[menu]);
+    ev = -1;
+    switch (menuNext) {
+    case 10:
+        ev = 14;
+        break;
+    }
+    if (eventMng->CheckOperate(ev, 0)) {
+        if (menuNext != -1) {
+            menuList[menuNext].prev = menu;
+            proccess = 0;
+            waitCount = 0;
+        }
+        menuStatus = 3;
+        firstTime = 0;
+    }
+    else {
+        CloseMenu();
+    }
+    menuWindow->InitCursol(1);
+    menuWindowPr->InitCursol(1);
+}
 void ccMenuCtrl::ChangeMenu(int m)
 {
     menuNext = m;
@@ -624,7 +679,29 @@ void ccOpenGameOverMenu()
 {
     game->ChangeRequest(1, 7);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", AreaInfoMenu__10ccMenuCtrlFv);
+void ccMenuCtrl::AreaInfoMenu()
+{
+    switch (proccess) {
+    case 0:
+        exceptionDisp = 4;
+        temp[0] = worldman->A;
+        temp[1] = worldman->B;
+        temp[2] = worldman->C;
+        proccess++;
+        break;
+    case 1:
+        if (ccSys->pad[0].push & saveData->assignPADcancel) {
+            ccSeOn(19);
+            menuNext = menuList[menu].prev;
+            menuStatus = 3;
+            proccess = 0;
+            waitCount = 0;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+        }
+        break;
+    }
+}
 // Face-panel stream and clump names per character; row 18 is the alternate player set.
 static char* menuFaceCcsList[38] = {
     "xwin_f00", "TEX_xwin_f00",
