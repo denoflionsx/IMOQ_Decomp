@@ -2814,8 +2814,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             if (lv >= 2) {
                 cam.vpCtrl = 0;
                 cam.vpRate = 0.0f;
-                int t = 1 << eos->type;
                 ccChar* ch;
+                int t = 1 << eos->type;
                 if (t & 4) {
                     ch = GetSpc(eos->code);
                 }
@@ -2848,8 +2848,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 cam.charType = eos->type;
                 cam.charID = eos->code;
                 cam.height = 10.0f * eos->height;
-                int t = 1 << eos->type;
                 ccChar* ch;
+                int t = 1 << eos->type;
                 if (t & 4) {
                     ch = GetSpc(eos->code);
                 }
@@ -2930,8 +2930,9 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             if (lv >= 2) {
                 cam.vpCtrl = 0;
                 cam.vpRate = 0.0f;
-                int t = 1 << eos->type;
+                sceVu0FVECTOR pos;
                 ccChar* ch;
+                int t = 1 << eos->type;
                 if (t & 4) {
                     ch = GetSpc(eos->code);
                 }
@@ -2947,7 +2948,6 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 if (!ch) {
                     ch = PartyMemberOf(&ccPartyManager, 0);
                 }
-                sceVu0FVECTOR pos;
                 sceVu0CopyVector(pos, ch->pos);
                 pos[2] += 10.0f * eos->height;
                 sceVu0SubVector(pos, pos, cam.vpTarget);
@@ -3019,8 +3019,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             if (lv >= 2) {
                 cam.vpCtrl = 0;
                 cam.vpRate = eos->rate;
-                int t = 1 << eos->type;
                 ccChar* ch;
+                int t = 1 << eos->type;
                 if (t & 4) {
                     ch = GetSpc(eos->code);
                 }
@@ -3296,8 +3296,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 cam.charType = eos->type;
                 cam.charID = eos->code;
                 cam.height = 10.0f * eos->height;
-                int t = 1 << eos->type;
                 ccChar* ch;
+                int t = 1 << eos->type;
                 if (t & 4) {
                     ch = GetSpc(eos->code);
                 }
@@ -3523,6 +3523,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvBossSmoke* eos = (ccEvBossSmoke*)eot;
             eot = (signed short*)(eos + 1);
             if (lv >= 2) {
+                ccEntryParam param;
                 ccEntryObj* lobj = g_entCtrl->gimHead;
                 int i;
                 for (i = 0; i < g_entCtrl->gimNum; i++) {
@@ -3532,7 +3533,6 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     lobj = lobj->next;
                 }
                 if (i >= g_entCtrl->gimNum) {
-                    ccEntryParam param;
                     ccEntryParamClear(&param);
                     param.pos[0] = 10.0f * eos->px;
                     param.pos[1] = 10.0f * eos->py;
