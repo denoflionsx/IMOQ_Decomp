@@ -952,13 +952,11 @@ static void ConvALCNum_FsetMatCtrl(ccStreamReader* readPtr, unsigned char*& data
     }
 }
 
+// Frame-conversion helpers; the names are ours.
 // Copies one word through and returns it.
 static inline unsigned int CopyU32(ccStreamReader* readPtr, unsigned char*& dataPtr)
 {
-    unsigned int v = readPtr->ReadU32();
-
-    *((unsigned int*&)dataPtr)++ = v;
-    return v;
+    return *((unsigned int*&)dataPtr)++ = readPtr->ReadU32();
 }
 
 // Copies a frame chunk header (tag, padding, size word) and returns the tag.
@@ -1076,8 +1074,8 @@ static inline void ConvALCNum_OmniLight(ccStreamReader* readPtr, unsigned char*&
     *((float*&)dataPtr)++ = readPtr->ReadFloat();
 }
 
-// Shadow frames carry two words.
-static inline void ConvALCNum_Shadow(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num)
+// Tag 0x108 frames carry two words; their meaning is unknown.
+static inline void ConvALCNum_Obj108(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num)
 {
     *((unsigned int*&)dataPtr)++ = GetObjectALCNum(tbl, num, readPtr->ReadU32());
     *((unsigned int*&)dataPtr)++ = readPtr->ReadU32();
@@ -1177,9 +1175,7 @@ static inline void ConvALCNum_Material(ccStreamReader* readPtr, unsigned char*& 
     }
 }
 
-#ifdef NON_MATCHING
 #pragma inline_depth(4)
-// Retail spills frame to 0xA0 rather than 0xAC; the code is otherwise exact.
 // Rewrites each frame chunk's local chunk numbers as animation slot numbers and
 // builds the keyed controllers, until the end-of-animation frame marker.
 void ccAnmChunk::ConvLCNum2ALCNum(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num, unsigned short version)
@@ -1219,13 +1215,13 @@ void ccAnmChunk::ConvLCNum2ALCNum(ccStreamReader* readPtr, unsigned char*& dataP
             ConvALCNum_OmniLight(readPtr, dataPtr, tbl, num);
             break;
         case 0xFF01:
-            frame = *((unsigned int*&)dataPtr)++ = readPtr->ReadU32();
+            frame = CopyU32(readPtr, dataPtr);
             if (frame == 1) {
                 data = (unsigned int*)dataPtr;
             }
             break;
         case 0x108:
-            ConvALCNum_Shadow(readPtr, dataPtr, tbl, num);
+            ConvALCNum_Obj108(readPtr, dataPtr, tbl, num);
             break;
         case 0x102:
             ConvALCNum_FsetObjCtrl(readPtr, dataPtr, tbl, num, frameMax);
@@ -1262,9 +1258,6 @@ void ccAnmChunk::ConvLCNum2ALCNum(ccStreamReader* readPtr, unsigned char*& dataP
     } while (frame < 0xFFFFFF00);
 }
 #pragma inline_depth(smart)
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ConvLCNum2ALCNum__10ccAnmChunkFP14ccStreamReaderRPUcP16ccAnmIndexCntTblRUiUs);
-#endif
 #include "system/anmctrl.cpp"
 extern ccAnmIndexCntTbl ALCNumTbl[1024]; // file-local static; still owned by the assembly BSS
 

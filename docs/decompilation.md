@@ -1085,6 +1085,12 @@ Retail calls `ccSetModelPacket` from `Draw`, so its definition sits under
 only an inline destructor produces. With the destructor visible to libccs and libccs2,
 both `DeleteAnmIndex` functions use a plain `delete (ccCam*)`, as their light cases do.
 
+`ccAnmChunk::ConvLCNum2ALCNum` inlines per-tag conversion helpers two levels deep, so it
+sits under `#pragma inline_depth(4)`. The end-of-animation `frame` is the function's only
+stack value. Retail spills it to the bottom of its 16-byte slot only when it is assigned
+from an inline that returns the copied word (`return *dp++ = Read()`). A direct chained
+assignment spills it to the top of the slot.
+
 `ccTexChunk::SetBltData` initializes its width and height before the flags.
 Its `new[]` emits the empty `ccBltData` constructor after the function; retail
 places it before `AddBltGrp`. Two text selectors reorder that three-function
