@@ -4,6 +4,10 @@
 #include "source/common.h"
 
 class ccTscb;
+#ifdef EVMNG_IMPL
+class ccEntryObj;
+class ccSpcChar;
+#endif
 
 class ccEvTarget {
 public:
@@ -178,6 +182,31 @@ public:
 
     ccEvent();
     void Init();
+#ifdef EVMNG_IMPL
+    void ClearCurrentOpen();
+    int CheckCurrentOpen(int grp);
+    void DispInfo(char* str0, char* str1, char* str2);
+    signed short* SetCurrentOpen(signed short* tbl);
+    int CheckOpen(signed short*& eot, int grp, int ev, int lv);
+    int Execute(signed short*& eot, int grp, int ev, int lv);
+    void CamCtrl();
+    void CamzCtrl();
+    void CamzInpCtrl();
+    void CamzMovMain(ccEvCamz* lzp);
+    void CamzInpMain(ccEvCamz* lzp);
+    void DelAreaCode(ccEvAreaCode* e);
+    void DelTarget(ccEvTarget* e);
+    ccEntryObj* GetEnemy(int code);
+    ccEntryObj* GetNpc(int code);
+    ccSpcChar* GetSpc(int code);
+    void AddAreaCode(ccEvAreaCode* e);
+    int CheckAreaCode(signed short c0, signed short c1, signed short c2);
+    int AddTarget(ccEvTarget* e);
+    void AddOperate(int num, int except, int sf);
+    void DelOperate(int num, int except, int sf);
+    int AddEntry(ccEvEntry* e);
+    int AddEntryMc(ccEvEntryMc* e);
+#endif
     void MenuBan();
     int CheckOperate(int num, int flag);
     void MenuClr();

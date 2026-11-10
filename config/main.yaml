@@ -286,7 +286,7 @@ segments:
   - [0x9c454, pad, pad_9C454]
   - [0x9c460, cpp, source/world_man]
   - [0xa4580, cpp, source/message]
-  - [0xa6c70, asm, source/evmng]
+  - [0xa6c70, cpp, source/evmng]
   - [0xb7860, cpp, source/menuwin]
   - [0xbc2f0, cpp, source/particle]
   - [0xc2c30, cpp, source/effect]
@@ -471,7 +471,7 @@ segments:
   - [0x253fb2, pad, pad_253FB2]
   - [0x253fb8, .rodata, source/world_man]
   - [0x255848, .rodata, source/message]
-  - [0x2558a0, rodata, source/evmng]
+  - [0x2558a0, .rodata, source/evmng]
   - [0x256380, rodata, source/evtbl]
   - {start: 0x256c80, type: rodata, name: source/evmsg, linker_entry: false}
   - {start: auto, type: o, name: src/source/evmsg.cpp, section: .rodata, linker_section_order: .rodata}
@@ -762,7 +762,7 @@ segments:
   - {start: 0x278880, type: .sbss, vram: 0x378a68, name: source/stream}
   - {start: 0x278880, type: .sbss, vram: 0x378a78, name: source/loaddisp}
   - {start: 0x278880, type: .sbss, vram: 0x378a7c, name: source/world_man}
-  - {start: 0x278880, type: sbss, vram: 0x378a8c, name: source/evmng}
+  - {start: 0x278880, type: .sbss, vram: 0x378a8c, name: source/evmng}
   - {start: 0x278880, type: .sbss, vram: 0x378a9c, name: source/menuwin}
   - {start: 0x278880, type: sbss, vram: 0x378aa0, name: source/particle}
   - {start: 0x278880, type: sbss, vram: 0x378abc, name: source/effect}
