@@ -988,6 +988,14 @@ static ccAnmNote eventExNoteTbl[8];
 static unsigned int eventExNoteParamTbl[8];
 static unsigned int eventExNum;
 
+// Inferred inline API; the name is ours.
+static inline void SetEffLayerView(ccStream* ccs)
+{
+    if (strEffLayer) {
+        strEffLayer->view = ccs->defaultLayer->view;
+    }
+}
+
 // Pops the newest queued stream note and its parameter. Inferred inline API; the name is ours.
 static inline ccAnmNote* GetEventExNote(unsigned int& param)
 {
@@ -1575,8 +1583,6 @@ static void Func_str0001(ccTscb* tscb)
 INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0001__FP6ccTscb);
 #endif
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", fogObj0150$4176);
-#ifdef NON_MATCHING
 static void Func_str0150(ccTscb* tscb)
 {
     static char* fogObj0150[2] = { "OBJ_sfp7bac2", "" };
@@ -1588,14 +1594,12 @@ static void Func_str0150(ccTscb* tscb)
     unsigned int tim;
 
     ccs = (ccStream*)GetParam(tscb, 0);
-    if (strEffLayer) {
-        strEffLayer->view = ccs->defaultLayer->view;
-    }
+    SetEffLayerView(ccs);
     ccs->drawEnv->SetFog(1000.0f, 7500.0f, 0.0f, 85.0f, 0x144870);
     DisableSceneFog(ccs, fogObj0150);
     ectrl = new ccStrEffectCtrl(ccs);
     fd = ectrl->fd;
-    while (!tscb->param[1]) {
+    while (!GetParam(tscb, 1)) {
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
             case 500:
@@ -1617,9 +1621,6 @@ static void Func_str0150(ccTscb* tscb)
         tscb->Breath(1);
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0150__FP6ccTscb);
-#endif
 
 INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit4177);
 static void Func_str0300(ccTscb* tscb)
@@ -1659,19 +1660,19 @@ static void Func_str0300(ccTscb* tscb)
                     rn->Enable();
                     break;
                 case 2:
-                    rn->flag = 0;
+                    rn->SetFlag(0);
                     break;
                 case 3:
                     br->SetFlag(1);
                     break;
                 case 4:
-                    br->flag = 0;
+                    br->SetFlag(0);
                     break;
                 case 5:
                     bs->Enable(1.015f, 0.0f, 0x50808080);
                     break;
                 case 6:
-                    bs->flag = 0;
+                    bs->SetFlag(0);
                     bs->execTime = 0;
                     bs->fadeTime = 0;
                     break;
@@ -1688,7 +1689,7 @@ static void Func_str0300(ccTscb* tscb)
         ectrl->Ctrl();
         tscb->Breath(1);
     }
-    bs->flag = 0;
+    bs->SetFlag(0);
     bs->execTime = 0;
     bs->fadeTime = 0;
     tscb->Breath(1);
@@ -1775,7 +1776,7 @@ static void Func_str0250(ccTscb* tscb)
     bs = ectrl->bs;
     br = ectrl->br;
     while (!tscb->param[1] && (ccs->state & 0x40)) {
-        while ((eventExNote = GetEventExNote(eventExNoteParam))) {
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
             case 5:
                 bs->Enable(1.015f, 0.0f, 0x50808080);

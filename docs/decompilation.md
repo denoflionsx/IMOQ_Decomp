@@ -3067,12 +3067,10 @@ relocatable pointers to the shared overlay strings. Vtables remain assembly-owne
 ### Stream demo integration
 
 `source/strdemo.cpp` reconstructs all 39 native bodies. Its partial integration
-links 30 exact functions and retains 9 guarded drafts. Compiler-only
-comparisons preserve 29: `Func_str0300`'s first blur call matches in the
-mwccgap placeholder compilation used for linking but loads its scale first in
-the raw compilation, because `str0001` and `str0150`, the functions compiled
-before it, are still assembly placeholders. `Func_str0120` differed the same
-way until `Func_str0110` linked.
+links 31 exact functions and retains 8 guarded drafts. Compiler-only
+comparisons preserve all 31. `Func_str0300` and `Func_str0120` each differed in
+one blur call's float order in the raw compilation until the function compiled
+before them (`Func_str0150`, `Func_str0110`) linked.
 The scene wrappers share particle, noise, blur, shade, fade, and reversal controls.
 Their inferred inline APIs, including `ccObjPartCreate0580::Create`, retain the
 native layouts; names absent from the retail records are ours.
@@ -3174,9 +3172,12 @@ the note loop's `!= 0`, `str0120` uses `SetFlag` for every flag write, and
 helper: its constants are parsed once, in the helper body, and both callers then
 load the far distance first as retail does; with the call written out, each
 script's own literals come out near-first. `str0110` also uses `SetFlag` for
-every flag write and `str0090` spells its stop test `== 0`. `str0300` uses
-`br->SetFlag(1)`, the `== 0` stop test, and a note loop without `!= 0`;
-recheck it when `str0150` links. `str0250` drops its note loop's `!= 0`; its
+every flag write and `str0090` spells its stop test `== 0`. `str0150` sets the
+effect layer's view through the inferred `SetEffLayerView(ccs)` helper, which
+leaves all four of its fog literals flagged so they load in argument order, and
+reads its stop flag through `GetParam(tscb, 1)`. With `str0150` compiled before
+it, `str0300` uses `SetFlag` for every flag write, the `== 0` stop test, and a
+note loop without `!= 0`, and `str0250` keeps the default spellings. `str0250`'s
 inner note `switch` has only cases 1 through 4 and 6, which retail compiles
 as a compare chain rather than a table, and like `str0570` it clears the blur
 wrapper after the main loop. `str9000`'s
