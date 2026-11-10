@@ -1317,7 +1317,95 @@ int ccAI::CurePoisonSPC()
     }
     return 1;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommandDeBuffPlz__4ccAIFv);
+// Works through this character's debuff priority table; -1 and -2 stand for the ability and
+// attribute skill groups. Returns 1 once a debuff is scheduled.
+int ccAI::ChatCommandDeBuffPlz()
+{
+    int i;
+    int j;
+    int si;
+    int sid;
+    int debuffSkillMax;
+    short* myTbl;
+    ccCondition* cd;
+
+    if (!(skillMask & 8)) {
+        return 0;
+    }
+    if (!firstTime && count % 55 != 0) {
+        return 0;
+    }
+    cd = &bodyPtr->condition;
+    if (bodyPtr->condition.confusion || cd->sleep || cd->charm || cd->hold || cd->paralysis || cd->dead) {
+        return 0;
+    }
+    if (bodyPtr->skillID > 1) {
+        return 0;
+    }
+    if (CheckSchedule()) {
+        return 0;
+    }
+    debuffSkillMax = CheckDebuffSkillListNum();
+    if (!debuffSkillMax && !SearchItemListByDebuff()) {
+        return 0;
+    }
+    myTbl = spcDebuffPriorityType[debuffTableIndex[bodyPtr->base->id]];
+    for (i = 0; i < 9; i++) {
+        sid = myTbl[i];
+        if (sid < 0) {
+            if (sid == -1) {
+                for (j = 0; j < 6; j++) {
+                    if (DebuffForUnusedEnemy(debuffSkillAbilityTable[j])) {
+                        if (firstTime) {
+                            firstTime = 0;
+                        }
+                        return 1;
+                    }
+                }
+            }
+            else if (sid == -2) {
+                si = worldman->GetFieldAttrb();
+                if (DebuffForUnusedEnemy(debuffSkillAttributeTable[si])) {
+                    if (firstTime) {
+                        firstTime = 0;
+                    }
+                    return 1;
+                }
+                for (j = 0; j < 6; j++) {
+                    if (j != worldman->GetFieldAttrb() && DebuffForUnusedEnemy(debuffSkillAttributeTable[j])) {
+                        if (firstTime) {
+                            firstTime = 0;
+                        }
+                        return 1;
+                    }
+                }
+            }
+        }
+        else if (DebuffForUnusedEnemy(sid)) {
+            if (firstTime) {
+                firstTime = 0;
+            }
+            return 1;
+        }
+    }
+    if (game->inBattle != 1) {
+        if (strategy == 3) {
+            selfFlag = 1;
+            skillMask = 4;
+        }
+        else {
+            skillMask = 0;
+        }
+        if (chatCmd == 17) {
+            chatCmd = -1;
+            chatCmdFlag = 0;
+            if (firstTime) {
+                firstTime = 0;
+            }
+        }
+    }
+    return 0;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommandBuffPlz__4ccAIFv);
 void ccAI::ChatMessage(char* message, char* temp, char* arg1, char* arg2)
 {
