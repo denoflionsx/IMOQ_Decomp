@@ -4790,7 +4790,77 @@ void ccMenuCtrl::FountainMenu()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", FountainMenu2__10ccMenuCtrlFv);
+// Picks the equipment to throw into the spring.
+void ccMenuCtrl::FountainMenu2()
+{
+    ccMenuList* ml;
+    ccItemList* il;
+    ccItemList* ilist[40];
+    int i;
+    ccMsgData m;
+
+    ml = &menuList[menu];
+    il = ItemListOf(saveData, 0);
+    ml->my = 0;
+    for (i = 0; i < 40; il++, i++) {
+        ilist[i] = 0;
+        if (il->category == 6 || il->category == 7 || il->category == 8 || il->category == 9 || il->category == 0 || il->category == 1 || il->category == 2 || il->category == 3 || il->category == 4 || il->category == 5) {
+            ilist[ml->my] = il;
+            ml->my++;
+        }
+    }
+    switch (proccess) {
+    case 0:
+        if (ml->my > 0) {
+            ml->y = ml->my;
+            if (ml->y > 8) {
+                ml->y = 8;
+            }
+            ml->dy = 0;
+            exceptionDisp = 1;
+            menuStatus = 1;
+            proccess += 2;
+        }
+        else {
+            OpenInfo1(ccKanjiStrSeparate(fountainMenuHelp[1], 0));
+            proccess++;
+        }
+        break;
+    case 1:
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            cmndTargetFix = 0;
+            CloseMenu();
+        }
+        break;
+    case 2:
+        SelectScr(0, 0, 0);
+        il = ilist[ml->select];
+        if (ccSys->pad[0].push & 0x10) {
+            ccSeOn(18);
+            itemNum = (il->category << 16) | il->id;
+            ChangeMenu(64);
+            break;
+        }
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            cmndTargetFix = 0;
+            CloseMenu();
+        }
+        else if (i == saveData->assignPADok) {
+            itemNum = (il->category << 16) | il->id;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            ChangeMenu(42);
+        }
+        m.emode = 0x100;
+        SetItemHelp(&m, il->category, il->id);
+        ccMsg->DispMsg(&m, 0);
+        break;
+    }
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit14442);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", FountainMenu3__10ccMenuCtrlFv);
 // Lists the player's equipment, the only items the spring accepts.
