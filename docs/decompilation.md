@@ -3244,9 +3244,9 @@ an unsigned-short bitfield view narrows the update to a byte access.
 ### Dungeon integration
 
 `source/dungeon.cpp` reconstructs all 54 native bodies. Its partial integration
-links 46 compiler-exact functions and retains 8 guarded drafts. Both the
+links 47 compiler-exact functions and retains 7 guarded drafts. Both the
 compiler-only object and the mwccgap placeholder compilation preserve those
-46 matches. Menu's `panelFlashTbl` color words are marked non-referencing; one
+47 matches. Menu's `panelFlashTbl` color words are marked non-referencing; one
 aliased the address of a palette-list initializer the compiler now emits. The 31
 room catalogs (`ROOM_INFO x[23]`) and the 13 fog tables (`float x[36]`) are C
 definitions generated from the retail words; linked code needs their type, and a
@@ -3299,6 +3299,16 @@ dungeon and the two converted indices, y before x: the x conversion runs first,
 the level loads after both, and one cell address serves the three byte loads.
 Its shared event-area case group is written `27, 46, 66, 47, 73, 108`, the reverse
 of retail's compare order, since the compare chain is emitted back to front.
+
+`SetDoor` reads `coord` at the top of both block-object passes, which raises its
+spill cost above the inlined palette helper's animation temporary; retail keeps
+`coord` in `s6` and that temporary on the stack. The door matrix is written with
+two statements that each reload `door[i]`, the active-object result passes
+through the `flag` byte, and the count tests are `>= N`. Its nearest-door
+selection stores in both arms: `minA = 0` again under the first test and
+`minB = minA` under the last. Each redundant store is removed after the branch
+shape is fixed, leaving retail's `bc1f` over an unconditional `b`; a ternary
+gives the same branches but moves `minA` into a temporary and swaps `v1`/`a0`.
 
 `DUNGEON::SetLight`'s draft is structurally exact and reproduces retail's DWARF
 locals; 37 saved-register differences remain. Its retail-only locals are dead
