@@ -84,6 +84,7 @@ extern char* dialogOnOff;
 extern char* fountainNameStr;
 extern char* breedingMenuStr;
 extern char* shopStr;
+extern char* statusClassStr;
 extern char* gtHackStr;
 extern char* statusMenuStr[6];
 extern char* fountainMenuHelp[];
@@ -548,7 +549,78 @@ void ccMenuCtrl::SetPanelBure(int id, short bure)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ExceptionDisp__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ConditionIconDisp__10ccMenuCtrlFP6ccCharffi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", FacePanelDisp__10ccMenuCtrlFffiiiiiiiii);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", LevelDisp__10ccMenuCtrlFffii);
+// Class, level, experience and GP of character cnum; wf draws the frame behind them.
+void ccMenuCtrl::LevelDisp(float x, float y, int cnum, int wf)
+{
+    ccSpcParam* p;
+    ccCharBaseParam* b;
+    char str[177];
+    int clm;
+    int n;
+
+    p = ccGetCharParam(cnum);
+    b = &p->base;
+    font->SetType(1);
+    font->SetColor(7);
+    font->SetAlpha(alpha);
+    font->ctrl |= 0x10;
+    strcpy(str, statusMenuStr[0]);
+    ccKanjiStrcat(str, ccKanjiStrSeparate(statusClassStr, p->job), 16);
+    settingKanji[0]->Extract(str);
+    settingKanji[0]->SetClm(16, 0, 0, 1);
+    settingKanji[0]->SetColor(7);
+    settingKanji[0]->SetAlpha(kanjiAlpha);
+    if (wf) {
+        menuWindow->SetPos(x, y);
+        menuWindow->DispSquare(11, 3, 0);
+    }
+    x += 10.0f;
+    y += 8.0f;
+    settingKanji[0]->SetPos(x, y);
+    settingKanji[0]->MakePacket(0, 1);
+    font->ccSprite::SetPos(52.0f + x, y);
+    if (b->level >= 10) {
+        clm = 2;
+    }
+    else {
+        clm = 1;
+    }
+    font->MakeNum(0, clm, b->level);
+    y += 17.0f;
+    settingKanji[0]->SetPos(x, y);
+    settingKanji[0]->MakePacket(1, 1);
+    font->ccSprite::SetPos(52.0f + x, y);
+    if (b->exp >= 100) {
+        clm = 3;
+    }
+    else if (b->exp >= 10) {
+        clm = 2;
+    }
+    else {
+        clm = 1;
+    }
+    font->MakeNum(0, clm, b->exp);
+    font->MakePacketStr((char*)"/1000", 0);
+    y += 17.0f;
+    settingKanji[0]->SetPos(x, y);
+    settingKanji[0]->MakePacket(2, 1);
+    font->ccSprite::SetPos(52.0f + x, y);
+    n = b->gold;
+    clm = 1;
+    while (n) {
+        n /= 10;
+        if (n) {
+            clm++;
+        }
+    }
+    font->MakeNum(0, clm, b->gold);
+    font->MakePacketStr((char*)"GP", 0);
+    y += 17.0f;
+    settingKanji[0]->SetPos(x, y);
+    settingKanji[0]->MakePacket(3, 1);
+    settingKanji[0]->SetPos(56.0f + x, y);
+    settingKanji[0]->MakePacket(4, 1);
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ParameterDisp__10ccMenuCtrlFffP15ccBattleAbilityP15ccBattleAbilityP11ccAttributeP11ccAttributeP11ccToleranceP11ccTolerance);
 // sklist holds (skill, colour) pairs, laid out eight to a column.
 void ccMenuCtrl::SkillDisp(float x, float y, short* sklist)
@@ -1446,7 +1518,6 @@ void ccMenuCtrl::SetPlItemList(int ca, ccItemList* itlist, int flag)
 }
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", btInChatAct);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", timeIdolItem);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit3724);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", AddSpcItem__10ccMenuCtrlFP6ccChariiii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", AddSpcItemSub__10ccMenuCtrlFP6ccChariii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ccThMenu__FPv);

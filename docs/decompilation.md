@@ -1224,6 +1224,14 @@ An inline predicate that returns 0 or 1 materialises the value before the
 caller tests it, so retail's direct branches rule out helpers such as a
 `BodyCanAct()` wrapper in `ccAI::ChatCommand`.
 
+A string literal cast to `char*` is evaluated before the object pointer of the
+call it is passed to: `font->MakePacketStr((char*)"GP", 0)` loads the literal's
+address ahead of `font`, where the bare literal loads `font` first.
+
+Integer locals passed to `float` parameters fold to the same constants but move
+the float loads after the integer arguments, as in `PartyInMenuDisp`'s
+`x = 220; y = 96; FacePanelDisp(x, y, ...)`.
+
 ## Retail evidence
 
 The ELF contains DWARF 1, symbols, relocations, and `D:\usr\RpgUS\prog` paths.
