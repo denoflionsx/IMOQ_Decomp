@@ -1080,17 +1080,15 @@ ccEffect* ccNewEffect(int e)
     return effc->NewEffect(e, 0);
 }
 
-#ifdef NON_MATCHING
-// The clump case colors its allocation differently, and the first vector clear uses the incoming this.
 void ccEffect::InitEffect(int effectID, int sw)
 {
     int i;
     ccEffectCtrl* cp;
     int t;
 
-    *(u_long128*)offset = 0;
-    *(u_long128*)rot = 0;
-    *(u_long128*)speed = 0;
+    ZeroVector(offset);
+    ZeroVector(rot);
+    ZeroVector(speed);
     sceVu0CopyVector(scale, oneVector);
     dispSW = 1;
     distSW = 1;
@@ -1150,9 +1148,6 @@ void ccEffect::InitEffect(int effectID, int sw)
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", InitEffect__8ccEffectFii);
-#endif
 #ifdef NON_MATCHING
 // Needs ccQuaternionToMatrix inlined; its norm sum emits adda operands in the other order.
 // Inferred inline API; the name is ours.
