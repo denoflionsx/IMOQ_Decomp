@@ -689,12 +689,13 @@ void ccStream::CompleteChunkAdrs()
         }
     }
 }
-#ifdef NON_MATCHING
-// Delay-slot filling and the clump parent search registers differ.
 // A resolved chunk pointer, or 0 while it is missing or still external (4). The name is ours.
 static inline ccChunkBasis* LoadedChunk(ccChunkIndex* index)
 {
-    return (index->chunk == 0 || (int)index->chunk == 4) ? 0 : index->chunk;
+    if (index->chunk && index->chunk != (ccChunkBasis*)4) {
+        return index->chunk;
+    }
+    return 0;
 }
 
 void ccStream::CompleteChunk()
@@ -739,16 +740,14 @@ void ccStream::CompleteChunk()
                     model->objIndexNum = clumpChunk->objNum;
                 }
             }
-            n = clumpChunk->objNum;
-            for (j = 0; j < n; j++) {
+            for (j = 0; j < clumpChunk->objNum; j++) {
                 if (((ccCoordChunk*)objIndex->chunk)->parentIndex == clumpChunk->objIndexTbl[j]) {
                     clumpChunk->parentTbl[i] = j;
-                    break;
+                    goto found;
                 }
             }
-            if (j == n) {
-                j = -1;
-            }
+            j = -1;
+        found:
             clumpChunk->parentTbl[i] = j;
         }
     }
@@ -760,27 +759,29 @@ void ccStream::CompleteChunk()
                     checkFlag = 0;
                     for (i = 0; i < clumpChunk->objNum; i++) {
                         objIndex = ccGetExternalIndex(clumpChunk->objIndexTbl[i]);
-                        if (!objIndex) {
-                            checkFlag = 1;
-                        }
-                        else if (objIndex->ccstag == 0x100) {
-                            modelIndex = ((ccObjChunk*)objIndex->chunk)->modelIndex;
-                            if (modelIndex->chunk && (((ccModelChunk*)modelIndex->chunk)->type & 8)) {
-                                parentObjIndex = ccGetExternalIndex(clumpChunk->objIndexTbl[clumpChunk->parentTbl[i]]);
-                                if (parentObjIndex && parentObjIndex->ccstag == 0x100) {
-                                    ((ccObjChunk*)parentObjIndex->chunk)->shadowIndex = modelIndex;
-                                }
-                                clumpChunk->objNum--;
-                                for (j = i; j < clumpChunk->objNum; j++) {
-                                    n = clumpChunk->parentTbl[j + 1];
-                                    if (n >= i) {
-                                        n--;
+                        if (objIndex) {
+                            if (objIndex->ccstag == 0x100) {
+                                modelIndex = ((ccObjChunk*)objIndex->chunk)->modelIndex;
+                                if (modelIndex->chunk && (((ccModelChunk*)modelIndex->chunk)->type & 8)) {
+                                    parentObjIndex = ccGetExternalIndex(clumpChunk->objIndexTbl[clumpChunk->parentTbl[i]]);
+                                    if (parentObjIndex && parentObjIndex->ccstag == 0x100) {
+                                        ((ccObjChunk*)parentObjIndex->chunk)->shadowIndex = modelIndex;
                                     }
-                                    clumpChunk->parentTbl[j] = n;
-                                    clumpChunk->objIndexTbl[j] = clumpChunk->objIndexTbl[j + 1];
+                                    clumpChunk->objNum--;
+                                    for (j = i; j < clumpChunk->objNum; j++) {
+                                        n = clumpChunk->parentTbl[j + 1];
+                                        if (i <= n) {
+                                            n--;
+                                        }
+                                        clumpChunk->parentTbl[j] = n;
+                                        clumpChunk->objIndexTbl[j] = clumpChunk->objIndexTbl[j + 1];
+                                    }
+                                    i--;
                                 }
-                                i--;
                             }
+                        }
+                        else {
+                            checkFlag = 1;
                         }
                     }
                     clumpChunk->shadowCheckFlag = checkFlag;
@@ -791,9 +792,6 @@ void ccStream::CompleteChunk()
     for (model = modelChunkRoot; model; model = model->next) {
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", CompleteChunk__8ccStreamFv);
-#endif
 void ccStream::CompleteDecodeSetup()
 {
     CompleteIndexChunkAdrs();
