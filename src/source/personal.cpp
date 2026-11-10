@@ -10,6 +10,7 @@
 #include "source/skillparam.h"
 #include "source/spcchar.h"
 #include "system/libhit.h"
+#include "system/thread.h"
 #include "math.h"
 #include "stdlib.h"
 
@@ -59,6 +60,7 @@ int ccAISysMsgDeleteDelay(unsigned int n, unsigned short s, unsigned short r);
 char* getAttributeStr(int atype, int sw);
 int ccAISysMsgEntry(ccAI* a, ccAIEntry* p);
 void ccAISysMsgWithdrawal(int id);
+void ccThAISystemDelete(void*);
 ccChar* ccAISysMsgCheckEntryChar(int n);
 int ccAISysMsgSend(int name, short, unsigned short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime);
 int ccAISysMsgSendP(int name, short, unsigned short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, int param, void* ptr);
@@ -637,9 +639,77 @@ ccAISystem::ccAISystem()
         entry[i] = 0;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", AddEntry__10ccAISystemFP4ccAIP9ccAIEntry);
+// Registers a character's queue under a fresh ID; returns the ID, or -1 when all five slots are taken.
+int ccAISystem::AddEntry(ccAI* a, ccAIEntry* p)
+{
+    int i;
+    int j;
+
+    if (entryNum >= 5) {
+        return -1;
+    }
+    for (i = 0; i < 5; i++) {
+        if (!entry[i]) {
+            break;
+        }
+    }
+retry:
+    for (j = 0; j < 5; j++) {
+        if (entry[j] && entry[j]->id == nextID) {
+            nextID++;
+            nextID &= 0x7FFF;
+            goto retry;
+        }
+    }
+    entry[i] = p;
+    p->id = nextID;
+    p->msgMax = 10;
+    p->msgNum = 0;
+    p->msgTop = 0;
+    p->msgTail = 0;
+    entryAI[i] = a;
+    nextID++;
+    entryNum++;
+    return entry[i]->id;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SendMessage__10ccAISystemFP10ccAISysMsg);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchHistoryMessage__10ccAISystemFUii);
+// Finds a delivered message by name; t limits the search to the last t ticks, -1 searches everything.
+ccAISysMsg* ccAISystem::SearchHistoryMessage(unsigned int n, int t)
+{
+    int i;
+    int c;
+    unsigned int e;
+
+    if (t == -1) {
+        for (i = 0; i < 16; i++) {
+            if (msgHistory[i].name == n) {
+                return &msgHistory[i];
+            }
+        }
+    }
+    else {
+        e = time - t;
+        i = historyTop - 1;
+        if (i < 0) {
+            i = 15;
+        }
+        c = 0;
+        while (msgHistory[i].deliveryTime >= e) {
+            if (msgHistory[i].name == n) {
+                return &msgHistory[i];
+            }
+            i--;
+            if (i < 0) {
+                i = 15;
+            }
+            c++;
+            if (c > 15) {
+                break;
+            }
+        }
+    }
+    return 0;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchHistoryMessageP__10ccAISystemFUiiiPv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CalcEstimateDamage__10ccAISystemFP6ccChari);
 // Retail calls this from ccAISysMsgDeleteDelay; MWCC would expand it there.
@@ -666,7 +736,21 @@ int ccAISystem::DeleteDelayMessage(unsigned int n, unsigned short s, unsigned sh
     return num;
 }
 #pragma dont_inline reset
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ccThAISystem__FPv);
+// AI message thread: advances the clock and delivers queued messages each frame.
+void ccThAISystem(void* data)
+{
+    ccTscb* tsm = (ccTscb*)data;
+
+    tsm->name = "AI_SYSTEM";
+    tsm->func = ccThAISystemDelete;
+    tsm->tmng = 0;
+    ccAISys = new ccAISystem;
+    for (;;) {
+        tsm->Breath(1);
+        ccAISys->time++;
+        ccAISys->Deliver();
+    }
+}
 void ccThAISystemDelete(void*)
 {
     delete ccAISys;
