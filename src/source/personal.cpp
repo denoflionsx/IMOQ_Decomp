@@ -85,6 +85,7 @@ extern char* openTrapBoxMessages[];
 extern char* gratsLevelUpMessages[];
 extern char* openTreasureBoxMessages[];
 extern char* walkingTalkMessages[][3];
+extern char* neutralMessages[][3];
 extern char* chatCmdStandbyAcceptMessages[];
 extern char* chatCmdUseAllAttackSkillAcceptMessages[][3];
 extern char* chatCmdUsePhysicalSkillAcceptMessages[];
@@ -129,6 +130,7 @@ int ccCheckGtHack();
 // ccChar::CheckCharAttribute; common.h only declares the member for its own unit.
 extern "C" int CheckCharAttribute__6ccCharFi(ccChar*, int);
 int ccSkillRecoveryCheck(int sid);
+ccEquipmentParam* ccGetEquipParam(int type, int id);
 int ccSkillAttributeCheck(int id);
 int ccSkillDamageValue(ccChar* p, ccChar* tp, int sid);
 int ccAISysMsgReceiveTop(ccAIEntry* receiver, ccAISysMsg* message);
@@ -3814,7 +3816,138 @@ void ccAI::ChatMessageVictory()
         ChatMessage(victoryMessages[MessageIndex()][m], 0, 0, 0);
     }
 }
+#ifdef NON_MATCHING
+// Idle chatter outside battle. Characters 11 and 12 may instead remark on another member's
+// level or weapon.
+void ccAI::ChatMessageNeutral()
+{
+    ccSpcChar* bp;
+    ccSpcChar* tp;
+    int i;
+    int m;
+    int n;
+    int pn;
+    int mep;
+    int tep;
+
+    if (game->inBattle || manualSW) {
+        return;
+    }
+    bp = (ccSpcChar*)bodyPtr;
+    if (!game->inBattle && bp->partyFlag == 1) {
+        if (bp->HP < bp->maxHP / 3 && !(CheckSkillMask() & 4)) {
+            if (!SearchMsg(0x10000, sysMsg.id)) {
+                ccAISysMsgSendP(0x10016, -1, MsgID(this), MsgID(this), 0, (rand() >> 3) % 4 * 11, -1, bodyPtr);
+            }
+        }
+        else if (bp->HP > bp->HP / 2 || (CheckSkillMask() & 4)) {
+            DeleteDelay(0x10016, sysMsg.id, sysMsg.id);
+        }
+        if ((rand() >> 3) & 7) {
+            switch (bp->base->id) {
+            case 11:
+                if (!((rand() >> 3) & 1)) {
+                    break;
+                }
+                pn = getPartyMenberNum();
+                m = checkPartyMenberNum(11);
+                if (pn <= 2) {
+                    tp = (ccSpcChar*)getPartyMenberChar(0);
+                }
+                else {
+                    i = 0;
+                    do {
+                        n = (rand() >> 3) % pn;
+                        i++;
+                        if (i > 4) {
+                            goto giveup11;
+                        }
+                    } while (m == n);
+                    goto found11;
+giveup11:
+                    n = 0;
+found11:
+                    tp = (ccSpcChar*)getPartyMenberChar(n);
+                }
+                if (bp->base->level + 1 < tp->base->level) {
+                    ChatMessageFellowIsHighLevel(tp->base->name);
+                    if (bp->CheckAction(1)) {
+                        sceVu0FVECTOR r;
+
+                        sceVu0CopyVector(r, bp->dirc);
+                        r[2] = DirectionOfTarget(tp);
+                        sceVu0CopyVector(bp->dirc, r);
+                    }
+                    return;
+                }
+                break;
+            case 12:
+                if (!((rand() >> 3) & 1)) {
+                    break;
+                }
+                pn = getPartyMenberNum();
+                m = checkPartyMenberNum(12);
+                if (pn <= 2) {
+                    tp = (ccSpcChar*)getPartyMenberChar(0);
+                }
+                else {
+                    i = 0;
+                    do {
+                        n = (rand() >> 3) % pn;
+                        i++;
+                        if (i > 4) {
+                            goto giveup12;
+                        }
+                    } while (m == n);
+                    goto found12;
+giveup12:
+                    n = 0;
+found12:
+                    tp = (ccSpcChar*)getPartyMenberChar(n);
+                }
+                mep = ccGetEquipParam(((ccSpcParam*)bp->personality)->job, ((ccSpcParam*)bp->personality)->equipment.weapon)->price;
+                tep = ccGetEquipParam(((ccSpcParam*)tp->personality)->job, ((ccSpcParam*)tp->personality)->equipment.weapon)->price;
+                if (mep < tep) {
+                    ChatMessageBetterWeapon(CharName(tp));
+                    if (bp->CheckAction(1)) {
+                        sceVu0FVECTOR r;
+
+                        sceVu0CopyVector(r, bp->dirc);
+                        r[2] = DirectionOfTarget(tp);
+                        sceVu0CopyVector(bp->dirc, r);
+                    }
+                    return;
+                }
+                if (tep < mep) {
+                    ChatMessageWorseWeaponMessages(CharName(tp));
+                    if (bp->CheckAction(1)) {
+                        sceVu0FVECTOR r;
+
+                        sceVu0CopyVector(r, bp->dirc);
+                        r[2] = DirectionOfTarget(tp);
+                        sceVu0CopyVector(bp->dirc, r);
+                    }
+                    return;
+                }
+                break;
+            }
+            m = (rand() >> 3) % 100;
+            if (m < 60) {
+                n = 0;
+            }
+            else if (m < 90) {
+                n = 1;
+            }
+            else {
+                n = 2;
+            }
+            ChatMessage(neutralMessages[MessageIndex()][n], 0, 0, 0);
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageNeutral__4ccAIFv);
+#endif
 void ccAI::ChatMessageHealPlz()
 {
     ccSpcChar* bp;
