@@ -3312,6 +3312,8 @@ so copying `offset` through an inferred `SetOffset` inline raises that
 parameter's cost to the level of `v` and `atr`. The cheapest candidate is then
 `tpos`, the tie among the other three falls to the highest index, `atr`, and
 `offset` is colored with `v` as retail has it. The inline names are ours.
+`effSmokeLeaf` declares `gp`, `eff`, `tex` first, as its debug records list
+them, and reads `tex` through the same accessor.
 
 ### Dungeon integration
 
