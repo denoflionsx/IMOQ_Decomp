@@ -1610,7 +1610,6 @@ FOOT::FOOT(int level, int n, int xpos, int ypos, int s, unsigned char d, MAP_INF
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", __ct__4FOOTFiiiiiUcPA80_A80_8MAP_INFO);
 #endif
 
-#ifdef NON_MATCHING
 int FOOT::Move(int level, int d, MAP_INFO (*RealMap)[80][80], int flag, int)
 {
     int i;
@@ -1715,31 +1714,29 @@ int FOOT::Move(int level, int d, MAP_INFO (*RealMap)[80][80], int flag, int)
             }
         }
     }
-    if (flag) {
-        switch (d) {
-        case 0:
-            RealMap[level][x + door][y].d = 1;
-            RealMap[level][x + door + 1][y].d = 1;
-            break;
-        case 1:
-            RealMap[level][x + door][y + roomsize - 1].d = 2;
-            RealMap[level][x + door + 1][y + roomsize - 1].d = 2;
-            break;
-        case 2:
-            RealMap[level][x][y + door].d = 4;
-            RealMap[level][x][y + door + 1].d = 4;
-            break;
-        case 3:
-            RealMap[level][x + roomsize - 1][y + door].d = 8;
-            RealMap[level][x + roomsize - 1][y + door + 1].d = 8;
-            break;
-        }
+    if (!flag) {
+        return 1;
+    }
+    switch (d) {
+    case 0:
+        RealMap[level][x + door][y].d = 1;
+        RealMap[level][x + door + 1][y].d = 1;
+        break;
+    case 1:
+        RealMap[level][x + door][y + roomsize - 1].d = 2;
+        RealMap[level][x + door + 1][y + roomsize - 1].d = 2;
+        break;
+    case 2:
+        RealMap[level][x][y + door].d = 4;
+        RealMap[level][x][y + door + 1].d = 4;
+        break;
+    case 3:
+        RealMap[level][x + roomsize - 1][y + door].d = 8;
+        RealMap[level][x + roomsize - 1][y + door + 1].d = 8;
+        break;
     }
     return 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", Move__4FOOTFiiPA80_A80_8MAP_INFOii);
-#endif
 
 #ifdef NON_MATCHING
 unsigned char FOOT::CheckDirection(int level, MAP_INFO (*RealMap)[80][80])
@@ -3927,7 +3924,6 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4163);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4164);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4165);
 
-#ifdef NON_MATCHING
 void DUNGEON::EntryBreakObject()
 {
     int i;
@@ -3944,9 +3940,9 @@ void DUNGEON::EntryBreakObject()
         return;
     }
     if (edit) {
+        roomdata = edit->roomname;
         for (i = 0; i < edit->roomnum; i++) {
-            roomdata = &edit->roomname[i];
-            if (roomdata->eventFlag && level == roomdata->floor && roomdata->index == game->block) {
+            if (roomdata[i].eventFlag && level == roomdata[i].floor && roomdata[i].index == BlockOf(game)) {
                 return;
             }
         }
@@ -3987,9 +3983,6 @@ void DUNGEON::EntryBreakObject()
     EntryBreakObjectMain("OBJ_0pr6*", type6);
     EntryBreakObjectMain("OBJ_0pr7*", type7);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", EntryBreakObject__7DUNGEONFv);
-#endif
 
 INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lit4221);
 INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lit4222);
