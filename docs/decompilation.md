@@ -3015,7 +3015,7 @@ overwriting the start of the adjacent fountain records.
 ### Boss effect integration
 
 `source/bosseff.cpp` reconstructs all 214 native bodies. Its partial integration
-links 174 compiler-exact functions and retains 40 guarded drafts. Both the raw
+links 177 compiler-exact functions and retains 37 guarded drafts. Both the raw
 compiler comparison and the mwccgap placeholder compilation preserve the matches.
 The 72-entry cinema-name table and its strings are source-owned with relocatable
 pointers. Cinema setup also owns its three field-specific CCS names. The remaining
@@ -3053,13 +3053,16 @@ The light constructor uses an inferred position-only `ccCoord::SetMatrix_Pos`
 inline; its name is ours. Reflection-laser locals are declared near first use,
 preserving retail's two distinct loop indices.
 
+`GetVelocityToward` is an inferred movement-vector inline; its name is ours.
+It keeps the reflection draw's temporary vectors inside the callee and preserves
+retail's caller records. The light draw remains guarded for two unexplained
+rotation self-copies.
+
 The manager pointer, shared boss camera pointer, and blur callback's local static
 state are source-owned small BSS in main, in retail order. The recovered light,
-ice, and transform initializer pools are source data; Thunder2's CLUT-name pool
-and RockTower's type-name pool are source small data in main. Their pointers retain
-relocations. Vtables and Thunder3's main-image CLUT pointer table remain
-assembly-owned; the table's fixed cross-image pointers still need relocation
-recovery before claiming shiftability.
+ice, and transform initializer pools are source data. Both thunder CLUT-name
+pools and RockTower's type-name pool are source small data in main, with
+relocatable pointers to the shared overlay strings. Vtables remain assembly-owned.
 
 ### Stream demo integration
 
