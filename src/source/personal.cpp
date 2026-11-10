@@ -78,6 +78,11 @@ extern char* openTrapBoxMessages[];
 extern char* gratsLevelUpMessages[];
 extern char* openTreasureBoxMessages[];
 extern char* walkingTalkMessages[][3];
+extern char* arriveDeltaMessages[];
+extern char* arriveLambdaMessages[];
+extern char* arriveSigmaMessages[];
+extern char* arriveOmegaMessages[];
+extern char* arriveThetaMessages[];
 
 int ccCheckTargetConditionBySkill(ccChar* tp, int sid);
 void ccSkillRequest(ccChar* p, ccChar* tp, int sid);
@@ -95,6 +100,8 @@ ccSkillParam* ccGetSkillParam(int id);
 ccItemParam* ccGetItemParam(int id);
 int ccSkillCheckType(ccSkillParam* param);
 int ccCheckGtHack();
+int ccAISysMsgReceiveTop(ccAIEntry* receiver, ccAISysMsg* message);
+int ccAISysMsgReceiveTail(ccAIEntry* receiver, ccAISysMsg* message);
 void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn);
 
 char* naviPointNameTable[8] = {
@@ -196,6 +203,18 @@ static inline int LostHP(int maxHP, int hp)
 static inline int DeadOf(ccChar* p)
 {
     return p->condition.dead;
+}
+
+static inline void CopyMsg(ccAISysMsg* d, ccAISysMsg* s)
+{
+    d->name = s->name;
+    d->param = s->param;
+    d->pointer = s->pointer;
+    d->state = s->state;
+    d->sender = s->sender;
+    d->receiver = s->receiver;
+    d->priority = s->priority;
+    d->deliveryTime = s->deliveryTime;
 }
 
 static inline ccChar* NextCmnd(ccChar* p)
@@ -1560,7 +1579,62 @@ retry:
     entryNum++;
     return entry[i]->id;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SendMessage__10ccAISystemFP10ccAISysMsg);
+// Delivers a due message to its receiver, or to every entry for 0xFFFF, and logs it in the history.
+// Returns -1 while the message is not due or its sender has left.
+int ccAISystem::SendMessage(ccAISysMsg* m)
+{
+    int i;
+    int result;
+    int sender; // not in the retail locals; retail reads the sender before the time check
+
+    result = 0;
+    sender = m->sender;
+    if (m->deliveryTime != Time()) {
+        return -1;
+    }
+    if (!EntryAI(sender)) {
+        m->name = -1;
+        m->state = 0;
+        return -1;
+    }
+    if (m->priority) {
+        if (m->receiver == 0xFFFF) {
+            for (i = 0; i < 5; i++) {
+                if (entry[i] && ccAISysMsgReceiveTop(entry[i], m)) {
+                    result = 1;
+                }
+            }
+        }
+        else if (EntryAI(m->receiver)) {
+            if (ccAISysMsgReceiveTop(entry[EntryIndex(m->receiver)], m)) {
+                result = 1;
+            }
+        }
+    }
+    else {
+        if (m->receiver == 0xFFFF) {
+            for (i = 0; i < 5; i++) {
+                if (entry[i] && ccAISysMsgReceiveTail(entry[i], m)) {
+                    result = 1;
+                }
+            }
+        }
+        else if (EntryAI(m->receiver)) {
+            if (ccAISysMsgReceiveTail(entry[EntryIndex(m->receiver)], m)) {
+                result = 1;
+            }
+        }
+    }
+    if (result) {
+        CopyMsg(&msgHistory[historyTop], m);
+        if (++historyTop >= 16) {
+            historyTop = 0;
+        }
+    }
+    m->name = -1;
+    m->state = 0;
+    return result;
+}
 // Finds a delivered message by name; t limits the search to the last t ticks, -1 searches everything.
 ccAISysMsg* ccAISystem::SearchHistoryMessage(unsigned int n, int t)
 {
@@ -2064,7 +2138,31 @@ void ccAI::ChatMessageReencounter()
         ChatMessage(reencounterMessages[MessageIndex()][m], 0, 0, 0);
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageEnteredTown__4ccAIFv);
+void ccAI::ChatMessageEnteredTown()
+{
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        switch (game->server) {
+        case 0:
+            ChatMessage(arriveDeltaMessages[MessageIndex()], 0, 0, 0);
+            break;
+        case 1:
+            ChatMessage(arriveThetaMessages[MessageIndex()], 0, 0, 0);
+            break;
+        case 2:
+            ChatMessage(arriveLambdaMessages[MessageIndex()], 0, 0, 0);
+            break;
+        case 3:
+            ChatMessage(arriveSigmaMessages[MessageIndex()], 0, 0, 0);
+            break;
+        case 4:
+            ChatMessage(arriveOmegaMessages[MessageIndex()], 0, 0, 0);
+            break;
+        }
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageChatCmdAccept__4ccAIFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageDamage__4ccAIFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageAttack__4ccAIFP6ccCharii);
