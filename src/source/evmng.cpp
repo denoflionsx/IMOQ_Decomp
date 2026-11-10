@@ -669,6 +669,14 @@ static inline char* MessageNameOf(ccEvMsgData* msg)
     return msg->name;
 }
 
+// Inferred indexed counterpart of the matched ChangeEpitaph inline.
+static inline void ChangeInfoInstant(ccMessage* message, char* m0, char* m1, char* m2, int grp, int msgnum)
+{
+    message->ChangeInfo(m0, m1, m2, 0, grp, msgnum);
+    message->windowStatus = 0;
+    message->windowAlpha = 0;
+}
+
 // Frame forwarding follows the matched BBS controller.
 static inline void SetFrameOf(ccLayer* layer, float x, float y, float w, float h, float cx, float cy, float sx, float sy)
 {
@@ -2422,10 +2430,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         if (dtMenu->menu == -1) {
                             dtMenu->openReqNum = 7;
                         }
-                        ccMessage* msg = ccMsg;
-                        msg->ChangeInfo(m0, m1, m2, 0, grp, eos->msg);
-                        msg->windowStatus = 0;
-                        msg->windowAlpha = 0;
+                        ChangeInfoInstant(ccMsg, m0, m1, m2, grp, eos->msg);
                         ccBreathThread(10);
                         while (!ccMsg->Check(0)) {
                             ccBreathThread(1);
@@ -2439,10 +2444,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         while (ccMenu->CheckMenuType() != -1) {
                             ccBreathThread(1);
                         }
-                        ccMessage* msg = ccMsg;
-                        msg->ChangeInfo(m0, m1, m2, 0, grp, eos->msg);
-                        msg->windowStatus = 0;
-                        msg->windowAlpha = 0;
+                        ChangeInfoInstant(ccMsg, m0, m1, m2, grp, eos->msg);
                         ccBreathThread(10);
                         while (!ccMsg->Check(0)) {
                             ccBreathThread(1);
@@ -2459,10 +2461,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         ccMsg = new ccMessage;
                         ccMsg->layer = msgLayer;
                     }
-                    ccMessage* msg = ccMsg;
-                    msg->ChangeInfo(m0, m1, m2, 0, grp, eos->msg);
-                    msg->windowStatus = 0;
-                    msg->windowAlpha = 0;
+                    ChangeInfoInstant(ccMsg, m0, m1, m2, grp, eos->msg);
                     for (i = 0; i < 10; i++) {
                         ccBreathThread(1);
                         ccLayer::active = msgLayer;
@@ -2569,13 +2568,13 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             eot = (signed short*)(eos + 1);
             if (lv >= 2) {
                 if (eos->type == 2) {
-                    for (int i = 0; i < 3; i++) {
+                    for (i = 0; i < 3; i++) {
                         if (eos->code == ccPartyManager.memberID[i]) {
                             ccPartyManager.DelMember(i);
                             break;
                         }
                     }
-                    for (int i = 0; i < 5; i++) {
+                    for (i = 0; i < 5; i++) {
                         if (eos->code == RegistryIDOf(&ccSpcManager, i)) {
                             ccSpcManager.DelSpc(i);
                         }
@@ -3524,13 +3523,13 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvBossSmoke* eos = (ccEvBossSmoke*)eot;
             eot = (signed short*)(eos + 1);
             if (lv >= 2) {
-                ccEntryObj* ch = g_entCtrl->gimHead;
+                ccEntryObj* lobj = g_entCtrl->gimHead;
                 int i;
                 for (i = 0; i < g_entCtrl->gimNum; i++) {
-                    if (ch->entParam.id == 19) {
+                    if (lobj->entParam.id == 19) {
                         break;
                     }
-                    ch = ch->next;
+                    lobj = lobj->next;
                 }
                 if (i >= g_entCtrl->gimNum) {
                     ccEntryParam param;
@@ -3555,12 +3554,12 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x2f: {
             if (lv >= 2) {
-                ccEntryObj* ch = g_entCtrl->gimHead;
+                ccEntryObj* lobj = g_entCtrl->gimHead;
                 for (int i = 0; i < g_entCtrl->gimNum; i++) {
-                    if (ch->entParam.id == 19) {
-                        g_entCtrl->deleteGimmick(ch);
+                    if (lobj->entParam.id == 19) {
+                        g_entCtrl->deleteGimmick(lobj);
                     }
-                    ch = ch->next;
+                    lobj = lobj->next;
                 }
             }
             break;
@@ -3693,7 +3692,6 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     if (ch) {
                         ch->evActNum = -1;
                         ch->evActProcess = 0;
-                        sceVu0FVECTOR pos;
                         ccChar* tch = 0;
                         int t = 1 << eos->typet;
                         if (t & 4) {
@@ -3706,12 +3704,13 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                             tch = GetEnemy(eos->codet);
                         }
                         if (tch) {
-                            sceVu0CopyVector(pos, tch->pos);
+                            sceVu0FVECTOR post;
+                            sceVu0CopyVector(post, tch->pos);
                             float rot = DEG2RAD(eos->rot);
                             float dist = 10.0f * eos->dist;
-                            pos[0] += dist * sinf(rot);
-                            pos[1] -= dist * cosf(rot);
-                            sceVu0CopyVector(ch->evNextPos, pos);
+                            post[0] += dist * sinf(rot);
+                            post[1] -= dist * cosf(rot);
+                            sceVu0CopyVector(ch->evNextPos, post);
                         }
                     }
                 }
@@ -3957,7 +3956,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             eot = (signed short*)(eos + 1);
             if (lv >= 2) {
                 ccSpcChar* ch = 0;
-                for (int i = 0; i < 5; i++) {
+                for (i = 0; i < 5; i++) {
                     if (eos->code == RegistryIDOf(&ccSpcManager, i)) {
                         ch = ccSpcManager.registry[i].charPtr;
                         break;
@@ -3982,7 +3981,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             eot = (signed short*)(eos + 1);
             if (lv >= 2) {
                 ccSpcChar* ch = 0;
-                for (int i = 0; i < 5; i++) {
+                for (i = 0; i < 5; i++) {
                     if (eos->code == RegistryIDOf(&ccSpcManager, i)) {
                         ch = ccSpcManager.registry[i].charPtr;
                         break;
@@ -4020,7 +4019,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             eot = (signed short*)(eos + 1);
             if (lv >= 2) {
                 ccSpcChar* ch = 0;
-                for (int i = 0; i < 5; i++) {
+                for (i = 0; i < 5; i++) {
                     if (eos->code == RegistryIDOf(&ccSpcManager, i)) {
                         ch = ccSpcManager.registry[i].charPtr;
                         break;
@@ -4041,13 +4040,13 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         tch = GetEnemy(eos->codet);
                     }
                     if (tch) {
-                        sceVu0FVECTOR pos;
-                        sceVu0CopyVector(pos, tch->pos);
+                        sceVu0FVECTOR post;
+                        sceVu0CopyVector(post, tch->pos);
                         float rot = DEG2RAD(eos->rot);
                         float dist = 10.0f * eos->dist;
-                        pos[0] += dist * sinf(rot);
-                        pos[1] -= dist * cosf(rot);
-                        ch->ai->SetGoalPos(pos, 0);
+                        post[0] += dist * sinf(rot);
+                        post[1] -= dist * cosf(rot);
+                        ch->ai->SetGoalPos(post, 0);
                     }
                 }
             }
@@ -5160,7 +5159,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             if (lv >= 2) {
                 for (i = 0; i < 5; i++) {
                     if (eos->code == RegistryIDOf(&ccSpcManager, i)) {
-                        ccSpcChar* ch = ccSpcManager.registry[i].charPtr;
+                        ccChar* ch = ccSpcManager.registry[i].charPtr;
                         if (ch) {
                             ret = (float)eos->rate;
                             SetAffectColor(ch, eos->r | ((eos->b << 16) | (eos->g << 8)), ret);
@@ -5177,7 +5176,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             if (lv >= 2) {
                 for (i = 0; i < 5; i++) {
                     if (eos->code == RegistryIDOf(&ccSpcManager, i)) {
-                        ccSpcChar* ch = ccSpcManager.registry[i].charPtr;
+                        ccChar* ch = ccSpcManager.registry[i].charPtr;
                         if (ch) {
                             ch->affectColorFix = 0;
                             ch->affectColor = 0;
@@ -5202,8 +5201,9 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     table = evMsgTbl[grp / 50];
                 }
                 sm = table[grp % 50];
-                ccSpcChar* ch = 0;
-                for (int i = 0; i < 5; i++) {
+                ccChar* ch = 0;
+                int cnt;
+                for (i = 0; i < 5; i++) {
                     if (RegistryIDOf(&ccSpcManager, i) == 8) {
                         ch = ccSpcManager.registry[i].charPtr;
                         break;
@@ -5245,7 +5245,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         ccSeOn(74);
                         DispInfo(ccKanjiStrSeparate(sm[saveData->eventStatus[24]].str, 0), 0, 0);
                         scFadeDef->EntryFlash(8, 0x60ffffff, 0.0f, 0.0f, 512.0f, 384.0f);
-                        int cnt = 1;
+                        cnt = 1;
                         for (int i = 0; i < 13; i++) {
                             if (i & 1) {
                                 for (int j = 0; j <= cnt; j++) {
@@ -5295,12 +5295,12 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         }
                         if (eos->code != 0 && eos->code != 5) {
                             scFadeDef->EntryFlash(8, 0x60ffffff, 0.0f, 0.0f, 512.0f, 384.0f);
-                            for (int i = 6; i >= 0; i--) {
-                                SetAffectColor(ch, col, (65.0f * i) / 6.0f);
+                            for (int j = 6; j >= 0; j--) {
+                                SetAffectColor(ch, col, (65.0f * j) / 6.0f);
                                 ccBreathThread(1);
                             }
-                            for (int i = 0; i < 7; i++) {
-                                SetAffectColor(ch, col, (65.0f * i) / 6.0f);
+                            for (int j = 0; j < 7; j++) {
+                                SetAffectColor(ch, col, (65.0f * j) / 6.0f);
                                 ccBreathThread(1);
                             }
                         }
@@ -5313,7 +5313,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         break;
                     case 11: {
                         scFadeDef->EntryFlash(8, 0x60ffffff, 0.0f, 0.0f, 512.0f, 384.0f);
-                        int cnt = 1;
+                        cnt = 1;
                         for (int i = 0; i < 13; i++) {
                             if (i & 1) {
                                 for (int j = 0; j <= cnt; j++) {
@@ -5334,7 +5334,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     }
                     case 12: {
                         scFadeDef->EntryFlash(8, 0x60ffffff, 0.0f, 0.0f, 512.0f, 384.0f);
-                        int cnt = 1;
+                        cnt = 1;
                         for (int i = 0; i < 13; i++) {
                             if (i & 1) {
                                 for (int j = 0; j <= cnt; j++) {
@@ -5355,7 +5355,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     }
                     case 13: {
                         scFadeDef->EntryFlash(8, 0x60ffffff, 0.0f, 0.0f, 512.0f, 384.0f);
-                        int cnt = 1;
+                        cnt = 1;
                         for (int i = 0; i < 13; i++) {
                             if (i & 1) {
                                 for (int j = 0; j <= cnt; j++) {

@@ -4111,3 +4111,14 @@ The executor's virus command uses `ccEvVirus`, and its last-town command uses
 pointer retains its recorded `snd` name. Status arithmetic, fades, dungeon
 marker selection, and volume-gated mail retain their recorded `num`, `fd`,
 `fn`, `dn`, and `vol` locals.
+
+Color commands retain the recorded generic `ccChar*`. Piros coloring shares
+one `cnt` across its four repeated pulses, with the four outer `i` scopes and
+ten inner `j` scopes retained. Short registry and target-deletion searches use
+the root `i`. Both character-relative movement paths use the recorded `post`
+vector; the NPC path creates it after finding its target.
+
+An inferred indexed `ChangeInfoInstant` follows the matched `ChangeEpitaph`
+inline: change the message, then clear its window status and alpha through the
+same receiver. Its name is ours. The three script paths no longer need their
+manual message-receiver temporary.
