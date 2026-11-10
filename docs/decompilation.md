@@ -4105,3 +4105,9 @@ fixed stack objects. The first message object and subsequent arrays sit `0x20`
 bytes earlier in the draft, while the saved-register area and `fset` slot agree.
 The frame difference begins in the allocation area before those fixed objects;
 spill allocation and inline lifetimes still require investigation.
+
+The executor's virus command uses `ccEvVirus`, and its last-town command uses
+`ccEvTown`; both records contain the native single short. The sound-control
+pointer retains its recorded `snd` name. Status arithmetic, fades, dungeon
+marker selection, and volume-gated mail retain their recorded `num`, `fd`,
+`fn`, `dn`, and `vol` locals.
