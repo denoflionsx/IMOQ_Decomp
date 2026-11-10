@@ -3163,7 +3163,7 @@ constructor's inline definition is kept separate from the shared class declarati
 
 `source/evmng.cpp` reconstructs all 51 native bodies, including the event
 condition reader and the 166-command execution loop. Its partial integration
-links 26 compiler-exact functions (4,344 retail bytes) and retains 25 guarded
+links 28 compiler-exact functions (5,536 retail bytes) and retains 23 guarded
 drafts. Compiler-only and mwccgap placeholder comparisons independently
 preserve the selected matches. The linked main image also matches retail.
 
@@ -3193,3 +3193,9 @@ GCMN owners, checked against the callee names and retail function addresses.
 The standard link staging resolves these aliases to visible definitions; no
 fixed-address imports are added. This also removes call-name-only differences
 from compiler comparisons of the event manager drafts.
+
+Regular gimmick registration leaves its nested field-type switch through
+`break`, preserving the shared exit without a redundant default return.
+Regular NPC registration also dispatches through a switch on the area; an
+early-return spelling threads away the retail default branch. The gimmick
+registration jump tables are now emitted by the compiled function.
