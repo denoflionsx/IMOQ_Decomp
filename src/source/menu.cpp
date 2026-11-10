@@ -43,6 +43,7 @@ extern ccMenuList menuList[89];
 extern ccFileList flGtHackMenu;
 extern int compulsionGameOver;
 extern char* dialogOnOff;
+extern char* shopStr;
 extern char* fountainMenuHelp[];
 extern char* getTrapMenuStr;
 extern char* getSkillMenuStr;
@@ -921,7 +922,35 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ImportantItemMenuDisp__10ccMenu
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit7961);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit7962);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ThrowItemMenu__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ThrowItemMenuDisp__10ccMenuCtrlFv);
+// The item list, plus the quantity box beside the selected row while choosing how many.
+void ccMenuCtrl::ThrowItemMenuDisp()
+{
+    ccMenuList* ml;
+    int x;
+    int y;
+
+    ml = &menuList[menu];
+    ItemMenuDisp();
+    if (exceptionDisp == 2) {
+        x = ml->x * 14 + 87;
+        y = (ml->select - ml->dy) * 20 + 112;
+        menuWindowPr->SetColor(7);
+        menuWindowPr->SetAlpha(alpha);
+        menuWindowPr->SetPos(x, y - 16);
+        menuWindowPr->DispSquareW2(5, 2, 1, 0);
+        menuWindowPr->DispSelectCursol(x, y, 8, 0, alpha, 6);
+        menuKanjiPr->Extract(shopStr);
+        menuKanjiPr->SetClm(16, 0, 0, 1);
+        menuKanjiPr->SetColor(7);
+        menuKanjiPr->SetAlpha(alpha);
+        menuKanjiPr->SetPos(x + 14, y);
+        menuKanjiPr->MakePacket(6, 1);
+        font->SetColor(22);
+        font->SetAlpha(alpha);
+        font->SetPos(x + 106, y);
+        font->MakeNum(0, 2, waitCount);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TargetMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", DataDrainMenu__10ccMenuCtrlFv);
 // Shows the next drained item, or closes once all have been shown.
