@@ -565,7 +565,84 @@ void WORLD::DrawLakeOnMiniMap(int subx, int suby, int* xpos, int* ypos)
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawLakeOnMiniMap__5WORLDFiiPiPi);
 #endif
+#ifdef NON_MATCHING
+// Control flow matches; the parameters and loop values take different saved registers.
+void WORLD::DrawCircleOnMiniMap(int subx, int suby, int* xpos, int* ypos)
+{
+    int i;
+    int x;
+    int y;
+    int circleX;
+    int circleY;
+    int posofs[18] = { 0, 0, -160, 0, 160, 0, 0, -160, 0, 160, -160, -160, 160, -160, -160, 160, 160, 160 };
+    float pos[4];
+    ccEntryObj* temp;
+
+    minimap->SetTexPos(80, 0, 1);
+    minimap->SetSize(16, 16);
+    if (worldman->fieldMapMode == 1) {
+        sceVu0CopyVector(pos, plw.pw->pos);
+        x = pos[0] / 300.0f;
+        y = pos[1] / 300.0f;
+        subx = x - 80;
+        suby = 80 - y;
+    }
+    minimap->SetTexPos(88, 8, 1);
+    minimap->SetSize(4, 4);
+    for (temp = g_entCtrl->mcHead; temp; temp = temp->next) {
+        if (worldman->fieldMapMode == 1) {
+            x = 160 - temp->entParam.x * 2;
+            y = temp->entParam.y * 2;
+            for (i = 0; i < 9; i++) {
+                minimap->SetDrawPos(x + subx - 1 + posofs[i * 2], y + suby - 1 + posofs[i * 2 + 1]);
+                minimap->SetCenter(0.0f, 0.0f);
+                if (temp->destFlag) {
+                    if (temp->alpha) {
+                        temp->alpha--;
+                    }
+                    minimap->SetAlpha(temp->alpha);
+                }
+                else {
+                    temp->alpha = 128;
+                    minimap->SetAlpha(128);
+                }
+                minimap->MakePacket(0, 1);
+            }
+        }
+        else {
+            circleX = 79 - temp->entParam.x;
+            circleY = temp->entParam.y;
+            if (circleX >= 40) {
+                circleX = xpos[1] + (circleX - 40) * 4;
+            }
+            else {
+                circleX = xpos[0] + circleX * 4;
+            }
+            if (circleY >= 40) {
+                circleY = ypos[1] + (circleY - 40) * 4;
+            }
+            else {
+                circleY = ypos[0] + circleY * 4;
+            }
+            minimap->SetDrawPos(circleX - subx - 8, circleY - suby - 8);
+            minimap->SetCenter(0.0f, 0.0f);
+            if (temp->destFlag) {
+                if (temp->alpha) {
+                    temp->alpha--;
+                }
+                minimap->SetAlpha(temp->alpha);
+            }
+            else {
+                temp->alpha = 128;
+                minimap->SetAlpha(128);
+            }
+            minimap->MakePacket(0, 1);
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawCircleOnMiniMap__5WORLDFiiPiPi);
+#endif
 #ifdef NON_MATCHING
 // Retail spills y to the stack in the field-map loop; this draft spills suby instead.
 void WORLD::DrawDungeonOnMiniMap(int subx, int suby, int* xpos, int* ypos)
