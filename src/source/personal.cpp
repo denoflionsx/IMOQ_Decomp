@@ -1,4 +1,8 @@
 #include "include_asm.h"
+
+// Auto-inlined wrappers expand their own inline helpers here, as in sndlib and audio.
+#pragma inline_depth(4)
+
 #include "source/personal.h"
 #include "source/calc.h"
 #include "source/ccSaveData.h"
@@ -9,6 +13,7 @@
 #include "source/player.h"
 #include "source/skillparam.h"
 #include "source/spcchar.h"
+#include "source/world_man.h"
 #include "system/libhit.h"
 #include "system/thread.h"
 #include "math.h"
@@ -34,6 +39,7 @@ extern char* chatCmdGhostDenyMessages[];
 extern char* quitPuccigusoMessages[];
 extern char* waitPlzMessages[];
 extern char* aLotOfEnemyMessages[];
+extern char* reencounterMessages[][3];
 extern char* chatCmdAssignAcceptMessages[];
 extern char* attributeCriticalMessages[];
 extern char* chatCmdNothingDenyMessages[];
@@ -65,6 +71,8 @@ ccChar* ccAISysMsgCheckEntryChar(int n);
 int ccAISysMsgSend(int name, short, unsigned short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime);
 int ccAISysMsgSendP(int name, short, unsigned short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, int param, void* ptr);
 ccSkillParam* ccGetSkillParam(int id);
+ccItemParam* ccGetItemParam(int id);
+int ccSkillCheckType(ccSkillParam* param);
 
 char* naviPointNameTable[8] = {
     0,
@@ -513,11 +521,62 @@ int ccAI::ConsumeItemList(int itemID)
     }
     return -1;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchItemListBySkill__4ccAIFi);
+// Returns the ID of a carried item that casts skill n, or -1.
+int ccAI::SearchItemListBySkill(int n)
+{
+    ccItemList* il;
+    int i;
+    int m;
+    int result;
+
+    il = ItemListOf(saveData, bodyPtr->base->id);
+    for (i = 0; i < 40; i++) {
+        m = il[i].category << 16;
+        if (CheckUsableItem(m) && il[i].id != -1 && il[i].num) {
+            result = m | il[i].id;
+            if (n == ccGetItemParam(result)->skillID) {
+                return result;
+            }
+        }
+    }
+    return -1;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchItemListByHeal__4ccAIFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchItemListByBuff__4ccAIFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchItemListByDebuff__4ccAIFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchItemListByMagicAttack__4ccAIFv);
+int ccAI::SearchItemListByDebuff()
+{
+    ccItemList* il;
+    int i;
+    int m;
+
+    il = ItemListOf(saveData, bodyPtr->base->id);
+    for (i = 0; i < 40; i++) {
+        m = il[i].category << 16;
+        if (CheckUsableItem(m) && il[i].id != -1 && il[i].num) {
+            if (ccGetSkillParam(ccGetItemParam(m | il[i].id)->skillID)->type & 0x20000) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+int ccAI::SearchItemListByMagicAttack()
+{
+    ccItemList* il;
+    int i;
+    int m;
+
+    il = ItemListOf(saveData, bodyPtr->base->id);
+    for (i = 0; i < 40; i++) {
+        m = il[i].category << 16;
+        if (CheckUsableItem(m) && il[i].id != -1 && il[i].num) {
+            if (ccSkillCheckType(ccGetSkillParam(ccGetItemParam(m | il[i].id)->skillID)) == 1) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
 int ccAI::StopNormalAttack()
 {
     int sid;
@@ -710,8 +769,82 @@ ccAISysMsg* ccAISystem::SearchHistoryMessage(unsigned int n, int t)
     }
     return 0;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchHistoryMessageP__10ccAISystemFUiiiPv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CalcEstimateDamage__10ccAISystemFP6ccChari);
+// As SearchHistoryMessage, also matching the parameter and, when given, the pointer.
+ccAISysMsg* ccAISystem::SearchHistoryMessageP(unsigned int n, int p, int t, void* ptr)
+{
+    int i;
+    int c;
+    unsigned int e;
+
+    if (t == -1) {
+        for (i = 0; i < 16; i++) {
+            if (msgHistory[i].name == n && msgHistory[i].param == p && (!ptr || msgHistory[i].pointer == ptr)) {
+                return &msgHistory[i];
+            }
+        }
+    }
+    else {
+        e = time - t;
+        i = historyTop - 1;
+        if (i < 0) {
+            i = 15;
+        }
+        c = 0;
+        while (msgHistory[i].deliveryTime >= e) {
+            if (msgHistory[i].name == n && msgHistory[i].param == p && (!ptr || msgHistory[i].pointer == ptr)) {
+                return &msgHistory[i];
+            }
+            i--;
+            if (i < 0) {
+                i = 15;
+            }
+            c++;
+            if (c > 15) {
+                break;
+            }
+        }
+    }
+    return 0;
+}
+// Sums the damage reports (0x10008) about p in the history; t limits them to the last t ticks.
+int ccAISystem::CalcEstimateDamage(ccChar* p, int t)
+{
+    int i;
+    int c;
+    int result;
+    unsigned int e;
+
+    result = 0;
+    if (t == -1) {
+        for (i = 0; i < 16; i++) {
+            if (msgHistory[i].name == 0x10008 && msgHistory[i].pointer == p) {
+                result += msgHistory[i].param;
+            }
+        }
+    }
+    else {
+        e = time - t;
+        i = historyTop - 1;
+        if (i < 0) {
+            i = 15;
+        }
+        c = 0;
+        while (msgHistory[i].deliveryTime >= e) {
+            if (msgHistory[i].name == 0x10008 && msgHistory[i].pointer == p) {
+                result += msgHistory[i].param;
+            }
+            i--;
+            if (i < 0) {
+                i = 15;
+            }
+            c++;
+            if (c > 15) {
+                break;
+            }
+        }
+    }
+    return result;
+}
 // Retail calls this from ccAISysMsgDeleteDelay; MWCC would expand it there.
 #pragma dont_inline on
 // Cancels queued messages matching the name; 0xFFFF matches any sender or receiver.
@@ -1016,7 +1149,27 @@ void ccAI::ChatMessageResurrectPlz()
     }
     DeleteDelay(0x10016, sysMsg.id, sysMsg.id);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageReencounter__4ccAIFv);
+void ccAI::ChatMessageReencounter()
+{
+    ccSpcChar* bp;
+    int m;
+    int n;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        n = (rand() >> 3) % 100;
+        if (n < 60) {
+            m = 0;
+        }
+        else if (n < 90) {
+            m = 1;
+        }
+        else {
+            m = 2;
+        }
+        ChatMessage(reencounterMessages[MessageIndex()][m], 0, 0, 0);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageEnteredTown__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageChatCmdAccept__4ccAIFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageDamage__4ccAIFi);
@@ -1259,13 +1412,41 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckBossEntry__4ccAIFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckSolution__4ccAIFiP6ccChar);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckHealingSchedule__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckSchedule__4ccAIFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SysMsgFromMeToMe__4ccAIFiP6ccChariiP6ccChar);
+// Queues a delayed note to this character's own queue about tp.
+int ccAI::SysMsgFromMeToMe(int n, ccChar* tp, int t, int p, ccChar* pp)
+{
+    int nm;
+    int me;
+
+    nm = n | ((ccSpcChar*)tp)->CheckSysMsgID();
+    me = ((ccSpcChar*)bodyPtr)->CheckSysMsgID();
+    return ccAISysMsgSendP(nm, -1, me, me, 0, t, p, pp);
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommandHealPlz__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ResurrectSPC__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", HealSPC__4ccAIFP6ccCharf);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", HealPlzNormalMode__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", HealPlzBattleMode__4ccAIFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckGoalBeaconPos__4ccAIFPf);
+// True when p is not on the same map cell as the last beacon of the current route.
+int ccAI::CheckGoalBeaconPos(float* p)
+{
+    sceVu0FVECTOR t;
+    short gx;
+    short gy;
+    short px;
+    short py;
+
+    worldman->Get2DPos(p, t);
+    px = t[0];
+    py = t[1];
+    navi.CheckBeaconPos2D(t, navi.beacon.num - 1);
+    gx = t[0];
+    gy = t[1];
+    if (px != gx || py != gy) {
+        return 1;
+    }
+    return 0;
+}
 // Casts a ray between the two characters at three quarters of this character's height.
 float ccAI::CheckEyeLineToTarget(ccChar* tp)
 {
