@@ -773,6 +773,14 @@ A chained store can preserve the local's register: `_AnimateForward` uses
 `frameNow = (fdec >>= 8)`. Separate assignments put the shifted value in a
 temporary instead.
 
+The compiler fixes the operand order of commutative `mult`, `addu`, and `mul.s`
+instructions, so swapping source operands changes nothing. If retail keeps every
+intermediate of an expression in its destination's register while ours uses
+temporaries, and the operands of those instructions come out swapped, the source
+assigned each step to the destination. `CalcBattleDamage` matched only with
+`dmg = d0 * d0 / (d1 * 2); dmg *= hit; dmg /= 100;` and with its sums and rate
+scaling as separate assignments.
+
 Retail DWARF lists a block's locals in reverse declaration order. Drafts that copy
 the DWARF order get registers and stack slots in the opposite rotation; reversing the
 declarations fixed sndlib's `ccSeOn3D`, `calcVel` and `ccSqFade`, player's `P2WPos`
@@ -2850,12 +2858,11 @@ with their assembly placeholders.
 
 ### Shared character parameters and damage
 
-`source/common.cpp` reconstructs all 59 native bodies. Its partial integration
-links 58 compiler-exact functions; `CalcBattleDamage` remains guarded. Parameter layouts
-agree with the matched enemy, boss, player, skill, and party callers. The native
-experience table and saved-condition BSS remain assembly-owned. The partial
-object owns four fallback jump tables and three reconstructed switch tables,
-retaining all seven in retail order.
+`source/common.cpp` reconstructs all 59 native bodies and links each as
+compiler-exact source. Parameter layouts agree with the matched enemy, boss,
+player, skill, and party callers. The native experience table and
+saved-condition BSS remain assembly-owned. The object retains its seven switch
+jump tables in retail order.
 
 `ccExpDistributor` keeps separate locals for active and saved party members.
 Its erosion update, party-member/mask accessors, and experience adder are
@@ -2869,8 +2876,12 @@ battle-ability, attribute, and tolerance copies. Saved conditions use a table-ba
 pointer with the character ID as an index, rather than a precomputed element
 pointer; the native debug records and address formation support that distinction.
 
-The damage draft retains separate physical and magical paths, exceptional-defense
+`CalcBattleDamage` retains separate physical and magical paths, exceptional-defense
 checks, elemental recovery, protection break timers, and physical-hit effects.
+Base, total, and protection damage accumulate in their destination one step at a
+time, and the hit-effect block reads the attacker's conditions through
+`ConditionOf`. Retail debug records put `con` in `$v0`, which matches an
+accessor result that copy propagation removes.
 Physical boss protection damage clamps before the floating-point multiplier;
 the other protection paths clamp afterward. The invincibility path tests the
 target's flag but compares the attacker's chance, as retail does.

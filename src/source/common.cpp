@@ -1080,12 +1080,36 @@ void ccChar::LevelDown()
     }
 }
 
+static inline ccSpcParam* SpcParamOf(ccChar* c)
+{
+    return (ccSpcParam*)c->personality;
+}
+
+static inline ccEnemyParam* EnemyParamOf(ccChar* c)
+{
+    return (ccEnemyParam*)c->personality;
+}
+
+static inline ccBossParam* BossParamOf(ccChar* c)
+{
+    return (ccBossParam*)c->personality;
+}
+
+inline ccCondition* ConditionOf(ccChar* c)
+{
+    return &c->condition;
+}
+
+inline int TypeOf(ccChar* c)
+{
+    return c->base->type;
+}
+
 int ccChar::CalcBattleDamage(ccChar* t, int s, float mag, int h)
 {
     return CalcBattleDamage(t, ccGetSkillParam(s), mag, h);
 }
 
-#ifdef NON_MATCHING
 int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
 {
     int dmg;
@@ -1100,6 +1124,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
     ccBattleAbility bbtd;
     ccAttribute batd;
     int npd;
+    ccSpcChar* spc;
     ccBattleAbility* tbt;
     ccBattleAbility* tbtElm;
     ccAttribute* tat;
@@ -1113,13 +1138,16 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
     int awidmg;
     int athdmg;
     int adadmg;
-    if (!ccCheckTarget(this)) {
+    if (ccCheckTarget(this) == 0) {
         return -1;
     }
-    if (condition.dead && condition.dead != 1) {
+    if (condition.dead != 0 && condition.dead != 1) {
         return -1;
     }
-    if (!ccCheckTarget(t) || t->condition.dead) {
+    if (ccCheckTarget(t) == 0) {
+        return -1;
+    }
+    if (t->condition.dead) {
         return -1;
     }
     dmg = -1;
@@ -1135,21 +1163,18 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
     }
     rec = 0;
     sat = &sk->attribute;
-    charType = base->type;
+    charType = TypeOf(this);
     if (charType & 7) {
-        ccSpcParam* b = (ccSpcParam*)personality;
-        bbt = &b->real.battleAbility;
-        bat = &b->real.attribute;
+        bbt = &((ccSpcParam*)personality)->real.battleAbility;
+        bat = &((ccSpcParam*)personality)->real.attribute;
     }
     else if (charType & 0x60) {
-        ccEnemyParam* b = (ccEnemyParam*)personality;
-        bbt = &b->real.battleAbility;
-        bat = &b->real.attribute;
+        bbt = &((ccEnemyParam*)personality)->real.battleAbility;
+        bat = &((ccEnemyParam*)personality)->real.attribute;
     }
     else if (charType & 0x80) {
-        ccBossParam* b = (ccBossParam*)personality;
-        bbt = &b->real.battleAbility;
-        bat = &b->real.attribute;
+        bbt = &((ccBossParam*)personality)->real.battleAbility;
+        bat = &((ccBossParam*)personality)->real.attribute;
     }
     else {
         bbt = &bbtd;
@@ -1171,34 +1196,32 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
         hit = 100;
     }
     npd = 0;
-    if ((charType & 7) && ((ccSpcChar*)this)->noDeathFlag) {
+    spc = (ccSpcChar*)this;
+    if ((charType & 7) && spc->noDeathFlag) {
         npd = 1;
     }
     if (ccMenu->forbid) {
         npd = 1;
     }
-    charType = t->base->type;
+    charType = TypeOf(t);
     tbtElm = 0;
     tatElm = 0;
     adef = 0;
     if (charType & 7) {
-        ccSpcParam* b = (ccSpcParam*)t->personality;
-        tbt = &b->real.battleAbility;
-        tat = &b->real.attribute;
+        tbt = &SpcParamOf(t)->real.battleAbility;
+        tat = &SpcParamOf(t)->real.attribute;
     }
     else if (charType & 0x60) {
-        ccEnemyParam* b = (ccEnemyParam*)t->personality;
-        tbt = &b->real.battleAbility;
+        tbt = &EnemyParamOf(t)->real.battleAbility;
         tbtElm = &ccGetEnemyParam(t->base->id)->elm.battleAbility;
-        tat = &b->real.attribute;
+        tat = &EnemyParamOf(t)->real.attribute;
         tatElm = &ccGetEnemyParam(t->base->id)->elm.attribute;
         adef = ccGetEnemyParam(t->base->id)->Exdefense;
     }
     else if (charType & 0x80) {
-        ccBossParam* b = (ccBossParam*)t->personality;
-        tbt = &b->real.battleAbility;
+        tbt = &BossParamOf(t)->real.battleAbility;
         tbtElm = &ccGetBossParam(t->base->id)->elm.battleAbility;
-        tat = &b->real.attribute;
+        tat = &BossParamOf(t)->real.attribute;
         tatElm = &ccGetBossParam(t->base->id)->elm.attribute;
         adef = ccGetBossParam(t->base->id)->Exdefense;
     }
@@ -1242,8 +1265,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
             }
         }
         if (dmg > 0) {
-            int guard = adef & 0xFD;
-            if (!guard) {
+            if (!(adef & 0xFD)) {
                 d0 = bbt->pAtk + sk->atk;
                 d1 = tbt->pDef;
                 if (d0 <= 0) {
@@ -1252,9 +1274,11 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                 if (d1 <= 0) {
                     d1 = 1;
                 }
-                pdmg = d0 * d0 / (d1 * 2) * hit / 100;
-                if (pdmg <= 0) {
-                    pdmg = 1;
+                dmg = d0 * d0 / (d1 * 2);
+                dmg *= hit;
+                dmg /= 100;
+                if (dmg <= 0) {
+                    dmg = 1;
                 }
                 if (sk->type & 0x4) {
                     if (sat->soil) {
@@ -1276,7 +1300,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                         if (rectemp <= 0) {
                             rectemp = 1;
                         }
-                        rec = rectemp;
+                        rec += rectemp;
                     }
                 }
                 if (sk->type & 0x8) {
@@ -1394,7 +1418,9 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                         rec += rectemp;
                     }
                 }
-                dmg = (int)((float)((pdmg + adadmg + athdmg + awidmg + afidmg + awadmg + asodmg) * sk->dmgRate / 100) * mag);
+                dmg = asodmg + awadmg + afidmg + awidmg + athdmg + adadmg + dmg;
+                dmg = dmg * sk->dmgRate / 100;
+                dmg = (int)((float)dmg * mag);
                 if (dmg > 9999) {
                     dmg = 9999;
                 }
@@ -1405,10 +1431,10 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                 }
                 dmg = 0;
             }
-            if (h < 0 && saveData->plcol && !guard) {
+            if (h < 0 && saveData->plcol && !(adef & 0xFD)) {
                 if (charType & 0x60) {
                     if (!ccCheckDrainEnemy(t->base->id)) {
-                        ccEnemyParam* ep = (ccEnemyParam*)t->personality;
+                        ccEnemyParam* ep = EnemyParamOf(t);
                         ccEnemyParamData* epd = ccGetEnemyParam(t->base->id);
                         if (!ep->PPcount && ep->PP >= 0 && epd->maxPP >= 0 && !npd) {
                             if (!adef) {
@@ -1420,11 +1446,15 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                                 if (d1 <= 0) {
                                     d1 = 1;
                                 }
-                                pdmg = d0 * d0 / (d1 * 2) * hit / 100;
+                                pdmg = d0 * d0 / (d1 * 2);
+                                pdmg *= hit;
+                                pdmg /= 100;
                                 if (pdmg <= 0) {
                                     pdmg = 1;
                                 }
-                                pdmg = (int)((float)((pdmg + adadmg + athdmg + awidmg + afidmg + awadmg + asodmg) * sk->dmgRate / 100) * mag);
+                                pdmg = asodmg + awadmg + afidmg + awidmg + athdmg + adadmg + pdmg;
+                                pdmg = pdmg * sk->dmgRate / 100;
+                                pdmg = (int)((float)pdmg * mag);
                                 if (pdmg > 9999) {
                                     pdmg = 9999;
                                 }
@@ -1446,55 +1476,65 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                     }
                 }
                 else if (charType & 0x80) {
-                    ccBossParam* ep = (ccBossParam*)t->personality;
+                    ccBossParam* ep = BossParamOf(t);
                     ccBossParamData* epd = ccGetBossParam(t->base->id);
-                    if (!ep->PPcount && ep->PP >= 0 && epd->maxPP >= 0 && !npd) {
-                        if (!adef) {
-                            d0 = bbt->pAtk + sk->atk;
-                            d1 = epd->pDefPP;
-                            if (d0 <= 0) {
-                                d0 = 1;
+                    if (!ep->PPcount && ep->PP >= 0 && epd->maxPP >= 0) {
+                        if (!ep->PPcount && ep->PP >= 0 && epd->maxPP >= 0 && !npd) {
+                            if (!adef) {
+                                d0 = bbt->pAtk + sk->atk;
+                                d1 = epd->pDefPP;
+                                if (d0 <= 0) {
+                                    d0 = 1;
+                                }
+                                if (d1 <= 0) {
+                                    d1 = 1;
+                                }
+                                pdmg = d0 * d0 / (d1 * 2);
+                                pdmg *= hit;
+                                pdmg /= 80;
+                                if (pdmg <= 0) {
+                                    pdmg = 1;
+                                }
+                                pdmg = asodmg + awadmg + afidmg + awidmg + athdmg + adadmg + pdmg;
+                                pdmg = pdmg * sk->dmgRate / 100;
+                                if (pdmg > 9999) {
+                                    pdmg = 9999;
+                                }
+                                pdmg = (int)((float)pdmg * mag);
                             }
-                            if (d1 <= 0) {
-                                d1 = 1;
+                            else {
+                                pdmg = 0;
                             }
-                            pdmg = d0 * d0 / (d1 * 2) * hit / 80;
-                            if (pdmg <= 0) {
-                                pdmg = 1;
+                            ep->PP += pdmg;
+                            if (ep->PP >= epd->maxPP) {
+                                ep->PPcount = 300;
+                                ep->PP = 0;
+                                int siz = 2;
+                                if (base->id == 0) {
+                                    siz = 1;
+                                }
+                                effProtect(t, 0, siz);
+                                ccMenu->SetProtect(0, t);
                             }
-                            pdmg = (pdmg + adadmg + athdmg + awidmg + afidmg + awadmg + asodmg) * sk->dmgRate / 100;
-                            if (pdmg > 9999) {
-                                pdmg = 9999;
-                            }
-                            pdmg = (int)((float)pdmg * mag);
-                        }
-                        else {
-                            pdmg = 0;
-                        }
-                        ep->PP += pdmg;
-                        if (ep->PP >= epd->maxPP) {
-                            ep->PPcount = 300;
-                            ep->PP = 0;
-                            int siz = base->id == 0 ? 1 : 2;
-                            effProtect(t, 0, siz);
-                            ccMenu->SetProtect(0, t);
                         }
                     }
                 }
             }
-            if (h < 0 && !sk->cost && !guard) {
-                if (condition.critical && condition.critical >= rand() % 100) {
-                    dmg *= 2;
+            if (h < 0 && !sk->cost && !(adef & 0xFD)) {
+                ccCondition* con = ConditionOf(this);
+                ccEnemy* en = (ccEnemy*)t;
+                if (con->critical && rand() % 100 <= con->critical) {
+                    dmg += dmg;
                     ccParticleCritical(t);
                 }
-                if (condition.dying && !(charType & 0x80) && ((ccEnemy*)t)->entParam.entRoot && condition.dying >= rand() % 100) {
+                if (con->dying && !(charType & 0x80) && en->entParam.entRoot && rand() % 100 <= con->dying) {
                     int hp = t->HP * 3 / 4;
                     if (dmg < hp) {
                         dmg = hp;
                         ccParticleDying(t);
                     }
                 }
-                if (condition.drainHP && condition.drainHP >= rand() % 100) {
+                if (con->drainHP && rand() % 100 <= con->drainHP) {
                     int dhp = (dmg + 1) / 2;
                     if (t->HP < dmg) {
                         dhp = (t->HP + 1) / 2;
@@ -1502,7 +1542,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                     EntryAffect(t, 9, dhp, 0, 0);
                     effDrainCtrl(this, t, 0, 5, 5);
                 }
-                if (condition.drainSP && condition.drainSP >= rand() % 100) {
+                if (con->drainSP && rand() % 100 <= con->drainSP) {
                     int dsp = (dmg + 1) / 2;
                     if (t->HP < dmg) {
                         dsp = (t->HP + 1) / 2;
@@ -1515,7 +1555,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                     effDrainCtrl(this, t, 1, 5, 5);
                 }
                 // Retail tests the target's flag but uses the attacker's chance.
-                if (t->condition.invincible && condition.invincible >= rand() % 100) {
+                if (t->condition.invincible && rand() % 100 <= con->invincible) {
                     dmg = 0;
                     ccParticleNoDamage(t);
                 }
@@ -1546,8 +1586,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
             }
         }
         if (dmg > 0) {
-            int guard = adef & 0xFE;
-            if (!guard) {
+            if (!(adef & 0xFE)) {
                 d0 = bbt->mAtk + sk->atk;
                 d1 = tbt->mDef;
                 if (d0 <= 0) {
@@ -1556,9 +1595,11 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                 if (d1 <= 0) {
                     d1 = 1;
                 }
-                pdmg = d0 * d0 / (d1 * 2) * hit / 100;
-                if (pdmg <= 0) {
-                    pdmg = 1;
+                dmg = d0 * d0 / (d1 * 2);
+                dmg *= hit;
+                dmg /= 100;
+                if (dmg <= 0) {
+                    dmg = 1;
                 }
                 if (sk->type & 0x4) {
                     if (sat->soil) {
@@ -1580,7 +1621,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                         if (rectemp <= 0) {
                             rectemp = 1;
                         }
-                        rec = rectemp;
+                        rec += rectemp;
                     }
                 }
                 if (sk->type & 0x8) {
@@ -1698,7 +1739,9 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                         rec += rectemp;
                     }
                 }
-                dmg = (int)((float)((pdmg + adadmg + athdmg + awidmg + afidmg + awadmg + asodmg) * sk->dmgRate / 100) * mag);
+                dmg = asodmg + awadmg + afidmg + awidmg + athdmg + adadmg + dmg;
+                dmg = dmg * sk->dmgRate / 100;
+                dmg = (int)((float)dmg * mag);
                 if (dmg > 9999) {
                     dmg = 9999;
                 }
@@ -1709,10 +1752,10 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                 }
                 dmg = 0;
             }
-            if (h < 0 && saveData->plcol && !guard) {
+            if (h < 0 && saveData->plcol && !(adef & 0xFE)) {
                 if (charType & 0x60) {
                     if (!ccCheckDrainEnemy(t->base->id)) {
-                        ccEnemyParam* ep = (ccEnemyParam*)t->personality;
+                        ccEnemyParam* ep = EnemyParamOf(t);
                         ccEnemyParamData* epd = ccGetEnemyParam(t->base->id);
                         if (!ep->PPcount && ep->PP >= 0 && epd->maxPP >= 0 && !npd) {
                             if (!adef) {
@@ -1724,11 +1767,15 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                                 if (d1 <= 0) {
                                     d1 = 1;
                                 }
-                                pdmg = d0 * d0 / (d1 * 2) * hit / 100;
+                                pdmg = d0 * d0 / (d1 * 2);
+                                pdmg *= hit;
+                                pdmg /= 100;
                                 if (pdmg <= 0) {
                                     pdmg = 1;
                                 }
-                                pdmg = (int)((float)((pdmg + adadmg + athdmg + awidmg + afidmg + awadmg + asodmg) * sk->dmgRate / 100) * mag);
+                                pdmg = asodmg + awadmg + afidmg + awidmg + athdmg + adadmg + pdmg;
+                                pdmg = pdmg * sk->dmgRate / 100;
+                                pdmg = (int)((float)pdmg * mag);
                                 if (pdmg > 9999) {
                                     pdmg = 9999;
                                 }
@@ -1750,7 +1797,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                     }
                 }
                 else if (charType & 0x80) {
-                    ccBossParam* ep = (ccBossParam*)t->personality;
+                    ccBossParam* ep = BossParamOf(t);
                     ccBossParamData* epd = ccGetBossParam(t->base->id);
                     if (!ep->PPcount && ep->PP >= 0 && epd->maxPP >= 0 && !npd) {
                         if (!adef) {
@@ -1762,11 +1809,15 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                             if (d1 <= 0) {
                                 d1 = 1;
                             }
-                            pdmg = d0 * d0 / (d1 * 2) * hit / 80;
+                            pdmg = d0 * d0 / (d1 * 2);
+                            pdmg *= hit;
+                            pdmg /= 80;
                             if (pdmg <= 0) {
                                 pdmg = 1;
                             }
-                            pdmg = (int)((float)((pdmg + adadmg + athdmg + awidmg + afidmg + awadmg + asodmg) * sk->dmgRate / 100) * mag);
+                            pdmg = asodmg + awadmg + afidmg + awidmg + athdmg + adadmg + pdmg;
+                            pdmg = pdmg * sk->dmgRate / 100;
+                            pdmg = (int)((float)pdmg * mag);
                             if (pdmg > 9999) {
                                 pdmg = 9999;
                             }
@@ -1778,7 +1829,10 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                         if (ep->PP >= epd->maxPP) {
                             ep->PPcount = 300;
                             ep->PP = 0;
-                            int siz = base->id == 0 ? 1 : 2;
+                            int siz = 2;
+                            if (base->id == 0) {
+                                siz = 1;
+                            }
                             effProtect(t, 0, siz);
                             ccMenu->SetProtect(0, t);
                         }
@@ -1792,9 +1846,6 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
     }
     return dmg;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/common", CalcBattleDamage__6ccCharFP6ccCharP12ccSkillParamfi);
-#endif
 
 void ccChar::DispConditionEffect()
 {
@@ -2162,11 +2213,6 @@ void ccChar::ClearConditionEffect()
         conditionEffect = 0;
     }
     conditionNum = -1;
-}
-
-inline int TypeOf(ccChar* c)
-{
-    return c->base->type;
 }
 
 int ccChar::CheckCharAttribute(int flag)
