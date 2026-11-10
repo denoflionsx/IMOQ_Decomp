@@ -14,6 +14,7 @@
 #include "source/hit.h"
 #include "source/player.h"
 #include "source/sndlib.h"
+#include "source/world_man.h"
 #include "system/libcc3d.h"
 #include "system/libccs.h"
 #include "system/system.h"
@@ -480,7 +481,27 @@ void ccRegisterNpc(int lid)
 }
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", ccAddRequestFileListEntry__Fv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", __ct__10ccEntryObjFv);
+ccEntryObj::ccEntryObj()
+{
+    objFlag = 0;
+    initFlag = 0;
+    freezeFlag = 0;
+    affectFlag = 0;
+    dispSW = 1;
+    destFlag = 0;
+    cmndFlag = 0;
+    ccs2Flag = 0;
+    alpha = 0x80;
+    fadeFlag = 0;
+    fadeCnt = 0;
+    grotDeg = 0;
+    grotSpd = 0;
+    anmTbl = 0;
+    ccsc2 = 0;
+    clump2 = 0;
+    anm2 = 0;
+    destFunc = 0;
+}
 ccEntryObj::~ccEntryObj()
 {
     if (destFunc != 0) {
@@ -620,7 +641,73 @@ void ccEntryCtrl::entryCircleObject(ccEntryObj* obj)
         entryObject(&ep, lnum);
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", entryObjectCheck__11ccEntryCtrlFP12ccEntryParamP10ccEntryObj);
+// Inferred helper; retail expands this event-entry test inline.
+inline int ccCheckEntryEvent(ccEntryParam* ep)
+{
+    unsigned char ret;
+
+    ret = 1;
+    switch (ep->entRoot) {
+    case 0:
+        if (ep->param[0] != -1 && !saveData->CheckEventEntry(ep->param[0])) {
+            ret = 0;
+        }
+        break;
+    }
+    return ret;
+}
+
+unsigned char ccEntryCtrl::entryObjectCheck(ccEntryParam* ep, ccEntryObj* ret)
+{
+    switch (ep->type) {
+    case 1:
+        switch (ep->id) {
+        case 15:
+            entryMagicCircle(ep);
+            return 1;
+        case 20:
+            if (saveData->CheckFountain(worldman->wordparam->ID)) {
+                return 1;
+            }
+            break;
+        case 0x26:
+        case 0x27:
+        case 0x28:
+        case 0x29:
+        case 0x2A:
+        case 0x2B:
+        case 0x2C:
+            if (!ccCheckEntryEvent(ep)) {
+                ep->param[2] = 0;
+            }
+            break;
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+            if (!ccCheckEntryEvent(ep)) {
+                ep->param[1] = -1;
+            }
+            break;
+        case 6:
+            if (!ccCheckEntryEvent(ep)) {
+                return 1;
+            }
+            break;
+        }
+        break;
+    case 0:
+        if (ep->id == -1) {
+            ep->id = ccRandomRegisterEnemy();
+        }
+        break;
+    case 2:
+        break;
+    }
+    return 0;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", entryObject__11ccEntryCtrlFP12ccEntryParami);
 ccEntryObj* ccEntryCtrl::entryObject(ccEntryParam* ep)
 {
