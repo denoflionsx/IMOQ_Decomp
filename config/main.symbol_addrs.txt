@@ -9455,6 +9455,9 @@ hitPhotonDummyStrG = 0x003FF300; // size:0x100
 mt = 0x003FF400; // size:0x1380
 errno = 0x00400780; // size:0x4
 
+// GCMN-owned player work, referenced by main code.
+plw = 0x007302E0; // size:0x30
+
 // Decrementing retry counters are integer constants, not linked addresses.
 D_FFFFF = 0x000FFFFF; // ignore:true
 

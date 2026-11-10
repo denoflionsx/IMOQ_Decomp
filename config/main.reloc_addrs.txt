@@ -179,3 +179,33 @@ rom:0x1F77D4 reloc:MIPS_32 symbol:_end
 // The empty exception table has distinct start/end linker symbols.
 rom:0xD400 reloc:MIPS_HI16 symbol:__exception_table_start__
 rom:0xD404 reloc:MIPS_LO16 symbol:__exception_table_start__
+
+// Retail .relmain HI16/LO16 records for GCMN PLWORK::pw.
+rom:0x60E80 reloc:MIPS_HI16 symbol:plw addend:0x20
+rom:0x60E84 reloc:MIPS_LO16 symbol:plw addend:0x20
+rom:0x61440 reloc:MIPS_HI16 symbol:plw addend:0x20
+rom:0x61444 reloc:MIPS_LO16 symbol:plw addend:0x20
+rom:0x631D8 reloc:MIPS_HI16 symbol:plw addend:0x20
+rom:0x631DC reloc:MIPS_LO16 symbol:plw addend:0x20
+rom:0x7C728 reloc:MIPS_HI16 symbol:plw addend:0x20
+rom:0x7C72C reloc:MIPS_LO16 symbol:plw addend:0x20
+rom:0xA7DB0 reloc:MIPS_HI16 symbol:plw addend:0x20
+rom:0xA7DB4 reloc:MIPS_LO16 symbol:plw addend:0x20
+rom:0xB069C reloc:MIPS_HI16 symbol:plw addend:0x20
+rom:0xB06A0 reloc:MIPS_LO16 symbol:plw addend:0x20
+rom:0xB1F4C reloc:MIPS_HI16 symbol:plw addend:0x20
+rom:0xB1F50 reloc:MIPS_LO16 symbol:plw addend:0x20
+rom:0xB1F88 reloc:MIPS_HI16 symbol:plw addend:0x20
+rom:0xB1F8C reloc:MIPS_LO16 symbol:plw addend:0x20
+rom:0xB4488 reloc:MIPS_HI16 symbol:plw addend:0x20
+rom:0xB448C reloc:MIPS_LO16 symbol:plw addend:0x20
+rom:0xB512C reloc:MIPS_HI16 symbol:plw addend:0x20
+rom:0xB5130 reloc:MIPS_LO16 symbol:plw addend:0x20
+rom:0xB64A0 reloc:MIPS_HI16 symbol:plw addend:0x20
+rom:0xB64A4 reloc:MIPS_LO16 symbol:plw addend:0x20
+rom:0xB6614 reloc:MIPS_HI16 symbol:plw addend:0x20
+rom:0xB6618 reloc:MIPS_LO16 symbol:plw addend:0x20
+rom:0xB6900 reloc:MIPS_HI16 symbol:plw addend:0x20
+rom:0xB6904 reloc:MIPS_LO16 symbol:plw addend:0x20
+rom:0xB6A84 reloc:MIPS_HI16 symbol:plw addend:0x20
+rom:0xB6A88 reloc:MIPS_LO16 symbol:plw addend:0x20
