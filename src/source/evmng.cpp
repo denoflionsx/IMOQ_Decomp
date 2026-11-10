@@ -5540,7 +5540,6 @@ void ccEvent::DispInfo(char* str0, char* str1, char* str2)
 INCLUDE_ASM("asm/main/nonmatchings/source/evmng", DispInfo__7ccEventFPcPcPc);
 #endif
 
-#ifdef NON_MATCHING
 ccSpcChar* ccEvent::GetSpc(int code)
 {
     ccSpcChar* ch;
@@ -5555,10 +5554,11 @@ ccSpcChar* ccEvent::GetSpc(int code)
         }
     }
     else {
-        int n = ccPartyManager.memberID[-code];
-        if (n >= 0) {
+        int n = -code;
+        code = ccPartyManager.memberID[n];
+        if (code >= 0) {
             for (int i = 0; i < 5; i++) {
-                if (n == ccSpcManager.registry[i].id) {
+                if (code == ccSpcManager.registry[i].id) {
                     ch = ccSpcManager.registry[i].charPtr;
                     break;
                 }
@@ -5567,9 +5567,6 @@ ccSpcChar* ccEvent::GetSpc(int code)
     }
     return ch;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", GetSpc__7ccEventFi);
-#endif
 
 ccEntryObj* ccEvent::GetNpc(int code)
 {
