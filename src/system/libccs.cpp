@@ -540,7 +540,53 @@ static void ConvALCNum_Obj(ccStreamReader* readPtr, unsigned char*& dataPtr, ccA
 
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ConvALCNum_Camera__FP14ccStreamReaderRPUcP16ccAnmIndexCntTblRUi);
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ConvALCNum_ModelVertex__FP14ccStreamReaderRPUcP16ccAnmIndexCntTblRUi);
+class ccAnmMatCtrlFlag {
+public:
+    unsigned int upos : 3;
+    unsigned int vpos : 3;
+};
+
+class ccAnmMatCtrl : public ccAnmCtrl {
+public:
+    /* 0x04 */ ccAnmMatCtrlFlag flag;
+    /* 0x08 */ void* upos;
+    /* 0x0C */ void* vpos;
+}; /* size 0x10 */
+
+void* ccAnmCtrlFloat_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, unsigned int flag, unsigned int frameMax);
+
+#ifdef NON_MATCHING
+// The ALC slot and flag word take each other's saved registers.
+static void ConvALCNum_FsetMatCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num, unsigned int frameMax)
+{
+    ccAnmMatCtrl* ctrl;
+    unsigned int alc;
+    unsigned int flag;
+
+    alc = GetObjectALCNum(tbl, num, readPtr->ReadU32());
+    flag = readPtr->ReadU32();
+    ctrl = new ccAnmMatCtrl;
+    ctrl->ccstag = 0x202;
+    *(unsigned int*)&ctrl->flag = flag;
+    ctrl->upos = ccAnmCtrlFloat_SetCtrl(readPtr, dataPtr, flag, frameMax);
+    ctrl->vpos = ccAnmCtrlFloat_SetCtrl(readPtr, dataPtr, flag >> 3, frameMax);
+    if (tbl[alc].ctrl == 0) {
+        tbl[alc].ctrl = ctrl;
+    }
+    else {
+        // Fixed-value controls (form 1) point into the frame data; keyed ones were allocated.
+        if (ctrl->upos != 0 && ctrl->flag.upos != 1) {
+            ccFree(ctrl->upos);
+        }
+        if (ctrl->vpos != 0 && ctrl->flag.vpos != 1) {
+            ccFree(ctrl->vpos);
+        }
+        delete ctrl;
+    }
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ConvALCNum_FsetMatCtrl__FP14ccStreamReaderRPUcP16ccAnmIndexCntTblRUiUi);
+#endif
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ConvLCNum2ALCNum__10ccAnmChunkFP14ccStreamReaderRPUcP16ccAnmIndexCntTblRUiUs);
 #include "system/anmctrl.cpp"
 extern ccAnmIndexCntTbl ALCNumTbl[1024]; // file-local static; still owned by the assembly BSS
