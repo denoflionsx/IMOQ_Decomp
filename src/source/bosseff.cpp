@@ -3267,23 +3267,26 @@ ccBossEffLight::ccBossEffLight(float* vec, int setmode, int settime, int setdela
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __ct__14ccBossEffLightFPfiii);
 #endif
 
-#ifdef NON_MATCHING
-ccBossEffLight::~ccBossEffLight()
+// Inferred light-group removal helper.
+inline void UnlinkLight(ccLight* light)
 {
     cc3d->lightGrp.DelGrp(light);
+}
+
+ccBossEffLight::~ccBossEffLight()
+{
+    UnlinkLight(light);
     delete light;
     if (light2) {
-        cc3d->lightGrp.DelGrp(light2);
+        UnlinkLight(light2);
         delete light2;
     }
     if (light3) {
-        cc3d->lightGrp.DelGrp(light3);
+        UnlinkLight(light3);
         delete light3;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __dt__14ccBossEffLightFv);
-#endif
+
 
 #ifdef NON_MATCHING
 void ccBossEffLight::Draw()
@@ -4269,7 +4272,74 @@ ccBossEffCinemaFade::ccBossEffCinemaFade(CinemaDataSet* Data)
     m_cinemaName = 0;
 }
 
-#ifdef NON_MATCHING
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1514_6AA518);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1515_6AA528);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1596_6AA538);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1597_6AA548);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1598_6AA558);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1599_6AA568);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1600_6AA578);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1601_6AA588);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1602_6AA598);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1603_6AA5A8);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1604_6AA5B8);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1605_6AA5C8);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1606_6AA5D8);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1607_6AA5E8);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1608_6AA5F8);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1609_6AA608);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1610_6AA618);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1611_6AA628);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1612_6AA638);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1613_6AA648);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1614_6AA658);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1615_6AA668);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1616_6AA678);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1617_6AA688);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1618_6AA698);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1619_6AA6A8);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1620_6AA6B8);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1621_6AA6C8);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1622_6AA6D8);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1623_6AA6E8);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1624_6AA6F8);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1625_6AA708);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1626_6AA718);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1627_6AA728);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1628_6AA738);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1629_6AA748);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1630_6AA758);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1631_6AA768);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1632_6AA778);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1633_6AA788);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1634_6AA798);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1635_6AA7A8);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1636_6AA7B8);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1637_6AA7C8);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1735_6AA7D0);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1736_6AA7E0);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1737_6AA7F0);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1738_6AA800);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1740_6AA810);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1741_6AA820);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1742_6AA830);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1743_6AA840);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1796_6AA850);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1797_6AA860);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1798_6AA870);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1799_6AA878);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1965_6AA888);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit2076_6AA898);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit2166_6AA8A8);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit2516);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit2517);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit2518);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit2815_6AA8E8);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit2817_6AA8F8);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit2818_6AA908);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit3211);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit3212);
+
 void ccBossEffCinemaFade::SetupSkillName(CINEMASKILLNAME_T* c)
 {
     char* ccsName;
@@ -4300,9 +4370,7 @@ void ccBossEffCinemaFade::SetupSkillName(CINEMASKILLNAME_T* c)
         m_cinemaName = c;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", SetupSkillName__19ccBossEffCinemaFadeFP17CINEMASKILLNAME_T);
-#endif
+
 
 // Inferred cinema-name lookup.
 inline CINEMASKILLNAME_T* CinemaSkillName(int skillID)
@@ -4388,78 +4456,6 @@ ccBossEffCinemaFade::~ccBossEffCinemaFade()
     CinemaHight = 0;
     delete m_name;
 }
-
-
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1514_6AA518);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1515_6AA528);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1596_6AA538);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1597_6AA548);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1598_6AA558);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1599_6AA568);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1600_6AA578);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1601_6AA588);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1602_6AA598);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1603_6AA5A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1604_6AA5B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1605_6AA5C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1606_6AA5D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1607_6AA5E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1608_6AA5F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1609_6AA608);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1610_6AA618);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1611_6AA628);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1612_6AA638);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1613_6AA648);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1614_6AA658);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1615_6AA668);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1616_6AA678);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1617_6AA688);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1618_6AA698);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1619_6AA6A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1620_6AA6B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1621_6AA6C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1622_6AA6D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1623_6AA6E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1624_6AA6F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1625_6AA708);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1626_6AA718);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1627_6AA728);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1628_6AA738);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1629_6AA748);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1630_6AA758);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1631_6AA768);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1632_6AA778);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1633_6AA788);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1634_6AA798);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1635_6AA7A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1636_6AA7B8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1637_6AA7C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1735_6AA7D0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1736_6AA7E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1737_6AA7F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1738_6AA800);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1740_6AA810);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1741_6AA820);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1742_6AA830);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1743_6AA840);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1796_6AA850);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1797_6AA860);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1798_6AA870);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1799_6AA878);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1965_6AA888);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit2076_6AA898);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit2166_6AA8A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit2516);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit2517);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit2518);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit2815_6AA8E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit2817_6AA8F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit2818_6AA908);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit3211);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit3212);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit3481);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit3482);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit3483);
 
 #ifdef NON_MATCHING
 void ccBossEffCinemaFade::Draw()
@@ -5846,7 +5842,6 @@ ccBossEffFinalPhotonFlash::~ccBossEffFinalPhotonFlash()
     delete m_corona;
 }
 
-#ifdef NON_MATCHING
 void ccBossEffFinalPhotonFlash::Draw()
 {
     ccEff* eff;
@@ -5865,7 +5860,8 @@ void ccBossEffFinalPhotonFlash::Draw()
         eff->SetRenderState(S_ZENABLE, 0);
         eff->color = 0x80E0FFFF;
         eff->Draw(m_pos, 0);
-        s = m_scale - 100.0f;
+        s = m_scale;
+        s -= 100.0f;
         if (s < 0.0f) {
             ClearVector(dirc);
             param[0] = 0.0f;
@@ -5885,9 +5881,7 @@ void ccBossEffFinalPhotonFlash::Draw()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__25ccBossEffFinalPhotonFlashFv);
-#endif
+
 
 void ccBossEffFinalPhotonFlash::Explode()
 {
@@ -8571,21 +8565,18 @@ int ccBossEffEruptionCreate(float* pos, short tex, float, float)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", ccBossEffEruptionCreate__FPfsff);
 #endif
 
-#ifdef NON_MATCHING
 int ccBossEffThunderCreate(float* pos)
 {
     ccParticleGenerator* gp;
     ccParticleForceFieldParam* ff;
 
     ff = g_thunderForceField;
-    gp = new ccParticleGenerator(&g_thunderGenerator, ff++, ff++, 0, 0);
+    gp = new ccParticleGenerator(&g_thunderGenerator, ff++, ff, 0, 0);
     sceVu0CopyVector(gp->pos, pos);
     startParticleGenerator(gp);
     return -1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", ccBossEffThunderCreate__FPf);
-#endif
+
 
 int ccBossEffSamonRingCreate(float* pos, float* rot, float* scale, int mode)
 {
