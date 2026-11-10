@@ -24,6 +24,7 @@
 #include "system/thread.h"
 #include "math.h"
 #include "stdlib.h"
+#include "string.h"
 
 extern ccChar* cmndEneRoot;
 extern ccChar* cmndPcRoot;
@@ -527,7 +528,79 @@ void ccAI::ChatMessage(char* message, char* temp, char* arg1, char* arg2)
         chatRequest = 1;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageModify__4ccAIFPcPcPcPc);
+// Expands a chat template into chatText: #0 is the player's name, #1 is name (the player's when
+// null), #a and #b are the two arguments.
+void ccAI::ChatMessageModify(char* message, char* name, char* arg1, char* arg2)
+{
+    int n;
+    char* mp;
+    char* np;
+
+    n = 0;
+    mp = message;
+    np = chatText;
+    while (*mp) {
+        if (*mp == '#') {
+            if (mp[1] == '0') {
+                strcpy(np, getPartyMenberChar(0)->base->name);
+                while (*np) {
+                    np++;
+                    n++;
+                }
+                mp += 2;
+            }
+            else if (mp[1] == '1') {
+                if (name) {
+                    strcpy(np, name);
+                }
+                else {
+                    strcpy(np, getPartyMenberChar(0)->base->name);
+                }
+                while (*np) {
+                    np++;
+                    n++;
+                }
+                mp += 2;
+            }
+            else if (mp[1] == 'a') {
+                if (arg1) {
+                    strcpy(np, arg1);
+                }
+                else {
+                    strcpy(np, " ");
+                }
+                while (*np) {
+                    np++;
+                    n++;
+                }
+                mp += 2;
+            }
+            else if (mp[1] == 'b') {
+                if (arg2) {
+                    strcpy(np, arg2);
+                }
+                else {
+                    strcpy(np, " ");
+                }
+                while (*np) {
+                    np++;
+                    n++;
+                }
+                mp += 2;
+            }
+        }
+        else {
+            *np = *mp;
+            mp++;
+            np++;
+            n++;
+        }
+        if (n >= 79) {
+            break;
+        }
+    }
+    *np = 0;
+}
 void ccAI::ChatMessageSender()
 {
     if (checkPartyAnnihilation()) {
