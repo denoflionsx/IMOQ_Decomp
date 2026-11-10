@@ -170,6 +170,18 @@ static inline void AddItemIdolCount(ccSaveData* s)
     }
 }
 
+// Food items are numbered from 26.
+static inline void AddFoodCount(ccSaveData* s, int id)
+{
+    int n;
+
+    n = id - 26;
+    s->pucciFoodCount[n]++;
+    if (s->pucciFoodCount[n] > 10000) {
+        s->pucciFoodCount[n] = 10000;
+    }
+}
+
 static inline void AddItemObjCount(ccSaveData* s)
 {
     s->itemObjCount++;
@@ -1501,7 +1513,44 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit14442);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", FountainMenu3__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", FountainMenuDisp2__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", FountainMenuDisp3__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", FoodMenu__10ccMenuCtrlFv);
+// Picks up grunty food; the item is 0xF0000 | (the object's ID + 4), counted per food kind.
+void ccMenuCtrl::FoodMenu()
+{
+    int gid;
+
+    switch (proccess) {
+    case 0:
+        cmndTargetFix = 1;
+        itemNum = -1;
+        if (cmndTarget) {
+            cmndTarget->EntryAffect(plw.pw, 11, 0, 0, 0);
+            gid = cmndTarget->base->id;
+            itemNum = ((gid + 4) & 0xFFFF) | 0xF0000;
+        }
+        ccChangeCmndTarget(0);
+        waitCount = 0;
+        proccess++;
+        break;
+    case 1:
+        if (waitCount++ > 20) {
+            if (!still) {
+                bgStatus = 1;
+                mode = 0;
+                ccSleepAllThread();
+                StillOn();
+            }
+            proccess++;
+        }
+        break;
+    case 2:
+        if (itemNum < 0) {
+            itemNum = 0xF001A;
+        }
+        AddFoodCount(saveData, itemNum & 0xFFFF);
+        ChangeMenu(29);
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", NorainuMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", OtonainuMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", InuMenu__10ccMenuCtrlFv);
