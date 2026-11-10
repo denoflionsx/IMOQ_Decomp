@@ -29,6 +29,8 @@ extern ccParticleGeneratorParam KyviaDmgGenerator[];
 extern ccParticleForceFieldParam KyviaDmgGeneratorForceField[];
 extern ccParticleGeneratorParam KyviaGenerator[];
 extern ccParticleForceFieldParam KyviaGeneratorForceField[];
+extern ccParticleGeneratorParam MissileSmokeGenerator[];
+extern ccParticleForceFieldParam MissileSmokeForceField[];
 
 void ccClearSpcCondition();
 void ccSeOnNote(int code, char note);
@@ -176,6 +178,37 @@ public:
     /* 0x20 */ sceVu0FVECTOR RndPoint;
     /* 0x30 */ sceVu0FVECTOR OffSet;
 }; /* size 0x40 */
+
+class ccBossEffThunderbolt : public ccIBossEff {
+public:
+    /* 0x010 */ sceVu0FVECTOR CenterPos;
+    /* 0x020 */ sceVu0FVECTOR TopPos;
+    /* 0x030 */ sceVu0FVECTOR* Spot;
+    /* 0x034 */ sceVu0FVECTOR* Pos;
+    /* 0x038 */ sceVu0FVECTOR* Scale;
+    /* 0x03C */ int TopRange;
+    /* 0x040 */ int BottomRange;
+    /* 0x044 */ int Thunder_Mode;
+    /* 0x048 */ signed short Num;
+    /* 0x04A */ unsigned char flg;
+    /* 0x04B */ unsigned char flg2;
+    /* 0x04C */ signed short* BreakPoint;
+    /* 0x050 */ int hoge;
+    /* 0x060 */ ThunderData DefaultData;
+    /* 0x0A0 */ float DefaultAngle;
+    /* 0x0A4 */ float RandAngle;
+    /* 0x0A8 */ int DefaultScale;
+    /* 0x0AC */ int RandScale;
+    /* 0x0B0 */ sceVu0FVECTOR RndPoint;
+    /* 0x0C0 */ sceVu0FMATRIX SpMat;
+    /* 0x100 */ ccStream* Effccsc;
+    /* 0x104 */ ccClump* EffCmp;
+    /* 0x108 */ int Time;
+    /* 0x10C */ unsigned char EndFlg;
+}; /* size 0x110 */
+
+int ccBossEffThunderboltCreate(float* vec, int time, int ran, short num, ThunderData* dat);
+ccIBossEff* ccGetBossEffAdrs(int id);
 
 class ccBossKyvia02 : public ccBoss {
 public:
@@ -1542,7 +1575,262 @@ void ccBossKyvia02::MegidFlame()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia02", ThunderboltAtk__13ccBossKyvia02Fv);
+void ccBossKyvia02::ThunderboltAtk()
+{
+    int i;
+    ccParticleGenerator* Gp;
+
+    switch (actProccess) {
+    case 0:
+        if (SlaveCore->GetActNum()) {
+            SlaveCore->SetCoreState(8);
+            StageID = BeginStageEffect(0x64000000, 15, 15, 0x7E15);
+            actProccess++;
+            actCount = 0;
+            LockPlayer(0);
+            QuakeVector[0] = 30.0f;
+            QuakeVector[1] = 30.0f;
+            QuakeVector[2] = 20.0f;
+            Sdat.RndPoint[0] = 10.0f;
+            Sdat.RndPoint[1] = 10.0f;
+            Sdat.RndPoint[2] = 10.0f;
+            Sdat.RndPoint[3] = 0.5f;
+            Sdat.DefaultAngle = 0.5f;
+            Sdat.RandAngle = 0.9f;
+            Sdat.DefaultScale = 2;
+            Sdat.RandScale = 3;
+            Sdat.Mode = 1;
+            Sdat.EFF_SW = 0;
+            switch (ThunderType) {
+            case 0:
+                ThunderTime = 90;
+                dat.RndPoint[0] = 50.0f;
+                dat.RndPoint[1] = 50.0f;
+                dat.RndPoint[2] = 50.0f;
+                dat.RndPoint[3] = 0.5f;
+                dat.DefaultAngle = 0.0f;
+                dat.RandAngle = 1.0f;
+                dat.DefaultScale = 1;
+                dat.RandScale = 4;
+                dat.Mode = 1;
+                dat.EFF_SW = 1;
+                T_NUM = 3;
+                T_Range = 100;
+                break;
+            case 1:
+                ThunderTime = 90;
+                dat.RndPoint[0] = 20.0f;
+                dat.RndPoint[1] = 30.0f;
+                dat.RndPoint[2] = 50.0f;
+                dat.RndPoint[3] = 1.0f;
+                dat.DefaultAngle = 0.0f;
+                dat.RandAngle = 3.1415927f;
+                dat.DefaultScale = 2;
+                dat.RandScale = 5;
+                dat.Mode = 1;
+                dat.EFF_SW = 1;
+                T_NUM = 4;
+                T_Range = 550;
+                break;
+            case 2:
+                ThunderTime = 120;
+                dat.RndPoint[0] = 50.0f;
+                dat.RndPoint[1] = 50.0f;
+                dat.RndPoint[2] = 50.0f;
+                dat.RndPoint[3] = 1.0f;
+                dat.DefaultAngle = 0.0f;
+                dat.RandAngle = 3.1415927f;
+                dat.DefaultScale = 3;
+                dat.RandScale = 10;
+                dat.Mode = 1;
+                dat.EFF_SW = 1;
+                T_NUM = 15;
+                T_Range = 450;
+                break;
+            }
+        }
+        break;
+    case 1:
+        if (SlaveCore->CoreState == 6) {
+            float Lpos[4];
+            float Lrot[4];
+            float mat[4][4];
+
+            sceVu0UnitMatrix(mat);
+            ClearVector(Lpos);
+            ClearVector(Lrot);
+            if (ThunderType == 2) {
+                actProccess = 50;
+                bossCam->SetMode(5, 0.0f, 0, 0);
+                Lpos[1] = 3800.0f;
+                cameraGetRot(Lrot, camID);
+                sceVu0RotMatrixX(mat, mat, 0.7f);
+                sceVu0RotMatrixZ(mat, mat, Lrot[2]);
+                sceVu0ApplyMatrix(Lpos, mat, Lpos);
+                sceVu0AddVector(Lpos, DiscPos, Lpos);
+                bossCam->SetFreeCamPosView(Lpos, pos);
+                actCount = 0;
+            }
+            else {
+                actProccess = 2;
+                if (DiscLV != DiscMaxLV) {
+                    bossCam->SetMode(3, 4000.0f, 0, 0);
+                }
+                else {
+                    bossCam->SetMode(3, 3000.0f, 0, 0);
+                }
+            }
+        }
+        break;
+    case 50: {
+        float Ltemp[4];
+        float Ltempview[4];
+        float Lpos[4];
+        float Lrot[4];
+        float mat[4][4];
+
+        cameraGetPos(Ltemp, camID);
+        sceVu0UnitMatrix(mat);
+        ClearVector(Lpos);
+        ClearVector(Lrot);
+        cameraGetRot(Lrot, camID);
+        cameraGetView(Ltempview, camID);
+        Lpos[1] = -2.5f;
+        Lpos[2] = -18.0f;
+        Ltempview[2] += 10.0f;
+        sceVu0RotMatrixZ(mat, mat, Lrot[2]);
+        sceVu0ApplyMatrix(Lpos, mat, Lpos);
+        sceVu0AddVector(Ltemp, Ltemp, Lpos);
+        bossCam->SetFreeCamPosView(Ltemp, Ltempview);
+        if (ThunderSound()) {
+            int bossNo;
+            float boltvec[4];
+            ccBossEffThunderbolt* bolt;
+
+            actProccess = 3;
+            actCount = 0;
+            ClearVector(boltvec);
+            boltvec[2] = 500.0f;
+            bossNo = ccBossEffThunderboltCreate(DiscPos, ThunderTime, T_Range, T_NUM, &dat);
+            bolt = (ccBossEffThunderbolt*)ccGetBossEffAdrs(bossNo);
+            sceVu0CopyVector(bolt->DefaultData.OffSet, boltvec);
+            ccSeOn3D(0x29, DiscPos);
+        }
+        break;
+    }
+    case 2: {
+        ccChar* ch;
+        unsigned char t_flg;
+        int bossNo;
+        float boltvec[4];
+        float boltpos[4];
+        ccBossEffThunderbolt* bolt;
+
+        ClearVector(boltvec);
+        boltvec[2] = 500.0f;
+        t_flg = ThunderSound();
+        if (t_flg && !bossCam->ResetFlg) {
+            ccSeOn3D(0x29, DiscPos);
+            for (i = 0; i < 3; i++) {
+                ch = ccPartyManager.memberChar[i];
+                if (ccCheckTarget(ch) && ch->HP > 0) {
+                    sceVu0CopyVector(boltpos, ch->pos);
+                    ccBossEffThunderboltCreate(boltpos, ThunderTime, 50, 3, &Sdat);
+                    if (ThunderType == 0) {
+                        MissileSmokeGenerator[17].gLife = ThunderTime;
+                        MissileSmokeGenerator[17].gRadius = 50.0f;
+                        MissileSmokeGenerator[17].pGenRate = 20.0f;
+                        Gp = new ccParticleGenerator(&MissileSmokeGenerator[17], &MissileSmokeForceField[9], 0, 0, 0);
+                        sceVu0CopyVector(Gp->pos, boltpos);
+                        if (Gp) {
+                            Gp->distSW = 0;
+                        }
+                        startParticleGenerator(Gp);
+                    }
+                }
+            }
+            if (ThunderType == 1) {
+                bossNo = ccBossEffThunderboltCreate(DiscPos, ThunderTime, T_Range, T_NUM, &dat);
+                bolt = (ccBossEffThunderbolt*)ccGetBossEffAdrs(bossNo);
+                sceVu0CopyVector(bolt->DefaultData.OffSet, boltvec);
+            }
+            actProccess = 3;
+        }
+        break;
+    }
+    case 3:
+        if (ThunderType == 2) {
+            if (actCount < 5) {
+                QuakeVector[0] = 30.0f;
+                QuakeVector[1] = 30.0f;
+                QuakeVector[2] = 400.0f;
+            }
+            if (actCount == 10) {
+                QuakeVector[0] = 10.0f;
+                QuakeVector[1] = 10.0f;
+                QuakeVector[2] = 200.0f;
+            }
+            if (actCount == 20) {
+                QuakeVector[0] = 10.0f;
+                QuakeVector[1] = 10.0f;
+                QuakeVector[2] = 100.0f;
+            }
+        }
+        if (actCount == ThunderTime / 2) {
+            QuakeVector[0] = 30.0f;
+            QuakeVector[1] = 30.0f;
+            QuakeVector[2] = 40.0f;
+        }
+        ThunderDmg();
+        if (actCount && actCount % 5 == 0) {
+            ccSeOnNote(0x46, ccRand() % 20 + 0x46);
+            ccSeOn(0x5E);
+        }
+        bossCam->QuakeCam(QuakeVector);
+        if (actCount++ == ThunderTime) {
+            actProccess = 4;
+            actCount = 0;
+        }
+        break;
+    case 4:
+        if (actCount++ == 30) {
+            actProccess = 7;
+            actCount = 0;
+        }
+        break;
+    case 7:
+        SlaveCore->SetCoreState(7);
+        if (ThunderType == 2) {
+            if (bossCam) {
+                bossCam->SetMode(6, 0.0f, 0, 0);
+            }
+        }
+        else {
+            if (bossCam) {
+                bossCam->SetMode(4, 0.0f, 0, 0);
+            }
+        }
+        actProccess++;
+        EndStageEffect(StageID, 0x64000000, 35);
+        break;
+    case 8:
+        if (bossCam) {
+            if (!bossCam->ResetFlg) {
+                actProccess++;
+            }
+        }
+        else {
+            actProccess++;
+        }
+        break;
+    case 9:
+        if (SlaveCore->FadeCheck()) {
+            UnlockPlayer();
+            ChangeAction(0, 1, 4);
+        }
+        break;
+    }
+}
 // Thunder strikes on a per-type schedule; the last one lands at ThunderTime.
 void ccBossKyvia02::ThunderDmg()
 {
