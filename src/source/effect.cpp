@@ -410,6 +410,17 @@ inline void SetSyncPos(ccParticleGenerator* gp, float* p)
     gp->syncPos = p;
 }
 
+// Inferred inline APIs; the names are ours.
+static inline ccEff* TexOf(ccEffect* e)
+{
+    return static_cast<ccEff*>(e->effPtr);
+}
+
+static inline void SetOffset(ccEffect* e, float* o)
+{
+    sceVu0CopyVector(e->offset, o);
+}
+
 // Inferred inline API; the name is ours. Unlike ccEffectCtrl::NewEffect, retail
 // clears the result before it loads the controller.
 static inline ccEffect* AllocEffect(int e)
@@ -6389,17 +6400,6 @@ void effSkillTornadeObjectPos(float* tpos, float* offset, float* v, int atr, int
     }
 }
 
-// Inferred inline APIs; the names are ours.
-static inline ccEff* TexOf(ccEffect* e)
-{
-    return static_cast<ccEff*>(e->effPtr);
-}
-
-static inline void SetOffset(ccEffect* e, float* o)
-{
-    sceVu0CopyVector(e->offset, o);
-}
-
 void effSkillTornadeObjPos(float* tpos, float* offset, float* v, int atr)
 {
     ccEffect* eff;
@@ -6675,12 +6675,11 @@ ccEffect* effSmokeSparks(float* p, float* r, float v, float s, int n)
     }
     return eff;
 }
-#ifdef NON_MATCHING
-// Retail colors the loop and parameter registers in a different order.
 ccEffect* effSmokeLeaf(float* p, float* r, float v, float s, int n)
 {
-    ccEffect* eff;
     ccParticleGenerator* gp;
+    ccEffect* eff;
+    ccEff* tex;
     float a[4];
     float m[4][4];
     int rn;
@@ -6709,7 +6708,7 @@ ccEffect* effSmokeLeaf(float* p, float* r, float v, float s, int n)
             x = (100.0f - (rn >> 8) % 50) / 100.0f;
             sceVu0ScaleVector(eff->speed, a, v * x);
             eff->velocity = v * x;
-            ccEff* tex = static_cast<ccEff*>(eff->effPtr);
+            tex = TexOf(eff);
             tex->rotate = DEG2RAD((rand() >> 3) & 0xF100);
             tex->SetPrim((tex->GetPrim() & ~0x20) | 0x20);
             gp = new ccParticleGenerator(&particleGeneratorTbl[85], 0, 0, 0, 0);
@@ -6720,9 +6719,6 @@ ccEffect* effSmokeLeaf(float* p, float* r, float v, float s, int n)
     }
     return eff;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effSmokeLeaf__FPfPfffi);
-#endif
 ccEffect* effSmokeElectric(float* p, float* r, float v, float s, int n)
 {
     ccEffect* eff;

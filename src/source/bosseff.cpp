@@ -6668,7 +6668,6 @@ ccBossEffThunder3::~ccBossEffThunder3()
     delete[] m_coTbl;
 }
 
-#ifdef NON_MATCHING
 void ccBossEffThunder3::Draw()
 {
     CONNECTION_T* tbl;
@@ -6693,7 +6692,7 @@ void ccBossEffThunder3::Draw()
     ccClump* bow;
     float t;
 
-    tbl = m_coTbl;
+    co = m_coTbl;
     transparency = m_transparency;
     bow = &m_thunder;
     sceVu0CopyVector(sp, m_sp);
@@ -6711,7 +6710,7 @@ void ccBossEffThunder3::Draw()
     dist3D /= m;
     dircZ = ccGetDirc(posP, tposP);
     tan = atan2f(posP[2] - tposP[2], ccGetDist(posP, tposP));
-    for (i = 0; i < m; tbl++, i++) {
+    for (i = 0; i < m; co++, i++) {
         ClearVector(offset);
         offset[0] = i * dist3D;
         ClearVector(o);
@@ -6726,10 +6725,11 @@ void ccBossEffThunder3::Draw()
         sceVu0RotMatrixZ(mat, mat, dircZ);
         sceVu0RotMatrixZ(mat, mat, -1.5707964f);
         sceVu0ApplyMatrix(offset, mat, offset);
-        sceVu0AddVector(tbl->pos, sp, offset);
+        sceVu0AddVector(co->pos, sp, offset);
     }
     sceVu0CopyVector(m_coTbl[0].pos, sp);
-    sceVu0CopyVector(m_coTbl[m_tblNum - 1].pos, ep);
+    tbl = &m_coTbl[m_tblNum - 1];
+    sceVu0CopyVector(tbl->pos, ep);
     co = m_coTbl;
     nco = co + 1;
     scale = m_scale;
@@ -6774,9 +6774,6 @@ void ccBossEffThunder3::Draw()
     }
     m_anmIndex++;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__17ccBossEffThunder3Fv);
-#endif
 
 
 ccBossEffEnergyGrow::ccBossEffEnergyGrow(float* pos, float* gp, float* vp, float* rp, float* fp, int life, int type)
