@@ -104,6 +104,7 @@ public:
     void GetBook02Item(BOOKITEM* itemtbl, int value, int type, int sel, int num);
     void GetBook03Item(BOOKITEM* itemtbl, int value, int type, int sel, int num);
     void GetBook04Item(BOOKITEM* itemtbl, int value, int type, int sel, int num);
+    void GetBook05Item(BOOKITEM* itemtbl, int value, int type, int sel, int num);
     void GetBook06Item(BOOKITEM* itemtbl, int value, int type, int sel, int num);
     void GetBook07Item(BOOKITEM* itemtbl, int value, int type, int sel, int num);
     void GetBook08Item(BOOKITEM* itemtbl, int value, int type, int sel, int num);
