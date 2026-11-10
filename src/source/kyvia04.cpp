@@ -2742,7 +2742,18 @@ void ccBossKyvia04::ThunderboltAtk()
         break;
     }
 }
-#ifdef NON_MATCHING
+// Inferred inline API; the name is ours.
+static inline ccChar* LeaderOf(ccParty* p)
+{
+    return p->memberChar[0];
+}
+
+// Full-screen flash from the given origin. The name is ours.
+static inline void FullFlash(int t, int c, float x, float y)
+{
+    scFadeDef->EntryFlash(t, c, x, y, 512.0f, 384.0f);
+}
+
 // Megid Flame at full strength: a long flash, then the blast hits the party leader.
 void ccBossKyvia04::BIGMegidFlame()
 {
@@ -2762,7 +2773,7 @@ void ccBossKyvia04::BIGMegidFlame()
     case 1:
         if (ccMenu->CheckMenuType() == -1) {
             actProccess++;
-            ThunderFlash(50, 0x80FFFFFF);
+            FullFlash(50, 0x80FFFFFF, 0.0f, 0.0f);
             bossCam->SetMode(5, 0.0f, 0, 0);
             ClearVector(megidPos);
             ClearVector(megidView);
@@ -2807,7 +2818,7 @@ void ccBossKyvia04::BIGMegidFlame()
             sceVu0CopyVector(gp->pos, GpPos);
             gp->distSW = 0;
             startParticleGenerator(gp);
-            ccBossSkillDamage(SlaveCore, ccPartyManager.memberChar[0], 0x37);
+            ccBossSkillDamage(SlaveCore, LeaderOf(&ccPartyManager), 0x37);
         }
         break;
     case 3:
@@ -2830,9 +2841,6 @@ void ccBossKyvia04::BIGMegidFlame()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", BIGMegidFlame__13ccBossKyvia04Fv);
-#endif
 // Hell's Gate: before the final form it opens at the current core point; afterwards, on a target.
 void ccBossKyvia04::HellE_Atk()
 {
