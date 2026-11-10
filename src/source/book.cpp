@@ -1083,10 +1083,14 @@ static inline void SetMsgPos(ccMessage* m, float x, float y)
     m->dy = y;
 }
 
-// Shows a message window and keeps the book drawing until it is dismissed.
-static inline void InfoMsg(BOOK* b, char* m0, char* m1, char* m2)
+static inline void OpenMsg(char* m0, char* m1, char* m2)
 {
     ccMsg->OpenInfo(m0, m1, m2, 0, -1, -1);
+}
+
+// Places the open message window and keeps the book drawing until it is dismissed.
+static inline void WaitMsg(BOOK* b)
+{
     SetMsgPos(ccMsg, 39.0f, 430.0f);
     b->msgDispFlag = 1;
     while (!ccMsg->Check(0)) {
@@ -1111,7 +1115,8 @@ void BOOK::GetBook01Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
             strcpy(s0, BookItemMsg10.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg10.str[2]);
-            InfoMsg(this, s0, "", 0);
+            OpenMsg(s0, "", 0);
+            WaitMsg(this);
             break;
         case 1:
             TimeStr(s0, itemtbl->cnt);
@@ -1119,18 +1124,147 @@ void BOOK::GetBook01Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
             strcpy(s0, BookItemMsg11.str[1]);
             strcat(s0, s1);
             strcat(s0, BookItemMsg11.str[2]);
-            InfoMsg(this, s0, "", 0);
+            OpenMsg(s0, "", 0);
+            WaitMsg(this);
             break;
         }
-        InfoMsg(this, BookItemMsg1.str[1], BookItemMsg1.str[2], 0);
+        OpenMsg(BookItemMsg1.str[1], BookItemMsg1.str[2], 0);
+        WaitMsg(this);
         if (BookAddItem(itemtbl) == 1) {
             saveData->hyProccess[type][sel] = num;
         }
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", GetBook02Item__4BOOKFP8BOOKITEMiiii);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", GetBook03Item__4BOOKFP8BOOKITEMiiii);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", GetBook04Item__4BOOKFP8BOOKITEMiiii);
+void BOOK::GetBook02Item(BOOKITEM* itemtbl, int value, int type, int sel, int num)
+{
+    char s0[128];
+    char s1[128];
+
+    if (saveData->hyProccess[type][sel] < num) {
+        RewardFlash(this);
+        switch (sel) {
+        case 0:
+            itoa_ns(s0, itemtbl->cnt);
+            strcpy(s1, (char*)s0);
+            strcpy(s0, BookItemMsg20.str[1]);
+            strcat(s0, s1);
+            strcat(s0, BookItemMsg20.str[2]);
+            OpenMsg(s0, "", 0);
+            WaitMsg(this);
+            break;
+        case 1:
+            itoa_ns(s0, itemtbl->cnt);
+            strcpy(s1, (char*)s0);
+            strcpy(s0, BookItemMsg21.str[1]);
+            strcat(s0, s1);
+            strcat(s0, BookItemMsg21.str[2]);
+            OpenMsg(s0, BookItemMsg21.str[3], 0);
+            WaitMsg(this);
+            break;
+        case 2:
+            itoa_ns(s0, itemtbl->cnt);
+            strcpy(s1, (char*)s0);
+            strcpy(s0, BookItemMsg22.str[1]);
+            strcat(s0, s1);
+            strcat(s0, BookItemMsg22.str[2]);
+            OpenMsg(s0, BookItemMsg22.str[3], 0);
+            WaitMsg(this);
+            break;
+        }
+        OpenMsg(BookItemMsg2.str[1], BookItemMsg2.str[2], 0);
+        WaitMsg(this);
+        if (BookAddItem(itemtbl) == 1) {
+            saveData->hyProccess[type][sel] = num;
+        }
+    }
+}
+void BOOK::GetBook03Item(BOOKITEM* itemtbl, int value, int type, int sel, int num)
+{
+    char s0[128];
+    char s1[128];
+
+    if (saveData->hyProccess[type][sel] < num) {
+        RewardFlash(this);
+        switch (sel) {
+        case 0:
+            itoa_ns(s0, itemtbl->cnt);
+            strcpy(s1, (char*)s0);
+            if (itemtbl->cnt == 999999999) {
+                OpenMsg(BookItemMsg31_comp.str[1], "", 0);
+            }
+            else {
+                strcpy(s0, BookItemMsg31.str[1]);
+                strcat(s0, s1);
+                strcat(s0, BookItemMsg31.str[2]);
+                OpenMsg(s0, "", 0);
+            }
+            WaitMsg(this);
+            break;
+        case 3:
+            itoa_ns(s0, itemtbl->cnt);
+            strcpy(s1, (char*)s0);
+            OpenMsg(BookItemMsg31_comp.str[1], "", 0);
+            WaitMsg(this);
+            break;
+        case 1:
+            itoa_ns(s0, itemtbl->cnt);
+            strcpy(s1, (char*)s0);
+            strcpy(s0, BookItemMsg30.str[1]);
+            strcat(s0, s1);
+            strcat(s0, BookItemMsg30.str[2]);
+            OpenMsg(s0, "", 0);
+            WaitMsg(this);
+            break;
+        case 2:
+            itoa_ns(s0, itemtbl->cnt);
+            strcpy(s1, (char*)s0);
+            OpenMsg(BookItemMsg30_comp.str[1], "", 0);
+            WaitMsg(this);
+            break;
+        }
+        OpenMsg(BookItemMsg3.str[1], BookItemMsg3.str[2], 0);
+        WaitMsg(this);
+        if (BookAddItem(itemtbl) == 1) {
+            saveData->hyProccess[type][sel] = num;
+        }
+    }
+}
+void BOOK::GetBook04Item(BOOKITEM* itemtbl, int value, int type, int sel, int num)
+{
+    char s0[128];
+    char s1[128];
+
+    if (saveData->hyProccess[type][sel] < num) {
+        RewardFlash(this);
+        switch (sel) {
+        case 0:
+            itoa_ns(s0, itemtbl->cnt);
+            strcpy(s1, (char*)s0);
+            if (itemtbl->cnt == 999999999) {
+                OpenMsg(BookItemMsg40_comp.str[1], "", 0);
+            }
+            else {
+                strcpy(s0, BookItemMsg40.str[1]);
+                strcat(s0, s1);
+                strcat(s0, BookItemMsg40.str[2]);
+                OpenMsg(s0, "", 0);
+            }
+            WaitMsg(this);
+            OpenMsg(BookItemMsg4.str[1], BookItemMsg4.str[2], 0);
+            WaitMsg(this);
+            break;
+        case 1:
+            OpenMsg(BookItemMsg40_comp.str[1], "", 0);
+            WaitMsg(this);
+            OpenMsg(BookItemMsg4.str[1], BookItemMsg4.str[2], 0);
+            WaitMsg(this);
+            break;
+        }
+        if (BookAddItem(itemtbl) == 1) {
+            saveData->hyProccess[type][sel] = num;
+        }
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", GetBook06Item__4BOOKFP8BOOKITEMiiii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", GetBook07Item__4BOOKFP8BOOKITEMiiii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", GetBook08Item__4BOOKFP8BOOKITEMiiii);
