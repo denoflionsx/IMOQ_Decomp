@@ -8,6 +8,7 @@
 #include "source/menu.h"
 #include "source/camera.h"
 #define CCSAVEDATA_SOUND_ENV
+#define CCSAVEDATA_ITEM_NUM
 #include "source/ccSaveData.h"
 #include "source/common.h"
 #include "source/dtmenu.h"
@@ -21,12 +22,14 @@
 #include "source/player.h"
 #include "source/sndlib.h"
 #include "source/spcchar.h"
+#include "source/stream.h"
 #include "source/world_man.h"
 #include "source/menuwin.h"
 #include "source/message.h"
 #include "system/fade.h"
 #include "system/font.h"
 #include "system/libcc3d.h"
+#include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/sprite.h"
 #include "system/syslayer.h"
@@ -38,6 +41,33 @@ public:
     /* 0x00 */ ccClump* cmp[3];
     /* 0x0C */ ccAnm* anm[3];
 }; /* size 0x18 */
+
+// The gate hacking screen: four virus core counts dialled in against the area's protect.
+class ccHackMenu {
+public:
+    /* 0x00 */ int crystal;
+    /* 0x04 */ int frame;
+    /* 0x08 */ int complete;
+    /* 0x0C */ int fontStatus;
+    /* 0x10 */ int fontAlpha;
+    /* 0x14 */ int select;
+    /* 0x18 */ int selectCnt;
+    /* 0x1C */ int selectOld;
+    /* 0x20 */ int setNum[4];
+    /* 0x30 */ float mat[4][4];
+    /* 0x70 */ ccStream* ccs;
+    /* 0x74 */ ccLayer* layer;
+    /* 0x78 */ ccLayer* maskLayer;
+    /* 0x7C */ ccAnm* camAnm;
+    /* 0x80 */ ccAnm* backAnm;
+    /* 0x84 */ ccAnm* crystalAnm;
+    /* 0x88 */ ccAnm* frameAnm;
+    /* 0x8C */ ccSprite* hackMask;
+
+    ccHackMenu(ccStream* c);
+    void Draw();
+    int Select();
+}; /* size 0xA0 */
 
 extern ccMenuList menuList[89];
 extern ccFileList flGtHackMenu;
@@ -54,6 +84,7 @@ extern char* dialogOnOff;
 extern char* fountainNameStr;
 extern char* breedingMenuStr;
 extern char* shopStr;
+extern char* statusMenuStr[6];
 extern char* fountainMenuHelp[];
 extern char* getTrapMenuStr;
 extern char* getSkillMenuStr;
@@ -72,6 +103,8 @@ extern int cmndTargetFix;
 
 void fontOnFlip();
 void ccKanjiStrcat(char* s0, char* s1, int m);
+void ccSkillRequest(ccChar* cp, ccChar* tp, int id);
+void ccThStrParty(ccTscb* tsm);
 void ccSpcMessageOpenTreasureBox();
 ccSkillParam* ccGetSkillParam(int id);
 void fontOffFlip();
@@ -226,6 +259,17 @@ static inline GROWTH_PARAM* GrowthOf(ccSaveData* s, int town)
 }
 
 // Inferred inline API; the name is ours.
+static inline void SetBgColor(ccSystem* sys, unsigned int color)
+{
+    sys->bgColor = color;
+    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
+}
+
+static inline char* CharName(ccChar* c)
+{
+    return c->base->name;
+}
+
 static inline ccChar* MemberChar(int n)
 {
     return ccPartyManager.memberChar[n];
@@ -480,7 +524,51 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ConditionIconDisp__10ccMenuCtrl
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", FacePanelDisp__10ccMenuCtrlFffiiiiiiiii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", LevelDisp__10ccMenuCtrlFffii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ParameterDisp__10ccMenuCtrlFffP15ccBattleAbilityP15ccBattleAbilityP11ccAttributeP11ccAttributeP11ccToleranceP11ccTolerance);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SkillDisp__10ccMenuCtrlFffPs);
+// sklist holds (skill, colour) pairs, laid out eight to a column.
+void ccMenuCtrl::SkillDisp(float x, float y, short* sklist)
+{
+    char str[177];
+    int kn;
+    int ski;
+    int i;
+
+    x += 10.0f;
+    strcpy(str, statusMenuStr[2]);
+    settingKanji[2]->Extract(str);
+    settingKanji[2]->SetColor(17);
+    settingKanji[2]->SetAlpha(kanjiAlpha);
+    settingKanji[2]->SetClm(16, 0, 0, 1);
+    settingKanji[2]->SetPos(x, y);
+    settingKanji[2]->MakePacket(0, 1);
+    y += 18.0f;
+    kn = 0;
+    ski = 3;
+    settingKanji[3]->SetClm(16, 0, 0, 1);
+    settingKanji[4]->SetClm(16, 0, 0, 1);
+    str[0] = 0;
+    for (i = 0; i < 20; i++) {
+        if (sklist[i * 2] >= 0) {
+            ccKanjiStrcat(str, ccGetSkillParam(sklist[i * 2])->name, 16);
+            settingKanji[ski]->SetColor(sklist[i * 2 + 1]);
+            settingKanji[ski]->SetAlpha(kanjiAlpha);
+            settingKanji[ski]->SetPos(x + (ski - 3) * 126, y + (kn % 8) * 17);
+            settingKanji[ski]->MakePacket(kn, 1);
+            kn++;
+            if (kn >= 8) {
+                settingKanji[ski]->Extract(str);
+                str[0] = 0;
+                kn = 0;
+                ski++;
+            }
+            if (ski >= 5) {
+                break;
+            }
+        }
+    }
+    if (kn) {
+        settingKanji[ski]->Extract(str);
+    }
+}
 // Shows the battle-effect part of two conditions; either may be null.
 void ccMenuCtrl::BeffDisp(float x, float y, ccCondition* cono, ccCondition* con)
 {
@@ -1394,7 +1482,81 @@ void ccMenuCtrl::DataDrainSubMenu()
         CloseMenu();
     }
 }
+#ifdef NON_MATCHING
+// Plays stream streamNum over a fade; streamFlag's low bits add the party actors.
+void ccMenuCtrl::StreamMenu()
+{
+    int fn;
+    int sfcol;
+    int sfcnt;
+    int bgcol;
+    ccStream* ccs;
+    ccTscb* tsmStrm;
+    ccTscb* tsmTarget;
+
+    fn = -1;
+    if (!(streamFlag & 0x100)) {
+        sfcol = 0x80000000;
+        sfcnt = 12;
+        if (streamFlag & 0x200) {
+            sfcol = 0x80FFFFFF;
+            sfcnt = 1;
+        }
+        fn = menuFade->EntryFade(sfcnt, 0, sfcol, 0.0f, 0.0f, 512.0f, 448.0f);
+        do {
+            Disp();
+            ccBreathThread(1);
+        } while (menuFade->CheckFade(fn));
+    }
+    if (still == 1) {
+        StillOff();
+    }
+    bgcol = ccSys->bgColor;
+    SetBgColor(ccSys, 0);
+    ccBreathThread(2);
+    tsmStrm = ccStartThread((void (*)(void*))ccThExecuteStream, 0x41, 0x800);
+    tsmStrm->param[0] = streamNum;
+    ccBreathThread(2);
+    while ((ccs = ccGetStreamAdrs()) == 0) {
+        ccBreathThread(1);
+    }
+    while (!(ccs->state & 8)) {
+        ccBreathThread(1);
+    }
+    if (fn >= 0) {
+        menuFade->DeleteFade(fn);
+    }
+    ccBreathThread(2);
+    tsmTarget = 0;
+    if (streamFlag & 7) {
+        tsmTarget = ccStartThread((void (*)(void*))ccThStrParty, 0x41, 0x800);
+        tsmTarget->param[0] = 1;
+        tsmTarget->param[1] = streamFlag;
+        tsmTarget->param[2] = (int)ccs;
+    }
+    for (;;) {
+        if (tsmStrm->param[0] == -1) {
+            break;
+        }
+        ccBreathThread(1);
+    }
+    if (tsmTarget) {
+        ccDeleteThread(tsmTarget);
+    }
+    ccDeleteThread(tsmStrm);
+    SetBgColor(ccSys, bgcol & 0xFFFFFF);
+    ccWakeAllThread();
+    menu = menuNext = -1;
+    menuStatus = 3;
+    bgStatus = 3;
+    panelStatus = 1;
+    panelAlpha = -24;
+    cmndTargetFix = 0;
+    firstTime = 0;
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", StreamMenu__10ccMenuCtrlFv);
+#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", StatusMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", StatusMenuDisp__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", EquipmentMenu__10ccMenuCtrlFv);
@@ -2695,7 +2857,82 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22359);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22360);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22361);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", Draw__10ccHackMenuFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", Select__10ccHackMenuFv);
+// Returns the confirm or cancel button once pressed; confirm only counts when every
+// crystal count matches the area's protect requirement.
+int ccHackMenu::Select()
+{
+    int ret;
+    EVENTAREA_INFO* info;
+    int num0;
+
+    ret = 0;
+    if (!eventMng->CheckOperate(15, 0)) {
+        return 0;
+    }
+    info = worldman->GetEventAreaInfo();
+    if (selectCnt == 0) {
+        if (ccSys->pad[0].push & saveData->assignPADok) {
+            if (info->protect[1] == setNum[0] && info->protect[3] == setNum[1] && info->protect[5] == setNum[2] && info->protect[7] == setNum[3]) {
+                ret = saveData->assignPADok;
+                ccSeOn(222);
+            }
+            else {
+                ccSeOn(220);
+            }
+        }
+        else if (ccSys->pad[0].push & saveData->assignPADcancel) {
+            ret = saveData->assignPADcancel;
+        }
+        else if (ccSys->pad[0].repeat & 0x8000) {
+            ccSeOn(221);
+            selectOld = select;
+            select++;
+            if (select > 3) {
+                select = 0;
+            }
+            selectCnt = -10;
+        }
+        else if (ccSys->pad[0].repeat & 0x2000) {
+            ccSeOn(221);
+            selectOld = select;
+            select--;
+            if (select < 0) {
+                select = 3;
+            }
+            selectCnt = 10;
+        }
+        else if (ccSys->pad[0].repeat & 0x1000) {
+            num0 = saveData->GetItemNum(0, 15, info->protect[select * 2]) - setNum[select];
+            if (num0 > 0) {
+                setNum[select]++;
+                if (setNum[select] > info->protect[select * 2 + 1]) {
+                    setNum[select] = info->protect[select * 2 + 1];
+                    ccSeOn(220);
+                }
+                else {
+                    ccSeOn(219);
+                }
+            }
+        }
+        else if (ccSys->pad[0].repeat & 0x4000) {
+            setNum[select]--;
+            if (setNum[select] < 0) {
+                setNum[select] = 0;
+                ccSeOn(220);
+            }
+            else {
+                ccSeOn(219);
+            }
+        }
+    }
+    else if (selectCnt > 0) {
+        selectCnt--;
+    }
+    else {
+        selectCnt++;
+    }
+    return ret;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtHackMenu__10ccMenuCtrlFv);
 void ccThGtHackMenu(ccTscb* tsm)
 {
@@ -2911,7 +3148,69 @@ void ccMenuCtrl::SkillMenuT()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TargetMenuT__10ccMenuCtrlFv);
+void ccMenuCtrl::TargetMenuT()
+{
+    ccMenuList* ml;
+    char str[177];
+    ccChar* cmndList[8];
+    ccEvMsgData* em;
+    int i;
+    ccChar* cmnd;
+
+    ml = &menuList[menu];
+    str[0] = 0;
+    if (saveData->parodyFlag) {
+        em = evMsgTblM1p[3];
+    }
+    else {
+        em = evMsgTblM1[3];
+    }
+    ml->y = 0;
+    for (i = 0; i < 3; i++) {
+        cmnd = ccPartyManager.memberChar[i];
+        if (cmnd) {
+            ccKanjiStrcat(str, CharName(cmnd), 16);
+            cmndList[ml->y] = cmnd;
+            ml->y++;
+        }
+    }
+    menuKanji->Extract(str);
+    switch (proccess) {
+    case 0:
+        bgStatus = 3;
+        ml->disp = 6;
+        ml->select = 0;
+        cmndTargetFix = 1;
+        ccChangeCmndTarget(cmndList[ml->select]);
+        targetForbid = 0;
+        OpenEvMsg(&em[36], em[36].name, 3, 36);
+        menuWindow->InitCursol(1);
+        menuWindowPr->InitCursol(1);
+        waitCount = 0;
+        proccess++;
+        break;
+    case 1:
+        if (waitCount++ > 10) {
+            proccess++;
+        }
+        break;
+    case 2:
+        Select(0, 0, 0);
+        cmndTargetFix = 1;
+        ccChangeCmndTarget(cmndList[ml->select]);
+        if (ccSys->pad[0].push & saveData->assignPADok) {
+            ccEvVoiceStop();
+            ccMsg->Close();
+            proccess++;
+        }
+        break;
+    case 3:
+        ccSkillRequest(plw.pw, cmndTarget, 150);
+        CloseMenu();
+        panelStatus = 3;
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ChatMenuT__10ccMenuCtrlFv);
 // Tutorial treasure box: explains the box, then opens it on the action button.
 void ccMenuCtrl::ItemBoxMenuT()
