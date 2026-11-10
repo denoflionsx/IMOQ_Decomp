@@ -268,7 +268,7 @@ public:
     }
 
     ccLight(short typ, signed char pri);
-#if defined(LIBCC3D_IMPL) || defined(CCDIRECTLIGHT_API)
+#if defined(LIBCC3D_IMPL) || defined(CCDIRECTLIGHT_API) || defined(SHADOW_IMPL)
     ccLight(ccLightChunk* c, signed char pri);
 #endif
     virtual ~ccLight();
@@ -287,6 +287,10 @@ public:
     /* 0xD0 */ sceVu0FVECTOR dirc;
 
     ccDistantLight();
+#if defined(LIBCC3D_IMPL) || defined(SHADOW_IMPL)
+    // Provisional header boundary: the declaration changes float ordering in other units.
+    ~ccDistantLight();
+#endif
     void Init(ccLightChunk* c);
     void GetDirc(float* d);
 #ifdef LIBCC3D_IMPL
@@ -330,6 +334,10 @@ public:
         Init(c);
     }
 #endif
+#if defined(LIBCC3D_IMPL) || defined(SHADOW_IMPL)
+    // Provisional header boundary: the declaration changes float ordering in other units.
+    ~ccOmniLight();
+#endif
     void Init(ccLightChunk* c);
     int CheckRange(ccLightSetInfo* info, float* pos);
     void SetFar(float e, float e2);
@@ -337,14 +345,14 @@ public:
 }; /* size 0xd0 */
 typedef char check_size_ccOmniLight[sizeof(ccOmniLight) == 0xd0 ? 1 : -1];
 
-#if defined(LIBCC3D_IMPL) || defined(LIBCCS_IMPL)
+#if defined(LIBCC3D_IMPL) || defined(LIBCCS_IMPL) || defined(SHADOW_IMPL)
 class ccLightChunk : public ccChunkBasis {
 public:
     /* 0x08 */ ccLightChunk* next;
     /* 0x0C */ signed short type;
 }; /* size 0x10 */
 #endif
-#if defined(LIBCC3D_IMPL) || defined(CCDIRECTLIGHT_API)
+#if defined(LIBCC3D_IMPL) || defined(CCDIRECTLIGHT_API) || defined(SHADOW_IMPL)
 
 class ccDirectLight : public ccLight {
 public:
@@ -364,12 +372,13 @@ public:
     /* 0x150 */ float fallOff;
     /* 0x154 */ float fallOff2;
 
+    ~ccDirectLight();
     void Init(ccLightChunk* c);
     int CheckRange(ccLightSetInfo* info, float* pos);
 }; /* size 0x160 */
 #endif
 
-#ifdef LIBCC3D_IMPL
+#if defined(LIBCC3D_IMPL) || defined(SHADOW_IMPL)
 class ccSpotLight : public ccLight {
 public:
     ccSpotLight(ccLightChunk* c)
@@ -389,9 +398,43 @@ public:
     /* 0x154 */ float hotSpotTan;
     /* 0x158 */ float fallOffTan;
 
+    ~ccSpotLight();
     void Init(ccLightChunk* c);
     int CheckRange(ccLightSetInfo* info, float* pos);
 }; /* size 0x160 */
+#endif
+
+#ifdef SHADOW_IMPL
+// FAKEMATCH: shadow keeps retail's copies of the light destructors, which inline the base
+// destructor and DelGrp; libcc3d defines both out of line.
+inline void ccLightGrp::DelGrp(ccLight* light)
+{
+    if (!light->grpRoot || light->grpRoot != this) {
+        return;
+    }
+    if (light->next) {
+        light->next->before = light->before;
+    }
+    else {
+        end = light->before;
+    }
+    if (light->before) {
+        light->before->next = light->next;
+    }
+    else {
+        begin = light->next;
+    }
+    light->grpRoot = 0;
+    light->before = 0;
+    light->next = 0;
+}
+
+inline ccLight::~ccLight()
+{
+    if (grpRoot) {
+        grpRoot->DelGrp(this);
+    }
+}
 #endif
 
 extern float lightVector[4]; // system/libcc3d.cpp

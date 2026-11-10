@@ -170,7 +170,7 @@ public:
     /* 0x04 */ ccModifier* back;
     /* 0x08 */ unsigned short type;
 
-    virtual ~ccModifier() {}
+    virtual ~ccModifier();
     virtual void Modify(ccDrawModelParam* param);
 }; /* size 0x10 */
 
@@ -185,6 +185,7 @@ public:
     /* 0x10 */ unsigned short targetNum;
     /* 0x14 */ ccMorphTarget targetTbl[16];
 
+    ~ccMorpher();
     void SetTarget(ccModel* model, float rate, int num);
     void SetTargetNum(int num);
     void Modify(ccDrawModelParam* param);
