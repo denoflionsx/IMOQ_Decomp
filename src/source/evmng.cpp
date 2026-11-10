@@ -4692,8 +4692,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvAreaCodeAdd* eos = (ccEvAreaCodeAdd*)eot;
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
-                int sv = worldman->GetEventAreaInfo(eos->code)->server;
-                saveData->gateListMark[sv][eos->code / 32] |= 1 << (eos->code % 32);
+                EVENTAREA_INFO* info = worldman->GetEventAreaInfo(eos->code);
+                saveData->gateListMark[info->server][eos->code / 32] |= 1 << (eos->code % 32);
             }
             break;
         }
@@ -4701,8 +4701,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvAreaCodeAdd* eos = (ccEvAreaCodeAdd*)eot;
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
-                int sv = worldman->GetEventAreaInfo(eos->code)->server;
-                saveData->gateListMark[sv][eos->code / 32] &= ~(1 << (eos->code % 32));
+                EVENTAREA_INFO* info = worldman->GetEventAreaInfo(eos->code);
+                saveData->gateListMark[info->server][eos->code / 32] &= ~(1 << (eos->code % 32));
             }
             break;
         }
@@ -4710,11 +4710,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvAddItem* eos = (ccEvAddItem*)eot;
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
-                ccSpcChar* spc = 0;
-                if (lv >= 2 && eos->code && eos->category >= 0 && eos->category < 10) {
-                    spc = GetSpc(eos->code);
-                }
-                if (spc) {
+                ccChar* spc;
+                if (lv >= 2 && eos->code && eos->category >= 0 && eos->category < 10 && (spc = GetSpc(eos->code))) {
                     ccMenu->AddSpcItem(spc, eos->category, eos->id, eos->num, 0);
                 }
                 else {
@@ -4736,7 +4733,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     while (ccMenu->CheckMenuType() != -1) {
                         ccBreathThread(1);
                     }
-                    ccMenu->panelStatus = 3;
+                    SetPanelStatus(3, ccMenu);
                 }
                 else {
                     saveData->AddItem(eos->code, eos->category, eos->id, eos->num);
@@ -4964,7 +4961,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x79: {
             if (lv >= 2) {
-                ccMenu->mapStatus = 1;
+                SetMapStatus(1, ccMenu);
             }
             break;
         }
@@ -5486,8 +5483,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x99: {
             if (lv >= 2) {
-                ccMenu->panelStatus = 1;
-                ccMenu->targetForbid = 0;
+                SetPanelStatus(1, ccMenu);
+                SetTargetForbid(0, ccMenu);
                 cmndTargetFix = 1;
                 ccEnemy* ene = (ccEnemy*)cmndTarget;
                 ene->entParam.param[2] = 0;
@@ -5505,8 +5502,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 }
                 cmndTargetFix = 0;
                 ccMenu->plAttack = 0;
-                ccMenu->panelStatus = 3;
-                ccMenu->mapStatus = 3;
+                SetPanelStatus(3, ccMenu);
+                SetMapStatus(3, ccMenu);
             }
             break;
         }
@@ -5515,10 +5512,10 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             eot = (signed short*)(eos + 1);
             if (lv >= 2) {
                 if (eos->num) {
-                    ccMenu->targetForbid = 1;
+                    SetTargetForbid(1, ccMenu);
                 }
                 else {
-                    ccMenu->targetForbid = 0;
+                    SetTargetForbid(0, ccMenu);
                 }
             }
             break;
@@ -5546,17 +5543,17 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x9d: {
             if (lv >= 2) {
-                ccMenu->forbid = 1;
-                ccMenu->targetForbid = 1;
-                ccMenu->panelStatus = 3;
-                ccMenu->mapStatus = 3;
+                SetForbid(1, ccMenu);
+                SetTargetForbid(1, ccMenu);
+                SetPanelStatus(3, ccMenu);
+                SetMapStatus(3, ccMenu);
                 while (ccCheckGtHackAnm()) {
                     ccBreathThread(1);
                 }
-                ccMenu->forbid = 0;
-                ccMenu->targetForbid = 0;
-                ccMenu->panelStatus = 1;
-                ccMenu->mapStatus = 1;
+                SetForbid(0, ccMenu);
+                SetTargetForbid(0, ccMenu);
+                SetPanelStatus(1, ccMenu);
+                SetMapStatus(1, ccMenu);
             }
             break;
         }
