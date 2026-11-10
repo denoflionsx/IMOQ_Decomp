@@ -328,9 +328,7 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit5345);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", SetCharInfo__FP8CHARINFO);
 static void SetCharInfo(CHARINFO* charinfo);
-#ifdef NON_MATCHING
 // Writes num as four digits, blanking leading zeros.
-// Retail keeps each remainder in a new register instead of reusing num.
 static void itoa(char* s0, int num)
 {
     int flag;
@@ -347,8 +345,7 @@ static void itoa(char* s0, int num)
         s0[i] = ' ';
         i++;
     }
-    num %= 1000;
-    s0[i] = num / 100 + '0';
+    s0[i] = num % 1000 / 100 + '0';
     if (flag == 1) {
         i++;
     }
@@ -360,8 +357,7 @@ static void itoa(char* s0, int num)
         s0[i] = ' ';
         i++;
     }
-    num %= 100;
-    s0[i] = num / 10 + '0';
+    s0[i] = num % 1000 % 100 / 10 + '0';
     if (flag == 1) {
         i++;
     }
@@ -373,15 +369,11 @@ static void itoa(char* s0, int num)
         s0[i] = ' ';
         i++;
     }
-    s0[i] = num % 10 + '0';
-    s0[i + 1] = 0;
+    s0[i] = num % 1000 % 100 % 10 + '0';
+    i++;
+    s0[i] = 0;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", itoa__FPci);
-#endif
-#ifdef NON_MATCHING
 // Writes num with up to four digits, dropping leading zeros.
-// Retail keeps each remainder in a new register instead of reusing num.
 static void itoa_ns(char* s0, int num)
 {
     int flag;
@@ -394,8 +386,7 @@ static void itoa_ns(char* s0, int num)
         flag = 1;
         i++;
     }
-    num %= 1000;
-    s0[i] = num / 100 + '0';
+    s0[i] = num % 1000 / 100 + '0';
     if (flag == 1) {
         i++;
     }
@@ -403,8 +394,7 @@ static void itoa_ns(char* s0, int num)
         flag = 1;
         i++;
     }
-    num %= 100;
-    s0[i] = num / 10 + '0';
+    s0[i] = num % 1000 % 100 / 10 + '0';
     if (flag == 1) {
         i++;
     }
@@ -412,12 +402,10 @@ static void itoa_ns(char* s0, int num)
         flag = 1;
         i++;
     }
-    s0[i] = num % 10 + '0';
-    s0[i + 1] = 0;
+    s0[i] = num % 1000 % 100 % 10 + '0';
+    i++;
+    s0[i] = 0;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", itoa_ns__FPci);
-#endif
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit992_6A4038);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit993_6A4050);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit994_6A4070);
