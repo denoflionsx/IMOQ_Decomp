@@ -191,6 +191,11 @@ static inline int LostHP(int maxHP, int hp)
     return maxHP - hp;
 }
 
+static inline int DeadOf(ccChar* p)
+{
+    return p->condition.dead;
+}
+
 static inline ccChar* NextCmnd(ccChar* p)
 {
     return p->cmndLink;
@@ -1065,7 +1070,67 @@ int ccAI::StopNormalAttack()
     }
     return sid;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", UseSkill__4ccAIFiP6ccChar);
+// Returns the cast result: -1 when the body cannot act or is out of range, 1 once the skill starts.
+int ccAI::UseSkill(int sid, ccChar* target)
+{
+    int result;
+    ccSpcChar* bp;
+
+    result = 0;
+    if (sid < 0 || sid >= 304) {
+        return 0;
+    }
+    bp = (ccSpcChar*)bodyPtr;
+    if (!bp->CheckAction(3)) {
+        return -1;
+    }
+    if (target && ccCheckTarget(target)) {
+        if (!DeadOf(target)) {
+            if (!(bp->base->type & 1) && (bp->base->type & 4)) {
+                result = ((ccFellow*)bodyPtr)->UseSkill(sid, target);
+                if (result == -1) {
+                    FollowTarget(target);
+                }
+                else if (result == 1 && chatCmd == 5) {
+                    chatCmd = -1;
+                    chatCmdFlag = 0;
+                }
+            }
+        }
+        // Skill 180 revives, so it alone may target the dead.
+        else if (sid == 180 && DeadOf(target) != 0 && DeadOf(target) != 5) {
+            if (!(bp->base->type & 1) && (bp->base->type & 4)) {
+                result = ((ccFellow*)bodyPtr)->UseSkill(sid, target);
+                if (result == -1) {
+                    FollowTarget(target);
+                }
+                else if (result == 1 && chatCmd == 5) {
+                    chatCmd = -1;
+                    chatCmdFlag = 0;
+                }
+            }
+        }
+        else {
+            goto cancel;
+        }
+    }
+    else {
+cancel:
+        if (chatCmd != -1) {
+            chatCmd = -1;
+            chatCmdFlag = 0;
+            if (strategyCMD == 5) {
+                ChangeStrategyCMD(strategyCMD);
+            }
+        }
+        targetFlag = 0;
+        targetPtr = 0;
+        if (bp->CheckAction(0)) {
+            bp->targetChar = 0;
+        }
+    }
+    return result;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", UseItem__4ccAIFiP6ccChar);
 // Switches the AI mode; unless f is set the change is announced to this character's own queue first.
 void ccAI::ChangeMode(int n, int f)
