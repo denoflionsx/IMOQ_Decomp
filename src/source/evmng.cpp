@@ -4390,14 +4390,14 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvPcPosDirect* eos = (ccEvPcPosDirect*)eot;
             eot = (signed short*)(eos + 1);
             if (lv >= 2) {
-                ccChar* ch = PartyMemberOf(&ccPartyManager, 1);
+                ccSpcChar* ch = (ccSpcChar*)PartyMemberOf(&ccPartyManager, 1);
                 if (ch) {
                     if (eos->code == ch->GetBaseParam()->id) {
-                        ch = PartyMemberOf(&ccPartyManager, 2);
+                        ch = (ccSpcChar*)PartyMemberOf(&ccPartyManager, 2);
                     }
                 }
                 else {
-                    ch = PartyMemberOf(&ccPartyManager, 2);
+                    ch = (ccSpcChar*)PartyMemberOf(&ccPartyManager, 2);
                 }
                 if (ch && eos->code == ch->GetBaseParam()->id) {
                     ch = 0;
@@ -4491,7 +4491,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvCondition* eos = (ccEvCondition*)eot;
             eot = (signed short*)(eos + 1);
             if (lv >= 2) {
-                ccSpcChar* ch = GetSpc(eos->code);
+                ccChar* ch = GetSpc(eos->code);
                 if (ch) {
                     ccItemSkillCompel(ch, ch, eos->skill, 0);
                 }
@@ -4502,7 +4502,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvPcPos* eos = (ccEvPcPos*)eot;
             eot = (signed short*)(eos + 1);
             if (lv >= 2) {
-                ccEntryObj* ch = GetEnemy(eos->code);
+                ccChar* ch = GetEnemy(eos->code);
                 if (ch) {
                     for (int i = 0; i < 16; i++) {
                         ccEvPos* ep = &evPos[i];
