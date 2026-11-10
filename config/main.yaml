@@ -279,7 +279,7 @@ segments:
   - [0x794b0, cpp, source/sndlib]
   - [0x80e40, cpp, source/sndSYS]
   - [0x8414c, pad, pad_8414C]
-  - [0x84150, asm, source/strdemo]
+  - [0x84150, cpp, source/strdemo]
   - [0x97d70, cpp, source/stream]
   - [0x9abf4, pad, pad_9ABF4]
   - [0x9ac00, cpp, source/loaddisp]
@@ -458,7 +458,7 @@ segments:
   - {start: 0x24d350, type: rodata, name: source/sndlib, linker_entry: false}
   - {start: auto, type: o, name: src/source/sndlib.cpp, section: .rodata, linker_section_order: .rodata}
   - [0x24dde0, .rodata, source/sndSYS]
-  - [0x24e150, rodata, source/strdemo]
+  - [0x24e150, .rodata, source/strdemo]
   - [0x24f4d8, .rodata, source/stream]
   - [0x24f513, pad, pad_24F513]
   - {start: 0x24f518, type: rodata, name: source/strtbl, linker_entry: false}
@@ -498,7 +498,7 @@ segments:
   - {start: auto, type: o, name: src/system/system.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x275a00, type: data, name: msl/iostream.vt, linker_section_order: .vtables}
   - {start: 0x275a30, type: data, name: system/libcc3d.vt, linker_section_order: .vtables}
-  - {start: 0x275aa0, type: data, name: source/strdemo.vt, linker_section_order: .vtables}
+  - {start: 0x275aa0, type: data, name: source/strdemo_vtables, linker_section_order: .vtables}
   - {start: 0x275af0, type: data, name: source/area.vt, linker_section_order: .vtables}
   - {start: 0x275b10, type: data, name: source/area01.vt, linker_section_order: .vtables}
   - {start: 0x275b30, type: data, name: source/area02.vt, linker_section_order: .vtables, linker_entry: false}
@@ -758,7 +758,7 @@ segments:
   - {start: 0x278880, type: sbss, vram: 0x3789d0, name: source/dtmenu}
   - {start: 0x278880, type: sbss, vram: 0x3789dc, name: source/sndlib}
   - {start: 0x278880, type: .sbss, vram: 0x378a10, name: source/sndSYS}
-  - {start: 0x278880, type: sbss, vram: 0x378a54, name: source/strdemo}
+  - {start: 0x278880, type: .sbss, vram: 0x378a54, name: source/strdemo}
   - {start: 0x278880, type: .sbss, vram: 0x378a68, name: source/stream}
   - {start: 0x278880, type: .sbss, vram: 0x378a78, name: source/loaddisp}
   - {start: 0x278880, type: .sbss, vram: 0x378a7c, name: source/world_man}
@@ -904,7 +904,7 @@ segments:
   - {start: 0x278880, type: bss, vram: 0x387600, name: source/sdmng}
   - {start: 0x278880, type: bss, vram: 0x387a00, name: source/sndlib}
   - {start: 0x278880, type: .bss, vram: 0x387a40, name: source/sndSYS}
-  - {start: 0x278880, type: bss, vram: 0x387f00, name: source/strdemo}
+  - {start: 0x278880, type: .bss, vram: 0x387f00, name: source/strdemo}
   - {start: 0x278880, type: bss, vram: 0x388060, name: source/particle}
   - {start: 0x278880, type: bss, vram: 0x3e4a60, name: source/effect}
   - {start: 0x278880, type: .bss, vram: 0x3ff400, name: source/calc}

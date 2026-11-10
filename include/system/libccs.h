@@ -121,6 +121,12 @@ public:
     void InitScene(ccLayer* layer, ccDrawEnv* env);
     ccTscb* PlayScene(unsigned int pri, void* func, unsigned int flag);
     static ccStream* GetCCSAdrs(const char* name);
+#if defined(CCSTREAM_LOOKUP_NE) && !defined(LIBCCS_IMPL)
+    static ccStream* GetCCSAdrsNE(const char* name);
+#endif
+#if defined(CCSTREAM_CHUNK_SEARCH) && !defined(LIBCCS_IMPL)
+    void GetChunkAdrs(const char* name, ccChunkSearchResult* result);
+#endif
     ccChunkBasis* GetChunkAdrsF(const char* name, int f);
     void* GetSubstAdrsF(const char* name, int f);
 #ifdef LIBCCS_IMPL

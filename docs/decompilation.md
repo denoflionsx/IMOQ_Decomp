@@ -871,6 +871,12 @@ menuwin sets `#pragma inline_depth(4)`: `ccFacePanel`'s constructor expands
 `ccMenuWindow`'s constructor together with its `InitCursol(0)` call, which the
 out-of-line constructor still calls.
 
+Strdemo's inferred `inline_depth(4)` similarly expands its scene effect-controller
+constructor and nested noise, sampling, shade, and skill-name updates. Without
+that scope, the compiler emits wrapper calls absent from retail. The compiler-only
+comparison preserves the previously exact native bodies; remaining scene
+differences still need source and allocator investigation.
+
 At `-O2,p`, labels inside structured loops receive eight-byte alignment
 (`0x49ADC0`). A backward `goto` does not establish the same loop context;
 rewriting it as `do`/`while` can add alignment NOPs, as in `HeuristicType1` and
@@ -2959,3 +2965,27 @@ The manager pointer, shared boss camera pointer, and blur callback's local stati
 state are source-owned small BSS in main, in retail order. Vtables and the two
 main-image CLUT pointer tables remain assembly-owned; their fixed cross-image
 pointer values still need relocation recovery before claiming shiftability.
+
+### Stream demo integration
+
+`source/strdemo.cpp` reconstructs all 39 native bodies. Its partial integration
+links 14 compiler-exact functions and retains 25 guarded drafts. Compiler-only
+and mwccgap placeholder comparisons independently preserve those matches.
+The scene wrappers share particle, noise, blur, shade, fade, and reversal controls.
+Their inferred inline APIs, including `ccObjPartCreate0580::Create`, retain the
+native layouts; names absent from the retail records are ours.
+
+The `str0580` event table has 104 records, including its sentinel. Its particle
+parameters and the sibling `str0581` event table are reconstructed in guarded
+source. `str0580` destroys particles before waiting for thread parameter 2,
+then draws three more effect frames before deleting its controller.
+`str0120` deliberately uses its three-entry hit rotation table for both event
+ranges; the second counter can advance beyond that table, as in retail.
+
+Main owns the particle scratch vectors, note queues, counters, and thread
+pointers as source BSS and small BSS. Writable initializer tables, vtables,
+and the ordered readonly pools remain assembly fallbacks. The vtable extraction
+has a separate layout name so configuration retains assembly ownership.
+`hitRot0250` stays at its readonly position rather than migrating to the later
+function placeholder. Explicit byte types keep fallback strings relocatable
+without interpreting their characters as pointers.
