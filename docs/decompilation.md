@@ -4077,3 +4077,9 @@ saved register when a movement command uses a negative member reference.
 The executor's field and dungeon marker lookups use `GetChunk`, following the
 matched area and town helper. Its battle reset uses the shared
 `ccGame::SetInBattleDist` inline already used by enemy code.
+
+The executor's gate-mark commands retain the recorded `EVENTAREA_INFO* info`.
+Its item-grant command uses the recorded `ccChar* spc` and includes the lookup
+in the grant condition before falling back to saved inventory. Menu forbid,
+target, panel, and map writes use the setters already proven in `MenuBan` and
+`MenuClr`.
