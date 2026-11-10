@@ -4155,3 +4155,7 @@ Word and desktop reward bits go through inferred save-data setters. These keep
 the save-data receiver ahead of the index arithmetic, as retail does. Their
 names are ours. The info-message commands share `ccStrSeparateOrNull` with
 matched `useitem` code; that helper's name is also inferred.
+
+The executor shares the event thread's inferred state-clearing helpers and the
+matched boss-effect `FlashScreen` helper. Flash calls use the existing default
+height interface. These shared boundaries preserve the generated instructions.

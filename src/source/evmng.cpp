@@ -3,6 +3,7 @@
 #define SDMNG_IMPL
 #define CCCHAR_CHECK_LEVEL_UP
 #define CCSAVEDATA_MAIL
+#define CCSCFADE_DEFAULT_HEIGHT
 
 #include "include_asm.h"
 #include <math.h>
@@ -679,6 +680,12 @@ inline char* ccStrSeparateOrNull(char* str, int n)
         s = 0;
     }
     return s;
+}
+
+// Shared full-screen flash from matched boss-effect code; the name is inferred.
+inline void FlashScreen(int time, int color)
+{
+    scFadeDef->EntryFlash(time, color, 0.0f, 0.0f, 512.0f);
 }
 
 // Inferred indexed counterpart of the matched ChangeEpitaph inline.
@@ -4978,16 +4985,13 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x77: {
             if (lv > 1) {
-                operateSet = -1;
-                operateTarget = 0;
+                ClearOperateState(this);
             }
             break;
         }
         case 0x78: {
             if (lv > 1) {
-                areaCodeSet[0] = -1;
-                areaCodeSet[1] = -1;
-                areaCodeSet[2] = -1;
+                ClearAreaCodeSet(this);
             }
             break;
         }
@@ -5180,7 +5184,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         ch->affectColorRate = 0;
                         break;
                     case 1:
-                        scFadeDef->EntryFlash(8, 0x602080ff, 0.0f, 0.0f, 512.0f, 384.0f);
+                        FlashScreen(8, 0x602080ff);
                         SetAffectColor(ch, 0x2080ff, 65);
                         ccBreathThread(5);
                     case 2:
@@ -5189,7 +5193,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     case 3:
                         ccSeOn(74);
                         DispInfo(ccKanjiStrSeparate(sm[saveData->eventStatus[24]].str, 0), 0, 0);
-                        scFadeDef->EntryFlash(8, 0x608080ff, 0.0f, 0.0f, 512.0f, 384.0f);
+                        FlashScreen(8, 0x608080ff);
                         SetAffectColor(ch, 0x8080ff, 65);
                         ccBreathThread(5);
                     case 4:
@@ -5198,7 +5202,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     case 5:
                         ccSeOn(74);
                         DispInfo(ccKanjiStrSeparate(sm[saveData->eventStatus[24]].str, 0), 0, 0);
-                        scFadeDef->EntryFlash(8, 0x6000ffff, 0.0f, 0.0f, 512.0f, 384.0f);
+                        FlashScreen(8, 0x6000ffff);
                         SetAffectColor(ch, 0x40c8ff, 65);
                         ccBreathThread(5);
                     case 6:
@@ -5207,7 +5211,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     case 7: {
                         ccSeOn(74);
                         DispInfo(ccKanjiStrSeparate(sm[saveData->eventStatus[24]].str, 0), 0, 0);
-                        scFadeDef->EntryFlash(8, 0x60ffffff, 0.0f, 0.0f, 512.0f, 384.0f);
+                        FlashScreen(8, 0x60ffffff);
                         cnt = 1;
                         for (int i = 0; i < 13; i++) {
                             if (i & 1) {
@@ -5235,7 +5239,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         case 0:
                             ccSeOn(74);
                             DispInfo(ccKanjiStrSeparate(sm[saveData->eventStatus[24]].str, 0), 0, 0);
-                            scFadeDef->EntryFlash(8, 0x60ffffff, 0.0f, 0.0f, 512.0f, 384.0f);
+                            FlashScreen(8, 0x60ffffff);
                             break;
                         case 1:
                             col = 0x2080ff;
@@ -5257,7 +5261,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                             break;
                         }
                         if (eos->code != 0 && eos->code != 5) {
-                            scFadeDef->EntryFlash(8, 0x60ffffff, 0.0f, 0.0f, 512.0f, 384.0f);
+                            FlashScreen(8, 0x60ffffff);
                             for (int j = 6; j >= 0; j--) {
                                 SetAffectColor(ch, col, (65.0f * j) / 6.0f);
                                 ccBreathThread(1);
@@ -5275,7 +5279,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         ch->affectColorRate = 0;
                         break;
                     case 11: {
-                        scFadeDef->EntryFlash(8, 0x60ffffff, 0.0f, 0.0f, 512.0f, 384.0f);
+                        FlashScreen(8, 0x60ffffff);
                         cnt = 1;
                         for (int i = 0; i < 13; i++) {
                             if (i & 1) {
@@ -5296,7 +5300,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         break;
                     }
                     case 12: {
-                        scFadeDef->EntryFlash(8, 0x60ffffff, 0.0f, 0.0f, 512.0f, 384.0f);
+                        FlashScreen(8, 0x60ffffff);
                         cnt = 1;
                         for (int i = 0; i < 13; i++) {
                             if (i & 1) {
@@ -5317,7 +5321,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         break;
                     }
                     case 13: {
-                        scFadeDef->EntryFlash(8, 0x60ffffff, 0.0f, 0.0f, 512.0f, 384.0f);
+                        FlashScreen(8, 0x60ffffff);
                         cnt = 1;
                         for (int i = 0; i < 13; i++) {
                             if (i & 1) {
