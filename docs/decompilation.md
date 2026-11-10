@@ -1093,6 +1093,34 @@ objdump -d -M intel --start-address=0x4a5390 --stop-address=0x4a53f0 tools/toolc
 tools/binutils/mips-ps2-decompals-readelf -p .comment -l -S iso/SLUS_202.67
 ```
 
+The DWARF dump lists a block's locals in reverse declaration order. Declaring
+`source/personal` locals in the reversed order fixed stack slots and most
+saved-register assignments without further tuning; `CheckSkillOtherSPC`,
+`CurePoisonSPC` and `MoveP2P` matched on the first build that way.
+
+`ds += 0x4000` on a `short` local passed to `DEG2RAD(short)` sign-extends only
+the `RAD2DEG` result, where `DEG2RAD(ds + 0x4000)` extends only the sum and
+`DEG2RAD(RAD2DEG(x) + 0x4000)` extends both. `ccAI::FollowTargetDirc` uses the
+first form and `LeavePlayer` the last.
+
+`-inline auto` also expands a small callee defined later in the unit:
+`ccAISysMsgSendP` and `ccAISysMsgDeleteDelay` appear expanded in callers that
+precede them. Their `unsigned short` parameters turn a `short` argument into an
+`lhu`; passing the ID through an inline that returns `int` keeps it in the
+register retail uses.
+
+Early returns count toward the auto-inline limit. `ccAI::ChangeMode` and
+`ConsumeItemList` are called, not expanded, once they are spelled with the
+returns and `continue` their retail callers imply.
+
+A `void` function's `return;` after a call compiles to a branch straight to the
+epilogue, while a trailing `break` is threaded. `LeavePlayer` and `FollowTarget`
+need `if (path) { return; } ...; return;` to keep the inner branch on the jump.
+
+An inline predicate that returns 0 or 1 materialises the value before the
+caller tests it, so retail's direct branches rule out helpers such as a
+`BodyCanAct()` wrapper in `ccAI::ChatCommand`.
+
 ## Retail evidence
 
 The ELF contains DWARF 1, symbols, relocations, and `D:\usr\RpgUS\prog` paths.
