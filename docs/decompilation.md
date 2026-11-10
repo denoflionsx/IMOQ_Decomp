@@ -3430,3 +3430,13 @@ sentinel and jumps to the shared thread cleanup. Its frame setup uses the BBS
 forwarding pattern, and its inferred `MessageNameOf` accessor preserves the
 native message-name load position; the accessor name is ours. Register and float
 argument setup still differ, so both camera and stream retain their fallbacks.
+
+The guarded command executor restores the shared saved-state, marker, registry,
+and character accessors used by matched siblings. Message commands reuse the
+recorded root `i` and `ret`, and preserve the recorded desktop-menu type and
+request caches. Informational-message mode checks examine the low byte, as the
+native loads do. Target removal uses an ordered conditional chain rather than
+switch dispatch. Invalid event flags, failed entries, and invalid field markers
+retain the native `sw zero, 0(zero)` fault followed by its `nop`, using the same
+assembly form as matched assertion helpers. The executor still differs and
+retains its assembly fallback.
