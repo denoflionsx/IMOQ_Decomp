@@ -2881,6 +2881,22 @@ assignments when the switch's uninitialized default reaches its join, so those
 assignments are restored from the native branches. The AI remote-command call
 retains its native member symbol pending a shared AI interface declaration.
 
+### SPC spawning
+
+`ccSPC::Reboot` and `inviteSpc` retain the low 16 bits of the character ID
+across spawning and AI allocation. `ccAIEntry` and `ccAI` occupy `0xFC` and
+`0x260` bytes. `ccSpcGetCharPtr` returns `ccChar*`; SPC callers downcast it.
+
+`LoadRegistry`, `RegistryIDOf`, `LoadSpcEquipment`, and `ccAI::SetLevelOld`
+are inferred inline APIs; their names are ours. The scoped `auto_inline off`
+on `SetParty` preserves its out-of-line call while its explicit helpers still
+inline. Both spawning functions reproduce all ten retail parameter/local records.
+
+`pgrider` keeps `ccPuccigusoStart` and `DrawPG` guarded. The start draft no
+longer contains the unused struct that influenced floating-point scheduling.
+With the corrected SPC getter type, `DrawPG` differs in camera-distance argument
+order. Neither draft counts toward progress.
+
 ### Saved games, inventory, and town trades
 
 `source/sdmng.cpp` links 76 of its 78 native functions. `MainProccess` and
