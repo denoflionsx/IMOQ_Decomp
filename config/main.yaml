@@ -860,7 +860,8 @@ segments:
   - {start: 0x278880, type: sbss, vram: 0x378ca0, name: source/personal}
   - {start: 0x278880, type: sbss, vram: 0x378cc0, name: source/player}
   - {start: 0x278880, type: sbss, vram: 0x378ce0, name: source/spc}
-  - {start: 0x278880, type: sbss, vram: 0x378d04, name: source/world}
+  - {start: 0x278880, type: o, vram: 0x378d04, name: src/source/world.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378d04, name: source/world, linker_entry: false}
   - {start: 0x278880, type: o, vram: 0x378d78, name: src/source/dungeon.cpp, section: .sbss, linker_section_order: .sbss}
   - {start: 0x278880, type: sbss, vram: 0x378d78, name: source/dungeon, linker_entry: false}
   - {start: 0x278880, type: o, vram: 0x378da0, name: src/source/tobj.cpp, section: .sbss, linker_section_order: .sbss}
