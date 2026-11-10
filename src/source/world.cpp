@@ -225,7 +225,59 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5036);
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawKeyObjectOnMiniMap__5WORLDFiiPiPif);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawSubObjectOnMiniMap__5WORLDFiiPiPif);
+#ifdef NON_MATCHING
+// The player-relative x offset keeps 80 and 9 separate in retail; the lake index takes another register.
+void WORLD::DrawLakeOnMiniMap(int subx, int suby, int* xpos, int* ypos)
+{
+    float pos[4];
+    int x;
+    int y;
+    int i;
+    int circleX;
+    int circleY;
+    int posofs[18] = { 0, 0, -160, 0, 160, 0, 0, -160, 0, 160, -160, -160, 160, -160, -160, 160, 160, 160 };
+
+    minimap->SetTexPos(185, 13, 1);
+    minimap->SetSize(18, 18);
+    minimap->SetAlpha(128);
+    if (worldman->fieldMapMode == 1) {
+        sceVu0CopyVector(pos, plw.pw->pos);
+        x = pos[0] / 300.0f;
+        y = pos[1] / 300.0f;
+        subx = x;
+        suby = 80 - y;
+        x = fobj2[water]->wp[0] / 300.0f;
+        x = 160 - x;
+        y = fobj2[water]->wp[1] / 300.0f;
+        for (i = 0; i < 9; i++) {
+            minimap->SetDrawPos(x - (80 - subx) - 9 + posofs[i * 2], y + suby - 9 + posofs[i * 2 + 1]);
+            minimap->SetCenter(0.0f, 0.0f);
+            minimap->MakePacket(0, 1);
+        }
+    }
+    else {
+        circleX = 79 - fobj2[water]->mx;
+        if (circleX >= 40) {
+            circleX = xpos[1] + (circleX - 40) * 4;
+        }
+        else {
+            circleX = xpos[0] + circleX * 4;
+        }
+        circleY = fobj2[water]->my;
+        if (circleY >= 40) {
+            circleY = ypos[1] + (circleY - 40) * 4;
+        }
+        else {
+            circleY = ypos[0] + circleY * 4;
+        }
+        minimap->SetDrawPos(circleX - subx - 9, circleY - suby - 9);
+        minimap->SetCenter(0.0f, 0.0f);
+        minimap->MakePacket(0, 1);
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawLakeOnMiniMap__5WORLDFiiPiPi);
+#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawCircleOnMiniMap__5WORLDFiiPiPi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawDungeonOnMiniMap__5WORLDFiiPiPi);
 void WORLD::DrawHeightOnMiniMap(int subx, int suby, int* xpos, int* ypos, float rate)
