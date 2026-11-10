@@ -224,6 +224,11 @@ static inline unsigned char GhostOf(ccSpcChar* p)
     return p->ghostFlag;
 }
 
+static inline short CharID(ccChar* p)
+{
+    return p->base->id;
+}
+
 static inline ccChar* NextCmnd(ccChar* p)
 {
     return p->cmndLink;
@@ -709,9 +714,294 @@ void ccAI::RequestChatCmd(int cmd, ccChar* tp, int skillID)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommandFulfilCheck__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommand__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CureSPC__4ccAIFP6ccChari);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CureOtherSPC__4ccAIFi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CureOnlyCharmConfusionOtherSPC__4ccAIFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CureOnlyParalysisSleepOtherSPC__4ccAIFv);
+// Schedules a cure for another party member suffering condition sid, or any curable one for 0.
+int ccAI::CureOtherSPC(int sid)
+{
+    int c;
+    int i;
+    int r;
+    int nm;
+    int nm2;
+    int iid;
+    ccSpcChar* op;
+    ccSpcChar* tp;
+    ccCondition* cd;
+    int item; // not in the retail locals; retail reads the helper flag once
+
+    if (selfFlag) {
+        return 0;
+    }
+    for (i = 0; i < 3; i++) {
+        if (getPartyMenberID(i) != CharID(bodyPtr)) {
+            tp = (ccSpcChar*)getPartyMenberChar(i);
+            if (tp && tp->partyFlag > 0) {
+                cd = &tp->condition;
+                if (tp->condition.dead == 0 || tp->condition.dead == 5) {
+                    if (sid == 0) {
+                        c = CheckConditionMinus(tp, -3);
+                    }
+                    else {
+                        c = CheckConditionMinus(tp, sid);
+                    }
+                    if (!c) {
+                        continue;
+                    }
+                    r = ccSkillRecoveryCheck(c);
+                    if (r == 178) {
+                        nm = 0x30000;
+                    }
+                    else if (r == 179) {
+                        nm = 0x40000;
+                    }
+                    else {
+                        continue;
+                    }
+                    if (!CheckSolution(nm, tp)) {
+                        if (CheckSkillList(r) && ccSkillCostCheck(bodyPtr, r)) {
+                            SysMsgFromMeToMe(nm, tp, 30, 0, 0);
+                            if (firstTime) {
+                                firstTime = 0;
+                            }
+                            return 1;
+                        }
+                        iid = SearchItemListBySkill(r);
+                        if (iid != -1) {
+                            if (!selfFlag && game->inBattle != 1) {
+                                op = (ccSpcChar*)CheckSkillOtherSPC(r);
+                                if (op && (checkSkillOtherSPCFlag == -1 || ((rand() >> 3) & 1))) {
+                                    nm2 = tp->CheckSysMsgID();
+                                    item = checkSkillOtherSPCFlag;
+                                    if (item != -1) {
+                                        if (r == 178) {
+                                            nm2 |= 0x90000;
+                                        }
+                                        else if (r == 179) {
+                                            nm2 |= 0xA0000;
+                                        }
+                                    }
+                                    else {
+                                        if (r == 178) {
+                                            nm2 |= 0x30000;
+                                        }
+                                        else if (r == 179) {
+                                            nm2 |= 0x40000;
+                                        }
+                                    }
+                                    ccAISysMsgSendP(nm2, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, 30, item, 0);
+                                    continue;
+                                }
+                            }
+                            if (r == 178) {
+                                nm = 0x90000;
+                            }
+                            else if (r == 179) {
+                                nm = 0xA0000;
+                            }
+                            SysMsgFromMeToMe(nm, tp, 30, iid, 0);
+                            if (firstTime) {
+                                firstTime = 0;
+                            }
+                            return 1;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+// Schedules a cure for another party member who is charmed or confused. Returns 1 when it acts itself.
+int ccAI::CureOnlyCharmConfusionOtherSPC()
+{
+    int c;
+    int i;
+    int r;
+    int nm;
+    int nm2;
+    int iid;
+    ccSpcChar* op;
+    ccSpcChar* tp;
+    ccCondition* cd;
+    int item; // not in the retail locals; retail reads the helper flag once
+
+    if (selfFlag) {
+        return 0;
+    }
+    for (i = 0; i < 3; i++) {
+        if (getPartyMenberID(i) != CharID(bodyPtr)) {
+            tp = (ccSpcChar*)getPartyMenberChar(i);
+            if (tp && tp->partyFlag > 0) {
+                cd = &tp->condition;
+                if (tp->condition.dead == 0 || tp->condition.dead == 5) {
+                    if (cd->charm) {
+                        c = 159;
+                    }
+                    else if (cd->confusion) {
+                        c = 161;
+                    }
+                    else {
+                        continue;
+                    }
+                    r = ccSkillRecoveryCheck(c);
+                    if (r == 178) {
+                        nm = 0x30000;
+                    }
+                    else if (r == 179) {
+                        nm = 0x40000;
+                    }
+                    else {
+                        continue;
+                    }
+                    if (!CheckSolution(nm, tp)) {
+                        if (CheckSkillList(r) && ccSkillCostCheck(bodyPtr, r)) {
+                            SysMsgFromMeToMe(nm, tp, 30, 0, 0);
+                            if (firstTime) {
+                                firstTime = 0;
+                            }
+                            return 1;
+                        }
+                        iid = SearchItemListBySkill(r);
+                        if (iid != -1) {
+                            if (game->inBattle != 1) {
+                                op = (ccSpcChar*)CheckSkillOtherSPC(r);
+                                if (op && (checkSkillOtherSPCFlag == -1 || ((rand() >> 3) & 1))) {
+                                    nm2 = tp->CheckSysMsgID();
+                                    item = checkSkillOtherSPCFlag;
+                                    if (item != -1) {
+                                        if (r == 178) {
+                                            nm2 |= 0x90000;
+                                        }
+                                        else if (r == 179) {
+                                            nm2 |= 0xA0000;
+                                        }
+                                    }
+                                    else {
+                                        if (r == 178) {
+                                            nm2 |= 0x30000;
+                                        }
+                                        else if (r == 179) {
+                                            nm2 |= 0x40000;
+                                        }
+                                    }
+                                    ccAISysMsgSendP(nm2, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, 30, item, 0);
+                                    continue;
+                                }
+                            }
+                            if (r == 178) {
+                                nm = 0x90000;
+                            }
+                            else if (r == 179) {
+                                nm = 0xA0000;
+                            }
+                            SysMsgFromMeToMe(nm, tp, 30, iid, 0);
+                            if (firstTime) {
+                                firstTime = 0;
+                            }
+                            return 1;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+// As CureOnlyCharmConfusionOtherSPC, for paralysis and sleep.
+int ccAI::CureOnlyParalysisSleepOtherSPC()
+{
+    int c;
+    int i;
+    int r;
+    int nm;
+    int nm2;
+    int iid;
+    ccSpcChar* op;
+    ccSpcChar* tp;
+    ccCondition* cd;
+    int item; // not in the retail locals; retail reads the helper flag once
+
+    if (selfFlag) {
+        return 0;
+    }
+    for (i = 0; i < 3; i++) {
+        if (getPartyMenberID(i) != CharID(bodyPtr)) {
+            tp = (ccSpcChar*)getPartyMenberChar(i);
+            if (tp && tp->partyFlag > 0) {
+                cd = &tp->condition;
+                if (tp->condition.dead == 0 || tp->condition.dead == 5) {
+                    if (cd->paralysis) {
+                        c = 157;
+                    }
+                    else if (cd->sleep) {
+                        c = 160;
+                    }
+                    else {
+                        continue;
+                    }
+                    r = ccSkillRecoveryCheck(c);
+                    if (r == 178) {
+                        nm = 0x30000;
+                    }
+                    else if (r == 179) {
+                        nm = 0x40000;
+                    }
+                    else {
+                        continue;
+                    }
+                    if (!CheckSolution(nm, tp)) {
+                        if (CheckSkillList(r) && ccSkillCostCheck(bodyPtr, r)) {
+                            SysMsgFromMeToMe(nm, tp, 30, 0, 0);
+                            if (firstTime) {
+                                firstTime = 0;
+                            }
+                            return 1;
+                        }
+                        iid = SearchItemListBySkill(r);
+                        if (iid != -1) {
+                            if (game->inBattle != 1) {
+                                op = (ccSpcChar*)CheckSkillOtherSPC(r);
+                                if (op && (checkSkillOtherSPCFlag == -1 || ((rand() >> 3) & 1))) {
+                                    nm2 = tp->CheckSysMsgID();
+                                    item = checkSkillOtherSPCFlag;
+                                    if (item != -1) {
+                                        if (r == 178) {
+                                            nm2 |= 0x90000;
+                                        }
+                                        else if (r == 179) {
+                                            nm2 |= 0xA0000;
+                                        }
+                                    }
+                                    else {
+                                        if (r == 178) {
+                                            nm2 |= 0x30000;
+                                        }
+                                        else if (r == 179) {
+                                            nm2 |= 0x40000;
+                                        }
+                                    }
+                                    ccAISysMsgSendP(nm2, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, 30, item, 0);
+                                    continue;
+                                }
+                            }
+                            if (r == 178) {
+                                nm = 0x90000;
+                            }
+                            else if (r == 179) {
+                                nm = 0xA0000;
+                            }
+                            SysMsgFromMeToMe(nm, tp, 30, iid, 0);
+                            if (firstTime) {
+                                firstTime = 0;
+                            }
+                            return 1;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
 // Schedules a poison cure for the poisoned party member with the lowest HP (only itself when
 // selfFlag is set), by skill, by item, or by asking another member. Returns 1 when it acts itself.
 int ccAI::CurePoisonSPC()
