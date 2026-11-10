@@ -219,6 +219,17 @@ static inline int GateMark(ccSaveData* s, int t, int n)
     return s->gateListMark[t][n / 32] & (1 << (n % 32));
 }
 
+// Inferred inline APIs; the names are ours.
+static inline ccItemList* ItemListOf(ccSaveData* s, int id)
+{
+    return s->itemList[id];
+}
+
+static inline ccItemList* PlItemListOf(ccSaveData* s)
+{
+    return s->plItemList;
+}
+
 // Inferred inline API; the name is ours. Releases one flip hold on a layer.
 static inline void OnFlip(ccLayer* l)
 {
@@ -352,10 +363,6 @@ static ccMenuElement menuElementData[89] = {
 };
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", dataDrainErosionTbl);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", virusCol);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit4694);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit4839_6516B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", btInChatAct);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", timeIdolItem);
 
 static void ccThMenuDelete(void* m)
 {
@@ -948,9 +955,136 @@ void ccMenuCtrl::SetProtect(int pn, ccChar* c)
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SetSkillList__10ccMenuCtrlFiiPsi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SetItemList__10ccMenuCtrlFiiP10ccItemListi);
+// Copies character sid's items of tab ca into itlist: usable items, one equipment category,
+// or all equipment.
+void ccMenuCtrl::SetItemList(int sid, int ca, ccItemList* itlist, int flag)
+{
+    int caTbl[5] = { -1, 11, 12, 14, -2 };
+    ccItemList* il;
+    int in;
+    int i;
+    ccMenuList* ml;
+    int sel;
+
+    il = ItemListOf(saveData, sid);
+    in = 0;
+    ca = caTbl[ca];
+    for (i = 0; i < 40; i++) {
+        itlist[i].category = -1;
+        itlist[i].id = -1;
+        itlist[i].num = 0;
+        if (ca == -1) {
+            if (il[i].category == 10 || il[i].category == 13) {
+                itlist[in].id = il[i].id;
+                itlist[in].category = il[i].category;
+                itlist[in].num = il[i].num;
+                in++;
+            }
+        }
+        else if (ca == -2) {
+            if (il[i].category >= 0 && il[i].category < 10) {
+                itlist[in].id = il[i].id;
+                itlist[in].category = il[i].category;
+                itlist[in].num = il[i].num;
+                in++;
+            }
+        }
+        else if (ca == il[i].category) {
+            itlist[in].id = il[i].id;
+            itlist[in].category = il[i].category;
+            itlist[in].num = il[i].num;
+            in++;
+        }
+    }
+    if (flag) {
+        // Keep the cursor on the same row after the list shrinks.
+        ml = &menuList[menu];
+        ml->my = in;
+        if (ml->my <= 0) {
+            ml->my = 1;
+        }
+        sel = ml->select - ml->dy;
+        if (ml->my - ml->y < ml->dy) {
+            ml->dy = ml->my - ml->y;
+            if (ml->dy < 0) {
+                ml->dy = 0;
+            }
+        }
+        ml->select = ml->dy + sel;
+        if (ml->select > ml->my - 1) {
+            ml->select = ml->my - 1;
+        }
+        else if (ml->select < 0) {
+            ml->select = 0;
+        }
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SetImportantItemList__10ccMenuCtrlFiP10ccItemListi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SetPlItemList__10ccMenuCtrlFiP10ccItemListi);
+// As SetItemList, from the shared storage.
+void ccMenuCtrl::SetPlItemList(int ca, ccItemList* itlist, int flag)
+{
+    int caTbl[5] = { -1, 11, 12, 14, -2 };
+    ccItemList* il;
+    int in;
+    int i;
+    ccMenuList* ml;
+    int sel;
+
+    il = PlItemListOf(saveData);
+    in = 0;
+    ca = caTbl[ca];
+    for (i = 0; i < 99; i++) {
+        itlist[i].category = -1;
+        itlist[i].id = -1;
+        itlist[i].num = 0;
+        if (ca == -1) {
+            if (il[i].category == 10 || il[i].category == 13) {
+                itlist[in].id = il[i].id;
+                itlist[in].category = il[i].category;
+                itlist[in].num = il[i].num;
+                in++;
+            }
+        }
+        else if (ca == -2) {
+            if (il[i].category >= 0 && il[i].category < 10) {
+                itlist[in].id = il[i].id;
+                itlist[in].category = il[i].category;
+                itlist[in].num = il[i].num;
+                in++;
+            }
+        }
+        else if (ca == il[i].category) {
+            itlist[in].id = il[i].id;
+            itlist[in].category = il[i].category;
+            itlist[in].num = il[i].num;
+            in++;
+        }
+    }
+    if (flag) {
+        // Keep the cursor on the same row after the list shrinks.
+        ml = &menuList[menu];
+        ml->my = in;
+        if (ml->my <= 0) {
+            ml->my = 1;
+        }
+        sel = ml->select - ml->dy;
+        if (ml->my - ml->y < ml->dy) {
+            ml->dy = ml->my - ml->y;
+            if (ml->dy < 0) {
+                ml->dy = 0;
+            }
+        }
+        ml->select = ml->dy + sel;
+        if (ml->select > ml->my - 1) {
+            ml->select = ml->my - 1;
+        }
+        else if (ml->select < 0) {
+            ml->select = 0;
+        }
+    }
+}
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", btInChatAct);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", timeIdolItem);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit3724);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", AddSpcItem__10ccMenuCtrlFP6ccChariiii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", AddSpcItemSub__10ccMenuCtrlFP6ccChariii);
