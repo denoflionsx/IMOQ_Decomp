@@ -491,6 +491,12 @@ static inline void SetGold(ccChar* c, int gold)
     c->base->gold = gold;
 }
 
+// Inferred inline API; the name is ours. The player uses an item on themselves.
+static inline void UseItemSelf(int item)
+{
+    ccUseItemRequest(plw.pw, plw.pw, item, 0);
+}
+
 static inline char* TitleOf(ccMenuList* ml)
 {
     return ml->element->strT;
@@ -2929,7 +2935,211 @@ void ccMenuCtrl::SkillMenuDisp()
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SkillMenuDisp__10ccMenuCtrlFv);
 #endif
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemMenu__10ccMenuCtrlFv);
+// The player's item list. Using the Sprite Ocarina (13, 1) leaves the dungeon after a
+// confirmation; other items are used at once or go on to pick a target.
+void ccMenuCtrl::ItemMenu()
+{
+    ccMenuList* ml;
+    ccItemList itlist[40];
+    int x;
+    ccItemList* il;
+    int i;
+    int useful;
+    ccMsgData m;
+    char* strT;
+
+    ml = &menuList[menu];
+    switch (proccess) {
+    case 0:
+        cmndTargetFix = 1;
+        ccChangeCmndTarget(0);
+        exceptionDisp = 1;
+        bgStatus = 1;
+        ml->pageNum = 5;
+        if (ml->page >= ml->pageNum) {
+            ml->page = ml->pageNum - 1;
+        }
+        if (ml->page < 0) {
+            ml->page = 0;
+        }
+        SetItemList(0, ml->page, itlist, 1);
+        proccess++;
+        break;
+    case 1:
+        x = ml->page;
+        SelectScr(ml->pageNum, 0, 0);
+        if (x != ml->page) {
+            kanjiAlpha = -24;
+        }
+        SetItemList(0, ml->page, itlist, 1);
+        il = &itlist[ml->select];
+        if (ccSys->pad[0].push & 0x10) {
+            if (il->category >= 0 && il->category < 10) {
+                ccSeOn(18);
+                itemNum = (il->category << 16) | il->id;
+                ChangeMenu(64);
+                break;
+            }
+        }
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            BackMenu();
+            break;
+        }
+        if (i == saveData->assignPADok) {
+            useful = ccCheckItemUseful(il->category, il->id);
+            if (il->category >= 0) {
+                if (!useful) {
+                    menuStatus = 3;
+                    waitCount = 0;
+                    proccess++;
+                    break;
+                }
+                if (game->area == 0 && il->category != 12 && (il->category != 15 || !useful)) {
+                    menuStatus = 3;
+                    waitCount = 1;
+                    proccess++;
+                }
+                else if (useful == 2) {
+                    menuStatus = 3;
+                    if (il->category == 13 && il->id == 1) {
+                        if (game->area != 2) {
+                            waitCount = 3;
+                            proccess++;
+                            break;
+                        }
+                        if (worldman->GetDungeonType() == 8 || worldman->GetDungeonType() == 9) {
+                            waitCount = 3;
+                            proccess++;
+                            break;
+                        }
+                        if (game->inBattle) {
+                            waitCount = 5;
+                            proccess++;
+                            break;
+                        }
+                        if (!eventMng->CheckOperate(14, 1)) {
+                            waitCount = 4;
+                            proccess++;
+                            break;
+                        }
+                        menuWindow->InitCursol(1);
+                        menuWindowPr->InitCursol(1);
+                        proccess = 10;
+                        break;
+                    }
+                    if (il->category != 15) {
+                        saveData->DelItem(0, il->category, il->id, 1);
+                    }
+                    UseItemSelf((il->category << 16) | (il->id & 0xFFFF));
+                    if (il->category != 13 || il->id != 1) {
+                        CloseMenu();
+                    }
+                    break;
+                }
+                else if (useful == 1) {
+                    ChangeMenu(65);
+                    break;
+                }
+            }
+        }
+        m.emode = 0x100;
+        SetItemHelp(&m, il->category, il->id);
+        ccMsg->DispMsg(&m, 0);
+        break;
+    case 2:
+        if (!menuStatus) {
+            strT = ccKanjiStrSeparate(itemMenuHelp[waitCount], 1);
+            if (strT[0] == 0) {
+                OpenInfo1(ccKanjiStrSeparate(itemMenuHelp[waitCount], 0));
+            }
+            else {
+                OpenInfo2(ccKanjiStrSeparate(itemMenuHelp[waitCount], 0), strT);
+            }
+            proccess++;
+        }
+        break;
+    case 3:
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 4:
+        if (waitCount++ > 6) {
+            menuStatus = 1;
+            exceptionDisp = 1;
+            proccess = 1;
+        }
+        break;
+    case 10:
+        if (!menuStatus) {
+            OpenInfo1(ccKanjiStrSeparate(itemMenuHelp[9], 0));
+            exceptionDisp = 0;
+            reverseHead = 0;
+            menuStatus = 1;
+            ml->disp = 11;
+            ml->sx = ml->x;
+            ml->sy = ml->y;
+            ml->x = 6;
+            ml->y = 2;
+            ml->index = ml->select;
+            ml->select = 1;
+            SetKanji(menuKanji, dialogDefault);
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess++;
+        }
+        break;
+    case 11:
+        Select(0, 0, 0);
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            menuStatus = 3;
+            ccMsg->Close();
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess += 2;
+        }
+        else if (i == saveData->assignPADok) {
+            ccMsg->Close();
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            if (ml->select == 1) {
+                menuStatus = 3;
+                proccess += 2;
+            }
+            else {
+                menuStatus = 3;
+                proccess++;
+            }
+        }
+        break;
+    case 12:
+        if (!menuStatus) {
+            ml->select = ml->index;
+            ml->x = ml->sx;
+            ml->y = ml->sy;
+            saveData->DelItem(0, 13, 1, 1);
+            UseItemSelf(0xD0001);
+        }
+        break;
+    case 13:
+        if (!menuStatus) {
+            ml->select = ml->index;
+            ml->x = ml->sx;
+            ml->y = ml->sy;
+            ml->disp = 4;
+            exceptionDisp = 1;
+            menuStatus = 1;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess = 1;
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemMenuDisp__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ImportantItemMenu__10ccMenuCtrlFv);
 // Key item list with its four tabs. Items that cannot be used here are greyed out.
