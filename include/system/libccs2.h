@@ -90,10 +90,16 @@ public:
     void HitDisable();
     void ChangeClut(class ccClutChunk*, class ccClutChunk*);
     void SetUV(int, int, class ccMaterialChunk*, int);
-#elif defined(BOSSEFF_IMPL)
+#elif defined(BOSSEFF_IMPL) || defined(CCANM_CHANGE_CLUT)
     void ChangeClut(class ccClutChunk*, class ccClutChunk*);
 #elif defined(CCANM_HIT_DISABLE)
     void HitDisable();
+#endif
+#if defined(CCANM_HIT_ENABLE) && !defined(LIBCCS2_IMPL)
+    void HitEnable(int);
+#endif
+#if defined(CCANM_SET_UV) && !defined(LIBCCS2_IMPL)
+    void SetUV(int, int, class ccMaterialChunk*, int);
 #endif
     void SetLightEnv(ccAnmOption opt);
     void* GetSubstAdrsF(const char* name, bool f);

@@ -15,7 +15,11 @@ class FIREFLY;
 class GIMPOS;
 class LEAF;
 class ROOMLIGHT;
+class BLOCKOBJECT_INFO;
+class ccEff;
+class ccCoord;
 class ROOM_INFO;
+class FOOT;
 class SNOW;
 class ccClutChunk;
 class ccClutRoll;
@@ -211,6 +215,36 @@ public:
     {
         return DownRoom[level];
     }
+#ifdef DUNGEON_IMPL
+    void CloseDoor2(int, int);
+    void CloseDoor(int lvl, int idx);
+    void OpenDoor(int lvl, int idx);
+    void DeleteRoom(int lvl, int idx);
+    void GetBanRoom(BLOCKOBJECT_INFO* info);
+    void MakeRealMap();
+    void MakeFloor();
+    void MakeRoom(int idx, FOOT* foot, ROOM_INFO* info, int num);
+    void MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num);
+    void SetAllGim(int idx);
+    int CheckEntryCircle(int lvl, int idx);
+    void DrawWater();
+    void ChangeClut(ccEff* eff, char* add);
+    void EntryBreakObjectMain(char* name, int gimID);
+    int CheckEntryItemBox(int lvl, int idx);
+    void EntryObject(ccCoord* coord, int lvl, int idx, char* name, int num);
+    int GetNearDoorPosition(float* nxt, float* now, int floor, int block);
+    void DrawEff();
+    void SetClutList(char* add);
+    int MakeMiniMap(int idx);
+    void SetAnmObject(int lvl, int idx);
+    void MoveDoor(int here);
+    void SetDoor(int lvl, int idx);
+    void SetObject(int lvl, int idx);
+    void DrawBG(int here);
+    void DrawMap();
+    void SetWater(int lvl, int idx);
+    void SetLight(int lvl, int idx);
+#endif
     void Draw();
     void SetCenter(float x, float y);
     void AddCenter(float x, float y);

@@ -177,6 +177,11 @@ public:
     void ClearEventEntry(int num);
     int CheckFountain(int w);
 #endif
+#if defined(CCSAVEDATA_AREA_BAN) && !defined(SDMNG_IMPL)
+    int CheckAreaBan(int field, int dungeon, int floor, int block);
+    void SetAreaBan(int field, int dungeon, int floor, int block);
+    void ClearAreaBan(int field, int dungeon, int floor, int block);
+#endif
 #ifdef CCSAVEDATA_ITEM_NUM
     int GetItemNum(int pid, int ca, int iid);
 #endif

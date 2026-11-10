@@ -795,6 +795,24 @@ assigned each step to the destination. `CalcBattleDamage` matched only with
 `dmg = d0 * d0 / (d1 * 2); dmg *= hit; dmg /= 100;` and with its sums and rate
 scaling as separate assignments.
 
+The dungeon draft calls `ccModel::ChangeTex` through a typed declaration of
+its native entry point. Adding the class declaration to `libcc3d.h`, even behind
+a disabled macro, swaps two floating-point argument loads in matched
+`ccBoss08::OnThinkMagic`. An isolated compiler comparison restores the match when
+that declaration is kept local to the dungeon unit.
+
+The recovered default `ccDistantLight` constructor calls `ccLight(1, 0)` and
+`Init(0)`. Its inline body lives in `libcc3d_distant_ctor.h`, with the default
+constructor and `Init` declarations in the shared class API. Adding a separate
+conditional constructor block instead changed the same four bytes in
+`ccBoss08::OnThinkMagic`; the isolated compiler comparison passes with the
+separate inline header.
+
+`DUNGEON::CheckEntryItemBox` returns integer 0 and 1 through explicit `if`
+statements. Returning the comparison directly adds byte zero-extension after
+its random check; an integer ternary changes the branch layout. The explicit
+returns reproduce both retail random-check exits without those differences.
+
 Retail DWARF lists a block's locals in reverse declaration order. Drafts that copy
 the DWARF order get registers and stack slots in the opposite rotation; reversing the
 declarations fixed sndlib's `ccSeOn3D`, `calcVel` and `ccSqFade`, player's `P2WPos`
@@ -3036,3 +3054,22 @@ The four crush helpers keep their fragment count, radius and speed in saved regi
 across calls; an `opt_propagation off` region reproduces that, as in `ccThCamera`.
 Their direction clears with the codebase's `*(u_long128*)` quadword store. An
 aggregate initializer instead copies a zero pool from a compiler static.
+
+### Dungeon integration
+
+`source/dungeon.cpp` reconstructs all 54 native bodies. Its partial integration
+links 14 compiler-exact functions and retains 40 guarded drafts. Both the
+compiler-only object and the mwccgap placeholder compilation preserve those
+14 matches. The remaining room catalogs, fog tables, literals, and switch tables
+use assembly fallbacks, in retail section order. String pools have explicit byte
+types, and generated padding is supplied by symbol alignment.
+
+The 88-entry `EditDungeon` table uses its recovered record layout and relocatable
+pointers to the room and gimmick arrays. The catalogs share the compiled object's
+data ownership with their string fallbacks. Main still owns the unit's assembly
+small-data and small-BSS ranges; the guarded map and water statics have not been
+migrated. The constructor's zero-vector initializer remains assembly BSS in GCMN.
+
+The position, palette, matrix-angle, room-light setup, and gimmick registration
+helpers are inferred inline APIs; their names are ours. The default distant-light
+constructor's inline definition is kept separate from the shared class declaration.
