@@ -2,6 +2,7 @@
 
 #include "libvu0.h"
 #include "math.h"
+#include "string.h"
 #define MENU_IMPL
 #include "source/menu.h"
 #include "source/camera.h"
@@ -14,6 +15,7 @@
 #include "source/gamectrl.h"
 #include "source/mother.h"
 #include "source/party.h"
+#include "source/skillparam.h"
 #include "source/player.h"
 #include "source/sndlib.h"
 #include "source/spcchar.h"
@@ -39,6 +41,7 @@ extern ccMenuList menuList[89];
 extern ccFileList flGtHackMenu;
 extern int compulsionGameOver;
 extern char* dialogOnOff;
+extern char* getSkillMenuStr;
 extern char* dialogDefault;
 extern char* logoutMenuInfo;
 extern char* datadrainDemoMenuInfo[];
@@ -53,6 +56,7 @@ extern float breederCamView[][4];
 extern int cmndTargetFix;
 
 void fontOnFlip();
+ccSkillParam* ccGetSkillParam(int id);
 void fontOffFlip();
 char** ccCheckMenuFaceName(int n);
 static void ccThStrPartyDelete(void* t);
@@ -136,6 +140,15 @@ inline void ccMenuCtrl::BackMenu()
     waitCount = 0;
     menuWindow->InitCursol(1);
     menuWindowPr->InitCursol(1);
+}
+
+// Inferred inline API; the name is ours.
+static inline void AddSymbolCount(ccSaveData* s)
+{
+    s->symbolCount++;
+    if (s->symbolCount > 10000) {
+        s->symbolCount = 10000;
+    }
 }
 
 // Inferred inline API; the name is ours. Releases one flip hold on a layer.
@@ -1138,7 +1151,58 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemStatusMenuDisp__10ccMenuCtr
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemBoxMenu__10ccMenuCtrlFv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit13904);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TrapBoxMenu__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SymbolMenu__10ccMenuCtrlFv);
+// Touches the targeted symbol and reports the skill effect it grants.
+void ccMenuCtrl::SymbolMenu()
+{
+    char str[39];
+    ccSkillParam* sk;
+
+    switch (proccess) {
+    case 0:
+        cmndTargetFix = 1;
+        trapNum = -1;
+        if (cmndTarget) {
+            cmndTarget->EntryAffect(plw.pw, 11, 0, 0, 0);
+            trapNum = cmndTarget->skillID;
+        }
+        ccChangeCmndTarget(0);
+        waitCount = 0;
+        proccess++;
+        break;
+    case 1:
+        if (waitCount++ > 20) {
+            if (!still) {
+                mode = 0;
+                bgStatus = 1;
+                ccSleepAllThread();
+                StillOn();
+            }
+            proccess++;
+        }
+        break;
+    case 2:
+        sk = ccGetSkillParam(trapNum);
+        strcpy(str, getSkillMenuStr);
+        strcat(str, sk->name);
+        strcat(str, "#W!");
+        ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
+        waitCount = 0;
+        proccess++;
+        break;
+    case 3:
+        if (waitCount++ > 10) {
+            proccess++;
+        }
+        break;
+    case 4:
+        if (ccMsg->Check(0)) {
+            AddSymbolCount(saveData);
+            ccMsg->Close();
+            CloseMenu();
+        }
+        break;
+    }
+}
 // Collects the virus core from the targeted object, then shows it as an obtained item.
 void ccMenuCtrl::VirusMenu()
 {
