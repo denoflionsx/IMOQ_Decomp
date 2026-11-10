@@ -3249,9 +3249,9 @@ an unsigned-short bitfield view narrows the update to a byte access.
 ### Dungeon integration
 
 `source/dungeon.cpp` reconstructs all 54 native bodies. Its partial integration
-links 48 compiler-exact functions and retains 6 guarded drafts. Both the
+links 47 compiler-exact functions and retains 7 guarded drafts. Both the
 compiler-only object and the mwccgap placeholder compilation preserve those
-48 matches. Menu's `panelFlashTbl` color words are marked non-referencing; one
+47 matches. Menu's `panelFlashTbl` color words are marked non-referencing; one
 aliased the address of a palette-list initializer the compiler now emits. The 31
 room catalogs (`ROOM_INFO x[23]`) and the 13 fog tables (`float x[36]`) are C
 definitions generated from the retail words; linked code needs their type, and a
@@ -3309,11 +3309,12 @@ of retail's compare order, since the compare chain is emitted back to front.
 spill cost above the inlined palette helper's animation temporary; retail keeps
 `coord` in `s6` and that temporary on the stack. The door matrix is written with
 two statements that each reload `door[i]`, the active-object result passes
-through the `flag` byte, and the count tests are `>= N`. Its nearest-door
-selection stores in both arms: `minA = 0` again under the first test and
-`minB = minA` under the last. Each redundant store is removed after the branch
-shape is fixed, leaving retail's `bc1f` over an unconditional `b`; a ternary
-gives the same branches but moves `minA` into a temporary and swaps `v1`/`a0`.
+through the `flag` byte, and the count tests are `>= N`. The draft stays guarded
+for its nearest-door selection: retail keeps `bc1f` over an unconditional `b` at
+the first and last tests, the shape left when a then-arm store is removed after
+branch layout. A repeated `minA = 0` and a dead `minB = minA` reproduce it but
+are redundant stores; a ternary gives the branches while moving `minA` into a
+temporary, which swaps `v1` and `a0`. Everything else in the function is exact.
 
 `DrawMap` builds its marker coordinates stepwise: `x = tx / 300; x = 200 - x;
 y = ty / 300; x *= 2; y *= 2; x -= 1;`, and every `200 - (int)(...)` is a
