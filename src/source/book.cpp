@@ -1057,7 +1057,6 @@ void BOOK::PadControl()
         exit = 1;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", BookAddItem__4BOOKFP8BOOKITEM);
 // Inferred inline APIs; the names are ours.
 // Plays the reward flash twice while the book keeps drawing.
 static inline void RewardFlash(BOOK* b)
@@ -1101,6 +1100,49 @@ static inline void WaitMsg(BOOK* b)
     b->msgDispFlag = 0;
 }
 
+// Unlocks the next desktop reward in bookItemList and announces it.
+int BOOK::BookAddItem(BOOKITEM* item)
+{
+    int flag;
+    int num;
+    char tmp[128];
+    char str[128];
+
+    ccSeOn(0x4A);
+    memset(str, 0, 128);
+    memset(tmp, 0, 128);
+    switch (bookItemList[saveData->hyItem].category) {
+    case 2:
+        sprintf(tmp, "%s%.2d", bookWallPaperAdd, bookItemList[saveData->hyItem].item);
+        strcpy(str, (char*)tmp);
+        OpenMsg(str, bookItemAddMsg, 0);
+        WaitMsg(this);
+        num = bookItemList[saveData->hyItem].item - 1;
+        flag = 1 << (num % 32);
+        saveData->dtWallpaperList[num / 32] |= flag;
+        break;
+    case 1:
+        sprintf(tmp, "%s%.2d", bookBgmAdd, bookItemList[saveData->hyItem].item);
+        strcpy(str, (char*)tmp);
+        OpenMsg(str, bookItemAddMsg, 0);
+        WaitMsg(this);
+        num = bookItemList[saveData->hyItem].item - 1;
+        flag = 1 << (num % 32);
+        saveData->dtBgmList[num / 32] |= flag;
+        break;
+    case 4:
+        sprintf(tmp, "%s%.2d", bookMovieAdd, bookItemList[saveData->hyItem].item);
+        strcpy(str, (char*)tmp);
+        OpenMsg(str, bookItemAddMsg, bookMovieNotice);
+        WaitMsg(this);
+        num = bookItemList[saveData->hyItem].item - 1;
+        flag = 1 << (num % 32);
+        saveData->dtStrList[num / 32] |= flag;
+        break;
+    }
+    saveData->hyItem++;
+    return 1;
+}
 void BOOK::GetBook01Item(BOOKITEM* itemtbl, int value, int type, int sel, int num)
 {
     char s0[128];
@@ -1265,6 +1307,26 @@ void BOOK::GetBook04Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         }
     }
 }
+// Only GetBookItem uses this; retail has no out-of-line copy.
+inline void BOOK::GetBook05Item(BOOKITEM* itemtbl, int value, int type, int sel, int num)
+{
+    char str[128];
+    char tmp[128];
+
+    memset(str, 0, 128);
+    memset(tmp, 0, 128);
+    if (saveData->hyProccess[type][sel] < num) {
+        RewardFlash(this);
+        sprintf(str, "%s%d%s", BookItemMsg50.str[1], itemtbl->cnt, BookItemMsg50.str[2]);
+        OpenMsg(str, "", 0);
+        WaitMsg(this);
+        OpenMsg(BookItemMsg5.str[1], BookItemMsg5.str[2], 0);
+        WaitMsg(this);
+        if (BookAddItem(itemtbl) == 1) {
+            saveData->hyProccess[type][sel] = num;
+        }
+    }
+}
 void BOOK::GetBook06Item(BOOKITEM* itemtbl, int value, int type, int sel, int num)
 {
     char s0[128];
@@ -1399,8 +1461,50 @@ void BOOK::GetBook08Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         }
     }
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit2514);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", GetBookItem__4BOOKFP8BOOKITEMiii);
+// GetBook05Item and its helpers expand three levels deep here.
+#pragma inline_depth(4)
+// Awards every reward step in itemtbl that value has reached.
+void BOOK::GetBookItem(BOOKITEM* itemtbl, int value, int type, int sel)
+{
+    int n;
+
+    n = 1;
+    while (itemtbl->cnt != -1) {
+        if (value >= itemtbl->cnt) {
+            helpDisp = 0;
+            switch (type) {
+            case 0:
+                GetBook01Item(itemtbl, value, type, sel, n);
+                break;
+            case 1:
+                GetBook02Item(itemtbl, value, type, sel, n);
+                break;
+            case 2:
+                GetBook03Item(itemtbl, value, type, sel, n);
+                break;
+            case 3:
+                GetBook04Item(itemtbl, value, type, sel, n);
+                break;
+            case 4:
+                GetBook05Item(itemtbl, value, type, sel, n);
+                break;
+            case 5:
+                GetBook06Item(itemtbl, value, type, sel, n);
+                break;
+            case 6:
+                GetBook07Item(itemtbl, value, type, sel, n);
+                break;
+            case 7:
+                GetBook08Item(itemtbl, value, type, sel, n);
+                break;
+            }
+        }
+        helpDisp = 1;
+        n++;
+        itemtbl++;
+    }
+}
+#pragma inline_depth(smart)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Disp01__4BOOKFv);
 void BOOK::CheckItemGet01()
 {
