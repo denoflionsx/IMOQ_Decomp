@@ -29,6 +29,7 @@
 extern ccChar* cmndEneRoot;
 extern ccChar* cmndPcRoot;
 extern int ocarinaUseFlag;
+extern int partyStrategy;
 extern int checkSkillOtherSPCFlag;
 extern int checkHealSkillOtherSPCFlag;
 
@@ -271,7 +272,80 @@ static inline int SysMsgSend(int name, int p, int sender, int receiver, int prio
     return ccAISysMsgSend(name, p, sender, receiver, priority, delayTime);
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", __ct__4ccAIFi);
+ccAI::ccAI(int spcID)
+{
+    manualSW = 0;
+    followSW = 0;
+    targetFlag = 0;
+    talkFlag = 0;
+    runFlag = 0;
+    battleFlag = 0;
+    remoteFlag = 0;
+    goBackFlag = 0;
+    inviteFlag = 0;
+    firstTime = 0;
+    selfFlag = 0;
+    chatCmdFlag = 0;
+    strategy = strategyCMD = partyStrategy;
+    skillMask = 0;
+    chatRequest = 0;
+    mode = 0;
+    modeOld = 0;
+    count = rand() >> 3;
+    bodyPtr = 0;
+    targetPtr = 0;
+    targetPtrCCmd = 0;
+    chatText[0] = 0;
+    remoteCmd = 0;
+    chatCmd = -1;
+    chatCmdNew = -1;
+    chatCmdSkill = 0;
+    arrivalChatCnt = -1;
+    chatRequest = 0;
+    chatCmdTime = 0;
+    atkDellay = 0;
+    actType = 95;
+    actTime = 0;
+    actStep = 0;
+    actCnt = 0;
+    atkMsgCnt = (rand() >> 3) & 7;
+    dmgMsgCnt = ~atkMsgCnt & 7;
+    actDummy = 0;
+    actSkill = 1;
+    lastMarker = 0;
+    noMoveCnt = 0;
+    gDeg = 0;
+    gRotSp = 0x40;
+    attackCycle = 0;
+    atkTargetCnt = 0;
+    detourCnt = 0;
+    Imprint(spcID);
+    navi.finishFlag = 1;
+    sysMsg.id = -1;
+    // Greet on arrival, except when re-entering a field or during a gate hack.
+    switch (game->area) {
+    case 2:
+        if (worldman->GetFieldType() != 4 || game->dungeon) {
+            break;
+        }
+    case 1:
+        if (!game->areaPrev) {
+            if (ccCheckGtHack()) {
+                arrivalChatCnt = -1;
+            }
+            else {
+                arrivalChatCnt = 150;
+            }
+        }
+        break;
+    case 0:
+        arrivalChatCnt = 150;
+        break;
+    default:
+        arrivalChatCnt = -1;
+        break;
+    }
+}
 void ccAI::Imprint(int spcID)
 {
     param = &spcAIParam[spcID];
