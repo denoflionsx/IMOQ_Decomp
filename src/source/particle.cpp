@@ -1,4 +1,5 @@
 #define PARTICLE_IMPL
+#define CCCHAR_CHECK_ATTRIBUTE
 
 #include "include_asm.h"
 #include "math.h"
@@ -608,8 +609,69 @@ void ccParticleNoDamage(ccChar* target)
     }
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleAttributeCritical__FP6ccChar);
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleAttributeGuard__FP6ccCharP6ccChar);
+ccEffect* effAttributeGuard(ccChar* target, ccChar* attacker);
+ccEffect* effAttributeCritical(ccChar* target);
+int effCheckAttributeGuardEntry(ccChar* tp);
+int effAddAttributeGuardEntry(ccChar* tp);
+unsigned char ccCheckTarget(ccChar* cmnd);
+
+// Tints the critical-hit sparks by the target's attribute.
+void ccParticleAttributeCritical(ccChar* target)
+{
+    ccParticleGenerator* gp;
+    ccEffect* eff;
+    sceVu0FVECTOR pos;
+    int col1;
+    int col2;
+
+    col1 = target->CheckCharAttribute(1);
+    switch (col1) {
+    case 2:
+        col2 = 0xD1;
+        break;
+    case 3:
+        col2 = 0xCD;
+        break;
+    case 4:
+        col2 = 0x2C;
+        break;
+    case 5:
+        col2 = 0xCF;
+        break;
+    case 6:
+        col2 = 0xCE;
+        break;
+    case 7:
+        col2 = 0xD0;
+        break;
+    default:
+        col2 = 0xD1;
+        break;
+    }
+    __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+    eff = effAttributeCritical(target);
+    if (eff) {
+        pos[2] = 0.5f * target->base->height;
+        gp = new ccParticleGenerator(&particleGeneratorTbl[59], 0, 0, 0, 0);
+        SetSyncPos(gp, eff->posT);
+        sceVu0CopyVector(gp->offset, pos);
+        gp->pTexMod = col2;
+        ccParticleCtrlAddGenerator(gp);
+        sceVu0CopyVector(pos, target->pos);
+        if (checkCameraShakeRange(pos)) {
+            cameraShake(0, 2, 2, 0);
+        }
+    }
+}
+
+void ccParticleAttributeGuard(ccChar* target, ccChar* attacker)
+{
+    if (ccCheckTarget(target) && ccCheckTarget(attacker) && effCheckAttributeGuardEntry(target) == -1) {
+        if (effAttributeGuard(target, attacker)) {
+            effAddAttributeGuardEntry(target);
+        }
+    }
+}
 void ccParticleExplode(float* pos, float* speed, float scale, int type)
 {
     int pt;
