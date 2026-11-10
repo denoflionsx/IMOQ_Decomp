@@ -23,6 +23,18 @@
 #include "stdlib.h"
 #include "string.h"
 
+// Inferred thread-parameter inline API, as in audio.cpp.
+static inline int GetParam(ccTscb* t, int i)
+{
+    return t->param[i];
+}
+
+// Inferred inline API; the name is ours.
+static inline unsigned int FrameRest(unsigned int end, unsigned int now)
+{
+    return end - now;
+}
+
 // Inferred random-range inline APIs. Names are ours.
 static inline int StrRand(int num)
 {
@@ -79,7 +91,10 @@ public:
         SetNoize(20);
         offsY += moveY;
         SetY(posY + (offsY >> 4));
-        return --time <= 0;
+        if (--time <= 0) {
+            return 1;
+        }
+        return 0;
     }
     void Setup(int py, int ph)
     {
@@ -94,6 +109,31 @@ public:
 class ccRasterNoizeSDM {
 public:
     /* 0x00 */ ccRasterNoizeSD noize[8];
+
+    void Init(ccLayer* layer)
+    {
+        int i;
+
+        for (i = 0; i < 8; i++) {
+            noize[i].Init(layer);
+        }
+    }
+    void SetTex(unsigned int fx, unsigned int fy)
+    {
+        int i;
+
+        for (i = 0; i < 8; i++) {
+            noize[i].SetTex(fx, fy);
+        }
+    }
+    void MakePacket()
+    {
+        int i;
+
+        for (i = 0; i < 8; i++) {
+            noize[i].MakePacket();
+        }
+    }
 }; /* size 0x320 */
 
 class ccRasterNoizeSDM_sc : public ccRasterNoizeSDM {
@@ -103,16 +143,10 @@ public:
 
     ccRasterNoizeSDM_sc(ccStream* stream, ccLayer* layer)
     {
-        int i;
-
-        for (i = 0; i < 8; i++) {
-            noize[i].Init(layer);
-        }
+        Init(layer);
         ccs = stream;
         flag = 0;
-        for (i = 0; i < 8; i++) {
-            noize[i].SetTex(896, 0);
-        }
+        SetTex(896, 0);
     }
     void Ctrl()
     {
@@ -124,15 +158,14 @@ public:
             if (!(ccs->ctrl & 1)) {
                 for (i = 0; i < 8; i++) {
                     if (noize[i].Ctrl()) {
-                        py = StrRand(50) + i * 48;
+                        py = StrRand(50);
+                        py += i * 48;
                         ph = StrRand(11) + 2;
                         noize[i].Setup(py, ph);
                     }
                 }
             }
-            for (i = 0; i < 8; i++) {
-                noize[i].MakePacket();
-            }
+            MakePacket();
         }
     }
     void Enable()
@@ -142,7 +175,8 @@ public:
         int ph;
 
         for (i = 0; i < 8; i++) {
-            py = StrRand(50) + i * 48;
+            py = StrRand(50);
+            py += i * 48;
             ph = StrRand(11) + 2;
             noize[i].Setup(py, ph);
         }
@@ -190,6 +224,10 @@ public:
     /* 0x4C */ signed short fadeAlpha0;
     /* 0x4E */ unsigned char flag;
 
+    ccLayer* GetLayer()
+    {
+        return layer;
+    }
     ccBufferSampling_sc(ccStream* stream, ccLayer* l_layer)
     {
         ccs = stream;
@@ -206,7 +244,7 @@ public:
 
         switch (flag) {
         case 1:
-            MakePacket(layer);
+            MakePacket(GetLayer());
             if (!(ccs->ctrl & 1)) {
                 if (execTime) {
                     execTime--;
@@ -236,7 +274,7 @@ public:
                 a = 0;
             }
             color = (color & 0xFFFFFF) + (a << 24);
-            MakePacket(layer);
+            MakePacket(GetLayer());
             break;
         }
     }
@@ -251,8 +289,10 @@ public:
     }
     void FadeIn(int t)
     {
+        int a = (signed char)(color >> 24);
+
         fadeAlpha0 = 0;
-        fadeAlpha1 = ((signed char)(color >> 24) << 12) / t;
+        fadeAlpha1 = (a << 12) / t;
         fadeTime = t;
     }
 }; /* size 0x50 */
@@ -289,9 +329,18 @@ public:
     }
     void Entry(int t, int c0, int c1)
     {
+        float x;
+        float y;
+        float w;
+        float h;
+
         Clear();
         flag = 1;
-        fdpn = EntryFade(t ? t : 1, c0, c1, layer->view->x, layer->view->y, layer->view->w, layer->view->h);
+        x = layer->view->x;
+        y = layer->view->y;
+        w = layer->view->w;
+        h = layer->view->h;
+        fdpn = EntryFade(t ? t : 1, c0, c1, x, y, w, h);
     }
 }; /* size 0xA8 */
 typedef char check_size_ccScFade_sc[sizeof(ccScFade_sc) == 0xA8 ? 1 : -1];
@@ -349,6 +398,12 @@ public:
 }; /* size 0xF8 */
 typedef char check_size_ccBufferShade_sc[sizeof(ccBufferShade_sc) == 0xF8 ? 1 : -1];
 
+// Inferred inline API; the name is ours.
+static inline void SetSpriteTransp(ccSprite* s, float t)
+{
+    s->transp = t;
+}
+
 class BossSkillNameTbl {
 public:
     /* 0x00 */ char* ccsName;
@@ -385,7 +440,7 @@ public:
     {
         if (mask) {
             mask->SendPacket();
-            mask->transp = 1.0f;
+            SetSpriteTransp(mask, 1.0f);
             mask->SetTexPos(0, index * 20, 1);
             mask->SetDrawSize(256.0f, 20.0f);
             mask->SetTexelSize(256, 20);
@@ -410,7 +465,7 @@ public:
     ccStrEffectCtrl(ccStream* stream)
     {
         ccs = stream;
-        layer = new ccLayer(100, ccs->defaultLayer->view);
+        layer = new ccLayer(100, stream->defaultLayer->view);
         rn = new ccRasterNoizeSDM_sc(ccs, layer);
         fd = new ccScFade_sc(ccs, layer);
         bs = new ccBufferSampling_sc(ccs, layer);
@@ -739,10 +794,6 @@ static const BossSkillNameTbl bossSkillNameTbl[6] = {
     { "xeffect", "TEX_detadrain", 0 }, { "x01", "TEX_kbi_skl", 2 }, { "x02", "TEX_kbi_skl", 2 },
     { "x03", "TEX_kbi_skl", 2 },       { "x04", "TEX_kbi_skl", 2 }, { "x51", "TEX_gol_skl", 1 },
 };
-static const sceVu0FVECTOR hitRot0240[7] = {
-    { 0.0f, 30.0f, 180.0f, 0.0f }, { 0.0f, 30.0f, 0.0f, 0.0f }, { 0.0f, 30.0f, 180.0f, 0.0f }, { 0.0f, 30.0f, 0.0f, 0.0f },
-    { 0.0f, 30.0f, 180.0f, 0.0f }, { 0.0f, 30.0f, 0.0f, 0.0f }, { 0.0f, 30.0f, 180.0f, 0.0f },
-};
 static const sceVu0FVECTOR hitRot0250[1] = { { 0.0f, 0.0f, 0.0f, 0.0f } };
 static const float rockScaleTbl[4] = { 0.2f, 0.4f, 1.0f, 1.0f };
 
@@ -853,7 +904,6 @@ static const ccEventObjTbl eventObjTbl_0580[104] = {
     { 100000, 0, 0, 0 },
 };
 
-static const sceVu0FVECTOR hitRot0301[1] = { { 0.0f, 30.0f, 180.0f, 0.0f } };
 
 static const sceVu0FVECTOR hitRot0120a[3] = {
     { 0.0f, 30.0f, 180.0f, 0.0f },
@@ -908,133 +958,17 @@ static ccAnmNote eventExNoteTbl[8];
 static unsigned int eventExNoteParamTbl[8];
 static unsigned int eventExNum;
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", charHeightTbl);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1876);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1877);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1878);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1879);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1880);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1881_34E1D0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1882_34E1D8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1883_34E1E0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1884_34E1E8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", bossSkillNameTbl);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit2153);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit2448_34E250);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit2730);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit2832_34E2B0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit3383);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit3874);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit3885);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit3886);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit3887);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit3888);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", fogt$3889);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit4159);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit4160);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit4177);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit4704);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", hitRot0240);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit4953);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", hitRot0250);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5614);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", rockScaleTbl);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5820);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5821);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5822);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5823);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5824);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5825);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5826);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5827);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5828);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5829);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5830);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5831);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5832);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5833);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5834);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5835);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5836);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5837);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5838);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5839);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5840);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5841);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5842);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5843);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5844);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5845);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5846);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5847);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5848);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5849);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5850);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5851);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5852);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5853);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5854);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5855);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5856);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5857);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5858);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5859);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5860);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5861);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5862);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5863);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5864);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5865);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5866);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5867);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5868);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5869);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5870);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5871);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5872);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5873);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5874);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5875);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5876);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", eventObjTbl_0580);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5877);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", eventObjTbl_0581);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit6704);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit6705);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit6706);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit6707);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit6739);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit6740);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit6741);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit7164);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", hitRot0301);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", hitRot0120a);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit8680);
-static const demoFuncTbl StreamDemoFuncTbl[23] = {
-    { "str7100", Func_str7100 },
-    { "str8000", Func_str8000 },
-    { "str8800", Func_str8800 },
-    { "str0001", Func_str0001 },
-    { "str0090", Func_str0090 },
-    { "str0110", Func_str0110 },
-    { "str0120", Func_str0120 },
-    { "str0130", Func_str0130 },
-    { "str0150", Func_str0150 },
-    { "str0240", Func_str0240 },
-    { "str0250", Func_str0250 },
-    { "str0300", Func_str0300 },
-    { "str0301", Func_str0301 },
-    { "str0305", Func_str0305 },
-    { "str0350", Func_str0350 },
-    { "str0570", Func_str0570 },
-    { "str0580", Func_str0580 },
-    { "str0581", Func_str0581 },
-    { "str0610", Func_str0610 },
-    { "str9101", Func_str9001 },
-    { "str9104", Func_str9000 },
-    { "str9102", Func_str8000 },
-    { "", 0 },
-};
+// Pops the newest queued stream note and its parameter. Inferred inline API; the name is ours.
+static inline ccAnmNote* GetEventExNote(unsigned int& param)
+{
+    if (eventExNum) {
+        eventExNum--;
+        param = eventExNoteParamTbl[eventExNum];
+        return &eventExNoteTbl[eventExNum];
+    }
+    param = 0;
+    return 0;
+}
 
 void ccSndStreamSE(ccAnmNote* anmNote);
 
@@ -1061,12 +995,10 @@ static inline ccStream* GetSceneStream(const char* name)
 }
 
 // Inferred inline API for stream-note hit effects. The name is ours.
-static inline void EmitSceneHit(ccAnmNote* note, const float* angles)
+static inline void EmitSceneHit(ccAnmNote* note, const float* angles, ccLayer* layer)
 {
     sceVu0FVECTOR rot;
-    ccLayer* layer;
 
-    layer = strEffLayer;
     if (layer) {
         rot[0] = (3.1415927f * angles[0]) / 180.0f;
         rot[1] = (3.1415927f * angles[1]) / 180.0f;
@@ -1082,11 +1014,8 @@ static inline void EmitSceneHit(ccAnmNote* note, const float* angles)
 }
 
 // Inferred inline API for transfer notes. The name is ours.
-static inline void EmitSceneTransfer(ccAnmNote* note, float offZ)
+static inline void EmitSceneTransfer(ccAnmNote* note, float offZ, ccLayer* layer)
 {
-    ccLayer* layer;
-
-    layer = strEffLayer;
     if (layer) {
         note->coord->UpdateLWMatrix();
         sceVu0CopyVector(vecWork[vecWorkCnt], note->coord->lwMatrix[3]);
@@ -1179,6 +1108,19 @@ int ccGetStreamDemoMsg()
     return value;
 }
 
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", charHeightTbl);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1876);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1877);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1878);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1879);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1880);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1881_34E1D0);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1882_34E1D8);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1883_34E1E0);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1884_34E1E8);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", bossSkillNameTbl);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit2153);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit2448_34E250);
 #ifdef NON_MATCHING
 static void Func_str8000(ccTscb* tscb)
 {
@@ -1192,26 +1134,14 @@ static void Func_str8000(ccTscb* tscb)
     unsigned int eventExNoteParam;
     unsigned int tim;
 
-    ccs = (ccStream*)tscb->param[0];
+    ccs = (ccStream*)GetParam(tscb, 0);
     ectrl = new ccStrEffectCtrl(ccs);
     rn = ectrl->rn;
     fd = ectrl->fd;
     bs = ectrl->bs;
     br = ectrl->br;
     while (!tscb->param[1]) {
-        for (;;) {
-            if (eventExNum) {
-                eventExNum--;
-                eventExNoteParam = eventExNoteParamTbl[eventExNum];
-                eventExNote = &eventExNoteTbl[eventExNum];
-            }
-            else {
-                eventExNoteParam = 0;
-                eventExNote = 0;
-            }
-            if (!eventExNote) {
-                break;
-            }
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             if (eventExNoteParam != 999) {
                 if (eventExNoteParam != 55) {
                     switch (eventExNoteParam % 10) {
@@ -1248,7 +1178,7 @@ static void Func_str8000(ccTscb* tscb)
                 }
             }
             else {
-                tim = ccs->frameEnd - ccs->frameNow;
+                tim = FrameRest(ccs->frameEnd, ccs->frameNow);
                 fd->Entry(tim, 0xFFFFFF, 0x80FFFFFF);
             }
         }
@@ -1266,6 +1196,7 @@ static void Func_str8000(ccTscb* tscb)
 INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str8000__FP6ccTscb);
 #endif
 
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit2730);
 #ifdef NON_MATCHING
 static void Func_str8800(ccTscb* tscb)
 {
@@ -1279,26 +1210,14 @@ static void Func_str8800(ccTscb* tscb)
     unsigned int eventExNoteParam;
     unsigned int tim;
 
-    ccs = (ccStream*)tscb->param[0];
+    ccs = (ccStream*)GetParam(tscb, 0);
     ectrl = new ccStrEffectCtrl(ccs);
     rn = ectrl->rn;
     fd = ectrl->fd;
     bs = ectrl->bs;
     br = ectrl->br;
     while (!tscb->param[1]) {
-        for (;;) {
-            if (eventExNum) {
-                eventExNum--;
-                eventExNoteParam = eventExNoteParamTbl[eventExNum];
-                eventExNote = &eventExNoteTbl[eventExNum];
-            }
-            else {
-                eventExNoteParam = 0;
-                eventExNote = 0;
-            }
-            if (!eventExNote) {
-                break;
-            }
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             if (eventExNoteParam != 999) {
                 switch (eventExNoteParam % 10) {
                 case 1:
@@ -1330,7 +1249,7 @@ static void Func_str8800(ccTscb* tscb)
                 }
             }
             else {
-                tim = ccs->frameEnd - ccs->frameNow;
+                tim = FrameRest(ccs->frameEnd, ccs->frameNow);
                 fd->Entry(tim, 0xFFFFFF, 0x80FFFFFF);
             }
         }
@@ -1348,6 +1267,7 @@ static void Func_str8800(ccTscb* tscb)
 INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str8800__FP6ccTscb);
 #endif
 
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit2832_34E2B0);
 #ifdef NON_MATCHING
 static void Func_str9001sub(unsigned int eventExNoteParam, ccStrEffectCtrl* ectrl, ccStream* ccs)
 {
@@ -1385,7 +1305,7 @@ static void Func_str9001sub(unsigned int eventExNoteParam, ccStrEffectCtrl* ectr
         }
     }
     else {
-        tim = ccs->frameEnd - ccs->frameNow;
+        tim = FrameRest(ccs->frameEnd, ccs->frameNow);
         ectrl->fd->Entry(tim, 0xFFFFFF, 0x80FFFFFF);
     }
 }
@@ -1405,22 +1325,10 @@ static void Func_str9001(ccTscb* tscb)
     ccAnmNote* eventExNote;
     unsigned int eventExNoteParam;
 
-    ccs = (ccStream*)tscb->param[0];
+    ccs = (ccStream*)GetParam(tscb, 0);
     ectrl = new ccStrEffectCtrl(ccs);
     while (!tscb->param[1]) {
-        for (;;) {
-            if (eventExNum) {
-                eventExNum--;
-                eventExNoteParam = eventExNoteParamTbl[eventExNum];
-                eventExNote = &eventExNoteTbl[eventExNum];
-            }
-            else {
-                eventExNoteParam = 0;
-                eventExNote = 0;
-            }
-            if (!eventExNote) {
-                break;
-            }
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             Func_str9001sub(eventExNoteParam, ectrl, ccs);
         }
         ectrl->Ctrl();
@@ -1437,6 +1345,7 @@ static void Func_str9001(ccTscb* tscb)
 INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str9001__FP6ccTscb);
 #endif
 
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit3383);
 #ifdef NON_MATCHING
 static void Func_str9000(ccTscb* tscb)
 {
@@ -1451,7 +1360,7 @@ static void Func_str9000(ccTscb* tscb)
     unsigned int eventExNoteParam;
     unsigned int tim;
 
-    ccs = (ccStream*)tscb->param[0];
+    ccs = (ccStream*)GetParam(tscb, 0);
     view = ccs->defaultLayer->view;
     view->SetFrame(0.0f, 30.0f, 512.0f, 324.0f, 256.0f, 162.0f, 1.0f, 0.84375f);
     ccs->drawEnv->SetFog(1500.0f, 12000.0f, 0.0f, 70.0f, 0x1E1E1E);
@@ -1462,19 +1371,7 @@ static void Func_str9000(ccTscb* tscb)
     br = ectrl->br;
     ectrl->bsn = new BossSkillName(&bossSkillNameTbl[0]);
     while (!tscb->param[1]) {
-        for (;;) {
-            if (eventExNum) {
-                eventExNum--;
-                eventExNoteParam = eventExNoteParamTbl[eventExNum];
-                eventExNote = &eventExNoteTbl[eventExNum];
-            }
-            else {
-                eventExNoteParam = 0;
-                eventExNote = 0;
-            }
-            if (!eventExNote) {
-                break;
-            }
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
             default:
                 switch (eventExNoteParam % 10) {
@@ -1512,7 +1409,7 @@ static void Func_str9000(ccTscb* tscb)
                 fd->Entry(12, 0x80FFFFFF, 0xFFFFFF);
                 break;
             case 999:
-                tim = ccs->frameEnd - ccs->frameNow;
+                tim = FrameRest(ccs->frameEnd, ccs->frameNow);
                 fd->Entry(tim, 0xFFFFFF, 0x80FFFFFF);
                 break;
             }
@@ -1532,6 +1429,7 @@ static void Func_str9000(ccTscb* tscb)
 INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str9000__FP6ccTscb);
 #endif
 
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit3874);
 #ifdef NON_MATCHING
 static void Func_str7100(ccTscb* tscb)
 {
@@ -1545,26 +1443,14 @@ static void Func_str7100(ccTscb* tscb)
     ccAnmNote* eventExNote;
     unsigned int eventExNoteParam;
 
-    ccs = (ccStream*)tscb->param[0];
+    ccs = (ccStream*)GetParam(tscb, 0);
     ccsnum = ccs->ccsName[4] - '0';
     ectrl = new ccStrEffectCtrl(ccs);
     rn = ectrl->rn;
     bs = ectrl->bs;
     br = ectrl->br;
     while (!tscb->param[1]) {
-        for (;;) {
-            if (eventExNum) {
-                eventExNum--;
-                eventExNoteParam = eventExNoteParamTbl[eventExNum];
-                eventExNote = &eventExNoteTbl[eventExNum];
-            }
-            else {
-                eventExNoteParam = 0;
-                eventExNote = 0;
-            }
-            if (!eventExNote) {
-                break;
-            }
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam % 10) {
             case 5:
                 // Retail uses the same blur parameters in both branches.
@@ -1608,6 +1494,13 @@ static void Func_str7100(ccTscb* tscb)
 INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str7100__FP6ccTscb);
 #endif
 
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit3885);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit3886);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit3887);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit3888);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", fogt$3889);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit4159);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit4160);
 #ifdef NON_MATCHING
 static void Func_str0001(ccTscb* tscb)
 {
@@ -1624,7 +1517,7 @@ static void Func_str0001(ccTscb* tscb)
     unsigned int eventExNoteParam;
     unsigned int tim;
 
-    ccs = (ccStream*)tscb->param[0];
+    ccs = (ccStream*)GetParam(tscb, 0);
     obj = (ccObj*)ccs->GetSubstAdrsF("OBJ_se1_6flo1", 0);
     obj->SetRenderState(S_ZWRITEENABLE, 0);
     DisableSceneFog(ccs, fogOffObj);
@@ -1637,19 +1530,7 @@ static void Func_str0001(ccTscb* tscb)
     bs->Enable(1.015f, 0.0f, 0x58808080);
     fd->Entry(30, 0x80000000, 0);
     while (!tscb->param[1] && (ccs->state & 0x40)) {
-        for (;;) {
-            if (eventExNum) {
-                eventExNum--;
-                eventExNoteParam = eventExNoteParamTbl[eventExNum];
-                eventExNote = &eventExNoteTbl[eventExNum];
-            }
-            else {
-                eventExNoteParam = 0;
-                eventExNote = 0;
-            }
-            if (!eventExNote) {
-                break;
-            }
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
             case 5:
                 bs->Enable(1.015f, 0.0f, 0x58808080);
@@ -1667,7 +1548,7 @@ static void Func_str0001(ccTscb* tscb)
                 rn->flag = 0;
                 break;
             case 999:
-                tim = ccs->frameEnd - ccs->frameNow;
+                tim = FrameRest(ccs->frameEnd, ccs->frameNow);
                 fd->Entry(tim, 0xFFFFFF, 0x80FFFFFF);
                 break;
             }
@@ -1694,7 +1575,7 @@ static void Func_str0150(ccTscb* tscb)
     unsigned int eventExNoteParam;
     unsigned int tim;
 
-    ccs = (ccStream*)tscb->param[0];
+    ccs = (ccStream*)GetParam(tscb, 0);
     if (strEffLayer) {
         strEffLayer->view = ccs->defaultLayer->view;
     }
@@ -1703,25 +1584,13 @@ static void Func_str0150(ccTscb* tscb)
     ectrl = new ccStrEffectCtrl(ccs);
     fd = ectrl->fd;
     while (!tscb->param[1]) {
-        for (;;) {
-            if (eventExNum) {
-                eventExNum--;
-                eventExNoteParam = eventExNoteParamTbl[eventExNum];
-                eventExNote = &eventExNoteTbl[eventExNum];
-            }
-            else {
-                eventExNoteParam = 0;
-                eventExNote = 0;
-            }
-            if (!eventExNote) {
-                break;
-            }
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
             case 500:
-                EmitSceneTransfer(eventExNote, 160.0f);
+                EmitSceneTransfer(eventExNote, charHeightTbl[0], strEffLayer);
                 break;
             case 899:
-                tim = ccs->frameEnd - ccs->frameNow;
+                tim = FrameRest(ccs->frameEnd, ccs->frameNow);
                 fd->Entry(tim, 0, 0x80000000);
                 break;
             }
@@ -1740,6 +1609,8 @@ static void Func_str0150(ccTscb* tscb)
 INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0150__FP6ccTscb);
 #endif
 
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit4177);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit4704);
 #ifdef NON_MATCHING
 static void Func_str0300(ccTscb* tscb)
 {
@@ -1753,26 +1624,14 @@ static void Func_str0300(ccTscb* tscb)
     unsigned int eventExNoteParam;
     unsigned int tim;
 
-    ccs = (ccStream*)tscb->param[0];
+    ccs = (ccStream*)GetParam(tscb, 0);
     ectrl = new ccStrEffectCtrl(ccs);
     rn = ectrl->rn;
     fd = ectrl->fd;
     bs = ectrl->bs;
     br = ectrl->br;
     while (!tscb->param[1] && (ccs->state & 0x40)) {
-        for (;;) {
-            if (eventExNum) {
-                eventExNum--;
-                eventExNoteParam = eventExNoteParamTbl[eventExNum];
-                eventExNote = &eventExNoteTbl[eventExNum];
-            }
-            else {
-                eventExNoteParam = 0;
-                eventExNote = 0;
-            }
-            if (!eventExNote) {
-                break;
-            }
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
             case 55:
                 bs->Enable(1.125f, 0.0f, 0x48808080);
@@ -1781,7 +1640,7 @@ static void Func_str0300(ccTscb* tscb)
                 bs->Enable(1.015f, 0.0f, 0x40808080);
                 break;
             case 999:
-                tim = ccs->frameEnd - ccs->frameNow;
+                tim = FrameRest(ccs->frameEnd, ccs->frameNow);
                 fd->Entry(tim, 0xFFFFFF, 0x80FFFFFF);
                 break;
             default:
@@ -1819,6 +1678,9 @@ static void Func_str0300(ccTscb* tscb)
         ectrl->Ctrl();
         tscb->Breath(1);
     }
+    bs->flag = 0;
+    bs->execTime = 0;
+    bs->fadeTime = 0;
     tscb->Breath(1);
     delete ectrl;
     ccDeleteThread(tscb);
@@ -1827,7 +1689,10 @@ static void Func_str0300(ccTscb* tscb)
 INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0300__FP6ccTscb);
 #endif
 
-#ifdef NON_MATCHING
+static const sceVu0FVECTOR hitRot0240[7] = {
+    { 0.0f, 30.0f, 180.0f, 0.0f }, { 0.0f, 30.0f, 0.0f, 0.0f }, { 0.0f, 30.0f, 180.0f, 0.0f }, { 0.0f, 30.0f, 0.0f, 0.0f },
+    { 0.0f, 30.0f, 180.0f, 0.0f }, { 0.0f, 30.0f, 0.0f, 0.0f }, { 0.0f, 30.0f, 180.0f, 0.0f },
+};
 static void Func_str0240(ccTscb* tscb)
 {
     ccStream* ccs;
@@ -1842,7 +1707,7 @@ static void Func_str0240(ccTscb* tscb)
     unsigned int eventExNoteParam;
     unsigned int tim;
 
-    ccs = (ccStream*)tscb->param[0];
+    ccs = (ccStream*)GetParam(tscb, 0);
     kite = (ccObj*)ccs->GetSubstAdrsF("OBJ_trall", 0);
     if (strEffLayer) {
         strEffLayer->view = ccs->defaultLayer->view;
@@ -1851,32 +1716,20 @@ static void Func_str0240(ccTscb* tscb)
     ectrl = new ccStrEffectCtrl(ccs);
     fd = ectrl->fd;
     while (!tscb->param[1] && (ccs->state & 0x40)) {
-        for (;;) {
-            if (eventExNum) {
-                eventExNum--;
-                eventExNoteParam = eventExNoteParamTbl[eventExNum];
-                eventExNote = &eventExNoteTbl[eventExNum];
-            }
-            else {
-                eventExNoteParam = 0;
-                eventExNote = 0;
-            }
-            if (!eventExNote) {
-                break;
-            }
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
+            case 610:
+            case 611:
             case 600:
             case 601:
             case 602:
             case 603:
             case 604:
             case 605:
-            case 610:
-            case 611:
-                EmitSceneHit(eventExNote, hitRot0240[hitRotCnt++]);
+                EmitSceneHit(eventExNote, hitRot0240[hitRotCnt++], strEffLayer);
                 break;
             case 899:
-                tim = ccs->frameEnd - ccs->frameNow;
+                tim = FrameRest(ccs->frameEnd, ccs->frameNow);
                 fd->Entry(tim, 0, 0x80000000);
                 break;
             }
@@ -1888,10 +1741,8 @@ static void Func_str0240(ccTscb* tscb)
     delete ectrl;
     ccDeleteThread(tscb);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0240__FP6ccTscb);
-#endif
 
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", hitRot0250);
 #ifdef NON_MATCHING
 static void Func_str0250(ccTscb* tscb)
 {
@@ -1905,7 +1756,7 @@ static void Func_str0250(ccTscb* tscb)
     unsigned int eventExNoteParam;
     unsigned int tim;
 
-    ccs = (ccStream*)tscb->param[0];
+    ccs = (ccStream*)GetParam(tscb, 0);
     if (strEffLayer) {
         strEffLayer->view = ccs->defaultLayer->view;
     }
@@ -1915,19 +1766,7 @@ static void Func_str0250(ccTscb* tscb)
     bs = ectrl->bs;
     br = ectrl->br;
     while (!tscb->param[1] && (ccs->state & 0x40)) {
-        for (;;) {
-            if (eventExNum) {
-                eventExNum--;
-                eventExNoteParam = eventExNoteParamTbl[eventExNum];
-                eventExNote = &eventExNoteTbl[eventExNum];
-            }
-            else {
-                eventExNoteParam = 0;
-                eventExNote = 0;
-            }
-            if (!eventExNote) {
-                break;
-            }
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
             case 5:
                 bs->Enable(1.015f, 0.0f, 0x50808080);
@@ -1956,11 +1795,11 @@ static void Func_str0250(ccTscb* tscb)
                 fd->Entry(10, 0x80FFFFFF, 0xFFFFFF);
                 break;
             case 989:
-                tim = ccs->frameEnd - ccs->frameNow;
+                tim = FrameRest(ccs->frameEnd, ccs->frameNow);
                 fd->Entry(tim, 0xFFFFFF, 0x80FFFFFF);
                 break;
             case 601:
-                EmitSceneHit(eventExNote, hitRot0250[0]);
+                EmitSceneHit(eventExNote, hitRot0250[0], strEffLayer);
                 break;
             default:
                 switch (eventExNoteParam % 10) {
@@ -2000,6 +1839,7 @@ static void Func_str0250(ccTscb* tscb)
 INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0250__FP6ccTscb);
 #endif
 
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5614);
 #ifdef NON_MATCHING
 static void Func_str0570(ccTscb* tscb)
 {
@@ -2013,7 +1853,7 @@ static void Func_str0570(ccTscb* tscb)
     unsigned int eventExNoteParam;
     unsigned int tim;
 
-    ccs = (ccStream*)tscb->param[0];
+    ccs = (ccStream*)GetParam(tscb, 0);
     if (strEffLayer) {
         strEffLayer->view = ccs->defaultLayer->view;
     }
@@ -2029,19 +1869,7 @@ static void Func_str0570(ccTscb* tscb)
         if (ccs->frameNow == 1470) {
             fd->Clear();
         }
-        for (;;) {
-            if (eventExNum) {
-                eventExNum--;
-                eventExNoteParam = eventExNoteParamTbl[eventExNum];
-                eventExNote = &eventExNoteTbl[eventExNum];
-            }
-            else {
-                eventExNoteParam = 0;
-                eventExNote = 0;
-            }
-            if (!eventExNote) {
-                break;
-            }
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
             case 15:
                 bs->Enable(1.001f, 0.0f, 0x61808080);
@@ -2058,11 +1886,11 @@ static void Func_str0570(ccTscb* tscb)
                 bs->FadeIn(32);
                 break;
             case 999:
-                tim = ccs->frameEnd - ccs->frameNow;
+                tim = FrameRest(ccs->frameEnd, ccs->frameNow);
                 fd->Entry(tim, 0xFFFFFF, 0x80FFFFFF);
                 break;
             case 500:
-                EmitSceneTransfer(eventExNote, 160.0f);
+                EmitSceneTransfer(eventExNote, charHeightTbl[0], strEffLayer);
                 break;
             default:
                 switch (eventExNoteParam % 10) {
@@ -2119,6 +1947,7 @@ int ccObjPart0580::Ctrl()
     return 0;
 }
 
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", rockScaleTbl);
 #ifdef NON_MATCHING
 int ccObjPartCreate0580::Ctrl()
 {
@@ -2257,6 +2086,70 @@ void ccEffPart0580::Create(ccStrPartGrp* grp, ccEffChunk* chunk, ccCoord* coord,
     }
 }
 
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5820);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5821);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5822);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5823);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5824);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5825);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5826);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5827);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5828);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5829);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5830);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5831);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5832);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5833);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5834);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5835);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5836);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5837);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5838);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5839);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5840);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5841);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5842);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5843);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5844);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5845);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5846);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5847);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5848);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5849);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5850);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5851);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5852);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5853);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5854);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5855);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5856);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5857);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5858);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5859);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5860);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5861);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5862);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5863);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5864);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5865);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5866);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5867);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5868);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5869);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5870);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5871);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5872);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5873);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5874);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5875);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5876);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", eventObjTbl_0580);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5877);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", eventObjTbl_0581);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit6704);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit6705);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit6706);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit6707);
 #ifdef NON_MATCHING
 static void Func_str0580(ccTscb* tscb)
 {
@@ -2277,7 +2170,7 @@ static void Func_str0580(ccTscb* tscb)
     ccAnmNote* eventExNote;
     unsigned int eventExNoteParam;
 
-    ccs = (ccStream*)tscb->param[0];
+    ccs = (ccStream*)GetParam(tscb, 0);
     ccse = GetSceneStream("str0580e");
     smeff = (ccEffChunk*)ccse->GetChunkAdrsF("EFF_x001", 0);
     {
@@ -2330,19 +2223,7 @@ static void Func_str0580(ccTscb* tscb)
             bs->flag = 2;
             break;
         }
-        for (;;) {
-            if (eventExNum) {
-                eventExNum--;
-                eventExNoteParam = eventExNoteParamTbl[eventExNum];
-                eventExNote = &eventExNoteTbl[eventExNum];
-            }
-            else {
-                eventExNoteParam = 0;
-                eventExNote = 0;
-            }
-            if (!eventExNote) {
-                break;
-            }
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             if (eventExNoteParam >= 500 && eventExNoteParam < 611) {
                 if (evobj->SetObj(eventExNoteParam)) {
                     switch (evobj->tbl->type) {
@@ -2422,6 +2303,10 @@ static void Func_str0580(ccTscb* tscb)
 INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0580__FP6ccTscb);
 #endif
 
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit6739);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit6740);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit6741);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit7164);
 #ifdef NON_MATCHING
 static void Func_str0581(ccTscb* tscb)
 {
@@ -2440,7 +2325,7 @@ static void Func_str0581(ccTscb* tscb)
     ccAnmNote* eventExNote;
     unsigned int eventExNoteParam;
 
-    ccs = (ccStream*)tscb->param[0];
+    ccs = (ccStream*)GetParam(tscb, 0);
     if (strEffLayer) {
         strEffLayer->view = ccs->defaultLayer->view;
     }
@@ -2471,19 +2356,7 @@ static void Func_str0581(ccTscb* tscb)
             bs->fadeTime = 0;
             break;
         }
-        for (;;) {
-            if (eventExNum) {
-                eventExNum--;
-                eventExNoteParam = eventExNoteParamTbl[eventExNum];
-                eventExNote = &eventExNoteTbl[eventExNum];
-            }
-            else {
-                eventExNoteParam = 0;
-                eventExNote = 0;
-            }
-            if (!eventExNote) {
-                break;
-            }
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             if (eventExNoteParam >= 600 && eventExNoteParam < 611) {
                 if (evobj->SetObj(eventExNoteParam)) {
                     if (evobj->tbl->type == 0) {
@@ -2494,7 +2367,7 @@ static void Func_str0581(ccTscb* tscb)
             else {
                 switch (eventExNoteParam) {
                 case 699:
-                    EmitSceneTransfer(eventExNote, charHeightTbl[17]);
+                    EmitSceneTransfer(eventExNote, charHeightTbl[17], strEffLayer);
                     break;
                 case 900:
                     fd->Entry(45, 0x80FFFFFF, 0xFFFFFF);
@@ -2584,24 +2457,12 @@ static void Func_str0090(ccTscb* tscb)
     ccAnmNote* eventExNote;
     unsigned int eventExNoteParam;
 
-    ccs = (ccStream*)tscb->param[0];
+    ccs = (ccStream*)GetParam(tscb, 0);
     ectrl = new ccStrEffectCtrl(ccs);
     bs = ectrl->bs;
     ccs->drawEnv->SetFog(200.0f, 7000.0f, 0x141E00);
     while (!tscb->param[1] && (ccs->state & 0x40)) {
-        for (;;) {
-            if (eventExNum) {
-                eventExNum--;
-                eventExNoteParam = eventExNoteParamTbl[eventExNum];
-                eventExNote = &eventExNoteTbl[eventExNum];
-            }
-            else {
-                eventExNoteParam = 0;
-                eventExNote = 0;
-            }
-            if (!eventExNote) {
-                break;
-            }
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
             case 5:
             case 15:
@@ -2627,7 +2488,7 @@ static void Func_str0090(ccTscb* tscb)
 INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0090__FP6ccTscb);
 #endif
 
-#ifdef NON_MATCHING
+static const sceVu0FVECTOR hitRot0301[1] = { { 0.0f, 30.0f, 180.0f, 0.0f } };
 static void Func_str0301(ccTscb* tscb)
 {
     ccStream* ccs;
@@ -2637,32 +2498,20 @@ static void Func_str0301(ccTscb* tscb)
     unsigned int eventExNoteParam;
     unsigned int tim;
 
-    ccs = (ccStream*)tscb->param[0];
+    ccs = (ccStream*)GetParam(tscb, 0);
     if (strEffLayer) {
         strEffLayer->view = ccs->defaultLayer->view;
     }
     ectrl = new ccStrEffectCtrl(ccs);
     fd = ectrl->fd;
     while (!tscb->param[1] && (ccs->state & 0x40)) {
-        for (;;) {
-            if (eventExNum) {
-                eventExNum--;
-                eventExNoteParam = eventExNoteParamTbl[eventExNum];
-                eventExNote = &eventExNoteTbl[eventExNum];
-            }
-            else {
-                eventExNoteParam = 0;
-                eventExNote = 0;
-            }
-            if (!eventExNote) {
-                break;
-            }
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
             case 601:
-                EmitSceneHit(eventExNote, hitRot0301[0]);
+                EmitSceneHit(eventExNote, hitRot0301[0], strEffLayer);
                 break;
             case 899:
-                tim = ccs->frameEnd - ccs->frameNow;
+                tim = FrameRest(ccs->frameEnd, ccs->frameNow);
                 fd->Entry(tim, 0, 0x80000000);
                 break;
             }
@@ -2674,9 +2523,6 @@ static void Func_str0301(ccTscb* tscb)
     delete ectrl;
     ccDeleteThread(tscb);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0301__FP6ccTscb);
-#endif
 
 #ifdef NON_MATCHING
 static void Func_str0350(ccTscb* tscb)
@@ -2689,7 +2535,7 @@ static void Func_str0350(ccTscb* tscb)
     unsigned int eventExNoteParam;
     unsigned int tim;
 
-    ccs = (ccStream*)tscb->param[0];
+    ccs = (ccStream*)GetParam(tscb, 0);
     if (strEffLayer) {
         strEffLayer->view = ccs->defaultLayer->view;
     }
@@ -2698,21 +2544,9 @@ static void Func_str0350(ccTscb* tscb)
     ccs->drawEnv->SetFog(1000.0f, 7500.0f, 0.0f, 85.0f, 0x144870);
     DisableSceneFog(ccs, fogOffObj);
     while (!tscb->param[1] && (ccs->state & 0x40)) {
-        for (;;) {
-            if (eventExNum) {
-                eventExNum--;
-                eventExNoteParam = eventExNoteParamTbl[eventExNum];
-                eventExNote = &eventExNoteTbl[eventExNum];
-            }
-            else {
-                eventExNoteParam = 0;
-                eventExNote = 0;
-            }
-            if (!eventExNote) {
-                break;
-            }
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             if (eventExNoteParam == 899) {
-                tim = ccs->frameEnd - ccs->frameNow;
+                tim = FrameRest(ccs->frameEnd, ccs->frameNow);
                 fd->Entry(tim, 0, 0x80000000);
             }
         }
@@ -2740,7 +2574,7 @@ static void Func_str0305(ccTscb* tscb)
     unsigned int eventExNoteParam;
     unsigned int tim;
 
-    ccs = (ccStream*)tscb->param[0];
+    ccs = (ccStream*)GetParam(tscb, 0);
     if (strEffLayer) {
         strEffLayer->view = ccs->defaultLayer->view;
     }
@@ -2748,19 +2582,7 @@ static void Func_str0305(ccTscb* tscb)
     fd = ectrl->fd;
     bs = ectrl->bs;
     while (!tscb->param[1] && (ccs->state & 0x40)) {
-        for (;;) {
-            if (eventExNum) {
-                eventExNum--;
-                eventExNoteParam = eventExNoteParamTbl[eventExNum];
-                eventExNote = &eventExNoteTbl[eventExNum];
-            }
-            else {
-                eventExNoteParam = 0;
-                eventExNote = 0;
-            }
-            if (!eventExNote) {
-                break;
-            }
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
             case 5:
                 bs->Enable(1.001f, 0.0f, 0x40808080);
@@ -2770,10 +2592,10 @@ static void Func_str0305(ccTscb* tscb)
                 bs->flag = 2;
                 break;
             case 500:
-                EmitSceneTransfer(eventExNote, 160.0f);
+                EmitSceneTransfer(eventExNote, charHeightTbl[0], strEffLayer);
                 break;
             case 899:
-                tim = ccs->frameEnd - ccs->frameNow;
+                tim = FrameRest(ccs->frameEnd, ccs->frameNow);
                 fd->Entry(tim, 0, 0x80000000);
                 break;
             }
@@ -2801,26 +2623,14 @@ static void Func_str0110(ccTscb* tscb)
     ccAnmNote* eventExNote;
     unsigned int eventExNoteParam;
 
-    ccs = (ccStream*)tscb->param[0];
+    ccs = (ccStream*)GetParam(tscb, 0);
     ectrl = new ccStrEffectCtrl(ccs);
     rn = ectrl->rn;
     bs = ectrl->bs;
     br = ectrl->br;
     ccs->drawEnv->SetFog(200.0f, 7000.0f, 0x141E00);
     while (!tscb->param[1] && (ccs->state & 0x40)) {
-        for (;;) {
-            if (eventExNum) {
-                eventExNum--;
-                eventExNoteParam = eventExNoteParamTbl[eventExNum];
-                eventExNote = &eventExNoteTbl[eventExNum];
-            }
-            else {
-                eventExNoteParam = 0;
-                eventExNote = 0;
-            }
-            if (!eventExNote) {
-                break;
-            }
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
             case 5:
                 bs->Enable(1.015f, 0.0f, 0x40808080);
@@ -2863,6 +2673,9 @@ static void Func_str0110(ccTscb* tscb)
         ectrl->Ctrl();
         tscb->Breath(1);
     }
+    bs->flag = 0;
+    bs->execTime = 0;
+    bs->fadeTime = 0;
     tscb->Breath(1);
     delete ectrl;
     ccDeleteThread(tscb);
@@ -2871,6 +2684,8 @@ static void Func_str0110(ccTscb* tscb)
 INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0110__FP6ccTscb);
 #endif
 
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", hitRot0120a);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit8680);
 #ifdef NON_MATCHING
 static void Func_str0120(ccTscb* tscb)
 {
@@ -2885,7 +2700,7 @@ static void Func_str0120(ccTscb* tscb)
     ccAnmNote* eventExNote;
     unsigned int eventExNoteParam;
 
-    ccs = (ccStream*)tscb->param[0];
+    ccs = (ccStream*)GetParam(tscb, 0);
     if (strEffLayer) {
         strEffLayer->view = ccs->defaultLayer->view;
     }
@@ -2897,19 +2712,7 @@ static void Func_str0120(ccTscb* tscb)
     hitRotCntA = 0;
     hitRotCntB = 0;
     while (!tscb->param[1] && (ccs->state & 0x40)) {
-        for (;;) {
-            if (eventExNum) {
-                eventExNum--;
-                eventExNoteParam = eventExNoteParamTbl[eventExNum];
-                eventExNote = &eventExNoteTbl[eventExNum];
-            }
-            else {
-                eventExNoteParam = 0;
-                eventExNote = 0;
-            }
-            if (!eventExNote) {
-                break;
-            }
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
             case 999:
                 fd->Entry(9, 0xFFFFFF, 0x80FFFFFF);
@@ -2923,7 +2726,7 @@ static void Func_str0120(ccTscb* tscb)
             case 601:
             case 602:
             case 603:
-                EmitSceneHit(eventExNote, hitRot0120a[hitRotCntA++]);
+                EmitSceneHit(eventExNote, hitRot0120a[hitRotCntA++], strEffLayer);
                 break;
             case 610:
             case 611:
@@ -2931,7 +2734,7 @@ static void Func_str0120(ccTscb* tscb)
             case 613:
             case 614:
                 // Retail uses the A table for both hit sequences.
-                EmitSceneHit(eventExNote, hitRot0120a[hitRotCntB++]);
+                EmitSceneHit(eventExNote, hitRot0120a[hitRotCntB++], strEffLayer);
                 bs->Enable(1.02f, 0.0f, 0x60808080);
                 bs->execTime = 2;
                 bs->FadeIn(10);
@@ -2974,6 +2777,9 @@ static void Func_str0120(ccTscb* tscb)
         ectrl->Ctrl();
         tscb->Breath(1);
     }
+    bs->flag = 0;
+    bs->execTime = 0;
+    bs->fadeTime = 0;
     tscb->Breath(1);
     delete ectrl;
     ccDeleteThread(tscb);
@@ -2996,28 +2802,16 @@ static void Func_str0130(ccTscb* tscb)
     unsigned int eventExNoteParam;
     unsigned int tim;
 
-    ccs = (ccStream*)tscb->param[0];
+    ccs = (ccStream*)GetParam(tscb, 0);
     view = ccs->defaultLayer->view;
     view->SetFrame(0.0f, 48.0f, 512.0f, 288.0f, 256.0f, 192.0f, 0.75f, 0.75f);
     ectrl = new ccStrEffectCtrl(ccs);
     fd = ectrl->fd;
     bs = ectrl->bs;
     while (!tscb->param[1] && (ccs->state & 0x40)) {
-        for (;;) {
-            if (eventExNum) {
-                eventExNum--;
-                eventExNoteParam = eventExNoteParamTbl[eventExNum];
-                eventExNote = &eventExNoteTbl[eventExNum];
-            }
-            else {
-                eventExNoteParam = 0;
-                eventExNote = 0;
-            }
-            if (!eventExNote) {
-                break;
-            }
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             if (eventExNoteParam == 899) {
-                tim = ccs->frameEnd - ccs->frameNow;
+                tim = FrameRest(ccs->frameEnd, ccs->frameNow);
                 fd->Entry(tim, 0, 0x80000000);
             }
         }
@@ -3048,7 +2842,7 @@ static void Func_str0610(ccTscb* tscb)
     unsigned int eventExNoteParam;
     unsigned int tim;
 
-    ccs = (ccStream*)tscb->param[0];
+    ccs = (ccStream*)GetParam(tscb, 0);
     if (strEffLayer) {
         strEffLayer->view = ccs->defaultLayer->view;
     }
@@ -3058,25 +2852,13 @@ static void Func_str0610(ccTscb* tscb)
     fd = ectrl->fd;
     bs = ectrl->bs;
     while (!tscb->param[1] && (ccs->state & 0x40)) {
-        for (;;) {
-            if (eventExNum) {
-                eventExNum--;
-                eventExNoteParam = eventExNoteParamTbl[eventExNum];
-                eventExNote = &eventExNoteTbl[eventExNum];
-            }
-            else {
-                eventExNoteParam = 0;
-                eventExNote = 0;
-            }
-            if (!eventExNote) {
-                break;
-            }
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
             case 500:
-                EmitSceneTransfer(eventExNote, 160.0f);
+                EmitSceneTransfer(eventExNote, charHeightTbl[0], strEffLayer);
                 break;
             case 510:
-                EmitSceneTransfer(eventExNote, charHeightTbl[17]);
+                EmitSceneTransfer(eventExNote, charHeightTbl[17], strEffLayer);
                 break;
             case 5:
                 bs->Enable(1.01f, 0.0f, 0x40808080);
@@ -3092,7 +2874,7 @@ static void Func_str0610(ccTscb* tscb)
                 fd->Entry(20, 0x80000000, 0);
                 break;
             case 889:
-                tim = ccs->frameEnd - ccs->frameNow;
+                tim = FrameRest(ccs->frameEnd, ccs->frameNow);
                 fd->Entry(tim, 0, 0x80000000);
                 break;
             }
@@ -3120,6 +2902,32 @@ void ccEndStreamDemoThread()
         eventExTscb = 0;
     }
 }
+
+static const demoFuncTbl StreamDemoFuncTbl[23] = {
+    { "str7100", Func_str7100 },
+    { "str8000", Func_str8000 },
+    { "str8800", Func_str8800 },
+    { "str0001", Func_str0001 },
+    { "str0090", Func_str0090 },
+    { "str0110", Func_str0110 },
+    { "str0120", Func_str0120 },
+    { "str0130", Func_str0130 },
+    { "str0150", Func_str0150 },
+    { "str0240", Func_str0240 },
+    { "str0250", Func_str0250 },
+    { "str0300", Func_str0300 },
+    { "str0301", Func_str0301 },
+    { "str0305", Func_str0305 },
+    { "str0350", Func_str0350 },
+    { "str0570", Func_str0570 },
+    { "str0580", Func_str0580 },
+    { "str0581", Func_str0581 },
+    { "str0610", Func_str0610 },
+    { "str9101", Func_str9001 },
+    { "str9104", Func_str9000 },
+    { "str9102", Func_str8000 },
+    { "", 0 },
+};
 
 // Names a demo thread after its table entry. Inferred inline API; the name is ours.
 static inline void SetDemoThreadName(ccTscb* t, const demoFuncTbl* f)
