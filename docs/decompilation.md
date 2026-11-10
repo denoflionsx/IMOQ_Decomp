@@ -3173,7 +3173,7 @@ constructor's inline definition is kept separate from the shared class declarati
 
 `source/evmng.cpp` reconstructs all 51 native bodies, including the event
 condition reader and the 166-command execution loop. Its partial integration
-links 30 compiler-exact functions (6,428 retail bytes) and retains 21 guarded
+links 31 compiler-exact functions (7,152 retail bytes) and retains 20 guarded
 drafts. Compiler-only and mwccgap placeholder comparisons independently
 preserve the selected matches. The linked main image also matches retail.
 
@@ -3212,3 +3212,10 @@ The area-code check and enemy registration use the existing `GetServer`
 accessor, as matched world-manager siblings do. Its inline boundary preserves
 retail temporary lifetimes. Enemy registration's area cases appear in the
 order zero, one, two; a separate switch handles the 255 enemy-rank sentinel.
+
+`CheckCurrentOpen` uses the existing scene accessors, plus `GameStatus` and
+`EventStatus` inline APIs from matched desktop-menu and accessory siblings.
+It forms the scene pointer after counting the active condition. The inferred
+`CheckEventFlag` helper follows `CheckPartyMemberFlag` and preserves the full
+64-bit event mask; its name is ours. The flag-number temporary is reused for
+the later event-status read.
