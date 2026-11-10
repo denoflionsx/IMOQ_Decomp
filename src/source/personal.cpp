@@ -1035,7 +1035,81 @@ int ccAI::CheckItemList(int itemID)
     }
     return 0;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckItemList2__4ccAIFi);
+// Counts the usable items of one kind: 0 revive, 2 heal, 4/5 by skill, 6 buff, 7 debuff, 8 attack.
+int ccAI::CheckItemList2(int itype)
+{
+    int i;
+    int m;
+    int sid;
+    int result;
+    ccItemList* il;
+    ccItemParam* ip;
+    ccSkillParam* sp;
+
+    il = ItemListOf(saveData, bodyPtr->base->id);
+    result = 0;
+    for (i = 0; i < 40; i++) {
+        m = il[i].category << 16;
+        if (CheckUsableItem(m) && il[i].id != -1) {
+            ip = ccGetItemParam(m | il[i].id);
+            sid = ip->skillID;
+            if (sid != -1) {
+                sp = ccGetSkillParam(sid);
+            }
+            else {
+                sp = 0;
+            }
+            switch (itype) {
+            case 0:
+                if (sid == 180) {
+                    result++;
+                }
+                break;
+            case 1:
+                if (il[i].category == 0 && (il[i].id == 21 || il[i].id == 22)) {
+                    result++;
+                }
+                break;
+            case 2:
+                if (sp && (sp->type & 0x40000)) {
+                    result++;
+                }
+                break;
+            case 3:
+                if (il[i].category == 0 && (il[i].id == 21 || il[i].id == 22 || il[i].id == 18 || il[i].id == 19 || il[i].id == 20)) {
+                    result++;
+                }
+                break;
+            case 4:
+                if (sid == 178) {
+                    result++;
+                }
+                break;
+            case 5:
+                if (sid == 179) {
+                    result++;
+                }
+                break;
+            case 6:
+                if (sp && (sp->type & 0x10000)) {
+                    result++;
+                }
+                break;
+            case 7:
+                if (sp && (sp->type & 0x20000)) {
+                    result++;
+                }
+                break;
+            case 8:
+                if (sp && sp->atk > 0 && (sp->targetType & 0xE0)) {
+                    result++;
+                }
+                break;
+            }
+        }
+    }
+    return result;
+}
 // Uses one of an item; returns the number left, or -1 when the character has none.
 int ccAI::ConsumeItemList(int itemID)
 {
