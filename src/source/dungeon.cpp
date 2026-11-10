@@ -5395,7 +5395,6 @@ void DUNGEON::EntryObject(ccCoord* coord, int lvl, int idx, char* name, int num)
     ChangeDungeonClut(this, object[num]);
 }
 
-#ifdef NON_MATCHING
 void DUNGEON::SetObject(int lvl, int idx)
 {
     int i;
@@ -5412,25 +5411,29 @@ void DUNGEON::SetObject(int lvl, int idx)
         result.num = 0;
         room[level][idx]->GetSubstAdrs("OBJ_0ps0*", &result);
         for (i = 0; i < result.num; i++) {
-            EntryObject((ccCoord*)result.tbl[i].adrs, lvl, idx, "CMP_o_statue_l2_", k);
+            coord = (ccCoord*)result.tbl[i].adrs;
+            EntryObject(coord, lvl, idx, "CMP_o_statue_l2_", k);
             k++;
         }
         result.num = 0;
         room[level][idx]->GetSubstAdrs("OBJ_0ps1*", &result);
         for (i = 0; i < result.num; i++) {
-            EntryObject((ccCoord*)result.tbl[i].adrs, lvl, idx, "CMP_o_statue_l3_", k);
+            coord = (ccCoord*)result.tbl[i].adrs;
+            EntryObject(coord, lvl, idx, "CMP_o_statue_l3_", k);
             k++;
         }
         result.num = 0;
         room[level][idx]->GetSubstAdrs("OBJ_0ps2*", &result);
         for (i = 0; i < result.num; i++) {
-            EntryObject((ccCoord*)result.tbl[i].adrs, lvl, idx, "CMP_o_flower_l2_", k);
+            coord = (ccCoord*)result.tbl[i].adrs;
+            EntryObject(coord, lvl, idx, "CMP_o_flower_l2_", k);
             k++;
         }
         result.num = 0;
         room[level][idx]->GetSubstAdrs("OBJ_0ps3*", &result);
         for (i = 0; i < result.num; i++) {
-            EntryObject((ccCoord*)result.tbl[i].adrs, lvl, idx, "CMP_o_flower_l3_", k);
+            coord = (ccCoord*)result.tbl[i].adrs;
+            EntryObject(coord, lvl, idx, "CMP_o_flower_l3_", k);
             k++;
         }
         result.num = 0;
@@ -5538,9 +5541,6 @@ void DUNGEON::SetObject(int lvl, int idx)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", SetObject__7DUNGEONFii);
-#endif
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7078);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7079);
