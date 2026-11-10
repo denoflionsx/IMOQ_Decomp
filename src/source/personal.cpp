@@ -70,6 +70,11 @@ extern char* shortOfSpMessages[];
 extern char* chatCmdSkillAcceptMessages[];
 extern char* treatmentPlzMessages[];
 extern char* chatCmdUseOcarinaMessages[];
+extern char* presentOtherFellowMessages[];
+extern char* openTrapBoxMessages[];
+extern char* gratsLevelUpMessages[];
+extern char* openTreasureBoxMessages[];
+extern char* walkingTalkMessages[][3];
 
 int ccCheckTargetConditionBySkill(ccChar* tp, int sid);
 void ccSkillRequest(ccChar* p, ccChar* tp, int sid);
@@ -172,6 +177,11 @@ static inline void SetBodyMoveRun(ccSpcChar* p, int f)
 static inline ccDummyPosChunk* NaviPoint(char* name)
 {
     return (ccDummyPosChunk*)worldman->roottown->ccs->GetChunkAdrsF(name, 0);
+}
+
+static inline char* CharName(ccChar* p)
+{
+    return p->base->name;
 }
 
 static inline ccChar* NextCmnd(ccChar* p)
@@ -1615,7 +1625,23 @@ void ccAI::ChatMessageLevelUp()
         ChatMessage(levelUpMessages[MessageIndex()], 0, 0, 0);
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessagePresentOtherFellow__4ccAIFP6ccChar);
+void ccAI::ChatMessagePresentOtherFellow(ccChar* tp)
+{
+    sceVu0FVECTOR r;
+    ccSpcChar* bp;
+
+    if (ccCheckTarget(tp) != 0) {
+        bp = (ccSpcChar*)bodyPtr;
+        if (bp->partyFlag == 1 && ((rand() >> 3) & 1)) {
+            ChatMessage(presentOtherFellowMessages[MessageIndex()], tp->base->name, 0, 0);
+            if (bp->CheckAction(1)) {
+                sceVu0CopyVector(r, bp->dirc);
+                r[2] = DirectionOfTarget(getPartyMenberChar(0));
+                sceVu0CopyVector(bp->dirc, r);
+            }
+        }
+    }
+}
 void ccAI::ChatMessageDeadOtherFellow(char* tname)
 {
     ccSpcChar* bp;
@@ -1625,7 +1651,21 @@ void ccAI::ChatMessageDeadOtherFellow(char* tname)
         ChatMessage(deadOtherFellowMessages[MessageIndex()], tname, 0, 0);
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageOpenTrapBox__4ccAIFv);
+void ccAI::ChatMessageOpenTrapBox()
+{
+    sceVu0FVECTOR r;
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        ChatMessage(openTrapBoxMessages[MessageIndex()], 0, 0, 0);
+        if (bp->CheckAction(1)) {
+            sceVu0CopyVector(r, bp->dirc);
+            r[2] = DirectionOfTarget(getPartyMenberChar(0));
+            sceVu0CopyVector(bp->dirc, r);
+        }
+    }
+}
 void ccAI::ChatMessageQuitPucciguso()
 {
     ccSpcChar* bp;
@@ -1644,7 +1684,21 @@ void ccAI::ChatMessageConditionModifyEnemy()
         ChatMessage(conditionModifyEnemyMessages[MessageIndex()], 0, 0, 0);
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageOpenTreasureBox__4ccAIFv);
+void ccAI::ChatMessageOpenTreasureBox()
+{
+    sceVu0FVECTOR r;
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1 && (rand() >> 3) % 3 == 0) {
+        ChatMessage(openTreasureBoxMessages[MessageIndex()], 0, 0, 0);
+        if (bp->CheckAction(1)) {
+            sceVu0CopyVector(r, bp->dirc);
+            r[2] = DirectionOfTarget(getPartyMenberChar(0));
+            sceVu0CopyVector(bp->dirc, r);
+        }
+    }
+}
 void ccAI::ChatMessageALotOfEnemy()
 {
     ccSpcChar* bp;
@@ -1687,8 +1741,54 @@ void ccAI::ChatMessageFellowIsHighLevel(char* tname)
         }
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageGratsLevelUp__4ccAIFP6ccChar);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageWalkingTalk__4ccAIFv);
+void ccAI::ChatMessageGratsLevelUp(ccChar* tp)
+{
+    sceVu0FVECTOR r;
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        ChatMessage(gratsLevelUpMessages[MessageIndex()], tp->base->name, 0, 0);
+        if (bp->CheckAction(1)) {
+            sceVu0CopyVector(r, bp->dirc);
+            r[2] = DirectionOfTarget(tp);
+            sceVu0CopyVector(bp->dirc, r);
+        }
+    }
+}
+void ccAI::ChatMessageWalkingTalk()
+{
+    int i;
+    int tt;
+    int mn;
+    int pn;
+    ccSpcChar* bp;
+
+    i = 0;
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        pn = getPartyMenberNum();
+        mn = checkPartyMenberNum(bp->base->id);
+        if (pn <= 2) {
+            tt = 0;
+        }
+        else {
+            // Pick another party member to address, giving up after five draws.
+            do {
+                tt = (rand() >> 3) % pn;
+                i++;
+                if (i > 4) {
+                    goto giveup;
+                }
+            } while (tt == mn);
+            goto found;
+giveup:
+            tt = 0;
+found:;
+        }
+        ChatMessage(walkingTalkMessages[MessageIndex()][(rand() >> 3) % 3], CharName(getPartyMenberChar(tt)), 0, 0);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", Reconnoiter__4ccAIFv);
 void ccAI::ChangeStrategyCMD(int n)
 {
