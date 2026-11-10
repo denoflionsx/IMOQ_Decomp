@@ -197,6 +197,8 @@ void ccParticleCtrlParticleCountUp();
 ccParticle* ccParticleCtrlGenerateParticle();
 ccParticle* ccParticleSetup(int t, float* pos, int life, int x, ccParticleGenerator* gp);
 ccEffect* ccNewEffect(int e);
+ccEffect* effAbilityUp(ccChar* tp, int ab);
+ccEffect* effAbilityDown(ccChar* tp, int ab);
 extern ccLayer* effSBL;
 
 // Inferred inline API; the name is ours.
@@ -2075,7 +2077,369 @@ void ccParticleCtrl::Main()
     }
     ccLayer::active = alp;
 }
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", __ct__17ccConditionEffectFP6ccChari);
+
+// Inferred inline API; the name is ours. -1 keeps the generator's own texture.
+static inline void SetTexMod(ccParticleGenerator* gp, int tx)
+{
+    if (tx != -1) {
+        gp->pTexMod = tx;
+    }
+}
+
+ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
+{
+    int i;
+    int tx1;
+    int tx2;
+    int tx3;
+    int tx4;
+    int gp1;
+    int gp2;
+    ccParticleGenerator* gp;
+    sceVu0FVECTOR pos;
+    float head;
+    ccParticleEffectParam* ep;
+    ccParticleForceFieldParam* ffp0;
+    ccParticleForceFieldParam* ffp1;
+    ccParticleForceFieldParam* ffp2;
+    ccParticleForceFieldParam* ffp3;
+
+    tx2 = tx1 = -1;
+    now = num;
+    for (i = 0; i < 5; i++) {
+        gene[i] = 0;
+    }
+    eff = 0;
+    head = cp->base->height;
+    ep = &particleEffectTbl[num];
+    switch (num) {
+    case 5:
+        gp1 = 0xC7;
+        tx2 = 0x91;
+        goto cond0;
+    case 3:
+        tx1 = 0x11;
+        tx2 = 0x90;
+    case 0:
+        gp1 = 0xC5;
+    cond0:
+        gp = new ccParticleGenerator(&particleGeneratorTbl[gp1], 0, 0, 0, 0);
+        SetTexMod(gp, tx1);
+        __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+        pos[2] += head;
+        sceVu0CopyVector(gp->offset, pos);
+        SetSyncPos(gp, PosOf(cp));
+        if (!ccCheckParticleGenerator(gp)) {
+            gp->killFlag = 1;
+        }
+        ccParticleCtrlAddGenerator(gp);
+        gene[0] = gp;
+        gp = new ccParticleGenerator(&particleGeneratorTbl[0xC6], 0, 0, 0, 0);
+        SetTexMod(gp, tx2);
+        __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+        pos[2] += 0.5f * head;
+        sceVu0CopyVector(gp->offset, pos);
+        SetSyncPos(gp, PosOf(cp));
+        if (!ccCheckParticleGenerator(gp)) {
+            gp->killFlag = 1;
+        }
+        ccParticleCtrlAddGenerator(gp);
+        gene[1] = gp;
+        break;
+    case 1:
+        tx1 = 0x9E;
+        tx2 = 0x8F;
+        gp = new ccParticleGenerator(&particleGeneratorTbl[0xC6], 0, 0, 0, 0);
+        SetTexMod(gp, tx1);
+        __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+        pos[2] += 0.5f * head;
+        sceVu0CopyVector(gp->offset, pos);
+        SetSyncPos(gp, PosOf(cp));
+        if (!ccCheckParticleGenerator(gp)) {
+            gp->killFlag = 1;
+        }
+        ccParticleCtrlAddGenerator(gp);
+        gene[0] = gp;
+        gp = new ccParticleGenerator(&particleGeneratorTbl[0xC6], 0, 0, 0, 0);
+        SetTexMod(gp, tx2);
+        __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+        pos[2] += 0.5f * head;
+        sceVu0CopyVector(gp->offset, pos);
+        SetSyncPos(gp, PosOf(cp));
+        if (!ccCheckParticleGenerator(gp)) {
+            gp->killFlag = 1;
+        }
+        ccParticleCtrlAddGenerator(gp);
+        gene[1] = gp;
+        break;
+    case 22:
+        gp2 = 0xCA;
+        tx1 = 0x10;
+        tx2 = 0x91;
+        goto cond2;
+    case 6:
+        gp2 = 0xC9;
+        tx1 = 0x24;
+        tx2 = 0x93;
+        goto cond2;
+    case 4:
+        gp2 = 0xC9;
+        tx1 = 0x12;
+        tx2 = 0x91;
+        goto cond2;
+    case 2:
+        gp2 = 0xC9;
+        tx1 = 0x10;
+        tx2 = 0x91;
+    cond2:
+        gp = new ccParticleGenerator(&particleGeneratorTbl[0xC8], 0, 0, 0, 0);
+        SetTexMod(gp, tx1);
+        __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+        pos[2] += head;
+        sceVu0CopyVector(gp->offset, pos);
+        SetSyncPos(gp, PosOf(cp));
+        if (!ccCheckParticleGenerator(gp)) {
+            gp->killFlag = 1;
+        }
+        ccParticleCtrlAddGenerator(gp);
+        gene[0] = gp;
+        for (i = 0; i < 3; i++) {
+            gp = new ccParticleGenerator(&particleGeneratorTbl[gp2], 0, 0, 0, 0);
+            SetTexMod(gp, tx1);
+            __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+            pos[2] += head;
+            sceVu0CopyVector(gp->offset, pos);
+            SetSyncPos(gp, PosOf(cp));
+            if (!ccCheckParticleGenerator(gp)) {
+                gp->killFlag = 1;
+            }
+            ccParticleCtrlAddGenerator(gp);
+            gene[i + 1] = gp;
+        }
+        gp = new ccParticleGenerator(&particleGeneratorTbl[0xC6], 0, 0, 0, 0);
+        SetTexMod(gp, tx2);
+        __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+        pos[2] += 0.5f * head;
+        sceVu0CopyVector(gp->offset, pos);
+        SetSyncPos(gp, PosOf(cp));
+        if (!ccCheckParticleGenerator(gp)) {
+            gp->killFlag = 1;
+        }
+        ccParticleCtrlAddGenerator(gp);
+        gene[4] = gp;
+        break;
+    case 13:
+        gp2 = 0xCC;
+        gp1 = 0x1F;
+        tx1 = 0x6B;
+        tx2 = 0xCA;
+        goto cond13;
+    case 14:
+        gp2 = 0xCC;
+        gp1 = 0x1F;
+        tx1 = 0x0;
+        tx2 = 0xC6;
+        goto cond13;
+    case 15:
+        gp2 = 0xCC;
+        gp1 = 0x1F;
+        tx1 = 0x66;
+        tx2 = 0xC7;
+        goto cond13;
+    case 16:
+        gp2 = 0xCC;
+        gp1 = 0x1F;
+        tx1 = 0x68;
+        tx2 = 0x2B;
+        goto cond13;
+    case 17:
+        gp2 = 0xCC;
+        gp1 = 0x1F;
+        tx1 = 0x67;
+        tx2 = 0xC8;
+        goto cond13;
+    case 18:
+        gp2 = 0xCC;
+        gp1 = 0x1F;
+        tx1 = 0x69;
+        tx2 = 0xC9;
+        goto cond13;
+    case 29:
+        gp1 = 0x25;
+        gp2 = 0xCB;
+        tx1 = 0x6B;
+        tx2 = 0xCA;
+        goto cond13;
+    case 30:
+        gp1 = 0x25;
+        gp2 = 0xCB;
+        tx1 = 0x0;
+        tx2 = 0xC6;
+        goto cond13;
+    case 31:
+        gp1 = 0x25;
+        gp2 = 0xCB;
+        tx1 = 0x66;
+        tx2 = 0xC7;
+        goto cond13;
+    case 32:
+        gp1 = 0x25;
+        gp2 = 0xCB;
+        tx1 = 0x68;
+        tx2 = 0x2B;
+        goto cond13;
+    case 33:
+        gp1 = 0x25;
+        gp2 = 0xCB;
+        tx1 = 0x67;
+        tx2 = 0xC8;
+        goto cond13;
+    case 34:
+        gp1 = 0x25;
+        gp2 = 0xCB;
+        tx1 = 0x69;
+        tx2 = 0xC9;
+    cond13:
+        gp = new ccParticleGenerator(&particleGeneratorTbl[gp1], 0, 0, 0, 0);
+        SetTexMod(gp, tx1);
+        __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+        pos[2] += 0.5f * head;
+        sceVu0CopyVector(gp->offset, pos);
+        SetSyncPos(gp, PosOf(cp));
+        if (!ccCheckParticleGenerator(gp)) {
+            gp->killFlag = 1;
+        }
+        ccParticleCtrlAddGenerator(gp);
+        gene[0] = gp;
+        gp = new ccParticleGenerator(&particleGeneratorTbl[gp2], 0, 0, 0, 0);
+        SetTexMod(gp, tx2);
+        __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+        pos[2] += 0.5f * head;
+        sceVu0CopyVector(gp->offset, pos);
+        SetSyncPos(gp, PosOf(cp));
+        if (!ccCheckParticleGenerator(gp)) {
+            gp->killFlag = 1;
+        }
+        ccParticleCtrlAddGenerator(gp);
+        gene[1] = gp;
+        break;
+    case 21:
+        tx1 = 0x76;
+        goto cond20;
+    case 20:
+        tx1 = 0x77;
+    cond20:
+        gp = new ccParticleGenerator(&particleGeneratorTbl[0xCD], 0, 0, 0, 0);
+        SetTexMod(gp, tx1);
+        __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+        pos[2] += head;
+        sceVu0CopyVector(gp->offset, pos);
+        SetSyncPos(gp, PosOf(cp));
+        if (!ccCheckParticleGenerator(gp)) {
+            gp->killFlag = 1;
+        }
+        ccParticleCtrlAddGenerator(gp);
+        gene[4] = gp;
+        goto def;
+    case -1:
+        for (i = 0; i < 2; i++) {
+            gp = new ccParticleGenerator(&particleGeneratorTbl[0xD1], &particleForceFieldTbl[i + 0x69], &particleForceFieldTbl[i + 0x6B], 0, 0);
+            __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+            pos[2] += head;
+            sceVu0CopyVector(gp->offset, pos);
+            SetSyncPos(gp, PosOf(cp));
+            if (!ccCheckParticleGenerator(gp)) {
+                gp->killFlag = 1;
+            }
+            ccParticleCtrlAddGenerator(gp);
+            gene[i] = gp;
+        }
+        gp = new ccParticleGenerator(&particleGeneratorTbl[0xD2], 0, 0, 0, 0);
+        __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+        pos[2] += 50.0f + head;
+        sceVu0CopyVector(gp->offset, pos);
+        SetSyncPos(gp, PosOf(cp));
+        if (!ccCheckParticleGenerator(gp)) {
+            gp->killFlag = 1;
+        }
+        ccParticleCtrlAddGenerator(gp);
+        gene[2] = gp;
+        break;
+    default:
+    def:
+        for (i = 0; i < 4; i++) {
+            if (ep->geneNum[i] != -1) {
+                gp = new ccParticleGenerator(&particleGeneratorTbl[ep->geneNum[i]], 0, 0, 0, 0);
+                if (gp->gSyncFlag) {
+                    __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+                    pos[2] = ep->offset[i];
+                    if (ep->sync[i] == 2) {
+                        pos[2] += head;
+                    }
+                    sceVu0CopyVector(gp->offset, pos);
+                    SetSyncPos(gp, PosOf(cp));
+                }
+                else {
+                    sceVu0CopyVector(pos, cp->pos);
+                    pos[2] += ep->offset[i];
+                    sceVu0CopyVector(gp->pos, pos);
+                }
+                if (!ccCheckParticleGenerator(gp)) {
+                    gp->killFlag = 1;
+                }
+                ccParticleCtrlAddGenerator(gp);
+                gene[i] = gp;
+            }
+        }
+        break;
+    }
+    switch (num) {
+    case 20:
+    case 21:
+    case 22:
+    case 23:
+    case 24:
+    case 25:
+    case 26:
+    case 27:
+    case 28:
+    case 29:
+    case 30:
+    case 31:
+    case 32:
+    case 33:
+    case 34:
+        eff = effAbilityUp(cp, num);
+        if (eff) {
+            effSN = ((ccEffect*)eff)->sn;
+        }
+        break;
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+    case 14:
+    case 15:
+    case 16:
+    case 17:
+    case 18:
+        eff = effAbilityDown(cp, num);
+        if (eff) {
+            effSN = ((ccEffect*)eff)->sn;
+        }
+        break;
+    }
+}
 // now is 0 to fade the generators out, or -1 to remove them at once.
 ccConditionEffect::~ccConditionEffect()
 {
