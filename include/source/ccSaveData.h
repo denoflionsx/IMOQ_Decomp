@@ -172,6 +172,9 @@ public:
     // Provisional header boundary: extra declarations change MWCC literal ordering.
     void SetSoundEnv();
 #endif
+#if defined(CCSAVEDATA_EVENT_ENTRY) && !defined(SDMNG_IMPL)
+    void ClearEventEntry(int num);
+#endif
 #ifdef CCSAVEDATA_ITEM_NUM
     int GetItemNum(int pid, int ca, int iid);
 #endif

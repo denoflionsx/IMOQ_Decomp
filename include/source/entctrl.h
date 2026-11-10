@@ -98,6 +98,15 @@ public:
     void deleteEventEntry(ccEntryParam* ep);
     void entryCircleObject(ccEntryObj* obj);
     void entryEnemyObject(ccEntryObj* obj);
+    void deleteAllObject();
+    void deleteEnemy(ccEntryObj* obj);
+    void deleteAllEnemy();
+    void deleteMagicCircle(ccEntryObj* obj);
+    void deleteAllMagicCircle();
+    void deleteGimmick(ccEntryObj* obj);
+    void deleteAllGimmick();
+    void deleteNpc(ccEntryObj* obj);
+    void deleteAllNpc();
 }; /* size 0x40 */
 typedef char check_size_ccEntryCtrl[sizeof(ccEntryCtrl) == 0x40 ? 1 : -1];
 
