@@ -7,10 +7,35 @@
 #include "source/dtmenu.h"
 #include "source/mother.h"
 #include "source/party.h"
+#include "source/menuwin.h"
 #include "system/font.h"
+#include "system/libcc3d.h"
+#include "system/libccs2.h"
+#include "system/sprite.h"
 #include "system/syslayer.h"
+#include "system/system.h"
+#include "system/thread.h"
+
+class ccStrParty {
+public:
+    /* 0x00 */ ccClump* cmp[3];
+    /* 0x0C */ ccAnm* anm[3];
+}; /* size 0x18 */
+
+extern ccMenuList menuList[89];
 
 void fontOnFlip();
+void fontOffFlip();
+char** ccCheckMenuFaceName(int n);
+static void ccThStrPartyDelete(void* t);
+
+// Inferred inline API; the name is ours. Releases one flip hold on a layer.
+static inline void OnFlip(ccLayer* l)
+{
+    if (--l->flipFlag < 0) {
+        l->flipFlag = 0;
+    }
+}
 
 static void ccThMenuDelete(void* m);
 static void ccThMenuDeleteInstant(void* m);
@@ -138,13 +163,48 @@ void ccMenuCtrl::StillOff()
     fontOnFlip();
     menuLayer->OnFlipExcept();
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", StillOn__10ccMenuCtrlFv);
+// Freezes the scene behind the menu: stops layer flipping except for the menu's own layers.
+void ccMenuCtrl::StillOn()
+{
+    still = 1;
+    fontOffFlip();
+    menuLayer->OffFlipExcept();
+    OnFlip(menuNoiz->noizLayer);
+    OnFlip(&ccSys->stillLayer);
+    OnFlip(game->layer);
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", OpenMenu__10ccMenuCtrlFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", OpenMenuNWD__10ccMenuCtrlFi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", CloseMenu__10ccMenuCtrlFv);
+void ccMenuCtrl::CloseMenu()
+{
+    menuNext = -1;
+    menuStatus = 3;
+    bgStatus = 3;
+    if (still == 1) {
+        ccWakeAllThread();
+        Disp();
+        ccBreathThread(1);
+        StillOff();
+    }
+    else {
+        Disp();
+        ccBreathThread(1);
+    }
+    firstTime = 0;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", CloseMenuDisp__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ChangeMenu__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ChangeMenu__10ccMenuCtrlFi);
+void ccMenuCtrl::ChangeMenu(int m)
+{
+    menuNext = m;
+    menuList[menuNext].prev = menu;
+    proccess = 0;
+    waitCount = 0;
+    menuStatus = 3;
+    firstTime = 0;
+    menuWindow->InitCursol(1);
+    menuWindowPr->InitCursol(1);
+}
 // The open menu, or 88 while a menu change is pending.
 int ccMenuCtrl::CheckMenuType()
 {
@@ -159,10 +219,37 @@ int ccMenuCtrl::CheckMenuType()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", Select__10ccMenuCtrlFiii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SelectScr__10ccMenuCtrlFiii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SelectXY__10ccMenuCtrlFiiiiiii);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SetMenuFace__10ccMenuCtrlFi);
+void ccMenuCtrl::SetMenuFace(int code)
+{
+    int num;
+    char** strC;
+
+    num = ccPartyManager.CheckMemberID(code);
+    if (num != -1) {
+        strC = ccCheckMenuFaceName(code);
+        if (strC) {
+            menuFace[num]->SetTex(strC[0], strC[1], 1);
+        }
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SetMerchantCamera__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SetFountainCamera__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SetProtect__10ccMenuCtrlFiP6ccChar);
+// Shows protect marker pn on c for 60 frames, in the first free slot.
+void ccMenuCtrl::SetProtect(int pn, ccChar* c)
+{
+    int i;
+
+    if (!c->condition.dead) {
+        for (i = 0; i < 12; i++) {
+            if (!protectCnt[i]) {
+                protectCnt[i] = 60;
+                protect[i] = pn;
+                protectChar[i] = c;
+                break;
+            }
+        }
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SetSkillList__10ccMenuCtrlFiiPsi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SetItemList__10ccMenuCtrlFiiP10ccItemListi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SetImportantItemList__10ccMenuCtrlFiP10ccItemListi);
@@ -437,7 +524,53 @@ char** ccCheckMenuFaceNameParty(int n)
     }
     return &menuFaceCcsList[id * 2];
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ccGetParamColor__Fii);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ccGetNowMaxColor__Fii);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ccThStrPartyDelete__FPv);
+// Colour for a stat shown against its base: 20 when raised, 23 when lowered, 7 when equal.
+int ccGetParamColor(int n0, int n1)
+{
+    if (n0 > 990) {
+        n0 = 990;
+    }
+    if (n1 > 990) {
+        n1 = 990;
+    }
+    if (n0 > n1) {
+        return 20;
+    }
+    if (n0 < n1) {
+        return 23;
+    }
+    return 7;
+}
+// Gauge colour by the percentage n is of m.
+int ccGetNowMaxColor(int n, int m)
+{
+    int col;
+
+    n = n * 100 / m;
+    if (n < 20) {
+        col = 2;
+    }
+    else if (n < 40) {
+        col = 23;
+    }
+    else if (n < 60) {
+        col = 6;
+    }
+    else {
+        col = 22;
+    }
+    return col;
+}
+static void ccThStrPartyDelete(void* t)
+{
+    ccStrParty* wk;
+    int i;
+
+    wk = (ccStrParty*)t;
+    for (i = 0; i < 3; i++) {
+        delete wk->anm[i];
+        delete wk->cmp[i];
+    }
+    delete wk;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ccThStrParty__FP6ccTscb);
