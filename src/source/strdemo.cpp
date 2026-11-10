@@ -550,6 +550,12 @@ public:
     ccCoord* SetObj(unsigned int eventNum);
 }; /* size 0xC */
 
+// Inferred inline API; the name is ours.
+static inline void SetSceneFog(ccStream* ccs)
+{
+    ccs->drawEnv->SetFog(200.0f, 7000.0f, 0x141E00);
+}
+
 // Inferred inline API for scene-local object exclusion lists. The name is ours.
 static inline void DisableSceneFog(ccStream* ccs, char** names)
 {
@@ -2444,7 +2450,6 @@ static void Func_str0581(ccTscb* tscb)
 INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0581__FP6ccTscb);
 #endif
 
-#ifdef NON_MATCHING
 static void Func_str0090(ccTscb* tscb)
 {
     ccStream* ccs;
@@ -2462,8 +2467,8 @@ static void Func_str0090(ccTscb* tscb)
     fd = ectrl->fd;
     bs = ectrl->bs;
     br = ectrl->br;
-    ccs->drawEnv->SetFog(200.0f, 7000.0f, 0x141E00);
-    while (!tscb->param[1] && (ccs->state & 0x40)) {
+    SetSceneFog(ccs);
+    while (tscb->param[1] == 0 && (ccs->state & 0x40)) {
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
             case 5:
@@ -2486,9 +2491,6 @@ static void Func_str0090(ccTscb* tscb)
     delete ectrl;
     ccDeleteThread(tscb);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0090__FP6ccTscb);
-#endif
 
 static const sceVu0FVECTOR hitRot0301[1] = { { 0.0f, 30.0f, 180.0f, 0.0f } };
 static void Func_str0301(ccTscb* tscb)
@@ -2613,7 +2615,6 @@ static void Func_str0305(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
-#ifdef NON_MATCHING
 static void Func_str0110(ccTscb* tscb)
 {
     ccStream* ccs;
@@ -2631,7 +2632,7 @@ static void Func_str0110(ccTscb* tscb)
     fd = ectrl->fd;
     bs = ectrl->bs;
     br = ectrl->br;
-    ccs->drawEnv->SetFog(200.0f, 7000.0f, 0x141E00);
+    SetSceneFog(ccs);
     while (!tscb->param[1] && (ccs->state & 0x40)) {
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
@@ -2646,7 +2647,7 @@ static void Func_str0110(ccTscb* tscb)
                 bs->FadeIn(32);
                 break;
             case 16:
-                bs->flag = 2;
+                bs->SetFlag(2);
                 break;
             case 25:
                 bs->Enable(1.02f, 0.0f, 0x40808080);
@@ -2657,17 +2658,17 @@ static void Func_str0110(ccTscb* tscb)
                     rn->Enable();
                     break;
                 case 2:
-                    rn->flag = 0;
+                    rn->SetFlag(0);
                     break;
                 case 3:
                     ccs->drawEnv->SetFog(0.0f, 0.0f, 0.0f, 0.0f, 0);
-                    br->flag = 1;
+                    br->SetFlag(1);
                     break;
                 case 4:
-                    br->flag = 0;
+                    br->SetFlag(0);
                     break;
                 case 6:
-                    bs->flag = 2;
+                    bs->SetFlag(2);
                     break;
                 }
                 break;
@@ -2676,16 +2677,13 @@ static void Func_str0110(ccTscb* tscb)
         ectrl->Ctrl();
         tscb->Breath(1);
     }
-    bs->flag = 0;
+    bs->SetFlag(0);
     bs->execTime = 0;
     bs->fadeTime = 0;
     tscb->Breath(1);
     delete ectrl;
     ccDeleteThread(tscb);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0110__FP6ccTscb);
-#endif
 
 static const sceVu0FVECTOR hitRot0120a[3] = {
     { 0.0f, 30.0f, 180.0f, 0.0f },

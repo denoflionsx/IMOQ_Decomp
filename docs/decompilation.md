@@ -3062,11 +3062,10 @@ recovery before claiming shiftability.
 ### Stream demo integration
 
 `source/strdemo.cpp` reconstructs all 39 native bodies. Its partial integration
-links 25 exact functions and retains 14 guarded drafts. Compiler-only
-comparisons preserve 24 matches. `Func_str0120` reaches 99.816345% in the
-initial raw compilation and 100% in the mwccgap placeholder compilation used
-for linking; its linked image bytes also match retail. README includes those
-4,356 source bytes, which the raw-object progress report excludes.
+links 27 exact functions and retains 12 guarded drafts. Compiler-only
+comparisons preserve all 27: `Func_str0120`'s last blur call only disagreed in
+the raw compilation while `Func_str0110`, the function compiled before it, was
+still an assembly placeholder.
 The scene wrappers share particle, noise, blur, shade, fade, and reversal controls.
 Their inferred inline APIs, including `ccObjPartCreate0580::Create`, retain the
 native layouts; names absent from the retail records are ours.
@@ -3138,7 +3137,11 @@ call moves the nodes: `str9001` and `str7100` read the stop flag through
 `GetParam(tscb, 1)`, `str7100` declares its locals with initializers and drops
 the note loop's `!= 0`, `str0120` uses `SetFlag` for every flag write, and
 `str0301` spells its stop test `== 0`, which settles `str0305`'s blur call.
-`str0110` still loads its fog distances in the opposite order. `str9000`'s
+`str0090` and `str0110` set the same fog through the inferred `SetSceneFog`
+helper: its constants are parsed once, in the helper body, and both callers then
+load the far distance first as retail does; with the call written out, each
+script's own literals come out near-first. `str0110` also uses `SetFlag` for
+every flag write and `str0090` spells its stop test `== 0`. `str9000`'s
 `BossSkillName` constructor keeps the table pointer in a local, as retail's
 saved register shows, but retail places the null-initializing block directly
 after the `game` test and branches back into it from the status tests; no
