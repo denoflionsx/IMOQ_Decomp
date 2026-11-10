@@ -2782,7 +2782,27 @@ Its upper bound tests preserve retail's behavior for NaNs. The `ls` and
 `le` initializers are source-owned writable data; earlier data fallbacks
 precede function definitions to retain their order.
 
-`SetCenter` remains guarded for large member-address formation.
+`SetCenter` stores `field->mx` and `field->my` through offsets formed as values
+(`lui`/`ori`, load `field`, `addu`, `sw 0(reg)`) where `AddCenter` uses `$at`
+addressing for the neighbouring members. MWCC emits that form for the first
+access to a member beyond the 16-bit range whenever the function accesses the
+same member address again later; a lone access always folds into `lui $at`.
+Matched boss code shows both halves: `stageLayer = new ccLayer` followed by
+`stageLayer->Init(...)`, and `ccBoss::Main`'s tests of
+`bReserveForbidMenu` ahead of its clears. A stand-alone model reproduces it for
+`this`-relative and pointer-relative members, for stores and loads alike, and
+keeps the form when the later access is dead. Arena position (25 shifts), 24
+optimizer pragmas, pointer, reference, setter, array and chained-assignment
+spellings never produce it.
+
+`SetCenter` has no second access in retail, so the original read both members
+again into values that were discarded. Retail's debug records list float
+`addx` and `addy` without a location, which fits dead receivers. Reading the
+two members into them after both stores is exact in the compiler-only and
+placeholder objects with identical debug records; so are the forms that scale
+or subtract the values first, so the discarded expression cannot be recovered.
+The draft stays guarded with the reads labeled until that reconstruction is
+accepted.
 
 `SetCover` needed only its table: `SmallMeshName` is a C definition of typed
 `NAME_TABLE` rows over the still fallback-backed `SmallCoverMesh_*` arrays,
