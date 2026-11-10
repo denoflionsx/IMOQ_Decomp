@@ -110,6 +110,7 @@ extern char* dialogOnOff;
 extern char* fountainNameStr;
 extern char* breedingMenuStr;
 extern char* shopStr;
+extern char* chatMenuTag;
 extern char* gtMenuInfo;
 extern char* gtTownMenuHelp[];
 extern char* gtTownMenuWarn;
@@ -556,6 +557,11 @@ static inline void SetInstantFunc(ccTscb* t, void (*f)(void*), void* p)
 static inline int OpenReqNum(ccMenuCtrl* m)
 {
     return m->openReqNum;
+}
+
+static inline int TacticsOf(ccSaveData* s)
+{
+    return s->tactics;
 }
 
 static inline char* TitleOf(ccMenuList* ml)
@@ -2342,7 +2348,9 @@ void ccMenuCtrl::SetPlItemList(int ca, ccItemList* itlist, int flag)
         }
     }
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", btInChatAct);
+// Tactics value for each order on the strategy page (orders 8..11). ChatMenu still links from
+// assembly and refers to this by name, so it keeps external linkage for now.
+int btInChatAct[12] = { 0, 16, 17, 18, 15, 13, 14, 19, 7, 8, 9, 10 };
 // Prizes for the time ranking, first place first, as category << 16 | ID.
 static int timeIdolItem[5] = { 0x00000040, 0x00090042, 0x00080041, 0x00070042, 0x00060043 };
 // Hands num items to a party member. Scrolls are used at once (returns 2); better equipment
@@ -3012,7 +3020,140 @@ void ccMenuCtrl::SystemMenu()
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ChatMenu__10ccMenuCtrlFv);
+#ifdef NON_MATCHING
+// Party command pages: skill orders, tactics (the current one highlighted) and members.
+// While a target is being picked the skill-usage page shows only its first two orders.
+void ccMenuCtrl::ChatMenuDisp()
+{
+    ccMenuList* ml;
+    char str[177];
+    int y;
+    int i;
+    int mn;
+
+    ml = &menuList[menu];
+    y = 0;
+    i = 0;
+    if (kanjiAlpha <= 0) {
+        return;
+    }
+    switch (exceptionDisp) {
+    case 1:
+        menuKanji->Extract(ccKanjiStrSeparate(chatMenuTag, ml->page + 1));
+        switch (ml->page) {
+        case 0:
+            for (; i < 2; i++) {
+                if (reverseHead & (1 << i)) {
+                    settingKanji[i]->SetColor(0);
+                }
+                else {
+                    settingKanji[i]->SetColor(7);
+                }
+                settingKanji[i]->SetAlpha(kanjiAlpha);
+                settingKanji[i]->SetPos(53.0f, i * 20 + 112);
+                settingKanji[i]->Disp(ccKanjiStrSeparate(chatMenuStr, i + 16));
+                settingKanjiSend[i] = 0;
+            }
+            break;
+        case 1:
+            {
+                ccChar* cmnd;
+
+                for (i = 1; i < 3; i++) {
+                    cmnd = ccPartyManager.memberChar[i];
+                    if (cmnd) {
+                        str[0] = 0;
+                        ccKanjiStrcat(str, cmnd->base->name, 16);
+                        settingKanji[y]->Extract(str);
+                        if (reverseHead & (1 << y)) {
+                            settingKanji[y]->SetColor(0);
+                        }
+                        else {
+                            settingKanji[y]->SetColor(7);
+                        }
+                        settingKanji[y]->SetAlpha(kanjiAlpha);
+                        settingKanji[y]->SetClm(16, 0, 0, 1);
+                        settingKanji[y]->SetPos(53.0f, y * 20 + 112);
+                        settingKanji[y]->MakePacket(0, 1);
+                        y++;
+                    }
+                }
+            }
+            break;
+        }
+        break;
+    case 2:
+        menuKanji->Extract(ccKanjiStrSeparate(chatMenuTag, ml->page));
+        switch (ml->page) {
+        case 0:
+            mn = 8;
+            if (game->area != 2 || (game->area == 2 && (worldman->GetDungeonType() == 8 || worldman->GetDungeonType() == 9)) || game->inBattle || !eventMng->CheckOperate(14, 1)) {
+                mn = 7;
+            }
+            for (i = 0; i < mn; i++) {
+                if (reverseHead & (1 << i)) {
+                    settingKanji[y]->SetColor(0);
+                }
+                else {
+                    settingKanji[y]->SetColor(7);
+                }
+                settingKanji[y]->SetAlpha(kanjiAlpha);
+                settingKanji[y]->SetPos(53.0f, y * 20 + 112);
+                settingKanji[y]->Disp(ccKanjiStrSeparate(chatMenuStr, i));
+                settingKanjiSend[y] = 0;
+                y++;
+            }
+            break;
+        case 1:
+            for (i = 8; i < 12; i++) {
+                if (reverseHead & (1 << i)) {
+                    settingKanji[y]->SetColor(0);
+                }
+                else if (btInChatAct[i] == TacticsOf(saveData)) {
+                    settingKanji[y]->SetColor(6);
+                }
+                else {
+                    settingKanji[y]->SetColor(7);
+                }
+                settingKanji[y]->SetAlpha(kanjiAlpha);
+                settingKanji[y]->SetPos(53.0f, y * 20 + 112);
+                settingKanji[y]->Disp(ccKanjiStrSeparate(chatMenuStr, i));
+                settingKanjiSend[y] = 0;
+                y++;
+            }
+            break;
+        case 2:
+            {
+                ccChar* cmnd;
+
+                for (i = 1; i < 3; i++) {
+                    cmnd = ccPartyManager.memberChar[i];
+                    if (cmnd) {
+                        str[0] = 0;
+                        ccKanjiStrcat(str, cmnd->base->name, 16);
+                        settingKanji[y]->Extract(str);
+                        if (reverseHead & (1 << y)) {
+                            settingKanji[y]->SetColor(0);
+                        }
+                        else {
+                            settingKanji[y]->SetColor(7);
+                        }
+                        settingKanji[y]->SetAlpha(kanjiAlpha);
+                        settingKanji[y]->SetClm(16, 0, 0, 1);
+                        settingKanji[y]->SetPos(53.0f, y * 20 + 112);
+                        settingKanji[y]->MakePacket(0, 1);
+                        y++;
+                    }
+                }
+            }
+            break;
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ChatMenuDisp__10ccMenuCtrlFv);
+#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ChatMenu1__10ccMenuCtrlFv);
 // Picks the skill a party member is ordered to use.
 void ccMenuCtrl::ChatMenu2()
