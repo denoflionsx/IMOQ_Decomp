@@ -3064,8 +3064,8 @@ recovery before claiming shiftability.
 ### Stream demo integration
 
 `source/strdemo.cpp` reconstructs all 39 native bodies. Its partial integration
-links 29 exact functions and retains 10 guarded drafts. Compiler-only
-comparisons preserve 28: `Func_str0300`'s first blur call matches in the
+links 30 exact functions and retains 9 guarded drafts. Compiler-only
+comparisons preserve 29: `Func_str0300`'s first blur call matches in the
 mwccgap placeholder compilation used for linking but loads its scale first in
 the raw compilation, because `str0001` and `str0150`, the functions compiled
 before it, are still assembly placeholders. `Func_str0120` differed the same
@@ -3088,6 +3088,14 @@ The shared scene-stream lookup copies the name into a 16-byte buffer, which
 gives `str0580` and `str0581` retail's frame size. `str0581` lists its frame
 cases as 1050, 1155, 2 and tests the event-object type with a one-case
 `switch`; that draft also has retail's length now.
+
+`ccObjPartCreate0580::Ctrl` clears its work vectors through an inline-assembly
+`sq` helper, as enesub and effect do. That statement keeps `ccSpadAlloc`'s size
+arithmetic unfolded inside the birth loop and settles the saved registers; the
+128-bit cast assignment folds the size and differs in most rows. The new part
+joins its group through `ccPartList::Link`, which loads the group once.
+`ccEffPart0580::Create` keeps the four list statements written out: using the
+helper there still matches but changes `str0090`'s later float order.
 `str0120` deliberately uses its three-entry hit rotation table for both event
 ranges; the second counter can advance beyond that table, as in retail.
 
