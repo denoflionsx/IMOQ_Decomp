@@ -3257,7 +3257,7 @@ constructor's inline definition is kept separate from the shared class declarati
 
 `source/evmng.cpp` reconstructs all 51 native bodies, including the event
 condition reader and the 166-command execution loop. Its partial integration
-links 36 compiler-exact functions (9,536 retail bytes) and retains 15 guarded
+links 37 compiler-exact functions (10,152 retail bytes) and retains 14 guarded
 drafts. Compiler-only and mwccgap placeholder comparisons independently
 preserve the selected matches. The linked main image also matches retail.
 
@@ -3335,3 +3335,7 @@ The guarded condition reader uses the verified game-scene, event-status, and
 flag accessors from `CheckCurrentOpen`. Its BBS state check uses the `SaveOf`
 and `BbsFlag` inline APIs from the matched BBS controller. These changes improve
 the draft comparison; `CheckOpen` remains an assembly fallback in the link.
+
+`ccStartEvent` uses the existing `SaveOf` accessor for saved-state updates,
+following the matched BBS controller. Its inline boundary preserves the native
+temporary lifetimes in the clear-count loop and crisis flag write.

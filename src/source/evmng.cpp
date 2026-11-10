@@ -6563,14 +6563,13 @@ void ccDisableThEvent()
     SetEnablePhase(eventMng, -1);
 }
 
-#ifdef NON_MATCHING
 void ccStartEvent(int vol, int sf)
 {
     int i;
     int grp;
 
     for (i = 1; i < vol; i++) {
-        saveData->clearFlag++;
+        SaveOf()->clearFlag++;
     }
     grp = 0;
     if (vol >= 2) {
@@ -6578,7 +6577,7 @@ void ccStartEvent(int vol, int sf)
             ccEventFlagSet(grp);
         }
         if (!sf) {
-            saveData->eventFlag[62] |= 0x4000000000000000L;
+            SaveOf()->eventFlag[62] |= 0x4000000000000000L;
         }
         else {
             for (grp = 50; grp < 100; grp++) {
@@ -6588,12 +6587,12 @@ void ccStartEvent(int vol, int sf)
         grp = 100;
     }
     if (vol >= 3) {
-        saveData->crisis = 1;
+        SaveOf()->crisis = 1;
         for (grp = 100; grp < 150; grp++) {
             ccEventFlagSet(grp);
         }
         if (!sf) {
-            saveData->eventFlag[163] |= 0x4000000000000000L;
+            SaveOf()->eventFlag[163] |= 0x4000000000000000L;
         }
         else {
             for (grp = 150; grp < 200; grp++) {
@@ -6607,7 +6606,7 @@ void ccStartEvent(int vol, int sf)
             ccEventFlagSet(grp);
         }
         if (!sf) {
-            saveData->eventFlag[263] |= 0x4000000000000000L;
+            SaveOf()->eventFlag[263] |= 0x4000000000000000L;
         }
         else {
             for (grp = 250; grp < 300; grp++) {
@@ -6616,11 +6615,8 @@ void ccStartEvent(int vol, int sf)
         }
         grp = 300;
     }
-    saveData->eventFlag[grp] |= 0x4000000000000000L;
+    SaveOf()->eventFlag[grp] |= 0x4000000000000000L;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", ccStartEvent__Fii);
-#endif
 
 void ccStartEventConvert()
 {
