@@ -2022,10 +2022,10 @@ void ccBoss02::EnemyAttack()
     ChangeAction(5, 3, 4);
 }
 
-#ifdef NON_MATCHING
-static inline void FullScreenFlash(int time, int color)
+// Inferred inline API; the name is ours.
+static inline void FlashRect(int time, int color, float x, float y, float h)
 {
-    scFadeDef->EntryFlash(time, color, 0.0f, 0.0f, 512.0f, 384.0f);
+    scFadeDef->EntryFlash(time, color, x, y, 512.0f, h);
 }
 
 void ccBoss02::AllAttack()
@@ -2053,7 +2053,7 @@ void ccBoss02::AllAttack()
         if (temphi) {
             moveVector[2] = -100.0f;
         }
-        return;
+        break;
     case 2: {
         int range = SkAtk->targetRange;
         for (int i = 0; i < 3; i++) {
@@ -2071,7 +2071,7 @@ void ccBoss02::AllAttack()
             bossCam->QuakeCam(QuakeVector);
         }
         if (actCount == 3) {
-            FullScreenFlash(30, 0x80FFFFFF);
+            FlashRect(30, 0x80FFFFFF, 0.0f, 0.0f, 384.0f);
             ccBossEffWaveShockCreate(pos, dirc, 1.0f);
             EnyFlg = 0;
         }
@@ -2120,9 +2120,6 @@ void ccBoss02::AllAttack()
     }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", AllAttack__8ccBoss02Fv);
-#endif
 
 void ccBoss02::IceAttack()
 {
