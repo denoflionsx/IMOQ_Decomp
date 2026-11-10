@@ -7219,7 +7219,7 @@ static inline ccEffect* effTransferRingStr(float* pos, float offZ, ccLayer* laye
 }
 
 #ifdef NON_MATCHING
-// Retail colors the particle and ring locals differently and hoists the zoom constant.
+// Retail colors the particle and ring locals differently.
 void ccEffect::MainStr()
 {
     class S {
@@ -7295,9 +7295,11 @@ void ccEffect::MainStr()
         int zoomTime = 10;
         int fadeInTime = 10;
         int fadeOutTime = 5;
+        float sc = 1.0f;
 
         if (cnt < zoomTime) {
-            sceVu0ScaleVector(scale, oneVector, zoomStart + ((1.0f - zoomStart) * cnt) / zoomTime);
+            sc = zoomStart + ((1.0f - zoomStart) * cnt) / zoomTime;
+            sceVu0ScaleVector(scale, oneVector, sc);
         }
         else if (cnt == zoomTime) {
             sceVu0CopyVector(scale, oneVector);
@@ -7378,11 +7380,11 @@ void ccEffect::MainStr()
     case -1:
         if (cnt < 2) {
             int i;
-            ccParticle* p;
+            int n;
             float f;
             float fc[4];
             float mat[4][4];
-            int n;
+            ccParticle* p;
 
             for (i = 0; i < 5; i++) {
                 p = ccParticleSetup(0x66, pos, 12, 0, 0);
