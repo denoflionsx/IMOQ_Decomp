@@ -2170,6 +2170,11 @@ static inline void SetSyncRot(ccParticleGenerator* gp, float* rot)
     gp->syncRot = rot;
 }
 
+static inline void SetDistSW(ccParticleGenerator* gp, int enabled)
+{
+    gp->distSW = enabled;
+}
+
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1514_6AA518);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1515_6AA528);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1596_6AA538);
@@ -2446,11 +2451,10 @@ ccBossEffLightningMissile::~ccBossEffLightningMissile()
 }
 
 
-#ifdef NON_MATCHING
 ccBossEffLightningMissile::ccBossEffLightningMissile(float (*vec)[4], int ModelFlg, int (*func)(float*, int), ccBossCam* Cam)
 {
-    char* CMPSTR;
     char* ANMSTR;
+    char* CMPSTR;
     t = 0.0f;
     EnyFlg = 0;
     Enyint = 0;
@@ -2477,12 +2481,12 @@ ccBossEffLightningMissile::ccBossEffLightningMissile(float (*vec)[4], int ModelF
     Pgp = new ccParticleGenerator(&MissileSmokeGenerator[1], &MissileSmokeForceField[12], 0, 0, 0);
     SetSyncPos(Pgp, Pos);
     SetSyncRot(Pgp, Rot);
-    Pgp->distSW = 0;
+    SetDistSW(Pgp, 0);
     Pgp2 = new ccParticleGenerator(&MissileSmokeGenerator[2], &MissileSmokeForceField[1], 0, 0, 0);
     SetSyncPos(Pgp2, Pos);
     SetSyncRot(Pgp2, Rot);
     if (Pgp2) {
-        Pgp2->distSW = 0;
+        SetDistSW(Pgp2, 0);
     }
     if (Pgp) {
         startParticleGenerator(Pgp);
@@ -2493,9 +2497,6 @@ ccBossEffLightningMissile::ccBossEffLightningMissile(float (*vec)[4], int ModelF
     QuakeVector[1] = 10.0f;
     QuakeVector[2] = 10.0f;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __ct__25ccBossEffLightningMissileFPA4_fiPFPfi_iP9ccBossCam);
-#endif
 
 #ifdef NON_MATCHING
 void ccBossEffLightningMissile::Draw()
@@ -8777,8 +8778,8 @@ int ccBossEffLaserShotCreate(float* sp, float* ep, float v)
 inline ccBossEffLightBallShock::ccBossEffLightBallShock(float* pos)
 {
     ccStream* ccsc;
-    sceVu0FVECTOR param;
     sceVu0FVECTOR dirc;
+    sceVu0FVECTOR param;
 
     ccsc = ccStream::GetCCSAdrs("xeffect");
     m_dome = new ccClump(ccsc, "CMP_ex31exp1");
@@ -8786,23 +8787,20 @@ inline ccBossEffLightBallShock::ccBossEffLightBallShock(float* pos)
     m_actCount = 0;
     m_scale = 0.0f;
     sceVu0CopyVector(m_pos, pos);
-    ClearVector(param);
+    ClearVector(dirc);
     param[0] = 0.0f;
     param[1] = 0.6666667f;
     param[2] = 10.0f;
-    // Retail leaves the ring direction vector uninitialized.
     ccBossEffAutoSamonRingCreate(pos, dirc, param, 180);
     m_bEnabled = 1;
 }
 
-#ifdef NON_MATCHING
+#pragma inline_depth(6)
 int ccBossEffLightBallShockCreate(float* pos)
 {
     return RegisterBossEff(new ccBossEffLightBallShock(pos));
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", ccBossEffLightBallShockCreate__FPf);
-#endif
+#pragma inline_depth(4)
 
 int ccBossEffStarDustFlashCreate(float* pos, float* targetPos)
 {

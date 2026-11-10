@@ -3023,7 +3023,7 @@ overwriting the start of the adjacent fountain records.
 ### Boss effect integration
 
 `source/bosseff.cpp` reconstructs all 214 native bodies. Its partial integration
-links 200 compiler-exact functions and retains 14 guarded drafts. Both the raw
+links 202 compiler-exact functions and retains 12 guarded drafts. Both the raw
 compiler comparison and the mwccgap placeholder compilation preserve the matches.
 The 72-entry cinema-name table and its strings are source-owned with relocatable
 pointers. Cinema setup also owns its three field-specific CCS names. The remaining
@@ -3047,6 +3047,7 @@ parameter/local records. The thunder constructor retains the particle setup's
 
 The eruption, death-effect, and automatic-ring factories use scoped
 `inline_depth(4)` settings to expand their constructors.
+`ccBossEffLightBallShockCreate` uses depth 6 for its nested ring construction.
 `ccEffSamonRing::SetEnyFlg` is an inferred setter; its name is ours. The recovered
 model selector and wave factory share the assembly-owned asset-name pool through
 relocatable literal symbols.
@@ -3072,6 +3073,10 @@ The blur operations take color and scale by value, preserving retail's caller re
 The inferred `ccBossBlur::SetLayer` selects the default layer for null. Its definition
 follows the constructor, preserving retail's branch layout. Phantom's stream and view
 vector declarations follow its two particle loops, preserving retail's declaration order.
+
+`SetDistSW` is an inferred setter; its name is ours. The lightning missile
+constructor retains the unused `ANMSTR` declaration, which MWCC omits from debug
+records.
 
 The manager pointer, shared boss camera pointer, and blur callback's local static
 state are source-owned small BSS in main, in retail order. The recovered light,
