@@ -1530,9 +1530,13 @@ void ccThBossEffectDelete(void*);
 inline ccBossEffEruption::ccBossEffEruption(float* pos, short tex)
 {
     ccParticleGenerator* gp;
+    ccParticleGeneratorParam* pp;
+    ccParticleForceFieldParam* ff;
     float offset[4];
 
-    gp = new ccParticleGenerator(&g_eruptionGenerator, &g_eruptionForceField[0], &g_eruptionForceField[1], 0, 0);
+    pp = &g_eruptionGenerator;
+    ff = g_eruptionForceField;
+    gp = new ccParticleGenerator(pp, ff, ff + 1, 0, 0);
     sceVu0CopyVector(gp->pos, pos);
     ClearVector(offset);
     sceVu0CopyVector(gp->offset, offset);
@@ -8519,14 +8523,15 @@ void ccBossEffPhantom::Draw()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__16ccBossEffPhantomFv);
 #endif
 
-#ifdef NON_MATCHING
+#pragma inline_depth(4)
 int ccBossEffEruptionCreate(float* pos, short tex, float, float)
 {
-    return RegisterBossEff(new ccBossEffEruption(pos, tex));
+    ccBossEffEruption* eruption;
+
+    eruption = new ccBossEffEruption(pos, tex);
+    return RegisterBossEff(eruption);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", ccBossEffEruptionCreate__FPfsff);
-#endif
+#pragma inline_depth(smart)
 
 int ccBossEffThunderCreate(float* pos)
 {
