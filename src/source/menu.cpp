@@ -1074,7 +1074,41 @@ void ccMenuCtrl::VibrationMenu()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", VibrationMenuDisp__10ccMenuCtrlFv);
+void ccMenuCtrl::VibrationMenuDisp()
+{
+    ccMenuList* ml;
+    int n2;
+    int i;
+
+    ml = &menuList[menu];
+    n2 = ml->x;
+    menuWindow->SetPos(200.0f, 248.0f);
+    menuWindow->DispSquare(ml->x, ml->y, 0);
+    menuKanji->SetClm(16, 0, 0, 1);
+    for (i = 0; i < ml->y; i++) {
+        if (ml->select == i) {
+            menuWindow->DispSelectCursol(200.0f, i * 20 + 264, n2, ml->select, alpha, 3);
+        }
+        // The current setting is drawn in colour 6, the other in colour 7.
+        if (i == 0) {
+            if (saveData->vibration) {
+                menuKanji->SetColor(6);
+            }
+            else {
+                menuKanji->SetColor(7);
+            }
+        }
+        else if (!saveData->vibration) {
+            menuKanji->SetColor(6);
+        }
+        else {
+            menuKanji->SetColor(7);
+        }
+        menuKanji->SetAlpha(kanjiAlpha);
+        menuKanji->SetPos(214.0f, i * 20 + 264);
+        menuKanji->MakePacket(i, 1);
+    }
+}
 // Screen position adjustment; the list's sx/sy hold the offset biased by (48, 16).
 void ccMenuCtrl::ScreenMenu()
 {
@@ -1228,7 +1262,45 @@ void ccMenuCtrl::DataDrainDemoMenu()
         break;
     }
 }
+#ifdef NON_MATCHING
+void ccMenuCtrl::DataDrainDemoMenuDisp()
+{
+    ccMenuList* ml;
+    int n2;
+    int i;
+
+    ml = &menuList[menu];
+    n2 = ml->x;
+    menuWindow->SetPos(200.0f, 248.0f);
+    menuWindow->DispSquare(ml->x, ml->y, 0);
+    menuKanji->SetClm(16, 0, 0, 1);
+    for (i = 0; i < ml->y; i++) {
+        if (ml->select == i) {
+            menuWindow->DispSelectCursol(200.0f, i * 20 + 264, n2, ml->select, alpha, 3);
+        }
+        // The current setting is drawn in colour 6, the other in colour 7.
+        if (i == 0) {
+            if (saveData->drainDemo) {
+                menuKanji->SetColor(6);
+            }
+            else {
+                menuKanji->SetColor(7);
+            }
+        }
+        else if (!saveData->drainDemo) {
+            menuKanji->SetColor(6);
+        }
+        else {
+            menuKanji->SetColor(7);
+        }
+        menuKanji->SetAlpha(kanjiAlpha);
+        menuKanji->SetPos(214.0f, i * 20 + 264);
+        menuKanji->MakePacket(i, 1);
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", DataDrainDemoMenuDisp__10ccMenuCtrlFv);
+#endif
 void ccMenuCtrl::VoiceMenu()
 {
     ccMenuList* ml;
@@ -1274,7 +1346,41 @@ void ccMenuCtrl::VoiceMenu()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", VoiceMenuDisp__10ccMenuCtrlFv);
+void ccMenuCtrl::VoiceMenuDisp()
+{
+    ccMenuList* ml;
+    int n2;
+    int i;
+
+    ml = &menuList[menu];
+    n2 = ml->x;
+    menuWindow->SetPos(200.0f, 248.0f);
+    menuWindow->DispSquare(ml->x, ml->y, 0);
+    menuKanji->SetClm(16, 0, 0, 1);
+    for (i = 0; i < ml->y; i++) {
+        if (ml->select == i) {
+            menuWindow->DispSelectCursol(200.0f, i * 20 + 264, n2, ml->select, alpha, 3);
+        }
+        // The current setting is drawn in colour 6, the other in colour 7.
+        if (i == 0) {
+            if (saveData->voice == 1) {
+                menuKanji->SetColor(6);
+            }
+            else {
+                menuKanji->SetColor(7);
+            }
+        }
+        else if (!saveData->voice) {
+            menuKanji->SetColor(6);
+        }
+        else {
+            menuKanji->SetColor(7);
+        }
+        menuKanji->SetAlpha(kanjiAlpha);
+        menuKanji->SetPos(214.0f, i * 20 + 264);
+        menuKanji->MakePacket(i, 1);
+    }
+}
 void ccMenuCtrl::StrwinMenu()
 {
     ccMenuList* ml;
