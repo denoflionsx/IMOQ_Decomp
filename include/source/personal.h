@@ -307,6 +307,18 @@ public:
         }
         return 0;
     }
+    // Finds a queued message of class n addressed to r.
+    ccAISysMsg* SearchMessage(unsigned int n, unsigned short r)
+    {
+        int i;
+
+        for (i = 0; i < 16; i++) {
+            if (msgBuff[i].state && (msgBuff[i].name & 0xFFFF0000) == n && msgBuff[i].receiver == r) {
+                return &msgBuff[i];
+            }
+        }
+        return 0;
+    }
     void Deliver()
     {
         int i;
