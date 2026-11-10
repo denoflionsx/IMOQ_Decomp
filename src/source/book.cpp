@@ -866,7 +866,6 @@ void BOOK::CheckItemGet04()
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", PadControl04__4BOOKFv);
-#ifdef NON_MATCHING
 // Inferred inline APIs; the names are ours.
 static inline int NextFriend(CHARINFO* data, int n)
 {
@@ -898,37 +897,44 @@ static inline int PrevFriend(CHARINFO* data, int n)
     return -1;
 }
 
+// Steps the list cursor one row at a time until it reaches target.
 static inline void ScrollTo(SCROLL_INFO* s, int target)
 {
-    if (s->allIndex != target) {
-        if (s->allIndex > target) {
-            do {
-                if (s->pageIndex) {
-                    s->pageIndex--;
-                    s->allIndex--;
-                }
-                else if (s->allIndex) {
-                    s->allIndex--;
-                    s->pageTop--;
-                }
-            } while (s->allIndex != target);
+    if (s->allIndex == target) {
+        return;
+    }
+    if (s->allIndex > target) {
+        for (;;) {
+            if (s->pageIndex) {
+                s->pageIndex--;
+                s->allIndex--;
+            }
+            else if (s->allIndex) {
+                s->allIndex--;
+                s->pageTop--;
+            }
+            if (s->allIndex == target) {
+                return;
+            }
         }
-        else if (s->allIndex < target) {
-            do {
-                if (s->pageIndex != s->pageIndexNum - 1) {
-                    s->pageIndex++;
-                    s->allIndex++;
-                }
-                else if (s->allIndexNum - 1 != s->allIndex) {
-                    s->allIndex++;
-                    s->pageTop++;
-                }
-            } while (s->allIndex != target);
+    }
+    if (s->allIndex < target) {
+        for (;;) {
+            if (s->pageIndex != s->pageIndexNum - 1) {
+                s->pageIndex++;
+                s->allIndex++;
+            }
+            else if (s->allIndexNum - 1 != s->allIndex) {
+                s->allIndex++;
+                s->pageTop++;
+            }
+            if (s->allIndex == target) {
+                return;
+            }
         }
     }
 }
 
-// Retail has an extra nop after each branch over the scroll steps.
 void BOOK::PadControl05()
 {
     int i;
@@ -986,9 +992,6 @@ void BOOK::PadControl05()
         wait--;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", PadControl05__4BOOKFv);
-#endif
 void BOOK::CheckItemGet05()
 {
     if (wait == 1) {
