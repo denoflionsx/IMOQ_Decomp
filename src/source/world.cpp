@@ -1,6 +1,8 @@
 #include "include_asm.h"
 #include "source/field.h"
+#include "source/fieldmesh.h"
 #include "source/fractal.h"
+#include "source/snow.h"
 #include "source/world.h"
 #include "source/world_man.h"
 
@@ -11,8 +13,18 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawCircleOnMiniMap__5WORLDFii
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawDungeonOnMiniMap__5WORLDFiiPiPi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawHeightOnMiniMap__5WORLDFiiPiPif);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawMiniMap__5WORLDFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", __ct__5WORLDFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", __dt__5WORLDFv);
+WORLD::WORLD()
+{
+    worldman->GetWordParamPtr(0, 0, worldman->A);
+    worldman->GetWordParamPtr(0, 1, worldman->B);
+    worldman->GetWordParamPtr(0, 2, worldman->C);
+    isHacked = 2;
+    snowfirst = 0;
+}
+WORLD::~WORLD()
+{
+    Quit();
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", Quit__5WORLDFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", CalcObjectVertexColor__FPfP8ccStreamP5ccObjP14ccDistantLight);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit969_6F0B48);
@@ -1399,7 +1411,31 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawBG__5WORLDFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawObject__5WORLDFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawMesh__5WORLDFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawRain__5WORLDFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawSnow__5WORLDFv);
+void WORLD::DrawSnow()
+{
+    int i;
+    int weather;
+
+    weather = worldman->GetWeather();
+    if (weather == 4 || weather == 5) {
+        if (weather == 5) {
+            for (i = 0; i < 200; i++) {
+                snow[i]->Move();
+            }
+            for (i = 0; i < 200; i++) {
+                snow[i]->Draw();
+            }
+        }
+        else {
+            for (i = 0; i < 100; i++) {
+                snow[i]->Move();
+            }
+            for (i = 0; i < 100; i++) {
+                snow[i]->Draw();
+            }
+        }
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawEffect__5WORLDFv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4507);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4969);
@@ -1461,8 +1497,58 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5033);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5034);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5035);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", Draw__5WORLDFv);
+#ifdef NON_MATCHING
+// Retail forms the FIELD center offsets with lui/ori+addu instead of a folded base.
+void WORLD::SetCenter(float x, float y)
+{
+    float addy;
+    float addx;
+    int i;
+    int j;
+
+    ofs_x = x;
+    ofs_y = y;
+    addx = x / 600.0f;
+    field->mx = addx;
+    addy = y / 600.0f;
+    field->my = addy;
+    for (i = 0; i < 40; i++) {
+        for (j = 0; j < 40; j++) {
+            chip[i][j]->RelocateMesh(i, j);
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetCenter__5WORLDFff);
+#endif
+#ifdef NON_MATCHING
+// Code matches; the le/ls initializers would need C-owned .data ordering.
+void WORLD::AddCenter(float x, float y)
+{
+    float le[4] = { 0.0f, 0.0f, -100.0f, 0.0f };
+    float ls[4] = { 0.0f, 0.0f, 2000.0f, 0.0f };
+    int skip;
+
+    ofs_x += x;
+    ofs_y += y;
+    field->flagx = 0;
+    field->flagy = 0;
+    if (ofs_x > field->minx) {
+        ofs_x += field->maxx - field->minx;
+    }
+    else if (ofs_x < field->maxx) {
+        ofs_x += field->minx - field->maxx;
+    }
+    if (ofs_y > field->miny) {
+        ofs_y += field->maxy - field->miny;
+    }
+    else if (ofs_y < field->maxy) {
+        ofs_y += field->miny - field->maxy;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", AddCenter__5WORLDFff);
+#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", GetHeight__5WORLDFff);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetFood__5WORLDFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetSpecialObj__5WORLDFv);
@@ -1475,9 +1561,15 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetLake__5WORLDFP13FOBJECT_TAB
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetBaseObject__5WORLDFP13FOBJECT_TABLEi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetTreeObject__5WORLDFP13FOBJECT_TABLEi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetTreeObject_B__5WORLDFP13FOBJECT_TABLEi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetHackFlag__5WORLDFi);
+void WORLD::SetHackFlag(int f)
+{
+    isHacked = f;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawSteam__5WORLDFi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", ShowMap__5WORLDFv);
+void WORLD::ShowMap()
+{
+    mapFlag = 1;
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5612);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5613);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", pos$5951);
