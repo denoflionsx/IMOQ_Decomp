@@ -1,7 +1,7 @@
 #ifndef LIBCC3D_H
 #define LIBCC3D_H
 
-#if defined(LIBCC3D_IMPL) || defined(CCMODEL_RENDER_STATE)
+#if defined(LIBCC3D_IMPL) || defined(CCMODEL_RENDER_STATE) || defined(CCOBJ_RENDER_STATE)
 #include "system/renderstate.h"
 #endif
 
@@ -568,7 +568,7 @@ public:
     /* 0xA1 */ unsigned char partFlag;
     /* 0xA2 */ unsigned char dispSW;
 
-#if defined(LIBCCS2_IMPL) && !defined(LIBCC3D_IMPL)
+#if (defined(LIBCCS2_IMPL) || defined(CCOBJ_RENDER_STATE)) && !defined(LIBCC3D_IMPL)
     void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
 #endif
     int CheckBoundingBox();
