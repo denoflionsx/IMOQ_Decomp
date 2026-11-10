@@ -419,6 +419,15 @@ public:
 }; /* size 0x6 */
 typedef char check_size_ccModelDmaVertex[sizeof(ccModelDmaVertex) == 0x6 ? 1 : -1];
 
+class ccModelDmaNormal {
+public:
+    /* 0x00 */ signed char x;
+    /* 0x01 */ signed char y;
+    /* 0x02 */ signed char z;
+    /* 0x03 */ signed char s;
+}; /* size 0x4 */
+typedef char check_size_ccModelDmaNormal[sizeof(ccModelDmaNormal) == 0x4 ? 1 : -1];
+
 class ccModelDmaColor {
 public:
     /* 0x00 */ unsigned char r;
