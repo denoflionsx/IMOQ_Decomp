@@ -5098,7 +5098,7 @@ void ccBossEffIceBreak::Draw()
             m_proccess++;
             scFadeDef->EntryFlash(30, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
             tpos[2] += 100.0f;
-            dirc[0] = 0.0f;
+            ZeroVector(dirc);
             r[0] = 0.0f;
             r[1] = 1.5707964f;
             r[2] = -3.1415927f;
@@ -5113,19 +5113,22 @@ void ccBossEffIceBreak::Draw()
         }
         break;
     }
-    if (m_proccess == 2 || m_proccess == 1) {
+    switch (m_proccess) {
+    case 1:
+    case 2: {
         float pos[4];
         float scale[4];
         float dirc[4];
 
-        // Retail initializes only the first rotation component.
-        dirc[0] = 0.0f;
+        ZeroVector(dirc);
         scale[0] = scale[1] = scale[2] = m_scale;
         scale[3] = 1.0f;
         sceVu0CopyVector(pos, m_tPos);
         m_cmpIce->SetMatrix_PosRotZYXScale(pos, dirc, scale);
         m_cmpIce->SetTransparency(m_transparency);
         m_cmpIce->Draw();
+        break;
+    }
     }
 }
 #else
@@ -8596,7 +8599,7 @@ inline ccBossEffWaveShock::ccBossEffWaveShock(float* p, float s)
     RegisterBossEff(new ccBossEffEruption(pos, 158));
 }
 
-#ifdef NON_MATCHING
+#pragma inline_depth(5)
 int ccBossEffWaveShockCreate(float* pos, float* dirc, float scale)
 {
     ccSeOn3DNote(36, pos, 60);
@@ -8604,9 +8607,7 @@ int ccBossEffWaveShockCreate(float* pos, float* dirc, float scale)
     ccSeOn3DNote(56, pos, 60);
     return RegisterBossEff(new ccBossEffWaveShock(pos, scale));
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", ccBossEffWaveShockCreate__FPfPff);
-#endif
+#pragma inline_depth(smart)
 
 int ccBossEffMagicSquareCreate(float* pos, int Mode)
 {
