@@ -264,6 +264,9 @@ public:
     void ItemBoxMenuT();
     void TransFieldMenu();
     void AreaInfoMenu();
+
+    // Inferred inline API; the name is ours.
+    void BackMenu();
 #else
     void Disp();
     void CloseMenuDisp();
