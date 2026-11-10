@@ -34,6 +34,8 @@ extern ccChar* cmndPcRoot;
 extern int ocarinaUseFlag;
 extern int partyStrategy;
 extern int checkSkillOtherSPCFlag;
+extern int SkillDamageValueAttributeCritical;
+extern int SkillDamageValueAttributeGuard;
 extern int checkHealSkillOtherSPCFlag;
 
 // Chat lines per character, defined with the other party messages.
@@ -111,6 +113,8 @@ int ccCheckGtHack();
 // ccChar::CheckCharAttribute; common.h only declares the member for its own unit.
 extern "C" int CheckCharAttribute__6ccCharFi(ccChar*, int);
 int ccSkillRecoveryCheck(int sid);
+int ccSkillAttributeCheck(int id);
+int ccSkillDamageValue(ccChar* p, ccChar* tp, int sid);
 int ccAISysMsgReceiveTop(ccAIEntry* receiver, ccAISysMsg* message);
 int ccAISysMsgReceiveTail(ccAIEntry* receiver, ccAISysMsg* message);
 void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn);
@@ -4227,7 +4231,152 @@ int ccAI::CheckSkillMask()
 {
     return skillMask;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ccSkillDamageValue__FP6ccCharP6ccChari);
+// Estimates the damage of skill sid from p on tp, scaled by how well the skill suits p's job.
+// Also records whether the skill hits tp's weak or guarded attribute.
+int ccSkillDamageValue(ccChar* p, ccChar* tp, int sid)
+{
+    int dmg;
+    int tt;
+    int job;
+    float dmgRate;
+    int atr;
+
+    dmgRate = 1.0f;
+    SkillDamageValueAttributeCritical = 0;
+    SkillDamageValueAttributeGuard = 0;
+    if (ccCheckTarget(tp) == 0 || tp->condition.dead) {
+        return 0;
+    }
+    if ((p->base->type & 5) && (tp->base->type & 0xE0)) {
+        atr = ccSkillAttributeCheck(sid);
+        if (atr != -1) {
+            if (atr == CheckCharAttribute__6ccCharFi(tp, 1)) {
+                dmgRate = 2.0f;
+                SkillDamageValueAttributeCritical = 1;
+            }
+            else if (atr == CheckCharAttribute__6ccCharFi(tp, 0)) {
+                SkillDamageValueAttributeGuard = 1;
+            }
+        }
+    }
+    dmg = p->CalcBattleDamage(tp, sid, dmgRate, 0);
+    tt = ccGetSkillParam(sid)->type;
+    if (tt & 1) {
+        job = ((ccSpcParam*)p->personality)->job;
+        switch (job) {
+        case 0:
+            if (tt & 0x400) {
+                dmg *= 4;
+            }
+            else if (tt & 0x800) {
+                dmg *= 6;
+            }
+            else if (tt & 0x1000) {
+                dmg *= 16;
+            }
+            break;
+        case 1:
+            if (tt & 0x400) {
+                dmg *= 2;
+            }
+            else if (tt & 0x1000) {
+                dmg *= 4;
+            }
+            break;
+        case 2:
+            if (tt & 0x800) {
+                dmg *= 3;
+            }
+            else if (tt & 0x1000) {
+                dmg *= 3;
+            }
+            break;
+        case 3:
+            if (tt & 0x800) {
+                dmg *= 2;
+            }
+            break;
+        case 4:
+            if (tt & 0x400) {
+                dmg *= 3;
+            }
+            else if (tt & 0x800) {
+                dmg *= 4;
+            }
+            else if (tt & 0x1000) {
+                dmg *= 2;
+            }
+            break;
+        }
+    }
+    else if (tt & 2) {
+        switch (sid) {
+        case 194:
+        case 195:
+        case 196:
+            dmg *= sid - 192;
+            break;
+        case 226:
+        case 227:
+        case 228:
+            dmg *= sid - 224;
+            break;
+        case 258:
+        case 259:
+        case 260:
+            dmg *= sid - 256;
+            break;
+        case 274:
+        case 275:
+        case 276:
+            dmg *= sid - 272;
+            break;
+        case 197:
+        case 198:
+        case 199:
+        case 200:
+        case 209:
+        case 210:
+        case 211:
+        case 212:
+        case 229:
+        case 230:
+        case 231:
+        case 232:
+        case 241:
+        case 242:
+        case 243:
+        case 244:
+        case 261:
+        case 262:
+        case 263:
+        case 264:
+            dmg *= 9;
+            break;
+        case 202:
+        case 203:
+        case 204:
+            dmg *= sid - 200;
+            break;
+        case 218:
+        case 219:
+        case 220:
+            dmg *= sid - 216;
+            break;
+        case 250:
+        case 251:
+        case 252:
+            dmg *= sid - 248;
+            break;
+        case 282:
+        case 283:
+        case 284:
+            dmg *= sid - 280;
+            break;
+        }
+    }
+    return dmg;
+}
 // Finds another party member allowed and able to use skill sid, by casting or by item.
 ccChar* ccAI::CheckSkillOtherSPC(int sid)
 {
