@@ -3451,3 +3451,11 @@ reuse the recorded root index. Event-status updates use the shared reader and
 an inferred writer with integer arguments; the party-call clear helper is also
 inferred. Their names are ours. The book and Piros message paths select the
 message table first, then compute the row once after the parody branch.
+
+The executor's fixed-color command converts the script's short rate to float
+and back to integer before packing the color, matching retail's conversion
+call. The recovered root `ret` carries that result. Color setting goes through
+an inferred integer-rate helper shared with the Piros updates; its name is ours.
+The SPC color set and clear commands reuse the recorded root index. Adding the
+conversion restores the native operation but also changes register allocation
+elsewhere in the guarded executor, so it remains an assembly fallback.
