@@ -1200,7 +1200,16 @@ void ccCam::SetMatrix_PosTarget(float* pos, float* view)
     sceVu0CameraMatrix(matrix, pos, s->v0, s->v1);
     ccSys->spadAdrs = (unsigned int)s;
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", __dt__5ccCamFv);
+// FAKEMATCH: retail's copy is unscheduled; the pragmas reproduce it.
+#pragma push
+#pragma optimization_level 1
+#pragma opt_common_subs on
+#pragma opt_propagation on
+#pragma opt_dead_code on
+ccCam::~ccCam()
+{
+}
+#pragma pop
 // Converts a 12-bit fixed-point vertex range to a float bounding box.
 void ccBbox_SetBox(ccBbox* bbox, ccVertexMinMum* vmm, float scale)
 {
