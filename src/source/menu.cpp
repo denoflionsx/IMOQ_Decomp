@@ -84,6 +84,9 @@ extern const unsigned char lit3233[8];
 
 extern ccMenuList menuList[89];
 extern ccChar* cmndSortRoot;
+extern ccChar* cmndPcRoot;
+extern ccChar* cmndEneRoot;
+extern ccChar* cmndObjRoot;
 extern ccFileList flGtHackMenu;
 extern ccFileList flContMenu_378250;
 extern int compulsionGameOver;
@@ -107,6 +110,9 @@ extern char* dialogOnOff;
 extern char* fountainNameStr;
 extern char* breedingMenuStr;
 extern char* shopStr;
+extern char* chatMenuHelp[];
+extern char* targetMenuWarn;
+extern char* chatActionStr[1];
 extern char* itemMenuTag;
 extern char* buyMenuHelp[];
 extern char* puccigusoCallWarnStr;
@@ -516,6 +522,17 @@ static inline void SetGold(ccChar* c, int gold)
 static inline void UseItemSelf(int item)
 {
     ccUseItemRequest(plw.pw, plw.pw, item, 0);
+}
+
+static inline float CharWidth(ccChar* c)
+{
+    return c->base->width;
+}
+
+// Inferred inline API; the name is ours.
+static inline ccCharBaseParam* BaseOf(ccChar* c)
+{
+    return c->base;
 }
 
 static inline char* TitleOf(ccMenuList* ml)
@@ -2785,7 +2802,213 @@ void ccMenuCtrl::ChatMenu2()
         break;
     }
 }
+#ifdef NON_MATCHING
+// Picks the target of a party order. Support skills list the party; anything else lists the
+// enemies in view. Area skills also collect the other targets in range into subTarget.
+void ccMenuCtrl::ChatMenu3()
+{
+    ccMenuList* ml;
+    char str[177];
+    ccChar* cmnd;
+    ccChar* clist[16];
+    float pos[4];
+    ccCondition* con;
+    ccSkillParam* spm;
+    int i;
+    ccChar* cmndc;
+    ccChar* cmndt;
+    int y;
+    float pos0[4];
+    float pos1[4];
+    float dist;
+    char* strc;
+    ccMsgData m;
+
+    ml = &menuList[menu];
+    y = 0;
+    cmnd = 0;
+    for (i = 1; i < 3; i++) {
+        cmnd = ccPartyManager.memberChar[i];
+        if (cmnd) {
+            if (chatMember == y) {
+                break;
+            }
+            y++;
+        }
+    }
+    y = 0;
+    for (i = 0; i < 16; i++) {
+        clist[i] = 0;
+    }
+    if (chatSkill >= 0 && (ccGetSkillParam(chatSkill)->targetType & 3)) {
+        for (i = 0; i < 3; i++) {
+            cmndc = ccPartyManager.memberChar[i];
+            if (cmndc) {
+                // Skill 180 revives, so it also takes the dead.
+                con = &cmndc->condition;
+                if (chatSkill == 180) {
+                    if (con->dead == 0 || con->dead == 5) {
+                        continue;
+                    }
+                }
+                else if (con->dead != 0) {
+                    continue;
+                }
+                clist[y] = cmndc;
+                y++;
+            }
+        }
+    }
+    else {
+        for (cmndc = cmndSortRoot; cmndc; cmndc = cmndc->cmndSort) {
+            if (cmndc->cmndDist <= 2200.0f) {
+                con = &cmndc->condition;
+                if ((cmndc->base->type & 0xE0) && con->dead == 0) {
+                    sceVu0CopyVector(pos, cmndc->pos);
+                    if (ccCheckCameraDeg(pos, 0x1400)) {
+                        clist[y] = cmndc;
+                        y++;
+                        if (y >= 16) {
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    switch (proccess) {
+    case 0:
+        ml->disp = 4;
+        ml->select = 0;
+        ml->dy = 0;
+        ml->my = y;
+        ml->y = 0;
+        if (ml->my <= 0) {
+            OpenInfo1(targetMenuWarn);
+            proccess = 10;
+            break;
+        }
+        if (ml->my > 8) {
+            ml->y = 8;
+        }
+        else {
+            ml->y = ml->my;
+        }
+        ml->disp = 6;
+        menuStatus = 1;
+        bgStatus = 3;
+        proccess++;
+    case 1:
+        str[0] = 0;
+        for (i = 0; i < 16; i++) {
+            if (ml->dy <= i) {
+                ccKanjiStrcat(str, clist[i]->base->name, 16);
+            }
+            if (i - ml->dy >= ml->y - 1) {
+                break;
+            }
+        }
+        menuKanji->Extract(str);
+        SelectScr(0, 0, 0);
+        ccChangeCmndTarget(clist[ml->select]);
+        spm = ccGetSkillParam(chatSkill);
+        if (spm->type & 0x6000) {
+            sceVu0CopyVector(pos0, cmndTarget->posP);
+            if (cmndTarget->base->type & 6) {
+                cmndt = cmndPcRoot;
+            }
+            else if (cmndTarget->base->type & 0xE0) {
+                cmndt = cmndEneRoot;
+            }
+            else {
+                cmndt = cmndObjRoot;
+            }
+            for (i = 0; cmndt; cmndt = cmndt->cmndLink) {
+                if (cmndt != cmndTarget && cmndt->condition.dead == 0) {
+                    sceVu0CopyVector(pos1, cmndt->posP);
+                    sceVu0SubVector(pos1, pos1, pos0);
+                    pos1[2] = 0.0f;
+                    pos1[3] = 1.0f;
+                    dist = sqrtf(sceVu0InnerProduct(pos1, pos1));
+                    if (dist <= spm->targetRange + BaseOf(cmndt)->width) {
+                        subTarget[i] = cmndt;
+                        i++;
+                        if (i >= 16) {
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            ccChangeCmndTarget(0);
+            bgStatus = 1;
+            BackMenu();
+        }
+        else if (i == saveData->assignPADok) {
+            str[0] = 0;
+            if (cmnd) {
+                ((ccSpcChar*)cmnd)->RequestChatCmd(chatAction, clist[ml->select], chatSkill);
+                strcat(str, cmnd->base->name);
+            }
+            strcat(str, ccKanjiStrSeparate(chatActionStr[0], 0));
+            switch (chatAction) {
+            case 11:
+                strcat(str, ccKanjiStrSeparate(chatActionStr[0], 1));
+                strcat(str, clist[ml->select]->base->name);
+                strcat(str, ccKanjiStrSeparate(chatActionStr[0], 10));
+                ccChat->OpenChat(plw.pw, str);
+                break;
+            case 5:
+                if (clist[ml->select] != plw.pw) {
+                    strcat(str, ccKanjiStrSeparate(chatActionStr[0], 4));
+                    strcat(str, ccGetSkillParam(chatSkill)->name);
+                    strcat(str, ccKanjiStrSeparate(chatActionStr[0], 3));
+                    if (clist[ml->select] == cmnd) {
+                        strcat(str, ccKanjiStrSeparate(chatActionStr[0], 2));
+                    }
+                    else {
+                        strcat(str, clist[ml->select]->base->name);
+                    }
+                    strcat(str, ccKanjiStrSeparate(chatActionStr[0], 10));
+                }
+                else {
+                    strcat(str, ccKanjiStrSeparate(chatActionStr[0], 4));
+                    strcat(str, ccGetSkillParam(chatSkill)->name);
+                    strcat(str, ccKanjiStrSeparate(chatActionStr[0], 10));
+                }
+                ccChat->OpenChat(plw.pw, str);
+                break;
+            }
+            ccChangeCmndTarget(0);
+            CloseMenu();
+        }
+        break;
+    case 10:
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            BackMenu();
+        }
+        break;
+    }
+    if (proccess == 1) {
+        i = 12;
+        if (chatSkill >= 0) {
+            i = 13;
+        }
+        strc = chatMenuHelp[i];
+        m.emode = 0x100;
+        m.str[0] = 0;
+        m.str[1] = ccKanjiStrSeparate(strc, 0);
+        m.str[2] = ccKanjiStrSeparate(strc, 1);
+        m.str[3] = ccKanjiStrSeparate(strc, 2);
+        ccMsg->DispMsg(&m, 0);
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ChatMenu3__10ccMenuCtrlFv);
+#endif
 // The player's skill list. Data drain skills get the gauge and their own refusals.
 void ccMenuCtrl::SkillMenu()
 {
