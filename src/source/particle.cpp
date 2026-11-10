@@ -549,7 +549,36 @@ void ccParticleCritical(ccChar* target)
     }
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", ccParticleDying__FP6ccChar);
+void ccParticleDying(ccChar* target)
+{
+    ccParticleGenerator* gp;
+    ccEffect* eff;
+    sceVu0FVECTOR pos;
+
+    __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+    pos[2] = 15.0f + target->base->height;
+    gp = new ccParticleGenerator(&particleGeneratorTbl[60], 0, 0, 0, 0);
+    SetSyncPos(gp, PosOf(target));
+    sceVu0CopyVector(gp->offset, pos);
+    ccParticleCtrlAddGenerator(gp);
+    __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pos) : "memory");
+    pos[2] = 0.5f * target->base->height;
+    gp = new ccParticleGenerator(&particleGeneratorTbl[206], 0, 0, 0, 0);
+    SetSyncPos(gp, PosOf(target));
+    sceVu0CopyVector(gp->offset, pos);
+    ccParticleCtrlAddGenerator(gp);
+    eff = ccNewEffect(0x96);
+    if (eff) {
+        sceVu0CopyVector(pos, target->pos);
+        pos[2] += 0.5f * target->base->height;
+        sceVu0CopyVector(eff->offset, pos);
+        eff->lifeTime = 50;
+        eff->velocity = 10.0f;
+        eff->temp[0].i = 0;
+        static_cast<ccEff*>(eff->effPtr)->SetRenderState(S_ZENABLE, 0);
+        eff->layer = effSBL;
+    }
+}
 void ccParticleNoDamage(ccChar* target)
 {
     ccParticleGenerator* gp;
