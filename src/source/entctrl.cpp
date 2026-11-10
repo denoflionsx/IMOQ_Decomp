@@ -1,3 +1,4 @@
+#define ENTCTRL_IMPL
 #define CCCLUMP_CHANGE_CLUT
 #define CCENEMY_CLEAR_CONDITION
 #define CCSAVEDATA_EVENT_ENTRY
@@ -20,6 +21,7 @@
 #include "system/libcc3d.h"
 #include "system/libccs.h"
 #include "system/system.h"
+#include "system/thread.h"
 
 class ccDispDrainEnemy {
 public:
@@ -1429,7 +1431,146 @@ void ccEntryCtrl::deleteAllNpc()
         obj = next;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", ccThEntryCtrl__FPv);
+void ccEntryEventMng();
+void ccThEntryCtrlDelete(void* t);
+
+// Inferred helpers: run one list's active objects and delete those whose main() reports the end.
+inline void ccRoutineEnemy(ccEntryCtrl* entc)
+{
+    ccEntryObj* obj;
+    ccEntryObj* next;
+    int i;
+    int num;
+
+    obj = entc->enHead;
+    num = entc->enNum;
+    for (i = 0; i < num; i++) {
+        next = obj->next;
+        if (obj->objFlag) {
+            obj->routine();
+            if (obj->main()) {
+                entc->deleteEnemy(obj);
+            }
+        }
+        obj = next;
+    }
+}
+
+inline void ccRoutineMagicCircle(ccEntryCtrl* entc)
+{
+    ccEntryObj* obj;
+    ccEntryObj* next;
+    int i;
+    int num;
+
+    obj = entc->mcHead;
+    num = entc->mcNum;
+    for (i = 0; i < num; i++) {
+        next = obj->next;
+        if (obj->objFlag) {
+            obj->routine();
+            if (obj->main()) {
+                entc->deleteMagicCircle(obj);
+            }
+        }
+        obj = next;
+    }
+}
+
+inline void ccRoutineGimmick(ccEntryCtrl* entc)
+{
+    ccEntryObj* obj;
+    ccEntryObj* next;
+    int i;
+    int num;
+
+    obj = entc->gimHead;
+    num = entc->gimNum;
+    for (i = 0; i < num; i++) {
+        next = obj->next;
+        if (obj->objFlag) {
+            obj->routine();
+            if (obj->main()) {
+                entc->deleteGimmick(obj);
+            }
+        }
+        obj = next;
+    }
+}
+
+inline void ccRoutineNpc(ccEntryCtrl* entc)
+{
+    ccEntryObj* obj;
+    ccEntryObj* next;
+    int i;
+    int num;
+
+    obj = entc->npcHead;
+    num = entc->npcNum;
+    for (i = 0; i < num; i++) {
+        next = obj->next;
+        if (obj->objFlag) {
+            obj->routine();
+            if (obj->main()) {
+                entc->deleteNpc(obj);
+            }
+        }
+        obj = next;
+    }
+}
+
+// The entry thread: restores or creates the area's objects, then runs them every frame.
+void ccThEntryCtrl(void* t)
+{
+    ccTscb* tscb;
+    ccEntryCtrl* entc;
+
+    tscb = (ccTscb*)t;
+    tscb->name = "ENTRY";
+    tscb->mask |= 0x10;
+    entc = new ccEntryCtrl;
+    g_entCtrl = entc;
+    tscb->func = ccThEntryCtrlDelete;
+    tscb->tmng = entc;
+    entc->area = game->area;
+    switch (entc->area) {
+    case 0:
+        entc->areaNum = game->town;
+        break;
+    case 1:
+        entc->areaNum = game->field;
+        break;
+    case 2:
+        entc->areaNum = game->dungeon;
+        break;
+    }
+    entc->floor = game->floor;
+    entc->block = game->block;
+    if (g_entryList.flag) {
+        entc->restoreEntry();
+    }
+    else {
+        g_entryList.flag = 1;
+    }
+    entc->initEntryCCS();
+    switch (entc->area) {
+    case 0:
+        break;
+    case 1:
+    case 2:
+        worldman->EntryGimmick();
+        break;
+    }
+    ccEntryEventMng();
+    while (1) {
+        tscb->Breath(1);
+        ccRoutineEnemy(entc);
+        ccRoutineMagicCircle(entc);
+        ccRoutineGimmick(entc);
+        ccRoutineNpc(entc);
+    }
+}
+
 // Inferred helper: a field return keeps event-placed enemies.
 inline void ccDeleteFieldEnemy(ccEntryCtrl* entc)
 {
