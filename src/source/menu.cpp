@@ -6459,7 +6459,6 @@ void ccMenuCtrl::PartyDisbandMenu()
         break;
     }
 }
-#ifdef NON_MATCHING
 // Confirms the return to town; refused while a battle is on.
 void ccMenuCtrl::GateoutMenu()
 {
@@ -6523,9 +6522,6 @@ void ccMenuCtrl::GateoutMenu()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GateoutMenu__10ccMenuCtrlFv);
-#endif
 void ccMenuCtrl::LogoutMenu()
 {
     ccMenuList* ml;
