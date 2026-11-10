@@ -3254,9 +3254,9 @@ an unsigned-short bitfield view narrows the update to a byte access.
 ### Dungeon integration
 
 `source/dungeon.cpp` reconstructs all 54 native bodies. Its partial integration
-links 47 compiler-exact functions and retains 7 guarded drafts. Both the
+links 48 compiler-exact functions and retains 6 guarded drafts. Both the
 compiler-only object and the mwccgap placeholder compilation preserve those
-47 matches. Menu's `panelFlashTbl` color words are marked non-referencing; one
+48 matches. Menu's `panelFlashTbl` color words are marked non-referencing; one
 aliased the address of a palette-list initializer the compiler now emits. The 31
 room catalogs (`ROOM_INFO x[23]`) and the 13 fog tables (`float x[36]`) are C
 definitions generated from the retail words; linked code needs their type, and a
@@ -3347,6 +3347,17 @@ floor test. Retail also computes the room center into `f20`/`f21` ahead of the
 loop and stores it only at the two `pos` writes. Two float locals reproduce
 that code, down to the frame size, but retail's DWARF lists no such locals, so
 the draft keeps the center in `p` and stays guarded.
+
+`SetAllGim` saves four registers in retail and recomputes every member address,
+where the draft shared them in nine. The cause is one statement: its matrix-angle
+helper clears a vector with the inline-assembly quadword store, and inline assembly
+anywhere in a function stops MWCC from sharing address computations across its
+statements. A `memset` emits the same `sq` but leaves the sharing on, and
+`global_optimizer off` removes it while also reversing the address operands.
+The helper writes the whole direction vector, so the angle is computed before
+the zero stores, and declares the vector ahead of the matrix copy, which sets
+their stack order. The position-store helper takes the dungeon: retail reloads
+`gimPos` at each use and reads `level` as a byte at the store.
 
 `DUNGEON::SetLight`'s draft is structurally exact and reproduces retail's DWARF
 locals; 37 saved-register differences remain. Its retail-only locals are dead
