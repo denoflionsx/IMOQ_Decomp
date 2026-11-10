@@ -9,6 +9,7 @@
 #include "math.h"
 #include "stdlib.h"
 #include "source/calc.h"
+#include "source/camera.h"
 #include "source/particle.h"
 #include "source/sndlib.h"
 #include "source/hit.h"
@@ -403,6 +404,7 @@ float ccLandHitCheck(float* p, unsigned int mask);
 float ccLandHitCheck2(float* p, float depth, unsigned int mask);
 void normal2Angle(float* angle, float* normal);
 void ccTransPosP2W(float* w, float* p);
+void ccTransPosFW2LW(float* l, float* w);
 ccParticle* ccParticleSetup(int t, float* pos, int life, int x, ccParticleGenerator* gp);
 unsigned char ccCheckTarget(ccChar* cmnd);
 ccEffect* ccNewEffect(int e);
@@ -413,6 +415,13 @@ void effSkillTornadeThunderPos(float* tpos, int level);
 void effSkillTornadeThunderPos(float* tpos, float* offset, int level);
 ccEffect* effWoodFragment(float* p, float* d, float v, float r, int n, int c);
 ccEffect* effSkillExecRing(ccChar* tp, float* ofst, int atr, int flag);
+ccEffect* effSmokeRock(float* p, float* r, float v, int, int n, int c);
+ccEffect* effSmokeIce(float* p, float* r, float v, float s, int n);
+ccEffect* effSmokeSparks(float* p, float* r, float v, float s, int n);
+ccEffect* effSmokeLeaf(float* p, float* r, float v, float s, int n);
+ccEffect* effSmokeElectric(float* p, float* r, float v, float s, int n);
+ccEffect* effSmokeSmoke(float* p, float* r, float v, float s, int n);
+ccEffect* effRadiateSomething(float* p, float* r, float v, int atr, int n);
 ccEffect* effEggshellFragment(float* p, float* d, float v, float r, int n, int c);
 ccEffect* effPotFragment(float* p, float* d, float v, float r, int n, int c);
 ccEffect* effBoneFragment(float* p, float* d, float v, float r, int n, int c);
@@ -2962,7 +2971,121 @@ ccEffect* effSmmonsFragment(float* p, float* r, float v, int num, int atr)
     }
     return eff;
 }
+#ifdef NON_MATCHING
+// The effSmokeLeaf call's float-argument order follows that callee's compiled registers.
+ccEffect* effPhysicalSkillHitShockWave(float* p, int atr)
+{
+    ccEffect* eff;
+    float sp[4];
+    int i;
+    int p1;
+    int p2;
+    int p3;
+    int af = 1;
+
+    ZeroVector(sp);
+    sp[0] = DEG2RAD(-0x4000);
+    switch (atr) {
+    case 0x4:
+        p1 = 0xA7;
+        p2 = 0xDB;
+        p3 = 0xD4;
+        effSmokeRock(p, sp, 30.0f, 0, 8, -1);
+        break;
+    case 0x8:
+        p1 = 0;
+        p2 = 0;
+        p3 = 0;
+        effSmokeIce(p, sp, 30.0f, 0.5f, 8);
+        break;
+    case 0x10:
+        p1 = 0xA2;
+        p2 = 0xDA;
+        p3 = 0xD3;
+        effSmokeSparks(p, sp, 30.0f, 2.0f, 8);
+        break;
+    case 0x20:
+        p1 = 0xA4;
+        p2 = 0xDC;
+        p3 = 0xD5;
+        effSmokeLeaf(p, sp, 30.0f, 1.0f, 16);
+        break;
+    case 0x40:
+        p1 = 0xA3;
+        p2 = 0xDB;
+        p3 = 0xD4;
+        effSmokeElectric(p, sp, 30.0f, 1.0f, 16);
+        break;
+    case 0x80:
+        p1 = 0xA5;
+        p2 = 0xDD;
+        p3 = 0xD6;
+        effSmokeSmoke(p, sp, 30.0f, 2.0f, 8);
+        break;
+    default:
+        p1 = 0xA6;
+        p2 = 0xDE;
+        p3 = 0xD7;
+        af = 0;
+        break;
+    }
+    if (af) {
+        effRadiateSomething(p, sp, 30.0f, atr, 8);
+    }
+    if (checkCameraShakeRange(p)) {
+        cameraShake(0, 2, 10, 0);
+    }
+    ccSeOn3D(0x23, p);
+    for (i = 0; i < 5; i++) {
+        switch (i) {
+        case 0:
+            eff = effc->NewEffect(0x4F, 0);
+            if (eff) {
+                eff->lifeTime = 15;
+                eff->param = i;
+                eff->level = 1;
+                sceVu0CopyVector(eff->pos, p);
+                if (p1) {
+                    static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
+                    static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(p1), (ccClutChunk*)ccParticleAdrs(0xA1));
+                }
+            }
+            break;
+        case 1:
+        case 2:
+            eff = effc->NewEffect(0x50, 0);
+            if (eff) {
+                eff->lifeTime = 15;
+                eff->param = i - 1;
+                eff->level = 1;
+                sceVu0CopyVector(eff->pos, p);
+                if (p2) {
+                    static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
+                    static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(p2), (ccClutChunk*)ccParticleAdrs(0xD9));
+                }
+            }
+            break;
+        case 3:
+        case 4:
+            eff = effc->NewEffect(0x51, 0);
+            if (eff) {
+                eff->lifeTime = 20;
+                eff->param = i - 3;
+                eff->level = 1;
+                sceVu0CopyVector(eff->pos, p);
+                if (p3) {
+                    static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
+                    static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(p3), (ccClutChunk*)ccParticleAdrs(0xD2));
+                }
+            }
+            break;
+        }
+    }
+    return eff;
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", effPhysicalSkillHitShockWave__FPfi);
+#endif
 ccEffect* effSkillExecRing(ccChar* tp, float* ofst, int atr, int flag)
 {
     ccEffect* eff;
@@ -3449,7 +3572,108 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level)
 #else
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", effSkillTornadeRingsPos__FPfii);
 #endif
+#ifdef NON_MATCHING
+// Retail swaps the effect pointer and last CLUT selector registers.
+ccEffect* effSkillTornadeRingsPos(float* tpos, float* offset, int atr, int level)
+{
+    ccEffect* eff;
+    float pos[4];
+    int i;
+    float p[4];
+    int c1;
+    int c2;
+    int c3;
+
+    ccTransPosFW2LW(pos, tpos);
+    switch (atr & 0xFC) {
+    case 0x4:
+        c1 = 0xB5;
+        c2 = 0xDF;
+        c3 = 0xD8;
+        break;
+    case 0x8:
+        c1 = 0;
+        c2 = 0;
+        c3 = 0;
+        break;
+    case 0x10:
+        c1 = 0xB0;
+        c2 = 0xDA;
+        c3 = 0xD3;
+        break;
+    case 0x20:
+        c1 = 0xB2;
+        c2 = 0xDC;
+        c3 = 0xD5;
+        break;
+    case 0x40:
+        c1 = 0xB1;
+        c2 = 0xDB;
+        c3 = 0xD4;
+        break;
+    }
+    eff = effc->NewEffect(0x59, 0);
+    if (eff) {
+        eff->lifeTime = 60;
+        eff->param = level - 1;
+        eff->temp[0].i = 1;
+        sceVu0CopyVector(eff->pos, pos);
+        sceVu0CopyVector(eff->posT, pos);
+        sceVu0CopyVector(eff->offset, offset);
+        if (c1) {
+            static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
+            static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(c1), (ccClutChunk*)ccParticleAdrs(0xAF));
+        }
+    }
+    for (i = 0; i < 2; i++) {
+        eff = effc->NewEffect(0x5A, 0);
+        if (eff) {
+            eff->lifeTime = 60;
+            eff->param = level - 1;
+            eff->flags = i;
+            eff->temp[0].i = 1;
+            sceVu0CopyVector(eff->pos, pos);
+            sceVu0CopyVector(eff->posT, pos);
+            sceVu0CopyVector(eff->offset, offset);
+            if (c2) {
+                static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
+                static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(c2), (ccClutChunk*)ccParticleAdrs(0xD9));
+            }
+        }
+    }
+    for (i = 0; i < 4; i++) {
+        eff = effc->NewEffect(0x5B, 0);
+        if (eff) {
+            eff->lifeTime = 60;
+            eff->param = level - 1;
+            eff->flags = i;
+            eff->temp[0].i = 1;
+            sceVu0CopyVector(eff->pos, pos);
+            sceVu0CopyVector(eff->posT, pos);
+            sceVu0CopyVector(eff->offset, offset);
+            if (c3) {
+                static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
+                static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(c3), (ccClutChunk*)ccParticleAdrs(0xD2));
+            }
+        }
+    }
+    if (level >= 2) {
+        if (atr & 0x40) {
+            effSkillTornadeThunderPos(pos, offset, level);
+        }
+        else {
+            p[0] = DEG2RAD(skillTornadeSmokePFF2[level - 1].rotate * 2);
+            p[1] = 0.25f * particleGeneratorTbl[level + 191].pIV;
+            p[2] = 0.75f * skillTornadeSmokePFF1[level - 1].force[2];
+            p[3] = particleGeneratorTbl[level + 191].gRadius;
+            effSkillTornadeObjectPos(pos, offset, p, atr, level);
+        }
+    }
+    return eff;
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", effSkillTornadeRingsPos__FPfPfii);
+#endif
 void effSkillTornadeSmoke(float* tpos, float* offset, int atr, int)
 {
     float p[4];
