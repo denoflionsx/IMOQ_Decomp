@@ -3254,9 +3254,9 @@ an unsigned-short bitfield view narrows the update to a byte access.
 ### Dungeon integration
 
 `source/dungeon.cpp` reconstructs all 54 native bodies. Its partial integration
-links 48 compiler-exact functions and retains 6 guarded drafts. Both the
+links 49 compiler-exact functions and retains 5 guarded drafts. Both the
 compiler-only object and the mwccgap placeholder compilation preserve those
-48 matches. Menu's `panelFlashTbl` color words are marked non-referencing; one
+49 matches. Menu's `panelFlashTbl` color words are marked non-referencing; one
 aliased the address of a palette-list initializer the compiler now emits. The 31
 room catalogs (`ROOM_INFO x[23]`) and the 13 fog tables (`float x[36]`) are C
 definitions generated from the retail words; linked code needs their type, and a
@@ -3344,9 +3344,14 @@ function reproduces these decisions and makes the optimizer log practical.
 `MakeRoom(ROOMDATA*, ...)` traps a bad room index with an asm block; a C null store
 makes the inlined event-room lookup reload `level`, which retail reuses from the
 floor test. Retail also computes the room center into `f20`/`f21` ahead of the
-loop and stores it only at the two `pos` writes. Two float locals reproduce
-that code, down to the frame size, but retail's DWARF lists no such locals, so
-the draft keeps the center in `p` and stays guarded.
+loop and stores it only at the two `pos` writes, and its DWARF lists no local
+for it: a vector local that is never passed by address stays in registers and
+out of the debug records. The two zero-angle tests load the angle into `f1` and
+zero into `f0`. The common-subexpression pass pairs a test's `0.0f` with the
+later `startpos` zero store and embeds the shared temporary in the compare,
+which swaps those registers, unless an earlier `0.0f` already owns the constant.
+Filling the vector's third component, as `SetRoom` does for the same vector,
+supplies it; that component is never read in this function.
 
 `SetAllGim` saves four registers in retail and recomputes every member address,
 where the draft shared them in nine. The cause is one statement: its matrix-angle
