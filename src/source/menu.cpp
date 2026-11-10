@@ -97,6 +97,7 @@ extern char* dialogOnOff;
 extern char* fountainNameStr;
 extern char* breedingMenuStr;
 extern char* shopStr;
+extern char* statusBeffStr[];
 extern char* impItemMenuTag;
 extern char* chatMenuWarn[];
 extern char* skillMenuHelp[];
@@ -1191,7 +1192,121 @@ void ccMenuCtrl::BeffDisp(float x, float y, ccCondition* cono, ccCondition* con)
     }
     BeffDisp(x, y, befop, befp);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", BeffDisp__10ccMenuCtrlFffP14ccBattleEffectP14ccBattleEffect);
+// Lists the active equipment effects. With a second set to compare against, effects only the
+// old set has are drawn as lost and effects only the new one has as gained.
+void ccMenuCtrl::BeffDisp(float x, float y, ccBattleEffect* cono, ccBattleEffect* con)
+{
+    char str[177];
+    int kn;
+    int col;
+
+    x += 10.0f;
+    strcpy(str, statusMenuStr[3]);
+    settingKanji[5]->SetColor(17);
+    settingKanji[5]->SetAlpha(kanjiAlpha);
+    settingKanji[5]->SetClm(16, 0, 0, 1);
+    settingKanji[5]->SetPos(x, y);
+    settingKanji[5]->MakePacket(0, 1);
+    y += 18.0f;
+    settingKanji[5]->SetClm(16, 0, 0, 1);
+    kn = 0;
+    if ((con && con->drainHP) || cono->drainHP) {
+        ccKanjiStrcat(str, ccKanjiStrSeparate(statusBeffStr[0], 3), 16);
+        if (cono->drainHP) {
+            if (!con || con->drainHP) {
+                col = 7;
+            }
+            else {
+                col = 23;
+            }
+        }
+        else {
+            col = 20;
+        }
+        settingKanji[5]->SetColor(col);
+        settingKanji[5]->SetAlpha(kanjiAlpha);
+        settingKanji[5]->SetPos(x + kn / 3 * 126, y + kn % 3 * 17);
+        settingKanji[5]->MakePacket(kn + 1, 1);
+        kn++;
+    }
+    if ((con && con->drainSP) || cono->drainSP) {
+        ccKanjiStrcat(str, ccKanjiStrSeparate(statusBeffStr[1], 3), 16);
+        if (cono->drainSP) {
+            if (!con || con->drainSP) {
+                col = 7;
+            }
+            else {
+                col = 23;
+            }
+        }
+        else {
+            col = 20;
+        }
+        settingKanji[5]->SetColor(col);
+        settingKanji[5]->SetAlpha(kanjiAlpha);
+        settingKanji[5]->SetPos(x + kn / 3 * 126, y + kn % 3 * 17);
+        settingKanji[5]->MakePacket(kn + 1, 1);
+        kn++;
+    }
+    if ((con && con->critical) || cono->critical) {
+        ccKanjiStrcat(str, ccKanjiStrSeparate(statusBeffStr[2], 3), 16);
+        if (cono->critical) {
+            if (!con || con->critical) {
+                col = 7;
+            }
+            else {
+                col = 23;
+            }
+        }
+        else {
+            col = 20;
+        }
+        settingKanji[5]->SetColor(col);
+        settingKanji[5]->SetAlpha(kanjiAlpha);
+        settingKanji[5]->SetPos(x + kn / 3 * 126, y + kn % 3 * 17);
+        settingKanji[5]->MakePacket(kn + 1, 1);
+        kn++;
+    }
+    if ((con && con->dying) || cono->dying) {
+        ccKanjiStrcat(str, ccKanjiStrSeparate(statusBeffStr[3], 3), 16);
+        if (cono->dying) {
+            if (!con || con->dying) {
+                col = 7;
+            }
+            else {
+                col = 23;
+            }
+        }
+        else {
+            col = 20;
+        }
+        settingKanji[5]->SetColor(col);
+        settingKanji[5]->SetAlpha(kanjiAlpha);
+        settingKanji[5]->SetPos(x + kn / 3 * 126, y + kn % 3 * 17);
+        settingKanji[5]->MakePacket(kn + 1, 1);
+        kn++;
+    }
+    if ((con && con->invincible) || cono->invincible) {
+        ccKanjiStrcat(str, ccKanjiStrSeparate(statusBeffStr[4], 3), 16);
+        if (cono->invincible) {
+            if (!con || con->invincible) {
+                col = 7;
+            }
+            else {
+                col = 23;
+            }
+        }
+        else {
+            col = 20;
+        }
+        settingKanji[5]->SetColor(col);
+        settingKanji[5]->SetAlpha(kanjiAlpha);
+        settingKanji[5]->SetPos(x + kn / 3 * 126, y + kn % 3 * 17);
+        settingKanji[5]->MakePacket(kn + 1, 1);
+        kn++;
+    }
+    settingKanji[5]->Extract(str);
+}
 void ccMenuCtrl::StillOff()
 {
     still = 0;
