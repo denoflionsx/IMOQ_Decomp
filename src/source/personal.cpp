@@ -20,11 +20,13 @@
 #include "system/libccs.h"
 #include "system/libhit.h"
 #include "system/syshelper.h"
+#include "system/system.h"
 #include "system/thread.h"
 #include "math.h"
 #include "stdlib.h"
 
 extern ccChar* cmndEneRoot;
+extern ccChar* cmndPcRoot;
 extern int ocarinaUseFlag;
 extern int checkHealSkillOtherSPCFlag;
 
@@ -598,8 +600,114 @@ int ccAI::levelCheck()
     levelOld = bp->base->level;
     return result;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchDebuffUnusedEnemy__4ccAIFi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchBuffUnusedFellow__4ccAIFi);
+// Nearest living enemy in caution range that skill sid has not yet affected.
+ccChar* ccAI::SearchDebuffUnusedEnemy(int sid)
+{
+    class S {
+    public:
+        float dist;
+        float distm;
+        sceVu0FVECTOR posP0;
+        sceVu0FVECTOR posP1;
+        sceVu0FVECTOR posW0;
+        sceVu0FVECTOR posW1;
+        sceVu0FVECTOR posWS;
+    };
+    ccChar* ret;
+    S* s;
+    ccChar* cmnd;
+
+    s = (S*)ccSys->spadAdrs;
+    ccSys->spadAdrs += sizeof(S);
+    ret = 0;
+    sceVu0CopyVector(s->posP0, bodyPtr->posP);
+    sceVu0CopyVector(s->posW0, bodyPtr->pos);
+    s->posW0[2] += 0.8f * bodyPtr->base->height;
+    s->distm = -1.0f;
+    cmnd = cmndEneRoot;
+    if (cmnd) {
+        for (; cmnd; cmnd = cmnd->cmndLink) {
+            if (cmnd->condition.dead <= 1) {
+                // In dungeons the target must also be in line of sight.
+                if (game->area == 2) {
+                    sceVu0CopyVector(s->posWS, s->posW0);
+                    sceVu0CopyVector(s->posW1, cmnd->pos);
+                    s->posW1[2] += 0.8f * bodyPtr->base->height;
+                    if (ccHitCheckLM(s->posWS, s->posW1, 8) != -1.0f) {
+                        continue;
+                    }
+                }
+                if (!CheckTargetConditionBySkill(cmnd, sid)) {
+                    sceVu0CopyVector(s->posP1, cmnd->posP);
+                    sceVu0SubVector(s->posP1, s->posP1, s->posP0);
+                    s->posP1[2] = 0.0f;
+                    s->posP1[3] = 1.0f;
+                    s->dist = sqrtf(sceVu0InnerProduct(s->posP1, s->posP1));
+                    if (s->dist < param->cautionRange && (s->distm >= s->dist || s->distm < 0.0f)) {
+                        ret = cmnd;
+                        s->distm = s->dist;
+                    }
+                }
+            }
+        }
+    }
+    ccSys->spadAdrs = (unsigned int)s;
+    return ret;
+}
+// Nearest living ally in caution range that skill sid has not yet affected.
+ccChar* ccAI::SearchBuffUnusedFellow(int sid)
+{
+    class S {
+    public:
+        float dist;
+        float distm;
+        sceVu0FVECTOR posP0;
+        sceVu0FVECTOR posP1;
+        sceVu0FVECTOR posW0;
+        sceVu0FVECTOR posW1;
+        sceVu0FVECTOR posWS;
+    };
+    ccChar* ret;
+    S* s;
+    ccChar* cmnd;
+
+    s = (S*)ccSys->spadAdrs;
+    ccSys->spadAdrs += sizeof(S);
+    ret = 0;
+    sceVu0CopyVector(s->posP0, bodyPtr->posP);
+    sceVu0CopyVector(s->posW0, bodyPtr->pos);
+    s->posW0[2] += 0.8f * bodyPtr->base->height;
+    s->distm = -1.0f;
+    cmnd = cmndPcRoot;
+    if (cmnd) {
+        for (; cmnd; cmnd = cmnd->cmndLink) {
+            if (!cmnd->condition.dead) {
+                // In dungeons the target must also be in line of sight.
+                if (game->area == 2) {
+                    sceVu0CopyVector(s->posWS, s->posW0);
+                    sceVu0CopyVector(s->posW1, cmnd->pos);
+                    s->posW1[2] += 0.8f * bodyPtr->base->height;
+                    if (ccHitCheckLM(s->posWS, s->posW1, 8) != -1.0f) {
+                        continue;
+                    }
+                }
+                if (!CheckTargetConditionBySkill(cmnd, sid)) {
+                    sceVu0CopyVector(s->posP1, cmnd->posP);
+                    sceVu0SubVector(s->posP1, s->posP1, s->posP0);
+                    s->posP1[2] = 0.0f;
+                    s->posP1[3] = 1.0f;
+                    s->dist = sqrtf(sceVu0InnerProduct(s->posP1, s->posP1));
+                    if (s->dist < param->cautionRange && (s->distm >= s->dist || s->distm < 0.0f)) {
+                        ret = cmnd;
+                        s->distm = s->dist;
+                    }
+                }
+            }
+        }
+    }
+    ccSys->spadAdrs = (unsigned int)s;
+    return ret;
+}
 int ccAI::CheckTarget(ccChar* tp)
 {
     return ccCheckTarget(tp);
