@@ -324,7 +324,36 @@ int ccAI::TownNavigatorPos(float* start, float* goal)
 {
     return navi.RouteSearchByMap(start, goal);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", MoveP2P__4ccAIFPfPfi);
+// Turns toward p2 and starts moving; returns the remaining distance less the body radius.
+float ccAI::MoveP2P(float* p1, float* p2, int runFlag)
+{
+    short ds;
+    float distP;
+    float dircP;
+    sceVu0FVECTOR ap;
+    sceVu0FVECTOR deg;
+
+    sceVu0CopyVector(deg, bodyPtr->dirc);
+    sceVu0SubVector(ap, p2, p1);
+    ds = RAD2DEG(atan2f(ap[0], -ap[1]));
+    dircP = DEG2RAD(ds);
+    ap[2] = 0.0f;
+    distP = (int)(sqrtf(sceVu0InnerProduct(ap, ap)) - ((ccSpcChar*)bodyPtr)->bodyHit.radius);
+    if (((ccSpcChar*)bodyPtr)->CheckAction(2) && distP >= ((ccSpcParam*)bodyPtr->personality)->velocity) {
+        deg[2] = dircP;
+    }
+    if (!((ccSpcChar*)bodyPtr)->moveFlag) {
+        if (((ccSpcChar*)bodyPtr)->CheckAction(1) && distP > ((ccSpcParam*)bodyPtr->personality)->velocity) {
+            ((ccSpcChar*)bodyPtr)->moveFlag = 1;
+            ((ccSpcChar*)bodyPtr)->runFlag = runFlag != 0;
+        }
+    }
+    else if (runFlag) {
+        ((ccSpcChar*)bodyPtr)->runFlag = runFlag != 0;
+    }
+    sceVu0CopyVector(bodyPtr->dirc, deg);
+    return distP;
+}
 // Inferred inline API; the name is ours.
 static inline float BodyGap(float* v, ccCharBaseParam* t, ccCharBaseParam* a)
 {
@@ -1875,7 +1904,48 @@ ccChar* ccAI::CheckBossEntry(int n)
     }
     return result;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckSolution__4ccAIFiP6ccChar);
+// True when request n about tp, or its answer, is already queued or was handled recently.
+int ccAI::CheckSolution(int n, ccChar* tp)
+{
+    int nm;
+    int nm2;
+    int c;
+
+    if (tp) {
+        c = ((ccSpcChar*)tp)->CheckSysMsgID();
+    }
+    else {
+        c = 0;
+    }
+    switch (n & 0xFFFF0000) {
+    case 0x20000:
+    case 0x80000:
+        nm = c | 0x20000;
+        nm2 = c | 0x80000;
+        break;
+    case 0x30000:
+    case 0x90000:
+        nm = c | 0x30000;
+        nm2 = c | 0x90000;
+        break;
+    case 0x40000:
+    case 0xA0000:
+        nm = c | 0x40000;
+        nm2 = c | 0xA0000;
+        break;
+    case 0x50000:
+    case 0xB0000:
+        nm = c | 0x50000;
+        nm2 = c | 0xB0000;
+        break;
+    default:
+        return 0;
+    }
+    if (ccAISys->SearchHistoryMessage(nm, 90) || ccAISys->SearchQueued(nm) || ccAISys->SearchHistoryMessage(nm2, 180) || ccAISys->SearchQueued(nm2)) {
+        return 1;
+    }
+    return 0;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckHealingSchedule__4ccAIFv);
 int ccAI::CheckSchedule()
 {
