@@ -307,6 +307,17 @@ public:
         }
         return 0;
     }
+    void Deliver()
+    {
+        int i;
+
+        for (i = 0; i < 16; i++) {
+            if (msgBuff[i].state && SendMessage(&msgBuff[i]) == 1) {
+                msgBuff[i].name = -1;
+                msgBuff[i].state = 0;
+            }
+        }
+    }
     ccChar* CheckEntryChar(int n)
     {
         int i;
