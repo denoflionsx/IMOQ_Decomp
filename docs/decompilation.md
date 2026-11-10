@@ -3212,7 +3212,7 @@ constructor's inline definition is kept separate from the shared class declarati
 
 `source/evmng.cpp` reconstructs all 51 native bodies, including the event
 condition reader and the 166-command execution loop. Its partial integration
-links 31 compiler-exact functions (7,152 retail bytes) and retains 20 guarded
+links 32 compiler-exact functions (7,720 retail bytes) and retains 19 guarded
 drafts. Compiler-only and mwccgap placeholder comparisons independently
 preserve the selected matches. The linked main image also matches retail.
 
@@ -3258,3 +3258,10 @@ It forms the scene pointer after counting the active condition. The inferred
 `CheckEventFlag` helper follows `CheckPartyMemberFlag` and preserves the full
 64-bit event mask; its name is ours. The flag-number temporary is reused for
 the later event-status read.
+
+`CamzMovMain` retains the rate across vector calls, as the native saved float
+and typed pseudocode require. The cache's local name is inferred; retail DWARF
+lists only `lper` and the scratch pointer, so an original inline parameter may
+have supplied it. Speed types zero and one share the linear movement arm.
+The guarded hold thread uses the `GetParam` inline from matched audio and
+stream-demo siblings.

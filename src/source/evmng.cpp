@@ -658,6 +658,12 @@ inline unsigned long CheckEventFlag(ccSaveData* data, int grp, int num)
     return data->eventFlag[grp] & (1L << num);
 }
 
+// Inferred thread-parameter inline API, as in audio.cpp.
+static inline int GetParam(ccTscb* t, int i)
+{
+    return t->param[i];
+}
+
 ccEvent::ccEvent()
 {
     Init();
@@ -6274,7 +6280,6 @@ void ccEvent::CamzCtrl()
     ccSys->spadAdrs = (unsigned int)s;
 }
 
-#ifdef NON_MATCHING
 void ccEvent::CamzMovMain(ccEvCamz* lzp)
 {
     struct S {
@@ -6282,20 +6287,22 @@ void ccEvent::CamzMovMain(ccEvCamz* lzp)
     };
     S* s;
     float lper;
+    float rate;
 
     s = (S*)ccSpadAlloc(sizeof(S));
     if (lzp->cnt < lzp->rate) {
         lzp->cnt += 1.0f;
     }
-    lper = lzp->cnt / lzp->rate;
+    rate = lzp->rate;
+    lper = lzp->cnt / rate;
     switch (lzp->spdType) {
     default:
-    case 1:
     case 0:
+    case 1:
         sceVu0SubVector(s->pos, lzp->target, lzp->now);
-        s->pos[0] /= lzp->rate;
-        s->pos[1] /= lzp->rate;
-        s->pos[2] /= lzp->rate;
+        s->pos[0] /= rate;
+        s->pos[1] /= rate;
+        s->pos[2] /= rate;
         sceVu0AddVector(lzp->now, lzp->now, s->pos);
         lzp->now[3] = 1.0f;
         if (lzp->spdType != 1) {
@@ -6325,9 +6332,6 @@ void ccEvent::CamzMovMain(ccEvCamz* lzp)
     }
     ccSys->spadAdrs = (unsigned int)s;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", CamzMovMain__7ccEventFP8ccEvCamz);
-#endif
 
 void ccEvent::CamzInpCtrl()
 {
@@ -6455,8 +6459,8 @@ static void ccThEvHold(ccTscb* tscb)
     int id;
 
     tscb->name = "EVENT HOLD";
-    cate = tscb->param[0];
-    id = tscb->param[1];
+    cate = GetParam(tscb, 0);
+    id = GetParam(tscb, 1);
     for (;;) {
         tscb->Breath(1);
         switch (cate) {
@@ -6488,7 +6492,7 @@ static void ccThEvHold(ccTscb* tscb)
         }
         case 7: {
             ccTscb* bossTscb = eventMng->bossTscb;
-            if (id == eventMng->bossEntry && bossTscb && bossTscb->param[0]) {
+            if (id == eventMng->bossEntry && bossTscb && GetParam(bossTscb, 0)) {
                 ccChar* ch = ccCheckTargetTypeId(1 << cate, id);
                 ch->EntryAffect(0, 5, 0, 0, 0);
             }
