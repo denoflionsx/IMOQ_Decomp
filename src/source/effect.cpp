@@ -348,6 +348,12 @@ static inline void ZeroVector(float* v)
     __asm__ volatile("sq $0, 0x0(%0)" : : "r"(v));
 }
 
+// Inferred inline API; the name is ours.
+static inline void SetEffClut(void* eff, ccClutChunk* clut)
+{
+    static_cast<ccEff*>(eff)->tex.clutChunk = clut;
+}
+
 // Stores VU0's constant vf0, (0, 0, 0, 1). The name is ours.
 static inline void ClearVector(float* v)
 {
@@ -1156,8 +1162,86 @@ ccEffect* effHitPhoton(float* pos, float* rot)
     return eff;
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effHitMarkStr__FPfPfP7ccLayer);
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effAttributeGuard__FP6ccCharP6ccChar);
+ccEffect* effHitMarkStr(float* pos, float* rot, ccLayer* layerPtr)
+{
+    ccEffect* eff;
+
+    eff = effcStr->NewEffectStr(0, layerPtr);
+    if (eff) {
+        sceVu0CopyVector(eff->pos, pos);
+        SetEffClut(eff->effPtr, hitMarkStrClut);
+    }
+    eff = effcStr->NewEffectStr(1, layerPtr);
+    if (eff) {
+        eff->lifeTime = 15;
+        sceVu0CopyVector(eff->pos, pos);
+        sceVu0CopyVector(eff->rot, rot);
+        eff->zyxFlag = 0;
+        static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
+        static_cast<ccClump*>(eff->effPtr)->ChangeClut(hitRingStrClut2, hitRingStrClut1);
+    }
+    eff = effcStr->NewEffectStr(-1, layerPtr);
+    if (eff) {
+        sceVu0CopyVector(eff->pos, pos);
+        sceVu0CopyVector(eff->rot, rot);
+    }
+    return eff;
+}
+ccEffect* effAttributeGuard(ccChar* target, ccChar* attacker)
+{
+    ccEffect* eff;
+    float size;
+    float pos[4];
+    float rot[4];
+    float a[4];
+    float b[4];
+    float scale[4];
+
+    if (!ccCheckTarget(target)) {
+        return 0;
+    }
+    if (!ccCheckTarget(attacker)) {
+        return 0;
+    }
+    eff = effc->NewEffect(170, 0);
+    if (eff) {
+        eff->targetPtr = target;
+        sceVu0CopyVector(eff->posT, eff->targetPtr->pos);
+        sceVu0CopyVector(pos, target->pos);
+        pos[2] += 0.5f * target->base->height;
+        ZeroVector(rot);
+        if (target == attacker) {
+            sceVu0CopyVector(b, target->dirc);
+            rot[2] = b[2];
+        }
+        else {
+            sceVu0CopyVector(a, target->pos);
+            a[2] = 0.0f;
+            sceVu0CopyVector(b, attacker->pos);
+            b[2] = 0.0f;
+            sceVu0SubVector(b, b, a);
+            rot[2] = DEG2RAD(RAD2DEG(atan2f(b[1], b[0])) + 0x4000);
+        }
+        sceVu0CopyVector(eff->pos, pos);
+        sceVu0CopyVector(eff->rot, rot);
+        switch (ccCheckObjectSize(target)) {
+        case 4:
+            size = 1.0f;
+            break;
+        case 3:
+            size = 2.0f;
+            break;
+        case 1:
+            size = 3.5f;
+            break;
+        }
+        sceVu0ScaleVector(scale, oneVector, size);
+        sceVu0CopyVector(eff->scale, scale);
+        sceVu0CopyVector(pos, target->pos);
+        ccSeOn3D(0x63, pos);
+    }
+    return eff;
+}
 ccEffect* effAttributeCritical(ccChar* target)
 {
     ccEffect* eff;
@@ -1197,7 +1281,7 @@ ccEffect* effAttributeCritical(ccChar* target)
             col1 = 0xED;
             break;
         }
-        static_cast<ccEff*>(eff->effPtr)->tex.clutChunk = (ccClutChunk*)ccParticleAdrs(col1);
+        SetEffClut(eff->effPtr, (ccClutChunk*)ccParticleAdrs(col1));
         static_cast<ccEff*>(eff->effPtr)->SetRenderState(S_ZENABLE, 0);
         eff->layer = effSBL;
     }
@@ -1390,7 +1474,62 @@ ccEffect* effAfterDrain(ccChar* target, int size)
 }
 
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", effMeteoFireBall2__FPfP6ccChari);
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effSmokeRock__FPfPffiii);
+ccEffect* effSmokeRock(float* p, float* r, float v, int, int n, int c)
+{
+    ccParticleGenerator* gp;
+    ccEffect* eff;
+    float a[4];
+    float m[4][4];
+    int rn;
+    int i;
+    int ts;
+    int tf;
+
+    for (i = 0; i < n; i++) {
+        rn = rand() >> 3;
+        a[0] = 0.0f;
+        a[1] = DEG2RAD((rn << 8) & 0xFC00);
+        a[2] = DEG2RAD((rn & 0xF00) + 0x1000);
+        sceVu0UnitMatrix(m);
+        sceVu0RotMatrix(m, m, a);
+        ClearVector(a);
+        a[1] = -1.0f;
+        sceVu0ApplyMatrix(a, m, a);
+        sceVu0UnitMatrix(m);
+        sceVu0RotMatrix(m, m, r);
+        sceVu0ApplyMatrix(a, m, a);
+        eff = effc->NewEffect((rn & 0xF) % 3 + 9, 0);
+        if (eff) {
+            eff->lifeTime = 90;
+            sceVu0CopyVector(eff->pos, p);
+            sceVu0ScaleVector(eff->speed, a, v * ((100.0f - (rn >> 8) % 50) / 100.0f));
+            eff->velocity = v;
+            eff->rotSpeed[0] = (rn >> 4) & 0xF000;
+            eff->rotSpeed[2] = (rn >> 8) & 0xF000;
+            tf = -1;
+            switch (c) {
+            case 0:
+                ts = 0xBD;
+                break;
+            case -1:
+            default:
+                ts = 0x55;
+                tf = 0x56;
+                break;
+            }
+            static_cast<ccClump*>(eff->effPtr)->SetFogSw(1);
+            gp = new ccParticleGenerator(&particleGeneratorTbl[ts], 0, 0, 0, 0);
+            SetSyncPos(gp, eff->pos);
+            startParticleGenerator(gp);
+            if (tf > 0) {
+                gp = new ccParticleGenerator(&particleGeneratorTbl[tf], 0, 0, 0, 0);
+                SetSyncPos(gp, eff->pos);
+                startParticleGenerator(gp);
+            }
+        }
+    }
+    return eff;
+}
 ccEffect* effLevelUp(ccChar* t)
 {
     ccEffect* eff;
@@ -2443,7 +2582,7 @@ ccEffect* effSkillExecSummonsCircle(ccChar* tp, float* ofst, int atr, int flag)
         sceVu0CopyVector(eff->offset, ofst);
         eff->posPtr = (float (*)[4])tp->pos;
         if (p2) {
-            static_cast<ccEff*>(eff->effPtr)->tex.clutChunk = (ccClutChunk*)ccParticleAdrs(p2);
+            SetEffClut(eff->effPtr, (ccClutChunk*)ccParticleAdrs(p2));
         }
     }
     return eff;
@@ -2483,7 +2622,7 @@ ccEffect* effSkillExecCircle(ccChar* tp, float* ofst, int atr, int flag)
         sceVu0CopyVector(eff->offset, ofst);
         eff->posPtr = (float (*)[4])tp->pos;
         if (p2) {
-            static_cast<ccEff*>(eff->effPtr)->tex.clutChunk = (ccClutChunk*)ccParticleAdrs(p2);
+            SetEffClut(eff->effPtr, (ccClutChunk*)ccParticleAdrs(p2));
         }
     }
     return eff;
@@ -2610,7 +2749,66 @@ void effSkillTornadeObjectPos(float* tpos, float* offset, float* v, int atr, int
     }
 }
 
+#ifdef NON_MATCHING
+// Retail colors the parameters in a different order.
+void effSkillTornadeObjPos(float* tpos, float* offset, float* v, int atr)
+{
+    ccEffect* eff;
+    ccEff* tex;
+    float s;
+    int rn;
+    int p1;
+    int en;
+
+    rn = rand() >> 3;
+    p1 = rn & 3;
+    switch (atr & 0xFC) {
+    case 0x4:
+        en = p1 + 0x5C;
+        s = 0.1f * (0.5f * ((rn >> 2) % 7 + 3));
+        break;
+    case 0x8:
+        en = p1 + 0x60;
+        s = 0.1f * ((rn >> 2) % 7 + 3);
+        break;
+    case 0x10:
+        en = 0x64;
+        s = 0.1f * (4.0f * ((rn >> 2) % 7 + 3));
+        break;
+    case 0x20:
+        en = 0x65;
+        s = 1.0f;
+        break;
+    }
+    eff = effc->NewEffect(en, 0);
+    if (eff) {
+        eff->lifeTime = 35;
+        sceVu0CopyVector(eff->speed, v);
+        sceVu0CopyVector(eff->posT, tpos);
+        eff->velocity = 0.1f * (v[3] * ((rn & 0xFF0) % 7 + 1));
+        eff->rotSpeed[2] = rn & 0xF000;
+        sceVu0ScaleVector(eff->scale, oneVector, s);
+        if (atr & 0x30) {
+            tex = static_cast<ccEff*>(eff->effPtr);
+            eff->texAnmPat = p1;
+            tex->rotate = DEG2RAD((rand() >> 3) & 0xF100);
+        }
+        else {
+            eff->rotSpeed[0] = (rn >> 4) & 0xF000;
+            eff->rotSpeed[1] = (rn >> 8) & 0xF000;
+        }
+        switch (atr & 0xFC) {
+        case 0x4:
+        case 0x8:
+            static_cast<ccClump*>(eff->effPtr)->SetFogSw(1);
+            break;
+        }
+        sceVu0CopyVector(eff->offset, offset);
+    }
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", effSkillTornadeObjPos__FPfPfPfi);
+#endif
 void effSkillTornadeThunderPos(float* tpos, int level)
 {
     ccEffect* eff;
