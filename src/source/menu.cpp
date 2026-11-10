@@ -38,6 +38,7 @@ extern ccMenuList menuList[89];
 extern ccFileList flGtHackMenu;
 extern int compulsionGameOver;
 extern char* dialogOnOff;
+extern char* datadrainDemoMenuInfo[];
 extern char* vibrationMenuInfo[];
 extern char* dialogVoice;
 extern char* voiceMenuInfo[];
@@ -100,6 +101,17 @@ static inline int OkCancelPush()
 static inline void SetKanji(ccKanji* k, char* str)
 {
     k->Extract(str);
+}
+
+// Inferred inline APIs; the names are ours. Two-line information windows.
+static inline void OpenInfo2(char* m0, char* m1)
+{
+    ccMsg->OpenInfo(m0, m1, 0, 0, -1, -1);
+}
+
+static inline void ChangeInfo2(char* m0, char* m1)
+{
+    ccMsg->ChangeInfo(m0, m1, 0, 0, -1, -1);
 }
 
 // Inferred inline API; the name is ours. Releases one flip hold on a layer.
@@ -876,7 +888,58 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ScreenMenuDisp__10ccMenuCtrlFv)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SoundMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SoundMenuDisp__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ResetMenu__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", DataDrainDemoMenu__10ccMenuCtrlFv);
+void ccMenuCtrl::DataDrainDemoMenu()
+{
+    ccMenuList* ml;
+    int i;
+
+    ml = &menuList[menu];
+    switch (proccess) {
+    case 0: {
+        int r;
+
+        SetKanji(menuKanji, dialogOnOff);
+        ml->select = saveData->drainDemo ? 0 : 1;
+        ml->x = 6;
+        ml->y = 2;
+        r = 0;
+        if (!saveData->drainDemo) {
+            r = 1;
+        }
+        OpenInfo2(ccKanjiStrSeparate(datadrainDemoMenuInfo[r], 0), ccKanjiStrSeparate(datadrainDemoMenuInfo[r], 1));
+        exceptionDisp = 1;
+        proccess++;
+    }
+    case 1:
+        Select(0, 0, 0);
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            ccMsg->Close();
+            menuNext = menuList[menu].prev;
+            menuStatus = 3;
+            proccess = 0;
+            waitCount = 0;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+        }
+        else if (i == saveData->assignPADok) {
+            int r;
+
+            r = 0;
+            if (ml->select == 0) {
+                saveData->drainDemo = 1;
+            }
+            else {
+                saveData->drainDemo = 0;
+                r = 1;
+            }
+            ChangeInfo2(ccKanjiStrSeparate(datadrainDemoMenuInfo[r], 0), ccKanjiStrSeparate(datadrainDemoMenuInfo[r], 1));
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", DataDrainDemoMenuDisp__10ccMenuCtrlFv);
 void ccMenuCtrl::VoiceMenu()
 {
