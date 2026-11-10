@@ -3395,6 +3395,7 @@ ccBossEffLight::~ccBossEffLight()
 }
 
 
+#ifdef NON_MATCHING
 // Inferred inline API; the name is ours.
 static inline void AddLight(ccLight* l)
 {
@@ -3561,6 +3562,9 @@ void ccBossEffLight::Draw()
         m_bEnabled = 0;
     }
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__14ccBossEffLightFv);
+#endif
 
 
 ccBossEffMagicalBall::~ccBossEffMagicalBall()
@@ -4820,7 +4824,7 @@ ccBossEffMeteoSworm::ccBossEffMeteoSworm(float* sp, float* ep, int n, float radi
     sceVu0UnitMatrix(light->matrix);
     sceVu0TransMatrix(light->matrix, light->matrix, sp);
     light->matCalcSW = 1;
-    AddLight(light);
+    cc3d->lightGrp.AddGrp(light);
     m_light = light;
     m_bEnabled = 1;
     m_camStatus = 0;
@@ -8117,8 +8121,6 @@ ccBossEffPhantom::ccBossEffPhantom(float* pos, float dirc)
     sceVu0FVECTOR cp;
     sceVu0FMATRIX mat;
     sceVu0FVECTOR posP;
-    ccStream* ccscPtcl;
-    sceVu0FVECTOR vp;
 
     tbl = m_elements;
     gen = g_phantomGen;
@@ -8171,6 +8173,10 @@ ccBossEffPhantom::ccBossEffPhantom(float* pos, float dirc)
         tbl->colorIndex = i & 7;
         tbl->status = 0;
     }
+
+    ccStream* ccscPtcl;
+    sceVu0FVECTOR vp;
+
     ccscPtcl = ccStream::GetCCSAdrs("particle");
     m_scale = 1000.0f;
     m_corona = new ccEff(ccscPtcl, "EFF_x000", 1);
