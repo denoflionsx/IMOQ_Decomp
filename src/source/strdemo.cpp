@@ -29,10 +29,15 @@ static inline int GetParam(ccTscb* t, int i)
     return t->param[i];
 }
 
-// Inferred inline API; the name is ours.
-static inline unsigned int FrameRest(unsigned int end, unsigned int now)
+// Inferred stream frame accessors; the names are ours. Retail keeps `tim = end - now` live in the caller and loads frameNow first.
+static inline unsigned int FrameNow(ccStream* ccs)
 {
-    return end - now;
+    return ccs->frameNow;
+}
+
+static inline unsigned int FrameEnd(ccStream* ccs)
+{
+    return ccs->frameEnd;
 }
 
 // Inferred random-range inline APIs. Names are ours.
@@ -139,6 +144,29 @@ public:
             noize[i].Setup(py, ph);
         }
     }
+    void Move()
+    {
+        int i;
+        int py;
+        int ph;
+
+        for (i = 0; i < 8; i++) {
+            if (noize[i].Ctrl()) {
+                py = rand() % 50;
+                py += i * 48;
+                ph = rand() % 11 + 2;
+                noize[i].Setup(py, ph);
+            }
+        }
+    }
+    void MakePacket()
+    {
+        int i;
+
+        for (i = 0; i < 8; i++) {
+            noize[i].MakePacket();
+        }
+    }
 }; /* size 0x320 */
 
 class ccRasterNoizeSDM_sc : public ccRasterNoizeSDM {
@@ -159,24 +187,11 @@ public:
     }
     void Ctrl()
     {
-        int i;
-        int py;
-        int ph;
-
         if (flag) {
             if (!(ccs->ctrl & 1)) {
-                for (i = 0; i < 8; i++) {
-                    if (noize[i].Ctrl()) {
-                        py = rand() % 50;
-                        py += i * 48;
-                        ph = rand() % 11 + 2;
-                        noize[i].Setup(py, ph);
-                    }
-                }
+                Move();
             }
-            for (i = 0; i < 8; i++) {
-                noize[i].MakePacket();
-            }
+            MakePacket();
         }
     }
     void Enable()
@@ -337,7 +352,7 @@ public:
         }
         flag = 0;
     }
-    void Entry(int t, int c0, int c1)
+    void Entry(unsigned int t, int c0, int c1)
     {
         float x;
         float y;
@@ -1186,7 +1201,7 @@ static void Func_str8000(ccTscb* tscb)
                 }
             }
             else {
-                tim = FrameRest(ccs->frameEnd, ccs->frameNow);
+                tim = FrameEnd(ccs) - FrameNow(ccs);
                 fd->Entry(tim, 0xFFFFFF, 0x80FFFFFF);
             }
         }
@@ -1253,7 +1268,7 @@ static void Func_str8800(ccTscb* tscb)
                 }
                 break;
             case 999:
-                tim = FrameRest(ccs->frameEnd, ccs->frameNow);
+                tim = FrameEnd(ccs) - FrameNow(ccs);
                 fd->Entry(tim, 0xFFFFFF, 0x80FFFFFF);
                 break;
             }
@@ -1305,12 +1320,11 @@ static void Func_str9001sub(unsigned int eventExNoteParam, ccStrEffectCtrl* ectr
         }
     }
     else {
-        tim = FrameRest(ccs->frameEnd, ccs->frameNow);
+        tim = FrameEnd(ccs) - FrameNow(ccs);
         ectrl->fd->Entry(tim, 0xFFFFFF, 0x80FFFFFF);
     }
 }
 
-#ifdef NON_MATCHING
 static void Func_str9001(ccTscb* tscb)
 {
     ccStream* ccs;
@@ -1324,7 +1338,11 @@ static void Func_str9001(ccTscb* tscb)
 
     ccs = (ccStream*)GetParam(tscb, 0);
     ectrl = new ccStrEffectCtrl(ccs);
-    while (!tscb->param[1]) {
+    rn = ectrl->rn;
+    fd = ectrl->fd;
+    bs = ectrl->bs;
+    br = ectrl->br;
+    while (!GetParam(tscb, 1)) {
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             Func_str9001sub(eventExNoteParam, ectrl, ccs);
         }
@@ -1338,9 +1356,6 @@ static void Func_str9001(ccTscb* tscb)
         tscb->Breath(1);
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str9001__FP6ccTscb);
-#endif
 
 INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit3383);
 #ifdef NON_MATCHING
@@ -1406,7 +1421,7 @@ static void Func_str9000(ccTscb* tscb)
                 fd->Entry(12, 0x80FFFFFF, 0xFFFFFF);
                 break;
             case 999:
-                tim = FrameRest(ccs->frameEnd, ccs->frameNow);
+                tim = FrameEnd(ccs) - FrameNow(ccs);
                 fd->Entry(tim, 0xFFFFFF, 0x80FFFFFF);
                 break;
             }
@@ -1428,24 +1443,17 @@ INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str9000__FP6ccTscb);
 
 static void Func_str7100(ccTscb* tscb)
 {
-    ccStream* ccs;
-    int ccsnum;
-    ccStrEffectCtrl* ectrl;
-    ccRasterNoizeSDM_sc* rn;
-    ccScFade_sc* fd;
-    ccBufferSampling_sc* bs;
-    ccBufferReverce_sc* br;
+    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    int ccsnum = ccs->ccsName[4] - '0';
+    ccStrEffectCtrl* ectrl = new ccStrEffectCtrl(ccs);
+    ccRasterNoizeSDM_sc* rn = ectrl->rn;
+    ccScFade_sc* fd = ectrl->fd;
+    ccBufferSampling_sc* bs = ectrl->bs;
+    ccBufferReverce_sc* br = ectrl->br;
     ccAnmNote* eventExNote;
     unsigned int eventExNoteParam;
-
-    ccs = (ccStream*)GetParam(tscb, 0);
-    ccsnum = ccs->ccsName[4] - '0';
-    ectrl = new ccStrEffectCtrl(ccs);
-    rn = ectrl->rn;
-    bs = ectrl->bs;
-    br = ectrl->br;
-    while (!tscb->param[1]) {
-        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
+    while (!GetParam(tscb, 1)) {
+        while ((eventExNote = GetEventExNote(eventExNoteParam))) {
             switch (eventExNoteParam % 10) {
             case 5:
                 // Retail uses the same blur parameters in both branches.
@@ -1518,6 +1526,7 @@ static void Func_str0001(ccTscb* tscb)
     rn = ectrl->rn;
     fd = ectrl->fd;
     bs = ectrl->bs;
+    br = ectrl->br;
     bs->layer = (ccLayer*)ccs->GetSubstAdrsF("LYR_jm", 0);
     bs->Enable(1.015f, 0.0f, 0x58808080);
     fd->Entry(30, 0x80000000, 0);
@@ -1540,7 +1549,7 @@ static void Func_str0001(ccTscb* tscb)
                 rn->flag = 0;
                 break;
             case 999:
-                tim = FrameRest(ccs->frameEnd, ccs->frameNow);
+                tim = FrameEnd(ccs) - FrameNow(ccs);
                 fd->Entry(tim, 0xFFFFFF, 0x80FFFFFF);
                 break;
             }
@@ -1582,7 +1591,7 @@ static void Func_str0150(ccTscb* tscb)
                 EmitSceneTransfer(eventExNote, charHeightTbl[0], strEffLayer);
                 break;
             case 899:
-                tim = FrameRest(ccs->frameEnd, ccs->frameNow);
+                tim = FrameEnd(ccs) - FrameNow(ccs);
                 fd->Entry(tim, 0, 0x80000000);
                 break;
             }
@@ -1632,7 +1641,7 @@ static void Func_str0300(ccTscb* tscb)
                 bs->Enable(1.015f, 0.0f, 0x40808080);
                 break;
             case 999:
-                tim = FrameRest(ccs->frameEnd, ccs->frameNow);
+                tim = FrameEnd(ccs) - FrameNow(ccs);
                 fd->Entry(tim, 0xFFFFFF, 0x80FFFFFF);
                 break;
             default:
@@ -1706,7 +1715,10 @@ static void Func_str0240(ccTscb* tscb)
     }
     hitRotCnt = 0;
     ectrl = new ccStrEffectCtrl(ccs);
+    rn = ectrl->rn;
     fd = ectrl->fd;
+    bs = ectrl->bs;
+    br = ectrl->br;
     while (!tscb->param[1] && (ccs->state & 0x40)) {
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
@@ -1721,7 +1733,7 @@ static void Func_str0240(ccTscb* tscb)
                 EmitSceneHit(eventExNote, hitRot0240[hitRotCnt++], strEffLayer);
                 break;
             case 899:
-                tim = FrameRest(ccs->frameEnd, ccs->frameNow);
+                tim = FrameEnd(ccs) - FrameNow(ccs);
                 fd->Entry(tim, 0, 0x80000000);
                 break;
             }
@@ -1787,7 +1799,7 @@ static void Func_str0250(ccTscb* tscb)
                 fd->Entry(10, 0x80FFFFFF, 0xFFFFFF);
                 break;
             case 989:
-                tim = FrameRest(ccs->frameEnd, ccs->frameNow);
+                tim = FrameEnd(ccs) - FrameNow(ccs);
                 fd->Entry(tim, 0xFFFFFF, 0x80FFFFFF);
                 break;
             case 601:
@@ -1878,7 +1890,7 @@ static void Func_str0570(ccTscb* tscb)
                 bs->FadeIn(32);
                 break;
             case 999:
-                tim = FrameRest(ccs->frameEnd, ccs->frameNow);
+                tim = FrameEnd(ccs) - FrameNow(ccs);
                 fd->Entry(tim, 0xFFFFFF, 0x80FFFFFF);
                 break;
             case 500:
@@ -2187,6 +2199,7 @@ static void Func_str0580(ccTscb* tscb)
     fd = ectrl->fd;
     bs = ectrl->bs;
     br = ectrl->br;
+    sd = ectrl->sd;
     while (!tscb->param[1] && (ccs->state & 0x40)) {
         switch (ccs->frameNow) {
         case 1741:
@@ -2451,7 +2464,10 @@ static void Func_str0090(ccTscb* tscb)
 
     ccs = (ccStream*)GetParam(tscb, 0);
     ectrl = new ccStrEffectCtrl(ccs);
+    rn = ectrl->rn;
+    fd = ectrl->fd;
     bs = ectrl->bs;
+    br = ectrl->br;
     ccs->drawEnv->SetFog(200.0f, 7000.0f, 0x141E00);
     while (!tscb->param[1] && (ccs->state & 0x40)) {
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
@@ -2503,7 +2519,7 @@ static void Func_str0301(ccTscb* tscb)
                 EmitSceneHit(eventExNote, hitRot0301[0], strEffLayer);
                 break;
             case 899:
-                tim = FrameRest(ccs->frameEnd, ccs->frameNow);
+                tim = FrameEnd(ccs) - FrameNow(ccs);
                 fd->Entry(tim, 0, 0x80000000);
                 break;
             }
@@ -2537,9 +2553,11 @@ static void Func_str0350(ccTscb* tscb)
     DisableSceneFog(ccs, fogOffObj);
     while (!tscb->param[1] && (ccs->state & 0x40)) {
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
-            if (eventExNoteParam == 899) {
-                tim = FrameRest(ccs->frameEnd, ccs->frameNow);
+            switch (eventExNoteParam) {
+            case 899:
+                tim = FrameEnd(ccs) - FrameNow(ccs);
                 fd->Entry(tim, 0, 0x80000000);
+                break;
             }
         }
         ectrl->Ctrl();
@@ -2571,8 +2589,10 @@ static void Func_str0305(ccTscb* tscb)
         strEffLayer->view = ccs->defaultLayer->view;
     }
     ectrl = new ccStrEffectCtrl(ccs);
+    rn = ectrl->rn;
     fd = ectrl->fd;
     bs = ectrl->bs;
+    br = ectrl->br;
     while (!tscb->param[1] && (ccs->state & 0x40)) {
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
@@ -2587,7 +2607,7 @@ static void Func_str0305(ccTscb* tscb)
                 EmitSceneTransfer(eventExNote, charHeightTbl[0], strEffLayer);
                 break;
             case 899:
-                tim = FrameRest(ccs->frameEnd, ccs->frameNow);
+                tim = FrameEnd(ccs) - FrameNow(ccs);
                 fd->Entry(tim, 0, 0x80000000);
                 break;
             }
@@ -2618,6 +2638,7 @@ static void Func_str0110(ccTscb* tscb)
     ccs = (ccStream*)GetParam(tscb, 0);
     ectrl = new ccStrEffectCtrl(ccs);
     rn = ectrl->rn;
+    fd = ectrl->fd;
     bs = ectrl->bs;
     br = ectrl->br;
     ccs->drawEnv->SetFog(200.0f, 7000.0f, 0x141E00);
@@ -2798,13 +2819,17 @@ static void Func_str0130(ccTscb* tscb)
     view = ccs->defaultLayer->view;
     view->SetFrame(0.0f, 48.0f, 512.0f, 288.0f, 256.0f, 192.0f, 0.75f, 0.75f);
     ectrl = new ccStrEffectCtrl(ccs);
+    rn = ectrl->rn;
     fd = ectrl->fd;
     bs = ectrl->bs;
+    br = ectrl->br;
     while (!tscb->param[1] && (ccs->state & 0x40)) {
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
-            if (eventExNoteParam == 899) {
-                tim = FrameRest(ccs->frameEnd, ccs->frameNow);
+            switch (eventExNoteParam) {
+            case 899:
+                tim = FrameEnd(ccs) - FrameNow(ccs);
                 fd->Entry(tim, 0, 0x80000000);
+                break;
             }
         }
         ectrl->Ctrl();
@@ -2866,7 +2891,7 @@ static void Func_str0610(ccTscb* tscb)
                 fd->Entry(20, 0x80000000, 0);
                 break;
             case 889:
-                tim = FrameRest(ccs->frameEnd, ccs->frameNow);
+                tim = FrameEnd(ccs) - FrameNow(ccs);
                 fd->Entry(tim, 0, 0x80000000);
                 break;
             }
