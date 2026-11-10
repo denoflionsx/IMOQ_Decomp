@@ -447,7 +447,75 @@ void ccAI::SetDircZ(unsigned short dd)
     sceVu0CopyVector(p->dirc, d);
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", FollowPlayer__4ccAIFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", LeavePlayer__4ccAIFv);
+// Backs away from the party leader until about 260 units apart.
+void ccAI::LeavePlayer()
+{
+    float dd;
+    float dist;
+    sceVu0FVECTOR tp;
+    sceVu0FVECTOR pp;
+    sceVu0FVECTOR posP;
+    sceVu0FVECTOR dirc;
+    ccSpcChar* bp;
+    ccSpcChar* lp;
+
+    lp = (ccSpcChar*)getPartyMenberChar(0);
+    bp = (ccSpcChar*)bodyPtr;
+    if (ccCheckTarget(lp) == 0) {
+        SetBodyMoveRun(bp, 0);
+        followSW = 0;
+        goBackFlag = 0;
+        return;
+    }
+    sceVu0CopyVector(posP, bp->posP);
+    sceVu0CopyVector(dirc, bp->dirc);
+    sceVu0CopyVector(posP, bp->posP);
+    sceVu0CopyVector(tp, lp->posP);
+    sceVu0SubVector(pp, posP, tp);
+    dd = DEG2RAD(RAD2DEG(atan2f(pp[1], pp[0])) + 0x4000);
+    dist = distPl;
+    if (bp->moveFlag) {
+        if (dist < 200.0f) {
+            dirc[2] = dd;
+        }
+    }
+    else {
+        dirc[2] = dd;
+    }
+    switch (game->area) {
+    case 2:
+        if (CheckFrontObstacle(dirc[2])) {
+            sceVu0CopyVector(posP, bp->pos);
+            sceVu0CopyVector(tp, lp->pos);
+            sceVu0SubVector(pp, posP, tp);
+            sceVu0Normalize(pp, pp);
+            sceVu0ScaleVector(pp, pp, 280.0f);
+            if (navi.PathFindingInDungeon(posP, pp)) {
+                return;
+            }
+            if (bp->moveFlag) {
+                SetBodyMoveRun(bp, 0);
+            }
+            return;
+        }
+    default:
+        if (bp->moveFlag) {
+            if (dist > 260.0f) {
+                goBackFlag = 0;
+                dirc[2] = DEG2RAD(RAD2DEG(dirc[2]) + 0x7FFF + 1);
+                sceVu0CopyVector(bp->dirc, dirc);
+                SetBodyMoveRun(bp, 0);
+            }
+        }
+        else if (dist < 150.0f && bp->CheckAction(1)) {
+            bp->moveFlag = 1;
+        }
+        if (bp->moveFlag) {
+            sceVu0CopyVector(bp->dirc, dirc);
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", FollowTarget__4ccAIFP6ccChar);
 void ccAI::FollowTargetTown(ccChar* target)
 {
