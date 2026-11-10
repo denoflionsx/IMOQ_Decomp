@@ -4122,3 +4122,7 @@ An inferred indexed `ChangeInfoInstant` follows the matched `ChangeEpitaph`
 inline: change the message, then clear its window status and alpha through the
 same receiver. Its name is ours. The three script paths no longer need their
 manual message-receiver temporary.
+
+The SPC action command shares its recorded `ch` across the direct, all-party,
+and selected-party paths. Book-camera messages reuse `sm` for their selected
+message row before choosing the normal or alternate message index.

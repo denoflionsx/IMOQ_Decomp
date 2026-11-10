@@ -3153,12 +3153,12 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 else {
                     table = evMsgTbl[grp / 50];
                 }
-                ccEvMsgData* messages = table[grp % 50];
+                sm = table[grp % 50];
                 if (camCtrlType) {
-                    sm = &messages[55];
+                    sm += 55;
                 }
                 else {
-                    sm = &messages[7];
+                    sm += 7;
                 }
                 m.emode = sm->emode;
                 m.str[0] = 0;
@@ -3203,12 +3203,12 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 else {
                     table = evMsgTbl[grp / 50];
                 }
-                ccEvMsgData* messages = table[grp % 50];
+                sm = table[grp % 50];
                 if (camCtrlType) {
-                    sm = &messages[56];
+                    sm += 56;
                 }
                 else {
-                    sm = &messages[9];
+                    sm += 9;
                 }
                 m.emode = sm->emode;
                 m.str[0] = 0;
@@ -3253,12 +3253,12 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 else {
                     table = evMsgTbl[grp / 50];
                 }
-                ccEvMsgData* messages = table[grp % 50];
+                sm = table[grp % 50];
                 if (camCtrlType) {
-                    sm = &messages[57];
+                    sm += 57;
                 }
                 else {
-                    sm = &messages[11];
+                    sm += 11;
                 }
                 m.emode = sm->emode;
                 m.str[0] = 0;
@@ -3721,9 +3721,10 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvPcAct* eos = (ccEvPcAct*)eot;
             eot = (signed short*)(eos + 1);
             if (lv >= 2) {
+                ccSpcChar* ch;
                 int code = eos->code;
                 if (code >= 0) {
-                    ccSpcChar* ch = 0;
+                    ch = 0;
                     for (i = 0; i < 5; i++) {
                         if (code == RegistryIDOf(&ccSpcManager, i)) {
                             ch = ccSpcManager.registry[i].charPtr;
@@ -3790,7 +3791,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         if (code >= 0) {
                             for (i = 0; i < 5; i++) {
                                 if (code == RegistryIDOf(&ccSpcManager, i)) {
-                                    ccSpcChar* ch = ccSpcManager.registry[i].charPtr;
+                                    ch = ccSpcManager.registry[i].charPtr;
                                     if (ch) {
                                         switch (eos->param) {
                                         case 0:
@@ -3848,7 +3849,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     if (code >= 0) {
                         for (i = 0; i < 5; i++) {
                             if (code == RegistryIDOf(&ccSpcManager, i)) {
-                                ccSpcChar* ch = ccSpcManager.registry[i].charPtr;
+                                ch = ccSpcManager.registry[i].charPtr;
                                 if (ch) {
                                     switch (eos->param) {
                                     case 0:
