@@ -3325,6 +3325,17 @@ placeholders through byte-array declarations. `if (mapHideFlag != 0)` places the
 label call's second `1.0f` on a clear flag in the linked build; the bare truth
 test compiles to the same code but copies that argument one step early.
 
+`#pragma opt_lifetimes on` runs the optimizer's range split (`0x4CEA50`, driven from
+`0x4CEBC0`): a local's webs are visited from its last definition back, each one
+becomes a new temporary, and only the earliest keeps the variable. Those
+temporaries are created after the common-subexpression temporaries, so they are
+colored after them and after every declared local. In `MakeRealMap`, retail
+colors the inner counter after `door`, `roomsize`, and the record offset and
+lists `k` without a register: with `k = roomdata[i].size; switch (k)` as the first
+use and the pragma, the draft differs only where retail keeps the first exit-bit
+read in the counter's register. A unit cut down to its declarations and one
+function reproduces these decisions and makes the optimizer log practical.
+
 `DUNGEON::SetLight`'s draft is structurally exact and reproduces retail's DWARF
 locals; 37 saved-register differences remain. Its retail-only locals are dead
 stores: `coord` is read from the search table at the top of each iteration, which
