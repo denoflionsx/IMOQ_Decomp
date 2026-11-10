@@ -9,6 +9,7 @@
 #include "include_asm.h"
 #include "cchalt.h"
 #include "libvu0.h"
+#include "math.h"
 #include "system/syshelper.h"
 #include "system/libcc3d.h"
 #include "system/libcc3d_clump.h"
@@ -1058,7 +1059,12 @@ ccLight::ccLight(ccLightChunk* c, signed char pri)
     priority = pri;
     grpRoot = 0;
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", __dt__7ccLightFv);
+ccLight::~ccLight()
+{
+    if (grpRoot) {
+        grpRoot->DelGrp(this);
+    }
+}
 // Links light after prev, or at the head when prev is null.
 void ccLightGrp::AddNext(ccLight* prev, ccLight* light)
 {
@@ -1130,7 +1136,16 @@ void ccDistantLight::Init(ccLightChunk* c)
     sceVu0CopyVector(color, ccDefBlackColor);
     intensity = 1.0f;
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", CheckRange__14ccDistantLightFP14ccLightSetInfoPf);
+int ccDistantLight::CheckRange(ccLightSetInfo* info, float* pos)
+{
+    if (intensity <= 0.0078125f) {
+        return 0;
+    }
+    CalcDirc();
+    sceVu0CopyVector(info->normal, dirc);
+    sceVu0ScaleVector(info->color, color, intensity);
+    return 1;
+}
 void ccDistantLight::GetDirc(float* d)
 {
     CalcDirc();
@@ -1147,7 +1162,66 @@ void ccDirectLight::Init(ccLightChunk* c)
     hotSpot = 1000.0f;
     fallOff = 2000.0f;
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", CheckRange__13ccDirectLightFP14ccLightSetInfoPf);
+int ccDirectLight::CheckRange(ccLightSetInfo* info, float* pos)
+{
+    class S {
+    public:
+        /* 0x00 */ sceVu0FVECTOR v;
+    };
+    S* s;
+    float r;
+    float in;
+
+    if (intensity <= 0.0078125f) {
+        return 0;
+    }
+    s = (S*)ccSpadAlloc(sizeof(S));
+    if (matCalcSW) {
+        if (matCalcSW) {
+            matCalcSW = 1;
+            if (parent == 0) {
+                sceVu0CopyMatrix(lwMatrix, ccCoord::matrix);
+                sceVu0InversMatrix(invertMatrix, lwMatrix);
+            }
+            else {
+                _SetLWMatrix();
+                sceVu0InversMatrix(invertMatrix, lwMatrix);
+            }
+        }
+    }
+    sceVu0ApplyMatrix(s->v, invertMatrix, pos);
+    s->v[2] = -s->v[2];
+    if (s->v[2] < 0.0f) {
+        goto out;
+    }
+    if (farDownEnd != 0.0f && s->v[2] > farDownEnd) {
+        goto out;
+    }
+    r = s->v[0] * s->v[0] + s->v[1] * s->v[1];
+    if (r > fallOff2) {
+        goto out;
+    }
+    if (farDownEnd != 0.0f && s->v[2] > farDownStart) {
+        in = intensity * (farDownEnd - s->v[2]) / (farDownEnd - farDownStart);
+    }
+    else {
+        in = intensity;
+    }
+    r = sqrtf(r);
+    if (r > hotSpot) {
+        in = in * (fallOff - r) / (fallOff - hotSpot);
+    }
+    if (in <= 0.0078125f) {
+        goto out;
+    }
+    sceVu0ApplyMatrix(info->normal, lwMatrix, lightVector);
+    sceVu0ScaleVector(info->color, color, in);
+    ccSys->spadAdrs = (unsigned int)s;
+    return 1;
+out:
+    ccSys->spadAdrs = (unsigned int)s;
+    return 0;
+}
 void ccSpotLight::Init(ccLightChunk* c)
 {
     sceVu0UnitMatrix(matrix);
@@ -1159,7 +1233,69 @@ void ccSpotLight::Init(ccLightChunk* c)
     hotSpot = 1000.0f;
     fallOff = 2000.0f;
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", CheckRange__11ccSpotLightFP14ccLightSetInfoPf);
+int ccSpotLight::CheckRange(ccLightSetInfo* info, float* pos)
+{
+    float fo;
+    float hs;
+    class S {
+    public:
+        /* 0x00 */ sceVu0FVECTOR v;
+    };
+    S* s;
+    float r;
+    float in;
+
+    if (intensity <= 0.0078125f) {
+        return 0;
+    }
+    s = (S*)ccSpadAlloc(sizeof(S));
+    if (matCalcSW) {
+        if (matCalcSW) {
+            matCalcSW = 1;
+            if (parent == 0) {
+                sceVu0CopyMatrix(lwMatrix, ccCoord::matrix);
+                sceVu0InversMatrix(invertMatrix, lwMatrix);
+            }
+            else {
+                _SetLWMatrix();
+                sceVu0InversMatrix(invertMatrix, lwMatrix);
+            }
+        }
+    }
+    sceVu0ApplyMatrix(s->v, invertMatrix, pos);
+    s->v[2] = -s->v[2];
+    if (s->v[2] < 0.0f) {
+        goto out;
+    }
+    if (farDownEnd != 0.0f && s->v[2] > farDownEnd) {
+        goto out;
+    }
+    r = sqrtf(s->v[0] * s->v[0] + s->v[1] * s->v[1]);
+    fo = fallOffTan * s->v[2];
+    if (r > fo) {
+        goto out;
+    }
+    if (farDownEnd != 0.0f && s->v[2] > farDownStart) {
+        in = intensity * (farDownEnd - s->v[2]) / (farDownEnd - farDownStart);
+    }
+    else {
+        in = intensity;
+    }
+    hs = hotSpotTan * s->v[2];
+    if (r > hs) {
+        in = in * (fo - r) / (fo - hs);
+    }
+    if (in <= 0.0078125f) {
+        goto out;
+    }
+    sceVu0ApplyMatrix(info->normal, lwMatrix, lightVector);
+    sceVu0ScaleVector(info->color, color, in);
+    ccSys->spadAdrs = (unsigned int)s;
+    return 1;
+out:
+    ccSys->spadAdrs = (unsigned int)s;
+    return 0;
+}
 void ccOmniLight::Init(ccLightChunk* c)
 {
     type = 4;
@@ -1168,7 +1304,61 @@ void ccOmniLight::Init(ccLightChunk* c)
     farDownEnd = 0.0f;
     farDownStart = 0.0f;
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", CheckRange__11ccOmniLightFP14ccLightSetInfoPf);
+int ccOmniLight::CheckRange(ccLightSetInfo* info, float* pos)
+{
+    class S {
+    public:
+        /* 0x00 */ sceVu0FVECTOR v;
+        /* 0x10 */ sceVu0FVECTOR sq;
+    };
+    S* s;
+    float r;
+    float in;
+
+    if (intensity <= 0.0078125f) {
+        return 0;
+    }
+    s = (S*)ccSpadAlloc(sizeof(S));
+    if (matCalcSW) {
+        if (matCalcSW) {
+            matCalcSW = 1;
+            if (parent == 0) {
+                sceVu0CopyMatrix(lwMatrix, matrix);
+            }
+            else {
+                _SetLWMatrix();
+            }
+        }
+    }
+    sceVu0SubVector(s->v, pos, lwMatrix[3]);
+    sceVu0MulVector(s->sq, s->v, s->v);
+    r = s->sq[0] + s->sq[1] + s->sq[2];
+    if (farDownEnd != 0.0f) {
+        if (r > farDownEnd2) {
+            goto out;
+        }
+        r = sqrtf(r);
+        if (r > farDownStart) {
+            in = intensity * (farDownEnd - r) / (farDownEnd - farDownStart);
+            if (in <= 0.0078125f) {
+                goto out;
+            }
+        }
+        else {
+            in = intensity;
+        }
+    }
+    else {
+        in = intensity;
+    }
+    sceVu0Normalize(info->normal, s->v);
+    sceVu0ScaleVector(info->color, color, in);
+    ccSys->spadAdrs = (unsigned int)s;
+    return 1;
+out:
+    ccSys->spadAdrs = (unsigned int)s;
+    return 0;
+}
 inline void ccTex::Set(ccTexChunk* t)
 {
     texChunk = t;
@@ -2717,7 +2907,9 @@ int _ccCheckBoundingBoxEx(float vec[][4], ccView* view, float localScreen[][4], 
     return res;
 }
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Draw__7ccModelFP16ccDrawModelParam);
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Modify__10ccModifierFP16ccDrawModelParam);
+void ccModifier::Modify(ccDrawModelParam* param)
+{
+}
 // Draws the model while it is shown and visible enough, plus its shadow when enabled.
 void ccObj::Draw(float tp)
 {

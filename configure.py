@@ -827,7 +827,9 @@ def configure(noclean, objdiff, nonmatching=()):
             for piece in context['pieces']:
                 if piece['unit'] in context['linked'] or piece['compiled']:
                     owned_sections[piece['unit']].add(piece['section'])
-                if piece['unit'] in owned_vtables and piece['section'] == '.vtables' and piece['path'] is not None:
+                # A vtable segment is source-owned only once its assembly copy leaves the link (linker_entry: false).
+                if (piece['unit'] in owned_vtables and piece['section'] == '.vtables' and piece['path'] is not None
+                        and f"build/{piece['path']}.o" not in context['link_objects']):
                     owned_vtables[piece['unit']].update(context['names'].get(name, name) for name in asm_labels(piece['path']))
         linked = {f'build/src/{unit}.{kind}.o' for context in contexts for unit, kind in context['linked'].items()}
         native = {str(entry.object_path) for context in contexts for entry in context['entries']
