@@ -99,6 +99,7 @@ public:
     void entryCircleObject(ccEntryObj* obj);
     void entryEnemyObject(ccEntryObj* obj);
     void initObject(ccEntryObj* obj);
+    void restoreEntry();
     ccEntryObj* entryMagicCircle(ccEntryParam* param);
     void deleteAllObject();
     void deleteEnemy(ccEntryObj* obj);
