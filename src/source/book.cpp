@@ -2614,8 +2614,145 @@ void BOOK::Disp02()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Disp03__4BOOKFv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit4153);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Disp04__4BOOKFv);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit4617);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Disp05__4BOOKFv);
+// Ryu Book V: gifts given to each party member.
+void BOOK::Disp05()
+{
+    int i;
+    int x;
+    int y;
+    int num;
+    int hour;
+    int min;
+    int sec;
+    int money;
+    char s0[128];
+    char s1[128];
+    char s2[128];
+    char s3[128];
+    char s4[128];
+    char time[128];
+
+    money = 0;
+    memset(s0, 0, 128);
+    memset(s1, 0, 128);
+    memset(s2, 0, 128);
+    memset(s3, 0, 128);
+    memset(s4, 0, 128);
+    memset(time, 0, 128);
+    x = BOOK_WIN_X(type) + (BOOK_WIN_W(type) - strlen(bookTitle5) / 2 * 20) / 2;
+    y = BookOfs[type * 3] + 10;
+    SetWinPos(title, x, y);
+    title->SetColor(7);
+    title->Disp(bookTitle5);
+    x = BOOK_WIN_X(type) + 28;
+    y = BookOfs[type * 3] + 50;
+    y += 40;
+    for (i = 1; i < scrollInfo.pageIndexNum + 1; i++) {
+        x = BOOK_WIN_X(type) + 28;
+        if (sel == 1) {
+            if (scrollInfo.allIndex == i - 1 + scrollInfo.pageTop) {
+                now = scrollInfo.allIndex;
+                curX = x;
+                curY = y;
+            }
+        }
+        SetWinPos(msg[i + 1], x, y);
+        msg[i + 1]->SetColor(7);
+        if (charData[i + scrollInfo.pageTop - 1].isFriend == -1) {
+            msg[i + 1]->SetColor(0);
+        }
+        msg[i + 1]->Disp(charData[i + scrollInfo.pageTop - 1].name);
+        SetWinPos(msg[i + scrollInfo.pageIndexNum + 1], x + 154, y);
+        sprintf(s0, "%7d", charData[i + scrollInfo.pageTop - 1].present);
+        strcpy(s1, (char*)s0);
+        strcat(s1, bookGP);
+        msg[i + scrollInfo.pageIndexNum + 1]->SetColor(7);
+        if (charData[i + scrollInfo.pageTop - 1].isFriend == -1) {
+            msg[i + scrollInfo.pageIndexNum + 1]->SetColor(0);
+        }
+        SetKanjiType(msg[i + scrollInfo.pageIndexNum + 1], 1);
+        msg[i + scrollInfo.pageIndexNum + 1]->Disp(s1);
+        SetKanjiType(msg[i + scrollInfo.pageIndexNum + 1], 0);
+        y += 20;
+    }
+    for (i = 0; i < 17; i++) {
+        money += charData[i].present;
+    }
+    x = BOOK_WIN_X(type) + 28;
+    y = BookOfs[type * 3] + 50;
+    if (sel == 0) {
+        curX = x;
+        curY = y;
+    }
+    checkValue[0] = CheckBookLimit(0, money);
+    SetWinPos(msg[0], x, y);
+    if (!countOver) {
+        msg[0]->SetColor(7);
+        msg[1]->SetColor(7);
+    }
+    else {
+        msg[0]->SetColor(18);
+        msg[1]->SetColor(18);
+    }
+    msg[0]->Disp(bookPresentTotal);
+    sprintf(s0, "%9d%s", money, bookGP);
+    SetWinPos(msg[1], x + 138, y);
+    SetKanjiType(msg[1], 1);
+    msg[1]->Disp(s0);
+    SetKanjiType(msg[1], 0);
+    if (helpDisp && sel == 0) {
+        if (!countOver) {
+            sprintf(s0, "%s%d%s%s", bookPresentTotal2, money, bookGP, ".");
+            strcpy(s1, (char*)s0);
+            BookHelp50.str[1] = s1;
+            BookHelp50.str[2] = 0;
+            BookHelp50.str[3] = 0;
+            if (!msgDispFlag) {
+                ccMsg->DispMsg(&BookHelp50, 0);
+            }
+        }
+        else if (!wait) {
+            BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
+            if (!msgDispFlag) {
+                ccMsg->DispMsg(&BookCounterStopHelpMsg, 0);
+            }
+        }
+    }
+    if (helpDisp && sel != 0) {
+        num = charData[now].partyTime;
+        hour = num / 3600;
+        min = num % 3600 / 60;
+        sec = num % 3600 % 60;
+        if (sec == 60) {
+            min++;
+            sec = 0;
+        }
+        if (min == 60) {
+            hour++;
+            min = 0;
+        }
+        memset(s0, 0, 128);
+        memset(s1, 0, 128);
+        memset(s2, 0, 128);
+        memset(s3, 0, 128);
+        memset(time, 0, 128);
+        sprintf(s0, "%s%d%s%s", bookPresent2, charData[now].present, bookGP, ".");
+        strcpy(s1, (char*)s0);
+        SetTimeStr(time, hour, min, sec);
+        sprintf(s0, "%s%s%s", bookPlayTime, time, bookTime);
+        strcpy(s2, (char*)s0);
+        sprintf(s0, "%s%d%s", bookFriendly, charData[now].friendship, bookFriendly1);
+        strcpy(s3, (char*)s0);
+        BookHelp50.str[1] = s1;
+        BookHelp50.str[2] = s2;
+        BookHelp50.str[3] = s3;
+        if (!msgDispFlag) {
+            ccMsg->DispMsg(&BookHelp50, 0);
+        }
+    }
+    SetWinPos(win, BOOK_WIN_X(type) + 34, BookOfs[type * 3] + 70);
+    win->DispLineH(13);
+}
 // Ryu Book VI: treasure, object and idol counts.
 void BOOK::Disp06()
 {
