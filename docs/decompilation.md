@@ -3484,6 +3484,14 @@ simplified ahead of the target pointer; the pointer then drops below the
 register limit in the first pass and `this` is colored before it. The accessor
 names are ours and follow the matched siblings' `TypeOf` and `MaxHPOf`.
 
+### Entry controller teardown
+
+`ccThEntryCtrlDelete` tests the controller pointer before deleting it; retail
+has that branch and a bare `delete` omits it. `entc` is declared before
+`gameSta`, and the status is read through the `GameStatus` accessor the event
+manager and desktop menu already use, which leaves `gameSta` without a register
+as in retail's debug records.
+
 ### Event manager integration
 
 `source/evmng.cpp` reconstructs all 51 native bodies, including the event
@@ -3541,6 +3549,12 @@ lists only `lper` and the scratch pointer, so an original inline parameter may
 have supplied it. Speed types zero and one share the linear movement arm.
 The guarded hold thread uses the `GetParam` inline from matched audio and
 stream-demo siblings.
+
+`eventSub` and `ccEventFlagSet` leave through separate early returns, which
+retail's exit branches show by landing after the loop's alignment pad instead
+of on it. Their table walk tests the terminator as the else of an empty arm,
+`if (*eot != -1) { } else { break; }`: retail branches over a separate jump
+there, and every other spelling of the test folds the two into one branch.
 
 The hold thread uses an inferred `BossEntry` field accessor; its name is ours.
 Its name literal is source-owned. Main's player-work references retain the
