@@ -111,6 +111,7 @@ extern char* dialogOnOff;
 extern char* fountainNameStr;
 extern char* breedingMenuStr;
 extern char* shopStr;
+extern char* recordMenuStr;
 extern char* chatMenuTag;
 extern char* gtMenuInfo;
 extern char* gtTownMenuHelp[];
@@ -568,6 +569,11 @@ static inline int TacticsOf(ccSaveData* s)
 static inline void SetCursol(ccMessage* m, int c)
 {
     m->cursol = c;
+}
+
+static inline ccSaveDataInfo* SaveInfo(ccSaveSys* ss, int n)
+{
+    return &ss->info[n];
 }
 
 static inline char* TitleOf(ccMenuList* ml)
@@ -9849,8 +9855,148 @@ void ccMenuCtrl::RecordMenu()
         }
     }
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit19316);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", RecordMenuDisp__10ccMenuCtrlFv);
+// exceptionDisp 1 lists the memory card slots; 2 lists the files with name, level and play time.
+void ccMenuCtrl::RecordMenuDisp()
+{
+    ccMenuList* ml;
+    int i;
+    char str[177];
+    int n0;
+    int n1;
+    int sk;
+    ccSaveDataInfo* info;
+    int pt;
+    int hour;
+    int minute;
+    int sec;
+
+    ml = &menuList[menu];
+    menuKanji->Extract(recordMenuStr);
+    menuKanji->SetClm(16, 0, 0, 1);
+    menuKanji->SetColor(7);
+    menuKanji->SetAlpha(alpha);
+    switch (exceptionDisp) {
+    case 1:
+        menuWindow->SetType(1);
+        menuWindow->SetColor(7);
+        menuWindow->SetAlpha(alpha);
+        menuWindow->SetPos(39.0f, 96.0f);
+        menuWindow->DispSquare(ml->x, ml->y, 0);
+        for (i = 0; i < ml->y; i++) {
+            if (ml->index == i) {
+                menuWindow->DispSelectCursol(39.0f, i * 20 + 112, 11, ml->index, alpha, 3);
+            }
+            menuKanji->SetPos(53.0f, i * 20 + 112);
+            menuKanji->MakePacket(4, 1);
+            menuKanji->SetPos(149.0f, i * 20 + 112);
+            menuKanji->MakePacket(i, 1);
+        }
+        break;
+    case 2:
+        n0 = 256 - (ml->x + 2) * 14 / 2;
+        menuWindow->SetType(1);
+        menuWindow->SetColor(7);
+        menuWindow->SetAlpha(alpha);
+        menuWindow->SetPos(n0, 64.0f);
+        menuWindow->DispSquare(ml->x, ml->y, 0);
+        font->SetType(1);
+        font->ctrl &= ~0x10;
+        // Each settingKanji holds eight file names.
+        sk = 0;
+        for (i = 0; i < 12; i++) {
+            n1 = i % 8;
+            if (n1 == 0) {
+                str[0] = 0;
+                settingKanji[sk]->SetClm(16, 0, 0, 1);
+            }
+            if (ml->page == i) {
+                menuWindow->DispSelectCursol(n0, i * 20 + 80, ml->x, ml->page, alpha, 3);
+            }
+            info = SaveInfo(saveSys, i);
+            if (info->clearFlag >= volumeNum) {
+                menuKanji->SetColor(6);
+                settingKanji[sk]->SetColor(6);
+                font->SetColor(6);
+            }
+            else if (info->parodyFlag) {
+                menuKanji->SetColor(18);
+                settingKanji[sk]->SetColor(18);
+                font->SetColor(18);
+            }
+            else {
+                menuKanji->SetColor(7);
+                settingKanji[sk]->SetColor(7);
+                font->SetColor(7);
+            }
+            menuKanji->SetAlpha(alpha);
+            settingKanji[sk]->SetAlpha(alpha);
+            font->SetAlpha(alpha);
+            menuKanji->SetPos(n0 + 14, i * 20 + 80);
+            menuKanji->MakePacket(3, 1);
+            font->SetPos(n0 + 56, i * 20 + 80);
+            if (i < 9) {
+                font->MakeNum(0, 1, 0);
+                font->MakeNum(0, 1, i + 1);
+            }
+            else {
+                font->MakeNum(0, 2, i + 1);
+            }
+            font->MakePacketStr((char*)":", 0);
+            if (info->status) {
+                ccKanjiStrcat(str, info->name, 16);
+                settingKanji[sk]->SetPos(n0 + 95, i * 20 + 80);
+                settingKanji[sk]->MakePacket(n1, 1);
+                font->SetPos(n0 + 220, i * 20 + 80);
+                font->MakePacketStr((char*)"Lv.", 0);
+                font->SetPos(n0 + 250, i * 20 + 80);
+                if (info->level < 10) {
+                    font->MakeNum(0, 1, 0);
+                    font->MakeNum(0, 1, info->level);
+                }
+                else {
+                    font->MakeNum(0, 2, info->level);
+                }
+                font->SetPos(n0 + 282, i * 20 + 80);
+                // Play time counts frames at 60 per second; values of 100+ print a leading zero.
+                if (info->playtime < 999 * 216000 + 59 * 3600 + 59 * 60) {
+                    pt = info->playtime;
+                    hour = pt / 216000;
+                    pt -= hour * 216000;
+                    minute = pt / 3600;
+                    pt -= minute * 3600;
+                    sec = pt / 60;
+                    if (minute < 10) {
+                        minute += 100;
+                    }
+                    if (sec < 10) {
+                        sec += 100;
+                    }
+                    font->MakeNum(0, 3, hour);
+                    font->MakePacketStr((char*)":", 0);
+                    font->MakeNum(0, 2, minute);
+                    font->MakePacketStr((char*)":", 0);
+                    font->MakeNum(0, 2, sec);
+                }
+                else {
+                    font->MakePacketStr((char*)"999:59:59", 0);
+                }
+            }
+            else {
+                ccKanjiStrcat(str, recordMenuStr + 32, 16);
+                settingKanji[sk]->SetPos(n0 + 95, i * 20 + 80);
+                settingKanji[sk]->MakePacket(n1, 1);
+            }
+            if (n1 == 7) {
+                settingKanji[sk]->Extract(str);
+                sk++;
+            }
+        }
+        if (i % 8) {
+            settingKanji[sk]->Extract(str);
+        }
+        break;
+    }
+}
 // Moves carried items into storage. A stack in storage holds at most 99, and a new kind
 // needs a free storage slot; rows that cannot be deposited are flagged in reverseHead.
 void ccMenuCtrl::ItemDepositMenu()
