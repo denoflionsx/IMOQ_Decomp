@@ -3379,9 +3379,7 @@ void ccAnm::DeleteAnmIndex()
                 delete (ccEffObj*)l_anmIndex[i].subst;
                 break;
             case 0x500:
-                if (l_anmIndex[i].subst) {
-                    delete (ccCam*)l_anmIndex[i].subst;
-                }
+                delete (ccCam*)l_anmIndex[i].subst;
                 break;
             case 0x600:
                 delete (ccLight*)l_anmIndex[i].subst;

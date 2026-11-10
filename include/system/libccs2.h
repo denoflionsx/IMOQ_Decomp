@@ -39,7 +39,7 @@ public:
     /* 0x2C */ unsigned short flag;
     /* 0x2E */ signed short matNum;
 
-#ifdef LIBCC3D_IMPL
+#if defined(LIBCC3D_IMPL) || defined(LIBCCS_IMPL)
     ~ccAnmChunk();
 #endif
 #ifdef LIBCCS_IMPL
