@@ -4,6 +4,7 @@
 #pragma inline_depth(4)
 
 #include "source/personal.h"
+#include "source/boss.h"
 #include "source/calc.h"
 #include "source/ccSaveData.h"
 #include "source/common.h"
@@ -2801,7 +2802,259 @@ int ccAI::CheckNeedHealing(ccChar* tp, int flag)
     }
     return result;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckConditionMinus__4ccAIFP6ccChari);
+// Returns the ID of a debuff or bad status on p (this character when null), or 0. n names one
+// status to test; -1 selects the physical group, -2 the magical group and -3 all of them.
+int ccAI::CheckConditionMinus(ccChar* p, int n)
+{
+    ccAttribute* ap;
+    ccBattleAbility* bp;
+    ccCondition* cp;
+    int result;
+
+    result = 0;
+    if (!p) {
+        p = bodyPtr;
+    }
+    cp = &p->condition;
+    if (p->condition.dead != 0 && p->condition.dead != 5) {
+        return 0;
+    }
+    if (p->base->type & 0x60) {
+        bp = &((ccEnemyParam*)p->personality)->temp.battleAbility;
+        ap = &((ccEnemyParam*)p->personality)->temp.attribute;
+    }
+    else if (p->base->type & 0x80) {
+        bp = &((ccBossParam*)p->personality)->temp.battleAbility;
+        ap = &((ccBossParam*)p->personality)->temp.attribute;
+    }
+    else if (p->base->type & 4) {
+        bp = &((ccSpcParam*)p->personality)->temp.battleAbility;
+        ap = &((ccSpcParam*)p->personality)->temp.attribute;
+    }
+    else {
+        return 0;
+    }
+    if (n == -1) {
+        if (ap->soil < 0) {
+            result = 169;
+        }
+        if (ap->water < 0) {
+            result = 170;
+        }
+        if (ap->fire < 0) {
+            result = 171;
+        }
+        if (ap->wind < 0) {
+            result = 172;
+        }
+        if (ap->thunder < 0) {
+            result = 173;
+        }
+        if (ap->dark < 0) {
+            result = 174;
+        }
+        if (bp->pAtk < 0) {
+            result = 163;
+        }
+        if (bp->pDef < 0) {
+            result = 164;
+        }
+        if (bp->pHit < 0) {
+            result = 165;
+        }
+        if (cp->poison) {
+            result = 156;
+        }
+        if (cp->speedValue < 1.0f) {
+            result = 158;
+        }
+        if (cp->paralysis) {
+            result = 157;
+        }
+    }
+    else if (n == -2) {
+        if (bp->mAtk < 0) {
+            result = 166;
+        }
+        if (bp->mDef < 0) {
+            result = 167;
+        }
+        if (bp->mHit < 0) {
+            result = 168;
+        }
+        if (cp->curse) {
+            result = 162;
+        }
+        if (cp->sleep) {
+            result = 160;
+        }
+        if (cp->confusion) {
+            result = 161;
+        }
+        if (cp->charm) {
+            result = 159;
+        }
+    }
+    else if (n == -3) {
+        if (ap->soil < 0) {
+            result = 169;
+        }
+        if (ap->water < 0) {
+            result = 170;
+        }
+        if (ap->fire < 0) {
+            result = 171;
+        }
+        if (ap->wind < 0) {
+            result = 172;
+        }
+        if (ap->thunder < 0) {
+            result = 173;
+        }
+        if (ap->dark < 0) {
+            result = 174;
+        }
+        if (bp->pAtk < 0) {
+            result = 163;
+        }
+        if (bp->pDef < 0) {
+            result = 164;
+        }
+        if (bp->pHit < 0) {
+            result = 165;
+        }
+        if (bp->mAtk < 0) {
+            result = 166;
+        }
+        if (bp->mDef < 0) {
+            result = 167;
+        }
+        if (bp->mHit < 0) {
+            result = 168;
+        }
+        if (cp->speedValue < 1.0f) {
+            result = 158;
+        }
+        if (cp->curse) {
+            result = 162;
+        }
+        if (cp->paralysis) {
+            result = 157;
+        }
+        if (cp->sleep) {
+            result = 160;
+        }
+        if (cp->poison) {
+            result = 156;
+        }
+        if (cp->confusion) {
+            result = 161;
+        }
+        if (cp->charm) {
+            result = 159;
+        }
+    }
+    else {
+        switch (n) {
+        case 156:
+            if (cp->poison) {
+                result = 156;
+            }
+            break;
+        case 157:
+            if (cp->paralysis) {
+                result = 157;
+            }
+            break;
+        case 158:
+            if (cp->speedValue < 1.0f) {
+                result = 158;
+            }
+            break;
+        case 159:
+            if (cp->charm) {
+                result = 159;
+            }
+            break;
+        case 160:
+            if (cp->sleep) {
+                result = 160;
+            }
+            break;
+        case 161:
+            if (cp->confusion) {
+                result = 161;
+            }
+            break;
+        case 163:
+            if (bp->pAtk < 0) {
+                result = 163;
+            }
+            break;
+        case 162:
+            if (cp->curse) {
+                result = 162;
+            }
+            break;
+        case 164:
+            if (bp->pDef < 0) {
+                result = 164;
+            }
+            break;
+        case 165:
+            if (bp->pHit < 0) {
+                result = 165;
+            }
+            break;
+        case 166:
+            if (bp->mAtk < 0) {
+                result = 166;
+            }
+            break;
+        case 167:
+            if (bp->mDef < 0) {
+                result = 167;
+            }
+            break;
+        case 168:
+            if (bp->mHit < 0) {
+                result = 168;
+            }
+            break;
+        case 169:
+            if (ap->soil < 0) {
+                result = 169;
+            }
+            break;
+        case 170:
+            if (ap->water < 0) {
+                result = 170;
+            }
+            break;
+        case 171:
+            if (ap->fire < 0) {
+                result = 171;
+            }
+            break;
+        case 172:
+            if (ap->wind < 0) {
+                result = 172;
+            }
+            break;
+        case 173:
+            if (ap->thunder < 0) {
+                result = 173;
+            }
+            break;
+        case 174:
+            if (ap->dark < 0) {
+                result = 174;
+            }
+            break;
+        }
+    }
+    return result;
+}
 // Casts a ray ahead of the body along d (or the current facing for -999) and reports a wall hit.
 int ccAI::CheckFrontObstacle(float d)
 {
