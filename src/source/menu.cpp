@@ -138,6 +138,11 @@ static inline void OpenEvMsg(ccEvMsgData* m, char* name, int grp, int msgnum)
     ccMsg->Open(m, name, grp, msgnum);
 }
 
+static inline void ChangeEvMsg(ccEvMsgData* m, char* name, int grp, int msgnum)
+{
+    ccMsg->Change(m, name, grp, msgnum);
+}
+
 static inline void OpenInfo1(char* m0)
 {
     ccMsg->OpenInfo(m0, 0, 0, 0, -1, -1);
@@ -255,6 +260,39 @@ static inline int AreaListIndex(int server)
 
     attr = worldman->GetFieldAttrb();
     return attr + server * 6;
+}
+
+// Inferred inline APIs; the names are ours.
+static inline char* NextListName(short*& d)
+{
+    ccMenuList* l = &menuList[*d];
+    d++;
+    return l->element->str;
+}
+
+static inline ccMenuList* CurList(ccMenuCtrl* m)
+{
+    return &menuList[m->menu];
+}
+
+// Joins the names of the current list's entries into the menu text.
+static inline void ExtractListNames(ccMenuCtrl* m)
+{
+    short* data;
+    char* str;
+    short n;
+    int i;
+
+    str = (char*)ccSys->spadAdrs;
+    ccSys->spadAdrs += 0xC0;
+    data = CurList(m)->data;
+    n = CurList(m)->y;
+    str[0] = 0;
+    for (i = 0; i < n; i++) {
+        ccKanjiStrcat(str, NextListName(data), 16);
+    }
+    m->menuKanji->Extract(str);
+    ccSys->spadAdrs = (unsigned int)str;
 }
 
 // Inferred inline API; the name is ours. Releases one flip hold on a layer.
@@ -2561,7 +2599,59 @@ void ccThGtHackMenu(ccTscb* tsm)
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtHackMenuDisp__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PersonalMenuT__10ccMenuCtrlFv);
+// Tutorial personal menu: waits for the personal button, then only accepts the seventh entry.
+void ccMenuCtrl::PersonalMenuT()
+{
+    ccMenuList* ml;
+    ccEvMsgData* em;
+
+    ml = &menuList[menu];
+    if (saveData->parodyFlag) {
+        em = evMsgTblM1p[2];
+    }
+    else {
+        em = evMsgTblM1[2];
+    }
+    switch (proccess) {
+    case 0:
+        ExtractListNames(this);
+        cmndTargetFix = 1;
+        ccChangeCmndTarget(0);
+        menuStatus = 0;
+        OpenEvMsg(&em[12], em[12].name, 2, 12);
+        proccess++;
+        break;
+    case 1:
+        if (ccSys->pad[0].push & saveData->assignPADpersonal) {
+            ccSeOn(16);
+            bgStatus = 1;
+            menuStatus = 1;
+            if (!still) {
+                ccSleepAllThread();
+                StillOn();
+            }
+            reverseHead = 191;
+            ccEvVoiceStop();
+            ChangeEvMsg(&em[13], em[13].name, 2, 13);
+            proccess++;
+        }
+        break;
+    case 2:
+        Select(0, 0, 0);
+        if (ccSys->pad[0].push & saveData->assignPADok) {
+            if (ml->select == 6) {
+                ccEvVoiceStop();
+                ccSeOn(18);
+                ccMsg->Close();
+                ChangeMenu();
+            }
+            else {
+                ccSeOn(20);
+            }
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PartyMenuT__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PartyInMenuT__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GateMenuT__10ccMenuCtrlFv);
