@@ -2620,19 +2620,6 @@ void WORLD::DrawBG()
     BG[3]->Draw();
     ccLayer::active = worldman->bgLayer[0];
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4936);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4937);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4968);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4976);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4984);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4992);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5000);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5005_658990);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5010);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5015);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5020);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5028);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5036);
 
 // Inferred inline helper; the name is ours.
 static inline int WrapChip(int n)
@@ -3041,8 +3028,6 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5032);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5033);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5034);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5035);
-#ifdef NON_MATCHING
-// Matches the compiler-only object; linking it needs world's small data and its statics in C.
 #include "system/libcc3d_blt.h"
 
 int checkCameraType();
@@ -3136,7 +3121,7 @@ void WORLD::Draw()
     if (waterSurface2) {
         mat = (ccMaterial*)effccs->GetSubstAdrsF("MAT_sfzwat1_1", 0);
         mat->u = Ftoi12(u) - mat->chunk->cropU;
-        obj = (ccObj*)waterSurface3->GetSubstAdrsF("OBJ_wate", false);
+        obj = (ccObj*)waterSurface3->GetSubstAdrsF("OBJ_water00", false);
         SetUVOf(obj, 0.0f, v, 1);
         worldman->SetActiveLayer(1);
         GetWorldPos(waterSurface2, pos);
@@ -3151,7 +3136,7 @@ void WORLD::Draw()
         worldman->SetActiveLayer(6);
         SetWorldPos(waterSurface2, pos);
         waterSurface2->AnimateForward();
-        waterUVModifi((ccObj*)waterSurface2->GetSubstAdrsF("OBJ_wate", false));
+        waterUVModifi((ccObj*)waterSurface2->GetSubstAdrsF("OBJ_water00", false));
         waterSurface2->Draw();
         u += 0.005f;
         v += 0.005f;
@@ -3252,9 +3237,6 @@ void WORLD::Draw()
     DrawBG();
     worldman->SetActiveLayer(0);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", Draw__5WORLDFv);
-#endif
 
 #ifdef NON_MATCHING
 void WORLD::SetCenter(float x, float y)
@@ -4194,10 +4176,6 @@ void WORLD::SetHackFlag(int f)
     isHacked = f;
 }
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/world", u$4930);
-INCLUDE_RODATA("asm/main/nonmatchings/source/world", init$4931);
-INCLUDE_RODATA("asm/main/nonmatchings/source/world", v$4933);
-INCLUDE_RODATA("asm/main/nonmatchings/source/world", init$4934);
 
 void ccSeOn3D(int code, float* pos);
 int effSmoke(float* pos, float* speed, float scale, int life, int id, unsigned short f_in, unsigned short f_out);
