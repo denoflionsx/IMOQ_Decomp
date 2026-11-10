@@ -4168,10 +4168,12 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3657);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3658);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3659);
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3364);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3365);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3366);
-#ifdef NON_MATCHING
+// Inferred inline accessor; the name is ours.
+static inline int RoomIndexOf(ROOMDATA* r)
+{
+    return r->index;
+}
+
 void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
 {
     int k;
@@ -4184,6 +4186,7 @@ void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR p = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR circlePos;
+    sceVu0FVECTOR rpos;
     char name[128];
     float blocksize = 750.0f;
     ccSubstSearchResult result3;
@@ -4193,7 +4196,7 @@ void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
     if (roomdata->floor != level) {
         return;
     }
-    idx = roomdata->index;
+    idx = RoomIndexOf(roomdata);
     if (idx >= 15) {
         // An asm trap: retail reuses the level load across it.
         asm { sw zero, 0(zero); nop }
@@ -4215,10 +4218,12 @@ void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
     else {
         roomsize = 16;
     }
-    // Retail keeps this center in saved float registers until the two pos stores and never writes it to p here;
-    // its DWARF lists no float local for it.
-    p[0] = blocksize * (roomdata->x + roomsize / 2);
-    p[1] = blocksize * (roomdata->y + roomsize / 2);
+    // rpos is never passed by address here, so MWCC keeps it in registers and out of the debug records, as retail shows.
+    // Its third component is filled as in SetRoom but never read; retail's two zero-angle tests below compile as if
+    // an earlier 0.0f preceded them.
+    rpos[0] = blocksize * (roomdata->x + roomsize / 2);
+    rpos[1] = blocksize * (roomdata->y + roomsize / 2);
+    rpos[2] = 0.0f;
     direc = roomdata->dirc;
     for (k = 0; k < num; k++) {
         if (direc == info[k].exit) {
@@ -4250,8 +4255,8 @@ void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
                 case 23:
                 case 24:
                 case 34:
-                    pos[level][idx][0] = p[0];
-                    pos[level][idx][1] = p[1];
+                    pos[level][idx][0] = rpos[0];
+                    pos[level][idx][1] = rpos[1];
                     DeleteRoom(level, idx);
                     return;
                 case 25:
@@ -4310,8 +4315,8 @@ void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
             animIdx[level][idx].size = roomdata->size;
             animIdx[level][idx].info = info;
             rotate[level][idx] = info[k].r;
-            pos[level][idx][0] = p[0];
-            pos[level][idx][1] = p[1];
+            pos[level][idx][0] = rpos[0];
+            pos[level][idx][1] = rpos[1];
             rot[2] = rotate[level][idx];
             p[0] = pos[level][idx][0];
             p[1] = pos[level][idx][1];
@@ -4406,9 +4411,6 @@ void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", MakeRoom__7DUNGEONFP8ROOMDATAP9ROOM_INFOi);
-#endif
 
 #ifdef NON_MATCHING
 // opt_lifetimes splits the loop and exit-bit uses of k from its first use, the room size; retail colors them late.
