@@ -7,6 +7,7 @@
 #define MENU_IMPL
 #include "source/menu.h"
 #include "source/camera.h"
+#define CCSAVEDATA_SOUND_ENV
 #include "source/ccSaveData.h"
 #include "source/common.h"
 #include "source/dtmenu.h"
@@ -994,7 +995,80 @@ void ccMenuCtrl::ScreenMenu()
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ScreenMenuDisp__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SoundMenu__10ccMenuCtrlFv);
+// Volume settings, edited in temp[] as 0..32 steps (output as 0..1) and saved as 0..256.
+void ccMenuCtrl::SoundMenu()
+{
+    ccMenuList* ml;
+    int sel;
+    int m;
+    int i;
+
+    ml = &menuList[menu];
+    switch (proccess) {
+    case 0:
+        exceptionDisp = 1;
+        ml->y = 4;
+        temp[0] = saveData->mainVol * 32 / 256;
+        temp[1] = saveData->bgmVol * 32 / 256;
+        temp[2] = saveData->seVol * 32 / 256;
+        temp[3] = saveData->output;
+        proccess++;
+        break;
+    case 1:
+        Select(0, 0, 0);
+        sel = 0;
+        if (ccSys->pad[0].repeat & 0x8000) {
+            if (temp[ml->select] > 0) {
+                temp[ml->select]--;
+                if (temp[ml->select] < 0) {
+                    temp[ml->select] = 0;
+                }
+                ccSeOn(17);
+                sel++;
+            }
+            else {
+                temp[ml->select] = 0;
+            }
+        }
+        else if (ccSys->pad[0].repeat & 0x2000) {
+            m = 0;
+            switch (ml->select) {
+            case 0:
+                m = 32;
+                break;
+            case 1:
+                m = 32;
+                break;
+            case 2:
+                m = 32;
+                break;
+            case 3:
+                m = 1;
+                break;
+            }
+            if (temp[ml->select] < m) {
+                temp[ml->select]++;
+                ccSeOn(17);
+                sel++;
+            }
+            else {
+                temp[ml->select] = m;
+            }
+        }
+        i = CancelPush();
+        if (i == saveData->assignPADcancel) {
+            BackMenu();
+        }
+        if (sel) {
+            saveData->mainVol = temp[0] * 256 / 32;
+            saveData->bgmVol = temp[1] * 256 / 32;
+            saveData->seVol = temp[2] * 256 / 32;
+            saveData->output = temp[3];
+            saveData->SetSoundEnv();
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SoundMenuDisp__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ResetMenu__10ccMenuCtrlFv);
 void ccMenuCtrl::DataDrainDemoMenu()
