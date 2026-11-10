@@ -35,6 +35,24 @@ public:
     /* 0x04 */ int num;
 }; /* size 0x8 */
 
+class ccEntryList {
+public:
+    /* 0x00 */ int flag;
+    /* 0x04 */ int enNum;
+    /* 0x08 */ ccEntryObj* enHead;
+    /* 0x0C */ ccEntryObj* enFoot;
+    /* 0x10 */ int mcNum;
+    /* 0x14 */ ccEntryObj* mcHead;
+    /* 0x18 */ ccEntryObj* mcFoot;
+    /* 0x1C */ int gimNum;
+    /* 0x20 */ ccEntryObj* gimHead;
+    /* 0x24 */ ccEntryObj* gimFoot;
+    /* 0x28 */ int npcNum;
+    /* 0x2C */ ccEntryObj* npcHead;
+    /* 0x30 */ ccEntryObj* npcFoot;
+}; /* size 0x34 */
+
+extern ccEntryList g_entryList;
 extern ccEnemyList ccEnemyListInfo[5][7];
 extern int ccRegisterEnemyRange;
 extern int ccRegisterEnemyTbl[8];
@@ -532,7 +550,76 @@ void ccEntryCtrl::entryEnemyObject(ccEntryObj* obj)
         ccSeOn3D(0xD7, ep.pos);
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", entryCircleObject__11ccEntryCtrlFP10ccEntryObj);
+// Inferred helper; both random entries expand it inline.
+inline int ccRandomRegisterEnemy()
+{
+    int r;
+
+    r = ccRand() % ccRegisterEnemyNum;
+    if (r < 0) {
+        r = -r;
+    }
+    return ccRegisterEnemyTbl[r];
+}
+
+void ccEntryCtrl::entryCircleObject(ccEntryObj* obj)
+{
+    ccEntryParam ep;
+    int ltype;
+    int lid;
+    int lnum;
+
+    ltype = obj->entParam.param[1];
+    if (ltype == -1) {
+        if ((ccRand() & 7) == 3) {
+            ltype = 1;
+        }
+        else {
+            ltype = 0;
+        }
+    }
+    lid = obj->entParam.param[2];
+    if (lid == -1) {
+        switch (ltype) {
+        case 1:
+            switch (ccRand() & 1) {
+            case 0:
+                lid = 0;
+                break;
+            case 1:
+            default:
+                lid = 1;
+                break;
+            }
+            break;
+        case 0:
+            lid = ccRandomRegisterEnemy();
+            break;
+        }
+    }
+    ccEntryParamCopy(&ep, &obj->entParam);
+    ep.type = ltype;
+    ep.id = lid;
+    ep.entRoot = 2;
+    ep.land = -1;
+    ClearVector(ep.dirc);
+    ep.dirc[2] = obj->plDirc;
+    ep.param[3] = -1;
+    ep.param[2] = -1;
+    ep.param[1] = -1;
+    ep.param[0] = -1;
+    if (obj->entParam.entRoot == 0 && ep.type == 0) {
+        ep.param[2] = 0;
+        ep.entRoot = 0;
+    }
+    lnum = obj->entParam.param[3];
+    if (lnum == -1) {
+        entryObject(&ep);
+    }
+    else {
+        entryObject(&ep, lnum);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", entryObjectCheck__11ccEntryCtrlFP12ccEntryParamP10ccEntryObj);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", entryObject__11ccEntryCtrlFP12ccEntryParami);
 ccEntryObj* ccEntryCtrl::entryObject(ccEntryParam* ep)
@@ -543,14 +630,7 @@ ccEntryObj* ccEntryCtrl::entryObject(ccEntryParam* ep)
     switch (ep->type) {
     case 0:
         if (ep->id == -1) {
-            // FAKEMATCH: retail DWARF lists no block-scope temporary here.
-            int r;
-
-            r = ccRand() % ccRegisterEnemyNum;
-            if (r < 0) {
-                r = -r;
-            }
-            ep->id = ccRegisterEnemyTbl[r];
+            ep->id = ccRandomRegisterEnemy();
         }
         entT = &enemyTbl[ep->id].entry;
         objNum = entT->esize;
@@ -621,7 +701,42 @@ void ccEntryCtrl::initObject(ccEntryObj* lobj)
         lobj->bodyHit.SetHitSW(0);
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", restoreEntry__11ccEntryCtrlFv);
+void ccEntryCtrl::restoreEntry()
+{
+    ccEntryList* el;
+    ccEntryObj* lobj;
+    int i;
+
+    el = &g_entryList;
+    enNum = el->enNum;
+    enHead = el->enHead;
+    enFoot = el->enFoot;
+    mcNum = el->mcNum;
+    mcHead = el->mcHead;
+    mcFoot = el->mcFoot;
+    gimNum = el->gimNum;
+    gimHead = el->gimHead;
+    gimFoot = el->gimFoot;
+    npcNum = el->npcNum;
+    npcHead = el->npcHead;
+    npcFoot = el->npcFoot;
+    for (i = 0, lobj = enHead; i < enNum; i++) {
+        initObject(lobj);
+        lobj = lobj->next;
+    }
+    for (i = 0, lobj = mcHead; i < mcNum; i++) {
+        initObject(lobj);
+        lobj = lobj->next;
+    }
+    for (i = 0, lobj = gimHead; i < gimNum; i++) {
+        initObject(lobj);
+        lobj = lobj->next;
+    }
+    for (i = 0, lobj = npcHead; i < npcNum; i++) {
+        initObject(lobj);
+        lobj = lobj->next;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", entryEnemy__11ccEntryCtrlFP12ccEntryParam);
 void ccEntryCtrl::deleteEnemy(ccEntryObj* obj)
 {
