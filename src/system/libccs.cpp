@@ -992,15 +992,15 @@ static inline void ConvALCNum_Morpher(ccStreamReader* readPtr, unsigned char*& d
 // Per-mesh normal words: a mesh count, then a word count and words per mesh.
 static inline void ConvALCNum_ModelNormal(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num)
 {
-    *((unsigned int*&)dataPtr)++ = GetObjectALCNum(tbl, num, readPtr->ReadU32());
+    unsigned int m;
     unsigned int n;
     unsigned int i;
+    unsigned int j;
+    unsigned int alc = GetObjectALCNum(tbl, num, readPtr->ReadU32());
 
+    *((unsigned int*&)dataPtr)++ = alc;
     *((unsigned int*&)dataPtr)++ = n = readPtr->ReadU32();
     for (i = 0; i < n; i++) {
-        unsigned int m;
-        unsigned int j;
-
         *((unsigned int*&)dataPtr)++ = m = readPtr->ReadU32();
         for (j = 0; j < m; j++) {
             *((unsigned int*&)dataPtr)++ = readPtr->ReadU32();
@@ -1179,7 +1179,7 @@ static inline void ConvALCNum_Material(ccStreamReader* readPtr, unsigned char*& 
 
 #ifdef NON_MATCHING
 #pragma inline_depth(4)
-// Retail colors the normal-count loop registers differently and keeps frame at 0xA0.
+// Retail spills frame to 0xA0 rather than 0xAC; the code is otherwise exact.
 // Rewrites each frame chunk's local chunk numbers as animation slot numbers and
 // builds the keyed controllers, until the end-of-animation frame marker.
 void ccAnmChunk::ConvLCNum2ALCNum(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num, unsigned short version)
@@ -1219,7 +1219,7 @@ void ccAnmChunk::ConvLCNum2ALCNum(ccStreamReader* readPtr, unsigned char*& dataP
             ConvALCNum_OmniLight(readPtr, dataPtr, tbl, num);
             break;
         case 0xFF01:
-            *((unsigned int*&)dataPtr)++ = frame = readPtr->ReadU32();
+            frame = *((unsigned int*&)dataPtr)++ = readPtr->ReadU32();
             if (frame == 1) {
                 data = (unsigned int*)dataPtr;
             }
