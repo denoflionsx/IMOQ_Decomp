@@ -188,6 +188,11 @@ static inline void SetBodyMoveRun(ccSpcChar* p, int f)
     p->runFlag = f;
 }
 
+static inline int SysMsgSendP(int name, int p, int sender, int receiver, int priority, int delayTime, int param, void* ptr)
+{
+    return ccAISysMsgSendP(name, p, sender, receiver, priority, delayTime, param, ptr);
+}
+
 static inline ccDummyPosChunk* NaviPoint(char* name)
 {
     return (ccDummyPosChunk*)worldman->roottown->ccs->GetChunkAdrsF(name, 0);
@@ -654,11 +659,6 @@ float ccAI::MoveP2P(float* p1, float* p2, int runFlag)
     sceVu0CopyVector(bodyPtr->dirc, deg);
     return distP;
 }
-// Inferred inline API; the name is ours.
-static inline float BodyGap(float* v, ccCharBaseParam* t, ccCharBaseParam* a)
-{
-    return sqrtf(sceVu0InnerProduct(v, v)) - (t->width + a->width);
-}
 
 // Gap between the two body cylinders on the ground plane; 100000 when the target is invalid.
 float ccAI::DistanceToTarget(ccChar* tt)
@@ -674,7 +674,7 @@ float ccAI::DistanceToTarget(ccChar* tt)
         sceVu0SubVector(ap, tp, ap);
         ap[2] = 0.0f;
         ap[3] = 1.0f;
-        result = BodyGap(ap, tt->base, bodyPtr->base);
+        result = sqrtf(sceVu0InnerProduct(ap, ap)) - (tt->GetBaseParam()->width + bodyPtr->GetBaseParam()->width);
     }
     return result;
 }
@@ -1453,7 +1453,71 @@ void ccAI::AffectMessages(int words, ccChar* pp, int sid)
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", AttackTarget__4ccAIFP6ccChar);
+// Closes on target and attacks. A party member too far from the leader on a field breaks off
+// and returns instead.
+void ccAI::AttackTarget(ccChar* target)
+{
+    ccSpcChar* bp;
+    sceVu0FVECTOR a;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (!bp->condition.confusion && !bp->condition.charm) {
+        if (targetPtr && (targetPtr->base->type & 0x0700000F)) {
+            targetFlag = 0;
+            if (bp->skillID == 1) {
+                StopNormalAttack();
+            }
+            return;
+        }
+    }
+    else if (bp->condition.charm) {
+        if (targetPtr && (targetPtr->base->type & 0xE0)) {
+            targetFlag = 0;
+            if (bp->skillID == 1) {
+                StopNormalAttack();
+            }
+            return;
+        }
+    }
+    if (bp->partyFlag == 1) {
+        if (goBackFlag) {
+            return;
+        }
+        if (!CheckBossEntry(0) && game->area == 1 && distPl > 3500.0f) {
+            goBackFlag = 1;
+            DeleteDelay(0x10013, sysMsg.id, sysMsg.id);
+            SysMsgSendP(0x10013, -1, sysMsg.id, sysMsg.id, 0, 40, -1, bp);
+            followSW = 1;
+            targetFlag = 0;
+            targetPtr = 0;
+            if (bp->CheckAction(0)) {
+                bp->targetChar = 0;
+            }
+            return;
+        }
+    }
+    if (navi.finishFlag) {
+        FollowTarget(target);
+    }
+    else {
+        FollowBeacon();
+        if (DistanceToTarget(target) <= 150.0f) {
+            navi.finishFlag = 1;
+        }
+        else if (count % 90 == 0) {
+            sceVu0CopyVector(a, target->pos);
+            if (CheckGoalBeaconPos(a)) {
+                navi.finishFlag = 1;
+            }
+        }
+    }
+    if (bp->base->type & 1) {
+        ((ccPlayer*)bodyPtr)->Attack(target, strategy);
+    }
+    else if (bp->base->type & 4) {
+        ((ccFellow*)bodyPtr)->Attack(target, strategy);
+    }
+}
 ccChar* ccAI::SearchTarget(int targetType, int forceFlag)
 {
     ccChar* rp;
