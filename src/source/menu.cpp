@@ -26,6 +26,7 @@
 #include "source/party.h"
 #include "source/personal.h"
 #include "source/pgbreed.h"
+#include "source/sdmng.h"
 #include "source/skillparam.h"
 #include "source/player.h"
 #include "source/sndlib.h"
@@ -562,6 +563,11 @@ static inline int OpenReqNum(ccMenuCtrl* m)
 static inline int TacticsOf(ccSaveData* s)
 {
     return s->tactics;
+}
+
+static inline void SetCursol(ccMessage* m, int c)
+{
+    m->cursol = c;
 }
 
 static inline char* TitleOf(ccMenuList* ml)
@@ -9587,7 +9593,262 @@ void ccMenuCtrl::BuyMenu()
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", BuyMenuDisp__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", RecordMenu__10ccMenuCtrlFv);
+// Saving at a recorder; the memory card work runs in saveSys and reports through result.
+void ccMenuCtrl::RecordMenu()
+{
+    ccMenuList* ml = &menuList[menu];
+    int key;
+    char* msg;
+    char* m0;
+    char* m1;
+    char* m2;
+    char* m3;
+    ccMsgData m;
+
+    switch (proccess) {
+    case 0:
+        saveSys->StartReq(3);
+        menuStatus = 0;
+        bgStatus = 1;
+        ml->disp = 4;
+        ml->index = saveSys->GetPort();
+        ml->page = saveSys->GetFileNum();
+        ml->select = ml->index;
+        ml->sx = 4;
+        waitCount = 0;
+        proccess++;
+    case 1:
+        if (menuStatus == 0 && waitCount == 0) {
+            exceptionDisp = 1;
+            menuStatus = 1;
+            ml->disp = 4;
+            ml->x = 11;
+            ml->y = 2;
+            saveSys->SlotSelectReq();
+            menuWindow->InitCursol(1);
+            proccess++;
+        }
+        break;
+    case 2:
+        ml->select = ml->index;
+        Select(0, 0, 0);
+        ml->index = ml->select;
+        key = OkCancelPush();
+        if (key == saveData->assignPADok) {
+            menuWindow->InitCursol(1);
+            saveSys->LoadInfoReq(ml->index);
+            menuStatus = 3;
+            ml->select = 0;
+            waitCount = 10;
+            proccess++;
+        }
+        else if (key == saveData->assignPADcancel) {
+            menuWindow->InitCursol(1);
+            proccess = 100;
+        }
+        break;
+    case 3:
+        if (saveSys->result == 1) {
+            proccess++;
+        }
+        break;
+    case 4:
+        if (menuStatus == 0 && waitCount == 0) {
+            exceptionDisp = 0;
+            ml->disp = 4;
+            ml->x = 27;
+            ml->y = 12;
+            ml->select = ml->page;
+            menuWindow->InitCursol(1);
+            saveSys->SaveSelectReq();
+            proccess++;
+        }
+        break;
+    case 5:
+        if (saveSys->result == 0x19) {
+            exceptionDisp = 2;
+            menuStatus = 1;
+            ml->select = ml->page;
+            Select(0, 0, 0);
+            ml->page = ml->select;
+            key = OkCancelPush();
+            if (key == saveData->assignPADok) {
+                menuWindow->InitCursol(1);
+                saveSys->SaveDataReq(ml->page);
+                menuStatus = 3;
+                ml->select = 0;
+                waitCount = 10;
+                proccess++;
+            }
+            else if (key == saveData->assignPADcancel) {
+                menuWindow->InitCursol(1);
+                menuStatus = 3;
+                waitCount = 10;
+                proccess = 1;
+            }
+        }
+        break;
+    case 6:
+        if (saveSys->result == 1) {
+            proccess++;
+        }
+        break;
+    case 7:
+        if (waitCount == 0 && saveSys->result == 1) {
+            proccess = 4;
+        }
+        break;
+    case 100:
+        saveSys->EndReq();
+        menuStatus = 3;
+        bgStatus = 3;
+        proccess++;
+        break;
+    case 101:
+        if (menuStatus == 0) {
+            exceptionDisp = 0;
+            ccChangeCmndTarget(cmndTargetPrev);
+            ccWakeAllThread();
+            Disp();
+            ccBreathThread(1);
+            StillOff();
+            BackMenu();
+        }
+        break;
+    }
+    if (waitCount > 0) {
+        waitCount--;
+    }
+    else {
+        waitCount = 0;
+    }
+    // FAKEMATCH: the cast gives retail's second sign extension of proccess.
+    if (proccess && (int)proccess < 100) {
+        int result;
+        int code;
+        int ask;
+
+        result = saveSys->result;
+        code = result & 0xFFF;
+        if (code == 0 && proccess != 1) {
+            saveSys->NextProccess(0);
+            menuStatus = 3;
+            waitCount = 10;
+            proccess = 1;
+        }
+        if (code == 2) {
+            saveSys->LoadInfoReq(ml->index);
+        }
+        // ml->sx remembers the last result so each error sounds once.
+        if (code == 0x1C) {
+            if (result != ml->sx) {
+                ccSeOn(0x4A);
+                waitCount = 10;
+            }
+        }
+        else if (code == 0x26) {
+            if (result != ml->sx) {
+                ccSeOn(0x4A);
+                waitCount = 10;
+            }
+        }
+        else if (code == 0x22) {
+            if (result != ml->sx) {
+                ccSeOn(0x4A);
+                waitCount = 10;
+            }
+        }
+        else if (code == 0 || code == 0x1D || code == 0x18 || code == 0x27 || code == 0x23) {
+            if (result != ml->sx) {
+                waitCount = 10;
+            }
+        }
+        code = result & 0x3000;
+        if (code) {
+            if (menuStatus != 0 && menuStatus != 3) {
+                menuStatus = 3;
+                waitCount = 10;
+            }
+            if (waitCount == 0) {
+                int ok;
+
+                ok = OkPush();
+                if (ok) {
+                    saveSys->NextProccess(0);
+                    waitCount = 10;
+                    SetCursol(ccMsg, 0);
+                }
+            }
+        }
+        ask = result & 0x8000;
+        if (ask) {
+            if (menuStatus == 0 && waitCount == 0) {
+                exceptionDisp = 0;
+                menuStatus = 1;
+                ml->disp = 11;
+                ml->x = 6;
+                ml->y = 2;
+                ml->select = 1;
+                menuWindow->InitCursol(1);
+                msg = dialogDefault;
+                menuKanji->Extract(msg);
+            }
+            if (waitCount == 0) {
+                Select(0, 0, 0);
+                key = OkCancelPush();
+                if (key == saveData->assignPADok) {
+                    saveSys->NextProccess(1 - ml->select);
+                    menuStatus = 3;
+                    waitCount = 10;
+                }
+                else if (key == saveData->assignPADcancel) {
+                    saveSys->NextProccess(0);
+                    menuStatus = 3;
+                    waitCount = 10;
+                }
+            }
+        }
+        ml->sx = result;
+        if (waitCount == 0) {
+            msg = saveSys->GetMessage(result);
+            if (msg) {
+                if (result & 0x1B000) {
+                    m0 = ccKanjiStrSeparate(msg, 0);
+                    m1 = ccKanjiStrSeparate(msg, 1);
+                    m2 = ccKanjiStrSeparate(msg, 2);
+                    m3 = ccKanjiStrSeparate(msg, 3);
+                    if (!*m0) {
+                        m0 = 0;
+                    }
+                    if (!*m1) {
+                        m1 = 0;
+                    }
+                    if (!*m2) {
+                        m2 = 0;
+                    }
+                    if (!*m3) {
+                        m3 = 0;
+                    }
+                    ccMsg->DispInfo(m0, m1, m2, m3);
+                    if (code) {
+                        SetCursol(ccMsg, 1);
+                    }
+                    else if (!ask) {
+                        SetCursol(ccMsg, 3);
+                    }
+                }
+                else if (menuStatus) {
+                    m.emode = 0x100;
+                    m.str[0] = 0;
+                    m.str[1] = ccKanjiStrSeparate(msg, 0);
+                    m.str[2] = ccKanjiStrSeparate(msg, 1);
+                    m.str[3] = ccKanjiStrSeparate(msg, 2);
+                    ccMsg->DispMsg(&m, 0);
+                }
+            }
+        }
+    }
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit19316);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", RecordMenuDisp__10ccMenuCtrlFv);
 // Moves carried items into storage. A stack in storage holds at most 99, and a new kind
