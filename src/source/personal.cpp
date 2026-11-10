@@ -10,6 +10,7 @@
 #include "source/entctrl.h"
 #include "source/gamectrl.h"
 #include "source/mother.h"
+#include "source/party.h"
 #include "source/player.h"
 #include "source/skillparam.h"
 #include "source/spcchar.h"
@@ -39,6 +40,12 @@ extern char* chatCmdGhostDenyMessages[];
 extern char* quitPuccigusoMessages[];
 extern char* waitPlzMessages[];
 extern char* aLotOfEnemyMessages[];
+extern char* chatCmdAcceptMessages[][3];
+extern char* enteredFieldMessages[][3];
+extern char* victoryMessages[][3];
+extern char* changeEquipNotSkillMessages[];
+extern char* changeEquipNotEtcMessages[];
+extern char* thxHealMessages[];
 extern char* reencounterMessages[][3];
 extern char* chatCmdAssignAcceptMessages[];
 extern char* attributeCriticalMessages[];
@@ -62,6 +69,7 @@ extern char* chatCmdUseOcarinaMessages[];
 int ccCheckTargetConditionBySkill(ccChar* tp, int sid);
 void ccSkillRequest(ccChar* p, ccChar* tp, int sid);
 int ccSkillCheckType(int id);
+int ccSkillCostCheck(ccChar* p, int sid);
 int ccAISysMsgDeleteDelay(unsigned int n, unsigned short s, unsigned short r);
 char* getAttributeStr(int atype, int sw);
 int ccAISysMsgEntry(ccAI* a, ccAIEntry* p);
@@ -147,6 +155,11 @@ static inline void SetMoveRun(ccAI* a, int f)
 {
     ((ccSpcChar*)a->bodyPtr)->moveFlag = f;
     ((ccSpcChar*)a->bodyPtr)->runFlag = f;
+}
+
+static inline void DeleteDelay(unsigned int n, int s, int r)
+{
+    ccAISysMsgDeleteDelay(n, s, r);
 }
 
 // HP below which a character with this ID asks for healing in battle.
@@ -463,7 +476,47 @@ int ccAI::CheckDebuffSkillListNum()
     }
     return result;
 }
+#ifdef NON_MATCHING
+// Largest HP amount this character can currently heal with its own skills.
+// Retail keeps the list pointer in $s3 and the skill ID in $s4; this draft swaps them.
+int ccAI::CheckHealHpSkill()
+{
+    int i;
+    int j;
+    int chp;
+    int result;
+    short* sl;
+    int sid;
+
+    result = 0;
+    sl = SkillListOf(saveData, bodyPtr->base->id);
+    for (i = 0; i < 20; i++) {
+        sid = sl[i];
+        if (sid != -1 && ((unsigned int)(sid - 150) <= 4 || sid == 155) && ccSkillCostCheck(bodyPtr, sid)) {
+            switch (sid) {
+            case 150:
+            case 153:
+                chp = 150;
+                break;
+            case 151:
+            case 154:
+                chp = 400;
+                break;
+            case 152:
+            case 155:
+                chp = 9999;
+                break;
+            }
+            if (result < chp) {
+                result = chp;
+            }
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckHealHpSkill__4ccAIFv);
+#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckHealParty__4ccAIFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchHealSkill__4ccAIFP6ccChar);
 // Item IDs carry the category in the high half; categories 10 to 15 can be used in the field.
@@ -542,7 +595,25 @@ int ccAI::SearchItemListBySkill(int n)
     return -1;
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchItemListByHeal__4ccAIFi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchItemListByBuff__4ccAIFv);
+int ccAI::SearchItemListByBuff()
+{
+    ccItemList* il;
+    int i;
+    int m;
+    int s;
+
+    il = ItemListOf(saveData, bodyPtr->base->id);
+    for (i = 0; i < 40; i++) {
+        m = il[i].category << 16;
+        if (CheckUsableItem(m) && il[i].id != -1 && il[i].num) {
+            s = ccGetItemParam(m | il[i].id)->skillID;
+            if ((ccGetSkillParam(s)->type & 0x10000) && s != 178 && s != 179 && s != 180) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
 int ccAI::SearchItemListByDebuff()
 {
     ccItemList* il;
@@ -639,7 +710,35 @@ int ccAI::CheckNeedHealing(ccChar* tp, int flag)
     return result;
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckConditionMinus__4ccAIFP6ccChari);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckFrontObstacle__4ccAIFf);
+// Casts a ray ahead of the body along d (or the current facing for -999) and reports a wall hit.
+int ccAI::CheckFrontObstacle(float d)
+{
+    float dd;
+    sceVu0FVECTOR sp;
+    sceVu0FVECTOR ep;
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    sceVu0CopyVector(sp, bp->pos);
+    if (d == -999.0f) {
+        sceVu0CopyVector(ep, bp->dirc);
+    }
+    else {
+        ep[2] = d;
+    }
+    sp[2] += 99.0f;
+    dd = bp->bodyHit.radius + 1.1f * bp->speed;
+    ep[0] = dd * sinf(ep[2]);
+    ep[1] = -1.0f * dd * cosf(ep[2]);
+    ep[2] = 0.0f;
+    sceVu0AddVector(ep, ep, sp);
+    ep[3] = 1.0f;
+    dd = ccHitCheckLM(sp, ep, 1);
+    if (-1.0f != dd) {
+        return 1;
+    }
+    return 0;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckFrontObstacleF__4ccAIFPf);
 void ccAI::SysMsgEntry()
 {
@@ -993,7 +1092,27 @@ int ccAI::MessageIndex()
     }
     return id;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageAccept__4ccAIFv);
+void ccAI::ChatMessageAccept()
+{
+    ccSpcChar* bp;
+    int m;
+    int n;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1 && ((rand() >> 3) & 7)) {
+        n = (rand() >> 3) % 100;
+        if (n < 60) {
+            m = 0;
+        }
+        else if (n < 90) {
+            m = 1;
+        }
+        else {
+            m = 2;
+        }
+        ChatMessage(chatCmdAcceptMessages[MessageIndex()][m], 0, 0, 0);
+    }
+}
 void ccAI::ChatMessageHealStart()
 {
     ccSpcChar* bp;
@@ -1066,7 +1185,18 @@ void ccAI::ChatMessageConditionMinus()
         ChatMessage(conditionRedMessages[MessageIndex()], 0, 0, 0);
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageThanksHeal__4ccAIFP6ccChari);
+void ccAI::ChatMessageThanksHeal(ccChar* tp, int hp)
+{
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1 && ((rand() >> 3) & 7)) {
+        ChatMessage(thxHealMessages[MessageIndex()], tp->base->name, 0, 0);
+    }
+    if (hp > bp->HP / 2 || (CheckSkillMask() & 4)) {
+        DeleteDelay(0x10016, sysMsg.id, sysMsg.id);
+    }
+}
 void ccAI::ChatMessageThanksResurrect(ccChar* tp)
 {
     ccSpcChar* bp;
@@ -1112,8 +1242,48 @@ void ccAI::ChatMessageDisableOcarinaDeny()
         ChatMessage(chatCmdDisableOcarinaDenyMessages[MessageIndex()], 0, 0, 0);
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageEnteredField__4ccAIFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageVictory__4ccAIFv);
+void ccAI::ChatMessageEnteredField()
+{
+    ccSpcChar* bp;
+    int m;
+    int n;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1 && ((rand() >> 3) & 7)) {
+        n = (rand() >> 3) % 100;
+        if (n < 60) {
+            m = 0;
+        }
+        else if (n < 90) {
+            m = 1;
+        }
+        else {
+            m = 2;
+        }
+        ChatMessage(enteredFieldMessages[MessageIndex()][m], 0, 0, 0);
+    }
+}
+void ccAI::ChatMessageVictory()
+{
+    ccSpcChar* bp;
+    int m;
+    int n;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1 && !((rand() >> 3) & 3)) {
+        n = (rand() >> 3) % 100;
+        if (n < 60) {
+            m = 0;
+        }
+        else if (n < 90) {
+            m = 1;
+        }
+        else {
+            m = 2;
+        }
+        ChatMessage(victoryMessages[MessageIndex()][m], 0, 0, 0);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageNeutral__4ccAIFv);
 void ccAI::ChatMessageHealPlz()
 {
@@ -1133,12 +1303,6 @@ void ccAI::ChatMessageTreatmentPlz()
         ChatMessage(treatmentPlzMessages[MessageIndex()], 0, 0, 0);
     }
 }
-// Inferred inline API; the name is ours. Retail widens the IDs before the call.
-static inline void DeleteDelay(unsigned int n, int s, int r)
-{
-    ccAISysMsgDeleteDelay(n, s, r);
-}
-
 void ccAI::ChatMessageResurrectPlz()
 {
     ccSpcChar* bp;
@@ -1183,7 +1347,20 @@ void ccAI::ChatMessageEquipOK()
         ChatMessage(changeEquipOkMessages[MessageIndex()], 0, 0, 0);
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageEquipNOT__4ccAIFi);
+void ccAI::ChatMessageEquipNOT(int stat)
+{
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        if (stat == 1) {
+            ChatMessage(changeEquipNotSkillMessages[MessageIndex()], 0, 0, 0);
+        }
+        else {
+            ChatMessage(changeEquipNotEtcMessages[MessageIndex()], 0, 0, 0);
+        }
+    }
+}
 void ccAI::ChatMessageAttributeCritical()
 {
     ccSpcChar* bp;
@@ -1425,7 +1602,35 @@ int ccAI::SysMsgFromMeToMe(int n, ccChar* tp, int t, int p, ccChar* pp)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommandHealPlz__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ResurrectSPC__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", HealSPC__4ccAIFP6ccCharf);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", HealPlzNormalMode__4ccAIFv);
+// Out of battle: tries each kind of recovery in priority order and reports whether one was started.
+int ccAI::HealPlzNormalMode()
+{
+    if (CureOnlyCharmConfusionOtherSPC()) {
+        return 1;
+    }
+    if (ResurrectSPC()) {
+        return 1;
+    }
+    if (CurePoisonSPC()) {
+        return 1;
+    }
+    if (HealSPC(0, 100.0f)) {
+        return 1;
+    }
+    if (CureOnlyParalysisSleepOtherSPC()) {
+        return 1;
+    }
+    if (CureSPC(getPartyMenberChar(0), 0)) {
+        return 1;
+    }
+    if (CureSPC(bodyPtr, 0)) {
+        return 1;
+    }
+    if (CureOtherSPC(0)) {
+        return 1;
+    }
+    return 0;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", HealPlzBattleMode__4ccAIFv);
 // True when p is not on the same map cell as the last beacon of the current route.
 int ccAI::CheckGoalBeaconPos(float* p)
