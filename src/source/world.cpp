@@ -2390,6 +2390,21 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4126);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", Generate__5WORLDFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawBG__5WORLDFv);
 
+// Inferred inline helper; the name is ours.
+static inline int WrapChip(int n)
+{
+    int r;
+
+    r = n;
+    if (n >= 40) {
+        r = n - 40;
+    }
+    else if (n < 0) {
+        r = n + 40;
+    }
+    return r;
+}
+
 void WORLD::DrawObject()
 {
     int i;
@@ -2408,20 +2423,8 @@ void WORLD::DrawObject()
     }
     for (i = x - 6; i < x + 6; i++) {
         for (j = y - 6; j < y + 6; j++) {
-            k = i;
-            if (i >= 40) {
-                k = i - 40;
-            }
-            else if (i < 0) {
-                k = i + 40;
-            }
-            l = j;
-            if (j >= 40) {
-                l = j - 40;
-            }
-            else if (j < 0) {
-                l = j + 40;
-            }
+            k = WrapChip(i);
+            l = WrapChip(j);
             if (fobj[k][l] != 0) {
                 if (fobj[k][l]->clump != 0) {
                     fobj[k][l]->clump->HitDisable();
@@ -2437,17 +2440,15 @@ void WORLD::DrawObject()
     }
 }
 
-#ifdef NON_MATCHING
-// The first mesh loop allocates k/l to a0/a1 where retail uses v1/a0.
 void WORLD::DrawMesh()
 {
-    float lp[4];
     int i;
     int j;
     int x;
     int y;
     int k;
     int l;
+    float lp[4];
 
     for (i = 0; i < KeyObjNum; i++) {
         if (fobj2[i]->type == 6) {
@@ -2458,39 +2459,13 @@ void WORLD::DrawMesh()
     y = ofs_y / 1200.0f;
     for (i = x - 6; i < x + 6; i++) {
         for (j = y - 6; j < y + 6; j++) {
-            k = i;
-            if (i >= 40) {
-                k = i - 40;
-            }
-            else if (i < 0) {
-                k = i + 40;
-            }
-            l = j;
-            if (j >= 40) {
-                l = j - 40;
-            }
-            else if (j < 0) {
-                l = j + 40;
-            }
-            chip[k][l]->draw();
+            chip[WrapChip(i)][WrapChip(j)]->draw();
         }
     }
     for (i = x - 6; i < x + 6; i++) {
         for (j = y - 6; j < y + 6; j++) {
-            k = i;
-            if (i >= 40) {
-                k = i - 40;
-            }
-            else if (i < 0) {
-                k = i + 40;
-            }
-            l = j;
-            if (j >= 40) {
-                l = j - 40;
-            }
-            else if (j < 0) {
-                l = j + 40;
-            }
+            k = WrapChip(i);
+            l = WrapChip(j);
             if (fcover[chip[k][l]->mx][chip[k][l]->my] != 0) {
                 sceVu0AddVector(lp, fcover[chip[k][l]->mx][chip[k][l]->my]->pos, chip[k][l]->wp);
                 fcover[chip[k][l]->mx][chip[k][l]->my]->Draw(lp);
@@ -2499,9 +2474,6 @@ void WORLD::DrawMesh()
     }
 }
 
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawMesh__5WORLDFv);
-#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawRain__5WORLDFv);
 
 void WORLD::DrawSnow()

@@ -2739,6 +2739,14 @@ precede function definitions to retain their order.
 `NAME_TABLE` rows over the still fallback-backed `SmallCoverMesh_*` arrays,
 declared as byte arrays as the dungeon room catalogs are.
 
+`DrawObject` and `DrawMesh` wrap a chip index into the 40-cell field through an
+inferred `WrapChip` inline. Retail's debug records give `k` and `l` no register
+in either function, which the open-coded wrap cannot produce. `DrawMesh` passes
+the wrapped indices straight to its first lookup and assigns `k` and `l` only in
+the cover loop: assigning in both loops merges each pair into one register
+candidate, and the cover loop's temporaries then keep the first loop's index out
+of `v1`. `lp` is declared last, as the debug records list it.
+
 ### Player virtual methods and literal fallbacks
 
 The retail `ccSpcChar` and `ccPlayer` vtables contain only `CheckAction` after
