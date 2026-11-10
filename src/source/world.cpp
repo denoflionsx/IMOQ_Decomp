@@ -22,6 +22,9 @@
 #include "system/syshelper.h"
 #include "system/syslayer.h"
 
+extern "C" double fmod(double x, double y);
+float collisionLP(float* ls, float* le, float* pv1, float* pv2, float* pv3, float* nv);
+
 class NAME_TABLE {
 public:
     /* 0x00 */ char** p;
@@ -2199,7 +2202,100 @@ void WORLD::AddCenter(float x, float y)
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", GetHeight__5WORLDFff);
+// Returns the terrain height under a world position, or -500 over a blocked cell.
+float WORLD::GetHeight(float xpos, float ypos)
+{
+    float x;
+    float y;
+    float xofs;
+    float yofs;
+    int mx;
+    int my;
+    float r;
+    float x1;
+    float y1;
+    float z1;
+    float x2;
+    float y2;
+    float z2;
+    float x3;
+    float y3;
+    float z3;
+
+    mx = xpos / 600.0f;
+    my = ypos / 600.0f;
+    if (field->check3[mx / 2][my / 2] == 1) {
+        return -500.0f;
+    }
+    xofs = fmod(xpos, 600.0);
+    yofs = fmod(ypos, 600.0);
+    float v[6][4] = {
+        { 0.0f, 600.0f, 0.0f, 1.0f },
+        { 0.0f, 0.0f, 0.0f, 1.0f },
+        { 600.0f, 600.0f, 0.0f, 1.0f },
+        { 600.0f, 0.0f, 0.0f, 1.0f },
+        { 600.0f, 600.0f, 0.0f, 1.0f },
+        { 0.0f, 0.0f, 0.0f, 1.0f },
+    };
+    float ls[4];
+    float le[4];
+    float ln[4];
+    float n[4];
+
+    v[0][2] = field->GetHeight(mx, my + 1);
+    v[1][2] = field->GetHeight(mx, my);
+    v[2][2] = field->GetHeight(mx + 1, my + 1);
+    v[3][2] = field->GetHeight(mx + 1, my);
+    v[4][2] = field->GetHeight(mx + 1, my + 1);
+    v[5][2] = field->GetHeight(mx, my);
+    ls[0] = xofs;
+    ls[1] = yofs;
+    ls[2] = 2500.0f;
+    le[0] = xofs;
+    le[1] = yofs;
+    le[2] = -1200.0f;
+    x1 = v[0][0];
+    y1 = v[0][1];
+    z1 = v[0][2];
+    x2 = v[1][0];
+    y2 = v[1][1];
+    z2 = v[1][2];
+    x3 = v[2][0];
+    y3 = v[2][1];
+    z3 = v[2][2];
+    ln[0] = (y2 - y1) * (z3 - z2) - (z2 - z1) * (y3 - y2);
+    ln[1] = (z2 - z1) * (x3 - x2) - (x2 - x1) * (z3 - z2);
+    ln[2] = (x2 - x1) * (y3 - y2) - (y2 - y1) * (x3 - x2);
+    sceVu0Normalize(n, ln);
+    r = collisionLP(ls, le, v[0], v[1], v[2], n);
+    if (r != -1.0f) {
+        return le[2];
+    }
+    ls[0] = xofs;
+    ls[1] = yofs;
+    ls[2] = 2500.0f;
+    le[0] = xofs;
+    le[1] = yofs;
+    le[2] = -1200.0f;
+    x1 = v[3][0];
+    y1 = v[3][1];
+    z1 = v[3][2];
+    x2 = v[4][0];
+    y2 = v[4][1];
+    z2 = v[4][2];
+    x3 = v[5][0];
+    y3 = v[5][1];
+    z3 = v[5][2];
+    ln[0] = (y2 - y1) * (z3 - z2) - (z2 - z1) * (y3 - y2);
+    ln[1] = (z2 - z1) * (x3 - x2) - (x2 - x1) * (z3 - z2);
+    ln[2] = (x2 - x1) * (y3 - y2) - (y2 - y1) * (x3 - x2);
+    sceVu0Normalize(n, ln);
+    r = collisionLP(ls, le, v[3], v[4], v[5], n);
+    if (r != -1.0f) {
+        return le[2];
+    }
+    return -1.0f;
+}
 void WORLD::SetFood()
 {
     int i;
@@ -2814,4 +2910,3 @@ void WORLD::ShowMap()
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5612);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5613);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", pos$5951);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5184);
