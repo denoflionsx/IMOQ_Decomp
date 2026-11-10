@@ -3054,7 +3054,11 @@ the nested member, and retail hoists the controller pointer as the inline's `thi
 The flare-ring, transfer and level-up spawners instead clear their result before
 loading the controller; a second inline, `AllocEffect`, reproduces that order.
 The controller pointers, guard-entry table and stop flag remain assembly-owned
-small BSS and BSS.
+small BSS and BSS. The unit owns its `.data`: `oneVector` and
+`effDungeonEntranceColor` are source definitions, and the other tables and local
+initializer pools are ordered fallbacks. DWARF places `particleTbl` and
+`particleGeneratorTbl` in the code-free `ptcltbl` unit, so its extraction starts at
+`particleTbl` rather than `particleForceFieldTbl`.
 
 The four crush helpers keep their fragment count, radius and speed in saved registers
 across calls; an `opt_propagation off` region reproduces that, as in `ccThCamera`.
@@ -3063,6 +3067,8 @@ Their direction and the cure offsets clear with an inline-asm `sq $0` store. A
 differently, and an aggregate initializer copies a zero pool from a compiler static.
 The cure spawners pass `SetSyncPos(gp, PosOf(tp))`, as particle.cpp does; a direct
 `tp->pos` argument computes the address after the bitfield store.
+`effSmokeLeaf` sets the PRIM fog bit through `ccEff::SetPrim(GetPrim() & ~0x20 | 0x20)`;
+an unsigned-short bitfield view narrows the update to a byte access.
 
 ### Dungeon integration
 
