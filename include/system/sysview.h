@@ -41,6 +41,9 @@ public:
     {
     }
 #endif
+#ifdef LIBCC3D_IMPL
+    ~ccCam();
+#endif
 }; /* size 0x50 */
 typedef char check_size_ccCam[sizeof(ccCam) == 0x50 ? 1 : -1];
 
