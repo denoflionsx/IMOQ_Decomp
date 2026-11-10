@@ -2652,7 +2652,48 @@ void ccMenuCtrl::PersonalMenuT()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PartyMenuT__10ccMenuCtrlFv);
+// Tutorial party menu: only the first entry is accepted.
+void ccMenuCtrl::PartyMenuT()
+{
+    ccMenuList* ml;
+    ccEvMsgData* em;
+
+    ml = &menuList[menu];
+    if (saveData->parodyFlag) {
+        em = evMsgTblM1p[2];
+    }
+    else {
+        em = evMsgTblM1[2];
+    }
+    switch (proccess) {
+    case 0:
+        ExtractListNames(this);
+        reverseHead = 6;
+        OpenEvMsg(&em[14], em[14].name, 2, 14);
+        waitCount = 0;
+        proccess++;
+        break;
+    case 1:
+        if (waitCount++ > 10) {
+            proccess++;
+        }
+        break;
+    case 2:
+        Select(0, 0, 0);
+        if (ccSys->pad[0].push & saveData->assignPADok) {
+            if (ml->select == 0) {
+                ccEvVoiceStop();
+                ccSeOn(18);
+                ccMsg->Close();
+                ChangeMenu();
+            }
+            else {
+                ccSeOn(20);
+            }
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PartyInMenuT__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GateMenuT__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtNewMenuT__10ccMenuCtrlFv);
