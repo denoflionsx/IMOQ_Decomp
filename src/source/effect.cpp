@@ -868,8 +868,12 @@ void ccThEffectStrDelete(void*)
     delete effcStr;
 }
 
-#ifdef NON_MATCHING
-// Retail copies the last SetFrame float argument after the frame constants.
+// Inferred inline API; the name is ours. Sets a full-screen frame with the given scale.
+static inline void SetLayerFrame(ccLayer* l, float sx, float sy)
+{
+    l->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, sx, sy);
+}
+
 ccEffectCtrl::ccEffectCtrl(int sw)
 {
     int i;
@@ -937,7 +941,7 @@ ccEffectCtrl::ccEffectCtrl(int sw)
             effAttributeGuardEntry[i] = 0;
         }
         effSBL = new ccLayer(60, sysLayer.view);
-        effSBL->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+        SetLayerFrame(effSBL, 1.0f, 1.0f);
     }
     ccpfSmoke1.param = &ccpffpSmoke1;
     ccpfSmoke2.param = &ccpffpSmoke2;
@@ -958,9 +962,6 @@ ccEffectCtrl::ccEffectCtrl(int sw)
         hitPhotonDummyG.ff[1] = new ccParticleForceField(&hitPhotonDummyF2);
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", __ct__12ccEffectCtrlFi);
-#endif
 ccEffectCtrl::~ccEffectCtrl()
 {
     int i;
