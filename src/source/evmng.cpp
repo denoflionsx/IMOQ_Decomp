@@ -662,6 +662,14 @@ inline ccCharBaseParam* ccChar::GetBaseParam()
     return base;
 }
 
+// Inferred fixed-color setter; the name is ours.
+static inline void SetAffectColor(ccChar* ch, unsigned int color, int rate)
+{
+    ch->affectColorFix = 1;
+    ch->affectColor = color;
+    ch->affectColorRate = rate;
+}
+
 // Inferred indexed target accessor; the name is ours.
 static inline ccEvTarget* EventTarget(ccEvent* event, int index)
 {
@@ -5058,13 +5066,12 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvSpcCol* eos = (ccEvSpcCol*)eot;
             eot += sizeof(ccEvSpcCol) / sizeof(signed short);
             if (lv >= 2) {
-                for (int i = 0; i < 5; i++) {
+                for (i = 0; i < 5; i++) {
                     if (eos->code == RegistryIDOf(&ccSpcManager, i)) {
                         ccSpcChar* ch = ccSpcManager.registry[i].charPtr;
                         if (ch) {
-                            ch->affectColorFix = 1;
-                            ch->affectColor = eos->r | (eos->b << 16) | (eos->g << 8);
-                            ch->affectColorRate = eos->rate;
+                            ret = (float)eos->rate;
+                            SetAffectColor(ch, eos->r | ((eos->b << 16) | (eos->g << 8)), ret);
                         }
                         break;
                     }
@@ -5076,7 +5083,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvMember* eos = (ccEvMember*)eot;
             eot += sizeof(ccEvMember) / sizeof(signed short);
             if (lv >= 2) {
-                for (int i = 0; i < 5; i++) {
+                for (i = 0; i < 5; i++) {
                     if (eos->code == RegistryIDOf(&ccSpcManager, i)) {
                         ccSpcChar* ch = ccSpcManager.registry[i].charPtr;
                         if (ch) {
@@ -5119,40 +5126,28 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         break;
                     case 1:
                         scFadeDef->EntryFlash(8, 0x602080ff, 0.0f, 0.0f, 512.0f, 384.0f);
-                        ch->affectColorFix = 1;
-                        ch->affectColor = 0x2080ff;
-                        ch->affectColorRate = 65;
+                        SetAffectColor(ch, 0x2080ff, 65);
                         ccBreathThread(5);
                     case 2:
-                        ch->affectColorFix = 1;
-                        ch->affectColor = 0x2080ff;
-                        ch->affectColorRate = 65;
+                        SetAffectColor(ch, 0x2080ff, 65);
                         break;
                     case 3:
                         ccSeOn(74);
                         DispInfo(ccKanjiStrSeparate(sm[saveData->eventStatus[24]].str, 0), 0, 0);
                         scFadeDef->EntryFlash(8, 0x608080ff, 0.0f, 0.0f, 512.0f, 384.0f);
-                        ch->affectColorFix = 1;
-                        ch->affectColor = 0x8080ff;
-                        ch->affectColorRate = 65;
+                        SetAffectColor(ch, 0x8080ff, 65);
                         ccBreathThread(5);
                     case 4:
-                        ch->affectColorFix = 1;
-                        ch->affectColor = 0x8080ff;
-                        ch->affectColorRate = 65;
+                        SetAffectColor(ch, 0x8080ff, 65);
                         break;
                     case 5:
                         ccSeOn(74);
                         DispInfo(ccKanjiStrSeparate(sm[saveData->eventStatus[24]].str, 0), 0, 0);
                         scFadeDef->EntryFlash(8, 0x6000ffff, 0.0f, 0.0f, 512.0f, 384.0f);
-                        ch->affectColorFix = 1;
-                        ch->affectColor = 0x40c8ff;
-                        ch->affectColorRate = 65;
+                        SetAffectColor(ch, 0x40c8ff, 65);
                         ccBreathThread(5);
                     case 6:
-                        ch->affectColorFix = 1;
-                        ch->affectColor = 0x40c8ff;
-                        ch->affectColorRate = 65;
+                        SetAffectColor(ch, 0x40c8ff, 65);
                         break;
                     case 7: {
                         ccSeOn(74);
@@ -5162,17 +5157,13 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         for (int i = 0; i < 13; i++) {
                             if (i & 1) {
                                 for (int j = 0; j <= cnt; j++) {
-                                    ch->affectColorFix = 1;
-                                    ch->affectColor = 0x2080ff;
-                                    ch->affectColorRate = (65.0f * j) / cnt;
+                                    SetAffectColor(ch, 0x2080ff, (65.0f * j) / cnt);
                                     ccBreathThread(1);
                                 }
                             }
                             else {
                                 for (int j = cnt; j >= 0; j--) {
-                                    ch->affectColorFix = 1;
-                                    ch->affectColor = 0x2080ff;
-                                    ch->affectColorRate = (65.0f * j) / cnt;
+                                    SetAffectColor(ch, 0x2080ff, (65.0f * j) / cnt);
                                     ccBreathThread(1);
                                 }
                             }
@@ -5181,9 +5172,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         break;
                     }
                     case 8:
-                        ch->affectColorFix = 1;
-                        ch->affectColor = 0x2080ff;
-                        ch->affectColorRate = 65;
+                        SetAffectColor(ch, 0x2080ff, 65);
                         break;
                     case 9: {
                         int col;
@@ -5215,15 +5204,11 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         if (eos->code != 0 && eos->code != 5) {
                             scFadeDef->EntryFlash(8, 0x60ffffff, 0.0f, 0.0f, 512.0f, 384.0f);
                             for (int i = 6; i >= 0; i--) {
-                                ch->affectColorFix = 1;
-                                ch->affectColor = col;
-                                ch->affectColorRate = (65.0f * i) / 6.0f;
+                                SetAffectColor(ch, col, (65.0f * i) / 6.0f);
                                 ccBreathThread(1);
                             }
                             for (int i = 0; i < 7; i++) {
-                                ch->affectColorFix = 1;
-                                ch->affectColor = col;
-                                ch->affectColorRate = (65.0f * i) / 6.0f;
+                                SetAffectColor(ch, col, (65.0f * i) / 6.0f);
                                 ccBreathThread(1);
                             }
                         }
@@ -5240,25 +5225,19 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         for (int i = 0; i < 13; i++) {
                             if (i & 1) {
                                 for (int j = 0; j <= cnt; j++) {
-                                    ch->affectColorFix = 1;
-                                    ch->affectColor = 0x2080ff;
-                                    ch->affectColorRate = (65.0f * j) / cnt;
+                                    SetAffectColor(ch, 0x2080ff, (65.0f * j) / cnt);
                                     ccBreathThread(1);
                                 }
                             }
                             else {
                                 for (int j = cnt; j >= 0; j--) {
-                                    ch->affectColorFix = 1;
-                                    ch->affectColor = 0x2080ff;
-                                    ch->affectColorRate = (65.0f * j) / cnt;
+                                    SetAffectColor(ch, 0x2080ff, (65.0f * j) / cnt);
                                     ccBreathThread(1);
                                 }
                             }
                             cnt++;
                         }
-                        ch->affectColorFix = 1;
-                        ch->affectColor = 0x2080ff;
-                        ch->affectColorRate = 65;
+                        SetAffectColor(ch, 0x2080ff, 65);
                         break;
                     }
                     case 12: {
@@ -5267,25 +5246,19 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         for (int i = 0; i < 13; i++) {
                             if (i & 1) {
                                 for (int j = 0; j <= cnt; j++) {
-                                    ch->affectColorFix = 1;
-                                    ch->affectColor = 0x8080ff;
-                                    ch->affectColorRate = (65.0f * j) / cnt;
+                                    SetAffectColor(ch, 0x8080ff, (65.0f * j) / cnt);
                                     ccBreathThread(1);
                                 }
                             }
                             else {
                                 for (int j = cnt; j >= 0; j--) {
-                                    ch->affectColorFix = 1;
-                                    ch->affectColor = 0x8080ff;
-                                    ch->affectColorRate = (65.0f * j) / cnt;
+                                    SetAffectColor(ch, 0x8080ff, (65.0f * j) / cnt);
                                     ccBreathThread(1);
                                 }
                             }
                             cnt++;
                         }
-                        ch->affectColorFix = 1;
-                        ch->affectColor = 0x8080ff;
-                        ch->affectColorRate = 65;
+                        SetAffectColor(ch, 0x8080ff, 65);
                         break;
                     }
                     case 13: {
@@ -5294,25 +5267,19 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         for (int i = 0; i < 13; i++) {
                             if (i & 1) {
                                 for (int j = 0; j <= cnt; j++) {
-                                    ch->affectColorFix = 1;
-                                    ch->affectColor = 0x40c8ff;
-                                    ch->affectColorRate = (65.0f * j) / cnt;
+                                    SetAffectColor(ch, 0x40c8ff, (65.0f * j) / cnt);
                                     ccBreathThread(1);
                                 }
                             }
                             else {
                                 for (int j = cnt; j >= 0; j--) {
-                                    ch->affectColorFix = 1;
-                                    ch->affectColor = 0x40c8ff;
-                                    ch->affectColorRate = (65.0f * j) / cnt;
+                                    SetAffectColor(ch, 0x40c8ff, (65.0f * j) / cnt);
                                     ccBreathThread(1);
                                 }
                             }
                             cnt++;
                         }
-                        ch->affectColorFix = 1;
-                        ch->affectColor = 0x40c8ff;
-                        ch->affectColorRate = 65;
+                        SetAffectColor(ch, 0x40c8ff, 65);
                         break;
                     }
                     }
