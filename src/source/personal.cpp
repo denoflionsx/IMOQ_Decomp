@@ -967,7 +967,144 @@ void ccAI::RequestChatCmd(int cmd, ccChar* tp, int skillID)
     targetPtrCCmd = tp;
     chatCmdFlag = 6;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommandFulfilCheck__4ccAIFv);
+// Decides whether the requested chat command can be carried out, answering with a refusal line
+// when it cannot. A command that only needs acknowledging is closed without the refused state.
+int ccAI::ChatCommandFulfilCheck()
+{
+    int n;
+    ccCondition* cp;
+    int i;
+
+    cp = &bodyPtr->condition;
+    if (bodyPtr->condition.dead) {
+        if (!((rand() >> 3) & 3)) {
+            ChatMessageGhost();
+        }
+        goto deny;
+    }
+    if (cp->paralysis || cp->sleep || cp->confusion || cp->charm) {
+        ChatMessageConditionMinus();
+        goto deny;
+    }
+    if (chatCmdNew == 5) {
+        if (!CheckSkillList(chatCmdSkill)) {
+            n = SearchItemListBySkill(chatCmdSkill);
+            if (n != -1) {
+                chatCmdNew = 99;
+                chatCmdItem = n;
+                goto ok;
+            }
+            ChatMessageCanNot();
+            goto deny;
+        }
+        if (!ccSkillCostCheck(bodyPtr, chatCmdSkill)) {
+            n = SearchItemListBySkill(chatCmdSkill);
+            if (n != -1) {
+                chatCmdNew = 99;
+                chatCmdItem = n;
+                goto ok;
+            }
+            ChatMessageOOM();
+            goto deny;
+        }
+        firstTime = 1;
+    }
+    else if (chatCmdNew == 13 || chatCmdNew == 14 || chatCmdNew == 0) {
+        if (game->inBattle != 1) {
+            ChatMessageNoBattleModeDeny();
+            goto deny;
+        }
+        if (chatCmdNew == 13) {
+            if (!CheckSkillList2(0, 0xE0)) {
+                ChatMessageCanNot();
+                goto deny;
+            }
+        }
+        else if (chatCmdNew == 14) {
+            if (!CheckSkillList2(1, 0xE0) && !SearchItemListByMagicAttack()) {
+                ChatMessageCanNot();
+                goto deny;
+            }
+        }
+        if (chatCmdNew == 0 && !CheckSkillList2(0, 0xE0) && !CheckSkillList2(1, 0xE0)) {
+            ChatMessageCanNot();
+            goto deny;
+        }
+        firstTime = 1;
+    }
+    else if (chatCmdNew == 16) {
+        i = CheckHealParty(1);
+        if (i == -2) {
+            ChatMessageAccept();
+            goto cancel;
+        }
+        if (i == -1) {
+            ChatMessageOOM();
+            goto deny;
+        }
+        if (i == 0) {
+            ChatMessageCanNot();
+            goto deny;
+        }
+        firstTime = 1;
+    }
+    else if (chatCmdNew == 18) {
+        if (!CheckBuffSkillListNum() && !SearchItemListByBuff()) {
+            ChatMessageCanNot();
+            goto deny;
+        }
+        firstTime = 1;
+    }
+    else if (chatCmdNew == 17) {
+        if (game->inBattle != 1) {
+            ChatMessageNoBattleModeDeny();
+            goto cancel;
+        }
+        if (!CheckSkillList2(-2, 0xE0) && !CheckItemList2(7)) {
+            ChatMessageCanNot();
+            goto deny;
+        }
+        firstTime = 1;
+    }
+    else if (chatCmdNew == 19) {
+        if (game->area != 2 || (worldman->GetFieldType() == 4 && !game->dungeon)) {
+            ChatMessageDisableOcarinaDeny();
+            goto cancel;
+        }
+        if (!CheckItemList(0xD0001)) {
+            ChatMessageNoOcarinaDeny();
+            goto deny;
+        }
+        if (((ccSpcChar*)bodyPtr)->CheckAction(0) != 1 || bodyPtr->skillID) {
+            ChatMessageEquipNOT(1);
+            goto cancel;
+        }
+    }
+ok:
+    return 1;
+deny:
+    if (strategyCMD == 3) {
+        skillMask = 4;
+        selfFlag = 1;
+    }
+    else {
+        skillMask = 0;
+    }
+    chatCmd = -1;
+    chatCmdFlag = -1;
+    return 0;
+cancel:
+    if (strategy == 3) {
+        skillMask = 4;
+        selfFlag = 1;
+    }
+    else {
+        skillMask = 0;
+    }
+    chatCmd = -1;
+    chatCmdFlag = 0;
+    return 0;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommand__4ccAIFv);
 // Schedules a cure for target's condition sid (any curable one for 0), by skill, by item, or by
 // asking another member. Returns 1 when it acts itself.
