@@ -9,6 +9,7 @@
 #include "system/font.h"
 #include "system/libcc3d.h"
 #include "system/libccs.h"
+#include "system/syshelper.h"
 #include "source/world_man.h"
 #include "source/mother.h"
 #include "source/message.h"
@@ -236,7 +237,108 @@ void ccSpcChar::DeleteWeaponCCS()
 {
     ccSpcManager.ChangeWeaponOldNewCcs(SpcListNum);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ArmsEffect__9ccSpcCharFv);
+ccEquipmentParam* ccGetEquipParam(int type, int id);
+
+void ccSpcChar::ArmsEffect()
+{
+    int asw;
+
+    if (weaponPos[0] == 0 && weaponPos[1] == 0 && weaponPos[2] == 0 && weaponPos[3] == 0) {
+        return;
+    }
+    switch (((ccSpcParam*)personality)->job) {
+    case 0:
+        sceVu0ApplyMatrix(weaponEffPos[0], objHandR->lwMatrix, weaponPos[0]->pos);
+        sceVu0ApplyMatrix(weaponEffPos[1], objHandL->lwMatrix, weaponPos[1]->pos);
+        sceVu0ApplyMatrix(weaponEffPos[2], objHandR->lwMatrix, weaponPos[2]->pos);
+        sceVu0ApplyMatrix(weaponEffPos[3], objHandL->lwMatrix, weaponPos[3]->pos);
+        weaponEffPos[0][3] = 1.0f;
+        weaponEffPos[1][3] = 1.0f;
+        weaponEffPos[2][3] = 1.0f;
+        weaponEffPos[3][3] = 1.0f;
+        weaponEffR->ClearCnt();
+        weaponEffL->ClearCnt();
+        asw = ccGetEquipParam(0, ((ccSpcParam*)personality)->equipment.weapon)->auraSW;
+        if (trajectorySW || asw != -1) {
+            weaponEffR->NextVertex();
+            weaponEffR->SetPos(weaponEffPos[0], 0);
+            weaponEffR->SetPos(weaponEffPos[2], 1);
+            weaponEffL->NextVertex();
+            weaponEffL->SetPos(weaponEffPos[1], 0);
+            weaponEffL->SetPos(weaponEffPos[3], 1);
+            if (!trajectorySW || (trajectorySW == true && asw != -1 && skillID == 1)) {
+                _SetArmsEffectColor(asw);
+            }
+        }
+        weaponEffR->Disp();
+        weaponEffL->Disp();
+        break;
+    case 4:
+        sceVu0ApplyMatrix(weaponEffPos[0], objHandR->lwMatrix, weaponPos[0]->pos);
+        sceVu0ApplyMatrix(weaponEffPos[1], objHandR->lwMatrix, weaponPos[1]->pos);
+        sceVu0ApplyMatrix(weaponEffPos[2], objHandR->lwMatrix, weaponPos[2]->pos);
+        weaponEffPos[0][3] = 1.0f;
+        weaponEffPos[1][3] = 1.0f;
+        weaponEffPos[3][3] = 1.0f;
+        weaponEffR->ClearCnt();
+        asw = ccGetEquipParam(4, ((ccSpcParam*)personality)->equipment.weapon)->auraSW;
+        if (trajectorySW || asw != -1) {
+            weaponEffR->NextVertex();
+            weaponEffR->SetPos(weaponEffPos[1], 0);
+            weaponEffR->SetPos(weaponEffPos[0], 1);
+            weaponEffR->SetPos(weaponEffPos[2], 2);
+            if (!trajectorySW || (trajectorySW == true && asw != -1 && skillID == 1)) {
+                _SetArmsEffectColor(asw);
+            }
+        }
+        weaponEffR->Disp();
+        break;
+    case 1:
+        asw = ccGetEquipParam(1, ((ccSpcParam*)personality)->equipment.weapon)->auraSW;
+        goto oneHand;
+    case 2:
+        asw = ccGetEquipParam(2, ((ccSpcParam*)personality)->equipment.weapon)->auraSW;
+        goto oneHand;
+    case 5:
+        asw = ccGetEquipParam(5, ((ccSpcParam*)personality)->equipment.weapon)->auraSW;
+    oneHand:
+        sceVu0ApplyMatrix(weaponEffPos[0], objHandR->lwMatrix, weaponPos[0]->pos);
+        sceVu0ApplyMatrix(weaponEffPos[1], objHandR->lwMatrix, weaponPos[1]->pos);
+        weaponEffPos[0][3] = 1.0f;
+        weaponEffPos[1][3] = 1.0f;
+        weaponEffR->ClearCnt();
+        if (trajectorySW || asw != -1) {
+            weaponEffR->NextVertex();
+            weaponEffR->SetPos(weaponEffPos[1], 0);
+            weaponEffR->SetPos(weaponEffPos[0], 1);
+            if (!trajectorySW || (trajectorySW == true && asw != -1 && skillID == 1)) {
+                _SetArmsEffectColor(asw);
+            }
+        }
+        weaponEffR->Disp();
+        break;
+    case 3:
+        sceVu0ApplyMatrix(weaponEffPos[0], objHandL->lwMatrix, weaponPos[0]->pos);
+        sceVu0ApplyMatrix(weaponEffPos[1], objHandL->lwMatrix, weaponPos[1]->pos);
+        weaponEffPos[0][3] = 1.0f;
+        weaponEffPos[1][3] = 1.0f;
+        weaponEffL->ClearCnt();
+        asw = ccGetEquipParam(3, ((ccSpcParam*)personality)->equipment.weapon)->auraSW;
+        if (trajectorySW || asw != -1) {
+            weaponEffL->NextVertex();
+            weaponEffL->SetPos(weaponEffPos[1], 0);
+            weaponEffL->SetPos(weaponEffPos[0], 1);
+            if (!trajectorySW || (trajectorySW == true && asw != -1 && skillID == 1)) {
+                _SetArmsEffectColor(asw);
+            }
+        }
+        weaponEffL->Disp();
+        break;
+    default:
+        ccHalt();
+        break;
+    }
+}
 void ccSpcChar::ClearArmsEffect()
 {
     if (weaponPos[0] || weaponPos[1] || weaponPos[2] || weaponPos[3]) {
