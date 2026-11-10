@@ -616,6 +616,12 @@ inline void SetBgColor(ccSystem* sys, unsigned int color)
 }
 
 // Inferred inline phase-control API. The name is ours.
+// Inferred event registration setter; the name is ours.
+static inline void SetRegistNpc(ccEvent* event, int index, int id)
+{
+    event->registNpc[index] = id;
+}
+
 static inline void SetEnablePhase(ccEvent* event, int phase)
 {
     event->enablePhase = phase;
@@ -7417,12 +7423,11 @@ static void ccRegisterRegularNpc()
 }
 
 
-#ifdef NON_MATCHING
 static void ccRegisterRandomNpc(int entNum)
 {
     if (game->area == 0) {
         for (int i = 0; i < 16; i++) {
-            eventMng->registNpc[i] = -1;
+            SetRegistNpc(eventMng, i, -1);
         }
         int m = 16 - entNum;
         if (m > 0) {
@@ -7438,7 +7443,7 @@ static void ccRegisterRandomNpc(int entNum)
                 for (;;) {
                     if (!list[id]) {
                         list[id] = 1;
-                        eventMng->registNpc[i] = id + 30;
+                        SetRegistNpc(eventMng, i, id + 30);
                         ccRegisterNpc(id + 30);
                         break;
                     }
@@ -7451,9 +7456,6 @@ static void ccRegisterRandomNpc(int entNum)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", ccRegisterRandomNpc__Fi);
-#endif
 
 void ccClearGtHack()
 {

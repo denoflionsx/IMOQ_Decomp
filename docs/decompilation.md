@@ -3257,7 +3257,7 @@ constructor's inline definition is kept separate from the shared class declarati
 
 `source/evmng.cpp` reconstructs all 51 native bodies, including the event
 condition reader and the 166-command execution loop. Its partial integration
-links 37 compiler-exact functions (10,152 retail bytes) and retains 14 guarded
+links 38 compiler-exact functions (10,496 retail bytes) and retains 13 guarded
 drafts. Compiler-only and mwccgap placeholder comparisons independently
 preserve the selected matches. The linked main image also matches retail.
 
@@ -3339,3 +3339,7 @@ the draft comparison; `CheckOpen` remains an assembly fallback in the link.
 `ccStartEvent` uses the existing `SaveOf` accessor for saved-state updates,
 following the matched BBS controller. Its inline boundary preserves the native
 temporary lifetimes in the clear-count loop and crisis flag write.
+
+Random NPC registration uses an inferred indexed `SetRegistNpc` setter. Its
+name is ours; the inline boundary preserves the manager/value evaluation order
+for both clearing slots and storing a selected NPC.
