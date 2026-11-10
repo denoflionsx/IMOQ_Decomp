@@ -1961,7 +1961,35 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TradeMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TradeSubMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TradeMenuDisp__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PresentMenu__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PresentMenuDisp__10ccMenuCtrlFv);
+// As ThrowItemMenuDisp, with the quantity box labelled for giving.
+void ccMenuCtrl::PresentMenuDisp()
+{
+    ccMenuList* ml;
+    int x;
+    int y;
+
+    ml = &menuList[menu];
+    ItemMenuDisp();
+    if (exceptionDisp == 2) {
+        x = ml->x * 14 + 87;
+        y = (ml->select - ml->dy) * 20 + 112;
+        menuWindowPr->SetColor(7);
+        menuWindowPr->SetAlpha(alpha);
+        menuWindowPr->SetPos(x, y - 16);
+        menuWindowPr->DispSquareW2(5, 2, 1, 0);
+        menuWindowPr->DispSelectCursol(x, y, 8, 0, alpha, 6);
+        menuKanjiPr->Extract(shopStr);
+        menuKanjiPr->SetClm(16, 0, 0, 1);
+        menuKanjiPr->SetColor(7);
+        menuKanjiPr->SetAlpha(alpha);
+        menuKanjiPr->SetPos(x + 14, y);
+        menuKanjiPr->MakePacket(5, 1);
+        font->SetColor(22);
+        font->SetAlpha(alpha);
+        font->SetPos(x + 106, y);
+        font->MakeNum(0, 2, waitCount);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SellMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SellMenuDisp__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", BuyMenu__10ccMenuCtrlFv);
