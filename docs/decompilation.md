@@ -863,11 +863,10 @@ declaration position no longer matters. In `ccConditionEffect`'s constructor, pa
 texture locals through a value-parameter inline (`SetTexMod`) instead of testing them
 inline restored retail's saved-register rotation.
 
-In particle, an `fptosi` conversion moves nearby temporaries one register higher than
-retail. `ccParticleGenerator::Main` keeps `killFlag`/`gLife` in `a3`/`a2` instead of
-`a2`/`a1`, and `Generate` keeps its cached `param` in `a2` instead of `a1`. Removing the
-conversions moves the registers, but no source spelling or `fptosi` use in the compiler
-context reproduces retail's choice.
+Particle compiles without the runtime-helper mask context, like libcc3d. With it,
+temporaries near `fptosi` calls avoid `a1`: `ccParticleForceField::Calc`'s jump table
+base, `Generate`'s cached `param`, and `Main`'s `killFlag`/`gLife` each move one
+register higher than retail.
 Preserve the local scope supported by retail evidence.
 
 An inline argument built only from variable reads, constants and arithmetic is substituted

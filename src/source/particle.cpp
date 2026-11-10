@@ -768,8 +768,6 @@ void ccParticleExplode(float* pos, float* speed, float scale, int type)
         pp->scale[0] = pp->scale[1] = scale;
     }
 }
-#ifdef NON_MATCHING
-// Only the force-type jump table base register differs (a2 here, a1 in retail).
 // Applies one force field to a particle. Returns 1 when a decelerating particle stops.
 int ccParticleForceField::Calc(void* p)
 {
@@ -983,9 +981,6 @@ int ccParticleForceField::Calc(void* p)
     }
     return 0;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", Calc__20ccParticleForceFieldFPv);
-#endif
 // Explicit force-field parameters override the generator table's force-field numbers.
 ccParticleGenerator::ccParticleGenerator(ccParticleGeneratorParam* p, ccParticleForceFieldParam* f1, ccParticleForceFieldParam* f2, ccParticleForceFieldParam* f3,
                                          ccParticleForceFieldParam* f4)
@@ -1083,9 +1078,6 @@ ccParticleGenerator::~ccParticleGenerator()
         }
     }
 }
-#ifdef NON_MATCHING
-// The cached param pointer lands in a2 where retail uses a1; the case 1 fptosi call decides it.
-
 void* ccParticleGenerator::Generate()
 {
     int n;
@@ -1320,11 +1312,6 @@ void* ccParticleGenerator::Generate()
     pp->strFlag = strFlag;
     return pp;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", Generate__19ccParticleGeneratorFv);
-#endif
-#ifdef NON_MATCHING
-// killFlag and gLife land in a3/a2 where retail uses a2/a1.
 void ccParticleGenerator::Main()
 {
     int a;
@@ -1399,9 +1386,6 @@ void ccParticleGenerator::Main()
         gAge++;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", Main__19ccParticleGeneratorFv);
-#endif
 void ccParticleGenerator::ParticleKill()
 {
     if (ccCheckParticleGenerator(this)) {

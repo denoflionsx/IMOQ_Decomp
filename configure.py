@@ -566,7 +566,7 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units, nonm
         has_assembly = re.search(r'^\s*INCLUDE_(?:ASM|RODATA)\(', ''.join(source_lines(src, sources)), re.M) is not None
         report['metadata'].update(complete=unit in linked and not has_assembly, source_path=str(src))
         dependencies = image['source_dependencies'].copy()
-        context = '' if unit in ('source/mailer', 'source/webnews', 'system/libcc3d', 'mw/runtime') else f'--context {CONTEXT}'
+        context = '' if unit in ('source/mailer', 'source/webnews', 'system/libcc3d', 'source/particle', 'mw/runtime') else f'--context {CONTEXT}'
         if context:
             dependencies.append(CONTEXT)
         compiler = MWCC_TOOLCHAINS[MWCC_VERSIONS.get(unit, '3.0.1')]['compiler']
