@@ -915,7 +915,31 @@ void ccEntryCtrl::restoreEntry()
         lobj = lobj->next;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", entryEnemy__11ccEntryCtrlFP12ccEntryParam);
+ccEntryObj* ccEntryCtrl::entryEnemy(ccEntryParam* param)
+{
+    int eneId;
+    ccEntry* entT;
+    ccEntryObj* lenNow;
+    ccEntryObj* lenPre;
+
+    eneId = param->id;
+    entT = &enemyTbl[eneId].entry;
+    entT->ep = param;
+    lenNow = (ccEntryObj*)entT->func(entT);
+    initObject(lenNow);
+    lenPre = enFoot;
+    if (lenPre == 0) {
+        enHead = lenNow;
+    }
+    else {
+        lenPre->next = lenNow;
+    }
+    lenNow->pre = lenPre;
+    lenNow->next = 0;
+    enFoot = lenNow;
+    enNum++;
+    return lenNow;
+}
 void ccEntryCtrl::deleteEnemy(ccEntryObj* obj)
 {
     ccEntryObj* pre;
@@ -1034,7 +1058,31 @@ void ccEntryCtrl::deleteAllMagicCircle()
         obj = next;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", entryGimmick__11ccEntryCtrlFP12ccEntryParam);
+ccEntryObj* ccEntryCtrl::entryGimmick(ccEntryParam* param)
+{
+    int gimId;
+    ccEntry* entT;
+    ccEntryObj* lgimNow;
+    ccEntryObj* lgimPre;
+
+    gimId = param->id;
+    entT = &gimmickTbl[gimId].entry;
+    entT->ep = param;
+    lgimNow = (ccEntryObj*)entT->func(entT);
+    initObject(lgimNow);
+    lgimPre = gimFoot;
+    if (lgimPre == 0) {
+        gimHead = lgimNow;
+    }
+    else {
+        lgimPre->next = lgimNow;
+    }
+    lgimNow->pre = lgimPre;
+    lgimNow->next = 0;
+    gimFoot = lgimNow;
+    gimNum++;
+    return lgimNow;
+}
 void ccEntryCtrl::deleteGimmick(ccEntryObj* obj)
 {
     ccEntryObj* pre;
@@ -1078,7 +1126,31 @@ void ccEntryCtrl::deleteAllGimmick()
         obj = next;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", entryNpc__11ccEntryCtrlFP12ccEntryParam);
+ccEntryObj* ccEntryCtrl::entryNpc(ccEntryParam* param)
+{
+    int npcId;
+    ccEntry* entT;
+    ccEntryObj* lnpcNow;
+    ccEntryObj* lnpcPre;
+
+    npcId = param->id;
+    entT = &npcTbl[npcId].entry;
+    entT->ep = param;
+    lnpcNow = (ccEntryObj*)entT->func(entT);
+    initObject(lnpcNow);
+    lnpcPre = npcFoot;
+    if (lnpcPre == 0) {
+        npcHead = lnpcNow;
+    }
+    else {
+        lnpcPre->next = lnpcNow;
+    }
+    lnpcNow->pre = lnpcPre;
+    lnpcNow->next = 0;
+    npcFoot = lnpcNow;
+    npcNum++;
+    return lnpcNow;
+}
 void ccEntryCtrl::deleteNpc(ccEntryObj* obj)
 {
     ccEntryObj* pre;
