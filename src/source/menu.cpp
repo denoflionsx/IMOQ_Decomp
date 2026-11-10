@@ -42,6 +42,7 @@ extern ccMenuList menuList[89];
 extern ccFileList flGtHackMenu;
 extern int compulsionGameOver;
 extern char* dialogOnOff;
+extern char* getTrapMenuStr;
 extern char* getSkillMenuStr;
 extern char* dialogDefault;
 extern char* logoutMenuInfo;
@@ -149,6 +150,14 @@ static inline void AddSymbolCount(ccSaveData* s)
     s->symbolCount++;
     if (s->symbolCount > 10000) {
         s->symbolCount = 10000;
+    }
+}
+
+static inline void AddItemBoxCount(ccSaveData* s)
+{
+    s->itemBoxCount++;
+    if (s->itemBoxCount > 10000) {
+        s->itemBoxCount = 10000;
     }
 }
 
@@ -1159,7 +1168,89 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemStatusMenu__10ccMenuCtrlFv)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemStatusMenuDisp__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemBoxMenu__10ccMenuCtrlFv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit13904);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TrapBoxMenu__10ccMenuCtrlFv);
+// Opens a trapped box: reports the trap that went off, then hands over the area item.
+void ccMenuCtrl::TrapBoxMenu()
+{
+    ccEntryParam* ent;
+    int tn;
+
+    switch (proccess) {
+    case 0:
+        cmndTargetFix = 1;
+        itemNum = -1;
+        trapNum = -1;
+        if (cmndTarget) {
+            cmndTarget->EntryAffect(plw.pw, 11, 0, 0, 0);
+            ent = &((ccEntryObj*)cmndTarget)->entParam;
+            itemNum = ent->param[1];
+            trapNum = cmndTarget->skillID;
+        }
+        ccChangeCmndTarget(0);
+        waitCount = 0;
+        proccess++;
+        break;
+    case 1:
+        if (waitCount++ > 20) {
+            if (!still) {
+                bgStatus = 1;
+                mode = 0;
+                ccSleepAllThread();
+                StillOn();
+            }
+            if (trapNum == -1) {
+                proccess = 6;
+            }
+            else {
+                proccess++;
+            }
+        }
+        break;
+    case 2:
+        tn = -1;
+        switch (trapNum) {
+        case 1:
+            tn = 1;
+            break;
+        case 156:
+            tn = 2;
+            break;
+        case 162:
+            tn = 3;
+            break;
+        }
+        if (tn == -1) {
+            proccess = 6;
+        }
+        else {
+            OpenInfo2(ccKanjiStrSeparate(getTrapMenuStr, 0), ccKanjiStrSeparate(getTrapMenuStr, tn));
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 3:
+        if (waitCount++ > 8) {
+            proccess++;
+        }
+        break;
+    case 4:
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 5:
+        if (waitCount++ > 6) {
+            proccess++;
+        }
+        break;
+    case 6:
+        itemNum = AreaItem(itemNum, 2);
+        AddItemBoxCount(saveData);
+        ChangeMenu(29);
+        break;
+    }
+}
 // Touches the targeted symbol and reports the skill effect it grants.
 void ccMenuCtrl::SymbolMenu()
 {
