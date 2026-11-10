@@ -3242,9 +3242,9 @@ an unsigned-short bitfield view narrows the update to a byte access.
 ### Dungeon integration
 
 `source/dungeon.cpp` reconstructs all 54 native bodies. Its partial integration
-links 37 compiler-exact functions and retains 17 guarded drafts. Both the
+links 38 compiler-exact functions and retains 16 guarded drafts. Both the
 compiler-only object and the mwccgap placeholder compilation preserve those
-37 matches. Menu's `panelFlashTbl` color words are marked non-referencing; one
+38 matches. Menu's `panelFlashTbl` color words are marked non-referencing; one
 aliased the address of a palette-list initializer the compiler now emits. The 31
 room catalogs (`ROOM_INFO x[23]`) are C definitions generated from the retail
 words; linked code needs their type, and a cast from a fallback's byte-array
