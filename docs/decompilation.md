@@ -2543,6 +2543,9 @@ its completed-element count in memory for cleanup.
 The exception-table search and shared action decoders follow the CC0
 [TWEWY runtime reconstruction](https://github.com/Yotona/twewy/blob/3f916f1a2d31f29bd7ec6fd89f3a87b696e79b9b/libs/runtime/src/ExceptionHandler.cpp),
 with PS2 integer widths and signed return-address adjustment.
+`__throw` and `__TransferControl` are whole-function `asm` bodies under
+`.set noreorder`; MWCC adds no frame to them. The MIPS assembler rejects `nofralloc`,
+and the `jal` target is written with its C++ name (`__ThrowHandler`).
 
 The selected profile is MWCC 3.0 (November 26, 2001), with
 `-O3,p -inline auto -sdatathreshold 0`,
