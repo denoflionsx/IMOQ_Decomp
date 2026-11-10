@@ -262,6 +262,7 @@ extern char D_318[];
 extern char D_7F0[];
 extern char D_AA0[];
 extern char D_C08[];
+extern char D_2078[];
 // VU0 microprogram entry point for the bounding-box test.
 extern char D_F8[];
 
@@ -276,6 +277,17 @@ public:
     /* 0x10 */ signed int minz;
     /* 0x14 */ signed int maxz;
 }; /* size 0x18 */
+
+class ccDma {
+public:
+    union {
+        u_long128 ul128;
+        unsigned long ul64[2];
+        unsigned int ul32[4];
+        _sceDmaTag dmaTag;
+        sceGifTag gifTag;
+    };
+}; /* size 0x10 */
 
 class ccAnmIndexTbl {
 public:
@@ -379,6 +391,7 @@ unsigned int ccModelDmaNormal_GetUseSize(unsigned int vertexNum);
 unsigned int ccModelDmaColor_GetUseSize(unsigned int vertexNum);
 unsigned int ccModelDmaST_GetUseSize(unsigned int vertexNum);
 void ccModelDmaData_SetDmaTag(ccMmat* mmat, unsigned short type);
+void sceVu0InversMatrix2(sceVu0FMATRIX m0, sceVu0FMATRIX m2);
 
 float lightVector[4] = { 0.0f, 0.0f, -1.0f, 0.0f };
 // VU1 ITOP values for the two double-buffered triangle blocks.
@@ -3933,4 +3946,187 @@ void sceVu0InversMatrix2(sceVu0FMATRIX m0, sceVu0FMATRIX m2)
     }
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", DrawBoneType__7ccModelFP16ccDrawModelParam);
+// Builds one VU1 packet for a skinned model: bone matrices, GS state, and a REF to each mesh's csBoneData.
+void ccModel::DrawBoneType(ccDrawModelParam* param)
+{
+    class S {
+    public:
+        /* 0x00 */ sceVu0FMATRIX m0;
+        /* 0x40 */ sceVu0FMATRIX localLight;
+    }; /* size 0x80 */
+
+    unsigned int qwc0;
+    ccDma* dp;
+    S* s;
+    int i;
+    ccDma* dp0;
+    ccMaterial* mat;
+    float fog;
+    unsigned int fogCol;
+    unsigned long test1;
+    ccMaterial* matOld;
+    ccMaterial* matNow;
+
+    qwc0 = objNum * 4 + 0x1E;
+    dp = (ccDma*)param->layer->packetCtrl.GetWork((qwc0 + (mmatNum * 14 + 2)) * 16);
+    if (!dp) {
+        return;
+    }
+    dp0 = dp;
+    s = (S*)ccSpadAlloc(sizeof(S));
+    mat = mmat->material;
+    param->t = mat->transparency * param->transparency;
+    sceVu0MulMatrix(s->localLight, param->lightNormal, *param->local_world);
+    s->localLight[0][3] = s->localLight[1][3] = s->localLight[2][3] = 0.0f;
+    s->localLight[3][0] = s->localLight[3][1] = s->localLight[3][2] = 0.0f;
+    dp->ul128 = 0;
+    dp->dmaTag.qwc = qwc0 - 1;
+    dp->dmaTag.id = 0x10;
+    dp->ul32[2] = 0x01000404;
+    dp->ul32[3] = 0x05000000;
+    dp[1].ul32[0] = 0;
+    dp[1].ul32[1] = 0;
+    dp[1].ul32[2] = 0x13000000;
+    dp[1].ul32[3] = 0x6C140000;
+    sceVu0CopyMatrix((sceVu0FVECTOR*)&dp[2], param->local_screen);
+    sceVu0CopyMatrix((sceVu0FVECTOR*)&dp[6], param->view->world_clip);
+    sceVu0CopyMatrix((sceVu0FVECTOR*)&dp[10], s->localLight);
+    sceVu0CopyMatrix((sceVu0FVECTOR*)&dp[14], param->lightColor);
+    sceVu0CopyVector((float*)&dp[18], param->view->clipMin);
+    sceVu0CopyVector((float*)&dp[19], param->view->clipMax);
+    dp[20].ul32[0] = 0;
+    dp[20].ul32[1] = 0;
+    dp[20].ul32[2] = 0;
+    dp[20].ul32[3] = 0;
+    dp[21].ul32[0] = 0;
+    dp[21].ul32[1] = boneFlag;
+    dp[21].ul32[2] = objNum;
+    dp[21].ul32[3] = *(unsigned int*)&param->t;
+    dp[22].ul32[0] = 0;
+    dp[22].ul32[1] = 0;
+    dp[22].ul32[2] = 0;
+    dp[22].ul32[3] = ((objNum * 4) & 0xFF) << 16 | 0x6C000014;
+    dp += 23;
+    sceVu0InversMatrix2(s->m0, *param->local_world);
+    for (i = 0; i < objNum; i++) {
+        objTbl[i]->UpdateLWMatrix();
+        sceVu0MulMatrix((sceVu0FVECTOR*)dp, s->m0, objTbl[i]->lwMatrix);
+        dp += 4;
+    }
+    dp->ul32[0] = ((int)D_2078 >> 3) | 0x14000000;
+    dp->ul32[1] = 0;
+    dp->ul32[2] = 0;
+    dp->ul32[3] = 0x50000006;
+    if (param->env->blendRate == 0.0f) {
+        fog = param->env->fogB + param->env->fogA * param->local_screen[3][3];
+        if (fog < param->env->fMin) {
+            fog = param->env->fMin;
+        }
+        else if (!(fog <= param->env->fMax)) {
+            fog = param->env->fMax;
+        }
+        fogCol = param->env->fogColor;
+    }
+    else {
+        ccSetFogBlendColor(fog, fogCol, param->local_screen[3][3], (int)param->prim & 0x20);
+        param->prim |= 0x20;
+    }
+    dp[1].ul64[0] = 0x8001 | (0x50000000L << 32);
+    dp[1].ul64[1] = 0xEEEEE;
+    dp[2].ul64[0] = (unsigned long)fog << 56;
+    dp[2].ul64[1] = 0xA;
+    dp[3].ul64[0] = fogCol;
+    dp[3].ul64[1] = 0x3D;
+    if ((param->flag & 0x20) == 0) {
+        test1 = param->test | ((long)(mat->tex.texChunk ? (int)(mat->tex.texChunk->aref * param->t) : 0) << 4);
+    }
+    else {
+        test1 = param->test;
+    }
+    if (test1 & 0x10000) {
+        dp[4].ul64[0] = test1;
+        dp[4].ul64[1] = 0x47;
+        dp[5].ul64[0] = ccSys->zbuf_1;
+        dp[5].ul64[1] = 0x4E;
+        dp += 6;
+    }
+    else {
+        dp[4].ul64[0] = (test1 & ~0x70000L) | 0x30000;
+        dp[4].ul64[1] = 0x47;
+        dp[5].ul64[0] = ccSys->zbuf_1 | (1L << 32);
+        dp[5].ul64[1] = 0x4E;
+        dp += 6;
+    }
+    dp->ul64[0] = param->alpha;
+    dp->ul64[1] = 0x42;
+    if (mat->tex.texChunk) {
+        param->prim |= 0x50;
+    }
+    else {
+        param->prim |= 0x40;
+    }
+    dp[1].ul128 = 0;
+    dp[1].dmaTag.id = 0x20;
+    dp[1].dmaTag.next = &dp[2].dmaTag;
+    LoadUseMaterials(this, param->layer, &dp[1].dmaTag);
+    dp += 2;
+    matOld = 0;
+    for (i = 0; i < mmatNum; i++) {
+        matNow = mmat[i].material;
+        dp->ul128 = 0;
+        dp->dmaTag.id = 0x10;
+        dp->ul32[2] = 0x30000000;
+        dp->ul32[3] = matNow->u & 0xFFF;
+        dp[1].ul32[0] = matNow->v & 0xFFF;
+        *(float*)&dp[1].ul32[1] = 1.0f;
+        *(float*)&dp[1].ul32[2] = 1.0f;
+        dp[1].ul32[3] = 0x11000000;
+        dp[2].ul32[0] = 0x64014013;
+        dp[2].ul32[1] = *(unsigned int*)&matNow->transparency;
+        dp[2].ul32[2] = 0;
+        dp[3].ul64[1] = 0xEEEEEEEEEEEEEEEEL;
+        if (matNow == matOld || !matNow->tex.texChunk) {
+            dp->dmaTag.qwc = 3;
+            dp[2].ul32[3] = 0x50000001;
+            dp[3].ul64[0] = (param->prim << 47) | 0x8000 | (0x4000L << 32);
+            dp += 4;
+        }
+        else {
+            dp->dmaTag.qwc = 8;
+            dp[2].ul32[3] = 0x50000006;
+            dp[3].ul64[0] = (param->prim << 47) | 0x8001 | (0x50004000L << 32);
+            dp[4].ul64[0] = 0;
+            dp[4].ul64[1] = 0x3F;
+            if (matNow->tex.clutChunk) {
+                dp[5].ul64[0] = *(unsigned long*)&matNow->tex.texChunk->tex0 | *(unsigned long*)&matNow->tex.clutChunk->tex0;
+            }
+            else {
+                dp[5].ul64[0] = *(unsigned long*)&matNow->tex.texChunk->tex0;
+            }
+            dp[5].ul64[1] = 6;
+            dp[6].ul64[0] = *(unsigned long*)&matNow->tex.texChunk->tex1 | param->tex1;
+            dp[6].ul64[1] = 0x14;
+            dp[7].ul64[0] = *(unsigned long*)&matNow->tex.texChunk->miptbp1;
+            dp[7].ul64[1] = 0x34;
+            dp[8].ul64[0] = *(unsigned long*)&matNow->tex.texChunk->clamp;
+            dp[8].ul64[1] = 8;
+            dp += 9;
+        }
+        matOld = matNow;
+        dp->ul128 = 0;
+        dp->dmaTag.id = 0x30;
+        dp->dmaTag.next = (_sceDmaTag*)mmat[i].csBoneData;
+        dp->dmaTag.qwc = mmat[i].csBoneSize;
+        dp->ul32[2] = 0x11000000;
+        dp++;
+    }
+    dp->ul128 = 0;
+    dp->dmaTag.id = 0x20;
+    if (param->t < 0.9921875f || (param->flag & 0x20) || (mat->tex.texChunk ? mat->tex.texChunk->flag & 8 : 0)) {
+        param->layer->sort.Add(param->center[2], &dp0->dmaTag, &dp->dmaTag);
+    }
+    else {
+        AddPacketFront(param->layer, &dp0->dmaTag, &dp->dmaTag);
+    }
+    ccSys->spadAdrs = (unsigned int)s;
+}
