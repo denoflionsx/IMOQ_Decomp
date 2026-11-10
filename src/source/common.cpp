@@ -2734,25 +2734,50 @@ ccBossParamData* ccGetBossParam(int i)
     return &bossTbl[i];
 }
 
-#ifdef NON_MATCHING
+inline void ReduceErosion(ccSaveData* data, int erosion)
+{
+    data->erosion -= erosion;
+    if (data->erosion < 0) {
+        data->erosion = 0;
+    }
+}
+
+inline ccChar* PartyMemberOf(ccParty* party, int n)
+{
+    return party->memberChar[n];
+}
+
+inline int CheckPartyMemberFlag(ccSaveData* data, int member)
+{
+    return data->partyMemberFlag & (1 << member);
+}
+
+inline int CheckPartyMemberExp(ccSaveData* data, int member)
+{
+    return data->partyMemberExp & (1 << member);
+}
+
+inline void AddExperience(ccCharBaseParam* base, int exp)
+{
+    exp += base->exp;
+    base->exp = exp;
+}
+
 void ccExpDistributor(short lv)
 {
-    ccSpcParam* sp;
     ccChar* pc;
+    ccSpcParam* sp;
     int i;
     int n;
-    int dlv;
-    int exp;
-    sceVu0FVECTOR pos;
-    saveData->erosion -= ccSys->count % 3 + 2;
-    if (saveData->erosion < 0) {
-        saveData->erosion = 0;
-    }
+    ReduceErosion(saveData, ccSys->count % 3 + 2);
     for (i = 0; i < 18; i++) {
         n = checkPartyMenberNum(i);
         if (n != -1) {
-            pc = ccPartyManager.memberChar[n];
+            pc = PartyMemberOf(&ccPartyManager, n);
             if (!pc->condition.dead && pc->base->level < 99) {
+                int dlv;
+                int exp;
+                sceVu0FVECTOR pos;
                 dlv = lv - pc->base->level;
                 if (dlv < -10) {
                     dlv = -10;
@@ -2761,14 +2786,16 @@ void ccExpDistributor(short lv)
                     dlv = 10;
                 }
                 exp = expCalcTbl[10 + dlv];
-                pc->base->exp += exp;
+                AddExperience(pc->base, exp);
                 sceVu0CopyVector(pos, pc->pos);
                 ccEntryFlyFontNewExp(19, exp, pos, pc);
             }
         }
-        else if ((saveData->partyMemberFlag & (1 << i)) && (saveData->partyMemberExp & (1 << i))) {
+        else if (CheckPartyMemberFlag(saveData, i) && CheckPartyMemberExp(saveData, i)) {
             sp = &saveData->spcParam[i];
             if (sp->base.level < 99) {
+                int dlv;
+                int exp;
                 dlv = lv - sp->base.level;
                 if (dlv < -10) {
                     dlv = -10;
@@ -2777,14 +2804,12 @@ void ccExpDistributor(short lv)
                     dlv = 10;
                 }
                 exp = expCalcTbl[10 + dlv];
-                sp->base.exp += exp * 60 / 100;
+                exp = exp * 60 / 100;
+                sp->base.exp = sp->base.exp + exp;
             }
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/common", ccExpDistributor__Fs);
-#endif
 
 void ccHitMarkDisp(ccChar* v, ccChar* p)
 {

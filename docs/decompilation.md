@@ -2841,11 +2841,17 @@ with their assembly placeholders.
 ### Shared character parameters and damage
 
 `source/common.cpp` reconstructs all 59 native bodies. Its partial integration
-links 42 compiler-exact functions and retains 17 typed drafts. Parameter layouts
+links 58 compiler-exact functions; `CalcBattleDamage` remains guarded. Parameter layouts
 agree with the matched enemy, boss, player, skill, and party callers. The native
 experience table and saved-condition BSS remain assembly-owned. The partial
 object owns four fallback jump tables and three reconstructed switch tables,
 retaining all seven in retail order.
+
+`ccExpDistributor` keeps separate locals for active and saved party members.
+Its erosion update, party-member/mask accessors, and experience adder are
+inferred inline APIs; their names are ours. Experience arithmetic stays in
+`int` until the signed-short store. All ten retail parameter/local debug
+records agree.
 
 Stat additions and multiplications narrow through their signed-short destination
 before clamping. Whole parameter-element assignments preserve the separate
