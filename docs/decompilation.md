@@ -3164,8 +3164,8 @@ relocatable pointers to the shared overlay strings. Vtables remain assembly-owne
 ### Stream demo integration
 
 `source/strdemo.cpp` reconstructs all 39 native bodies. Its partial integration
-links 32 exact functions and retains 7 guarded drafts. Compiler-only
-comparisons preserve all 32. `Func_str0300` and `Func_str0120` each differed in
+links 33 exact functions and retains 6 guarded drafts. Compiler-only
+comparisons preserve all 33. `Func_str0300` and `Func_str0120` each differed in
 one blur call's float order in the raw compilation until the function compiled
 before them (`Func_str0150`, `Func_str0110`) linked.
 `str0350` matches in the placeholder compilation but still differs in the
@@ -3201,6 +3201,9 @@ keeping its own blur calls: `ccs` and `obj` declared with initializers, as
 `str7100` does, the layer lookup through `static_cast`, and `*fogt` for the
 first fog bound. They were found by compiling the unit as the build does and
 scoring every function; each changes only the parse nodes ahead of those calls.
+`str0610` sets the effect layer's view through `SetEffLayerView`, as `str0150`
+does; with the open-coded assignment its fog call loaded its bounds in another
+order.
 
 `ccObjPartCreate0580::Ctrl` clears its work vectors through an inline-assembly
 `sq` helper, as enesub and effect do. That statement keeps `ccSpadAlloc`'s size

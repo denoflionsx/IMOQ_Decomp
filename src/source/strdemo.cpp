@@ -2840,8 +2840,6 @@ static void Func_str0130(ccTscb* tscb)
 INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0130__FP6ccTscb);
 #endif
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", fogObj0610$8926);
-#ifdef NON_MATCHING
 static void Func_str0610(ccTscb* tscb)
 {
     static char* fogObj0610[2] = { "OBJ_sfp7bac2", "" };
@@ -2854,9 +2852,7 @@ static void Func_str0610(ccTscb* tscb)
     unsigned int tim;
 
     ccs = (ccStream*)GetParam(tscb, 0);
-    if (strEffLayer) {
-        strEffLayer->view = ccs->defaultLayer->view;
-    }
+    SetEffLayerView(ccs);
     ccs->drawEnv->SetFog(1000.0f, 7500.0f, 0.0f, 85.0f, 0x144870);
     DisableSceneFog(ccs, fogObj0610);
     ectrl = new ccStrEffectCtrl(ccs);
@@ -2897,9 +2893,6 @@ static void Func_str0610(ccTscb* tscb)
     delete ectrl;
     ccDeleteThread(tscb);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0610__FP6ccTscb);
-#endif
 
 void ccInitStreamDemoThread()
 {
