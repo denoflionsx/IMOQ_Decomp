@@ -692,6 +692,11 @@ results; limiting it to the first loop changes register allocation.
 `kyviaGomora::Action` uses an inferred slowdown constant and `ChangeActionAndSlow`
 wrapper. Unused definitions alone do not reproduce retail's argument order.
 
+`Kyvia_HellE_Damage` uses inferred `PartyMemberOf` and `HellDamageOf` inlines;
+their names are ours. They preserve the double-precision HP calculation and
+the caller's retail local records. `BIGMegidFlame` remains guarded for the
+flash call's float-argument setup.
+
 A dead copy can keep a branch MWCC would otherwise fold. In `ccEnemy::selectAttack`,
 `i = lsi; goto found;` (with `found` using `i`) gives retail's `bc1f` plus `b`; a bare
 `goto found` becomes `bc1t`. A redundant `(char*)` cast on `strcpy`'s destination array
@@ -2657,6 +2662,12 @@ loop slots, stream transitions, and voice requests. Its partial build retains
 retail fallbacks for functions with compiler-only differences; the original
 assembly still owns its data and BSS.
 
+`ccSeSetParamInu` auto-inlines `ccSeSetParamPC` and returns after the footstep
+path. `SeStepNote` is an inferred inline helper; its name is ours. Factoring
+note selection preserves the standalone PC function and permits auto-inlining
+without forcing compiler flags. `inuSeData` remains owned by GCMN; the extracted
+main object calls it `D_63A8A0`.
+
 Event voice tables use the volume's event-number origin, such as
 `evVoiceDataVol2M[evNum - 100]`. Retail address folding can make the disassembly
 label the adjusted table base as an unrelated nearby object. Recover the
@@ -2688,6 +2699,13 @@ mirror and optional effect animation/clump. Fixed-array assignment in
 `GetPosRot` reproduces the native float loads and stores, unlike `memcpy` or
 interleaved element assignments.
 
+`Affect` shares the base boss's inferred HP/affect accessors and PP setter.
+Its fly-font calls omit the unit-scale defaults, as in player and fellow code.
+
+The slave constructor retains the retail `n`, `CMPSTR`, and `setP` locals.
+Its CCS name shares the relocatable `boss02CcsName` string with the guarded
+master constructor. `setP`'s native DWARF location is `$s0`; retail reports `$v0`.
+
 `ccBoss02::MagicDamage(float*, int)` is a static member callback. It receives
 no implicit object argument and uses the static `THIS` pointer. The two
 explicit arguments agree with the missile factory callback ABI, although the
@@ -2704,12 +2722,12 @@ vector before adding the boss position; the other components are left as in
 retail. The magic-square camera's frame-50 vector clear targets `ZoomVec`.
 The animation-name and pattern tables retain their native order, alignment,
 and static versus external scope. Their C++ definitions own the animation
-strings, while the guarded constructors retain their remaining string fallbacks.
-The burst routine's local integer initializer remains in extracted data until
-that routine matches. Character bytes are marked as byte symbols to avoid
+strings, while the guarded master constructor retains its remaining string fallbacks.
+The burst routine's local integer initializer is source-owned in `.data`.
+Character bytes are marked as byte symbols to avoid
 accidental pointer relocation.
 
-The linked partial unit contains 47 compiler-exact functions; the other 7
+The linked partial unit contains 50 compiler-exact functions; the other 4
 retain typed C++ drafts under `NON_MATCHING`. Compiler-only and placeholder
 comparisons verify the linked C++ bodies. Retail debug information retains
 `EnemyAttack`'s unused byte flag.
@@ -2762,10 +2780,15 @@ accessor preserves argument evaluation before the synchronization setter.
 
 ### CCS chunk and animation decoding
 
-`system/libccs.cpp` links 55 compiler-exact functions. `CompleteChunkAdrs`
+`system/libccs.cpp` links 56 compiler-exact functions. `CompleteChunkAdrs`
 resolves the model's encoded material and bone index words into pointers.
 `ccModelChunk` has a `0x60`-byte header followed by `mmat[0]`, matching retail
 and the decoder TU's layout.
+
+`ConvALCNum_Obj` uses an inferred `GetObjectALCNum` inline. It encodes raw local
+numbers as `lcnum * 4 + 1` before lookup; the modified-parameter temporary
+preserves retail's register allocation. Retail records only the converter's
+parameters; its source locals are inferred.
 
 `system/libccs2.cpp` reconstructs all 77 native bodies. The partial unit links
 71 compiler-exact functions; 6 retain typed drafts under `NON_MATCHING`.

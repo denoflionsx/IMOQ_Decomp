@@ -2366,31 +2366,29 @@ void ccPGuso::effect()
         ccSeOn3D(0x35, pos);
     }
 }
-#ifdef NON_MATCHING
+
 void ccPGuso::moveCam()
 {
     switch (grow.level) {
     case 0:
-        ccSetDist(&camView[0], pos[0], 0.1f);
+        ccSetDist(camView, pos[0], 0.1f);
         ccSetDist(&camView[1], pos[1], 0.1f);
-        ccSetDist(&camView[2], pos[2] + 50.0f, 0.1f);
+        ccSetDist(&camView[2], 50.0f + pos[2], 0.1f);
     case 1:
-        ccSetDist(&camView[0], pos[0] - 10.0f, 0.1f);
+        ccSetDist(camView, pos[0] - 10.0f, 0.1f);
         ccSetDist(&camView[1], pos[1], 0.1f);
         ccSetDist(&camView[2], 50.0f + pos[2], 0.1f);
         break;
     case 2:
     case 3:
-        ccSetDist(&camView[0], pos[0] - 20.0f, 0.1f);
+        ccSetDist(camView, pos[0] - 20.0f, 0.1f);
         ccSetDist(&camView[1], pos[1], 0.1f);
         ccSetDist(&camView[2], 80.0f + pos[2], 0.1f);
         break;
     }
     cameraSetView(camView, camID);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgbreed", moveCam__7ccPGusoFv);
-#endif
+
 // Returns which pig (0-2) the town's raised adult came from, or a negative value.
 int ccPgAdultCheck(int townNum, int pgType)
 {

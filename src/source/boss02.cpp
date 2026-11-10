@@ -67,7 +67,7 @@ void ccEntryCmnd(ccChar* ch);
 
 class ccDamUprStr;
 class ccEffectElement;
-ccDamUprStr* ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx, float sy);
+ccDamUprStr* ccEntryFlyFontNew(int col, int num, float* pos, ccChar* ch, float sx = 1.0f, float sy = 1.0f);
 void ccHitMarkDisp(ccChar* v, ccChar* p);
 void ccClearSpcCondition();
 int ccSkillCheckType(int id);
@@ -663,25 +663,45 @@ void ccBoss02::Main()
     }
 }
 
-#ifdef NON_MATCHING
+inline void SetPP(ccBossParam* p, short pp)
+{
+    p->PP = pp;
+}
+
+inline short MaxHPOf(ccChar* c)
+{
+    return c->maxHP;
+}
+
+inline short Param0Of(ccChar* c)
+{
+    return c->affectParam[0];
+}
+
+inline ccChar* PersonOf(ccChar* c)
+{
+    return c->affectPerson;
+}
+
 void ccBoss02::Affect()
 {
-    int skillType;
-    short skillID;
-    short p0;
-    short mhp;
     short hp;
+    short mhp;
+    short p0;
+    short skillID;
+    int skillType;
+
     if (affectType == 21 || (actForbid != 2 && !lockPlayer)) {
         hp = HP;
-        mhp = maxHP;
-        p0 = affectParam[0];
+        mhp = MaxHPOf(this);
+        p0 = Param0Of(this);
         switch (affectType) {
         case 1:
         case 3:
             if (!checkPartyAnnihilation() && !compulsionGameOver) {
-                ccEntryFlyFontNew(2, p0, pos, this, 1.0f, 1.0f);
+                ccEntryFlyFontNew(2, (int)p0, pos, this);
                 if (p0 >= 0) {
-                    ccHitMarkDisp(this, affectPerson);
+                    ccHitMarkDisp(this, PersonOf(this));
                     if (cheatHP) {
                         hp -= p0 / 10;
                         if (hp < mhp / 2) {
@@ -712,34 +732,38 @@ void ccBoss02::Affect()
             break;
         case 7:
         case 9:
-            ccEntryFlyFontNew(20, p0, pos, this, 1.0f, 1.0f);
+            ccEntryFlyFontNew(20, p0, pos, this);
             hp += p0;
             if (hp > mhp) {
                 hp = mhp;
             }
             HP = hp;
-            return;
+            break;
         case 13:
             ChangeAction(11, 2, 4);
             affectType = 0;
-            return;
+            break;
         case 21:
-            HP = maxHP = mhp / 10;
-            ((ccBossParam*)personality)->PP = -1;
+            maxHP = HP = mhp / 10;
+            SetPP((ccBossParam*)personality, -1);
             ((ccBossParam*)personality)->PPcount = 0;
-            return;
+            break;
         case 5:
             stop = 1;
-            return;
+            break;
         case 6:
             stop = 0;
+            break;
+        case 2:
+        case 4:
+        case 8:
+        case 10:
+        case 20:
+        case 0:
             break;
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", Affect__8ccBoss02Fv);
-#endif
 
 void ccBoss02::Think()
 {
@@ -2326,9 +2350,14 @@ static char* Mon1[15] = { "ANM_ex21mon1" };
 static char* Mon2[15] = { "ANM_ex21mon2" };
 static char* Mon3[15] = { "ANM_ex21mon3" };
 
-#ifdef NON_MATCHING
+extern const unsigned char boss02CcsName[];
+
 ccBoss02Slave::ccBoss02Slave()
 {
+    int n;
+    char* CMPSTR;
+    ccBoss02Slave* setP;
+
     samon = 0;
     flg = 0;
     EndFlg = 0;
@@ -2338,20 +2367,20 @@ ccBoss02Slave::ccBoss02Slave()
     Dist = 0.0f;
     Dirc = 0.0f;
     Transparency = 1.0f;
-    SetBaseParam(ccGetBossParam(10), &param);
+    setP = this;
+    n = 10;
+    SetBaseParam(ccGetBossParam(n), &setP->param);
     OffDraw();
-    ccsc = ccStream::GetCCSAdrs("x21");
+    CMPSTR = reinterpret_cast<char*>(const_cast<unsigned char*>(boss02CcsName));
+    ccsc = ccStream::GetCCSAdrs(CMPSTR);
     anm = new ccAnm;
     anm->SetAnm(ccsc, "ANM_ex21mon1", 0);
     Mirror = new BreakMirror;
-    Mirror->SlaveMaster = this;
+    Mirror->SlaveMaster = setP;
     QuakeVector[0] = 20.0f;
     QuakeVector[1] = 16.0f;
     QuakeVector[2] = 14.0f;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", __ct__13ccBoss02SlaveFv);
-#endif
 
 void ccBoss02Slave::SetMonster(int ID)
 {
@@ -2566,21 +2595,19 @@ void ccBoss02Slave::Think()
     }
 }
 
-#ifdef NON_MATCHING
 void ccBoss02Slave::EnemyBurst()
 {
-    int ringID;
-    int IDlist[3] = { 191, 193, 191 };
-    ccEffSamonRing* Sub2;
-    ccEffSamonRing* Sub1;
-    ccParticleGenerator* gp;
-    int ID;
-    sceVu0FVECTOR Vcam;
-    sceVu0FVECTOR Spoint;
-    sceVu0FVECTOR Tsca;
-    sceVu0FVECTOR Trot;
-    sceVu0FVECTOR Tpos;
     sceVu0FVECTOR offset;
+    sceVu0FVECTOR Tpos;
+    sceVu0FVECTOR Trot;
+    sceVu0FVECTOR Tsca;
+    sceVu0FVECTOR Spoint;
+    sceVu0FVECTOR Vcam;
+    int ID;
+    ccParticleGenerator* gp;
+    ccEffSamonRing* Sub1;
+    ccEffSamonRing* Sub2;
+
     gp = new ccParticleGenerator(&BurstGenerator[3], &BurstForceField[4], &BurstForceField[3], 0, 0);
     sceVu0CopyVector(gp->pos, TargetPOS);
     startParticleGenerator(gp);
@@ -2608,14 +2635,17 @@ void ccBoss02Slave::EnemyBurst()
     }
     sceVu0CopyVector(Tpos, Pos);
     sceVu0CopyVector(Tsca, scale);
-    Tsca[3] = Tsca[2] = Tsca[1] = Tsca[0] = 1.5f;
-    Spoint[3] = Spoint[2] = Spoint[1] = Spoint[0] = 0.5f;
+    Tsca[0] = Tsca[1] = Tsca[2] = Tsca[3] = 1.5f;
+    Spoint[0] = Spoint[1] = Spoint[2] = Spoint[3] = 0.5f;
+    int IDlist[3] = { 191, 193, 191 };
+    int ringID;
+
     ringID = IDlist[samonID];
     ID = ccBossEffSamonRingCreate(Tpos, Trot, Tsca, ringID);
-    Sub1 = (ccEffSamonRing*)ccGetBossEffAdrs(ID);
-    Sub1->BurstTransparency(0.04f);
-    Sub1->BurstScale(Spoint);
-    Sub1->EnyFlg = 1;
+    Sub2 = (ccEffSamonRing*)ccGetBossEffAdrs(ID);
+    Sub2->BurstTransparency(0.04f);
+    Sub2->BurstScale(Spoint);
+    Sub2->EnyFlg = 1;
     Trot[0] = -Trot[0];
     Trot[2] += 1.5707964f;
     if (!(Trot[2] <= 3.1415927f)) {
@@ -2625,16 +2655,13 @@ void ccBoss02Slave::EnemyBurst()
         Trot[2] += 6.2831855f;
     }
     ID = ccBossEffSamonRingCreate(Tpos, Trot, Tsca, ringID);
-    Sub2 = (ccEffSamonRing*)ccGetBossEffAdrs(ID);
-    Sub2->BurstTransparency(0.04f);
-    Sub2->BurstScale(Spoint);
-    Sub2->EnyFlg = 1;
+    Sub1 = (ccEffSamonRing*)ccGetBossEffAdrs(ID);
+    Sub1->BurstTransparency(0.04f);
+    Sub1->BurstScale(Spoint);
+    Sub1->EnyFlg = 1;
     ccSeOn3DNote(56, pos, 72);
     ccSeOn3DNote(66, pos, 45);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", EnemyBurst__13ccBoss02SlaveFv);
-#endif
 
 void ccBoss02Slave::GetPosRot(float (*Getpos)[4], float (*Getrot)[4])
 {

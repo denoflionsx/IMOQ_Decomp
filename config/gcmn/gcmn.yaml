@@ -286,7 +286,6 @@ segments:
   - [0x1ea840, data, source/bosseff]
   - [0x1eac30, .data, source/boss01]
   - [0x1eae20, .data, source/boss02]
-  - [0x1eb290, data, source/boss02_burst]
   - [0x1eb2a0, .data, source/boss03]
   - [0x1eb420, .data, source/boss04]
   - [0x1eb710, .data, source/boss05]

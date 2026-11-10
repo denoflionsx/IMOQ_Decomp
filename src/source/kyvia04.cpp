@@ -317,7 +317,7 @@ public:
     /* 0x296D0 */ sceVu0FVECTOR SPoint;
     /* 0x296E0 */ kyviaCore* SlaveCore;
     /* 0x296F0 */ sceVu0FVECTOR CoreAppearPos[4];
-    /* 0x29890 */ int CoreLvCount;
+    /* 0x29730 */ int CoreLvCount;
     /* 0x29740 */ sceVu0FVECTOR WallPos[4];
     /* 0x29780 */ sceVu0FVECTOR WallPos2[4];
     /* 0x297C0 */ ccParticleGenerator* WallGp[4];
@@ -1627,35 +1627,43 @@ int ccBossKyvia04::KyviaMagicalBallDamage(float* pos, int n)
     }
     return 0;
 }
-#ifdef NON_MATCHING
-// Hell's Gate damage: 80% of HP to the target and 40% to the others, at least 400.
-// Retail keeps Damage in $a0 after the conversion.
+static inline ccChar* PartyMemberOf(ccParty* party, int index)
+{
+    return party->memberChar[index];
+}
+
+static inline int HellDamageOf(ccChar* ch, ccChar* target)
+{
+    int damage = ch->HP;
+
+    if (ch == target) {
+        damage = damage * 0.8;
+    }
+    else {
+        damage = damage * 0.4;
+    }
+    if (damage <= 400) {
+        damage = 400;
+    }
+    return damage;
+}
+
 void ccBossKyvia04::Kyvia_HellE_Damage(ccChar* target)
 {
-    int i;
-    int Damage;
     ccChar* ch;
+    int Damage;
+    int i;
 
     for (i = 0; i < 3; i++) {
-        ch = ccPartyManager.memberChar[i];
+        ch = PartyMemberOf(&ccPartyManager, i);
         if (ccCheckTarget(ch) && ch->HP > 0) {
-            if (ch == target) {
-                Damage = ch->HP * 0.8;
-            }
-            else {
-                Damage = ch->HP * 0.4;
-            }
-            if (Damage <= 400) {
-                Damage = 400;
-            }
+            Damage = HellDamageOf(ch, target);
             ch->EntryAffect(KYVIATHIS, 1, Damage, 0, 0);
         }
     }
     KYVIATHIS->actProccess = 5;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia04", Kyvia_HellE_Damage__13ccBossKyvia04FP6ccChar);
-#endif
+
 // Scatters the six beam points around the disc.
 void ccBossKyvia04::SetBPos()
 {
@@ -2420,7 +2428,6 @@ void ccBossKyvia04::ThunderboltAtk()
 }
 #ifdef NON_MATCHING
 // Megid Flame at full strength: a long flash, then the blast hits the party leader.
-// Retail loads the party leader before SlaveCore and 0.0f before bossCam for SetMode.
 void ccBossKyvia04::BIGMegidFlame()
 {
     ccParticleGenerator* gp;

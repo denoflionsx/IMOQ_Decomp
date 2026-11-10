@@ -752,13 +752,27 @@ void ccSeSetParamSPC(unsigned int param, ccChar* ch)
     }
 }
 
+inline char SeStepNote(int ccstype)
+{
+    switch (ccstype) {
+    case 0:
+        return 60;
+    case 1:
+        return 65;
+    case 2:
+        return 58;
+    default:
+        return 61;
+    }
+}
+
 void ccSeSetParamPC(unsigned int param, ccChar* ch, int ccstype)
 {
-    char note;
-    int code;
-    int hitAttr;
-    sceVu0FVECTOR pos;
     ccCharBaseParam* bp = ch->base;
+    sceVu0FVECTOR pos;
+    int hitAttr;
+    int code;
+    char note;
     if (param == 0) {
         hitAttr = ch->hitAttribute;
         sceVu0CopyVector(pos, ch->pos);
@@ -768,20 +782,7 @@ void ccSeSetParamPC(unsigned int param, ccChar* ch, int ccstype)
             ccSeOn3DNote(code, pos, note);
             return;
         }
-        switch (ccstype) {
-        case 0:
-            note = 60;
-            break;
-        case 1:
-            note = 65;
-            break;
-        case 2:
-            note = 58;
-            break;
-        default:
-            note = 61;
-            break;
-        }
+        note = SeStepNote(ccstype);
         ccSeOn3DNote(code, pos, note);
     }
 }
@@ -806,29 +807,26 @@ void ccSeSetParamEnemy(unsigned int param, ccChar* ch, int category)
     }
 }
 
-#ifdef NON_MATCHING
 void ccSeSetParamInu(unsigned int param, ccChar* ch)
 {
-    sceVu0FVECTOR pos;
-    SE_NT* setbl;
     ccCharBaseParam* bp = ch->base;
+    SE_NT* setbl;
+    sceVu0FVECTOR pos;
     sceVu0CopyVector(pos, ch->pos);
-    setbl = inuSeData;
-    if (setbl[param].code >= 0) {
+    setbl = &inuSeData[param];
+    if (setbl->code >= 0) {
         if (param < 2) {
             ccSeSetParamPC(0, ch, 0);
+            return;
         }
-        else if (setbl[param].note) {
-            ccSeOn3DNote(setbl[param].code, pos, setbl[param].note);
+        if (setbl->note) {
+            ccSeOn3DNote(setbl->code, pos, setbl->note);
         }
         else {
-            ccSeOn3D(setbl[param].code, pos);
+            ccSeOn3D(setbl->code, pos);
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccSeSetParamInu__FUiP6ccChar);
-#endif
 
 void ccPortVolSet(int port, unsigned short vol)
 {
@@ -1266,13 +1264,27 @@ void ccSndStreamSE(ccAnmNote* note)
     }
 }
 
-#ifdef NON_MATCHING
+static inline void SqFadeIn(int sqId, unsigned short per, int t)
+{
+    if (sqId < 3) {
+        ccSqPlayVol(sqId, 0);
+        ccSqFade(sqId, per, t, 1);
+    }
+}
+
+static inline void SqCrossFade(int out, int in, int t)
+{
+    ccSqFade(out, 0, t, 3);
+    SqFadeIn(in, 256, t);
+}
+
 void ccSndStreamBGM(int)
 {
     CCSND_STR_BGM* bgm = ccSnd->strsndtbl.strbgm;
     if (bgm->bgm1 < 0) {
         if (bgm->param != 5) {
             ccSnd->strsndtbl.strbgm++;
+            return;
         }
         return;
     }
@@ -1290,27 +1302,17 @@ void ccSndStreamBGM(int)
         }
         break;
     case 2:
-        if (bgm->bgm1 < 3) {
-            ccSqPlayVol(bgm->bgm1, 0);
-            ccSqFade(bgm->bgm1, bgm->vol1, bgm->fadeTime, 1);
-        }
+        SqFadeIn(bgm->bgm1, bgm->vol1, bgm->fadeTime);
         break;
     case 3:
         ccSqFade(bgm->bgm1, bgm->vol1, bgm->fadeTime, 3);
         break;
     case 4:
-        ccSqFade(bgm->bgm1, 0, bgm->fadeTime, 3);
-        if (bgm->bgm2 < 3) {
-            ccSqPlayVol(bgm->bgm2, 0);
-            ccSqFade(bgm->bgm2, 256, bgm->fadeTime, 1);
-        }
+        SqCrossFade(bgm->bgm1, bgm->bgm2, bgm->fadeTime);
         break;
     }
     ccSnd->strsndtbl.strbgm++;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccSndStreamBGM__Fi);
-#endif
 
 void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
 {

@@ -339,7 +339,6 @@ void ccSaveSys::BootCheckProccess()
     }
 }
 
-#ifdef NON_MATCHING
 void ccSaveSys::MainProccess()
 {
     int chk;
@@ -355,403 +354,405 @@ void ccSaveSys::MainProccess()
         BootCheckProccess();
         return;
     }
-    if (proccess == 2 || (result & 0x2000) || !(result & 0xFFF) || (result & 0xFFF) == 1) {
-        return;
-    }
-    chk = ccMc->CheckPort(port, 0);
-    if (chk == 0) {
-        if (port == 0) {
-            result = 0x2005;
-        }
-        else {
-            result = 0x2006;
-        }
-        proccess = 1;
-        return;
-    }
-    if (proccess == 2 || (result & 0x2000) || !(result & 0xFFF) || (result & 0xFFF) == 1 || proccess == 1) {
-        return;
-    }
-    if (!(result & 0x3000) && !(result & 0x8000) && (result & 0xFFF) != 0 && (result & 0xFFF) != 0x20 && (result & 0xFFF) != 0x21 && (result & 0xFFF) != 0x24
-        && (result & 0xFFF) != 0x25 && chk >= 0) {
-        switch (chk) {
-        case 1:
-            result = 0x2007;
-            proccess = 1;
-            return;
-        case 3:
-            if (operate == 2) {
-                goto process;
-            }
-            if (operate == 1) {
-                switch (volumeNum) {
-                default:
-                    result = 0x103B;
-                    break;
-                case 2:
-                    result = 0x103C;
-                    break;
-                case 3:
-                    result = 0x103D;
-                    break;
-                case 4:
-                    result = 0x103E;
-                    break;
-                }
-                proccess = 1;
-                return;
-            }
-            result = 0x2008;
-            proccess = 1;
-            return;
-        case 2:
-            if (operate == 1 || operate == 2) {
-                result = 0x103A;
-                proccess = 1;
+    if (proccess != 2 && !(result & 0x2000) && (result & 0xFFF) && (result & 0xFFF) != 1) {
+        chk = ccMc->CheckPort(port, 0);
+        if (chk == 0) {
+            if (port == 0) {
+                result = 0x2005;
             }
             else {
-                result = 0x100A;
-                proccess = 1;
+                result = 0x2006;
             }
+            proccess = 1;
             return;
-        case 4:
-            if (operate == 2) {
-                goto process;
-            }
-            if (operate == 1) {
-                switch (volumeNum) {
-                default:
-                    result = 0x103B;
-                    break;
-                case 2:
-                    result = 0x103C;
-                    break;
+        }
+        if (GetProccess() != 2 && !(result & 0x2000) && (result & 0xFFF) && (result & 0xFFF) != 1 && proccess != 1) {
+            if (!(result & 0x3000) && !(result & 0x8000) && (result & 0xFFF) != 0 && (result & 0xFFF) != 0x20 && (result & 0xFFF) != 0x21 && (result & 0xFFF) != 0x24
+                && (result & 0xFFF) != 0x25 && chk >= 0) {
+                switch (chk) {
+                case 1:
+                    result = 0x2007;
+                    proccess = 1;
+                    return;
                 case 3:
-                    result = 0x103D;
-                    break;
+                    if (operate == 2) {
+                        break;
+                    }
+                    if (operate == 1) {
+                        switch (volumeNum) {
+                        default:
+                            result = 0x103B;
+                            break;
+                        case 2:
+                            result = 0x103C;
+                            break;
+                        case 3:
+                            result = 0x103D;
+                            break;
+                        case 4:
+                            result = 0x103E;
+                            break;
+                        }
+                        proccess = 1;
+                        return;
+                    }
+                    result = 0x2008;
+                    proccess = 1;
+                    return;
+                case 2:
+                    if (operate == 1 || operate == 2) {
+                        result = 0x103A;
+                        proccess = 1;
+                    }
+                    else {
+                        result = 0x100A;
+                        proccess = 1;
+                    }
+                    return;
                 case 4:
-                    result = 0x103E;
-                    break;
+                    if (operate == 2) {
+                        break;
+                    }
+                    if (operate == 1) {
+                        switch (volumeNum) {
+                        default:
+                            result = 0x103B;
+                            break;
+                        case 2:
+                            result = 0x103C;
+                            break;
+                        case 3:
+                            result = 0x103D;
+                            break;
+                        case 4:
+                            result = 0x103E;
+                            break;
+                        }
+                        proccess = 1;
+                        return;
+                    }
+                    switch (volumeNum) {
+                    default:
+                        result = 0x1032;
+                        break;
+                    case 2:
+                        result = 0x1034;
+                        break;
+                    case 3:
+                        result = 0x1036;
+                        break;
+                    case 4:
+                        result = 0x1038;
+                        break;
+                    }
+                    proccess = 1;
+                    return;
                 }
-                proccess = 1;
-                return;
             }
-            switch (volumeNum) {
-            default:
-                result = 0x1032;
-                break;
-            case 2:
-                result = 0x1034;
-                break;
+            memset(infoTemp, -1, sizeof(infoTemp));
+            switch (proccess) {
             case 3:
-                result = 0x1036;
+                proccess = 1;
+                info = infoTemp;
+                ret = ccMc->ReadSys(port, 0, info, sizeof(infoTemp), volumeNum);
+                if (ret == 5) {
+                    if (operate == 1 || operate == 2) {
+                        switch (volumeNum) {
+                        default:
+                            result = 0x103B;
+                            break;
+                        case 2:
+                            result = 0x103C;
+                            break;
+                        case 3:
+                            result = 0x103D;
+                            break;
+                        case 4:
+                            result = 0x103E;
+                            break;
+                        }
+                    }
+                    else {
+                        switch (volumeNum) {
+                        default:
+                            result = 0x1032;
+                            break;
+                        case 2:
+                            result = 0x1034;
+                            break;
+                        case 3:
+                            result = 0x1036;
+                            break;
+                        case 4:
+                            result = 0x1038;
+                            break;
+                        }
+                    }
+                }
+                else if (saveSys->CheckRightInfo(info)) {
+                    info = saveSys->GetInfo(0);
+                    for (int i = 0; i < 12; i++) {
+                        info[i] = infoTemp[i];
+                    }
+                    result = 1;
+                }
+                else {
+                    result = 1;
+                }
                 break;
             case 4:
-                result = 0x1038;
+                proccess = 1;
+                info = infoTemp;
+                vol = volumeNum - 1;
+                if (vol <= 0 || vol > 3) {
+                    vol = 1;
+                }
+                ret = ccMc->ReadSys(port, 0, info, sizeof(infoTemp), vol);
+                if (ret == 5) {
+                    if (operate == 1 || operate == 2) {
+                        switch (vol) {
+                        default:
+                            result = 0x103B;
+                            break;
+                        case 2:
+                            result = 0x103C;
+                            break;
+                        case 3:
+                            result = 0x103D;
+                            break;
+                        case 4:
+                            result = 0x103E;
+                            break;
+                        }
+                    }
+                    else {
+                        switch (vol) {
+                        default:
+                            result = 0x1032;
+                            break;
+                        case 2:
+                            result = 0x1034;
+                            break;
+                        case 3:
+                            result = 0x1036;
+                            break;
+                        case 4:
+                            result = 0x1038;
+                            break;
+                        }
+                    }
+                }
+                else if (saveSys->CheckRightInfo(info)) {
+                    info = saveSys->GetInfoPrev(0);
+                    for (int i = 0; i < 12; i++) {
+                        info[i] = infoTemp[i];
+                    }
+                    result = 1;
+                }
+                else {
+                    result = 1;
+                }
+                break;
+            case 6:
+                proccess = 1;
+                result = 0x8011;
+                break;
+            case 7:
+                proccess = 1;
+                result = 0x8012;
+                break;
+            case 8:
+                proccess = 1;
+                if (game) {
+                    game->gameCntStop = 1;
+                }
+                if (port == 0) {
+                    result = 0x10013;
+                }
+                else {
+                    result = 0x10014;
+                }
+                sd = (ccSaveData*)ccMalloc(sizeof(ccSaveData));
+                ret = ccMc->DataRead(port, 0, fileNum, sd, sizeof(ccSaveData), volumeNum);
+                if (ret == 5) {
+                    result = 0x2018;
+                }
+                else {
+                    unsigned short sum0;
+                    unsigned short sum1;
+                    unsigned char* sdc;
+                    int im;
+                    int i;
+                    info = saveSys->GetInfo(fileNum);
+                    sum0 = 0;
+                    sdc = (unsigned char*)sd;
+                    for (i = 0; i < (int)sizeof(ccSaveData); i++) {
+                        sum0 += sdc[i];
+                    }
+                    sum1 = info->sum;
+                    if (sum1 == sum0) {
+                        *saveData = *sd;
+                        result = 0x2017;
+                    }
+                    else {
+                        result = 0x203F;
+                    }
+                }
+                ccFree(sd);
+                if (game) {
+                    game->gameCntStop = 0;
+                }
+                break;
+            case 9:
+                proccess = 1;
+                if (game) {
+                    game->gameCntStop = 1;
+                }
+                if (port == 0) {
+                    result = 0x10013;
+                }
+                else {
+                    result = 0x10014;
+                }
+                sd = (ccSaveData*)ccMalloc(sizeof(ccSaveData));
+                vol = volumeNum - 1;
+                if (vol <= 0 || vol > 3) {
+                    vol = 1;
+                }
+                ret = ccMc->DataRead(port, 0, fileNum, sd, sizeof(ccSaveData), vol);
+                if (ret == 5) {
+                    result = 0x2018;
+                }
+                else {
+                    unsigned short sum0;
+                    unsigned short sum1;
+                    unsigned char* sdc;
+                    int im;
+                    int i;
+                    info = saveSys->GetInfoPrev(fileNum);
+                    sum0 = 0;
+                    sdc = (unsigned char*)sd;
+                    for (i = 0; i < (int)sizeof(ccSaveData); i++) {
+                        sum0 += sdc[i];
+                    }
+                    sum1 = info->sum;
+                    if (sum1 == sum0) {
+                        *saveData = *sd;
+                        result = 0x2017;
+                    }
+                    else {
+                        result = 0x203F;
+                    }
+                }
+                ccFree(sd);
+                if (game) {
+                    game->gameCntStop = 0;
+                }
+                break;
+            case 11:
+                proccess = 1;
+                info = saveSys->GetInfo(fileNum);
+                if (info->status) {
+                    if (info->clearFlag < volumeNum || info->clearFlag == saveData->clearFlag) {
+                        result = 0x801F;
+                    }
+                    else {
+                        switch (volumeNum) {
+                        case 1:
+                            result = 0x102A;
+                            break;
+                        case 2:
+                            result = 0x102C;
+                            break;
+                        case 3:
+                            result = 0x102E;
+                            break;
+                        case 4:
+                            result = 0x1030;
+                            break;
+                        }
+                    }
+                }
+                else {
+                    result = 0x801E;
+                }
+                break;
+            case 12:
+            case 13: {
+                unsigned short sum0;
+                unsigned short sum1;
+                unsigned char* sdc;
+                int im;
+                int i;
+                proccess = 1;
+                if (game) {
+                    game->gameCntStop = 1;
+                }
+                if (port == 0) {
+                    result = 0x1001A;
+                }
+                else {
+                    result = 0x1001B;
+                }
+                sum0 = 0;
+                sdc = (unsigned char*)saveData;
+                for (i = 0; i < (int)sizeof(ccSaveData); i++) {
+                    sum0 += sdc[i];
+                }
+                info = saveSys->GetInfo(fileNum);
+                info->status = 1;
+                info->level = saveData->spcParam[0].base.level;
+                strcpy(info->name, saveData->spcParam[0].base.name);
+                info->playtime = saveData->playTime;
+                info->clearFlag = saveData->clearFlag;
+                info->parodyFlag = saveData->parodyFlag;
+                info->sum = sum0;
+                info = saveSys->GetInfo(0);
+                if (ccMc->SaveSys(port, 0, info, sizeof(infoTemp)) == 6) {
+                    result = 0x201D;
+                }
+                else if (ccMc->DataWrite(port, 0, fileNum, saveData, sizeof(ccSaveData)) == 6) {
+                    result = 0x201D;
+                }
+                else {
+                    result = 0x101C;
+                }
+                if (game) {
+                    game->gameCntStop = 0;
+                }
                 break;
             }
-            proccess = 1;
-            return;
-        }
-        return;
-    }
-process:
-    memset(infoTemp, -1, sizeof(infoTemp));
-    switch (proccess) {
-    case 3:
-        proccess = 1;
-        ret = ccMc->ReadSys(port, 0, infoTemp, sizeof(infoTemp), volumeNum);
-        if (ret == 5) {
-            if (operate == 1 || operate == 2) {
-                switch (volumeNum) {
-                default:
-                    result = 0x103B;
-                    break;
-                case 2:
-                    result = 0x103C;
-                    break;
-                case 3:
-                    result = 0x103D;
-                    break;
-                case 4:
-                    result = 0x103E;
+            case 14:
+                proccess = 1;
+                if (ccMc->Format(port, 0) == 8) {
+                    result = 0x2023;
+                }
+                else {
+                    result = 0x1022;
+                }
+                break;
+            case 15: {
+                int mkdirres;
+                proccess = 1;
+                mkdirres = ccMc->MakeDir(port, 0);
+                if (mkdirres == 9 || mkdirres == 6) {
+                    result = 0x2027;
                     break;
                 }
-            }
-            else {
-                switch (volumeNum) {
-                default:
-                    result = 0x1032;
-                    break;
-                case 2:
-                    result = 0x1034;
-                    break;
-                case 3:
-                    result = 0x1036;
-                    break;
-                case 4:
-                    result = 0x1038;
-                    break;
+                InitInfo();
+                info = saveSys->GetInfo(0);
+                if (ccMc->SaveSys(port, 0, info, sizeof(infoTemp)) == 5) {
+                    result = 0x2027;
                 }
-            }
-        }
-        else {
-            if (saveSys->CheckRightInfo(infoTemp)) {
-                for (int i = 0; i < 12; i++) {
-                    saveSys->info[i] = infoTemp[i];
+                else {
+                    result = 0x1026;
                 }
+                break;
             }
-            result = 1;
-        }
-        break;
-    case 4:
-        proccess = 1;
-        vol = volumeNum - 1;
-        if (vol <= 0 || vol > 3) {
-            vol = 1;
-        }
-        ret = ccMc->ReadSys(port, 0, infoTemp, sizeof(infoTemp), vol);
-        if (ret == 5) {
-            if (operate == 1 || operate == 2) {
-                switch (vol) {
-                default:
-                    result = 0x103B;
-                    break;
-                case 2:
-                    result = 0x103C;
-                    break;
-                case 3:
-                    result = 0x103D;
-                    break;
-                case 4:
-                    result = 0x103E;
-                    break;
-                }
-            }
-            else {
-                switch (vol) {
-                default:
-                    result = 0x1032;
-                    break;
-                case 2:
-                    result = 0x1034;
-                    break;
-                case 3:
-                    result = 0x1036;
-                    break;
-                case 4:
-                    result = 0x1038;
-                    break;
-                }
             }
         }
-        else {
-            if (saveSys->CheckRightInfo(infoTemp)) {
-                info = saveSys->infoPrev;
-                for (int i = 0; i < 12; i++) {
-                    info[i] = infoTemp[i];
-                }
-            }
-            result = 1;
-        }
-        break;
-    case 6:
-        proccess = 1;
-        result = 0x8011;
-        break;
-    case 7:
-        proccess = 1;
-        result = 0x8012;
-        break;
-    case 8:
-        proccess = 1;
-        if (game) {
-            game->gameCntStop = 1;
-        }
-        if (port == 0) {
-            result = 0x10013;
-        }
-        else {
-            result = 0x10014;
-        }
-        sd = (ccSaveData*)ccMalloc(sizeof(ccSaveData));
-        ret = ccMc->DataRead(port, 0, fileNum, sd, sizeof(ccSaveData), volumeNum);
-        if (ret == 5) {
-            result = 0x2018;
-        }
-        else {
-            unsigned short sum0;
-            unsigned short sum1;
-            unsigned char* sdc;
-            int im;
-            int i;
-            sum0 = 0;
-            sdc = (unsigned char*)sd;
-            for (i = 0; i < sizeof(ccSaveData); i++) {
-                sum0 += sdc[i];
-            }
-            sum1 = saveSys->info[fileNum].sum;
-            if (sum1 == sum0) {
-                *saveData = *sd;
-                result = 0x2017;
-            }
-            else {
-                result = 0x203F;
-            }
-        }
-        ccFree(sd);
-        if (game) {
-            game->gameCntStop = 0;
-        }
-        break;
-    case 9:
-        proccess = 1;
-        if (game) {
-            game->gameCntStop = 1;
-        }
-        if (port == 0) {
-            result = 0x10013;
-        }
-        else {
-            result = 0x10014;
-        }
-        sd = (ccSaveData*)ccMalloc(sizeof(ccSaveData));
-        vol = volumeNum - 1;
-        if (vol <= 0 || vol > 3) {
-            vol = 1;
-        }
-        ret = ccMc->DataRead(port, 0, fileNum, sd, sizeof(ccSaveData), vol);
-        if (ret == 5) {
-            result = 0x2018;
-        }
-        else {
-            unsigned short sum0;
-            unsigned short sum1;
-            unsigned char* sdc;
-            int im;
-            int i;
-            sum0 = 0;
-            sdc = (unsigned char*)sd;
-            for (i = 0; i < sizeof(ccSaveData); i++) {
-                sum0 += sdc[i];
-            }
-            sum1 = saveSys->infoPrev[fileNum].sum;
-            if (sum1 == sum0) {
-                *saveData = *sd;
-                result = 0x2017;
-            }
-            else {
-                result = 0x203F;
-            }
-        }
-        ccFree(sd);
-        if (game) {
-            game->gameCntStop = 0;
-        }
-        break;
-    case 11:
-        proccess = 1;
-        info = &saveSys->info[fileNum];
-        if (info->status) {
-            if (info->clearFlag < volumeNum || info->clearFlag == saveData->clearFlag) {
-                result = 0x801F;
-            }
-            else {
-                switch (volumeNum) {
-                case 1:
-                    result = 0x102A;
-                    break;
-                case 2:
-                    result = 0x102C;
-                    break;
-                case 3:
-                    result = 0x102E;
-                    break;
-                case 4:
-                    result = 0x1030;
-                    break;
-                }
-            }
-        }
-        else {
-            result = 0x801E;
-        }
-        break;
-    case 12:
-    case 13: {
-        unsigned short sum0;
-        unsigned short sum1;
-        unsigned char* sdc;
-        int im;
-        int i;
-        proccess = 1;
-        if (game) {
-            game->gameCntStop = 1;
-        }
-        if (port == 0) {
-            result = 0x1001A;
-        }
-        else {
-            result = 0x1001B;
-        }
-        sum0 = 0;
-        sdc = (unsigned char*)saveData;
-        for (i = 0; i < sizeof(ccSaveData); i++) {
-            sum0 += sdc[i];
-        }
-        info = &saveSys->info[fileNum];
-        info->status = 1;
-        info->level = saveData->spcParam[0].base.level;
-        strcpy(info->name, saveData->spcParam[0].base.name);
-        info->playtime = saveData->playTime;
-        info->clearFlag = saveData->clearFlag;
-        info->parodyFlag = saveData->parodyFlag;
-        info->sum = sum0;
-        if (ccMc->SaveSys(port, 0, saveSys, sizeof(infoTemp)) == 6) {
-            result = 0x201D;
-        }
-        else if (ccMc->DataWrite(port, 0, fileNum, saveData, sizeof(ccSaveData)) == 6) {
-            result = 0x201D;
-        }
-        else {
-            result = 0x101C;
-        }
-        if (game) {
-            game->gameCntStop = 0;
-        }
-        break;
-    }
-    case 14:
-        proccess = 1;
-        if (ccMc->Format(port, 0) == 8) {
-            result = 0x2023;
-        }
-        else {
-            result = 0x1022;
-        }
-        break;
-    case 15: {
-        int mkdirres;
-        proccess = 1;
-        mkdirres = ccMc->MakeDir(port, 0);
-        if (mkdirres == 9 || mkdirres == 6) {
-            result = 0x2027;
-            break;
-        }
-        InitInfo();
-        if (ccMc->SaveSys(port, 0, saveSys, sizeof(infoTemp)) == 5) {
-            result = 0x2027;
-        }
-        else {
-            result = 0x1026;
-        }
-        break;
-    }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sdmng", MainProccess__9ccSaveSysFv);
-#endif
 
 #ifdef NON_MATCHING
 void ccSaveSys::NextProccess(int sel)
