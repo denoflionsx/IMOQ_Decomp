@@ -1,5 +1,4 @@
 #define CCCHAR_BOSS_PARAM
-#define CCDIRECTLIGHT_API
 
 #include "cchalt.h"
 #include "include_asm.h"

@@ -49,6 +49,13 @@ inline void ccCoord::SetTransparency(float t)
     }
 }
 
+inline void ccCoord::SetMatrix_Pos(float* pos)
+{
+    sceVu0UnitMatrix(matrix);
+    sceVu0TransMatrix(matrix, matrix, pos);
+    matCalcSW = 1;
+}
+
 inline ccClump::ccClump(ccStream* ccsc, const char* name)
 {
     Init(static_cast<ccClumpChunk*>(ccsc->GetChunkAdrsF(name, 0)));
@@ -1490,11 +1497,6 @@ void ccThBossEffectDelete(void*);
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1739_5EB3A0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1744_5EB3B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit2599);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit4089);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit4711);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit5344);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit6654);
 
 inline ccBossEffEruption::ccBossEffEruption(float* pos, short tex)
 {
@@ -3214,7 +3216,6 @@ void ccBossEffThunderbolt::Draw()
     }
 }
 
-#ifdef NON_MATCHING
 ccBossEffLight::ccBossEffLight(float* vec, int setmode, int settime, int setdelay)
 {
     sceVu0FVECTOR amb = { 0.4f, 0.4f, 0.4f, 2.0f };
@@ -3252,18 +3253,11 @@ ccBossEffLight::ccBossEffLight(float* vec, int setmode, int settime, int setdela
     sceVu0ApplyMatrix(Pos, Matrix, Lpos);
     sceVu0AddVector(Pos, Pos, Vec);
     Lrot[0] = 3.1415927f;
-    {
-        ccOmniLight* l = light;
-        sceVu0UnitMatrix(l->matrix);
-        sceVu0TransMatrix(l->matrix, l->matrix, Pos);
-        l->matCalcSW = 1;
-    }
+    light->SetMatrix_Pos(Pos);
     ccSetColor(light->color, 1, 1.0f);
     m_bEnabled = 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __ct__14ccBossEffLightFPfiii);
-#endif
+
 
 // Inferred light-group removal helper.
 inline void UnlinkLight(ccLight* light)
@@ -4596,7 +4590,6 @@ void ccBossEffWaveShock::Draw()
     }
 }
 
-#ifdef NON_MATCHING
 ccBossEffNeedle::ccBossEffNeedle(float* p, float l, float v, float a, int n, short t1, short t2, short t3)
 {
     int i;
@@ -4627,9 +4620,7 @@ ccBossEffNeedle::ccBossEffNeedle(float* p, float l, float v, float a, int n, sho
     actProccess = 0;
     m_bEnabled = 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __ct__15ccBossEffNeedleFPffffisss);
-#endif
+
 
 ccBossEffNeedle::~ccBossEffNeedle()
 {
@@ -4710,7 +4701,6 @@ void ccBossEffNeedle::Draw()
     trans2 = t2;
 }
 
-#ifdef NON_MATCHING
 ccBossEffMeteoSworm::ccBossEffMeteoSworm(float* sp, float* ep, int n, float radius, float v, float (*syncPos)[4])
 {
     ccStream* ccsc;
@@ -4770,9 +4760,7 @@ ccBossEffMeteoSworm::ccBossEffMeteoSworm(float* sp, float* ep, int n, float radi
     ClearVector(m_camPos);
     ClearVector(m_camView);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __ct__19ccBossEffMeteoSwormFPfPfiffPA4_f);
-#endif
+
 
 ccBossEffMeteoSworm::METEO_T::~METEO_T()
 {
@@ -4913,7 +4901,6 @@ void ccBossEffMeteo2::Init(float* sp, float* ep, float v, int (*cbFunc)(float*),
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Init__15ccBossEffMeteo2FPfPffPFPf_if);
 #endif
 
-#ifdef NON_MATCHING
 void ccBossEffMeteo2::Draw()
 {
     sceVu0FMATRIX mat;
@@ -4944,9 +4931,7 @@ void ccBossEffMeteo2::Draw()
         m_rotLight -= 6.2831855f;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__15ccBossEffMeteo2Fv);
-#endif
+
 
 void ccBossEffMeteo2::Move()
 {
@@ -4977,7 +4962,6 @@ void ccBossEffMeteo2::Move()
     }
 }
 
-#ifdef NON_MATCHING
 ccBossEffIceBreak::ccBossEffIceBreak(float* tPos, float scale)
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
@@ -5003,9 +4987,7 @@ ccBossEffIceBreak::ccBossEffIceBreak(float* tPos, float scale)
     startParticleGenerator(m_gp);
     m_bEnabled = 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __ct__17ccBossEffIceBreakFPff);
-#endif
+
 
 ccBossEffIceBreak::~ccBossEffIceBreak()
 {
@@ -5079,7 +5061,6 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__17ccBossEffIceBreakFv)
 #endif
 
 
-#ifdef NON_MATCHING
 ccBossEffThunder2::ccBossEffThunder2(float* pos, float scale, int type)
 {
     ccStream* ccscEff;
@@ -5117,9 +5098,7 @@ ccBossEffThunder2::ccBossEffThunder2(float* pos, float scale, int type)
     }
     m_bEnabled = 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __ct__17ccBossEffThunder2FPffi);
-#endif
+
 
 ccBossEffThunder2::~ccBossEffThunder2()
 {
@@ -5550,7 +5529,6 @@ void ccBossEffBrightMagicSquare::Draw()
 }
 
 
-#ifdef NON_MATCHING
 ccBossEffRockTower::ccBossEffRockTower(float* pos, int num)
 {
     int i;
@@ -5594,9 +5572,7 @@ ccBossEffRockTower::ccBossEffRockTower(float* pos, int num)
     m_camShakeWidth[2] = 50.0f + ccRandF(100.0f);
     m_bEnabled = 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __ct__18ccBossEffRockTowerFPfi);
-#endif
+
 
 ccBossEffRockTower::TOWER_T::~TOWER_T()
 {
@@ -5702,7 +5678,6 @@ void ccBossEffAutoSamonRing::Draw()
     }
 }
 
-#ifdef NON_MATCHING
 ccBossEffTransform::ccBossEffTransform(float* pos)
 {
     ccStream* ccsc;
@@ -5730,9 +5705,7 @@ ccBossEffTransform::ccBossEffTransform(float* pos)
     }
     m_bEnabled = 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __ct__18ccBossEffTransformFPf);
-#endif
+
 
 ccBossEffTransform::~ccBossEffTransform()
 {
@@ -5740,7 +5713,6 @@ ccBossEffTransform::~ccBossEffTransform()
     m_cmpLay = 0;
 }
 
-#ifdef NON_MATCHING
 void ccBossEffTransform::Draw()
 {
     ccParticleGeneratorParam* gen = g_transformGen;
@@ -5812,9 +5784,10 @@ void ccBossEffTransform::Draw()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__18ccBossEffTransformFv);
-#endif
+
+
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit5344);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit6654);
 
 void ccBossEffTransform::EntryLay(int n)
 {
@@ -5919,7 +5892,6 @@ void ccBossEffFinalPhotonFlash::Explode()
 }
 
 
-#ifdef NON_MATCHING
 ccBossEffSpikeRain::ccBossEffSpikeRain(ccChar* ch, ccChar* master, void (*funcCB)(ccChar*, float*, int))
 {
     int i;
@@ -5985,9 +5957,7 @@ ccBossEffSpikeRain::ccBossEffSpikeRain(ccChar* ch, ccChar* master, void (*funcCB
     }
     m_bEnabled = 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __ct__18ccBossEffSpikeRainFP6ccCharP6ccCharPFP6ccCharPfi_v);
-#endif
+
 
 ccBossEffSpikeRain::SPIKE_T::~SPIKE_T()
 {
@@ -6089,7 +6059,6 @@ void ccBossEffSpikeRain::Draw()
     }
 }
 
-#ifdef NON_MATCHING
 ccBossEffLaserShot::ccBossEffLaserShot(float* sp, float* ep, float v)
 {
     ccStream* ccsc;
@@ -6118,9 +6087,7 @@ ccBossEffLaserShot::ccBossEffLaserShot(float* sp, float* ep, float v)
     sceVu0ApplyMatrix(m_velocity, mat, offset);
     m_bEnabled = 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __ct__18ccBossEffLaserShotFPfPff);
-#endif
+
 
 ccBossEffLaserShot::~ccBossEffLaserShot()
 {
@@ -6998,13 +6965,8 @@ void ccBossEffFlush::Draw()
     }
 }
 
-#ifdef NON_MATCHING
 ccBossEffRefrectionLaser::ccBossEffRefrectionLaser(float* sp, float* ep, ccChar** refChar, int tpNum, void (*func)(ccChar*))
 {
-    CONNECTION_T* co;
-    float t;
-    ccStream* ccscEff;
-
     m_refNum = tpNum + 2;
     m_refIndex = 1;
     m_spd = 200.0f;
@@ -7017,8 +6979,8 @@ ccBossEffRefrectionLaser::ccBossEffRefrectionLaser(float* sp, float* ep, ccChar*
     }
     sceVu0CopyVector(m_refPoints[0], sp);
     sceVu0CopyVector(m_refPoints[tpNum + 1], ep);
-    co = m_connection;
-    t = 1.0f;
+    CONNECTION_T* co = m_connection;
+    float t = 1.0f;
     for (int i = 0; i < 16; co++, i++) {
         sceVu0CopyVector(co->pos, sp);
         co->transparency = t;
@@ -7028,7 +6990,7 @@ ccBossEffRefrectionLaser::ccBossEffRefrectionLaser(float* sp, float* ep, ccChar*
         }
         co->coStatus = 0;
     }
-    ccscEff = ccStream::GetCCSAdrs("xeffect");
+    ccStream* ccscEff = ccStream::GetCCSAdrs("xeffect");
     m_laserBlue = new ccObj(ccscEff, "OBJ_ex31les1");
     SetObjBlendType(m_laserBlue, 1);
     m_laserWhite = new ccObj(ccscEff, "OBJ_ex31les0");
@@ -7038,9 +7000,7 @@ ccBossEffRefrectionLaser::ccBossEffRefrectionLaser(float* sp, float* ep, ccChar*
     m_cmpHead = new ccClump(ccscEff, "CMP_ex31les3");
     m_bEnabled = 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __ct__24ccBossEffRefrectionLaserFPfPfPP6ccChariPFP6ccChar_v);
-#endif
+
 
 ccBossEffRefrectionLaser::~ccBossEffRefrectionLaser()
 {
@@ -7394,7 +7354,6 @@ void ccBossEffDrain::Draw()
     }
 }
 
-#ifdef NON_MATCHING
 ccBossEffTeraLaser::ccBossEffTeraLaser(float* pos, float* dirc, float* scale, float* tpos, int (*funcCB)(float*))
 {
     ccStream* ccsc;
@@ -7424,9 +7383,7 @@ ccBossEffTeraLaser::ccBossEffTeraLaser(float* pos, float* dirc, float* scale, fl
     m_funcCB = funcCB;
     m_bEnabled = 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __ct__18ccBossEffTeraLaserFPfPfPfPfPFPf_i);
-#endif
+
 
 ccBossEffTeraLaser::~ccBossEffTeraLaser()
 {

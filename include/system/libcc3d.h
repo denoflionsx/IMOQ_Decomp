@@ -60,6 +60,9 @@ public:
     /* 0x8E */ unsigned short ccstag;
 
     ccCoord();
+#ifdef BOSSEFF_IMPL
+    void SetMatrix_Pos(float* pos);
+#endif
     void SetMatrix_PosRotZYX(float* pos, float* rot);
 #ifdef CCCOORD_ROT_XYZ
     // Provisional header boundary: extra declarations change MWCC literal ordering.
@@ -283,10 +286,8 @@ public:
     /* 0xC0 */ sceVu0FVECTOR color;
     /* 0xD0 */ sceVu0FVECTOR dirc;
 
-#if defined(LIBCC3D_IMPL) || defined(CCDIRECTLIGHT_API)
     ccDistantLight();
     void Init(ccLightChunk* c);
-#endif
     void GetDirc(float* d);
 #ifdef LIBCC3D_IMPL
     ccDistantLight(ccLightChunk* c)
