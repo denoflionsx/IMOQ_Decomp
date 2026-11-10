@@ -391,6 +391,7 @@ public:
     ccBossEffPhantom(float* pos, float dirc);
     void ChangePtclGenerator();
     void InitRadiateParam();
+    void InitFallParam();
     virtual ~ccBossEffPhantom();
     virtual void Draw();
 }; /* size 0x4F0 */
@@ -7732,6 +7733,11 @@ static inline void SetHitScale(ccEffectElement* eff, float s, float e)
     eff->SetScaleAnm(s, e, 15.0f);
 }
 
+static inline void SetHitScale(ccEffectElement* eff, float scale)
+{
+    SetHitScale(eff, 1.0f, scale);
+}
+
 void ccBossEffLaserRain2::_LaserHit(LASER_T* p)
 {
     ccEffectElement* eff;
@@ -8296,9 +8302,21 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit5950);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit5951);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit6060);
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit6654);
+// Inferred inline API; the name is ours.
+inline void ccBossEffPhantom::InitFallParam()
+{
+    ELEMENT_T* element;
 
-#ifdef NON_MATCHING
+    element = m_elements;
+    for (int index = 0; index < 14; element++, index++) {
+        ClearVector(element->velocity);
+        element->velocity[2] = -100.0f;
+        element->interval = (index / 2) * 5;
+        element->status = 3;
+        element->colorIndex = index & 7;
+    }
+}
+
 void ccBossEffPhantom::Draw()
 {
     ELEMENT_T* tbl;
@@ -8319,7 +8337,7 @@ void ccBossEffPhantom::Draw()
     sceVu0CopyVector(posP, m_posP);
     switch (m_actProccess) {
     case 0:
-        if (m_actCount++ >= 31) {
+        if (m_actCount++ > 30) {
             m_actCount = 0;
             m_actProccess++;
         }
@@ -8403,13 +8421,7 @@ void ccBossEffPhantom::Draw()
             }
         }
         else if (m_actCount++ == 30) {
-            for (int i = 0; i < 14; tbl++, i++) {
-                ClearVector(tbl->velocity);
-                tbl->velocity[2] = -100.0f;
-                tbl->interval = (i / 2) * 5;
-                tbl->status = 3;
-                tbl->colorIndex = i & 7;
-            }
+            InitFallParam();
             ChangePtclGenerator();
             m_actCount = 0;
             m_actProccess++;
@@ -8418,13 +8430,13 @@ void ccBossEffPhantom::Draw()
         break;
     }
     case 5: {
+        ccEffectElement* eff;
         int idTbl[8] = { 2, 1, 0, 3, 4, 5, 1, 2 };
         sceVu0FVECTOR spd;
         int bAllEnd;
         sceVu0FVECTOR v;
         sceVu0FMATRIX mat;
         sceVu0FVECTOR offset;
-        sceVu0FVECTOR r;
         bAllEnd = 1;
         ClearVector(spd);
         tblNum = 14;
@@ -8438,9 +8450,9 @@ void ccBossEffPhantom::Draw()
                 ccTransPosP2W(tbl->pos, posP);
                 tbl->velocity[2] -= 5.0f;
                 if (posP[2] < 0.0f) {
-                    ccEffectElement* eff = effExplode3(tbl->pos, spd, 1.0f, idTbl[tbl->colorIndex]);
+                    eff = effExplode3(tbl->pos, spd, 1.0f, idTbl[tbl->colorIndex]);
                     if (eff) {
-                        eff->SetScaleAnm(1.0f, 4.0f, 15.0f);
+                        SetHitScale(eff, 4.0f);
                     }
                     ccSeOnNote(35, 55);
                     ccSeOn(40);
@@ -8499,6 +8511,7 @@ void ccBossEffPhantom::Draw()
                 }
             }
             if (fallNum >= 3) {
+                sceVu0FVECTOR r;
                 ClearVector(r);
                 r[1] = DEG2RAD(-0x4000);
                 effRadiateSomething2(m_pos, r, 45.0f, 4, 16);
@@ -8520,9 +8533,6 @@ void ccBossEffPhantom::Draw()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__16ccBossEffPhantomFv);
-#endif
 
 #pragma inline_depth(4)
 int ccBossEffEruptionCreate(float* pos, short tex, float, float)
