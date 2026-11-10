@@ -9,7 +9,6 @@
 #include "system/system.h"
 #include "string.h"
 
-extern char* hiddenName;
 extern ccSprite* menuWin; // source/menuwin.cpp
 
 
@@ -21,54 +20,333 @@ int book05CountLimit[3] = { 50000, 120000, 200000 };
 int book06CountLimit[9] = { 300, 200, 15, 700, 600, 35, 1100, 1000, 55 };
 int book07CountLimit[9] = { 10, 10, 30, 25, 25, 70, 40, 40, 100 };
 int book08CountLimit[3] = { 50, 110, 170 };
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", bookServer);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", countStopMsg);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookCounterStopHelpMsg);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookHelp10);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookHelp11);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookHelp20);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookHelp21);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookHelp22);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookHelp50);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookHelp60);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookHelp61);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookHelp62);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookHelp70);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookHelp71);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookHelp72);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookHelp80);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookHelp81);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookHelp82);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookItemMsg1);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookItemMsg10);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookItemMsg11);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookItemMsg2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookItemMsg20);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookItemMsg21);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookItemMsg22);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookItemMsg3);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookItemMsg30);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookItemMsg31);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookItemMsg30_comp);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookItemMsg31_comp);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookItemMsg4);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookItemMsg40);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookItemMsg40_comp);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookItemMsg5);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookItemMsg50);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookItemMsg6);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookItemMsg60);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookItemMsg61);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookItemMsg62);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookItemMsg7);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookItemMsg70);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookItemMsg71);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookItemMsg72);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookItemMsg8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookItemMsg80);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookItemMsg81);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookItemMsg81_comp);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", bookItemList);
+char* bookTitle1 = "Ryu Book I";
+char* bookAreaMsg = "Number of areas visited:";
+char* bookTimeMsg = "Time:";
+char* bookCnt3 = "Played ";
+char* bookTitle2 = "Ryu Book II";
+char* bookMagicCircleMsg = "Magic portals opened:";
+char* bookMagicCircleAllOpenMsg = "All field portals opened:";
+char* bookMagicCircleAllOpenMsg2 = "All dungeon portals opened:";
+char* bookTitle3 = "Ryu Book III";
+char* bookCharList = "Name List:";
+char* bookTradeTotal = "Total Number of Trades:";
+char* bookCharMsg0 = "Total ";
+char* bookCharMsg1 = " are registered.";
+char* bookTradeMsg0 = "Total ";
+char* bookTradeMsg1 = " trades.";
+char* bookTradeMsg2 = "Traded ";
+char* bookTradeMsg3 = " times with ";
+char* bookOnLine = "Online";
+char* bookTradeItem = "Trade Items";
+char* bookCharMsg2 = "  button for details.";
+char* bookBackMsg = "  button to go back.";
+char* bookTitle4 = "Ryu Book IV";
+char* bookEnemyList = "Monster List:";
+char* bookEnemyListMsg0 = "A total of ";
+char* bookEnemyListMsg1 = " monsters are";
+char* bookEnemyListMsg2 = "registered in the Monster List.";
+char* bookEnemySlainMsg0 = "Defeated ";
+char* bookEnemySlainMsg1 = " times.";
+char* bookEnemyName = "Name: ";
+char* bookEnemyData = "Data";
+char* bookEnemyLevel = "Level";
+char* bookEnemyHP = "HP    ";
+char* bookEnemySP = "SP    ";
+char* bookEnemySKILL = "Skill";
+char* bookEnemyItem = "Items";
+char* bookNothing = "None";
+char* bookEnemyWeak0 = "Data Drain: Unexecutable";
+char* bookEnemyWeak1 = "Data Drain: Attacks are effective.";
+char* bookEnemyWeak2 = "Data Drain: Magics are effective";
+char* bookEnemyEncountMsg0 = "Defeated last in:";
+char* bookServer[5] = {
+    "\203\242",
+    "\203\246",
+    "\203\251",
+    "\203\260",
+    "\203\266",
+};
+char* bookTitle5 = "Ryu Book V";
+char* bookPresentTotal = "Total gift amount";
+char* bookPresentTotal2 = "Total gift amount is ";
+char* bookPresent2 = "Gift amount is ";
+char* bookPlayTime = "Time in party is ";
+char* bookTime = ".";
+char* bookFriendly = "Affection is ";
+char* bookFriendly1 = ".";
+char* bookGP = "GP";
+char* bookTitle6 = "Ryu Book VI";
+char* bookBoxOpen = "Treasure boxes opened:";
+char* bookBreakCnt = "Boxes, bones, etc. broken:";
+char* bookIdolCnt = "Gott Statue treasure opened:";
+char* bookTitle7 = "Ryu Book VII";
+char* bookFountain = "Spring of Myst found";
+char* bookMush = "Encounters with Monsieur:";
+char* bookGranpa = "Encounters with Grandpa:";
+char* bookSymbl = "Symbols activated:";
+char* bookEncountMsg = "Currently encountered ";
+char* bookEncountMsg2 = "";
+char* bookTitle8 = "Ryu Book VIII";
+char* bookPuchiList = "Grunty List";
+char* bookPuchiFoodList = "Grunty Food List";
+char* bookPuchiName = "Name";
+char* bookPuchiCnt = "Number Raised";
+char* puchiFoodTotal = "Total Grunty Food:";
+char* bookPuchiNum = "";
+char* puchiFoodTotal2 = " total Grunty Food.";
+char* bookPuchiFood = " obtained.";
+char* bookPuchiFoodNum = " ";
+char* bookCnt0 = " times.";
+char* bookCnt1 = "Currently ";
+char* bookCnt2 = "";
+char* countStopMsg[3] = {
+    "in Vol. 1.",
+    "in Vol. 2.",
+    "in Vol. 3.",
+};
+ccMsgData BookCounterStopHelpMsg = { 0x100, 0, { 0, "#RLimit has been reached.", "Cannot create any more items" } };
+char* hiddenName = "??????????????";
+char* bookItemAddMsg = " is added to the Desktop.";
+char* bookWallPaperAdd = "#GImage ";
+char* bookBgmAdd = "#GBGM ";
+char* bookMovieAdd = "#GMovie ";
+char* bookMovieNotice = "#R(Unlocked after game clear.)";
+ccMsgData BookHelp10 = { 0x100, 0, { 0, "Number of areas visited by", "activating the Chaos Gate." } };
+ccMsgData BookHelp11 = { 0x100, 0, { 0, "Current play time." } };
+ccMsgData BookHelp20 = { 0x100, 0, { 0, "Number of magic portals opened", "on the field and dungeon." } };
+ccMsgData BookHelp21 = { 0x100, 0, { 0, "Number of fields cleared of", "all magic portals." } };
+ccMsgData BookHelp22 = { 0x100, 0, { 0, "Number of dungeons cleared of", "all magic portals." } };
+ccMsgData BookHelp50 = { 0x100, 0 };
+ccMsgData BookHelp60 = { 0x100, 0, { 0, "Number of treasure boxes opened in", "the fields and dungeons." } };
+ccMsgData BookHelp61 = { 0x100, 0, { 0, "Boxes, casks, jars, and bones", "destroyed in the dungeons." } };
+ccMsgData BookHelp62 = { 0x100, 0, { 0, "Number of Gott Statue treasure", "boxes opened." } };
+ccMsgData BookHelp70 = { 0x100, 0, { 0, "Number of encounters with Monsieur", "by the Spring of Myst." } };
+ccMsgData BookHelp71 = { 0x100, 0, { 0, "Number of encounters with Grandpa", "by the Spring of Myst." } };
+ccMsgData BookHelp72 = { 0x100, 0, { 0, "Number of Symbols activated", "in the fields and dungeons." } };
+ccMsgData BookHelp80 = { 0x100, 0, { 0, "List of Grunties raised." } };
+ccMsgData BookHelp81 = { 0x100, 0, { 0, "List of Grunty Food obtained" } };
+ccMsgData BookHelp82 = { 0x100, 0 };
+ccMsgData BookItemMsg1 = { 0x100, 0, { 0, "Ryu Book I will create an item.", "" } };
+ccMsgData BookItemMsg10 = { 0x100, 0, { 0, "Over ", " areas visited." } };
+ccMsgData BookItemMsg11 = { 0x100, 0, { 0, "Over ", " total play time." } };
+ccMsgData BookItemMsg2 = { 0x100, 0, { 0, "Ryu Book II will create an item.", "" } };
+ccMsgData BookItemMsg20 = { 0x100, 0, { 0, "Over ", " magic portals opened." } };
+ccMsgData BookItemMsg21 = { 0x100, 0, { 0, "Over ", " fields cleared of", "all magic portals." } };
+ccMsgData BookItemMsg22 = { 0x100, 0, { 0, "Over ", " dungeons cleared of", "all magic portals." } };
+ccMsgData BookItemMsg3 = { 0x100, 0, { 0, "Ryu Book III will create an item.", "" } };
+ccMsgData BookItemMsg30 = { 0x100, 0, { 0, "Over ", " names registered." } };
+ccMsgData BookItemMsg31 = { 0x100, 0, { 0, "Over ", " trades." } };
+ccMsgData BookItemMsg30_comp = { 0x100, 0, { 0, "Name List is complete.", "" } };
+ccMsgData BookItemMsg31_comp = { 0x100, 0, { 0, "You have traded with all players.", "" } };
+ccMsgData BookItemMsg4 = { 0x100, 0, { 0, "Ryu Book IV will create an item.", "" } };
+ccMsgData BookItemMsg40 = { 0x100, 0, { 0, "Over ", " monsters on the list." } };
+ccMsgData BookItemMsg40_comp = { 0x100, 0, { 0, "Monster List is complete.", "" } };
+ccMsgData BookItemMsg5 = { 0x100, 0, { 0, "Ryu Book V will create an item.", "" } };
+ccMsgData BookItemMsg50 = { 0x100, 0, { 0, "Over ", "GP in gifts." } };
+ccMsgData BookItemMsg6 = { 0x100, 0, { 0, "Ryu Book VI will create an item.", "" } };
+ccMsgData BookItemMsg60 = { 0x100, 0, { 0, "Over ", " treasure boxes opened." } };
+ccMsgData BookItemMsg61 = { 0x100, 0, { 0, "Over ", " boxes, casks, jars,", "and bones destroyed." } };
+ccMsgData BookItemMsg62 = { 0x100, 0, { 0, "Over ", " Gott Statue treasures opened." } };
+ccMsgData BookItemMsg7 = { 0x100, 0, { 0, "Ryu Book VII will create an item.", "" } };
+ccMsgData BookItemMsg70 = { 0x100, 0, { 0, "Over ", " encounters with Monsieur." } };
+ccMsgData BookItemMsg71 = { 0x100, 0, { 0, "Over ", " encounters with Grandpa." } };
+ccMsgData BookItemMsg72 = { 0x100, 0, { 0, "Over ", " Symbols activated." } };
+ccMsgData BookItemMsg8 = { 0x100, 0, { 0, "Ryu Book VIII will create an item.", "" } };
+ccMsgData BookItemMsg80 = { 0x100, 0, { 0, "You have raised all types of", "Grunties." } };
+ccMsgData BookItemMsg81 = { 0x100, 0, { 0, "Over ", " Grunty Food obtained." } };
+ccMsgData BookItemMsg81_comp = { 0x100, 0, { 0, "You have obtained all Grunty Food", "varieties." } };
+BOOKITEMDATA bookItemList[189] = {
+    { 1, 1 },
+    { 4, 1 },
+    { 2, 1 },
+    { 1, 2 },
+    { 4, 2 },
+    { 2, 2 },
+    { 1, 3 },
+    { 4, 3 },
+    { 2, 3 },
+    { 1, 4 },
+    { 4, 4 },
+    { 2, 4 },
+    { 1, 5 },
+    { 4, 5 },
+    { 2, 5 },
+    { 1, 6 },
+    { 4, 6 },
+    { 2, 6 },
+    { 1, 7 },
+    { 4, 7 },
+    { 2, 7 },
+    { 1, 8 },
+    { 4, 8 },
+    { 2, 8 },
+    { 1, 9 },
+    { 4, 9 },
+    { 2, 9 },
+    { 1, 10 },
+    { 4, 10 },
+    { 2, 10 },
+    { 1, 11 },
+    { 4, 11 },
+    { 2, 11 },
+    { 1, 12 },
+    { 4, 12 },
+    { 2, 12 },
+    { 4, 13 },
+    { 2, 13 },
+    { 4, 14 },
+    { 4, 15 },
+    { 4, 16 },
+    { 4, 17 },
+    { 4, 18 },
+    { 1, 13 },
+    { 4, 19 },
+    { 2, 14 },
+    { 1, 14 },
+    { 4, 20 },
+    { 2, 15 },
+    { 1, 15 },
+    { 4, 21 },
+    { 2, 16 },
+    { 1, 16 },
+    { 4, 22 },
+    { 2, 17 },
+    { 1, 17 },
+    { 4, 23 },
+    { 2, 18 },
+    { 1, 18 },
+    { 4, 24 },
+    { 2, 19 },
+    { 1, 19 },
+    { 4, 25 },
+    { 2, 20 },
+    { 1, 20 },
+    { 4, 26 },
+    { 2, 21 },
+    { 1, 21 },
+    { 4, 27 },
+    { 2, 22 },
+    { 1, 22 },
+    { 4, 28 },
+    { 2, 23 },
+    { 1, 23 },
+    { 4, 29 },
+    { 2, 24 },
+    { 1, 24 },
+    { 4, 30 },
+    { 2, 25 },
+    { 4, 31 },
+    { 1, 25 },
+    { 4, 32 },
+    { 4, 33 },
+    { 4, 34 },
+    { 4, 35 },
+    { 4, 36 },
+    { 4, 37 },
+    { 4, 38 },
+    { 4, 39 },
+    { 4, 40 },
+    { 4, 41 },
+    { 4, 42 },
+    { 1, 26 },
+    { 4, 43 },
+    { 2, 26 },
+    { 1, 27 },
+    { 4, 44 },
+    { 2, 27 },
+    { 1, 28 },
+    { 4, 45 },
+    { 2, 28 },
+    { 1, 29 },
+    { 4, 46 },
+    { 2, 29 },
+    { 1, 30 },
+    { 4, 47 },
+    { 2, 30 },
+    { 1, 31 },
+    { 4, 48 },
+    { 2, 31 },
+    { 1, 32 },
+    { 4, 49 },
+    { 2, 32 },
+    { 1, 33 },
+    { 4, 50 },
+    { 2, 33 },
+    { 1, 34 },
+    { 4, 51 },
+    { 2, 34 },
+    { 1, 35 },
+    { 4, 52 },
+    { 2, 35 },
+    { 1, 36 },
+    { 4, 53 },
+    { 2, 36 },
+    { 1, 37 },
+    { 4, 54 },
+    { 4, 55 },
+    { 4, 56 },
+    { 4, 57 },
+    { 4, 58 },
+    { 4, 59 },
+    { 4, 60 },
+    { 4, 61 },
+    { 4, 62 },
+    { 4, 63 },
+    { 1, 38 },
+    { 4, 63 },
+    { 2, 37 },
+    { 1, 39 },
+    { 4, 64 },
+    { 2, 38 },
+    { 1, 40 },
+    { 4, 65 },
+    { 2, 39 },
+    { 1, 41 },
+    { 4, 66 },
+    { 2, 40 },
+    { 1, 42 },
+    { 4, 67 },
+    { 2, 41 },
+    { 1, 43 },
+    { 4, 68 },
+    { 2, 42 },
+    { 1, 44 },
+    { 4, 69 },
+    { 2, 43 },
+    { 1, 45 },
+    { 4, 70 },
+    { 2, 44 },
+    { 1, 46 },
+    { 4, 71 },
+    { 2, 45 },
+    { 1, 47 },
+    { 4, 72 },
+    { 2, 46 },
+    { 1, 48 },
+    { 4, 73 },
+    { 2, 47 },
+    { 1, 49 },
+    { 4, 74 },
+    { 2, 48 },
+    { 1, 50 },
+    { 4, 75 },
+    { 2, 49 },
+    { 4, 76 },
+    { 4, 77 },
+    { 4, 78 },
+    { 4, 79 },
+    { 4, 80 },
+    { 4, 81 },
+    { 4, 82 },
+    { 4, 83 },
+    { 4, 84 },
+    { 4, 85 },
+    { 4, 86 },
+    { 4, 87 },
+    { 4, 88 },
+    { 4, 89 },
+};
 // Three layout values per book type.
 int BookOfs[24] = {
     80, 18, 4,
@@ -417,143 +695,6 @@ static void itoa_ns(char* s0, int num)
     i++;
     s0[i] = 0;
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit992_6A4038);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit993_6A4050);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit994_6A4070);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit995_6A4078);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit996_6A4080);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit997_6A4090);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit998_6A40B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit999_6A40D0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1000_6A40F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1001_6A4100);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1002_6A4110);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1003_6A4128);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1004_6A4130);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1005_6A4148);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1006_6A4158);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1007_6A4160);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1008_6A4170);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1009_6A4178);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1010_6A4190);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1011_6A41B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1012_6A41C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1013_6A41D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1014_6A41E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1015_6A41F8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1016_6A4210);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1017_6A4230);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1018_6A4240);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1019_6A4248);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1020_6A4250);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1021_6A4258);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1022_6A4260);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1023_6A4268);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1024_6A4270);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1025_6A4278);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1026_6A4280);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1027_6A4290);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1028_6A42B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1029_6A42E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1030_6A4310);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1031_6A4328);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1032_6A4330);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1033_6A4338);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1034_6A4340);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1035_6A4348);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1036_6A4350);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1037_6A4360);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1038_6A4380);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1039_6A43A0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1040_6A43B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1041_6A43C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1042_6A43D0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1043_6A43E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1044_6A43E8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1045_6A4400);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1046_6A4420);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1047_6A4440);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1048_6A4460);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1049_6A4470);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1050_6A4490);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1051_6A44B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1052_6A44D0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1053_6A44F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1054_6A4508);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1055_6A4510);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1056_6A4520);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1057_6A4530);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1058_6A4548);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1059_6A4550);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1060_6A4560);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1061_6A4580);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1062_6A4598);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1063_6A45A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1064_6A45B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1065_6A45C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1066_6A45D0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1067_6A45E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1068_6A45F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1069_6A4610);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1070_6A4630);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1071_6A4640);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1072_6A4660);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1073_6A4670);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1074_6A4678);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1075_6A4690);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1076_6A46B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1077_6A46D0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1078_6A46F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1079_6A4710);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1080_6A4730);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1081_6A4750);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1082_6A4770);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1083_6A4790);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1084_6A47B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1085_6A47E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1086_6A4800);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1087_6A4820);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1088_6A4840);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1089_6A4860);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1090_6A4870);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1091_6A48A0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1092_6A48C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1093_6A48F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1094_6A4910);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1095_6A4930);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1096_6A4950);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1097_6A4970);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1098_6A4990);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1099_6A49A0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1100_6A49B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1101_6A49D0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1102_6A4A00);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1103_6A4A20);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1104_6A4A40);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1105_6A4A60);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1106_6A4A90);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1107_6A4AB0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1108_6A4AD0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1109_6A4B00);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1110_6A4B30);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1111_6A4B50);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1112_6A4B70);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1113_6A4B90);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1114_6A4BA0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1115_6A4BD0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1116_6A4BF0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1117_6A4C10);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1118_6A4C30);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1119_6A4C50);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1120_6A4C80);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1121_6A4CA0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1122_6A4CC0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1123_6A4CE0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1124_6A4D10);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1125_6A4D30);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1126_6A4D40);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1127_6A4D60);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1128_6A4D88);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1587_6A4D98);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1592_6A4DA8);
 // Clamps val to the current volume's count limit for this book and flags the overflow.

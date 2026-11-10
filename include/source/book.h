@@ -3,6 +3,7 @@
 
 #include "source/ccSaveData.h"
 #include "source/menuwin.h"
+#include "source/message.h"
 #include "system/font.h"
 #include "system/sprite.h"
 #include "system/syslayer.h"
@@ -34,6 +35,13 @@ public:
     /* 0x08 */ int item;
 }; /* size 0xC */
 typedef char check_size_BOOKITEM[sizeof(BOOKITEM) == 0xC ? 1 : -1];
+
+class BOOKITEMDATA {
+public:
+    /* 0x00 */ int category;
+    /* 0x04 */ int item;
+}; /* size 0x8 */
+typedef char check_size_BOOKITEMDATA[sizeof(BOOKITEMDATA) == 0x8 ? 1 : -1];
 
 class SCROLL_INFO {
 public:

@@ -665,7 +665,8 @@ segments:
   - [0x278018, sdata, source/area06]
   - {start: 0x278020, type: sdata, name: source/areabk0, linker_entry: false}
   - {start: auto, type: o, name: src/source/areabk0.cpp, section: .sdata, linker_section_order: .sdata}
-  - [0x278028, sdata, source/book]
+  - {start: 0x278028, type: sdata, name: source/book, linker_entry: false}
+  - {start: auto, type: o, name: src/source/book.cpp, section: .sdata, linker_section_order: .sdata}
   - {start: 0x278168, type: sdata, name: source/town01, linker_entry: false}
   - {start: auto, type: o, name: src/source/town01.cpp, section: .sdata, linker_section_order: .sdata}
   - {start: 0x278170, type: sdata, name: source/town02, linker_entry: false}
