@@ -616,7 +616,94 @@ void ccAI::SetGoalPos(float* v, int t)
     }
     sceVu0CopyVector(gPos, v);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", RequestChatCmd__4ccAIFiP6ccChari);
+// Accepts a chat command from the player: sets the strategy and the kinds of skill allowed.
+void ccAI::RequestChatCmd(int cmd, ccChar* tp, int skillID)
+{
+    ccCondition* cp;
+
+    cp = &bodyPtr->condition;
+    if (bodyPtr->condition.paralysis || cp->sleep || cp->confusion || cp->charm) {
+        ChatMessageConditionMinus();
+        return;
+    }
+    switch (cmd) {
+    case 7:
+        strategyCMD = 0;
+    case 1:
+        ChangeStrategy(0);
+        skillMask = 0;
+        break;
+    case 8:
+        strategyCMD = 1;
+    case 2:
+        ChangeStrategy(1);
+        skillMask = 0;
+        break;
+    case 9:
+        strategyCMD = 2;
+    case 3:
+        ChangeStrategy(2);
+        skillMask = 0;
+        break;
+    case 10:
+        strategyCMD = 3;
+    case 4:
+        ChangeStrategy(3);
+        skillMask = 4;
+        selfFlag = 1;
+        break;
+    case 0:
+        if (strategyCMD == 2 || strategyCMD == 0 || strategyCMD == 3) {
+            ChangeStrategyCMD(0);
+        }
+        skillMask = 3;
+        break;
+    case 13:
+        if (strategyCMD == 2 || strategyCMD == 0 || strategyCMD == 3) {
+            ChangeStrategyCMD(0);
+        }
+        skillMask = 1;
+        break;
+    case 14:
+        if (strategyCMD == 2 || strategyCMD == 0 || strategyCMD == 3) {
+            ChangeStrategyCMD(0);
+        }
+        skillMask = 2;
+        break;
+    case 15:
+        skillMask = 0;
+        break;
+    case 16:
+        skillMask = 4;
+        selfFlag = 0;
+        break;
+    case 17:
+        skillMask = 8;
+        break;
+    case 18:
+        skillMask = 16;
+        selfFlag = 0;
+        break;
+    case 11:
+        ChangeStrategy(4);
+        if (((ccSpcParam*)bodyPtr->personality)->job == 5) {
+            skillMask = 3;
+        }
+        break;
+    default:
+        ChangeStrategy(0);
+        skillMask = 0;
+        break;
+    case 5:
+    case 12:
+    case 19:
+        break;
+    }
+    chatCmdNew = cmd;
+    chatCmdSkill = skillID;
+    targetPtrCCmd = tp;
+    chatCmdFlag = 6;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommandFulfilCheck__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommand__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CureSPC__4ccAIFP6ccChari);
