@@ -561,7 +561,11 @@ compiled. The wave functions emit their own animation-name string, so the object
 no longer carries that rodata fallback. `ExecPatternIndex` is linked with its
 labeled identical-arm `FAKEMATCH`: retail keeps an empty pattern-9 branch whose
 original statement is unknown. It emits the skill-ID initializer itself, so that
-rodata fallback is gone too. `SetupLaserShock` remains guarded.
+rodata fallback is gone too. `SetupLaserShock` declares its locals in the retail
+debug-record order and reuses `li`: it first holds the frame index's parity, then
+the paired leaf index. That evaluates the parity test before the shock address,
+as retail does; a fresh conditional evaluates it afterward. Boss03 has no guarded
+drafts left.
 
 Boss05 copies the complete `ccCharParamElement` in `CalcRealEx`; assigning its
 three members separately changes the copy loops. Its inferred screen dimensions,
