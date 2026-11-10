@@ -2429,8 +2429,7 @@ The selected profile is MWCC 3.0 (November 26, 2001), with
 ordinary runtime call frames retained and small-data addressing disabled.
 The unmodified released compiler reproduces `__end__catch` and
 `__throw_catch_compare` directly; 3.0.1 differs in their delay slots.
-All 17 previously matched runtime bodies remain identical. This supports
-the runtime profile without establishing the compiler for other units.
+This supports the runtime profile without establishing the compiler for other units.
 The preceding compiler context does not change runtime code or symbolic bindings
 and is omitted. The compact-number decoders and `std::terminate` remain out of line.
 `__SetupFrameInfo`
@@ -2443,16 +2442,13 @@ aggregate as 21 pairs of quadwords. The saved GPR count is signed.
 has no known purpose beyond the observed `lwc1`/`swc1` aggregate copy.
 The two assembly register-transfer entry points retain the same field offsets.
 
-Twenty-four routines match from C++; two remaining ordinary routines
-have `NON_MATCHING` drafts. Their unresolved differences include
-catch-record decoding and scheduling. `__throw` and
-`__TransferControl` retain their ABI assembly fallbacks. Retail BSS and
+Twenty-six routines match from C++. `__throw` and `__TransferControl` retain
+their ABI assembly fallbacks. Retail BSS and
 the fallback RTTI/jump tables remain assembly-backed; the terminate
 handler pointer and `what()` string are source-owned.
 
-Retail catch-block decoding includes a null-checked pointer copy whose purpose
-is unresolved. The two catch handlers remain guarded rather than crediting
-a pointer identity expression as recovered source.
+`__ThrowHandler` retains the retail catch decoder's null-checked type-pointer
+copy. Its purpose remains unresolved.
 
 The leading 12 bytes at `0x10b624` are alignment padding, with no retail
 function symbol or return instruction. The layout now models them as
