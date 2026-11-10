@@ -3163,7 +3163,7 @@ constructor's inline definition is kept separate from the shared class declarati
 
 `source/evmng.cpp` reconstructs all 51 native bodies, including the event
 condition reader and the 166-command execution loop. Its partial integration
-links 22 compiler-exact functions (3,304 retail bytes) and retains 29 guarded
+links 26 compiler-exact functions (4,344 retail bytes) and retains 25 guarded
 drafts. Compiler-only and mwccgap placeholder comparisons independently
 preserve the selected matches. The linked main image also matches retail.
 
@@ -3185,3 +3185,11 @@ by retail layouts. The shared event and menu declarations are scoped to this
 unit. `SetEnablePhase` is an inferred inline API; its name is ours. The boss08
 unit explicitly requests the distant-light API declarations that its matching
 compiler state requires.
+
+The menu ban/clear wrappers use small field-specific inline setters, following
+matched boss and item-use siblings. The camera thread owns its name literal.
+Main's symbol-name TSV now maps 55 previously anonymous call targets to their
+GCMN owners, checked against the callee names and retail function addresses.
+The standard link staging resolves these aliases to visible definitions; no
+fixed-address imports are added. This also removes call-name-only differences
+from compiler comparisons of the event manager drafts.
