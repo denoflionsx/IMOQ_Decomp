@@ -97,6 +97,7 @@ extern char* dialogOnOff;
 extern char* fountainNameStr;
 extern char* breedingMenuStr;
 extern char* shopStr;
+extern char* impItemMenuTag;
 extern char* chatMenuWarn[];
 extern char* skillMenuHelp[];
 extern char* gateMenuHelp[];
@@ -145,6 +146,8 @@ int ccGetItemPrice(int category, int id);
 ccEquipmentParam* ccGetEquipParam(int type, int id);
 ccEquipmentParam* ccGetEquipParam(int code);
 int ccGetItemIcon(int category, int id);
+int ccCheckItemUseful(int ca, int id);
+char* ccGetItemName(ccItemList* il);
 void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn);
 void ccThEquipMenu(ccTscb* tsm);
 char* ccGetItemComment(int category, int id);
@@ -2635,7 +2638,123 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SkillMenuDisp__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemMenuDisp__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ImportantItemMenu__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ImportantItemMenuDisp__10ccMenuCtrlFv);
+// Key item list with its four tabs. Items that cannot be used here are greyed out.
+void ccMenuCtrl::ImportantItemMenuDisp()
+{
+    ccMenuList* ml;
+    int n1;
+    int x;
+    ccItemList itlist[291];
+    int kn;
+    int ski;
+    char str[177];
+    int i;
+    ccItemList* il;
+    int rh;
+    int useful;
+    int y;
+
+    ml = &menuList[menu];
+    menuWindow->SetAlpha(alpha);
+    menuWindow->SetType(1);
+    menuWindow->SetPos(39.0f, 96.0f);
+    menuWindow->DispSquareTag(ml->x, ml->y, ml->page, ml->pageNum, 8);
+    if (ml->y < ml->my) {
+        menuWindow->SetPos(39.0f, 96.0f);
+        menuWindow->DispScrollBar(ml->x, ml->y, ml->dy, ml->my);
+    }
+    menuWindow->SetPos(55.0f, 64.0f);
+    menuWindow->DispButton(4);
+    x = (ml->x + 2) * 14 + 23;
+    menuWindow->SetPos(x, 64.0f);
+    menuWindow->DispButton(6);
+    menuWindow->SetColor(7);
+    menuWindow->SetAlpha(alpha);
+    menuWindow->SetCenter(0.0f, 0.0f);
+    if (kanjiAlpha > 0) {
+        menuKanji->SetClm(16, 0, 0, 1);
+        menuKanji->SetColor(7);
+        menuKanji->SetAlpha(kanjiAlpha);
+        x = (ml->page + 2) * 14 + 39;
+        menuKanji->SetPos(x, 84.0f);
+        menuKanji->MakePacket(0, 1);
+        menuKanji->Extract(ccKanjiStrSeparate(impItemMenuTag, ml->page));
+    }
+    n1 = ml->x;
+    if (ml->y < ml->my) {
+        n1--;
+    }
+    menuWindow->DispSelectCursol(39.0f, (ml->select - ml->dy) * 20 + 112, n1, ml->select + (ml->page << 8), alpha, 3);
+    SetImportantItemList(ml->page, itlist, 0);
+    if (kanjiAlpha > 0) {
+        kn = 0;
+        ski = 0;
+        settingKanji[0]->SetClm(16, 0, 0, 1);
+        settingKanji[1]->SetClm(16, 0, 0, 1);
+        font->SetType(1);
+        str[0] = 0;
+        for (i = 0; i < 291; i++) {
+            il = &itlist[i];
+            if (il->category >= 0 && ml->dy <= i) {
+                ccKanjiStrcat(str, ccGetItemName(il), 16);
+                rh = 0;
+                useful = ccCheckItemUseful(il->category, il->id);
+                if (!useful) {
+                    rh |= 1;
+                }
+                else if (game->area == 0 && il->category != 12 && (il->category != 15 || !useful)) {
+                    rh |= 1;
+                }
+                else if (useful == 2) {
+                    rh &= ~1;
+                    // The Sprite Ocarina only works in a dungeon, outside battle.
+                    if (il->category == 15 && il->id == 49) {
+                        if (game->inBattle) {
+                            rh |= 1;
+                        }
+                        else if (game->area != 1) {
+                            rh |= 1;
+                        }
+                        else if (game->area == 1 && (game->field == 13 || game->field == 67)) {
+                            rh |= 1;
+                        }
+                    }
+                    if (il->category == 15 && il->id >= 273 && il->id < 281 && game->area != 0) {
+                        rh |= 1;
+                    }
+                }
+                if (rh & 1) {
+                    settingKanji[ski]->SetColor(0);
+                    font->SetColor(0);
+                }
+                else {
+                    settingKanji[ski]->SetColor(7);
+                    font->SetColor(7);
+                }
+                settingKanji[ski]->SetAlpha(kanjiAlpha);
+                font->SetAlpha(kanjiAlpha);
+                y = (kn + ski * 8) * 20 + 112;
+                settingKanji[ski]->SetPos(67.0f, y);
+                settingKanji[ski]->MakePacket(kn, 1);
+                font->SetPos(235, y);
+                font->MakeNum(0, 2, il->num);
+                kn++;
+                if (kn >= 8) {
+                    settingKanji[ski]->Extract(str);
+                    str[0] = 0;
+                    kn = 0;
+                    ski++;
+                }
+                if (ski > 0) {
+                    break;
+                }
+            }
+        }
+        if (kn) {
+            settingKanji[ski]->Extract(str);
+        }
+    }
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit7961);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit7962);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ThrowItemMenu__10ccMenuCtrlFv);
