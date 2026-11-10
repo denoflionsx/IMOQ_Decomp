@@ -81,6 +81,11 @@ static inline unsigned int GetFrameMax(ccAnm* animation)
     return animation->anmChunk->frameMax;
 }
 
+static inline void BindEffectClut(ccEff* effect, ccStream* stream, const char* name)
+{
+    effect->tex.clutChunk = static_cast<ccClutChunk*>(stream->GetChunkAdrsF(name, 0));
+}
+
 class ccMask;
 
 class CinemaDataSet {
@@ -1593,6 +1598,30 @@ static inline void GetVelocityToward(float* velocity, float* pos, float* target,
     sceVu0RotMatrixZ(mat, mat, ccGetDirc(posP, targetP));
     sceVu0RotMatrixZ(mat, mat, -1.5707964f);
     sceVu0ApplyMatrix(velocity, mat, offset);
+}
+
+static inline void FadeBlurScale(HellSpecialExpress* effect, float scale)
+{
+    if (scale >= 1.0f) {
+        scale -= 0.001f;
+        effect->HellDataSet.blur->m_scale = scale;
+    }
+}
+
+static inline bool CanFadeBlur(unsigned int abgr)
+{
+    return abgr >= 0x30808080;
+}
+
+static inline void FadeBlurColor(HellSpecialExpress* effect, unsigned int abgr)
+{
+    abgr -= 0x1000000;
+    effect->HellDataSet.blur->m_abgr = abgr;
+}
+
+static inline void SetBlurScale(ccBossBlur* blur, float scale)
+{
+    blur->m_scale = scale;
 }
 
 // Registers an effect in the first free slot. The name is ours.
@@ -3494,7 +3523,6 @@ ccBossEffMagicalBall::~ccBossEffMagicalBall()
 }
 
 
-#ifdef NON_MATCHING
 void ccBossEffMagicalBall::InitData(float ran, float* Setpos, ccBossBlur* pblur, int (*func)(float*, int))
 {
     char* AnmStr = "ANM_ex31exp3";
@@ -3520,7 +3548,7 @@ void ccBossEffMagicalBall::InitData(float ran, float* Setpos, ccBossBlur* pblur,
     EffAnm->AnimateForward();
     Effccsc = ccStream::GetCCSAdrs("particle");
     PlaEff = new ccEff(Effccsc, PlaStr, 1);
-    PlaEff->tex.clutChunk = static_cast<ccClutChunk*>(Effccsc->GetChunkAdrsF(ClutStr, 0));
+    BindEffectClut(PlaEff, Effccsc, ClutStr);
     PlaEff->scaleX = 1.5f;
     PlaEff->scaleY = 1.5f;
     EffMode = 1;
@@ -3555,9 +3583,7 @@ void ccBossEffMagicalBall::InitData(float ran, float* Setpos, ccBossBlur* pblur,
         Mode[n] = 0;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", InitData__20ccBossEffMagicalBallFfPfP10ccBossBlurPFPfi_i);
-#endif
+
 
 #ifdef NON_MATCHING
 void ccBossEffMagicalBall::Draw()
@@ -4065,7 +4091,6 @@ int HellSpecialExpress::HellStartScene()
     return 0;
 }
 
-#ifdef NON_MATCHING
 void HellSpecialExpress::Draw()
 {
     unsigned int abgr;
@@ -4167,14 +4192,12 @@ void HellSpecialExpress::Draw()
         if (BungAnm->AnimateForward()) {
             abgr = HellDataSet.blur->m_abgr;
             scale = HellDataSet.blur->m_scale;
-            if (scale >= 1.0f) {
-                HellDataSet.blur->m_scale = scale - 0.001f;
-            }
-            if (abgr >= 0x30808080) {
-                HellDataSet.blur->m_abgr = abgr - 0x1000000;
+            FadeBlurScale(this, scale);
+            if (CanFadeBlur(abgr)) {
+                FadeBlurColor(this, abgr);
                 return;
             }
-            HellDataSet.blur->m_scale = 1.0f;
+            SetBlurScale(HellDataSet.blur, 1.0f);
             m_bEnabled = 0;
             HellDataSet.bossCam->SetMode(6, 0.0f, 0, 0);
             return;
@@ -4187,9 +4210,7 @@ void HellSpecialExpress::Draw()
         HellDataSet.bossCam->QuakeCam(damy);
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__18HellSpecialExpressFv);
-#endif
+
 
 void HellSpecialExpress::Spline(float* pos, float* p1, float* p2, float* p3, float* p4, float time)
 {
