@@ -2535,9 +2535,20 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", MakeHill__5WORLDFi);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4126);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", Generate__5WORLDFv);
 #ifdef NON_MATCHING
-// Linking needs world's small data in C; two temporaries in the UV update take swapped registers.
+// Linking needs world's small data in C.
 // VU0 conversion to signed 12-bit fixed point.
 inline long Ftoi12(float f)
+{
+    long fixed_point;
+
+    __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll32 %0, %0, 0; dsra32 %0, %0, 0"
+                     : "=r"(fixed_point)
+                     : "r"(f));
+    return fixed_point;
+}
+
+// The UV variant truncates to the 16-bit texture offset.
+inline unsigned short Ftoi12UV(float f)
 {
     long fixed_point;
 
@@ -2557,8 +2568,8 @@ inline void ObjSetUV(ccObj* o, int u, int v, ccMaterialChunk* check, int mask)
 
 inline void SetUVOf(ccObj* o, float u, float v, int n)
 {
-    unsigned short iu = Ftoi12(u);
-    unsigned short iv = Ftoi12(v);
+    unsigned short iu = Ftoi12UV(u);
+    unsigned short iv = Ftoi12UV(v);
 
     ObjSetUV(o, iu, iv, 0, n);
 }
