@@ -2,6 +2,7 @@
 #define DUNGEON_IMPL
 #define SDMNG_IMPL
 #define CCCHAR_CHECK_LEVEL_UP
+#define CCSAVEDATA_MAIL
 
 #include "include_asm.h"
 #include <math.h>
@@ -718,6 +719,43 @@ inline char EventStatus(ccSaveData* s, int id)
     return s->eventStatus[id];
 }
 
+// Inferred saved-state and party accessors; the names are ours.
+static inline int NewsState(ccSaveData* data, int id)
+{
+    return data->webnewsList[id];
+}
+
+static inline int CheckPartyMemberCall(ccSaveData* data, int member)
+{
+    return data->partyMemberCall & (1 << member);
+}
+
+static inline int CheckPartyMemberSave(ccSaveData* data, int member)
+{
+    return data->partyMemberSave & (1 << member);
+}
+
+static inline int FriendshipOf(ccSaveData* data, int id)
+{
+    return data->spcParam[id].friendship;
+}
+
+static inline int PartyNumOf(ccParty* party)
+{
+    return party->num;
+}
+
+// Shared saved-state accessors from matched common and personal code.
+static inline int CheckPartyMemberFlag(ccSaveData* data, int member)
+{
+    return data->partyMemberFlag & (1 << member);
+}
+
+static inline ccItemList* ItemListOf(ccSaveData* data, int id)
+{
+    return data->itemList[id];
+}
+
 // Inferred flag helper, following CheckPartyMemberFlag; the name is ours.
 inline unsigned long CheckEventFlag(ccSaveData* data, int grp, int num)
 {
@@ -1134,7 +1172,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvFlagGrp) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                if (saveData->eventFlag[eos->grp] & 0x4000000000000000L) {
+                if (CheckEventFlag(saveData, eos->grp, 62)) {
                     onum1++;
                 }
             }
@@ -1332,7 +1370,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
                 if (operateSet == 9 && ccCheckTarget(operateTarget)) {
-                    ccCharBaseParam* bp = operateTarget->base;
+                    ccCharBaseParam* bp = operateTarget->GetBaseParam();
                     if ((bp->type & (1 << eos->type)) && bp->id == eos->code) {
                         onum1++;
                     }
@@ -1345,7 +1383,8 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvOperate) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                if (!eos->except) {
+                int except = eos->except;
+                if (!except) {
                     if (eos->num == -1) {
                         if (!(operate & (1 << operateSet))) {
                             onum1++;
@@ -1355,7 +1394,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                         onum1++;
                     }
                 }
-                else if (eos->except == 1) {
+                else if (except == 1) {
                     if (eos->num == -1) {
                         if (operate & (1 << operateSet)) {
                             onum1++;
@@ -1378,12 +1417,12 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                 sceVu0FVECTOR posPl;
                 switch (game->GetArea()) {
                 case 0: {
-                    ccDummyPosRotChunk* dmy = (ccDummyPosRotChunk*)worldman->roottown->ccs->GetChunkAdrsF(markerEvTbl[eos->marker], 0);
+                    ccDummyPosRotChunk* dmy = EventMarker(markerEvTbl[eos->marker]);
                     sceVu0CopyVector(pos, dmy->pos);
                     break;
                 }
-                case 2:
                 case 1:
+                case 2:
                     for (int i = 0; i < 16; i++) {
                         ccEvPos* ep = &evPos[i];
                         if (ep->posnum == eos->marker) {
@@ -1399,17 +1438,17 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                 float bounds = 10.0f * eos->bounds;
                 switch (eos->comp) {
                 case 0:
-                    if (dist == bounds) {
-                        onum1++;
-                    }
-                    break;
-                case 1:
-                    if (dist >= bounds) {
+                    if (bounds == dist) {
                         onum1++;
                     }
                     break;
                 case 2:
-                    if (dist <= bounds) {
+                    if (!(bounds < dist)) {
+                        onum1++;
+                    }
+                    break;
+                case 1:
+                    if (bounds <= dist) {
                         onum1++;
                     }
                     break;
@@ -1444,7 +1483,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvMail) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                int msg = saveData->mailList[eos->msg];
+                int msg = saveData->GetMailStatus(eos->msg);
                 if (msg == 4 || msg == 5 || msg == 6) {
                     onum1++;
                 }
@@ -1456,7 +1495,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvMail) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                if (saveData->mailList[eos->msg] == 4) {
+                if (saveData->GetMailStatus(eos->msg) == 4) {
                     onum1++;
                 }
             }
@@ -1467,7 +1506,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvMail) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                if (saveData->mailList[eos->msg] == 5) {
+                if (saveData->GetMailStatus(eos->msg) == 5) {
                     onum1++;
                 }
             }
@@ -1478,7 +1517,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvMail) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                if (saveData->mailList[eos->msg] == 6) {
+                if (saveData->GetMailStatus(eos->msg) == 6) {
                     onum1++;
                 }
             }
@@ -1489,7 +1528,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvNews) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                if (saveData->webnewsList[eos->news] == 3) {
+                if (NewsState(saveData, eos->news) == 3) {
                     onum1++;
                 }
             }
@@ -1501,7 +1540,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
                 if (eos->code == -1) {
-                    if (ccPartyManager.num >= 2) {
+                    if (PartyNumOf(&ccPartyManager) >= 2) {
                         onum1++;
                     }
                 }
@@ -1517,7 +1556,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
                 if (eos->code == -1) {
-                    if (ccPartyManager.num < 2) {
+                    if (PartyNumOf(&ccPartyManager) < 2) {
                         onum1++;
                     }
                 }
@@ -1532,7 +1571,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvMember) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                if (ccPartyManager.num == 2 && ccPartyManager.CheckMemberID(eos->code) != -1) {
+                if (PartyNumOf(&ccPartyManager) == 2 && ccPartyManager.CheckMemberID(eos->code) != -1) {
                     onum1++;
                 }
             }
@@ -1558,7 +1597,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvMember) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                if (saveData->partyMemberCall & (1 << eos->code)) {
+                if (CheckPartyMemberCall(saveData, eos->code)) {
                     onum1++;
                 }
             }
@@ -1571,17 +1610,18 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                 onum0++;
                 ccEntryObj* lobj = 0;
                 int num = 0;
-                switch (eos->type) {
+                int type = eos->type;
+                switch (type) {
                 case 2:
                     for (int i = 0; i < 5; i++) {
-                        if (eos->code == ccSpcManager.registry[i].id) {
+                        if (eos->code == RegistryIDOf(&ccSpcManager, i)) {
                             onum1++;
                             break;
                         }
                     }
                     break;
-                case 5:
                 case 6:
+                case 5:
                     lobj = g_entCtrl->enHead;
                     num = g_entCtrl->enNum;
                     break;
@@ -1592,19 +1632,19 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                 case 7:
                     if (bossEntry == eos->code) {
                         ccTscb* tscb = bossTscb;
-                        if (tscb && tscb->param[0] == 0) {
+                        if (tscb && GetParam(tscb, 0) == 0) {
                             onum1++;
                         }
                     }
                     break;
                 }
-                if (eos->type != 2 && eos->type != 7) {
+                if (type != 2 && type != 7) {
                     int en = 0;
                     if (num) {
                         for (int i = 0; i < num; i++) {
-                            ccCharBaseParam* bp = lobj->base;
-                            if ((bp->type & (1 << eos->type)) && bp->id == eos->code) {
-                                en = 1;
+                            ccCharBaseParam* bp = lobj->GetBaseParam();
+                            if ((bp->type & (1 << type)) && bp->id == eos->code) {
+                                en++;
                                 break;
                             }
                             lobj = lobj->next;
@@ -1624,9 +1664,10 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                 onum0++;
                 ccEntryObj* lobj = 0;
                 int num = 0;
-                switch (eos->type) {
-                case 5:
+                int type = eos->type;
+                switch (type) {
                 case 6:
+                case 5:
                     lobj = g_entCtrl->enHead;
                     num = g_entCtrl->enNum;
                     break;
@@ -1637,19 +1678,19 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                 case 7:
                     if (bossEntry == eos->code) {
                         ccTscb* tscb = bossTscb;
-                        if (tscb && tscb->param[0] != 0) {
+                        if (tscb && GetParam(tscb, 0) != 0) {
                             onum1++;
                         }
                     }
                     break;
                 }
-                if (eos->type != 7) {
+                if (type != 7) {
                     int en = 0;
                     if (num) {
                         for (int i = 0; i < num; i++) {
-                            ccCharBaseParam* bp = lobj->base;
-                            if ((bp->type & (1 << eos->type)) && bp->id == eos->code) {
-                                en = 1;
+                            ccCharBaseParam* bp = lobj->GetBaseParam();
+                            if ((bp->type & (1 << type)) && bp->id == eos->code) {
+                                en++;
                                 break;
                             }
                             lobj = lobj->next;
@@ -1666,8 +1707,8 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
                 int ret = 0;
-                if (!ccCheckActiveObject()) {
-                    ret = 1;
+                if (ccCheckActiveObject() == 0) {
+                    ret++;
                 }
                 if (!ret) {
                     ccEntryObj* lobj = g_entCtrl->gimHead;
@@ -1708,64 +1749,73 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvItem) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                ccItemList* il = saveData->itemList[eos->code];
+                ccItemList* il;
                 int ret = 0;
-                if (!eos->num && (eos->comp == 2 || eos->comp == 0)) {
+                int num = eos->num;
+                if (!num && (eos->comp == 2 || eos->comp == 0)) {
+                    il = ItemListOf(saveData, eos->code);
                     for (int i = 0; i < 40; i++, il++) {
                         if (il->category == eos->category && il->id == eos->id) {
-                            ret = 1;
+                            ret++;
                             break;
                         }
                     }
-                    if (!eos->code && !ret && eos->category == 15 && saveData->impItemList[eos->id] > 0) {
-                        ret = 1;
+                    if (!eos->code && !ret) {
+                        char* imp = saveData->impItemList;
+                        if (eos->category == 15 && imp[eos->id] > 0) {
+                            break;
+                        }
                     }
                     if (!ret) {
                         onum1++;
                     }
                 }
                 else {
+                    il = ItemListOf(saveData, eos->code);
                     for (int i = 0; i < 40; i++, il++) {
                         if (il->category == eos->category && il->id == eos->id) {
                             switch (eos->comp) {
                             case 0:
-                                if (il->num == eos->num) {
-                                    ret = 1;
+                                if (il->num == num) {
+                                    ret++;
                                 }
                                 break;
                             case 1:
-                                if (il->num >= eos->num) {
-                                    ret = 1;
+                                if (il->num >= num) {
+                                    ret++;
                                 }
                                 break;
                             case 2:
-                                if (il->num <= eos->num) {
-                                    ret = 1;
+                                if (il->num <= num) {
+                                    ret++;
                                 }
                                 break;
                             }
                             break;
                         }
                     }
-                    if (!eos->code && !ret && eos->category == 15) {
-                        char* imp = &saveData->impItemList[eos->id];
-                        if (*imp > 0) {
-                            switch (eos->comp) {
-                            case 0:
-                                if (*imp == eos->num) {
-                                    ret++;
+                    if (!eos->code && !ret) {
+                        char* imp = saveData->impItemList;
+                        if (eos->category == 15) {
+                            imp += eos->id;
+                            if (*imp > 0) {
+                                switch (eos->comp) {
+                                case 0:
+                                    if (*imp == num) {
+                                        ret++;
+                                    }
+                                    break;
+                                case 1:
+                                    if (*imp >= num) {
+                                        ret++;
+                                    }
+                                    break;
+                                case 2:
+                                    if (*imp <= num) {
+                                        ret++;
+                                    }
+                                    break;
                                 }
-                                break;
-                            case 1:
-                                if (*imp >= eos->num) {
-                                    ret++;
-                                }
-                                break;
-                            case 2:
-                                if (*imp <= eos->num) {
-                                    ret++;
-                                }
-                                break;
                             }
                         }
                     }
@@ -1781,7 +1831,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvOpenFriendship) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                int num = saveData->spcParam[eos->code].friendship;
+                int num = FriendshipOf(saveData, eos->code);
                 switch (eos->comp) {
                 case 0:
                     if (num == eos->num) {
@@ -1833,7 +1883,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvMember) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                if (saveData->partyMemberFlag & (1 << eos->code)) {
+                if (CheckPartyMemberFlag(saveData, eos->code)) {
                     onum1++;
                 }
             }
@@ -1844,7 +1894,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvMember) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                if (saveData->partyMemberSave & (1 << eos->code)) {
+                if (CheckPartyMemberSave(saveData, eos->code)) {
                     onum1++;
                 }
             }

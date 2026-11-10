@@ -3368,3 +3368,14 @@ record with `eos + 1`. Assigning then incrementing the original cursor coalesces
 it with the argument; advancing the short cursor by `sizeof` instead of the
 record pointer also changes the native cursor source register. Its condition
 dispatch table is emitted by the compiled function.
+
+The guarded `CheckOpen` uses the shared mail-status, marker, registry-ID,
+base-parameter, party-flag, and item-list APIs. News, party-count, friendship,
+and remaining party-mask readers are inferred counterparts; their names are
+ours. Script type, exclusion, and item-count caches hold promoted integers
+between tests; their local names are inferred and may represent inline values.
+Its distance comparison cases appear in order zero, two, one. The second case
+uses `!(bounds < dist)`, preserving the native unordered result. Important-item
+presence leaves the condition case directly, and `ccCheckActiveObject() == 0`
+retains the native byte mask. The draft now has the native instruction sequence
+and size, but register assignments still differ; it remains an assembly fallback.
