@@ -1150,8 +1150,7 @@ static inline char ParticleAnm(int t)
 }
 
 #ifdef NON_MATCHING
-// Draft: the table address stays in a saved register (one extra) and the retry loop's
-// branch layout differs.
+// Draft: the table address stays in a saved register across the drawable calls.
 // Picks the particle's texture (recoloured variants share a base texture through a
 // CLUT), optionally offsets it by a random pattern, and creates its drawable.
 void ccParticle::Setup(ccParticleGenerator* genPtr, int pTex, int patNum, int distCheck)
@@ -1175,256 +1174,254 @@ void ccParticle::Setup(ccParticleGenerator* genPtr, int pTex, int patNum, int di
         killFlag = 0;
         syncFlag = 0;
     }
-    for (;;) {
-        switch (pTex) {
-        case 101:
-        case 102:
-        case 103:
-        case 104:
-        case 105:
-        case 106:
-        case 107:
-        case 108:
-            texture = 0;
-            orgCLUT = 101;
-            break;
-        case 109:
-        case 110:
-        case 111:
-        case 112:
-        case 113:
-        case 114:
-        case 115:
-        case 116:
-        case 117:
-            texture = 1;
-            orgCLUT = 109;
-            break;
-        case 118:
-        case 119:
-        case 120:
-        case 121:
-        case 122:
-        case 123:
-        case 124:
-            texture = 2;
-            orgCLUT = 118;
-            break;
-        case 125:
-        case 126:
-        case 127:
-        case 128:
-        case 129:
-        case 130:
-        case 131:
-            texture = 3;
-            orgCLUT = 125;
-            break;
-        case 132:
-        case 133:
-            texture = 4;
-            orgCLUT = 132;
-            break;
-        case 134:
-        case 135:
-        case 136:
-        case 137:
-        case 138:
-        case 139:
-        case 140:
-            texture = 5;
-            orgCLUT = 134;
-            break;
-        case 141:
-        case 142:
-            texture = 6;
-            orgCLUT = 141;
-            break;
-        case 143:
-        case 144:
-        case 145:
-        case 146:
-        case 147:
-            texture = 7;
-            orgCLUT = 143;
-            break;
-        case 148:
-        case 149:
-            texture = 8;
-            orgCLUT = 148;
-            break;
-        case 150:
-        case 151:
-        case 152:
-        case 153:
-            texture = 9;
-            orgCLUT = 150;
-            break;
-        case 154:
-        case 155:
-            texture = 10;
-            orgCLUT = 154;
-            break;
-        case 156:
-        case 157:
-        case 158:
-            texture = 11;
-            orgCLUT = 156;
-            break;
-        case 159:
-        case 160:
-            texture = 12;
-            orgCLUT = 159;
-            break;
-        case 161:
-        case 162:
-        case 163:
-        case 164:
-        case 165:
-        case 166:
-        case 167:
-            texture = 32;
-            orgCLUT = 161;
-            break;
-        case 168:
-        case 169:
-        case 170:
-        case 171:
-        case 172:
-        case 173:
-        case 174:
-            texture = 33;
-            orgCLUT = 168;
-            break;
-        case 175:
-        case 176:
-        case 177:
-        case 178:
-        case 179:
-        case 180:
-        case 181:
-            texture = 35;
-            orgCLUT = 175;
-            break;
-        case 182:
-        case 183:
-            texture = 38;
-            orgCLUT = 182;
-            break;
-        case 184:
-        case 185:
-            texture = 39;
-            orgCLUT = 184;
-            break;
-        case 186:
-        case 187:
-            texture = 40;
-            orgCLUT = 186;
-            break;
-        case 188:
-        case 189:
-            texture = 41;
-            orgCLUT = 188;
-            break;
-        case 190:
-        case 191:
-        case 192:
-        case 193:
-        case 194:
-        case 195:
-        case 196:
-            texture = 42;
-            orgCLUT = 190;
-            break;
-        case 197:
-        case 198:
-        case 199:
-        case 200:
-        case 201:
-        case 202:
-        case 203:
-            texture = 43;
-            orgCLUT = 197;
-            break;
-        case 204:
-        case 205:
-        case 206:
-        case 207:
-        case 208:
-        case 209:
-            texture = 44;
-            orgCLUT = 204;
-            break;
-        case 210:
-        case 211:
-        case 212:
-        case 213:
-        case 214:
-        case 215:
-        case 216:
-            texture = 46;
-            orgCLUT = 210;
-            break;
-        case 217:
-        case 218:
-        case 219:
-        case 220:
-        case 221:
-        case 222:
-        case 223:
-            texture = 47;
-            orgCLUT = 217;
-            break;
-        case 224:
-        case 225:
-        case 226:
-        case 227:
-        case 228:
-        case 229:
-        case 230:
-            texture = 50;
-            orgCLUT = 224;
-            break;
-        case 231:
-        case 232:
-        case 233:
-        case 234:
-        case 235:
-        case 236:
-            texture = 57;
-            orgCLUT = 143;
-            break;
-        case 238:
-        case 239:
-        case 240:
-        case 241:
-        case 242:
-            texture = 59;
-            orgCLUT = 238;
-            break;
-        case 243:
-        case 244:
-            texture = 84;
-            orgCLUT = 243;
-            break;
-        case 91:
-        case 92:
-        case 93:
-        case 94:
-        case 95:
-        case 96:
-        case 97:
-        case 98:
-        case 99:
-        case 100:
-        default:
-            texture = pTex;
-            orgCLUT = 0;
-            break;
-        }
-        if (rt || !patNum) {
-            break;
-        }
+retry:
+    switch (pTex) {
+    case 101:
+    case 102:
+    case 103:
+    case 104:
+    case 105:
+    case 106:
+    case 107:
+    case 108:
+        texture = 0;
+        orgCLUT = 101;
+        break;
+    case 109:
+    case 110:
+    case 111:
+    case 112:
+    case 113:
+    case 114:
+    case 115:
+    case 116:
+    case 117:
+        texture = 1;
+        orgCLUT = 109;
+        break;
+    case 118:
+    case 119:
+    case 120:
+    case 121:
+    case 122:
+    case 123:
+    case 124:
+        texture = 2;
+        orgCLUT = 118;
+        break;
+    case 125:
+    case 126:
+    case 127:
+    case 128:
+    case 129:
+    case 130:
+    case 131:
+        texture = 3;
+        orgCLUT = 125;
+        break;
+    case 132:
+    case 133:
+        texture = 4;
+        orgCLUT = 132;
+        break;
+    case 134:
+    case 135:
+    case 136:
+    case 137:
+    case 138:
+    case 139:
+    case 140:
+        texture = 5;
+        orgCLUT = 134;
+        break;
+    case 141:
+    case 142:
+        texture = 6;
+        orgCLUT = 141;
+        break;
+    case 143:
+    case 144:
+    case 145:
+    case 146:
+    case 147:
+        texture = 7;
+        orgCLUT = 143;
+        break;
+    case 148:
+    case 149:
+        texture = 8;
+        orgCLUT = 148;
+        break;
+    case 150:
+    case 151:
+    case 152:
+    case 153:
+        texture = 9;
+        orgCLUT = 150;
+        break;
+    case 154:
+    case 155:
+        texture = 10;
+        orgCLUT = 154;
+        break;
+    case 156:
+    case 157:
+    case 158:
+        texture = 11;
+        orgCLUT = 156;
+        break;
+    case 159:
+    case 160:
+        texture = 12;
+        orgCLUT = 159;
+        break;
+    case 161:
+    case 162:
+    case 163:
+    case 164:
+    case 165:
+    case 166:
+    case 167:
+        texture = 32;
+        orgCLUT = 161;
+        break;
+    case 168:
+    case 169:
+    case 170:
+    case 171:
+    case 172:
+    case 173:
+    case 174:
+        texture = 33;
+        orgCLUT = 168;
+        break;
+    case 175:
+    case 176:
+    case 177:
+    case 178:
+    case 179:
+    case 180:
+    case 181:
+        texture = 35;
+        orgCLUT = 175;
+        break;
+    case 182:
+    case 183:
+        texture = 38;
+        orgCLUT = 182;
+        break;
+    case 184:
+    case 185:
+        texture = 39;
+        orgCLUT = 184;
+        break;
+    case 186:
+    case 187:
+        texture = 40;
+        orgCLUT = 186;
+        break;
+    case 188:
+    case 189:
+        texture = 41;
+        orgCLUT = 188;
+        break;
+    case 190:
+    case 191:
+    case 192:
+    case 193:
+    case 194:
+    case 195:
+    case 196:
+        texture = 42;
+        orgCLUT = 190;
+        break;
+    case 197:
+    case 198:
+    case 199:
+    case 200:
+    case 201:
+    case 202:
+    case 203:
+        texture = 43;
+        orgCLUT = 197;
+        break;
+    case 204:
+    case 205:
+    case 206:
+    case 207:
+    case 208:
+    case 209:
+        texture = 44;
+        orgCLUT = 204;
+        break;
+    case 210:
+    case 211:
+    case 212:
+    case 213:
+    case 214:
+    case 215:
+    case 216:
+        texture = 46;
+        orgCLUT = 210;
+        break;
+    case 217:
+    case 218:
+    case 219:
+    case 220:
+    case 221:
+    case 222:
+    case 223:
+        texture = 47;
+        orgCLUT = 217;
+        break;
+    case 224:
+    case 225:
+    case 226:
+    case 227:
+    case 228:
+    case 229:
+    case 230:
+        texture = 50;
+        orgCLUT = 224;
+        break;
+    case 231:
+    case 232:
+    case 233:
+    case 234:
+    case 235:
+    case 236:
+        texture = 57;
+        orgCLUT = 143;
+        break;
+    case 238:
+    case 239:
+    case 240:
+    case 241:
+    case 242:
+        texture = 59;
+        orgCLUT = 238;
+        break;
+    case 243:
+    case 244:
+        texture = 84;
+        orgCLUT = 243;
+        break;
+    case 91:
+    case 92:
+    case 93:
+    case 94:
+    case 95:
+    case 96:
+    case 97:
+    case 98:
+    case 99:
+    case 100:
+    default:
+        texture = pTex;
+        orgCLUT = 0;
+        break;
+    }
+    if (!rt && patNum) {
         texOffset = rand() % patNum;
         if (!particleTbl[texture].style) {
             if (particleTbl[texture].anm == 0 || particleTbl[texture].anm == 1) {
@@ -1435,6 +1432,7 @@ void ccParticle::Setup(ccParticleGenerator* genPtr, int pTex, int patNum, int di
             pTex += texOffset;
         }
         rt = 1;
+        goto retry;
     }
     anmPat = 0;
     texID = pTex;
