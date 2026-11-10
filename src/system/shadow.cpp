@@ -185,9 +185,36 @@ extern unsigned long alphaBlendTbl[];
 
 static void FillTexBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char tw, unsigned char th, unsigned int color, int alpha, unsigned int mask);
 
-class ccShadowPolyWork;
-class ccShadowVertWork;
-class ccShadowWork;
+class ccShadowPolyWork {
+public:
+    /* 0x0 */ signed short id1;
+    /* 0x2 */ signed short id2;
+    /* 0x4 */ signed short id3;
+    /* 0x6 */ signed short nid;
+}; /* size 0x8 */
+
+class ccShortVector3 {
+public:
+    /* 0x0 */ signed short x;
+    /* 0x2 */ signed short y;
+    /* 0x4 */ signed short z;
+}; /* size 0x6 */
+
+class ccShadowVertWork {
+public:
+    /* 0x0 */ ccShortVector3 vec;
+    /* 0x6 */ signed short nid;
+}; /* size 0x8 */
+
+// One mesh edge: its two vertices and the normals of the polygons that share it.
+class ccShadowWork {
+public:
+    /* 0x00 */ signed short flag;
+    /* 0x04 */ signed int id1;
+    /* 0x08 */ signed int id2;
+    /* 0x0C */ signed int idn1;
+    /* 0x10 */ signed int idn2;
+}; /* size 0x14 */
 
 class Spad00 {
 public:
@@ -276,6 +303,27 @@ inline void OuterProductIVector(int* dst, int* a, int* b)
     dst[2] = z;
 }
 
+// Inferred inline APIs; the names are ours. The normals are 12-bit fixed point,
+// so the cross product is shifted back.
+inline void OuterProductIVector12(int* dst, int* a, int* b)
+{
+    long x = (long)a[1] * (long)b[2] - (long)a[2] * (long)b[1];
+    long y = (long)a[2] * (long)b[0] - (long)a[0] * (long)b[2];
+    long z = (long)a[0] * (long)b[1] - (long)a[1] * (long)b[0];
+
+    dst[0] = x >> 12;
+    dst[1] = y >> 12;
+    dst[2] = z >> 12;
+}
+
+inline void ShortToIVector(int* dst, ccShortVector3* v)
+{
+    dst[0] = v->x;
+    dst[1] = v->y;
+    dst[2] = v->z;
+    dst[3] = 1;
+}
+
 static int SetShadowNormal2(Spad00* s)
 {
     int i;
@@ -313,7 +361,61 @@ static int SetShadowNormal2(Spad00* s)
     return s->nNum++;
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/system/shadow", SetShadowWork2__FP6Spad00iP12ccChunkIndex);
+static void SetShadowWork2(Spad00* s, int nNum, ccChunkIndex*)
+{
+    int i;
+
+    ShortToIVector(s->iv1, &s->vTbl[s->id1].vec);
+    ShortToIVector(s->iv2, &s->vTbl[s->id2].vec);
+    ShortToIVector(s->iv3, &s->vTbl[s->id3].vec);
+    s->iv2[0] = s->iv2[0] - s->iv1[0];
+    s->iv2[1] = s->iv2[1] - s->iv1[1];
+    s->iv2[2] = s->iv2[2] - s->iv1[2];
+    s->iv2[3] = s->iv2[3] - s->iv1[3];
+    s->iv3[0] = s->iv3[0] - s->iv1[0];
+    s->iv3[1] = s->iv3[1] - s->iv1[1];
+    s->iv3[2] = s->iv3[2] - s->iv1[2];
+    s->iv3[3] = s->iv3[3] - s->iv1[3];
+    for (i = 0; i < s->wNum; i++) {
+        if (s->wTbl[i].flag == 0 && s->id1 == s->wTbl[i].id2 && s->id2 == s->wTbl[i].id1) {
+            if (nNum == s->wTbl[i].idn1) {
+                s->nf2++;
+                if (i == s->wNum - 1) {
+                    s->wNum--;
+                }
+                else {
+                    s->wNum--;
+                    s->wTbl[i] = s->wTbl[s->wNum];
+                }
+                return;
+            }
+            CopyIVector(s->in1, s->inTbl[s->wTbl[i].idn1]);
+            if ((long)s->in1[0] * (long)s->iv3[0] + (long)s->in1[1] * (long)s->iv3[1] + (long)s->in1[2] * (long)s->iv3[2] < 0) {
+                s->nf0++;
+                OuterProductIVector12(s->in1, s->in1, s->in);
+                s->in1[3] = 1;
+                s->wTbl[i].idn2 = s->wTbl[i].idn1;
+                s->wTbl[i].idn1 = nNum;
+                return;
+            }
+            else {
+                s->nf1++;
+                OuterProductIVector12(s->in1, s->in, s->in1);
+                s->in1[3] = 1;
+                s->wTbl[i].idn2 = s->wTbl[i].idn1;
+                s->wTbl[i].idn1 = nNum;
+                return;
+            }
+        }
+    }
+    s->wTbl[s->wNum].flag = 0;
+    s->wTbl[s->wNum].id1 = s->id1;
+    s->wTbl[s->wNum].id2 = s->id2;
+    s->wTbl[s->wNum].idn1 = nNum;
+    s->wTbl[s->wNum].idn2 = -1 - nNum;
+    s->wNum++;
+}
+
 INCLUDE_ASM("asm/main/nonmatchings/system/shadow", DecodeShadowModel__FP11ccMmatChunkP12ccChunkIndexP14ccStreamReaderR14ccVertexMinMum);
 INCLUDE_ASM("asm/main/nonmatchings/system/shadow", Draw__13ccShadowModelFP16ccDrawModelParam);
 void ccShadowPacket::SetShadowGSReg(ccLayer* layer, short tbp0, short zbp0, short tpsm, unsigned char tw, unsigned char th)
