@@ -395,12 +395,14 @@ void ccParticleHeal(ccChar* cp, int);
 int ccCheckObjectSize(ccChar* cp);
 int checkEffAbilityColor(int ab);
 void ccTransPosW2P(float* p, float* w);
+float ccLandHitCheck(float* p, unsigned int mask);
 void ccTransPosP2W(float* w, float* p);
 ccParticle* ccParticleSetup(int t, float* pos, int life, int x, ccParticleGenerator* gp);
 int ccCheckTarget(ccChar* cp);
 ccEffect* ccNewEffect(int e);
 ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level);
 ccEffect* effWoodFragment(float* p, float* d, float v, float r, int n, int c);
+ccEffect* effSkillExecRing(ccChar* tp, float* ofst, int atr, int flag);
 ccEffect* effEggshellFragment(float* p, float* d, float v, float r, int n, int c);
 ccEffect* effPotFragment(float* p, float* d, float v, float r, int n, int c);
 ccEffect* effBoneFragment(float* p, float* d, float v, float r, int n, int c);
@@ -645,7 +647,6 @@ INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit2584);
 INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit2594);
 INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit3610);
 int effDungeonEntranceColor[7] = { -1, 0x66, 0x67, 0x68, 0x69, 0x6A, 0x6B };
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit6449);
 
 
 void ccSetQuaternion(float* q, float* v, float w)
@@ -2633,7 +2634,80 @@ ccEffect* effSkillStart(ccChar* tp, int id, int item, int sw)
 }
 
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", effSkillStart__FP6ccCharP12ccSkillParamii);
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effSkillStartEffect__FP6ccCharii);
+ccEffect* effSkillStartEffect(ccChar* tp, int atr, int sw)
+{
+    ccParticleGenerator* gp;
+    ccEffect* eff;
+    float pos[4];
+    int p1;
+
+    if (sw) {
+        p1 = 0xB2;
+    }
+    else {
+        p1 = 0xA4;
+    }
+    switch (atr & 0xFC) {
+    case 0x4:
+        break;
+    case 0x8:
+        p1 += 1;
+        break;
+    case 0x10:
+        p1 += 2;
+        break;
+    case 0x20:
+        p1 += 3;
+        break;
+    case 0x40:
+        p1 += 4;
+        break;
+    case 0x80:
+        p1 += 5;
+        break;
+    default:
+        p1 += 6;
+        break;
+    }
+    gp = new ccParticleGenerator(&particleGeneratorTbl[p1], 0, 0, 0, 0);
+    if (gp) {
+        ZeroVector(pos);
+        if (sw) {
+            pos[2] = tp->base->height;
+        }
+        sceVu0CopyVector(gp->offset, pos);
+        SetSyncPos(gp, PosOf(tp));
+        startParticleGenerator(gp);
+    }
+    ZeroVector(pos);
+    pos[2] = tp->base->height;
+    effSkillExecRing(tp, pos, atr, sw);
+    if (sw) {
+        p1 = -13;
+    }
+    else {
+        p1 = -12;
+    }
+    eff = effc->NewEffect(p1, 0);
+    if (eff) {
+        eff->lifeTime = 7;
+        eff->param = atr;
+        eff->flags = 1;
+        sceVu0CopyVector(eff->offset, pos);
+        eff->targetPtr = tp;
+        sceVu0CopyVector(eff->posT, eff->targetPtr->pos);
+    }
+    effSkillExecForceRing2(tp, atr, sw);
+    effSkillExecForceRing(tp, atr, sw);
+    sceVu0CopyVector(pos, tp->pos);
+    if (tp->base->type & 0x0700000F) {
+        ccSeOn3D(0x68, pos);
+    }
+    else if (tp->base->type & 0xE0) {
+        ccSeOn3D(0x9F, pos);
+    }
+    return eff;
+}
 ccEffect* effSkillTornadeRings(ccChar* tp, int atr, int level)
 {
     float tt[4];
@@ -3279,7 +3353,61 @@ ccEffect* effSBStackNum(float* p)
     return eff;
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effTCDrillMissile__FPfPfi);
+ccEffect* effTCDrillMissile(float* p, float* c, int size)
+{
+    ccEffect* eff;
+    ccAnm* ap;
+    float r[4];
+    short ds;
+    short dd;
+    int i;
+    int tcdMax = 5;
+    float zd;
+    float rd;
+    float tcdRadius[3] = { 300.0f, 400.0f, 500.0f };
+
+    sceVu0SubVector(r, c, p);
+    r[2] = atan2f(r[1], r[0]);
+    ds = RAD2DEG(r[2]);
+    size %= 3;
+    for (i = 0; i < tcdMax; i++) {
+        eff = effc->NewEffect(168, 0);
+        if (eff) {
+            ZeroVector(r);
+            dd = (i << 16) / tcdMax;
+            r[2] = DEG2RAD(ds + dd + 0x4000);
+            rd = DEG2RAD(ds + dd + 0x8000);
+            p[0] = tcdRadius[size] * cosf(rd);
+            p[1] = tcdRadius[size] * sinf(rd);
+            sceVu0AddVector(p, p, c);
+            p[2] += 300.0f;
+            p[3] = 1.0f;
+            zd = p[2];
+            p[2] = ccLandHitCheck(p, 0x20000001);
+            if (zd == p[2]) {
+                p[2] = zd - 300.0f;
+            }
+            p[2] += -96.5f;
+            sceVu0CopyVector(eff->pos, p);
+            sceVu0CopyVector(eff->posT, c);
+            sceVu0CopyVector(eff->rot, r);
+            eff->scale[3] = tcdRadius[size];
+            eff->temp[3].i = (eff->sn % 5) * 5 + 1;
+            eff->param = RAD2DEG(rd);
+            eff->zyxFlag = 0;
+            ap = new ccAnm;
+            ap->SetAnm(effTCDrillNut, 0);
+            ap->SetShadowSw(1);
+            eff->temp[0].i = (int)ap;
+            ap = new ccAnm;
+            ap->SetAnm(effTCDrillAct, 0);
+            ap->SetShadowSw(1);
+            eff->temp[1].i = (int)ap;
+            eff->temp[2].i = i;
+        }
+    }
+    return eff;
+}
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", MainStr__8ccEffectFv);
 int effCheckAttributeGuardEntry(ccChar* tp)
 {
