@@ -2698,7 +2698,60 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PartyInMenuT__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GateMenuT__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtNewMenuT__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PersonalMenuTS__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SkillMenuT__10ccMenuCtrlFv);
+// Tutorial skill menu: only the first skill on the third page is accepted.
+void ccMenuCtrl::SkillMenuT()
+{
+    ccMenuList* ml;
+    short sl[20];
+    ccEvMsgData* em;
+    int x;
+
+    ml = &menuList[menu];
+    if (saveData->parodyFlag) {
+        em = evMsgTblM1p[3];
+    }
+    else {
+        em = evMsgTblM1[3];
+    }
+    switch (proccess) {
+    case 0:
+        cmndTargetFix = 1;
+        ccChangeCmndTarget(0);
+        exceptionDisp = 1;
+        ml->pageNum = 5;
+        ml->select = 0;
+        ml->page = 0;
+        bgStatus = 1;
+        OpenEvMsg(&em[35], em[35].name, 3, 35);
+        waitCount = 0;
+        proccess++;
+        break;
+    case 1:
+        if (waitCount++ > 10) {
+            proccess++;
+        }
+        break;
+    case 2:
+        x = ml->page;
+        SelectScr(ml->pageNum, 0, 0);
+        if (x != ml->page) {
+            kanjiAlpha = -24;
+        }
+        SetSkillList(0, ml->page, sl, 1);
+        if (ccSys->pad[0].push & saveData->assignPADok) {
+            if (ml->page == 2 && ml->select == 0) {
+                ccEvVoiceStop();
+                ccSeOn(18);
+                ccMsg->Close();
+                ChangeMenu(82);
+            }
+            else {
+                ccSeOn(20);
+            }
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TargetMenuT__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ChatMenuT__10ccMenuCtrlFv);
 // Tutorial treasure box: explains the box, then opens it on the action button.
