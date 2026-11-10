@@ -2760,6 +2760,24 @@ the cover loop: assigning in both loops merges each pair into one register
 candidate, and the cover loop's temporaries then keep the first loop's index out
 of `v1`. `lp` is declared last, as the debug records list it.
 
+`DrawCircleOnMiniMap` sets the dot texture inside the field-map test; the
+test's branch lands after those stores. Its icon position goes through
+`MiniMapPos` after both raw cell values are read, which leaves `circleX` and
+`circleY` without registers as in retail. `x` is doubled and then mirrored in
+two statements, as `DrawLakeOnMiniMap` does: the extra definition and use raise
+its spill cost above the map-table pointers, so `ypos` is spilled in its place
+and `x` keeps the first saved register. The function's `posofs` initializer is
+now emitted by the compiler, so the later initializer fallbacks sit after it.
+
+`DrawLakeOnMiniMap` and `DrawDungeonOnMiniMap` write the player-relative x as
+`x + (int)(subx - 80) - 9`. Retail subtracts 80 and the icon offset in separate
+instructions; without the cast the parser folds every spelling of the sum into
+one constant. The dungeon icon repeats that expression for its second sprite
+instead of holding it in `circleX`, which the debug records leave without a
+register, and its table branch reads both raw cells before mapping them, as the
+circle does. It also sets the alpha again for the second sprite of that branch,
+and declares `circleX`, `circleY`, `pos` ahead of `x`, `y`, `i`.
+
 ### Player virtual methods and literal fallbacks
 
 The retail `ccSpcChar` and `ccPlayer` vtables contain only `CheckAction` after
@@ -3075,7 +3093,7 @@ overwriting the start of the adjacent fountain records.
 ### Boss effect integration
 
 `source/bosseff.cpp` reconstructs all 214 native bodies. Its partial integration
-links 204 compiler-exact functions and retains 10 guarded drafts. Both the raw
+links 205 compiler-exact functions and retains 9 guarded drafts. Both the raw
 compiler comparison and the mwccgap placeholder compilation preserve the matches.
 The 72-entry cinema-name table and its strings are source-owned with relocatable
 pointers. Cinema setup also owns its three field-specific CCS names. The remaining

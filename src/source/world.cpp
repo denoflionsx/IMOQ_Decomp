@@ -432,29 +432,6 @@ static FIELDMAPICON* BaseIconTBL[11] = { FA_BASEOBJECT, FB_BASEOBJECT, FC_BASEOB
 static FIELDMAPICON* TreeIconTBL[11] = { FA_TREEOBJECT, FB_TREEOBJECT, FC_TREEOBJECT, FD_TREEOBJECT, 0, FG_TREEOBJECT, FH_TREEOBJECT, FI_TREEOBJECT, FK_TREEOBJECT, FM_TREEOBJECT, FP_TREEOBJECT };
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", field_i_etcObj);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", field_c_etcObj);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2619);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2683_6587B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2774_658800);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit3488);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit3489);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit3567);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4173);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4525);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", rot2$4526);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", rot3$4527);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4936);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4937);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4968);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4976);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4984);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4992);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5000);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5005_658990);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5010);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5015);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5020);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5028);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5036);
 
 
 // Converts a field cell index to a minimap pixel coordinate across the two map halves.
@@ -546,8 +523,6 @@ void WORLD::DrawSubObjectOnMiniMap(int subx, int suby, int* xpos, int* ypos, flo
     }
 }
 
-#ifdef NON_MATCHING
-// The player-relative x offset keeps 80 and 9 separate in retail.
 void WORLD::DrawLakeOnMiniMap(int subx, int suby, int* xpos, int* ypos)
 {
     float pos[4];
@@ -571,7 +546,8 @@ void WORLD::DrawLakeOnMiniMap(int subx, int suby, int* xpos, int* ypos)
         x = 160 - x;
         y = fobj2[water]->wp[1] / 300.0f;
         for (i = 0; i < 9; i++) {
-            minimap->SetDrawPos(x - (80 - subx) - 9 + posofs[i * 2], y + suby - 9 + posofs[i * 2 + 1]);
+            // The cast keeps 80 and 9 separate, as retail computes them.
+            minimap->SetDrawPos(x + (int)(subx - 80) - 9 + posofs[i * 2], y + suby - 9 + posofs[i * 2 + 1]);
             minimap->SetCenter(0.0f, 0.0f);
             minimap->MakePacket(0, 1);
         }
@@ -584,11 +560,6 @@ void WORLD::DrawLakeOnMiniMap(int subx, int suby, int* xpos, int* ypos)
         minimap->MakePacket(0, 1);
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawLakeOnMiniMap__5WORLDFiiPiPi);
-#endif
-#ifdef NON_MATCHING
-// Control flow matches; the parameters and loop values take different saved registers.
 void WORLD::DrawCircleOnMiniMap(int subx, int suby, int* xpos, int* ypos)
 {
     int i;
@@ -608,12 +579,13 @@ void WORLD::DrawCircleOnMiniMap(int subx, int suby, int* xpos, int* ypos)
         y = pos[1] / 300.0f;
         subx = x - 80;
         suby = 80 - y;
+        minimap->SetTexPos(88, 8, 1);
+        minimap->SetSize(4, 4);
     }
-    minimap->SetTexPos(88, 8, 1);
-    minimap->SetSize(4, 4);
     for (temp = g_entCtrl->mcHead; temp; temp = temp->next) {
         if (worldman->fieldMapMode == 1) {
-            x = 160 - temp->entParam.x * 2;
+            x = temp->entParam.x * 2;
+            x = 160 - x;
             y = temp->entParam.y * 2;
             for (i = 0; i < 9; i++) {
                 minimap->SetDrawPos(x + subx - 1 + posofs[i * 2], y + suby - 1 + posofs[i * 2 + 1]);
@@ -634,18 +606,8 @@ void WORLD::DrawCircleOnMiniMap(int subx, int suby, int* xpos, int* ypos)
         else {
             circleX = 79 - temp->entParam.x;
             circleY = temp->entParam.y;
-            if (circleX >= 40) {
-                circleX = xpos[1] + (circleX - 40) * 4;
-            }
-            else {
-                circleX = xpos[0] + circleX * 4;
-            }
-            if (circleY >= 40) {
-                circleY = ypos[1] + (circleY - 40) * 4;
-            }
-            else {
-                circleY = ypos[0] + circleY * 4;
-            }
+            circleX = MiniMapPos(circleX, xpos);
+            circleY = MiniMapPos(circleY, ypos);
             minimap->SetDrawPos(circleX - subx - 8, circleY - suby - 8);
             minimap->SetCenter(0.0f, 0.0f);
             if (temp->destFlag) {
@@ -662,19 +624,14 @@ void WORLD::DrawCircleOnMiniMap(int subx, int suby, int* xpos, int* ypos)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawCircleOnMiniMap__5WORLDFiiPiPi);
-#endif
-#ifdef NON_MATCHING
-// Retail spills y to the stack in the field-map loop; this draft spills suby instead.
 void WORLD::DrawDungeonOnMiniMap(int subx, int suby, int* xpos, int* ypos)
 {
-    int x;
-    float pos[4];
-    int y;
-    int i;
     int circleX;
     int circleY;
+    float pos[4];
+    int x;
+    int y;
+    int i;
     int posofs[18] = { 0, 0, -160, 0, 160, 0, 0, -160, 0, 160, -160, -160, 160, -160, -160, 160, 160, 160 };
 
     minimap->SetTexPos(FP_DUNGEON.x, FP_DUNGEON.y, 1);
@@ -685,43 +642,60 @@ void WORLD::DrawDungeonOnMiniMap(int subx, int suby, int* xpos, int* ypos)
         y = pos[1] / 300.0f;
         subx = x;
         suby = 80 - y;
-        x = 160 - dx[0] * 2;
+        x = dx[0] * 2;
+        x = 160 - x;
         y = dy[0] * 2;
         for (i = 0; i < 9; i++) {
             minimap->SetTexPos(FP_DUNGEON.x, FP_DUNGEON.y, 1);
             minimap->SetSize(FP_DUNGEON.w, FP_DUNGEON.h);
-            circleY = y + suby;
-            circleX = x + (subx - 80);
-            minimap->SetDrawPos(circleX - 9 + posofs[i * 2], circleY - 9 + posofs[i * 2 + 1]);
+            minimap->SetDrawPos(x + (int)(subx - 80) - 9 + posofs[i * 2], y + suby - 9 + posofs[i * 2 + 1]);
             minimap->SetCenter(0.0f, 0.0f);
             minimap->SetAlpha(128);
             minimap->MakePacket(0, 1);
             minimap->SetTexPos(81, 65, 1);
             minimap->SetSize(12, 15);
-            minimap->SetDrawPos(circleX - 6 + posofs[i * 2], circleY - 17 + posofs[i * 2 + 1]);
+            minimap->SetDrawPos(x + (int)(subx - 80) - 6 + posofs[i * 2], y + suby - 17 + posofs[i * 2 + 1]);
             minimap->SetCenter(0.0f, 0.0f);
             minimap->MakePacket(0, 1);
         }
     }
     else {
-        circleX = MiniMapPos(79 - dx[0], xpos);
-        circleY = MiniMapPos(dy[0], ypos);
-        circleY -= suby;
-        circleX -= subx;
-        minimap->SetDrawPos(circleX - FP_DUNGEON.ofsx, circleY - FP_DUNGEON.ofsy);
+        circleX = 79 - dx[0];
+        circleY = dy[0];
+        circleX = MiniMapPos(circleX, xpos);
+        circleY = MiniMapPos(circleY, ypos);
+        minimap->SetDrawPos(circleX - subx - FP_DUNGEON.ofsx, circleY - suby - FP_DUNGEON.ofsy);
         minimap->SetCenter(0.0f, 0.0f);
         minimap->SetAlpha(128);
         minimap->MakePacket(0, 1);
         minimap->SetTexPos(81, 65, 1);
         minimap->SetSize(12, 15);
-        minimap->SetDrawPos(circleX - FP_DUNGEON.ofsx + 3, circleY - FP_DUNGEON.ofsy - 8);
+        minimap->SetDrawPos(circleX - subx - FP_DUNGEON.ofsx + 3, circleY - suby - FP_DUNGEON.ofsy - 8);
         minimap->SetCenter(0.0f, 0.0f);
+        minimap->SetAlpha(128);
         minimap->MakePacket(0, 1);
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawDungeonOnMiniMap__5WORLDFiiPiPi);
-#endif
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit3488);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit3489);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit3567);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4173);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4525);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", rot2$4526);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", rot3$4527);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4936);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4937);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4968);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4976);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4984);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4992);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5000);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5005_658990);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5010);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5015);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5020);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5028);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5036);
 void WORLD::DrawHeightOnMiniMap(int subx, int suby, int* xpos, int* ypos, float rate)
 {
     float y;
