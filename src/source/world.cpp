@@ -837,7 +837,130 @@ void WORLD::DrawHeightOnMiniMap(int subx, int suby, int* xpos, int* ypos, float 
         minimap->MakePacket(0, 1);
     }
 }
+#ifdef NON_MATCHING
+// Retail recomputes subx * 2 and (suby - 80) * 2 for every use; linking also needs world's
+// small data in C.
+#include "math.h"
+extern char* mapmsg[2];
+unsigned char ccCheckFountain();
+void ccRotate(float& rot, float rad);
+
+void WORLD::DrawMiniMap()
+{
+    int xpos[2];
+    int ypos[2];
+    int subx;
+    int suby;
+    float x;
+    float y;
+    sceVu0FVECTOR direc;
+    sceVu0FVECTOR pos;
+    int alpha;
+    static float r = 0.0f;
+    static float alpharate = 0.7f;
+
+    if (worldman->fieldMapMode != 2) {
+        minimap->transp = worldman->GetMapAlpha();
+        minimap2->transp = worldman->GetMapAlpha();
+        kanji->transp = worldman->GetMapAlpha();
+        kanji->SetPos(10.0f, 6.0f);
+        kanji->SetColor(14);
+        if (worldman->fieldMapMode == 1) {
+            kanji->Disp(mapmsg[0], -1, 1.0f, 1.0f);
+        }
+        else {
+            kanji->Disp(mapmsg[1], -1, 1.0f, 1.0f);
+        }
+        ccRotate(r, 0.31415927f);
+        alpha = (int)(64.0f * cosf(r)) + 80;
+        if (alpha > 128) {
+            alpha = 128;
+        }
+        sceVu0CopyVector(direc, plw.pw->dirc);
+        sceVu0CopyVector(pos, plw.pw->pos);
+        x = pos[0] / 300.0f;
+        y = pos[1] / 300.0f;
+        subx = (int)x;
+        suby = (int)y;
+        subx = 80 - subx;
+        xpos[0] = -80;
+        xpos[1] = 80;
+        ypos[0] = -80;
+        ypos[1] = 80;
+        if (xpos[0] - subx * 2 >= 0) {
+            xpos[1] = -240;
+        }
+        else if (xpos[0] - subx * 2 < -159) {
+            xpos[0] = 240;
+        }
+        if (ypos[0] - (suby - 80) * 2 >= 0) {
+            ypos[1] = -240;
+        }
+        else if (ypos[0] - (suby - 80) * 2 < -159) {
+            ypos[0] = 240;
+        }
+        DrawHeightOnMiniMap(subx * 2, (suby - 80) * 2, xpos, ypos, alpharate);
+        if (worldman->fieldMapMode == 0) {
+            DrawKeyObjectOnMiniMap(subx * 2, (suby - 80) * 2, xpos, ypos, alpharate);
+            DrawSubObjectOnMiniMap(subx * 2, (suby - 80) * 2, xpos, ypos, alpharate);
+        }
+        switch (worldman->eventAreaNumber) {
+        case 28:
+        case 39:
+        case 40:
+        case 41:
+        case 42:
+        case 53:
+        case 54:
+        case 55:
+        case 56:
+        case 57:
+        case 78:
+        case 79:
+        case 80:
+        case 81:
+        case 82:
+        case 109:
+        case 110:
+        case 111:
+        case 112:
+        case 113:
+            break;
+        default:
+            DrawDungeonOnMiniMap(subx * 2, (suby - 80) * 2, xpos, ypos);
+            break;
+        }
+        if (ccCheckFountain() == 1) {
+            DrawLakeOnMiniMap(subx * 2, (suby - 80) * 2, xpos, ypos);
+        }
+        if (mapFlag) {
+            DrawCircleOnMiniMap(subx * 2, (suby - 80) * 2, xpos, ypos);
+        }
+        minimap2->SetTexPos(0, 80, 1);
+        minimap2->SetTexelSize(16, 16);
+        minimap2->SetDrawSize(16.0f, 16.0f);
+        minimap2->SetPos(80.0f, 80.0f);
+        minimap2->rot = direc[2];
+        minimap2->SetCenter(-8.0f, -4.0f);
+        minimap2->SetAlpha(alpha);
+        minimap2->ctrl |= 0x40;
+        minimap2->MakePacketS(0, 1);
+        minimap2->ctrl &= ~0x40;
+        minimap->SetTexPos(96, 96, 1);
+        minimap->SetDrawSize(160.0f, 160.0f);
+        minimap->SetTexelSize(160, 160);
+        minimap->SetPos(0.0f, 0.0f);
+        minimap->SetCenter(0.0f, 0.0f);
+        minimap->SetAlpha(0x70);
+        minimap->MakePacket(0, 1);
+        minimap2->SendPacketS();
+        minimap->SendPacketS();
+        worldman->SetActiveLayer(1);
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawMiniMap__5WORLDFv);
+#endif
 
 WORLD::WORLD()
 {
