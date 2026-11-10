@@ -13,6 +13,7 @@ void sceVu0CopyMatrix(float m0[4][4], float m1[4][4]);
 void sceVu0TransposeMatrix(float m0[4][4], float m1[4][4]);
 void sceVu0MulMatrix(float m0[4][4], float m1[4][4], float m2[4][4]);
 void sceVu0ScaleVector(float v0[4], float v1[4], float t);
+void sceVu0ScaleVectorXYZ(float v0[4], float v1[4], float t);
 void sceVu0OuterProduct(float v0[4], float v1[4], float v2[4]);
 void sceVu0Normalize(float v0[4], float v1[4]);
 void sceVu0FTOI0Vector(int v0[4], float v1[4]);

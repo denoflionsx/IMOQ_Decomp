@@ -21,6 +21,8 @@
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/syslayer_ctor.h"
+#include "source/menu.h"
+#include "source/menuwin.h"
 #include "source/mother.h"
 #include "source/skillparam.h"
 #include "system/system.h"
@@ -188,6 +190,12 @@ public:
 
 class THUNDER_T;
 
+class ccEffTimeTbl {
+public:
+    /* 0x0 */ signed char time;
+    /* 0x1 */ signed char param;
+}; /* size 0x2 */
+
 class ccThunderBoltElement : public ccEffectElement {
 public:
     /* 0x190 */ THUNDER_T* m_thunderTbl;
@@ -214,6 +222,7 @@ public:
     /* 0x288 */ int Time;
     /* 0x28C */ unsigned char EndFlg;
 
+    ccThunderBoltElement(float* pos, int num, float range, int mode, ccEffThunderData* data);
     void Main();
     ~ccThunderBoltElement();
     void Draw();
@@ -265,6 +274,22 @@ public:
             if (!eff[i].status) {
                 ep = &eff[i];
                 ep->InitEffect(e, sw);
+                break;
+            }
+        }
+        return ep;
+    }
+
+    // Inferred inline API; the name is ours.
+    ccEffect2* NewEffect2(int e)
+    {
+        int i;
+        ccEffect2* ep = 0;
+
+        for (i = 0; i < 100; i++) {
+            if (!eff2[i].status) {
+                ep = &eff2[i];
+                ep->InitEffect(e);
                 break;
             }
         }
@@ -325,6 +350,8 @@ extern ccChar* effAttributeGuardEntry[20];
 extern int strEffectStopFlag;
 extern ccLayer* effSBL;
 extern unsigned int effectSerialNum;
+extern float effSR;
+extern float panelCamDist;
 extern float effIV;
 extern ccParticleGenerator hitPhotonDummyG;
 extern ccEffect effWork[500];
@@ -415,6 +442,25 @@ void effSkillTornadeThunderPos(float* tpos, int level);
 void effSkillTornadeThunderPos(float* tpos, float* offset, int level);
 ccEffect* effWoodFragment(float* p, float* d, float v, float r, int n, int c);
 ccEffect* effSkillExecRing(ccChar* tp, float* ofst, int atr, int flag);
+ccEffect* effSkillExecCircle(ccChar* tp, float* ofst, int atr, int flag);
+ccEffect* effSkillExecSummonsCircle(ccChar* tp, float* ofst, int atr, int flag);
+ccEffect* effDarkSmoke(float* p, float* r, float v, int n);
+ccEffect* effFlareRing(float* pos, int col);
+ccEffect* effHugeFlareRing(float* pos, int col);
+ccEffect* effStackRangeRing(float* pos, int range);
+ccEffect* effSBLockonMark(float* p);
+ccEffect* effSBStackNum(float* p);
+ccEffect* effTransferRing(ccChar* t, float offZ);
+ccEffect* effUpheavalFragment(sceVu0FVECTOR p, sceVu0FVECTOR r, float v, int n, int atr);
+ccEffect* effUpheavalFlash(float* p, sceVu0FVECTOR r, float v, int n, int atr);
+ccEffect* effSmmonsFragment(float* p, float* r, float v, int num, int atr);
+ccEffect* effSummonsShockWave(float* p, int atr, int lvl);
+void effSkillTornadeObjPos(float* tpos, float* offset, float* v, int atr);
+void effSkillChargeObj(ccChar* tp, float r, int atr, int* sw, int wait);
+ccEffect* effDrain(ccChar* ap, ccChar* bp, int type, int num);
+void effSkillBreakSE(float* pos, int attr);
+int effCheckAttributeGuardEntry(ccChar* tp);
+int effDelAttributeGuardEntry(ccChar* tp);
 ccEffect* effSmokeRock(float* p, float* r, float v, int, int n, int c);
 ccEffect* effSmokeIce(float* p, float* r, float v, float s, int n);
 ccEffect* effSmokeSparks(float* p, float* r, float v, float s, int n);
@@ -640,13 +686,15 @@ ccParticleForceFieldParam skillTornadeSmokePFF3[4] = {
     { 1, 0, 6, 0, 0.0f, { 2.0f, 7.0f, 20.0f, 1.0f } },
     { 1, 0, 6, 0, 0.0f, { 2.5f, 7.5f, 20.0f, 1.0f } },
 };
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", skillThunderEff);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", skillThunderEff2);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", tt10Tbl);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", tt20Tbl);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", tt30Tbl);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", tt40Tbl);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", tornadeThunderTbl);
+ccEffThunderData skillThunderEff = { 1.5707964f, 0.3926991f, 2.0f, 2.0f, 0, 0, { 25.0f, 25.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } };
+ccEffThunderData skillThunderEff2 = { 1.5707964f, 0.3926991f, 2.0f, 2.0f, 0, 0, { 50.0f, 50.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } };
+ccEffTimeTbl tt10Tbl[8] = { { 0, 1 }, { 4, 1 }, { 8, 1 }, { 12, 1 }, { 16, 1 }, { 20, 1 }, { 24, 1 }, { 28, 1 } };
+ccEffTimeTbl tt20Tbl[10] = { { 0, 1 }, { 4, 1 }, { 8, 1 }, { 12, 1 }, { 14, 1 }, { 16, 1 }, { 18, 1 }, { 20, 1 }, { 24, 1 }, { 28, 1 } };
+ccEffTimeTbl tt30Tbl[12] = { { 0, 1 }, { 4, 1 }, { 8, 1 }, { 10, 1 }, { 12, 1 }, { 14, 1 }, { 15, 1 }, { 16, 1 }, { 18, 1 }, { 20, 1 }, { 24, 1 }, { 28, 1 } };
+ccEffTimeTbl tt40Tbl[14] = { { 0, 1 }, { 4, 1 }, { 8, 1 }, { 12, 1 }, { 16, 1 }, { 17, 1 }, { 18, 1 }, { 19, 1 }, { 20, 1 }, { 21, 1 }, { 22, 1 }, { 23, 1 }, { 24, 1 }, { 28, 1 } };
+ccEffTimeTbl* tornadeThunderTbl[16] = {
+    tt10Tbl, tt10Tbl, tt10Tbl, tt10Tbl, tt20Tbl, tt20Tbl, tt20Tbl, tt20Tbl, tt30Tbl, tt30Tbl, tt30Tbl, tt30Tbl, tt40Tbl, tt40Tbl, tt40Tbl, tt40Tbl,
+};
 int tableAbilityUpS1[7] = { 107, 0, 102, 104, 103, 105, 106 };
 int tableAbilityUpS2[7] = { 202, 198, 199, 43, 200, 201, 203 };
 int tableAbilityUpS3[7] = { 123, 2, 120, 119, 121, 122, 123 };
@@ -734,6 +782,39 @@ void ccQuaternionToMatrix(float (*m)[4], float* q)
 #else
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", ccQuaternionToMatrix__FPA4_fPf);
 #endif
+
+// Inferred inline API; the name is ours. The shortest-arc rotation from a to b.
+static inline void ccQuaternionArc(float* q, float* a, float* b)
+{
+    float axis[4];
+    float f;
+
+    ClearVector(q);
+    sceVu0OuterProduct(axis, a, b);
+    f = sqrtf(2.0f * (1.0f + sceVu0InnerProduct(a, b)));
+    if (f == 0.0f) {
+        q[2] = 1.0f;
+        ccSetQuaternion(q, q, DEG2RAD(0x7FFF));
+    }
+    else {
+        float r = 1.0f / f;
+
+        q[0] = axis[0] * r;
+        q[1] = axis[1] * r;
+        q[2] = axis[2] * r;
+        q[3] = 0.5f * f;
+    }
+}
+
+// Inferred inline API; the name is ours. The unit rotation axis of a quaternion.
+static inline void ccQuaternionAxis(float* v, float* q)
+{
+    float t[4];
+
+    sceVu0ScaleVectorXYZ(t, q, 1.0f / sinf(acosf(q[3])));
+    t[3] = 1.0f;
+    sceVu0CopyVector(v, t);
+}
 
 void ccThEffectDelete(void*);
 
