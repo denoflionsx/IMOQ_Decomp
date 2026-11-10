@@ -1508,17 +1508,6 @@ static void Func_str7100(ccTscb* tscb)
     }
 }
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit3885);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit3886);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit3887);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit3888);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", fogt$3889);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit4159);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit4160);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", fogOffObj$3884);
-#ifdef NON_MATCHING
-// Exact as written, but linking it changes the float argument order in Func_str0300, whose spelling was
-// tuned against this function's placeholder.
 static void Func_str0001(ccTscb* tscb)
 {
     static char* fogOffObj[5] = { "OBJ_se1_6bac1", "OBJ_se1_6clo1_1", "OBJ_se1_6clo1_2", "OBJ_se1_6moo1", "" };
@@ -1536,13 +1525,13 @@ static void Func_str0001(ccTscb* tscb)
 
     obj->SetRenderState(S_ZWRITEENABLE, 0);
     DisableSceneFog(ccs, fogOffObj);
-    ccs->drawEnv->SetFog(fogt[0], fogt[1], 0);
+    ccs->drawEnv->SetFog(*fogt, fogt[1], 0);
     ectrl = new ccStrEffectCtrl(ccs);
     rn = ectrl->rn;
     fd = ectrl->fd;
     bs = ectrl->bs;
     br = ectrl->br;
-    bs->layer = (ccLayer*)ccs->GetSubstAdrsF("LYR_jm", 0);
+    bs->layer = static_cast<ccLayer*>(ccs->GetSubstAdrsF("LYR_jm", 0));
     bs->Enable(1.015f, 0.0f, 0x58808080);
     fd->Entry(30, 0x80000000, 0);
     while (!tscb->param[1] && (ccs->state & 0x40)) {
@@ -1587,9 +1576,6 @@ static void Func_str0001(ccTscb* tscb)
     delete ectrl;
     ccDeleteThread(tscb);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0001__FP6ccTscb);
-#endif
 
 static void Func_str0150(ccTscb* tscb)
 {
@@ -2854,8 +2840,6 @@ static void Func_str0130(ccTscb* tscb)
 INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0130__FP6ccTscb);
 #endif
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", fogObj0610$8926);
-#ifdef NON_MATCHING
 static void Func_str0610(ccTscb* tscb)
 {
     static char* fogObj0610[2] = { "OBJ_sfp7bac2", "" };
@@ -2868,9 +2852,7 @@ static void Func_str0610(ccTscb* tscb)
     unsigned int tim;
 
     ccs = (ccStream*)GetParam(tscb, 0);
-    if (strEffLayer) {
-        strEffLayer->view = ccs->defaultLayer->view;
-    }
+    SetEffLayerView(ccs);
     ccs->drawEnv->SetFog(1000.0f, 7500.0f, 0.0f, 85.0f, 0x144870);
     DisableSceneFog(ccs, fogObj0610);
     ectrl = new ccStrEffectCtrl(ccs);
@@ -2911,9 +2893,6 @@ static void Func_str0610(ccTscb* tscb)
     delete ectrl;
     ccDeleteThread(tscb);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0610__FP6ccTscb);
-#endif
 
 void ccInitStreamDemoThread()
 {
