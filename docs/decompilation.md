@@ -3057,7 +3057,7 @@ pointer values still need relocation recovery before claiming shiftability.
 ### Stream demo integration
 
 `source/strdemo.cpp` reconstructs all 39 native bodies. Its partial integration
-links 18 compiler-exact functions and retains 21 guarded drafts. Compiler-only
+links 20 compiler-exact functions and retains 19 guarded drafts. Compiler-only
 and mwccgap placeholder comparisons independently preserve those matches.
 The scene wrappers share particle, noise, blur, shade, fade, and reversal controls.
 Their inferred inline APIs, including `ccObjPartCreate0580::Create`, retain the
@@ -3098,9 +3098,12 @@ The scripts drain the note queue with
 `while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0)`; retail rotates
 that test to the loop bottom. They read the stream through the `GetParam`
 accessor, which leaves `ccs` in `$v0` in the debug records as retail has it.
-The noise wrapper's base class owns separate `Init`, `SetTex`, and `MakePacket`
-loops, its countdown returns through explicit branches, and `py` takes the
-random value before adding the row offset. The fade wrapper reads the view
+The noise wrapper's base class owns separate `Init` and `SetTex` loops, while
+its `Ctrl` runs the update and packet loops on one counter. Its countdown
+returns through explicit branches, and `py` takes the random value before
+adding the row offset. A separate base-class packet loop instead matches
+`str0300` and `str0120` but breaks `str8000` and `str7100`; what separates
+those two groups is still open. The fade wrapper reads the view
 rectangle into locals before choosing the duration. The blur wrapper passes its
 layer through an accessor and reads the alpha byte before clearing
 `fadeAlpha0`. The hit and transfer helpers take the effect layer as their last

@@ -126,14 +126,6 @@ public:
             noize[i].SetTex(fx, fy);
         }
     }
-    void MakePacket()
-    {
-        int i;
-
-        for (i = 0; i < 8; i++) {
-            noize[i].MakePacket();
-        }
-    }
 }; /* size 0x320 */
 
 class ccRasterNoizeSDM_sc : public ccRasterNoizeSDM {
@@ -165,7 +157,9 @@ public:
                     }
                 }
             }
-            MakePacket();
+            for (i = 0; i < 8; i++) {
+                noize[i].MakePacket();
+            }
         }
     }
     void Enable()
@@ -1120,8 +1114,6 @@ INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1883_34E1E0);
 INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1884_34E1E8);
 INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", bossSkillNameTbl);
 INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit2153);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit2448_34E250);
-#ifdef NON_MATCHING
 static void Func_str8000(ccTscb* tscb)
 {
     ccStream* ccs;
@@ -1192,9 +1184,6 @@ static void Func_str8000(ccTscb* tscb)
         tscb->Breath(1);
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str8000__FP6ccTscb);
-#endif
 
 INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit2730);
 #ifdef NON_MATCHING
@@ -1429,8 +1418,6 @@ static void Func_str9000(ccTscb* tscb)
 INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str9000__FP6ccTscb);
 #endif
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit3874);
-#ifdef NON_MATCHING
 static void Func_str7100(ccTscb* tscb)
 {
     ccStream* ccs;
@@ -1490,9 +1477,6 @@ static void Func_str7100(ccTscb* tscb)
         tscb->Breath(1);
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str7100__FP6ccTscb);
-#endif
 
 INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit3885);
 INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit3886);
