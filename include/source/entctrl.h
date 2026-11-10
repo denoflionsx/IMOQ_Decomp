@@ -56,6 +56,7 @@ public:
     ccEntryObj();
     ~ccEntryObj();
     virtual unsigned char main();
+    void routine();
     void deleteCmnd(int flg);
 }; /* size 0x1d0 */
 

@@ -1,6 +1,7 @@
 #define CCCLUMP_CHANGE_CLUT
 #define CCENEMY_CLEAR_CONDITION
 #define CCSAVEDATA_EVENT_ENTRY
+#include "math.h"
 #include "stdlib.h"
 #include "string.h"
 #include "include_asm.h"
@@ -523,7 +524,89 @@ ccEntryObj::~ccEntryObj()
         delete clump;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", routine__10ccEntryObjFv);
+void ccEntryObj::routine()
+{
+    class S {
+    public:
+        /* 0x00 */ float pos[4];
+        /* 0x10 */ float rad;
+    };
+    float ltr;
+    S* s;
+    float trad;
+    float grad[4];
+
+    if (grotSpd != 0) {
+        sceVu0CopyVector(grad, dirc);
+        trad = DEG2RAD(grotDeg);
+        ccSetDirc(&grad[2], trad, grotSpd);
+        sceVu0CopyVector(dirc, grad);
+        if (fabs(grad[2] - trad) < 0.003f) {
+            grotSpd = 0;
+        }
+    }
+    s = (S*)ccSpadAlloc(sizeof(S));
+    ccTransPosW2P(s->pos, pos);
+    s->pos[0] *= -1.0f;
+    s->pos[1] *= -1.0f;
+    s->pos[2] = 0.0f;
+    s->pos[3] = 1.0f;
+    plDist = sqrtf(sceVu0InnerProduct(s->pos, s->pos));
+    s->rad = 1.5707964f + atan2f(s->pos[1], s->pos[0]);
+    if (s->rad > 3.1415927f) {
+        s->rad -= 6.2831855f;
+    }
+    if (s->rad < -3.1415927f) {
+        s->rad += 6.2831855f;
+    }
+    plDirc = s->rad;
+    ccSys->spadAdrs = (unsigned int)s;
+    if (plDist > 7000.0f) {
+        dispSW = 0;
+    }
+    else {
+        dispSW = 1;
+    }
+    if (plDist > 10000.0f) {
+        freezeFlag = 1;
+        if (entParam.entRoot != -1 && entParam.entRoot != 0) {
+            deleteCmnd(1);
+        }
+        else {
+            deleteCmnd(0);
+        }
+    }
+    else {
+        freezeFlag = 0;
+        if (!cmndFlag) {
+            ccEntryCmnd(this);
+        }
+    }
+    switch (fadeFlag) {
+    case 0:
+        break;
+    case 1:
+        ltr = setTransparency;
+        ltr += 1.0f / fadeCnt;
+        if (ltr > 1.0f) {
+            ltr = 1.0f;
+            fadeFlag = 0;
+        }
+        transparency = ltr;
+        setTransparency = ltr;
+        break;
+    case 2:
+        ltr = setTransparency;
+        ltr -= 1.0f / fadeCnt;
+        if (ltr < 0.0f) {
+            ltr = 0.0f;
+            fadeFlag = 0;
+        }
+        transparency = ltr;
+        setTransparency = ltr;
+        break;
+    }
+}
 void ccEntryObj::deleteCmnd(int flg)
 {
     if (!cmndFlag) {
