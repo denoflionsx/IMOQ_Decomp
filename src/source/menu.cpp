@@ -79,6 +79,8 @@ extern ccFileList flGtHackMenu;
 extern int compulsionGameOver;
 extern ccEvMsgData* evMsgTblM1[];
 extern ccEvMsgData* evMsgTblM1p[];
+extern ccEvMsgData* spcMsgPartyOut10[];
+extern ccEvMsgData* spcMsgPartyOut11[];
 extern int* idolSubItemList[];
 extern int* idolItemList[];
 extern int* areaItemList[];
@@ -89,10 +91,11 @@ extern char* dialogOnOff;
 extern char* fountainNameStr;
 extern char* breedingMenuStr;
 extern char* shopStr;
+extern char* partyOutMenuInfo[];
 extern char* resetMenuInfo[];
 extern char* gateoutMenuInfo;
 extern char* inBattleMenuWarn;
-extern char* partyMenuWarn[5];
+extern char* partyMenuWarn[];
 extern char* partyMenuHelp[3];
 extern char* statusClassStr;
 extern char* gtHackStr;
@@ -2210,7 +2213,98 @@ void ccThPartyAdd(ccTscb* tsm)
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PartyOutMenu__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PartyDisbandMenu__10ccMenuCtrlFv);
+// Dismisses every member in turn, each with a parting line.
+void ccMenuCtrl::PartyDisbandMenu()
+{
+    ccMenuList* ml;
+    int i;
+    ccChar* cmnd;
+    ccCharBaseParam* b;
+
+    ml = &menuList[menu];
+    switch (proccess) {
+    case 0:
+        ml->disp = 4;
+        if (ccPartyManager.num < 2) {
+            OpenInfo2(ccKanjiStrSeparate(partyMenuWarn[1], 0), ccKanjiStrSeparate(partyMenuWarn[1], 1));
+            proccess = 10;
+        }
+        else {
+            panelStatus = 1;
+            ml->disp = 11;
+            OpenInfo1(ccKanjiStrSeparate(partyOutMenuInfo[1], 0));
+            SetKanji(menuKanji, dialogDefault);
+            ml->select = 0;
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 1:
+        Select(0, 0, 0);
+        i = OkCancelPush();
+        if (i == saveData->assignPADok) {
+            ccMsg->Close();
+            if (ml->select == 1) {
+                panelStatus = 3;
+                BackMenu();
+            }
+            else {
+                menuStatus = 3;
+                panelStatus = 3;
+                menuWindow->InitCursol(1);
+                menuWindowPr->InitCursol(1);
+                proccess = 20;
+            }
+        }
+        else if (i == saveData->assignPADcancel) {
+            ccMsg->Close();
+            panelStatus = 3;
+            BackMenu();
+        }
+        break;
+    case 10:
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            BackMenu();
+        }
+        break;
+    case 20:
+        if (menuStatus == 0) {
+            ml->x = 9;
+            ml->index = 1;
+            proccess++;
+        }
+        break;
+    case 21:
+        if (ml->index > 2) {
+            CloseMenu();
+        }
+        else {
+            cmnd = ccPartyManager.memberChar[ml->index];
+            if (cmnd) {
+                b = cmnd->base;
+                if (saveData->talkNum[b->id] == 0) {
+                    OpenEvMsg(spcMsgPartyOut10[b->id], b->name, -30, b->id * 3 + 2);
+                }
+                else {
+                    OpenEvMsg(spcMsgPartyOut11[b->id], b->name, -30, b->id * 3 + 2);
+                }
+                proccess++;
+            }
+            else {
+                ml->index++;
+            }
+        }
+        break;
+    case 22:
+        if (ccMsg->Check(1)) {
+            ccPartyManager.DelMember(ml->index);
+            ml->index++;
+            proccess--;
+        }
+        break;
+    }
+}
 #ifdef NON_MATCHING
 // Confirms the return to town; refused while a battle is on.
 void ccMenuCtrl::GateoutMenu()
