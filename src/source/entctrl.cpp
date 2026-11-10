@@ -3,15 +3,37 @@
 #define CCSAVEDATA_EVENT_ENTRY
 #include "string.h"
 #include "include_asm.h"
+#include "source/calc.h"
 #include "source/ccSaveData.h"
+#include "source/effect.h"
 #include "source/enemy.h"
 #include "source/entctrl.h"
 #include "source/enetable.h"
 #include "source/gamectrl.h"
+#include "source/hit.h"
+#include "source/sndlib.h"
 #include "system/libcc3d.h"
 #include "system/libccs.h"
 #include "system/system.h"
 
+class ccDispDrainEnemy {
+public:
+    /* 0x00 */ int eflag;
+    /* 0x04 */ ccClump* cmp1;
+    /* 0x08 */ ccClump* cmp2;
+    /* 0x0C */ ccClump* cmpd;
+    /* 0x10 */ ccAnm* anm1;
+    /* 0x14 */ ccAnm* anm2;
+    /* 0x18 */ ccAnm* anmd;
+}; /* size 0x1C */
+
+class ccEnemyList {
+public:
+    /* 0x00 */ int* list;
+    /* 0x04 */ int num;
+}; /* size 0x8 */
+
+extern ccEnemyList ccEnemyListInfo[5][7];
 extern int ccRegisterEnemyRange;
 extern int ccRegisterEnemyTbl[8];
 extern int ccRegisterEnemyNum;
@@ -344,7 +366,39 @@ void ccRegisterEnemyOne(int lid)
 #pragma pop
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", ccRegisterEnemyList__Fiii);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", ccAnalyzeEnemyList__Fiii);
+int ccAnalyzeEnemyList(int lsv, int ltp, int lrk)
+{
+    int i;
+    ccCharBaseParam* bParam;
+    int ret;
+    int eneLevel[3];
+    int eneListEnd;
+    int* eneListP;
+    int* registerTable;
+    ccEnemyList* eneList;
+    int lid;
+
+    eneList = &ccEnemyListInfo[lsv][ltp];
+    eneListP = eneList->list;
+    registerTable = &eneListP[lrk];
+    for (i = 0; i < 3; i++) {
+        lid = *registerTable;
+        bParam = &enemyTbl[lid].param.base;
+        eneLevel[i] = bParam->level;
+        registerTable++;
+        eneListEnd = eneList->num;
+        if (++lrk == eneListEnd) {
+            lrk--;
+            registerTable--;
+        }
+    }
+    for (i = 0, ret = 0; i < 3; i++) {
+        if (ret < eneLevel[i]) {
+            ret = eneLevel[i];
+        }
+    }
+    return ret;
+}
 void ccInitRegisterGimmick()
 {
     int i;
@@ -407,7 +461,26 @@ void ccRegisterNpc(int lid)
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", ccAddRequestFileListEntry__Fv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", __ct__10ccEntryObjFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", __dt__10ccEntryObjFv);
+ccEntryObj::~ccEntryObj()
+{
+    if (destFunc != 0) {
+        destFunc(this);
+    }
+    if (ccs2Flag) {
+        if (anm2 != 0) {
+            delete anm2;
+        }
+        if (clump2 != 0) {
+            delete clump2;
+        }
+    }
+    if (anm != 0) {
+        delete anm;
+    }
+    if (clump != 0) {
+        delete clump;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", routine__10ccEntryObjFv);
 void ccEntryObj::deleteCmnd(int flg)
 {
@@ -427,7 +500,36 @@ void ccEntryCtrl::deleteEventEntry(ccEntryParam* ep)
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", entryEnemyObject__11ccEntryCtrlFP10ccEntryObj);
+void ccEntryCtrl::entryEnemyObject(ccEntryObj* obj)
+{
+    ccEntryParam ep;
+    int lid;
+
+    if (obj->entParam.param[2] != 0 && (ccRand() & 3) == 0) {
+        switch (ccRand() & 1) {
+        case 0:
+            lid = 0;
+            break;
+        case 1:
+            lid = 1;
+            break;
+        }
+        ccEntryParamCopy(&ep, &obj->entParam);
+        sceVu0CopyVector(ep.pos, obj->pos);
+        sceVu0CopyVector(ep.dirc, obj->dirc);
+        ep.type = 1;
+        ep.id = lid;
+        ep.entRoot = 1;
+        ep.land = -1;
+        ep.param[3] = -1;
+        ep.param[2] = -1;
+        ep.param[1] = -1;
+        ep.param[0] = -1;
+        entryObject(&ep);
+        effRemoveTrap(ep.pos, 0x67, 0x79);
+        ccSeOn3D(0xD7, ep.pos);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", entryCircleObject__11ccEntryCtrlFP10ccEntryObj);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", entryObjectCheck__11ccEntryCtrlFP12ccEntryParamP10ccEntryObj);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", entryObject__11ccEntryCtrlFP12ccEntryParami);
@@ -489,7 +591,34 @@ void ccEntryCtrl::deleteAllEnemy()
         obj = next;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", entryMagicCircle__11ccEntryCtrlFP12ccEntryParam);
+ccEntryObj* ccEntryCtrl::entryMagicCircle(ccEntryParam* param)
+{
+    float lpos[4];
+    ccEntry* entT;
+    ccEntryObj* lmcNow;
+    ccEntryObj* lmcPre;
+
+    entT = &gimmickTbl[15].entry;
+    sceVu0CopyVector(lpos, param->pos);
+    lpos[2] = ccLandHitCheck(lpos, 0x20000002);
+    lpos[2] += 250.0f;
+    sceVu0CopyVector(param->pos, lpos);
+    entT->ep = param;
+    lmcNow = (ccEntryObj*)entT->func(entT);
+    initObject(lmcNow);
+    lmcPre = mcFoot;
+    if (lmcPre == 0) {
+        mcHead = lmcNow;
+    }
+    else {
+        lmcPre->next = lmcNow;
+    }
+    lmcNow->pre = lmcPre;
+    lmcNow->next = 0;
+    mcFoot = lmcNow;
+    mcNum++;
+    return lmcNow;
+}
 void ccEntryCtrl::deleteMagicCircle(ccEntryObj* obj)
 {
     ccEntryObj* pre;
@@ -624,4 +753,18 @@ void ccEntryCtrl::deleteAllNpc()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", ccThEntryCtrl__FPv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", ccThEntryCtrlDelete__FPv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", ccThDrainEnemy__FPv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", ccThDrainEnemyDelete__FPv);
+void ccThDrainEnemyDelete(void* t)
+{
+    ccDispDrainEnemy* wk;
+
+    wk = (ccDispDrainEnemy*)t;
+    delete wk->anm1;
+    delete wk->cmp1;
+    if (wk->eflag) {
+        delete wk->anm2;
+        delete wk->cmp2;
+    }
+    delete wk->anmd;
+    delete wk->cmpd;
+    delete wk;
+}
