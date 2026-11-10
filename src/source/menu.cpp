@@ -213,6 +213,12 @@ static inline ccChar* MemberChar(int n)
     return ccPartyManager.memberChar[n];
 }
 
+// Inferred inline API; the name is ours. Tests the unread mark of gate word n in town t.
+static inline int GateMark(ccSaveData* s, int t, int n)
+{
+    return s->gateListMark[t][n / 32] & (1 << (n % 32));
+}
+
 // Inferred inline API; the name is ours. Releases one flip hold on a layer.
 static inline void OnFlip(ccLayer* l)
 {
@@ -2175,7 +2181,34 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtListMenuDisp__10ccMenuCtrlFv)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtRecordMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtRecordMenuDisp__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtTownMenu__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtTownMenuDisp__10ccMenuCtrlFv);
+// Marks each other reachable town that still has an unread gate word.
+void ccMenuCtrl::GtTownMenuDisp()
+{
+    int i;
+    short townList[5];
+    int ty;
+    int j;
+
+    ty = 0;
+    for (i = 0; i < 5; i++) {
+        if ((saveData->townMoveFlag & (1 << i)) && i != game->town) {
+            townList[ty] = i;
+            ty++;
+        }
+    }
+    for (i = 0; i < ty; i++) {
+        for (j = 0; j < 160; j++) {
+            if (GateMark(saveData, townList[i], j)) {
+                menuWindowPr->SetType(1);
+                menuWindowPr->SetColor(7);
+                menuWindowPr->SetAlpha(alpha);
+                menuWindowPr->SetPos(53.0f, i * 20 + 112);
+                menuWindowPr->MakePacket(28, 1);
+                break;
+            }
+        }
+    }
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22201);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22202);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22203);
