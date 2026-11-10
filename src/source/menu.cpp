@@ -83,6 +83,7 @@ extern ccFileList flContMenu_378250;
 extern int compulsionGameOver;
 extern ccEvMsgData* evMsgTblM1[];
 extern ccEvMsgData* evMsgTblM1p[];
+extern ccItemList tpcTradeList[][3][4];
 extern ccEvMsgData* breedTeachMsgTbl[];
 extern ccEvMsgData* breedTeachMsgTbl2[];
 extern ccEvMsgData* spcMsgPartyOut10[];
@@ -97,6 +98,8 @@ extern char* dialogOnOff;
 extern char* fountainNameStr;
 extern char* breedingMenuStr;
 extern char* shopStr;
+extern char* tradeMenuHelp[];
+extern char* tpcTalkStr;
 extern char* itemMenuHelp[];
 extern char* partyInMenuInfo[];
 extern char* statusMenuHelp[5][15];
@@ -242,6 +245,11 @@ static inline void SetKanji(ccKanji* k, char* str)
 
 // Inferred inline APIs; the names are ours. One- and two-line information windows.
 static inline void OpenTalk(ccEvMsgData* m, char* name)
+{
+    ccMsg->Open(m, name, -1, -1);
+}
+
+static inline void OpenTalk(ccMsgData* m, char* name)
 {
     ccMsg->Open(m, name, -1, -1);
 }
@@ -459,6 +467,12 @@ static inline int GateRecord(ccSaveData* s, int server, int n)
 static inline short SPOf(ccChar* c)
 {
     return c->SP;
+}
+
+// Which set of lines a character currently uses.
+static inline int TalkNumOf(ccSaveData* s, int id)
+{
+    return s->talkNum[id];
 }
 
 static inline char* TitleOf(ccMenuList* ml)
@@ -6779,7 +6793,166 @@ void ccMenuCtrl::InuMenuDisp()
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", BreedingMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", BreedingMenuDisp__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TalkMenu__10ccMenuCtrlFv);
+// Opens the line the talk menu chose. Trading characters describe one of their offers instead.
+void ccMenuCtrl::TalkMenu()
+{
+    ccEvMsgData** msgp;
+    int tf;
+    int i;
+    char str[3][62];
+    char strN[33];
+    int tn;
+    ccEvMsgData* msg;
+    ccCharBaseParam* base;
+    ccItemList* il;
+    int mn;
+    int ln;
+
+    switch (proccess) {
+    case 0:
+        if (ccCheckTarget(cmndTarget)) {
+            base = cmndTarget->base;
+            if (base->msg) {
+                cmndTarget->EntryAffect(plw.pw, 15, 0, 0, 0);
+                msgp = (ccEvMsgData**)base->msg;
+                if (base->type & 4) {
+                    msg = &msgp[saveData->talkNum[base->id]][talkNum];
+                    OpenEvMsg(msg, cmndTarget->base->name, -31, base->id * 2 + 1);
+                }
+                else if (base->type & 8) {
+                    if (base->id >= 66 && base->id < 80) {
+                        if (!talkTradeFlag) {
+                            // Move on to the next list that still has stock.
+                            tf = talkNum;
+                            talkNum = -1;
+                            for (i = 0; i < 3; i++) {
+                                tf++;
+                                if (tf > 2) {
+                                    tf = 0;
+                                }
+                                if (TpcTradeSW(saveData, base->id - 66, tf)) {
+                                    talkNum = tf;
+                                    break;
+                                }
+                            }
+                        }
+                        if (talkNum >= 0) {
+                            ccMsgData m;
+
+                            talkTradeFlag = 0;
+                            il = tpcTradeList[base->id - 66][talkNum];
+                            mn = 0;
+                            str[0][0] = 0;
+                            str[1][0] = 0;
+                            str[2][0] = 0;
+                            ln = 0;
+                            {
+                                int i;
+
+                                for (i = 1; i < 3; i++) {
+                                    if (il[i].category >= 0) {
+                                        ln++;
+                                    }
+                                }
+                            }
+                            strcpy(str[mn], ccKanjiStrSeparate(tpcTalkStr, 0));
+                            dec2sjis(il[0].num, strN, 16, 0);
+                            strcat(str[mn], strN);
+                            strcat(str[mn], " #G");
+                            strcat(str[mn], ccGetItemName(il[0].category, il[0].id));
+                            strcat(str[mn], ccKanjiStrSeparate(tpcTalkStr, 1));
+                            mn++;
+                            dec2sjis(il[1].num, strN, 16, 0);
+                            strcpy(str[mn], strN);
+                            strcat(str[mn], " #G");
+                            strcat(str[mn], ccGetItemName(il[1].category, il[1].id));
+                            if (ln == 1) {
+                                strcat(str[mn], "#W.");
+                            }
+                            else {
+                                strcat(str[mn], "#W, ");
+                            }
+                            if (ln >= 2) {
+                                dec2sjis(il[2].num, strN, 16, 0);
+                                strcat(str[mn], strN);
+                                strcat(str[mn], " #G");
+                                strcat(str[mn], ccGetItemName(il[2].category, il[2].id));
+                                if (ln == 2) {
+                                    strcat(str[mn], "#W.");
+                                }
+                                else {
+                                    strcat(str[mn], "#W,");
+                                }
+                                mn++;
+                            }
+                            if (ln == 3) {
+                                dec2sjis(il[3].num, strN, 16, 0);
+                                strcpy(str[mn], strN);
+                                strcat(str[mn], " #G");
+                                strcat(str[mn], ccGetItemName(il[3].category, il[3].id));
+                                strcat(str[mn], "#W.");
+                            }
+                            m.emode = 0;
+                            m.str[0] = 0;
+                            m.str[1] = str[0];
+                            m.str[2] = str[1];
+                            m.str[3] = str[2];
+                            OpenTalk(&m, cmndTarget->base->name);
+                        }
+                        else {
+                            ccMsgData m;
+
+                            m.emode = 0;
+                            m.str[0] = 0;
+                            m.str[1] = ccKanjiStrSeparate(tradeMenuHelp[6], 0);
+                            m.str[2] = ccKanjiStrSeparate(tradeMenuHelp[6], 1);
+                            m.str[3] = ccKanjiStrSeparate(tradeMenuHelp[6], 2);
+                            OpenTalk(&m, cmndTarget->base->name);
+                        }
+                    }
+                    else {
+                        tn = 1;
+                        if (talkLoopCnt < 3) {
+                            tn = talkNum + (TalkNumOf(saveData, 0) + 1) * 3;
+                            talkLoopCnt++;
+                            talkNum++;
+                            if (talkNum > 2) {
+                                talkNum = 0;
+                            }
+                        }
+                        msg = msgp[tn];
+                        OpenTalk(msg, cmndTarget->base->name);
+                    }
+                }
+                else if (base->type & 0x08001F00) {
+                    msg = &msgp[game->server][talkNum];
+                    OpenTalk(msg, cmndTarget->base->name);
+                }
+                else {
+                    msg = &((ccEvMsgData*)msgp)[talkNum];
+                    OpenEvMsg(msg, cmndTarget->base->name, ccCheckVoiceGrp(base->id), talkNum);
+                }
+            }
+            else {
+                BackMenu();
+            }
+        }
+        else {
+            CloseMenu();
+        }
+        proccess++;
+        break;
+    case 1:
+        if (ccCheckTarget(cmndTarget) == 0) {
+            CloseMenu();
+            break;
+        }
+        if (ccMsg->Check(1)) {
+            BackMenu();
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TradeMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TradeSubMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TradeMenuDisp__10ccMenuCtrlFv);
