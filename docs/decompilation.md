@@ -3023,7 +3023,7 @@ pointer values still need relocation recovery before claiming shiftability.
 ### Stream demo integration
 
 `source/strdemo.cpp` reconstructs all 39 native bodies. Its partial integration
-links 14 compiler-exact functions and retains 25 guarded drafts. Compiler-only
+links 16 compiler-exact functions and retains 23 guarded drafts. Compiler-only
 and mwccgap placeholder comparisons independently preserve those matches.
 The scene wrappers share particle, noise, blur, shade, fade, and reversal controls.
 Their inferred inline APIs, including `ccObjPartCreate0580::Create`, retain the
@@ -3043,6 +3043,14 @@ has a separate layout name so configuration retains assembly ownership.
 `hitRot0250` stays at its readonly position rather than migrating to the later
 function placeholder. Explicit byte types keep fallback strings relocatable
 without interpreting their characters as pointers.
+
+`StreamDemoFuncTbl` and its scene-name strings are source rodata at the retail
+position, after the remaining readonly fallbacks; the linked
+`ccSetStreamDemoThread` needs the table. That function names its thread through
+an inferred wrapper taking the new thread and its table entry, which stores the
+name through the start call's result as retail does. `ccEventObj::SetObj` spells
+its backward-search test `eventNum > l_tbl->eventNum`, which compares through
+`$at`.
 
 ### Effect controller integration
 
