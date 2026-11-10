@@ -880,6 +880,8 @@ void ccSaveSys::NextProccess(int sel)
     case 0x28:
     case 0x29:
         if (sel == 0) {
+            // FAKEMATCH: the dead store keeps retail's branch around this early return.
+            sel = 0;
             return;
         }
         result = 1;
