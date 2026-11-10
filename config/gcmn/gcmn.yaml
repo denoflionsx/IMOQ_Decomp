@@ -205,7 +205,7 @@ segments:
   - [0x1792d0, cpp, source/lattice]
   - [0x179ec8, pad, pad_179EC8]
   - [0x179ed0, cpp, source/useitem]
-  - [0x17bdf0, asm, source/personal]
+  - [0x17bdf0, cpp, source/personal]
   - [0x196fd0, cpp, source/player]
   - [0x19c600, cpp, source/party]
   - [0x19ca24, pad, pad_19CA24]
@@ -342,7 +342,7 @@ segments:
   - [0x251230, .data, source/useitem]
   - {start: 0x2512e0, type: data, name: source/spcchat, linker_entry: false}
   - {start: auto, type: o, name: src/source/spcchat.cpp, section: .data, linker_section_order: .data}
-  - [0x253480, data, source/personal]
+  - [0x253480, .data, source/personal]
   - [0x253870, .data, source/spc]
   - [0x253940, .data, source/world]
   - [0x258290, .data, source/dungeon]
@@ -485,7 +485,7 @@ segments:
   - [0x2e0d40, .rodata, source/useitem]
   - {start: 0x2e1890, type: rodata, name: source/spcchat, linker_entry: false}
   - {start: auto, type: o, name: src/source/spcchat.cpp, section: .rodata, linker_section_order: .rodata}
-  - [0x2ef8a0, rodata, source/personal]
+  - [0x2ef8a0, .rodata, source/personal]
   - {start: 0x2efd60, type: rodata, name: source/player, linker_entry: false}
   - {start: auto, type: o, name: src/source/player.cpp, section: .rodata, linker_section_order: .rodata}
   - [0x2f00c8, .rodata, source/spc]
