@@ -3394,6 +3394,14 @@ parameter's cost to the level of `v` and `atr`. The cheapest candidate is then
 `effSmokeLeaf` declares `gp`, `eff`, `tex` first, as its debug records list
 them, and reads `tex` through the same accessor.
 
+Both `effSkillTornadeRingsPos` overloads keep their CLUT and texture selectors
+in a local `TornadeClut` struct. Retail's debug records list only `eff`, `gp`,
+`p` and `i` there: a local struct whose members the optimizer scalarises leaves
+no record, and its members are optimizer temporaries, which are assigned
+registers after every declared local. As separate `int` locals the last
+selector took the effect pointer's saved register. The struct and member names
+are ours; the member order does not matter.
+
 ### Dungeon integration
 
 `source/dungeon.cpp` reconstructs all 54 native bodies. Its partial integration
