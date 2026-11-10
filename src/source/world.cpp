@@ -36,7 +36,50 @@ WORLD::~WORLD()
     Quit();
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", Quit__5WORLDFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", CalcObjectVertexColor__FPfP8ccStreamP5ccObjP14ccDistantLight);
+void CalcObjectVertexColor(float* amb, ccStream* ccs, ccObj* obj, ccDistantLight* light)
+{
+    int i;
+    float n[4];
+    float color[4];
+    float direc[4];
+    ccModel* model;
+    ccMmat* mmat;
+    ccModelDmaColor* colorData;
+    ccModelDmaNormal* normalData;
+    ccModelDmaVertex* vertexData;
+
+    model = obj->model;
+    if (model == 0) {
+        return;
+    }
+    light->GetDirc(direc);
+    for (mmat = model->mmat; mmat < model->mmat + model->mmatNum; mmat++) {
+        colorData = mmat->colorData;
+        normalData = mmat->normalData;
+        vertexData = mmat->vertexData;
+        if (model->type & 6) {
+            continue;
+        }
+        for (i = 0; i < mmat->vertexNum; i++) {
+            n[0] = normalData->x / 64.0f;
+            n[1] = normalData->y / 64.0f;
+            n[2] = normalData->z / 64.0f;
+            if (n[0] == 0.0f && n[1] == 0.0f && n[2] == 1.0f) {
+                color[0] = 0.0f;
+            }
+            color[0] = colorData->r;
+            color[1] = colorData->g;
+            color[2] = colorData->b;
+            Lambert(light->dirc, n, color, amb, light->GetColor());
+            colorData->r = (int)color[0];
+            colorData->g = (int)color[1];
+            colorData->b = (int)color[2];
+            colorData++;
+            normalData++;
+            vertexData++;
+        }
+    }
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit969_6F0B48);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit970_6F0B58);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit971_6F0B68);

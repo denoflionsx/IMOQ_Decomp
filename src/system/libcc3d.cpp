@@ -217,14 +217,6 @@ public:
     /* 0x08 */ ccCamChunk* next;
 }; /* size 0x10 */
 
-class ccModelDmaNormal {
-public:
-    /* 0x0 */ signed char x;
-    /* 0x1 */ signed char y;
-    /* 0x2 */ signed char z;
-    /* 0x3 */ signed char s;
-}; /* size 0x4 */
-
 // VU1 microprogram entry points, linked as absolute addresses.
 extern char D_130[];
 extern char D_170[];
