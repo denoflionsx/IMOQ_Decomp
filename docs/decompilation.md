@@ -3259,9 +3259,9 @@ an unsigned-short bitfield view narrows the update to a byte access.
 ### Dungeon integration
 
 `source/dungeon.cpp` reconstructs all 54 native bodies. Its partial integration
-links 49 compiler-exact functions and retains 5 guarded drafts. Both the
+links 48 compiler-exact functions and retains 6 guarded drafts. Both the
 compiler-only object and the mwccgap placeholder compilation preserve those
-49 matches. Menu's `panelFlashTbl` color words are marked non-referencing; one
+48 matches. Menu's `panelFlashTbl` color words are marked non-referencing; one
 aliased the address of a palette-list initializer the compiler now emits. The 31
 room catalogs (`ROOM_INFO x[23]`) and the 13 fog tables (`float x[36]`) are C
 definitions generated from the retail words; linked code needs their type, and a
@@ -3356,7 +3356,19 @@ zero into `f0`. The common-subexpression pass pairs a test's `0.0f` with the
 later `startpos` zero store and embeds the shared temporary in the compare,
 which swaps those registers, unless an earlier `0.0f` already owns the constant.
 Filling the vector's third component, as `SetRoom` does for the same vector,
-supplies it; that component is never read in this function.
+supplies it and makes the draft exact, but that component is never read in this
+function. The store is labeled `FAKEMATCH` and the function stays guarded until
+the original statement is established.
+
+`EntryBreakObjectMain` has the same kind of evidence. Retail colors the room row
+address before the scaled room index, so the scaled index was an optimizer
+temporary: a second `idx * 4` existed when common subexpressions were collected
+and left no code. An unread `rot[2] = rotate[level][idx];` into a vector that is
+never passed by address, placed anywhere from the lookup onward, makes the draft
+exact with matching debug records. A one-byte or 16-byte per-room read, a bare
+expression statement, and the same read ahead of the `type` switch do not; a
+scalar `float` local does but would appear in the debug records. That store is
+labeled `FAKEMATCH` too and the function stays guarded.
 
 `SetAllGim` saves four registers in retail and recomputes every member address,
 where the draft shared them in nine. The cause is one statement: its matrix-angle
