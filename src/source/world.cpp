@@ -7,6 +7,7 @@
 #include "source/fobject.h"
 #include "source/fractal.h"
 #include "source/mother.h"
+#include "source/player.h"
 #include "source/snow.h"
 #include "source/tobj.h"
 #include "source/world.h"
@@ -32,7 +33,102 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawSubObjectOnMiniMap__5WORLD
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawLakeOnMiniMap__5WORLDFiiPiPi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawCircleOnMiniMap__5WORLDFiiPiPi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawDungeonOnMiniMap__5WORLDFiiPiPi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawHeightOnMiniMap__5WORLDFiiPiPif);
+void WORLD::DrawHeightOnMiniMap(int subx, int suby, int* xpos, int* ypos, float rate)
+{
+    float y;
+    float x;
+    float pos[4];
+
+    if (worldman->fieldMapMode == 1) {
+        sceVu0CopyVector(pos, plw.pw->pos);
+        x = pos[0] / 300.0f;
+        y = pos[1] / 300.0f;
+        subx = x;
+        suby = y;
+        suby = 80 - suby;
+        minimap->SetTexPos(0, 0, 1);
+        minimap->SetDrawSize(160.0f, 160.0f);
+        minimap->SetTexelSize(80, 80);
+        minimap->SetPos(subx - 80, suby);
+        minimap->SetCenter(0.0f, 0.0f);
+        minimap->SetAlpha(112.0f * rate);
+        minimap->MakePacket(0, 1);
+        minimap->SetTexPos(0, 0, 1);
+        minimap->SetDrawSize(160.0f, 160.0f);
+        minimap->SetTexelSize(80, 80);
+        minimap->SetPos(subx - 240, suby);
+        minimap->SetCenter(0.0f, 0.0f);
+        minimap->SetAlpha(112.0f * rate);
+        minimap->MakePacket(0, 1);
+        minimap->SetTexPos(0, 0, 1);
+        minimap->SetDrawSize(160.0f, 160.0f);
+        minimap->SetTexelSize(80, 80);
+        minimap->SetPos(subx + 80, suby);
+        minimap->SetCenter(0.0f, 0.0f);
+        minimap->SetAlpha(112.0f * rate);
+        minimap->MakePacket(0, 1);
+        minimap->SetTexPos(0, 0, 1);
+        minimap->SetDrawSize(160.0f, 160.0f);
+        minimap->SetTexelSize(80, 80);
+        minimap->SetPos(subx - 80, suby - 160);
+        minimap->SetCenter(0.0f, 0.0f);
+        minimap->SetAlpha(112.0f * rate);
+        minimap->MakePacket(0, 1);
+        minimap->SetTexPos(0, 0, 1);
+        minimap->SetDrawSize(160.0f, 160.0f);
+        minimap->SetTexelSize(80, 80);
+        minimap->SetPos(subx - 80, suby + 160);
+        minimap->SetCenter(0.0f, 0.0f);
+        minimap->SetAlpha(112.0f * rate);
+        minimap->MakePacket(0, 1);
+        minimap->SetTexPos(0, 0, 1);
+        minimap->SetDrawSize(160.0f, 160.0f);
+        minimap->SetTexelSize(80, 80);
+        minimap->SetPos(subx - 240, suby - 160);
+        minimap->SetCenter(0.0f, 0.0f);
+        minimap->SetAlpha(112.0f * rate);
+        minimap->MakePacket(0, 1);
+        minimap->SetTexPos(0, 0, 1);
+        minimap->SetDrawSize(160.0f, 160.0f);
+        minimap->SetTexelSize(80, 80);
+        minimap->SetPos(subx + 80, suby - 160);
+        minimap->SetCenter(0.0f, 0.0f);
+        minimap->SetAlpha(112.0f * rate);
+        minimap->MakePacket(0, 1);
+        minimap->SetTexPos(0, 0, 1);
+        minimap->SetDrawSize(160.0f, 160.0f);
+        minimap->SetTexelSize(80, 80);
+        minimap->SetPos(subx - 240, suby + 160);
+        minimap->SetCenter(0.0f, 0.0f);
+        minimap->SetAlpha(112.0f * rate);
+        minimap->MakePacket(0, 1);
+        minimap->SetTexPos(0, 0, 1);
+        minimap->SetDrawSize(160.0f, 160.0f);
+        minimap->SetTexelSize(80, 80);
+        minimap->SetPos(subx + 80, suby + 160);
+        minimap->SetCenter(0.0f, 0.0f);
+        minimap->SetAlpha(112.0f * rate);
+        minimap->MakePacket(0, 1);
+    }
+    else {
+        minimap->SetTexPos(0, 0, 1);
+        minimap->SetDrawSize(160.0f, 160.0f);
+        minimap->SetTexelSize(40, 40);
+        minimap->SetDrawPos(xpos[0] - subx, ypos[0] - suby);
+        minimap->SetCenter(0.0f, 0.0f);
+        minimap->SetAlpha(112.0f * rate);
+        minimap->MakePacket(0, 1);
+        minimap->SetTexPos(40, 0, 1);
+        minimap->SetDrawPos(xpos[1] - subx, ypos[0] - suby);
+        minimap->MakePacket(0, 1);
+        minimap->SetTexPos(0, 40, 1);
+        minimap->SetDrawPos(xpos[0] - subx, ypos[1] - suby);
+        minimap->MakePacket(0, 1);
+        minimap->SetTexPos(40, 40, 1);
+        minimap->SetDrawPos(xpos[1] - subx, ypos[1] - suby);
+        minimap->MakePacket(0, 1);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawMiniMap__5WORLDFv);
 
 WORLD::WORLD()
