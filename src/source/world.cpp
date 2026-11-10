@@ -726,22 +726,6 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit3488);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit3489);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit3567);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4173);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4525);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", rot2$4526);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", rot3$4527);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4936);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4937);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4968);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4976);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4984);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4992);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5000);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5005_658990);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5010);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5015);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5020);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5028);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5036);
 void WORLD::DrawHeightOnMiniMap(int subx, int suby, int* xpos, int* ypos, float rate)
 {
     float y;
@@ -965,6 +949,12 @@ void WORLD::DrawMiniMap()
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawMiniMap__5WORLDFv);
 #endif
+
+// DrawMiniMap's statics, ahead of the later Draw routines' in the small data.
+INCLUDE_RODATA("asm/main/nonmatchings/source/world", r$3072);
+INCLUDE_RODATA("asm/main/nonmatchings/source/world", init$3073);
+INCLUDE_RODATA("asm/main/nonmatchings/source/world", alpharate$3075);
+INCLUDE_RODATA("asm/main/nonmatchings/source/world", init$3076);
 
 WORLD::WORLD()
 {
@@ -2534,8 +2524,6 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", MakeHill__5WORLDFi);
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4126);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", Generate__5WORLDFv);
-#ifdef NON_MATCHING
-// Linking needs world's small data in C.
 // VU0 conversion to signed 12-bit fixed point.
 inline long Ftoi12(float f)
 {
@@ -2632,9 +2620,19 @@ void WORLD::DrawBG()
     BG[3]->Draw();
     ccLayer::active = worldman->bgLayer[0];
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawBG__5WORLDFv);
-#endif
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4936);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4937);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4968);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4976);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4984);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4992);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5000);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5005_658990);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5010);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5015);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5020);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5028);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5036);
 
 // Inferred inline helper; the name is ours.
 static inline int WrapChip(int n)
@@ -2720,8 +2718,6 @@ void WORLD::DrawMesh()
     }
 }
 
-#ifdef NON_MATCHING
-// Linking needs world's small data in C.
 #include "system/fade.h"
 
 int checkCameraType();
@@ -2830,9 +2826,6 @@ void WORLD::DrawRain()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawRain__5WORLDFv);
-#endif
 
 void WORLD::DrawSnow()
 {
@@ -2860,23 +2853,6 @@ void WORLD::DrawSnow()
     }
 }
 
-// Shared main-image statics for the remaining guarded routines.
-INCLUDE_RODATA("asm/main/nonmatchings/source/world", r$3072);
-INCLUDE_RODATA("asm/main/nonmatchings/source/world", init$3073);
-INCLUDE_RODATA("asm/main/nonmatchings/source/world", alpharate$3075);
-INCLUDE_RODATA("asm/main/nonmatchings/source/world", init$3076);
-INCLUDE_RODATA("asm/main/nonmatchings/source/world", v$4519);
-INCLUDE_RODATA("asm/main/nonmatchings/source/world", init$4520);
-INCLUDE_RODATA("asm/main/nonmatchings/source/world", v2$4522);
-INCLUDE_RODATA("asm/main/nonmatchings/source/world", init$4523);
-INCLUDE_RODATA("asm/main/nonmatchings/source/world", tcnt$4727);
-INCLUDE_RODATA("asm/main/nonmatchings/source/world", init$4728);
-INCLUDE_RODATA("asm/main/nonmatchings/source/world", tcnt2$4730);
-INCLUDE_RODATA("asm/main/nonmatchings/source/world", init$4731);
-INCLUDE_RODATA("asm/main/nonmatchings/source/world", secnt$4733);
-INCLUDE_RODATA("asm/main/nonmatchings/source/world", init$4734);
-INCLUDE_RODATA("asm/main/nonmatchings/source/world", seflag$4736);
-INCLUDE_RODATA("asm/main/nonmatchings/source/world", init$4737);
 
 #include "system/system.h"
 
