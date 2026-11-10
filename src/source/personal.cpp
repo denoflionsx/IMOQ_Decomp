@@ -95,6 +95,7 @@ ccSkillParam* ccGetSkillParam(int id);
 ccItemParam* ccGetItemParam(int id);
 int ccSkillCheckType(ccSkillParam* param);
 int ccCheckGtHack();
+void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn);
 
 char* naviPointNameTable[8] = {
     0,
@@ -1122,14 +1123,15 @@ int ccAI::ConsumeItemList(int itemID)
     c = itemID >> 16;
     il = ItemListOf(saveData, bodyPtr->base->id);
     for (i = 0; i < 40; i++) {
-        if (c == il[i].category && n == il[i].id) {
-            if (--il[i].num <= 0) {
-                il[i].id = -1;
-                il[i].category = -1;
-                il[i].num = 0;
-            }
-            return il[i].num;
+        if (c != il[i].category || n != il[i].id) {
+            continue;
         }
+        if (--il[i].num <= 0) {
+            il[i].id = -1;
+            il[i].category = -1;
+            il[i].num = 0;
+        }
+        return il[i].num;
     }
     return -1;
 }
@@ -1331,7 +1333,63 @@ cancel:
     }
     return result;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", UseItem__4ccAIFiP6ccChar);
+// Returns 1 when the item's effect needs follow-up by the caller.
+int ccAI::UseItem(int iid, ccChar* target)
+{
+    int result;
+    ccSpcChar* bp;
+    ccCondition* cp;
+
+    result = 0;
+    bp = (ccSpcChar*)bodyPtr;
+    cp = &bp->condition;
+    if (!bp->condition.sleep && !cp->hold && !cp->paralysis && !cp->charm && !cp->confusion && CheckUsableItem(iid) && CheckItemList(iid) && ccCheckTarget(target)
+        && (DeadOf(target) <= 1 || (DeadOf(target) != 0 && ccGetItemParam(iid)->skillID == 180))) {
+        ccUseItemRequest(bodyPtr, target, iid, 0);
+        ConsumeItemList(iid);
+        if (chatCmd == 99) {
+            chatCmd = -1;
+            chatCmdFlag = 0;
+        }
+        switch (iid >> 16) {
+        case 10:
+            switch (iid & 0xFFFF) {
+            case 18:
+            case 19:
+            case 20:
+            case 21:
+            case 22:
+                break;
+            default:
+                result = 1;
+                break;
+            }
+            break;
+        case 11:
+            result = 1;
+            break;
+        case 13:
+        case 14:
+        case 15:
+            break;
+        default:
+            result = 1;
+            break;
+        }
+    }
+    else {
+        if (chatCmd != -1) {
+            chatCmd = -1;
+            chatCmdFlag = 0;
+        }
+        targetFlag = 0;
+        targetPtr = 0;
+        if (bp->CheckAction(0)) {
+            bp->targetChar = 0;
+        }
+    }
+    return result;
+}
 // Switches the AI mode; unless f is set the change is announced to this character's own queue first.
 void ccAI::ChangeMode(int n, int f)
 {
