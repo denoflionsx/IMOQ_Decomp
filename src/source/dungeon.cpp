@@ -1495,7 +1495,6 @@ FOOT::FOOT(int level, MAP_INFO (*RealMap)[80][80])
     }
 }
 
-#ifdef NON_MATCHING
 FOOT::FOOT(int level, int n, int xpos, int ypos, int s, unsigned char d, MAP_INFO (*RealMap)[80][80])
 {
     int i;
@@ -1534,70 +1533,68 @@ FOOT::FOOT(int level, int n, int xpos, int ypos, int s, unsigned char d, MAP_INF
     }
     pos[0] = blocksize * (x + roomsize / 2);
     pos[1] = blocksize * (y + roomsize / 2);
-    for (;;) {
-        exitNum = fieldrand(4000) / 1000;
+retry:
+    exitNum = fieldrand(4000) / 1000;
+    if (!exitNum) {
+        exitNum = 1;
+    }
+    for (i = 0; i < 4; i++) {
+        exitSize[i] = 0x80;
+    }
+    i = exitNum;
+    while (i) {
+        // Retail retries draws whose quotient is outside the four directions.
+        switch (fieldrand(400) / 4) {
+        case 0:
+            if (!(direc & 1)) {
+                direc |= 1;
+                exitSize[0] = ChooseRoomSize();
+                i--;
+            }
+            break;
+        case 1:
+            if (!(direc & 2)) {
+                direc |= 2;
+                exitSize[1] = ChooseRoomSize();
+                i--;
+            }
+            break;
+        case 2:
+            if (!(direc & 4)) {
+                direc |= 4;
+                exitSize[2] = ChooseRoomSize();
+                i--;
+            }
+            break;
+        case 3:
+            if (!(direc & 8)) {
+                direc |= 8;
+                exitSize[3] = ChooseRoomSize();
+                i--;
+            }
+            break;
+        }
+    }
+    if (direc & d) {
+        switch (d) {
+        case 1:
+            exitSize[0] = 0x80;
+            break;
+        case 2:
+            exitSize[1] = 0x80;
+            break;
+        case 4:
+            exitSize[2] = 0x80;
+            break;
+        case 8:
+            exitSize[3] = 0x80;
+            break;
+        }
+        direc -= d;
+        exitNum--;
         if (!exitNum) {
-            exitNum = 1;
+            goto retry;
         }
-        for (i = 0; i < 4; i++) {
-            exitSize[i] = 0x80;
-        }
-        exit = exitNum;
-        while (exit) {
-            // Retail retries draws whose quotient is outside the four directions.
-            switch (fieldrand(400) / 4) {
-            case 0:
-                if (!(direc & 1)) {
-                    direc |= 1;
-                    exitSize[0] = ChooseRoomSize();
-                    exit--;
-                }
-                break;
-            case 1:
-                if (!(direc & 2)) {
-                    direc |= 2;
-                    exitSize[1] = ChooseRoomSize();
-                    exit--;
-                }
-                break;
-            case 2:
-                if (!(direc & 4)) {
-                    direc |= 4;
-                    exitSize[2] = ChooseRoomSize();
-                    exit--;
-                }
-                break;
-            case 3:
-                if (!(direc & 8)) {
-                    direc |= 8;
-                    exitSize[3] = ChooseRoomSize();
-                    exit--;
-                }
-                break;
-            }
-        }
-        if (direc & d) {
-            switch (d) {
-            case 1:
-                exitSize[0] = 0x80;
-                break;
-            case 2:
-                exitSize[1] = 0x80;
-                break;
-            case 4:
-                exitSize[2] = 0x80;
-                break;
-            case 8:
-                exitSize[3] = 0x80;
-                break;
-            }
-            direc -= d;
-            exitNum--;
-            if (!exitNum) {
-                continue;
-            }
-        }
-        break;
     }
     if (level == worldman->dungeonLevelNum - 1) {
         for (i = 0; i < 4; i++) {
@@ -1623,9 +1620,6 @@ FOOT::FOOT(int level, int n, int xpos, int ypos, int s, unsigned char d, MAP_INF
         RealMap[level][x + roomsize - 1][y + door + 1].d = 8;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", __ct__4FOOTFiiiiiUcPA80_A80_8MAP_INFO);
-#endif
 
 int FOOT::Move(int level, int d, MAP_INFO (*RealMap)[80][80], int flag, int)
 {
