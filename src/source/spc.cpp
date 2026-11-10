@@ -888,7 +888,74 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", Reboot__5ccSPCFv);
 void ccSPC::DeleteNoPartyMember()
 {
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", Wakeup__5ccSPCFv);
+// Inferred helper; the AI message ID of a character, or -1 without AI.
+inline int AIMsgIdOf(ccSpcChar* c)
+{
+    int id;
+    ccAI* ai;
+
+    id = -1;
+    ai = c->ai;
+    if (ai != 0) {
+        id = ai->sysMsg.id;
+    }
+    return id;
+}
+
+// Inferred helper, the counterpart of StopLattice.
+inline void ResetLattice(ccLattice* l)
+{
+    l->iNum = 0;
+    l->iFlag = 0;
+}
+
+void ccSPC::Wakeup()
+{
+    int i;
+    int spcID;
+    ccSpcChar* sp;
+
+    for (i = 0; i < 5; i++) {
+        spcID = registry[i].id;
+        if (spcID != -1) {
+            sp = registry[i].charPtr;
+            if (sp->partyFlag == 1) {
+                sp->skillID = 0;
+                sp->skillStatus = 0;
+                sp->actNum = 0;
+                sp->actNumOld = -1;
+                sp->armsEffectSW = 0;
+                sp->restraintSW = 0;
+                sp->trajectorySW = 0;
+                sp->pauseSW = 0;
+                sp->moveFlag = 0;
+                sp->stopFlag = 1;
+                sp->runFlag = 0;
+                sp->ConditionAdjustment();
+                if (sp->weaponPos[0] != 0 || sp->weaponPos[1] != 0 || sp->weaponPos[2] != 0 || sp->weaponPos[3] != 0) {
+                    switch (((ccSpcParam*)sp->personality)->job) {
+                    case 0:
+                        ResetLattice(sp->weaponEffR);
+                        ResetLattice(sp->weaponEffL);
+                        break;
+                    case 1:
+                    case 2:
+                    case 4:
+                    case 5:
+                        ResetLattice(sp->weaponEffR);
+                        break;
+                    case 3:
+                        ResetLattice(sp->weaponEffL);
+                        break;
+                    }
+                }
+                ccEntryCmnd(sp);
+                ccWakeThread(sp->tptr);
+            }
+        }
+    }
+    ccAISysMsgSend(0x1000E, -1, AIMsgIdOf(registry[0].charPtr), 0xFFFF, 0, 15);
+}
 // The name is ours.
 inline int InBattle()
 {
