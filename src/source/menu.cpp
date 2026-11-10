@@ -77,6 +77,11 @@ public:
     int Select();
 }; /* size 0xA0 */
 
+// FAKEMATCH: the compiler pools this "/" with the copy in ccMenuCtrl::Disp, which still links
+// from assembly. Replace STR_SLASH with the literal once Disp is reconstructed.
+extern const unsigned char lit3233[8];
+#define STR_SLASH ((char*)lit3233)
+
 extern ccMenuList menuList[89];
 extern ccFileList flGtHackMenu;
 extern ccFileList flContMenu_378250;
@@ -194,6 +199,7 @@ void ccSpcMessageOpenTreasureBox();
 ccSkillParam* ccGetSkillParam(int id);
 void fontOffFlip();
 char** ccCheckMenuFaceName(int n);
+int ccGetNowMaxColor(int n, int m);
 static void ccThStrPartyDelete(void* t);
 // The main image has a function of the same name, so this one stays file-local.
 static void ccThControllerMenu(ccTscb* tsm);
@@ -1097,7 +1103,121 @@ void ccMenuCtrl::ConditionIconDisp(ccChar* cmnd, float x, float y, int a)
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ConditionIconDisp__10ccMenuCtrlFP6ccCharffi);
 #endif
+#ifdef NON_MATCHING
+// One party panel: portrait, name plate, and HP/SP gauges with their numbers. fcol tints the
+// portrait and fcol2 is added to every panel colour.
+void ccMenuCtrl::FacePanelDisp(float x, float y, int a, int cnum, int id, int hp, int mhp, int sp, int msp, int fcol, int fcol2)
+{
+    int n0;
+    float hsx;
+
+    menuWindow->SetColor(7);
+    menuWindow->SetAlpha(a);
+    menuWindowPr->SetColor((unsigned long)(unsigned int)(fcol2 + 0x80808080));
+    menuWindowPr->SetAlpha(a);
+    n0 = ccKanjiStrlen(SpcOf(saveData, id)->base.name);
+    nameKanjiPr->SetColor(7);
+    nameKanjiPr->SetAlpha(a);
+    nameKanjiPr->SetPos(50.0f + x, 6.0f + y);
+    nameKanjiPr->MakePacket(cnum + 2, 1);
+    menuWindowPr->SetPos(x, y);
+    menuWindowPr->DispTarget(n0, 1);
+    hsx = 74.0f + x;
+    menuWindowPr->SetTexPos(0x44, 0x80, 2);
+    SetUV(menuWindowPr, 8, 16);
+    SetScale(menuWindowPr, 8.0f, 25.0f);
+    OnCtrl(menuWindowPr, 0x20);
+    menuWindowPr->SetPos(hsx, 6.0f + (24.0f + y));
+    menuWindowPr->MakePacket(1, 1);
+    menuWindowPr->SetPos(10.0f + hsx, 6.0f + (52.0f + y));
+    menuWindowPr->MakePacket(1, 1);
+    OffCtrl(menuWindowPr, 0x20);
+    SetScale(menuWindowPr, 80.0f, 25.0f);
+    menuWindowPr->SetPos(8.0f + hsx, 6.0f + (24.0f + y));
+    menuWindowPr->MakePacket(0, 1);
+    SetScale(menuWindowPr, 60.0f, 25.0f);
+    menuWindowPr->SetPos(8.0f + (10.0f + hsx), 6.0f + (52.0f + y));
+    menuWindowPr->MakePacket(0, 1);
+    SetScale(menuWindowPr, 8.0f, 25.0f);
+    menuWindowPr->SetPos(80.0f + (8.0f + hsx), 6.0f + (24.0f + y));
+    menuWindowPr->MakePacket(1, 1);
+    menuWindowPr->SetPos(60.0f + (8.0f + (10.0f + hsx)), 6.0f + (52.0f + y));
+    menuWindowPr->MakePacket(1, 1);
+    menuWindowPr->SetTexPos(0, 0x80, 1);
+    SetScale(menuWindowPr, 84.0f, 16.0f);
+    SetUV(menuWindowPr, 84, 16);
+    menuWindowPr->SetPos(6.0f + hsx, 24.0f + y);
+    menuWindowPr->MakePacket(0, 1);
+    menuWindowPr->SetPos(6.0f + hsx, 52.0f + y);
+    menuWindowPr->MakePacket(1, 1);
+    menuWindowPr->SetTexPos(0x54, 0x80, 1);
+    SetUV(menuWindowPr, 8, 8);
+    n0 = hp * 56 / mhp;
+    SetScale(menuWindowPr, n0, 8.0f);
+    menuWindowPr->SetPos(84.0f + (6.0f + hsx) - 56.0f - 2.0f, 4.0f + (24.0f + y));
+    menuWindowPr->SetColor((unsigned long)(unsigned int)(fcol2 + 0x80508030));
+    menuWindowPr->SetAlpha(a);
+    menuWindowPr->MakePacket(0, 1);
+    if (n0 < 56) {
+        SetScale(menuWindowPr, 56 - n0, 8.0f);
+        menuWindowPr->SetColor(18);
+        menuWindowPr->SetAlpha(a);
+        menuWindowPr->MakePacket(0, 1);
+    }
+    n0 = sp * 56 / msp;
+    SetScale(menuWindowPr, n0, 8.0f);
+    menuWindowPr->SetPos(84.0f + (6.0f + hsx) - 56.0f - 2.0f, 4.0f + (52.0f + y));
+    menuWindowPr->SetColor((unsigned long)(unsigned int)(fcol2 + 0x80805030));
+    menuWindowPr->SetAlpha(a);
+    menuWindowPr->MakePacket(0, 1);
+    if (n0 < 56) {
+        SetScale(menuWindowPr, 56 - n0, 8.0f);
+        menuWindowPr->SetColor(18);
+        menuWindowPr->SetAlpha(a);
+        menuWindowPr->MakePacket(0, 1);
+    }
+    menuWindowPr->SetColor(7);
+    font->SetType(2);
+    font->SetColor(ccGetNowMaxColor(hp, mhp));
+    font->SetAlpha(a);
+    if (mhp > 999) {
+        n0 = 4;
+    }
+    else if (mhp > 99) {
+        n0 = 3;
+    }
+    else {
+        n0 = 2;
+    }
+    font->ccSprite::SetPos(16.0f + (6.0f + hsx) - 10.0f * (n0 - 2), 38.0f + y);
+    font->MakeNum(0, n0, hp);
+    font->MakePacketStr(STR_SLASH, 0);
+    font->MakeNum(0, n0, mhp);
+    font->SetColor(ccGetNowMaxColor(sp, msp));
+    font->SetAlpha(a);
+    if (msp > 999) {
+        n0 = 4;
+    }
+    else if (msp > 99) {
+        n0 = 3;
+    }
+    else {
+        n0 = 2;
+    }
+    font->ccSprite::SetPos(16.0f + (6.0f + hsx) - 10.0f * (n0 - 2), 66.0f + y);
+    font->MakeNum(0, n0, sp);
+    font->MakePacketStr(STR_SLASH, 0);
+    font->MakeNum(0, n0, msp);
+    menuFace[cnum]->SetColor((unsigned long)(fcol + fcol2));
+    menuFace[cnum]->SetAlpha(a);
+    menuFace[cnum]->SetPos(x, y);
+    SetUV(menuFace[cnum], 96, 96);
+    SetScale(menuFace[cnum], 96.0f, 96.0f);
+    menuFace[cnum]->MakePacket(0, 1);
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", FacePanelDisp__10ccMenuCtrlFffiiiiiiiii);
+#endif
 // Class, level, experience and GP of character cnum; wf draws the frame behind them.
 void ccMenuCtrl::LevelDisp(float x, float y, int cnum, int wf)
 {
