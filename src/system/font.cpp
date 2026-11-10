@@ -320,7 +320,267 @@ static unsigned short ccGetExtendedCode(unsigned short code)
     return code;
 }
 INCLUDE_ASM("asm/main/nonmatchings/system/font", Extract__7ccKanjiFPc);
+#ifdef NON_MATCHING
+// Retail spills u instead of x and keeps different empty join blocks.
+void ccKanji::Disp(char* str, int c, float, float)
+{
+    char strn[82];
+    int ix;
+    int ixn;
+    unsigned int code;
+    int u;
+    int v;
+    int x;
+    float dxo;
+    int cn;
+    int cm;
+    int cs;
+    int f;
+    int aflp;
+    int afi;
+    char ch;
+    int alpha;
+    unsigned long col0;
+    unsigned long col1;
+
+    if (c) {
+        ix = 0;
+        ixn = 0;
+        while (str[ix]) {
+            if (str[ix] == '#' && str[ix + 1] == '0') {
+                char* name;
+
+                name = PlName();
+                while (*name) {
+                    strn[ixn] = *name;
+                    name++;
+                    ixn++;
+                }
+                ix += 2;
+            }
+            else if (str[ix] == '#' && str[ix + 1] == '1') {
+                char* name;
+
+                name = PlRealName();
+                while (*name) {
+                    strn[ixn] = *name;
+                    name++;
+                    ixn++;
+                }
+                ix += 2;
+            }
+            else if (str[ix] == '#' || str[ix] == '%') {
+                strn[ixn] = str[ix];
+                strn[ixn + 1] = str[ix + 1];
+                ix += 2;
+                ixn += 2;
+            }
+            else if (str[ix] >= 0x20 && str[ix] < 0x80) {
+                strn[ixn] = str[ix];
+                ix++;
+                ixn++;
+            }
+            else {
+                code = ccGetExtendedCode(((unsigned char)str[ix] << 8) | (unsigned char)str[ix + 1]);
+                if ((unsigned char)(code >> 8) == '%') {
+                    strn[ixn] = code >> 8;
+                    strn[ixn + 1] = code;
+                    ix += 2;
+                    ixn += 2;
+                }
+                else {
+                    strn[ixn] = '_';
+                    ix++;
+                    ixn++;
+                }
+            }
+        }
+        strn[ixn] = 0;
+        str = strn;
+        Extract(str);
+        if (c < 0 || clm < c) {
+            c = clm;
+        }
+        if (kt == 0 || kt == 1) {
+            u = 8;
+            v = 16;
+            x = 16;
+        }
+        else {
+            u = 12;
+            v = 20;
+            x = 10;
+        }
+        cn = 0;
+        cm = 0;
+        cs = 0;
+        f = 0;
+        aflp = 0;
+        afi = 0;
+        col0 = color[0][0];
+        col1 = color[0][1];
+        ch = 0;
+        for (;;) {
+            if (*str == 0 || cn >= c) {
+                f |= 2;
+                if (cm) {
+                    f |= 1;
+                }
+            }
+            else if (*str == '#') {
+                ch = str[1];
+                if (cm) {
+                    f |= 1;
+                }
+                str += 2;
+            }
+            else if (*str == '%') {
+                if (str[1] >= '0' && str[1] <= '9') {
+                    afi += u;
+                    if (kt == 2) {
+                        afi -= englishFontOfsL[str[1] - '0' + 0x5F];
+                    }
+                    else if (kt == 0) {
+                        afi -= englishFontOfsS[str[1] - '0' + 0x5F];
+                    }
+                }
+                else if (str[1] >= 'A' && str[1] <= 'Z') {
+                    afi += u;
+                    if (kt == 2) {
+                        afi -= englishFontOfsL[str[1] - 'A' + 0x69];
+                    }
+                    else if (kt == 0) {
+                        afi -= englishFontOfsS[str[1] - 'A' + 0x69];
+                    }
+                }
+                else if (str[1] == '%') {
+                    afi += u;
+                    if (kt == 2) {
+                        afi -= englishFontOfsL[str[1] - 0x20];
+                    }
+                    else if (kt == 0) {
+                        afi -= englishFontOfsS[str[1] - 0x20];
+                    }
+                }
+                else if (str[1] == '#') {
+                    afi += u;
+                    if (kt == 2) {
+                        afi -= englishFontOfsL[str[1] - 0x20];
+                    }
+                    else if (kt == 0) {
+                        afi -= englishFontOfsS[str[1] - 0x20];
+                    }
+                }
+                else {
+                    str += 2;
+                    continue;
+                }
+                str += 2;
+                cn++;
+                cm++;
+                if (cs + cm >= x) {
+                    f |= 1;
+                }
+            }
+            else if (*str >= 0x20 && *str < 0x80) {
+                cn++;
+                cm++;
+                if (cs + cm >= x) {
+                    f |= 1;
+                }
+                afi += u;
+                if (kt == 2) {
+                    afi -= englishFontOfsL[*str - 0x20];
+                }
+                else if (kt == 0) {
+                    afi -= englishFontOfsS[*str - 0x20];
+                }
+                str++;
+            }
+            else {
+                cn++;
+                cm++;
+                if (cs + cm >= x) {
+                    f |= 1;
+                }
+                afi += u;
+                if (kt == 2) {
+                    afi -= englishFontOfsL['_' - 0x20];
+                }
+                else if (kt == 0) {
+                    afi -= englishFontOfsS['_' - 0x20];
+                }
+                str++;
+            }
+            if (f & 1) {
+                if (kt == 2) {
+                    sx = afi;
+                    sy = v;
+                    su = afi - 1;
+                    sv = v;
+                }
+                else if (kt == 0) {
+                    sx = afi - 1;
+                    sy = v;
+                    su = afi;
+                    sv = v;
+                }
+                else {
+                    SetSize(afi, v);
+                }
+                wu = aflp * 16;
+                wv = v * ((cn - 1) / x) * 16;
+                wi = 1;
+                aflp += afi;
+                afi = 0;
+                MakePacket(0, 1);
+                if (kt == 0) {
+                    dx += 1.0f;
+                    dy = dy;
+                }
+                f &= ~1;
+                cs += cm;
+                if (cs >= x) {
+                    cs = 0;
+                    aflp = 0;
+                }
+                cm = 0;
+            }
+            if (f & 2) {
+                break;
+            }
+            if (ch) {
+                alpha = (color[0][1] >> 32) & 0xFF;
+                switch (ch) {
+                case 'W':
+                    color[0][0] = col0;
+                    color[0][1] = col1;
+                    break;
+                case 'R':
+                    SetColor(18);
+                    break;
+                case 'G':
+                    SetColor(20);
+                    break;
+                case 'B':
+                    SetColor(17);
+                    break;
+                case 'Y':
+                    SetColor(6);
+                    break;
+                }
+                SetAlpha(alpha);
+                ch = 0;
+            }
+        }
+        color[0][0] = col0;
+        color[0][1] = col1;
+        SendPacket();
+    }
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/system/font", Disp__7ccKanjiFPciff);
+#endif
 void ccKanji::SetClm(int c, int u, int v, int wi)
 {
     int w;
