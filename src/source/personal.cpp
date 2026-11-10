@@ -1,4 +1,6 @@
 #include "include_asm.h"
+#include "source/personal.h"
+#include "source/common.h"
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/personal", naviPointNameTable);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/personal", spcAIParam);
