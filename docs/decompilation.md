@@ -806,11 +806,9 @@ a disabled macro, swaps two floating-point argument loads in matched
 that declaration is kept local to the dungeon unit.
 
 The recovered default `ccDistantLight` constructor calls `ccLight(1, 0)` and
-`Init(0)`. Its inline body lives in `libcc3d_distant_ctor.h`, with the default
-constructor and `Init` declarations in the shared class API. Adding a separate
-conditional constructor block instead changed the same four bytes in
-`ccBoss08::OnThinkMagic`; the isolated compiler comparison passes with the
-separate inline header.
+`Init(0)`. Its inline body lives in `libcc3d_distant_ctor.h`; its declarations
+remain in the shared class API. Conditional exposure changes float-argument
+order in `ccBoss08::OnThinkMagic` in the supported build.
 
 `DUNGEON::CheckEntryItemBox` returns integer 0 and 1 through explicit `if`
 statements. Returning the comparison directly adds byte zero-extension after
@@ -3015,7 +3013,7 @@ overwriting the start of the adjacent fountain records.
 ### Boss effect integration
 
 `source/bosseff.cpp` reconstructs all 214 native bodies. Its partial integration
-links 161 compiler-exact functions and retains 53 guarded drafts. Both the raw
+links 174 compiler-exact functions and retains 40 guarded drafts. Both the raw
 compiler comparison and the mwccgap placeholder compilation preserve the matches.
 The 72-entry cinema-name table and its strings are source-owned with relocatable
 pointers. Cinema setup also owns its three field-specific CCS names. The remaining
@@ -3049,10 +3047,17 @@ and the final-photon and flush factories then reproduce retail argument setup.
 The adjacent factory region shares the `inline_depth(4)` scope. The transfer
 factory reuses `gp2` for its first and third generators.
 
+The light constructor uses an inferred position-only `ccCoord::SetMatrix_Pos`
+inline; its name is ours. Reflection-laser locals are declared near first use,
+preserving retail's two distinct loop indices.
+
 The manager pointer, shared boss camera pointer, and blur callback's local static
-state are source-owned small BSS in main, in retail order. Vtables and the two
-main-image CLUT pointer tables remain assembly-owned; their fixed cross-image
-pointer values still need relocation recovery before claiming shiftability.
+state are source-owned small BSS in main, in retail order. The recovered light,
+ice, and transform initializer pools are source data; Thunder2's CLUT-name pool
+and RockTower's type-name pool are source small data in main. Their pointers retain
+relocations. Vtables and Thunder3's main-image CLUT pointer table remain
+assembly-owned; the table's fixed cross-image pointers still need relocation
+recovery before claiming shiftability.
 
 ### Stream demo integration
 
