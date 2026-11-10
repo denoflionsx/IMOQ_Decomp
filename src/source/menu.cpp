@@ -97,6 +97,8 @@ extern char* dialogOnOff;
 extern char* fountainNameStr;
 extern char* breedingMenuStr;
 extern char* shopStr;
+extern char* chatMenuWarn[];
+extern char* skillMenuHelp[];
 extern char* gateMenuHelp[];
 extern char* chatMenuStr;
 extern char* timeIdolMenuStr;
@@ -428,6 +430,12 @@ static inline int GateOrderList(ccSaveData* s, int server, int n)
 static inline int GateRecord(ccSaveData* s, int server, int n)
 {
     return s->gateRecord[server][n];
+}
+
+// Inferred inline API; the name is ours.
+static inline short SPOf(ccChar* c)
+{
+    return c->SP;
 }
 
 static inline char* TitleOf(ccMenuList* ml)
@@ -2349,7 +2357,144 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ChatMenuDisp__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ChatMenu1__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ChatMenu2__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ChatMenu3__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SkillMenu__10ccMenuCtrlFv);
+// The player's skill list. Data drain skills get the gauge and their own refusals.
+void ccMenuCtrl::SkillMenu()
+{
+    ccMenuList* ml;
+    short sl[20];
+    int x;
+    int i;
+    ccMsgData m;
+    ccSkillParam* skp;
+
+    ml = &menuList[menu];
+    switch (proccess) {
+    case 0:
+        cmndTargetFix = 1;
+        ccChangeCmndTarget(0);
+        exceptionDisp = 1;
+        if (!saveData->plcol) {
+            ml->pageNum = 5;
+        }
+        else {
+            ml->pageNum = 6;
+            if (ml->page == 5) {
+                drainStatus = 1;
+            }
+            else {
+                drainStatus = 3;
+            }
+        }
+        bgStatus = 1;
+        if (ml->page >= ml->pageNum) {
+            ml->page = ml->pageNum - 1;
+        }
+        if (ml->page < 0) {
+            ml->page = 0;
+        }
+        SetSkillList(0, ml->page, sl, 1);
+        proccess++;
+        break;
+    case 1:
+        x = ml->page;
+        SelectScr(ml->pageNum, 0, 0);
+        if (x != ml->page) {
+            kanjiAlpha = -24;
+            if (ml->page == 5) {
+                drainStatus = 1;
+            }
+            else {
+                drainStatus = 3;
+            }
+        }
+        SetSkillList(0, ml->page, sl, 1);
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            drainStatus = 3;
+            BackMenu();
+            break;
+        }
+        if (i == saveData->assignPADok) {
+            if (sl[ml->select] >= 0) {
+                if (!game->area) {
+                    menuStatus = 3;
+                    drainStatus = 3;
+                    waitCount = 0;
+                    proccess++;
+                    break;
+                }
+                if (ccGetSkillParam(sl[ml->select])->cost > SPOf(plw.pw)) {
+                    menuStatus = 3;
+                    drainStatus = 3;
+                    waitCount = 1;
+                    proccess++;
+                    break;
+                }
+                if ((sl[ml->select] == 2 || sl[ml->select] == 3 || sl[ml->select] == 4 || sl[ml->select] == 5) && (!eventMng->CheckOperate(17, 0) || saveData->eventStatus[40])) {
+                    menuStatus = 3;
+                    drainStatus = 3;
+                    if (volumeNum >= 4) {
+                        waitCount = 3;
+                    }
+                    else {
+                        waitCount = 2;
+                    }
+                    proccess++;
+                    break;
+                }
+                ChangeMenu(65);
+                break;
+            }
+        }
+        m.emode = 0x100;
+        if (sl[ml->select] >= 0) {
+            skp = ccGetSkillParam(sl[ml->select]);
+            m.str[0] = skp->name;
+            m.str[1] = ccKanjiStrSeparate(skp->str, 0);
+            m.str[2] = ccKanjiStrSeparate(skp->str, 1);
+            m.str[3] = ccKanjiStrSeparate(skp->str, 2);
+        }
+        else {
+            m.str[0] = 0;
+            m.str[1] = 0;
+            m.str[2] = 0;
+            m.str[3] = 0;
+        }
+        ccMsg->DispMsg(&m, 0);
+        break;
+    case 2:
+        if (!menuStatus) {
+            if (waitCount == 2) {
+                OpenInfo2(ccKanjiStrSeparate(skillMenuHelp[waitCount], 0), ccKanjiStrSeparate(skillMenuHelp[waitCount], 1));
+            }
+            else {
+                OpenInfo1(ccKanjiStrSeparate(skillMenuHelp[waitCount], 0));
+            }
+            proccess++;
+        }
+        break;
+    case 3:
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 4:
+        if (waitCount++ > 6) {
+            if (ml->page == 5) {
+                drainStatus = 1;
+            }
+            else {
+                drainStatus = 3;
+            }
+            menuStatus = 1;
+            exceptionDisp = 1;
+            proccess = 1;
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SkillMenuDisp__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemMenuDisp__10ccMenuCtrlFv);
