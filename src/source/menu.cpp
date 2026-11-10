@@ -38,6 +38,8 @@ extern ccMenuList menuList[89];
 extern ccFileList flGtHackMenu;
 extern int compulsionGameOver;
 extern char* dialogOnOff;
+extern char* dialogVoice;
+extern char* voiceMenuInfo[];
 extern char* strwinMenuInfo[];
 extern ccChar* cmndTarget;
 extern ccChar* cmndTargetPrev;
@@ -825,7 +827,56 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SoundMenuDisp__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ResetMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", DataDrainDemoMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", DataDrainDemoMenuDisp__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", VoiceMenu__10ccMenuCtrlFv);
+void ccMenuCtrl::VoiceMenu()
+{
+    ccMenuList* ml;
+    char* str;
+    int i;
+
+    ml = &menuList[menu];
+    switch (proccess) {
+    case 0:
+        SetKanji(menuKanji, dialogVoice);
+        ml->select = saveData->voice == 1 ? 0 : 1;
+        ml->x = 6;
+        ml->y = 2;
+        if (saveData->voice == 1) {
+            str = ccKanjiStrSeparate(voiceMenuInfo[0], 0);
+        }
+        else {
+            str = ccKanjiStrSeparate(voiceMenuInfo[1], 0);
+        }
+        ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
+        exceptionDisp = 1;
+        proccess++;
+    case 1:
+        Select(0, 0, 0);
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            ccMsg->Close();
+            menuNext = menuList[menu].prev;
+            menuStatus = 3;
+            proccess = 0;
+            waitCount = 0;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+        }
+        else if (i == saveData->assignPADok) {
+            if (ml->select == 0) {
+                saveData->voice = 1;
+                str = ccKanjiStrSeparate(voiceMenuInfo[0], 0);
+            }
+            else {
+                saveData->voice = 0;
+                str = ccKanjiStrSeparate(voiceMenuInfo[1], 0);
+            }
+            ccMsg->ChangeInfo(str, 0, 0, 0, -1, -1);
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", VoiceMenuDisp__10ccMenuCtrlFv);
 void ccMenuCtrl::StrwinMenu()
 {
