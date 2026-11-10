@@ -2003,11 +2003,11 @@ void ccEff::Draw(unsigned short patNum)
         /* 0x00 */ sceVu0FMATRIX m0;
         /* 0x40 */ float z;
     };
-    int t;
     unsigned int uv;
     S* s;
     ccLayer* layer;
     ccView* view;
+    int t;
     ccEffPac0* dl;
     unsigned long test1;
     int aref;
@@ -2043,10 +2043,10 @@ void ccEff::Draw(unsigned short patNum)
             dl->nextTag2.qwc = 0x19;
             dl->nextTag2.p[0] = 0x05000000;
             dl->nextTag2.p[1] = 0x01000404;
-            if (tex.texChunk && tex.texChunk->bltData && !(tex.texChunk->bltData->flag & 2)) {
+            if (tex.texChunk && tex.texChunk->bltData && (~tex.texChunk->bltData->flag & 2)) {
                 tex.texChunk->bltData->MakePacketLoadDataSub(layer, tex.texChunk->mipmap + 1, &dl->nextTag1);
             }
-            if (tex.clutChunk && tex.clutChunk->bltData && !(tex.clutChunk->bltData->flag & 2)) {
+            if (tex.clutChunk && tex.clutChunk->bltData && (~tex.clutChunk->bltData->flag & 2)) {
                 tex.clutChunk->bltData->MakePacketLoadDataSub(layer, &dl->nextTag1);
             }
             if (t < 0x1000 || (flag & 0x20) || (tex.texChunk ? tex.texChunk->flag & 8 : 0)) {
