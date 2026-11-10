@@ -3231,7 +3231,7 @@ constructor's inline definition is kept separate from the shared class declarati
 
 `source/evmng.cpp` reconstructs all 51 native bodies, including the event
 condition reader and the 166-command execution loop. Its partial integration
-links 33 compiler-exact functions (8,208 retail bytes) and retains 18 guarded
+links 36 compiler-exact functions (9,536 retail bytes) and retains 15 guarded
 drafts. Compiler-only and mwccgap placeholder comparisons independently
 preserve the selected matches. The linked main image also matches retail.
 
@@ -3290,3 +3290,10 @@ Its name literal is source-owned. Main's player-work references retain the
 retail relocations to GCMN's BSS owner, including in the remaining event-manager
 fallbacks. The target predicate uses the shared `gamectrl.h` declaration with
 its recovered unsigned-byte return type.
+
+`CamzInpMain` keeps the first interval's neighbouring input-point addresses
+across vector calls. The cache names are inferred from the typed pseudocode;
+DWARF records the enclosing interpolation locals but not these pointer caches.
+The operation-mask helpers select between signed-byte range bounds before
+promoting to their recorded `int` locals. Those constant declarations and names
+are inferred from the native narrowing; the constants emit no data storage.
