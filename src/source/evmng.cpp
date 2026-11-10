@@ -760,6 +760,12 @@ inline char EventStatus(ccSaveData* s, int id)
     return s->eventStatus[id];
 }
 
+// Inferred event-status writer; the name is ours.
+static inline void SetEventStatus(ccSaveData* data, int index, int num)
+{
+    data->eventStatus[index] = num;
+}
+
 // Inferred saved-state and party accessors; the names are ours.
 // Shared news-state writer from matched webnews code.
 static inline void SetNewsState(ccSaveData* data, int id, int state)
@@ -775,6 +781,12 @@ static inline int NewsState(ccSaveData* data, int id)
 static inline int CheckPartyMemberCall(ccSaveData* data, int member)
 {
     return data->partyMemberCall & (1 << member);
+}
+
+// Inferred party-call flag writer; the name is ours.
+static inline void ClearPartyMemberCall(ccSaveData* data, int member)
+{
+    data->partyMemberCall &= ~(1 << member);
 }
 
 static inline int CheckPartyMemberSave(ccSaveData* data, int member)
@@ -831,6 +843,17 @@ static const signed char OPERATE_SF_END = 29;
 static inline ccSaveData* SaveOf()
 {
     return saveData;
+}
+
+// Shared desktop-list readers from matched access and audio code.
+static inline int WallOn(ccSaveData* sd, int no)
+{
+    return *(no / 32 + sd->dtWallpaperList) & (1 << (no % 32));
+}
+
+static inline int BgmOn(ccSaveData* sd, int no)
+{
+    return *(no / 32 + sd->dtBgmList) & (1 << (no % 32));
 }
 
 static inline int BbsFlag(int th, int msg)
@@ -2013,7 +2036,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             if (lv >= 1) {
                 int ig = eos->grp;
                 if (ig < 0) {
-                    ig = (short)grp;
+                    ig = grp;
                 }
                 saveData->eventFlag[ig] |= 0x8000000000000000L;
                 if (eos->grp == -2) {
@@ -2575,7 +2598,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvDtList* eos = (ccEvDtList*)eot;
             eot += sizeof(ccEvDtList) / sizeof(signed short);
             if (lv >= 1) {
-                if (!(saveData->dtWallpaperList[eos->num / 32] & (1 << (eos->num % 32)))) {
+                if (!WallOn(saveData, eos->num)) {
                     saveData->dtWallpaperList[eos->num / 32] |= 1 << (eos->num % 32);
                 }
             }
@@ -2585,7 +2608,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvDtList* eos = (ccEvDtList*)eot;
             eot += sizeof(ccEvDtList) / sizeof(signed short);
             if (lv >= 1) {
-                if (!(saveData->dtBgmList[eos->num / 32] & (1 << (eos->num % 32)))) {
+                if (!BgmOn(saveData, eos->num)) {
                     saveData->dtBgmList[eos->num / 32] |= 1 << (eos->num % 32);
                 }
             }
@@ -3042,20 +3065,21 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x25: {
             if (lv >= 2) {
-                ccEvMsgData* table;
+                ccEvMsgData** table;
                 ccEvMsgData* sm;
                 ccMsgData m;
                 if (saveData->parodyFlag) {
-                    table = evMsgTblp[grp / 50][grp % 50];
+                    table = evMsgTblp[grp / 50];
                 }
                 else {
-                    table = evMsgTbl[grp / 50][grp % 50];
+                    table = evMsgTbl[grp / 50];
                 }
+                ccEvMsgData* messages = table[grp % 50];
                 if (camCtrlType) {
-                    sm = &table[55];
+                    sm = &messages[55];
                 }
                 else {
-                    sm = &table[7];
+                    sm = &messages[7];
                 }
                 m.emode = sm->emode;
                 m.str[0] = 0;
@@ -3091,20 +3115,21 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x26: {
             if (lv >= 2) {
-                ccEvMsgData* table;
+                ccEvMsgData** table;
                 ccEvMsgData* sm;
                 ccMsgData m;
                 if (saveData->parodyFlag) {
-                    table = evMsgTblp[grp / 50][grp % 50];
+                    table = evMsgTblp[grp / 50];
                 }
                 else {
-                    table = evMsgTbl[grp / 50][grp % 50];
+                    table = evMsgTbl[grp / 50];
                 }
+                ccEvMsgData* messages = table[grp % 50];
                 if (camCtrlType) {
-                    sm = &table[56];
+                    sm = &messages[56];
                 }
                 else {
-                    sm = &table[9];
+                    sm = &messages[9];
                 }
                 m.emode = sm->emode;
                 m.str[0] = 0;
@@ -3140,20 +3165,21 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x27: {
             if (lv >= 2) {
-                ccEvMsgData* table;
+                ccEvMsgData** table;
                 ccEvMsgData* sm;
                 ccMsgData m;
                 if (saveData->parodyFlag) {
-                    table = evMsgTblp[grp / 50][grp % 50];
+                    table = evMsgTblp[grp / 50];
                 }
                 else {
-                    table = evMsgTbl[grp / 50][grp % 50];
+                    table = evMsgTbl[grp / 50];
                 }
+                ccEvMsgData* messages = table[grp % 50];
                 if (camCtrlType) {
-                    sm = &table[57];
+                    sm = &messages[57];
                 }
                 else {
-                    sm = &table[11];
+                    sm = &messages[11];
                 }
                 m.emode = sm->emode;
                 m.str[0] = 0;
@@ -4448,7 +4474,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvMember) / sizeof(signed short);
             if (lv >= 2) {
                 if (eos->code >= 0) {
-                    for (int i = 0; i < 3; i++) {
+                    for (i = 0; i < 3; i++) {
                         if (eos->code == ccPartyManager.memberID[i]) {
                             ccPartyManager.DelMember(i);
                             break;
@@ -4456,12 +4482,12 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     }
                 }
                 else if (eos->code == -3) {
-                    for (int i = 0; i < 3; i++) {
+                    for (i = 0; i < 3; i++) {
                         ccPartyManager.DelMember(i);
                     }
                 }
                 else {
-                    for (int i = 0; i < 3; i++) {
+                    for (i = 0; i < 3; i++) {
                         if (-eos->code == i) {
                             ccPartyManager.DelMember(i);
                             break;
@@ -4526,7 +4552,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvMember* eos = (ccEvMember*)eot;
             eot += sizeof(ccEvMember) / sizeof(signed short);
             if (lv >= 1) {
-                saveData->partyMemberCall &= ~(1 << eos->code);
+                ClearPartyMemberCall(saveData, eos->code);
                 if (saveData->partyMemberCall & 0x80000000) {
                     saveData->partyMemberCallStore &= ~(1 << eos->code);
                 }
@@ -4537,8 +4563,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             if (lv >= 1) {
                 saveData->partyMemberCallStore = saveData->partyMemberCall;
                 saveData->partyMemberCall |= 0x80000000;
-                for (int i = 0; i < 18; i++) {
-                    saveData->partyMemberCall &= ~(1 << i);
+                for (i = 0; i < 18; i++) {
+                    ClearPartyMemberCall(saveData, i);
                 }
             }
             break;
@@ -4569,7 +4595,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         case 0x58: {
             if (lv >= 2) {
                 saveData->partyMemberSave = 0;
-                for (int i = 0; i < 3; i++) {
+                for (i = 0; i < 3; i++) {
                     int id = ccPartyManager.memberID[i];
                     if (id >= 0) {
                         saveData->partyMemberSave |= 1 << id;
@@ -5068,13 +5094,15 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvPiroCol* eos = (ccEvPiroCol*)eot;
             eot += sizeof(ccEvPiroCol) / sizeof(signed short);
             if (lv >= 2) {
+                ccEvMsgData** table;
                 ccEvMsgData* sm;
                 if (saveData->parodyFlag) {
-                    sm = evMsgTblp[grp / 50][grp % 50];
+                    table = evMsgTblp[grp / 50];
                 }
                 else {
-                    sm = evMsgTbl[grp / 50][grp % 50];
+                    table = evMsgTbl[grp / 50];
                 }
+                sm = table[grp % 50];
                 ccSpcChar* ch = 0;
                 for (int i = 0; i < 5; i++) {
                     if (RegistryIDOf(&ccSpcManager, i) == 8) {
@@ -5296,7 +5324,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvExecStatus* eos = (ccEvExecStatus*)eot;
             eot += sizeof(ccEvExecStatus) / sizeof(signed short);
             if (lv >= 1) {
-                saveData->eventStatus[eos->index] = eos->num;
+                SetEventStatus(saveData, eos->index, eos->num);
             }
             break;
         }
@@ -5304,7 +5332,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvExecStatus* eos = (ccEvExecStatus*)eot;
             eot += sizeof(ccEvExecStatus) / sizeof(signed short);
             if (lv >= 1) {
-                saveData->eventStatus[eos->index] += eos->num;
+                SetEventStatus(saveData, eos->index, EventStatus(saveData, eos->index) + eos->num);
             }
             break;
         }
@@ -5312,7 +5340,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvExecStatus* eos = (ccEvExecStatus*)eot;
             eot += sizeof(ccEvExecStatus) / sizeof(signed short);
             if (lv >= 1) {
-                saveData->eventStatus[eos->index] -= eos->num;
+                SetEventStatus(saveData, eos->index, EventStatus(saveData, eos->index) - eos->num);
             }
             break;
         }
