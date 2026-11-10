@@ -3266,7 +3266,7 @@ constructor's inline definition is kept separate from the shared class declarati
 
 `source/evmng.cpp` reconstructs all 51 native bodies, including the event
 condition reader and the 166-command execution loop. Its partial integration
-links 42 compiler-exact functions (14,572 retail bytes) and retains 9 guarded
+links 43 compiler-exact functions (15,736 retail bytes) and retains 8 guarded
 drafts. Compiler-only and mwccgap placeholder comparisons independently
 preserve the selected matches. The linked main image also matches retail.
 
@@ -3387,3 +3387,14 @@ uses `!(bounds < dist)`, preserving the native unordered result. Important-item
 presence leaves the condition case directly, and `ccCheckActiveObject() == 0`
 retains the native byte mask. The draft now has the native instruction sequence
 and size, but register assignments still differ; it remains an assembly fallback.
+
+The event thread uses inferred operation/area reset and party-time update
+inlines; their names are ours. The time updater reads the frame rate internally,
+keeping its saved-data receiver across that call and preserving the native cap.
+The thread reuses its recorded `grp` variable across the group ranges, and its
+phase writes use `SetEnablePhase`. Its name literal is now source-owned.
+
+The guarded information display reuses its recorded `i` for the phase and game
+status before the display loops. It uses `GameStatus`, the BBS frame-forwarding
+pattern, and an inferred desktop-menu external-flag setter. The frame's float
+argument order still differs, so the function remains an assembly fallback.
