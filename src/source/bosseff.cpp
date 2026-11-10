@@ -2156,6 +2156,18 @@ ccBossEffIceMissile::~ccBossEffIceMissile()
 }
 
 
+// Inferred inline APIs; the names are ours.
+static inline void SetSyncPos(ccParticleGenerator* gp, float* pos)
+{
+    gp->syncPosType = 0;
+    gp->syncPos = pos;
+}
+
+static inline void SetSyncRot(ccParticleGenerator* gp, float* rot)
+{
+    gp->syncRot = rot;
+}
+
 #ifdef NON_MATCHING
 ccBossEffIceMissile::ccBossEffIceMissile(float (*vec)[4], int ModelFlg, int (*func)(float*, int), ccBossCam* Cam)
 {
@@ -2204,9 +2216,8 @@ ccBossEffIceMissile::ccBossEffIceMissile(float (*vec)[4], int ModelFlg, int (*fu
     m_bEnabled = 1;
     sceVu0CopyVector(Pos, Vec1);
     Pgp = new ccParticleGenerator(&MissileSmokeGenerator[0], &MissileSmokeForceField[0], 0, 0, 0);
-    Pgp->syncPosType = 0;
-    Pgp->syncPos = Pos;
-    Pgp->syncRot = Rot;
+    SetSyncPos(Pgp, Pos);
+    SetSyncRot(Pgp, Rot);
     if (Pgp) {
         Pgp->distSW = 0;
     }
@@ -2409,14 +2420,12 @@ ccBossEffLightningMissile::ccBossEffLightningMissile(float (*vec)[4], int ModelF
     sceVu0CopyVector(Pos, Vec1);
     Pgp = 0;
     Pgp = new ccParticleGenerator(&MissileSmokeGenerator[1], &MissileSmokeForceField[12], 0, 0, 0);
-    Pgp->syncPosType = 0;
-    Pgp->syncPos = Pos;
-    Pgp->syncRot = Rot;
+    SetSyncPos(Pgp, Pos);
+    SetSyncRot(Pgp, Rot);
     Pgp->distSW = 0;
     Pgp2 = new ccParticleGenerator(&MissileSmokeGenerator[2], &MissileSmokeForceField[1], 0, 0, 0);
-    Pgp2->syncPosType = 0;
-    Pgp2->syncPos = Pos;
-    Pgp2->syncRot = Rot;
+    SetSyncPos(Pgp2, Pos);
+    SetSyncRot(Pgp2, Rot);
     if (Pgp2) {
         Pgp2->distSW = 0;
     }
@@ -2618,7 +2627,6 @@ ccBossEffBlazeMissile::~ccBossEffBlazeMissile()
     }
 }
 
-#ifdef NON_MATCHING
 ccBossEffBlazeMissile::ccBossEffBlazeMissile(float (*vec)[4], int ModelFlg, int (*func)(float*, int), ccBossCam* Cam)
 {
     char* CMPSTR;
@@ -2646,16 +2654,14 @@ ccBossEffBlazeMissile::ccBossEffBlazeMissile(float (*vec)[4], int ModelFlg, int 
     m_bEnabled = 1;
     sceVu0CopyVector(Pos, Vec1);
     Pgp = new ccParticleGenerator(&MissileSmokeGenerator[3], &MissileSmokeForceField[2], 0, 0, 0);
-    Pgp->syncPosType = 0;
-    Pgp->syncPos = Pos;
-    Pgp->syncRot = Rot;
+    SetSyncPos(Pgp, Pos);
+    SetSyncRot(Pgp, Rot);
     if (Pgp) {
         Pgp->distSW = 0;
     }
     Pgp2 = new ccParticleGenerator(&MissileSmokeGenerator[4], &MissileSmokeForceField[3], 0, 0, 0);
-    Pgp2->syncPosType = 0;
-    Pgp2->syncPos = Pos;
-    Pgp2->syncRot = Rot;
+    SetSyncPos(Pgp2, Pos);
+    SetSyncRot(Pgp2, Rot);
     if (Pgp2) {
         Pgp2->distSW = 0;
     }
@@ -2666,9 +2672,6 @@ ccBossEffBlazeMissile::ccBossEffBlazeMissile(float (*vec)[4], int ModelFlg, int 
     QuakeVector[1] = 10.0f;
     QuakeVector[2] = 10.0f;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __ct__21ccBossEffBlazeMissileFPA4_fiPFPfi_iP9ccBossCam);
-#endif
 
 void ccBossEffBlazeMissile::Draw()
 {
@@ -4459,17 +4462,28 @@ void ccBossEffCinemaFade::CinemaOff()
 }
 
 #ifdef NON_MATCHING
+// Inferred inline APIs; the names are ours.
+static inline void SetLayerFrame(ccLayer* l)
+{
+    l->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+}
+
+static inline void SetFadeLayer(ccScFade* fade, ccLayer* layer)
+{
+    fade->layer = layer;
+}
+
 void ccBossEffCinemaFade::Init(CinemaDataSet* Data)
 {
     int i;
 
     m_layer = new ccLayer;
     m_layer->Init(241, sysLayer.view);
-    m_layer->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+    SetLayerFrame(m_layer);
     scfade = new ccScFade[2];
     for (i = 0; i < 2; i++) {
         scfade[i].Init();
-        scfade[i].layer = m_layer;
+        SetFadeLayer(&scfade[i], m_layer);
     }
     CinemaHight = 30;
     CinemaData.TopX = 0.0f;
@@ -5400,7 +5414,6 @@ void ccBossEffThunderStorm::Draw()
 }
 
 
-#ifdef NON_MATCHING
 ccBossEffBrightMagicSquare::ccBossEffBrightMagicSquare(float* sp, float* dirc, float velocity, float genR, float outR, int num, int life, int type)
 {
     FOTON_T* foton;
@@ -5459,18 +5472,15 @@ ccBossEffBrightMagicSquare::ccBossEffBrightMagicSquare(float* sp, float* dirc, f
         ff = g_energyOutForceField;
         height = dirc[3];
         if (height == 1.0f) {
-            ff++;
-            foton->gp = new ccParticleGenerator(&g_energyOutGenerator, ff++, ff, 0, 0);
+            foton->gp = new ccParticleGenerator(&g_energyOutGenerator, ++ff, ++ff, 0, 0);
         }
         else if (height == 0.0f) {
-            ff++;
-            foton->gp = new ccParticleGenerator(&g_energyOutGenerator, ff, 0, 0, 0);
+            foton->gp = new ccParticleGenerator(&g_energyOutGenerator, ++ff, 0, 0, 0);
         }
         else {
             foton->gp = new ccParticleGenerator(&g_energyOutGenerator, ff++, ff, 0, 0);
         }
-        foton->gp->syncPosType = 0;
-        foton->gp->syncPos = foton->pos;
+        SetSyncPos(foton->gp, foton->pos);
         foton->bf = 0;
         foton->transparency = 0.0f;
         foton->radius = genR;
@@ -5478,9 +5488,6 @@ ccBossEffBrightMagicSquare::ccBossEffBrightMagicSquare(float* sp, float* dirc, f
     }
     m_bEnabled = 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __ct__26ccBossEffBrightMagicSquareFPfPffffiii);
-#endif
 
 ccBossEffBrightMagicSquare::~ccBossEffBrightMagicSquare()
 {
@@ -6244,7 +6251,6 @@ void ccBossEffLightBallShock::Draw()
     }
 }
 
-#ifdef NON_MATCHING
 ccBossEffStarDustFlash::ccBossEffStarDustFlash(float* p, float* tp)
 {
     ccStream* ccsc;
@@ -6293,10 +6299,11 @@ ccBossEffStarDustFlash::ccBossEffStarDustFlash(float* p, float* tp)
         tbl->scale = 40.0f;
         tbl->velocity = 0.0f;
     }
-    m_energy.Init((ccEffChunk*)ccsc->GetChunkAdrsF("EFF_x000", 0), 1);
-    m_energy.tex.clutChunk = clut;
-    m_energy.color = 0x80E0FFFF;
-    m_energy.scaleX = m_energy.scaleY = 0.0f;
+    eff = &m_energy;
+    eff->Init((ccEffChunk*)ccsc->GetChunkAdrsF("EFF_x000", 0), 1);
+    eff->tex.clutChunk = clut;
+    eff->color = 0x80E0FFFF;
+    eff->scaleX = eff->scaleY = 0.0f;
     m_eScale = 0.0f;
     m_transparency = 1.0f;
     m_energyUp = 0;
@@ -6310,9 +6317,6 @@ ccBossEffStarDustFlash::ccBossEffStarDustFlash(float* p, float* tp)
     m_effRain = 0;
     m_bEnabled = 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __ct__22ccBossEffStarDustFlashFPfPf);
-#endif
 
 ccBossEffStarDustFlash::~ccBossEffStarDustFlash()
 {
@@ -7215,7 +7219,6 @@ void ccBossEffWave::Draw()
 }
 
 
-#ifdef NON_MATCHING
 ccBossEffEnergyGrow2::ccBossEffEnergyGrow2(float* pos)
 {
     ccStream* ccsc;
@@ -7238,15 +7241,15 @@ ccBossEffEnergyGrow2::ccBossEffEnergyGrow2(float* pos)
     cltOld = (ccClutChunk*)ccsc->GetChunkAdrsF("CLT_x000", 0);
     m_effPhoton = new ccEff(ccsc, "EFF_x000", 1);
     m_effPhoton->ChangeClut(clutR, cltOld);
-    m_effPhoton->prim &= ~0x20;
+    m_effPhoton->prim = m_effPhoton->prim & ~0x20U;
     m_effPhoton->SetBlendType(1);
     m_effPhotonW = new ccEff(ccsc, "EFF_x000", 1);
     m_effPhotonW->ChangeClut(clutW, cltOld);
-    m_effPhotonW->prim &= ~0x20;
+    m_effPhotonW->prim = m_effPhotonW->prim & ~0x20U;
     m_effPhotonW->SetBlendType(1);
     gen = &g_energyChargeGenerator[4];
-    ff = &g_energyChargeForceField[5];
-    gp = new ccParticleGenerator(gen, ff, &ff[2], 0, 0);
+    ff = g_energyChargeForceField;
+    gp = new ccParticleGenerator(gen, &ff[5], &ff[7], 0, 0);
     gp->pTexMod = 108;
     sceVu0CopyVector(gp->pos, m_pos);
     startParticleGenerator(gp);
@@ -7256,9 +7259,6 @@ ccBossEffEnergyGrow2::ccBossEffEnergyGrow2(float* pos)
     m_shock->frameSpd = 256;
     m_bEnabled = 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __ct__20ccBossEffEnergyGrow2FPf);
-#endif
 
 ccBossEffEnergyGrow2::~ccBossEffEnergyGrow2()
 {
