@@ -1,5 +1,6 @@
 #define CCANM_HIT_DISABLE
 #define CCMODEL_SET_UV
+#define CCSCFADE_FLASH_DEFAULTS
 #include "include_asm.h"
 #include "source/calc.h"
 #include "source/entctrl.h"
@@ -2709,8 +2710,7 @@ void WORLD::DrawMesh()
 }
 
 #ifdef NON_MATCHING
-// The flash call's second 0.0f is copied one slot late (float arena state); linking also needs
-// world's small data in C.
+// Linking needs world's small data in C.
 #include "system/fade.h"
 
 int checkCameraType();
@@ -2797,7 +2797,7 @@ void WORLD::DrawRain()
             tcnt = fieldrand(30) + 30;
         }
         if (!tcnt2) {
-            scFadeDef->EntryFlash(10, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            scFadeDef->EntryFlash(10, 0x80FFFFFF);
             tcnt2 = fieldrand(600) + 900;
             secnt = fieldrand(20) + 30;
             seflag = 1;
