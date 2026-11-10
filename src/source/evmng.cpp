@@ -670,6 +670,12 @@ static inline int BossEntry(ccEvent* e)
     return e->bossEntry;
 }
 
+// Operation-mask ranges; names are inferred.
+static const signed char OPERATE_FIRST = 0;
+static const signed char OPERATE_END = 18;
+static const signed char OPERATE_SF_FIRST = 19;
+static const signed char OPERATE_SF_END = 29;
+
 ccEvent::ccEvent()
 {
     Init();
@@ -5834,14 +5840,13 @@ int ccEvent::CheckOperate(int num, int flag)
 INCLUDE_ASM("asm/main/nonmatchings/source/evmng", CheckOperate__7ccEventFii);
 #endif
 
-#ifdef NON_MATCHING
 void ccEvent::AddOperate(int num, int except, int sf)
 {
     int m0;
     int m1;
 
-    m0 = sf ? 19 : 0;
-    m1 = sf ? 29 : 18;
+    m0 = sf ? OPERATE_SF_FIRST : OPERATE_FIRST;
+    m1 = sf ? OPERATE_SF_END : OPERATE_END;
     if (!except) {
         if (num < 0) {
             for (int i = m0; i < m1; i++) {
@@ -5860,18 +5865,14 @@ void ccEvent::AddOperate(int num, int except, int sf)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", AddOperate__7ccEventFiii);
-#endif
 
-#ifdef NON_MATCHING
 void ccEvent::DelOperate(int num, int except, int sf)
 {
     int m0;
     int m1;
 
-    m0 = sf ? 19 : 0;
-    m1 = sf ? 29 : 18;
+    m0 = sf ? OPERATE_SF_FIRST : OPERATE_FIRST;
+    m1 = sf ? OPERATE_SF_END : OPERATE_END;
     if (!except) {
         if (num < 0) {
             for (int i = m0; i < m1; i++) {
@@ -5890,9 +5891,6 @@ void ccEvent::DelOperate(int num, int except, int sf)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", DelOperate__7ccEventFiii);
-#endif
 
 void ccEvent::SetEventPos(int floor, int block, int posnum, float dirc, float* pos)
 {
@@ -6374,7 +6372,6 @@ void ccEvent::CamzInpCtrl()
     ccSys->spadAdrs = (unsigned int)s;
 }
 
-#ifdef NON_MATCHING
 void ccEvent::CamzInpMain(ccEvCamz* lzp)
 {
     float lper0;
@@ -6416,11 +6413,14 @@ void ccEvent::CamzInpMain(ccEvCamz* lzp)
     case 5:
         lnum--;
         if (lnum < 0) {
-            sceVu0SubVector(s->p0, lzp->inpPos[1], lzp->inpPos[2]);
-            sceVu0AddVector(s->p0, s->p0, lzp->inpPos[1]);
+            float* p1 = lzp->inpPos[1];
+            float* p2 = lzp->inpPos[2];
+
+            sceVu0SubVector(s->p0, p1, p2);
+            sceVu0AddVector(s->p0, s->p0, p1);
             sceVu0CopyVector(s->p1, lzp->inpPos[0]);
-            sceVu0CopyVector(s->p2, lzp->inpPos[1]);
-            sceVu0CopyVector(s->p3, lzp->inpPos[2]);
+            sceVu0CopyVector(s->p2, p1);
+            sceVu0CopyVector(s->p3, p2);
         }
         else if (lnum > lzp->inpNum - 4) {
             i = 1.0f + lnum;
@@ -6444,9 +6444,6 @@ void ccEvent::CamzInpMain(ccEvCamz* lzp)
     }
     ccSys->spadAdrs = (unsigned int)s;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", CamzInpMain__7ccEventFP8ccEvCamz);
-#endif
 
 static void ccThCameraExecute(ccTscb* tscb)
 {
