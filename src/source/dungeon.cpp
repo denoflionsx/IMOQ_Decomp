@@ -132,6 +132,12 @@ static inline ccAnmChunk* AnmChunkOf(ccStream* s, char* name)
     return (ccAnmChunk*)s->GetChunkAdrsF(name, 0);
 }
 
+// Inferred inline menu API. The name is ours.
+static inline void SetMapStatus(ccMenuCtrl* m, int status)
+{
+    m->mapStatus = status;
+}
+
 // Inferred inline pattern-opacity API. The name is ours.
 static inline float EffectPatternTransparency(ccEff* eff, unsigned short frame)
 {
@@ -4955,9 +4961,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
             rpos[2] = 0.0f;
             tree = new ccAnm;
             tree->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se4_2lea", 0), 0);
-            sceVu0UnitMatrix(tree->matrix);
-            sceVu0TransMatrix(tree->matrix, tree->matrix, rpos);
-            tree->matCalcSW = 1;
+            SetWorldPos(tree, rpos);
             tree->AnimateForward();
             for (i = 0; i < 20; i++) {
                 leaf[i] = new LEAF(spccs, rpos);
@@ -5910,12 +5914,6 @@ void DUNGEON::CloseDoor(int lvl, int idx)
     }
 }
 
-// Inferred inline menu API. The name is ours.
-static inline void SetMapStatus(ccMenuCtrl* m, int status)
-{
-    m->mapStatus = status;
-}
-
 void DUNGEON::RoomSelect(float* nxt, int floor, int block)
 {
     int ret;
@@ -6051,7 +6049,7 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
     worldman->specialRoom = -1;
     if (next == 15 && UpRoom[level] == here) {
         mapHideFlag = 1;
-        ccMenu->mapStatus = 3;
+        SetMapStatus(ccMenu, 3);
         if (level != 0) {
             sceVu0CopyVector(nxt, startpos[1][level - 1]);
             SetRoom(level - 1, DownRoom[level - 1]);
@@ -6061,7 +6059,7 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
     }
     if (next == 15 && DownRoom[level] == here) {
         mapHideFlag = 1;
-        ccMenu->mapStatus = 3;
+        SetMapStatus(ccMenu, 3);
         if (type == 8 || type == 9) {
             return -1;
         }
@@ -6073,190 +6071,198 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
     switch (isEventArea) {
     case 23:
         ret = EventRoomType(edit, level, next);
-        if (ret != 25) {
+        switch (ret) {
+        case 25:
+            if (saveData->CheckAreaBan(23, DungeonOf(game), level, next)) {
+                SetRoom(level, here);
+                return -100;
+            }
+            worldman->specialRoom = 0;
+            p[0] = pos[level][next][0];
+            p[1] = pos[level][next][1];
+            room[level][next] = new ccAnm;
+            room[level][next]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se1_3_1a", 0), 0);
+            SetWorldPos(room[level][next], p);
+            room[level][next]->AnimateForward();
+            coord = (ccCoord*)room[level][next]->GetSubstAdrsF("OBJ_user_point", false);
+            CopyWorldPosition(coord, dmy);
+            sceVu0CopyVector(nxt, dmy);
+            delete room[level][next];
+            room[level][next] = 0;
+            break;
+        default:
             goto normal;
         }
-        if (saveData->CheckAreaBan(23, DungeonOf(game), level, next)) {
-            SetRoom(level, here);
-            return -100;
-        }
-        worldman->specialRoom = 0;
-        p[0] = pos[level][next][0];
-        p[1] = pos[level][next][1];
-        room[level][next] = new ccAnm;
-        room[level][next]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se1_3_1a", 0), 0);
-        sceVu0UnitMatrix(room[level][next]->matrix);
-        sceVu0TransMatrix(room[level][next]->matrix, room[level][next]->matrix, p);
-        room[level][next]->matCalcSW = 1;
-        room[level][next]->AnimateForward();
-        coord = (ccCoord*)room[level][next]->GetSubstAdrsF("OBJ_user_point", false);
-        CopyWorldPosition(coord, dmy);
-        sceVu0CopyVector(nxt, dmy);
-        delete room[level][next];
-        room[level][next] = 0;
         break;
     case 25:
         ret = EventRoomType(edit, level, next);
-        if (ret != 28 && ret != 25) {
+        switch (ret) {
+        case 25:
+        case 28:
+            if (saveData->CheckAreaBan(25, DungeonOf(game), level, next)) {
+                SetRoom(level, here);
+                return -100;
+            }
+            worldman->specialRoom = 0;
+            p[0] = pos[level][next][0];
+            p[1] = pos[level][next][1];
+            room[level][next] = new ccAnm;
+            room[level][next]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se1_4_1a", 0), 0);
+            SetWorldPos(room[level][next], p);
+            room[level][next]->AnimateForward();
+            coord = (ccCoord*)room[level][next]->GetSubstAdrsF("OBJ_user_point", false);
+            CopyWorldPosition(coord, dmy);
+            sceVu0CopyVector(nxt, dmy);
+            delete room[level][next];
+            room[level][next] = 0;
+            break;
+        default:
             goto normal;
         }
-        if (saveData->CheckAreaBan(25, DungeonOf(game), level, next)) {
-            SetRoom(level, here);
-            return -100;
-        }
-        worldman->specialRoom = 0;
-        p[0] = pos[level][next][0];
-        p[1] = pos[level][next][1];
-        room[level][next] = new ccAnm;
-        room[level][next]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se1_4_1a", 0), 0);
-        sceVu0UnitMatrix(room[level][next]->matrix);
-        sceVu0TransMatrix(room[level][next]->matrix, room[level][next]->matrix, p);
-        room[level][next]->matCalcSW = 1;
-        room[level][next]->AnimateForward();
-        coord = (ccCoord*)room[level][next]->GetSubstAdrsF("OBJ_user_point", false);
-        CopyWorldPosition(coord, dmy);
-        sceVu0CopyVector(nxt, dmy);
-        delete room[level][next];
-        room[level][next] = 0;
         break;
     case 48:
         ret = EventRoomType(edit, level, next);
-        if (ret != 29) {
+        switch (ret) {
+        case 29:
+            if (saveData->CheckAreaBan(48, DungeonOf(game), level, next)) {
+                SetRoom(level, here);
+                return -100;
+            }
+            worldman->specialRoom = 0;
+            p[0] = pos[level][next][0];
+            p[1] = pos[level][next][1];
+            room[level][next] = new ccAnm;
+            room[level][next]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se2_2_1a", 0), 0);
+            SetWorldPos(room[level][next], p);
+            room[level][next]->AnimateForward();
+            coord = (ccCoord*)room[level][next]->GetSubstAdrsF("OBJ_user_point", false);
+            CopyWorldPosition(coord, dmy);
+            sceVu0CopyVector(nxt, dmy);
+            delete room[level][next];
+            room[level][next] = 0;
+            break;
+        default:
             goto normal;
         }
-        if (saveData->CheckAreaBan(48, DungeonOf(game), level, next)) {
-            SetRoom(level, here);
-            return -100;
-        }
-        worldman->specialRoom = 0;
-        p[0] = pos[level][next][0];
-        p[1] = pos[level][next][1];
-        room[level][next] = new ccAnm;
-        room[level][next]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se2_2_1a", 0), 0);
-        sceVu0UnitMatrix(room[level][next]->matrix);
-        sceVu0TransMatrix(room[level][next]->matrix, room[level][next]->matrix, p);
-        room[level][next]->matCalcSW = 1;
-        room[level][next]->AnimateForward();
-        coord = (ccCoord*)room[level][next]->GetSubstAdrsF("OBJ_user_point", false);
-        CopyWorldPosition(coord, dmy);
-        sceVu0CopyVector(nxt, dmy);
-        delete room[level][next];
-        room[level][next] = 0;
         break;
     case 71:
         ret = EventRoomType(edit, level, next);
-        if (ret != 30) {
+        switch (ret) {
+        case 30:
+            if (saveData->CheckAreaBan(71, DungeonOf(game), level, next)) {
+                SetRoom(level, here);
+                return -100;
+            }
+            worldman->specialRoom = 0;
+            p[0] = pos[level][next][0];
+            p[1] = pos[level][next][1];
+            room[level][next] = new ccAnm;
+            room[level][next]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se3_1_1a", 0), 0);
+            SetWorldPos(room[level][next], p);
+            room[level][next]->AnimateForward();
+            coord = (ccCoord*)room[level][next]->GetSubstAdrsF("OBJ_user_point", false);
+            CopyWorldPosition(coord, dmy);
+            sceVu0CopyVector(nxt, dmy);
+            delete room[level][next];
+            room[level][next] = 0;
+            break;
+        default:
             goto normal;
         }
-        if (saveData->CheckAreaBan(71, DungeonOf(game), level, next)) {
-            SetRoom(level, here);
-            return -100;
-        }
-        worldman->specialRoom = 0;
-        p[0] = pos[level][next][0];
-        p[1] = pos[level][next][1];
-        room[level][next] = new ccAnm;
-        room[level][next]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se3_1_1a", 0), 0);
-        sceVu0UnitMatrix(room[level][next]->matrix);
-        sceVu0TransMatrix(room[level][next]->matrix, room[level][next]->matrix, p);
-        room[level][next]->matCalcSW = 1;
-        room[level][next]->AnimateForward();
-        coord = (ccCoord*)room[level][next]->GetSubstAdrsF("OBJ_user_point", false);
-        CopyWorldPosition(coord, dmy);
-        sceVu0CopyVector(nxt, dmy);
-        delete room[level][next];
-        room[level][next] = 0;
         break;
     case 77:
         ret = EventRoomType(edit, level, next);
-        if (ret != 31) {
+        switch (ret) {
+        case 31:
+            if (saveData->CheckAreaBan(77, DungeonOf(game), level, next)) {
+                SetRoom(level, here);
+                return -100;
+            }
+            worldman->specialRoom = 0;
+            p[0] = pos[level][next][0];
+            p[1] = pos[level][next][1];
+            room[level][next] = new ccAnm;
+            room[level][next]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se3_3_1a", 0), 0);
+            SetWorldPos(room[level][next], p);
+            room[level][next]->AnimateForward();
+            coord = (ccCoord*)room[level][next]->GetSubstAdrsF("OBJ_user_point", false);
+            CopyWorldPosition(coord, dmy);
+            sceVu0CopyVector(nxt, dmy);
+            delete room[level][next];
+            room[level][next] = 0;
+            break;
+        default:
             goto normal;
         }
-        if (saveData->CheckAreaBan(77, DungeonOf(game), level, next)) {
-            SetRoom(level, here);
-            return -100;
-        }
-        worldman->specialRoom = 0;
-        p[0] = pos[level][next][0];
-        p[1] = pos[level][next][1];
-        room[level][next] = new ccAnm;
-        room[level][next]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se3_3_1a", 0), 0);
-        sceVu0UnitMatrix(room[level][next]->matrix);
-        sceVu0TransMatrix(room[level][next]->matrix, room[level][next]->matrix, p);
-        room[level][next]->matCalcSW = 1;
-        room[level][next]->AnimateForward();
-        coord = (ccCoord*)room[level][next]->GetSubstAdrsF("OBJ_user_point", false);
-        CopyWorldPosition(coord, dmy);
-        sceVu0CopyVector(nxt, dmy);
-        delete room[level][next];
-        room[level][next] = 0;
         break;
     case 101:
         ret = EventRoomType(edit, level, next);
-        if (ret != 32) {
+        switch (ret) {
+        case 32:
+            if (saveData->CheckAreaBan(101, DungeonOf(game), level, next)) {
+                SetRoom(level, here);
+                return -100;
+            }
+            worldman->specialRoom = 0;
+            p[0] = pos[level][next][0];
+            p[1] = pos[level][next][1];
+            room[level][next] = new ccAnm;
+            room[level][next]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se4_2_1a", 0), 0);
+            SetWorldPos(room[level][next], p);
+            room[level][next]->AnimateForward();
+            coord = (ccCoord*)room[level][next]->GetSubstAdrsF("OBJ_user_point", false);
+            CopyWorldPosition(coord, dmy);
+            sceVu0CopyVector(nxt, dmy);
+            delete room[level][next];
+            room[level][next] = 0;
+            break;
+        default:
             goto normal;
         }
-        if (saveData->CheckAreaBan(101, DungeonOf(game), level, next)) {
-            SetRoom(level, here);
-            return -100;
-        }
-        worldman->specialRoom = 0;
-        p[0] = pos[level][next][0];
-        p[1] = pos[level][next][1];
-        room[level][next] = new ccAnm;
-        room[level][next]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se4_2_1a", 0), 0);
-        sceVu0UnitMatrix(room[level][next]->matrix);
-        sceVu0TransMatrix(room[level][next]->matrix, room[level][next]->matrix, p);
-        room[level][next]->matCalcSW = 1;
-        room[level][next]->AnimateForward();
-        coord = (ccCoord*)room[level][next]->GetSubstAdrsF("OBJ_user_point", false);
-        CopyWorldPosition(coord, dmy);
-        sceVu0CopyVector(nxt, dmy);
-        delete room[level][next];
-        room[level][next] = 0;
         break;
     case 16:
         ret = EventRoomType(edit, level, next);
-        if (ret != 26) {
+        switch (ret) {
+        case 26:
+            if (saveData->CheckAreaBan(108, DungeonOf(game), level, next)) {
+                SetRoom(level, here);
+                return -100;
+            }
+            p[0] = pos[level][next][0];
+            p[1] = pos[level][next][1];
+            room[level][next] = new ccAnm;
+            room[level][next]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se1_7sh2a", 0), 0);
+            SetWorldPos(room[level][next], p);
+            room[level][next]->AnimateForward();
+            delete room[level][next];
+            room[level][next] = 0;
+            goto offset;
+        default:
             goto normal;
         }
-        if (saveData->CheckAreaBan(108, DungeonOf(game), level, next)) {
-            SetRoom(level, here);
-            return -100;
-        }
-        p[0] = pos[level][next][0];
-        p[1] = pos[level][next][1];
-        room[level][next] = new ccAnm;
-        room[level][next]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se1_7sh2a", 0), 0);
-        sceVu0UnitMatrix(room[level][next]->matrix);
-        sceVu0TransMatrix(room[level][next]->matrix, room[level][next]->matrix, p);
-        room[level][next]->matCalcSW = 1;
-        room[level][next]->AnimateForward();
-        delete room[level][next];
-        room[level][next] = 0;
-        goto offset;
     case 91:
         ret = EventRoomType(edit, level, next);
-        if (ret != 35) {
+        switch (ret) {
+        case 35:
+            if (saveData->CheckAreaBan(108, DungeonOf(game), level, next)) {
+                SetRoom(level, here);
+                return -100;
+            }
+            p[0] = pos[level][next][0];
+            p[1] = pos[level][next][1];
+            room[level][next] = new ccAnm;
+            room[level][next]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se3_5_2a", 0), 0);
+            SetWorldPos(room[level][next], p);
+            room[level][next]->AnimateForward();
+            dmyPosRot = (ccDummyPosRotChunk*)spccs->GetChunkAdrsF("DMY_marker01", 0);
+            sceVu0CopyVector(nxt, dmyPosRot->pos);
+            sceVu0AddVector(nxt, nxt, p);
+            delete room[level][next];
+            room[level][next] = 0;
+            break;
+        default:
             goto normal;
         }
-        if (saveData->CheckAreaBan(108, DungeonOf(game), level, next)) {
-            SetRoom(level, here);
-            return -100;
-        }
-        p[0] = pos[level][next][0];
-        p[1] = pos[level][next][1];
-        room[level][next] = new ccAnm;
-        room[level][next]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se3_5_2a", 0), 0);
-        sceVu0UnitMatrix(room[level][next]->matrix);
-        sceVu0TransMatrix(room[level][next]->matrix, room[level][next]->matrix, p);
-        room[level][next]->matCalcSW = 1;
-        room[level][next]->AnimateForward();
-        dmyPosRot = (ccDummyPosRotChunk*)spccs->GetChunkAdrsF("DMY_marker01", 0);
-        sceVu0CopyVector(nxt, dmyPosRot->pos);
-        sceVu0AddVector(nxt, nxt, p);
-        delete room[level][next];
-        room[level][next] = 0;
         break;
     case 108:
     case 73:
@@ -6412,7 +6418,7 @@ void DUNGEON::DrawMap()
                 }
             }
             if (mapHideFlag != 2 && !eventMng->puppetShow) {
-                ccMenu->mapStatus = 1;
+                SetMapStatus(ccMenu, 1);
             }
             mapHideFlag = 0;
         }
