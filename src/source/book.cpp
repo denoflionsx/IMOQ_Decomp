@@ -1265,9 +1265,140 @@ void BOOK::GetBook04Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
         }
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", GetBook06Item__4BOOKFP8BOOKITEMiiii);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", GetBook07Item__4BOOKFP8BOOKITEMiiii);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", GetBook08Item__4BOOKFP8BOOKITEMiiii);
+void BOOK::GetBook06Item(BOOKITEM* itemtbl, int value, int type, int sel, int num)
+{
+    char s0[128];
+    char s1[128];
+
+    if (saveData->hyProccess[type][sel] < num) {
+        RewardFlash(this);
+        switch (sel) {
+        case 0:
+            itoa_ns(s0, itemtbl->cnt);
+            strcpy(s1, (char*)s0);
+            strcpy(s0, BookItemMsg60.str[1]);
+            strcat(s0, s1);
+            strcat(s0, BookItemMsg60.str[2]);
+            OpenMsg(s0, "", 0);
+            WaitMsg(this);
+            break;
+        case 1:
+            itoa_ns(s0, itemtbl->cnt);
+            strcpy(s1, (char*)s0);
+            strcpy(s0, BookItemMsg61.str[1]);
+            strcat(s0, s1);
+            strcat(s0, BookItemMsg61.str[2]);
+            OpenMsg(s0, BookItemMsg61.str[3], 0);
+            WaitMsg(this);
+            break;
+        case 2:
+            itoa_ns(s0, itemtbl->cnt);
+            strcpy(s1, (char*)s0);
+            strcpy(s0, BookItemMsg62.str[1]);
+            strcat(s0, s1);
+            strcat(s0, BookItemMsg62.str[2]);
+            OpenMsg(s0, "", 0);
+            WaitMsg(this);
+            break;
+        }
+        OpenMsg(BookItemMsg6.str[1], BookItemMsg6.str[2], 0);
+        WaitMsg(this);
+        if (BookAddItem(itemtbl) == 1) {
+            saveData->hyProccess[type][sel] = num;
+        }
+    }
+}
+void BOOK::GetBook07Item(BOOKITEM* itemtbl, int value, int type, int sel, int num)
+{
+    char s0[128];
+    char s1[128];
+
+    if (saveData->hyProccess[type][sel] < num) {
+        RewardFlash(this);
+        switch (sel) {
+        case 0:
+            itoa_ns(s0, itemtbl->cnt);
+            strcpy(s1, (char*)s0);
+            strcpy(s0, BookItemMsg70.str[1]);
+            strcat(s0, s1);
+            strcat(s0, BookItemMsg70.str[2]);
+            OpenMsg(s0, "", 0);
+            WaitMsg(this);
+            break;
+        case 1:
+            itoa_ns(s0, itemtbl->cnt);
+            strcpy(s1, (char*)s0);
+            strcpy(s0, BookItemMsg71.str[1]);
+            strcat(s0, s1);
+            strcat(s0, BookItemMsg71.str[2]);
+            OpenMsg(s0, "", 0);
+            WaitMsg(this);
+            break;
+        case 2:
+            itoa_ns(s0, itemtbl->cnt);
+            strcpy(s1, (char*)s0);
+            strcpy(s0, BookItemMsg72.str[1]);
+            strcat(s0, s1);
+            strcat(s0, BookItemMsg72.str[2]);
+            OpenMsg(s0, "", 0);
+            WaitMsg(this);
+            break;
+        }
+        OpenMsg(BookItemMsg7.str[1], BookItemMsg7.str[2], 0);
+        WaitMsg(this);
+        if (BookAddItem(itemtbl) == 1) {
+            saveData->hyProccess[type][sel] = num;
+        }
+    }
+}
+void BOOK::GetBook08Item(BOOKITEM* itemtbl, int value, int type, int sel, int num)
+{
+    char s0[128];
+    char s1[128];
+
+    if (saveData->hyProccess[type][sel] < num) {
+        RewardFlash(this);
+        switch (sel) {
+        case 0:
+            OpenMsg(BookItemMsg80.str[1], BookItemMsg80.str[2], BookItemMsg80.str[3]);
+            WaitMsg(this);
+            break;
+        case 1:
+            itoa_ns(s0, itemtbl->cnt);
+            strcpy(s1, (char*)s0);
+            if (itemtbl->cnt == 999999999) {
+                OpenMsg(BookItemMsg81_comp.str[1], BookItemMsg81_comp.str[2], 0);
+            }
+            else {
+                strcpy(s0, BookItemMsg81.str[1]);
+                strcat(s0, s1);
+                strcat(s0, BookItemMsg81.str[2]);
+                OpenMsg(s0, "", 0);
+            }
+            WaitMsg(this);
+            break;
+        case 2:
+            itoa_ns(s0, itemtbl->cnt);
+            strcpy(s1, (char*)s0);
+            if (itemtbl->cnt == 999999999) {
+                OpenMsg(BookItemMsg81_comp.str[1], BookItemMsg81_comp.str[2], 0);
+            }
+            else {
+                strcpy(s0, BookItemMsg81.str[1]);
+                strcat(s0, s1);
+                strcat(s0, BookItemMsg81.str[2]);
+                OpenMsg(s0, "", 0);
+            }
+            WaitMsg(this);
+            break;
+        }
+        OpenMsg(BookItemMsg8.str[1], BookItemMsg8.str[2], 0);
+        WaitMsg(this);
+        if (BookAddItem(itemtbl) == 1) {
+            saveData->hyProccess[type][sel] = num;
+        }
+    }
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit2514);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", GetBookItem__4BOOKFP8BOOKITEMiii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Disp01__4BOOKFv);
