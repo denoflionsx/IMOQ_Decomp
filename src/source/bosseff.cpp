@@ -88,6 +88,11 @@ static inline void BindEffectClut(ccEff* effect, ccStream* stream, const char* n
     effect->tex.clutChunk = static_cast<ccClutChunk*>(stream->GetChunkAdrsF(name, 0));
 }
 
+static inline void ZeroVector(float* v)
+{
+    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(v));
+}
+
 class ccMask;
 
 class CinemaDataSet {
@@ -149,7 +154,7 @@ public:
     {
         m_defLayer = new ccLayer;
         m_defLayer->Init(200, sysLayer.view);
-        m_setLayer = m_defLayer;
+        SetLayer(m_defLayer);
         m_bs = new ccBufferSampling;
         m_scale = 1.01f;
         m_rot = 0.0f;
@@ -159,6 +164,15 @@ public:
         m_endScale = m_scale;
         m_endRot = m_rot;
         m_endAbgr = m_abgr;
+    }
+    void SetLayer(ccLayer* l)
+    {
+        if (!l) {
+            m_setLayer = m_defLayer;
+        }
+        else {
+            m_setLayer = l;
+        }
     }
     ~ccBossBlur()
     {
@@ -1734,7 +1748,6 @@ ccIBossEff* ccGetBossEffAdrs(int n)
     return _g_bossEffManager->m_effTbl[n];
 }
 
-#ifdef NON_MATCHING
 ccBossEffManager::ccBossEffManager()
 {
     int i;
@@ -1746,9 +1759,6 @@ ccBossEffManager::ccBossEffManager()
     m_cinema = new ccBossEffCinemaFade(0);
     Init();
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __ct__16ccBossEffManagerFv);
-#endif
 
 ccBossEffManager::~ccBossEffManager()
 {
@@ -2544,9 +2554,7 @@ ccBossEffExplode::ccBossEffExplode(float* p)
     cmpDome = new ccClump(ccsc, "CMP_ex31exp1");
     ClearVector(scale);
     transparency = 1.0f;
-    offset[0] = 0.0f;
-    offset[1] = 0.0f;
-    offset[2] = 0.0f;
+    ZeroVector(offset);
     offset[3] = 1.0f;
     gp = new ccParticleGenerator(&BurstSmokeGenerator[0], &BurstSmokeForceField[0], 0, 0, 0);
     sceVu0CopyVector(gp->pos, pos);
@@ -4901,11 +4909,6 @@ ccBossEffMeteo2::~ccBossEffMeteo2()
 }
 
 
-static inline void ZeroVector(float* v)
-{
-    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(v));
-}
-
 void ccBossEffMeteo2::Init(float* sp, float* ep, float v, int (*cbFunc)(float*), float accel)
 {
     float tan;
@@ -6142,7 +6145,6 @@ ccBossEffLaserShot::~ccBossEffLaserShot()
     delete m_laser;
 }
 
-#ifdef NON_MATCHING
 
 void ccBossEffLaserShot::Draw()
 {
@@ -6153,13 +6155,16 @@ void ccBossEffLaserShot::Draw()
     float epP[4];
     float sp[4];
     float ep[4];
+    float spd[4];
+    float rot[4];
+    float v;
 
     ccTransPosW2P(spP, m_sp);
     ccTransPosW2P(epP, m_ep);
     rotX = atan2f(spP[2] - epP[2], ccGetDist(spP, epP));
     rotZ = ccGetDirc(spP, epP);
     sceVu0UnitMatrix(mat);
-    mat[2][2] = mat[1][1] = mat[0][0] = 0.1f;
+    mat[0][0] = mat[1][1] = mat[2][2] = 0.1f;
     sceVu0RotMatrixX(mat, mat, -1.5707964f);
     sceVu0RotMatrixX(mat, mat, rotX);
     sceVu0RotMatrixZ(mat, mat, rotZ);
@@ -6169,10 +6174,7 @@ void ccBossEffLaserShot::Draw()
     sceVu0CopyVector(sp, m_sp);
     sceVu0CopyVector(ep, m_pos);
     if (ccHitCheckLM(sp, ep, 0x20000000) != -1.0f) {
-        float spd[4];
-        float rot[4];
-        float v;
-
+        v = 45.0f;
         ClearVector(rot);
         ClearVector(spd);
         spd[2] = 5.0f;
@@ -6181,7 +6183,6 @@ void ccBossEffLaserShot::Draw()
         ccParticleExplode(ep, spd, 5.0f, 1);
         rot[0] = DEG2RAD(-0x4000);
         rot[2] = ccRandF(3.1415927f);
-        v = 45.0f;
         effSmokeRock(ep, rot, v, 2, 2, -1);
         m_bEnabled = 0;
     }
@@ -6189,9 +6190,6 @@ void ccBossEffLaserShot::Draw()
     sceVu0AddVector(m_pos, m_pos, m_velocity);
     ccTransPosP2W(m_pos, m_pos);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__18ccBossEffLaserShotFv);
-#endif
 
 ccBossEffLightBallShock::~ccBossEffLightBallShock()
 {
@@ -8112,7 +8110,6 @@ void ccBossEffLaserRain::_Entry(int num)
     }
 }
 
-#ifdef NON_MATCHING
 ccBossEffPhantom::ccBossEffPhantom(float* pos, float dirc)
 {
     ELEMENT_T* tbl;
@@ -8129,6 +8126,8 @@ ccBossEffPhantom::ccBossEffPhantom(float* pos, float dirc)
     sceVu0FVECTOR vp;
 
     tbl = m_elements;
+    gen = g_phantomGen;
+    ff = g_phantomFF;
     ccTransPosW2P(posP, pos);
     ClearVector(offset);
     offset[0] = 1500.0f;
@@ -8147,8 +8146,6 @@ ccBossEffPhantom::ccBossEffPhantom(float* pos, float dirc)
     m_actCount = 0;
     m_actProccess = 0;
     m_firstExplodeFlag = 0;
-    gen = g_phantomGen;
-    ff = g_phantomFF;
     for (int i = 0; i < 14; tbl++, i++) {
         gp = new ccParticleGenerator(gen, ff, 0, 0, 0);
         if (gp) {
@@ -8192,9 +8189,6 @@ ccBossEffPhantom::ccBossEffPhantom(float* pos, float dirc)
     }
     m_bEnabled = 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __ct__16ccBossEffPhantomFPff);
-#endif
 
 ccBossEffPhantom::~ccBossEffPhantom()
 {
