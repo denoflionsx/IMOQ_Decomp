@@ -83,6 +83,7 @@ extern const unsigned char lit3233[8];
 #define STR_SLASH ((char*)lit3233)
 
 extern ccMenuList menuList[89];
+extern ccChar* cmndSortRoot;
 extern ccFileList flGtHackMenu;
 extern ccFileList flContMenu_378250;
 extern int compulsionGameOver;
@@ -106,6 +107,7 @@ extern char* dialogOnOff;
 extern char* fountainNameStr;
 extern char* breedingMenuStr;
 extern char* shopStr;
+extern char* itemMenuTag;
 extern char* buyMenuHelp[];
 extern char* puccigusoCallWarnStr;
 extern char* getItemMenuStr;
@@ -172,6 +174,7 @@ ccEquipmentParam* ccGetEquipParam(int code);
 int ccGetItemIcon(int category, int id);
 int ccCheckItemUseful(int ca, int id);
 int ccCheckSkillUseful(int id);
+ccItemParam* ccGetItemParam(int code);
 int ccPgAdultCheck(int townNum, int pgType);
 char* ccGetItemName(ccItemList* il);
 void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn);
@@ -3272,7 +3275,274 @@ void ccMenuCtrl::ItemMenu()
         break;
     }
 }
+#ifdef NON_MATCHING
+// The tabbed item list shared by the item, shop, storage and party item screens, with slot
+// counts above it. Rows the current screen cannot act on are greyed out.
+void ccMenuCtrl::ItemMenuDisp()
+{
+    ccMenuList* ml;
+    ccChar* cmnd;
+    ccItemList itlist[40];
+    int n1;
+    int x;
+    int df;
+    int kn;
+    int ski;
+    char str[177];
+    int i;
+    ccItemList* il;
+    int rh;
+    int useful;
+    float pos[4];
+    int sid;
+    int y;
+
+    ml = &menuList[menu];
+    cmnd = 0;
+    if (menu == 31) {
+        int y;
+        int i;
+
+        y = 0;
+        for (i = 0; i < 3; i++) {
+            cmnd = ccPartyManager.memberChar[i];
+            if (cmnd) {
+                if (y == temp[0]) {
+                    break;
+                }
+                y++;
+            }
+        }
+    }
+    else {
+        cmnd = plw.pw;
+    }
+    SetItemList(cmnd->base->id, ml->page, itlist, 0);
+    font->SetType(1);
+    font->SetColor(7);
+    font->SetAlpha(alpha);
+    {
+        int in;
+        ccItemList* il;
+        int i;
+
+        in = 0;
+        il = ItemListOf(saveData, cmnd->base->id);
+        for (i = 0; i < 40; il++, i++) {
+            if (il->category >= 0 && il->id >= 0 && il->num > 0) {
+                in++;
+            }
+        }
+        font->SetPos(87, 56);
+        font->MakeNum(0, 2, in);
+        font->MakePacketStr(STR_SLASH, 0);
+        font->MakeNum(0, 2, 40);
+    }
+    if (cmnd == plw.pw) {
+        int ins;
+        ccItemList* il;
+        int i;
+
+        ins = 0;
+        il = PlItemListOf(saveData);
+        for (i = 0; i < 99; il++, i++) {
+            if (il->category >= 0 && il->id >= 0 && il->num > 0) {
+                ins++;
+            }
+        }
+        font->SetPos(159, 56);
+        font->MakeNum(0, 2, ins);
+        font->MakePacketStr(STR_SLASH, 0);
+        font->MakeNum(0, 2, 99);
+    }
+    if (exceptionDisp == 1) {
+        menuWindow->SetColor(7);
+        menuKanji->SetColor(7);
+        settingKanji[0]->SetColor(7);
+        itemIcon->SetColor(7);
+        font->SetColor(7);
+    }
+    else {
+        menuWindow->SetColor(0);
+        menuKanji->SetColor(0);
+        settingKanji[0]->SetColor(0);
+        itemIcon->SetColor(0);
+        font->SetColor(0);
+    }
+    menuWindow->SetAlpha(alpha);
+    menuKanji->SetAlpha(kanjiAlpha);
+    settingKanji[0]->SetAlpha(kanjiAlpha);
+    itemIcon->SetAlpha(kanjiAlpha);
+    font->SetAlpha(kanjiAlpha);
+    menuWindow->SetType(1);
+    itemIcon->SetTexPos(0, 288, 9);
+    itemIcon->SetSize(14, 16);
+    menuWindow->SetPos(39.0f, 96.0f);
+    menuWindow->DispSquareTag(ml->x, ml->y, ml->page, ml->pageNum, 8);
+    if (ml->y < ml->my) {
+        menuWindow->SetPos(39.0f, 96.0f);
+        menuWindow->DispScrollBar(ml->x, ml->y, ml->dy, ml->my);
+    }
+    menuWindow->SetPos(55.0f, 64.0f);
+    menuWindow->DispButton(4);
+    x = (ml->x + 2) * 14 + 23;
+    menuWindow->SetPos(x, 64.0f);
+    menuWindow->DispButton(6);
+    menuWindow->SetCenter(0.0f, 0.0f);
+    if (kanjiAlpha > 0) {
+        menuKanji->SetClm(16, 0, 0, 1);
+        x = (ml->page + 2) * 14 + 39;
+        menuKanji->SetPos(x, 84.0f);
+        menuKanji->MakePacket(0, 1);
+        menuKanji->Extract(ccKanjiStrSeparate(itemMenuTag, ml->page));
+    }
+    n1 = ml->x;
+    if (ml->y < ml->my) {
+        n1--;
+    }
+    df = 3;
+    if (exceptionDisp == 2) {
+        df = 2;
+    }
+    menuWindow->DispSelectCursol(39.0f, (ml->select - ml->dy) * 20 + 112, n1, ml->select + (ml->page << 8), alpha, df);
+    if (kanjiAlpha > 0) {
+        kn = 0;
+        ski = 0;
+        settingKanji[0]->SetClm(16, 0, 0, 1);
+        settingKanji[1]->SetClm(16, 0, 0, 1);
+        font->SetType(1);
+        str[0] = 0;
+        for (i = 0; i < 40; i++) {
+            il = &itlist[i];
+            if (il->category >= 0 && ml->dy <= i) {
+                ccKanjiStrcat(str, ccGetItemName(il), 16);
+                if (menu == 5) {
+                    rh = 0;
+                    useful = ccCheckItemUseful(il->category, il->id);
+                    if (!useful) {
+                        rh |= 1;
+                    }
+                    else if (game->area == 0 && il->category != 12 && (il->category != 15 || !useful)) {
+                        rh |= 1;
+                    }
+                    else if (useful == 2) {
+                        rh &= ~1;
+                        if (il->category == 13 && il->id == 1) {
+                            if (game->area != 2) {
+                                rh |= 1;
+                            }
+                            else if (worldman->GetDungeonType() == 8 || worldman->GetDungeonType() == 9) {
+                                rh |= 1;
+                            }
+                            else if (game->inBattle) {
+                                rh |= 1;
+                            }
+                            if (!eventMng->CheckOperate(14, 1)) {
+                                rh |= 1;
+                            }
+                        }
+                    }
+                    else if (useful == 1) {
+                        rh |= 1;
+                        if (il->category == 13 && il->id == 0) {
+                            // Needs a target in view within range.
+                            ccChar* cmnd;
+
+                            for (cmnd = cmndSortRoot; cmnd; cmnd = cmnd->cmndSort) {
+                                if (cmnd->cmndDist <= 7000.0f && (cmnd->base->type & 0x28000)) {
+                                    sceVu0CopyVector(pos, cmnd->pos);
+                                    if (ccCheckCameraDeg(pos, 0x1400)) {
+                                        rh &= ~1;
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                        else if (il->category == 10 && il->id >= 18) {
+                            rh &= ~1;
+                        }
+                        else {
+                            sid = ccGetItemParam((il->category << 16) + (il->id & 0xFFFF))->skillID;
+                            if (ccCheckSkillUseful(sid)) {
+                                rh &= ~1;
+                            }
+                        }
+                    }
+                    if (rh & 1) {
+                        settingKanji[ski]->SetColor(0);
+                        itemIcon->SetColor(0);
+                        font->SetColor(0);
+                    }
+                    else {
+                        settingKanji[ski]->SetColor(7);
+                        itemIcon->SetColor(7);
+                        font->SetColor(7);
+                    }
+                    settingKanji[ski]->SetAlpha(kanjiAlpha);
+                    itemIcon->SetAlpha(kanjiAlpha);
+                    font->SetAlpha(kanjiAlpha);
+                }
+                else if (menu == 55 || menu == 54) {
+                    if (reverseHead & (1 << (i - ml->dy))) {
+                        if (exceptionDisp == 1) {
+                            settingKanji[ski]->SetColor(0);
+                            itemIcon->SetColor(0);
+                            font->SetColor(0);
+                        }
+                        else {
+                            settingKanji[ski]->SetColor(8);
+                            itemIcon->SetColor(8);
+                            font->SetColor(8);
+                        }
+                    }
+                    else if (exceptionDisp == 1) {
+                        settingKanji[ski]->SetColor(7);
+                        itemIcon->SetColor(7);
+                        font->SetColor(7);
+                    }
+                    else {
+                        settingKanji[ski]->SetColor(0);
+                        itemIcon->SetColor(0);
+                        font->SetColor(0);
+                    }
+                    settingKanji[ski]->SetAlpha(kanjiAlpha);
+                    itemIcon->SetAlpha(kanjiAlpha);
+                    font->SetAlpha(kanjiAlpha);
+                }
+                y = (kn + ski * 8) * 20 + 112;
+                itemIcon->SetPos(51.0f, y - 2);
+                itemIcon->MakePacket(ccGetItemIcon(il->category, il->id), 1);
+                settingKanji[ski]->SetPos(67.0f, y);
+                settingKanji[ski]->MakePacket(kn, 1);
+                if (menu == 51) {
+                    font->SetPos(187, y);
+                    font->MakeNum(0, 7, ccGetItemPrice(il->category, il->id) / 2);
+                    font->MakePacketStr((char*)"GP", 0);
+                }
+                else {
+                    font->SetPos(235, y);
+                    font->MakeNum(0, 2, il->num);
+                }
+                kn++;
+                if (kn >= 8) {
+                    settingKanji[ski]->Extract(str);
+                    str[0] = 0;
+                    kn = 0;
+                    ski++;
+                }
+                if (ski > 0) {
+                    break;
+                }
+            }
+        }
+        if (kn) {
+            settingKanji[ski]->Extract(str);
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemMenuDisp__10ccMenuCtrlFv);
+#endif
 #ifdef NON_MATCHING
 // Key item list. The Grunty Flute (15, 49) calls a grown grunty of this server; the books
 // (15, 273..280) open over a fade.
