@@ -965,7 +965,63 @@ int ccSpcRegistryNum()
 {
     return ccSpcManager.registryNum;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ccSpcCheckLevelUp__Fv);
+class ccLevelUpTbl {
+public:
+    /* 0x00 */ short maxHP;
+    /* 0x02 */ short maxSP;
+    /* 0x04 */ ccBattleAbility battleAbility;
+    /* 0x14 */ ccAttribute attribute;
+    /* 0x20 */ ccTolerance tolerance;
+}; /* size 0x24 */
+
+extern ccLevelUpTbl LevelUpParamTbl[];
+void ccAddBattleAbility(ccBattleAbility*, ccBattleAbility*, int, int);
+void ccAddAttribute(ccAttribute*, ccAttribute*, int, int);
+void ccAddTolerance(ccTolerance*, ccTolerance*, int, int);
+
+// Inferred helpers, as in common.cpp.
+inline int CheckPartyMemberFlag(ccSaveData* data, int member)
+{
+    return data->partyMemberFlag & (1 << member);
+}
+
+inline int CheckPartyMemberExp(ccSaveData* data, int member)
+{
+    return data->partyMemberExp & (1 << member);
+}
+
+void ccSpcCheckLevelUp()
+{
+    int n;
+    ccSpcParam* p;
+    ccLevelUpTbl* tbl;
+    ccCharParamElement* elm;
+
+    if (game->area == 0) {
+        return;
+    }
+    for (n = 1; n < 18; n++) {
+        if (CheckPartyMemberFlag(saveData, n) && CheckPartyMemberExp(saveData, n) && checkPartyMenberNum(n) == -1) {
+            p = &saveData->spcParam[n];
+            tbl = &LevelUpParamTbl[p->base.id];
+            elm = &p->elm;
+            while (p->base.exp - 999 > 0) {
+                p->base.exp -= 1000;
+                p->base.level++;
+                ccAddBattleAbility(&elm->battleAbility, &tbl->battleAbility, 999, 0);
+                ccAddAttribute(&elm->attribute, &tbl->attribute, 999, 0);
+                ccAddTolerance(&elm->tolerance, &tbl->tolerance, 999, 0);
+                p->maxHP += tbl->maxHP;
+                p->maxSP += tbl->maxSP;
+                if (p->base.level >= 99) {
+                    p->base.level = 99;
+                    p->base.exp = 0;
+                    break;
+                }
+            }
+        }
+    }
+}
 void ccSpcShoutOperationName()
 {
     char str[48];
