@@ -100,7 +100,12 @@ to one live compiler literal in the same TU, using Splat's symbol extents and
 retail bytes. Explicit symbol sizes take precedence over disassembly extents,
 so embedded NUL bytes are retained and alignment is excluded.
 The match must be unique; relocated data and unused pools are excluded, and the
-alias stays local. mwccgap gives data placeholders fresh undefined references, so a
+alias stays local. Identical ASCII strings can share a unique assembly placeholder, retaining its
+pool position and validated zero padding. The duplicate compiler section is
+discarded; aliases remain local and relocatable. Ambiguous or relocated data
+is excluded.
+
+mwccgap gives data placeholders fresh undefined references, so a
 table that points at a literal or another table defined by `INCLUDE_RODATA` in the
 same TU binds to that placeholder instead. Calls from C/C++ to an exported assembly
 fallback stay undefined and resolve at link time, so other images can still reach it.
@@ -2958,7 +2963,7 @@ overwriting the start of the adjacent fountain records.
 ### Boss effect integration
 
 `source/bosseff.cpp` reconstructs all 214 native bodies. Its partial integration
-links 151 compiler-exact functions and retains 63 guarded drafts. Both the raw
+links 156 compiler-exact functions and retains 58 guarded drafts. Both the raw
 compiler comparison and the mwccgap placeholder compilation preserve the matches.
 The 72-entry cinema-name table and its strings are source-owned with relocatable
 pointers. Cinema setup also owns its three field-specific CCS names. The remaining
@@ -2980,6 +2985,11 @@ fields, and virtual destructor, giving it the retail `0x190` layout.
 cinema setup, light destructor, and final-photon draw reproduce all 13 retail
 parameter/local records. The thunder constructor retains the particle setup's
 `ff++, ff` idiom; MWCC passes adjacent force-field addresses in order.
+
+The death-effect and automatic-ring factories use a scoped `inline_depth(4)`
+to expand their constructors. `ccEffSamonRing::SetEnyFlg` is an inferred setter;
+its name is ours. The recovered model selector and wave factory share the
+assembly-owned asset-name pool through relocatable literal symbols.
 
 The manager pointer, shared boss camera pointer, and blur callback's local static
 state are source-owned small BSS in main, in retail order. Vtables and the two
