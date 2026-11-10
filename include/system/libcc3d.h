@@ -555,6 +555,7 @@ public:
     void ChangeTex(ccTexChunk* texChunk, ccMaterialChunk* check);
     void SetBoneObjTbl(ccCoord** boneObjTbl, unsigned int boneObjNum);
     int CheckBoundingBox(float lw[4][4]);
+    void DrawBoneType(ccDrawModelParam* param);
 #endif
 }; /* size 0x40 */
 typedef char check_size_ccModel[sizeof(ccModel) == 0x40 ? 1 : -1];

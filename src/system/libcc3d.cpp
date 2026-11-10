@@ -258,6 +258,10 @@ extern char D_A08[];
 extern char D_A40[];
 extern char D_110[];
 extern char D_0[];
+extern char D_318[];
+extern char D_7F0[];
+extern char D_AA0[];
+extern char D_C08[];
 // VU0 microprogram entry point for the bounding-box test.
 extern char D_F8[];
 
@@ -3370,6 +3374,8 @@ static inline void InitModelPacket(ccModel_ModelD0* d0, ccModel_ModelD1* d1, _sc
     *(float*)&d0->vif0[7] = 1.0f;
 }
 
+// ccModel::Draw calls it out of line, although -inline auto would expand it.
+#pragma auto_inline off
 // Builds the mesh's DMA tags on first use, then queues a CALL with the texture-offset row.
 _sceDmaTag* ccSetModelPacket(ccDrawModelParam* param)
 {
@@ -3392,6 +3398,7 @@ _sceDmaTag* ccSetModelPacket(ccDrawModelParam* param)
     }
     return &pk->d0.callTag;
 }
+#pragma auto_inline reset
 
 
 // Inferred inline API; the name is ours.
@@ -3636,7 +3643,167 @@ int _ccCheckBoundingBoxEx(float vec[][4], ccView* view, float localScreen[][4], 
     }
     return res;
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Draw__7ccModelFP16ccDrawModelParam);
+// Points t's next field at next, stepping past the payload of a tag that carries one.
+// The helper names below are ours.
+inline void LinkTag(_sceDmaTag* t, _sceDmaTag* next)
+{
+    if ((1 << (t->id >> 4)) & 0x39) {
+        t = (_sceDmaTag*)((char*)t + (t->qwc + 1) * 16);
+    }
+    t->next = next;
+}
+// Puts head..tail at the front of the layer's current packet group.
+inline void AddPacketFront(ccLayer* layer, _sceDmaTag* head, _sceDmaTag* tail)
+{
+    if (layer->packetCtrl.useGrp->dtag0) {
+        LinkTag(tail, layer->packetCtrl.useGrp->dtag0);
+        layer->packetCtrl.useGrp->dtag0 = head;
+    }
+    else {
+        layer->packetCtrl.useGrp->dtag0 = head;
+        layer->packetCtrl.useGrp->dtag1 = tail;
+    }
+}
+// Queues a material's texture and CLUT uploads ahead of tag.
+static inline void LoadMaterial(ccMaterial* mat, ccLayer* layer, _sceDmaTag* tag)
+{
+    if (mat->tex.texChunk && mat->tex.texChunk->bltData) {
+        mat->tex.texChunk->bltData->MakePacketLoadData(layer, mat->tex.texChunk->mipmap + 1, tag);
+    }
+    if (mat->tex.clutChunk && mat->tex.clutChunk->bltData) {
+        mat->tex.clutChunk->bltData->MakePacketLoadData(layer, tag);
+    }
+}
+static inline void LoadUseMaterials(ccModel* model, ccLayer* layer, _sceDmaTag* tag)
+{
+    int i;
+
+    for (i = 0; i < model->useMatNum; i++) {
+        LoadMaterial(model->useMatTbl[i], layer, tag);
+    }
+}
+void ccModel::Draw(ccDrawModelParam* param)
+{
+    int bf;
+    ccModel_MatrixPacket* nmdl;
+    ccModel_MatrixPacket* smdl;
+    _sceDmaTag* mdlpk;
+    _sceDmaTag* matpk;
+    ccMaterial* nowMat;
+    unsigned int i;
+    unsigned int l_mmatNum;
+    ccMmat* l_mmat;
+
+    if (mmatNum && !(param->transparency < 0.0078125f)) {
+        param->vertexScale = vertexScale;
+        param->type = type;
+        param->flag = flag;
+        param->model = this;
+        sceVu0MulMatrix(param->local_screen, param->view->world_screen, *param->local_world);
+        bf = 2;
+        if (bbox) {
+            bf = _ccCheckBoundingBoxEx((float(*)[4])bbox, param->view, param->local_screen, (int)D_F8 >> 3);
+            if (!bf) {
+                return;
+            }
+            sceVu0ApplyMatrix(param->center, param->local_screen, bbox->center);
+            param->center[0] /= param->center[3];
+            param->center[1] /= param->center[3];
+            param->center[2] /= param->center[3];
+            param->center[3] = 1.0f;
+        }
+        else {
+            param->center[0] = param->local_screen[0][3] / param->local_screen[3][3];
+            param->center[1] = param->local_screen[1][3] / param->local_screen[3][3];
+            param->center[2] = param->local_screen[2][3] / param->local_screen[3][3];
+            param->center[3] = 1.0f;
+        }
+        if (type & 7) {
+            param->env->SetLightMatrix(param->lightNormal, param->lightColor, (*param->local_world)[3]);
+            param->microCode = (bf == 1) ? (int)D_AA0 >> 3 : (int)D_C08 >> 3;
+        }
+        else {
+            param->microCode = (bf == 1) ? (int)D_318 >> 3 : (int)D_7F0 >> 3;
+        }
+        param->alpha = *(unsigned long*)&alpha;
+        param->test = test;
+        param->flag = flag;
+        if (type & 4) {
+            DrawBoneType(param);
+            return;
+        }
+        l_mmatNum = mmatNum;
+        nmdl = 0;
+        l_mmat = mmat;
+        smdl = 0;
+        for (i = 0; i < l_mmatNum; i++, l_mmat++) {
+            nowMat = l_mmat->material;
+            param->t = nowMat->transparency * param->transparency;
+            if (param->t < 0.0078125f) {
+                continue;
+            }
+            param->material = nowMat;
+            param->rwflag = 0;
+            param->dmaTagSize = l_mmat->dmaTagSize;
+            param->dmaTagData = l_mmat->dmaTagData;
+            param->vertexNum = l_mmat->vertexNum;
+            param->vertexData = l_mmat->vertexData;
+            param->normalData = l_mmat->normalData;
+            param->colorData = l_mmat->colorData;
+            param->stData = l_mmat->stData;
+            param->mmat = l_mmat;
+            param->mmatNum = i;
+            if (param->modifier) {
+                param->modifier->Modify(param);
+            }
+            if (param->t < 0.9921875f || (param->flag & 0x20) || (nowMat->tex.texChunk ? nowMat->tex.texChunk->flag & 8 : 0)) {
+                if (!smdl) {
+                    smdl = ccSetMatrixPacket(param);
+                    if (!smdl) {
+                        return;
+                    }
+                }
+                mdlpk = ccSetModelPacket(param);
+                if (!mdlpk) {
+                    return;
+                }
+                matpk = ccSetMaterialPacket(param);
+                if (!matpk) {
+                    return;
+                }
+                AddPacketAfter(mdlpk, mdlpk, &smdl->d0.nextTag);
+                AddPacketAfter(matpk, matpk, &smdl->d0.nextTag);
+            }
+            else {
+                param->t = 1.0f;
+                if (!nmdl) {
+                    nmdl = ccSetMatrixPacket(param);
+                    if (!nmdl) {
+                        return;
+                    }
+                }
+                mdlpk = ccSetModelPacket(param);
+                if (!mdlpk) {
+                    return;
+                }
+                matpk = ccSetMaterialPacket(param);
+                if (!matpk) {
+                    return;
+                }
+                AddPacketAfter(mdlpk, mdlpk, &nmdl->d0.nextTag);
+                AddPacketAfter(matpk, matpk, &nmdl->d0.nextTag);
+            }
+        }
+        if (smdl) {
+            LoadUseMaterials(this, param->layer, &smdl->d0.nextTag);
+            param->layer->sort.Add(param->center[2], &smdl->d0.nextTag, &smdl->d1.nextTag);
+        }
+        if (nmdl) {
+            LoadUseMaterials(this, param->layer, &nmdl->d0.nextTag);
+            AddPacketFront(param->layer, &nmdl->d0.nextTag, &nmdl->d1.nextTag);
+        }
+    }
+}
 void ccModifier::Modify(ccDrawModelParam* param)
 {
 }
