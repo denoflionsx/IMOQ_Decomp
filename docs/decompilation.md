@@ -1232,6 +1232,22 @@ Integer locals passed to `float` parameters fold to the same constants but move
 the float loads after the integer arguments, as in `PartyInMenuDisp`'s
 `x = 220; y = 96; FacePanelDisp(x, y, ...)`.
 
+Call arguments are evaluated right to left, but an argument that is pure arithmetic on a
+named local is deferred until after the other arguments' loads. `ccMenuCtrl::SpcMenu`
+and `TalkMenu` need `base->id * 2` written out in the call, not a copy held in `i`, for
+the shift to land before the name load.
+
+A struct copied in its declaration (`ccEquipment eq = b->equipment;`) uses the block-copy
+loop; assigning to it afterwards copies member by member (`ccEquipChangeMenuSub`).
+
+Loop counters declared in their own nested blocks take scratch registers independently;
+one function-level `i` shared by several loops allocates differently
+(`ccEquipChangeMenuSub`, `ccMenuCtrl::TalkMenu`).
+
+When a function matches except for which saved registers its locals use, permute the
+declaration order before changing statements. `TimeIdolMenu` and `TalkMenu` matched on
+orders that differ from the reverse of the DWARF listing.
+
 ## Retail evidence
 
 The ELF contains DWARF 1, symbols, relocations, and `D:\usr\RpgUS\prog` paths.

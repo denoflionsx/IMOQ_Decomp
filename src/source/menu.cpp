@@ -5204,7 +5204,6 @@ void ccMenuCtrl::StrwinMenuDisp()
         menuKanji->MakePacket(i, 1);
     }
 }
-#ifdef NON_MATCHING
 // Talks to another player character; the first talk also opens their trade record.
 void ccMenuCtrl::SpcMenu()
 {
@@ -5228,10 +5227,8 @@ void ccMenuCtrl::SpcMenu()
             if (base->msg) {
                 cmndTarget->EntryAffect(plw.pw, 14, 0, 0, 0);
                 msgp = (ccEvMsgData**)base->msg;
-                i = base->id;
-                msg = msgp[saveData->talkNum[i]];
-                i *= 2;
-                OpenEvMsg(msg, cmndTarget->base->name, -31, i);
+                msg = msgp[saveData->talkNum[base->id]];
+                OpenEvMsg(msg, cmndTarget->base->name, -31, base->id * 2);
             }
             ml->select = 0;
             if (CheckTradeCount(cmndTarget->base->type, cmndTarget->base->id) < 0) {
@@ -5274,9 +5271,6 @@ void ccMenuCtrl::SpcMenu()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SpcMenu__10ccMenuCtrlFv);
-#endif
 #ifdef NON_MATCHING
 // Talks to a town player character. IDs 66..79 trade, opening on a random trade list that
 // still has stock; IDs 30..65 only chat.
