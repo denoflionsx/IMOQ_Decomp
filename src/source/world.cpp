@@ -566,7 +566,63 @@ void WORLD::DrawLakeOnMiniMap(int subx, int suby, int* xpos, int* ypos)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawLakeOnMiniMap__5WORLDFiiPiPi);
 #endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawCircleOnMiniMap__5WORLDFiiPiPi);
+#ifdef NON_MATCHING
+// Retail spills y to the stack in the field-map loop; this draft spills suby instead.
+void WORLD::DrawDungeonOnMiniMap(int subx, int suby, int* xpos, int* ypos)
+{
+    int x;
+    float pos[4];
+    int y;
+    int i;
+    int circleX;
+    int circleY;
+    int posofs[18] = { 0, 0, -160, 0, 160, 0, 0, -160, 0, 160, -160, -160, 160, -160, -160, 160, 160, 160 };
+
+    minimap->SetTexPos(FP_DUNGEON.x, FP_DUNGEON.y, 1);
+    minimap->SetSize(FP_DUNGEON.w, FP_DUNGEON.h);
+    if (worldman->fieldMapMode == 1) {
+        sceVu0CopyVector(pos, plw.pw->pos);
+        x = pos[0] / 300.0f;
+        y = pos[1] / 300.0f;
+        subx = x;
+        suby = 80 - y;
+        x = 160 - dx[0] * 2;
+        y = dy[0] * 2;
+        for (i = 0; i < 9; i++) {
+            minimap->SetTexPos(FP_DUNGEON.x, FP_DUNGEON.y, 1);
+            minimap->SetSize(FP_DUNGEON.w, FP_DUNGEON.h);
+            circleY = y + suby;
+            circleX = x + (subx - 80);
+            minimap->SetDrawPos(circleX - 9 + posofs[i * 2], circleY - 9 + posofs[i * 2 + 1]);
+            minimap->SetCenter(0.0f, 0.0f);
+            minimap->SetAlpha(128);
+            minimap->MakePacket(0, 1);
+            minimap->SetTexPos(81, 65, 1);
+            minimap->SetSize(12, 15);
+            minimap->SetDrawPos(circleX - 6 + posofs[i * 2], circleY - 17 + posofs[i * 2 + 1]);
+            minimap->SetCenter(0.0f, 0.0f);
+            minimap->MakePacket(0, 1);
+        }
+    }
+    else {
+        circleX = MiniMapPos(79 - dx[0], xpos);
+        circleY = MiniMapPos(dy[0], ypos);
+        circleY -= suby;
+        circleX -= subx;
+        minimap->SetDrawPos(circleX - FP_DUNGEON.ofsx, circleY - FP_DUNGEON.ofsy);
+        minimap->SetCenter(0.0f, 0.0f);
+        minimap->SetAlpha(128);
+        minimap->MakePacket(0, 1);
+        minimap->SetTexPos(81, 65, 1);
+        minimap->SetSize(12, 15);
+        minimap->SetDrawPos(circleX - FP_DUNGEON.ofsx + 3, circleY - FP_DUNGEON.ofsy - 8);
+        minimap->SetCenter(0.0f, 0.0f);
+        minimap->MakePacket(0, 1);
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawDungeonOnMiniMap__5WORLDFiiPiPi);
+#endif
 void WORLD::DrawHeightOnMiniMap(int subx, int suby, int* xpos, int* ypos, float rate)
 {
     float y;
