@@ -609,16 +609,12 @@ public:
 
 void* ccAnmCtrlFloat_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, unsigned int flag, unsigned int frameMax);
 
-#ifdef NON_MATCHING
-// The ALC slot and flag word take each other's saved registers.
 static void ConvALCNum_FsetMatCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num, unsigned int frameMax)
 {
     ccAnmMatCtrl* ctrl;
-    unsigned int alc;
-    unsigned int flag;
+    const unsigned int alc = GetObjectALCNum(tbl, num, readPtr->ReadU32());
+    const unsigned int flag = readPtr->ReadU32();
 
-    alc = GetObjectALCNum(tbl, num, readPtr->ReadU32());
-    flag = readPtr->ReadU32();
     ctrl = new ccAnmMatCtrl;
     ctrl->ccstag = 0x202;
     *(unsigned int*)&ctrl->flag = flag;
@@ -638,9 +634,7 @@ static void ConvALCNum_FsetMatCtrl(ccStreamReader* readPtr, unsigned char*& data
         delete ctrl;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ConvALCNum_FsetMatCtrl__FP14ccStreamReaderRPUcP16ccAnmIndexCntTblRUiUi);
-#endif
+
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ConvLCNum2ALCNum__10ccAnmChunkFP14ccStreamReaderRPUcP16ccAnmIndexCntTblRUiUs);
 #include "system/anmctrl.cpp"
 extern ccAnmIndexCntTbl ALCNumTbl[1024]; // file-local static; still owned by the assembly BSS

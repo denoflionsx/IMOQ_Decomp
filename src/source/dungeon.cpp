@@ -119,6 +119,19 @@ static inline unsigned int FrameMaxOf(ccAnm* a)
     return a->anmChunk->frameMax;
 }
 
+// Replaces a coordinate frame's local matrix. Inferred inline API; the name is ours.
+static inline void SetCoordMatrix(ccCoord* c, float (*m)[4])
+{
+    sceVu0CopyMatrix(c->matrix, m);
+    c->matCalcSW = 1;
+}
+
+// Looks up an animation chunk by name. Inferred inline API; the name is ours.
+static inline ccAnmChunk* AnmChunkOf(ccStream* s, char* name)
+{
+    return (ccAnmChunk*)s->GetChunkAdrsF(name, 0);
+}
+
 // Inferred inline pattern-opacity API. The name is ours.
 static inline float EffectPatternTransparency(ccEff* eff, unsigned short frame)
 {
@@ -428,15 +441,13 @@ static inline void ChangeDungeonClut(DUNGEON* dungeon, ccAnm* anm)
 static inline int EventRoomType(EDITDUNGEON* edit, int floor, int block)
 {
     int i;
-    int type;
 
     if (!edit) {
         return 0;
     }
     for (i = 0; i < edit->roomnum; i++) {
-        type = edit->roomname[i].type;
-        if (type >= 16 && floor == edit->roomname[i].floor && block == edit->roomname[i].index) {
-            return type;
+        if (edit->roomname[i].type >= 16 && floor == edit->roomname[i].floor && block == edit->roomname[i].index) {
+            return edit->roomname[i].type;
         }
     }
     return 0;
@@ -1610,7 +1621,6 @@ FOOT::FOOT(int level, int n, int xpos, int ypos, int s, unsigned char d, MAP_INF
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", __ct__4FOOTFiiiiiUcPA80_A80_8MAP_INFO);
 #endif
 
-#ifdef NON_MATCHING
 int FOOT::Move(int level, int d, MAP_INFO (*RealMap)[80][80], int flag, int)
 {
     int i;
@@ -1715,31 +1725,29 @@ int FOOT::Move(int level, int d, MAP_INFO (*RealMap)[80][80], int flag, int)
             }
         }
     }
-    if (flag) {
-        switch (d) {
-        case 0:
-            RealMap[level][x + door][y].d = 1;
-            RealMap[level][x + door + 1][y].d = 1;
-            break;
-        case 1:
-            RealMap[level][x + door][y + roomsize - 1].d = 2;
-            RealMap[level][x + door + 1][y + roomsize - 1].d = 2;
-            break;
-        case 2:
-            RealMap[level][x][y + door].d = 4;
-            RealMap[level][x][y + door + 1].d = 4;
-            break;
-        case 3:
-            RealMap[level][x + roomsize - 1][y + door].d = 8;
-            RealMap[level][x + roomsize - 1][y + door + 1].d = 8;
-            break;
-        }
+    if (!flag) {
+        return 1;
+    }
+    switch (d) {
+    case 0:
+        RealMap[level][x + door][y].d = 1;
+        RealMap[level][x + door + 1][y].d = 1;
+        break;
+    case 1:
+        RealMap[level][x + door][y + roomsize - 1].d = 2;
+        RealMap[level][x + door + 1][y + roomsize - 1].d = 2;
+        break;
+    case 2:
+        RealMap[level][x][y + door].d = 4;
+        RealMap[level][x][y + door + 1].d = 4;
+        break;
+    case 3:
+        RealMap[level][x + roomsize - 1][y + door].d = 8;
+        RealMap[level][x + roomsize - 1][y + door + 1].d = 8;
+        break;
     }
     return 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", Move__4FOOTFiiPA80_A80_8MAP_INFOii);
-#endif
 
 #ifdef NON_MATCHING
 unsigned char FOOT::CheckDirection(int level, MAP_INFO (*RealMap)[80][80])
@@ -3927,7 +3935,6 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4163);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4164);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4165);
 
-#ifdef NON_MATCHING
 void DUNGEON::EntryBreakObject()
 {
     int i;
@@ -3944,9 +3951,9 @@ void DUNGEON::EntryBreakObject()
         return;
     }
     if (edit) {
+        roomdata = edit->roomname;
         for (i = 0; i < edit->roomnum; i++) {
-            roomdata = &edit->roomname[i];
-            if (roomdata->eventFlag && level == roomdata->floor && roomdata->index == game->block) {
+            if (roomdata[i].eventFlag && level == roomdata[i].floor && roomdata[i].index == BlockOf(game)) {
                 return;
             }
         }
@@ -3987,9 +3994,6 @@ void DUNGEON::EntryBreakObject()
     EntryBreakObjectMain("OBJ_0pr6*", type6);
     EntryBreakObjectMain("OBJ_0pr7*", type7);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", EntryBreakObject__7DUNGEONFv);
-#endif
 
 INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lit4221);
 INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lit4222);
@@ -5110,9 +5114,6 @@ void DUNGEON::SetAnmObject(int lvl, int idx)
     }
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5657);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5659);
-#ifdef NON_MATCHING
 void DUNGEON::SetWater(int lvl, int idx)
 {
     int i;
@@ -5141,29 +5142,26 @@ void DUNGEON::SetWater(int lvl, int idx)
         sceVu0CopyMatrix(mat, coord->matrix);
         sceVu0TransMatrix(mat, mat, p);
         water[0] = new ccAnm;
-        water[0]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(waterAnmName[type], 0), 0);
+        water[0]->SetAnm(AnmChunkOf(ccs, waterAnmName[type]), 0);
         water[0]->SetFogSw(0);
         obj = (ccObj*)water[0]->GetSubstAdrsF(waterObjName[type], false);
         obj->Duplicate(0x2008);
         ChangeObjectTexture(obj, texChunk, 0);
         water[1] = new ccAnm;
-        water[1]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(waterAnmName[type], 0), 0);
+        water[1]->SetAnm(AnmChunkOf(ccs, waterAnmName[type]), 0);
         water[1]->SetFogSw(0);
         obj = (ccObj*)water[1]->GetSubstAdrsF(waterObjName[type], false);
         obj->Duplicate(0x2000);
         water[2] = new ccAnm;
-        water[2]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(waterAnmName[type], 0), 0);
+        water[2]->SetAnm(AnmChunkOf(ccs, waterAnmName[type]), 0);
         water[2]->SetFogSw(0);
         obj = (ccObj*)water[2]->GetSubstAdrsF(waterObjName[type], false);
         obj->Duplicate(0x2000);
-        sceVu0CopyMatrix(water[0]->matrix, mat);
-        water[0]->matCalcSW = 1;
+        SetCoordMatrix(water[0], mat);
         water[0]->AnimateForward();
-        sceVu0CopyMatrix(water[1]->matrix, mat);
-        water[1]->matCalcSW = 1;
+        SetCoordMatrix(water[1], mat);
         water[1]->AnimateForward();
-        sceVu0CopyMatrix(water[2]->matrix, mat);
-        water[2]->matCalcSW = 1;
+        SetCoordMatrix(water[2], mat);
         water[2]->AnimateForward();
     }
     result.num = 0;
@@ -5182,9 +5180,6 @@ void DUNGEON::SetWater(int lvl, int idx)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", SetWater__7DUNGEONFii);
-#endif
 
 ROOMLIGHT::~ROOMLIGHT()
 {
@@ -5400,7 +5395,6 @@ void DUNGEON::EntryObject(ccCoord* coord, int lvl, int idx, char* name, int num)
     ChangeDungeonClut(this, object[num]);
 }
 
-#ifdef NON_MATCHING
 void DUNGEON::SetObject(int lvl, int idx)
 {
     int i;
@@ -5417,25 +5411,29 @@ void DUNGEON::SetObject(int lvl, int idx)
         result.num = 0;
         room[level][idx]->GetSubstAdrs("OBJ_0ps0*", &result);
         for (i = 0; i < result.num; i++) {
-            EntryObject((ccCoord*)result.tbl[i].adrs, lvl, idx, "CMP_o_statue_l2_", k);
+            coord = (ccCoord*)result.tbl[i].adrs;
+            EntryObject(coord, lvl, idx, "CMP_o_statue_l2_", k);
             k++;
         }
         result.num = 0;
         room[level][idx]->GetSubstAdrs("OBJ_0ps1*", &result);
         for (i = 0; i < result.num; i++) {
-            EntryObject((ccCoord*)result.tbl[i].adrs, lvl, idx, "CMP_o_statue_l3_", k);
+            coord = (ccCoord*)result.tbl[i].adrs;
+            EntryObject(coord, lvl, idx, "CMP_o_statue_l3_", k);
             k++;
         }
         result.num = 0;
         room[level][idx]->GetSubstAdrs("OBJ_0ps2*", &result);
         for (i = 0; i < result.num; i++) {
-            EntryObject((ccCoord*)result.tbl[i].adrs, lvl, idx, "CMP_o_flower_l2_", k);
+            coord = (ccCoord*)result.tbl[i].adrs;
+            EntryObject(coord, lvl, idx, "CMP_o_flower_l2_", k);
             k++;
         }
         result.num = 0;
         room[level][idx]->GetSubstAdrs("OBJ_0ps3*", &result);
         for (i = 0; i < result.num; i++) {
-            EntryObject((ccCoord*)result.tbl[i].adrs, lvl, idx, "CMP_o_flower_l3_", k);
+            coord = (ccCoord*)result.tbl[i].adrs;
+            EntryObject(coord, lvl, idx, "CMP_o_flower_l3_", k);
             k++;
         }
         result.num = 0;
@@ -5543,9 +5541,6 @@ void DUNGEON::SetObject(int lvl, int idx)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", SetObject__7DUNGEONFii);
-#endif
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7078);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7079);
@@ -5650,8 +5645,7 @@ void DUNGEON::SetDoor(int lvl, int idx)
         sceVu0CopyMatrix(m, coord->matrix);
         sceVu0RotMatrix(m, m, rot);
         sceVu0TransMatrix(m, m, p);
-        sceVu0CopyMatrix(door[i]->matrix, m);
-        door[i]->matCalcSW = 1;
+        SetCoordMatrix(door[i], m);
         if (ccCheckActiveObject(lvl, idx) == 1) {
             doorFlag = 1;
             for (j = 0; j < door[i]->anmChunk->frameMax; j++) {
@@ -5732,8 +5726,7 @@ void DUNGEON::SetDoor(int lvl, int idx)
             sceVu0CopyMatrix(m, ((ccCoord*)result.tbl[minA].adrs)->matrix);
             sceVu0RotMatrix(m, m, rot);
             sceVu0TransMatrix(m, m, p);
-            sceVu0CopyMatrix(blockObject->matrix, m);
-            blockObject->matCalcSW = 1;
+            SetCoordMatrix(blockObject, m);
             blockObject->HitEnable(1);
             blockObject->SetHitMatrix(m);
         }
@@ -5917,8 +5910,12 @@ void DUNGEON::CloseDoor(int lvl, int idx)
     }
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7609);
-#ifdef NON_MATCHING
+// Inferred inline menu API. The name is ours.
+static inline void SetMapStatus(ccMenuCtrl* m, int status)
+{
+    m->mapStatus = status;
+}
+
 void DUNGEON::RoomSelect(float* nxt, int floor, int block)
 {
     int ret;
@@ -5932,7 +5929,7 @@ void DUNGEON::RoomSelect(float* nxt, int floor, int block)
 
     roomEnterFlag = 1;
     mapHideFlag = 2;
-    ccMenu->mapStatus = 3;
+    SetMapStatus(ccMenu, 3);
     p[0] = pos[floor][block][0];
     p[1] = pos[floor][block][1];
     p[2] = 0.0f;
@@ -5941,30 +5938,28 @@ void DUNGEON::RoomSelect(float* nxt, int floor, int block)
     switch (isEventArea) {
     case 71:
         ret = EventRoomType(edit, floor, block);
-        if (ret == 30) {
-            worldman->specialRoom = 0;
-            sceVu0UnitMatrix(room[floor][block]->matrix);
-            sceVu0TransMatrix(room[floor][block]->matrix, room[floor][block]->matrix, p);
-            room[floor][block]->matCalcSW = 1;
-            room[floor][block]->AnimateForward();
-            coord = (ccCoord*)room[floor][block]->GetSubstAdrsF("OBJ_user_point", false);
-            CopyWorldPosition(coord, dmy);
-            sceVu0CopyVector(nxt, dmy);
-            return;
+        switch (ret) {
+        case 30:
+                worldman->specialRoom = 0;
+                SetWorldPos(room[floor][block], p);
+                room[floor][block]->AnimateForward();
+                coord = (ccCoord*)room[floor][block]->GetSubstAdrsF("OBJ_user_point", false);
+                CopyWorldPosition(coord, dmy);
+                sceVu0CopyVector(nxt, dmy);
+                return;
         }
         break;
     case 77:
         ret = EventRoomType(edit, floor, block);
-        if (ret == 31) {
-            worldman->specialRoom = 0;
-            sceVu0UnitMatrix(room[floor][block]->matrix);
-            sceVu0TransMatrix(room[floor][block]->matrix, room[floor][block]->matrix, p);
-            room[floor][block]->matCalcSW = 1;
-            room[floor][block]->AnimateForward();
-            coord = (ccCoord*)room[floor][block]->GetSubstAdrsF("OBJ_user_point", false);
-            CopyWorldPosition(coord, dmy);
-            sceVu0CopyVector(nxt, dmy);
-            return;
+        switch (ret) {
+        case 31:
+                worldman->specialRoom = 0;
+                SetWorldPos(room[floor][block], p);
+                room[floor][block]->AnimateForward();
+                coord = (ccCoord*)room[floor][block]->GetSubstAdrsF("OBJ_user_point", false);
+                CopyWorldPosition(coord, dmy);
+                sceVu0CopyVector(nxt, dmy);
+                return;
         }
         break;
     }
@@ -5990,9 +5985,6 @@ void DUNGEON::RoomSelect(float* nxt, int floor, int block)
     sceVu0ApplyMatrix(lp, coord->lwMatrix, lp);
     sceVu0CopyVector(nxt, lp);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", RoomSelect__7DUNGEONFPfii);
-#endif
 
 int DUNGEON::GetNearDoorPosition(float* nxt, float* now, int floor, int block)
 {
@@ -7033,7 +7025,6 @@ void DUNGEON::GetStartPosition(float* p)
     sceVu0CopyVector(p, startpos[0][0]);
 }
 
-#ifdef NON_MATCHING
 void DUNGEON::GetRoom2DPos(int* pos2d)
 {
     int here;
@@ -7066,9 +7057,6 @@ void DUNGEON::GetRoom2DPos(int* pos2d)
     pos2d[1] -= size / 2;
     pos2d[2] = size;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", GetRoom2DPos__7DUNGEONFPi);
-#endif
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9178);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9179);

@@ -2891,7 +2891,7 @@ accessor preserves argument evaluation before the synchronization setter.
 
 ### CCS chunk and animation decoding
 
-`system/libccs.cpp` links 56 compiler-exact functions. `CompleteChunkAdrs`
+`system/libccs.cpp` links 61 compiler-exact functions. `CompleteChunkAdrs`
 resolves the model's encoded material and bone index words into pointers.
 `ccModelChunk` has a `0x60`-byte header followed by `mmat[0]`, matching retail
 and the decoder TU's layout.
@@ -3240,9 +3240,9 @@ an unsigned-short bitfield view narrows the update to a byte access.
 ### Dungeon integration
 
 `source/dungeon.cpp` reconstructs all 54 native bodies. Its partial integration
-links 27 compiler-exact functions and retains 27 guarded drafts. Both the
+links 33 compiler-exact functions and retains 21 guarded drafts. Both the
 compiler-only object and the mwccgap placeholder compilation preserve those
-27 matches. Menu's `panelFlashTbl` color words are marked non-referencing; one
+33 matches. Menu's `panelFlashTbl` color words are marked non-referencing; one
 aliased the address of a palette-list initializer the compiler now emits. The remaining room catalogs, fog tables, literals, and switch tables
 use assembly fallbacks, in retail section order. String pools have explicit byte
 types, and generated padding is supplied by symbol alignment.
