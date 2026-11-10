@@ -86,6 +86,8 @@ extern char* dialogOnOff;
 extern char* fountainNameStr;
 extern char* breedingMenuStr;
 extern char* shopStr;
+extern char* partyMenuWarn[5];
+extern char* partyMenuHelp[3];
 extern char* statusClassStr;
 extern char* gtHackStr;
 extern char* statusMenuStr[6];
@@ -112,6 +114,7 @@ int ccGetItemPrice(int category, int id);
 ccEquipmentParam* ccGetEquipParam(int type, int id);
 void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn);
 void ccThEquipMenu(ccTscb* tsm);
+char* ccGetItemComment(int category, int id);
 void ccSkillRequest(ccChar* cp, ccChar* tp, int id);
 void ccThStrParty(ccTscb* tsm);
 void ccSpcMessageOpenTreasureBox();
@@ -290,6 +293,26 @@ static inline int CanInvite(int id)
 static inline ccSpcParam* SpcOf(ccSaveData* s, int id)
 {
     return &s->spcParam[id];
+}
+
+// Fills an item's name and three comment lines; an empty slot clears them.
+static inline void SetItemHelp(ccMsgData* m, int ca, int id)
+{
+    char* str;
+
+    if (ca >= 0 && id >= 0) {
+        str = ccGetItemComment(ca, id);
+        m->str[0] = ccGetItemName(ca, id);
+        m->str[1] = ccKanjiStrSeparate(str, 0);
+        m->str[2] = ccKanjiStrSeparate(str, 1);
+        m->str[3] = ccKanjiStrSeparate(str, 2);
+    }
+    else {
+        m->str[0] = 0;
+        m->str[1] = 0;
+        m->str[2] = 0;
+        m->str[3] = 0;
+    }
 }
 
 static inline char* TitleOf(ccMenuList* ml)
@@ -1900,7 +1923,67 @@ void ccThEquipMenu(ccTscb* tsm)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ccEquipChangeMenuSub__FiP11ccConditionP18ccCharParamElementPsii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", EquipStatusMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", EquipStatusMenuDisp__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PartyMenu__10ccMenuCtrlFv);
+void ccMenuCtrl::PartyMenu()
+{
+    ccMenuList* ml;
+    int pn;
+    int i;
+    char* strh;
+    ccMsgData m;
+
+    ml = &menuList[menu];
+    switch (proccess) {
+    case 0:
+        if (game->area) {
+            // The party can only be changed in town.
+            ml->disp = 4;
+            OpenInfo1(partyMenuWarn[0]);
+            proccess = 10;
+        }
+        else {
+            pn = ccPartyManager.num;
+            if (pn < 2) {
+                reverseHead &= ~1;
+                reverseHead |= 6;
+            }
+            else if (pn == 3) {
+                reverseHead |= 1;
+                reverseHead &= ~6;
+            }
+            ml->disp = 7;
+            ExtractListNames(this);
+            cmndTargetFix = 1;
+            ccChangeCmndTarget(0);
+            proccess++;
+        }
+        break;
+    case 1:
+        Select(0, 0, 1);
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            BackMenu();
+        }
+        else if (i == saveData->assignPADok) {
+            ChangeMenu();
+        }
+        break;
+    case 10:
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            BackMenu();
+        }
+        break;
+    }
+    if (proccess < 2) {
+        strh = partyMenuHelp[ml->select];
+        m.emode = 0x100;
+        m.str[0] = 0;
+        m.str[1] = ccKanjiStrSeparate(strh, 0);
+        m.str[2] = ccKanjiStrSeparate(strh, 1);
+        m.str[3] = ccKanjiStrSeparate(strh, 2);
+        ccMsg->DispMsg(&m, 0);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PartyInMenu__10ccMenuCtrlFv);
 // Lists the known members who are not in the party beside the highlighted one's status panel.
 void ccMenuCtrl::PartyInMenuDisp()
@@ -2544,7 +2627,79 @@ int ccMenuCtrl::AreaItem(int item, int type)
     return item;
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ReplaceItemMenu__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemStatusMenu__10ccMenuCtrlFv);
+// Browses the items of the party member picked in temp[0]; Square opens equipment details.
+void ccMenuCtrl::ItemStatusMenu()
+{
+    ccMenuList* ml;
+    ccItemList itlist[40];
+    int y;
+    ccChar* cmnd;
+    int i;
+    int x;
+    ccItemList* il;
+    ccMsgData m;
+
+    ml = &menuList[menu];
+    y = 0;
+    cmnd = 0;
+    for (i = 0; i < 3; i++) {
+        cmnd = ccPartyManager.memberChar[i];
+        if (cmnd) {
+            if (y == temp[0]) {
+                break;
+            }
+            y++;
+        }
+    }
+    switch (proccess) {
+    case 0:
+        if (!cmnd) {
+            BackMenu();
+            break;
+        }
+        exceptionDisp = 1;
+        bgStatus = 1;
+        ml->pageNum = 5;
+        if (ml->page >= ml->pageNum) {
+            ml->page = ml->pageNum - 1;
+        }
+        if (ml->page < 0) {
+            ml->page = 0;
+        }
+        SetItemList(cmnd->base->id, ml->page, itlist, 1);
+        proccess++;
+        break;
+    case 1:
+        x = ml->page;
+        SelectScr(ml->pageNum, 0, 0);
+        if (x != ml->page) {
+            kanjiAlpha = -24;
+        }
+        SetItemList(cmnd->base->id, ml->page, itlist, 1);
+        il = &itlist[ml->select];
+        if (ccSys->pad[0].push & 0x10) {
+            if (il->category >= 0 && il->category < 10) {
+                ccSeOn(18);
+                itemNum = (il->category << 16) | il->id;
+                ChangeMenu(64);
+                break;
+            }
+        }
+        {
+            int i;
+
+            i = OkCancelPush();
+            if (i == saveData->assignPADcancel) {
+                BackMenu();
+                break;
+            }
+        }
+        m.emode = 0x100;
+        SetItemHelp(&m, il->category, il->id);
+        ccMsg->DispMsg(&m, 0);
+        break;
+    }
+}
 // The item list with the name tag of the temp[0]-th party member present.
 void ccMenuCtrl::ItemStatusMenuDisp()
 {
