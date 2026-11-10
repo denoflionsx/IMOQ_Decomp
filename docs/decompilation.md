@@ -4126,3 +4126,8 @@ manual message-receiver temporary.
 The SPC action command shares its recorded `ch` across the direct, all-party,
 and selected-party paths. Book-camera messages reuse `sm` for their selected
 message row before choosing the normal or alternate message index.
+
+Camera target lookups declare `ch` before their type mask, and the midpoint
+camera command declares its `pos` vector before both. Boss-smoke creation
+retains its parameter object across the lookup and optional creation branch.
+These declaration corrections preserve the generated instructions.
