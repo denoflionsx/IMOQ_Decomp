@@ -103,3 +103,50 @@ rom:0x18ED8 reloc:MIPS_HI16 symbol:countStopMsg addend:-0x4
 rom:0x18EDC reloc:MIPS_LO16 symbol:countStopMsg addend:-0x4
 rom:0x19E70 reloc:MIPS_HI16 symbol:countStopMsg addend:-0x4
 rom:0x19E74 reloc:MIPS_LO16 symbol:countStopMsg addend:-0x4
+// Values in other units' tables that only resemble addresses inside menu's data.
+rom:0x1EF84C reloc:MIPS_NONE symbol:none
+rom:0x1F0824 reloc:MIPS_NONE symbol:none
+rom:0x1F0AFC reloc:MIPS_NONE symbol:none
+rom:0x1F0BA4 reloc:MIPS_NONE symbol:none
+rom:0x1FA2C0 reloc:MIPS_NONE symbol:none
+rom:0x209EAC reloc:MIPS_NONE symbol:none
+rom:0x20A940 reloc:MIPS_NONE symbol:none
+rom:0x20C540 reloc:MIPS_NONE symbol:none
+rom:0x20F0D4 reloc:MIPS_NONE symbol:none
+rom:0x23B6EC reloc:MIPS_NONE symbol:none
+rom:0x23B734 reloc:MIPS_NONE symbol:none
+rom:0x23CA0C reloc:MIPS_NONE symbol:none
+rom:0x23CA54 reloc:MIPS_NONE symbol:none
+rom:0x23DCEC reloc:MIPS_NONE symbol:none
+rom:0x23DD34 reloc:MIPS_NONE symbol:none
+rom:0x23F03C reloc:MIPS_NONE symbol:none
+rom:0x23F9D4 reloc:MIPS_NONE symbol:none
+rom:0x23FA1C reloc:MIPS_NONE symbol:none
+rom:0x23FA64 reloc:MIPS_NONE symbol:none
+rom:0x23FAAC reloc:MIPS_NONE symbol:none
+rom:0x23FDC8 reloc:MIPS_NONE symbol:none
+rom:0x24074C reloc:MIPS_NONE symbol:none
+rom:0x241094 reloc:MIPS_NONE symbol:none
+rom:0x24128C reloc:MIPS_NONE symbol:none
+rom:0x241484 reloc:MIPS_NONE symbol:none
+rom:0x24182C reloc:MIPS_NONE symbol:none
+rom:0x241DD4 reloc:MIPS_NONE symbol:none
+rom:0x242254 reloc:MIPS_NONE symbol:none
+rom:0x24232C reloc:MIPS_NONE symbol:none
+rom:0x2426D4 reloc:MIPS_NONE symbol:none
+rom:0x2430A8 reloc:MIPS_NONE symbol:none
+rom:0x2439B4 reloc:MIPS_NONE symbol:none
+rom:0x243B64 reloc:MIPS_NONE symbol:none
+rom:0x243D14 reloc:MIPS_NONE symbol:none
+rom:0x244374 reloc:MIPS_NONE symbol:none
+rom:0x244D6C reloc:MIPS_NONE symbol:none
+rom:0x245114 reloc:MIPS_NONE symbol:none
+rom:0x245354 reloc:MIPS_NONE symbol:none
+rom:0x24554C reloc:MIPS_NONE symbol:none
+rom:0x245744 reloc:MIPS_NONE symbol:none
+rom:0x2458FC reloc:MIPS_NONE symbol:none
+rom:0x245944 reloc:MIPS_NONE symbol:none
+rom:0x24598C reloc:MIPS_NONE symbol:none
+rom:0x2464CC reloc:MIPS_NONE symbol:none
+rom:0x246750 reloc:MIPS_NONE symbol:none
+rom:0x246E14 reloc:MIPS_NONE symbol:none
