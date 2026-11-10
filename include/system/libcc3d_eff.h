@@ -106,7 +106,7 @@ public:
     {
     }
 #endif
-#if defined(LIBCC3D_IMPL) || defined(LIBCCS2_IMPL)
+#if defined(LIBCC3D_IMPL) || defined(LIBCCS2_IMPL) || defined(BOSSEFF_IMPL)
     void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
     void SetBlendType(int type);
 #endif

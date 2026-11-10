@@ -78,7 +78,7 @@ public:
 #ifdef LIBCC3D_IMPL
     ccCoord(ccCoord& orig);
 #endif
-#if defined(LIBCC3D_IMPL) || defined(LIBCCS_IMPL)
+#if defined(LIBCC3D_IMPL) || defined(LIBCCS_IMPL) || defined(BOSSEFF_IMPL)
     void SetTransparency(float t);
 #endif
 
@@ -102,6 +102,11 @@ public:
     /* 0x98 */ unsigned short objNum;
     /* 0x9A bit 0 */ unsigned short dupObj : 1;
 
+#ifdef BOSSEFF_IMPL
+    ccClump()
+    {
+    }
+#endif
     ccClump(ccClumpChunk* chunk);
 #ifdef CCCLUMP_STREAM_CTOR
     ccClump(ccStream* ccsc, char* name);
@@ -515,6 +520,9 @@ public:
     void Init(ccModelChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum);
     void Draw(ccDrawModelParam* param);
     void Duplicate(unsigned int dup);
+#if defined(BOSSEFF_IMPL) && !defined(LIBCCS2_IMPL) && !defined(LIBCC3D_IMPL)
+    void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
+#endif
 #ifdef LIBCC3D_IMPL
     // Provisional header boundary: extra declarations change MWCC literal ordering.
     ccModel(ccModelChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum)
@@ -570,6 +578,9 @@ public:
     void Init(ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum);
     void Draw(float t);
 #endif
+#ifdef CCOBJ_STREAM_CTOR
+    ccObj(ccStream* ccsc, char* name);
+#endif
 #ifdef CCOBJ_CHUNK_CTOR
     ccObj(ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum)
     {
@@ -586,6 +597,9 @@ public:
     void Duplicate(unsigned int dup);
     void SetModel(ccModel* model);
     void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
+#endif
+#if defined(BOSSEFF_IMPL) && !defined(LIBCC3D_IMPL)
+    void Duplicate(unsigned int dup);
 #endif
 }; /* size 0xb0 */
 typedef char check_size_ccObj[sizeof(ccObj) == 0xb0 ? 1 : -1];
