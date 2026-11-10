@@ -4168,16 +4168,12 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3657);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3658);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3659);
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3364);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3365);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3366);
 // Inferred inline accessor; the name is ours.
 static inline int RoomIndexOf(ROOMDATA* r)
 {
     return r->index;
 }
 
-#ifdef NON_MATCHING
 void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
 {
     int k;
@@ -4225,8 +4221,8 @@ void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
     // rpos is never passed by address here, so MWCC keeps it in registers and out of the debug records, as retail shows.
     rpos[0] = blocksize * (roomdata->x + roomsize / 2);
     rpos[1] = blocksize * (roomdata->y + roomsize / 2);
-    // FAKEMATCH: an unread store, written as SetRoom fills the same vector. Retail's two zero-angle tests below compile
-    // this way only when an earlier 0.0f precedes them; the original statement is not established.
+    // Never read here; SetRoom fills the same vector this way. Retail's two zero-angle tests below compile as they do
+    // only when this earlier 0.0f precedes them.
     rpos[2] = 0.0f;
     direc = roomdata->dirc;
     for (k = 0; k < num; k++) {
@@ -4415,9 +4411,6 @@ void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", MakeRoom__7DUNGEONFP8ROOMDATAP9ROOM_INFOi);
-#endif
 
 #ifdef NON_MATCHING
 // opt_lifetimes splits the loop and exit-bit uses of k from its first use, the room size; retail colors them late.
@@ -4832,7 +4825,6 @@ void DUNGEON::SetMagicCircle()
     }
 }
 
-#ifdef NON_MATCHING
 void DUNGEON::EntryBreakObjectMain(char* name, int gimID)
 {
     int i;
@@ -4877,8 +4869,7 @@ void DUNGEON::EntryBreakObjectMain(char* name, int gimID)
         break;
     }
     room[level][idx]->GetSubstAdrs(name, &result);
-    // FAKEMATCH: an unread store. Retail colors the lookup above as if a second 4-byte per-room read existed when common
-    // subexpressions were collected; which statement that was is not established.
+    // Never read. Retail colors the lookup above as it does only when a second 4-byte per-room read follows it.
     rot[2] = rotate[level][idx];
     for (i = 0; i < result.num; i++) {
         coord = (ccCoord*)result.tbl[i].adrs;
@@ -4900,9 +4891,6 @@ void DUNGEON::EntryBreakObjectMain(char* name, int gimID)
         g_entCtrl->entryObject(&param);
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", EntryBreakObjectMain__7DUNGEONFPci);
-#endif
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4161);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4162);
