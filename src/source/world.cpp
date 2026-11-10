@@ -1,4 +1,5 @@
 #define CCANM_HIT_DISABLE
+#define CCMODEL_SET_UV
 #include "include_asm.h"
 #include "source/calc.h"
 #include "source/entctrl.h"
@@ -175,8 +176,52 @@ NAME_TABLE SmallMeshName[11] = {
     { (char**)SmallCoverMesh_M, 7 },
     { (char**)SmallCoverMesh_P, 7 },
 };
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BgMatName);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BgMatName2);
+extern const unsigned char BgMatName_A[];
+extern const unsigned char BgMatName_B[];
+extern const unsigned char BgMatName_C[];
+extern const unsigned char BgMatName_D[];
+extern const unsigned char BgMatName_G[];
+extern const unsigned char BgMatName_H[];
+extern const unsigned char BgMatName_I[];
+extern const unsigned char BgMatName_K[];
+extern const unsigned char BgMatName_M[];
+extern const unsigned char BgMatName_P[];
+extern const unsigned char BgMatName_A2[];
+extern const unsigned char BgMatName_B2[];
+extern const unsigned char BgMatName_C2[];
+extern const unsigned char BgMatName_D2[];
+extern const unsigned char BgMatName_G2[];
+extern const unsigned char BgMatName_H2[];
+extern const unsigned char BgMatName_I2[];
+extern const unsigned char BgMatName_K2[];
+extern const unsigned char BgMatName_M2[];
+extern const unsigned char BgMatName_P2[];
+NAME_TABLE BgMatName[11] = {
+    { (char**)BgMatName_A, 4 },
+    { (char**)BgMatName_B, 4 },
+    { (char**)BgMatName_C, 4 },
+    { (char**)BgMatName_D, 4 },
+    { (char**)BgMatName_P, 8 },
+    { (char**)BgMatName_G, 8 },
+    { (char**)BgMatName_H, 6 },
+    { (char**)BgMatName_I, 8 },
+    { (char**)BgMatName_K, 8 },
+    { (char**)BgMatName_M, 8 },
+    { (char**)BgMatName_P, 8 },
+};
+NAME_TABLE BgMatName2[11] = {
+    { (char**)BgMatName_A2, 4 },
+    { (char**)BgMatName_B2, 4 },
+    { (char**)BgMatName_C2, 4 },
+    { (char**)BgMatName_D2, 4 },
+    { (char**)BgMatName_P2, 8 },
+    { (char**)BgMatName_G2, 8 },
+    { (char**)BgMatName_H2, 6 },
+    { (char**)BgMatName_I2, 8 },
+    { (char**)BgMatName_K2, 8 },
+    { (char**)BgMatName_M2, 8 },
+    { (char**)BgMatName_P2, 8 },
+};
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BGTBL);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BGTBL2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", EnterObjTABLE);
@@ -2362,7 +2407,92 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", MakeHill__5WORLDFi);
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4126);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", Generate__5WORLDFv);
+#ifdef NON_MATCHING
+// Linking needs world's small data in C; the v load and the u argument conversion are still scheduled early.
+// VU0 conversion to signed 12-bit fixed point.
+inline long Ftoi12(float f)
+{
+    long fixed_point;
+
+    __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll32 %0, %0, 0; dsra32 %0, %0, 0"
+                     : "=r"(fixed_point)
+                     : "r"(f));
+    return fixed_point;
+}
+
+// Inferred inline API; the name is ours.
+static inline void SetObjUV(ccObj* obj, unsigned short u, unsigned short v)
+{
+    if (obj->model) {
+        obj->model->SetUV(u, v, 0, 2);
+    }
+}
+
+void WORLD::DrawBG()
+{
+    ccMaterial* mat;
+    static float v = 0.0f;
+    static float v2 = 1.0f;
+    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
+    static sceVu0FVECTOR rot2 = { 0.0f, 0.0f, 0.0f, 1.0f };
+    static sceVu0FVECTOR rot3 = { 0.0f, 0.0f, 0.0f, 1.0f };
+
+    BGPos[0] = ofs_x;
+    BGPos[1] = ofs_y;
+    BGPos[2] = 0.0f;
+    if (isHacked == 2) {
+        mat = (ccMaterial*)bgccs->GetSubstAdrsF(BgMatName[fieldType].p[bgNum], 0);
+        mat->v = Ftoi12(v) - mat->chunk->cropV;
+        v += 0.003f;
+        if (v > 1.0f) {
+            v -= 1.0f;
+        }
+    }
+    else {
+        rot2[2] += 0.001f;
+        if (rot2[2] > 3.14f) {
+            rot2[2] = -3.14f;
+        }
+        rot3[2] -= 0.001f;
+        if (rot3[2] < -3.14f) {
+            rot3[2] = 3.14f;
+        }
+        mat = (ccMaterial*)bgccs->GetSubstAdrsF(BgMatName2[fieldType].p[bgNum], 0);
+        mat->v = Ftoi12(v) - mat->chunk->cropV;
+        ccLayer::active = worldman->bgLayer[4];
+        BG[4]->SetMatrix_PosRotZYX(BGPos, rot);
+        BG[4]->Draw();
+        v -= 0.003f;
+        if (v < 0.0f) {
+            v += 1.0f;
+        }
+    }
+    ccLayer::active = worldman->bgLayer[0];
+    BG[0]->SetMatrix_PosRotZYX(BGPos, rot);
+    BG[0]->Draw();
+    ccLayer::active = worldman->bgLayer[1];
+    BG[1]->SetMatrix_PosRotZYX(BGPos, rot);
+    BG[1]->Draw();
+    ccLayer::active = worldman->bgLayer[2];
+    BG[2]->SetMatrix_PosRotZYX(BGPos, rot2);
+    BG[2]->Draw();
+    if (fieldType == 6) {
+        ccObj* obj = (ccObj*)BG[5]->objTbl[0];
+        unsigned short u = Ftoi12(v);
+        unsigned short w = Ftoi12(0.0f);
+
+        SetObjUV(obj, u, w);
+        BG[5]->SetMatrix_PosRotZYX(BGPos, rot3);
+        BG[5]->Draw();
+    }
+    ccLayer::active = worldman->bgLayer[3];
+    BG[3]->SetMatrix_PosRotZYX(BGPos, rot3);
+    BG[3]->Draw();
+    ccLayer::active = worldman->bgLayer[0];
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawBG__5WORLDFv);
+#endif
 
 // Inferred inline helper; the name is ours.
 static inline int WrapChip(int n)
@@ -3476,7 +3606,68 @@ void WORLD::SetHackFlag(int f)
     isHacked = f;
 }
 
+#ifdef NON_MATCHING
+// Matches the compiler-only object; linking it needs world's small data and its statics in C.
+void ccSeOn3D(int code, float* pos);
+int effSmoke(float* pos, float* speed, float scale, int life, int id, unsigned short f_in, unsigned short f_out);
+
+void WORLD::DrawSteam(int flag)
+{
+    int i;
+    int size;
+    int cnt;
+    sceVu0FVECTOR pos2;
+    int x;
+    int y;
+    static int life = 0;
+    static int sleep = 0;
+    static int num;
+    static float step = 0.5f;
+    static sceVu0FVECTOR pos;
+
+    if (!flag) {
+        sleep = 0;
+        step = 0.5f;
+        num = 0;
+        return;
+    }
+    if (!sleep) {
+        if (!num) {
+            x = fieldrand(2000) - 1000;
+            y = fieldrand(2000) - 1000;
+            pos[0] = x;
+            pos[1] = y;
+            ccTransPosP2W(pos, pos);
+            pos[2] = GetHeight(pos[0], pos[1]) + 20.0f;
+            pos[3] = 1.0f;
+            ccSeOn3D(0x2B, pos);
+        }
+        sleep = fieldrand(4) + 3;
+        cnt = fieldrand(5) + 2;
+        for (i = 0; i < cnt; i++) {
+            pos2[0] = fieldrand(50);
+            pos2[0] /= 100.0f;
+            pos2[1] = fieldrand(50);
+            pos2[1] /= 100.0f;
+            pos2[2] = fieldrand(10) + 10;
+            pos2[3] = 1.0f;
+            size = fieldrand(5) + 3;
+            life = fieldrand(3) + 1;
+            life *= 10;
+            effSmoke(pos, pos2, size, life, 0x6D, 0x200, 0x20);
+        }
+        num++;
+        if (num == 8) {
+            sleep = fieldrand(6) + 4;
+            sleep *= 30;
+            num = 0;
+        }
+    }
+    sleep--;
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawSteam__5WORLDFi);
+#endif
 
 void WORLD::ShowMap()
 {

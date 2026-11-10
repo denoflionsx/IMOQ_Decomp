@@ -9,6 +9,9 @@
 class ccClutChunk;
 class ccMaterialChunk;
 #endif
+#ifdef CCMODEL_SET_UV
+class ccMaterialChunk;
+#endif
 #include "libvu0.h"
 #include "libgraph.h"
 
@@ -569,6 +572,9 @@ public:
     void Init(ccModelChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum);
     void Draw(ccDrawModelParam* param);
     void Duplicate(unsigned int dup);
+#if defined(CCMODEL_SET_UV) && !defined(LIBCCS2_IMPL) && !defined(LIBCC3D_IMPL)
+    void SetUV(int u, int v, ccMaterialChunk* check, int mask);
+#endif
 #if defined(BOSSEFF_IMPL) && !defined(LIBCCS2_IMPL) && !defined(LIBCC3D_IMPL)
     void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
 #endif
