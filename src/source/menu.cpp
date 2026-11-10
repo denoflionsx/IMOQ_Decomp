@@ -91,6 +91,7 @@ extern char* dialogOnOff;
 extern char* fountainNameStr;
 extern char* breedingMenuStr;
 extern char* shopStr;
+extern char* soundMenuStr;
 extern char* partyOutMenuInfo[];
 extern char* resetMenuInfo[];
 extern char* gateoutMenuInfo;
@@ -2707,7 +2708,80 @@ void ccMenuCtrl::SoundMenu()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SoundMenuDisp__10ccMenuCtrlFv);
+// Three volume bars, then the mono/stereo choice; the cursor row for output adds the current mode.
+void ccMenuCtrl::SoundMenuDisp()
+{
+    ccMenuList* ml;
+    float n0;
+    float n1;
+
+    ml = &menuList[menu];
+    menuWindow->SetType(1);
+    menuWindow->SetColor(7);
+    menuWindow->SetAlpha(alpha);
+    n0 = 152.0f;
+    n1 = 96.0f;
+    menuWindow->SetPos(n0, n1);
+    menuWindow->DispSquare(12, 10, TitleOf(ml));
+    n0 += 14.0f;
+    menuKanji->Extract(soundMenuStr);
+    menuKanji->SetClm(16, 0, 0, 1);
+    menuKanji->SetColor(7);
+    menuKanji->SetAlpha(alpha);
+    n1 += 20.0f;
+    menuWindow->SetPos(12.0f + n0, 16.0f + n1);
+    menuWindow->DispSlideBar(8, temp[0], 32);
+    menuKanji->SetPos(n0, n1);
+    if (ml->select == 0) {
+        menuWindow->DispSelectCursol(n0 - 14.0f, n1, 12, ml->select, alpha, 3);
+    }
+    menuKanji->MakePacket(0, 1);
+    n1 += 50.0f;
+    menuWindow->SetPos(12.0f + n0, 16.0f + n1);
+    menuWindow->DispSlideBar(8, temp[1], 32);
+    menuKanji->SetPos(n0, n1);
+    if (ml->select == 1) {
+        menuWindow->DispSelectCursol(n0 - 14.0f, n1, 12, ml->select, alpha, 3);
+    }
+    menuKanji->MakePacket(1, 1);
+    n1 += 50.0f;
+    menuWindow->SetPos(12.0f + n0, 16.0f + n1);
+    menuWindow->DispSlideBar(8, temp[2], 32);
+    menuKanji->SetPos(n0, n1);
+    if (ml->select == 2) {
+        menuWindow->DispSelectCursol(n0 - 14.0f, n1, 12, ml->select, alpha, 3);
+    }
+    menuKanji->MakePacket(2, 1);
+    n1 += 48.0f;
+    menuKanji->SetPos(n0, n1);
+    menuKanji->SetColor(7);
+    menuKanji->SetAlpha(alpha);
+    menuKanji->MakePacket(3, 1);
+    if (saveData->output == 0) {
+        menuKanji->SetColor(6);
+        if (ml->select == 3) {
+            menuWindow->DispSelectCursol(12.0f + n0 - 14.0f, 16.0f + n1, 4, ml->select + saveData->output, alpha, 3);
+        }
+    }
+    else {
+        menuKanji->SetColor(7);
+    }
+    menuKanji->SetAlpha(alpha);
+    menuKanji->SetPos(12.0f + n0, 16.0f + n1);
+    menuKanji->MakePacket(4, 1);
+    if (saveData->output == 1) {
+        menuKanji->SetColor(6);
+        if (ml->select == 3) {
+            menuWindow->DispSelectCursol(72.0f + (12.0f + n0) - 14.0f, 16.0f + n1, 4, ml->select + saveData->output, alpha, 3);
+        }
+    }
+    else {
+        menuKanji->SetColor(7);
+    }
+    menuKanji->SetAlpha(alpha);
+    menuKanji->SetPos(72.0f + (12.0f + n0), 16.0f + n1);
+    menuKanji->MakePacket(5, 1);
+}
 // Asks twice before returning to the title screen.
 void ccMenuCtrl::ResetMenu()
 {
