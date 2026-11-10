@@ -50,7 +50,7 @@ public:
     /* 0x10 */ sceVu0FVECTOR pos;
     /* 0x20 */ sceVu0FVECTOR scale;
 
-#ifdef PARTICLE_IMPL
+#if defined(PARTICLE_IMPL) || defined(CCPARTICLE_FORCE_FIELD_CTOR)
     ccParticleForceField(ccParticleForceFieldParam* p)
     {
         param = p;
