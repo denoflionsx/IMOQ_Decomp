@@ -3118,7 +3118,7 @@ overwriting the start of the adjacent fountain records.
 ### Boss effect integration
 
 `source/bosseff.cpp` reconstructs all 214 native bodies. Its partial integration
-links 207 compiler-exact functions and retains 7 guarded drafts. Both the raw
+links 208 compiler-exact functions and retains 6 guarded drafts. Both the raw
 compiler comparison and the mwccgap placeholder compilation preserve the matches.
 The 72-entry cinema-name table and its strings are source-owned with relocatable
 pointers. Cinema setup also owns its three field-specific CCS names. The remaining
@@ -3164,8 +3164,10 @@ retail's caller records. `SetLocalTransparency` and `GetFrameMax` are also infer
 inlines; their names are ours. The light draw remains guarded for two unexplained
 rotation self-copies.
 
-`BindEffectClut` and Hell's blur-fade inlines are inferred; their names are ours.
-The blur operations take color and scale by value, preserving retail's caller records.
+`BindEffectClut`, `SetBlurColor`, and Hell's blur-fade inlines are inferred; their
+names are ours. The blur operations take color and scale by value, preserving
+retail's caller records. `HellSpecialExpress::Init` captures the camera angle before
+each RNG call and uses the particle setters; all 11 parameter/local records agree.
 The inferred `ccBossBlur::SetLayer` selects the default layer for null. Its definition
 follows the constructor, preserving retail's branch layout. Phantom's stream and view
 vector declarations follow its two particle loops, preserving retail's declaration order.

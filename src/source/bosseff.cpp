@@ -1639,6 +1639,11 @@ static inline void FadeBlurColor(HellSpecialExpress* effect, unsigned int abgr)
     effect->HellDataSet.blur->m_abgr = abgr;
 }
 
+static inline void SetBlurColor(ccBossBlur* blur, unsigned int abgr)
+{
+    blur->m_abgr = abgr;
+}
+
 static inline void SetBlurScale(ccBossBlur* blur, float scale)
 {
     blur->m_scale = scale;
@@ -3977,7 +3982,6 @@ void HellSpecialExpress::Clear()
     }
 }
 
-#ifdef NON_MATCHING
 void HellSpecialExpress::Init(float* pos, HeDataSet* dataSet)
 {
     int n;
@@ -4001,7 +4005,8 @@ void HellSpecialExpress::Init(float* pos, HeDataSet* dataSet)
     sceVu0UnitMatrix(tmpMat);
     ClearVector(tmpPos);
     tmpPos[1] = 800.0f * REflg;
-    Rot = tmpRot[2] + (3.1415927f + ccRandF(0.5f));
+    Rot = tmpRot[2];
+    Rot += 3.1415927f + ccRandF(0.5f);
     if (Rot > 3.1415927f) {
         Rot -= 6.2831855f;
     }
@@ -4019,7 +4024,8 @@ void HellSpecialExpress::Init(float* pos, HeDataSet* dataSet)
     sceVu0UnitMatrix(tmpMat);
     ClearVector(tmpPos);
     tmpPos[1] = 800.0f * REflg;
-    Rot = tmpRot[2] + (3.1415927f + ccRandF(0.5f));
+    Rot = tmpRot[2];
+    Rot += 3.1415927f + ccRandF(0.5f);
     if (Rot > 3.1415927f) {
         Rot -= 6.2831855f;
     }
@@ -4037,7 +4043,8 @@ void HellSpecialExpress::Init(float* pos, HeDataSet* dataSet)
     sceVu0UnitMatrix(tmpMat);
     ClearVector(tmpPos);
     tmpPos[1] = 800.0f * REflg;
-    Rot = tmpRot[2] + (3.1415927f + ccRandF(0.5f));
+    Rot = tmpRot[2];
+    Rot += 3.1415927f + ccRandF(0.5f);
     if (Rot > 3.1415927f) {
         Rot -= 6.2831855f;
     }
@@ -4071,25 +4078,21 @@ void HellSpecialExpress::Init(float* pos, HeDataSet* dataSet)
     BungScale[0] = BungScale[1] = BungScale[2] = 8.0f;
     for (n = 0; n < SoulNum; n++) {
         Sgp[n] = new ccParticleGenerator(&MissileSmokeGenerator[18], &MissileSmokeForceField[13], 0, 0, 0);
-        Sgp[n]->syncPosType = 0;
-        Sgp[n]->syncPos = Pos[n];
-        Sgp[n]->distSW = 0;
+        SetSyncPos(Sgp[n], Pos[n]);
+        SetDistSW(Sgp[n], 0);
         startParticleGenerator(Sgp[n]);
         Kgp[n] = new ccParticleGenerator(&MissileSmokeGenerator[19], &MissileSmokeForceField[13], 0, 0, 0);
-        Kgp[n]->syncPosType = 0;
-        Kgp[n]->syncPos = Pos[n];
-        Kgp[n]->distSW = 0;
+        SetSyncPos(Kgp[n], Pos[n]);
+        SetDistSW(Kgp[n], 0);
         startParticleGenerator(Kgp[n]);
         Pgp[n] = new ccParticleGenerator(&MissileSmokeGenerator[21], &MissileSmokeForceField[17], 0, 0, 0);
-        Pgp[n]->syncPosType = 0;
-        Pgp[n]->syncPos = Pos[n];
-        Pgp[n]->distSW = 0;
+        SetSyncPos(Pgp[n], Pos[n]);
+        SetDistSW(Pgp[n], 0);
         startParticleGenerator(Pgp[n]);
     }
     Ogp = new ccParticleGenerator(&MissileSmokeGenerator[20], &MissileSmokeForceField[16], 0, 0, 0);
-    Ogp->syncPosType = 0;
-    Ogp->syncPos = Pos[SoulNum - 1];
-    Ogp->distSW = 0;
+    SetSyncPos(Ogp, Pos[SoulNum - 1]);
+    SetDistSW(Ogp, 0);
     startParticleGenerator(Ogp);
     m_bEnabled = 1;
     time[1] = -0.3f;
@@ -4101,15 +4104,13 @@ void HellSpecialExpress::Init(float* pos, HeDataSet* dataSet)
         HellDataSet.target = dataSet->target;
         HellDataSet.KyviaLV = dataSet->KyviaLV;
     }
-    HellDataSet.blur->m_abgr = 0x65808080;
-    HellDataSet.blur->m_scale = 1.01f;
+    SetBlurColor(HellDataSet.blur, 0x65808080);
+    SetBlurScale(HellDataSet.blur, 1.01f);
     HellDataSet.bossCam->SetMode(5, 0.0f, 0, 0);
     HellAct = 0;
     HellCou = 0;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Init__18HellSpecialExpressFPfP9HeDataSet);
-#endif
+
 
 HellSpecialExpress::~HellSpecialExpress()
 {
