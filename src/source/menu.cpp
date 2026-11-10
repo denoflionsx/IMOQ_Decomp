@@ -29,6 +29,7 @@ public:
 
 extern ccMenuList menuList[89];
 extern ccFileList flGtHackMenu;
+extern int compulsionGameOver;
 
 void fontOnFlip();
 void fontOffFlip();
@@ -39,6 +40,23 @@ static void ccThStrPartyDelete(void* t);
 static inline int SelectedEntry(ccMenuList* l)
 {
     return l->data[l->select];
+}
+
+// Inferred inline API; the name is ours. Returns the cancel button when it was just pressed.
+static inline int CancelPush()
+{
+    if (ccSys->pad[0].push & saveData->assignPADcancel) {
+        ccSeOn(19);
+        return saveData->assignPADcancel;
+    }
+    return 0;
+}
+
+// Inferred inline API; the name is ours.
+static inline void SaveScreenOffset(ccSaveData* s, int x, int y)
+{
+    s->screenX = x;
+    s->screenY = y;
 }
 
 // Inferred inline API; the name is ours. Releases one flip hold on a layer.
@@ -426,7 +444,18 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ThrowItemMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ThrowItemMenuDisp__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TargetMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", DataDrainMenu__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", DataDrainSubMenu__10ccMenuCtrlFv);
+// Shows the next drained item, or closes once all have been shown.
+void ccMenuCtrl::DataDrainSubMenu()
+{
+    if (drainItemCnt) {
+        drainItemCnt--;
+        itemNum = drainItem[drainItemCnt];
+        ChangeMenu(29);
+    }
+    else {
+        CloseMenu();
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", StreamMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", StatusMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", StatusMenuDisp__10ccMenuCtrlFv);
@@ -478,7 +507,40 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ccThControllerMenu__FP6ccTscb_5
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ControllerMenuDisp__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", VibrationMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", VibrationMenuDisp__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ScreenMenu__10ccMenuCtrlFv);
+// Screen position adjustment; the list's sx/sy hold the offset biased by (48, 16).
+void ccMenuCtrl::ScreenMenu()
+{
+    ccMenuList* ml;
+    int i;
+
+    ml = &menuList[menu];
+    switch (proccess) {
+    case 0:
+        bgStatus = 1;
+        ml->sx = saveData->screenX + 48;
+        ml->sy = saveData->screenY + 16;
+        exceptionDisp = 1;
+        waitCount = 0;
+        proccess++;
+        break;
+    case 1:
+        waitCount++;
+        waitCount %= 30;
+        SelectXY(0, 96, 0, 32, 3, 3, 1);
+        ccSys->SetDisplayOffset(ml->sx - 48, ml->sy - 16);
+        SaveScreenOffset(saveData, ml->sx - 48, ml->sy - 16);
+        i = CancelPush();
+        if (i == saveData->assignPADcancel) {
+            menuNext = menuList[menu].prev;
+            menuStatus = 3;
+            proccess = 0;
+            waitCount = 0;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ScreenMenuDisp__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SoundMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SoundMenuDisp__10ccMenuCtrlFv);
@@ -674,7 +736,32 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SkillMenuT__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TargetMenuT__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ChatMenuT__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemBoxMenuT__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TransFieldMenu__10ccMenuCtrlFv);
+void ccMenuCtrl::TransFieldMenu()
+{
+    switch (proccess) {
+    case 0:
+        menuStatus = 3;
+        bgStatus = 3;
+        if (still == 1) {
+            ccWakeAllThread();
+            Disp();
+            ccBreathThread(1);
+            StillOff();
+        }
+        waitCount = 0;
+        proccess++;
+        break;
+    case 1:
+        if (waitCount++ > 120) {
+            waitCount = 120;
+            if (!checkPartyAnnihilation() && !compulsionGameOver) {
+                CloseMenu();
+                worldman->GoField();
+            }
+        }
+        break;
+    }
+}
 void ccOpenGameOverMenu()
 {
     game->ChangeRequest(1, 7);
