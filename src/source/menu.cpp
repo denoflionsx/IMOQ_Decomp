@@ -86,6 +86,9 @@ extern char* dialogOnOff;
 extern char* fountainNameStr;
 extern char* breedingMenuStr;
 extern char* shopStr;
+extern char* resetMenuInfo[];
+extern char* gateoutMenuInfo;
+extern char* inBattleMenuWarn;
 extern char* partyMenuWarn[5];
 extern char* partyMenuHelp[3];
 extern char* statusClassStr;
@@ -2048,7 +2051,73 @@ void ccThPartyAdd(ccTscb* tsm)
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PartyOutMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PartyDisbandMenu__10ccMenuCtrlFv);
+#ifdef NON_MATCHING
+// Confirms the return to town; refused while a battle is on.
+void ccMenuCtrl::GateoutMenu()
+{
+    ccMenuList* ml;
+    int i;
+
+    ml = &menuList[menu];
+    switch (proccess) {
+    case 0:
+        if (game->inBattle) {
+            ml->disp = 4;
+            OpenInfo1(inBattleMenuWarn);
+            proccess = 10;
+        }
+        else {
+            ml->disp = 11;
+            OpenInfo1(gateoutMenuInfo);
+            SetKanji(menuKanji, dialogDefault);
+            ml->select = 1;
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 1:
+        Select(0, 0, 0);
+        i = OkCancelPush();
+        if (i == saveData->assignPADok) {
+            ccMsg->Close();
+            if (ml->select == 1) {
+                BackMenu();
+            }
+            else {
+                menuStatus = 3;
+                fade = menuFade->EntryFade(20, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
+                menuWindow->InitCursol(1);
+                menuWindowPr->InitCursol(1);
+                proccess++;
+            }
+        }
+        else if (i == saveData->assignPADcancel) {
+            ccMsg->Close();
+            BackMenu();
+        }
+        break;
+    case 2:
+        if (!menuFade->CheckFade(fade)) {
+            CloseMenu();
+            i = game->town;
+            if (i < 0) {
+                i = 0;
+            }
+            ccSpcManager.DeleteNoPartyMember();
+            game->ChangeArea(0, i);
+        }
+        break;
+    case 10:
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            BackMenu();
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GateoutMenu__10ccMenuCtrlFv);
+#endif
 void ccMenuCtrl::LogoutMenu()
 {
     ccMenuList* ml;
@@ -2282,7 +2351,69 @@ void ccMenuCtrl::SoundMenu()
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SoundMenuDisp__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ResetMenu__10ccMenuCtrlFv);
+// Asks twice before returning to the title screen.
+void ccMenuCtrl::ResetMenu()
+{
+    ccMenuList* ml;
+    int i;
+
+    ml = &menuList[menu];
+    switch (proccess) {
+    case 0:
+        bgStatus = 1;
+        SetKanji(menuKanji, dialogDefault);
+        ml->select = 1;
+        waitCount = 0;
+        OpenInfo1(resetMenuInfo[0]);
+        proccess++;
+        break;
+    case 1:
+        Select(0, 0, 0);
+        i = OkCancelPush();
+        if (i == saveData->assignPADok) {
+            ccMsg->Close();
+            if (ml->select == 1) {
+                BackMenu();
+            }
+            else {
+                menuStatus = 3;
+                proccess++;
+            }
+        }
+        else if (i == saveData->assignPADcancel) {
+            ccMsg->Close();
+            BackMenu();
+        }
+        break;
+    case 2:
+        if (menuStatus == 0) {
+            menuStatus = 1;
+            OpenInfo2(ccKanjiStrSeparate(resetMenuInfo[1], 0), ccKanjiStrSeparate(resetMenuInfo[1], 1));
+            ml->select = 1;
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 3:
+        Select(0, 0, 0);
+        i = OkCancelPush();
+        if (i == saveData->assignPADok) {
+            ccMsg->Close();
+            if (ml->select == 1) {
+                BackMenu();
+            }
+            else {
+                game->ChangeRequest(1, 7);
+                proccess++;
+            }
+        }
+        else if (i == saveData->assignPADcancel) {
+            ccMsg->Close();
+            BackMenu();
+        }
+        break;
+    }
+}
 void ccMenuCtrl::DataDrainDemoMenu()
 {
     ccMenuList* ml;
