@@ -4,6 +4,7 @@
 #include "source/filelib.h"
 #include "system/font.h"
 #include "system/libcc3d.h"
+#include "system/libccs.h"
 #include "source/world_man.h"
 #include "source/mother.h"
 #include "source/message.h"
@@ -32,10 +33,16 @@ public:
 class ccAI {
 public:
     /* 0x000 bit 0 */ unsigned char manualSW : 1;
-    /* 0x001 */ char unk_001[0xEF]; // not reconstructed yet
+    /* 0x001 */ char unk_001[0x17]; // not reconstructed yet
+    /* 0x018 */ ccChar* bodyPtr;
+    /* 0x01C */ char unk_01C[0x9A]; // not reconstructed yet
+    /* 0x0B6 */ signed short levelOld;
+    /* 0x0B8 */ char unk_0B8[0x38]; // not reconstructed yet
     /* 0x0F0 */ ccNavi navi;
     /* 0x160 */ ccAIEntry sysMsg;
 
+    ccAI(int id);
+    void ChangeMode(int mode, int f);
     void RequestChatCmd(int cmd, ccChar* tp, int sid);
     void ManualMode();
     void ChatMessageEquipOK();
@@ -785,7 +792,43 @@ void ccGetStartPositions(int f1, int f2, int f3)
         }
     }
 }
+#ifdef NON_MATCHING
+// Retail keeps &registry[i].charPtr and the raw id in saved registers; allocation differs.
+void ccSPC::Reboot()
+{
+    ccAI* ap;
+    int i;
+    ccSpcChar* sp;
+    ccSPCRegistry* rp;
+    int spcID;
+
+    for (i = 0; i < 5; i++) {
+        rp = &registry[i];
+        spcID = rp->id;
+        if (spcID != -1) {
+            rp->charPtr = 0;
+            rp->body = 0;
+            rp->weapon = 0;
+            rp->body = ccStream::GetCCSAdrs(ccGetCharParam(rp->id)->base.ccsname);
+            rp->equip = ccGetCharParam(rp->id)->equipment;
+            rp->weapon = ccStream::GetCCSAdrs(ccGetJobWeaponParam(ccGetCharParam(rp->id)->job, rp->equip.weapon)->ccsname);
+            sp = ccSpcStart[(unsigned short)spcID](i, 0);
+            rp->charPtr = sp;
+            ap = new ccAI((unsigned short)spcID);
+            sp->ai = ap;
+            sp->ai->bodyPtr = sp;
+            sp->ai->levelOld = sp->base->level;
+            sp->ai->ChangeMode(1, 1);
+            if (ccSpcManager.registry[sp->SpcListNum].bootParam & 4) {
+                sp->ai->ManualMode();
+            }
+        }
+    }
+    SetParty();
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", Reboot__5ccSPCFv);
+#endif
 void ccSPC::DeleteNoPartyMember()
 {
 }
