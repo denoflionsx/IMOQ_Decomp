@@ -98,6 +98,7 @@ extern char* dialogOnOff;
 extern char* fountainNameStr;
 extern char* breedingMenuStr;
 extern char* shopStr;
+extern char* getItemMenuStr;
 extern char* itemDrawMenuHelp[];
 extern char* itemDepositMenuHelp[];
 extern char* sellMenuHelp[];
@@ -284,6 +285,11 @@ static inline void OpenInfo2(char* m0, char* m1)
 static inline void OpenInfo3(char* m0, char* m1, char* m2, int grp, int msgnum)
 {
     ccMsg->OpenInfo(m0, m1, m2, 0, grp, msgnum);
+}
+
+static inline void ChangeInfo1(char* m0)
+{
+    ccMsg->ChangeInfo(m0, 0, 0, 0, -1, -1);
 }
 
 static inline void ChangeInfo2(char* m0, char* m1)
@@ -6074,9 +6080,210 @@ void ccMenuCtrl::BreederMenu()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GetItemMenu__10ccMenuCtrlFv);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit13687);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit13688);
+// Announces a found item and adds it. A full stack is given up; with no free slot the player
+// may swap it for something carried.
+void ccMenuCtrl::GetItemMenu()
+{
+    ccMenuList* ml;
+    int prev;
+    char str[2][51];
+    char* imp;
+    int num;
+
+    ml = &menuList[menu];
+    prev = ml->prev;
+    switch (proccess) {
+    case 0:
+        ml->disp = 4;
+        menuStatus = 0;
+        strcpy(str[0], ccKanjiStrSeparate(getItemMenuStr, 0));
+        strcat(str[0], "#G");
+        strcat(str[0], ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
+        strcat(str[0], "#W!");
+        if ((itemNum >> 16) != 15) {
+            OpenInfo1(str[0]);
+        }
+        else {
+            OpenInfo2(str[0], ccKanjiStrSeparate(getItemMenuStr, 8));
+        }
+        ccSeOn(74);
+        waitCount = 0;
+        proccess++;
+        break;
+    case 1:
+        if (waitCount++ > 5) {
+            proccess++;
+        }
+        break;
+    case 2:
+        if (ccMsg->Check(0)) {
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 3:
+        if ((itemNum >> 16) == 15) {
+            imp = ImpItemListOf(saveData);
+            if (imp[itemNum & 0xFFFF] >= 99) {
+                proccess = 10;
+                break;
+            }
+        }
+        else {
+            num = saveData->GetItemNum(0, itemNum >> 16, itemNum & 0xFFFF);
+            if (num >= 99) {
+                proccess = 10;
+                break;
+            }
+            if (num <= 0 && saveData->GetItemSlot(0) < 0) {
+                proccess = 20;
+                break;
+            }
+        }
+        saveData->AddItem(0, itemNum >> 16, itemNum & 0xFFFF, 1);
+        ccMsg->Close();
+        waitCount = 0;
+        proccess++;
+        break;
+    case 4:
+        if (prev == 67) {
+            if (waitCount++ > 6) {
+                BackMenu();
+            }
+        }
+        else {
+            CloseMenu();
+            if (ml->prev == 84) {
+                panelStatus = 3;
+            }
+            if (ml->prev == -1) {
+                panelStatus = 3;
+            }
+            if (forbid) {
+                panelStatus = 3;
+            }
+        }
+        break;
+    case 10:
+        strcpy(str[0], ccKanjiStrSeparate(getItemMenuStr, 1));
+        strcat(str[0], "#G");
+        strcat(str[0], ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
+        strcat(str[0], "#W.");
+        ChangeInfo1(str[0]);
+        waitCount = 0;
+        menuWindow->InitCursol(0);
+        menuWindowPr->InitCursol(0);
+        proccess++;
+        break;
+    case 11:
+        if (waitCount++ > 5) {
+            proccess++;
+        }
+        break;
+    case 12:
+        if (ccMsg->Check(0)) {
+            strcpy(str[0], ccKanjiStrSeparate(getItemMenuStr, 4));
+            strcat(str[0], "#G");
+            strcat(str[0], ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
+            strcat(str[0], "#W.");
+            ChangeInfo1(str[0]);
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 13:
+        if (waitCount++ > 5) {
+            proccess++;
+        }
+        break;
+    case 14:
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 15:
+        if (prev == 67) {
+            if (waitCount++ > 6) {
+                BackMenu();
+            }
+        }
+        else {
+            CloseMenu();
+            if (ml->prev == -1) {
+                panelStatus = 3;
+            }
+            if (forbid) {
+                panelStatus = 3;
+            }
+        }
+        break;
+    case 20:
+        menuStatus = 1;
+        ml->disp = 11;
+        ml->select = 0;
+        SetKanji(menuKanji, dialogDefault);
+        ChangeInfo2(ccKanjiStrSeparate(getItemMenuStr, 2), ccKanjiStrSeparate(getItemMenuStr, 3));
+        menuWindow->InitCursol(0);
+        menuWindowPr->InitCursol(0);
+        proccess++;
+        break;
+    case 21:
+        Select(0, 0, 0);
+        if (OkPush()) {
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            menuStatus = 3;
+            if (ml->select == 1) {
+                proccess++;
+            }
+            else {
+                ccMsg->Close();
+                trapNum = itemNum;
+                ChangeMenu(30);
+            }
+        }
+        break;
+    case 22:
+        strcpy(str[0], ccKanjiStrSeparate(getItemMenuStr, 4));
+        strcat(str[0], "#G");
+        strcat(str[0], ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
+        strcat(str[0], "#W.");
+        ChangeInfo1(str[0]);
+        waitCount = 0;
+        proccess++;
+        break;
+    case 23:
+        if (waitCount++ > 5) {
+            proccess++;
+        }
+        break;
+    case 24:
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 25:
+        if (prev == 67) {
+            if (waitCount++ > 6) {
+                BackMenu();
+            }
+        }
+        else {
+            CloseMenu();
+            if (ml->prev == -1) {
+                panelStatus = 3;
+            }
+            if (forbid) {
+                panelStatus = 3;
+            }
+        }
+        break;
+    }
+}
 // Rolls an item from the area's table for source kind type when item is negative. The table is
 // indexed by area level and floor plus a 0..4 roll.
 int ccMenuCtrl::AreaItem(int item, int type)
