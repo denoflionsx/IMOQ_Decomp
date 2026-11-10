@@ -20,6 +20,12 @@ extern ccSprite* menuWin; // source/menuwin.cpp
 extern ccItemList tpcTradeList[][3][4];
 
 
+// Pixel width and left edge of the centred book window.
+#define BOOK_WIN_W(type) ((BookOfs[(type) * 3 + 1] + 2) * 14)
+#define BOOK_WIN_X(type) ((512 - BOOK_WIN_W(type)) / 2)
+
+extern int BookOfs[24];
+
 int book01CountLimit[6] = { 50, 150000, 100, 300000, 150, 450000 };
 int book02CountLimit[9] = { 400, 10, 15, 800, 20, 35, 1200, 30, 55 };
 int book03CountLimit[6] = { 20, 10, 30, 25, 50, 35 };
@@ -845,15 +851,15 @@ static void itoa_ns(char* s0, int num)
     i++;
     s0[i] = 0;
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1587_6A4D98);
-// Formats an hhmmss-packed count as h:mm:ss. The name is ours. Callers expand it and the
-// linker strips this copy; only its format literal keeps this position in retail.
-void TimeStr(char* s, int time)
+// Time formatters; the names are ours. Callers expand them and the linker strips these
+// copies, so only their format literals keep this position in retail.
+void SetTimeStr3(char* s, int hour, int min, int sec)
 {
-    int hour = time / 10000;
-    int min = time % 10000 / 100;
-    int sec = time % 10000 % 100;
+    sprintf(s, "%3d:%.2d:%.2d", hour, min, sec);
+}
 
+void SetTimeStr(char* s, int hour, int min, int sec)
+{
     sprintf(s, "%d:%.2d:%.2d", hour, min, sec);
 }
 
@@ -1306,8 +1312,12 @@ void BOOK::GetBook01Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
             OpenMsg(s0, "", 0);
             WaitMsg(this);
             break;
-        case 1:
-            TimeStr(s0, itemtbl->cnt);
+        case 1: {
+            int hour = itemtbl->cnt / 10000;
+            int min = itemtbl->cnt % 10000 / 100;
+            int sec = itemtbl->cnt % 10000 % 100;
+
+            SetTimeStr(s0, hour, min, sec);
             strcpy(s1, (char*)s0);
             strcpy(s0, BookItemMsg11.str[1]);
             strcat(s0, s1);
@@ -1315,6 +1325,7 @@ void BOOK::GetBook01Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
             OpenMsg(s0, "", 0);
             WaitMsg(this);
             break;
+        }
         }
         OpenMsg(BookItemMsg1.str[1], BookItemMsg1.str[2], 0);
         WaitMsg(this);
@@ -1651,7 +1662,147 @@ void BOOK::GetBookItem(BOOKITEM* itemtbl, int value, int type, int sel)
     }
 }
 #pragma inline_depth(smart)
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Disp01__4BOOKFv);
+// Inferred inline API; the name is ours.
+static inline void SetKanjiType(ccKanji* k, int t)
+{
+    k->kt = t;
+}
+
+// Ryu Book I: areas visited and play time.
+void BOOK::Disp01()
+{
+    int x;
+    int y;
+    int hour;
+    int min;
+    int num;
+    int sec;
+    char s0[128];
+    char s1[128];
+    char s2[128];
+    char s3[128];
+    char time[128];
+    char help[128];
+    char str[128];
+
+    memset(s0, 0, 128);
+    memset(s1, 0, 128);
+    memset(s2, 0, 128);
+    memset(s3, 0, 128);
+    memset(time, 0, 128);
+    memset(help, 0, 128);
+    memset(str, 0, 128);
+    x = BOOK_WIN_X(type) + (BOOK_WIN_W(type) - strlen(bookTitle1) / 2 * 20) / 2;
+    y = BookOfs[type * 3] + 10;
+    SetWinPos(title, x, y);
+    title->SetColor(7);
+    title->Disp(bookTitle1);
+    x = BOOK_WIN_X(type) + 28;
+    y = BookOfs[type * 3] + 50;
+    num = saveData->areaCount;
+    checkValue[0] = CheckBookLimit(0, num);
+    SetWinPos(msg[1], x, y);
+    if (sel == 0) {
+        curX = x;
+        curY = y;
+    }
+    if (!countOver) {
+        msg[1]->SetColor(7);
+    }
+    else {
+        msg[1]->SetColor(18);
+    }
+    msg[1]->Disp(bookAreaMsg);
+    SetWinPos(msg[2], x + ccKanjiStrWidth(bookAreaMsg, 0) + 14, y);
+    sprintf(s0, "%5d", num);
+    strcpy(s1, (char*)s0);
+    SetKanjiType(msg[2], 1);
+    if (!countOver) {
+        msg[2]->SetColor(7);
+    }
+    else {
+        msg[2]->SetColor(18);
+    }
+    msg[2]->Disp(s1);
+    SetKanjiType(msg[2], 0);
+    if (helpDisp && sel == 0) {
+        if (!countOver) {
+            sprintf(s0, "%d", num);
+            strcpy(s1, (char*)s0);
+            strcat(s1, bookCnt0);
+            strcpy(help, bookCnt1);
+            strcat(help, s1);
+            strcat(help, bookCnt2);
+            BookHelp10.str[3] = help;
+            if (!msgDispFlag) {
+                ccMsg->DispMsg(&BookHelp10, 0);
+            }
+        }
+        else if (!wait) {
+            BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
+            if (!msgDispFlag) {
+                ccMsg->DispMsg(&BookCounterStopHelpMsg, 0);
+            }
+        }
+    }
+    if (sel == 1) {
+        curX = x;
+        curY = y + 20;
+    }
+    num = saveData->playTime / 60;
+    hour = num / 3600;
+    min = num % 3600 / 60;
+    sec = num % 3600 % 60;
+    if (sec == 60) {
+        min++;
+        sec = 0;
+    }
+    if (min == 60) {
+        hour++;
+        min = 0;
+    }
+    num = hour * 10000 + min * 100 + sec;
+    checkValue[1] = CheckBookLimit(1, num);
+    SetWinPos(msg[3], x, y + 20);
+    if (!countOver) {
+        msg[3]->SetColor(7);
+    }
+    else {
+        msg[3]->SetColor(18);
+    }
+    msg[3]->Disp(bookTimeMsg);
+    SetTimeStr3(s0, hour, min, sec);
+    strcpy(time, (char*)s0);
+    SetTimeStr(s0, hour, min, sec);
+    strcpy(s1, (char*)s0);
+    SetWinPos(msg[4], x + ccKanjiStrWidth(bookAreaMsg, 0) - 18, y + 20);
+    SetKanjiType(msg[4], 1);
+    if (!countOver) {
+        msg[4]->SetColor(7);
+    }
+    else {
+        msg[4]->SetColor(18);
+    }
+    msg[4]->Disp(time);
+    SetKanjiType(msg[4], 0);
+    if (helpDisp && sel == 1) {
+        if (!countOver) {
+            strcpy(help, bookCnt3);
+            strcat(help, s1);
+            strcat(help, ".");
+            BookHelp11.str[2] = help;
+            if (!msgDispFlag) {
+                ccMsg->DispMsg(&BookHelp11, 0);
+            }
+        }
+        else if (!wait) {
+            BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
+            if (!msgDispFlag) {
+                ccMsg->DispMsg(&BookCounterStopHelpMsg, 0);
+            }
+        }
+    }
+}
 void BOOK::CheckItemGet01()
 {
     if (wait == 1 || wait == 0) {
@@ -2297,8 +2448,6 @@ void BOOK::PadControl08()
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Disp02__4BOOKFv);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit2963);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit2964);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Disp03__4BOOKFv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit4153);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Disp04__4BOOKFv);
