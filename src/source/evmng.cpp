@@ -669,6 +669,18 @@ static inline char* MessageNameOf(ccEvMsgData* msg)
     return msg->name;
 }
 
+// Shared empty-line handling from matched useitem code; the name is inferred.
+inline char* ccStrSeparateOrNull(char* str, int n)
+{
+    char* s;
+
+    s = ccKanjiStrSeparate(str, n);
+    if (!*s) {
+        s = 0;
+    }
+    return s;
+}
+
 // Inferred indexed counterpart of the matched ChangeEpitaph inline.
 static inline void ChangeInfoInstant(ccMessage* message, char* m0, char* m1, char* m2, int grp, int msgnum)
 {
@@ -704,6 +716,28 @@ static inline void UpdatePartyTime(ccSaveData* data, int id)
     if (data->partyTime[id - 1] > 215999940) {
         data->partyTime[id - 1] = 215999940;
     }
+}
+
+// Inferred word-unlock setter; the name is ours.
+static inline void SetWordFlag(ccSaveData* data, int id)
+{
+    data->wordList[id / 32] |= 1 << (id % 32);
+}
+
+// Inferred desktop-unlock setters; the names are ours.
+static inline void SetWallFlag(ccSaveData* data, int id)
+{
+    data->dtWallpaperList[id / 32] |= 1 << (id % 32);
+}
+
+static inline void SetBgmFlag(ccSaveData* data, int id)
+{
+    data->dtBgmList[id / 32] |= 1 << (id % 32);
+}
+
+static inline void SetStrFlag(ccSaveData* data, int id)
+{
+    data->dtStrList[id / 32] |= 1 << (id % 32);
 }
 
 // Inferred desktop-menu setter; the name is ours.
@@ -2297,18 +2331,9 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 ccEvMsgData* sm;
                 sm = &(saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50][eos->msg];
                 ccLayer* msgLayer;
-                char* m0 = ccKanjiStrSeparate(sm->str, 0);
-                if (!*m0) {
-                    m0 = 0;
-                }
-                char* m1 = ccKanjiStrSeparate(sm->str, 1);
-                if (!*m1) {
-                    m1 = 0;
-                }
-                char* m2 = ccKanjiStrSeparate(sm->str, 2);
-                if (!*m2) {
-                    m2 = 0;
-                }
+                char* m0 = ccStrSeparateOrNull(sm->str, 0);
+                char* m1 = ccStrSeparateOrNull(sm->str, 1);
+                char* m2 = ccStrSeparateOrNull(sm->str, 2);
                 if (eventMng->enablePhase >= 4) {
                     i = GameStatus(game);
                     if (i == 2 || i == 3) {
@@ -2388,18 +2413,9 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 ccEvMsgData* sm;
                 sm = &(saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50][eos->msg];
                 ccLayer* msgLayer;
-                char* m0 = ccKanjiStrSeparate(sm->str, 0);
-                if (!*m0) {
-                    m0 = 0;
-                }
-                char* m1 = ccKanjiStrSeparate(sm->str, 1);
-                if (!*m1) {
-                    m1 = 0;
-                }
-                char* m2 = ccKanjiStrSeparate(sm->str, 2);
-                if (!*m2) {
-                    m2 = 0;
-                }
+                char* m0 = ccStrSeparateOrNull(sm->str, 0);
+                char* m1 = ccStrSeparateOrNull(sm->str, 1);
+                char* m2 = ccStrSeparateOrNull(sm->str, 2);
                 if (eventMng->enablePhase >= 4) {
                     i = GameStatus(game);
                     if (i == 2 || i == 3) {
@@ -2652,7 +2668,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 if (!WallOn(saveData, eos->num)) {
-                    saveData->dtWallpaperList[eos->num / 32] |= 1 << (eos->num % 32);
+                    SetWallFlag(saveData, eos->num);
                 }
             }
             break;
@@ -2662,7 +2678,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
                 if (!BgmOn(saveData, eos->num)) {
-                    saveData->dtBgmList[eos->num / 32] |= 1 << (eos->num % 32);
+                    SetBgmFlag(saveData, eos->num);
                 }
             }
             break;
@@ -4672,9 +4688,9 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 WORDPARAM* b = worldman->GetWordParamFromEvCode(eos->code, 1);
                 WORDPARAM* c = worldman->GetWordParamFromEvCode(eos->code, 2);
                 saveData->SetGateList(info->server, eos->code);
-                saveData->wordList[a->ID / 32] |= 1 << (a->ID % 32);
-                saveData->wordList[b->ID / 32] |= 1 << (b->ID % 32);
-                saveData->wordList[c->ID / 32] |= 1 << (c->ID % 32);
+                SetWordFlag(saveData, a->ID);
+                SetWordFlag(saveData, b->ID);
+                SetWordFlag(saveData, c->ID);
             }
             break;
         }
@@ -4700,9 +4716,9 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     DispInfo(str0, ccKanjiStrSeparate(getItemMenuStr, 7), 0);
                 }
                 saveData->SetGateList(info->server, eos->code);
-                saveData->wordList[a->ID / 32] |= 1 << (a->ID % 32);
-                saveData->wordList[b->ID / 32] |= 1 << (b->ID % 32);
-                saveData->wordList[c->ID / 32] |= 1 << (c->ID % 32);
+                SetWordFlag(saveData, a->ID);
+                SetWordFlag(saveData, b->ID);
+                SetWordFlag(saveData, c->ID);
             }
             break;
         }
@@ -4811,13 +4827,13 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 }
                 switch (eos->type) {
                 case 0:
-                    saveData->dtWallpaperList[dtid / 32] |= 1 << (dtid % 32);
+                    SetWallFlag(saveData, dtid);
                     break;
                 case 1:
-                    saveData->dtBgmList[dtid / 32] |= 1 << (dtid % 32);
+                    SetBgmFlag(saveData, dtid);
                     break;
                 case 2:
-                    saveData->dtStrList[dtid / 32] |= 1 << (dtid % 32);
+                    SetStrFlag(saveData, dtid);
                     break;
                 }
             }

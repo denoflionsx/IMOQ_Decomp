@@ -4150,3 +4150,8 @@ The executor tests its execution level with `lv > 1`, following the positive
 level-test form used by `CheckOpen`. This has the same signed boundary as
 `lv >= 2`, but the two forms can allocate different registers in MWCC even
 when their branch instructions agree.
+
+Word and desktop reward bits go through inferred save-data setters. These keep
+the save-data receiver ahead of the index arithmetic, as retail does. Their
+names are ours. The info-message commands share `ccStrSeparateOrNull` with
+matched `useitem` code; that helper's name is also inferred.
