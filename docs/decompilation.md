@@ -3062,8 +3062,11 @@ recovery before claiming shiftability.
 ### Stream demo integration
 
 `source/strdemo.cpp` reconstructs all 39 native bodies. Its partial integration
-links 24 compiler-exact functions and retains 15 guarded drafts. Compiler-only
-and mwccgap placeholder comparisons independently preserve those matches.
+links 24 exact functions and retains 15 guarded drafts. Compiler-only
+comparisons preserve 23 matches. `Func_str0120` reaches 99.816345% in the
+initial raw compilation and 100% in the mwccgap placeholder compilation used
+for linking; its linked image bytes also match retail. README includes those
+4,356 source bytes, which the raw-object progress report excludes.
 The scene wrappers share particle, noise, blur, shade, fade, and reversal controls.
 Their inferred inline APIs, including `ccObjPartCreate0580::Create`, retain the
 native layouts; names absent from the retail records are ours.
