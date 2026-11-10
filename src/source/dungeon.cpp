@@ -6520,8 +6520,6 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7309_6F9C28);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7310);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7311);
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lit7095);
-#ifdef NON_MATCHING
 void DUNGEON::SetDoor(int lvl, int idx)
 {
     int i;
@@ -6601,8 +6599,10 @@ void DUNGEON::SetDoor(int lvl, int idx)
         sceVu0CopyMatrix(m, coord->matrix);
         sceVu0RotMatrix(m, m, rot);
         sceVu0TransMatrix(m, m, p);
-        SetCoordMatrix(door[i], m);
-        if (ccCheckActiveObject(lvl, idx) == 1) {
+        sceVu0CopyMatrix(door[i]->matrix, m);
+        door[i]->matCalcSW = 1;
+        flag = ccCheckActiveObject(lvl, idx);
+        if (flag == 1) {
             doorFlag = 1;
             for (j = 0; j < door[i]->anmChunk->frameMax; j++) {
                 door[i]->AnimateForward();
@@ -6633,13 +6633,14 @@ void DUNGEON::SetDoor(int lvl, int idx)
                 room[lvl][idx]->GetSubstAdrs(doorname[0], &result);
             }
             for (i = 0; i < result.num; i++) {
+                coord = (ccCoord*)result.tbl[i].adrs;
                 p[0] = pos[lvl][idx][0];
                 p[1] = pos[lvl][idx][1];
                 p[2] = 0.0f;
                 rot[0] = 0.0f;
                 rot[1] = 0.0f;
                 rot[2] = rotate[lvl][idx];
-                sceVu0CopyMatrix(m, ((ccCoord*)result.tbl[i].adrs)->matrix);
+                sceVu0CopyMatrix(m, coord->matrix);
                 sceVu0RotMatrix(m, m, rot);
                 sceVu0TransMatrix(m, m, p);
                 sceVu0CopyVector(doorPos[i], m[3]);
@@ -6651,17 +6652,20 @@ void DUNGEON::SetDoor(int lvl, int idx)
             if (result.num > 0) {
                 gDist[0] = ccGetDist(nxtRoomPos, doorPos[0]);
             }
-            if (result.num > 1) {
+            if (result.num >= 2) {
                 gDist[1] = ccGetDist(nxtRoomPos, doorPos[1]);
             }
-            if (result.num > 2) {
+            if (result.num >= 3) {
                 gDist[2] = ccGetDist(nxtRoomPos, doorPos[2]);
             }
-            if (result.num > 3) {
+            if (result.num >= 4) {
                 gDist[3] = ccGetDist(nxtRoomPos, doorPos[3]);
             }
             minA = 0;
-            if (!(gDist[0] < gDist[1])) {
+            if (gDist[0] < gDist[1]) {
+                minA = 0;
+            }
+            else {
                 minA = 1;
             }
             if (gDist[2] < gDist[3]) {
@@ -6670,16 +6674,20 @@ void DUNGEON::SetDoor(int lvl, int idx)
             else {
                 minB = 3;
             }
-            if (!(gDist[minA] < gDist[minB])) {
+            if (gDist[minA] < gDist[minB]) {
+                minB = minA;
+            }
+            else {
                 minA = minB;
             }
+            coord = (ccCoord*)result.tbl[minA].adrs;
             p[0] = pos[lvl][idx][0];
             p[1] = pos[lvl][idx][1];
             p[2] = 0.0f;
             rot[0] = 0.0f;
             rot[1] = 0.0f;
             rot[2] = rotate[lvl][idx];
-            sceVu0CopyMatrix(m, ((ccCoord*)result.tbl[minA].adrs)->matrix);
+            sceVu0CopyMatrix(m, coord->matrix);
             sceVu0RotMatrix(m, m, rot);
             sceVu0TransMatrix(m, m, p);
             SetCoordMatrix(blockObject, m);
@@ -6688,9 +6696,6 @@ void DUNGEON::SetDoor(int lvl, int idx)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", SetDoor__7DUNGEONFii);
-#endif
 
 void DUNGEON::CloseDoor2(int, int)
 {
