@@ -5,6 +5,7 @@
 #include "math.h"
 #include "source/common.h"
 #include "source/particle.h"
+#include "source/calc.h"
 #include "source/camera.h"
 #include "system/libcc3d.h"
 #include "system/libcc3d_eff.h"
@@ -13,6 +14,7 @@
 #include "source/world_man.h"
 #include "system/syshelper.h"
 #include "system/syslayer.h"
+#include "system/system.h"
 #include "system/thread.h"
 
 class ccParticle {
@@ -896,7 +898,165 @@ void ccParticleGenerator::ParticleDelete()
 }
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", Setup__10ccParticleFP19ccParticleGeneratoriii);
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", Main__10ccParticleFv);
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", MainStr__10ccParticleFv);
+
+// Updates one streamed-demo particle: fades, force fields, motion, and drawing.
+void ccParticle::MainStr()
+{
+    class S {
+    public:
+        /* 0x00 */ sceVu0FVECTOR tt;
+        /* 0x10 */ float dist;
+        /* 0x14 */ float tRate;
+        /* 0x20 */ sceVu0FVECTOR camPos;
+    };
+    ccEff* tex = 0;
+    ccClump* clump = 0;
+    ccAnm* anm = 0;
+    int i;
+    S* s;
+
+    if (strEffectStopFlag && strFlag) {
+        return;
+    }
+    if (killFlag) {
+        if (gene->killFlag == 2) {
+            if (fadeFlag == 3) {
+                age = lifeTime;
+            }
+            else {
+                fadeFlag = 2;
+            }
+        }
+        else if (gene->killFlag == 3) {
+            age = lifeTime;
+            fadeFlag = 3;
+        }
+    }
+    if (!(age < lifeTime) && fadeFlag == 3) {
+        endFlag = 1;
+    }
+    if (endFlag == 1) {
+        texID = -1;
+        switch (style) {
+        case 0:
+            delete (ccEff*)pChar;
+            break;
+        case 1:
+            delete (ccClump*)pChar;
+            break;
+        case 2:
+            delete (ccAnm*)pChar;
+            break;
+        }
+        pChar = 0;
+        return;
+    }
+    s = (S*)ccSys->spadAdrs;
+    ccSys->spadAdrs += sizeof(S);
+    switch (style) {
+    case 0:
+        tex = (ccEff*)pChar;
+        break;
+    case 1:
+        clump = (ccClump*)pChar;
+        break;
+    case 2:
+        anm = (ccAnm*)pChar;
+        break;
+    }
+    if (gene) {
+        for (i = 0; i < 4; i++) {
+            if (gene->ff[i] && gene->ff[i]->Calc(this)) {
+                lifeTime = -1;
+                fadeFlag = 2;
+            }
+        }
+    }
+    sceVu0AddVector(pos, pos, velocity);
+    pos[3] = 1.0f;
+    if (tex) {
+        tex->rotate = DEG2RAD(rotate[3]);
+        tex->scaleX = scale[0];
+        tex->scaleY = scale[1];
+        sceVu0AddVector(s->tt, pos, offset);
+        if (syncFlag && gene) {
+            sceVu0AddVector(s->tt, s->tt, gene->pos);
+        }
+        sceVu0CopyVector(tex->pos, s->tt);
+        if (dispSW) {
+            tex->transparency = transparency * (color / 2048.0f);
+            tex->Draw(anmPat);
+        }
+    }
+    if (clump) {
+        sceVu0AddVector(s->tt, pos, offset);
+        if (syncFlag && gene) {
+            sceVu0AddVector(s->tt, s->tt, gene->pos);
+        }
+        clump->SetMatrix_PosRotZYXScale(s->tt, rot, scale);
+        if (dispSW) {
+            clump->SetTransparency(transparency * (color / 2048.0f));
+            clump->Draw();
+        }
+    }
+    if (anm) {
+        sceVu0AddVector(s->tt, pos, offset);
+        if (syncFlag && gene) {
+            sceVu0AddVector(s->tt, s->tt, gene->pos);
+        }
+        anm->SetMatrix_PosRotZYXScale(s->tt, rot, scale);
+        if (!endFlag) {
+            // FAKEMATCH: the redundant comparison reproduces retail's 0/1 normalization.
+            endFlag = (anm->AnimateForward() ? 1 : 0) != 0;
+        }
+        if (dispSW) {
+            anm->localtp = transparency * (color / 2048.0f);
+            anm->Draw();
+        }
+    }
+    if (lifeTime != -1) {
+        age++;
+        if (!(age < lifeTime)) {
+            lifeTime = -1;
+            fadeFlag = 2;
+        }
+    }
+    if (tex && !endFlag) {
+        if (anmType == 2 || anmType == 3) {
+            anmPat++;
+            if (!(anmPat < tex->patNum)) {
+                if (anmType == 3) {
+                    anmPat = 0;
+                }
+                else {
+                    endFlag = 1;
+                }
+            }
+        }
+    }
+    switch (fadeFlag) {
+    case 0:
+        color += fadeInD;
+        if (color >= 0x800) {
+            color = 0x800;
+            fadeFlag++;
+        }
+        break;
+    case 1:
+    case 3:
+        break;
+    case 2:
+        color -= fadeOutD;
+        if (color <= 0) {
+            color = 1;
+            fadeFlag++;
+        }
+        break;
+    }
+    cnt++;
+    ccSys->spadAdrs = (unsigned int)s;
+}
+
 ccParticleCtrl::ccParticleCtrl(int strFlag)
 {
     InitParticleCtrl(strFlag);

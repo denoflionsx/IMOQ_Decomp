@@ -56,6 +56,9 @@ public:
         param = p;
     }
 #endif
+#ifdef PARTICLE_IMPL
+    int Calc(void* p);
+#endif
 }; /* size 0x30 */
 typedef char check_size_ccParticleForceField[sizeof(ccParticleForceField) == 0x30 ? 1 : -1];
 
