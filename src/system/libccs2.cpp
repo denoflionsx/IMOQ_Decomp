@@ -3710,25 +3710,82 @@ void ccAnm::SetAnmCtrlWork(ccAnmCtrlWork* wp, int time)
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", SetAnmCtrlWork__5ccAnmFP13ccAnmCtrlWorki);
 #endif
 
+// Names the next material-substitution entry. The name is ours.
+static inline void AddModifyMatName(ccAnmModifyMatAll* mma, char (*name)[30])
+{
+    mma->modifyMatTbl[mma->matNum++].name = name;
+}
+
+// Allocates the material-substitution table: matNum entries, each with room for 16
+// substitutes. The name is ours.
+static inline ccAnmModifyMatAll* NewModifyMatAll(int matNum)
+{
+    ccAnmModifyMatAll* mma;
+    unsigned int i;
+
+    mma = (ccAnmModifyMatAll*)ccMalloc(matNum * (sizeof(ccAnmModifyMat) + 16 * sizeof(ccMaterial*)) + sizeof(ccAnmModifyMatAll));
+    mma->modifyMatNum = matNum;
+    mma->matNum = 0;
+    mma->substTbl = (ccMaterial**)&mma->modifyMatTbl[matNum];
+    for (i = 0; i < matNum; i++) {
+        mma->modifyMatTbl[i].substTbl = &mma->substTbl[i * 16];
+        mma->modifyMatTbl[i].substNum = 0;
+    }
+    return mma;
+}
+
+// Records material in the substitution table entry whose name it matches. The name is ours.
+static inline void AddSubstMaterial(ccAnmModifyMatAll* mma, ccMaterial* material)
+{
+    int m;
+    int n;
+
+    for (m = 0; m < mma->modifyMatNum; m++) {
+        if (ccCmpChunkName(*mma->modifyMatTbl[m].name, material->chunk->index->name)) {
+            int num = mma->modifyMatTbl[m].substNum;
+            ccMaterial** tbl = mma->modifyMatTbl[m].substTbl;
+
+            for (n = 0; n < num; n++) {
+                if (tbl[n] == material) {
+                    return;
+                }
+            }
+            mma->modifyMatTbl[m].substTbl[mma->modifyMatTbl[m].substNum++] = material;
+            return;
+        }
+    }
+}
+// Records each material the model uses. The name is ours.
+static inline void AddSubstModel(ccAnmModifyMatAll*& mma, ccModel*& model)
+{
+    unsigned int i;
+
+    for (i = 0; i < model->useMatNum; i++) {
+        AddSubstMaterial(mma, model->useMatTbl[i]);
+    }
+}
+
 #ifdef NON_MATCHING
+#pragma inline_depth(4)
+// The second material loop and the final index-clearing loop still color registers differently.
 void ccAnm::SetAnm(ccAnmChunk* l_anmChunk, unsigned int)
 {
-    ccExtObjChunk* chunk;
-    ccModelChunk* modelChunk;
-    ccModel** modelTblP1;
-    ccLight* light;
-    ccModel** modelTblP0;
-    ccCoord* coord;
-    ccAnmIndex* l_anmIndex;
-    ccChunkIndex** l_indexTbl;
-    ccAnmIndexTbl* l_anmIndexTbl;
-    unsigned int l_indexNum;
-    ccChunkIndex* index;
-    ccModel* model;
-    ccObj* obj;
-    ccAnmClumpList* cl;
-    unsigned int j;
     unsigned int i;
+    unsigned int j;
+    ccAnmClumpList* cl;
+    ccObj* obj;
+    ccModel* model;
+    ccChunkIndex* index;
+    unsigned int l_indexNum;
+    ccAnmIndexTbl* l_anmIndexTbl;
+    ccChunkIndex** l_indexTbl;
+    ccAnmIndex* l_anmIndex;
+    ccCoord* coord;
+    ccModel** modelTblP0;
+    ccLight* light;
+    ccModel** modelTblP1;
+    ccModelChunk* modelChunk;
+    ccExtObjChunk* chunk;
     static ccModel* modelTbl[64];
     if (anmIndex) {
         DeleteAnmIndex();
@@ -3755,8 +3812,7 @@ void ccAnm::SetAnm(ccAnmChunk* l_anmChunk, unsigned int)
     for (i = 0; i < l_indexNum; i++) {
         l_indexTbl[i] = ccGetExternalIndex(l_anmIndexTbl[i].index);
     }
-    anmIndex = (ccAnmIndex*)ccMalloc(l_indexNum * sizeof(ccAnmIndex));
-    l_anmIndex = anmIndex;
+    l_anmIndex = anmIndex = (ccAnmIndex*)ccMalloc(l_indexNum * sizeof(ccAnmIndex));
     for (i = 0; i < l_indexNum; i++) {
         l_anmIndex[i].subst = 0;
         l_anmIndex[i].flag = 1;
@@ -3771,20 +3827,11 @@ void ccAnm::SetAnm(ccAnmChunk* l_anmChunk, unsigned int)
         modifyMat = 0;
     }
     if (l_anmChunk->matNum) {
-        short n = l_anmChunk->matNum;
-        ccAnmModifyMatAll* mma = (ccAnmModifyMatAll*)ccMalloc(sizeof(ccAnmModifyMatAll) + n * (sizeof(ccAnmModifyMat) + 16 * sizeof(ccMaterial*)));
-        mma->modifyMatNum = n;
-        mma->matNum = 0;
-        mma->substTbl = (ccMaterial**)(mma->modifyMatTbl + n);
-        for (i = 0; i < n; i++) {
-            mma->modifyMatTbl[i].substTbl = &mma->substTbl[i * 16];
-            mma->modifyMatTbl[i].substNum = 0;
-        }
-        modifyMat = mma;
+        modifyMat = NewModifyMatAll(l_anmChunk->matNum);
         for (i = 0; i < l_indexNum; i++) {
             index = l_anmIndexTbl[i].index;
             if (index->ccstag == 0x200) {
-                modifyMat->modifyMatTbl[modifyMat->matNum++].name = (char(*)[30])index->name;
+                AddModifyMatName(modifyMat, (char(*)[30])index->name);
             }
         }
     }
@@ -3807,29 +3854,12 @@ void ccAnm::SetAnm(ccAnmChunk* l_anmChunk, unsigned int)
                         model->index->anmIndex->flag = 0;
                     }
                     if (modifyMat) {
-                        for (unsigned int mi = 0; mi < model->useMatNum; mi++) {
-                            ccMaterial* material = model->useMatTbl[mi];
-                            for (int m = 0; m < modifyMat->modifyMatNum; m++) {
-                                ccAnmModifyMat* mma = &modifyMat->modifyMatTbl[m];
-                                if (ccCmpChunkName(*mma->name, material->chunk->index->name)) {
-                                    int k;
-                                    for (k = 0; k < mma->substNum; k++) {
-                                        if (mma->substTbl[k] == material) {
-                                            break;
-                                        }
-                                    }
-                                    if (k == mma->substNum) {
-                                        mma->substTbl[mma->substNum++] = material;
-                                    }
-                                    break;
-                                }
-                            }
-                        }
+                        AddSubstModel(modifyMat, model);
                     }
                 }
                 break;
-            case 0xD00:
             case 0xE00:
+            case 0xD00:
                 ccHalt();
                 break;
             }
@@ -3851,24 +3881,7 @@ void ccAnm::SetAnm(ccAnmChunk* l_anmChunk, unsigned int)
                         *modelTblP0++ = obj->model;
                     }
                     if (modifyMat) {
-                        for (unsigned int mi = 0; mi < obj->model->useMatNum; mi++) {
-                            ccMaterial* material = obj->model->useMatTbl[mi];
-                            for (int m = 0; m < modifyMat->modifyMatNum; m++) {
-                                ccAnmModifyMat* mma = &modifyMat->modifyMatTbl[m];
-                                if (ccCmpChunkName(*mma->name, material->chunk->index->name)) {
-                                    int k;
-                                    for (k = 0; k < mma->substNum; k++) {
-                                        if (mma->substTbl[k] == material) {
-                                            break;
-                                        }
-                                    }
-                                    if (k == mma->substNum) {
-                                        mma->substTbl[mma->substNum++] = material;
-                                    }
-                                    break;
-                                }
-                            }
-                        }
+                        AddSubstModel(modifyMat, obj->model);
                     }
                 }
                 break;
@@ -3935,7 +3948,8 @@ void ccAnm::SetAnm(ccAnmChunk* l_anmChunk, unsigned int)
         }
     }
     for (i = 0; i < l_indexNum; i++) {
-        if (l_indexTbl[i]->ccstag == 0x100) {
+        switch (l_indexTbl[i]->ccstag) {
+        case 0x100:
             index = l_anmIndexTbl[i].index;
             if (index->ccstag == 0x100) {
                 ccObjChunk* chunk = (ccObjChunk*)index->chunk;
@@ -3949,6 +3963,7 @@ void ccAnm::SetAnm(ccAnmChunk* l_anmChunk, unsigned int)
                     ((ccObj*)l_anmIndex[i].subst)->modifier = (ccModifier*)chunk->modifierIndex->anmIndex->subst;
                 }
             }
+            break;
         }
     }
     for (i = 0; i < l_indexNum; i++) {
@@ -3956,6 +3971,7 @@ void ccAnm::SetAnm(ccAnmChunk* l_anmChunk, unsigned int)
     }
     ccFree(l_indexTbl);
 }
+#pragma inline_depth(smart)
 #else
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", SetAnm__5ccAnmFP10ccAnmChunkUi);
 #endif
