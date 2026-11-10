@@ -186,6 +186,11 @@ static inline char* CharName(ccChar* p)
     return p->base->name;
 }
 
+static inline int LostHP(int maxHP, int hp)
+{
+    return maxHP - hp;
+}
+
 static inline ccChar* NextCmnd(ccChar* p)
 {
     return p->cmndLink;
@@ -828,7 +833,66 @@ int ccAI::CheckHealHpSkill()
     return result;
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckHealParty__4ccAIFi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchHealSkill__4ccAIFP6ccChar);
+// Picks the cheapest affordable heal covering tp's missing HP, else the strongest one available.
+int ccAI::SearchHealSkill(ccChar* tp)
+{
+    int nhp;
+    int rhp;
+    int thp;
+    int mhp;
+    int i;
+    int m;
+    int n;
+    int result;
+    short* sl;
+
+    thp = 9999;
+    mhp = 0;
+    n = m = -1;
+    result = 0;
+    nhp = LostHP(tp->maxHP, tp->HP);
+    sl = SkillListOf(saveData, bodyPtr->base->id);
+    for (i = 0; i < 20; i++) {
+        if (sl[i] != -1) {
+            switch (sl[i]) {
+            case 150:
+            case 153:
+                rhp = 150;
+                break;
+            case 151:
+            case 154:
+                rhp = 400;
+                break;
+            case 152:
+            case 155:
+                rhp = tp->maxHP;
+                break;
+            default:
+                rhp = 0;
+                break;
+            }
+            if (rhp && ccSkillCostCheck(bodyPtr, sl[i])) {
+                if (nhp <= rhp) {
+                    if (thp >= rhp) {
+                        n = sl[i];
+                        thp = rhp;
+                    }
+                }
+                else if (rhp > mhp) {
+                    m = sl[i];
+                    mhp = rhp;
+                }
+            }
+        }
+    }
+    if (n != -1) {
+        result = n;
+    }
+    else if (m != -1) {
+        result = m;
+    }
+    return result;
+}
 // Item IDs carry the category in the high half; categories 10 to 15 can be used in the field.
 int ccAI::CheckUsableItem(int itemID)
 {
