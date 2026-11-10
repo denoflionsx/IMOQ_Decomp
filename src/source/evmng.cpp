@@ -676,6 +676,17 @@ static const signed char OPERATE_END = 18;
 static const signed char OPERATE_SF_FIRST = 19;
 static const signed char OPERATE_SF_END = 29;
 
+// Inferred saved-data inline APIs; the names are ours.
+static inline ccSaveData* SaveOf()
+{
+    return saveData;
+}
+
+static inline int BbsFlag(int th, int msg)
+{
+    return SaveOf()->bbsList[th][msg];
+}
+
 ccEvent::ccEvent()
 {
     Init();
@@ -1073,7 +1084,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvFlagLocal) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                if (saveData->eventFlag[grp] & (1L << eos->num)) {
+                if (CheckEventFlag(saveData, grp, eos->num)) {
                     onum1++;
                 }
             }
@@ -1110,7 +1121,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvGstatus) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                if (eos->status == game->status) {
+                if (eos->status == GameStatus(game)) {
                     onum1++;
                 }
             }
@@ -1124,7 +1135,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                 for (int i = 0; i < 16; i++) {
                     ccEvPoint* p = &evPoint[i];
                     if (p->evnum == eos->num) {
-                        if (p->floor == game->floor && p->block == game->block) {
+                        if (p->floor == game->GetFloor() && p->block == game->GetBlock()) {
                             onum1++;
                         }
                         break;
@@ -1138,8 +1149,8 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvScene) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                if (eos->area == game->area && eos->town == game->town && eos->field == game->field && eos->dungeon == game->dungeon && eos->floor == game->floor
-                    && eos->block == game->block) {
+                if (eos->area == game->GetArea() && eos->town == game->GetTown() && eos->field == game->GetField() && eos->dungeon == game->GetDungeon() && eos->floor == game->GetFloor()
+                    && eos->block == game->GetBlock()) {
                     onum1++;
                 }
             }
@@ -1150,7 +1161,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvTown) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                if (game->area == 0 && eos->town == game->town) {
+                if (game->GetArea() == 0 && eos->town == game->GetTown()) {
                     onum1++;
                 }
             }
@@ -1161,7 +1172,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvField) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                if (game->area == 1 && eos->town == game->town && eos->field == game->field) {
+                if (game->GetArea() == 1 && eos->town == game->GetTown() && eos->field == game->GetField()) {
                     onum1++;
                 }
             }
@@ -1172,7 +1183,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvDungeon) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                if (game->area == 2 && eos->town == game->town && eos->field == game->field && eos->dungeon == game->dungeon) {
+                if (game->GetArea() == 2 && eos->town == game->GetTown() && eos->field == game->GetField() && eos->dungeon == game->GetDungeon()) {
                     onum1++;
                 }
             }
@@ -1183,7 +1194,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvRoom) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                if (eos->floor == game->floor && eos->block == game->block) {
+                if (eos->floor == game->GetFloor() && eos->block == game->GetBlock()) {
                     onum1++;
                 }
             }
@@ -1194,7 +1205,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvOpenStatus) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                int num = saveData->eventStatus[eos->index];
+                int num = EventStatus(saveData, eos->index);
                 switch (eos->comp) {
                 case 0:
                     if (num == eos->num) {
@@ -1220,7 +1231,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvOpenStatus) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                int num = saveData->eventStatus[eos->index];
+                int num = EventStatus(saveData, eos->index);
                 if (num >= eos->num && num <= eos->comp) {
                     onum1++;
                 }
@@ -1304,7 +1315,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                 sceVu0FVECTOR pos;
                 sceVu0FVECTOR posP;
                 sceVu0FVECTOR posPl;
-                switch (game->area) {
+                switch (game->GetArea()) {
                 case 0: {
                     ccDummyPosRotChunk* dmy = (ccDummyPosRotChunk*)worldman->roottown->ccs->GetChunkAdrsF(markerEvTbl[eos->marker], 0);
                     sceVu0CopyVector(pos, dmy->pos);
@@ -1361,7 +1372,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvBbs) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                if (saveData->bbsList[eos->thread][eos->msg] == 3) {
+                if (BbsFlag(eos->thread, eos->msg) == 3) {
                     onum1++;
                 }
             }
