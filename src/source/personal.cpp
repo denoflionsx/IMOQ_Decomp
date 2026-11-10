@@ -257,7 +257,40 @@ void ccAI::SetDircZ(unsigned short dd)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", FollowPlayer__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", LeavePlayer__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", FollowTarget__4ccAIFP6ccChar);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", FollowTargetTown__4ccAIFP6ccChar);
+void ccAI::FollowTargetTown(ccChar* target)
+{
+    sceVu0FVECTOR ap;
+    sceVu0FVECTOR tp;
+    sceVu0FVECTOR posP;
+    sceVu0FVECTOR dirc;
+    short ds;
+
+    if (ccCheckTarget(target) != 0) {
+        sceVu0CopyVector(posP, bodyPtr->posP);
+        sceVu0CopyVector(dirc, bodyPtr->dirc);
+        sceVu0CopyVector(tp, target->pos);
+        ccTransPosW2P(tp, tp);
+        sceVu0SubVector(ap, tp, posP);
+        ds = RAD2DEG(atan2f(ap[1], ap[0]));
+        ds += 0x4000;
+        dircTg = DEG2RAD(ds);
+        ap[2] = 0.0f;
+        distTg = (int)(sqrtf(sceVu0InnerProduct(ap, ap)) - bodyPtr->GetBaseParam()->width - target->GetBaseParam()->width);
+        if (((ccSpcChar*)bodyPtr)->CheckAction(2) && distTg > param->noTurnRange) {
+            dirc[2] = dircTg;
+        }
+        sceVu0CopyVector(bodyPtr->dirc, dirc);
+        if (((ccSpcChar*)bodyPtr)->moveFlag) {
+            if (distTg < 50.0f) {
+                SetMoveRun(this, 0);
+            }
+        }
+        else if (((ccSpcChar*)bodyPtr)->CheckAction(1) && distTg > 180.0f) {
+            ((ccSpcChar*)bodyPtr)->moveFlag = 1;
+            ((ccSpcChar*)bodyPtr)->runFlag = 1;
+        }
+    }
+}
 void ccAI::FollowBeacon()
 {
     ccDummyPosChunk* dp;
