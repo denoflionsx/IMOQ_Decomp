@@ -132,7 +132,7 @@ public:
 #if defined(LIBCC3D_IMPL) || defined(CCCLUMP_CHANGE_CLUT)
     void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
 #endif
-#ifdef LIBCC3D_IMPL
+#if defined(LIBCC3D_IMPL) || defined(CCCLUMP_HIT_API)
     void HitEnable(int type);
     void SetHitMatrix(float m[4][4]);
     void SetShadowSw(int sw);
@@ -265,7 +265,7 @@ public:
     }
 
     ccLight(short typ, signed char pri);
-#ifdef LIBCC3D_IMPL
+#if defined(LIBCC3D_IMPL) || defined(CCDIRECTLIGHT_API)
     ccLight(ccLightChunk* c, signed char pri);
 #endif
     virtual ~ccLight();
@@ -283,6 +283,8 @@ public:
     /* 0xC0 */ sceVu0FVECTOR color;
     /* 0xD0 */ sceVu0FVECTOR dirc;
 
+    ccDistantLight();
+    void Init(ccLightChunk* c);
     void GetDirc(float* d);
 #ifdef LIBCC3D_IMPL
     ccDistantLight(ccLightChunk* c)
@@ -290,7 +292,6 @@ public:
     {
         Init(c);
     }
-    void Init(ccLightChunk* c);
     int CheckRange(ccLightSetInfo* info, float* pos);
 
     void CalcDirc();
@@ -340,7 +341,7 @@ public:
     /* 0x0C */ signed short type;
 }; /* size 0x10 */
 #endif
-#ifdef LIBCC3D_IMPL
+#if defined(LIBCC3D_IMPL) || defined(CCDIRECTLIGHT_API)
 
 class ccDirectLight : public ccLight {
 public:
@@ -363,7 +364,9 @@ public:
     void Init(ccLightChunk* c);
     int CheckRange(ccLightSetInfo* info, float* pos);
 }; /* size 0x160 */
+#endif
 
+#ifdef LIBCC3D_IMPL
 class ccSpotLight : public ccLight {
 public:
     ccSpotLight(ccLightChunk* c)
@@ -598,7 +601,7 @@ public:
     void SetModel(ccModel* model);
     void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
 #endif
-#if defined(BOSSEFF_IMPL) && !defined(LIBCC3D_IMPL)
+#if (defined(BOSSEFF_IMPL) || defined(CCOBJ_DUPLICATE)) && !defined(LIBCC3D_IMPL)
     void Duplicate(unsigned int dup);
 #endif
 }; /* size 0xb0 */
