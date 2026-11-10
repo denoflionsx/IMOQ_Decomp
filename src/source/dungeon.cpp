@@ -4442,9 +4442,12 @@ void DUNGEON::SetClutList(char* add)
     }
 }
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lit4818);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lit4820);
-#ifdef NON_MATCHING
+// Looks up a palette chunk by name. Inferred inline API; the name is ours.
+static inline ccClutChunk* ClutChunkOf(ccStream* s, char* name)
+{
+    return (ccClutChunk*)s->GetChunkAdrsF(name, 0);
+}
+
 void DUNGEON::ChangeClut(ccEff* eff, char* add)
 {
     if (type == 8 || type == 9) {
@@ -4460,39 +4463,37 @@ void DUNGEON::ChangeClut(ccEff* eff, char* add)
     char* clutlist1[1] = { "CLT_sd200o19" };
     char clutname[128];
 
-    num = 1;
     switch (type) {
     case 0:
         clutlist = clutlist0[0];
+        num = 1;
         break;
     case 1:
         clutlist = clutlist1[0];
+        num = 1;
         break;
     default:
         return;
     }
     for (i = 0; i < num; i++) {
         switch (type) {
-        case 4:
         case 0:
+        case 4:
             clutlist = clutlist0[i];
             break;
-        case 5:
         case 1:
+        case 5:
             clutlist = clutlist1[i];
             break;
         }
         strcpy(clutname, clutlist);
         strcat(clutname, add);
-        clutA = (ccClutChunk*)ccs->GetChunkAdrsF(clutlist, 0);
-        clutB = (ccClutChunk*)ccs->GetChunkAdrsF(clutname, 0);
+        clutA = ClutChunkOf(ccs, clutlist);
+        clutB = ClutChunkOf(ccs, clutname);
         ChangeClut__5ccEffFP11ccClutChunkP11ccClutChunk(eff, clutB, clutA);
         clutlist++;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", ChangeClut__7DUNGEONFP5ccEffPc);
-#endif
 
 void DUNGEON::DeleteRoom(int lvl, int idx)
 {
