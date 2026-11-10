@@ -350,14 +350,21 @@ void ccInitRegisterEnemy()
     ccRegisterDrainNum = 0;
 }
 
+// Inferred helper; the name is ours. Marks an enemy table entry as present.
+static inline void ccSetEntryExist(int id)
+{
+    ccEntry* ent;
+
+    ent = &enemyTbl[id].entry;
+    ent->exist = 1;
+}
+
 // Inferred helper; retail expands it at both drain registrations.
 inline void ccRegisterDrain(int did)
 {
-    ccEntry* ent;
     int i;
 
-    ent = &enemyTbl[did].entry;
-    ent->exist = 1;
+    ccSetEntryExist(did);
     for (i = 0; i < ccRegisterDrainNum; i++) {
         if (did == ccRegisterDrainTbl[i]) {
             return;
@@ -370,14 +377,13 @@ inline void ccRegisterDrain(int did)
 #pragma inline_depth(4)
 void ccRegisterEnemyOne(int lid)
 {
-    ccEntry* ent;
     int mid;
     int did;
 
-    ent = &enemyTbl[lid].entry;
-    ent->exist = 1;
+    ccSetEntryExist(lid);
     ccRegisterEnemyTbl[ccRegisterEnemyNum++] = lid;
-    if (ccCheckMiddleBoss(lid) >= 0) {
+    mid = ccCheckMiddleBoss(lid);
+    if (mid >= 0) {
         mid = ccGetDrainId(lid);
         ccRegisterDrain(mid);
         did = ccGetDrainId(mid);
@@ -389,18 +395,16 @@ void ccRegisterEnemyOne(int lid)
 }
 #pragma pop
 
-#ifdef NON_MATCHING
-// The inlined ccRegisterEnemyOne swaps t3/t4 for the table pointer.
 #pragma push
 #pragma inline_depth(4)
 void ccRegisterEnemyList(int lsv, int ltp, int lrk)
 {
     int i;
     int lid;
-    int eneListEnd;
-    int* eneListP;
     int* registerTable;
     ccEnemyList* eneList;
+    int* eneListP;
+    int eneListEnd;
 
     eneList = &ccEnemyListInfo[lsv][ltp];
     eneListP = eneList->list;
@@ -417,9 +421,6 @@ void ccRegisterEnemyList(int lsv, int ltp, int lrk)
     }
 }
 #pragma pop
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", ccRegisterEnemyList__Fiii);
-#endif
 int ccAnalyzeEnemyList(int lsv, int ltp, int lrk)
 {
     int i;
