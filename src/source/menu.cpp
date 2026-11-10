@@ -5,6 +5,7 @@
 #include "stdlib.h"
 #include "string.h"
 #define MENU_IMPL
+#define CCCHAR_CALC_REAL
 #include "source/menu.h"
 #include "source/camera.h"
 #define CCSAVEDATA_SOUND_ENV
@@ -108,6 +109,9 @@ void fontOnFlip();
 void ccKanjiStrcat(char* s0, char* s1, int m);
 char* ccGetItemName(int category, int id);
 int ccGetItemPrice(int category, int id);
+ccEquipmentParam* ccGetEquipParam(int type, int id);
+void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn);
+void ccThEquipMenu(ccTscb* tsm);
 void ccSkillRequest(ccChar* cp, ccChar* tp, int id);
 void ccThStrParty(ccTscb* tsm);
 void ccSpcMessageOpenTreasureBox();
@@ -1519,7 +1523,148 @@ void ccMenuCtrl::SetPlItemList(int ca, ccItemList* itlist, int flag)
 }
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", btInChatAct);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", timeIdolItem);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", AddSpcItem__10ccMenuCtrlFP6ccChariiii);
+// Hands num items to a party member. Scrolls are used at once (returns 2); better equipment
+// the member can wear is put on (returns 1) and the piece it replaces goes to their items.
+// tf plays the equip change.
+int ccMenuCtrl::AddSpcItem(ccChar* spc, int ca, int id, int num, int tf)
+{
+    int ret;
+    int sid;
+    int i;
+    int cao;
+    int ido;
+    int numo;
+    int elv;
+    ccEquipment* eq;
+
+    ret = 0;
+    sid = spc->base->id;
+    if (ca == 12) {
+        for (i = 0; i < num; i++) {
+            ccUseItemRequest(spc, spc, (ca << 16) | (id & 0xFFFF), 0);
+        }
+        return 2;
+    }
+    cao = -1;
+    ido = -1;
+    numo = 1;
+    if (ca < 10) {
+        elv = -1;
+        if (ca < 6) {
+            switch (((ccSpcParam*)spc->personality)->job) {
+            case 0:
+                if (ca == 0) {
+                    elv = 0;
+                }
+                break;
+            case 1:
+                if (ca == 1) {
+                    elv = 0;
+                }
+                break;
+            case 2:
+                if (ca == 2) {
+                    elv = 0;
+                }
+                break;
+            case 3:
+                if (ca == 3) {
+                    elv = 0;
+                }
+                break;
+            case 4:
+                if (ca == 4) {
+                    elv = 0;
+                }
+                break;
+            case 5:
+                if (ca == 5) {
+                    elv = 0;
+                }
+                break;
+            }
+        }
+        else {
+            switch (((ccSpcParam*)spc->personality)->job) {
+            case 0:
+                elv = 2;
+                break;
+            case 1:
+            case 2:
+            case 3:
+                elv = 3;
+                break;
+            case 4:
+                elv = 2;
+                break;
+            case 5:
+                elv = 1;
+                break;
+            }
+        }
+        if (elv >= ccGetEquipParam(ca, id)->level) {
+            eq = &((ccSpcParam*)spc->personality)->equipment;
+            switch (ca) {
+            case 6:
+                ido = eq->head;
+                break;
+            case 7:
+                ido = eq->body;
+                break;
+            case 8:
+                ido = eq->arm;
+                break;
+            case 9:
+                ido = eq->leg;
+                break;
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+                ido = eq->weapon;
+                break;
+            }
+            cao = ca;
+            if (ccGetItemPrice(ca, id) > ccGetItemPrice(ca, ido)) {
+                ret = 1;
+                saveData->ChangeEquipment(sid, ca, id);
+                spc->CalcReal(1);
+                if (tf) {
+                    tscb = ccStartThread((void (*)(void*))ccThEquipMenu, 0x22, 0x800);
+                    tscb->SetParam(0, 1);
+                    tscb->SetParam(1, ca);
+                    tscb->SetParam(2, ccSpcManager.CheckSpc(sid));
+                    tscb->SetParam(3, id);
+                    if (tscb) {
+                        while (tscb->param[0]) {
+                            Disp();
+                            ccBreathThread(1);
+                        }
+                        ccDeleteThread(tscb);
+                    }
+                }
+                num--;
+                if (num <= 0) {
+                    ca = -1;
+                    id = -1;
+                }
+            }
+            else {
+                cao = -1;
+                ido = -1;
+            }
+        }
+    }
+    if (ca >= 0 && id >= 0) {
+        AddSpcItemSub(spc, ca, id, num);
+    }
+    if (cao >= 0 && ido >= 0) {
+        AddSpcItemSub(spc, cao, ido, numo);
+    }
+    return ret;
+}
 // Gives a party member num items. Whatever does not fit is sold at half price: the surplus
 // over 99, or, when every slot is taken, the member's cheapest other stack.
 void ccMenuCtrl::AddSpcItemSub(ccChar* spc, int ca, int id, int num)

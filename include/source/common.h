@@ -245,6 +245,8 @@ public:
     void ClearCondition(ccEnemyParam* ep);
     void CalcReal(int flag);
     void SetBaseParam(ccEnemyParamData* d, ccEnemyParam* b);
+#elif defined(CCCHAR_CALC_REAL)
+    void CalcReal(int flag);
 #endif
 #ifdef CCCHAR_CONDITION_EFFECT
     // Provisional header boundary: extra declarations change MWCC literal ordering.
