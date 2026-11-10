@@ -2405,7 +2405,141 @@ void WORLD::SetFood()
         }
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetSpecialObj__5WORLDFv);
+
+void WORLD::SetSpecialObj()
+{
+    int i;
+    int j;
+    int k;
+    int idx;
+    ccSubstSearchResult result;
+    ccCoord* coord;
+    float pos[4];
+    float in0[4];
+    float in1[4];
+    ccEntryParam param;
+
+    worldman->GetDungeonMarkerPoint(in0, in1);
+    ccEntryParamClear(&param);
+    sceVu0CopyVector(param.pos, in0);
+    param.type = 1;
+    param.id = 0x15;
+    param.area = 1;
+    param.entRoot = -1;
+    param.areaNum = game->field;
+    param.land = 0;
+    switch (worldman->eventAreaNumber) {
+    case 0x1C:
+    case 0x27:
+    case 0x28:
+    case 0x29:
+    case 0x2A:
+    case 0x35:
+    case 0x36:
+    case 0x37:
+    case 0x38:
+    case 0x39:
+    case 0x4E:
+    case 0x4F:
+    case 0x50:
+    case 0x51:
+    case 0x52:
+    case 0x6D:
+    case 0x6E:
+    case 0x6F:
+    case 0x70:
+    case 0x71:
+        break;
+    default:
+        g_entCtrl->entryObject(&param);
+        sceVu0CopyVector(param.pos, in1);
+        g_entCtrl->entryObject(&param);
+        break;
+    }
+    for (i = 0; i < KeyObjNum; i++) {
+        result.num = 0;
+        if (fobj2[i]->anm) {
+            fobj2[i]->anm->GetSubstAdrs("OBJ_xgsymb*", &result);
+        }
+        else {
+            fobj2[i]->clump->GetObjAdrsF("OBJ_xgsymb*", 0, &result);
+        }
+        if (result.num && fieldrand(100) > 40) {
+            coord = (ccCoord*)result.tbl[fieldrand(result.num)].adrs;
+            coord->UpdateLWMatrix();
+            sceVu0CopyVector(pos, coord->lwMatrix[3]);
+            sceVu0AddVector(pos, pos, fobj2[i]->wp);
+            pos[3] = 1.0f;
+            ccEntryParamClear(&param);
+            sceVu0CopyVector(param.pos, pos);
+            param.type = 1;
+            param.id = 0x12;
+            param.area = 1;
+            param.entRoot = -1;
+            param.areaNum = game->field;
+            param.land = 0;
+            g_entCtrl->entryObject(&param);
+        }
+    }
+    for (j = 0; j < 40; j++) {
+        for (i = 0; i < 40; i++) {
+            result.num = 0;
+            if (fobj[i][j]) {
+                if (fobj[i][j]->anm) {
+                    fobj[i][j]->anm->GetSubstAdrs("OBJ_xgsymb*", &result);
+                }
+                if (result.num && fieldrand(100) > 40) {
+                    coord = (ccCoord*)result.tbl[fieldrand(result.num)].adrs;
+                    coord->UpdateLWMatrix();
+                    sceVu0CopyVector(pos, coord->lwMatrix[3]);
+                    sceVu0AddVector(pos, pos, fobj[i][j]->wp);
+                    pos[3] = 1.0f;
+                    ccEntryParamClear(&param);
+                    sceVu0CopyVector(param.pos, pos);
+                    param.type = 1;
+                    param.id = 0x12;
+                    param.area = 1;
+                    param.entRoot = -1;
+                    param.areaNum = game->field;
+                    param.land = 0;
+                    g_entCtrl->entryObject(&param);
+                }
+            }
+        }
+    }
+    if (worldman->GetFieldType() == 7) {
+        for (j = 0; j < 40; j++) {
+            for (i = 0; i < 40; i++) {
+                if (fobj[i][j]) {
+                    result.num = 0;
+                    if (fobj[i][j]->anm) {
+                        fobj[i][j]->anm->GetSubstAdrs("OBJ_roc1fire", &result);
+                    }
+                    if (result.num) {
+                        coord = (ccCoord*)result.tbl[0].adrs;
+                        coord->UpdateLWMatrix();
+                        sceVu0CopyVector(pos, coord->lwMatrix[3]);
+                        sceVu0AddVector(firePos[fireNum], pos, fobj[i][j]->wp);
+                        firePos[fireNum][3] = 1.0f;
+                        fireNum++;
+                    }
+                    result.num = 0;
+                    if (fobj[i][j]->anm) {
+                        fobj[i][j]->anm->GetSubstAdrs("OBJ_roc3fire", &result);
+                    }
+                    if (result.num) {
+                        coord = (ccCoord*)result.tbl[0].adrs;
+                        coord->UpdateLWMatrix();
+                        sceVu0CopyVector(pos, coord->lwMatrix[3]);
+                        sceVu0AddVector(firePos[fireNum], pos, fobj[i][j]->wp);
+                        firePos[fireNum][3] = 1.0f;
+                        fireNum++;
+                    }
+                }
+            }
+        }
+    }
+}
 
 void WORLD::SetMagicCircle()
 {
