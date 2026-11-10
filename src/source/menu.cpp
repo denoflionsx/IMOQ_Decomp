@@ -142,6 +142,16 @@ static inline int CancelPush()
     return 0;
 }
 
+// Inferred inline API; the name is ours. Returns the OK button when it was just pressed.
+static inline int OkPush()
+{
+    if (ccSys->pad[0].push & saveData->assignPADok) {
+        ccSeOn(18);
+        return saveData->assignPADok;
+    }
+    return 0;
+}
+
 // Inferred inline API; the name is ours.
 static inline void SaveScreenOffset(ccSaveData* s, int x, int y)
 {
@@ -3137,7 +3147,103 @@ void ccMenuCtrl::ItemObjMenu()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TrapObjMenu__10ccMenuCtrlFv);
+// Breaks a field object, then reports its trap and hands over the item inside.
+void ccMenuCtrl::TrapObjMenu()
+{
+    ccEntryParam* ent;
+    int tn;
+
+    switch (proccess) {
+    case 0:
+        cmndTargetFix = 1;
+        waitCount = 0;
+        proccess++;
+        break;
+    case 1:
+        if (waitCount++ > 2) {
+            itemNum = -1;
+            trapNum = -1;
+            if (cmndTarget) {
+                ent = &((ccEntryObj*)cmndTarget)->entParam;
+                itemNum = ent->param[1];
+                trapNum = cmndTarget->skillID;
+                plw.pw->BreakSomething(0);
+            }
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 2:
+        waitCount++;
+        if (waitCount >= 12) {
+            plw.pw->AttackCancel();
+            proccess++;
+        }
+        break;
+    case 3:
+        if (cmndTarget) {
+            cmndTarget->EntryAffect(plw.pw, 11, 0, 0, 0);
+        }
+        ccChangeCmndTarget(0);
+        waitCount = 0;
+        proccess++;
+        break;
+    case 4:
+        if (waitCount++ > 25) {
+            if (!still) {
+                bgStatus = 1;
+                mode = 0;
+                ccSleepAllThread();
+                StillOn();
+            }
+            if (trapNum == -1) {
+                proccess = 4;
+            }
+            else {
+                proccess++;
+            }
+        }
+        break;
+    case 5:
+        tn = -1;
+        switch (trapNum) {
+        case 1:
+            tn = 1;
+            break;
+        case 156:
+            tn = 2;
+            break;
+        case 162:
+            tn = 3;
+            break;
+        }
+        if (tn == -1) {
+            proccess = 4;
+        }
+        else {
+            OpenInfo2(ccKanjiStrSeparate(getTrapMenuStr, 0), ccKanjiStrSeparate(getTrapMenuStr, tn));
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 6:
+        if (waitCount++ > 10) {
+            proccess++;
+        }
+        break;
+    case 7:
+        if (OkPush()) {
+            ccMsg->Close();
+            proccess++;
+        }
+        break;
+    case 8:
+        itemNum = AreaItem(itemNum, 3);
+        AddItemObjCount(saveData);
+        ChangeMenu(29);
+        break;
+    }
+}
 // An item idol gives three items, shown one after another by the data drain sub menu.
 void ccMenuCtrl::ItemIdolMenu()
 {
