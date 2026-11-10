@@ -370,6 +370,11 @@ void ccModelDmaTag_SetVertex(_sceDmaTag* dp, unsigned int vertexNum, unsigned sh
 void ccModelDmaTag_SetNormal(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaNormal* normalData);
 void ccModelDmaTag_SetColor(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaColor* colorData);
 void ccModelDmaTag_SetST(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaST* stData);
+unsigned int ccModelDmaVertex_GetUseSize(unsigned int vertexNum);
+unsigned int ccModelDmaNormal_GetUseSize(unsigned int vertexNum);
+unsigned int ccModelDmaColor_GetUseSize(unsigned int vertexNum);
+unsigned int ccModelDmaST_GetUseSize(unsigned int vertexNum);
+void ccModelDmaData_SetDmaTag(ccMmat* mmat, unsigned short type);
 
 float lightVector[4] = { 0.0f, 0.0f, -1.0f, 0.0f };
 // VU1 ITOP values for the two double-buffered triangle blocks.
@@ -1705,7 +1710,132 @@ void ccMmat::Copy(const ccMmat& orig)
     csBoneSize = orig.csBoneSize;
     dupFlag = 0;
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Duplicate__6ccMmatFUiUs);
+// Copies a vertex stream into a new DMA buffer with a cleared tail quadword. The names are ours.
+inline ccModelDmaVertex* ccModelDmaVertex_Duplicate(ccModelDmaVertex* src, unsigned int num)
+{
+    unsigned int size = ccModelDmaVertex_GetUseSize(num);
+    ccModelDmaVertex* dst = (ccModelDmaVertex*)ccMalloc(size);
+    int n;
+
+    ((u_long128*)dst)[(size >> 4) - 1] = 0;
+    for (n = 0; n < num; n++) {
+        dst[n] = src[n];
+    }
+    return dst;
+}
+inline ccModelDmaNormal* ccModelDmaNormal_Duplicate(ccModelDmaNormal* src, unsigned int num)
+{
+    unsigned int size = ccModelDmaNormal_GetUseSize(num);
+    ccModelDmaNormal* dst = (ccModelDmaNormal*)ccMalloc(size);
+    int n;
+
+    ((u_long128*)dst)[(size >> 4) - 1] = 0;
+    for (n = 0; n < num; n++) {
+        dst[n] = src[n];
+    }
+    return dst;
+}
+inline ccModelDmaColor* ccModelDmaColor_Duplicate(ccModelDmaColor* src, unsigned int num)
+{
+    unsigned int size = ccModelDmaColor_GetUseSize(num);
+    ccModelDmaColor* dst = (ccModelDmaColor*)ccMalloc(size);
+    int n;
+
+    ((u_long128*)dst)[(size >> 4) - 1] = 0;
+    for (n = 0; n < num; n++) {
+        dst[n] = src[n];
+    }
+    return dst;
+}
+inline ccModelDmaST* ccModelDmaST_Duplicate(ccModelDmaST* src, unsigned int num)
+{
+    unsigned int size = ccModelDmaST_GetUseSize(num);
+    ccModelDmaST* dst = (ccModelDmaST*)ccMalloc(size);
+    int n;
+
+    ((u_long128*)dst)[(size >> 4) - 1] = 0;
+    for (n = 0; n < num; n++) {
+        dst[n] = src[n];
+    }
+    return dst;
+}
+void ccMmat::Duplicate(unsigned int dup, unsigned short type)
+{
+    int i;
+    __int128* dp1;
+    __int128* dp0;
+    unsigned char f;
+    void* data;
+
+    if ((dup & 0x2000) && (data = material)) {
+        material = new ccMaterial(*(ccMaterial*)data);
+        if (dupFlag & 0x2000) {
+            delete (ccMaterial*)data;
+        }
+        dupFlag |= 0x2000;
+    }
+    f = 0;
+    if (type & 2) {
+        ccHalt();
+    }
+    if (type & 4) {
+        if ((dup & 0xF) && (data = csBoneData)) {
+            dp1 = (__int128*)ccMalloc(csBoneSize * 16);
+            dp0 = (__int128*)data;
+            // Retail copies the new, uninitialized buffer over the old one.
+            for (i = 0; i < csBoneSize; i++) {
+                dp0[i] = dp1[i];
+            }
+            csBoneData = dp1;
+            if (dupFlag & 0xF) {
+                ccFree(data);
+            }
+            dupFlag |= 0xF;
+        }
+    }
+    else {
+        if ((dup & 1) && (data = vertexData)) {
+            vertexData = ccModelDmaVertex_Duplicate((ccModelDmaVertex*)data, vertexNum);
+            if (dupFlag & 1) {
+                ccFree(data);
+            }
+            f = 1;
+            dupFlag |= 1;
+        }
+        if ((dup & 2) && (data = normalData)) {
+            normalData = ccModelDmaNormal_Duplicate((ccModelDmaNormal*)data, vertexNum);
+            if (dupFlag & 2) {
+                ccFree(data);
+            }
+            f = 1;
+            dupFlag |= 2;
+        }
+        if ((dup & 4) && (data = colorData)) {
+            colorData = ccModelDmaColor_Duplicate((ccModelDmaColor*)data, vertexNum);
+            if (dupFlag & 4) {
+                ccFree(data);
+            }
+            f = 1;
+            dupFlag |= 4;
+        }
+        if ((dup & 8) && (data = stData)) {
+            stData = ccModelDmaST_Duplicate((ccModelDmaST*)data, vertexNum);
+            if (dupFlag & 8) {
+                ccFree(data);
+            }
+            f = 1;
+            dupFlag |= 8;
+        }
+        if (f && dmaTagData) {
+            if (dupFlag & 0x100) {
+                ccFree(dmaTagData);
+            }
+            dmaTagData = (_sceDmaTag*)ccMalloc(dmaTagSize);
+            ccModelDmaData_SetDmaTag(this, type);
+            dupFlag |= 0x100;
+        }
+    }
+}
 // Frees the buffers this copy owns; dupFlag marks each duplicated one.
 inline ccMmat::~ccMmat()
 {
