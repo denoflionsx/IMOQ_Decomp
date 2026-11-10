@@ -97,6 +97,7 @@ extern char* dialogOnOff;
 extern char* fountainNameStr;
 extern char* breedingMenuStr;
 extern char* shopStr;
+extern char* partyInMenuInfo[];
 extern char* statusMenuHelp[5][15];
 extern char* statusBeffStr[];
 extern char* impItemMenuTag;
@@ -152,6 +153,7 @@ int ccCheckItemUseful(int ca, int id);
 char* ccGetItemName(ccItemList* il);
 void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn);
 void ccThEquipMenu(ccTscb* tsm);
+void ccThPartyAdd(ccTscb* tsm);
 char* ccGetItemComment(int category, int id);
 ccChar* ccCheckTargetTypeId(int type, int id);
 int ccCheckVoiceGrp(int id);
@@ -7162,7 +7164,170 @@ void ccMenuCtrl::PartyMenuT()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PartyInMenuT__10ccMenuCtrlFv);
+// Tutorial: invites the first companion and shows them joining the party panel.
+void ccMenuCtrl::PartyInMenuT()
+{
+    ccMenuList* ml;
+    ccEvMsgData* em;
+    char str[145];
+
+    ml = &menuList[menu];
+    if (saveData->parodyFlag) {
+        em = evMsgTblM1p[2];
+    }
+    else {
+        em = evMsgTblM1[2];
+    }
+    switch (proccess) {
+    case 0:
+        ml->x = 9;
+        ml->my = 1;
+        ml->y = ml->my;
+        ml->dy = 0;
+        ml->index = 0;
+        ml->select = ml->index;
+        ml->disp = 7;
+        menuStatus = 1;
+        exceptionDisp = 1;
+        waitCount = 0;
+        faceNum = 2;
+        OpenEvMsg(&em[15], em[15].name, 2, 15);
+        proccess++;
+        break;
+    case 1:
+        if (ccMsg->Check(1)) {
+            if (waitCount++ > 1) {
+                em = &em[waitCount + 15];
+                ChangeEvMsg(em, em->name, 2, waitCount + 15);
+                proccess++;
+            }
+            else {
+                em = &em[waitCount + 15];
+                ChangeEvMsg(em, em->name, 2, waitCount + 15);
+            }
+        }
+        break;
+    case 2:
+        SelectScr(0, 0, 0);
+        if (ccSys->pad[0].push & saveData->assignPADok) {
+            ccEvVoiceStop();
+            ccMsg->Close();
+            ccSeOn(18);
+            menuStatus = 3;
+            panelStatus = 3;
+            ml->index = ml->select;
+            proccess++;
+        }
+        break;
+    case 3:
+        if (!menuStatus) {
+            exceptionDisp = 0;
+            proccess++;
+        }
+        break;
+    case 4:
+        menuStatus = 1;
+        ml->disp = 11;
+        ml->x = 6;
+        ml->y = 2;
+        ml->select = 0;
+        reverseHead = 2;
+        SetKanji(menuKanji, dialogDefault);
+        strcpy(str, ccKanjiStrSeparate(partyInMenuInfo[0], 0));
+        strcat(str, SpcOf(saveData, faceNum)->base.name);
+        strcat(str, ccKanjiStrSeparate(partyInMenuInfo[0], 1));
+        OpenInfo1(str);
+        menuWindow->InitCursol(1);
+        menuWindowPr->InitCursol(1);
+        proccess++;
+        break;
+    case 5:
+        Select(0, 0, 0);
+        if (ccSys->pad[0].push & saveData->assignPADok) {
+            if (ml->select == 1) {
+                ccSeOn(20);
+            }
+            else {
+                ccMsg->Close();
+                ccSeOn(18);
+                menuStatus = 3;
+                proccess = 10;
+            }
+        }
+        break;
+    case 10:
+        if (!menuStatus) {
+            ml->x = 9;
+            OpenInfo2(ccKanjiStrSeparate(partyInMenuInfo[1], 0), ccKanjiStrSeparate(partyInMenuInfo[1], 1));
+            waitCount = 0;
+            tscb = ccStartThread((void (*)(void*))ccThPartyAdd, 0x22, 0x1000);
+            if (tscb) {
+                tscb->SetParam(0, 1);
+                tscb->SetParam(1, faceNum);
+            }
+            proccess++;
+        }
+        break;
+    case 11:
+        if (tscb) {
+            if (!tscb->param[0]) {
+                ccDeleteThread(tscb);
+                SetMenuFace(faceNum);
+                proccess++;
+            }
+            if (waitCount < 30) {
+                waitCount++;
+            }
+        }
+        else {
+            ccMsg->Close();
+            CloseMenu();
+        }
+        break;
+    case 12:
+        if (waitCount == 30) {
+            ccMsg->Close();
+        }
+        else if (waitCount > 40) {
+            OpenEvMsg(&em[19], em[19].name, 2, 19);
+            proccess++;
+        }
+        waitCount++;
+        break;
+    case 13:
+        if (ccMsg->Check(1)) {
+            bgStatus = 3;
+            if (still == 1) {
+                ccWakeAllThread();
+                Disp();
+                ccBreathThread(1);
+                StillOff();
+            }
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 14:
+        if (waitCount++ > 6) {
+            waitCount = 0;
+            panelStatus = 1;
+            proccess++;
+        }
+        break;
+    case 15:
+        if (waitCount++ > 60) {
+            waitCount = 0;
+            panelStatus = 3;
+            proccess++;
+        }
+        break;
+    case 16:
+        if (waitCount++ > 6) {
+            CloseMenu();
+        }
+        break;
+    }
+}
 #ifdef NON_MATCHING
 void ccMenuCtrl::GateMenuT()
 {
