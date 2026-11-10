@@ -3261,6 +3261,24 @@ The position, palette, matrix-angle, room-light setup, and gimmick registration
 helpers are inferred inline APIs; their names are ours. The default distant-light
 constructor's inline definition is kept separate from the shared class declaration.
 
+`DUNGEON::SetLight`'s draft is structurally exact and reproduces retail's DWARF
+locals; 37 saved-register differences remain. Its retail-only locals are dead
+stores: `coord` is read from the search table at the top of each iteration, which
+leaves the scaled index in a saved register ahead of the switch, while the setup
+calls pass the table entry directly; `color` holds each light's color and `j` is
+only initialized. The setup helper takes the stream ahead of the coordinate frame,
+so the frame loads first. Its PRIM update goes through an inline whose flag
+parameter is `unsigned long`: a single use narrows to a 32-bit `and`, and the first
+of two uses in one block keeps the 64-bit mask, as retail does in its multi-light
+cases. The far-start store, far range, world position, and light registration use
+the sibling units' inline shapes, and the altar loop is a two-case switch.
+
+The allocator's spill cost adds a block's weight for a definition and twice that
+for a use. A statement's weight is 8 inside one loop plus one per inline level, and
+a block takes the weight of the first statement emitted into it. Candidates are
+pushed in ascending cost over current degree, so the saved-register order between
+a caller-level temporary and an inlined body's temporary depends on inline depth.
+
 
 ### Event manager integration
 

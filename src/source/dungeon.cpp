@@ -146,8 +146,41 @@ public:
 }; /* size 0x40 */
 typedef char check_size_ROOMLIGHT[sizeof(ROOMLIGHT) == 0x40 ? 1 : -1];
 
-// Inferred inline room-light setup APIs. The names are ours.
-static inline void SetupRoomLight(ROOMLIGHT* roomlight, ccCoord* coord, ccStream* stream, char* name, float x, float y, float z, unsigned int color)
+// Inferred inline light and effect APIs, as in the sibling units; the names are ours.
+// SetWorldPos places a coordinate frame at a world position.
+static inline void SetWorldPos(ccCoord* c, float* p)
+{
+    sceVu0UnitMatrix(c->matrix);
+    sceVu0TransMatrix(c->matrix, c->matrix, p);
+    c->matCalcSW = 1;
+}
+
+static inline void SetFarDownStart(ccOmniLight* l, float s)
+{
+    l->farDownStart = s;
+}
+
+// Sets the far fade distance and its square.
+static inline void SetFarDown(ccOmniLight* l, float e)
+{
+    l->farDownEnd = e;
+    l->farDownEnd2 = e * e;
+}
+
+static inline void AddLight(ccLight* l)
+{
+    cc3d->lightGrp.AddGrp(l);
+}
+
+// Clears PRIM bits. The 64-bit flag parameter is what leaves retail's long mask where the bit is cleared twice in a block.
+static inline void OffPrim(ccEff* e, unsigned long f)
+{
+    e->prim = e->prim & ~f;
+}
+
+// Inferred inline room-light setup APIs. The names are ours. The stream precedes the coordinate frame: retail
+// loads the frame first.
+static inline void SetupRoomLight(ROOMLIGHT* roomlight, ccStream* stream, ccCoord* coord, char* name, float x, float y, float z, unsigned int color)
 {
     sceVu0FVECTOR ofs;
     sceVu0FVECTOR p;
@@ -157,7 +190,7 @@ static inline void SetupRoomLight(ROOMLIGHT* roomlight, ccCoord* coord, ccStream
     ofs[2] = z;
     ofs[3] = 0.0f;
     roomlight->eff = new ccEff((ccEffChunk*)stream->GetChunkAdrsF(name, 0), 1);
-    roomlight->eff->prim &= ~0x20;
+    OffPrim(roomlight->eff, 0x20);
     coord->UpdateLWMatrix();
     sceVu0CopyVector(p, coord->lwMatrix[3]);
     sceVu0ApplyMatrix(roomlight->effPos, coord->lwMatrix, ofs);
@@ -166,16 +199,13 @@ static inline void SetupRoomLight(ROOMLIGHT* roomlight, ccCoord* coord, ccStream
     roomlight->use = 1;
     roomlight->light = new ccOmniLight;
     ccSetColor(roomlight->light->color, color, 1.0f);
-    roomlight->light->farDownStart = 100.0f;
-    roomlight->light->farDownEnd = 250.0f;
-    roomlight->light->farDownEnd2 = 250.0f * 250.0f;
-    sceVu0UnitMatrix(roomlight->light->matrix);
-    sceVu0TransMatrix(roomlight->light->matrix, roomlight->light->matrix, p);
-    roomlight->light->matCalcSW = 1;
-    cc3d->lightGrp.AddGrp(roomlight->light);
+    SetFarDownStart(roomlight->light, 100.0f);
+    SetFarDown(roomlight->light, 250.0f);
+    SetWorldPos(roomlight->light, p);
+    AddLight(roomlight->light);
 }
 
-static inline void SetupRoomLightSecondary(ROOMLIGHT* roomlight, ccCoord* coord, ccStream* stream, char* name, float x, float y, float z)
+static inline void SetupRoomLightSecondary(ROOMLIGHT* roomlight, ccStream* stream, ccCoord* coord, char* name, float x, float y, float z)
 {
     sceVu0FVECTOR ofs;
     sceVu0FVECTOR p;
@@ -5178,10 +5208,12 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit6866);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit6867);
 
 #ifdef NON_MATCHING
+// Structure and DWARF locals match; in the arms that add a secondary effect last, the room-light slot address and the
+// stream still take each other's saved register. `j`, `color` and `coord` are dead in retail too.
 void DUNGEON::SetLight(int lvl, int idx)
 {
     int i = 0;
-    int j;
+    int j = 0;
     int cnt = 0;
     unsigned int color;
     ccSubstSearchResult result;
@@ -5199,30 +5231,35 @@ void DUNGEON::SetLight(int lvl, int idx)
         if (cnt >= 32) {
             return;
         }
+        coord = (ccCoord*)result.tbl[i].adrs;
         switch (type) {
         case 0:
         case 4:
             roomlight[cnt] = new ROOMLIGHT;
-            SetupRoomLight(roomlight[cnt], (ccCoord*)result.tbl[i].adrs, ccs, "EFF_0lel0_", 0.0f, -2.35f, 310.0f, 0xE6FAFA);
+            color = 0xE6FAFA;
+            SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lel0_", 0.0f, -2.35f, 310.0f, color);
             cnt++;
             break;
         case 1:
         case 5:
             roomlight[cnt] = new ROOMLIGHT;
-            SetupRoomLight(roomlight[cnt], (ccCoord*)result.tbl[i].adrs, ccs, "EFF_0lel0_", 0.0f, -0.35f, 310.0f, 0xE6FAFA);
+            color = 0xE6FAFA;
+            SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lel0_", 0.0f, -0.35f, 310.0f, color);
             cnt++;
             break;
         case 2:
         case 6:
             roomlight[cnt] = new ROOMLIGHT;
-            SetupRoomLight(roomlight[cnt], (ccCoord*)result.tbl[i].adrs, ccs, "EFF_0lec0_", 0.0f, 175.0f, 215.0f, 0x96B4FA);
-            SetupRoomLightSecondary(roomlight[cnt], (ccCoord*)result.tbl[i].adrs, ccs, "EFF_0lec1_", 0.0f, 175.0f, 215.0f);
+            color = 0x96B4FA;
+            SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", 0.0f, 175.0f, 215.0f, color);
+            SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec1_", 0.0f, 175.0f, 215.0f);
             cnt++;
             break;
         case 3:
         case 7:
             roomlight[cnt] = new ROOMLIGHT;
-            SetupRoomLight(roomlight[cnt], (ccCoord*)result.tbl[i].adrs, ccs, "EFF_0leb0_", 0.0f, 64.0f, 416.0f, 0x6EC3E1);
+            color = 0x6EC3E1;
+            SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0leb0_", 0.0f, 64.0f, 416.0f, color);
             cnt++;
             break;
         }
@@ -5233,51 +5270,59 @@ void DUNGEON::SetLight(int lvl, int idx)
         if (cnt >= 32) {
             return;
         }
+        coord = (ccCoord*)result.tbl[i].adrs;
         switch (type) {
         case 0:
         case 4:
             roomlight[cnt] = new ROOMLIGHT;
-            SetupRoomLight(roomlight[cnt], (ccCoord*)result.tbl[i].adrs, ccs, "EFF_0let0_", 0.0f, 0.0f, 90.0f, 0x96B4FA);
-            SetupRoomLightSecondary(roomlight[cnt], (ccCoord*)result.tbl[i].adrs, ccs, "EFF_0let1_", 0.0f, 0.0f, 90.0f);
+            color = 0x96B4FA;
+            SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0let0_", 0.0f, 0.0f, 90.0f, color);
+            SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0let1_", 0.0f, 0.0f, 90.0f);
             cnt++;
             break;
         case 1:
         case 5:
             roomlight[cnt] = new ROOMLIGHT;
-            SetupRoomLight(roomlight[cnt], (ccCoord*)result.tbl[i].adrs, ccs, "EFF_0lec0_", 45.0f, 0.0f, 205.0f, 0x96B4FA);
-            SetupRoomLightSecondary(roomlight[cnt], (ccCoord*)result.tbl[i].adrs, ccs, "EFF_0lec1_", 45.0f, 0.0f, 205.0f);
+            color = 0x96B4FA;
+            SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", 45.0f, 0.0f, 205.0f, color);
+            SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec1_", 45.0f, 0.0f, 205.0f);
             cnt++;
             if (cnt >= 32) {
                 return;
             }
             roomlight[cnt] = new ROOMLIGHT;
-            SetupRoomLight(roomlight[cnt], (ccCoord*)result.tbl[i].adrs, ccs, "EFF_0lec0_", -45.0f, 0.0f, 205.0f, 0x96B4FA);
-            SetupRoomLightSecondary(roomlight[cnt], (ccCoord*)result.tbl[i].adrs, ccs, "EFF_0lec1_", -45.0f, 0.0f, 205.0f);
+            color = 0x96B4FA;
+            SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", -45.0f, 0.0f, 205.0f, color);
+            SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec1_", -45.0f, 0.0f, 205.0f);
             cnt++;
             break;
         case 2:
         case 6:
             roomlight[cnt] = new ROOMLIGHT;
-            SetupRoomLight(roomlight[cnt], (ccCoord*)result.tbl[i].adrs, ccs, "EFF_0lec0_", 0.0f, 10.0f, 215.0f, 0x96B4FA);
-            SetupRoomLightSecondary(roomlight[cnt], (ccCoord*)result.tbl[i].adrs, ccs, "EFF_0lec1_", 0.0f, 10.0f, 215.0f);
+            color = 0x96B4FA;
+            SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", 0.0f, 10.0f, 215.0f, color);
+            SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec1_", 0.0f, 10.0f, 215.0f);
             cnt++;
             break;
         case 3:
         case 7:
             roomlight[cnt] = new ROOMLIGHT;
-            SetupRoomLight(roomlight[cnt], (ccCoord*)result.tbl[i].adrs, ccs, "EFF_0leb0_", 0.0f, 0.0f, 400.0f, 0xE6FAFA);
+            color = 0xE6FAFA;
+            SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0leb0_", 0.0f, 0.0f, 400.0f, color);
             cnt++;
             if (cnt >= 32) {
                 return;
             }
             roomlight[cnt] = new ROOMLIGHT;
-            SetupRoomLight(roomlight[cnt], (ccCoord*)result.tbl[i].adrs, ccs, "EFF_0leb0_", 100.0f, 0.0f, 275.0f, 0xE6FAFA);
+            color = 0xE6FAFA;
+            SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0leb0_", 100.0f, 0.0f, 275.0f, color);
             cnt++;
             if (cnt >= 32) {
                 return;
             }
             roomlight[cnt] = new ROOMLIGHT;
-            SetupRoomLight(roomlight[cnt], (ccCoord*)result.tbl[i].adrs, ccs, "EFF_0leb0_", -100.0f, 0.0f, 200.0f, 0xE6FAFA);
+            color = 0xE6FAFA;
+            SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0leb0_", -100.0f, 0.0f, 200.0f, color);
             cnt++;
             break;
         }
@@ -5288,18 +5333,24 @@ void DUNGEON::SetLight(int lvl, int idx)
         if (cnt >= 32) {
             return;
         }
-        if (type == 6 || type == 2) {
+        coord = (ccCoord*)result.tbl[i].adrs;
+        switch (type) {
+        case 2:
+        case 6:
             roomlight[cnt] = new ROOMLIGHT;
-            SetupRoomLight(roomlight[cnt], (ccCoord*)result.tbl[i].adrs, ccs, "EFF_0lec0_", 200.0f, 310.0f, 215.0f, 0x96B4FA);
-            SetupRoomLightSecondary(roomlight[cnt], (ccCoord*)result.tbl[i].adrs, ccs, "EFF_0lec1_", 200.0f, 310.0f, 215.0f);
+            color = 0x96B4FA;
+            SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", 200.0f, 310.0f, 215.0f, color);
+            SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec1_", 200.0f, 310.0f, 215.0f);
             cnt++;
             if (cnt >= 32) {
                 return;
             }
             roomlight[cnt] = new ROOMLIGHT;
-            SetupRoomLight(roomlight[cnt], (ccCoord*)result.tbl[i].adrs, ccs, "EFF_0lec0_", -200.0f, 310.0f, 215.0f, 0x96B4FA);
-            SetupRoomLightSecondary(roomlight[cnt], (ccCoord*)result.tbl[i].adrs, ccs, "EFF_0lec1_", -200.0f, 310.0f, 215.0f);
+            color = 0x96B4FA;
+            SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", -200.0f, 310.0f, 215.0f, color);
+            SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec1_", -200.0f, 310.0f, 215.0f);
             cnt++;
+            break;
         }
     }
 }
