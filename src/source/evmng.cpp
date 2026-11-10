@@ -807,6 +807,12 @@ static inline int FriendshipOf(ccSaveData* data, int id)
     return data->spcParam[id].friendship;
 }
 
+// Shared party-member reader from matched common code.
+static inline ccChar* PartyMemberOf(ccParty* party, int n)
+{
+    return party->memberChar[n];
+}
+
 static inline int PartyNumOf(ccParty* party)
 {
     return party->num;
@@ -2761,7 +2767,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     ch = ccCheckTargetTypeId(t, eos->code);
                 }
                 if (!ch) {
-                    ch = ccPartyManager.memberChar[0];
+                    ch = PartyMemberOf(&ccPartyManager, 0);
                 }
                 sceVu0CopyVector(cam.vpTarget, ch->pos);
                 cam.vpTarget[2] += 10.0f * eos->height;
@@ -2795,7 +2801,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     ch = ccCheckTargetTypeId(t, eos->code);
                 }
                 if (!ch) {
-                    ch = ccPartyManager.memberChar[0];
+                    ch = PartyMemberOf(&ccPartyManager, 0);
                 }
                 sceVu0CopyVector(cam.vpTarget, ch->pos);
                 cam.vpTarget[2] += 10.0f * eos->height;
@@ -2876,7 +2882,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     ch = ccCheckTargetTypeId(t, eos->code);
                 }
                 if (!ch) {
-                    ch = ccPartyManager.memberChar[0];
+                    ch = PartyMemberOf(&ccPartyManager, 0);
                 }
                 sceVu0FVECTOR pos;
                 sceVu0CopyVector(pos, ch->pos);
@@ -2964,7 +2970,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     ch = ccCheckTargetTypeId(t, eos->code);
                 }
                 if (!ch) {
-                    ch = ccPartyManager.memberChar[0];
+                    ch = PartyMemberOf(&ccPartyManager, 0);
                 }
                 sceVu0CopyVector(cam.vpTarget, ch->pos);
                 cam.vpTarget[2] += 10.0f * eos->height;
@@ -3240,7 +3246,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     ch = ccCheckTargetTypeId(t, eos->code);
                 }
                 if (!ch) {
-                    ch = ccPartyManager.memberChar[0];
+                    ch = PartyMemberOf(&ccPartyManager, 0);
                 }
                 sceVu0CopyVector(cam.vpTarget, ch->pos);
                 cam.vpTarget[2] += 10.0f * eos->height;
@@ -3840,7 +3846,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     ch = GetSpc(eos->code);
                 }
                 else {
-                    ch = (ccSpcChar*)ccPartyManager.memberChar[-eos->code];
+                    ch = (ccSpcChar*)PartyMemberOf(&ccPartyManager, -eos->code);
                 }
                 if (ch) {
                     ch->ManualModeAI(1);
@@ -3864,7 +3870,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     ch = GetSpc(eos->code);
                 }
                 else {
-                    ch = (ccSpcChar*)ccPartyManager.memberChar[-eos->code];
+                    ch = (ccSpcChar*)PartyMemberOf(&ccPartyManager, -eos->code);
                 }
                 if (ch) {
                     ch->ManualModeAI(1);
@@ -4211,7 +4217,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     ch = GetSpc(eos->code);
                 }
                 else {
-                    ch = (ccSpcChar*)ccPartyManager.memberChar[-eos->code];
+                    ch = (ccSpcChar*)PartyMemberOf(&ccPartyManager, -eos->code);
                 }
                 if (ch) {
                     switch (game->GetArea()) {
@@ -4252,14 +4258,14 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvPcPos* eos = (ccEvPcPos*)eot;
             eot = (signed short*)(eos + 1);
             if (lv >= 2) {
-                ccSpcChar* ch = (ccSpcChar*)ccPartyManager.memberChar[1];
+                ccSpcChar* ch = (ccSpcChar*)PartyMemberOf(&ccPartyManager, 1);
                 if (ch) {
                     if (eos->code == ch->GetBaseParam()->id) {
-                        ch = (ccSpcChar*)ccPartyManager.memberChar[2];
+                        ch = (ccSpcChar*)PartyMemberOf(&ccPartyManager, 2);
                     }
                 }
                 else {
-                    ch = (ccSpcChar*)ccPartyManager.memberChar[2];
+                    ch = (ccSpcChar*)PartyMemberOf(&ccPartyManager, 2);
                 }
                 if (ch && eos->code == ch->GetBaseParam()->id) {
                     ch = 0;
@@ -4297,7 +4303,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     ch = GetSpc(eos->code);
                 }
                 else {
-                    ch = (ccSpcChar*)ccPartyManager.memberChar[-eos->code];
+                    ch = (ccSpcChar*)PartyMemberOf(&ccPartyManager, -eos->code);
                 }
                 if (ch) {
                     sceVu0FVECTOR pos;
@@ -4314,14 +4320,14 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvPcPosDirect* eos = (ccEvPcPosDirect*)eot;
             eot = (signed short*)(eos + 1);
             if (lv >= 2) {
-                ccChar* ch = ccPartyManager.memberChar[1];
+                ccChar* ch = PartyMemberOf(&ccPartyManager, 1);
                 if (ch) {
                     if (eos->code == ch->GetBaseParam()->id) {
-                        ch = ccPartyManager.memberChar[2];
+                        ch = PartyMemberOf(&ccPartyManager, 2);
                     }
                 }
                 else {
-                    ch = ccPartyManager.memberChar[2];
+                    ch = PartyMemberOf(&ccPartyManager, 2);
                 }
                 if (ch && eos->code == ch->GetBaseParam()->id) {
                     ch = 0;
@@ -4346,7 +4352,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     ch = GetSpc(eos->code);
                 }
                 else {
-                    ch = (ccSpcChar*)ccPartyManager.memberChar[-eos->code];
+                    ch = (ccSpcChar*)PartyMemberOf(&ccPartyManager, -eos->code);
                 }
                 if (ch) {
                     if (eos->chg) {
@@ -4374,7 +4380,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     ch = GetSpc(eos->code);
                 }
                 else {
-                    ch = (ccSpcChar*)ccPartyManager.memberChar[-eos->code];
+                    ch = (ccSpcChar*)PartyMemberOf(&ccPartyManager, -eos->code);
                 }
                 if (ch) {
                     ccChar* tp = 0;
@@ -6163,7 +6169,7 @@ void ccEvent::CamCtrl()
             ch = ccCheckTargetTypeId(t, cam.charID);
         }
         if (!ch) {
-            ch = ccPartyManager.memberChar[0];
+            ch = PartyMemberOf(&ccPartyManager, 0);
         }
         sceVu0CopyVector(cam.vpTarget, ch->pos);
         cam.vpTarget[2] += cam.height;
