@@ -1697,8 +1697,15 @@ int ccSkillHold(ccChar* caster, float* tPos, int tType, ccSkillParam* skillParam
     return result;
 }
 
+// Inferred inline API; the name is ours.
+static inline void CopyCharPosP(float* d, ccChar* c)
+{
+    sceVu0CopyVector(d, c->posP);
+}
+
 #ifdef NON_MATCHING
-// The item parameter and target type take swapped saved registers.
+// Exact as written, but retail's debug records give the locals as s, cmnd, tType, result, eType, range with s unregistered.
+// In that order with ccSpadAlloc the scratch pointer and the distance inline's base swap $s1/$s2.
 int ccSkillModifyCondition(ccChar* caster, ccChar* target, int skillID, int item, int successFlag)
 {
     struct S {
@@ -1716,11 +1723,11 @@ int ccSkillModifyCondition(ccChar* caster, ccChar* target, int skillID, int item
     s = (S*)ccSys->spadAdrs;
     ccSys->spadAdrs += sizeof(S);
     result = 0;
-    tType = target->base->type;
+    tType = TypeOf(target);
     range = ccGetSkillParam(skillID)->targetRange;
     eType = item == 2 ? 1 : 0;
     if (!(range <= 0.0f)) {
-        sceVu0CopyVector(s->pos0, target->posP);
+        CopyCharPosP(s->pos0, target);
         if (tType & 6) {
             cmnd = cmndPcRoot;
         }
