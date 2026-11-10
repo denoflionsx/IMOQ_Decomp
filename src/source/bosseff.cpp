@@ -2599,7 +2599,12 @@ void ccBossEffLightningMissile::Spline()
     Pos[3] = 1.0f;
 }
 
-#ifdef NON_MATCHING
+// Inferred inline API; the name is ours.
+static inline void EnemyDust(float* p)
+{
+    ccEnemyEffDust(p, 10, 5.0f);
+}
+
 ccBossEffExplode::ccBossEffExplode(float* p)
 {
     ccStream* ccsc;
@@ -2625,11 +2630,8 @@ ccBossEffExplode::ccBossEffExplode(float* p)
     offset[2] += 50.0f;
     sceVu0CopyVector(gp2->pos, offset);
     startParticleGenerator(gp2);
-    ccEnemyEffDust(pos, 10, 5.0f);
+    EnemyDust(pos);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __ct__16ccBossEffExplodeFPf);
-#endif
 
 ccBossEffExplode::~ccBossEffExplode()
 {
@@ -7719,7 +7721,12 @@ void ccBossEffLaserRain2::Draw()
     }
 }
 
-#ifdef NON_MATCHING
+// Inferred inline API; the name is ours.
+static inline void SetHitScale(ccEffectElement* eff, float s, float e)
+{
+    eff->SetScaleAnm(s, e, 15.0f);
+}
+
 void ccBossEffLaserRain2::_LaserHit(LASER_T* p)
 {
     ccEffectElement* eff;
@@ -7728,7 +7735,7 @@ void ccBossEffLaserRain2::_LaserHit(LASER_T* p)
 
     ClearVector(v);
     eff = effExplode3(p->ep, v, 1.0f, -1);
-    eff->SetScaleAnm(1.0f, 4.0f, 15.0f);
+    SetHitScale(eff, 1.0f, 4.0f);
     if (m_actCount < 60) {
         ClearVector(r);
         r[1] = DEG2RAD(-0x4000);
@@ -7736,9 +7743,6 @@ void ccBossEffLaserRain2::_LaserHit(LASER_T* p)
         effRadiateSomething2(p->ep, r, 45.0f, 4, 4);
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", _LaserHit__19ccBossEffLaserRain2FPQ219ccBossEffLaserRain27LASER_T);
-#endif
 
 void ccBossEffLaserRain2::_Init(LASER_T* p)
 {
