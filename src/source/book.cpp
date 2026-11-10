@@ -2782,7 +2782,169 @@ void BOOK::Disp06()
         }
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Disp07__4BOOKFv);
+// Ryu Book VII: fountain visits and symbols.
+void BOOK::Disp07()
+{
+    int x;
+    int y;
+    int num;
+    char s0[128];
+    char s1[128];
+    char help[128];
+
+    memset(s0, 0, 128);
+    memset(s1, 0, 128);
+    memset(help, 0, 128);
+    x = BOOK_WIN_X(type) + (BOOK_WIN_W(type) - strlen(bookTitle7) / 2 * 20) / 2;
+    y = BookOfs[type * 3] + 10;
+    SetWinPos(title, x, y);
+    title->SetColor(7);
+    title->Disp(bookTitle7);
+    x = BOOK_WIN_X(type) + 28;
+    y = BookOfs[type * 3] + 50;
+    SetWinPos(msg[7], x, y);
+    msg[7]->SetColor(7);
+    msg[7]->Disp(bookFountain);
+    if (sel == 0) {
+        curX = x;
+        curY = y + 20;
+    }
+    num = saveData->fountainCount[0];
+    checkValue[0] = CheckBookLimit(0, num);
+    SetWinPos(msg[1], x, y + 20);
+    if (countOver) {
+        msg[1]->SetColor(18);
+    }
+    else {
+        msg[1]->SetColor(7);
+    }
+    msg[1]->Disp(bookMush);
+    SetWinPos(msg[2], x + 168, y + 20);
+    if (countOver) {
+        msg[2]->SetColor(18);
+    }
+    else {
+        msg[2]->SetColor(7);
+    }
+    sprintf(s0, "%5d", num);
+    strcpy(s1, (char*)s0);
+    SetWinPos(msg[2], x + 182, y + 20);
+    SetKanjiType(msg[2], 1);
+    msg[2]->Disp(s1);
+    SetKanjiType(msg[2], 0);
+    if (helpDisp && sel == 0) {
+        if (!countOver) {
+            sprintf(s0, "%d", num);
+            strcpy(s1, (char*)s0);
+            strcat(s1, bookCnt0);
+            strcpy(help, bookEncountMsg);
+            strcat(help, s1);
+            strcat(help, bookEncountMsg2);
+            BookHelp70.str[3] = help;
+            if (!msgDispFlag) {
+                ccMsg->DispMsg(&BookHelp70, 0);
+            }
+        }
+        else if (!wait) {
+            BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
+            if (!msgDispFlag) {
+                ccMsg->DispMsg(&BookCounterStopHelpMsg, 0);
+            }
+        }
+    }
+    if (sel == 1) {
+        curX = x;
+        curY = y + 40;
+    }
+    num = saveData->fountainCount[1];
+    checkValue[1] = CheckBookLimit(1, num);
+    SetWinPos(msg[3], x, y + 40);
+    if (countOver) {
+        msg[3]->SetColor(18);
+    }
+    else {
+        msg[3]->SetColor(7);
+    }
+    msg[3]->Disp(bookGranpa);
+    sprintf(s0, "%5d", num);
+    strcpy(s1, (char*)s0);
+    SetWinPos(msg[4], x + 182, y + 40);
+    SetKanjiType(msg[4], 1);
+    if (countOver) {
+        msg[4]->SetColor(18);
+    }
+    else {
+        msg[4]->SetColor(7);
+    }
+    msg[4]->Disp(s1);
+    SetKanjiType(msg[4], 0);
+    if (helpDisp && sel == 1) {
+        if (!countOver) {
+            sprintf(s0, "%d", num);
+            strcpy(s1, (char*)s0);
+            strcat(s1, bookCnt0);
+            strcpy(help, bookEncountMsg);
+            strcat(help, s1);
+            strcat(help, bookEncountMsg2);
+            BookHelp71.str[3] = help;
+            if (!msgDispFlag) {
+                ccMsg->DispMsg(&BookHelp71, 0);
+            }
+        }
+        else if (!wait) {
+            BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
+            if (!msgDispFlag) {
+                ccMsg->DispMsg(&BookCounterStopHelpMsg, 0);
+            }
+        }
+    }
+    if (sel == 2) {
+        curX = x;
+        curY = y + 80;
+    }
+    num = saveData->symbolCount;
+    checkValue[2] = CheckBookLimit(2, num);
+    SetWinPos(msg[5], x, y + 80);
+    if (countOver) {
+        msg[5]->SetColor(18);
+    }
+    else {
+        msg[5]->SetColor(7);
+    }
+    msg[5]->Disp(bookSymbl);
+    sprintf(s0, "%5d", num);
+    strcpy(s1, (char*)s0);
+    SetWinPos(msg[6], x + 182, y + 80);
+    SetKanjiType(msg[6], 1);
+    if (countOver) {
+        msg[6]->SetColor(18);
+    }
+    else {
+        msg[6]->SetColor(7);
+    }
+    msg[6]->Disp(s1);
+    SetKanjiType(msg[6], 0);
+    if (helpDisp && sel == 2) {
+        if (!countOver) {
+            sprintf(s0, "%d", num);
+            strcpy(s1, (char*)s0);
+            strcat(s1, bookCnt0);
+            strcpy(help, bookCnt1);
+            strcat(help, s1);
+            strcat(help, bookCnt2);
+            BookHelp72.str[3] = help;
+            if (!msgDispFlag) {
+                ccMsg->DispMsg(&BookHelp72, 0);
+            }
+        }
+        else if (!wait) {
+            BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
+            if (!msgDispFlag) {
+                ccMsg->DispMsg(&BookCounterStopHelpMsg, 0);
+            }
+        }
+    }
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit5297_6A4F78);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Disp08__4BOOKFv);
 void ccThBookDelete(void*)
