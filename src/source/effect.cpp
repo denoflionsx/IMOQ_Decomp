@@ -3927,12 +3927,10 @@ ccEffect* effHugeFlareRing(float* pos, int col)
     return eff;
 }
 
-#ifdef NON_MATCHING
-// Retail schedules the life constant between the result clear and controller load.
 ccEffect* effStackRangeRing(float* pos, int range)
 {
+    ccEffect* eff = 0;
     int life = 9;
-    ccEffect* eff;
 
     eff = AllocEffect(172);
     if (eff) {
@@ -3971,9 +3969,6 @@ ccEffect* effStackRangeRing(float* pos, int range)
     }
     return eff;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effStackRangeRing__FPfi);
-#endif
 
 ccEffect* effAfterDrain(ccChar* target, int size)
 {
