@@ -283,8 +283,10 @@ public:
     /* 0xC0 */ sceVu0FVECTOR color;
     /* 0xD0 */ sceVu0FVECTOR dirc;
 
+#if defined(LIBCC3D_IMPL) || defined(CCDIRECTLIGHT_API)
     ccDistantLight();
     void Init(ccLightChunk* c);
+#endif
     void GetDirc(float* d);
 #ifdef LIBCC3D_IMPL
     ccDistantLight(ccLightChunk* c)
