@@ -3019,3 +3019,8 @@ fallback with explicit byte types. Allocation callers inline
 the nested member, and retail hoists the controller pointer as the inline's `this`.
 The controller pointers, guard-entry table and stop flag remain assembly-owned
 small BSS and BSS.
+
+The four crush helpers keep their fragment count, radius and speed in saved registers
+across calls; an `opt_propagation off` region reproduces that, as in `ccThCamera`.
+Their direction clears with the codebase's `*(u_long128*)` quadword store. An
+aggregate initializer instead copies a zero pool from a compiler static.
