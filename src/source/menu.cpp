@@ -5271,7 +5271,6 @@ void ccMenuCtrl::SpcMenu()
         break;
     }
 }
-#ifdef NON_MATCHING
 // Talks to a town player character. IDs 66..79 trade, opening on a random trade list that
 // still has stock; IDs 30..65 only chat.
 void ccMenuCtrl::PcMenu()
@@ -5279,8 +5278,8 @@ void ccMenuCtrl::PcMenu()
     ccMenuList* ml;
     int tf;
     ccEvMsgData* msg;
-    ccCharBaseParam* base;
     ccEvMsgData** msgp;
+    ccCharBaseParam* base;
     int i;
 
     ml = &menuList[menu];
@@ -5376,9 +5375,6 @@ void ccMenuCtrl::PcMenu()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PcMenu__10ccMenuCtrlFv);
-#endif
 // Talks to the targeted NPC, closing when the talk ends, the target is lost or a battle starts.
 void ccMenuCtrl::NpcMenu()
 {
