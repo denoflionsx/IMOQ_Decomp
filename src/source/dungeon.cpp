@@ -4206,7 +4206,8 @@ void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
     }
     idx = roomdata->index;
     if (idx >= 15) {
-        ccHalt();
+        // An asm trap: retail reuses the level load across it.
+        asm { sw zero, 0(zero); nop }
     }
     ret = EventRoomType(edit, level, idx);
     if (ret == 0) {
@@ -4225,6 +4226,8 @@ void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
     else {
         roomsize = 16;
     }
+    // Retail keeps this center in saved float registers until the two pos stores and never writes it to p here;
+    // its DWARF lists no float local for it.
     p[0] = blocksize * (roomdata->x + roomsize / 2);
     p[1] = blocksize * (roomdata->y + roomsize / 2);
     direc = roomdata->dirc;

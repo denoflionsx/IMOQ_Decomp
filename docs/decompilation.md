@@ -3336,6 +3336,13 @@ use and the pragma, the draft differs only where retail keeps the first exit-bit
 read in the counter's register. A unit cut down to its declarations and one
 function reproduces these decisions and makes the optimizer log practical.
 
+`MakeRoom(ROOMDATA*, ...)` traps a bad room index with an asm block; a C null store
+makes the inlined event-room lookup reload `level`, which retail reuses from the
+floor test. Retail also computes the room center into `f20`/`f21` ahead of the
+loop and stores it only at the two `pos` writes. Two float locals reproduce
+that code, down to the frame size, but retail's DWARF lists no such locals, so
+the draft keeps the center in `p` and stays guarded.
+
 `DUNGEON::SetLight`'s draft is structurally exact and reproduces retail's DWARF
 locals; 37 saved-register differences remain. Its retail-only locals are dead
 stores: `coord` is read from the search table at the top of each iteration, which
