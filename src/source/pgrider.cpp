@@ -187,6 +187,7 @@ static void ccThPuccigusoDelete(void*)
     }
 }
 
+#ifdef NON_MATCHING
 void ccPuccigusoStart(int num)
 {
     ccTscb* fTscb;
@@ -203,16 +204,13 @@ void ccPuccigusoStart(int num)
         pgDIN = 0;
         camTypeLock = 1;
         ccPgBgmInit();
-        struct zzSq_0 {
-            int a;
-        };
         fd = scFadeDef->EntryFade(10, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 384.0f);
         while (scFadeDef->CheckFade(fd)) {
             ccBreathThread(1);
         }
         ccSpcSleep();
         for (i = 0; i < 5; i++) {
-            sp = ccSpcGetCharPtr(i);
+            sp = static_cast<ccSpcChar*>(ccSpcGetCharPtr(i));
             if (sp && sp->partyFlag == 1) {
                 sp->bodyHit.HitDisable();
                 sp->ClearConditionEffect();
@@ -232,6 +230,9 @@ void ccPuccigusoStart(int num)
         ccBgmPlay(0);
     }
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgrider", ccPuccigusoStart__Fi);
+#endif
 
 static void ccPuccigusoExit()
 {
@@ -260,7 +261,7 @@ static void ccPuccigusoExit()
             sceVu0CopyVector(p, plw.pw->pos);
             sceVu0CopyVector(d, plw.pw->dirc);
             for (i = 0; i < 5; i++) {
-                sp = ccSpcGetCharPtr(i);
+                sp = static_cast<ccSpcChar*>(ccSpcGetCharPtr(i));
                 if (sp && sp->partyFlag == 1) {
                     if (sp->condition.dead == 0) {
                         sp->bodyHit.HitEnable();
@@ -768,6 +769,7 @@ void ccPucciguso::PawSmoke(float d, int mask)
     effSmoke(p, s, sc, li, c, 0x200, 0x20);
 }
 
+#ifdef NON_MATCHING
 void ccPucciguso::DrawPG()
 {
     float rate;
@@ -836,6 +838,9 @@ void ccPucciguso::DrawPG()
     ccDrawEnv::active->ResetFogBlend();
     worldman->SetActiveLayer(0);
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgrider", DrawPG__11ccPuccigusoFv);
+#endif
 
 inline void ccPuccigusoNote(ccPucciguso* pg, ccAnmNote* note)
 {

@@ -773,6 +773,14 @@ A chained store can preserve the local's register: `_AnimateForward` uses
 `frameNow = (fdec >>= 8)`. Separate assignments put the shifted value in a
 temporary instead.
 
+The compiler fixes the operand order of commutative `mult`, `addu`, and `mul.s`
+instructions, so swapping source operands changes nothing. If retail keeps every
+intermediate of an expression in its destination's register while ours uses
+temporaries, and the operands of those instructions come out swapped, the source
+assigned each step to the destination. `CalcBattleDamage` matched only with
+`dmg = d0 * d0 / (d1 * 2); dmg *= hit; dmg /= 100;` and with its sums and rate
+scaling as separate assignments.
+
 Retail DWARF lists a block's locals in reverse declaration order. Drafts that copy
 the DWARF order get registers and stack slots in the opposite rotation; reversing the
 declarations fixed sndlib's `ccSeOn3D`, `calcVel` and `ccSqFade`, player's `P2WPos`
@@ -2840,8 +2848,9 @@ delay-slot receiver loads restored before interpreting m2c output.
 The drafts cover versioned chunks, forward/reverse frame scanning, sparse seeks,
 PCM uploads, collision polygons, shared materials, and bone/parent binding.
 The skinned-model decoder constructs VIF/GIF packets in batches constrained by
-VU memory. Its `mc03b`/`mc03m` entry references still need a mapping to the VU
-program exports before that draft can link; they are not main-memory pointers.
+VU memory. Its VU1 microprogram entry points link as absolute addresses (`D_20C8`,
+`D_2198`, `D_26F0`, `D_27D0`), as libcc3d's do; they are not main-memory pointers.
+The match depends on grouping each packet-size sum as retail evaluates it.
 
 EnemyD's `moveED`, `moveEDD`, and `exclusive` remain guarded for float argument
 scheduling. `exclusive` matches with both movement bodies compiled but differs
@@ -2849,12 +2858,11 @@ with their assembly placeholders.
 
 ### Shared character parameters and damage
 
-`source/common.cpp` reconstructs all 59 native bodies. Its partial integration
-links 58 compiler-exact functions; `CalcBattleDamage` remains guarded. Parameter layouts
-agree with the matched enemy, boss, player, skill, and party callers. The native
-experience table and saved-condition BSS remain assembly-owned. The partial
-object owns four fallback jump tables and three reconstructed switch tables,
-retaining all seven in retail order.
+`source/common.cpp` reconstructs all 59 native bodies and links each as
+compiler-exact source. Parameter layouts agree with the matched enemy, boss,
+player, skill, and party callers. The native experience table and
+saved-condition BSS remain assembly-owned. The object retains its seven switch
+jump tables in retail order.
 
 `ccExpDistributor` keeps separate locals for active and saved party members.
 Its erosion update, party-member/mask accessors, and experience adder are
@@ -2868,8 +2876,12 @@ battle-ability, attribute, and tolerance copies. Saved conditions use a table-ba
 pointer with the character ID as an index, rather than a precomputed element
 pointer; the native debug records and address formation support that distinction.
 
-The damage draft retains separate physical and magical paths, exceptional-defense
+`CalcBattleDamage` retains separate physical and magical paths, exceptional-defense
 checks, elemental recovery, protection break timers, and physical-hit effects.
+Base, total, and protection damage accumulate in their destination one step at a
+time, and the hit-effect block reads the attacker's conditions through
+`ConditionOf`. Retail debug records put `con` in `$v0`, which matches an
+accessor result that copy propagation removes.
 Physical boss protection damage clamps before the floating-point multiplier;
 the other protection paths clamp afterward. The invincibility path tests the
 target's flag but compares the attacker's chance, as retail does.
@@ -2880,6 +2892,22 @@ uses categories 10 through 15 from the high halfword. m2c loses the item-table
 assignments when the switch's uninitialized default reaches its join, so those
 assignments are restored from the native branches. The AI remote-command call
 retains its native member symbol pending a shared AI interface declaration.
+
+### SPC spawning
+
+`ccSPC::Reboot` and `inviteSpc` retain the low 16 bits of the character ID
+across spawning and AI allocation. `ccAIEntry` and `ccAI` occupy `0xFC` and
+`0x260` bytes. `ccSpcGetCharPtr` returns `ccChar*`; SPC callers downcast it.
+
+`LoadRegistry`, `RegistryIDOf`, `LoadSpcEquipment`, and `ccAI::SetLevelOld`
+are inferred inline APIs; their names are ours. The scoped `auto_inline off`
+on `SetParty` preserves its out-of-line call while its explicit helpers still
+inline. Both spawning functions reproduce all ten retail parameter/local records.
+
+`pgrider` keeps `ccPuccigusoStart` and `DrawPG` guarded. The start draft no
+longer contains the unused struct that influenced floating-point scheduling.
+With the corrected SPC getter type, `DrawPG` differs in camera-distance argument
+order. Neither draft counts toward progress.
 
 ### Saved games, inventory, and town trades
 
@@ -2915,12 +2943,17 @@ overwriting the start of the adjacent fountain records.
 ### Boss effect integration
 
 `source/bosseff.cpp` reconstructs all 214 native bodies. Its partial integration
-links 141 compiler-exact functions and retains 73 guarded drafts. Both the raw
-compiler comparison and the mwccgap placeholder compilation preserve the 141
-matches. Writable initializer tables and the ordered string pool remain assembly
-fallbacks, with explicit byte types preventing short asset names from becoming
-false pointer relocations. The three switch tables remain paired with their
+links 144 compiler-exact functions and retains 70 guarded drafts. Both the raw
+compiler comparison and the mwccgap placeholder compilation preserve the matches.
+Writable initializer tables and most strings remain assembly fallbacks, with
+explicit byte types preventing short asset names from becoming false pointer
+relocations. The three switch tables remain paired with their
 function fallbacks.
+
+`SetThreadCleanup`, `BossEffectTable`, and `FlashScreen` are inferred inline APIs;
+their names are ours. The thread-name literal is source-owned, with its preceding
+fallbacks declared before the thread definition to preserve retail order. The
+three recovered functions reproduce all eight retail parameter/local records.
 
 The manager pointer, shared boss camera pointer, and blur callback's local static
 state are source-owned small BSS in main, in retail order. Vtables and the two

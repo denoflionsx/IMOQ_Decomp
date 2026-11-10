@@ -36,7 +36,10 @@
 class ccAIEntry {
 public:
     /* 0x00 */ short id;
+    /* 0x02 */ char unk_002[0xFA];
 }; /* size 0xfc */
+
+typedef char check_size_ccAIEntry[sizeof(ccAIEntry) == 0xFC ? 1 : -1];
 
 class ccAI {
 public:
@@ -47,17 +50,22 @@ public:
     /* 0x000 bit 4 */ unsigned char remoteFlag : 1;
     /* 0x000 bit 5 */ unsigned char goBackFlag : 1;
     /* 0x000 bit 6 */ unsigned char inviteFlag : 1;
-    /* 0x001 */ char unk_001[0x17]; // not reconstructed yet
+    /* 0x001 */ char unk_001[0x17];
     /* 0x018 */ ccChar* bodyPtr;
-    /* 0x01C */ char unk_01C[0x64]; // not reconstructed yet
+    /* 0x01C */ char unk_01C[0x64];
     /* 0x080 */ signed short arrivalChatCnt;
-    /* 0x082 */ char unk_082[0x4]; // not reconstructed yet
+    /* 0x082 */ char unk_082[0x4];
     /* 0x086 */ signed short actType;
-    /* 0x088 */ char unk_088[0x2E]; // not reconstructed yet
+    /* 0x088 */ char unk_088[0x2E];
     /* 0x0B6 */ signed short levelOld;
-    /* 0x0B8 */ char unk_0B8[0x38]; // not reconstructed yet
+    /* 0x0B8 */ char unk_0B8[0x38];
     /* 0x0F0 */ ccNavi navi;
     /* 0x160 */ ccAIEntry sysMsg;
+
+    void SetLevelOld(int level)
+    {
+        levelOld = level;
+    }
 
     ccAI(int id);
     void ChangeMode(int mode, int f);
@@ -65,7 +73,9 @@ public:
     void ManualMode();
     void ChatMessageEquipOK();
     void ChatMessageEquipNOT(int type);
-};
+}; /* size 0x260 */
+
+typedef char check_size_ccAI[sizeof(ccAI) == 0x260 ? 1 : -1];
 
 // The name is ours.
 inline void StopLattice(ccLattice* l)
@@ -1164,6 +1174,8 @@ inline void SetPartyMemberChar(int index, ccChar* character)
     ccPartyManager.memberChar[index] = character;
 }
 
+#pragma push
+#pragma auto_inline off
 void ccSPC::SetParty()
 {
     int i;
@@ -1183,6 +1195,7 @@ void ccSPC::SetParty()
         }
     }
 }
+#pragma pop
 void ccGetStartPositions(int f1, int f2, int f3)
 {
     STPOS* sp = StartPos;
@@ -1225,32 +1238,43 @@ void ccGetStartPositions(int f1, int f2, int f3)
         }
     }
 }
-#ifdef NON_MATCHING
-// Retail keeps &registry[i].charPtr and the raw id in saved registers; allocation differs.
+// Inferred registry loader.
+inline void LoadRegistry(ccSPC* manager, int listNum)
+{
+    ccSPCRegistry* rp;
+
+    rp = &manager->registry[listNum];
+    rp->body = 0;
+    rp->weapon = 0;
+    rp->body = ccStream::GetCCSAdrs(ccGetCharParam(rp->id)->base.ccsname);
+    rp->equip = ccGetCharParam(rp->id)->equipment;
+    rp->weapon = ccStream::GetCCSAdrs(ccGetJobWeaponParam(ccGetCharParam(rp->id)->job, rp->equip.weapon)->ccsname);
+}
+
+// Inferred registry ID accessor.
+inline int RegistryIDOf(ccSPC* manager, int listNum)
+{
+    return manager->registry[listNum].id;
+}
+
 void ccSPC::Reboot()
 {
-    ccAI* ap;
     int i;
-    ccSpcChar* sp;
-    ccSPCRegistry* rp;
     int spcID;
+    ccSpcChar* sp;
+    ccAI* ap;
 
     for (i = 0; i < 5; i++) {
-        rp = &registry[i];
-        spcID = rp->id;
+        spcID = RegistryIDOf(this, i);
         if (spcID != -1) {
-            rp->charPtr = 0;
-            rp->body = 0;
-            rp->weapon = 0;
-            rp->body = ccStream::GetCCSAdrs(ccGetCharParam(rp->id)->base.ccsname);
-            rp->equip = ccGetCharParam(rp->id)->equipment;
-            rp->weapon = ccStream::GetCCSAdrs(ccGetJobWeaponParam(ccGetCharParam(rp->id)->job, rp->equip.weapon)->ccsname);
-            sp = ccSpcStart[(unsigned short)spcID](i, 0);
-            rp->charPtr = sp;
-            ap = new ccAI((unsigned short)spcID);
+            registry[i].charPtr = 0;
+            LoadRegistry(this, i);
+            sp = ccSpcStart[spcID & 0xFFFF](i, 0);
+            registry[i].charPtr = sp;
+            ap = new ccAI(spcID & 0xFFFF);
             sp->ai = ap;
             sp->ai->bodyPtr = sp;
-            sp->ai->levelOld = sp->base->level;
+            sp->ai->SetLevelOld(sp->base->level);
             sp->ai->ChangeMode(1, 1);
             if (ccSpcManager.registry[sp->SpcListNum].bootParam & 4) {
                 sp->ai->ManualMode();
@@ -1259,9 +1283,7 @@ void ccSPC::Reboot()
     }
     SetParty();
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", Reboot__5ccSPCFv);
-#endif
+
 void ccSPC::DeleteNoPartyMember()
 {
 }
@@ -1441,7 +1463,7 @@ unsigned char ccSpcConditionEffectSW()
 {
     return spcConditionEffectFlag;
 }
-ccSpcChar* ccSpcGetCharPtr(int n)
+ccChar* ccSpcGetCharPtr(int n)
 {
     return ccSpcManager.registry[n].charPtr;
 }
@@ -1457,29 +1479,34 @@ inline ccStream* LoadBodyCcs(int spcID)
     return ccStream::GetCCSAdrs(ccGetCharParam((unsigned short)spcID)->base.ccsname);
 }
 
-#ifdef NON_MATCHING
-// Retail keeps (unsigned short)spcID in a saved register across the start call.
 #pragma push
-#pragma inline_depth(4)
+#pragma inline_depth(2)
+// Inferred equipment loader.
+inline void LoadSpcEquipment(int spcID, int listNum)
+{
+    ccSPCRegistry* rp;
+
+    rp = &ccSpcManager.registry[listNum];
+    rp->body = LoadBodyCcs(spcID);
+    ccSpcManager.ChangeHelmet(listNum, ccGetCharParam(rp->id)->equipment.head);
+    ccSpcManager.ChangeArmor(listNum, ccGetCharParam(rp->id)->equipment.body);
+    ccSpcManager.ChangeGlove(listNum, ccGetCharParam(rp->id)->equipment.arm);
+    ccSpcManager.ChangeBoots(listNum, ccGetCharParam(rp->id)->equipment.leg);
+    ccSpcManager.ChangeWeapon(listNum, ccGetCharParam(rp->id)->equipment.weapon);
+}
+
 ccChar* inviteSpc(int spcID)
 {
-    ccAI* ap;
-    ccSpcChar* sw;
-    int angle;
     int listNum;
-    ccSPCRegistry* rp;
+    int angle;
+    ccSpcChar* sw;
+    ccAI* ap;
 
     listNum = ccSpcManager.CheckSpc(spcID);
     if (listNum == -1) {
         listNum = ccSpcManager.EntrySpc(spcID);
         if (listNum != -1) {
-            rp = &ccSpcManager.registry[listNum];
-            rp->body = LoadBodyCcs(spcID);
-            ccSpcManager.ChangeHelmet(listNum, ccGetCharParam(rp->id)->equipment.head);
-            ccSpcManager.ChangeArmor(listNum, ccGetCharParam(rp->id)->equipment.body);
-            ccSpcManager.ChangeGlove(listNum, ccGetCharParam(rp->id)->equipment.arm);
-            ccSpcManager.ChangeBoots(listNum, ccGetCharParam(rp->id)->equipment.leg);
-            ccSpcManager.ChangeWeapon(listNum, ccGetCharParam(rp->id)->equipment.weapon);
+            LoadSpcEquipment(spcID, listNum);
         }
         if (listNum == -1) {
             return 0;
@@ -1491,13 +1518,13 @@ ccChar* inviteSpc(int spcID)
         StartPos[listNum].pos[3] = 1.0f;
         StartPos[listNum].dirc[2] = DEG2RAD(RAD2DEG(StartPos[listNum].dirc[2]) + 0x8000);
         ccSpcManager.registry[listNum].partyFlag = 1;
-        sw = ccSpcStart[(unsigned short)spcID](listNum, 0);
+        sw = ccSpcStart[spcID & 0xFFFF](listNum, 0);
         ccSpcManager.registry[listNum].charPtr = sw;
-        if ((unsigned short)spcID != 0) {
-            ap = new ccAI((unsigned short)spcID);
+        if ((spcID & 0xFFFF) != 0) {
+            ap = new ccAI(spcID & 0xFFFF);
             sw->ai = ap;
             sw->ai->bodyPtr = sw;
-            sw->ai->levelOld = sw->base->level;
+            sw->ai->SetLevelOld(sw->base->level);
             sw->ai->ChangeMode(1, 1);
             if (ccSpcManager.registry[sw->SpcListNum].bootParam & 4) {
                 sw->ai->ManualMode();
@@ -1509,7 +1536,7 @@ ccChar* inviteSpc(int spcID)
     }
     else {
         ccSpcManager.registry[listNum].partyFlag = 1;
-        sw = ccSpcManager.registry[listNum].charPtr;
+        sw = static_cast<ccSpcChar*>(ccSpcGetCharPtr(listNum));
         if (sw != 0) {
             if (sw->partyFlag == -2) {
                 sw->recallFlag = 1;
@@ -1526,9 +1553,7 @@ ccChar* inviteSpc(int spcID)
     return sw;
 }
 #pragma pop
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", inviteSpc__Fi);
-#endif
+
 void disbandSpc(int spcID)
 {
     int n = ccSpcManager.CheckSpc(spcID);
