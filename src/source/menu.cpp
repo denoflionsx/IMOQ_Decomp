@@ -5,10 +5,13 @@
 #include "source/ccSaveData.h"
 #include "source/common.h"
 #include "source/dtmenu.h"
+#include "source/entctrl.h"
 #include "source/event.h"
 #include "source/filelib.h"
+#include "source/gamectrl.h"
 #include "source/mother.h"
 #include "source/party.h"
+#include "source/player.h"
 #include "source/sndlib.h"
 #include "source/spcchar.h"
 #include "source/world_man.h"
@@ -30,6 +33,8 @@ public:
 extern ccMenuList menuList[89];
 extern ccFileList flGtHackMenu;
 extern int compulsionGameOver;
+extern ccChar* cmndTarget;
+extern int cmndTargetFix;
 
 void fontOnFlip();
 void fontOffFlip();
@@ -386,7 +391,69 @@ int ccMenuCtrl::CheckMenuType()
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", Select__10ccMenuCtrlFiii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SelectScr__10ccMenuCtrlFiii);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SelectXY__10ccMenuCtrlFiiiiiii);
+// Moves the list's sx/sy with the pad inside [x0, x1] x [y0, y1]. lim bit 0 clamps x and bit 1
+// clamps y; otherwise the value wraps. Returns bit 0 for a vertical and bit 1 for a horizontal move.
+int ccMenuCtrl::SelectXY(int x0, int x1, int y0, int y1, int lim, int xs, int ys)
+{
+    ccMenuList* ml;
+    int ret;
+
+    ml = &menuList[menu];
+    ret = 0;
+    if (ccSys->pad[0].repeat & 0x4000) {
+        ret = 1;
+        ccSeOn(17);
+        ml->sy += ys;
+        if (ml->sy > y1) {
+            if (lim & 2) {
+                ml->sy = y1;
+            }
+            else {
+                ml->sy = y0;
+            }
+        }
+    }
+    else if (ccSys->pad[0].repeat & 0x1000) {
+        ret = 1;
+        ccSeOn(17);
+        ml->sy -= ys;
+        if (ml->sy < y0) {
+            if (lim & 2) {
+                ml->sy = y0;
+            }
+            else {
+                ml->sy = y1;
+            }
+        }
+    }
+    if (ccSys->pad[0].repeat & 0x2000) {
+        ret |= 2;
+        ccSeOn(17);
+        ml->sx += xs;
+        if (ml->sx > x1) {
+            if (lim & 1) {
+                ml->sx = x1;
+            }
+            else {
+                ml->sx = x0;
+            }
+        }
+    }
+    else if (ccSys->pad[0].repeat & 0x8000) {
+        ret |= 2;
+        ccSeOn(17);
+        ml->sx -= xs;
+        if (ml->sx < x0) {
+            if (lim & 1) {
+                ml->sx = x0;
+            }
+            else {
+                ml->sx = x1;
+            }
+        }
+    }
+    return ret;
+}
 void ccMenuCtrl::SetMenuFace(int code)
 {
     int num;
@@ -571,7 +638,43 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemBoxMenu__10ccMenuCtrlFv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit13904);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TrapBoxMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SymbolMenu__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", VirusMenu__10ccMenuCtrlFv);
+// Collects the virus core from the targeted object, then shows it as an obtained item.
+void ccMenuCtrl::VirusMenu()
+{
+    ccEntryParam* ent;
+
+    switch (proccess) {
+    case 0:
+        cmndTargetFix = 1;
+        itemNum = -1;
+        if (cmndTarget) {
+            cmndTarget->EntryAffect(plw.pw, 11, 0, 0, 0);
+            ent = &((ccEntryObj*)cmndTarget)->entParam;
+            itemNum = ent->param[1];
+        }
+        ccChangeCmndTarget(0);
+        waitCount = 0;
+        proccess++;
+        break;
+    case 1:
+        if (waitCount++ > 20) {
+            if (!still) {
+                bgStatus = 1;
+                mode = 0;
+                ccSleepAllThread();
+                StillOn();
+            }
+            proccess++;
+        }
+        break;
+    case 2:
+        if (itemNum < 0) {
+            itemNum = 0xF0000;
+        }
+        ChangeMenu(29);
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemObjMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TrapObjMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemIdolMenu__10ccMenuCtrlFv);
