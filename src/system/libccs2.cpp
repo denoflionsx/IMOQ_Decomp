@@ -2750,7 +2750,6 @@ void ccStream::DecodeF_Material()
     }
 }
 
-#ifdef NON_MATCHING
 void ccStream::DecodeF_Morpher()
 {
     class S {
@@ -2765,12 +2764,12 @@ void ccStream::DecodeF_Morpher()
     ccModel* targetModel;
     readBuff->ReadStruct(&s->f, sizeof(s->f));
     tnum = s->f.targetNum;
-    morpher = static_cast<ccMorpher*>(SubstOf(this, s->f.myID));
+    morpher = (ccMorpher*)SubstOf(this, s->f.myID);
     if (morpher) {
         num = 0;
         for (i = 0; i < tnum; i++) {
             readBuff->ReadStruct(&s->t, sizeof(s->t));
-            targetModel = static_cast<ccModel*>(SubstOf(this, s->t.targetID));
+            targetModel = (ccModel*)SubstOf(this, s->t.targetID);
             if (targetModel) {
                 morpher->SetTarget(targetModel, s->t.blendRate, num++);
             }
@@ -2783,9 +2782,6 @@ void ccStream::DecodeF_Morpher()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", DecodeF_Morpher__8ccStreamFv);
-#endif
 
 void ccStream::DecodeF_Shadow()
 {
