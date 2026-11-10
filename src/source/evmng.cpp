@@ -615,6 +615,17 @@ inline void SetBgColor(ccSystem* sys, unsigned int color)
     *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
 }
 
+inline ccCharBaseParam* ccChar::GetBaseParam()
+{
+    return base;
+}
+
+// Inferred indexed target accessor; the name is ours.
+static inline ccEvTarget* EventTarget(ccEvent* event, int index)
+{
+    return &event->target[index];
+}
+
 // Follows the matched SPC and town-character accessors.
 static inline int RegistryIDOf(ccSPC* manager, int listNum)
 {
@@ -5872,7 +5883,6 @@ int ccEvent::CheckAreaCode(signed short c0, signed short c1, signed short c2)
     return ret;
 }
 
-#ifdef NON_MATCHING
 int ccEvent::CheckOperate(int num, int flag)
 {
     int ret;
@@ -5890,9 +5900,9 @@ int ccEvent::CheckOperate(int num, int flag)
         }
         if (num == 9 && cmndTarget) {
             operateTarget = cmndTarget;
-            b = operateTarget->base;
+            b = operateTarget->GetBaseParam();
             for (i = 0; i < 16; i++) {
-                t = &target[i];
+                t = EventTarget(this, i);
                 if ((b->type & (1 << t->type)) && b->id == t->code) {
                     ret = 0;
                     break;
@@ -5902,9 +5912,6 @@ int ccEvent::CheckOperate(int num, int flag)
     }
     return ret;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", CheckOperate__7ccEventFii);
-#endif
 
 void ccEvent::AddOperate(int num, int except, int sf)
 {
