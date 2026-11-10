@@ -3163,7 +3163,7 @@ constructor's inline definition is kept separate from the shared class declarati
 
 `source/evmng.cpp` reconstructs all 51 native bodies, including the event
 condition reader and the 166-command execution loop. Its partial integration
-links 16 compiler-exact functions (1,972 retail bytes) and retains 35 guarded
+links 21 compiler-exact functions (3,032 retail bytes) and retains 30 guarded
 drafts. Compiler-only and mwccgap placeholder comparisons independently
 preserve the selected matches. The linked main image also matches retail.
 
@@ -3174,6 +3174,11 @@ local branch targets remain paired with its assembly fallback. Writable
 message tables, small-data string pointers, and static initialization remain
 assembly-owned. Existing overlay imports and guarded cross-image calls still
 need relocation recovery before claiming shiftability.
+
+The event-position and event-point insertion loops leave through `break`,
+which preserves their trailing branch target. Both camera controllers test
+the interpolation rate directly; an explicit comparison against `0.0f`
+changes the second test's floating-point register assignment.
 
 The local actor views retain the AI, merchant, and root-town fields supported
 by retail layouts. The shared event and menu declarations are scoped to this
