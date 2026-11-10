@@ -107,6 +107,11 @@ static inline void SetKanji(ccKanji* k, char* str)
 }
 
 // Inferred inline APIs; the names are ours. One- and two-line information windows.
+static inline void OpenTalk(ccEvMsgData* m, char* name)
+{
+    ccMsg->Open(m, name, -1, -1);
+}
+
 static inline void OpenInfo1(char* m0)
 {
     ccMsg->OpenInfo(m0, 0, 0, 0, -1, -1);
@@ -1082,7 +1087,41 @@ void ccMenuCtrl::StrwinMenu()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", StrwinMenuDisp__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SpcMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PcMenu__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", NpcMenu__10ccMenuCtrlFv);
+// Talks to the targeted NPC, closing when the talk ends, the target is lost or a battle starts.
+void ccMenuCtrl::NpcMenu()
+{
+    ccCharBaseParam* base;
+    ccEvMsgData* msg;
+
+    switch (proccess) {
+    case 0:
+        if (ccCheckTarget(cmndTarget)) {
+            base = cmndTarget->base;
+            if (base->msg) {
+                cmndTarget->EntryAffect(plw.pw, 15, 0, 0, 0);
+                msg = (ccEvMsgData*)base->msg;
+                OpenTalk(msg, cmndTarget->base->name);
+            }
+            else {
+                CloseMenu();
+            }
+        }
+        else {
+            CloseMenu();
+        }
+        proccess++;
+        break;
+    case 1:
+        if (!ccCheckTarget(cmndTarget) || game->inBattle) {
+            CloseMenu();
+            ccMsg->Close();
+        }
+        else if (ccMsg->Check(1)) {
+            CloseMenu();
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", VenderMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", RecorderMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", FairyshopMenu__10ccMenuCtrlFv);
