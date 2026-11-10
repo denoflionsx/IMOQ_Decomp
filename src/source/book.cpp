@@ -1,10 +1,13 @@
+#define CCSAVEDATA_TRADE_COUNT
 #include "include_asm.h"
 #include "source/book.h"
 #include "source/enetable.h"
+#include "source/entctrl.h"
 #include "source/menu.h"
 #include "source/message.h"
 #include "source/mother.h"
 #include "source/sndlib.h"
+#include "source/spcchar.h"
 #include "system/fade.h"
 #include "system/syslayer_ctor.h"
 #include "system/sysview.h"
@@ -14,6 +17,7 @@
 #include "string.h"
 
 extern ccSprite* menuWin; // source/menuwin.cpp
+extern ccItemList tpcTradeList[][3][4];
 
 
 int book01CountLimit[6] = { 50, 150000, 100, 300000, 150, 450000 };
@@ -619,8 +623,150 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookHelp30);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookHelp40);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit5345);
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", SetCharInfo__FP8CHARINFO);
-static void SetCharInfo(CHARINFO* charinfo);
+// Inferred inline APIs; the names are ours.
+static inline int IsNpcEntered(ccEntryCtrl* ctrl, int id)
+{
+    int i;
+    ccEntryObj* obj;
+
+    obj = ctrl->npcHead;
+    for (i = 0; i < ctrl->npcNum; i++) {
+        if (obj->entParam.id == id) {
+            return 1;
+        }
+        obj = obj->next;
+    }
+    return 0;
+}
+
+static inline ccItemList* SpcTradeList(ccSaveData* s, int n)
+{
+    return s->spcTradeList[n];
+}
+
+static inline ccItemList* NpcTradeList(ccSaveData* s, int n)
+{
+    return s->npcTradeList[n];
+}
+
+static inline void ClearItem(ccItemList* item)
+{
+    item->id = -1;
+    item->category = -1;
+    item->num = -1;
+}
+
+// Fills the character list: 17 party characters, 36 NPCs and 14 traders.
+static void SetCharInfo(CHARINFO* charinfo)
+{
+    ccItemList* list;
+    ccSpcParam* spc;
+    ccNpcParam* npc;
+    int i;
+    int j;
+
+    for (i = 1; i < 18; i++) {
+        int iln;
+
+        spc = ccGetCharParam(i);
+        strcpy(charinfo->name, spc->base.name);
+        charinfo->tradeNum = saveData->CheckTradeCount(4, i);
+        if (charinfo->tradeNum == -1) {
+            charinfo->tradeNum = 0;
+        }
+        if (charinfo->tradeNum > 9999) {
+            charinfo->tradeNum = 9999;
+        }
+        charinfo->isOnline = ccSpcManager.CheckSpc(i);
+        charinfo->isFriend = saveData->partyMemberFlag & (1 << i);
+        if (charinfo->isFriend == 0 || charinfo->isFriend == -1) {
+            charinfo->tradeNum = 0;
+            charinfo->isFriend = -1;
+            strcpy(charinfo->name, hiddenName);
+        }
+        list = SpcTradeList(saveData, i - 1);
+        iln = 0;
+        for (j = 0; j < 16; j++) {
+            ClearItem(&charinfo->item[j]);
+            if (list[j].category >= 0 && list[j].id >= 0) {
+                memcpy(&charinfo->item[iln], &list[j], sizeof(ccItemList));
+                iln++;
+            }
+        }
+        charinfo->partyTime = saveData->partyTime[i - 1] / 60;
+        charinfo->present = saveData->spcPresent[i - 1];
+        charinfo->friendship = spc->friendship;
+        charinfo++;
+    }
+    for (i = 0; i < 36; i++) {
+        int iln;
+
+        npc = ccGetNpcParam(i + 30);
+        strcpy(charinfo->name, npc->base.name);
+        charinfo->tradeNum = saveData->CheckTradeCount(8, i + 30);
+        charinfo->isOnline = IsNpcEntered(g_entCtrl, i + 30);
+        charinfo->isFriend = charinfo->tradeNum;
+        if (charinfo->isFriend == 0) {
+            charinfo->isFriend = 1;
+        }
+        else if (charinfo->isFriend == -1) {
+            charinfo->tradeNum = 0;
+            charinfo->isFriend = -1;
+            strcpy(charinfo->name, hiddenName);
+        }
+        if (charinfo->tradeNum > 9999) {
+            charinfo->tradeNum = 9999;
+        }
+        list = NpcTradeList(saveData, i);
+        iln = 0;
+        for (j = 0; j < 16; j++) {
+            ClearItem(&charinfo->item[j]);
+            if (list[j].category >= 0 && list[j].id >= 0) {
+                memcpy(&charinfo->item[iln], &list[j], sizeof(ccItemList));
+                iln++;
+            }
+        }
+        charinfo->partyTime = 0;
+        charinfo->present = 0;
+        charinfo->friendship = 0;
+        charinfo++;
+    }
+    for (i = 0; i < 14; i++) {
+        int iln;
+
+        npc = ccGetNpcParam(i + 66);
+        strcpy(charinfo->name, npc->base.name);
+        charinfo->tradeNum = saveData->CheckTradeCount(8, i + 66);
+        charinfo->isOnline = IsNpcEntered(g_entCtrl, i + 66);
+        charinfo->isFriend = charinfo->tradeNum;
+        list = tpcTradeList[i][0];
+        if (charinfo->isFriend == 0) {
+            charinfo->isFriend = 1;
+        }
+        else if (charinfo->isFriend == -1) {
+            charinfo->tradeNum = 0;
+            charinfo->isFriend = -1;
+            strcpy(charinfo->name, hiddenName);
+        }
+        if (charinfo->tradeNum > 9999) {
+            charinfo->tradeNum = 9999;
+        }
+        for (j = 0; j < 16; j++) {
+            ClearItem(&charinfo->item[j]);
+        }
+        iln = 0;
+        for (j = 0; j < 3; j++) {
+            if (saveData->tpcTradeListSW[i][j]) {
+                memcpy(&charinfo->item[iln], &list[j * 4], sizeof(ccItemList));
+                iln++;
+            }
+        }
+        charinfo->partyTime = 0;
+        charinfo->present = 0;
+        charinfo->friendship = 0;
+        charinfo++;
+    }
+}
 // Writes num as four digits, blanking leading zeros.
 static void itoa(char* s0, int num)
 {
