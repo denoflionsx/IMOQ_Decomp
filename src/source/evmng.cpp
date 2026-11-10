@@ -682,6 +682,12 @@ static inline int RegistryIDOf(ccSPC* manager, int listNum)
     return manager->registry[listNum].id;
 }
 
+// Shared chunk lookup from matched area and town code.
+static inline void* GetChunk(ccStream* stream, char* name)
+{
+    return stream->GetChunkAdrsF(name, 0);
+}
+
 static inline ccDummyPosRotChunk* EventMarker(char* name)
 {
     return (ccDummyPosRotChunk*)worldman->roottown->ccs->GetChunkAdrsF(name, 0);
@@ -5375,7 +5381,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     break;
                 case 1:
                     if (game->GetField()) {
-                        dmy = (ccDummyPosRotChunk*)worldman->eventmap->ccs->GetChunkAdrsF(markerEvTbl[eos->marker], 0);
+                        dmy = (ccDummyPosRotChunk*)GetChunk(worldman->eventmap->ccs, markerEvTbl[eos->marker]);
                     }
                     else {
                         asm {
@@ -5385,7 +5391,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     }
                     break;
                 case 2:
-                    dmy = (ccDummyPosRotChunk*)worldman->dungeon[game->GetDungeon()]->ccs->GetChunkAdrsF(markerEvTbl[eos->marker], 0);
+                    dmy = (ccDummyPosRotChunk*)GetChunk(worldman->dungeon[game->GetDungeon()]->ccs, markerEvTbl[eos->marker]);
                     break;
                 }
                 SetEventPos(game->GetFloor(), game->GetBlock(), eos->posnum, dmy->rot[2], dmy->pos);
@@ -5618,7 +5624,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0xa3: {
             if (lv >= 2) {
-                game->inBattleDist = -1.0f;
+                game->SetInBattleDist(-1.0f);
                 AddOperate(14, 0, 0);
             }
             break;

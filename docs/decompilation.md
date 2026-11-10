@@ -3479,3 +3479,7 @@ references update the outer `code` before searching the registry.
 The executor and camera use the matched common-code `PartyMemberOf` reader
 for party characters. Its inline boundary preserves the direct load into a
 saved register when a movement command uses a negative member reference.
+
+The executor's field and dungeon marker lookups use `GetChunk`, following the
+matched area and town helper. Its battle reset uses the shared
+`ccGame::SetInBattleDist` inline already used by enemy code.
