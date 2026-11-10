@@ -3023,7 +3023,7 @@ overwriting the start of the adjacent fountain records.
 ### Boss effect integration
 
 `source/bosseff.cpp` reconstructs all 214 native bodies. Its partial integration
-links 199 compiler-exact functions and retains 15 guarded drafts. Both the raw
+links 200 compiler-exact functions and retains 14 guarded drafts. Both the raw
 compiler comparison and the mwccgap placeholder compilation preserve the matches.
 The 72-entry cinema-name table and its strings are source-owned with relocatable
 pointers. Cinema setup also owns its three field-specific CCS names. The remaining
@@ -3045,10 +3045,11 @@ cinema setup, light destructor, and final-photon draw reproduce all 13 retail
 parameter/local records. The thunder constructor retains the particle setup's
 `ff++, ff` idiom; MWCC passes adjacent force-field addresses in order.
 
-The death-effect and automatic-ring factories use a scoped `inline_depth(4)`
-to expand their constructors. `ccEffSamonRing::SetEnyFlg` is an inferred setter;
-its name is ours. The recovered model selector and wave factory share the
-assembly-owned asset-name pool through relocatable literal symbols.
+The eruption, death-effect, and automatic-ring factories use scoped
+`inline_depth(4)` settings to expand their constructors.
+`ccEffSamonRing::SetEnyFlg` is an inferred setter; its name is ours. The recovered
+model selector and wave factory share the assembly-owned asset-name pool through
+relocatable literal symbols.
 
 The inferred stream constructors take `const char*` asset names, consistent
 with `GetChunkAdrsF` and their inlined callers. Both laser-rain constructors
