@@ -1,10 +1,14 @@
+#define CCANM_HIT_DISABLE
 #include "include_asm.h"
 #include "source/field.h"
 #include "source/fieldmesh.h"
+#include "source/fobject.h"
 #include "source/fractal.h"
 #include "source/snow.h"
 #include "source/world.h"
 #include "source/world_man.h"
+#include "system/libcc3d.h"
+#include "system/libccs2.h"
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawKeyObjectOnMiniMap__5WORLDFiiPiPif);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawSubObjectOnMiniMap__5WORLDFiiPiPif);
@@ -1408,8 +1412,116 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", MakeHill__5WORLDFi);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4126);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", Generate__5WORLDFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawBG__5WORLDFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawObject__5WORLDFv);
+void WORLD::DrawObject()
+{
+    int i;
+    int j;
+    int x;
+    int y;
+    int k;
+    int l;
+
+    x = ofs_x / 1200.0f;
+    y = ofs_y / 1200.0f;
+    for (i = 0; i < KeyObjNum; i++) {
+        if (fobj2[i]->type != 0 && fobj2[i]->type != 1 && fobj2[i]->type != 6) {
+            fobj2[i]->Draw();
+        }
+    }
+    for (i = x - 6; i < x + 6; i++) {
+        for (j = y - 6; j < y + 6; j++) {
+            k = i;
+            if (i >= 40) {
+                k = i - 40;
+            }
+            else if (i < 0) {
+                k = i + 40;
+            }
+            l = j;
+            if (j >= 40) {
+                l = j - 40;
+            }
+            else if (j < 0) {
+                l = j + 40;
+            }
+            if (fobj[k][l] != 0) {
+                if (fobj[k][l]->clump != 0) {
+                    fobj[k][l]->clump->HitDisable();
+                }
+                else {
+                    fobj[k][l]->anm->HitDisable();
+                }
+            }
+            if (fobj[chip[k][l]->mx][chip[k][l]->my] != 0) {
+                fobj[chip[k][l]->mx][chip[k][l]->my]->Draw(chip[k][l]->wp);
+            }
+        }
+    }
+}
+#ifdef NON_MATCHING
+// The first mesh loop allocates k/l to a0/a1 where retail uses v1/a0.
+void WORLD::DrawMesh()
+{
+    float lp[4];
+    int i;
+    int j;
+    int x;
+    int y;
+    int k;
+    int l;
+
+    for (i = 0; i < KeyObjNum; i++) {
+        if (fobj2[i]->type == 6) {
+            fobj2[i]->Draw();
+        }
+    }
+    x = ofs_x / 1200.0f;
+    y = ofs_y / 1200.0f;
+    for (i = x - 6; i < x + 6; i++) {
+        for (j = y - 6; j < y + 6; j++) {
+            k = i;
+            if (i >= 40) {
+                k = i - 40;
+            }
+            else if (i < 0) {
+                k = i + 40;
+            }
+            l = j;
+            if (j >= 40) {
+                l = j - 40;
+            }
+            else if (j < 0) {
+                l = j + 40;
+            }
+            chip[k][l]->draw();
+        }
+    }
+    for (i = x - 6; i < x + 6; i++) {
+        for (j = y - 6; j < y + 6; j++) {
+            k = i;
+            if (i >= 40) {
+                k = i - 40;
+            }
+            else if (i < 0) {
+                k = i + 40;
+            }
+            l = j;
+            if (j >= 40) {
+                l = j - 40;
+            }
+            else if (j < 0) {
+                l = j + 40;
+            }
+            if (fcover[chip[k][l]->mx][chip[k][l]->my] != 0) {
+                sceVu0AddVector(lp, fcover[chip[k][l]->mx][chip[k][l]->my]->pos, chip[k][l]->wp);
+                fcover[chip[k][l]->mx][chip[k][l]->my]->Draw(lp);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawMesh__5WORLDFv);
+#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawRain__5WORLDFv);
 void WORLD::DrawSnow()
 {
