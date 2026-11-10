@@ -520,7 +520,6 @@ static char* Boss03AnmTbl[32] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, "ANM_ex31atc2", "ANM_ex31grow", 0, 0, 0, 0, 0,
 };
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit1538_5EBBA0);
 static void ccThBoss03Delete(void* bs)
 {
     delete (ccBoss03*)bs;
@@ -1027,7 +1026,7 @@ void ccBoss03::Slave()
     int j;
 
     for (i = 0; i < 4; i++) {
-        if (slaveNum[i]) {
+        if (slaveNum[i] != 0) {
             leaf = (ccBoss03Leaf*)slaveCtrl[i];
 
             for (j = 0; j < slaveNum[i]; j++) {
@@ -1040,7 +1039,6 @@ void ccBoss03::Slave()
         }
     }
 }
-#ifdef NON_MATCHING
 int ccBoss03::ExecPatternIndex(int* tbl, int _index)
 {
     int index;
@@ -1111,9 +1109,6 @@ int ccBoss03::ExecPatternIndex(int* tbl, int _index)
     }
     return index;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", ExecPatternIndex__8ccBoss03FPii);
-#endif
 void ccBoss03::ChangeAction(short n, short forbid, int af)
 {
     int chg;
