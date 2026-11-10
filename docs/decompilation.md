@@ -3237,9 +3237,10 @@ an unsigned-short bitfield view narrows the update to a byte access.
 ### Dungeon integration
 
 `source/dungeon.cpp` reconstructs all 54 native bodies. Its partial integration
-links 14 compiler-exact functions and retains 40 guarded drafts. Both the
+links 21 compiler-exact functions and retains 33 guarded drafts. Both the
 compiler-only object and the mwccgap placeholder compilation preserve those
-14 matches. The remaining room catalogs, fog tables, literals, and switch tables
+21 matches. Menu's `panelFlashTbl` color words are marked non-referencing; one
+aliased the address of a palette-list initializer the compiler now emits. The remaining room catalogs, fog tables, literals, and switch tables
 use assembly fallbacks, in retail section order. String pools have explicit byte
 types, and generated padding is supplied by symbol alignment.
 
