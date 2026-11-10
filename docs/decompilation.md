@@ -1091,6 +1091,14 @@ stack value. Retail spills it to the bottom of its 16-byte slot only when it is 
 from an inline that returns the copied word (`return *dp++ = Read()`). A direct chained
 assignment spills it to the top of the slot.
 
+`ccStream::InitScene` follows its DWARF scopes. One function-scope `coord` serves both
+clump loops; its live range across the draw-list allocations keeps it in a saved
+register. `chunk` and `clump` share function scope, and each loop body declares its own
+`index`. The draw-list search jumps past creation with `goto found`. Material
+substitution and table naming are value-parameter inlines. The camera fallback's
+all-zero rotation is a `.bss` literal, so libccs now owns its `.bss`, including
+`ALCNumTbl`.
+
 `ccTexChunk::SetBltData` initializes its width and height before the flags.
 Its `new[]` emits the empty `ccBltData` constructor after the function; retail
 places it before `AddBltGrp`. Two text selectors reorder that three-function
