@@ -9,6 +9,7 @@
 #include "source/camera.h"
 #define CCSAVEDATA_SOUND_ENV
 #define CCSAVEDATA_ITEM_NUM
+#define CCSAVEDATA_ITEM_EDIT
 #include "source/ccSaveData.h"
 #include "source/common.h"
 #include "source/dtmenu.h"
@@ -1519,7 +1520,83 @@ void ccMenuCtrl::SetPlItemList(int ca, ccItemList* itlist, int flag)
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", btInChatAct);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", timeIdolItem);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", AddSpcItem__10ccMenuCtrlFP6ccChariiii);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", AddSpcItemSub__10ccMenuCtrlFP6ccChariii);
+// Gives a party member num items. Whatever does not fit is sold at half price: the surplus
+// over 99, or, when every slot is taken, the member's cheapest other stack.
+void ccMenuCtrl::AddSpcItemSub(ccChar* spc, int ca, int id, int num)
+{
+    int i;
+    int pr;
+    int vpn;
+    int sid;
+    int in;
+    int vpr;
+    int* gold;
+    int old;
+
+    sid = spc->base->id;
+    pr = ccGetItemPrice(ca, id);
+    in = saveData->GetItemNum(sid, ca, id);
+    if (in && in + num > 99) {
+        if (!game->area) {
+            in = in + num - 99;
+            old = spc->base->gold;
+            gold = &spc->base->gold;
+            vpr = pr * in / 2;
+            pr = vpr + old;
+            // Retail clamps the total twice.
+            if (pr > 9999999) {
+                pr = 9999999;
+            }
+            if (pr > 9999999) {
+                pr = 9999999;
+            }
+            *gold = pr;
+        }
+    }
+    else if (saveData->GetItemSlot(sid) < 0 && saveData->GetItemNum(sid, ca, id) <= 0) {
+        ccItemList* il = ItemListOf(saveData, sid);
+        int vp = 9999999;
+
+        vp = pr;
+        if (spc->base->id == 1 && ca == 14 && id == 10) {
+            vp = 9999999;
+        }
+        vpn = -1;
+        for (i = 0; i < 40; i++, il++) {
+            if ((il->category != 10 || il->id < 0 || il->id > 5) && (spc->base->id != 1 || il->category != 14 || il->id != 10)) {
+                vpr = ccGetItemPrice(il->category, il->id);
+                if (vp >= vpr) {
+                    vp = vpr;
+                    vpn = i;
+                }
+            }
+        }
+        if (vpn < 0) {
+            vp = pr;
+            vpn = num;
+            num = 0;
+        }
+        else {
+            il = &ItemListOf(saveData, sid)[vpn];
+            vpn = il->num;
+            saveData->DelItem(sid, il->category, il->id, il->num);
+        }
+        if (!game->area) {
+            gold = &spc->base->gold;
+            old = *gold;
+            vpr = vp * vpn / 2;
+            pr = vpr + old;
+            if (pr > 9999999) {
+                pr = 9999999;
+            }
+            if (pr > 9999999) {
+                pr = 9999999;
+            }
+            *gold = pr;
+        }
+    }
+    saveData->AddItem(sid, ca, id, num);
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ccThMenu__FPv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SystemMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ChatMenu__10ccMenuCtrlFv);

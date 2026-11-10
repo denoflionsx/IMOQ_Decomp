@@ -185,6 +185,12 @@ public:
 #ifdef CCSAVEDATA_ITEM_NUM
     int GetItemNum(int pid, int ca, int iid);
 #endif
+#if defined(CCSAVEDATA_ITEM_EDIT) && !defined(SDMNG_IMPL)
+    void ChangeEquipment(int id, int type, int e);
+    void AddItem(int pid, int ca, int iid, int n);
+    int GetItemSlot(int pid);
+    void DelItem(int pid, int ca, int iid, int n);
+#endif
 #if defined(CCSAVEDATA_TRADE_COUNT) && !defined(SDMNG_IMPL)
     int CheckTradeCount(int charType, int id);
 #endif
