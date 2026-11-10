@@ -13,16 +13,20 @@
 #include "source/mother.h"
 #include "source/party.h"
 #include "source/player.h"
+#include "source/roottown.h"
 #include "source/skillparam.h"
 #include "source/spcchar.h"
 #include "source/world_man.h"
+#include "system/libccs.h"
 #include "system/libhit.h"
+#include "system/syshelper.h"
 #include "system/thread.h"
 #include "math.h"
 #include "stdlib.h"
 
 extern ccChar* cmndEneRoot;
 extern int ocarinaUseFlag;
+extern int checkHealSkillOtherSPCFlag;
 
 // Chat lines per character, defined with the other party messages.
 extern char* deadOtherFellowMessages[];
@@ -159,6 +163,17 @@ static inline void SetMoveRun(ccAI* a, int f)
     ((ccSpcChar*)a->bodyPtr)->runFlag = f;
 }
 
+static inline void SetBodyMoveRun(ccSpcChar* p, int f)
+{
+    p->moveFlag = f;
+    p->runFlag = f;
+}
+
+static inline ccDummyPosChunk* NaviPoint(char* name)
+{
+    return (ccDummyPosChunk*)worldman->roottown->ccs->GetChunkAdrsF(name, 0);
+}
+
 static inline ccChar* NextCmnd(ccChar* p)
 {
     return p->cmndLink;
@@ -226,7 +241,41 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", FollowPlayer__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", LeavePlayer__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", FollowTarget__4ccAIFP6ccChar);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", FollowTargetTown__4ccAIFP6ccChar);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", FollowBeacon__4ccAIFv);
+void ccAI::FollowBeacon()
+{
+    ccDummyPosChunk* dp;
+    float dd;
+    sceVu0FVECTOR mp;
+    sceVu0FVECTOR tp;
+    ccSpcChar* bp;
+    int n; // not in the retail locals; an int copy keeps the index unextended
+
+    bp = (ccSpcChar*)bodyPtr;
+    sceVu0CopyVector(mp, bp->pos);
+    navi.GetDestination(tp);
+    dd = MoveP2P(mp, tp, 1);
+    if (dd < 150.0f) {
+        if (!navi.finishFlag) {
+            navi.landmark++;
+        }
+        if (navi.step <= navi.landmark) {
+            navi.finishFlag = 1;
+            lastMarker = navi.name;
+            n = navi.name;
+            if (n) {
+                dp = NaviPoint(naviPointNameTable[n]);
+                SetTargetPosDirc(dp->pos);
+            }
+            SetBodyMoveRun(bp, 0);
+            if (game->area == 0) {
+                actTime = (rand() >> 3) % 15 * 30 + 100;
+                actTypeOld = actType;
+                actType = 11;
+                actCnt = 0;
+            }
+        }
+    }
+}
 void ccAI::FollowTargetDirc(ccChar* target)
 {
     sceVu0FVECTOR ap;
@@ -1666,7 +1715,40 @@ int ccAI::CheckSkillMask()
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ccSkillDamageValue__FP6ccCharP6ccChari);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckSkillOtherSPC__4ccAIFi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckHealSkillOtherSPC__4ccAIFi);
+// Finds another party member able to heal hp points by skill or item.
+ccChar* ccAI::CheckHealSkillOtherSPC(int hp)
+{
+    ccSpcChar* tp;
+    int i;
+    ccCondition* cd;
+    int myID;
+
+    checkHealSkillOtherSPCFlag = -1;
+    if (getPartyMenberNum() < 3) {
+        return 0;
+    }
+    myID = checkPartyMenberNum(bodyPtr->base->id);
+    for (i = 1; i < 3; i++) {
+        if (i != myID) {
+            tp = (ccSpcChar*)getPartyMenberChar(i);
+            if (tp) {
+                cd = &tp->condition;
+                if (!tp->condition.dead && !cd->sleep && !cd->hold && !cd->paralysis && !cd->charm && !cd->confusion) {
+                    if ((tp->ai->skillMask & 4) && !tp->ai->CheckHealingSchedule()) {
+                        if (hp < tp->ai->CheckHealHpSkill()) {
+                            return tp;
+                        }
+                        checkHealSkillOtherSPCFlag = tp->ai->SearchItemListByHeal(hp);
+                        if (checkHealSkillOtherSPCFlag != -1) {
+                            return tp;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
 // Finds a boss on the field; n == 0 also accepts type-0x40 enemies that were not spawned by another.
 ccChar* ccAI::CheckBossEntry(int n)
 {
@@ -1723,7 +1805,49 @@ int ccAI::SysMsgFromMeToMe(int n, ccChar* tp, int t, int p, ccChar* pp)
     me = ((ccSpcChar*)bodyPtr)->CheckSysMsgID();
     return ccAISysMsgSendP(nm, -1, me, me, 0, t, p, pp);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommandHealPlz__4ccAIFv);
+int ccAI::ChatCommandHealPlz()
+{
+    ccCondition* cd;
+    int result;
+
+    result = 0;
+    if (!(skillMask & 4)) {
+        return result;
+    }
+    cd = &bodyPtr->condition;
+    if (bodyPtr->condition.confusion || cd->sleep || cd->charm || cd->hold || cd->paralysis || cd->dead) {
+        return 0;
+    }
+    if (bodyPtr->skillID > 1) {
+        return result;
+    }
+    if (CheckHealingSchedule()) {
+        return 0;
+    }
+    if (game->inBattle == 1) {
+        result = HealPlzBattleMode();
+    }
+    else {
+        result = HealPlzNormalMode();
+    }
+    if (game->inBattle != 1) {
+        if (strategy == 3) {
+            selfFlag = 1;
+            skillMask = 4;
+        }
+        else {
+            skillMask = 0;
+        }
+        if (chatCmd == 16) {
+            chatCmd = -1;
+            chatCmdFlag = 0;
+        }
+    }
+    if (firstTime) {
+        firstTime = 0;
+    }
+    return result;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ResurrectSPC__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", HealSPC__4ccAIFP6ccCharf);
 // Out of battle: tries each kind of recovery in priority order and reports whether one was started.
@@ -1755,7 +1879,37 @@ int ccAI::HealPlzNormalMode()
     }
     return 0;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", HealPlzBattleMode__4ccAIFv);
+int ccAI::HealPlzBattleMode()
+{
+    if (ResurrectSPC()) {
+        return 1;
+    }
+    if (CureOnlyCharmConfusionOtherSPC()) {
+        return 1;
+    }
+    if (HealSPC(0, chatCmdFlag == 2 ? 100.0f : 33.333f)) {
+        return 1;
+    }
+    if (CureOnlyParalysisSleepOtherSPC()) {
+        return 1;
+    }
+    if (CurePoisonSPC()) {
+        return 1;
+    }
+    if (CureSPC(getPartyMenberChar(0), 0)) {
+        return 1;
+    }
+    if (CureSPC(bodyPtr, 0)) {
+        return 1;
+    }
+    if (CureOtherSPC(0)) {
+        return 1;
+    }
+    if (HealSPC(0, 75.0f)) {
+        return 1;
+    }
+    return 0;
+}
 // True when p is not on the same map cell as the last beacon of the current route.
 int ccAI::CheckGoalBeaconPos(float* p)
 {
