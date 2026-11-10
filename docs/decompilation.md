@@ -3051,13 +3051,18 @@ only by the assembly-owned effect tables, so it stays an ordered `INCLUDE_RODATA
 fallback with explicit byte types. Allocation callers inline
 `ccEffectCtrl::NewEffect` directly: an auto-inlined `ccNewEffect` does not expand
 the nested member, and retail hoists the controller pointer as the inline's `this`.
+The flare-ring, transfer and level-up spawners instead clear their result before
+loading the controller; a second inline, `AllocEffect`, reproduces that order.
 The controller pointers, guard-entry table and stop flag remain assembly-owned
 small BSS and BSS.
 
 The four crush helpers keep their fragment count, radius and speed in saved registers
 across calls; an `opt_propagation off` region reproduces that, as in `ccThCamera`.
-Their direction clears with the codebase's `*(u_long128*)` quadword store. An
-aggregate initializer instead copies a zero pool from a compiler static.
+Their direction and the cure offsets clear with an inline-asm `sq $0` store. A
+`*(u_long128*)` store colors the cure and critical spawners' allocation loop
+differently, and an aggregate initializer copies a zero pool from a compiler static.
+The cure spawners pass `SetSyncPos(gp, PosOf(tp))`, as particle.cpp does; a direct
+`tp->pos` argument computes the address after the bitfield store.
 
 ### Dungeon integration
 
