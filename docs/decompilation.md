@@ -3057,7 +3057,7 @@ pointer values still need relocation recovery before claiming shiftability.
 ### Stream demo integration
 
 `source/strdemo.cpp` reconstructs all 39 native bodies. Its partial integration
-links 16 compiler-exact functions and retains 23 guarded drafts. Compiler-only
+links 21 compiler-exact functions and retains 18 guarded drafts. Compiler-only
 and mwccgap placeholder comparisons independently preserve those matches.
 The scene wrappers share particle, noise, blur, shade, fade, and reversal controls.
 Their inferred inline APIs, including `ccObjPartCreate0580::Create`, retain the
@@ -3085,6 +3085,32 @@ an inferred wrapper taking the new thread and its table entry, which stores the
 name through the start call's result as retail does. `ccEventObj::SetObj` spells
 its backward-search test `eventNum > l_tbl->eventNum`, which compares through
 `$at`.
+
+Each readonly fallback sits immediately before the first function that owns it
+or anything after it, so a newly linked function emits its literals and tables
+at the retail position. A table moves from the guarded data block to its
+fallback's position when its function links, as `hitRot0240` and `hitRot0301`
+have. The scripts with writable function-statics (`str0001`, `str0150`,
+`str0350`, `str0581`, `str0610`) also need the unit's `.data` and `.sdata`
+split before they can link.
+
+The scripts drain the note queue with
+`while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0)`; retail rotates
+that test to the loop bottom. They read the stream through the `GetParam`
+accessor, which leaves `ccs` in `$v0` in the debug records as retail has it.
+The noise wrapper's base class owns separate `Init` and `SetTex` loops, while
+its `Ctrl` runs the update and packet loops on one counter. Its countdown
+returns through explicit branches, and `py` takes the random value before
+adding the row offset. A separate base-class packet loop instead matches
+`str0300` and `str0120` but breaks `str8000` and `str7100`; what separates
+those two groups is still open. `str8800` dispatches its notes through a
+`switch` whose `default` arm precedes `case 999`; retail aligns the default
+label, which an `if`/`else` does not. Its thread-flag test is spelled `== 0`:
+the `!` spelling changes `str7100`'s later float-argument order. The fade wrapper reads the view
+rectangle into locals before choosing the duration. The blur wrapper passes its
+layer through an accessor and reads the alpha byte before clearing
+`fadeAlpha0`. The hit and transfer helpers take the effect layer as their last
+argument, and the transfer height is `charHeightTbl[0]` rather than a literal.
 
 ### Effect controller integration
 
