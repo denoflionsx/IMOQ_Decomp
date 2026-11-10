@@ -98,6 +98,7 @@ extern char* dialogOnOff;
 extern char* fountainNameStr;
 extern char* breedingMenuStr;
 extern char* shopStr;
+extern char* breedingMenuHelp[];
 extern char* tradeMenuHelp[];
 extern char* tpcTalkStr;
 extern char* itemMenuHelp[];
@@ -6747,7 +6748,172 @@ void ccMenuCtrl::OtonainuMenu()
         break;
     }
 }
+#ifdef NON_MATCHING
+// Raising a grunty: talk to it, or feed it if any grunty food is carried.
+void ccMenuCtrl::InuMenu()
+{
+    ccMenuList* ml;
+    ccEvMsgData* msg;
+    ccCharBaseParam* base;
+    int i;
+
+    ml = &menuList[menu];
+    switch (proccess) {
+    case 0:
+        if (ccCheckTarget(cmndTarget) == 0) {
+            CloseMenu();
+            break;
+        }
+        cmndTargetFix = 1;
+        ExtractListNames(this);
+        if (firstTime) {
+            ml->select = 0;
+            fade = menuFade->EntryFade(10, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
+            mapStatus = 3;
+            menuStatus = 3;
+            cursolOff = 1;
+            ccChangeCmndTarget(0);
+            proccess++;
+        }
+        else {
+            proccess = 4;
+        }
+        break;
+    case 1:
+        if (!menuFade->CheckFade(fade)) {
+            cmndTargetPrev->EntryAffect(plw.pw, 11, 0, 0, 0);
+            proccess++;
+        }
+        break;
+    case 2:
+        menuFade->ContinueFade(fade, 10, 0);
+        proccess++;
+        break;
+    case 3:
+        if (!menuFade->CheckFade(fade)) {
+            ccPGuso* pg;
+
+            menuFade->DeleteFade(fade);
+            ccChangeCmndTarget(cmndTargetPrev);
+            base = cmndTarget->base;
+            if (base->msg) {
+                cmndTarget->EntryAffect(plw.pw, 14, 0, 0, 0);
+                msg = (ccEvMsgData*)base->msg;
+                pg = (ccPGuso*)cmndTarget;
+                OpenEvMsg(msg, cmndTarget->base->name, ccCheckVoiceGrp(base->id), pg->msgNum);
+            }
+            proccess++;
+        }
+        break;
+    case 4:
+        {
+            ccPGuso* pg;
+
+            exceptionDisp = 1;
+            menuStatus = 1;
+            proccess++;
+            pg = (ccPGuso*)cmndTarget;
+            pg->foodMode = 0;
+        }
+        break;
+    case 5:
+        Select(0, 0, 0);
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            ccEvVoiceStop();
+            ccMsg->Close();
+            menuStatus = 3;
+            proccess = 20;
+        }
+        else if (i == saveData->assignPADok) {
+            ccEvVoiceStop();
+            ccMsg->Close();
+            if (ml->select == 0) {
+                ccPGuso* pg;
+
+                cmndTarget->EntryAffect(plw.pw, 15, 0, 0, 0);
+                pg = (ccPGuso*)cmndTarget;
+                talkNum = pg->msgNum;
+            }
+            else {
+                char* imp;
+                int n;
+                ccPGuso* pg;
+
+                // Food is key items 26 to 41.
+                imp = ImpItemListOf(saveData);
+                n = 0;
+                for (i = 26; i < 42; i++) {
+                    if (imp[i] > 0) {
+                        n++;
+                        break;
+                    }
+                }
+                if (!n) {
+                    menuStatus = 3;
+                    bgStatus = 1;
+                    if (!still) {
+                        ccSleepAllThread();
+                        StillOn();
+                    }
+                    ccChangeCmndTarget(0);
+                    proccess = 10;
+                    break;
+                }
+                pg = (ccPGuso*)cmndTarget;
+                pg->foodMode = 1;
+                pg->chatFlag = 1;
+                ccChangeCmndTarget(0);
+            }
+            ChangeMenu();
+        }
+        break;
+    case 10:
+        if (!menuStatus) {
+            OpenInfo1(ccKanjiStrSeparate(breedingMenuHelp[0], 0));
+            proccess++;
+        }
+        break;
+    case 11:
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            ccWakeAllThread();
+            Disp();
+            ccBreathThread(1);
+            StillOff();
+            ccChangeCmndTarget(cmndTargetPrev);
+            bgStatus = 3;
+            proccess = 4;
+        }
+        break;
+    case 20:
+        fade = menuFade->EntryFade(10, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
+        proccess++;
+        break;
+    case 21:
+        if (!menuFade->CheckFade(fade)) {
+            cmndTarget->EntryAffect(plw.pw, 11, 0, 0, 0);
+            proccess++;
+        }
+        break;
+    case 22:
+        menuFade->ContinueFade(fade, 10, 0);
+        proccess++;
+        break;
+    case 23:
+        if (!menuFade->CheckFade(fade)) {
+            menuFade->DeleteFade(fade);
+            cmndTarget->EntryAffect(plw.pw, 0, 0, 0, 0);
+            mapStatus = 1;
+            cursolOff = 0;
+            CloseMenu();
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", InuMenu__10ccMenuCtrlFv);
+#endif
 // Status panel of this town's grunty.
 void ccMenuCtrl::InuMenuDisp()
 {
