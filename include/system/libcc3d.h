@@ -503,6 +503,11 @@ public:
     void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
     void SetUV(int u, int v, ccMaterialChunk* check, int mask);
     void HitEnable(int type);
+#elif defined(CCMODEL_INIT_CTOR) && !defined(LIBCC3D_IMPL)
+    ccModel(ccModelChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum)
+    {
+        Init(chunk, boneObjTbl, boneObjNum);
+    }
 #endif
     ccModel(ccModelChunk* chunk);
     ~ccModel();
@@ -570,6 +575,9 @@ public:
     {
         Init(chunk, boneObjTbl, boneObjNum);
     }
+#endif
+#if defined(CCOBJ_SET_MODEL) && !defined(LIBCC3D_IMPL)
+    void SetModel(ccModel* model);
 #endif
 #ifdef LIBCC3D_IMPL
     ccObj(ccCoordChunk* coord, ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum);

@@ -1,3 +1,5 @@
+#define CCOBJ_SET_MODEL
+#define CCMODEL_INIT_CTOR
 #include "cchalt.h"
 #include "include_asm.h"
 #include "libvu0.h"
@@ -232,7 +234,109 @@ void ccSpcChar::SetActNumOld(int n)
 {
     actNumOld = n;
 }
+void ccMakeModelName(char* name, char* file, int cmd);
+
+#ifdef NON_MATCHING
+// The weapon-ID store swaps v1/a0 for the value and personality pointer.
+void ccSpcChar::EquipWeapon()
+{
+    char name[32];
+
+    if (weaponChangeSW == 1) {
+        ccsWeapon = ccSpcManager.registry[SpcListNum].weaponNew;
+        ((ccSpcParam*)personality)->equipment.weapon = ccSpcManager.registry[SpcListNum].equip.weapon;
+    }
+    else {
+        ccsWeapon = ccSpcManager.registry[SpcListNum].weapon;
+        ccSpcManager.ClearReserveWeapon(SpcListNum);
+    }
+    switch (((ccSpcParam*)personality)->job) {
+    case 1:
+    case 2:
+        ccMakeModelName(name, ccsWeapon->ccsName, 0);
+        if (modelWeaponR != 0) {
+            delete modelWeaponR;
+        }
+        modelWeaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(name, 0), 0, 0);
+        objHandR->SetModel(modelWeaponR);
+        weaponPos[0] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w01", 1);
+        weaponPos[1] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w02", 1);
+        if (weaponEffR == 0) {
+            weaponEffR = new ccLattice(2, 0);
+        }
+        break;
+    case 0:
+        ccMakeModelName(name, ccsWeapon->ccsName, 1);
+        if (modelWeaponR != 0) {
+            delete modelWeaponR;
+        }
+        modelWeaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(name, 0), 0, 0);
+        objHandR->SetModel(modelWeaponR);
+        ccMakeModelName(name, ccsWeapon->ccsName, 2);
+        if (modelWeaponL != 0) {
+            delete modelWeaponL;
+        }
+        modelWeaponL = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(name, 0), 0, 0);
+        objHandL->SetModel(modelWeaponL);
+        weaponPos[0] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w01", 1);
+        weaponPos[1] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w02", 1);
+        weaponPos[2] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w03", 1);
+        weaponPos[3] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w04", 1);
+        if (weaponEffL == 0) {
+            weaponEffL = new ccLattice(2, 0);
+        }
+        if (weaponEffR == 0) {
+            weaponEffR = new ccLattice(2, 0);
+        }
+        break;
+    case 3:
+        ccMakeModelName(name, ccsWeapon->ccsName, 0);
+        if (modelWeaponL != 0) {
+            delete modelWeaponL;
+        }
+        modelWeaponL = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(name, 0), 0, 0);
+        objHandL->SetModel(modelWeaponL);
+        weaponPos[0] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w01", 1);
+        weaponPos[1] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w02", 1);
+        if (weaponEffL == 0) {
+            weaponEffL = new ccLattice(2, 0);
+        }
+        break;
+    case 5:
+        ccMakeModelName(name, ccsWeapon->ccsName, 0);
+        if (modelWeaponR != 0) {
+            delete modelWeaponR;
+        }
+        modelWeaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(name, 0), 0, 0);
+        objHandR->SetModel(modelWeaponR);
+        weaponPos[0] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w01", 1);
+        weaponPos[1] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w02", 1);
+        if (weaponEffR == 0) {
+            weaponEffR = new ccLattice(2, 0);
+        }
+        break;
+    case 4:
+        ccMakeModelName(name, ccsWeapon->ccsName, 0);
+        if (modelWeaponR != 0) {
+            delete modelWeaponR;
+        }
+        modelWeaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(name, 0), 0, 0);
+        objHandR->SetModel(modelWeaponR);
+        weaponPos[0] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w02", 1);
+        weaponPos[1] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w01", 1);
+        weaponPos[2] = (ccDummyPosRotChunk*)ccsWeapon->GetChunkAdrsF("DMY_xdummy_w03", 1);
+        if (weaponEffR == 0) {
+            weaponEffR = new ccLattice(3, 0);
+        }
+        break;
+    default:
+        ccHalt();
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", EquipWeapon__9ccSpcCharFv);
+#endif
 void ccSpcChar::DeleteWeaponCCS()
 {
     ccSpcManager.ChangeWeaponOldNewCcs(SpcListNum);
