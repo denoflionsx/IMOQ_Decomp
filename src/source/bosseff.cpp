@@ -6,6 +6,7 @@
 #define CCOBJ_STREAM_CTOR
 #define CCOBJ_DRAW
 #define CCMODEL_RENDER_STATE
+#define CCSCFADE_FLASH2_DEFAULTS
 
 #include "include_asm.h"
 #include "math.h"
@@ -3329,7 +3330,12 @@ ccBossEffLight::~ccBossEffLight()
 }
 
 
-#ifdef NON_MATCHING
+// Inferred inline API; the name is ours.
+static inline void AddLight(ccLight* l)
+{
+    cc3d->lightGrp.AddGrp(l);
+}
+
 void ccBossEffLight::Draw()
 {
     float color;
@@ -3343,7 +3349,7 @@ void ccBossEffLight::Draw()
     else {
         if (Delay == 0) {
             Delay = -1;
-            cc3d->lightGrp.AddGrp(light);
+            AddLight(light);
             if (light2) {
                 cc3d->lightGrp.AddGrp(light2);
             }
@@ -3490,9 +3496,6 @@ void ccBossEffLight::Draw()
         m_bEnabled = 0;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__14ccBossEffLightFv);
-#endif
 
 
 ccBossEffMagicalBall::~ccBossEffMagicalBall()
@@ -4893,7 +4896,11 @@ ccBossEffMeteo2::~ccBossEffMeteo2()
 }
 
 
-#ifdef NON_MATCHING
+static inline void ZeroVector(float* v)
+{
+    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(v));
+}
+
 void ccBossEffMeteo2::Init(float* sp, float* ep, float v, int (*cbFunc)(float*), float accel)
 {
     float tan;
@@ -4923,7 +4930,7 @@ void ccBossEffMeteo2::Init(float* sp, float* ep, float v, int (*cbFunc)(float*),
     m_dirc[1] = tan;
     m_dirc[2] = targetDirc;
     m_dirc[3] = 1.0f;
-    *(u_long128*)m_velocity = 0;
+    ZeroVector(m_velocity);
     m_velocity[0] = v;
     m_velocity[3] = 1.0f;
     sceVu0UnitMatrix(mat);
@@ -4941,9 +4948,6 @@ void ccBossEffMeteo2::Init(float* sp, float* ep, float v, int (*cbFunc)(float*),
     m_cmpLight = new ccClump(m_ccsc, "CMP_x100");
     m_rotLight = 0.0f;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Init__15ccBossEffMeteo2FPfPffPFPf_if);
-#endif
 
 void ccBossEffMeteo2::Draw()
 {
@@ -7628,7 +7632,6 @@ ccBossEffLaserRain2::~ccBossEffLaserRain2()
     }
 }
 
-#ifdef NON_MATCHING
 void ccBossEffLaserRain2::Draw()
 {
     LASER_T* tbl;
@@ -7651,6 +7654,8 @@ void ccBossEffLaserRain2::Draw()
 
     anmHead = m_anmHead;
     cmpHead = m_cmpHead;
+    coAllHit = 1;
+    laserAllHit = 1;
     count = m_actCount++;
     laserNum = m_laserNum;
     laserWhite = m_laserWhite;
@@ -7715,15 +7720,15 @@ void ccBossEffLaserRain2::Draw()
             if (coAllHit) {
                 tbl->status = 3;
             }
+            else {
+                laserAllHit = 0;
+            }
         }
     }
     if (!(count & 3)) {
         _Entry(8);
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__19ccBossEffLaserRain2Fv);
-#endif
 
 #ifdef NON_MATCHING
 void ccBossEffLaserRain2::_LaserHit(LASER_T* p)
@@ -7880,7 +7885,6 @@ ccBossEffLaserRain::~ccBossEffLaserRain()
     delete m_cmpHead;
 }
 
-#ifdef NON_MATCHING
 void ccBossEffLaserRain::Draw()
 {
     LASER_T* tbl;
@@ -7903,6 +7907,7 @@ void ccBossEffLaserRain::Draw()
     tbl = m_laserTbl;
     anmHead = m_anmHead;
     cmpHead = m_cmpHead;
+    coAllHit = 1;
     laserAllHit = 1;
     count = m_actCount++;
     laserWhite = m_laserWhite;
@@ -7976,16 +7981,13 @@ void ccBossEffLaserRain::Draw()
             _Entry(4);
         }
         if (count == 60) {
-            scFadeDef->EntryFlash2(60, 30, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            scFadeDef->EntryFlash2(60, 30, 0x80E0FFFF);
         }
     }
     else if (laserAllHit) {
         m_bEnabled = 0;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__18ccBossEffLaserRainFv);
-#endif
 
 
 #ifdef NON_MATCHING
