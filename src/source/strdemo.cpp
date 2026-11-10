@@ -1924,6 +1924,9 @@ static void Func_str0570(ccTscb* tscb)
         ectrl->Ctrl();
         tscb->Breath(1);
     }
+    bs->flag = 0;
+    bs->execTime = 0;
+    bs->fadeTime = 0;
     tscb->Breath(1);
     delete ectrl;
     ccDeleteThread(tscb);
