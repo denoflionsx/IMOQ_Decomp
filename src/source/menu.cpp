@@ -403,6 +403,12 @@ static inline void SetCamType(ccSaveData* sd, int t)
     sd->camType = t;
 }
 
+// Stock switches of a trading character's three lists.
+static inline int TpcTradeSW(ccSaveData* s, int n, int list)
+{
+    return s->tpcTradeListSW[n][list];
+}
+
 static inline char* TitleOf(ccMenuList* ml)
 {
     return ml->element->strT;
@@ -3727,7 +3733,114 @@ void ccMenuCtrl::SpcMenu()
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SpcMenu__10ccMenuCtrlFv);
 #endif
+#ifdef NON_MATCHING
+// Talks to a town player character. IDs 66..79 trade, opening on a random trade list that
+// still has stock; IDs 30..65 only chat.
+void ccMenuCtrl::PcMenu()
+{
+    ccMenuList* ml;
+    int tf;
+    ccEvMsgData* msg;
+    ccCharBaseParam* base;
+    ccEvMsgData** msgp;
+    int i;
+
+    ml = &menuList[menu];
+    switch (proccess) {
+    case 0:
+        cmndTargetFix = 1;
+        if (ccCheckTarget(cmndTarget) == 0) {
+            CloseMenu();
+            break;
+        }
+        ExtractListNames(this);
+        tf = 0;
+        base = cmndTarget->base;
+        if (firstTime) {
+            if (base->msg) {
+                cmndTarget->EntryAffect(plw.pw, 14, 0, 0, 0);
+                msg = (ccEvMsgData*)base->msg;
+                if (base->id >= 66 && base->id < 80) {
+                    msgp = (ccEvMsgData**)msg;
+                    msg = msgp[0];
+                    tf = 1;
+                    talkTradeFlag = 0;
+                }
+                else if (base->id >= 30 && base->id < 66) {
+                    talkNum = rand() % 3;
+                    talkLoopCnt = 0;
+                    msgp = (ccEvMsgData**)msg;
+                    msg = msgp[0];
+                    ml->y = 2;
+                }
+                else {
+                    talkNum = 1;
+                    ml->y = 1;
+                }
+                OpenTalk(msg, cmndTarget->base->name);
+            }
+            ml->select = 0;
+            if (CheckTradeCount(cmndTarget->base->type, cmndTarget->base->id) < 0) {
+                AddTradeCount(cmndTarget->base->type, cmndTarget->base->id);
+            }
+        }
+        i = base->id;
+        if (i >= 66 && i < 80) {
+            if (tf) {
+                tf = rand() % 3;
+            }
+            else {
+                tf = talkNum;
+                if (tf < 0) {
+                    tf = 0;
+                }
+                if (tf > 2) {
+                    tf = 2;
+                }
+            }
+            talkNum = -1;
+            for (i = 0; i < 3; i++) {
+                if (TpcTradeSW(saveData, base->id - 66, tf)) {
+                    talkNum = tf;
+                    break;
+                }
+                tf++;
+                if (tf > 2) {
+                    tf = 0;
+                }
+            }
+            ml->y = 2;
+        }
+        proccess++;
+        break;
+    case 1:
+        Select(0, 0, 0);
+        if (!ccCheckTarget(cmndTarget) || game->inBattle) {
+            CloseMenu();
+            ccMsg->Close();
+            break;
+        }
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            if (ccCheckTarget(cmndTarget)) {
+                cmndTarget->EntryAffect(plw.pw, 0, 0, 0, 0);
+            }
+            CloseMenu();
+            ccMsg->Close();
+        }
+        else if (i == saveData->assignPADok) {
+            if (ml->select) {
+                ccChangeCmndTarget(0);
+            }
+            ChangeMenu();
+            ccMsg->Close();
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PcMenu__10ccMenuCtrlFv);
+#endif
 // Talks to the targeted NPC, closing when the talk ends, the target is lost or a battle starts.
 void ccMenuCtrl::NpcMenu()
 {
