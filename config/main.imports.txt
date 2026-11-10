@@ -1,7 +1,9 @@
 // particle's attribute effects call GCMN's target check and character attribute
-// query. These address bindings stay explicit until main can resolve overlay code.
+// query, and its particle update calls GCMN's field-to-local position transform.
+// These address bindings stay explicit until main can resolve overlay code.
 ccCheckTarget__FP6ccChar = 0x00519920;
 CheckCharAttribute__6ccCharFi = 0x005701D0;
+ccTransPosFW2LW__FPfPf = 0x0059B9C0;
 // libcc3d's matrix packet calls the VU1 microprogram at address zero, a fixed VU memory
 // address rather than a relocatable image symbol.
 D_0 = 0x00000000;

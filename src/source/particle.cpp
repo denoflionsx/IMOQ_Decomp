@@ -5,6 +5,7 @@
 #include "math.h"
 #include "source/common.h"
 #include "source/particle.h"
+#include "source/player.h"
 #include "source/calc.h"
 #include "source/camera.h"
 #include "system/libcc3d.h"
@@ -897,7 +898,255 @@ void ccParticleGenerator::ParticleDelete()
     }
 }
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", Setup__10ccParticleFP19ccParticleGeneratoriii);
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", Main__10ccParticleFv);
+
+// Updates one particle: fades, force fields, motion, camera culling, and drawing.
+void ccParticle::Main()
+{
+    class S {
+    public:
+        /* 0x00 */ sceVu0FVECTOR tt;
+        /* 0x10 */ float dist;
+        /* 0x14 */ float tRate;
+        /* 0x20 */ sceVu0FVECTOR camPos;
+    };
+    ccEff* tex = 0;
+    ccClump* clump = 0;
+    ccAnm* anm = 0;
+    int i;
+    S* s;
+
+    if (killFlag) {
+        if (gene->killFlag == 2) {
+            if (fadeFlag == 3) {
+                age = lifeTime;
+            }
+            else {
+                fadeFlag = 2;
+            }
+        }
+        else if (gene->killFlag == 3) {
+            age = lifeTime;
+            fadeFlag = 3;
+        }
+    }
+    if (!(age < lifeTime) && fadeFlag == 3) {
+        endFlag = 1;
+    }
+    if (endFlag == 1) {
+        texID = -1;
+        switch (style) {
+        case 0:
+            delete (ccEff*)pChar;
+            break;
+        case 1:
+            delete (ccClump*)pChar;
+            break;
+        case 2:
+            delete (ccAnm*)pChar;
+            break;
+        }
+        pChar = 0;
+        return;
+    }
+    s = (S*)ccSys->spadAdrs;
+    ccSys->spadAdrs += sizeof(S);
+    switch (style) {
+    case 0:
+        tex = (ccEff*)pChar;
+        break;
+    case 1:
+        clump = (ccClump*)pChar;
+        break;
+    case 2:
+        anm = (ccAnm*)pChar;
+        break;
+    }
+    if (gene) {
+        for (i = 0; i < 4; i++) {
+            if (gene->ff[i] && gene->ff[i]->Calc(this)) {
+                lifeTime = -1;
+                fadeFlag = 2;
+            }
+        }
+    }
+    sceVu0AddVector(pos, pos, velocity);
+    pos[3] = 1.0f;
+    cameraGetPos(s->camPos, camID);
+    if (tex) {
+        tex->rotate = DEG2RAD(rotate[3]);
+        tex->scaleX = scale[0];
+        tex->scaleY = scale[1];
+        sceVu0AddVector(s->tt, pos, offset);
+        if (syncFlag && gene) {
+            sceVu0AddVector(s->tt, s->tt, gene->pos);
+        }
+        ccTransPosFW2LW(tex->pos, s->tt);
+        if (ccCheckCameraDeg(tex->pos, 0x3000)) {
+            dispSW = 1;
+        }
+        else {
+            dispSW = 0;
+        }
+        if (distSW) {
+            sceVu0SubVector(s->camPos, s->camPos, tex->pos);
+            s->dist = sqrtf(sceVu0InnerProduct(s->camPos, s->camPos));
+            if (s->dist < 7000.0f) {
+                s->tRate = (5000.0f - s->dist) / 2000.0f;
+                if (s->tRate < 0.0f) {
+                    s->tRate = 0.0f;
+                }
+                if (s->tRate > 1.0f) {
+                    s->tRate = 1.0f;
+                }
+                if (dispSW && s->tRate != 0.0f) {
+                    dispSW = 1;
+                    tex->transparency = transparency * (color / 2048.0f) * s->tRate;
+                    tex->Draw(anmPat);
+                }
+                else {
+                    dispSW = 0;
+                }
+            }
+            else {
+                dispSW = 0;
+            }
+        }
+        else if (dispSW) {
+            tex->transparency = transparency * (color / 2048.0f);
+            tex->Draw(anmPat);
+        }
+    }
+    if (clump) {
+        sceVu0AddVector(s->tt, pos, offset);
+        if (syncFlag && gene) {
+            sceVu0AddVector(s->tt, s->tt, gene->pos);
+        }
+        ccTransPosFW2LW(s->tt, s->tt);
+        clump->SetMatrix_PosRotZYXScale(s->tt, rot, scale);
+        if (ccCheckCameraDeg(s->tt, 0x3000)) {
+            dispSW = 1;
+        }
+        else {
+            dispSW = 0;
+        }
+        if (distSW) {
+            sceVu0SubVector(s->camPos, s->camPos, s->tt);
+            s->dist = sqrtf(sceVu0InnerProduct(s->camPos, s->camPos));
+            if (s->dist < 7000.0f) {
+                s->tRate = (5000.0f - s->dist) / 2000.0f;
+                if (s->tRate < 0.0f) {
+                    s->tRate = 0.0f;
+                }
+                if (s->tRate > 1.0f) {
+                    s->tRate = 1.0f;
+                }
+                if (dispSW && s->tRate != 0.0f) {
+                    dispSW = 1;
+                    clump->SetTransparency(transparency * (color / 2048.0f) * s->tRate);
+                    clump->Draw();
+                }
+                else {
+                    dispSW = 0;
+                }
+            }
+            else {
+                dispSW = 0;
+            }
+        }
+        else if (dispSW) {
+            clump->SetTransparency(transparency * (color / 2048.0f));
+            clump->Draw();
+        }
+    }
+    if (anm) {
+        sceVu0AddVector(s->tt, pos, offset);
+        if (syncFlag && gene) {
+            sceVu0AddVector(s->tt, s->tt, gene->pos);
+        }
+        ccTransPosFW2LW(s->tt, s->tt);
+        anm->SetMatrix_PosRotZYXScale(s->tt, rot, scale);
+        if (!endFlag) {
+            // FAKEMATCH: the redundant comparison reproduces retail's 0/1 normalization.
+            endFlag = (anm->AnimateForward() ? 1 : 0) != 0;
+        }
+        if (ccCheckCameraDeg(s->tt, 0x3000)) {
+            dispSW = 1;
+        }
+        else {
+            dispSW = 0;
+        }
+        if (distSW) {
+            sceVu0SubVector(s->camPos, s->camPos, s->tt);
+            s->dist = sqrtf(sceVu0InnerProduct(s->camPos, s->camPos));
+            if (s->dist < 7000.0f) {
+                s->tRate = (5000.0f - s->dist) / 2000.0f;
+                if (s->tRate < 0.0f) {
+                    s->tRate = 0.0f;
+                }
+                if (s->tRate > 1.0f) {
+                    s->tRate = 1.0f;
+                }
+                if (dispSW && s->tRate != 0.0f) {
+                    dispSW = 1;
+                    anm->localtp = transparency * (color / 2048.0f) * s->tRate;
+                    anm->Draw();
+                }
+                else {
+                    dispSW = 0;
+                }
+            }
+            else {
+                dispSW = 0;
+            }
+        }
+        else if (dispSW) {
+            anm->localtp = transparency * (color / 2048.0f);
+            anm->Draw();
+        }
+    }
+    if (lifeTime != -1) {
+        age++;
+        if (!(age < lifeTime)) {
+            lifeTime = -1;
+            fadeFlag = 2;
+        }
+    }
+    if (tex && !endFlag) {
+        if (anmType == 2 || anmType == 3) {
+            anmPat++;
+            if (!(anmPat < tex->patNum)) {
+                if (anmType == 3) {
+                    anmPat = 0;
+                }
+                else {
+                    endFlag = 1;
+                }
+            }
+        }
+    }
+    switch (fadeFlag) {
+    case 0:
+        color += fadeInD;
+        if (color >= 0x800) {
+            color = 0x800;
+            fadeFlag++;
+        }
+        break;
+    case 1:
+    case 3:
+        break;
+    case 2:
+        color -= fadeOutD;
+        if (color <= 0) {
+            color = 1;
+            fadeFlag++;
+        }
+        break;
+    }
+    cnt++;
+    ccSys->spadAdrs = (unsigned int)s;
+}
+
 
 // Updates one streamed-demo particle: fades, force fields, motion, and drawing.
 void ccParticle::MainStr()
