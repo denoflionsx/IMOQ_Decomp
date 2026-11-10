@@ -239,7 +239,50 @@ inline void ClearVector(float* v)
 }
 
 static float oneVector[4] = { 1.0f, 1.0f, 1.0f, 0.0f };
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", Polyhedron82Table);
+float Polyhedron82Table[42][4] = {
+    { 0.0f, 0.0f, -1.414214f, 1.0f },
+    { 1.023325f, -0.74348f, -0.632457f, 1.0f },
+    { -0.390867f, -1.202987f, -0.632457f, 1.0f },
+    { -1.264908f, 0.0f, -0.632457f, 1.0f },
+    { -0.390867f, 1.202987f, -0.632457f, 1.0f },
+    { 1.023325f, 0.74348f, -0.632457f, 1.0f },
+    { 0.390867f, -1.202987f, 0.632457f, 1.0f },
+    { -1.023325f, -0.74348f, 0.632457f, 1.0f },
+    { -1.023325f, 0.74348f, 0.632457f, 1.0f },
+    { 0.390867f, 1.202987f, 0.632457f, 1.0f },
+    { 1.264908f, 0.0f, 0.632457f, 1.0f },
+    { 0.0f, 0.0f, 1.414214f, 1.0f },
+    { 0.601497f, -0.437008f, -1.203007f, 1.0f },
+    { -0.229747f, -0.7071f, -1.203007f, 1.0f },
+    { 0.371753f, -1.144115f, -0.743505f, 1.0f },
+    { 0.601497f, 0.437008f, -1.203007f, 1.0f },
+    { 1.202998f, 0.0f, -0.743503f, 1.0f },
+    { -0.743494f, 0.0f, -1.203003f, 1.0f },
+    { -0.973247f, -0.707102f, -0.743503f, 1.0f },
+    { -0.229747f, 0.7071f, -1.203007f, 1.0f },
+    { -0.973247f, 0.707102f, -0.743503f, 1.0f },
+    { 0.371753f, 1.144115f, -0.743505f, 1.0f },
+    { 1.344999f, 0.43701f, 0.0f, 1.0f },
+    { 1.344999f, -0.43701f, 0.0f, 1.0f },
+    { 0.831254f, -1.144122f, 0.0f, 1.0f },
+    { 0.0f, -1.414214f, 0.0f, 1.0f },
+    { -0.831254f, -1.144122f, 0.0f, 1.0f },
+    { -1.344999f, -0.43701f, 0.0f, 1.0f },
+    { -1.344999f, 0.43701f, 0.0f, 1.0f },
+    { -0.831254f, 1.144122f, 0.0f, 1.0f },
+    { 0.0f, 1.414214f, 0.0f, 1.0f },
+    { 0.831254f, 1.144122f, 0.0f, 1.0f },
+    { 0.973247f, -0.707102f, 0.743503f, 1.0f },
+    { -0.371753f, -1.144115f, 0.743505f, 1.0f },
+    { -1.202998f, 0.0f, 0.743503f, 1.0f },
+    { -0.371753f, 1.144115f, 0.743505f, 1.0f },
+    { 0.973247f, 0.707102f, 0.743503f, 1.0f },
+    { 0.743494f, 0.0f, 1.203003f, 1.0f },
+    { 0.229747f, -0.7071f, 1.203007f, 1.0f },
+    { -0.601497f, -0.437008f, 1.203007f, 1.0f },
+    { -0.601497f, 0.437008f, 1.203007f, 1.0f },
+    { 0.229747f, 0.7071f, 1.203007f, 1.0f },
+};
 
 static const P_CCS particleCcsAnmTbl[245] = {
     { "particle", "EFF_x000" },
@@ -1040,7 +1083,246 @@ ccParticleGenerator::~ccParticleGenerator()
         }
     }
 }
+#ifdef NON_MATCHING
+// The cached param pointer lands in a2 where retail uses a1; the case 1 fptosi call decides it.
+
+void* ccParticleGenerator::Generate()
+{
+    int n;
+    int i;
+    float f;
+    float r;
+    float rr;
+    sceVu0FVECTOR fc;
+    sceVu0FVECTOR tt;
+    sceVu0FMATRIX mm;
+    ccParticle* pp;
+
+    pp = ccParticleCtrlGenerateParticle();
+    if (!pp) {
+        return 0;
+    }
+    n = rand() >> 3;
+    i = pTexMod;
+    if (i == -1) {
+        i = param->pTex;
+    }
+    pp->Setup(this, i, param->pPatRnd, distSW);
+    ccParticleCtrlParticleCountUp();
+    p2Num++;
+    pCnt++;
+    pNum++;
+    switch (param->rType) {
+    case 0:
+        if (param->pSync) {
+            ClearVector(pp->pos);
+        }
+        else {
+            sceVu0CopyVector(pp->pos, pos);
+            pp->pos[3] = 1.0f;
+        }
+        break;
+    case 1:
+        r = param->gRadius - (n % 101) * (param->gRadius * param->gRadiusRR) / 100.0f;
+        if (param->dType == 3) {
+            i = param->pGenRate;
+            i = regularlyOfst + param->pDirc + (pNum << 16) / i;
+            f = DEG2RAD(i);
+            fc[0] = r * sinf(f);
+            fc[1] = -r * cosf(f);
+            fc[2] = 0.0f;
+        }
+        else {
+            f = DEG2RAD((n << 8) & 0xFF00);
+            fc[0] = r * sinf(f);
+            fc[1] = -r * cosf(f);
+            fc[2] = 0.0f;
+        }
+        if (param->pSync) {
+            sceVu0CopyVector(pp->pos, fc);
+        }
+        else {
+            sceVu0AddVector(pp->pos, pos, fc);
+            pp->pos[3] = 1.0f;
+        }
+        break;
+    case 2:
+        r = param->gRadius - (n % 101) * (param->gRadius * param->gRadiusRR) / 100.0f;
+        f = DEG2RAD(n % 0x7000 - 0x3000);
+        fc[2] = r * sinf(f);
+        rr = r * cosf(f);
+        f = DEG2RAD((n << 8) & 0xFF00);
+        fc[0] = rr * sinf(f);
+        fc[1] = -rr * cosf(f);
+        if (param->pSync) {
+            sceVu0CopyVector(pp->pos, fc);
+        }
+        else {
+            sceVu0AddVector(pp->pos, pos, fc);
+            pp->pos[3] = 1.0f;
+        }
+        break;
+    case 3:
+        r = param->gRadius - (n % 101) * (param->gRadius * param->gRadiusRR) / 100.0f;
+        sceVu0ScaleVector(fc, Polyhedron82Table[(n >> 5) % 42], r);
+        if (param->pSync) {
+            sceVu0CopyVector(pp->pos, fc);
+        }
+        else {
+            sceVu0AddVector(pp->pos, pos, fc);
+            pp->pos[3] = 1.0f;
+        }
+        break;
+    case 4:
+        sceVu0SubVector(fc, pos2, pos);
+        r = sqrtf(sceVu0InnerProduct(fc, fc));
+        sceVu0Normalize(fc, fc);
+        if (param->dType == 3) {
+            pp->temp = r * pNum / (1.0f + param->pGenRate);
+        }
+        else {
+            i = n & 0x3F00;
+            pp->temp = r * i / 16128.0f;
+        }
+        sceVu0ScaleVectorXYZ(fc, fc, pp->temp);
+        if (param->pSync) {
+            sceVu0CopyVector(pp->pos, fc);
+        }
+        else {
+            sceVu0AddVector(pp->pos, pos, fc);
+            pp->pos[3] = 1.0f;
+        }
+        break;
+    case 5:
+        sceVu0SubVector(fc, pos2, pos);
+        sceVu0CopyVector(tt, fc);
+        sceVu0Normalize(fc, fc);
+        normal2Angle(fc, fc);
+        sceVu0UnitMatrix(mm);
+        sceVu0RotMatrixX(mm, mm, fc[0]);
+        sceVu0RotMatrixZ(mm, mm, fc[2]);
+        i = param->gRadiusRR * (n % 101);
+        r = param->gRadius - param->gRadius * i / 100.0f;
+        f = DEG2RAD((n << 8) & 0xFF00);
+        fc[0] = r * sinf(f);
+        fc[1] = 0.0f;
+        fc[2] = -r * cosf(f);
+        fc[3] = 1.0f;
+        sceVu0ApplyMatrix(fc, mm, fc);
+        rr = sqrtf(sceVu0InnerProduct(tt, tt));
+        sceVu0Normalize(tt, tt);
+        if (param->dType == 3) {
+            f = rr * pNum / (1.0f + param->pGenRate);
+        }
+        else {
+            f = rr * (n & 0x3F00) / 16128.0f;
+        }
+        sceVu0ScaleVectorXYZ(tt, tt, f);
+        sceVu0AddVector(fc, fc, tt);
+        fc[3] = 1.0f;
+        if (param->pSync) {
+            sceVu0CopyVector(pp->pos, fc);
+            pp->rotate[1] = rand() & 0xFC00;
+            pp->ofstR = 100 - i;
+            pp->ofstD = 100.0f * f / rr;
+        }
+        else {
+            sceVu0AddVector(pp->pos, pos, fc);
+            pp->pos[3] = 1.0f;
+        }
+        break;
+    }
+    n = rand() >> 3;
+    switch (param->dType) {
+    case 0:
+    case 5:
+        f = DEG2RAD(param->pRange - param->pRangeRR / 2 + param->pRangeRR * (n & 0xFF) / 256);
+        fc[2] = sinf(f);
+        r = cosf(f);
+        f = DEG2RAD(param->pDirc - param->pDircRR / 2 + param->pDircRR * ((n >> 12) & 0xFF) / 256);
+        fc[0] = r * sinf(f);
+        fc[1] = -r * cosf(f);
+        sceVu0Normalize(pp->dirc, fc);
+        pp->dirc[3] = 1.0f;
+        sceVu0ApplyMatrix(pp->dirc, mat, pp->dirc);
+        pp->dirc[3] = 1.0f;
+        if (param->dType == 5) {
+            normal2Angle(pp->rot, pp->dirc);
+        }
+        pp->speed = param->pIV - (n % 101) * (param->pIV * param->pIVRR) / 100.0f;
+        sceVu0ScaleVector(pp->velocity, pp->dirc, pp->speed);
+        break;
+    case 1:
+        if (param->rType == 5) {
+            if (param->pSync) {
+                sceVu0SubVector(pp->dirc, pp->pos, tt);
+                sceVu0Normalize(pp->dirc, pp->dirc);
+            }
+            else {
+                sceVu0AddVector(tt, tt, pos);
+                sceVu0SubVector(pp->dirc, pp->pos, tt);
+                sceVu0Normalize(pp->dirc, pp->dirc);
+            }
+            pp->dirc[3] = 1.0f;
+        }
+        else {
+            if (param->pSync) {
+                sceVu0Normalize(pp->dirc, pp->pos);
+            }
+            else {
+                sceVu0SubVector(pp->dirc, pp->pos, pos);
+                sceVu0Normalize(pp->dirc, pp->dirc);
+            }
+            pp->dirc[3] = 1.0f;
+        }
+        sceVu0ApplyMatrix(pp->dirc, mat, pp->dirc);
+        pp->dirc[3] = 1.0f;
+        pp->speed = param->pIV - ((n >> 16) % 101) * (param->pIV * param->pIVRR) / 100.0f;
+        sceVu0ScaleVector(pp->velocity, pp->dirc, pp->speed);
+        break;
+    case 2:
+        if (param->pSync) {
+            sceVu0SubVector(pp->dirc, FZeroVector, pp->pos);
+            sceVu0Normalize(pp->dirc, pp->dirc);
+        }
+        else {
+            sceVu0SubVector(pp->dirc, pos, pp->pos);
+            sceVu0Normalize(pp->dirc, pp->dirc);
+        }
+        pp->dirc[3] = 1.0f;
+        sceVu0ApplyMatrix(pp->dirc, mat, pp->dirc);
+        pp->dirc[3] = 1.0f;
+        pp->speed = param->pIV - ((n >> 16) % 101) * (param->pIV * param->pIVRR) / 100.0f;
+        sceVu0ScaleVector(pp->velocity, pp->dirc, pp->speed);
+        break;
+    case 4:
+        f = DEG2RAD((n & 0x7F00) - 0x4000);
+        fc[2] = sinf(f);
+        r = cosf(f);
+        f = DEG2RAD((n >> 5) & 0xFF00);
+        fc[0] = r * sinf(f);
+        fc[1] = -r * cosf(f);
+        sceVu0Normalize(pp->dirc, fc);
+        pp->dirc[3] = 1.0f;
+        sceVu0ApplyMatrix(pp->dirc, mat, pp->dirc);
+        pp->dirc[3] = 1.0f;
+        pp->speed = param->pIV - (n % 101) * (param->pIV * param->pIVRR) / 100.0f;
+        sceVu0ScaleVector(pp->velocity, pp->dirc, pp->speed);
+        break;
+    }
+    n = rand() >> 3;
+    if (param->pRotRnd == 1 && pp->style == 0) {
+        pp->rotate[3] = n & 0xFFF0;
+    }
+    n = rand() >> 3;
+    pp->lifeTime = param->pLife - (n % 101) * (param->pLife * param->pLifeRR) / 100.0f;
+    pp->layer = layer;
+    pp->strFlag = strFlag;
+    return pp;
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", Generate__19ccParticleGeneratorFv);
+#endif
 #ifdef NON_MATCHING
 // killFlag and gLife land in a3/a2 where retail uses a2/a1.
 void ccParticleGenerator::Main()
