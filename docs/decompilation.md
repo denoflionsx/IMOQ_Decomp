@@ -4065,10 +4065,10 @@ wait loop before leaving that loop. Its typed script records advance with
 recorded `lzp` pointer as it switches between the view and camera paths, and
 uses the recorded `lvec` name for its temporary vector.
 
-The SPC action, boot-parameter, and command-entry paths cache the promoted
-character code. Their all-party branches retain the recorded `j` loop and
-inner `code`, while registry searches reuse the root `i`. Negative member
-references update the outer `code` before searching the registry.
+The SPC action, boot-parameter, and command-entry paths retain their recorded
+`code` locals in the all-party and selected-party branches. All-party loops use
+`j`, while registry searches reuse the root `i`. The action command initializes
+its shared `ch` before testing the script's character code.
 
 The executor and camera use the matched common-code `PartyMemberOf` reader
 for party characters. Its inline boundary preserves the direct load into a

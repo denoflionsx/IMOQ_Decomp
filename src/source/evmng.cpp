@@ -3721,12 +3721,10 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvPcAct* eos = (ccEvPcAct*)eot;
             eot = (signed short*)(eos + 1);
             if (lv >= 2) {
-                ccSpcChar* ch;
-                int code = eos->code;
-                if (code >= 0) {
-                    ch = 0;
+                ccSpcChar* ch = 0;
+                if (eos->code >= 0) {
                     for (i = 0; i < 5; i++) {
-                        if (code == RegistryIDOf(&ccSpcManager, i)) {
+                        if (eos->code == RegistryIDOf(&ccSpcManager, i)) {
                             ch = ccSpcManager.registry[i].charPtr;
                             break;
                         }
@@ -3785,7 +3783,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         }
                     }
                 }
-                else if (code == -3) {
+                else if (eos->code == -3) {
                     for (int j = 0; j < 3; j++) {
                         int code = ccPartyManager.memberID[j];
                         if (code >= 0) {
@@ -3845,7 +3843,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     }
                 }
                 else {
-                    code = ccPartyManager.memberID[-code];
+                    int code = ccPartyManager.memberID[-eos->code];
                     if (code >= 0) {
                         for (i = 0; i < 5; i++) {
                             if (code == RegistryIDOf(&ccSpcManager, i)) {
@@ -4057,16 +4055,15 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvPcAct* eos = (ccEvPcAct*)eot;
             eot = (signed short*)(eos + 1);
             if (lv >= 2) {
-                int code = eos->code;
-                if (code >= 0) {
+                if (eos->code >= 0) {
                     for (i = 0; i < 5; i++) {
-                        if (code == RegistryIDOf(&ccSpcManager, i)) {
+                        if (eos->code == RegistryIDOf(&ccSpcManager, i)) {
                             ccSpcManager.registry[i].bootParam = eos->param;
                             break;
                         }
                     }
                 }
-                else if (code == -3) {
+                else if (eos->code == -3) {
                     for (int j = 0; j < 3; j++) {
                         int code = ccPartyManager.memberID[j];
                         if (code >= 0) {
@@ -4080,7 +4077,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     }
                 }
                 else {
-                    code = ccPartyManager.memberID[-code];
+                    int code = ccPartyManager.memberID[-eos->code];
                     if (code >= 0) {
                         for (i = 0; i < 5; i++) {
                             if (code == RegistryIDOf(&ccSpcManager, i)) {
@@ -4097,10 +4094,9 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvPcAct* eos = (ccEvPcAct*)eot;
             eot = (signed short*)(eos + 1);
             if (lv >= 2) {
-                int code = eos->code;
-                if (code >= 0) {
+                if (eos->code >= 0) {
                     for (i = 0; i < 5; i++) {
-                        if (code == RegistryIDOf(&ccSpcManager, i)) {
+                        if (eos->code == RegistryIDOf(&ccSpcManager, i)) {
                             ccSpcChar* ch = ccSpcManager.registry[i].charPtr;
                             if (ch) {
                                 if (eos->param) {
@@ -4114,7 +4110,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         }
                     }
                 }
-                else if (code == -3) {
+                else if (eos->code == -3) {
                     for (int j = 0; j < 3; j++) {
                         int code = ccPartyManager.memberID[j];
                         if (code >= 0) {
@@ -4136,7 +4132,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     }
                 }
                 else {
-                    code = ccPartyManager.memberID[-code];
+                    int code = ccPartyManager.memberID[-eos->code];
                     if (code >= 0) {
                         for (i = 0; i < 5; i++) {
                             if (code == RegistryIDOf(&ccSpcManager, i)) {
