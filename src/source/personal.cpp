@@ -132,6 +132,7 @@ int ccCheckGtHack();
 // ccChar::CheckCharAttribute; common.h only declares the member for its own unit.
 extern "C" int CheckCharAttribute__6ccCharFi(ccChar*, int);
 int ccSkillRecoveryCheck(int sid);
+void disbandSpc(int spcID);
 ccEquipmentParam* ccGetEquipParam(int type, int id);
 int ccSkillAttributeCheck(int id);
 int ccSkillDamageValue(ccChar* p, ccChar* tp, int sid);
@@ -560,7 +561,143 @@ skip:
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ActInField__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ActInDungeon__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ActInTown__4ccAIFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ManualControl__4ccAIFv);
+// Runs the scripted remote command; remoteFlag stays set while the command is in progress.
+int ccAI::ManualControl()
+{
+    ccSpcChar* sp;
+    sceVu0FVECTOR dirc;
+    sceVu0FVECTOR pos;
+    sceVu0FVECTOR tp;
+    float dd;
+    int rflag;
+
+    sp = (ccSpcChar*)bodyPtr;
+    sceVu0CopyVector(dirc, sp->dirc);
+    sceVu0CopyVector(pos, sp->pos);
+    switch (remoteCmd) {
+    case 0:
+        SetBodyMoveRun(sp, 0);
+        ccSetDirc(&dirc[2], DEG2RAD(gDeg), gRotSp);
+        if (sp->stopFlag & (gDeg == RAD2DEG(dirc[2]))) {
+            remoteFlag = 0;
+        }
+        else {
+            remoteFlag = 1;
+        }
+        sceVu0CopyVector(sp->dirc, dirc);
+        break;
+    case 1:
+    case 2:
+        if (remoteCmd == 2) {
+            rflag = 0;
+        }
+        else {
+            rflag = 1;
+        }
+        if (gPoint == -1) {
+            dd = MoveP2P(pos, gPos, rflag);
+            if (dd < 50.0f) {
+                SetBodyMoveRun(sp, 0);
+                remoteCmd = 0;
+                remoteFlag = 1;
+                gDeg = RAD2DEG(dirc[2]);
+            }
+        }
+        else {
+            if (gPoint != -2) {
+                TownNavigatorPoint(gPos, pos, gPoint);
+                gPoint = -2;
+            }
+            navi.GetDestination(tp);
+            dd = MoveP2P(pos, tp, rflag);
+            if (dd < 50.0f) {
+                if (!navi.finishFlag) {
+                    navi.landmark++;
+                }
+                if (navi.step <= navi.landmark) {
+                    navi.finishFlag = 1;
+                    lastMarker = navi.name;
+                    SetBodyMoveRun(sp, 0);
+                    remoteCmd = 0;
+                    remoteFlag = 1;
+                    gDeg = RAD2DEG(dirc[2]);
+                }
+            }
+        }
+        break;
+    case 3:
+        if (sp->actNum == 2) {
+            remoteCmd = 0;
+            remoteFlag = 0;
+        }
+        else if (sp->actNum == 14) {
+            sp->TransferIn();
+            remoteFlag = 1;
+        }
+        else {
+            remoteFlag = 1;
+        }
+        break;
+    case 4:
+        if (sp->actNum == 14) {
+            remoteCmd = 0;
+            remoteFlag = 0;
+        }
+        else if (sp->actNum != 12) {
+            sp->TransferOut();
+            remoteFlag = 1;
+        }
+        else {
+            remoteFlag = 1;
+        }
+        break;
+    case 5:
+        if (sp->actNum != 14) {
+            if (sp->actNum != 12) {
+                sp->TransferOut();
+                if (sp->partyFlag == 1) {
+                    resignParty(sp->base->id);
+                }
+                else {
+                    disbandSpc(sp->base->id);
+                }
+                sp->partyFlag = -2;
+                remoteFlag = 1;
+            }
+            else {
+                remoteFlag = 1;
+            }
+        }
+        break;
+    case 6:
+        if (sp->actNum != 14) {
+            sp->actNum = 14;
+            sp->actNumOld = -1;
+        }
+        sp->transparency = 0.0f;
+        sp->setTransparency = 0.0f;
+        sp->cloak = 0.0f;
+        remoteCmd = 0;
+        remoteFlag = 0;
+        break;
+    case 7:
+        if (sp->actNum == 14) {
+            sp->actNum = 2;
+            sp->actNumOld = -1;
+            if (sp->condition.dead == 0 || sp->condition.dead == 5) {
+                sp->bodyHit.HitEnable();
+            }
+        }
+        sp->transparency = 1.0f;
+        sp->setTransparency = 1.0f;
+        sp->cloak = 1.0f;
+        sp->dispSW = 1;
+        remoteCmd = 0;
+        remoteFlag = 0;
+        break;
+    }
+    return 0;
+}
 void ccAI::SetDircZ(unsigned short dd)
 {
     ccChar* p;
