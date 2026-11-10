@@ -3398,3 +3398,17 @@ The guarded information display reuses its recorded `i` for the phase and game
 status before the display loops. It uses `GameStatus`, the BBS frame-forwarding
 pattern, and an inferred desktop-menu external-flag setter. The frame's float
 argument order still differs, so the function remains an assembly fallback.
+
+The guarded camera includes the explicit direct-position case in its orbit
+switch, retaining retail's jump table. Its interpolation rates are cached for
+the three component divisions; those cache names are inferred and may represent
+inline parameters. Directional pad input accumulates into the short `pow`, and
+vertical rotation is assigned to the recorded short `r` before subtracting power.
+The enemy lookup uses the shared `GetBaseParam` API. Its standalone body stays
+exact; its camera expansion still shares a base-pointer load that retail repeats.
+
+The guarded stream wrapper closes its optional message at the completion
+sentinel and jumps to the shared thread cleanup. Its frame setup uses the BBS
+forwarding pattern, and its inferred `MessageNameOf` accessor preserves the
+native message-name load position; the accessor name is ours. Register and float
+argument setup still differ, so both camera and stream retain their fallbacks.
