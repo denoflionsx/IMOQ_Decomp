@@ -92,6 +92,9 @@ extern char* dialogOnOff;
 extern char* fountainNameStr;
 extern char* breedingMenuStr;
 extern char* shopStr;
+extern char* deadInfo;
+extern char* optionMenuHelp[];
+extern char* personalMenuHelp[];
 extern char* ctrlMenuStrMov;
 extern char* ctrlMenuStrCam;
 extern char* ctrlMenuStrBtn;
@@ -1980,7 +1983,141 @@ void ccMenuCtrl::AddSpcItemSub(ccChar* spc, int ca, int id, int num)
     saveData->AddItem(sid, ca, id, num);
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ccThMenu__FPv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SystemMenu__10ccMenuCtrlFv);
+// The personal, party command, item and option root lists, with a help line per entry.
+void ccMenuCtrl::SystemMenu()
+{
+    ccMenuList* ml;
+    int i;
+    int sel;
+    char* str;
+    ccMsgData m;
+
+    ml = &menuList[menu];
+    switch (proccess) {
+    case 0:
+        ExtractListNames(this);
+        cmndTargetFix = 1;
+        ccChangeCmndTarget(0);
+        bgStatus = 1;
+        switch (menu) {
+        case 2:
+            if ((worldman->GetDungeonType() == 8 || worldman->GetDungeonType() == 9) && (game->inBattle || !eventMng->CheckOperate(14, 1))) {
+                reverseHead |= 0x80;
+            }
+            break;
+        case 1:
+            if (game->inBattle || !eventMng->CheckOperate(14, 1)) {
+                reverseHead |= 0x80;
+            }
+            break;
+        }
+        if (menu != 12 && plw.pw->condition.dead) {
+            reverseHead |= 7;
+        }
+        if (ml->select >= ml->y) {
+            ml->select = ml->y - 1;
+        }
+        if (ml->select < 0) {
+            ml->select = 0;
+        }
+        proccess++;
+        break;
+    case 1:
+        Select(0, 0, 1);
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            if (menuList[menu].prev == -1) {
+                CloseMenu();
+            }
+            else {
+                BackMenu();
+            }
+        }
+        else if (i == saveData->assignPADok) {
+            if (menu != 12) {
+                // The dead cannot use the first three entries.
+                if ((ml->select == 0 || ml->select == 1 || ml->select == 2) && plw.pw->condition.dead) {
+                    menuStatus = 3;
+                    proccess++;
+                }
+                else {
+                    ChangeMenu();
+                    if (ml->select == 5) {
+                        firstTime = 1;
+                        equipSpcNum = 0;
+                    }
+                }
+            }
+            else {
+                ChangeMenu();
+            }
+        }
+        break;
+    case 2:
+        if (!menuStatus) {
+            OpenInfo1(deadInfo);
+            proccess++;
+        }
+        break;
+    case 3:
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 4:
+        if (waitCount++ > 10) {
+            menuStatus = 1;
+            proccess = 1;
+        }
+        break;
+    }
+    if (proccess < 2) {
+        sel = ml->select;
+        str = 0;
+        switch (menu) {
+        case 0:
+            if (sel >= 7) {
+                sel = 8;
+            }
+            str = personalMenuHelp[sel];
+            break;
+        case 1:
+            if (sel == 6) {
+                sel = 9;
+            }
+            else if (sel >= 7) {
+                sel = 7;
+            }
+            str = personalMenuHelp[sel];
+            break;
+        case 2:
+            if (sel >= 6) {
+                sel = 9;
+            }
+            str = personalMenuHelp[sel];
+            break;
+        case 12:
+            if (sel < 0) {
+                sel = 0;
+            }
+            else if (sel > 7) {
+                sel = 7;
+            }
+            str = optionMenuHelp[sel];
+            break;
+        }
+        if (str) {
+            m.emode = 0x100;
+            m.str[0] = 0;
+            m.str[1] = ccKanjiStrSeparate(str, 0);
+            m.str[2] = ccKanjiStrSeparate(str, 1);
+            m.str[3] = ccKanjiStrSeparate(str, 2);
+            ccMsg->DispMsg(&m, 0);
+        }
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ChatMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ChatMenuDisp__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ChatMenu1__10ccMenuCtrlFv);
