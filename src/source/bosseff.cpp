@@ -3395,7 +3395,6 @@ ccBossEffLight::~ccBossEffLight()
 }
 
 
-#ifdef NON_MATCHING
 // Inferred inline API; the name is ours.
 static inline void AddLight(ccLight* l)
 {
@@ -3417,10 +3416,10 @@ void ccBossEffLight::Draw()
             Delay = -1;
             AddLight(light);
             if (light2) {
-                cc3d->lightGrp.AddGrp(light2);
+                AddLight(light2);
             }
             if (light3) {
-                cc3d->lightGrp.AddGrp(light3);
+                AddLight(light3);
             }
         }
         Time--;
@@ -3562,9 +3561,6 @@ void ccBossEffLight::Draw()
         m_bEnabled = 0;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__14ccBossEffLightFv);
-#endif
 
 
 ccBossEffMagicalBall::~ccBossEffMagicalBall()
@@ -4824,7 +4820,7 @@ ccBossEffMeteoSworm::ccBossEffMeteoSworm(float* sp, float* ep, int n, float radi
     sceVu0UnitMatrix(light->matrix);
     sceVu0TransMatrix(light->matrix, light->matrix, sp);
     light->matCalcSW = 1;
-    cc3d->lightGrp.AddGrp(light);
+    AddLight(light);
     m_light = light;
     m_bEnabled = 1;
     m_camStatus = 0;
