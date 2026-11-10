@@ -3626,9 +3626,16 @@ shares. `ccRegisterEnemyList` declares its locals in the recorded order.
 
 `source/evmng.cpp` reconstructs all 51 native bodies, including the event
 condition reader and the 166-command execution loop. Its partial integration
-links 43 compiler-exact functions (15,736 retail bytes) and retains 8 guarded
+links 46 compiler-exact functions and retains 5 guarded
 drafts. Compiler-only and mwccgap placeholder comparisons independently
 preserve the selected matches. The linked main image also matches retail.
+
+`DelAreaCode` tests each entry through the array and takes `ent` only inside
+the match block. The optimizer does not unify an explicitly taken address with
+the address of a member access, and a pointer assigned and used within one
+block is folded into its stores, so no element address is kept in a register
+and `ent` has none, as retail records. Taking the pointer at the top of the
+loop keeps it live across the tests and costs one instruction.
 
 The manager, chat/message pointers, and gate-hack flag are source-owned small
 BSS in retail order. Readonly fallbacks preserve the original pool order;

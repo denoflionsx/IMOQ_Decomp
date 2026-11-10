@@ -5956,23 +5956,19 @@ void ccEvent::AddAreaCode(ccEvAreaCode* e)
     }
 }
 
-#ifdef NON_MATCHING
 void ccEvent::DelAreaCode(ccEvAreaCode* e)
 {
     int i;
     ccEvAreaCode* ent;
 
     for (i = 0; i < 16; i++) {
-        ent = &areaCode[i];
-        if (ent->code == e->code && ent->except == e->except) {
+        if (areaCode[i].code == e->code && areaCode[i].except == e->except) {
+            ent = &areaCode[i];
             ent->code = -1;
             ent->except = -1;
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", DelAreaCode__7ccEventFP12ccEvAreaCode);
-#endif
 
 int ccEvent::CheckAreaCode(signed short c0, signed short c1, signed short c2)
 {
