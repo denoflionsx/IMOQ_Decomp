@@ -10,6 +10,7 @@
 #include "string.h"
 
 extern char* hiddenName;
+extern ccSprite* menuWin; // source/menuwin.cpp
 
 
 int book01CountLimit[6] = { 50, 150000, 100, 300000, 150, 450000 };
@@ -722,7 +723,124 @@ BOOK::BOOK(int t)
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Draw__4BOOKFv);
+// Inferred inline APIs; the names are ours.
+static inline void SetWinPos(ccSprite* s, int x, int y)
+{
+    s->dx = x;
+    s->dy = y;
+}
+
+static inline void SetTexSize(ccSprite* s, int w, int h)
+{
+    s->su = w;
+    s->sv = h;
+}
+
+static inline void SetDrawSize(ccSprite* s, float w, float h)
+{
+    s->sx = w;
+    s->sy = h;
+}
+
+void BOOK::Draw()
+{
+    int i;
+
+    for (i = 0; i < 4; i++) {
+        checkValue[i] = 0;
+    }
+    switch (type) {
+    case 0:
+        Disp01();
+        break;
+    case 1:
+        Disp02();
+        break;
+    case 2:
+        Disp03();
+        break;
+    case 3:
+        Disp04();
+        break;
+    case 4:
+        Disp05();
+        break;
+    case 5:
+        Disp06();
+        break;
+    case 6:
+        Disp07();
+        break;
+    case 7:
+        Disp08();
+        break;
+    }
+    win->SetAlpha(0x80);
+    SetWinPos(win, (512 - (BookOfs[type * 3 + 1] + 2) * 14) / 2, BookOfs[type * 3]);
+    win->DispSquare(BookOfs[type * 3 + 1], BookOfs[type * 3 + 2], 0);
+    switch (type) {
+    case 0:
+        SetWinPos(win, (512 - (BookOfs[type * 3 + 1] + 2) * 14) / 2, BookOfs[type * 3]);
+        win->DispSelectCursol(curX - 14, curY, 16, sel, 0x80, 3);
+        break;
+    case 1:
+        SetWinPos(win, (512 - (BookOfs[type * 3 + 1] + 2) * 14) / 2, BookOfs[type * 3]);
+        win->DispSelectCursol(curX - 14, curY, 19, sel, 0x80, 3);
+        break;
+    case 2:
+        if (!isSubWinOpen) {
+            SetWinPos(win, (512 - (BookOfs[type * 3 + 1] + 2) * 14) / 2, BookOfs[type * 3]);
+            win->DispSelectCursol(curX - 14, curY, 16, sel + scrollInfo.allIndex, 0x80, 3);
+            SetWinPos(win, (512 - (BookOfs[type * 3 + 1] + 2) * 14) / 2 + 252, BookOfs[type * 3] + 96);
+            win->DispScrollBar(0, scrollInfo.pageIndexNum, scrollInfo.pageTop, scrollInfo.allIndexNum);
+        }
+        break;
+    case 3:
+        if (!isSubWinOpen) {
+            SetWinPos(win, (512 - (BookOfs[type * 3 + 1] + 2) * 14) / 2, BookOfs[type * 3]);
+            win->DispSelectCursol(curX - 14, curY, 16, sel + scrollInfo.allIndex, 0x80, 3);
+            SetWinPos(win, (512 - (BookOfs[type * 3 + 1] + 2) * 14) / 2 + 252, BookOfs[type * 3] + 76);
+            win->DispScrollBar(0, scrollInfo.pageIndexNum, scrollInfo.pageTop, scrollInfo.allIndexNum);
+        }
+        break;
+    case 4:
+        SetWinPos(win, (512 - (BookOfs[type * 3 + 1] + 2) * 14) / 2, BookOfs[type * 3]);
+        win->DispSelectCursol(curX - 14, curY, 16, sel + scrollInfo.allIndex, 0x80, 3);
+        SetWinPos(win, (512 - (BookOfs[type * 3 + 1] + 2) * 14) / 2 + 252, BookOfs[type * 3] + 76);
+        win->DispScrollBar(0, scrollInfo.pageIndexNum, scrollInfo.pageTop, scrollInfo.allIndexNum);
+        break;
+    case 5:
+        SetWinPos(win, (512 - (BookOfs[type * 3 + 1] + 2) * 14) / 2, BookOfs[type * 3]);
+        win->DispSelectCursol(curX - 14, curY, 21, sel, 0x80, 3);
+        break;
+    case 6:
+        SetWinPos(win, (512 - (BookOfs[type * 3 + 1] + 2) * 14) / 2, BookOfs[type * 3]);
+        win->DispSelectCursol(curX - 14, curY, 16, sel, 0x80, 3);
+        break;
+    case 7:
+        if (!isSubWinOpen) {
+            SetWinPos(win, (512 - (BookOfs[type * 3 + 1] + 2) * 14) / 2, BookOfs[type * 3]);
+            win->DispSelectCursol(curX - 14, curY, 10, sel, 0x80, 3);
+        }
+        if (isSubWinOpen == 2) {
+            SetWinPos(win, (512 - (BookOfs[type * 3 + 1] + 2) * 14) / 2, BookOfs[type * 3]);
+            win->DispSelectCursol(curX - 14, curY, 14, sel + scrollInfo.allIndex, 0x80, 3);
+            SetWinPos(win, (512 - (BookOfs[type * 3 + 1] + 2) * 14) / 2 + 224, BookOfs[type * 3] + 76);
+            win->DispScrollBar(0, scrollInfo.pageIndexNum, scrollInfo.pageTop, scrollInfo.allIndexNum);
+        }
+        break;
+    }
+    win->SendPacket();
+    button->SendPacket();
+    menuWin->Trans();
+    bg->SetTexPos(0, 0, 1);
+    SetTexSize(bg, 256, 256);
+    SetDrawSize(bg, 512.0f, 512.0f);
+    bg->SetPos(0.0f, -16.0f);
+    bg->SetAlpha(0x80);
+    bg->MakePacket(0, 1);
+    bg->SendPacket();
+}
 void BOOK::CheckItemGet()
 {
     switch (type) {
