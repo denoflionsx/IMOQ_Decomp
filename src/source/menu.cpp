@@ -522,7 +522,111 @@ int ccMenuCtrl::CheckMenuType()
     }
     return n;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", Select__10ccMenuCtrlFiii);
+// Cursor movement for a fixed list of y rows with pn pages. lim bit 1 clamps the row and bit 0
+// the page; otherwise they wrap. af restarts the help text fade on a change. Returns bit 0 for
+// a row move and bit 1 for a page move.
+int ccMenuCtrl::Select(int pn, int lim, int af)
+{
+    ccMenuList* ml;
+    int ret;
+    int msn;
+    int mpn;
+
+    ml = &menuList[menu];
+    ret = 0;
+    msn = ml->select;
+    mpn = ml->page;
+    if (ml->y > 0) {
+        if (ccSys->pad[0].repeat & 0x1000) {
+            ml->select--;
+            if (ml->select < 0) {
+                if (lim & 2) {
+                    ml->select = 0;
+                }
+                else {
+                    ml->select = ml->y - 1;
+                    ret = 1;
+                    ccSeOn(17);
+                }
+            }
+            else {
+                ret = 1;
+                ccSeOn(17);
+            }
+        }
+        else if (ccSys->pad[0].repeat & 0x4000) {
+            ml->select++;
+            if (ml->select >= ml->y) {
+                if (lim & 2) {
+                    ml->select = ml->y - 1;
+                }
+                else {
+                    ml->select = 0;
+                    ret = 1;
+                    ccSeOn(17);
+                }
+            }
+            else {
+                ret = 1;
+                ccSeOn(17);
+            }
+        }
+    }
+    if (ml->select >= ml->y) {
+        ml->select = ml->y - 1;
+    }
+    if (ml->select < 0) {
+        ml->select = 0;
+    }
+    if (af && msn != ml->select) {
+        SetKanjiAlpha(ccMsg, -32);
+    }
+    if (pn < 2) {
+        return ret;
+    }
+    if (ccSys->pad[0].repeat & 0x8004) {
+        ml->page--;
+        if (ml->page < 0) {
+            if (lim & 1) {
+                ml->page = 0;
+            }
+            else {
+                ml->page = pn - 1;
+                kanjiAlpha = -24;
+                ret |= 2;
+                ccSeOn(17);
+            }
+        }
+        else {
+            kanjiAlpha = -24;
+            ret |= 2;
+            ccSeOn(17);
+        }
+    }
+    else if (ccSys->pad[0].repeat & 0x2008) {
+        ml->page++;
+        if (ml->page >= pn) {
+            if (lim & 1) {
+                ml->page = pn - 1;
+            }
+            else {
+                ml->page = 0;
+                kanjiAlpha = -24;
+                ret |= 2;
+                ccSeOn(17);
+            }
+        }
+        else {
+            kanjiAlpha = -24;
+            ret |= 2;
+            ccSeOn(17);
+        }
+    }
+    if (af && mpn != ml->page) {
+        SetKanjiAlpha(ccMsg, -32);
+    }
+    return ret;
+}
 // Cursor movement for a scrolling list of my rows showing y at a time, with pn pages.
 // lim bit 1 clamps the row and bit 0 the page; otherwise they wrap. ofs keeps rows above the
 // cursor in view. Returns bit 0 for a row move and bit 1 for a page move.
