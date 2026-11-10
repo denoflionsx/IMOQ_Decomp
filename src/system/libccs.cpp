@@ -538,8 +538,62 @@ static void ConvALCNum_Obj(ccStreamReader* readPtr, unsigned char*& dataPtr, ccA
     }
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ConvALCNum_Camera__FP14ccStreamReaderRPUcP16ccAnmIndexCntTblRUi);
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ConvALCNum_ModelVertex__FP14ccStreamReaderRPUcP16ccAnmIndexCntTblRUi);
+// Camera frames use the object flag word for position, target, roll, and lens.
+static void ConvALCNum_Camera(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num)
+{
+    unsigned int flag;
+    unsigned int alc = GetObjectALCNum(tbl, num, readPtr->ReadU32());
+
+    *((unsigned int*&)dataPtr)++ = alc;
+    *((unsigned int*&)dataPtr)++ = flag = readPtr->ReadU32();
+    if (!(flag & 0x2)) {
+        *((float*&)dataPtr)++ = readPtr->ReadFloat();
+    }
+    if (!(flag & 0x4)) {
+        *((float*&)dataPtr)++ = readPtr->ReadFloat();
+    }
+    if (!(flag & 0x8)) {
+        *((float*&)dataPtr)++ = readPtr->ReadFloat();
+    }
+    if (!(flag & 0x10)) {
+        *((float*&)dataPtr)++ = readPtr->ReadFloat();
+    }
+    if (!(flag & 0x20)) {
+        *((float*&)dataPtr)++ = readPtr->ReadFloat();
+    }
+    if (!(flag & 0x40)) {
+        *((float*&)dataPtr)++ = readPtr->ReadFloat();
+    }
+    if (!(flag & 0x80)) {
+        *((float*&)dataPtr)++ = readPtr->ReadFloat();
+    }
+    if (!(flag & 0x100)) {
+        *((float*&)dataPtr)++ = readPtr->ReadFloat();
+    }
+}
+
+// Vertex animation frames: groups of 16-bit vertex triples, each group padded to a word.
+static void ConvALCNum_ModelVertex(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num)
+{
+    unsigned int i;
+    unsigned int j;
+    unsigned int n;
+    unsigned int m;
+    unsigned int alc = GetObjectALCNum(tbl, num, readPtr->ReadU32());
+
+    *((unsigned int*&)dataPtr)++ = alc;
+    *((unsigned int*&)dataPtr)++ = n = readPtr->ReadU32();
+    for (i = 0; i < n; i++) {
+        *((unsigned int*&)dataPtr)++ = m = readPtr->ReadU32();
+        for (j = 0; j < m; j++) {
+            *((unsigned short*&)dataPtr)++ = readPtr->ReadU16();
+            *((unsigned short*&)dataPtr)++ = readPtr->ReadU16();
+            *((unsigned short*&)dataPtr)++ = readPtr->ReadU16();
+        }
+        readPtr->ReadPadding(4);
+        dataPtr = (unsigned char*)(((unsigned int)dataPtr + 3) & ~3);
+    }
+}
 class ccAnmMatCtrlFlag {
 public:
     unsigned int upos : 3;
