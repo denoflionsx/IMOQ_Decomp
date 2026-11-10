@@ -3898,10 +3898,10 @@ ccEffect* effHugeFlareRing(float* pos, int col)
     return eff;
 }
 
-#ifdef NON_MATCHING
 ccEffect* effStackRangeRing(float* pos, int range)
 {
-    ccEffect* eff;
+    // FAKEMATCH: the dead initializer orders the result clear before life.
+    ccEffect* eff = 0;
     int life = 9;
 
     eff = AllocEffect(172);
@@ -3941,9 +3941,6 @@ ccEffect* effStackRangeRing(float* pos, int range)
     }
     return eff;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effStackRangeRing__FPfi);
-#endif
 
 ccEffect* effAfterDrain(ccChar* target, int size)
 {
