@@ -49,6 +49,19 @@ public:
     // Provisional header boundary: extra declarations change MWCC literal ordering.
     void Init(ccMaterialChunk* chunk);
 #endif
+#ifdef LIBCC3D_IMPL
+    // A copy shares the texture chunks but owns no duplicated data.
+    ccMaterial(const ccMaterial& m)
+    {
+        tex.texChunk = m.tex.texChunk;
+        tex.clutChunk = m.tex.clutChunk;
+        tex.dupFlag = 0;
+        chunk = m.chunk;
+        transparency = m.transparency;
+        u = m.u;
+        v = m.v;
+    }
+#endif
 #ifdef LIBCCS_IMPL
     ccMaterial(ccMaterialChunk* chunk)
     {
