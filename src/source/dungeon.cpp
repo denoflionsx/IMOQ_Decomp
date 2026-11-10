@@ -441,15 +441,13 @@ static inline void ChangeDungeonClut(DUNGEON* dungeon, ccAnm* anm)
 static inline int EventRoomType(EDITDUNGEON* edit, int floor, int block)
 {
     int i;
-    int type;
 
     if (!edit) {
         return 0;
     }
     for (i = 0; i < edit->roomnum; i++) {
-        type = edit->roomname[i].type;
-        if (type >= 16 && floor == edit->roomname[i].floor && block == edit->roomname[i].index) {
-            return type;
+        if (edit->roomname[i].type >= 16 && floor == edit->roomname[i].floor && block == edit->roomname[i].index) {
+            return edit->roomname[i].type;
         }
     }
     return 0;
@@ -7028,7 +7026,6 @@ void DUNGEON::GetStartPosition(float* p)
     sceVu0CopyVector(p, startpos[0][0]);
 }
 
-#ifdef NON_MATCHING
 void DUNGEON::GetRoom2DPos(int* pos2d)
 {
     int here;
@@ -7061,9 +7058,6 @@ void DUNGEON::GetRoom2DPos(int* pos2d)
     pos2d[1] -= size / 2;
     pos2d[2] = size;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", GetRoom2DPos__7DUNGEONFPi);
-#endif
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9178);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9179);
