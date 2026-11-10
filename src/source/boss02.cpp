@@ -1438,7 +1438,6 @@ void ccBoss02::Pattern08()
     }
 }
 
-#ifdef NON_MATCHING
 void ccBoss02::Pattern10()
 {
     ccParticleGenerator* gp;
@@ -1509,8 +1508,7 @@ void ccBoss02::Pattern10()
             Alpha = 0.0f;
             EscapeActCou = 3;
             sub[0] = 1100.0f;
-            Zrot = ccRandF(3.1415927f);
-            sceVu0RotMatrixZ(Mat, Mat, Zrot);
+            sceVu0RotMatrixZ(Mat, Mat, ccRandF(3.1415927f));
             sceVu0ApplyMatrix(Test, Mat, sub);
             sceVu0AddVector(pos, Test, SubVec);
             pos[2] = Hipos;
@@ -1561,9 +1559,6 @@ void ccBoss02::Pattern10()
         Alpha = 0.0f;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", Pattern10__8ccBoss02Fv);
-#endif
 
 void ccBoss02::Pattern11(int dist)
 {

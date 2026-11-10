@@ -2855,10 +2855,15 @@ constructor own their string data. The burst routine's local integer
 initializer is source-owned in `.data`. Character bytes use byte-symbol
 metadata to prevent pointer relocation.
 
-The linked partial unit contains 51 compiler-exact functions; the other 3
-retain typed C++ drafts under `NON_MATCHING`. Compiler-only and placeholder
+The linked partial unit contains 53 compiler-exact functions; `Action` alone
+retains a typed C++ draft under `NON_MATCHING`. Compiler-only and placeholder
 comparisons verify the linked C++ bodies. Retail debug information retains
 `EnemyAttack`'s unused byte flag.
+
+`Pattern10` passes the random warp angle straight to the rotation call.
+Assigning it to `Zrot` first merges that local with the return register, so
+the zero it holds in the first state leaves `f2` and the debug record loses its
+register.
 
 ### Skill dispatch, conditions, and effect systems
 
