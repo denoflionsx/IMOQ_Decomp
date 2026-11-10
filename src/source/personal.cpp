@@ -713,7 +713,107 @@ void ccAI::RequestChatCmd(int cmd, ccChar* tp, int skillID)
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommandFulfilCheck__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommand__4ccAIFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CureSPC__4ccAIFP6ccChari);
+// Schedules a cure for target's condition sid (any curable one for 0), by skill, by item, or by
+// asking another member. Returns 1 when it acts itself.
+int ccAI::CureSPC(ccChar* target, int sid)
+{
+    int c;
+    int r;
+    int nm;
+    int nm2;
+    int iid;
+    ccSpcChar* tp;
+    ccSpcChar* op;
+    int item; // not in the retail locals; retail reads the helper flag once
+
+    if (selfFlag && target != bodyPtr) {
+        return 0;
+    }
+    tp = (ccSpcChar*)target;
+    if (sid == 0) {
+        c = CheckConditionMinus(target, -3);
+    }
+    else {
+        c = CheckConditionMinus(target, sid);
+    }
+    if (!c) {
+        return 0;
+    }
+    r = ccSkillRecoveryCheck(c);
+    if (r == 178) {
+        nm = 0x30000;
+    }
+    else if (r == 179) {
+        nm = 0x40000;
+    }
+    else {
+        return 0;
+    }
+    if (CheckSolution(nm, tp)) {
+        return 0;
+    }
+    if (CheckSkillList(r) && ccSkillCostCheck(bodyPtr, r)) {
+        if (!selfFlag && game->inBattle != 1) {
+            op = (ccSpcChar*)CheckSkillOtherSPC(r);
+            if (op && checkSkillOtherSPCFlag == -1 && ((rand() >> 3) & 1)) {
+                nm2 = tp->CheckSysMsgID();
+                if (r == 178) {
+                    nm2 |= 0x90000;
+                }
+                else if (r == 179) {
+                    nm2 |= 0xA0000;
+                }
+                ccAISysMsgSend(nm2, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, 30);
+                return 0;
+            }
+        }
+        SysMsgFromMeToMe(nm, tp, 30, 0, 0);
+        if (firstTime) {
+            firstTime = 0;
+        }
+        return 1;
+    }
+    iid = SearchItemListBySkill(r);
+    if (iid == -1) {
+        return 0;
+    }
+    if (!selfFlag && game->inBattle != 1) {
+        op = (ccSpcChar*)CheckSkillOtherSPC(r);
+        if (op && (checkSkillOtherSPCFlag == -1 || ((rand() >> 3) & 1))) {
+            nm2 = tp->CheckSysMsgID();
+            item = checkSkillOtherSPCFlag;
+            if (item != -1) {
+                if (r == 178) {
+                    nm2 |= 0x90000;
+                }
+                else if (r == 179) {
+                    nm2 |= 0xA0000;
+                }
+            }
+            else {
+                if (r == 178) {
+                    nm2 |= 0x30000;
+                }
+                else if (r == 179) {
+                    nm2 |= 0x40000;
+                }
+            }
+            ccAISysMsgSendP(nm2, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, 30, item, 0);
+            return 0;
+        }
+    }
+    if (r == 178) {
+        nm = 0x90000;
+    }
+    else if (r == 179) {
+        nm = 0xA0000;
+    }
+    SysMsgFromMeToMe(nm, tp, 30, iid, 0);
+    if (firstTime) {
+        firstTime = 0;
+    }
+    return 1;
+}
 // Schedules a cure for another party member suffering condition sid, or any curable one for 0.
 int ccAI::CureOtherSPC(int sid)
 {
@@ -3161,7 +3261,38 @@ int ccAI::CheckSolution(int n, ccChar* tp)
     }
     return 0;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckHealingSchedule__4ccAIFv);
+// Returns the class of the first heal, cure or revive request already queued for this character.
+int ccAI::CheckHealingSchedule()
+{
+    unsigned short m;
+
+    m = sysMsg.id;
+    if (ccAISys->SearchMessage(0x20000, m)) {
+        return 0x20000;
+    }
+    if (ccAISys->SearchMessage(0x80000, m)) {
+        return 0x80000;
+    }
+    if (ccAISys->SearchMessage(0x30000, m)) {
+        return 0x30000;
+    }
+    if (ccAISys->SearchMessage(0x90000, m)) {
+        return 0x90000;
+    }
+    if (ccAISys->SearchMessage(0x40000, m)) {
+        return 0x40000;
+    }
+    if (ccAISys->SearchMessage(0xA0000, m)) {
+        return 0xA0000;
+    }
+    if (ccAISys->SearchMessage(0x50000, m)) {
+        return 0x50000;
+    }
+    if (ccAISys->SearchMessage(0xB0000, m)) {
+        return 0xB0000;
+    }
+    return 0;
+}
 int ccAI::CheckSchedule()
 {
     int n;
