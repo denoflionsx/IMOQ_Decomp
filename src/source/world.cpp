@@ -481,9 +481,51 @@ void WORLD::DrawKeyObjectOnMiniMap(int subx, int suby, int* xpos, int* ypos, flo
     }
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawSubObjectOnMiniMap__5WORLDFiiPiPif);
+
+void WORLD::DrawSubObjectOnMiniMap(int subx, int suby, int* xpos, int* ypos, float rate)
+{
+    int i;
+    int j;
+    int circleX;
+    int circleY;
+
+    for (i = 0; i < 40; i++) {
+        for (j = 0; j < 40; j++) {
+            if (fobj[i][j]) {
+                if (fobj[i][j]->type == 3) {
+                    minimap->SetTexPos(BaseIconTBL[fieldType][fobj[i][j]->idx].x, BaseIconTBL[fieldType][fobj[i][j]->idx].y, 1);
+                    minimap->SetSize(BaseIconTBL[fieldType][fobj[i][j]->idx].w, BaseIconTBL[fieldType][fobj[i][j]->idx].h);
+                    minimap->SetAlpha(64.0f * rate);
+                    circleX = MiniMapPos(79 - fobj[i][j]->mx, xpos);
+                    circleY = MiniMapPos(fobj[i][j]->my, ypos);
+                    minimap->SetDrawPos(
+                        circleX - subx - BaseIconTBL[fieldType][fobj[i][j]->idx].ofsx,
+                        circleY - suby - BaseIconTBL[fieldType][fobj[i][j]->idx].ofsy
+                    );
+                    minimap->SetCenter(0.0f, 0.0f);
+                    minimap->MakePacket(0, 1);
+                }
+                else if (fobj[i][j]->type == 4) {
+                    minimap->SetTexPos(TreeIconTBL[fieldType][fobj[i][j]->idx].x, TreeIconTBL[fieldType][fobj[i][j]->idx].y, 1);
+                    minimap->SetSize(TreeIconTBL[fieldType][fobj[i][j]->idx].w, TreeIconTBL[fieldType][fobj[i][j]->idx].h);
+                    minimap->SetCenter(TreeIconTBL[fieldType][fobj[i][j]->idx].ofsx, TreeIconTBL[fieldType][fobj[i][j]->idx].ofsy);
+                    minimap->SetAlpha(64.0f * rate);
+                    circleX = MiniMapPos(79 - fobj[i][j]->mx, xpos);
+                    circleY = MiniMapPos(fobj[i][j]->my, ypos);
+                    minimap->SetDrawPos(
+                        circleX - subx - TreeIconTBL[fieldType][fobj[i][j]->idx].ofsx,
+                        circleY - suby - TreeIconTBL[fieldType][fobj[i][j]->idx].ofsy
+                    );
+                    minimap->SetCenter(0.0f, 0.0f);
+                    minimap->MakePacket(0, 1);
+                }
+            }
+        }
+    }
+}
+
 #ifdef NON_MATCHING
-// The player-relative x offset keeps 80 and 9 separate in retail; the lake index takes another register.
+// The player-relative x offset keeps 80 and 9 separate in retail.
 void WORLD::DrawLakeOnMiniMap(int subx, int suby, int* xpos, int* ypos)
 {
     float pos[4];
@@ -513,20 +555,8 @@ void WORLD::DrawLakeOnMiniMap(int subx, int suby, int* xpos, int* ypos)
         }
     }
     else {
-        circleX = 79 - fobj2[water]->mx;
-        if (circleX >= 40) {
-            circleX = xpos[1] + (circleX - 40) * 4;
-        }
-        else {
-            circleX = xpos[0] + circleX * 4;
-        }
-        circleY = fobj2[water]->my;
-        if (circleY >= 40) {
-            circleY = ypos[1] + (circleY - 40) * 4;
-        }
-        else {
-            circleY = ypos[0] + circleY * 4;
-        }
+        circleX = MiniMapPos(79 - fobj2[water]->mx, xpos);
+        circleY = MiniMapPos(fobj2[water]->my, ypos);
         minimap->SetDrawPos(circleX - subx - 9, circleY - suby - 9);
         minimap->SetCenter(0.0f, 0.0f);
         minimap->MakePacket(0, 1);
