@@ -2697,7 +2697,57 @@ void ccMenuCtrl::PartyMenuT()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PartyInMenuT__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GateMenuT__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtNewMenuT__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PersonalMenuTS__10ccMenuCtrlFv);
+// Tutorial personal menu for the skill lesson: only the first entry is accepted.
+void ccMenuCtrl::PersonalMenuTS()
+{
+    ccMenuList* ml;
+    ccEvMsgData* em;
+
+    ml = &menuList[menu];
+    if (saveData->parodyFlag) {
+        em = evMsgTblM1p[3];
+    }
+    else {
+        em = evMsgTblM1[3];
+    }
+    switch (proccess) {
+    case 0:
+        ExtractListNames(this);
+        cmndTargetFix = 1;
+        ccChangeCmndTarget(0);
+        menuStatus = 0;
+        reverseHead = 254;
+        OpenEvMsg(&em[34], em[34].name, 3, 34);
+        proccess++;
+        break;
+    case 1:
+        if (ccSys->pad[0].push & saveData->assignPADpersonal) {
+            ccSeOn(16);
+            bgStatus = 1;
+            menuStatus = 1;
+            if (!still) {
+                ccSleepAllThread();
+                StillOn();
+            }
+            proccess++;
+        }
+        break;
+    case 2:
+        Select(0, 0, 0);
+        if (ccSys->pad[0].push & saveData->assignPADok) {
+            if (ml->select == 0) {
+                ccEvVoiceStop();
+                ccSeOn(18);
+                ccMsg->Close();
+                ChangeMenu();
+            }
+            else {
+                ccSeOn(20);
+            }
+        }
+        break;
+    }
+}
 // Tutorial skill menu: only the first skill on the third page is accepted.
 void ccMenuCtrl::SkillMenuT()
 {
