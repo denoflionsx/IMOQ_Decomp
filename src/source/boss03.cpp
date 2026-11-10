@@ -482,6 +482,22 @@ static inline void SetFrameTransparency(ccCoord* c, float t)
     }
 }
 
+// Flashes the whole 512x384 screen for the wave attacks. Inferred inline API; the name is ours.
+static inline void WaveFlash()
+{
+    float x;
+    float y;
+
+    x = y = 0.0f;
+    scFadeDef->EntryFlash(15, 0x80E0FFFF, x, y, 512.0f, 384.0f);
+}
+
+// Inferred inline API; the name is ours.
+static inline void WaveSpdDown(ccBoss03* b)
+{
+    b->SpdDown(0.0f, 5.0f);
+}
+
 // Inferred inline API; the name is ours.
 static inline void DropSpdUp(ccBoss03* b)
 {
@@ -1526,7 +1542,6 @@ void ccBoss03::OnThinkChase()
         break;
     }
 }
-#ifdef NON_MATCHING
 void ccBoss03::OnThinkEpitaphWave()
 {
     int aws;
@@ -1547,7 +1562,7 @@ void ccBoss03::OnThinkEpitaphWave()
         if (actCount >= 35) {
             if (actCount == 36) {
                 ccBossEffWaveShockCreate(pos, dirc, 1.0f);
-                scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+                WaveFlash();
             }
             aws = m_anmw->AnimateForward();
             m_anmw->frameSpd = 0x200;
@@ -1559,11 +1574,8 @@ void ccBoss03::OnThinkEpitaphWave()
         }
         break;
     }
-    SpdDown(0.0f, 5.0f);
+    WaveSpdDown(this);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkEpitaphWave__8ccBoss03Fv);
-#endif
 void ccBoss03::OnThinkDataDrainAtk()
 {
     int pn;
@@ -1644,7 +1656,6 @@ void ccBoss03::OnThinkNeedle()
         break;
     }
 }
-#ifdef NON_MATCHING
 void ccBoss03::OnThinkDie()
 {
     switch (actProccess) {
@@ -1670,9 +1681,6 @@ void ccBoss03::OnThinkDie()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkDie__8ccBoss03Fv);
-#endif
 void ccBoss03::OnThinkReturn()
 {
     SpdUp(10.0f, 10.0f);
@@ -1834,7 +1842,6 @@ void ccBoss03::OnThinkEscape()
     }
     dirc[2] = moveDirc;
 }
-#ifdef NON_MATCHING
 void ccBoss03::OnThinkWave()
 {
     int aws;
@@ -1850,8 +1857,8 @@ void ccBoss03::OnThinkWave()
         if (actCount == 35) {
             m_anmw->SetAnm(ccscEff, "ANM_xx11wave", 0);
             actCount = 0;
-            actProccess++;
-            scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            ++actProccess;
+            WaveFlash();
             ccBossEffWaveShockCreate(pos, dirc, 1.0f);
         }
         break;
@@ -1870,11 +1877,8 @@ void ccBoss03::OnThinkWave()
         }
         break;
     }
-    SpdDown(0.0f, 5.0f);
+    WaveSpdDown(this);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", OnThinkWave__8ccBoss03Fv);
-#endif
 void ccBoss03::OnThinkLeafDrop()
 {
     DropSpdUp(this);
@@ -2216,7 +2220,6 @@ void ccBoss03::OnThinkFall()
     }
     }
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit2059_6AB070);
 static char* Boss03SlaveAnmTbl[24] = {
     "ANM_ex31atc0", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "ANM_ex31atc0", 0, 0, 0, 0,
 };
