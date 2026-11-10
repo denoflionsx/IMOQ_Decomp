@@ -143,6 +143,8 @@ void ccKanjiStrcat(char* s0, char* s1, int m);
 char* ccGetItemName(int category, int id);
 int ccGetItemPrice(int category, int id);
 ccEquipmentParam* ccGetEquipParam(int type, int id);
+ccEquipmentParam* ccGetEquipParam(int code);
+int ccGetItemIcon(int category, int id);
 void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn);
 void ccThEquipMenu(ccTscb* tsm);
 char* ccGetItemComment(int category, int id);
@@ -2909,7 +2911,102 @@ void ccEquipChangeMenuSub(int n, ccCondition* con, ccCharParamElement* elm, shor
     ccAddParamElement(elm, &b->temp, 999, -999);
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", EquipStatusMenu__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", EquipStatusMenuDisp__10ccMenuCtrlFv);
+// Detail page for one piece of equipment: its skills, effects and parameters, with a cursor
+// that walks those three blocks.
+void ccMenuCtrl::EquipStatusMenuDisp()
+{
+    ccMenuList* ml;
+    char str[177];
+    int i;
+    int x;
+    int y;
+    int n0;
+    ccEquipmentParam* eqp;
+    short sklist[40];
+    short* sl;
+
+    ml = &menuList[menu];
+    i = 0;
+    menuWindow->SetColor(7);
+    menuWindow->SetAlpha(alpha);
+    menuWindow->SetPos(39.0f, 58.0f);
+    menuWindow->DispSquare(29, 12, 0);
+    menuWindow->SetPos(214.0f, 70.0f);
+    menuWindow->DispLineV(6);
+    menuWindow->SetPos(46.0f, 217.0f);
+    menuWindow->DispLineH(28);
+    menuWindow->SetPos(228.0f, 139.0f);
+    menuWindow->DispLineH(15);
+    itemIcon->SetColor(7);
+    itemIcon->SetAlpha(alpha);
+    n0 = 40;
+    font->SetType(1);
+    font->SetColor(7);
+    font->SetAlpha(alpha);
+    font->ctrl |= 0x10;
+    menuWindow->SetType(1);
+    menuWindow->SetColor(7);
+    menuWindow->SetAlpha(alpha);
+    eqp = ccGetEquipParam(itemNum);
+    str[0] = 0;
+    ccKanjiStrcat(str, statusMenuStr[4], 16);
+    ccKanjiStrcat(str, eqp->name, 16);
+    settingKanji[6]->Extract(str);
+    settingKanji[6]->SetClm(16, 0, 0, 1);
+    settingKanji[6]->SetColor(17);
+    settingKanji[6]->SetAlpha(alpha);
+    settingKanji[6]->SetPos(50.0f, 72.0f);
+    settingKanji[6]->MakePacket(0, 1);
+    settingKanji[6]->SetColor(7);
+    settingKanji[6]->SetAlpha(alpha);
+    settingKanji[6]->SetPos(66.0f, 90.0f);
+    settingKanji[6]->MakePacket(1, 1);
+    itemIcon->SetTexPos(0, 288, 9);
+    itemIcon->SetSize(14, 16);
+    itemIcon->SetPos(50.0f, 88.0f);
+    itemIcon->MakePacket(ccGetItemIcon(itemNum >> 16, itemNum & 0xFFFF), 1);
+    sl = eqp->skillID;
+    for (; i < 20; i++) {
+        sklist[i * 2] = -1;
+        sklist[i * 2 + 1] = 7;
+    }
+    sklist[0] = sl[0];
+    sklist[2] = sl[1];
+    sklist[4] = sl[2];
+    SkillDisp(220.0f, 72.0f, sklist);
+    x = 220;
+    y = 153;
+    BeffDisp(x, y, &eqp->beff, 0);
+    ParameterDisp(40.0f, 227.0f, &eqp->elm.battleAbility, 0, &eqp->elm.attribute, 0, &eqp->elm.tolerance, 0);
+    if (ml->sx == 0 && ml->sy == 0) {
+        x = 40;
+        y = 89;
+        n0 = 10;
+    }
+    else if (ml->sx > 0 && ml->sy < 3) {
+        x = (ml->sx - 1) * 126 + 221;
+        y = ml->sy * 17 + 89;
+        n0 = 7;
+    }
+    else if (ml->sx > 0 && ml->sy < 6) {
+        x = (ml->sx - 1) * 126 + 221;
+        y = (ml->sy - 3) * 17 + 170;
+        n0 = 7;
+    }
+    else if (ml->sy >= 6) {
+        if (ml->sx >= 2) {
+            x = (ml->sx - 2) * 90 + 292;
+            y = (ml->sy - 6) * 17 + 244;
+            n0 = 4;
+        }
+        else {
+            x = ml->sx * 126 + 40;
+            y = (ml->sy - 6) * 17 + 244;
+            n0 = 6;
+        }
+    }
+    menuWindow->DispSelectCursol(x, y, n0, ml->sy + ml->sx * 10, alpha, 3);
+}
 void ccMenuCtrl::PartyMenu()
 {
     ccMenuList* ml;
