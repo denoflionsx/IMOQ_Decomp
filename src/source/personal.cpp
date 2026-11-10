@@ -1349,8 +1349,188 @@ ccChar* ccAI::SearchTarget(int targetType, int forceFlag)
     }
     return rp;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchTargetNear__4ccAIFii);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CountTargetInArea__4ccAIFif);
+// Nearest living target of the given types; forceFlag ignores the caution range. A boss on the
+// field is always eligible.
+ccChar* ccAI::SearchTargetNear(int targetType, int forceFlag)
+{
+    class S {
+    public:
+        float dist;
+        float distm;
+        sceVu0FVECTOR posP0;
+        sceVu0FVECTOR posP1;
+        sceVu0FVECTOR posW0;
+        sceVu0FVECTOR posW1;
+        sceVu0FVECTOR posWS;
+    };
+    ccChar* ret;
+    S* s;
+    ccChar* cmnd;
+    ccCondition* cp;
+
+    s = (S*)ccSys->spadAdrs;
+    ccSys->spadAdrs += sizeof(S);
+    ret = 0;
+    sceVu0CopyVector(s->posP0, bodyPtr->posP);
+    sceVu0CopyVector(s->posW0, bodyPtr->pos);
+    s->posW0[2] += 0.8f * bodyPtr->base->height;
+    s->distm = -1.0f;
+    cp = &bodyPtr->condition;
+    if (bodyPtr->condition.charm) {
+        if (targetType & 6) {
+            targetType = 0xE0;
+        }
+        else if (targetType & 0xE0) {
+            targetType = 6;
+        }
+    }
+    if (cp->confusion) {
+        targetType = 0xE6;
+    }
+    if (targetType & 6) {
+        cmnd = cmndPcRoot;
+        if (cmnd) {
+            for (; cmnd; cmnd = cmnd->cmndLink) {
+                if ((targetType & cmnd->base->type) && cmnd != bodyPtr && cmnd->condition.dead <= 1 && ((ccSpcChar*)cmnd)->partyFlag) {
+                    if (game->area == 2) {
+                        sceVu0CopyVector(s->posWS, s->posW0);
+                        sceVu0CopyVector(s->posW1, cmnd->pos);
+                        s->posW1[2] += 0.8f * bodyPtr->base->height;
+                        if (ccHitCheckLM(s->posWS, s->posW1, 8) != -1.0f) {
+                            continue;
+                        }
+                    }
+                    sceVu0CopyVector(s->posP1, cmnd->posP);
+                    sceVu0SubVector(s->posP1, s->posP1, s->posP0);
+                    s->posP1[2] = 0.0f;
+                    s->posP1[3] = 1.0f;
+                    s->dist = sqrtf(sceVu0InnerProduct(s->posP1, s->posP1));
+                    if ((forceFlag || s->dist < param->cautionRange) && (s->distm >= s->dist || s->distm < 0.0f)) {
+                        ret = cmnd;
+                        s->distm = s->dist;
+                    }
+                }
+            }
+        }
+    }
+    if (targetType & 0xE0) {
+        cmnd = cmndEneRoot;
+        if (cmnd) {
+            for (; cmnd; cmnd = cmnd->cmndLink) {
+                if ((targetType & cmnd->base->type) && cmnd != bodyPtr && cmnd->condition.dead <= 1) {
+                    if (game->area == 2) {
+                        sceVu0CopyVector(s->posWS, s->posW0);
+                        sceVu0CopyVector(s->posW1, cmnd->pos);
+                        s->posW1[2] += 0.8f * bodyPtr->base->height;
+                        if (ccHitCheckLM(s->posWS, s->posW1, 8) != -1.0f) {
+                            continue;
+                        }
+                    }
+                    sceVu0CopyVector(s->posP1, cmnd->posP);
+                    sceVu0SubVector(s->posP1, s->posP1, s->posP0);
+                    s->posP1[2] = 0.0f;
+                    s->posP1[3] = 1.0f;
+                    s->dist = sqrtf(sceVu0InnerProduct(s->posP1, s->posP1));
+                    if (CheckBossEntry(0) || ((forceFlag || s->dist < param->cautionRange) && (s->distm >= s->dist || s->distm < 0.0f))) {
+                        ret = cmnd;
+                        s->distm = s->dist;
+                    }
+                }
+            }
+        }
+    }
+    ccSys->spadAdrs = (unsigned int)s;
+    return ret;
+}
+// Counts living targets of the given types within range. Charm swaps allies and enemies;
+// confusion targets everyone.
+int ccAI::CountTargetInArea(int targetType, float range)
+{
+    class S {
+    public:
+        float dist;
+        float distm;
+        sceVu0FVECTOR posP0;
+        sceVu0FVECTOR posP1;
+        sceVu0FVECTOR posW0;
+        sceVu0FVECTOR posW1;
+        sceVu0FVECTOR posWS;
+    };
+    ccEntryObj* cmndE;
+    int result;
+    S* s;
+    ccChar* cmnd;
+    ccCondition* cp;
+
+    s = (S*)ccSys->spadAdrs;
+    ccSys->spadAdrs += sizeof(S);
+    result = 0;
+    sceVu0CopyVector(s->posP0, bodyPtr->posP);
+    sceVu0CopyVector(s->posW0, bodyPtr->pos);
+    s->posW0[2] += 0.8f * bodyPtr->base->height;
+    cp = &bodyPtr->condition;
+    if (bodyPtr->condition.charm) {
+        if (targetType & 6) {
+            targetType = 0xE0;
+        }
+        else if (targetType & 0xE0) {
+            targetType = 6;
+        }
+    }
+    if (cp->confusion) {
+        targetType = 0xE6;
+    }
+    if (targetType & 6) {
+        cmnd = cmndPcRoot;
+        if (cmnd) {
+            for (; cmnd; cmnd = cmnd->cmndLink) {
+                if ((targetType & cmnd->base->type) && cmnd != bodyPtr && !cmnd->condition.dead) {
+                    if (game->area == 2) {
+                        sceVu0CopyVector(s->posWS, s->posW0);
+                        sceVu0CopyVector(s->posW1, cmnd->pos);
+                        s->posW1[2] += 0.8f * bodyPtr->base->height;
+                        if (ccHitCheckLM(s->posWS, s->posW1, 8) != -1.0f) {
+                            continue;
+                        }
+                    }
+                    sceVu0CopyVector(s->posP1, cmnd->posP);
+                    sceVu0SubVector(s->posP1, s->posP1, s->posP0);
+                    s->posP1[2] = 0.0f;
+                    s->posP1[3] = 1.0f;
+                    s->dist = sqrtf(sceVu0InnerProduct(s->posP1, s->posP1));
+                    if (s->dist <= range) {
+                        result++;
+                    }
+                }
+            }
+        }
+    }
+    if ((targetType & 0xE0) && g_entCtrl->enNum) {
+        for (cmndE = g_entCtrl->enHead; cmndE; cmndE = cmndE->next) {
+            if ((targetType & cmndE->base->type) && cmndE != bodyPtr && cmndE->condition.dead <= 1) {
+                if (game->area == 2) {
+                    sceVu0CopyVector(s->posWS, s->posW0);
+                    sceVu0CopyVector(s->posW1, cmndE->pos);
+                    s->posW1[2] += 0.8f * bodyPtr->base->height;
+                    if (ccHitCheckLM(s->posWS, s->posW1, 8) != -1.0f) {
+                        continue;
+                    }
+                }
+                sceVu0CopyVector(s->posP1, cmndE->pos);
+                ccTransPosW2P(s->posP1, s->posP1);
+                sceVu0SubVector(s->posP1, s->posP1, s->posP0);
+                s->posP1[2] = 0.0f;
+                s->posP1[3] = 1.0f;
+                s->dist = sqrtf(sceVu0InnerProduct(s->posP1, s->posP1));
+                if (s->dist <= range) {
+                    result++;
+                }
+            }
+        }
+    }
+    ccSys->spadAdrs = (unsigned int)s;
+    return result;
+}
 // Reports a level change since the last check to the party: -1 for a loss, 1 for a gain.
 int ccAI::levelCheck()
 {
