@@ -789,7 +789,32 @@ public:
     void SetScaleAnm(float s, float e, float t);
 }; /* size 0x130 */
 
-class ccEffectElement : public ccAnimateObject { };
+typedef char check_size_ccAnimateObject[sizeof(ccAnimateObject) == 0x130 ? 1 : -1];
+
+class ccSkill;
+
+class ccEffectElement : public ccAnimateObject {
+public:
+    /* 0x130 */ ccSkill* m_skillPtr;
+    /* 0x134 */ ccChar* m_target;
+    /* 0x138 */ int m_level;
+    /* 0x13C */ int m_endFlag;
+    /* 0x140 */ int m_delFlag;
+    /* 0x144 */ int m_life;
+    /* 0x148 */ int m_attr;
+    /* 0x14C */ int m_count;
+    /* 0x150 */ int m_proccess;
+    /* 0x154 */ int m_status[4];
+    /* 0x164 */ int m_interval;
+    /* 0x170 */ sceVu0FVECTOR m_accel;
+    /* 0x180 */ sceVu0FVECTOR* m_syncPos;
+    /* 0x184 */ sceVu0FVECTOR* m_syncDirc;
+
+    virtual ~ccEffectElement();
+    /* 0x188: vtable pointer */
+}; /* size 0x190 */
+
+typedef char check_size_ccEffectElement[sizeof(ccEffectElement) == 0x190 ? 1 : -1];
 
 class ccBossEffThunder2 : public ccIBossEff {
 public:
@@ -1329,9 +1354,80 @@ public:
 typedef char check_size_ccBossEffSpikeRain[sizeof(ccBossEffSpikeRain) == 0x1C50 ? 1 : -1];
 typedef char check_size_ccBossEffSpikeRain_SPIKE_T[sizeof(ccBossEffSpikeRain::SPIKE_T) == 0xE0 ? 1 : -1];
 
-#ifdef NON_MATCHING
-extern CINEMASKILLNAME_T _g_cinemaSkillName[72];
-#endif
+CINEMASKILLNAME_T _g_cinemaSkillName[72] = {
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { "x11", "TEX_ske_skl", 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { "x21", 0, 0 },
+    { "x21", 0, 0 },
+    { "x21", 0, 0 },
+    { "x21", 0, 0 },
+    { "x31", 0, 0 },
+    { "x31", 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { "x41", "TEX_fid_skl", 0 },
+    { "x41", "TEX_fid_skl", 1 },
+    { "x41", "TEX_fid_skl", 2 },
+    { "x41", "TEX_fid_skl", 3 },
+    { "x51", 0, 0 },
+    { "x51", "TEX_gol_skl", 0 },
+    { "x51", 0, 1 },
+    { "x61", "TEX_mah_skl", 0 },
+    { "x61", 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { "x71", "TEX_tal_skl", 0 },
+    { "x71", 0, 0 },
+    { 0, 0, 0 },
+    { 0, 0, 0 },
+    { "x81", "TEX_col_skl", 0 },
+    { "x81", "TEX_col_skl", 1 },
+    { "x81", 0, 0 },
+    { 0, "TEX_kbi_skl", 0 },
+    { 0, "TEX_kbi_skl", 1 },
+    { 0, "TEX_kbi_skl", 2 },
+    { 0, 0, -1 },
+    { 0, "TEX_kbi_skl", 1 },
+    { 0, "TEX_kbi_skl", 0 },
+    { 0, "TEX_kbi_skl", 2 },
+    { 0, 0, -1 },
+    { 0, "TEX_kbi_skl", 3 },
+    { 0, "TEX_kbi_skl", 7 },
+    { 0, "TEX_kbi_skl", 7 },
+    { 0, "TEX_kbi_skl", 7 },
+    { 0, "TEX_kbi_skl", 1 },
+    { 0, "TEX_kbi_skl", 8 },
+    { 0, "TEX_kbi_skl", 8 },
+    { 0, "TEX_kbi_skl", 8 },
+    { 0, "TEX_kbi_skl", 8 },
+    { 0, "TEX_kbi_skl", 8 },
+    { 0, "TEX_kbi_skl", 8 },
+    { 0, "TEX_kbi_skl", 0 },
+    { 0, "TEX_kbi_skl", 0 },
+    { 0, "TEX_kbi_skl", 2 },
+    { 0, 0, -1 },
+    { 0, "TEX_kbi_skl", 3 },
+    { "x81", "TEX_col_skl", 2 },
+    { "x81", "TEX_col_skl", 3 },
+    { "x81", "TEX_col_skl", 4 },
+    { "x81", 0, 0 },
+    { "x81", 0, 0 },
+    { "x71", 0, 0 },
+    { 0, "TEX_kbi_skl", 4 },
+    { 0, "TEX_kbi_skl", 5 },
+    { "x41", "TEX_fid_skl", 4 },
+    { "x41", "TEX_fid_skl", 5 },
+    { "x41", "TEX_fid_skl", 6 },
+    { "x41", "TEX_fid_skl", 7 },
+    { "x51", "TEX_gol_skl", 2 },
+    { "x61", "TEX_mah_skl", 1 },
+    { "x21", 0, 0 },
+    { "x04", "TEX_kbi_skl", 6 },
+};
 ccBossEffManager* _g_bossEffManager;
 ccBossCam* ccIBossEff::cmn_bossCam;
 extern int compulsionGameOver;
@@ -1386,7 +1482,6 @@ ccEffect* effRadiateSomething2(float*, float*, float, int, int);
 int ccBossEffWaveShockCreate(float*, float*, float);
 void ccThBossEffectDelete(void*);
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", _g_cinemaSkillName);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1739_5EB3A0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1744_5EB3B0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit2599);
@@ -1544,24 +1639,6 @@ void ccThBossEffectDelete(void* data)
     delete (ccBossEffManager*)data;
     _g_bossEffManager = 0;
 }
-
-
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1030_6AA450);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1031_6AA458);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1032_6AA468);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1033_6AA470);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1034_6AA478);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1035_6AA480);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1036_6AA490);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1037_6AA498);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1038_6AA4A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1039_6AA4B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1040_6AA4C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1041_6AA4C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1042_6AA4D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1043_6AA4E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1044_6AA4F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1045_6AA500);
 
 // Inferred thread cleanup setter.
 inline void SetThreadCleanup(ccTscb* thread, void (*function)(void*), void* data)
@@ -4227,28 +4304,34 @@ void ccBossEffCinemaFade::SetupSkillName(CINEMASKILLNAME_T* c)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", SetupSkillName__19ccBossEffCinemaFadeFP17CINEMASKILLNAME_T);
 #endif
 
-#ifdef NON_MATCHING
-void ccBossEffCinemaFade::CinemaOn(int skillID)
+// Inferred cinema-name lookup.
+inline CINEMASKILLNAME_T* CinemaSkillName(int skillID)
 {
     CINEMASKILLNAME_T* name;
 
     if (skillID < 0 || skillID >= 61) {
-        name = 0;
+        return 0;
     }
-    else {
-        name = &_g_cinemaSkillName[skillID];
-        if (!(game->field >= 9 && game->field < 13) && (!name->ccsName || !name->texName)) {
-            name = 0;
-        }
+    name = &_g_cinemaSkillName[skillID];
+    if (game->field >= 9 && game->field < 13) {
+        return name;
     }
-    if (name) {
-        SetupSkillName(name);
+    if (!name->ccsName || !name->texName) {
+        return 0;
+    }
+    return name;
+}
+
+void ccBossEffCinemaFade::CinemaOn(int skillID)
+{
+    CINEMASKILLNAME_T* c;
+
+    c = CinemaSkillName(skillID);
+    if (c) {
+        SetupSkillName(c);
     }
     CineMode = 2;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", CinemaOn__19ccBossEffCinemaFadeFi);
-#endif
 
 void ccBossEffCinemaFade::CinemaOff()
 {
@@ -6226,18 +6309,12 @@ ccBossEffStarDustFlash::ccBossEffStarDustFlash(float* p, float* tp)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __ct__22ccBossEffStarDustFlashFPfPf);
 #endif
 
-#ifdef NON_MATCHING
 ccBossEffStarDustFlash::~ccBossEffStarDustFlash()
 {
     // Retail releases this array through scalar delete.
     delete m_starTbl;
-    if (m_effRain) {
-        delete m_effRain;
-    }
+    delete m_effRain;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __dt__22ccBossEffStarDustFlashFv);
-#endif
 
 void ccBossEffStarDustFlash::Draw()
 {
@@ -7567,23 +7644,19 @@ ccBossEffLaserRain2::ccBossEffLaserRain2(float* tpos, float range, float (*posTb
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __ct__19ccBossEffLaserRain2FPffPA4_fi);
 #endif
 
-#ifdef NON_MATCHING
 ccBossEffLaserRain2::~ccBossEffLaserRain2()
 {
     delete m_laserBlue;
     delete m_laserWhite;
     delete m_anmHead;
     delete m_cmpHead;
-    if (m_laserNum >= 2) {
+    if (m_laserNum > 1) {
         delete[] m_laserTbl;
     }
     else {
         delete m_laserTbl;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __dt__19ccBossEffLaserRain2Fv);
-#endif
 
 #ifdef NON_MATCHING
 void ccBossEffLaserRain2::Draw()
