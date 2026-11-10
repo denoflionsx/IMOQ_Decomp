@@ -2618,6 +2618,15 @@ around argument extraction, vector flushing, and padding. The whole unit
 remains an unlinked C draft, with original assembly ownership and no source
 credit. No functions are split out to obtain partial GCC progress.
 
+### Field center updates
+
+`WORLD::AddCenter` wraps each axis against `FIELD`'s minimum and maximum.
+Its upper bound tests preserve retail's behavior for NaNs. The `ls` and
+`le` initializers are source-owned writable data; earlier data fallbacks
+precede function definitions to retain their order.
+
+`SetCenter` remains guarded for large member-address formation.
+
 ### Player virtual methods and literal fallbacks
 
 The retail `ccSpcChar` and `ccPlayer` vtables contain only `CheckAction` after
