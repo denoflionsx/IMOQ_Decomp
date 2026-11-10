@@ -92,6 +92,9 @@ extern char* dialogOnOff;
 extern char* fountainNameStr;
 extern char* breedingMenuStr;
 extern char* shopStr;
+extern char* ctrlMenuStrMov;
+extern char* ctrlMenuStrCam;
+extern char* ctrlMenuStrBtn;
 extern char* ctrlMenuHelp[];
 extern char* ctrlMenuStr;
 extern char* soundMenuStr;
@@ -375,6 +378,21 @@ static inline void SetMsgPos(ccMessage* m, float x, float y)
 {
     m->dx = x;
     m->dy = y;
+}
+
+static inline int GetCamType(ccSaveData* sd)
+{
+    return sd->camType;
+}
+
+static inline void OnCtrl(ccSprite* s, int f)
+{
+    s->ctrl |= f;
+}
+
+static inline void OffCtrl(ccSprite* s, int f)
+{
+    s->ctrl &= ~f;
 }
 
 static inline void SetCamType(ccSaveData* sd, int t)
@@ -2524,7 +2542,323 @@ static void ccThControllerMenu(ccTscb* tsm)
         tsm->Breath(1);
     }
 }
+#ifdef NON_MATCHING
+// Lists the button layouts and draws the pad diagram with labels for the current one.
+void ccMenuCtrl::ControllerMenuDisp()
+{
+    ccMenuList* ml = &menuList[menu];
+    float x;
+    float y;
+    int i;
+    char* str;
+
+    menuWindow->SetColor(7);
+    menuWindow->SetAlpha(alpha);
+    x = 39.0f;
+    y = 56.0f;
+    menuWindow->SetPos(x, y);
+    str = ml->element->strT;
+    menuWindow->DispSquare(ml->x, ml->y, str);
+    menuKanji->SetClm(16, 0, 0, 1);
+    y += 16.0f;
+    for (i = 0; i < ml->y; i++) {
+        if (ml->select == i) {
+            menuWindow->DispSelectCursol(x, y + i * 20, ml->x, ml->select, alpha, 3);
+        }
+        // The highlighted layout is the current one.
+        if (ml->index == i) {
+            menuKanji->SetColor(6);
+        }
+        else {
+            menuKanji->SetColor(7);
+        }
+        menuKanji->SetAlpha(kanjiAlpha);
+        menuKanji->SetPos(14.0f + x, y + i * 20);
+        menuKanji->MakePacket(i, 1);
+    }
+    x = 88.0f;
+    y = 168.0f;
+    menuMask->SetColor(7);
+    menuMask->SetAlpha(alpha);
+    menuMask->SetTexPos(0, 0, 1);
+    SetUV(menuMask, 256, 128);
+    SetScale(menuMask, 256.0f, 128.0f);
+    menuMask->SetPos(x, y);
+    menuMask->MakePacket(0, 1);
+
+    x = 320.0f;
+    y = 128.0f;
+    menuWindow->SetColor(0);
+    menuWindow->SetAlpha(alpha);
+    menuWindow->SetType(1);
+    menuWindow->SetPos(x, y);
+    menuWindow->DispSquare(9, 4, 0);
+    menuWindow->SetColor(7);
+    menuWindow->SetAlpha(alpha);
+    settingKanji[0]->Extract(ctrlMenuStrBtn);
+    settingKanji[0]->SetClm(16, 0, 0, 1);
+    settingKanji[0]->SetColor(7);
+    settingKanji[0]->SetAlpha(alpha);
+    menuWindow->SetType(2);
+    x += 6.0f;
+    y += 16.0f;
+    menuWindow->SetPos(x, y);
+    menuWindow->MakePacket(0x11, 1);
+    settingKanji[0]->SetPos(16.0f + x, y);
+    settingKanji[0]->MakePacket(0, 1);
+    y += 20.0f;
+    menuWindow->SetPos(x, y);
+    menuWindow->MakePacket(0x12, 1);
+    settingKanji[0]->SetPos(16.0f + x, y);
+    settingKanji[0]->MakePacket(1, 1);
+    y += 20.0f;
+    menuWindow->SetPos(x, y);
+    menuWindow->MakePacket(0x10, 1);
+    settingKanji[0]->SetPos(16.0f + x, y);
+    settingKanji[0]->MakePacket(3, 1);
+    y += 20.0f;
+    menuWindow->SetPos(x, y);
+    menuWindow->MakePacket(0x13, 1);
+    settingKanji[0]->SetPos(16.0f + x, y);
+    settingKanji[0]->MakePacket(2, 1);
+
+    x = 179.0f;
+    y = 300.0f;
+    menuWindow->SetColor(0);
+    menuWindow->SetAlpha(alpha);
+    menuWindow->SetType(1);
+    menuWindow->SetPos(x, y);
+    menuWindow->DispSquare(10, 2, 0);
+    menuWindow->SetColor(7);
+    menuWindow->SetAlpha(alpha);
+    menuWindow->SetType(2);
+    x += 8.0f;
+    y += 13.0f;
+    menuWindow->SetPos(x, y);
+    menuWindow->MakePacket(8, 1);
+    settingKanji[0]->SetPos(22.0f + x, y - 6.0f);
+    settingKanji[0]->MakePacket(4, 1);
+    menuWindow->SetTexPos(0x70, 0xEC, 1);
+    SetUV(menuWindow, 39, 12);
+    SetScale(menuWindow, 39.0f, 12.0f);
+    menuWindow->SetPos(6.0f + x, 10.0f + y);
+    menuWindow->MakePacket(0, 1);
+    menuWindow->SetType(2);
+    y += 27.0f;
+    menuWindow->SetPos(x, y);
+    menuWindow->MakePacket(9, 1);
+    settingKanji[0]->SetPos(22.0f + x, y - 6.0f);
+    settingKanji[0]->MakePacket(5, 1);
+    menuWindow->SetTexPos(0x40, 0xEC, 1);
+    SetUV(menuWindow, 48, 12);
+    SetScale(menuWindow, 48.0f, 12.0f);
+    menuWindow->SetPos(6.0f + x, 10.0f + y);
+    menuWindow->MakePacket(0, 1);
+
+    x = 39.0f;
+    y = 300.0f;
+    menuWindow->SetColor(0);
+    menuWindow->SetAlpha(alpha);
+    menuWindow->SetType(1);
+    menuWindow->SetPos(x, y);
+    menuWindow->DispSquare(8, 2, 0);
+    menuWindow->SetColor(7);
+    menuWindow->SetAlpha(alpha);
+    settingKanji[1]->Extract(ctrlMenuStrMov);
+    settingKanji[1]->SetClm(16, 0, 0, 1);
+    settingKanji[1]->SetColor(7);
+    settingKanji[1]->SetAlpha(alpha);
+    menuWindow->SetType(3);
+    x += 8.0f;
+    y += 16.0f;
+    menuWindow->SetPos(x, y);
+    menuWindow->MakePacket(0, 1);
+    x += 24.0f;
+    settingKanji[1]->SetPos(x, y);
+    settingKanji[1]->MakePacket(0, 1);
+    y += 20.0f;
+    settingKanji[1]->SetPos(x, y);
+    settingKanji[1]->MakePacket(1, 1);
+
+    settingKanji[2]->Extract(ctrlMenuStrCam);
+    settingKanji[2]->SetClm(16, 0, 0, 1);
+    settingKanji[2]->SetColor(7);
+    settingKanji[2]->SetAlpha(alpha);
+    x = 347.0f;
+    y = 300.0f;
+    menuWindow->SetType(1);
+    menuWindow->SetPos(x, y);
+    menuWindow->DispSquare(7, 2, 0);
+    menuWindow->SetType(3);
+    x += 12.0f;
+    y += 16.0f;
+    menuWindow->SetPos(x, y);
+    menuWindow->MakePacket(1, 1);
+    x += 24.0f;
+    switch (GetCamType(saveData)) {
+    case 0:
+    case 1:
+        settingKanji[2]->SetPos(x, y);
+        settingKanji[2]->MakePacket(0, 1);
+        y += 20.0f;
+        settingKanji[2]->SetPos(x, y);
+        settingKanji[2]->MakePacket(1, 1);
+        break;
+    case 2:
+    case 3:
+        y += 10.0f;
+        settingKanji[2]->SetPos(x, y);
+        settingKanji[2]->MakePacket(2, 1);
+        break;
+    }
+
+    x = 165.0f;
+    y = 56.0f;
+    menuWindow->SetType(1);
+    menuWindow->SetPos(x, y);
+    menuWindow->DispSquare(20, 2, 0);
+    menuWindow->SetType(2);
+    x += 14.0f;
+    y += 16.0f;
+    menuWindow->SetPos(x, y);
+    menuWindow->MakePacket(0x20, 1);
+    menuWindow->MakePacket(0x21, 1);
+    settingKanji[2]->SetPos(32.0f + x, y);
+    switch (GetCamType(saveData)) {
+    case 0:
+    case 1:
+        settingKanji[2]->MakePacket(2, 1);
+        break;
+    case 2:
+    case 3:
+        settingKanji[2]->MakePacket(4, 1);
+        break;
+    }
+    y += 20.0f;
+    menuWindow->SetPos(x, y);
+    menuWindow->MakePacket(0x22, 1);
+    menuWindow->MakePacket(0x23, 1);
+    settingKanji[2]->SetPos(32.0f + x, y);
+    switch (GetCamType(saveData)) {
+    case 0:
+    case 1:
+        settingKanji[2]->MakePacket(3, 1);
+        break;
+    case 2:
+    case 3:
+        settingKanji[2]->MakePacket(3, 1);
+        break;
+    }
+    x = 323.0f;
+    y = 56.0f;
+    y += 16.0f;
+    menuWindow->SetPos(x, y);
+    menuWindow->MakePacket(0x24, 1);
+    menuWindow->MakePacket(0x25, 1);
+    switch (GetCamType(saveData)) {
+    case 0:
+    case 1:
+        settingKanji[2]->SetPos(46.0f + x, y);
+        settingKanji[2]->MakePacket(2, 1);
+        break;
+    case 2:
+    case 3:
+        settingKanji[2]->SetPos(32.0f + x, y);
+        settingKanji[2]->MakePacket(0, 1);
+        break;
+    }
+    y += 20.0f;
+    menuWindow->SetPos(x, y);
+    menuWindow->MakePacket(0x26, 1);
+    menuWindow->MakePacket(0x27, 1);
+    settingKanji[2]->SetPos(32.0f + x, y);
+    switch (GetCamType(saveData)) {
+    case 0:
+    case 1:
+        settingKanji[2]->MakePacket(4, 1);
+        break;
+    case 2:
+    case 3:
+        settingKanji[2]->MakePacket(1, 1);
+        break;
+    }
+
+    // Arrows point at the buttons for the current camera type; ctrl 0x40 and 0x20 flip them.
+    menuWindow->SetType(1);
+    switch (saveData->camType) {
+    case 0:
+        x = 165.0f;
+        y = 60.0f;
+        OnCtrl(menuWindow, 0x20);
+        menuWindow->SetPos(x, y);
+        menuWindow->MakePacket(0xE, 1);
+        menuWindow->SetPos(165.0f, 76.0f);
+        menuWindow->MakePacket(0x20, 1);
+        OffCtrl(menuWindow, 0x20);
+        x = 355.0f;
+        y = 60.0f;
+        menuWindow->SetPos(x, y);
+        menuWindow->MakePacket(0xE, 1);
+        menuWindow->SetPos(355.0f, 76.0f);
+        menuWindow->MakePacket(0x20, 1);
+        break;
+    case 1:
+        x = 165.0f;
+        y = 56.0f;
+        OnCtrl(menuWindow, 0x40);
+        OnCtrl(menuWindow, 0x20);
+        menuWindow->SetPos(x, y);
+        menuWindow->MakePacket(0x20, 1);
+        menuWindow->SetPos(165.0f, 72.0f);
+        menuWindow->MakePacket(0xE, 1);
+        OffCtrl(menuWindow, 0x20);
+        x = 355.0f;
+        y = 56.0f;
+        menuWindow->SetPos(x, y);
+        menuWindow->MakePacket(0x20, 1);
+        menuWindow->SetPos(355.0f, 72.0f);
+        menuWindow->MakePacket(0xE, 1);
+        OffCtrl(menuWindow, 0x40);
+        break;
+    case 2:
+        x = 345.0f;
+        y = 290.0f;
+        OnCtrl(menuWindow, 0x20);
+        menuWindow->SetPos(x, y);
+        menuWindow->MakePacket(0xE, 1);
+        menuWindow->SetPos(345.0f, 306.0f);
+        menuWindow->MakePacket(0x20, 1);
+        OffCtrl(menuWindow, 0x20);
+        x = 375.0f;
+        y = 290.0f;
+        menuWindow->SetPos(x, y);
+        menuWindow->MakePacket(0xE, 1);
+        menuWindow->SetPos(375.0f, 306.0f);
+        menuWindow->MakePacket(0x20, 1);
+        break;
+    case 3:
+        x = 345.0f;
+        y = 286.0f;
+        OnCtrl(menuWindow, 0x40);
+        OnCtrl(menuWindow, 0x20);
+        menuWindow->SetPos(x, y);
+        menuWindow->MakePacket(0x20, 1);
+        menuWindow->SetPos(345.0f, 302.0f);
+        menuWindow->MakePacket(0xE, 1);
+        OffCtrl(menuWindow, 0x20);
+        x = 375.0f;
+        y = 286.0f;
+        menuWindow->SetPos(x, y);
+        menuWindow->MakePacket(0x20, 1);
+        menuWindow->SetPos(375.0f, 302.0f);
+        menuWindow->MakePacket(0xE, 1);
+        OffCtrl(menuWindow, 0x40);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ControllerMenuDisp__10ccMenuCtrlFv);
+#endif
 void ccMenuCtrl::VibrationMenu()
 {
     ccMenuList* ml;
