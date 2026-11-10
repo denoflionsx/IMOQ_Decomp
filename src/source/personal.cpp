@@ -289,6 +289,24 @@ static inline void SkillUseAccept(ccAI* a)
     }
 }
 
+// True when tp (the body when null) is alive with HP under rate percent of its maximum.
+static inline int HpUnderRate(ccAI* a, ccChar* tp, float rate)
+{
+    int result;
+
+    result = 0;
+    if (!tp) {
+        tp = a->bodyPtr;
+    }
+    if (tp->condition.dead != 0 && tp->condition.dead != 5) {
+        return 0;
+    }
+    if ((int)(rate * tp->maxHP / 100.0f) > tp->HP) {
+        result = 1;
+    }
+    return result;
+}
+
 static inline ccDummyPosChunk* NaviPoint(char* name)
 {
     return (ccDummyPosChunk*)worldman->roottown->ccs->GetChunkAdrsF(name, 0);
@@ -5044,7 +5062,90 @@ int ccAI::ResurrectSPC()
     }
     return 0;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", HealSPC__4ccAIFP6ccCharf);
+// Schedules healing for target, or for the member with the lowest HP under rate percent when
+// target is null, by skill, by item, or by asking another member. Returns 1 when it acts itself.
+int ccAI::HealSPC(ccChar* target, float rate)
+{
+    int i;
+    int nm;
+    int iid;
+    int result;
+    int mhp;
+    ccSpcChar* tp;
+    ccSpcChar* cp;
+    ccSpcChar* op;
+    ccCondition* cd;
+    int item; // not in the retail locals; retail reads the helper flag once
+
+    mhp = 9999;
+    tp = 0;
+    if (selfFlag) {
+        target = bodyPtr;
+    }
+    if (!target) {
+        for (i = 0; i < 3; i++) {
+            cp = (ccSpcChar*)getPartyMenberChar(i);
+            if (cp && cp->partyFlag > 0) {
+                cd = &cp->condition;
+                if ((cp->condition.dead == 0 || cp->condition.dead == 5) && HpUnderRate(this, cp, rate) && !CheckSolution(0x20000, cp) && mhp > cp->HP) {
+                    mhp = cp->HP;
+                    tp = cp;
+                }
+            }
+        }
+    }
+    else {
+        if (!HpUnderRate(this, target, rate)) {
+            return 0;
+        }
+        if (CheckSolution(0x20000, target)) {
+            return 0;
+        }
+        tp = (ccSpcChar*)target;
+    }
+    if (!tp) {
+        return 0;
+    }
+    if (CheckHealHpSkill()) {
+        if (!selfFlag && game->inBattle != 1) {
+            op = (ccSpcChar*)CheckHealSkillOtherSPC(1);
+            if (op && checkHealSkillOtherSPCFlag == -1 && ((rand() >> 3) & 1)) {
+                nm = tp->CheckSysMsgID() | 0x20000;
+                ccAISysMsgSend(nm, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, 30);
+                return 0;
+            }
+        }
+        SysMsgFromMeToMe(0x20000, tp, 30, 0, 0);
+        if (firstTime) {
+            firstTime = 0;
+        }
+        return 1;
+    }
+    iid = SearchItemListByHeal(LostHP(tp->maxHP, tp->HP));
+    if (iid == -1) {
+        return 0;
+    }
+    if (!selfFlag && game->inBattle != 1) {
+        op = (ccSpcChar*)CheckHealSkillOtherSPC(1);
+        if (op && (checkHealSkillOtherSPCFlag == -1 || (rand() >> 3))) {
+            nm = tp->CheckSysMsgID();
+            item = checkHealSkillOtherSPCFlag;
+            if (item != -1) {
+                nm |= 0x80000;
+            }
+            else {
+                nm |= 0x20000;
+            }
+            ccAISysMsgSendP(nm, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, 30, item, 0);
+            return 0;
+        }
+    }
+    SysMsgFromMeToMe(0x80000, tp, 30, iid, 0);
+    if (firstTime) {
+        firstTime = 0;
+    }
+    return 1;
+}
 // Out of battle: tries each kind of recovery in priority order and reports whether one was started.
 int ccAI::HealPlzNormalMode()
 {
