@@ -4136,3 +4136,7 @@ Enemy positioning and condition application retain the generic `ccChar*`;
 the alternate party-position command retains `ccSpcChar*`, like its marker
 counterpart. These complete the executor's recorded character-pointer types
 without changing instructions.
+
+Message-table selection keeps the conditional row pointer inside its expression,
+then indexes the selected group. The executor retains the recorded `sm` without
+introducing a separate named table pointer in each message path.
