@@ -84,6 +84,7 @@ extern char* dialogOnOff;
 extern char* fountainNameStr;
 extern char* breedingMenuStr;
 extern char* shopStr;
+extern char* gtHackStr;
 extern char* statusMenuStr[6];
 extern char* fountainMenuHelp[];
 extern char* getTrapMenuStr;
@@ -103,6 +104,8 @@ extern int cmndTargetFix;
 
 void fontOnFlip();
 void ccKanjiStrcat(char* s0, char* s1, int m);
+char* ccGetItemName(int category, int id);
+int ccGetItemPrice(int category, int id);
 void ccSkillRequest(ccChar* cp, ccChar* tp, int id);
 void ccThStrParty(ccTscb* tsm);
 void ccSpcMessageOpenTreasureBox();
@@ -263,6 +266,29 @@ static inline void SetBgColor(ccSystem* sys, unsigned int color)
 {
     sys->bgColor = color;
     *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
+}
+
+// A known member who is not already in the party.
+static inline int CanInvite(int id)
+{
+    int ret = 0;
+
+    if (saveData->partyMemberFlag & (1 << id)) {
+        if (ccPartyManager.CheckMemberID(id) == -1) {
+            ret = 1;
+        }
+    }
+    return ret;
+}
+
+static inline ccSpcParam* SpcOf(ccSaveData* s, int id)
+{
+    return &s->spcParam[id];
+}
+
+static inline char* TitleOf(ccMenuList* ml)
+{
+    return ml->element->strT;
 }
 
 static inline char* CharName(ccChar* c)
@@ -1583,7 +1609,53 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", EquipStatusMenu__10ccMenuCtrlFv
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", EquipStatusMenuDisp__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PartyMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PartyInMenu__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PartyInMenuDisp__10ccMenuCtrlFv);
+// Lists the known members who are not in the party beside the highlighted one's status panel.
+void ccMenuCtrl::PartyInMenuDisp()
+{
+    ccMenuList* ml;
+    char str[177];
+    int i;
+    int y;
+    char** strT;
+    ccSpcParam* spc;
+    int x;
+
+    ml = &menuList[menu];
+    str[0] = 0;
+    y = 0;
+    for (i = 0; i < 18; i++) {
+        if (CanInvite(i)) {
+            if (y >= ml->dy) {
+                if (y - ml->dy > ml->y) {
+                    break;
+                }
+                ccKanjiStrcat(str, SpcOf(saveData, i)->base.name, 16);
+            }
+            y++;
+        }
+    }
+    menuKanji->Extract(str);
+    strT = ccCheckMenuFaceName(faceNum);
+    if (strT) {
+        menuFace[3]->SetTex(strT[0], strT[1], 1);
+    }
+    font->SetType(2);
+    font->SetColor(22);
+    font->SetAlpha(alpha);
+    spc = ccGetCharParam(faceNum);
+    x = 220;
+    y = 96;
+    FacePanelDisp(x, y, alpha, 3, faceNum, spc->maxHP, spc->maxHP, spc->maxSP, spc->maxSP, 0x80808080, 0);
+    font->SetType(1);
+    font->SetColor(7);
+    font->SetAlpha(alpha);
+    font->ctrl |= 0x10;
+    menuWindow->SetType(1);
+    menuWindow->SetColor(7);
+    menuWindow->SetAlpha(alpha);
+    y = 192;
+    LevelDisp(x, y, faceNum, 1);
+}
 void ccThPartyAdd(ccTscb* tsm)
 {
     int id;
@@ -2577,7 +2649,55 @@ void ccMenuCtrl::FountainMenu()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", FountainMenu2__10ccMenuCtrlFv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit14442);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", FountainMenu3__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", FountainMenuDisp2__10ccMenuCtrlFv);
+// Lists the player's equipment, the only items the spring accepts.
+void ccMenuCtrl::FountainMenuDisp2()
+{
+    ccMenuList* ml;
+    char str[177];
+    int i;
+    ccItemList* il;
+    int my;
+    int dy;
+
+    ml = &menuList[menu];
+    menuWindow->SetPos(39.0f, 96.0f);
+    if (ml->my > ml->y) {
+        menuWindow->DispSquareSB(11, ml->y, ml->dy, ml->my, 0, TitleOf(ml));
+    }
+    else {
+        menuWindow->DispSquare(11, ml->y, TitleOf(ml));
+    }
+    str[0] = 0;
+    il = ItemListOf(saveData, 0);
+    my = 0;
+    dy = 0;
+    menuKanji->SetClm(16, 0, 0, 1);
+    menuKanji->SetColor(7);
+    font->SetType(1);
+    font->SetColor(7);
+    for (i = 0; i < 40; il++, i++) {
+        if (il->category == 6 || il->category == 7 || il->category == 8 || il->category == 9 || il->category == 0 || il->category == 1 || il->category == 2 || il->category == 3 || il->category == 4 || il->category == 5) {
+            if (ml->dy <= my) {
+                ccKanjiStrcat(str, ccGetItemName(il->category, il->id), 16);
+                if (dy == ml->select - ml->dy) {
+                    menuWindow->DispSelectCursol(39.0f, dy * 20 + 112, 11, ml->select, alpha, 3);
+                }
+                font->SetAlpha(alpha);
+                font->SetPos(161.0f, dy * 20 + 114);
+                font->MakeNum(0, 3, il->num);
+                menuKanji->SetAlpha(alpha);
+                menuKanji->SetPos(53.0f, dy * 20 + 112);
+                menuKanji->MakePacket(dy, 1);
+                dy++;
+                if (dy >= 8) {
+                    break;
+                }
+            }
+            my++;
+        }
+    }
+    menuKanji->Extract(str);
+}
 // Name tag of the spring's spirit; areas of level 4 and up use the second name set.
 void ccMenuCtrl::FountainMenuDisp3()
 {
@@ -2944,7 +3064,48 @@ void ccThGtHackMenu(ccTscb* tsm)
         tsm->Breath(1);
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtHackMenuDisp__10ccMenuCtrlFv);
+// Button legend for the gate hacking screen.
+void ccMenuCtrl::GtHackMenuDisp()
+{
+    menuKanji->kt = 0;
+    menuKanji->Extract(gtHackStr);
+    menuKanji->SetClm(12, 0, 0, 1);
+    menuKanji->SetColor(7);
+    menuKanji->SetAlpha(alpha);
+    menuKanji->SetPos(68.0f, 402.0f);
+    menuKanji->MakePacket(0, 1);
+    menuKanji->SetPos(180.0f, 402.0f);
+    menuKanji->MakePacket(1, 1);
+    menuKanji->SetPos(314.0f, 402.0f);
+    menuKanji->MakePacket(2, 1);
+    menuKanji->SetPos(418.0f, 402.0f);
+    menuKanji->MakePacket(3, 1);
+    menuWindow->SetType(2);
+    menuWindow->SetColor(18);
+    menuWindow->SetAlpha(alpha);
+    menuWindow->SetPos(32.0f, 404.0f);
+    menuWindow->MakePacket(20, 1);
+    menuWindow->SetPos(50.0f, 404.0f);
+    menuWindow->MakePacket(22, 1);
+    menuWindow->SetPos(153.0f, 395.0f);
+    menuWindow->MakePacket(21, 1);
+    menuWindow->SetPos(153.0f, 413.0f);
+    menuWindow->MakePacket(23, 1);
+    menuWindow->SetColor(7);
+    menuWindow->SetAlpha(alpha);
+    menuWindow->SetPos(144.0f, 404.0f);
+    menuWindow->MakePacket(20, 1);
+    menuWindow->SetPos(162.0f, 404.0f);
+    menuWindow->MakePacket(22, 1);
+    menuWindow->SetPos(41.0f, 395.0f);
+    menuWindow->MakePacket(21, 1);
+    menuWindow->SetPos(41.0f, 413.0f);
+    menuWindow->MakePacket(23, 1);
+    menuWindow->SetPos(296.0f, 402.0f);
+    menuWindow->MakePacket(19, 1);
+    menuWindow->SetPos(400.0f, 402.0f);
+    menuWindow->MakePacket(16, 1);
+}
 // Tutorial personal menu: waits for the personal button, then only accepts the seventh entry.
 void ccMenuCtrl::PersonalMenuT()
 {
