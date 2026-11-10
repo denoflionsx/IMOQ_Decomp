@@ -3141,6 +3141,11 @@ Their direction and the cure offsets clear with an inline-asm `sq $0` store. A
 differently, and an aggregate initializer copies a zero pool from a compiler static.
 The cure spawners pass `SetSyncPos(gp, PosOf(tp))`, as particle.cpp does; a direct
 `tp->pos` argument computes the address after the bitfield store.
+The upheaval spawners declare their spilled vector parameters as `sceVu0FVECTOR`; the
+aligned array type gives each spill a 16-byte slot, reproducing retail's frame size.
+`ccCheckTarget` returns `unsigned char`, as in `gamectrl.h`; the meteor draft's
+`andi 0xFF` comes from passing it to a byte-sized assertion inline, and its trailing
+`nop` from an asm halt block.
 `effSmokeLeaf` sets the PRIM fog bit through `ccEff::SetPrim(GetPrim() & ~0x20 | 0x20)`;
 an unsigned-short bitfield view narrows the update to a byte access.
 
