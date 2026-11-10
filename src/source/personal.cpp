@@ -33,6 +33,7 @@ extern ccChar* cmndEneRoot;
 extern ccChar* cmndPcRoot;
 extern int ocarinaUseFlag;
 extern int partyStrategy;
+extern short spcBattleCondition;
 extern int checkSkillOtherSPCFlag;
 extern int SkillDamageValueAttributeCritical;
 extern int SkillDamageValueAttributeGuard;
@@ -305,6 +306,11 @@ static inline int HpUnderRate(ccAI* a, ccChar* tp, float rate)
         result = 1;
     }
     return result;
+}
+
+static inline int SkillOf(ccChar* p)
+{
+    return p->skillID;
 }
 
 static inline ccDummyPosChunk* NaviPoint(char* name)
@@ -1105,7 +1111,145 @@ cancel:
     chatCmdFlag = 0;
     return 0;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommand__4ccAIFv);
+// Chat command state machine: takes up a newly requested command, drops the current one once it
+// no longer applies, and restores the party strategy when a battle ends.
+void ccAI::ChatCommand()
+{
+    ccCondition* cp;
+
+    if (!((ccSpcChar*)bodyPtr)->SpcListNum && strategy != 0) {
+        strategy = 0;
+    }
+    if (chatCmdFlag == 2) {
+        if (((ccSpcChar*)bodyPtr)->CheckAction(0)) {
+            chatCmdFlag = 1;
+        }
+    }
+    else if (chatCmdFlag == -2 && (!goBackFlag || distPl <= 1750.0f)) {
+        goBackFlag = 0;
+        if (chatCmd == chatCmdNew) {
+            // Repeating the current command only needs the body to be able to act.
+            cp = &bodyPtr->condition;
+            if (bodyPtr->condition.dead) {
+                if (!((rand() >> 3) & 3)) {
+                    ChatMessageGhost();
+                }
+            }
+            else if (cp->paralysis || cp->sleep || cp->confusion || cp->charm) {
+                ChatMessageConditionMinus();
+            }
+            else {
+                firstTime = 1;
+                goto accept;
+            }
+            chatCmd = -1;
+            chatCmdFlag = -1;
+        }
+        if (ChatCommandFulfilCheck()) {
+accept:
+            chatCmd = chatCmdNew;
+            chatCmdTime = 0;
+            chatCmdFlag = 2;
+            ChatMessageChatCmdAccept(chatCmd);
+            navi.finishFlag = 1;
+            switch (chatCmd) {
+            case 3:
+            case 9:
+                if (game->area != 0) {
+                    goBackFlag = 1;
+                }
+                break;
+            case 12:
+            case 19:
+                break;
+            case 11:
+                if (((ccSpcParam*)bodyPtr->personality)->job == 5) {
+                    skillMask = 2;
+                }
+                break;
+            }
+        }
+    }
+    if (chatCmd != -1) {
+        switch (chatCmd) {
+        case 11:
+            if (ccCheckTarget(targetPtrCCmd) == 0 || targetPtrCCmd->condition.dead || (game->area != 2 && distPl > 3500.0f)) {
+                goto clear;
+            }
+            break;
+        case 5: {
+            if (chatCmdSkill == SkillOf(bodyPtr) && bodyPtr->targetChar == targetPtrCCmd) {
+                goto clear;
+            }
+            // Not in the retail locals; retail keeps this pointer apart from cp.
+            ccCondition* cd = &bodyPtr->condition;
+
+            if (bodyPtr->condition.confusion || cd->charm) {
+                goto clear;
+            }
+            break;
+        }
+        case 3:
+        case 9:
+            if (game->area == 0) {
+                if (chatCmdTime > 899) {
+                    goto clear;
+                }
+            }
+            else if (game->inBattle != 1) {
+                goto clear;
+            }
+            break;
+        case 16:
+        case 18:
+            break;
+        case 13:
+        case 14:
+        case 17:
+        case 4:
+        case 2:
+        case 1:
+            if (game->inBattle == 1) {
+                break;
+            }
+            if (strategy != 3) {
+                skillMask = 0;
+            }
+clear:
+            chatCmd = -1;
+            chatCmdFlag = 0;
+            break;
+        }
+        chatCmdTime++;
+    }
+    if (spcBattleCondition == 3) {
+        if (strategy == 3) {
+            skillMask = 0;
+            selfFlag = 0;
+        }
+        ChangeStrategyCMD(partyStrategy);
+        if (strategy == 3) {
+            skillMask = 4;
+            selfFlag = 1;
+        }
+        else {
+            skillMask &= ~3;
+            selfFlag = 0;
+        }
+        if (chatCmd != 16 && chatCmd != 18) {
+            chatCmd = -1;
+            chatCmdFlag = 0;
+        }
+    }
+    else if (spcBattleCondition == 1 && strategy == 3) {
+        skillMask = 4;
+        selfFlag = 1;
+    }
+    if (spcBattleCondition == 5 && battleFlag) {
+        ChatMessageVictory();
+        battleFlag = 0;
+    }
+}
 // Schedules a cure for target's condition sid (any curable one for 0), by skill, by item, or by
 // asking another member. Returns 1 when it acts itself.
 int ccAI::CureSPC(ccChar* target, int sid)
