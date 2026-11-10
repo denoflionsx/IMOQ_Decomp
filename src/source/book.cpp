@@ -857,46 +857,6 @@ void BOOK::CheckItemGet03()
         GetBookItem(Book33Item, checkValue[3], type, 3);
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", PadControl03__4BOOKFv);
-void BOOK::CheckItemGet04()
-{
-    if (!isSubWinOpen && wait == 1) {
-        GetBookItem(Book40Item, checkValue[0], type, 0);
-        GetBookItem(Book41Item, checkValue[1], type, 1);
-    }
-}
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", PadControl04__4BOOKFv);
-// Inferred inline APIs; the names are ours.
-static inline int NextFriend(CHARINFO* data, int n)
-{
-    int i;
-
-    if (n >= 18) {
-        return -1;
-    }
-    for (i = n; i < 17; i++) {
-        if (data[i].isFriend > 0) {
-            return i;
-        }
-    }
-    return -1;
-}
-
-static inline int PrevFriend(CHARINFO* data, int n)
-{
-    int i;
-
-    if (n < 0) {
-        return -1;
-    }
-    for (i = n; i >= 0; i--) {
-        if (data[i].isFriend > 0) {
-            return i;
-        }
-    }
-    return -1;
-}
-
 // Steps the list cursor one row at a time until it reaches target.
 static inline void ScrollTo(SCROLL_INFO* s, int target)
 {
@@ -933,6 +893,147 @@ static inline void ScrollTo(SCROLL_INFO* s, int target)
             }
         }
     }
+}
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", PadControl03__4BOOKFv);
+void BOOK::CheckItemGet04()
+{
+    if (!isSubWinOpen && wait == 1) {
+        GetBookItem(Book40Item, checkValue[0], type, 0);
+        GetBookItem(Book41Item, checkValue[1], type, 1);
+    }
+}
+// Inferred inline APIs; the names are ours.
+static inline int NextEnemy(ENEMYINFO* data, int n)
+{
+    int i;
+
+    if (n >= 304) {
+        return -1;
+    }
+    for (i = n; i < 304; i++) {
+        if (data[i].killCnt > 0) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+static inline int PrevEnemy(ENEMYINFO* data, int n)
+{
+    int i;
+
+    if (n < 0) {
+        return -1;
+    }
+    for (i = n; i >= 0; i--) {
+        if (data[i].killCnt > 0) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+void BOOK::PadControl04()
+{
+    int i;
+
+    if (!isSubWinOpen) {
+        if (!wait) {
+            if (!msgDispFlag) {
+                if (sel != selMax) {
+                    if (keyWait) {
+                        keyWait--;
+                        return;
+                    }
+                    if (ccSys->pad[0].direct & 0x4000) {
+                        if (sel != selMax) {
+                            keyWait = 2;
+                            ccSeOn(0x11);
+                            sel++;
+                            if (sel == 1) {
+                                i = NextEnemy(enemyData, scrollInfo.allIndex);
+                                if (i == -1) {
+                                    sel--;
+                                    return;
+                                }
+                                ScrollTo(&scrollInfo, i);
+                            }
+                        }
+                    }
+                    else if ((ccSys->pad[0].direct & 0x1000) && sel) {
+                        keyWait = 2;
+                        ccSeOn(0x11);
+                        sel--;
+                    }
+                }
+                else {
+                    if (ccSys->pad[0].push & saveData->assignPADok) {
+                        ccSeOn(0x10);
+                        isSubWinOpen = 1;
+                        keyWait = 0;
+                    }
+                    if (ccSys->pad[0].repeat & 0x4000) {
+                        i = NextEnemy(enemyData, scrollInfo.allIndex + 1);
+                        keyWait = 2;
+                        ccSeOn(0x11);
+                        if (i != -1) {
+                            ScrollTo(&scrollInfo, i);
+                        }
+                    }
+                    else if (ccSys->pad[0].repeat & 0x1000) {
+                        i = PrevEnemy(enemyData, scrollInfo.allIndex - 1);
+                        ccSeOn(0x11);
+                        if (i != -1) {
+                            ScrollTo(&scrollInfo, i);
+                            keyWait = 2;
+                            return;
+                        }
+                        ScrollTo(&scrollInfo, 0);
+                        sel--;
+                    }
+                }
+            }
+        }
+        else {
+            wait--;
+        }
+    }
+    else if (ccSys->pad[0].push & saveData->assignPADcancel) {
+        ccSeOn(0x13);
+        cancelFlag = 1;
+        isSubWinOpen = 0;
+        keyWait = 0;
+    }
+}
+// Inferred inline APIs; the names are ours.
+static inline int NextFriend(CHARINFO* data, int n)
+{
+    int i;
+
+    if (n >= 18) {
+        return -1;
+    }
+    for (i = n; i < 17; i++) {
+        if (data[i].isFriend > 0) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+static inline int PrevFriend(CHARINFO* data, int n)
+{
+    int i;
+
+    if (n < 0) {
+        return -1;
+    }
+    for (i = n; i >= 0; i--) {
+        if (data[i].isFriend > 0) {
+            return i;
+        }
+    }
+    return -1;
 }
 
 void BOOK::PadControl05()
