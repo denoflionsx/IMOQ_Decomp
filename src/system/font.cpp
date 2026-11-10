@@ -8,6 +8,7 @@
 #include "system/syslayer_ctor.h"
 #include "system/sysblt.h"
 #include "system/sysmem.h"
+#include "system/system.h"
 
 ccLayer* fontLayer;
 ccFont* font;
@@ -319,7 +320,246 @@ static unsigned short ccGetExtendedCode(unsigned short code)
     }
     return code;
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/font", Extract__7ccKanjiFPc);
+extern char ef12x20[];
+extern char ef8x16[];
+
+void ccKanji::Extract(char* str)
+{
+    class S {
+    public:
+        /* 0x00 */ unsigned long code;
+        /* 0x08 */ unsigned long hi;
+        /* 0x10 */ unsigned long lo;
+        /* 0x18 */ unsigned char* im;
+        /* 0x1C */ unsigned char* tx;
+        /* 0x20 */ int tw;
+        /* 0x24 */ int th;
+        /* 0x28 */ int clm;
+        /* 0x2C */ int c;
+        /* 0x30 */ int line;
+        /* 0x34 */ int l;
+        /* 0x38 */ unsigned char col;
+        /* 0x39 */ unsigned char s0;
+        /* 0x3A */ unsigned char s1;
+        /* 0x3B */ unsigned char s2;
+        /* 0x3C */ int afi;
+        /* 0x40 */ int afo;
+        /* 0x44 */ int aflp;
+    };
+    S* s;
+    unsigned char* img;
+
+    texAdrsIndex++;
+    texAdrsIndex &= 1;
+    biT->SetDataAdrs(texAdrs[texAdrsIndex]);
+    s = (S*)ccSpadAlloc(sizeof(S));
+    s->tw = 1 << tex0.TW;
+    s->th = 1 << tex0.TH;
+    s->c = 0;
+    s->l = 0;
+    s->col = 0;
+    s->afi = 0;
+    s->afo = 0;
+    s->aflp = 0;
+    clm = 0;
+    if (kt == 0 || kt == 1) {
+        s->clm = s->tw / 8;
+        s->line = s->th / 16;
+    }
+    else {
+        s->clm = s->tw / 12;
+        s->line = s->th / 20;
+    }
+    s->tw /= 2;
+    for (;;) {
+        if (*str == 0) {
+            break;
+        }
+        s->hi = str[0] & 0xFF;
+        s->lo = str[1] & 0xFF;
+        s->hi = ccGetExtendedCode((s->hi << 8) | s->lo);
+        s->lo = (unsigned char)s->hi;
+        s->hi >>= 8;
+        if (s->hi == '#') {
+            str += 2;
+            continue;
+        }
+        if (s->hi == '%') {
+            str += 2;
+            if (s->lo >= '0' && s->lo <= '9') {
+                s->code = s->lo + 0x2F;
+            }
+            else if (s->lo >= 'A' && s->lo <= 'Z') {
+                s->code = s->lo + 0x28;
+            }
+            else if (s->lo == '%') {
+                s->code = 5;
+            }
+            else if (s->lo == '#') {
+                s->code = 3;
+            }
+            else {
+                continue;
+            }
+        }
+        else if (s->hi >= 0x20 && s->hi < 0x80) {
+            s->code = s->hi - 0x20;
+            str++;
+        }
+        else {
+            s->code = 0x3F;
+            str++;
+        }
+        if (kt == 0 || kt == 1) {
+            img = (unsigned char*)ef8x16;
+            s->im = img + ((s->code >> 4) << 10) + ((s->code & 0xF) << 2);
+            s->afi = englishFontOfsS[s->code];
+            if (kt == 0) {
+                s->tx = (unsigned char*)texAdrs[texAdrsIndex] + (s->c * 4 - s->aflp / 2) + s->tw * ((s->line - s->l) * 16) - s->tw;
+                s->afo = (9 - s->afi) / 2;
+                if (!(s->aflp & 1)) {
+                    for (int i = 0; i < 16; i++) {
+                        for (int j = 0; j < s->afo; j++) {
+                            s->tx[j] = s->im[j];
+                        }
+                        s->tx -= s->tw;
+                        s->im += 0x40;
+                    }
+                }
+                else {
+                    for (int i = 0; i < 16; i++) {
+                        for (int j = 0; j < s->afo; j++) {
+                            s->tx[j - 1] = (s->tx[j - 1] & 0xF) | ((s->im[j] << 4) & 0xF0);
+                            s->tx[j] = (s->im[j] >> 4) & 0xF;
+                        }
+                        s->tx -= s->tw;
+                        s->im += 0x40;
+                    }
+                }
+                s->aflp += s->afi;
+            }
+            else {
+                s->tx = (unsigned char*)texAdrs[texAdrsIndex] + s->c * 4 + s->tw * ((s->line - s->l) * 16) - s->tw;
+                for (int i = 0; i < 16; i++) {
+                    s->afo = s->afi / 4;
+                    for (int j = 0; j < s->afo; j++) {
+                        s->tx[j] = 0;
+                    }
+                    for (int j = s->afo; j < 4; j++) {
+                        s->tx[j] = s->im[j - s->afo];
+                    }
+                    s->tx -= s->tw;
+                    s->im += 0x40;
+                }
+            }
+        }
+        else {
+            img = (unsigned char*)ef12x20;
+            s->im = img + (s->code >> 4) * 0x780 + (s->code & 0xF) * 6;
+            s->afi = englishFontOfsL[s->code];
+            if (kt == 2) {
+                s->tx = (unsigned char*)texAdrs[texAdrsIndex] + (s->c * 6 - s->aflp / 2) + s->tw * 8 + s->tw * ((s->line - s->l) * 20) - s->tw;
+                s->afo = (13 - s->afi) / 2;
+                if (!(s->aflp & 1)) {
+                    for (int i = 0; i < 20; i++) {
+                        for (int j = 0; j < s->afo; j++) {
+                            s->tx[j] = s->im[j];
+                        }
+                        s->tx -= s->tw;
+                        s->im += 0x60;
+                    }
+                }
+                else {
+                    for (int i = 0; i < 20; i++) {
+                        for (int j = 0; j < s->afo; j++) {
+                            s->tx[j - 1] = (s->tx[j - 1] & 0xF) | ((s->im[j] << 4) & 0xF0);
+                            s->tx[j] = (s->im[j] >> 4) & 0xF;
+                        }
+                        s->tx -= s->tw;
+                        s->im += 0x60;
+                    }
+                }
+                s->aflp += s->afi;
+            }
+            else {
+                s->tx = (unsigned char*)texAdrs[texAdrsIndex] + s->c * 6 + s->tw * 8 + s->tw * ((s->line - s->l) * 20) - s->tw;
+                for (int i = 0; i < 20; i++) {
+                    s->afo = s->afi / 4;
+                    for (int j = 0; j < s->afo; j++) {
+                        s->tx[j] = 0;
+                    }
+                    for (int j = s->afo; j < 6; j++) {
+                        s->tx[j] = s->im[j - s->afo];
+                    }
+                    s->tx -= s->tw;
+                    s->im += 0x60;
+                }
+            }
+        }
+        clm++;
+        s->c++;
+        if (s->c >= s->clm) {
+            if (kt == 2) {
+                s->im = img;
+                s->tx = (unsigned char*)texAdrs[texAdrsIndex] + (s->c * 6 - s->aflp / 2) + s->tw * 8 + s->tw * ((s->line - s->l) * 20) - s->tw;
+                s->afo = s->aflp / 2 + (0x40 - s->c * 6);
+                for (int i = 0; i < 20; i++) {
+                    for (int j = 0; j < s->afo; j++) {
+                        s->tx[j] = *s->im;
+                    }
+                    s->tx -= s->tw;
+                    s->im += 0x60;
+                }
+            }
+            else if (kt == 0) {
+                s->im = img;
+                s->tx = (unsigned char*)texAdrs[texAdrsIndex] + (s->c * 4 - s->aflp / 2) + s->tw * ((s->line - s->l) * 16) - s->tw;
+                s->afo = s->aflp / 2 + (0x40 - s->c * 4);
+                for (int i = 0; i < 16; i++) {
+                    for (int j = 0; j < s->afo; j++) {
+                        s->tx[j] = *s->im;
+                    }
+                    s->tx -= s->tw;
+                    s->im += 0x40;
+                }
+            }
+            s->aflp = 0;
+            s->c = 0;
+            s->l++;
+            if (s->l < s->line) {
+                continue;
+            }
+            break;
+        }
+    }
+    if (s->c) {
+        if (kt == 2) {
+            s->im = img;
+            s->tx = (unsigned char*)texAdrs[texAdrsIndex] + (s->c * 6 - s->aflp / 2) + s->tw * 8 + s->tw * ((s->line - s->l) * 20) - s->tw;
+            s->afo = s->aflp / 2 + (0x40 - s->c * 6);
+            for (int i = 0; i < 20; i++) {
+                for (int j = 0; j < s->afo; j++) {
+                    s->tx[j] = *s->im;
+                }
+                s->tx -= s->tw;
+                s->im += 0x60;
+            }
+        }
+        else if (kt == 0) {
+            s->im = img;
+            s->tx = (unsigned char*)texAdrs[texAdrsIndex] + (s->c * 4 - s->aflp / 2) + s->tw * ((s->line - s->l) * 16) - s->tw;
+            s->afo = s->aflp / 2 + (0x40 - s->c * 4);
+            for (int i = 0; i < 16; i++) {
+                for (int j = 0; j < s->afo; j++) {
+                    s->tx[j] = *s->im;
+                }
+                s->tx -= s->tw;
+                s->im += 0x40;
+            }
+        }
+    }
+    ccSys->spadAdrs = (unsigned int)s;
+}
 #ifdef NON_MATCHING
 // Retail spills u instead of x and keeps different empty join blocks.
 void ccKanji::Disp(char* str, int c, float, float)
