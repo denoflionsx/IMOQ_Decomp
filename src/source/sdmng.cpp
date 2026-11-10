@@ -754,6 +754,7 @@ void ccSaveSys::MainProccess()
     }
 }
 
+#ifdef NON_MATCHING
 void ccSaveSys::NextProccess(int sel)
 {
     switch (result & 0xFFF) {
@@ -879,8 +880,6 @@ void ccSaveSys::NextProccess(int sel)
     case 0x28:
     case 0x29:
         if (sel == 0) {
-            // FAKEMATCH: the dead store keeps retail's branch around this early return.
-            sel = 0;
             return;
         }
         result = 1;
@@ -919,6 +918,9 @@ void ccSaveSys::NextProccess(int sel)
         return;
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/source/sdmng", NextProccess__9ccSaveSysFi);
+#endif
 
 char* ccSaveSys::GetMessage(int pn)
 {

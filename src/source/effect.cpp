@@ -4979,8 +4979,6 @@ int effMagicAttackSign(ccChar* tp, int atr)
     startParticleGenerator(gp);
     return 1;
 }
-#ifdef NON_MATCHING
-// Retail colors the selector and loop locals in a different order.
 ccEffect* effUpheavalFragment(sceVu0FVECTOR p, sceVu0FVECTOR r, float v, int n, int atr)
 {
     ccEffect* eff;
@@ -4989,6 +4987,7 @@ ccEffect* effUpheavalFragment(sceVu0FVECTOR p, sceVu0FVECTOR r, float v, int n, 
     int rn;
     int i;
     int life = -1;
+    float x;
     int p1;
     int p2 = -1;
     int p3 = -1;
@@ -5033,7 +5032,7 @@ ccEffect* effUpheavalFragment(sceVu0FVECTOR p, sceVu0FVECTOR r, float v, int n, 
             eff->lifeTime = life;
             sceVu0CopyVector(eff->pos, p);
             if (atr == 2) {
-                tex = static_cast<ccEff*>(eff->effPtr);
+                tex = TexOf(eff);
                 tex->patNum = p2;
                 tex->rotate = DEG2RAD((rand() >> 3) & 0xF800);
             }
@@ -5056,16 +5055,12 @@ ccEffect* effUpheavalFragment(sceVu0FVECTOR p, sceVu0FVECTOR r, float v, int n, 
                 static_cast<ccClump*>(eff->effPtr)->SetFogSw(1);
             }
             if (atr == 2) {
-                tex = static_cast<ccEff*>(eff->effPtr);
-                tex->SetPrim((tex->GetPrim() & ~0x20) | 0x20);
+                static_cast<ccEff*>(eff->effPtr)->SetPrim((static_cast<ccEff*>(eff->effPtr)->GetPrim() & ~0x20) | 0x20);
             }
         }
     }
     return eff;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effUpheavalFragment__FPfPffii);
-#endif
 ccEffect* effUpheavalFlash(float* p, sceVu0FVECTOR r, float v, int n, int atr)
 {
     ccEffect* eff;
@@ -6889,8 +6884,6 @@ ccEffect* effDrainCtrl(ccChar* ap, ccChar* bp, int type, int time, int num)
     }
     return eff;
 }
-#ifdef NON_MATCHING
-// Retail colors the effect selector after the loop registers.
 ccEffect* effDrain(ccChar* ap, ccChar* bp, int type, int num)
 {
     ccParticleGenerator* gp;
@@ -6923,11 +6916,10 @@ ccEffect* effDrain(ccChar* ap, ccChar* bp, int type, int num)
         eff = effc->NewEffect(en, 0);
         if (eff) {
             eff->lifeTime = 240;
-            eff->targetPtr = ap;
-            sceVu0CopyVector(eff->posT, eff->targetPtr->pos);
-            sceVu0CopyVector(av, ap->pos);
+            SetTarget(eff, ap);
+            CopyCharPos(av, ap);
             av[2] += 0.5f * ap->base->height;
-            sceVu0CopyVector(bv, bp->pos);
+            CopyCharPos(bv, bp);
             bv[2] += 0.5f * bp->base->height;
             sceVu0CopyVector(eff->pos, bv);
             sceVu0SubVector(p, bv, av);
@@ -6965,9 +6957,6 @@ ccEffect* effDrain(ccChar* ap, ccChar* bp, int type, int num)
     }
     return eff;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effDrain__FP6ccCharP6ccCharii);
-#endif
 void effSkillBreakSE(float* pos, int attr)
 {
     int id = -1;

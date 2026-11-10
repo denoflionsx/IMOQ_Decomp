@@ -3398,6 +3398,7 @@ ccBossEffLight::~ccBossEffLight()
 }
 
 
+#ifdef NON_MATCHING
 // Inferred inline API; the name is ours.
 static inline void AddLight(ccLight* l)
 {
@@ -3564,6 +3565,9 @@ void ccBossEffLight::Draw()
         m_bEnabled = 0;
     }
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__14ccBossEffLightFv);
+#endif
 
 
 ccBossEffMagicalBall::~ccBossEffMagicalBall()
@@ -3656,9 +3660,24 @@ void ccBossEffMagicalBall::InitData(float ran, float* Setpos, ccBossBlur* pblur,
 }
 
 
-#ifdef NON_MATCHING
+static inline void FadeToZero(float* value, float step)
+{
+    float current;
+
+    current = *value;
+    current -= step;
+    if (current < 0.0f) {
+        current = 0.0f;
+    }
+    *value = current;
+}
+
 void ccBossEffMagicalBall::Draw()
 {
+    ccParticleGenerator* gp;
+    int n;
+    float trans;
+
     switch (EffMode) {
     case 1:
         if (EffCmp) {
@@ -3667,7 +3686,8 @@ void ccBossEffMagicalBall::Draw()
         }
         if (EffAnm) {
             EffAnm->SetMatrix_PosRotXYZScale(Pos, Rot, Scale);
-            EffAnm->localtp = Transparency;
+            trans = Transparency;
+            EffAnm->localtp = trans;
         }
         if (ScalePoint == 0.0f) {
             ccSeOnNote(60, 32);
@@ -3678,9 +3698,6 @@ void ccBossEffMagicalBall::Draw()
         Scale[1] = ScalePoint;
         Scale[2] = ScalePoint;
         if (ScalePoint > MaxScale) {
-            int n;
-            ccParticleGenerator* gp;
-
             EffMode++;
             Delay = 0;
             MissileSmokeGenerator[12].gLife = 150;
@@ -3695,14 +3712,12 @@ void ccBossEffMagicalBall::Draw()
             startParticleGenerator(gp);
             for (n = 0; n < NUM; n++) {
                 Plasma_gp[n] = new ccParticleGenerator(&MissileSmokeGenerator[10], &MissileSmokeForceField[11], 0, 0, 0);
-                Plasma_gp[n]->syncPosType = 0;
-                Plasma_gp[n]->syncPos = PlaPos[n];
-                Plasma_gp[n]->distSW = 0;
+                SetSyncPos(Plasma_gp[n], PlaPos[n]);
+                SetDistSW(Plasma_gp[n], 0);
                 startParticleGenerator(Plasma_gp[n]);
                 Plasma_gp2[n] = new ccParticleGenerator(&MissileSmokeGenerator[10], &MissileSmokeForceField[11], 0, 0, 0);
-                Plasma_gp2[n]->syncPosType = 0;
-                Plasma_gp2[n]->syncPos = PlaPos2[n];
-                Plasma_gp2[n]->distSW = 0;
+                SetSyncPos(Plasma_gp2[n], PlaPos2[n]);
+                SetDistSW(Plasma_gp2[n], 0);
                 startParticleGenerator(Plasma_gp2[n]);
             }
         }
@@ -3710,7 +3725,7 @@ void ccBossEffMagicalBall::Draw()
     case 2:
         Delay++;
         if (Delay < 120) {
-            if (Delay % 6 == 0) {
+            if (!(Delay % 6)) {
                 ccSeOnNote(229, 60);
             }
             DrawPlasma();
@@ -3733,27 +3748,23 @@ void ccBossEffMagicalBall::Draw()
         if (Delay++ == BlurDelay) {
             if (blur) {
                 blur->m_abgr = 0x30808080;
-                blur->m_scale = 1.0f;
+                SetBlurScale(blur, 1.0f);
             }
             if (m_cbFunc) {
                 m_cbFunc(Pos, 2);
             }
             m_bEnabled = 0;
         }
-        if (Delay >= 21) {
-            float trans = EffAnm->localtp - 0.05f;
-            if (trans < 0.0f) {
-                trans = 0.0f;
-            }
-            EffAnm->localtp = trans;
+        if (Delay > 20) {
+            FadeToZero(&EffAnm->localtp, 0.05f);
             if (blur) {
                 DePoint = BlurDelay - Delay;
-                if (DePoint >= 21) {
-                    blur->m_scale = 1.0f + 0.001f * DePoint;
+                if (DePoint > 20) {
+                    SetBlurScale(blur, 1.0f + 0.001f * DePoint);
                 }
                 else {
                     ABGR += 0xFE000000;
-                    blur->m_abgr = ABGR;
+                    SetBlurColor(blur, ABGR);
                 }
             }
         }
@@ -3778,9 +3789,9 @@ void ccBossEffMagicalBall::Draw()
                 m_cbFunc(Pos, 3);
             }
             if (blur) {
-                blur->m_scale = 1.06f;
+                SetBlurScale(blur, 1.06f);
                 ABGR = 0x60808080;
-                blur->m_abgr = ABGR;
+                SetBlurColor(blur, ABGR);
             }
             scFadeDef->EntryFlash(5, 0x50FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
             gp = new ccParticleGenerator(&MissileSmokeGenerator[15], &MissileSmokeForceField[15], &MissileSmokeForceField[22], 0, 0);
@@ -3802,9 +3813,7 @@ void ccBossEffMagicalBall::Draw()
         EffAnm->Draw();
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__20ccBossEffMagicalBallFv);
-#endif
+
 
 void ccBossEffMagicalBall::DrawPlasma()
 {

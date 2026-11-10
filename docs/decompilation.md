@@ -3093,8 +3093,9 @@ constant arguments.
 
 ### Saved games, inventory, and town trades
 
-`source/sdmng.cpp` links 76 of its 78 native functions. `MainProccess` and
-`NextProccess` remain guarded drafts. Compiler-only comparisons and the linked
+`source/sdmng.cpp` links 77 of its 78 native functions. `NextProccess` remains
+guarded because its zero-selection exit has a different branch layout.
+Compiler-only comparisons and the linked
 ELF verify the reconstructed bodies, named tables, and callees. The memory-card
 manager and save-menu callers agree on the slot information, request states,
 and save-data layouts.
@@ -3125,7 +3126,7 @@ overwriting the start of the adjacent fountain records.
 ### Boss effect integration
 
 `source/bosseff.cpp` reconstructs all 214 native bodies. Its partial integration
-links 208 compiler-exact functions and retains 6 guarded drafts. Both the raw
+links 209 compiler-exact functions and retains 5 guarded drafts. Both the raw
 compiler comparison and the mwccgap placeholder compilation preserve the matches.
 The 72-entry cinema-name table and its strings are source-owned with relocatable
 pointers. Cinema setup also owns its three field-specific CCS names. The remaining
@@ -3175,6 +3176,9 @@ rotation self-copies.
 names are ours. The blur operations take color and scale by value, preserving
 retail's caller records. `HellSpecialExpress::Init` captures the camera angle before
 each RNG call and uses the particle setters; all 11 parameter/local records agree.
+
+`FadeToZero` is an inferred inline; its name is ours. MagicalBall's `trans` supplies
+the phase-one alpha; phase three fades the field in place.
 The inferred `ccBossBlur::SetLayer` selects the default layer for null. Its definition
 follows the constructor, preserving retail's branch layout. Phantom's stream and view
 vector declarations follow its two particle loops, preserving retail's declaration order.
@@ -3412,6 +3416,17 @@ pointer and copies the position with `CopyCharPos`. The copy's call then sits
 two expansions deep, the block after it weighs three, and `type` becomes the
 second spill candidate as in retail; the flat two-statement form leaves `num`
 there. Both inline names are ours.
+`effDrain` uses the same two inlines. An expanded statement weighs its own
+lexical weight plus that of the statement that calls it, so the selector passed
+to `NewEffect`'s search loop inside the spawn loop costs 2 + 2·16; with the
+position copies expanded, `bp` costs more than that and the selector is spilled
+fourth, ahead of both characters.
+`effUpheavalFragment` assigns `tex` from `TexOf` in its pattern block only and
+writes the cast out in the fog-bit block, as `ccEffect`'s own code does. One
+`tex` shared by both blocks is a single node costing twice as much; kept apart,
+the pattern block's holder is cheap enough to be spilled before `i`, and `p1`
+keeps its place among the unspilled locals. Retail's recorded `x` is declared
+and left unused, as in the other fragment spawners.
 
 Both `effSkillTornadeRingsPos` overloads keep their CLUT and texture selectors
 in a local `TornadeClut` struct. Retail's debug records list only `eff`, `gp`,
