@@ -3244,16 +3244,16 @@ an unsigned-short bitfield view narrows the update to a byte access.
 ### Dungeon integration
 
 `source/dungeon.cpp` reconstructs all 54 native bodies. Its partial integration
-links 42 compiler-exact functions and retains 12 guarded drafts. Both the
+links 43 compiler-exact functions and retains 11 guarded drafts. Both the
 compiler-only object and the mwccgap placeholder compilation preserve those
-42 matches. Menu's `panelFlashTbl` color words are marked non-referencing; one
+43 matches. Menu's `panelFlashTbl` color words are marked non-referencing; one
 aliased the address of a palette-list initializer the compiler now emits. The 31
-room catalogs (`ROOM_INFO x[23]`) are C definitions generated from the retail
-words; linked code needs their type, and a cast from a fallback's byte-array
-placeholder reorders the call's arguments. Their room-object name tables, the fog
-tables, literals, and switch tables still use assembly fallbacks, in retail
-section order, and the catalogs reference the name tables through the
-placeholders' byte-array declarations. String pools have explicit byte types, and
+room catalogs (`ROOM_INFO x[23]`) and the 13 fog tables (`float x[36]`) are C
+definitions generated from the retail words; linked code needs their type, and a
+cast from a fallback's byte-array placeholder reorders the call's arguments. The
+room-object name tables, literals, and switch tables still use assembly
+fallbacks, in retail section order, and the catalogs reference the name tables
+through the placeholders' byte-array declarations. String pools have explicit byte types, and
 generated padding is supplied by symbol alignment.
 
 The 88-entry `EditDungeon` table uses its recovered record layout and relocatable
@@ -3264,11 +3264,20 @@ initializer literals, and the guarded map, water, and backdrop statics use order
 fallbacks from main's extraction. Each `.data` initializer fallback sits directly
 ahead of the function that owns it, so a compiled function's own initializers and
 statics land in retail order; the string placeholders keep their pool positions.
-The constructor's zero-vector initializer remains assembly BSS in GCMN.
+The unit owns its GCMN `.bss`, which holds the constructor's zero-vector initializer.
 
 The position, palette, matrix-angle, room-light setup, and gimmick registration
 helpers are inferred inline APIs; their names are ours. The default distant-light
 constructor's inline definition is kept separate from the shared class declaration.
+
+The constructor declares `amb`, `r`/`g`/`b`, `color`, `rot`, and `texc` at first use,
+the order retail's DWARF lists them; `texc` is a dead copy of the null texture chunk.
+The edit-table lookup, frame clear color, and sprite layer stores go through inline
+helpers. Its fog and map-frame calls depend on stale node flags. With pre-incremented
+loops and the `!c` and `!worldman->texType` tests, both calls take retail's argument
+order: the `SetFrame` literals land where the second `160.0f` reads a nonzero flag.
+The post-increment and `== 0` spellings compile to the same code elsewhere but
+reorder those two calls.
 
 `DUNGEON::SetLight`'s draft is structurally exact and reproduces retail's DWARF
 locals; 37 saved-register differences remain. Its retail-only locals are dead
