@@ -29,6 +29,7 @@
 extern ccChar* cmndEneRoot;
 extern ccChar* cmndPcRoot;
 extern int ocarinaUseFlag;
+extern int checkSkillOtherSPCFlag;
 extern int checkHealSkillOtherSPCFlag;
 
 // Chat lines per character, defined with the other party messages.
@@ -2641,7 +2642,60 @@ int ccAI::CheckSkillMask()
     return skillMask;
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ccSkillDamageValue__FP6ccCharP6ccChari);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckSkillOtherSPC__4ccAIFi);
+// Finds another party member allowed and able to use skill sid, by casting or by item.
+ccChar* ccAI::CheckSkillOtherSPC(int sid)
+{
+    ccSpcChar* tp;
+    ccCondition* cd;
+    int i;
+    int mk;
+    int myID;
+
+    checkSkillOtherSPCFlag = -1;
+    if (getPartyMenberNum() < 3) {
+        return 0;
+    }
+    myID = checkPartyMenberNum(bodyPtr->base->id);
+    for (i = 1; i < 3; i++) {
+        if (i != myID) {
+            tp = (ccSpcChar*)getPartyMenberChar(i);
+            if (tp) {
+                cd = &tp->condition;
+                if ((tp->condition.dead == 0 || tp->condition.dead == 5) && !cd->hold && !cd->sleep && !cd->paralysis && !cd->charm && !cd->confusion && tp->ai->skillMask) {
+                    switch (ccSkillCheckType(sid)) {
+                    case 0:
+                        mk = 1;
+                        break;
+                    case 1:
+                        mk = 2;
+                        break;
+                    case 2:
+                        mk = 16;
+                        break;
+                    case 3:
+                        mk = 4;
+                        break;
+                    case -2:
+                        mk = 8;
+                        break;
+                    default:
+                        continue;
+                    }
+                    if ((mk & tp->ai->skillMask) && !tp->ai->CheckHealingSchedule()) {
+                        if (tp->ai->CheckSkillList(sid) && ccSkillCostCheck(tp, sid)) {
+                            return tp;
+                        }
+                        checkSkillOtherSPCFlag = tp->ai->SearchItemListBySkill(sid);
+                        if (checkSkillOtherSPCFlag != -1) {
+                            return tp;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
 // Finds another party member able to heal hp points by skill or item.
 ccChar* ccAI::CheckHealSkillOtherSPC(int hp)
 {
