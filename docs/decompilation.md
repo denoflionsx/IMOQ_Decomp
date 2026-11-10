@@ -871,6 +871,27 @@ leaves an empty block once coalesced; its alignment NOP then sits before the loo
 label, and the back edge branches past it. `ccSortCmnd` matches with the copy
 hoisted above the `if` chain, where retail's back edge lands on the NOP.
 
+Leaving a `for (;;)` loop by `return` keeps the labels that follow it in loop context.
+Book's inferred `ScrollTo` helper needs that form: the equivalent `do`/`while` loops
+drop the alignment NOPs before the next `if` and `else` blocks in `PadControl03`,
+`04`, `05` and `08`.
+
+A function that every caller expands still emits its string literals where it is
+defined, and the linker then strips the unused copy. Book's two time formats sit
+between `itoa_ns` and `CheckBookLimit`'s jump table for that reason, although only
+`Disp01` and `GetBook01Item` use them; the reconstructed `SetTimeStr3` and `SetTimeStr`
+are plain functions at that position. A callee marked `inline` emits its literals at
+the first expansion instead.
+
+MWCC tracks which registers a `static` callee in the same unit leaves alone. After
+`itoa_ns(s0, n)`, retail copies `$a0` into `$a1` for the following `strcpy`, and
+`Disp04` passes `$v0` to a second `itoa` call.
+
+A local that only ever holds zero is propagated in the back end, not the front end:
+`Disp03`'s `x + ccKanjiStrWidth(...) + num` keeps a `move` where a literal `+ 0` folds
+away. `Disp03` and `Disp04` remain guarded: retail colours the row pointer before `x`
+and `y`, and declaration order does not reproduce that.
+
 `source/fractal` uses `-inline auto,level=8`. Retail's `FIREFLY2` destructor
 contains nine copies of its recursive body before the remaining destructor call;
 the default depth produces two. Depth eight matches the reconstructed destructor

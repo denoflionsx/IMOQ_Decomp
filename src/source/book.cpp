@@ -25,12 +25,11 @@
 
 extern ccSprite* menuWin; // source/menuwin.cpp
 extern ccItemList tpcTradeList[][3][4];
-
-char* ccGetItemName(ccItemList* item);
-char* ccGetItemName(int category, int id);
 extern ccSkillParam skillTbl[];
 extern char* cheatHpStr;
 
+char* ccGetItemName(ccItemList* item);
+char* ccGetItemName(int category, int id);
 
 // Pixel width and left edge of the centred book window.
 #define BOOK_WIN_W(type) ((BookOfs[(type) * 3 + 1] + 2) * 14)
@@ -1095,56 +1094,56 @@ void BOOK::Draw()
         break;
     }
     win->SetAlpha(0x80);
-    SetWinPos(win, (512 - (BookOfs[type * 3 + 1] + 2) * 14) / 2, BookOfs[type * 3]);
+    SetWinPos(win, BOOK_WIN_X(type), BookOfs[type * 3]);
     win->DispSquare(BookOfs[type * 3 + 1], BookOfs[type * 3 + 2], 0);
     switch (type) {
     case 0:
-        SetWinPos(win, (512 - (BookOfs[type * 3 + 1] + 2) * 14) / 2, BookOfs[type * 3]);
+        SetWinPos(win, BOOK_WIN_X(type), BookOfs[type * 3]);
         win->DispSelectCursol(curX - 14, curY, 16, sel, 0x80, 3);
         break;
     case 1:
-        SetWinPos(win, (512 - (BookOfs[type * 3 + 1] + 2) * 14) / 2, BookOfs[type * 3]);
+        SetWinPos(win, BOOK_WIN_X(type), BookOfs[type * 3]);
         win->DispSelectCursol(curX - 14, curY, 19, sel, 0x80, 3);
         break;
     case 2:
         if (!isSubWinOpen) {
-            SetWinPos(win, (512 - (BookOfs[type * 3 + 1] + 2) * 14) / 2, BookOfs[type * 3]);
+            SetWinPos(win, BOOK_WIN_X(type), BookOfs[type * 3]);
             win->DispSelectCursol(curX - 14, curY, 16, sel + scrollInfo.allIndex, 0x80, 3);
-            SetWinPos(win, (512 - (BookOfs[type * 3 + 1] + 2) * 14) / 2 + 252, BookOfs[type * 3] + 96);
+            SetWinPos(win, BOOK_WIN_X(type) + 252, BookOfs[type * 3] + 96);
             win->DispScrollBar(0, scrollInfo.pageIndexNum, scrollInfo.pageTop, scrollInfo.allIndexNum);
         }
         break;
     case 3:
         if (!isSubWinOpen) {
-            SetWinPos(win, (512 - (BookOfs[type * 3 + 1] + 2) * 14) / 2, BookOfs[type * 3]);
+            SetWinPos(win, BOOK_WIN_X(type), BookOfs[type * 3]);
             win->DispSelectCursol(curX - 14, curY, 16, sel + scrollInfo.allIndex, 0x80, 3);
-            SetWinPos(win, (512 - (BookOfs[type * 3 + 1] + 2) * 14) / 2 + 252, BookOfs[type * 3] + 76);
+            SetWinPos(win, BOOK_WIN_X(type) + 252, BookOfs[type * 3] + 76);
             win->DispScrollBar(0, scrollInfo.pageIndexNum, scrollInfo.pageTop, scrollInfo.allIndexNum);
         }
         break;
     case 4:
-        SetWinPos(win, (512 - (BookOfs[type * 3 + 1] + 2) * 14) / 2, BookOfs[type * 3]);
+        SetWinPos(win, BOOK_WIN_X(type), BookOfs[type * 3]);
         win->DispSelectCursol(curX - 14, curY, 16, sel + scrollInfo.allIndex, 0x80, 3);
-        SetWinPos(win, (512 - (BookOfs[type * 3 + 1] + 2) * 14) / 2 + 252, BookOfs[type * 3] + 76);
+        SetWinPos(win, BOOK_WIN_X(type) + 252, BookOfs[type * 3] + 76);
         win->DispScrollBar(0, scrollInfo.pageIndexNum, scrollInfo.pageTop, scrollInfo.allIndexNum);
         break;
     case 5:
-        SetWinPos(win, (512 - (BookOfs[type * 3 + 1] + 2) * 14) / 2, BookOfs[type * 3]);
+        SetWinPos(win, BOOK_WIN_X(type), BookOfs[type * 3]);
         win->DispSelectCursol(curX - 14, curY, 21, sel, 0x80, 3);
         break;
     case 6:
-        SetWinPos(win, (512 - (BookOfs[type * 3 + 1] + 2) * 14) / 2, BookOfs[type * 3]);
+        SetWinPos(win, BOOK_WIN_X(type), BookOfs[type * 3]);
         win->DispSelectCursol(curX - 14, curY, 16, sel, 0x80, 3);
         break;
     case 7:
         if (!isSubWinOpen) {
-            SetWinPos(win, (512 - (BookOfs[type * 3 + 1] + 2) * 14) / 2, BookOfs[type * 3]);
+            SetWinPos(win, BOOK_WIN_X(type), BookOfs[type * 3]);
             win->DispSelectCursol(curX - 14, curY, 10, sel, 0x80, 3);
         }
         if (isSubWinOpen == 2) {
-            SetWinPos(win, (512 - (BookOfs[type * 3 + 1] + 2) * 14) / 2, BookOfs[type * 3]);
+            SetWinPos(win, BOOK_WIN_X(type), BookOfs[type * 3]);
             win->DispSelectCursol(curX - 14, curY, 14, sel + scrollInfo.allIndex, 0x80, 3);
-            SetWinPos(win, (512 - (BookOfs[type * 3 + 1] + 2) * 14) / 2 + 224, BookOfs[type * 3] + 76);
+            SetWinPos(win, BOOK_WIN_X(type) + 224, BookOfs[type * 3] + 76);
             win->DispScrollBar(0, scrollInfo.pageIndexNum, scrollInfo.pageTop, scrollInfo.allIndexNum);
         }
         break;
