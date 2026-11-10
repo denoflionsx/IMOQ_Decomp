@@ -4980,22 +4980,24 @@ int effStatueOfGod(float* p, int* sw)
     return 1;
 }
 
-#ifdef NON_MATCHING
-// The parameter and effect pointer take swapped saved registers.
+// Inferred inline API; the name is ours.
+static inline void CopyCharPos(float* d, ccChar* c)
+{
+    sceVu0CopyVector(d, c->pos);
+}
+
 ccEffect* effEvolvePG(ccChar* tp)
 {
-    ccEffect* eff = effc->NewEffect(-7, 0);
+    ccEffect* eff;
 
+    eff = effc->NewEffect(-7, 0);
     if (eff) {
         eff->lifeTime = 120;
         eff->targetPtr = tp;
-        sceVu0CopyVector(eff->posT, eff->targetPtr->pos);
+        CopyCharPos(eff->posT, eff->targetPtr);
     }
     return eff;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effEvolvePG__FP6ccChar);
-#endif
 
 int effGrowPG(ccChar* tp)
 {
