@@ -3019,13 +3019,12 @@ overwriting the start of the adjacent fountain records.
 ### Boss effect integration
 
 `source/bosseff.cpp` reconstructs all 214 native bodies. Its partial integration
-links 182 compiler-exact functions and retains 32 guarded drafts. Both the raw
+links 185 compiler-exact functions and retains 29 guarded drafts. Both the raw
 compiler comparison and the mwccgap placeholder compilation preserve the matches.
 The 72-entry cinema-name table and its strings are source-owned with relocatable
 pointers. Cinema setup also owns its three field-specific CCS names. The remaining
 initializer tables and most strings use assembly fallbacks, with explicit byte
-types preventing false pointer relocations. The three switch tables remain paired
-with their function fallbacks.
+types preventing false pointer relocations. The remaining switch tables stay paired with their function fallbacks.
 
 `SetThreadCleanup`, `BossEffectTable`, and `FlashScreen` are inferred inline APIs;
 their names are ours. The thread-name literal follows the cinema-name strings
