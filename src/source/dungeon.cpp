@@ -1276,7 +1276,7 @@ void DUNGEON::GetBanRoom(BLOCKOBJECT_INFO* info)
 
 static int CheckBossEffect()
 {
-    switch (game->field) {
+    switch (FieldOf(game)) {
     case 17:
         if (saveData->eventFlag[14] & 0x4000000000000000L) {
             return 0;
@@ -3447,9 +3447,9 @@ void DUNGEON::MakeRealMap()
     int door;
     int roomsize;
 
-    for (k = 0; k < 150; k++) {
-        if (roomdata[k].floor == level) {
-            switch (roomdata[k].size) {
+    for (i = 0; i < 150; i++) {
+        if (roomdata[i].floor == level) {
+            switch (roomdata[i].size) {
             case 0:
                 door = 1;
                 roomsize = 4;
@@ -3464,33 +3464,34 @@ void DUNGEON::MakeRealMap()
                 break;
             }
             for (j = 0; j < roomsize; j++) {
-                for (i = 0; i < roomsize; i++) {
-                    realmap[level][j + roomdata[k].x][i + roomdata[k].y].here = roomdata[k].index;
+                for (k = 0; k < roomsize; k++) {
+                    realmap[level][j + roomdata[i].x][k + roomdata[i].y].here = roomdata[i].index;
                 }
             }
-            if (roomdata[k].dirc & 1) {
-                realmap[level][roomdata[k].x + door][roomdata[k].y].d = 1;
-                realmap[level][roomdata[k].x + door + 1][roomdata[k].y].d = 1;
-                realmap[level][roomdata[k].x + door][roomdata[k].y].next = roomdata[k].next0;
-                realmap[level][roomdata[k].x + door + 1][roomdata[k].y].next = roomdata[k].next0;
+            k = roomdata[i].dirc;
+            if (k & 1) {
+                realmap[level][roomdata[i].x + door][roomdata[i].y].d = 1;
+                realmap[level][roomdata[i].x + door + 1][roomdata[i].y].d = 1;
+                realmap[level][roomdata[i].x + door][roomdata[i].y].next = roomdata[i].next0;
+                realmap[level][roomdata[i].x + door + 1][roomdata[i].y].next = roomdata[i].next0;
             }
-            if (roomdata[k].dirc & 2) {
-                realmap[level][roomdata[k].x + door][roomdata[k].y + roomsize - 1].d = 2;
-                realmap[level][roomdata[k].x + door + 1][roomdata[k].y + roomsize - 1].d = 2;
-                realmap[level][roomdata[k].x + door][roomdata[k].y + roomsize - 1].next = roomdata[k].next1;
-                realmap[level][roomdata[k].x + door + 1][roomdata[k].y + roomsize - 1].next = roomdata[k].next1;
+            if (roomdata[i].dirc & 2) {
+                realmap[level][roomdata[i].x + door][roomdata[i].y + roomsize - 1].d = 2;
+                realmap[level][roomdata[i].x + door + 1][roomdata[i].y + roomsize - 1].d = 2;
+                realmap[level][roomdata[i].x + door][roomdata[i].y + roomsize - 1].next = roomdata[i].next1;
+                realmap[level][roomdata[i].x + door + 1][roomdata[i].y + roomsize - 1].next = roomdata[i].next1;
             }
-            if (roomdata[k].dirc & 4) {
-                realmap[level][roomdata[k].x][roomdata[k].y + door].d = 4;
-                realmap[level][roomdata[k].x][roomdata[k].y + door + 1].d = 4;
-                realmap[level][roomdata[k].x][roomdata[k].y + door].next = roomdata[k].next2;
-                realmap[level][roomdata[k].x][roomdata[k].y + door + 1].next = roomdata[k].next2;
+            if (roomdata[i].dirc & 4) {
+                realmap[level][roomdata[i].x][roomdata[i].y + door].d = 4;
+                realmap[level][roomdata[i].x][roomdata[i].y + door + 1].d = 4;
+                realmap[level][roomdata[i].x][roomdata[i].y + door].next = roomdata[i].next2;
+                realmap[level][roomdata[i].x][roomdata[i].y + door + 1].next = roomdata[i].next2;
             }
-            if (roomdata[k].dirc & 8) {
-                realmap[level][roomdata[k].x + roomsize - 1][roomdata[k].y + door].d = 8;
-                realmap[level][roomdata[k].x + roomsize - 1][roomdata[k].y + door + 1].d = 8;
-                realmap[level][roomdata[k].x + roomsize - 1][roomdata[k].y + door].next = roomdata[k].next3;
-                realmap[level][roomdata[k].x + roomsize - 1][roomdata[k].y + door + 1].next = roomdata[k].next3;
+            if (roomdata[i].dirc & 8) {
+                realmap[level][roomdata[i].x + roomsize - 1][roomdata[i].y + door].d = 8;
+                realmap[level][roomdata[i].x + roomsize - 1][roomdata[i].y + door + 1].d = 8;
+                realmap[level][roomdata[i].x + roomsize - 1][roomdata[i].y + door].next = roomdata[i].next3;
+                realmap[level][roomdata[i].x + roomsize - 1][roomdata[i].y + door + 1].next = roomdata[i].next3;
             }
         }
     }
@@ -3552,7 +3553,7 @@ void DUNGEON::SetIDOL()
         ccRotate(rot, 3.14f);
         param.dirc[2] = rot;
         param.entRoot = -1;
-        param.areaNum = game->dungeon;
+        param.areaNum = DungeonOf(game);
         if (isEventArea) {
             param.entRoot = 0;
             param.param[0] = gimIdx;
@@ -3611,7 +3612,7 @@ void DUNGEON::SetItemBox()
         param.floor = gimPos[i].floor;
         param.block = gimPos[i].room;
         param.entRoot = -1;
-        param.areaNum = game->dungeon;
+        param.areaNum = DungeonOf(game);
         SetRoom(gimPos[i].floor, gimPos[i].room);
         g_entCtrl->entryObject(&param);
         DeleteRoom(gimPos[i].floor, gimPos[i].room);
@@ -3629,7 +3630,7 @@ void DUNGEON::SetItemBox()
             param.floor = edit->gimname[i].floor;
             param.block = edit->gimname[i].index;
             param.entRoot = 0;
-            param.areaNum = game->dungeon;
+            param.areaNum = DungeonOf(game);
             dmy[3] = 0.0f;
             dmy[2] = 0.0f;
             dmy[1] = 0.0f;
@@ -3746,7 +3747,7 @@ void DUNGEON::SetMagicCircle()
         param.floor = gimPos[i].floor;
         param.block = gimPos[i].room;
         param.entRoot = -1;
-        param.areaNum = game->dungeon;
+        param.areaNum = DungeonOf(game);
         g_entCtrl->entryObject(&param);
     }
     if (isEventArea && edit) {
@@ -3764,7 +3765,7 @@ void DUNGEON::SetMagicCircle()
                 param.floor = edit->gimname[i].floor;
                 param.block = edit->gimname[i].index;
                 param.entRoot = -1;
-                param.areaNum = game->dungeon;
+                param.areaNum = DungeonOf(game);
                 param.param[0] = gimIdx;
                 gimIdx++;
                 g_entCtrl->entryObject(&param);
@@ -3785,7 +3786,7 @@ void DUNGEON::SetMagicCircle()
             param.floor = gimPos[i].floor;
             param.block = gimPos[i].room;
             param.entRoot = -1;
-            param.areaNum = game->dungeon;
+            param.areaNum = DungeonOf(game);
             param.land = 0;
             g_entCtrl->entryObject(&param);
         }
@@ -3802,7 +3803,7 @@ void DUNGEON::SetMagicCircle()
             param.floor = gimPos[i].floor;
             param.block = gimPos[i].room;
             param.entRoot = -1;
-            param.areaNum = game->dungeon;
+            param.areaNum = DungeonOf(game);
             param.land = 0;
             g_entCtrl->entryObject(&param);
         }
@@ -3819,7 +3820,7 @@ void DUNGEON::SetMagicCircle()
             param.floor = gimPos[i].floor;
             param.block = gimPos[i].room;
             param.entRoot = -1;
-            param.areaNum = game->dungeon;
+            param.areaNum = DungeonOf(game);
             param.land = 0;
             g_entCtrl->entryObject(&param);
         }
@@ -3836,7 +3837,7 @@ void DUNGEON::SetMagicCircle()
             param.floor = gimPos[i].floor;
             param.block = gimPos[i].room;
             param.entRoot = -1;
-            param.areaNum = game->dungeon;
+            param.areaNum = DungeonOf(game);
             param.land = 0;
             g_entCtrl->entryObject(&param);
         }
@@ -3905,7 +3906,7 @@ void DUNGEON::EntryBreakObjectMain(char* name, int gimID)
         param.floor = level;
         param.block = idx;
         param.entRoot = 2;
-        param.areaNum = game->dungeon;
+        param.areaNum = DungeonOf(game);
         param.land = 0;
         g_entCtrl->entryObject(&param);
     }
@@ -3933,7 +3934,7 @@ void DUNGEON::EntryBreakObject()
     if (type == 8 || type == 9) {
         return;
     }
-    if (game->field == 14) {
+    if (FieldOf(game) == 14) {
         return;
     }
     if (edit) {
@@ -5665,7 +5666,7 @@ void DUNGEON::SetDoor(int lvl, int idx)
     }
     delete blockObject;
     blockObject = 0;
-    if (game->field) {
+    if (FieldOf(game)) {
         GetBanRoom(&info);
         if (info.lvl == lvl && info.prevRoom == idx) {
             blockObject = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_block_m0_", 0));
@@ -5972,7 +5973,7 @@ void DUNGEON::RoomSelect(float* nxt, int floor, int block)
     coord = (ccCoord*)result.tbl[0].adrs;
     rot[0] = 0.0f;
     rot[1] = 0.0f;
-    rot[2] = worldman->dungeon[game->dungeon]->rotate[floor][block];
+    rot[2] = worldman->dungeon[DungeonOf(game)]->rotate[floor][block];
     lp[0] = 0.0f;
     lp[1] = -200.0f;
     lp[2] = 0.0f;
@@ -6077,7 +6078,7 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
         if (ret != 25) {
             goto normal;
         }
-        if (saveData->CheckAreaBan(23, game->dungeon, level, next)) {
+        if (saveData->CheckAreaBan(23, DungeonOf(game), level, next)) {
             SetRoom(level, here);
             return -100;
         }
@@ -6101,7 +6102,7 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
         if (ret != 28 && ret != 25) {
             goto normal;
         }
-        if (saveData->CheckAreaBan(25, game->dungeon, level, next)) {
+        if (saveData->CheckAreaBan(25, DungeonOf(game), level, next)) {
             SetRoom(level, here);
             return -100;
         }
@@ -6125,7 +6126,7 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
         if (ret != 29) {
             goto normal;
         }
-        if (saveData->CheckAreaBan(48, game->dungeon, level, next)) {
+        if (saveData->CheckAreaBan(48, DungeonOf(game), level, next)) {
             SetRoom(level, here);
             return -100;
         }
@@ -6149,7 +6150,7 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
         if (ret != 30) {
             goto normal;
         }
-        if (saveData->CheckAreaBan(71, game->dungeon, level, next)) {
+        if (saveData->CheckAreaBan(71, DungeonOf(game), level, next)) {
             SetRoom(level, here);
             return -100;
         }
@@ -6173,7 +6174,7 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
         if (ret != 31) {
             goto normal;
         }
-        if (saveData->CheckAreaBan(77, game->dungeon, level, next)) {
+        if (saveData->CheckAreaBan(77, DungeonOf(game), level, next)) {
             SetRoom(level, here);
             return -100;
         }
@@ -6197,7 +6198,7 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
         if (ret != 32) {
             goto normal;
         }
-        if (saveData->CheckAreaBan(101, game->dungeon, level, next)) {
+        if (saveData->CheckAreaBan(101, DungeonOf(game), level, next)) {
             SetRoom(level, here);
             return -100;
         }
@@ -6221,7 +6222,7 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
         if (ret != 26) {
             goto normal;
         }
-        if (saveData->CheckAreaBan(108, game->dungeon, level, next)) {
+        if (saveData->CheckAreaBan(108, DungeonOf(game), level, next)) {
             SetRoom(level, here);
             return -100;
         }
@@ -6241,7 +6242,7 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
         if (ret != 35) {
             goto normal;
         }
-        if (saveData->CheckAreaBan(108, game->dungeon, level, next)) {
+        if (saveData->CheckAreaBan(108, DungeonOf(game), level, next)) {
             SetRoom(level, here);
             return -100;
         }
@@ -6267,12 +6268,12 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
     case 27:
         ret = EventRoomType(edit, level, next);
         if (ret) {
-            if (saveData->CheckAreaBan(isEventArea, game->dungeon, level, next)) {
+            if (saveData->CheckAreaBan(isEventArea, DungeonOf(game), level, next)) {
                 SetRoom(level, here);
                 return -100;
             }
             if (isEventArea == 66) {
-                saveData->SetAreaBan(isEventArea, game->dungeon, level, next);
+                saveData->SetAreaBan(isEventArea, DungeonOf(game), level, next);
             }
             return -255;
         }
