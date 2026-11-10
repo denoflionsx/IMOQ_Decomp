@@ -576,6 +576,31 @@ static inline ccSaveDataInfo* SaveInfo(ccSaveSys* ss, int n)
     return &ss->info[n];
 }
 
+static inline short HPOf(ccChar* c)
+{
+    return c->HP;
+}
+
+static inline short MaxHPOf(ccChar* c)
+{
+    return c->maxHP;
+}
+
+static inline short MaxSPOf(ccChar* c)
+{
+    return c->maxSP;
+}
+
+static inline short CharID(ccChar* c)
+{
+    return c->base->id;
+}
+
+static inline ccCondition* ConditionOf(ccChar* c)
+{
+    return &c->condition;
+}
+
 static inline char* TitleOf(ccMenuList* ml)
 {
     return ml->element->strT;
@@ -5265,7 +5290,230 @@ void ccMenuCtrl::StatusMenu()
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", StatusMenu__10ccMenuCtrlFv);
 #endif
+#ifdef NON_MATCHING
+// Status page for the party member in ml->page: panel, level, equipment, skills, effects and
+// parameters, with the cursor of StatusMenu.
+void ccMenuCtrl::StatusMenuDisp()
+{
+    ccMenuList* ml;
+    char str[177];
+    int i;
+    int cnum;
+    int x;
+    int y;
+    int n0;
+    int n1;
+    ccChar* cmnd;
+    ccSpcParam* b;
+    ccEquipment* equip;
+    ccEquipmentParam* eqp;
+    int w;
+    short sklist[40];
+    short* sl;
+
+    ml = &menuList[menu];
+    for (i = 0, y = 0; i < 3; i++) {
+        cmnd = ccPartyManager.memberChar[i];
+        if (cmnd) {
+            if (y == ml->page) {
+                cnum = i;
+                break;
+            }
+            y++;
+        }
+    }
+    if (!cmnd || y != ml->page) {
+        ml->page = 0;
+        cmnd = plw.pw;
+        cnum = 0;
+    }
+    b = (ccSpcParam*)cmnd->personality;
+    menuWindow->SetColor(7);
+    menuWindow->SetAlpha(alpha);
+    menuWindow->SetPos(39.0f, 16.0f);
+    menuWindow->DispSquare(29, 16, 0);
+    menuWindow->SetPos(214.0f, 32.0f);
+    menuWindow->DispLineV(10);
+    menuWindow->SetPos(46.0f, 260.0f);
+    menuWindow->DispLineH(28);
+    menuWindow->SetPos(46.0f, 150.0f);
+    menuWindow->DispLineH(10);
+    menuWindow->SetPos(228.0f, 182.0f);
+    menuWindow->DispLineH(15);
+    itemIcon->SetColor(7);
+    itemIcon->SetAlpha(alpha);
+    x = 39;
+    y = 0;
+    FacePanelDisp(x, y, alpha, cnum, CharID(cmnd), HPOf(cmnd), MaxHPOf(cmnd), SPOf(cmnd), MaxSPOf(cmnd), 0x80808080, 0);
+    n1 = 40;
+    font->SetType(1);
+    font->SetColor(7);
+    font->SetAlpha(alpha);
+    font->ctrl |= 0x10;
+    menuWindow->SetType(1);
+    menuWindow->SetColor(7);
+    menuWindow->SetAlpha(alpha);
+    LevelDisp(40.0f, 80.0f, b->base.id, 0);
+    equip = &b->equipment;
+    str[0] = 0;
+    ccKanjiStrcat(str, statusMenuStr[4], 16);
+    if (equip->weapon != -1) {
+        switch (b->job) {
+        case 0:
+            eqp = ccGetEquipWeapon1Param(equip->weapon);
+            break;
+        case 1:
+            eqp = ccGetEquipWeapon2Param(equip->weapon);
+            break;
+        case 2:
+            eqp = ccGetEquipWeapon3Param(equip->weapon);
+            break;
+        case 3:
+            eqp = ccGetEquipWeapon4Param(equip->weapon);
+            break;
+        case 4:
+            eqp = ccGetEquipWeapon5Param(equip->weapon);
+            break;
+        case 5:
+            eqp = ccGetEquipWeapon6Param(equip->weapon);
+            break;
+        }
+        ccKanjiStrcat(str, eqp->name, 16);
+    }
+    else {
+        ccKanjiStrcat(str, 0, 16);
+    }
+    if (equip->head != -1) {
+        ccKanjiStrcat(str, ccGetEquipHeadParam(equip->head)->name, 16);
+    }
+    else {
+        ccKanjiStrcat(str, 0, 16);
+    }
+    if (equip->body != -1) {
+        ccKanjiStrcat(str, ccGetEquipBodyParam(equip->body)->name, 16);
+    }
+    else {
+        ccKanjiStrcat(str, 0, 16);
+    }
+    if (equip->arm != -1) {
+        ccKanjiStrcat(str, ccGetEquipArmParam(equip->arm)->name, 16);
+    }
+    else {
+        ccKanjiStrcat(str, 0, 16);
+    }
+    if (equip->leg != -1) {
+        ccKanjiStrcat(str, ccGetEquipLegParam(equip->leg)->name, 16);
+    }
+    else {
+        ccKanjiStrcat(str, 0, 16);
+    }
+    settingKanji[6]->Extract(str);
+    settingKanji[6]->SetClm(16, 0, 0, 1);
+    settingKanji[6]->SetColor(17);
+    settingKanji[6]->SetAlpha(alpha);
+    settingKanji[6]->SetPos(50.0f, 162.0f);
+    settingKanji[6]->MakePacket(0, 1);
+    settingKanji[6]->SetColor(7);
+    settingKanji[6]->SetAlpha(alpha);
+    for (i = 0; i < 5; i++) {
+        settingKanji[6]->SetPos(66.0f, i * 17 + 180);
+        settingKanji[6]->MakePacket(i + 1, 1);
+    }
+    itemIcon->SetTexPos(0, 288, 9);
+    itemIcon->SetSize(14, 16);
+    w = 0;
+    switch (b->job) {
+    case 0:
+        w = 0;
+        break;
+    case 1:
+        w = 3;
+        break;
+    case 2:
+        w = 5;
+        break;
+    case 3:
+        w = 6;
+        break;
+    case 4:
+        w = 7;
+        break;
+    case 5:
+        w = 1;
+        break;
+    }
+    itemIcon->SetPos(50.0f, 178.0f);
+    itemIcon->MakePacket(w, 1);
+    itemIcon->SetPos(50.0f, 195.0f);
+    itemIcon->MakePacket(9, 1);
+    itemIcon->SetPos(50.0f, 212.0f);
+    itemIcon->MakePacket(12, 1);
+    itemIcon->SetPos(50.0f, 229.0f);
+    itemIcon->MakePacket(11, 1);
+    itemIcon->SetPos(50.0f, 246.0f);
+    itemIcon->MakePacket(13, 1);
+    sl = SkillListOf(saveData, cmnd->base->id);
+    for (i = 0; i < 20; i++) {
+        sklist[i * 2] = sl[i];
+        sklist[i * 2 + 1] = 7;
+    }
+    SkillDisp(220.0f, 30.0f, sklist);
+    BeffDisp(220.0f, 196.0f, ConditionOf(cmnd), 0);
+    ParameterDisp(40.0f, 270.0f, &b->real.battleAbility, 0, &b->real.attribute, 0, &b->real.tolerance, 0);
+    x = 256;
+    y = 8;
+    menuWindow->SetPos(256.0f, 16.0f);
+    menuWindow->DispButton(2);
+    settingKanji[7]->Extract(statusMenuStr[5]);
+    settingKanji[7]->SetColor(7);
+    settingKanji[7]->SetAlpha(kanjiAlpha);
+    settingKanji[7]->SetClm(16, 0, 0, 1);
+    settingKanji[7]->SetPos(270.0f, 8.0f);
+    settingKanji[7]->MakePacket(0, 1);
+    if (ccPartyManager.num > 1) {
+        y = 200;
+        menuWindow->SetPos(24.0f, 200.0f);
+        menuWindow->DispButton(4);
+        menuWindow->SetPos(24.0f, 224.0f);
+        menuWindow->DispButton(13);
+        x = 488;
+        menuWindow->SetPos(488.0f, 200.0f);
+        menuWindow->DispButton(6);
+        menuWindow->SetPos(488.0f, 224.0f);
+        menuWindow->DispButton(12);
+    }
+    if (ml->sx == 0 && ml->sy < 5) {
+        x = 40;
+        y = ml->sy * 17 + 179;
+        n1 = 10;
+    }
+    else if (ml->sx > 0 && ml->sy < 8) {
+        x = (ml->sx - 1) * 126 + 221;
+        y = ml->sy * 17 + 47;
+        n1 = 7;
+    }
+    else if (ml->sx > 0 && ml->sy < 11) {
+        x = (ml->sx - 1) * 126 + 221;
+        y = (ml->sy - 8) * 17 + 213;
+        n1 = 7;
+    }
+    else if (ml->sy >= 11) {
+        if (ml->sx >= 2) {
+            x = (ml->sx - 2) * 90 + 292;
+            y = (ml->sy - 11) * 17 + 287;
+            n1 = 4;
+        }
+        else {
+            x = ml->sx * 126 + 40;
+            y = (ml->sy - 11) * 17 + 287;
+            n1 = 6;
+        }
+    }
+    menuWindow->DispSelectCursol(x, y, n1, ml->sy + ml->sx * 10, alpha, 3);
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", StatusMenuDisp__10ccMenuCtrlFv);
+#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", EquipmentMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", EquipmentMenuDisp__10ccMenuCtrlFv);
 void ccThEquipMenu(ccTscb* tsm)
