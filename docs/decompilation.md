@@ -3214,6 +3214,8 @@ fallback with explicit byte types. Allocation callers inline
 the nested member, and retail hoists the controller pointer as the inline's `this`.
 The flare-ring, transfer and level-up spawners instead clear their result before
 loading the controller; a second inline, `AllocEffect`, reproduces that order.
+`InitFragment` is an inferred inline shared by the wood, eggshell, pot, and bone
+spawners. Their recorded `x` declarations remain unused in the reconstruction.
 The controller pointers, guard-entry table and stop flag remain assembly-owned
 small BSS and BSS. The unit owns its `.data`: `oneVector`, the effect tables, the ability
 texture tables and `effDungeonEntranceColor` are source definitions, and the other
@@ -3240,9 +3242,9 @@ an unsigned-short bitfield view narrows the update to a byte access.
 ### Dungeon integration
 
 `source/dungeon.cpp` reconstructs all 54 native bodies. Its partial integration
-links 34 compiler-exact functions and retains 20 guarded drafts. Both the
+links 37 compiler-exact functions and retains 17 guarded drafts. Both the
 compiler-only object and the mwccgap placeholder compilation preserve those
-34 matches. Menu's `panelFlashTbl` color words are marked non-referencing; one
+37 matches. Menu's `panelFlashTbl` color words are marked non-referencing; one
 aliased the address of a palette-list initializer the compiler now emits. The remaining room catalogs, fog tables, literals, and switch tables
 use assembly fallbacks, in retail section order. String pools have explicit byte
 types, and generated padding is supplied by symbol alignment.

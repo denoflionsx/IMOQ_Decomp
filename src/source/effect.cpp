@@ -4563,8 +4563,26 @@ ccEffect* effVirusCrystal(float* pos)
     return eff;
 }
 
-#ifdef NON_MATCHING
-// Retail colors the clut flag before the direction and count parameters.
+// Inferred fragment setup API; the name is ours.
+static inline void InitFragment(ccEffect* eff, float* p, float* a, float v, float r, int rn, int c)
+{
+    sceVu0ScaleVector(eff->speed, a, v * ((100.0f - (rn >> 8) % 50) / 100.0f));
+    eff->velocity = v;
+    eff->rotSpeed[0] = (rn >> 4) & 0x3C00;
+    eff->rotSpeed[2] = (rn >> 8) & 0x3C00;
+    eff->rot[0] += DEG2RAD(eff->rotSpeed[0] * 3);
+    eff->rot[2] += DEG2RAD(eff->rotSpeed[2] * 3);
+    sceVu0Normalize(a, eff->speed);
+    sceVu0ScaleVector(a, a, r * ((100.0f - (rn >> 16) % 50) / 100.0f));
+    sceVu0AddVector(a, a, p);
+    eff->lifeTime = 90;
+    sceVu0CopyVector(eff->pos, a);
+    if (c) {
+        static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
+        static_cast<ccClump*>(eff->effPtr)->ChangeClut(WoodClt2, WoodClt1);
+    }
+}
+
 ccEffect* effWoodFragment(float* p, float* d, float v, float r, int n, int c)
 {
     ccEffect* eff;
@@ -4572,6 +4590,7 @@ ccEffect* effWoodFragment(float* p, float* d, float v, float r, int n, int c)
     float m[4][4];
     int rn;
     int i;
+    float x;
 
     for (i = 0; i < n; i++) {
         rn = rand() >> 3;
@@ -4588,31 +4607,12 @@ ccEffect* effWoodFragment(float* p, float* d, float v, float r, int n, int c)
         sceVu0ApplyMatrix(a, m, a);
         eff = effc->NewEffect((rn & 0xF) % 3 + 0x19, 0);
         if (eff) {
-            sceVu0ScaleVector(eff->speed, a, v * ((100.0f - (rn >> 8) % 50) / 100.0f));
-            eff->velocity = v;
-            eff->rotSpeed[0] = (rn >> 4) & 0x3C00;
-            eff->rotSpeed[2] = (rn >> 8) & 0x3C00;
-            eff->rot[0] += DEG2RAD(eff->rotSpeed[0] * 3);
-            eff->rot[2] += DEG2RAD(eff->rotSpeed[2] * 3);
-            sceVu0Normalize(a, eff->speed);
-            sceVu0ScaleVector(a, a, r * ((100.0f - (rn >> 16) % 50) / 100.0f));
-            sceVu0AddVector(a, a, p);
-            eff->lifeTime = 90;
-            sceVu0CopyVector(eff->pos, a);
-            if (c) {
-                static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
-                static_cast<ccClump*>(eff->effPtr)->ChangeClut(WoodClt2, WoodClt1);
-            }
+            InitFragment(eff, p, a, v, r, rn, c);
         }
     }
     return eff;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effWoodFragment__FPfPfffii);
-#endif
 
-#ifdef NON_MATCHING
-// Retail colors the clut flag before the direction and count parameters.
 ccEffect* effEggshellFragment(float* p, float* d, float v, float r, int n, int c)
 {
     ccEffect* eff;
@@ -4620,6 +4620,7 @@ ccEffect* effEggshellFragment(float* p, float* d, float v, float r, int n, int c
     float m[4][4];
     int rn;
     int i;
+    float x;
 
     for (i = 0; i < n; i++) {
         rn = rand() >> 3;
@@ -4636,31 +4637,12 @@ ccEffect* effEggshellFragment(float* p, float* d, float v, float r, int n, int c
         sceVu0ApplyMatrix(a, m, a);
         eff = effc->NewEffect((rn & 0xF) % 3 + 0x8a, 0);
         if (eff) {
-            sceVu0ScaleVector(eff->speed, a, v * ((100.0f - (rn >> 8) % 50) / 100.0f));
-            eff->velocity = v;
-            eff->rotSpeed[0] = (rn >> 4) & 0x3C00;
-            eff->rotSpeed[2] = (rn >> 8) & 0x3C00;
-            eff->rot[0] += DEG2RAD(eff->rotSpeed[0] * 3);
-            eff->rot[2] += DEG2RAD(eff->rotSpeed[2] * 3);
-            sceVu0Normalize(a, eff->speed);
-            sceVu0ScaleVector(a, a, r * ((100.0f - (rn >> 16) % 50) / 100.0f));
-            sceVu0AddVector(a, a, p);
-            eff->lifeTime = 90;
-            sceVu0CopyVector(eff->pos, a);
-            if (c) {
-                static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
-                static_cast<ccClump*>(eff->effPtr)->ChangeClut(WoodClt2, WoodClt1);
-            }
+            InitFragment(eff, p, a, v, r, rn, c);
         }
     }
     return eff;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effEggshellFragment__FPfPfffii);
-#endif
 
-#ifdef NON_MATCHING
-// Retail colors the clut flag before the direction and count parameters.
 ccEffect* effPotFragment(float* p, float* d, float v, float r, int n, int c)
 {
     ccEffect* eff;
@@ -4668,6 +4650,7 @@ ccEffect* effPotFragment(float* p, float* d, float v, float r, int n, int c)
     float m[4][4];
     int rn;
     int i;
+    float x;
 
     for (i = 0; i < n; i++) {
         rn = rand() >> 3;
@@ -4684,31 +4667,12 @@ ccEffect* effPotFragment(float* p, float* d, float v, float r, int n, int c)
         sceVu0ApplyMatrix(a, m, a);
         eff = effc->NewEffect((rn & 0xF) % 3 + 0x8e, 0);
         if (eff) {
-            sceVu0ScaleVector(eff->speed, a, v * ((100.0f - (rn >> 8) % 50) / 100.0f));
-            eff->velocity = v;
-            eff->rotSpeed[0] = (rn >> 4) & 0x3C00;
-            eff->rotSpeed[2] = (rn >> 8) & 0x3C00;
-            eff->rot[0] += DEG2RAD(eff->rotSpeed[0] * 3);
-            eff->rot[2] += DEG2RAD(eff->rotSpeed[2] * 3);
-            sceVu0Normalize(a, eff->speed);
-            sceVu0ScaleVector(a, a, r * ((100.0f - (rn >> 16) % 50) / 100.0f));
-            sceVu0AddVector(a, a, p);
-            eff->lifeTime = 90;
-            sceVu0CopyVector(eff->pos, a);
-            if (c) {
-                static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
-                static_cast<ccClump*>(eff->effPtr)->ChangeClut(WoodClt2, WoodClt1);
-            }
+            InitFragment(eff, p, a, v, r, rn, c);
         }
     }
     return eff;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effPotFragment__FPfPfffii);
-#endif
 
-#ifdef NON_MATCHING
-// Retail colors the clut flag before the direction and count parameters.
 ccEffect* effBoneFragment(float* p, float* d, float v, float r, int n, int c)
 {
     ccEffect* eff;
@@ -4716,6 +4680,7 @@ ccEffect* effBoneFragment(float* p, float* d, float v, float r, int n, int c)
     float m[4][4];
     int rn;
     int i;
+    float x;
 
     for (i = 0; i < n; i++) {
         rn = rand() >> 3;
@@ -4732,28 +4697,11 @@ ccEffect* effBoneFragment(float* p, float* d, float v, float r, int n, int c)
         sceVu0ApplyMatrix(a, m, a);
         eff = effc->NewEffect((rn & 0xF) % 3 + 0x92, 0);
         if (eff) {
-            sceVu0ScaleVector(eff->speed, a, v * ((100.0f - (rn >> 8) % 50) / 100.0f));
-            eff->velocity = v;
-            eff->rotSpeed[0] = (rn >> 4) & 0x3C00;
-            eff->rotSpeed[2] = (rn >> 8) & 0x3C00;
-            eff->rot[0] += DEG2RAD(eff->rotSpeed[0] * 3);
-            eff->rot[2] += DEG2RAD(eff->rotSpeed[2] * 3);
-            sceVu0Normalize(a, eff->speed);
-            sceVu0ScaleVector(a, a, r * ((100.0f - (rn >> 16) % 50) / 100.0f));
-            sceVu0AddVector(a, a, p);
-            eff->lifeTime = 90;
-            sceVu0CopyVector(eff->pos, a);
-            if (c) {
-                static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
-                static_cast<ccClump*>(eff->effPtr)->ChangeClut(WoodClt2, WoodClt1);
-            }
+            InitFragment(eff, p, a, v, r, rn, c);
         }
     }
     return eff;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effBoneFragment__FPfPfffii);
-#endif
 
 #pragma opt_propagation off
 int effCrushBarrel(float* p, int c)

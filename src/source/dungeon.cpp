@@ -1495,7 +1495,6 @@ FOOT::FOOT(int level, MAP_INFO (*RealMap)[80][80])
     }
 }
 
-#ifdef NON_MATCHING
 FOOT::FOOT(int level, int n, int xpos, int ypos, int s, unsigned char d, MAP_INFO (*RealMap)[80][80])
 {
     int i;
@@ -1534,70 +1533,68 @@ FOOT::FOOT(int level, int n, int xpos, int ypos, int s, unsigned char d, MAP_INF
     }
     pos[0] = blocksize * (x + roomsize / 2);
     pos[1] = blocksize * (y + roomsize / 2);
-    for (;;) {
-        exitNum = fieldrand(4000) / 1000;
+retry:
+    exitNum = fieldrand(4000) / 1000;
+    if (!exitNum) {
+        exitNum = 1;
+    }
+    for (i = 0; i < 4; i++) {
+        exitSize[i] = 0x80;
+    }
+    i = exitNum;
+    while (i) {
+        // Retail retries draws whose quotient is outside the four directions.
+        switch (fieldrand(400) / 4) {
+        case 0:
+            if (!(direc & 1)) {
+                direc |= 1;
+                exitSize[0] = ChooseRoomSize();
+                i--;
+            }
+            break;
+        case 1:
+            if (!(direc & 2)) {
+                direc |= 2;
+                exitSize[1] = ChooseRoomSize();
+                i--;
+            }
+            break;
+        case 2:
+            if (!(direc & 4)) {
+                direc |= 4;
+                exitSize[2] = ChooseRoomSize();
+                i--;
+            }
+            break;
+        case 3:
+            if (!(direc & 8)) {
+                direc |= 8;
+                exitSize[3] = ChooseRoomSize();
+                i--;
+            }
+            break;
+        }
+    }
+    if (direc & d) {
+        switch (d) {
+        case 1:
+            exitSize[0] = 0x80;
+            break;
+        case 2:
+            exitSize[1] = 0x80;
+            break;
+        case 4:
+            exitSize[2] = 0x80;
+            break;
+        case 8:
+            exitSize[3] = 0x80;
+            break;
+        }
+        direc -= d;
+        exitNum--;
         if (!exitNum) {
-            exitNum = 1;
+            goto retry;
         }
-        for (i = 0; i < 4; i++) {
-            exitSize[i] = 0x80;
-        }
-        exit = exitNum;
-        while (exit) {
-            // Retail retries draws whose quotient is outside the four directions.
-            switch (fieldrand(400) / 4) {
-            case 0:
-                if (!(direc & 1)) {
-                    direc |= 1;
-                    exitSize[0] = ChooseRoomSize();
-                    exit--;
-                }
-                break;
-            case 1:
-                if (!(direc & 2)) {
-                    direc |= 2;
-                    exitSize[1] = ChooseRoomSize();
-                    exit--;
-                }
-                break;
-            case 2:
-                if (!(direc & 4)) {
-                    direc |= 4;
-                    exitSize[2] = ChooseRoomSize();
-                    exit--;
-                }
-                break;
-            case 3:
-                if (!(direc & 8)) {
-                    direc |= 8;
-                    exitSize[3] = ChooseRoomSize();
-                    exit--;
-                }
-                break;
-            }
-        }
-        if (direc & d) {
-            switch (d) {
-            case 1:
-                exitSize[0] = 0x80;
-                break;
-            case 2:
-                exitSize[1] = 0x80;
-                break;
-            case 4:
-                exitSize[2] = 0x80;
-                break;
-            case 8:
-                exitSize[3] = 0x80;
-                break;
-            }
-            direc -= d;
-            exitNum--;
-            if (!exitNum) {
-                continue;
-            }
-        }
-        break;
     }
     if (level == worldman->dungeonLevelNum - 1) {
         for (i = 0; i < 4; i++) {
@@ -1623,9 +1620,6 @@ FOOT::FOOT(int level, int n, int xpos, int ypos, int s, unsigned char d, MAP_INF
         RealMap[level][x + roomsize - 1][y + door + 1].d = 8;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", __ct__4FOOTFiiiiiUcPA80_A80_8MAP_INFO);
-#endif
 
 int FOOT::Move(int level, int d, MAP_INFO (*RealMap)[80][80], int flag, int)
 {
@@ -1755,7 +1749,6 @@ int FOOT::Move(int level, int d, MAP_INFO (*RealMap)[80][80], int flag, int)
     return 1;
 }
 
-#ifdef NON_MATCHING
 unsigned char FOOT::CheckDirection(int level, MAP_INFO (*RealMap)[80][80])
 {
     int roomsize;
@@ -1766,7 +1759,7 @@ unsigned char FOOT::CheckDirection(int level, MAP_INFO (*RealMap)[80][80])
     switch (size) {
     case 0:
         roomsize = 4;
-        door = 2;
+        door = 1;
         break;
     case 1:
         roomsize = 8;
@@ -1780,7 +1773,7 @@ unsigned char FOOT::CheckDirection(int level, MAP_INFO (*RealMap)[80][80])
     if (y - 1 > 0) {
         if (RealMap[level][x + door][y].d && RealMap[level][x + door][y - 1].d && RealMap[level][x + door + 1][y - 1].d) {
             RealMap[level][x + door][y].next = RealMap[level][x + door][y - 1].here;
-            RealMap[level][x + door + 1][y].next = RealMap[level][x + door + 1][y - 1].here;
+            RealMap[level][x + door + 1][y].next = RealMap[level][x + door][y - 1].here;
             d |= 1;
         }
     }
@@ -1807,9 +1800,6 @@ unsigned char FOOT::CheckDirection(int level, MAP_INFO (*RealMap)[80][80])
     }
     return d;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", CheckDirection__4FOOTFiPA80_A80_8MAP_INFO);
-#endif
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2020_696510);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2187_696520);
@@ -2257,10 +2247,6 @@ DUNGEON::~DUNGEON()
     }
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2917);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2918);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2924);
-#ifdef NON_MATCHING
 void DUNGEON::MakeRoom(int idx, FOOT* foot, ROOM_INFO* info, int num)
 {
     int k;
@@ -2292,7 +2278,7 @@ void DUNGEON::MakeRoom(int idx, FOOT* foot, ROOM_INFO* info, int num)
             room[level][idx] = new ccAnm;
             exit = 0;
             if (direc & 1) {
-                exit = 1;
+                exit++;
             }
             if (direc & 2) {
                 exit++;
@@ -2355,21 +2341,19 @@ void DUNGEON::MakeRoom(int idx, FOOT* foot, ROOM_INFO* info, int num)
                 minimap[level][idx].direc = 5;
             }
             else {
-                switch (exit) {
-                case 2:
+                if (exit == 2) {
                     minimap[level][idx].direc = 6;
-                    break;
-                case 3:
+                }
+                else if (exit == 3) {
                     minimap[level][idx].direc = 0;
-                    break;
-                case 4:
+                }
+                else if (exit == 4) {
                     minimap[level][idx].direc = 1;
-                    break;
-                case 1:
+                }
+                else if (exit == 1) {
                     if (minimap[level][idx].direc == 128) {
                         minimap[level][idx].direc = 2;
                     }
-                    break;
                 }
             }
             if (direc & 16) {
@@ -2437,9 +2421,6 @@ void DUNGEON::MakeRoom(int idx, FOOT* foot, ROOM_INFO* info, int num)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", MakeRoom__7DUNGEONFiP4FOOTP9ROOM_INFOi);
-#endif
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3166);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3167);
