@@ -7,6 +7,7 @@
 #define CCOBJ_DRAW
 #define CCMODEL_RENDER_STATE
 #define CCSCFADE_FLASH2_DEFAULTS
+#define CCSCFADE_DEFAULT_HEIGHT
 
 #include "include_asm.h"
 #include "math.h"
@@ -5639,7 +5640,6 @@ ccBossEffRockTower::~ccBossEffRockTower()
     delete[] m_towerTbl;
 }
 
-#ifdef NON_MATCHING
 void ccBossEffRockTower::Draw()
 {
     TOWER_T* tbl;
@@ -5681,7 +5681,10 @@ void ccBossEffRockTower::Draw()
                 r[0] = DEG2RAD(-0x4000);
                 r[2] = ccRandF(3.1415927f);
                 effRadiateSomething2(tbl->pos, r, v, 4, 4);
-                reserveSE1 = tblNum & 1;
+                cnt = tblNum & 1;
+                if (cnt) {
+                    reserveSE1 = 1;
+                }
             }
             bAllEnd = 0;
             break;
@@ -5704,9 +5707,6 @@ void ccBossEffRockTower::Draw()
         m_bEnabled = 0;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__18ccBossEffRockTowerFv);
-#endif
 
 ccBossEffAutoSamonRing::~ccBossEffAutoSamonRing()
 {
@@ -5836,10 +5836,6 @@ void ccBossEffTransform::Draw()
         }
     }
 }
-
-
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit5344);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit6654);
 
 void ccBossEffTransform::EntryLay(int n)
 {
@@ -6369,7 +6365,6 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit4887);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit4955);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit5121);
 
-#ifdef NON_MATCHING
 void ccBossEffStarDustFlash::_Generate()
 {
     char allEnd;
@@ -6434,7 +6429,7 @@ void ccBossEffStarDustFlash::_Generate()
             if (tbl->interval-- < 0) {
                 tbl->interval = 45;
                 tbl->status++;
-                ccBossEffThunder3Create(reinterpret_cast<float(*)[4]>(tbl->p), &m_cp, 1.0f, 15, 1, 1);
+                ccBossEffThunder3Create(&tbl->p, &m_cp, 1.0f, 15, 1, 1);
             }
             break;
         case 6:
@@ -6445,6 +6440,9 @@ void ccBossEffStarDustFlash::_Generate()
         }
         if (tbl->status != 7) {
             allEnd = 0;
+        }
+        if (tbl->status != 2) {
+            allGen = 0;
         }
         if (tbl->status != 4) {
             allUp = 0;
@@ -6472,9 +6470,6 @@ void ccBossEffStarDustFlash::_Generate()
         m_actCount = 0;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", _Generate__22ccBossEffStarDustFlashFv);
-#endif
 
 void ccBossEffStarDustFlash::_Concentrate(STAR_T* star)
 {
@@ -6536,7 +6531,7 @@ void ccBossEffStarDustFlash::_Concentrate(STAR_T* star)
 
 inline void FlashScreen(int time, int color)
 {
-    scFadeDef->EntryFlash(time, color, 0.0f, 0.0f, 512.0f, 384.0f);
+    scFadeDef->EntryFlash(time, color, 0.0f, 0.0f, 512.0f);
 }
 
 void ccBossEffStarDustFlash::_Birst()
@@ -6777,7 +6772,6 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__17ccBossEffThunder3Fv)
 #endif
 
 
-#ifdef NON_MATCHING
 ccBossEffEnergyGrow::ccBossEffEnergyGrow(float* pos, float* gp, float* vp, float* rp, float* fp, int life, int type)
 {
     int n;
@@ -6814,7 +6808,8 @@ ccBossEffEnergyGrow::ccBossEffEnergyGrow(float* pos, float* gp, float* vp, float
     cltStr = 0;
     if (type >= 134 && type < 141) {
         char* c[7] = { "CLT_x005", "CLT_x005c1", "CLT_x005c2", "CLT_x005c3", "CLT_x005c4", "CLT_x005c5", "CLT_x005c6" };
-        cltStr = c[type - 134];
+        type -= 134;
+        cltStr = c[type];
     }
     if (cltStr) {
         clt = (ccClutChunk*)ccscPtcl->GetChunkAdrsF(cltStr, 0);
@@ -6826,9 +6821,6 @@ ccBossEffEnergyGrow::ccBossEffEnergyGrow(float* pos, float* gp, float* vp, float
     _Entry(1);
     m_bEnabled = 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __ct__19ccBossEffEnergyGrowFPfPfPfPfPfii);
-#endif
 
 ccBossEffEnergyGrow::~ccBossEffEnergyGrow()
 {
@@ -7994,7 +7986,12 @@ void ccBossEffLaserRain::Draw()
 }
 
 
-#ifdef NON_MATCHING
+// Inferred inline API; the name is ours.
+static inline void SetExplodeScale(ccEffectElement* eff, float scale, float time)
+{
+    eff->SetScaleAnm(1.0f, scale, time);
+}
+
 void ccBossEffLaserRain::_LaserHit(LASER_T* p)
 {
     ccEffectElement* eff;
@@ -8003,7 +8000,7 @@ void ccBossEffLaserRain::_LaserHit(LASER_T* p)
 
     ClearVector(v);
     eff = effExplode3(p->ep, v, 1.0f, -1);
-    eff->SetScaleAnm(1.0f, 4.0f, 15.0f);
+    SetExplodeScale(eff, 4.0f, 15.0f);
     if (m_actCount < 60) {
         ClearVector(r);
         r[1] = DEG2RAD(-0x4000);
@@ -8011,9 +8008,6 @@ void ccBossEffLaserRain::_LaserHit(LASER_T* p)
         effRadiateSomething2(p->ep, r, 45.0f, 4, 4);
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", _LaserHit__18ccBossEffLaserRainFPQ218ccBossEffLaserRain7LASER_T);
-#endif
 
 void ccBossEffLaserRain::_Init(LASER_T* p)
 {
@@ -8294,14 +8288,6 @@ void ccBossEffPhantom::ChangePtclGenerator()
     }
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit5337_6AAAC0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit5338_6AAAD0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit5339_6AAAE0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit5340_6AAAF0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit5341_6AAB00);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit5342_6AAB10);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit5343_6AAB20);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit5358);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit5646);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit5647);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit5648);
@@ -8309,6 +8295,8 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit5881);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit5950);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit5951);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit6060);
+
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit6654);
 
 #ifdef NON_MATCHING
 void ccBossEffPhantom::Draw()
