@@ -3258,7 +3258,7 @@ constructor's inline definition is kept separate from the shared class declarati
 
 `source/evmng.cpp` reconstructs all 51 native bodies, including the event
 condition reader and the 166-command execution loop. Its partial integration
-links 41 compiler-exact functions (13,972 retail bytes) and retains 10 guarded
+links 42 compiler-exact functions (14,572 retail bytes) and retains 9 guarded
 drafts. Compiler-only and mwccgap placeholder comparisons independently
 preserve the selected matches. The linked main image also matches retail.
 
@@ -3362,3 +3362,9 @@ The operation check uses the existing `ccChar::GetBaseParam` inline from matched
 player, personal, and SPC code, together with an inferred indexed target accessor.
 The target accessor name is ours; both inline boundaries are needed to preserve
 the native base-parameter and loop-index temporary lifetimes.
+
+`SetCurrentOpen` starts its cursor at `tbl + 1` and advances from each typed
+record with `eos + 1`. Assigning then incrementing the original cursor coalesces
+it with the argument; advancing the short cursor by `sizeof` instead of the
+record pointer also changes the native cursor source register. Its condition
+dispatch table is emitted by the compiled function.

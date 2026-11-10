@@ -884,26 +884,24 @@ INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1136_355D00);
 INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1137_355D10);
 INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1138_355D20);
 
-#ifdef NON_MATCHING
 signed short* ccEvent::SetCurrentOpen(signed short* tbl)
 {
     signed short* eot;
     signed short tag;
 
-    eot = tbl;
-    eot++;
+    eot = tbl + 1;
     tag = *eot++;
     switch (tag) {
     case 3: {
         ccEvPhase* eos = (ccEvPhase*)eot;
-        eot += sizeof(ccEvPhase) / sizeof(signed short);
+        eot = (signed short*)(eos + 1);
         currentOpen.phase.phase = eos->phase;
         currentOpen.phase.comp = eos->comp;
         break;
     }
     case 4: {
         ccEvGstatus* eos = (ccEvGstatus*)eot;
-        eot += sizeof(ccEvGstatus) / sizeof(signed short);
+        eot = (signed short*)(eos + 1);
         currentOpen.status.status = eos->status;
         if (eos->status != 5) {
             currentOpen.scene.area = -1;
@@ -917,7 +915,7 @@ signed short* ccEvent::SetCurrentOpen(signed short* tbl)
     }
     case 6: {
         ccEvScene* eos = (ccEvScene*)eot;
-        eot += sizeof(ccEvScene) / sizeof(signed short);
+        eot = (signed short*)(eos + 1);
         currentOpen.scene.area = eos->area;
         currentOpen.scene.town = eos->town;
         currentOpen.scene.field = eos->field;
@@ -928,7 +926,7 @@ signed short* ccEvent::SetCurrentOpen(signed short* tbl)
     }
     case 7: {
         ccEvTown* eos = (ccEvTown*)eot;
-        eot += sizeof(ccEvTown) / sizeof(signed short);
+        eot = (signed short*)(eos + 1);
         currentOpen.scene.area = 0;
         currentOpen.scene.town = eos->town;
         currentOpen.scene.field = -1;
@@ -939,7 +937,7 @@ signed short* ccEvent::SetCurrentOpen(signed short* tbl)
     }
     case 8: {
         ccEvField* eos = (ccEvField*)eot;
-        eot += sizeof(ccEvField) / sizeof(signed short);
+        eot = (signed short*)(eos + 1);
         currentOpen.scene.area = 1;
         currentOpen.scene.town = eos->town;
         currentOpen.scene.field = eos->field;
@@ -950,7 +948,7 @@ signed short* ccEvent::SetCurrentOpen(signed short* tbl)
     }
     case 9: {
         ccEvDungeon* eos = (ccEvDungeon*)eot;
-        eot += sizeof(ccEvDungeon) / sizeof(signed short);
+        eot = (signed short*)(eos + 1);
         currentOpen.scene.area = 2;
         currentOpen.scene.town = eos->town;
         currentOpen.scene.field = eos->field;
@@ -961,13 +959,13 @@ signed short* ccEvent::SetCurrentOpen(signed short* tbl)
     }
     case 2: {
         ccEvFlagLocal* eos = (ccEvFlagLocal*)eot;
-        eot += sizeof(ccEvFlagLocal) / sizeof(signed short);
+        eot = (signed short*)(eos + 1);
         currentOpen.flag.num = eos->num;
         break;
     }
     case 5: {
         ccEvPointNum* eos = (ccEvPointNum*)eot;
-        eot += sizeof(ccEvPointNum) / sizeof(signed short);
+        eot = (signed short*)(eos + 1);
         for (int i = 0; i < 16; i++) {
             ccEvPoint* p = &evPoint[i];
             if (p->evnum == eos->num) {
@@ -980,7 +978,7 @@ signed short* ccEvent::SetCurrentOpen(signed short* tbl)
     }
     case 10: {
         ccEvOpenStatus* eos = (ccEvOpenStatus*)eot;
-        eot += sizeof(ccEvOpenStatus) / sizeof(signed short);
+        eot = (signed short*)(eos + 1);
         currentOpen.openStatus.index = eos->index;
         currentOpen.openStatus.num = eos->num;
         currentOpen.openStatus.comp = eos->comp;
@@ -989,7 +987,7 @@ signed short* ccEvent::SetCurrentOpen(signed short* tbl)
     }
     case 11: {
         ccEvOpenStatus* eos = (ccEvOpenStatus*)eot;
-        eot += sizeof(ccEvOpenStatus) / sizeof(signed short);
+        eot = (signed short*)(eos + 1);
         currentOpen.openStatus.index = eos->index;
         currentOpen.openStatus.num = eos->num;
         currentOpen.openStatus.comp = eos->comp;
@@ -999,9 +997,6 @@ signed short* ccEvent::SetCurrentOpen(signed short* tbl)
     }
     return eot;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", SetCurrentOpen__7ccEventFPs);
-#endif
 
 int ccEvent::CheckCurrentOpen(int grp)
 {
