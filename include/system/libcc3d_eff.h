@@ -109,6 +109,8 @@ public:
 #if defined(LIBCC3D_IMPL) || defined(LIBCCS2_IMPL) || defined(BOSSEFF_IMPL)
     void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
     void SetBlendType(int type);
+#elif defined(CCEFF_CHANGE_CLUT)
+    void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
 #endif
 }; /* size 0x70 */
 typedef char check_size_ccEff[sizeof(ccEff) == 0x70 ? 1 : -1];

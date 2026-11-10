@@ -1,5 +1,6 @@
 #define CCCHAR_CHECK_ATTRIBUTE
 #define CCCLUMP_CHANGE_CLUT
+#define CCEFF_CHANGE_CLUT
 #define CCPARTICLE_FORCE_FIELD_CTOR
 
 #include "include_asm.h"
@@ -19,11 +20,11 @@
 #include "system/libccs2.h"
 #include "system/syslayer_ctor.h"
 #include "source/mother.h"
+#include "source/skillparam.h"
 #include "system/thread.h"
 
 class ccLayer;
 class ccSkill;
-class ccSkillParam;
 
 class ccParticle {
 public:
@@ -407,6 +408,7 @@ ccEffect* effEggshellFragment(float* p, float* d, float v, float r, int n, int c
 ccEffect* effPotFragment(float* p, float* d, float v, float r, int n, int c);
 ccEffect* effBoneFragment(float* p, float* d, float v, float r, int n, int c);
 ccSkillParam* ccGetSkillParam(int id);
+int ccSkillCheckType(ccSkillParam* sp);
 ccEffect* effHeal(ccChar* target, int level);
 ccEffect* effSkillStart(ccChar* tp, ccSkillParam* skp, int item, int sw);
 
@@ -2322,7 +2324,71 @@ int effMagicAttackSign(ccChar* tp, int atr)
     return 1;
 }
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", effUpheavalFragment__FPfPffii);
+#ifdef NON_MATCHING
+// Retail reserves 16 more bytes of frame before the spilled parameters.
+ccEffect* effUpheavalFlash(float* p, float* r, float v, int n, int atr)
+{
+    ccEffect* eff;
+    float a[4];
+    float m[4][4];
+    int rn;
+    int i;
+    int p1;
+    int p2 = -1;
+    int p3 = -1;
+
+    for (i = 0; i < n; i++) {
+        rn = rand() >> 3;
+        a[0] = 0.0f;
+        a[1] = DEG2RAD((rn << 8) & 0xFC00);
+        a[2] = DEG2RAD(0x1800 - (rn & 0xFC0));
+        sceVu0UnitMatrix(m);
+        sceVu0RotMatrix(m, m, a);
+        ClearVector(a);
+        a[1] = -1.0f;
+        sceVu0ApplyMatrix(a, m, a);
+        sceVu0UnitMatrix(m);
+        sceVu0RotMatrix(m, m, r);
+        sceVu0ApplyMatrix(a, m, a);
+        switch (atr) {
+        case 0:
+            p1 = 0x34;
+            p2 = 0x79;
+            p3 = 0x76;
+            break;
+        case 1:
+            p1 = 0x35;
+            break;
+        case 2:
+            p1 = 0x36;
+            p2 = 0x77;
+            p3 = 0x76;
+            break;
+        case 3:
+            p1 = 0x37;
+            p2 = 0x78;
+            p3 = 0x76;
+            break;
+        }
+        eff = effc->NewEffect(p1, 0);
+        if (eff) {
+            sceVu0CopyVector(eff->pos, p);
+            eff->lifeTime = 25;
+            static_cast<ccEff*>(eff->effPtr)->patNum = (rand() >> 3) % 4;
+            if (p2 != -1) {
+                static_cast<ccEff*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(p2), (ccClutChunk*)ccParticleAdrs(p3));
+            }
+            sceVu0ScaleVector(eff->speed, a, v * ((100.0f - (rn >> 8) % 50) / 100.0f));
+            eff->velocity = v;
+            eff->rotSpeed[0] = (rn >> 4) & 0x3C0;
+            eff->rotSpeed[2] = (rn >> 8) & 0x3C0;
+        }
+    }
+    return eff;
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", effUpheavalFlash__FPfPffii);
+#endif
 ccEffect* effSummonsRing(float* p, int atr, int lvl, int sw)
 {
     ccEffect* eff;
@@ -2633,7 +2699,92 @@ ccEffect* effSkillStart(ccChar* tp, int id, int item, int sw)
     return effSkillStart(tp, ccGetSkillParam(id), item, sw);
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effSkillStart__FP6ccCharP12ccSkillParamii);
+ccEffect* effSkillStart(ccChar* tp, ccSkillParam* skp, int item, int sw)
+{
+    ccParticleGenerator* gp;
+    ccEffect* eff;
+    float pos[4];
+    int atr;
+    int p1;
+
+    atr = skp->type;
+    if (ccSkillCheckType(skp)) {
+        if (sw) {
+            p1 = 0xB2;
+        }
+        else {
+            p1 = 0xA4;
+        }
+    }
+    else if (sw) {
+        p1 = 0xAB;
+    }
+    else {
+        p1 = 0x9D;
+    }
+    switch (atr & 0xFC) {
+    case 0x4:
+        break;
+    case 0x8:
+        p1 += 1;
+        break;
+    case 0x10:
+        p1 += 2;
+        break;
+    case 0x20:
+        p1 += 3;
+        break;
+    case 0x40:
+        p1 += 4;
+        break;
+    case 0x80:
+        p1 += 5;
+        break;
+    default:
+        p1 += 6;
+        break;
+    }
+    gp = new ccParticleGenerator(&particleGeneratorTbl[p1], 0, 0, 0, 0);
+    if (gp) {
+        ZeroVector(pos);
+        if (sw) {
+            pos[2] = tp->base->height;
+        }
+        sceVu0CopyVector(gp->offset, pos);
+        SetSyncPos(gp, PosOf(tp));
+        startParticleGenerator(gp);
+    }
+    ZeroVector(pos);
+    pos[2] = tp->base->height;
+    effSkillExecRing(tp, pos, atr, sw);
+    if (sw) {
+        p1 = -13;
+    }
+    else {
+        p1 = -12;
+    }
+    eff = effc->NewEffect(p1, 0);
+    if (eff) {
+        eff->lifeTime = 7;
+        eff->param = atr;
+        eff->flags = ccSkillCheckType(skp);
+        sceVu0CopyVector(eff->offset, pos);
+        eff->targetPtr = tp;
+        sceVu0CopyVector(eff->posT, eff->targetPtr->pos);
+    }
+    if (!item) {
+        effSkillExecForceRing2(tp, atr, sw);
+        effSkillExecForceRing(tp, atr, sw);
+    }
+    sceVu0CopyVector(pos, tp->pos);
+    if (tp->base->type & 0x0700000F) {
+        ccSeOn3D(0x68, pos);
+    }
+    else if (tp->base->type & 0xE0) {
+        ccSeOn3D(0x9F, pos);
+    }
+    return eff;
+}
 ccEffect* effSkillStartEffect(ccChar* tp, int atr, int sw)
 {
     ccParticleGenerator* gp;
