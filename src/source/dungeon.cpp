@@ -6971,9 +6971,25 @@ int DUNGEON::GetNearDoorPosition(float* nxt, float* now, int floor, int block)
     return 1;
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7742);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7743);
-#ifdef NON_MATCHING
+// Block indices of two map-space offsets for a given block size; retail discards them. Both arguments are
+// evaluated before either conversion, x last. Inferred inline; the name is ours.
+static inline void MapBlockBy(float y, float x, float size)
+{
+    int i;
+    int j;
+
+    i = (int)(x / size);
+    j = (int)(y / size);
+}
+
+// Room, neighbor, and exit fields of one map cell. The x index is converted before y. Inferred inline; the name is ours.
+static inline void GetMapInfo(DUNGEON* d, int y, int x, unsigned char& here, unsigned char& next, unsigned char& dir)
+{
+    here = d->realmap[d->level][x][y].here;
+    next = d->realmap[d->level][x][y].next;
+    dir = d->realmap[d->level][x][y].d;
+}
+
 int DUNGEON::GotoNextRoom(float* nxt, float* now)
 {
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
@@ -6988,11 +7004,8 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
     float blocksize = 750.0f;
     ccDummyPosRotChunk* dmyPosRot;
 
-    ret = (int)((30000.0f + now[0]) / blocksize);
-    ret = (int)((30000.0f + -1.0f * now[1]) / blocksize);
-    here = realmap[level][(int)(now[0] / blocksize)][(int)(now[1] / blocksize)].here;
-    next = realmap[level][(int)(now[0] / blocksize)][(int)(now[1] / blocksize)].next;
-    direc = realmap[level][(int)(now[0] / blocksize)][(int)(now[1] / blocksize)].d;
+    MapBlockBy(30000.0f + -1.0f * now[1], 30000.0f + now[0], blocksize);
+    GetMapInfo(this, (int)(now[1] / blocksize), (int)(now[0] / blocksize), here, next, direc);
     p[0] = pos[level][here][0];
     p[1] = pos[level][here][1];
     worldman->SetPrevRoom(p);
@@ -7216,12 +7229,12 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
             goto normal;
         }
         break;
-    case 108:
-    case 73:
-    case 47:
-    case 66:
-    case 46:
     case 27:
+    case 46:
+    case 66:
+    case 47:
+    case 73:
+    case 108:
         ret = EventRoomType(edit, level, next);
         if (ret) {
             if (saveData->CheckAreaBan(isEventArea, DungeonOf(game), level, next)) {
@@ -7308,9 +7321,6 @@ enter:
     roomEnterFlag = 1;
     return next;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", GotoNextRoom__7DUNGEONFPfPf);
-#endif
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8244);
 INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", r$8238);
