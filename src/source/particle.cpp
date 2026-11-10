@@ -6,7 +6,6 @@
 #include "source/common.h"
 #include "source/particle.h"
 #include "source/player.h"
-#include "source/calc.h"
 #include "source/camera.h"
 #include "system/libcc3d.h"
 #include "system/libcc3d_eff.h"
@@ -220,7 +219,20 @@ extern unsigned short particleThreadStrFlag;
 extern unsigned short p2Num;
 extern int strEffectStopFlag;
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/particle", oneVector);
+float DEG2RAD(short d);
+int RAD2DEG(float r);
+int ccCheckCameraDeg(float* pos, short pdeg);
+void normal2Angle(float* angle, float* normal);
+void ccSetQuaternion(float* q, float* v, float w);
+void ccQuaternionToMatrix(float (*m)[4], float* q);
+
+// The VU0 zero register, stored as a vector clear.
+inline void ClearVector(float* v)
+{
+    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v));
+}
+
+static float oneVector[4] = { 1.0f, 1.0f, 1.0f, 0.0f };
 INCLUDE_RODATA("asm/main/nonmatchings/source/particle", Polyhedron82Table);
 
 static const P_CCS particleCcsAnmTbl[245] = {
@@ -707,7 +719,224 @@ void ccParticleExplode(float* pos, float* speed, float scale, int type)
         pp->scale[0] = pp->scale[1] = scale;
     }
 }
+#ifdef NON_MATCHING
+// Only the force-type jump table base register differs (a2 here, a1 in retail).
+// Applies one force field to a particle. Returns 1 when a decelerating particle stops.
+int ccParticleForceField::Calc(void* p)
+{
+    ccParticleGenerator* gp;
+    ccParticle* p2;
+    float tt[4];
+    float nv[4];
+    float qq[4];
+    float mm[4][4];
+    float f1;
+    float f2;
+    signed short ss;
+    int ff;
+    int nf;
+    int i;
+    int j;
+    int k;
+    int n[3];
+    float rr;
+
+    p2 = (ccParticle*)p;
+    gp = p2->gene;
+    switch (param->fieldType) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+        break;
+    default:
+        return 0;
+    }
+    switch (param->forceType) {
+    case 0:
+        if (param->calcType == 1) {
+            sceVu0ScaleVector(tt, p2->dirc, param->force[0]);
+            sceVu0AddVector(p2->pos, p2->pos, tt);
+        }
+        else if (param->calcType == 0) {
+            sceVu0AddVector(p2->pos, p2->pos, param->force);
+        }
+        break;
+    case 1:
+        if (param->calcType == 1) {
+            p2->speed += param->force[0];
+            sceVu0ScaleVector(tt, p2->dirc, param->force[0]);
+            sceVu0AddVector(p2->velocity, p2->velocity, tt);
+        }
+        else if (param->calcType == 0) {
+            sceVu0AddVector(p2->velocity, p2->velocity, param->force);
+        }
+        break;
+    case 2:
+        if (param->calcType == 1) {
+            p2->rotate[1] += param->rotate;
+            f1 = DEG2RAD(p2->rotate[1]);
+            p2->offset[0] = param->radius * cosf(f1);
+            p2->offset[1] = param->radius * sinf(f1);
+        }
+        else if (param->calcType == 0) {
+            if (p2->syncFlag) {
+                sceVu0SubVector(tt, FZeroVector, p2->pos);
+            }
+            else {
+                sceVu0SubVector(tt, p2->gene->pos, p2->pos);
+            }
+            tt[2] = 0.0f;
+            p2->rotate[1] += param->rotate;
+            ss = RAD2DEG(atan2f(tt[1], tt[0]));
+            f1 = DEG2RAD(p2->rotate[1] + ss);
+            f2 = sqrtf(sceVu0InnerProduct(tt, tt));
+            p2->offset[0] = tt[0] + f2 * cosf(f1);
+            p2->offset[1] = tt[1] + f2 * sinf(f1);
+        }
+        break;
+    case 3:
+        if (p2->style == 1) {
+            for (i = 0; i < 3; i++) {
+                p2->rot[i] = DEG2RAD(RAD2DEG(p2->rot[i]) + RAD2DEG(param->force[i]));
+            }
+        }
+        break;
+    case 4:
+        sceVu0AddVector(p2->pos, p2->pos, param->force);
+        break;
+    case 6:
+    case 7:
+    case 8:
+        f1 = p2->cnt;
+        if (!(f1 <= param->force[2])) {
+            f1 = param->force[2];
+        }
+        f1 = f1 * (param->force[1] - param->force[0]) / param->force[2];
+        f1 += param->force[0];
+        if (param->forceType == 6) {
+            sceVu0ScaleVector(p2->scale, oneVector, f1);
+            sceVu0ScaleVector(p2->scale, p2->scale, p2->size);
+            sceVu0CopyVector(tt, oneVector);
+            if (param->force[3] < 1.0f) {
+                tt[0] = param->force[3];
+            }
+            else {
+                tt[1] = 1.0f / param->force[3];
+            }
+            sceVu0MulVector(p2->scale, p2->scale, tt);
+            p2->scale[3] = 1.0f;
+        }
+        else if (param->forceType == 7) {
+            p2->scale[0] = p2->size * f1;
+        }
+        else if (param->forceType == 8) {
+            p2->scale[1] = p2->size * f1;
+        }
+        break;
+    case 9:
+        sceVu0CopyVector(p2->scale, param->force);
+        sceVu0CopyVector(tt, oneVector);
+        if (param->force[3] < 1.0f) {
+            tt[0] = param->force[3];
+        }
+        else {
+            tt[1] = 1.0f / param->force[3];
+        }
+        sceVu0MulVector(p2->scale, p2->scale, tt);
+        p2->scale[3] = 1.0f;
+        break;
+    case 10:
+        i = param->force[3];
+        if (!i) {
+            i = p2->cnt;
+            j = param->force[2];
+            k = i / (j / 2);
+            i = i % (j / 2);
+            if (k & 1) {
+                i = j / 2 - i;
+            }
+            f1 = param->force[0] + i * (param->force[1] - param->force[0]) / param->force[2];
+        }
+        sceVu0ScaleVector(p2->scale, oneVector, f1);
+        p2->scale[3] = 1.0f;
+        break;
+    case 11:
+        p2->rotate[3] += param->rotate;
+        break;
+    case 12:
+        p2->rotate[3] = param->rotate;
+        break;
+    case 13:
+        sceVu0CopyVector(p2->rot, param->force);
+        p2->rot[3] = 1.0f;
+        break;
+    case 14:
+        sceVu0SubVector(tt, gp->pos2, gp->pos);
+        sqrtf(sceVu0InnerProduct(tt, tt));
+        sceVu0Normalize(tt, tt);
+        sceVu0ScaleVectorXYZ(p2->pos, tt, p2->temp);
+        p2->pos[3] = 1.0f;
+        break;
+    case 15:
+        nf = param->force[0] + param->force[1] + param->force[2] + param->force[3];
+        n[0] = param->force[0];
+        n[1] = n[0] + (int)param->force[1];
+        n[2] = n[1] + (int)param->force[2];
+        nf = p2->cnt % nf;
+        if ((int)param->force[0] && nf < n[0]) {
+            p2->transparency = nf / param->force[0];
+        }
+        else if ((int)param->force[1] && nf < n[1]) {
+            p2->transparency = 1.0f;
+        }
+        else if ((int)param->force[2] && nf < n[2]) {
+            p2->transparency = (param->force[2] - (nf - n[1])) / param->force[2];
+        }
+        else {
+            p2->transparency = 0.0f;
+        }
+        break;
+    case 16:
+        if (param->calcType == 1 && gp) {
+            sceVu0SubVector(tt, gp->pos2, gp->pos);
+            f1 = sqrtf(sceVu0InnerProduct(tt, tt));
+            sceVu0Normalize(nv, tt);
+            normal2Angle(tt, nv);
+            sceVu0UnitMatrix(mm);
+            sceVu0RotMatrixX(mm, mm, tt[0]);
+            sceVu0RotMatrixZ(mm, mm, tt[2]);
+            ClearVector(tt);
+            tt[0] = 0.01f * (p2->ofstR * (gp->param ? gp->param->gRadius : 0.0f));
+            tt[1] = -0.01f * (f1 * p2->ofstD);
+            sceVu0ApplyMatrix(tt, mm, tt);
+            p2->rotate[1] += param->rotate;
+            ccSetQuaternion(qq, nv, DEG2RAD(p2->rotate[1]));
+            ccQuaternionToMatrix(mm, qq);
+            sceVu0ApplyMatrix(p2->pos, mm, tt);
+            p2->pos[3] = 1.0f;
+        }
+        break;
+    }
+    if (param->forceType == 1) {
+        if (param->force[0] < 0.0f && p2->speed <= 0.0f) {
+            p2->speed = 0.0f;
+            *(u_long128*)p2->velocity = 0;
+            return 1;
+        }
+        if (param->fieldType == 3) {
+            sceVu0SubVector(tt, p2->pos, p2->gene->pos);
+            f1 = sqrtf(sceVu0InnerProduct(tt, tt));
+            if (f1 <= 2.0f * sqrtf(sceVu0InnerProduct(p2->velocity, p2->velocity))) {
+                p2->endFlag = 1;
+            }
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", Calc__20ccParticleForceFieldFPv);
+#endif
 // Explicit force-field parameters override the generator table's force-field numbers.
 ccParticleGenerator::ccParticleGenerator(ccParticleGeneratorParam* p, ccParticleForceFieldParam* f1, ccParticleForceFieldParam* f2, ccParticleForceFieldParam* f3,
                                          ccParticleForceFieldParam* f4)
