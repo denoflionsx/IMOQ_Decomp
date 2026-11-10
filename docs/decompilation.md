@@ -3196,12 +3196,10 @@ relocatable pointers to the shared overlay strings. Vtables remain assembly-owne
 ### Stream demo integration
 
 `source/strdemo.cpp` reconstructs all 39 native bodies. Its partial integration
-links 33 exact functions and retains 6 guarded drafts. Compiler-only
-comparisons preserve all 33. `Func_str0300` and `Func_str0120` each differed in
+links 34 exact functions and retains 5 guarded drafts. Compiler-only
+comparisons preserve all 34. `Func_str0300` and `Func_str0120` each differed in
 one blur call's float order in the raw compilation until the function compiled
 before them (`Func_str0150`, `Func_str0110`) linked.
-`str0350` matches in the placeholder compilation but still differs in the
-compiler-only fog argument setup, so its bytes remain excluded.
 The scene wrappers share particle, noise, blur, shade, fade, and reversal controls.
 Their inferred inline APIs, including `ccObjPartCreate0580::Create`, retain the
 native layouts; names absent from the retail records are ours.
@@ -3233,14 +3231,15 @@ keeping its own blur calls: `ccs` and `obj` declared with initializers, as
 `str7100` does, the layer lookup through `static_cast`, and `*fogt` for the
 first fog bound. They were found by compiling the unit as the build does and
 scoring every function; each changes only the parse nodes ahead of those calls.
-`str0610` sets the effect layer's view through `SetEffLayerView`, as `str0150`
-does; with the open-coded assignment its fog call loaded its bounds in another
-order.
+`str0610` and `str0120` set the effect layer's view through `SetEffLayerView`, as
+`str0150` does. `str0350` writes its fog call directly and checks
+`strEffLayer != 0`. These forms preserve both native and placeholder float
+argument order. The `str0350` name table is compiler-owned; asm-differ
+reports its renumbered `$` suffix as a symbol difference even when the pointer
+relocations and linked data match.
 The guarded `str0570` and the first frame loop of `str0580` take the same
 written-out control calls: `str0570` is then exact apart from one blur call's
-float order, which no spelling ahead of it moves. `str0350` is exact in the
-placeholder object only, because `str0570`, `str0580` and `str0581` are
-placeholders ahead of it there and absent from the compiler-only object.
+float order.
 
 `ccObjPartCreate0580::Ctrl` clears its work vectors through an inline-assembly
 `sq` helper, as enesub and effect do. That statement keeps `ccSpadAlloc`'s size
@@ -3311,9 +3310,9 @@ used or not, and the drafts assign the same set. `str0350` and `str0130` test
 their single note with a one-case `switch`, which keeps retail's branch pair.
 
 Float-argument order in these scripts depends on the bytes the previously
-compiled function left in the node arena, mostly its coloring arrays, so a
-script's order is only meaningful once every function before it compiles from
-source; link them in file order. Tracing the mwccgap-preprocessed unit under gdb
+compiled function left in the node arena, mostly its coloring arrays. Compare
+both compiler-only and placeholder objects after linking another script.
+Tracing the mwccgap-preprocessed unit under gdb
 (break at `0x4694eb`) shows each float node's address and stale byte.
 Where the stale pattern is one allocation off, an equivalent spelling before the
 call moves the nodes: `str9001` and `str7100` read the stop flag through
@@ -3627,9 +3626,16 @@ shares. `ccRegisterEnemyList` declares its locals in the recorded order.
 
 `source/evmng.cpp` reconstructs all 51 native bodies, including the event
 condition reader and the 166-command execution loop. Its partial integration
-links 43 compiler-exact functions (15,736 retail bytes) and retains 8 guarded
+links 46 compiler-exact functions and retains 5 guarded
 drafts. Compiler-only and mwccgap placeholder comparisons independently
 preserve the selected matches. The linked main image also matches retail.
+
+`DelAreaCode` tests each entry through the array and takes `ent` only inside
+the match block. The optimizer does not unify an explicitly taken address with
+the address of a member access, and a pointer assigned and used within one
+block is folded into its stores, so no element address is kept in a register
+and `ent` has none, as retail records. Taking the pointer at the top of the
+loop keeps it live across the tests and costs one instruction.
 
 The manager, chat/message pointers, and gate-hack flag are source-owned small
 BSS in retail order. Readonly fallbacks preserve the original pool order;
