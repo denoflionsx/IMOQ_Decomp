@@ -119,6 +119,19 @@ static inline unsigned int FrameMaxOf(ccAnm* a)
     return a->anmChunk->frameMax;
 }
 
+// Replaces a coordinate frame's local matrix. Inferred inline API; the name is ours.
+static inline void SetCoordMatrix(ccCoord* c, float (*m)[4])
+{
+    sceVu0CopyMatrix(c->matrix, m);
+    c->matCalcSW = 1;
+}
+
+// Looks up an animation chunk by name. Inferred inline API; the name is ours.
+static inline ccAnmChunk* AnmChunkOf(ccStream* s, char* name)
+{
+    return (ccAnmChunk*)s->GetChunkAdrsF(name, 0);
+}
+
 // Inferred inline pattern-opacity API. The name is ours.
 static inline float EffectPatternTransparency(ccEff* eff, unsigned short frame)
 {
@@ -5103,9 +5116,6 @@ void DUNGEON::SetAnmObject(int lvl, int idx)
     }
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5657);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5659);
-#ifdef NON_MATCHING
 void DUNGEON::SetWater(int lvl, int idx)
 {
     int i;
@@ -5134,29 +5144,26 @@ void DUNGEON::SetWater(int lvl, int idx)
         sceVu0CopyMatrix(mat, coord->matrix);
         sceVu0TransMatrix(mat, mat, p);
         water[0] = new ccAnm;
-        water[0]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(waterAnmName[type], 0), 0);
+        water[0]->SetAnm(AnmChunkOf(ccs, waterAnmName[type]), 0);
         water[0]->SetFogSw(0);
         obj = (ccObj*)water[0]->GetSubstAdrsF(waterObjName[type], false);
         obj->Duplicate(0x2008);
         ChangeObjectTexture(obj, texChunk, 0);
         water[1] = new ccAnm;
-        water[1]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(waterAnmName[type], 0), 0);
+        water[1]->SetAnm(AnmChunkOf(ccs, waterAnmName[type]), 0);
         water[1]->SetFogSw(0);
         obj = (ccObj*)water[1]->GetSubstAdrsF(waterObjName[type], false);
         obj->Duplicate(0x2000);
         water[2] = new ccAnm;
-        water[2]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(waterAnmName[type], 0), 0);
+        water[2]->SetAnm(AnmChunkOf(ccs, waterAnmName[type]), 0);
         water[2]->SetFogSw(0);
         obj = (ccObj*)water[2]->GetSubstAdrsF(waterObjName[type], false);
         obj->Duplicate(0x2000);
-        sceVu0CopyMatrix(water[0]->matrix, mat);
-        water[0]->matCalcSW = 1;
+        SetCoordMatrix(water[0], mat);
         water[0]->AnimateForward();
-        sceVu0CopyMatrix(water[1]->matrix, mat);
-        water[1]->matCalcSW = 1;
+        SetCoordMatrix(water[1], mat);
         water[1]->AnimateForward();
-        sceVu0CopyMatrix(water[2]->matrix, mat);
-        water[2]->matCalcSW = 1;
+        SetCoordMatrix(water[2], mat);
         water[2]->AnimateForward();
     }
     result.num = 0;
@@ -5175,9 +5182,6 @@ void DUNGEON::SetWater(int lvl, int idx)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", SetWater__7DUNGEONFii);
-#endif
 
 ROOMLIGHT::~ROOMLIGHT()
 {
@@ -5643,8 +5647,7 @@ void DUNGEON::SetDoor(int lvl, int idx)
         sceVu0CopyMatrix(m, coord->matrix);
         sceVu0RotMatrix(m, m, rot);
         sceVu0TransMatrix(m, m, p);
-        sceVu0CopyMatrix(door[i]->matrix, m);
-        door[i]->matCalcSW = 1;
+        SetCoordMatrix(door[i], m);
         if (ccCheckActiveObject(lvl, idx) == 1) {
             doorFlag = 1;
             for (j = 0; j < door[i]->anmChunk->frameMax; j++) {
@@ -5725,8 +5728,7 @@ void DUNGEON::SetDoor(int lvl, int idx)
             sceVu0CopyMatrix(m, ((ccCoord*)result.tbl[minA].adrs)->matrix);
             sceVu0RotMatrix(m, m, rot);
             sceVu0TransMatrix(m, m, p);
-            sceVu0CopyMatrix(blockObject->matrix, m);
-            blockObject->matCalcSW = 1;
+            SetCoordMatrix(blockObject, m);
             blockObject->HitEnable(1);
             blockObject->SetHitMatrix(m);
         }
