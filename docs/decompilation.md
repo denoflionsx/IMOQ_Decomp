@@ -3054,9 +3054,10 @@ the nested member, and retail hoists the controller pointer as the inline's `thi
 The flare-ring, transfer and level-up spawners instead clear their result before
 loading the controller; a second inline, `AllocEffect`, reproduces that order.
 The controller pointers, guard-entry table and stop flag remain assembly-owned
-small BSS and BSS. The unit owns its `.data`: `oneVector` and
-`effDungeonEntranceColor` are source definitions, and the other tables and local
-initializer pools are ordered fallbacks. DWARF places `particleTbl` and
+small BSS and BSS. The unit owns its `.data`: `oneVector`, the effect tables, the ability
+texture tables and `effDungeonEntranceColor` are source definitions, and the other
+tables and local initializer pools are ordered fallbacks. The effect tables' string
+initializers regenerate retail's pooled readonly strings, sharing `"particle"`. DWARF places `particleTbl` and
 `particleGeneratorTbl` in the code-free `ptcltbl` unit, so its extraction starts at
 `particleTbl` rather than `particleForceFieldTbl`.
 

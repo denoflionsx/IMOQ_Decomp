@@ -13,11 +13,13 @@
 #include "system/syslayer.h"
 #include "system/libcc3d.h"
 #include "system/libcc3d_eff.h"
+#include "system/libcc3d_clump.h"
+#include "system/libccs2.h"
 #include "system/thread.h"
 
 class ccLayer;
+class ccSkill;
 class ccSkillParam;
-class ccEffectElement;
 
 class ccParticle {
 public:
@@ -111,6 +113,105 @@ public:
 }; /* size 0xC0 */
 typedef char check_size_ccEffect[sizeof(ccEffect) == 0xC0 ? 1 : -1];
 
+class ccAnimateObject {
+public:
+    /* 0x00 */ float m_startFade;
+    /* 0x04 */ float m_endFade;
+    /* 0x08 */ float m_fadeSpd;
+    /* 0x0C */ float m_fadeAccel;
+    /* 0x10 */ int m_fadeFlag;
+    /* 0x20 */ sceVu0FVECTOR m_startScale;
+    /* 0x30 */ sceVu0FVECTOR m_endScale;
+    /* 0x40 */ sceVu0FVECTOR m_scaleSpd;
+    /* 0x50 */ sceVu0FVECTOR m_scaleAccel;
+    /* 0x60 */ int m_scaleFlag;
+    /* 0x70 */ sceVu0FVECTOR m_accel;
+    /* 0x80 */ sceVu0FVECTOR m_startSpeed;
+    /* 0x90 */ sceVu0FVECTOR m_endSpeed;
+    /* 0xA0 */ int m_posFlag;
+    /* 0xA4 */ int m_accelFlag;
+    /* 0xB0 */ sceVu0FVECTOR m_pos;
+    /* 0xC0 */ sceVu0FVECTOR m_dirc;
+    /* 0xD0 */ sceVu0FVECTOR m_offset;
+    /* 0xE0 */ sceVu0FVECTOR m_speed;
+    /* 0xF0 */ sceVu0FVECTOR m_sp;
+    /* 0x100 */ sceVu0FVECTOR m_ep;
+    /* 0x110 */ sceVu0FVECTOR m_scale;
+    /* 0x120 */ float m_transparency;
+
+    void SetFade(float s, float e, float t);
+    void AnimateFade();
+}; /* size 0x130 */
+typedef char check_size_ccAnimateObject[sizeof(ccAnimateObject) == 0x130 ? 1 : -1];
+
+class ccEffectElement : public ccAnimateObject {
+public:
+    /* 0x130 */ ccSkill* m_skillPtr;
+    /* 0x134 */ ccChar* m_target;
+    /* 0x138 */ int m_level;
+    /* 0x13C */ int m_endFlag;
+    /* 0x140 */ int m_delFlag;
+    /* 0x144 */ int m_life;
+    /* 0x148 */ int m_attr;
+    /* 0x14C */ int m_count;
+    /* 0x150 */ int m_proccess;
+    /* 0x154 */ int m_status[4];
+    /* 0x164 */ int m_interval;
+    /* 0x170 */ sceVu0FVECTOR m_accel;
+    /* 0x180 */ float (*m_syncPos)[4];
+    /* 0x184 */ float (*m_syncDirc)[4];
+
+    virtual void Main();
+    virtual ~ccEffectElement();
+}; /* size 0x190 */
+typedef char check_size_ccEffectElement[sizeof(ccEffectElement) == 0x190 ? 1 : -1];
+
+class ccEffThunderData {
+public:
+    /* 0x00 */ float DefaultAngle;
+    /* 0x04 */ float RandAngle;
+    /* 0x08 */ float DefaultScale;
+    /* 0x0C */ float RandScale;
+    /* 0x10 */ int Mode;
+    /* 0x14 */ unsigned char EFF_SW;
+    /* 0x20 */ sceVu0FVECTOR RndPoint;
+    /* 0x30 */ sceVu0FVECTOR OffSet;
+}; /* size 0x40 */
+
+class THUNDER_T;
+
+class ccThunderBoltElement : public ccEffectElement {
+public:
+    /* 0x190 */ THUNDER_T* m_thunderTbl;
+    /* 0x1A0 */ sceVu0FVECTOR CenterPos;
+    /* 0x1B0 */ sceVu0FVECTOR TopPos;
+    /* 0x1C0 */ float (*Pos)[4];
+    /* 0x1C4 */ float (*Scale)[4];
+    /* 0x1C8 */ float TopRange;
+    /* 0x1CC */ float BottomRange;
+    /* 0x1D0 */ int Thunder_Mode;
+    /* 0x1D4 */ int Num;
+    /* 0x1D8 */ unsigned char flg;
+    /* 0x1D9 */ unsigned char flg2;
+    /* 0x1DC */ int hoge;
+    /* 0x1E0 */ ccEffThunderData DefaultData;
+    /* 0x220 */ float DefaultAngle;
+    /* 0x224 */ float RandAngle;
+    /* 0x228 */ int DefaultScale;
+    /* 0x22C */ int RandScale;
+    /* 0x230 */ sceVu0FVECTOR RndPoint;
+    /* 0x240 */ sceVu0FMATRIX SpMat;
+    /* 0x280 */ ccStream* Effccsc;
+    /* 0x284 */ ccClump* EffCmp;
+    /* 0x288 */ int Time;
+    /* 0x28C */ unsigned char EndFlg;
+
+    void Main();
+    ~ccThunderBoltElement();
+    void Draw();
+}; /* size 0x290 */
+typedef char check_size_ccThunderBoltElement[sizeof(ccThunderBoltElement) == 0x290 ? 1 : -1];
+
 class ccEffect2 {
 public:
     /* 0x00 bit 0 */ unsigned char endFlag : 1;
@@ -126,6 +227,13 @@ public:
     void Main();
 }; /* size 0x14 */
 typedef char check_size_ccEffect2[sizeof(ccEffect2) == 0x14 ? 1 : -1];
+
+class ccEffectTbl {
+public:
+    /* 0x0 */ char* ccs;
+    /* 0x4 */ char* anm;
+    /* 0x8 */ int type;
+}; /* size 0xC */
 
 class ccEffectCtrl {
 public:
@@ -208,6 +316,7 @@ extern ccEffectCtrl* effcStr;
 extern ccChar* effAttributeGuardEntry[20];
 extern int strEffectStopFlag;
 extern ccLayer* effSBL;
+extern unsigned int effectSerialNum;
 extern ccClutChunk* WoodClt1;
 extern ccClutChunk* WoodClt2;
 
@@ -259,6 +368,8 @@ void* ccParticleAdrs(int t);
 void ccParticleHeal(ccChar* cp, int);
 int ccCheckObjectSize(ccChar* cp);
 int checkEffAbilityColor(int ab);
+void ccTransPosW2P(float* p, float* w);
+void ccTransPosP2W(float* w, float* p);
 ccParticle* ccParticleSetup(int t, float* pos, int life, int x, ccParticleGenerator* gp);
 int ccCheckTarget(ccChar* cp);
 ccEffect* ccNewEffect(int e);
@@ -272,9 +383,193 @@ ccEffect* effHeal(ccChar* target, int level);
 ccEffect* effSkillStart(ccChar* tp, ccSkillParam* skp, int item, int sw);
 
 static float oneVector[4] = { 1.0f, 1.0f, 1.0f, 0.0f };
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", effectTbl);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", effectTbl2);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", effectStrTbl);
+ccEffectTbl effectTbl[173] = {
+    { "particle", "ANM_x300", 1 },
+    { "particle", "CMP_x403", 0 },
+    { "particle", "EFF_x035", 2 },
+    { "particle", "CMP_x032", 0 },
+    { 0, 0, 6 },
+    { "particle", "CMP_x100", 0 },
+    { "particle", "CMP_x300", 0 },
+    { "particle", "CMP_x037", 0 },
+    { "particle", "CMP_x038", 0 },
+    { "particle", "CMP_x013a", 0 },
+    { "particle", "CMP_x013b", 0 },
+    { "particle", "CMP_x013c", 0 },
+    { "drain", "ANM_xdhdref0", 1 },
+    { "drain", "ANM_xdhdref1", 1 },
+    { "drain", "ANM_xdhdref2", 1 },
+    { "particle", "CMP_x202a", 0 },
+    { "particle", "CMP_x202b", 0 },
+    { "particle", "CMP_x202c", 0 },
+    { "particle", "CMP_x202d", 0 },
+    { "drain", "ANM_xdhpros0", 1 },
+    { "drain", "ANM_xdhprom0", 1 },
+    { "drain", "ANM_xdhprol0", 1 },
+    { "drain", "ANM_xdhpros1", 1 },
+    { "drain", "ANM_xdhprom1", 1 },
+    { "drain", "ANM_xdhprol1", 1 },
+    { "particle", "CMP_x036a", 0 },
+    { "particle", "CMP_x036b", 0 },
+    { "particle", "CMP_x036c", 0 },
+    { "particle", "CMP_x036d", 0 },
+    { "particle", "CMP_x101a", 0 },
+    { "particle", "CMP_x101b", 0 },
+    { "particle", "CMP_x101c", 0 },
+    { "particle", "CMP_x101d", 0 },
+    { "particle", "CMP_x201a", 0 },
+    { "particle", "CMP_x201b", 0 },
+    { "particle", "CMP_x201c", 0 },
+    { "particle", "CMP_x201d", 0 },
+    { "particle", "CMP_x401a_1", 0 },
+    { "particle", "CMP_x401b_1", 0 },
+    { "particle", "CMP_x401c_1", 0 },
+    { "particle", "CMP_x401d_1", 0 },
+    { "particle", "CMP_x601", 0 },
+    { "particle", "CMP_x102a", 0 },
+    { "particle", "CMP_x102b", 0 },
+    { "particle", "CMP_x102c", 0 },
+    { "particle", "CMP_x102d", 0 },
+    { "particle", "CMP_x202a", 0 },
+    { "particle", "CMP_x202b", 0 },
+    { "particle", "CMP_x202c", 0 },
+    { "particle", "CMP_x202d", 0 },
+    { "particle", "EFF_x402", 2 },
+    { "particle", "EFF_x009", 4 },
+    { "particle", "EFF_x002", 4 },
+    { "particle", "EFF_x002", 4 },
+    { "particle", "EFF_x002", 4 },
+    { "particle", "EFF_x002", 4 },
+    { "particle", "CMP_x030", 0 },
+    { "x104", "ANM_x104", 1 },
+    { "x204", "ANM_x204", 1 },
+    { "x304", "ANM_x304", 1 },
+    { "x404", "ANM_x404", 1 },
+    { "x504", "ANM_x504", 1 },
+    { "x604", "ANM_x604", 1 },
+    { "x704", "ANM_x704", 1 },
+    { "particle", "CMP_x042", 0 },
+    { "particle", "CMP_x041", 0 },
+    { "particle", "CMP_x102a", 0 },
+    { "particle", "CMP_x102b", 0 },
+    { "particle", "CMP_x102c", 0 },
+    { "particle", "CMP_x102d", 0 },
+    { "particle", "CMP_x202a", 0 },
+    { "particle", "CMP_x202b", 0 },
+    { "particle", "CMP_x202c", 0 },
+    { "particle", "CMP_x202d", 0 },
+    { "particle", "EFF_x010", 3 },
+    { "particle", "EFF_x402", 2 },
+    { "particle", "EFF_x011", 3 },
+    { "particle", "EFF_x029", 4 },
+    { "particle", "EFF_x018", 2 },
+    { "particle", "CMP_x030", 0 },
+    { "particle", "CMP_x042", 0 },
+    { "particle", "CMP_x041", 0 },
+    { "particle", "CMP_x038", 0 },
+    { "particle", "CMP_x033", 0 },
+    { "particle", "CMP_x030", 0 },
+    { "particle", "EFF_x047", 2 },
+    { "particle", "EFF_x003", 2 },
+    { "particle", "CMP_x102d", 0 },
+    { "particle", "CMP_x604", 0 },
+    { "particle", "CMP_x033", 0 },
+    { "particle", "CMP_x042", 0 },
+    { "particle", "CMP_x041", 0 },
+    { "particle", "CMP_x102a", 0 },
+    { "particle", "CMP_x102b", 0 },
+    { "particle", "CMP_x102c", 0 },
+    { "particle", "CMP_x102d", 0 },
+    { "particle", "CMP_x202a", 0 },
+    { "particle", "CMP_x202b", 0 },
+    { "particle", "CMP_x202c", 0 },
+    { "particle", "CMP_x202d", 0 },
+    { "particle", "EFF_x008", 4 },
+    { "particle", "EFF_x402", 2 },
+    { "particle", "CMP_x202a", 0 },
+    { "particle", "CMP_x202b", 0 },
+    { "particle", "CMP_x202c", 0 },
+    { "particle", "CMP_x202d", 0 },
+    { "particle", "EFF_x008", 4 },
+    { "particle", "CMP_x403", 0 },
+    { "particle", "CMP_x403", 0 },
+    { "particle", "CMP_x403", 0 },
+    { "particle", "CMP_x403", 0 },
+    { "particle", "ANM_x502", 1 },
+    { "particle", "CMP_x604", 0 },
+    { "particle", "CMP_x042", 0 },
+    { "particle", "CMP_x202a", 0 },
+    { "particle", "CMP_x202b", 0 },
+    { "particle", "CMP_x202c", 0 },
+    { "particle", "CMP_x202d", 0 },
+    { "particle", "EFF_x009", 4 },
+    { "particle", "EFF_x009", 4 },
+    { "particle", "EFF_x007", 3 },
+    { "particle", "EFF_x029", 2 },
+    { "particle", "CMP_x202a", 0 },
+    { "particle", "CMP_x202b", 0 },
+    { "particle", "CMP_x202c", 0 },
+    { "particle", "CMP_x202d", 0 },
+    { "particle", "EFF_x008", 4 },
+    { "particle", "EFF_x402", 2 },
+    { "particle", "ANM_x502", 1 },
+    { "particle", "EFF_x029", 2 },
+    { "particle", "CMP_x060", 0 },
+    { "particle", "CMP_x037", 0 },
+    { "particle", "EFF_x000", 2 },
+    { "particle", "EFF_x002", 4 },
+    { "particle", "CMP_x102a", 0 },
+    { "particle", "CMP_x102b", 0 },
+    { "particle", "CMP_x102c", 0 },
+    { "particle", "CMP_x102d", 0 },
+    { "particle", "CMP_xgbegg2a", 0 },
+    { "particle", "CMP_xgbegg2b", 0 },
+    { "particle", "CMP_xgbegg2c", 0 },
+    { "particle", "CMP_xgbegg2d", 0 },
+    { "particle", "CMP_xgbpot2a", 0 },
+    { "particle", "CMP_xgbpot2b", 0 },
+    { "particle", "CMP_xgbpot2c", 0 },
+    { "particle", "CMP_xgbpot2d", 0 },
+    { "particle", "CMP_xgbske2a", 0 },
+    { "particle", "CMP_xgbske2b", 0 },
+    { "particle", "CMP_xgbske2c", 0 },
+    { "particle", "CMP_xgbske2d", 0 },
+    { "particle", "EFF_x055", 2 },
+    { "particle", "EFF_x056", 2 },
+    { "particle", "EFF_x057", 2 },
+    { "particle", "EFF_x058", 2 },
+    { "particle", "EFF_x059", 2 },
+    { "particle", "CMP_x202a", 0 },
+    { "particle", "CMP_x202b", 0 },
+    { "particle", "CMP_x202c", 0 },
+    { "particle", "CMP_x202d", 0 },
+    { "particle", "EFF_x009", 4 },
+    { "particle", "EFF_x009", 4 },
+    { "particle", "EFF_x007", 3 },
+    { "particle", "EFF_x029", 2 },
+    { "particle", "EFF_x018", 2 },
+    { "x706", "ANM_x706", 1 },
+    { "x705", "ANM_x705", 1 },
+    { "particle", "EFF_x701", 2 },
+    { "particle", "EFF_x702", 2 },
+    { 0, 0, 6 },
+    { "particle", "EFF_x061", 2 },
+    { "particle", "ANM_x071", 1 },
+    { "particle", "CMP_x037", 0 },
+    { "particle", "CMP_x707", 0 },
+};
+ccEffectTbl effectTbl2[4] = {
+    { 0, 0, 6 },
+    { 0, 0, 6 },
+    { 0, 0, 6 },
+    { "particle", "CMP_x032", 0 },
+};
+ccEffectTbl effectStrTbl[4] = {
+    { "particle", "EFF_x007", 3 },
+    { "particle", "CMP_x037", 0 },
+    { "particle", "CMP_x032", 0 },
+    { 0, 0, 6 },
+};
 INCLUDE_RODATA("asm/main/nonmatchings/source/effect", ccpffpSmoke1);
 INCLUDE_RODATA("asm/main/nonmatchings/source/effect", ccpffpSmoke2);
 INCLUDE_RODATA("asm/main/nonmatchings/source/effect", ccpffpSmoke3);
@@ -326,112 +621,6 @@ INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit3610);
 int effDungeonEntranceColor[7] = { -1, 0x66, 0x67, 0x68, 0x69, 0x6A, 0x6B };
 INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit6449);
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1013_374560);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1014_374570);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1015_374580);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1016_374590);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1017_3745A0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1018_3745B0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1019_3745C0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1020_3745D0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1021_3745E0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1022_3745F0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1023_374600);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1024_374610);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1025_374620);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1026_374628);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1027_374638);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1028_374648);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1029_374658);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1030_374668);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1031_374678);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1032_374688);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1033_374698);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1034_3746A8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1035_3746B8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1036_3746C8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1037_3746D8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1038_3746E8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1039_3746F8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1040_374708);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1041_374718);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1042_374728);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1043_374738);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1044_374748);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1045_374758);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1046_374768);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1047_374778);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1048_374788);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1049_374798);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1050_3747A8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1051_3747B8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1052_3747C8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1053_3747D8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1054_3747E8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1055_3747F8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1056_374808);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1057_374818);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1058_374828);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1059_374838);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1060_374848);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1061_374858);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1062_374868);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1063_374878);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1064_374888);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1065_374890);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1066_3748A0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1067_3748A8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1068_3748B8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1069_3748C0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1070_3748D0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1071_3748D8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1072_3748E8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1073_3748F0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1074_374900);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1075_374908);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1076_374918);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1077_374920);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1078_374930);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1079_374940);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1080_374950);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1081_374960);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1082_374970);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1083_374980);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1084_374990);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1085_3749A0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1086_3749B0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1087_3749C0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1088_3749D0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1089_3749E0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1090_3749F0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1091_374A00);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1092_374A10);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1093_374A20);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1094_374A30);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1095_374A40);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1096_374A50);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1097_374A60);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1098_374A70);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1099_374A80);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1100_374A90);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1101_374AA0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1102_374AB0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1103_374AC0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1104_374AD0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1105_374AE0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1106_374AF0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1107_374B00);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1108_374B10);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1109_374B20);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1110_374B30);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1111_374B38);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1112_374B48);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1113_374B50);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1114_374B60);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1115_374B70);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1116_374B80);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1117_374B90);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1118_374BA0);
 
 void ccSetQuaternion(float* q, float* v, float w)
 {
@@ -583,7 +772,79 @@ ccEffect* ccNewEffect(int e)
     return effc->NewEffect(e, 0);
 }
 
+#ifdef NON_MATCHING
+// The clump case colors its allocation differently, and the first vector clear uses the incoming this.
+void ccEffect::InitEffect(int effectID, int sw)
+{
+    int i;
+    ccEffectCtrl* cp;
+    int t;
+
+    *(u_long128*)offset = 0;
+    *(u_long128*)rot = 0;
+    *(u_long128*)speed = 0;
+    sceVu0CopyVector(scale, oneVector);
+    dispSW = 1;
+    distSW = 1;
+    zyxFlag = 1;
+    pauseSW = 0;
+    param = 0;
+    level = 0;
+    id = effectID;
+    status = 1;
+    flags = 0;
+    lifeTime = -1;
+    age = 0;
+    cnt = 0;
+    texAnmPat = 0;
+    endFlag = 0;
+    rotSpeed[0] = rotSpeed[1] = rotSpeed[2] = rotSpeed[3] = 0;
+    velocity = 0.0f;
+    transparency = 1.0f;
+    sn = effectSerialNum;
+    effectSerialNum++;
+    targetPtr = 0;
+    effPtr = 0;
+    posPtr = 0;
+    rotPtr = 0;
+    linkPtr = 0;
+    layer = 0;
+    for (i = 0; i < 4; i++) {
+        temp[i].i = 0;
+    }
+    if (effectID < 0) {
+        return;
+    }
+    if (sw) {
+        t = effectStrTbl[effectID].type;
+        cp = effcStr;
+    }
+    else {
+        t = effectTbl[effectID].type;
+        cp = effc;
+    }
+    switch (t) {
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+        effPtr = new ccEff((ccEffChunk*)cp->adrs[effectID], 1);
+        static_cast<ccEff*>(effPtr)->SetPrim(static_cast<ccEff*>(effPtr)->GetPrim() & ~0x20);
+        break;
+    case 1:
+        effPtr = new ccAnm;
+        static_cast<ccAnm*>(effPtr)->SetAnm((ccAnmChunk*)cp->adrs[effectID], 0);
+        static_cast<ccAnm*>(effPtr)->SetFogSw(0);
+        break;
+    case 0:
+        effPtr = new ccClump((ccClumpChunk*)cp->adrs[effectID]);
+        static_cast<ccClump*>(effPtr)->SetFogSw(0);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", InitEffect__8ccEffectFii);
+#endif
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", Main__8ccEffectFv);
 void ccEffect::FadeIn(int fadeInTime, int tt)
 {
@@ -641,7 +902,43 @@ void ccEffect2::InitEffect(int effectID)
     effPtr = 0;
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", Main__9ccEffect2Fv);
+void ccEffect2::Main()
+{
+    ccThunderBoltElement* bep;
+
+    if (endFlag == 1) {
+        status = 0;
+        switch (id) {
+        case 0:
+        case 1:
+            bep = (ccThunderBoltElement*)effPtr;
+            if (bep) {
+                delete bep;
+            }
+            break;
+        }
+        effPtr = 0;
+        return;
+    }
+    switch (id) {
+    case 0:
+    case 1:
+        bep = (ccThunderBoltElement*)effPtr;
+        if (!bep->EndFlg) {
+            bep->Draw();
+        }
+        else {
+            endFlag = 1;
+            delete bep;
+            effPtr = 0;
+        }
+        break;
+    }
+    cnt++;
+    if (lifeTime != -1 && age++ > lifeTime) {
+        endFlag = 1;
+    }
+}
 ccEffect* effHitMark(float* pos)
 {
     ccParticleHitMark(pos);
@@ -1703,7 +2000,60 @@ int effMagicAttackSign(ccChar* tp, int atr)
 }
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", effUpheavalFragment__FPfPffii);
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", effUpheavalFlash__FPfPffii);
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effSummonsRing__FPfiii);
+ccEffect* effSummonsRing(float* p, int atr, int lvl, int sw)
+{
+    ccEffect* eff;
+    ccParticleGenerator* gp;
+    int p1;
+    int p2;
+
+    eff = effc->NewEffect(0x38, 0);
+    if (eff) {
+        eff->lifeTime = 40;
+        switch (atr) {
+        case 0x4:
+            p1 = 0;
+            p2 = 0xA7;
+            break;
+        case 0x8:
+            p1 = 1;
+            p2 = 0;
+            break;
+        case 0x10:
+            p1 = 2;
+            p2 = 0xA2;
+            break;
+        case 0x20:
+            p1 = 3;
+            p2 = 0xA4;
+            break;
+        case 0x40:
+            p1 = 4;
+            p2 = 0xA3;
+            break;
+        case 0x80:
+            p1 = 5;
+            p2 = 0xA5;
+            break;
+        default:
+            p1 = 6;
+            p2 = 0xA6;
+            break;
+        }
+        eff->param = atr;
+        eff->level = lvl;
+        sceVu0CopyVector(eff->pos, p);
+        eff->flags = sw;
+        if (p2) {
+            static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
+            static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(p2), (ccClutChunk*)ccParticleAdrs(0xA1));
+        }
+        gp = new ccParticleGenerator(&particleGeneratorTbl[p1 + 150], 0, 0, 0, 0);
+        sceVu0CopyVector(gp->pos, p);
+        startParticleGenerator(gp);
+    }
+    return eff;
+}
 ccEffect* effSummonsElement(float* p, float ofs, float dd, int atr, int sp)
 {
     ccEffect* eff;
@@ -1975,7 +2325,39 @@ ccEffect* effSkillTornadeRings(ccChar* tp, int atr, int level)
 
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", effSkillTornadeRingsPos__FPfii);
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", effSkillTornadeRingsPos__FPfPfii);
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effSkillTornadeSmoke__FPfPfii);
+void effSkillTornadeSmoke(float* tpos, float* offset, int atr, int)
+{
+    float p[4];
+    float tposP[4];
+    int c = 1;
+    ccParticleGenerator* gp;
+
+    switch (atr & 0xFC) {
+    case 0x4:
+        c = 0x72;
+        break;
+    case 0x8:
+        c = 0x6E;
+        break;
+    case 0x10:
+        c = 0x8;
+        break;
+    case 0x20:
+        c = 0x70;
+        break;
+    case 0x40:
+        c = 0xB;
+        break;
+    }
+    gp = new ccParticleGenerator(&particleGeneratorTbl[196], 0, 0, 0, 0);
+    ccTransPosW2P(tposP, tpos);
+    sceVu0AddVector(p, tposP, offset);
+    ccTransPosP2W(p, p);
+    p[2] += 40.0f;
+    sceVu0CopyVector(gp->pos, p);
+    gp->pTexMod = c;
+    startParticleGenerator(gp);
+}
 ccEffect* effDarkSmoke(float* p, float* r, float v, int n)
 {
     ccEffect* eff;
