@@ -838,13 +838,15 @@ void WORLD::DrawHeightOnMiniMap(int subx, int suby, int* xpos, int* ypos, float 
     }
 }
 #ifdef NON_MATCHING
-// Retail recomputes subx * 2 and (suby - 80) * 2 for every use; linking also needs world's
-// small data in C.
+// Retail recomputes subx * 2 and (suby - 80) * 2 for every use but still shares the
+// xpos[1]/ypos[1] addresses; linking also needs world's small data in C.
 #include "math.h"
 extern char* mapmsg[2];
 unsigned char ccCheckFountain();
 void ccRotate(float& rot, float rad);
 
+// FAKEMATCH: retail had Global CSE on (shared addresses); this only stops the offset sharing.
+#pragma global_optimizer off
 void WORLD::DrawMiniMap()
 {
     int xpos[2];
@@ -958,6 +960,7 @@ void WORLD::DrawMiniMap()
         worldman->SetActiveLayer(1);
     }
 }
+#pragma global_optimizer reset
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawMiniMap__5WORLDFv);
 #endif
