@@ -231,6 +231,11 @@ public:
     signed short code;
 };
 
+class ccEvVirus {
+public:
+    signed short code;
+};
+
 class ccEvBossSmoke {
 public:
     signed short floor;
@@ -2736,13 +2741,15 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             eot = (signed short*)(eos + 1);
             if (lv >= 2) {
                 if (!saveData->GetMailStatus(eos->msg)) {
-                    if ((grp / 50) / 2 >= saveData->clearFlag) {
+                    int vol = (grp / 50) / 2;
+                    if (vol >= saveData->clearFlag) {
                         saveData->NewMail(eos->msg);
                     }
                 }
             }
             else if (lv > 0) {
-                if ((grp / 50) / 2 >= saveData->clearFlag) {
+                int vol = (grp / 50) / 2;
+                if (vol >= saveData->clearFlag) {
                     saveData->ReadNewMail(eos->msg);
                 }
             }
@@ -5041,7 +5048,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             break;
         }
         case 0x7c: {
-            ccEvAreaCodeAdd* eos = (ccEvAreaCodeAdd*)eot;
+            ccEvVirus* eos = (ccEvVirus*)eot;
             eot = (signed short*)(eos + 1);
             if (lv < 2 && lv > 0) {
                 WORDPARAM* a = worldman->GetWordParamFromEvCode(eos->code, 0);
@@ -5384,7 +5391,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvExecStatus* eos = (ccEvExecStatus*)eot;
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
-                SetEventStatus(saveData, eos->index, EventStatus(saveData, eos->index) + eos->num);
+                int num = EventStatus(saveData, eos->index);
+                SetEventStatus(saveData, eos->index, num + eos->num);
             }
             break;
         }
@@ -5392,7 +5400,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvExecStatus* eos = (ccEvExecStatus*)eot;
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
-                SetEventStatus(saveData, eos->index, EventStatus(saveData, eos->index) - eos->num);
+                int num = EventStatus(saveData, eos->index);
+                SetEventStatus(saveData, eos->index, num - eos->num);
             }
             break;
         }
@@ -5442,9 +5451,11 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         }
                     }
                     break;
-                case 2:
-                    dmy = (ccDummyPosRotChunk*)GetChunk(worldman->dungeon[game->GetDungeon()]->ccs, markerEvTbl[eos->marker]);
+                case 2: {
+                    int dn = game->GetDungeon();
+                    dmy = (ccDummyPosRotChunk*)GetChunk(worldman->dungeon[dn]->ccs, markerEvTbl[eos->marker]);
                     break;
+                }
                 }
                 SetEventPos(game->GetFloor(), game->GetBlock(), eos->posnum, dmy->rot[2], dmy->pos);
             }
@@ -5454,7 +5465,9 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvFade* eos = (ccEvFade*)eot;
             eot = (signed short*)(eos + 1);
             if (lv >= 2) {
-                eventMng->fadeNum = ccMenu->menuFade->EntryFade(eos->cnt, 0, eos->alpha << 24, 0.0f, 0.0f, 512.0f, 448.0f);
+                ccScFade* fd = ccMenu->menuFade;
+                int fn = fd->EntryFade(eos->cnt, 0, eos->alpha << 24, 0.0f, 0.0f, 512.0f, 448.0f);
+                eventMng->fadeNum = fn;
             }
             break;
         }
@@ -5462,7 +5475,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvFade* eos = (ccEvFade*)eot;
             eot = (signed short*)(eos + 1);
             if (lv >= 2) {
-                ccMenu->menuFade->ContinueFade(eventMng->fadeNum, eos->cnt, eos->alpha << 24);
+                ccScFade* fd = ccMenu->menuFade;
+                fd->ContinueFade(eventMng->fadeNum, eos->cnt, eos->alpha << 24);
             }
             break;
         }
@@ -5574,10 +5588,10 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             break;
         }
         case 0x9b: {
-            ccEvNum* eos = (ccEvNum*)eot;
+            ccEvTown* eos = (ccEvTown*)eot;
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
-                saveData->lastTown = eos->num;
+                saveData->lastTown = eos->town;
             }
             break;
         }
@@ -5623,10 +5637,10 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             break;
         }
         case 0xa0: {
-            ccEvSoundCtrl* eos = (ccEvSoundCtrl*)eot;
-            eot = (signed short*)(eos + 1);
+            ccEvSoundCtrl* snd = (ccEvSoundCtrl*)eot;
+            eot = (signed short*)(snd + 1);
             if (lv >= 2) {
-                ccSndEvRequest(eos->cmd, eos->param0, eos->param1, eos->param2);
+                ccSndEvRequest(snd->cmd, snd->param0, snd->param1, snd->param2);
             }
             break;
         }
