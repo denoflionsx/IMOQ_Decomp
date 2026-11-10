@@ -12,6 +12,7 @@
 #include "source/ccnavi.h"
 #include "system/thread.h"
 #include "source/lattice.h"
+#include "stdlib.h"
 #include "string.h"
 #include "source/skillparam.h"
 #include "source/player.h"
@@ -140,7 +141,54 @@ char* GateHackOutCcsName[27] = {
 
 unsigned short inviteOffsetTbl[5] = { 0x0000, 0x2000, 0xE000, 0x4000, 0xA000 };
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", __ct__9ccSpcCharFv);
+ccSpcChar::ccSpcChar()
+{
+    int i;
+
+    pauseSW = 0;
+    dispSW = 1;
+    restraintSW = 0;
+    moveFlag = 0;
+    stopFlag = 1;
+    runFlag = 0;
+    ghostFlag = 0;
+    noDeathFlag = 0;
+    weaponChangeSW = 0;
+    exitFlag = 0;
+    trajectorySW = 0;
+    recallFlag = 0;
+    lostHeadFlag = 0;
+    partyFlag = 0;
+    armsEffectSW = 0;
+    status = 0;
+    actNum = 0;
+    actNumOld = 0;
+    atkAnmCnt = 0;
+    anmFlag = 0;
+    deathCnt = 0;
+    actCnt = 0;
+    reactCnt = 0;
+    stopCnt = 0;
+    transferLag = 0;
+    speed = 0.0f;
+    speedRate = 1.0f;
+    nowSpeed = 0.0f;
+    cloak = 1.0f;
+    cnt = 0;
+    id = -1;
+    cycle = rand() >> 3;
+    consecutiveCnt = 30;
+    walkRunCnt = 0;
+    attack = 0;
+    ai = 0;
+    modelWeaponL = 0;
+    modelWeaponR = 0;
+    weaponEffL = 0;
+    weaponEffR = 0;
+    for (i = 0; i < 4; i++) {
+        weaponPos[i] = 0;
+    }
+}
 ccSpcChar::~ccSpcChar()
 {
     if (modelWeaponL != 0) {
