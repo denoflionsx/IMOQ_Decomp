@@ -757,86 +757,82 @@ void ccBoss03::CalcCamera()
         break;
     }
 }
-#ifdef NON_MATCHING
-// The loop counter and this pointer take each other's saved registers.
 // Pairs each laser-shock frame, named by a two-digit angle, with its neighboring leaf.
 void ccBoss03::SetupLaserShock()
 {
-    int i;
     ccObj* obj;
     ccBoss03Leaf* leaf = (ccBoss03Leaf*)slaveCtrl[0];
     ccBoss03LaserShock* shock = m_laserShock;
-    ccChunkIndex* index;
     ccSubstSearchResult res;
+    int idx;
+    char* c;
+    ccChunkIndex* index;
+    int len;
+    int i;
+    int li;
 
     if (actNum != 25) {
         return;
     }
     anm->GetSubstAdrs("OBJ_ex31les*", &res);
     for (i = 0; i < res.num; i++) {
-        char* p;
-        int idx;
-
         obj = (ccObj*)res.tbl[i].adrs;
         index = obj->index;
-        p = index->name + (strlen(index->name) - 2);
+        len = strlen(index->name);
+        c = index->name + (len - 2);
 
-        if (p[0] == '0' && p[1] == '0') {
+        if (c[0] == '0' && c[1] == '0') {
             idx = 0;
         }
-        else if (p[0] == '0' && p[1] == '5') {
+        else if (c[0] == '0' && c[1] == '5') {
             idx = 1;
         }
-        else if (p[0] == '1' && p[1] == '0') {
+        else if (c[0] == '1' && c[1] == '0') {
             idx = 2;
         }
-        else if (p[0] == '1' && p[1] == '5') {
+        else if (c[0] == '1' && c[1] == '5') {
             idx = 3;
         }
-        else if (p[0] == '2' && p[1] == '0') {
+        else if (c[0] == '2' && c[1] == '0') {
             idx = 4;
         }
-        else if (p[0] == '2' && p[1] == '5') {
+        else if (c[0] == '2' && c[1] == '5') {
             idx = 5;
         }
-        else if (p[0] == '3' && p[1] == '0') {
+        else if (c[0] == '3' && c[1] == '0') {
             idx = 6;
         }
-        else if (p[0] == '3' && p[1] == '5') {
+        else if (c[0] == '3' && c[1] == '5') {
             idx = 7;
         }
-        else if (p[0] == '4' && p[1] == '0') {
+        else if (c[0] == '4' && c[1] == '0') {
             idx = 8;
         }
-        else if (p[0] == '4' && p[1] == '5') {
+        else if (c[0] == '4' && c[1] == '5') {
             idx = 9;
         }
-        else if (p[0] == '5' && p[1] == '0') {
+        else if (c[0] == '5' && c[1] == '0') {
             idx = 10;
         }
-        else if (p[0] == '5' && p[1] == '5') {
+        else if (c[0] == '5' && c[1] == '5') {
             idx = 11;
         }
         else {
             idx = -1;
         }
         if (idx != -1) {
-            int pair;
-
-            if (idx & 1) {
-                pair = idx - 1;
+            li = idx & 1;
+            if (li) {
+                li = idx - 1;
             }
             else {
-                pair = idx + 1;
+                li = idx + 1;
             }
-            shock[idx].Init(obj, leaf[pair].m_objLeaf, idx);
+            shock[idx].Init(obj, leaf[li].m_objLeaf, idx);
         }
     }
     m_shockIdx = 0;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss03", SetupLaserShock__8ccBoss03Fv);
-#endif
 void ccBoss03::Main()
 {
     int i;
@@ -944,7 +940,6 @@ int ccBoss03::CheckEpitaph()
 void ccBoss03::Action()
 {
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss03", lit1367_6AAFB8);
 void ccBoss03::Think()
 {
     switch (actNum) {
