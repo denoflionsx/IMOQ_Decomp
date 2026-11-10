@@ -549,6 +549,13 @@ API. The spike handler tests the low byte of the effect-manager result.
 flash-height default to preserve argument order. Escape still has a labeled
 `FAKEMATCH` for its uncorrected positive-angle branch.
 
+Boss03's two wave attacks share inferred flash and slowdown wrappers. The flash
+wrapper copies its zero origin through `x = y = 0.0f`, and both wrappers keep
+retail's float-argument order. `OnThinkDie` matches once `OnThinkEpitaphWave` is
+compiled. The wave functions emit their own animation-name string, so the object
+no longer carries that rodata fallback. `ExecPatternIndex` matches only with the
+labeled identical-arm `FAKEMATCH`, so it remains guarded with `SetupLaserShock`.
+
 Boss05 copies the complete `ccCharParamElement` in `CalcRealEx`; assigning its
 three members separately changes the copy loops. Its inferred screen dimensions,
 slowdown constant, and brother-direction accessor preserve argument order in five
