@@ -838,6 +838,11 @@ where `x > 0` gives `blez`, and `x > -1` gives `slti $at, x, 0` where `x >= 0` g
 
 Copy coalescing keeps the lower virtual-register index. Per-call inline locals
 can separate live ranges, but byte agreement does not establish an inline boundary.
+
+A local reassigned in each `switch` case splits into low-index temporaries whose
+declaration position no longer matters. In `ccConditionEffect`'s constructor, passing the
+texture locals through a value-parameter inline (`SetTexMod`) instead of testing them
+inline restored retail's saved-register rotation.
 Preserve the local scope supported by retail evidence.
 
 An inline argument built only from variable reads, constants and arithmetic is substituted
