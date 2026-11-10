@@ -2860,8 +2860,24 @@ void WORLD::DrawSnow()
     }
 }
 
-#ifdef NON_MATCHING
-// Matches the compiler-only object; linking it needs world's small data and its statics in C.
+// Shared main-image statics for the remaining guarded routines.
+INCLUDE_RODATA("asm/main/nonmatchings/source/world", r$3072);
+INCLUDE_RODATA("asm/main/nonmatchings/source/world", init$3073);
+INCLUDE_RODATA("asm/main/nonmatchings/source/world", alpharate$3075);
+INCLUDE_RODATA("asm/main/nonmatchings/source/world", init$3076);
+INCLUDE_RODATA("asm/main/nonmatchings/source/world", v$4519);
+INCLUDE_RODATA("asm/main/nonmatchings/source/world", init$4520);
+INCLUDE_RODATA("asm/main/nonmatchings/source/world", v2$4522);
+INCLUDE_RODATA("asm/main/nonmatchings/source/world", init$4523);
+INCLUDE_RODATA("asm/main/nonmatchings/source/world", tcnt$4727);
+INCLUDE_RODATA("asm/main/nonmatchings/source/world", init$4728);
+INCLUDE_RODATA("asm/main/nonmatchings/source/world", tcnt2$4730);
+INCLUDE_RODATA("asm/main/nonmatchings/source/world", init$4731);
+INCLUDE_RODATA("asm/main/nonmatchings/source/world", secnt$4733);
+INCLUDE_RODATA("asm/main/nonmatchings/source/world", init$4734);
+INCLUDE_RODATA("asm/main/nonmatchings/source/world", seflag$4736);
+INCLUDE_RODATA("asm/main/nonmatchings/source/world", init$4737);
+
 #include "system/system.h"
 
 extern short camID;
@@ -2876,14 +2892,14 @@ static inline void ClearVector(float* v)
 
 void WORLD::DrawEffect()
 {
+    int i;
+    int weather = worldman->GetWeather();
+    float dist;
     sceVu0FVECTOR tmp;
     sceVu0FVECTOR camPos;
     sceVu0FVECTOR expPos;
     sceVu0FVECTOR expSpd;
     sceVu0FMATRIX lmat;
-    float dist;
-    int i;
-    int weather = worldman->GetWeather();
     static int sleep = 0;
 
     cameraGetPos(camPos, camID);
@@ -2989,9 +3005,7 @@ void WORLD::DrawEffect()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawEffect__5WORLDFv);
-#endif
+
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4507);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4969);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4970);
@@ -4204,8 +4218,11 @@ void WORLD::SetHackFlag(int f)
     isHacked = f;
 }
 
-#ifdef NON_MATCHING
-// Matches the compiler-only object; linking it needs world's small data and its statics in C.
+INCLUDE_RODATA("asm/main/nonmatchings/source/world", u$4930);
+INCLUDE_RODATA("asm/main/nonmatchings/source/world", init$4931);
+INCLUDE_RODATA("asm/main/nonmatchings/source/world", v$4933);
+INCLUDE_RODATA("asm/main/nonmatchings/source/world", init$4934);
+
 void ccSeOn3D(int code, float* pos);
 int effSmoke(float* pos, float* speed, float scale, int life, int id, unsigned short f_in, unsigned short f_out);
 
@@ -4263,13 +4280,8 @@ void WORLD::DrawSteam(int flag)
     }
     sleep--;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawSteam__5WORLDFi);
-#endif
 
 void WORLD::ShowMap()
 {
     mapFlag = 1;
 }
-
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", pos$5951);
