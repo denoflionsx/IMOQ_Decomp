@@ -543,10 +543,8 @@ INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ConvALCNum_ModelVertex__FP14c
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ConvALCNum_FsetMatCtrl__FP14ccStreamReaderRPUcP16ccAnmIndexCntTblRUiUi);
 INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ConvLCNum2ALCNum__10ccAnmChunkFP14ccStreamReaderRPUcP16ccAnmIndexCntTblRUiUs);
 #include "system/anmctrl.cpp"
-#ifdef NON_MATCHING
 extern ccAnmIndexCntTbl ALCNumTbl[1024]; // file-local static; still owned by the assembly BSS
 
-// Loop counters and the trimmed-size temporary use different registers.
 // Converts an animation's local index numbers, trims the chunk, and links each
 // animated coordinate to its parent's slot.
 void ccStream::MakeAnimeIndex(ccAnmChunk* anmChunk)
@@ -564,19 +562,20 @@ void ccStream::MakeAnimeIndex(ccAnmChunk* anmChunk)
     num = 0;
     readPtr = (unsigned char*)anmChunk->data;
     anmChunk->ConvLCNum2ALCNum(readBuff, readPtr, tbl, num, version);
-    resize = (((unsigned int)readPtr + 15) & ~15) - (unsigned int)anmChunk;
+    resize = ((unsigned int)readPtr + 15) & ~15;
+    resize -= (unsigned int)anmChunk;
     if (resize > 0x20) {
         ccMemReduce(anmChunk, resize);
     }
     anmChunk->indexNum = num;
     anmChunk->indexTbl = (ccAnmIndexTbl*)ccMalloc(num * sizeof(ccAnmIndexTbl));
-    for (i = 0; i < num; i++) {
+    for (i = j = 0; i < num; i++) {
         anmChunk->indexTbl[i].index = &chunkIndex[tbl[i].lcnum >> 2];
         anmChunk->indexTbl[i].ctrl = tbl[i].ctrl;
     }
     anmChunk->matNum = 0;
     anmChunk->parentTbl = (signed short*)ccMalloc(num * sizeof(signed short));
-    for (i = 0; i < anmChunk->indexNum; i++) {
+    for (i = j = 0; i < anmChunk->indexNum; i++) {
         index = anmChunk->indexTbl[i].index;
         switch (index->ccstag) {
         case 0x100:
@@ -599,9 +598,6 @@ void ccStream::MakeAnimeIndex(ccAnmChunk* anmChunk)
     next:;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", MakeAnimeIndex__8ccStreamFP10ccAnmChunk);
-#endif
 // External references (chunk == 4) are resolved by path against the other loaded
 // streams, both into this stream and from earlier streams still waiting on it.
 void ccStream::CompleteIndexChunkAdrs()
