@@ -118,6 +118,7 @@ ccEquipmentParam* ccGetEquipParam(int type, int id);
 void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn);
 void ccThEquipMenu(ccTscb* tsm);
 char* ccGetItemComment(int category, int id);
+ccChar* ccCheckTargetTypeId(int type, int id);
 void ccSkillRequest(ccChar* cp, ccChar* tp, int id);
 void ccThStrParty(ccTscb* tsm);
 void ccSpcMessageOpenTreasureBox();
@@ -587,7 +588,136 @@ void ccMenuCtrl::SetPanelBure(int id, short bure)
     }
     panelFlash[id] = 4;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ExceptionDisp__10ccMenuCtrlFv);
+// Draws the menus that have their own display routine.
+void ccMenuCtrl::ExceptionDisp()
+{
+    switch (menu) {
+    case 3:
+        ChatMenuDisp();
+        break;
+    case 72:
+        SkillMenuDisp();
+        break;
+    case 4:
+        SkillMenuDisp();
+        break;
+    case 5:
+        ItemMenuDisp();
+        break;
+    case 6:
+        ImportantItemMenuDisp();
+        break;
+    case 7:
+        ThrowItemMenuDisp();
+        break;
+    case 30:
+        ItemMenuDisp();
+        break;
+    case 31:
+        ItemStatusMenuDisp();
+        break;
+    case 8:
+        StatusMenuDisp();
+        break;
+    case 63:
+        EquipmentMenuDisp();
+        break;
+    case 64:
+        EquipStatusMenuDisp();
+        break;
+    case 15:
+        ScreenMenuDisp();
+        break;
+    case 13:
+        ControllerMenuDisp();
+        break;
+    case 14:
+        VibrationMenuDisp();
+        break;
+    case 18:
+        DataDrainDemoMenuDisp();
+        break;
+    case 19:
+        VoiceMenuDisp();
+        break;
+    case 20:
+        StrwinMenuDisp();
+        break;
+    case 16:
+        SoundMenuDisp();
+        break;
+    case 48:
+    case 49:
+        TradeMenuDisp();
+        break;
+    case 50:
+        PresentMenuDisp();
+        break;
+    case 51:
+        SellMenuDisp();
+        break;
+    case 52:
+        BuyMenuDisp();
+        break;
+    case 53:
+        RecordMenuDisp();
+        break;
+    case 54:
+        ItemDepositMenuDisp();
+        break;
+    case 55:
+        ItemDrawMenuDisp();
+        break;
+    case 41:
+        FountainMenuDisp2();
+        break;
+    case 42:
+        FountainMenuDisp3();
+        break;
+    case 56:
+        BreedingMenuDisp();
+        break;
+    case 46:
+        InuMenuDisp();
+        break;
+    case 57:
+        GtNewMenuDisp();
+        break;
+    case 58:
+        GtNewMenuDisp();
+        break;
+    case 59:
+        GtListMenuDisp();
+        break;
+    case 60:
+        GtRecordMenuDisp();
+        break;
+    case 61:
+        GtTownMenuDisp();
+        break;
+    case 62:
+        GtHackMenuDisp();
+        break;
+    case 68:
+        PartyInMenuDisp();
+        break;
+    case 77:
+        PartyInMenuDisp();
+        break;
+    case 79:
+        GtNewMenuDisp();
+        break;
+    case 81:
+        SkillMenuDisp();
+        break;
+    case 83:
+        ChatMenuDisp();
+        break;
+    case 87:
+        GtNewMenuDisp();
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ConditionIconDisp__10ccMenuCtrlFP6ccCharffi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", FacePanelDisp__10ccMenuCtrlFffiiiiiiiii);
 // Class, level, experience and GP of character cnum; wf draws the frame behind them.
@@ -3887,7 +4017,83 @@ void ccMenuCtrl::PartyMenuT()
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PartyInMenuT__10ccMenuCtrlFv);
+#ifdef NON_MATCHING
+void ccMenuCtrl::GateMenuT()
+{
+    ccMenuList* ml;
+    ccEvMsgData* em;
+    ccChar* cmnd;
+
+    ml = &menuList[menu];
+    if (saveData->parodyFlag) {
+        em = evMsgTblM1p[2];
+    }
+    else {
+        em = evMsgTblM1[2];
+    }
+    switch (proccess) {
+    case 0:
+        cmnd = ccCheckTargetTypeId(0x2000, 16);
+        if (!cmnd) {
+            CloseMenu();
+            break;
+        }
+        cmndTargetFix = 1;
+        ccChangeCmndTarget(cmnd);
+        menuStatus = 0;
+        OpenEvMsg(&em[30], em[30].name, 2, 30);
+        proccess++;
+        break;
+    case 1:
+        if (ccMsg->Check(1)) {
+            ChangeEvMsg(&em[31], em[31].name, 2, 31);
+            proccess++;
+        }
+        break;
+    case 2:
+        if (ccSys->pad[0].push & saveData->assignPADok) {
+            ccEvVoiceStop();
+            ccSeOn(16);
+            cmndTarget->EntryAffect(plw.pw, 11, 0, 0, 0);
+            menuFade->EntryFlash(8, 0x3040C0C0, 0.0f, 0.0f, 512.0f, 448.0f);
+            menuStatus = 1;
+            ExtractListNames(this);
+            reverseHead |= 29;
+            targetForbid = 0;
+            ChangeEvMsg(&em[32], em[32].name, 2, 32);
+            proccess++;
+        }
+        break;
+    case 3:
+        if (ccMsg->Check(1)) {
+            ChangeEvMsg(&em[33], em[33].name, 2, 33);
+            proccess++;
+        }
+        break;
+    case 4:
+        Select(0, 0, 0);
+        if (ccSys->pad[0].push & saveData->assignPADok) {
+            if (ml->select == 1) {
+                ccEvVoiceStop();
+                ccSeOn(18);
+                ccChangeCmndTarget(0);
+                if (!still) {
+                    ccSleepAllThread();
+                    StillOn();
+                }
+                ccMsg->Close();
+                ChangeMenu();
+            }
+            else {
+                ccSeOn(20);
+            }
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GateMenuT__10ccMenuCtrlFv);
+#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtNewMenuT__10ccMenuCtrlFv);
 // Tutorial personal menu for the skill lesson: only the first entry is accepted.
 void ccMenuCtrl::PersonalMenuTS()
