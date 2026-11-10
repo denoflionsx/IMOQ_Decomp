@@ -39,6 +39,9 @@ public:
     /* 0x2C */ unsigned short flag;
     /* 0x2E */ signed short matNum;
 
+#ifdef LIBCC3D_IMPL
+    ~ccAnmChunk();
+#endif
 #ifdef LIBCCS_IMPL
     void ConvLCNum2ALCNum(class ccStreamReader* readPtr, unsigned char*& dataPtr, class ccAnmIndexCntTbl* tbl, unsigned int& num, unsigned short version);
 #endif
