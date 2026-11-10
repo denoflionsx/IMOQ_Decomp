@@ -46,6 +46,19 @@ public:
     {
         bitbltbuf.DBP = bitbltbuf.SBP = adrs;
     }
+    // Queues the upload unless the data is already resident in VRAM. The names are ours.
+    void MakePacketLoadData(ccLayer* layer, int num, _sceDmaTag* tag)
+    {
+        if (~flag & 2) {
+            MakePacketLoadDataSub(layer, num, tag);
+        }
+    }
+    void MakePacketLoadData(ccLayer* layer, _sceDmaTag* tag)
+    {
+        if (~flag & 2) {
+            MakePacketLoadDataSub(layer, tag);
+        }
+    }
 #else
     ccBltData(unsigned char type, unsigned char psm, unsigned short w, unsigned short h)
     {
