@@ -68,7 +68,17 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookItemMsg80);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookItemMsg81);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookItemMsg81_comp);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", bookItemList);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", BookOfs);
+// Three layout values per book type.
+int BookOfs[24] = {
+    80, 18, 4,
+    80, 21, 5,
+    40, 19, 12,
+    40, 19, 13,
+    40, 19, 13,
+    80, 23, 5,
+    80, 18, 7,
+    80, 12, 4,
+};
 BOOKITEM Book10Item[22] = {
     { 10, 1, 0 },
     { 20, 1, 1 },
@@ -894,7 +904,103 @@ static inline void ScrollTo(SCROLL_INFO* s, int target)
         }
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", PadControl03__4BOOKFv);
+// Inferred inline APIs; the names are ours.
+static inline int NextChar(CHARINFO* data, int n)
+{
+    int i;
+
+    if (n >= 67) {
+        return -1;
+    }
+    for (i = n; i < 67; i++) {
+        if (data[i].isFriend > 0) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+static inline int PrevChar(CHARINFO* data, int n)
+{
+    int i;
+
+    if (n < 0) {
+        return -1;
+    }
+    for (i = n; i >= 0; i--) {
+        if (data[i].isFriend > 0) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+void BOOK::PadControl03()
+{
+    int i;
+
+    if (!isSubWinOpen) {
+        if (!wait) {
+            if (!msgDispFlag) {
+                if (sel != selMax) {
+                    if (ccSys->pad[0].push & 0x4000) {
+                        if (sel != selMax) {
+                            keyWait = 2;
+                            ccSeOn(0x11);
+                            sel++;
+                            if (sel == 2) {
+                                i = NextChar(charData, scrollInfo.allIndex);
+                                ScrollTo(&scrollInfo, i);
+                            }
+                        }
+                    }
+                    else if ((ccSys->pad[0].push & 0x1000) && sel) {
+                        keyWait = 2;
+                        ccSeOn(0x11);
+                        sel--;
+                    }
+                }
+                else {
+                    if (ccSys->pad[0].push & saveData->assignPADok) {
+                        BookOfs[type * 3 + 1] = 19;
+                        ccSeOn(0x10);
+                        isSubWinOpen = 1;
+                        keyWait = 0;
+                    }
+                    if (ccSys->pad[0].repeat & 0x4000) {
+                        i = NextChar(charData, scrollInfo.allIndex + 1);
+                        keyWait = 2;
+                        ccSeOn(0x11);
+                        if (i != -1) {
+                            ScrollTo(&scrollInfo, i);
+                        }
+                    }
+                    else if (ccSys->pad[0].repeat & 0x1000) {
+                        i = PrevChar(charData, scrollInfo.allIndex - 1);
+                        ccSeOn(0x11);
+                        if (i != -1) {
+                            ScrollTo(&scrollInfo, i);
+                            keyWait = 2;
+                            return;
+                        }
+                        ScrollTo(&scrollInfo, 0);
+                        sel--;
+                    }
+                }
+            }
+        }
+        else {
+            wait--;
+        }
+    }
+    else if (ccSys->pad[0].push & saveData->assignPADcancel) {
+        BookOfs[type * 3 + 1] = 19;
+        ccSeOn(0x13);
+        cancelFlag = 1;
+        isSubWinOpen = 0;
+        keyWait = 0;
+    }
+}
 void BOOK::CheckItemGet04()
 {
     if (!isSubWinOpen && wait == 1) {
@@ -1005,7 +1111,7 @@ void BOOK::PadControl04()
         keyWait = 0;
     }
 }
-// Inferred inline APIs; the names are ours.
+// Inferred inline API; the name is ours. It searches the first 17 entries only.
 static inline int NextFriend(CHARINFO* data, int n)
 {
     int i;
@@ -1014,21 +1120,6 @@ static inline int NextFriend(CHARINFO* data, int n)
         return -1;
     }
     for (i = n; i < 17; i++) {
-        if (data[i].isFriend > 0) {
-            return i;
-        }
-    }
-    return -1;
-}
-
-static inline int PrevFriend(CHARINFO* data, int n)
-{
-    int i;
-
-    if (n < 0) {
-        return -1;
-    }
-    for (i = n; i >= 0; i--) {
         if (data[i].isFriend > 0) {
             return i;
         }
@@ -1077,7 +1168,7 @@ void BOOK::PadControl05()
                 }
             }
             else if (ccSys->pad[0].repeat & 0x1000) {
-                i = PrevFriend(charData, scrollInfo.allIndex - 1);
+                i = PrevChar(charData, scrollInfo.allIndex - 1);
                 ccSeOn(0x11);
                 if (i != -1) {
                     ScrollTo(&scrollInfo, i);
