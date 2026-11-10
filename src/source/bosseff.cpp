@@ -1567,6 +1567,24 @@ static inline void SetFrameMatrix(ccCoord* c, sceVu0FMATRIX mat)
 }
 
 
+static inline void GetVelocityToward(float* velocity, float* pos, float* target, float speed)
+{
+    sceVu0FVECTOR offset;
+    sceVu0FMATRIX mat;
+    sceVu0FVECTOR posP;
+    sceVu0FVECTOR targetP;
+
+    ccTransPosW2P(posP, pos);
+    ccTransPosW2P(targetP, target);
+    sceVu0UnitMatrix(mat);
+    ClearVector(offset);
+    offset[0] = speed;
+    sceVu0RotMatrixY(mat, mat, atan2f(posP[2] - targetP[2], ccGetDist(posP, targetP)));
+    sceVu0RotMatrixZ(mat, mat, ccGetDirc(posP, targetP));
+    sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+    sceVu0ApplyMatrix(velocity, mat, offset);
+}
+
 // Registers an effect in the first free slot. The name is ours.
 static inline int RegisterBossEff(ccIBossEff* eff)
 {
@@ -3355,6 +3373,7 @@ void ccBossEffLight::Draw()
             break;
         case 1:
             cameraGetRot(CamRot, camID);
+            // FAKEMATCH: unexplained retail self-copy.
             CamRot[2] = CamRot[2];
             if (CamRot[2] > 3.1415927f) {
                 CamRot[2] -= 6.2831855f;
@@ -3382,6 +3401,7 @@ void ccBossEffLight::Draw()
             break;
         case 2:
             cameraGetRot(CamRot, camID);
+            // FAKEMATCH: unexplained retail self-copy.
             CamRot[2] = CamRot[2];
             count2++;
             if (count2 >= 15) {
@@ -3442,6 +3462,7 @@ void ccBossEffLight::Draw()
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__14ccBossEffLightFv);
 #endif
+
 
 ccBossEffMagicalBall::~ccBossEffMagicalBall()
 {
@@ -6564,7 +6585,6 @@ void ccBossEffStarDustFlash::_Fall()
     cmn_bossCam->QuakeCam(v);
 }
 
-#ifdef NON_MATCHING
 ccBossEffThunder3::ccBossEffThunder3(float (*sp)[4], float (*ep)[4], float scale, int life, int sync, int type)
 {
     ccStream* ccsc;
@@ -6576,7 +6596,7 @@ ccBossEffThunder3::ccBossEffThunder3(float (*sp)[4], float (*ep)[4], float scale
     if (type < 0) {
         type = 0;
     }
-    else if (type >= 2) {
+    else if (type > 1) {
         type = 1;
     }
     cmp = static_cast<ccClumpChunk*>(ccsc->GetChunkAdrsF("CMP_x012", 0));
@@ -6608,9 +6628,7 @@ ccBossEffThunder3::ccBossEffThunder3(float (*sp)[4], float (*ep)[4], float scale
     m_coTbl = new CONNECTION_T[m_tblNum];
     m_bEnabled = 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __ct__17ccBossEffThunder3FPA4_fPA4_ffiii);
-#endif
+
 
 ccBossEffThunder3::~ccBossEffThunder3()
 {
@@ -7012,7 +7030,6 @@ ccBossEffRefrectionLaser::~ccBossEffRefrectionLaser()
     delete m_cmpHead;
 }
 
-#ifdef NON_MATCHING
 void ccBossEffRefrectionLaser::Draw()
 {
     CONNECTION_T* co;
@@ -7131,25 +7148,11 @@ void ccBossEffRefrectionLaser::Draw()
         sceVu0CopyVector(co->pos, (co - 1)->pos);
     }
     {
-        sceVu0FVECTOR velocity;
+        co = m_connection;
         float(*points)[4] = m_refPoints;
-        CONNECTION_T* co = m_connection;
-        float speed = m_spd;
-        float* target = points[m_refIndex];
-        sceVu0FVECTOR targetP;
-        sceVu0FVECTOR posP;
-        sceVu0FMATRIX mat;
-        sceVu0FVECTOR offset;
+        sceVu0FVECTOR velocity;
 
-        ccTransPosW2P(posP, co->pos);
-        ccTransPosW2P(targetP, target);
-        sceVu0UnitMatrix(mat);
-        ClearVector(offset);
-        offset[0] = speed;
-        sceVu0RotMatrixY(mat, mat, atan2f(posP[2] - targetP[2], ccGetDist(posP, targetP)));
-        sceVu0RotMatrixZ(mat, mat, ccGetDirc(posP, targetP));
-        sceVu0RotMatrixZ(mat, mat, -1.5707964f);
-        sceVu0ApplyMatrix(velocity, mat, offset);
+        GetVelocityToward(velocity, co->pos, points[m_refIndex], m_spd);
         if (co->coStatus == 0) {
             ccTransPosW2P(spP, co->pos);
             sceVu0AddVector(spP, spP, velocity);
@@ -7157,9 +7160,7 @@ void ccBossEffRefrectionLaser::Draw()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__24ccBossEffRefrectionLaserFv);
-#endif
+
 
 void ccBossEffRefrectionLaser::OffEnabled()
 {
@@ -7963,6 +7964,7 @@ void ccBossEffLaserRain::Draw()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__18ccBossEffLaserRainFv);
 #endif
 
+
 #ifdef NON_MATCHING
 void ccBossEffLaserRain::_LaserHit(LASER_T* p)
 {
@@ -8588,7 +8590,6 @@ int ccBossEffWaveShockCreate(float* pos, float* dirc, float scale)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", ccBossEffWaveShockCreate__FPfPff);
 #endif
 
-#ifdef NON_MATCHING
 int ccBossEffMagicSquareCreate(float* pos, int Mode)
 {
     ccParticleGenerator* gp;
@@ -8605,8 +8606,8 @@ int ccBossEffMagicSquareCreate(float* pos, int Mode)
     gp2 = 0;
     gp3 = 0;
     sceVu0CopyVector(POS, pos);
-    ClearVector(tpos);
     ClearVector(trot);
+    ClearVector(tpos);
     sceVu0UnitMatrix(Mat);
     sceVu0CopyVector(tpos, POS);
     tpos[1] += 10.0f;
@@ -8679,9 +8680,7 @@ int ccBossEffMagicSquareCreate(float* pos, int Mode)
     ccBossEffLightCreate(pos, Mode, time, delay);
     return -1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", ccBossEffMagicSquareCreate__FPfi);
-#endif
+
 
 int ccBossEffExplodeCreate(float* pos)
 {

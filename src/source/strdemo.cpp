@@ -580,6 +580,14 @@ public:
         back = this;
         next = this;
     }
+    // Inserts this node after root. Inferred inline API; the name is ours.
+    void Link(ccPartList* root)
+    {
+        next = root->next;
+        back = root;
+        root->next->back = this;
+        root->next = this;
+    }
 
     ~ccPartList()
     {
@@ -823,7 +831,6 @@ static const BossSkillNameTbl bossSkillNameTbl[6] = {
     { "xeffect", "TEX_detadrain", 0 }, { "x01", "TEX_kbi_skl", 2 }, { "x02", "TEX_kbi_skl", 2 },
     { "x03", "TEX_kbi_skl", 2 },       { "x04", "TEX_kbi_skl", 2 }, { "x51", "TEX_gol_skl", 1 },
 };
-static const float rockScaleTbl[4] = { 0.2f, 0.4f, 1.0f, 1.0f };
 
 static const ccEventObjTbl eventObjTbl_0580[104] = {
     { 0, "EXT_t0", 2, &p0580_0 },
@@ -1941,8 +1948,13 @@ int ccObjPart0580::Ctrl()
     return 0;
 }
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", rockScaleTbl);
-#ifdef NON_MATCHING
+static const float rockScaleTbl[4] = { 0.2f, 0.4f, 1.0f, 1.0f };
+// The inline assembly also keeps ccSpadAlloc's size arithmetic unfolded in the caller, as retail has it.
+static inline void ZeroVector(float* v)
+{
+    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(v));
+}
+
 int ccObjPartCreate0580::Ctrl()
 {
     class S {
@@ -1966,14 +1978,11 @@ int ccObjPartCreate0580::Ctrl()
         for (i = 0; i < num; i++) {
             s = (S*)ccSpadAlloc(sizeof(S));
             op = new ccObjPart0580;
-            op->next = grp->root.next;
-            op->back = &grp->root;
-            grp->root.next->back = op;
-            grp->root.next = op;
+            op->Link(&grp->root);
             coord->UpdateLWMatrix();
-            *(u_long128*)s->v0 = 0;
-            *(u_long128*)s->v1 = 0;
-            *(u_long128*)s->v2 = 0;
+            ZeroVector(s->v0);
+            ZeroVector(s->v1);
+            ZeroVector(s->v2);
             sceVu0UnitMatrix(s->m0);
             opa = (3.1415927f * (StrRandF(360.0f) - 180.0f)) / 180.0f;
             sceVu0RotMatrixZ(s->m0, s->m0, opa);
@@ -1989,8 +1998,8 @@ int ccObjPartCreate0580::Ctrl()
             sceVu0CopyVector(op->pos, s->v0);
             sceVu0CopyVector(op->spd, s->v1);
             sceVu0CopyVector(op->acl, s->v2);
-            *(u_long128*)s->v0 = 0;
-            *(u_long128*)s->v1 = 0;
+            ZeroVector(s->v0);
+            ZeroVector(s->v1);
             s->v0[0] = (3.1415927f * (-180.0f + StrRandF(360.0f))) / 180.0f;
             s->v0[1] = (3.1415927f * (-180.0f + StrRandF(360.0f))) / 180.0f;
             s->v1[1] = (3.1415927f * (param->yrot + StrRandF(param->yrot2))) / 180.0f;
@@ -2010,9 +2019,6 @@ int ccObjPartCreate0580::Ctrl()
     }
     return 1;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Ctrl__19ccObjPartCreate0580Fv);
-#endif
 
 int ccEffPart0580::Ctrl()
 {
