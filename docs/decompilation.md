@@ -3404,9 +3404,11 @@ two statements that each reload `door[i]`, the active-object result passes
 through the `flag` byte, and the count tests are `>= N`. The draft stays guarded
 for its nearest-door selection: retail keeps `bc1f` over an unconditional `b` at
 the first and last tests, the shape left when a then-arm store is removed after
-branch layout. A repeated `minA = 0` and a dead `minB = minA` reproduce it but
-are redundant stores; a ternary gives the branches while moving `minA` into a
-temporary, which swaps `v1` and `a0`. Everything else in the function is exact.
+branch layout. Written as plain two-armed tests, `minA = 0` in the first then
+arm and `minB = minA` in the last, the draft is exact; both stores are labeled
+`FAKEMATCH` because one is redundant and the other unread. The empty-arm form
+that the event-table walk uses folds here, and a ternary gives the branches
+while moving `minA` into a temporary, which swaps `v1` and `a0`.
 
 `DrawMap` builds its marker coordinates stepwise: `x = tx / 300; x = 200 - x;
 y = ty / 300; x *= 2; y *= 2; x -= 1;`, and every `200 - (int)(...)` is a
