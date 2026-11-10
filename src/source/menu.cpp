@@ -20,6 +20,7 @@
 #include "source/world_man.h"
 #include "source/menuwin.h"
 #include "source/message.h"
+#include "system/fade.h"
 #include "system/font.h"
 #include "system/libcc3d.h"
 #include "system/libccs2.h"
@@ -38,6 +39,8 @@ extern ccMenuList menuList[89];
 extern ccFileList flGtHackMenu;
 extern int compulsionGameOver;
 extern char* dialogOnOff;
+extern char* dialogDefault;
+extern char* logoutMenuInfo;
 extern char* datadrainDemoMenuInfo[];
 extern char* vibrationMenuInfo[];
 extern char* dialogVoice;
@@ -103,7 +106,12 @@ static inline void SetKanji(ccKanji* k, char* str)
     k->Extract(str);
 }
 
-// Inferred inline APIs; the names are ours. Two-line information windows.
+// Inferred inline APIs; the names are ours. One- and two-line information windows.
+static inline void OpenInfo1(char* m0)
+{
+    ccMsg->OpenInfo(m0, 0, 0, 0, -1, -1);
+}
+
 static inline void OpenInfo2(char* m0, char* m1)
 {
     ccMsg->OpenInfo(m0, m1, 0, 0, -1, -1);
@@ -112,6 +120,17 @@ static inline void OpenInfo2(char* m0, char* m1)
 static inline void ChangeInfo2(char* m0, char* m1)
 {
     ccMsg->ChangeInfo(m0, m1, 0, 0, -1, -1);
+}
+
+// Returns to the menu this one was opened from.
+inline void ccMenuCtrl::BackMenu()
+{
+    menuNext = menuList[menu].prev;
+    menuStatus = 3;
+    proccess = 0;
+    waitCount = 0;
+    menuWindow->InitCursol(1);
+    menuWindowPr->InitCursol(1);
 }
 
 // Inferred inline API; the name is ours. Releases one flip hold on a layer.
@@ -794,7 +813,50 @@ void ccThPartyAdd(ccTscb* tsm)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PartyOutMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PartyDisbandMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GateoutMenu__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", LogoutMenu__10ccMenuCtrlFv);
+void ccMenuCtrl::LogoutMenu()
+{
+    ccMenuList* ml;
+    int i;
+
+    ml = &menuList[menu];
+    switch (proccess) {
+    case 0:
+        ml->disp = 11;
+        OpenInfo1(logoutMenuInfo);
+        SetKanji(menuKanji, dialogDefault);
+        ml->select = 1;
+        waitCount = 0;
+        proccess++;
+        break;
+    case 1:
+        Select(0, 0, 0);
+        i = OkCancelPush();
+        if (i == saveData->assignPADok) {
+            ccMsg->Close();
+            if (ml->select == 1) {
+                BackMenu();
+            }
+            else {
+                menuStatus = 3;
+                fade = menuFade->EntryFade(20, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
+                menuWindow->InitCursol(1);
+                menuWindowPr->InitCursol(1);
+                proccess++;
+            }
+        }
+        else if (i == saveData->assignPADcancel) {
+            ccMsg->Close();
+            BackMenu();
+        }
+        break;
+    case 2:
+        if (!menuFade->CheckFade(fade)) {
+            CloseMenu();
+            game->ChangeRequest(4, 7);
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ControllerMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ccThControllerMenu__FP6ccTscb_53D500);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ControllerMenuDisp__10ccMenuCtrlFv);
@@ -825,12 +887,7 @@ void ccMenuCtrl::VibrationMenu()
         i = OkCancelPush();
         if (i == saveData->assignPADcancel) {
             ccMsg->Close();
-            menuNext = menuList[menu].prev;
-            menuStatus = 3;
-            proccess = 0;
-            waitCount = 0;
-            menuWindow->InitCursol(1);
-            menuWindowPr->InitCursol(1);
+            BackMenu();
         }
         else if (i == saveData->assignPADok) {
             if (ml->select == 0) {
@@ -874,12 +931,7 @@ void ccMenuCtrl::ScreenMenu()
         SaveScreenOffset(saveData, ml->sx - 48, ml->sy - 16);
         i = CancelPush();
         if (i == saveData->assignPADcancel) {
-            menuNext = menuList[menu].prev;
-            menuStatus = 3;
-            proccess = 0;
-            waitCount = 0;
-            menuWindow->InitCursol(1);
-            menuWindowPr->InitCursol(1);
+            BackMenu();
         }
         break;
     }
@@ -915,12 +967,7 @@ void ccMenuCtrl::DataDrainDemoMenu()
         i = OkCancelPush();
         if (i == saveData->assignPADcancel) {
             ccMsg->Close();
-            menuNext = menuList[menu].prev;
-            menuStatus = 3;
-            proccess = 0;
-            waitCount = 0;
-            menuWindow->InitCursol(1);
-            menuWindowPr->InitCursol(1);
+            BackMenu();
         }
         else if (i == saveData->assignPADok) {
             int r;
@@ -968,12 +1015,7 @@ void ccMenuCtrl::VoiceMenu()
         i = OkCancelPush();
         if (i == saveData->assignPADcancel) {
             ccMsg->Close();
-            menuNext = menuList[menu].prev;
-            menuStatus = 3;
-            proccess = 0;
-            waitCount = 0;
-            menuWindow->InitCursol(1);
-            menuWindowPr->InitCursol(1);
+            BackMenu();
         }
         else if (i == saveData->assignPADok) {
             if (ml->select == 0) {
@@ -1019,12 +1061,7 @@ void ccMenuCtrl::StrwinMenu()
         i = OkCancelPush();
         if (i == saveData->assignPADcancel) {
             ccMsg->Close();
-            menuNext = menuList[menu].prev;
-            menuStatus = 3;
-            proccess = 0;
-            waitCount = 0;
-            menuWindow->InitCursol(1);
-            menuWindowPr->InitCursol(1);
+            BackMenu();
         }
         else if (i == saveData->assignPADok) {
             if (ml->select == 0) {
@@ -1307,12 +1344,7 @@ void ccMenuCtrl::AreaInfoMenu()
     case 1:
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
             ccSeOn(19);
-            menuNext = menuList[menu].prev;
-            menuStatus = 3;
-            proccess = 0;
-            waitCount = 0;
-            menuWindow->InitCursol(1);
-            menuWindowPr->InitCursol(1);
+            BackMenu();
         }
         break;
     }
