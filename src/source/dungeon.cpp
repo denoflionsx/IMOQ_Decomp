@@ -369,13 +369,13 @@ static inline float MatrixZAngle(float m[4][4])
 }
 
 // Inferred inline editing APIs. Names are ours.
-static inline int TakeGimmickPosition(GIMPOS* positions, int type)
+static inline int TakeGimmickPosition(DUNGEON* d, int type)
 {
     int i;
 
     for (i = 0; i < 750; i++) {
-        if (positions[i].type == type) {
-            positions[i].type = -1;
+        if (d->gimPos[i].type == type) {
+            d->gimPos[i].type = -1;
             return i;
         }
     }
@@ -399,12 +399,19 @@ static inline ROOMDATA* FindEditRoom(EDITDUNGEON* edit, int floor, int block)
 
 static inline int ItemCodeFromEditID(int id)
 {
+    int c0;
+    int c1;
+    int c2;
     int type;
     int num;
 
     type = id >> 16;
     num = id - (type << 16);
-    return ccGetItemEditCode((type << 24) | ((num / 100 + '0') << 16) | ((num % 100 / 10 + '0') << 8) | (num % 10 + '0'));
+    c0 = num / 100 + '0';
+    num %= 100;
+    c1 = num / 10 + '0';
+    c2 = num % 10 + '0';
+    return ccGetItemEditCode((type << 24) | (c0 << 16) | (c1 << 8) | c2);
 }
 
 // Inferred inline position API. The name is ours.
@@ -4391,7 +4398,6 @@ void DUNGEON::MakeRealMap()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", MakeRealMap__7DUNGEONFv);
 #endif
 
-#ifdef NON_MATCHING
 void DUNGEON::SetIDOL()
 {
     int i;
@@ -4401,7 +4407,7 @@ void DUNGEON::SetIDOL()
     int id;
 
     for (;;) {
-        i = TakeGimmickPosition(gimPos, 2);
+        i = TakeGimmickPosition(this, 2);
         if (i == -1) {
             break;
         }
@@ -4458,9 +4464,6 @@ void DUNGEON::SetIDOL()
         g_entCtrl->entryObject(&param);
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", SetIDOL__7DUNGEONFv);
-#endif
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3797);
 #ifdef NON_MATCHING
@@ -4478,7 +4481,7 @@ void DUNGEON::SetItemBox()
     DeleteRoom(0, 0);
     paramTbl[5] = worldman->GetFood();
     for (;;) {
-        i = TakeGimmickPosition(gimPos, 0);
+        i = TakeGimmickPosition(this, 0);
         if (i == -1) {
             break;
         }
@@ -4617,7 +4620,6 @@ void DUNGEON::SetItemBox()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", SetItemBox__7DUNGEONFv);
 #endif
 
-#ifdef NON_MATCHING
 void DUNGEON::SetMagicCircle()
 {
     int i;
@@ -4625,7 +4627,7 @@ void DUNGEON::SetMagicCircle()
     sceVu0FVECTOR dmy;
 
     for (;;) {
-        i = TakeGimmickPosition(gimPos, 1);
+        i = TakeGimmickPosition(this, 1);
         if (i == -1) {
             break;
         }
@@ -4665,7 +4667,7 @@ void DUNGEON::SetMagicCircle()
     }
     if (type == 8 || type == 9) {
         for (;;) {
-            i = TakeGimmickPosition(gimPos, 3);
+            i = TakeGimmickPosition(this, 3);
             if (i == -1) {
                 break;
             }
@@ -4682,7 +4684,7 @@ void DUNGEON::SetMagicCircle()
             g_entCtrl->entryObject(&param);
         }
         for (;;) {
-            i = TakeGimmickPosition(gimPos, 4);
+            i = TakeGimmickPosition(this, 4);
             if (i == -1) {
                 break;
             }
@@ -4699,7 +4701,7 @@ void DUNGEON::SetMagicCircle()
             g_entCtrl->entryObject(&param);
         }
         for (;;) {
-            i = TakeGimmickPosition(gimPos, 5);
+            i = TakeGimmickPosition(this, 5);
             if (i == -1) {
                 break;
             }
@@ -4716,7 +4718,7 @@ void DUNGEON::SetMagicCircle()
             g_entCtrl->entryObject(&param);
         }
         for (;;) {
-            i = TakeGimmickPosition(gimPos, 6);
+            i = TakeGimmickPosition(this, 6);
             if (i == -1) {
                 break;
             }
@@ -4734,9 +4736,6 @@ void DUNGEON::SetMagicCircle()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", SetMagicCircle__7DUNGEONFv);
-#endif
 
 #ifdef NON_MATCHING
 void DUNGEON::EntryBreakObjectMain(char* name, int gimID)
