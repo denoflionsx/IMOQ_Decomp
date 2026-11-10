@@ -8,7 +8,6 @@
 #include "source/calc.h"
 #include "source/ccSaveData.h"
 #include "source/common.h"
-#define CCENEMY_SKILL_COUNT
 #include "source/enemy.h"
 #include "source/entctrl.h"
 #include "source/event.h"
@@ -235,14 +234,18 @@ static inline int LevelGap(int target, int self)
     return target - self;
 }
 
-inline int ccEnemy::CountSkillType(int type)
+// Inferred inline helper; the name is ours.
+static inline int CountSkillType(ccChar* c, int type)
 {
-    int n;
+    ccEnemy* e = (ccEnemy*)c;
     int i;
+    int n;
+    int t;
 
     n = 0;
-    for (i = 0; i < skillNum; i++) {
-        if (skillList[i].skiParam->type & type) {
+    for (i = 0; i < e->skillNum; i++) {
+        t = e->skillList[i].skiParam->type;
+        if (t & type) {
             n++;
         }
     }
@@ -327,6 +330,31 @@ static inline ccDummyPosChunk* NaviPoint(char* name)
 static inline char* CharName(ccChar* p)
 {
     return p->base->name;
+}
+
+static inline int TypeOf(ccChar* c)
+{
+    return c->base->type;
+}
+
+static inline ccChar* TargetOf(ccChar* p)
+{
+    return p->targetChar;
+}
+
+static inline ccCondition* ConditionOf(ccChar* p)
+{
+    return &p->condition;
+}
+
+static inline short MaxHPOf(ccChar* c)
+{
+    return c->maxHP;
+}
+
+static inline int LevelOf(ccChar* p)
+{
+    return p->base->level;
 }
 
 static inline int LostHP(int maxHP, int hp)
@@ -4228,11 +4256,11 @@ int ccAISysMsgDeleteDelay(unsigned int n, unsigned short s, unsigned short r)
 {
     return ccAISys->DeleteDelayMessage(n, s, r);
 }
-#ifdef NON_MATCHING
 // Carries out the accepted chat command for this frame. Returns 0 when the command leaves the
 // normal behaviour in charge.
 int ccAI::ChatCommandExecute()
 {
+    ccChar* tp;
     ccSpcChar* bp;
     ccCondition* cp;
 
@@ -4240,7 +4268,7 @@ int ccAI::ChatCommandExecute()
         return 0;
     }
     bp = (ccSpcChar*)bodyPtr;
-    cp = &bp->condition;
+    cp = ConditionOf(bp);
     if (bp->partyFlag != 1) {
         return 0;
     }
@@ -4270,11 +4298,9 @@ int ccAI::ChatCommandExecute()
         }
         break;
     case 2:
-    case 8: {
-        ccChar* tp;
-
-        tp = getPartyMenberChar(0)->targetChar;
-        if (ccCheckTarget(tp) && (tp->base->type & 0xE0) && tp->condition.dead <= 1 && targetPtr != tp) {
+    case 8:
+        tp = TargetOf(getPartyMenberChar(0));
+        if (ccCheckTarget(tp) && (TypeOf(tp) & 0xE0) && tp->condition.dead <= 1 && targetPtr != tp) {
             if (bp->skillID == 1) {
                 StopNormalAttack();
             }
@@ -4284,7 +4310,6 @@ int ccAI::ChatCommandExecute()
             }
         }
         break;
-    }
     case 4:
     case 10:
         if (game->inBattle == 1) {
@@ -4379,10 +4404,6 @@ int ccAI::ChatCommandExecute()
     }
     return 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommandExecute__4ccAIFv);
-#endif
-#ifdef NON_MATCHING
 // Comments on the enemy being engaged. Returns which kind of line was chosen, or 0 for none.
 int ccAI::ChatMessageAttackTarget(ccChar* tp)
 {
@@ -4413,7 +4434,7 @@ int ccAI::ChatMessageAttackTarget(ccChar* tp)
                 }
             }
             else {
-                if (((ccEnemy*)tp)->CountSkillType(0x20000) && (n == 2 || (unsigned int)(n - 5) <= 1 || n == 9 || (unsigned int)(n - 13) <= 1 || n == 17)) {
+                if (CountSkillType(tp, 0x20000) && (n == 2 || (unsigned int)(n - 5) <= 1 || n == 9 || (unsigned int)(n - 13) <= 1 || n == 17)) {
                     ChatMessageConditionModifyEnemy();
                     result = 6;
                     return result;
@@ -4443,9 +4464,6 @@ int ccAI::ChatMessageAttackTarget(ccChar* tp)
     }
     return result;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageAttackTarget__4ccAIFP6ccChar);
-#endif
 // Message tables are indexed by character ID; ID 1 switches to row 18 once talkNum[1] is set.
 int ccAI::MessageIndex()
 {
@@ -4649,7 +4667,6 @@ void ccAI::ChatMessageVictory()
         ChatMessage(victoryMessages[MessageIndex()][m], 0, 0, 0);
     }
 }
-#ifdef NON_MATCHING
 // Idle chatter outside battle. Characters 11 and 12 may instead remark on another member's
 // level or weapon.
 void ccAI::ChatMessageNeutral()
@@ -4660,15 +4677,13 @@ void ccAI::ChatMessageNeutral()
     int m;
     int n;
     int pn;
-    int mep;
-    int tep;
 
     if (game->inBattle || manualSW) {
         return;
     }
     bp = (ccSpcChar*)bodyPtr;
     if (!game->inBattle && bp->partyFlag == 1) {
-        if (bp->HP < bp->maxHP / 3 && !(CheckSkillMask() & 4)) {
+        if (bp->HP < MaxHPOf(bp) / 3 && !(CheckSkillMask() & 4)) {
             if (!SearchMsg(0x10000, sysMsg.id)) {
                 ccAISysMsgSendP(0x10016, -1, MsgID(this), MsgID(this), 0, (rand() >> 3) % 4 * 11, -1, bodyPtr);
             }
@@ -4702,8 +4717,8 @@ giveup11:
 found11:
                     tp = (ccSpcChar*)getPartyMenberChar(n);
                 }
-                if (bp->base->level + 1 < tp->base->level) {
-                    ChatMessageFellowIsHighLevel(tp->base->name);
+                if (LevelOf(bp) + 1 < LevelOf(tp)) {
+                    ChatMessageFellowIsHighLevel(CharName(tp));
                     if (bp->CheckAction(1)) {
                         sceVu0FVECTOR r;
 
@@ -4738,6 +4753,9 @@ giveup12:
 found12:
                     tp = (ccSpcChar*)getPartyMenberChar(n);
                 }
+                int mep;
+                int tep;
+
                 mep = ccGetEquipParam(((ccSpcParam*)bp->personality)->job, ((ccSpcParam*)bp->personality)->equipment.weapon)->price;
                 tep = ccGetEquipParam(((ccSpcParam*)tp->personality)->job, ((ccSpcParam*)tp->personality)->equipment.weapon)->price;
                 if (mep < tep) {
@@ -4778,9 +4796,6 @@ found12:
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageNeutral__4ccAIFv);
-#endif
 void ccAI::ChatMessageHealPlz()
 {
     ccSpcChar* bp;
