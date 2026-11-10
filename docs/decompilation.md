@@ -3204,6 +3204,11 @@ scoring every function; each changes only the parse nodes ahead of those calls.
 `str0610` sets the effect layer's view through `SetEffLayerView`, as `str0150`
 does; with the open-coded assignment its fog call loaded its bounds in another
 order.
+The guarded `str0570` and the first frame loop of `str0580` take the same
+written-out control calls: `str0570` is then exact apart from one blur call's
+float order, which no spelling ahead of it moves. `str0350` is exact in the
+placeholder object only, because `str0570`, `str0580` and `str0581` are
+placeholders ahead of it there and absent from the compiler-only object.
 
 `ccObjPartCreate0580::Ctrl` clears its work vectors through an inline-assembly
 `sq` helper, as enesub and effect do. That statement keeps `ccSpadAlloc`'s size

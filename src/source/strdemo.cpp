@@ -1920,7 +1920,15 @@ static void Func_str0570(ccTscb* tscb)
                 break;
             }
         }
-        ectrl->Ctrl();
+        // Written out, as in Func_str0001: the shade loop's registers need the shallower inline level.
+        ectrl->bs->Ctrl();
+        ectrl->fd->Ctrl();
+        ectrl->rn->Ctrl();
+        ectrl->br->Ctrl();
+        ectrl->sd->Ctrl();
+        if (ectrl->bsn) {
+            ectrl->bsn->Ctrl();
+        }
         tscb->Breath(1);
     }
     bs->flag = 0;
@@ -2278,7 +2286,15 @@ static void Func_str0580(ccTscb* tscb)
         }
         ccLayer::active = ccs->defaultLayer;
         part->Ctrl();
-        ectrl->Ctrl();
+        // Written out, as in Func_str0001: the shade loop's registers need the shallower inline level.
+        ectrl->bs->Ctrl();
+        ectrl->fd->Ctrl();
+        ectrl->rn->Ctrl();
+        ectrl->br->Ctrl();
+        ectrl->sd->Ctrl();
+        if (ectrl->bsn) {
+            ectrl->bsn->Ctrl();
+        }
         tscb->Breath(1);
     }
     eventExTscb2 = tscb;
