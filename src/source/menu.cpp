@@ -58,6 +58,7 @@ extern float breederCamView[][4];
 extern int cmndTargetFix;
 
 void fontOnFlip();
+void ccSpcMessageOpenTreasureBox();
 ccSkillParam* ccGetSkillParam(int id);
 void fontOffFlip();
 char** ccCheckMenuFaceName(int n);
@@ -158,6 +159,14 @@ static inline void AddItemBoxCount(ccSaveData* s)
     s->itemBoxCount++;
     if (s->itemBoxCount > 10000) {
         s->itemBoxCount = 10000;
+    }
+}
+
+static inline void AddItemIdolCount(ccSaveData* s)
+{
+    s->itemIdolCount++;
+    if (s->itemIdolCount > 10000) {
+        s->itemIdolCount = 10000;
     }
 }
 
@@ -1166,7 +1175,51 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", AreaItem__10ccMenuCtrlFii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ReplaceItemMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemStatusMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemStatusMenuDisp__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemBoxMenu__10ccMenuCtrlFv);
+// Opens a treasure box; a box with its second parameter set, or one time in eight, gives the
+// better item list.
+void ccMenuCtrl::ItemBoxMenu()
+{
+    ccEntryParam* ent;
+
+    switch (proccess) {
+    case 0:
+        cmndTargetFix = 1;
+        itemNum = -1;
+        trapNum = -1;
+        if (cmndTarget) {
+            cmndTarget->EntryAffect(plw.pw, 11, 0, 0, 0);
+            ent = &((ccEntryObj*)cmndTarget)->entParam;
+            itemNum = ent->param[1];
+            trapNum = ent->param[2];
+        }
+        ccChangeCmndTarget(0);
+        waitCount = 0;
+        proccess++;
+        break;
+    case 1:
+        if (waitCount++ > 20) {
+            if (!still) {
+                bgStatus = 1;
+                mode = 0;
+                ccSleepAllThread();
+                StillOn();
+            }
+            proccess++;
+        }
+        break;
+    case 2:
+        if (trapNum >= 0 || !(rand() & 7)) {
+            itemNum = AreaItem(itemNum, 1);
+        }
+        else {
+            itemNum = AreaItem(itemNum, 0);
+        }
+        AddItemBoxCount(saveData);
+        ccSpcMessageOpenTreasureBox();
+        ChangeMenu(29);
+        break;
+    }
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit13904);
 // Opens a trapped box: reports the trap that went off, then hands over the area item.
 void ccMenuCtrl::TrapBoxMenu()
@@ -1401,7 +1454,46 @@ void ccMenuCtrl::ItemObjMenu()
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TrapObjMenu__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemIdolMenu__10ccMenuCtrlFv);
+// An item idol gives three items, shown one after another by the data drain sub menu.
+void ccMenuCtrl::ItemIdolMenu()
+{
+    ccEntryParam* ent;
+
+    switch (proccess) {
+    case 0:
+        cmndTargetFix = 1;
+        itemNum = -1;
+        if (cmndTarget) {
+            cmndTarget->EntryAffect(plw.pw, 11, 0, 0, 0);
+            ent = &((ccEntryObj*)cmndTarget)->entParam;
+            itemNum = ent->param[1];
+        }
+        ccChangeCmndTarget(0);
+        waitCount = 0;
+        proccess++;
+        break;
+    case 1:
+        if (waitCount++ > 20) {
+            if (!still) {
+                bgStatus = 1;
+                mode = 0;
+                ccSleepAllThread();
+                StillOn();
+            }
+            proccess++;
+        }
+        break;
+    case 2:
+        AddItemIdolCount(saveData);
+        ccSpcMessageOpenTreasureBox();
+        drainItemCnt = 3;
+        drainItem[2] = AreaItem(itemNum, 4);
+        drainItem[1] = AreaItem(-1, 5);
+        drainItem[0] = AreaItem(-1, 5);
+        ChangeMenu(67);
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TimeIdolMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", FountainMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", FountainMenu2__10ccMenuCtrlFv);
