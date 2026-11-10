@@ -4155,14 +4155,117 @@ void ccMenuCtrl::PresentMenuDisp()
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SellMenu__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SellMenuDisp__10ccMenuCtrlFv);
+// Adds the player's GP and, while picking an amount, the half-price total and the stock.
+void ccMenuCtrl::SellMenuDisp()
+{
+    ccMenuList* ml;
+    ccItemList itlist[40];
+    ccItemList* il;
+    int n0;
+    int n1;
+    int pr;
+
+    ItemMenuDisp();
+    ml = &menuList[menu];
+    SetItemList(0, ml->page, itlist, 0);
+    il = &itlist[ml->select];
+    menuWindow->SetColor(7);
+    menuWindow->SetAlpha(alpha);
+    menuWindow->SetPos(39.0f, 282.0f);
+    menuWindow->DispSquareW2(3, 7, 1, 0);
+    menuKanjiPr->Extract(shopStr);
+    menuKanjiPr->SetClm(16, 0, 0, 1);
+    menuKanjiPr->SetColor(7);
+    menuKanjiPr->SetAlpha(alpha);
+    menuKanjiPr->SetPos(51.0f, 298.0f);
+    menuKanjiPr->MakePacket(0, 1);
+    font->SetColor(7);
+    font->SetAlpha(alpha);
+    font->SetPos(107, 298);
+    font->MakeNum(0, 7, plw.pw->base->gold);
+    font->MakePacketStr((char*)"GP", 0);
+    if (exceptionDisp == 2) {
+        n0 = ml->x * 14 + 87;
+        n1 = (ml->select - ml->dy) * 20 + 112;
+        menuWindowPr->SetPos(n0, n1 - 16);
+        menuWindowPr->DispSquareW2(7, 2, 1, 0);
+        menuWindowPr->DispSelectCursol(n0, n1, 10, ml->select - ml->dy, alpha, 6);
+        font->SetColor(22);
+        font->SetAlpha(alpha);
+        font->SetPos(n0 + 8, n1);
+        pr = waitCount * (ccGetItemPrice(il->category, il->id) / 2);
+        if (pr > 9999999) {
+            pr = 9999999;
+        }
+        font->MakeNum(0, 7, pr);
+        font->MakePacketStr((char*)"GP", 0);
+        font->SetPos(n0 + 134, n1);
+        font->MakeNum(0, 2, waitCount);
+        menuWindow->SetPos(n0, n1 + 32);
+        menuWindow->DispSquareW2(7, 2, 0, 0);
+        menuKanjiPr->SetPos(n0 + 28, n1 + 40);
+        menuKanjiPr->MakePacket(1, 1);
+        font->SetColor(7);
+        font->SetAlpha(alpha);
+        font->SetPos(n0 + 134, n1 + 40);
+        font->MakeNum(0, 2, il->num);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", BuyMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", BuyMenuDisp__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", RecordMenu__10ccMenuCtrlFv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit19316);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", RecordMenuDisp__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemDepositMenu__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemDepositMenuDisp__10ccMenuCtrlFv);
+// Adds the amount picker: the count to deposit, then how many are stored and carried.
+void ccMenuCtrl::ItemDepositMenuDisp()
+{
+    ccMenuList* ml;
+    ccItemList itlist[40];
+    ccItemList* il;
+    int x;
+    int y;
+
+    ItemMenuDisp();
+    ml = &menuList[menu];
+    SetItemList(0, ml->page, itlist, 0);
+    il = &itlist[ml->select];
+    if (exceptionDisp == 2) {
+        x = ml->x * 14 + 87;
+        y = (ml->select - ml->dy) * 20 + 112;
+        menuWindowPr->SetColor(7);
+        menuWindowPr->SetAlpha(alpha);
+        menuKanjiPr->Extract(shopStr);
+        menuKanjiPr->SetClm(16, 0, 0, 1);
+        menuKanjiPr->SetColor(7);
+        menuKanjiPr->SetAlpha(alpha);
+        menuWindowPr->SetPos(x, y - 16);
+        menuWindowPr->DispSquareW2(7, 2, 1, 0);
+        menuWindowPr->DispSelectCursol(x, y, 10, 0, alpha, 6);
+        menuKanjiPr->SetPos(x + 12, y);
+        menuKanjiPr->MakePacket(2, 1);
+        font->SetColor(22);
+        font->SetAlpha(alpha);
+        font->SetPos(x + 136, y);
+        font->MakeNum(0, 2, waitCount);
+        menuWindowPr->SetColor(7);
+        menuWindowPr->SetAlpha(alpha);
+        font->SetColor(7);
+        font->SetAlpha(alpha);
+        menuWindowPr->SetPos(x, y + 32);
+        menuWindowPr->DispSquareW2(7, 2, 0, 0);
+        menuKanjiPr->SetPos(x + 12, y + 40);
+        menuKanjiPr->MakePacket(4, 1);
+        font->SetPos(x + 136, y + 40);
+        font->MakeNum(0, 2, saveData->GetPlItemNum(il->category, il->id));
+        menuWindowPr->SetPos(x, y + 64);
+        menuWindowPr->DispSquareW2(7, 2, 0, 0);
+        menuKanjiPr->SetPos(x + 12, y + 72);
+        menuKanjiPr->MakePacket(1, 1);
+        font->SetPos(x + 136, y + 72);
+        font->MakeNum(0, 2, il->num);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemDrawMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemDrawMenuDisp__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GateMenu__10ccMenuCtrlFv);
