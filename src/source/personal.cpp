@@ -157,6 +157,11 @@ static inline void SetMoveRun(ccAI* a, int f)
     ((ccSpcChar*)a->bodyPtr)->runFlag = f;
 }
 
+static inline ccChar* NextCmnd(ccChar* p)
+{
+    return p->cmndLink;
+}
+
 static inline int SkillAt(short* sl, int n)
 {
     return sl[n];
@@ -1553,9 +1558,7 @@ int ccAI::CheckSkillMask()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ccSkillDamageValue__FP6ccCharP6ccChari);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckSkillOtherSPC__4ccAIFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckHealSkillOtherSPC__4ccAIFi);
-#ifdef NON_MATCHING
 // Finds a boss on the field; n == 0 also accepts type-0x40 enemies that were not spawned by another.
-// Retail loads cmndEneRoot after choosing the mask but keeps this register layout.
 ccChar* ccAI::CheckBossEntry(int n)
 {
     int targetType;
@@ -1564,14 +1567,13 @@ ccChar* ccAI::CheckBossEntry(int n)
     ccChar* cmndE;
 
     result = 0;
-    cmndE = cmndEneRoot;
     if (n == 0) {
         targetType = 0xC0;
     }
     else {
         targetType = 0x80;
     }
-    while (cmndE) {
+    for (cmndE = cmndEneRoot; cmndE; cmndE = NextCmnd(cmndE)) {
         if (targetType & cmndE->base->type) {
             ep = (ccEntryObj*)cmndE;
             if ((cmndE->base->type & 0x80) || !ep->entParam.entRoot) {
@@ -1579,13 +1581,9 @@ ccChar* ccAI::CheckBossEntry(int n)
                 break;
             }
         }
-        cmndE = cmndE->cmndLink;
     }
     return result;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckBossEntry__4ccAIFi);
-#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckSolution__4ccAIFiP6ccChar);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckHealingSchedule__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckSchedule__4ccAIFv);
