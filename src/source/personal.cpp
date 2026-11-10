@@ -220,6 +220,24 @@ inline int ccEnemy::CountSkillType(int type)
     return n;
 }
 
+static inline int SendP(int name, int sender, int receiver, int priority, int delayTime, int param, void* ptr)
+{
+    ccAISysMsg* msg;
+
+    msg = ccAISys->NewMessage();
+    if (msg) {
+        msg->name = name;
+        msg->param = param;
+        msg->pointer = ptr;
+        msg->sender = sender;
+        msg->receiver = receiver;
+        msg->priority = priority;
+        msg->deliveryTime = delayTime + ccAISys->Time();
+        return ccAISys->SendMessage(msg);
+    }
+    return -1;
+}
+
 static inline ccDummyPosChunk* NaviPoint(char* name)
 {
     return (ccDummyPosChunk*)worldman->roottown->ccs->GetChunkAdrsF(name, 0);
@@ -4120,8 +4138,90 @@ int ccAI::CheckTargetConditionBySkill(ccChar* tp, int sid)
 {
     return ccCheckTargetConditionBySkill(tp, sid);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", DebuffForUnusedEnemy__4ccAIFi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", BuffForUnusedFellow__4ccAIFi);
+// Schedules skill sid, cast or from an item, on the nearest enemy that does not have it yet.
+int ccAI::DebuffForUnusedEnemy(int sid)
+{
+    int si;
+    int iid;
+    int nm;
+    int m;
+    ccChar* p;
+
+    si = 0;
+    if (CheckSkillList(sid) && ccSkillCostCheck(bodyPtr, sid)) {
+        si = 1;
+    }
+    iid = SearchItemListBySkill(sid);
+    if (iid != -1) {
+        si = 2;
+    }
+    if (si) {
+        p = SearchDebuffUnusedEnemy(sid);
+        if (!p) {
+            return 0;
+        }
+        if (si == 1) {
+            nm = 0x60000;
+            if (ccAISys->SearchHistoryMessageP(nm, sid, 90, p) || ccAISys->SearchQueuedP(nm, sid, p)) {
+                return 0;
+            }
+            m = ((ccSpcChar*)bodyPtr)->CheckSysMsgID();
+            SendP(nm, m, m, 0, 30, sid, p);
+        }
+        else if (si == 2) {
+            nm = 0x70000;
+            if (ccAISys->SearchHistoryMessageP(nm, iid, 180, p) || ccAISys->SearchQueuedP(nm, iid, p)) {
+                return 0;
+            }
+            m = ((ccSpcChar*)bodyPtr)->CheckSysMsgID();
+            SendP(nm, m, m, 0, 30, iid, p);
+        }
+        return 1;
+    }
+    return 0;
+}
+// As DebuffForUnusedEnemy, for the nearest ally.
+int ccAI::BuffForUnusedFellow(int sid)
+{
+    int si;
+    int iid;
+    int nm;
+    int m;
+    ccChar* p;
+
+    si = 0;
+    if (CheckSkillList(sid) && ccSkillCostCheck(bodyPtr, sid)) {
+        si = 1;
+    }
+    iid = SearchItemListBySkill(sid);
+    if (iid != -1) {
+        si = 2;
+    }
+    if (si) {
+        p = SearchBuffUnusedFellow(sid);
+        if (!p) {
+            return 0;
+        }
+        if (si == 1) {
+            nm = 0x60000;
+            if (ccAISys->SearchHistoryMessageP(nm, sid, 90, p) || ccAISys->SearchQueuedP(nm, sid, p)) {
+                return 0;
+            }
+            m = ((ccSpcChar*)bodyPtr)->CheckSysMsgID();
+            SendP(nm, m, m, 0, 30, sid, p);
+        }
+        else if (si == 2) {
+            nm = 0x70000;
+            if (ccAISys->SearchHistoryMessageP(nm, iid, 180, p) || ccAISys->SearchQueuedP(nm, iid, p)) {
+                return 0;
+            }
+            m = ((ccSpcChar*)bodyPtr)->CheckSysMsgID();
+            SendP(nm, m, m, 0, 30, iid, p);
+        }
+        return 1;
+    }
+    return 0;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SelectAttackSkill__4ccAIFP6ccChar);
 int ccAI::CheckSkillMask()
 {
