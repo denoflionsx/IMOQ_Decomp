@@ -5389,7 +5389,8 @@ ccEffect* effSmmonsFragment(float* p, float* r, float v, int num, int atr)
     return eff;
 }
 #ifdef NON_MATCHING
-// The effSmokeLeaf call's float-argument order follows that callee's compiled registers.
+// The effSmokeLeaf and effSmokeSmoke calls load their two float arguments in the other order. The order follows
+// uninitialised parser state under each literal, not the callee or the spelling of the call.
 ccEffect* effPhysicalSkillHitShockWave(float* p, int atr)
 {
     ccEffect* eff;
