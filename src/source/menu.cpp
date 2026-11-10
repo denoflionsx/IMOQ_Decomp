@@ -148,6 +148,19 @@ void ccThEquipMenu(ccTscb* tsm);
 char* ccGetItemComment(int category, int id);
 ccChar* ccCheckTargetTypeId(int type, int id);
 int ccCheckVoiceGrp(int id);
+void ccChangeEquipment(ccEquipment* eq, short* sl, int ca, int id, ccSpcParam* b);
+void ccSetBeffToCondition(ccCondition* con, ccBattleEffect* beff);
+void ccAddParamElement(ccCharParamElement* d, ccCharParamElement* s, int max, int min);
+ccEquipmentParam* ccGetEquipHeadParam(int id);
+ccEquipmentParam* ccGetEquipBodyParam(int id);
+ccEquipmentParam* ccGetEquipArmParam(int id);
+ccEquipmentParam* ccGetEquipLegParam(int id);
+ccEquipmentParam* ccGetEquipWeapon1Param(int id);
+ccEquipmentParam* ccGetEquipWeapon2Param(int id);
+ccEquipmentParam* ccGetEquipWeapon3Param(int id);
+ccEquipmentParam* ccGetEquipWeapon4Param(int id);
+ccEquipmentParam* ccGetEquipWeapon5Param(int id);
+ccEquipmentParam* ccGetEquipWeapon6Param(int id);
 void ccSkillRequest(ccChar* cp, ccChar* tp, int id);
 void ccThStrParty(ccTscb* tsm);
 void ccSpcMessageOpenTreasureBox();
@@ -2763,7 +2776,138 @@ void ccThEquipMenu(ccTscb* tsm)
         tsm->Breath(1);
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ccEquipChangeMenuSub__FiP11ccConditionP18ccCharParamElementPsii);
+// Previews equipping item id of category ca on character n: the resulting equipment effects,
+// parameters and skills. skl receives (skill, colour) pairs: kept, lost, then gained.
+void ccEquipChangeMenuSub(int n, ccCondition* con, ccCharParamElement* elm, short* skl, int ca, int id)
+{
+    ccSpcParam* b = SpcOf(saveData, n);
+    ccEquipment eq = b->equipment;
+    short* sl = SkillListOf(saveData, n);
+    short sln[20];
+    int i;
+    int sn;
+    ccEquipmentParam* eqp;
+    ccCharParamElement tune;
+
+    for (i = 0; i < 20; i++) {
+        sln[i] = sl[i];
+        skl[i * 2] = -1;
+    }
+    ccChangeEquipment(&eq, sln, ca, id, b);
+    sn = 0;
+    {
+        int i;
+        int j;
+
+        for (i = 0; i < 20; i++) {
+            if (sl[i] > 0) {
+                skl[sn * 2] = sl[i];
+                skl[sn * 2 + 1] = 23;
+                for (j = 0; j < 20; j++) {
+                    if (sl[i] == sln[j]) {
+                        skl[sn * 2 + 1] = 7;
+                        break;
+                    }
+                }
+                sn++;
+                if (sn >= 20) {
+                    break;
+                }
+            }
+        }
+    }
+    {
+        int i;
+        int df;
+        int j;
+
+        for (i = 0; i < 20; i++) {
+            if (sln[i] > 0) {
+                df = 0;
+                for (j = 0; j < 20; j++) {
+                    if (sln[i] == sl[j]) {
+                        df = 1;
+                        break;
+                    }
+                }
+                if (!df) {
+                    skl[sn * 2] = sln[i];
+                    skl[sn * 2 + 1] = 20;
+                    sn++;
+                    if (sn >= 20) {
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    con->drainHP = 0;
+    con->drainSP = 0;
+    con->critical = 0;
+    con->dying = 0;
+    con->invincible = 0;
+    eqp = ccGetEquipHeadParam(eq.head);
+    ccSetBeffToCondition(con, &eqp->beff);
+    eqp = ccGetEquipBodyParam(eq.body);
+    ccSetBeffToCondition(con, &eqp->beff);
+    eqp = ccGetEquipArmParam(eq.arm);
+    ccSetBeffToCondition(con, &eqp->beff);
+    eqp = ccGetEquipLegParam(eq.leg);
+    ccSetBeffToCondition(con, &eqp->beff);
+    switch (b->job) {
+    case 0:
+        eqp = ccGetEquipWeapon1Param(eq.weapon);
+        break;
+    case 1:
+        eqp = ccGetEquipWeapon2Param(eq.weapon);
+        break;
+    case 2:
+        eqp = ccGetEquipWeapon3Param(eq.weapon);
+        break;
+    case 3:
+        eqp = ccGetEquipWeapon4Param(eq.weapon);
+        break;
+    case 4:
+        eqp = ccGetEquipWeapon5Param(eq.weapon);
+        break;
+    case 5:
+        eqp = ccGetEquipWeapon6Param(eq.weapon);
+        break;
+    }
+    ccSetBeffToCondition(con, &eqp->beff);
+    *elm = b->elm;
+    eqp = ccGetEquipHeadParam(eq.head);
+    tune = eqp->elm;
+    eqp = ccGetEquipBodyParam(eq.body);
+    ccAddParamElement(&tune, &eqp->elm, 999, -999);
+    eqp = ccGetEquipLegParam(eq.leg);
+    ccAddParamElement(&tune, &eqp->elm, 999, -999);
+    eqp = ccGetEquipArmParam(eq.arm);
+    ccAddParamElement(&tune, &eqp->elm, 999, -999);
+    switch (b->job) {
+    case 0:
+        eqp = ccGetEquipWeapon1Param(eq.weapon);
+        break;
+    case 1:
+        eqp = ccGetEquipWeapon2Param(eq.weapon);
+        break;
+    case 2:
+        eqp = ccGetEquipWeapon3Param(eq.weapon);
+        break;
+    case 3:
+        eqp = ccGetEquipWeapon4Param(eq.weapon);
+        break;
+    case 4:
+        eqp = ccGetEquipWeapon5Param(eq.weapon);
+        break;
+    case 5:
+        eqp = ccGetEquipWeapon6Param(eq.weapon);
+        break;
+    }
+    ccAddParamElement(&tune, &eqp->elm, 999, -999);
+    ccAddParamElement(elm, &tune, 999, -999);
+    ccAddParamElement(elm, &b->temp, 999, -999);
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", EquipStatusMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", EquipStatusMenuDisp__10ccMenuCtrlFv);
 void ccMenuCtrl::PartyMenu()
