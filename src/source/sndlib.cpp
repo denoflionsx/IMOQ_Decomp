@@ -1408,6 +1408,8 @@ void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
     }
 }
 
+#ifdef NON_MATCHING
+// Matches only with the labeled FAKEMATCH helper copies.
 // FAKEMATCH: these copies of ccSeOn and ccSeOnNote keep a dead store on the busy path, which
 // preserves retail's branch through the inlined exit.
 static inline void SeOnEv(int code)
@@ -1471,6 +1473,9 @@ void ccSndEvRequest(int cmd, int param1, int param2, int param3)
         break;
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccSndEvRequest__Fiiii);
+#endif
 
 INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2802);
 INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2803);
