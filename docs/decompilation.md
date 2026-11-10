@@ -3244,9 +3244,9 @@ an unsigned-short bitfield view narrows the update to a byte access.
 ### Dungeon integration
 
 `source/dungeon.cpp` reconstructs all 54 native bodies. Its partial integration
-links 44 compiler-exact functions and retains 10 guarded drafts. Both the
+links 45 compiler-exact functions and retains 9 guarded drafts. Both the
 compiler-only object and the mwccgap placeholder compilation preserve those
-44 matches. Menu's `panelFlashTbl` color words are marked non-referencing; one
+45 matches. Menu's `panelFlashTbl` color words are marked non-referencing; one
 aliased the address of a palette-list initializer the compiler now emits. The 31
 room catalogs (`ROOM_INFO x[23]`) and the 13 fog tables (`float x[36]`) are C
 definitions generated from the retail words; linked code needs their type, and a
@@ -3287,6 +3287,12 @@ and `ret` and `texp` are dead copies of the minimap result and the texture data.
 A zero-valued float argument takes its `hascall` byte from the first `0.0f`
 constant of the same value earlier in the block, which the optimizer clones into
 the call; in `SetRoom` each arm's fog call follows its `rpos[2] = 0.0f` node.
+
+A local assigned straight from a call result is coalesced into `v0` and leaves the
+interference graph. `ShowMap` converts its second cell index with the `ToBlock`
+inline inside the cell expression, so the declared `i` is only the pixel-loop
+counter and stays a node; `this` then keeps 25 neighbors through the last
+simplify pass and is colored first, taking `s0` as in retail.
 
 `DUNGEON::SetLight`'s draft is structurally exact and reproduces retail's DWARF
 locals; 37 saved-register differences remain. Its retail-only locals are dead

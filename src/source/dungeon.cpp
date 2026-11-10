@@ -8009,12 +8009,6 @@ void DUNGEON::GetRoom2DPos(int* pos2d)
     pos2d[2] = size;
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9178);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9179);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9180);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9181);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9182);
-#ifdef NON_MATCHING
 // Block indices of two map-space offsets; retail discards them. Its arguments are evaluated before either
 // conversion, x last. Inferred inline; the name is ours.
 static inline void MapBlock(float y, float x)
@@ -8024,6 +8018,12 @@ static inline void MapBlock(float y, float x)
 
     i = (int)(x / 750.0f);
     j = (int)(y / 750.0f);
+}
+
+// Map block index of a world coordinate. Inferred inline; the name is ours.
+static inline int ToBlock(float v)
+{
+    return (int)(v / 750.0f);
 }
 
 int DUNGEON::ShowMap()
@@ -8044,16 +8044,10 @@ int DUNGEON::ShowMap()
     sceVu0CopyVector(p, plw.pw->pos);
     MapBlock(30000.0f + -1.0f * p[1], 30000.0f + p[0]);
     now = (int)(p[0] / 750.0f);
-    i = (int)(p[1] / 750.0f);
-    here = realmap[level][now][i].here;
+    here = realmap[level][now][ToBlock(p[1])].here;
     DeleteRoom(level, here);
     tex = (ccTexChunk*)ccs->GetChunkAdrsF("TEX_xdsmap02", 0);
-    if (tex->bltData) {
-        texp = (unsigned char*)tex->bltData->dataAdrs;
-    }
-    else {
-        texp = 0;
-    }
+    texp = TextureDataOf(tex);
     for (now = 0; now < 15; now++) {
         if (animIdx[level][now].info && !minimap[level][now].flag) {
             SetRoom(level, now);
@@ -8083,9 +8077,6 @@ int DUNGEON::ShowMap()
     SetRoom(level, here);
     return 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", ShowMap__7DUNGEONFv);
-#endif
 
 int DUNGEON::CheckEntryCircle(int lvl, int idx)
 {
