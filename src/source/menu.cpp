@@ -2355,7 +2355,128 @@ void ccMenuCtrl::SystemMenu()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ChatMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ChatMenuDisp__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ChatMenu1__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ChatMenu2__10ccMenuCtrlFv);
+// Picks the skill a party member is ordered to use.
+void ccMenuCtrl::ChatMenu2()
+{
+    ccMenuList* ml;
+    short sl[20];
+    int i;
+    int y;
+    ccChar* cmnd;
+    short* sl0;
+    int x;
+    ccMsgData m;
+    ccSkillParam* skp;
+
+    ml = &menuList[menu];
+    y = 0;
+    cmnd = 0;
+    for (i = 1; i < 3; i++) {
+        cmnd = ccPartyManager.memberChar[i];
+        if (cmnd) {
+            if (chatMember == y) {
+                break;
+            }
+            y++;
+        }
+    }
+    switch (proccess) {
+    case 0:
+        if (!cmnd) {
+            BackMenu();
+            break;
+        }
+        sl0 = SkillListOf(saveData, cmnd->base->id);
+        y = 0;
+        for (i = 0; i < 20; i++) {
+            if (sl0[i] >= 0) {
+                y++;
+            }
+        }
+        if (y <= 0) {
+            OpenInfo1(chatMenuWarn[0]);
+            proccess = 11;
+            break;
+        }
+        exceptionDisp = 1;
+        ml->pageNum = 5;
+        menuStatus = 1;
+        bgStatus = 1;
+        if (ml->page >= ml->pageNum) {
+            ml->page = ml->pageNum - 1;
+        }
+        if (ml->page < 0) {
+            ml->page = 0;
+        }
+        SetSkillList(cmnd->base->id, ml->page, sl, 1);
+        proccess++;
+        break;
+    case 1:
+        x = ml->page;
+        SelectScr(ml->pageNum, 0, 0);
+        if (x != ml->page) {
+            kanjiAlpha = 0;
+        }
+        SetSkillList(cmnd->base->id, ml->page, sl, 1);
+        {
+            int i;
+
+            i = OkCancelPush();
+            if (i == saveData->assignPADcancel) {
+                BackMenu();
+                break;
+            }
+            if (i == saveData->assignPADok) {
+                if (sl[ml->select] >= 0) {
+                    if (ccGetSkillParam(sl[ml->select])->cost > SPOf(cmnd)) {
+                        menuStatus = 3;
+                        waitCount = 1;
+                        proccess = 10;
+                    }
+                    else {
+                        chatSkill = sl[ml->select];
+                        ChangeMenu(73);
+                        break;
+                    }
+                }
+            }
+        }
+        m.emode = 0x100;
+        if (sl[ml->select] >= 0) {
+            skp = ccGetSkillParam(sl[ml->select]);
+            m.str[0] = skp->name;
+            m.str[1] = ccKanjiStrSeparate(skp->str, 0);
+            m.str[2] = ccKanjiStrSeparate(skp->str, 1);
+            m.str[3] = ccKanjiStrSeparate(skp->str, 2);
+        }
+        else {
+            m.str[0] = 0;
+            m.str[1] = 0;
+            m.str[2] = 0;
+            m.str[3] = 0;
+        }
+        ccMsg->DispMsg(&m, 0);
+        break;
+    case 10:
+        if (!menuStatus) {
+            OpenInfo1(ccKanjiStrSeparate(skillMenuHelp[waitCount], 0));
+            proccess++;
+        }
+        break;
+    case 11:
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 12:
+        if (waitCount++ > 6) {
+            BackMenu();
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ChatMenu3__10ccMenuCtrlFv);
 // The player's skill list. Data drain skills get the gauge and their own refusals.
 void ccMenuCtrl::SkillMenu()
