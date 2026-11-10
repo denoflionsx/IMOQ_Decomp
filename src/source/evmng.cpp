@@ -615,13 +615,30 @@ inline void SetBgColor(ccSystem* sys, unsigned int color)
     *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
 }
 
-// Inferred inline phase-control API. The name is ours.
+// Inferred registration-count update; the name is ours.
+static inline void AddRegistNpcNum(ccEvent* event, int num)
+{
+    event->registNpcNum += num;
+}
+
+// Inferred indexed event-record accessors; the names are ours.
+static inline ccEvEntry* EventEntry(ccEvent* event, int index)
+{
+    return &event->entry[index];
+}
+
+static inline ccEvEntryMc* EventEntryMc(ccEvent* event, int index)
+{
+    return &event->entryMc[index];
+}
+
 // Inferred event registration setter; the name is ours.
 static inline void SetRegistNpc(ccEvent* event, int index, int id)
 {
     event->registNpc[index] = id;
 }
 
+// Inferred inline phase-control API. The name is ours.
 static inline void SetEnablePhase(ccEvent* event, int phase)
 {
     event->enablePhase = phase;
@@ -7144,7 +7161,6 @@ static void ccEntryRandomNpc()
 
 INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit6765);
 
-#ifdef NON_MATCHING
 void ccRegisterEventMng(int flag)
 {
     ccInitRegisterAll();
@@ -7171,7 +7187,7 @@ void ccRegisterEventMng(int flag)
     case 0: {
         int de = 0;
         for (int i = 0; i < 16; i++) {
-            ccEvEntry* ent = &eventMng->entry[i];
+            ccEvEntry* ent = EventEntry(eventMng, i);
             int t = ent->type;
             if (t != -1 && (t & 0x40)) {
                 de = 1;
@@ -7187,7 +7203,7 @@ void ccRegisterEventMng(int flag)
     ccRegisterRegularGimmick();
     ccRegisterRegularNpc();
     for (int i = 0; i < 16; i++) {
-        ccEvEntry* ent = &eventMng->entry[i];
+        ccEvEntry* ent = EventEntry(eventMng, i);
         if (ent->type != -1) {
             int t = 1 << ent->type;
             if (t & 7) {
@@ -7210,23 +7226,21 @@ void ccRegisterEventMng(int flag)
         }
     }
     for (int i = 0; i < 16; i++) {
-        ccEvEntryMc* ent = &eventMng->entryMc[i];
+        ccEvEntryMc* ent = EventEntryMc(eventMng, i);
         if (ent->type != -1) {
-            int lid = ent->code;
             if (ent->type == 0) {
+                int lid = ent->code;
                 ccRegisterEnemyOne(lid);
             }
             else if (ent->type == 1) {
+                int lid = ent->code;
                 ccRegisterGimmick(lid);
             }
         }
     }
-    eventMng->registNpcNum += ccSpcManager.registryNum;
+    AddRegistNpcNum(eventMng, ccSpcManager.registryNum);
     ccRegisterRandomNpc(eventMng->registNpcNum);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", ccRegisterEventMng__Fi);
-#endif
 
 static void ccRegisterDifficultyEnemy()
 {

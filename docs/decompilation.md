@@ -3258,7 +3258,7 @@ constructor's inline definition is kept separate from the shared class declarati
 
 `source/evmng.cpp` reconstructs all 51 native bodies, including the event
 condition reader and the 166-command execution loop. Its partial integration
-links 38 compiler-exact functions (10,496 retail bytes) and retains 13 guarded
+links 39 compiler-exact functions (11,172 retail bytes) and retains 12 guarded
 drafts. Compiler-only and mwccgap placeholder comparisons independently
 preserve the selected matches. The linked main image also matches retail.
 
@@ -3344,3 +3344,9 @@ temporary lifetimes in the clear-count loop and crisis flag write.
 Random NPC registration uses an inferred indexed `SetRegistNpc` setter. Its
 name is ours; the inline boundary preserves the manager/value evaluation order
 for both clearing slots and storing a selected NPC.
+
+The registration manager uses inferred indexed event-record accessors and a
+registration-count updater; these names are ours. The monster code is read
+inside each type branch, retaining the native load position. The final count
+update consumes the SPC count before reading the event manager count, as in
+the native code. Its field-dispatch jump table is now source-owned.
