@@ -23,7 +23,7 @@ public:
         Init(0);
     }
     void Init(ccCamChunk* chunk);
-#ifdef LIBCCS2_IMPL
+#if defined(LIBCCS2_IMPL) || defined(LIBCCS_IMPL)
     ccCam(ccCamChunk* chunk)
     {
         Init(chunk);
