@@ -6531,6 +6531,8 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7309_6F9C28);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7310);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7311);
 
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lit7095);
+#ifdef NON_MATCHING
 void DUNGEON::SetDoor(int lvl, int idx)
 {
     int i;
@@ -6672,11 +6674,10 @@ void DUNGEON::SetDoor(int lvl, int idx)
             if (result.num >= 4) {
                 gDist[3] = ccGetDist(nxtRoomPos, doorPos[3]);
             }
+            // Retail keeps an unconditional branch over this else arm and the last one; the then arms that
+            // leave it are not recovered.
             minA = 0;
-            if (gDist[0] < gDist[1]) {
-                minA = 0;
-            }
-            else {
+            if (!(gDist[0] < gDist[1])) {
                 minA = 1;
             }
             if (gDist[2] < gDist[3]) {
@@ -6685,10 +6686,7 @@ void DUNGEON::SetDoor(int lvl, int idx)
             else {
                 minB = 3;
             }
-            if (gDist[minA] < gDist[minB]) {
-                minB = minA;
-            }
-            else {
+            if (!(gDist[minA] < gDist[minB])) {
                 minA = minB;
             }
             coord = (ccCoord*)result.tbl[minA].adrs;
@@ -6707,6 +6705,9 @@ void DUNGEON::SetDoor(int lvl, int idx)
         }
     }
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", SetDoor__7DUNGEONFii);
+#endif
 
 void DUNGEON::CloseDoor2(int, int)
 {
@@ -7727,7 +7728,7 @@ int DUNGEON::MakeMiniMap(int here)
 void DUNGEON::DrawEff()
 {
     int i;
-    int flag = 0;
+    int flag;
 
     for (i = 0; i < 60; i++) {
         if (fire[i]) {
