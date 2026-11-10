@@ -790,13 +790,18 @@ static inline void SkipSpecification(ExceptionInfo* info)
     info->action = p + count * 4;
 }
 
-#ifdef NON_MATCHING
 void __ThrowHandler(ThrowContext* context)
 {
     ExceptionInfo info;
-    unsigned int target;
-    int catchOffset;
+    struct {
+        const char* type;
+        unsigned int target;
+        int catchOffset;
+    } catchblock;
     long offset;
+    char* handler;
+    char* data;
+    CatchInfo* caught;
 
     FindExceptionRecord(context->pc, &info);
     if (!info.unwind) {
@@ -809,27 +814,28 @@ void __ThrowHandler(ThrowContext* context)
     else {
         context->recent = 0;
     }
-    char* handler = FindExceptionHandler(context, &info, &offset);
-    const char* catchType = (const char*)ReadUnalignedWord(handler + 1);
-    char* data = __DecodeUnsignedNumber(handler + 5, &target);
-    __DecodeSignedNumber(data, &catchOffset);
+    handler = FindExceptionHandler(context, &info, &offset);
+    data = handler;
+    data = DecodeAddress(data + 1, (void**)&catchblock.type);
+    catchblock.type = catchblock.type ? catchblock.type : 0;
+    data = __DecodeUnsignedNumber(data, &catchblock.target);
+    __DecodeSignedNumber(data, &catchblock.catchOffset);
     UnwindStack(context, &info, handler);
-    CatchInfo* caught = (CatchInfo*)(context->frame + catchOffset);
+    caught = (CatchInfo*)(context->frame + (long)catchblock.catchOffset);
+    // long is 64-bit here; the adjustment is applied to 32-bit pointer words.
+    long adj = offset;
     caught->object = context->object;
     caught->type = context->type;
     caught->destructor = context->destructor;
     if (*context->type == '*') {
         caught->adjusted = &caught->pointerValue;
-        caught->pointerValue = (char*)*(void**)context->object + offset;
+        *(int*)&caught->pointerValue = *(int*)context->object + adj;
     }
     else {
-        caught->adjusted = (char*)context->object + offset;
+        caught->adjusted = (char*)context->object + adj;
     }
-    __TransferControl(context, &info, info.function + target);
+    __TransferControl(context, &info, info.function + catchblock.target);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/mw/runtime", __ThrowHandler__FP12ThrowContext);
-#endif
 
 // Whether the thrown type appears in an exception specification's type list. The name is ours.
 static inline int IsSpecifiedType(const char* type, char* specs, unsigned int* count)
