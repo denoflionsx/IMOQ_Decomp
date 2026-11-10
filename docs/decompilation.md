@@ -4083,3 +4083,8 @@ Its item-grant command uses the recorded `ccChar* spc` and includes the lookup
 in the grant condition before falling back to saved inventory. Menu forbid,
 target, panel, and map writes use the setters already proven in `MenuBan` and
 `MenuClr`.
+
+The event manager's merchant and town-NPC views retain the full field layouts
+shared with matched `merchan` and `rtownnpc` code and retail DWARF. The town NPC
+embeds the existing `ccNavi` and the two-short `ccRtpcGroup`. Size checks retain
+the native `0x210` and `0x2f0` layouts. The field recovery leaves code unchanged.
