@@ -3,11 +3,18 @@
 #include "source/calc.h"
 #include "source/ccSaveData.h"
 #include "source/common.h"
+#include "source/entctrl.h"
 #include "source/gamectrl.h"
+#include "source/player.h"
 #include "source/spcchar.h"
+#include "system/libhit.h"
+#include "math.h"
+
+extern ccChar* cmndEneRoot;
 
 int ccCheckTargetConditionBySkill(ccChar* tp, int sid);
 void ccSkillRequest(ccChar* p, ccChar* tp, int sid);
+int ccSkillCheckType(int id);
 int ccAISysMsgEntry(ccAI* a, ccAIEntry* p);
 void ccAISysMsgWithdrawal(int id);
 
@@ -123,7 +130,19 @@ int ccAI::TownNavigatorPos(float* start, float* goal)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", MoveP2P__4ccAIFPfPfi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", DistanceToTarget__4ccAIFP6ccChar);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", DirectionOfTarget__4ccAIFP6ccChar);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SetTargetPosDirc__4ccAIFPf);
+void ccAI::SetTargetPosDirc(float* tp)
+{
+    sceVu0FVECTOR ap;
+    sceVu0FVECTOR bp;
+
+    ccTransPosW2P(bp, tp);
+    sceVu0CopyVector(ap, bodyPtr->posP);
+    sceVu0SubVector(ap, bp, ap);
+    dircTg = atan2f(ap[0], -ap[1]);
+    sceVu0CopyVector(ap, bodyPtr->dirc);
+    ap[2] = dircTg;
+    sceVu0CopyVector(bodyPtr->dirc, ap);
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", Greeting__4ccAIFP6ccChari);
 void ccAI::ManualMode()
 {
@@ -136,7 +155,22 @@ void ccAI::ManualMode()
     remoteCmd = 0;
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SetRemoteCmd__4ccAIFi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SetGoalPos__4ccAIFPfi);
+void ccAI::SetGoalPos(float* v, int t)
+{
+    sceVu0FVECTOR pos;
+
+    switch (t) {
+    case 0:
+        gPoint = -1;
+        break;
+    case 1:
+        sceVu0CopyVector(pos, bodyPtr->pos);
+        navi.RouteSearchByMap(pos, v);
+        gPoint = -2;
+        break;
+    }
+    sceVu0CopyVector(gPos, v);
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", RequestChatCmd__4ccAIFiP6ccChari);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommandFulfilCheck__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommand__4ccAIFv);
@@ -168,10 +202,15 @@ int ccAI::CheckTarget(ccChar* tp)
 {
     return ccCheckTarget(tp);
 }
-// Inferred inline API; the name is ours.
+// Inferred inline APIs; the names are ours.
 static inline short* SkillListOf(ccSaveData* s, int id)
 {
     return s->skillList[id];
+}
+
+static inline ccItemList* ItemListOf(ccSaveData* s, int id)
+{
+    return s->itemList[id];
 }
 
 int ccAI::CheckSkillList(int skillID)
@@ -189,7 +228,25 @@ int ccAI::CheckSkillList(int skillID)
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckSkillList2__4ccAIFii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckBuffSkillListNum__4ccAIFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckDebuffSkillListNum__4ccAIFv);
+int ccAI::CheckDebuffSkillListNum()
+{
+    int i;
+    int j;
+    int result;
+    short* sl;
+
+    result = 0;
+    sl = SkillListOf(saveData, bodyPtr->base->id);
+    for (i = 0; i < 20; i++) {
+        if (sl[i] != -1) {
+            j = ccSkillCheckType(sl[i]);
+            if (j == -2) {
+                result++;
+            }
+        }
+    }
+    return result;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckHealHpSkill__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckHealParty__4ccAIFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchHealSkill__4ccAIFP6ccChar);
@@ -207,7 +264,23 @@ int ccAI::CheckUsableItem(int itemID)
     }
     return 0;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckItemList__4ccAIFi);
+int ccAI::CheckItemList(int itemID)
+{
+    int i;
+    int c;
+    int n;
+    ccItemList* il;
+
+    n = itemID & 0xFFFF;
+    c = itemID >> 16;
+    il = ItemListOf(saveData, bodyPtr->base->id);
+    for (i = 0; i < 40; i++) {
+        if (c == il[i].category && n == il[i].id) {
+            return il[i].num;
+        }
+    }
+    return 0;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckItemList2__4ccAIFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ConsumeItemList__4ccAIFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchItemListBySkill__4ccAIFi);
@@ -248,7 +321,30 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SendMessage__10ccAISystemFP
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchHistoryMessage__10ccAISystemFUii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchHistoryMessageP__10ccAISystemFUiiiPv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CalcEstimateDamage__10ccAISystemFP6ccChari);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", DeleteDelayMessage__10ccAISystemFUiUsUs);
+// Retail calls this from ccAISysMsgDeleteDelay; MWCC would expand it there.
+#pragma dont_inline on
+// Cancels queued messages matching the name; 0xFFFF matches any sender or receiver.
+int ccAISystem::DeleteDelayMessage(unsigned int n, unsigned short s, unsigned short r)
+{
+    int i;
+    int num;
+
+    num = 0;
+    for (i = 0; i < 16; i++) {
+        if (msgBuff[i].state) {
+            if (msgBuff[i].name == n) {
+                if (s == 0xFFFF || msgBuff[i].sender == s) {
+                    if (r == 0xFFFF || msgBuff[i].receiver == r) {
+                        msgBuff[i].state = 0;
+                        num++;
+                    }
+                }
+            }
+        }
+    }
+    return num;
+}
+#pragma dont_inline reset
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ccThAISystem__FPv);
 void ccThAISystemDelete(void*)
 {
@@ -365,7 +461,39 @@ int ccAI::CheckSkillMask()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ccSkillDamageValue__FP6ccCharP6ccChari);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckSkillOtherSPC__4ccAIFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckHealSkillOtherSPC__4ccAIFi);
+#ifdef NON_MATCHING
+// Finds a boss on the field; n == 0 also accepts type-0x40 enemies that were not spawned by another.
+// Retail loads cmndEneRoot after choosing the mask but keeps this register layout.
+ccChar* ccAI::CheckBossEntry(int n)
+{
+    int targetType;
+    ccEntryObj* ep;
+    ccChar* result;
+    ccChar* cmndE;
+
+    result = 0;
+    cmndE = cmndEneRoot;
+    if (n == 0) {
+        targetType = 0xC0;
+    }
+    else {
+        targetType = 0x80;
+    }
+    while (cmndE) {
+        if (targetType & cmndE->base->type) {
+            ep = (ccEntryObj*)cmndE;
+            if ((cmndE->base->type & 0x80) || !ep->entParam.entRoot) {
+                result = cmndE;
+                break;
+            }
+        }
+        cmndE = cmndE->cmndLink;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckBossEntry__4ccAIFi);
+#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckSolution__4ccAIFiP6ccChar);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckHealingSchedule__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckSchedule__4ccAIFv);
@@ -376,7 +504,20 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", HealSPC__4ccAIFP6ccCharf);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", HealPlzNormalMode__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", HealPlzBattleMode__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckGoalBeaconPos__4ccAIFPf);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckEyeLineToTarget__4ccAIFP6ccChar);
+// Casts a ray between the two characters at three quarters of this character's height.
+float ccAI::CheckEyeLineToTarget(ccChar* tp)
+{
+    sceVu0FVECTOR a;
+    sceVu0FVECTOR b;
+    float d;
+
+    sceVu0CopyVector(a, bodyPtr->pos);
+    sceVu0CopyVector(b, tp->pos);
+    a[2] += 0.75f * bodyPtr->base->height;
+    b[2] = a[2];
+    d = ccHitCheckLM(a, b, 8);
+    return d;
+}
 char* getAttributeStr(int atype, int sw)
 {
     if (atype < 2) {
