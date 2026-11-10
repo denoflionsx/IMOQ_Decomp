@@ -3591,7 +3591,148 @@ void ccThPartyAdd(ccTscb* tsm)
         tsm->Breath(1);
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PartyOutMenu__10ccMenuCtrlFv);
+// Picks one member to dismiss, confirms, and plays their parting line.
+void ccMenuCtrl::PartyOutMenu()
+{
+    ccMenuList* ml;
+    char str[177];
+    int i;
+    int y;
+    int id;
+
+    ml = &menuList[menu];
+    switch (proccess) {
+    case 0:
+        ml->disp = 4;
+        if (ccPartyManager.num < 2) {
+            OpenInfo2(ccKanjiStrSeparate(partyMenuWarn[1], 0), ccKanjiStrSeparate(partyMenuWarn[1], 1));
+            proccess = 10;
+        }
+        else {
+            ml->index = 0;
+            proccess++;
+        }
+        break;
+    case 1:
+        panelStatus = 1;
+        menuStatus = 1;
+        ml->disp = 7;
+        ml->select = ml->index;
+        ml->y = 0;
+        str[0] = 0;
+        for (i = 1; i < 3; i++) {
+            if (ccPartyManager.memberID[i] != -1) {
+                ccKanjiStrcat(str, CharName(ccPartyManager.memberChar[i]), 16);
+                ml->y++;
+            }
+        }
+        menuKanji->Extract(str);
+        proccess++;
+        break;
+    case 2:
+        Select(0, 0, 0);
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            panelStatus = 3;
+            BackMenu();
+        }
+        else if (i == saveData->assignPADok) {
+            y = 0;
+            for (i = 1; i < 3; i++) {
+                if (ccPartyManager.memberID[i] != -1) {
+                    if (y == ml->select) {
+                        ml->page = i;
+                    }
+                    y++;
+                }
+            }
+            ml->index = ml->select;
+            panelStatus = 3;
+            menuStatus = 3;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess++;
+        }
+        break;
+    case 3:
+        if (!menuStatus) {
+            proccess++;
+        }
+        break;
+    case 4:
+        menuStatus = 1;
+        ml->disp = 11;
+        ml->x = 6;
+        ml->y = 2;
+        ml->select = 0;
+        SetKanji(menuKanji, dialogDefault);
+        strcpy(str, ccKanjiStrSeparate(partyOutMenuInfo[0], 0));
+        strcat(str, ccPartyManager.memberChar[ml->page]->base->name);
+        strcat(str, ccKanjiStrSeparate(partyOutMenuInfo[0], 1));
+        OpenInfo1(str);
+        menuWindow->InitCursol(1);
+        menuWindowPr->InitCursol(1);
+        proccess++;
+        break;
+    case 5:
+        Select(0, 0, 0);
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            menuStatus = 3;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            ccMsg->Close();
+            proccess++;
+        }
+        else if (i == saveData->assignPADok) {
+            menuStatus = 3;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            ccMsg->Close();
+            if (ml->select == 1) {
+                proccess++;
+            }
+            else {
+                panelStatus = 3;
+                proccess = 20;
+            }
+        }
+        break;
+    case 6:
+        if (!menuStatus) {
+            ml->x = 9;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess = 1;
+        }
+        break;
+    case 10:
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            BackMenu();
+        }
+        break;
+    case 20:
+        if (!menuStatus) {
+            ml->x = 9;
+            id = ccPartyManager.memberID[ml->page];
+            if (saveData->talkNum[id] == 0) {
+                OpenEvMsg(spcMsgPartyOut10[id], ccGetCharParam(id)->base.name, -30, id * 3 + 2);
+            }
+            else {
+                OpenEvMsg(spcMsgPartyOut11[id], ccGetCharParam(id)->base.name, -30, id * 3 + 2);
+            }
+            proccess++;
+        }
+        break;
+    case 21:
+        if (ccMsg->Check(1)) {
+            ccPartyManager.DelMember(ml->page);
+            CloseMenu();
+        }
+        break;
+    }
+}
 // Dismisses every member in turn, each with a parting line.
 void ccMenuCtrl::PartyDisbandMenu()
 {
