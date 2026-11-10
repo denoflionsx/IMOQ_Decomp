@@ -2531,7 +2531,7 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", MakeHill__5WORLDFi);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4126);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", Generate__5WORLDFv);
 #ifdef NON_MATCHING
-// Linking needs world's small data in C; the v load and the u argument conversion are still scheduled early.
+// Linking needs world's small data in C; two temporaries in the UV update take swapped registers.
 // VU0 conversion to signed 12-bit fixed point.
 inline long Ftoi12(float f)
 {
@@ -2543,12 +2543,20 @@ inline long Ftoi12(float f)
     return fixed_point;
 }
 
-// Inferred inline API; the name is ours.
-static inline void SetObjUV(ccObj* obj, unsigned short u, unsigned short v)
+// Inferred inline APIs; the names are ours.
+inline void ObjSetUV(ccObj* o, int u, int v, ccMaterialChunk* check, int mask)
 {
-    if (obj->model) {
-        obj->model->SetUV(u, v, 0, 2);
+    if (o->model) {
+        o->model->SetUV(u, v, check, mask);
     }
+}
+
+inline void SetUVOf(ccObj* o, float u, float v, int n)
+{
+    unsigned short iu = Ftoi12(u);
+    unsigned short iv = Ftoi12(v);
+
+    ObjSetUV(o, iu, iv, 0, n);
 }
 
 void WORLD::DrawBG()
@@ -2600,11 +2608,7 @@ void WORLD::DrawBG()
     BG[2]->SetMatrix_PosRotZYX(BGPos, rot2);
     BG[2]->Draw();
     if (fieldType == 6) {
-        ccObj* obj = (ccObj*)BG[5]->objTbl[0];
-        unsigned short u = Ftoi12(v);
-        unsigned short w = Ftoi12(0.0f);
-
-        SetObjUV(obj, u, w);
+        SetUVOf((ccObj*)BG[5]->objTbl[0], v, 0.0f, 2);
         BG[5]->SetMatrix_PosRotZYX(BGPos, rot3);
         BG[5]->Draw();
     }
@@ -3033,7 +3037,220 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5032);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5033);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5034);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5035);
+#ifdef NON_MATCHING
+// Matches the compiler-only object; linking it needs world's small data and its statics in C.
+#include "system/libcc3d_blt.h"
+
+int checkCameraType();
+int checkCameraID();
+void cameraGetRot(float* rot, int id);
+void cameraGetRot2(float* rot, int id);
+void waterUVModifi(ccObj* obj);
+
+// Inferred inline APIs; the names are ours.
+inline void GetWorldPos(ccCoord* c, float* p)
+{
+    c->UpdateLWMatrix();
+    sceVu0CopyVector(p, c->lwMatrix[3]);
+}
+
+inline void SetWorldPos(ccCoord* c, float* p)
+{
+    sceVu0UnitMatrix(c->matrix);
+    sceVu0TransMatrix(c->matrix, c->matrix, p);
+    c->matCalcSW = 1;
+}
+
+// Inferred inline API; the name is ours.
+inline void SetLocalTp(ccCoord* c, float t)
+{
+    c->localtp = t;
+}
+
+void WORLD::Draw()
+{
+    static float u = 0.0f;
+    static float v = 0.0f;
+    int i;
+    sceVu0FMATRIX m;
+    sceVu0FVECTOR pos = { 24000.0f, 24000.0f, 100.0f, 1.0f };
+    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
+    sceVu0FVECTOR tmp;
+    sceVu0FVECTOR ppos;
+    sceVu0FVECTOR scale;
+    ccMaterial* mat;
+    ccObj* obj;
+
+    if (!snowfirst) {
+        snowfirst = 1;
+        if (worldman->GetWeather() == 4 || worldman->GetWeather() == 5) {
+            for (i = 0; i < 10; i++) {
+                DrawSnow();
+            }
+        }
+    }
+    if (!game->inBattle) {
+        DrawMiniMap();
+    }
+    worldman->dof2->MakePacket(&sysLayer);
+    worldman->dof->MakePacket(&sysLayer);
+    worldman->SetActiveLayer(6);
+    if (mirageWall) {
+        sceVu0CopyVector(ppos, plw.pw->pos);
+        ppos[2] = 0.0f;
+        pos[0] = 0.0f;
+        pos[1] = -6000.0f;
+        if (worldman->GetFieldType() == 0 || worldman->GetFieldType() == 1) {
+            pos[1] = -3000.0f;
+        }
+        pos[2] = 0.0f;
+        pos[3] = 1.0f;
+        if (checkCameraType() == 1) {
+            cameraGetRot2(rot, 1);
+        }
+        else {
+            cameraGetRot(rot, checkCameraID());
+        }
+        rot[0] = 0.0f;
+        rot[1] = 0.0f;
+        scale[0] = 1.3f;
+        scale[1] = 1.0f;
+        scale[2] = 1.0f;
+        sceVu0UnitMatrix(m);
+        sceVu0RotMatrix(m, m, rot);
+        sceVu0ApplyMatrix(pos, m, pos);
+        sceVu0AddVector(pos, ppos, pos);
+        pos[3] = 1.0f;
+        ccTransPosW2P(tmp, pos);
+        ccTransPosP2W(pos, tmp);
+        mirageWall->SetMatrix_PosRotXYZScale(pos, rot, scale);
+        mirageWall->AnimateForward();
+        SetLocalTp(mirageWall, 0.7f);
+        waterUVModifi((ccObj*)mirageWall->GetSubstAdrsF("OBJ_sfzair00", false));
+        mirageWall->Draw();
+    }
+    if (waterSurface2) {
+        mat = (ccMaterial*)effccs->GetSubstAdrsF("MAT_sfzwat1_1", 0);
+        mat->u = Ftoi12(u) - mat->chunk->cropU;
+        obj = (ccObj*)waterSurface3->GetSubstAdrsF("OBJ_wate", false);
+        SetUVOf(obj, 0.0f, v, 1);
+        worldman->SetActiveLayer(1);
+        GetWorldPos(waterSurface2, pos);
+        ccTransPosW2P(tmp, pos);
+        ccTransPosP2W(pos, tmp);
+        SetWorldPos(waterSurface, pos);
+        waterSurface->AnimateForward();
+        waterSurface->Draw();
+        SetWorldPos(waterSurface3, pos);
+        waterSurface3->AnimateForward();
+        waterSurface3->Draw();
+        worldman->SetActiveLayer(6);
+        SetWorldPos(waterSurface2, pos);
+        waterSurface2->AnimateForward();
+        waterUVModifi((ccObj*)waterSurface2->GetSubstAdrsF("OBJ_wate", false));
+        waterSurface2->Draw();
+        u += 0.005f;
+        v += 0.005f;
+        if (v > 1.0f) {
+            u = 0.0f;
+            v = 0.0f;
+        }
+    }
+    worldman->refLayer->MakePacketDrawBuffTrans(texChunk);
+    worldman->SetActiveLayer(1);
+    objTexGrp->LockBlt();
+    DrawObject();
+    objTexGrp->UnlockBlt();
+    objTexGrp->MakePacketLoadData(ccLayer::active);
+    worldman->SetActiveLayer(2);
+    objTexGrp2->LockBlt();
+    for (i = 0; i < KeyObjNum; i++) {
+        if (fobj2[i]->type == 0 || fobj2[i]->type == 1) {
+            fobj2[i]->Draw();
+        }
+    }
+    objTexGrp2->UnlockBlt();
+    objTexGrp2->MakePacketLoadData(ccLayer::active);
+    worldman->SetActiveLayer(4);
+    floorTexGrp->LockBlt();
+    DrawMesh();
+    floorTexGrp->UnlockBlt();
+    floorTexGrp->MakePacketLoadData(ccLayer::active);
+    worldman->SetActiveLayer(3);
+    DrawEffect();
+    worldman->SetActiveLayer(5);
+    if (tobj) {
+        tobj->Move();
+        tobj->Draw();
+    }
+    if (bird) {
+        bird->Move();
+        bird->Draw();
+    }
+    worldman->SetActiveLayer(3);
+    if (worldman->CheckLensFlare()) {
+        float dist[6] = { 0.2f, 0.3f, 0.5f, 0.55f, 0.75f, 0.8f };
+        char* dmynameP[7] = { "DMY_sfp7lig_1point", "DMY_sfp7lig_2point", "DMY_sfp7lig_3point", "DMY_sfp7lig_4point",
+                              "DMY_sfp7lig_5point", "DMY_sfp7lig_6point", "DMY_sfp7lig_7point" };
+        char* dmynameK[7] = { "DMY_sfklig_1point", "DMY_sfklig_2point", "DMY_sfklig_3point", "DMY_sfklig_4point",
+                              "DMY_sfklig_5point", "DMY_sfklig_6point", "DMY_sfklig_7point" };
+        char* dmynameG[7] = { "DMY_sfglig_1point", "DMY_sfglig_2point", "DMY_sfglig_3point", "DMY_sfglig_4point",
+                              "DMY_sfglig_5point", "DMY_sfglig_6point", "DMY_sfglig_7point" };
+        char* dmynameH[7] = { "DMY_sfhlig_1point", "DMY_sfhlig_2point", "DMY_sfhlig_3point", "DMY_sfhlig_4point",
+                              "DMY_sfhlig_5point", "DMY_sfhlig_6point", "DMY_sfhlig_7point" };
+        char* dmynameA[4] = { "DMY_sfalig_1point", "DMY_sfalig_2point", "DMY_sfalig_3point", "DMY_sfalig_4point" };
+        char* dmynameB[4] = { "DMY_sfblig_1point", "DMY_sfblig_2point", "DMY_sfblig_3point", "DMY_sfblig_4point" };
+        char* dmynameC[4] = { "DMY_sfclig_1point", "DMY_sfclig_2point", "DMY_sfclig_3point", "DMY_sfclig_4point" };
+        char* dmynameD[4] = { "DMY_sfdlig_1point", "DMY_sfdlig_2point", "DMY_sfdlig_3point", "DMY_sfdlig_4point" };
+        char* dmynameI[7] = { "DMY_sfilig_1point", "DMY_sfilig_2point", "DMY_sfilig_3point", "DMY_sfilig_4point",
+                              "DMY_sfilig_5point", "DMY_sfilig_6point", "DMY_sfilig_7point" };
+        char* dmynameM[7] = { "DMY_sfmlig_1point", "DMY_sfmlig_2point", "DMY_sfmlig_3point", "DMY_sfmlig_4point",
+                              "DMY_sfmlig_5point", "DMY_sfmlig_6point", "DMY_sfmlig_7point" };
+
+        switch (fieldType) {
+        case 0:
+            lensflare->Draw(bgccs, dmynameA[bgNum], 1);
+            break;
+        case 1:
+            lensflare->Draw(bgccs, dmynameB[bgNum], 1);
+            break;
+        case 2:
+            lensflare->Draw(bgccs, dmynameC[bgNum], 1);
+            break;
+        case 3:
+            lensflare->Draw(bgccs, dmynameD[bgNum], 1);
+            break;
+        case 5:
+            lensflare->Draw(bgccs, dmynameG[bgNum], 1);
+            break;
+        case 6:
+            lensflare->Draw(bgccs, dmynameH[bgNum], 1);
+            break;
+        case 7:
+            lensflare->Draw(bgccs, dmynameI[bgNum], 1);
+            break;
+        case 8:
+            lensflare->Draw(bgccs, dmynameK[bgNum], 1);
+            break;
+        case 9:
+            lensflare->Draw(bgccs, dmynameM[bgNum], 1);
+            break;
+        case 10:
+            lensflare->Draw(bgccs, dmynameP[bgNum], 1);
+            break;
+        }
+    }
+    switch (fieldType) {
+    case 0:
+        DrawSteam(1);
+        break;
+    }
+    DrawBG();
+    worldman->SetActiveLayer(0);
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", Draw__5WORLDFv);
+#endif
 
 #ifdef NON_MATCHING
 void WORLD::SetCenter(float x, float y)
