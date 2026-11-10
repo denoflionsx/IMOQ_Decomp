@@ -6889,8 +6889,6 @@ ccEffect* effDrainCtrl(ccChar* ap, ccChar* bp, int type, int time, int num)
     }
     return eff;
 }
-#ifdef NON_MATCHING
-// Retail colors the effect selector after the loop registers.
 ccEffect* effDrain(ccChar* ap, ccChar* bp, int type, int num)
 {
     ccParticleGenerator* gp;
@@ -6923,11 +6921,10 @@ ccEffect* effDrain(ccChar* ap, ccChar* bp, int type, int num)
         eff = effc->NewEffect(en, 0);
         if (eff) {
             eff->lifeTime = 240;
-            eff->targetPtr = ap;
-            sceVu0CopyVector(eff->posT, eff->targetPtr->pos);
-            sceVu0CopyVector(av, ap->pos);
+            SetTarget(eff, ap);
+            CopyCharPos(av, ap);
             av[2] += 0.5f * ap->base->height;
-            sceVu0CopyVector(bv, bp->pos);
+            CopyCharPos(bv, bp);
             bv[2] += 0.5f * bp->base->height;
             sceVu0CopyVector(eff->pos, bv);
             sceVu0SubVector(p, bv, av);
@@ -6965,9 +6962,6 @@ ccEffect* effDrain(ccChar* ap, ccChar* bp, int type, int num)
     }
     return eff;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effDrain__FP6ccCharP6ccCharii);
-#endif
 void effSkillBreakSE(float* pos, int attr)
 {
     int id = -1;

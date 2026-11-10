@@ -3412,6 +3412,11 @@ pointer and copies the position with `CopyCharPos`. The copy's call then sits
 two expansions deep, the block after it weighs three, and `type` becomes the
 second spill candidate as in retail; the flat two-statement form leaves `num`
 there. Both inline names are ours.
+`effDrain` uses the same two inlines. An expanded statement weighs its own
+lexical weight plus that of the statement that calls it, so the selector passed
+to `NewEffect`'s search loop inside the spawn loop costs 2 + 2·16; with the
+position copies expanded, `bp` costs more than that and the selector is spilled
+fourth, ahead of both characters.
 
 Both `effSkillTornadeRingsPos` overloads keep their CLUT and texture selectors
 in a local `TornadeClut` struct. Retail's debug records list only `eff`, `gp`,
