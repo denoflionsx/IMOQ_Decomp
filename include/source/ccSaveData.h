@@ -180,6 +180,9 @@ public:
 #ifdef CCSAVEDATA_ITEM_NUM
     int GetItemNum(int pid, int ca, int iid);
 #endif
+#if defined(CCSAVEDATA_TRADE_COUNT) && !defined(SDMNG_IMPL)
+    int CheckTradeCount(int charType, int id);
+#endif
 #ifdef CCSAVEDATA_MAIL
     int CheckMail(int num);
     int GetMailStatus(int number) const
