@@ -173,7 +173,180 @@ LIGHT_INFO town02Light[6] = {
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town02", lit988_5D4E50);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town02", lit989_5D4E60);
+#ifdef NON_MATCHING
+// The map SetFrame copy of sx and the cc3d load are scheduled differently (float arena state).
+extern "C" void ChangeTex__7ccModelFP10ccTexChunkP10ccTexChunk(ccModel* m, ccTexChunk* t, ccTexChunk* c);
+extern "C" void Duplicate__5ccObjFUi(ccObj* o, unsigned int dup);
+
+inline void ChangeTexOf(ccObj* o, ccTexChunk* t, ccTexChunk* c)
+{
+    if (o->model) {
+        ChangeTex__7ccModelFP10ccTexChunkP10ccTexChunk(o->model, t, c);
+    }
+}
+
+// Inferred inline API; the name is ours. The town fog range and density.
+static inline void SetFogOf(ccDrawEnv* e, unsigned int c)
+{
+    e->SetFog(1500.0f, 10000.0f, 0.0f, 75.0f, c);
+}
+
+ROOTTOWN02::ROOTTOWN02()
+{
+    int i;
+    int r;
+    int g;
+    int b;
+    ccObj* obj;
+    sceVu0FVECTOR amb;
+    ccDistantLight* dist;
+    ccOmniLight* omni;
+    sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
+    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
+    unsigned int fogcolor;
+    ccTexChunk* texc;
+
+    townCode = 1;
+    cloudFlag = 0;
+    worldman->mapLayer = new ccLayer(50, 0);
+    SetFrameOf(worldman->mapLayer, 340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
+    mapw = 140;
+    maph = 256;
+    stepw = 1.28f;
+    steph = 1.296f;
+    if (saveData->crisis) {
+        ccs = ccStream::GetCCSAdrs("town02d");
+    }
+    else {
+        ccs = ccStream::GetCCSAdrs("town02");
+    }
+    r = 0x80;
+    g = 0xC0;
+    b = 0xF0;
+    fogcolor = r | (g << 8) | (b << 16);
+    SetFogOf(cc3d, fogcolor);
+    SetBgColor(ccSys, fogcolor);
+    for (i = 0; i < 50; i++) {
+        modelArray[i] = 0;
+    }
+    for (i = 0; i < 15; i++) {
+        anmArray[i] = 0;
+    }
+    for (i = 0; i < sizeof(RT_MODELTABLE02) / sizeof(STATIC_MODEL_INFO); i++) {
+        modelArray[i] = new STATICMODEL(ccs, &RT_MODELTABLE02[i]);
+    }
+    for (i = 0; i < sizeof(RT_OBJTABLE02) / sizeof(STATIC_OBJ_INFO); i++) {
+        anmArray[i] = new STATICOBJECT(ccs, &RT_OBJTABLE02[i]);
+    }
+    bg = 0;
+    cbg[0] = 0;
+    cbg[1] = 0;
+    cbg[2] = 0;
+    bg2[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr2bac1", 0));
+    bg2[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr2clo_1_1", 0));
+    bg2[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr2clo_1_2", 0));
+    bg2[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr2sun1", 0));
+    bg2[0]->SetFogSw(0);
+    bg2[1]->SetFogSw(0);
+    bg2[2]->SetFogSw(0);
+    bg2[3]->SetFogSw(0);
+    if (saveData->crisis) {
+        cbg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr2dat1_1", 0));
+        cbg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr2dat1_2", 0));
+        cbg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr2dat1_3", 0));
+        cbg[0]->SetFogSw(0);
+        cbg[1]->SetFogSw(0);
+        cbg[2]->SetFogSw(0);
+    }
+    if (saveData->crisis) {
+        map[0] = new ccMask(0x80, 0x20);
+        map[0]->layer = worldman->mapLayer;
+        map[0]->SetTex("town02d", "TEX_sr2map1", 1);
+        map[1] = new ccMask(0x80, 0x20);
+        map[1]->layer = fontLayer;
+        map[1]->SetTex("town02d", "TEX_sr2map1", 1);
+    }
+    else {
+        map[0] = new ccMask(0x80, 0x20);
+        map[0]->layer = worldman->mapLayer;
+        map[0]->SetTex("town02", "TEX_sr2map1", 1);
+        map[1] = new ccMask(0x80, 0x20);
+        map[1]->layer = fontLayer;
+        map[1]->SetTex("town02", "TEX_sr2map1", 1);
+    }
+    map[2] = new ccMask(6, 6);
+    map[2]->layer = fontLayer;
+    map[2]->SetTex("xallow0", "TEX_xallow0", 1);
+    lgtAnm = new ccAnm;
+    lgtAnm->SetLightEnv((ccAnmOption)1);
+    lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sr2bac1a", 0), 0);
+    GetSubst(lgtAnm, town02Light[0].lightName);
+    lgtAnm->AnimateForward();
+    lightNum = 0;
+    lgtAnm->GetAmbient(amb);
+    cc3d->SetAmbient(amb);
+    for (i = 0; i < sizeof(town02Light) / sizeof(LIGHT_INFO); i++) {
+        switch (town02Light[i].type) {
+        case 0:
+            dist = (ccDistantLight*)GetSubst(lgtAnm, town02Light[i].lightName);
+            cc3d->lightGrp.AddGrp(dist);
+            worldman->SetLightDirection(dist);
+            lightList[lightNum] = dist;
+            lightNum++;
+            break;
+        case 1:
+            omni = (ccOmniLight*)GetSubst(lgtAnm, town02Light[i].lightName);
+            cc3d->lightGrp.AddGrp(omni);
+            lightList[lightNum] = omni;
+            lightNum++;
+            break;
+        }
+    }
+    bgTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_bg", 0);
+    objTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj", 0);
+    objTexGrp2 = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj2", 0);
+    floorTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_floor", 0);
+    effccs = ccStream::GetCCSAdrs("town_z");
+    lensflare = new LENSFLARE(effccs);
+    for (i = 0; i < 25; i++) {
+        cloud[i] = new CLOUD;
+    }
+    waterAnm[0] = new ccAnm;
+    waterAnm[0]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sr2wat1a", 0), 0);
+    waterAnm[0]->SetFogSw(0);
+    obj = (ccObj*)GetSubst(waterAnm[0], "OBJ_sr2wat00");
+    Duplicate__5ccObjFUi(obj, 0x2008);
+    waterAnm[1] = new ccAnm;
+    waterAnm[1]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sr2wat1a", 0), 0);
+    waterAnm[1]->SetFogSw(0);
+    obj = (ccObj*)GetSubst(waterAnm[1], "OBJ_sr2wat00");
+    Duplicate__5ccObjFUi(obj, 0x2000);
+    waterAnm[2] = new ccAnm;
+    waterAnm[2]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sr2wat1a", 0), 0);
+    waterAnm[2]->SetFogSw(0);
+    obj = (ccObj*)GetSubst(waterAnm[2], "OBJ_sr2wat00");
+    Duplicate__5ccObjFUi(obj, 0x2000);
+    waterAnm[0]->SetMatrix_PosRotZYX(pos, rot);
+    waterAnm[0]->AnimateForward();
+    waterAnm[1]->SetMatrix_PosRotZYX(pos, rot);
+    waterAnm[1]->AnimateForward();
+    waterAnm[2]->SetMatrix_PosRotZYX(pos, rot);
+    waterAnm[2]->AnimateForward();
+    desc.flag = 0x50;
+    desc.psm = 0;
+    desc.tw = 7;
+    desc.th = 7;
+    desc.aref = 0x70;
+    desc.mipmap = 0;
+    desc.pos[0].x = 0x380;
+    desc.pos[0].y = 0;
+    texChunk = new ccTexChunk(&nullTexIndex, &nullClutIndex, &desc);
+    obj = (ccObj*)GetSubst(waterAnm[0], "OBJ_sr2wat00");
+    ChangeTexOf(obj, texChunk, 0);
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/town02", __ct__10ROOTTOWN02Fv);
+#endif
 // The water surface the constructor and Draw use. The name is ours.
 static ccObj* GetWaterObj(ccAnm* a)
 {
