@@ -286,6 +286,27 @@ public:
     int DeleteDelayMessage(unsigned int n, unsigned short s, unsigned short r);
 
     // Inferred inline APIs; the names are ours.
+    unsigned int Time()
+    {
+        return time;
+    }
+    ccAISysMsg* NewMessage()
+    {
+        int i;
+
+        for (i = 0; i < 16; i++) {
+            if (!msgBuff[i].state) {
+                msgBuff[i].param = 0;
+                msgBuff[i].pointer = 0;
+                msgBuff[i].state = 1;
+                msgBuff[i].sender = 0xFFFF;
+                msgBuff[i].receiver = 0xFFFF;
+                msgBuff[i].priority = 0;
+                return &msgBuff[i];
+            }
+        }
+        return 0;
+    }
     ccChar* CheckEntryChar(int n)
     {
         int i;

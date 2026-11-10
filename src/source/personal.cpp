@@ -57,6 +57,7 @@ int ccAISysMsgDeleteDelay(unsigned int n, unsigned short s, unsigned short r);
 char* getAttributeStr(int atype, int sw);
 int ccAISysMsgEntry(ccAI* a, ccAIEntry* p);
 void ccAISysMsgWithdrawal(int id);
+ccChar* ccAISysMsgCheckEntryChar(int n);
 
 char* naviPointNameTable[8] = {
     0,
@@ -168,7 +169,30 @@ int ccAI::TownNavigatorPos(float* start, float* goal)
     return navi.RouteSearchByMap(start, goal);
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", MoveP2P__4ccAIFPfPfi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", DistanceToTarget__4ccAIFP6ccChar);
+// Inferred inline API; the name is ours.
+static inline float BodyGap(float* v, ccCharBaseParam* t, ccCharBaseParam* a)
+{
+    return sqrtf(sceVu0InnerProduct(v, v)) - (t->width + a->width);
+}
+
+// Gap between the two body cylinders on the ground plane; 100000 when the target is invalid.
+float ccAI::DistanceToTarget(ccChar* tt)
+{
+    sceVu0FVECTOR ap;
+    sceVu0FVECTOR tp;
+    float result;
+
+    result = 100000.0f;
+    if (ccCheckTarget(tt)) {
+        sceVu0CopyVector(ap, bodyPtr->posP);
+        sceVu0CopyVector(tp, tt->posP);
+        sceVu0SubVector(ap, tp, ap);
+        ap[2] = 0.0f;
+        ap[3] = 1.0f;
+        result = BodyGap(ap, tt->base, bodyPtr->base);
+    }
+    return result;
+}
 float ccAI::DirectionOfTarget(ccChar* tt)
 {
     sceVu0FVECTOR ap;
@@ -319,7 +343,26 @@ int ccAI::CheckSkillList(int skillID)
     return 0;
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckSkillList2__4ccAIFii);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckBuffSkillListNum__4ccAIFv);
+// Counts the buff skills this character knows, leaving out skills 178 to 180.
+int ccAI::CheckBuffSkillListNum()
+{
+    int i;
+    int j;
+    int result;
+    short* sl;
+
+    result = 0;
+    sl = SkillListOf(saveData, bodyPtr->base->id);
+    for (i = 0; i < 20; i++) {
+        j = sl[i];
+        if (j != -1 && (unsigned int)(j - 178) > 2) {
+            if (ccSkillCheckType(j) == 2) {
+                result++;
+            }
+        }
+    }
+    return result;
+}
 int ccAI::CheckDebuffSkillListNum()
 {
     int i;
@@ -374,7 +417,29 @@ int ccAI::CheckItemList(int itemID)
     return 0;
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckItemList2__4ccAIFi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ConsumeItemList__4ccAIFi);
+// Uses one of an item; returns the number left, or -1 when the character has none.
+int ccAI::ConsumeItemList(int itemID)
+{
+    int c;
+    int i;
+    int n;
+    ccItemList* il;
+
+    n = itemID & 0xFFFF;
+    c = itemID >> 16;
+    il = ItemListOf(saveData, bodyPtr->base->id);
+    for (i = 0; i < 40; i++) {
+        if (c == il[i].category && n == il[i].id) {
+            if (--il[i].num <= 0) {
+                il[i].id = -1;
+                il[i].category = -1;
+                il[i].num = 0;
+            }
+            return il[i].num;
+        }
+    }
+    return -1;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchItemListBySkill__4ccAIFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchItemListByHeal__4ccAIFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchItemListByBuff__4ccAIFv);
@@ -406,7 +471,34 @@ void ccAI::SysMsgWithdrawal()
     ccAISysMsgWithdrawal(sysMsg.id);
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ReadSysMsg__4ccAIFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ReadSysMsg2__4ccAIFv);
+// Drains the message queue without acting on it.
+int ccAI::ReadSysMsg2()
+{
+    ccAISysMsg* m;
+    int of;
+    int result;
+    ccChar* sp;
+
+    result = 0;
+    of = 0;
+    while (sysMsg.msgNum) {
+        m = &sysMsg.msgBuff[sysMsg.msgTop];
+        if (m->sender == sysMsg.id) {
+            of = 1;
+        }
+        sp = ccAISysMsgCheckEntryChar(m->sender);
+        sysMsg.msgNum--;
+        if (sysMsg.msgTop == sysMsg.msgTail) {
+            if (++sysMsg.msgTail >= sysMsg.msgMax) {
+                sysMsg.msgTail = 0;
+            }
+        }
+        if (++sysMsg.msgTop >= sysMsg.msgMax) {
+            sysMsg.msgTop = 0;
+        }
+    }
+    return result;
+}
 ccAISystem::ccAISystem()
 {
     int i;
@@ -461,7 +553,29 @@ void ccThAISystemDelete(void*)
 {
     delete ccAISys;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ccAISysMsgReceiveTop__FP9ccAIEntryP10ccAISysMsg);
+// Pushes a message onto the front of the receiver's ring buffer, dropping the oldest when full.
+int ccAISysMsgReceiveTop(ccAIEntry* receiver, ccAISysMsg* message)
+{
+    int result;
+    ccAISysMsg* mp;
+
+    result = 0;
+    if (receiver->msgNum < receiver->msgMax) {
+        receiver->msgNum++;
+        result = 1;
+    }
+    else {
+        if (--receiver->msgTail < 0) {
+            receiver->msgTail = 9;
+        }
+    }
+    if (--receiver->msgTop < 0) {
+        receiver->msgTop = 9;
+    }
+    mp = &receiver->msgBuff[receiver->msgTop];
+    *mp = *message;
+    return result;
+}
 // Appends a message to the receiver's ring buffer.
 int ccAISysMsgReceiveTail(ccAIEntry* receiver, ccAISysMsg* message)
 {
@@ -482,8 +596,39 @@ int ccAISysMsgReceiveTail(ccAIEntry* receiver, ccAISysMsg* message)
     }
     return result;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ccAISysMsgSend__FisUsUsUsUs);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ccAISysMsgSendP__FisUsUsUsUsiPv);
+int ccAISysMsgSend(int name, short, unsigned short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime)
+{
+    ccAISysMsg* msg;
+
+    msg = ccAISys->NewMessage();
+    if (msg) {
+        msg->name = name;
+        msg->param = 0;
+        msg->sender = sender;
+        msg->receiver = receiver;
+        msg->priority = priority;
+        msg->deliveryTime = delayTime + ccAISys->Time();
+        return ccAISys->SendMessage(msg);
+    }
+    return -1;
+}
+int ccAISysMsgSendP(int name, short, unsigned short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, int param, void* ptr)
+{
+    ccAISysMsg* msg;
+
+    msg = ccAISys->NewMessage();
+    if (msg) {
+        msg->name = name;
+        msg->param = param;
+        msg->pointer = ptr;
+        msg->sender = sender;
+        msg->receiver = receiver;
+        msg->priority = priority;
+        msg->deliveryTime = delayTime + ccAISys->Time();
+        return ccAISys->SendMessage(msg);
+    }
+    return -1;
+}
 int ccAISysMsgEntry(ccAI* a, ccAIEntry* p)
 {
     return ccAISys->AddEntry(a, p);
