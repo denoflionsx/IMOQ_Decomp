@@ -2910,10 +2910,11 @@ are inferred inline APIs; their names are ours. The scoped `auto_inline off`
 on `SetParty` preserves its out-of-line call while its explicit helpers still
 inline. Both spawning functions reproduce all ten retail parameter/local records.
 
-`pgrider` keeps `ccPuccigusoStart` and `DrawPG` guarded. The start draft no
-longer contains the unused struct that influenced floating-point scheduling.
-With the corrected SPC getter type, `DrawPG` differs in camera-distance argument
-order. Neither draft counts toward progress.
+`pgrider` keeps `DrawPG` guarded. `ccPuccigusoStart` matches without the
+unused struct that influenced floating-point scheduling. Its ride guard tests
+`!pgR`; the `pgR == 0` spelling moves the fade call's 512.0 load into the
+`mtc1` hazard slot. With the corrected SPC getter type, `DrawPG` differs in
+camera-distance argument order, so that draft does not count toward progress.
 
 ### Saved games, inventory, and town trades
 

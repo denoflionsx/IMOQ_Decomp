@@ -187,7 +187,6 @@ static void ccThPuccigusoDelete(void*)
     }
 }
 
-#ifdef NON_MATCHING
 void ccPuccigusoStart(int num)
 {
     ccTscb* fTscb;
@@ -196,7 +195,7 @@ void ccPuccigusoStart(int num)
     int fd;
     ccFileList pcgsFileList;
 
-    if (game->area == 1 && pgR == 0) {
+    if (game->area == 1 && !pgR) {
         ccMenu->forbid = 1;
         SetPanelStatus(ccMenu, 3);
         pgRideFlag = 1;
@@ -230,9 +229,6 @@ void ccPuccigusoStart(int num)
         ccBgmPlay(0);
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgrider", ccPuccigusoStart__Fi);
-#endif
 
 static void ccPuccigusoExit()
 {
