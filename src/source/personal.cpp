@@ -217,6 +217,11 @@ static inline void CopyMsg(ccAISysMsg* d, ccAISysMsg* s)
     d->deliveryTime = s->deliveryTime;
 }
 
+static inline unsigned char GhostOf(ccSpcChar* p)
+{
+    return p->ghostFlag;
+}
+
 static inline ccChar* NextCmnd(ccChar* p)
 {
     return p->cmndLink;
@@ -264,7 +269,87 @@ void ccAI::Imprint(int spcID)
 {
     param = &spcAIParam[spcID];
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", Brains__4ccAIFv);
+// Per-frame AI update. The result is only set when the body is alive or a ghost.
+int ccAI::Brains()
+{
+    int result;
+    ccSpcChar* bp;
+    sceVu0FVECTOR dirc;
+
+    if (!mode) {
+        return -1;
+    }
+    bp = (ccSpcChar*)bodyPtr;
+    if (!bp) {
+        return -1;
+    }
+    if ((bp->base->type & 0xFFFF) != 1) {
+        distPl = DistanceToTarget(getPartyMenberChar(0));
+        if (targetPtr) {
+            dircTg = DirectionOfTarget(targetPtr);
+        }
+    }
+    if (talkFlag) {
+        sceVu0CopyVector(dirc, bp->dirc);
+        ccSetDirc(&dirc[2], DEG2RAD(gDeg), 0x40);
+        sceVu0CopyVector(bp->dirc, dirc);
+        return 0;
+    }
+    if (sysMsg.id == -1) {
+        SysMsgEntry();
+    }
+    else {
+        ReadSysMsg();
+    }
+    levelCheck();
+    if (bp->partyFlag == 1) {
+        ChatCommand();
+    }
+    else {
+        skillMask = 3;
+    }
+    if (!DeadOf(bp)) {
+        if (mode == 6) {
+            ChangeMode(1, 0);
+        }
+    }
+    else if ((DeadOf(bp) == 4 || DeadOf(bp) == 5) && GhostOf(bp) != 0) {
+        if (mode != 6) {
+            ChangeMode(6, 0);
+        }
+    }
+    else {
+        goto skip;
+    }
+    if (manualSW) {
+        result = ManualControl();
+    }
+    else {
+        switch (game->area) {
+        case 0:
+            if (game->field == 13) {
+                result = ActInField();
+            }
+            else {
+                result = ActInTown();
+            }
+            break;
+        case 1:
+            result = ActInField();
+            break;
+        case 2:
+            result = ActInDungeon();
+            break;
+        }
+    }
+skip:
+    ChatMessageSender();
+    count++;
+    if (detourCnt > 0) {
+        detourCnt--;
+    }
+    return result;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ActInField__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ActInDungeon__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ActInTown__4ccAIFv);
