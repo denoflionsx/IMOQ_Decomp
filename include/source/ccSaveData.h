@@ -193,6 +193,7 @@ public:
     void AddTradeCount(int charType, int id);
     int GetPlItemNum(int ca, int iid);
     int GetPlItemSlot();
+    int GetEquipmentNum(int id, int type);
     void AddPlItem(int ca, int iid, int n);
     void DelPlItem(int ca, int iid, int n);
     void SetTimeIdolRank(int r, char* n, char* t);
