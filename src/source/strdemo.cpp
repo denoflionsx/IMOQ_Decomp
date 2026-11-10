@@ -930,11 +930,6 @@ static const ccEventObjTbl eventObjTbl_0580[104] = {
 };
 
 
-static const sceVu0FVECTOR hitRot0120a[3] = {
-    { 0.0f, 30.0f, 180.0f, 0.0f },
-    { 0.0f, 30.0f, 0.0f, 0.0f },
-    { 0.0f, 30.0f, 180.0f, 0.0f },
-};
 
 static const ccEventObjTbl eventObjTbl_0581[6] = {
     { 0, "EXT_t0", 2, &p0580_0 },   { 602, "EXT_t0", 0, &p0580_1 },       { 603, "EXT_t0", 0, &p0580_1 },
@@ -2697,9 +2692,11 @@ static void Func_str0110(ccTscb* tscb)
 INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0110__FP6ccTscb);
 #endif
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", hitRot0120a);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit8680);
-#ifdef NON_MATCHING
+static const sceVu0FVECTOR hitRot0120a[3] = {
+    { 0.0f, 30.0f, 180.0f, 0.0f },
+    { 0.0f, 30.0f, 0.0f, 0.0f },
+    { 0.0f, 30.0f, 180.0f, 0.0f },
+};
 static void Func_str0120(ccTscb* tscb)
 {
     ccStream* ccs;
@@ -2759,7 +2756,7 @@ static void Func_str0120(ccTscb* tscb)
                 break;
             case 12:
                 ccs->defaultLayer->view->divZ = 500.0f;
-                rn->flag = 0;
+                rn->SetFlag(0);
                 break;
             default:
                 switch (eventExNoteParam % 10) {
@@ -2767,19 +2764,19 @@ static void Func_str0120(ccTscb* tscb)
                     rn->Enable();
                     break;
                 case 2:
-                    rn->flag = 0;
+                    rn->SetFlag(0);
                     break;
                 case 3:
-                    br->flag = 1;
+                    br->SetFlag(1);
                     break;
                 case 4:
-                    br->flag = 0;
+                    br->SetFlag(0);
                     break;
                 case 5:
                     bs->Enable(1.03f, 0.0f, 0x30808080);
                     break;
                 case 6:
-                    bs->flag = 0;
+                    bs->SetFlag(0);
                     bs->execTime = 0;
                     bs->fadeTime = 0;
                     break;
@@ -2790,16 +2787,13 @@ static void Func_str0120(ccTscb* tscb)
         ectrl->Ctrl();
         tscb->Breath(1);
     }
-    bs->flag = 0;
+    bs->SetFlag(0);
     bs->execTime = 0;
     bs->fadeTime = 0;
     tscb->Breath(1);
     delete ectrl;
     ccDeleteThread(tscb);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0120__FP6ccTscb);
-#endif
 
 #ifdef NON_MATCHING
 static void Func_str0130(ccTscb* tscb)
