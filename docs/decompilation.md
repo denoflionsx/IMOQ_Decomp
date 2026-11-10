@@ -3484,6 +3484,14 @@ simplified ahead of the target pointer; the pointer then drops below the
 register limit in the first pass and `this` is colored before it. The accessor
 names are ours and follow the matched siblings' `TypeOf` and `MaxHPOf`.
 
+### Entry controller teardown
+
+`ccThEntryCtrlDelete` tests the controller pointer before deleting it; retail
+has that branch and a bare `delete` omits it. `entc` is declared before
+`gameSta`, and the status is read through the `GameStatus` accessor the event
+manager and desktop menu already use, which leaves `gameSta` without a register
+as in retail's debug records.
+
 ### Event manager integration
 
 `source/evmng.cpp` reconstructs all 51 native bodies, including the event

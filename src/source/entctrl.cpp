@@ -1430,8 +1430,6 @@ void ccEntryCtrl::deleteAllNpc()
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", ccThEntryCtrl__FPv);
-#ifdef NON_MATCHING
-// Temporaries land in v0 where retail keeps v0 free and uses v1.
 // Inferred helper: a field return keeps event-placed enemies.
 inline void ccDeleteFieldEnemy(ccEntryCtrl* entc)
 {
@@ -1470,15 +1468,21 @@ inline void ccDeleteFieldGimmick(ccEntryCtrl* entc)
     }
 }
 
+// Inferred inline API; the name is ours.
+static inline int GameStatus(ccGame* g)
+{
+    return g->status;
+}
+
 #pragma push
 #pragma inline_depth(4)
 void ccThEntryCtrlDelete(void* t)
 {
-    int gameSta;
     ccEntryCtrl* entc;
+    int gameSta;
 
     entc = (ccEntryCtrl*)t;
-    gameSta = game->status;
+    gameSta = GameStatus(game);
     if (game->CheckSceneReplace() || gameSta != 5) {
         entc->deleteAllObject();
     }
@@ -1499,12 +1503,11 @@ void ccThEntryCtrlDelete(void* t)
     g_entryList.npcNum = entc->npcNum;
     g_entryList.npcHead = entc->npcHead;
     g_entryList.npcFoot = entc->npcFoot;
-    delete entc;
+    if (entc) {
+        delete entc;
+    }
 }
 #pragma pop
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", ccThEntryCtrlDelete__FPv);
-#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", ccThDrainEnemy__FPv);
 void ccThDrainEnemyDelete(void* t)
 {
