@@ -1,9 +1,12 @@
+#define SHADOW_IMPL
+
 #include "include_asm.h"
 #include "system/ringbuff.h"
 #include "system/shadow.h"
 #include "system/syslayer_ctor.h"
 #include "system/sysview.h"
 #include "system/syshelper.h"
+#include "system/libcc3d.h"
 #include "system/sysmem.h"
 #include "system/system.h"
 
@@ -1270,9 +1273,68 @@ void ccShadowPacket::SetBuffer(int x, int y, int w, int h)
     buffTh = j;
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/system/shadow", __dt__10ccModifierFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/shadow", __dt__9ccMorpherFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/shadow", __dt__11ccOmniLightFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/shadow", __dt__11ccSpotLightFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/shadow", __dt__13ccDirectLightFv);
-INCLUDE_ASM("asm/main/nonmatchings/system/shadow", __dt__14ccDistantLightFv);
+// libcc3d's vtables use these destructors, so shadow defines its own view of the modifiers.
+class ccModifier {
+public:
+    /* 0x00 */ ccModifier* next;
+    /* 0x04 */ ccModifier* back;
+    /* 0x08 */ unsigned short type;
+
+    virtual ~ccModifier();
+    virtual void Modify(ccDrawModelParam* param);
+}; /* size 0x10 */
+
+class ccMorphTarget {
+public:
+    /* 0x00 */ ccModel* targetModel;
+    /* 0x04 */ float rate;
+}; /* size 0x8 */
+
+class ccMorpher : public ccModifier {
+public:
+    /* 0x10 */ unsigned short targetNum;
+    /* 0x14 */ ccMorphTarget targetTbl[16];
+
+    ~ccMorpher();
+    void Modify(ccDrawModelParam* param);
+}; /* size 0x94 */
+
+// FAKEMATCH: retail's copies of these destructors are unscheduled, except ccMorpher's; the
+// optimization pragmas reproduce that.
+#pragma push
+#pragma optimization_level 1
+#pragma opt_common_subs on
+#pragma opt_propagation on
+#pragma opt_dead_code on
+#pragma inline_depth(4)
+ccModifier::~ccModifier()
+{
+}
+#pragma pop
+
+ccMorpher::~ccMorpher()
+{
+}
+
+#pragma push
+#pragma optimization_level 1
+#pragma opt_common_subs on
+#pragma opt_propagation on
+#pragma opt_dead_code on
+#pragma inline_depth(4)
+ccOmniLight::~ccOmniLight()
+{
+}
+
+ccSpotLight::~ccSpotLight()
+{
+}
+
+ccDirectLight::~ccDirectLight()
+{
+}
+
+ccDistantLight::~ccDistantLight()
+{
+}
+#pragma pop

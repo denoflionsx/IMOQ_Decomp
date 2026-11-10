@@ -1110,6 +1110,13 @@ links the tail through `LinkTag(tail, dtag0)`. The same effect makes MWCC unroll
 Retail calls `ccSetModelPacket` from `Draw`, so its definition sits under
 `#pragma auto_inline off`; `dont_inline` would also stop its own helper inlines.
 
+Retail places the modifier and light destructors at the end of shadow's text, and libcc3d's
+static initializer registers shadow's `__dt__14ccDistantLightFv`. Shadow defines them under
+`SHADOW_IMPL`, where `~ccLight` and `ccLightGrp::DelGrp` are inline; libcc3d keeps both out of
+line. The copies are unscheduled except `ccMorpher`'s, which a labeled `FAKEMATCH` pragma region
+reproduces. The vtables stay in the assembly data block. Exposing the destructor declarations
+to other units changes float ordering in `ccBoss06::OnThinkWave`.
+
 `ccCam` has an empty destructor: libcc3d keeps its weak `__dt__5ccCamFv` copy.
 `ccStream::~ccStream` null-checks the camera both explicitly and inside `delete`, which
 only an inline destructor produces. With the destructor visible to libccs and libccs2,
