@@ -1853,7 +1853,120 @@ int ccAI::CheckHealHpSkill()
     }
     return result;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckHealParty__4ccAIFi);
+// Party needs as bits: 1 revive, 2 heal, 4 and 8 cures. Returns 2 when this character can meet
+// all of them, 1 for some, 0 for none, -1 when only short of SP, and -2 when nothing is needed.
+int ccAI::CheckHealParty(int flag)
+{
+    int i;
+    int j;
+    int n;
+    int m;
+    int m2;
+    int m3;
+    int result;
+    short* sl;
+    ccChar* pp;
+    ccCondition* cp;
+    ccItemList* il;
+
+    for (i = 0, m = 0; i < 3; i++) {
+        pp = getPartyMenberChar(i);
+        if (pp) {
+            cp = &pp->condition;
+            if (pp->condition.dead) {
+                m |= 1;
+            }
+            if (!pp->condition.dead && CheckNeedHealing(pp, flag)) {
+                m |= 2;
+            }
+            if (!cp->dead && CheckConditionMinus(pp, -1)) {
+                m |= 4;
+            }
+            if (!cp->dead && CheckConditionMinus(pp, -2)) {
+                m |= 8;
+            }
+        }
+    }
+    if (!m) {
+        return -2;
+    }
+    m2 = m;
+    m3 = 0;
+    sl = SkillListOf(saveData, bodyPtr->base->id);
+    for (i = 0; i < 20; i++) {
+        j = sl[i];
+        if (j != -1) {
+            if (j == 180) {
+                if (ccSkillCostCheck(bodyPtr, j)) {
+                    m &= ~1;
+                }
+                else {
+                    m3 |= 1;
+                }
+            }
+            else if ((unsigned int)(j - 150) <= 4 || j == 155) {
+                if (ccSkillCostCheck(bodyPtr, j)) {
+                    m &= ~2;
+                }
+                else {
+                    m3 |= 2;
+                }
+            }
+            else if (j == 178) {
+                if (ccSkillCostCheck(bodyPtr, j)) {
+                    m &= ~4;
+                }
+                else {
+                    m3 |= 4;
+                }
+            }
+            else if (j == 179) {
+                if (ccSkillCostCheck(bodyPtr, j)) {
+                    m &= ~8;
+                }
+                else {
+                    m3 |= 8;
+                }
+            }
+        }
+    }
+    il = ItemListOf(saveData, bodyPtr->base->id);
+    for (i = 0; i < 40; i++) {
+        if (CheckUsableItem(il[i].category << 16) && il[i].id != -1) {
+            n = (il[i].category << 16) | il[i].id;
+            if (ccGetItemParam(n)->skillID == 180) {
+                m &= ~1;
+            }
+            if (il[i].category == 0 && (il[i].id == 21 || il[i].id == 22)) {
+                m &= ~2;
+            }
+            if (ccGetSkillParam(ccGetItemParam(n)->skillID)->type & 0x40000) {
+                m &= ~2;
+            }
+            if (ccGetItemParam(n)->skillID == 178) {
+                m &= ~4;
+            }
+            if (ccGetItemParam(n)->skillID == 179) {
+                m &= ~8;
+            }
+        }
+    }
+    if (!m) {
+        result = 2;
+    }
+    else if (m != m2) {
+        result = 1;
+    }
+    else if (m == m2) {
+        if (m3) {
+            result = -1;
+        }
+        else {
+            result = 0;
+        }
+    }
+    return result;
+}
 // Picks the cheapest affordable heal covering tp's missing HP, else the strongest one available.
 int ccAI::SearchHealSkill(ccChar* tp)
 {
