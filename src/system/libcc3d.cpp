@@ -11,11 +11,13 @@
 #include "libvu0.h"
 #include "math.h"
 #include "system/syshelper.h"
+#include "system/anmctrl.h"
 #include "system/libcc3d.h"
 #include "system/libcc3d_clump.h"
 #include "system/libcc3d_blt.h"
 #include "system/libcc3d_tex.h"
 #include "system/libcc3d_eff.h"
+#include "system/libccs2.h"
 #include "system/libhit.h"
 #include "system/sysblt.h"
 #include "system/syslayer.h"
@@ -271,6 +273,98 @@ public:
     /* 0x14 */ signed int maxz;
 }; /* size 0x18 */
 
+class ccAnmIndexTbl {
+public:
+    /* 0x00 */ ccChunkIndex* index;
+    /* 0x04 */ ccAnmCtrl* ctrl;
+}; /* size 0x8 */
+
+class ccAnmObjCtrlFlag {
+public:
+    unsigned int trans : 3;
+    unsigned int rot : 3;
+    unsigned int scale : 3;
+    unsigned int tp : 3;
+};
+
+class ccAnmMatCtrlFlag {
+public:
+    unsigned int upos : 3;
+    unsigned int vpos : 3;
+};
+
+class ccAnmLightCtrlFlag {
+public:
+    unsigned int trans : 3;
+    unsigned int rot : 3;
+    unsigned int color : 3;
+    unsigned int intensity : 3;
+    unsigned int farDownStart : 3;
+    unsigned int farDownEnd : 3;
+    unsigned int hotSpot : 3;
+    unsigned int fallOff : 3;
+};
+
+class ccAnmObjCtrl : public ccAnmCtrl {
+public:
+    class ccAnmObjCtrlFlag flag;
+    void* trans;
+    void* rot;
+    void* scale;
+    void* tp;
+};
+
+class ccAnmMatCtrl : public ccAnmCtrl {
+public:
+    class ccAnmMatCtrlFlag flag;
+    void* upos;
+    void* vpos;
+};
+
+class ccAnmDistantLightCtrl : public ccAnmCtrl {
+public:
+    class ccAnmLightCtrlFlag flag;
+    void* rot;
+    void* color;
+    void* intensity;
+};
+
+class ccAnmDirectLightCtrl : public ccAnmCtrl {
+public:
+    class ccAnmLightCtrlFlag flag;
+    void* trans;
+    void* rot;
+    void* color;
+    void* intensity;
+    void* farDownStart;
+    void* farDownEnd;
+    void* hotSpot;
+    void* fallOff;
+};
+
+class ccAnmSpotLightCtrl : public ccAnmCtrl {
+public:
+    class ccAnmLightCtrlFlag flag;
+    void* trans;
+    void* rot;
+    void* color;
+    void* intensity;
+    void* farDownStart;
+    void* farDownEnd;
+    void* hotSpot;
+    void* fallOff;
+};
+
+class ccAnmOmniLightCtrl : public ccAnmCtrl {
+public:
+    class ccAnmLightCtrlFlag flag;
+    void* trans;
+    void* color;
+    void* intensity;
+    void* farDownStart;
+    void* farDownEnd;
+};
+
 void ccModelDmaTag_SetTag(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type);
 void ccModelDmaTag_SetVertex(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaVertex* vertexData);
 void ccModelDmaTag_SetNormal(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaNormal* normalData);
@@ -480,7 +574,139 @@ void ccTexChunk::SetBuffAdrs(ccBuffPos* pos)
     }
     SetBuffAdrs(buffAdrs);
 }
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", __dt__10ccAnmChunkFv);
+ccAnmChunk::~ccAnmChunk()
+{
+    int i;
+
+    for (i = 0; i < indexNum; i++) {
+        if (indexTbl[i].ctrl) {
+            switch (indexTbl[i].ctrl->ccstag) {
+            case 0x102: {
+                ccAnmObjCtrl* ctrl = (ccAnmObjCtrl*)indexTbl[i].ctrl;
+                if (ctrl->trans && ctrl->flag.trans != 1) {
+                    ccFree(ctrl->trans);
+                }
+                if (ctrl->rot && ctrl->flag.rot != 1) {
+                    ccFree(ctrl->rot);
+                }
+                if (ctrl->scale && ctrl->flag.scale != 1) {
+                    ccFree(ctrl->scale);
+                }
+                if (ctrl->tp && ctrl->flag.tp != 1) {
+                    ccFree(ctrl->tp);
+                }
+                delete ctrl;
+                break;
+            }
+            case 0x202: {
+                ccAnmMatCtrl* ctrl = (ccAnmMatCtrl*)indexTbl[i].ctrl;
+                if (ctrl->upos && ctrl->flag.upos != 1) {
+                    ccFree(ctrl->upos);
+                }
+                if (ctrl->vpos && ctrl->flag.vpos != 1) {
+                    ccFree(ctrl->vpos);
+                }
+                delete ctrl;
+                break;
+            }
+            case 0x603: {
+                ccAnmDistantLightCtrl* ctrl = (ccAnmDistantLightCtrl*)indexTbl[i].ctrl;
+                if (ctrl->rot && ctrl->flag.rot != 1) {
+                    ccFree(ctrl->rot);
+                }
+                if (ctrl->color && ctrl->flag.color != 1) {
+                    ccFree(ctrl->color);
+                }
+                if (ctrl->intensity && ctrl->flag.intensity != 1) {
+                    ccFree(ctrl->intensity);
+                }
+                delete ctrl;
+                break;
+            }
+            case 0x605: {
+                ccAnmDirectLightCtrl* ctrl = (ccAnmDirectLightCtrl*)indexTbl[i].ctrl;
+                if (ctrl->trans && ctrl->flag.trans != 1) {
+                    ccFree(ctrl->trans);
+                }
+                if (ctrl->rot && ctrl->flag.rot != 1) {
+                    ccFree(ctrl->rot);
+                }
+                if (ctrl->color && ctrl->flag.color != 1) {
+                    ccFree(ctrl->color);
+                }
+                if (ctrl->intensity && ctrl->flag.intensity != 1) {
+                    ccFree(ctrl->intensity);
+                }
+                if (ctrl->farDownStart && ctrl->flag.farDownStart != 1) {
+                    ccFree(ctrl->farDownStart);
+                }
+                if (ctrl->farDownEnd && ctrl->flag.farDownEnd != 1) {
+                    ccFree(ctrl->farDownEnd);
+                }
+                if (ctrl->hotSpot && ctrl->flag.hotSpot != 1) {
+                    ccFree(ctrl->hotSpot);
+                }
+                if (ctrl->fallOff && ctrl->flag.fallOff != 1) {
+                    ccFree(ctrl->fallOff);
+                }
+                delete ctrl;
+                break;
+            }
+            case 0x607: {
+                ccAnmSpotLightCtrl* ctrl = (ccAnmSpotLightCtrl*)indexTbl[i].ctrl;
+                if (ctrl->trans && ctrl->flag.trans != 1) {
+                    ccFree(ctrl->trans);
+                }
+                if (ctrl->rot && ctrl->flag.rot != 1) {
+                    ccFree(ctrl->rot);
+                }
+                if (ctrl->color && ctrl->flag.color != 1) {
+                    ccFree(ctrl->color);
+                }
+                if (ctrl->intensity && ctrl->flag.intensity != 1) {
+                    ccFree(ctrl->intensity);
+                }
+                if (ctrl->farDownStart && ctrl->flag.farDownStart != 1) {
+                    ccFree(ctrl->farDownStart);
+                }
+                if (ctrl->farDownEnd && ctrl->flag.farDownEnd != 1) {
+                    ccFree(ctrl->farDownEnd);
+                }
+                if (ctrl->hotSpot && ctrl->flag.hotSpot != 1) {
+                    ccFree(ctrl->hotSpot);
+                }
+                if (ctrl->fallOff && ctrl->flag.fallOff != 1) {
+                    ccFree(ctrl->fallOff);
+                }
+                delete ctrl;
+                break;
+            }
+            case 0x609: {
+                ccAnmOmniLightCtrl* ctrl = (ccAnmOmniLightCtrl*)indexTbl[i].ctrl;
+                if (ctrl->trans && ctrl->flag.trans != 1) {
+                    ccFree(ctrl->trans);
+                }
+                if (ctrl->color && ctrl->flag.color != 1) {
+                    ccFree(ctrl->color);
+                }
+                if (ctrl->intensity && ctrl->flag.intensity != 1) {
+                    ccFree(ctrl->intensity);
+                }
+                if (ctrl->farDownStart && ctrl->flag.farDownStart != 1) {
+                    ccFree(ctrl->farDownStart);
+                }
+                if (ctrl->farDownEnd && ctrl->flag.farDownEnd != 1) {
+                    ccFree(ctrl->farDownEnd);
+                }
+                delete ctrl;
+                break;
+            }
+            }
+        }
+    }
+    ccFree(indexTbl);
+    ccFree(parentTbl);
+}
 ccBltGrpChunk::~ccBltGrpChunk()
 {
     ccBltGrpTexList* tnow;
