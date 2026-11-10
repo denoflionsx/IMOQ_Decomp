@@ -418,6 +418,12 @@ static inline void SetOffset(ccEffect* e, float* o)
     sceVu0CopyVector(e->offset, o);
 }
 
+// Inferred inline API; the name is ours.
+static inline void CopyCharPos(float* d, ccChar* c)
+{
+    sceVu0CopyVector(d, c->pos);
+}
+
 // Inferred inline API; the name is ours. Unlike ccEffectCtrl::NewEffect, retail
 // clears the result before it loads the controller.
 static inline ccEffect* AllocEffect(int e)
@@ -3987,9 +3993,6 @@ static inline void EffAssert(unsigned char c)
     }
 }
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit3610);
-#ifdef NON_MATCHING
-// Retail colors the parameters in declaration order.
 ccEffect* effMeteoFireBall2(float* p, ccChar* t, int atr)
 {
     ccParticleGenerator* gp;
@@ -3999,6 +4002,7 @@ ccEffect* effMeteoFireBall2(float* p, ccChar* t, int atr)
     float pp[4];
     float z0;
     float z1;
+    float z2;
     int i;
     int p1 = -1;
     int p2 = -1;
@@ -4059,7 +4063,7 @@ ccEffect* effMeteoFireBall2(float* p, ccChar* t, int atr)
             break;
         }
         eff1->speed[2] = -20.0f;
-        sceVu0CopyVector(r, t->pos);
+        CopyCharPos(r, t);
         sceVu0AddVector(r, r, p);
         r[2] = p[2];
         sceVu0CopyVector(eff1->pos, r);
@@ -4071,7 +4075,7 @@ ccEffect* effMeteoFireBall2(float* p, ccChar* t, int atr)
                 eff2->linkPtr = eff1;
             }
         }
-        sceVu0CopyVector(pp, t->pos);
+        CopyCharPos(pp, t);
         z0 = pp[2];
         sceVu0AddVector(pp, pp, p);
         pp[3] = 1.0f;
@@ -4093,9 +4097,6 @@ ccEffect* effMeteoFireBall2(float* p, ccChar* t, int atr)
     }
     return eff1;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effMeteoFireBall2__FPfP6ccChari);
-#endif
 ccEffect* effSmokeRock(float* p, float* r, float v, int, int n, int c)
 {
     ccParticleGenerator* gp;
@@ -4898,12 +4899,6 @@ int effStatueOfGod(float* p, int* sw)
     gp->syncSW = sw;
     startParticleGenerator(gp);
     return 1;
-}
-
-// Inferred inline API; the name is ours.
-static inline void CopyCharPos(float* d, ccChar* c)
-{
-    sceVu0CopyVector(d, c->pos);
 }
 
 ccEffect* effEvolvePG(ccChar* tp)

@@ -3394,6 +3394,13 @@ parameter's cost to the level of `v` and `atr`. The cheapest candidate is then
 `effSmokeLeaf` declares `gp`, `eff`, `tex` first, as its debug records list
 them, and reads `tex` through the same accessor.
 
+`effMeteoFireBall2` copies the target position through `CopyCharPos`, the inline
+`effEvolvePG` already used. The spill-cost weight of an inline expansion belongs
+to the block that follows a call made inside it, so the statements after each
+copy weigh one level deeper; that raises the cost of `p` and puts the
+parameters' saved registers in declaration order. Retail's recorded `z2` is
+declared and left unused.
+
 Both `effSkillTornadeRingsPos` overloads keep their CLUT and texture selectors
 in a local `TornadeClut` struct. Retail's debug records list only `eff`, `gp`,
 `p` and `i` there: a local struct whose members the optimizer scalarises leaves
