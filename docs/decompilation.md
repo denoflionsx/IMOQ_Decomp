@@ -3245,9 +3245,13 @@ types, and generated padding is supplied by symbol alignment.
 
 The 88-entry `EditDungeon` table uses its recovered record layout and relocatable
 pointers to the room and gimmick arrays. The catalogs share the compiled object's
-data ownership with their string fallbacks. Main still owns the unit's assembly
-small-data and small-BSS ranges; the guarded map and water statics have not been
-migrated. The constructor's zero-vector initializer remains assembly BSS in GCMN.
+data ownership with their string fallbacks. The unit owns its small-data and
+small-BSS ranges in main's layout: the two-entry room-object catalogs, the short
+initializer literals, and the guarded map, water, and backdrop statics use ordered
+fallbacks from main's extraction. Each `.data` initializer fallback sits directly
+ahead of the function that owns it, so a compiled function's own initializers and
+statics land in retail order; the string placeholders keep their pool positions.
+The constructor's zero-vector initializer remains assembly BSS in GCMN.
 
 The position, palette, matrix-angle, room-light setup, and gimmick registration
 helpers are inferred inline APIs; their names are ours. The default distant-light
