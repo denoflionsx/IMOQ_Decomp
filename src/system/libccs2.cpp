@@ -3539,6 +3539,13 @@ void ccAnm::InitAnmCtrlWork(ccAnmCtrl* c, ccAnmIndex* anmIndex)
 }
 
 #ifdef NON_MATCHING
+// Applies a texture-scroll offset relative to the material's crop origin. The name is ours.
+static inline void SetMaterialUV(ccMaterial* material, int u, int v)
+{
+    material->u = u - material->chunk->cropU;
+    material->v = v - material->chunk->cropV;
+}
+// Retail swaps v0/v1 for the intensity flag and 1.0f in the direct and spot light cases.
 void ccAnm::SetAnmCtrlWork(ccAnmCtrlWork* wp, int time)
 {
     char* work;
@@ -3598,23 +3605,26 @@ void ccAnm::SetAnmCtrlWork(ccAnmCtrlWork* wp, int time)
     case 0x202: {
         S1* s = (S1*)ccSpadAlloc(sizeof(S1));
         ccAnmMatCtrl* ctrl = (ccAnmMatCtrl*)wp->ctrl;
+        ccAnmModifyMat* mma;
+        ccMaterial* material;
+        int i;
+
         ccAnmCtrlFloat_Set(s->uf, work, time, ctrl->flag.upos, 0.0f);
         ccAnmCtrlFloat_Set(s->vf, work, time, ctrl->flag.vpos, 0.0f);
         s->u = (int)(4096.0f * s->uf);
         s->v = (int)(4096.0f * s->vf);
-        ccAnmModifyMat* mma = (ccAnmModifyMat*)wp->anmIndex->subst;
-        for (int i = 0; i < mma->substNum; i++) {
-            ccMaterial* material = mma->substTbl[i];
-            material->u = s->u - material->chunk->cropU;
-            material->v = s->v - material->chunk->cropV;
+        mma = (ccAnmModifyMat*)wp->anmIndex->subst;
+        for (i = 0; i < mma->substNum; i++) {
+            material = mma->substTbl[i];
+            SetMaterialUV(material, s->u, s->v);
         }
         ccSys->spadAdrs = (unsigned int)s;
         break;
     }
     case 0x603: {
         SLightWork* s0 = (SLightWork*)ccSpadAlloc(sizeof(SLightWork));
-        ccAnmDistantLightCtrl* ctrl0 = (ccAnmDistantLightCtrl*)wp->ctrl;
         ccDistantLight* light0 = (ccDistantLight*)wp->anmIndex->subst;
+        ccAnmDistantLightCtrl* ctrl0 = (ccAnmDistantLightCtrl*)wp->ctrl;
         ccAnmCtrlRot_Set(s0->rot, work, time, ctrl0->flag.rot);
         ccAnmCtrlColor_Set(s0->color, work, time, ctrl0->flag.color);
         ccAnmCtrlFloat_Set(s0->inten, work, time, ctrl0->flag.intensity, 1.0f);
@@ -3627,8 +3637,8 @@ void ccAnm::SetAnmCtrlWork(ccAnmCtrlWork* wp, int time)
     }
     case 0x605: {
         SLightWork* s1 = (SLightWork*)ccSpadAlloc(sizeof(SLightWork));
-        ccAnmDirectLightCtrl* ctrl1 = (ccAnmDirectLightCtrl*)wp->ctrl;
         ccDirectLight* light1 = (ccDirectLight*)wp->anmIndex->subst;
+        ccAnmDirectLightCtrl* ctrl1 = (ccAnmDirectLightCtrl*)wp->ctrl;
         ccAnmCtrlFVec3_Set(s1->trans, work, time, ctrl1->flag.trans);
         ccAnmCtrlRot_Set(s1->rot, work, time, ctrl1->flag.rot);
         ccAnmCtrlColor_Set(s1->color, work, time, ctrl1->flag.color);
@@ -3646,14 +3656,14 @@ void ccAnm::SetAnmCtrlWork(ccAnmCtrlWork* wp, int time)
         light1->farDownEnd = s1->farde;
         light1->hotSpot = s1->hotsp;
         light1->fallOff = s1->falof;
-        light1->fallOff2 = s1->falof * s1->falof;
+        light1->fallOff2 = light1->fallOff * light1->fallOff;
         ccSys->spadAdrs = (unsigned int)s1;
         break;
     }
     case 0x607: {
         SLightWork* s2 = (SLightWork*)ccSpadAlloc(sizeof(SLightWork));
-        ccAnmSpotLightCtrl* ctrl2 = (ccAnmSpotLightCtrl*)wp->ctrl;
         ccSpotLight* light2 = (ccSpotLight*)wp->anmIndex->subst;
+        ccAnmSpotLightCtrl* ctrl2 = (ccAnmSpotLightCtrl*)wp->ctrl;
         ccAnmCtrlFVec3_Set(s2->trans, work, time, ctrl2->flag.trans);
         ccAnmCtrlRot_Set(s2->rot, work, time, ctrl2->flag.rot);
         ccAnmCtrlColor_Set(s2->color, work, time, ctrl2->flag.color);
@@ -3678,8 +3688,8 @@ void ccAnm::SetAnmCtrlWork(ccAnmCtrlWork* wp, int time)
     }
     case 0x609: {
         SLightWork* s3 = (SLightWork*)ccSpadAlloc(sizeof(SLightWork));
-        ccAnmOmniLightCtrl* ctrl3 = (ccAnmOmniLightCtrl*)wp->ctrl;
         ccOmniLight* light3 = (ccOmniLight*)wp->anmIndex->subst;
+        ccAnmOmniLightCtrl* ctrl3 = (ccAnmOmniLightCtrl*)wp->ctrl;
         ccAnmCtrlFVec3_Set(s3->trans, work, time, ctrl3->flag.trans);
         ccAnmCtrlColor_Set(s3->color, work, time, ctrl3->flag.color);
         ccAnmCtrlFloat_Set(s3->inten, work, time, ctrl3->flag.intensity, 1.0f);
@@ -3692,7 +3702,7 @@ void ccAnm::SetAnmCtrlWork(ccAnmCtrlWork* wp, int time)
         light3->intensity = s3->inten;
         light3->farDownStart = s3->fards;
         light3->farDownEnd = s3->farde;
-        light3->farDownEnd2 = s3->farde * s3->farde;
+        light3->farDownEnd2 = light3->farDownEnd * light3->farDownEnd;
         ccSys->spadAdrs = (unsigned int)s3;
         break;
     }
