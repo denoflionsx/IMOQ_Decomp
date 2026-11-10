@@ -101,6 +101,7 @@ ccSkillParam* ccGetSkillParam(int id);
 ccItemParam* ccGetItemParam(int id);
 int ccSkillCheckType(ccSkillParam* param);
 int ccCheckGtHack();
+int ccSkillRecoveryCheck(int sid);
 int ccAISysMsgReceiveTop(ccAIEntry* receiver, ccAISysMsg* message);
 int ccAISysMsgReceiveTail(ccAIEntry* receiver, ccAISysMsg* message);
 void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn);
@@ -711,7 +712,79 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CureSPC__4ccAIFP6ccChari);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CureOtherSPC__4ccAIFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CureOnlyCharmConfusionOtherSPC__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CureOnlyParalysisSleepOtherSPC__4ccAIFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CurePoisonSPC__4ccAIFv);
+// Schedules a poison cure for the poisoned party member with the lowest HP (only itself when
+// selfFlag is set), by skill, by item, or by asking another member. Returns 1 when it acts itself.
+int ccAI::CurePoisonSPC()
+{
+    int i;
+    int nm2;
+    int sid;
+    int iid;
+    int mhp;
+    ccSpcChar* op;
+    ccSpcChar* cp;
+    ccSpcChar* tp;
+    ccCondition* cd;
+
+    mhp = 9999;
+    tp = 0;
+    if (selfFlag) {
+        tp = (ccSpcChar*)bodyPtr;
+        if (!tp->condition.poison) {
+            return 0;
+        }
+        if (CheckSolution(0x30000, tp)) {
+            return 0;
+        }
+    }
+    else {
+        for (i = 0; i < 3; i++) {
+            cp = (ccSpcChar*)getPartyMenberChar(i);
+            if (cp && cp->partyFlag > 0) {
+                cd = &cp->condition;
+                if ((cp->condition.dead == 0 || cp->condition.dead == 5) && cd->poison && !CheckSolution(0x30000, cp) && mhp > cp->HP) {
+                    mhp = cp->HP;
+                    tp = cp;
+                }
+            }
+        }
+    }
+    if (!tp) {
+        return 0;
+    }
+    sid = ccSkillRecoveryCheck(156);
+    if (CheckSkillList(sid) && ccSkillCostCheck(bodyPtr, sid)) {
+        SysMsgFromMeToMe(0x30000, tp, 30, 0, 0);
+        if (firstTime) {
+            firstTime = 0;
+        }
+        return 1;
+    }
+    iid = SearchItemListBySkill(sid);
+    if (iid == -1) {
+        return 0;
+    }
+    if (!selfFlag && game->inBattle != 1) {
+        op = (ccSpcChar*)CheckSkillOtherSPC(sid);
+        if (op && (checkSkillOtherSPCFlag == -1 || ((rand() >> 3) & 1))) {
+            nm2 = tp->CheckSysMsgID();
+            iid = checkSkillOtherSPCFlag;
+            if (iid != -1) {
+                nm2 |= 0x90000;
+            }
+            else {
+                nm2 |= 0x30000;
+            }
+            ccAISysMsgSendP(nm2, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, 30, iid, 0);
+            return 0;
+        }
+    }
+    SysMsgFromMeToMe(0x90000, tp, 30, iid, 0);
+    if (firstTime) {
+        firstTime = 0;
+    }
+    return 1;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommandDeBuffPlz__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommandBuffPlz__4ccAIFv);
 void ccAI::ChatMessage(char* message, char* temp, char* arg1, char* arg2)
