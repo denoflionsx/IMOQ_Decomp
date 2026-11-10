@@ -724,16 +724,22 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoA1);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoA2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoA3);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoA4);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", sroom_obj_infoA5);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", sroom_obj_infoA6);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoA0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoA1);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoA2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoA3);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoA4);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", mroom_obj_infoA5);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", mroom_obj_infoA6);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoA0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoA1);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoA2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoA3);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoA4);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lroom_obj_infoA5);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lroom_obj_infoA6);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoA0_2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoA1_2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoA2_2);
@@ -748,16 +754,22 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoB1);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoB2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoB3);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoB4);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", sroom_obj_infoB5);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", sroom_obj_infoB6);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoB0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoB1);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoB2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoB3);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoB4);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", mroom_obj_infoB5);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", mroom_obj_infoB6);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoB0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoB1);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoB2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoB3);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoB4);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lroom_obj_infoB5);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lroom_obj_infoB6);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoB0_2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoB1_2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoB2_2);
@@ -772,16 +784,22 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoC1);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoC2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoC3);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoC4);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", sroom_obj_infoC5);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", sroom_obj_infoC6);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoC0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoC1);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoC2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoC3);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoC4);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", mroom_obj_infoC5);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", mroom_obj_infoC6);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoC0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoC1);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoC2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoC3);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoC4);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lroom_obj_infoC5);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lroom_obj_infoC6);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoC0_2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoC1_2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoC2_2);
@@ -792,16 +810,26 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_infoC);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_infoC);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_infoC_2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoX0);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", sroom_obj_infoX1);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", sroom_obj_infoX2);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", sroom_obj_infoX3);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", sroom_obj_infoX4);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", sroom_obj_infoX5);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", sroom_obj_infoX6);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoX0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoX1);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoX2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoX3);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_infoX4);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", mroom_obj_infoX5);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", mroom_obj_infoX6);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoX0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoX1);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoX2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoX3);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoX4);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lroom_obj_infoX5);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lroom_obj_infoX6);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_infoX);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_infoX);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_infoX);
@@ -810,16 +838,22 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_info41);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_info42);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_info43);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_info44);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", sroom_obj_info45);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", sroom_obj_info46);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_info40);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_info41);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_info42);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_info43);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_obj_info44);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", mroom_obj_info45);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", mroom_obj_info46);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_info40);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_info41);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_info42);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_info43);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_info44);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lroom_obj_info45);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lroom_obj_info46);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_info40_2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_info41_2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_info42_2);
@@ -1159,51 +1193,6 @@ EDITDUNGEON EditDungeon[88] = {
     { 116, 0, (ROOMDATA*)D0881_room, 38, (GIMMICKDATA*)D0881_gim, 8 },  { 122, 0, (ROOMDATA*)D122_room, 27, (GIMMICKDATA*)D122_gim, 3 },
     { 124, 0, (ROOMDATA*)D124_room, 39, (GIMMICKDATA*)D124_gim, 1 },    { 125, 0, (ROOMDATA*)D125_room, 99, (GIMMICKDATA*)D125_gim, 7 },
 };
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2020_696510);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2187_696520);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2917);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2918);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2924);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3166);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3167);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3364);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3365);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3366);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3797);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4575);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4638);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4676);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4719);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4760);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4949);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4950);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5566);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5571);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5657);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5659);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7609);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7708);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7742);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7743);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8244);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8557);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8668);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8669);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8670);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8671);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8923);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", rot2$8924);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", rot3$8925);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9013);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9014);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9015);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9016);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9017);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9178);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9179);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9180);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9181);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9182);
 #ifdef NON_MATCHING
 void DUNGEON::GetBanRoom(BLOCKOBJECT_INFO* info)
 {
@@ -1759,6 +1748,8 @@ unsigned char FOOT::CheckDirection(int level, MAP_INFO (*RealMap)[80][80])
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", CheckDirection__4FOOTFiPA80_A80_8MAP_INFO);
 #endif
 
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2020_696510);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2187_696520);
 #ifdef NON_MATCHING
 DUNGEON::DUNGEON(int c)
 {
@@ -2207,6 +2198,9 @@ DUNGEON::~DUNGEON()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", __dt__7DUNGEONFv);
 #endif
 
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2917);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2918);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2924);
 #ifdef NON_MATCHING
 void DUNGEON::MakeRoom(int idx, FOOT* foot, ROOM_INFO* info, int num)
 {
@@ -2388,6 +2382,8 @@ void DUNGEON::MakeRoom(int idx, FOOT* foot, ROOM_INFO* info, int num)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", MakeRoom__7DUNGEONFiP4FOOTP9ROOM_INFOi);
 #endif
 
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3166);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3167);
 #ifdef NON_MATCHING
 void DUNGEON::SetAllGim(int idx)
 {
@@ -3161,6 +3157,9 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3657);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3658);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3659);
 
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3364);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3365);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3366);
 #ifdef NON_MATCHING
 void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
 {
@@ -3532,6 +3531,7 @@ void DUNGEON::SetIDOL()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", SetIDOL__7DUNGEONFv);
 #endif
 
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3797);
 #ifdef NON_MATCHING
 void DUNGEON::SetItemBox()
 {
@@ -3945,6 +3945,8 @@ void DUNGEON::EntryBreakObject()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", EntryBreakObject__7DUNGEONFv);
 #endif
 
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lit4221);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lit4222);
 #ifdef NON_MATCHING
 void DUNGEON::MakeFloor()
 {
@@ -4287,6 +4289,11 @@ void DUNGEON::Generate()
     }
 }
 
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4575);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4638);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4676);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4719);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4760);
 #ifdef NON_MATCHING
 void DUNGEON::SetClutList(char* add)
 {
@@ -4388,6 +4395,8 @@ void DUNGEON::SetClutList(char* add)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", SetClutList__7DUNGEONFPc);
 #endif
 
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lit4818);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lit4820);
 #ifdef NON_MATCHING
 void DUNGEON::ChangeClut(ccEff* eff, char* add)
 {
@@ -4732,6 +4741,8 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5449);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5450);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5451);
 
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4949);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4950);
 #ifdef NON_MATCHING
 void DUNGEON::SetRoom(int lvl, int idx)
 {
@@ -5007,6 +5018,8 @@ void DUNGEON::ClearRoom()
     }
 }
 
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5566);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5571);
 #ifdef NON_MATCHING
 void DUNGEON::SetAnmObject(int lvl, int idx)
 {
@@ -5066,6 +5079,8 @@ void DUNGEON::SetAnmObject(int lvl, int idx)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", SetAnmObject__7DUNGEONFii);
 #endif
 
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5657);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5659);
 #ifdef NON_MATCHING
 void DUNGEON::SetWater(int lvl, int idx)
 {
@@ -5505,6 +5520,7 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7309_6F9C28);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7310);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7311);
 
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lit7095);
 #ifdef NON_MATCHING
 void DUNGEON::SetDoor(int lvl, int idx)
 {
@@ -5684,6 +5700,7 @@ void DUNGEON::CloseDoor2(int, int)
     CloseStart = door[0]->anmChunk->frameMax;
 }
 
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lit7340);
 #ifdef NON_MATCHING
 void DUNGEON::OpenDoor(int lvl, int idx)
 {
@@ -5779,6 +5796,7 @@ void DUNGEON::OpenDoor(int lvl, int idx)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", OpenDoor__7DUNGEONFii);
 #endif
 
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lit7490);
 #ifdef NON_MATCHING
 void DUNGEON::CloseDoor(int lvl, int idx)
 {
@@ -5860,6 +5878,7 @@ void DUNGEON::CloseDoor(int lvl, int idx)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", CloseDoor__7DUNGEONFii);
 #endif
 
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7609);
 #ifdef NON_MATCHING
 void DUNGEON::RoomSelect(float* nxt, int floor, int block)
 {
@@ -5936,6 +5955,7 @@ void DUNGEON::RoomSelect(float* nxt, int floor, int block)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", RoomSelect__7DUNGEONFPfii);
 #endif
 
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7708);
 #ifdef NON_MATCHING
 int DUNGEON::GetNearDoorPosition(float* nxt, float* now, int floor, int block)
 {
@@ -5975,6 +5995,8 @@ int DUNGEON::GetNearDoorPosition(float* nxt, float* now, int floor, int block)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", GetNearDoorPosition__7DUNGEONFPfPfii);
 #endif
 
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7742);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7743);
 #ifdef NON_MATCHING
 int DUNGEON::GotoNextRoom(float* nxt, float* now)
 {
@@ -6306,6 +6328,11 @@ enter:
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", GotoNextRoom__7DUNGEONFPfPf);
 #endif
 
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8244);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", r$8238);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", init$8239);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", alpharate$8241);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", init$8242);
 #ifdef NON_MATCHING
 void DUNGEON::DrawMap()
 {
@@ -6527,6 +6554,7 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7704);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8234);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8658);
 
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8557);
 #ifdef NON_MATCHING
 void DUNGEON::MoveDoor(int here)
 {
@@ -6591,6 +6619,10 @@ void DUNGEON::MoveDoor(int here)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", MoveDoor__7DUNGEONFi);
 #endif
 
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8668);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8669);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8670);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8671);
 #ifdef NON_MATCHING
 int DUNGEON::MakeMiniMap(int here)
 {
@@ -6728,6 +6760,8 @@ void DUNGEON::DrawEff()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", DrawEff__7DUNGEONFv);
 #endif
 
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", u$8862);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", init$8863);
 #ifdef NON_MATCHING
 void DUNGEON::DrawWater()
 {
@@ -6756,6 +6790,13 @@ void DUNGEON::DrawWater()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", DrawWater__7DUNGEONFv);
 #endif
 
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8923);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", rot2$8924);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", rot3$8925);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", v$8917);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", init$8918);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", v2$8920);
+INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", init$8921);
 #ifdef NON_MATCHING
 void DUNGEON::DrawBG(int here)
 {
@@ -6848,6 +6889,11 @@ void DUNGEON::DrawBG(int here)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", DrawBG__7DUNGEONFi);
 #endif
 
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9013);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9014);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9015);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9016);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9017);
 #ifdef NON_MATCHING
 void DUNGEON::Draw()
 {
@@ -7017,6 +7063,11 @@ void DUNGEON::GetRoom2DPos(int* pos2d)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", GetRoom2DPos__7DUNGEONFPi);
 #endif
 
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9178);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9179);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9180);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9181);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9182);
 #ifdef NON_MATCHING
 int DUNGEON::ShowMap()
 {
