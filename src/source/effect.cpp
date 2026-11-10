@@ -424,6 +424,13 @@ static inline void CopyCharPos(float* d, ccChar* c)
     sceVu0CopyVector(d, c->pos);
 }
 
+// Inferred inline API; the name is ours. Binds an effect to a character and snapshots its position.
+static inline void SetTarget(ccEffect* e, ccChar* c)
+{
+    e->targetPtr = c;
+    CopyCharPos(e->posT, e->targetPtr);
+}
+
 // Inferred inline API; the name is ours. Unlike ccEffectCtrl::NewEffect, retail
 // clears the result before it loads the controller.
 static inline ccEffect* AllocEffect(int e)
@@ -6846,8 +6853,6 @@ int checkEffAbilityColor(int ab)
     return col;
 }
 
-#ifdef NON_MATCHING
-// Retail colors the type, time and count parameters in a different order.
 ccEffect* effDrainCtrl(ccChar* ap, ccChar* bp, int type, int time, int num)
 {
     ccEffect* eff;
@@ -6859,8 +6864,7 @@ ccEffect* effDrainCtrl(ccChar* ap, ccChar* bp, int type, int time, int num)
         eff->param = type;
         eff->lifeTime = (float)time;
         eff->flags = num;
-        eff->targetPtr = ap;
-        sceVu0CopyVector(eff->posT, eff->targetPtr->pos);
+        SetTarget(eff, ap);
         eff->temp[0].i = (int)bp;
         eff->temp[1].f = (float)num / (float)time;
     }
@@ -6885,9 +6889,6 @@ ccEffect* effDrainCtrl(ccChar* ap, ccChar* bp, int type, int time, int num)
     }
     return eff;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effDrainCtrl__FP6ccCharP6ccChariii);
-#endif
 #ifdef NON_MATCHING
 // Retail colors the effect selector after the loop registers.
 ccEffect* effDrain(ccChar* ap, ccChar* bp, int type, int num)

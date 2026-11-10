@@ -3407,6 +3407,11 @@ to the block that follows a call made inside it, so the statements after each
 copy weigh one level deeper; that raises the cost of `p` and puts the
 parameters' saved registers in declaration order. Retail's recorded `z2` is
 declared and left unused.
+`effDrainCtrl` binds its target through `SetTarget`, an inline that stores the
+pointer and copies the position with `CopyCharPos`. The copy's call then sits
+two expansions deep, the block after it weighs three, and `type` becomes the
+second spill candidate as in retail; the flat two-statement form leaves `num`
+there. Both inline names are ours.
 
 Both `effSkillTornadeRingsPos` overloads keep their CLUT and texture selectors
 in a local `TornadeClut` struct. Retail's debug records list only `eff`, `gp`,
