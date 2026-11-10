@@ -205,6 +205,12 @@ static inline GROWTH_PARAM* GrowthOf(ccSaveData* s, int town)
     return &s->growth[town];
 }
 
+// Inferred inline API; the name is ours.
+static inline ccChar* MemberChar(int n)
+{
+    return ccPartyManager.memberChar[n];
+}
+
 // Inferred inline API; the name is ours. Releases one flip hold on a layer.
 static inline void OnFlip(ccLayer* l)
 {
@@ -390,7 +396,34 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", FacePanelDisp__10ccMenuCtrlFffi
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", LevelDisp__10ccMenuCtrlFffii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ParameterDisp__10ccMenuCtrlFffP15ccBattleAbilityP15ccBattleAbilityP11ccAttributeP11ccAttributeP11ccToleranceP11ccTolerance);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SkillDisp__10ccMenuCtrlFffPs);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", BeffDisp__10ccMenuCtrlFffP11ccConditionP11ccCondition);
+// Shows the battle-effect part of two conditions; either may be null.
+void ccMenuCtrl::BeffDisp(float x, float y, ccCondition* cono, ccCondition* con)
+{
+    ccBattleEffect bef;
+    ccBattleEffect* befp;
+    ccBattleEffect befo;
+    ccBattleEffect* befop;
+
+    befp = 0;
+    befop = 0;
+    if (cono) {
+        befop = &befo;
+        befo.drainHP = cono->drainHP;
+        befo.drainSP = cono->drainSP;
+        befo.critical = cono->critical;
+        befo.dying = cono->dying;
+        befo.invincible = cono->invincible;
+    }
+    if (con) {
+        befp = &bef;
+        bef.drainHP = con->drainHP;
+        bef.drainSP = con->drainSP;
+        bef.critical = con->critical;
+        bef.dying = con->dying;
+        bef.invincible = con->invincible;
+    }
+    BeffDisp(x, y, befop, befp);
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", BeffDisp__10ccMenuCtrlFffP14ccBattleEffectP14ccBattleEffect);
 void ccMenuCtrl::StillOff()
 {
@@ -1546,7 +1579,34 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit13688);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", AreaItem__10ccMenuCtrlFii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ReplaceItemMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemStatusMenu__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemStatusMenuDisp__10ccMenuCtrlFv);
+// The item list with the name tag of the temp[0]-th party member present.
+void ccMenuCtrl::ItemStatusMenuDisp()
+{
+    int y;
+    int fn;
+    ccChar* cmnd;
+
+    ItemMenuDisp();
+    y = 0;
+    cmnd = 0;
+    for (fn = 0; fn < 3; fn++) {
+        cmnd = MemberChar(fn);
+        if (cmnd) {
+            if (y == temp[0]) {
+                break;
+            }
+            y++;
+        }
+    }
+    menuWindow->SetColor(7);
+    menuWindow->SetAlpha(alpha);
+    menuWindow->SetPos(87.0f, 28.0f);
+    menuWindow->DispTarget(ccKanjiStrlen(cmnd->base->name), 0);
+    nameKanji->SetColor(7);
+    nameKanji->SetAlpha(alpha);
+    nameKanji->SetPos(112.0f, 33.0f);
+    nameKanji->MakePacket(fn + 2, 1);
+}
 // Opens a treasure box; a box with its second parameter set, or one time in eight, gives the
 // better item list.
 void ccMenuCtrl::ItemBoxMenu()
