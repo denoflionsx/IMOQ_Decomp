@@ -4145,3 +4145,8 @@ Radiator creation initializes its character pointer and declares its parameter
 object before reading the script record. Retail's executor debug information
 flattens its locals into one lexical block, so declaration ordering alone does
 not establish the remaining camera case scopes.
+
+The executor tests its execution level with `lv > 1`, following the positive
+level-test form used by `CheckOpen`. This has the same signed boundary as
+`lv >= 2`, but the two forms can allocate different registers in MWCC even
+when their branch instructions agree.
