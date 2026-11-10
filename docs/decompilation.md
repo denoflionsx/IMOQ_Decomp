@@ -3459,3 +3459,9 @@ an inferred integer-rate helper shared with the Piros updates; its name is ours.
 The SPC color set and clear commands reuse the recorded root index. Adding the
 conversion restores the native operation but also changes register allocation
 elsewhere in the guarded executor, so it remains an assembly fallback.
+
+The executor starts the book camera inside the successful-input branch of its
+wait loop before leaving that loop. Its typed script records advance with
+`eos + 1`, following matched `SetCurrentOpen`. Camera-path setup retains the
+recorded `lzp` pointer as it switches between the view and camera paths, and
+uses the recorded `lvec` name for its temporary vector.
