@@ -11,7 +11,9 @@
 #define CCENEMY_SKILL_COUNT
 #include "source/enemy.h"
 #include "source/entctrl.h"
+#include "source/event.h"
 #include "source/gamectrl.h"
+#include "source/menu.h"
 #include "source/message.h"
 #include "source/mother.h"
 #include "source/party.h"
@@ -3503,22 +3505,24 @@ void ccAI::ChangeMode(int n, int f)
 {
     int i;
 
-    if (mode != n) {
-        if (!f) {
-            if (sysMsg.id == -1) {
-                return;
-            }
-            SysMsgSend(n | 0xC0000, mode, sysMsg.id, sysMsg.id, 0, 0);
+    if (mode == n) {
+        return;
+    }
+    if (!f) {
+        i = sysMsg.id;
+        if (i == -1) {
+            return;
         }
-        modeOld = mode;
-        mode = n;
-        if (n == 3) {
-            battleFlag = 1;
-            attackCycle = 0;
-        }
-        else if (n == 1) {
-            battleFlag = -1;
-        }
+        SysMsgSend(n | 0xC0000, mode, i, i, 0, 0);
+    }
+    modeOld = mode;
+    mode = n;
+    if (n == 3) {
+        battleFlag = 1;
+        attackCycle = 0;
+    }
+    else if (n == 1) {
+        battleFlag = -1;
     }
 }
 // True when tp (or this character) is below full HP, or below its healRate percentage in battle.
@@ -4224,7 +4228,160 @@ int ccAISysMsgDeleteDelay(unsigned int n, unsigned short s, unsigned short r)
 {
     return ccAISys->DeleteDelayMessage(n, s, r);
 }
+#ifdef NON_MATCHING
+// Carries out the accepted chat command for this frame. Returns 0 when the command leaves the
+// normal behaviour in charge.
+int ccAI::ChatCommandExecute()
+{
+    ccSpcChar* bp;
+    ccCondition* cp;
+
+    if (chatCmdFlag != 2 && chatCmdFlag != 1) {
+        return 0;
+    }
+    bp = (ccSpcChar*)bodyPtr;
+    cp = &bp->condition;
+    if (bp->partyFlag != 1) {
+        return 0;
+    }
+    if (mode == 6) {
+        return 0;
+    }
+    if (cp->confusion || cp->sleep || cp->charm || cp->hold || cp->paralysis) {
+        return 0;
+    }
+    if (goBackFlag) {
+        return 0;
+    }
+    switch (chatCmd) {
+    case 11:
+        if (targetPtr != targetPtrCCmd || mode != 3) {
+            if (bp->skillID == 1) {
+                StopNormalAttack();
+            }
+            if (!bp->skillID) {
+                targetFlag = 1;
+                targetPtr = targetPtrCCmd;
+                if (bp->CheckAction(0)) {
+                    bp->targetChar = targetPtr;
+                }
+                ChangeMode(3, 0);
+            }
+        }
+        break;
+    case 2:
+    case 8: {
+        ccChar* tp;
+
+        tp = getPartyMenberChar(0)->targetChar;
+        if (ccCheckTarget(tp) && (tp->base->type & 0xE0) && tp->condition.dead <= 1 && targetPtr != tp) {
+            if (bp->skillID == 1) {
+                StopNormalAttack();
+            }
+            if (!bp->skillID) {
+                targetFlag = 0;
+                targetPtr = 0;
+            }
+        }
+        break;
+    }
+    case 4:
+    case 10:
+        if (game->inBattle == 1) {
+            if (bp->skillID == 1) {
+                StopNormalAttack();
+            }
+            if ((!followSW || !goBackFlag) && mode != 5) {
+                targetFlag = 0;
+                followSW = 0;
+                targetPtr = 0;
+                SetBodyMoveRun(bp, 0);
+            }
+            if (mode != 1 && mode != 2 && mode != 5) {
+                ChangeMode(1, 0);
+            }
+        }
+        return 0;
+    case 5:
+        if (mode != 4) {
+            if (bp->skillID == 1) {
+                StopNormalAttack();
+            }
+            if (!bp->skillID) {
+                ChangeMode(4, 0);
+                navi.finishFlag = 1;
+                targetFlag = 1;
+                targetPtr = targetPtrCCmd;
+                if (bp->CheckAction(0)) {
+                    bp->targetChar = targetPtr;
+                }
+            }
+        }
+        else {
+            if (targetPtr != targetPtrCCmd) {
+                navi.finishFlag = 1;
+                targetFlag = 1;
+                targetPtr = targetPtrCCmd;
+                if (bp->CheckAction(0)) {
+                    bp->targetChar = targetPtr;
+                }
+            }
+            if (ccCheckTarget(targetPtr) == 0) {
+                navi.finishFlag = 1;
+                targetFlag = 0;
+                targetPtr = 0;
+                if (bp->CheckAction(0)) {
+                    bp->targetChar = 0;
+                }
+                chatCmd = -1;
+                chatCmdFlag = 0;
+                ChangeMode(1, 0);
+            }
+        }
+        break;
+    case 99:
+        if (bp->skillID == 1) {
+            StopNormalAttack();
+        }
+        if (!bp->skillID && UseItem(chatCmdItem, targetPtrCCmd)) {
+            if (firstTime) {
+                firstTime = 0;
+            }
+            return 0;
+        }
+        break;
+    case 19:
+        // Use the ocarina once no other member is already doing so.
+        if (!ocarinaUseFlag && eventMng->puppetShow != 1 && !ccAISys->SearchHistoryMessage(7, 90) && !ccAISys->SearchQueued(7)) {
+            if (bp->skillID == 1) {
+                StopNormalAttack();
+            }
+            if (ccMenu->CheckMenuType() == -1 && !bp->skillID && bp->CheckAction(0)) {
+                ccUseItemRequest(bodyPtr, bodyPtr, 0xD0001, 0);
+                ConsumeItemList(0xD0001);
+                ChatMessageUseOcarina();
+                if (!plw.pw->ai->manualSW) {
+                    plw.pw->ManualModeAI(0);
+                }
+                ccAISysMsgSend(6, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), 0xFFFF, 0, 1);
+                ccAISysMsgSend(7, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), 0xFFFF, 0, 50);
+                ocarinaUseFlag = bodyPtr->base->id;
+                chatCmd = -1;
+                chatCmdFlag = 0;
+                return 0;
+            }
+        }
+        else {
+            chatCmd = -1;
+            chatCmdFlag = 0;
+        }
+        break;
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommandExecute__4ccAIFv);
+#endif
 #ifdef NON_MATCHING
 // Comments on the enemy being engaged. Returns which kind of line was chosen, or 0 for none.
 int ccAI::ChatMessageAttackTarget(ccChar* tp)
