@@ -97,6 +97,7 @@ extern char* dialogOnOff;
 extern char* fountainNameStr;
 extern char* breedingMenuStr;
 extern char* shopStr;
+extern char* statusMenuHelp[5][15];
 extern char* statusBeffStr[];
 extern char* impItemMenuTag;
 extern char* chatMenuWarn[];
@@ -3144,7 +3145,233 @@ void ccEquipChangeMenuSub(int n, ccCondition* con, ccCharParamElement* elm, shor
     ccAddParamElement(elm, &tune, 999, -999);
     ccAddParamElement(elm, &b->temp, 999, -999);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", EquipStatusMenu__10ccMenuCtrlFv);
+// Moves the cursor over the equipment detail page (name, skills, effects, parameters) and
+// shows help for whatever it rests on.
+void ccMenuCtrl::EquipStatusMenu()
+{
+    ccMenuList* ml;
+    int i;
+    ccMsgData m;
+    char* str;
+    ccEquipmentParam* e;
+    ccSkillParam* spm;
+    int y;
+    ccBattleEffect* con;
+
+    ml = &menuList[menu];
+    i = 0;
+    switch (proccess) {
+    case 0:
+        exceptionDisp = 1;
+        ml->sx = 0;
+        ml->sy = 0;
+        i = 1;
+        proccess++;
+    case 1:
+        if (ml->sx == 0 && ml->sy == 0) {
+            if (ccSys->pad[0].repeat & 0x2000) {
+                ml->sx++;
+                ml->sy = 0;
+                ccSeOn(17);
+                i++;
+            }
+            else if (ccSys->pad[0].repeat & 0x4000) {
+                ccSeOn(17);
+                ml->sy = 6;
+                i++;
+            }
+        }
+        else if (ml->sx > 0 && ml->sy < 3) {
+            if (ccSys->pad[0].repeat & 0x2000) {
+                ml->sx++;
+                if (ml->sx > 2) {
+                    ml->sx = 2;
+                }
+                else {
+                    ccSeOn(17);
+                    i++;
+                }
+            }
+            else if (ccSys->pad[0].repeat & 0x8000) {
+                ml->sx--;
+                if (ml->sx <= 0) {
+                    ml->sx = 0;
+                    ml->sy = 0;
+                }
+                ccSeOn(17);
+                i++;
+            }
+            else if (ccSys->pad[0].repeat & 0x1000) {
+                ml->sy--;
+                if (ml->sy < 0) {
+                    ml->sy = 0;
+                }
+                else {
+                    ccSeOn(17);
+                    i++;
+                }
+            }
+            else if (ccSys->pad[0].repeat & 0x4000) {
+                ccSeOn(17);
+                ml->sy++;
+                i++;
+            }
+        }
+        else if (ml->sx > 0 && ml->sy < 6) {
+            if (ccSys->pad[0].repeat & 0x2000) {
+                ml->sx++;
+                if (ml->sx > 2) {
+                    ml->sx = 2;
+                }
+                else {
+                    ccSeOn(17);
+                    i++;
+                }
+            }
+            else if (ccSys->pad[0].repeat & 0x8000) {
+                ml->sx--;
+                if (ml->sx <= 0) {
+                    ml->sx = 0;
+                    ml->sy = 0;
+                }
+                ccSeOn(17);
+                i++;
+            }
+            else if (ccSys->pad[0].repeat & 0x1000) {
+                ccSeOn(17);
+                ml->sy--;
+                i++;
+            }
+            else if (ccSys->pad[0].repeat & 0x4000) {
+                ccSeOn(17);
+                ml->sy++;
+                if (ml->sy > 5) {
+                    ml->sx++;
+                    ml->sy = 6;
+                }
+                i++;
+            }
+        }
+        else if (ml->sy >= 6) {
+            if (ccSys->pad[0].repeat & 0x2000) {
+                ml->sx++;
+                if (ml->sx > 3) {
+                    ml->sx = 3;
+                }
+                else {
+                    ccSeOn(17);
+                    i++;
+                }
+            }
+            else if (ccSys->pad[0].repeat & 0x8000) {
+                ml->sx--;
+                if (ml->sx < 0) {
+                    ml->sx = 0;
+                }
+                else {
+                    ccSeOn(17);
+                    i++;
+                }
+            }
+            else if (ccSys->pad[0].repeat & 0x1000) {
+                ccSeOn(17);
+                ml->sy--;
+                if (ml->sy < 6) {
+                    if (ml->sx < 2) {
+                        ml->sx = 0;
+                        ml->sy = 0;
+                    }
+                    else {
+                        ml->sx--;
+                        ml->sy = 5;
+                    }
+                }
+                i++;
+            }
+            else if (ccSys->pad[0].repeat & 0x4000) {
+                ml->sy++;
+                if (ml->sy > 9) {
+                    ml->sy = 9;
+                }
+                else {
+                    ccSeOn(17);
+                    i++;
+                }
+            }
+        }
+        if (CancelPush()) {
+            ccMsg->Close();
+            BackMenu();
+        }
+        if (i) {
+            m.emode = 0x100;
+            if (ml->sx == 0 && ml->sy == 0) {
+                SetItemHelp(&m, itemNum >> 16, itemNum & 0xFFFF);
+                m.str[3] = 0;
+                ccMsg->Change(&m, 0, -1, -1);
+                break;
+            }
+            str = statusMenuHelp[ml->sx][ml->sy + 5];
+            if (ml->sx > 0 && ml->sy < 6) {
+                if (ml->sy < 3) {
+                    // A skill slot explains the skill in it.
+                    e = ccGetEquipParam(itemNum);
+                    if (ml->sx == 1) {
+                        if (e->skillID[ml->sy] >= 0) {
+                            spm = ccGetSkillParam(e->skillID[ml->sy]);
+                            str = spm->str;
+                        }
+                    }
+                }
+                else if (ml->sy < 6) {
+                    // Effects are listed packed, so count the active ones up to the cursor.
+                    y = ml->sy - 3 + (ml->sx - 1) * 3;
+                    i = 0;
+                    e = ccGetEquipParam(itemNum);
+                    con = &e->beff;
+                    if (con->drainHP) {
+                        if (y == 0) {
+                            str = statusBeffStr[0];
+                        }
+                        i++;
+                    }
+                    if (con->drainSP) {
+                        if (y == i) {
+                            str = statusBeffStr[1];
+                        }
+                        i++;
+                    }
+                    if (con->critical) {
+                        if (y == i) {
+                            str = statusBeffStr[2];
+                        }
+                        i++;
+                    }
+                    if (con->dying) {
+                        if (y == i) {
+                            str = statusBeffStr[3];
+                        }
+                        i++;
+                    }
+                    if (con->invincible && y == i) {
+                        str = statusBeffStr[4];
+                    }
+                }
+            }
+            m.str[0] = 0;
+            m.str[1] = ccKanjiStrSeparate(str, 0);
+            m.str[2] = ccKanjiStrSeparate(str, 1);
+            if (ml->sx > 0 && ml->sy < 6) {
+                m.str[3] = ccKanjiStrSeparate(str, 2);
+            }
+            else {
+                m.str[3] = 0;
+            }
+            ccMsg->Change(&m, 0, -1, -1);
+        }
+        break;
+    }
+}
 // Detail page for one piece of equipment: its skills, effects and parameters, with a cursor
 // that walks those three blocks.
 void ccMenuCtrl::EquipStatusMenuDisp()
