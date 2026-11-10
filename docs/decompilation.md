@@ -3408,6 +3408,31 @@ pushed in ascending cost over current degree, so the saved-register order betwee
 a caller-level temporary and an inlined body's temporary depends on inline depth.
 
 
+### Party AI chat routines
+
+`source/personal.cpp` has no guarded drafts left. `ChatMessageAttackTarget`
+counts an enemy's skills of one type through a file-local inline that takes the
+character and downcasts inside. The enemy pointer and the loaded type are locals
+of that helper and `i` is declared before `n`: retail colors the count and the
+index before the type and adds the scaled index to the pointer index-first. The
+earlier `ccEnemy` member form needed a unit-private declaration in `enemy.h`,
+which is gone.
+
+`ChatMessageNeutral` declares `mep` and `tep` inside case 12, where retail's
+DWARF lists them between the block vectors. An inline call's result is computed
+ahead of the expression that uses it, so `bp->HP < MaxHPOf(bp) / 3` loads the
+maximum first and `LevelOf(bp) + 1 < LevelOf(tp)` loads both levels before the
+increment; `CharName(tp)` then shares the base-parameter load with the level
+read.
+
+`ChatCommandExecute` declares `tp`, `bp`, `cp` in DWARF order at function
+level, with `tp` and `cp` assigned from `TargetOf` and `ConditionOf` so the
+named locals go dead as in retail. The saved registers followed from one
+accessor: `TypeOf(tp)` makes the type load an inline temporary, which is
+simplified ahead of the target pointer; the pointer then drops below the
+register limit in the first pass and `this` is colored before it. The accessor
+names are ours and follow the matched siblings' `TypeOf` and `MaxHPOf`.
+
 ### Event manager integration
 
 `source/evmng.cpp` reconstructs all 51 native bodies, including the event

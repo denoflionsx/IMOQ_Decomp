@@ -89,10 +89,6 @@ public:
     /* 0x2D4 */ int skillNum;
     /* 0x2D8 */ ccEnemySkill skillList[6];
 
-#ifdef CCENEMY_SKILL_COUNT
-    // Inferred inline API; the name is ours.
-    int CountSkillType(int type);
-#endif
     // Virtual functions in __vt__7ccEnemy's order.
     ccEnemy();
     unsigned char main();
