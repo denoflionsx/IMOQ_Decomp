@@ -339,33 +339,46 @@ static inline void ChangeDungeonAnmClut(DUNGEON* dungeon, ccAnm* anm)
 }
 
 // Inferred inline gimmick registration and matrix-angle APIs. The names are ours.
-static inline void StoreGimmickPosition(GIMPOS* entries, float* pos, float* dirc, char floor, char room, char type)
+static inline void StoreGimmickPosition(DUNGEON* d, float* pos, float* dirc, int room, int type)
 {
     int i;
 
     for (i = 0; i < 750; i++) {
-        if (entries[i].type == -1) {
+        if (d->gimPos[i].type == -1) {
             break;
         }
     }
     // Retail does not handle exhaustion of the position array.
-    sceVu0CopyVector(entries[i].pos, pos);
-    sceVu0CopyVector(entries[i].dirc, dirc);
-    entries[i].floor = floor;
-    entries[i].room = room;
-    entries[i].type = type;
+    sceVu0CopyVector(d->gimPos[i].pos, pos);
+    sceVu0CopyVector(d->gimPos[i].dirc, dirc);
+    d->gimPos[i].floor = d->level;
+    d->gimPos[i].room = room;
+    d->gimPos[i].type = type;
 }
 
-static inline float MatrixZAngle(float m[4][4])
+// Quadword clear, as in enesub, effect and strdemo. Inline assembly in a function also keeps MWCC from sharing address
+// computations across its statements, which SetAllGim shows throughout.
+static inline void ZeroVector(float* v)
 {
-    sceVu0FMATRIX tmp;
+    __asm__ volatile("sq $0, 0x0(%0)" : : "r"(v));
+}
+
+// Z rotation of a matrix as a direction vector. Inferred inline; the name is ours.
+static inline void MatrixZDirection(float* dirc, float m[4][4])
+{
     sceVu0FVECTOR v;
+    sceVu0FMATRIX tmp;
+    float z;
 
     sceVu0CopyMatrix(tmp, m);
-    memset(v, 0, sizeof(v));
+    ZeroVector(v);
     v[0] = 1.0f;
     sceVu0ApplyMatrix(v, tmp, v);
-    return atan2f(v[1], v[0]);
+    z = atan2f(v[1], v[0]);
+    dirc[0] = 0.0f;
+    dirc[1] = 0.0f;
+    dirc[2] = z;
+    dirc[3] = 0.0f;
 }
 
 // Inferred inline editing APIs. Names are ours.
@@ -3404,9 +3417,6 @@ void DUNGEON::MakeRoom(int idx, FOOT* foot, ROOM_INFO* info, int num)
     }
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3166);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3167);
-#ifdef NON_MATCHING
 void DUNGEON::SetAllGim(int idx)
 {
     int i;
@@ -3448,7 +3458,7 @@ void DUNGEON::SetAllGim(int idx)
         dirc[2] = atan2(tmp2[0], -1.0f * tmp2[1]);
         dirc[3] = 0.0f;
         if (CheckEntryItemBox(level, idx) == 1) {
-            StoreGimmickPosition(gimPos, circlePos, dirc, level, idx, 0);
+            StoreGimmickPosition(this, circlePos, dirc, idx, 0);
         }
     }
     rot[1] = 0.0f;
@@ -3476,7 +3486,7 @@ void DUNGEON::SetAllGim(int idx)
         dirc[2] = atan2f(tmp[0], tmp[1]);
         dirc[3] = 0.0f;
         if (CheckEntryCircle(level, idx) == 1) {
-            StoreGimmickPosition(gimPos, circlePos, dirc, level, idx, 1);
+            StoreGimmickPosition(this, circlePos, dirc, idx, 1);
         }
     }
     rot[1] = 0.0f;
@@ -3496,11 +3506,8 @@ void DUNGEON::SetAllGim(int idx)
         m[3][0] = 0.0f;
         m[3][1] = 0.0f;
         m[3][2] = 0.0f;
-        dirc[0] = 0.0f;
-        dirc[1] = 0.0f;
-        dirc[2] = MatrixZAngle(m);
-        dirc[3] = 0.0f;
-        StoreGimmickPosition(gimPos, circlePos, dirc, level, idx, 2);
+        MatrixZDirection(dirc, m);
+        StoreGimmickPosition(this, circlePos, dirc, idx, 2);
     }
     rot[1] = 0.0f;
     rot[0] = 0.0f;
@@ -3519,11 +3526,8 @@ void DUNGEON::SetAllGim(int idx)
         m[3][0] = 0.0f;
         m[3][1] = 0.0f;
         m[3][2] = 0.0f;
-        dirc[0] = 0.0f;
-        dirc[1] = 0.0f;
-        dirc[2] = MatrixZAngle(m);
-        dirc[3] = 0.0f;
-        StoreGimmickPosition(gimPos, circlePos, dirc, level, idx, 2);
+        MatrixZDirection(dirc, m);
+        StoreGimmickPosition(this, circlePos, dirc, idx, 2);
     }
     rot[1] = 0.0f;
     rot[0] = 0.0f;
@@ -3548,12 +3552,9 @@ void DUNGEON::SetAllGim(int idx)
         m[3][0] = 0.0f;
         m[3][1] = 0.0f;
         m[3][2] = 0.0f;
-        dirc[0] = 0.0f;
-        dirc[1] = 0.0f;
-        dirc[2] = MatrixZAngle(m);
-        dirc[3] = 0.0f;
+        MatrixZDirection(dirc, m);
         if (fieldrand(100) > 30) {
-            StoreGimmickPosition(gimPos, circlePos, dirc, level, idx, 3);
+            StoreGimmickPosition(this, circlePos, dirc, idx, 3);
         }
     }
     rot[1] = 0.0f;
@@ -3579,12 +3580,9 @@ void DUNGEON::SetAllGim(int idx)
         m[3][0] = 0.0f;
         m[3][1] = 0.0f;
         m[3][2] = 0.0f;
-        dirc[0] = 0.0f;
-        dirc[1] = 0.0f;
-        dirc[2] = MatrixZAngle(m);
-        dirc[3] = 0.0f;
+        MatrixZDirection(dirc, m);
         if (fieldrand(100) > 30) {
-            StoreGimmickPosition(gimPos, circlePos, dirc, level, idx, 4);
+            StoreGimmickPosition(this, circlePos, dirc, idx, 4);
         }
     }
     rot[1] = 0.0f;
@@ -3610,12 +3608,9 @@ void DUNGEON::SetAllGim(int idx)
         m[3][0] = 0.0f;
         m[3][1] = 0.0f;
         m[3][2] = 0.0f;
-        dirc[0] = 0.0f;
-        dirc[1] = 0.0f;
-        dirc[2] = MatrixZAngle(m);
-        dirc[3] = 0.0f;
+        MatrixZDirection(dirc, m);
         if (fieldrand(100) > 30) {
-            StoreGimmickPosition(gimPos, circlePos, dirc, level, idx, 5);
+            StoreGimmickPosition(this, circlePos, dirc, idx, 5);
         }
     }
     rot[1] = 0.0f;
@@ -3641,18 +3636,12 @@ void DUNGEON::SetAllGim(int idx)
         m[3][0] = 0.0f;
         m[3][1] = 0.0f;
         m[3][2] = 0.0f;
-        dirc[0] = 0.0f;
-        dirc[1] = 0.0f;
-        dirc[2] = MatrixZAngle(m);
-        dirc[3] = 0.0f;
+        MatrixZDirection(dirc, m);
         if (fieldrand(100) > 30) {
-            StoreGimmickPosition(gimPos, circlePos, dirc, level, idx, 6);
+            StoreGimmickPosition(this, circlePos, dirc, idx, 6);
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", SetAllGim__7DUNGEONFi);
-#endif
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit987_6F6750);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit988_6F6760);
