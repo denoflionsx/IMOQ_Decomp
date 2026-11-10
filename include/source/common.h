@@ -237,6 +237,8 @@ public:
     int CalcBattleDamage(ccChar* t, class ccSkillParam* sk, float mag, int h);
     void LevelDown();
     int CheckCharAttribute(int flag);
+#elif defined(CCCHAR_CHECK_ATTRIBUTE)
+    int CheckCharAttribute(int flag);
 #endif
     void EntryAffect(ccChar* ch, short t, short p0, short p1, short p2);
 #ifdef CCCHAR_ENEMY_PARAM
