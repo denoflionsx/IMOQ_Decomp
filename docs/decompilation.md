@@ -2769,6 +2769,15 @@ its spill cost above the map-table pointers, so `ypos` is spilled in its place
 and `x` keeps the first saved register. The function's `posofs` initializer is
 now emitted by the compiler, so the later initializer fallbacks sit after it.
 
+`DrawLakeOnMiniMap` and `DrawDungeonOnMiniMap` write the player-relative x as
+`x + (int)(subx - 80) - 9`. Retail subtracts 80 and the icon offset in separate
+instructions; without the cast the parser folds every spelling of the sum into
+one constant. The dungeon icon repeats that expression for its second sprite
+instead of holding it in `circleX`, which the debug records leave without a
+register, and its table branch reads both raw cells before mapping them, as the
+circle does. It also sets the alpha again for the second sprite of that branch,
+and declares `circleX`, `circleY`, `pos` ahead of `x`, `y`, `i`.
+
 ### Player virtual methods and literal fallbacks
 
 The retail `ccSpcChar` and `ccPlayer` vtables contain only `CheckAction` after
