@@ -2578,7 +2578,120 @@ void WORLD::DrawMesh()
     }
 }
 
+#ifdef NON_MATCHING
+// The flash call's second 0.0f is copied one slot late (float arena state); linking also needs
+// world's small data in C.
+#include "system/fade.h"
+
+int checkCameraType();
+void cameraGetRot(float* rot, int id);
+void cameraGetRot2(float* rot, int id);
+void ccSeOn(int code);
+void cameraGetPos(float* pos, int id);
+
+void WORLD::DrawRain()
+{
+    int x;
+    int y;
+    int i;
+    sceVu0FVECTOR wp;
+    sceVu0FVECTOR cpos;
+    sceVu0FVECTOR tmp;
+    sceVu0FMATRIX m;
+    sceVu0FVECTOR crot;
+    float r;
+    static int tcnt = fieldrand(60) + 60;
+    static int tcnt2 = 750;
+    static int secnt = 0;
+    static int seflag = 0;
+
+    cameraGetPos(cpos, 1);
+    for (i = 0; i < 50; i++) {
+        if (!rain[i].flag) {
+            x = fieldrand(3000) - 1500;
+            y = fieldrand(3000) - 1500;
+            rain[i].pos[0] = x + cpos[0];
+            rain[i].pos[1] = y + cpos[1];
+            flag = 1;
+        }
+        ccTransPosW2P(tmp, rain[i].pos);
+        ccTransPosP2W(wp, tmp);
+        wp[2] = GetHeight(wp[0], wp[1]);
+        sceVu0CopyVector(rain[i].eff->pos, wp);
+        rain[i].eff->Draw(rain[i].anum);
+        rain[i].anum++;
+        if (rain[i].anum == 20) {
+            rain[i].anum = 0;
+            rain[i].anum2 = 0;
+            rain[i].state = 1;
+            rain[i].flag = 0;
+            sceVu0CopyVector(rain[i].pos2, rain[i].pos);
+            rain[i].pos2[2] += 10.0f;
+        }
+        if (rain[i].state == 1) {
+            wp[2] = 10.0f + GetHeight(wp[0], wp[1]);
+            sceVu0CopyVector(rain[i].mark->pos, wp);
+            rain[i].mark->Draw(rain[i].anum2);
+            rain[i].anum2++;
+            if (rain[i].anum2 == 15) {
+                rain[i].state = 0;
+            }
+        }
+    }
+    if (worldman->GetWeather() == 3) {
+        tcnt--;
+        tcnt2--;
+        if (!tcnt) {
+            thunder.type = fieldrand(4000) / 1000;
+            thunder.eff[thunder.type]->pos[0] = 0.0f;
+            thunder.eff[thunder.type]->pos[1] = -12000.0f;
+            thunder.eff[thunder.type]->pos[1] += fieldrand(6000) - 3000;
+            thunder.eff[thunder.type]->pos[2] = 900.0f;
+            sceVu0UnitMatrix(m);
+            if (checkCameraType() == 1) {
+                cameraGetRot2(crot, 1);
+            }
+            else {
+                cameraGetRot(crot, 1);
+            }
+            crot[0] = 0.0f;
+            crot[1] = 0.0f;
+            r = fieldrand(157) / 100.0f - 0.785f;
+            if (crot[2] + r < -3.14f || crot[2] + r > 3.14f) {
+                crot[2] = -1.0f * crot[2];
+            }
+            crot[2] += r;
+            sceVu0RotMatrix(m, m, crot);
+            sceVu0ApplyMatrix(thunder.eff[thunder.type]->pos, m, thunder.eff[thunder.type]->pos);
+            thunder.cnt = 4;
+            tcnt = fieldrand(30) + 30;
+        }
+        if (!tcnt2) {
+            scFadeDef->EntryFlash(10, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            tcnt2 = fieldrand(600) + 900;
+            secnt = fieldrand(20) + 30;
+            seflag = 1;
+        }
+        if (seflag) {
+            secnt--;
+        }
+        if (!secnt && seflag == 1) {
+            ccSeOn(0xEC);
+            seflag = 0;
+        }
+        if (thunder.cnt) {
+            thunder.eff[thunder.type]->pos[0] += ofs_x;
+            thunder.eff[thunder.type]->pos[1] += ofs_y;
+            thunder.eff[thunder.type]->Draw(0);
+            thunder.eff[thunder.type]->pos[0] -= ofs_x;
+            thunder.eff[thunder.type]->pos[1] -= ofs_y;
+            thunder.cnt--;
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawRain__5WORLDFv);
+#endif
 
 void WORLD::DrawSnow()
 {
