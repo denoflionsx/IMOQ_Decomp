@@ -100,6 +100,8 @@ void ccSpcCheckLevelUp();
 void ccSpcShoutOperationName();
 void ccSpcSetOperation();
 void ccSpcConditionEffectON();
+int ccCheckGtHack();
+void ccAddRequestFileListEquip(int spcID);
 extern char* chatActionStr;
 extern char* chatMenuStr;
 extern "C" void ClearCondition__6ccCharFP10ccSpcParam(ccChar* c, ccSpcParam* p);
@@ -1143,7 +1145,99 @@ void expulsionSpc(int listNum)
         ccPartyManager.DelMember(n);
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ccAddRequestFileListSpc__Fv);
+void ccAddRequestFileListSpc()
+{
+    char tempName[20];
+    EVENTAREA_INFO* info;
+    int evn;
+    int spcID;
+    int i;
+
+    for (i = 0; i < 5; i++) {
+        spcID = ccSpcManager.registry[i].id;
+        if (spcID != -1) {
+            spcTempFileList.category = 9;
+            spcTempFileList.name = ccGetCharParam((unsigned short)spcID)->base.ccsname;
+            ccAddFileListOne(&spcTempFileList);
+            ccAddRequestFileListEquip(spcID);
+        }
+    }
+    if ((game->area == 1 || (worldman->GetFieldType() == 4 && game->dungeon == 0)) && game->areaPrev == 0) {
+        info = worldman->GetEventAreaInfo();
+        if (ccCheckGtHack()) {
+            evn = game->field;
+            switch (evn) {
+        case 0x13:
+            gateHackingOutID = 0;
+            break;
+        case 0x16:
+            gateHackingOutID = 1;
+            break;
+        case 0x17:
+            gateHackingOutID = 2;
+            break;
+        case 0x19:
+            gateHackingOutID = 3;
+            break;
+        case 0x1B:
+            gateHackingOutID = 4;
+            break;
+        case 0x10:
+            gateHackingOutID = 5;
+            break;
+        case 0x2C:
+            gateHackingOutID = 6;
+            break;
+        case 0x2D:
+            gateHackingOutID = 7;
+            break;
+        case 0x2E:
+            gateHackingOutID = 8;
+            break;
+        case 0x30:
+            gateHackingOutID = 9;
+            break;
+        case 0x32:
+            gateHackingOutID = 10;
+            break;
+        case 0x34:
+            gateHackingOutID = 11;
+            break;
+        case 0x42:
+            gateHackingOutID = 12;
+            break;
+        case 0x47:
+            gateHackingOutID = 13;
+            break;
+        case 0x49:
+            gateHackingOutID = 14;
+            break;
+        case 0x4A:
+            gateHackingOutID = 15;
+            break;
+        case 0x4C:
+            gateHackingOutID = 16;
+            break;
+        case 0x4D:
+            gateHackingOutID = 17;
+            break;
+        case 0x5B:
+            gateHackingOutID = 18;
+            break;
+            default:
+                gateHackingOutID = -1;
+                break;
+            }
+            if (gateHackingOutID != -1) {
+                strcpy(tempName, "x");
+                strcat(tempName, GateHackOutCcsName[gateHackingOutID]);
+                strcat(tempName, ".ccs");
+                GateHackOutFileList.name = tempName;
+                ccAddFileListOne(&GateHackOutFileList);
+            }
+        }
+    }
+}
 char* ccGateHackOutCcsName()
 {
     return GateHackOutCcsName[gateHackingOutID];
