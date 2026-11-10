@@ -979,7 +979,7 @@ static void Func_str9000(ccTscb* tscb);
 
 ccLayer* strEffLayer;
 extern int strEffectStopFlag;
-extern int eventMsg;
+int eventMsg = -2;
 static sceVu0FVECTOR vecWork[8];
 static int vecWorkCnt;
 static ccTscb* eventExTscb;
@@ -1507,6 +1507,7 @@ INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit3888);
 INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", fogt$3889);
 INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit4159);
 INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit4160);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", fogOffObj$3884);
 #ifdef NON_MATCHING
 static void Func_str0001(ccTscb* tscb)
 {
@@ -1527,7 +1528,7 @@ static void Func_str0001(ccTscb* tscb)
     obj = (ccObj*)ccs->GetSubstAdrsF("OBJ_se1_6flo1", 0);
     obj->SetRenderState(S_ZWRITEENABLE, 0);
     DisableSceneFog(ccs, fogOffObj);
-    ccs->drawEnv->SetFog(7500.0f, fogt[1], 0);
+    ccs->drawEnv->SetFog(fogt[0], fogt[1], 0);
     ectrl = new ccStrEffectCtrl(ccs);
     rn = ectrl->rn;
     fd = ectrl->fd;
@@ -1563,6 +1564,9 @@ static void Func_str0001(ccTscb* tscb)
         ectrl->Ctrl();
         tscb->Breath(1);
     }
+    bs->flag = 0;
+    bs->execTime = 0;
+    bs->fadeTime = 0;
     tscb->Breath(1);
     delete ectrl;
     ccDeleteThread(tscb);
@@ -1571,6 +1575,7 @@ static void Func_str0001(ccTscb* tscb)
 INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0001__FP6ccTscb);
 #endif
 
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", fogObj0150$4176);
 #ifdef NON_MATCHING
 static void Func_str0150(ccTscb* tscb)
 {
@@ -1934,6 +1939,13 @@ static void Func_str0570(ccTscb* tscb)
 INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0570__FP6ccTscb);
 #endif
 
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", p0580);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", p0580_1);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", p0580_2);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", p0580_4);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", p0580_3);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", p0580_0);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", str0581Fog);
 int ccObjPart0580::Ctrl()
 {
     sceVu0AddVector(pos, pos, spd);
@@ -2301,6 +2313,7 @@ INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit6739);
 INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit6740);
 INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit6741);
 INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit7164);
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", fogOffObj$6738);
 #ifdef NON_MATCHING
 static void Func_str0581(ccTscb* tscb)
 {
@@ -2519,6 +2532,7 @@ static void Func_str0301(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", fogOffObj$7632);
 #ifdef NON_MATCHING
 static void Func_str0350(ccTscb* tscb)
 {
@@ -2825,6 +2839,7 @@ static void Func_str0130(ccTscb* tscb)
 INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0130__FP6ccTscb);
 #endif
 
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", fogObj0610$8926);
 #ifdef NON_MATCHING
 static void Func_str0610(ccTscb* tscb)
 {
