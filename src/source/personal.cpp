@@ -12,6 +12,7 @@
 #include "stdlib.h"
 
 extern ccChar* cmndEneRoot;
+extern int ocarinaUseFlag;
 
 // Chat lines per character, defined with the other party messages.
 extern char* deadOtherFellowMessages[];
@@ -168,7 +169,25 @@ int ccAI::TownNavigatorPos(float* start, float* goal)
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", MoveP2P__4ccAIFPfPfi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", DistanceToTarget__4ccAIFP6ccChar);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", DirectionOfTarget__4ccAIFP6ccChar);
+float ccAI::DirectionOfTarget(ccChar* tt)
+{
+    sceVu0FVECTOR ap;
+    sceVu0FVECTOR tp;
+
+    sceVu0CopyVector(ap, bodyPtr->posP);
+    if (!tt) {
+        if (targetPtr) {
+            tt = targetPtr;
+        }
+        else {
+            sceVu0CopyVector(ap, bodyPtr->dirc);
+            return ap[2];
+        }
+    }
+    sceVu0CopyVector(tp, tt->posP);
+    sceVu0SubVector(ap, tp, ap);
+    return atan2f(ap[0], -ap[1]);
+}
 void ccAI::SetTargetPosDirc(float* tp)
 {
     sceVu0FVECTOR ap;
@@ -193,7 +212,22 @@ void ccAI::ManualMode()
     gRotSp = 64;
     remoteCmd = 0;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SetRemoteCmd__4ccAIFi);
+void ccAI::SetRemoteCmd(int cmd)
+{
+    sceVu0FVECTOR dirc;
+
+    remoteCmd = cmd;
+    remoteFlag = 1;
+    if (cmd == 0) {
+        sceVu0CopyVector(dirc, bodyPtr->dirc);
+        gDeg = RAD2DEG(dirc[2]);
+    }
+    else if (cmd == 5) {
+        if (((ccSpcChar*)bodyPtr)->partyFlag == 0) {
+            ((ccSpcChar*)bodyPtr)->partyFlag = -2;
+        }
+    }
+}
 void ccAI::SetGoalPos(float* v, int t)
 {
     sceVu0FVECTOR pos;
@@ -229,7 +263,26 @@ void ccAI::ChatMessage(char* message, char* temp, char* arg1, char* arg2)
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageModify__4ccAIFPcPcPcPc);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageSender__4ccAIFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", AffectMessages__4ccAIFiP6ccChari);
+// Thanks the caster after a heal, revive or buff, or comments on a status effect.
+void ccAI::AffectMessages(int words, ccChar* pp, int sid)
+{
+    switch (words) {
+    case 7:
+    case 8:
+    case 16:
+        ChatMessageThanksHeal(pp, sid);
+        break;
+    case 20:
+        ChatMessageThanksResurrect(pp);
+        break;
+    case 17:
+        ChatMessageThanksBuff(pp);
+        break;
+    case 18:
+        ChatMessageConditionModify(sid);
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", AttackTarget__4ccAIFP6ccChar);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchTarget__4ccAIFii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchTargetNear__4ccAIFii);
@@ -354,7 +407,26 @@ void ccAI::SysMsgWithdrawal()
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ReadSysMsg__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ReadSysMsg2__4ccAIFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", __ct__10ccAISystemFv);
+ccAISystem::ccAISystem()
+{
+    int i;
+
+    time = 0;
+    entryNum = 0;
+    nextID = 0;
+    historyTop = 0;
+    ocarinaUseFlag = 0;
+    for (i = 0; i < 16; i++) {
+        msgBuff[i].state = 0;
+        msgBuff[i].name = -1;
+    }
+    for (i = 0; i < 16; i++) {
+        msgHistory[i].name = -1;
+    }
+    for (i = 0; i < 5; i++) {
+        entry[i] = 0;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", AddEntry__10ccAISystemFP4ccAIP9ccAIEntry);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SendMessage__10ccAISystemFP10ccAISysMsg);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchHistoryMessage__10ccAISystemFUii);
@@ -390,7 +462,26 @@ void ccThAISystemDelete(void*)
     delete ccAISys;
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ccAISysMsgReceiveTop__FP9ccAIEntryP10ccAISysMsg);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ccAISysMsgReceiveTail__FP9ccAIEntryP10ccAISysMsg);
+// Appends a message to the receiver's ring buffer.
+int ccAISysMsgReceiveTail(ccAIEntry* receiver, ccAISysMsg* message)
+{
+    int result;
+    ccAISysMsg* mp;
+
+    result = 0;
+    if (receiver->msgNum < receiver->msgMax) {
+        receiver->msgNum++;
+        if (receiver->msgNum > 1) {
+            if (++receiver->msgTail >= 10) {
+                receiver->msgTail = 0;
+            }
+        }
+        mp = &receiver->msgBuff[receiver->msgTail];
+        *mp = *message;
+        result = 1;
+    }
+    return result;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ccAISysMsgSend__FisUsUsUsUs);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ccAISysMsgSendP__FisUsUsUsUsiPv);
 int ccAISysMsgEntry(ccAI* a, ccAIEntry* p)
