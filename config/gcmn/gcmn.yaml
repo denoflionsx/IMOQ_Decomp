@@ -152,7 +152,7 @@ segments:
   - [0x5aa60, cpp, source/boss]
   - [0x5f3e0, cpp, source/bosscam]
   - [0x608d4, pad, pad_608D4]
-  - [0x608e0, asm, source/bosseff]
+  - [0x608e0, cpp, source/bosseff]
   - [0x7ab00, cpp, source/boss01]
   - [0x7e670, cpp, source/boss02]
   - [0x87d30, cpp, source/boss03]
@@ -283,7 +283,7 @@ segments:
   - [0x1e9c20, .data, source/enemyz]
   - [0x1ea740, .data, source/gmetc]
   - [0x1ea760, .data, source/boss]
-  - [0x1ea840, data, source/bosseff]
+  - [0x1ea840, .data, source/bosseff]
   - [0x1eac30, .data, source/boss01]
   - [0x1eae20, .data, source/boss02]
   - [0x1eb2a0, .data, source/boss03]
@@ -429,7 +429,7 @@ segments:
   - [0x2a9af0, .rodata, source/boss]
   - [0x2a9c20, .rodata, source/bosscam]
   - [0x2a9c4c, pad, pad_2A9C4C]
-  - [0x2a9c50, rodata, source/bosseff]
+  - [0x2a9c50, .rodata, source/bosseff]
   - [0x2aa3d0, .rodata, source/boss01]
   - {start: 0x2aa578, type: rodata, name: source/boss02, linker_entry: false}
   - {start: auto, type: o, name: src/source/boss02.cpp, section: .rodata, linker_section_order: .rodata}

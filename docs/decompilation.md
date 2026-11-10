@@ -2911,3 +2911,18 @@ Two retail behaviors are retained in the drafts and initialization code:
 `InitTradeItem` checks the first trade-list entry for all three switches, and
 `Init` clears 32 entries through the five-entry `protectArea` declaration,
 overwriting the start of the adjacent fountain records.
+
+### Boss effect integration
+
+`source/bosseff.cpp` reconstructs all 214 native bodies. Its partial integration
+links 141 compiler-exact functions and retains 73 guarded drafts. Both the raw
+compiler comparison and the mwccgap placeholder compilation preserve the 141
+matches. Writable initializer tables and the ordered string pool remain assembly
+fallbacks, with explicit byte types preventing short asset names from becoming
+false pointer relocations. The three switch tables remain paired with their
+function fallbacks.
+
+The manager pointer, shared boss camera pointer, and blur callback's local static
+state are source-owned small BSS in main, in retail order. Vtables and the two
+main-image CLUT pointer tables remain assembly-owned; their fixed cross-image
+pointer values still need relocation recovery before claiming shiftability.

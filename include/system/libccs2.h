@@ -90,6 +90,8 @@ public:
     void HitDisable();
     void ChangeClut(class ccClutChunk*, class ccClutChunk*);
     void SetUV(int, int, class ccMaterialChunk*, int);
+#elif defined(BOSSEFF_IMPL)
+    void ChangeClut(class ccClutChunk*, class ccClutChunk*);
 #elif defined(CCANM_HIT_DISABLE)
     void HitDisable();
 #endif

@@ -332,7 +332,18 @@ public:
     /* 0x04 */ int m_actCount;
     /* 0x08 */ int m_actProccess;
     /* 0x0C: vtable pointer */
+#ifdef BOSSEFF_IMPL
+    ccIBossEff()
+    {
+        m_bEnabled = 0;
+        m_actProccess = 0;
+        m_actCount = 0;
+    }
+    virtual void Draw() = 0;
+    virtual ~ccIBossEff();
+#else
     virtual void Dummy0(); // not reconstructed yet
+#endif
 
     static ccBossCam* cmn_bossCam;
 }; /* size 0x10 */
