@@ -3615,6 +3615,14 @@ has that branch and a bare `delete` omits it. `entc` is declared before
 manager and desktop menu already use, which leaves `gameSta` without a register
 as in retail's debug records.
 
+`ccRegisterEnemyOne` assigns the middle-boss check to `mid` before testing it.
+Expanded into `ccRegisterEnemyList`, that value and the drain id are then one
+long-lived node, which outranks the entry pointer and takes `$t3` as in retail;
+tested as a bare call the result is a short temporary and the pointer gets
+`$t3`. Retail records no `ent` local in `ccRegisterEnemyOne`, so the entry flag
+is set through an inferred inline, `ccSetEntryExist`, that `ccRegisterDrain`
+shares. `ccRegisterEnemyList` declares its locals in the recorded order.
+
 ### Event manager integration
 
 `source/evmng.cpp` reconstructs all 51 native bodies, including the event
