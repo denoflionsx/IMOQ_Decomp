@@ -3,6 +3,7 @@
 #include "libvu0.h"
 #include "source/filelib.h"
 #include "system/font.h"
+#include "system/libcc3d.h"
 #include "source/world_man.h"
 #include "source/mother.h"
 #include "source/message.h"
@@ -31,7 +32,8 @@ public:
 class ccAI {
 public:
     /* 0x000 bit 0 */ unsigned char manualSW : 1;
-    /* 0x001 */ char unk_001[0x15F]; // not reconstructed yet
+    /* 0x001 */ char unk_001[0xEF]; // not reconstructed yet
+    /* 0x0F0 */ ccNavi navi;
     /* 0x160 */ ccAIEntry sysMsg;
 
     void RequestChatCmd(int cmd, ccChar* tp, int sid);
@@ -132,7 +134,24 @@ char* GateHackOutCcsName[27] = {
 unsigned short inviteOffsetTbl[5] = { 0x0000, 0x2000, 0xE000, 0x4000, 0xA000 };
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", __ct__9ccSpcCharFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", __dt__9ccSpcCharFv);
+ccSpcChar::~ccSpcChar()
+{
+    if (modelWeaponL != 0) {
+        delete modelWeaponL;
+    }
+    if (modelWeaponR != 0) {
+        delete modelWeaponR;
+    }
+    if (weaponEffL != 0) {
+        delete weaponEffL;
+    }
+    if (weaponEffR != 0) {
+        delete weaponEffR;
+    }
+    if (ai != 0) {
+        delete ai;
+    }
+}
 void ccSpcChar::SetActNum(int n)
 {
     actNum = n;
