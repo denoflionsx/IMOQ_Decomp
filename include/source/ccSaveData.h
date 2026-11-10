@@ -173,7 +173,9 @@ public:
     void SetSoundEnv();
 #endif
 #if defined(CCSAVEDATA_EVENT_ENTRY) && !defined(SDMNG_IMPL)
+    int CheckEventEntry(int num);
     void ClearEventEntry(int num);
+    int CheckFountain(int w);
 #endif
 #ifdef CCSAVEDATA_ITEM_NUM
     int GetItemNum(int pid, int ca, int iid);

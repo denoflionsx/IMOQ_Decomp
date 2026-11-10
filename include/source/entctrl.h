@@ -98,6 +98,7 @@ public:
     void deleteEventEntry(ccEntryParam* ep);
     void entryCircleObject(ccEntryObj* obj);
     void entryEnemyObject(ccEntryObj* obj);
+    unsigned char entryObjectCheck(ccEntryParam* ep, ccEntryObj* ret);
     void initObject(ccEntryObj* obj);
     void restoreEntry();
     ccEntryObj* entryMagicCircle(ccEntryParam* param);
