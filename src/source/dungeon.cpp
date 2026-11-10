@@ -5910,8 +5910,12 @@ void DUNGEON::CloseDoor(int lvl, int idx)
     }
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7609);
-#ifdef NON_MATCHING
+// Inferred inline menu API. The name is ours.
+static inline void SetMapStatus(ccMenuCtrl* m, int status)
+{
+    m->mapStatus = status;
+}
+
 void DUNGEON::RoomSelect(float* nxt, int floor, int block)
 {
     int ret;
@@ -5925,7 +5929,7 @@ void DUNGEON::RoomSelect(float* nxt, int floor, int block)
 
     roomEnterFlag = 1;
     mapHideFlag = 2;
-    ccMenu->mapStatus = 3;
+    SetMapStatus(ccMenu, 3);
     p[0] = pos[floor][block][0];
     p[1] = pos[floor][block][1];
     p[2] = 0.0f;
@@ -5934,30 +5938,28 @@ void DUNGEON::RoomSelect(float* nxt, int floor, int block)
     switch (isEventArea) {
     case 71:
         ret = EventRoomType(edit, floor, block);
-        if (ret == 30) {
-            worldman->specialRoom = 0;
-            sceVu0UnitMatrix(room[floor][block]->matrix);
-            sceVu0TransMatrix(room[floor][block]->matrix, room[floor][block]->matrix, p);
-            room[floor][block]->matCalcSW = 1;
-            room[floor][block]->AnimateForward();
-            coord = (ccCoord*)room[floor][block]->GetSubstAdrsF("OBJ_user_point", false);
-            CopyWorldPosition(coord, dmy);
-            sceVu0CopyVector(nxt, dmy);
-            return;
+        switch (ret) {
+        case 30:
+                worldman->specialRoom = 0;
+                SetWorldPos(room[floor][block], p);
+                room[floor][block]->AnimateForward();
+                coord = (ccCoord*)room[floor][block]->GetSubstAdrsF("OBJ_user_point", false);
+                CopyWorldPosition(coord, dmy);
+                sceVu0CopyVector(nxt, dmy);
+                return;
         }
         break;
     case 77:
         ret = EventRoomType(edit, floor, block);
-        if (ret == 31) {
-            worldman->specialRoom = 0;
-            sceVu0UnitMatrix(room[floor][block]->matrix);
-            sceVu0TransMatrix(room[floor][block]->matrix, room[floor][block]->matrix, p);
-            room[floor][block]->matCalcSW = 1;
-            room[floor][block]->AnimateForward();
-            coord = (ccCoord*)room[floor][block]->GetSubstAdrsF("OBJ_user_point", false);
-            CopyWorldPosition(coord, dmy);
-            sceVu0CopyVector(nxt, dmy);
-            return;
+        switch (ret) {
+        case 31:
+                worldman->specialRoom = 0;
+                SetWorldPos(room[floor][block], p);
+                room[floor][block]->AnimateForward();
+                coord = (ccCoord*)room[floor][block]->GetSubstAdrsF("OBJ_user_point", false);
+                CopyWorldPosition(coord, dmy);
+                sceVu0CopyVector(nxt, dmy);
+                return;
         }
         break;
     }
@@ -5983,9 +5985,6 @@ void DUNGEON::RoomSelect(float* nxt, int floor, int block)
     sceVu0ApplyMatrix(lp, coord->lwMatrix, lp);
     sceVu0CopyVector(nxt, lp);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", RoomSelect__7DUNGEONFPfii);
-#endif
 
 int DUNGEON::GetNearDoorPosition(float* nxt, float* now, int floor, int block)
 {
