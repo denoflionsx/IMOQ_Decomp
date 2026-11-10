@@ -4088,3 +4088,8 @@ The event manager's merchant and town-NPC views retain the full field layouts
 shared with matched `merchan` and `rtownnpc` code and retail DWARF. The town NPC
 embeds the existing `ccNavi` and the two-short `ccRtpcGroup`. Size checks retain
 the native `0x210` and `0x2f0` layouts. The field recovery leaves code unchanged.
+
+The executor's hold and staff-roll threads use the shared parameter setters
+and reader. The item and general menu commands share an inferred `RequestMenu`
+helper, following the matched callers' request, mode, and first-time stores.
+The helper name is ours; each command retains its own wait behavior.

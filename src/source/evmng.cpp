@@ -785,6 +785,14 @@ static inline void SetEnablePhase(ccEvent* event, int phase)
     event->enablePhase = phase;
 }
 
+// Inferred request helper, following the matched menu-opening callers.
+static inline void RequestMenu(ccMenuCtrl* menu, int request, int mode)
+{
+    menu->openReqNum = request;
+    menu->mode = mode;
+    menu->firstTime = 1;
+}
+
 // Inferred menu-control inline APIs; the names are ours.
 inline void SetForbid(short f, ccMenuCtrl* m)
 {
@@ -4768,9 +4776,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             if (lv >= 1) {
                 if (lv >= 2) {
                     ccMenu->itemNum = (eos->category << 16) | (unsigned short)eos->id;
-                    ccMenu->openReqNum = 29;
-                    ccMenu->mode = 0;
-                    ccMenu->firstTime = 1;
+                    RequestMenu(ccMenu, 29, 0);
                     ccBreathThread(1);
                     while (ccMenu->CheckMenuType() != -1) {
                         ccBreathThread(1);
@@ -5118,8 +5124,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 if (!holdTscb) {
                     holdTscb = ccStartThread((void (*)(void*))ccThEvHold, 33, 0x800);
                     if (holdTscb) {
-                        holdTscb->param[0] = eos->type;
-                        holdTscb->param[1] = eos->code;
+                        holdTscb->SetParam(0, eos->type);
+                        holdTscb->SetParam(1, eos->code);
                     }
                 }
             }
@@ -5459,8 +5465,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 dtMenu->forbid = 1;
                 ccSleepAllThread();
                 ccTscb* tscb = ccStartThread(ccThStaffRoll, 33, 0x800);
-                tscb->param[0] = 0;
-                while (!tscb->param[0]) {
+                tscb->SetParam(0, 0);
+                while (!GetParam(tscb, 0)) {
                     ccBreathThread(1);
                 }
                 ccDeleteThread(tscb);
@@ -5501,9 +5507,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvMenuReq* eos = (ccEvMenuReq*)eot;
             eot = (signed short*)(eos + 1);
             if (lv >= 2) {
-                ccMenu->openReqNum = eos->num;
-                ccMenu->mode = 1;
-                ccMenu->firstTime = 1;
+                RequestMenu(ccMenu, eos->num, 1);
                 ccBreathThread(2);
                 while (ccMenu->CheckMenuType() != -1) {
                     ccBreathThread(1);
