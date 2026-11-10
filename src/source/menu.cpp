@@ -43,6 +43,7 @@ extern ccMenuList menuList[89];
 extern ccFileList flGtHackMenu;
 extern int compulsionGameOver;
 extern char* dialogOnOff;
+extern char* fountainNameStr;
 extern char* breedingMenuStr;
 extern char* shopStr;
 extern char* fountainMenuHelp[];
@@ -62,6 +63,7 @@ extern float breederCamView[][4];
 extern int cmndTargetFix;
 
 void fontOnFlip();
+void ccKanjiStrcat(char* s0, char* s1, int m);
 void ccSpcMessageOpenTreasureBox();
 ccSkillParam* ccGetSkillParam(int id);
 void fontOffFlip();
@@ -1977,7 +1979,31 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", FountainMenu2__10ccMenuCtrlFv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit14442);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", FountainMenu3__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", FountainMenuDisp2__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", FountainMenuDisp3__10ccMenuCtrlFv);
+// Name tag of the spring's spirit; areas of level 4 and up use the second name set.
+void ccMenuCtrl::FountainMenuDisp3()
+{
+    int elv;
+    char* strN;
+    char str[32];
+
+    elv = game->server;
+    if (worldman->wordparam->areaLevel > 3) {
+        elv += 5;
+    }
+    strN = ccKanjiStrSeparate(fountainNameStr, elv);
+    menuWindow->SetColor(7);
+    menuWindow->SetAlpha(alpha);
+    menuWindow->SetPos(35.0f, 96.0f);
+    menuWindow->DispTarget(ccKanjiStrlen(strN), 0);
+    str[0] = 0;
+    ccKanjiStrcat(str, strN, 16);
+    settingKanji[0]->Extract(str);
+    settingKanji[0]->SetClm(16, 0, 0, 1);
+    settingKanji[0]->SetColor(7);
+    settingKanji[0]->SetAlpha(alpha);
+    settingKanji[0]->SetPos(60.0f, 101.0f);
+    settingKanji[0]->MakePacket(0, 1);
+}
 // Picks up grunty food; the item is 0xF0000 | (the object's ID + 4), counted per food kind.
 void ccMenuCtrl::FoodMenu()
 {
