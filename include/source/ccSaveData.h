@@ -190,6 +190,7 @@ public:
     void AddItem(int pid, int ca, int iid, int n);
     int GetItemSlot(int pid);
     void DelItem(int pid, int ca, int iid, int n);
+    void AddTradeCount(int charType, int id);
 #endif
 #if defined(CCSAVEDATA_TRADE_COUNT) && !defined(SDMNG_IMPL)
     int CheckTradeCount(int charType, int id);
