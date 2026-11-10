@@ -914,7 +914,6 @@ void ccStream::DecodeIndexSection()
     chunkIndexNum = l_chunkIndexNum;
 }
 
-#ifdef NON_MATCHING
 void ccStream::DecodeSetupSection()
 {
     unsigned short ccstag;
@@ -926,9 +925,6 @@ void ccStream::DecodeSetupSection()
         readBuff->ReadU16();
         readBuff->ReadU32();
         switch (ccstag) {
-        default:
-            ccHalt();
-            break;
         case 0x2200:
             Decode_Pcm();
             break;
@@ -1012,13 +1008,13 @@ void ccStream::DecodeSetupSection()
             CompleteDecodeSetup();
             section = 2;
             state |= 2;
+            return;
+        default:
+            ccHalt();
             break;
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", DecodeSetupSection__8ccStreamFv);
-#endif
 
 void ccStream::Decode_Setup()
 {
@@ -2266,7 +2262,6 @@ void ccStream::Decode_DummyPosRot()
     }
 }
 
-#ifdef NON_MATCHING
 void ccStream::Decode_Clut()
 {
     unsigned int alpha;
@@ -2285,9 +2280,9 @@ void ccStream::Decode_Clut()
     } s[1];
     ccChunkIndex* index;
     ccClutChunk* chunk;
+    bltIndex = 0;
     s->desc.pos.y = 0;
     s->desc.pos.x = 0;
-    bltIndex = 0;
     index = &chunkIndex[readBuff->ReadU32()];
     if (version >= 0x92) {
         bltIndex = &chunkIndex[readBuff->ReadU32()];
@@ -2312,7 +2307,10 @@ void ccStream::Decode_Clut()
         s->h = 2;
     }
     f = 0;
-    if (!(s->desc.pos.x | s->desc.pos.y) || s->desc.pos.x < 0x300) {
+    if (!(s->desc.pos.x | s->desc.pos.y)) {
+        f = 1;
+    }
+    else if (s->desc.pos.x < 0x300) {
         f = 1;
     }
     if (f) {
@@ -2331,23 +2329,23 @@ void ccStream::Decode_Clut()
     clutChunkRoot = chunk;
     index->chunk = chunk;
     index->ccstag = 0x400;
-    s->dataAdrs = chunk->bltData ? (unsigned int*)chunk->bltData->dataAdrs : 0;
     alpha = 0;
+    s->dataAdrs = chunk->bltData ? (unsigned int*)chunk->bltData->dataAdrs : 0;
     if (s->desc.psm == 0x13) {
         for (i = 0; i < s->dataSize; i++) {
             d = readBuff->ReadU32();
-            alpha |= d & 0xFF000000;
             s->dataAdrs[clut256Tbl[i]] = d;
+            alpha |= d & 0xFF000000;
         }
     }
     else {
         for (i = 0; i < s->dataSize; i++) {
             d = readBuff->ReadU32();
-            alpha |= d & 0xFF000000;
             s->dataAdrs[i] = d;
+            alpha |= d & 0xFF000000;
         }
     }
-    s->desc.flag |= (alpha & 0x7F000000) ? 4 : 0;
+    s->desc.flag |= (alpha & 0x7F000000) == 0 ? 0 : 4;
     if (!(s->desc.flag & 1)) {
         chunk->bltData->LoadData();
         chunk->DelBltData();
@@ -2357,9 +2355,6 @@ void ccStream::Decode_Clut()
         chunk->AddBltGrp(bltIndex);
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", Decode_Clut__8ccStreamFv);
-#endif
 
 void ccStream::Decode_Texture()
 {

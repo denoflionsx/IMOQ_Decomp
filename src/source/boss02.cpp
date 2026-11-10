@@ -51,6 +51,14 @@ public:
     {
         m_abgr = abgr;
     }
+    void SetScale(float scale)
+    {
+        m_scale = scale;
+    }
+    void SetRot(float rot)
+    {
+        m_rot = rot;
+    }
 }; /* size 0x30 */
 
 class ccBossEffCinemaFade;
@@ -135,6 +143,21 @@ short Skill_VARIOUS_INIS[7] = { 156, 157, 158, 159, 160, 161, 162 };
 
 short Skill_DOWNER_INIS[12] = { 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174 };
 
+inline void CopyPosOf(float* d, ccChar* c)
+{
+    sceVu0CopyVector(d, c->pos);
+}
+
+inline void CopyDircOf(float* d, ccChar* c)
+{
+    sceVu0CopyVector(d, c->dirc);
+}
+
+inline ccBossParam* BossParamOf(ccChar* c)
+{
+    return (ccBossParam*)c->personality;
+}
+
 static void ccThBoss02Delete(void* bs)
 {
     delete (ccBoss02*)bs;
@@ -158,14 +181,16 @@ void ccThBoss02(ccTscb* tscb)
     }
 }
 
-#ifdef NON_MATCHING
+static const char boss02CcsName[] = "x21";
+
 ccBoss02::ccBoss02()
 {
-    ccDummyPosChunk* dmy;
-    ccBoss02Slave* slv;
-    int Num;
-    int PAT_NUM;
     int i;
+    int PAT_NUM;
+    int Num;
+    ccBoss02Slave* slv;
+    ccDummyPosChunk* dmy;
+
     ActionStartFlg = 0.0f;
     m = 0.0f;
     PosB = 0.0f;
@@ -202,10 +227,11 @@ ccBoss02::ccBoss02()
     MAXRangeX = 2200.0f;
     MAXRangeY = 2200.0f;
     Num = 0;
+    PAT_NUM = 150;
     PatEndMode[0] = -1;
     PatEndMode[1] = -1;
     PatEndMode[2] = -1;
-    for (i = 0; i < 150; i++) {
+    for (i = 0; i < PAT_NUM; i++) {
         if (Pattern[i] == 29) {
             PatEndMode[Num] = i;
             Num++;
@@ -218,8 +244,8 @@ ccBoss02::ccBoss02()
     OnDraw();
     OnBodyHit();
     OnCheatHP();
-    sceVu0CopyVector(pos, plw.pw->pos);
-    sceVu0CopyVector(dirc, plw.pw->dirc);
+    CopyPosOf(pos, (ccChar*)plw.pw);
+    CopyDircOf(dirc, (ccChar*)plw.pw);
     pos[1] += 1500.0f;
     pos[2] += 20.0f;
     Hipos = pos[2];
@@ -229,7 +255,7 @@ ccBoss02::ccBoss02()
     bodyHit.height = base->height;
     bodyHit.type = base->type;
     bodyHit.SetHitSW(1);
-    ccsc = ccStream::GetCCSAdrs("x21");
+    ccsc = ccStream::GetCCSAdrs(boss02CcsName);
     anm = new ccAnm;
     anm->SetAnm(ccsc, "ANM_ex21nut0", 0);
     ChangeAction(0, 0, 4);
@@ -247,8 +273,8 @@ ccBoss02::ccBoss02()
     bossBlur = &_g_bossEffManager->m_blur;
     bossBlur->Enable();
     bossBlur->m_abgr = DefaultARGB;
-    bossBlur->m_scale = 1.01f;
-    bossBlur->m_rot = 0.02f;
+    bossBlur->SetScale(1.01f);
+    bossBlur->SetRot(0.02f);
     ClearVector(QuakeVector);
     QuakeVector[0] = 5.0f;
     QuakeVector[1] = 5.0f;
@@ -266,13 +292,10 @@ ccBoss02::ccBoss02()
     dmy = (ccDummyPosChunk*)worldman->eventmap->ccs->GetChunkAdrsF("DMY_center01", 0);
     sceVu0CopyVector(vecCenter, dmy->pos);
     ccTransPosW2P(vecCenterP, vecCenter);
-    bparam = (ccBossParam*)personality;
+    bparam = BossParamOf(this);
     bdata = ccGetBossParam(1);
     ccEntryCmnd(this);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", __ct__8ccBoss02Fv);
-#endif
 
 ccBoss02::~ccBoss02()
 {
@@ -1418,28 +1441,33 @@ void ccBoss02::Pattern08()
 #ifdef NON_MATCHING
 void ccBoss02::Pattern10()
 {
-    float Zrot;
-    float APoint = 0.02f;
-    float RotPoint = 8.0f;
-    int WaitCount = 40;
-    sceVu0FVECTOR sub;
-    sceVu0FVECTOR Test;
-    sceVu0FMATRIX Mat;
     ccParticleGenerator* gp;
+    sceVu0FMATRIX Mat;
+    sceVu0FVECTOR Test;
+    sceVu0FVECTOR sub;
+    int WaitCount;
+    float RotPoint;
+    float APoint;
+    float Zrot;
+
     ClearVector(Test);
     ClearVector(sub);
     sceVu0UnitMatrix(Mat);
+    WaitCount = 40;
+    RotPoint = 8.0f;
+    APoint = 0.02f;
+    Zrot = 0.0f;
     switch (EscapeActCou) {
     case 0:
-        moveSpd = 0.0f;
-        moveDirc = 0.0f;
+        moveSpd = Zrot;
+        moveDirc = Zrot;
         Rot = dirc[2];
-        SubRot = 0.0f;
+        SubRot = Zrot;
         EnyFlg = 0;
         Alpha = 1.0f;
         EscapeActCou = 1;
-        ClearVector(RotVec);
         ClearVector(SubVec);
+        ClearVector(RotVec);
         sceVu0CopyVector(RotVec, pos);
         if (ExSpinBackFlg == 0) {
             OnBodyHit();
@@ -1466,7 +1494,8 @@ void ccBoss02::Pattern10()
         SetCameraEyes();
         break;
     case 2:
-        Rot += 3.1415927f / RotPoint;
+        RotPoint = 3.1415927f / RotPoint;
+        Rot += RotPoint;
         if (!(Rot <= 3.1415927f)) {
             Rot -= 6.2831855f;
             ccSeOn3DNote(169, pos, 52);
@@ -1476,7 +1505,7 @@ void ccBoss02::Pattern10()
         }
         dirc[2] = Rot;
         Alpha -= APoint;
-        if (!(Alpha >= 0.0f)) {
+        if (!(0.0f <= Alpha)) {
             Alpha = 0.0f;
             EscapeActCou = 3;
             sub[0] = 1100.0f;
@@ -1489,7 +1518,8 @@ void ccBoss02::Pattern10()
         break;
     case 3:
         Alpha += APoint;
-        Rot += 3.1415927f / RotPoint;
+        RotPoint = 3.1415927f / RotPoint;
+        Rot += RotPoint;
         if (!(Rot <= 3.1415927f)) {
             Rot -= 6.2831855f;
             ccSeOn3DNote(169, pos, 48);
@@ -1501,7 +1531,7 @@ void ccBoss02::Pattern10()
         if (1.0 < (double)Alpha) {
             Alpha = 1.0f;
             EscapeActCou = 4;
-            cou = 30;
+            cou = WaitCount - 10;
             OnBodyHit();
             EntryCmndTarget();
         }
@@ -2350,7 +2380,6 @@ static char* Mon1[15] = { "ANM_ex21mon1" };
 static char* Mon2[15] = { "ANM_ex21mon2" };
 static char* Mon3[15] = { "ANM_ex21mon3" };
 
-extern const unsigned char boss02CcsName[];
 
 ccBoss02Slave::ccBoss02Slave()
 {
@@ -2371,7 +2400,7 @@ ccBoss02Slave::ccBoss02Slave()
     n = 10;
     SetBaseParam(ccGetBossParam(n), &setP->param);
     OffDraw();
-    CMPSTR = reinterpret_cast<char*>(const_cast<unsigned char*>(boss02CcsName));
+    CMPSTR = const_cast<char*>(boss02CcsName);
     ccsc = ccStream::GetCCSAdrs(CMPSTR);
     anm = new ccAnm;
     anm->SetAnm(ccsc, "ANM_ex21mon1", 0);

@@ -2699,9 +2699,12 @@ interleaved element assignments.
 `Affect` shares the base boss's inferred HP/affect accessors and PP setter.
 Its fly-font calls omit the unit-scale defaults, as in player and fellow code.
 
+The master constructor uses `PAT_NUM` as the pattern-table bound. Its
+character-copy/parameter accessors and blur setters are inferred. The
+constructors share the source-owned, file-local `boss02CcsName` string.
+
 The slave constructor retains the retail `n`, `CMPSTR`, and `setP` locals.
-Its CCS name shares the relocatable `boss02CcsName` string with the guarded
-master constructor. `setP`'s native DWARF location is `$s0`; retail reports `$v0`.
+`setP`'s native DWARF location is `$s0`; retail reports `$v0`.
 
 `ccBoss02::MagicDamage(float*, int)` is a static member callback. It receives
 no implicit object argument and uses the static `THIS` pointer. The two
@@ -2718,13 +2721,12 @@ The skill camera sequence initializes only the height of its temporary view
 vector before adding the boss position; the other components are left as in
 retail. The magic-square camera's frame-50 vector clear targets `ZoomVec`.
 The animation-name and pattern tables retain their native order, alignment,
-and static versus external scope. Their C++ definitions own the animation
-strings, while the guarded master constructor retains its remaining string fallbacks.
-The burst routine's local integer initializer is source-owned in `.data`.
-Character bytes are marked as byte symbols to avoid
-accidental pointer relocation.
+and static versus external scope. Their C++ definitions and the master
+constructor own their string data. The burst routine's local integer
+initializer is source-owned in `.data`. Character bytes use byte-symbol
+metadata to prevent pointer relocation.
 
-The linked partial unit contains 50 compiler-exact functions; the other 4
+The linked partial unit contains 51 compiler-exact functions; the other 3
 retain typed C++ drafts under `NON_MATCHING`. Compiler-only and placeholder
 comparisons verify the linked C++ bodies. Retail debug information retains
 `EnemyAttack`'s unused byte flag.
