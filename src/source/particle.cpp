@@ -918,7 +918,40 @@ void startParticleEffect(ccChar* cp, int num)
     }
 }
 
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", startParticleEffect2__FPA4_fPA4_fiPi);
+// The name is ours; the second sync point of a two-point generator.
+inline void SetSyncPos2(ccParticleGenerator* gp, float* p)
+{
+    gp->syncPosType2 = 0;
+    gp->syncPos2 = p;
+}
+
+void startParticleEffect2(float (*s)[4], float (*e)[4], int num, int* sw)
+{
+    int i;
+    ccParticleGenerator* gp;
+    ccParticleEffectParam* ep;
+
+    ep = &particleEffectTbl[num];
+    for (i = 0; i < 4; i++) {
+        if (ep->geneNum[i] != -1) {
+            gp = new ccParticleGenerator(&particleGeneratorTbl[ep->geneNum[i]], 0, 0, 0, 0);
+            gp->syncSW = sw;
+            if (gp->gSyncFlag) {
+                SetSyncPos(gp, *s);
+                SetSyncPos2(gp, *e);
+            }
+            else {
+                sceVu0CopyVector(gp->pos, *s);
+                sceVu0CopyVector(gp->pos2, *e);
+            }
+            if (!ccCheckParticleGenerator(gp)) {
+                gp->killFlag = 1;
+            }
+            ccParticleCtrlAddGenerator(gp);
+        }
+    }
+}
+
 void startParticleGenerator(ccParticleGenerator* gp)
 {
     ccParticleCtrlAddGenerator(gp);
