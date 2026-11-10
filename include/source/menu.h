@@ -107,6 +107,9 @@ public:
     void StillOn();
     void StillOff();
     int CheckMenuType();
+#ifdef GAMECTRL_IMPL
+    void CloseMenu();
+#endif
 #ifdef EVMNG_IMPL
     void SetMenuFace(int code);
     int AddSpcItem(ccChar* spc, int ca, int id, int num, int tf);

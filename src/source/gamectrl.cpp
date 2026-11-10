@@ -1,3 +1,5 @@
+#define GAMECTRL_IMPL
+
 #include "include_asm.h"
 #include "math.h"
 #include "string.h"
@@ -14,6 +16,15 @@
 #include "system/sprite.h"
 #include "system/syslayer.h"
 #include "system/sysview.h"
+#include "source/ccSaveData.h"
+#include "source/event.h"
+#include "source/gameover.h"
+#include "source/menu.h"
+#include "source/message.h"
+#include "source/personal.h"
+#include "source/skill.h"
+#include "source/world_man.h"
+#include "system/thread.h"
 
 class ccRecoveryReq {
 public:
@@ -53,7 +64,466 @@ static int Int2StrFF(char* str, int r, int k);
 int ccCalcTagPos(float (&pos)[4], int (&hv)[4], float* ofs);
 ccChar* ccCheckTargetTypeId(int type, int id);
 
+#ifdef NON_MATCHING
+extern int cmndTargetFix;
+extern int menuClrWait;
+extern int compulsionGameOver;
+static void ccSortCmnd(ccChar* cmnd);
+static ccChar* ccSelectTarget(int f);
+static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim);
+void ccInitRecoveryReq();
+void ccCtrlRecoveryReq();
+void ccInitFlyFont();
+int ccLoadDispCheck();
+int ccPlayerMenuCheck();
+void ccClearConditionAllEnemy();
+void ccSndGameOver();
+void ccSkillRequest(ccChar* cp, ccChar* tp, int id);
+
+// Inferred inline APIs; the names are ours.
+inline void SetBgColor(ccSystem* sys, unsigned int color)
+{
+    sys->bgColor = color;
+    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
+}
+
+inline void ResetInBattle(ccGame* g)
+{
+    g->inBattle = 0;
+    g->inBattleCnt = 0;
+}
+
+inline int TownMapMode(WORLD_MAN* w)
+{
+    return w->townMapMode;
+}
+
+inline int FieldMapMode(WORLD_MAN* w)
+{
+    return w->fieldMapMode;
+}
+
+inline int DungeonMapMode(WORLD_MAN* w)
+{
+    return w->dungeonMapMode;
+}
+
+inline void OpenMenu(ccMenuCtrl* m, int n, int mode)
+{
+    m->openReqNum = n;
+    m->mode = mode;
+    m->firstTime = 1;
+}
+
+inline void SetPause(ccSpcChar* c, int sw)
+{
+    c->pauseSW = sw;
+}
+
+// The saved-register assignment differs: retail keeps the leader in s4, outside the named locals.
+void ccThGameCtrl(ccTscb* tsm)
+{
+    int cmndNum;
+    ccChar* cmnd;
+    ccPlayer* pl;
+    int startCnt;
+    int pow;
+    int powOld;
+
+    cmndNum = 0;
+    startCnt = 0;
+    pow = 0;
+    tsm->name = "GAME CTRL";
+    ccInitFlyFont();
+    ccInitRecoveryReq();
+    worldman->townMapMode = saveData->mapMode[0];
+    worldman->fieldMapMode = saveData->mapMode[1];
+    worldman->dungeonMapMode = saveData->mapMode[2];
+    cmndPcRoot = 0;
+    cmndPcLast = 0;
+    cmndEneRoot = 0;
+    cmndEneLast = 0;
+    cmndObjRoot = 0;
+    cmndObjLast = 0;
+    cmndTarget = 0;
+    cmndTargetPrev = 0;
+    cmndTargetFix = 0;
+    cmndTargetPriNum = 0;
+    cmndSortRoot = 0;
+    compulsionGameOver = 0;
+    do {
+        tsm->Breath(1);
+    } while (!(cmnd = ccPartyManager.memberChar[0]));
+    for (;;) {
+        tsm->Breath(1);
+        if (checkPartyAnnihilation() || compulsionGameOver) {
+            compulsionGameOver = 1;
+            game->pauseFlag = 1;
+            ccMenu->forbid = 1;
+            ccMenu->panelStatus = 3;
+            ccMenu->mapStatus = 3;
+            ccMenu->CloseMenu();
+            ccMsg->Close();
+            {
+                int i;
+                ccSpcChar* ch;
+                int df;
+
+                for (i = 0; i < 5; i++) {
+                    ch = ccSpcManager.registry[i].charPtr;
+                    if (ch) {
+                        df = ch->condition.dead;
+                        if (df == 0 || df == 5) {
+                            ch->ManualModeAI(1);
+                            ch->ai->SetRemoteCmd(0);
+                        }
+                        ccDeleteCmnd(ch);
+                    }
+                }
+            }
+            ccClearConditionAllEnemy();
+            tsm->Breath(1);
+            ccChat->CloseChat();
+            ccChangeCmndTarget(0);
+            ccSndGameOver();
+            {
+                ccTscb* tscbG;
+                int i;
+                ccSpcChar* ch;
+                int df;
+
+                tscbG = (ccTscb*)ccStartThread((void (*)(void*))ccThGameOver, 0x21, 0x800);
+                tscbG->param[0] = 0;
+                game->status = 6;
+                while (tscbG->param[0] <= 0) {
+                    for (i = 0; i < 5; i++) {
+                        ch = ccSpcManager.registry[i].charPtr;
+                        if (ch && ccCheckTarget(ch)) {
+                            df = ch->condition.dead;
+                            if (df == 0 || df == 5) {
+                                ch->ManualModeAI(1);
+                                ch->ai->SetRemoteCmd(0);
+                            }
+                            ccDeleteCmnd(ch);
+                        }
+                    }
+                    ccMenu->forbid = 1;
+                    ccMenu->panelStatus = 3;
+                    ccMenu->mapStatus = 3;
+                    tsm->Breath(1);
+                }
+                game->InitScene();
+                tsm->mask |= 1;
+                ccDeleteAllThread();
+                tsm->mask &= ~1;
+                SetBgColor(ccSys, 0);
+                tsm->Breath(2);
+                ccAddRequestFileListGameOver();
+                tscbG->param[0] = 2;
+                ccDeleteThread(tsm);
+                for (;;) {
+                    tsm->Breath(1);
+                }
+            }
+        }
+        ccCtrlRecoveryReq();
+        cmndSortRoot = 0;
+        ccSortCmnd(cmndPcRoot);
+        ccSortCmnd(cmndEneRoot);
+        ccSortCmnd(cmndObjRoot);
+        if (ccMenu->menu != 0x42) {
+            ccCharBaseParam* b;
+            int ib;
+            int i;
+
+            b = cmnd->base;
+            if (ccCheckTargetTypeId(b->type, b->id)) {
+                ib = 0;
+                if (game->inBattleDist < 0.0f && game->field > 0 && game->field < 13) {
+                    ib = 1;
+                }
+                else if (game->inBattleDist == -2.0f) {
+                    ib = 1;
+                }
+                else {
+                    for (i = 0; i < 3; i++) {
+                        if (ccPartyManager.memberChar[i] && ccCheckInAreaCmnd(ccPartyManager.memberChar[i], 0xE0, 6, game->inBattleDist)) {
+                            ib = 1;
+                            break;
+                        }
+                    }
+                }
+                game->SetInBattle(ib);
+            }
+            else {
+                ResetInBattle(game);
+            }
+        }
+        if (ccCheckGtHackAnm()) {
+            continue;
+        }
+        if (menuClrWait > 0) {
+            menuClrWait--;
+            continue;
+        }
+        if ((ccSys->pad[0].push & saveData->assignPADmap) && eventMng->CheckOperate(13, 0)) {
+            worldman->ChangeMapMode();
+            switch (game->area) {
+            case 0:
+                saveData->mapMode[0] = TownMapMode(worldman);
+                break;
+            case 1:
+                saveData->mapMode[1] = FieldMapMode(worldman);
+                break;
+            case 2:
+                saveData->mapMode[2] = DungeonMapMode(worldman);
+                break;
+            }
+        }
+        if (!ccPlayerMenuCheck() || ccLoadDispCheck()) {
+            continue;
+        }
+        if (startCnt < 5) {
+            startCnt++;
+            continue;
+        }
+        switch (cmndNum) {
+        case 0:
+            if (ccMenu->CheckMenuType() == -1 && (ccMenu->openReqNum & 0xFFF) != 0x4A) {
+                int an;
+                int f;
+                ccCondition* con;
+                int i;
+                int fn;
+
+                powOld = pow;
+                pow = ccSys->pad[0].powL;
+                if (!cmndTargetFix) {
+                    if (ccCheckTarget(plw.pw) && ccSkillCheck(cmnd) < 2) {
+                        f = 0;
+                        if (!cmndTarget) {
+                            cmndTargetPriNum = 0;
+                        }
+                        else if (pow >= 0x40 && powOld < 0x40) {
+                            f = 2;
+                        }
+                        else {
+                            f = 1;
+                        }
+                        ccChangeCmndTarget(ccSelectTarget(f));
+                    }
+                }
+                else if (cmndTarget) {
+                    cmndTargetPriNum = 0;
+                    if (!ccCheckTarget(cmndTarget)) {
+                        ccChangeCmndTarget(0);
+                    }
+                }
+                if (!((ccSpcChar*)plw.pw)->CheckControlMode()) {
+                    if (ccMenu->forbid) {
+                        if (ccMenu->forbidChatExcept && (ccSys->pad[0].push & saveData->assignPADchat) && eventMng->CheckOperate(10, 0)) {
+                            cmndNum = 2;
+                            OpenMenu(ccMenu, 3, 0);
+                        }
+                    }
+                    else if ((ccSys->pad[0].push & saveData->assignPADchat) && eventMng->CheckOperate(10, 0)) {
+                        cmndNum = 2;
+                        OpenMenu(ccMenu, 3, 0);
+                    }
+                    else if ((ccSys->pad[0].push & saveData->assignPADoption) && eventMng->CheckOperate(12, 0)) {
+                        cmndNum = 3;
+                        OpenMenu(ccMenu, 0xC, 0);
+                    }
+                    else if ((con = &cmnd->condition)->sleep | con->paralysis | con->confusion | con->charm) {
+                        if (ccMenu->plAttack) {
+                            ccMenu->plAttack = 0;
+                            cmndTargetFix = 0;
+                        }
+                    }
+                    else if ((ccSys->pad[0].push & saveData->assignPADpersonal) && eventMng->CheckOperate(11, 0)) {
+                        cmndNum = 1;
+                        switch (game->area) {
+                        case 0:
+                            i = 0;
+                            break;
+                        case 1:
+                            if ((game->field > 0 && game->field < 13) || game->field == 0x43 || (game->field == 13 && !eventMng->CheckOperate(14, 0))) {
+                                i = 2;
+                            }
+                            else {
+                                i = 1;
+                            }
+                            break;
+                        case 2:
+                            if (worldman->GetDungeonType() == 8 || worldman->GetDungeonType() == 9) {
+                                i = 1;
+                            }
+                            else {
+                                i = 2;
+                            }
+                            break;
+                        }
+                        OpenMenu(ccMenu, i, 0);
+                    }
+                    else if (con->dead) {
+                        if (ccMenu->plAttack) {
+                            ccMenu->plAttack = 0;
+                            cmndTargetFix = 0;
+                        }
+                    }
+                    else {
+                        if ((ccSys->pad[0].push & saveData->assignPADaction) && eventMng->CheckOperate(9, 0)) {
+                            if (!cmndTarget) {
+                                cmndNum = 0;
+                                SetPause((ccSpcChar*)cmnd, 0);
+                                break;
+                            }
+                            fn = cmndTarget->base->type;
+                            if (fn & 0x6) {
+                                if (game->area == 0) {
+                                    OpenMenu(ccMenu, 0x15, 1);
+                                }
+                                else {
+                                    OpenMenu(ccMenu, 0x15, 0);
+                                }
+                                SetPause((ccSpcChar*)cmnd, 1);
+                                cmndNum = 5;
+                            }
+                            else if (fn & 0x8) {
+                                OpenMenu(ccMenu, 0x16, 1);
+                                SetPause((ccSpcChar*)cmnd, 1);
+                                cmndNum = 5;
+                            }
+                            else if (fn & 0x10) {
+                                OpenMenu(ccMenu, 0x17, 1);
+                                SetPause((ccSpcChar*)cmnd, 1);
+                                cmndNum = 5;
+                            }
+                            else if (fn & 0xD00) {
+                                OpenMenu(ccMenu, 0x18, 1);
+                                SetPause((ccSpcChar*)cmnd, 1);
+                                cmndNum = 5;
+                            }
+                            else if (fn & 0x200) {
+                                OpenMenu(ccMenu, 0x1A, 1);
+                                SetPause((ccSpcChar*)cmnd, 1);
+                                cmndNum = 5;
+                            }
+                            else if (fn & 0x1000) {
+                                OpenMenu(ccMenu, 0x19, 1);
+                                SetPause((ccSpcChar*)cmnd, 1);
+                                cmndNum = 5;
+                            }
+                            else if (fn & 0x8000000) {
+                                OpenMenu(ccMenu, 0x1B, 1);
+                                SetPause((ccSpcChar*)cmnd, 1);
+                                cmndNum = 5;
+                            }
+                            else if (fn & 0x2000) {
+                                OpenMenu(ccMenu, 0x1C, 1);
+                                SetPause((ccSpcChar*)cmnd, 1);
+                                cmndNum = 5;
+                            }
+                            else if (fn & 0x4000) {
+                                OpenMenu(ccMenu, 0x1020, 1);
+                                SetPause((ccSpcChar*)cmnd, 1);
+                                cmndNum = 5;
+                            }
+                            else if (fn & 0x8000) {
+                                OpenMenu(ccMenu, 0x1021, 1);
+                                SetPause((ccSpcChar*)cmnd, 1);
+                                cmndNum = 5;
+                            }
+                            else if (fn & 0x10000) {
+                                OpenMenu(ccMenu, 0x1022, 1);
+                                SetPause((ccSpcChar*)cmnd, 1);
+                                cmndNum = 5;
+                            }
+                            else if (fn & 0x20000) {
+                                OpenMenu(ccMenu, 0x1023, 1);
+                                SetPause((ccSpcChar*)cmnd, 1);
+                                cmndNum = 5;
+                            }
+                            else if (fn & 0x40000) {
+                                OpenMenu(ccMenu, 0x1024, 1);
+                                SetPause((ccSpcChar*)cmnd, 1);
+                                cmndNum = 5;
+                            }
+                            else if (fn & 0x80000) {
+                                OpenMenu(ccMenu, 0x1025, 1);
+                                SetPause((ccSpcChar*)cmnd, 1);
+                                cmndNum = 5;
+                            }
+                            else if (fn & 0x100000) {
+                                OpenMenu(ccMenu, 0x1026, 1);
+                                SetPause((ccSpcChar*)cmnd, 1);
+                                cmndNum = 5;
+                            }
+                            else if (fn & 0x200000) {
+                                OpenMenu(ccMenu, 0x1027, 1);
+                                SetPause((ccSpcChar*)cmnd, 1);
+                                cmndNum = 5;
+                            }
+                            else if (fn & 0x400000) {
+                                OpenMenu(ccMenu, 0x28, 0);
+                                SetPause((ccSpcChar*)cmnd, 1);
+                                cmndNum = 5;
+                            }
+                            else if (fn & 0x800000) {
+                                OpenMenu(ccMenu, 0x102B, 1);
+                                SetPause((ccSpcChar*)cmnd, 1);
+                                cmndNum = 5;
+                            }
+                            else if (fn & 0x4000000) {
+                                OpenMenu(ccMenu, 0x2C, 1);
+                                SetPause((ccSpcChar*)cmnd, 1);
+                                cmndNum = 5;
+                            }
+                            else if (fn & 0x2000000) {
+                                OpenMenu(ccMenu, 0x2D, 1);
+                                SetPause((ccSpcChar*)cmnd, 1);
+                                cmndNum = 5;
+                            }
+                            else if (fn & 0x1000000) {
+                                OpenMenu(ccMenu, 0x2E, 1);
+                                SetPause((ccSpcChar*)cmnd, 1);
+                                cmndNum = 5;
+                            }
+                            else if (fn & 0xE0) {
+                                if (!ccSkillCheck(cmnd)) {
+                                    ccSkillRequest(cmnd, cmndTarget, 1);
+                                    ccMenu->plAttack = 1;
+                                    cmndTargetFix = 1;
+                                }
+                                cmndNum = 0;
+                            }
+                        }
+                        if (ccMenu->plAttack && ccSkillCheck(cmnd) != 1) {
+                            ccMenu->plAttack = 0;
+                            cmndTargetFix = 0;
+                        }
+                    }
+                }
+            }
+            break;
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+            cmndNum = 5;
+        case 5:
+            if (ccMenu->CheckMenuType() != -1) {
+                break;
+            }
+            cmndNum = 0;
+            SetPause((ccSpcChar*)cmnd, 0);
+            break;
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccThGameCtrl__FP6ccTscb);
+#endif
 // Inferred inline APIs; their names are ours.
 inline void SetCmndDist(ccChar* c, float dist, float dirc)
 {
