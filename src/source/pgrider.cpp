@@ -187,7 +187,6 @@ static void ccThPuccigusoDelete(void*)
     }
 }
 
-#ifdef NON_MATCHING
 void ccPuccigusoStart(int num)
 {
     ccTscb* fTscb;
@@ -196,7 +195,7 @@ void ccPuccigusoStart(int num)
     int fd;
     ccFileList pcgsFileList;
 
-    if (game->area == 1 && pgR == 0) {
+    if (game->area == 1 && !pgR) {
         ccMenu->forbid = 1;
         SetPanelStatus(ccMenu, 3);
         pgRideFlag = 1;
@@ -230,9 +229,6 @@ void ccPuccigusoStart(int num)
         ccBgmPlay(0);
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgrider", ccPuccigusoStart__Fi);
-#endif
 
 static void ccPuccigusoExit()
 {
@@ -769,7 +765,6 @@ void ccPucciguso::PawSmoke(float d, int mask)
     effSmoke(p, s, sc, li, c, 0x200, 0x20);
 }
 
-#ifdef NON_MATCHING
 void ccPucciguso::DrawPG()
 {
     float rate;
@@ -781,7 +776,7 @@ void ccPucciguso::DrawPG()
 
     limit = cloak;
     worldman->SetActiveLayer(5);
-    if (affectColorRate != 0) {
+    if (affectColorRate) {
         affectColorRate += affectColorCnt;
         if (affectColorRate <= 0) {
             affectColorRate = 0;
@@ -838,9 +833,6 @@ void ccPucciguso::DrawPG()
     ccDrawEnv::active->ResetFogBlend();
     worldman->SetActiveLayer(0);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/pgrider", DrawPG__11ccPuccigusoFv);
-#endif
 
 inline void ccPuccigusoNote(ccPucciguso* pg, ccAnmNote* note)
 {

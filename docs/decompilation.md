@@ -2910,10 +2910,12 @@ are inferred inline APIs; their names are ours. The scoped `auto_inline off`
 on `SetParty` preserves its out-of-line call while its explicit helpers still
 inline. Both spawning functions reproduce all ten retail parameter/local records.
 
-`pgrider` keeps `ccPuccigusoStart` and `DrawPG` guarded. The start draft no
-longer contains the unused struct that influenced floating-point scheduling.
-With the corrected SPC getter type, `DrawPG` differs in camera-distance argument
-order. Neither draft counts toward progress.
+`pgrider` links every function as compiler-exact source. `ccPuccigusoStart`
+matches without the unused struct that influenced floating-point scheduling.
+Its ride guard tests `!pgR`; the `pgR == 0` spelling moves the fade call's 512.0
+load into the `mtc1` hazard slot. `DrawPG` tests `affectColorRate` without
+`!= 0`; the explicit comparison reorders the first camera-distance call's
+constant arguments.
 
 ### Saved games, inventory, and town trades
 
@@ -2949,17 +2951,28 @@ overwriting the start of the adjacent fountain records.
 ### Boss effect integration
 
 `source/bosseff.cpp` reconstructs all 214 native bodies. Its partial integration
-links 144 compiler-exact functions and retains 70 guarded drafts. Both the raw
+links 151 compiler-exact functions and retains 63 guarded drafts. Both the raw
 compiler comparison and the mwccgap placeholder compilation preserve the matches.
-Writable initializer tables and most strings remain assembly fallbacks, with
-explicit byte types preventing short asset names from becoming false pointer
-relocations. The three switch tables remain paired with their
-function fallbacks.
+The 72-entry cinema-name table and its strings are source-owned with relocatable
+pointers. Cinema setup also owns its three field-specific CCS names. The remaining
+initializer tables and most strings use assembly fallbacks, with explicit byte
+types preventing false pointer relocations. The three switch tables remain paired
+with their function fallbacks.
 
 `SetThreadCleanup`, `BossEffectTable`, and `FlashScreen` are inferred inline APIs;
-their names are ours. The thread-name literal is source-owned, with its preceding
-fallbacks declared before the thread definition to preserve retail order. The
-three recovered functions reproduce all eight retail parameter/local records.
+their names are ours. The thread-name literal follows the cinema-name strings
+in retail order. These three functions reproduce all eight retail parameter/local
+records.
+
+`CinemaSkillName` is an inferred inline lookup; its name is ours. `CinemaOn` and
+the StarDustFlash and LaserRain2 destructors reproduce their retail bodies and
+parameter/local records. `ccEffectElement` retains its `0x130` base, recovered
+fields, and virtual destructor, giving it the retail `0x190` layout.
+
+`UnlinkLight` is an inferred inline helper; its name is ours. The thunder factory,
+cinema setup, light destructor, and final-photon draw reproduce all 13 retail
+parameter/local records. The thunder constructor retains the particle setup's
+`ff++, ff` idiom; MWCC passes adjacent force-field addresses in order.
 
 The manager pointer, shared boss camera pointer, and blur callback's local static
 state are source-owned small BSS in main, in retail order. Vtables and the two
