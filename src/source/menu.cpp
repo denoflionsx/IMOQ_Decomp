@@ -95,6 +95,7 @@ extern char* dialogOnOff;
 extern char* fountainNameStr;
 extern char* breedingMenuStr;
 extern char* shopStr;
+extern char* gateMenuHelp[];
 extern char* chatMenuStr;
 extern char* timeIdolMenuStr;
 extern char* timeIdolMenuHelp[];
@@ -414,6 +415,17 @@ static inline void SetCamType(ccSaveData* sd, int t)
 static inline int TpcTradeSW(ccSaveData* s, int n, int list)
 {
     return s->tpcTradeListSW[n][list];
+}
+
+// Inferred inline APIs; the names are ours. A server's known areas and visit record.
+static inline int GateOrderList(ccSaveData* s, int server, int n)
+{
+    return s->gateOrderList[server][n];
+}
+
+static inline int GateRecord(ccSaveData* s, int server, int n)
+{
+    return s->gateRecord[server][n];
 }
 
 static inline char* TitleOf(ccMenuList* ml)
@@ -5405,7 +5417,86 @@ void ccMenuCtrl::ItemDepositMenuDisp()
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemDrawMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemDrawMenuDisp__10ccMenuCtrlFv);
+#ifdef NON_MATCHING
+// The Chaos Gate: greys out the word list, record and town entries that have nothing to show.
+void ccMenuCtrl::GateMenu()
+{
+    ccMenuList* ml;
+    int i;
+    int y;
+    ccMsgData m;
+    char* str;
+
+    ml = &menuList[menu];
+    switch (proccess) {
+    case 0:
+        cmndTargetFix = 1;
+        if (firstTime && ccCheckTarget(cmndTarget)) {
+            cmndTarget->EntryAffect(plw.pw, 11, 0, 0, 0);
+            menuFade->EntryFlash(8, 0x3040C0C0, 0.0f, 0.0f, 512.0f, 448.0f);
+        }
+        ExtractListNames(this);
+        y = 0;
+        for (i = 0; i < 64; i++) {
+            if (GateOrderList(saveData, game->server, i) >= 0) {
+                y++;
+            }
+        }
+        if (!y) {
+            reverseHead |= 4;
+        }
+        y = 0;
+        for (i = 0; i < 20; i++) {
+            if (GateRecord(saveData, game->server, i) >= 0) {
+                y++;
+            }
+        }
+        if (!y) {
+            reverseHead |= 8;
+        }
+        y = 0;
+        for (i = 0; i < 5; i++) {
+            if ((saveData->townMoveFlag & (1 << i)) && i != game->town) {
+                y++;
+            }
+        }
+        if (!y) {
+            reverseHead |= 0x10;
+        }
+        proccess++;
+        break;
+    case 1:
+        Select(0, 0, 0);
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            if (ccCheckTarget(cmndTarget)) {
+                cmndTarget->EntryAffect(plw.pw, 0, 0, 0, 0);
+                menuFade->EntryFlash(8, 0x3040C0C0, 0.0f, 0.0f, 512.0f, 448.0f);
+            }
+            cmndTargetFix = 0;
+            CloseMenu();
+        }
+        else if (i == saveData->assignPADok) {
+            ccChangeCmndTarget(0);
+            if ((ml->select != 4 || eventMng->CheckOperate(16, 0)) && !still) {
+                ccSleepAllThread();
+                StillOn();
+            }
+            ChangeMenu();
+        }
+        break;
+    }
+    m.emode = 0x100;
+    str = gateMenuHelp[ml->select];
+    m.str[0] = 0;
+    m.str[1] = ccKanjiStrSeparate(str, 0);
+    m.str[2] = ccKanjiStrSeparate(str, 1);
+    m.str[3] = ccKanjiStrSeparate(str, 2);
+    ccMsg->DispMsg(&m, 0);
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GateMenu__10ccMenuCtrlFv);
+#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtRandomMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtNewMenu__10ccMenuCtrlFv);
 // Colour for gate word n by how many of the other chosen words rank below it.
