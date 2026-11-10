@@ -341,6 +341,28 @@ public:
             }
         }
     }
+    ccAI* EntryAI(int n)
+    {
+        int i;
+
+        for (i = 0; i < 5; i++) {
+            if (entry[i] && entry[i]->id == n) {
+                return entryAI[i];
+            }
+        }
+        return 0;
+    }
+    int EntryIndex(int n)
+    {
+        int i;
+
+        for (i = 0; i < 5; i++) {
+            if (entry[i] && entry[i]->id == n) {
+                return i;
+            }
+        }
+        return -1;
+    }
     ccChar* CheckEntryChar(int n)
     {
         int i;
