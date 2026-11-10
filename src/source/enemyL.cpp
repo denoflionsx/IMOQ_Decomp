@@ -3,7 +3,6 @@
 #define CCENEMY_INIT_SKILL_LIST
 #define ENEMY_ACT_ESCAPE_TYPE
 
-#include "include_asm.h"
 #include "math.h"
 #include "string.h"
 #include "source/calc.h"
@@ -1340,46 +1339,73 @@ void ccEnemyL::initELG()
     maxSP = 999;
 }
 
-#ifdef NON_MATCHING
 void ccEnemyL::moveELG()
 {
     switch (actNum) {
     case 0:
         if (targetFlag) {
-            actFollow(targetDirc, 0.02f, 0.0f, 0.3f, 0.0f);
+            float stopSpeed = 0.0f;
+            float turnRate = 0.02f;
+            float deceleration = 0.3f;
+
+            actFollow(targetDirc, turnRate, stopSpeed, deceleration, stopSpeed);
         }
         else {
-            ccSetDist(&speed, 0.0f, 0.3f);
+            float deceleration = 0.3f;
+
+            ccSetDist(&speed, 0.0f, deceleration);
         }
         break;
-    case 2:
+    case 2: {
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 0.7853982f);
         }
-        actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
+        float targetSpeed = 0.5f * maxSpd;
+        float reduction = 1.0f;
+
+        actFollow(targetDirc, 0.01f, targetSpeed, 0.06f, reduction);
         break;
+    }
     case 3:
         if (targetFlag) {
-            actFollow(targetDirc, 0.02f, maxSpd, 0.02f, 1.5f);
+            float rate = 0.02f;
+
+            actFollow(targetDirc, rate, maxSpd, rate, 1.5f);
         }
         break;
     case 1:
         actEscape(1, 0.3f);
         break;
-    case 4:
-        actFollow(baseDirc, 0.02f, 0.5f * maxSpd, 0.06f, 0.0f);
+    case 4: {
+        float turnRate = 0.02f;
+        float reduction = 0.0f;
+        float targetSpeed = 0.5f * maxSpd;
+
+        actFollow(baseDirc, turnRate, targetSpeed, 0.06f, reduction);
         break;
+    }
     case 5:
         if (targetFlag) {
-            actFollow(targetDirc, 0.02f, 0.0f, 0.3f, 0.0f);
+            float stopSpeed = 0.0f;
+            float deceleration = 0.3f;
+            float turnRate = 0.02f;
+
+            actFollow(targetDirc, turnRate, stopSpeed, deceleration, stopSpeed);
         }
         else {
-            ccSetDist(&speed, 0.0f, 0.3f);
+            float deceleration = 0.3f;
+
+            ccSetDist(&speed, 0.0f, deceleration);
         }
         break;
-    case 6:
-        actFollow(targetDirc, 0.04f, 0.0f, 0.3f, 0.0f);
+    case 6: {
+        float stopSpeed = 0.0f;
+        float turnRate = 0.04f;
+        float deceleration = 0.3f;
+
+        actFollow(targetDirc, turnRate, stopSpeed, deceleration, stopSpeed);
         break;
+    }
     case 7:
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
@@ -1389,10 +1415,6 @@ void ccEnemyL::moveELG()
         break;
     }
 }
-
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyL", moveELG__8ccEnemyLFv);
-#endif
 
 void ccEnemyL::dispELG()
 {
