@@ -5571,7 +5571,6 @@ ccSpcChar* ccEvent::GetSpc(int code)
 INCLUDE_ASM("asm/main/nonmatchings/source/evmng", GetSpc__7ccEventFi);
 #endif
 
-#ifdef NON_MATCHING
 ccEntryObj* ccEvent::GetNpc(int code)
 {
     ccEntryObj* ch;
@@ -5588,7 +5587,7 @@ ccEntryObj* ccEvent::GetNpc(int code)
         t = 8;
     }
     for (i = 0; i < g_entCtrl->npcNum; i++) {
-        if ((ch->base->type & t) && code == ch->base->id) {
+        if ((t & ch->base->type) && code == ch->base->id) {
             ret = ch;
             break;
         }
@@ -5596,9 +5595,6 @@ ccEntryObj* ccEvent::GetNpc(int code)
     }
     return ret;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", GetNpc__7ccEventFi);
-#endif
 
 ccEntryObj* ccEvent::GetEnemy(int code)
 {
@@ -5878,7 +5874,6 @@ void ccEvent::DelOperate(int num, int except, int sf)
 INCLUDE_ASM("asm/main/nonmatchings/source/evmng", DelOperate__7ccEventFiii);
 #endif
 
-#ifdef NON_MATCHING
 void ccEvent::SetEventPos(int floor, int block, int posnum, float dirc, float* pos)
 {
     int i;
@@ -5893,15 +5888,11 @@ void ccEvent::SetEventPos(int floor, int block, int posnum, float dirc, float* p
             ep->dirc = dirc;
             sceVu0CopyVector(ep->pos, pos);
             ep->pos[3] = 1.0f;
-            return;
+            break;
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", SetEventPos__7ccEventFiiifPf);
-#endif
 
-#ifdef NON_MATCHING
 void ccEvent::SetEventPoint(int floor, int block, int evnum)
 {
     int i;
@@ -5909,17 +5900,14 @@ void ccEvent::SetEventPoint(int floor, int block, int evnum)
 
     for (i = 0; i < 16; i++) {
         ep = &evPoint[i];
-        if (ep->evnum < 0) {
+        if (evPoint[i].evnum < 0) {
             ep->floor = floor;
             ep->block = block;
             ep->evnum = evnum;
-            return;
+            break;
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", SetEventPoint__7ccEventFiii);
-#endif
 
 #ifdef NON_MATCHING
 void ccEvent::CamCtrl()
@@ -6243,7 +6231,6 @@ void ccEvent::CamCtrl()
 INCLUDE_ASM("asm/main/nonmatchings/source/evmng", CamCtrl__7ccEventFv);
 #endif
 
-#ifdef NON_MATCHING
 void ccEvent::CamzCtrl()
 {
     struct S {
@@ -6255,7 +6242,7 @@ void ccEvent::CamzCtrl()
 
     s = (S*)ccSpadAlloc(sizeof(S));
     lzp = &cam.zcam[0];
-    if (lzp->rate != 0.0f) {
+    if (cam.zcam[0].rate) {
         CamzMovMain(lzp);
     }
     else {
@@ -6265,7 +6252,7 @@ void ccEvent::CamzCtrl()
     cameraSetView(s->view, camID);
     sceVu0CopyVector(cam.vp, lzp->now);
     lzp = &cam.zcam[1];
-    if (lzp->rate != 0.0f) {
+    if (cam.zcam[1].rate) {
         CamzMovMain(lzp);
     }
     else {
@@ -6278,9 +6265,6 @@ void ccEvent::CamzCtrl()
     cameraSetRot(s->pos, camID);
     ccSys->spadAdrs = (unsigned int)s;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", CamzCtrl__7ccEventFv);
-#endif
 
 #ifdef NON_MATCHING
 void ccEvent::CamzMovMain(ccEvCamz* lzp)
@@ -6337,7 +6321,6 @@ void ccEvent::CamzMovMain(ccEvCamz* lzp)
 INCLUDE_ASM("asm/main/nonmatchings/source/evmng", CamzMovMain__7ccEventFP8ccEvCamz);
 #endif
 
-#ifdef NON_MATCHING
 void ccEvent::CamzInpCtrl()
 {
     struct S {
@@ -6349,7 +6332,7 @@ void ccEvent::CamzInpCtrl()
 
     s = (S*)ccSpadAlloc(sizeof(S));
     lzp = &cam.zcam[0];
-    if (lzp->rate != 0.0f) {
+    if (cam.zcam[0].rate) {
         CamzInpMain(lzp);
     }
     else {
@@ -6359,7 +6342,7 @@ void ccEvent::CamzInpCtrl()
     cameraSetView(s->view, camID);
     sceVu0CopyVector(cam.vp, lzp->now);
     lzp = &cam.zcam[1];
-    if (lzp->rate != 0.0f) {
+    if (cam.zcam[1].rate) {
         CamzInpMain(lzp);
     }
     else {
@@ -6372,9 +6355,6 @@ void ccEvent::CamzInpCtrl()
     cameraSetRot(s->pos, camID);
     ccSys->spadAdrs = (unsigned int)s;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", CamzInpCtrl__7ccEventFv);
-#endif
 
 #ifdef NON_MATCHING
 void ccEvent::CamzInpMain(ccEvCamz* lzp)
