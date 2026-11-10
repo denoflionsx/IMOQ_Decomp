@@ -2178,15 +2178,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvMessage* eos = (ccEvMessage*)eot;
             eot = (signed short*)(eos + 1);
             if (lv >= 2) {
-                ccEvMsgData** table;
                 ccEvMsgData* sm;
-                if (saveData->parodyFlag) {
-                    table = evMsgTblp[grp / 50];
-                }
-                else {
-                    table = evMsgTbl[grp / 50];
-                }
-                sm = &table[grp % 50][eos->msg];
+                sm = &(saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50][eos->msg];
                 ccMsgData m;
                 int dmt;
                 int dmr;
@@ -2301,15 +2294,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvMessage* eos = (ccEvMessage*)eot;
             eot = (signed short*)(eos + 1);
             if (lv >= 2) {
-                ccEvMsgData** table;
                 ccEvMsgData* sm;
-                if (saveData->parodyFlag) {
-                    table = evMsgTblp[grp / 50];
-                }
-                else {
-                    table = evMsgTbl[grp / 50];
-                }
-                sm = &table[grp % 50][eos->msg];
+                sm = &(saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50][eos->msg];
                 ccLayer* msgLayer;
                 char* m0 = ccKanjiStrSeparate(sm->str, 0);
                 if (!*m0) {
@@ -2399,15 +2385,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvMessage* eos = (ccEvMessage*)eot;
             eot = (signed short*)(eos + 1);
             if (lv >= 2) {
-                ccEvMsgData** table;
                 ccEvMsgData* sm;
-                if (saveData->parodyFlag) {
-                    table = evMsgTblp[grp / 50];
-                }
-                else {
-                    table = evMsgTbl[grp / 50];
-                }
-                sm = &table[grp % 50][eos->msg];
+                sm = &(saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50][eos->msg];
                 ccLayer* msgLayer;
                 char* m0 = ccKanjiStrSeparate(sm->str, 0);
                 if (!*m0) {
@@ -3144,16 +3123,9 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x25: {
             if (lv >= 2) {
-                ccEvMsgData** table;
                 ccEvMsgData* sm;
                 ccMsgData m;
-                if (saveData->parodyFlag) {
-                    table = evMsgTblp[grp / 50];
-                }
-                else {
-                    table = evMsgTbl[grp / 50];
-                }
-                sm = table[grp % 50];
+                sm = (saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50];
                 if (camCtrlType) {
                     sm += 55;
                 }
@@ -3194,16 +3166,9 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x26: {
             if (lv >= 2) {
-                ccEvMsgData** table;
                 ccEvMsgData* sm;
                 ccMsgData m;
-                if (saveData->parodyFlag) {
-                    table = evMsgTblp[grp / 50];
-                }
-                else {
-                    table = evMsgTbl[grp / 50];
-                }
-                sm = table[grp % 50];
+                sm = (saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50];
                 if (camCtrlType) {
                     sm += 56;
                 }
@@ -3244,16 +3209,9 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x27: {
             if (lv >= 2) {
-                ccEvMsgData** table;
                 ccEvMsgData* sm;
                 ccMsgData m;
-                if (saveData->parodyFlag) {
-                    table = evMsgTblp[grp / 50];
-                }
-                else {
-                    table = evMsgTbl[grp / 50];
-                }
-                sm = table[grp % 50];
+                sm = (saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50];
                 if (camCtrlType) {
                     sm += 57;
                 }
@@ -5189,15 +5147,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvPiroCol* eos = (ccEvPiroCol*)eot;
             eot = (signed short*)(eos + 1);
             if (lv >= 2) {
-                ccEvMsgData** table;
-                ccEvMsgData* sm;
-                if (saveData->parodyFlag) {
-                    table = evMsgTblp[grp / 50];
-                }
-                else {
-                    table = evMsgTbl[grp / 50];
-                }
-                sm = table[grp % 50];
+                ccEvMsgData* sm = (saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50];
                 ccChar* ch = 0;
                 int cnt;
                 for (i = 0; i < 5; i++) {
