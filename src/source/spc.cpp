@@ -246,15 +246,19 @@ void ccSpcChar::SetActNumOld(int n)
 }
 void ccMakeModelName(char* name, char* file, int cmd);
 
-#ifdef NON_MATCHING
-// The weapon-ID store swaps v1/a0 for the value and personality pointer.
+// Inferred inline API; the name is ours.
+static inline void SetWeaponOf(ccSpcParam* p, short w)
+{
+    p->equipment.weapon = w;
+}
+
 void ccSpcChar::EquipWeapon()
 {
     char name[32];
 
     if (weaponChangeSW == 1) {
         ccsWeapon = ccSpcManager.registry[SpcListNum].weaponNew;
-        ((ccSpcParam*)personality)->equipment.weapon = ccSpcManager.registry[SpcListNum].equip.weapon;
+        SetWeaponOf((ccSpcParam*)personality, ccSpcManager.registry[SpcListNum].equip.weapon);
     }
     else {
         ccsWeapon = ccSpcManager.registry[SpcListNum].weapon;
@@ -344,9 +348,6 @@ void ccSpcChar::EquipWeapon()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", EquipWeapon__9ccSpcCharFv);
-#endif
 void ccSpcChar::DeleteWeaponCCS()
 {
     ccSpcManager.ChangeWeaponOldNewCcs(SpcListNum);
