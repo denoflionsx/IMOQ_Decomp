@@ -1698,6 +1698,7 @@ int ccSkillHold(ccChar* caster, float* tPos, int tType, ccSkillParam* skillParam
 }
 
 #ifdef NON_MATCHING
+// The item parameter and target type take swapped saved registers.
 int ccSkillModifyCondition(ccChar* caster, ccChar* target, int skillID, int item, int successFlag)
 {
     struct S {
@@ -1712,7 +1713,8 @@ int ccSkillModifyCondition(ccChar* caster, ccChar* target, int skillID, int item
     ccChar* cmnd;
     S* s;
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (S*)ccSys->spadAdrs;
+    ccSys->spadAdrs += sizeof(S);
     result = 0;
     tType = target->base->type;
     range = ccGetSkillParam(skillID)->targetRange;
