@@ -33,6 +33,7 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawCircleOnMiniMap__5WORLDFii
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawDungeonOnMiniMap__5WORLDFiiPiPi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawHeightOnMiniMap__5WORLDFiiPiPif);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawMiniMap__5WORLDFv);
+
 WORLD::WORLD()
 {
     worldman->GetWordParamPtr(0, 0, worldman->A);
@@ -41,10 +42,12 @@ WORLD::WORLD()
     isHacked = 2;
     snowfirst = 0;
 }
+
 WORLD::~WORLD()
 {
     Quit();
 }
+
 void WORLD::Quit()
 {
     int i;
@@ -125,6 +128,7 @@ void WORLD::Quit()
         }
     }
 }
+
 void CalcObjectVertexColor(float* amb, ccStream* ccs, ccObj* obj, ccDistantLight* light)
 {
     int i;
@@ -169,6 +173,7 @@ void CalcObjectVertexColor(float* amb, ccStream* ccs, ccObj* obj, ccDistantLight
         }
     }
 }
+
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit969_6F0B48);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit970_6F0B58);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit971_6F0B68);
@@ -1488,7 +1493,54 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2315_6F5C90);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2316_6F5CB0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2317_6F5CC0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit2318_6F5CE0);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetRainEffect__5WORLDFv);
+
+void WORLD::SetRainEffect()
+{
+    int j;
+    int i;
+
+    for (i = 0; i < 50; i++) {
+        switch (fieldrand(4000) / 1000) {
+        case 0:
+            if (worldman->GetWeather() == 2) {
+                rain[i].eff = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sfp8rai1", 0), 1);
+            }
+            else {
+                rain[i].eff = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sfp8rai7", 0), 1);
+            }
+            break;
+        case 1:
+            if (worldman->GetWeather() == 2) {
+                rain[i].eff = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sfp8rai2", 0), 1);
+            }
+            else {
+                rain[i].eff = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sfp8rai8", 0), 1);
+            }
+            break;
+        case 2:
+            if (worldman->GetWeather() == 2) {
+                rain[i].eff = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sfp8rai3", 0), 1);
+            }
+            else {
+                rain[i].eff = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sfp8rai9", 0), 1);
+            }
+            break;
+        case 3:
+            if (worldman->GetWeather() == 2) {
+                rain[i].eff = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sfp8rai4", 0), 1);
+            }
+            else {
+                rain[i].eff = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sfp8rai10", 0), 1);
+            }
+            break;
+        }
+        rain[i].mark = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sfp8rai6", 0), 1);
+        rain[i].state = 0;
+        rain[i].anum = fieldrand(20);
+        rain[i].flag = 0;
+    }
+}
+
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit3561);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit3562);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit3563);
@@ -1543,6 +1595,7 @@ int WORLD::MakeHill(int size)
     delete fractal;
     return 1;
 }
+
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", MakeHill__5WORLDFi);
 #endif
@@ -1550,6 +1603,7 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", MakeHill__5WORLDFi);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4126);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", Generate__5WORLDFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawBG__5WORLDFv);
+
 void WORLD::DrawObject()
 {
     int i;
@@ -1596,6 +1650,7 @@ void WORLD::DrawObject()
         }
     }
 }
+
 #ifdef NON_MATCHING
 // The first mesh loop allocates k/l to a0/a1 where retail uses v1/a0.
 void WORLD::DrawMesh()
@@ -1657,10 +1712,12 @@ void WORLD::DrawMesh()
         }
     }
 }
+
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawMesh__5WORLDFv);
 #endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawRain__5WORLDFv);
+
 void WORLD::DrawSnow()
 {
     int i;
@@ -1686,6 +1743,7 @@ void WORLD::DrawSnow()
         }
     }
 }
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawEffect__5WORLDFv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4507);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4969);
@@ -1747,6 +1805,7 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5033);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5034);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5035);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", Draw__5WORLDFv);
+
 #ifdef NON_MATCHING
 // Retail forms the FIELD center offsets with lui/ori+addu instead of a folded base.
 void WORLD::SetCenter(float x, float y)
@@ -1768,6 +1827,7 @@ void WORLD::SetCenter(float x, float y)
         }
     }
 }
+
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetCenter__5WORLDFff);
 #endif
@@ -1796,12 +1856,14 @@ void WORLD::AddCenter(float x, float y)
         ofs_y += field->miny - field->maxy;
     }
 }
+
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", AddCenter__5WORLDFff);
 #endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", GetHeight__5WORLDFff);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetFood__5WORLDFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetSpecialObj__5WORLDFv);
+
 void WORLD::SetMagicCircle()
 {
     int i;
@@ -1900,6 +1962,7 @@ void WORLD::SetMagicCircle()
         }
     }
 }
+
 #ifdef NON_MATCHING
 // Code matches, but SmallMeshName is still an asm placeholder and cannot also be declared here.
 extern NAME_TABLE SmallMeshName[11];
@@ -1957,10 +2020,12 @@ void WORLD::SetCover()
         }
     }
 }
+
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetCover__5WORLDFv);
 #endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetDungeonEnter__5WORLDFiP13FOBJECT_TABLE);
+
 void WORLD::SetKeyObject(FOBJECT_TABLE* tbl, int loop)
 {
     FOBJECT2* fp;
@@ -2014,6 +2079,7 @@ void WORLD::SetKeyObject(FOBJECT_TABLE* tbl, int loop)
         KeyObjNum++;
     }
 }
+
 void WORLD::SetSubObject(FOBJECT_TABLE* tbl, int loop)
 {
     FOBJECT2* fp;
@@ -2067,6 +2133,7 @@ void WORLD::SetSubObject(FOBJECT_TABLE* tbl, int loop)
         KeyObjNum++;
     }
 }
+
 // Inferred helper; places a coordinate frame at a translation.
 inline void ccSetCoordTrans(ccCoord* coord, float* pos)
 {
@@ -2122,6 +2189,7 @@ void WORLD::SetLake(FOBJECT_TABLE* tbl)
     waterSurface3->SetFogSw(0);
     KeyObjNum++;
 }
+
 void WORLD::SetBaseObject(FOBJECT_TABLE* tbl, int loop)
 {
     FOBJECT* fp;
@@ -2174,6 +2242,7 @@ void WORLD::SetBaseObject(FOBJECT_TABLE* tbl, int loop)
         fobj[x][y] = fp;
     }
 }
+
 void WORLD::SetTreeObject(FOBJECT_TABLE* tbl, int loop)
 {
     FOBJECT* fp;
@@ -2226,6 +2295,7 @@ void WORLD::SetTreeObject(FOBJECT_TABLE* tbl, int loop)
         fobj[x][y] = fp;
     }
 }
+
 void WORLD::SetTreeObject_B(FOBJECT_TABLE* tbl, int loop)
 {
     FOBJECT* fp;
@@ -2281,15 +2351,19 @@ void WORLD::SetTreeObject_B(FOBJECT_TABLE* tbl, int loop)
         fobj[x + len - 1][y] = fp;
     }
 }
+
 void WORLD::SetHackFlag(int f)
 {
     isHacked = f;
 }
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawSteam__5WORLDFi);
+
 void WORLD::ShowMap()
 {
     mapFlag = 1;
 }
+
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5612);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit5613);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", pos$5951);
