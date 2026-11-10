@@ -152,7 +152,29 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", backccs);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", backccs2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", fieldminimap);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BaseMeshName);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", SmallMeshName);
+extern const unsigned char SmallCoverMesh_A[];
+extern const unsigned char SmallCoverMesh_B[];
+extern const unsigned char SmallCoverMesh_C[];
+extern const unsigned char SmallCoverMesh_D[];
+extern const unsigned char SmallCoverMesh_P[];
+extern const unsigned char SmallCoverMesh_G[];
+extern const unsigned char SmallCoverMesh_H[];
+extern const unsigned char SmallCoverMesh_I[];
+extern const unsigned char SmallCoverMesh_K[];
+extern const unsigned char SmallCoverMesh_M[];
+NAME_TABLE SmallMeshName[11] = {
+    { (char**)SmallCoverMesh_A, 7 },
+    { (char**)SmallCoverMesh_B, 7 },
+    { (char**)SmallCoverMesh_C, 7 },
+    { (char**)SmallCoverMesh_D, 7 },
+    { (char**)SmallCoverMesh_P, 7 },
+    { (char**)SmallCoverMesh_G, 7 },
+    { (char**)SmallCoverMesh_H, 7 },
+    { (char**)SmallCoverMesh_I, 7 },
+    { (char**)SmallCoverMesh_K, 7 },
+    { (char**)SmallCoverMesh_M, 7 },
+    { (char**)SmallCoverMesh_P, 7 },
+};
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BgMatName);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BgMatName2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BGTBL);
@@ -3057,10 +3079,6 @@ void WORLD::SetMagicCircle()
     }
 }
 
-#ifdef NON_MATCHING
-// Code matches, but SmallMeshName is still an asm placeholder and cannot also be declared here.
-extern NAME_TABLE SmallMeshName[11];
-
 void WORLD::SetCover()
 {
     int i;
@@ -3114,10 +3132,6 @@ void WORLD::SetCover()
         }
     }
 }
-
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetCover__5WORLDFv);
-#endif
 
 void WORLD::SetDungeonEnter(int index, FOBJECT_TABLE* tbl)
 {

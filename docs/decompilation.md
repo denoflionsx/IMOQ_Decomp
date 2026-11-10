@@ -2729,6 +2729,10 @@ precede function definitions to retain their order.
 
 `SetCenter` remains guarded for large member-address formation.
 
+`SetCover` needed only its table: `SmallMeshName` is a C definition of typed
+`NAME_TABLE` rows over the still fallback-backed `SmallCoverMesh_*` arrays,
+declared as byte arrays as the dungeon room catalogs are.
+
 ### Player virtual methods and literal fallbacks
 
 The retail `ccSpcChar` and `ccPlayer` vtables contain only `CheckAction` after
