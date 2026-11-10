@@ -633,6 +633,27 @@ static inline void SetEnablePhase(ccEvent* event, int phase)
     event->enablePhase = phase;
 }
 
+// Inferred menu-control inline APIs; the names are ours.
+inline void SetForbid(short f, ccMenuCtrl* m)
+{
+    m->forbid = f;
+}
+
+inline void SetTargetForbid(short f, ccMenuCtrl* m)
+{
+    m->targetForbid = f;
+}
+
+inline void SetPanelStatus(short st, ccMenuCtrl* m)
+{
+    m->panelStatus = st;
+}
+
+inline void SetMapStatus(short st, ccMenuCtrl* m)
+{
+    m->mapStatus = st;
+}
+
 ccEvent::ccEvent()
 {
     Init();
@@ -5386,7 +5407,6 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 INCLUDE_ASM("asm/main/nonmatchings/source/evmng", Execute__7ccEventFRPsiii);
 #endif
 
-#ifdef NON_MATCHING
 void ccEvent::MenuBan()
 {
     int i;
@@ -5394,10 +5414,10 @@ void ccEvent::MenuBan()
     puppetShow = 1;
     dneFlag = 1;
     normalCamID = checkCameraID();
-    ccMenu->forbid = 1;
-    ccMenu->targetForbid = 1;
-    ccMenu->panelStatus = 0;
-    ccMenu->mapStatus = 0;
+    SetForbid(1, ccMenu);
+    SetTargetForbid(1, ccMenu);
+    SetPanelStatus(0, ccMenu);
+    SetMapStatus(0, ccMenu);
     ccStoreSpcCondition();
     for (i = 0; i < 3; i++) {
         ccSpcChar* ch = (ccSpcChar*)ccPartyManager.memberChar[i];
@@ -5417,21 +5437,17 @@ void ccEvent::MenuBan()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", MenuBan__7ccEventFv);
-#endif
 
-#ifdef NON_MATCHING
 void ccEvent::MenuClr()
 {
     int i;
 
     puppetShow = 0;
     dneFlag = 0;
-    ccMenu->forbid = 0;
-    ccMenu->targetForbid = 0;
-    ccMenu->panelStatus = 1;
-    ccMenu->mapStatus = 1;
+    SetForbid(0, ccMenu);
+    SetTargetForbid(0, ccMenu);
+    SetPanelStatus(1, ccMenu);
+    SetMapStatus(1, ccMenu);
     for (i = 0; i < 5; i++) {
         ccSpcChar* ch = ccSpcManager.registry[i].charPtr;
         if (ch) {
@@ -5467,9 +5483,6 @@ void ccEvent::MenuClr()
     ccSpcConditionEffectON();
     menuClrWait = 2;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", MenuClr__7ccEventFv);
-#endif
 
 #ifdef NON_MATCHING
 void ccEvent::DispInfo(char* str0, char* str1, char* str2)
@@ -6426,7 +6439,6 @@ void ccEvent::CamzInpMain(ccEvCamz* lzp)
 INCLUDE_ASM("asm/main/nonmatchings/source/evmng", CamzInpMain__7ccEventFP8ccEvCamz);
 #endif
 
-#ifdef NON_MATCHING
 static void ccThCameraExecute(ccTscb* tscb)
 {
     tscb->name = "EV CAM EXEC";
@@ -6436,9 +6448,6 @@ static void ccThCameraExecute(ccTscb* tscb)
         tscb->Breath(1);
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", ccThCameraExecute__FP6ccTscb);
-#endif
 
 #ifdef NON_MATCHING
 static void ccThEvHold(ccTscb* tscb)
@@ -7103,7 +7112,6 @@ void ccEntryEventMng()
 INCLUDE_ASM("asm/main/nonmatchings/source/evmng", ccEntryEventMng__Fv);
 #endif
 
-#ifdef NON_MATCHING
 static void ccEntryRandomNpc()
 {
     int i;
@@ -7118,11 +7126,7 @@ static void ccEntryRandomNpc()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", ccEntryRandomNpc__Fv);
-#endif
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit6230);
 INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit6283);
 INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit6765);
 
