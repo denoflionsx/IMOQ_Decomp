@@ -284,6 +284,33 @@ public:
     ccAISysMsg* SearchHistoryMessageP(unsigned int n, int p, int t, void* ptr);
     int CalcEstimateDamage(ccChar* p, int t);
     int DeleteDelayMessage(unsigned int n, unsigned short s, unsigned short r);
+
+    // Inferred inline APIs; the names are ours.
+    ccChar* CheckEntryChar(int n)
+    {
+        int i;
+
+        for (i = 0; i < 5; i++) {
+            if (entry[i] && entry[i]->id == n) {
+                return entryAI[i]->bodyPtr;
+            }
+        }
+        return 0;
+    }
+    void Withdrawal(int id)
+    {
+        int i;
+
+        for (i = 0; i < 5; i++) {
+            if (entry[i] && entry[i]->id == id) {
+                entry[i]->id = -1;
+                entry[i] = 0;
+                entryAI[i] = 0;
+                entryNum--;
+                break;
+            }
+        }
+    }
 }; /* size 0x334 */
 typedef char check_size_ccAISystem[sizeof(ccAISystem) == 0x334 ? 1 : -1];
 
