@@ -34,6 +34,8 @@ extern ccChar* cmndPcRoot;
 extern int ocarinaUseFlag;
 extern int partyStrategy;
 extern float aiOpenDirc;
+extern unsigned short fpAngleOffset[4];
+extern float fpOkRange;
 extern short spcBattleCondition;
 extern int checkSkillOtherSPCFlag;
 extern int SkillDamageValueAttributeCritical;
@@ -709,7 +711,140 @@ void ccAI::SetDircZ(unsigned short dd)
     d[2] = DEG2RAD(dd);
     sceVu0CopyVector(p->dirc, d);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", FollowPlayer__4ccAIFv);
+// Keeps formation behind the party leader: walks or runs to match, stops when close, and
+// detours around obstacles as FollowTarget does.
+void ccAI::FollowPlayer()
+{
+    short angle;
+    float dd;
+    float xx;
+    float yy;
+    float dist;
+    sceVu0FVECTOR tp;
+    sceVu0FVECTOR pp;
+    sceVu0FVECTOR posP;
+    sceVu0FVECTOR dirc;
+    ccSpcChar* bp;
+    ccSpcChar* lp;
+
+    lp = (ccSpcChar*)getPartyMenberChar(0);
+    bp = (ccSpcChar*)bodyPtr;
+    if (ccCheckTarget(lp) == 0) {
+        SetBodyMoveRun(bp, 0);
+        followSW = 0;
+        goBackFlag = 0;
+        return;
+    }
+    sceVu0CopyVector(posP, bp->posP);
+    sceVu0CopyVector(dirc, bp->dirc);
+    if (bp->moveFlag) {
+        // Aim for this member's slot, offset from the leader's facing by party position.
+        sceVu0CopyVector(pp, lp->dirc);
+        angle = RAD2DEG(pp[2]);
+        dd = DEG2RAD(angle + fpAngleOffset[checkPartyMenberNum(bp->base->id)]);
+        ClearVector(tp);
+        tp[0] += 200.0f * sinf(dd);
+        tp[1] -= 200.0f * cosf(dd);
+        xx = tp[0] - posP[0];
+        yy = tp[1] - posP[1];
+        dd = atan2f(yy, xx);
+        angle = RAD2DEG(dd);
+        dd = DEG2RAD(angle + 0x4000);
+        sceVu0SubVector(tp, tp, posP);
+        tp[2] = 0.0f;
+        dist = sqrtf(sceVu0InnerProduct(tp, tp));
+        if (distPl > 200.0f) {
+            dirc[2] = dd;
+        }
+    }
+    else {
+        dist = distPl;
+    }
+    switch (game->area) {
+    case 2:
+        if (CheckFrontObstacle(dirc[2])) {
+            sceVu0FVECTOR s;
+            sceVu0FVECTOR g;
+
+            sceVu0CopyVector(s, bp->pos);
+            sceVu0CopyVector(g, lp->pos);
+            if (navi.PathFindingInDungeon(s, g) > 0) {
+                return;
+            }
+            if (bp->moveFlag) {
+                SetBodyMoveRun(bp, 0);
+            }
+            return;
+        }
+        break;
+    case 1: {
+        int n;
+        sceVu0FVECTOR g;
+
+        sceVu0CopyVector(g, lp->pos);
+        n = CheckFrontObstacleF(g);
+        if (n > 0) {
+            if (detourCnt <= 0) {
+                dirc[2] = aiOpenDirc;
+                sceVu0CopyVector(bp->dirc, dirc);
+                if (n == 2) {
+                    detourCnt = 60;
+                }
+                else if (detourCnt <= 0) {
+                    detourCnt = 30;
+                }
+            }
+            else if (n == 2) {
+                detourCnt = 60;
+            }
+        }
+        else if (n == 0 && detourCnt > 5) {
+            detourCnt = 5;
+        }
+        break;
+    }
+    }
+    if (bp->moveFlag) {
+        if (dist < 70.0f || distPl < fpOkRange) {
+            goBackFlag = 0;
+            if (lp->moveFlag == 1 && !lp->runFlag && dist > 20.0f) {
+                bp->runFlag = 0;
+            }
+            else {
+                sceVu0CopyVector(pp, lp->dirc);
+                dirc[2] = pp[2];
+                SetBodyMoveRun(bp, 0);
+            }
+        }
+        else {
+            bp->moveFlag = 1;
+            if (dist < 50.0f && bp->runFlag == 1) {
+                bp->runFlag = 0;
+            }
+            else if (dist > 250.0f && !bp->runFlag && (!lp->moveFlag || lp->runFlag == 1)) {
+                bp->runFlag = 1;
+            }
+        }
+    }
+    else if (dist > 280.0f) {
+        if (bp->CheckAction(1)) {
+            bp->moveFlag = 1;
+            if (!lp->moveFlag || lp->runFlag == 1) {
+                bp->runFlag = 1;
+            }
+            if (dist > 350.0f) {
+                bp->runFlag = 1;
+            }
+        }
+    }
+    else {
+        goBackFlag = 0;
+        bp->moveFlag = 0;
+    }
+    if (detourCnt <= 0) {
+        sceVu0CopyVector(bp->dirc, dirc);
+    }
+}
 // Backs away from the party leader until about 260 units apart.
 void ccAI::LeavePlayer()
 {
