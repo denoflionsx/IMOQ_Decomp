@@ -616,6 +616,41 @@ inline void SetBgColor(ccSystem* sys, unsigned int color)
     *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
 }
 
+// Frame forwarding follows the matched BBS controller.
+static inline void SetFrameOf(ccLayer* layer, float x, float y, float w, float h, float cx, float cy, float sx, float sy)
+{
+    layer->view->SetFrame(x, y, w, h, cx, cy, sx, sy);
+}
+
+// Inferred event-thread state and time APIs; the names are ours.
+static inline void ClearOperateState(ccEvent* event)
+{
+    event->operateSet = -1;
+    event->operateTarget = 0;
+}
+
+static inline void ClearAreaCodeSet(ccEvent* event)
+{
+    event->areaCodeSet[0] = -1;
+    event->areaCodeSet[1] = -1;
+    event->areaCodeSet[2] = -1;
+}
+
+static inline void UpdatePartyTime(ccSaveData* data, int id)
+{
+    int time = ccSys->GetFrameRate();
+    data->partyTime[id - 1] += time;
+    if (data->partyTime[id - 1] > 215999940) {
+        data->partyTime[id - 1] = 215999940;
+    }
+}
+
+// Inferred desktop-menu setter; the name is ours.
+static inline void SetExternFlag(ccDtMenu* menu, int flag)
+{
+    menu->externFlag = flag;
+}
+
 inline ccCharBaseParam* ccChar::GetBaseParam()
 {
     return base;
@@ -5629,11 +5664,13 @@ void ccEvent::MenuClr()
 #ifdef NON_MATCHING
 void ccEvent::DispInfo(char* str0, char* str1, char* str2)
 {
-    ccLayer* msgLayer;
     int i;
+    ccLayer* msgLayer;
 
-    if (eventMng->enablePhase >= 4) {
-        if (game->status == 2 || game->status == 3) {
+    i = eventMng->enablePhase;
+    if (i >= 4) {
+        i = GameStatus(game);
+        if (i == 2 || i == 3) {
             while (dtMenu->CheckMenuType() != -1 && dtMenu->CheckMenuType() != 7) {
                 ccBreathThread(1);
             }
@@ -5646,7 +5683,7 @@ void ccEvent::DispInfo(char* str0, char* str1, char* str2)
                 ccBreathThread(1);
             }
             ccMsg->Close();
-            dtMenu->externFlag = 1;
+            SetExternFlag(dtMenu, 1);
         }
         else {
             while (ccMenu->CheckMenuType() != -1) {
@@ -5663,7 +5700,7 @@ void ccEvent::DispInfo(char* str0, char* str1, char* str2)
         return;
     }
     msgLayer = new ccLayer(242, 0);
-    msgLayer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
+    SetFrameOf(msgLayer, 0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
     ccInitMenuWindow(msgLayer);
     ccMsg = new ccMessage;
     ccMsg->layer = msgLayer;
@@ -6818,29 +6855,22 @@ void ccEventStream(int num, int mf)
 INCLUDE_ASM("asm/main/nonmatchings/source/evmng", ccEventStream__Fii);
 #endif
 
-#ifdef NON_MATCHING
 void ccThEvent(ccTscb* tscb)
 {
     tscb->name = "EVENT";
     tscb->mask |= 3;
     for (;;) {
-        eventMng->operateSet = -1;
-        eventMng->operateTarget = 0;
-        eventMng->areaCodeSet[0] = -1;
-        eventMng->areaCodeSet[1] = -1;
-        eventMng->areaCodeSet[2] = -1;
+        ClearOperateState(eventMng);
+        ClearAreaCodeSet(eventMng);
         tscb->Breath(1);
-        if (game->status == 5 && eventMng->enablePhase >= 4 && compulsionGameOver) {
+        if (GameStatus(game) == 5 && eventMng->enablePhase >= 4 && compulsionGameOver) {
             continue;
         }
-        if (game->status == 5 && !game->gameCntStop && eventMng->enablePhase >= 4) {
+        if (GameStatus(game) == 5 && !game->gameCntStop && eventMng->enablePhase >= 4) {
             for (int i = 1; i < 3; i++) {
                 int id = ccPartyManager.memberID[i];
                 if (id > 0) {
-                    saveData->partyTime[id - 1] += ccSys->GetFrameRate();
-                    if (saveData->partyTime[id - 1] > 215999940) {
-                        saveData->partyTime[id - 1] = 215999940;
-                    }
+                    UpdatePartyTime(saveData, id);
                     if (saveData->partyTime[id - 1] % 7560 == 0) {
                         saveData->AddFriendship(id, 1);
                     }
@@ -6851,21 +6881,22 @@ void ccThEvent(ccTscb* tscb)
             continue;
         }
         eventMng->actEvent = -1;
+        int grp;
         if (volumeNum == 1) {
-            for (int grp = 0; grp < 50; grp++) {
+            for (grp = 0; grp < 50; grp++) {
                 eventSub(grp);
             }
         }
-        for (int grp = 50; grp < 100; grp++) {
+        for (grp = 50; grp < 100; grp++) {
             eventSub(grp);
         }
-        for (int grp = 150; grp < 200; grp++) {
+        for (grp = 150; grp < 200; grp++) {
             eventSub(grp);
         }
-        for (int grp = 250; grp < 300; grp++) {
+        for (grp = 250; grp < 300; grp++) {
             eventSub(grp);
         }
-        for (int grp = 350; grp < 400; grp++) {
+        for (grp = 350; grp < 400; grp++) {
             eventSub(grp);
         }
         if (!saveData->parodyFlag) {
@@ -6880,7 +6911,7 @@ void ccThEvent(ccTscb* tscb)
                 m = 2;
             }
             if (m) {
-                for (int grp = 400; grp < 500; grp++) {
+                for (grp = 400; grp < 500; grp++) {
                     if (grp < 407 || grp >= 411 || m != 2) {
                         eventSub(grp);
                     }
@@ -6889,13 +6920,13 @@ void ccThEvent(ccTscb* tscb)
         }
         switch (eventMng->enablePhase) {
         case 0:
-            eventMng->enablePhase = 1;
+            SetEnablePhase(eventMng, 1);
             while (eventMng->enablePhase == 1) {
                 tscb->Breath(1);
             }
             break;
         case 2:
-            eventMng->enablePhase = 3;
+            SetEnablePhase(eventMng, 3);
             while (eventMng->enablePhase == 3) {
                 tscb->Breath(1);
             }
@@ -6904,14 +6935,11 @@ void ccThEvent(ccTscb* tscb)
             if (worldman->hackFlag == 3 && ccMenu) {
                 ccMenu->interNoiz = 1;
             }
-            eventMng->enablePhase = 5;
+            SetEnablePhase(eventMng, 5);
             break;
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", ccThEvent__FP6ccTscb);
-#endif
 
 #ifdef NON_MATCHING
 static void eventSub(int grp)
@@ -7234,8 +7262,6 @@ static void ccEntryRandomNpc()
         }
     }
 }
-
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit6765);
 
 void ccRegisterEventMng(int flag)
 {
