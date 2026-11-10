@@ -642,6 +642,22 @@ inline void SetMapStatus(short st, ccMenuCtrl* m)
     m->mapStatus = st;
 }
 
+static inline int GameStatus(ccGame* g)
+{
+    return g->status;
+}
+
+inline char EventStatus(ccSaveData* s, int id)
+{
+    return s->eventStatus[id];
+}
+
+// Inferred flag helper, following CheckPartyMemberFlag; the name is ours.
+inline unsigned long CheckEventFlag(ccSaveData* data, int grp, int num)
+{
+    return data->eventFlag[grp] & (1L << num);
+}
+
 ccEvent::ccEvent()
 {
     Init();
@@ -892,7 +908,6 @@ signed short* ccEvent::SetCurrentOpen(signed short* tbl)
 INCLUDE_ASM("asm/main/nonmatchings/source/evmng", SetCurrentOpen__7ccEventFPs);
 #endif
 
-#ifdef NON_MATCHING
 int ccEvent::CheckCurrentOpen(int grp)
 {
     int ret;
@@ -931,27 +946,29 @@ int ccEvent::CheckCurrentOpen(int grp)
     }
     if (currentOpen.status.status >= 0) {
         onum0++;
-        if (currentOpen.status.status == game->status) {
+        if (currentOpen.status.status == GameStatus(game)) {
             onum1++;
         }
         if (onum0 != onum1) {
             return 0;
         }
     }
-    sc = &currentOpen.scene;
-    if (sc->area >= 0) {
+    if (currentOpen.scene.area >= 0) {
         onum0++;
-        if (sc->area == game->area && (sc->town < 0 || sc->town == game->town) && (sc->field < 0 || sc->field == game->field)
-            && (sc->dungeon < 0 || sc->dungeon == game->dungeon) && (sc->floor < 0 || sc->floor == game->floor) && (sc->block < 0 || sc->block == game->block)) {
+        sc = &currentOpen.scene;
+        if (sc->area == game->GetArea() && (sc->town < 0 || sc->town == game->GetTown()) && (sc->field < 0 || sc->field == game->GetField())
+            && (sc->dungeon < 0 || sc->dungeon == game->GetDungeon()) && (sc->floor < 0 || sc->floor == game->GetFloor())
+            && (sc->block < 0 || sc->block == game->GetBlock())) {
             onum1++;
         }
         if (onum0 != onum1) {
             return 0;
         }
     }
-    if (currentOpen.flag.num >= 0) {
+    num = currentOpen.flag.num;
+    if (num >= 0) {
         onum0++;
-        if (saveData->eventFlag[grp] & (1L << currentOpen.flag.num)) {
+        if (CheckEventFlag(saveData, grp, num)) {
             onum1++;
         }
         if (onum0 != onum1) {
@@ -960,7 +977,7 @@ int ccEvent::CheckCurrentOpen(int grp)
     }
     if (currentOpen.openStatus.index >= 0) {
         onum0++;
-        num = saveData->eventStatus[currentOpen.openStatus.index];
+        num = EventStatus(saveData, currentOpen.openStatus.index);
         if (!currentOpen.openStatusRangeFlag) {
             switch (currentOpen.openStatus.comp) {
             case 0:
@@ -997,9 +1014,6 @@ int ccEvent::CheckCurrentOpen(int grp)
     }
     return ret;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", CheckCurrentOpen__7ccEventFi);
-#endif
 
 #ifdef NON_MATCHING
 int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
@@ -1205,7 +1219,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                 WORDPARAM* b = worldman->GetWordParamFromEvCode(eos->code, 1);
                 WORDPARAM* c = worldman->GetWordParamFromEvCode(eos->code, 2);
                 if (areaCodeSet[0] >= 0 && areaCodeSet[1] >= 0 && areaCodeSet[2] >= 0) {
-                    if (info->server == game->server) {
+                    if (info->server == game->GetServer()) {
                         if (areaCodeSet[0] == a->ID && areaCodeSet[1] == b->ID && areaCodeSet[2] == c->ID) {
                             if (!eos->except) {
                                 onum1++;
@@ -6384,7 +6398,8 @@ void ccEvent::CamzInpMain(ccEvCamz* lzp)
             lnum = lzp->inpNum - 4;
         }
         i = lnum;
-        lper1 = (lper1 - i) / 3.0f;
+        lper1 -= i;
+        lper1 /= 3.0f;
         eneSplineB(lzp->now, lzp->inpPos[lnum], lzp->inpPos[lnum + 1], lzp->inpPos[lnum + 2], lzp->inpPos[lnum + 3], lper1);
         break;
     default:
