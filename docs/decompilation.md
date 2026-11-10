@@ -4093,3 +4093,15 @@ The executor's hold and staff-roll threads use the shared parameter setters
 and reader. The item and general menu commands share an inferred `RequestMenu`
 helper, following the matched callers' request, mode, and first-time stores.
 The helper name is ours; each command retains its own wait behavior.
+
+NPC rotation commands retain the generic `ccChar* ch`, with a separate
+`ccEntryObj* lo` for object rotation fields and an integer `p` for the promoted
+change value. Marker searches retain their recorded `ccEvPos* ep`. Movement and
+rotation commands use the recorded `tch`, `pos`, `post`, `rot`, `td`, and `dirc`
+locals.
+
+Comparing the executor's generated debug records with retail accounts for its
+fixed stack objects. The first message object and subsequent arrays sit `0x20`
+bytes earlier in the draft, while the saved-register area and `fset` slot agree.
+The frame difference begins in the allocation area before those fixed objects;
+spill allocation and inline lifetimes still require investigation.

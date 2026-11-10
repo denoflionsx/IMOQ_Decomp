@@ -2882,8 +2882,9 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 case 2:
                 case 1:
                     for (int i = 0; i < 16; i++) {
-                        if (evPos[i].posnum == eos->marker) {
-                            sceVu0CopyVector(cam.vpTarget, evPos[i].pos);
+                        ccEvPos* ep = &evPos[i];
+                        if (ep->posnum == eos->marker) {
+                            sceVu0CopyVector(cam.vpTarget, ep->pos);
                             break;
                         }
                     }
@@ -2971,8 +2972,9 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 case 2:
                 case 1:
                     for (int i = 0; i < 16; i++) {
-                        if (evPos[i].posnum == eos->marker) {
-                            sceVu0CopyVector(pos, evPos[i].pos);
+                        ccEvPos* ep = &evPos[i];
+                        if (ep->posnum == eos->marker) {
+                            sceVu0CopyVector(pos, ep->pos);
                             break;
                         }
                     }
@@ -3066,8 +3068,9 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 case 2:
                 case 1:
                     for (int i = 0; i < 16; i++) {
-                        if (evPos[i].posnum == eos->marker) {
-                            sceVu0CopyVector(cam.vpTarget, evPos[i].pos);
+                        ccEvPos* ep = &evPos[i];
+                        if (ep->posnum == eos->marker) {
+                            sceVu0CopyVector(cam.vpTarget, ep->pos);
                             break;
                         }
                     }
@@ -3630,10 +3633,10 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         ch->evActProcess = 0;
                         sceVu0FVECTOR pos;
                         sceVu0CopyVector(pos, ch->pos);
-                        float r = DEG2RAD(eos->rot);
+                        float rot = DEG2RAD(eos->rot);
                         float dist = 10.0f * eos->dist;
-                        pos[0] += dist * sinf(r);
-                        pos[1] -= dist * cosf(r);
+                        pos[0] += dist * sinf(rot);
+                        pos[1] -= dist * cosf(rot);
                         sceVu0CopyVector(ch->evNextPos, pos);
                     }
                 }
@@ -3659,8 +3662,9 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         case 2:
                         case 1:
                             for (int i = 0; i < 16; i++) {
-                                if (evPos[i].posnum == eos->marker) {
-                                    sceVu0CopyVector(pos, evPos[i].pos);
+                                ccEvPos* ep = &evPos[i];
+                                if (ep->posnum == eos->marker) {
+                                    sceVu0CopyVector(pos, ep->pos);
                                     break;
                                 }
                             }
@@ -3683,23 +3687,23 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         ch->evActNum = -1;
                         ch->evActProcess = 0;
                         sceVu0FVECTOR pos;
-                        ccChar* tp = 0;
+                        ccChar* tch = 0;
                         int t = 1 << eos->typet;
                         if (t & 4) {
-                            tp = GetSpc(eos->codet);
+                            tch = GetSpc(eos->codet);
                         }
                         else if (t & 0x18) {
-                            tp = GetNpc(eos->codet);
+                            tch = GetNpc(eos->codet);
                         }
                         else if (t & 0x60) {
-                            tp = GetEnemy(eos->codet);
+                            tch = GetEnemy(eos->codet);
                         }
-                        if (tp) {
-                            sceVu0CopyVector(pos, tp->pos);
-                            float r = DEG2RAD(eos->rot);
+                        if (tch) {
+                            sceVu0CopyVector(pos, tch->pos);
+                            float rot = DEG2RAD(eos->rot);
                             float dist = 10.0f * eos->dist;
-                            pos[0] += dist * sinf(r);
-                            pos[1] -= dist * cosf(r);
+                            pos[0] += dist * sinf(rot);
+                            pos[1] -= dist * cosf(rot);
                             sceVu0CopyVector(ch->evNextPos, pos);
                         }
                     }
@@ -3957,10 +3961,10 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     ch->ai->SetRemoteCmd(1);
                     sceVu0FVECTOR pos;
                     sceVu0CopyVector(pos, ch->pos);
-                    float r = DEG2RAD(eos->rot);
+                    float rot = DEG2RAD(eos->rot);
                     float dist = 10.0f * eos->dist;
-                    pos[0] += dist * sinf(r);
-                    pos[1] -= dist * cosf(r);
+                    pos[0] += dist * sinf(rot);
+                    pos[1] -= dist * cosf(rot);
                     ch->ai->SetGoalPos(pos, 0);
                 }
             }
@@ -3990,8 +3994,9 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     case 2:
                     case 1:
                         for (int i = 0; i < 16; i++) {
-                            if (evPos[i].posnum == eos->marker) {
-                                sceVu0CopyVector(pos, evPos[i].pos);
+                            ccEvPos* ep = &evPos[i];
+                            if (ep->posnum == eos->marker) {
+                                sceVu0CopyVector(pos, ep->pos);
                                 break;
                             }
                         }
@@ -4017,24 +4022,24 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 if (ch) {
                     ch->ManualModeAI(1);
                     ch->ai->SetRemoteCmd(1);
-                    ccChar* tp = 0;
+                    ccChar* tch = 0;
                     int t = 1 << eos->typet;
                     if (t & 4) {
-                        tp = GetSpc(eos->codet);
+                        tch = GetSpc(eos->codet);
                     }
                     else if (t & 0x18) {
-                        tp = GetNpc(eos->codet);
+                        tch = GetNpc(eos->codet);
                     }
                     else if (t & 0x60) {
-                        tp = GetEnemy(eos->codet);
+                        tch = GetEnemy(eos->codet);
                     }
-                    if (tp) {
+                    if (tch) {
                         sceVu0FVECTOR pos;
-                        sceVu0CopyVector(pos, tp->pos);
-                        float r = DEG2RAD(eos->rot);
+                        sceVu0CopyVector(pos, tch->pos);
+                        float rot = DEG2RAD(eos->rot);
                         float dist = 10.0f * eos->dist;
-                        pos[0] += dist * sinf(r);
-                        pos[1] -= dist * cosf(r);
+                        pos[0] += dist * sinf(rot);
+                        pos[1] -= dist * cosf(rot);
                         ch->ai->SetGoalPos(pos, 0);
                     }
                 }
@@ -4199,7 +4204,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvPcRot* eos = (ccEvPcRot*)eot;
             eot = (signed short*)(eos + 1);
             if (lv >= 2) {
-                ccEntryObj* ch = GetNpc(eos->code);
+                ccChar* ch = GetNpc(eos->code);
                 if (ch) {
                     sceVu0FVECTOR rot;
                     rot[0] = 0.0f;
@@ -4207,12 +4212,13 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     rot[2] = DEG2RAD(eos->dirc);
                     rot[3] = 1.0f;
                     if (eos->chg) {
-                        short r = eos->chg;
-                        if (r == 1) {
-                            r = 64;
+                        ccEntryObj* lo = (ccEntryObj*)ch;
+                        int p = eos->chg;
+                        if (p == 1) {
+                            p = 64;
                         }
-                        ch->grotDeg = eos->dirc;
-                        ch->grotSpd = r;
+                        lo->grotDeg = eos->dirc;
+                        lo->grotSpd = p;
                     }
                     else {
                         sceVu0CopyVector(ch->dirc, rot);
@@ -4225,36 +4231,37 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvPcRotChar* eos = (ccEvPcRotChar*)eot;
             eot = (signed short*)(eos + 1);
             if (lv >= 2) {
-                ccEntryObj* ch = GetNpc(eos->code);
+                ccChar* ch = GetNpc(eos->code);
                 if (ch) {
-                    ccChar* tp = 0;
+                    ccChar* tch = 0;
                     int t = 1 << eos->typet;
                     if (t & 4) {
-                        tp = GetSpc(eos->codet);
+                        tch = GetSpc(eos->codet);
                     }
                     else if (t & 0x18) {
-                        tp = GetNpc(eos->codet);
+                        tch = GetNpc(eos->codet);
                     }
                     else if (t & 0x60) {
-                        tp = GetEnemy(eos->codet);
+                        tch = GetEnemy(eos->codet);
                     }
-                    if (tp) {
-                        sceVu0FVECTOR pos0;
-                        sceVu0FVECTOR pos1;
+                    if (tch) {
+                        sceVu0FVECTOR pos;
+                        sceVu0FVECTOR post;
                         sceVu0FVECTOR rot;
-                        sceVu0CopyVector(pos0, ch->pos);
-                        sceVu0CopyVector(pos1, tp->pos);
+                        sceVu0CopyVector(pos, ch->pos);
+                        sceVu0CopyVector(post, tch->pos);
                         rot[0] = 0.0f;
                         rot[1] = 0.0f;
-                        rot[2] = ccGetDirc(pos0, pos1);
+                        rot[2] = ccGetDirc(pos, post);
                         rot[3] = 1.0f;
                         if (eos->chg) {
-                            short r = eos->chg;
-                            if (r == 1) {
-                                r = 64;
+                            ccEntryObj* lo = (ccEntryObj*)ch;
+                            int p = eos->chg;
+                            if (p == 1) {
+                                p = 64;
                             }
-                            ch->grotDeg = RAD2DEG(rot[2]);
-                            ch->grotSpd = r;
+                            lo->grotDeg = RAD2DEG(rot[2]);
+                            lo->grotSpd = p;
                         }
                         else {
                             sceVu0CopyVector(ch->dirc, rot);
@@ -4296,13 +4303,13 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                             }
                         }
                         else {
-                            sceVu0FVECTOR pos;
-                            sceVu0CopyVector(pos, ch->pos);
-                            float r = ccGetDircPL(pos);
-                            pos[0] = -200.0f * sinf(r);
-                            pos[1] = 200.0f * cosf(r);
-                            ccTransPosP2W(pos, pos);
-                            sceVu0CopyVector(ch->pos, pos);
+                            sceVu0FVECTOR tp;
+                            sceVu0CopyVector(tp, ch->pos);
+                            float td = ccGetDircPL(tp);
+                            tp[0] = -200.0f * sinf(td);
+                            tp[1] = 200.0f * cosf(td);
+                            ccTransPosP2W(tp, tp);
+                            sceVu0CopyVector(ch->pos, tp);
                         }
                         break;
                     }
@@ -4439,23 +4446,23 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     ch = (ccSpcChar*)PartyMemberOf(&ccPartyManager, -eos->code);
                 }
                 if (ch) {
-                    ccChar* tp = 0;
+                    ccChar* tch = 0;
                     int t = 1 << eos->typet;
                     if (t & 4) {
-                        tp = GetSpc(eos->codet);
+                        tch = GetSpc(eos->codet);
                     }
                     else if (t & 0x18) {
-                        tp = GetNpc(eos->codet);
+                        tch = GetNpc(eos->codet);
                     }
                     else if (t & 0x60) {
-                        tp = GetEnemy(eos->codet);
+                        tch = GetEnemy(eos->codet);
                     }
-                    if (tp) {
-                        sceVu0FVECTOR pos0;
-                        sceVu0FVECTOR pos1;
-                        sceVu0CopyVector(pos0, ch->pos);
-                        sceVu0CopyVector(pos1, tp->pos);
-                        float r = ccGetDirc(pos0, pos1);
+                    if (tch) {
+                        sceVu0FVECTOR pos;
+                        sceVu0FVECTOR post;
+                        sceVu0CopyVector(pos, ch->pos);
+                        sceVu0CopyVector(post, tch->pos);
+                        float dirc = ccGetDirc(pos, post);
                         if (eos->chg) {
                             if (eos->chg == 1) {
                                 ch->ai->gRotSp = 64;
@@ -4463,10 +4470,10 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                             else {
                                 ch->ai->gRotSp = eos->chg;
                             }
-                            ch->ai->gDeg = RAD2DEG(r);
+                            ch->ai->gDeg = RAD2DEG(dirc);
                         }
                         else {
-                            ch->ai->SetDircZ(RAD2DEG(r));
+                            ch->ai->SetDircZ(RAD2DEG(dirc));
                         }
                     }
                 }
