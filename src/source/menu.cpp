@@ -43,6 +43,7 @@ extern ccMenuList menuList[89];
 extern ccFileList flGtHackMenu;
 extern int compulsionGameOver;
 extern char* dialogOnOff;
+extern char* fountainMenuHelp[];
 extern char* getTrapMenuStr;
 extern char* getSkillMenuStr;
 extern char* dialogDefault;
@@ -128,6 +129,11 @@ static inline void OpenInfo1(char* m0)
 static inline void OpenInfo2(char* m0, char* m1)
 {
     ccMsg->OpenInfo(m0, m1, 0, 0, -1, -1);
+}
+
+static inline void OpenInfo3(char* m0, char* m1, char* m2, int grp, int msgnum)
+{
+    ccMsg->OpenInfo(m0, m1, m2, 0, grp, msgnum);
 }
 
 static inline void ChangeInfo2(char* m0, char* m1)
@@ -1581,7 +1587,52 @@ void ccMenuCtrl::ItemIdolMenu()
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TimeIdolMenu__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", FountainMenu__10ccMenuCtrlFv);
+// Asks whether to throw an item into the spring.
+void ccMenuCtrl::FountainMenu()
+{
+    ccMenuList* ml;
+    char* strH;
+    int i;
+
+    ml = &menuList[menu];
+    switch (proccess) {
+    case 0:
+        bgStatus = 1;
+        cmndTargetFix = 1;
+        ccChangeCmndTarget(0);
+        strH = fountainMenuHelp[0];
+        OpenInfo3(ccKanjiStrSeparate(strH, 0), ccKanjiStrSeparate(strH, 1), ccKanjiStrSeparate(strH, 2), -20, 0);
+        SetKanji(menuKanji, dialogDefault);
+        ml->select = 0;
+        proccess++;
+        break;
+    case 1:
+        Select(0, 0, 0);
+        i = OkCancelPush();
+        if (i == saveData->assignPADok) {
+            ccMsg->Close();
+            ccEvVoiceStop();
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            if (ml->select == 1) {
+                cmndTargetFix = 0;
+                CloseMenu();
+            }
+            else {
+                ChangeMenu(41);
+            }
+        }
+        else if (i == saveData->assignPADcancel) {
+            ccMsg->Close();
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            cmndTargetFix = 0;
+            ccEvVoiceStop();
+            CloseMenu();
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", FountainMenu2__10ccMenuCtrlFv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit14442);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", FountainMenu3__10ccMenuCtrlFv);
