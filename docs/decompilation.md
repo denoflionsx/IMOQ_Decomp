@@ -3041,7 +3041,7 @@ overwriting the start of the adjacent fountain records.
 ### Boss effect integration
 
 `source/bosseff.cpp` reconstructs all 214 native bodies. Its partial integration
-links 202 compiler-exact functions and retains 12 guarded drafts. Both the raw
+links 203 compiler-exact functions and retains 11 guarded drafts. Both the raw
 compiler comparison and the mwccgap placeholder compilation preserve the matches.
 The 72-entry cinema-name table and its strings are source-owned with relocatable
 pointers. Cinema setup also owns its three field-specific CCS names. The remaining
@@ -3065,7 +3065,8 @@ parameter/local records. The thunder constructor retains the particle setup's
 
 The eruption, death-effect, and automatic-ring factories use scoped
 `inline_depth(4)` settings to expand their constructors.
-`ccBossEffLightBallShockCreate` uses depth 6 for its nested ring construction.
+`ccBossEffWaveShockCreate` and `ccBossEffLightBallShockCreate` use depths 5 and 6
+for their nested effect construction.
 `ccEffSamonRing::SetEnyFlg` is an inferred setter; its name is ours. The recovered
 model selector and wave factory share the assembly-owned asset-name pool through
 relocatable literal symbols.
