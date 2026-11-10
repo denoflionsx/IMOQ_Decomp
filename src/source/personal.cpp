@@ -85,6 +85,9 @@ extern char* openTrapBoxMessages[];
 extern char* gratsLevelUpMessages[];
 extern char* openTreasureBoxMessages[];
 extern char* walkingTalkMessages[][3];
+extern char* smallDamagedMessages[][3];
+extern char* damagedMessages[][3];
+extern char* fatalDamagedMessages[][3];
 extern char* poisonCurseMessages[];
 extern char* paralysisSleepMessages[];
 extern char* charmConfusionMessages[];
@@ -234,6 +237,12 @@ inline int ccEnemy::CountSkillType(int type)
 static inline int MsgID(ccAI* a)
 {
     return a->sysMsg.id;
+}
+
+// Finds a queued message of class n addressed to r.
+static inline ccAISysMsg* SearchMsg(unsigned int n, unsigned short r)
+{
+    return ccAISys->SearchMessage(n, r);
 }
 
 static inline ccDummyPosChunk* NaviPoint(char* name)
@@ -3839,7 +3848,50 @@ void ccAI::ChatMessageEnteredTown()
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageChatCmdAccept__4ccAIFi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageDamage__4ccAIFi);
+// Comments on every third hit taken. When the hit leaves HP under a third, schedules the delayed
+// 0x10016 note to itself; a light hit cancels it.
+void ccAI::ChatMessageDamage(int dmg)
+{
+    ccSpcChar* bp;
+    int fatal;
+    int small;
+    int max;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (++dmgMsgCnt > 2) {
+        dmgMsgCnt = 0;
+    }
+    if (bp->partyFlag == 1 && dmgMsgCnt == 0) {
+        max = bp->maxHP;
+        fatal = max / 3;
+        small = max / 100;
+        if (small <= 0) {
+            small = 1;
+        }
+        if (dmg > fatal) {
+            if ((rand() >> 3) & 1) {
+                ChatMessage(fatalDamagedMessages[MessageIndex()][(rand() >> 3) % 3], 0, 0, 0);
+            }
+        }
+        else if (dmg < small && max > 30) {
+            if ((rand() >> 3) & 1) {
+                ChatMessage(smallDamagedMessages[MessageIndex()][(rand() >> 3) % 3], 0, 0, 0);
+            }
+        }
+        else if (dmg > 9 && ((rand() >> 3) & 1)) {
+            ChatMessage(damagedMessages[MessageIndex()][(rand() >> 3) % 3], 0, 0, 0);
+        }
+    }
+    max = bp->maxHP;
+    if (bp->HP - dmg < max / 3 && !(CheckSkillMask() & 4)) {
+        if (!SearchMsg(0x10000, sysMsg.id)) {
+            ccAISysMsgSendP(0x10016, -1, MsgID(this), MsgID(this), 0, (rand() >> 3) % 4 * 11, -1, bodyPtr);
+        }
+    }
+    else if (bp->HP - dmg > bp->HP / 2 || (CheckSkillMask() & 4)) {
+        DeleteDelay(0x10016, sysMsg.id, sysMsg.id);
+    }
+}
 // Comments on every third hit dealt: a guarded attribute, or how large the damage was.
 void ccAI::ChatMessageAttack(ccChar* tp, int dmg, int sid)
 {
