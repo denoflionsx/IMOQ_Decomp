@@ -512,6 +512,6 @@ segments:
   - {start: 0x2fa080, type: .bss, vram: 0x730310, name: source/party}
   - {start: 0x2fa080, type: .bss, vram: 0x730330, name: source/spc}
   - {start: 0x2fa080, type: .bss, vram: 0x730560, name: source/world}
-  - {start: 0x2fa080, type: bss, vram: 0x730590, name: source/dungeon}
+  - {start: 0x2fa080, type: .bss, vram: 0x730590, name: source/dungeon}
   - {start: 0x2fa080, type: .bss, vram: 0x7305a0, name: source/tobj}
 - [0x2fa080]

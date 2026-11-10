@@ -756,45 +756,19 @@ extern char* DungeonName2[20];
 extern ccLayer* fontLayer;
 extern ccChunkIndex nullTexIndex;
 extern ccChunkIndex nullClutIndex;
-#ifdef NON_MATCHING
 extern float dungeonFog[36];
-#endif
-#ifdef NON_MATCHING
 extern float dungeonFog_TEX[36];
-#endif
-#ifdef NON_MATCHING
 extern float dungeonFog_C1[36];
-#endif
-#ifdef NON_MATCHING
 extern float dungeonFog_C2[36];
-#endif
-#ifdef NON_MATCHING
 extern float dungeonFog_TEX_C1[36];
-#endif
-#ifdef NON_MATCHING
 extern float dungeonFog_TEX_C2[36];
-#endif
-#ifdef NON_MATCHING
 extern float dungeonFog_hacked[36];
-#endif
-#ifdef NON_MATCHING
 extern float dungeonFog_hacked_C1[36];
-#endif
-#ifdef NON_MATCHING
 extern float dungeonFog_hacked_C2[36];
-#endif
-#ifdef NON_MATCHING
 extern float dungeonFog_hacked_TEX[36];
-#endif
-#ifdef NON_MATCHING
 extern float dungeonFog_hacked_TEX_C1[36];
-#endif
-#ifdef NON_MATCHING
 extern float dungeonFog_hacked_TEX_C2[36];
-#endif
-#ifdef NON_MATCHING
 extern float dungeonFog_forest[36];
-#endif
 extern const unsigned char D0001_gim[];
 extern const unsigned char D0001_room[];
 extern const unsigned char D0021_gim[];
@@ -2133,19 +2107,84 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D124_gim);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D125_room);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D125_gim);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", levelstr);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", dungeonFog);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", dungeonFog_TEX);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", dungeonFog_C1);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", dungeonFog_C2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", dungeonFog_TEX_C1);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", dungeonFog_TEX_C2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", dungeonFog_hacked);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", dungeonFog_hacked_C1);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", dungeonFog_hacked_C2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", dungeonFog_hacked_TEX);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", dungeonFog_hacked_TEX_C1);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", dungeonFog_hacked_TEX_C2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", dungeonFog_forest);
+float dungeonFog[36] = {
+    0.0f, 10.0f, 15.0f, 200.0f, 4000.0f, 80.0f, 55.0f, 75.0f, 80.0f,
+    10.0f, 80.0f, 120.0f, 0.0f, 4000.0f, 50.0f, 50.0f, 60.0f, 70.0f,
+    10.0f, 10.0f, 20.0f, 0.0f, 5000.0f, 80.0f, 60.0f, 60.0f, 80.0f,
+    100.0f, 0.0f, 120.0f, 0.0f, 4000.0f, 60.0f, 90.0f, 30.0f, 120.0f,
+};
+float dungeonFog_TEX[36] = {
+    0.0f, 30.0f, 20.0f, 200.0f, 7000.0f, 100.0f, 50.0f, 60.0f, 60.0f,
+    30.0f, 5.0f, 10.0f, 0.0f, 4000.0f, 60.0f, 80.0f, 60.0f, 30.0f,
+    40.0f, 10.0f, 0.0f, 200.0f, 4000.0f, 60.0f, 80.0f, 30.0f, 30.0f,
+    15.0f, 15.0f, 5.0f, 200.0f, 5000.0f, 85.0f, 50.0f, 70.0f, 40.0f,
+};
+float dungeonFog_C1[36] = {
+    0.0f, 10.0f, 30.0f, 300.0f, 3000.0f, 80.0f, 40.0f, 50.0f, 60.0f,
+    45.0f, 35.0f, 10.0f, 0.0f, 3000.0f, 75.0f, 50.0f, 40.0f, 20.0f,
+    0.0f, 20.0f, 20.0f, 0.0f, 4000.0f, 90.0f, 50.0f, 55.0f, 60.0f,
+    0.0f, 5.0f, 15.0f, 0.0f, 5000.0f, 80.0f, 50.0f, 60.0f, 70.0f,
+};
+float dungeonFog_C2[36] = {
+    30.0f, 20.0f, 10.0f, 300.0f, 4000.0f, 70.0f, 50.0f, 40.0f, 10.0f,
+    35.0f, 20.0f, 40.0f, 0.0f, 3000.0f, 75.0f, 40.0f, 20.0f, 60.0f,
+    10.0f, 20.0f, 30.0f, 0.0f, 4000.0f, 70.0f, 20.0f, 40.0f, 50.0f,
+    20.0f, 45.0f, 45.0f, 200.0f, 4000.0f, 80.0f, 20.0f, 60.0f, 50.0f,
+};
+float dungeonFog_TEX_C1[36] = {
+    40.0f, 20.0f, 40.0f, 300.0f, 6000.0f, 90.0f, 50.0f, 20.0f, 60.0f,
+    40.0f, 50.0f, 100.0f, 0.0f, 4000.0f, 60.0f, 40.0f, 40.0f, 70.0f,
+    30.0f, 10.0f, 40.0f, 0.0f, 5000.0f, 80.0f, 50.0f, 40.0f, 80.0f,
+    30.0f, 60.0f, 60.0f, 0.0f, 5000.0f, 80.0f, 30.0f, 80.0f, 60.0f,
+};
+float dungeonFog_TEX_C2[36] = {
+    20.0f, 20.0f, 30.0f, 300.0f, 3000.0f, 80.0f, 40.0f, 30.0f, 70.0f,
+    40.0f, 60.0f, 20.0f, 0.0f, 2000.0f, 60.0f, 40.0f, 60.0f, 30.0f,
+    35.0f, 15.0f, 45.0f, 200.0f, 4000.0f, 70.0f, 50.0f, 10.0f, 40.0f,
+    40.0f, 15.0f, 45.0f, 200.0f, 4000.0f, 75.0f, 40.0f, 20.0f, 60.0f,
+};
+float dungeonFog_hacked[36] = {
+    0.0f, 10.0f, 30.0f, 200.0f, 4000.0f, 80.0f, 35.0f, 75.0f, 100.0f,
+    0.0f, 80.0f, 140.0f, 0.0f, 4000.0f, 50.0f, 30.0f, 60.0f, 90.0f,
+    10.0f, 20.0f, 20.0f, 0.0f, 5000.0f, 80.0f, 20.0f, 50.0f, 60.0f,
+    80.0f, 20.0f, 120.0f, 0.0f, 4000.0f, 60.0f, 60.0f, 50.0f, 120.0f,
+};
+float dungeonFog_hacked_C1[36] = {
+    0.0f, 10.0f, 30.0f, 200.0f, 4000.0f, 80.0f, 35.0f, 75.0f, 100.0f,
+    0.0f, 80.0f, 140.0f, 0.0f, 4000.0f, 50.0f, 30.0f, 60.0f, 90.0f,
+    10.0f, 20.0f, 20.0f, 0.0f, 5000.0f, 80.0f, 20.0f, 50.0f, 60.0f,
+    80.0f, 20.0f, 120.0f, 0.0f, 4000.0f, 60.0f, 60.0f, 50.0f, 120.0f,
+};
+float dungeonFog_hacked_C2[36] = {
+    0.0f, 10.0f, 30.0f, 200.0f, 4000.0f, 80.0f, 35.0f, 75.0f, 100.0f,
+    0.0f, 80.0f, 140.0f, 0.0f, 4000.0f, 50.0f, 30.0f, 60.0f, 90.0f,
+    10.0f, 20.0f, 20.0f, 0.0f, 5000.0f, 80.0f, 20.0f, 50.0f, 60.0f,
+    80.0f, 20.0f, 120.0f, 0.0f, 4000.0f, 60.0f, 60.0f, 50.0f, 120.0f,
+};
+float dungeonFog_hacked_TEX[36] = {
+    0.0f, 30.0f, 40.0f, 200.0f, 7000.0f, 100.0f, 35.0f, 55.0f, 60.0f,
+    60.0f, 50.0f, 120.0f, 0.0f, 4000.0f, 60.0f, 30.0f, 20.0f, 60.0f,
+    10.0f, 20.0f, 25.0f, 200.0f, 4000.0f, 60.0f, 20.0f, 45.0f, 50.0f,
+    40.0f, 70.0f, 100.0f, 200.0f, 5000.0f, 85.0f, 30.0f, 70.0f, 90.0f,
+};
+float dungeonFog_hacked_TEX_C1[36] = {
+    0.0f, 30.0f, 40.0f, 200.0f, 7000.0f, 100.0f, 35.0f, 55.0f, 60.0f,
+    60.0f, 50.0f, 120.0f, 0.0f, 4000.0f, 60.0f, 30.0f, 20.0f, 60.0f,
+    10.0f, 20.0f, 25.0f, 200.0f, 4000.0f, 60.0f, 20.0f, 45.0f, 50.0f,
+    40.0f, 70.0f, 100.0f, 200.0f, 5000.0f, 85.0f, 30.0f, 70.0f, 90.0f,
+};
+float dungeonFog_hacked_TEX_C2[36] = {
+    0.0f, 30.0f, 40.0f, 200.0f, 7000.0f, 100.0f, 35.0f, 55.0f, 60.0f,
+    60.0f, 50.0f, 120.0f, 0.0f, 4000.0f, 60.0f, 30.0f, 20.0f, 60.0f,
+    10.0f, 20.0f, 25.0f, 200.0f, 4000.0f, 60.0f, 20.0f, 45.0f, 50.0f,
+    40.0f, 70.0f, 100.0f, 200.0f, 5000.0f, 85.0f, 30.0f, 70.0f, 90.0f,
+};
+float dungeonFog_forest[36] = {
+    60.0f, 100.0f, 110.0f, 1000.0f, 7000.0f, 75.0f, 50.0f, 70.0f, 70.0f,
+    15.0f, 10.0f, 20.0f, 1000.0f, 5000.0f, 80.0f, 100.0f, 60.0f, 40.0f,
+    40.0f, 30.0f, 40.0f, 0.0f, 3000.0f, 90.0f, 30.0f, 10.0f, 50.0f,
+    50.0f, 70.0f, 80.0f, 1000.0f, 5000.0f, 80.0f, 40.0f, 50.0f, 70.0f,
+};
 EDITDUNGEON EditDungeon[88] = {
     { 14, 0, (ROOMDATA*)D0001_room, 10, (GIMMICKDATA*)D0001_gim, 15 },  { 17, 0, (ROOMDATA*)D0021_room, 20, (GIMMICKDATA*)D0021_gim, 10 },
     { 18, 0, (ROOMDATA*)D0031_room, 38, (GIMMICKDATA*)D0031_gim, 10 },  { 19, 0, (ROOMDATA*)D0041_room, 17, (GIMMICKDATA*)D0041_gim, 5 },
@@ -2726,21 +2765,47 @@ unsigned char FOOT::CheckDirection(int level, MAP_INFO (*RealMap)[80][80])
     return d;
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2020_696510);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2187_696520);
-#ifdef NON_MATCHING
+// Sets the frame clear color, as in areab0. Inferred inline API; the name is ours.
+static inline void SetBgColor(ccSystem* sys, unsigned int color)
+{
+    sys->bgColor = color & 0xFFFFFF;
+    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
+}
+
+// Looks up the edited dungeon for an event area and entry code. Inferred inline API; the name is ours.
+static inline EDITDUNGEON* FindEditDungeon(int val, int idx)
+{
+    int i;
+
+    if (worldman->GetFieldType() == 4 && idx == 0) {
+        return 0;
+    }
+    if (val) {
+        for (i = 0; i < sizeof(EditDungeon) / sizeof(EditDungeon[0]); i++) {
+            if (val == EditDungeon[i].evNumber && idx == EditDungeon[i].index) {
+                return &EditDungeon[i];
+            }
+        }
+    }
+    return 0;
+}
+
+// Layer setters for the map masks and the font. Inferred inline APIs; the names are ours.
+static inline void SetMaskLayer(ccMask* m, ccLayer* l)
+{
+    m->layer = l;
+}
+
+static inline void SetKanjiLayer(ccKanji* k, ccLayer* l)
+{
+    k->layer = l;
+}
+
 DUNGEON::DUNGEON(int c)
 {
     int i;
     int j;
     int k;
-    sceVu0FVECTOR amb;
-    int r;
-    int g;
-    int b;
-    sceVu0FVECTOR color;
-    sceVu0FVECTOR rot;
-    ccTexChunk* texc;
 
     roomEnterFlag = 1;
     mapHideFlag = 0;
@@ -2751,29 +2816,26 @@ DUNGEON::DUNGEON(int c)
     doorAnm = 0;
     lakeFlag = 0;
     isEventArea = worldman->GetEventAreaNumber();
-    if (isEventArea && worldman->GetFieldType() == 4 && c == 0) {
+    if (isEventArea && worldman->GetFieldType() == 4 && !c) {
         isEventArea = 0;
     }
     clutAnm = 0;
     tree = 0;
-    amb[0] = 0.2f;
-    amb[1] = 0.2f;
-    amb[2] = 0.2f;
-    amb[3] = 1.0f;
+    sceVu0FVECTOR amb = { 0.2f, 0.2f, 0.2f, 1.0f };
     level = 0;
     blockObject = 0;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < 3; ++i) {
         water[i] = 0;
     }
-    for (i = 0; i < 20; i++) {
+    for (i = 0; i < 20; ++i) {
         leaf[i] = 0;
     }
     directLight = 0;
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < 32; ++i) {
         roomlight[i] = 0;
     }
     gimPos = new GIMPOS[750];
-    for (i = 0; i < 750; i++) {
+    for (i = 0; i < 750; ++i) {
         gimPos[i].type = -1;
     }
     type = worldman->GetDungeonType();
@@ -2783,13 +2845,11 @@ DUNGEON::DUNGEON(int c)
     else {
         ccs = ccStream::GetCCSAdrs(DungeonName[worldman->GetDungeonType() * 2 + 1]);
     }
-    for (i = 0; i < 64; i++) {
+    for (i = 0; i < 64; ++i) {
         clut0[i] = 0;
         clut1[i] = 0;
     }
-    switch (type) {
-    case 8:
-    case 9:
+    if (type == 8 || type == 9) {
         switch (worldman->GetBG()) {
         case 1:
             SetClutList("c1");
@@ -2801,21 +2861,24 @@ DUNGEON::DUNGEON(int c)
             SetClutList("c3");
             break;
         }
-        break;
-    case 3:
-    case 2:
-    case 1:
-    case 0:
-        if (worldman->clutType == 3) {
-            SetClutList("c1");
+    }
+    else {
+        switch (type) {
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+            if (worldman->clutType == 3) {
+                SetClutList("c1");
+            }
+            if (worldman->clutType == 4) {
+                SetClutList("c2");
+            }
+            break;
         }
-        if (worldman->clutType == 4) {
-            SetClutList("c2");
-        }
-        break;
     }
     ishack = worldman->hackFlag;
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < 10; ++i) {
         object[i] = 0;
         anmobj[i] = 0;
         anmobj2[i] = 0;
@@ -2825,11 +2888,11 @@ DUNGEON::DUNGEON(int c)
     center[1] = 0.0f;
     kanji[0] = ccInitKanji(16, 0);
     kanji[0]->ctrl |= 0x10;
-    kanji[0]->layer = fontLayer;
+    SetKanjiLayer(kanji[0], fontLayer);
     fog = 0;
     fogParam = dungeonFog;
     fogIndex = 0;
-    if (worldman->clutType == 2 && worldman->texType == 0) {
+    if (worldman->clutType == 2 && !worldman->texType) {
         if (type == 8 || type == 9) {
             fogParam = dungeonFog_forest;
             fogIndex = worldman->GetBG();
@@ -2843,7 +2906,7 @@ DUNGEON::DUNGEON(int c)
             fogIndex = type;
         }
     }
-    if (worldman->clutType == 3 && worldman->texType == 0) {
+    if (worldman->clutType == 3 && !worldman->texType) {
         if (type == 8 || type == 9) {
             fogParam = dungeonFog_forest;
             fogIndex = worldman->GetBG();
@@ -2857,7 +2920,7 @@ DUNGEON::DUNGEON(int c)
             fogIndex = type;
         }
     }
-    if (worldman->clutType == 4 && worldman->texType == 0) {
+    if (worldman->clutType == 4 && !worldman->texType) {
         if (type == 8 || type == 9) {
             fogParam = dungeonFog_forest;
             fogIndex = worldman->GetBG();
@@ -2913,22 +2976,20 @@ DUNGEON::DUNGEON(int c)
             fogIndex = type;
         }
     }
-    r = fogParam[fogIndex * 9];
-    g = fogParam[fogIndex * 9 + 1];
-    b = fogParam[fogIndex * 9 + 2];
+    int r = fogParam[fogIndex * 9];
+    int g = fogParam[fogIndex * 9 + 1];
+    int b = fogParam[fogIndex * 9 + 2];
     amb[0] = fogParam[fogIndex * 9 + 6] / 255.0f;
     amb[1] = fogParam[fogIndex * 9 + 7] / 255.0f;
     amb[2] = fogParam[fogIndex * 9 + 8] / 255.0f;
-    fog = r | (b << 16) | (g << 8);
+    fog = (b << 16) | (g << 8) | r;
     cc3d->SetFog(fogParam[fogIndex * 9 + 3], fogParam[fogIndex * 9 + 4], 0.0f, fogParam[fogIndex * 9 + 5], fog);
-    ccSys->bgColor = fog & 0xFFFFFF;
-    *(unsigned long*)&ccSys->db.clear0.rgbaq = *(unsigned long*)&ccSys->db.clear1.rgbaq =
-        (unsigned long)(ccSys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
+    SetBgColor(ccSys, fog);
     cc3d->SetAmbient(amb);
     worldman->mapLayer = new ccLayer(50, 0);
     worldman->mapLayer->SetFrame(340.0f, 28.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
     map1 = new ccMask(50, 5);
-    map1->layer = worldman->mapLayer;
+    SetMaskLayer(map1, worldman->mapLayer);
     if (worldman->texType == 1) {
         map1->SetTex(DungeonName2[worldman->GetDungeonType() * 2 + 1], "TEX_xdsmap01", 1);
     }
@@ -2936,7 +2997,7 @@ DUNGEON::DUNGEON(int c)
         map1->SetTex(DungeonName[worldman->GetDungeonType() * 2 + 1], "TEX_xdsmap01", 1);
     }
     map = new ccMask(2, 0);
-    map->layer = worldman->mapLayer;
+    SetMaskLayer(map, worldman->mapLayer);
     if (worldman->texType == 1) {
         map->SetTex(DungeonName2[worldman->GetDungeonType() * 2 + 1], "TEX_xdsmap01", 1);
     }
@@ -2944,7 +3005,7 @@ DUNGEON::DUNGEON(int c)
         map->SetTex(DungeonName[worldman->GetDungeonType() * 2 + 1], "TEX_xdsmap01", 1);
     }
     map2 = new ccMask(2, 0);
-    map2->layer = worldman->mapLayer;
+    SetMaskLayer(map2, worldman->mapLayer);
     if (worldman->texType == 1) {
         map2->SetTex(DungeonName2[worldman->GetDungeonType() * 2 + 1], "TEX_xdsmap02", 1);
     }
@@ -2952,65 +3013,52 @@ DUNGEON::DUNGEON(int c)
         map2->SetTex(DungeonName[worldman->GetDungeonType() * 2 + 1], "TEX_xdsmap02", 1);
     }
     map3 = new ccMask(50, 5);
-    map3->layer = worldman->mapLayer;
+    SetMaskLayer(map3, worldman->mapLayer);
     map3->SetTex("xallow0", "TEX_xallow0", 1);
-    for (i = 0; i < 10; i++) {
-        UpRoom[i] = 15;
-        DownRoom[i] = 15;
+    for (k = 0; k < 10; ++k) {
+        UpRoom[k] = 15;
+        DownRoom[k] = 15;
     }
-    for (i = 0; i < 10; i++) {
-        for (j = 0; j < 15; j++) {
+    for (i = 0; i < 10; ++i) {
+        for (j = 0; j < 15; ++j) {
             animIdx[i][j].info = 0;
             flag[i][j] = 0;
             room[i][j] = 0;
             minimap[i][j].flag = 0;
         }
     }
-    for (i = 0; i < 10; i++) {
-        for (j = 0; j < 80; j++) {
-            for (k = 0; k < 80; k++) {
-                realmap[i][j][k].d = 0;
-                realmap[i][j][k].next = 15;
-                realmap[i][j][k].here = 15;
+    for (k = 0; k < 10; ++k) {
+        for (i = 0; i < 80; ++i) {
+            for (j = 0; j < 80; ++j) {
+                realmap[k][i][j].d = 0;
+                realmap[k][i][j].next = 15;
+                realmap[k][i][j].here = 15;
             }
         }
     }
-    for (i = 0; i < 150; i++) {
+    for (i = 0; i < 150; ++i) {
         roomdata[i].floor = 10;
     }
-    edit = 0;
-    if (!(worldman->GetFieldType() == 4 && code == 0)) {
-        if (worldman->eventAreaNumber) {
-            for (i = 0; i < sizeof(EditDungeon) / sizeof(EditDungeon[0]); i++) {
-                if (worldman->eventAreaNumber == EditDungeon[i].evNumber && code == EditDungeon[i].index) {
-                    edit = &EditDungeon[i];
-                    break;
-                }
-            }
-        }
-    }
+    edit = FindEditDungeon(worldman->eventAreaNumber, code);
     if (edit) {
-        for (i = 0; i < edit->roomnum; i++) {
+        for (i = 0; i < edit->roomnum; ++i) {
             memcpy(&roomdata[i], &edit->roomname[i], sizeof(ROOMDATA));
         }
     }
-    color[0] = 0.7f;
-    color[1] = 0.7f;
-    color[2] = 0.7f;
-    color[3] = 0.0f;
-    memset(rot, 0, sizeof(rot));
+    sceVu0FVECTOR color = { 0.7f, 0.7f, 0.7f, 0.0f };
+    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 0.0f };
     rot[0] = -0.8f;
     rot[1] = 0.0f;
     rot[2] = -0.6f;
     envLight[0] = new ccDistantLight;
     sceVu0CopyVector(envLight[0]->color, color);
     envLight[0]->SetMatrix_RotZYX(rot);
-    cc3d->lightGrp.AddGrp(envLight[0]);
+    AddLight(envLight[0]);
     worldman->SetLightDirection(envLight[0]);
-    for (i = 0; i < 10; i++) {
-        for (j = 0; j < 200; j++) {
-            for (k = 0; k < 200; k++) {
-                smallmap[i][k][j] = 0;
+    for (k = 0; k < 10; ++k) {
+        for (j = 0; j < 200; ++j) {
+            for (i = 0; i < 200; ++i) {
+                smallmap[k][i][j] = 0;
             }
         }
     }
@@ -3022,8 +3070,9 @@ DUNGEON::DUNGEON(int c)
     desc.mipmap = 0;
     desc.pos[0].x = 896;
     desc.pos[0].y = 0;
-    texChunk = new ccTexChunk(&nullTexIndex, &nullClutIndex, &desc);
-    for (i = 0; i < 4; i++) {
+    ccTexChunk* texc = new ccTexChunk(&nullTexIndex, &nullClutIndex, &desc);
+    texChunk = texc;
+    for (i = 0; i < 4; ++i) {
         door[i] = 0;
     }
     worldman->specialRoom = -1;
@@ -3032,7 +3081,7 @@ DUNGEON::DUNGEON(int c)
     BG[2] = 0;
     BG[3] = 0;
     BG[4] = 0;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < 5; ++i) {
         firefly[i] = 0;
     }
     if (type == 8) {
@@ -3106,16 +3155,13 @@ DUNGEON::DUNGEON(int c)
         BG[3]->SetFogSw(0);
         BG[4]->SetFogSw(0);
     }
-    for (i = 0; i < 60; i++) {
+    for (i = 0; i < 60; ++i) {
         fire[i] = 0;
     }
     if (type == 9) {
         objTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj", 0);
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", __ct__7DUNGEONFi);
-#endif
 
 DUNGEON::~DUNGEON()
 {
