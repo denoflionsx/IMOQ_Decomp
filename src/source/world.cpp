@@ -10,6 +10,12 @@
 #include "system/libcc3d.h"
 #include "system/libccs2.h"
 
+class NAME_TABLE {
+public:
+    /* 0x00 */ char** p;
+    /* 0x04 */ int num;
+}; /* size 0x8 */
+
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawKeyObjectOnMiniMap__5WORLDFiiPiPif);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawSubObjectOnMiniMap__5WORLDFiiPiPif);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawLakeOnMiniMap__5WORLDFiiPiPi);
@@ -1665,7 +1671,66 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", GetHeight__5WORLDFff);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetFood__5WORLDFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetSpecialObj__5WORLDFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetMagicCircle__5WORLDFv);
+#ifdef NON_MATCHING
+// Code matches, but SmallMeshName is still an asm placeholder and cannot also be declared here.
+extern NAME_TABLE SmallMeshName[11];
+
+void WORLD::SetCover()
+{
+    int i;
+    int j;
+    FCOVER* fc;
+    float xpos;
+    float ypos;
+    int x;
+    int y;
+    int t;
+    float z;
+
+    for (i = 0; i < 40; i++) {
+        for (j = 0; j < 40; j++) {
+            if (field->check2[i][j] != 1 && field->check3[i][j] == 0) {
+                t = fieldrand(4);
+                xpos = 1200.0f * i;
+                ypos = 1200.0f * j;
+                switch (t) {
+                case 0:
+                    y = 0;
+                    x = 0;
+                    xpos -= 300.0f;
+                    ypos -= 300.0f;
+                    break;
+                case 1:
+                    x = 1;
+                    y = 0;
+                    xpos += 300.0f;
+                    ypos -= 300.0f;
+                    break;
+                case 2:
+                    x = 0;
+                    y = 1;
+                    xpos -= 300.0f;
+                    ypos += 300.0f;
+                    break;
+                case 3:
+                    x = 1;
+                    y = 1;
+                    xpos += 300.0f;
+                    ypos += 300.0f;
+                    break;
+                }
+                z = GetHeight(xpos, ypos);
+                fc = new FCOVER;
+                fc->SetPosition(i, j, t, field, ccs, SmallMeshName[fieldType].p[fieldrand(SmallMeshName[fieldType].num)], z);
+                fcover[i][j] = fc;
+                field->SetSmallMESH(i * 2 + 1 + x, j * 2 + 1 + y, fcover[i][j]->model);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetCover__5WORLDFv);
+#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetDungeonEnter__5WORLDFiP13FOBJECT_TABLE);
 void WORLD::SetKeyObject(FOBJECT_TABLE* tbl, int loop)
 {
@@ -1878,7 +1943,61 @@ void WORLD::SetTreeObject(FOBJECT_TABLE* tbl, int loop)
         fobj[x][y] = fp;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetTreeObject_B__5WORLDFP13FOBJECT_TABLEi);
+void WORLD::SetTreeObject_B(FOBJECT_TABLE* tbl, int loop)
+{
+    FOBJECT* fp;
+    int i;
+    int j;
+    int x;
+    int y;
+    int cnt;
+    int len;
+    FOBJECT_INFO_TABLE* ptr;
+
+    cnt = 0;
+    for (i = 0; i < loop; i++) {
+        len = fieldrand(3) + 3;
+        while (1) {
+            x = fieldrand(40 - len);
+            y = fieldrand(39);
+            if (!field->CheckMount(x, y, x + len, y + 1) && !field->CheckArea(x, y, x + len, y + 1)) {
+                break;
+            }
+            cnt++;
+            if (cnt == 300) {
+                return;
+            }
+        }
+        field->Flat(x, y, len * 3, 3);
+        field->Hide(x, y, len, 1);
+        fp = new FOBJECT;
+        fp->type = 4;
+        fp->idx = fieldrand(2);
+        ptr = tbl->p;
+        ptr += fp->idx;
+        fp->SetPosition2(x, y, ptr->w, ptr->h, field, ccs, ptr->clumpname, ptr->anmname);
+        fp->wp[2] = 0.0f;
+        fobj[x][y] = fp;
+        for (j = 0; j < len - 2; j++) {
+            fp = new FOBJECT;
+            fp->type = 4;
+            fp->idx = fieldrand(2) + 2;
+            ptr = tbl->p;
+            ptr += fp->idx;
+            fp->SetPosition2(x + j + 1, y, ptr->w, ptr->h, field, ccs, ptr->clumpname, ptr->anmname);
+            fp->wp[2] = 0.0f;
+            fobj[x + j + 1][y] = fp;
+        }
+        fp = new FOBJECT;
+        fp->type = 4;
+        fp->idx = 4;
+        ptr = tbl->p;
+        ptr += fp->idx;
+        fp->SetPosition2(x + len - 1, y, ptr->w, ptr->h, field, ccs, ptr->clumpname, ptr->anmname);
+        fp->wp[2] = 0.0f;
+        fobj[x + len - 1][y] = fp;
+    }
+}
 void WORLD::SetHackFlag(int f)
 {
     isHacked = f;
