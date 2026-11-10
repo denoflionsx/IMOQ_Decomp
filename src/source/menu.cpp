@@ -7,6 +7,7 @@
 #define MENU_IMPL
 #define CCCHAR_CALC_REAL
 #include "source/menu.h"
+#include "source/boss.h"
 #include "source/calc.h"
 #include "source/camera.h"
 #define CCSAVEDATA_SOUND_ENV
@@ -16,6 +17,7 @@
 #include "source/ccSaveData.h"
 #include "source/common.h"
 #include "source/dtmenu.h"
+#include "source/enemy.h"
 #include "source/entctrl.h"
 #include "source/event.h"
 #include "source/filelib.h"
@@ -817,7 +819,205 @@ void ccMenuCtrl::ExceptionDisp()
         break;
     }
 }
+#ifdef NON_MATCHING
+// Draws a character's status icons five to a row, growing upwards: ailments, then lowered or
+// raised battle abilities and elements, then HP and SP regeneration.
+void ccMenuCtrl::ConditionIconDisp(ccChar* cmnd, float x, float y, int a)
+{
+    int n0;
+    int n1;
+    ccBattleAbility* bta;
+    ccAttribute* atr;
+    int i;
+    ccCondition* con;
+    ccSpcParam* sprm;
+    ccEnemyParam* eprm;
+    ccBossParam* bprm;
+
+    conIcon->SetTexPos(0, 0, 4);
+    SetScale(conIcon, 32.0f, 32.0f);
+    SetUV(conIcon, 32, 32);
+    conIcon->SetColor(7);
+    conIcon->SetAlpha(a);
+    n1 = 0;
+    con = &cmnd->condition;
+    bta = 0;
+    atr = 0;
+    if (cmnd->base->type & 7) {
+        sprm = (ccSpcParam*)cmnd->personality;
+        bta = &sprm->temp.battleAbility;
+        atr = &sprm->temp.attribute;
+    }
+    else if (cmnd->base->type & 0x60) {
+        eprm = (ccEnemyParam*)cmnd->personality;
+        bta = &eprm->temp.battleAbility;
+        atr = &eprm->temp.attribute;
+    }
+    else if (cmnd->base->type & 0x80) {
+        bprm = (ccBossParam*)cmnd->personality;
+        bta = &bprm->temp.battleAbility;
+        atr = &bprm->temp.attribute;
+    }
+    for (i = 0; i < 21; i++) {
+        n0 = -1;
+        switch (i) {
+        case 0:
+            if (con->poison) {
+                n0 = 0;
+            }
+            break;
+        case 1:
+            if (con->curse) {
+                n0 = 6;
+            }
+            break;
+        case 2:
+            if (con->paralysis) {
+                n0 = 1;
+            }
+            break;
+        case 3:
+            if (con->sleep) {
+                n0 = 5;
+            }
+            break;
+        case 4:
+            if (con->confusion) {
+                n0 = 4;
+            }
+            break;
+        case 5:
+            if (con->charm) {
+                n0 = 3;
+            }
+            break;
+        case 6:
+            if (con->speed) {
+                if (con->speedValue < 1.0f) {
+                    n0 = 2;
+                }
+                else if (con->speedValue > 1.0f) {
+                    n0 = 22;
+                }
+            }
+            break;
+        case 7:
+            if (bta->pAtk < 0) {
+                n0 = 7;
+            }
+            else if (bta->pAtk > 0) {
+                n0 = 23;
+            }
+            break;
+        case 8:
+            if (bta->pDef < 0) {
+                n0 = 8;
+            }
+            else if (bta->pDef > 0) {
+                n0 = 24;
+            }
+            break;
+        case 9:
+            if (bta->pHit < 0) {
+                n0 = 9;
+            }
+            else if (bta->pHit > 0) {
+                n0 = 25;
+            }
+            break;
+        case 10:
+            if (bta->mAtk < 0) {
+                n0 = 10;
+            }
+            else if (bta->mAtk > 0) {
+                n0 = 26;
+            }
+            break;
+        case 11:
+            if (bta->mDef < 0) {
+                n0 = 11;
+            }
+            else if (bta->mDef > 0) {
+                n0 = 27;
+            }
+            break;
+        case 12:
+            if (bta->mHit < 0) {
+                n0 = 12;
+            }
+            else if (bta->mHit > 0) {
+                n0 = 28;
+            }
+            break;
+        case 13:
+            if (atr->soil < 0) {
+                n0 = 13;
+            }
+            else if (atr->soil > 0) {
+                n0 = 29;
+            }
+            break;
+        case 14:
+            if (atr->water < 0) {
+                n0 = 14;
+            }
+            else if (atr->water > 0) {
+                n0 = 30;
+            }
+            break;
+        case 15:
+            if (atr->fire < 0) {
+                n0 = 15;
+            }
+            else if (atr->fire > 0) {
+                n0 = 31;
+            }
+            break;
+        case 16:
+            if (atr->wind < 0) {
+                n0 = 16;
+            }
+            else if (atr->wind > 0) {
+                n0 = 32;
+            }
+            break;
+        case 17:
+            if (atr->thunder < 0) {
+                n0 = 17;
+            }
+            else if (atr->thunder > 0) {
+                n0 = 33;
+            }
+            break;
+        case 18:
+            if (atr->dark < 0) {
+                n0 = 18;
+            }
+            else if (atr->dark > 0) {
+                n0 = 34;
+            }
+            break;
+        case 19:
+            if (con->regeneHP) {
+                n0 = 20;
+            }
+            break;
+        case 20:
+            if (con->regeneSP) {
+                n0 = 21;
+            }
+            break;
+        }
+        if (n0 != -1) {
+            conIcon->SetPos(x + (n1 % 5) * 32, y + (n1 / 5) * -32);
+            conIcon->MakePacket(n0, 1);
+            n1++;
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ConditionIconDisp__10ccMenuCtrlFP6ccCharffi);
+#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", FacePanelDisp__10ccMenuCtrlFffiiiiiiiii);
 // Class, level, experience and GP of character cnum; wf draws the frame behind them.
 void ccMenuCtrl::LevelDisp(float x, float y, int cnum, int wf)
