@@ -76,6 +76,7 @@ public:
 
 extern ccMenuList menuList[89];
 extern ccFileList flGtHackMenu;
+extern ccFileList flContMenu_378250;
 extern int compulsionGameOver;
 extern ccEvMsgData* evMsgTblM1[];
 extern ccEvMsgData* evMsgTblM1p[];
@@ -91,6 +92,8 @@ extern char* dialogOnOff;
 extern char* fountainNameStr;
 extern char* breedingMenuStr;
 extern char* shopStr;
+extern char* ctrlMenuHelp[];
+extern char* ctrlMenuStr;
 extern char* soundMenuStr;
 extern char* partyOutMenuInfo[];
 extern char* resetMenuInfo[];
@@ -134,6 +137,8 @@ ccSkillParam* ccGetSkillParam(int id);
 void fontOffFlip();
 char** ccCheckMenuFaceName(int n);
 static void ccThStrPartyDelete(void* t);
+// The main image has a function of the same name, so this one stays file-local.
+static void ccThControllerMenu(ccTscb* tsm);
 
 // Inferred inline API; the name is ours. The data entry under a list's cursor.
 static inline int SelectedEntry(ccMenuList* l)
@@ -364,6 +369,17 @@ static inline void SetScale(ccSprite* s, float x, float y)
 {
     s->sx = x;
     s->sy = y;
+}
+
+static inline void SetMsgPos(ccMessage* m, float x, float y)
+{
+    m->dx = x;
+    m->dy = y;
+}
+
+static inline void SetCamType(ccSaveData* sd, int t)
+{
+    sd->camType = t;
 }
 
 static inline char* TitleOf(ccMenuList* ml)
@@ -2430,8 +2446,84 @@ void ccMenuCtrl::LogoutMenu()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ControllerMenu__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ccThControllerMenu__FP6ccTscb_53D500);
+// Loads the controller diagram on its own thread, then picks a camera control type.
+void ccMenuCtrl::ControllerMenu()
+{
+    ccMenuList* ml;
+    ccStream* ccs;
+    char* str;
+    int i;
+
+    ml = &menuList[menu];
+    switch (proccess) {
+    case 0:
+        exceptionDisp = 0;
+        menuStatus = 3;
+        SetKanji(menuKanji, ctrlMenuStr);
+        ml->select = saveData->camType;
+        ml->index = ml->select;
+        proccess++;
+        break;
+    case 1:
+        tscb = ccStartThread((void (*)(void*))ccThControllerMenu, 0x22, 0x800);
+        tscb->SetParam(0, 1);
+        for (;;) {
+            if (!tscb->param[0]) {
+                ccDeleteThread(tscb);
+                break;
+            }
+            Disp();
+            ccBreathThread(1);
+        }
+        ccs = ccStream::GetCCSAdrs("xcontrol");
+        menuMask->SetTex("xcontrol", "TEX_xcontrol", 1);
+        menuStatus = 1;
+        exceptionDisp = 1;
+        str = ctrlMenuHelp[ml->index];
+        ChangeInfo2(ccKanjiStrSeparate(str, 0), ccKanjiStrSeparate(str, 1));
+        SetMsgPos(ccMsg, 39.0f, 444.0f);
+        proccess++;
+        break;
+    case 2:
+        Select(0, 0, 0);
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            ccMsg->Close();
+            menuStatus = 3;
+            proccess++;
+        }
+        else if (i == saveData->assignPADok) {
+            ml->index = ml->select;
+            SetCamType(saveData, ml->select);
+            setCameraCtrlType(ml->select);
+            str = ctrlMenuHelp[ml->index];
+            ChangeInfo2(ccKanjiStrSeparate(str, 0), ccKanjiStrSeparate(str, 1));
+            SetMsgPos(ccMsg, 39.0f, 444.0f);
+        }
+        break;
+    case 3:
+        if (!menuStatus) {
+            exceptionDisp = 0;
+            Disp();
+            ccBreathThread(1);
+            Disp();
+            ccBreathThread(1);
+            ccFileListDeleteOne(&flContMenu_378250);
+            BackMenu();
+        }
+        break;
+    }
+}
+static void ccThControllerMenu(ccTscb* tsm)
+{
+    tsm->mask |= 2;
+    tsm->name = "CONTROLLER LOAD";
+    ccLoadFLAddOne(&flContMenu_378250);
+    tsm->param[0] = 0;
+    for (;;) {
+        tsm->Breath(1);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ControllerMenuDisp__10ccMenuCtrlFv);
 void ccMenuCtrl::VibrationMenu()
 {
