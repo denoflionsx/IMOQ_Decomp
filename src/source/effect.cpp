@@ -6389,8 +6389,17 @@ void effSkillTornadeObjectPos(float* tpos, float* offset, float* v, int atr, int
     }
 }
 
-#ifdef NON_MATCHING
-// Retail colors the parameters in a different order.
+// Inferred inline APIs; the names are ours.
+static inline ccEff* TexOf(ccEffect* e)
+{
+    return static_cast<ccEff*>(e->effPtr);
+}
+
+static inline void SetOffset(ccEffect* e, float* o)
+{
+    sceVu0CopyVector(e->offset, o);
+}
+
 void effSkillTornadeObjPos(float* tpos, float* offset, float* v, int atr)
 {
     ccEffect* eff;
@@ -6399,10 +6408,12 @@ void effSkillTornadeObjPos(float* tpos, float* offset, float* v, int atr)
     int rn;
     int p1;
     int en;
+    int tn;
 
     rn = rand() >> 3;
     p1 = rn & 3;
-    switch (atr & 0xFC) {
+    tn = atr & 0xFC;
+    switch (tn) {
     case 0x4:
         en = p1 + 0x5C;
         s = 0.1f * (0.5f * ((rn >> 2) % 7 + 3));
@@ -6429,7 +6440,7 @@ void effSkillTornadeObjPos(float* tpos, float* offset, float* v, int atr)
         eff->rotSpeed[2] = rn & 0xF000;
         sceVu0ScaleVector(eff->scale, oneVector, s);
         if (atr & 0x30) {
-            tex = static_cast<ccEff*>(eff->effPtr);
+            tex = TexOf(eff);
             eff->texAnmPat = p1;
             tex->rotate = DEG2RAD((rand() >> 3) & 0xF100);
         }
@@ -6443,12 +6454,9 @@ void effSkillTornadeObjPos(float* tpos, float* offset, float* v, int atr)
             static_cast<ccClump*>(eff->effPtr)->SetFogSw(1);
             break;
         }
-        sceVu0CopyVector(eff->offset, offset);
+        SetOffset(eff, offset);
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effSkillTornadeObjPos__FPfPfPfi);
-#endif
 void effSkillTornadeThunderPos(float* tpos, int level)
 {
     ccEffect* eff;

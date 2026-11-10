@@ -3296,6 +3296,15 @@ aligned array type gives each spill a 16-byte slot, reproducing retail's frame s
 `effSmokeLeaf` sets the PRIM fog bit through `ccEff::SetPrim(GetPrim() & ~0x20 | 0x20)`;
 an unsigned-short bitfield view narrows the update to a byte access.
 
+`effSkillTornadeObjPos` keeps the debug records' `tn` (`atr & 0xFC`, switched on
+first) and reads the texture effect through a `TexOf` accessor, which leaves
+`tex` without a register as in retail. Its parameters' saved registers follow
+from spill cost: a use inside an inline expansion is weighted one level deeper,
+so copying `offset` through an inferred `SetOffset` inline raises that
+parameter's cost to the level of `v` and `atr`. The cheapest candidate is then
+`tpos`, the tie among the other three falls to the highest index, `atr`, and
+`offset` is colored with `v` as retail has it. The inline names are ours.
+
 ### Dungeon integration
 
 `source/dungeon.cpp` reconstructs all 54 native bodies. Its partial integration
