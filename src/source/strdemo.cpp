@@ -2533,6 +2533,8 @@ static void Func_str0301(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
+INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", fogOffObj$7632);
+#ifdef NON_MATCHING
 // Inferred inline API; the name is ours.
 static inline void SetDemoFog(ccStream* ccs, float fogNear, float fogFar)
 {
@@ -2573,6 +2575,9 @@ static void Func_str0350(ccTscb* tscb)
     delete ectrl;
     ccDeleteThread(tscb);
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0350__FP6ccTscb);
+#endif
 
 static void Func_str0305(ccTscb* tscb)
 {

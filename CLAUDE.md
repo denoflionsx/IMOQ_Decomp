@@ -10,7 +10,7 @@ This is a matching PS2 decompilation of USA SLUS_202.67. See
 - Keep untouched translation units as `asm`. Partially decompiled units may link C/C++ with `INCLUDE_ASM`/`INCLUDE_RODATA` fallbacks. Diff compiler-only objects so assembly fallbacks never count as recovered source; mark a unit complete only after removing its fallbacks.
 - Preserve names, types, scope, and declaration order supported by retail evidence. Keep unknown names until their purpose is established across callers and overlays.
 - Follow the code and comment style below; preserve matching when formatting.
-- Do not add volatile temporaries, emitted dummy functions, or absolute aliases for file-local data to force a match. Investigate compiler state separately from source.
+- Do not add volatile temporaries, dead initializers, self-assignments, emitted dummy functions, or absolute aliases for file-local data to force a match. Investigate compiler state separately from source.
 - Keep tool binaries, game files, generated dumps, and MQCompiler_Decomp.zip out of Git.
 - Prefer the standard tools installed by `tools/setup.py` over new project scripts.
 - Use the pinned, unmodified mwccgap for partial units. Keep compiler-only comparisons separate from assembly fallbacks, and inspect the placeholder compilation when compiler state changes.
@@ -67,7 +67,8 @@ foo_bar = func_83123456(
 1. Find the owning file in the YAML, the target assembly, and its symbols. Check nearby code and matching archives for similar functions.
 2. Build before editing to establish the current checksum status. Get the declarations, rodata ownership, and control flow right before chasing scheduling or registers.
 3. Before writing or revising each function, generate [m2c pseudocode with its type context](docs/decompilation.md#starting-a-function-with-m2c) and use it as the base. Recover context declarations from the headers and retail DWARF; correct inferred types and restore inline APIs before tuning code generation.
-4. Integrate, build, and diff the output.
+4. Integrate, build, and diff compiler-only and mwccgap placeholder objects. Both
+   must match before removing `NON_MATCHING` or crediting source progress.
 5. Check that the new code is actually linked.
 
 Distinguish persistent runtime-helper masks from within-TU allocator state; see the verified compiler observations in `docs/decompilation.md`. An earlier TU is not a general solution to compiler entropy.

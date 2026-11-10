@@ -3019,7 +3019,7 @@ overwriting the start of the adjacent fountain records.
 ### Boss effect integration
 
 `source/bosseff.cpp` reconstructs all 214 native bodies. Its partial integration
-links 200 compiler-exact functions and retains 14 guarded drafts. Both the raw
+links 199 compiler-exact functions and retains 15 guarded drafts. Both the raw
 compiler comparison and the mwccgap placeholder compilation preserve the matches.
 The 72-entry cinema-name table and its strings are source-owned with relocatable
 pointers. Cinema setup also owns its three field-specific CCS names. The remaining
@@ -3064,6 +3064,9 @@ rotation self-copies.
 
 `BindEffectClut` and Hell's blur-fade inlines are inferred; their names are ours.
 The blur operations take color and scale by value, preserving retail's caller records.
+The inferred `ccBossBlur::SetLayer` selects the default layer for null. Its definition
+follows the constructor, preserving retail's branch layout. Phantom's stream and view
+vector declarations follow its two particle loops, preserving retail's declaration order.
 
 The manager pointer, shared boss camera pointer, and blur callback's local static
 state are source-owned small BSS in main, in retail order. The recovered light,
@@ -3078,6 +3081,8 @@ links 31 exact functions and retains 8 guarded drafts. Compiler-only
 comparisons preserve all 31. `Func_str0300` and `Func_str0120` each differed in
 one blur call's float order in the raw compilation until the function compiled
 before them (`Func_str0150`, `Func_str0110`) linked.
+`str0350` matches in the placeholder compilation but still differs in the
+compiler-only fog argument setup, so its bytes remain excluded.
 The scene wrappers share particle, noise, blur, shade, fade, and reversal controls.
 Their inferred inline APIs, including `ccObjPartCreate0580::Create`, retain the
 native layouts; names absent from the retail records are ours.
