@@ -823,7 +823,6 @@ static const BossSkillNameTbl bossSkillNameTbl[6] = {
     { "xeffect", "TEX_detadrain", 0 }, { "x01", "TEX_kbi_skl", 2 }, { "x02", "TEX_kbi_skl", 2 },
     { "x03", "TEX_kbi_skl", 2 },       { "x04", "TEX_kbi_skl", 2 }, { "x51", "TEX_gol_skl", 1 },
 };
-static const sceVu0FVECTOR hitRot0250[1] = { { 0.0f, 0.0f, 0.0f, 0.0f } };
 static const float rockScaleTbl[4] = { 0.2f, 0.4f, 1.0f, 1.0f };
 
 static const ccEventObjTbl eventObjTbl_0580[104] = {
@@ -1741,8 +1740,7 @@ static void Func_str0240(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", hitRot0250);
-#ifdef NON_MATCHING
+static const sceVu0FVECTOR hitRot0250[1] = { { 0.0f, 0.0f, 0.0f, 0.0f } };
 static void Func_str0250(ccTscb* tscb)
 {
     ccStream* ccs;
@@ -1765,7 +1763,7 @@ static void Func_str0250(ccTscb* tscb)
     bs = ectrl->bs;
     br = ectrl->br;
     while (!tscb->param[1] && (ccs->state & 0x40)) {
-        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
+        while ((eventExNote = GetEventExNote(eventExNoteParam))) {
             switch (eventExNoteParam) {
             case 5:
                 bs->Enable(1.015f, 0.0f, 0x50808080);
@@ -1817,12 +1815,6 @@ static void Func_str0250(ccTscb* tscb)
                 case 6:
                     bs->flag = 2;
                     break;
-                case 7:
-                    fd->Entry(1, 0xFFFFFF, 0x80FFFFFF);
-                    break;
-                case 8:
-                    fd->Entry(1, 0x80FFFFFF, 0xFFFFFF);
-                    break;
                 }
                 break;
             }
@@ -1830,13 +1822,13 @@ static void Func_str0250(ccTscb* tscb)
         ectrl->Ctrl();
         tscb->Breath(1);
     }
+    bs->flag = 0;
+    bs->execTime = 0;
+    bs->fadeTime = 0;
     tscb->Breath(1);
     delete ectrl;
     ccDeleteThread(tscb);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0250__FP6ccTscb);
-#endif
 
 INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5614);
 #ifdef NON_MATCHING
