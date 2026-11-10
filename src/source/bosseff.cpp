@@ -1,4 +1,5 @@
 #define BOSSEFF_IMPL
+#define CCPARTICLE_FORCE_FIELD_CTOR
 #define CCCLUMP_STREAM_CTOR
 #define CCCLUMP_CHANGE_CLUT
 #define CCEFF_STREAM_CONSTRUCTOR
@@ -2890,8 +2891,8 @@ ccBossEffMeteoriteMissile::~ccBossEffMeteoriteMissile()
     delete[] Enyint;
 }
 
-#ifdef NON_MATCHING
 ccBossEffMeteoriteMissile::ccBossEffMeteoriteMissile(float (*POS)[4], float range, int IN, int OUT, int (*func)(float*), ccBossCam* Cam)
+    : FF(0)
 {
     char* CMPSTR;
     int no;
@@ -2968,15 +2969,13 @@ ccBossEffMeteoriteMissile::ccBossEffMeteoriteMissile(float (*POS)[4], float rang
     }
     for (no = 0; no < INnum; no++) {
         Pgptemp2[no] = new ccParticleGenerator(&MissileSmokeGenerator[6], &MissileSmokeForceField[5], 0, 0, 0);
-        Pgptemp2[no]->syncPosType = 0;
-        Pgptemp2[no]->syncPos = NowPos[no];
+        SetSyncPos(Pgptemp2[no], NowPos[no]);
         if (Pgptemp2[no]) {
             Pgptemp2[no]->distSW = 0;
         }
         startParticleGenerator(Pgptemp2[no]);
         Pgptemp[no] = new ccParticleGenerator(&MissileSmokeGenerator[7], &MissileSmokeForceField[6], 0, 0, 0);
-        Pgptemp[no]->syncPosType = 0;
-        Pgptemp[no]->syncPos = NowPos[no];
+        SetSyncPos(Pgptemp[no], NowPos[no]);
         if (Pgptemp[no]) {
             Pgptemp[no]->distSW = 0;
         }
@@ -2989,9 +2988,6 @@ ccBossEffMeteoriteMissile::ccBossEffMeteoriteMissile(float (*POS)[4], float rang
         Enyint[no] = 0;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __ct__25ccBossEffMeteoriteMissileFPA4_ffiiPFPf_iP9ccBossCam);
-#endif
 
 void ccBossEffMeteoriteMissile::Draw()
 {
