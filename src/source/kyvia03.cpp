@@ -47,6 +47,24 @@ static inline void StopMotion(ccBoss* boss, float rate)
     boss->SpdDown(0.0f, rate);
 }
 
+// Inferred inline API; the name is ours.
+static inline void StopBoss(ccBoss* boss)
+{
+    boss->SpdDown(0.0f, 5.0f);
+}
+
+// Inferred inline API; the name is ours.
+static inline void SetDistSW(ccParticleGenerator* gp, int f)
+{
+    gp->distSW = f;
+}
+
+// Inferred inline API; the name is ours.
+static inline float XrotOf(ccBossCam* cam)
+{
+    return cam->Xrot;
+}
+
 inline void SetSyncPos(ccParticleGenerator* gp, float* p)
 {
     gp->syncPosType = 0;
@@ -427,7 +445,194 @@ ccBossKyvia03::~ccBossKyvia03()
     delete anmw;
     delete[] (kyviaCore*)slaveCtrl[0];
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/kyvia03", Action__13ccBossKyvia03Fv);
+void ccBossKyvia03::Action()
+{
+    int Note;
+    float dmyX;
+
+    dmyX = 0.0f;
+    switch (actNum) {
+    case 0:
+        break;
+    case 1:
+        switch (actProccess) {
+        case 0:
+            LockPlayer(0);
+            if (CheckDmgSmokeEff() != -1) {
+                actProccess = 1;
+                DmgAnmFlg = 1;
+                QuakeVector[0] = 10.0f;
+                QuakeVector[1] = 10.0f;
+                QuakeVector[2] = 10.0f;
+                bossBlur->SetAbgr(ExARGB);
+                ClearVector(LOffset);
+                ClearVector(MoveTransfer);
+                sceVu0CopyVector(LOffset, pos);
+                ClearVector(Atk_vec);
+                sceVu0UnitMatrix(Atk_mat);
+                LOffset[1] -= 650.0f;
+                LOffset[2] += 1100.0f;
+                Atk_vec[1] = -900.0f;
+                bossCam->SetMode(5, 0.0f, 0, 0);
+                Z = ccRandF(1.0f);
+                sceVu0RotMatrixZ(Atk_mat, Atk_mat, Z);
+                sceVu0ApplyMatrix(Atk_vec, Atk_mat, Atk_vec);
+                sceVu0AddVector(Atk_vec, LOffset, Atk_vec);
+                bossCam->SetFreeCamPosView(Atk_vec, LOffset);
+                bossCam->Xrot = 0.0f;
+            }
+            else {
+                actProccess = 50;
+            }
+            ccSeOn3DNote(0xBF, pos, 0x48);
+            break;
+        case 1:
+            actProccess = 2;
+            actCount = 0;
+            break;
+        case 2:
+            if (anmStatus) {
+                actProccess = 50;
+                bossBlur->SetAbgr(DefaultARGB);
+                bossCam->SetMode(6, 0.0f, 0, 0);
+                bossCam->Xrot = CamRotX;
+            }
+            break;
+        case 50:
+            if (anmStatus) {
+                bossCam->Xrot = CamRotX;
+                ChangeAction(0, 0, 4);
+                DmgAnmFlg = 0;
+                UnlockPlayer();
+            }
+            break;
+        }
+        if (DmgAnmFlg) {
+            bossCam->QuakeCam(QuakeVector);
+        }
+        StopMotion(this, 5.0f);
+        break;
+    case 2:
+        switch (actProccess) {
+        case 0:
+            Note = 65;
+            Note += ccRand() % 5;
+            ccSeOn3DNote(0xBF, pos, Note);
+            actProccess++;
+            affectPerson = this;
+            affectType = 1;
+            affectColorCnt = -10;
+            affectColorRate = 70;
+            affectColor = 0xFF;
+            break;
+        }
+        affectColorCnt = -10;
+        if (anmStatus) {
+            affectColorFix = 0;
+            affectColor = 0;
+            affectColorRate = 0;
+            ChangeAction(0, 0, 4);
+            if (SlaveCore->kDmgFlg == 4) {
+                SlaveCore->kDmgFlg = 0;
+            }
+        }
+        StopBoss(this);
+        break;
+    case 3:
+        HandAtk();
+        break;
+    case 4:
+        LightAtk();
+        StopBoss(this);
+        break;
+    case 5:
+        MegidFlame();
+        StopBoss(this);
+        break;
+    case 6:
+        ThunderboltAtk();
+        break;
+    case 20:
+        MagicBallAtk();
+        break;
+    case 21:
+    case 11:
+    case 12:
+    case 13:
+        break;
+    case 14:
+        switch (actProccess) {
+        case 0:
+            LockPlayer(0);
+            actProccess++;
+            sceVu0CopyVector(DedDmgVec, pos);
+            DedDmgVec[2] += 1250.0f;
+            DedDmgVec[1] -= 720.0f;
+            DedDmgVec[0] = 0.0f;
+            DeadGp = new ccParticleGenerator(&KyviaDmgGenerator[1], &KyviaDmgGeneratorForceField[2], &KyviaDmgGeneratorForceField[3], 0, 0);
+            SetSyncPos(DeadGp, DedDmgVec);
+            SetDistSW(DeadGp, 0);
+            startParticleGenerator(DeadGp);
+            actCount = 0;
+            ccSeOn3DNote(0xC0, pos, 48);
+            ccSqFade(0, 0, 30, 3);
+            break;
+        case 1:
+            if (actCount++ == 60) {
+                if (DmgGp[0]) {
+                    DmgGp[0]->ParticleKill();
+                }
+                if (DmgGp[1]) {
+                    DmgGp[1]->ParticleKill();
+                }
+                if (DmgGp[2]) {
+                    DmgGp[2]->ParticleKill();
+                }
+                if (DmgGp[3]) {
+                    DmgGp[3]->ParticleKill();
+                }
+            }
+            if (actCount < 11) {
+                DedDmgVec[0] += 5.0f;
+            }
+            if (actCount >= 135) {
+                DedDmgVec[0] += 1.0f;
+                DedDmgVec[1] -= 0.5f;
+                DedDmgVec[2] -= 0.55f;
+            }
+            if (1.0f < 100.0f * XrotOf(bossCam)) {
+                dmyX = XrotOf(bossCam) / 20.0f;
+                dmyX = XrotOf(bossCam) - dmyX;
+                bossCam->Xrot = dmyX;
+            }
+            DeadKyviaVoice();
+            DeadKyviaCam();
+            DedDmgVec[2] -= 1.0f;
+            DedDmgVec[1] += 3.0f;
+            bossCam->QuakeCam(QuakeVector);
+            if (anmStatus) {
+                actProccess++;
+                actCount = 0;
+            }
+            break;
+        case 2:
+            if (DeadGp) {
+                DeadGp->ParticleKill();
+            }
+            DeadGp = 0;
+            actProccess++;
+            break;
+        case 3:
+            OnExit();
+            UnlockPlayer();
+            break;
+        }
+        break;
+    default:
+        ChangeAction(0, 0, 4);
+        break;
+    }
+}
 // Death cry: SE 0xBF/0xC0 at timed frames with varying notes.
 void ccBossKyvia03::DeadKyviaVoice()
 {
