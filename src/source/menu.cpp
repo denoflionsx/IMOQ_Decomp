@@ -43,6 +43,7 @@ extern ccMenuList menuList[89];
 extern ccFileList flGtHackMenu;
 extern int compulsionGameOver;
 extern char* dialogOnOff;
+extern char* breedingMenuStr;
 extern char* shopStr;
 extern char* fountainMenuHelp[];
 extern char* getTrapMenuStr;
@@ -196,6 +197,12 @@ static inline void AddItemObjCount(ccSaveData* s)
     if (s->itemObjCount > 10000) {
         s->itemObjCount = 10000;
     }
+}
+
+// Inferred inline API; the name is ours.
+static inline GROWTH_PARAM* GrowthOf(ccSaveData* s, int town)
+{
+    return &s->growth[town];
 }
 
 // Inferred inline API; the name is ours. Releases one flip hold on a layer.
@@ -1952,8 +1959,39 @@ void ccMenuCtrl::FoodMenu()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", NorainuMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", OtonainuMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", InuMenu__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", InuMenuDisp__10ccMenuCtrlFv);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit15433);
+// Status panel of this town's grunty.
+void ccMenuCtrl::InuMenuDisp()
+{
+    int i;
+    GROWTH_PARAM* g;
+
+    menuWindow->SetPos(336.0f, 36.0f);
+    menuWindow->DispSquare(9, 6, "STATUS");
+    settingKanji[0]->SetColor(7);
+    settingKanji[0]->SetAlpha(alpha);
+    settingKanji[0]->SetClm(16, 0, 0, 1);
+    settingKanji[0]->Extract(breedingMenuStr);
+    for (i = 0; i < 6; i++) {
+        settingKanji[0]->SetPos(350.0f, i * 20 + 52);
+        settingKanji[0]->MakePacket(i, 1);
+    }
+    g = GrowthOf(saveData, game->town);
+    font->SetType(1);
+    font->SetColor(7);
+    font->SetAlpha(alpha);
+    font->SetPos(434.0f, 52.0f);
+    font->MakeSignedNum(3, g->size);
+    font->SetPos(434.0f, 72.0f);
+    font->MakeSignedNum(3, g->smell);
+    font->SetPos(434.0f, 92.0f);
+    font->MakeSignedNum(3, g->crooked);
+    font->SetPos(434.0f, 112.0f);
+    font->MakeSignedNum(3, g->cruel);
+    font->SetPos(434.0f, 132.0f);
+    font->MakeSignedNum(3, g->iq);
+    font->SetPos(434.0f, 152.0f);
+    font->MakeSignedNum(3, g->pure);
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", BreedingMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", BreedingMenuDisp__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TalkMenu__10ccMenuCtrlFv);
