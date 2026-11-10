@@ -3248,10 +3248,12 @@ void WORLD::SetCenter(float x, float y)
 
     ofs_x = x;
     ofs_y = y;
-    addx = x / 600.0f;
-    field->mx = addx;
-    addy = y / 600.0f;
-    field->my = addy;
+    field->mx = x / 600.0f;
+    field->my = y / 600.0f;
+    // FAKEMATCH: never read. Retail forms both cell offsets as values, which needs a later access to the same
+    // members; what the original derived from them is unknown.
+    addx = field->mx;
+    addy = field->my;
     for (i = 0; i < 40; i++) {
         for (j = 0; j < 40; j++) {
             chip[i][j]->RelocateMesh(i, j);
