@@ -3164,8 +3164,8 @@ relocatable pointers to the shared overlay strings. Vtables remain assembly-owne
 ### Stream demo integration
 
 `source/strdemo.cpp` reconstructs all 39 native bodies. Its partial integration
-links 31 exact functions and retains 8 guarded drafts. Compiler-only
-comparisons preserve all 31. `Func_str0300` and `Func_str0120` each differed in
+links 32 exact functions and retains 7 guarded drafts. Compiler-only
+comparisons preserve all 32. `Func_str0300` and `Func_str0120` each differed in
 one blur call's float order in the raw compilation until the function compiled
 before them (`Func_str0150`, `Func_str0110`) linked.
 `str0350` matches in the placeholder compilation but still differs in the
@@ -3191,13 +3191,16 @@ cases as 1050, 1155, 2 and tests the event-object type with a one-case
 reads the first record's name through its `table` parameter; reading it back
 through the member reloads the pointer where retail addresses the table.
 
-The `str0001` draft is exact. Its per-frame control calls are written out
-instead of going through `ccStrEffectCtrl::Ctrl()`: the shade loop's counter
-and controller pointer differed by one point of spill cost, and one inline
-level less tips it the way retail's registers need. It stays guarded because
-linking it shifts the blur-call float order in `Func_str0300`, which no single
-or paired spelling change in `str0001`, `str0150` or `str0300` restores yet;
-declaring `ccs` and `obj` with initializers already restores `Func_str0150`.
+`str0001` writes its per-frame control calls out instead of going through
+`ccStrEffectCtrl::Ctrl()`: the shade loop's counter and controller pointer
+differed by one point of spill cost, and one inline level less tips it the way
+retail's registers need. Linking it changed the float argument order of the
+fog call in `Func_str0150` and a blur call in `Func_str0300`, which had been
+exact against its placeholder. Three spellings in `str0001` restore both while
+keeping its own blur calls: `ccs` and `obj` declared with initializers, as
+`str7100` does, the layer lookup through `static_cast`, and `*fogt` for the
+first fog bound. They were found by compiling the unit as the build does and
+scoring every function; each changes only the parse nodes ahead of those calls.
 
 `ccObjPartCreate0580::Ctrl` clears its work vectors through an inline-assembly
 `sq` helper, as enesub and effect do. That statement keeps `ccSpadAlloc`'s size
