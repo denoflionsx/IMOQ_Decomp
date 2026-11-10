@@ -127,6 +127,9 @@ public:
 #if defined(CCSTREAM_CHUNK_SEARCH) && !defined(LIBCCS_IMPL)
     void GetChunkAdrs(const char* name, ccChunkSearchResult* result);
 #endif
+#if defined(CCSTREAM_CHECK_ADRS) && !defined(LIBCCS_IMPL)
+    static ccStream* GetCCSAdrs(ccStream* check);
+#endif
     ccChunkBasis* GetChunkAdrsF(const char* name, int f);
     void* GetSubstAdrsF(const char* name, int f);
 #ifdef LIBCCS_IMPL

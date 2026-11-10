@@ -1,4 +1,5 @@
 #define ENTCTRL_IMPL
+#define CCSTREAM_CHECK_ADRS
 #define CCCLUMP_CHANGE_CLUT
 #define CCENEMY_CLEAR_CONDITION
 #define CCSAVEDATA_EVENT_ENTRY
@@ -19,7 +20,10 @@
 #include "source/sndlib.h"
 #include "source/world_man.h"
 #include "system/libcc3d.h"
+#include "system/libcc3d_clump.h"
 #include "system/libccs.h"
+#include "system/syslayer.h"
+#include "system/libccs2.h"
 #include "system/system.h"
 #include "system/thread.h"
 
@@ -1650,7 +1654,133 @@ void ccThEntryCtrlDelete(void* t)
     }
 }
 #pragma pop
+void ccThDrainEnemyDelete(void* t);
+
+// Inferred helper; a layer can be drawn to when it is not mid-flip.
+inline int ccLayerDrawable(ccLayer* layer)
+{
+    return layer->flipFlag <= 0 ? 1 : 0;
+}
+
+#ifdef NON_MATCHING
+// The thread block, enemy, and inlined CLUT temporaries take different saved registers.
+#pragma push
+#pragma inline_depth(4)
+// The data-drain cutscene's display thread: shows the enemy, its boss overlay, and the drained form.
+void ccThDrainEnemy(void* data)
+{
+    ccEntry* ent1;
+    ccEntry* entd;
+    ccStream* ccs1;
+    ccStream* ccs2;
+    ccStream* ccsd;
+    float pos[4];
+    float dirc[4];
+    int id;
+    int did;
+    ccDispDrainEnemy* wk;
+    char cname[30];
+    ccStream* strmccs;
+    ccTscb* tsm;
+    ccEnemy* ene;
+
+    tsm = (ccTscb*)data;
+    wk = new ccDispDrainEnemy;
+    wk->eflag = 0;
+    tsm->mask |= 2;
+    tsm->name = "DISP ENEMY";
+    tsm->func = ccThDrainEnemyDelete;
+    tsm->tmng = wk;
+    pos[0] = 0.0f;
+    pos[1] = -900.0f;
+    pos[2] = 130.0f;
+    pos[3] = 1.0f;
+    dirc[0] = 0.0f;
+    dirc[1] = 0.0f;
+    dirc[2] = 3.1415927f;
+    dirc[3] = 1.0f;
+    ene = (ccEnemy*)tsm->param[0];
+    id = ene->eneId;
+    did = ccGetDrainId(id);
+    ent1 = &enemyTbl[id].entry;
+    ccs1 = ent1->ccsc;
+    if (ene->ccsc2) {
+        ccs2 = ene->ccsc2;
+        wk->eflag = 1;
+    }
+    entd = &enemyTbl[did].entry;
+    ccsd = entd->ccsc;
+    wk->cmp1 = new ccClump((ccClumpChunk*)ccs1->GetChunkAdrsF("CMP_trall", 0));
+    ccEntryChangeCLUT(ent1, wk->cmp1);
+    wk->anm1 = new ccAnm;
+    wk->anm1->ApplyClump(wk->cmp1, ccs1);
+    wk->anm1->SetAnm((ccAnmChunk*)ccs1->GetChunkAdrsF(ent1->anm[6], 0), 0);
+    wk->anm1->AnimateForward();
+    wk->anm1->SetShadowSw(0);
+    if (wk->eflag) {
+        ccGetNameBossAnm(ene->anmTbl[6], cname);
+        wk->cmp2 = new ccClump((ccClumpChunk*)ccs2->GetChunkAdrsF("CMP_trall", 0));
+        wk->anm2 = new ccAnm;
+        wk->anm2->ApplyClump(wk->cmp2, ccs2);
+        wk->anm2->SetAnm((ccAnmChunk*)ccs2->GetChunkAdrsF(cname, 0), 0);
+        wk->anm2->AnimateForward();
+        wk->anm2->SetShadowSw(0);
+    }
+    wk->cmpd = new ccClump((ccClumpChunk*)ccsd->GetChunkAdrsF("CMP_trall", 0));
+    ccEntryChangeCLUT(entd, wk->cmpd);
+    wk->anmd = new ccAnm;
+    wk->anmd->ApplyClump(wk->cmpd, ccsd);
+    wk->anmd->SetAnm((ccAnmChunk*)ccsd->GetChunkAdrsF(entd->anm[6], 0), 0);
+    wk->anmd->AnimateForward();
+    wk->anmd->SetShadowSw(0);
+    strmccs = (ccStream*)tsm->param[2];
+    while (!(strmccs->state & 8)) {
+        tsm->Breath(1);
+    }
+    while (1) {
+        tsm->Breath(1);
+        if (!ccStream::GetCCSAdrs(strmccs) || !(strmccs->state & 0x40)) {
+            break;
+        }
+        if (strmccs->defaultLayer) {
+            if (!ccLayerDrawable(strmccs->defaultLayer)) {
+                continue;
+            }
+            ccLayer::active = strmccs->defaultLayer;
+        }
+        switch (tsm->param[1]) {
+        case 0:
+            break;
+        case 1:
+            ccDrawEnv::active = strmccs->drawEnv;
+            if (wk->eflag) {
+                wk->anm2->AnimateForward();
+                wk->anm2->SetMatrix_PosRotZYX(pos, dirc);
+                wk->anm2->Draw();
+            }
+            wk->anm1->AnimateForward();
+            wk->anm1->SetMatrix_PosRotZYX(pos, dirc);
+            wk->anm1->Draw();
+            break;
+        case 2:
+            ccDrawEnv::active = strmccs->drawEnv;
+            wk->anmd->AnimateForward();
+            wk->anmd->SetMatrix_PosRotZYX(pos, dirc);
+            wk->anmd->Draw();
+            break;
+        case 3:
+            goto end;
+        }
+    }
+end:
+    while (1) {
+        tsm->Breath(1);
+    }
+}
+#pragma pop
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", ccThDrainEnemy__FPv);
+#endif
 void ccThDrainEnemyDelete(void* t)
 {
     ccDispDrainEnemy* wk;
