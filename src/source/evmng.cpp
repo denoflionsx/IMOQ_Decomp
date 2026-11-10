@@ -38,21 +38,9 @@
 #include "source/effect.h"
 #include "source/skill.h"
 #include "source/sndlib.h"
+#include "source/personal.h"
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
-
-class ccAI {
-public:
-    /* 0x000 bit 0 */ unsigned char manualSW : 1;
-    /* 0x001 */ char unk_001[0x99];
-    /* 0x09A */ unsigned short gDeg;
-    /* 0x09C */ signed short gRotSp;
-    /* 0x09E */ char unk_09E[0x1C2];
-
-    void SetRemoteCmd(int cmd);
-    void SetDircZ(unsigned short d);
-    void SetGoalPos(float* pos, int sw);
-}; /* size 0x260 */
 
 class ccMerchan : public ccGimmick {
 public:

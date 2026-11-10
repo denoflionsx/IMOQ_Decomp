@@ -3180,9 +3180,9 @@ which preserves their trailing branch target. Both camera controllers test
 the interpolation rate directly; an explicit comparison against `0.0f`
 changes the second test's floating-point register assignment.
 
-The local actor views retain the AI, merchant, and root-town fields supported
-by retail layouts. The shared event and menu declarations are scoped to this
-unit. `SetEnablePhase` is an inferred inline API; its name is ours. The boss08
+The AI uses the recovered `source/personal.h` declarations. Local merchant
+and root-town views retain the fields supported by retail layouts. The shared
+event and menu declarations are scoped to this unit. `SetEnablePhase` is an inferred inline API; its name is ours. The boss08
 unit explicitly requests the distant-light API declarations that its matching
 compiler state requires.
 
