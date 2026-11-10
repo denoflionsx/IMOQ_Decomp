@@ -4982,7 +4982,68 @@ int ccAI::ChatCommandHealPlz()
     }
     return result;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ResurrectSPC__4ccAIFv);
+// Schedules a revival (skill 180 or an item casting it) for a dead party member, or asks
+// another member to do it. Returns 1 when it acts itself.
+int ccAI::ResurrectSPC()
+{
+    int i;
+    int nm;
+    int sid;
+    int iid;
+    ccSpcChar* op;
+    ccSpcChar* tp;
+    ccCondition* cd;
+    int item; // not in the retail locals; retail reads the helper flag once
+
+    if (selfFlag) {
+        return 0;
+    }
+    iid = SearchItemListBySkill(180);
+    sid = CheckSkillList(180) && ccSkillCostCheck(bodyPtr, 180) ? 1 : 0;
+    if (iid == -1 && !sid) {
+        return 0;
+    }
+    for (i = 0; i < getPartyMenberNum(); i++) {
+        if (getPartyMenberID(i) != CharID(bodyPtr)) {
+            tp = (ccSpcChar*)getPartyMenberChar(i);
+            if (tp) {
+                cd = &tp->condition;
+                if (cd->dead != 0 && cd->dead != 5 && !CheckSolution(0x50000, tp)) {
+                    if (sid == 1) {
+                        SysMsgFromMeToMe(0x50000, tp, 30, 0, 0);
+                        if (firstTime) {
+                            firstTime = 0;
+                        }
+                        return 1;
+                    }
+                    if (iid != -1) {
+                        if (game->inBattle != 1) {
+                            op = (ccSpcChar*)CheckSkillOtherSPC(180);
+                            if (op && (checkSkillOtherSPCFlag == -1 || ((rand() >> 3) & 1))) {
+                                nm = tp->CheckSysMsgID();
+                                item = checkSkillOtherSPCFlag;
+                                if (item != -1) {
+                                    nm |= 0xB0000;
+                                }
+                                else {
+                                    nm |= 0x50000;
+                                }
+                                ccAISysMsgSendP(nm, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, 30, item, 0);
+                                return 0;
+                            }
+                        }
+                        SysMsgFromMeToMe(0xB0000, tp, 30, iid, 0);
+                        if (firstTime) {
+                            firstTime = 0;
+                        }
+                        return 1;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", HealSPC__4ccAIFP6ccCharf);
 // Out of battle: tries each kind of recovery in priority order and reports whether one was started.
 int ccAI::HealPlzNormalMode()
