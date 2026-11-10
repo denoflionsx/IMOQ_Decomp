@@ -897,7 +897,7 @@ segments:
   - {start: 0x278880, type: bss, vram: 0x37f440, name: sdk/_send_to_iop}
   - {start: 0x278880, type: .bss, vram: 0x37f700, name: sdk/sceMcInit}
   - {start: 0x278880, type: bss, vram: 0x380d00, name: system/libcc3d}
-  - {start: 0x278880, type: bss, vram: 0x380e50, name: system/libccs}
+  - {start: 0x278880, type: .bss, vram: 0x380e50, name: system/libccs}
   - {start: 0x278880, type: bss, vram: 0x382e60, name: system/libccs2}
   - {start: 0x278880, type: .bss, vram: 0x382f60, name: system/libhit}
   - {start: 0x278880, type: .bss, vram: 0x383c60, name: system/font}
