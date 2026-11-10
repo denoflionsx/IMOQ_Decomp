@@ -7,6 +7,7 @@
 #define MENU_IMPL
 #define CCCHAR_CALC_REAL
 #include "source/menu.h"
+#include "source/calc.h"
 #include "source/camera.h"
 #define CCSAVEDATA_SOUND_ENV
 #define CCSAVEDATA_ITEM_NUM
@@ -20,6 +21,7 @@
 #include "source/gamectrl.h"
 #include "source/mother.h"
 #include "source/party.h"
+#include "source/pgbreed.h"
 #include "source/skillparam.h"
 #include "source/player.h"
 #include "source/sndlib.h"
@@ -119,6 +121,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn);
 void ccThEquipMenu(ccTscb* tsm);
 char* ccGetItemComment(int category, int id);
 ccChar* ccCheckTargetTypeId(int type, int id);
+int ccCheckVoiceGrp(int id);
 void ccSkillRequest(ccChar* cp, ccChar* tp, int id);
 void ccThStrParty(ccTscb* tsm);
 void ccSpcMessageOpenTreasureBox();
@@ -3771,8 +3774,138 @@ void ccMenuCtrl::FoodMenu()
         break;
     }
 }
+#ifdef NON_MATCHING
+// Talks to a wild grunty, which answers with one of three random lines.
+void ccMenuCtrl::NorainuMenu()
+{
+    ccMenuList* ml;
+    ccCharBaseParam* base;
+    ccEvMsgData* msg;
+    int i;
+
+    ml = &menuList[menu];
+    switch (proccess) {
+    case 0:
+        cmndTargetFix = 1;
+        if (ccCheckTarget(cmndTarget) == 0) {
+            CloseMenu();
+            break;
+        }
+        ExtractListNames(this);
+        if (firstTime) {
+            base = cmndTarget->base;
+            if (base->msg) {
+                cmndTarget->EntryAffect(plw.pw, 14, 0, 0, 0);
+                msg = (ccEvMsgData*)base->msg;
+                OpenEvMsg(msg, cmndTarget->base->name, ccCheckVoiceGrp(cmndTarget->base->id), 0);
+            }
+            ml->select = 0;
+        }
+        talkNum = ccRand() & 3;
+        if (talkNum > 2) {
+            talkNum = 0;
+        }
+        talkNum++;
+        talkNum = talkNum * 2 - 1;
+        proccess++;
+        break;
+    case 1:
+        Select(0, 0, 0);
+        if (!cmndTarget) {
+            CloseMenu();
+            ccMsg->Close();
+            ccEvVoiceStop();
+        }
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            if (ccCheckTarget(cmndTarget)) {
+                cmndTarget->EntryAffect(plw.pw, 0, 0, 0, 0);
+            }
+            CloseMenu();
+            ccMsg->Close();
+            ccEvVoiceStop();
+        }
+        else if (i == saveData->assignPADok) {
+            if (ml->select) {
+                if (!still) {
+                    ccSleepAllThread();
+                    StillOn();
+                }
+                ccChangeCmndTarget(0);
+            }
+            ChangeMenu();
+            ccMsg->Close();
+            ccEvVoiceStop();
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", NorainuMenu__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", OtonainuMenu__10ccMenuCtrlFv);
+#endif
+// Talks to a grown grunty; msgNum picks which of its lines the talk menu shows.
+void ccMenuCtrl::OtonainuMenu()
+{
+    ccMenuList* ml;
+    ccPGuso* pg;
+    ccCharBaseParam* base;
+    ccEvMsgData* msg;
+    int i;
+
+    ml = &menuList[menu];
+    pg = (ccPGuso*)cmndTarget;
+    switch (proccess) {
+    case 0:
+        cmndTargetFix = 1;
+        if (ccCheckTarget(cmndTarget) == 0) {
+            CloseMenu();
+            break;
+        }
+        ExtractListNames(this);
+        if (firstTime) {
+            base = cmndTarget->base;
+            if (base->msg) {
+                cmndTarget->EntryAffect(plw.pw, 14, 0, 0, 0);
+                msg = (ccEvMsgData*)base->msg;
+                OpenEvMsg(msg, cmndTarget->base->name, ccCheckVoiceGrp(base->id), 0);
+            }
+            ml->select = 0;
+        }
+        ml->select = 0;
+        talkNum = pg->msgNum;
+        proccess++;
+        break;
+    case 1:
+        Select(0, 0, 0);
+        if (!cmndTarget) {
+            ccEvVoiceStop();
+            CloseMenu();
+            ccMsg->Close();
+        }
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            if (ccCheckTarget(cmndTarget)) {
+                cmndTarget->EntryAffect(plw.pw, 0, 0, 0, 0);
+            }
+            ccEvVoiceStop();
+            CloseMenu();
+            ccMsg->Close();
+        }
+        else if (i == saveData->assignPADok) {
+            if (ml->select) {
+                if (!still) {
+                    ccSleepAllThread();
+                    StillOn();
+                }
+                ccChangeCmndTarget(0);
+            }
+            ccEvVoiceStop();
+            ChangeMenu();
+            ccMsg->Close();
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", InuMenu__10ccMenuCtrlFv);
 // Status panel of this town's grunty.
 void ccMenuCtrl::InuMenuDisp()
