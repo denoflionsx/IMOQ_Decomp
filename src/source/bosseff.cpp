@@ -49,17 +49,17 @@ inline void ccCoord::SetTransparency(float t)
     }
 }
 
-inline ccClump::ccClump(ccStream* ccsc, char* name)
+inline ccClump::ccClump(ccStream* ccsc, const char* name)
 {
     Init(static_cast<ccClumpChunk*>(ccsc->GetChunkAdrsF(name, 0)));
 }
 
-inline ccObj::ccObj(ccStream* ccsc, char* name)
+inline ccObj::ccObj(ccStream* ccsc, const char* name)
 {
     Init((ccObjChunk*)ccsc->GetChunkAdrsF(name, 0), 0, 0);
 }
 
-inline ccEff::ccEff(ccStream* stream, char* name, int n)
+inline ccEff::ccEff(ccStream* stream, const char* name, int n)
 {
     Init((ccEffChunk*)stream->GetChunkAdrsF(name, 0), n);
 }
@@ -7605,7 +7605,6 @@ void ccBossEffTeraLaser::Draw()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__18ccBossEffTeraLaserFv);
 #endif
 
-#ifdef NON_MATCHING
 ccBossEffLaserRain2::ccBossEffLaserRain2(float* tpos, float range, float (*posTbl)[4], int posTblNum)
 {
     ccStream* ccscEff;
@@ -7632,9 +7631,7 @@ ccBossEffLaserRain2::ccBossEffLaserRain2(float* tpos, float range, float (*posTb
     m_actCount = 0;
     m_bEnabled = 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __ct__19ccBossEffLaserRain2FPffPA4_fi);
-#endif
+
 
 ccBossEffLaserRain2::~ccBossEffLaserRain2()
 {
@@ -7870,7 +7867,6 @@ void ccBossEffLaserRain2::_Entry(int num)
     }
 }
 
-#ifdef NON_MATCHING
 ccBossEffLaserRain::ccBossEffLaserRain(float* tpos)
 {
     ccStream* ccscEff;
@@ -7893,9 +7889,7 @@ ccBossEffLaserRain::ccBossEffLaserRain(float* tpos)
     m_actCount = 0;
     m_bEnabled = 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __ct__18ccBossEffLaserRainFPf);
-#endif
+
 
 ccBossEffLaserRain::~ccBossEffLaserRain()
 {
@@ -8789,17 +8783,13 @@ int ccBossEffAutoSamonRingCreate(float* pos, float* dirc, float* param, int type
 {
     return RegisterBossEff(new ccBossEffAutoSamonRing(pos, dirc, param, type));
 }
-#pragma inline_depth(smart)
 
 
-#ifdef NON_MATCHING
 int ccBossEffFinalPhotonFlashCreate(float* pos)
 {
     return RegisterBossEff(new ccBossEffFinalPhotonFlash(pos));
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", ccBossEffFinalPhotonFlashCreate__FPf);
-#endif
+
 
 int ccBossEffSpikeRainCreate(ccChar* ch, ccChar* master, void (*funcCB)(ccChar*, float*, int))
 {
@@ -8909,16 +8899,15 @@ int ccBossEffRefrectionLaserCreate(float* sp, float* ep, ccChar** tp, int tpNum,
     return RegisterBossEff(new ccBossEffRefrectionLaser(sp, ep, tp, tpNum, func));
 }
 
-#ifdef NON_MATCHING
 int ccBossEffTransEffectCreate(float* pos)
 {
     ccParticleGenerator* gp;
     ccParticleGenerator* gp2;
 
-    gp = new ccParticleGenerator(&g_transEffGen, &g_transEffFF, 0, 0, 0);
-    if (gp) {
-        sceVu0CopyVector(gp->pos, pos);
-        startParticleGenerator(gp);
+    gp2 = new ccParticleGenerator(&g_transEffGen, &g_transEffFF, 0, 0, 0);
+    if (gp2) {
+        sceVu0CopyVector(gp2->pos, pos);
+        startParticleGenerator(gp2);
     }
     gp = new ccParticleGenerator(&MagicSquareGenerator[6], &MagicSquareForceField[8], &MagicSquareForceField[7], 0, 0);
     gp2 = new ccParticleGenerator(&MagicSquareGenerator[5], &MagicSquareForceField[6], &MagicSquareForceField[10], &MagicSquareForceField[9], 0);
@@ -8934,9 +8923,7 @@ int ccBossEffTransEffectCreate(float* pos)
     }
     return -1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", ccBossEffTransEffectCreate__FPf);
-#endif
+
 
 int ccBossEffPhantomCreate(float* pos, float dirc)
 {
@@ -8952,14 +8939,12 @@ int ccBossEffWaveCreate(float* pos, void (*func)(ccAnm*, float*))
 }
 
 
-#ifdef NON_MATCHING
 int ccBossEffFlushCreate(float* pos, float ss, float es)
 {
     return RegisterBossEff(new ccBossEffFlush(pos, ss, es));
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", ccBossEffFlushCreate__FPfff);
-#endif
+#pragma inline_depth(smart)
+
 
 ccIBossEff* ccBossEffLaserRainCreate2(float* tpos, float range, float (*posTbl)[4], int tblNum)
 {

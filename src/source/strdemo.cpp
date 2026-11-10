@@ -896,34 +896,6 @@ static void Func_str0610(ccTscb* tscb);
 static void Func_str9001(ccTscb* tscb);
 static void Func_str9000(ccTscb* tscb);
 
-#ifdef NON_MATCHING
-static const demoFuncTbl StreamDemoFuncTbl[23] = {
-    { "str7100", Func_str7100 },
-    { "str8000", Func_str8000 },
-    { "str8800", Func_str8800 },
-    { "str0001", Func_str0001 },
-    { "str0090", Func_str0090 },
-    { "str0110", Func_str0110 },
-    { "str0120", Func_str0120 },
-    { "str0130", Func_str0130 },
-    { "str0150", Func_str0150 },
-    { "str0240", Func_str0240 },
-    { "str0250", Func_str0250 },
-    { "str0300", Func_str0300 },
-    { "str0301", Func_str0301 },
-    { "str0305", Func_str0305 },
-    { "str0350", Func_str0350 },
-    { "str0570", Func_str0570 },
-    { "str0580", Func_str0580 },
-    { "str0581", Func_str0581 },
-    { "str0610", Func_str0610 },
-    { "str9101", Func_str9001 },
-    { "str9104", Func_str9000 },
-    { "str9102", Func_str8000 },
-    { "", 0 },
-};
-
-#endif
 
 ccLayer* strEffLayer;
 extern int strEffectStopFlag;
@@ -1038,29 +1010,31 @@ INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit7164);
 INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", hitRot0301);
 INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", hitRot0120a);
 INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit8680);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit10113);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit10114);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit10115);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit10116);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit10117);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit10118);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit10119);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit10120);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit10121);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit10122);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit10123);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit10124);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit10125);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit10126);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit10127);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit10128);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit10129);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit10130);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit10131);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit10132);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit10133);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit10134);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", StreamDemoFuncTbl);
+static const demoFuncTbl StreamDemoFuncTbl[23] = {
+    { "str7100", Func_str7100 },
+    { "str8000", Func_str8000 },
+    { "str8800", Func_str8800 },
+    { "str0001", Func_str0001 },
+    { "str0090", Func_str0090 },
+    { "str0110", Func_str0110 },
+    { "str0120", Func_str0120 },
+    { "str0130", Func_str0130 },
+    { "str0150", Func_str0150 },
+    { "str0240", Func_str0240 },
+    { "str0250", Func_str0250 },
+    { "str0300", Func_str0300 },
+    { "str0301", Func_str0301 },
+    { "str0305", Func_str0305 },
+    { "str0350", Func_str0350 },
+    { "str0570", Func_str0570 },
+    { "str0580", Func_str0580 },
+    { "str0581", Func_str0581 },
+    { "str0610", Func_str0610 },
+    { "str9101", Func_str9001 },
+    { "str9104", Func_str9000 },
+    { "str9102", Func_str8000 },
+    { "", 0 },
+};
 
 void ccSndStreamSE(ccAnmNote* anmNote);
 
@@ -1124,7 +1098,6 @@ static inline void EmitSceneTransfer(ccAnmNote* note, float offZ)
     }
 }
 
-#ifdef NON_MATCHING
 ccCoord* ccEventObj::SetObj(unsigned int eventNum)
 {
     const ccEventObjTbl* l_tbl;
@@ -1145,7 +1118,7 @@ ccCoord* ccEventObj::SetObj(unsigned int eventNum)
             if (eventNum == l_tbl->eventNum) {
                 goto found;
             }
-        } while (l_tbl->eventNum < eventNum);
+        } while (eventNum > l_tbl->eventNum);
     }
     return 0;
 
@@ -1158,9 +1131,6 @@ found:
     tbl = l_tbl;
     return coord;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", SetObj__10ccEventObjFUi);
-#endif
 
 ccStrPart::~ccStrPart()
 {
@@ -3151,7 +3121,12 @@ void ccEndStreamDemoThread()
     }
 }
 
-#ifdef NON_MATCHING
+// Names a demo thread after its table entry. Inferred inline API; the name is ours.
+static inline void SetDemoThreadName(ccTscb* t, const demoFuncTbl* f)
+{
+    t->name = f->ccsName;
+}
+
 void ccSetStreamDemoThread(ccStream* ccs)
 {
     char ccsName[16];
@@ -3203,15 +3178,11 @@ void ccSetStreamDemoThread(ccStream* ccs)
         funcTbl++;
     }
     if (funcTbl->func) {
-        eventExTscb = ccStartThread((void (*)(void*))funcTbl->func, 96, 2048);
-        eventExTscb->name = funcTbl->ccsName;
+        SetDemoThreadName(eventExTscb = ccStartThread((void (*)(void*))funcTbl->func, 96, 2048), funcTbl);
         eventExTscb->param[0] = (int)ccs;
         eventExTscb->param[1] = 0;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", ccSetStreamDemoThread__FP8ccStream);
-#endif
 
 ccEffPart0580::~ccEffPart0580()
 {

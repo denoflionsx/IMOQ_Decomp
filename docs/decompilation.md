@@ -2987,7 +2987,7 @@ overwriting the start of the adjacent fountain records.
 ### Boss effect integration
 
 `source/bosseff.cpp` reconstructs all 214 native bodies. Its partial integration
-links 156 compiler-exact functions and retains 58 guarded drafts. Both the raw
+links 161 compiler-exact functions and retains 53 guarded drafts. Both the raw
 compiler comparison and the mwccgap placeholder compilation preserve the matches.
 The 72-entry cinema-name table and its strings are source-owned with relocatable
 pointers. Cinema setup also owns its three field-specific CCS names. The remaining
@@ -3015,6 +3015,12 @@ to expand their constructors. `ccEffSamonRing::SetEnyFlg` is an inferred setter;
 its name is ours. The recovered model selector and wave factory share the
 assembly-owned asset-name pool through relocatable literal symbols.
 
+The inferred stream constructors take `const char*` asset names, consistent
+with `GetChunkAdrsF` and their inlined callers. Both laser-rain constructors
+and the final-photon and flush factories then reproduce retail argument setup.
+The adjacent factory region shares the `inline_depth(4)` scope. The transfer
+factory reuses `gp2` for its first and third generators.
+
 The manager pointer, shared boss camera pointer, and blur callback's local static
 state are source-owned small BSS in main, in retail order. Vtables and the two
 main-image CLUT pointer tables remain assembly-owned; their fixed cross-image
@@ -3023,7 +3029,7 @@ pointer values still need relocation recovery before claiming shiftability.
 ### Stream demo integration
 
 `source/strdemo.cpp` reconstructs all 39 native bodies. Its partial integration
-links 14 compiler-exact functions and retains 25 guarded drafts. Compiler-only
+links 16 compiler-exact functions and retains 23 guarded drafts. Compiler-only
 and mwccgap placeholder comparisons independently preserve those matches.
 The scene wrappers share particle, noise, blur, shade, fade, and reversal controls.
 Their inferred inline APIs, including `ccObjPartCreate0580::Create`, retain the
@@ -3043,6 +3049,14 @@ has a separate layout name so configuration retains assembly ownership.
 `hitRot0250` stays at its readonly position rather than migrating to the later
 function placeholder. Explicit byte types keep fallback strings relocatable
 without interpreting their characters as pointers.
+
+`StreamDemoFuncTbl` and its scene-name strings are source rodata at the retail
+position, after the remaining readonly fallbacks; the linked
+`ccSetStreamDemoThread` needs the table. That function names its thread through
+an inferred wrapper taking the new thread and its table entry, which stores the
+name through the start call's result as retail does. `ccEventObj::SetObj` spells
+its backward-search test `eventNum > l_tbl->eventNum`, which compares through
+`$at`.
 
 ### Effect controller integration
 
