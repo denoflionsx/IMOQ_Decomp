@@ -3249,9 +3249,9 @@ an unsigned-short bitfield view narrows the update to a byte access.
 ### Dungeon integration
 
 `source/dungeon.cpp` reconstructs all 54 native bodies. Its partial integration
-links 47 compiler-exact functions and retains 7 guarded drafts. Both the
+links 48 compiler-exact functions and retains 6 guarded drafts. Both the
 compiler-only object and the mwccgap placeholder compilation preserve those
-47 matches. Menu's `panelFlashTbl` color words are marked non-referencing; one
+48 matches. Menu's `panelFlashTbl` color words are marked non-referencing; one
 aliased the address of a palette-list initializer the compiler now emits. The 31
 room catalogs (`ROOM_INFO x[23]`) and the 13 fog tables (`float x[36]`) are C
 definitions generated from the retail words; linked code needs their type, and a
@@ -3314,6 +3314,15 @@ selection stores in both arms: `minA = 0` again under the first test and
 `minB = minA` under the last. Each redundant store is removed after the branch
 shape is fixed, leaving retail's `bc1f` over an unconditional `b`; a ternary
 gives the same branches but moves `minA` into a temporary and swaps `v1`/`a0`.
+
+`DrawMap` builds its marker coordinates stepwise: `x = tx / 300; x = 200 - x;
+y = ty / 300; x *= 2; y *= 2; x -= 1;`, and every `200 - (int)(...)` is a
+conversion followed by the subtraction, which also settles `sx` and `sy` in
+retail's saved registers. Its gimmick test is `id <= 5` (the `slti at` form).
+The floor label table `levelstr` is a C definition that points at the string
+placeholders through byte-array declarations. `if (mapHideFlag != 0)` places the
+label call's second `1.0f` on a clear flag in the linked build; the bare truth
+test compiles to the same code but copies that argument one step early.
 
 `DUNGEON::SetLight`'s draft is structurally exact and reproduces retail's DWARF
 locals; 37 saved-register differences remain. Its retail-only locals are dead

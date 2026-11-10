@@ -944,9 +944,17 @@ extern const unsigned char D124_room[];
 extern const unsigned char D125_gim[];
 extern const unsigned char D125_room[];
 extern EDITDUNGEON EditDungeon[88];
-#ifdef NON_MATCHING
+extern const unsigned char lit1434_6F8320[];
+extern const unsigned char lit1435_6F8328[];
+extern const unsigned char lit1436_6F8330[];
+extern const unsigned char lit1437_6F8338[];
+extern const unsigned char lit1438_6F8340[];
+extern const unsigned char lit1439_6F8348[];
+extern const unsigned char lit1440_6F8350[];
+extern const unsigned char lit1441_6F8358[];
+extern const unsigned char lit1442_6F8360[];
+extern const unsigned char lit1443_6F8368[];
 extern char* levelstr[10];
-#endif
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoA0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoA1);
@@ -2106,7 +2114,10 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D124_room);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D124_gim);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D125_room);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D125_gim);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", levelstr);
+char* levelstr[10] = {
+    (char*)lit1434_6F8320, (char*)lit1435_6F8328, (char*)lit1436_6F8330, (char*)lit1437_6F8338, (char*)lit1438_6F8340,
+    (char*)lit1439_6F8348, (char*)lit1440_6F8350, (char*)lit1441_6F8358, (char*)lit1442_6F8360, (char*)lit1443_6F8368,
+};
 float dungeonFog[36] = {
     0.0f, 10.0f, 15.0f, 200.0f, 4000.0f, 80.0f, 55.0f, 75.0f, 80.0f,
     10.0f, 80.0f, 120.0f, 0.0f, 4000.0f, 50.0f, 50.0f, 60.0f, 70.0f,
@@ -7327,12 +7338,15 @@ enter:
     return next;
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8244);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", r$8238);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", init$8239);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", alpharate$8241);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", init$8242);
-#ifdef NON_MATCHING
+// Pixel data of a loaded texture chunk. Inferred inline; the name is ours.
+static inline unsigned char* TextureDataOf(ccTexChunk* tex)
+{
+    if (tex->bltData) {
+        return (unsigned char*)tex->bltData->dataAdrs;
+    }
+    return 0;
+}
+
 void DUNGEON::DrawMap()
 {
     static float r = 0.0f;
@@ -7355,16 +7369,11 @@ void DUNGEON::DrawMap()
     ccEntryObj* temp;
 
     if (worldman->dungeonMapMode != 1 && worldman->specialRoom == -1) {
-        if (mapHideFlag) {
+        if (mapHideFlag != 0) {
             tex = (ccTexChunk*)ccs->GetChunkAdrsF("TEX_xdsmap02", 0);
-            if (tex->bltData) {
-                texp = (unsigned char*)tex->bltData->dataAdrs;
-            }
-            else {
-                texp = 0;
-            }
+            texp = TextureDataOf(tex);
             for (j = 0; j < 200; j++) {
-                for (i = 0, k = 199; i < 200; i++, k--) {
+                for (k = 199, i = 0; i < 200; k--, i++) {
                     switch (smallmap[level][i][j]) {
                     case 1:
                         texp[(255 - (j + 12)) * 256 + k + 12] = 0xFF;
@@ -7400,7 +7409,8 @@ void DUNGEON::DrawMap()
             alpha = 128;
         }
         sceVu0CopyVector(p, plw.pw->pos);
-        sx = 200 - (int)(p[0] / 300.0f);
+        sx = (int)(p[0] / 300.0f);
+        sx = 200 - sx;
         sy = (int)(p[1] / 300.0f);
         sx = (float)(sx * 2) - 80.0f;
         sy = (float)(sy * 2) - 80.0f;
@@ -7415,8 +7425,12 @@ void DUNGEON::DrawMap()
             if (temp->entParam.floor == level && minimap[level][temp->entParam.block].flag == 1) {
                 tx = temp->entParam.pos[0];
                 ty = temp->entParam.pos[1];
-                x = (200 - tx / 300) * 2 - 1;
-                y = ty / 300 * 2;
+                x = tx / 300;
+                x = 200 - x;
+                y = ty / 300;
+                x *= 2;
+                y *= 2;
+                x -= 1;
                 if (tx % 300 > 200) {
                     x -= 2;
                 }
@@ -7441,11 +7455,15 @@ void DUNGEON::DrawMap()
                 if (temp->entParam.id >= 38 && temp->entParam.id < 45) {
                     idol = 1;
                 }
-                if (temp->entParam.id < 6 || temp->entParam.id == 17 || idol == 1) {
+                if (temp->entParam.id <= 5 || temp->entParam.id == 17 || idol == 1) {
                     tx = temp->entParam.pos[0];
                     ty = temp->entParam.pos[1];
-                    x = (200 - tx / 300) * 2 - 1;
-                    y = ty / 300 * 2;
+                    x = tx / 300;
+                    x = 200 - x;
+                    y = ty / 300;
+                    x *= 2;
+                    y *= 2;
+                    x -= 1;
                     if (tx % 300 > 200) {
                         x -= 2;
                     }
@@ -7467,7 +7485,8 @@ void DUNGEON::DrawMap()
             temp = temp->next;
         }
         if (UpRoom[level] != 15 && minimap[level][UpRoom[level]].flag == 1) {
-            x = 200 - (int)(startpos[0][level][0] / 300.0f);
+            x = (int)(startpos[0][level][0] / 300.0f);
+            x = 200 - x;
             y = (int)(startpos[0][level][1] / 300.0f);
             map1->SetTexPos(233, 45, 1);
             map1->SetTexelSize(14, 10);
@@ -7481,7 +7500,8 @@ void DUNGEON::DrawMap()
             }
         }
         if (DownRoom[level] != 15 && minimap[level][DownRoom[level]].flag == 1) {
-            x = 200 - (int)(startpos[1][level][0] / 300.0f);
+            x = (int)(startpos[1][level][0] / 300.0f);
+            x = 200 - x;
             y = (int)(startpos[1][level][1] / 300.0f);
             map1->SetTexPos(225, 19, 1);
             map1->SetTexelSize(29, 10);
@@ -7496,7 +7516,8 @@ void DUNGEON::DrawMap()
             temp = g_entCtrl->gimHead;
             for (i = 0; i < g_entCtrl->gimNum; i++) {
                 if (temp->entParam.id == 20 && minimap[level][temp->entParam.block].flag == 1) {
-                    x = 200 - (int)(temp->entParam.pos[0] / 300.0f);
+                    x = (int)(temp->entParam.pos[0] / 300.0f);
+                    x = 200 - x;
                     y = (int)(temp->entParam.pos[1] / 300.0f);
                     map1->rot = 0.0f;
                     map1->SetCenter(0.0f, 0.0f);
@@ -7545,9 +7566,6 @@ void DUNGEON::DrawMap()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", DrawMap__7DUNGEONFv);
-#endif
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7704);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8234);
@@ -7858,15 +7876,6 @@ static inline void MapBlockOf(int& bx, int& by, float y, float x)
 {
     bx = (int)(x / 750.0f);
     by = (int)(y / 750.0f);
-}
-
-// Pixel data of a loaded texture chunk. Inferred inline; the name is ours.
-static inline unsigned char* TextureDataOf(ccTexChunk* tex)
-{
-    if (tex->bltData) {
-        return (unsigned char*)tex->bltData->dataAdrs;
-    }
-    return 0;
 }
 
 void DUNGEON::Draw()
