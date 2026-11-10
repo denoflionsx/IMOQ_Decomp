@@ -295,16 +295,19 @@ inline void* GetLayerWork(ccLayer* layer, int size)
     return GetWorkSub(size, layer->packetCtrl.useGrp->grpRoot, ccDrawPacket::checkSize);
 }
 
+// The nested inline gives the stepped tail its own register, as in libcc3d's Draw.
+inline void LinkTag(sceDmaTag* t, sceDmaTag* next)
+{
+    if ((1 << (t->id >> 4)) & 0x39) {
+        t = (sceDmaTag*)((char*)t + (t->qwc + 1) * 16);
+    }
+    t->next = next;
+}
+
 inline void AddLayerPacketFront(ccLayer* layer, sceDmaTag* head, sceDmaTag* tail)
 {
-    sceDmaTag* t;
-
     if (layer->packetCtrl.useGrp->dtag0) {
-        t = tail;
-        if ((1 << (t->id >> 4)) & 0x39) {
-            t = (sceDmaTag*)((char*)t + (t->qwc + 1) * 16);
-        }
-        t->next = layer->packetCtrl.useGrp->dtag0;
+        LinkTag(tail, layer->packetCtrl.useGrp->dtag0);
         layer->packetCtrl.useGrp->dtag0 = head;
     }
     else {
@@ -357,7 +360,7 @@ void ccRasterNoize::SetNoize(int max)
 }
 
 #ifdef NON_MATCHING
-// Allocation and DMA insertion still use different registers.
+// The allocation size is computed once where retail recomputes it for the call.
 #pragma inline_depth(3)
 void ccRasterNoize::MakePacket()
 {
