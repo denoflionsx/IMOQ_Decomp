@@ -85,6 +85,9 @@ extern char* openTrapBoxMessages[];
 extern char* gratsLevelUpMessages[];
 extern char* openTreasureBoxMessages[];
 extern char* walkingTalkMessages[][3];
+extern char* attackFatalHitMessages[][3];
+extern char* attackSmallHitMessages[][3];
+extern char* attackHitMessages[][3];
 extern char* bullMessages[][3];
 extern char* dashForEnemyMessages[][3];
 extern char* timidMessages[][3];
@@ -3846,7 +3849,59 @@ void ccAI::ChatMessageEnteredTown()
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageChatCmdAccept__4ccAIFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageDamage__4ccAIFi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageAttack__4ccAIFP6ccCharii);
+// Comments on every third hit dealt: a guarded attribute, or how large the damage was.
+void ccAI::ChatMessageAttack(ccChar* tp, int dmg, int sid)
+{
+    ccSpcChar* bp;
+    int fatal;
+    int small;
+    int max;
+    int atr;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (dmg < 0) {
+        return;
+    }
+    if (++atkMsgCnt > 2) {
+        atkMsgCnt = 0;
+    }
+    if (bp->partyFlag == 1) {
+        if (sid > 1 && (tp->base->type & 0xE0)) {
+            atr = ccSkillAttributeCheck(sid);
+            if (atr != -1 && atkMsgCnt >= 0 && dmg == 0 && atr == CheckCharAttribute__6ccCharFi(tp, 0)) {
+                ChatMessageAttributeGuard(atr);
+                atkMsgCnt = -3;
+                return;
+            }
+        }
+        if (atkMsgCnt == 0) {
+            max = tp->maxHP;
+            fatal = max / 3;
+            small = max / 100;
+            if (small <= 0) {
+                small = 1;
+            }
+            if (dmg > fatal) {
+                if ((rand() >> 3) & 1) {
+                    ChatMessage(attackFatalHitMessages[MessageIndex()][(rand() >> 3) % 3], 0, 0, 0);
+                }
+            }
+            else if (dmg < small && max > 30) {
+                if (tp->base->type & 0xC0) {
+                    if (!((rand() >> 3) & 3)) {
+                        ChatMessage(attackSmallHitMessages[MessageIndex()][(rand() >> 3) % 3], 0, 0, 0);
+                    }
+                }
+                else if ((rand() >> 3) & 1) {
+                    ChatMessage(attackSmallHitMessages[MessageIndex()][(rand() >> 3) % 3], 0, 0, 0);
+                }
+            }
+            else if ((rand() >> 3) & 1) {
+                ChatMessage(attackHitMessages[MessageIndex()][(rand() >> 3) % 3], 0, 0, 0);
+            }
+        }
+    }
+}
 void ccAI::ChatMessageEquipOK()
 {
     ccSpcChar* bp;
