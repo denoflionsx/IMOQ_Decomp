@@ -4419,6 +4419,9 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", MakeRoom__7DUNGEONFP8ROOMDAT
 #endif
 
 #ifdef NON_MATCHING
+// opt_lifetimes splits the loop and exit-bit uses of k from its first use, the room size; retail colors them late.
+// Retail still keeps the first exit-bit read in the loop counter register.
+#pragma opt_lifetimes on
 void DUNGEON::MakeRealMap()
 {
     int i;
@@ -4429,7 +4432,8 @@ void DUNGEON::MakeRealMap()
 
     for (i = 0; i < 150; i++) {
         if (roomdata[i].floor == level) {
-            switch (roomdata[i].size) {
+            k = roomdata[i].size;
+            switch (k) {
             case 0:
                 door = 1;
                 roomsize = 4;
@@ -4476,6 +4480,7 @@ void DUNGEON::MakeRealMap()
         }
     }
 }
+#pragma opt_lifetimes reset
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", MakeRealMap__7DUNGEONFv);
 #endif
