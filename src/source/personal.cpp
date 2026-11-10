@@ -5,7 +5,9 @@
 #include "source/common.h"
 #include "source/entctrl.h"
 #include "source/gamectrl.h"
+#include "source/mother.h"
 #include "source/player.h"
+#include "source/skillparam.h"
 #include "source/spcchar.h"
 #include "system/libhit.h"
 #include "math.h"
@@ -58,6 +60,9 @@ char* getAttributeStr(int atype, int sw);
 int ccAISysMsgEntry(ccAI* a, ccAIEntry* p);
 void ccAISysMsgWithdrawal(int id);
 ccChar* ccAISysMsgCheckEntryChar(int n);
+int ccAISysMsgSend(int name, short, unsigned short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime);
+int ccAISysMsgSendP(int name, short, unsigned short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, int param, void* ptr);
+ccSkillParam* ccGetSkillParam(int id);
 
 char* naviPointNameTable[8] = {
     0,
@@ -126,6 +131,25 @@ char* attributeStrTbl2[8] = {
     "Darkness",
     "Thunder",
 };
+
+// Inferred inline APIs; the names are ours.
+static inline void SetMoveRun(ccAI* a, int f)
+{
+    ((ccSpcChar*)a->bodyPtr)->moveFlag = f;
+    ((ccSpcChar*)a->bodyPtr)->runFlag = f;
+}
+
+// HP below which a character with this ID asks for healing in battle.
+static inline int HealLine(int maxHP, int id)
+{
+    return maxHP * spcAIParam[id].healRate / 100;
+}
+
+// Retail widens the IDs before these calls.
+static inline int SysMsgSend(int name, int p, int sender, int receiver, int priority, int delayTime)
+{
+    return ccAISysMsgSend(name, p, sender, receiver, priority, delayTime);
+}
 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", __ct__4ccAIFi);
 void ccAI::Imprint(int spcID)
@@ -225,7 +249,19 @@ void ccAI::SetTargetPosDirc(float* tp)
     ap[2] = dircTg;
     sceVu0CopyVector(bodyPtr->dirc, ap);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", Greeting__4ccAIFP6ccChari);
+void ccAI::Greeting(ccChar* target, int n)
+{
+    sceVu0FVECTOR ap;
+    sceVu0FVECTOR tp;
+
+    targetPtr = target;
+    talkFlag = 1;
+    sceVu0CopyVector(ap, bodyPtr->posP);
+    sceVu0CopyVector(tp, targetPtr->posP);
+    sceVu0SubVector(ap, tp, ap);
+    gDeg = RAD2DEG(atan2f(ap[0], -ap[1]));
+    SetMoveRun(this, 0);
+}
 void ccAI::ManualMode()
 {
     sceVu0FVECTOR d;
@@ -311,7 +347,27 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", AttackTarget__4ccAIFP6ccCha
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchTarget__4ccAIFii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchTargetNear__4ccAIFii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CountTargetInArea__4ccAIFif);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", levelCheck__4ccAIFv);
+// Reports a level change since the last check to the party: -1 for a loss, 1 for a gain.
+int ccAI::levelCheck()
+{
+    int result;
+    ccSpcChar* bp;
+
+    result = 0;
+    bp = (ccSpcChar*)bodyPtr;
+    if (!manualSW && bp->actNum != 14) {
+        if (bp->base->level < levelOld) {
+            ccAISysMsgSendP(0x10009, -1, bp->CheckSysMsgID(), 0xFFFF, 0, 30, -1, bp);
+            result = -1;
+        }
+        else if (levelOld < bp->base->level) {
+            ccAISysMsgSendP(0x1000A, -1, bp->CheckSysMsgID(), 0xFFFF, 0, 30, -1, bp);
+            result = 1;
+        }
+    }
+    levelOld = bp->base->level;
+    return result;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchDebuffUnusedEnemy__4ccAIFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchBuffUnusedFellow__4ccAIFi);
 int ccAI::CheckTarget(ccChar* tp)
@@ -342,7 +398,22 @@ int ccAI::CheckSkillList(int skillID)
     }
     return 0;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckSkillList2__4ccAIFii);
+// Counts known skills of the given type whose target type intersects ttype.
+int ccAI::CheckSkillList2(int stype, int ttype)
+{
+    int i;
+    int result;
+    short* sl;
+
+    result = 0;
+    sl = SkillListOf(saveData, bodyPtr->base->id);
+    for (i = 0; i < 20; i++) {
+        if (sl[i] != -1 && stype == ccSkillCheckType(sl[i]) && (ttype & ccGetSkillParam(sl[i])->targetType)) {
+            result++;
+        }
+    }
+    return result;
+}
 // Counts the buff skills this character knows, leaving out skills 178 to 180.
 int ccAI::CheckBuffSkillListNum()
 {
@@ -457,8 +528,55 @@ int ccAI::StopNormalAttack()
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", UseSkill__4ccAIFiP6ccChar);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", UseItem__4ccAIFiP6ccChar);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChangeMode__4ccAIFii);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckNeedHealing__4ccAIFP6ccChari);
+// Switches the AI mode; unless f is set the change is announced to this character's own queue first.
+void ccAI::ChangeMode(int n, int f)
+{
+    int i;
+
+    if (mode != n) {
+        if (!f) {
+            if (sysMsg.id == -1) {
+                return;
+            }
+            SysMsgSend(n | 0xC0000, mode, sysMsg.id, sysMsg.id, 0, 0);
+        }
+        modeOld = mode;
+        mode = n;
+        if (n == 3) {
+            battleFlag = 1;
+            attackCycle = 0;
+        }
+        else if (n == 1) {
+            battleFlag = -1;
+        }
+    }
+}
+// True when tp (or this character) is below full HP, or below its healRate percentage in battle.
+int ccAI::CheckNeedHealing(ccChar* tp, int flag)
+{
+    int result;
+    int n;
+    ccCondition* cd;
+
+    result = 0;
+    if (!tp) {
+        tp = bodyPtr;
+    }
+    cd = &tp->condition;
+    if (cd->dead != 0 && cd->dead != 5) {
+        return 0;
+    }
+    if (flag || game->inBattle != 1 || (strategy == 3 && bodyPtr == tp)) {
+        n = tp->maxHP;
+    }
+    else {
+        n = HealLine(tp->maxHP, bodyPtr->base->id);
+    }
+    if (tp->HP < n) {
+        result = 1;
+    }
+    return result;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckConditionMinus__4ccAIFP6ccChari);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckFrontObstacle__4ccAIFf);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckFrontObstacleF__4ccAIFPf);
