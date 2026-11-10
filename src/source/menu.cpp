@@ -2,6 +2,7 @@
 
 #include "libvu0.h"
 #include "math.h"
+#include "stdlib.h"
 #include "string.h"
 #define MENU_IMPL
 #include "source/menu.h"
@@ -142,12 +143,20 @@ inline void ccMenuCtrl::BackMenu()
     menuWindowPr->InitCursol(1);
 }
 
-// Inferred inline API; the name is ours.
+// Inferred inline APIs; the names are ours. Play record counters, capped at 10000.
 static inline void AddSymbolCount(ccSaveData* s)
 {
     s->symbolCount++;
     if (s->symbolCount > 10000) {
         s->symbolCount = 10000;
+    }
+}
+
+static inline void AddItemObjCount(ccSaveData* s)
+{
+    s->itemObjCount++;
+    if (s->itemObjCount > 10000) {
+        s->itemObjCount = 10000;
     }
 }
 
@@ -1240,7 +1249,66 @@ void ccMenuCtrl::VirusMenu()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemObjMenu__10ccMenuCtrlFv);
+// Breaks the targeted object; one time in three it yields an area item.
+void ccMenuCtrl::ItemObjMenu()
+{
+    ccEntryParam* ent;
+
+    switch (proccess) {
+    case 0:
+        cmndTargetFix = 1;
+        proccess++;
+        waitCount = 0;
+        break;
+    case 1:
+        if (waitCount++ > 2) {
+            itemNum = -1;
+            trapNum = -1;
+            if (cmndTarget) {
+                ent = &((ccEntryObj*)cmndTarget)->entParam;
+                itemNum = ent->param[1];
+                plw.pw->BreakSomething(0);
+            }
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 2:
+        waitCount++;
+        if (waitCount >= 12) {
+            plw.pw->AttackCancel();
+            proccess++;
+        }
+        break;
+    case 3:
+        if (cmndTarget) {
+            cmndTarget->EntryAffect(plw.pw, 11, 0, 0, 0);
+        }
+        ccChangeCmndTarget(0);
+        AddItemObjCount(saveData);
+        if (rand() % 3 == 0) {
+            waitCount = 0;
+            proccess++;
+        }
+        else {
+            cmndTargetFix = 0;
+            CloseMenu();
+        }
+        break;
+    case 4:
+        if (waitCount++ > 15) {
+            if (!still) {
+                bgStatus = 1;
+                mode = 0;
+                ccSleepAllThread();
+                StillOn();
+            }
+            itemNum = AreaItem(itemNum, 3);
+            ChangeMenu(29);
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TrapObjMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemIdolMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TimeIdolMenu__10ccMenuCtrlFv);
