@@ -1906,7 +1906,249 @@ void ccEff::Draw(float* pos, unsigned short frame)
 }
 INCLUDE_RODATA("asm/main/nonmatchings/system/libcc3d", lit3922);
 INCLUDE_RODATA("asm/main/nonmatchings/system/libcc3d", lit3923);
+#ifdef NON_MATCHING
+extern char D_2CA8[];
+
+// The packet and its fields match; the scratchpad pointer takes s0 where retail keeps this.
+class ccEffUVPat {
+public:
+    /* 0x0 */ unsigned short u;
+    /* 0x2 */ unsigned short v;
+    /* 0x4 */ unsigned short transparency;
+    /* 0x6 */ signed short pad0;
+}; /* size 0x8 */
+
+class ccEffPac0 {
+public:
+    /* 0x000 */ _sceDmaTag nextTag1;
+    /* 0x010 */ _sceDmaTag nextTag2;
+    /* 0x020 */ unsigned int vif0[4];
+    /* 0x030 */ float matrix[4][4];
+    /* 0x070 */ float scaleX;
+    /* 0x074 */ float scaleY;
+    /* 0x078 */ float rotsin;
+    /* 0x07C */ float rotcos;
+    /* 0x080 */ float fogInfo[4];
+    /* 0x090 */ sceGifTag gtag0;
+    /* 0x0A0 */ sceGsAlpha alpha;
+    /* 0x0A8 */ unsigned long alphaAdrs;
+    /* 0x0B0 */ sceGsTest test;
+    /* 0x0B8 */ unsigned long testAdrs;
+    /* 0x0C0 */ unsigned long texflush;
+    /* 0x0C8 */ unsigned long texflushAdrs;
+    /* 0x0D0 */ sceGsTex0 tex0;
+    /* 0x0D8 */ unsigned long tex0Adrs;
+    /* 0x0E0 */ sceGsTex1 tex1;
+    /* 0x0E8 */ unsigned long tex1Adrs;
+    /* 0x0F0 */ sceGsMiptbp1 miptbp1;
+    /* 0x0F8 */ unsigned long miptbp1Adrs;
+    /* 0x100 */ sceGsClamp clamp;
+    /* 0x108 */ unsigned long clampAdrs;
+    /* 0x110 */ sceGsRgbaq rgbaq;
+    /* 0x118 */ unsigned long rgbaqAdrs;
+    /* 0x120 */ unsigned long fogcol;
+    /* 0x128 */ unsigned long fogcolAdrs;
+    /* 0x130 */ sceGsZbuf zbuf;
+    /* 0x138 */ unsigned long zbufAdrs;
+    /* 0x140 */ sceGifTag gtag1;
+    /* 0x150 */ unsigned int vif1[8];
+    /* 0x170 */ unsigned int uv0;
+    /* 0x174 */ unsigned int uv1;
+    /* 0x178 */ unsigned int uv2;
+    /* 0x17C */ unsigned int uv3;
+    /* 0x180 */ unsigned int vif2[2];
+    /* 0x188 */ float x0;
+    /* 0x18C */ float y0;
+    /* 0x190 */ float x1;
+    /* 0x194 */ float y1;
+    /* 0x198 */ float x2;
+    /* 0x19C */ float y2;
+    /* 0x1A0 */ float x3;
+    /* 0x1A4 */ float y3;
+    /* 0x1A8 */ unsigned int vif3[2];
+}; /* size 0x1B0 */
+
+// VU0 conversion to a sign-extended integer.
+inline int Ftoi0(float f)
+{
+    int i;
+
+    __asm__ volatile("qmtc2.ni %1, $vf1; vftoi0.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll32 %0, %0, 0; dsra32 %0, %0, 0" : "=r"(i) : "r"(f));
+    return i;
+}
+
+inline void AddPacketFront(ccDrawPacketCtrl* c, _sceDmaTag* head, _sceDmaTag* tail)
+{
+    _sceDmaTag* t;
+
+    if (c->useGrp->dtag0) {
+        t = tail;
+        if ((1 << (t->id >> 4)) & 0x39) {
+            t = (_sceDmaTag*)((char*)t + (t->qwc + 1) * 16);
+        }
+        t->next = c->useGrp->dtag0;
+        c->useGrp->dtag0 = head;
+    }
+    else {
+        c->useGrp->dtag0 = head;
+        c->useGrp->dtag1 = tail;
+    }
+}
+
+// Draws one camera-facing sprite frame through the VU1 effect microprogram.
+void ccEff::Draw(unsigned short patNum)
+{
+    class S {
+    public:
+        /* 0x00 */ sceVu0FMATRIX m0;
+        /* 0x40 */ float z;
+    };
+    int t;
+    unsigned int uv;
+    S* s;
+    ccLayer* layer;
+    ccView* view;
+    ccEffPac0* dl;
+    unsigned long test1;
+    int aref;
+
+    t = Ftoi0(transparency * (int)pat[patNum].transparency) >> 5;
+    if (t < 0) {
+        return;
+    }
+    if (t >= 256) {
+        t = 255;
+    }
+    uv = *(unsigned int*)&pat[patNum].u;
+    s = (S*)ccSpadAlloc(sizeof(S));
+    layer = ccLayer::active;
+    view = layer->view;
+    sceVu0UnitMatrix(s->m0);
+    s->m0[0][0] = scaleX;
+    s->m0[1][1] = scaleY;
+    if (rotate != 0.0f) {
+        sceVu0RotMatrixZ(s->m0, s->m0, rotate);
+    }
+    sceVu0MulMatrix(s->m0, view->fview, s->m0);
+    sceVu0TransMatrix(s->m0, s->m0, pos);
+    sceVu0MulMatrix(s->m0, view->world_screen, s->m0);
+    if (!(s->m0[3][3] < view->bboxClipMin[3]) && s->m0[3][3] <= view->bboxClipMax[3]) {
+        dl = (ccEffPac0*)layer->packetCtrl.GetWork(sizeof(ccEffPac0));
+        if (dl) {
+            *(u_long128*)&dl->nextTag1 = 0;
+            dl->nextTag1.id = 0x20;
+            dl->nextTag1.next = &dl->nextTag2;
+            *(u_long128*)&dl->nextTag2 = 0;
+            dl->nextTag2.id = 0x20;
+            dl->nextTag2.qwc = 0x19;
+            dl->nextTag2.p[0] = 0x05000000;
+            dl->nextTag2.p[1] = 0x01000404;
+            if (tex.texChunk && tex.texChunk->bltData && !(tex.texChunk->bltData->flag & 2)) {
+                tex.texChunk->bltData->MakePacketLoadDataSub(layer, tex.texChunk->mipmap + 1, &dl->nextTag1);
+            }
+            if (tex.clutChunk && tex.clutChunk->bltData && !(tex.clutChunk->bltData->flag & 2)) {
+                tex.clutChunk->bltData->MakePacketLoadDataSub(layer, &dl->nextTag1);
+            }
+            if (t < 0x1000 || (flag & 0x20) || (tex.texChunk ? tex.texChunk->flag & 8 : 0)) {
+                layer->sort.Add(s->m0[3][2] / s->m0[3][3], &dl->nextTag1, &dl->nextTag2);
+            }
+            else {
+                AddPacketFront(&layer->packetCtrl, &dl->nextTag1, &dl->nextTag2);
+            }
+            dl->vif0[0] = 0x20000000;
+            dl->vif0[1] = 0x50505050;
+            dl->vif0[2] = 0x13000000;
+            dl->vif0[3] = 0x6C124000;
+            sceVu0CopyMatrix(dl->matrix, s->m0);
+            dl->fogInfo[0] = ccDrawEnv::active->fMin;
+            dl->fogInfo[1] = ccDrawEnv::active->fMax;
+            dl->fogInfo[2] = ccDrawEnv::active->fogB;
+            dl->fogInfo[3] = ccDrawEnv::active->fogA;
+            unsigned long gif0Tbl[2] = { 0xA000000000000001, 0xEEEEEEEEEEEEEEEE };
+            unsigned long gif1Tbl[2] = { 0, 0x000000052525252A };
+
+            gif1Tbl[0] = 1 | 0x8000 | (1L << 46) | ((unsigned long)prim << 47) | (9L << 60);
+            *(u_long128*)&dl->gtag0 = *(u_long128*)gif0Tbl;
+            if (!(flag & 0x20)) {
+                aref = tex.texChunk ? (tex.texChunk->aref * t) >> 7 : 0;
+                test1 = test | ((long)aref << 4);
+            }
+            else {
+                test1 = test;
+            }
+            *(unsigned long*)&dl->alpha = *(unsigned long*)&alpha;
+            dl->alphaAdrs = 0x42;
+            if (test1 & 0x10000) {
+                *(unsigned long*)&dl->test = test1;
+                dl->testAdrs = 0x47;
+                *(unsigned long*)&dl->zbuf = ccSys->zbuf_1;
+                dl->zbufAdrs = 0x4E;
+            }
+            else {
+                *(unsigned long*)&dl->test = (test1 & ~0x70000L) | 0x30000;
+                dl->testAdrs = 0x47;
+                *(unsigned long*)&dl->zbuf = ccSys->zbuf_1 | (1L << 32);
+                dl->zbufAdrs = 0x4E;
+            }
+            if (tex.texChunk) {
+                if (tex.clutChunk) {
+                    *(unsigned long*)&dl->tex0 = *(unsigned long*)&tex.texChunk->tex0 | *(unsigned long*)&tex.clutChunk->tex0;
+                }
+                else {
+                    *(unsigned long*)&dl->tex0 = *(unsigned long*)&tex.texChunk->tex0;
+                }
+                dl->tex0Adrs = 6;
+                *(unsigned long*)&dl->tex1 = *(unsigned long*)&tex.texChunk->tex1 | *(unsigned long*)&ccDrawEnv::active->tex1;
+                dl->tex1Adrs = 0x14;
+                *(unsigned long*)&dl->miptbp1 = *(unsigned long*)&tex.texChunk->miptbp1;
+                dl->miptbp1Adrs = 0x34;
+                *(unsigned long*)&dl->clamp = *(unsigned long*)&tex.texChunk->clamp;
+                dl->clampAdrs = 8;
+            }
+            else {
+                *(unsigned long*)&dl->tex0 = 0;
+                dl->tex0Adrs = 6;
+                *(unsigned long*)&dl->tex1 = 0;
+                dl->tex1Adrs = 0x14;
+                *(unsigned long*)&dl->miptbp1 = 0;
+                dl->miptbp1Adrs = 0x34;
+                *(unsigned long*)&dl->clamp = 0;
+                dl->clampAdrs = 8;
+            }
+            dl->texflush = 0;
+            dl->texflushAdrs = 0x3F;
+            *(unsigned long*)&dl->rgbaq = (unsigned int)((color & 0xFFFFFF) | (t << 24)) | (0x3F800000L << 32);
+            dl->rgbaqAdrs = 1;
+            dl->fogcol = ccDrawEnv::active->fogColor;
+            dl->fogcolAdrs = 0x3D;
+            *(u_long128*)&dl->gtag1 = *(u_long128*)gif1Tbl;
+            dl->vif1[0] = 0x05000001;
+            dl->vif1[1] = 0x30000000;
+            dl->vif1[2] = uv & 0xFFFF;
+            dl->vif1[3] = uv >> 16;
+            dl->vif1[4] = 0;
+            dl->vif1[5] = 0x3F800000;
+            dl->vif1[6] = 0;
+            dl->vif1[7] = 0x75044020;
+            dl->uv0 = 0;
+            dl->uv1 = wh & 0xFFFF;
+            dl->uv2 = wh & 0xFFFF0000;
+            dl->uv3 = wh;
+            dl->vif2[0] = 0;
+            dl->vif2[1] = 0x74044024;
+            dl->x2 = dl->x0 = x0;
+            dl->x3 = dl->x1 = x1;
+            dl->y1 = dl->y0 = y0;
+            dl->y3 = dl->y2 = y1;
+            dl->vif3[0] = 0;
+            dl->vif3[1] = ((int)D_2CA8 >> 3) | 0x14000000;
+        }
+    }
+    ccSys->spadAdrs = (unsigned int)s;
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Draw__5ccEffFUs);
+#endif
 void ccEffObj::Init(ccEffChunk* chunk)
 {
     eff.Init(chunk, 1);
