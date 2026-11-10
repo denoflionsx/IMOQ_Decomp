@@ -356,9 +356,6 @@ extern ccChar* effAttributeGuardEntry[20];
 extern int strEffectStopFlag;
 extern ccLayer* effSBL;
 extern unsigned int effectSerialNum;
-extern float effSR;
-extern float panelCamDist;
-extern float effIV;
 extern ccParticleGenerator hitPhotonDummyG;
 extern ccEffect effWork[500];
 extern ccEffect2 effWork2[100];
@@ -721,32 +718,6 @@ int tableAbilityDownS2[7] = { 114, 110, 111, 112, 114, 113, 1 };
 int tableAbilityDownS3[7] = { 202, 198, 199, 43, 200, 201, 203 };
 ccParticleForceFieldParam hitPhotonDummyF1 = { 1, 0, 1, 0, 0.0f, { -0.2f, 0.0f, 0.0f, 1.0f } };
 ccParticleForceFieldParam hitPhotonDummyF2 = { 1, 0, 6, 0, 0.0f, { 4.0f, 1.0f, 30.0f, 1.0f } };
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1810);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1811);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1812);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1813);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1860);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1861);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1862);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1863);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1868);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1869);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1870);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1871);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1872);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1881);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1882);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1883);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1884);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1885);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit2357);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit2358);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit2359);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit2360);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit2584);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit2594);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit3610);
-int effDungeonEntranceColor[7] = { -1, 0x66, 0x67, 0x68, 0x69, 0x6A, 0x6B };
 
 
 void ccSetQuaternion(float* q, float* v, float w)
@@ -758,8 +729,14 @@ void ccSetQuaternion(float* q, float* v, float w)
     sceVu0CopyVector(q, t);
 }
 
-#ifdef NON_MATCHING
-// FP register coloring of the quaternion components differs.
+// Inferred quaternion component indices; the names are ours. Retail's operand orders are the parser's for subscripts
+// that name const objects, which it ranks above literal indices.
+const int QX = 0;
+const int QY = 1;
+const int QZ = 2;
+const int QW = 3;
+
+// Retail expands this into ccEffect::Main, so it had at most 14 statements; which assignments shared one is not recorded.
 void ccQuaternionToMatrix(float (*m)[4], float* q)
 {
     float norm;
@@ -774,31 +751,16 @@ void ccQuaternionToMatrix(float (*m)[4], float* q)
     float wy;
     float wz;
 
-    norm = q[0] * q[0] + q[1] * q[1] + q[2] * q[2] + q[3] * q[3];
+    norm = q[QX] * q[QX] + q[QY] * q[QY] + q[QZ] * q[QZ] + q[QW] * q[QW];
     s = (norm > 0.0f) ? 2.0f / norm : 0.0f;
-    xx = s * (q[0] * q[0]);
-    yy = s * (q[1] * q[1]);
-    zz = s * (q[2] * q[2]);
-    xy = s * (q[0] * q[1]);
-    xz = s * (q[0] * q[2]);
-    yz = s * (q[1] * q[2]);
-    wx = s * (q[0] * q[3]);
-    wy = s * (q[1] * q[3]);
-    wz = s * (q[3] * q[2]);
+    xx = s * (q[QX] * q[QX]), yy = s * (q[QY] * q[QY]), zz = s * (q[QZ] * q[QZ]);
+    xy = s * (q[QX] * q[QY]), xz = s * (q[QX] * q[QZ]), yz = s * (q[QY] * q[QZ]);
+    wx = s * (q[QW] * q[QX]), wy = s * (q[QW] * q[QY]), wz = s * (q[QW] * q[QZ]);
     sceVu0UnitMatrix(m);
-    m[0][0] = 1.0f - (yy + zz);
-    m[1][0] = xy + wz;
-    m[2][0] = xz - wy;
-    m[0][1] = xy - wz;
-    m[1][1] = 1.0f - (xx + zz);
-    m[2][1] = yz + wx;
-    m[0][2] = xz + wy;
-    m[1][2] = yz - wx;
-    m[2][2] = 1.0f - (xx + yy);
+    m[0][0] = 1.0f - (yy + zz), m[1][0] = xy + wz, m[2][0] = xz - wy;
+    m[0][1] = xy - wz, m[1][1] = 1.0f - (xx + zz), m[2][1] = yz + wx;
+    m[0][2] = xz + wy, m[1][2] = yz - wx, m[2][2] = 1.0f - (xx + yy);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", ccQuaternionToMatrix__FPA4_fPf);
-#endif
 
 // Inferred inline API; the name is ours. The shortest-arc rotation from a to b.
 static inline void ccQuaternionArc(float* q, float* a, float* b)
@@ -1166,8 +1128,6 @@ void ccEffect::InitEffect(int effectID, int sw)
         break;
     }
 }
-#ifdef NON_MATCHING
-// Needs ccQuaternionToMatrix inlined; its norm sum emits adda operands in the other order.
 // Inferred inline API; the name is ours.
 static inline ccCharBaseParam* BaseOf(ccChar* c)
 {
@@ -1200,6 +1160,9 @@ static inline void EffHalt()
         nop
     }
 }
+
+static float effSR = 0.8f;
+static float panelCamDist = 1000.0f;
 
 void ccEffect::Main()
 {
@@ -3579,9 +3542,6 @@ end:
     }
     ccSys->spadAdrs = (unsigned int)s;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", Main__8ccEffectFv);
-#endif
 void ccEffect::FadeIn(int fadeInTime, int tt)
 {
     int timeCnt = tt;
@@ -4030,6 +3990,7 @@ static inline void EffAssert(unsigned char c)
     }
 }
 
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit3610);
 #ifdef NON_MATCHING
 // Retail colors the parameters in declaration order.
 ccEffect* effMeteoFireBall2(float* p, ccChar* t, int atr)
@@ -4899,6 +4860,8 @@ int effBossRoomEntrance(float* p, int* sw)
     }
     return 1;
 }
+
+int effDungeonEntranceColor[7] = { -1, 0x66, 0x67, 0x68, 0x69, 0x6A, 0x6B };
 
 int effDungeonEntrance(float* p, int* sw, int col)
 {
@@ -5923,49 +5886,52 @@ ccEffect* effSkillTornadeRings(ccChar* tp, int atr, int level)
     return 0;
 }
 
-#ifdef NON_MATCHING
-// Retail swaps the effect pointer and last CLUT selector registers.
+// Inferred; the names are ours. The CLUT and texture selectors of one tornado element.
+struct TornadeClut {
+    int c1;
+    int c2;
+    int c3;
+    int tx;
+};
+
 ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level)
 {
     ccEffect* eff;
     ccParticleGenerator* gp;
     float p[4];
     int i;
-    int c1;
-    int c2;
-    int c3;
-    int tx;
+    TornadeClut c;
 
     switch (atr & 0xFC) {
     case 0x4:
-        c1 = 0xB5;
-        c2 = 0xDF;
-        c3 = 0xD8;
-        tx = 0x72;
+        c.c1 = 0xB5;
+        c.c2 = 0xDF;
+        c.c3 = 0xD8;
+        c.tx = 0x72;
         break;
     case 0x8:
-        c1 = 0;
-        c2 = 0;
-        c3 = 0;
-        tx = 0x6E;
+        c.c1 = 0;
+        c.c2 = 0;
+        c.c3 = 0;
+        c.tx = 0x6E;
         break;
     case 0x10:
-        c1 = 0xB0;
-        c2 = 0xDA;
-        c3 = 0xD3;
-        tx = 0x97;
+        c.c1 = 0xB0;
+        c.c2 = 0xDA;
+        c.c3 = 0xD3;
+        c.tx = 0x97;
         break;
     case 0x20:
-        c1 = 0xB2;
-        c2 = 0xDC;
-        c3 = 0xD5;
-        tx = 0x99;
+        c.c1 = 0xB2;
+        c.c2 = 0xDC;
+        c.c3 = 0xD5;
+        c.tx = 0x99;
         break;
     case 0x40:
-        c1 = 0xB1;
-        c2 = 0xDB;
-        c3 = 0xD4;
-        tx = 0x98;
+        c.c1 = 0xB1;
+        c.c2 = 0xDB;
+        c.c3 = 0xD4;
+        c.tx = 0x98;
         break;
     }
     eff = effc->NewEffect(0x59, 0);
@@ -5975,9 +5941,9 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level)
         eff->temp[0].i = 1;
         sceVu0CopyVector(eff->posT, tpos);
         sceVu0CopyVector(eff->pos, tpos);
-        if (c1) {
+        if (c.c1) {
             static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
-            static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(c1), (ccClutChunk*)ccParticleAdrs(0xAF));
+            static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(c.c1), (ccClutChunk*)ccParticleAdrs(0xAF));
         }
     }
     for (i = 0; i < 2; i++) {
@@ -5989,9 +5955,9 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level)
             eff->temp[0].i = 1;
             sceVu0CopyVector(eff->posT, tpos);
             sceVu0CopyVector(eff->pos, tpos);
-            if (c2) {
+            if (c.c2) {
                 static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
-                static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(c2), (ccClutChunk*)ccParticleAdrs(0xD9));
+                static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(c.c2), (ccClutChunk*)ccParticleAdrs(0xD9));
             }
         }
     }
@@ -6004,9 +5970,9 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level)
             eff->temp[0].i = 1;
             sceVu0CopyVector(eff->posT, tpos);
             sceVu0CopyVector(eff->pos, tpos);
-            if (c3) {
+            if (c.c3) {
                 static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
-                static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(c3), (ccClutChunk*)ccParticleAdrs(0xD2));
+                static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(c.c3), (ccClutChunk*)ccParticleAdrs(0xD2));
             }
         }
     }
@@ -6014,7 +5980,7 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level)
         gp = new ccParticleGenerator(&particleGeneratorTbl[level + 191], &skillTornadeSmokePFF1[level - 1], &skillTornadeSmokePFF2[level - 1], &skillTornadeSmokePFF3[level - 1], 0);
         sceVu0CopyVector(p, tpos);
         sceVu0CopyVector(gp->pos, p);
-        gp->pTexMod = tx;
+        gp->pTexMod = c.tx;
         startParticleGenerator(gp);
         if (atr & 0x40) {
             effSkillTornadeThunderPos(tpos, level);
@@ -6029,47 +5995,40 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level)
     }
     return eff;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effSkillTornadeRingsPos__FPfii);
-#endif
-#ifdef NON_MATCHING
-// Retail swaps the effect pointer and last CLUT selector registers.
 ccEffect* effSkillTornadeRingsPos(float* tpos, float* offset, int atr, int level)
 {
     ccEffect* eff;
     float pos[4];
     int i;
     float p[4];
-    int c1;
-    int c2;
-    int c3;
+    TornadeClut c;
 
     ccTransPosFW2LW(pos, tpos);
     switch (atr & 0xFC) {
     case 0x4:
-        c1 = 0xB5;
-        c2 = 0xDF;
-        c3 = 0xD8;
+        c.c1 = 0xB5;
+        c.c2 = 0xDF;
+        c.c3 = 0xD8;
         break;
     case 0x8:
-        c1 = 0;
-        c2 = 0;
-        c3 = 0;
+        c.c1 = 0;
+        c.c2 = 0;
+        c.c3 = 0;
         break;
     case 0x10:
-        c1 = 0xB0;
-        c2 = 0xDA;
-        c3 = 0xD3;
+        c.c1 = 0xB0;
+        c.c2 = 0xDA;
+        c.c3 = 0xD3;
         break;
     case 0x20:
-        c1 = 0xB2;
-        c2 = 0xDC;
-        c3 = 0xD5;
+        c.c1 = 0xB2;
+        c.c2 = 0xDC;
+        c.c3 = 0xD5;
         break;
     case 0x40:
-        c1 = 0xB1;
-        c2 = 0xDB;
-        c3 = 0xD4;
+        c.c1 = 0xB1;
+        c.c2 = 0xDB;
+        c.c3 = 0xD4;
         break;
     }
     eff = effc->NewEffect(0x59, 0);
@@ -6080,9 +6039,9 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, float* offset, int atr, int level
         sceVu0CopyVector(eff->pos, pos);
         sceVu0CopyVector(eff->posT, pos);
         sceVu0CopyVector(eff->offset, offset);
-        if (c1) {
+        if (c.c1) {
             static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
-            static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(c1), (ccClutChunk*)ccParticleAdrs(0xAF));
+            static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(c.c1), (ccClutChunk*)ccParticleAdrs(0xAF));
         }
     }
     for (i = 0; i < 2; i++) {
@@ -6095,9 +6054,9 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, float* offset, int atr, int level
             sceVu0CopyVector(eff->pos, pos);
             sceVu0CopyVector(eff->posT, pos);
             sceVu0CopyVector(eff->offset, offset);
-            if (c2) {
+            if (c.c2) {
                 static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
-                static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(c2), (ccClutChunk*)ccParticleAdrs(0xD9));
+                static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(c.c2), (ccClutChunk*)ccParticleAdrs(0xD9));
             }
         }
     }
@@ -6111,9 +6070,9 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, float* offset, int atr, int level
             sceVu0CopyVector(eff->pos, pos);
             sceVu0CopyVector(eff->posT, pos);
             sceVu0CopyVector(eff->offset, offset);
-            if (c3) {
+            if (c.c3) {
                 static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
-                static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(c3), (ccClutChunk*)ccParticleAdrs(0xD2));
+                static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(c.c3), (ccClutChunk*)ccParticleAdrs(0xD2));
             }
         }
     }
@@ -6131,9 +6090,6 @@ ccEffect* effSkillTornadeRingsPos(float* tpos, float* offset, int atr, int level
     }
     return eff;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effSkillTornadeRingsPos__FPfPfii);
-#endif
 void effSkillTornadeSmoke(float* tpos, float* offset, int atr, int)
 {
     float p[4];
@@ -6502,6 +6458,8 @@ ccEffect* effSkillChargeObject(ccChar* tp, int atr, int lvl)
     }
     return eff;
 }
+
+static float effIV = -4.0f;
 
 void effSkillChargeObj(ccChar* tp, float r, int atr, int* sw, int wait)
 {

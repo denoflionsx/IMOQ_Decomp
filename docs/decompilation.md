@@ -809,6 +809,25 @@ assigned each step to the destination. `CalcBattleDamage` matched only with
 `dmg = d0 * d0 / (d1 * 2); dmg *= hit; dmg /= 100;` and with its sums and rate
 scaling as separate assignments.
 
+That order comes from the parser's expression cost: 1 for an object, 0 for a
+literal, the larger of two unequal operand costs, and one more than two equal
+ones. A commutative operator whose left operand costs more is swapped; equal
+costs keep the written order. The optimizer then visits the right operand first
+unless the left one costs more, which fixes the order in which
+common-subexpression temporaries are created and so their registers. A
+subscript that names a `const int` object folds to the literal's offset but, from
+index 2 up, costs one more than the literal subscript does.
+`ccQuaternionToMatrix` matched only with such indices: `x*x + y*y + z*z + w*w`
+keeps `(x*x + y*y) + z*z` for its `adda.s`, `w*x` and `w*y` swap while `w*z`
+does not, and the component loads take `$f4`, `$f3`, `$f2`, `$f5`. An enumerator,
+a cast literal or a struct member costs the same as a literal.
+
+`-inline auto` expands a function of at most 14 statements; an initialized
+declaration counts like an assignment. `inline_max_size`,
+`inline_max_total_size`, `always_inline`, `auto_inline` and `inline_bottom_up`
+do not raise the limit. Assignments joined by the comma operator count as one
+statement and compile to the same code.
+
 The dungeon draft calls `ccModel::ChangeTex` through a typed declaration of
 its native entry point. Adding the class declaration to `libcc3d.h`, even behind
 a disabled macro, swaps two floating-point argument loads in matched
@@ -3099,7 +3118,7 @@ overwriting the start of the adjacent fountain records.
 ### Boss effect integration
 
 `source/bosseff.cpp` reconstructs all 214 native bodies. Its partial integration
-links 207 compiler-exact functions and retains 7 guarded drafts. Both the raw
+links 208 compiler-exact functions and retains 6 guarded drafts. Both the raw
 compiler comparison and the mwccgap placeholder compilation preserve the matches.
 The 72-entry cinema-name table and its strings are source-owned with relocatable
 pointers. Cinema setup also owns its three field-specific CCS names. The remaining
@@ -3145,8 +3164,10 @@ retail's caller records. `SetLocalTransparency` and `GetFrameMax` are also infer
 inlines; their names are ours. The light draw remains guarded for two unexplained
 rotation self-copies.
 
-`BindEffectClut` and Hell's blur-fade inlines are inferred; their names are ours.
-The blur operations take color and scale by value, preserving retail's caller records.
+`BindEffectClut`, `SetBlurColor`, and Hell's blur-fade inlines are inferred; their
+names are ours. The blur operations take color and scale by value, preserving
+retail's caller records. `HellSpecialExpress::Init` captures the camera angle before
+each RNG call and uses the particle setters; all 11 parameter/local records agree.
 The inferred `ccBossBlur::SetLayer` selects the default layer for null. Its definition
 follows the constructor, preserving retail's branch layout. Phantom's stream and view
 vector declarations follow its two particle loops, preserving retail's declaration order.
@@ -3332,9 +3353,17 @@ spawners. Their recorded `x` declarations remain unused in the reconstruction.
 `MainStr`'s six-entry switch table is emitted with relocations; its three unused
 retail display/range declarations are retained.
 The controller pointers, guard-entry table and stop flag remain assembly-owned
-small BSS and BSS. The unit owns its `.data`: `oneVector`, the effect tables, the ability
-texture tables and `effDungeonEntranceColor` are source definitions, and the other
-tables and local initializer pools are ordered fallbacks. The effect tables' string
+small BSS and BSS. The unit owns its `.data` and `.sdata`: `oneVector`, the effect tables,
+the ability texture tables, `effDungeonEntranceColor` and the file-local `effSR`,
+`panelCamDist` and `effIV` are source definitions, and the other tables and local
+initializer pools are ordered fallbacks. `ccEffect::Main` emits its own pools, so
+`lit3610` sits ahead of `effMeteoFireBall2` and `effDungeonEntranceColor` ahead of
+`effDungeonEntrance`, behind them as in retail.
+
+`ccEffect::Main` expands `ccQuaternionToMatrix` in its homing branch, which caps that
+function at 14 statements. Its products and matrix elements are written three to a
+statement to fit; the grouping is ours, as are its `const int` component indices
+(see the operand-cost note under the compiler observations). The effect tables' string
 initializers regenerate retail's pooled readonly strings, sharing `"particle"`. DWARF places `particleTbl` and
 `particleGeneratorTbl` in the code-free `ptcltbl` unit, so its extraction starts at
 `particleTbl` rather than `particleForceFieldTbl`.
@@ -3364,6 +3393,14 @@ parameter's cost to the level of `v` and `atr`. The cheapest candidate is then
 `offset` is colored with `v` as retail has it. The inline names are ours.
 `effSmokeLeaf` declares `gp`, `eff`, `tex` first, as its debug records list
 them, and reads `tex` through the same accessor.
+
+Both `effSkillTornadeRingsPos` overloads keep their CLUT and texture selectors
+in a local `TornadeClut` struct. Retail's debug records list only `eff`, `gp`,
+`p` and `i` there: a local struct whose members the optimizer scalarises leaves
+no record, and its members are optimizer temporaries, which are assigned
+registers after every declared local. As separate `int` locals the last
+selector took the effect pointer's saved register. The struct and member names
+are ours; the member order does not matter.
 
 ### Dungeon integration
 
