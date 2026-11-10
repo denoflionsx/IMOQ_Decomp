@@ -7945,6 +7945,17 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9180);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9181);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9182);
 #ifdef NON_MATCHING
+// Block indices of two map-space offsets; retail discards them. Its arguments are evaluated before either
+// conversion, x last. Inferred inline; the name is ours.
+static inline void MapBlock(float y, float x)
+{
+    int i;
+    int j;
+
+    i = (int)(x / 750.0f);
+    j = (int)(y / 750.0f);
+}
+
 int DUNGEON::ShowMap()
 {
     int now;
@@ -7961,9 +7972,10 @@ int DUNGEON::ShowMap()
     unsigned char* texp;
 
     sceVu0CopyVector(p, plw.pw->pos);
-    i = (int)((30000.0f + p[0]) / 750.0f);
-    j = (int)((30000.0f + -1.0f * p[1]) / 750.0f);
-    here = realmap[level][(int)(p[0] / 750.0f)][(int)(p[1] / 750.0f)].here;
+    MapBlock(30000.0f + -1.0f * p[1], 30000.0f + p[0]);
+    now = (int)(p[0] / 750.0f);
+    i = (int)(p[1] / 750.0f);
+    here = realmap[level][now][i].here;
     DeleteRoom(level, here);
     tex = (ccTexChunk*)ccs->GetChunkAdrsF("TEX_xdsmap02", 0);
     if (tex->bltData) {
@@ -7977,7 +7989,7 @@ int DUNGEON::ShowMap()
             SetRoom(level, now);
             MakeMiniMap(now);
             for (j = 0; j < 200; j++) {
-                for (i = 0, k = 199; i < 200; i++, k--) {
+                for (k = 199, i = 0; i < 200; k--, i++) {
                     switch (smallmap[level][i][j]) {
                     case 1:
                         texp[(255 - (j + 12)) * 256 + k + 12] = 0xFF;
