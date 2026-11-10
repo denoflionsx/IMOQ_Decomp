@@ -16,6 +16,7 @@
 #include "source/spcchar.h"
 #include "source/world_man.h"
 #include "source/menuwin.h"
+#include "source/message.h"
 #include "system/font.h"
 #include "system/libcc3d.h"
 #include "system/libccs2.h"
@@ -62,6 +63,12 @@ static inline void SaveScreenOffset(ccSaveData* s, int x, int y)
 {
     s->screenX = x;
     s->screenY = y;
+}
+
+// Inferred inline API; the name is ours. Restarts the help text fade-in.
+static inline void SetKanjiAlpha(ccMessage* m, int a)
+{
+    m->kanjiAlpha = a;
 }
 
 // Inferred inline API; the name is ours. Releases one flip hold on a layer.
@@ -390,7 +397,94 @@ int ccMenuCtrl::CheckMenuType()
     return n;
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", Select__10ccMenuCtrlFiii);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SelectScr__10ccMenuCtrlFiii);
+// Cursor movement for a scrolling list of my rows showing y at a time, with pn pages.
+// lim bit 1 clamps the row and bit 0 the page; otherwise they wrap. ofs keeps rows above the
+// cursor in view. Returns bit 0 for a row move and bit 1 for a page move.
+int ccMenuCtrl::SelectScr(int pn, int lim, int ofs)
+{
+    ccMenuList* ml;
+    int ret;
+    int msn;
+    int mpn;
+    int sel;
+
+    ml = &menuList[menu];
+    ret = 0;
+    msn = ml->select;
+    mpn = ml->page;
+    if (ccSys->pad[0].repeat & 0x1000) {
+        ret = 1;
+        ml->select--;
+        ccSeOn(17);
+    }
+    else if (ccSys->pad[0].repeat & 0x4000) {
+        ret = 1;
+        ml->select++;
+        ccSeOn(17);
+    }
+    if (ml->select < 0) {
+        if (lim & 2) {
+            ml->select = 0;
+        }
+        else {
+            ml->select = ml->my - 1;
+        }
+    }
+    else if (ml->select >= ml->my) {
+        if (lim & 2) {
+            ml->select = ml->my - 1;
+        }
+        else {
+            ml->select = 0;
+        }
+    }
+    sel = ml->select - ofs;
+    if (sel < 0) {
+        sel = 0;
+    }
+    if (sel < ml->dy) {
+        ml->dy = sel;
+    }
+    else if (sel >= ml->dy + ml->y) {
+        ml->dy = sel - (ml->y - 1);
+    }
+    if (msn != ml->select) {
+        SetKanjiAlpha(ccMsg, -32);
+    }
+    if (pn < 2) {
+        return ret;
+    }
+    if (ccSys->pad[0].repeat & 0x8004) {
+        ret |= 2;
+        ml->page--;
+        ccSeOn(17);
+    }
+    else if (ccSys->pad[0].repeat & 0x2008) {
+        ret |= 2;
+        ml->page++;
+        ccSeOn(17);
+    }
+    if (ml->page < 0) {
+        if (lim & 1) {
+            ml->page = 0;
+        }
+        else {
+            ml->page = pn - 1;
+        }
+    }
+    else if (ml->page >= pn) {
+        if (lim & 1) {
+            ml->page = pn - 1;
+        }
+        else {
+            ml->page = 0;
+        }
+    }
+    if (mpn != ml->page) {
+        SetKanjiAlpha(ccMsg, -32);
+    }
+    return ret;
+}
 // Moves the list's sx/sy with the pad inside [x0, x1] x [y0, y1]. lim bit 0 clamps x and bit 1
 // clamps y; otherwise the value wraps. Returns bit 0 for a vertical and bit 1 for a horizontal move.
 int ccMenuCtrl::SelectXY(int x0, int x1, int y0, int y1, int lim, int xs, int ys)
