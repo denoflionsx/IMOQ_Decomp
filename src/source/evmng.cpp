@@ -615,6 +615,33 @@ inline void SetBgColor(ccSystem* sys, unsigned int color)
     *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
 }
 
+// Follows the matched SPC and town-character accessors.
+static inline int RegistryIDOf(ccSPC* manager, int listNum)
+{
+    return manager->registry[listNum].id;
+}
+
+static inline ccDummyPosRotChunk* EventMarker(char* name)
+{
+    return (ccDummyPosRotChunk*)worldman->roottown->ccs->GetChunkAdrsF(name, 0);
+}
+
+// Inferred event field setters; the names are ours.
+static inline void SetEntryType(ccEvent* event, int index, int type)
+{
+    event->entry[index].type = type;
+}
+
+static inline void SetEntryMcType(ccEvent* event, int index, int type)
+{
+    event->entryMc[index].type = type;
+}
+
+static inline void SetBossEntry(ccEvent* event, int id)
+{
+    event->bossEntry = id;
+}
+
 // Inferred registration-count update; the name is ours.
 static inline void AddRegistNpcNum(ccEvent* event, int num)
 {
@@ -622,6 +649,11 @@ static inline void AddRegistNpcNum(ccEvent* event, int num)
 }
 
 // Inferred indexed event-record accessors; the names are ours.
+static inline ccEvPos* EventPosition(ccEvent* event, int index)
+{
+    return &event->evPos[index];
+}
+
 static inline ccEvEntry* EventEntry(ccEvent* event, int index)
 {
     return &event->entry[index];
@@ -6897,33 +6929,32 @@ void ccEventFlagSet(int grp)
 INCLUDE_ASM("asm/main/nonmatchings/source/evmng", ccEventFlagSet__Fi);
 #endif
 
-#ifdef NON_MATCHING
 void ccEntryEventMng()
 {
     sceVu0FVECTOR pos;
     sceVu0FVECTOR rot;
 
     for (int i = 0; i < 16; i++) {
-        ccEvEntry* ent = &eventMng->entry[i];
+        ccEvEntry* ent = EventEntry(eventMng, i);
         if (ent->type != -1) {
             int t = 1 << ent->type;
             if (t & 7) {
                 for (int i = 0; i < 5; i++) {
-                    if (ent->code == ccSpcManager.registry[i].id) {
+                    if (ent->code == RegistryIDOf(&ccSpcManager, i)) {
                         ccSpcChar* ch = ccSpcManager.registry[i].charPtr;
                         if (ent->marker >= 0) {
-                            switch (game->area) {
+                            switch (game->GetArea()) {
                             case 0: {
-                                ccDummyPosRotChunk* dmy = (ccDummyPosRotChunk*)worldman->roottown->ccs->GetChunkAdrsF(markerEvTbl[ent->marker], 0);
+                                ccDummyPosRotChunk* dmy = EventMarker(markerEvTbl[ent->marker]);
                                 sceVu0CopyVector(pos, dmy->pos);
                                 sceVu0CopyVector(rot, dmy->rot);
                                 break;
                             }
-                            case 2:
-                            case 1: {
+                            case 1:
+                            case 2: {
                                 ccEvPos* ep = 0;
                                 for (int i = 0; i < 16; i++) {
-                                    ep = &eventMng->evPos[i];
+                                    ep = EventPosition(eventMng, i);
                                     if (ep->posnum == ent->marker) {
                                         sceVu0CopyVector(pos, ep->pos);
                                         break;
@@ -6958,7 +6989,7 @@ void ccEntryEventMng()
             else if (t & 0x60) {
                 ccEvPos* ep = 0;
                 for (int i = 0; i < 16; i++) {
-                    ep = &eventMng->evPos[i];
+                    ep = EventPosition(eventMng, i);
                     if (ep->posnum == ent->marker) {
                         break;
                     }
@@ -6983,18 +7014,18 @@ void ccEntryEventMng()
                 }
                 param.type = 0;
                 param.id = ent->code;
-                param.area = game->area;
-                param.floor = game->floor;
-                param.block = game->block;
+                param.area = game->GetArea();
+                param.floor = game->GetFloor();
+                param.block = game->GetBlock();
                 param.entRoot = 0;
-                param.param[0] = 0;
-                switch (game->area) {
+                param.param[2] = 0;
+                switch (game->GetArea()) {
                 case 1:
-                    param.areaNum = game->field;
+                    param.areaNum = game->GetField();
                     break;
                 case 2:
-                    worldman->dungeon[game->dungeon]->CloseDoor(game->floor, game->block);
-                    param.areaNum = game->dungeon;
+                    worldman->dungeon[game->GetDungeon()]->CloseDoor(game->GetFloor(), game->GetBlock());
+                    param.areaNum = game->GetDungeon();
                     break;
                 }
                 if (ent->param == 0 || ent->param == 1) {
@@ -7003,12 +7034,12 @@ void ccEntryEventMng()
                 else {
                     g_entCtrl->entryObject(&param, ent->param);
                 }
-                eventMng->entry[i].type = -1;
+                SetEntryType(eventMng, i, -1);
             }
             else if (t & 0x80) {
                 ccTscb* tscb = ccBossEntryStart(ent->code);
                 eventMng->bossTscb = tscb;
-                eventMng->bossEntry = ent->code;
+                SetBossEntry(eventMng, ent->code);
             }
             else if (t & 0x18) {
                 ccChar* ch;
@@ -7020,18 +7051,18 @@ void ccEntryEventMng()
                 }
                 if (ch) {
                     if (ent->marker >= 0) {
-                        switch (game->area) {
+                        switch (game->GetArea()) {
                         case 0: {
-                            ccDummyPosRotChunk* dmy = (ccDummyPosRotChunk*)worldman->roottown->ccs->GetChunkAdrsF(markerEvTbl[ent->marker], 0);
+                            ccDummyPosRotChunk* dmy = EventMarker(markerEvTbl[ent->marker]);
                             sceVu0CopyVector(pos, dmy->pos);
                             sceVu0CopyVector(rot, dmy->rot);
                             break;
                         }
-                        case 2:
-                        case 1: {
+                        case 1:
+                        case 2: {
                             ccEvPos* ep = 0;
                             for (int i = 0; i < 16; i++) {
-                                ep = &eventMng->evPos[i];
+                                ep = EventPosition(eventMng, i);
                                 if (ep->posnum == ent->marker) {
                                     break;
                                 }
@@ -7058,79 +7089,75 @@ void ccEntryEventMng()
                     sceVu0CopyVector(ch->dirc, rot);
                 }
             }
-            eventMng->entry[i].type = -1;
+            SetEntryType(eventMng, i, -1);
         }
     }
     for (int i = 0; i < 16; i++) {
-        ccEvEntryMc* ent = &eventMng->entryMc[i];
-        switch (ent->type) {
-        case -1:
-            break;
-        case 0:
-        case 1: {
-            ccEvPos* ep = 0;
-            for (int i = 0; i < 16; i++) {
-                ep = &eventMng->evPos[i];
+        ccEvEntryMc* ent = EventEntryMc(eventMng, i);
+        if (ent->type != -1) {
+            if (ent->type == 0 || ent->type == 1) {
+                ccEvPos* ep = 0;
+                for (int i = 0; i < 16; i++) {
+                    ep = EventPosition(eventMng, i);
+                    if (ep->posnum == ent->marker) {
+                        break;
+                    }
+                }
+                ccEntryParam param;
+                ccEntryParamClear(&param);
                 if (ep->posnum == ent->marker) {
+                    sceVu0CopyVector(param.pos, ep->pos);
+                    if (ep->floor >= 9999 && ep->block >= 9999) {
+                        sceVu0FVECTOR posP;
+                        sceVu0CopyVector(posP, plw.pw->pos);
+                        sceVu0AddVector(param.pos, param.pos, posP);
+                    }
+                }
+                else {
+                    ZERO_VECTOR(param.pos);
+                }
+                param.type = 1;
+                param.id = 15;
+                param.area = game->GetArea();
+                param.floor = game->GetFloor();
+                param.block = game->GetBlock();
+                param.entRoot = 0;
+                param.x = (int)(param.pos[0] / 600.0f);
+                param.y = (int)(param.pos[1] / 600.0f);
+                switch (game->GetArea()) {
+                case 1:
+                    param.areaNum = game->GetField();
+                    break;
+                case 2:
+                    param.areaNum = game->GetDungeon();
+                    worldman->dungeon[game->GetDungeon()]->CloseDoor(game->GetFloor(), game->GetBlock());
                     break;
                 }
-            }
-            ccEntryParam param;
-            ccEntryParamClear(&param);
-            if (ep->posnum == ent->marker) {
-                sceVu0CopyVector(param.pos, ep->pos);
-                if (ep->floor >= 9999 && ep->block >= 9999) {
-                    sceVu0FVECTOR posP;
-                    sceVu0CopyVector(posP, plw.pw->pos);
-                    sceVu0AddVector(param.pos, param.pos, posP);
+                param.param[0] = -1;
+                param.param[1] = ent->type;
+                param.param[2] = ent->code;
+                if (ent->param == 0 || ent->param == 1) {
+                    param.param[3] = 1;
                 }
+                else {
+                    param.param[3] = ent->param;
+                }
+                g_entCtrl->entryObject(&param);
+                SetEntryMcType(eventMng, i, -1);
             }
-            else {
-                ZERO_VECTOR(param.pos);
-            }
-            param.type = 1;
-            param.id = 15;
-            param.area = game->area;
-            param.floor = game->floor;
-            param.block = game->block;
-            param.entRoot = 0;
-            param.x = (int)(param.pos[0] / 600.0f);
-            param.y = (int)(param.pos[1] / 600.0f);
-            switch (game->area) {
-            case 1:
-                param.areaNum = game->field;
-                break;
-            case 2:
-                param.areaNum = game->dungeon;
-                worldman->dungeon[game->dungeon]->CloseDoor(game->floor, game->block);
-                break;
-            }
-            param.param[0] = -1;
-            param.param[1] = ent->type;
-            param.param[2] = ent->code;
-            if (ent->param == 0 || ent->param == 1) {
-                param.param[3] = 1;
-            }
-            else {
-                param.param[3] = ent->param;
-            }
-            g_entCtrl->entryObject(&param);
-            eventMng->entryMc[i].type = -1;
-            break;
-        }
         }
     }
-    if (game->area == 0) {
+    if (game->GetArea() == 0) {
         ccSetMerchant(0);
         ccSetChaosGate();
-        switch (game->town) {
+        switch (game->GetTown()) {
         case 0:
             ccEntryRandomNpc();
             break;
         case 1:
             ccSetDog();
-        case 3:
         case 2:
+        case 3:
             ccSetChibiGuso();
             ccEntryRandomNpc();
             break;
@@ -7140,9 +7167,6 @@ void ccEntryEventMng()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", ccEntryEventMng__Fv);
-#endif
 
 static void ccEntryRandomNpc()
 {
