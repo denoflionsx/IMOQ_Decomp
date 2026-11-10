@@ -4289,12 +4289,6 @@ void DUNGEON::Generate()
     }
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4575);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4638);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4676);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4719);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4760);
-#ifdef NON_MATCHING
 void DUNGEON::SetClutList(char* add)
 {
     int i;
@@ -4391,9 +4385,6 @@ void DUNGEON::SetClutList(char* add)
         clutlist++;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", SetClutList__7DUNGEONFPc);
-#endif
 
 INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lit4818);
 INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lit4820);
@@ -5018,9 +5009,6 @@ void DUNGEON::ClearRoom()
     }
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5566);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5571);
-#ifdef NON_MATCHING
 void DUNGEON::SetAnmObject(int lvl, int idx)
 {
     int i;
@@ -5075,9 +5063,6 @@ void DUNGEON::SetAnmObject(int lvl, int idx)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", SetAnmObject__7DUNGEONFii);
-#endif
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5657);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5659);
@@ -5700,8 +5685,6 @@ void DUNGEON::CloseDoor2(int, int)
     CloseStart = door[0]->anmChunk->frameMax;
 }
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lit7340);
-#ifdef NON_MATCHING
 void DUNGEON::OpenDoor(int lvl, int idx)
 {
     int i;
@@ -5792,12 +5775,7 @@ void DUNGEON::OpenDoor(int lvl, int idx)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", OpenDoor__7DUNGEONFii);
-#endif
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lit7490);
-#ifdef NON_MATCHING
 void DUNGEON::CloseDoor(int lvl, int idx)
 {
     int i;
@@ -5874,9 +5852,6 @@ void DUNGEON::CloseDoor(int lvl, int idx)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", CloseDoor__7DUNGEONFii);
-#endif
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7609);
 #ifdef NON_MATCHING
@@ -5955,8 +5930,6 @@ void DUNGEON::RoomSelect(float* nxt, int floor, int block)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", RoomSelect__7DUNGEONFPfii);
 #endif
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7708);
-#ifdef NON_MATCHING
 int DUNGEON::GetNearDoorPosition(float* nxt, float* now, int floor, int block)
 {
     int i;
@@ -5991,9 +5964,6 @@ int DUNGEON::GetNearDoorPosition(float* nxt, float* now, int floor, int block)
     sceVu0CopyVector(nxt, doorPos);
     return 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", GetNearDoorPosition__7DUNGEONFPfPfii);
-#endif
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7742);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7743);
@@ -6760,9 +6730,6 @@ void DUNGEON::DrawEff()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", DrawEff__7DUNGEONFv);
 #endif
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", u$8862);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", init$8863);
-#ifdef NON_MATCHING
 void DUNGEON::DrawWater()
 {
     static float u = 0.0f;
@@ -6786,18 +6753,7 @@ void DUNGEON::DrawWater()
         worldman->refLayer->MakePacketDrawBuffTrans(texChunk);
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", DrawWater__7DUNGEONFv);
-#endif
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8923);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", rot2$8924);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", rot3$8925);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", v$8917);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", init$8918);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", v2$8920);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", init$8921);
-#ifdef NON_MATCHING
 void DUNGEON::DrawBG(int here)
 {
     static float v = 0.0f;
@@ -6885,9 +6841,6 @@ void DUNGEON::DrawBG(int here)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", DrawBG__7DUNGEONFi);
-#endif
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9013);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit9014);
