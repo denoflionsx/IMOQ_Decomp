@@ -3078,6 +3078,16 @@ The `str0580` event table has 104 records, including its sentinel. Its particle
 parameters and the sibling `str0581` event table are reconstructed in guarded
 source. `str0580` destroys particles before waiting for thread parameter 2,
 then draws three more effect frames before deleting its controller.
+Its frame-number `switch` lists each case group in ascending order, since MWCC
+emits a compare chain in reverse source order, and its remaining notes go
+through `switch (eventExNoteParam)` with `case 999` first. The retail debug
+records place the chunk-search block's `i` and `res` between `rockChunk` and
+`evobj` and add a second `i` last, so the script declares its locals at the
+point of use. The draft now has retail's length; register allocation remains.
+The shared scene-stream lookup copies the name into a 16-byte buffer, which
+gives `str0580` and `str0581` retail's frame size. `str0581` lists its frame
+cases as 1050, 1155, 2 and tests the event-object type with a one-case
+`switch`; that draft also has retail's length now.
 `str0120` deliberately uses its three-entry hit rotation table for both event
 ranges; the second counter can advance beyond that table, as in retail.
 

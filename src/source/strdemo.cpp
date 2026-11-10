@@ -1003,7 +1003,7 @@ ccEffect* effTransferStr(float* pos, float offZ, ccLayer* layerPtr);
 static inline ccStream* GetSceneStream(const char* name)
 {
     ccStream* stream;
-    char ccsName[32];
+    char ccsName[16];
     int len;
 
     stream = ccStream::GetCCSAdrsNE(name);
@@ -2147,27 +2147,14 @@ INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit6707);
 #ifdef NON_MATCHING
 static void Func_str0580(ccTscb* tscb)
 {
-    ccStream* ccs;
-    ccStream* ccse;
-    ccEffChunk* smeff;
+    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    ccStream* ccse = GetSceneStream("str0580e");
+    ccEffChunk* smeff = (ccEffChunk*)ccse->GetChunkAdrsF("EFF_x001", 0);
     ccObjChunk* rockChunk[4];
-    int i;
-    ccChunkSearchResult res;
-    ccEventObj* evobj;
-    ccStrPartGrp* part;
-    ccStrEffectCtrl* ectrl;
-    ccRasterNoizeSDM_sc* rn;
-    ccScFade_sc* fd;
-    ccBufferSampling_sc* bs;
-    ccBufferReverce_sc* br;
-    ccBufferShade_sc* sd;
-    ccAnmNote* eventExNote;
-    unsigned int eventExNoteParam;
-
-    ccs = (ccStream*)GetParam(tscb, 0);
-    ccse = GetSceneStream("str0580e");
-    smeff = (ccEffChunk*)ccse->GetChunkAdrsF("EFF_x001", 0);
     {
+        int i;
+        ccChunkSearchResult res;
+
         res.tbl = 0;
         res.Reset(64);
         ccse->GetChunkAdrs("OBJ_se1_6ro*", &res);
@@ -2182,39 +2169,41 @@ static void Func_str0580(ccTscb* tscb)
         }
     }
     ccs->defaultLayer->view->divZ = 2000.0f;
-    evobj = new ccEventObj(ccs, eventObjTbl_0580);
-    part = new ccStrPartGrp;
-    ectrl = new ccStrEffectCtrl(ccs);
-    rn = ectrl->rn;
-    fd = ectrl->fd;
-    bs = ectrl->bs;
-    br = ectrl->br;
-    sd = ectrl->sd;
+    ccEventObj* evobj = new ccEventObj(ccs, eventObjTbl_0580);
+    ccStrPartGrp* part = new ccStrPartGrp;
+    ccStrEffectCtrl* ectrl = new ccStrEffectCtrl(ccs);
+    ccRasterNoizeSDM_sc* rn = ectrl->rn;
+    ccScFade_sc* fd = ectrl->fd;
+    ccBufferSampling_sc* bs = ectrl->bs;
+    ccBufferReverce_sc* br = ectrl->br;
+    ccBufferShade_sc* sd = ectrl->sd;
+    ccAnmNote* eventExNote;
+    unsigned int eventExNoteParam;
     while (!tscb->param[1] && (ccs->state & 0x40)) {
         switch (ccs->frameNow) {
-        case 1741:
-        case 1730:
-        case 1718:
-        case 1706:
-        case 1694:
-        case 1682:
-        case 1664:
-        case 1630:
-        case 1575:
         case 1500:
+        case 1575:
+        case 1630:
+        case 1664:
+        case 1682:
+        case 1694:
+        case 1706:
+        case 1718:
+        case 1730:
+        case 1741:
             bs->Enable(1.0f, 0.0f, 0x4C808080);
             bs->oy = 0.16f;
             break;
-        case 1744:
-        case 1733:
-        case 1721:
-        case 1709:
-        case 1697:
-        case 1685:
-        case 1670:
-        case 1640:
-        case 1592:
         case 1565:
+        case 1592:
+        case 1640:
+        case 1670:
+        case 1685:
+        case 1697:
+        case 1709:
+        case 1721:
+        case 1733:
+        case 1744:
             bs->flag = 2;
             break;
         }
@@ -2235,39 +2224,43 @@ static void Func_str0580(ccTscb* tscb)
                     }
                 }
             }
-            else if (eventExNoteParam != 999) {
-                switch (eventExNoteParam % 10) {
-                case 1:
-                    rn->Enable();
+            else {
+                switch (eventExNoteParam) {
+                case 999:
+                    fd->Entry(30, 0xFFFFFF, 0x80FFFFFF);
                     break;
-                case 2:
-                    rn->flag = 0;
-                    break;
-                case 3:
-                    br->flag = 1;
-                    break;
-                case 4:
-                    br->flag = 0;
-                    break;
-                case 5:
-                    bs->Enable(1.0f, 0.0f, 0x4C808080);
-                    bs->oy = 0.16f;
-                    break;
-                case 6:
-                    bs->flag = 0;
-                    bs->execTime = 0;
-                    bs->fadeTime = 0;
-                    break;
-                case 7:
-                    fd->Entry(1, 0xFFFFFF, 0x80FFFFFF);
-                    break;
-                case 8:
-                    fd->Entry(1, 0x80FFFFFF, 0xFFFFFF);
+                default:
+                        switch (eventExNoteParam % 10) {
+                        case 1:
+                            rn->Enable();
+                            break;
+                        case 2:
+                            rn->flag = 0;
+                            break;
+                        case 3:
+                            br->flag = 1;
+                            break;
+                        case 4:
+                            br->flag = 0;
+                            break;
+                        case 5:
+                            bs->Enable(1.0f, 0.0f, 0x4C808080);
+                            bs->oy = 0.16f;
+                            break;
+                        case 6:
+                            bs->flag = 0;
+                            bs->execTime = 0;
+                            bs->fadeTime = 0;
+                            break;
+                        case 7:
+                            fd->Entry(1, 0xFFFFFF, 0x80FFFFFF);
+                            break;
+                        case 8:
+                            fd->Entry(1, 0x80FFFFFF, 0xFFFFFF);
+                            break;
+                        }
                     break;
                 }
-            }
-            else {
-                fd->Entry(30, 0xFFFFFF, 0x80FFFFFF);
             }
         }
         ccLayer::active = ccs->defaultLayer;
@@ -2287,7 +2280,7 @@ static void Func_str0580(ccTscb* tscb)
         ectrl->Ctrl();
         tscb->Breath(1);
     }
-    for (i = 0; i < 3; i++) {
+    for (int i = 0; i < 3; i++) {
         ectrl->Ctrl();
         tscb->Breath(1);
     }
@@ -2340,8 +2333,6 @@ static void Func_str0581(ccTscb* tscb)
     while (!tscb->param[1] && (ccs->state & 0x40)) {
         ccs->drawEnv->SetFog(str0581Fog[0], str0581Fog[1], 0);
         switch (ccs->frameNow) {
-        case 2:
-            break;
         case 1050:
             bs->Enable(1.005f, 0.0f, 0x58808080);
             break;
@@ -2350,12 +2341,16 @@ static void Func_str0581(ccTscb* tscb)
             bs->execTime = 0;
             bs->fadeTime = 0;
             break;
+        case 2:
+            break;
         }
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             if (eventExNoteParam >= 600 && eventExNoteParam < 611) {
                 if (evobj->SetObj(eventExNoteParam)) {
-                    if (evobj->tbl->type == 0) {
+                    switch (evobj->tbl->type) {
+                    case 0:
                         ccEffPart0580::Create(part, smeff, evobj->coord, (ccEffPartParam0580*)evobj->tbl->param);
+                        break;
                     }
                 }
             }
