@@ -3214,6 +3214,8 @@ fallback with explicit byte types. Allocation callers inline
 the nested member, and retail hoists the controller pointer as the inline's `this`.
 The flare-ring, transfer and level-up spawners instead clear their result before
 loading the controller; a second inline, `AllocEffect`, reproduces that order.
+`InitFragment` is an inferred inline shared by the wood, eggshell, pot, and bone
+spawners. Their recorded `x` declarations remain unused in the reconstruction.
 The controller pointers, guard-entry table and stop flag remain assembly-owned
 small BSS and BSS. The unit owns its `.data`: `oneVector`, the effect tables, the ability
 texture tables and `effDungeonEntranceColor` are source definitions, and the other
