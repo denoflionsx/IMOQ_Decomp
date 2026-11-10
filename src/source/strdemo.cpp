@@ -1611,8 +1611,6 @@ INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0150__FP6ccTscb);
 #endif
 
 INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit4177);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit4704);
-#ifdef NON_MATCHING
 static void Func_str0300(ccTscb* tscb)
 {
     ccStream* ccs;
@@ -1631,8 +1629,8 @@ static void Func_str0300(ccTscb* tscb)
     fd = ectrl->fd;
     bs = ectrl->bs;
     br = ectrl->br;
-    while (!tscb->param[1] && (ccs->state & 0x40)) {
-        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
+    while (tscb->param[1] == 0 && (ccs->state & 0x40)) {
+        while ((eventExNote = GetEventExNote(eventExNoteParam))) {
             switch (eventExNoteParam) {
             case 55:
                 bs->Enable(1.125f, 0.0f, 0x48808080);
@@ -1653,7 +1651,7 @@ static void Func_str0300(ccTscb* tscb)
                     rn->flag = 0;
                     break;
                 case 3:
-                    br->flag = 1;
+                    br->SetFlag(1);
                     break;
                 case 4:
                     br->flag = 0;
@@ -1686,9 +1684,6 @@ static void Func_str0300(ccTscb* tscb)
     delete ectrl;
     ccDeleteThread(tscb);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0300__FP6ccTscb);
-#endif
 
 static const sceVu0FVECTOR hitRot0240[7] = {
     { 0.0f, 30.0f, 180.0f, 0.0f }, { 0.0f, 30.0f, 0.0f, 0.0f }, { 0.0f, 30.0f, 180.0f, 0.0f }, { 0.0f, 30.0f, 0.0f, 0.0f },

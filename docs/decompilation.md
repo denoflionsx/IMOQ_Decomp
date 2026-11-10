@@ -3062,10 +3062,12 @@ recovery before claiming shiftability.
 ### Stream demo integration
 
 `source/strdemo.cpp` reconstructs all 39 native bodies. Its partial integration
-links 27 exact functions and retains 12 guarded drafts. Compiler-only
-comparisons preserve all 27: `Func_str0120`'s last blur call only disagreed in
-the raw compilation while `Func_str0110`, the function compiled before it, was
-still an assembly placeholder.
+links 28 exact functions and retains 11 guarded drafts. Compiler-only
+comparisons preserve 27: `Func_str0300`'s first blur call matches in the
+mwccgap placeholder compilation used for linking but loads its scale first in
+the raw compilation, because `str0001` and `str0150`, the functions compiled
+before it, are still assembly placeholders. `Func_str0120` differed the same
+way until `Func_str0110` linked.
 The scene wrappers share particle, noise, blur, shade, fade, and reversal controls.
 Their inferred inline APIs, including `ccObjPartCreate0580::Create`, retain the
 native layouts; names absent from the retail records are ours.
@@ -3141,7 +3143,9 @@ the note loop's `!= 0`, `str0120` uses `SetFlag` for every flag write, and
 helper: its constants are parsed once, in the helper body, and both callers then
 load the far distance first as retail does; with the call written out, each
 script's own literals come out near-first. `str0110` also uses `SetFlag` for
-every flag write and `str0090` spells its stop test `== 0`. `str9000`'s
+every flag write and `str0090` spells its stop test `== 0`. `str0300` uses
+`br->SetFlag(1)`, the `== 0` stop test, and a note loop without `!= 0`;
+recheck it when `str0150` links. `str9000`'s
 `BossSkillName` constructor keeps the table pointer in a local, as retail's
 saved register shows, but retail places the null-initializing block directly
 after the `game` test and branches back into it from the status tests; no
