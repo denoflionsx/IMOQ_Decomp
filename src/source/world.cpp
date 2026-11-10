@@ -2606,7 +2606,138 @@ void WORLD::DrawSnow()
     }
 }
 
+#ifdef NON_MATCHING
+// Matches the compiler-only object; linking it needs world's small data and its statics in C.
+#include "system/system.h"
+
+extern short camID;
+void cameraGetPos(float* pos, int id);
+int effSmoke(float* pos, float* speed, float scale, int life, int id, unsigned short f_in, unsigned short f_out);
+
+// Stores VU0's constant vf0, (0, 0, 0, 1). The name is ours.
+static inline void ClearVector(float* v)
+{
+    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v));
+}
+
+void WORLD::DrawEffect()
+{
+    sceVu0FVECTOR tmp;
+    sceVu0FVECTOR camPos;
+    sceVu0FVECTOR expPos;
+    sceVu0FVECTOR expSpd;
+    sceVu0FMATRIX lmat;
+    float dist;
+    int i;
+    int weather = worldman->GetWeather();
+    static int sleep = 0;
+
+    cameraGetPos(camPos, camID);
+    if (weather == 2 || weather == 3) {
+        DrawRain();
+    }
+    if (fieldType == 7) {
+        for (i = 0; i < fireNum; i++) {
+            ccTransPosW2P(tmp, firePos[i]);
+            ccTransPosP2W(firePos[i], tmp);
+            dist = ccGetDist(camPos, firePos[i]);
+            if (dist < 6500.0f && !(ccSys->count & 1)) {
+                sceVu0UnitMatrix(lmat);
+                sceVu0RotMatrixX(lmat, lmat, DEG2RAD(ccRand() & 0xFFFF));
+                sceVu0RotMatrixY(lmat, lmat, DEG2RAD(ccRand() & 0xFFFF));
+                sceVu0RotMatrixZ(lmat, lmat, DEG2RAD(ccRand() & 0xFFFF));
+                ClearVector(expSpd);
+                expSpd[0] = 10.0f;
+                sceVu0ApplyMatrix(expSpd, lmat, expSpd);
+                sceVu0CopyVector(expPos, firePos[i]);
+                expPos[0] += expSpd[0];
+                expPos[1] += expSpd[1];
+                expPos[2] += expSpd[2];
+                ClearVector(expSpd);
+                expSpd[0] = 1.0f;
+                sceVu0ApplyMatrix(expSpd, lmat, expSpd);
+                expSpd[2] += 2.5f;
+                effSmoke(expPos, expSpd, 1.0f, 8, 0xD0, 0x200, 0x20);
+            }
+        }
+    }
+    DrawSnow();
+    if (fieldType == 0) {
+        for (i = 0; i < 16; i++) {
+            snow[i]->Move();
+        }
+        for (i = 0; i < 16; i++) {
+            snow[i]->Draw();
+        }
+    }
+    if (fieldType == 2 || fieldType == 3 || fieldType == 5 || fieldType == 6) {
+        if (smokeSleepTime) {
+            smokeSleepTime--;
+            if (!smokeSleepTime) {
+                smokeActiveTime = fieldrand(300);
+                smokeActiveTime += 150;
+                smokeAlpha = 1;
+                smokeNum = fieldrand(4);
+                smokeNum += 1;
+            }
+        }
+        else {
+            if (smokeActiveTime) {
+                smokeActiveTime--;
+            }
+            else {
+                if (smokeAlpha) {
+                    smokeAlpha -= 0.005f;
+                }
+                if (smokeAlpha <= 0.0f) {
+                    smokeSleepTime = fieldrand(300);
+                    smokeSleepTime += 150;
+                }
+            }
+            eff2d->transp = smokeAlpha;
+            for (i = 0; i < smokeNum; i++) {
+                eff2d->SetDrawSize(512.0f, 512.0f);
+                eff2d->SetTexelSize(0x80, 0x80);
+                eff2d->SetDrawPos(smoke2d[i].x, smoke2d[i].y);
+                eff2d->SetCenter(0.0f, 0.0f);
+                eff2d->SetAlpha(0x60);
+                eff2d->MakePacket(0, 1);
+                smoke2d[i].x += smoke2d[i].speedX;
+                smoke2d[i].y += smoke2d[i].speedY;
+                if (smoke2d[i].x > 512.0f || smoke2d[i].y > 384.0f || smoke2d[i].y < -512) {
+                    smoke2d[i].x = fieldrand(512);
+                    smoke2d[i].x = -smoke2d[i].x;
+                    smoke2d[i].y = fieldrand(384);
+                    smoke2d[i].speedX = fieldrand(20);
+                    smoke2d[i].speedX += 20;
+                    smoke2d[i].speedY = fieldrand(20);
+                    smoke2d[i].speedY -= 10;
+                }
+            }
+            eff2d->SendPacketS();
+        }
+    }
+    if (worldman->GetTime() == 2 || isHacked == 3 || worldman->GetFieldType() == 9) {
+        if (worldman->GetFieldType() == 9) {
+            if (worldman->GetWeather() == 2 || worldman->GetWeather() == 3) {
+                return;
+            }
+            for (i = 0; i < 15; i++) {
+                firefly2[i]->Move();
+                firefly2[i]->Draw();
+            }
+        }
+        else {
+            for (i = 0; i < 5; i++) {
+                firefly[i]->Move();
+                firefly[i]->Draw();
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawEffect__5WORLDFv);
+#endif
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4507);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4969);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4970);
