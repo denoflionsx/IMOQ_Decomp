@@ -494,8 +494,10 @@ Unknown references, address conflicts, and linker warnings fail.
 `gcmn.imports.txt` retains the pre-existing address for voicetbl's reference to
 fellow14's private animation-name literal. This binding still needs shared-literal
 ownership reconstruction; it is not evidence of shiftability.
-`main.imports.txt` binds sndlib's `bgmBreed` to GCMN's `plw` at its retail address,
-because main has no link-time owner for overlay data.
+GCMN's assembly-owned player BSS exports `plw`. Main resolves it through the
+joint link; its former fixed import has been removed. The 14 HI16/LO16 pairs
+in retail `.relmain` retain `plw + 0x20` for `PLWORK::pw`. Main's relocation
+overrides reproduce those records for camera, sound, and event code.
 
 Two alignment adjustments remain explicit:
 
@@ -3216,7 +3218,7 @@ constructor's inline definition is kept separate from the shared class declarati
 
 `source/evmng.cpp` reconstructs all 51 native bodies, including the event
 condition reader and the 166-command execution loop. Its partial integration
-links 32 compiler-exact functions (7,720 retail bytes) and retains 19 guarded
+links 33 compiler-exact functions (8,208 retail bytes) and retains 18 guarded
 drafts. Compiler-only and mwccgap placeholder comparisons independently
 preserve the selected matches. The linked main image also matches retail.
 
@@ -3269,3 +3271,9 @@ lists only `lper` and the scratch pointer, so an original inline parameter may
 have supplied it. Speed types zero and one share the linear movement arm.
 The guarded hold thread uses the `GetParam` inline from matched audio and
 stream-demo siblings.
+
+The hold thread uses an inferred `BossEntry` field accessor; its name is ours.
+Its name literal is source-owned. Main's player-work references retain the
+retail relocations to GCMN's BSS owner, including in the remaining event-manager
+fallbacks. The target predicate uses the shared `gamectrl.h` declaration with
+its recovered unsigned-byte return type.

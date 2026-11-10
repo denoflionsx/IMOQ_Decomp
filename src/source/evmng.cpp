@@ -37,6 +37,7 @@
 #include "source/NameEntry.h"
 #include "source/effect.h"
 #include "source/skill.h"
+#include "source/gamectrl.h"
 #include "source/sndlib.h"
 #include "source/personal.h"
 
@@ -603,7 +604,6 @@ void ccSetChaosGate();
 void ccSetDog();
 void ccSetChibiGuso();
 unsigned char ccCheckActiveObject();
-int ccCheckTarget(ccChar* ch);
 void ccInitMenuWindow(ccLayer* layer);
 int ccGetStreamDemoMsg();
 void eneSplineB(float* p, float* p0, float* p1, float* p2, float* p3, float alpha);
@@ -662,6 +662,12 @@ inline unsigned long CheckEventFlag(ccSaveData* data, int grp, int num)
 static inline int GetParam(ccTscb* t, int i)
 {
     return t->param[i];
+}
+
+// Inferred boss-entry accessor; the name is ours.
+static inline int BossEntry(ccEvent* e)
+{
+    return e->bossEntry;
 }
 
 ccEvent::ccEvent()
@@ -6452,7 +6458,6 @@ static void ccThCameraExecute(ccTscb* tscb)
     }
 }
 
-#ifdef NON_MATCHING
 static void ccThEvHold(ccTscb* tscb)
 {
     int cate;
@@ -6492,7 +6497,7 @@ static void ccThEvHold(ccTscb* tscb)
         }
         case 7: {
             ccTscb* bossTscb = eventMng->bossTscb;
-            if (id == eventMng->bossEntry && bossTscb && GetParam(bossTscb, 0)) {
+            if (id == BossEntry(eventMng) && bossTscb && GetParam(bossTscb, 0)) {
                 ccChar* ch = ccCheckTargetTypeId(1 << cate, id);
                 ch->EntryAffect(0, 5, 0, 0, 0);
             }
@@ -6505,9 +6510,6 @@ static void ccThEvHold(ccTscb* tscb)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", ccThEvHold__FP6ccTscb);
-#endif
 
 void ccStartThEvent()
 {
@@ -7130,7 +7132,6 @@ static void ccEntryRandomNpc()
     }
 }
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit6283);
 INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit6765);
 
 #ifdef NON_MATCHING
