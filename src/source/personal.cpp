@@ -157,6 +157,11 @@ static inline void SetMoveRun(ccAI* a, int f)
     ((ccSpcChar*)a->bodyPtr)->runFlag = f;
 }
 
+static inline int SkillAt(short* sl, int n)
+{
+    return sl[n];
+}
+
 static inline void DeleteDelay(unsigned int n, int s, int r)
 {
     ccAISysMsgDeleteDelay(n, s, r);
@@ -476,9 +481,7 @@ int ccAI::CheckDebuffSkillListNum()
     }
     return result;
 }
-#ifdef NON_MATCHING
 // Largest HP amount this character can currently heal with its own skills.
-// Retail keeps the list pointer in $s3 and the skill ID in $s4; this draft swaps them.
 int ccAI::CheckHealHpSkill()
 {
     int i;
@@ -491,7 +494,7 @@ int ccAI::CheckHealHpSkill()
     result = 0;
     sl = SkillListOf(saveData, bodyPtr->base->id);
     for (i = 0; i < 20; i++) {
-        sid = sl[i];
+        sid = SkillAt(sl, i);
         if (sid != -1 && ((unsigned int)(sid - 150) <= 4 || sid == 155) && ccSkillCostCheck(bodyPtr, sid)) {
             switch (sid) {
             case 150:
@@ -514,9 +517,6 @@ int ccAI::CheckHealHpSkill()
     }
     return result;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckHealHpSkill__4ccAIFv);
-#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckHealParty__4ccAIFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchHealSkill__4ccAIFP6ccChar);
 // Item IDs carry the category in the high half; categories 10 to 15 can be used in the field.
