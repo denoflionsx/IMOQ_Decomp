@@ -100,6 +100,9 @@ public:
     void entryEnemyObject(ccEntryObj* obj);
     unsigned char entryObjectCheck(ccEntryParam* ep, ccEntryObj* ret);
     void initObject(ccEntryObj* obj);
+    ccEntryObj* entryEnemy(ccEntryParam* ep);
+    ccEntryObj* entryGimmick(ccEntryParam* ep);
+    ccEntryObj* entryNpc(ccEntryParam* ep);
     void restoreEntry();
     ccEntryObj* entryMagicCircle(ccEntryParam* param);
     void deleteAllObject();
