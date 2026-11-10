@@ -2564,10 +2564,10 @@ inline void SetUVOf(ccObj* o, float u, float v, int n)
 
 void WORLD::DrawBG()
 {
-    ccMaterial* mat;
     static float v = 0.0f;
     static float v2 = 1.0f;
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
+    ccMaterial* mat;
     static sceVu0FVECTOR rot2 = { 0.0f, 0.0f, 0.0f, 1.0f };
     static sceVu0FVECTOR rot3 = { 0.0f, 0.0f, 0.0f, 1.0f };
 

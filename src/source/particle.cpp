@@ -920,17 +920,17 @@ int ccParticleForceField::Calc(void* p)
         break;
     case 14:
         sceVu0SubVector(tt, gp->pos2, gp->pos);
-        sqrtf(sceVu0InnerProduct(tt, tt));
+        rr = sqrtf(sceVu0InnerProduct(tt, tt));
         sceVu0Normalize(tt, tt);
         sceVu0ScaleVectorXYZ(p2->pos, tt, p2->temp);
         p2->pos[3] = 1.0f;
         break;
     case 15:
-        nf = param->force[0] + param->force[1] + param->force[2] + param->force[3];
+        ff = param->force[0] + param->force[1] + param->force[2] + param->force[3];
         n[0] = param->force[0];
         n[1] = n[0] + (int)param->force[1];
         n[2] = n[1] + (int)param->force[2];
-        nf = p2->cnt % nf;
+        nf = p2->cnt % ff;
         if ((int)param->force[0] && nf < n[0]) {
             p2->transparency = nf / param->force[0];
         }
@@ -1775,6 +1775,7 @@ INCLUDE_ASM("asm/main/nonmatchings/source/particle", Setup__10ccParticleFP19ccPa
 #endif
 
 // Updates one particle: fades, force fields, motion, camera culling, and drawing.
+#ifdef NON_MATCHING
 void ccParticle::Main()
 {
     class S {
@@ -1941,8 +1942,7 @@ void ccParticle::Main()
         ccTransPosFW2LW(s->tt, s->tt);
         anm->SetMatrix_PosRotZYXScale(s->tt, rot, scale);
         if (!endFlag) {
-            // FAKEMATCH: the redundant comparison reproduces retail's 0/1 normalization.
-            endFlag = (anm->AnimateForward() ? 1 : 0) != 0;
+            endFlag = anm->AnimateForward() ? 1 : 0;
         }
         if (ccCheckCameraDeg(s->tt, 0x3000)) {
             dispSW = 1;
@@ -2021,9 +2021,13 @@ void ccParticle::Main()
     cnt++;
     ccSys->spadAdrs = (unsigned int)s;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/source/particle", Main__10ccParticleFv);
+#endif
 
 
 // Updates one streamed-demo particle: fades, force fields, motion, and drawing.
+#ifdef NON_MATCHING
 void ccParticle::MainStr()
 {
     class S {
@@ -2130,8 +2134,7 @@ void ccParticle::MainStr()
         }
         anm->SetMatrix_PosRotZYXScale(s->tt, rot, scale);
         if (!endFlag) {
-            // FAKEMATCH: the redundant comparison reproduces retail's 0/1 normalization.
-            endFlag = (anm->AnimateForward() ? 1 : 0) != 0;
+            endFlag = anm->AnimateForward() ? 1 : 0;
         }
         if (dispSW) {
             anm->localtp = transparency * (color / 2048.0f);
@@ -2180,6 +2183,9 @@ void ccParticle::MainStr()
     cnt++;
     ccSys->spadAdrs = (unsigned int)s;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/source/particle", MainStr__10ccParticleFv);
+#endif
 
 ccParticleCtrl::ccParticleCtrl(int strFlag)
 {

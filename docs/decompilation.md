@@ -867,6 +867,11 @@ Particle compiles without the runtime-helper mask context, like libcc3d. With it
 temporaries near `fptosi` calls avoid `a1`: `ccParticleForceField::Calc`'s jump table
 base, `Generate`'s cached `param`, and `Main`'s `killFlag`/`gLife` each move one
 register higher than retail.
+
+`ccParticle::Main` and `MainStr` remain guarded: their animation completion
+conversion still differs without a redundant comparison. `Calc` preserves the
+recorded `ff` total, `nf` remainder, and discarded `rr` result.
+
 Preserve the local scope supported by retail evidence.
 
 An inline argument built only from variable reads, constants and arithmetic is substituted
