@@ -616,6 +616,12 @@ inline void SetBgColor(ccSystem* sys, unsigned int color)
     *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
 }
 
+// Inferred message-record name accessor; the name is ours.
+static inline char* MessageNameOf(ccEvMsgData* msg)
+{
+    return msg->name;
+}
+
 // Frame forwarding follows the matched BBS controller.
 static inline void SetFrameOf(ccLayer* layer, float x, float y, float w, float h, float cx, float cy, float sx, float sy)
 {
@@ -5794,7 +5800,7 @@ ccEntryObj* ccEvent::GetEnemy(int code)
     ch = g_entCtrl->enHead;
     ret = 0;
     for (i = 0; i < g_entCtrl->enNum; i++) {
-        if ((ch->base->type & 0x60) && code == ch->base->id) {
+        if ((ch->GetBaseParam()->type & 0x60) && code == ch->GetBaseParam()->id) {
             ret = ch;
             break;
         }
@@ -6123,11 +6129,12 @@ void ccEvent::CamCtrl()
         sceVu0CopyVector(cam.vpTarget, ch->pos);
         cam.vpTarget[2] += cam.height;
     }
-    if (cam.vpRate != 0.0f) {
+    if (cam.vpRate) {
         sceVu0SubVector(s->view, cam.vpTarget, cam.vp);
-        s->view[0] /= cam.vpRate;
-        s->view[1] /= cam.vpRate;
-        s->view[2] /= cam.vpRate;
+        float rate = cam.vpRate;
+        s->view[0] /= rate;
+        s->view[1] /= rate;
+        s->view[2] /= rate;
         sceVu0AddVector(cam.vp, cam.vp, s->view);
         cam.vp[3] = 1.0f;
         cam.vpRate -= 1.0f;
@@ -6148,7 +6155,7 @@ void ccEvent::CamCtrl()
         cam.dist = cam.distTarget;
         break;
     case 2:
-        if (cam.cpRate != 0.0f) {
+        if (cam.cpRate) {
             {
                 float r = DEG2RAD(cam.rotTarget[0]) - cam.rot[0];
                 s->rot[0] = r;
@@ -6170,9 +6177,10 @@ void ccEvent::CamCtrl()
                 }
             }
             s->rot[2] = cam.distTarget - cam.dist;
-            s->rot[0] /= cam.cpRate;
-            s->rot[1] /= cam.cpRate;
-            s->rot[2] /= cam.cpRate;
+            float rate = cam.cpRate;
+            s->rot[0] /= rate;
+            s->rot[1] /= rate;
+            s->rot[2] /= rate;
             cam.rot[0] += s->rot[0];
             {
                 float r = s->rot[0];
@@ -6205,15 +6213,17 @@ void ccEvent::CamCtrl()
             cam.dist = cam.distTarget;
         }
         break;
+    case 4:
+        break;
     case 5:
         if (camCtrlType) {
             short pow = 0;
             if (ccSys->pad[0].direct & 8) {
                 if (ccSys->pad[0].pow[9] > 10) {
-                    pow = (ccSys->pad[0].pow[9] - 10) * 2 + 0x180;
+                    pow += (ccSys->pad[0].pow[9] - 10) * 2 + 0x180;
                 }
                 else if (!ccSys->pad[0].pow[9]) {
-                    pow = 500;
+                    pow += 500;
                 }
             }
             if (ccSys->pad[0].direct & 4) {
@@ -6243,7 +6253,8 @@ void ccEvent::CamCtrl()
             if (camRevUD) {
                 pow = -pow;
             }
-            r = RAD2DEG(cam.rot[0]) - pow;
+            r = RAD2DEG(cam.rot[0]);
+            r -= pow;
             if (r < 0x7FFF && r > 0x1FFF) {
                 r = 0x1FFF;
             }
@@ -6258,10 +6269,10 @@ void ccEvent::CamCtrl()
             short pow = 0;
             if (ccSys->pad[0].direct & 8) {
                 if (ccSys->pad[0].pow[9] > 10) {
-                    pow = (ccSys->pad[0].pow[9] - 10) * 2 + 0x180;
+                    pow += (ccSys->pad[0].pow[9] - 10) * 2 + 0x180;
                 }
                 else if (!ccSys->pad[0].pow[9]) {
-                    pow = 500;
+                    pow += 500;
                 }
             }
             if (ccSys->pad[0].direct & 4) {
@@ -6305,7 +6316,8 @@ void ccEvent::CamCtrl()
             if (camRevUD) {
                 pow = -pow;
             }
-            r = RAD2DEG(cam.rot[0]) - pow;
+            r = RAD2DEG(cam.rot[0]);
+            r -= pow;
             if (r < 0x7FFF && r > 0x1FFF) {
                 r = 0x1FFF;
             }
@@ -6811,12 +6823,18 @@ void ccEventStream(int num, int mf)
     }
     if (sm) {
         msgLayer = new ccLayer(242, 0);
-        msgLayer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
+        SetFrameOf(msgLayer, 0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
         ccInitMenuWindow(msgLayer);
         ccMsg = new ccMessage;
         ccMsg->layer = msgLayer;
     }
-    while (tsmStrm->param[0] != -1) {
+    for (;;) {
+        if (tsmStrm->param[0] == -1) {
+            if (sm) {
+                ccMsg->Close();
+            }
+            goto finished;
+        }
         if (sm) {
             int msg = ccGetStreamDemoMsg();
             if (msg == -1) {
@@ -6830,7 +6848,7 @@ void ccEventStream(int num, int mf)
                     m.str[1] = ccKanjiStrSeparate(smn->str, 0);
                     m.str[2] = ccKanjiStrSeparate(smn->str, 1);
                     m.str[3] = ccKanjiStrSeparate(smn->str, 2);
-                    ccMsg->Change(&m, smn->name, -1, -1);
+                    ccMsg->Change(&m, MessageNameOf(smn), -1, -1);
                 }
             }
             ccLayer::active = msgLayer;
@@ -6839,9 +6857,7 @@ void ccEventStream(int num, int mf)
         }
         ccBreathThread(1);
     }
-    if (sm) {
-        ccMsg->Close();
-    }
+finished:
     ccDeleteThread(tsmStrm);
     if (sm) {
         ccBreathThread(3);
