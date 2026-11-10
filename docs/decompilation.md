@@ -1248,6 +1248,11 @@ When a function matches except for which saved registers its locals use, permute
 declaration order before changing statements. `TimeIdolMenu` and `TalkMenu` matched on
 orders that differ from the reverse of the DWARF listing.
 
+The stale float-node flag couples neighbouring functions. Compiling `ccMenuCtrl::ItemMenuDisp`
+from source instead of its placeholder flipped the `DispSelectCursol` constant load in the
+already matching `ImportantItemMenuDisp` that follows it. When a new function breaks a
+later one only in float argument order, keep the new one guarded until both agree.
+
 ## Retail evidence
 
 The ELF contains DWARF 1, symbols, relocations, and `D:\usr\RpgUS\prog` paths.
