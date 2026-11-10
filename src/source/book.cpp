@@ -7,9 +7,11 @@
 #include "source/menu.h"
 #include "source/message.h"
 #include "source/mother.h"
+#include "source/skillparam.h"
 #include "source/sndlib.h"
 #include "source/spcchar.h"
 #include "source/stream.h"
+#include "source/world_man.h"
 #include "system/fade.h"
 #include "system/libcc3d.h"
 #include "system/libcc3d_eff.h"
@@ -25,6 +27,9 @@ extern ccSprite* menuWin; // source/menuwin.cpp
 extern ccItemList tpcTradeList[][3][4];
 
 char* ccGetItemName(ccItemList* item);
+char* ccGetItemName(int category, int id);
+extern ccSkillParam skillTbl[];
+extern char* cheatHpStr;
 
 
 // Pixel width and left edge of the centred book window.
@@ -2886,7 +2891,293 @@ void BOOK::Disp03()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Disp03__4BOOKFv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit4153);
 #endif
+#ifdef NON_MATCHING
+// Inferred inline APIs; the names are ours.
+static inline int CountEnemy(ENEMYINFO* data)
+{
+    int i;
+    int n;
+
+    n = 0;
+    for (i = 0; i < 303; i++) {
+        if (data->killCnt) {
+            n++;
+        }
+        data++;
+    }
+    return n;
+}
+
+static inline short* KillArea(ccSaveData* s, int n)
+{
+    return s->enemyKillArea[n];
+}
+
+static inline int EnemyComplete(ENEMYINFO* data)
+{
+    int i;
+
+    for (i = 0; i < 303; i++) {
+        if (!data->killCnt) {
+            return 0;
+        }
+        data++;
+    }
+    return 999999999;
+}
+
+// Ryu Book IV: monster list and kill counts; the sub-window shows one monster's data.
+// Retail keeps x and y in $s2/$s3 and the row pointer in $s1, and keeps the empty SP
+// compare; this draft differs in that saved-register numbering and drops the compare.
+void BOOK::Disp04()
+{
+    int i;
+    int x;
+    int y;
+    int num;
+    int id;
+    int category;
+    int enemyNum;
+    int killNum;
+    int hp;
+    int sp;
+    char s0[128];
+    char s1[128];
+    char help[128];
+
+    memset(s0, 0, 128);
+    memset(s1, 0, 128);
+    memset(help, 0, 128);
+    x = BOOK_WIN_X(type) + (BOOK_WIN_W(type) - strlen(bookTitle4) / 2 * 20) / 2;
+    y = BookOfs[type * 3] + 10;
+    SetWinPos(title, x, y);
+    title->SetColor(7);
+    title->Disp(bookTitle4);
+    x = BOOK_WIN_X(type) + 28;
+    y = BookOfs[type * 3] + 50;
+    if (!isSubWinOpen) {
+        y += 40;
+        for (i = 1; i < scrollInfo.pageIndexNum + 1; i++) {
+            SetWinPos(msg[i], x, y);
+            msg[i]->SetColor(7);
+            if (!enemyData[i + scrollInfo.pageTop - 1].killCnt) {
+                msg[i]->SetColor(16);
+            }
+            if (sel == 1 && scrollInfo.allIndex == i - 1 + scrollInfo.pageTop) {
+                curX = x;
+                curY = y;
+            }
+            sprintf(s0, "      %s", enemyData[i + scrollInfo.pageTop - 1].name);
+            msg[i]->Disp(s0);
+            SetWinPos(msg[i + scrollInfo.pageIndexNum], x, y);
+            msg[i + scrollInfo.pageIndexNum]->SetColor(7);
+            if (!enemyData[i + scrollInfo.pageTop - 1].killCnt) {
+                msg[i + scrollInfo.pageIndexNum]->SetColor(16);
+            }
+            sprintf(s0, "%.3d:                      %2d", i + scrollInfo.pageTop, enemyData[i + scrollInfo.pageTop - 1].killCnt);
+            strcpy(s1, (char*)s0);
+            SetKanjiType(msg[i + scrollInfo.pageIndexNum], 1);
+            msg[i + scrollInfo.pageIndexNum]->Disp(s1);
+            SetKanjiType(msg[i + scrollInfo.pageIndexNum], 0);
+            y += 20;
+        }
+        now = scrollInfo.allIndex;
+        enemyNum = CountEnemy(enemyData);
+        checkValue[0] = CheckBookLimit(0, enemyNum);
+        y = BookOfs[type * 3] + 50;
+        killNum = EnemyComplete(enemyData);
+        checkValue[1] = EnemyComplete(enemyData);
+        SetWinPos(msg[0], x, y);
+        if (!countOver) {
+            msg[0]->SetColor(7);
+        }
+        else {
+            msg[0]->SetColor(18);
+        }
+        sprintf(s0, "%s       %4d/%d", bookEnemyList, enemyNum, 303);
+        strcpy(s1, (char*)s0);
+        SetKanjiType(msg[0], 1);
+        msg[0]->Disp(s1);
+        SetKanjiType(msg[0], 0);
+        if (sel == 0) {
+            curX = x;
+            curY = y;
+        }
+        if (helpDisp && sel == 0) {
+            if (!countOver) {
+                sprintf(s0, "%s%d%s", bookEnemyListMsg0, enemyNum, bookEnemyListMsg1);
+                strcpy(help, (char*)s0);
+                BookHelp40.str[1] = help;
+                BookHelp40.str[2] = bookEnemyListMsg2;
+                BookHelp40.str[3] = 0;
+                if (!msgDispFlag) {
+                    ccMsg->DispMsg(&BookHelp40, 0);
+                }
+            }
+            else if (!wait) {
+                BookCounterStopHelpMsg.str[3] = countStopMsg[volumeNum - 1];
+                if (!msgDispFlag) {
+                    ccMsg->DispMsg(&BookCounterStopHelpMsg, 0);
+                }
+            }
+        }
+        if (helpDisp && sel != 0) {
+            num = enemyData[now].killCnt;
+            itoa_ns(s0, num);
+            strcpy(s1, (char*)s0);
+            strcpy(help, bookEnemySlainMsg0);
+            strcat(help, enemyData[now].name);
+            strcat(help, " ");
+            strcat(help, s1);
+            strcat(help, bookEnemySlainMsg1);
+            BookHelp40.str[1] = help;
+            BookHelp40.str[2] = bookCharMsg2;
+            BookHelp40.str[3] = 0;
+            ccMsg->DispMsg(&BookHelp40, 0);
+            button->SetPos(61.0f, 396.0f);
+            button->DispButton(3);
+        }
+        SetWinPos(win, BOOK_WIN_X(type) + 34, BookOfs[type * 3] + 70);
+        win->DispLineH(13);
+    }
+    else {
+        SetWinPos(msg[1], x + 42, y);
+        msg[1]->SetColor(7);
+        strcpy(s0, bookEnemyName);
+        strcat(s0, enemyData[now].name);
+        msg[1]->Disp(s0);
+        SetWinPos(msg[2], x, y + 40);
+        msg[2]->SetColor(7);
+        msg[2]->Disp(bookEnemyData);
+        SetWinPos(msg[3], x, y + 60);
+        msg[3]->SetColor(7);
+        msg[3]->Disp(bookEnemyLevel);
+        SetWinPos(msg[4], x + 56, y + 60);
+        msg[4]->SetColor(7);
+        itoa(s0, enemyTbl[now].param.base.level);
+        strcpy(s1, (char*)s0);
+        msg[4]->Disp(s1);
+        SetWinPos(msg[5], x, y + 80);
+        msg[5]->SetColor(7);
+        msg[5]->Disp(bookEnemyHP);
+        SetWinPos(msg[6], x + 56, y + 80);
+        msg[6]->SetColor(7);
+        hp = enemyTbl[now].param.maxHP;
+        if (hp > 9999) {
+            // Five-digit HP is shown with substitute glyphs.
+            memset(s0, 0, 128);
+            hp %= 10000;
+            s0[0] = cheatHpStr[hp / 1000];
+            hp %= 1000;
+            s0[1] = cheatHpStr[hp / 100];
+            hp %= 100;
+            s0[2] = cheatHpStr[hp / 10];
+            hp %= 10;
+            s0[3] = cheatHpStr[hp];
+            s0[4] = 0;
+            strcpy(s1, (char*)s0);
+        }
+        else {
+            itoa(s0, hp);
+            strcpy(s1, (char*)s0);
+        }
+        msg[6]->Disp(s1);
+        SetWinPos(msg[7], x, y + 100);
+        msg[7]->SetColor(7);
+        msg[7]->Disp(bookEnemySP);
+        SetWinPos(msg[8], x + 56, y + 100);
+        msg[8]->SetColor(7);
+        sp = enemyTbl[now].param.maxSP;
+        // The five-digit case is empty and the value is formatted twice in retail.
+        if (sp > 9999) {
+        }
+        itoa(s0, sp);
+        itoa(s0, sp);
+        strcpy(s1, (char*)s0);
+        msg[8]->Disp(s1);
+        SetWinPos(msg[9], x, y + 140);
+        msg[9]->SetColor(7);
+        msg[9]->Disp(bookEnemySKILL);
+        SetWinPos(msg[10], x, y + 160);
+        msg[10]->SetColor(7);
+        if (enemyTbl[now].skill.mag0) {
+            msg[10]->Disp(skillTbl[enemyTbl[now].skill.mag0].name);
+        }
+        else {
+            msg[10]->Disp(bookNothing);
+        }
+        SetWinPos(msg[11], x, y + 180);
+        msg[11]->SetColor(7);
+        if (enemyTbl[now].skill.mag1) {
+            msg[11]->Disp(skillTbl[enemyTbl[now].skill.mag1].name);
+        }
+        x = BOOK_WIN_X(type) + 28;
+        y = BookOfs[type * 3] + 50;
+        SetWinPos(msg[12], x + 126, y + 40);
+        msg[12]->SetColor(7);
+        msg[12]->Disp(bookEnemyItem);
+        y += 60;
+        for (i = 0; i < 3; i++) {
+            SetWinPos(msg[i + 13], x + 126, y);
+            msg[i + 13]->SetColor(7);
+            if (enemyTbl[now].param.item[i]) {
+                id = enemyTbl[now].param.item[i] & 0xFFFF;
+                category = (int)(enemyTbl[now].param.item[i] & 0xFFFF0000) >> 16;
+                msg[i + 13]->Disp(ccGetItemName(category, id));
+            }
+            else if (i == 0) {
+                msg[i + 13]->Disp(bookNothing);
+            }
+            y += 20;
+        }
+        SetWinPos(win, BOOK_WIN_X(type) + 34, BookOfs[type * 3] + 70);
+        win->DispLineH(14);
+        SetWinPos(win, BOOK_WIN_X(type) + 34, BookOfs[type * 3] + 170);
+        win->DispLineH(6);
+        SetWinPos(win, BOOK_WIN_X(type) + 140, BookOfs[type * 3] + 77);
+        win->DispLineV(7);
+        x = BOOK_WIN_X(type) + 35;
+        y = BookOfs[type * 3] + 250;
+        SetWinPos(msg[16], x, y);
+        msg[16]->SetColor(18);
+        if (enemyTbl[now].param.maxPP == -1) {
+            msg[16]->Disp(bookEnemyWeak0);
+        }
+        else if (enemyTbl[now].param.pDefPP < enemyTbl[now].param.mDefPP) {
+            msg[16]->Disp(bookEnemyWeak1);
+        }
+        else {
+            msg[16]->Disp(bookEnemyWeak2);
+        }
+        BookHelp40.str[1] = bookEnemyEncountMsg0;
+        {
+            short* id = KillArea(saveData, now);
+            WORDPARAM* wordparam;
+
+            strcpy(s0, "#B");
+            strcat(s0, bookServer[id[0]]);
+            strcat(s0, " ");
+            wordparam = worldman->GetWordParamPtr(id[1]);
+            strcat(s0, wordparam->word);
+            strcat(s0, " ");
+            wordparam = worldman->GetWordParamPtr(id[2]);
+            strcat(s0, wordparam->word);
+            strcat(s0, " ");
+            wordparam = worldman->GetWordParamPtr(id[3]);
+            strcat(s0, wordparam->word);
+            strcat(s0, "#W");
+        }
+        BookHelp40.str[1] = bookEnemyEncountMsg0;
+        BookHelp40.str[2] = s0;
+        BookHelp40.str[3] = bookBackMsg;
+        ccMsg->DispMsg(&BookHelp40, 0);
+        button->SetPos(71.0f, 416.0f);
+        button->DispButton(0);
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Disp04__4BOOKFv);
+#endif
 // Ryu Book V: gifts given to each party member.
 void BOOK::Disp05()
 {
