@@ -97,6 +97,22 @@ public:
     /* 0x06 */ signed short pad0;
 }; /* size 0x8 */
 
+// Inferred inline game-state accessors, as in the sibling units; the names are ours.
+static inline int FieldOf(ccGame* g)
+{
+    return g->field;
+}
+
+static inline int DungeonOf(ccGame* g)
+{
+    return g->dungeon;
+}
+
+static inline int BlockOf(ccGame* g)
+{
+    return g->block;
+}
+
 // Inferred inline pattern-opacity API. The name is ours.
 static inline float EffectPatternTransparency(ccEff* eff, unsigned short frame)
 {
@@ -147,6 +163,11 @@ public:
 typedef char check_size_ROOMLIGHT[sizeof(ROOMLIGHT) == 0x40 ? 1 : -1];
 
 // Inferred inline light and effect APIs, as in the sibling units; the names are ours.
+static inline void DelLight(ccLight* l)
+{
+    cc3d->lightGrp.DelGrp(l);
+}
+
 // SetWorldPos places a coordinate frame at a world position.
 static inline void SetWorldPos(ccCoord* c, float* p)
 {
@@ -1223,7 +1244,6 @@ EDITDUNGEON EditDungeon[88] = {
     { 116, 0, (ROOMDATA*)D0881_room, 38, (GIMMICKDATA*)D0881_gim, 8 },  { 122, 0, (ROOMDATA*)D122_room, 27, (GIMMICKDATA*)D122_gim, 3 },
     { 124, 0, (ROOMDATA*)D124_room, 39, (GIMMICKDATA*)D124_gim, 1 },    { 125, 0, (ROOMDATA*)D125_room, 99, (GIMMICKDATA*)D125_gim, 7 },
 };
-#ifdef NON_MATCHING
 void DUNGEON::GetBanRoom(BLOCKOBJECT_INFO* info)
 {
     int i;
@@ -1235,7 +1255,7 @@ void DUNGEON::GetBanRoom(BLOCKOBJECT_INFO* info)
     for (i = 0; i < edit->roomnum; i++) {
         info->lvl = edit->roomname[i].floor;
         info->roomNum = edit->roomname[i].index;
-        if (saveData->CheckAreaBan(game->field, game->dungeon, info->lvl, info->roomNum)) {
+        if (saveData->CheckAreaBan(FieldOf(game), DungeonOf(game), info->lvl, info->roomNum)) {
             if (edit->roomname[i].next0 != 20) {
                 info->prevRoom = edit->roomname[i].next0;
             }
@@ -1253,9 +1273,6 @@ void DUNGEON::GetBanRoom(BLOCKOBJECT_INFO* info)
     }
     info->lvl = -1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", GetBanRoom__7DUNGEONFP16BLOCKOBJECT_INFO);
-#endif
 
 static int CheckBossEffect()
 {
@@ -1384,7 +1401,6 @@ static int ChooseRoomSize()
     return exit;
 }
 
-#ifdef NON_MATCHING
 FOOT::FOOT(int level, MAP_INFO (*RealMap)[80][80])
 {
     int i;
@@ -1404,7 +1420,7 @@ FOOT::FOOT(int level, MAP_INFO (*RealMap)[80][80])
     // This discarded draw advances the dungeon generation sequence.
     s = fieldrand(1000);
     size = ChooseRoomSize();
-    if (volumeNum != 1 && game->server >= 2 && size == 2 && fieldrand(100) >= 31) {
+    if (volumeNum != 1 && game->server >= 2 && size == 2 && fieldrand(100) > 30) {
         size = 1;
     }
     switch (size) {
@@ -1455,9 +1471,6 @@ FOOT::FOOT(int level, MAP_INFO (*RealMap)[80][80])
         RealMap[level][x + roomsize - 1][y + door + 1].d = 8;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", __ct__4FOOTFiPA80_A80_8MAP_INFO);
-#endif
 
 #ifdef NON_MATCHING
 FOOT::FOOT(int level, int n, int xpos, int ypos, int s, unsigned char d, MAP_INFO (*RealMap)[80][80])
@@ -2169,7 +2182,6 @@ DUNGEON::DUNGEON(int c)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", __ct__7DUNGEONFi);
 #endif
 
-#ifdef NON_MATCHING
 DUNGEON::~DUNGEON()
 {
     int i;
@@ -2207,7 +2219,7 @@ DUNGEON::~DUNGEON()
     for (i = 0; i < 5; i++) {
         delete firefly[i];
     }
-    cc3d->lightGrp.DelGrp(envLight[0]);
+    DelLight(envLight[0]);
     delete envLight[0];
     delete[] gimPos;
     delete map;
@@ -2224,9 +2236,6 @@ DUNGEON::~DUNGEON()
         delete roomlight[i];
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", __dt__7DUNGEONFv);
-#endif
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2917);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2918);
@@ -3848,7 +3857,7 @@ void DUNGEON::EntryBreakObjectMain(char* name, int gimID)
     ccEntryParam param;
     int breakID[4];
 
-    idx = game->block;
+    idx = BlockOf(game);
     result.num = 0;
     switch (type) {
     case 0:
@@ -5358,34 +5367,31 @@ void DUNGEON::SetLight(int lvl, int idx)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", SetLight__7DUNGEONFii);
 #endif
 
-#ifdef NON_MATCHING
 void DUNGEON::EntryObject(ccCoord* coord, int lvl, int idx, char* name, int num)
 {
     sceVu0FVECTOR p;
     sceVu0FVECTOR rot;
     sceVu0FMATRIX m;
 
-    if (num < 10) {
-        object[num] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(name, 0));
-        p[0] = pos[lvl][idx][0];
-        p[1] = pos[lvl][idx][1];
-        p[2] = 0.0f;
-        rot[0] = 0.0f;
-        rot[1] = 0.0f;
-        rot[2] = rotate[lvl][idx];
-        sceVu0CopyMatrix(m, coord->matrix);
-        sceVu0RotMatrix(m, m, rot);
-        sceVu0TransMatrix(m, m, p);
-        sceVu0CopyMatrix(object[num]->matrix, m);
-        object[num]->matCalcSW = 1;
-        object[num]->HitEnable(1);
-        object[num]->SetHitMatrix(object[num]->matrix);
-        ChangeDungeonClut(this, object[num]);
+    if (num >= 10) {
+        return;
     }
+    object[num] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(name, 0));
+    p[0] = pos[lvl][idx][0];
+    p[1] = pos[lvl][idx][1];
+    p[2] = 0.0f;
+    rot[0] = 0.0f;
+    rot[1] = 0.0f;
+    rot[2] = rotate[lvl][idx];
+    sceVu0CopyMatrix(m, coord->matrix);
+    sceVu0RotMatrix(m, m, rot);
+    sceVu0TransMatrix(m, m, p);
+    sceVu0CopyMatrix(object[num]->matrix, m);
+    object[num]->matCalcSW = 1;
+    object[num]->HitEnable(1);
+    object[num]->SetHitMatrix(object[num]->matrix);
+    ChangeDungeonClut(this, object[num]);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", EntryObject__7DUNGEONFP7ccCoordiiPci);
-#endif
 
 #ifdef NON_MATCHING
 void DUNGEON::SetObject(int lvl, int idx)
