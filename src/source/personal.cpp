@@ -85,6 +85,9 @@ extern char* openTrapBoxMessages[];
 extern char* gratsLevelUpMessages[];
 extern char* openTreasureBoxMessages[];
 extern char* walkingTalkMessages[][3];
+extern char* poisonCurseMessages[];
+extern char* paralysisSleepMessages[];
+extern char* charmConfusionMessages[];
 extern char* attackFatalHitMessages[][3];
 extern char* attackSmallHitMessages[][3];
 extern char* attackHitMessages[][3];
@@ -227,22 +230,10 @@ inline int ccEnemy::CountSkillType(int type)
     return n;
 }
 
-static inline int SendP(int name, int sender, int receiver, int priority, int delayTime, int param, void* ptr)
+// This character's ID in the AI message system.
+static inline int MsgID(ccAI* a)
 {
-    ccAISysMsg* msg;
-
-    msg = ccAISys->NewMessage();
-    if (msg) {
-        msg->name = name;
-        msg->param = param;
-        msg->pointer = ptr;
-        msg->sender = sender;
-        msg->receiver = receiver;
-        msg->priority = priority;
-        msg->deliveryTime = delayTime + ccAISys->Time();
-        return ccAISys->SendMessage(msg);
-    }
-    return -1;
+    return a->sysMsg.id;
 }
 
 static inline ccDummyPosChunk* NaviPoint(char* name)
@@ -3979,7 +3970,39 @@ void ccAI::ChatMessageAssignAccept()
         ChatMessage(chatCmdAssignAcceptMessages[MessageIndex()], 0, 0, 0);
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageConditionModify__4ccAIFi);
+// Remarks on a status ailment just received and restarts the delayed 0x10012 note to itself.
+void ccAI::ChatMessageConditionModify(int sid)
+{
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        switch (sid) {
+        case 156:
+        case 162:
+            ChatMessage(poisonCurseMessages[MessageIndex()], 0, 0, 0);
+            DeleteDelay(0x10012, sysMsg.id, sysMsg.id);
+            ccAISysMsgSendP(0x10012, -1, MsgID(this), MsgID(this), 0, 150, -1, bp);
+            break;
+        case 157:
+        case 160:
+            ChatMessage(paralysisSleepMessages[MessageIndex()], 0, 0, 0);
+            DeleteDelay(0x10012, sysMsg.id, sysMsg.id);
+            ccAISysMsgSendP(0x10012, -1, MsgID(this), MsgID(this), 0, 150, -1, bp);
+            break;
+        case 159:
+        case 161:
+            ChatMessage(charmConfusionMessages[MessageIndex()], 0, 0, 0);
+            DeleteDelay(0x10012, sysMsg.id, sysMsg.id);
+            ccAISysMsgSendP(0x10012, -1, MsgID(this), MsgID(this), 0, 150, -1, bp);
+            break;
+        default:
+            DeleteDelay(0x10012, sysMsg.id, sysMsg.id);
+            ccAISysMsgSendP(0x10012, -1, MsgID(this), MsgID(this), 0, 150, -1, bp);
+            break;
+        }
+    }
+}
 void ccAI::ChatMessageWaitPlz()
 {
     ccSpcChar* bp;
@@ -4225,7 +4248,7 @@ int ccAI::DebuffForUnusedEnemy(int sid)
                 return 0;
             }
             m = ((ccSpcChar*)bodyPtr)->CheckSysMsgID();
-            SendP(nm, m, m, 0, 30, sid, p);
+            ccAISysMsgSendP(nm, -1, m, m, 0, 30, sid, p);
         }
         else if (si == 2) {
             nm = 0x70000;
@@ -4233,7 +4256,7 @@ int ccAI::DebuffForUnusedEnemy(int sid)
                 return 0;
             }
             m = ((ccSpcChar*)bodyPtr)->CheckSysMsgID();
-            SendP(nm, m, m, 0, 30, iid, p);
+            ccAISysMsgSendP(nm, -1, m, m, 0, 30, iid, p);
         }
         return 1;
     }
@@ -4267,7 +4290,7 @@ int ccAI::BuffForUnusedFellow(int sid)
                 return 0;
             }
             m = ((ccSpcChar*)bodyPtr)->CheckSysMsgID();
-            SendP(nm, m, m, 0, 30, sid, p);
+            ccAISysMsgSendP(nm, -1, m, m, 0, 30, sid, p);
         }
         else if (si == 2) {
             nm = 0x70000;
@@ -4275,7 +4298,7 @@ int ccAI::BuffForUnusedFellow(int sid)
                 return 0;
             }
             m = ((ccSpcChar*)bodyPtr)->CheckSysMsgID();
-            SendP(nm, m, m, 0, 30, iid, p);
+            ccAISysMsgSendP(nm, -1, m, m, 0, 30, iid, p);
         }
         return 1;
     }
