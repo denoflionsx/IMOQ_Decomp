@@ -6672,10 +6672,13 @@ void DUNGEON::SetDoor(int lvl, int idx)
             if (result.num >= 4) {
                 gDist[3] = ccGetDist(nxtRoomPos, doorPos[3]);
             }
-            // Retail keeps an unconditional branch over this else arm and the last one; the then arms that
-            // leave it are not recovered.
+            // Retail branches over the first and last else arms from then arms that left no code.
             minA = 0;
-            if (!(gDist[0] < gDist[1])) {
+            if (gDist[0] < gDist[1]) {
+                // FAKEMATCH: a redundant store; the statement that stood here is not established.
+                minA = 0;
+            }
+            else {
                 minA = 1;
             }
             if (gDist[2] < gDist[3]) {
@@ -6684,7 +6687,11 @@ void DUNGEON::SetDoor(int lvl, int idx)
             else {
                 minB = 3;
             }
-            if (!(gDist[minA] < gDist[minB])) {
+            if (gDist[minA] < gDist[minB]) {
+                // FAKEMATCH: an unread store, for the same branch shape.
+                minB = minA;
+            }
+            else {
                 minA = minB;
             }
             coord = (ccCoord*)result.tbl[minA].adrs;
