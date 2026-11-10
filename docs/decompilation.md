@@ -3062,8 +3062,8 @@ recovery before claiming shiftability.
 ### Stream demo integration
 
 `source/strdemo.cpp` reconstructs all 39 native bodies. Its partial integration
-links 24 exact functions and retains 15 guarded drafts. Compiler-only
-comparisons preserve 23 matches. `Func_str0120` reaches 99.816345% in the
+links 25 exact functions and retains 14 guarded drafts. Compiler-only
+comparisons preserve 24 matches. `Func_str0120` reaches 99.816345% in the
 initial raw compilation and 100% in the mwccgap placeholder compilation used
 for linking; its linked image bytes also match retail. README includes those
 4,356 source bytes, which the raw-object progress report excludes.
@@ -3097,8 +3097,8 @@ its backward-search test `eventNum > l_tbl->eventNum`, which compares through
 Each readonly fallback sits immediately before the first function that owns it
 or anything after it, so a newly linked function emits its literals and tables
 at the retail position. A table moves from the guarded data block to its
-fallback's position when its function links, as `hitRot0240`, `hitRot0301`, and
-`hitRot0120a` have. The scripts with writable function-statics (`str0001`, `str0150`,
+fallback's position when its function links, as `hitRot0240`, `hitRot0301`,
+`hitRot0120a`, and `charHeightTbl` (for `str0305`) have. The scripts with writable function-statics (`str0001`, `str0150`,
 `str0350`, `str0581`, `str0610`) also need the unit's `.data` and `.sdata`
 split before they can link.
 
@@ -3136,7 +3136,8 @@ source; link them in file order. Tracing the mwccgap-preprocessed unit under gdb
 Where the stale pattern is one allocation off, an equivalent spelling before the
 call moves the nodes: `str9001` and `str7100` read the stop flag through
 `GetParam(tscb, 1)`, `str7100` declares its locals with initializers and drops
-the note loop's `!= 0`, and `str0120` uses `SetFlag` for every flag write.
+the note loop's `!= 0`, `str0120` uses `SetFlag` for every flag write, and
+`str0301` spells its stop test `== 0`, which settles `str0305`'s blur call.
 `str0110` still loads its fog distances in the opposite order. `str9000`'s
 `BossSkillName` constructor keeps the table pointer in a local, as retail's
 saved register shows, but retail places the null-initializing block directly

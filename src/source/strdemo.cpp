@@ -813,8 +813,6 @@ static ccObjPartParam0580 p0580_3 = { 15.0f, -0.0f, 80.0f, 20.0f, -6.0f, 800.0f,
 static ccPartParam0580 p0580_0 = { &p0580_2, &p0580_3 };
 static float str0581Fog[2] = { 30000.0f, 50000.0f };
 
-static const float charHeightTbl[18] = { 160.0f, 190.0f, 190.0f, 190.0f, 185.0f, 220.0f, 180.0f, 180.0f, 210.0f,
-                                         190.0f, 150.0f, 170.0f, 170.0f, 175.0f, 170.0f, 165.0f, 160.0f, 210.0f };
 static const BossSkillNameTbl bossSkillNameTbl[6] = {
     { "xeffect", "TEX_detadrain", 0 }, { "x01", "TEX_kbi_skl", 2 }, { "x02", "TEX_kbi_skl", 2 },
     { "x03", "TEX_kbi_skl", 2 },       { "x04", "TEX_kbi_skl", 2 }, { "x51", "TEX_gol_skl", 1 },
@@ -1128,7 +1126,8 @@ int ccGetStreamDemoMsg()
     return value;
 }
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", charHeightTbl);
+static const float charHeightTbl[18] = { 160.0f, 190.0f, 190.0f, 190.0f, 185.0f, 220.0f, 180.0f, 180.0f, 210.0f,
+                                         190.0f, 150.0f, 170.0f, 170.0f, 175.0f, 170.0f, 165.0f, 160.0f, 210.0f };
 INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1876);
 INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1877);
 INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1878);
@@ -2507,7 +2506,7 @@ static void Func_str0301(ccTscb* tscb)
     }
     ectrl = new ccStrEffectCtrl(ccs);
     fd = ectrl->fd;
-    while (!tscb->param[1] && (ccs->state & 0x40)) {
+    while (tscb->param[1] == 0 && (ccs->state & 0x40)) {
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
             case 601:
@@ -2566,7 +2565,6 @@ static void Func_str0350(ccTscb* tscb)
 INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0350__FP6ccTscb);
 #endif
 
-#ifdef NON_MATCHING
 static void Func_str0305(ccTscb* tscb)
 {
     ccStream* ccs;
@@ -2614,9 +2612,6 @@ static void Func_str0305(ccTscb* tscb)
     delete ectrl;
     ccDeleteThread(tscb);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0305__FP6ccTscb);
-#endif
 
 #ifdef NON_MATCHING
 static void Func_str0110(ccTscb* tscb)
