@@ -169,10 +169,6 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit4694);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit4839_6516B0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", btInChatAct);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", timeIdolItem);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit20704);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", hackCrystalOn);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", hackCrystalOnF);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", hackCrystalOff);
 
 static void ccThMenuDelete(void* m)
 {
@@ -240,7 +236,24 @@ void ccMenuCtrl::StillOn()
     OnFlip(game->layer);
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", OpenMenu__10ccMenuCtrlFi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", OpenMenuNWD__10ccMenuCtrlFi);
+// Opens menu t without the window animation, freezing the scene when not already still.
+void ccMenuCtrl::OpenMenuNWD(int t)
+{
+    openReqNum = -1;
+    menu = menuNext = t;
+    menuList[menu].prev = -1;
+    panelStatus = 3;
+    proccess = 0;
+    waitCount = 0;
+    reverseHead = 0;
+    exceptionDisp = 0;
+    if (mode == 0 && !still) {
+        ccSleepAllThread();
+        StillOn();
+    }
+    menuWindow->InitCursol(0);
+    menuWindowPr->InitCursol(0);
+}
 void ccMenuCtrl::CloseMenu()
 {
     menuNext = -1;
@@ -480,7 +493,44 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemDrawMenuDisp__10ccMenuCtrlF
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GateMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtRandomMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtNewMenu__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ccGetGtNewColor__Fiiiiiii);
+// Colour for gate word n by how many of the other chosen words rank below it.
+int ccGetGtNewColor(int w0, int w1, int w2, int x0, int x1, int x2, int n)
+{
+    int col[3] = { 2, 4, 17 };
+    int i;
+
+    i = 0;
+    switch (n) {
+    case 0:
+        if (x1 != 255 && w0 < w1) {
+            i++;
+        }
+        if (x2 != 255 && w0 < w2) {
+            i++;
+        }
+        break;
+    case 1:
+        if (x0 != 255 && w1 < w0) {
+            i++;
+        }
+        if (x2 != 255 && w1 < w2) {
+            i++;
+        }
+        break;
+    case 2:
+        if (x0 != 255 && w2 < w0) {
+            i++;
+        }
+        if (x1 != 255 && w2 < w1) {
+            i++;
+        }
+        break;
+    }
+    return col[i];
+}
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", hackCrystalOn);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", hackCrystalOnF);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", hackCrystalOff);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtNewMenuDisp__10ccMenuCtrlFv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit20392);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit20393);
