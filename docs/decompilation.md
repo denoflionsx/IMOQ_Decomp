@@ -3181,7 +3181,17 @@ point of use. The draft now has retail's length; register allocation remains.
 The shared scene-stream lookup copies the name into a 16-byte buffer, which
 gives `str0580` and `str0581` retail's frame size. `str0581` lists its frame
 cases as 1050, 1155, 2 and tests the event-object type with a one-case
-`switch`; that draft also has retail's length now.
+`switch`; that draft also has retail's length now. The event-object constructor
+reads the first record's name through its `table` parameter; reading it back
+through the member reloads the pointer where retail addresses the table.
+
+The `str0001` draft is exact. Its per-frame control calls are written out
+instead of going through `ccStrEffectCtrl::Ctrl()`: the shade loop's counter
+and controller pointer differed by one point of spill cost, and one inline
+level less tips it the way retail's registers need. It stays guarded because
+linking it shifts the blur-call float order in `Func_str0300`, which no single
+or paired spelling change in `str0001`, `str0150` or `str0300` restores yet;
+declaring `ccs` and `obj` with initializers already restores `Func_str0150`.
 
 `ccObjPartCreate0580::Ctrl` clears its work vectors through an inline-assembly
 `sq` helper, as enesub and effect do. That statement keeps `ccSpadAlloc`'s size

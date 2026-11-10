@@ -542,8 +542,8 @@ public:
         ccs = stream;
         tbl = table;
         // Retail leaves the initial coordinate unspecified for a null name.
-        if (tbl->name) {
-            c = (ccCoord*)ccs->GetSubstAdrsF(tbl->name, 1);
+        if (table->name) {
+            c = (ccCoord*)ccs->GetSubstAdrsF(table->name, 1);
         }
         coord = c;
     }
@@ -1517,12 +1517,14 @@ INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit4159);
 INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit4160);
 INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", fogOffObj$3884);
 #ifdef NON_MATCHING
+// Exact as written, but linking it changes the float argument order in Func_str0300, whose spelling was
+// tuned against this function's placeholder.
 static void Func_str0001(ccTscb* tscb)
 {
     static char* fogOffObj[5] = { "OBJ_se1_6bac1", "OBJ_se1_6clo1_1", "OBJ_se1_6clo1_2", "OBJ_se1_6moo1", "" };
     static const float fogt[2] = { 7500.0f, 20000.0f };
-    ccStream* ccs;
-    ccObj* obj;
+    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    ccObj* obj = (ccObj*)ccs->GetSubstAdrsF("OBJ_se1_6flo1", 0);
     ccStrEffectCtrl* ectrl;
     ccRasterNoizeSDM_sc* rn;
     ccScFade_sc* fd;
@@ -1532,8 +1534,6 @@ static void Func_str0001(ccTscb* tscb)
     unsigned int eventExNoteParam;
     unsigned int tim;
 
-    ccs = (ccStream*)GetParam(tscb, 0);
-    obj = (ccObj*)ccs->GetSubstAdrsF("OBJ_se1_6flo1", 0);
     obj->SetRenderState(S_ZWRITEENABLE, 0);
     DisableSceneFog(ccs, fogOffObj);
     ccs->drawEnv->SetFog(fogt[0], fogt[1], 0);
@@ -1569,7 +1569,15 @@ static void Func_str0001(ccTscb* tscb)
                 break;
             }
         }
-        ectrl->Ctrl();
+        // Written out: one inline level shallower than ccStrEffectCtrl::Ctrl(), which retail's spill order here needs.
+        ectrl->bs->Ctrl();
+        ectrl->fd->Ctrl();
+        ectrl->rn->Ctrl();
+        ectrl->br->Ctrl();
+        ectrl->sd->Ctrl();
+        if (ectrl->bsn) {
+            ectrl->bsn->Ctrl();
+        }
         tscb->Breath(1);
     }
     bs->flag = 0;
