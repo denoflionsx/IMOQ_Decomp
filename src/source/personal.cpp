@@ -1,11 +1,13 @@
 #include "include_asm.h"
 #include "source/personal.h"
+#include "source/calc.h"
 #include "source/ccSaveData.h"
 #include "source/common.h"
 #include "source/gamectrl.h"
 #include "source/spcchar.h"
 
 int ccCheckTargetConditionBySkill(ccChar* tp, int sid);
+void ccSkillRequest(ccChar* p, ccChar* tp, int sid);
 int ccAISysMsgEntry(ccAI* a, ccAIEntry* p);
 void ccAISysMsgWithdrawal(int id);
 
@@ -87,15 +89,33 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ActInField__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ActInDungeon__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ActInTown__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ManualControl__4ccAIFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SetDircZ__4ccAIFUs);
+void ccAI::SetDircZ(unsigned short dd)
+{
+    ccChar* p;
+    sceVu0FVECTOR d;
+
+    p = bodyPtr;
+    sceVu0CopyVector(d, p->dirc);
+    gDeg = dd;
+    d[2] = DEG2RAD(dd);
+    sceVu0CopyVector(p->dirc, d);
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", FollowPlayer__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", LeavePlayer__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", FollowTarget__4ccAIFP6ccChar);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", FollowTargetTown__4ccAIFP6ccChar);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", FollowBeacon__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", FollowTargetDirc__4ccAIFP6ccChar);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", TownNavigator__4ccAIFPfPfi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", TownNavigatorPoint__4ccAIFPfPfi);
+int ccAI::TownNavigator(float* goal, float* start, int dest)
+{
+    ccNaviGetLandmarkPos(goal, ccNaviSearchLandmark(dest));
+    return navi.RouteSearchByMap(start, goal);
+}
+int ccAI::TownNavigatorPoint(float* goal, float* start, int n)
+{
+    ccNaviGetLandmarkPos(goal, n);
+    return navi.RouteSearchByMap(start, goal);
+}
 int ccAI::TownNavigatorPos(float* start, float* goal)
 {
     return navi.RouteSearchByMap(start, goal);
@@ -105,7 +125,16 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", DistanceToTarget__4ccAIFP6c
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", DirectionOfTarget__4ccAIFP6ccChar);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SetTargetPosDirc__4ccAIFPf);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", Greeting__4ccAIFP6ccChari);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ManualMode__4ccAIFv);
+void ccAI::ManualMode()
+{
+    sceVu0FVECTOR d;
+
+    manualSW = 1;
+    sceVu0CopyVector(d, bodyPtr->dirc);
+    gDeg = RAD2DEG(d[2]);
+    gRotSp = 64;
+    remoteCmd = 0;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SetRemoteCmd__4ccAIFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SetGoalPos__4ccAIFPfi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", RequestChatCmd__4ccAIFiP6ccChari);
@@ -118,7 +147,13 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CureOnlyParalysisSleepOther
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CurePoisonSPC__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommandDeBuffPlz__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommandBuffPlz__4ccAIFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessage__4ccAIFPcPcPcPc);
+void ccAI::ChatMessage(char* message, char* temp, char* arg1, char* arg2)
+{
+    if (!manualSW && message) {
+        ChatMessageModify(message, temp, arg1, arg2);
+        chatRequest = 1;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageModify__4ccAIFPcPcPcPc);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageSender__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", AffectMessages__4ccAIFiP6ccChari);
@@ -133,14 +168,45 @@ int ccAI::CheckTarget(ccChar* tp)
 {
     return ccCheckTarget(tp);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckSkillList__4ccAIFi);
+// Inferred inline API; the name is ours.
+static inline short* SkillListOf(ccSaveData* s, int id)
+{
+    return s->skillList[id];
+}
+
+int ccAI::CheckSkillList(int skillID)
+{
+    int i;
+    short* list;
+
+    list = SkillListOf(saveData, bodyPtr->base->id);
+    for (i = 0; i < 20; i++) {
+        if (skillID == list[i]) {
+            return 1;
+        }
+    }
+    return 0;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckSkillList2__4ccAIFii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckBuffSkillListNum__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckDebuffSkillListNum__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckHealHpSkill__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckHealParty__4ccAIFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchHealSkill__4ccAIFP6ccChar);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckUsableItem__4ccAIFi);
+// Item IDs carry the category in the high half; categories 10 to 15 can be used in the field.
+int ccAI::CheckUsableItem(int itemID)
+{
+    switch (itemID >> 16) {
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+    case 14:
+    case 15:
+        return 1;
+    }
+    return 0;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckItemList__4ccAIFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckItemList2__4ccAIFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ConsumeItemList__4ccAIFi);
@@ -149,7 +215,16 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchItemListByHeal__4ccAI
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchItemListByBuff__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchItemListByDebuff__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SearchItemListByMagicAttack__4ccAIFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", StopNormalAttack__4ccAIFv);
+int ccAI::StopNormalAttack()
+{
+    int sid;
+
+    sid = bodyPtr->skillID;
+    if (sid == 1) {
+        ccSkillRequest(bodyPtr, 0, 0);
+    }
+    return sid;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", UseSkill__4ccAIFiP6ccChar);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", UseItem__4ccAIFiP6ccChar);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChangeMode__4ccAIFii);
@@ -187,9 +262,18 @@ int ccAISysMsgEntry(ccAI* a, ccAIEntry* p)
 {
     return ccAISys->AddEntry(a, p);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ccAISysMsgWithdrawal__Fi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ccAISysMsgCheckEntryChar__Fi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ccAISysMsgDeleteDelay__FUiUsUs);
+void ccAISysMsgWithdrawal(int id)
+{
+    ccAISys->Withdrawal(id);
+}
+ccChar* ccAISysMsgCheckEntryChar(int n)
+{
+    return ccAISys->CheckEntryChar(n);
+}
+int ccAISysMsgDeleteDelay(unsigned int n, unsigned short s, unsigned short r)
+{
+    return ccAISys->DeleteDelayMessage(n, s, r);
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommandExecute__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageAttackTarget__4ccAIFP6ccChar);
 // Message tables are indexed by character ID; ID 1 switches to row 18 once talkNum[1] is set.
@@ -293,4 +377,16 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", HealPlzNormalMode__4ccAIFv)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", HealPlzBattleMode__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckGoalBeaconPos__4ccAIFPf);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckEyeLineToTarget__4ccAIFP6ccChar);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", getAttributeStr__Fii);
+char* getAttributeStr(int atype, int sw)
+{
+    if (atype < 2) {
+        atype = 0;
+    }
+    else if (atype > 7) {
+        atype = 1;
+    }
+    if (sw) {
+        return attributeStrTbl2[atype];
+    }
+    return attributeStrTbl[atype];
+}
