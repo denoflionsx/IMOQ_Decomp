@@ -3216,6 +3216,9 @@ The flare-ring, transfer and level-up spawners instead clear their result before
 loading the controller; a second inline, `AllocEffect`, reproduces that order.
 `InitFragment` is an inferred inline shared by the wood, eggshell, pot, and bone
 spawners. Their recorded `x` declarations remain unused in the reconstruction.
+`OverrideEffectLayer` is inferred and shared by the stream allocation paths.
+`MainStr`'s six-entry switch table is emitted with relocations; its three unused
+retail display/range declarations are retained.
 The controller pointers, guard-entry table and stop flag remain assembly-owned
 small BSS and BSS. The unit owns its `.data`: `oneVector`, the effect tables, the ability
 texture tables and `effDungeonEntranceColor` are source definitions, and the other
@@ -3242,9 +3245,9 @@ an unsigned-short bitfield view narrows the update to a byte access.
 ### Dungeon integration
 
 `source/dungeon.cpp` reconstructs all 54 native bodies. Its partial integration
-links 40 compiler-exact functions and retains 14 guarded drafts. Both the
+links 42 compiler-exact functions and retains 12 guarded drafts. Both the
 compiler-only object and the mwccgap placeholder compilation preserve those
-40 matches. Menu's `panelFlashTbl` color words are marked non-referencing; one
+42 matches. Menu's `panelFlashTbl` color words are marked non-referencing; one
 aliased the address of a palette-list initializer the compiler now emits. The 31
 room catalogs (`ROOM_INFO x[23]`) are C definitions generated from the retail
 words; linked code needs their type, and a cast from a fallback's byte-array

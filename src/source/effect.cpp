@@ -252,6 +252,14 @@ public:
     /* 0x8 */ int type;
 }; /* size 0xC */
 
+// Inferred optional layer override; the name is ours.
+static inline void OverrideEffectLayer(ccEffect* eff, ccLayer* layerPtr)
+{
+    if (layerPtr) {
+        eff->layer = layerPtr;
+    }
+}
+
 class ccEffectCtrl {
 public:
     /* 0x000 */ ccEffect* eff;
@@ -306,9 +314,7 @@ public:
             if (!eff[i].status) {
                 ep = &eff[i];
                 ep->InitEffect(e, 1);
-                if (layerPtr) {
-                    ep->layer = layerPtr;
-                }
+                OverrideEffectLayer(ep, layerPtr);
                 break;
             }
         }
@@ -7146,9 +7152,7 @@ static inline ccEffect* effTransferRingStr(float* pos, float offZ, ccLayer* laye
         if (!cp->eff[i].status) {
             eff = &cp->eff[i];
             eff->InitEffect(2, 1);
-            if (layerPtr) {
-                eff->layer = layerPtr;
-            }
+            OverrideEffectLayer(eff, layerPtr);
             break;
         }
     }
@@ -7164,8 +7168,6 @@ static inline ccEffect* effTransferRingStr(float* pos, float offZ, ccLayer* laye
     return eff;
 }
 
-#ifdef NON_MATCHING
-// Retail colors the particle and ring locals differently.
 void ccEffect::MainStr()
 {
     class S {
@@ -7180,6 +7182,9 @@ void ccEffect::MainStr()
     ccAnm* anm = 0;
     ccEff* tex = 0;
     ccClump* clump = 0;
+    float NO_DISP_FC;
+    float RANGE_T;
+    float DISP_FC;
 
     if (id >= 0) {
         switch (effectStrTbl[id].type) {
@@ -7366,11 +7371,11 @@ void ccEffect::MainStr()
         }
         break;
     case 2: {
-        int zoomTime = 10;
+        int fadeInTime = 10;
         int fadeOutTime = 5;
 
-        if (cnt == zoomTime) {
-            speed[2] = (20.0f - offset[2]) / (lifeTime - zoomTime - fadeOutTime);
+        if (cnt == fadeInTime) {
+            speed[2] = (20.0f - offset[2]) / (lifeTime - fadeInTime - fadeOutTime);
         }
         if (cnt < lifeTime - fadeOutTime) {
             offset[2] += speed[2];
@@ -7383,8 +7388,8 @@ void ccEffect::MainStr()
             effTransferRingStr(pos, 20.0f + offset[2], layer);
         }
         else if (cnt == 10) {
-            float p[4];
             ccParticleGenerator* gp;
+            float p[4];
 
             sceVu0CopyVector(p, pos);
             p[2] += offset[2];
@@ -7402,9 +7407,7 @@ void ccEffect::MainStr()
     }
     ccSys->spadAdrs = (unsigned int)s;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", MainStr__8ccEffectFv);
-#endif
+
 int effCheckAttributeGuardEntry(ccChar* tp)
 {
     int i;

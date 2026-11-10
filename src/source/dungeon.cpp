@@ -397,6 +397,31 @@ static inline ROOMDATA* FindEditRoom(EDITDUNGEON* edit, int floor, int block)
     return 0;
 }
 
+// Inferred inline; the name is ours.
+static inline int ToDigit(int n)
+{
+    return n + '0';
+}
+
+// Item code of an edit gimmick: type in the high half, a number below 256 in the low byte. Inferred inline; the name is ours.
+static inline int ItemCodeFromGimmickFlag(int flag)
+{
+    int c0;
+    int c1;
+    int type;
+    int num;
+
+    type = flag >> 16;
+    num = flag & 0xFF;
+    c0 = num - num % 100;
+    c0 = c0 / 100 + '0';
+    c1 = num - num % 10;
+    c1 = c1 / 10 + '0';
+    num %= 10;
+    num = ToDigit(num);
+    return ccGetItemEditCode((type << 24) | (c0 << 16) | (c1 << 8) | num);
+}
+
 static inline int ItemCodeFromEditID(int id)
 {
     int c0;
@@ -4465,8 +4490,6 @@ void DUNGEON::SetIDOL()
     }
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3797);
-#ifdef NON_MATCHING
 void DUNGEON::SetItemBox()
 {
     int i;
@@ -4544,9 +4567,21 @@ void DUNGEON::SetItemBox()
                 break;
             }
             sceVu0CopyVector(param.dirc, dmy);
-            idx = EventRoomType(edit, param.floor, param.block);
-            if (idx != 34 && idx != 24 && idx != 23 && idx != 22 && idx != 21 && idx != 20 && idx != 19 && idx != 18 && idx != 17 && idx != 16) {
+            switch (EventRoomType(edit, param.floor, param.block)) {
+            case 16:
+            case 17:
+            case 18:
+            case 19:
+            case 20:
+            case 21:
+            case 22:
+            case 23:
+            case 24:
+            case 34:
+                break;
+            default:
                 SetRoom(param.floor, param.block);
+                break;
             }
             switch (edit->gimname[i].type) {
             case 0:
@@ -4567,7 +4602,7 @@ void DUNGEON::SetItemBox()
                     break;
                 }
                 if (edit->gimname[i].flag) {
-                    param.param[1] = ItemCodeFromEditID(edit->gimname[i].flag & 0xFFFF00FF);
+                    param.param[1] = ItemCodeFromGimmickFlag(edit->gimname[i].flag);
                 }
                 param.param[0] = gimIdx;
                 gimIdx++;
@@ -4616,9 +4651,6 @@ void DUNGEON::SetItemBox()
     }
     worldman->dungeonback = 0;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", SetItemBox__7DUNGEONFv);
-#endif
 
 void DUNGEON::SetMagicCircle()
 {
@@ -7520,11 +7552,6 @@ void DUNGEON::MoveDoor(int here)
     }
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8668);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8669);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8670);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8671);
-#ifdef NON_MATCHING
 int DUNGEON::MakeMiniMap(int here)
 {
     int i;
@@ -7552,8 +7579,7 @@ int DUNGEON::MakeMiniMap(int here)
         p2[0] = pos[level][here][0];
         p2[1] = pos[level][here][1];
         p2[2] = -500.0f;
-        ret = EventRoomType(edit, level, here);
-        if (!ret) {
+        if (!EventRoomType(edit, level, here)) {
             switch (minimap[level][here].size) {
             case 0:
                 x = 150.0f + (p[0] - 1800.0f);
@@ -7618,9 +7644,6 @@ int DUNGEON::MakeMiniMap(int here)
     }
     return 0;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", MakeMiniMap__7DUNGEONFi);
-#endif
 
 void DUNGEON::DrawEff()
 {
