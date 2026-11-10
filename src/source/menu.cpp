@@ -11,6 +11,7 @@
 #include "source/camera.h"
 #define CCSAVEDATA_SOUND_ENV
 #define CCSAVEDATA_ITEM_NUM
+#define CCSAVEDATA_TRADE_COUNT
 #define CCSAVEDATA_ITEM_EDIT
 #include "source/ccSaveData.h"
 #include "source/common.h"
@@ -335,6 +336,17 @@ static inline void SetItemHelp(ccMsgData* m, int ca, int id)
 static inline int CharType(ccChar* c)
 {
     return c->base->type;
+}
+
+// Inferred inline APIs; the names are ours.
+static inline int CheckTradeCount(int charType, int id)
+{
+    return saveData->CheckTradeCount(charType, id);
+}
+
+static inline void AddTradeCount(int charType, int id)
+{
+    saveData->AddTradeCount(charType, id);
 }
 
 static inline char* TitleOf(ccMenuList* ml)
@@ -2808,7 +2820,79 @@ void ccMenuCtrl::StrwinMenuDisp()
         menuKanji->MakePacket(i, 1);
     }
 }
+#ifdef NON_MATCHING
+// Talks to another player character; the first talk also opens their trade record.
+void ccMenuCtrl::SpcMenu()
+{
+    ccMenuList* ml;
+    ccCharBaseParam* base;
+    ccEvMsgData** msgp;
+    ccEvMsgData* msg;
+    int i;
+
+    ml = &menuList[menu];
+    switch (proccess) {
+    case 0:
+        cmndTargetFix = 1;
+        if (ccCheckTarget(cmndTarget) == 0) {
+            CloseMenu();
+            break;
+        }
+        ExtractListNames(this);
+        if (firstTime) {
+            base = cmndTarget->base;
+            if (base->msg) {
+                cmndTarget->EntryAffect(plw.pw, 14, 0, 0, 0);
+                msgp = (ccEvMsgData**)base->msg;
+                i = base->id;
+                msg = msgp[saveData->talkNum[i]];
+                i *= 2;
+                OpenEvMsg(msg, cmndTarget->base->name, -31, i);
+            }
+            ml->select = 0;
+            if (CheckTradeCount(cmndTarget->base->type, cmndTarget->base->id) < 0) {
+                AddTradeCount(cmndTarget->base->type, cmndTarget->base->id);
+            }
+        }
+        talkNum = 1;
+        proccess++;
+        break;
+    case 1:
+        Select(0, 0, 0);
+        if (!ccCheckTarget(cmndTarget)) {
+            CloseMenu();
+            ccMsg->Close();
+            break;
+        }
+        if (game->inBattle) {
+            cmndTarget->EntryAffect(plw.pw, 0, 0, 0, 0);
+            CloseMenu();
+            ccMsg->Close();
+            break;
+        }
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            ccEvVoiceStop();
+            if (ccCheckTarget(cmndTarget)) {
+                cmndTarget->EntryAffect(plw.pw, 0, 0, 0, 0);
+            }
+            CloseMenu();
+            ccMsg->Close();
+        }
+        else if (i == saveData->assignPADok) {
+            ccEvVoiceStop();
+            if (ml->select) {
+                ccChangeCmndTarget(0);
+            }
+            ChangeMenu();
+            ccMsg->Close();
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SpcMenu__10ccMenuCtrlFv);
+#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PcMenu__10ccMenuCtrlFv);
 // Talks to the targeted NPC, closing when the talk ends, the target is lost or a battle starts.
 void ccMenuCtrl::NpcMenu()
