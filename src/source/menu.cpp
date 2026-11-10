@@ -98,6 +98,8 @@ extern char* dialogOnOff;
 extern char* fountainNameStr;
 extern char* breedingMenuStr;
 extern char* shopStr;
+extern char* itemDrawMenuHelp[];
+extern char* itemDepositMenuHelp[];
 extern char* sellMenuHelp[];
 extern char* skillMenuTag;
 extern char* breedingMenuHelp[];
@@ -7574,7 +7576,270 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", BuyMenuDisp__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", RecordMenu__10ccMenuCtrlFv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit19316);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", RecordMenuDisp__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemDepositMenu__10ccMenuCtrlFv);
+// Moves carried items into storage. A stack in storage holds at most 99, and a new kind
+// needs a free storage slot; rows that cannot be deposited are flagged in reverseHead.
+void ccMenuCtrl::ItemDepositMenu()
+{
+    ccMenuList* ml;
+    ccItemList itlist[40];
+    ccMsgData m;
+    ccItemList* il;
+    int x;
+    int i;
+    int mn;
+    int sn;
+    char str[41];
+    char strN[33];
+    char* strw;
+
+    ml = &menuList[menu];
+    switch (proccess) {
+    case 0:
+        exceptionDisp = 1;
+        menuStatus = 1;
+        bgStatus = 1;
+        ml->pageNum = 5;
+        if (ml->page >= ml->pageNum) {
+            ml->page = ml->pageNum - 1;
+        }
+        if (ml->page < 0) {
+            ml->page = 0;
+        }
+        SetItemList(0, ml->page, itlist, 1);
+        proccess++;
+        break;
+    case 1:
+        x = ml->page;
+        SelectScr(ml->pageNum, 0, 0);
+        if (x != ml->page) {
+            kanjiAlpha = -24;
+        }
+        SetItemList(0, ml->page, itlist, 1);
+        il = &itlist[ml->select];
+        reverseHead = 0;
+        {
+            int i;
+            int in;
+
+            for (i = ml->dy; i < ml->y + ml->dy; i++) {
+                if (itlist[i].category >= 0 && itlist[i].id >= 0 && itlist[i].num > 0) {
+                    in = saveData->GetPlItemNum(itlist[i].category, itlist[i].id);
+                    if (in > 0) {
+                        if (in >= 99) {
+                            reverseHead |= 1 << (i - ml->dy);
+                        }
+                    }
+                    else if (saveData->GetPlItemSlot() < 0) {
+                        reverseHead |= 1 << (i - ml->dy);
+                    }
+                }
+            }
+        }
+        if (ccSys->pad[0].push & 0x10) {
+            if (il->category >= 0 && il->category < 10) {
+                ccSeOn(18);
+                itemNum = (il->category << 16) | il->id;
+                ChangeMenu(64);
+                break;
+            }
+        }
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            ccChangeCmndTarget(cmndTargetPrev);
+            ccWakeAllThread();
+            Disp();
+            ccBreathThread(1);
+            StillOff();
+            bgStatus = 3;
+            BackMenu();
+            break;
+        }
+        if (i == saveData->assignPADok) {
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            if (il->id >= 0 && il->num > 0) {
+                if (saveData->GetPlItemSlot() < 0 && saveData->GetPlItemNum(il->category, il->id) <= 0) {
+                    menuStatus = 3;
+                    waitCount = 2;
+                    proccess = 10;
+                    break;
+                }
+                if (saveData->GetPlItemNum(il->category, il->id) >= 99) {
+                    menuStatus = 3;
+                    waitCount = 3;
+                    proccess = 10;
+                    break;
+                }
+                exceptionDisp = 2;
+                waitCount = 1;
+                proccess++;
+            }
+        }
+        m.emode = 0x100;
+        SetItemHelp(&m, il->category, il->id);
+        ccMsg->DispMsg(&m, 0);
+        break;
+    case 2:
+        SetItemList(0, ml->page, itlist, 0);
+        il = &itlist[ml->select];
+        mn = il->num;
+        sn = 99 - saveData->GetPlItemNum(il->category, il->id);
+        if (sn < mn) {
+            mn = sn;
+        }
+        if (ccSys->pad[0].repeat & 0x1000) {
+            if (waitCount < mn) {
+                ccSeOn(17);
+                waitCount++;
+            }
+            else {
+                waitCount = mn;
+            }
+        }
+        else if (ccSys->pad[0].repeat & 0x4000) {
+            if (waitCount > 1) {
+                ccSeOn(17);
+                waitCount--;
+            }
+            else {
+                waitCount = 1;
+            }
+        }
+        else if (ccSys->pad[0].repeat & 0x8000) {
+            if (waitCount < mn) {
+                waitCount += 10;
+                ccSeOn(17);
+                if (waitCount > mn) {
+                    waitCount = mn;
+                }
+            }
+            else {
+                waitCount = mn;
+            }
+        }
+        else if (ccSys->pad[0].repeat & 0x2000) {
+            if (waitCount > 1) {
+                waitCount -= 10;
+                ccSeOn(17);
+                if (waitCount <= 0) {
+                    waitCount = 1;
+                }
+            }
+            else {
+                waitCount = 1;
+            }
+        }
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            exceptionDisp = 1;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess = 1;
+        }
+        else if (i == saveData->assignPADok) {
+            menuStatus = 3;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess++;
+        }
+        m.emode = 0x100;
+        m.str[0] = 0;
+        m.str[1] = ccKanjiStrSeparate(itemDepositMenuHelp[0], 0);
+        m.str[2] = ccKanjiStrSeparate(itemDepositMenuHelp[0], 1);
+        m.str[3] = ccKanjiStrSeparate(itemDepositMenuHelp[0], 2);
+        ccMsg->DispMsg(&m, 0);
+        break;
+    case 3:
+        if (!menuStatus) {
+            SetItemList(0, ml->page, itlist, 0);
+            il = &itlist[ml->select];
+            strcpy(str, ccKanjiStrSeparate(itemDepositMenuHelp[1], 0));
+            dec2sjis(waitCount, strN, 16, 0);
+            strcat(str, strN);
+            strcat(str, " #G");
+            strcat(str, ccGetItemName(il->category, il->id));
+            strcat(str, "#W.");
+            OpenInfo1(str);
+            exceptionDisp = 0;
+            menuStatus = 1;
+            ml->disp = 11;
+            ml->sx = ml->x;
+            ml->sy = ml->y;
+            ml->x = 6;
+            ml->y = 2;
+            ml->index = ml->select;
+            ml->select = 0;
+            SetKanji(menuKanji, dialogDefault);
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            reverseHead = 0;
+            proccess++;
+        }
+        break;
+    case 4:
+        Select(0, 0, 0);
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            menuStatus = 3;
+            ccMsg->Close();
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess++;
+        }
+        else if (i == saveData->assignPADok) {
+            ccMsg->Close();
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            if (ml->select == 1) {
+                menuStatus = 3;
+                proccess++;
+            }
+            else {
+                SetItemList(0, ml->page, itlist, 0);
+                il = &itlist[ml->index];
+                saveData->AddPlItem(il->category, il->id, waitCount);
+                saveData->DelItem(0, il->category, il->id, waitCount);
+                menuStatus = 3;
+                proccess++;
+            }
+        }
+        break;
+    case 5:
+        if (!menuStatus) {
+            ml->select = ml->index;
+            ml->x = ml->sx;
+            ml->y = ml->sy;
+            ml->disp = 4;
+            exceptionDisp = 1;
+            menuStatus = 1;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess = 1;
+        }
+        break;
+    case 10:
+        if (!menuStatus) {
+            strw = itemDepositMenuHelp[waitCount];
+            OpenInfo2(ccKanjiStrSeparate(strw, 0), ccKanjiStrSeparate(strw, 1));
+            proccess++;
+        }
+        break;
+    case 11:
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 12:
+        if (waitCount++ > 7) {
+            proccess = 0;
+        }
+        break;
+    }
+}
 // Adds the amount picker: the count to deposit, then how many are stored and carried.
 void ccMenuCtrl::ItemDepositMenuDisp()
 {
