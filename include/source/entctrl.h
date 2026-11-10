@@ -100,6 +100,7 @@ public:
     void entryCircleObject(ccEntryObj* obj);
     void entryEnemyObject(ccEntryObj* obj);
     unsigned char entryObjectCheck(ccEntryParam* ep, ccEntryObj* ret);
+    void initEntryCCS();
     void initObject(ccEntryObj* obj);
     ccEntryObj* entryEnemy(ccEntryParam* ep);
     ccEntryObj* entryGimmick(ccEntryParam* ep);

@@ -57,15 +57,15 @@ public:
 
 extern ccEntryList g_entryList;
 extern ccEnemyList ccEnemyListInfo[5][7];
-extern int ccRegisterEnemyRange;
+int ccRegisterEnemyRange = -1;
 extern int ccRegisterEnemyTbl[8];
-extern int ccRegisterEnemyNum;
+int ccRegisterEnemyNum = -1;
 extern int ccRegisterDrainTbl[16];
-extern int ccRegisterDrainNum;
+int ccRegisterDrainNum = -1;
 extern int ccRegisterGimmickTbl[45];
-extern int ccRegisterGimmickNum;
+int ccRegisterGimmickNum = -1;
 extern int ccRegisterNpcTbl[16];
-extern int ccRegisterNpcNum;
+int ccRegisterNpcNum = -1;
 
 void ccInitRegisterEnemy();
 void ccInitRegisterGimmick();
@@ -313,7 +313,6 @@ void ccEntryChangeCLUT(ccEntry* ent, ccClump* clump)
         clump->ChangeClut(clut, mater);
     }
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/entctrl", lit1616_6A7B78);
 
 void ccInitRegisterAll()
 {
@@ -512,7 +511,87 @@ void ccRegisterNpc(int lid)
     ccRegisterNpcTbl[ccRegisterNpcNum++] = lid;
 }
 
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", ccAddRequestFileListEntry__Fv);
+void ccAddRtpcWeapon(int id);
+
+class ccEntryClutName {
+public:
+    char name[30];
+};
+
+// A middle boss's stream name is its base name with 'X' as the fourth letter.
+#define ccGetNameBossCCS(sp, dp) \
+    { \
+        char* np; \
+        char* cp; \
+        char cname[30]; \
+        np = cname; \
+        strcpy(np, sp); \
+        cp = cname; \
+        cp[3] = 'X'; \
+        strcpy(dp, cp); \
+    }
+
+// A stream's lookup name is its lowercase file name without the extension.
+#define ccGetNameCCS(sp, dp) \
+    { \
+        char* cp; \
+        char* np; \
+        char cname[30]; \
+        np = cname; \
+        strcpy(np, sp); \
+        cp = strchr(cname, '.'); \
+        if (cp) { \
+            while (*cp) { \
+                *cp++ = 0; \
+            } \
+        } \
+        strlwr(cname); \
+        strcpy(dp, cname); \
+    }
+
+void ccAddRequestFileListEntry()
+{
+    ccEntry* ent;
+    int i;
+    int bid;
+    ccEntry* entB;
+
+    for (i = 0; i < 0x12F; i++) {
+        ent = &enemyTbl[i].entry;
+        if (ent->exist) {
+            ccFileList bossFileList = { 13, "EUGX.CCS" };
+
+            bid = ccCheckMiddleBoss(i);
+            if (bid >= 0) {
+                entB = &enemyTbl[bid].entry;
+                ent->anm = entB->anm;
+                // FAKEMATCH: retail copies the CLUT name as a 30-byte aggregate, not through memcpy.
+                *(ccEntryClutName*)ent->clut = *(ccEntryClutName*)entB->clut;
+                ent->fileList = entB->fileList;
+            }
+            ccAddFileListOne(&ent->fileList);
+            if (bid >= 0) {
+                bossFileList.category = ent->fileList.category;
+                ccGetNameBossCCS(ent->fileList.name, bossFileList.name);
+                bossFileList.category = ent->fileList.category;
+                ccAddFileListOne(&bossFileList);
+            }
+        }
+    }
+    for (i = 0; i < 0x2D; i++) {
+        ent = &gimmickTbl[i].entry;
+        if (ent->exist) {
+            ccAddFileListOne(&ent->fileList);
+        }
+    }
+    for (i = 0; i < 0xAF; i++) {
+        ent = &npcTbl[i].entry;
+        if (ent->exist) {
+            ccAddFileListOne(&ent->fileList);
+            ccAddRtpcWeapon(i);
+        }
+    }
+}
 ccEntryObj::ccEntryObj()
 {
     objFlag = 0;
@@ -644,7 +723,50 @@ void ccEntryObj::deleteCmnd(int flg)
         cmndFlag = flg != 0;
     }
 }
+#ifdef NON_MATCHING
+// Instructions match; retail places name, bossFileList, and name2 above the conversion buffers.
+void ccEntryCtrl::initEntryCCS()
+{
+    ccEntry* ent;
+    int i;
+    char name[30];
+    char name2[30];
+
+    for (i = 0; i < 0x12F; i++) {
+        ent = &enemyTbl[i].entry;
+        if (ent->exist) {
+            ccGetNameCCS(ent->fileList.name, name);
+            ent->ccsc = ccStream::GetCCSAdrs(name);
+            ccFileList bossFileList = { 13, "EUGX.CCS" };
+            if (enemyTbl[i].param.base.type == 0x40) {
+                bossFileList.category = ent->fileList.category;
+                ccGetNameBossCCS(ent->fileList.name, bossFileList.name);
+                bossFileList.category = ent->fileList.category;
+                ccGetNameCCS(bossFileList.name, name2);
+                ent->ccsc2 = ccStream::GetCCSAdrs(name2);
+            }
+        }
+    }
+    for (i = 0; i < 0x2D; i++) {
+        ent = &gimmickTbl[i].entry;
+        if (ent->exist) {
+            ccGetNameCCS(ent->fileList.name, name);
+            ent->ccsc = ccStream::GetCCSAdrs(name);
+        }
+    }
+    for (i = 0; i < 0xAF; i++) {
+        ent = &npcTbl[i].entry;
+        if (ent->exist) {
+            ccGetNameCCS(ent->fileList.name, name);
+            ent->ccsc = ccStream::GetCCSAdrs(name);
+        }
+    }
+}
+#else
+// The assembly fallback's bossFileList initializer; the draft above emits it as a compiler literal.
+ccFileList lit1781_3781B0 = { 13, "EUGX.CCS" };
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", initEntryCCS__11ccEntryCtrlFv);
+#endif
 void ccEntryCtrl::deleteEventEntry(ccEntryParam* ep)
 {
     switch (ep->entRoot) {
