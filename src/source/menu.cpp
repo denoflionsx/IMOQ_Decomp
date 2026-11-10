@@ -37,6 +37,8 @@ public:
 extern ccMenuList menuList[89];
 extern ccFileList flGtHackMenu;
 extern int compulsionGameOver;
+extern char* dialogOnOff;
+extern char* strwinMenuInfo[];
 extern ccChar* cmndTarget;
 extern ccChar* cmndTargetPrev;
 extern float breederCamPos[][4];
@@ -75,6 +77,26 @@ static inline void SaveScreenOffset(ccSaveData* s, int x, int y)
 static inline void SetKanjiAlpha(ccMessage* m, int a)
 {
     m->kanjiAlpha = a;
+}
+
+// Inferred inline API; the name is ours. Returns the cancel or OK button when just pressed.
+static inline int OkCancelPush()
+{
+    if (ccSys->pad[0].push & saveData->assignPADcancel) {
+        ccSeOn(19);
+        return saveData->assignPADcancel;
+    }
+    if (ccSys->pad[0].push & saveData->assignPADok) {
+        ccSeOn(18);
+        return saveData->assignPADok;
+    }
+    return 0;
+}
+
+// Inferred inline API; the name is ours.
+static inline void SetKanji(ccKanji* k, char* str)
+{
+    k->Extract(str);
 }
 
 // Inferred inline API; the name is ours. Releases one flip hold on a layer.
@@ -805,7 +827,56 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", DataDrainDemoMenu__10ccMenuCtrl
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", DataDrainDemoMenuDisp__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", VoiceMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", VoiceMenuDisp__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", StrwinMenu__10ccMenuCtrlFv);
+void ccMenuCtrl::StrwinMenu()
+{
+    ccMenuList* ml;
+    char* str;
+    int i;
+
+    ml = &menuList[menu];
+    switch (proccess) {
+    case 0:
+        SetKanji(menuKanji, dialogOnOff);
+        ml->select = saveData->strWinMode ? 0 : 1;
+        ml->x = 6;
+        ml->y = 2;
+        if (saveData->strWinMode) {
+            str = ccKanjiStrSeparate(strwinMenuInfo[0], 0);
+        }
+        else {
+            str = ccKanjiStrSeparate(strwinMenuInfo[1], 0);
+        }
+        ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
+        exceptionDisp = 1;
+        proccess++;
+    case 1:
+        Select(0, 0, 0);
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            ccMsg->Close();
+            menuNext = menuList[menu].prev;
+            menuStatus = 3;
+            proccess = 0;
+            waitCount = 0;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+        }
+        else if (i == saveData->assignPADok) {
+            if (ml->select == 0) {
+                saveData->strWinMode = 1;
+                str = ccKanjiStrSeparate(strwinMenuInfo[0], 0);
+            }
+            else {
+                saveData->strWinMode = 0;
+                str = ccKanjiStrSeparate(strwinMenuInfo[1], 0);
+            }
+            ccMsg->ChangeInfo(str, 0, 0, 0, -1, -1);
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", StrwinMenuDisp__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SpcMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PcMenu__10ccMenuCtrlFv);
