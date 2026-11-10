@@ -11,6 +11,7 @@
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include "source/world_man.h"
+#include "system/syshelper.h"
 #include "system/syslayer.h"
 #include "system/thread.h"
 
@@ -715,7 +716,85 @@ ccParticleGenerator::~ccParticleGenerator()
     }
 }
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", Generate__19ccParticleGeneratorFv);
+#ifdef NON_MATCHING
+// killFlag and gLife land in a3/a2 where retail uses a2/a1.
+void ccParticleGenerator::Main()
+{
+    int a;
+    int b;
+
+    if (strEffectStopFlag && strFlag) {
+        return;
+    }
+    if (gSyncFlag && syncRot) {
+        sceVu0CopyVector(rot, (float*)syncRot);
+    }
+    // Sync type 1 follows a dummy point chunk; type 0 follows a raw vector.
+    if (syncPosType) {
+        if (gSyncFlag && syncPos) {
+            sceVu0AddVector(pos, offset, ((ccDummyPosRotChunk*)syncPos)->pos);
+            pos[3] = 1.0f;
+        }
+    }
+    else if (gSyncFlag && syncPos) {
+        sceVu0AddVector(pos, offset, (float*)syncPos);
+        pos[3] = 1.0f;
+    }
+    if (syncPosType2) {
+        if (gSyncFlag && syncPos2) {
+            sceVu0AddVector(pos2, offset2, ((ccDummyPosRotChunk*)syncPos2)->pos);
+            pos2[3] = 1.0f;
+        }
+    }
+    else if (gSyncFlag && syncPos2) {
+        sceVu0AddVector(pos2, offset2, (float*)syncPos2);
+        pos2[3] = 1.0f;
+    }
+    sceVu0UnitMatrix(mat);
+    sceVu0RotMatrix(mat, mat, rot);
+    if (pauseFlag) {
+        return;
+    }
+    if (killFlag > 1 || (syncSW && !*syncSW) || (gLife != -1 && gAge >= gLife)) {
+        if (killFlag < 2) {
+            ParticleKill();
+        }
+        if (pCnt <= 0) {
+            endFlag = 1;
+        }
+    }
+    else {
+        a = gRateCnt;
+        gRateCnt += gRate;
+        b = gRateCnt;
+        switch (param->gType) {
+        case 0:
+            if (a != b) {
+                b -= a;
+                for (a = 0; a < b; a++) {
+                    Generate();
+                }
+            }
+            break;
+        case 1:
+            Generate();
+            break;
+        case 2:
+            if (pNum == 0) {
+                for (a = 0; a < param->pGenRate; a++) {
+                    Generate();
+                }
+            }
+            break;
+        }
+    }
+    if (param->gLife != -1 && gAge >= 0) {
+        gAge++;
+    }
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/source/particle", Main__19ccParticleGeneratorFv);
+#endif
 void ccParticleGenerator::ParticleKill()
 {
     if (ccCheckParticleGenerator(this)) {

@@ -96,6 +96,7 @@ public:
 #ifdef PARTICLE_IMPL
     ~ccParticleGenerator();
     void Main();
+    void Generate();
 #endif
 #if defined(PARTICLE_IMPL) || defined(BOSSEFF_IMPL)
     void ParticleDelete();
