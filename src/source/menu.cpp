@@ -98,6 +98,7 @@ extern char* dialogOnOff;
 extern char* fountainNameStr;
 extern char* breedingMenuStr;
 extern char* shopStr;
+extern char* skillMenuTag;
 extern char* breedingMenuHelp[];
 extern char* tradeMenuHelp[];
 extern char* tpcTalkStr;
@@ -155,6 +156,7 @@ ccEquipmentParam* ccGetEquipParam(int type, int id);
 ccEquipmentParam* ccGetEquipParam(int code);
 int ccGetItemIcon(int category, int id);
 int ccCheckItemUseful(int ca, int id);
+int ccCheckSkillUseful(int id);
 char* ccGetItemName(ccItemList* il);
 void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn);
 void ccThEquipMenu(ccTscb* tsm);
@@ -2768,7 +2770,152 @@ void ccMenuCtrl::SkillMenu()
         break;
     }
 }
+#ifdef NON_MATCHING
+// Skill list for the player or, from the party command menu, the chosen member. Skills that
+// cannot be used now are greyed out and flagged in reverseHead.
+void ccMenuCtrl::SkillMenuDisp()
+{
+    ccMenuList* ml;
+    ccChar* cmnd;
+    int y;
+    int n1;
+    int x;
+    int df;
+    short sl[20];
+    int kn;
+    int ski;
+    int i;
+    char str[177];
+
+    ml = &menuList[menu];
+    cmnd = 0;
+    if (menu == 72) {
+        int y;
+        int i;
+
+        y = 0;
+        for (i = 1; i < 3; i++) {
+            cmnd = ccPartyManager.memberChar[i];
+            if (cmnd) {
+                if (chatMember == y) {
+                    break;
+                }
+                y++;
+            }
+        }
+    }
+    else {
+        cmnd = plw.pw;
+    }
+    menuWindow->SetType(1);
+    if (exceptionDisp == 1) {
+        menuWindow->SetColor(7);
+        menuKanji->SetColor(7);
+        settingKanji[0]->SetColor(7);
+        font->SetColor(7);
+    }
+    else {
+        menuWindow->SetColor(0);
+        menuKanji->SetColor(0);
+        settingKanji[0]->SetColor(0);
+        font->SetColor(0);
+    }
+    menuWindow->SetAlpha(alpha);
+    menuKanji->SetAlpha(kanjiAlpha);
+    settingKanji[0]->SetAlpha(kanjiAlpha);
+    font->SetAlpha(kanjiAlpha);
+    menuWindow->SetPos(39.0f, 96.0f);
+    menuWindow->DispSquareTag(ml->x, ml->y, ml->page, ml->pageNum, 8);
+    if (ml->y < ml->my) {
+        menuWindow->SetPos(39.0f, 96.0f);
+        menuWindow->DispScrollBar(ml->x, ml->y, ml->dy, ml->my);
+    }
+    menuWindow->SetPos(55.0f, 64.0f);
+    menuWindow->DispButton(4);
+    x = (ml->x + 2) * 14 + 23;
+    menuWindow->SetPos(x, 64.0f);
+    menuWindow->DispButton(6);
+    menuWindow->SetCenter(0.0f, 0.0f);
+    if (kanjiAlpha > 0) {
+        menuKanji->SetClm(16, 0, 0, 1);
+        x = (ml->page + 2) * 14 + 39;
+        menuKanji->SetPos(x, 84.0f);
+        menuKanji->MakePacket(0, 1);
+        menuKanji->Extract(ccKanjiStrSeparate(skillMenuTag, ml->page));
+    }
+    n1 = ml->x;
+    if (ml->y < ml->my) {
+        n1--;
+    }
+    df = 3;
+    if (exceptionDisp == 2) {
+        df = 2;
+    }
+    menuWindow->DispSelectCursol(39.0f, (ml->select - ml->dy) * 20 + 112, n1, ml->select + ml->page * 20, alpha, df);
+    SetSkillList(cmnd->base->id, ml->page, sl, 0);
+    if (kanjiAlpha > 0) {
+        kn = 0;
+        ski = 0;
+        settingKanji[0]->SetClm(16, 0, 0, 1);
+        settingKanji[1]->SetClm(16, 0, 0, 1);
+        font->SetType(1);
+        str[0] = 0;
+        for (i = 0; i < 20; i++) {
+            if (sl[i] >= 0 && ml->dy <= i) {
+                ccKanjiStrcat(str, ccGetSkillParam(sl[i])->name, 16);
+                if (!game->area || ccGetSkillParam(sl[i])->cost > SPOf(cmnd)) {
+                    reverseHead |= 1 << i;
+                }
+                else if (ccCheckSkillUseful(sl[i])) {
+                    reverseHead &= ~(1 << i);
+                }
+                else {
+                    reverseHead |= 1 << i;
+                    // An ordered member can still use most skills the player could not.
+                    if (menu == 72 && sl[i] != 180) {
+                        if (game->inBattle) {
+                            reverseHead &= ~(1 << i);
+                        }
+                        else if (ml->page != 0 && ml->page != 1 && ml->page != 4) {
+                            reverseHead &= ~(1 << i);
+                        }
+                    }
+                }
+                if (reverseHead & (1 << i)) {
+                    settingKanji[ski]->SetColor(0);
+                    font->SetColor(0);
+                }
+                else {
+                    settingKanji[ski]->SetColor(7);
+                    font->SetColor(7);
+                }
+                settingKanji[ski]->SetAlpha(kanjiAlpha);
+                font->SetAlpha(kanjiAlpha);
+                y = (kn + ski * 8) * 20 + 112;
+                settingKanji[ski]->SetPos(53.0f, y);
+                settingKanji[ski]->MakePacket(kn, 1);
+                font->SetPos(221, y);
+                font->MakeNum(0, 3, ccGetSkillParam(sl[i])->cost);
+                kn++;
+                if (kn >= 8) {
+                    settingKanji[ski]->Extract(str);
+                    str[0] = 0;
+                    kn = 0;
+                    ski++;
+                }
+                if (ski > 0) {
+                    break;
+                }
+            }
+        }
+        if (kn) {
+            settingKanji[ski]->Extract(str);
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SkillMenuDisp__10ccMenuCtrlFv);
+#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemMenuDisp__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ImportantItemMenu__10ccMenuCtrlFv);
