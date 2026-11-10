@@ -38,6 +38,7 @@
 #include "system/syslayer_ctor.h"
 #include "system/sysblt.h"
 #include "string.h"
+#include "cchalt.h"
 #include "math.h"
 
 class GIMPOS {
@@ -4116,8 +4117,7 @@ void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
     }
     idx = roomdata->index;
     if (idx >= 15) {
-        // Retail deliberately faults for an out-of-range room index.
-        *(int*)0 = 0;
+        ccHalt();
     }
     ret = EventRoomType(edit, level, idx);
     if (ret == 0) {
@@ -4872,9 +4872,11 @@ void DUNGEON::EntryBreakObject()
     EntryBreakObjectMain("OBJ_0pr7*", type7);
 }
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lit4221);
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lit4222);
-#ifdef NON_MATCHING
+static inline int ServerOf(ccGame* g)
+{
+    return g->server;
+}
+
 void DUNGEON::MakeFloor()
 {
     int i;
@@ -4882,12 +4884,7 @@ void DUNGEON::MakeFloor()
     int k;
     int roomNum = 0;
     int result;
-    int d;
     int flag = 1;
-    unsigned char direc[4] = { 1, 2, 4, 8 };
-    unsigned char rDirec[4] = { 2, 1, 8, 4 };
-    FOOT* foot[15];
-    int cnt;
 
     if (isEventArea) {
         UpRoom[level] = 0;
@@ -4898,8 +4895,8 @@ void DUNGEON::MakeFloor()
                 }
             }
         }
-        cnt = edit->roomnum;
-        for (i = 0; i < cnt; i++) {
+        j = edit->roomnum;
+        for (i = 0; i < j; i++) {
             switch (type) {
             case 0:
             case 4:
@@ -4953,6 +4950,10 @@ void DUNGEON::MakeFloor()
         }
         return;
     }
+    unsigned char direc[4] = { 1, 2, 4, 8 };
+    unsigned char rDirec[4] = { 2, 1, 8, 4 };
+    FOOT* foot[15];
+    int cnt;
 retry:
     for (i = 0; i < 80; i++) {
         for (j = 0; j < 80; j++) {
@@ -4966,15 +4967,16 @@ retry:
     }
     foot[roomNum] = new FOOT(level, realmap);
     if (!foot[roomNum]) {
-        // Retail deliberately faults if the first footprint allocation fails.
-        *(int*)0 = 0;
+        ccHalt();
     }
     cnt = 0;
     for (;;) {
         cnt++;
         if (floorRoomNum * 2 < cnt) {
             for (i = 0; i < 15; i++) {
-                delete foot[i];
+                if (foot[i]) {
+                    delete foot[i];
+                }
             }
             roomNum = 0;
             goto retry;
@@ -5013,7 +5015,9 @@ generated:
     }
     if (cnt < 2) {
         for (i = 0; i < 15; i++) {
-            delete foot[i];
+            if (foot[i]) {
+                delete foot[i];
+            }
         }
         roomNum = 0;
         goto retry;
@@ -5022,8 +5026,8 @@ generated:
     if (level != worldman->dungeonLevelNum - 1) {
         while (flag) {
             for (i = 0; i < floorRoomNum; i++) {
-                d = foot[i]->CheckDirection(level, realmap);
-                if ((d == 1 || d == 2 || d == 4 || d == 8) && fieldrand(100) > 90) {
+                result = foot[i]->CheckDirection(level, realmap);
+                if ((result == 1 || result == 2 || result == 4 || result == 8) && fieldrand(100) > 90) {
                     if (UpRoom[level] != i) {
                         DownRoom[level] = i;
                         flag = 0;
@@ -5102,7 +5106,7 @@ generated:
             }
         }
         if (foot[i]->size == 2) {
-            if (volumeNum == 1 && (game->server == 0 || game->server == 1)) {
+            if (volumeNum == 1 && (ServerOf(game) == 0 || ServerOf(game) == 1)) {
                 switch (type) {
                 case 0:
                     MakeRoom(i, foot[i], lroom_infoA, 23);
@@ -5173,12 +5177,11 @@ generated:
         }
     }
     for (i = 0; i < 15; i++) {
-        delete foot[i];
+        if (foot[i]) {
+            delete foot[i];
+        }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", MakeFloor__7DUNGEONFv);
-#endif
 
 void DUNGEON::Generate()
 {
