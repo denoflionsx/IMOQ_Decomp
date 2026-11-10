@@ -248,6 +248,11 @@ static inline char* ImpItemListOf(ccSaveData* s)
     return s->impItemList;
 }
 
+static inline short* SkillListOf(ccSaveData* s, int id)
+{
+    return s->skillList[id];
+}
+
 static inline ccItemList* PlItemListOf(ccSaveData* s)
 {
     return s->plItemList;
@@ -1019,7 +1024,111 @@ void ccMenuCtrl::SetProtect(int pn, ccChar* c)
         }
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SetSkillList__10ccMenuCtrlFiiPsi);
+// Lists character sid's skills of tab ca: 0 physical, 1 magic, 2 recovery, 3 buff, 4 debuff.
+// Tab 5 is data drain, whose entries depend on how far it has evolved.
+void ccMenuCtrl::SetSkillList(int sid, int ca, short* sklist, int flag)
+{
+    short* sl;
+    ccSkillParam* skp;
+    int sn;
+    ccMenuList* ml;
+    int sel;
+
+    sl = SkillListOf(saveData, sid);
+    sn = 0;
+    if (ca == 5) {
+        int i;
+        int de;
+
+        for (i = 0; i < 20; i++) {
+            sklist[i] = -1;
+            if (sl[i] >= 2 && sl[i] < 6) {
+                sn++;
+            }
+        }
+        if (sn) {
+            de = saveData->drainEvolution;
+            sn = 0;
+            sklist[sn] = 2;
+            sn++;
+            if (de >= 9) {
+                sklist[sn] = 3;
+                sn++;
+            }
+            if (de >= 10) {
+                sklist[2] = 4;
+                sn++;
+            }
+            if (de >= 11) {
+                sklist[3] = 5;
+                sn++;
+            }
+        }
+    }
+    else {
+        int i;
+
+        for (i = 0; i < 20; i++) {
+            sklist[i] = -1;
+            if (sl[i] >= 0) {
+                skp = ccGetSkillParam(sl[i]);
+                switch (ca) {
+                case 0:
+                    if (skp->type & 1) {
+                        sklist[sn] = sl[i];
+                        sn++;
+                    }
+                    break;
+                case 1:
+                    if ((skp->type & 2) && !(skp->type & 0x10000) && !(skp->type & 0x20000) && !(skp->type & 0x40000) && (sl[i] < 2 || sl[i] > 5)) {
+                        sklist[sn] = sl[i];
+                        sn++;
+                    }
+                    break;
+                case 2:
+                    if ((skp->type & 0x40000) || (sl[i] >= 178 && sl[i] < 181)) {
+                        sklist[sn] = sl[i];
+                        sn++;
+                    }
+                    break;
+                case 3:
+                    if ((skp->type & 0x10000) && (sl[i] < 178 || sl[i] > 180)) {
+                        sklist[sn] = sl[i];
+                        sn++;
+                    }
+                    break;
+                case 4:
+                    if (skp->type & 0x20000) {
+                        sklist[sn] = sl[i];
+                        sn++;
+                    }
+                    break;
+                }
+            }
+        }
+    }
+    if (flag) {
+        ml = &menuList[menu];
+        ml->my = sn;
+        if (ml->my <= 0) {
+            ml->my = 1;
+        }
+        sel = ml->select - ml->dy;
+        if (ml->my - ml->y < ml->dy) {
+            ml->dy = ml->my - ml->y;
+            if (ml->dy < 0) {
+                ml->dy = 0;
+            }
+        }
+        ml->select = ml->dy + sel;
+        if (ml->select > ml->my - 1) {
+            ml->select = ml->my - 1;
+        }
+        else if (ml->select < 0) {
+            ml->select = 0;
+        }
+    }
+}
 // Copies character sid's items of tab ca into itlist: usable items, one equipment category,
 // or all equipment.
 void ccMenuCtrl::SetItemList(int sid, int ca, ccItemList* itlist, int flag)
