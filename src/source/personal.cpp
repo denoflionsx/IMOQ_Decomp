@@ -7,6 +7,8 @@
 #include "source/calc.h"
 #include "source/ccSaveData.h"
 #include "source/common.h"
+#define CCENEMY_SKILL_COUNT
+#include "source/enemy.h"
 #include "source/entctrl.h"
 #include "source/gamectrl.h"
 #include "source/message.h"
@@ -80,6 +82,9 @@ extern char* openTrapBoxMessages[];
 extern char* gratsLevelUpMessages[];
 extern char* openTreasureBoxMessages[];
 extern char* walkingTalkMessages[][3];
+extern char* bullMessages[][3];
+extern char* dashForEnemyMessages[][3];
+extern char* timidMessages[][3];
 extern char* arriveDeltaMessages[];
 extern char* arriveLambdaMessages[];
 extern char* arriveSigmaMessages[];
@@ -102,6 +107,8 @@ ccSkillParam* ccGetSkillParam(int id);
 ccItemParam* ccGetItemParam(int id);
 int ccSkillCheckType(ccSkillParam* param);
 int ccCheckGtHack();
+// ccChar::CheckCharAttribute; common.h only declares the member for its own unit.
+extern "C" int CheckCharAttribute__6ccCharFi(ccChar*, int);
 int ccSkillRecoveryCheck(int sid);
 int ccAISysMsgReceiveTop(ccAIEntry* receiver, ccAISysMsg* message);
 int ccAISysMsgReceiveTail(ccAIEntry* receiver, ccAISysMsg* message);
@@ -191,6 +198,25 @@ static inline void SetBodyMoveRun(ccSpcChar* p, int f)
 static inline int SysMsgSendP(int name, int p, int sender, int receiver, int priority, int delayTime, int param, void* ptr)
 {
     return ccAISysMsgSendP(name, p, sender, receiver, priority, delayTime, param, ptr);
+}
+
+static inline int LevelGap(int target, int self)
+{
+    return target - self;
+}
+
+inline int ccEnemy::CountSkillType(int type)
+{
+    int n;
+    int i;
+
+    n = 0;
+    for (i = 0; i < skillNum; i++) {
+        if (skillList[i].skiParam->type & type) {
+            n++;
+        }
+    }
+    return n;
 }
 
 static inline ccDummyPosChunk* NaviPoint(char* name)
@@ -3201,7 +3227,70 @@ int ccAISysMsgDeleteDelay(unsigned int n, unsigned short s, unsigned short r)
     return ccAISys->DeleteDelayMessage(n, s, r);
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommandExecute__4ccAIFv);
+#ifdef NON_MATCHING
+// Comments on the enemy being engaged. Returns which kind of line was chosen, or 0 for none.
+int ccAI::ChatMessageAttackTarget(ccChar* tp)
+{
+    int result;
+    ccSpcChar* bp;
+    int n;
+    int a;
+
+    result = 0;
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        if (tp && !(tp->base->type & 0xE0)) {
+            return 0;
+        }
+        if (tp && !(tp->base->type & 0xC0)) {
+            n = bp->base->id;
+            a = CheckCharAttribute__6ccCharFi(tp, 0);
+            if (a != -1 && ((rand() >> 3) & 1)) {
+                ChatMessageAttributeFollow(a);
+                result = 4;
+                return result;
+            }
+            if (CountTargetInArea(0xE0, 1000.0f) > 5) {
+                if (n == 3 || (unsigned int)(n - 9) <= 3 || n == 15) {
+                    ChatMessageALotOfEnemy();
+                    result = 5;
+                    return result;
+                }
+            }
+            else {
+                if (((ccEnemy*)tp)->CountSkillType(0x20000) && (n == 2 || (unsigned int)(n - 5) <= 1 || n == 9 || (unsigned int)(n - 13) <= 1 || n == 17)) {
+                    ChatMessageConditionModifyEnemy();
+                    result = 6;
+                    return result;
+                }
+            }
+        }
+        if (!tp) {
+            tp = targetPtr;
+            if (!tp) {
+                return 0;
+            }
+        }
+        if ((rand() >> 3) % 3) {
+            if (LevelGap(tp->base->level, bp->base->level) > 2) {
+                ChatMessage(timidMessages[MessageIndex()][(rand() >> 3) % 3], 0, 0, 0);
+                result = 1;
+            }
+            else if (LevelGap(tp->base->level, bp->base->level) < -2) {
+                ChatMessage(bullMessages[MessageIndex()][(rand() >> 3) % 3], 0, 0, 0);
+                result = 2;
+            }
+            else {
+                ChatMessage(dashForEnemyMessages[MessageIndex()][(rand() >> 3) % 3], 0, 0, 0);
+                result = 3;
+            }
+        }
+    }
+    return result;
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageAttackTarget__4ccAIFP6ccChar);
+#endif
 // Message tables are indexed by character ID; ID 1 switches to row 18 once talkNum[1] is set.
 int ccAI::MessageIndex()
 {
