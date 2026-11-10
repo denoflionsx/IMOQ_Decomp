@@ -476,99 +476,247 @@ inline void SetUVOf(ccAnm* a, float u, float v, int n)
     a->SetUV(iu, iv, 0, n);
 }
 
-#ifdef NON_MATCHING
+// The room-object name tables are still assembly fallbacks; their placeholders are byte arrays.
+extern const unsigned char lroom_obj_info40[];
+extern const unsigned char lroom_obj_info41[];
+extern const unsigned char lroom_obj_info42[];
+extern const unsigned char lroom_obj_info43[];
+extern const unsigned char lroom_obj_info44[];
+extern const unsigned char lroom_obj_info45[];
+extern const unsigned char lroom_obj_info46[];
+extern const unsigned char lroom_obj_info40_2[];
+extern const unsigned char lroom_obj_info41_2[];
+extern const unsigned char lroom_obj_info42_2[];
+extern const unsigned char lroom_obj_info43_2[];
+extern const unsigned char lroom_obj_info44_2[];
+extern const unsigned char lroom_obj_infoA0[];
+extern const unsigned char lroom_obj_infoA1[];
+extern const unsigned char lroom_obj_infoA2[];
+extern const unsigned char lroom_obj_infoA3[];
+extern const unsigned char lroom_obj_infoA4[];
+extern const unsigned char lroom_obj_infoA5[];
+extern const unsigned char lroom_obj_infoA6[];
+extern const unsigned char lroom_obj_infoA0_2[];
+extern const unsigned char lroom_obj_infoA1_2[];
+extern const unsigned char lroom_obj_infoA2_2[];
+extern const unsigned char lroom_obj_infoA3_2[];
+extern const unsigned char lroom_obj_infoA4_2[];
+extern const unsigned char lroom_obj_infoB0[];
+extern const unsigned char lroom_obj_infoB1[];
+extern const unsigned char lroom_obj_infoB2[];
+extern const unsigned char lroom_obj_infoB3[];
+extern const unsigned char lroom_obj_infoB4[];
+extern const unsigned char lroom_obj_infoB5[];
+extern const unsigned char lroom_obj_infoB6[];
+extern const unsigned char lroom_obj_infoB0_2[];
+extern const unsigned char lroom_obj_infoB1_2[];
+extern const unsigned char lroom_obj_infoB2_2[];
+extern const unsigned char lroom_obj_infoB3_2[];
+extern const unsigned char lroom_obj_infoB4_2[];
+extern const unsigned char lroom_obj_infoC0[];
+extern const unsigned char lroom_obj_infoC1[];
+extern const unsigned char lroom_obj_infoC2[];
+extern const unsigned char lroom_obj_infoC3[];
+extern const unsigned char lroom_obj_infoC4[];
+extern const unsigned char lroom_obj_infoC5[];
+extern const unsigned char lroom_obj_infoC6[];
+extern const unsigned char lroom_obj_infoC0_2[];
+extern const unsigned char lroom_obj_infoC1_2[];
+extern const unsigned char lroom_obj_infoC2_2[];
+extern const unsigned char lroom_obj_infoC3_2[];
+extern const unsigned char lroom_obj_infoC4_2[];
+extern const unsigned char lroom_obj_infoE0[];
+extern const unsigned char lroom_obj_infoE1[];
+extern const unsigned char lroom_obj_infoE2[];
+extern const unsigned char lroom_obj_infoE3[];
+extern const unsigned char lroom_obj_infoE4[];
+extern const unsigned char lroom_obj_infoE5[];
+extern const unsigned char lroom_obj_infoE6[];
+extern const unsigned char lroom_obj_infoE01[];
+extern const unsigned char lroom_obj_infoE11[];
+extern const unsigned char lroom_obj_infoE21[];
+extern const unsigned char lroom_obj_infoE31[];
+extern const unsigned char lroom_obj_infoE41[];
+extern const unsigned char lroom_obj_infoE51[];
+extern const unsigned char lroom_obj_infoE61[];
+extern const unsigned char lroom_obj_infoE02[];
+extern const unsigned char lroom_obj_infoE12[];
+extern const unsigned char lroom_obj_infoE22[];
+extern const unsigned char lroom_obj_infoE32[];
+extern const unsigned char lroom_obj_infoE42[];
+extern const unsigned char lroom_obj_infoE52[];
+extern const unsigned char lroom_obj_infoE62[];
+extern const unsigned char lroom_obj_infoE04[];
+extern const unsigned char lroom_obj_infoE14[];
+extern const unsigned char lroom_obj_infoE24[];
+extern const unsigned char lroom_obj_infoE34[];
+extern const unsigned char lroom_obj_infoE44[];
+extern const unsigned char lroom_obj_infoE54[];
+extern const unsigned char lroom_obj_infoE64[];
+extern const unsigned char lroom_obj_infoX0[];
+extern const unsigned char lroom_obj_infoX1[];
+extern const unsigned char lroom_obj_infoX2[];
+extern const unsigned char lroom_obj_infoX3[];
+extern const unsigned char lroom_obj_infoX4[];
+extern const unsigned char lroom_obj_infoX5[];
+extern const unsigned char lroom_obj_infoX6[];
+extern const unsigned char mroom_obj_info40[];
+extern const unsigned char mroom_obj_info41[];
+extern const unsigned char mroom_obj_info42[];
+extern const unsigned char mroom_obj_info43[];
+extern const unsigned char mroom_obj_info44[];
+extern const unsigned char mroom_obj_info45[];
+extern const unsigned char mroom_obj_info46[];
+extern const unsigned char mroom_obj_infoA0[];
+extern const unsigned char mroom_obj_infoA1[];
+extern const unsigned char mroom_obj_infoA2[];
+extern const unsigned char mroom_obj_infoA3[];
+extern const unsigned char mroom_obj_infoA4[];
+extern const unsigned char mroom_obj_infoA5[];
+extern const unsigned char mroom_obj_infoA6[];
+extern const unsigned char mroom_obj_infoB0[];
+extern const unsigned char mroom_obj_infoB1[];
+extern const unsigned char mroom_obj_infoB2[];
+extern const unsigned char mroom_obj_infoB3[];
+extern const unsigned char mroom_obj_infoB4[];
+extern const unsigned char mroom_obj_infoB5[];
+extern const unsigned char mroom_obj_infoB6[];
+extern const unsigned char mroom_obj_infoC0[];
+extern const unsigned char mroom_obj_infoC1[];
+extern const unsigned char mroom_obj_infoC2[];
+extern const unsigned char mroom_obj_infoC3[];
+extern const unsigned char mroom_obj_infoC4[];
+extern const unsigned char mroom_obj_infoC5[];
+extern const unsigned char mroom_obj_infoC6[];
+extern const unsigned char mroom_obj_infoE0[];
+extern const unsigned char mroom_obj_infoE1[];
+extern const unsigned char mroom_obj_infoE2[];
+extern const unsigned char mroom_obj_infoE3[];
+extern const unsigned char mroom_obj_infoE4[];
+extern const unsigned char mroom_obj_infoE5[];
+extern const unsigned char mroom_obj_infoE6[];
+extern const unsigned char mroom_obj_infoE01[];
+extern const unsigned char mroom_obj_infoE11[];
+extern const unsigned char mroom_obj_infoE21[];
+extern const unsigned char mroom_obj_infoE31[];
+extern const unsigned char mroom_obj_infoE41[];
+extern const unsigned char mroom_obj_infoE51[];
+extern const unsigned char mroom_obj_infoE61[];
+extern const unsigned char mroom_obj_infoE02[];
+extern const unsigned char mroom_obj_infoE12[];
+extern const unsigned char mroom_obj_infoE22[];
+extern const unsigned char mroom_obj_infoE32[];
+extern const unsigned char mroom_obj_infoE42[];
+extern const unsigned char mroom_obj_infoE52[];
+extern const unsigned char mroom_obj_infoE62[];
+extern const unsigned char mroom_obj_infoE04[];
+extern const unsigned char mroom_obj_infoE14[];
+extern const unsigned char mroom_obj_infoE24[];
+extern const unsigned char mroom_obj_infoE34[];
+extern const unsigned char mroom_obj_infoE44[];
+extern const unsigned char mroom_obj_infoE54[];
+extern const unsigned char mroom_obj_infoE64[];
+extern const unsigned char mroom_obj_infoX0[];
+extern const unsigned char mroom_obj_infoX1[];
+extern const unsigned char mroom_obj_infoX2[];
+extern const unsigned char mroom_obj_infoX3[];
+extern const unsigned char mroom_obj_infoX4[];
+extern const unsigned char mroom_obj_infoX5[];
+extern const unsigned char mroom_obj_infoX6[];
+extern const unsigned char sroom_obj_info40[];
+extern const unsigned char sroom_obj_info41[];
+extern const unsigned char sroom_obj_info42[];
+extern const unsigned char sroom_obj_info43[];
+extern const unsigned char sroom_obj_info44[];
+extern const unsigned char sroom_obj_info45[];
+extern const unsigned char sroom_obj_info46[];
+extern const unsigned char sroom_obj_infoA0[];
+extern const unsigned char sroom_obj_infoA1[];
+extern const unsigned char sroom_obj_infoA2[];
+extern const unsigned char sroom_obj_infoA3[];
+extern const unsigned char sroom_obj_infoA4[];
+extern const unsigned char sroom_obj_infoA5[];
+extern const unsigned char sroom_obj_infoA6[];
+extern const unsigned char sroom_obj_infoB0[];
+extern const unsigned char sroom_obj_infoB1[];
+extern const unsigned char sroom_obj_infoB2[];
+extern const unsigned char sroom_obj_infoB3[];
+extern const unsigned char sroom_obj_infoB4[];
+extern const unsigned char sroom_obj_infoB5[];
+extern const unsigned char sroom_obj_infoB6[];
+extern const unsigned char sroom_obj_infoC0[];
+extern const unsigned char sroom_obj_infoC1[];
+extern const unsigned char sroom_obj_infoC2[];
+extern const unsigned char sroom_obj_infoC3[];
+extern const unsigned char sroom_obj_infoC4[];
+extern const unsigned char sroom_obj_infoC5[];
+extern const unsigned char sroom_obj_infoC6[];
+extern const unsigned char sroom_obj_infoE0[];
+extern const unsigned char sroom_obj_infoE1[];
+extern const unsigned char sroom_obj_infoE2[];
+extern const unsigned char sroom_obj_infoE3[];
+extern const unsigned char sroom_obj_infoE4[];
+extern const unsigned char sroom_obj_infoE5[];
+extern const unsigned char sroom_obj_infoE6[];
+extern const unsigned char sroom_obj_infoE01[];
+extern const unsigned char sroom_obj_infoE11[];
+extern const unsigned char sroom_obj_infoE21[];
+extern const unsigned char sroom_obj_infoE31[];
+extern const unsigned char sroom_obj_infoE41[];
+extern const unsigned char sroom_obj_infoE51[];
+extern const unsigned char sroom_obj_infoE61[];
+extern const unsigned char sroom_obj_infoE02[];
+extern const unsigned char sroom_obj_infoE12[];
+extern const unsigned char sroom_obj_infoE22[];
+extern const unsigned char sroom_obj_infoE32[];
+extern const unsigned char sroom_obj_infoE42[];
+extern const unsigned char sroom_obj_infoE52[];
+extern const unsigned char sroom_obj_infoE62[];
+extern const unsigned char sroom_obj_infoE04[];
+extern const unsigned char sroom_obj_infoE14[];
+extern const unsigned char sroom_obj_infoE24[];
+extern const unsigned char sroom_obj_infoE34[];
+extern const unsigned char sroom_obj_infoE44[];
+extern const unsigned char sroom_obj_infoE54[];
+extern const unsigned char sroom_obj_infoE64[];
+extern const unsigned char sroom_obj_infoX0[];
+extern const unsigned char sroom_obj_infoX1[];
+extern const unsigned char sroom_obj_infoX2[];
+extern const unsigned char sroom_obj_infoX3[];
+extern const unsigned char sroom_obj_infoX4[];
+extern const unsigned char sroom_obj_infoX5[];
+extern const unsigned char sroom_obj_infoX6[];
 extern ROOM_INFO lroom_info4[23];
-#endif
-#ifdef NON_MATCHING
 extern ROOM_INFO lroom_info4_2[23];
-#endif
-#ifdef NON_MATCHING
 extern ROOM_INFO lroom_infoA[23];
-#endif
-#ifdef NON_MATCHING
 extern ROOM_INFO lroom_infoA_2[23];
-#endif
-#ifdef NON_MATCHING
 extern ROOM_INFO lroom_infoB[23];
-#endif
-#ifdef NON_MATCHING
 extern ROOM_INFO lroom_infoB_2[23];
-#endif
-#ifdef NON_MATCHING
 extern ROOM_INFO lroom_infoC[23];
-#endif
-#ifdef NON_MATCHING
 extern ROOM_INFO lroom_infoC_2[23];
-#endif
-#ifdef NON_MATCHING
 extern ROOM_INFO lroom_infoE0[23];
-#endif
-#ifdef NON_MATCHING
 extern ROOM_INFO lroom_infoE1[23];
-#endif
-#ifdef NON_MATCHING
 extern ROOM_INFO lroom_infoE2[23];
-#endif
-#ifdef NON_MATCHING
 extern ROOM_INFO lroom_infoE4[23];
-#endif
-#ifdef NON_MATCHING
 extern ROOM_INFO lroom_infoX[23];
-#endif
-#ifdef NON_MATCHING
 extern ROOM_INFO mroom_info4[23];
-#endif
-#ifdef NON_MATCHING
 extern ROOM_INFO mroom_infoA[23];
-#endif
-#ifdef NON_MATCHING
 extern ROOM_INFO mroom_infoB[23];
-#endif
-#ifdef NON_MATCHING
 extern ROOM_INFO mroom_infoC[23];
-#endif
-#ifdef NON_MATCHING
 extern ROOM_INFO mroom_infoE0[23];
-#endif
-#ifdef NON_MATCHING
 extern ROOM_INFO mroom_infoE1[23];
-#endif
-#ifdef NON_MATCHING
 extern ROOM_INFO mroom_infoE2[23];
-#endif
-#ifdef NON_MATCHING
 extern ROOM_INFO mroom_infoE4[23];
-#endif
-#ifdef NON_MATCHING
 extern ROOM_INFO mroom_infoX[23];
-#endif
-#ifdef NON_MATCHING
 extern ROOM_INFO sroom_info4[23];
-#endif
-#ifdef NON_MATCHING
 extern ROOM_INFO sroom_infoA[23];
-#endif
-#ifdef NON_MATCHING
 extern ROOM_INFO sroom_infoB[23];
-#endif
-#ifdef NON_MATCHING
 extern ROOM_INFO sroom_infoC[23];
-#endif
-#ifdef NON_MATCHING
 extern ROOM_INFO sroom_infoE0[23];
-#endif
-#ifdef NON_MATCHING
 extern ROOM_INFO sroom_infoE1[23];
-#endif
-#ifdef NON_MATCHING
 extern ROOM_INFO sroom_infoE2[23];
-#endif
-#ifdef NON_MATCHING
 extern ROOM_INFO sroom_infoE4[23];
-#endif
-#ifdef NON_MATCHING
 extern ROOM_INFO sroom_infoX[23];
-#endif
 
 extern char* DungeonName[20];
 extern char* DungeonName2[20];
@@ -819,10 +967,106 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoA1_2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoA2_2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoA3_2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoA4_2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_infoA);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_infoA);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_infoA);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_infoA_2);
+ROOM_INFO sroom_infoA[23] = {
+    { (char**)sroom_obj_infoA0, 5, 1, 3.1415927f },
+    { (char**)sroom_obj_infoA0, 5, 2, 0.0f },
+    { (char**)sroom_obj_infoA0, 5, 8, -1.5707964f },
+    { (char**)sroom_obj_infoA0, 5, 4, 1.5707964f },
+    { (char**)sroom_obj_infoA1, 5, 3, 0.0f },
+    { (char**)sroom_obj_infoA1, 5, 12, 1.5707964f },
+    { (char**)sroom_obj_infoA2, 5, 9, -1.5707964f },
+    { (char**)sroom_obj_infoA2, 5, 10, 0.0f },
+    { (char**)sroom_obj_infoA2, 5, 6, 1.5707964f },
+    { (char**)sroom_obj_infoA2, 5, 5, 3.1415927f },
+    { (char**)sroom_obj_infoA3, 4, 11, 0.0f },
+    { (char**)sroom_obj_infoA3, 4, 14, 1.5707964f },
+    { (char**)sroom_obj_infoA3, 4, 7, 3.1415927f },
+    { (char**)sroom_obj_infoA3, 4, 13, -1.5707964f },
+    { (char**)sroom_obj_infoA4, 4, 15, 0.0f },
+    { (char**)sroom_obj_infoA5, 1, 17, 3.1415927f },
+    { (char**)sroom_obj_infoA5, 1, 18, 0.0f },
+    { (char**)sroom_obj_infoA5, 1, 24, -1.5707964f },
+    { (char**)sroom_obj_infoA5, 1, 20, 1.5707964f },
+    { (char**)sroom_obj_infoA6, 1, 33, 3.1415927f },
+    { (char**)sroom_obj_infoA6, 1, 34, 0.0f },
+    { (char**)sroom_obj_infoA6, 1, 40, -1.5707964f },
+    { (char**)sroom_obj_infoA6, 1, 36, 1.5707964f },
+};
+ROOM_INFO mroom_infoA[23] = {
+    { (char**)mroom_obj_infoA0, 6, 1, 3.1415927f },
+    { (char**)mroom_obj_infoA0, 6, 2, 0.0f },
+    { (char**)mroom_obj_infoA0, 6, 8, -1.5707964f },
+    { (char**)mroom_obj_infoA0, 6, 4, 1.5707964f },
+    { (char**)mroom_obj_infoA1, 8, 3, 0.0f },
+    { (char**)mroom_obj_infoA1, 8, 12, 1.5707964f },
+    { (char**)mroom_obj_infoA2, 8, 9, -1.5707964f },
+    { (char**)mroom_obj_infoA2, 8, 10, 0.0f },
+    { (char**)mroom_obj_infoA2, 8, 6, 1.5707964f },
+    { (char**)mroom_obj_infoA2, 8, 5, 3.1415927f },
+    { (char**)mroom_obj_infoA3, 7, 11, 0.0f },
+    { (char**)mroom_obj_infoA3, 7, 14, 1.5707964f },
+    { (char**)mroom_obj_infoA3, 7, 7, 3.1415927f },
+    { (char**)mroom_obj_infoA3, 7, 13, -1.5707964f },
+    { (char**)mroom_obj_infoA4, 7, 15, 0.0f },
+    { (char**)mroom_obj_infoA5, 1, 17, 3.1415927f },
+    { (char**)mroom_obj_infoA5, 1, 18, 0.0f },
+    { (char**)mroom_obj_infoA5, 1, 24, -1.5707964f },
+    { (char**)mroom_obj_infoA5, 1, 20, 1.5707964f },
+    { (char**)mroom_obj_infoA6, 1, 33, 3.1415927f },
+    { (char**)mroom_obj_infoA6, 1, 34, 0.0f },
+    { (char**)mroom_obj_infoA6, 1, 40, -1.5707964f },
+    { (char**)mroom_obj_infoA6, 1, 36, 1.5707964f },
+};
+ROOM_INFO lroom_infoA[23] = {
+    { (char**)lroom_obj_infoA0, 7, 1, 3.1415927f },
+    { (char**)lroom_obj_infoA0, 7, 2, 0.0f },
+    { (char**)lroom_obj_infoA0, 7, 8, -1.5707964f },
+    { (char**)lroom_obj_infoA0, 7, 4, 1.5707964f },
+    { (char**)lroom_obj_infoA1, 7, 3, 0.0f },
+    { (char**)lroom_obj_infoA1, 7, 12, 1.5707964f },
+    { (char**)lroom_obj_infoA2, 7, 9, -1.5707964f },
+    { (char**)lroom_obj_infoA2, 7, 10, 0.0f },
+    { (char**)lroom_obj_infoA2, 7, 6, 1.5707964f },
+    { (char**)lroom_obj_infoA2, 7, 5, 3.1415927f },
+    { (char**)lroom_obj_infoA3, 6, 11, 0.0f },
+    { (char**)lroom_obj_infoA3, 6, 14, 1.5707964f },
+    { (char**)lroom_obj_infoA3, 6, 7, 3.1415927f },
+    { (char**)lroom_obj_infoA3, 6, 13, -1.5707964f },
+    { (char**)lroom_obj_infoA4, 6, 15, 0.0f },
+    { (char**)lroom_obj_infoA5, 1, 17, 3.1415927f },
+    { (char**)lroom_obj_infoA5, 1, 18, 0.0f },
+    { (char**)lroom_obj_infoA5, 1, 24, -1.5707964f },
+    { (char**)lroom_obj_infoA5, 1, 20, 1.5707964f },
+    { (char**)lroom_obj_infoA6, 1, 33, 3.1415927f },
+    { (char**)lroom_obj_infoA6, 1, 34, 0.0f },
+    { (char**)lroom_obj_infoA6, 1, 40, -1.5707964f },
+    { (char**)lroom_obj_infoA6, 1, 36, 1.5707964f },
+};
+ROOM_INFO lroom_infoA_2[23] = {
+    { (char**)lroom_obj_infoA0_2, 7, 1, 3.1415927f },
+    { (char**)lroom_obj_infoA0_2, 7, 2, 0.0f },
+    { (char**)lroom_obj_infoA0_2, 7, 8, -1.5707964f },
+    { (char**)lroom_obj_infoA0_2, 7, 4, 1.5707964f },
+    { (char**)lroom_obj_infoA1_2, 10, 3, 0.0f },
+    { (char**)lroom_obj_infoA1_2, 10, 12, 1.5707964f },
+    { (char**)lroom_obj_infoA2_2, 11, 9, -1.5707964f },
+    { (char**)lroom_obj_infoA2_2, 11, 10, 0.0f },
+    { (char**)lroom_obj_infoA2_2, 11, 6, 1.5707964f },
+    { (char**)lroom_obj_infoA2_2, 11, 5, 3.1415927f },
+    { (char**)lroom_obj_infoA3_2, 11, 11, 0.0f },
+    { (char**)lroom_obj_infoA3_2, 11, 14, 1.5707964f },
+    { (char**)lroom_obj_infoA3_2, 11, 7, 3.1415927f },
+    { (char**)lroom_obj_infoA3_2, 11, 13, -1.5707964f },
+    { (char**)lroom_obj_infoA4_2, 10, 15, 0.0f },
+    { (char**)lroom_obj_infoA5, 1, 17, 3.1415927f },
+    { (char**)lroom_obj_infoA5, 1, 18, 0.0f },
+    { (char**)lroom_obj_infoA5, 1, 24, -1.5707964f },
+    { (char**)lroom_obj_infoA5, 1, 20, 1.5707964f },
+    { (char**)lroom_obj_infoA6, 1, 33, 3.1415927f },
+    { (char**)lroom_obj_infoA6, 1, 34, 0.0f },
+    { (char**)lroom_obj_infoA6, 1, 40, -1.5707964f },
+    { (char**)lroom_obj_infoA6, 1, 36, 1.5707964f },
+};
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoB0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoB1);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoB2);
@@ -849,10 +1093,106 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoB1_2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoB2_2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoB3_2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoB4_2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_infoB);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_infoB);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_infoB);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_infoB_2);
+ROOM_INFO sroom_infoB[23] = {
+    { (char**)sroom_obj_infoB0, 5, 1, 3.1415927f },
+    { (char**)sroom_obj_infoB0, 5, 2, 0.0f },
+    { (char**)sroom_obj_infoB0, 5, 8, -1.5707964f },
+    { (char**)sroom_obj_infoB0, 5, 4, 1.5707964f },
+    { (char**)sroom_obj_infoB1, 5, 3, 0.0f },
+    { (char**)sroom_obj_infoB1, 5, 12, 1.5707964f },
+    { (char**)sroom_obj_infoB2, 5, 9, -1.5707964f },
+    { (char**)sroom_obj_infoB2, 5, 10, 0.0f },
+    { (char**)sroom_obj_infoB2, 5, 6, 1.5707964f },
+    { (char**)sroom_obj_infoB2, 5, 5, 3.1415927f },
+    { (char**)sroom_obj_infoB3, 4, 11, 0.0f },
+    { (char**)sroom_obj_infoB3, 4, 14, 1.5707964f },
+    { (char**)sroom_obj_infoB3, 4, 7, 3.1415927f },
+    { (char**)sroom_obj_infoB3, 4, 13, -1.5707964f },
+    { (char**)sroom_obj_infoB4, 4, 15, 0.0f },
+    { (char**)sroom_obj_infoB5, 1, 17, 3.1415927f },
+    { (char**)sroom_obj_infoB5, 1, 18, 0.0f },
+    { (char**)sroom_obj_infoB5, 1, 24, -1.5707964f },
+    { (char**)sroom_obj_infoB5, 1, 20, 1.5707964f },
+    { (char**)sroom_obj_infoB6, 1, 33, 3.1415927f },
+    { (char**)sroom_obj_infoB6, 1, 34, 0.0f },
+    { (char**)sroom_obj_infoB6, 1, 40, -1.5707964f },
+    { (char**)sroom_obj_infoB6, 1, 36, 1.5707964f },
+};
+ROOM_INFO mroom_infoB[23] = {
+    { (char**)mroom_obj_infoB0, 6, 1, 3.1415927f },
+    { (char**)mroom_obj_infoB0, 6, 2, 0.0f },
+    { (char**)mroom_obj_infoB0, 6, 8, -1.5707964f },
+    { (char**)mroom_obj_infoB0, 6, 4, 1.5707964f },
+    { (char**)mroom_obj_infoB1, 8, 3, 0.0f },
+    { (char**)mroom_obj_infoB1, 8, 12, 1.5707964f },
+    { (char**)mroom_obj_infoB2, 8, 9, -1.5707964f },
+    { (char**)mroom_obj_infoB2, 8, 10, 0.0f },
+    { (char**)mroom_obj_infoB2, 8, 6, 1.5707964f },
+    { (char**)mroom_obj_infoB2, 8, 5, 3.1415927f },
+    { (char**)mroom_obj_infoB3, 7, 11, 0.0f },
+    { (char**)mroom_obj_infoB3, 7, 14, 1.5707964f },
+    { (char**)mroom_obj_infoB3, 7, 7, 3.1415927f },
+    { (char**)mroom_obj_infoB3, 7, 13, -1.5707964f },
+    { (char**)mroom_obj_infoB4, 7, 15, 0.0f },
+    { (char**)mroom_obj_infoB5, 1, 17, 3.1415927f },
+    { (char**)mroom_obj_infoB5, 1, 18, 0.0f },
+    { (char**)mroom_obj_infoB5, 1, 24, -1.5707964f },
+    { (char**)mroom_obj_infoB5, 1, 20, 1.5707964f },
+    { (char**)mroom_obj_infoB6, 1, 33, 3.1415927f },
+    { (char**)mroom_obj_infoB6, 1, 34, 0.0f },
+    { (char**)mroom_obj_infoB6, 1, 40, -1.5707964f },
+    { (char**)mroom_obj_infoB6, 1, 36, 1.5707964f },
+};
+ROOM_INFO lroom_infoB[23] = {
+    { (char**)lroom_obj_infoB0, 7, 1, 3.1415927f },
+    { (char**)lroom_obj_infoB0, 7, 2, 0.0f },
+    { (char**)lroom_obj_infoB0, 7, 8, -1.5707964f },
+    { (char**)lroom_obj_infoB0, 7, 4, 1.5707964f },
+    { (char**)lroom_obj_infoB1, 7, 3, 0.0f },
+    { (char**)lroom_obj_infoB1, 7, 12, 1.5707964f },
+    { (char**)lroom_obj_infoB2, 7, 9, -1.5707964f },
+    { (char**)lroom_obj_infoB2, 7, 10, 0.0f },
+    { (char**)lroom_obj_infoB2, 7, 6, 1.5707964f },
+    { (char**)lroom_obj_infoB2, 7, 5, 3.1415927f },
+    { (char**)lroom_obj_infoB3, 6, 11, 0.0f },
+    { (char**)lroom_obj_infoB3, 6, 14, 1.5707964f },
+    { (char**)lroom_obj_infoB3, 6, 7, 3.1415927f },
+    { (char**)lroom_obj_infoB3, 6, 13, -1.5707964f },
+    { (char**)lroom_obj_infoB4, 6, 15, 0.0f },
+    { (char**)lroom_obj_infoB5, 1, 17, 3.1415927f },
+    { (char**)lroom_obj_infoB5, 1, 18, 0.0f },
+    { (char**)lroom_obj_infoB5, 1, 24, -1.5707964f },
+    { (char**)lroom_obj_infoB5, 1, 20, 1.5707964f },
+    { (char**)lroom_obj_infoB6, 1, 33, 3.1415927f },
+    { (char**)lroom_obj_infoB6, 1, 34, 0.0f },
+    { (char**)lroom_obj_infoB6, 1, 40, -1.5707964f },
+    { (char**)lroom_obj_infoB6, 1, 36, 1.5707964f },
+};
+ROOM_INFO lroom_infoB_2[23] = {
+    { (char**)lroom_obj_infoB0_2, 12, 1, 3.1415927f },
+    { (char**)lroom_obj_infoB0_2, 12, 2, 0.0f },
+    { (char**)lroom_obj_infoB0_2, 12, 8, -1.5707964f },
+    { (char**)lroom_obj_infoB0_2, 12, 4, 1.5707964f },
+    { (char**)lroom_obj_infoB1_2, 10, 3, 0.0f },
+    { (char**)lroom_obj_infoB1_2, 10, 12, 1.5707964f },
+    { (char**)lroom_obj_infoB2_2, 16, 9, -1.5707964f },
+    { (char**)lroom_obj_infoB2_2, 16, 10, 0.0f },
+    { (char**)lroom_obj_infoB2_2, 16, 6, 1.5707964f },
+    { (char**)lroom_obj_infoB2_2, 16, 5, 3.1415927f },
+    { (char**)lroom_obj_infoB3_2, 11, 11, 0.0f },
+    { (char**)lroom_obj_infoB3_2, 11, 14, 1.5707964f },
+    { (char**)lroom_obj_infoB3_2, 11, 7, 3.1415927f },
+    { (char**)lroom_obj_infoB3_2, 11, 13, -1.5707964f },
+    { (char**)lroom_obj_infoB4_2, 10, 15, 0.0f },
+    { (char**)lroom_obj_infoB5, 1, 17, 3.1415927f },
+    { (char**)lroom_obj_infoB5, 1, 18, 0.0f },
+    { (char**)lroom_obj_infoB5, 1, 24, -1.5707964f },
+    { (char**)lroom_obj_infoB5, 1, 20, 1.5707964f },
+    { (char**)lroom_obj_infoB6, 1, 33, 3.1415927f },
+    { (char**)lroom_obj_infoB6, 1, 34, 0.0f },
+    { (char**)lroom_obj_infoB6, 1, 40, -1.5707964f },
+    { (char**)lroom_obj_infoB6, 1, 36, 1.5707964f },
+};
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoC0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoC1);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoC2);
@@ -879,10 +1219,106 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoC1_2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoC2_2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoC3_2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoC4_2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_infoC);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_infoC);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_infoC);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_infoC_2);
+ROOM_INFO sroom_infoC[23] = {
+    { (char**)sroom_obj_infoC0, 5, 1, 3.1415927f },
+    { (char**)sroom_obj_infoC0, 5, 2, 0.0f },
+    { (char**)sroom_obj_infoC0, 5, 8, -1.5707964f },
+    { (char**)sroom_obj_infoC0, 5, 4, 1.5707964f },
+    { (char**)sroom_obj_infoC1, 5, 3, 0.0f },
+    { (char**)sroom_obj_infoC1, 5, 12, 1.5707964f },
+    { (char**)sroom_obj_infoC2, 5, 9, -1.5707964f },
+    { (char**)sroom_obj_infoC2, 5, 10, 0.0f },
+    { (char**)sroom_obj_infoC2, 5, 6, 1.5707964f },
+    { (char**)sroom_obj_infoC2, 5, 5, 3.1415927f },
+    { (char**)sroom_obj_infoC3, 4, 11, 0.0f },
+    { (char**)sroom_obj_infoC3, 4, 14, 1.5707964f },
+    { (char**)sroom_obj_infoC3, 4, 7, 3.1415927f },
+    { (char**)sroom_obj_infoC3, 4, 13, -1.5707964f },
+    { (char**)sroom_obj_infoC4, 4, 15, 0.0f },
+    { (char**)sroom_obj_infoC5, 1, 17, 3.1415927f },
+    { (char**)sroom_obj_infoC5, 1, 18, 0.0f },
+    { (char**)sroom_obj_infoC5, 1, 24, -1.5707964f },
+    { (char**)sroom_obj_infoC5, 1, 20, 1.5707964f },
+    { (char**)sroom_obj_infoC6, 1, 33, 3.1415927f },
+    { (char**)sroom_obj_infoC6, 1, 34, 0.0f },
+    { (char**)sroom_obj_infoC6, 1, 40, -1.5707964f },
+    { (char**)sroom_obj_infoC6, 1, 36, 1.5707964f },
+};
+ROOM_INFO mroom_infoC[23] = {
+    { (char**)mroom_obj_infoC0, 7, 1, 3.1415927f },
+    { (char**)mroom_obj_infoC0, 7, 2, 0.0f },
+    { (char**)mroom_obj_infoC0, 7, 8, -1.5707964f },
+    { (char**)mroom_obj_infoC0, 7, 4, 1.5707964f },
+    { (char**)mroom_obj_infoC1, 8, 3, 0.0f },
+    { (char**)mroom_obj_infoC1, 8, 12, 1.5707964f },
+    { (char**)mroom_obj_infoC2, 8, 9, -1.5707964f },
+    { (char**)mroom_obj_infoC2, 8, 10, 0.0f },
+    { (char**)mroom_obj_infoC2, 8, 6, 1.5707964f },
+    { (char**)mroom_obj_infoC2, 8, 5, 3.1415927f },
+    { (char**)mroom_obj_infoC3, 7, 11, 0.0f },
+    { (char**)mroom_obj_infoC3, 7, 14, 1.5707964f },
+    { (char**)mroom_obj_infoC3, 7, 7, 3.1415927f },
+    { (char**)mroom_obj_infoC3, 7, 13, -1.5707964f },
+    { (char**)mroom_obj_infoC4, 7, 15, 0.0f },
+    { (char**)mroom_obj_infoC5, 1, 17, 3.1415927f },
+    { (char**)mroom_obj_infoC5, 1, 18, 0.0f },
+    { (char**)mroom_obj_infoC5, 1, 24, -1.5707964f },
+    { (char**)mroom_obj_infoC5, 1, 20, 1.5707964f },
+    { (char**)mroom_obj_infoC6, 1, 33, 3.1415927f },
+    { (char**)mroom_obj_infoC6, 1, 34, 0.0f },
+    { (char**)mroom_obj_infoC6, 1, 40, -1.5707964f },
+    { (char**)mroom_obj_infoC6, 1, 36, 1.5707964f },
+};
+ROOM_INFO lroom_infoC[23] = {
+    { (char**)lroom_obj_infoC0, 7, 1, 3.1415927f },
+    { (char**)lroom_obj_infoC0, 7, 2, 0.0f },
+    { (char**)lroom_obj_infoC0, 7, 8, -1.5707964f },
+    { (char**)lroom_obj_infoC0, 7, 4, 1.5707964f },
+    { (char**)lroom_obj_infoC1, 7, 3, 0.0f },
+    { (char**)lroom_obj_infoC1, 7, 12, 1.5707964f },
+    { (char**)lroom_obj_infoC2, 7, 9, -1.5707964f },
+    { (char**)lroom_obj_infoC2, 7, 10, 0.0f },
+    { (char**)lroom_obj_infoC2, 7, 6, 1.5707964f },
+    { (char**)lroom_obj_infoC2, 7, 5, 3.1415927f },
+    { (char**)lroom_obj_infoC3, 6, 11, 0.0f },
+    { (char**)lroom_obj_infoC3, 6, 14, 1.5707964f },
+    { (char**)lroom_obj_infoC3, 6, 7, 3.1415927f },
+    { (char**)lroom_obj_infoC3, 6, 13, -1.5707964f },
+    { (char**)lroom_obj_infoC4, 6, 15, 0.0f },
+    { (char**)lroom_obj_infoC5, 1, 17, 3.1415927f },
+    { (char**)lroom_obj_infoC5, 1, 18, 0.0f },
+    { (char**)lroom_obj_infoC5, 1, 24, -1.5707964f },
+    { (char**)lroom_obj_infoC5, 1, 20, 1.5707964f },
+    { (char**)lroom_obj_infoC6, 1, 33, 3.1415927f },
+    { (char**)lroom_obj_infoC6, 1, 34, 0.0f },
+    { (char**)lroom_obj_infoC6, 1, 40, -1.5707964f },
+    { (char**)lroom_obj_infoC6, 1, 36, 1.5707964f },
+};
+ROOM_INFO lroom_infoC_2[23] = {
+    { (char**)lroom_obj_infoC0_2, 12, 1, 3.1415927f },
+    { (char**)lroom_obj_infoC0_2, 12, 2, 0.0f },
+    { (char**)lroom_obj_infoC0_2, 12, 8, -1.5707964f },
+    { (char**)lroom_obj_infoC0_2, 12, 4, 1.5707964f },
+    { (char**)lroom_obj_infoC1_2, 10, 3, 0.0f },
+    { (char**)lroom_obj_infoC1_2, 10, 12, 1.5707964f },
+    { (char**)lroom_obj_infoC2_2, 13, 9, -1.5707964f },
+    { (char**)lroom_obj_infoC2_2, 13, 10, 0.0f },
+    { (char**)lroom_obj_infoC2_2, 13, 6, 1.5707964f },
+    { (char**)lroom_obj_infoC2_2, 13, 5, 3.1415927f },
+    { (char**)lroom_obj_infoC3_2, 11, 11, 0.0f },
+    { (char**)lroom_obj_infoC3_2, 11, 14, 1.5707964f },
+    { (char**)lroom_obj_infoC3_2, 11, 7, 3.1415927f },
+    { (char**)lroom_obj_infoC3_2, 11, 13, -1.5707964f },
+    { (char**)lroom_obj_infoC4_2, 10, 15, 0.0f },
+    { (char**)lroom_obj_infoC5, 1, 17, 3.1415927f },
+    { (char**)lroom_obj_infoC5, 1, 18, 0.0f },
+    { (char**)lroom_obj_infoC5, 1, 24, -1.5707964f },
+    { (char**)lroom_obj_infoC5, 1, 20, 1.5707964f },
+    { (char**)lroom_obj_infoC6, 1, 33, 3.1415927f },
+    { (char**)lroom_obj_infoC6, 1, 34, 0.0f },
+    { (char**)lroom_obj_infoC6, 1, 40, -1.5707964f },
+    { (char**)lroom_obj_infoC6, 1, 36, 1.5707964f },
+};
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoX0);
 INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", sroom_obj_infoX1);
 INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", sroom_obj_infoX2);
@@ -904,9 +1340,81 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoX3);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoX4);
 INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lroom_obj_infoX5);
 INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lroom_obj_infoX6);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_infoX);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_infoX);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_infoX);
+ROOM_INFO sroom_infoX[23] = {
+    { (char**)sroom_obj_infoX0, 6, 1, 3.1415927f },
+    { (char**)sroom_obj_infoX0, 6, 2, 0.0f },
+    { (char**)sroom_obj_infoX0, 6, 8, -1.5707964f },
+    { (char**)sroom_obj_infoX0, 6, 4, 1.5707964f },
+    { (char**)sroom_obj_infoX1, 2, 3, 0.0f },
+    { (char**)sroom_obj_infoX1, 2, 12, 1.5707964f },
+    { (char**)sroom_obj_infoX2, 2, 9, -1.5707964f },
+    { (char**)sroom_obj_infoX2, 2, 10, 0.0f },
+    { (char**)sroom_obj_infoX2, 2, 6, 1.5707964f },
+    { (char**)sroom_obj_infoX2, 2, 5, 3.1415927f },
+    { (char**)sroom_obj_infoX3, 2, 11, 0.0f },
+    { (char**)sroom_obj_infoX3, 2, 14, 1.5707964f },
+    { (char**)sroom_obj_infoX3, 2, 7, 3.1415927f },
+    { (char**)sroom_obj_infoX3, 2, 13, -1.5707964f },
+    { (char**)sroom_obj_infoX4, 2, 15, 0.0f },
+    { (char**)sroom_obj_infoX5, 1, 17, 3.1415927f },
+    { (char**)sroom_obj_infoX5, 1, 18, 0.0f },
+    { (char**)sroom_obj_infoX5, 1, 24, -1.5707964f },
+    { (char**)sroom_obj_infoX5, 1, 20, 1.5707964f },
+    { (char**)sroom_obj_infoX6, 1, 33, 3.1415927f },
+    { (char**)sroom_obj_infoX6, 1, 34, 0.0f },
+    { (char**)sroom_obj_infoX6, 1, 40, -1.5707964f },
+    { (char**)sroom_obj_infoX6, 1, 36, 1.5707964f },
+};
+ROOM_INFO mroom_infoX[23] = {
+    { (char**)mroom_obj_infoX0, 4, 1, 3.1415927f },
+    { (char**)mroom_obj_infoX0, 4, 2, 0.0f },
+    { (char**)mroom_obj_infoX0, 4, 8, -1.5707964f },
+    { (char**)mroom_obj_infoX0, 4, 4, 1.5707964f },
+    { (char**)mroom_obj_infoX1, 3, 3, 0.0f },
+    { (char**)mroom_obj_infoX1, 3, 12, 1.5707964f },
+    { (char**)mroom_obj_infoX2, 3, 9, -1.5707964f },
+    { (char**)mroom_obj_infoX2, 3, 10, 0.0f },
+    { (char**)mroom_obj_infoX2, 3, 6, 1.5707964f },
+    { (char**)mroom_obj_infoX2, 3, 5, 3.1415927f },
+    { (char**)mroom_obj_infoX3, 3, 11, 0.0f },
+    { (char**)mroom_obj_infoX3, 3, 14, 1.5707964f },
+    { (char**)mroom_obj_infoX3, 3, 7, 3.1415927f },
+    { (char**)mroom_obj_infoX3, 3, 13, -1.5707964f },
+    { (char**)mroom_obj_infoX4, 3, 15, 0.0f },
+    { (char**)mroom_obj_infoX5, 1, 17, 3.1415927f },
+    { (char**)mroom_obj_infoX5, 1, 18, 0.0f },
+    { (char**)mroom_obj_infoX5, 1, 24, -1.5707964f },
+    { (char**)mroom_obj_infoX5, 1, 20, 1.5707964f },
+    { (char**)mroom_obj_infoX6, 1, 33, 3.1415927f },
+    { (char**)mroom_obj_infoX6, 1, 34, 0.0f },
+    { (char**)mroom_obj_infoX6, 1, 40, -1.5707964f },
+    { (char**)mroom_obj_infoX6, 1, 36, 1.5707964f },
+};
+ROOM_INFO lroom_infoX[23] = {
+    { (char**)lroom_obj_infoX0, 4, 1, 3.1415927f },
+    { (char**)lroom_obj_infoX0, 4, 2, 0.0f },
+    { (char**)lroom_obj_infoX0, 4, 8, -1.5707964f },
+    { (char**)lroom_obj_infoX0, 4, 4, 1.5707964f },
+    { (char**)lroom_obj_infoX1, 3, 3, 0.0f },
+    { (char**)lroom_obj_infoX1, 3, 12, 1.5707964f },
+    { (char**)lroom_obj_infoX2, 3, 9, -1.5707964f },
+    { (char**)lroom_obj_infoX2, 3, 10, 0.0f },
+    { (char**)lroom_obj_infoX2, 3, 6, 1.5707964f },
+    { (char**)lroom_obj_infoX2, 3, 5, 3.1415927f },
+    { (char**)lroom_obj_infoX3, 3, 11, 0.0f },
+    { (char**)lroom_obj_infoX3, 3, 14, 1.5707964f },
+    { (char**)lroom_obj_infoX3, 3, 7, 3.1415927f },
+    { (char**)lroom_obj_infoX3, 3, 13, -1.5707964f },
+    { (char**)lroom_obj_infoX4, 3, 15, 0.0f },
+    { (char**)lroom_obj_infoX5, 1, 17, 3.1415927f },
+    { (char**)lroom_obj_infoX5, 1, 18, 0.0f },
+    { (char**)lroom_obj_infoX5, 1, 24, -1.5707964f },
+    { (char**)lroom_obj_infoX5, 1, 20, 1.5707964f },
+    { (char**)lroom_obj_infoX6, 1, 33, 3.1415927f },
+    { (char**)lroom_obj_infoX6, 1, 34, 0.0f },
+    { (char**)lroom_obj_infoX6, 1, 40, -1.5707964f },
+    { (char**)lroom_obj_infoX6, 1, 36, 1.5707964f },
+};
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_info40);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_info41);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_info42);
@@ -933,10 +1441,106 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_info41_2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_info42_2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_info43_2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_info44_2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_info4);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_info4);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_info4);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_info4_2);
+ROOM_INFO sroom_info4[23] = {
+    { (char**)sroom_obj_info40, 5, 1, 3.1415927f },
+    { (char**)sroom_obj_info40, 5, 2, 0.0f },
+    { (char**)sroom_obj_info40, 5, 8, -1.5707964f },
+    { (char**)sroom_obj_info40, 5, 4, 1.5707964f },
+    { (char**)sroom_obj_info41, 5, 3, 0.0f },
+    { (char**)sroom_obj_info41, 5, 12, 1.5707964f },
+    { (char**)sroom_obj_info42, 5, 9, -1.5707964f },
+    { (char**)sroom_obj_info42, 5, 10, 0.0f },
+    { (char**)sroom_obj_info42, 5, 6, 1.5707964f },
+    { (char**)sroom_obj_info42, 5, 5, 3.1415927f },
+    { (char**)sroom_obj_info43, 4, 11, 0.0f },
+    { (char**)sroom_obj_info43, 4, 14, 1.5707964f },
+    { (char**)sroom_obj_info43, 4, 7, 3.1415927f },
+    { (char**)sroom_obj_info43, 4, 13, -1.5707964f },
+    { (char**)sroom_obj_info44, 4, 15, 0.0f },
+    { (char**)sroom_obj_info45, 1, 17, 3.1415927f },
+    { (char**)sroom_obj_info45, 1, 18, 0.0f },
+    { (char**)sroom_obj_info45, 1, 24, -1.5707964f },
+    { (char**)sroom_obj_info45, 1, 20, 1.5707964f },
+    { (char**)sroom_obj_info46, 1, 33, 3.1415927f },
+    { (char**)sroom_obj_info46, 1, 34, 0.0f },
+    { (char**)sroom_obj_info46, 1, 40, -1.5707964f },
+    { (char**)sroom_obj_info46, 1, 36, 1.5707964f },
+};
+ROOM_INFO mroom_info4[23] = {
+    { (char**)mroom_obj_info40, 7, 1, 3.1415927f },
+    { (char**)mroom_obj_info40, 7, 2, 0.0f },
+    { (char**)mroom_obj_info40, 7, 8, -1.5707964f },
+    { (char**)mroom_obj_info40, 7, 4, 1.5707964f },
+    { (char**)mroom_obj_info41, 8, 3, 0.0f },
+    { (char**)mroom_obj_info41, 8, 12, 1.5707964f },
+    { (char**)mroom_obj_info42, 8, 9, -1.5707964f },
+    { (char**)mroom_obj_info42, 8, 10, 0.0f },
+    { (char**)mroom_obj_info42, 8, 6, 1.5707964f },
+    { (char**)mroom_obj_info42, 8, 5, 3.1415927f },
+    { (char**)mroom_obj_info43, 7, 11, 0.0f },
+    { (char**)mroom_obj_info43, 7, 14, 1.5707964f },
+    { (char**)mroom_obj_info43, 7, 7, 3.1415927f },
+    { (char**)mroom_obj_info43, 7, 13, -1.5707964f },
+    { (char**)mroom_obj_info44, 7, 15, 0.0f },
+    { (char**)mroom_obj_info45, 1, 17, 3.1415927f },
+    { (char**)mroom_obj_info45, 1, 18, 0.0f },
+    { (char**)mroom_obj_info45, 1, 24, -1.5707964f },
+    { (char**)mroom_obj_info45, 1, 20, 1.5707964f },
+    { (char**)mroom_obj_info46, 1, 33, 3.1415927f },
+    { (char**)mroom_obj_info46, 1, 34, 0.0f },
+    { (char**)mroom_obj_info46, 1, 40, -1.5707964f },
+    { (char**)mroom_obj_info46, 1, 36, 1.5707964f },
+};
+ROOM_INFO lroom_info4[23] = {
+    { (char**)lroom_obj_info40, 7, 1, 3.1415927f },
+    { (char**)lroom_obj_info40, 7, 2, 0.0f },
+    { (char**)lroom_obj_info40, 7, 8, -1.5707964f },
+    { (char**)lroom_obj_info40, 7, 4, 1.5707964f },
+    { (char**)lroom_obj_info41, 7, 3, 0.0f },
+    { (char**)lroom_obj_info41, 7, 12, 1.5707964f },
+    { (char**)lroom_obj_info42, 7, 9, -1.5707964f },
+    { (char**)lroom_obj_info42, 7, 10, 0.0f },
+    { (char**)lroom_obj_info42, 7, 6, 1.5707964f },
+    { (char**)lroom_obj_info42, 7, 5, 3.1415927f },
+    { (char**)lroom_obj_info43, 6, 11, 0.0f },
+    { (char**)lroom_obj_info43, 6, 14, 1.5707964f },
+    { (char**)lroom_obj_info43, 6, 7, 3.1415927f },
+    { (char**)lroom_obj_info43, 6, 13, -1.5707964f },
+    { (char**)lroom_obj_info44, 6, 15, 0.0f },
+    { (char**)lroom_obj_info45, 1, 17, 3.1415927f },
+    { (char**)lroom_obj_info45, 1, 18, 0.0f },
+    { (char**)lroom_obj_info45, 1, 24, -1.5707964f },
+    { (char**)lroom_obj_info45, 1, 20, 1.5707964f },
+    { (char**)lroom_obj_info46, 1, 33, 3.1415927f },
+    { (char**)lroom_obj_info46, 1, 34, 0.0f },
+    { (char**)lroom_obj_info46, 1, 40, -1.5707964f },
+    { (char**)lroom_obj_info46, 1, 36, 1.5707964f },
+};
+ROOM_INFO lroom_info4_2[23] = {
+    { (char**)lroom_obj_info40_2, 12, 1, 3.1415927f },
+    { (char**)lroom_obj_info40_2, 12, 2, 0.0f },
+    { (char**)lroom_obj_info40_2, 12, 8, -1.5707964f },
+    { (char**)lroom_obj_info40_2, 12, 4, 1.5707964f },
+    { (char**)lroom_obj_info41_2, 10, 3, 0.0f },
+    { (char**)lroom_obj_info41_2, 10, 12, 1.5707964f },
+    { (char**)lroom_obj_info42_2, 13, 9, -1.5707964f },
+    { (char**)lroom_obj_info42_2, 13, 10, 0.0f },
+    { (char**)lroom_obj_info42_2, 13, 6, 1.5707964f },
+    { (char**)lroom_obj_info42_2, 13, 5, 3.1415927f },
+    { (char**)lroom_obj_info43_2, 11, 11, 0.0f },
+    { (char**)lroom_obj_info43_2, 11, 14, 1.5707964f },
+    { (char**)lroom_obj_info43_2, 11, 7, 3.1415927f },
+    { (char**)lroom_obj_info43_2, 11, 13, -1.5707964f },
+    { (char**)lroom_obj_info44_2, 10, 15, 0.0f },
+    { (char**)lroom_obj_info45, 1, 17, 3.1415927f },
+    { (char**)lroom_obj_info45, 1, 18, 0.0f },
+    { (char**)lroom_obj_info45, 1, 24, -1.5707964f },
+    { (char**)lroom_obj_info45, 1, 20, 1.5707964f },
+    { (char**)lroom_obj_info46, 1, 33, 3.1415927f },
+    { (char**)lroom_obj_info46, 1, 34, 0.0f },
+    { (char**)lroom_obj_info46, 1, 40, -1.5707964f },
+    { (char**)lroom_obj_info46, 1, 36, 1.5707964f },
+};
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE0);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE1);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE2);
@@ -958,9 +1562,81 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE3);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE4);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE5);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE6);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_infoE0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_infoE0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_infoE0);
+ROOM_INFO sroom_infoE0[23] = {
+    { (char**)sroom_obj_infoE0, 6, 1, 3.1415927f },
+    { (char**)sroom_obj_infoE0, 6, 2, 0.0f },
+    { (char**)sroom_obj_infoE0, 6, 8, -1.5707964f },
+    { (char**)sroom_obj_infoE0, 6, 4, 1.5707964f },
+    { (char**)sroom_obj_infoE1, 6, 3, 0.0f },
+    { (char**)sroom_obj_infoE1, 6, 12, 1.5707964f },
+    { (char**)sroom_obj_infoE2, 6, 9, -1.5707964f },
+    { (char**)sroom_obj_infoE2, 6, 10, 0.0f },
+    { (char**)sroom_obj_infoE2, 6, 6, 1.5707964f },
+    { (char**)sroom_obj_infoE2, 6, 5, 3.1415927f },
+    { (char**)sroom_obj_infoE3, 6, 11, 0.0f },
+    { (char**)sroom_obj_infoE3, 6, 14, 1.5707964f },
+    { (char**)sroom_obj_infoE3, 6, 7, 3.1415927f },
+    { (char**)sroom_obj_infoE3, 6, 13, -1.5707964f },
+    { (char**)sroom_obj_infoE4, 6, 15, 0.0f },
+    { (char**)sroom_obj_infoE5, 6, 17, 3.1415927f },
+    { (char**)sroom_obj_infoE5, 6, 18, 0.0f },
+    { (char**)sroom_obj_infoE5, 6, 24, -1.5707964f },
+    { (char**)sroom_obj_infoE5, 6, 20, 1.5707964f },
+    { (char**)sroom_obj_infoE6, 6, 33, 3.1415927f },
+    { (char**)sroom_obj_infoE6, 6, 34, 0.0f },
+    { (char**)sroom_obj_infoE6, 6, 40, -1.5707964f },
+    { (char**)sroom_obj_infoE6, 6, 36, 1.5707964f },
+};
+ROOM_INFO mroom_infoE0[23] = {
+    { (char**)mroom_obj_infoE0, 6, 1, 3.1415927f },
+    { (char**)mroom_obj_infoE0, 6, 2, 0.0f },
+    { (char**)mroom_obj_infoE0, 6, 8, -1.5707964f },
+    { (char**)mroom_obj_infoE0, 6, 4, 1.5707964f },
+    { (char**)mroom_obj_infoE1, 6, 3, 0.0f },
+    { (char**)mroom_obj_infoE1, 6, 12, 1.5707964f },
+    { (char**)mroom_obj_infoE2, 6, 9, -1.5707964f },
+    { (char**)mroom_obj_infoE2, 6, 10, 0.0f },
+    { (char**)mroom_obj_infoE2, 6, 6, 1.5707964f },
+    { (char**)mroom_obj_infoE2, 6, 5, 3.1415927f },
+    { (char**)mroom_obj_infoE3, 6, 11, 0.0f },
+    { (char**)mroom_obj_infoE3, 6, 14, 1.5707964f },
+    { (char**)mroom_obj_infoE3, 6, 7, 3.1415927f },
+    { (char**)mroom_obj_infoE3, 6, 13, -1.5707964f },
+    { (char**)mroom_obj_infoE4, 6, 15, 0.0f },
+    { (char**)mroom_obj_infoE5, 6, 17, 3.1415927f },
+    { (char**)mroom_obj_infoE5, 6, 18, 0.0f },
+    { (char**)mroom_obj_infoE5, 6, 24, -1.5707964f },
+    { (char**)mroom_obj_infoE5, 6, 20, 1.5707964f },
+    { (char**)mroom_obj_infoE6, 6, 33, 3.1415927f },
+    { (char**)mroom_obj_infoE6, 6, 34, 0.0f },
+    { (char**)mroom_obj_infoE6, 6, 40, -1.5707964f },
+    { (char**)mroom_obj_infoE6, 6, 36, 1.5707964f },
+};
+ROOM_INFO lroom_infoE0[23] = {
+    { (char**)lroom_obj_infoE0, 6, 1, 3.1415927f },
+    { (char**)lroom_obj_infoE0, 6, 2, 0.0f },
+    { (char**)lroom_obj_infoE0, 6, 8, -1.5707964f },
+    { (char**)lroom_obj_infoE0, 6, 4, 1.5707964f },
+    { (char**)lroom_obj_infoE1, 6, 3, 0.0f },
+    { (char**)lroom_obj_infoE1, 6, 12, 1.5707964f },
+    { (char**)lroom_obj_infoE2, 6, 9, -1.5707964f },
+    { (char**)lroom_obj_infoE2, 6, 10, 0.0f },
+    { (char**)lroom_obj_infoE2, 6, 6, 1.5707964f },
+    { (char**)lroom_obj_infoE2, 6, 5, 3.1415927f },
+    { (char**)lroom_obj_infoE3, 6, 11, 0.0f },
+    { (char**)lroom_obj_infoE3, 6, 14, 1.5707964f },
+    { (char**)lroom_obj_infoE3, 6, 7, 3.1415927f },
+    { (char**)lroom_obj_infoE3, 6, 13, -1.5707964f },
+    { (char**)lroom_obj_infoE4, 6, 15, 0.0f },
+    { (char**)lroom_obj_infoE5, 6, 17, 3.1415927f },
+    { (char**)lroom_obj_infoE5, 6, 18, 0.0f },
+    { (char**)lroom_obj_infoE5, 6, 24, -1.5707964f },
+    { (char**)lroom_obj_infoE5, 6, 20, 1.5707964f },
+    { (char**)lroom_obj_infoE6, 6, 33, 3.1415927f },
+    { (char**)lroom_obj_infoE6, 6, 34, 0.0f },
+    { (char**)lroom_obj_infoE6, 6, 40, -1.5707964f },
+    { (char**)lroom_obj_infoE6, 6, 36, 1.5707964f },
+};
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE01);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE11);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE21);
@@ -982,9 +1658,81 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE31);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE41);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE51);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE61);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_infoE1);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_infoE1);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_infoE1);
+ROOM_INFO sroom_infoE1[23] = {
+    { (char**)sroom_obj_infoE01, 6, 1, 3.1415927f },
+    { (char**)sroom_obj_infoE01, 6, 2, 0.0f },
+    { (char**)sroom_obj_infoE01, 6, 8, -1.5707964f },
+    { (char**)sroom_obj_infoE01, 6, 4, 1.5707964f },
+    { (char**)sroom_obj_infoE11, 6, 3, 0.0f },
+    { (char**)sroom_obj_infoE11, 6, 12, 1.5707964f },
+    { (char**)sroom_obj_infoE21, 6, 9, -1.5707964f },
+    { (char**)sroom_obj_infoE21, 6, 10, 0.0f },
+    { (char**)sroom_obj_infoE21, 6, 6, 1.5707964f },
+    { (char**)sroom_obj_infoE21, 6, 5, 3.1415927f },
+    { (char**)sroom_obj_infoE31, 6, 11, 0.0f },
+    { (char**)sroom_obj_infoE31, 6, 14, 1.5707964f },
+    { (char**)sroom_obj_infoE31, 6, 7, 3.1415927f },
+    { (char**)sroom_obj_infoE31, 6, 13, -1.5707964f },
+    { (char**)sroom_obj_infoE41, 6, 15, 0.0f },
+    { (char**)sroom_obj_infoE51, 3, 17, 3.1415927f },
+    { (char**)sroom_obj_infoE51, 3, 18, 0.0f },
+    { (char**)sroom_obj_infoE51, 3, 24, -1.5707964f },
+    { (char**)sroom_obj_infoE51, 3, 20, 1.5707964f },
+    { (char**)sroom_obj_infoE61, 3, 33, 3.1415927f },
+    { (char**)sroom_obj_infoE61, 3, 34, 0.0f },
+    { (char**)sroom_obj_infoE61, 3, 40, -1.5707964f },
+    { (char**)sroom_obj_infoE61, 3, 36, 1.5707964f },
+};
+ROOM_INFO mroom_infoE1[23] = {
+    { (char**)mroom_obj_infoE01, 6, 1, 3.1415927f },
+    { (char**)mroom_obj_infoE01, 6, 2, 0.0f },
+    { (char**)mroom_obj_infoE01, 6, 8, -1.5707964f },
+    { (char**)mroom_obj_infoE01, 6, 4, 1.5707964f },
+    { (char**)mroom_obj_infoE11, 6, 3, 0.0f },
+    { (char**)mroom_obj_infoE11, 6, 12, 1.5707964f },
+    { (char**)mroom_obj_infoE21, 6, 9, -1.5707964f },
+    { (char**)mroom_obj_infoE21, 6, 10, 0.0f },
+    { (char**)mroom_obj_infoE21, 6, 6, 1.5707964f },
+    { (char**)mroom_obj_infoE21, 6, 5, 3.1415927f },
+    { (char**)mroom_obj_infoE31, 6, 11, 0.0f },
+    { (char**)mroom_obj_infoE31, 6, 14, 1.5707964f },
+    { (char**)mroom_obj_infoE31, 6, 7, 3.1415927f },
+    { (char**)mroom_obj_infoE31, 6, 13, -1.5707964f },
+    { (char**)mroom_obj_infoE41, 6, 15, 0.0f },
+    { (char**)mroom_obj_infoE51, 6, 17, 3.1415927f },
+    { (char**)mroom_obj_infoE51, 6, 18, 0.0f },
+    { (char**)mroom_obj_infoE51, 6, 24, -1.5707964f },
+    { (char**)mroom_obj_infoE51, 6, 20, 1.5707964f },
+    { (char**)mroom_obj_infoE61, 6, 33, 3.1415927f },
+    { (char**)mroom_obj_infoE61, 6, 34, 0.0f },
+    { (char**)mroom_obj_infoE61, 6, 40, -1.5707964f },
+    { (char**)mroom_obj_infoE61, 6, 36, 1.5707964f },
+};
+ROOM_INFO lroom_infoE1[23] = {
+    { (char**)lroom_obj_infoE01, 6, 1, 3.1415927f },
+    { (char**)lroom_obj_infoE01, 6, 2, 0.0f },
+    { (char**)lroom_obj_infoE01, 6, 8, -1.5707964f },
+    { (char**)lroom_obj_infoE01, 6, 4, 1.5707964f },
+    { (char**)lroom_obj_infoE11, 6, 3, 0.0f },
+    { (char**)lroom_obj_infoE11, 6, 12, 1.5707964f },
+    { (char**)lroom_obj_infoE21, 6, 9, -1.5707964f },
+    { (char**)lroom_obj_infoE21, 6, 10, 0.0f },
+    { (char**)lroom_obj_infoE21, 6, 6, 1.5707964f },
+    { (char**)lroom_obj_infoE21, 6, 5, 3.1415927f },
+    { (char**)lroom_obj_infoE31, 6, 11, 0.0f },
+    { (char**)lroom_obj_infoE31, 6, 14, 1.5707964f },
+    { (char**)lroom_obj_infoE31, 6, 7, 3.1415927f },
+    { (char**)lroom_obj_infoE31, 6, 13, -1.5707964f },
+    { (char**)lroom_obj_infoE41, 6, 15, 0.0f },
+    { (char**)lroom_obj_infoE51, 6, 17, 3.1415927f },
+    { (char**)lroom_obj_infoE51, 6, 18, 0.0f },
+    { (char**)lroom_obj_infoE51, 6, 24, -1.5707964f },
+    { (char**)lroom_obj_infoE51, 6, 20, 1.5707964f },
+    { (char**)lroom_obj_infoE61, 6, 33, 3.1415927f },
+    { (char**)lroom_obj_infoE61, 6, 34, 0.0f },
+    { (char**)lroom_obj_infoE61, 6, 40, -1.5707964f },
+    { (char**)lroom_obj_infoE61, 6, 36, 1.5707964f },
+};
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE02);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE12);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE22);
@@ -1006,9 +1754,81 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE32);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE42);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE52);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE62);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_infoE2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_infoE2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_infoE2);
+ROOM_INFO sroom_infoE2[23] = {
+    { (char**)sroom_obj_infoE02, 6, 1, 3.1415927f },
+    { (char**)sroom_obj_infoE02, 6, 2, 0.0f },
+    { (char**)sroom_obj_infoE02, 6, 8, -1.5707964f },
+    { (char**)sroom_obj_infoE02, 6, 4, 1.5707964f },
+    { (char**)sroom_obj_infoE12, 6, 3, 0.0f },
+    { (char**)sroom_obj_infoE12, 6, 12, 1.5707964f },
+    { (char**)sroom_obj_infoE22, 6, 9, -1.5707964f },
+    { (char**)sroom_obj_infoE22, 6, 10, 0.0f },
+    { (char**)sroom_obj_infoE22, 6, 6, 1.5707964f },
+    { (char**)sroom_obj_infoE22, 6, 5, 3.1415927f },
+    { (char**)sroom_obj_infoE32, 6, 11, 0.0f },
+    { (char**)sroom_obj_infoE32, 6, 14, 1.5707964f },
+    { (char**)sroom_obj_infoE32, 6, 7, 3.1415927f },
+    { (char**)sroom_obj_infoE32, 6, 13, -1.5707964f },
+    { (char**)sroom_obj_infoE42, 6, 15, 0.0f },
+    { (char**)sroom_obj_infoE52, 6, 17, 3.1415927f },
+    { (char**)sroom_obj_infoE52, 6, 18, 0.0f },
+    { (char**)sroom_obj_infoE52, 6, 24, -1.5707964f },
+    { (char**)sroom_obj_infoE52, 6, 20, 1.5707964f },
+    { (char**)sroom_obj_infoE62, 6, 33, 3.1415927f },
+    { (char**)sroom_obj_infoE62, 6, 34, 0.0f },
+    { (char**)sroom_obj_infoE62, 6, 40, -1.5707964f },
+    { (char**)sroom_obj_infoE62, 6, 36, 1.5707964f },
+};
+ROOM_INFO mroom_infoE2[23] = {
+    { (char**)mroom_obj_infoE02, 6, 1, 3.1415927f },
+    { (char**)mroom_obj_infoE02, 6, 2, 0.0f },
+    { (char**)mroom_obj_infoE02, 6, 8, -1.5707964f },
+    { (char**)mroom_obj_infoE02, 6, 4, 1.5707964f },
+    { (char**)mroom_obj_infoE12, 6, 3, 0.0f },
+    { (char**)mroom_obj_infoE12, 6, 12, 1.5707964f },
+    { (char**)mroom_obj_infoE22, 6, 9, -1.5707964f },
+    { (char**)mroom_obj_infoE22, 6, 10, 0.0f },
+    { (char**)mroom_obj_infoE22, 6, 6, 1.5707964f },
+    { (char**)mroom_obj_infoE22, 6, 5, 3.1415927f },
+    { (char**)mroom_obj_infoE32, 6, 11, 0.0f },
+    { (char**)mroom_obj_infoE32, 6, 14, 1.5707964f },
+    { (char**)mroom_obj_infoE32, 6, 7, 3.1415927f },
+    { (char**)mroom_obj_infoE32, 6, 13, -1.5707964f },
+    { (char**)mroom_obj_infoE42, 6, 15, 0.0f },
+    { (char**)mroom_obj_infoE52, 6, 17, 3.1415927f },
+    { (char**)mroom_obj_infoE52, 6, 18, 0.0f },
+    { (char**)mroom_obj_infoE52, 6, 24, -1.5707964f },
+    { (char**)mroom_obj_infoE52, 6, 20, 1.5707964f },
+    { (char**)mroom_obj_infoE62, 6, 33, 3.1415927f },
+    { (char**)mroom_obj_infoE62, 6, 34, 0.0f },
+    { (char**)mroom_obj_infoE62, 6, 40, -1.5707964f },
+    { (char**)mroom_obj_infoE62, 6, 36, 1.5707964f },
+};
+ROOM_INFO lroom_infoE2[23] = {
+    { (char**)lroom_obj_infoE02, 6, 1, 3.1415927f },
+    { (char**)lroom_obj_infoE02, 6, 2, 0.0f },
+    { (char**)lroom_obj_infoE02, 6, 8, -1.5707964f },
+    { (char**)lroom_obj_infoE02, 6, 4, 1.5707964f },
+    { (char**)lroom_obj_infoE12, 6, 3, 0.0f },
+    { (char**)lroom_obj_infoE12, 6, 12, 1.5707964f },
+    { (char**)lroom_obj_infoE22, 6, 9, -1.5707964f },
+    { (char**)lroom_obj_infoE22, 6, 10, 0.0f },
+    { (char**)lroom_obj_infoE22, 6, 6, 1.5707964f },
+    { (char**)lroom_obj_infoE22, 6, 5, 3.1415927f },
+    { (char**)lroom_obj_infoE32, 6, 11, 0.0f },
+    { (char**)lroom_obj_infoE32, 6, 14, 1.5707964f },
+    { (char**)lroom_obj_infoE32, 6, 7, 3.1415927f },
+    { (char**)lroom_obj_infoE32, 6, 13, -1.5707964f },
+    { (char**)lroom_obj_infoE42, 6, 15, 0.0f },
+    { (char**)lroom_obj_infoE52, 6, 17, 3.1415927f },
+    { (char**)lroom_obj_infoE52, 6, 18, 0.0f },
+    { (char**)lroom_obj_infoE52, 6, 24, -1.5707964f },
+    { (char**)lroom_obj_infoE52, 6, 20, 1.5707964f },
+    { (char**)lroom_obj_infoE62, 6, 33, 3.1415927f },
+    { (char**)lroom_obj_infoE62, 6, 34, 0.0f },
+    { (char**)lroom_obj_infoE62, 6, 40, -1.5707964f },
+    { (char**)lroom_obj_infoE62, 6, 36, 1.5707964f },
+};
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE04);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE14);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_obj_infoE24);
@@ -1030,9 +1850,81 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE34);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE44);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE54);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_obj_infoE64);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", sroom_infoE4);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", mroom_infoE4);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lroom_infoE4);
+ROOM_INFO sroom_infoE4[23] = {
+    { (char**)sroom_obj_infoE04, 6, 1, 3.1415927f },
+    { (char**)sroom_obj_infoE04, 6, 2, 0.0f },
+    { (char**)sroom_obj_infoE04, 6, 8, -1.5707964f },
+    { (char**)sroom_obj_infoE04, 6, 4, 1.5707964f },
+    { (char**)sroom_obj_infoE14, 6, 3, 0.0f },
+    { (char**)sroom_obj_infoE14, 6, 12, 1.5707964f },
+    { (char**)sroom_obj_infoE24, 6, 9, -1.5707964f },
+    { (char**)sroom_obj_infoE24, 6, 10, 0.0f },
+    { (char**)sroom_obj_infoE24, 6, 6, 1.5707964f },
+    { (char**)sroom_obj_infoE24, 6, 5, 3.1415927f },
+    { (char**)sroom_obj_infoE34, 6, 11, 0.0f },
+    { (char**)sroom_obj_infoE34, 6, 14, 1.5707964f },
+    { (char**)sroom_obj_infoE34, 6, 7, 3.1415927f },
+    { (char**)sroom_obj_infoE34, 6, 13, -1.5707964f },
+    { (char**)sroom_obj_infoE44, 6, 15, 0.0f },
+    { (char**)sroom_obj_infoE54, 6, 17, 3.1415927f },
+    { (char**)sroom_obj_infoE54, 6, 18, 0.0f },
+    { (char**)sroom_obj_infoE54, 6, 24, -1.5707964f },
+    { (char**)sroom_obj_infoE54, 6, 20, 1.5707964f },
+    { (char**)sroom_obj_infoE64, 6, 33, 3.1415927f },
+    { (char**)sroom_obj_infoE64, 6, 34, 0.0f },
+    { (char**)sroom_obj_infoE64, 6, 40, -1.5707964f },
+    { (char**)sroom_obj_infoE64, 6, 36, 1.5707964f },
+};
+ROOM_INFO mroom_infoE4[23] = {
+    { (char**)mroom_obj_infoE04, 6, 1, 3.1415927f },
+    { (char**)mroom_obj_infoE04, 6, 2, 0.0f },
+    { (char**)mroom_obj_infoE04, 6, 8, -1.5707964f },
+    { (char**)mroom_obj_infoE04, 6, 4, 1.5707964f },
+    { (char**)mroom_obj_infoE14, 6, 3, 0.0f },
+    { (char**)mroom_obj_infoE14, 6, 12, 1.5707964f },
+    { (char**)mroom_obj_infoE24, 6, 9, -1.5707964f },
+    { (char**)mroom_obj_infoE24, 6, 10, 0.0f },
+    { (char**)mroom_obj_infoE24, 6, 6, 1.5707964f },
+    { (char**)mroom_obj_infoE24, 6, 5, 3.1415927f },
+    { (char**)mroom_obj_infoE34, 6, 11, 0.0f },
+    { (char**)mroom_obj_infoE34, 6, 14, 1.5707964f },
+    { (char**)mroom_obj_infoE34, 6, 7, 3.1415927f },
+    { (char**)mroom_obj_infoE34, 6, 13, -1.5707964f },
+    { (char**)mroom_obj_infoE44, 6, 15, 0.0f },
+    { (char**)mroom_obj_infoE54, 6, 17, 3.1415927f },
+    { (char**)mroom_obj_infoE54, 6, 18, 0.0f },
+    { (char**)mroom_obj_infoE54, 6, 24, -1.5707964f },
+    { (char**)mroom_obj_infoE54, 6, 20, 1.5707964f },
+    { (char**)mroom_obj_infoE64, 6, 33, 3.1415927f },
+    { (char**)mroom_obj_infoE64, 6, 34, 0.0f },
+    { (char**)mroom_obj_infoE64, 6, 40, -1.5707964f },
+    { (char**)mroom_obj_infoE64, 6, 36, 1.5707964f },
+};
+ROOM_INFO lroom_infoE4[23] = {
+    { (char**)lroom_obj_infoE04, 6, 1, 3.1415927f },
+    { (char**)lroom_obj_infoE04, 6, 2, 0.0f },
+    { (char**)lroom_obj_infoE04, 6, 8, -1.5707964f },
+    { (char**)lroom_obj_infoE04, 6, 4, 1.5707964f },
+    { (char**)lroom_obj_infoE14, 6, 3, 0.0f },
+    { (char**)lroom_obj_infoE14, 6, 12, 1.5707964f },
+    { (char**)lroom_obj_infoE24, 6, 9, -1.5707964f },
+    { (char**)lroom_obj_infoE24, 6, 10, 0.0f },
+    { (char**)lroom_obj_infoE24, 6, 6, 1.5707964f },
+    { (char**)lroom_obj_infoE24, 6, 5, 3.1415927f },
+    { (char**)lroom_obj_infoE34, 6, 11, 0.0f },
+    { (char**)lroom_obj_infoE34, 6, 14, 1.5707964f },
+    { (char**)lroom_obj_infoE34, 6, 7, 3.1415927f },
+    { (char**)lroom_obj_infoE34, 6, 13, -1.5707964f },
+    { (char**)lroom_obj_infoE44, 6, 15, 0.0f },
+    { (char**)lroom_obj_infoE54, 6, 17, 3.1415927f },
+    { (char**)lroom_obj_infoE54, 6, 18, 0.0f },
+    { (char**)lroom_obj_infoE54, 6, 24, -1.5707964f },
+    { (char**)lroom_obj_infoE54, 6, 20, 1.5707964f },
+    { (char**)lroom_obj_infoE64, 6, 33, 3.1415927f },
+    { (char**)lroom_obj_infoE64, 6, 34, 0.0f },
+    { (char**)lroom_obj_infoE64, 6, 40, -1.5707964f },
+    { (char**)lroom_obj_infoE64, 6, 36, 1.5707964f },
+};
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0001_room);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0001_gim);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", D0021_room);

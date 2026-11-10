@@ -3245,9 +3245,14 @@ an unsigned-short bitfield view narrows the update to a byte access.
 links 37 compiler-exact functions and retains 17 guarded drafts. Both the
 compiler-only object and the mwccgap placeholder compilation preserve those
 37 matches. Menu's `panelFlashTbl` color words are marked non-referencing; one
-aliased the address of a palette-list initializer the compiler now emits. The remaining room catalogs, fog tables, literals, and switch tables
-use assembly fallbacks, in retail section order. String pools have explicit byte
-types, and generated padding is supplied by symbol alignment.
+aliased the address of a palette-list initializer the compiler now emits. The 31
+room catalogs (`ROOM_INFO x[23]`) are C definitions generated from the retail
+words; linked code needs their type, and a cast from a fallback's byte-array
+placeholder reorders the call's arguments. Their room-object name tables, the fog
+tables, literals, and switch tables still use assembly fallbacks, in retail
+section order, and the catalogs reference the name tables through the
+placeholders' byte-array declarations. String pools have explicit byte types, and
+generated padding is supplied by symbol alignment.
 
 The 88-entry `EditDungeon` table uses its recovered record layout and relocatable
 pointers to the room and gimmick arrays. The catalogs share the compiled object's
