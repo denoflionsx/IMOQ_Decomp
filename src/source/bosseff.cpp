@@ -1546,23 +1546,44 @@ void ccThBossEffectDelete(void* data)
 }
 
 
-#ifdef NON_MATCHING
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1030_6AA450);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1031_6AA458);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1032_6AA468);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1033_6AA470);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1034_6AA478);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1035_6AA480);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1036_6AA490);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1037_6AA498);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1038_6AA4A8);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1039_6AA4B0);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1040_6AA4C0);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1041_6AA4C8);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1042_6AA4D8);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1043_6AA4E0);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1044_6AA4F0);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1045_6AA500);
+
+// Inferred thread cleanup setter.
+inline void SetThreadCleanup(ccTscb* thread, void (*function)(void*), void* data)
+{
+    thread->func = function;
+    thread->tmng = data;
+}
+
 void ccThBossEffect(void* data)
 {
     ccTscb* tsm;
-    tsm = (ccTscb*)data;
+
+    tsm = static_cast<ccTscb*>(data);
     _g_bossEffManager = new ccBossEffManager;
     tsm->name = "BOSS EFFECT";
-    tsm->func = ccThBossEffectDelete;
-    tsm->tmng = _g_bossEffManager;
+    SetThreadCleanup(tsm, ccThBossEffectDelete, _g_bossEffManager);
     while (1) {
         tsm->Breath(1);
         _g_bossEffManager->Draw();
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", ccThBossEffect__FPv);
-#endif
+
 
 ccIBossEff* ccGetBossEffAdrs(int n)
 {
@@ -1679,12 +1700,17 @@ unsigned char ccBossEffManager::IsEnabledEffect(ccIBossEff* eff)
     return 0;
 }
 
-#ifdef NON_MATCHING
+inline ccIBossEff** BossEffectTable(ccBossEffManager* manager)
+{
+    return manager->m_effTbl;
+}
+
 unsigned char ccBossEffManager::IsValidAdrs(ccIBossEff* eff)
 {
     ccIBossEff** tbl;
     int i;
-    tbl = m_effTbl;
+
+    tbl = BossEffectTable(this);
     if (!eff) {
         return 0;
     }
@@ -1695,9 +1721,7 @@ unsigned char ccBossEffManager::IsValidAdrs(ccIBossEff* eff)
     }
     return 0;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", IsValidAdrs__16ccBossEffManagerFP10ccIBossEff);
-#endif
+
 
 ccEffSamonRing::~ccEffSamonRing()
 {
@@ -4283,23 +4307,6 @@ ccBossEffCinemaFade::~ccBossEffCinemaFade()
 }
 
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1030_6AA450);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1031_6AA458);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1032_6AA468);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1033_6AA470);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1034_6AA478);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1035_6AA480);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1036_6AA490);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1037_6AA498);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1038_6AA4A8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1039_6AA4B0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1040_6AA4C0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1041_6AA4C8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1042_6AA4D8);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1043_6AA4E0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1044_6AA4F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1045_6AA500);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1174_6AA508);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1514_6AA518);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1515_6AA528);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/bosseff", lit1596_6AA538);
@@ -6439,22 +6446,24 @@ void ccBossEffStarDustFlash::_Concentrate(STAR_T* star)
     m_eScale += 200.0f / m_tblNum;
 }
 
-#ifdef NON_MATCHING
+inline void FlashScreen(int time, int color)
+{
+    scFadeDef->EntryFlash(time, color, 0.0f, 0.0f, 512.0f, 384.0f);
+}
+
 void ccBossEffStarDustFlash::_Birst()
 {
     ccEff* eff;
 
     if (m_actCount++ == 15) {
-        scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+        FlashScreen(15, 0x80E0FFFF);
         m_actProccess++;
     }
     eff = &m_energy;
     eff->scaleX = eff->scaleY = m_eScale;
     eff->Draw(m_cp, 0);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", _Birst__22ccBossEffStarDustFlashFv);
-#endif
+
 
 void ccBossEffStarDustFlash::_CameraDown()
 {

@@ -2932,12 +2932,17 @@ overwriting the start of the adjacent fountain records.
 ### Boss effect integration
 
 `source/bosseff.cpp` reconstructs all 214 native bodies. Its partial integration
-links 141 compiler-exact functions and retains 73 guarded drafts. Both the raw
-compiler comparison and the mwccgap placeholder compilation preserve the 141
-matches. Writable initializer tables and the ordered string pool remain assembly
-fallbacks, with explicit byte types preventing short asset names from becoming
-false pointer relocations. The three switch tables remain paired with their
+links 144 compiler-exact functions and retains 70 guarded drafts. Both the raw
+compiler comparison and the mwccgap placeholder compilation preserve the matches.
+Writable initializer tables and most strings remain assembly fallbacks, with
+explicit byte types preventing short asset names from becoming false pointer
+relocations. The three switch tables remain paired with their
 function fallbacks.
+
+`SetThreadCleanup`, `BossEffectTable`, and `FlashScreen` are inferred inline APIs;
+their names are ours. The thread-name literal is source-owned, with its preceding
+fallbacks declared before the thread definition to preserve retail order. The
+three recovered functions reproduce all eight retail parameter/local records.
 
 The manager pointer, shared boss camera pointer, and blur callback's local static
 state are source-owned small BSS in main, in retail order. Vtables and the two
