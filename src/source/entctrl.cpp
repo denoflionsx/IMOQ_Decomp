@@ -1,6 +1,7 @@
 #define CCCLUMP_CHANGE_CLUT
 #define CCENEMY_CLEAR_CONDITION
 #define CCSAVEDATA_EVENT_ENTRY
+#include "stdlib.h"
 #include "string.h"
 #include "include_asm.h"
 #include "source/calc.h"
@@ -11,6 +12,7 @@
 #include "source/enetable.h"
 #include "source/gamectrl.h"
 #include "source/hit.h"
+#include "source/player.h"
 #include "source/sndlib.h"
 #include "system/libcc3d.h"
 #include "system/libccs.h"
@@ -533,7 +535,56 @@ void ccEntryCtrl::entryEnemyObject(ccEntryObj* obj)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", entryCircleObject__11ccEntryCtrlFP10ccEntryObj);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", entryObjectCheck__11ccEntryCtrlFP12ccEntryParamP10ccEntryObj);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", entryObject__11ccEntryCtrlFP12ccEntryParami);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", entryObject__11ccEntryCtrlFP12ccEntryParam);
+ccEntryObj* ccEntryCtrl::entryObject(ccEntryParam* ep)
+{
+    int objNum;
+    ccEntry* entT;
+
+    switch (ep->type) {
+    case 0:
+        if (ep->id == -1) {
+            // FAKEMATCH: retail DWARF lists no block-scope temporary here.
+            int r;
+
+            r = ccRand() % ccRegisterEnemyNum;
+            if (r < 0) {
+                r = -r;
+            }
+            ep->id = ccRegisterEnemyTbl[r];
+        }
+        entT = &enemyTbl[ep->id].entry;
+        objNum = entT->esize;
+        objNum = ccRand() % objNum;
+        if (objNum < 0) {
+            objNum = -objNum;
+        }
+        objNum++;
+        switch (entT->esize) {
+        case 4:
+            if (objNum == 1) {
+                objNum++;
+            }
+            break;
+        case 3:
+            if (objNum == 1 && (ccRand() >> 2) & 1) {
+                objNum++;
+            }
+            break;
+        case 1:
+            break;
+        }
+        break;
+    case 1:
+        entT = &gimmickTbl[ep->id].entry;
+        objNum = entT->esize;
+        break;
+    case 2:
+        entT = &npcTbl[ep->id].entry;
+        objNum = entT->esize;
+        break;
+    }
+    return entryObject(ep, objNum);
+}
 void ccEntryCtrl::deleteAllObject()
 {
     deleteAllEnemy();
@@ -541,7 +592,35 @@ void ccEntryCtrl::deleteAllObject()
     deleteAllGimmick();
     deleteAllNpc();
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", initObject__11ccEntryCtrlFP10ccEntryObj);
+void ccEntryCtrl::initObject(ccEntryObj* lobj)
+{
+    float lpos[4];
+    float lposp[4];
+    ccEntryParam* ep;
+
+    if (lobj->entParam.area == area && lobj->entParam.areaNum == areaNum && lobj->entParam.floor == floor && lobj->entParam.block == block) {
+        lobj->objFlag = 1;
+        lobj->initFlag = 1;
+        lobj->bodyHit.SetHitSW(1);
+        ep = &lobj->entParam;
+        if (ep->land == -1) {
+            sceVu0CopyVector(lpos, lobj->pos);
+            lpos[2] = ccLandHitCheck(lpos, 0x20000002);
+            if (ep->type == 1 && ep->id == 15) {
+                lpos[2] += 250.0f;
+            }
+            sceVu0CopyVector(ep->pos, lpos);
+            sceVu0CopyVector(lobj->pos, ep->pos);
+            ccTransPosW2P(lposp, ep->pos);
+            sceVu0CopyVector(lobj->posP, lposp);
+        }
+    }
+    else {
+        lobj->objFlag = 0;
+        lobj->initFlag = 0;
+        lobj->bodyHit.SetHitSW(0);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", restoreEntry__11ccEntryCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", entryEnemy__11ccEntryCtrlFP12ccEntryParam);
 void ccEntryCtrl::deleteEnemy(ccEntryObj* obj)
