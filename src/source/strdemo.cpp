@@ -2543,14 +2543,6 @@ static void Func_str0301(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", fogOffObj$7632);
-#ifdef NON_MATCHING
-// Inferred inline API; the name is ours.
-static inline void SetDemoFog(ccStream* ccs, float fogNear, float fogFar)
-{
-    ccs->drawEnv->SetFog(fogNear, fogFar, 0.0f, 85.0f, 0x144870);
-}
-
 static void Func_str0350(ccTscb* tscb)
 {
     static char* fogOffObj[2] = { "OBJ_sfp7bac2", "" };
@@ -2562,12 +2554,12 @@ static void Func_str0350(ccTscb* tscb)
     unsigned int tim;
 
     ccs = (ccStream*)GetParam(tscb, 0);
-    if (strEffLayer) {
+    if (strEffLayer != 0) {
         strEffLayer->view = ccs->defaultLayer->view;
     }
     ectrl = new ccStrEffectCtrl(ccs);
     fd = ectrl->fd;
-    SetDemoFog(ccs, 1000.0f, 7500.0f);
+    ccs->drawEnv->SetFog(1000.0f, 7500.0f, 0.0f, 85.0f, 0x144870);
     DisableSceneFog(ccs, fogOffObj);
     while (!tscb->param[1] && (ccs->state & 0x40)) {
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
@@ -2585,9 +2577,6 @@ static void Func_str0350(ccTscb* tscb)
     delete ectrl;
     ccDeleteThread(tscb);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0350__FP6ccTscb);
-#endif
 
 static void Func_str0305(ccTscb* tscb)
 {
@@ -2726,9 +2715,7 @@ static void Func_str0120(ccTscb* tscb)
     unsigned int eventExNoteParam;
 
     ccs = (ccStream*)GetParam(tscb, 0);
-    if (strEffLayer) {
-        strEffLayer->view = ccs->defaultLayer->view;
-    }
+    SetEffLayerView(ccs);
     ectrl = new ccStrEffectCtrl(ccs);
     rn = ectrl->rn;
     fd = ectrl->fd;
