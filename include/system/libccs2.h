@@ -90,6 +90,8 @@ public:
     void HitDisable();
     void ChangeClut(class ccClutChunk*, class ccClutChunk*);
     void SetUV(int, int, class ccMaterialChunk*, int);
+#elif defined(CCANM_HIT_DISABLE)
+    void HitDisable();
 #endif
     void SetLightEnv(ccAnmOption opt);
     void* GetSubstAdrsF(const char* name, bool f);
