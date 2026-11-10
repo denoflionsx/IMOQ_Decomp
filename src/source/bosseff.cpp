@@ -71,6 +71,16 @@ inline ccEff::ccEff(ccStream* stream, const char* name, int n)
     Init((ccEffChunk*)stream->GetChunkAdrsF(name, 0), n);
 }
 
+static inline void SetLocalTransparency(ccCoord* coord, float transparency)
+{
+    coord->localtp = transparency;
+}
+
+static inline unsigned int GetFrameMax(ccAnm* animation)
+{
+    return animation->anmChunk->frameMax;
+}
+
 class ccMask;
 
 class CinemaDataSet {
@@ -2621,7 +2631,6 @@ ccBossEffBlazeMissile::ccBossEffBlazeMissile(float (*vec)[4], int ModelFlg, int 
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __ct__21ccBossEffBlazeMissileFPA4_fiPFPfi_iP9ccBossCam);
 #endif
 
-#ifdef NON_MATCHING
 void ccBossEffBlazeMissile::Draw()
 {
     sceVu0FVECTOR PosP;
@@ -2649,7 +2658,7 @@ void ccBossEffBlazeMissile::Draw()
         ccTransPosW2P(TPosP, Vec4);
         Rot[0] = ccGetDirc(PosP, TPosP);
         EffAnm->AnimateForward();
-        EffAnm->localtp = 0.5f;
+        SetLocalTransparency(EffAnm, 0.5f);
         EffAnm->SetMatrix_PosRotXYZScale(Pos, Rot, Tscale);
         EffAnm->Draw();
     }
@@ -2669,7 +2678,7 @@ void ccBossEffBlazeMissile::Draw()
             EffAnm->SetMatrix_PosRotXYZScale(Pos, tempRot, Tscale);
             EffAnm->Draw();
             if (anmFlg) {
-                EffAnm->SetAnm(Effccsc, "ANM_x305", EffAnm->anmChunk->frameMax);
+                EffAnm->SetAnm(Effccsc, "ANM_x305", GetFrameMax(EffAnm));
             }
         }
     }
@@ -2730,7 +2739,7 @@ void ccBossEffBlazeMissile::Draw()
             bossCam->QuakeCam(QuakeVector);
         }
     }
-    if (Enyint >= 21) {
+    if (Enyint > 20) {
         if (m_cbFunc) {
             if (m_cbFunc(Pos, 7)) {
                 m_bEnabled = 0;
@@ -2742,9 +2751,7 @@ void ccBossEffBlazeMissile::Draw()
     }
     t += Tpoint;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__21ccBossEffBlazeMissileFv);
-#endif
+
 
 void ccBossEffBlazeMissile::Spline()
 {
@@ -2889,7 +2896,6 @@ ccBossEffMeteoriteMissile::ccBossEffMeteoriteMissile(float (*POS)[4], float rang
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __ct__25ccBossEffMeteoriteMissileFPA4_ffiiPFPf_iP9ccBossCam);
 #endif
 
-#ifdef NON_MATCHING
 void ccBossEffMeteoriteMissile::Draw()
 {
     sceVu0FVECTOR PosP;
@@ -2918,7 +2924,7 @@ void ccBossEffMeteoriteMissile::Draw()
         if (!EnyFlg[no]) {
             Spline(NowPos[no], Start[no], Pos2[no], Pos3[no], End[no], Time[no]);
             sceVu0AddVector(NowPos[no], Pos, NowPos[no]);
-            EffAnm[no].localtp = 0.5f;
+            SetLocalTransparency(&EffAnm[no], 0.5f);
             EffAnm[no].SetMatrix_PosRotXYZScale(NowPos[no], tempRot, Tscale);
             EffAnm[no].Draw();
         }
@@ -2980,20 +2986,18 @@ void ccBossEffMeteoriteMissile::Draw()
         Time[no] += t[no];
     }
     for (no = 0; no < INnum; no++) {
-        if (EnyFlg[no] != 1) {
-            break;
+        if (EnyFlg[no] == 1) {
+            if (Enyint[no] < 90) {
+                return;
+            }
         }
-        if (Enyint[no] < 90) {
-            break;
+        else {
+            return;
         }
     }
-    if (no >= INnum) {
-        m_bEnabled = 0;
-    }
+    m_bEnabled = 0;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__25ccBossEffMeteoriteMissileFv);
-#endif
+
 
 void ccBossEffMeteoriteMissile::Spline(float* Pos, float* Vec1, float* Vec2, float* Vec3, float* Vec4, float t)
 {
@@ -3021,7 +3025,6 @@ ccBossEffThunderbolt::~ccBossEffThunderbolt()
 }
 
 
-#ifdef NON_MATCHING
 ccBossEffThunderbolt::ccBossEffThunderbolt(float* vec, int SetTime, int Ran, short num, ThunderData* dat)
 {
     char* CLUT;
@@ -3079,8 +3082,9 @@ ccBossEffThunderbolt::ccBossEffThunderbolt(float* vec, int SetTime, int Ran, sho
         CLUTSTR = CLUT;
         break;
     }
-    Effccsc = ccStream::GetCCSAdrs("particle");
     CmpStr = "CMP_x012";
+    PlaStr = "particle";
+    Effccsc = ccStream::GetCCSAdrs(PlaStr);
     EffCmp = new ccClump(Effccsc, CmpStr);
     EffCmp->Duplicate(0x2000);
     tempChunk = static_cast<ccClutChunk*>(Effccsc->GetChunkAdrsF(CLUTSTR, 0));
@@ -3092,9 +3096,7 @@ ccBossEffThunderbolt::ccBossEffThunderbolt(float* vec, int SetTime, int Ran, sho
     m_bEnabled = 1;
     hoge = 0;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", __ct__20ccBossEffThunderboltFPfiisP11ThunderData);
-#endif
+
 
 void ccBossEffThunderbolt::UnitPoint()
 {

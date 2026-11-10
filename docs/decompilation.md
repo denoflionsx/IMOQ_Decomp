@@ -3019,7 +3019,7 @@ overwriting the start of the adjacent fountain records.
 ### Boss effect integration
 
 `source/bosseff.cpp` reconstructs all 214 native bodies. Its partial integration
-links 177 compiler-exact functions and retains 37 guarded drafts. Both the raw
+links 180 compiler-exact functions and retains 34 guarded drafts. Both the raw
 compiler comparison and the mwccgap placeholder compilation preserve the matches.
 The 72-entry cinema-name table and its strings are source-owned with relocatable
 pointers. Cinema setup also owns its three field-specific CCS names. The remaining
@@ -3059,7 +3059,8 @@ preserving retail's two distinct loop indices.
 
 `GetVelocityToward` is an inferred movement-vector inline; its name is ours.
 It keeps the reflection draw's temporary vectors inside the callee and preserves
-retail's caller records. The light draw remains guarded for two unexplained
+retail's caller records. `SetLocalTransparency` and `GetFrameMax` are also inferred
+inlines; their names are ours. The light draw remains guarded for two unexplained
 rotation self-copies.
 
 The manager pointer, shared boss camera pointer, and blur callback's local static
