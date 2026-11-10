@@ -38,6 +38,7 @@ extern ccMenuList menuList[89];
 extern ccFileList flGtHackMenu;
 extern int compulsionGameOver;
 extern char* dialogOnOff;
+extern char* vibrationMenuInfo[];
 extern char* dialogVoice;
 extern char* voiceMenuInfo[];
 extern char* strwinMenuInfo[];
@@ -785,7 +786,57 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", LogoutMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ControllerMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ccThControllerMenu__FP6ccTscb_53D500);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ControllerMenuDisp__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", VibrationMenu__10ccMenuCtrlFv);
+void ccMenuCtrl::VibrationMenu()
+{
+    ccMenuList* ml;
+    char* str;
+    int i;
+
+    ml = &menuList[menu];
+    switch (proccess) {
+    case 0:
+        SetKanji(menuKanji, dialogOnOff);
+        ml->select = saveData->vibration ? 0 : 1;
+        ml->x = 6;
+        ml->y = 2;
+        if (saveData->vibration) {
+            str = ccKanjiStrSeparate(vibrationMenuInfo[0], 0);
+        }
+        else {
+            str = ccKanjiStrSeparate(vibrationMenuInfo[1], 0);
+        }
+        ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
+        exceptionDisp = 1;
+        proccess++;
+    case 1:
+        Select(0, 0, 0);
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            ccMsg->Close();
+            menuNext = menuList[menu].prev;
+            menuStatus = 3;
+            proccess = 0;
+            waitCount = 0;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+        }
+        else if (i == saveData->assignPADok) {
+            if (ml->select == 0) {
+                ccPad::actuaterSw = saveData->vibration = 1;
+                ccSys->pad[0].SetActuater(1, 160, 200);
+                str = ccKanjiStrSeparate(vibrationMenuInfo[0], 0);
+            }
+            else {
+                ccPad::actuaterSw = saveData->vibration = 0;
+                str = ccKanjiStrSeparate(vibrationMenuInfo[1], 0);
+            }
+            ccMsg->ChangeInfo(str, 0, 0, 0, -1, -1);
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+        }
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", VibrationMenuDisp__10ccMenuCtrlFv);
 // Screen position adjustment; the list's sx/sy hold the offset biased by (48, 16).
 void ccMenuCtrl::ScreenMenu()
