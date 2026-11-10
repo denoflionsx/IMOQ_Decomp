@@ -2247,10 +2247,6 @@ DUNGEON::~DUNGEON()
     }
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2917);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2918);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2924);
-#ifdef NON_MATCHING
 void DUNGEON::MakeRoom(int idx, FOOT* foot, ROOM_INFO* info, int num)
 {
     int k;
@@ -2282,7 +2278,7 @@ void DUNGEON::MakeRoom(int idx, FOOT* foot, ROOM_INFO* info, int num)
             room[level][idx] = new ccAnm;
             exit = 0;
             if (direc & 1) {
-                exit = 1;
+                exit++;
             }
             if (direc & 2) {
                 exit++;
@@ -2345,21 +2341,19 @@ void DUNGEON::MakeRoom(int idx, FOOT* foot, ROOM_INFO* info, int num)
                 minimap[level][idx].direc = 5;
             }
             else {
-                switch (exit) {
-                case 2:
+                if (exit == 2) {
                     minimap[level][idx].direc = 6;
-                    break;
-                case 3:
+                }
+                else if (exit == 3) {
                     minimap[level][idx].direc = 0;
-                    break;
-                case 4:
+                }
+                else if (exit == 4) {
                     minimap[level][idx].direc = 1;
-                    break;
-                case 1:
+                }
+                else if (exit == 1) {
                     if (minimap[level][idx].direc == 128) {
                         minimap[level][idx].direc = 2;
                     }
-                    break;
                 }
             }
             if (direc & 16) {
@@ -2427,9 +2421,6 @@ void DUNGEON::MakeRoom(int idx, FOOT* foot, ROOM_INFO* info, int num)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", MakeRoom__7DUNGEONFiP4FOOTP9ROOM_INFOi);
-#endif
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3166);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit3167);
