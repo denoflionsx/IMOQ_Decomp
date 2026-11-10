@@ -628,8 +628,6 @@ static inline void SetLayer(ccSprite* s, ccLayer* l)
     s->layer = l;
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit1831_6A4DE0);
-#ifdef NON_MATCHING
 // Inferred inline API; the name is ours.
 static inline void OnCtrl(ccSprite* s, int f)
 {
@@ -643,7 +641,6 @@ static inline void SetEnemyInfo(ENEMYINFO* enemyinfo)
     ENEMYINFO* info;
 
     info = enemyinfo;
-
     for (i = 0; i < 303; i++) {
         strcpy(info->name, enemyTbl[i].param.base.name);
         info->killCnt = saveData->enemyKillCount[i];
@@ -654,7 +651,6 @@ static inline void SetEnemyInfo(ENEMYINFO* enemyinfo)
     }
 }
 
-// Retail loads the SetFrame floats in a different order and the inline needs a pointer copy.
 BOOK::BOOK(int t)
 {
     int i;
@@ -677,7 +673,16 @@ BOOK::BOOK(int t)
     SetLayer(win, ccMenu->menuLayer);
     win->SetType(1);
     buttonLayer = new ccLayer(0xF3, 0);
-    buttonLayer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
+    {
+        ccLayer* layer = buttonLayer;
+        float x = 0.0f;
+        float width = 512.0f;
+        float centerX = 256.0f;
+        float scaleY = 0.85714287f;
+        float y = x;
+
+        layer->SetFrame(x, y, width, 384.0f, centerX, 192.0f, 1.0f, scaleY);
+    }
     button = new ccMenuWindow();
     button->SetPrim(0x100, 0);
     SetLayer(button, buttonLayer);
@@ -719,9 +724,6 @@ BOOK::BOOK(int t)
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", __ct__4BOOKFi);
-#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Draw__4BOOKFv);
 void BOOK::CheckItemGet()
 {
