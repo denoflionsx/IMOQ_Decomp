@@ -2620,8 +2620,9 @@ it would define the same literal symbols twice.
 
 `ccEnemyL::setExtendSkill` remains native. The light-colour setup in
 `initELG` uses the declared `ccOmniLight::SetColor` inline API; passing the
-light object preserves the load before its rate argument. `moveELG` retains
-a clean `NON_MATCHING` draft pending reconstruction of its action helpers.
+light object preserves the load before its rate argument. `moveELG` uses scoped
+float parameters for its movement and stopping rates. Both compiler-only and
+linked objects match; `source/enemyL` has no remaining assembly fallbacks.
 
 `ccPlayer::Attack` retains the trailing integer parameter present in its retail
 mangled name, although DWARF omits it and the body does not read it. Its item
