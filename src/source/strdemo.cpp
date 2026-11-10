@@ -1185,8 +1185,6 @@ static void Func_str8000(ccTscb* tscb)
     }
 }
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit2730);
-#ifdef NON_MATCHING
 static void Func_str8800(ccTscb* tscb)
 {
     ccStream* ccs;
@@ -1205,9 +1203,10 @@ static void Func_str8800(ccTscb* tscb)
     fd = ectrl->fd;
     bs = ectrl->bs;
     br = ectrl->br;
-    while (!tscb->param[1]) {
+    while (tscb->param[1] == 0) {
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
-            if (eventExNoteParam != 999) {
+            switch (eventExNoteParam) {
+            default:
                 switch (eventExNoteParam % 10) {
                 case 1:
                     rn->Enable();
@@ -1236,10 +1235,11 @@ static void Func_str8800(ccTscb* tscb)
                     fd->Entry(1, 0x80FFFFFF, 0xFFFFFF);
                     break;
                 }
-            }
-            else {
+                break;
+            case 999:
                 tim = FrameRest(ccs->frameEnd, ccs->frameNow);
                 fd->Entry(tim, 0xFFFFFF, 0x80FFFFFF);
+                break;
             }
         }
         ectrl->Ctrl();
@@ -1252,9 +1252,6 @@ static void Func_str8800(ccTscb* tscb)
         tscb->Breath(1);
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str8800__FP6ccTscb);
-#endif
 
 INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit2832_34E2B0);
 #ifdef NON_MATCHING

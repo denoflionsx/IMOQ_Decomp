@@ -3057,7 +3057,7 @@ pointer values still need relocation recovery before claiming shiftability.
 ### Stream demo integration
 
 `source/strdemo.cpp` reconstructs all 39 native bodies. Its partial integration
-links 20 compiler-exact functions and retains 19 guarded drafts. Compiler-only
+links 21 compiler-exact functions and retains 18 guarded drafts. Compiler-only
 and mwccgap placeholder comparisons independently preserve those matches.
 The scene wrappers share particle, noise, blur, shade, fade, and reversal controls.
 Their inferred inline APIs, including `ccObjPartCreate0580::Create`, retain the
@@ -3103,7 +3103,10 @@ its `Ctrl` runs the update and packet loops on one counter. Its countdown
 returns through explicit branches, and `py` takes the random value before
 adding the row offset. A separate base-class packet loop instead matches
 `str0300` and `str0120` but breaks `str8000` and `str7100`; what separates
-those two groups is still open. The fade wrapper reads the view
+those two groups is still open. `str8800` dispatches its notes through a
+`switch` whose `default` arm precedes `case 999`; retail aligns the default
+label, which an `if`/`else` does not. Its thread-flag test is spelled `== 0`:
+the `!` spelling changes `str7100`'s later float-argument order. The fade wrapper reads the view
 rectangle into locals before choosing the duration. The blur wrapper passes its
 layer through an accessor and reads the alpha byte before clearing
 `fadeAlpha0`. The hit and transfer helpers take the effect layer as their last
