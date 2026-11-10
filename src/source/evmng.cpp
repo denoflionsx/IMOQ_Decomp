@@ -5726,7 +5726,6 @@ void ccEvent::DelAreaCode(ccEvAreaCode* e)
 INCLUDE_ASM("asm/main/nonmatchings/source/evmng", DelAreaCode__7ccEventFP12ccEvAreaCode);
 #endif
 
-#ifdef NON_MATCHING
 int ccEvent::CheckAreaCode(signed short c0, signed short c1, signed short c2)
 {
     int ret;
@@ -5762,21 +5761,18 @@ int ccEvent::CheckAreaCode(signed short c0, signed short c1, signed short c2)
             sv = info->server;
         }
         if (t->except == 0) {
-            if (ac == c0 && bc == c1 && cc == c2 && sv == game->server) {
+            if (ac == c0 && bc == c1 && cc == c2 && sv == game->GetServer()) {
                 ret = 0;
             }
         }
         else if (t->except == 1) {
-            if (ac != c0 || bc != c1 || cc != c2 || sv != game->server) {
+            if (ac != c0 || bc != c1 || cc != c2 || sv != game->GetServer()) {
                 ret = 0;
             }
         }
     }
     return ret;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", CheckAreaCode__7ccEventFsss);
-#endif
 
 #ifdef NON_MATCHING
 int ccEvent::CheckOperate(int num, int flag)
@@ -7202,7 +7198,6 @@ void ccRegisterEventMng(int flag)
 INCLUDE_ASM("asm/main/nonmatchings/source/evmng", ccRegisterEventMng__Fi);
 #endif
 
-#ifdef NON_MATCHING
 static void ccRegisterDifficultyEnemy()
 {
     int lsv;
@@ -7210,16 +7205,21 @@ static void ccRegisterDifficultyEnemy()
     int lrk;
 
     switch (game->area) {
-    case 2:
+    case 0:
+        break;
     case 1:
+    case 2:
         if (game->field > 0) {
-            lsv = game->server;
+            lsv = game->GetServer();
             ltp = 6;
             EVENTAREA_INFO* info = worldman->GetEventAreaInfo();
             lrk = info->enemy;
-            if (lrk == 255) {
+            switch (lrk) {
+            case 255: {
                 WORDPARAM* wp = worldman->wordparam;
                 lrk = (wp->areaLevel - 1) * 25 + 10 + wp->enemyOfs;
+                break;
+            }
             }
             if (lrk < 0) {
                 lrk = 0;
@@ -7233,7 +7233,7 @@ static void ccRegisterDifficultyEnemy()
             }
         }
         else {
-            lsv = game->server;
+            lsv = game->GetServer();
             ltp = worldman->GetFieldAttrb();
             WORDPARAM* wp = worldman->wordparam;
             lrk = (wp->areaLevel - 1) * 25 + 10 + wp->enemyOfs;
@@ -7250,13 +7250,8 @@ static void ccRegisterDifficultyEnemy()
         eventMng->entWorldRank = lrk;
         ccRegisterEnemyList(lsv, ltp, lrk);
         break;
-    case 0:
-        break;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", ccRegisterDifficultyEnemy__Fv);
-#endif
 
 static void ccRegisterRegularGimmick()
 {

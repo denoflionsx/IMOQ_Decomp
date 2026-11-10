@@ -3168,7 +3168,7 @@ constructor's inline definition is kept separate from the shared class declarati
 
 `source/evmng.cpp` reconstructs all 51 native bodies, including the event
 condition reader and the 166-command execution loop. Its partial integration
-links 28 compiler-exact functions (5,536 retail bytes) and retains 23 guarded
+links 30 compiler-exact functions (6,428 retail bytes) and retains 21 guarded
 drafts. Compiler-only and mwccgap placeholder comparisons independently
 preserve the selected matches. The linked main image also matches retail.
 
@@ -3187,9 +3187,7 @@ changes the second test's floating-point register assignment.
 
 The AI uses the recovered `source/personal.h` declarations. Local merchant
 and root-town views retain the fields supported by retail layouts. The shared
-event and menu declarations are scoped to this unit. `SetEnablePhase` is an inferred inline API; its name is ours. The boss08
-unit explicitly requests the distant-light API declarations that its matching
-compiler state requires.
+event and menu declarations are scoped to this unit. `SetEnablePhase` is an inferred inline API; its name is ours.
 
 The menu ban/clear wrappers use small field-specific inline setters, following
 matched boss and item-use siblings. The camera thread owns its name literal.
@@ -3204,3 +3202,8 @@ Regular gimmick registration leaves its nested field-type switch through
 Regular NPC registration also dispatches through a switch on the area; an
 early-return spelling threads away the retail default branch. The gimmick
 registration jump tables are now emitted by the compiled function.
+
+The area-code check and enemy registration use the existing `GetServer`
+accessor, as matched world-manager siblings do. Its inline boundary preserves
+retail temporary lifetimes. Enemy registration's area cases appear in the
+order zero, one, two; a separate switch handles the 255 enemy-rank sentinel.
