@@ -1,7 +1,9 @@
 #include "cchalt.h"
 #include "include_asm.h"
 #include "libvu0.h"
+#include "source/calc.h"
 #include "source/filelib.h"
+#include "source/gmgate.h"
 #include "system/libhit.h"
 #include "source/hit.h"
 #include "system/font.h"
@@ -36,9 +38,19 @@ public:
 class ccAI {
 public:
     /* 0x000 bit 0 */ unsigned char manualSW : 1;
+    /* 0x000 bit 1 */ unsigned char followSW : 1;
+    /* 0x000 bit 2 */ unsigned char talkFlag : 1;
+    /* 0x000 bit 3 */ unsigned char runFlag : 1;
+    /* 0x000 bit 4 */ unsigned char remoteFlag : 1;
+    /* 0x000 bit 5 */ unsigned char goBackFlag : 1;
+    /* 0x000 bit 6 */ unsigned char inviteFlag : 1;
     /* 0x001 */ char unk_001[0x17]; // not reconstructed yet
     /* 0x018 */ ccChar* bodyPtr;
-    /* 0x01C */ char unk_01C[0x9A]; // not reconstructed yet
+    /* 0x01C */ char unk_01C[0x64]; // not reconstructed yet
+    /* 0x080 */ signed short arrivalChatCnt;
+    /* 0x082 */ char unk_082[0x4]; // not reconstructed yet
+    /* 0x086 */ signed short actType;
+    /* 0x088 */ char unk_088[0x2E]; // not reconstructed yet
     /* 0x0B6 */ signed short levelOld;
     /* 0x0B8 */ char unk_0B8[0x38]; // not reconstructed yet
     /* 0x0F0 */ ccNavi navi;
@@ -1227,7 +1239,90 @@ ccSpcChar* ccSpcGetCharPtr(int n)
 {
     return ccSpcManager.registry[n].charPtr;
 }
+// Inferred helper, the load counterpart of DelBodyCcs.
+inline ccStream* LoadBodyCcs(int spcID)
+{
+    if (spcID < 0) {
+        return 0;
+    }
+    spcTempFileList.category = 9;
+    spcTempFileList.name = ccGetCharParam((unsigned short)spcID)->base.ccsname;
+    ccLoadFLAddOne(&spcTempFileList);
+    return ccStream::GetCCSAdrs(ccGetCharParam((unsigned short)spcID)->base.ccsname);
+}
+
+#ifdef NON_MATCHING
+// Retail keeps (unsigned short)spcID in a saved register across the start call.
+#pragma push
+#pragma inline_depth(4)
+ccChar* inviteSpc(int spcID)
+{
+    ccAI* ap;
+    ccSpcChar* sw;
+    int angle;
+    int listNum;
+    ccSPCRegistry* rp;
+
+    listNum = ccSpcManager.CheckSpc(spcID);
+    if (listNum == -1) {
+        listNum = ccSpcManager.EntrySpc(spcID);
+        if (listNum != -1) {
+            rp = &ccSpcManager.registry[listNum];
+            rp->body = LoadBodyCcs(spcID);
+            ccSpcManager.ChangeHelmet(listNum, ccGetCharParam(rp->id)->equipment.head);
+            ccSpcManager.ChangeArmor(listNum, ccGetCharParam(rp->id)->equipment.body);
+            ccSpcManager.ChangeGlove(listNum, ccGetCharParam(rp->id)->equipment.arm);
+            ccSpcManager.ChangeBoots(listNum, ccGetCharParam(rp->id)->equipment.leg);
+            ccSpcManager.ChangeWeapon(listNum, ccGetCharParam(rp->id)->equipment.weapon);
+        }
+        if (listNum == -1) {
+            return 0;
+        }
+        ccGetChgatePosDirc(StartPos[listNum].pos, StartPos[listNum].dirc);
+        angle = DEG2RAD(RAD2DEG(StartPos[listNum].dirc[2]) + inviteOffsetTbl[listNum]);
+        StartPos[listNum].pos[0] += 150.0f * sinf(angle);
+        StartPos[listNum].pos[1] -= 150.0f * cosf(angle);
+        StartPos[listNum].pos[3] = 1.0f;
+        StartPos[listNum].dirc[2] = DEG2RAD(RAD2DEG(StartPos[listNum].dirc[2]) + 0x8000);
+        ccSpcManager.registry[listNum].partyFlag = 1;
+        sw = ccSpcStart[(unsigned short)spcID](listNum, 0);
+        ccSpcManager.registry[listNum].charPtr = sw;
+        if ((unsigned short)spcID != 0) {
+            ap = new ccAI((unsigned short)spcID);
+            sw->ai = ap;
+            sw->ai->bodyPtr = sw;
+            sw->ai->levelOld = sw->base->level;
+            sw->ai->ChangeMode(1, 1);
+            if (ccSpcManager.registry[sw->SpcListNum].bootParam & 4) {
+                sw->ai->ManualMode();
+            }
+            ap->inviteFlag = 1;
+            ap->actType = 0x5F;
+            ap->arrivalChatCnt = -1;
+        }
+    }
+    else {
+        ccSpcManager.registry[listNum].partyFlag = 1;
+        sw = ccSpcManager.registry[listNum].charPtr;
+        if (sw != 0) {
+            if (sw->partyFlag == -2) {
+                sw->recallFlag = 1;
+            }
+            else if (sw->partyFlag == -1) {
+                sw->recallFlag = 0;
+                sw->partyFlag = 1;
+            }
+            else if (sw->partyFlag == 0) {
+                sw->partyFlag = 1;
+            }
+        }
+    }
+    return sw;
+}
+#pragma pop
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", inviteSpc__Fi);
+#endif
 void disbandSpc(int spcID)
 {
     int n = ccSpcManager.CheckSpc(spcID);
