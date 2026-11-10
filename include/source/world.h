@@ -57,6 +57,18 @@ public:
 }; /* size 0x10 */
 typedef char check_size_SMOKE2D[sizeof(SMOKE2D) == 0x10 ? 1 : -1];
 
+class FOBJECT_INFO_TABLE {
+public:
+    /* 0x00 */ char* anmname;
+    /* 0x04 */ char* clumpname;
+    /* 0x08 */ int type;
+    /* 0x0C */ int w;
+    /* 0x10 */ int h;
+    /* 0x14 */ int rotflag;
+    /* 0x18 */ int flat;
+}; /* size 0x1C */
+typedef char check_size_FOBJECT_INFO_TABLE[sizeof(FOBJECT_INFO_TABLE) == 0x1C ? 1 : -1];
+
 class FOBJECT_TABLE {
 public:
     /* 0x00 */ FOBJECT_INFO_TABLE* p;

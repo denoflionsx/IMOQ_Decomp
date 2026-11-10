@@ -1667,11 +1667,217 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetSpecialObj__5WORLDFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetMagicCircle__5WORLDFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetCover__5WORLDFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetDungeonEnter__5WORLDFiP13FOBJECT_TABLE);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetKeyObject__5WORLDFP13FOBJECT_TABLEi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetSubObject__5WORLDFP13FOBJECT_TABLEi);
+void WORLD::SetKeyObject(FOBJECT_TABLE* tbl, int loop)
+{
+    FOBJECT2* fp;
+    int i;
+    int x;
+    int y;
+    int cnt;
+    int idx;
+    FOBJECT_INFO_TABLE* ptr;
+
+    cnt = 0;
+    for (i = 0; i < loop; i++) {
+        ptr = tbl->p;
+        idx = fieldrand(tbl->num);
+        ptr += idx;
+        while (1) {
+            x = fieldrand(40 - ptr->w);
+            y = fieldrand(40 - ptr->h);
+            if ((ptr->flat & 2) || (ptr->flat & 4)) {
+                if (!field->CheckMount(x, y, x + ptr->w, y + ptr->h) && !field->CheckArea(x, y, x + ptr->w, y + ptr->h)) {
+                    break;
+                }
+            }
+            else if (ptr->flat & 8) {
+                if (!field->CheckMount(x, y, x + ptr->w, y + ptr->h) && !field->CheckAreaHeight(x, y, ptr->w, ptr->h)
+                    && !field->CheckArea(x, y, x + ptr->w, y + ptr->h)) {
+                    break;
+                }
+            }
+            else if (!field->CheckArea(x, y, x + ptr->w, y + ptr->h)) {
+                break;
+            }
+            cnt++;
+            if (cnt == 300) {
+                return;
+            }
+        }
+        if (ptr->flat & 2) {
+            field->Flat(x, y, ptr->w * 3, ptr->h * 3);
+            field->Hide(x, y, ptr->w, ptr->h);
+        }
+        fp = new FOBJECT2;
+        fp->type = 1;
+        fp->idx = idx;
+        fp->SetPosition2(x, y, ptr->w, ptr->h, field, ccs, ptr->clumpname, ptr->anmname);
+        fp->wp[2] = GetHeight(fp->wp[0], fp->wp[1]);
+        if (ptr->flat & 2) {
+            fp->wp[2] = 0.0f;
+        }
+        fobj2[KeyObjNum] = fp;
+        KeyObjNum++;
+    }
+}
+void WORLD::SetSubObject(FOBJECT_TABLE* tbl, int loop)
+{
+    FOBJECT2* fp;
+    int i;
+    int x;
+    int y;
+    int cnt;
+    int idx;
+    FOBJECT_INFO_TABLE* ptr;
+
+    cnt = 0;
+    for (i = 0; i < loop; i++) {
+        ptr = tbl->p;
+        idx = fieldrand(tbl->num);
+        ptr += idx;
+        while (1) {
+            x = fieldrand(40 - ptr->w);
+            y = fieldrand(40 - ptr->h);
+            if ((ptr->flat & 2) || (ptr->flat & 4)) {
+                if (!field->CheckMount(x, y, x + ptr->w, y + ptr->h) && !field->CheckArea(x, y, x + ptr->w, y + ptr->h)) {
+                    break;
+                }
+            }
+            else if (ptr->flat & 8) {
+                if (!field->CheckMount(x, y, x + ptr->w, y + ptr->h) && !field->CheckAreaHeight(x, y, ptr->w, ptr->h)
+                    && !field->CheckArea(x, y, x + ptr->w, y + ptr->h)) {
+                    break;
+                }
+            }
+            else if (!field->CheckArea(x, y, x + ptr->w, y + ptr->h)) {
+                break;
+            }
+            cnt++;
+            if (cnt == 300) {
+                return;
+            }
+        }
+        if ((ptr->flat & 2) || (ptr->flat & 4)) {
+            field->Hide(x, y, ptr->w, ptr->h);
+            field->Flat(x, y, ptr->w * 3, ptr->h * 3);
+        }
+        fp = new FOBJECT2;
+        fp->type = 2;
+        fp->idx = idx;
+        fp->SetPosition2(x, y, ptr->w, ptr->h, field, ccs, ptr->clumpname, ptr->anmname);
+        fp->wp[2] = GetHeight(fp->wp[0], fp->wp[1]);
+        if ((ptr->flat & 2) || (ptr->flat & 4)) {
+            fp->wp[2] = 0.0f;
+        }
+        fobj2[KeyObjNum] = fp;
+        KeyObjNum++;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetLake__5WORLDFP13FOBJECT_TABLE);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetBaseObject__5WORLDFP13FOBJECT_TABLEi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetTreeObject__5WORLDFP13FOBJECT_TABLEi);
+void WORLD::SetBaseObject(FOBJECT_TABLE* tbl, int loop)
+{
+    FOBJECT* fp;
+    int i;
+    int x;
+    int y;
+    int cnt;
+    int idx;
+    FOBJECT_INFO_TABLE* ptr;
+
+    cnt = 0;
+    for (i = 0; i < loop; i++) {
+        ptr = tbl->p;
+        idx = fieldrand(tbl->num);
+        ptr += idx;
+        while (1) {
+            x = fieldrand(40 - ptr->w);
+            y = fieldrand(40 - ptr->h);
+            if ((ptr->flat & 2) || (ptr->flat & 4)) {
+                if (!field->CheckMount(x, y, x + ptr->w, y + ptr->h) && !field->CheckArea(x, y, x + ptr->w, y + ptr->h)) {
+                    break;
+                }
+            }
+            else if (ptr->flat & 8) {
+                if (!field->CheckMount(x, y, x + ptr->w, y + ptr->h) && !field->CheckAreaHeight(x, y, ptr->w, ptr->h)
+                    && !field->CheckArea(x, y, x + ptr->w, y + ptr->h)) {
+                    break;
+                }
+            }
+            else if (!field->CheckArea(x, y, x + ptr->w, y + ptr->h)) {
+                break;
+            }
+            cnt++;
+            if (cnt == 300) {
+                return;
+            }
+        }
+        if (ptr->flat & 2) {
+            field->Flat(x, y, ptr->w * 3, ptr->h * 3);
+            field->Hide(x, y, ptr->w, ptr->h);
+        }
+        fp = new FOBJECT;
+        fp->type = 3;
+        fp->idx = idx;
+        fp->SetPosition2(x, y, ptr->w, ptr->h, field, ccs, ptr->clumpname, ptr->anmname);
+        fp->wp[2] = GetHeight(fp->wp[0], fp->wp[1]);
+        if (ptr->flat & 2) {
+            fp->wp[2] = 0.0f;
+        }
+        fobj[x][y] = fp;
+    }
+}
+void WORLD::SetTreeObject(FOBJECT_TABLE* tbl, int loop)
+{
+    FOBJECT* fp;
+    int i;
+    int x;
+    int y;
+    int cnt;
+    int idx;
+    FOBJECT_INFO_TABLE* ptr;
+
+    cnt = 0;
+    for (i = 0; i < loop; i++) {
+        ptr = tbl->p;
+        idx = fieldrand(tbl->num);
+        ptr += idx;
+        while (1) {
+            x = fieldrand(40 - ptr->w);
+            y = fieldrand(40 - ptr->h);
+            if ((ptr->flat & 2) || (ptr->flat & 4)) {
+                if (!field->CheckMount(x, y, x + ptr->w, y + ptr->h) && !field->CheckArea(x, y, x + ptr->w, y + ptr->h)) {
+                    break;
+                }
+            }
+            else if (ptr->flat & 8) {
+                if (!field->CheckMount(x, y, x + ptr->w, y + ptr->h) && !field->CheckAreaHeight(x, y, ptr->w, ptr->h)
+                    && !field->CheckArea(x, y, x + ptr->w, y + ptr->h)) {
+                    break;
+                }
+            }
+            else if (!field->CheckArea(x, y, x + ptr->w, y + ptr->h)) {
+                break;
+            }
+            cnt++;
+            if (cnt == 300) {
+                return;
+            }
+        }
+        if (ptr->flat & 2) {
+            field->Flat(x, y, ptr->w * 3, ptr->h * 3);
+            field->Hide(x, y, ptr->w, ptr->h);
+        }
+        fp = new FOBJECT;
+        fp->type = 4;
+        fp->idx = idx;
+        fp->SetPosition2(x, y, ptr->w, ptr->h, field, ccs, ptr->clumpname, ptr->anmname);
+        fp->wp[2] = GetHeight(fp->wp[0], fp->wp[1]);
+        if (ptr->flat & 2) {
+            fp->wp[2] = 0.0f;
+        }
+        fobj[x][y] = fp;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetTreeObject_B__5WORLDFP13FOBJECT_TABLEi);
 void WORLD::SetHackFlag(int f)
 {
