@@ -1,4 +1,5 @@
 #define CCSAVEDATA_TRADE_COUNT
+#define CCSCFADE_FADE_DEFAULTS
 #include "include_asm.h"
 #include "source/book.h"
 #include "source/enetable.h"
@@ -8,7 +9,11 @@
 #include "source/mother.h"
 #include "source/sndlib.h"
 #include "source/spcchar.h"
+#include "source/stream.h"
 #include "system/fade.h"
+#include "system/libcc3d.h"
+#include "system/libcc3d_eff.h"
+#include "system/libccs.h"
 #include "system/syslayer_ctor.h"
 #include "system/sysview.h"
 #include "system/system.h"
@@ -629,7 +634,6 @@ BOOKITEM Book82Item[2] = {
 };
 ccMsgData BookHelp30 = { 0x100, 0 };
 ccMsgData BookHelp40 = { 0x100, 0 };
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit5345);
 
 // Inferred inline APIs; the names are ours.
 static inline int IsNpcEntered(ccEntryCtrl* ctrl, int id)
@@ -981,6 +985,7 @@ BOOK::BOOK(int t)
     SetLayer(win, ccMenu->menuLayer);
     win->SetType(1);
     buttonLayer = new ccLayer(0xF3, 0);
+    // FAKEMATCH: the scoped values keep retail's float argument order.
     {
         ccLayer* layer = buttonLayer;
         float x = 0.0f;
@@ -3357,12 +3362,127 @@ void ccThBookDelete(void*)
     delete book;
     book = 0;
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit5337_6A4F90);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit5338);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit5339);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit5340);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit5341);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit5342);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit5343);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit5344_6A5000);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", ccThBook__FPv);
+// Inferred inline APIs; the names are ours.
+static inline int GetParam(ccTscb* t, int i)
+{
+    return t->param[i];
+}
+
+static inline void SetParam(ccTscb* t, int i, int v)
+{
+    t->param[i] = v;
+}
+
+static inline void SetBgColor(ccSystem* sys, unsigned int color)
+{
+    sys->bgColor = color;
+    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
+}
+
+// One frame of the open book: draw, hand out rewards, then read the pad.
+static inline void BookMain(BOOK* b)
+{
+    b->Draw();
+    b->CheckItemGet();
+    if (!b->cancelFlag) {
+        b->PadControl();
+    }
+    else if (ccSys->pad[0].push & saveData->assignPADcancel) {
+        b->cancelFlag = 1;
+    }
+    else {
+        b->cancelFlag = 0;
+    }
+}
+
+// Ryu Book thread: plays the book's opening stream, then runs the book until it is closed.
+// param[0] is the book number and param[1] reports progress to the item menu.
+void ccThBook(void* data)
+{
+    unsigned int bgcol;
+    ccScFade* fd;
+    int fn;
+    ccTscb* tsm;
+    int streamNum;
+    ccTscb* tsmStrm;
+    ccStream* ccs;
+
+    tsm = (ccTscb*)data;
+    tsm->name = "BOOK";
+    tsm->func = ccThBookDelete;
+    tsm->tmng = 0;
+    tsm->Breath(1);
+    streamNum = tsm->param[0] + 112;
+    fd = ccMenu->menuFade;
+    // FAKEMATCH: the scoped values keep retail's float argument order.
+    {
+        float origin = 0.0f;
+        float height = 448.0f;
+
+        fn = fd->EntryFade(12, 0, 0x80000000, origin, origin, 512.0f, height);
+    }
+    while (fd->CheckFade(fn)) {
+        ccBreathThread(1);
+    }
+    ccMenu->StillOff();
+    tsm->param[1] = 2;
+    bgcol = ccSys->bgColor;
+    SetBgColor(ccSys, 0);
+    ccBreathThread(2);
+    fd->DeleteFade(fn);
+    tsmStrm = ccStartThread((void (*)(void*))ccThExecuteStream, 0x41, 0x800);
+    SetParam(tsmStrm, 0, streamNum);
+    ccBreathThread(2);
+    while ((ccs = ccGetStreamAdrs()) == 0) {
+        ccBreathThread(1);
+    }
+    while (!(ccs->state & 8)) {
+        ccBreathThread(1);
+    }
+    if (tsm->param[0] > 0) {
+        // Each later book recolours the shared cover texture.
+        char* clutname[8] = {
+            "CLT_x800bac1",
+            "CLT_x800bac1c1",
+            "CLT_x800bac1c2",
+            "CLT_x800bac1c3",
+            "CLT_x800bac1c4",
+            "CLT_x800bac1c8",
+            "CLT_x800bac1c6",
+            "CLT_x800bac1c7",
+        };
+        ccStream* ccsc = ccStream::GetCCSAdrs("str8800e");
+        ccClutChunk* clut = (ccClutChunk*)ccsc->GetChunkAdrsF(clutname[tsm->param[0]], 0);
+        ccMaterial* mat = (ccMaterial*)ccsc->GetSubstAdrsF("MAT_clut", 0);
+
+        mat->tex.clutChunk = clut;
+    }
+    for (;;) {
+        if (GetParam(tsmStrm, 0) == -1) {
+            break;
+        }
+        ccBreathThread(1);
+    }
+    // FAKEMATCH: the scoped values keep retail's float argument order.
+    {
+        float height = 448.0f;
+        float origin = 0.0f;
+
+        fd->EntryFlash(12, 0x80608080, origin, origin, 512.0f, height);
+    }
+    ccDeleteThread(tsmStrm);
+    SetBgColor(ccSys, bgcol & 0xFFFFFF);
+    tsm->param[1] = 1;
+    ccMenu->StillOn();
+    book = new BOOK(GetParam(tsm, 0));
+    ccSeOn(0x62);
+    while (!book->exit) {
+        tsm->Breath(1);
+        BookMain(book);
+    }
+    ccSeOn(0x13);
+    tsm->param[1] = 0;
+    for (;;) {
+        tsm->Breath(1);
+    }
+}
