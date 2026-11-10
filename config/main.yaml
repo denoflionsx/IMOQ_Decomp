@@ -374,8 +374,8 @@ segments:
   - {start: 0x23e810, type: data, name: source/menumsg, linker_entry: false}
   - {start: auto, type: o, name: src/source/menumsg.cpp, section: .data, linker_section_order: .data}
   - [0x23ef80, .data, source/particle]
-  - [0x23f230, data, source/effect]
-  - [0x243850, data, source/ptcltbl]
+  - [0x23f230, .data, source/effect]
+  - [0x240220, data, source/ptcltbl]
   - [0x2450f0, data, source/evWav2]
   - [0x2457f0, data, source/tradelst]
   - [0x248410, .data, source/calc]

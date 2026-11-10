@@ -203,9 +203,10 @@ extern ccEffectCtrl* effcStr;
 extern ccChar* effAttributeGuardEntry[20];
 extern int strEffectStopFlag;
 extern ccLayer* effSBL;
+extern ccClutChunk* WoodClt1;
+extern ccClutChunk* WoodClt2;
 
 extern ccParticleGeneratorParam particleGeneratorTbl[];
-extern int effDungeonEntranceColor[7];
 extern ccParticleGenerator ccpgSmoke;
 
 static inline void ZeroVector(float* v)
@@ -263,6 +264,61 @@ ccEffect* effBoneFragment(float* p, float* d, float v, float r, int n, int c);
 ccSkillParam* ccGetSkillParam(int id);
 ccEffect* effHeal(ccChar* target, int level);
 ccEffect* effSkillStart(ccChar* tp, ccSkillParam* skp, int item, int sw);
+
+static float oneVector[4] = { 1.0f, 1.0f, 1.0f, 0.0f };
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", effectTbl);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", effectTbl2);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", effectStrTbl);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", ccpffpSmoke1);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", ccpffpSmoke2);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", ccpffpSmoke3);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", ccpffpSmoke4);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", skillTornadeSmokePFF1);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", skillTornadeSmokePFF2);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", skillTornadeSmokePFF3);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", skillThunderEff);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", skillThunderEff2);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", tt10Tbl);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", tt20Tbl);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", tt30Tbl);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", tt40Tbl);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", tornadeThunderTbl);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", tableAbilityUpS1);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", tableAbilityUpS2);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", tableAbilityUpS3);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", tableAbilityUpS4);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", tableAbilityDownS1);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", tableAbilityDownS2);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", tableAbilityDownS3);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", hitPhotonDummyF1);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", hitPhotonDummyF2);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1810);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1811);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1812);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1813);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1860);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1861);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1862);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1863);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1868);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1869);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1870);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1871);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1872);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1881);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1882);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1883);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1884);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1885);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit2357);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit2358);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit2359);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit2360);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit2584);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit2594);
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit3610);
+int effDungeonEntranceColor[7] = { -1, 0x66, 0x67, 0x68, 0x69, 0x6A, 0x6B };
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit6449);
 
 INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1013_374560);
 INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1014_374570);
@@ -974,7 +1030,45 @@ int effSmokeN(float* pos, float* speed, float scale, int life, int id, unsigned 
 }
 
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", ccEffPawSmoke__FP6ccCharf);
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effIceRock__FPfPfffi);
+ccEffect* effIceRock(float* p, float* r, float v, float s, int n)
+{
+    ccEffect* eff;
+    float a[4];
+    float scale[4];
+    float m[4][4];
+    int rn;
+    int i;
+
+    scale[0] = scale[1] = scale[2] = s;
+    scale[3] = 1.0f;
+    for (i = 0; i < n; i++) {
+        rn = rand() >> 3;
+        a[0] = 0.0f;
+        a[1] = DEG2RAD((rn << 8) & 0xFC00);
+        a[2] = DEG2RAD((rn & 0xF00) + 0x1000);
+        sceVu0UnitMatrix(m);
+        sceVu0RotMatrix(m, m, a);
+        ClearVector(a);
+        a[1] = -1.0f;
+        sceVu0ApplyMatrix(a, m, a);
+        sceVu0UnitMatrix(m);
+        sceVu0RotMatrix(m, m, r);
+        sceVu0ApplyMatrix(a, m, a);
+        eff = effc->NewEffect(rn % 4 + 15, 0);
+        if (eff) {
+            eff->lifeTime = 90;
+            sceVu0CopyVector(eff->pos, p);
+            sceVu0CopyVector(eff->scale, scale);
+            sceVu0ScaleVector(eff->speed, a, v * ((100.0f - (rn >> 8) % 50) / 100.0f));
+            eff->speed[2] *= 0.6f;
+            eff->velocity = v;
+            eff->rotSpeed[0] = (rn >> 4) & 0xF00;
+            eff->rotSpeed[2] = (rn >> 8) & 0xF00;
+            static_cast<ccClump*>(eff->effPtr)->SetFogSw(1);
+        }
+    }
+    return eff;
+}
 int effOpenBox(float* pos)
 {
     ccParticleGenerator* gp = new ccParticleGenerator(&particleGeneratorTbl[94], 0, 0, 0, 0);
@@ -1066,10 +1160,198 @@ ccEffect* effVirusCrystal(float* pos)
     return eff;
 }
 
+#ifdef NON_MATCHING
+// Retail colors the clut flag before the direction and count parameters.
+ccEffect* effWoodFragment(float* p, float* d, float v, float r, int n, int c)
+{
+    ccEffect* eff;
+    float a[4];
+    float m[4][4];
+    int rn;
+    int i;
+
+    for (i = 0; i < n; i++) {
+        rn = rand() >> 3;
+        a[0] = 0.0f;
+        a[1] = DEG2RAD((rn << 8) & 0xFC00);
+        a[2] = DEG2RAD(rn % 0x3000 + 0x1000);
+        sceVu0UnitMatrix(m);
+        sceVu0RotMatrix(m, m, a);
+        ClearVector(a);
+        a[1] = -1.0f;
+        sceVu0ApplyMatrix(a, m, a);
+        sceVu0UnitMatrix(m);
+        sceVu0RotMatrix(m, m, d);
+        sceVu0ApplyMatrix(a, m, a);
+        eff = effc->NewEffect((rn & 0xF) % 3 + 0x19, 0);
+        if (eff) {
+            sceVu0ScaleVector(eff->speed, a, v * ((100.0f - (rn >> 8) % 50) / 100.0f));
+            eff->velocity = v;
+            eff->rotSpeed[0] = (rn >> 4) & 0x3C00;
+            eff->rotSpeed[2] = (rn >> 8) & 0x3C00;
+            eff->rot[0] += DEG2RAD(eff->rotSpeed[0] * 3);
+            eff->rot[2] += DEG2RAD(eff->rotSpeed[2] * 3);
+            sceVu0Normalize(a, eff->speed);
+            sceVu0ScaleVector(a, a, r * ((100.0f - (rn >> 16) % 50) / 100.0f));
+            sceVu0AddVector(a, a, p);
+            eff->lifeTime = 90;
+            sceVu0CopyVector(eff->pos, a);
+            if (c) {
+                static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
+                static_cast<ccClump*>(eff->effPtr)->ChangeClut(WoodClt2, WoodClt1);
+            }
+        }
+    }
+    return eff;
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", effWoodFragment__FPfPfffii);
+#endif
+
+#ifdef NON_MATCHING
+// Retail colors the clut flag before the direction and count parameters.
+ccEffect* effEggshellFragment(float* p, float* d, float v, float r, int n, int c)
+{
+    ccEffect* eff;
+    float a[4];
+    float m[4][4];
+    int rn;
+    int i;
+
+    for (i = 0; i < n; i++) {
+        rn = rand() >> 3;
+        a[0] = 0.0f;
+        a[1] = DEG2RAD((rn << 8) & 0xFC00);
+        a[2] = DEG2RAD(rn % 0x3000 + 0x1000);
+        sceVu0UnitMatrix(m);
+        sceVu0RotMatrix(m, m, a);
+        ClearVector(a);
+        a[1] = -1.0f;
+        sceVu0ApplyMatrix(a, m, a);
+        sceVu0UnitMatrix(m);
+        sceVu0RotMatrix(m, m, d);
+        sceVu0ApplyMatrix(a, m, a);
+        eff = effc->NewEffect((rn & 0xF) % 3 + 0x8a, 0);
+        if (eff) {
+            sceVu0ScaleVector(eff->speed, a, v * ((100.0f - (rn >> 8) % 50) / 100.0f));
+            eff->velocity = v;
+            eff->rotSpeed[0] = (rn >> 4) & 0x3C00;
+            eff->rotSpeed[2] = (rn >> 8) & 0x3C00;
+            eff->rot[0] += DEG2RAD(eff->rotSpeed[0] * 3);
+            eff->rot[2] += DEG2RAD(eff->rotSpeed[2] * 3);
+            sceVu0Normalize(a, eff->speed);
+            sceVu0ScaleVector(a, a, r * ((100.0f - (rn >> 16) % 50) / 100.0f));
+            sceVu0AddVector(a, a, p);
+            eff->lifeTime = 90;
+            sceVu0CopyVector(eff->pos, a);
+            if (c) {
+                static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
+                static_cast<ccClump*>(eff->effPtr)->ChangeClut(WoodClt2, WoodClt1);
+            }
+        }
+    }
+    return eff;
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", effEggshellFragment__FPfPfffii);
+#endif
+
+#ifdef NON_MATCHING
+// Retail colors the clut flag before the direction and count parameters.
+ccEffect* effPotFragment(float* p, float* d, float v, float r, int n, int c)
+{
+    ccEffect* eff;
+    float a[4];
+    float m[4][4];
+    int rn;
+    int i;
+
+    for (i = 0; i < n; i++) {
+        rn = rand() >> 3;
+        a[0] = 0.0f;
+        a[1] = DEG2RAD((rn << 8) & 0xFC00);
+        a[2] = DEG2RAD(rn % 0x3000 + 0x1000);
+        sceVu0UnitMatrix(m);
+        sceVu0RotMatrix(m, m, a);
+        ClearVector(a);
+        a[1] = -1.0f;
+        sceVu0ApplyMatrix(a, m, a);
+        sceVu0UnitMatrix(m);
+        sceVu0RotMatrix(m, m, d);
+        sceVu0ApplyMatrix(a, m, a);
+        eff = effc->NewEffect((rn & 0xF) % 3 + 0x8e, 0);
+        if (eff) {
+            sceVu0ScaleVector(eff->speed, a, v * ((100.0f - (rn >> 8) % 50) / 100.0f));
+            eff->velocity = v;
+            eff->rotSpeed[0] = (rn >> 4) & 0x3C00;
+            eff->rotSpeed[2] = (rn >> 8) & 0x3C00;
+            eff->rot[0] += DEG2RAD(eff->rotSpeed[0] * 3);
+            eff->rot[2] += DEG2RAD(eff->rotSpeed[2] * 3);
+            sceVu0Normalize(a, eff->speed);
+            sceVu0ScaleVector(a, a, r * ((100.0f - (rn >> 16) % 50) / 100.0f));
+            sceVu0AddVector(a, a, p);
+            eff->lifeTime = 90;
+            sceVu0CopyVector(eff->pos, a);
+            if (c) {
+                static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
+                static_cast<ccClump*>(eff->effPtr)->ChangeClut(WoodClt2, WoodClt1);
+            }
+        }
+    }
+    return eff;
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", effPotFragment__FPfPfffii);
+#endif
+
+#ifdef NON_MATCHING
+// Retail colors the clut flag before the direction and count parameters.
+ccEffect* effBoneFragment(float* p, float* d, float v, float r, int n, int c)
+{
+    ccEffect* eff;
+    float a[4];
+    float m[4][4];
+    int rn;
+    int i;
+
+    for (i = 0; i < n; i++) {
+        rn = rand() >> 3;
+        a[0] = 0.0f;
+        a[1] = DEG2RAD((rn << 8) & 0xFC00);
+        a[2] = DEG2RAD(rn % 0x3000 + 0x1000);
+        sceVu0UnitMatrix(m);
+        sceVu0RotMatrix(m, m, a);
+        ClearVector(a);
+        a[1] = -1.0f;
+        sceVu0ApplyMatrix(a, m, a);
+        sceVu0UnitMatrix(m);
+        sceVu0RotMatrix(m, m, d);
+        sceVu0ApplyMatrix(a, m, a);
+        eff = effc->NewEffect((rn & 0xF) % 3 + 0x92, 0);
+        if (eff) {
+            sceVu0ScaleVector(eff->speed, a, v * ((100.0f - (rn >> 8) % 50) / 100.0f));
+            eff->velocity = v;
+            eff->rotSpeed[0] = (rn >> 4) & 0x3C00;
+            eff->rotSpeed[2] = (rn >> 8) & 0x3C00;
+            eff->rot[0] += DEG2RAD(eff->rotSpeed[0] * 3);
+            eff->rot[2] += DEG2RAD(eff->rotSpeed[2] * 3);
+            sceVu0Normalize(a, eff->speed);
+            sceVu0ScaleVector(a, a, r * ((100.0f - (rn >> 16) % 50) / 100.0f));
+            sceVu0AddVector(a, a, p);
+            eff->lifeTime = 90;
+            sceVu0CopyVector(eff->pos, a);
+            if (c) {
+                static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
+                static_cast<ccClump*>(eff->effPtr)->ChangeClut(WoodClt2, WoodClt1);
+            }
+        }
+    }
+    return eff;
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", effBoneFragment__FPfPfffii);
+#endif
+
 #pragma opt_propagation off
 int effCrushBarrel(float* p, int c)
 {
@@ -1317,7 +1599,44 @@ ccEffect* effSkillTornadeRings(ccChar* tp, int atr, int level)
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", effSkillTornadeRingsPos__FPfii);
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", effSkillTornadeRingsPos__FPfPfii);
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", effSkillTornadeSmoke__FPfPfii);
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effDarkSmoke__FPfPffi);
+ccEffect* effDarkSmoke(float* p, float* r, float v, int n)
+{
+    ccEffect* eff;
+    ccParticleGenerator* gp;
+    float a[4];
+    float m[4][4];
+    int rn;
+    int i;
+
+    for (i = 0; i < n; i++) {
+        rn = rand() >> 3;
+        a[0] = 0.0f;
+        a[1] = DEG2RAD((rn << 8) & 0xFC00);
+        a[2] = DEG2RAD((rn & 0xF00) + 0x1000);
+        sceVu0UnitMatrix(m);
+        sceVu0RotMatrix(m, m, a);
+        ClearVector(a);
+        a[1] = -1.0f;
+        sceVu0ApplyMatrix(a, m, a);
+        sceVu0UnitMatrix(m);
+        sceVu0RotMatrix(m, m, r);
+        sceVu0ApplyMatrix(a, m, a);
+        eff = effc->NewEffect(-15, 0);
+        if (eff) {
+            eff->lifeTime = 60;
+            sceVu0CopyVector(eff->pos, p);
+            sceVu0ScaleVector(eff->speed, a, v * ((100.0f - (rn >> 8) % 50) / 100.0f));
+            eff->velocity = v;
+            eff->rotSpeed[0] = (rn >> 4) & 0xF000;
+            eff->rotSpeed[2] = (rn >> 8) & 0xF000;
+            gp = new ccParticleGenerator(&particleGeneratorTbl[189], 0, 0, 0, 0);
+            gp->pTexMod = 0x1F;
+            SetSyncPos(gp, eff->pos);
+            startParticleGenerator(gp);
+        }
+    }
+    return eff;
+}
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", effRadiateSomething__FPfPffii);
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", effRadiateSomething2__FPfPffii);
 void effSkillTornadeObjectPos(float* tpos, float* v, int atr, int level)
@@ -1397,11 +1716,219 @@ ccEffect* effSkillChargeObject(ccChar* tp, int atr, int lvl)
 }
 
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", effSkillChargeObj__FP6ccCharfiPii);
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effSmokeIce__FPfPfffi);
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effSmokeSparks__FPfPfffi);
+ccEffect* effSmokeIce(float* p, float* r, float v, float s, int n)
+{
+    ccEffect* eff;
+    ccParticleGenerator* gp;
+    float a[4];
+    float m[4][4];
+    int rn;
+    int i;
+    float x;
+
+    for (i = 0; i < n; i++) {
+        rn = rand() >> 3;
+        a[0] = 0.0f;
+        a[1] = DEG2RAD((rn << 8) & 0xFC00);
+        a[2] = DEG2RAD((rn & 0xF00) + 0x1000);
+        sceVu0UnitMatrix(m);
+        sceVu0RotMatrix(m, m, a);
+        ClearVector(a);
+        a[1] = -1.0f;
+        sceVu0ApplyMatrix(a, m, a);
+        sceVu0UnitMatrix(m);
+        sceVu0RotMatrix(m, m, r);
+        sceVu0ApplyMatrix(a, m, a);
+        eff = effc->NewEffect((rn & 0xF) % 3 + 0x7A, 0);
+        if (eff) {
+            eff->lifeTime = 60;
+            sceVu0CopyVector(eff->pos, p);
+            x = (100.0f - (rn >> 8) % 50) / 100.0f;
+            sceVu0ScaleVector(eff->scale, oneVector, s * x);
+            x = (100.0f - (rn >> 8) % 50) / 100.0f;
+            sceVu0ScaleVector(eff->speed, a, v * x);
+            eff->velocity = v * x;
+            eff->rotSpeed[0] = (rn >> 4) & 0xF000;
+            eff->rotSpeed[2] = (rn >> 8) & 0xF000;
+            static_cast<ccClump*>(eff->effPtr)->SetFogSw(1);
+            gp = new ccParticleGenerator(&particleGeneratorTbl[85], 0, 0, 0, 0);
+            SetSyncPos(gp, eff->pos);
+            gp->pTexMod = 0x6E;
+            startParticleGenerator(gp);
+        }
+    }
+    return eff;
+}
+
+ccEffect* effSmokeSparks(float* p, float* r, float v, float s, int n)
+{
+    ccEffect* eff;
+    ccParticleGenerator* gp;
+    float a[4];
+    float m[4][4];
+    int rn;
+    int i;
+    float x;
+
+    for (i = 0; i < n; i++) {
+        rn = rand() >> 3;
+        a[0] = 0.0f;
+        a[1] = DEG2RAD((rn << 8) & 0xFC00);
+        a[2] = DEG2RAD((rn & 0xF00) + 0x1000);
+        sceVu0UnitMatrix(m);
+        sceVu0RotMatrix(m, m, a);
+        ClearVector(a);
+        a[1] = -1.0f;
+        sceVu0ApplyMatrix(a, m, a);
+        sceVu0UnitMatrix(m);
+        sceVu0RotMatrix(m, m, r);
+        sceVu0ApplyMatrix(a, m, a);
+        eff = effc->NewEffect(0x7E, 0);
+        if (eff) {
+            eff->lifeTime = 60;
+            sceVu0CopyVector(eff->pos, p);
+            x = (100.0f - (rn >> 8) % 50) / 100.0f;
+            sceVu0ScaleVector(eff->scale, oneVector, s * x);
+            x = (100.0f - (rn >> 8) % 50) / 100.0f;
+            sceVu0ScaleVector(eff->speed, a, v * x);
+            eff->velocity = v * x;
+            eff->rotSpeed[0] = (rn >> 4) & 0xF000;
+            eff->rotSpeed[2] = (rn >> 8) & 0xF000;
+            gp = new ccParticleGenerator(&particleGeneratorTbl[85], 0, 0, 0, 0);
+            SetSyncPos(gp, eff->pos);
+            gp->pTexMod = 0x97;
+            startParticleGenerator(gp);
+        }
+    }
+    return eff;
+}
+#ifdef NON_MATCHING
+// Retail colors the loop and parameter registers in a different order.
+ccEffect* effSmokeLeaf(float* p, float* r, float v, float s, int n)
+{
+    ccEffect* eff;
+    ccParticleGenerator* gp;
+    float a[4];
+    float m[4][4];
+    int rn;
+    int i;
+    float x;
+
+    for (i = 0; i < n; i++) {
+        rn = rand() >> 3;
+        a[0] = 0.0f;
+        a[1] = DEG2RAD((rn << 8) & 0xFC00);
+        a[2] = DEG2RAD((rn & 0xF00) + 0x1000);
+        sceVu0UnitMatrix(m);
+        sceVu0RotMatrix(m, m, a);
+        ClearVector(a);
+        a[1] = -1.0f;
+        sceVu0ApplyMatrix(a, m, a);
+        sceVu0UnitMatrix(m);
+        sceVu0RotMatrix(m, m, r);
+        sceVu0ApplyMatrix(a, m, a);
+        eff = effc->NewEffect(0x7F, 0);
+        if (eff) {
+            eff->lifeTime = 60;
+            sceVu0CopyVector(eff->pos, p);
+            x = (100.0f - (rn >> 8) % 50) / 100.0f;
+            sceVu0ScaleVector(eff->scale, oneVector, s * x);
+            x = (100.0f - (rn >> 8) % 50) / 100.0f;
+            sceVu0ScaleVector(eff->speed, a, v * x);
+            eff->velocity = v * x;
+            ccEff* tex = static_cast<ccEff*>(eff->effPtr);
+            tex->rotate = DEG2RAD((rand() >> 3) & 0xF100);
+            tex->SetPrim((tex->GetPrim() & ~0x20) | 0x20);
+            gp = new ccParticleGenerator(&particleGeneratorTbl[85], 0, 0, 0, 0);
+            SetSyncPos(gp, eff->pos);
+            gp->pTexMod = 1;
+            startParticleGenerator(gp);
+        }
+    }
+    return eff;
+}
+#else
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", effSmokeLeaf__FPfPfffi);
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effSmokeElectric__FPfPfffi);
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effSmokeSmoke__FPfPfffi);
+#endif
+ccEffect* effSmokeElectric(float* p, float* r, float v, float s, int n)
+{
+    ccEffect* eff;
+    float a[4];
+    float m[4][4];
+    int rn;
+    int i;
+    float x;
+
+    for (i = 0; i < n; i++) {
+        rn = rand() >> 3;
+        a[0] = 0.0f;
+        a[1] = DEG2RAD((rn << 8) & 0xFC00);
+        a[2] = DEG2RAD((rn & 0xF00) + 0x1000);
+        sceVu0UnitMatrix(m);
+        sceVu0RotMatrix(m, m, a);
+        ClearVector(a);
+        a[1] = -1.0f;
+        sceVu0ApplyMatrix(a, m, a);
+        sceVu0UnitMatrix(m);
+        sceVu0RotMatrix(m, m, r);
+        sceVu0ApplyMatrix(a, m, a);
+        eff = effc->NewEffect(0x80, 0);
+        if (eff) {
+            eff->lifeTime = 60;
+            sceVu0CopyVector(eff->pos, p);
+            x = (100.0f - (rn >> 8) % 50) / 100.0f;
+            sceVu0ScaleVector(eff->scale, oneVector, s * x);
+            x = (100.0f - (rn >> 8) % 50) / 100.0f;
+            sceVu0ScaleVector(eff->speed, a, v * x);
+            eff->velocity = v * x;
+            eff->rotSpeed[0] = (rn >> 4) & 0xF000;
+            eff->rotSpeed[2] = (rn >> 8) & 0xF000;
+        }
+    }
+    return eff;
+}
+ccEffect* effSmokeSmoke(float* p, float* r, float v, float s, int n)
+{
+    ccEffect* eff;
+    ccParticleGenerator* gp;
+    float a[4];
+    float m[4][4];
+    int rn;
+    int i;
+    float x;
+
+    for (i = 0; i < n; i++) {
+        rn = rand() >> 3;
+        a[0] = 0.0f;
+        a[1] = DEG2RAD((rn << 8) & 0xFC00);
+        a[2] = DEG2RAD((rn & 0xF00) + 0x1000);
+        sceVu0UnitMatrix(m);
+        sceVu0RotMatrix(m, m, a);
+        ClearVector(a);
+        a[1] = -1.0f;
+        sceVu0ApplyMatrix(a, m, a);
+        sceVu0UnitMatrix(m);
+        sceVu0RotMatrix(m, m, r);
+        sceVu0ApplyMatrix(a, m, a);
+        eff = effc->NewEffect(0x81, 0);
+        if (eff) {
+            eff->lifeTime = 60;
+            sceVu0CopyVector(eff->pos, p);
+            x = (100.0f - (rn >> 8) % 50) / 100.0f;
+            sceVu0ScaleVector(eff->scale, oneVector, s * x);
+            x = (100.0f - (rn >> 8) % 50) / 100.0f;
+            sceVu0ScaleVector(eff->speed, a, v * x);
+            eff->velocity = v * x;
+            eff->rotSpeed[0] = (rn >> 4) & 0xF000;
+            eff->rotSpeed[2] = (rn >> 8) & 0xF000;
+            gp = new ccParticleGenerator(&particleGeneratorTbl[85], 0, 0, 0, 0);
+            SetSyncPos(gp, eff->pos);
+            gp->pTexMod = 0x1F;
+            startParticleGenerator(gp);
+        }
+    }
+    return eff;
+}
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", effAbilityUp__FP6ccChari);
 INCLUDE_ASM("asm/main/nonmatchings/source/effect", effAbilityDown__FP6ccChari);
 int checkEffAbilityColor(int ab)
