@@ -3062,7 +3062,7 @@ recovery before claiming shiftability.
 ### Stream demo integration
 
 `source/strdemo.cpp` reconstructs all 39 native bodies. Its partial integration
-links 21 compiler-exact functions and retains 18 guarded drafts. Compiler-only
+links 24 compiler-exact functions and retains 15 guarded drafts. Compiler-only
 and mwccgap placeholder comparisons independently preserve those matches.
 The scene wrappers share particle, noise, blur, shade, fade, and reversal controls.
 Their inferred inline APIs, including `ccObjPartCreate0580::Create`, retain the
@@ -3094,8 +3094,8 @@ its backward-search test `eventNum > l_tbl->eventNum`, which compares through
 Each readonly fallback sits immediately before the first function that owns it
 or anything after it, so a newly linked function emits its literals and tables
 at the retail position. A table moves from the guarded data block to its
-fallback's position when its function links, as `hitRot0240` and `hitRot0301`
-have. The scripts with writable function-statics (`str0001`, `str0150`,
+fallback's position when its function links, as `hitRot0240`, `hitRot0301`, and
+`hitRot0120a` have. The scripts with writable function-statics (`str0001`, `str0150`,
 `str0350`, `str0581`, `str0610`) also need the unit's `.data` and `.sdata`
 split before they can link.
 
@@ -3103,12 +3103,44 @@ The scripts drain the note queue with
 `while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0)`; retail rotates
 that test to the loop bottom. They read the stream through the `GetParam`
 accessor, which leaves `ccs` in `$v0` in the debug records as retail has it.
-The noise wrapper's base class owns separate `Init` and `SetTex` loops, while
-its `Ctrl` runs the update and packet loops on one counter. Its countdown
-returns through explicit branches, and `py` takes the random value before
-adding the row offset. A separate base-class packet loop instead matches
-`str0300` and `str0120` but breaks `str8000` and `str7100`; what separates
-those two groups is still open. `str8800` dispatches its notes through a
+The noise wrapper's base class owns every loop: `Init`, `SetTex`, `Setup`,
+`Move`, and `MakePacket`. The derived wrapper only tests its flag and the
+stream's pause bit before calling them. MWCC creates an inline expansion's
+locals before its `this` and argument temporaries, so a loop written directly in
+the derived `Ctrl` or `Enable` colors its counter before the wrapper pointer;
+calling a base-class method creates the wrapper temporary first, which is
+retail's order in `str9001`, `str0300`, and `str0120` as well as `str8000` and
+`str7100`. Its countdown returns through explicit branches, and `py` takes
+`rand() % 50` before adding the row offset. The noise methods call `rand`
+directly: the guarded `StrRand` helper selects with `?:`, and that result
+temporary joins the destination's coloring group.
+
+`Func_str9001sub` writes every wrapper flag through an inline `SetFlag`; retail
+loads the wrapper pointer before the constant. The remaining frame count is
+`tim = FrameEnd(ccs) - FrameNow(ccs)` with an unsigned duration parameter on the
+fade wrapper. Inline calls in one expression expand right to left, so `frameNow`
+loads first, and `tim` stays a live local in the saved register the retail debug
+records name; an inline that returns the difference makes it a dead copy. The
+records also list the wrapper locals each script assigns from its controller,
+used or not, and the drafts assign the same set. `str0350` and `str0130` test
+their single note with a one-case `switch`, which keeps retail's branch pair.
+
+Float-argument order in these scripts depends on the bytes the previously
+compiled function left in the node arena, mostly its coloring arrays, so a
+script's order is only meaningful once every function before it compiles from
+source; link them in file order. Tracing the mwccgap-preprocessed unit under gdb
+(break at `0x4694eb`) shows each float node's address and stale byte.
+Where the stale pattern is one allocation off, an equivalent spelling before the
+call moves the nodes: `str9001` and `str7100` read the stop flag through
+`GetParam(tscb, 1)`, `str7100` declares its locals with initializers and drops
+the note loop's `!= 0`, and `str0120` uses `SetFlag` for every flag write.
+`str0110` still loads its fog distances in the opposite order. `str9000`'s
+`BossSkillName` constructor keeps the table pointer in a local, as retail's
+saved register shows, but retail places the null-initializing block directly
+after the `game` test and branches back into it from the status tests; no
+structured spelling reproduces that layout yet.
+
+`str8800` dispatches its notes through a
 `switch` whose `default` arm precedes `case 999`; retail aligns the default
 label, which an `if`/`else` does not. Its thread-flag test is spelled `== 0`:
 the `!` spelling changes `str7100`'s later float-argument order. The fade wrapper reads the view
