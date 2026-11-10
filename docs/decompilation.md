@@ -4131,3 +4131,8 @@ Camera target lookups declare `ch` before their type mask, and the midpoint
 camera command declares its `pos` vector before both. Boss-smoke creation
 retains its parameter object across the lookup and optional creation branch.
 These declaration corrections preserve the generated instructions.
+
+Enemy positioning and condition application retain the generic `ccChar*`;
+the alternate party-position command retains `ccSpcChar*`, like its marker
+counterpart. These complete the executor's recorded character-pointer types
+without changing instructions.
