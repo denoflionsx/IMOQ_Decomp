@@ -2499,7 +2499,6 @@ ccBossEffLightningMissile::ccBossEffLightningMissile(float (*vec)[4], int ModelF
     QuakeVector[2] = 10.0f;
 }
 
-#ifdef NON_MATCHING
 void ccBossEffLightningMissile::Draw()
 {
     sceVu0FVECTOR PosP;
@@ -2508,7 +2507,7 @@ void ccBossEffLightningMissile::Draw()
     sceVu0FVECTOR Tscale;
     float Spoint;
     float Tpoint;
-    Tpoint = 0.02f;
+    Tpoint = 0.015f;
     ClearVector(PosP);
     ClearVector(TPosP);
     ClearVector(tempRot);
@@ -2581,11 +2580,8 @@ void ccBossEffLightningMissile::Draw()
             m_bEnabled = 0;
         }
     }
-    t += 0.015f;
+    t += Tpoint;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__25ccBossEffLightningMissileFv);
-#endif
 
 void ccBossEffLightningMissile::Spline()
 {
