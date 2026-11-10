@@ -22,6 +22,7 @@
 #include "source/gamectrl.h"
 #include "source/mother.h"
 #include "source/party.h"
+#include "source/personal.h"
 #include "source/pgbreed.h"
 #include "source/skillparam.h"
 #include "source/player.h"
@@ -94,6 +95,7 @@ extern char* dialogOnOff;
 extern char* fountainNameStr;
 extern char* breedingMenuStr;
 extern char* shopStr;
+extern char* chatMenuStr;
 extern char* timeIdolMenuStr;
 extern char* timeIdolMenuHelp[];
 extern char* breederMenuStr;
@@ -6007,7 +6009,132 @@ void ccMenuCtrl::TargetMenuT()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ChatMenuT__10ccMenuCtrlFv);
+// Tutorial: has the player order "First Aid!" from the party command list.
+void ccMenuCtrl::ChatMenuT()
+{
+    ccMenuList* ml;
+    ccEvMsgData* em;
+    int i;
+    ccSpcChar* cmnd;
+    int x;
+
+    ml = &menuList[menu];
+    if (saveData->parodyFlag) {
+        em = evMsgTblM1p[3];
+    }
+    else {
+        em = evMsgTblM1[3];
+    }
+    switch (proccess) {
+    case 0:
+        OpenEvMsg(&em[45], em[45].name, 3, 45);
+        proccess++;
+        break;
+    case 1:
+        if (ccSys->pad[0].push & saveData->assignPADchat) {
+            ccEvVoiceStop();
+            ccSeOn(16);
+            if (!still) {
+                ccSleepAllThread();
+                StillOn();
+            }
+            cmndTargetFix = 1;
+            targetForbid = 0;
+            ccChangeCmndTarget(0);
+            bgStatus = 1;
+            menuStatus = 1;
+            ml->disp = 9;
+            ml->select = 0;
+            ml->page = 0;
+            ml->pageNum = 3;
+            ml->x = 12;
+            ml->y = 7;
+            ml->my = 7;
+            exceptionDisp = 2;
+            reverseHead = 0xFFD;
+            ChangeEvMsg(&em[46], em[46].name, 3, 46);
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 2:
+        if (waitCount++ > 10) {
+            proccess = 20;
+        }
+        break;
+    case 20:
+        x = ml->page;
+        SelectScr(3, 0, 0);
+        if (x != ml->page) {
+            kanjiAlpha = -24;
+        }
+        switch (ml->page) {
+        case 0:
+            reverseHead = 0xFFD;
+            ml->my = 7;
+            break;
+        case 1:
+            reverseHead = 0xFFF;
+            ml->my = 4;
+            if (ml->select >= ml->my) {
+                ml->select = ml->my - 1;
+            }
+            break;
+        case 2:
+            reverseHead = 0xFFF;
+            if (ccPartyManager.num < 3) {
+                ml->my = 1;
+            }
+            else {
+                ml->my = 2;
+            }
+            if (ml->select >= ml->my) {
+                ml->select = ml->my - 1;
+            }
+            break;
+        }
+        if (ccSys->pad[0].push & saveData->assignPADok) {
+            if (ml->page == 0 && ml->select == 1) {
+                ccEvVoiceStop();
+                ccSeOn(18);
+                cmnd = (ccSpcChar*)ccPartyManager.memberChar[1];
+                cmnd->ai->manualSW = 0;
+                ccChat->OpenChat(plw.pw, ccKanjiStrSeparate(chatMenuStr, ml->select));
+                ccChangeCmndTarget(0);
+                ccMsg->Close();
+                menuStatus = 3;
+                bgStatus = 3;
+                panelStatus = 3;
+                if (still == 1) {
+                    ccWakeAllThread();
+                    Disp();
+                    ccBreathThread(1);
+                    StillOff();
+                }
+                for (i = 0; i < 4; i++) {
+                    Disp();
+                    ccBreathThread(1);
+                }
+                cmnd->RequestChatCmd(5, plw.pw, 155);
+                waitCount = 0;
+                proccess++;
+            }
+            else {
+                ccSeOn(20);
+            }
+        }
+        break;
+    case 21:
+        if (waitCount++ > 10) {
+            cmnd = (ccSpcChar*)ccPartyManager.memberChar[1];
+            cmnd->ManualModeAI(1);
+            cmnd->ai->SetRemoteCmd(0);
+            CloseMenu();
+            panelStatus = 3;
+        }
+        break;
+    }
+}
 // Tutorial treasure box: explains the box, then opens it on the action button.
 void ccMenuCtrl::ItemBoxMenuT()
 {
