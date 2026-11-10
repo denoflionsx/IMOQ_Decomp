@@ -216,6 +216,7 @@ ccSkillParam* ccGetSkillParam(int id);
 void fontOffFlip();
 char** ccCheckMenuFaceName(int n);
 int ccGetNowMaxColor(int n, int m);
+int ccGetParamColor(int n0, int n1);
 static void ccThStrPartyDelete(void* t);
 // The main image has a function of the same name, so this one stays file-local.
 static void ccThControllerMenu(ccTscb* tsm);
@@ -1376,7 +1377,120 @@ void ccMenuCtrl::LevelDisp(float x, float y, int cnum, int wf)
     settingKanji[0]->SetPos(56.0f + x, y);
     settingKanji[0]->MakePacket(4, 1);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ParameterDisp__10ccMenuCtrlFffP15ccBattleAbilityP15ccBattleAbilityP11ccAttributeP11ccAttributeP11ccToleranceP11ccTolerance);
+// Battle abilities, elements and tolerances, each tinted against the second set when given.
+void ccMenuCtrl::ParameterDisp(float x, float y, ccBattleAbility* btr, ccBattleAbility* bto, ccAttribute* atr, ccAttribute* ato, ccTolerance* tor, ccTolerance* too)
+{
+    int i;
+    float yb;
+    char str[177];
+
+    if (!bto) {
+        bto = btr;
+    }
+    if (!ato) {
+        ato = atr;
+    }
+    if (!too) {
+        too = tor;
+    }
+    x = 10.0f + x;
+    yb = 18.0f + y;
+    strcpy(str, statusMenuStr[1]);
+    settingKanji[1]->Extract(str);
+    settingKanji[1]->SetColor(17);
+    settingKanji[1]->SetAlpha(kanjiAlpha);
+    settingKanji[1]->SetClm(16, 0, 0, 1);
+    settingKanji[1]->SetPos(x, y);
+    settingKanji[1]->MakePacket(0, 1);
+    settingKanji[1]->SetPos(80.0f + (46.0f + x), y);
+    settingKanji[1]->MakePacket(1, 1);
+    settingKanji[1]->SetPos(84.0f + (46.0f + (80.0f + (46.0f + x))), y);
+    settingKanji[1]->MakePacket(6, 1);
+    settingKanji[1]->SetColor(7);
+    settingKanji[1]->SetAlpha(kanjiAlpha);
+    for (i = 0; i < 4; i++) {
+        settingKanji[1]->SetPos(x - 1.0f, yb + 17.0f * i);
+        settingKanji[1]->MakePacket(i + 2, 1);
+    }
+    x += 48.0f;
+    font->SetAlpha(alpha);
+    font->SetColor(ccGetParamColor(btr->pAtk, bto->pAtk));
+    font->ccSprite::SetPos(x, yb);
+    font->MakeSignedNum(3, btr->pAtk / 10);
+    font->SetColor(ccGetParamColor(btr->pDef, bto->pDef));
+    font->ccSprite::SetPos(x, 17.0f + yb);
+    font->MakeSignedNum(3, btr->pDef / 10);
+    font->SetColor(ccGetParamColor(btr->pHit, bto->pHit));
+    font->ccSprite::SetPos(x, 34.0f + yb);
+    font->MakeSignedNum(3, btr->pHit / 10);
+    font->SetColor(ccGetParamColor(btr->pEva, bto->pEva));
+    font->ccSprite::SetPos(x, 51.0f + yb);
+    font->MakeSignedNum(3, btr->pEva / 10);
+    x += 78.0f;
+    for (i = 0; i < 4; i++) {
+        settingKanji[1]->SetPos(x - 1.0f, yb + 17.0f * i);
+        settingKanji[1]->MakePacket(i + 2, 1);
+    }
+    x += 48.0f;
+    font->SetColor(ccGetParamColor(btr->mAtk, bto->mAtk));
+    font->ccSprite::SetPos(x, yb);
+    font->MakeSignedNum(3, btr->mAtk / 10);
+    font->SetColor(ccGetParamColor(btr->mDef, bto->mDef));
+    font->ccSprite::SetPos(x, 17.0f + yb);
+    font->MakeSignedNum(3, btr->mDef / 10);
+    font->SetColor(ccGetParamColor(btr->mHit, bto->mHit));
+    font->ccSprite::SetPos(x, 34.0f + yb);
+    font->MakeSignedNum(3, btr->mHit / 10);
+    font->SetColor(ccGetParamColor(btr->mEva, bto->mEva));
+    font->ccSprite::SetPos(x, 51.0f + yb);
+    font->MakeSignedNum(3, btr->mEva / 10);
+    x += 82.0f;
+    itemIcon->SetTexPos(0, 320, 9);
+    itemIcon->SetSize(14, 16);
+    itemIcon->SetPos(x, yb);
+    itemIcon->MakePacket(0, 1);
+    itemIcon->SetPos(x, 17.0f + yb);
+    itemIcon->MakePacket(1, 1);
+    itemIcon->SetPos(x, 34.0f + yb);
+    itemIcon->MakePacket(2, 1);
+    itemIcon->SetPos(x, 51.0f + yb);
+    itemIcon->MakePacket(3, 1);
+    x += 8.0f;
+    font->SetColor(ccGetParamColor(atr->soil, ato->soil));
+    font->ccSprite::SetPos(x, yb);
+    font->MakeSignedNum(3, atr->soil / 10);
+    font->SetColor(ccGetParamColor(atr->water, ato->water));
+    font->ccSprite::SetPos(x, 17.0f + yb);
+    font->MakeSignedNum(3, atr->water / 10);
+    font->SetColor(ccGetParamColor(atr->fire, ato->fire));
+    font->ccSprite::SetPos(x, 34.0f + yb);
+    font->MakeSignedNum(3, atr->fire / 10);
+    font->SetColor(ccGetParamColor(atr->wind, ato->wind));
+    font->ccSprite::SetPos(x, 51.0f + yb);
+    font->MakeSignedNum(3, atr->wind / 10);
+    x += 84.0f;
+    itemIcon->SetPos(x, yb);
+    itemIcon->MakePacket(4, 1);
+    itemIcon->SetPos(x, 17.0f + yb);
+    itemIcon->MakePacket(5, 1);
+    itemIcon->SetPos(x, 34.0f + yb);
+    itemIcon->MakePacket(6, 1);
+    itemIcon->SetPos(x, 51.0f + yb);
+    itemIcon->MakePacket(7, 1);
+    x += 8.0f;
+    font->SetColor(ccGetParamColor(atr->thunder, ato->thunder));
+    font->ccSprite::SetPos(x, yb);
+    font->MakeSignedNum(3, atr->thunder / 10);
+    font->SetColor(ccGetParamColor(atr->dark, ato->dark));
+    font->ccSprite::SetPos(x, 17.0f + yb);
+    font->MakeSignedNum(3, atr->dark / 10);
+    font->SetColor(ccGetParamColor(tor->spirit, too->spirit));
+    font->ccSprite::SetPos(x, 34.0f + yb);
+    font->MakeSignedNum(3, tor->spirit / 10);
+    font->SetColor(ccGetParamColor(tor->body, too->body));
+    font->ccSprite::SetPos(x, 51.0f + yb);
+    font->MakeSignedNum(3, tor->body / 10);
+}
 // sklist holds (skill, colour) pairs, laid out eight to a column.
 void ccMenuCtrl::SkillDisp(float x, float y, short* sklist)
 {
