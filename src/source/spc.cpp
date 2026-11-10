@@ -706,7 +706,63 @@ void ccSPC::ChangeBoots(int listNum, int newBootsID)
         rp->equip.leg = newBootsID;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", ChangeWeapon__5ccSPCFii);
+// Inferred helper; loads and returns a registry member's weapon stream.
+inline ccStream* LoadWeaponCcs(ccSPCRegistry* rp, int weaponID)
+{
+    ccEquipmentParam* ep;
+
+    if (weaponID < 0) {
+        return 0;
+    }
+    spcTempFileList.category = 7;
+    ep = ccGetJobWeaponParam(ccGetCharParam(rp->id)->job, weaponID);
+    spcTempFileList.name = ep->ccsname;
+    ccLoadFLAddOne(&spcTempFileList);
+    return ccStream::GetCCSAdrs(ep->ccsname);
+}
+
+void ccSPC::ChangeWeapon(int listNum, int newWeaponID)
+{
+    ccSPCRegistry* rp;
+    int reserveWeapon;
+    int oldWeapon;
+
+    rp = &registry[listNum];
+    oldWeapon = rp->equip.weapon;
+    reserveWeapon = rp->reserveWeapon;
+    if (reserveWeapon == -1) {
+        if (oldWeapon == newWeaponID) {
+            return;
+        }
+    }
+    else if (oldWeapon == newWeaponID) {
+        DelWeaponCcs(listNum, reserveWeapon);
+        rp->equip.weapon = rp->oldWeapon;
+        rp->reserveWeapon = -1;
+        rp->oldWeapon = -1;
+        rp->weaponNew = 0;
+        rp->charPtr->weaponChangeSW = 0;
+        return;
+    }
+    else {
+        if (reserveWeapon == newWeaponID) {
+            return;
+        }
+        DelWeaponCcs(listNum, reserveWeapon);
+    }
+    rp->reserveWeapon = newWeaponID;
+    if (rp->oldWeapon == -1) {
+        rp->oldWeapon = rp->equip.weapon;
+    }
+    rp->equip.weapon = newWeaponID;
+    if (rp->charPtr != 0) {
+        rp->weaponNew = LoadWeaponCcs(rp, newWeaponID);
+        rp->charPtr->weaponChangeSW = 1;
+    }
+    else {
+        rp->weapon = LoadWeaponCcs(rp, newWeaponID);
+    }
+}
 void ccSPC::ChangeWeaponOldNewCcs(int listNum)
 {
     ccSPCRegistry* rp = &registry[listNum];
