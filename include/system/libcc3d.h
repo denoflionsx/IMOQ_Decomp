@@ -109,7 +109,7 @@ public:
 #endif
     ccClump(ccClumpChunk* chunk);
 #ifdef CCCLUMP_STREAM_CTOR
-    ccClump(ccStream* ccsc, char* name);
+    ccClump(ccStream* ccsc, const char* name);
 #endif
     ~ccClump();
     void Init(ccClumpChunk* chunk);
@@ -582,7 +582,7 @@ public:
     void Draw(float t);
 #endif
 #ifdef CCOBJ_STREAM_CTOR
-    ccObj(ccStream* ccsc, char* name);
+    ccObj(ccStream* ccsc, const char* name);
 #endif
 #ifdef CCOBJ_CHUNK_CTOR
     ccObj(ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum)

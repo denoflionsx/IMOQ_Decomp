@@ -23,7 +23,7 @@
 #include "system/sysview.h"
 #include "system/system.h"
 
-inline ccClump::ccClump(ccStream* ccsc, char* name)
+inline ccClump::ccClump(ccStream* ccsc, const char* name)
 {
     Init(static_cast<ccClumpChunk*>(ccsc->GetChunkAdrsF(name, 0)));
 }

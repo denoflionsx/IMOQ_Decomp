@@ -9,7 +9,7 @@
 #include "source/player.h"
 #include "source/world_man.h"
 
-inline ccEff::ccEff(ccStream* stream, char* name, int n)
+inline ccEff::ccEff(ccStream* stream, const char* name, int n)
 {
     Init((ccEffChunk*)stream->GetChunkAdrsF(name, 0), n);
 }
