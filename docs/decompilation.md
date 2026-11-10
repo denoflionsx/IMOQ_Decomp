@@ -3320,7 +3320,8 @@ promoting to their recorded `int` locals. Those constant declarations and names
 are inferred from the native narrowing; the constants emit no data storage.
 
 `ccBossKyvia01::LightAtk` writes each beam's Catmull-Rom evaluation as its own call;
-MWCC does not unroll the three-beam loop retail shows. The spline is a member inline
-whose zero-time fallback reads `Btime` in its branch, which leaves the dead `c.eq.s`
-on the `Btime` calls. `effEvolvePG` and `ccEffect::InitEffect` matched once the copy
+MWCC does not unroll the three-beam loop retail shows. The spline inline's zero-time
+fallback reads `*base` (`&Btime`) in its branch, which leaves the dead `c.eq.s` on the
+`Btime` calls. A member `Spline` declaration also matches kyvia01 and kyvia02, but in
+kyvia03 it moves `ThunderDmg`'s float-argument copies, so the inline is file-static. `effEvolvePG` and `ccEffect::InitEffect` matched once the copy
 went through a value-parameter inline and the vector clears used `ZeroVector`.

@@ -234,7 +234,6 @@ public:
     void SetBPos();
     void HandAtk();
     void LightAtk();
-    void Spline(float* pos, float* p1, float* p2, float* p3, float* p4, float time);
     void MegidFlame();
     void Slave();
     int EntrySlave(int sn, int on);
@@ -1079,8 +1078,8 @@ void ccBossKyvia01::HandAtk()
         break;
     }
 }
-// A point on the Catmull-Rom spline p1-p2-p3-p4; a zero time falls back to Btime. The name is ours.
-inline void ccBossKyvia01::Spline(float* pos, float* p1, float* p2, float* p3, float* p4, float time)
+// A point on the Catmull-Rom spline p1-p2-p3-p4; a zero time falls back to *base. The name is ours.
+static inline void Spline(float* pos, float* p1, float* p2, float* p3, float* p4, float time, float* base)
 {
     float b1;
     float b2;
@@ -1090,7 +1089,7 @@ inline void ccBossKyvia01::Spline(float* pos, float* p1, float* p2, float* p3, f
     float T3;
 
     if (time == 0.0f) {
-        time = Btime;
+        time = *base;
     }
     T2 = time * time;
     T3 = T2 * time;
@@ -1237,33 +1236,33 @@ void ccBossKyvia01::LightAtk()
         }
         switch (timeMode) {
         case 1:
-            Spline(LBpos[0], LOffset, LOffset, LPoint[0], LPoint[3], Btime);
-            Spline(LBpos[1], LOffset, LOffset, LPoint[1], LPoint[4], Btime);
-            Spline(LBpos[2], LOffset, LOffset, LPoint[2], LPoint[5], Btime);
+            Spline(LBpos[0], LOffset, LOffset, LPoint[0], LPoint[3], Btime, &Btime);
+            Spline(LBpos[1], LOffset, LOffset, LPoint[1], LPoint[4], Btime, &Btime);
+            Spline(LBpos[2], LOffset, LOffset, LPoint[2], LPoint[5], Btime, &Btime);
             if (SubBtime > 0.0f) {
-                Spline(LBposSub[0], LOffset, LOffset, LPoint[0], LPoint[3], SubBtime);
-                Spline(LBposSub[1], LOffset, LOffset, LPoint[1], LPoint[4], SubBtime);
-                Spline(LBposSub[2], LOffset, LOffset, LPoint[2], LPoint[5], SubBtime);
+                Spline(LBposSub[0], LOffset, LOffset, LPoint[0], LPoint[3], SubBtime, &Btime);
+                Spline(LBposSub[1], LOffset, LOffset, LPoint[1], LPoint[4], SubBtime, &Btime);
+                Spline(LBposSub[2], LOffset, LOffset, LPoint[2], LPoint[5], SubBtime, &Btime);
             }
             break;
         case 2:
-            Spline(LBpos[0], LOffset, LPoint[0], LPoint[3], LChar[0], Btime);
-            Spline(LBpos[1], LOffset, LPoint[1], LPoint[4], LChar[1], Btime);
-            Spline(LBpos[2], LOffset, LPoint[2], LPoint[5], LChar[2], Btime);
+            Spline(LBpos[0], LOffset, LPoint[0], LPoint[3], LChar[0], Btime, &Btime);
+            Spline(LBpos[1], LOffset, LPoint[1], LPoint[4], LChar[1], Btime, &Btime);
+            Spline(LBpos[2], LOffset, LPoint[2], LPoint[5], LChar[2], Btime, &Btime);
             if (SubBtime > 0.0f) {
-                Spline(LBposSub[0], LOffset, LPoint[0], LPoint[3], LChar[0], SubBtime);
-                Spline(LBposSub[1], LOffset, LPoint[1], LPoint[4], LChar[1], SubBtime);
-                Spline(LBposSub[2], LOffset, LPoint[2], LPoint[5], LChar[2], SubBtime);
+                Spline(LBposSub[0], LOffset, LPoint[0], LPoint[3], LChar[0], SubBtime, &Btime);
+                Spline(LBposSub[1], LOffset, LPoint[1], LPoint[4], LChar[1], SubBtime, &Btime);
+                Spline(LBposSub[2], LOffset, LPoint[2], LPoint[5], LChar[2], SubBtime, &Btime);
             }
             break;
         case 3:
-            Spline(LBpos[0], LPoint[0], LPoint[3], LChar[0], LChar[0], Btime);
-            Spline(LBpos[1], LPoint[1], LPoint[4], LChar[1], LChar[1], Btime);
-            Spline(LBpos[2], LPoint[2], LPoint[5], LChar[2], LChar[2], Btime);
+            Spline(LBpos[0], LPoint[0], LPoint[3], LChar[0], LChar[0], Btime, &Btime);
+            Spline(LBpos[1], LPoint[1], LPoint[4], LChar[1], LChar[1], Btime, &Btime);
+            Spline(LBpos[2], LPoint[2], LPoint[5], LChar[2], LChar[2], Btime, &Btime);
             if (SubBtime > 0.0f) {
-                Spline(LBposSub[0], LPoint[0], LPoint[3], LChar[0], LChar[0], SubBtime);
-                Spline(LBposSub[1], LPoint[1], LPoint[4], LChar[1], LChar[1], SubBtime);
-                Spline(LBposSub[2], LPoint[2], LPoint[5], LChar[2], LChar[2], SubBtime);
+                Spline(LBposSub[0], LPoint[0], LPoint[3], LChar[0], LChar[0], SubBtime, &Btime);
+                Spline(LBposSub[1], LPoint[1], LPoint[4], LChar[1], LChar[1], SubBtime, &Btime);
+                Spline(LBposSub[2], LPoint[2], LPoint[5], LChar[2], LChar[2], SubBtime, &Btime);
             }
             break;
         case 4:
