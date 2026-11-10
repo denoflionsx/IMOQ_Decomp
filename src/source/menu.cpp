@@ -42,6 +42,8 @@ public:
 extern ccMenuList menuList[89];
 extern ccFileList flGtHackMenu;
 extern int compulsionGameOver;
+extern ccEvMsgData* evMsgTblM1[];
+extern ccEvMsgData* evMsgTblM1p[];
 extern int* idolSubItemList[];
 extern int* idolItemList[];
 extern int* areaItemList[];
@@ -129,6 +131,11 @@ static inline void SetKanji(ccKanji* k, char* str)
 static inline void OpenTalk(ccEvMsgData* m, char* name)
 {
     ccMsg->Open(m, name, -1, -1);
+}
+
+static inline void OpenEvMsg(ccEvMsgData* m, char* name, int grp, int msgnum)
+{
+    ccMsg->Open(m, name, grp, msgnum);
 }
 
 static inline void OpenInfo1(char* m0)
@@ -2563,7 +2570,65 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PersonalMenuTS__10ccMenuCtrlFv)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SkillMenuT__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TargetMenuT__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ChatMenuT__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemBoxMenuT__10ccMenuCtrlFv);
+// Tutorial treasure box: explains the box, then opens it on the action button.
+void ccMenuCtrl::ItemBoxMenuT()
+{
+    ccEvMsgData* em;
+    ccEntryParam* ent;
+
+    switch (proccess) {
+    case 0:
+        if (saveData->parodyFlag) {
+            em = evMsgTblM1p[4];
+        }
+        else {
+            em = evMsgTblM1[4];
+        }
+        if (menu == 84) {
+            OpenEvMsg(&em[16], em[16].name, 4, 16);
+        }
+        else {
+            OpenEvMsg(&em[20], em[20].name, 4, 20);
+        }
+        waitCount = 0;
+        proccess++;
+        break;
+    case 1:
+        if (waitCount++ > 8 && (ccSys->pad[0].push & saveData->assignPADaction)) {
+            ccSeOn(16);
+            ccEvVoiceStop();
+            ccMsg->Close();
+            cmndTargetFix = 1;
+            itemNum = -1;
+            trapNum = -1;
+            if (cmndTarget) {
+                cmndTarget->EntryAffect(plw.pw, 11, 0, 0, 0);
+                ent = &((ccEntryObj*)cmndTarget)->entParam;
+                itemNum = ent->param[1];
+            }
+            ccChangeCmndTarget(0);
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 2:
+        if (waitCount++ > 20) {
+            if (!still) {
+                bgStatus = 1;
+                mode = 0;
+                ccSleepAllThread();
+                StillOn();
+            }
+            proccess++;
+        }
+        break;
+    case 3:
+        itemNum = AreaItem(itemNum, 0);
+        AddItemBoxCount(saveData);
+        ChangeMenu(29);
+        break;
+    }
+}
 void ccMenuCtrl::TransFieldMenu()
 {
     switch (proccess) {
