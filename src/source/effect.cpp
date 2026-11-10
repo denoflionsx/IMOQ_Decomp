@@ -356,9 +356,6 @@ extern ccChar* effAttributeGuardEntry[20];
 extern int strEffectStopFlag;
 extern ccLayer* effSBL;
 extern unsigned int effectSerialNum;
-extern float effSR;
-extern float panelCamDist;
-extern float effIV;
 extern ccParticleGenerator hitPhotonDummyG;
 extern ccEffect effWork[500];
 extern ccEffect2 effWork2[100];
@@ -721,32 +718,6 @@ int tableAbilityDownS2[7] = { 114, 110, 111, 112, 114, 113, 1 };
 int tableAbilityDownS3[7] = { 202, 198, 199, 43, 200, 201, 203 };
 ccParticleForceFieldParam hitPhotonDummyF1 = { 1, 0, 1, 0, 0.0f, { -0.2f, 0.0f, 0.0f, 1.0f } };
 ccParticleForceFieldParam hitPhotonDummyF2 = { 1, 0, 6, 0, 0.0f, { 4.0f, 1.0f, 30.0f, 1.0f } };
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1810);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1811);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1812);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1813);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1860);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1861);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1862);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1863);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1868);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1869);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1870);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1871);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1872);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1881);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1882);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1883);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1884);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit1885);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit2357);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit2358);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit2359);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit2360);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit2584);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit2594);
-INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit3610);
-int effDungeonEntranceColor[7] = { -1, 0x66, 0x67, 0x68, 0x69, 0x6A, 0x6B };
 
 
 void ccSetQuaternion(float* q, float* v, float w)
@@ -758,8 +729,14 @@ void ccSetQuaternion(float* q, float* v, float w)
     sceVu0CopyVector(q, t);
 }
 
-#ifdef NON_MATCHING
-// FP register coloring of the quaternion components differs.
+// Inferred quaternion component indices; the names are ours. Retail's operand orders are the parser's for subscripts
+// that name const objects, which it ranks above literal indices.
+const int QX = 0;
+const int QY = 1;
+const int QZ = 2;
+const int QW = 3;
+
+// Retail expands this into ccEffect::Main, so it had at most 14 statements; which assignments shared one is not recorded.
 void ccQuaternionToMatrix(float (*m)[4], float* q)
 {
     float norm;
@@ -774,31 +751,16 @@ void ccQuaternionToMatrix(float (*m)[4], float* q)
     float wy;
     float wz;
 
-    norm = q[0] * q[0] + q[1] * q[1] + q[2] * q[2] + q[3] * q[3];
+    norm = q[QX] * q[QX] + q[QY] * q[QY] + q[QZ] * q[QZ] + q[QW] * q[QW];
     s = (norm > 0.0f) ? 2.0f / norm : 0.0f;
-    xx = s * (q[0] * q[0]);
-    yy = s * (q[1] * q[1]);
-    zz = s * (q[2] * q[2]);
-    xy = s * (q[0] * q[1]);
-    xz = s * (q[0] * q[2]);
-    yz = s * (q[1] * q[2]);
-    wx = s * (q[0] * q[3]);
-    wy = s * (q[1] * q[3]);
-    wz = s * (q[3] * q[2]);
+    xx = s * (q[QX] * q[QX]), yy = s * (q[QY] * q[QY]), zz = s * (q[QZ] * q[QZ]);
+    xy = s * (q[QX] * q[QY]), xz = s * (q[QX] * q[QZ]), yz = s * (q[QY] * q[QZ]);
+    wx = s * (q[QW] * q[QX]), wy = s * (q[QW] * q[QY]), wz = s * (q[QW] * q[QZ]);
     sceVu0UnitMatrix(m);
-    m[0][0] = 1.0f - (yy + zz);
-    m[1][0] = xy + wz;
-    m[2][0] = xz - wy;
-    m[0][1] = xy - wz;
-    m[1][1] = 1.0f - (xx + zz);
-    m[2][1] = yz + wx;
-    m[0][2] = xz + wy;
-    m[1][2] = yz - wx;
-    m[2][2] = 1.0f - (xx + yy);
+    m[0][0] = 1.0f - (yy + zz), m[1][0] = xy + wz, m[2][0] = xz - wy;
+    m[0][1] = xy - wz, m[1][1] = 1.0f - (xx + zz), m[2][1] = yz + wx;
+    m[0][2] = xz + wy, m[1][2] = yz - wx, m[2][2] = 1.0f - (xx + yy);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", ccQuaternionToMatrix__FPA4_fPf);
-#endif
 
 // Inferred inline API; the name is ours. The shortest-arc rotation from a to b.
 static inline void ccQuaternionArc(float* q, float* a, float* b)
@@ -1166,8 +1128,6 @@ void ccEffect::InitEffect(int effectID, int sw)
         break;
     }
 }
-#ifdef NON_MATCHING
-// Needs ccQuaternionToMatrix inlined; its norm sum emits adda operands in the other order.
 // Inferred inline API; the name is ours.
 static inline ccCharBaseParam* BaseOf(ccChar* c)
 {
@@ -1200,6 +1160,9 @@ static inline void EffHalt()
         nop
     }
 }
+
+static float effSR = 0.8f;
+static float panelCamDist = 1000.0f;
 
 void ccEffect::Main()
 {
@@ -3579,9 +3542,6 @@ end:
     }
     ccSys->spadAdrs = (unsigned int)s;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", Main__8ccEffectFv);
-#endif
 void ccEffect::FadeIn(int fadeInTime, int tt)
 {
     int timeCnt = tt;
@@ -4030,6 +3990,7 @@ static inline void EffAssert(unsigned char c)
     }
 }
 
+INCLUDE_RODATA("asm/main/nonmatchings/source/effect", lit3610);
 #ifdef NON_MATCHING
 // Retail colors the parameters in declaration order.
 ccEffect* effMeteoFireBall2(float* p, ccChar* t, int atr)
@@ -4899,6 +4860,8 @@ int effBossRoomEntrance(float* p, int* sw)
     }
     return 1;
 }
+
+int effDungeonEntranceColor[7] = { -1, 0x66, 0x67, 0x68, 0x69, 0x6A, 0x6B };
 
 int effDungeonEntrance(float* p, int* sw, int col)
 {
@@ -6502,6 +6465,8 @@ ccEffect* effSkillChargeObject(ccChar* tp, int atr, int lvl)
     }
     return eff;
 }
+
+static float effIV = -4.0f;
 
 void effSkillChargeObj(ccChar* tp, float r, int atr, int* sw, int wait)
 {
