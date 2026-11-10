@@ -3103,8 +3103,14 @@ helper there still matches but changes `str0090`'s later float order.
 ranges; the second counter can advance beyond that table, as in retail.
 
 Main owns the particle scratch vectors, note queues, counters, and thread
-pointers as source BSS and small BSS. Writable initializer tables, vtables,
-and the ordered readonly pools remain assembly fallbacks. The vtable extraction
+pointers as source BSS and small BSS. Its `.data` and `.sdata` are compiler-owned
+too: `eventMsg` is defined in source, and every other writable symbol keeps an
+`INCLUDE_RODATA` fallback at the source position that preserves retail order.
+A script's function-static sits right before that script, and the `str0580`
+parameter block sits before the first `str0580` function, because retail emits
+the block between `str0001`'s and `str0581`'s statics. Splat's two unreferenced
+pad blocks are omitted. Vtables and the ordered readonly pools remain assembly
+fallbacks. The vtable extraction
 has a separate layout name so configuration retains assembly ownership.
 `hitRot0250` stays at its readonly position rather than migrating to the later
 function placeholder. Explicit byte types keep fallback strings relocatable
@@ -3122,9 +3128,11 @@ Each readonly fallback sits immediately before the first function that owns it
 or anything after it, so a newly linked function emits its literals and tables
 at the retail position. A table moves from the guarded data block to its
 fallback's position when its function links, as `hitRot0240`, `hitRot0301`,
-`hitRot0120a`, and `charHeightTbl` (for `str0305`) have. The scripts with writable function-statics (`str0001`, `str0150`,
-`str0350`, `str0581`, `str0610`) also need the unit's `.data` and `.sdata`
-split before they can link.
+`hitRot0120a`, and `charHeightTbl` (for `str0305`) have. A script with a
+writable function-static (`str0001`, `str0150`, `str0350`, `str0581`,
+`str0610`) drops that static's fallback when it links, and the compiler emits
+it in place. `str0001` reads both fog distances from its static `fogt` table
+and clears the blur wrapper after its main loop like `str0570`.
 
 The scripts drain the note queue with
 `while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0)`; retail rotates
