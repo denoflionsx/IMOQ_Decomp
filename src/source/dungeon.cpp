@@ -1755,7 +1755,6 @@ int FOOT::Move(int level, int d, MAP_INFO (*RealMap)[80][80], int flag, int)
     return 1;
 }
 
-#ifdef NON_MATCHING
 unsigned char FOOT::CheckDirection(int level, MAP_INFO (*RealMap)[80][80])
 {
     int roomsize;
@@ -1766,7 +1765,7 @@ unsigned char FOOT::CheckDirection(int level, MAP_INFO (*RealMap)[80][80])
     switch (size) {
     case 0:
         roomsize = 4;
-        door = 2;
+        door = 1;
         break;
     case 1:
         roomsize = 8;
@@ -1780,7 +1779,7 @@ unsigned char FOOT::CheckDirection(int level, MAP_INFO (*RealMap)[80][80])
     if (y - 1 > 0) {
         if (RealMap[level][x + door][y].d && RealMap[level][x + door][y - 1].d && RealMap[level][x + door + 1][y - 1].d) {
             RealMap[level][x + door][y].next = RealMap[level][x + door][y - 1].here;
-            RealMap[level][x + door + 1][y].next = RealMap[level][x + door + 1][y - 1].here;
+            RealMap[level][x + door + 1][y].next = RealMap[level][x + door][y - 1].here;
             d |= 1;
         }
     }
@@ -1807,9 +1806,6 @@ unsigned char FOOT::CheckDirection(int level, MAP_INFO (*RealMap)[80][80])
     }
     return d;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", CheckDirection__4FOOTFiPA80_A80_8MAP_INFO);
-#endif
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2020_696510);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit2187_696520);
