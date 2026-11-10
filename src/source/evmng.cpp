@@ -7270,10 +7270,8 @@ static void ccRegisterDifficultyEnemy()
 INCLUDE_ASM("asm/main/nonmatchings/source/evmng", ccRegisterDifficultyEnemy__Fv);
 #endif
 
-#ifdef NON_MATCHING
 static void ccRegisterRegularGimmick()
 {
-
     switch (game->area) {
     case 0:
         ccRegisterGimmick(0x10);
@@ -7289,36 +7287,34 @@ static void ccRegisterRegularGimmick()
         switch (worldman->GetFieldType()) {
         case 0:
             ccRegisterGimmick(0x17);
-            return;
+            break;
         case 1:
             ccRegisterGimmick(0x18);
-            return;
+            break;
         case 2:
             ccRegisterGimmick(0x19);
-            return;
+            break;
         case 3:
             ccRegisterGimmick(0x1A);
-            return;
+            break;
         case 5:
             ccRegisterGimmick(0x1B);
-            return;
+            break;
         case 6:
             ccRegisterGimmick(0x1C);
-            return;
+            break;
         case 7:
             ccRegisterGimmick(0x1D);
-            return;
+            break;
         case 8:
             ccRegisterGimmick(0x1E);
-            return;
+            break;
         case 9:
             ccRegisterGimmick(0x1F);
-            return;
+            break;
         case 10:
             ccRegisterGimmick(0x20);
-            return;
-        default:
-            return;
+            break;
         }
         break;
     case 2:
@@ -7402,22 +7398,17 @@ static void ccRegisterRegularGimmick()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", ccRegisterRegularGimmick__Fv);
-#endif
 
-#ifdef NON_MATCHING
 static void ccRegisterRegularNpc()
 {
-    if (game->area) {
-        return;
+    switch (game->area) {
+    case 0:
+        ccRegisterInu();
+        ccRegisterMerchant();
+        break;
     }
-    ccRegisterInu();
-    ccRegisterMerchant();
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", ccRegisterRegularNpc__Fv);
-#endif
+
 
 #ifdef NON_MATCHING
 static void ccRegisterRandomNpc(int entNum)
