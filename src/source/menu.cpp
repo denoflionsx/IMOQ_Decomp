@@ -97,6 +97,10 @@ extern ccItemList tpcTradeList[][3][4];
 extern ccEvMsgData* breedTeachMsgTbl[];
 extern ccEvMsgData* breedTeachMsgTbl2[];
 extern ccEvMsgData* spcMsgPartyOut10[];
+extern ccEvMsgData* spcMsgPartyIn10[];
+extern ccEvMsgData* spcMsgPartyIn11[];
+extern ccEvMsgData* spcMsgPartyIn20[];
+extern ccEvMsgData* spcMsgPartyIn21[];
 extern ccEvMsgData* spcMsgPartyOut11[];
 extern int* idolSubItemList[];
 extern int* idolItemList[];
@@ -321,6 +325,11 @@ static inline void OpenInfo3(char* m0, char* m1, char* m2, int grp, int msgnum)
 static inline void ChangeInfo1(char* m0)
 {
     ccMsg->ChangeInfo(m0, 0, 0, 0, -1, -1);
+}
+
+static inline void ChangeInfo3(char* m0, char* m1, char* m2)
+{
+    ccMsg->ChangeInfo(m0, m1, m2, 0, -1, -1);
 }
 
 static inline void ChangeInfo2(char* m0, char* m1)
@@ -602,6 +611,12 @@ static inline short CharID(ccChar* c)
 static inline ccCondition* ConditionOf(ccChar* c)
 {
     return &c->condition;
+}
+
+// Members the player can reach by mail.
+static inline int CanCall(ccSaveData* s, int id)
+{
+    return s->partyMemberCall & (1 << id);
 }
 
 static inline char* TitleOf(ccMenuList* ml)
@@ -6364,7 +6379,243 @@ void ccMenuCtrl::PartyMenu()
         ccMsg->DispMsg(&m, 0);
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PartyInMenu__10ccMenuCtrlFv);
+// Invites a known member who is not in the party. Members not yet reachable by mail, or with
+// no free character slot, refuse; the rest join through ccThPartyAdd with a greeting.
+void ccMenuCtrl::PartyInMenu()
+{
+    ccMenuList* ml;
+    char str[145];
+    int i;
+    int y;
+
+    ml = &menuList[menu];
+    switch (proccess) {
+    case 0:
+        ml->disp = 4;
+        if (ccPartyManager.num >= 3) {
+            OpenInfo3(ccKanjiStrSeparate(partyMenuWarn[2], 0), ccKanjiStrSeparate(partyMenuWarn[2], 1), ccKanjiStrSeparate(partyMenuWarn[2], 2), -1, -1);
+            proccess = 10;
+            break;
+        }
+        ml->my = 0;
+        for (i = 0; i < 18; i++) {
+            if (CanInvite(i)) {
+                ml->my++;
+            }
+        }
+        if (ml->my == 0) {
+            OpenInfo2(ccKanjiStrSeparate(partyMenuWarn[3], 0), ccKanjiStrSeparate(partyMenuWarn[3], 1));
+            proccess = 10;
+            break;
+        }
+        ml->index = 0;
+        ml->dy = 0;
+        proccess++;
+        break;
+    case 1:
+        ml->select = ml->index;
+        if (ml->my > 8) {
+            ml->y = 8;
+        }
+        else {
+            ml->y = ml->my;
+        }
+        ml->disp = 7;
+        panelStatus = 1;
+        menuStatus = 1;
+        exceptionDisp = 1;
+        proccess++;
+    case 2:
+        SelectScr(0, 0, 0);
+        y = 0;
+        for (i = 0; i < 18; i++) {
+            if (CanInvite(i)) {
+                if (y >= ml->dy) {
+                    if (y - ml->dy > ml->y) {
+                        break;
+                    }
+                    if (ml->select == y) {
+                        faceNum = i;
+                        break;
+                    }
+                }
+                y++;
+            }
+        }
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            panelStatus = 3;
+            BackMenu();
+        }
+        else if (i == saveData->assignPADok) {
+            menuStatus = 3;
+            panelStatus = 3;
+            ml->index = ml->select;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess++;
+        }
+        break;
+    case 3:
+        if (!menuStatus) {
+            exceptionDisp = 0;
+            proccess++;
+        }
+        break;
+    case 4:
+        menuStatus = 1;
+        ml->disp = 11;
+        ml->x = 6;
+        ml->y = 2;
+        ml->select = 0;
+        SetKanji(menuKanji, dialogDefault);
+        strcpy(str, ccKanjiStrSeparate(partyInMenuInfo[0], 0));
+        strcat(str, SpcOf(saveData, faceNum)->base.name);
+        strcat(str, ccKanjiStrSeparate(partyInMenuInfo[0], 1));
+        OpenInfo1(str);
+        menuWindow->InitCursol(1);
+        menuWindowPr->InitCursol(1);
+        proccess++;
+        break;
+    case 5:
+        Select(0, 0, 0);
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            menuStatus = 3;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            ccMsg->Close();
+            proccess++;
+        }
+        else if (i == saveData->assignPADok) {
+            menuStatus = 3;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            ccMsg->Close();
+            if (ml->select == 1) {
+                proccess++;
+                break;
+            }
+            panelStatus = 3;
+            if (!CanCall(saveData, faceNum)) {
+                proccess = 20;
+            }
+            else if (ccSpcManager.registryNum < 5) {
+                proccess = 30;
+            }
+            else if (ccSpcManager.CheckSpc(faceNum) < 0) {
+                proccess = 20;
+            }
+            else {
+                proccess = 30;
+            }
+        }
+        break;
+    case 6:
+        if (!menuStatus) {
+            ml->x = 9;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess = 1;
+        }
+        break;
+    case 10:
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            BackMenu();
+        }
+        break;
+    case 20:
+        if (!menuStatus) {
+            ml->x = 9;
+            waitCount = 0;
+            OpenInfo2(ccKanjiStrSeparate(partyInMenuInfo[1], 0), ccKanjiStrSeparate(partyInMenuInfo[1], 1));
+            proccess++;
+        }
+        break;
+    case 21:
+        if (waitCount++ > 40) {
+            if (ccSpcManager.registryNum < 5) {
+                ChangeInfo3(ccKanjiStrSeparate(partyMenuWarn[4], 0), ccKanjiStrSeparate(partyMenuWarn[4], 1), ccKanjiStrSeparate(partyMenuWarn[4], 2));
+            }
+            else {
+                ChangeInfo3(ccKanjiStrSeparate(partyMenuWarn[4], 0), ccKanjiStrSeparate(partyMenuWarn[4], 1), ccKanjiStrSeparate(partyMenuWarn[4], 2));
+            }
+            proccess++;
+        }
+        break;
+    case 22:
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess = 1;
+        }
+        break;
+    case 30:
+        if (!menuStatus) {
+            ml->x = 9;
+            temp[0] = 0;
+            if ((i = ccSpcManager.CheckSpc(faceNum)) >= 0 && ccSpcManager.registry[i].bootParam == 0) {
+                temp[0] = -1;
+            }
+            OpenInfo2(ccKanjiStrSeparate(partyInMenuInfo[1], 0), ccKanjiStrSeparate(partyInMenuInfo[1], 1));
+            waitCount = 0;
+            tscb = ccStartThread((void (*)(void*))ccThPartyAdd, 0x22, 0x1000);
+            if (tscb) {
+                tscb->SetParam(0, 1);
+                tscb->SetParam(1, faceNum);
+            }
+            proccess++;
+        }
+        break;
+    case 31:
+        if (tscb) {
+            if (!tscb->param[0]) {
+                ccDeleteThread(tscb);
+                SetMenuFace(faceNum);
+                proccess++;
+            }
+            if (waitCount < 40) {
+                waitCount++;
+            }
+        }
+        else {
+            ccMsg->Close();
+            BackMenu();
+        }
+        break;
+    case 32:
+        if (waitCount == 40) {
+            ccMsg->Close();
+        }
+        else if (waitCount > 50) {
+            // Members who were not yet in a character slot get the first-meeting greeting.
+            if (temp[0] == 0) {
+                if (TalkNumOf(saveData, faceNum) == 0) {
+                    OpenEvMsg(spcMsgPartyIn10[faceNum], ccGetCharParam(faceNum)->base.name, -30, faceNum * 3);
+                }
+                else {
+                    OpenEvMsg(spcMsgPartyIn11[faceNum], ccGetCharParam(faceNum)->base.name, -30, faceNum * 3);
+                }
+            }
+            else if (TalkNumOf(saveData, faceNum) == 0) {
+                OpenEvMsg(spcMsgPartyIn20[faceNum], ccGetCharParam(faceNum)->base.name, -30, faceNum * 3 + 1);
+            }
+            else {
+                OpenEvMsg(spcMsgPartyIn21[faceNum], ccGetCharParam(faceNum)->base.name, -30, faceNum * 3 + 1);
+            }
+            proccess++;
+        }
+        waitCount++;
+        break;
+    case 33:
+        if (ccMsg->Check(1)) {
+            CloseMenu();
+        }
+        break;
+    }
+}
 // Lists the known members who are not in the party beside the highlighted one's status panel.
 void ccMenuCtrl::PartyInMenuDisp()
 {
