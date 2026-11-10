@@ -914,7 +914,6 @@ void ccStream::DecodeIndexSection()
     chunkIndexNum = l_chunkIndexNum;
 }
 
-#ifdef NON_MATCHING
 void ccStream::DecodeSetupSection()
 {
     unsigned short ccstag;
@@ -926,9 +925,6 @@ void ccStream::DecodeSetupSection()
         readBuff->ReadU16();
         readBuff->ReadU32();
         switch (ccstag) {
-        default:
-            ccHalt();
-            break;
         case 0x2200:
             Decode_Pcm();
             break;
@@ -1012,13 +1008,13 @@ void ccStream::DecodeSetupSection()
             CompleteDecodeSetup();
             section = 2;
             state |= 2;
+            return;
+        default:
+            ccHalt();
             break;
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", DecodeSetupSection__8ccStreamFv);
-#endif
 
 void ccStream::Decode_Setup()
 {
