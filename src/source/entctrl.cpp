@@ -388,7 +388,37 @@ void ccRegisterEnemyOne(int lid)
 }
 #pragma pop
 
+#ifdef NON_MATCHING
+// The inlined ccRegisterEnemyOne swaps t3/t4 for the table pointer.
+#pragma push
+#pragma inline_depth(4)
+void ccRegisterEnemyList(int lsv, int ltp, int lrk)
+{
+    int i;
+    int lid;
+    int eneListEnd;
+    int* eneListP;
+    int* registerTable;
+    ccEnemyList* eneList;
+
+    eneList = &ccEnemyListInfo[lsv][ltp];
+    eneListP = eneList->list;
+    registerTable = &eneListP[lrk];
+    for (i = 0; i < ccRegisterEnemyRange; i++) {
+        lid = *registerTable;
+        ccRegisterEnemyOne(lid);
+        registerTable++;
+        eneListEnd = eneList->num;
+        if (++lrk == eneListEnd) {
+            lrk--;
+            registerTable--;
+        }
+    }
+}
+#pragma pop
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", ccRegisterEnemyList__Fiii);
+#endif
 int ccAnalyzeEnemyList(int lsv, int ltp, int lrk)
 {
     int i;
