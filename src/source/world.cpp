@@ -18,6 +18,7 @@
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/sprite.h"
+#include "system/syshelper.h"
 #include "system/syslayer.h"
 
 class NAME_TABLE {
@@ -1861,7 +1862,115 @@ void WORLD::AddCenter(float x, float y)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", AddCenter__5WORLDFff);
 #endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", GetHeight__5WORLDFff);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetFood__5WORLDFv);
+void WORLD::SetFood()
+{
+    int i;
+    int j;
+    int k;
+    ccSubstSearchResult result;
+    ccCoord* coord;
+    float pos[4];
+    ccEntryParam param;
+    int foodNum;
+    int foodIndex[3];
+
+    if (water != 0) {
+        ccEntryParamClear(&param);
+        sceVu0CopyVector(param.pos, fobj2[water]->wp);
+        param.pos[2] = 0.0f;
+        param.type = 1;
+        param.id = 20;
+        param.area = 1;
+        param.entRoot = -1;
+        param.areaNum = game->field;
+        param.land = 0;
+        g_entCtrl->entryObject(&param);
+    }
+    for (i = 0; i < KeyObjNum; i++) {
+        result.num = 0;
+        if (fobj2[i]->anm != 0) {
+            fobj2[i]->anm->GetSubstAdrs("OBJ_xgfood0a*", &result);
+        }
+        else {
+            fobj2[i]->clump->GetObjAdrsF("OBJ_xgfood0a*", 0, &result);
+        }
+        if (result.num < 4 && result.num != 0) {
+            foodNum = fieldrand(result.num) + 1;
+            foodIndex[0] = 0;
+            foodIndex[1] = 0;
+            foodIndex[2] = 0;
+            while (foodNum != 0) {
+                while (1) {
+                    k = ccRand();
+                    k %= result.num;
+                    if (foodIndex[k] == 0) {
+                        break;
+                    }
+                }
+                foodIndex[k] = 1;
+                coord = (ccCoord*)result.tbl[k].adrs;
+                coord->UpdateLWMatrix();
+                sceVu0CopyVector(pos, coord->lwMatrix[3]);
+                sceVu0AddVector(pos, pos, fobj2[i]->wp);
+                pos[3] = 1.0f;
+                ccEntryParamClear(&param);
+                sceVu0CopyVector(param.pos, pos);
+                param.type = 1;
+                param.id = worldman->GetFood();
+                param.area = 1;
+                param.entRoot = -1;
+                param.areaNum = game->field;
+                param.land = 0;
+                g_entCtrl->entryObject(&param);
+                foodNum--;
+            }
+        }
+    }
+    for (j = 0; j < 40; j++) {
+        for (i = 0; i < 40; i++) {
+            result.num = 0;
+            if (fobj[i][j] != 0) {
+                if (fobj[i][j]->anm != 0) {
+                    fobj[i][j]->anm->GetSubstAdrs("OBJ_xgfood0a*", &result);
+                }
+                else {
+                    fobj[i][j]->clump->GetObjAdrsF("OBJ_xgfood0a*", 0, &result);
+                }
+                if (result.num < 4 && result.num != 0) {
+                    foodNum = fieldrand(result.num) + 1;
+                    foodIndex[0] = 0;
+                    foodIndex[1] = 0;
+                    foodIndex[2] = 0;
+                    while (foodNum != 0) {
+                        while (1) {
+                            k = ccRand();
+                            k %= result.num;
+                            if (foodIndex[k] == 0) {
+                                break;
+                            }
+                        }
+                        foodIndex[k] = 1;
+                        coord = (ccCoord*)result.tbl[k].adrs;
+                        coord->UpdateLWMatrix();
+                        sceVu0CopyVector(pos, coord->lwMatrix[3]);
+                        sceVu0AddVector(pos, pos, fobj[i][j]->wp);
+                        pos[3] = 1.0f;
+                        ccEntryParamClear(&param);
+                        sceVu0CopyVector(param.pos, pos);
+                        param.type = 1;
+                        param.id = worldman->GetFood();
+                        param.area = 1;
+                        param.entRoot = -1;
+                        param.areaNum = game->field;
+                        param.land = 0;
+                        g_entCtrl->entryObject(&param);
+                        foodNum--;
+                    }
+                }
+            }
+        }
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetSpecialObj__5WORLDFv);
 
 void WORLD::SetMagicCircle()
