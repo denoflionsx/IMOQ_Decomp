@@ -3440,3 +3440,12 @@ switch dispatch. Invalid event flags, failed entries, and invalid field markers
 retain the native `sw zero, 0(zero)` fault followed by its `nop`, using the same
 assembly form as matched assertion helpers. The executor still differs and
 retains its assembly fallback.
+
+The executor's group-flag command preserves the incoming integer group when
+its script group is negative. Its desktop-list checks use the matched access
+and audio readers, keeping their signed quotient and remainder calculations
+separate from the write. Party removal, call-mask clearing, and party saving
+reuse the recorded root index. Event-status updates use the shared reader and
+an inferred writer with integer arguments; the party-call clear helper is also
+inferred. Their names are ours. The book and Piros message paths select the
+message table first, then compute the row once after the parody branch.
