@@ -3421,6 +3421,12 @@ lexical weight plus that of the statement that calls it, so the selector passed
 to `NewEffect`'s search loop inside the spawn loop costs 2 + 2·16; with the
 position copies expanded, `bp` costs more than that and the selector is spilled
 fourth, ahead of both characters.
+`effUpheavalFragment` assigns `tex` from `TexOf` in its pattern block only and
+writes the cast out in the fog-bit block, as `ccEffect`'s own code does. One
+`tex` shared by both blocks is a single node costing twice as much; kept apart,
+the pattern block's holder is cheap enough to be spilled before `i`, and `p1`
+keeps its place among the unspilled locals. Retail's recorded `x` is declared
+and left unused, as in the other fragment spawners.
 
 Both `effSkillTornadeRingsPos` overloads keep their CLUT and texture selectors
 in a local `TornadeClut` struct. Retail's debug records list only `eff`, `gp`,

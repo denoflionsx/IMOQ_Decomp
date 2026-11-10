@@ -4979,8 +4979,6 @@ int effMagicAttackSign(ccChar* tp, int atr)
     startParticleGenerator(gp);
     return 1;
 }
-#ifdef NON_MATCHING
-// Retail colors the selector and loop locals in a different order.
 ccEffect* effUpheavalFragment(sceVu0FVECTOR p, sceVu0FVECTOR r, float v, int n, int atr)
 {
     ccEffect* eff;
@@ -4989,6 +4987,7 @@ ccEffect* effUpheavalFragment(sceVu0FVECTOR p, sceVu0FVECTOR r, float v, int n, 
     int rn;
     int i;
     int life = -1;
+    float x;
     int p1;
     int p2 = -1;
     int p3 = -1;
@@ -5033,7 +5032,7 @@ ccEffect* effUpheavalFragment(sceVu0FVECTOR p, sceVu0FVECTOR r, float v, int n, 
             eff->lifeTime = life;
             sceVu0CopyVector(eff->pos, p);
             if (atr == 2) {
-                tex = static_cast<ccEff*>(eff->effPtr);
+                tex = TexOf(eff);
                 tex->patNum = p2;
                 tex->rotate = DEG2RAD((rand() >> 3) & 0xF800);
             }
@@ -5056,16 +5055,12 @@ ccEffect* effUpheavalFragment(sceVu0FVECTOR p, sceVu0FVECTOR r, float v, int n, 
                 static_cast<ccClump*>(eff->effPtr)->SetFogSw(1);
             }
             if (atr == 2) {
-                tex = static_cast<ccEff*>(eff->effPtr);
-                tex->SetPrim((tex->GetPrim() & ~0x20) | 0x20);
+                static_cast<ccEff*>(eff->effPtr)->SetPrim((static_cast<ccEff*>(eff->effPtr)->GetPrim() & ~0x20) | 0x20);
             }
         }
     }
     return eff;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effUpheavalFragment__FPfPffii);
-#endif
 ccEffect* effUpheavalFlash(float* p, sceVu0FVECTOR r, float v, int n, int atr)
 {
     ccEffect* eff;
