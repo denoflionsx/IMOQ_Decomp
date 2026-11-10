@@ -7008,73 +7008,84 @@ void ccThEvent(ccTscb* tscb)
     }
 }
 
-#ifdef NON_MATCHING
 static void eventSub(int grp)
 {
     ccEvTbl* tbl;
     signed short* eot;
     int ev;
 
-    if (!(saveData->eventFlag[grp] & 0x4000000000000000L) && !(saveData->eventFlag[grp] & 0x8000000000000000L)) {
-        tbl = eventTbl[grp / 50];
-        eot = tbl[grp % 50].tbl;
-        if (eot && eventMng->CheckOpen(eot, grp, -1, 2)) {
-            eventMng->ClearCurrentOpen();
-            for (ev = 0; ev < 62; ev++) {
-                if (*eot == -1) {
-                    break;
-                }
-                while (*eot == -2) {
-                    eot = eventMng->SetCurrentOpen(eot);
-                }
-                if (!(saveData->eventFlag[grp] & (1L << ev))) {
-                    if (eventMng->CheckOpen(eot, grp, ev, 2)) {
-                        eventMng->Execute(eot, grp, ev, 2);
-                    }
-                    else {
-                        eventMng->Execute(eot, grp, ev, 0);
-                    }
-                }
-                else {
-                    eventMng->CheckOpen(eot, grp, ev, 0);
-                    eventMng->Execute(eot, grp, ev, 0);
-                }
+    if (saveData->eventFlag[grp] & 0x4000000000000000L) {
+        return;
+    }
+    if (saveData->eventFlag[grp] & 0x8000000000000000L) {
+        return;
+    }
+    tbl = eventTbl[grp / 50];
+    eot = tbl[grp % 50].tbl;
+    if (!eot) {
+        return;
+    }
+    if (!eventMng->CheckOpen(eot, grp, -1, 2)) {
+        return;
+    }
+    eventMng->ClearCurrentOpen();
+    for (ev = 0; ev < 62; ev++) {
+        // The terminator test is the else of an empty arm; retail keeps its separate jump.
+        if (*eot != -1) {
+        }
+        else {
+            break;
+        }
+        while (*eot == -2) {
+            eot = eventMng->SetCurrentOpen(eot);
+        }
+        if (!(saveData->eventFlag[grp] & (1L << ev))) {
+            if (eventMng->CheckOpen(eot, grp, ev, 2)) {
+                eventMng->Execute(eot, grp, ev, 2);
             }
+            else {
+                eventMng->Execute(eot, grp, ev, 0);
+            }
+        }
+        else {
+            eventMng->CheckOpen(eot, grp, ev, 0);
+            eventMng->Execute(eot, grp, ev, 0);
         }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", eventSub__Fi);
-#endif
 
-#ifdef NON_MATCHING
 void ccEventFlagSet(int grp)
 {
     ccEvTbl* tbl;
     signed short* eot;
     int ev;
 
-    if (!(saveData->eventFlag[grp] & 0x4000000000000000L) && !(saveData->eventFlag[grp] & 0x8000000000000000L)) {
-        tbl = eventTbl[grp / 50];
-        eot = tbl[grp % 50].tbl;
-        if (eot) {
-            eventMng->CheckOpen(eot, grp, -1, 0);
-            for (ev = 0; ev < 62; ev++) {
-                if (*eot == -1) {
-                    break;
-                }
-                while (*eot == -2) {
-                    eot = eventMng->SetCurrentOpen(eot);
-                }
-                eventMng->CheckOpen(eot, grp, ev, 0);
-                eventMng->Execute(eot, grp, ev, 1);
-            }
+    if (saveData->eventFlag[grp] & 0x4000000000000000L) {
+        return;
+    }
+    if (saveData->eventFlag[grp] & 0x8000000000000000L) {
+        return;
+    }
+    tbl = eventTbl[grp / 50];
+    eot = tbl[grp % 50].tbl;
+    if (!eot) {
+        return;
+    }
+    eventMng->CheckOpen(eot, grp, -1, 0);
+    for (ev = 0; ev < 62; ev++) {
+        // The terminator test is the else of an empty arm; retail keeps its separate jump.
+        if (*eot != -1) {
         }
+        else {
+            break;
+        }
+        while (*eot == -2) {
+            eot = eventMng->SetCurrentOpen(eot);
+        }
+        eventMng->CheckOpen(eot, grp, ev, 0);
+        eventMng->Execute(eot, grp, ev, 1);
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", ccEventFlagSet__Fi);
-#endif
 
 void ccEntryEventMng()
 {

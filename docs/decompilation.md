@@ -3542,6 +3542,12 @@ have supplied it. Speed types zero and one share the linear movement arm.
 The guarded hold thread uses the `GetParam` inline from matched audio and
 stream-demo siblings.
 
+`eventSub` and `ccEventFlagSet` leave through separate early returns, which
+retail's exit branches show by landing after the loop's alignment pad instead
+of on it. Their table walk tests the terminator as the else of an empty arm,
+`if (*eot != -1) { } else { break; }`: retail branches over a separate jump
+there, and every other spelling of the test folds the two into one branch.
+
 The hold thread uses an inferred `BossEntry` field accessor; its name is ours.
 Its name literal is source-owned. Main's player-work references retain the
 retail relocations to GCMN's BSS owner, including in the remaining event-manager
