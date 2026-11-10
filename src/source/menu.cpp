@@ -352,6 +352,19 @@ static inline void AddTradeCount(int charType, int id)
     saveData->AddTradeCount(charType, id);
 }
 
+// Inferred inline APIs; the names are ours.
+static inline void SetUV(ccSprite* s, int u, int v)
+{
+    s->su = u;
+    s->sv = v;
+}
+
+static inline void SetScale(ccSprite* s, float x, float y)
+{
+    s->sx = x;
+    s->sy = y;
+}
+
 static inline char* TitleOf(ccMenuList* ml)
 {
     return ml->element->strT;
@@ -2529,7 +2542,97 @@ void ccMenuCtrl::ScreenMenu()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ScreenMenuDisp__10ccMenuCtrlFv);
+// Shows the offset and draws a blinking frame of edge markers.
+void ccMenuCtrl::ScreenMenuDisp()
+{
+    ccMenuList* ml = &menuList[menu];
+    int n;
+    char* str;
+    float x;
+    float y;
+
+    menuWindow->SetType(1);
+    menuWindow->SetColor(7);
+    menuWindow->SetAlpha(alpha);
+    menuWindow->SetPos(200.0f, 188.0f);
+    menuWindow->DispSquare(6, 2, 0);
+    font->SetColor(7);
+    font->SetType(1);
+    font->ctrl |= 0x10;
+    font->SetAlpha(alpha);
+    font->SetPos(216.0f, 204.0f);
+    str = "X :";
+    font->MakePacketStr(str, 0);
+    font->MakeSignedNum(3, ml->sx / 3 - 16);
+    font->SetPos(216.0f, 224.0f);
+    str = "Y :";
+    font->MakePacketStr(str, 0);
+    font->MakeSignedNum(3, ml->sy - 16);
+    menuWindowA->SetColor(10);
+    n = waitCount;
+    if (n > 15) {
+        n = 30 - n;
+    }
+    n = n * 128 / 15;
+    n += 16;
+    if (alpha < n) {
+        n = alpha;
+    }
+    menuWindowA->SetAlpha(n);
+    menuWindowA->SetTexPos(0x54, 0x81, 1);
+    SetUV(menuWindowA, 1, 1);
+    menuWindowA->SetCenter(0.0f, 0.0f);
+    SetScale(menuWindowA, 10.0f, 80.0f);
+    menuWindowA->SetPos(0.0f, 0.0f);
+    menuWindowA->MakePacket(0, 1);
+    SetScale(menuWindowA, 70.0f, 10.0f);
+    menuWindowA->SetPos(10.0f, 0.0f);
+    menuWindowA->MakePacket(0, 1);
+    x = 0.0f;
+    y = 368.0f;
+    SetScale(menuWindowA, 10.0f, 80.0f);
+    menuWindowA->SetPos(x, y);
+    menuWindowA->MakePacket(0, 1);
+    SetScale(menuWindowA, 70.0f, 10.0f);
+    menuWindowA->SetPos(10.0f, 438.0f);
+    menuWindowA->MakePacket(0, 1);
+    x = 502.0f;
+    y = 0.0f;
+    SetScale(menuWindowA, 10.0f, 80.0f);
+    menuWindowA->SetPos(x, y);
+    menuWindowA->MakePacket(0, 1);
+    SetScale(menuWindowA, 70.0f, 10.0f);
+    menuWindowA->SetPos(432.0f, 0.0f);
+    menuWindowA->MakePacket(0, 1);
+    x = 502.0f;
+    y = 368.0f;
+    SetScale(menuWindowA, 10.0f, 80.0f);
+    menuWindowA->SetPos(x, y);
+    menuWindowA->MakePacket(0, 1);
+    SetScale(menuWindowA, 70.0f, 10.0f);
+    menuWindowA->SetPos(432.0f, 438.0f);
+    menuWindowA->MakePacket(0, 1);
+    x = 251.0f;
+    y = 112.0f;
+    SetScale(menuWindowA, 10.0f, 48.0f);
+    menuWindowA->SetPos(x, y);
+    menuWindowA->MakePacket(0, 1);
+    x = 251.0f;
+    y = 288.0f;
+    SetScale(menuWindowA, 10.0f, 48.0f);
+    menuWindowA->SetPos(x, y);
+    menuWindowA->MakePacket(0, 1);
+    x = 128.0f;
+    y = 219.0f;
+    SetScale(menuWindowA, 48.0f, 10.0f);
+    menuWindowA->SetPos(x, y);
+    menuWindowA->MakePacket(0, 1);
+    x = 336.0f;
+    y = 219.0f;
+    SetScale(menuWindowA, 48.0f, 10.0f);
+    menuWindowA->SetPos(x, y);
+    menuWindowA->MakePacket(0, 1);
+}
 // Volume settings, edited in temp[] as 0..32 steps (output as 0..1) and saved as 0..256.
 void ccMenuCtrl::SoundMenu()
 {
@@ -3218,8 +3321,6 @@ void ccMenuCtrl::FairyshopMenu()
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", BreederMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GetItemMenu__10ccMenuCtrlFv);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit12317);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit12318);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit13687);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit13688);
 // Rolls an item from the area's table for source kind type when item is negative. The table is
