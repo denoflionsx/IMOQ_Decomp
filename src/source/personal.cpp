@@ -12,6 +12,27 @@
 
 extern ccChar* cmndEneRoot;
 
+// Chat lines per character, defined with the other party messages.
+extern char* aLotOfEnemyMessages[];
+extern char* chatCmdAssignAcceptMessages[];
+extern char* attributeCriticalMessages[];
+extern char* chatCmdNothingDenyMessages[];
+extern char* conditionRedMessages[];
+extern char* conditionModifyEnemyMessages[];
+extern char* chatCmdDisableOcarinaDenyMessages[];
+extern char* changeEquipOkMessages[];
+extern char* ghostConditionMessages[];
+extern char* chatCmdHealPlzAcceptMessages[];
+extern char* healPlzMessages[];
+extern char* levelDownMessages[];
+extern char* levelUpMessages[];
+extern char* chatCmdNoBattleModeDenyMessages[];
+extern char* chatCmdNoOcarinaDenyMessages[];
+extern char* shortOfSpMessages[];
+extern char* chatCmdSkillAcceptMessages[];
+extern char* treatmentPlzMessages[];
+extern char* chatCmdUseOcarinaMessages[];
+
 int ccCheckTargetConditionBySkill(ccChar* tp, int sid);
 void ccSkillRequest(ccChar* p, ccChar* tp, int sid);
 int ccSkillCheckType(int id);
@@ -387,48 +408,200 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageAccept__4ccAIFv)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageHealStart__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageCureStart__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageResurrectStart__4ccAIFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageOOM__4ccAIFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageCanNot__4ccAIFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageNoBattleModeDeny__4ccAIFv);
+void ccAI::ChatMessageOOM()
+{
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        ChatMessage(shortOfSpMessages[MessageIndex()], 0, 0, 0);
+    }
+}
+void ccAI::ChatMessageCanNot()
+{
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        ChatMessage(chatCmdNothingDenyMessages[MessageIndex()], 0, 0, 0);
+    }
+}
+void ccAI::ChatMessageNoBattleModeDeny()
+{
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        ChatMessage(chatCmdNoBattleModeDenyMessages[MessageIndex()], 0, 0, 0);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageGhost__4ccAIFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageConditionMinus__4ccAIFv);
+void ccAI::ChatMessageConditionMinus()
+{
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        ChatMessage(conditionRedMessages[MessageIndex()], 0, 0, 0);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageThanksHeal__4ccAIFP6ccChari);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageThanksResurrect__4ccAIFP6ccChar);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageThanksBuff__4ccAIFP6ccChar);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageUseOcarina__4ccAIFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageNoOcarinaDeny__4ccAIFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageDisableOcarinaDeny__4ccAIFv);
+void ccAI::ChatMessageUseOcarina()
+{
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        ChatMessage(chatCmdUseOcarinaMessages[MessageIndex()], 0, 0, 0);
+    }
+}
+void ccAI::ChatMessageNoOcarinaDeny()
+{
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        ChatMessage(chatCmdNoOcarinaDenyMessages[MessageIndex()], 0, 0, 0);
+    }
+}
+void ccAI::ChatMessageDisableOcarinaDeny()
+{
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        ChatMessage(chatCmdDisableOcarinaDenyMessages[MessageIndex()], 0, 0, 0);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageEnteredField__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageVictory__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageNeutral__4ccAIFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageHealPlz__4ccAIFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageTreatmentPlz__4ccAIFv);
+void ccAI::ChatMessageHealPlz()
+{
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        ChatMessage(healPlzMessages[MessageIndex()], 0, 0, 0);
+    }
+}
+void ccAI::ChatMessageTreatmentPlz()
+{
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        ChatMessage(treatmentPlzMessages[MessageIndex()], 0, 0, 0);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageResurrectPlz__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageReencounter__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageEnteredTown__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageChatCmdAccept__4ccAIFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageDamage__4ccAIFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageAttack__4ccAIFP6ccCharii);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageEquipOK__4ccAIFv);
+void ccAI::ChatMessageEquipOK()
+{
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        ChatMessage(changeEquipOkMessages[MessageIndex()], 0, 0, 0);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageEquipNOT__4ccAIFi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageAttributeCritical__4ccAIFv);
+void ccAI::ChatMessageAttributeCritical()
+{
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        ChatMessage(attributeCriticalMessages[MessageIndex()], 0, 0, 0);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageAttributeGuard__4ccAIFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageAttributeFollow__4ccAIFi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageHealPlzAccept__4ccAIFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageSkillAccept__4ccAIFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageAssignAccept__4ccAIFv);
+void ccAI::ChatMessageHealPlzAccept()
+{
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        ChatMessage(chatCmdHealPlzAcceptMessages[MessageIndex()], 0, 0, 0);
+    }
+}
+void ccAI::ChatMessageSkillAccept()
+{
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        ChatMessage(chatCmdSkillAcceptMessages[MessageIndex()], 0, 0, 0);
+    }
+}
+void ccAI::ChatMessageAssignAccept()
+{
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        ChatMessage(chatCmdAssignAcceptMessages[MessageIndex()], 0, 0, 0);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageConditionModify__4ccAIFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageWaitPlz__4ccAIFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageGhostCondition__4ccAIFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageLevelDown__4ccAIFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageLevelUp__4ccAIFv);
+void ccAI::ChatMessageGhostCondition()
+{
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        ChatMessage(ghostConditionMessages[MessageIndex()], 0, 0, 0);
+    }
+}
+void ccAI::ChatMessageLevelDown()
+{
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        ChatMessage(levelDownMessages[MessageIndex()], 0, 0, 0);
+    }
+}
+void ccAI::ChatMessageLevelUp()
+{
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        ChatMessage(levelUpMessages[MessageIndex()], 0, 0, 0);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessagePresentOtherFellow__4ccAIFP6ccChar);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageDeadOtherFellow__4ccAIFPc);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageOpenTrapBox__4ccAIFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageQuitPucciguso__4ccAIFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageConditionModifyEnemy__4ccAIFv);
+void ccAI::ChatMessageConditionModifyEnemy()
+{
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        ChatMessage(conditionModifyEnemyMessages[MessageIndex()], 0, 0, 0);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageOpenTreasureBox__4ccAIFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageALotOfEnemy__4ccAIFv);
+void ccAI::ChatMessageALotOfEnemy()
+{
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        ChatMessage(aLotOfEnemyMessages[MessageIndex()], 0, 0, 0);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageBetterWeapon__4ccAIFPc);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageWorseWeaponMessages__4ccAIFPc);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatMessageFellowIsHighLevel__4ccAIFPc);
