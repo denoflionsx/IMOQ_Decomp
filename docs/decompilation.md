@@ -2760,6 +2760,15 @@ the cover loop: assigning in both loops merges each pair into one register
 candidate, and the cover loop's temporaries then keep the first loop's index out
 of `v1`. `lp` is declared last, as the debug records list it.
 
+`DrawCircleOnMiniMap` sets the dot texture inside the field-map test; the
+test's branch lands after those stores. Its icon position goes through
+`MiniMapPos` after both raw cell values are read, which leaves `circleX` and
+`circleY` without registers as in retail. `x` is doubled and then mirrored in
+two statements, as `DrawLakeOnMiniMap` does: the extra definition and use raise
+its spill cost above the map-table pointers, so `ypos` is spilled in its place
+and `x` keeps the first saved register. The function's `posofs` initializer is
+now emitted by the compiler, so the later initializer fallbacks sit after it.
+
 ### Player virtual methods and literal fallbacks
 
 The retail `ccSpcChar` and `ccPlayer` vtables contain only `CheckAction` after
