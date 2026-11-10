@@ -1003,7 +1003,7 @@ ccEffect* effTransferStr(float* pos, float offZ, ccLayer* layerPtr);
 static inline ccStream* GetSceneStream(const char* name)
 {
     ccStream* stream;
-    char ccsName[32];
+    char ccsName[16];
     int len;
 
     stream = ccStream::GetCCSAdrsNE(name);
@@ -2333,8 +2333,6 @@ static void Func_str0581(ccTscb* tscb)
     while (!tscb->param[1] && (ccs->state & 0x40)) {
         ccs->drawEnv->SetFog(str0581Fog[0], str0581Fog[1], 0);
         switch (ccs->frameNow) {
-        case 2:
-            break;
         case 1050:
             bs->Enable(1.005f, 0.0f, 0x58808080);
             break;
@@ -2343,12 +2341,16 @@ static void Func_str0581(ccTscb* tscb)
             bs->execTime = 0;
             bs->fadeTime = 0;
             break;
+        case 2:
+            break;
         }
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             if (eventExNoteParam >= 600 && eventExNoteParam < 611) {
                 if (evobj->SetObj(eventExNoteParam)) {
-                    if (evobj->tbl->type == 0) {
+                    switch (evobj->tbl->type) {
+                    case 0:
                         ccEffPart0580::Create(part, smeff, evobj->coord, (ccEffPartParam0580*)evobj->tbl->param);
+                        break;
                     }
                 }
             }
