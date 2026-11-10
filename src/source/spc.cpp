@@ -2,6 +2,8 @@
 #include "include_asm.h"
 #include "libvu0.h"
 #include "source/filelib.h"
+#include "system/libhit.h"
+#include "source/hit.h"
 #include "system/font.h"
 #include "system/libcc3d.h"
 #include "system/libccs.h"
@@ -500,7 +502,114 @@ void ccSpcChar::ConditionAdjustment()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/spc", HitCheck__9ccSpcCharFPf);
+extern unsigned int hitResultCharType;
+
+// Inferred helper; the XY length of a screen-relative position.
+inline float PlaneLength(float* p)
+{
+    float v[4];
+
+    sceVu0CopyVector(v, p);
+    v[2] = 0.0f;
+    v[3] = 1.0f;
+    return sqrtf(sceVu0InnerProduct(v, v));
+}
+
+int ccSpcChar::HitCheck(float* movePos)
+{
+    int result;
+    int msk;
+    float dd;
+    float spd;
+    float ap[4];
+    float bp[4];
+    float hp1[4];
+    float hp2[4];
+
+    result = 0;
+    sceVu0CopyVector(hp1, movePos);
+    hp1[0] += pos[0];
+    hp1[1] += pos[1];
+    hp1[2] += pos[2];
+    hp1[3] = 1.0f;
+    hp1[2] = ccLandHitCheck(hp1, 0x20000001);
+    sceVu0CopyVector(bodyHit.pos, hp1);
+    bodyHit.radius = base->width + nowSpeed;
+    if (!(base->type & 1) && game->area == 1 && !worldman->CheckEventArea()) {
+        if (PlaneLength(posP) > 7000.0f) {
+            return result;
+        }
+    }
+    if (actNum == 14 || condition.dead == 4) {
+        bodyHit.HitDisable();
+    }
+    if (CheckControlMode()) {
+        msk = bodyHit.mask;
+        bodyHit.mask = -8;
+    }
+    if (bodyHit.CollisionDetection()) {
+        if (hitResultCharType & 2) {
+            result |= 1;
+        }
+        sceVu0AddVector(hp1, movePos, bodyHit.offset);
+        hp1[0] += pos[0];
+        hp1[1] += pos[1];
+        hp1[2] += pos[2];
+        hp1[3] = 1.0f;
+        hp1[2] = ccLandHitCheck(hp1, 0x20000001);
+        sceVu0CopyVector(bodyHit.pos, hp1);
+        if (bodyHit.CollisionDetection()) {
+            if (hitResultCharType & 2) {
+                result |= 1;
+            }
+            sceVu0AddVector(hp2, hp1, bodyHit.offset);
+            hp2[2] = ccLandHitCheck(hp2, 0x20000001);
+            hp2[3] = 1.0f;
+            sceVu0AddVector(hp1, hp1, hp2);
+            sceVu0ScaleVector(hp1, hp1, 0.5f);
+            hp1[3] = 1.0f;
+            hp1[2] = ccLandHitCheck(hp1, 0x20000001);
+        }
+        sceVu0CopyVector(ap, pos);
+        sceVu0CopyVector(bp, hp1);
+        ap[2] += bodyHit.height;
+        bp[2] += bodyHit.height;
+        if (ccHitCheckLM2(ap, bp, 0x40000001) != -1.0f) {
+            ZERO_VECTOR(movePos);
+        }
+        else {
+            sceVu0SubVector(movePos, hp1, pos);
+            sceVu0SubVector(ap, hp1, pos);
+            ap[2] = 0.0f;
+            ap[3] = sqrtf(sceVu0InnerProduct(ap, ap));
+        }
+        sceVu0CopyVector(ap, pos);
+        sceVu0AddVector(bp, pos, movePos);
+        ap[2] += bodyHit.height;
+        bp[2] += bodyHit.height;
+        bp[3] = 1.0f;
+        if (ccHitCheckLM2(ap, bp, 0x40000001) != -1.0f) {
+            ZERO_VECTOR(movePos);
+        }
+        spd = runFlag ? 8.0f : 1.0f;
+        if (movePos[0] < spd && movePos[0] > -spd && movePos[1] < spd && movePos[1] > -spd) {
+            result |= 2;
+        }
+    }
+    else {
+        sceVu0CopyVector(ap, pos);
+        sceVu0CopyVector(bp, hp1);
+        ap[2] += bodyHit.height;
+        bp[2] += bodyHit.height;
+        if (ccHitCheckLM2(ap, bp, 0x40000001) != -1.0f) {
+            ZERO_VECTOR(movePos);
+        }
+    }
+    if (CheckControlMode()) {
+        bodyHit.mask = msk;
+    }
+    return result;
+}
 int ccSpcChar::CheckSpRegeneSpeed()
 {
     if (moveFlag || skillID) {
