@@ -1036,20 +1036,6 @@ static inline void EmitSceneHit(ccAnmNote* note, const float* angles, ccLayer* l
     }
 }
 
-// Inferred inline API for transfer notes. The name is ours.
-static inline void EmitSceneTransfer(ccAnmNote* note, float offZ, ccLayer* layer)
-{
-    if (layer) {
-        note->coord->UpdateLWMatrix();
-        sceVu0CopyVector(vecWork[vecWorkCnt], note->coord->lwMatrix[3]);
-        effTransferStr(vecWork[vecWorkCnt], offZ, layer);
-        vecWorkCnt++;
-        if (vecWorkCnt >= 8) {
-            vecWorkCnt = 0;
-        }
-    }
-}
-
 ccCoord* ccEventObj::SetObj(unsigned int eventNum)
 {
     const ccEventObjTbl* l_tbl;
@@ -1133,6 +1119,20 @@ int ccGetStreamDemoMsg()
 
 static const float charHeightTbl[18] = { 160.0f, 190.0f, 190.0f, 190.0f, 185.0f, 220.0f, 180.0f, 180.0f, 210.0f,
                                          190.0f, 150.0f, 170.0f, 170.0f, 175.0f, 170.0f, 165.0f, 160.0f, 210.0f };
+
+// Inferred inline API for transfer notes. The name is ours.
+static inline void EmitSceneTransfer(ccAnmNote* note, int type, ccLayer* layer)
+{
+    if (layer) {
+        note->coord->UpdateLWMatrix();
+        sceVu0CopyVector(vecWork[vecWorkCnt], note->coord->lwMatrix[3]);
+        effTransferStr(vecWork[vecWorkCnt], charHeightTbl[type], layer);
+        vecWorkCnt++;
+        if (vecWorkCnt >= 8) {
+            vecWorkCnt = 0;
+        }
+    }
+}
 INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1876);
 INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1877);
 INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1878);
@@ -1587,7 +1587,7 @@ static void Func_str0150(ccTscb* tscb)
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
             case 500:
-                EmitSceneTransfer(eventExNote, charHeightTbl[0], strEffLayer);
+                EmitSceneTransfer(eventExNote, 0, strEffLayer);
                 break;
             case 899:
                 tim = FrameEnd(ccs) - FrameNow(ccs);
@@ -1881,7 +1881,7 @@ static void Func_str0570(ccTscb* tscb)
                 fd->Entry(tim, 0xFFFFFF, 0x80FFFFFF);
                 break;
             case 500:
-                EmitSceneTransfer(eventExNote, charHeightTbl[0], strEffLayer);
+                EmitSceneTransfer(eventExNote, 0, strEffLayer);
                 break;
             default:
                 switch (eventExNoteParam % 10) {
@@ -2357,7 +2357,7 @@ static void Func_str0581(ccTscb* tscb)
             else {
                 switch (eventExNoteParam) {
                 case 699:
-                    EmitSceneTransfer(eventExNote, charHeightTbl[17], strEffLayer);
+                    EmitSceneTransfer(eventExNote, 17, strEffLayer);
                     break;
                 case 900:
                     fd->Entry(45, 0x80FFFFFF, 0xFFFFFF);
@@ -2584,7 +2584,7 @@ static void Func_str0305(ccTscb* tscb)
                 bs->flag = 2;
                 break;
             case 500:
-                EmitSceneTransfer(eventExNote, charHeightTbl[0], strEffLayer);
+                EmitSceneTransfer(eventExNote, 0, strEffLayer);
                 break;
             case 899:
                 tim = FrameEnd(ccs) - FrameNow(ccs);
@@ -2844,10 +2844,10 @@ static void Func_str0610(ccTscb* tscb)
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
             case 500:
-                EmitSceneTransfer(eventExNote, charHeightTbl[0], strEffLayer);
+                EmitSceneTransfer(eventExNote, 0, strEffLayer);
                 break;
             case 510:
-                EmitSceneTransfer(eventExNote, charHeightTbl[17], strEffLayer);
+                EmitSceneTransfer(eventExNote, 17, strEffLayer);
                 break;
             case 5:
                 bs->Enable(1.01f, 0.0f, 0x40808080);

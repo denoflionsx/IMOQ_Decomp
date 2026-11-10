@@ -3173,7 +3173,9 @@ the `!` spelling changes `str7100`'s later float-argument order. The fade wrappe
 rectangle into locals before choosing the duration. The blur wrapper passes its
 layer through an accessor and reads the alpha byte before clearing
 `fadeAlpha0`. The hit and transfer helpers take the effect layer as their last
-argument, and the transfer height is `charHeightTbl[0]` rather than a literal.
+argument. The transfer helper takes the character-height index and reads
+`charHeightTbl` at the effect call: retail loads the height there for every
+index, whereas a by-value float is preloaded into `$f20` for index 17.
 
 ### Effect controller integration
 
