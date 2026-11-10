@@ -110,6 +110,10 @@ extern char* dialogOnOff;
 extern char* fountainNameStr;
 extern char* breedingMenuStr;
 extern char* shopStr;
+extern char* gtMenuInfo;
+extern char* gtTownMenuHelp[];
+extern char* gtTownMenuWarn;
+extern char* gtTownMenuStr;
 extern char* chatMenuHelp[];
 extern char* targetMenuWarn;
 extern char* chatActionStr[1];
@@ -9820,7 +9824,174 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtListMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtListMenuDisp__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtRecordMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtRecordMenuDisp__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtTownMenu__10ccMenuCtrlFv);
+// Chaos Gate travel to another root town: pick a town, confirm, then the party warps out one
+// member at a time.
+void ccMenuCtrl::GtTownMenu()
+{
+    ccMenuList* ml;
+    short townList[5];
+    char str[177];
+    int i;
+    int y;
+    ccMsgData m;
+    char* strh;
+    ccSpcChar* spc;
+
+    ml = &menuList[menu];
+    switch (proccess) {
+    case 0:
+        if (!eventMng->CheckOperate(16, 0)) {
+            if (ccCheckTarget(cmndTargetPrev)) {
+                cmndTargetPrev->EntryAffect(plw.pw, 0, 0, 0, 0);
+            }
+            cmndTargetFix = 0;
+            CloseMenu();
+            break;
+        }
+        bgStatus = 1;
+        ml->y = 0;
+        str[0] = 0;
+        for (i = 0; i < 5; i++) {
+            if ((saveData->townMoveFlag & (1 << i)) && i != game->town) {
+                townList[ml->y] = i;
+                ml->y++;
+                ccKanjiStrcat(str, ccKanjiStrSeparate(gtTownMenuStr, i), 16);
+            }
+        }
+        if (ml->y == 0) {
+            OpenInfo1(gtTownMenuWarn);
+            proccess = 1;
+            break;
+        }
+        ml->disp = 8;
+        menuStatus = 1;
+        exceptionDisp = 1;
+        menuKanji->Extract(str);
+        proccess = 2;
+        break;
+    case 1:
+        if (ccMsg->Check(0)) {
+            ccWakeAllThread();
+            Disp();
+            ccBreathThread(1);
+            StillOff();
+            bgStatus = 3;
+            ccMsg->Close();
+            ccChangeCmndTarget(cmndTargetPrev);
+            BackMenu();
+        }
+        break;
+    case 2:
+        y = 0;
+        for (i = 0; i < 5; i++) {
+            if ((saveData->townMoveFlag & (1 << i)) && i != game->town) {
+                townList[y] = i;
+                y++;
+            }
+        }
+        Select(0, 0, 0);
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            ccWakeAllThread();
+            Disp();
+            ccBreathThread(1);
+            StillOff();
+            bgStatus = 3;
+            ccChangeCmndTarget(cmndTargetPrev);
+            BackMenu();
+        }
+        else if (i == saveData->assignPADok) {
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            menuStatus = 3;
+            ml->index = townList[ml->select];
+            proccess++;
+        }
+        m.emode = 0x100;
+        strh = gtTownMenuHelp[townList[ml->select]];
+        m.str[0] = 0;
+        m.str[1] = ccKanjiStrSeparate(strh, 0);
+        m.str[2] = ccKanjiStrSeparate(strh, 1);
+        m.str[3] = ccKanjiStrSeparate(strh, 2);
+        ccMsg->DispMsg(&m, 0);
+        break;
+    case 3:
+        if (!menuStatus) {
+            proccess++;
+        }
+        break;
+    case 4:
+        menuStatus = 1;
+        ml->disp = 11;
+        ml->x = 6;
+        ml->y = 2;
+        ml->page = ml->select;
+        ml->select = 0;
+        SetKanji(menuKanji, dialogDefault);
+        strcpy(str, gtMenuInfo);
+        strcat(str, ccKanjiStrSeparate(gtTownMenuStr, ml->index));
+        strcat(str, ".");
+        OpenInfo1(str);
+        menuWindow->InitCursol(1);
+        menuWindowPr->InitCursol(1);
+        proccess++;
+        break;
+    case 5:
+        Select(0, 0, 0);
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            ccMsg->Close();
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            menuStatus = 3;
+            proccess++;
+        }
+        else if (i == saveData->assignPADok) {
+            ccMsg->Close();
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            if (ml->select == 1) {
+                menuStatus = 3;
+                proccess++;
+            }
+            else {
+                ccWakeAllThread();
+                Disp();
+                ccBreathThread(1);
+                StillOff();
+                bgStatus = 3;
+                menuStatus = 3;
+                waitCount = 0;
+                proccess = 10;
+            }
+        }
+        break;
+    case 6:
+        if (!menuStatus) {
+            ml->x = 9;
+            ml->select = ml->page;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess = 0;
+        }
+        break;
+    case 10:
+        waitCount++;
+        for (i = 0; i < 3; i++) {
+            if (waitCount == i * 30 + 5) {
+                spc = (ccSpcChar*)ccPartyManager.memberChar[i];
+                if (spc) {
+                    spc->TransferOut();
+                }
+            }
+        }
+        if (waitCount++ > 210) {
+            ccSpcManager.DeleteNoPartyMember();
+            game->ChangeArea(0, ml->index);
+        }
+        break;
+    }
+}
 // Marks each other reachable town that still has an unread gate word.
 void ccMenuCtrl::GtTownMenuDisp()
 {
