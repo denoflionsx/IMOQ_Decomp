@@ -113,6 +113,12 @@ static inline int BlockOf(ccGame* g)
     return g->block;
 }
 
+// Inferred inline animation accessor, as in boss03; the name is ours.
+static inline unsigned int FrameMaxOf(ccAnm* a)
+{
+    return a->anmChunk->frameMax;
+}
+
 // Inferred inline pattern-opacity API. The name is ours.
 static inline float EffectPatternTransparency(ccEff* eff, unsigned short frame)
 {
@@ -6582,8 +6588,6 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7704);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8234);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8658);
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8557);
-#ifdef NON_MATCHING
 void DUNGEON::MoveDoor(int here)
 {
     int i;
@@ -6613,14 +6617,14 @@ void DUNGEON::MoveDoor(int here)
                         }
                     }
                     else {
-                        if (CloseStart == door[i]->anmChunk->frameMax) {
+                        if (CloseStart == FrameMaxOf(door[i])) {
                             sceVu0CopyVector(n, door[i]->matrix[3]);
                             PlayDoorSound(type, n);
                         }
                         if (CloseStart) {
                             obj = (ccObj*)door[i]->GetSubstAdrsF("OBJ_w_9e20_", false);
                             sceVu0CopyVector(n, obj->matrix[3]);
-                            n[2] -= 6.4f;
+                            n[2] = n[2] - 6.4f;
                             sceVu0UnitMatrix(obj->matrix);
                             sceVu0TransMatrix(obj->matrix, obj->matrix, n);
                             obj->matCalcSW = 1;
@@ -6643,9 +6647,6 @@ void DUNGEON::MoveDoor(int here)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", MoveDoor__7DUNGEONFi);
-#endif
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8668);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit8669);
@@ -6749,11 +6750,10 @@ int DUNGEON::MakeMiniMap(int here)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", MakeMiniMap__7DUNGEONFi);
 #endif
 
-#ifdef NON_MATCHING
 void DUNGEON::DrawEff()
 {
     int i;
-    int flag;
+    int flag = 0;
 
     for (i = 0; i < 60; i++) {
         if (fire[i]) {
@@ -6767,8 +6767,7 @@ void DUNGEON::DrawEff()
         }
     }
     if (type == 8 || type == 9) {
-        flag = worldman->GetTime() == 2 || ishack == 3;
-        if (flag) {
+        if (worldman->GetTime() == 2 || ishack == 3) {
             for (i = 0; i < 5; i++) {
                 firefly[i]->Move();
                 firefly[i]->Draw();
@@ -6784,9 +6783,6 @@ void DUNGEON::DrawEff()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", DrawEff__7DUNGEONFv);
-#endif
 
 void DUNGEON::DrawWater()
 {
