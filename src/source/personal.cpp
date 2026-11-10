@@ -1406,7 +1406,101 @@ int ccAI::ChatCommandDeBuffPlz()
     }
     return 0;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ChatCommandBuffPlz__4ccAIFv);
+// As ChatCommandDeBuffPlz, for buffs on allies; the command is also closed after a success.
+int ccAI::ChatCommandBuffPlz()
+{
+    int i;
+    int j;
+    int si;
+    int sid;
+    int buffSkillMax;
+    int result;
+    short* myTbl;
+    ccCondition* cd;
+
+    result = 0;
+    if (!(skillMask & 16)) {
+        return 0;
+    }
+    if (!firstTime && count % 90 != 0) {
+        return 0;
+    }
+    cd = &bodyPtr->condition;
+    if (bodyPtr->condition.confusion || cd->sleep || cd->charm || cd->hold || cd->paralysis || cd->dead) {
+        return 0;
+    }
+    if (bodyPtr->skillID > 1) {
+        return 0;
+    }
+    if (CheckSchedule()) {
+        return 0;
+    }
+    buffSkillMax = CheckBuffSkillListNum();
+    if (!buffSkillMax && !SearchItemListByBuff()) {
+        return 0;
+    }
+    myTbl = spcBuffPriorityType[buffTableIndex[bodyPtr->base->id]];
+    for (i = 0; i < 5; i++) {
+        sid = myTbl[i];
+        if (sid < 0) {
+            if (sid == -1) {
+                for (j = 0; j < 6; j++) {
+                    if (BuffForUnusedFellow(buffSkillAbilityTable[j])) {
+                        if (firstTime) {
+                            firstTime = 0;
+                        }
+                        result = 1;
+                        goto done;
+                    }
+                }
+            }
+            else if (sid == -2) {
+                si = worldman->GetFieldAttrb();
+                if (BuffForUnusedFellow(buffSkillAttributeTable[si])) {
+                    if (firstTime) {
+                        firstTime = 0;
+                    }
+                    result = 1;
+                    goto done;
+                }
+                for (j = 0; j < 6; j++) {
+                    if (j != worldman->GetFieldAttrb() && BuffForUnusedFellow(buffSkillAttributeTable[j])) {
+                        if (firstTime) {
+                            firstTime = 0;
+                        }
+                        result = 1;
+                        goto done;
+                    }
+                }
+            }
+        }
+        else if (BuffForUnusedFellow(sid)) {
+            if (firstTime) {
+                firstTime = 0;
+            }
+            result = 1;
+            goto done;
+        }
+    }
+done:
+    if (game->inBattle != 1) {
+        if (strategy == 3) {
+            selfFlag = 1;
+            skillMask = 4;
+        }
+        else {
+            skillMask = 0;
+        }
+        if (chatCmd == 18) {
+            chatCmd = -1;
+            chatCmdFlag = 0;
+            if (firstTime) {
+                firstTime = 0;
+            }
+        }
+    }
+    return result;
+}
 void ccAI::ChatMessage(char* message, char* temp, char* arg1, char* arg2)
 {
     if (!manualSW && message) {
