@@ -8,6 +8,7 @@
 #include "source/world.h"
 #include "source/world_man.h"
 #include "system/libcc3d.h"
+#include "system/libccs.h"
 #include "system/libccs2.h"
 
 class NAME_TABLE {
@@ -1881,7 +1882,61 @@ void WORLD::SetSubObject(FOBJECT_TABLE* tbl, int loop)
         KeyObjNum++;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetLake__5WORLDFP13FOBJECT_TABLE);
+// Inferred helper; places a coordinate frame at a translation.
+inline void ccSetCoordTrans(ccCoord* coord, float* pos)
+{
+    sceVu0UnitMatrix(coord->matrix);
+    sceVu0TransMatrix(coord->matrix, coord->matrix, pos);
+    coord->matCalcSW = 1;
+}
+
+void WORLD::SetLake(FOBJECT_TABLE* tbl)
+{
+    FOBJECT2* fp;
+    int i;
+    int j;
+    int x;
+    int y;
+    int cnt;
+    int idx;
+    FOBJECT_INFO_TABLE* ptr;
+
+    ptr = tbl->p;
+    idx = fieldrand(tbl->num);
+    ptr += idx;
+    do {
+        x = fieldrand(37);
+        y = fieldrand(37);
+    } while (field->CheckMount(x, y, x + 3, y + 3) || field->CheckArea(x, y, x + 3, y + 3));
+    field->Hide(x + 1, y + 1, 1, 1);
+    field->Flat(x, y, 9, 9);
+    for (j = y; j < y + 3; j++) {
+        for (i = x; i < x + 3; i++) {
+            field->check[i][j] = 1;
+        }
+    }
+    fp = new FOBJECT2;
+    fp->type = 7;
+    fp->idx = idx;
+    fp->SetPosition2(x + 1, y + 1, ptr->w, ptr->h, field, ccs, ptr->clumpname, ptr->anmname);
+    fp->wp[2] = GetHeight(fp->wp[0], fp->wp[1]);
+    fp->wp[2] = 0.0f;
+    fobj2[KeyObjNum] = fp;
+    water = KeyObjNum;
+    waterSurface = new ccAnm;
+    waterSurface->SetAnm((ccAnmChunk*)effccs->GetChunkAdrsF("ANM_sfwat1_1a", 0), 0);
+    ccSetCoordTrans(waterSurface, fp->wp);
+    waterSurface2 = new ccAnm;
+    waterSurface2->SetAnm((ccAnmChunk*)effccs->GetChunkAdrsF("ANM_sfwat1_1a", 0), 0);
+    ccSetCoordTrans(waterSurface2, fp->wp);
+    waterSurface3 = new ccAnm;
+    waterSurface3->SetAnm((ccAnmChunk*)effccs->GetChunkAdrsF("ANM_sfwat1_1a", 0), 0);
+    ccSetCoordTrans(waterSurface3, fp->wp);
+    waterSurface->SetFogSw(0);
+    waterSurface2->SetFogSw(0);
+    waterSurface3->SetFogSw(0);
+    KeyObjNum++;
+}
 void WORLD::SetBaseObject(FOBJECT_TABLE* tbl, int loop)
 {
     FOBJECT* fp;
