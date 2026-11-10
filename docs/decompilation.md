@@ -2840,8 +2840,9 @@ delay-slot receiver loads restored before interpreting m2c output.
 The drafts cover versioned chunks, forward/reverse frame scanning, sparse seeks,
 PCM uploads, collision polygons, shared materials, and bone/parent binding.
 The skinned-model decoder constructs VIF/GIF packets in batches constrained by
-VU memory. Its `mc03b`/`mc03m` entry references still need a mapping to the VU
-program exports before that draft can link; they are not main-memory pointers.
+VU memory. Its VU1 microprogram entry points link as absolute addresses (`D_20C8`,
+`D_2198`, `D_26F0`, `D_27D0`), as libcc3d's do; they are not main-memory pointers.
+The match depends on grouping each packet-size sum as retail evaluates it.
 
 EnemyD's `moveED`, `moveEDD`, and `exclusive` remain guarded for float argument
 scheduling. `exclusive` matches with both movement bodies compiled but differs
