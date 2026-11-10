@@ -1320,7 +1320,41 @@ void ccMenuCtrl::StrwinMenu()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", StrwinMenuDisp__10ccMenuCtrlFv);
+void ccMenuCtrl::StrwinMenuDisp()
+{
+    ccMenuList* ml;
+    int n2;
+    int i;
+
+    ml = &menuList[menu];
+    n2 = ml->x;
+    menuWindow->SetPos(200.0f, 248.0f);
+    menuWindow->DispSquare(ml->x, ml->y, 0);
+    menuKanji->SetClm(16, 0, 0, 1);
+    for (i = 0; i < ml->y; i++) {
+        if (ml->select == i) {
+            menuWindow->DispSelectCursol(200.0f, i * 20 + 264, n2, ml->select, alpha, 3);
+        }
+        // The current setting is drawn in colour 6, the other in colour 7.
+        if (i == 0) {
+            if (saveData->strWinMode) {
+                menuKanji->SetColor(6);
+            }
+            else {
+                menuKanji->SetColor(7);
+            }
+        }
+        else if (!saveData->strWinMode) {
+            menuKanji->SetColor(6);
+        }
+        else {
+            menuKanji->SetColor(7);
+        }
+        menuKanji->SetAlpha(kanjiAlpha);
+        menuKanji->SetPos(214.0f, i * 20 + 264);
+        menuKanji->MakePacket(i, 1);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SpcMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", PcMenu__10ccMenuCtrlFv);
 // Talks to the targeted NPC, closing when the talk ends, the target is lost or a battle starts.
