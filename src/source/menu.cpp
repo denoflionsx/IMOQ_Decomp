@@ -1,7 +1,10 @@
 #include "include_asm.h"
 
+#include "libvu0.h"
+#include "math.h"
 #define MENU_IMPL
 #include "source/menu.h"
+#include "source/camera.h"
 #include "source/ccSaveData.h"
 #include "source/common.h"
 #include "source/dtmenu.h"
@@ -35,6 +38,9 @@ extern ccMenuList menuList[89];
 extern ccFileList flGtHackMenu;
 extern int compulsionGameOver;
 extern ccChar* cmndTarget;
+extern ccChar* cmndTargetPrev;
+extern float breederCamPos[][4];
+extern float breederCamView[][4];
 extern int cmndTargetFix;
 
 void fontOnFlip();
@@ -561,8 +567,97 @@ void ccMenuCtrl::SetMenuFace(int code)
         }
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SetMerchantCamera__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SetFountainCamera__10ccMenuCtrlFv);
+// Frames the targeted shopkeeper; breeders use a fixed camera per server.
+void ccMenuCtrl::SetMerchantCamera()
+{
+    class S {
+    public:
+        sceVu0FVECTOR pos;
+        sceVu0FVECTOR view;
+        sceVu0FVECTOR dirc;
+        sceVu0FMATRIX m;
+    };
+    S* s;
+
+    s = (S*)ccSys->spadAdrs;
+    ccSys->spadAdrs += sizeof(S);
+    changeCamera(3);
+    if (cmndTarget->base->type & 0x08000000) {
+        cameraSetView(breederCamView[game->server - 1], camID);
+        cameraSetPos(breederCamPos[game->server - 1], camID);
+        cameraGetRot(s->dirc, camID);
+        cameraSetRot(s->dirc, camID);
+    }
+    else {
+        sceVu0CopyVector(s->view, cmndTarget->pos);
+        s->view[2] += 100.0f;
+        cameraSetView(s->view, camID);
+        sceVu0CopyVector(s->dirc, cmndTarget->dirc);
+        s->dirc[1] -= 0.1308997f;
+        s->dirc[2] -= 1.3707963f;
+        if (s->dirc[2] < -3.1415927f) {
+            s->dirc[2] += 6.2831855f;
+        }
+        else if (s->dirc[2] > 3.1415927f) {
+            s->dirc[2] -= 6.2831855f;
+        }
+        s->pos[0] = 500.0f;
+        s->pos[1] = 0.0f;
+        s->pos[2] = 0.0f;
+        s->pos[3] = 1.0f;
+        sceVu0UnitMatrix(s->m);
+        sceVu0RotMatrixX(s->m, s->m, s->dirc[0]);
+        sceVu0RotMatrixY(s->m, s->m, s->dirc[1]);
+        sceVu0RotMatrixZ(s->m, s->m, s->dirc[2]);
+        sceVu0ApplyMatrix(s->pos, s->m, s->pos);
+        sceVu0AddVector(s->pos, s->pos, s->view);
+        cameraSetPos(s->pos, camID);
+        cameraGetRot(s->dirc, camID);
+        cameraSetRot(s->dirc, camID);
+    }
+    ccSys->spadAdrs = (unsigned int)s;
+}
+// Looks at the fountain from 240 units behind the player, turned 12 degrees aside.
+void ccMenuCtrl::SetFountainCamera()
+{
+    class S {
+    public:
+        sceVu0FVECTOR pos;
+        sceVu0FVECTOR view;
+        sceVu0FVECTOR d;
+        sceVu0FMATRIX m;
+    };
+    S* s;
+    float dirc;
+
+    s = (S*)ccSpadAlloc(sizeof(S));
+    changeCamera(3);
+    sceVu0CopyVector(s->view, cmndTargetPrev->pos);
+    s->view[2] += 100.0f;
+    if (s->view[2] < 0.0f) {
+        s->view[2] = 0.0f;
+    }
+    else if (s->view[2] > 800.0f) {
+        s->view[2] = 800.0f;
+    }
+    sceVu0CopyVector(s->pos, plw.pw->pos);
+    s->pos[2] += 100.0f;
+    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(s->d));
+    s->d[0] = 240.0f;
+    dirc = atan2f(s->pos[1] - s->view[1], s->pos[0] - s->view[0]) - 0.20943952f;
+    if (dirc < -3.1415927f) {
+        dirc += 6.2831855f;
+    }
+    sceVu0UnitMatrix(s->m);
+    sceVu0RotMatrixZ(s->m, s->m, dirc);
+    sceVu0ApplyMatrix(s->d, s->m, s->d);
+    sceVu0AddVector(s->pos, s->pos, s->d);
+    cameraSetView(s->view, camID);
+    cameraSetPos(s->pos, camID);
+    cameraGetRot(s->d, camID);
+    cameraSetRot(s->d, camID);
+    ccSys->spadAdrs = (unsigned int)s;
+}
 // Shows protect marker pn on c for 60 frames, in the first free slot.
 void ccMenuCtrl::SetProtect(int pn, ccChar* c)
 {
