@@ -476,8 +476,67 @@ ccThunderFallElement::~ccThunderFallElement()
     }
     delete[] m_elements;
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit1665_5ED560);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__20ccThunderFallElementFv);
+// Bolts fall in sequence; damage lands on four beats and a final burst follows the last bolt.
+void ccThunderFallElement::Main()
+{
+    ELEMENT_T* elements = m_elements;
+    ccEffectElement* elm;
+    int count = m_count++;
+    int allEnd = 1;
+    int elmNum = m_elmNum;
+
+    if (ccSkillEntryCheck(m_skillPtr)) {
+        sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
+    }
+    while (elmNum--) {
+        elm = elements->elm;
+        if (!elm->m_delFlag) {
+            if (elements->interval-- < 0) {
+                elm->Main();
+                if (elm->m_endFlag && !elements->status) {
+                    Shock(elm->m_ep);
+                    elements->status++;
+                }
+            }
+            allEnd = 0;
+        }
+        elements++;
+    }
+    int DAMAGE[4] = { 0, 10, 20, 30 };
+    if (count == DAMAGE[0] + 25 || count == DAMAGE[1] + 25 || count == DAMAGE[2] + 25 || count == DAMAGE[3] + 25) {
+        if (ccSkillEntryCheck(m_skillPtr)) {
+            ccChar* creator;
+            float tPos[4];
+            int tType;
+            int ID;
+
+            creator = m_skillPtr->creator;
+            sceVu0CopyVector(tPos, m_skillPtr->tPos);
+            tType = m_skillPtr->tType;
+            ID = m_skillPtr->ID;
+            ccSkillDamage2(creator, m_skillPtr->target, tPos, tType, m_skillPtr->acFlag, ID);
+            if (checkCameraShakeRange(tPos)) {
+                ccMenu->menuNoiz->SetNoizBs(20);
+                cameraShake(2, 2, 20, 2);
+            }
+        }
+    }
+    if (allEnd) {
+        ccParticleGeneratorParam* gen;
+        ccParticleForceFieldParam* ff;
+        ccParticleGenerator* gp;
+
+        m_delFlag = 1;
+        gen = &effElementGeneratorTbl[2];
+        ff = &effElementFFTbl[8];
+        gp = new ccParticleGenerator(gen, ff, ff++, 0, 0);
+        if (gp) {
+            sceVu0CopyVector(gp->pos, m_tPos);
+            gp->pTexMod = 0x9C;
+            startParticleGenerator(gp);
+        }
+    }
+}
 void ccThunderFallElement::Shock(float* pos)
 {
     float spd[4];
