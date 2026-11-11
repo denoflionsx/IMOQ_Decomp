@@ -5718,16 +5718,15 @@ void ccEvent::MenuClr()
     menuClrWait = 2;
 }
 
-#ifdef NON_MATCHING
+// The frame arguments' order depends on compiler arena state; the assignments in the conditions and the first
+// `== 0` test are the spellings that reproduce it. See docs/decompilation.md.
 void ccEvent::DispInfo(char* str0, char* str1, char* str2)
 {
     int i;
     ccLayer* msgLayer;
 
-    i = eventMng->enablePhase;
-    if (i >= 4) {
-        i = GameStatus(game);
-        if (i == 2 || i == 3) {
+    if ((i = eventMng->enablePhase) >= 4) {
+        if ((i = GameStatus(game)) == 2 || i == 3) {
             while (dtMenu->CheckMenuType() != -1 && dtMenu->CheckMenuType() != 7) {
                 ccBreathThread(1);
             }
@@ -5736,7 +5735,7 @@ void ccEvent::DispInfo(char* str0, char* str1, char* str2)
             }
             ccMsg->ChangeInfo(str0, str1, str2, 0, -1, -1);
             ccBreathThread(5);
-            while (!ccMsg->Check(0)) {
+            while (ccMsg->Check(0) == 0) {
                 ccBreathThread(1);
             }
             ccMsg->Close();
@@ -5785,9 +5784,6 @@ void ccEvent::DispInfo(char* str0, char* str1, char* str2)
     delete menuWin;
     delete msgLayer;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", DispInfo__7ccEventFPcPcPc);
-#endif
 
 ccSpcChar* ccEvent::GetSpc(int code)
 {
