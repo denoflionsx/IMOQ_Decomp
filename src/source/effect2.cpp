@@ -1746,8 +1746,56 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__Q223ccThunderSummonsEl
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__Q223ccThunderSummonsElement9THUNDER_TFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__23ccThunderSummonsElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _EntryThunder__23ccThunderSummonsElementFi);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3928);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Init__23ccThunderSummonsElementFv);
+// Aims the six main bolts from above the base point at the target, then rings the base.
+void ccThunderSummonsElement::_Init()
+{
+    ccThunderElement* eff;
+    THUNDER_T* thunder;
+    float offset[4];
+    float sp[4];
+    float spP[4];
+    float ep[4];
+    float epP[4];
+    float mat[4][4];
+
+    memset(m_smallThunderTbl, 0, sizeof(m_smallThunderTbl));
+    thunder = m_thunderTbl;
+    for (int i = 0; i < 6; i++) {
+        eff = &thunder[i].elm;
+        sceVu0CopyVector(ep, m_tPos);
+        ccTransPosW2P(epP, ep);
+        ccTransPosW2P(spP, m_basePos);
+        spP[2] += 2000.0f;
+        ClearVector(offset);
+        offset[0] = abs(ccRandF(100.0f));
+        sceVu0UnitMatrix(mat);
+        sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
+        sceVu0ApplyMatrix(offset, mat, offset);
+        sceVu0AddVector(spP, spP, offset);
+        ccTransPosP2W(sp, spP);
+        ClearVector(offset);
+        offset[0] = abs(ccRandF(100.0f));
+        sceVu0UnitMatrix(mat);
+        sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
+        sceVu0ApplyMatrix(offset, mat, offset);
+        sceVu0AddVector(epP, epP, offset);
+        ccTransPosP2W(ep, epP);
+        sceVu0CopyVector(eff->m_pos, sp);
+        sceVu0CopyVector(eff->m_sp, sp);
+        sceVu0CopyVector(eff->m_ep, ep);
+        thunder[i].status = 0;
+    }
+    int levelCnt[4] = { 1, 2, 8, 16 };
+    for (int i = 0; i < levelCnt[m_level - 1]; i++) {
+        float dirc[4];
+
+        ClearVector(dirc);
+        dirc[1] = ccRandF(3.1415927f);
+        dirc[2] = ccRandF(3.1415927f);
+        effSummonRingElement(m_basePos, dirc, 0xA3);
+    }
+    m_thunderTbl[0].elm.m_scale[0] = m_thunderTbl[0].elm.m_scale[1] = m_thunderTbl[0].elm.m_scale[2] = 5.0f;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__23ccThunderSummonsElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__20ccDarkSummonsElementFP7ccSkilli);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__Q220ccDarkSummonsElement6BALL_TFv);

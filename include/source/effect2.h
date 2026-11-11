@@ -795,6 +795,33 @@ public:
 }; /* size 0x430 */
 typedef char check_size_ccThunderElement[sizeof(ccThunderElement) == 0x430 ? 1 : -1];
 
+class ccThunderSummonsElement : public ccMoveElement {
+public:
+    class THUNDER_T {
+    public:
+        /* 0x000 */ ccThunderElement elm;
+        /* 0x430 */ int status;
+    }; /* size 0x440 */
+    class S_THUNDER_T {
+    public:
+        /* 0x0 */ ccThunderElement* thunder;
+        /* 0x4 */ int status;
+    }; /* size 0x8 */
+
+    /* 0x5A0 */ THUNDER_T m_thunderTbl[6];
+    /* 0x1F20 */ S_THUNDER_T m_smallThunderTbl[16];
+    /* 0x1FA0 */ sceVu0FVECTOR m_basePos;
+    /* 0x1FB0 */ int m_shockSEOne;
+    /* 0x1FC0 */ sceVu0FVECTOR m_tPos;
+
+    ccThunderSummonsElement(ccSkill* skillPtr, int level);
+    ~ccThunderSummonsElement();
+    void Main();
+    void _EntryThunder(int num);
+    void _Init();
+}; /* size 0x1FD0 */
+typedef char check_size_ccThunderSummonsElement[sizeof(ccThunderSummonsElement) == 0x1FD0 ? 1 : -1];
+
 class ccThunderFallElement : public ccMoveElement {
 public:
     class ELEMENT_T {
