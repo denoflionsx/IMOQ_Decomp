@@ -20853,7 +20853,6 @@ void ccMenuCtrl::GtRecordMenu()
         break;
     }
 }
-#ifdef NON_MATCHING
 // The opened-gate records for this server, each shown as its three words.
 void ccMenuCtrl::GtRecordMenuDisp()
 {
@@ -20865,14 +20864,14 @@ void ccMenuCtrl::GtRecordMenuDisp()
     int dy;
     WORDPARAM* wp;
 
-    if (exceptionDisp == 4) {
-        GtNewMenuDisp();
+    if (this->exceptionDisp == 4) {
+        this->GtNewMenuDisp();
         return;
     }
     ml = &menuList[menu];
     font->SetType(1);
-    font->ctrl |= 0x10;
-    menuWindow->SetPos(39.0f, 96.0f);
+    font->ctrl = font->ctrl | 0x10;
+    this->menuWindow->SetPos(39.0f, 96.0f);
     if (ml->my > ml->y) {
         menuWindow->DispSquareSB(ml->x, ml->y, ml->dy, ml->my, 0, "WORD");
     }
@@ -20911,9 +20910,6 @@ void ccMenuCtrl::GtRecordMenuDisp()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtRecordMenuDisp__10ccMenuCtrlFv);
-#endif
 // Chaos Gate travel to another root town: pick a town, confirm, then the party warps out one
 // member at a time.
 void ccMenuCtrl::GtTownMenu()
