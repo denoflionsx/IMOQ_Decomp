@@ -1275,6 +1275,13 @@ class past its last field at 0x90.
 (`if (!tscb->param[0]) { ccDeleteThread(tscb); break; }`), which keeps retail's block order;
 deleting after a `while` loop reloads the thread pointer.
 
+MWCC writes each string literal to its own `.rodata` section when a compiled function first
+uses it, so shared literals follow the first user in compile order, not the function where
+Splat placed them. Retail's "#B" and " " sit after `GtNewMenuDisp` only because `GtRandomMenu`,
+their first user, and the functions after it emit no rodata of their own; compiling
+`GtRandomMenu` reproduces that order. `GtListMenuDisp` cannot follow before `GtNewMenuDisp`,
+because it would emit "WORD" after `GtListMenu`'s own data.
+
 ## Retail evidence
 
 The ELF contains DWARF 1, symbols, relocations, and `D:\usr\RpgUS\prog` paths.

@@ -199,6 +199,7 @@ public:
     void SetTimeIdolRank(int r, char* n, char* t);
     int CheckTimeIdolRankIn(int t);
     void AddFriendship(int sid, int num);
+    void SetGateRecord(int t, int n);
 #endif
 #if defined(CCSAVEDATA_TRADE_COUNT) && !defined(SDMNG_IMPL)
     int CheckTradeCount(int charType, int id);
