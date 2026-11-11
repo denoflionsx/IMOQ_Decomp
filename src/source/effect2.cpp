@@ -6,6 +6,13 @@
 #include "system/libcc3d.h"
 #include "system/libccs2.h"
 
+// Copies a matrix into a frame and marks it for recalculation. The name is ours.
+static inline void SetFrameMatrix(ccCoord* c, sceVu0FMATRIX m)
+{
+    sceVu0CopyMatrix(c->matrix, m);
+    c->matCalcSW = 1;
+}
+
 // The VU0 zero register, stored as a vector clear. The name is ours.
 static inline void ClearVector(float* v)
 {
@@ -269,10 +276,46 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Entry__25ccDarkUpheavalMngr
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__24ccIceUpheavalMngrElementFP7ccSkilli);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__24ccIceUpheavalMngrElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Delete__24ccIceUpheavalMngrElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__24ccIceUpheavalMngrElementFv);
+void ccIceUpheavalMngrElement::Main()
+{
+    if (ccSkillEntryCheck(m_skillPtr)) {
+        sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
+    }
+    switch (m_level) {
+    case 3:
+        _Level3();
+        break;
+    case 4:
+        _Level4();
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Level3__24ccIceUpheavalMngrElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Level4__24ccIceUpheavalMngrElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Entry__24ccIceUpheavalMngrElementFii);
+// Claims cnt free slots among the first elmMax; returns the last one, or -1 when full.
+int ccIceUpheavalMngrElement::_Entry(int elmMax, int cnt)
+{
+    int index;
+    ELEMENT_T* elements;
+    int i;
+
+    index = -1;
+    elements = m_elements;
+    while (cnt--) {
+        index = -1;
+        for (i = 0; i < elmMax; i++) {
+            if (!elements[i].status) {
+                index = i;
+                break;
+            }
+        }
+        if (index == -1) {
+            return -1;
+        }
+        elements[index].status = 1;
+    }
+    return index;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _SetupLevel3__24ccIceUpheavalMngrElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _SetupLevel4__24ccIceUpheavalMngrElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__25ccTreeUpheavalMngrElementFP7ccSkilli);
@@ -513,7 +556,21 @@ ccDarkElement::~ccDarkElement()
 {
     delete m_cmpDark;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__13ccDarkElementFv);
+// Draws the dark mass and spins it about its Y and Z axes.
+void ccDarkElement::Draw()
+{
+    ccClump* cmp = m_cmpDark;
+
+    cmp->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
+    cmp->SetTransparency(m_transparency);
+    cmp->Draw();
+    for (int i = 1; i < 3; i++) {
+        m_dirc[i] += 0.20943952f;
+        if (m_dirc[i] > 3.1415927f) {
+            m_dirc[i] -= 6.2831855f;
+        }
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__16ccThunderElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__16ccThunderElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__16ccThunderElementFv);
@@ -522,7 +579,23 @@ ccIceElement::~ccIceElement()
 {
     delete m_cmpIce;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__12ccIceElementFv);
+void ccIceElement::Draw()
+{
+    sceVu0FMATRIX mat;
+
+    sceVu0UnitMatrix(mat);
+    mat[0][0] = m_scale[0];
+    mat[1][1] = m_scale[1];
+    mat[2][2] = m_scale[2];
+    sceVu0RotMatrixX(mat, mat, m_dirc[0]);
+    sceVu0RotMatrixY(mat, mat, m_dirc[1]);
+    sceVu0RotMatrixZ(mat, mat, m_dirc[2]);
+    sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+    sceVu0CopyVector(mat[3], m_pos);
+    SetFrameMatrix(m_cmpIce, mat);
+    m_cmpIce->SetTransparency(m_transparency);
+    m_cmpIce->Draw();
+}
 ccRingElement::~ccRingElement()
 {
     delete EffCmp;
@@ -539,7 +612,27 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5982);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5983);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", SetModel__13ccRingElementFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__13ccRingElementFPfPfPfi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__13ccRingElementFv);
+// A spreading ring grows by Spoint and fades by Tpoint each frame until it vanishes.
+void ccRingElement::Draw()
+{
+    float t;
+
+    if (!EnyFlg) {
+        EffCmp->SetMatrix_PosRotXYZScale(Pos, Rot, Scale);
+    }
+    else {
+        t = Transparency;
+        sceVu0AddVector(Scale, Scale, Spoint);
+        EffCmp->SetMatrix_PosRotXYZScale(Pos, Rot, Scale);
+        EffCmp->SetTransparency(t);
+        t -= Tpoint;
+        if (t < 0.0f) {
+            m_delFlag = 1;
+        }
+        Transparency = t;
+    }
+    EffCmp->Draw();
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__17ccFireBallElementFv);
 ccFireBallElement::~ccFireBallElement()
 {

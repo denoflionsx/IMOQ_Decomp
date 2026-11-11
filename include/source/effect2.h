@@ -365,7 +365,7 @@ public:
     /* 0x1F4 */ ccClump* EffCmp;
 
     ~ccRingElement();
-    void Main();
+    void Draw();
 }; /* size 0x200 */
 typedef char check_size_ccRingElement[sizeof(ccRingElement) == 0x200 ? 1 : -1];
 
@@ -525,5 +525,27 @@ public:
 typedef char check_size_ccSoilSummonsElement[sizeof(ccSoilSummonsElement) == 0x5C0 ? 1 : -1];
 
 int ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, short& acFlag, int skillID);
+
+class ccIceUpheavalMngrElement : public ccMoveElement {
+public:
+    class ELEMENT_T {
+    public:
+        /* 0x00 */ ccEffectElement* elm;
+        /* 0x04 */ int status;
+    }; /* size 0x8 */
+
+    /* 0x5A0 */ ccSkill* m_skillPtr;
+    /* 0x5A4 */ ELEMENT_T m_elements[128];
+    /* 0x9A4 */ ccEffectElement* m_bigIce;
+    /* 0x9B0 */ ccAnimateObject m_animateBigIce;
+    /* 0xAE0 */ sceVu0FVECTOR m_tPos;
+
+    ~ccIceUpheavalMngrElement();
+    void Main();
+    void _Level3();
+    void _Level4();
+    int _Entry(int elmMax, int cnt);
+}; /* size 0xAF0 */
+typedef char check_size_ccIceUpheavalMngrElement[sizeof(ccIceUpheavalMngrElement) == 0xAF0 ? 1 : -1];
 
 #endif
