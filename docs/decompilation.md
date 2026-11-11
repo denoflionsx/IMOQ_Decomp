@@ -1255,7 +1255,10 @@ later one only in float argument order, keep the new one guarded until both agre
 
 Float constant order also depends on locals that generate no code. Deleting the unused `x`
 from `ccMenuCtrl::BreedingMenuDisp`, which retail's DWARF still lists, moved its
-`DispSelectCursol` constant load; keep DWARF locals even when the body does not use them.
+`DispSelectCursol` constant load. Declaring DWARF locals that the reconstruction had left out
+(`my` and `n0` in `ItemDrawMenuDisp`, `my` in `SkillMenuDisp`, `in` in `ImportantItemMenu`,
+`sn` in `ControllerMenuDisp`) fixed the same float-order difference in each, so compare a
+draft's declarations against its DWARF listing before treating float order as compiler state.
 
 A comparison against a constant written as `x > 30` compiles to `slti at, x, 31`, while
 `x >= 31` uses an ordinary register for the result. `GtHackMenu` needs the `>` forms, and
