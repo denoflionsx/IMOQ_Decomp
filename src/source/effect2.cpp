@@ -1189,7 +1189,15 @@ void ccDarkElement::Draw()
         }
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__16ccThunderElementFv);
+ccThunderElement::ccThunderElement()
+{
+    ccStream* ccscPtcl = ccStream::GetCCSAdrs("particle");
+
+    m_bow = new ccClump(ccscPtcl, "CMP_x012");
+    m_bow->SetFogSw(0);
+    m_anmIndex = 0;
+    m_bShock = 0;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__16ccThunderElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__16ccThunderElementFv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5984);
