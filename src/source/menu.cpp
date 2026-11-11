@@ -15424,8 +15424,8 @@ void ccMenuCtrl::GtNewMenu()
         if (waitCount++ > 210) {
             ccSpcManager.DeleteNoPartyMember();
             fn = worldman->GetEventAreaNumber();
-            // FAKEMATCH: the unsigned range tests reproduce retail's compares for areas 36-38, 68-70 and 92-99.
-            if (fn == 0 || (unsigned)(fn - 36) <= 2 || (unsigned)(fn - 68) <= 2 || (unsigned)(fn - 92) <= 7 || fn == 118 || fn == 119) {
+            if (fn == 0 || fn == 36 || fn == 37 || fn == 38 || fn == 68 || fn == 69 || fn == 70 || fn == 92 || fn == 93 || fn == 94 || fn == 95
+                || fn == 96 || fn == 97 || fn == 98 || fn == 99 || fn == 118 || fn == 119) {
                 saveData->SetGateRecord(ServerOf(game), temp[0] * 1000000 + temp[1] * 1000 + temp[2]);
             }
             AddAreaCount(saveData);

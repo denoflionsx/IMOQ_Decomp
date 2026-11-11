@@ -1282,6 +1282,10 @@ their first user, and the functions after it emit no rodata of their own; compil
 `GtRandomMenu` reproduces that order. `GtListMenuDisp` cannot follow before `GtNewMenuDisp`,
 because it would emit "WORD" after `GtListMenu`'s own data.
 
+MWCC folds a run of consecutive equality tests in an `||` chain into one unsigned range test:
+`fn == 36 || fn == 37 || fn == 38` compiles to `addiu v1, v0, -36; sltiu at, v1, 3`
+(`GtNewMenu`). An explicit `(unsigned)(fn - 36) <= 2` gives the same code but is not needed.
+
 ## Retail evidence
 
 The ELF contains DWARF 1, symbols, relocations, and `D:\usr\RpgUS\prog` paths.
