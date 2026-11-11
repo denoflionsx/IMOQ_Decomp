@@ -350,6 +350,14 @@ The signed local length follows the
 EE GCC 2.96 supports the quadword assignments, but saved destination allocation,
 loop scheduling, and byte-tail register reuse still differ from retail. GCC 2.9
 also differs, including additional induction pointers in its wide-copy loop.
+The released Windows EE GCC 2.95.2-273a and 2.95.3-114/136 frontends,
+using their bundled unmodified assemblers, reproduce the bulk-loop load/count
+scheduling more closely. The current source compares at 92.61364%, versus
+82.13636% with the selected 2.96 profile; destination-register allocation and
+byte-tail scheduling still differ. These are research-only toolchains until a
+complete match is established; no new compiler profile or source credit is
+selected. Separate unsigned bulk/signed tail counters and explicit copy values
+do not resolve the remaining differences.
 
 `sdk/memset.c` is an unlinked draft with no source progress credit. It
 reconstructs the aligned 32-byte pair stores, 8-byte remainder stores, and byte
