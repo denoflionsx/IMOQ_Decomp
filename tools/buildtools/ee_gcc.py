@@ -108,7 +108,8 @@ def main():
 
         def preprocess_assembly(function, file):
             # Upstream skips Splat annotations only outside rodata.
-            lines = [line for line in file if not re.fullmatch(r'\s*(?:nonmatching .*|/\*.*\*/)\s*', line)]
+            lines = [line for line in file if not line.strip().startswith('nonmatching ')
+                     and re.sub(r'/\*.*?\*/', '', line).strip()]
             return preprocess(function, StringIO(''.join(lines)))
 
         mwccgap.Preprocessor.preprocess_s_file = staticmethod(preprocess_assembly)
@@ -133,11 +134,15 @@ def main():
         mwccgap.Preprocessor.preprocess_c_file = preprocess_unit
         undefined = set()
         alignment = {}
+        text_sizes = {}
 
         class Assembler(mwccgap.Assembler):
             def assemble_file(self, source):
                 data = super().assemble_file(source)
                 elf = read_elf(data)
+                text = elf.get_section_by_name('.text')
+                if text is not None:
+                    text_sizes[source.stem] = text['sh_size']
                 for _, symbol in symbols(elf):
                     index = symbol['st_shndx']
                     if index == 'SHN_UNDEF':
@@ -154,6 +159,12 @@ def main():
             raise ValueError('partial GCC unit did not compile assembly placeholders')
         data = bytearray(args.asm_output.read_bytes())
         restore_alignment(data, placeholder, alignment)
+        elf = read_elf(data)
+        for _, symbol in symbols(elf):
+            if symbol.name in text_sizes and symbol['st_info']['type'] == 'STT_FUNC':
+                size = elf.get_section(symbol['st_shndx'])['sh_size']
+                if size != text_sizes[symbol.name]:
+                    raise ValueError(f'{symbol.name}: GCC placeholder does not retain the complete assembly section')
         defined = {symbol.name.removeprefix(mwccgap.FUNCTION_PREFIX) for _, symbol in symbols(read_elf(placeholder))
                    if symbol['st_shndx'] != 'SHN_UNDEF'}
         # Upstream treats every rodata relocation as a local jump-table label.

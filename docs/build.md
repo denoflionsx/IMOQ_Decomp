@@ -131,7 +131,8 @@ The wrapper compiles with `-ffunction-sections -fdata-sections` and adapts secti
 names for mwccgap. It translates upstream's explicit nop placeholders into GNU
 assembly declarations; upstream performs the assembly transplant. Empty vendor
 RELA containers and the empty default text section become discarded metadata.
-The raw compiler and placeholder objects remain untouched. Compare the recovered
+The adapter checks that each placeholder retains the complete assembled text
+section. The raw compiler and placeholder objects remain untouched. Compare the recovered
 functions in both compilations before linking; assembly fallbacks earn no source
 credit. `--nonmatching` compiles the C drafts with GCC and excludes fallbacks.
 
