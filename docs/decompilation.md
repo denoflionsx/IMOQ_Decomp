@@ -1033,7 +1033,7 @@ MWCC tracks which registers a `static` callee in the same unit leaves alone. Aft
 
 A local that only ever holds zero is propagated in the back end, not the front end:
 `Disp03`'s `x + ccKanjiStrWidth(...) + num` keeps a `move` where a literal `+ 0` folds
-away. `Disp03` and `Disp04` remain guarded. Retail records `x` and `y` there as `v0`
+away. Retail records `x` and `y` there as `v0`
 while their values live in `s2`/`s3` (the matched pages record them as `s0`/`s1`
 or `s1`/`s2`), so the list pages take their origin through inlines:
 `x = ListX(type); y = ListY(type);`. The merged group takes the index of its
@@ -1050,6 +1050,12 @@ the code, and `y + i * 20` rows are not strength-reduced to retail's form.
 `Disp04`'s nested block declares `wordparam` before `id`. Its empty five-digit
 SP test leaves a bare `slti at` in retail, the mark of an arm whose only
 statement the back end deleted.
+Both pages now link. The first list loop reads its element through an unused
+load and a reference (`FAKEMATCH`), which gives the address its own register
+ahead of `x` and `y` and keeps retail's `addu` operand order; the last
+sub-window origin is spelled `BOOK_WIN_X(type) + 28` in `Disp03` and
+`ListY(type)` in `Disp04`. `Disp04`'s five-digit arm keeps a dead store
+(`FAKEMATCH`) for the bare compare.
 
 `source/fractal` uses `-inline auto,level=8`. Retail's `FIREFLY2` destructor
 contains nine copies of its recursive body before the remaining destructor call;
