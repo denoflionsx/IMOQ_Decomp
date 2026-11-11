@@ -314,7 +314,6 @@ int ExpandScratchPad(unsigned int page)
     return result;
 }
 
-#ifdef NON_MATCHING
 void InitTLB(void)
 {
     if (GetMemorySize() == 0x02000000) {
@@ -324,10 +323,6 @@ void InitTLB(void)
         _InitTLB();
     }
 }
-
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/SetTLBHandler", InitTLB);
-#endif
 
 #ifdef NON_MATCHING
 static int InitTLB32MB(void)

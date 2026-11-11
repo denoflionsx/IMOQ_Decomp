@@ -69,7 +69,7 @@ GCC_FLAGS = {
     'sdk/__ieee754_acosf': '-O2 -G0 -fno-builtin',
     'sdk/__ieee754_asinf': '-O2 -G0 -fno-builtin',
     'sdk/sceCdStInit': '-O2 -G0',
-    'sdk/SetTLBHandler': '-O2 -G0',
+    'sdk/SetTLBHandler': '-O2 -G0 -fexceptions -fsjlj-exceptions',
     'sdk/_fpadd_parts': '-O2 -G0',
     'sdk/dpmul': '-O2 -G0',
     'sdk/__kernel_cos': '-O2 -G0',

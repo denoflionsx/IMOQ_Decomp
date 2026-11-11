@@ -2002,7 +2002,7 @@ and the shared NaN reference resolves to `dpmul`'s read-only record. All three
 functions match with EE GCC 2.96 and link from C. The GNU notice and linking
 exception are retained.
 
-`sdk/SetTLBHandler.c` links seventeen of nineteen TLB and debug functions
+`sdk/SetTLBHandler.c` links eighteen of nineteen TLB and debug functions
 from C with EE GCC 2.9 and the 2.96 assembler. Typed m2c supplies vector
 registration, index validation, syscall installation, and the 32 MB mapping
 phases. The
@@ -2014,10 +2014,12 @@ the kernel's fixed execution address. The private eight-entry syscall table
 links from C in its original writable-data position and retains linked
 function pointers; the full kernel payload and mapping tables remain assembly.
 
-`InitTLB` and `InitTLB32MB` retain assembly fallbacks and C drafts under
-`NON_MATCHING`; the other seventeen functions match exactly in compiler-only
-comparisons. In `InitTLB`, sibling-call selection differs. The handwritten
-`InitTLB32MB` keeps a persistent counter in `t9` across syscall calls; the C
+`InitTLB` uses `-fexceptions -fsjlj-exceptions` to retain ordinary calls and
+its shared epilogue. This inferred profile preserves the other seventeen
+native bodies and the unit's data.
+
+`InitTLB32MB` remains guarded. Its handwritten body keeps a persistent counter
+in `t9` across syscall calls; the C
 draft reconstructs that counter as an ordinary local, writes the wired count
 before extended mappings, clears remaining slots in 8 KiB steps, and preserves
 the byte-scaled return value. Counts are signed as in retail. Unlike the
