@@ -2266,7 +2266,163 @@ void ccDarkSummonsElement::CalcSplinePoint(BALL_T* ball)
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__20ccDarkSummonsElementFv);
+// Inferred inline API; the name is ours. Evaluates a cubic Bezier curve through the VU0 matrix of its control points.
+static inline void BezierPoint(float* out, float* p0, float* p1, float* p2, float* p3, float t)
+{
+    float b[4];
+    float mat[4][4];
+    float it = 1.0f - t;
+    float it2 = it * it;
+    float t2 = t * t;
+
+    b[0] = it2 * it;
+    b[1] = 3.0f * it2 * t;
+    b[2] = 3.0f * it * t2;
+    b[3] = t * t2;
+    sceVu0CopyVector(mat[0], p0);
+    sceVu0CopyVector(mat[1], p1);
+    sceVu0CopyVector(mat[2], p2);
+    sceVu0CopyVector(mat[3], p3);
+    sceVu0ApplyMatrix(out, mat, b);
+    out[3] = 1.0f;
+}
+
+// Level 3 flies bats along their curves into the target; level 4 swings dark balls around the target until each explodes.
+void ccDarkSummonsElement::Main()
+{
+    ELEMENT_T* elements = m_elements;
+    ccEffectElement* elm;
+    int allEnd = 1;
+    float npos[4];
+    float posP[4];
+    float nposP[4];
+    float epP[4];
+    float dirc[4];
+    int i;
+
+    if (ccSkillEntryCheck(m_skillPtr)) {
+        sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
+    }
+    switch (m_level) {
+    case 3: {
+        for (i = 0; i < 32; elements++, i++) {
+            elm = &elements->elm;
+            if (elements->status == 1) {
+                elm->Main();
+                BezierPoint(nposP, elements->spP, elements->cpP[0], elements->cpP[1], elements->epP, elements->splineTime);
+                ccTransPosP2W(npos, nposP);
+                ccTransPosW2P(posP, elm->m_pos);
+                sceVu0CopyVector(epP, elements->epP);
+                if (elements->splineTime >= 1.0f) {
+                    elements->status = 2;
+                    effSummonRingElement(elm->m_pos, elm->m_dirc, 0xC2);
+                    if (!m_batShockSE) {
+                        ccSeOn3DNote(0xBB, m_tPos, 0x48);
+                        m_batShockSE = 1;
+                        m_proccess = m_count;
+                    }
+                    if (!(i & 3)) {
+                        ccSeOn3DNote(0xAA, m_tPos, 0x34);
+                    }
+                }
+                elements->splineTime += 0.03f;
+                ClearVector(dirc);
+                dirc[1] = atan2f(posP[2] - nposP[2], ccGetDist(posP, nposP));
+                dirc[2] = ccGetDirc(posP, nposP);
+                sceVu0CopyVector(elm->m_dirc, dirc);
+                sceVu0CopyVector(elm->m_pos, npos);
+                allEnd = 0;
+            }
+        }
+        m_darkBall->Main();
+        if (m_count >= 60) {
+            if (allEnd) {
+                m_delFlag = 1;
+                if (ccSkillEntryCheck(m_skillPtr)) {
+                    SkillDamage(m_skillPtr);
+                }
+            }
+        }
+        else if (!(m_count & 0x20)) {
+            EntryBat();
+        }
+        if (m_batShockSE && m_count - m_proccess == 60) {
+            m_batShockSE = 0;
+        }
+        m_count++;
+        break;
+    }
+    case 4: {
+        BALL_T* tbl = m_ballTbl;
+        float Btime;
+        ccLightBallElement* elm;
+        int deleteNum;
+        int count = m_count++;
+        float nposP[4];
+
+        if (count < 150 && !(count & 0xF)) {
+            EntryBall(1);
+        }
+        else if (count >= 150) {
+            int bAllEnd = 1;
+
+            for (int i = 0; i < 4; i++) {
+                if (tbl[i].status) {
+                    bAllEnd = 0;
+                    break;
+                }
+            }
+            if (bAllEnd) {
+                m_delFlag = 1;
+                if (ccSkillEntryCheck(m_skillPtr)) {
+                    SkillDamage(m_skillPtr);
+                }
+            }
+        }
+        for (int i = 0; i < 4; tbl++, i++) {
+            elm = &tbl->elm;
+            Btime = tbl->splineTime;
+            if (!elm->m_delFlag && tbl->status) {
+                BezierPoint(nposP, tbl->spP, tbl->cpP, tbl->cpP, tbl->cpP, Btime);
+                ccTransPosP2W(elm->m_pos, nposP);
+                if (tbl->timeMode > 3) {
+                    ccEffectElement* eff;
+                    float spd[4];
+
+                    ClearVector(spd);
+                    eff = effExplode3(elm->m_ep, spd, 1.0f, 4);
+                    if (eff) {
+                        eff->SetScaleAnm(1.0f, 3.0f, 15.0f);
+                    }
+                    if (checkCameraShakeRange(m_tPos)) {
+                        ccMenu->menuNoiz->SetNoizBs(20);
+                        cameraShake(2, 2, 20, 2);
+                    }
+                    ccSeOn3D(0x39, m_tPos);
+                    ccSeOn3DNote(0x23, m_tPos, 0x37);
+                    if (elm->m_gpBall) {
+                        elm->m_gpBall->pauseFlag = 1;
+                    }
+                    tbl->status = 0;
+                }
+                Btime += tbl->addTime;
+                if (Btime >= 1.0f) {
+                    tbl->timeMode++;
+                    Btime = 0.0f;
+                    CalcSplinePoint(tbl);
+                    if (tbl->timeMode == 3) {
+                        tbl->addTime *= 2.0f;
+                        sceVu0CopyVector(tbl->cpP, tbl->epP);
+                    }
+                }
+                tbl->splineTime = Btime;
+            }
+        }
+        m_darkBall->Main();
+        break;
+    }
+    }
+}
 // Starts up to num idle balls rising from the caster toward random points around the end point.
 void ccDarkSummonsElement::EntryBall(int num)
 {
