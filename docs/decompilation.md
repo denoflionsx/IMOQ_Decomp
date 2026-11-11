@@ -2663,22 +2663,17 @@ carry/complement handling, extra-term recomputation after cancellation,
 and compensated output compression. The Sun notice and Ian Lance Taylor
 float-conversion attribution are preserved.
 
-EE GCC 2.96 reproduces the non-NOP instruction sequence. The R5900
-assembler profiles differ in floating-point hazard and alignment NOPs;
-compiler-only matching is 97.10669%. The R4000 profile rejects the two
-conditional moves, and selecting compiler MIPS IV introduces indexed
-loads and fused arithmetic absent from retail. No forced NOPs or
-instruction rewrites were added. The whole function remains an unlinked
-C draft with no source credit.
+EE GCC 2.96 with the pinned `2.9-991111` assembler reproduces the complete
+function, including floating-point transfer hazards, branch alignment, and EE
+conditional moves. The original C body links without assembly fallbacks.
 
-The emitted 76 constant bytes match retail from `0x349c28`: the three
-initial precision counts, eleven pi/2 chunks, and four scalar constants.
-The final four bytes before `0x349c78` align the next object's rodata.
-The following `one`, `pio4`, and `pio4lo` belong to `__kernel_tanf`, as
-confirmed by the retail section and local symbols; the current assembly
-interval includes them. Future integration must split that ownership
-and keep the tangent constants in their own source object. All linked
-code and constants remain assembly-owned for now.
+Compiled read-only data owns the 76-byte region beginning at `0x349C28`: three
+initial precision counts, alignment, eleven pi/2 chunks, and four scalar
+constants. The next object's alignment supplies the four-byte gap before
+`0x349C78`. Retail section and local symbols identify the following `one`,
+`pio4`, and `pio4lo` as tangent constants; they remain assembly-owned by
+`sdk/__kernel_tanf_constants`, separate from this kernel and the tangent's
+compiled coefficient table.
 
 `sdk/sceMcInit.c` reconstructs the complete memory-card RPC library from
 retail assembly, typed m2c, and the
