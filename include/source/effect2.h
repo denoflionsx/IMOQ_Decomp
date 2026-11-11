@@ -294,6 +294,7 @@ public:
     /* 0x194 */ ccParticleGenerator* m_gpConv;
     /* 0x198 */ ccEff* m_effDark;
 
+    ccDarkBallElement();
     ~ccDarkBallElement();
     void Draw();
 }; /* size 0x1A0 */
@@ -306,6 +307,7 @@ public:
     /* 0x204 */ ccParticleGenerator* m_gpTail;
     /* 0x208 */ ccParticleGenerator* m_gpTail2;
 
+    ccStarElement();
     ~ccStarElement();
     void Draw();
 }; /* size 0x210 */
@@ -441,6 +443,7 @@ public:
     /* 0x190 */ ccEff* m_bubble;
     /* 0x194 */ unsigned int m_pat;
 
+    ccBubbleElement();
     ~ccBubbleElement();
     void Draw();
 }; /* size 0x1A0 */
@@ -473,6 +476,7 @@ public:
     /* 0x19C */ int m_syncSW;
     /* 0x1A0 */ int m_count;
 
+    ccFireElement();
     ~ccFireElement();
     void Draw();
 }; /* size 0x1B0 */
