@@ -4140,7 +4140,11 @@ NPC rotation commands retain the generic `ccChar* ch`, with a separate
 `ccEntryObj* lo` for object rotation fields and an integer `p` for the promoted
 change value. Marker searches retain their recorded `ccEvPos* ep`. Movement and
 rotation commands use the recorded `tch`, `pos`, `post`, `rot`, `td`, and `dirc`
-locals.
+locals. The five camera-control commands declare their `lzp` and optional
+`lvec` before the command record, rather than inside the execution-level test.
+Apart from the six provisional `m0`/`m1`/`m2` line caches, all 359 local names,
+types, and declaration order now agree with retail. The cache lifetimes and
+stack slots still require reconstruction.
 
 The executor's virus command uses `ccEvVirus`, and its last-town command uses
 `ccEvTown`; both records contain the native single short. The sound-control
