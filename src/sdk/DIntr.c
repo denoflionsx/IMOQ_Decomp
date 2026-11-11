@@ -9,9 +9,7 @@
 */
 
 #include "eekernel.h"
-#include "include_asm.h"
 
-#ifdef NON_MATCHING
 int DIntr(void)
 {
     int status;
@@ -19,25 +17,24 @@ int DIntr(void)
 
     __asm__ volatile("mfc0 %0, $12" : "=r"(status));
     status &= 0x10000;
-    enabled = status != 0;
     if (status) {
+        int poll_status;
+
+        enabled = status != 0;
+
         __asm__(".p2align 3");
         do {
             __asm__ volatile("di");
             __asm__ volatile("sync.p");
-            __asm__ volatile("mfc0 %0, $12" : "=r"(status));
-            status &= 0x10000;
-        } while (status);
+            __asm__ volatile("mfc0 %0, $12" : "=r"(poll_status));
+            poll_status &= 0x10000;
+        } while (poll_status);
     }
     else {
         enabled = 0;
     }
     return enabled;
 }
-
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/DIntr", DIntr);
-#endif
 
 int EIntr(void)
 {
