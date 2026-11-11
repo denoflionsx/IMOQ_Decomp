@@ -12143,9 +12143,6 @@ int ccGetGtNewColor(int w0, int w1, int w2, int x0, int x1, int x2, int n)
     }
     return col[i];
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", hackCrystalOn);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", hackCrystalOnF);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", hackCrystalOff);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtNewMenuDisp__10ccMenuCtrlFv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit20392);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit20393);
@@ -12350,54 +12347,61 @@ void ccMenuCtrl::GtTownMenuDisp()
         }
     }
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22201);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22202);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22203);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22204);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22205);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22206);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22207);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22208);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22209);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22210);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22211);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22212);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22213);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22214);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22215);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22216);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22217);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22218);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22219);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22220);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22221);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22222);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22223);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22224);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22225);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22226);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22227);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22228);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22229);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22230);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22231);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22232);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22233);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22234);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22235);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22236);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22237);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22238);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22239);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22240);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22241);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22242);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22243);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22244);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22245);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22246);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22247);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22248);
+// Retail keeps these tables static; they stay visible until ccHackMenu links from C.
+char* hackCrystalOn[16] = {
+    "OBJ_xdhon05",
+    "OBJ_xdhon06",
+    "OBJ_xdhon07",
+    "OBJ_xdhon08",
+    "OBJ_xdhon09",
+    "OBJ_xdhon10",
+    "OBJ_xdhon11",
+    "OBJ_xdhon12",
+    "OBJ_xdhon13",
+    "OBJ_xdhon14",
+    "OBJ_xdhon15",
+    "OBJ_xdhon16",
+    "OBJ_xdhon01",
+    "OBJ_xdhon02",
+    "OBJ_xdhon03",
+    "OBJ_xdhon04",
+};
+char* hackCrystalOnF[16] = {
+    "OBJ_xdhon05f",
+    "OBJ_xdhon06f",
+    "OBJ_xdhon07f",
+    "OBJ_xdhon08f",
+    "OBJ_xdhon09f",
+    "OBJ_xdhon10f",
+    "OBJ_xdhon11f",
+    "OBJ_xdhon12f",
+    "OBJ_xdhon13f",
+    "OBJ_xdhon14f",
+    "OBJ_xdhon15f",
+    "OBJ_xdhon16f",
+    "OBJ_xdhon01f",
+    "OBJ_xdhon02f",
+    "OBJ_xdhon03f",
+    "OBJ_xdhon04f",
+};
+char* hackCrystalOff[16] = {
+    "OBJ_xdhoff05",
+    "OBJ_xdhoff06",
+    "OBJ_xdhoff07",
+    "OBJ_xdhoff08",
+    "OBJ_xdhoff09",
+    "OBJ_xdhoff10",
+    "OBJ_xdhoff11",
+    "OBJ_xdhoff12",
+    "OBJ_xdhoff13",
+    "OBJ_xdhoff14",
+    "OBJ_xdhoff15",
+    "OBJ_xdhoff16",
+    "OBJ_xdhoff01",
+    "OBJ_xdhoff02",
+    "OBJ_xdhoff03",
+    "OBJ_xdhoff04",
+};
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", __ct__10ccHackMenuFP8ccStream);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22357);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22358);
