@@ -4102,17 +4102,23 @@ of retail's compare order, since the compare chain is emitted back to front.
 spill cost above the inlined palette helper's animation temporary; retail keeps
 `coord` in `s6` and that temporary on the stack. The door matrix is written with
 two statements that each reload `door[i]`, the active-object result passes
-through the `flag` byte, and the count tests are `>= N`. The draft stays guarded
-for its nearest-door selection: retail keeps `bc1f` over an unconditional `b` at
-the first and last tests, the shape left when a then-arm copy is removed after
-branch layout. The last test is the conditional written in the subscript,
+through the `flag` byte, and the count tests are `>= N`. In its nearest-door
+selection retail keeps `bc1f` over an unconditional `b` at the first and last
+tests, the shape left when a then-arm copy is removed after branch layout. The
+last test is the conditional written in the subscript,
 `result.tbl[(gDist[minA] < gDist[minB]) ? minA : minB]`: its true arm copies
 `minA` into the result temporary, which coalesces with `minA`'s own register.
-The first selection uses an ordinary `if`/`else`. Retail initializes `minA`
-before the comparison; the draft initializes it in the selected arm. The
-redundant preliminary store that previously reproduced this layout was removed.
-A running-minimum expression preserves the length but swaps the selected-index
-registers, so the function remains guarded.
+The first is a running minimum, `minA = 0; minA = (gDist[minA] < gDist[1]) ?
+minA : 1;`, which sets the zero ahead of the comparison and leaves the same
+kind of copy in its true arm. On its own that form swaps the two index
+registers: a conditional's result temporary merges with its target and the
+group is coloured by the temporary's later index, so `minB`, assigned in an
+`if`/`else`, was coloured first. With the second selection written
+`minB = (gDist[2] < gDist[3]) ? 2 : 3;` its group follows `minA`'s and the
+indices take `v1` and `a0` as in retail. The debug records still differ:
+retail lists `minA` and `minB` in those registers, where this form lists them
+without one because the temporaries carry the values, and retail lists `flag`
+without a register where the draft has `v1`.
 
 The current `ccSaveSys::NextProccess` draft uses a provisional dead parameter
 store to retain its zero-selection branch pair. That store is not recovered
