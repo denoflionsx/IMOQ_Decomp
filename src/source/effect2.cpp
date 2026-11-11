@@ -929,7 +929,28 @@ void ccDarkUpheavalMngrElement::Main()
 }
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit2498);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Entry__25ccDarkUpheavalMngrElementFi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__24ccIceUpheavalMngrElementFP7ccSkilli);
+ccIceUpheavalMngrElement::ccIceUpheavalMngrElement(ccSkill* skillPtr, int level)
+{
+    m_skillPtr = skillPtr;
+    m_attr = skillPtr->param->type & 0xFC;
+    m_level = level;
+    m_target = skillPtr->target;
+    sceVu0CopyVector(m_pos, skillPtr->tPos);
+    sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
+    for (int i = 0; i < 128; i++) {
+        m_elements[i].elm = 0;
+        m_elements[i].status = 0;
+    }
+    m_bigIce = 0;
+    switch (level) {
+    case 3:
+        _SetupLevel3();
+        break;
+    case 4:
+        _SetupLevel4();
+        break;
+    }
+}
 ccIceUpheavalMngrElement::~ccIceUpheavalMngrElement()
 {
     delete m_bigIce;

@@ -899,9 +899,11 @@ public:
     /* 0x9B0 */ ccAnimateObject m_animateBigIce;
     /* 0xAE0 */ sceVu0FVECTOR m_tPos;
 
+    ccIceUpheavalMngrElement(ccSkill* skillPtr, int level);
     ~ccIceUpheavalMngrElement();
     void Main();
     void _SetupLevel3();
+    void _SetupLevel4();
     void _Level3();
     void _Level4();
     int _Entry(int elmMax, int cnt);
