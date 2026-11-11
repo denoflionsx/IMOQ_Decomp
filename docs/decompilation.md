@@ -4244,8 +4244,7 @@ objects exact. Recheck both objects after editing anything above `SetRoom`.
 
 ### Party AI chat routines
 
-`source/personal.cpp` retains a guarded draft for `CheckFrontObstacleF`.
-In the recovered chat routines, `ChatMessageAttackTarget`
+`source/personal.cpp` links every function from source. In the recovered chat routines, `ChatMessageAttackTarget`
 counts an enemy's skills of one type through a file-local inline that takes the
 character and downcasts inside. The enemy pointer and the loaded type are locals
 of that helper and `i` is declared before `n`: retail colors the count and the
@@ -4273,9 +4272,11 @@ locals `dmm` and `spm` and branch back to their insertion paths. An inferred
 maximum-SP accessor preserves the independent budget calculations. The item
 path retains retail's index choices and byte-sized `firstTime` test.
 
-`CheckFrontObstacleF`'s draft matches the retail instruction stream except for
-the order of the two 64-bit argument loads at three of its six
-`atan2(2.0, 1.0)` calls. The initial heading is stored through the recorded
+`CheckFrontObstacleF`'s two 64-bit argument loads at three of its six
+`atan2(2.0, 1.0)` calls follow stale float-node bytes. Qualifying every angle
+conversion as `::DEG2RAD` and testing the third probe as `tt[3]` place the
+third probe's and the second branch's `1.0` nodes on nonzero bytes, giving
+retail's order without changing the instructions. The initial heading is stored through the recorded
 signed-short `d` before conversion back to radians. Integer, float and double
 spellings of the constant arguments leave the remaining mismatch unchanged;
 inline angle wrappers change register allocation without resolving it.
