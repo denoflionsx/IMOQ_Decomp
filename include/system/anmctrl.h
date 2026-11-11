@@ -42,8 +42,8 @@ public:
 class ccAnmCtrlColorLiner {
 public:
     /* 0x00 */ unsigned int keyNum;
-    /* 0x04 */ ccAnmCtrlColorLinerKey keyTbl[1];
-};
+    /* 0x04 */ ccAnmCtrlColorLinerKey keyTbl[0];
+}; /* size 0x4 */
 
 class ccAnmCtrlColorLinerWork {
 public:
@@ -71,8 +71,8 @@ public:
 class ccAnmCtrlFloatLiner {
 public:
     /* 0x00 */ unsigned int keyNum;
-    /* 0x04 */ ccAnmCtrlFloatLinerKey keyTbl[1];
-};
+    /* 0x04 */ ccAnmCtrlFloatLinerKey keyTbl[0];
+}; /* size 0x4 */
 
 class ccAnmCtrlFloatLinerWork {
 public:
@@ -104,8 +104,8 @@ public:
 class ccAnmCtrlFVec3Liner {
 public:
     /* 0x00 */ unsigned int keyNum;
-    /* 0x04 */ ccAnmCtrlFVec3LinerKey keyTbl[1];
-};
+    /* 0x04 */ ccAnmCtrlFVec3LinerKey keyTbl[0];
+}; /* size 0x4 */
 
 class ccAnmCtrlFVec3LinerWork {
 public:
@@ -137,8 +137,8 @@ class ccAnmCtrlRotLiner {
 public:
     /* 0x00 */ unsigned int keyNum;
     /* 0x10 */ float mat[4][4] __attribute__((aligned(16)));
-    /* 0x50 */ ccAnmCtrlRotLinerKey keyTbl[1];
-};
+    /* 0x50 */ ccAnmCtrlRotLinerKey keyTbl[0];
+}; /* size 0x50 */
 
 class ccAnmCtrlRotLinerWork {
 public:
