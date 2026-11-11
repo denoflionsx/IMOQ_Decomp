@@ -5820,7 +5820,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
             }
             directLight->SetMatrix_PosRotZYX(rpos, rot);
             room[lvl][idx]->GetAmbient(ambient);
-            cc3d->lightGrp.AddGrp(directLight);
+            AddLight(directLight);
             cc3d->SetAmbient(ambient);
             cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
             rotate[lvl][idx] = 0.0f;
@@ -5836,7 +5836,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
             directLight = (ccDirectLight*)room[lvl][idx]->GetSubstAdrsF("LGT_se1_3lig1", false);
             directLight->SetMatrix_PosRotZYX(rpos, rot);
             room[lvl][idx]->GetAmbient(ambient);
-            cc3d->lightGrp.AddGrp(directLight);
+            AddLight(directLight);
             cc3d->SetAmbient(ambient);
             cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
             rotate[lvl][idx] = 0.0f;
@@ -5866,7 +5866,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
             directLight = (ccDirectLight*)room[lvl][idx]->GetSubstAdrsF("LGT_se2_2lig1", false);
             directLight->SetMatrix_PosRotZYX(rpos, rot);
             room[lvl][idx]->GetAmbient(ambient);
-            cc3d->lightGrp.AddGrp(directLight);
+            AddLight(directLight);
             cc3d->SetAmbient(ambient);
             cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
             rotate[lvl][idx] = 0.0f;
@@ -5882,7 +5882,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
             directLight = (ccDirectLight*)room[lvl][idx]->GetSubstAdrsF("LGT_se3_1lig1", false);
             directLight->SetMatrix_PosRotZYX(rpos, rot);
             room[lvl][idx]->GetAmbient(ambient);
-            cc3d->lightGrp.AddGrp(directLight);
+            AddLight(directLight);
             cc3d->SetAmbient(ambient);
             cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
             rotate[lvl][idx] = 0.0f;
@@ -5898,7 +5898,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
             directLight = (ccDirectLight*)room[lvl][idx]->GetSubstAdrsF("LGT_se3_3lig1", false);
             directLight->SetMatrix_PosRotZYX(rpos, rot);
             room[lvl][idx]->GetAmbient(ambient);
-            cc3d->lightGrp.AddGrp(directLight);
+            AddLight(directLight);
             cc3d->SetAmbient(ambient);
             cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
             rotate[lvl][idx] = 0.0f;
@@ -5914,7 +5914,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
             directLight = (ccDirectLight*)room[lvl][idx]->GetSubstAdrsF("LGT_se4_2lig1", false);
             directLight->SetMatrix_PosRotZYX(rpos, rot);
             room[lvl][idx]->GetAmbient(ambient);
-            cc3d->lightGrp.AddGrp(directLight);
+            AddLight(directLight);
             cc3d->SetAmbient(ambient);
             cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
             rpos[0] = pos[lvl][idx][0];
@@ -5940,7 +5940,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
             directLight = (ccDirectLight*)room[lvl][idx]->GetSubstAdrsF("LGT_se4_6lig1", false);
             directLight->SetMatrix_PosRotZYX(rpos, rot);
             room[lvl][idx]->GetAmbient(ambient);
-            cc3d->lightGrp.AddGrp(directLight);
+            AddLight(directLight);
             cc3d->SetAmbient(ambient);
             cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
             rotate[lvl][idx] = 0.0f;
