@@ -1,7 +1,7 @@
 """Model chunk payloads as editable JSON, and back to identical bytes.
 
-A Model chunk holds its object id, a scale, a kind, a part count, and two words of unknown use, then its
-parts. Positions are signed 16-bit values; multiply by scale / 4096 for world units. Normals are signed
+A Model chunk holds its object id, a scale, a kind, a part count, flags, a signed depth offset, and a
+reserved word, then its parts. Positions are signed 16-bit values; multiply by scale / 4096 for world units. Normals are signed
 8-bit x, y, z, then a strip flag: 0 closes a triangle with the two previous vertices. UVs are signed 16-bit
 values in 1/256ths of the texture. Kinds (low bit is a flag):
 
@@ -35,8 +35,8 @@ def quads(data, offset, count, fmt):
 
 
 def decode(payload):
-    model, scale, kind, parts, unknown0, unknown1 = struct.unpack_from('<IfHHII', payload)
-    out = {'model': model, 'scale': f32(scale), 'kind': kind, 'unknown': [unknown0, unknown1], 'parts': []}
+    model, scale, kind, parts, flags, depth_offset, reserved = struct.unpack_from('<IfHHHhI', payload)
+    out = {'model': model, 'scale': f32(scale), 'kind': kind, 'flags': flags, 'depth_offset': depth_offset, 'reserved': reserved, 'parts': []}
     position, base = 20, kind & 0xFFFE
     for index in range(parts):
         part = {}
@@ -83,7 +83,12 @@ def decode(payload):
 
 def encode(model):
     parts, base = model['parts'], model['kind'] & 0xFFFE
-    out = bytearray(struct.pack('<IfHHII', model['model'], model['scale'], model['kind'], len(parts), *model['unknown']))
+    if 'unknown' in model:
+        header = struct.pack('<IfHHII', model['model'], model['scale'], model['kind'], len(parts), *model['unknown'])
+    else:
+        header = struct.pack('<IfHHHhI', model['model'], model['scale'], model['kind'], len(parts),
+                             model['flags'], model['depth_offset'], model['reserved'])
+    out = bytearray(header)
 
     def put_positions(rows, padding):
         data = b''.join(struct.pack('<3h', *row[:3]) for row in rows)
@@ -122,8 +127,12 @@ def dumps(model):
     """JSON with one line per vertex, weight, UV, or index row, so files stay readable and diffable."""
     def rows(name, values):
         return f'   "{name}": [\n' + ',\n'.join('    ' + json.dumps(v, separators=(',', ' ')) for v in values) + '\n   ]'
-    lines = ['{', f' "model": {model["model"]},', f' "scale": {json.dumps(model["scale"])},', f' "kind": {model["kind"]},',
-             f' "unknown": {json.dumps(model["unknown"])},', ' "parts": [']
+    lines = ['{', f' "model": {model["model"]},', f' "scale": {json.dumps(model["scale"])},', f' "kind": {model["kind"]},']
+    if 'unknown' in model:
+        lines.append(f' "unknown": {json.dumps(model["unknown"])},')
+    else:
+        lines += [f' "flags": {model["flags"]},', f' "depth_offset": {model["depth_offset"]},', f' "reserved": {model["reserved"]},']
+    lines.append(' "parts": [')
     parts = []
     for part in model['parts']:
         fields = [f'   "{k}": {json.dumps(v)}' for k, v in part.items() if not isinstance(v, list)]

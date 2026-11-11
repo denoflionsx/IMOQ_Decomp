@@ -44,7 +44,7 @@ The pipeline lives in `tools/assets/`:
 | `iso.py` | the disc image |
 | `executable.py` | tables read from the retail executable, and the generated includes |
 | `ccs.py`, `chunks.py`, `setup_chunks.py` | CCS folders, chunk walking, and named setup records |
-| `model.py`, `collision.py`, `animation.py`, `frames.py` | model, collision, animation, and frame-stream JSON |
+| `model.py`, `collision.py`, `animation.py`, `frames.py`, `frame_chunks.py` | model, collision, animation, and named frame/controller JSON |
 | `gltf.py` | Blender export and import |
 | `png.py`, `wav.py`, `f32.py` | PNG and WAV files, and shortest float32 decimals |
 
@@ -425,6 +425,31 @@ part's UV count equals its vertex count in all 289 skinned parts. Rigid parts of
 skinned model also name a clump node as their parent. A model uses the clump that
 contains its object.
 
+### Controllers and frame records
+
+Animation JSON now names material U/V controllers and distant, direct, spot, and
+omni-light controllers. Tracks use the same fixed-value lists and keyed
+`[frame, values...]` form as object controllers. Light colours are packed unsigned
+32-bit words, preserving all four bytes. Rotation tracks retain stored degrees;
+attenuation and cone tracks retain their stored floats. `flags` preserves unused
+bits, while packing updates the three-bit modes for tracks that were changed.
+Unsupported modes remain hex chunks.
+
+Both `animations/*.json` and `frames.json` expose supported frame records under
+`fields`: object transforms/display, conditional camera components and view range,
+material U/V, ambient/light colour and attenuation, shadow rotation/transparency,
+morph targets/weights, and note object/event/parameter words. The fourth stored
+camera rotation component is called `rotation_w`; its purpose remains unresolved.
+Optional component bits follow field presence when packing, with other flags kept.
+Vertex frames hold per-mesh signed 16-bit XYZ triples and alignment bytes; normal
+frames retain per-mesh packed words. List counts follow the edited lists. Existing
+hex animation chunks and frame `v` word arrays remain accepted, and unsupported
+layouts still use those forms. No resampling or runtime interpolation is applied.
+
+Model headers now name the 16-bit `flags` (whose low two bits select blending),
+signed `depth_offset`, and the remaining `reserved` word. Old `unknown`-pair
+model JSON still packs. Other model flag bits remain uninterpreted.
+
 ### Setup records and effects
 
 Recovered setup records appear under `fields` in their `ccs.json` entry. `Obj2`
@@ -707,7 +732,7 @@ in silence, and the last line of each table ends at its bank's end.
 
 - The texture flags (`0x1`, `0x5`, `0x9`, `0x10`, …) and blit groups.
 - Model draw flags, the normal flag values other than 0, and vertex colours.
-- Controllers other than object controllers, the Hit attributes and unused vertex block, and Eff flag/UV units.
+- Unresolved controller modes, the Hit attributes and unused vertex block, and Eff flag/UV units.
 - Which town file each `RT_MODELTABLE` serves.
 - A RAM dump of `FIELD::map` to verify generated fields, and the dungeon generator.
 - Object rotation (`rotflag`), animated props beyond frame 0, and lake water surfaces.

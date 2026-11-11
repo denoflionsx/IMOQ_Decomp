@@ -12,6 +12,8 @@ CHUNKS = {
     0x0800: 'Model', 0x0900: 'Clump', 0x0A00: 'ExtObj', 0x0B00: 'Hit', 0x0C00: 'Bbox', 0x0D00: 'Particle',
     0x0E00: 'Eff', 0x1000: 'BltGrp', 0x1100: 'FBRect', 0x1200: 'FBPage', 0x1300: 'DummyPos', 0x1400: 'DummyPosRot',
     0x1700: 'Layer', 0x1800: 'Shadow', 0x1900: 'Morpher', 0x2000: 'Obj2', 0x2200: 'Pcm',
+    0x0202: 'MaterialController', 0x0603: 'DistantLightController', 0x0605: 'DirectLightController',
+    0x0607: 'SpotLightController', 0x0609: 'OmniLightController',
     0xFF01: 'F_Top', 0x0101: 'F_Obj', 0x0108: 'F_Note', 0x0201: 'F_Material', 0x0502: 'F_Camera',
     0x0601: 'F_Ambient', 0x0602: 'F_DistantLight', 0x0604: 'F_DirectLight', 0x0606: 'F_SpotLight',
     0x0608: 'F_OmniLight', 0x0802: 'F_ModelVertex', 0x0803: 'F_ModelNormal', 0x1801: 'F_Shadow',

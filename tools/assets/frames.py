@@ -5,8 +5,8 @@ end of the file: F_Top (frame number), camera, lights, object transforms, materi
 audio. ccs.json keeps the Frame chunk and refers to:
 
   frames.json   one line per chunk after Frame. F_Top is {"frame": n}; F_Pcm is {"pcm": blocks} with its audio
-                in audio.wav; other chunks are {"type": name, "v": [words]}, each word an integer or, when it
-                reads as an ordinary float32, a float.
+                in audio.wav. Recovered frame records have {"type": name, "fields": {...}}. Others retain
+                {"type": name, "v": [words]}, each word an integer or an ordinary float32.
   audio.wav     16-bit stereo at 48 kHz: the Pcm setup chunk's samples, then each F_Pcm chunk's in order.
 
 Audio is stored in blocks of 256 samples per channel, left and right alternating. The Pcm chunk holds
@@ -19,6 +19,7 @@ import math
 import struct
 
 import chunks
+import frame_chunks
 from f32 import f32
 
 BLOCK = 256  # samples per channel in each block
@@ -91,6 +92,13 @@ def decode_frames(chunk_list, audio):
             if decoded:
                 entry = {'pcm': decoded[0]}
                 audio.extend(decoded[1])
+        if entry is None and kind in frame_chunks.KINDS:
+            try:
+                fields = frame_chunks.decode(kind, payload)
+                if frame_chunks.encode(kind, fields) == payload:
+                    entry = {'type': chunks.name(kind), 'fields': fields}
+            except (ValueError, struct.error):
+                pass
         if entry is None:
             entry = {'type': chunks.name(kind),
                      'v': [word_value(w) for w in struct.unpack(f'<{len(payload) // 4}I', payload)]}
@@ -111,6 +119,9 @@ def encode_frames(lines, audio, position):
             size = entry['pcm'] * BLOCK * 4
             kind, payload = 0x2201, encode_pcm(entry['pcm'], audio[position:position + size], F_PCM_HEADER)
             position += size
+        elif 'fields' in entry:
+            kind = chunks.kind(entry['type'])
+            payload = frame_chunks.encode(kind, entry['fields'])
         else:
             kind = chunks.kind(entry['type'])
             payload = struct.pack(f'<{len(entry["v"])}I', *map(value_word, entry['v'])) + bytes.fromhex(entry.get('tail', ''))
