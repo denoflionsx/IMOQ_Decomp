@@ -4057,6 +4057,17 @@ is assigned to the recorded short `r` before subtracting power. The enemy lookup
 uses the shared `GetBaseParam` API. Its standalone body stays exact; its camera
 expansion still shares a base-pointer load that retail repeats.
 
+The standalone enemy lookup already shares that base pointer before the
+machine-level local CSE passes. The camera expansion still has both loads at
+that stage: its first local CSE pass replaces the second with a copy, and the
+second pass can do the same when the first is skipped. Disabling both restores
+the load but loses other required optimizations. Setting the second load's
+internal `0x80` flag to bypass CSE gives the exact camera body under the debugger;
+this is diagnostic output, not a source match. The retail records for
+`ccChar::base`, `ccCharBaseParam::type`, and `id` have no volatile qualifiers.
+Recover the missing CSE eligibility boundary rather than inventing volatility
+or disabling optimization for the whole function.
+
 The stream wrapper closes its optional message at the completion sentinel and
 jumps to the shared thread cleanup. Its frame setup uses the BBS forwarding
 pattern, and its inferred `MessageNameOf` accessor preserves the native
