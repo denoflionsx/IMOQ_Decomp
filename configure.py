@@ -272,6 +272,7 @@ GCC_VERSIONS = {
     'sdk/memcmp': '2.9',
 }
 GCC_AS_VERSIONS = {
+    'sdk/floorf': '2.9-991111',
     'sdk/DIntr': '2.96',
     'sdk/__sprint': '2.9',
     'sdk/_motionComp0': '2.96',
@@ -317,7 +318,6 @@ GCC_AS_CPUS = {
     'sdk/modff': '4000',
     'sdk/__ieee754_sqrtf': '4000',
     'sdk/__kernel_sinf': '4000',
-    'sdk/floorf': '4000',
     'sdk/__kernel_cosf': '4000',
 }
 FILE_FLAGS = {
