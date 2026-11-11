@@ -230,7 +230,10 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__22ccGoblinSummonsEleme
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__22ccGoblinSummonsElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _EntryElement__22ccGoblinSummonsElementFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__20ccMagicCircleElementFi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__20ccMagicCircleElementFv);
+ccMagicCircleElement::~ccMagicCircleElement()
+{
+    delete m_cmpCircle;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__20ccMagicCircleElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__18ccLightBallElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Init__18ccLightBallElementFPfs);
@@ -245,7 +248,10 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5112);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5113);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5172);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__17ccDarkHandElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__17ccDarkHandElementFv);
+ccDarkHandElement::~ccDarkHandElement()
+{
+    delete m_hand;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__17ccDarkHandElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__17ccDarkBallElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__17ccDarkBallElementFv);
@@ -264,7 +270,10 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__13ccFireElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__13ccFireElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__13ccFireElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__15ccNeedleElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__15ccNeedleElementFv);
+ccNeedleElement::~ccNeedleElement()
+{
+    delete m_needle;
+}
 void ccNeedleElement::Draw()
 {
     ccClump* cmp = m_needle;
@@ -297,7 +306,10 @@ void ccStarElement::Draw()
     m_dirc[1] = rot;
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__13ccRockElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__13ccRockElementFv);
+ccRockElement::~ccRockElement()
+{
+    delete m_cmpRock;
+}
 void ccRockElement::Draw()
 {
     ccClump* cmp = m_cmpRock;
@@ -311,15 +323,24 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5746);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5747);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5748);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__13ccDarkElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__13ccDarkElementFv);
+ccDarkElement::~ccDarkElement()
+{
+    delete m_cmpDark;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__13ccDarkElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__16ccThunderElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__16ccThunderElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__16ccThunderElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__12ccIceElementFi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__12ccIceElementFv);
+ccIceElement::~ccIceElement()
+{
+    delete m_cmpIce;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__12ccIceElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__13ccRingElementFv);
+ccRingElement::~ccRingElement()
+{
+    delete EffCmp;
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5925);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5975);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5976);
@@ -334,10 +355,16 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", SetModel__13ccRingElementFi)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__13ccRingElementFPfPfPfi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__13ccRingElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__17ccFireBallElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__17ccFireBallElementFv);
+ccFireBallElement::~ccFireBallElement()
+{
+    delete m_anmBall;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__17ccFireBallElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__19ccPlasmaBallElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__19ccPlasmaBallElementFv);
+ccPlasmaBallElement::~ccPlasmaBallElement()
+{
+    delete m_anmBall;
+}
 void ccPlasmaBallElement::Draw()
 {
     ccAnm* anm = m_anmBall;
@@ -353,7 +380,10 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__21ccTreeUpheavalElemen
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__21ccTreeUpheavalElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__21ccTreeUpheavalElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__16ccBlantchElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__16ccBlantchElementFv);
+ccBlantchElement::~ccBlantchElement()
+{
+    delete m_cmpTree;
+}
 void ccBlantchElement::Draw()
 {
     ccClump* cmp = m_cmpTree;
@@ -370,7 +400,10 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6519);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6520);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6521);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__16ccDarkBatElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__16ccDarkBatElementFv);
+ccDarkBatElement::~ccDarkBatElement()
+{
+    delete m_anmBat;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__16ccDarkBatElementFv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6758);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6759);
@@ -381,7 +414,10 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6764);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6765_6AC510);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6766);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__16ccExplodeElementFi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__16ccExplodeElementFv);
+ccExplodeElement::~ccExplodeElement()
+{
+    delete m_anm;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__16ccExplodeElementFv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6828);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6829);
@@ -421,7 +457,10 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__20ccThunderBoltElement
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", UnitPoint__20ccThunderBoltElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", SetBreakPoint__20ccThunderBoltElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__20ccThunderBoltElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__24ccResistantShieldElementFv);
+ccResistantShieldElement::~ccResistantShieldElement()
+{
+    delete m_anmShield;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__24ccResistantShieldElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", effResistantShield__FP6ccCharii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", effResistantShield__FP6ccChariPf);
