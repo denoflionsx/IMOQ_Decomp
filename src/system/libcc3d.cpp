@@ -2557,7 +2557,7 @@ void ccEff::Draw(unsigned short patNum)
     if (t < 0) {
         return;
     }
-    if (t >= 256) {
+    if (t > 255) {
         t = 255;
     }
     uv = *(unsigned int*)&pat[patNum].u;
