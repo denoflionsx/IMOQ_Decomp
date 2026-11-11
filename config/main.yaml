@@ -491,7 +491,8 @@ segments:
     linker_entry: false}
   - {start: auto, type: o, name: src/source/sndSYS.cpp, section: .init, linker_section_order: .init}
   - {start: 0x275740, type: asm, name: source/world_man.sinit, linker_section: .init, linker_section_order: .init}
-  - {start: 0x275780, type: asm, name: source/evmng.sinit, linker_section: .init, linker_section_order: .init}
+  - {start: 0x275780, type: asm, name: source/evmng.sinit, linker_section: .init, linker_section_order: .init, linker_entry: false}
+  - {start: auto, type: o, name: src/source/evmng.cpp, section: .init, linker_section_order: .init}
   - {start: 0x275830, type: asm, name: source/effect.sinit, linker_section: .init, linker_section_order: .init}
   - [0x275970, data, static_init]
   - {start: 0x2759a0, type: data, name: system/system.vt, linker_section_order: .vtables, linker_entry: false}
@@ -643,7 +644,7 @@ segments:
   - {start: auto, type: o, name: src/source/snddtbl.cpp, section: .sdata, linker_section_order: .sdata}
   - [0x277cf4, .sdata, source/strdemo]
   - [0x277d20, .sdata, source/world_man]
-  - [0x277d28, sdata, source/evmng]
+  - [0x277d28, .sdata, source/evmng]
   - [0x277d60, sdata, source/evWav1]
   - {start: 0x277d70, type: sdata, name: source/menumsg, linker_entry: false}
   - {start: auto, type: o, name: src/source/menumsg.cpp, section: .sdata, linker_section_order: .sdata}

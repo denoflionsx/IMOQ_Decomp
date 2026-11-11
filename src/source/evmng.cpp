@@ -1079,19 +1079,8 @@ void ccEvent::ClearCurrentOpen()
     currentOpen.openStatusRangeFlag = 0;
 }
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1061_3558A0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1062_3558C0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1063_3558E0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1064_355910);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1065_355930);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1068_355950);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1072_3559C0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1073_355A00);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1074_355A30);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1075_355A60);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1076_355AA0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1077_355AC0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1078_355AE0);
+#include "source/namemsg.h"
+
 INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1106_355B18);
 INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1107_355B30);
 INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1108_355B40);
@@ -1126,9 +1115,6 @@ INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1136_355D00);
 INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1137_355D10);
 INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1138_355D20);
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", InfoMsg_317D60);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", ResetMsg_317D80);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", StrMsg_317D90);
 
 extern const unsigned char lit1106_355B18[];
 extern const unsigned char lit1107_355B30[];
