@@ -3967,6 +3967,14 @@ argument order, while the falling elements keep their recorded `creator`, `tPos`
 its first case: the compiler hoists the constant next to the case compare and
 keeps the case's branch into the loop test.
 
+The dark, tree and soil managers' entry drafts share a slot-search mismatch in
+`ccEffectElementManager::Entry`: retail keeps the manager, loop index and selected
+slot in `$a0`, `$a1` and `$a2`; the current inline uses `$v1`, `$a0` and `$a1`.
+The success constant is also `daddiu` in retail and `addiu` in the draft.
+Compiling all existing `NON_MATCHING` bodies together leaves the mismatch
+unchanged. Ordinary wrapper, table-local, return-spelling and optimizer-setting
+experiments do not resolve it; those experiments are not retained.
+
 The weak tail is ordered `ccThunderBoltElement::Main`, `ccTornadeElement`'s
 implicit destructor, `ccEnergyGrowElement::Main`, `ccSoilUpheavalElement`'s
 implicit destructor and `ccLightBallElement::Draw`. Their key functions (the
