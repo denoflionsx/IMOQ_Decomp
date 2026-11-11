@@ -1013,7 +1013,35 @@ void ccSoilUpheavalMngrElement::_Level3()
         m_delFlag = 1;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Level4__25ccSoilUpheavalMngrElementFv);
+void ccSoilUpheavalMngrElement::_Level4()
+{
+    int count = m_count++;
+
+    if (count == 0x23 || count == 0x25 || count == 0x27 || count == 0x29) {
+        _Entry((count - 0x23) / 2 + 1);
+    }
+    else if (count == 0x37 || count == 0x39 || count == 0x3B || count == 0x3D) {
+        _Entry((count - 0x37) / 2 + 5);
+    }
+    else if (count == 0x4B || count == 0x4D || count == 0x4F || count == 0x51) {
+        _Entry((count - 0x4B) / 2 + 9);
+    }
+    else if (count == 0x5F || count == 0x61 || count == 0x63 || count == 0x65) {
+        _Entry((count - 0x5F) / 2 + 13);
+    }
+    if (count == 0x31 || count == 0x45 || count == 0x59 || count == 0x6D) {
+        if (ccSkillEntryCheck(m_skillPtr)) {
+            SkillDamage(m_skillPtr);
+        }
+        ccSeOn3DNote(0x38, m_tPos, 0x43);
+        if (checkCameraShakeRange(m_tPos)) {
+            cameraShake(0, 2, 10, 0);
+        }
+    }
+    else if (count == 0x83) {
+        m_delFlag = 1;
+    }
+}
 #ifdef NON_MATCHING
 // Only the inlined slot search's registers differ.
 // Raises a rock pillar on ring s around the start point.
