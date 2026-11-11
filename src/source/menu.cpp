@@ -860,6 +860,11 @@ static inline ccItemList* ItemListOf(ccSaveData* s, int id)
     return s->itemList[id];
 }
 
+static inline ccItemList* SpcTradeRow(ccSaveData* s, int n)
+{
+    return s->spcTradeList[n];
+}
+
 static inline char* ImpItemListOf(ccSaveData* s)
 {
     return s->impItemList;
@@ -15523,7 +15528,6 @@ void ccMenuCtrl::TalkMenu()
         break;
     }
 }
-#ifdef NON_MATCHING
 // Lists what the trade partner offers. Player characters and NPCs keep a trade list in the
 // save data; town traders (66..79) offer up to three fixed deals while they have stock.
 void ccMenuCtrl::TradeMenu()
@@ -15546,7 +15550,8 @@ void ccMenuCtrl::TradeMenu()
     isn = 0;
     tsn = 0;
     tf = 0;
-    il = ItemListOf(saveData, 0);
+    isil = ItemListOf(saveData, 0);
+    il = isil;
     for (i = 0; i < 40; il++, i++) {
         is[i] = -1;
         if (il->category >= 0 && il->category != 15 && il->id >= 0) {
@@ -15558,9 +15563,9 @@ void ccMenuCtrl::TradeMenu()
         proccess = 100;
     }
     else {
-        base = cmndTargetPrev->base;
+        base = BaseOf(cmndTargetPrev);
         if (base->type & 4) {
-            tsil = saveData->spcTradeList[base->id - 1];
+            tsil = SpcTradeRow(saveData, base->id - 1);
         }
         else if (base->type & 0x02000018) {
             if (base->id >= 66 && base->id < 80) {
@@ -15767,9 +15772,7 @@ void ccMenuCtrl::TradeMenu()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TradeMenu__10ccMenuCtrlFv);
-#endif
+
 #ifdef NON_MATCHING
 // The trade itself: pick the player's items to offer for the chosen offer, confirm, swap the
 // items, then let a party member hand back gifts and pricier offered items.
