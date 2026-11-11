@@ -44,6 +44,29 @@ public:
     /* 0x04 */ int num;
 }; /* size 0x8 */
 
+class BG_INFO_TABLE {
+public:
+    /* 0x00 */ char* p;
+    /* 0x04 */ char* clumpname0;
+    /* 0x08 */ char* clumpname1;
+    /* 0x0C */ char* clumpname2;
+    /* 0x10 */ char* clumpname3;
+    /* 0x14 */ char* lgname;
+    /* 0x18 */ char* anmname;
+    /* 0x1C */ float fr;
+    /* 0x20 */ float fg;
+    /* 0x24 */ float fb;
+    /* 0x28 */ float near;
+    /* 0x2C */ float far;
+    /* 0x30 */ float per;
+}; /* size 0x34 */
+
+class BG_TABLE {
+public:
+    /* 0x00 */ BG_INFO_TABLE* p;
+    /* 0x04 */ int num;
+}; /* size 0x8 */
+
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", EnterObjTBL_A);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", KeyObjTBL_A);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", SubObjTBL_A);
@@ -154,7 +177,29 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", fieldccs2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", backccs);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", backccs2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", fieldminimap);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BaseMeshName);
+extern const unsigned char BaseMesh_A[];
+extern const unsigned char BaseMesh_B[];
+extern const unsigned char BaseMesh_C[];
+extern const unsigned char BaseMesh_D[];
+extern const unsigned char BaseMesh_P[];
+extern const unsigned char BaseMesh_G[];
+extern const unsigned char BaseMesh_H[];
+extern const unsigned char BaseMesh_I[];
+extern const unsigned char BaseMesh_K[];
+extern const unsigned char BaseMesh_M[];
+NAME_TABLE BaseMeshName[11] = {
+    { (char**)BaseMesh_A, 1 },
+    { (char**)BaseMesh_B, 1 },
+    { (char**)BaseMesh_C, 1 },
+    { (char**)BaseMesh_D, 1 },
+    { (char**)BaseMesh_P, 1 },
+    { (char**)BaseMesh_G, 1 },
+    { (char**)BaseMesh_H, 1 },
+    { (char**)BaseMesh_I, 1 },
+    { (char**)BaseMesh_K, 1 },
+    { (char**)BaseMesh_M, 1 },
+    { (char**)BaseMesh_P, 1 },
+};
 extern const unsigned char SmallCoverMesh_A[];
 extern const unsigned char SmallCoverMesh_B[];
 extern const unsigned char SmallCoverMesh_C[];
@@ -224,16 +269,198 @@ NAME_TABLE BgMatName2[11] = {
     { (char**)BgMatName_M2, 8 },
     { (char**)BgMatName_P2, 8 },
 };
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BGTBL);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BGTBL2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", EnterObjTABLE);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", KeyObjTABLE);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", LakeObjTABLE);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", SubObjTABLE);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BaseObjTABLE);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", TreeObjTABLE);
+extern const unsigned char BG_TBL_A[];
+extern const unsigned char BG_TBL_B[];
+extern const unsigned char BG_TBL_C[];
+extern const unsigned char BG_TBL_D[];
+extern const unsigned char BG_TBL_P[];
+extern const unsigned char BG_TBL_G[];
+extern const unsigned char BG_TBL_H[];
+extern const unsigned char BG_TBL_I[];
+extern const unsigned char BG_TBL_K[];
+extern const unsigned char BG_TBL_M[];
+BG_TABLE BGTBL[11] = {
+    { (BG_INFO_TABLE*)BG_TBL_A, 4 },
+    { (BG_INFO_TABLE*)BG_TBL_B, 8 },
+    { (BG_INFO_TABLE*)BG_TBL_C, 4 },
+    { (BG_INFO_TABLE*)BG_TBL_D, 4 },
+    { (BG_INFO_TABLE*)BG_TBL_P, 8 },
+    { (BG_INFO_TABLE*)BG_TBL_G, 6 },
+    { (BG_INFO_TABLE*)BG_TBL_H, 6 },
+    { (BG_INFO_TABLE*)BG_TBL_I, 8 },
+    { (BG_INFO_TABLE*)BG_TBL_K, 8 },
+    { (BG_INFO_TABLE*)BG_TBL_M, 8 },
+    { (BG_INFO_TABLE*)BG_TBL_P, 8 },
+};
+extern const unsigned char BG_TBL_A2[];
+extern const unsigned char BG_TBL_B2[];
+extern const unsigned char BG_TBL_C2[];
+extern const unsigned char BG_TBL_D2[];
+extern const unsigned char BG_TBL_G2[];
+extern const unsigned char BG_TBL_H2[];
+extern const unsigned char BG_TBL_I2[];
+extern const unsigned char BG_TBL_K2[];
+extern const unsigned char BG_TBL_M2[];
+extern const unsigned char BG_TBL_P2[];
+BG_TABLE BGTBL2[11] = {
+    { (BG_INFO_TABLE*)BG_TBL_A2, 4 },
+    { (BG_INFO_TABLE*)BG_TBL_B2, 4 },
+    { (BG_INFO_TABLE*)BG_TBL_C2, 4 },
+    { (BG_INFO_TABLE*)BG_TBL_D2, 4 },
+    { 0, 0 },
+    { (BG_INFO_TABLE*)BG_TBL_G2, 6 },
+    { (BG_INFO_TABLE*)BG_TBL_H2, 6 },
+    { (BG_INFO_TABLE*)BG_TBL_I2, 8 },
+    { (BG_INFO_TABLE*)BG_TBL_K2, 8 },
+    { (BG_INFO_TABLE*)BG_TBL_M2, 8 },
+    { (BG_INFO_TABLE*)BG_TBL_P2, 8 },
+};
+extern const unsigned char EnterObjTBL_A[];
+extern const unsigned char EnterObjTBL_B[];
+extern const unsigned char EnterObjTBL_C[];
+extern const unsigned char EnterObjTBL_D[];
+extern const unsigned char EnterObjTBL_P[];
+extern const unsigned char EnterObjTBL_G[];
+extern const unsigned char EnterObjTBL_H[];
+extern const unsigned char EnterObjTBL_I[];
+extern const unsigned char EnterObjTBL_K[];
+extern const unsigned char EnterObjTBL_M[];
+FOBJECT_TABLE EnterObjTABLE[11] = {
+    { (FOBJECT_INFO_TABLE*)EnterObjTBL_A, 1 },
+    { (FOBJECT_INFO_TABLE*)EnterObjTBL_B, 1 },
+    { (FOBJECT_INFO_TABLE*)EnterObjTBL_C, 1 },
+    { (FOBJECT_INFO_TABLE*)EnterObjTBL_D, 1 },
+    { (FOBJECT_INFO_TABLE*)EnterObjTBL_P, 1 },
+    { (FOBJECT_INFO_TABLE*)EnterObjTBL_G, 1 },
+    { (FOBJECT_INFO_TABLE*)EnterObjTBL_H, 1 },
+    { (FOBJECT_INFO_TABLE*)EnterObjTBL_I, 1 },
+    { (FOBJECT_INFO_TABLE*)EnterObjTBL_K, 1 },
+    { (FOBJECT_INFO_TABLE*)EnterObjTBL_M, 1 },
+    { (FOBJECT_INFO_TABLE*)EnterObjTBL_P, 1 },
+};
+extern const unsigned char KeyObjTBL_A[];
+extern const unsigned char KeyObjTBL_B[];
+extern const unsigned char KeyObjTBL_C[];
+extern const unsigned char KeyObjTBL_D[];
+extern const unsigned char KeyObjTBL_P[];
+extern const unsigned char KeyObjTBL_G[];
+extern const unsigned char KeyObjTBL_H[];
+extern const unsigned char KeyObjTBL_I[];
+extern const unsigned char KeyObjTBL_K[];
+extern const unsigned char KeyObjTBL_M[];
+FOBJECT_TABLE KeyObjTABLE[11] = {
+    { (FOBJECT_INFO_TABLE*)KeyObjTBL_A, 2 },
+    { (FOBJECT_INFO_TABLE*)KeyObjTBL_B, 2 },
+    { (FOBJECT_INFO_TABLE*)KeyObjTBL_C, 2 },
+    { (FOBJECT_INFO_TABLE*)KeyObjTBL_D, 2 },
+    { (FOBJECT_INFO_TABLE*)KeyObjTBL_P, 2 },
+    { (FOBJECT_INFO_TABLE*)KeyObjTBL_G, 2 },
+    { (FOBJECT_INFO_TABLE*)KeyObjTBL_H, 2 },
+    { (FOBJECT_INFO_TABLE*)KeyObjTBL_I, 2 },
+    { (FOBJECT_INFO_TABLE*)KeyObjTBL_K, 2 },
+    { (FOBJECT_INFO_TABLE*)KeyObjTBL_M, 2 },
+    { (FOBJECT_INFO_TABLE*)KeyObjTBL_P, 2 },
+};
+extern const unsigned char LakeObjTBL_C[];
+extern const unsigned char LakeObjTBL_D[];
+extern const unsigned char LakeObjTBL_K[];
+extern const unsigned char LakeObjTBL_M[];
+extern const unsigned char LakeObjTBL_P[];
+FOBJECT_TABLE LakeObjTABLE[11] = {
+    { (FOBJECT_INFO_TABLE*)KeyObjTBL_A, 2 },
+    { (FOBJECT_INFO_TABLE*)KeyObjTBL_B, 2 },
+    { (FOBJECT_INFO_TABLE*)LakeObjTBL_C, 1 },
+    { (FOBJECT_INFO_TABLE*)LakeObjTBL_D, 1 },
+    { (FOBJECT_INFO_TABLE*)KeyObjTBL_P, 2 },
+    { (FOBJECT_INFO_TABLE*)KeyObjTBL_G, 2 },
+    { (FOBJECT_INFO_TABLE*)KeyObjTBL_H, 2 },
+    { (FOBJECT_INFO_TABLE*)KeyObjTBL_I, 2 },
+    { (FOBJECT_INFO_TABLE*)LakeObjTBL_K, 1 },
+    { (FOBJECT_INFO_TABLE*)LakeObjTBL_M, 1 },
+    { (FOBJECT_INFO_TABLE*)LakeObjTBL_P, 1 },
+};
+extern const unsigned char SubObjTBL_A[];
+extern const unsigned char SubObjTBL_B[];
+extern const unsigned char SubObjTBL_C[];
+extern const unsigned char SubObjTBL_D[];
+extern const unsigned char SubObjTBL_P[];
+extern const unsigned char SubObjTBL_G[];
+extern const unsigned char SubObjTBL_H[];
+extern const unsigned char SubObjTBL_I[];
+extern const unsigned char SubObjTBL_K[];
+extern const unsigned char SubObjTBL_M[];
+FOBJECT_TABLE SubObjTABLE[11] = {
+    { (FOBJECT_INFO_TABLE*)SubObjTBL_A, 7 },
+    { (FOBJECT_INFO_TABLE*)SubObjTBL_B, 7 },
+    { (FOBJECT_INFO_TABLE*)SubObjTBL_C, 7 },
+    { (FOBJECT_INFO_TABLE*)SubObjTBL_D, 7 },
+    { (FOBJECT_INFO_TABLE*)SubObjTBL_P, 7 },
+    { (FOBJECT_INFO_TABLE*)SubObjTBL_G, 7 },
+    { (FOBJECT_INFO_TABLE*)SubObjTBL_H, 7 },
+    { (FOBJECT_INFO_TABLE*)SubObjTBL_I, 4 },
+    { (FOBJECT_INFO_TABLE*)SubObjTBL_K, 9 },
+    { (FOBJECT_INFO_TABLE*)SubObjTBL_M, 7 },
+    { (FOBJECT_INFO_TABLE*)SubObjTBL_P, 7 },
+};
+extern const unsigned char BaseObjTBL_A[];
+extern const unsigned char BaseObjTBL_B[];
+extern const unsigned char BaseObjTBL_C[];
+extern const unsigned char BaseObjTBL_D[];
+extern const unsigned char BaseObjTBL_P[];
+extern const unsigned char BaseObjTBL_G[];
+extern const unsigned char BaseObjTBL_H[];
+extern const unsigned char BaseObjTBL_I[];
+extern const unsigned char BaseObjTBL_K[];
+extern const unsigned char BaseObjTBL_M[];
+FOBJECT_TABLE BaseObjTABLE[11] = {
+    { (FOBJECT_INFO_TABLE*)BaseObjTBL_A, 3 },
+    { (FOBJECT_INFO_TABLE*)BaseObjTBL_B, 3 },
+    { (FOBJECT_INFO_TABLE*)BaseObjTBL_C, 3 },
+    { (FOBJECT_INFO_TABLE*)BaseObjTBL_D, 3 },
+    { (FOBJECT_INFO_TABLE*)BaseObjTBL_P, 3 },
+    { (FOBJECT_INFO_TABLE*)BaseObjTBL_G, 3 },
+    { (FOBJECT_INFO_TABLE*)BaseObjTBL_H, 3 },
+    { (FOBJECT_INFO_TABLE*)BaseObjTBL_I, 6 },
+    { (FOBJECT_INFO_TABLE*)BaseObjTBL_K, 3 },
+    { (FOBJECT_INFO_TABLE*)BaseObjTBL_M, 3 },
+    { (FOBJECT_INFO_TABLE*)BaseObjTBL_P, 3 },
+};
+extern const unsigned char TreeObjTBL_A[];
+extern const unsigned char TreeObjTBL_B[];
+extern const unsigned char TreeObjTBL_C[];
+extern const unsigned char TreeObjTBL_D[];
+extern const unsigned char TreeObjTBL_P[];
+extern const unsigned char TreeObjTBL_G[];
+extern const unsigned char TreeObjTBL_H[];
+extern const unsigned char TreeObjTBL_I[];
+extern const unsigned char TreeObjTBL_K[];
+extern const unsigned char TreeObjTBL_M[];
+FOBJECT_TABLE TreeObjTABLE[11] = {
+    { (FOBJECT_INFO_TABLE*)TreeObjTBL_A, 3 },
+    { (FOBJECT_INFO_TABLE*)TreeObjTBL_B, 5 },
+    { (FOBJECT_INFO_TABLE*)TreeObjTBL_C, 3 },
+    { (FOBJECT_INFO_TABLE*)TreeObjTBL_D, 3 },
+    { (FOBJECT_INFO_TABLE*)TreeObjTBL_P, 3 },
+    { (FOBJECT_INFO_TABLE*)TreeObjTBL_G, 3 },
+    { (FOBJECT_INFO_TABLE*)TreeObjTBL_H, 3 },
+    { (FOBJECT_INFO_TABLE*)TreeObjTBL_I, 3 },
+    { (FOBJECT_INFO_TABLE*)TreeObjTBL_K, 2 },
+    { (FOBJECT_INFO_TABLE*)TreeObjTBL_M, 3 },
+    { (FOBJECT_INFO_TABLE*)TreeObjTBL_P, 3 },
+};
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", tobjCCS);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", tobjAnm);
+extern const unsigned char lit2308_6F5BF8[];
+extern const unsigned char lit2309_6F5C08[];
+extern const unsigned char lit2310_6F5C18[];
+extern const unsigned char lit2311_6F5C28[];
+extern const unsigned char lit2312_6F5C38[];
+char* tobjAnm[5] = {
+    (char*)lit2308_6F5BF8,
+    (char*)lit2309_6F5C08,
+    (char*)lit2310_6F5C18,
+    (char*)lit2311_6F5C28,
+    (char*)lit2312_6F5C38,
+};
 // Minimap icon atlas rectangles and anchors per field type. The field-type 4 (L) set and
 // the unused dungeon icons are discarded in retail, so their values are unknown.
 static FIELDMAPICON FA_KEYOBJECT[2] = {
@@ -726,7 +953,6 @@ void WORLD::DrawDungeonOnMiniMap(int subx, int suby, int* xpos, int* ypos)
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit3488);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit3489);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit3567);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4173);
 void WORLD::DrawHeightOnMiniMap(int subx, int suby, int* xpos, int* ypos, float rate)
 {
     float y;
@@ -2524,45 +2750,9 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", MakeHill__5WORLDFi);
 #endif
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4126);
-#ifdef NON_MATCHING
-// The cached field-type indexes need the typed tables in C, and &flyPos[2] stays in a saved register
-// across the fieldrand call in retail; linking also needs world's data in C.
 #include "system/sysblt.h"
 
-class BG_INFO_TABLE {
-public:
-    /* 0x00 */ char* p;
-    /* 0x04 */ char* clumpname0;
-    /* 0x08 */ char* clumpname1;
-    /* 0x0C */ char* clumpname2;
-    /* 0x10 */ char* clumpname3;
-    /* 0x14 */ char* lgname;
-    /* 0x18 */ char* anmname;
-    /* 0x1C */ float fr;
-    /* 0x20 */ float fg;
-    /* 0x24 */ float fb;
-    /* 0x28 */ float near;
-    /* 0x2C */ float far;
-    /* 0x30 */ float per;
-}; /* size 0x34 */
-
-class BG_TABLE {
-public:
-    /* 0x00 */ BG_INFO_TABLE* p;
-    /* 0x04 */ int num;
-}; /* size 0x8 */
-
 extern const unsigned char fieldminimap[];
-extern const unsigned char BaseMeshName[];
-extern const unsigned char BGTBL[];
-extern const unsigned char BGTBL2[];
-extern const unsigned char EnterObjTABLE[];
-extern const unsigned char KeyObjTABLE[];
-extern const unsigned char LakeObjTABLE[];
-extern const unsigned char SubObjTABLE[];
-extern const unsigned char BaseObjTABLE[];
-extern const unsigned char TreeObjTABLE[];
-extern const unsigned char tobjAnm[];
 extern ccChunkIndex nullTexIndex;
 extern ccChunkIndex nullClutIndex;
 extern "C" void ChangeTex__7ccModelFP10ccTexChunkP10ccTexChunk(ccModel* m, ccTexChunk* t, ccTexChunk* c);
@@ -2640,7 +2830,7 @@ void WORLD::Generate()
     cc3d->GetAmbient(ambient);
     for (i = 0; i < 40; i++) {
         for (j = 0; j < 40; j++) {
-            chip[i][j]->SetClump(ccs, ((NAME_TABLE*)BaseMeshName)[fieldType].p[0]);
+            chip[i][j]->SetClump(ccs, BaseMeshName[fieldType].p[0]);
         }
     }
     switch (worldman->eventAreaNumber) {
@@ -2666,11 +2856,11 @@ void WORLD::Generate()
     case 113:
         break;
     default:
-        SetDungeonEnter(0, &((FOBJECT_TABLE*)EnterObjTABLE)[fieldType]);
+        SetDungeonEnter(0, &EnterObjTABLE[fieldType]);
         break;
     }
     if (fieldType == 10 || fieldType == 2 || fieldType == 3 || fieldType == 9 || fieldType == 8) {
-        SetLake(&((FOBJECT_TABLE*)LakeObjTABLE)[fieldType]);
+        SetLake(&LakeObjTABLE[fieldType]);
     }
     maxKeyObj = 20;
     maxBaseObj = 35;
@@ -2698,21 +2888,21 @@ void WORLD::Generate()
     maxBaseObj = maxBaseObj * percent;
     maxTreeObj = maxTreeObj * percent;
     field->InitQuad();
-    SetKeyObject(&((FOBJECT_TABLE*)KeyObjTABLE)[fieldType], maxKeyObj);
-    SetSubObject(&((FOBJECT_TABLE*)SubObjTABLE)[fieldType], maxSubObj);
-    SetBaseObject(&((FOBJECT_TABLE*)BaseObjTABLE)[fieldType], maxBaseObj);
+    SetKeyObject(&KeyObjTABLE[fieldType], maxKeyObj);
+    SetSubObject(&SubObjTABLE[fieldType], maxSubObj);
+    SetBaseObject(&BaseObjTABLE[fieldType], maxBaseObj);
     if (fieldType != 1) {
-        SetTreeObject(&((FOBJECT_TABLE*)TreeObjTABLE)[fieldType], maxTreeObj);
+        SetTreeObject(&TreeObjTABLE[fieldType], maxTreeObj);
     }
     else {
-        SetTreeObject_B(&((FOBJECT_TABLE*)TreeObjTABLE)[fieldType], maxTreeObj);
+        SetTreeObject_B(&TreeObjTABLE[fieldType], maxTreeObj);
     }
     field->InitQuad();
     if (isHacked == 2) {
-        field->CalcVertexColor(ambient, (ccDistantLight*)lgtAnm->GetSubstAdrsF(((BG_TABLE*)BGTBL)[fieldType].p[bgNum].lgname, false));
+        field->CalcVertexColor(ambient, (ccDistantLight*)lgtAnm->GetSubstAdrsF(BGTBL[fieldType].p[bgNum].lgname, false));
     }
     else {
-        field->CalcVertexColor(ambient, (ccDistantLight*)lgtAnm->GetSubstAdrsF(((BG_TABLE*)BGTBL2)[fieldType].p[bgNum].lgname, false));
+        field->CalcVertexColor(ambient, (ccDistantLight*)lgtAnm->GetSubstAdrsF(BGTBL2[fieldType].p[bgNum].lgname, false));
     }
     SetCover();
     for (;;) {
@@ -2738,7 +2928,7 @@ found:
     worldman->SetStartPos(startPos);
     if ((game->server == 0 || game->server == 1 || game->server == 2 || game->server == 3 || game->server == 4) && fieldrand(100) > 85) {
         tobj = new TOBJ;
-        tobj->Init(tccs, ((char**)tobjAnm)[game->server], game->server);
+        tobj->Init(tccs, tobjAnm[game->server], game->server);
     }
     if (worldman->GetWeather() == 2 || worldman->GetWeather() == 3) {
         SetRainEffect();
@@ -2782,7 +2972,7 @@ found:
             j = fieldrand(2000) - 1000;
             dirc[2] = j / 1000.0f;
             sceVu0CopyVector(flyPos, startPos);
-            flyPos[2] += fieldrand(300);
+            flyPos[2] = flyPos[2] + fieldrand(300);
             firefly2[i] = new FIREFLY2;
             firefly2[i]->Init(effccs, "EFF_sfzfir1");
             firefly2[i]->SetDirc(dirc);
@@ -2829,9 +3019,6 @@ found:
         Duplicate__5ccObjFUi(obj, 0x2000);
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", Generate__5WORLDFv);
-#endif
 // VU0 conversion to signed 12-bit fixed point.
 inline long Ftoi12(float f)
 {
@@ -3277,7 +3464,6 @@ void WORLD::DrawEffect()
     }
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4507);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4969);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4970);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4971);
