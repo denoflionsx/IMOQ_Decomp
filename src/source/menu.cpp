@@ -7481,16 +7481,20 @@ void ccMenuCtrl::ThrowItemMenuDisp()
     }
 }
 #ifdef NON_MATCHING
+// opt_lifetimes splits cmnd's scan webs, which retail colors after sid and cnum.
+#pragma opt_lifetimes on
 // Picks the target of the skill or item chosen in the previous menu: party members, enemies in
 // view, or nothing. Area skills also collect the others in range into subTarget.
 void ccMenuCtrl::TargetMenu()
 {
     ccMenuList* ml;
     ccMenuList* mlPrev;
+    int i;
     char str[177];
     ccChar* cmnd;
     ccChar* cmndList[8];
     int tt;
+    float tr;
     ccItemList itlist[40];
     short sl[20];
     ccSkillParam* spm;
@@ -7503,7 +7507,7 @@ void ccMenuCtrl::TargetMenu()
     switch (proccess) {
     case 0:
         ml->select = 0;
-        for (int i = 0; i < 16; i++) {
+        for (i = 0; i < 16; i++) {
             subTarget[i] = 0;
         }
         proccess++;
@@ -7522,7 +7526,6 @@ void ccMenuCtrl::TargetMenu()
             break;
         case 5: {
             ccItemList* il;
-            int i;
 
             SetItemList(0, mlPrev->page, itlist, 0);
             il = &itlist[mlPrev->select];
@@ -7545,6 +7548,8 @@ void ccMenuCtrl::TargetMenu()
                 }
             }
             else if (il->category == 10 && il->id >= 18) {
+                int i;
+
                 for (i = 0; i < 3; i++) {
                     cmnd = ccPartyManager.memberChar[i];
                     if (cmnd && cmnd->condition.dead == 0) {
@@ -7565,7 +7570,6 @@ void ccMenuCtrl::TargetMenu()
         }
         if (spm) {
             int i;
-            float tr;
 
             tt = spm->targetType;
             tr = spm->triggerRange;
@@ -7590,6 +7594,7 @@ void ccMenuCtrl::TargetMenu()
             cmnd = cmndSortRoot;
             while (cmnd) {
                 sceVu0FVECTOR pos;
+                int i;
 
                 if (cnum >= 8) {
                     break;
@@ -7646,17 +7651,14 @@ void ccMenuCtrl::TargetMenu()
         }
         bgStatus = 3;
         if (tt != -1) {
-            int i;
-            ccMsgData m;
-
             ml->disp = 6;
             menuKanji->Extract(str);
             Select(0, 0, 0);
             cmndTargetFix = 1;
             ccChangeCmndTarget(cmndList[ml->select]);
             if ((spm && (spm->type & 0x6000)) || sid == 3 || sid == 5) {
-                float pos0[4];
                 ccChar* cmndt;
+                float pos0[4];
                 int i;
 
                 if (spm->type & 0x2000) {
@@ -7677,9 +7679,6 @@ void ccMenuCtrl::TargetMenu()
                 }
                 i = 0;
                 while (cmnd) {
-                    float pos1[4];
-                    float dist;
-
                     if (cmnd != cmndTarget && cmnd->condition.dead == 0) {
                         if (sid == 3 || sid == 5) {
                             if (cmnd->base->type & 0x60) {
@@ -7699,6 +7698,9 @@ void ccMenuCtrl::TargetMenu()
                                 }
                             }
                         }
+                        float pos1[4];
+                        float dist;
+
                         sceVu0CopyVector(pos1, cmnd->posP);
                         sceVu0SubVector(pos1, pos1, pos0);
                         pos1[2] = 0.0f;
@@ -7715,6 +7717,9 @@ void ccMenuCtrl::TargetMenu()
                     cmnd = cmnd->cmndLink;
                 }
             }
+            ccMsgData m;
+            int i;
+
             m.emode = 0x100;
             switch (ml->prev) {
             case 4:
@@ -7777,6 +7782,9 @@ void ccMenuCtrl::TargetMenu()
             menuStatus = 3;
             panelStatus = 1;
             ccSkillRequest(plw.pw, cmndTarget, sid);
+            {
+                int i;
+
                 if (still) {
                     ccWakeAllThread();
                     Disp();
@@ -7795,17 +7803,20 @@ void ccMenuCtrl::TargetMenu()
                     ccBreathThread(1);
                 }
                 CloseMenu();
+            }
             break;
         }
         case 5: {
             ccItemList* il;
-            int i;
 
             il = &itlist[mlPrev->select];
             saveData->DelItem(0, il->category, il->id, 1);
             menuStatus = 3;
             ccUseItemRequest(plw.pw, cmndTarget, (il->category << 16) | (unsigned short)il->id, 0);
             panelStatus = 1;
+            {
+                int i;
+
                 if (still) {
                     ccWakeAllThread();
                     Disp();
@@ -7824,6 +7835,7 @@ void ccMenuCtrl::TargetMenu()
                     ccBreathThread(1);
                 }
                 CloseMenu();
+            }
             break;
         }
         }
@@ -7836,6 +7848,7 @@ void ccMenuCtrl::TargetMenu()
         break;
     }
 }
+#pragma opt_lifetimes reset
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TargetMenu__10ccMenuCtrlFv);
 #endif
