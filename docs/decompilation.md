@@ -1338,7 +1338,9 @@ call needs its second `0.0f` and `448.0f` nodes nonzero and `512.0f` zero: `this
 the `menuStatus` store and on the flash call with `cmnd == 0` move them 0x10 there.
 `GtRecordMenuDisp`'s first `39.0f` needs a nonzero byte 0x140 further on: the
 compound `font->ctrl |= 0x10` written out moves it 0x170 and `this->` on the three
-preceding accesses moves it back 0x30.
+preceding accesses moves it back 0x30. Compiling `GtListMenu` from source left the
+following `GtListMenuDisp`'s `SetPos` `39.0f` node on a zero byte; the same written-out
+`font->ctrl = font->ctrl | 0x10` there moves it onto a nonzero one and matches both.
 
 Float constant order also depends on locals that generate no code. Deleting the unused `x`
 from `ccMenuCtrl::BreedingMenuDisp`, which retail's DWARF still lists, moved its
