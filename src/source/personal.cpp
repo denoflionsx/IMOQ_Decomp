@@ -901,7 +901,7 @@ lost:
         }
         break;
     case 6:
-        if (GhostOf(bp) && bp->partyFlag == 1) {
+        if (GhostOf(bp) != 0 && bp->partyFlag == 1) {
             if (!(DistanceToTarget(getPartyMenberChar(0)) < 280.0f)) {
                 followSW = 1;
             }
