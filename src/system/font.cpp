@@ -1,4 +1,3 @@
-#include "include_asm.h"
 #include "string.h"
 #include "source/ccSaveData.h"
 #include "system/fade.h"
@@ -560,29 +559,11 @@ void ccKanji::Extract(char* str)
     }
     ccSys->spadAdrs = (unsigned int)s;
 }
-#ifdef NON_MATCHING
-// Retail spills u instead of x and keeps different empty join blocks.
 void ccKanji::Disp(char* str, int c, float, float)
 {
     char strn[82];
     int ix;
     int ixn;
-    unsigned int code;
-    int u;
-    int v;
-    int x;
-    float dxo;
-    int cn;
-    int cm;
-    int cs;
-    int f;
-    int aflp;
-    int afi;
-    char ch;
-    int alpha;
-    unsigned long col0;
-    unsigned long col1;
-
     if (c) {
         ix = 0;
         ixn = 0;
@@ -621,6 +602,8 @@ void ccKanji::Disp(char* str, int c, float, float)
                 ixn++;
             }
             else {
+                unsigned int code;
+
                 code = ccGetExtendedCode(((unsigned char)str[ix] << 8) | (unsigned char)str[ix + 1]);
                 if ((unsigned char)(code >> 8) == '%') {
                     strn[ixn] = code >> 8;
@@ -641,6 +624,21 @@ void ccKanji::Disp(char* str, int c, float, float)
         if (c < 0 || clm < c) {
             c = clm;
         }
+        int u;
+        int v;
+        int x;
+        float dxo;
+        int cn;
+        int cm;
+        int cs;
+        int f;
+        int aflp;
+        int afi;
+        char ch;
+        int alpha;
+        unsigned long col0;
+        unsigned long col1;
+
         if (kt == 0 || kt == 1) {
             u = 8;
             v = 16;
@@ -758,25 +756,34 @@ void ccKanji::Disp(char* str, int c, float, float)
                     sy = v;
                     su = afi - 1;
                     sv = v;
+                    wu = aflp * 16;
+                    wv = v * ((cn - 1) / x) * 16;
+                    wi = 1;
+                    aflp += afi;
+                    afi = 0;
                 }
                 else if (kt == 0) {
                     sx = afi - 1;
                     sy = v;
                     su = afi;
                     sv = v;
+                    wu = aflp * 16;
+                    wv = v * ((cn - 1) / x) * 16;
+                    wi = 1;
+                    aflp += afi;
+                    afi = 0;
                 }
                 else {
                     SetSize(afi, v);
+                    wu = aflp * 16;
+                    wv = v * ((cn - 1) / x) * 16;
+                    wi = 1;
+                    aflp += afi;
+                    afi = 0;
                 }
-                wu = aflp * 16;
-                wv = v * ((cn - 1) / x) * 16;
-                wi = 1;
-                aflp += afi;
-                afi = 0;
                 MakePacket(0, 1);
                 if (kt == 0) {
-                    dx += 1.0f;
-                    dy = dy;
+                    SetPos(dx + 1.0f, dy);
                 }
                 f &= ~1;
                 cs += cm;
@@ -818,9 +825,7 @@ void ccKanji::Disp(char* str, int c, float, float)
         SendPacket();
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/font", Disp__7ccKanjiFPciff);
-#endif
+
 void ccKanji::SetClm(int c, int u, int v, int wi)
 {
     int w;
