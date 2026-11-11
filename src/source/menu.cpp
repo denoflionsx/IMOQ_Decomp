@@ -810,6 +810,12 @@ static inline char* NameOf(ccChar* c)
 }
 
 // Inferred inline API; the name is ours.
+static inline ccSpcChar* RegistryCharacter(ccSPCRegistry* registry)
+{
+    return registry->charPtr;
+}
+
+// Inferred inline API; the name is ours.
 static inline short CharID(ccChar* c)
 {
     return c->base->id;
@@ -9835,9 +9841,6 @@ void ccMenuCtrl::EquipmentMenu()
         SetMsgPos(ccMsg, 39.0f, 334.0f);
     }
 }
-#ifdef NON_MATCHING
-// Equipment change page for member equipSpcNum: the slot's current piece, the pieces they can
-// wear instead, and the skills, effects and parameters the highlighted one would give.
 void ccMenuCtrl::EquipmentMenuDisp()
 {
     ccMenuList* ml;
@@ -9852,19 +9855,12 @@ void ccMenuCtrl::EquipmentMenuDisp()
     ccSpcParam* b;
     int id;
     int my;
-    int i;
-    int x;
-    int y;
-    int n0;
-    int sid;
-    ccCondition con;
-    ccCharParamElement real;
-    short sklist[20][2];
 
     ml = &menuList[menu];
     il = ItemListOf(saveData, equipSpcNum);
     elv = 0;
-    spc = ccSpcManager.registry[ccSpcManager.CheckSpc(equipSpcNum)].charPtr;
+    ln = ccSpcManager.CheckSpc(equipSpcNum);
+    spc = RegistryCharacter(&ccSpcManager.registry[ln]);
     b = SpcOf(saveData, equipSpcNum);
     switch (b->job) {
     case 0:
@@ -9901,13 +9897,22 @@ void ccMenuCtrl::EquipmentMenuDisp()
     }
     id = saveData->GetEquipmentNum(equipSpcNum, ca);
     my = 0;
-    for (i = 0; i < 40; il++, i++) {
+    for (int i = 0; i < 40; il++, i++) {
+        ccEquipmentParam* eqp;
+
         eid[i] = -1;
-        if (il->category == ca && il->id != id && ccGetEquipParam(ca, il->id)->level <= elv) {
+        if (il->category == ca && il->id != id && (eqp = ccGetEquipParam(ca, il->id))->level <= elv) {
             eid[my] = il->id;
             my++;
         }
     }
+
+    int x;
+    int y;
+    int n0;
+    int n1;
+    ccEquipmentParam* eqp;
+
     menuWindow->SetColor(7);
     menuWindow->SetAlpha(alpha);
     menuWindow->SetPos(39.0f, 16.0f);
@@ -9937,7 +9942,8 @@ void ccMenuCtrl::EquipmentMenuDisp()
     settingKanji[6]->MakePacket(3, 1);
     settingKanji[6]->SetColor(7);
     settingKanji[6]->SetAlpha(alpha);
-    ccKanjiStrcat(str, ccGetEquipParam(ca, id)->name, 16);
+    eqp = ccGetEquipParam(ca, id);
+    ccKanjiStrcat(str, eqp->name, 16);
     if (ml->index == 0) {
         menuWindow->DispSelectCursol(40.0f, 50.0f, 10, ml->index * 100, alpha, 3);
     }
@@ -9946,7 +9952,8 @@ void ccMenuCtrl::EquipmentMenuDisp()
     itemIcon->SetTexPos(0, 288, 9);
     itemIcon->SetSize(14, 16);
     itemIcon->SetPos(50.0f, 48.0f);
-    itemIcon->MakePacket(ccGetItemIcon(ca, id), 1);
+    n1 = ccGetItemIcon(ca, id);
+    itemIcon->MakePacket(n1, 1);
     settingKanji[6]->Extract(str);
     if (ml->y < ml->my) {
         menuWindow->SetType(1);
@@ -9958,31 +9965,34 @@ void ccMenuCtrl::EquipmentMenuDisp()
     menuKanji->SetClm(16, 0, 0, 1);
     menuKanji->SetAlpha(alpha);
     str[0] = 0;
-    {
-        int num;
-        int i;
+    int num;
 
-        num = 0;
-        for (i = 0; i < my; i++) {
-            if (i >= ml->dy) {
-                ln = eid[i];
-                ccKanjiStrcat(str, ccGetEquipParam(ca, ln)->name, 16);
-                if (ml->index == 1 && num == ml->select - ml->dy) {
-                    menuWindow->DispSelectCursol(40.0f, num * 19 + 106, 10, ml->select + ml->index * 100, alpha, 3);
-                }
-                menuKanji->SetPos(66.0f, num * 19 + 106);
-                menuKanji->MakePacket(num, 1);
-                itemIcon->SetAlpha(alpha);
-                itemIcon->SetPos(50.0f, num * 19 + 104);
-                itemIcon->MakePacket(ccGetItemIcon(ca, ln), 1);
-                num++;
+    num = 0;
+    for (int i = 0; i < my; i++) {
+        if (i >= ml->dy) {
+            eqp = ccGetEquipParam(ca, eid[i]);
+            ccKanjiStrcat(str, eqp->name, 16);
+            if (ml->index == 1 && num == ml->select - ml->dy) {
+                menuWindow->DispSelectCursol(40.0f, num * 19 + 106, 10, ml->select + ml->index * 100, alpha, 3);
             }
-            if (num >= ml->y) {
-                break;
-            }
+            menuKanji->SetPos(66.0f, num * 19 + 106);
+            menuKanji->MakePacket(num, 1);
+            itemIcon->SetAlpha(alpha);
+            itemIcon->SetPos(50.0f, num * 19 + 104);
+            n1 = ccGetItemIcon(ca, eid[i]);
+            itemIcon->MakePacket(n1, 1);
+            num++;
+        }
+        if (num >= ml->y) {
+            break;
         }
     }
     menuKanji->Extract(str);
+    ccCondition con;
+    ccCharParamElement real;
+    short sklist[20][2];
+    int sid;
+
     sid = eid[ml->select];
     if (ml->select < 0) {
         sid = id;
@@ -9993,7 +10003,7 @@ void ccMenuCtrl::EquipmentMenuDisp()
     font->SetAlpha(alpha);
     font->ctrl |= 0x10;
     menuWindow->SetType(1);
-    SkillDisp(220.0f, 30.0f, sklist[0]);
+    SkillDisp(220.0f, 30.0f, (short*)sklist);
     x = 220;
     y = 196;
     BeffDisp(x, y, ConditionOf(spc), &con);
@@ -10032,9 +10042,7 @@ void ccMenuCtrl::EquipmentMenuDisp()
     menuWindow->SetPos(488.0f, 224.0f);
     menuWindow->DispButton(12);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", EquipmentMenuDisp__10ccMenuCtrlFv);
-#endif
+
 void ccThEquipMenu(ccTscb* tsm)
 {
     int ne;
