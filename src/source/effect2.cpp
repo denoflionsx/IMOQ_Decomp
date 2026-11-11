@@ -48,6 +48,24 @@ inline int SkillDamage(ccChar* attacker, ccSkill* sk)
     return ccSkillDamage(attacker, sk->tPos, sk->tType, ID);
 }
 
+// Inferred inline API; the name is ours.
+inline ccDrawElement* ConvergenceElementAt(ccConvergenceElement::ELEMENT_T* elements, int index)
+{
+    return elements[index].elm;
+}
+
+// Inferred inline API; the name is ours.
+inline void SetSpeedRamp(ccAnimateObject* object, float* start, float* end, float frames)
+{
+    ClearVector(object->m_accel);
+    sceVu0SubVector(object->m_accel, end, start);
+    sceVu0ScaleVector(object->m_accel, object->m_accel, 1.0f / frames);
+    sceVu0CopyVector(object->m_startSpeed, start);
+    sceVu0CopyVector(object->m_endSpeed, end);
+    sceVu0CopyVector(object->m_speed, start);
+    object->m_accelFlag = 1;
+}
+
 // Inferred inline APIs; the names are ours.
 inline ccChar* SkillCreator(ccSkill* skill)
 {
@@ -1050,12 +1068,10 @@ ccConvergenceElement::~ccConvergenceElement()
     }
     delete[] m_elements;
 }
-#ifdef NON_MATCHING
 // Elements fade in, drift out, then home in on the target. Level 3 shocks each on arrival; level 4 rings them and ends in one big shock.
 void ccConvergenceElement::Main()
 {
     ELEMENT_T* elements = m_elements;
-    int i;
     ccDrawElement* elm;
     float sp[4];
     float spP[4];
@@ -1077,6 +1093,8 @@ void ccConvergenceElement::Main()
     ccTransPosW2P(tposP, tpos);
     switch (m_level) {
     case 3: {
+        int i;
+
         for (i = 0; i < elmNum; i++) {
             if (elements[i].elm->m_delFlag) {
                 continue;
@@ -1086,7 +1104,7 @@ void ccConvergenceElement::Main()
                     ccSeOn3D(0x3F, m_tPos);
                     m_generateSEOne = 1;
                 }
-                elm = elements[i].elm;
+                elm = ConvergenceElementAt(elements, i);
                 elm->Main();
                 sceVu0CopyVector(sp, elm->m_sp);
                 sceVu0CopyVector(ep, elm->m_ep);
@@ -1119,13 +1137,7 @@ void ccConvergenceElement::Main()
                         sceVu0CopyVector(elm->m_ep, m_tPos);
                         elm->m_posFlag = 1;
                         sceVu0ScaleVector(v, elm->m_speed, 2.0f);
-                        ClearVector(elm->ccAnimateObject::m_accel);
-                        sceVu0SubVector(elm->ccAnimateObject::m_accel, v, elm->m_speed);
-                        sceVu0ScaleVector(elm->ccAnimateObject::m_accel, elm->ccAnimateObject::m_accel, 0.06666667f);
-                        sceVu0CopyVector(elm->m_startSpeed, elm->m_speed);
-                        sceVu0CopyVector(elm->m_endSpeed, v);
-                        sceVu0CopyVector(elm->m_speed, elm->m_speed);
-                        elm->m_accelFlag = 1;
+                        SetSpeedRamp(elm, elm->m_speed, v, 15.0f);
                         elements[i].life = 30;
                     }
                     break;
@@ -1139,6 +1151,7 @@ void ccConvergenceElement::Main()
 
                             gen = &effElementGeneratorTbl[2];
                             ff = &effElementFFTbl[8];
+                            // Relies on MWCC's argument evaluation order: fields 9, then 8.
                             gp = new ccParticleGenerator(gen, ff, ff++, 0, 0);
                             if (gp) {
                                 sceVu0CopyVector(gp->pos, m_tPos);
@@ -1164,6 +1177,7 @@ void ccConvergenceElement::Main()
         break;
     }
     case 4: {
+        int allCrash;
         int allClash = 1;
 
         switch (m_proccess) {
@@ -1171,7 +1185,7 @@ void ccConvergenceElement::Main()
             int i;
 
             for (i = 0; i < elmNum; i++) {
-                elm = elements[i].elm;
+                elm = ConvergenceElementAt(elements, i);
                 if (elm->m_delFlag) {
                     continue;
                 }
@@ -1220,13 +1234,7 @@ void ccConvergenceElement::Main()
                         sceVu0CopyVector(elm->m_ep, m_tPos);
                         elm->m_posFlag = 1;
                         sceVu0ScaleVector(v, elm->m_speed, 2.0f);
-                        ClearVector(elm->ccAnimateObject::m_accel);
-                        sceVu0SubVector(elm->ccAnimateObject::m_accel, v, elm->m_speed);
-                        sceVu0ScaleVector(elm->ccAnimateObject::m_accel, elm->ccAnimateObject::m_accel, 0.06666667f);
-                        sceVu0CopyVector(elm->m_startSpeed, elm->m_speed);
-                        sceVu0CopyVector(elm->m_endSpeed, v);
-                        sceVu0CopyVector(elm->m_speed, elm->m_speed);
-                        elm->m_accelFlag = 1;
+                        SetSpeedRamp(elm, elm->m_speed, v, 15.0f);
                         elements[i].life = 15;
                     }
                     allClash = 0;
@@ -1236,8 +1244,8 @@ void ccConvergenceElement::Main()
                         int ringTex = -1;
 
                         switch (m_attr & 0xFC) {
-                        case 8:
                         case 0x40:
+                        case 8:
                             ringTex = 0xA1;
                             break;
                         case 0x10:
@@ -1304,9 +1312,7 @@ void ccConvergenceElement::Main()
     }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__20ccConvergenceElementFv);
-#endif
+
 // Starts the movement sound once.
 void ccConvergenceElement::MoveSE(float* pos)
 {
