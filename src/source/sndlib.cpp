@@ -870,8 +870,6 @@ void ccSndBgmCtrl()
     switch (ccSnd->sqLoadParam) {
     case 2:
         switch (worldman->GetTownType()) {
-        case 4:
-            break;
         case 0:
             ccSnd->stageParam = 1;
             ccSnd->waterFlag = 0;
@@ -884,15 +882,17 @@ void ccSndBgmCtrl()
                 ccSqPlay(2);
             }
             break;
-        case 3:
         case 1:
+        case 3:
             ccSqPlay(2);
+            break;
+        case 4:
             break;
         }
         ccSqPlay(0);
+        break;
     case 6:
     case 7:
-        ccSnd->sqReadyFlag = 1;
         break;
     case 4:
         if (!game->CheckSceneReplace()) {
@@ -905,8 +905,6 @@ void ccSndBgmCtrl()
         }
         else {
             switch (ccSnd->playtype) {
-            case 3:
-                break;
             case 0:
                 ccSqPlay(0);
                 break;
@@ -917,29 +915,32 @@ void ccSndBgmCtrl()
             case 2:
                 ccSqPlay(2);
                 break;
+            case 3:
+                break;
             }
         }
-        ccSnd->sqReadyFlag = 1;
         break;
     case 1:
         if (ccSnd->staffRollFlag == 1) {
             ccSnd->staffRollFlag = 0;
         }
         else {
-            if (saveData->dtBgm != 27 && saveData->dtBgm != 7) {
-                ccSqPlay(0);
-            }
-            else {
+            switch (saveData->dtBgm) {
+            case 7:
+            case 27:
                 ccSqPlay(1);
+                break;
+            default:
+                ccSqPlay(0);
+                break;
             }
         }
-        ccSnd->sqReadyFlag = 1;
         break;
     default:
         ccSqPlay(0);
-        ccSnd->sqReadyFlag = 1;
         break;
     }
+    ccSnd->sqReadyFlag = 1;
 }
 #else
 INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccSndBgmCtrl__Fv);
