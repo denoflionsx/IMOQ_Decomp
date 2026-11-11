@@ -198,6 +198,7 @@ public:
     void DelPlItem(int ca, int iid, int n);
     void SetTimeIdolRank(int r, char* n, char* t);
     int CheckTimeIdolRankIn(int t);
+    void AddFriendship(int sid, int num);
 #endif
 #if defined(CCSAVEDATA_TRADE_COUNT) && !defined(SDMNG_IMPL)
     int CheckTradeCount(int charType, int id);
