@@ -51,6 +51,7 @@ static inline void SetFrameMatrix(ccCoord* c, sceVu0FMATRIX m)
 #include "source/camera.h"
 #include "source/menu.h"
 #include "source/menuwin.h"
+#include "source/skillparam.h"
 
 // Particle generators for the skill effects; ffNum indexes effElementFFTbl.
 static ccParticleGeneratorParam effElementGeneratorTbl[13] = {
@@ -2297,7 +2298,32 @@ ccEffectElement* ccFallElementGenerate(ccSkill* skillPtr, int atr, int level)
     }
     return eff;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__16ccTornadeElementFP7ccSkilli);
+// Spaces three tornado offsets evenly around the target.
+ccTornadeElement::ccTornadeElement(ccSkill* skillPtr, int level)
+{
+    float r;
+    float radius;
+    int i;
+
+    m_level = level;
+    m_skillPtr = skillPtr;
+    m_target = skillPtr->target;
+    sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
+    m_skillType = m_skillPtr->param->type;
+    r = 0.0f;
+    radius = 300.0f;
+    m_index = 0;
+    for (i = 0; i < 3; i++) {
+        ClearVector(m_offsets[i]);
+        m_offsets[i][0] = radius * cosf(r);
+        m_offsets[i][1] = radius * sinf(r);
+        r += 2.0943952f;
+        if (r > 3.1415927f) {
+            r -= 6.2831855f;
+        }
+    }
+    ClearVector(m_offsets[3]);
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__16ccTornadeElementFv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7533);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7534);
