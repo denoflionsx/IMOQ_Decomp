@@ -1384,6 +1384,14 @@ result webs are then colored after the shifted alpha temporary. Open-coded chain
 those two saved registers. `ConditionIconDisp` tests the character type through an
 `IsType` inline like `ccConditionIconNum`'s; it and `Disp` still color `this` last,
 where retail colors it first.
+`StatusMenu` and `StatusMenuDisp` declare `cmnd` last among their function-level locals;
+a long-lived local declared last is colored ahead of `this`, as retail's `$s0` requires.
+`StatusMenuDisp`'s party loop increments with `++y`, and `EquipmentMenuDisp` then counts
+its items with `++num` to keep its `ParameterDisp` constants in order. `FountainMenu3`
+reuses `inp` for the result message number, which keeps it in `$s4` as recorded, and
+reads the player name through the `PlName` accessor that font and staff roll use.
+`FountainMenuDisp2` declares its recorded `il0`, `x` and `y`, and its first window
+position is spelled `this->menuWindow->SetPos`.
 
 Float constant order also depends on locals that generate no code. Deleting the unused `x`
 from `ccMenuCtrl::BreedingMenuDisp`, which retail's DWARF still lists, moved its
