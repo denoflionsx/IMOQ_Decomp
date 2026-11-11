@@ -151,7 +151,7 @@ segments:
   - [0x278a0, c, sdk/copysignf]
   - [0x278e0, c, sdk/cosf]
   - [0x279b8, c, sdk/fabsf]
-  - [0x279e0, asm, sdk/floorf]
+  - [0x279e0, c, sdk/floorf]
   - [0x27ad0, c, sdk/modff]
   - [0x27b60, c, sdk/scalbnf]
   - [0x27c28, c, sdk/sinf]

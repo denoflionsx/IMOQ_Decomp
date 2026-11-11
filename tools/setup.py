@@ -65,6 +65,18 @@ GCC_TOOLCHAINS = {
             'lib/libc.so.6': '7b091aee7173e3a7cbddc6630fa6b0d0106944b5618b0b27c2c058ea9c3d92eb',
         },
     },
+    '2.9-991111': {
+        'cpp_defines': ['__GNUC__=2', '__GNUC_MINOR__=9'],
+        'root': 'tools/toolchain/ee-gcc2.9-991111',
+        'assembler': 'tools/toolchain/ee-gcc2.9-991111/ee/bin/as',
+        'assembler_hash': '82e98546816d6d97ede5cda29deff86bb0c93b9fa456dd6a50520475bee39ff3',
+        'compiler': 'tools/toolchain/ee-gcc2.9-991111/lib/gcc-lib/ee/2.9-ee-991111/cc1',
+        'compiler_hash': '548c962776e6d01ea0e83a08dc8ea99b87eb7b77bcfd2350d5bce7dc9395398d',
+        'cpp': 'tools/toolchain/ee-gcc2.9-991111/lib/gcc-lib/ee/2.9-ee-991111/cpp',
+        'cpp_hash': '260a2ae5d55d223539be9f4a09a9890a1bc12bcdccf50e015d95e581089df499',
+        'url': 'https://github.com/decompme/compilers/releases/download/compilers/ee-gcc2.9-991111.tar.xz',
+        'archive_hash': '99cb5db603cd985b50fc6851157020ad69489f2227309ccf825bd43ac7bc19dd',
+    },
 }
 LINKER = 'tools/toolchain/mwldps2-2.4-001213/mwldps2.exe'
 LINKER_URL = 'https://github.com/decompme/compilers/releases/download/compilers/mwcps2-2.4-001213.tar.gz'
