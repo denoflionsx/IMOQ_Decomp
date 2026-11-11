@@ -2002,7 +2002,112 @@ void ccTreeUpheavalMngrElement::_Level3()
         m_delFlag = 1;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Level4__25ccTreeUpheavalMngrElementFv);
+// Lifts the big tree out of the ground, raises four rings of trees around it with four damage pulses, then shrinks it away.
+void ccTreeUpheavalMngrElement::_Level4()
+{
+    ccAnimateObject* animate = &m_treeAnimate;
+    ccClump* bigTree = m_bigTree;
+    ccAnm* roots = m_anmRoots;
+    float offset[4];
+    float pos[4];
+    float scale[4];
+    float dirc[4];
+    float t;
+    int cnt;
+    const int LIFTUP = 0;
+    const int STOP = 1;
+    const int WAIT = 2;
+
+    sceVu0CopyVector(pos, animate->m_pos);
+    sceVu0CopyVector(dirc, animate->m_dirc);
+    sceVu0CopyVector(scale, animate->m_scale);
+    t = animate->m_transparency;
+    bigTree->SetMatrix_PosRotZYXScale(pos, dirc, scale);
+    bigTree->SetTransparency(t);
+    bigTree->Draw();
+    roots->AnimateForward();
+    sceVu0ScaleVector(scale, scale, 0.5f);
+    roots->SetMatrix_PosRotZYXScale(pos, dirc, scale);
+    roots->localtp = t;
+    roots->Draw();
+    switch (m_proccess) {
+    case LIFTUP: {
+        float spP[4];
+        int moveEnd;
+        int fadeEnd;
+        int scaleEnd;
+
+        cnt = m_count++;
+        moveEnd = 0;
+        ccTransPosW2P(spP, m_sp);
+        sceVu0CopyVector(offset, m_treeOffset);
+        if (cnt == 0) {
+            offset[2] = -500.0f;
+            animate->m_speed[0] = animate->m_speed[1] = animate->m_speed[2] = 45.0f;
+            ccSeOn3D(0x38, m_tPos);
+            ccSeOn3D(0x43, m_tPos);
+        }
+        else {
+            offset[2] += 25.0f;
+            if (offset[2] >= 0.0f) {
+                offset[2] = 0.0f;
+                moveEnd = 1;
+            }
+        }
+        sceVu0AddVector(spP, spP, offset);
+        sceVu0CopyVector(m_treeOffset, offset);
+        ccTransPosP2W(animate->m_pos, spP);
+        fadeEnd = animate->AnimateFade();
+        scaleEnd = animate->AnimateScale();
+        if (fadeEnd && scaleEnd && moveEnd) {
+            m_gpLeaf->pauseFlag = 0;
+            m_count = 0;
+            m_proccess++;
+        }
+        break;
+    }
+    case STOP: {
+        int count = m_count++;
+
+        if (count == 0x23 || count == 0x25 || count == 0x27 || count == 0x29) {
+            _EntryLevel4((count - 0x23) / 2 + 1);
+        }
+        else if (count == 0x37 || count == 0x39 || count == 0x3B || count == 0x3D) {
+            _EntryLevel4((count - 0x37) / 2 + 5);
+        }
+        else if (count == 0x4B || count == 0x4D || count == 0x4F || count == 0x51) {
+            _EntryLevel4((count - 0x4B) / 2 + 9);
+        }
+        else if (count == 0x5F || count == 0x61 || count == 0x63 || count == 0x65) {
+            _EntryLevel4((count - 0x5F) / 2 + 13);
+        }
+        if (count == 0x31 || count == 0x45 || count == 0x59 || count == 0x6D) {
+            if (ccSkillEntryCheck(m_skillPtr)) {
+                SkillDamage(m_skillPtr);
+            }
+            ccSeOn3DNote(0x38, m_tPos, 0x43);
+            if (checkCameraShakeRange(m_tPos)) {
+                cameraShake(0, 2, 10, 0);
+            }
+        }
+        if (count == 0x83) {
+            animate->SetFade(1.0f, 0.0f, 10.0f);
+            animate->SetScaleAnm(5.0f, 0.0f, 10.0f);
+            m_proccess++;
+        }
+        break;
+    }
+    case WAIT: {
+        int fadeEnd = animate->AnimateFade();
+        int scaleEnd = animate->AnimateScale();
+
+        if (fadeEnd && scaleEnd) {
+            m_delFlag = 1;
+        }
+        break;
+    }
+    }
+}
 #ifdef NON_MATCHING
 // Only the inlined slot search's registers differ.
 // Raises a tree on ring s around the start point.
