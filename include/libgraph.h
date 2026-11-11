@@ -29,17 +29,6 @@
 #define SCE_GS_SET_XYZ(x, y, z) ((u_long)(x) | ((u_long)(y) << 16) | ((u_long)(z) << 32))
 #define SCE_GS_SET_ZBUF(zbp, psm, zmsk) ((u_long)(zbp) | ((u_long)(psm) << 24) | ((u_long)(zmsk) << 32))
 
-class sceGsClamp {
-public:
-    /* 0x00 bit 0 */ unsigned long WMS : 2;
-    /* 0x00 bit 2 */ unsigned long WMT : 2;
-    /* 0x00 bit 4 */ unsigned long MINU : 10;
-    /* 0x00 bit 14 */ unsigned long MAXU : 10;
-    /* 0x00 bit 24 */ unsigned long MINV : 10;
-    /* 0x00 bit 34 */ unsigned long MAXV : 10;
-    /* 0x00 bit 44 */ unsigned long pad44 : 20;
-}; /* size 0x8 */
-
 class sceGsTex0 {
 public:
     /* 0x00 bit 0 */ unsigned long TBP0 : 14;
