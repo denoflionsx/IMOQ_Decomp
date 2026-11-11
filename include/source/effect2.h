@@ -613,6 +613,47 @@ public:
 }; /* size 0x210 */
 typedef char check_size_ccTornadeElement[sizeof(ccTornadeElement) == 0x210 ? 1 : -1];
 
+class ccDarkSummonsElement : public ccMoveElement {
+public:
+    class ELEMENT_T {
+    public:
+        /* 0x000 */ ccDarkBatElement elm;
+        /* 0x1A0 */ int status;
+        /* 0x1B0 */ sceVu0FVECTOR spP;
+        /* 0x1C0 */ sceVu0FVECTOR epP;
+        /* 0x1D0 */ sceVu0FVECTOR cpP[2];
+        /* 0x1F0 */ float splineTime;
+        /* 0x1F4 */ int timeMode;
+    }; /* size 0x200 */
+    class BALL_T {
+    public:
+        /* 0x000 */ ccLightBallElement elm;
+        /* 0x1A0 */ sceVu0FVECTOR spP;
+        /* 0x1B0 */ sceVu0FVECTOR epP;
+        /* 0x1C0 */ sceVu0FVECTOR cpP;
+        /* 0x1D0 */ int status;
+        /* 0x1D4 */ float splineTime;
+        /* 0x1D8 */ float addTime;
+        /* 0x1DC */ int timeMode;
+    }; /* size 0x1E0 */
+
+    /* 0x5A0 */ ELEMENT_T* m_elements;
+    /* 0x5A4 */ int m_batGenerateSE;
+    /* 0x5A8 */ int m_batShockSE;
+    /* 0x5AC */ int m_smokeGenerateSEOne;
+    /* 0x5B0 */ BALL_T* m_ballTbl;
+    /* 0x5B4 */ ccDarkBallElement* m_darkBall;
+    /* 0x5C0 */ sceVu0FVECTOR m_tPos;
+
+    ccDarkSummonsElement(ccSkill* skillPtr, int level);
+    ~ccDarkSummonsElement();
+    void Main();
+    void CalcSplinePoint(BALL_T* ball);
+    void EntryBat();
+    void EntryBall(int index);
+}; /* size 0x5D0 */
+typedef char check_size_ccDarkSummonsElement[sizeof(ccDarkSummonsElement) == 0x5D0 ? 1 : -1];
+
 class ccFireSummonElement : public ccMoveElement {
 public:
     class ELEMENT_T {
