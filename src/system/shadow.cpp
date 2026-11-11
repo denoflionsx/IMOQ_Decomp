@@ -622,17 +622,6 @@ static void SetShadowWork2(Spad00* s, int nNum, ccChunkIndex*)
 
 #ifdef NON_MATCHING
 // The register pairing of nd and j still differs from retail.
-// FAKEMATCH: retail copies each normal with four loads before four stores, as a block copy does.
-class FVec4 {
-public:
-    float v[4];
-};
-
-inline void CopyFVector(float* d, float* s)
-{
-    *(FVec4*)d = *(FVec4*)s;
-}
-
 int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* readBuff, ccVertexMinMum& vmm)
 {
     int vNum;
@@ -776,7 +765,7 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
     nv0->vif[3] = (s->nNum << 16) | 0x6C000212;
     nd = (float (*)[4])(nv0 + 1);
     for (j = 0; j < s->nNum; j++) {
-        CopyFVector(nd[j], s->nTbl[j]);
+        nd[j] = s->nTbl[j];
     }
     {
         sdpVif0* v0;
