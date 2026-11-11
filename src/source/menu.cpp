@@ -2810,16 +2810,169 @@ void ccMenuCtrl::ExceptionDisp()
         break;
     }
 }
-#ifdef NON_MATCHING
-// Inferred inline API, as in uprollstr's ccConditionIconNum; the name is ours.
-static inline int IsType(ccChar* c, int m)
+// The same inline APIs as uprollstr's ccConditionIconNum; their names are ours.
+static inline void GetCondition(ccChar* c, ccCondition*& out)
 {
-    unsigned int t;
-    int r;
+    ccCondition* p;
 
-    t = c->base->type;
-    r = t & m;
-    return r;
+    p = &c->condition;
+    out = p;
+}
+
+// FAKEMATCH: one creates an earlier 1.0f temporary.
+static inline int IconNo(int i, ccCondition*& con, ccBattleAbility* bta, ccAttribute* atr)
+{
+    int n1 = -1;
+    const float one = 1.0f;
+    switch (i) {
+    case 0:
+        if (con->poison) {
+            n1 = 0;
+        }
+        break;
+    case 1:
+        if (con->curse) {
+            n1 = 6;
+        }
+        break;
+    case 2:
+        if (con->paralysis) {
+            n1 = 1;
+        }
+        break;
+    case 3:
+        if (con->sleep) {
+            n1 = 5;
+        }
+        break;
+    case 4:
+        if (con->confusion) {
+            n1 = 4;
+        }
+        break;
+    case 5:
+        if (con->charm) {
+            n1 = 3;
+        }
+        break;
+    case 6:
+        if (con->speed) {
+            if (con->speedValue < one) {
+                n1 = 2;
+            }
+            else if (con->speedValue > one) {
+                n1 = 22;
+            }
+        }
+        break;
+    case 7:
+        if (bta->pAtk < 0) {
+            n1 = 7;
+        }
+        else if (bta->pAtk > 0) {
+            n1 = 23;
+        }
+        break;
+    case 8:
+        if (bta->pDef < 0) {
+            n1 = 8;
+        }
+        else if (bta->pDef > 0) {
+            n1 = 24;
+        }
+        break;
+    case 9:
+        if (bta->pHit < 0) {
+            n1 = 9;
+        }
+        else if (bta->pHit > 0) {
+            n1 = 25;
+        }
+        break;
+    case 10:
+        if (bta->mAtk < 0) {
+            n1 = 10;
+        }
+        else if (bta->mAtk > 0) {
+            n1 = 26;
+        }
+        break;
+    case 11:
+        if (bta->mDef < 0) {
+            n1 = 11;
+        }
+        else if (bta->mDef > 0) {
+            n1 = 27;
+        }
+        break;
+    case 12:
+        if (bta->mHit < 0) {
+            n1 = 12;
+        }
+        else if (bta->mHit > 0) {
+            n1 = 28;
+        }
+        break;
+    case 13:
+        if (atr->soil < 0) {
+            n1 = 13;
+        }
+        else if (atr->soil > 0) {
+            n1 = 29;
+        }
+        break;
+    case 14:
+        if (atr->water < 0) {
+            n1 = 14;
+        }
+        else if (atr->water > 0) {
+            n1 = 30;
+        }
+        break;
+    case 15:
+        if (atr->fire < 0) {
+            n1 = 15;
+        }
+        else if (atr->fire > 0) {
+            n1 = 31;
+        }
+        break;
+    case 16:
+        if (atr->wind < 0) {
+            n1 = 16;
+        }
+        else if (atr->wind > 0) {
+            n1 = 32;
+        }
+        break;
+    case 17:
+        if (atr->thunder < 0) {
+            n1 = 17;
+        }
+        else if (atr->thunder > 0) {
+            n1 = 33;
+        }
+        break;
+    case 18:
+        if (atr->dark < 0) {
+            n1 = 18;
+        }
+        else if (atr->dark > 0) {
+            n1 = 34;
+        }
+        break;
+    case 19:
+        if (con->regeneHP) {
+            n1 = 20;
+        }
+        break;
+    case 20:
+        if (con->regeneSP) {
+            n1 = 21;
+        }
+        break;
+    }
+    return n1;
 }
 
 // Draws a character's status icons five to a row, growing upwards: ailments, then lowered or
@@ -2842,174 +2995,28 @@ void ccMenuCtrl::ConditionIconDisp(ccChar* cmnd, float x, float y, int a)
     conIcon->SetColor(7);
     conIcon->SetAlpha(a);
     n1 = 0;
-    con = &cmnd->condition;
+    GetCondition(cmnd, con);
     bta = 0;
     atr = 0;
-    if (IsType(cmnd, 7)) {
+    // n0 holds the type before the icon numbers; reusing it keeps them out of $a1.
+    n0 = cmnd->base->type;
+    if (n0 & 7) {
         sprm = (ccSpcParam*)cmnd->personality;
         bta = &sprm->temp.battleAbility;
         atr = &sprm->temp.attribute;
     }
-    else if (IsType(cmnd, 0x60)) {
+    else if (n0 & 0x60) {
         eprm = (ccEnemyParam*)cmnd->personality;
         bta = &eprm->temp.battleAbility;
         atr = &eprm->temp.attribute;
     }
-    else if (IsType(cmnd, 0x80)) {
+    else if (n0 & 0x80) {
         bprm = (ccBossParam*)cmnd->personality;
         bta = &bprm->temp.battleAbility;
         atr = &bprm->temp.attribute;
     }
     for (i = 0; i < 21; i++) {
-        n0 = -1;
-        switch (i) {
-        case 0:
-            if (con->poison) {
-                n0 = 0;
-            }
-            break;
-        case 1:
-            if (con->curse) {
-                n0 = 6;
-            }
-            break;
-        case 2:
-            if (con->paralysis) {
-                n0 = 1;
-            }
-            break;
-        case 3:
-            if (con->sleep) {
-                n0 = 5;
-            }
-            break;
-        case 4:
-            if (con->confusion) {
-                n0 = 4;
-            }
-            break;
-        case 5:
-            if (con->charm) {
-                n0 = 3;
-            }
-            break;
-        case 6:
-            if (con->speed) {
-                if (con->speedValue < 1.0f) {
-                    n0 = 2;
-                }
-                else if (con->speedValue > 1.0f) {
-                    n0 = 22;
-                }
-            }
-            break;
-        case 7:
-            if (bta->pAtk < 0) {
-                n0 = 7;
-            }
-            else if (bta->pAtk > 0) {
-                n0 = 23;
-            }
-            break;
-        case 8:
-            if (bta->pDef < 0) {
-                n0 = 8;
-            }
-            else if (bta->pDef > 0) {
-                n0 = 24;
-            }
-            break;
-        case 9:
-            if (bta->pHit < 0) {
-                n0 = 9;
-            }
-            else if (bta->pHit > 0) {
-                n0 = 25;
-            }
-            break;
-        case 10:
-            if (bta->mAtk < 0) {
-                n0 = 10;
-            }
-            else if (bta->mAtk > 0) {
-                n0 = 26;
-            }
-            break;
-        case 11:
-            if (bta->mDef < 0) {
-                n0 = 11;
-            }
-            else if (bta->mDef > 0) {
-                n0 = 27;
-            }
-            break;
-        case 12:
-            if (bta->mHit < 0) {
-                n0 = 12;
-            }
-            else if (bta->mHit > 0) {
-                n0 = 28;
-            }
-            break;
-        case 13:
-            if (atr->soil < 0) {
-                n0 = 13;
-            }
-            else if (atr->soil > 0) {
-                n0 = 29;
-            }
-            break;
-        case 14:
-            if (atr->water < 0) {
-                n0 = 14;
-            }
-            else if (atr->water > 0) {
-                n0 = 30;
-            }
-            break;
-        case 15:
-            if (atr->fire < 0) {
-                n0 = 15;
-            }
-            else if (atr->fire > 0) {
-                n0 = 31;
-            }
-            break;
-        case 16:
-            if (atr->wind < 0) {
-                n0 = 16;
-            }
-            else if (atr->wind > 0) {
-                n0 = 32;
-            }
-            break;
-        case 17:
-            if (atr->thunder < 0) {
-                n0 = 17;
-            }
-            else if (atr->thunder > 0) {
-                n0 = 33;
-            }
-            break;
-        case 18:
-            if (atr->dark < 0) {
-                n0 = 18;
-            }
-            else if (atr->dark > 0) {
-                n0 = 34;
-            }
-            break;
-        case 19:
-            if (con->regeneHP) {
-                n0 = 20;
-            }
-            break;
-        case 20:
-            if (con->regeneSP) {
-                n0 = 21;
-            }
-            break;
-        }
+        n0 = IconNo(i, con, bta, atr);
         if (n0 != -1) {
             conIcon->SetPos(x + (n1 % 5) * 32, y + (n1 / 5) * -32);
             conIcon->MakePacket(n0, 1);
@@ -3017,9 +3024,6 @@ void ccMenuCtrl::ConditionIconDisp(ccChar* cmnd, float x, float y, int a)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ConditionIconDisp__10ccMenuCtrlFP6ccCharffi);
-#endif
 // Inferred inline API; the name is ours. Columns for a gauge number: at least two digits.
 static inline int Digits(int v)
 {
@@ -19340,18 +19344,20 @@ void ccMenuCtrl::ItemDrawMenuDisp()
         font->MakeNum(0, 2, saveData->GetItemNum(0, il->category, il->id));
     }
 }
-#ifdef NON_MATCHING
 // The Chaos Gate: greys out the word list, record and town entries that have nothing to show.
 void ccMenuCtrl::GateMenu()
 {
     ccMenuList* ml;
     int i;
     int y;
+    // FAKEMATCH: the records have no z; the last two counts need their own variable for
+    // retail's registers.
+    int z;
     ccMsgData m;
     char* str;
 
-    ml = &menuList[menu];
-    switch (proccess) {
+    ml = CurList(this);
+    switch (this->proccess) {
     case 0:
         cmndTargetFix = 1;
         if (firstTime && ccCheckTarget(cmndTarget)) {
@@ -19368,25 +19374,25 @@ void ccMenuCtrl::GateMenu()
         if (!y) {
             reverseHead |= 4;
         }
-        y = 0;
+        z = 0;
         for (i = 0; i < 20; i++) {
             if (GateRecord(saveData, game->server, i) >= 0) {
-                y++;
+                z++;
             }
         }
-        if (!y) {
+        if (!z) {
             reverseHead |= 8;
         }
-        y = 0;
+        z = 0;
         for (i = 0; i < 5; i++) {
             if ((saveData->townMoveFlag & (1 << i)) && i != game->town) {
-                y++;
+                z++;
             }
         }
-        if (!y) {
+        if (!z) {
             reverseHead |= 0x10;
         }
-        proccess++;
+        ++proccess;
         break;
     case 1:
         Select(0, 0, 0);
@@ -19417,9 +19423,6 @@ void ccMenuCtrl::GateMenu()
     m.str[3] = ccKanjiStrSeparate(str, 2);
     ccMsg->DispMsg(&m, 0);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GateMenu__10ccMenuCtrlFv);
-#endif
 // Inferred inline API; the name is ours.
 static inline int ServerOf(ccGame* g)
 {
