@@ -4105,7 +4105,300 @@ void ccAI::SysMsgWithdrawal()
 {
     ccAISysMsgWithdrawal(sysMsg.id);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ReadSysMsg__4ccAIFv);
+// Handles every queued AI system message for this character. Returns the last skill/item result.
+int ccAI::ReadSysMsg()
+{
+    ccAISysMsg* m;
+    int n;
+    int of;
+    int result;
+    ccChar* sp;
+    ccChar* tp;
+
+    of = 0;
+    result = 0;
+    while (sysMsg.msgNum) {
+        m = &sysMsg.msgBuff[sysMsg.msgTop];
+        if (m->sender == sysMsg.id) {
+            of = 1;
+        }
+        sp = ccAISysMsgCheckEntryChar(m->sender);
+        switch (m->name & 0xFFFF0000) {
+        case 0x00000:
+            switch (m->name & 0xFFFF) {
+            case 6:
+                if (((ccSpcChar*)bodyPtr)->partyFlag && ((ccSpcChar*)bodyPtr)->CheckAction(5)) {
+                    ((ccSpcChar*)bodyPtr)->actNum = 1;
+                    if (!of) {
+                        ccAISysMsgSend(0x10002, -1, sysMsg.id, m->sender, 0, 0);
+                    }
+                }
+                break;
+            case 7:
+                if (((ccSpcChar*)bodyPtr)->partyFlag) {
+                    ((ccSpcChar*)bodyPtr)->TransferOut();
+                    if (!of) {
+                        ccAISysMsgSend(0x10002, -1, sysMsg.id, m->sender, 0, 0);
+                    }
+                }
+                break;
+            case 23:
+            case 24:
+                break;
+            }
+            break;
+        case 0x10000:
+            if (!ocarinaUseFlag) {
+                switch (m->name & 0xFFFF) {
+                case 1:
+                    ccAISysMsgSend(0x10003, -1, sysMsg.id, m->sender, 0, 0);
+                    break;
+                case 4:
+                    if (mode == 1 || mode == 2) {
+                        if (!of) {
+                            ChangeMode(5, 0);
+                            if (!navi.finishFlag) {
+                                navi.finishFlag = 1;
+                            }
+                            ccAISysMsgSend(0x10002, -1, sysMsg.id, m->sender, 0, 0);
+                        }
+                    }
+                    else {
+                        ccAISysMsgSend(0x10003, -1, sysMsg.id, m->sender, 0, 0);
+                    }
+                    break;
+                case 9:
+                    if (of) {
+                        ChatMessageLevelDown();
+                    }
+                    break;
+                case 10:
+                    if (of) {
+                        ChatMessageLevelUp();
+                    }
+                    else {
+                        ccAISysMsgSendP(0x1000B, -1, sysMsg.id, sysMsg.id, 0, 15, -1, m->pointer);
+                    }
+                    break;
+                case 11:
+                    ChatMessageGratsLevelUp((ccChar*)m->pointer);
+                    break;
+                case 12:
+                    if (of) {
+                        ccAISysMsgDeleteDelay(0x1000D, sysMsg.id, sysMsg.id);
+                        ccAISysMsgSendP(0x1000D, -1, sysMsg.id, sysMsg.id, 0, 60, -1, bodyPtr);
+                    }
+                    else {
+                        ChatMessageDeadOtherFellow(CharName((ccChar*)m->pointer));
+                    }
+                    break;
+                case 13:
+                    if (bodyPtr->condition.dead == 2 || bodyPtr->condition.dead == 3 || bodyPtr->condition.dead == 4) {
+                        if ((rand() >> 3) & 1) {
+                            ChatMessageGhostCondition();
+                        }
+                        ccAISysMsgSendP(0x1000D, -1, sysMsg.id, sysMsg.id, 0, 90, -1, bodyPtr);
+                    }
+                    break;
+                case 14:
+                    ChatMessageQuitPucciguso();
+                    break;
+                case 15:
+                    if (!of && game->inBattle != 1) {
+                        ChatMessageOpenTrapBox();
+                    }
+                    break;
+                case 16:
+                    if (!of && game->inBattle != 1) {
+                        ChatMessageOpenTreasureBox();
+                    }
+                    break;
+                case 17:
+                    if (game->inBattle != 1) {
+                        ChatMessagePresentOtherFellow((ccChar*)m->pointer);
+                    }
+                    break;
+                case 18:
+                    if (CheckConditionMinus(bodyPtr, -3)) {
+                        if ((rand() >> 3) & 1) {
+                            ChatMessageTreatmentPlz();
+                        }
+                        ccAISysMsgSendP(0x10012, -1, m->sender, m->receiver, 0, 150, -1, m->pointer);
+                    }
+                    break;
+                case 19:
+                    if (goBackFlag) {
+                        ChatMessageWaitPlz();
+                        ccAISysMsgSendP(0x10013, -1, m->sender, m->receiver, 0, 300, -1, m->pointer);
+                    }
+                    break;
+                case 20:
+                    if (((ccSpcChar*)bodyPtr)->moveFlag && game->inBattle != 1) {
+                        // Always true: the one-bit flag is compared with -1.
+                        if (goBackFlag != -1) {
+                            ChatMessageWalkingTalk();
+                        }
+                        ccAISysMsgSendP(0x10014, -1, m->sender, m->receiver, 0, (rand() >> 3) % 3 * 11 + 300, -1, m->pointer);
+                    }
+                    break;
+                case 21:
+                    if (game->area) {
+                        if (((ccSpcChar*)bodyPtr)->CheckAction(1) && game->inBattle != 1) {
+                            if (GhostOf((ccSpcChar*)bodyPtr) == 0) {
+                                ChatMessageNeutral();
+                            }
+                            ccAISysMsgSendP(0x10015, -1, m->sender, m->receiver, 0, (rand() >> 3) % 3 * 11 + 500, -1, m->pointer);
+                        }
+                    }
+                    break;
+                case 22:
+                    if (bodyPtr->HP < MaxHPOf(bodyPtr) / 3 && !(CheckSkillMask() & 4)) {
+                        if (GhostOf((ccSpcChar*)bodyPtr) == 0) {
+                            ChatMessageHealPlz();
+                        }
+                        ccAISysMsgSendP(0x10016, -1, m->sender, m->receiver, 0, (rand() >> 3) % 3 * 11 + 500, -1, m->pointer);
+                    }
+                    break;
+                }
+            }
+            break;
+        case 0x20000:
+            if (!ocarinaUseFlag) {
+                n = m->name & 0xFFFF;
+                tp = ccAISysMsgCheckEntryChar(n);
+                result = UseSkill(SearchHealSkill(tp), tp);
+                if (result == -1) {
+                    ccAISysMsgSend(m->name, m->state, m->sender, m->receiver, m->priority, 45);
+                }
+                else if (result == 1 && sysMsg.id != n) {
+                    ChatMessageHealStart();
+                }
+                if (chatCmd == 16 && game->inBattle != 1) {
+                    skillMask = 0;
+                    chatCmd = -1;
+                    chatCmdFlag = 0;
+                }
+            }
+            break;
+        case 0x30000:
+            if (!ocarinaUseFlag) {
+                n = m->name & 0xFFFF;
+                tp = ccAISysMsgCheckEntryChar(n);
+                result = UseSkill(0xB2, tp);
+                if (result == -1) {
+                    ccAISysMsgSend(m->name, m->state, m->sender, m->receiver, m->priority, 45);
+                }
+                else if (result == 1 && sysMsg.id != n) {
+                    ChatMessageCureStart();
+                }
+                if (chatCmd == 16 && game->inBattle != 1) {
+                    skillMask = 0;
+                    chatCmd = -1;
+                    chatCmdFlag = 0;
+                }
+            }
+            break;
+        case 0x40000:
+            if (!ocarinaUseFlag) {
+                n = m->name & 0xFFFF;
+                tp = ccAISysMsgCheckEntryChar(n);
+                result = UseSkill(0xB3, tp);
+                if (result == -1) {
+                    ccAISysMsgSend(m->name, m->state, m->sender, m->receiver, m->priority, 45);
+                }
+                else if (result == 1 && sysMsg.id != n) {
+                    ChatMessageCureStart();
+                }
+                if (chatCmd == 16 && game->inBattle != 1) {
+                    skillMask = 0;
+                    chatCmd = -1;
+                    chatCmdFlag = 0;
+                }
+            }
+            break;
+        case 0x50000:
+            if (!ocarinaUseFlag) {
+                n = m->name & 0xFFFF;
+                tp = ccAISysMsgCheckEntryChar(n);
+                result = UseSkill(0xB4, tp);
+                if (result == -1) {
+                    ccAISysMsgSend(m->name, m->state, m->sender, m->receiver, m->priority, 45);
+                }
+                else if (result == 1 && sysMsg.id != n) {
+                    ChatMessageResurrectStart();
+                }
+                if (chatCmd == 16 && game->inBattle != 1) {
+                    skillMask = 0;
+                    chatCmd = -1;
+                    chatCmdFlag = 0;
+                }
+            }
+            break;
+        case 0x60000:
+            if (!ocarinaUseFlag) {
+                result = UseSkill(m->param, (ccChar*)m->pointer);
+                if (result == -1) {
+                    ccAISysMsgSendP(m->name, m->state, m->sender, m->receiver, m->priority, 45, m->param, m->pointer);
+                }
+                if ((chatCmd == 18 || chatCmd == 17) && game->inBattle != 1) {
+                    skillMask = 0;
+                    chatCmd = -1;
+                    chatCmdFlag = 0;
+                }
+            }
+            break;
+        case 0x70000:
+            if (!ocarinaUseFlag) {
+                result = UseItem(m->param, (ccChar*)m->pointer);
+                if (chatCmd == 16 && game->inBattle != 1) {
+                    skillMask = 0;
+                    chatCmd = -1;
+                    chatCmdFlag = 0;
+                }
+            }
+            break;
+        case 0x80000:
+        case 0x90000:
+        case 0xA0000:
+        case 0xB0000:
+            if (!ocarinaUseFlag) {
+                n = m->name & 0xFFFF;
+                tp = ccAISysMsgCheckEntryChar(n);
+                result = UseItem(m->param, tp);
+                if (result == 1 && sysMsg.id != n) {
+                    switch (m->name & 0xFFFF0000) {
+                    case 0x80000:
+                        ChatMessageHealStart();
+                        break;
+                    case 0x90000:
+                    case 0xA0000:
+                        ChatMessageCureStart();
+                        break;
+                    case 0xB0000:
+                        ChatMessageResurrectStart();
+                        break;
+                    }
+                }
+                if (chatCmd == 16 && game->inBattle != 1) {
+                    skillMask = 0;
+                    chatCmd = -1;
+                    chatCmdFlag = 0;
+                }
+            }
+            break;
+        }
+        sysMsg.msgNum--;
+        if (sysMsg.msgTop == sysMsg.msgTail) {
+            if (++sysMsg.msgTail >= sysMsg.msgMax) {
+                sysMsg.msgTail = 0;
+            }
+        }
+        if (++sysMsg.msgTop >= sysMsg.msgMax) {
+            sysMsg.msgTop = 0;
+        }
+    }
+    return result;
+}
 // Drains the message queue without acting on it.
 int ccAI::ReadSysMsg2()
 {
