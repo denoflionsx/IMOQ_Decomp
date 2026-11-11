@@ -1795,7 +1795,66 @@ void ccDarkSummonsElement::CalcSplinePoint(BALL_T* ball)
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__20ccDarkSummonsElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", EntryBall__20ccDarkSummonsElementFi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", EntryBat__20ccDarkSummonsElementFv);
+// Launches a bat from the first free slot along a random curve toward the end point.
+void ccDarkSummonsElement::EntryBat()
+{
+    int index = -1;
+    ELEMENT_T* elements = m_elements;
+    int i;
+    ccEffectElement* elm;
+    float offset[4];
+    float mat[4][4];
+    float dist;
+    float dirc[4];
+    float posP[4];
+    float tpos[4];
+    float tposP[4];
+
+    for (i = 0; i < 32; i++) {
+        if (!elements[i].status) {
+            index = i;
+            break;
+        }
+    }
+    if (index != -1) {
+        elm = &elements[index].elm;
+        ccTransPosW2P(posP, m_pos);
+        ClearVector(dirc);
+        dirc[1] = abs(ccRandF(3.1415927f));
+        dirc[2] = ccRandF(3.1415927f);
+        dist = 500.0f + abs(ccRandF(500.0f));
+        ClearVector(offset);
+        offset[0] = dist;
+        sceVu0UnitMatrix(mat);
+        sceVu0RotMatrix(mat, mat, dirc);
+        sceVu0ApplyMatrix(offset, mat, offset);
+        sceVu0AddVector(elements[index].cpP[0], posP, offset);
+        ClearVector(offset);
+        offset[0] = dist;
+        sceVu0UnitMatrix(mat);
+        sceVu0RotMatrixZ(mat, mat, dirc[2]);
+        sceVu0ApplyMatrix(offset, mat, offset);
+        sceVu0AddVector(elements[index].cpP[1], posP, offset);
+        sceVu0CopyVector(tpos, m_ep);
+        ccTransPosW2P(tposP, tpos);
+        sceVu0CopyVector(elm->m_pos, m_pos);
+        sceVu0CopyVector(elm->m_sp, m_pos);
+        sceVu0CopyVector(elm->m_ep, tpos);
+        elm->m_scale[0] = elm->m_scale[1] = elm->m_scale[2] = 3.0f;
+        sceVu0CopyVector(elements[index].spP, posP);
+        sceVu0CopyVector(elements[index].epP, tposP);
+        elements[index].status = 1;
+        elements[index].splineTime = 0.0f;
+        if (!m_batGenerateSE) {
+            m_batGenerateSE = 1;
+            ccSeOn3D(0x3F, m_tPos);
+        }
+    }
+    else {
+        m_batGenerateSE = 0;
+        m_batShockSE = 0;
+    }
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit4381);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__20ccSoilSummonsElementFP7ccSkilli);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__Q220ccSoilSummonsElement9ELEMENT_TFv);
