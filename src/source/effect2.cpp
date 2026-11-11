@@ -1814,7 +1814,190 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5980);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5981);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5982);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5983);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", SetModel__13ccRingElementFi);
+// Selects the ring model and its palette for an attribute or texture id.
+void ccRingElement::SetModel(int Mode)
+{
+    switch (Mode) {
+    case 0x20:
+    case 0xA1:
+        CMPSTR = "CMP_x030";
+        CLUTSTR = CLUT = "CLT_x030";
+        break;
+    case 0xA2:
+        CMPSTR = "CMP_x030";
+        CLUT = "CLT_x030";
+        CLUTSTR = "CLT_x030c1";
+        break;
+    case 0xA3:
+        CMPSTR = "CMP_x030";
+        CLUT = "CLT_x030";
+        CLUTSTR = "CLT_x030c2";
+        break;
+    case 0xA4:
+        CMPSTR = "CMP_x030";
+        CLUT = "CLT_x030";
+        CLUTSTR = "CLT_x030c3";
+        break;
+    case 0xA5:
+        CMPSTR = "CMP_x030";
+        CLUT = "CLT_x030";
+        CLUTSTR = "CLT_x030c4";
+        break;
+    case 0xA6:
+        CMPSTR = "CMP_x030";
+        CLUT = "CLT_x030";
+        CLUTSTR = "CLT_x030c5";
+        break;
+    case 0xA7:
+        CMPSTR = "CMP_x030";
+        CLUT = "CLT_x030";
+        CLUTSTR = "CLT_x030c6";
+        break;
+    case 0x21:
+    case 0xA8:
+        CMPSTR = "CMP_x031";
+        CLUTSTR = CLUT = "CLT_x031";
+        break;
+    case 0xA9:
+        CMPSTR = "CMP_x031";
+        CLUT = "CLT_x031";
+        CLUTSTR = "CLT_x031c1";
+        break;
+    case 0xAA:
+        CMPSTR = "CMP_x031";
+        CLUT = "CLT_x031";
+        CLUTSTR = "CLT_x031c2";
+        break;
+    case 0xAB:
+        CMPSTR = "CMP_x031";
+        CLUT = "CLT_x031";
+        CLUTSTR = "CLT_x031c3";
+        break;
+    case 0xAC:
+        CMPSTR = "CMP_x031";
+        CLUT = "CLT_x031";
+        CLUTSTR = "CLT_x031c4";
+        break;
+    case 0xAD:
+        CMPSTR = "CMP_x031";
+        CLUT = "CLT_x031";
+        CLUTSTR = "CLT_x031c5";
+        break;
+    case 0xAE:
+        CMPSTR = "CMP_x031";
+        CLUT = "CLT_x031";
+        CLUTSTR = "CLT_x031c6";
+        break;
+    case 0x22:
+        CMPSTR = "CMP_x032";
+        break;
+    case 0x23:
+    case 0xAF:
+        CMPSTR = "CMP_x033";
+        CLUTSTR = CLUT = "CLT_x033";
+        break;
+    case 0xB0:
+        CMPSTR = "CMP_x033";
+        CLUT = "CLT_x033";
+        CLUTSTR = "CLT_x033c1";
+        break;
+    case 0xB1:
+        CMPSTR = "CMP_x033";
+        CLUT = "CLT_x033";
+        CLUTSTR = "CLT_x033c2";
+        break;
+    case 0xB2:
+        CMPSTR = "CMP_x033";
+        CLUT = "CLT_x033";
+        CLUTSTR = "CLT_x033c3";
+        break;
+    case 0xB3:
+        CMPSTR = "CMP_x033";
+        CLUT = "CLT_x033";
+        CLUTSTR = "CLT_x033c4";
+        break;
+    case 0xB4:
+        CMPSTR = "CMP_x033";
+        CLUT = "CLT_x033";
+        CLUTSTR = "CLT_x033c5";
+        break;
+    case 0xB5:
+        CMPSTR = "CMP_x033";
+        CLUT = "CLT_x033";
+        CLUTSTR = "CLT_x033c6";
+        break;
+    case 0x2A:
+    case 0xBE:
+        CMPSTR = "CMP_x037";
+        CLUTSTR = CLUT = "CLT_x037";
+        break;
+    case 0xBF:
+        CMPSTR = "CMP_x037";
+        CLUT = "CLT_x037";
+        CLUTSTR = "CLT_x037c1";
+        break;
+    case 0xC0:
+        CMPSTR = "CMP_x037";
+        CLUT = "CLT_x037";
+        CLUTSTR = "CLT_x037c2";
+        break;
+    case 0xC1:
+        CMPSTR = "CMP_x037";
+        CLUT = "CLT_x037";
+        CLUTSTR = "CLT_x037c3";
+        break;
+    case 0xC2:
+        CMPSTR = "CMP_x037";
+        CLUT = "CLT_x037";
+        CLUTSTR = "CLT_x037c4";
+        break;
+    case 0xC3:
+        CMPSTR = "CMP_x037";
+        CLUT = "CLT_x037";
+        CLUTSTR = "CLT_x037c5";
+        break;
+    case 0xC4:
+        CMPSTR = "CMP_x037";
+        CLUT = "CLT_x037";
+        CLUTSTR = "CLT_x037c6";
+        break;
+    case 0x2B:
+    case 0xC5:
+        CMPSTR = "CMP_x038";
+        CLUTSTR = CLUT = "CLT_x003";
+        break;
+    case 0xC6:
+        CMPSTR = "CMP_x038";
+        CLUT = "CLT_x003";
+        CLUTSTR = "CLT_x003c1";
+        break;
+    case 0xC7:
+        CMPSTR = "CMP_x038";
+        CLUT = "CLT_x003";
+        CLUTSTR = "CLT_x003c2";
+        break;
+    case 0xC8:
+        CMPSTR = "CMP_x038";
+        CLUT = "CLT_x003";
+        CLUTSTR = "CLT_x003c3";
+        break;
+    case 0xC9:
+        CMPSTR = "CMP_x038";
+        CLUT = "CLT_x003";
+        CLUTSTR = "CLT_x003c4";
+        break;
+    case 0xCA:
+        CMPSTR = "CMP_x038";
+        CLUT = "CLT_x003";
+        CLUTSTR = "CLT_x003c5";
+        break;
+    case 0xCB:
+        CMPSTR = "CMP_x038";
+        CLUT = "CLT_x003";
+        CLUTSTR = "CLT_x003c6";
+        break;
+    }
+}
 ccRingElement::ccRingElement(float* VP, float* VR, float* VS, int Mode)
 {
     ccClutChunk* tempChunk;
