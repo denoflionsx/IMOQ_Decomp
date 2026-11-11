@@ -42,7 +42,7 @@ typedef struct {
 
 extern int AddDmacHandler2(int channel, int (*handler)(), int next, void* data);
 extern void _sendIpuCommand(MpegDecoder* decoder, unsigned int cmd);
-extern void _dispatchMpegCallback(sceMpeg* mp, sceMpegCbData* data);
+extern int _dispatchMpegCallback(sceMpeg* mp, sceMpegCbData* data);
 extern void _Error(MpegDecoder* decoder, char* msg);
 
 static void _doCSC(MpegDecoder* decoder, unsigned int addr, int n);
