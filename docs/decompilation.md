@@ -1275,6 +1275,9 @@ node zero. The skip test written `(this->streamFlag & 0x100) == 0` moves the nod
 onto fitting bytes (`== 0` moves them 0x30 and `this->` -0x10). `GateMenuT`'s flash
 call needs its second `0.0f` and `448.0f` nodes nonzero and `512.0f` zero: `this->` on
 the `menuStatus` store and on the flash call with `cmnd == 0` move them 0x10 there.
+`GtRecordMenuDisp`'s first `39.0f` needs a nonzero byte 0x140 further on: the
+compound `font->ctrl |= 0x10` written out moves it 0x170 and `this->` on the three
+preceding accesses moves it back 0x30.
 
 Float constant order also depends on locals that generate no code. Deleting the unused `x`
 from `ccMenuCtrl::BreedingMenuDisp`, which retail's DWARF still lists, moved its
