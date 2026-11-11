@@ -857,6 +857,8 @@ the DWARF order get registers and stack slots in the opposite rotation; reversin
 declarations fixed sndlib's `ccSeOn3D`, `calcVel` and `ccSqFade`, player's `P2WPos`
 and `SetTargetDist`, and skill's `ccThSkill` and `ccSkillCheck`. Keep an initialized
 declaration after any declaration its initializer reads.
+A used `const int` cache initialized from a record field still appears as a local
+in this toolchain's DWARF. The qualifier alone does not explain a missing cache name.
 
 `x > N` compiles to `slti $at, x, N + 1` with a `bnez`/`beqz` on `$at`, while
 `x >= N + 1` compiles to `slti` into a temporary. `0 < x` gives `slt $at, $zero, x`
