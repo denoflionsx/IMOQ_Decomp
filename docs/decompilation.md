@@ -4177,7 +4177,8 @@ changes nothing.
 
 ### Party AI chat routines
 
-`source/personal.cpp` has no guarded drafts left. `ChatMessageAttackTarget`
+`source/personal.cpp` retains guarded drafts for `CheckFrontObstacleF` and
+`SelectAttackSkill`. In the recovered chat routines, `ChatMessageAttackTarget`
 counts an enemy's skills of one type through a file-local inline that takes the
 character and downcasts inside. The enemy pointer and the loaded type are locals
 of that helper and `i` is declared before `n`: retail colors the count and the
@@ -4199,6 +4200,14 @@ accessor: `TypeOf(tp)` makes the type load an inline temporary, which is
 simplified ahead of the target pointer; the pointer then drops below the
 register limit in the first pass and `this` is colored before it. The accessor
 names are ours and follow the matched siblings' `TypeOf` and `MaxHPOf`.
+
+`CheckFrontObstacleF`'s draft matches the retail instruction stream except for
+the order of the two 64-bit argument loads at three of its six
+`atan2(2.0, 1.0)` calls. The initial heading is stored through the recorded
+signed-short `d` before conversion back to radians. Integer, float and double
+spellings of the constant arguments leave the remaining mismatch unchanged;
+inline angle wrappers change register allocation without resolving it. The
+assembly fallback remains linked and the draft is not credited.
 
 ### Game control thread
 
