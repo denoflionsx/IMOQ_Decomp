@@ -3465,6 +3465,19 @@ fit all four calls. The new footprint cleared the byte under
 file's two-argument `SetHitScale(eff, 4.0f)`, whose `1.0f` is parsed with the
 helper, and both objects are exact again.
 
+The same measurements leave two neighbours guarded. `ccBossEffIceBreak::Draw`'s
+first `EntryFlash` needs its nodes 0x60, 0x70 or 0xF0 later and only the
+`switch` precedes it: `this->m_proccess` moves them back 0x10, and the two
+spellings that move them forward (an `(int)` cast of the switch value, a
+class-qualified call, 0x20 each) are not source anyone wrote. Its calls do not
+follow the full-default `EntryFlash` declaration either. In
+`ccBossEffCinemaFade::Draw` the first and last flash pairs need the `512.0f`
+byte set and the `0.0f` byte clear while the six pairs between must not have
+that pattern. `m_drawNameFlag != 0` moves the nodes forward 0x60, `this->` on
+`CineMode` or the flag store back 0x10, `scfade->` for `scfade[0]` back 0x90;
+the first group fits at -0x50, +0x30, +0x70 or +0xE0 and the second at -0x10,
+-0x30, -0x90 or +0xE0, and the last pair needs two further independent moves.
+
 The eruption, death-effect, and automatic-ring factories use scoped
 `inline_depth(4)` settings to expand their constructors.
 `ccBossEffWaveShockCreate` and `ccBossEffLightBallShockCreate` use depths 5 and 6
