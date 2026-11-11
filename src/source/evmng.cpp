@@ -669,12 +669,13 @@ static inline char* MessageNameOf(ccEvMsgData* msg)
     return msg->name;
 }
 
-// Shared empty-line handling from matched useitem code; the name is inferred.
-inline char* ccStrSeparateOrNull(char* str, int n)
+// Inferred message-record line reader; the name is ours.
+// Empty-line handling follows matched useitem code.
+inline char* MessageLineOrNull(ccEvMsgData* msg, int n)
 {
     char* s;
 
-    s = ccKanjiStrSeparate(str, n);
+    s = ccKanjiStrSeparate(msg->str, n);
     if (!*s) {
         s = 0;
     }
@@ -2395,9 +2396,9 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 ccEvMsgData* sm;
                 sm = &(saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50][eos->msg];
                 ccLayer* msgLayer;
-                char* m0 = ccStrSeparateOrNull(sm->str, 0);
-                char* m1 = ccStrSeparateOrNull(sm->str, 1);
-                char* m2 = ccStrSeparateOrNull(sm->str, 2);
+                char* m0 = MessageLineOrNull(sm, 0);
+                char* m1 = MessageLineOrNull(sm, 1);
+                char* m2 = MessageLineOrNull(sm, 2);
                 if (eventMng->enablePhase >= 4) {
                     i = GameStatus(game);
                     if (i == 2 || i == 3) {
@@ -2477,9 +2478,9 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 ccEvMsgData* sm;
                 sm = &(saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50][eos->msg];
                 ccLayer* msgLayer;
-                char* m0 = ccStrSeparateOrNull(sm->str, 0);
-                char* m1 = ccStrSeparateOrNull(sm->str, 1);
-                char* m2 = ccStrSeparateOrNull(sm->str, 2);
+                char* m0 = MessageLineOrNull(sm, 0);
+                char* m1 = MessageLineOrNull(sm, 1);
+                char* m2 = MessageLineOrNull(sm, 2);
                 if (eventMng->enablePhase >= 4) {
                     i = GameStatus(game);
                     if (i == 2 || i == 3) {
