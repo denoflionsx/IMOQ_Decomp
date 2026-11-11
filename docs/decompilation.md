@@ -874,6 +874,11 @@ reproduces animation completion without an extra comparison. The distance locals
 and `ccSpadAlloc` also reproduce both routines' retail local records. `Calc` keeps
 the recorded `ff` total, `nf` remainder, and discarded `rr` result.
 
+MWCC's block assembler resolves bare ABI register names before C locals.
+The morph blend uses explicit read/write operands for `v0` and `v1`,
+early-clobber constraints, and scratch-register and memory clobbers. MWCC requires
+its GCC-style assembly body to be one string token.
+
 Preserve the local scope supported by retail evidence.
 
 An inline argument built only from variable reads, constants and arithmetic is substituted

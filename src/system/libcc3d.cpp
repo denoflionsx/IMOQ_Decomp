@@ -68,7 +68,7 @@ public:
     /* 0x4E */ signed short zoffs;
     /* 0x50 */ unsigned short type;
     /* 0x52 */ unsigned short mmatNum;
-    /* 0x60 */ class ccMmatChunk mmat[1];
+    /* 0x60 */ class ccMmatChunk mmat[0];
 };
 
 extern unsigned long alphaBlendTbl[];
@@ -2108,7 +2108,6 @@ void ccMorpher::SetTargetNum(int num)
     targetNum = num;
 }
 #ifdef NON_MATCHING
-// Retail keeps v0 in s0 and param in s1 around the hand-written blend loop.
 // VU0 conversions between integers and floats; the names are ours.
 inline float Itof0(int i)
 {
@@ -2123,14 +2122,6 @@ inline int Ftoi0(float f)
     int i;
 
     __asm__ volatile("qmtc2.ni %1, $vf1; vftoi0.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll32 %0, %0, 0; dsra32 %0, %0, 0" : "=r"(i) : "r"(f));
-    return i;
-}
-
-inline unsigned long Ftoi12(float f)
-{
-    unsigned long i;
-
-    __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1" : "=r"(i) : "r"(f));
     return i;
 }
 
@@ -2201,12 +2192,12 @@ void ccMorpher::Modify(ccDrawModelParam* param)
                 l_mmat = targetModel->mmat;
                 for (k = 0; k < l_mmatNum; k++, l_mmat++) {
                     ccModelDmaVertex* vdata;
-                    unsigned int vn;
+                    unsigned int vnum;
                     unsigned int j;
 
                     vdata = l_mmat->vertexData;
-                    vn = l_mmat->vertexNum;
-                    for (j = 0; j < vn; j++) {
+                    vnum = l_mmat->vertexNum;
+                    for (j = 0; j < vnum; j++) {
                         vdata[j].x = Ftoi0(l_scale * Itof0(vdata[j].x));
                         vdata[j].y = Ftoi0(l_scale * Itof0(vdata[j].y));
                         vdata[j].z = Ftoi0(l_scale * Itof0(vdata[j].z));
@@ -2216,56 +2207,60 @@ void ccMorpher::Modify(ccDrawModelParam* param)
                 targetModel->vertexScale = param->vertexScale;
             }
             {
+                float frate;
                 unsigned long lrate;
 
-                lrate = Ftoi12(tbl[i].rate);
+                frate = tbl[i].rate;
+                __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1" : "=r"(lrate) : "r"(frate));
                 lrate = (((lrate << 16) | lrate) << 16) | lrate;
                 s->tbl[i].rate = lrate;
             }
         }
     }
-    asm {
-        .set noreorder
-        addu t1, zero, vnum
-        dsll t1, t1, 1
-        addu t1, t1, vnum
-        dsll t1, t1, 1
-        addu t1, t1, v1
-        addu t6, zero, num
-        dsll t6, t6, 4
-        addu t6, t6, s
-    vloop:
-        ldl t0, 0x7(v0)
-        ldr t0, 0x0(v0)
-        addiu v0, v0, 0x6
-        addu t4, zero, s
-        pmthi zero
-        pmtlo zero
-        pextlh t0, zero, t0
-    tloop:
-        lw t2, 0x8(t4)
-        ld t3, 0x0(t4)
-        addiu t2, t2, 0x6
-        ldl t5, 0x1(t2)
-        ldr t5, -0x6(t2)
-        sw t2, 0x8(t4)
-        addiu t4, t4, 0x10
-        pextlh t3, zero, t3
-        pextlh t5, zero, t5
-        psubh t5, t5, t0
-        bne t4, t6, tloop
-        pmaddh t5, t5, t3
-        addiu v1, v1, 0x6
-        psraw t5, t5, 12
-        paddsh t5, t5, t0
-        ppach t5, zero, t5
-        sh t5, -0x6(v1)
-        dsrl t5, t5, 16
-        sh t5, -0x4(v1)
-        dsrl t5, t5, 16
-        bne v1, t1, vloop
-        sh t5, -0x2(v1)
-    }
+    // One string binds the C pointers; bare v0/v1 are register names.
+    __asm__ volatile(
+        ".set noreorder; \
+        addu $t1, $zero, %3; \
+        dsll $t1, $t1, 1; \
+        addu $t1, $t1, %3; \
+        dsll $t1, $t1, 1; \
+        addu $t1, $t1, %1; \
+        addu $t6, $zero, %2; \
+        dsll $t6, $t6, 4; \
+        addu $t6, $t6, %4; \
+        vloop: ldl $t0, 0x7(%0); \
+        ldr $t0, 0x0(%0); \
+        addiu %0, %0, 0x6; \
+        addu $t4, $zero, %4; \
+        pmthi $zero; \
+        pmtlo $zero; \
+        pextlh $t0, $zero, $t0; \
+        tloop: lw $t2, 0x8($t4); \
+        ld $t3, 0x0($t4); \
+        addiu $t2, $t2, 0x6; \
+        ldl $t5, 0x1($t2); \
+        ldr $t5, -0x6($t2); \
+        sw $t2, 0x8($t4); \
+        addiu $t4, $t4, 0x10; \
+        pextlh $t3, $zero, $t3; \
+        pextlh $t5, $zero, $t5; \
+        psubh $t5, $t5, $t0; \
+        bne $t4, $t6, tloop; \
+        pmaddh $t5, $t5, $t3; \
+        addiu %1, %1, 0x6; \
+        psraw $t5, $t5, 12; \
+        paddsh $t5, $t5, $t0; \
+        ppach $t5, $zero, $t5; \
+        sh $t5, -0x6(%1); \
+        dsrl $t5, $t5, 16; \
+        sh $t5, -0x4(%1); \
+        dsrl $t5, $t5, 16; \
+        bne %1, $t1, vloop; \
+        sh $t5, -0x2(%1);"
+        : "+&r"(v0), "+&r"(v1)
+        : "r"(num), "r"(vnum), "r"(s)
+        : "t0", "t1", "t2", "t3", "t4", "t5", "t6", "memory"
+    );
     ccSys->spadAdrs = (unsigned int)s;
 }
 #else
