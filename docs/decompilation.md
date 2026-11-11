@@ -2584,29 +2584,43 @@ binding loop do not belong in this version.
 The source retains callback-thread shutdown, semaphore cleanup on RPC
 failure, short polling delays, version checks, and uncached DMA replies.
 Callbacks use their function-pointer types. Shared callback numbers and
-the pending-callback flag retain volatile declarations; semaphore handles
-use ordinary typed variables rather than per-access volatile casts chosen
-to force scheduling. The read completion record describes two byte counts,
+the pending-callback flag retain volatile declarations. Semaphore handles,
+the initialization guard, and shutdown flags use ordered access views at
+publication and handoff sites while retaining their original storage types.
+These accesses preserve callback flag clearing before signaling, semaphore
+publication before the next creation, and the initialization guard around
+power-off interrupt handling. The read-mode reset is also ordered, matching
+its use in the asynchronous read unit. The read completion record describes two byte counts,
 two destinations, and two 64-byte bounce buffers. Search replies copy the
 complete byte-aligned 36-byte wire entry before using typed file fields.
 The native search diagnostic checks are nested.
 
-EE GCC 2.9 with assembler 2.96 reproduces nine routines exactly,
+EE GCC 2.9 with assembler 2.96 reproduces all twenty-one routines,
 including the delay handler. Its `sync`/`ei` hardware primitive follows
 the C semaphore call; no handwritten prologue or copied function body is
-needed. Two synchronization routines differ only at private strings;
-the read interrupt's two low-half `D_20000010`/`D_20000050` references are
-uncached-record offsets, not separate allocations. Other routines still
-differ in shared-state access and store scheduling, so the whole unit
-remains an unlinked draft with no source credit.
+needed. The read interrupt's two low-half `D_20000010`/`D_20000050`
+references are uncached-record offsets, not separate allocations. Text
+and the private diagnostic pool are compiler-owned.
+
+Twenty functions compare at 100% with default objdiff settings.
+`sceCdDiskReady` retains a single HI16 comparison difference: two control-flow
+paths load the same high half and converge on one `_sceCd_scmdrdata` low-half
+reference. The compiler's section-relative relocations are intact, but
+[objdiff's MIPS pairing](https://github.com/encounter/objdiff/blob/main/objdiff-core/src/arch/mips.rs)
+keeps only one pending HI16 and displays the other as the data-section marker.
+The linked instruction bytes match retail. No reference relocation, source
+alias, or instruction is changed to hide this; the default progress report
+continues to count this function as nonmatching.
 
 The reconstructed writable data matches all `0x1a70` retail bytes from
 `0x2f8ec0`, including the library stamp, flags, function-local `c_cnt`,
 and DMA buffers. Buffer sizes follow retail symbols: ncmd receive 96,
 ncmd send 4096, read completion 144, read position 16, scmd receive 1056,
-and scmd send 1032 bytes. The current YAML places the leading stamp in
-the preceding data interval; integration must restore that ownership
-boundary. All linked code and state remain assembly-owned for now.
+and scmd send 1032 bytes. The data interval now starts at the library
+stamp at `0x2f8ec0`, restoring its ownership from the preceding sound unit.
+The `0x294` BSS bytes end at `0x37f414`; the following stream-mode object
+retains its separate owner and four-byte alignment gap. All code and
+owned data link from C, with no assembly fallbacks.
 
 
 `sdk/malloc_extend_top.c` restores both `malloc_extend_top` and
