@@ -56,6 +56,7 @@ static inline void SetFrameMatrix(ccCoord* c, sceVu0FMATRIX m)
 #include "source/menuwin.h"
 #include "source/skillparam.h"
 #include "system/libhit.h"
+#include "system/fade.h"
 
 // Particle generators for the skill effects; ffNum indexes effElementFFTbl.
 static ccParticleGeneratorParam effElementGeneratorTbl[13] = {
@@ -1013,7 +1014,94 @@ void ccIceUpheavalMngrElement::Main()
 }
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit2703);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Level3__24ccIceUpheavalMngrElementFv);
+#ifdef NON_MATCHING
+// Only the flash call's float argument scheduling differs.
+void ccIceUpheavalMngrElement::_Level4()
+{
+    ccEffectElement* bigIce = m_bigIce;
+    ELEMENT_T* elements = m_elements;
+    ccEffectElement* elm;
+    int fadeEnd;
+    int scaleEnd;
+    int allEnd = fadeEnd = 1;
+    int count = m_count++;
+    int i;
+
+    bigIce->Main();
+    for (i = 0; i < 128; i++) {
+        if (elements[i].status) {
+            elm = elements[i].elm;
+            elm->Main();
+            fadeEnd = elm->AnimateFade();
+            scaleEnd = elm->AnimateScale();
+            if (!fadeEnd || !scaleEnd) {
+                allEnd = 0;
+            }
+        }
+    }
+    switch (m_proccess) {
+    case 0:
+        if (count == 0) {
+            ccSeOn3D(0xE3, m_tPos);
+        }
+        else if (count == 15) {
+            ccParticleGeneratorParam* gen;
+            ccParticleForceFieldParam* ff;
+            ccParticleGenerator* gp;
+
+            gen = &effElementGeneratorTbl[10];
+            ff = &effElementFFTbl[18];
+            gp = new ccParticleGenerator(gen, ff, 0, 0, 0);
+            sceVu0CopyVector(gp->pos, m_pos);
+            gp->pTexMod = 0x73;
+            startParticleGenerator(gp);
+            scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            m_proccess++;
+            m_count = 0;
+        }
+        bigIce->AnimateFade();
+        break;
+    case 1:
+        if (bigIce->AnimateScale()) {
+            m_count = 0;
+            m_proccess++;
+        }
+        break;
+    case 2:
+        if ((count & 7) == 7) {
+            if (_Entry(0x80, 0x2B) == -1) {
+                m_count = 0;
+                m_proccess++;
+            }
+            if (count == 15 || count == 23 || count == 31) {
+                ccSeOn3DNote(0x38, m_tPos, 0x43);
+                if (checkCameraShakeRange(m_tPos)) {
+                    cameraShake(0, 2, 10, 0);
+                }
+                if (ccSkillEntryCheck(m_skillPtr)) {
+                    SkillDamage(m_skillPtr);
+                }
+            }
+        }
+        break;
+    case 3:
+        if (allEnd && count == 15) {
+            ccSeOn3D(0x23, m_tPos);
+            ccSeOn3DNote(0x42, m_tPos, 0x30);
+            if (checkCameraShakeRange(m_tPos)) {
+                cameraShake(2, 2, 10, 0);
+            }
+            if (ccSkillEntryCheck(m_skillPtr)) {
+                SkillDamage(m_skillPtr);
+            }
+            Delete();
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Level4__24ccIceUpheavalMngrElementFv);
+#endif
 // Claims cnt free slots among the first elmMax; returns the last one, or -1 when full.
 int ccIceUpheavalMngrElement::_Entry(int elmMax, int cnt)
 {
