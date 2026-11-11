@@ -359,8 +359,109 @@ void ccPrtChunkName(ccChunkIndex*);
 
 class Spad01 {
 public:
-    /* 0x000 */ unsigned char work[0x400];
+    /* 0x000 */ float cs[4][4];
+    /* 0x040 */ float lc[4][4];
+    /* 0x080 */ float ls[4][4];
+    /* 0x0C0 */ float m0[4][4];
+    /* 0x100 */ float m1[4][4];
+    /* 0x140 */ float ln[4];
+    /* 0x150 */ float bbox[3][4];
+    /* 0x180 */ float sv[4];
+    /* 0x190 */ float n[4];
+    /* 0x1A0 */ float clipXY[4];
+    /* 0x1B0 */ float clipZ[4];
+    /* 0x1C0 */ unsigned long alpha0;
+    /* 0x1C8 */ unsigned long alpha1;
+    /* 0x1D0 */ unsigned long alpha2;
+    /* 0x1D8 */ unsigned long color0;
+    /* 0x1E0 */ unsigned long color1;
+    /* 0x1E8 */ unsigned long color2;
+    /* 0x1F0 */ ccShadowPacket* shd;
+    /* 0x200 */ float spos[4] __attribute__((aligned(16)));
+    /* 0x210 */ unsigned char nchk[494];
 }; /* size 0x400 */
+typedef char check_size_Spad01[sizeof(Spad01) == 0x400 ? 1 : -1];
+
+class shdTransUp0 {
+public:
+    /* 0x00 */ float clipXY0[4];
+    /* 0x10 */ float clipXY1[4];
+    /* 0x20 */ float clipZ[4];
+    /* 0x30 */ float clipMin[4];
+    /* 0x40 */ float clipMax[4];
+    /* 0x50 */ float local_screen[4][4];
+    /* 0x90 */ unsigned long gtag0[2];
+    /* 0xA0 */ unsigned long gtag1[2];
+    /* 0xB0 */ unsigned long color0;
+    /* 0xB8 */ unsigned long color0a;
+    /* 0xC0 */ unsigned long color1;
+    /* 0xC8 */ unsigned long color1a;
+    /* 0xD0 */ unsigned long alpha0;
+    /* 0xD8 */ unsigned long alpha0a;
+    /* 0xE0 */ unsigned long alpha1;
+    /* 0xE8 */ unsigned long alpha1a;
+    /* 0xF0 */ float lightNormal[4];
+    /* 0x100 */ float shadowVector[4];
+}; /* size 0x110 */
+
+class shdTransDma0 {
+public:
+    /* 0x00 */ sceDmaTag dmaTag;
+    /* 0x10 */ unsigned int vifTag0[4];
+    /* 0x20 */ shdTransUp0 up;
+    /* 0x130 */ unsigned int vifTag1[4];
+}; /* size 0x140 */
+
+class shdTransDma1 {
+public:
+    /* 0x00 */ sceDmaTag dmaTag;
+}; /* size 0x10 */
+
+class shdTransDma4 {
+public:
+    /* 0x00 */ sceDmaTag dmaTag;
+}; /* size 0x10 */
+
+class shdTransPacket {
+public:
+    /* 0x000 */ shdTransDma0 d0;
+    /* 0x140 */ shdTransDma1 d1;
+    /* 0x150 */ shdTransDma4 d2;
+}; /* size 0x160 */
+typedef char check_size_shdTransPacket[sizeof(shdTransPacket) == 0x160 ? 1 : -1];
+
+class ccShadowModel : public ccModel {
+public:
+    /* 0x40 */ ccCoord* coord;
+
+    void Draw(ccDrawModelParam* param);
+} __attribute__((aligned(16))); /* size 0x50 */
+
+// VU0 bounding-box test and VU1 shadow-volume entry points, linked as absolute addresses.
+extern char D_0[];
+extern char D_2E90[];
+
+int _ccCheckBoundingBoxEx(float vec[][4], ccView* view, float localScreen[][4], int func);
+
+static inline void SetDmaTag(sceDmaTag* t, int id, int qwc)
+{
+    *(u_long128*)t = 0;
+    t->id = id;
+    t->qwc = qwc;
+}
+
+static inline void SetRefTag(sceDmaTag* t, void* data, unsigned int size)
+{
+    *(u_long128*)t = 0;
+    t->id = 0x30;
+    t->qwc = size >> 4;
+    t->next = (sceDmaTag*)data;
+}
+
+static inline void SetUnitVector(float* v)
+{
+    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v));
+}
 
 ccShadowPacket* ccShadowPacket::root;
 
@@ -779,7 +880,181 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
 #else
 INCLUDE_ASM("asm/main/nonmatchings/system/shadow", DecodeShadowModel__FP11ccMmatChunkP12ccChunkIndexP14ccStreamReaderR14ccVertexMinMum);
 #endif
-INCLUDE_ASM("asm/main/nonmatchings/system/shadow", Draw__13ccShadowModelFP16ccDrawModelParam);
+void ccShadowModel::Draw(ccDrawModelParam* param)
+{
+    int alpha;
+    ccShadowPacket* shd;
+    Spad01* s;
+    ccView* view;
+    int bf;
+    float w;
+    float h;
+    float nc;
+    float f;
+    ccLayer* layer;
+    shdTransPacket* pk;
+
+    shd = ccDrawEnv::active->shadowPacket;
+    if (!shd) {
+        return;
+    }
+    if (!shd->type) {
+        return;
+    }
+    if (!mmat->csBoneSize) {
+        return;
+    }
+    alpha = ccDrawEnv::active->shadowAlpha;
+    if (alpha <= 0) {
+        return;
+    }
+    if (alpha > 0x80) {
+        alpha = 0x80;
+    }
+    // Open-coded ccSpadAlloc; the inline form colours the saved registers differently.
+    {
+        int size = sizeof(Spad01);
+
+        size = (size + 15) & ~15;
+        s = (Spad01*)ccSys->spadAdrs;
+        ccSys->spadAdrs += size;
+    }
+    sceVu0UnitMatrix(s->m0);
+    s->m0[0][0] = s->m0[1][1] = s->m0[2][2] = 1.0f / vertexScale;
+    sceVu0InversMatrix(s->m1, *param->local_world);
+    s->m1[3][0] = s->m1[3][1] = s->m1[3][2] = 0.0f;
+    sceVu0CopyVector(s->sv, ccDrawEnv::active->shadowVector);
+    sceVu0ApplyMatrix(s->ln, s->m1, s->sv);
+    sceVu0MulMatrix(s->m1, s->m1, s->m0);
+    sceVu0ApplyMatrix(s->sv, s->m1, s->sv);
+    if (shd->type == 3) {
+        SetUnitVector(s->sv);
+    }
+    else {
+        sceVu0ScaleVector(s->sv, s->sv, ccDrawEnv::active->shadowLength);
+    }
+    s->sv[3] = 0.0f;
+    view = shd->layer.view;
+    sceVu0MulMatrix(s->ls, view->world_screen, *param->local_world);
+    sceVu0CopyVector(s->bbox[0], bbox->vertex[0]);
+    sceVu0CopyVector(s->bbox[1], bbox->vertex[1]);
+    sceVu0ScaleVector(s->bbox[2], s->ln, ccDrawEnv::active->shadowLength);
+    bf = _ccCheckBoundingBoxEx(s->bbox, view, s->ls, (int)D_0 >> 3);
+    if (bf) {
+        sceVu0UnitMatrix(s->m0);
+        s->m0[0][0] = s->m0[1][1] = s->m0[2][2] = vertexScale;
+        sceVu0MulMatrix(s->ls, s->ls, s->m0);
+        view->GetScreenClip(s->spos);
+        w = (short)(1 << shd->buffTw);
+        h = (short)(1 << shd->buffTh);
+        sceVu0UnitMatrix(s->m0);
+        sceVu0UnitMatrix(s->m1);
+        s->m0[3][0] = -s->spos[0];
+        s->m0[3][1] = -s->spos[1];
+        s->m1[0][0] = w / (s->spos[2] - s->spos[0]);
+        s->m1[1][1] = h / (s->spos[3] - s->spos[1]);
+        s->m1[3][0] = (4096.0f - w) / 2.0f;
+        s->m1[3][1] = (4096.0f - h) / 2.0f;
+        sceVu0MulMatrix(s->m0, s->m1, s->m0);
+        sceVu0MulMatrix(s->ls, s->m0, s->ls);
+        sceVu0CopyMatrix(s->lc, s->ls);
+        sceVu0UnitMatrix(s->cs);
+        nc = view->bboxClipMin[3];
+        if (nc < 8.0f) {
+            nc = 8.0f;
+        }
+        s->clipXY[0] = 0.5f * (4096.0f - w);
+        s->clipXY[1] = 0.5f * (4096.0f - h);
+        s->clipXY[2] = 0.5f * (4096.0f + w);
+        s->clipXY[3] = 0.5f * (4096.0f + h);
+        s->clipZ[0] = 0.0f;
+        s->clipZ[1] = 0.0f;
+        s->clipZ[2] = nc;
+        s->clipZ[3] = 1.0f;
+        sceVu0MulMatrix(s->m1, s->m0, view->view_screen);
+        sceVu0ApplyMatrix(s->clipZ, s->m1, s->clipZ);
+        s->shd = shd;
+        switch (shd->type) {
+        case 1:
+            s->color0 = 0x80000001UL;
+            s->color1 = 0x80000001UL;
+            s->alpha0 = alphaBlendTbl[1];
+            s->alpha1 = alphaBlendTbl[2];
+            break;
+        case 2:
+            s->color0 = 0x80000040UL;
+            s->color1 = 0x80004000UL;
+            s->alpha0 = alphaBlendTbl[1];
+            s->alpha1 = alphaBlendTbl[1];
+            break;
+        case 3:
+            s->color0 = 0x800000FFUL;
+            s->color1 = 0x80000000UL;
+            s->alpha0 = alphaBlendTbl[0];
+            s->alpha1 = alphaBlendTbl[1];
+            break;
+        }
+        sceVu0OuterProduct(s->n, (*param->local_world)[0], (*param->local_world)[1]);
+        f = sceVu0InnerProduct(s->n, (*param->local_world)[2]);
+        if (f < 0.0f) {
+            s->color2 = s->color0;
+            s->color0 = s->color1;
+            s->color1 = s->color2;
+            s->alpha2 = s->alpha0;
+            s->alpha0 = s->alpha1;
+            s->alpha1 = s->alpha2;
+        }
+        layer = &shd->layer;
+        pk = (shdTransPacket*)layer->packetCtrl.GetWork(sizeof(shdTransPacket));
+        if (pk) {
+            SetDmaTag(&pk->d0.dmaTag, 0x10, 0x13);
+            pk->d0.dmaTag.p[0] = 0x13000000;
+            pk->d0.dmaTag.p[1] = 0x05000000;
+            pk->d0.vifTag0[0] = 0x01000404;
+            pk->d0.vifTag0[1] = 0;
+            pk->d0.vifTag0[2] = 0;
+            pk->d0.vifTag0[3] = 0x6C114184;
+            pk->d0.up.clipXY0[0] = -1.0f * s->clipXY[0];
+            pk->d0.up.clipXY0[1] = -1.0f * s->clipXY[1];
+            pk->d0.up.clipXY0[2] = 0.0f;
+            pk->d0.up.clipXY0[3] = -1.0f;
+            pk->d0.up.clipXY1[0] = s->clipXY[2];
+            pk->d0.up.clipXY1[1] = s->clipXY[3];
+            pk->d0.up.clipXY1[2] = 0.0f;
+            pk->d0.up.clipXY1[3] = 1.0f;
+            sceVu0CopyVector(pk->d0.up.clipZ, s->clipZ);
+            pk->d0.up.clipMin[0] = 0.0f;
+            pk->d0.up.clipMin[1] = 0.0f;
+            pk->d0.up.clipMin[2] = 0.0f;
+            pk->d0.up.clipMin[3] = view->bboxClipMin[3];
+            pk->d0.up.clipMax[0] = 4095.75f;
+            pk->d0.up.clipMax[1] = 4095.75f;
+            pk->d0.up.clipMax[2] = 0.0f;
+            pk->d0.up.clipMax[3] = view->bboxClipMax[3];
+            sceVu0CopyMatrix(pk->d0.up.local_screen, s->ls);
+            pk->d0.up.gtag0[0] = 0x8002 | (0x1122C000UL << 32);
+            pk->d0.up.gtag0[1] = 0xEEEEEEEEEEEEEEEE;
+            pk->d0.up.gtag1[0] = (int)mmat->dmaTagSize | (0x10000000UL << 32);
+            pk->d0.up.gtag1[1] = 5;
+            pk->d0.up.color0 = s->color0;
+            pk->d0.up.color1 = s->color1;
+            pk->d0.up.color0a = pk->d0.up.color1a = 1;
+            pk->d0.up.alpha0 = s->alpha0;
+            pk->d0.up.alpha1 = s->alpha1;
+            pk->d0.up.alpha0a = pk->d0.up.alpha1a = 0x43;
+            sceVu0CopyVector(pk->d0.up.lightNormal, s->ln);
+            sceVu0CopyVector(pk->d0.up.shadowVector, s->sv);
+            pk->d0.vifTag1[0] = 0x14000000 | ((int)D_2E90 >> 3);
+            pk->d0.vifTag1[1] = 0;
+            pk->d0.vifTag1[2] = 0;
+            pk->d0.vifTag1[3] = 0;
+            SetRefTag(&pk->d1.dmaTag, mmat->csBoneData, mmat->csBoneSize);
+            SetDmaTag(&pk->d2.dmaTag, 0x20, 0);
+            shd->AddPacket(alpha, pk, &pk->d2);
+        }
+    }
+    ccSys->spadAdrs = (unsigned int)s;
+}
 void ccShadowPacket::SetShadowGSReg(ccLayer* layer, short tbp0, short zbp0, short tpsm, unsigned char tw, unsigned char th)
 {
     gss_Packet* pk;
