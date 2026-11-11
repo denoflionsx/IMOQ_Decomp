@@ -3990,8 +3990,8 @@ remaining distance.
 ### Dungeon integration
 
 `source/dungeon.cpp` reconstructs all 54 native bodies. Its partial integration
-links 51 compiler-exact functions and retains 3 guarded drafts (`MakeRealMap`,
-`SetRoom` and `SetLight`). Both the compiler-only object and the mwccgap
+links 52 compiler-exact functions and retains 2 guarded drafts (`MakeRealMap`
+and `SetLight`). Both the compiler-only object and the mwccgap
 placeholder compilation preserve those 51 matches. Menu's `panelFlashTbl`
 color words are marked non-referencing; one aliased the address of a
 palette-list initializer the compiler now emits. The 31
@@ -4035,6 +4035,14 @@ and `ret` and `texp` are dead copies of the minimap result and the texture data.
 A zero-valued float argument takes its `hascall` byte from the first `0.0f`
 constant of the same value earlier in the block, which the optimizer clones into
 the call; in `SetRoom` each arm's fog call follows its `rpos[2] = 0.0f` node.
+`SetRoom` links with labeled `FAKEMATCH` arena padding ahead of seven of those
+stores. Its nine constant fog calls differ only in argument order, each taking
+the zero's byte from the arm's `rpos[2]` node and the other three from its own
+nodes, and the function is large enough that its nodes spread over several
+arena blocks, so one dump cannot plan them: the calls are placed one at a
+time, tracing again after each insertion. The two table-driven fog calls need
+their single zero clear. The `amb` image, the `symroom` table and its strings
+are emitted by the function instead of fallbacks.
 
 A local assigned straight from a call result is coalesced into `v0` and leaves the
 interference graph. `ShowMap` converts its second cell index with the `ToBlock`
