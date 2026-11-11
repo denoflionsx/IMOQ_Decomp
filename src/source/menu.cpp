@@ -1,4 +1,5 @@
 #include "include_asm.h"
+#define CCSCFADE_FADE_DEFAULTS
 
 #include "libvu0.h"
 #include "math.h"
@@ -14655,14 +14656,12 @@ void ccMenuCtrl::OtonainuMenu()
         break;
     }
 }
-#ifdef NON_MATCHING
 // Raising a grunty: talk to it, or feed it if any grunty food is carried.
 void ccMenuCtrl::InuMenu()
 {
     ccMenuList* ml;
-    ccEvMsgData* msg;
     ccCharBaseParam* base;
-    int i;
+    ccEvMsgData* msg;
 
     ml = &menuList[menu];
     switch (proccess) {
@@ -14675,7 +14674,7 @@ void ccMenuCtrl::InuMenu()
         ExtractListNames(this);
         if (firstTime) {
             ml->select = 0;
-            fade = menuFade->EntryFade(10, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
+            fade = menuFade->EntryFade(10, 0, 0x80000000);
             mapStatus = 3;
             menuStatus = 3;
             cursolOff = 1;
@@ -14702,7 +14701,7 @@ void ccMenuCtrl::InuMenu()
 
             menuFade->DeleteFade(fade);
             ccChangeCmndTarget(cmndTargetPrev);
-            base = cmndTarget->base;
+            base = BaseOf(cmndTarget);
             if (base->msg) {
                 cmndTarget->EntryAffect(plw.pw, 14, 0, 0, 0);
                 msg = (ccEvMsgData*)base->msg;
@@ -14724,57 +14723,61 @@ void ccMenuCtrl::InuMenu()
         }
         break;
     case 5:
-        Select(0, 0, 0);
-        i = OkCancelPush();
-        if (i == saveData->assignPADcancel) {
-            ccEvVoiceStop();
-            ccMsg->Close();
-            menuStatus = 3;
-            proccess = 20;
-        }
-        else if (i == saveData->assignPADok) {
-            ccEvVoiceStop();
-            ccMsg->Close();
-            if (ml->select == 0) {
-                ccPGuso* pg;
+        {
+            int i;
 
-                cmndTarget->EntryAffect(plw.pw, 15, 0, 0, 0);
-                pg = (ccPGuso*)cmndTarget;
-                talkNum = pg->msgNum;
+            Select(0, 0, 0);
+            i = OkCancelPush();
+            if (i == saveData->assignPADcancel) {
+                ccEvVoiceStop();
+                ccMsg->Close();
+                menuStatus = 3;
+                proccess = 20;
             }
-            else {
-                char* imp;
-                int n;
-                ccPGuso* pg;
+            else if (i == saveData->assignPADok) {
+                ccEvVoiceStop();
+                ccMsg->Close();
+                if (ml->select == 0) {
+                    ccPGuso* pg;
 
-                // Food is key items 26 to 41.
-                imp = ImpItemListOf(saveData);
-                n = 0;
-                for (i = 26; i < 42; i++) {
-                    if (imp[i] > 0) {
-                        n++;
+                    cmndTarget->EntryAffect(plw.pw, 15, 0, 0, 0);
+                    pg = (ccPGuso*)cmndTarget;
+                    talkNum = pg->msgNum;
+                }
+                else {
+                    char* imp;
+                    int n;
+                    ccPGuso* pg;
+
+                    // Food is key items 26 to 41.
+                    imp = ImpItemListOf(saveData);
+                    n = 0;
+                    for (i = 26; i < 42; i++) {
+                        if (imp[i] > 0) {
+                            n++;
+                            break;
+                        }
+                    }
+                    if (!n) {
+                        menuStatus = 3;
+                        bgStatus = 1;
+                        if (!still) {
+                            ccSleepAllThread();
+                            StillOn();
+                        }
+                        ccChangeCmndTarget(0);
+                        proccess = 10;
                         break;
                     }
-                }
-                if (!n) {
-                    menuStatus = 3;
-                    bgStatus = 1;
-                    if (!still) {
-                        ccSleepAllThread();
-                        StillOn();
-                    }
+                    pg = (ccPGuso*)cmndTarget;
+                    pg->foodMode = 1;
+                    pg->chatFlag = 1;
                     ccChangeCmndTarget(0);
-                    proccess = 10;
-                    break;
                 }
-                pg = (ccPGuso*)cmndTarget;
-                pg->foodMode = 1;
-                pg->chatFlag = 1;
-                ccChangeCmndTarget(0);
+                ChangeMenu();
             }
-            ChangeMenu();
+            break;
         }
-        break;
     case 10:
         if (!menuStatus) {
             OpenInfo1(ccKanjiStrSeparate(breedingMenuHelp[0], 0));
@@ -14818,9 +14821,7 @@ void ccMenuCtrl::InuMenu()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", InuMenu__10ccMenuCtrlFv);
-#endif
+
 // Status panel of this town's grunty.
 void ccMenuCtrl::InuMenuDisp()
 {
