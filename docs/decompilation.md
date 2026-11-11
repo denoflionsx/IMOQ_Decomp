@@ -1452,12 +1452,20 @@ MWCC folds a run of consecutive equality tests in an `||` chain into one unsigne
 `ccEff::Draw` reserves its packet through an inferred `zzGetWork` inline, as fade and
 shadow do; `dl` coalesces into the inline's result, giving retail's saved-register order
 and its `r2` record. Texture and CLUT uploads use `MakePacketLoadData`, and the locals
-follow the DWARF order. Only the depth-clip compare differs: retail loads
-`bboxClipMin[3]` before `s->m0[3][3]` and still branches with `c.lt.s`/`bc1t`.
-`ccMorpher::Modify`'s blend asm opens with `ldl $t0`; MWCC treats an `ldl`/`ldr`
-destination as an input (`+t`), so `$t0` stays live from function entry and no C value
-may use it, unlike retail. Its draft clears the tail quadword with an unsigned index and
-writes the failure flag in an `else` arm, as retail branches.
+follow the DWARF order. Its depth-clip compare loads `bboxClipMin[3]` before
+`s->m0[3][3]` and keeps the depth in `$f0` only when one float local holds both bounds
+in turn; that local is not in the DWARF and is labelled `FAKEMATCH`.
+
+MWCC treats an inline-asm `ldl`/`ldr` destination as an input. A register that such an
+instruction reads before any visible definition stays live from function entry, so no
+C value may use it. `ccMorpher::Modify`'s blend asm opens with `ldl $t0`, yet retail
+uses `$t0` in C: the rate conversion asm before it also packs the halfwords with `$t0`
+as scratch (`dsll`/`or`, unscheduled in retail), which defines `$t0` and ends that live
+range. `$t5`, loaded only by `ldl`, stays unused in retail. Clobber lists, empty asm
+statements, and `asm {}` blocks do not define a register. The vertex-buffer setup is an
+inline that returns the source vertices and reserves work through the layer; it gives
+retail's saved registers, and `vertexScale` is tested in a nested `if` after loading
+`modelChunk`. Its `ok` flag is not in the DWARF.
 
 ## Retail evidence
 

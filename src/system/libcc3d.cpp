@@ -2107,7 +2107,6 @@ void ccMorpher::SetTargetNum(int num)
 {
     targetNum = num;
 }
-#ifdef NON_MATCHING
 // VU0 conversions between integers and floats; the names are ours.
 inline float Itof0(int i)
 {
@@ -2123,6 +2122,42 @@ inline int Ftoi0(float f)
 
     __asm__ volatile("qmtc2.ni %1, $vf1; vftoi0.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll32 %0, %0, 0; dsra32 %0, %0, 0" : "=r"(i) : "r"(f));
     return i;
+}
+
+// Reserves packet work through the layer, as fade and shadow do through zzGetWork; the name is ours.
+inline void* zzLayerGetWork(ccLayer* l, int size)
+{
+    return l->packetCtrl.GetWork(size);
+}
+
+// Inferred inline helper; the name is ours. Redirects the draw to a fresh vertex buffer on first use
+// and returns the source vertices.
+static inline ccModelDmaVertex* SetupVertex(ccDrawModelParam* param, ccModelDmaVertex*& v1, int& ok)
+{
+    unsigned int size;
+    ccModelDmaVertex* v0;
+
+    if (!(param->rwflag & 1)) {
+        size = (param->vertexNum * sizeof(ccModelDmaVertex) + 15) & ~15;
+        v1 = (ccModelDmaVertex*)zzLayerGetWork(param->layer, size);
+        if (v1) {
+            ((u_long128*)v1)[(size >> 4) - 1] = 0;
+            v0 = param->vertexData;
+            param->rwflag |= 1;
+            param->vertexData = v1;
+            param->dmaTagData = 0;
+            ok = 1;
+        }
+        else {
+            ok = 0;
+        }
+    }
+    else {
+        v1 = param->vertexData;
+        ok = 1;
+        v0 = v1;
+    }
+    return v0;
 }
 
 void ccMorpher::Modify(ccDrawModelParam* param)
@@ -2147,26 +2182,7 @@ void ccMorpher::Modify(ccDrawModelParam* param)
     if (!targetNum) {
         return;
     }
-    if (!(param->rwflag & 1)) {
-        vnum = (param->vertexNum * sizeof(ccModelDmaVertex) + 15) & ~15;
-        v1 = (ccModelDmaVertex*)param->layer->packetCtrl.GetWork(vnum);
-        if (v1) {
-            ((u_long128*)v1)[((unsigned int)vnum >> 4) - 1] = 0;
-            v0 = param->vertexData;
-            param->rwflag |= 1;
-            param->vertexData = v1;
-            param->dmaTagData = 0;
-            ok = 1;
-        }
-        else {
-            ok = 0;
-        }
-    }
-    else {
-        v1 = param->vertexData;
-        ok = 1;
-        v0 = v1;
-    }
+    v0 = SetupVertex(param, v1, ok);
     if (!ok) {
         return;
     }
@@ -2183,38 +2199,46 @@ void ccMorpher::Modify(ccDrawModelParam* param)
 
             targetModel = tbl[i].targetModel;
             s->tbl[i].vertex = targetModel->mmat[param->mmatNum].vertexData;
-            if (targetModel->index && (modelChunk = (ccModelChunk*)targetModel->index->chunk)->vertexScale != param->vertexScale) {
-                float l_scale;
-                unsigned int l_mmatNum;
-                ccMmat* l_mmat;
-                unsigned int k;
+            if (targetModel->index) {
+                modelChunk = (ccModelChunk*)targetModel->index->chunk;
+                if (modelChunk->vertexScale != param->vertexScale) {
+                    float l_scale;
+                    unsigned int l_mmatNum;
+                    ccMmat* l_mmat;
+                    unsigned int k;
 
-                l_scale = targetModel->vertexScale / param->vertexScale;
-                l_mmatNum = targetModel->mmatNum;
-                l_mmat = targetModel->mmat;
-                for (k = 0; k < l_mmatNum; k++, l_mmat++) {
-                    ccModelDmaVertex* vdata;
-                    unsigned int vnum;
-                    unsigned int j;
+                    l_scale = targetModel->vertexScale / param->vertexScale;
+                    l_mmatNum = targetModel->mmatNum;
+                    l_mmat = targetModel->mmat;
+                    for (k = 0; k < l_mmatNum; k++, l_mmat++) {
+                        ccModelDmaVertex* vdata;
+                        unsigned int vnum;
+                        unsigned int j;
 
-                    vdata = l_mmat->vertexData;
-                    vnum = l_mmat->vertexNum;
-                    for (j = 0; j < vnum; j++) {
-                        vdata[j].x = Ftoi0(l_scale * Itof0(vdata[j].x));
-                        vdata[j].y = Ftoi0(l_scale * Itof0(vdata[j].y));
-                        vdata[j].z = Ftoi0(l_scale * Itof0(vdata[j].z));
+                        vdata = l_mmat->vertexData;
+                        vnum = l_mmat->vertexNum;
+                        for (j = 0; j < vnum; j++) {
+                            vdata[j].x = Ftoi0(l_scale * Itof0(vdata[j].x));
+                            vdata[j].y = Ftoi0(l_scale * Itof0(vdata[j].y));
+                            vdata[j].z = Ftoi0(l_scale * Itof0(vdata[j].z));
+                        }
                     }
+                    modelChunk->vertexScale = param->vertexScale;
+                    targetModel->vertexScale = param->vertexScale;
                 }
-                modelChunk->vertexScale = param->vertexScale;
-                targetModel->vertexScale = param->vertexScale;
             }
             {
                 float frate;
                 unsigned long lrate;
 
                 frate = tbl[i].rate;
-                __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1" : "=r"(lrate) : "r"(frate));
-                lrate = (((lrate << 16) | lrate) << 16) | lrate;
+                // 4.12 fixed-point rate, replicated into the three halfwords the blend multiplies.
+                __asm__ volatile(
+                    "qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll $t0, %0, 16; or $t0, $t0, %0; dsll $t0, $t0, 16; or %0, $t0, %0"
+                    : "=r"(lrate)
+                    : "r"(frate)
+                    : "t0"
+                );
                 s->tbl[i].rate = lrate;
             }
         }
@@ -2222,12 +2246,12 @@ void ccMorpher::Modify(ccDrawModelParam* param)
     // One string binds the C pointers; bare v0/v1 are register names.
     __asm__ volatile(
         ".set noreorder; \
-        addu $t1, $zero, %3; \
+        addu $t1, $zero, %2; \
         dsll $t1, $t1, 1; \
-        addu $t1, $t1, %3; \
+        addu $t1, $t1, %2; \
         dsll $t1, $t1, 1; \
         addu $t1, $t1, %1; \
-        addu $t6, $zero, %2; \
+        addu $t6, $zero, %3; \
         dsll $t6, $t6, 4; \
         addu $t6, $t6, %4; \
         vloop: ldl $t0, 0x7(%0); \
@@ -2260,14 +2284,11 @@ void ccMorpher::Modify(ccDrawModelParam* param)
         bne %1, $t1, vloop; \
         sh $t5, -0x2(%1);"
         : "+&r"(v0), "+&r"(v1)
-        : "r"(num), "r"(vnum), "r"(s)
+        : "r"(vnum), "r"(num), "r"(s)
         : "t0", "t1", "t2", "t3", "t4", "t5", "t6", "memory"
     );
     ccSys->spadAdrs = (unsigned int)s;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Modify__9ccMorpherFP16ccDrawModelParam);
-#endif
 void ccObj::Duplicate(unsigned int dup)
 {
     ccModel* m;
@@ -2447,12 +2468,8 @@ void ccEff::Draw(float* pos, unsigned short frame)
     this->pos[2] = pos[2];
     Draw(frame);
 }
-INCLUDE_RODATA("asm/main/nonmatchings/system/libcc3d", lit3922);
-INCLUDE_RODATA("asm/main/nonmatchings/system/libcc3d", lit3923);
-#ifdef NON_MATCHING
 extern char D_2CA8[];
 
-// Only the depth-clip compare differs: retail loads bboxClipMin[3] before s->m0[3][3].
 class ccEffUVPat {
 public:
     /* 0x0 */ unsigned short u;
@@ -2511,15 +2528,6 @@ public:
     /* 0x1A8 */ unsigned int vif3[2];
 }; /* size 0x1B0 */
 
-// VU0 conversion to a sign-extended integer.
-inline int Ftoi0(float f)
-{
-    int i;
-
-    __asm__ volatile("qmtc2.ni %1, $vf1; vftoi0.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll32 %0, %0, 0; dsra32 %0, %0, 0" : "=r"(i) : "r"(f));
-    return i;
-}
-
 inline void AddPacketFront(ccDrawPacketCtrl* c, _sceDmaTag* head, _sceDmaTag* tail)
 {
     _sceDmaTag* t;
@@ -2537,6 +2545,7 @@ inline void AddPacketFront(ccDrawPacketCtrl* c, _sceDmaTag* head, _sceDmaTag* ta
         c->useGrp->dtag1 = tail;
     }
 }
+
 
 // GetWork through an inline, as in fade and shadow: dl coalesces into the inline's result,
 // which gives retail's saved-register order and dl's DWARF record. The name is ours.
@@ -2559,6 +2568,7 @@ void ccEff::Draw(unsigned short patNum)
     ccLayer* layer;
     ccView* view;
     ccEffPac0* dl;
+    float lim;
 
     t = Ftoi0(transparency * (int)pat[patNum].transparency) >> 5;
     if (t < 0) {
@@ -2580,7 +2590,9 @@ void ccEff::Draw(unsigned short patNum)
     sceVu0MulMatrix(s->m0, view->fview, s->m0);
     sceVu0TransMatrix(s->m0, s->m0, pos);
     sceVu0MulMatrix(s->m0, view->world_screen, s->m0);
-    if (!(s->m0[3][3] < view->bboxClipMin[3]) && s->m0[3][3] <= view->bboxClipMax[3]) {
+    // FAKEMATCH: one limit local for both depth bounds (absent from DWARF) gives retail's float registers.
+    lim = view->bboxClipMin[3];
+    if (!(s->m0[3][3] < lim) && (lim = view->bboxClipMax[3], s->m0[3][3] <= lim)) {
         dl = (ccEffPac0*)zzGetWork(&layer->packetCtrl, sizeof(ccEffPac0));
         if (dl) {
             *(u_long128*)&dl->nextTag1 = 0;
@@ -2696,9 +2708,6 @@ void ccEff::Draw(unsigned short patNum)
     }
     ccSys->spadAdrs = (unsigned int)s;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libcc3d", Draw__5ccEffFUs);
-#endif
 void ccEffObj::Init(ccEffChunk* chunk)
 {
     eff.Init(chunk, 1);
