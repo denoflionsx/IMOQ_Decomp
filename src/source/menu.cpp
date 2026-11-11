@@ -5930,15 +5930,15 @@ void ccMenuCtrl::ChatMenu3()
 {
     ccMenuList* ml;
     char str[177];
+    int i;
+    int y;
     ccChar* cmnd;
+    ccChar* cmndc;
     ccChar* clist[16];
     float pos[4];
     ccCondition* con;
     ccSkillParam* spm;
-    int i;
-    ccChar* cmndc;
     ccChar* cmndt;
-    int y;
     float pos0[4];
     float pos1[4];
     float dist;
