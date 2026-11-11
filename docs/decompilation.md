@@ -3042,6 +3042,12 @@ loop slots, stream transitions, and voice requests. Its partial build retains
 retail fallbacks for functions with compiler-only differences; the original
 assembly still owns its data and BSS.
 
+`ccSndBgmCtrl` sets `sqReadyFlag` once after its outer `switch`; the jump table sends
+cases 6 and 7 straight there. Its town-type, play-type and `dtBgm` tests are compare
+chains, so their cases are listed in the reverse of retail's test order. The draft
+differs only in case 2's registers, where the constants 3, 1 and 2 take the registers
+one place lower than retail's.
+
 `ccSeSetParamInu` auto-inlines `ccSeSetParamPC` and returns after the footstep
 path. `SeStepNote` is an inferred inline helper; its name is ours. Factoring
 note selection preserves the standalone PC function and permits auto-inlining
