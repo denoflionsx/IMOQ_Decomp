@@ -1593,8 +1593,53 @@ void ccDarkUpheavalMngrElement::Main()
         m_delFlag = 1;
     }
 }
+#ifdef NON_MATCHING
+// Only the inlined slot search's registers differ, as in the Soil manager's _Entry.
+// Raises a dark hand on ring s around the manager.
+ccEffectElement* ccDarkUpheavalMngrElement::_Entry(int s)
+{
+    ccEffectElement* elm;
+    float d;
+    float r;
+    float pp[4];
+    float rr[4];
+    int sc;
+    short pillarDegTbl[16] = { 0, -0x8000, 0x4000, -0x4000, 0x6000, -0x2000, 0x2000, -0x6000, -0x4000, 0x4000, 0, -0x8000, 0x2000, -0x6000, 0x6000, -0x2000 };
+
+    elm = new ccDarkHandElement;
+    elm->m_life = 80;
+    if (s < 5) {
+        r = 150.0f;
+    }
+    else if (s < 9) {
+        r = 200.0f;
+    }
+    else if (s < 13) {
+        r = 300.0f;
+    }
+    else {
+        r = 400.0f;
+    }
+    d = DEG2RAD(pillarDegTbl[s - 1]);
+    sceVu0CopyVector(pp, m_pos);
+    pp[0] += r * cosf(d);
+    pp[1] += r * sinf(d);
+    sceVu0CopyVector(elm->m_pos, pp);
+    sceVu0CopyVector(elm->m_sp, pp);
+    *(u_long128*)rr = 0;
+    rr[2] = DEG2RAD(RAD2DEG(d) + 0x7FFF + 0x4001);
+    sceVu0CopyVector(elm->m_dirc, rr);
+    elm->m_scale[0] = elm->m_scale[1] = elm->m_scale[2] = 1.0 + fabs(ccRandF(1.5f));
+    if (ccEffectElementManager::GetInstance()->Entry(elm) == false) {
+        delete elm;
+        elm = 0;
+    }
+    return elm;
+}
+#else
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit2498);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Entry__25ccDarkUpheavalMngrElementFi);
+#endif
 ccIceUpheavalMngrElement::ccIceUpheavalMngrElement(ccSkill* skillPtr, int level)
 {
     m_skillPtr = skillPtr;
