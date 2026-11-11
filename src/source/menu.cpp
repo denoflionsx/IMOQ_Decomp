@@ -429,6 +429,12 @@ static inline void AddFoodCount(ccSaveData* s, int id)
     }
 }
 
+// Inferred inline API; the name is ours. Whether word id has been learned.
+static inline int CheckWord(ccSaveData* s, int id)
+{
+    return s->wordList[id / 32] & (1 << (id % 32));
+}
+
 // Inferred inline API; the name is ours.
 static inline void BreakProtect(ccSaveData* s, int code)
 {
@@ -14738,7 +14744,304 @@ void ccMenuCtrl::GateMenuT()
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GateMenuT__10ccMenuCtrlFv);
 #endif
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtNewMenuT__10ccMenuCtrlFv);
+// Tutorial word selection: the guide explains each of the three word lists, only the first word
+// of each list is accepted, and the gate opens on the generated address.
+void ccMenuCtrl::GtNewMenuT()
+{
+    ccMenuList* ml;
+    ccEvMsgData* em;
+    int i;
+
+    ml = &menuList[menu];
+    if (saveData->parodyFlag) {
+        em = evMsgTblM1p[2];
+    }
+    else {
+        em = evMsgTblM1[2];
+    }
+    switch (proccess) {
+    case 0:
+        ml->disp = 4;
+        exceptionDisp = 0;
+        menuStatus = 0;
+        bgStatus = 1;
+        temp[0] = 0;
+        temp[1] = 0;
+        temp[2] = 0;
+        temp[3] = 0;
+        temp[4] = 0;
+        temp[5] = 0;
+        menuStatus = 1;
+        exceptionDisp = 1;
+        ml->select = 0;
+        ml->index = 0;
+        ml->y = 8;
+        ml->dy = temp[3];
+        ml->my = 0;
+        for (i = 0; i < 480; i++) {
+            if (CheckWord(saveData, i) && worldman->GetWordParamPart(i) == 0 && worldman->GetWordParamPtr(i)) {
+                ml->my++;
+            }
+        }
+        reverseHead = 0xFE;
+        waitCount = 0;
+        OpenInfo3(ccKanjiStrSeparate(em[35].str, 0), ccKanjiStrSeparate(em[35].str, 1), ccKanjiStrSeparate(em[35].str, 2), -1, -1);
+        SetMsgPos(ccMsg, 39.0f, 444.0f);
+        ccEvVoiceRequest(2, 35);
+        proccess++;
+        break;
+    case 1:
+        if (ccMsg->Check(0)) {
+            if (waitCount++ > 3) {
+                proccess++;
+            }
+            else {
+                em += waitCount + 35;
+                ChangeInfo3(ccKanjiStrSeparate(em->str, 0), ccKanjiStrSeparate(em->str, 1), ccKanjiStrSeparate(em->str, 2));
+                SetMsgPos(ccMsg, 39.0f, 444.0f);
+                ccEvVoiceRequest(2, waitCount + 35);
+            }
+        }
+        break;
+    case 2:
+        ChangeInfo3(ccKanjiStrSeparate(em[40].str, 0), ccKanjiStrSeparate(em[40].str, 1), ccKanjiStrSeparate(em[40].str, 2));
+        SetMsgPos(ccMsg, 39.0f, 444.0f);
+        ccEvVoiceRequest(2, 40);
+        ml->my = 0;
+        for (i = 0; i < 480; i++) {
+            if (CheckWord(saveData, i)) {
+                if (ml->index == worldman->GetWordParamPart(i) && worldman->GetWordParamPtr(i)) {
+                    if (temp[ml->index] == i) {
+                        ml->select = ml->my;
+                    }
+                    ml->my++;
+                }
+            }
+        }
+        proccess++;
+        break;
+    case 3:
+        SelectScr(0, 0, 0);
+        if (ccSys->pad[0].push & saveData->assignPADok) {
+            if (ml->select == 0) {
+                int my;
+
+                ccEvVoiceStop();
+                ccSeOn(18);
+                my = 0;
+                for (i = 0; i < 480; i++) {
+                    if (CheckWord(saveData, i) && ml->index == worldman->GetWordParamPart(i) && worldman->GetWordParamPtr(i)) {
+                        if (my == ml->select) {
+                            temp[ml->index] = i;
+                            temp[ml->index + 3] = ml->dy;
+                            break;
+                        }
+                        my++;
+                    }
+                }
+                proccess++;
+            }
+            else {
+                ccSeOn(20);
+            }
+        }
+        if (ml->dy == 0) {
+            reverseHead = 0xFE;
+        }
+        else {
+            reverseHead = 0xFF;
+        }
+        break;
+    case 4:
+        ChangeInfo3(ccKanjiStrSeparate(em[41].str, 0), ccKanjiStrSeparate(em[41].str, 1), ccKanjiStrSeparate(em[41].str, 2));
+        SetMsgPos(ccMsg, 39.0f, 444.0f);
+        ccEvVoiceRequest(2, 41);
+        exceptionDisp = 2;
+        ml->index = 1;
+        ml->y = 8;
+        ml->dy = temp[4];
+        ml->my = 0;
+        ml->select = 0;
+        reverseHead = 0xFE;
+        for (i = 0; i < 480; i++) {
+            if (CheckWord(saveData, i)) {
+                if (ml->index == worldman->GetWordParamPart(i) && worldman->GetWordParamPtr(i)) {
+                    if (temp[ml->index] == i) {
+                        ml->select = ml->my;
+                    }
+                    ml->my++;
+                }
+            }
+        }
+        proccess++;
+        break;
+    case 5:
+        SelectScr(0, 0, 0);
+        if (ccSys->pad[0].push & saveData->assignPADok) {
+            if (ml->select == 0) {
+                int my;
+
+                ccEvVoiceStop();
+                ccSeOn(18);
+                my = 0;
+                for (i = 0; i < 480; i++) {
+                    if (CheckWord(saveData, i) && ml->index == worldman->GetWordParamPart(i) && worldman->GetWordParamPtr(i)) {
+                        if (my == ml->select) {
+                            temp[ml->index] = i;
+                            temp[ml->index + 3] = ml->dy;
+                            break;
+                        }
+                        my++;
+                    }
+                }
+                proccess++;
+            }
+            else {
+                ccSeOn(20);
+            }
+        }
+        if (ml->dy == 0) {
+            reverseHead = 0xFE;
+        }
+        else {
+            reverseHead = 0xFF;
+        }
+        break;
+    case 6:
+        ChangeInfo3(ccKanjiStrSeparate(em[42].str, 0), ccKanjiStrSeparate(em[42].str, 1), ccKanjiStrSeparate(em[42].str, 2));
+        SetMsgPos(ccMsg, 39.0f, 444.0f);
+        ccEvVoiceRequest(2, 42);
+        exceptionDisp = 3;
+        ml->index = 2;
+        ml->y = 8;
+        ml->dy = temp[5];
+        ml->my = 0;
+        ml->select = 0;
+        reverseHead = 0xFE;
+        for (i = 0; i < 480; i++) {
+            if (CheckWord(saveData, i)) {
+                if (ml->index == worldman->GetWordParamPart(i) && worldman->GetWordParamPtr(i)) {
+                    if (temp[ml->index] == i) {
+                        ml->select = ml->my;
+                    }
+                    ml->my++;
+                }
+            }
+        }
+        proccess++;
+        break;
+    case 7:
+        SelectScr(0, 0, 0);
+        if (ccSys->pad[0].push & saveData->assignPADok) {
+            if (ml->select == 0) {
+                int my;
+
+                ccEvVoiceStop();
+                ccSeOn(18);
+                my = 0;
+                for (i = 0; i < 480; i++) {
+                    if (CheckWord(saveData, i) && ml->index == worldman->GetWordParamPart(i) && worldman->GetWordParamPtr(i)) {
+                        if (my == ml->select) {
+                            temp[ml->index] = i;
+                            temp[ml->index + 3] = ml->dy;
+                            break;
+                        }
+                        my++;
+                    }
+                }
+                proccess++;
+            }
+            else {
+                ccSeOn(20);
+            }
+        }
+        if (ml->dy == 0) {
+            reverseHead = 0xFE;
+        }
+        else {
+            reverseHead = 0xFF;
+        }
+        break;
+    case 8:
+        exceptionDisp = 4;
+        ml->y = 2;
+        ml->select = 0;
+        reverseHead = 2;
+        worldman->SimGenerateCode(temp[0], temp[1], temp[2]);
+        waitCount = 0;
+        ChangeInfo3(ccKanjiStrSeparate(em[43].str, 0), ccKanjiStrSeparate(em[43].str, 1), ccKanjiStrSeparate(em[43].str, 2));
+        SetMsgPos(ccMsg, 39.0f, 444.0f);
+        ccEvVoiceRequest(2, 43);
+        proccess++;
+        break;
+    case 9:
+        if (ccMsg->Check(0)) {
+            if (waitCount++ > 11) {
+                proccess++;
+            }
+            else {
+                em += waitCount + 43;
+                ChangeInfo3(ccKanjiStrSeparate(em->str, 0), ccKanjiStrSeparate(em->str, 1), ccKanjiStrSeparate(em->str, 2));
+                SetMsgPos(ccMsg, 39.0f, 444.0f);
+                ccEvVoiceRequest(2, waitCount + 43);
+            }
+        }
+        break;
+    case 10:
+        ChangeInfo3(ccKanjiStrSeparate(em[56].str, 0), ccKanjiStrSeparate(em[56].str, 1), ccKanjiStrSeparate(em[56].str, 2));
+        SetMsgPos(ccMsg, 39.0f, 444.0f);
+        ccEvVoiceRequest(2, 56);
+        waitCount = 0;
+        proccess++;
+        break;
+    case 11:
+        if (waitCount++ > 10) {
+            proccess++;
+        }
+        break;
+    case 12:
+        Select(0, 0, 0);
+        if (ccSys->pad[0].push & saveData->assignPADok) {
+            if (ml->select == 0) {
+                ccEvVoiceStop();
+                ccSeOn(18);
+                proccess++;
+            }
+            else {
+                ccSeOn(20);
+            }
+        }
+        break;
+    case 13:
+        ccMsg->Close();
+        worldman->SimGenerateCode(temp[0], temp[1], temp[2]);
+        waitCount = 0;
+        menuStatus = 3;
+        bgStatus = 3;
+        ccWakeAllThread();
+        Disp();
+        ccBreathThread(1);
+        StillOff();
+        proccess++;
+        break;
+    case 14:
+        waitCount++;
+        for (i = 0; i < 3; i++) {
+            if (waitCount == i * 30 + 5) {
+                ccSpcChar* spc = (ccSpcChar*)ccPartyManager.memberChar[i];
+
+                if (spc) {
+                    spc->TransferOut();
+                }
+            }
+        }
+        if (waitCount++ > 210) {
+            CloseMenu();
+            panelStatus = 3;
+        }
+        break;
+    }
+}
 // Tutorial personal menu for the skill lesson: only the first entry is accepted.
 void ccMenuCtrl::PersonalMenuTS()
 {
