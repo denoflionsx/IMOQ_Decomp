@@ -262,6 +262,7 @@ class ccRockElement : public ccDrawElement {
 public:
     /* 0x190 */ ccClump* m_cmpRock;
 
+    ccRockElement();
     ~ccRockElement();
     void Draw();
 }; /* size 0x1A0 */
@@ -271,6 +272,7 @@ class ccNeedleElement : public ccDrawElement {
 public:
     /* 0x190 */ ccClump* m_needle;
 
+    ccNeedleElement();
     ~ccNeedleElement();
     void Draw();
 }; /* size 0x1A0 */
@@ -280,6 +282,7 @@ class ccBlantchElement : public ccDrawElement {
 public:
     /* 0x190 */ ccClump* m_cmpTree;
 
+    ccBlantchElement();
     ~ccBlantchElement();
     void Draw();
 }; /* size 0x1A0 */
