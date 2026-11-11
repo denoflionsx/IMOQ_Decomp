@@ -1023,8 +1023,33 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", ccUpheavalElementGenerate__F
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", ccSkillTornadeElementsGenerate__FP7ccSkilli);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__20ccThunderBoltElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__20ccThunderBoltElementFPfifiP16ccEffThunderData);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", UnitPoint__20ccThunderBoltElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", SetBreakPoint__20ccThunderBoltElementFv);
+void ccThunderBoltElement::UnitPoint()
+{
+    float mat[4][4];
+    float B;
+    int i;
+    THUNDER_T* tbl = m_thunderTbl;
+
+    B = BottomRange / 10;
+    for (i = 0; i < Num; i++) {
+        sceVu0UnitMatrix(mat);
+        ClearVector(tbl->spot);
+        sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
+        tbl->spot[1] = BottomRange - ccRandF(B);
+        sceVu0ApplyMatrix(tbl->spot, mat, tbl->spot);
+        sceVu0AddVector(tbl->spot, CenterPos, tbl->spot);
+        tbl++;
+    }
+}
+void ccThunderBoltElement::SetBreakPoint()
+{
+    int i;
+    THUNDER_T* tbl = m_thunderTbl;
+
+    for (i = 0; i < Num; i++) {
+        tbl[i].breakPoint = abs(ccRand() & 7) + 5;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__20ccThunderBoltElementFv);
 ccResistantShieldElement::~ccResistantShieldElement()
 {
