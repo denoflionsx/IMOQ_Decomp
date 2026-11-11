@@ -1417,8 +1417,12 @@ static inline char ParticleAnm(int t)
     return particleTbl[t].anm;
 }
 
-#ifdef NON_MATCHING
-// Draft: the table address stays in a saved register across the drawable calls.
+// Inferred inline setter; the name is ours. It takes the value first, so the drawable is loaded before it.
+static inline void SetEffTransparency(float t, ccEff* e)
+{
+    e->transparency = t;
+}
+
 // Picks the particle's texture (recoloured variants share a base texture through a
 // CLUT), optionally offsets it by a random pattern, and creates its drawable.
 void ccParticle::Setup(ccParticleGenerator* genPtr, int pTex, int patNum, int distCheck)
@@ -1738,10 +1742,10 @@ retry:
         anmPat = rand() % ((ccEff*)pChar)->patNum;
     }
     sn = particleSerialNum++;
-    *(u_long128*)dirc = 0;
-    *(u_long128*)rot = 0;
-    *(u_long128*)offset = 0;
-    *(u_long128*)velocity = 0;
+    __asm__ volatile("sq $zero, %0" : "=m"(*(u_long128*)dirc));
+    __asm__ volatile("sq $zero, %0" : "=m"(*(u_long128*)rot));
+    __asm__ volatile("sq $zero, %0" : "=m"(*(u_long128*)offset));
+    __asm__ volatile("sq $zero, %0" : "=m"(*(u_long128*)velocity));
     scale[0] = scale[1] = scale[2] = 1.0f;
     scale[3] = 1.0f;
     transparency = 1.0f;
@@ -1767,12 +1771,9 @@ retry:
     ofstR = 0;
     layer = 0;
     if (style == 0) {
-        ((ccEff*)pChar)->transparency = color / 2048.0f;
+        SetEffTransparency(color / 2048.0f, (ccEff*)pChar);
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", Setup__10ccParticleFP19ccParticleGeneratoriii);
-#endif
 
 // Updates one particle: fades, force fields, motion, camera culling, and drawing.
 void ccParticle::Main()
