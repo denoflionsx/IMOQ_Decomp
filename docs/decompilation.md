@@ -4519,7 +4519,7 @@ and an inferred desktop-menu external-flag setter. Its frame setup matches in
 both linked-source comparisons; compiling the guarded executor alongside it can
 still change the float nodes' arena state.
 
-The guarded camera, `CamCtrl`, includes the explicit direct-position case in
+The camera, `CamCtrl`, includes the explicit direct-position case in
 its orbit switch, retaining retail's jump table. Its inferred three-component
 divider captures each rate once, and its inferred angle-delta writer wraps
 pitch and yaw before interpolation; these boundaries account for the absent
@@ -4538,7 +4538,9 @@ the load but loses other required optimizations. Setting the second load's
 internal `0x80` flag to bypass CSE gives the exact camera body under the
 debugger, which is diagnostic only. The retail records for `ccChar::base`,
 `ccCharBaseParam::type`, and `id` have no volatile qualifiers, so what is
-missing is a CSE eligibility boundary, which is not yet recovered.
+missing is a CSE eligibility boundary, which is not yet recovered. Until it is,
+the camera calls a `CamGetEnemy` copy of the lookup whose id test reads the base
+pointer through a `volatile` view (`FAKEMATCH`), which keeps the second load.
 
 The stream wrapper closes its optional message at the completion sentinel and
 jumps to the shared thread cleanup. Its frame setup uses the BBS forwarding
