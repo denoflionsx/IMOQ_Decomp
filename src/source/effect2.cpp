@@ -21,6 +21,13 @@ inline ccClump::ccClump(ccStream* ccsc, const char* name)
     Init(static_cast<ccClumpChunk*>(ccsc->GetChunkAdrsF(name, 0)));
 }
 
+// Inferred inline API; the name is ours.
+inline void SetSyncPos(ccParticleGenerator* gp, float* p)
+{
+    gp->syncPosType = 0;
+    gp->syncPos = p;
+}
+
 // Copies a matrix into a frame and marks it for recalculation. The name is ours.
 static inline void SetFrameMatrix(ccCoord* c, sceVu0FMATRIX m)
 {
@@ -697,6 +704,7 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__17ccDarkHandElementFv)
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5409);
 #endif
 #ifdef NON_MATCHING
+// Only register coloring around the generator setup differs.
 ccDarkBallElement::ccDarkBallElement()
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
@@ -709,12 +717,11 @@ ccDarkBallElement::ccDarkBallElement()
     m_effDark->tex.clutChunk = (ccClutChunk*)ccsc->GetChunkAdrsF("CLT_x000c7", 0);
     gen = &effElementGeneratorTbl[4];
     ff = &effElementFFTbl[11];
-    m_gpConv = new ccParticleGenerator(gen, ff + 1, ff + 1, 0, 0);
+    m_gpConv = new ccParticleGenerator(gen, ff, ++ff, 0, 0);
     sceVu0CopyVector(m_gpConv->pos, m_pos);
     m_gpConv->distSW = 0;
     m_gpConv->gSyncFlag = 1;
-    m_gpConv->syncPosType = 0;
-    m_gpConv->syncPos = m_pos;
+    SetSyncPos(m_gpConv, m_pos);
     startParticleGenerator(m_gpConv);
     m_gpConv->pauseFlag = 1;
     int texTbl[3] = { 123, 120, 119 };
@@ -724,8 +731,7 @@ ccDarkBallElement::ccDarkBallElement()
     m_gpStar->distSW = 0;
     m_gpStar->pTexMod = texTbl[0];
     m_gpStar->gSyncFlag = 1;
-    m_gpStar->syncPosType = 0;
-    m_gpStar->syncPos = m_pos;
+    SetSyncPos(m_gpStar, m_pos);
     startParticleGenerator(m_gpStar);
     m_gpStar->pauseFlag = 1;
 }
@@ -795,6 +801,7 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5601);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5602);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5603);
 #ifdef NON_MATCHING
+// Only register coloring around the generator setup differs.
 ccStarElement::ccStarElement()
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
@@ -807,8 +814,7 @@ ccStarElement::ccStarElement()
     ff = &effElementFFTbl[16];
     m_gpTail = new ccParticleGenerator(gen, ff, 0, 0, 0);
     sceVu0CopyVector(m_gpTail->pos, m_pos);
-    m_gpTail->syncPosType = 0;
-    m_gpTail->syncPos = m_pos;
+    SetSyncPos(m_gpTail, m_pos);
     startParticleGenerator(m_gpTail);
     m_gpTail->pauseFlag = 1;
 }
