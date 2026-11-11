@@ -13,8 +13,54 @@ class ccParticleGenerator;
 class ccSkill;
 class ccStream;
 
-class ccEffect;
+class ccLayer;
 class ccSkillParam;
+
+class FreeTemp {
+public:
+    union {
+        float f;
+        int i;
+        short s[2];
+        char c[4];
+    };
+}; /* size 0x4 */
+
+class ccEffect {
+public:
+    /* 0x00 */ sceVu0FVECTOR pos;
+    /* 0x10 */ sceVu0FVECTOR offset;
+    /* 0x20 */ sceVu0FVECTOR rot;
+    /* 0x30 */ sceVu0FVECTOR speed;
+    /* 0x40 */ sceVu0FVECTOR scale;
+    /* 0x50 */ sceVu0FVECTOR posT;
+    /* 0x60 bit 0 */ unsigned char distSW : 1;
+    /* 0x60 bit 1 */ unsigned char dispSW : 1;
+    /* 0x60 bit 2 */ unsigned char pauseSW : 1;
+    /* 0x60 bit 3 */ unsigned char endFlag : 1;
+    /* 0x60 bit 4 */ unsigned char zyxFlag : 1;
+    /* 0x60 bit 5 */ int level : 4;
+    /* 0x64 */ int param;
+    /* 0x68 */ int flags;
+    /* 0x6C */ short id;
+    /* 0x6E */ short status;
+    /* 0x70 */ short lifeTime;
+    /* 0x72 */ short age;
+    /* 0x74 */ short cnt;
+    /* 0x76 */ unsigned short texAnmPat;
+    /* 0x78 */ unsigned short rotSpeed[4];
+    /* 0x80 */ float velocity;
+    /* 0x84 */ float transparency;
+    /* 0x88 */ ccChar* targetPtr;
+    /* 0x8C */ void* effPtr;
+    /* 0x90 */ float (*posPtr)[4];
+    /* 0x94 */ float (*rotPtr)[4];
+    /* 0x98 */ ccEffect* linkPtr;
+    /* 0x9C */ ccLayer* layer;
+    /* 0xA0 */ FreeTemp temp[4];
+    /* 0xB0 */ unsigned int sn;
+}; /* size 0xC0 */
+typedef char check_size_ccEffect[sizeof(ccEffect) == 0xC0 ? 1 : -1];
 
 // A running skill; effect elements read its target position.
 class ccSkill {
@@ -546,6 +592,7 @@ ccEffect* effSmokeRock(float* p, float* r, float v, int n, int c, int life);
 ccEffect* effRadiateSomething(float* p, float* r, float v, int atr, int n);
 ccEffect* effRadiateSomething2(float* p, float* r, float v, int atr, int n);
 ccEffectElement* effExplode3(float* pos, float* spd, float scale, int attr);
+void effSummonRingElement(float* pos, float* dirc, int type);
 void effSkillBreakSE(float* pos, int attr);
 
 class ccTornadeElement : public ccEffectElement {
@@ -806,6 +853,7 @@ public:
     void _Level3();
     void _Level4();
     int _Entry(int elmMax, int cnt);
+    void Delete();
 }; /* size 0xAF0 */
 typedef char check_size_ccIceUpheavalMngrElement[sizeof(ccIceUpheavalMngrElement) == 0xAF0 ? 1 : -1];
 

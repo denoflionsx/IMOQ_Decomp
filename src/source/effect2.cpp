@@ -669,7 +669,40 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit2498);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Entry__25ccDarkUpheavalMngrElementFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__24ccIceUpheavalMngrElementFP7ccSkilli);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__24ccIceUpheavalMngrElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Delete__24ccIceUpheavalMngrElementFv);
+// Bursts the ice into debris and rings, then retires the manager.
+void ccIceUpheavalMngrElement::Delete()
+{
+    float d[4];
+    float v = 45.0f;
+    ccEffect* eff;
+    float s[4];
+
+    ClearVector(s);
+    for (int i = 0; i < 8; i++) {
+        d[1] = 0.7853982f;
+        d[2] = ccRandF(3.1415927f);
+        s[0] = s[1] = s[2] = fabs(ccRandF(2.0f)) + 1.0;
+        eff = effRadiateSomething(m_pos, d, v, 8, 4);
+        if (eff) {
+            sceVu0CopyVector(eff->scale, s);
+        }
+    }
+    for (int i = 0; i < 24; i++) {
+        d[1] = DEG2RAD(-0x4000);
+        d[2] = ccRandF(3.1415927f);
+        s[0] = s[1] = s[2] = fabs(ccRandF(2.0f)) + 1.0;
+        eff = effRadiateSomething2(m_pos, d, v, 8, 4);
+        if (eff) {
+            sceVu0CopyVector(eff->scale, s);
+        }
+    }
+    for (int i = 0; i < 5; i++) {
+        d[1] = 0.7853982f;
+        d[2] = ccRandF(3.1415927f);
+        effSummonRingElement(m_pos, d, 0xA1);
+    }
+    m_delFlag = 1;
+}
 void ccIceUpheavalMngrElement::Main()
 {
     if (ccSkillEntryCheck(m_skillPtr)) {
