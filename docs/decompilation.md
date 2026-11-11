@@ -3913,9 +3913,13 @@ both the retail copy position and the retail stack slot.
 `effThunderShock` inlines `effExplode3` and `effSummonRingElement`, and the inlined
 `attrTbl` reuses `effExplode3`'s initializer pool. The two functions convert
 together, because literal binding covers only `.rodata` and cannot share a `.data`
-pool with a fallback. GCMN's `effect2` small data lives in the main image
-(`lit2704`), so `ccIceUpheavalMngrElement::_Level3`'s eight-byte pool stays in
-assembly until that ownership crosses images. An aggregate zero initializer emits
+pool with a fallback. `ccIceUpheavalMngrElement::_Level3` owns its `GENERATE`
+initializer in GCMN's writable data and its eight-byte `DAMAGE` initializer in
+main's small data. The main layout selects the C++ object's `.sdata` explicitly.
+The arrays are declared inside process 1 after the element pass, with `count`
+last, preserving their copy positions and stack slots at `0x70` and `0x88`.
+Generation frames are 8, 16, 24 and 32; damage frames are 12 and 24.
+An aggregate zero initializer emits
 a `.bss` template that retail lacks; `*(u_long128*)rr = 0` gives retail's single
 `sq $zero`.
 

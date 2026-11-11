@@ -1761,8 +1761,69 @@ void ccIceUpheavalMngrElement::Main()
         break;
     }
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit2703);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Level3__24ccIceUpheavalMngrElementFv);
+void ccIceUpheavalMngrElement::_Level3()
+{
+    ELEMENT_T* elements = m_elements;
+    ccEffectElement* elm;
+    int fadeEnd;
+    int scaleEnd;
+    int allEnd = fadeEnd = 1;
+    int i;
+
+    for (i = 0; i < 128; i++) {
+        if (elements[i].status) {
+            elm = elements[i].elm;
+            elm->Main();
+            fadeEnd = elm->AnimateFade();
+            scaleEnd = elm->AnimateScale();
+            if (!fadeEnd || !scaleEnd) {
+                allEnd = 0;
+            }
+        }
+    }
+    switch (m_proccess) {
+    case 0:
+        if (m_count++ == 15) {
+            m_count = 0;
+            m_proccess++;
+        }
+        break;
+    case 1: {
+        int GENERATE[4] = { 8, 16, 24, 32 };
+        int DAMAGE[2] = { 12, 24 };
+        int count = m_count++;
+
+        if (count == GENERATE[0] || count == GENERATE[1] || count == GENERATE[2] || count == GENERATE[3]) {
+            if (_Entry(32, 11) == -1) {
+                m_proccess++;
+                m_count = 0;
+            }
+            ccSeOn3DNote(0x38, m_tPos, 0x43);
+            if (checkCameraShakeRange(m_tPos)) {
+                cameraShake(2, 2, 10, 2);
+            }
+            ccMenu->menuNoiz->SetNoizBs(20);
+        }
+        if ((count == DAMAGE[0] || count == DAMAGE[1]) && ccSkillEntryCheck(m_skillPtr)) {
+            SkillDamage(m_skillPtr);
+        }
+        break;
+    }
+    case 2:
+        if (allEnd && m_count++ == 30) {
+            ccSeOn3DNote(0x42, m_tPos, 0x30);
+            ccSeOn3D(0x23, m_tPos);
+            if (checkCameraShakeRange(m_tPos)) {
+                cameraShake(2, 2, 30, 0);
+            }
+            if (ccSkillEntryCheck(m_skillPtr)) {
+                SkillDamage(m_skillPtr);
+            }
+            Delete();
+        }
+        break;
+    }
+}
 #ifdef NON_MATCHING
 // Only the flash call's float argument scheduling differs.
 void ccIceUpheavalMngrElement::_Level4()
