@@ -3479,7 +3479,7 @@ void ccBossEffLight::Draw()
             break;
         case 1:
             cameraGetRot(CamRot, camID);
-            // FAKEMATCH: unexplained retail self-copy.
+            // FAKEMATCH: retail reloads and stores the angle here. Arithmetic no-ops fold away; only a self-copy keeps it.
             CamRot[2] = CamRot[2];
             if (CamRot[2] > 3.1415927f) {
                 CamRot[2] -= 6.2831855f;
@@ -3507,7 +3507,7 @@ void ccBossEffLight::Draw()
             break;
         case 2:
             cameraGetRot(CamRot, camID);
-            // FAKEMATCH: unexplained retail self-copy.
+            // FAKEMATCH: retail reloads and stores the angle here. Arithmetic no-ops fold away; only a self-copy keeps it.
             CamRot[2] = CamRot[2];
             count2++;
             if (count2 >= 15) {
