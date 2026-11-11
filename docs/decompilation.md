@@ -3065,7 +3065,12 @@ The match depends on grouping each packet-size sum as retail evaluates it.
 
 EnemyD's `moveED`, `moveEDD`, and `exclusive` remain guarded for float argument
 scheduling. `exclusive` matches with both movement bodies compiled but differs
-with their assembly placeholders.
+with their assembly placeholders. Linked alone it is exact when its float
+nodes are forced, and its neutral spellings (`this->`, `!= 0`) move them
+between -0x80 and +0xc0. The compiler-only object fits at -0x10, +0x60 and
++0xc0 and the placeholder object at -0x50, +0x20 and +0x90: the two compiles
+leave different bytes and no position serves both, so it waits for `moveED`
+and `moveEDD`.
 
 ### Shared character parameters and damage
 
