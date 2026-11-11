@@ -777,7 +777,41 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__25ccDarkUpheavalMngrEl
 ccDarkUpheavalMngrElement::~ccDarkUpheavalMngrElement()
 {
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__25ccDarkUpheavalMngrElementFv);
+void ccDarkUpheavalMngrElement::Main()
+{
+    int count;
+    int level;
+
+    if (ccSkillEntryCheck(m_skillPtr)) {
+        sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
+    }
+    count = m_count++;
+    level = m_level;
+    if (count == 0) {
+        ccSeOn3DNote(0xBF, m_pos, 0x48);
+    }
+    if (count == 0x14 || count == 0x16 || count == 0x18 || count == 0x1A) {
+        _Entry((count - 0x14) / 2 + 1);
+    }
+    if (count == 0x28 || count == 0x2A || count == 0x2C || count == 0x2E) {
+        _Entry((count - 0x28) / 2 + 5);
+    }
+    if (count == 0x3C || count == 0x3E || count == 0x40 || count == 0x42) {
+        _Entry((count - 0x3C) / 2 + 9);
+    }
+    if (level == 4 && (count == 0x50 || count == 0x52 || count == 0x54 || count == 0x56)) {
+        _Entry((count - 0x50) / 2 + 13);
+    }
+    if (count == 0x50 || count == 0x64 || count == 0x78 || (level == 4 && count == 0x8C)) {
+        if (ccSkillEntryCheck(m_skillPtr)) {
+            SkillDamage(m_skillPtr);
+        }
+        ccSeOn3DNote(0xAB, m_tPos, 0x38);
+    }
+    if ((level == 3 && count == 0x7E) || (level == 4 && count == 0x92)) {
+        m_delFlag = 1;
+    }
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit2498);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Entry__25ccDarkUpheavalMngrElementFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__24ccIceUpheavalMngrElementFP7ccSkilli);
