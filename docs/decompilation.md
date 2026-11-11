@@ -2470,6 +2470,10 @@ bind/call/data/reply views, and the runtime table cover the observed
 layouts. The [SDK reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libkernl/sifrpc.c)
 corroborates the protocol; this draft uses typed packet/record fields
 rather than its raw integer alias views or volatile client temporaries.
+All four command handlers use the command interface's `void*, void*`
+signature and recover typed packet/runtime views inside the handler.
+Registration therefore needs no incompatible function-pointer casts;
+compiler-only instructions remain unchanged.
 
 The draft preserves interrupt masking around allocation and queue edits,
 uncached buffer aliases, packet-ID rollover behavior, semaphore cleanup

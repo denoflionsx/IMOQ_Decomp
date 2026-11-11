@@ -86,12 +86,12 @@ static void* _sceRpcGetPacket(SifRpcData*);
 static void _sceRpcFreePacket(void*);
 static void* _sceRpcGetFPacket(SifRpcData*);
 static void* _sceRpcGetFPacket2(SifRpcData*, int);
-static void _request_end(SifRpcRendPkt*, SifRpcData*);
-static void _request_rdata(SifRpcOtherDataPkt*, SifRpcData*);
+static void _request_end(void*, void*);
+static void _request_rdata(void*, void*);
 int sceSifGetOtherData(sceSifReceiveData*, void*, void*, int, unsigned int);
 static sceSifServeData* _search_svdata(unsigned int, SifRpcData*);
-static void _request_bind(SifRpcBindPkt*, SifRpcData*);
-static void _request_call(SifRpcCallPkt*, SifRpcData*);
+static void _request_bind(void*, void*);
+static void _request_call(void*, void*);
 void sceSifSetRpcQueue(sceSifQueueData*, int);
 void sceSifRegisterRpc(sceSifServeData*, unsigned int, sceSifRpcFunc, void*, sceSifRpcFunc, void*, sceSifQueueData*);
 sceSifServeData* sceSifRemoveRpc(sceSifServeData*, sceSifQueueData*);
@@ -123,10 +123,10 @@ void sceSifInitRpc(unsigned int mode)
     _data_table.client_table_len = 32;
     _data_table.rdata_table_idx = 0;
     _data_table.pid = 1;
-    sceSifAddCmdHandler(0x80000008, (SifCmdHandler)_request_end, &_data_table);
-    sceSifAddCmdHandler(0x80000009, (SifCmdHandler)_request_bind, &_data_table);
-    sceSifAddCmdHandler(0x8000000A, (SifCmdHandler)_request_call, &_data_table);
-    sceSifAddCmdHandler(0x8000000C, (SifCmdHandler)_request_rdata, &_data_table);
+    sceSifAddCmdHandler(0x80000008, _request_end, &_data_table);
+    sceSifAddCmdHandler(0x80000009, _request_bind, &_data_table);
+    sceSifAddCmdHandler(0x8000000A, _request_call, &_data_table);
+    sceSifAddCmdHandler(0x8000000C, _request_rdata, &_data_table);
     EIntr();
     if (sceSifGetReg(0x80000002) != 0) {
         return;
@@ -204,9 +204,9 @@ elem:
     return rd->client_table + rid * 64;
 }
 
-static void _request_end(SifRpcRendPkt* pkt, SifRpcData* data)
+static void _request_end(void* packet, void* data)
 {
-    SifRpcRendPkt* rend = pkt;
+    SifRpcRendPkt* rend = packet;
     sceSifClientData* c;
     sceSifEndFunc fn;
 
@@ -236,8 +236,10 @@ static void _request_end(SifRpcRendPkt* pkt, SifRpcData* data)
     c->rpcd.paddr = 0;
 }
 
-static void _request_rdata(SifRpcOtherDataPkt* req, SifRpcData* data)
+static void _request_rdata(void* packet, void* context)
 {
+    SifRpcOtherDataPkt* req = packet;
+    SifRpcData* data = context;
     SifRpcRendPkt* reply = _sceRpcGetFPacket(data);
 
     reply->rpch.pktAddr = req->rpch.pktAddr;
@@ -303,8 +305,10 @@ static sceSifServeData* _search_svdata(unsigned int sid, SifRpcData* rd)
     return 0;
 }
 
-static void _request_bind(SifRpcBindPkt* req, SifRpcData* data)
+static void _request_bind(void* packet, void* context)
 {
+    SifRpcBindPkt* req = packet;
+    SifRpcData* data = context;
     SifRpcRendPkt* reply = _sceRpcGetFPacket(data);
     sceSifServeData* server;
 
@@ -368,8 +372,9 @@ int sceSifBindRpc(sceSifClientData* cd, unsigned int sid, unsigned int mode)
     return 0;
 }
 
-static void _request_call(SifRpcCallPkt* req, SifRpcData* data)
+static void _request_call(void* packet, void* data)
 {
+    SifRpcCallPkt* req = packet;
     sceSifServeData* sd = req->server;
     sceSifQueueData* q = sd->base;
 
