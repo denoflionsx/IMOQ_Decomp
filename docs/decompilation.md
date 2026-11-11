@@ -3078,12 +3078,14 @@ of their fallbacks.
 
 `DUNGEON::MakeRealMap`'s records give `k` register 2 with the inner counter
 and the first exit-bit read sharing `$t2`, after `door`, `roomsize` and the row
-offset. Without `opt_lifetimes` that read stays in the counter's register as
-in retail, but `k` then takes `$a3` and moves every later local up one.
-Reading the size through an accessor, `k = RoomSizeOf(&roomdata[i])`, reproduces
-the record under the pragma (a dead `k = 0;` ahead of the loop does too) and
-still folds the read into the test's temporary. Expanding the fill loops from
-an inline, or reading the exit bits through an accessor, does not help.
+offset. Range splitting is not how retail got there: `k` is one node for the
+counter and the read, and it is colored late because it merged with a
+common-subexpression temporary. The function links with the size switched on
+directly, no pragma, and the exit-bit read written twice (labeled
+`FAKEMATCH`): the second read is the first one's common subexpression, `k`
+takes that temporary's index, below the row offset's, and its record loses
+the register as in retail. A single read, with or without the pragma or a
+size accessor, leaves `k` either ahead of `door` or split from the counter.
 
 `SetCover` needed only its table: `SmallMeshName` is a C definition of typed
 `NAME_TABLE` rows over the still fallback-backed `SmallCoverMesh_*` arrays,
@@ -4033,9 +4035,9 @@ remaining distance.
 ### Dungeon integration
 
 `source/dungeon.cpp` reconstructs all 54 native bodies. Its partial integration
-links 52 compiler-exact functions and retains 2 guarded drafts (`MakeRealMap`
-and `SetLight`). Both the compiler-only object and the mwccgap
-placeholder compilation preserve those 51 matches. Menu's `panelFlashTbl`
+links 53 compiler-exact functions and retains one guarded draft, `SetLight`.
+Both the compiler-only object and the mwccgap placeholder compilation preserve
+those matches. Menu's `panelFlashTbl`
 color words are marked non-referencing; one aliased the address of a
 palette-list initializer the compiler now emits. The 31
 room catalogs (`ROOM_INFO x[23]`) and the 13 fog tables (`float x[36]`) are C
@@ -4141,12 +4143,7 @@ test compiles to the same code but copies that argument one step early.
 `0x4CEBC0`): a local's webs are visited from its last definition back, each one
 becomes a new temporary, and only the earliest keeps the variable. Those
 temporaries are created after the common-subexpression temporaries, so they are
-colored after them and after every declared local. In `MakeRealMap`, retail
-colors the inner counter after `door`, `roomsize`, and the record offset and
-lists `k` without a register: with the room size read through an inferred
-accessor as the first use, `k = RoomSizeOf(&roomdata[i]); switch (k)`, and the
-pragma, the draft differs only where retail keeps the first exit-bit read in
-the counter's register. A unit cut down to its declarations and one
+colored after them and after every declared local. A unit cut down to its declarations and one
 function reproduces these decisions and makes the optimizer log practical.
 
 `MakeRoom(ROOMDATA*, ...)` traps a bad room index with an asm block; a C null store

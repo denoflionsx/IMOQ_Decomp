@@ -4412,16 +4412,6 @@ void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
     }
 }
 
-#ifdef NON_MATCHING
-// Inferred inline accessor; the name is ours. It leaves k without a register of its own, as retail records it.
-static inline int RoomSizeOf(ROOMDATA* r)
-{
-    return r->size;
-}
-
-// opt_lifetimes splits the loop and exit-bit uses of k from its first use, the room size; retail colors them late.
-// Retail still keeps the first exit-bit read in the loop counter register.
-#pragma opt_lifetimes on
 void DUNGEON::MakeRealMap()
 {
     int i;
@@ -4432,8 +4422,7 @@ void DUNGEON::MakeRealMap()
 
     for (i = 0; i < 150; i++) {
         if (roomdata[i].floor == level) {
-            k = RoomSizeOf(&roomdata[i]);
-            switch (k) {
+            switch (roomdata[i].size) {
             case 0:
                 door = 1;
                 roomsize = 4;
@@ -4452,6 +4441,9 @@ void DUNGEON::MakeRealMap()
                     realmap[level][j + roomdata[i].x][k + roomdata[i].y].here = roomdata[i].index;
                 }
             }
+            // FAKEMATCH: the repeated read makes k a common-subexpression temporary, colored after the row offset
+            // and sharing the inner counter's register, as retail has it.
+            k = roomdata[i].dirc;
             k = roomdata[i].dirc;
             if (k & 1) {
                 realmap[level][roomdata[i].x + door][roomdata[i].y].d = 1;
@@ -4480,10 +4472,6 @@ void DUNGEON::MakeRealMap()
         }
     }
 }
-#pragma opt_lifetimes reset
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", MakeRealMap__7DUNGEONFv);
-#endif
 
 void DUNGEON::SetIDOL()
 {
