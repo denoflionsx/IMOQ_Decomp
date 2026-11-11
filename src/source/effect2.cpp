@@ -1,6 +1,7 @@
 #define CCCLUMP_DEFAULT_CTOR
 #define CCEFF_DEFAULT_CTOR
 #define CCEFF_SET_BLEND_TYPE
+#define CCEFF_STREAM_CONSTRUCTOR
 #define CCCLUMP_STREAM_CTOR
 #define CCCLUMP_CHANGE_CLUT
 #define CCMODEL_CHANGE_CLUT
@@ -24,6 +25,11 @@
 inline ccClump::ccClump(ccStream* ccsc, const char* name)
 {
     Init(static_cast<ccClumpChunk*>(ccsc->GetChunkAdrsF(name, 0)));
+}
+
+inline ccEff::ccEff(ccStream* stream, const char* name, int n)
+{
+    Init((ccEffChunk*)stream->GetChunkAdrsF(name, 0), n);
 }
 
 // Inferred inline API; the name is ours. Retail reads the skill ID before the other arguments.
@@ -5396,21 +5402,17 @@ void ccEnergyGrowElement::_Entry(int n)
         }
     }
 }
-#ifdef NON_MATCHING
 // The bubble fades in and grows tenfold over eight frames.
 ccBubbleElement::ccBubbleElement()
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
 
-    m_bubble = new ccEff((ccEffChunk*)ccsc->GetChunkAdrsF("EFF_x006", 0), 1);
+    m_bubble = new ccEff(ccsc, "EFF_x006", 1);
     m_bubble->SetPrim(m_bubble->GetPrim() & ~0x20);
     m_pat = 0;
     SetFade(0.0f, 1.0f, 8.0f);
     SetScaleAnm(0.0f, 10.0f, 8.0f);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__15ccBubbleElementFv);
-#endif
 ccBubbleElement::~ccBubbleElement()
 {
     delete m_bubble;
