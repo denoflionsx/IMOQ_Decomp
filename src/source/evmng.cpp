@@ -823,6 +823,11 @@ static inline ccEvPos* EventPosition(ccEvent* event, int index)
     return &event->evPos[index];
 }
 
+static inline ccEvPoint* EventPoint(ccEvent* event, int index)
+{
+    return &event->evPoint[index];
+}
+
 static inline ccEvEntry* EventEntry(ccEvent* event, int index)
 {
     return &event->entry[index];
@@ -1502,7 +1507,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
                 for (i = 0; i < 16; i++) {
-                    ccEvPoint* p = &evPoint[i];
+                    ccEvPoint* p = EventPoint(this, i);
                     if (p->evnum == eos->num) {
                         if (p->floor == game->GetFloor() && p->block == game->GetBlock()) {
                             onum1++;
@@ -1693,7 +1698,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                 case 1:
                 case 2:
                     for (int i = 0; i < 16; i++) {
-                        ccEvPos* ep = &evPos[i];
+                        ccEvPos* ep = EventPosition(this, i);
                         if (ep->posnum == eos->marker) {
                             sceVu0CopyVector(pos, ep->pos);
                             break;
