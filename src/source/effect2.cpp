@@ -2,6 +2,7 @@
 
 #include "source/effect2.h"
 #include "source/particle.h"
+#include "source/sndlib.h"
 #include "system/libcc3d.h"
 #include "system/libccs2.h"
 #include "source/world_man.h"
@@ -190,7 +191,21 @@ ccConvergenceElement::~ccConvergenceElement()
     delete[] m_elements;
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__20ccConvergenceElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", MoveSE__20ccConvergenceElementFPf);
+// Starts the movement sound once.
+void ccConvergenceElement::MoveSE(float* pos)
+{
+    if (!m_moveSEOne) {
+        m_moveSEOne = 1;
+        switch (m_attr) {
+        case 0x80:
+            ccSeOn3DNote(0xBB, m_tPos, 0x48);
+            break;
+        default:
+            ccSeOn3D(0x40, pos);
+            break;
+        }
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", ShockSE__20ccConvergenceElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Shock3__20ccConvergenceElementFPf);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Shock4__20ccConvergenceElementFPf);
@@ -289,7 +304,21 @@ void ccWaterSummonsElement::Main()
         Level4();
     }
 }
+#ifdef NON_MATCHING
+// Level 3 drops the ice fall and deals the damage when it lands.
+void ccWaterSummonsElement::Level3()
+{
+    m_iceFall->Main();
+    if (m_iceFall->m_delFlag) {
+        if (ccSkillEntryCheck(m_skillPtr)) {
+            ccSkillDamage2(m_skillPtr->creator, m_skillPtr->target, m_skillPtr->tPos, m_skillPtr->tType, m_skillPtr->acFlag, m_skillPtr->ID);
+        }
+        m_delFlag = 1;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Level3__21ccWaterSummonsElementFv);
+#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Level4__21ccWaterSummonsElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__23ccThunderSummonsElementFP7ccSkilli);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__Q223ccThunderSummonsElement9THUNDER_TFv);
