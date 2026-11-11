@@ -3928,6 +3928,17 @@ a block takes the weight of the first statement emitted into it. Candidates are
 pushed in ascending cost over current degree, so the saved-register order between
 a caller-level temporary and an inlined body's temporary depends on inline depth.
 
+Measured for the five arms that add a secondary effect: the slot-address
+temporary costs 28 (definition 8, one later use in a block of weight 10, the
+omni-light constructor's inline depth) at degree 31, and the primary's stream
+parameter 26 (definition 8, one use at weight 9) at degree 27. 28/31 is below
+26/27, so the slot is pushed first, colored last and takes `fp`; retail has the
+stream in `fp`. Two more cost units on the slot or two fewer on the stream
+reverse it. Moving the light creation, or only its registration, into a nested
+inline does raise that block's weight, and it also re-weights hundreds of other
+temporaries (532 register differences); an inline around the allocation alone
+changes nothing.
+
 
 ### Party AI chat routines
 
