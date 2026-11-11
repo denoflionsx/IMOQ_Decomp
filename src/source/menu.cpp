@@ -5927,7 +5927,6 @@ void ccMenuCtrl::ChatMenu2()
         break;
     }
 }
-#ifdef NON_MATCHING
 // Picks the target of a party order. Support skills list the party; anything else lists the
 // enemies in view. Area skills also collect the other targets in range into subTarget.
 void ccMenuCtrl::ChatMenu3()
@@ -5953,7 +5952,7 @@ void ccMenuCtrl::ChatMenu3()
     y = 0;
     cmnd = 0;
     for (i = 1; i < 3; i++) {
-        cmnd = ccPartyManager.memberChar[i];
+        cmnd = MemberChar(i);
         if (cmnd) {
             if (chatMember == y) {
                 break;
@@ -5967,10 +5966,10 @@ void ccMenuCtrl::ChatMenu3()
     }
     if (chatSkill >= 0 && (ccGetSkillParam(chatSkill)->targetType & 3)) {
         for (i = 0; i < 3; i++) {
-            cmndc = ccPartyManager.memberChar[i];
+            cmndc = MemberChar(i);
             if (cmndc) {
                 // Skill 180 revives, so it also takes the dead.
-                con = &cmndc->condition;
+                con = ConditionOf(cmndc);
                 if (chatSkill == 180) {
                     if (con->dead == 0 || con->dead == 5) {
                         continue;
@@ -5987,7 +5986,7 @@ void ccMenuCtrl::ChatMenu3()
     else {
         for (cmndc = cmndSortRoot; cmndc; cmndc = cmndc->cmndSort) {
             if (cmndc->cmndDist <= 2200.0f) {
-                con = &cmndc->condition;
+                con = ConditionOf(cmndc);
                 if ((cmndc->base->type & 0xE0) && con->dead == 0) {
                     sceVu0CopyVector(pos, cmndc->pos);
                     if (ccCheckCameraDeg(pos, 0x1400)) {
@@ -6035,28 +6034,29 @@ void ccMenuCtrl::ChatMenu3()
         }
         menuKanji->Extract(str);
         SelectScr(0, 0, 0);
-        ccChangeCmndTarget(clist[ml->select]);
+        cmndt = clist[ml->select];
+        ccChangeCmndTarget(cmndt);
         spm = ccGetSkillParam(chatSkill);
         if (spm->type & 0x6000) {
             sceVu0CopyVector(pos0, cmndTarget->posP);
             if (cmndTarget->base->type & 6) {
-                cmndt = cmndPcRoot;
+                cmndc = cmndPcRoot;
             }
             else if (cmndTarget->base->type & 0xE0) {
-                cmndt = cmndEneRoot;
+                cmndc = cmndEneRoot;
             }
             else {
-                cmndt = cmndObjRoot;
+                cmndc = cmndObjRoot;
             }
-            for (i = 0; cmndt; cmndt = cmndt->cmndLink) {
-                if (cmndt != cmndTarget && cmndt->condition.dead == 0) {
-                    sceVu0CopyVector(pos1, cmndt->posP);
+            for (i = 0; cmndc; cmndc = cmndc->cmndLink) {
+                if (cmndc != cmndTarget && cmndc->condition.dead == 0) {
+                    sceVu0CopyVector(pos1, cmndc->posP);
                     sceVu0SubVector(pos1, pos1, pos0);
                     pos1[2] = 0.0f;
                     pos1[3] = 1.0f;
                     dist = sqrtf(sceVu0InnerProduct(pos1, pos1));
-                    if (dist <= spm->targetRange + BaseOf(cmndt)->width) {
-                        subTarget[i] = cmndt;
+                    if (dist <= spm->targetRange + BaseOf(cmndc)->width) {
+                        subTarget[i] = cmndc;
                         i++;
                         if (i >= 16) {
                             break;
@@ -6118,11 +6118,11 @@ void ccMenuCtrl::ChatMenu3()
         break;
     }
     if (proccess == 1) {
-        i = 12;
+        y = 12;
         if (chatSkill >= 0) {
-            i = 13;
+            y = 13;
         }
-        strc = chatMenuHelp[i];
+        strc = chatMenuHelp[y];
         m.emode = 0x100;
         m.str[0] = 0;
         m.str[1] = ccKanjiStrSeparate(strc, 0);
@@ -6131,9 +6131,7 @@ void ccMenuCtrl::ChatMenu3()
         ccMsg->DispMsg(&m, 0);
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ChatMenu3__10ccMenuCtrlFv);
-#endif
+
 // The player's skill list. Data drain skills get the gauge and their own refusals.
 void ccMenuCtrl::SkillMenu()
 {
