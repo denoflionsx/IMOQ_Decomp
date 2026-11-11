@@ -227,6 +227,7 @@ public:
     /* 0x194 */ ccClump* m_cmpBall;
 
     ~ccLightBallElement();
+    void Init(float* pos, short attr);
 
     void Draw()
     {
@@ -596,9 +597,33 @@ public:
 }; /* size 0x290 */
 typedef char check_size_ccThunderBoltElement[sizeof(ccThunderBoltElement) == 0x290 ? 1 : -1];
 
+class ccThunderElement : public ccDrawElement {
+public:
+    class CONNECTION_T {
+    public:
+        /* 0x00 */ sceVu0FVECTOR pos;
+        /* 0x10 */ sceVu0FVECTOR posP;
+    }; /* size 0x20 */
+
+    /* 0x190 */ ccClump* m_bow;
+    /* 0x1A0 */ CONNECTION_T m_connection[20];
+    /* 0x420 */ int m_anmIndex;
+    /* 0x424 */ int m_bShock;
+
+    ccThunderElement();
+    ~ccThunderElement();
+    void Draw();
+}; /* size 0x430 */
+typedef char check_size_ccThunderElement[sizeof(ccThunderElement) == 0x430 ? 1 : -1];
+
 class ccThunderFallElement : public ccMoveElement {
 public:
-    class ELEMENT_T;
+    class ELEMENT_T {
+    public:
+        /* 0x0 */ ccThunderElement* elm;
+        /* 0x4 */ int interval;
+        /* 0x8 */ int status;
+    }; /* size 0xC */
 
     /* 0x5A0 */ ELEMENT_T* m_elements;
     /* 0x5A4 */ ccSkill* m_skillPtr;

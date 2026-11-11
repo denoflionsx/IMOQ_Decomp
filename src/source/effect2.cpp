@@ -258,7 +258,13 @@ void ccDrawElement::Main()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Shock__13ccFallElementFPf);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit1566_5ED550);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__20ccThunderFallElementFP7ccSkilli);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__20ccThunderFallElementFv);
+ccThunderFallElement::~ccThunderFallElement()
+{
+    for (int i = 0; i < m_elmNum; i++) {
+        delete m_elements[i].elm;
+    }
+    delete[] m_elements;
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit1665_5ED560);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__20ccThunderFallElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Shock__20ccThunderFallElementFPf);
@@ -670,7 +676,36 @@ ccMagicCircleElement::~ccMagicCircleElement()
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__20ccMagicCircleElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__18ccLightBallElementFv);
+#ifdef NON_MATCHING
+// Only register coloring around the generator setup differs.
+void ccLightBallElement::Init(float* pos, short attr)
+{
+    ccParticleGeneratorParam* gen;
+    ccParticleForceFieldParam* ff;
+    short tex;
+
+    sceVu0CopyVector(m_pos, pos);
+    sceVu0CopyVector(m_sp, pos);
+    if (attr >= 8) {
+        tex = 0x1F;
+    }
+    else {
+        if (attr < 0) {
+            attr = 0;
+        }
+        tex = attr + 0x6D;
+    }
+    gen = &effElementGeneratorTbl[12];
+    ff = &effElementFFTbl[14];
+    m_gpBall = new ccParticleGenerator(gen, ff, 0, 0, 0);
+    SetSyncPos(m_gpBall, m_pos);
+    m_gpBall->distSW = 0;
+    m_gpBall->pTexMod = tex;
+    startParticleGenerator(m_gpBall);
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Init__18ccLightBallElementFPfs);
+#endif
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3291);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit4670);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5107);
