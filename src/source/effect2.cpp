@@ -2668,7 +2668,65 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__Q222ccGoblinSummonsEle
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__22ccGoblinSummonsElementFv);
 #endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__22ccGoblinSummonsElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _EntryElement__22ccGoblinSummonsElementFi);
+// Releases up to n star trails from the gate toward random points around the end point.
+void ccGoblinSummonsElement::_EntryElement(int n)
+{
+    int index;
+    ELEMENT_T* elm = m_elements;
+    float offset[4];
+    float mat[4][4];
+    float gposP[4];
+    float cpP[4];
+    float tposP[4];
+    float epP[4];
+    int i;
+    ccStarElement* star;
+
+    ccTransPosW2P(tposP, m_ep);
+    sceVu0CopyVector(gposP, m_genPosP);
+    while (n--) {
+        index = -1;
+        for (i = 0; i < 8; i++) {
+            if (!elm[i].status) {
+                index = i;
+                break;
+            }
+        }
+        if (index == -1) {
+            break;
+        }
+        ClearVector(offset);
+        sceVu0UnitMatrix(mat);
+        offset[0] = 100.0 + fabs(ccRandF(1000.0f));
+        sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
+        sceVu0ApplyMatrix(offset, mat, offset);
+        sceVu0AddVector(cpP, gposP, offset);
+        sceVu0CopyVector(elm->cpP[0], cpP);
+        sceVu0CopyVector(elm->cpP[1], cpP);
+        ccTransPosP2W(elm->cp[0], cpP);
+        ccTransPosP2W(elm->cp[1], cpP);
+        ClearVector(offset);
+        offset[0] = fabs(ccRandF(500.0f));
+        sceVu0UnitMatrix(mat);
+        sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
+        sceVu0ApplyMatrix(offset, mat, offset);
+        sceVu0AddVector(epP, tposP, offset);
+        elm = &m_elements[index];
+        ccTransPosP2W(elm->ep, epP);
+        sceVu0CopyVector(elm->epP, epP);
+        elm->status = 1;
+        elm->gp->pauseFlag = 0;
+        elm->splineTime = 0.0f;
+        elm->splineSpd = 0.02f + fabs(ccRandF(0.02f));
+        sceVu0CopyVector(elm->pos, m_genPos);
+        star = &elm->star;
+        sceVu0CopyVector(star->m_sp, elm->pos);
+        sceVu0CopyVector(star->m_ep, elm->ep);
+        sceVu0CopyVector(star->m_pos, elm->pos);
+        star->m_scale[0] = star->m_scale[1] = star->m_scale[2] = 3.0f;
+        star->m_gpTail->pauseFlag = 1;
+    }
+}
 // Recolours the circle for the skill attribute; water keeps the base palette.
 ccMagicCircleElement::ccMagicCircleElement(int attr)
 {
