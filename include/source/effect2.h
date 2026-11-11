@@ -533,6 +533,21 @@ ccEffect* effRadiateSomething2(float* p, float* r, float v, int atr, int n);
 ccEffectElement* effExplode3(float* pos, float* spd, float scale, int attr);
 void effSkillBreakSE(float* pos, int attr);
 
+class ccTornadeElement : public ccEffectElement {
+public:
+    /* 0x190 */ ccSkill* m_skillPtr;
+    /* 0x1A0 */ sceVu0FVECTOR m_offsets[4];
+    /* 0x1E0 */ int m_index;
+    /* 0x1F0 */ sceVu0FVECTOR m_tPos;
+    /* 0x200 */ signed short m_skillType;
+
+    ccTornadeElement(ccSkill* skillPtr, int level);
+    void Main();
+    void _Level3();
+    void _Level4();
+}; /* size 0x210 */
+typedef char check_size_ccTornadeElement[sizeof(ccTornadeElement) == 0x210 ? 1 : -1];
+
 class ccFireSummonElement : public ccMoveElement {
 public:
     class ELEMENT_T {
