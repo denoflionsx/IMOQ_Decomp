@@ -1845,16 +1845,14 @@ void ccIceUpheavalMngrElement::_Level3()
         break;
     }
 }
-#ifdef NON_MATCHING
-// Only the flash call's float argument scheduling differs.
 void ccIceUpheavalMngrElement::_Level4()
 {
     ccEffectElement* bigIce = m_bigIce;
     ELEMENT_T* elements = m_elements;
     ccEffectElement* elm;
-    int fadeEnd;
+    int fadeEnd = 1;
     int scaleEnd;
-    int allEnd = fadeEnd = 1;
+    int allEnd = fadeEnd;
     int count = m_count++;
     int i;
 
@@ -1930,9 +1928,6 @@ void ccIceUpheavalMngrElement::_Level4()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Level4__24ccIceUpheavalMngrElementFv);
-#endif
 // Claims cnt free slots among the first elmMax; returns the last one, or -1 when full.
 int ccIceUpheavalMngrElement::_Entry(int elmMax, int cnt)
 {
