@@ -6,6 +6,7 @@
 #include "string.h"
 #define MENU_IMPL
 #define CCCHAR_CALC_REAL
+#define CCSTREAM_LOOKUP_PTR
 #include "source/menu.h"
 #include "source/boss.h"
 #include "source/calc.h"
@@ -38,6 +39,7 @@
 #include "system/fade.h"
 #include "system/font.h"
 #include "system/libcc3d.h"
+#include "system/libcc3d_clump.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/sprite.h"
@@ -216,7 +218,7 @@ ccEquipmentParam* ccGetEquipWeapon5Param(int id);
 ccEquipmentParam* ccGetEquipWeapon6Param(int id);
 void ccSkillRequest(ccChar* cp, ccChar* tp, int id);
 void ccEquipChangeMenuSub(int n, ccCondition* con, ccCharParamElement* elm, short* skl, int ca, int id);
-void ccThStrParty(ccTscb* tsm);
+static void ccThStrParty(ccTscb* tscb);
 void ccSpcMessageOpenTreasureBox();
 ccSkillParam* ccGetSkillParam(int id);
 void fontOffFlip();
@@ -13350,4 +13352,95 @@ static void ccThStrPartyDelete(void* t)
     }
     delete wk;
 }
+#ifdef NON_MATCHING
+// Draws the party members' models on the "OBJ_dmy_spc" dummies of the scene stream in param[2].
+// param[0] selects drawing and param[1] holds a bit per party slot.
+static void ccThStrParty(ccTscb* tscb)
+{
+    ccStrParty* wk;
+    ccStream* strmccs;
+    int strFlag;
+    int pf;
+    int i;
+
+    wk = new ccStrParty;
+    for (i = 0; i < 3; i++) {
+        wk->cmp[i] = 0;
+        wk->anm[i] = 0;
+    }
+    tscb->mask |= 2;
+    tscb->name = "STR PARTY";
+    SetDeleteFunc(tscb, ccThStrPartyDelete, wk);
+    pf = tscb->param[1];
+    strmccs = (ccStream*)tscb->param[2];
+    while (!(strmccs->state & 8)) {
+        tscb->Breath(1);
+    }
+    {
+        ccStream* ccs;
+        ccChar* ch;
+        int i;
+        int dn;
+
+        dn = 0;
+        for (i = 0; i < 3; i++) {
+            if (pf & (1 << i)) {
+                ch = ccPartyManager.memberChar[i];
+                if (ch) {
+                    ccs = ch->ccsc;
+                    wk->cmp[i] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_trall", 0));
+                    wk->anm[i] = new ccAnm;
+                    wk->anm[i]->ApplyClump(wk->cmp[i], ccs);
+                    wk->anm[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(spcAnmTbl[ch->base->id], 0), 0);
+                    wk->anm[i]->AnimateForward();
+                    wk->anm[i]->SetShadowSw(0);
+                    dn++;
+                }
+            }
+        }
+    }
+    for (;;) {
+        tscb->Breath(1);
+        if (!ccStream::GetCCSAdrs(strmccs) || !(strmccs->state & 0x40)) {
+            break;
+        }
+        if (strmccs->defaultLayer) {
+            strFlag = strmccs->defaultLayer->flipFlag > 0 ? 0 : 1;
+            if (!strFlag) {
+                continue;
+            }
+            ccLayer::active = strmccs->defaultLayer;
+        }
+        switch (tscb->param[0]) {
+        case 0:
+            break;
+        case 1: {
+            ccObj* obj;
+            int i;
+            int pn;
+
+            ccDrawEnv::active = strmccs->drawEnv;
+            pn = 0;
+            for (i = 0; i < 3; i++) {
+                if (wk->anm[i]) {
+                    obj = (ccObj*)strmccs->GetSubstAdrsF(spcDmyTbl[pn], 0);
+                    if (obj) {
+                        sceVu0CopyMatrix(wk->anm[i]->matrix, obj->matrix);
+                        wk->anm[i]->AnimateForward();
+                        wk->anm[i]->UpdateLWMatrix();
+                        wk->anm[i]->Draw();
+                    }
+                    pn++;
+                }
+            }
+            break;
+        }
+        }
+    }
+    for (;;) {
+        tscb->Breath(1);
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ccThStrParty__FP6ccTscb);
+#endif
