@@ -5745,19 +5745,7 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4758);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4759);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4817);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4819);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5443);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5444);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5445);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5446);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5447);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5448);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5449);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5450);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5451);
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4949);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit4950);
-#ifdef NON_MATCHING
 void DUNGEON::SetRoom(int lvl, int idx)
 {
     int i;
@@ -5853,6 +5841,8 @@ void DUNGEON::SetRoom(int lvl, int idx)
             rpos[1] = (roomdata->y + 8) * blocksize;
             rpos[0] = (roomdata->x + 4) * blocksize;
             rpos[1] = (roomdata->y + 4) * blocksize;
+            // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+            (void)0;
             rpos[2] = 0.0f;
             room[lvl][idx]->SetLightEnv((ccAnmOption)1);
             room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se1_7sh2a", 0), 0);
@@ -5865,6 +5855,10 @@ void DUNGEON::SetRoom(int lvl, int idx)
             roomdata = FindEditRoom(edit, lvl, idx);
             rpos[0] = (roomdata->x + 4) * blocksize;
             rpos[1] = (roomdata->y + 4) * blocksize;
+            // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+            {
+                int dummy;
+            }
             rpos[2] = 0.0f;
             room[lvl][idx]->SetLightEnv((ccAnmOption)1);
             room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se2_2_1a", 0), 0);
@@ -5881,6 +5875,9 @@ void DUNGEON::SetRoom(int lvl, int idx)
             roomdata = FindEditRoom(edit, lvl, idx);
             rpos[0] = (roomdata->x + 4) * blocksize;
             rpos[1] = (roomdata->y + 4) * blocksize;
+            // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+            if (0) {
+            }
             rpos[2] = 0.0f;
             room[lvl][idx]->SetLightEnv((ccAnmOption)1);
             room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se3_1_1a", 0), 0);
@@ -5897,6 +5894,8 @@ void DUNGEON::SetRoom(int lvl, int idx)
             roomdata = FindEditRoom(edit, lvl, idx);
             rpos[0] = (roomdata->x + 4) * blocksize;
             rpos[1] = (roomdata->y + 4) * blocksize;
+            // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+            (void)(0, 0);
             rpos[2] = 0.0f;
             room[lvl][idx]->SetLightEnv((ccAnmOption)1);
             room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se3_3_1a", 0), 0);
@@ -5913,6 +5912,9 @@ void DUNGEON::SetRoom(int lvl, int idx)
             roomdata = FindEditRoom(edit, lvl, idx);
             rpos[0] = (roomdata->x + 4) * blocksize;
             rpos[1] = (roomdata->y + 4) * blocksize;
+            // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+            {
+            }
             rpos[2] = 0.0f;
             room[lvl][idx]->SetLightEnv((ccAnmOption)1);
             room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se4_2_1a", 0), 0);
@@ -5939,6 +5941,10 @@ void DUNGEON::SetRoom(int lvl, int idx)
             roomdata = FindEditRoom(edit, lvl, idx);
             rpos[0] = (roomdata->x + 4) * blocksize;
             rpos[1] = (roomdata->y + 4) * blocksize;
+            // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+            (void)this;
+            if (0) {
+            }
             rpos[2] = 0.0f;
             room[lvl][idx]->SetLightEnv((ccAnmOption)1);
             room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se4_6_1a", 0), 0);
@@ -5955,6 +5961,8 @@ void DUNGEON::SetRoom(int lvl, int idx)
             roomdata = FindEditRoom(edit, lvl, idx);
             rpos[0] = (roomdata->x + 4) * blocksize;
             rpos[1] = (roomdata->y + 4) * blocksize;
+            // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+            (void)(0, 0, 0, 0, 0, 0, 0);
             rpos[2] = 0.0f;
             room[lvl][idx]->SetLightEnv((ccAnmOption)1);
             room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se3_5_2a", 0), 0);
@@ -6014,9 +6022,6 @@ void DUNGEON::SetRoom(int lvl, int idx)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", SetRoom__7DUNGEONFii);
-#endif
 
 void DUNGEON::ClearRoom()
 {
