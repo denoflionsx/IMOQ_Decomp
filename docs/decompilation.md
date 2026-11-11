@@ -1426,6 +1426,16 @@ MWCC folds a run of consecutive equality tests in an `||` chain into one unsigne
 `fn == 36 || fn == 37 || fn == 38` compiles to `addiu v1, v0, -36; sltiu at, v1, 3`
 (`GtNewMenu`). An explicit `(unsigned)(fn - 36) <= 2` gives the same code but is not needed.
 
+`ccEff::Draw` reserves its packet through an inferred `zzGetWork` inline, as fade and
+shadow do; `dl` coalesces into the inline's result, giving retail's saved-register order
+and its `r2` record. Texture and CLUT uploads use `MakePacketLoadData`, and the locals
+follow the DWARF order. Only the depth-clip compare differs: retail loads
+`bboxClipMin[3]` before `s->m0[3][3]` and still branches with `c.lt.s`/`bc1t`.
+`ccMorpher::Modify`'s blend asm opens with `ldl $t0`; MWCC treats an `ldl`/`ldr`
+destination as an input (`+t`), so `$t0` stays live from function entry and no C value
+may use it, unlike retail. Its draft clears the tail quadword with an unsigned index and
+writes the failure flag in an `else` arm, as retail branches.
+
 ## Retail evidence
 
 The ELF contains DWARF 1, symbols, relocations, and `D:\usr\RpgUS\prog` paths.
