@@ -1609,6 +1609,12 @@ int ccBoss05::EntrySlave(int sn, int on)
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/boss05", lit2074_5EC260);
 
 #ifdef NON_MATCHING
+// Inferred accessor; the name is ours.
+static inline short AffectTypeOf(ccChar* c)
+{
+    return c->affectType;
+}
+
 // Shares damage, healing, and state transitions between the boss and both brothers.
 void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
 {
@@ -1620,7 +1626,7 @@ void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
     hp = br->HP;
     mhp = br->maxHP;
     p0 = br->affectParam[0];
-    atype = br->affectType;
+    atype = AffectTypeOf(br);
     switch (msg) {
     case 0:
         switch (atype) {
@@ -1669,7 +1675,7 @@ void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
                 ChangeAction(14, 2, 4);
             }
             else if (affectType == 1) {
-                ChangeAction((ccSys->count & 1) ? 1 : 2, 0, 4);
+                ChangeAction((unsigned char)((ccSys->count & 1) ? 1 : 2), 0, 4);
             }
             HP = hp;
             m_brotherP->HP = hp;
@@ -1701,22 +1707,25 @@ void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
             br->affectType = 0;
             cheatHP = 0;
             break;
-        case 21:
+        case 21: {
+            short shp = 6000;
+
             m_brotherP->SetBaseParam(ccGetBossParam(4), &param);
             m_brotherM->SetBaseParam(ccGetBossParam(4), &param);
-            HP = 6000;
-            maxHP = 6000;
+            HP = shp;
+            maxHP = shp;
             BossParamOf(this)->PP = -1;
             BossParamOf(this)->PPcount = 0;
             BossParamOf(m_brotherP)->PP = -1;
             BossParamOf(m_brotherM)->PP = -1;
             BossParamOf(m_brotherP)->PPcount = 0;
             BossParamOf(m_brotherM)->PPcount = 0;
-            m_brotherP->HP = 6000;
-            m_brotherM->HP = 6000;
-            m_brotherP->maxHP = 6000;
-            m_brotherM->maxHP = 6000;
+            m_brotherP->HP = shp;
+            m_brotherM->HP = shp;
+            m_brotherP->maxHP = shp;
+            m_brotherM->maxHP = shp;
             break;
+        }
         }
         break;
     case 1: {
@@ -1724,11 +1733,11 @@ void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
         ccBoss05Brother* p;
 
         sceVu0CopyVector(hitOffset, br->bodyHit.offset);
-        if (br == m_brotherP) {
-            p = m_brotherM;
+        if (br != m_brotherP) {
+            p = m_brotherP;
         }
         else {
-            p = m_brotherP;
+            p = m_brotherM;
         }
         p->m_bTransInvOffset = 1;
         sceVu0CopyVector(p->m_invOffset, hitOffset);
@@ -1798,6 +1807,7 @@ void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
         break;
     }
 }
+
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", SendMessage__8ccBoss05FP15ccBoss05Brotheri);
 #endif

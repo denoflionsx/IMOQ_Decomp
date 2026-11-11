@@ -606,7 +606,14 @@ inferred `TornadeAngleOf` reference accessor. This keeps the rotation call's
 large-offset load in its argument expression instead of sharing an address
 temporary with the later angle store. A value-returning accessor loads the angle
 ahead of the matrix arguments. Both compiler-only and placeholder bodies match;
-`SendMessage` remains guarded.
+`SendMessage` remains guarded. Its draft uses a value-returning `AffectTypeOf`
+accessor to preserve the signed-short load through the nested switch. Its dynamic
+`ChangeAction` argument narrows to `unsigned char`, as in `ccBoss::Affect`, and the
+other-brother selection follows retail's branch order. The recorded `shp` local
+supplies the six 6000-HP reset stores. Remaining differences include personality
+address sharing, flag-table constant placement and the fly-font float arguments.
+Enabling instruction scheduling changes the method broadly rather than resolving
+those offsets.
 
 Fellow's inferred `HPOf`, `SPOf`, parameter, condition, maximum-value, person,
 and character-ID accessors preserve the saved-register allocation in `Influence`.
