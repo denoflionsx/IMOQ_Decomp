@@ -3373,7 +3373,11 @@ point of use. The draft now has retail's length; register allocation remains.
 The shared scene-stream lookup copies the name into a 16-byte buffer, which
 gives `str0580` and `str0581` retail's frame size. `str0581` lists its frame
 cases as 1050, 1155, 2 and tests the event-object type with a one-case
-`switch`; that draft also has retail's length now. The event-object constructor
+`switch`; that draft also has retail's length now. With its control calls
+written out as in `str0001`, its shade loop gets retail's registers. Two
+differences remain: the `ccStrEffectCtrl` pointer and the noise controller's
+pointer take each other's spill slots, and the `Create` call loads its
+coordinate argument last instead of second. The event-object constructor
 reads the first record's name through its `table` parameter; reading it back
 through the member reloads the pointer where retail addresses the table.
 
