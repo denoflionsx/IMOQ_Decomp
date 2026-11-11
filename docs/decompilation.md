@@ -1923,12 +1923,10 @@ rational approximation's coefficients. The compensated large-input path
 truncates the square root's low twelve mantissa bits before computing its
 residual. The original Sun notice and float-conversion attribution remain.
 
-EE GCC 2.96 with R4000 assembler scheduling reproduces every instruction
-except the small-input floating comparison: the assembler encodes function
-code `0x3C` where retail uses `0x34`. As with `floorf`, R5900 scheduling fixes
-that encoding but removes retail FPU transfer delays; neither `-g` nor
-`-O0` restores them. The source remains an unlinked draft, with YAML assembly
-ownership and no linked source credit.
+EE GCC 2.96 with the `2.9-991111` assembler matches the complete function.
+That vendor assembler preserves the native FPU transfer delays and ordered
+`c.lt.s` encoding together. No C-body changes are needed; the complete unit
+links from C without assembly fallbacks or separate read-only data.
 
 
 `sdk/__ieee754_acosf.c` restores inverse cosine from typed m2c and the
