@@ -915,6 +915,7 @@ public:
     /* 0x5A8 */ ccFallElement* m_iceFall;
     /* 0x5B0 */ sceVu0FVECTOR m_tPos;
 
+    ccWaterSummonsElement(ccSkill* skillPtr, int level);
     ~ccWaterSummonsElement();
     void Main();
     void Level3();
