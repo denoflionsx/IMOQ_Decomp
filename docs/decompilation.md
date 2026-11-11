@@ -3158,7 +3158,8 @@ assembly fallback for `ccSndBgmCtrl`; `ccSndEvRequest` links with labeled
 owns its data and BSS.
 
 `ccSndBgmCtrl` sets `sqReadyFlag` once after its outer `switch`; the jump table sends
-cases 6 and 7 straight there. Its town-type, play-type and `dtBgm` tests are compare
+cases 6 and 7 straight there, and case 4 returns without it when the scene cannot be
+replaced. Its town-type, play-type and `dtBgm` tests are compare
 chains, so their cases are listed in the reverse of retail's test order. The draft
 differs only in case 2's registers, where the constants 3, 1 and 2 take the registers
 one place lower than retail's.
