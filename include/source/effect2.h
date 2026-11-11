@@ -262,6 +262,12 @@ public:
     /* 0x190 */ ccDrawElement* m_drawElmTbl[256];
     /* 0x590 */ int m_elmNum;
 
+    ccMoveElement()
+    {
+        for (int i = 0; i < 256; i++) {
+            m_drawElmTbl[i] = 0;
+        }
+    }
     ~ccMoveElement();
 
     void Main()
@@ -550,6 +556,7 @@ public:
     /* 0x5A0 */ ccSkill* m_skillPtr;
     /* 0x5B0 */ sceVu0FVECTOR m_tPos;
 
+    ccDarkUpheavalMngrElement(ccSkill* skillPtr, int level);
     ~ccDarkUpheavalMngrElement();
     void Main();
     ccEffectElement* _Entry(int s);

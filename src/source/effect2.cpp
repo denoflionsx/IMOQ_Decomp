@@ -52,6 +52,7 @@ static inline void SetFrameMatrix(ccCoord* c, sceVu0FMATRIX m)
 #include "source/menu.h"
 #include "source/menuwin.h"
 #include "source/skillparam.h"
+#include "system/libhit.h"
 
 // Particle generators for the skill effects; ffNum indexes effElementFFTbl.
 static ccParticleGeneratorParam effElementGeneratorTbl[13] = {
@@ -859,7 +860,35 @@ void ccSummonsSystemElement::Main()
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__22ccSummonsSystemElementFv);
 #endif
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__25ccDarkUpheavalMngrElementFP7ccSkilli);
+// Starts on the ground below the target when a floor is found there.
+ccDarkUpheavalMngrElement::ccDarkUpheavalMngrElement(ccSkill* skillPtr, int level)
+{
+    float tpos[4];
+    float tposP[4];
+    float ep[4];
+    float epP[4];
+
+    m_skillPtr = skillPtr;
+    m_level = level;
+    m_target = skillPtr->target;
+    m_attr = skillPtr->param->type & 0xFC;
+    sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
+    sceVu0CopyVector(tpos, skillPtr->tPos);
+    ccTransPosW2P(tposP, tpos);
+    sceVu0CopyVector(epP, tposP);
+    epP[2] -= 500.0f;
+    ccTransPosP2W(ep, epP);
+    if (ccHitCheckLM2(tpos, ep, 0x20000000) != -1.0f) {
+        sceVu0CopyVector(m_pos, ep);
+        sceVu0CopyVector(m_sp, ep);
+        sceVu0CopyVector(m_ep, ep);
+    }
+    else {
+        sceVu0CopyVector(m_pos, tpos);
+        sceVu0CopyVector(m_sp, tpos);
+        sceVu0CopyVector(m_ep, tpos);
+    }
+}
 ccDarkUpheavalMngrElement::~ccDarkUpheavalMngrElement()
 {
 }
