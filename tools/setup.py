@@ -46,6 +46,25 @@ GCC_TOOLCHAINS = {
         'compiler_hash': '9c86999a19f906edc86a05ed6c5ae5efcb49977d3deee8ca11a8022571d424a6',
         'cpp_hash': 'b8aea7e60c9aaedc688e1eb27724ed01a7419cc931a287ba157dfd4b037781fa',
     },
+    '2.9-dtls13010': {
+        'cpp_defines': ['__GNUC__=2', '__GNUC_MINOR__=9'],
+        'root': 'tools/toolchain/ee-gcc2.9-dtls13010',
+        'assembler': 'tools/toolchain/ee-gcc2.9-dtls13010/ee/bin/as',
+        'assembler_hash': '8690a5090a0c8f2ccb8e6ebe9d60131ed1f2214ab22962758a90fc4abcbeebbf',
+        'compiler': 'tools/toolchain/ee-gcc2.9-dtls13010/lib/gcc-lib/ee/2.9-ee-991111-01/cc1',
+        'compiler_hash': 'eb3608a32d9dfe42a033435d890c604095dff4ee8bb49c6c84e839fb82fa40d0',
+        'cpp': 'tools/toolchain/ee-gcc2.9-dtls13010/lib/gcc-lib/ee/2.9-ee-991111-01/cpp',
+        'cpp_hash': 'eb3608a32d9dfe42a033435d890c604095dff4ee8bb49c6c84e839fb82fa40d0',
+        'url': 'https://github.com/decompme/compilers/releases/download/compilers/ee-gcc2.9-991111-01-dtls13010.tar.gz',
+        'archive_hash': '3ab52a7ea962100f2a7df3e04d3e7a758aad669eb365251682e769b755d9d586',
+        'support_hashes': {
+            'ee/bin/as.bin': 'cb909465e826106e8ad11f11bb201476a0b64a5012829cd2a440ca3eaf732a03',
+            'lib/gcc-lib/ee/2.9-ee-991111-01/cc1.bin': '67ccdce560770320a438d3a90d3bf1c3f5af7df27820dfb4b616b24840fa6c55',
+            'lib/gcc-lib/ee/2.9-ee-991111-01/cpp.bin': 'e71400405b2aa36f2dfb345d323e3bf9afab29091d567f5df5c1173dac98f822',
+            'lib/ld-2.3.6.so': 'd5a16aee4a04db7fa27a5c071a0bef62002ee679bf5ecce51e383003cf840fd8',
+            'lib/libc.so.6': '7b091aee7173e3a7cbddc6630fa6b0d0106944b5618b0b27c2c058ea9c3d92eb',
+        },
+    },
 }
 LINKER = 'tools/toolchain/mwldps2-2.4-001213/mwldps2.exe'
 LINKER_URL = 'https://github.com/decompme/compilers/releases/download/compilers/mwcps2-2.4-001213.tar.gz'
@@ -118,6 +137,7 @@ def main():
                 raise ValueError(f'{label} executable checksum mismatch')
     for version, profile in GCC_TOOLCHAINS.items():
         gcc_tools = tuple((profile[tool], profile[tool + '_hash']) for tool in ('compiler', 'cpp', 'assembler'))
+        gcc_tools += tuple((Path(profile['root'], path), expected) for path, expected in profile.get('support_hashes', {}).items())
         if not all(file_matches(Path(path), expected) for path, expected in gcc_tools):
             print(f'Downloading EE GCC {version}...')
             data = download(profile['url'], profile['archive_hash'])

@@ -5,7 +5,7 @@
 typedef void (*PutcharFn)(int c);
 
 static char linebuf[128];
-static int count __attribute__((section(".data"))) = 0;
+static int count __attribute__((section(".data"), aligned(8))) = 0;
 
 static void serialPutchar(int c);
 static PutcharFn _putchar = serialPutchar;

@@ -107,7 +107,7 @@ segments:
   - [0x1a6e0, c, sdk/topThread]
   - [0x1aa40, c, sdk/sceDeci2Open]
   - [0x1ac20, c, sdk/QueueInit]
-  - [0x1b140, asm, sdk/kputchar]
+  - [0x1b140, c, sdk/kputchar]
   - [0x1bab8, asm, sdk/_set_sreg]
   - [0x1c200, asm, sdk/sceSifInitRpc]
   - [0x1d160, asm, sdk/_sceFsIobSemaMK]
@@ -316,7 +316,7 @@ segments:
   - [0x1f77d8, data, sdk/alarm_payload]
   - [0x1f7f40, .data, sdk/QueryIntrContext]
   - [0x1f7f80, .data, sdk/topThread]
-  - [0x1f7f88, data, sdk/kputchar]
+  - [0x1f7f88, .data, sdk/kputchar]
   - [0x1f7f90, data, sdk/_set_sreg]
   - [0x1f7f98, data, sdk/sceSifInitRpc]
   - [0x1f7fa0, data, sdk/_sceFsIobSemaMK]
@@ -399,7 +399,7 @@ segments:
   - [0x248f58, .rodata, sdk/_initSeqAgain]
   - [0x2490a0, .rodata, sdk/topThread]
   - [0x2490c8, .rodata, sdk/QueueInit]
-  - [0x249140, rodata, sdk/kputchar]
+  - [0x249140, .rodata, sdk/kputchar]
   - [0x2492a0, rodata, sdk/_sceFsIobSemaMK]
   - [0x249310, .rodata, sdk/_lf_bind]
   - [0x249320, rodata, sdk/sceSifResetIop]
@@ -886,7 +886,7 @@ segments:
   - {start: 0x278880, type: .bss, vram: 0x379e00, name: sdk/topThread}
   - {start: 0x278880, type: .bss, vram: 0x37a610, name: sdk/sceDeci2Open}
   - {start: 0x278880, type: .bss, vram: 0x37a640, name: sdk/QueueInit}
-  - {start: 0x278880, type: bss, vram: 0x37aa00, name: sdk/kputchar}
+  - {start: 0x278880, type: .bss, vram: 0x37aa00, name: sdk/kputchar}
   - {start: 0x278880, type: bss, vram: 0x37aa80, name: sdk/_set_sreg}
   - {start: 0x278880, type: bss, vram: 0x37ad00, name: sdk/sceSifInitRpc}
   - {start: 0x278880, type: bss, vram: 0x37c540, name: sdk/_sceFsIobSemaMK}

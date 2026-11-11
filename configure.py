@@ -278,7 +278,7 @@ GCC_AS_VERSIONS = {
     'sdk/quorem': '2.9',
     'sdk/__kernel_rem_pio2': '2.9',
     'sdk/CB_DelayTh': '2.96',
-    'sdk/kputchar': '2.96',
+    'sdk/kputchar': '2.9-dtls13010',
     'sdk/_Balloc': '2.9',
     'sdk/__ieee754_rem_pio2': '2.9',
     'sdk/atan': '2.9',

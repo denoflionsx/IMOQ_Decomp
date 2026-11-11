@@ -14,8 +14,9 @@ python tools/setup.py
 
 Setup verifies installed downloads and preserves unchanged extracted files.
 It installs MWCC 3.0 / 3.0.1 and EE GCC 2.96-ee-001003-1 / 2.9-ee-991111-01; source units
-select their compiler in `configure.py`. The C++ runtime uses MWCC 3.0; game units
-use 3.0.1. GCC profiles include their matching EE assembler; `GCC_AS_VERSIONS`
+select their compiler in `configure.py`. Setup also pins the DTL-S13010 SDK's
+2.9-ee-991111 assembler and its bundled Linux runtime for `kputchar`. The C++
+runtime uses MWCC 3.0; game units use 3.0.1. GCC profiles include their matching EE assembler; `GCC_AS_VERSIONS`
 can select another pinned assembler independently.
 
 Under WSL, keep the checkout on the Linux filesystem for faster linking and

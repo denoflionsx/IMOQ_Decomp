@@ -2548,14 +2548,19 @@ that surprising conversion is present in retail. Analysis uses 64-bit
 bit-pattern prototypes for software-double helpers; production uses C
 math expressions and the ordinary float-to-double conversion.
 
-EE GCC 2.9 with assembler 2.96 reproduces six routines exactly. The
-floating helper differs only at private literal references. `_printf`
-still lacks the retail floating-compare hazard NOP and its consequent
-alignment NOP. Assembler 2.9 restores those NOPs but changes scheduling
-in `kputchar` and `ftoi`; the R4000 assembler profile rejects the unit's
-EE multiply and conditional moves. No forced NOP, fixed floating-point
-register, or instruction rewrite was retained. The entire unit remains
-an unlinked C draft and earns no linked source credit.
+EE GCC 2.9 with the DTL-S13010 SDK's 2.9-ee-991111 assembler reproduces
+all eight routines. This assembler preserves the floating-compare hazard NOP
+and the resulting branch alignment while filling the UART store and integer
+conversion return delay slots. The previously pinned 2.9 assembler leaves those
+return slots empty; assembler 2.96 omits the floating-compare delay. The source
+needs no instruction padding or scheduling assembly.
+
+`GCC_AS_VERSIONS` selects the separately pinned `2.9-dtls13010` archive for this
+unit. Setup checks the archive, executable wrappers, binaries, and bundled Linux
+loader/runtime; the build wrapper also checks those runtime files. Compiled data
+owns the relocatable output-sink pointer and count; the first data object keeps
+the eight-byte boundary observed between SDK units. It also owns the floating
+constants, format strings and switch table, and the 128-byte BSS line buffer.
 
 
 `sdk/CB_DelayTh.c` reconstructs all twenty-one libcdvd core routines

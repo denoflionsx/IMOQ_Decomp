@@ -29,6 +29,10 @@ def main():
         path, expected = selected[tool], selected[tool + '_hash']
         if not file_matches(Path(path), expected):
             parser.exit(1, 'EE GCC checksum mismatch; run tools/setup.py\n')
+    for selected in (profile, assembler_profile):
+        for path, expected in selected.get('support_hashes', {}).items():
+            if not file_matches(Path(selected['root'], path), expected):
+                parser.exit(1, 'EE GCC runtime checksum mismatch; run tools/setup.py\n')
     flags = args.flags[1:] if args.flags[:1] == ['--'] else args.flags
     for output in (args.output, args.raw):
         output.parent.mkdir(parents=True, exist_ok=True)
