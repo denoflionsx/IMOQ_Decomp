@@ -4557,8 +4557,8 @@ void ccBossEffCinemaFade::Draw()
         }
         break;
     case 2:
-        flg = 1;
         CineMode = 3;
+        flg = 1;
         scfade[0].EntryFlash(flg, Color, 0.0f, tempDat.TopY, 512.0f, CinemaHight);
         scfade[1].EntryFlash(flg, Color, 0.0f, tempDat.BotY, 512.0f, CinemaHight);
         break;
