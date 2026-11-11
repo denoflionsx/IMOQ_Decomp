@@ -326,6 +326,8 @@ public:
 
     ccEnergyGrowElement(float* gp, float* vp, float* rp, float* fp, int type);
     ~ccEnergyGrowElement();
+    void Draw();
+    void _Entry(int n);
 
     void Main()
     {
