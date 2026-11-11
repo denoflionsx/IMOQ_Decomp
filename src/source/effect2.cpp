@@ -1807,7 +1807,13 @@ void ccMagicCircleElement::Draw()
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__20ccMagicCircleElementFv);
 #endif
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__18ccLightBallElementFv);
+ccLightBallElement::~ccLightBallElement()
+{
+    if (m_gpBall) {
+        m_gpBall->pauseFlag = 0;
+        m_gpBall->ParticleKill();
+    }
+}
 #ifdef NON_MATCHING
 // Only register coloring around the generator setup differs.
 void ccLightBallElement::Init(float* pos, short attr)
@@ -2505,7 +2511,75 @@ ccSoilUpheavalElement::ccSoilUpheavalElement(int type)
     m_rock.Init((ccClumpChunk*)ccsc->GetChunkAdrsF(nameTbl[type], 0));
     SetFade(0.0f, 1.0f, 8.0f);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__21ccSoilUpheavalElementFv);
+// The rock bursts out of the ground, settles, waits, then fades away.
+void ccSoilUpheavalElement::Draw()
+{
+    ccClump* rock = &m_rock;
+    int LIFTUP = 14;
+    int STOP = 17;
+    int WAIT = 27;
+    int cnt;
+    float offset[4];
+    float speed[4];
+    float spP[4];
+
+    cnt = m_count++;
+    rock->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
+    rock->SetTransparency(m_transparency);
+    rock->Draw();
+    sceVu0CopyVector(offset, m_offset);
+    sceVu0CopyVector(speed, m_speed);
+    if (cnt == 0) {
+        offset[2] = -1170.0f;
+        speed[0] = 100.0f;
+    }
+    else if (cnt < LIFTUP) {
+        speed[0] += -1.1f;
+        offset[2] += speed[0];
+    }
+    else if (cnt < STOP) {
+        speed[0] = -0.5f * speed[0];
+        offset[2] += speed[0];
+    }
+    else if (cnt < WAIT) {
+        speed[0] = -10.0f;
+    }
+    else {
+        offset[2] += speed[0];
+    }
+    sceVu0CopyVector(m_offset, offset);
+    sceVu0CopyVector(m_speed, speed);
+    ccTransPosW2P(spP, m_sp);
+    sceVu0AddVector(spP, spP, offset);
+    ccTransPosP2W(m_pos, spP);
+    switch (m_proccess) {
+    case 0:
+        if (cnt < LIFTUP) {
+            AnimateFade();
+        }
+        else {
+            float r[4];
+
+            ClearVector(r);
+            r[0] = DEG2RAD(-0x4000);
+            r[2] = ccRandF(3.1415927f);
+            effUpheavalFragment(m_pos, r, 40.0f, 2, 0);
+            effRadiateSomething2(m_pos, r, 45.0f, m_attr, 4);
+            ClearVector(r);
+            r[0] = DEG2RAD(-0x4000);
+            effUpheavalFlash(m_pos, r, 40.0f, 6, 0);
+            effSummonRingElement(m_sp, m_dirc, 0xCA);
+            SetFade(1.0f, 0.0f, 10.0f);
+            m_proccess++;
+        }
+        break;
+    case 1:
+        if (cnt > WAIT && AnimateFade()) {
+            m_delFlag = 1;
+        }
+        break;
+    }
+}
 #ifdef NON_MATCHING
 // Needs ccTreeSummonsElement's constructor in C to share its "CMP_x401b_1" literal.
 ccTreeUpheavalElement::ccTreeUpheavalElement(int type)
@@ -2787,7 +2861,10 @@ ccEnergyGrowElement::ccEnergyGrowElement(float* gp, float* vp, float* rp, float*
     m_energy.SetPrim(m_energy.GetPrim() & ~0x20);
     m_energy.scaleX = m_energy.scaleY = 5.0f;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__19ccEnergyGrowElementFv);
+ccEnergyGrowElement::~ccEnergyGrowElement()
+{
+    delete[] m_energyTbl;
+}
 // Each particle fades in, holds, then fades out while rising; new ones keep spawning while the element lives.
 void ccEnergyGrowElement::Draw()
 {
@@ -3032,7 +3109,22 @@ ccTornadeElement::ccTornadeElement(ccSkill* skillPtr, int level)
     }
     ClearVector(m_offsets[3]);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__16ccTornadeElementFv);
+void ccTornadeElement::Main()
+{
+    if (ccSkillEntryCheck(m_skillPtr)) {
+        sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
+        if (!ccCheckTarget(m_skillPtr->creator)) {
+            m_delFlag = 1;
+            return;
+        }
+    }
+    if (m_level == 3) {
+        _Level3();
+    }
+    else {
+        _Level4();
+    }
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7533);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7534);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7559);
@@ -3174,7 +3266,11 @@ ccEffectElement* ccSkillTornadeElementsGenerate(ccSkill* skillPtr, int level)
     }
     return eff;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__20ccThunderBoltElementFv);
+ccThunderBoltElement::~ccThunderBoltElement()
+{
+    delete EffCmp;
+    delete[] m_thunderTbl;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__20ccThunderBoltElementFPfifiP16ccEffThunderData);
 void ccThunderBoltElement::UnitPoint()
 {
@@ -3345,8 +3441,3 @@ ccEffectElement* effResistantShield(ccChar* ch, int type, float* scale)
     }
     return eff;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__20ccThunderBoltElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__16ccTornadeElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__19ccEnergyGrowElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__21ccSoilUpheavalElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__18ccLightBallElementFv);
