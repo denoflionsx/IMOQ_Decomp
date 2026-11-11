@@ -733,14 +733,12 @@ void ccEntryObj::deleteCmnd(int flg)
         cmndFlag = flg != 0;
     }
 }
-#ifdef NON_MATCHING
-// Instructions match apart from frame offsets: retail keeps the five conversion buffers at the bottom of the frame and
-// ccsName, bossFileList and the inner ccsName above them; MWCC places a caller's arrays below its inlines' buffers.
 void ccEntryCtrl::initEntryCCS()
 {
     ccEntry* ent;
     int i;
-    char ccsName[30];
+    // FAKEMATCH: the alignment lays both name buffers out with the small objects, above the inlined buffers as retail does.
+    char ccsName[30] __attribute__((aligned(8)));
 
     for (i = 0; i < 0x12F; i++) {
         ent = &enemyTbl[i].entry;
@@ -752,7 +750,8 @@ void ccEntryCtrl::initEntryCCS()
             ccFileList bossFileList = { 13, "EUGX.CCS" };
             ctype = enemyTbl[i].param.base.type;
             if (ctype == 0x40) {
-                char ccsName[30];
+                // FAKEMATCH: aligned like the outer buffer for retail's frame layout.
+                char ccsName[30] __attribute__((aligned(8)));
 
                 bossFileList.category = ent->fileList.category;
                 ccGetNameBossCCS(ent->fileList.name, bossFileList.name);
@@ -777,11 +776,6 @@ void ccEntryCtrl::initEntryCCS()
         }
     }
 }
-#else
-// The assembly fallback's bossFileList initializer; the draft above emits it as a compiler literal.
-ccFileList lit1781_3781B0 = { 13, "EUGX.CCS" };
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", initEntryCCS__11ccEntryCtrlFv);
-#endif
 void ccEntryCtrl::deleteEventEntry(ccEntryParam* ep)
 {
     switch (ep->entRoot) {
