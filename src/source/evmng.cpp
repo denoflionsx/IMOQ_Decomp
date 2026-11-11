@@ -3388,11 +3388,11 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             break;
         }
         case 0x28: {
+            ccEvCamz* lzp;
+            sceVu0FVECTOR lvec;
             ccEvCamzSet* eos = (ccEvCamzSet*)eot;
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
-                ccEvCamz* lzp;
-                sceVu0FVECTOR lvec;
                 lzp = &cam.zcam[0];
                 lzp->ctrlType = 8;
                 lzp->spdType = 0;
@@ -3425,11 +3425,11 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             break;
         }
         case 0x29: {
+            ccEvCamz* lzp;
+            sceVu0FVECTOR lvec;
             ccEvCamzChg* eos = (ccEvCamzChg*)eot;
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
-                ccEvCamz* lzp;
-                sceVu0FVECTOR lvec;
                 lzp = &cam.zcam[0];
                 lzp->ctrlType = 8;
                 lzp->rate = eos->vpRate;
@@ -3464,10 +3464,10 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             break;
         }
         case 0x2a: {
+            ccEvCamz* lzp;
             ccEvCamzType* eos = (ccEvCamzType*)eot;
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
-                ccEvCamz* lzp;
                 lzp = &cam.zcam[0];
                 lzp->spdType = eos->vsType;
                 lzp = &cam.zcam[1];
@@ -3476,14 +3476,14 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             break;
         }
         case 0x2b: {
+            ccEvCamz* lzp;
+            sceVu0FVECTOR lvec;
             ccEvCamzInpSet* eos = (ccEvCamzInpSet*)eot;
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
-                ccEvCamz* lzp;
                 if (eos->num > 16) {
                     eos->num = 16;
                 }
-                sceVu0FVECTOR lvec;
                 lvec[0] = 10.0f * eos->v0;
                 lvec[1] = 10.0f * eos->v1;
                 lvec[2] = 10.0f * eos->v2;
@@ -3500,10 +3500,10 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             break;
         }
         case 0x2c: {
+            ccEvCamz* lzp;
             ccEvCamzInpChg* eos = (ccEvCamzInpChg*)eot;
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
-                ccEvCamz* lzp;
                 if (eos->num > 16) {
                     eos->num = 16;
                 }
