@@ -4072,8 +4072,6 @@ ccMagicCircleElement::~ccMagicCircleElement()
 {
     delete m_cmpCircle;
 }
-#ifdef NON_MATCHING
-// Only the fade half's float registers differ.
 // Grows and fades toward their limits, counting each finished ramp in m_status.
 void ccMagicCircleElement::Draw()
 {
@@ -4100,8 +4098,9 @@ void ccMagicCircleElement::Draw()
         m_scale[0] = m_scale[1] = m_scale[2] = s;
     }
     if (m_fadeSpd != 0.0f) {
-        float t = m_transparency + m_fadeSpd;
+        float t = m_transparency;
 
+        t += m_fadeSpd;
         if (m_fadeSpd > 0.0f) {
             if (t >= m_fadeLimit) {
                 t = m_fadeLimit;
@@ -4117,9 +4116,6 @@ void ccMagicCircleElement::Draw()
         m_transparency = t;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__20ccMagicCircleElementFv);
-#endif
 ccLightBallElement::~ccLightBallElement()
 {
     if (m_gpBall) {
