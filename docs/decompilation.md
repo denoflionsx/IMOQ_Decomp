@@ -1793,11 +1793,11 @@ Retail omits the general NaN branch. Exact hexadecimal values recover all
 nineteen table entries and the two scalar constants. `-fno-builtin` preserves
 the `fabsf` call.
 
-With the GCC 2.9 EE assembler, two FPU-transfer NOPs and the resulting branch
-alignment differ. R4000 scheduling retains those delays but changes the compare
-encoding and indexed-address expansion; the GCC 2.96 assembler also expands
-those indexed loads differently. No generated instructions are patched. YAML
-and all constants remain assembly, and the draft earns no linked source credit.
+The pinned `2.9-991111` assembler preserves both FPU-transfer delays,
+the consequent branch alignment, EE compare encoding, and indexed-address
+expansion. The complete function matches with EE GCC 2.96. Read-only data owns
+all 84 constant bytes, with the retail ELF's local `atanhi`, `atanlo`, `aT`,
+`one`, and `huge` names restored. No assembly fallbacks remain.
 
 
 `sdk/sceSdRemoteInit.c` is an unlinked EE GCC 2.9 draft of four sound RPC
