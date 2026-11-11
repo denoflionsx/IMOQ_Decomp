@@ -1,5 +1,4 @@
 #include "sifrpc.h"
-#include "include_asm.h"
 
 typedef struct {
     /* 0x00 bit 0 */ unsigned long psize : 8;
@@ -78,7 +77,6 @@ int sceSifSyncIop(void)
     return 0;
 }
 
-#ifdef NON_MATCHING
 int sceSifRebootIop(const char* img)
 {
     const char* prefix = "rom0:UDNL ";
@@ -89,7 +87,8 @@ int sceSifRebootIop(const char* img)
     while (*end) {
         end++;
     }
-    if ((unsigned int)(end - img) + sizeof("rom0:UDNL ") > sizeof(args)) {
+    // FAKEMATCH: associate the address-distance sum to preserve retail's loop-exit calculation.
+    if ((unsigned int)end + sizeof("rom0:UDNL ") - (unsigned int)img > sizeof(args)) {
         scePrintf("too long parameter '%s'\n", img);
         return 0;
     }
@@ -105,7 +104,3 @@ int sceSifRebootIop(const char* img)
     *out = 0;
     return sceSifResetIop(args, 0);
 }
-
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/sceSifResetIop", sceSifRebootIop);
-#endif

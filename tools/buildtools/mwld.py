@@ -31,9 +31,13 @@ def read_symbols(path):
 
 
 def unused_sections(path):
-    """GNU as emits empty .text/.data/.bss sections that the layout never places."""
+    """Assemblers emit empty .text/.data/.bss sections that the layout never places."""
     elf = read_elf(path.read_bytes())
     used = {s['st_shndx'] for _, s in symbols(elf) if s['st_info']['type'] != 'STT_SECTION'}
+    for section in elf.iter_sections():
+        if section['sh_type'] in ('SHT_REL', 'SHT_RELA'):
+            symtab = elf.get_section(section['sh_link'])
+            used.update(symtab.get_symbol(rel['r_info_sym'])['st_shndx'] for rel in section.iter_relocations())
     return [s.name for i, s in enumerate(elf.iter_sections())
             if s.name in PLACED and s['sh_size'] == 0 and i not in used]
 
@@ -64,8 +68,10 @@ def stage(manifest, directory):
     for obj in objects:
         source, staged = Path(obj['path']), directory / obj['name']
         shutil.copyfile(source, staged)
+        drop = unused_sections(staged)
         if obj['path'].startswith('build/asm/') or obj['path'].endswith('.s.o'):
-            drop = [*GNU_ONLY, *unused_sections(staged)]
+            drop = [*GNU_ONLY, *drop]
+        if drop:
             objcopy(staged, [argument for name in drop for argument in ('--remove-section', name)],
                     multidefs=multidefs[obj['target']])
         exports, undefined = read_symbols(staged)

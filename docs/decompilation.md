@@ -1828,20 +1828,27 @@ An FPU-transfer delay and exponent-instruction ordering remain unresolved. YAML
 and the signed-zero table remain assembly. The Sun notice and Ian Lance Taylor
 conversion attribution are retained.
 
-`sdk/sceSifResetIop.c` links the IOP reset and two status queries from C
-with EE GCC 2.9; `sceSifRebootIop` retains an assembly fallback and a
-`NON_MATCHING` draft whose length-scan structure still differs. Typed m2c
-supplies the reset packet, DMA descriptor, register handshake, status queries,
-and reboot command construction. The packet model covers only the known
+`sdk/sceSifResetIop.c` links the IOP reset, two status queries, and reboot
+command builder from C with EE GCC 2.9. Typed m2c supplies the reset packet,
+DMA descriptor, register handshake, status queries, and reboot command construction. The packet model covers only the known
 `0x68`-byte prefix; the larger BSS allocation and its following region remain
 assembly. Its explicit assembler-safe reference avoids binding to another SDK
 member's `rdata`. The reset copy is counted and does not append a NUL. Reboot
 reserves space for `rom0:UDNL ` and the terminator, so its 80-byte command
 accepts image arguments up to 69 bytes. The three low-level functions match in
-compiler-only and placeholder comparisons. Diagnostic objects restore
-assembler-safe data spellings through the reference symbol-name tables; raw
-objects and the combined link object retain the relocatable BSS reference.
-Reboot's literal pool stays with its fallback.
+compiler-only and placeholder comparisons. Reboot's capacity expression adds
+the prefix size to the scan-end address before subtracting the original
+address. This unsigned address-distance association keeps the invariant
+subtraction before the scan and retains both loop exits; the usual
+`(end - img) + size` form moves the addition after the loop. The expression
+is labeled `FAKEMATCH` because the original spelling is unknown. Reboot's
+compiler-only comparison is exact and owns the compiled prefix and error
+message. The reset function's comparison retains only the `rdata` versus
+`rdata_37DD00` symbol-name difference; the link preserves the relocatable
+reference to its assembly-owned BSS, and all image hashes pass. No function
+fallbacks remain. Link staging removes unused empty sections from compiler
+objects as well as assembly objects: the now-complete unit otherwise leaves
+an empty `.bss` section that MWLD rejects. Raw objects remain untouched.
 
 `sdk/sceResetttyinit.c` restores sixteen terminal, VSync, heap-growth, and
 syscall-shim functions. Typed m2c recovers lazy TTY initialization, supported
