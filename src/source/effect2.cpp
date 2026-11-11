@@ -67,6 +67,12 @@ inline void PauseGenerator(ccParticleGenerator* gp)
     gp->pauseFlag = 1;
 }
 
+// Inferred inline API; the name is ours.
+inline void EnableGeneratorSync(ccParticleGenerator* gp)
+{
+    gp->gSyncFlag = 1;
+}
+
 // Copies a matrix into a frame and marks it for recalculation. The name is ours.
 static inline void SetFrameMatrix(ccCoord* c, sceVu0FMATRIX m)
 {
@@ -4241,11 +4247,6 @@ void ccDarkHandElement::Draw()
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__17ccDarkHandElementFv);
 #endif
-#ifndef NON_MATCHING
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5409);
-#endif
-#ifdef NON_MATCHING
-// Only register coloring around the generator setup differs.
 ccDarkBallElement::ccDarkBallElement()
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
@@ -4261,7 +4262,7 @@ ccDarkBallElement::ccDarkBallElement()
     m_gpConv = new ccParticleGenerator(gen, ff, ++ff, 0, 0);
     SetGeneratorPos(m_gpConv, m_pos);
     m_gpConv->distSW = 0;
-    m_gpConv->gSyncFlag = 1;
+    EnableGeneratorSync(m_gpConv);
     SetSyncPos(m_gpConv, m_pos);
     startParticleGenerator(m_gpConv);
     m_gpConv->pauseFlag = 1;
@@ -4271,14 +4272,11 @@ ccDarkBallElement::ccDarkBallElement()
     SetGeneratorPos(m_gpStar, m_pos);
     m_gpStar->distSW = 0;
     m_gpStar->pTexMod = texTbl[0];
-    m_gpStar->gSyncFlag = 1;
+    EnableGeneratorSync(m_gpStar);
     SetSyncPos(m_gpStar, m_pos);
     startParticleGenerator(m_gpStar);
     m_gpStar->pauseFlag = 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__17ccDarkBallElementFv);
-#endif
 ccDarkBallElement::~ccDarkBallElement()
 {
     delete m_effDark;
