@@ -261,6 +261,7 @@ public:
     /* 0x23C */ float m_fadeOut;
     /* 0x240 */ float m_fadeRnd;
 
+    ccEnergyGrowElement(float* gp, float* vp, float* rp, float* fp, int type);
     ~ccEnergyGrowElement();
 
     void Main()
