@@ -65,6 +65,7 @@ static inline void SetFrameMatrix(ccCoord* c, sceVu0FMATRIX m)
 #include "source/skillparam.h"
 #include "system/libhit.h"
 #include "system/fade.h"
+#include "system/system.h"
 
 // Particle generators for the skill effects; ffNum indexes effElementFFTbl.
 static ccParticleGeneratorParam effElementGeneratorTbl[13] = {
@@ -2823,7 +2824,147 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__Q222ccGoblinSummonsEle
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__Q222ccGoblinSummonsElement6STAR_TFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__22ccGoblinSummonsElementFv);
 #endif
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__22ccGoblinSummonsElementFv);
+// Inferred inline API; the name is ours. Like BezierPoint, but takes world points and evaluates the curve in screen space.
+static inline void BezierPointW(float* out, float* p0, float* p1, float* p2, float* p3, float t)
+{
+    float b[4];
+    float mat[4][4];
+    float it = 1.0f - t;
+    float it2 = it * it;
+    float t2 = t * t;
+
+    b[0] = it2 * it;
+    b[1] = 3.0f * it2 * t;
+    b[2] = 3.0f * it * t2;
+    b[3] = t * t2;
+    ccTransPosW2P(mat[0], p0);
+    ccTransPosW2P(mat[1], p1);
+    ccTransPosW2P(mat[2], p2);
+    ccTransPosW2P(mat[3], p3);
+    sceVu0ApplyMatrix(out, mat, b);
+    ccTransPosP2W(out, out);
+    out[3] = 1.0f;
+}
+
+// Level 3 drops stars onto the target; level 4 swings goblins along their curves and explodes them on arrival.
+void ccGoblinSummonsElement::Main()
+{
+    int allEnd = 1;
+    ccStarElement* elm;
+    STAR_T* star;
+    int i;
+    float v[4];
+    ELEMENT_T* elements;
+    float np[4];
+    float npP[4];
+    float posP[4];
+    float splineTime;
+    ccSkill* skillPtr;
+    float genPosP[4];
+
+    switch (m_level) {
+    case 3:
+        star = m_starTbl;
+        for (i = 0; i < 8; star++, i++) {
+            if (star->elm.m_delFlag) {
+                continue;
+            }
+            switch (star->status) {
+            case 0:
+                if (star->interval-- < 0) {
+                    star->status++;
+                    ccSeOn3D(0x4B, star->elm.m_pos);
+                }
+                break;
+            case 1:
+                elm = &star->elm;
+                elm->Main();
+                elm->AnimateFade();
+                sceVu0AddVector(elm->m_pos, elm->m_pos, elm->m_speed);
+                sceVu0AddVector(elm->m_speed, elm->m_speed, elm->ccEffectElement::m_accel);
+                if (elm->m_speed[2] < -200.0f) {
+                    elm->m_speed[2] = -200.0f;
+                }
+                if (elm->m_pos[2] <= elm->m_ep[2]) {
+                    elm->m_delFlag = 1;
+                    elm->m_gpTail->pauseFlag = 1;
+                    ClearVector(v);
+                    effExplode3(elm->m_ep, v, 1.5f, -1);
+                    effSkillBreakSE(m_pos, 16);
+                    v[0] = DEG2RAD(-0x4000);
+                    v[2] = ccRandF(3.1415927f);
+                    effRadiateSomething2(elm->m_ep, v, 45.0f, -1, 16);
+                    star->status++;
+                }
+                break;
+            }
+            allEnd = 0;
+        }
+        if (allEnd) {
+            if (ccSkillEntryCheck(m_skillPtr)) {
+                SkillDamage(m_skillPtr);
+            }
+            m_delFlag = 1;
+        }
+        break;
+    case 4: {
+        int i;
+        float spd[4];
+        float dirc[4];
+        short tex;
+        ccEffectElement* eff;
+
+        elements = m_elements;
+        skillPtr = m_skillPtr;
+        sceVu0CopyVector(genPosP, m_genPosP);
+        for (i = 0; i < 8; elements++, i++) {
+            if (!elements->status) {
+                continue;
+            }
+            BezierPointW(npP, genPosP, elements->cpP[0], elements->cpP[1], elements->epP, elements->splineTime);
+            ccTransPosW2P(posP, elements->pos);
+            ccTransPosP2W(np, npP);
+            splineTime = elements->splineTime;
+            splineTime += elements->splineSpd;
+            if (splineTime >= 1.0f) {
+                tex = abs(ccSys->count & 7);
+                ClearVector(spd);
+                ClearVector(dirc);
+                elements->status = 0;
+                if (i & 1) {
+                    eff = effExplode3(elements->ep, spd, 2.0f, -1);
+                    if (eff) {
+                        eff->SetScaleAnm(1.0f, 3.0f, 15.0f);
+                    }
+                }
+                if (checkCameraShakeRange(m_tPos)) {
+                    ccMenu->menuNoiz->SetNoizBs(20);
+                    cameraShake(2, 2, 20, 2);
+                }
+                dirc[0] = DEG2RAD(-0x4000);
+                effSkillBreakSE(skillPtr->tPos, 16);
+            }
+            elements->splineTime = splineTime;
+            sceVu0CopyVector(elements->pos, np);
+            sceVu0CopyVector(elements->star.m_pos, np);
+            elements->star.Main();
+            allEnd = 0;
+        }
+        if (m_count++ < 60) {
+            if (m_count & 0x1F) {
+                _EntryElement(3);
+            }
+        }
+        else if (allEnd) {
+            if (ccSkillEntryCheck(m_skillPtr)) {
+                SkillDamage(m_skillPtr);
+            }
+            m_delFlag = 1;
+        }
+        break;
+    }
+    }
+}
 // Releases up to n star trails from the gate toward random points around the end point.
 void ccGoblinSummonsElement::_EntryElement(int n)
 {
