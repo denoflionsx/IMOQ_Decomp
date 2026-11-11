@@ -3745,6 +3745,25 @@ tested as a bare call the result is a short temporary and the pointer gets
 is set through an inferred inline, `ccSetEntryExist`, that `ccRegisterDrain`
 shares. `ccRegisterEnemyList` declares its locals in the recorded order.
 
+The stream-name conversions are inline functions with reference parameters.
+Retail records every block's locals in one flat list per function, and neither
+`ccAddRequestFileListEntry` nor `initEntryCCS` lists a conversion buffer or
+pointer, which block-local macro variables would be. A value parameter is
+loaded once ahead of the helper's calls and costs a saved register; a
+reference parameter is read at each use, as retail reads the file name and
+reloads `bossFileList.name` through its address. `initEntryCCS` declares what
+retail records: one function-level `ccsName`, `ctype`, `bossFileList` and an
+inner `ccsName`. With that the draft is instruction for instruction retail's
+and differs only in frame offsets. MWCC lays out objects of 16 bytes or more
+from the bottom of the frame in the order they were created and smaller ones
+on top in declaration order; an inline's buffers are created when it is
+expanded, after the caller's own arrays, so the caller's arrays come first.
+Retail has the five buffers first and then `ccsName`, `bossFileList` and the
+inner `ccsName` together, eight-byte aligned, as if the two 30-byte arrays
+were small objects. No declaration of them (typedef, class or union wrapper,
+size spelling, storage class), helper kind or position, alignment pragma or
+optimizer setting reproduces that.
+
 ### Event manager integration
 
 `source/evmng.cpp` reconstructs all 51 native bodies, including the event

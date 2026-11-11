@@ -525,36 +525,39 @@ public:
     char name[30];
 };
 
-// A middle boss's stream name is its base name with 'X' as the fourth letter.
-#define ccGetNameBossCCS(sp, dp) \
-    { \
-        char* np; \
-        char* cp; \
-        char cname[30]; \
-        np = cname; \
-        strcpy(np, sp); \
-        cp = cname; \
-        cp[3] = 'X'; \
-        strcpy(dp, cp); \
-    }
+// A middle boss's stream name is its base name with 'X' as the fourth letter. Retail records no locals for these
+// conversions, so they are inline functions; the reference parameters keep each argument evaluated at its use.
+static inline void ccGetNameBossCCS(char*& sp, char*& dp)
+{
+    char* np;
+    char* cp;
+    char cname[30];
+
+    np = cname;
+    strcpy(np, sp);
+    cp = cname;
+    cp[3] = 'X';
+    strcpy(dp, cp);
+}
 
 // A stream's lookup name is its lowercase file name without the extension.
-#define ccGetNameCCS(sp, dp) \
-    { \
-        char* cp; \
-        char* np; \
-        char cname[30]; \
-        np = cname; \
-        strcpy(np, sp); \
-        cp = strchr(cname, '.'); \
-        if (cp) { \
-            while (*cp) { \
-                *cp++ = 0; \
-            } \
-        } \
-        strlwr(cname); \
-        strcpy(dp, cname); \
+static inline void ccGetNameCCS(char*& sp, char* dp)
+{
+    char* cp;
+    char* np;
+    char cname[30];
+
+    np = cname;
+    strcpy(np, sp);
+    cp = strchr(cname, '.');
+    if (cp) {
+        while (*cp) {
+            *cp++ = 0;
+        }
     }
+    strlwr(cname);
+    strcpy(dp, cname);
+}
 
 void ccAddRequestFileListEntry()
 {
@@ -731,41 +734,46 @@ void ccEntryObj::deleteCmnd(int flg)
     }
 }
 #ifdef NON_MATCHING
-// Instructions match; retail places name, bossFileList, and name2 above the conversion buffers.
+// Instructions match apart from frame offsets: retail keeps the five conversion buffers at the bottom of the frame and
+// ccsName, bossFileList and the inner ccsName above them; MWCC places a caller's arrays below its inlines' buffers.
 void ccEntryCtrl::initEntryCCS()
 {
     ccEntry* ent;
     int i;
-    char name[30];
-    char name2[30];
+    char ccsName[30];
 
     for (i = 0; i < 0x12F; i++) {
         ent = &enemyTbl[i].entry;
         if (ent->exist) {
-            ccGetNameCCS(ent->fileList.name, name);
-            ent->ccsc = ccStream::GetCCSAdrs(name);
+            int ctype;
+
+            ccGetNameCCS(ent->fileList.name, ccsName);
+            ent->ccsc = ccStream::GetCCSAdrs(ccsName);
             ccFileList bossFileList = { 13, "EUGX.CCS" };
-            if (enemyTbl[i].param.base.type == 0x40) {
+            ctype = enemyTbl[i].param.base.type;
+            if (ctype == 0x40) {
+                char ccsName[30];
+
                 bossFileList.category = ent->fileList.category;
                 ccGetNameBossCCS(ent->fileList.name, bossFileList.name);
                 bossFileList.category = ent->fileList.category;
-                ccGetNameCCS(bossFileList.name, name2);
-                ent->ccsc2 = ccStream::GetCCSAdrs(name2);
+                ccGetNameCCS(bossFileList.name, ccsName);
+                ent->ccsc2 = ccStream::GetCCSAdrs(ccsName);
             }
         }
     }
     for (i = 0; i < 0x2D; i++) {
         ent = &gimmickTbl[i].entry;
         if (ent->exist) {
-            ccGetNameCCS(ent->fileList.name, name);
-            ent->ccsc = ccStream::GetCCSAdrs(name);
+            ccGetNameCCS(ent->fileList.name, ccsName);
+            ent->ccsc = ccStream::GetCCSAdrs(ccsName);
         }
     }
     for (i = 0; i < 0xAF; i++) {
         ent = &npcTbl[i].entry;
         if (ent->exist) {
-            ccGetNameCCS(ent->fileList.name, name);
-            ent->ccsc = ccStream::GetCCSAdrs(name);
+            ccGetNameCCS(ent->fileList.name, ccsName);
+            ent->ccsc = ccStream::GetCCSAdrs(ccsName);
         }
     }
 }
