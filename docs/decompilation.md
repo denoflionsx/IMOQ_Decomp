@@ -3668,7 +3668,7 @@ shares. `ccRegisterEnemyList` declares its locals in the recorded order.
 
 `source/evmng.cpp` reconstructs all 51 native bodies, including the event
 condition reader and the 166-command execution loop. Its partial integration
-links 47 compiler-exact functions and retains 4 guarded
+links 48 compiler-exact functions and retains 3 guarded
 drafts. Compiler-only and mwccgap placeholder comparisons independently
 preserve the selected matches. The linked main image also matches retail.
 
@@ -3694,6 +3694,17 @@ nodes nonzero and the other six zero. The method that found the position:
 One reachable shift fitted, -0xd0: both assignments written inside their
 conditions and the first wait loop testing `== 0`. The second loop keeps `!`;
 with both changed the nodes land 0x30 further and the order is wrong again.
+
+`ccEventStream` starts its stream thread through an inferred inline,
+`StartStreamThread`, which also stores the thread's parameter. Retail's debug
+records give `tsmStrm` no saved register although the pointer is used to the
+end of the function: the named local is a short web and a compiler temporary
+carries the value, as happens to `msgLayer` after `new`. Assigned straight
+from `ccStartThread` the local is one long web and takes `$s3`, which moves
+`num`, `mf` and the layer down a register each; with the inline every record
+matches. Its frame call then needed only the `1.0f` node nonzero, 0xc0 further
+on: `if (mf != 0)` and `if (sm != 0)` each move the nodes by +0x60 (`== 0`
+in the two wait loops, +0x30 each, would serve as well).
 
 The same procedure shows two other drafts to be blocked rather than wrong.
 `effPhysicalSkillHitShockWave` is exact with forced bytes. Its five
