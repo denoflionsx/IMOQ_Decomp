@@ -1065,7 +1065,8 @@ Stock 3.0.1 retains runtime-helper register masks between files. A preceding
 double-add TU changes `EigenVector`'s instructions; disassembly at `0x4A5390`
 shows an empty reset loop. This supports the explicit compiler context without
 establishing the historical invocation.
-Mailer, web-news, and libcc3d match without that preceding context TU. In libcc3d,
+Five units match only without the preceding context TU (listed under Metrowerks
+compatibility). In libcc3d,
 the context adds interference edges against `a0` and `a1`, changing the fog-color
 temporary and GIF tag constant allocations.
 
