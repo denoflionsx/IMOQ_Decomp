@@ -1794,7 +1794,65 @@ void ccDarkSummonsElement::CalcSplinePoint(BALL_T* ball)
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__20ccDarkSummonsElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", EntryBall__20ccDarkSummonsElementFi);
+// Starts up to num idle balls rising from the caster toward random points around the end point.
+void ccDarkSummonsElement::EntryBall(int num)
+{
+    int index;
+    BALL_T* ball = m_ballTbl;
+    int create = 0;
+    int n;
+    int i;
+    ccEffectElement* elm;
+    float dist;
+    float dirc[4];
+    float posP[4];
+    float tpos[4];
+    float tposP[4];
+    float r;
+
+    for (n = 0; n < num; n++) {
+        index = -1;
+        for (i = 0; i < 4; i++) {
+            if (!ball[i].status) {
+                index = i;
+                break;
+            }
+        }
+        if (index == -1) {
+            break;
+        }
+        elm = &ball[index].elm;
+        ccTransPosW2P(posP, m_pos);
+        ClearVector(dirc);
+        dirc[1] = -1.5707964f;
+        dirc[2] = ccRandF(3.1415927f);
+        dist = abs(ccRandF(500.0f));
+        sceVu0CopyVector(elm->m_pos, m_pos);
+        sceVu0CopyVector(elm->m_sp, m_pos);
+        ccTransPosW2P(ball[index].spP, m_pos);
+        sceVu0CopyVector(ball[index].cpP, ball[index].spP);
+        r = fabs(ccRandF(300.0f));
+        sceVu0CopyVector(tpos, m_ep);
+        ccTransPosW2P(tposP, tpos);
+        tposP[0] += r * cosf(dirc[2]);
+        tposP[1] += r * sinf(dirc[2]);
+        ccTransPosP2W(elm->m_ep, tposP);
+        sceVu0CopyVector(ball[index].epP, tposP);
+        ball[index].status = 1;
+        ball[index].splineTime = 0.0f;
+        if (ball[index].elm.m_gpBall) {
+            ball[index].elm.m_gpBall->pauseFlag = 0;
+        }
+        ball[index].timeMode = 0;
+        ball[index].splineTime = 0.0f;
+        CalcSplinePoint(&ball[index]);
+        if (!m_smokeGenerateSEOne) {
+            m_smokeGenerateSEOne = 1;
+            ccSeOn3DNote(0xAE, m_tPos, 0x24);
+        }
+        create++;
+    }
+}
 // Launches a bat from the first free slot along a random curve toward the end point.
 void ccDarkSummonsElement::EntryBat()
 {

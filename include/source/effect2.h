@@ -686,7 +686,7 @@ public:
     void Main();
     void CalcSplinePoint(BALL_T* ball);
     void EntryBat();
-    void EntryBall(int index);
+    void EntryBall(int num);
 }; /* size 0x5D0 */
 typedef char check_size_ccDarkSummonsElement[sizeof(ccDarkSummonsElement) == 0x5D0 ? 1 : -1];
 
