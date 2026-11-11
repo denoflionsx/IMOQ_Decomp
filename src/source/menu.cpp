@@ -860,6 +860,11 @@ static inline ccItemList* ItemListOf(ccSaveData* s, int id)
     return s->itemList[id];
 }
 
+static inline ccItemList* SpcTradeRow(ccSaveData* s, int n)
+{
+    return s->spcTradeList[n];
+}
+
 static inline char* ImpItemListOf(ccSaveData* s)
 {
     return s->impItemList;
@@ -15523,7 +15528,6 @@ void ccMenuCtrl::TalkMenu()
         break;
     }
 }
-#ifdef NON_MATCHING
 // Lists what the trade partner offers. Player characters and NPCs keep a trade list in the
 // save data; town traders (66..79) offer up to three fixed deals while they have stock.
 void ccMenuCtrl::TradeMenu()
@@ -15546,7 +15550,8 @@ void ccMenuCtrl::TradeMenu()
     isn = 0;
     tsn = 0;
     tf = 0;
-    il = ItemListOf(saveData, 0);
+    isil = ItemListOf(saveData, 0);
+    il = isil;
     for (i = 0; i < 40; il++, i++) {
         is[i] = -1;
         if (il->category >= 0 && il->category != 15 && il->id >= 0) {
@@ -15558,9 +15563,9 @@ void ccMenuCtrl::TradeMenu()
         proccess = 100;
     }
     else {
-        base = cmndTargetPrev->base;
+        base = BaseOf(cmndTargetPrev);
         if (base->type & 4) {
-            tsil = saveData->spcTradeList[base->id - 1];
+            tsil = SpcTradeRow(saveData, base->id - 1);
         }
         else if (base->type & 0x02000018) {
             if (base->id >= 66 && base->id < 80) {
@@ -15767,12 +15772,7 @@ void ccMenuCtrl::TradeMenu()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TradeMenu__10ccMenuCtrlFv);
-#endif
-#ifdef NON_MATCHING
-// The trade itself: pick the player's items to offer for the chosen offer, confirm, swap the
-// items, then let a party member hand back gifts and pricier offered items.
+
 void ccMenuCtrl::TradeSubMenu()
 {
     ccMenuList* ml;
@@ -15807,9 +15807,9 @@ void ccMenuCtrl::TradeSubMenu()
         ccCharBaseParam* base;
         int id;
 
-        base = cmndTargetPrev->base;
+        base = BaseOf(cmndTargetPrev);
         if (base->type & 4) {
-            tsil = saveData->spcTradeList[base->id - 1];
+            tsil = SpcTradeRow(saveData, base->id - 1);
         }
         else if (base->type & 0x02000018) {
             if (base->id >= 66 && base->id < 80) {
@@ -16042,7 +16042,7 @@ void ccMenuCtrl::TradeSubMenu()
                     }
                 }
                 if (cmndTargetPrev) {
-                    base = cmndTargetPrev->base;
+                    base = BaseOf(cmndTargetPrev);
                     if (base->type & 4) {
                         rate0 = ccGetItemTradeRate(spcTradeRateTbl[base->id - 1], drainItem[0] >> 16, drainItem[0] & 0xFFFF);
                         rate1 = ccGetItemTradeRate(spcTradeRateTbl[base->id - 1], drainItem[1] >> 16, drainItem[1] & 0xFFFF);
@@ -16224,7 +16224,7 @@ void ccMenuCtrl::TradeSubMenu()
                 int id;
                 char str[39];
 
-                base = cmndTargetPrev->base;
+                base = BaseOf(cmndTargetPrev);
                 if (base->type & 4) {
                     saveData->DelSpcTradeList(base->id - 1, ts[temp[4]]);
                 }
@@ -16450,9 +16450,7 @@ void ccMenuCtrl::TradeSubMenu()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TradeSubMenu__10ccMenuCtrlFv);
-#endif
+
 #ifdef NON_MATCHING
 // The trade screen: the partner's offers and the player's items side by side, the chosen items
 // and counts, and a rating of the deal (0 to 4 marks) from prices, trade rates and friendship.
