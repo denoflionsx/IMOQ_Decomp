@@ -110,6 +110,7 @@ lit3300	@3300
 InfoMsg_317D60	InfoMsg
 ResetMsg_317D80	ResetMsg
 StrMsg_317D90	StrMsg
+markerEvTbl_317DA0	markerEvTbl
 oneVector_33F230	oneVector
 lit1810	@1810
 lit1811	@1811

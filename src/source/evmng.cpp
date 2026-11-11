@@ -604,7 +604,6 @@ extern char* bookItemAddMsg;
 extern ccEvMsgData* evStrMsgTbl[];
 extern ccEvMsgData* evStrMsgTblp[];
 extern ccSprite* menuWin;
-extern char* markerEvTbl[33];
 
 int ccLoadOverlay(int num, char* fn);
 void ccSndEvRequest(int cmd, int param1, int param2, int param3);
@@ -1126,6 +1125,142 @@ INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1135_355CF0);
 INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1136_355D00);
 INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1137_355D10);
 INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1138_355D20);
+
+INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", InfoMsg_317D60);
+INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", ResetMsg_317D80);
+INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", StrMsg_317D90);
+
+extern const unsigned char lit1106_355B18[];
+extern const unsigned char lit1107_355B30[];
+extern const unsigned char lit1108_355B40[];
+extern const unsigned char lit1109_355B50[];
+extern const unsigned char lit1110_355B60[];
+extern const unsigned char lit1111_355B70[];
+extern const unsigned char lit1112_355B80[];
+extern const unsigned char lit1113_355B90[];
+extern const unsigned char lit1114_355BA0[];
+extern const unsigned char lit1115_355BB0[];
+extern const unsigned char lit1116_355BC0[];
+extern const unsigned char lit1117_355BD0[];
+extern const unsigned char lit1118_355BE0[];
+extern const unsigned char lit1119_355BF0[];
+extern const unsigned char lit1120_355C00[];
+extern const unsigned char lit1121_355C10[];
+extern const unsigned char lit1122_355C20[];
+extern const unsigned char lit1123_355C30[];
+extern const unsigned char lit1124_355C40[];
+extern const unsigned char lit1125_355C50[];
+extern const unsigned char lit1126_355C60[];
+extern const unsigned char lit1127_355C70[];
+extern const unsigned char lit1128_355C80[];
+extern const unsigned char lit1129_355C90[];
+extern const unsigned char lit1130_355CA0[];
+extern const unsigned char lit1131_355CB0[];
+extern const unsigned char lit1132_355CC0[];
+extern const unsigned char lit1133_355CD0[];
+extern const unsigned char lit1134_355CE0[];
+extern const unsigned char lit1135_355CF0[];
+extern const unsigned char lit1136_355D00[];
+extern const unsigned char lit1137_355D10[];
+extern const unsigned char lit1138_355D20[];
+
+extern ccEvTbl eventTblM1[];
+extern ccEvTbl eventTblS1[];
+extern ccEvTbl eventTblM2[];
+extern ccEvTbl eventTblS2[];
+extern ccEvTbl eventTblM3[];
+extern ccEvTbl eventTblS3[];
+extern ccEvTbl eventTblM4[];
+extern ccEvTbl eventTblS4[];
+extern ccEvTbl eventTblM[];
+extern ccEvMsgData* evMsgTblM1[];
+extern ccEvMsgData* evMsgTblS1[];
+extern ccEvMsgData* evMsgTblM2[];
+extern ccEvMsgData* evMsgTblS2[];
+extern ccEvMsgData* evMsgTblM3[];
+extern ccEvMsgData* evMsgTblS3[];
+extern ccEvMsgData* evMsgTblM4[];
+extern ccEvMsgData* evMsgTblS4[];
+extern ccEvMsgData* evMsgTblM1p[];
+extern ccEvMsgData* evMsgTblM2p[];
+extern ccEvMsgData* evMsgTblM3p[];
+extern ccEvMsgData* evMsgTblM4p[];
+
+static char* markerEvTbl[33] = {
+    (char*)lit1106_355B18,
+    (char*)lit1107_355B30,
+    (char*)lit1108_355B40,
+    (char*)lit1109_355B50,
+    (char*)lit1110_355B60,
+    (char*)lit1111_355B70,
+    (char*)lit1112_355B80,
+    (char*)lit1113_355B90,
+    (char*)lit1114_355BA0,
+    (char*)lit1115_355BB0,
+    (char*)lit1116_355BC0,
+    (char*)lit1117_355BD0,
+    (char*)lit1118_355BE0,
+    (char*)lit1119_355BF0,
+    (char*)lit1120_355C00,
+    (char*)lit1121_355C10,
+    (char*)lit1122_355C20,
+    (char*)lit1123_355C30,
+    (char*)lit1124_355C40,
+    (char*)lit1125_355C50,
+    (char*)lit1126_355C60,
+    (char*)lit1127_355C70,
+    (char*)lit1128_355C80,
+    (char*)lit1129_355C90,
+    (char*)lit1130_355CA0,
+    (char*)lit1131_355CB0,
+    (char*)lit1132_355CC0,
+    (char*)lit1133_355CD0,
+    (char*)lit1134_355CE0,
+    (char*)lit1135_355CF0,
+    (char*)lit1136_355D00,
+    (char*)lit1137_355D10,
+    (char*)lit1138_355D20,
+};
+
+ccEvTbl* eventTbl[10] = {
+    eventTblM1,
+    eventTblS1,
+    eventTblM2,
+    eventTblS2,
+    eventTblM3,
+    eventTblS3,
+    eventTblM4,
+    eventTblS4,
+    eventTblM,
+    eventTblM + 50,
+};
+
+ccEvMsgData** evMsgTbl[10] = {
+    evMsgTblM1,
+    evMsgTblS1,
+    evMsgTblM2,
+    evMsgTblS2,
+    evMsgTblM3,
+    evMsgTblS3,
+    evMsgTblM4,
+    evMsgTblS4,
+    0,
+    0,
+};
+
+ccEvMsgData** evMsgTblp[10] = {
+    evMsgTblM1p,
+    evMsgTblS1,
+    evMsgTblM2p,
+    evMsgTblS2,
+    evMsgTblM3p,
+    evMsgTblS3,
+    evMsgTblM4p,
+    evMsgTblS4,
+    0,
+    0,
+};
+
 
 signed short* ccEvent::SetCurrentOpen(signed short* tbl)
 {

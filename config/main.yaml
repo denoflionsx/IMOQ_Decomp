@@ -366,7 +366,7 @@ segments:
   - [0x211730, .data, source/loaddisp]
   - [0x211784, pad, pad_211784]
   - [0x211790, .data, source/world_man]
-  - [0x217d60, data, source/evmng]
+  - [0x217d60, .data, source/evmng]
   - [0x217ec0, data, source/evtbl]
   - {start: 0x235de0, type: data, name: source/evmsg, linker_entry: false}
   - {start: auto, type: o, name: src/source/evmsg.cpp, section: .data, linker_section_order: .data}
