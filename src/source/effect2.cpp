@@ -65,7 +65,12 @@ inline int PatternCount(ccEff* eff)
     return eff->patNum;
 }
 
-// Inferred inline API; the name is ours.
+// Inferred inline APIs; the names are ours.
+inline float ElementSpeedX(ccEffectElement* eff)
+{
+    return eff->m_speed[0];
+}
+
 inline void SetElementPos(ccEffectElement* eff, float* pos)
 {
     sceVu0CopyVector(eff->m_pos, pos);
@@ -4267,8 +4272,6 @@ ccDarkHandElement::~ccDarkHandElement()
 {
     delete m_hand;
 }
-#ifdef NON_MATCHING
-// Retail loads m_speed[0] before the -0.5 constant in the settling step.
 // The hand rises out of the ground, settles, waits, then fades away.
 void ccDarkHandElement::Draw()
 {
@@ -4289,12 +4292,12 @@ void ccDarkHandElement::Draw()
         m_speed[0] = m_speed[1] = m_speed[2] = 45.0f;
     }
     else if (cnt < LIFTUP) {
-        m_speed[0] = m_speed[1] = m_speed[2] = m_speed[0] - 1.1f;
-        offset[2] += m_speed[0];
+        m_speed[0] = m_speed[1] = m_speed[2] = ElementSpeedX(this) - 1.1f;
+        offset[2] += ElementSpeedX(this);
     }
     else if (cnt < STOP) {
-        m_speed[0] = m_speed[1] = m_speed[2] = m_speed[0] * -0.5f;
-        offset[2] += m_speed[0];
+        m_speed[0] = m_speed[1] = m_speed[2] = ElementSpeedX(this) * -0.5f;
+        offset[2] += ElementSpeedX(this);
     }
     else if (cnt < WAIT) {
         if (cnt == STOP) {
@@ -4303,7 +4306,7 @@ void ccDarkHandElement::Draw()
         m_speed[0] = m_speed[1] = m_speed[2] = -10.0f;
     }
     else {
-        offset[2] += m_speed[0];
+        offset[2] += ElementSpeedX(this);
     }
     hand->AnimateForward();
     hand->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
@@ -4329,9 +4332,6 @@ void ccDarkHandElement::Draw()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__17ccDarkHandElementFv);
-#endif
 ccDarkBallElement::ccDarkBallElement()
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
