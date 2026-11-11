@@ -2742,7 +2742,26 @@ void ccSkill::ConvergenceSystem()
     }
 }
 
-#ifdef NON_MATCHING
+// Inferred inline API; the name is ours. Retail's allocator weighs the index's four stores one inline level deep,
+// which keeps the index and its generator out of the spill candidates.
+inline void UpheavalGeneratorIndex(int type, int& n)
+{
+    switch (type) {
+    case 4:
+        n = 144;
+        break;
+    case 8:
+        n = 145;
+        break;
+    case 32:
+        n = 144;
+        break;
+    case 128:
+        n = 146;
+        break;
+    }
+}
+
 void ccSkill::UpheavalSystem()
 {
     int START;
@@ -2796,20 +2815,7 @@ void ccSkill::UpheavalSystem()
         sceVu0FVECTOR pp;
         ccParticleGenerator* gp;
 
-        switch (param->type & 0xFC) {
-        case 4:
-            s1 = 144;
-            break;
-        case 8:
-            s1 = 145;
-            break;
-        case 32:
-            s1 = 144;
-            break;
-        case 128:
-            s1 = 146;
-            break;
-        }
+        UpheavalGeneratorIndex(param->type & 0xFC, s1);
         if (level >= 3) {
             m_effElm = ccUpheavalElementGenerate(this, level);
         }
@@ -2881,7 +2887,18 @@ void ccSkill::UpheavalSystem()
         }
     }
     if ((level < 3 && count == TC1 + sc) || (level == 2 && count == TC2 + sc)) {
-        dmg = ccSkillDamage2(creator, target, tPos, tType, acFlag, ID);
+        // FAKEMATCH: these locals only set the order in which the call's four saved arguments are colored
+        // (target, type, id, creator); retail's debug records list none.
+        ccChar* cr;
+        ccChar* tg;
+        int tt;
+        int id;
+
+        id = ID;
+        tt = tType;
+        tg = target;
+        cr = creator;
+        dmg = ccSkillDamage2(cr, tg, tPos, tt, ccGetSkillParam(id), acFlag, id);
         ccSeOn3DNote(56, tPos, 67);
         if (checkCameraShakeRange(tPos)) {
             cameraShake(0, 2, 10, 0);
@@ -2896,9 +2913,6 @@ void ccSkill::UpheavalSystem()
         endFlag = 1;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", UpheavalSystem__7ccSkillFv);
-#endif
 
 void ccSkill::SummonsSystem()
 {

@@ -337,7 +337,6 @@ segments:
   - [0x2505e0, .data, source/menu]
   - [0x2510f0, data, source/common]
   - [0x251120, .data, source/skill]
-  - [0x251160, data, source/skill.lit3501]
   - [0x251180, .data, source/lattice]
   - [0x251230, .data, source/useitem]
   - {start: 0x2512e0, type: data, name: source/spcchat, linker_entry: false}
