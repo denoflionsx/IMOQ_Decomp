@@ -1081,75 +1081,6 @@ void ccEvent::ClearCurrentOpen()
 
 #include "source/namemsg.h"
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1106_355B18);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1107_355B30);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1108_355B40);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1109_355B50);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1110_355B60);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1111_355B70);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1112_355B80);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1113_355B90);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1114_355BA0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1115_355BB0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1116_355BC0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1117_355BD0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1118_355BE0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1119_355BF0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1120_355C00);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1121_355C10);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1122_355C20);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1123_355C30);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1124_355C40);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1125_355C50);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1126_355C60);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1127_355C70);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1128_355C80);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1129_355C90);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1130_355CA0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1131_355CB0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1132_355CC0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1133_355CD0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1134_355CE0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1135_355CF0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1136_355D00);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1137_355D10);
-INCLUDE_RODATA("asm/main/nonmatchings/source/evmng", lit1138_355D20);
-
-
-extern const unsigned char lit1106_355B18[];
-extern const unsigned char lit1107_355B30[];
-extern const unsigned char lit1108_355B40[];
-extern const unsigned char lit1109_355B50[];
-extern const unsigned char lit1110_355B60[];
-extern const unsigned char lit1111_355B70[];
-extern const unsigned char lit1112_355B80[];
-extern const unsigned char lit1113_355B90[];
-extern const unsigned char lit1114_355BA0[];
-extern const unsigned char lit1115_355BB0[];
-extern const unsigned char lit1116_355BC0[];
-extern const unsigned char lit1117_355BD0[];
-extern const unsigned char lit1118_355BE0[];
-extern const unsigned char lit1119_355BF0[];
-extern const unsigned char lit1120_355C00[];
-extern const unsigned char lit1121_355C10[];
-extern const unsigned char lit1122_355C20[];
-extern const unsigned char lit1123_355C30[];
-extern const unsigned char lit1124_355C40[];
-extern const unsigned char lit1125_355C50[];
-extern const unsigned char lit1126_355C60[];
-extern const unsigned char lit1127_355C70[];
-extern const unsigned char lit1128_355C80[];
-extern const unsigned char lit1129_355C90[];
-extern const unsigned char lit1130_355CA0[];
-extern const unsigned char lit1131_355CB0[];
-extern const unsigned char lit1132_355CC0[];
-extern const unsigned char lit1133_355CD0[];
-extern const unsigned char lit1134_355CE0[];
-extern const unsigned char lit1135_355CF0[];
-extern const unsigned char lit1136_355D00[];
-extern const unsigned char lit1137_355D10[];
-extern const unsigned char lit1138_355D20[];
-
 extern ccEvTbl eventTblM1[];
 extern ccEvTbl eventTblS1[];
 extern ccEvTbl eventTblM2[];
@@ -1173,39 +1104,39 @@ extern ccEvMsgData* evMsgTblM3p[];
 extern ccEvMsgData* evMsgTblM4p[];
 
 static char* markerEvTbl[33] = {
-    (char*)lit1106_355B18,
-    (char*)lit1107_355B30,
-    (char*)lit1108_355B40,
-    (char*)lit1109_355B50,
-    (char*)lit1110_355B60,
-    (char*)lit1111_355B70,
-    (char*)lit1112_355B80,
-    (char*)lit1113_355B90,
-    (char*)lit1114_355BA0,
-    (char*)lit1115_355BB0,
-    (char*)lit1116_355BC0,
-    (char*)lit1117_355BD0,
-    (char*)lit1118_355BE0,
-    (char*)lit1119_355BF0,
-    (char*)lit1120_355C00,
-    (char*)lit1121_355C10,
-    (char*)lit1122_355C20,
-    (char*)lit1123_355C30,
-    (char*)lit1124_355C40,
-    (char*)lit1125_355C50,
-    (char*)lit1126_355C60,
-    (char*)lit1127_355C70,
-    (char*)lit1128_355C80,
-    (char*)lit1129_355C90,
-    (char*)lit1130_355CA0,
-    (char*)lit1131_355CB0,
-    (char*)lit1132_355CC0,
-    (char*)lit1133_355CD0,
-    (char*)lit1134_355CE0,
-    (char*)lit1135_355CF0,
-    (char*)lit1136_355D00,
-    (char*)lit1137_355D10,
-    (char*)lit1138_355D20,
+    "DMY_gate",
+    "DMY_marker_ev01",
+    "DMY_marker_ev02",
+    "DMY_marker_ev03",
+    "DMY_marker_ev04",
+    "DMY_marker_ev05",
+    "DMY_marker_ev06",
+    "DMY_marker_ev07",
+    "DMY_marker_ev08",
+    "DMY_marker_ev09",
+    "DMY_marker_ev10",
+    "DMY_marker_ev11",
+    "DMY_marker_ev12",
+    "DMY_marker_ev13",
+    "DMY_marker_ev14",
+    "DMY_marker_ev15",
+    "DMY_marker_ev16",
+    "DMY_marker_ev17",
+    "DMY_marker_ev18",
+    "DMY_marker_ev19",
+    "DMY_marker_ev20",
+    "DMY_marker_ev21",
+    "DMY_marker_ev22",
+    "DMY_marker_ev23",
+    "DMY_marker_ev24",
+    "DMY_marker_ev25",
+    "DMY_marker_ev26",
+    "DMY_marker_ev27",
+    "DMY_marker_ev28",
+    "DMY_marker_ev29",
+    "DMY_marker_ev30",
+    "DMY_marker71",
+    "DMY_marker30",
 };
 
 ccEvTbl* eventTbl[10] = {
