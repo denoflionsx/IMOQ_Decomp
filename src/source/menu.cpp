@@ -21530,7 +21530,7 @@ void ccMenuCtrl::GtHackMenu()
     case 2:
         info = worldman->GetEventAreaInfo();
         tscb = ccStartThread((void (*)(void*))ccThGtHackMenu, 0x22, 0x800);
-        tscb->param[0] = 1;
+        SetThreadParam(tscb, 0, 1);
         fade = -1;
         waitCount = 0;
         for (;;) {
@@ -21584,7 +21584,11 @@ void ccMenuCtrl::GtHackMenu()
         hm->fontStatus = 1;
         menuStatus = 1;
         exceptionDisp = 1;
-        while (!(d = hm->Select())) {
+        for (;;) {
+            d = hm->Select();
+            if (d) {
+                break;
+            }
             hm->Draw();
             Disp();
             ccBreathThread(1);
