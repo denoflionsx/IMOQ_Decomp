@@ -45,6 +45,7 @@
 #include "system/libccs2.h"
 #include "system/sprite.h"
 #include "system/syslayer.h"
+#include "system/syslayer_ctor.h"
 #include "system/system.h"
 #include "system/thread.h"
 
@@ -467,6 +468,14 @@ static inline void AddTradeCount(int charType, int id)
 }
 
 // Inferred inline APIs; the names are ours.
+static inline void SetLayer(ccSprite* s, ccLayer* l)
+{
+    s->layer = l;
+}
+static inline void SetAlphaBlendType(ccSprite* s, int t)
+{
+    s->alphaBlendType = t;
+}
 static inline void SetUV(ccSprite* s, int u, int v)
 {
     s->su = u;
@@ -12402,12 +12411,71 @@ char* hackCrystalOff[16] = {
     "OBJ_xdhoff03",
     "OBJ_xdhoff04",
 };
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", __ct__10ccHackMenuFP8ccStream);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22357);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22358);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22359);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22360);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit22361);
+// Builds the hacking scene: crystals beyond each core's protect count are hidden.
+ccHackMenu::ccHackMenu(ccStream* c)
+{
+    int i;
+    EVENTAREA_INFO* info;
+    ccObj* obj;
+    int s;
+
+    crystal = 0;
+    frame = 0;
+    complete = 0;
+    fontStatus = 0;
+    fontAlpha = 0;
+    select = 0;
+    selectOld = 0;
+    selectCnt = 0;
+    info = worldman->GetEventAreaInfo();
+    for (i = 0; i < 4; i++) {
+        setNum[i] = 0;
+    }
+    ccs = c;
+    layer = new ccLayer(127, 0);
+    maskLayer = new ccLayer(128, 0);
+    camAnm = new ccAnm;
+    camAnm->SetAnm(ccs, "ANM_xdhcamer", 0);
+    camAnm->AnimateForward();
+    backAnm = new ccAnm;
+    backAnm->SetAnm(ccs, "ANM_xdhback0", 0);
+    backAnm->AnimateForward();
+    backAnm->SetFogSw(0);
+    crystalAnm = new ccAnm;
+    crystalAnm->SetAnm(ccs, "ANM_xdhcrys0", 0);
+    crystalAnm->AnimateForward();
+    crystalAnm->SetFogSw(0);
+    ccSubstSearchResult resultOn;
+    crystalAnm->GetSubstAdrs("OBJ_xdhon*", &resultOn);
+    for (i = 0; i < 32; i++) {
+        ((ccObj*)resultOn.tbl[i].adrs)->dispSW = 0;
+    }
+    for (s = 0; s < 4; s++) {
+        for (i = 0; i < 4; i++) {
+            if (i >= info->protect[s * 2 + 1]) {
+                obj = (ccObj*)crystalAnm->GetSubstAdrsF(hackCrystalOff[s * 4 + i], 0);
+                obj->dispSW = 0;
+            }
+        }
+    }
+    sceVu0CopyMatrix(mat, ((ccObj*)crystalAnm->GetSubstAdrsF("OBJ_xdhroll", 0))->matrix);
+    frameAnm = new ccAnm;
+    frameAnm->SetAnm(ccs, "ANM_xdhfram0", 0);
+    frameAnm->AnimateForward();
+    frameAnm->SetFogSw(0);
+    compAnm = new ccAnm;
+    compAnm->SetAnm(ccs, "ANM_xdhcomp0", 0);
+    compAnm->AnimateForward();
+    compAnm->SetFogSw(0);
+    hackMask = new ccSprite;
+    hackMask->SetPrim(4, 0);
+    SetAlphaBlendType(hackMask, 1);
+    hackMask->SetTex("xdhhack", "TEX_xdhroma1", 1);
+    SetLayer(hackMask, maskLayer);
+    hackMask->SetTexPos(0, 0, 4);
+    hackMask->SetTexelSize(56, 48);
+    hackMask->SetDrawSize(56.0f, 50.0f);
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", Draw__10ccHackMenuFv);
 // Returns the confirm or cancel button once pressed; confirm only counts when every
 // crystal count matches the area's protect requirement.
