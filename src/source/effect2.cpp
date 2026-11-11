@@ -938,7 +938,52 @@ void ccWaterSummonsElement::Level3()
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Level3__21ccWaterSummonsElementFv);
 #endif
+#ifdef NON_MATCHING
+// Retail loads the skill ID argument before the others.
+void ccWaterSummonsElement::Level4()
+{
+    ccEffectElement* elm;
+    ELEMENT_T* elements = m_elements;
+    int allEnd = 1;
+    float r[4];
+    float v;
+    int elmNum = m_elmNum;
+    int i;
+
+    for (i = 0; i < elmNum; elements++, i++) {
+        if (!elements->elm.m_delFlag) {
+            if (--elements->interval <= 0) {
+                if (elements->interval == 0) {
+                    ClearVector(r);
+                    r[0] = DEG2RAD(-0x4000);
+                    r[2] = ccRandF(3.1415927f);
+                    v = 45.0f;
+                    effRadiateSomething2(elements->elm.m_pos, r, v, 8, 10);
+                    effSummonRingElement(elements->elm.m_pos, r, 0xA1);
+                    if (!(i & 3)) {
+                        ccSeOn3D(0x23, m_tPos);
+                        ccSeOn3DNote(0x42, m_tPos, 0x34);
+                    }
+                    if (i & 1) {
+                        ccElementShock(elements->elm.m_pos, 8);
+                    }
+                    if (i == 0 && ccSkillEntryCheck(m_skillPtr)) {
+                        ccSkillDamage2(m_skillPtr->creator, m_skillPtr->target, m_skillPtr->tPos, m_skillPtr->tType, m_skillPtr->acFlag, m_skillPtr->ID);
+                    }
+                }
+                elm = &elements->elm;
+                elm->Main();
+            }
+            allEnd = 0;
+        }
+    }
+    if (allEnd) {
+        m_delFlag = 1;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Level4__21ccWaterSummonsElementFv);
+#endif
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3811);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__23ccThunderSummonsElementFP7ccSkilli);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__Q223ccThunderSummonsElement9THUNDER_TFv);
