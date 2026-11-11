@@ -1296,8 +1296,55 @@ void ccTreeUpheavalMngrElement::_Level3()
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Level4__25ccTreeUpheavalMngrElementFv);
+#ifdef NON_MATCHING
+// Only the inlined slot search's registers differ.
+// Raises a tree on ring s around the start point.
+ccEffectElement* ccTreeUpheavalMngrElement::_EntryLevel4(int s)
+{
+    ccEffectElement* eff;
+    float d;
+    float r;
+    float pp[4];
+    float rr[4];
+    short pillarDegTbl[16] = { 0, -0x8000, 0x4000, -0x4000, 0x6000, -0x2000, 0x2000, -0x6000, -0x4000, 0x4000, 0, -0x8000, 0x2000, -0x6000, 0x6000, -0x2000 };
+
+    eff = new ccTreeUpheavalElement(-1);
+    if (eff) {
+        eff->m_life = 80;
+        if (s < 5) {
+            r = 450.0f;
+        }
+        else if (s < 9) {
+            r = 500.0f;
+        }
+        else if (s < 13) {
+            r = 600.0f;
+        }
+        else {
+            r = 700.0f;
+        }
+        d = DEG2RAD(pillarDegTbl[s - 1]);
+        ccTransPosW2P(pp, m_sp);
+        pp[0] += r * cosf(d);
+        pp[1] += r * sinf(d);
+        sceVu0CopyVector(eff->m_sp, pp);
+        ccTransPosP2W(pp, pp);
+        sceVu0CopyVector(eff->m_pos, pp);
+        sceVu0CopyVector(eff->m_sp, pp);
+        *(u_long128*)rr = 0;
+        rr[2] = DEG2RAD(RAD2DEG(d) + 0x7FFF + 0x4001);
+        sceVu0CopyVector(eff->m_dirc, rr);
+        if (ccEffectElementManager::GetInstance()->Entry(eff) == false) {
+            delete eff;
+            eff = 0;
+        }
+    }
+    return eff;
+}
+#else
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3197);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _EntryLevel4__25ccTreeUpheavalMngrElementFi);
+#endif
 // Level 3 needs no extra setup.
 void ccTreeUpheavalMngrElement::_SetupLevel3()
 {
