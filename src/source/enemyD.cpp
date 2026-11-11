@@ -328,12 +328,13 @@ void ccEnemyD::action()
     }
 }
 
-#ifdef NON_MATCHING
 void ccEnemyD::moveED()
 {
     switch (actNum) {
     case 0:
         if (targetFlag) {
+            // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+            (void)(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
         else {
@@ -344,10 +345,14 @@ void ccEnemyD::moveED()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
+        // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+        (void)(0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
         actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
         if (targetFlag) {
+            // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+            (void)(0, 0, 0, 0, 0, 0);
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.0f);
         }
         break;
@@ -355,10 +360,14 @@ void ccEnemyD::moveED()
         actEscape();
         break;
     case 4:
+        // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+        (void)(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
         actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
         if (targetFlag) {
+            // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+            (void)(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
         }
         else {
@@ -373,16 +382,23 @@ void ccEnemyD::moveED()
                     actFollow(targetDirc, 0.08f, 30.0f, 0.3f, 0.0f);
                 }
                 else {
+                    // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+                    (void)(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
                     actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
                 }
                 break;
             default:
+                // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+                (void)(0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
                 actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
                 break;
             }
         }
         break;
     case 7:
+        // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+        {
+        }
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:
@@ -393,11 +409,7 @@ void ccEnemyD::moveED()
     }
 }
 
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyD", moveED__8ccEnemyDFv);
-#endif
 
-#ifdef NON_MATCHING
 void ccEnemyD::moveEDD()
 {
     float ls;
@@ -405,6 +417,9 @@ void ccEnemyD::moveEDD()
     switch (actNum) {
     case 0:
         if (targetFlag) {
+            // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+            {
+            }
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
         else {
@@ -415,10 +430,14 @@ void ccEnemyD::moveEDD()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
+        // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+        (void)(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
         actFollow(targetDirc, 0.004f, 0.6f * maxSpd, 0.2f, 1.0f);
         break;
     case 3:
         if (targetFlag) {
+            // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+            (void)(0, 0);
             actFollow(targetDirc, 0.0625f, maxSpd, 0.3f, 1.0f);
         }
         break;
@@ -450,6 +469,8 @@ void ccEnemyD::moveEDD()
         break;
     case 6:
         if (targetFlag) {
+            // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+            (void)0;
             actFollow(targetDirc, 0.125f, 0.0f, 0.3f, 0.0f);
         }
         break;
@@ -464,9 +485,6 @@ void ccEnemyD::moveEDD()
     }
 }
 
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyD", moveEDD__8ccEnemyDFv);
-#endif
 
 void ccEnemyD::exclusive()
 {
@@ -481,6 +499,9 @@ void ccEnemyD::exclusive()
         switch (actNum) {
         case 8:
         case 9:
+            // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+            if (0) {
+            }
             ccSetDist(&zoffs, -50.0f, 0.08f);
             break;
         default:
