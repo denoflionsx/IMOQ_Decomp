@@ -533,9 +533,9 @@ class ccEventObj {
 public:
     /* 0x00 */ ccStream* ccs;
     /* 0x04 */ ccCoord* coord;
-    /* 0x08 */ const ccEventObjTbl* tbl;
+    /* 0x08 */ ccEventObjTbl* tbl;
 
-    ccEventObj(ccStream* stream, const ccEventObjTbl* table)
+    ccEventObj(ccStream* stream, ccEventObjTbl* table)
     {
         ccCoord* c;
 
@@ -832,7 +832,7 @@ static const BossSkillNameTbl bossSkillNameTbl[6] = {
     { "x03", "TEX_kbi_skl", 2 },       { "x04", "TEX_kbi_skl", 2 }, { "x51", "TEX_gol_skl", 1 },
 };
 
-static const ccEventObjTbl eventObjTbl_0580[104] = {
+static ccEventObjTbl eventObjTbl_0580[104] = {
     { 0, "EXT_t0", 2, &p0580_0 },
     { 500, "OBJ_pas_center01", 2, &p0580_0 },
     { 501, "OBJ_pas_center02", 2, &p0580_0 },
@@ -941,7 +941,7 @@ static const ccEventObjTbl eventObjTbl_0580[104] = {
 
 
 
-static const ccEventObjTbl eventObjTbl_0581[6] = {
+static ccEventObjTbl eventObjTbl_0581[6] = {
     { 0, "EXT_t0", 2, &p0580_0 },   { 602, "EXT_t0", 0, &p0580_1 },       { 603, "EXT_t0", 0, &p0580_1 },
     { 604, "EXT_t0", 0, &p0580_1 }, { 607, "OBJ_marker01", 0, &p0580_4 }, { 100000, 0, 0, 0 },
 };
@@ -1053,7 +1053,7 @@ static inline void EmitSceneHit(ccAnmNote* note, const float* angles, ccLayer* l
 
 ccCoord* ccEventObj::SetObj(unsigned int eventNum)
 {
-    const ccEventObjTbl* l_tbl;
+    ccEventObjTbl* l_tbl;
     ccCoord* c;
 
     l_tbl = tbl;
