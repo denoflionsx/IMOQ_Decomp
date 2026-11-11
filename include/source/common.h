@@ -254,6 +254,9 @@ public:
     void ConditionBattleEffect();
     void DispConditionEffect();
 #endif
+#if defined(CCCHAR_LEVEL_DOWN) && !defined(COMMON_IMPL)
+    void LevelDown();
+#endif
 #ifdef CCCHAR_CHECK_LEVEL_UP
     // Provisional header boundary: extra declarations change MWCC literal ordering.
     int CheckLevelUp();
