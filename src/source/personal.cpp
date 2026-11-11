@@ -970,7 +970,7 @@ int ccAI::ActInDungeon()
     float dt;
 
     bp = (ccSpcChar*)bodyPtr;
-    cp = ConditionOf(bp);
+    cp = ConditionOf(bodyPtr);
     sceVu0CopyVector(mp, bp->pos);
     ChatCommandExecute();
     if (cp->sleep || cp->hold || cp->paralysis) {
@@ -1005,7 +1005,7 @@ int ccAI::ActInDungeon()
                                 if (bp->walkRunCnt == checkPartyMenberNum(CharID(bp)) * 45 + 80) {
                                     DeleteDelay(0x10014, sysMsg.id, sysMsg.id);
                                     n = sysMsg.id;
-                                    ccAISysMsgSendP(0x10014, -1, n, n, 0, (rand() >> 3) % 4 * 11, -1, bp);
+                                    ccAISysMsgSendP(0x10014, -1, n, n, 0, (rand() >> 3) % 4 * 11, -1, bodyPtr);
                                 }
                             }
                         }
@@ -1038,7 +1038,7 @@ int ccAI::ActInDungeon()
                             if (bp->walkRunCnt == checkPartyMenberNum(CharID(bp)) * 45 + 80) {
                                 DeleteDelay(0x10014, sysMsg.id, sysMsg.id);
                                 n = sysMsg.id;
-                                ccAISysMsgSendP(0x10014, -1, n, n, 0, (rand() >> 3) % 4 * 11, -1, bp);
+                                ccAISysMsgSendP(0x10014, -1, n, n, 0, (rand() >> 3) % 4 * 11, -1, bodyPtr);
                             }
                         }
                         break;
@@ -1159,7 +1159,7 @@ int ccAI::ActInDungeon()
             ChangeMode(1, 0);
             return 0;
         }
-        if (!chatCmdSkill || !ccCheckTarget(targetPtr)) {
+        if (!chatCmdSkill || ccCheckTarget(targetPtr) == 0) {
             ChangeMode(3, 0);
             return 0;
         }
@@ -1171,8 +1171,12 @@ int ccAI::ActInDungeon()
                 }
                 if (targetPtr->base->type & 0xE0) {
                     ChangeMode(3, 0);
-                    tt = targetPtr;
-                    ccAISysMsgSendP(0x10008, -1, sysMsg.id, sysMsg.id, 0, 0, ccSkillDamageValue(bp, tt, chatCmdSkill), tt);
+                    {
+                        int id = sysMsg.id;
+
+                        tt = targetPtr;
+                        ccAISysMsgSendP(0x10008, -1, id, id, 0, 0, ccSkillDamageValue(bp, tt, chatCmdSkill), tt);
+                    }
                 }
                 else {
                     ChangeMode(3, 0);
