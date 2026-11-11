@@ -49,6 +49,18 @@ inline int SkillDamage(ccChar* attacker, ccSkill* sk)
 }
 
 // Inferred inline API; the name is ours.
+inline int PatternCount(ccEff* eff)
+{
+    return eff->patNum;
+}
+
+// Inferred inline API; the name is ours.
+inline void SetElementPos(ccEffectElement* eff, float* pos)
+{
+    sceVu0CopyVector(eff->m_pos, pos);
+}
+
+// Inferred inline API; the name is ours.
 inline void SetSyncPos(ccParticleGenerator* gp, float* p)
 {
     gp->syncPosType = 0;
@@ -5403,8 +5415,6 @@ ccBubbleElement::~ccBubbleElement()
 {
     delete m_bubble;
 }
-#ifdef NON_MATCHING
-// Retail's wrap test compares into $v0 instead of $at.
 // The bubble animates through its patterns, then fades and shrinks away once fully grown.
 void ccBubbleElement::Draw()
 {
@@ -5417,7 +5427,7 @@ void ccBubbleElement::Draw()
     eff->scaleY = m_scale[1];
     eff->Draw(m_pos, m_pat);
     m_pat++;
-    if (eff->patNum <= m_pat) {
+    if (m_pat >= PatternCount(eff)) {
         m_pat = 0;
     }
     fadeEnd = AnimateFade();
@@ -5437,9 +5447,6 @@ void ccBubbleElement::Draw()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__15ccBubbleElementFv);
-#endif
 ccEffectElement* ccFallElementGenerate(ccSkill* skillPtr, int atr, int level)
 {
     ccEffectElement* eff;
@@ -5709,21 +5716,16 @@ void effSummonRingElement(float* pos, float* dirc, int type)
     eff->EnyFlg = 1;
     ccEffectElementManager::GetInstance()->Entry(eff);
 }
-#ifdef NON_MATCHING
-// Retail keeps life and fp in swapped saved registers.
 ccEffectElement* effEnergyGrow(float* pos, float* gp, float* vp, float* rp, float* fp, int life, int type)
 {
     ccEnergyGrowElement* eff;
 
     eff = new ccEnergyGrowElement(gp, vp, rp, fp, type);
-    sceVu0CopyVector(eff->m_pos, pos);
+    SetElementPos(eff, pos);
     eff->m_life = life;
     ccEffectElementManager::GetInstance()->Entry(eff);
     return eff;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", effEnergyGrow__FPfPfPfPfPfii);
-#endif
 ccEffectElement* effExplode3(float* pos, float* spd, float scale, int attr)
 {
     ccEffectElement* eff;
