@@ -923,6 +923,18 @@ static inline int FriendshipOf(ccSaveData* data, int id)
     return data->spcParam[id].friendship;
 }
 
+// Inferred target-record type reader; the name is ours.
+static inline int TargetTypeOf(ccEvTarget* record)
+{
+    return record->type;
+}
+
+// Inferred operation-record exclusion reader; the name is ours.
+static inline int OperateExceptOf(ccEvOperate* record)
+{
+    return record->except;
+}
+
 // Shared party-member reader from matched common code.
 static inline ccChar* PartyMemberOf(ccParty* party, int n)
 {
@@ -1452,20 +1464,20 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvPhase) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                int phase = eventMng->enablePhase;
+                i = eventMng->enablePhase;
                 switch (eos->comp) {
                 case 0:
-                    if (phase == eos->phase) {
+                    if (i == eos->phase) {
                         onum1++;
                     }
                     break;
                 case 1:
-                    if (phase >= eos->phase) {
+                    if (i >= eos->phase) {
                         onum1++;
                     }
                     break;
                 case 2:
-                    if (phase <= eos->phase) {
+                    if (i <= eos->phase) {
                         onum1++;
                     }
                     break;
@@ -1489,7 +1501,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvPointNum) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                for (int i = 0; i < 16; i++) {
+                for (i = 0; i < 16; i++) {
                     ccEvPoint* p = &evPoint[i];
                     if (p->evnum == eos->num) {
                         if (p->floor == game->GetFloor() && p->block == game->GetBlock()) {
@@ -1641,8 +1653,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvOperate) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                int except = eos->except;
-                if (!except) {
+                if (!OperateExceptOf(eos)) {
                     if (eos->num == -1) {
                         if (!(operate & (1 << operateSet))) {
                             onum1++;
@@ -1652,7 +1663,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                         onum1++;
                     }
                 }
-                else if (except == 1) {
+                else if (OperateExceptOf(eos) == 1) {
                     if (eos->num == -1) {
                         if (operate & (1 << operateSet)) {
                             onum1++;
@@ -1868,10 +1879,9 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                 onum0++;
                 ccEntryObj* lobj = 0;
                 int num = 0;
-                int type = eos->type;
-                switch (type) {
+                switch (TargetTypeOf(eos)) {
                 case 2:
-                    for (int i = 0; i < 5; i++) {
+                    for (i = 0; i < 5; i++) {
                         if (eos->code == RegistryIDOf(&ccSpcManager, i)) {
                             onum1++;
                             break;
@@ -1889,19 +1899,18 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                     break;
                 case 7:
                     if (bossEntry == eos->code) {
-                        ccTscb* tscb = bossTscb;
-                        if (tscb && GetParam(tscb, 0) == 0) {
+                        if (bossTscb && GetParam(bossTscb, 0) == 0) {
                             onum1++;
                         }
                     }
                     break;
                 }
-                if (type != 2 && type != 7) {
+                if (TargetTypeOf(eos) != 2 && TargetTypeOf(eos) != 7) {
                     int en = 0;
                     if (num) {
-                        for (int i = 0; i < num; i++) {
+                        for (i = 0; i < num; i++) {
                             ccCharBaseParam* bp = lobj->GetBaseParam();
-                            if ((bp->type & (1 << type)) && bp->id == eos->code) {
+                            if ((bp->type & (1 << TargetTypeOf(eos))) && bp->id == eos->code) {
                                 en++;
                                 break;
                             }
@@ -1922,8 +1931,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                 onum0++;
                 ccEntryObj* lobj = 0;
                 int num = 0;
-                int type = eos->type;
-                switch (type) {
+                switch (TargetTypeOf(eos)) {
                 case 6:
                 case 5:
                     lobj = g_entCtrl->enHead;
@@ -1935,19 +1943,18 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                     break;
                 case 7:
                     if (bossEntry == eos->code) {
-                        ccTscb* tscb = bossTscb;
-                        if (tscb && GetParam(tscb, 0) != 0) {
+                        if (bossTscb && GetParam(bossTscb, 0) != 0) {
                             onum1++;
                         }
                     }
                     break;
                 }
-                if (type != 7) {
+                if (TargetTypeOf(eos) != 7) {
                     int en = 0;
                     if (num) {
-                        for (int i = 0; i < num; i++) {
+                        for (i = 0; i < num; i++) {
                             ccCharBaseParam* bp = lobj->GetBaseParam();
-                            if ((bp->type & (1 << type)) && bp->id == eos->code) {
+                            if ((bp->type & (1 << TargetTypeOf(eos))) && bp->id == eos->code) {
                                 en++;
                                 break;
                             }
@@ -1970,7 +1977,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                 }
                 if (!ret) {
                     ccEntryObj* lobj = g_entCtrl->gimHead;
-                    for (int i = 0; i < g_entCtrl->gimNum; i++) {
+                    for (i = 0; i < g_entCtrl->gimNum; i++) {
                         if (lobj->objFlag && (lobj->base->type & 0x100000) && lobj->cmndFlag != 1) {
                             ret++;
                             break;

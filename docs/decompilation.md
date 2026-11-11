@@ -4012,10 +4012,11 @@ dispatch table is emitted by the compiled function.
 The guarded `CheckOpen` uses the shared mail-status, marker, registry-ID,
 base-parameter, party-flag, and item-list APIs. News, party-count, friendship,
 and remaining party-mask readers are inferred counterparts; their names are
-ours. Script type and exclusion caches hold promoted integers between tests;
-their local names are inferred and may represent inline values. The inferred
-`ItemAmountOf` reader promotes the script amount without adding a named local,
-and both item scans reuse the recorded root `i`.
+ours. The inferred `TargetTypeOf`, `OperateExceptOf`, and `ItemAmountOf` readers
+promote script fields without adding named caches. The root `i` first holds the
+phase and is reused by the point, target, active-object, and item scans; only the
+marker and party scans retain separate indices. All 78 local names and their
+declaration order agree with the retail records.
 Its distance comparison cases appear in order zero, two, one. The second case
 uses `!(bounds < dist)`, preserving the native unordered result. Important-item
 presence leaves the condition case directly, and `ccCheckActiveObject() == 0`
