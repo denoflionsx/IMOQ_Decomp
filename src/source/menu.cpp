@@ -127,6 +127,7 @@ extern ccEvMsgData* evMsgTblM1[];
 extern ccEvMsgData* evMsgTblM1p[];
 extern ccItemList tpcTradeList[][3][4];
 extern ccEvMsgData* breedTeachMsgTbl[];
+extern ccEvMsgData pgEvoMsg[2];
 extern ccEvMsgData* breedTeachMsgTbl2[];
 extern ccEvMsgData* spcMsgPartyOut10[];
 extern ccEvMsgData* spcMsgPartyIn10[];
@@ -10277,7 +10278,328 @@ void ccMenuCtrl::InuMenuDisp()
     font->SetPos(434.0f, 152.0f);
     font->MakeSignedNum(3, g->pure);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", BreedingMenu__10ccMenuCtrlFv);
+// Feeds the grunty on the ranch from the food in the key items. Growth can make it evolve, which
+// may hand over a Grunty Flute, and ends the menu with a fade back to the field.
+void ccMenuCtrl::BreedingMenu()
+{
+    ccMenuList* ml;
+    char str[145];
+    int i;
+    int my;
+    ccPGuso* pg;
+    char* imp;
+    int mn;
+    char strn[33];
+    ccCharBaseParam* base;
+    ccEvMsgData* msg;
+
+    ml = &menuList[menu];
+    pg = (ccPGuso*)cmndTargetPrev;
+    switch (proccess) {
+    case 0:
+        ml->index = 0;
+        ml->select = 0;
+        ml->dy = 0;
+        ml->my = 0;
+        imp = ImpItemListOf(saveData);
+        for (i = 26; i < 42; i++) {
+            if (imp[i] > 0) {
+                ml->my++;
+            }
+        }
+        if (ml->my > 0) {
+            ml->y = ml->my;
+            if (ml->y > 8) {
+                ml->y = 8;
+            }
+            exceptionDisp = 1;
+            proccess++;
+        }
+        else {
+            ccChangeCmndTarget(cmndTargetPrev);
+            BackMenu();
+        }
+        break;
+    case 1:
+        SelectScr(0, 0, 0);
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            ccChangeCmndTarget(cmndTargetPrev);
+            BackMenu();
+        }
+        else if (i == saveData->assignPADok) {
+            exceptionDisp = 2;
+            waitCount = 1;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess++;
+        }
+        break;
+    case 2:
+        imp = ImpItemListOf(saveData);
+        my = 0;
+        mn = 0;
+        for (i = 26; i < 42; i++) {
+            if (imp[i] > 0) {
+                if (my == ml->select) {
+                    mn = imp[i];
+                    itemNum = i | 0xF0000;
+                    break;
+                }
+                my++;
+            }
+        }
+        if (ccSys->pad[0].repeat & 0x1000) {
+            waitCount++;
+            if (waitCount > mn) {
+                waitCount = mn;
+            }
+            else {
+                ccSeOn(17);
+            }
+        }
+        else if (ccSys->pad[0].repeat & 0x4000) {
+            waitCount--;
+            if (waitCount <= 0) {
+                waitCount = 1;
+            }
+            else {
+                ccSeOn(17);
+            }
+        }
+        else if (ccSys->pad[0].repeat & 0x8000) {
+            if (waitCount < mn) {
+                waitCount += 10;
+                ccSeOn(17);
+                if (waitCount > mn) {
+                    waitCount = mn;
+                }
+            }
+            else {
+                waitCount = mn;
+            }
+        }
+        else if (ccSys->pad[0].repeat & 0x2000) {
+            if (waitCount > 1) {
+                waitCount -= 10;
+                ccSeOn(17);
+                if (waitCount <= 0) {
+                    waitCount = 1;
+                }
+            }
+            else {
+                waitCount = 1;
+            }
+        }
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            exceptionDisp = 1;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess = 1;
+        }
+        else if (i == saveData->assignPADok) {
+            menuStatus = 3;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess++;
+        }
+        break;
+    case 3:
+        if (menuStatus == 0) {
+            strcpy(str, ccKanjiStrSeparate(breedingMenuHelp[1], 0));
+            dec2sjis(waitCount, strn, 16, 0);
+            strcat(str, strn);
+            strcat(str, " #G");
+            strcat(str, ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
+            strcat(str, "#W.");
+            OpenInfo1(str);
+            SetKanji(menuKanji, dialogDefault);
+            ml->x = 6;
+            ml->y = 2;
+            ml->sx = ml->select;
+            ml->select = 0;
+            ml->disp = 11;
+            exceptionDisp = 0;
+            menuStatus = 1;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess++;
+        }
+        break;
+    case 4:
+        Select(0, 0, 0);
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            ccMsg->Close();
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess++;
+        }
+        else if (i == saveData->assignPADok) {
+            ccMsg->Close();
+            if (ml->select == 0) {
+                pg->EntryAffect(plw.pw, 19, (itemNum & 0xFFFF) - 26, waitCount, 0);
+                saveData->DelItem(0, itemNum >> 16, itemNum & 0xFFFF, waitCount);
+            }
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess++;
+        }
+        break;
+    case 5:
+        menuStatus = 3;
+        proccess++;
+        break;
+    case 6:
+        if (menuStatus == 0) {
+            if (pg->growthNum) {
+                waitCount = 0;
+                proccess = 10;
+            }
+            else {
+                ml->disp = 4;
+                menuStatus = 1;
+                menuWindow->InitCursol(1);
+                menuWindowPr->InitCursol(1);
+                proccess = 0;
+            }
+        }
+        break;
+    case 10:
+        switch (pg->growthNum) {
+        case 0:
+            proccess++;
+            break;
+        case 1:
+            break;
+        case 2:
+            if (waitCount == 0) {
+                OpenEvMsg(&pgEvoMsg[0], 0, -1, -1);
+            }
+            else if (waitCount == 60) {
+                ChangeEvMsg(&pgEvoMsg[1], 0, -1, -1);
+            }
+            else if (waitCount == 120) {
+                ccMsg->Close();
+            }
+            waitCount++;
+            break;
+        case 3:
+            base = pg->base;
+            msg = (ccEvMsgData*)base->msg;
+            msg += pg->msgNum;
+            OpenEvMsg(msg, pg->base->name, ccCheckVoiceGrp(base->id), pg->msgNum);
+            proccess += 2;
+            break;
+        case 5:
+            ml->index = 1;
+            proccess = 20;
+            break;
+        }
+        break;
+    case 11:
+        ml->disp = 4;
+        menuStatus = 1;
+        menuWindow->InitCursol(1);
+        menuWindowPr->InitCursol(1);
+        proccess = 0;
+        break;
+    case 12:
+        if (ccMsg->Check(1)) {
+            ml->index = 1;
+            if (pg->exist) {
+                proccess++;
+            }
+            else if (saveData->GetItemNum(0, 15, 49) > 0) {
+                proccess = 20;
+            }
+            else {
+                bgStatus = 1;
+                if (still == 0) {
+                    ccSleepAllThread();
+                    StillOn();
+                }
+                waitCount = 0;
+                proccess += 2;
+            }
+            pg->growthNum = 4;
+        }
+        break;
+    case 13:
+        if (pg->growthNum == 5) {
+            proccess = 20;
+        }
+        break;
+    case 14:
+        if (waitCount++ > 8) {
+            strcpy(str, ccKanjiStrSeparate(getItemMenuStr, 0));
+            strcat(str, "#G");
+            strcat(str, ccGetItemName(15, 49));
+            strcat(str, "#W!");
+            OpenInfo2(str, ccKanjiStrSeparate(getItemMenuStr, 8));
+            saveData->AddItem(0, 15, 49, 1);
+            ccSeOn(74);
+            proccess++;
+        }
+        break;
+    case 15:
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            ccWakeAllThread();
+            Disp();
+            ccBreathThread(1);
+            StillOff();
+            bgStatus = 3;
+            proccess = 20;
+        }
+        break;
+    case 20:
+        fade = menuFade->EntryFade(10, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
+        proccess++;
+        break;
+    case 21:
+        if (!menuFade->CheckFade(fade)) {
+            pg->EntryAffect(plw.pw, 11, 0, 0, 0);
+            proccess++;
+        }
+        break;
+    case 22:
+        menuFade->ContinueFade(fade, 10, 0);
+        proccess++;
+        break;
+    case 23:
+        if (!menuFade->CheckFade(fade)) {
+            menuFade->DeleteFade(fade);
+            if (!ml->index) {
+                ccChangeCmndTarget(cmndTargetPrev);
+                BackMenu();
+            }
+            else {
+                pg->EntryAffect(plw.pw, 0, 0, 0, 0);
+                mapStatus = 1;
+                cursolOff = 0;
+                menuNext = -1;
+                menuStatus = 3;
+                bgStatus = 3;
+                if (still == 1) {
+                    ccWakeAllThread();
+                    Disp();
+                    ccBreathThread(1);
+                    StillOff();
+                }
+                else {
+                    Disp();
+                    ccBreathThread(1);
+                }
+                firstTime = 0;
+            }
+        }
+        break;
+    }
+}
 // Food list for the grunty on the ranch, its growth parameters and, while a quantity is chosen,
 // each parameter after feeding: green where it rises, red where it falls.
 void ccMenuCtrl::BreedingMenuDisp()
