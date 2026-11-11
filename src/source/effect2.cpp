@@ -1551,12 +1551,11 @@ ccSummonsSystemElement::~ccSummonsSystemElement()
     }
 }
 #ifdef NON_MATCHING
-// Retail also loads the circle's scale state after the switch without using it.
 void ccSummonsSystemElement::Main()
 {
     ccMagicCircleElement* eff = m_effCircle;
-    int scaleEnd;
     int fadeEnd;
+    int scaleEnd;
 
     if (eff) {
         fadeEnd = 0;
@@ -1575,9 +1574,9 @@ void ccSummonsSystemElement::Main()
         if (fadeEnd) {
             eff->m_delFlag = 1;
             m_effCircle = 0;
+            m_proccess++;
         }
     }
-    m_proccess++;
     if (m_count >= 30) {
         if (!m_effSummon->m_delFlag) {
             m_effSummon->Main();

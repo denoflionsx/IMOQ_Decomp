@@ -3952,6 +3952,14 @@ An aggregate zero initializer emits
 a `.bss` template that retail lacks; `*(u_long128*)rr = 0` gives retail's single
 `sq $zero`.
 
+`ccSummonsSystemElement::Main` increments `m_proccess` only when the circle's
+fade completes, alongside clearing `m_effCircle`. Its debug locals are declared
+`eff`, `fadeEnd`, then `scaleEnd`. With that control flow, the compiler-only body
+matches except for retail's unused read of `m_status[1]` and its following hazard
+nop. Disabling dead-assignment optimization does not retain the read. Late-defined
+inline getters remain calls under the current compiler settings; they do not
+explain it. The function remains an assembly fallback.
+
 The summons and upheaval damage paths call the inferred `SkillDamage` inline. It
 loads the skill ID into a local before the other arguments, matching retail's
 argument order, while the falling elements keep their recorded `creator`, `tPos`,
