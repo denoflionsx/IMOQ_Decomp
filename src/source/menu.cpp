@@ -11273,7 +11273,203 @@ void ccMenuCtrl::BuyMenu()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", BuyMenuDisp__10ccMenuCtrlFv);
+// The shop list with prices, the bag counts, the player's gold and, once an item is chosen, the
+// quantity window with the total and how many are already held.
+void ccMenuCtrl::BuyMenuDisp()
+{
+    ccMenuList* ml;
+    ccMenuList* mlPrev;
+    int i;
+    int* il;
+    char str[177];
+    int y;
+    char* strI;
+    int n0;
+    int n1;
+    int x;
+    int df;
+
+    ml = &menuList[menu];
+    mlPrev = &menuList[ml->prev];
+    font->SetType(1);
+    font->SetColor(7);
+    font->SetAlpha(alpha);
+    {
+        int in;
+        ccItemList* il1;
+        int i;
+
+        in = 0;
+        il1 = ItemListOf(saveData, 0);
+        for (i = 0; i < 40; il1++, i++) {
+            if (il1->category >= 0 && il1->id >= 0 && il1->num > 0) {
+                in++;
+            }
+        }
+        font->SetPos(87, 56);
+        font->MakeNum(0, 2, in);
+        font->MakePacketStr(STR_SLASH, 0);
+        font->MakeNum(0, 2, 40);
+    }
+    {
+        int ins;
+        ccItemList* il1;
+        int i;
+
+        ins = 0;
+        il1 = PlItemListOf(saveData);
+        for (i = 0; i < 99; il1++, i++) {
+            if (il1->category >= 0 && il1->id >= 0 && il1->num > 0) {
+                ins++;
+            }
+        }
+        font->SetPos(159, 56);
+        font->MakeNum(0, 2, ins);
+        font->MakePacketStr(STR_SLASH, 0);
+        font->MakeNum(0, 2, 99);
+    }
+    if (mlPrev->index & 0x100) {
+        il = equipShopItemList[game->server];
+    }
+    else if (mlPrev->index & 0x800) {
+        il = magicShopItemList[game->server];
+    }
+    else {
+        il = itemShopItemList[game->server];
+    }
+    str[0] = 0;
+    y = 0;
+    for (i = ml->dy; i < ml->my; i++) {
+        if (il[i] < 0) {
+            ccKanjiStrcat(str, 0, 16);
+        }
+        else {
+            strI = ccGetItemName(il[i] >> 16, il[i] & 0xFFFF);
+            ccKanjiStrcat(str, strI, 16);
+        }
+        if (++y >= ml->y) {
+            break;
+        }
+    }
+    settingKanji[0]->Extract(str);
+    menuWindow->SetType(1);
+    if (exceptionDisp == 1) {
+        menuWindow->SetColor(7);
+        menuKanji->SetColor(7);
+    }
+    else {
+        menuWindow->SetColor(0);
+        menuKanji->SetColor(0);
+    }
+    menuWindow->SetAlpha(alpha);
+    menuKanji->SetAlpha(alpha);
+    menuWindow->SetPos(39.0f, 96.0f);
+    menuWindow->DispSquareTag(ml->x, ml->y, 0, 1, 8);
+    if (ml->y < ml->my) {
+        menuWindow->SetPos(39.0f, 96.0f);
+        menuWindow->DispScrollBar(ml->x, ml->y, ml->dy, ml->my);
+    }
+    menuKanji->SetClm(16, 0, 0, 1);
+    menuKanji->SetPos(71.0f, 84.0f);
+    menuKanji->MakePacket(0, 1);
+    x = ml->x;
+    if (ml->y < ml->my) {
+        x--;
+    }
+    df = 3;
+    if (exceptionDisp == 2) {
+        df = 2;
+    }
+    menuWindow->DispSelectCursol(39.0f, (ml->select - ml->dy) * 20 + 112, x, ml->select + (ml->page << 8), alpha, df);
+    if (mlPrev->index & 0x100) {
+        i = 4;
+    }
+    else if (mlPrev->index & 0x800) {
+        i = 1;
+    }
+    else {
+        i = 0;
+    }
+    menuKanji->Extract(ccKanjiStrSeparate(itemMenuTag, i));
+    font->SetType(1);
+    font->ctrl |= 0x10;
+    itemIcon->SetTexPos(0, 288, 9);
+    itemIcon->SetSize(14, 16);
+    settingKanji[0]->SetClm(16, 0, 0, 1);
+    for (i = 0; i < ml->y; i++) {
+        n0 = i + ml->dy;
+        if (il[n0] >= 0) {
+            if (exceptionDisp == 2) {
+                font->SetColor(0);
+                itemIcon->SetColor(0);
+                settingKanji[0]->SetColor(0);
+            }
+            else {
+                font->SetColor(7);
+                itemIcon->SetColor(7);
+                settingKanji[0]->SetColor(7);
+            }
+            font->SetAlpha(alpha);
+            font->SetPos(187, i * 20 + 112);
+            font->MakeNum(0, 7, ccGetItemPrice(il[n0] >> 16, il[n0] & 0xFFFF));
+            font->MakePacketStr((char*)"GP", 0);
+            itemIcon->SetAlpha(alpha);
+            itemIcon->SetPos(51.0f, i * 20 + 110);
+            itemIcon->MakePacket(ccGetItemIcon(il[n0] >> 16, il[n0] & 0xFFFF), 1);
+            settingKanji[0]->SetAlpha(alpha);
+            settingKanji[0]->SetPos(67.0f, i * 20 + 112);
+            settingKanji[0]->MakePacket(i, 1);
+        }
+    }
+    menuWindow->SetColor(7);
+    menuWindow->SetAlpha(alpha);
+    menuWindow->SetPos(39.0f, 282.0f);
+    menuWindow->DispSquareW2(3, 7, 1, 0);
+    str[0] = 0;
+    strcat(str, shopStr);
+    menuKanjiPr->Extract(str);
+    menuKanjiPr->SetClm(16, 0, 0, 1);
+    menuKanjiPr->SetColor(7);
+    menuKanjiPr->SetAlpha(alpha);
+    menuKanjiPr->SetPos(51.0f, 298.0f);
+    menuKanjiPr->MakePacket(0, 1);
+    font->SetColor(7);
+    font->SetAlpha(alpha);
+    font->SetPos(107, 298);
+    font->MakeNum(0, 7, plw.pw->base->gold);
+    font->MakePacketStr((char*)"GP", 0);
+    if (exceptionDisp == 2) {
+        n0 = ml->x * 14 + 87;
+        n1 = (ml->select - ml->dy) * 20 + 112;
+        menuWindowPr->SetPos(n0, n1 - 16);
+        menuWindowPr->DispSquareW2(7, 2, 1, 0);
+        menuWindowPr->DispSelectCursol(n0, n1, 10, ml->select, alpha, 6);
+        i = waitCount * ccGetItemPrice(il[ml->select] >> 16, il[ml->select] & 0xFFFF);
+        if (i > plw.pw->base->gold || waitCount == 0) {
+            font->SetColor(23);
+        }
+        else {
+            font->SetColor(22);
+        }
+        if (i > 9999999) {
+            i = 9999999;
+        }
+        font->SetAlpha(alpha);
+        font->SetPos(n0 + 8, n1);
+        font->MakeNum(0, 7, i);
+        font->MakePacketStr((char*)"GP", 0);
+        font->SetPos(n0 + 134, n1);
+        font->MakeNum(0, 2, waitCount);
+        menuWindow->SetPos(n0, n1 + 32);
+        menuWindow->DispSquareW2(7, 2, 0, 0);
+        menuKanjiPr->SetPos(n0 + 28, n1 + 40);
+        menuKanjiPr->MakePacket(1, 1);
+        font->SetColor(7);
+        font->SetAlpha(alpha);
+        font->SetPos(n0 + 134, n1 + 40);
+        font->MakeNum(0, 2, saveData->GetItemNum(0, il[ml->select] >> 16, il[ml->select] & 0xFFFF));
+    }
+}
 // Saving at a recorder; the memory card work runs in saveSys and reports through result.
 void ccMenuCtrl::RecordMenu()
 {
