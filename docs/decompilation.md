@@ -1387,9 +1387,14 @@ Compiler-only and placeholder bodies match, with `StreamMenu` adjusted as above.
 `FacePanelDisp` counts each gauge's digit columns through the inferred `Digits` inline
 and compiles under `opt_lifetimes`: retail records `n0` in `r2`, and its two inline
 result webs are then colored after the shifted alpha temporary. Open-coded chains swap
-those two saved registers. `ConditionIconDisp` tests the character type through an
-`IsType` inline like `ccConditionIconNum`'s; it and `Disp` still color `this` last,
-where retail colors it first.
+those two saved registers. `ConditionIconDisp` shares uprollstr's `GetCondition` and
+`IconNo` inlines with `ccConditionIconNum`, including `IconNo`'s labeled `one`
+temporary, and holds the type mask in `n0` before the icon loop. That keeps `n0` out of
+`MakePacket`'s `$a1` argument register, so `this` keeps 25 neighbours in the deciding
+simplify scan and is colored first, as in retail. `Disp` still colors `this` last.
+`GateMenu` counts its second and third loops in an extra `z` (`FAKEMATCH`; retail records
+none), which leaves `y` and `i` in retail's registers; `CurList(this)`,
+`switch (this->proccess)` and `++proccess` place its flash constants.
 `StatusMenu` and `StatusMenuDisp` declare `cmnd` last among their function-level locals;
 a long-lived local declared last is colored ahead of `this`, as retail's `$s0` requires.
 `StatusMenuDisp`'s party loop increments with `++y`, and `EquipmentMenuDisp` then counts
