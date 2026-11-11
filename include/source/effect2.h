@@ -333,12 +333,14 @@ public:
     /* 0x700 */ ccParticleGenerator* m_gpLeaf;
     /* 0x710 */ sceVu0FVECTOR m_tPos;
 
+    ccTreeUpheavalMngrElement(ccSkill* skillPtr, int level);
     ~ccTreeUpheavalMngrElement();
     void Main();
     ccEffectElement* _EntryLevel4(int s);
     void _Level3();
     void _Level4();
     void _SetupLevel3();
+    void _SetupLevel4();
 }; /* size 0x720 */
 typedef char check_size_ccTreeUpheavalMngrElement[sizeof(ccTreeUpheavalMngrElement) == 0x720 ? 1 : -1];
 
