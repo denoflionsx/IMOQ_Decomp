@@ -84,8 +84,54 @@ static ccParticleForceFieldParam effElementFFTbl[22] = {
     { 1, 0, 6, 0, 0.0f, { 10.0f, 0.1f, 50.0f, 1.0f } },
     { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, 1.0f, 1.0f } },
 };
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", ccElementShock__FPfi);
-void ccElementShock(float* _pos, int attr);
+// Spawns an attribute-coloured ring at a random offset around _pos.
+static void ccElementShock(float* _pos, int attr)
+{
+    float dirc[4];
+    int ringTex;
+    float pos[4];
+    float offset[4];
+    float mat[4][4];
+
+    ClearVector(dirc);
+    switch (attr & 0xFC) {
+    case 0x10:
+        ringTex = 0xBF;
+        break;
+    case 0x8:
+        ringTex = 0xBE;
+        break;
+    case 0x40:
+        ringTex = 0xC0;
+        break;
+    case 0x4:
+        ringTex = 0xC4;
+        break;
+    case 0x20:
+        ringTex = 0xC1;
+        break;
+    case 0x80:
+        ringTex = 0xC2;
+        break;
+    default:
+        ringTex = -1;
+        break;
+    }
+    if (ringTex != -1) {
+        dirc[1] = ccRandF(3.1415927f);
+        dirc[2] = ccRandF(3.1415927f);
+        ClearVector(offset);
+        offset[0] = 100.0f + ccRandF(300.0f);
+        sceVu0UnitMatrix(mat);
+        sceVu0RotMatrixY(mat, mat, fabs(ccRandF(3.1415927f)));
+        sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
+        sceVu0ApplyMatrix(offset, mat, offset);
+        ccTransPosW2P(pos, _pos);
+        sceVu0AddVector(pos, _pos, offset);
+        ccTransPosP2W(pos, pos);
+        effSummonRingElement(pos, dirc, ringTex);
+    }
+}
 ccEffectElementManager::ccEffectElementManager()
 {
     for (int i = 0; i < 1024; i++) {
