@@ -3315,12 +3315,13 @@ written out as `if (strEffLayer != 0)` gives another. Neither is the one
 retail needs. The function's own prefix (initialized declarations) moves
 nothing, while `tscb->param[0]` and `ccLayer::SetFrame` change the code.
 
-`Func_str9000`'s `BossSkillName` constructor loads the table address into
-`$s3` before the `game` test only when the pointer is copied to a local in the
-constructor. The address argument is otherwise substituted at each use. That
-removes most of the linked difference, but parsing the changed constructor
-moves `Func_str0120`'s blur order, so the draft keeps the plain parameter until
-the branch layout below is solved.
+`Func_str9000` is exact when eleven of its call bytes are forced: four in the
+opening frame, two in the fog call, one blur pair and four in the reset frame.
+Its `BossSkillName` constructor loads the table address into `$s3` before the
+`game` test only when the pointer is copied to a local in the constructor. The
+address argument is otherwise substituted at each use. Retail's mask store
+goes through a sprite-layer inline, `SetLayer(mask, layer)`, as in `audio.cpp`
+and `mailer.cpp`; the plain store swaps the two loads' registers.
 The scene wrappers share particle, noise, blur, shade, fade, and reversal controls.
 Their inferred inline APIs, including `ccObjPartCreate0580::Create`, retain the
 native layouts; names absent from the retail records are ours.
@@ -3453,12 +3454,12 @@ note loop without `!= 0`, and `str0250` keeps the default spellings. `str0250`'s
 inner note `switch` has only cases 1 through 4 and 6, which retail compiles
 as a compare chain rather than a table, and like `str0570` it clears the blur
 wrapper after the main loop. `str9000`'s
-`BossSkillName` constructor needs the table pointer in a local, as retail's
-saved register shows, but retail places the null-initializing block directly
-after the `game` test and branches back into it from the status tests. No
-structured spelling reproduces that layout yet. Tried: `else if` chains
-(MWCC does not merge the two null blocks), a nested test with `return`, a
-`switch` on the status, conditional expressions, and inline predicates.
+`BossSkillName` constructor places the null-initializing block directly
+after the `game` test and branches back into it from the status tests. MWCC
+does not merge duplicate blocks, so `else if` chains, a `switch` and inline
+predicates all lay the block out twice or after the tests. Retail's layout is
+a `goto` from the status test back to a label at the start of the null
+block.
 
 `str8800` dispatches its notes through a
 `switch` whose `default` arm precedes `case 999`; retail aligns the default

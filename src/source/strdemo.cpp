@@ -436,22 +436,35 @@ public:
     /* 0x08 */ int index;
 }; /* size 0xC */
 
+// Inferred inline API, as in audio.cpp.
+static inline void SetLayer(ccSprite* s, ccLayer* l)
+{
+    s->layer = l;
+}
+
 class BossSkillName {
 public:
     /* 0x00 */ ccMask* mask;
     /* 0x04 */ ccLayer* layer;
     /* 0x08 */ signed short index;
 
-    BossSkillName(const BossSkillNameTbl* tbl)
+    BossSkillName(const BossSkillNameTbl* p)
     {
-        if (!game || game->status == 2 || game->status == 7) {
+        const BossSkillNameTbl* tbl = p;
+
+        // Retail branches back into the null block from the status test.
+        if (!game) {
+        none:
             layer = 0;
             mask = 0;
         }
         else {
+            if (game->status == 2 || game->status == 7) {
+                goto none;
+            }
             layer = new ccLayer(101, 0);
             mask = new ccMask(128, 0);
-            mask->layer = layer;
+            SetLayer(mask, layer);
             mask->SetTex(tbl->ccsName, tbl->texName, 1);
             index = tbl->index;
         }
