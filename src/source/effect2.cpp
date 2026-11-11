@@ -22,6 +22,14 @@ inline ccClump::ccClump(ccStream* ccsc, const char* name)
     Init(static_cast<ccClumpChunk*>(ccsc->GetChunkAdrsF(name, 0)));
 }
 
+// Inferred inline API; the name is ours. Retail reads the skill ID before the other arguments.
+inline int SkillDamage(ccSkill* sk)
+{
+    int ID = sk->ID;
+
+    return ccSkillDamage2(sk->creator, sk->target, sk->tPos, sk->tType, sk->acFlag, ID);
+}
+
 // Inferred inline API; the name is ours.
 inline void SetSyncPos(ccParticleGenerator* gp, float* p)
 {
@@ -872,8 +880,6 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Entry__25ccSoilUpheavalMngr
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3524_5ED5F0);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__19ccFireSummonElementFP7ccSkilli);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__19ccFireSummonElementFv);
-#ifdef NON_MATCHING
-// Retail loads the skill ID argument before the others.
 void ccFireSummonElement::Main()
 {
     ELEMENT_T* elements = m_elements;
@@ -891,7 +897,7 @@ void ccFireSummonElement::Main()
                         cameraShake(2, 2, 20, 2);
                     }
                     if (i == 0 && ccSkillEntryCheck(m_skillPtr)) {
-                        ccSkillDamage2(m_skillPtr->creator, m_skillPtr->target, m_skillPtr->tPos, m_skillPtr->tType, m_skillPtr->acFlag, m_skillPtr->ID);
+                        SkillDamage(m_skillPtr);
                     }
                 }
                 elements->elm->Main();
@@ -903,9 +909,6 @@ void ccFireSummonElement::Main()
         m_delFlag = 1;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__19ccFireSummonElementFv);
-#endif
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3643);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__21ccWaterSummonsElementFP7ccSkilli);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__Q221ccWaterSummonsElement9ELEMENT_TFv);
@@ -923,23 +926,17 @@ void ccWaterSummonsElement::Main()
         Level4();
     }
 }
-#ifdef NON_MATCHING
 // Level 3 drops the ice fall and deals the damage when it lands.
 void ccWaterSummonsElement::Level3()
 {
     m_iceFall->Main();
     if (m_iceFall->m_delFlag) {
         if (ccSkillEntryCheck(m_skillPtr)) {
-            ccSkillDamage2(m_skillPtr->creator, m_skillPtr->target, m_skillPtr->tPos, m_skillPtr->tType, m_skillPtr->acFlag, m_skillPtr->ID);
+            SkillDamage(m_skillPtr);
         }
         m_delFlag = 1;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Level3__21ccWaterSummonsElementFv);
-#endif
-#ifdef NON_MATCHING
-// Retail loads the skill ID argument before the others.
 void ccWaterSummonsElement::Level4()
 {
     ccEffectElement* elm;
@@ -968,7 +965,7 @@ void ccWaterSummonsElement::Level4()
                         ccElementShock(elements->elm.m_pos, 8);
                     }
                     if (i == 0 && ccSkillEntryCheck(m_skillPtr)) {
-                        ccSkillDamage2(m_skillPtr->creator, m_skillPtr->target, m_skillPtr->tPos, m_skillPtr->tType, m_skillPtr->acFlag, m_skillPtr->ID);
+                        SkillDamage(m_skillPtr);
                     }
                 }
                 elm = &elements->elm;
@@ -981,9 +978,6 @@ void ccWaterSummonsElement::Level4()
         m_delFlag = 1;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Level4__21ccWaterSummonsElementFv);
-#endif
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3811);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__23ccThunderSummonsElementFP7ccSkilli);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__Q223ccThunderSummonsElement9THUNDER_TFv);
