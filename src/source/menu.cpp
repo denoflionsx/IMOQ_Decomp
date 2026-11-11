@@ -69,7 +69,7 @@ public:
     /* 0x18 */ int selectCnt;
     /* 0x1C */ int selectOld;
     /* 0x20 */ int setNum[4];
-    /* 0x30 */ float mat[4][4];
+    /* 0x30 */ float mat[4][4] __attribute__((aligned(16)));
     /* 0x70 */ ccStream* ccs;
     /* 0x74 */ ccLayer* layer;
     /* 0x78 */ ccLayer* maskLayer;
@@ -81,6 +81,17 @@ public:
     /* 0x90 */ ccSprite* hackMask;
 
     ccHackMenu(ccStream* c);
+    ~ccHackMenu()
+    {
+        delete hackMask;
+        delete compAnm;
+        delete frameAnm;
+        delete crystalAnm;
+        delete backAnm;
+        delete camAnm;
+        delete maskLayer;
+        delete layer;
+    }
     // Inferred inline API; the name is ours. FAKEMATCH: the a and c locals order the loads.
     void SetView(ccLayer* l)
     {
@@ -95,6 +106,7 @@ public:
     void Draw();
     int Select();
 }; /* size 0xA0 */
+typedef char check_size_ccHackMenu[sizeof(ccHackMenu) == 0xa0 ? 1 : -1];
 
 // FAKEMATCH: the compiler pools this "/" with the copy in ccMenuCtrl::Disp, which still links
 // from assembly. Replace STR_SLASH with the literal once Disp is reconstructed.
@@ -182,6 +194,7 @@ extern char* inBattleMenuWarn;
 extern char* partyMenuWarn[];
 extern char* partyMenuHelp[3];
 extern char* statusClassStr;
+extern char* gtHackInfo;
 extern char* gtHackStr;
 extern char* statusMenuStr[6];
 extern char* fountainMenuHelp[];
@@ -235,6 +248,9 @@ ccEquipmentParam* ccGetEquipWeapon6Param(int id);
 void ccSkillRequest(ccChar* cp, ccChar* tp, int id);
 void ccEquipChangeMenuSub(int n, ccCondition* con, ccCharParamElement* elm, short* skl, int ca, int id);
 static void ccThStrParty(ccTscb* tscb);
+void ccThGtHackMenu(ccTscb* tsm);
+void ccSndGateHack(int f);
+void ccSetGtHack();
 void ccSpcMessageOpenTreasureBox();
 ccSkillParam* ccGetSkillParam(int id);
 void fontOffFlip();
@@ -350,6 +366,11 @@ static inline void ChangeInfo3(char* m0, char* m1, char* m2)
     ccMsg->ChangeInfo(m0, m1, m2, 0, -1, -1);
 }
 
+// Inferred inline API; the name is ours.
+static inline void DispInfo2(char* m0, char* m1)
+{
+    ccMsg->DispInfo(m0, m1, 0, 0);
+}
 static inline void ChangeInfo2(char* m0, char* m1)
 {
     ccMsg->ChangeInfo(m0, m1, 0, 0, -1, -1);
@@ -400,6 +421,20 @@ static inline void AddFoodCount(ccSaveData* s, int id)
     s->pucciFoodCount[n]++;
     if (s->pucciFoodCount[n] > 10000) {
         s->pucciFoodCount[n] = 10000;
+    }
+}
+
+// Inferred inline API; the name is ours.
+static inline void BreakProtect(ccSaveData* s, int code)
+{
+    s->protectArea[code / 32] |= 1 << (code % 32);
+}
+
+static inline void AddAreaCount(ccSaveData* s)
+{
+    s->areaCount++;
+    if (s->areaCount > 10000) {
+        s->areaCount = 10000;
     }
 }
 
@@ -12752,7 +12787,197 @@ int ccHackMenu::Select()
     }
     return ret;
 }
+#ifdef NON_MATCHING
+// Gate hacking: flashes the warning, fades into the hacking scene and runs ccHackMenu. A cleared
+// gate uses up the virus cores, marks the area's protect as broken and generates its words.
+void ccMenuCtrl::GtHackMenu()
+{
+    int i;
+    EVENTAREA_INFO* info;
+    int bgcol;
+    ccStream* ccs;
+    ccHackMenu* hm;
+    int d;
+
+    switch (proccess) {
+    case 0:
+        menuStatus = 3;
+        exceptionDisp = 0;
+        waitCount = 30;
+        temp[4] = 0;
+        proccess++;
+        ccSndGateHack(0);
+        break;
+    case 1:
+        waitCount++;
+        if (waitCount < 25) {
+            DispInfo2(ccKanjiStrSeparate(gtHackInfo, 0), ccKanjiStrSeparate(gtHackInfo, 1));
+        }
+        else if (waitCount > 30) {
+            waitCount = 0;
+            menuFade->EntryFlash2(2, 8, 0x1C4040FF, 0.0f, 0.0f, 512.0f, 448.0f);
+            ccSeOn(20);
+            temp[4]++;
+        }
+        if (temp[4] > 3) {
+            bgStatus = 3;
+            proccess++;
+        }
+        break;
+    case 2:
+        info = worldman->GetEventAreaInfo();
+        tscb = ccStartThread((void (*)(void*))ccThGtHackMenu, 0x22, 0x800);
+        tscb->param[0] = 1;
+        fade = -1;
+        waitCount = 0;
+        for (;;) {
+            if (waitCount > 25 && waitCount < 60 && waitCount % 6 == 0) {
+                int r = rand() % 4 + 3;
+
+
+                menuNoiz->SetNoiz(r, r, r);
+            }
+            if (waitCount == 45) {
+                fade = menuFade->EntryFade(20, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
+            }
+            if (fade >= 0 && !menuFade->CheckFade(fade)) {
+                break;
+            }
+            waitCount++;
+            Disp();
+            ccBreathThread(1);
+        }
+        ccChat->CloseChat();
+        menuNoiz->SetNoiz(0, 0, 0);
+        StillOff();
+        bgcol = ccSys->bgColor;
+        SetBgColor(ccSys, 0);
+        ccBreathThread(2);
+        menuFade->DeleteFade(fade);
+        for (;;) {
+            if (!tscb->param[0]) {
+                ccDeleteThread(tscb);
+                break;
+            }
+            ccBreathThread(1);
+        }
+        menuFade->EntryFlash(10, 0x50E0C000, 0.0f, 0.0f, 512.0f, 448.0f);
+        ccs = ccStream::GetCCSAdrs("xdhhack");
+        hm = new ccHackMenu(ccs);
+        for (i = 0; i < 55; i++) {
+            hm->Draw();
+            Disp();
+            ccBreathThread(1);
+        }
+        menuFade->EntryFlash(10, 0x50E0C000, 0.0f, 0.0f, 512.0f, 448.0f);
+        hm->crystal = 1;
+        for (i = 0; i < 60; i++) {
+            hm->Draw();
+            Disp();
+            ccBreathThread(1);
+        }
+        menuFade->EntryFlash(10, 0x50E0C000, 0.0f, 0.0f, 512.0f, 448.0f);
+        hm->frame = 1;
+        hm->fontStatus = 1;
+        menuStatus = 1;
+        exceptionDisp = 1;
+        while (!(d = hm->Select())) {
+            hm->Draw();
+            Disp();
+            ccBreathThread(1);
+        }
+        if (d != saveData->assignPADcancel) {
+            hm->complete = 1;
+            for (i = 0; i < 90; i++) {
+                hm->Draw();
+                Disp();
+                ccBreathThread(1);
+            }
+        }
+        fade = menuFade->EntryFade(20, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
+        menuStatus = 3;
+        hm->frame = 1;
+        hm->frameAnm->SetAnm(hm->ccs, "ANM_xdhfram1", 0);
+        hm->frameAnm->SetFogSw(0);
+        hm->fontStatus = 3;
+        while (menuFade->CheckFade(fade)) {
+            hm->Draw();
+            Disp();
+            ccBreathThread(1);
+        }
+        ccBreathThread(2);
+        menuFade->DeleteFade(fade);
+        delete hm;
+        ccBreathThread(2);
+        ccFileListDeleteOne(&flGtHackMenu);
+        if (d == saveData->assignPADcancel) {
+            ccSndGateHack(1);
+            SetBgColor(ccSys, bgcol & 0xFFFFFF);
+            fade = menuFade->EntryFade(20, 0x80000000, 0, 0.0f, 0.0f, 512.0f, 448.0f);
+            ccWakeAllThread();
+            waitCount = 0;
+            for (;;) {
+                if (waitCount % 6 == 0) {
+                    int r = rand() % 4 + 3;
+
+
+                    menuNoiz->SetNoiz(r, r, r);
+                }
+                if (waitCount >= 40) {
+                    break;
+                }
+                waitCount++;
+                Disp();
+                ccBreathThread(1);
+            }
+            menuNoiz->SetNoiz(0, 0, 0);
+            menuFade->DeleteFade(fade);
+            ccSndGateHack(2);
+            Disp();
+            ccBreathThread(1);
+            Disp();
+            ccBreathThread(1);
+            menuNext = -1;
+            menuStatus = 3;
+            bgStatus = 3;
+            if (still == 1) {
+                ccWakeAllThread();
+                Disp();
+                ccBreathThread(1);
+                StillOff();
+            }
+            else {
+                Disp();
+                ccBreathThread(1);
+            }
+            firstTime = 0;
+            return;
+        }
+        if (info->protect[1]) {
+            saveData->DelItem(0, 15, info->protect[0], info->protect[1]);
+        }
+        if (info->protect[3]) {
+            saveData->DelItem(0, 15, info->protect[2], info->protect[3]);
+        }
+        if (info->protect[5]) {
+            saveData->DelItem(0, 15, info->protect[4], info->protect[5]);
+        }
+        if (info->protect[7]) {
+            saveData->DelItem(0, 15, info->protect[6], info->protect[7]);
+        }
+        BreakProtect(saveData, info->code);
+        ccSpcManager.DeleteNoPartyMember();
+        game->setupMode = 1;
+        ccSetGtHack();
+        ccSndGateHack(2);
+        AddAreaCount(saveData);
+        worldman->SetGenerateCode(temp[0], temp[1], temp[2]);
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtHackMenu__10ccMenuCtrlFv);
+#endif
 void ccThGtHackMenu(ccTscb* tsm)
 {
     tsm->mask |= 2;
