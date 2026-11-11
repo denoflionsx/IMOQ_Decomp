@@ -534,6 +534,63 @@ public:
 }; /* size 0x5B0 */
 typedef char check_size_ccSummonsSystemElement[sizeof(ccSummonsSystemElement) == 0x5B0 ? 1 : -1];
 
+class ccEffThunderData {
+public:
+    /* 0x00 */ float DefaultAngle;
+    /* 0x04 */ float RandAngle;
+    /* 0x08 */ float DefaultScale;
+    /* 0x0C */ float RandScale;
+    /* 0x10 */ int Mode;
+    /* 0x14 */ unsigned char EFF_SW;
+    /* 0x20 */ sceVu0FVECTOR RndPoint;
+    /* 0x30 */ sceVu0FVECTOR OffSet;
+}; /* size 0x40 */
+typedef char check_size_ccEffThunderData[sizeof(ccEffThunderData) == 0x40 ? 1 : -1];
+
+class ccThunderBoltElement : public ccEffectElement {
+public:
+    class THUNDER_T {
+    public:
+        /* 0x00 */ sceVu0FVECTOR spot;
+        /* 0x10 */ int breakPoint;
+    }; /* size 0x20 */
+
+    /* 0x190 */ THUNDER_T* m_thunderTbl;
+    /* 0x1A0 */ sceVu0FVECTOR CenterPos;
+    /* 0x1B0 */ sceVu0FVECTOR TopPos;
+    /* 0x1C0 */ float (*Pos)[4];
+    /* 0x1C4 */ float (*Scale)[4];
+    /* 0x1C8 */ float TopRange;
+    /* 0x1CC */ float BottomRange;
+    /* 0x1D0 */ int Thunder_Mode;
+    /* 0x1D4 */ int Num;
+    /* 0x1D8 */ unsigned char flg;
+    /* 0x1D9 */ unsigned char flg2;
+    /* 0x1DC */ int hoge;
+    /* 0x1E0 */ ccEffThunderData DefaultData;
+    /* 0x220 */ float DefaultAngle;
+    /* 0x224 */ float RandAngle;
+    /* 0x228 */ int DefaultScale;
+    /* 0x22C */ int RandScale;
+    /* 0x230 */ sceVu0FVECTOR RndPoint;
+    /* 0x240 */ sceVu0FMATRIX SpMat;
+    /* 0x280 */ ccStream* Effccsc;
+    /* 0x284 */ ccClump* EffCmp;
+    /* 0x288 */ int Time;
+    /* 0x28C */ unsigned char EndFlg;
+
+    ccThunderBoltElement(float* pos, int num, float range, int mode, ccEffThunderData* data);
+    void Main()
+    {
+        Draw();
+    }
+    ~ccThunderBoltElement();
+    void UnitPoint();
+    void SetBreakPoint();
+    void Draw();
+}; /* size 0x290 */
+typedef char check_size_ccThunderBoltElement[sizeof(ccThunderBoltElement) == 0x290 ? 1 : -1];
+
 class ccThunderFallElement : public ccMoveElement {
 public:
     class ELEMENT_T;
