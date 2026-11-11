@@ -27,7 +27,7 @@ rebuild byte for byte. Packing reruns only when a file or folder under `disc/` c
 | `VOICE*/SPC*.BIN`, `BGM.BIN`, `FOOD*.BIN` | `<bank>.json` and one WAV per line (48 kHz; `BGM` is stereo); `VOICE/seWavTbl.json` maps GCMN's line tables to the files |
 | other `VOICE*` banks | one WAV per bank |
 | `STREAM/*.BIN` | `STREAM/streams.json` (members, retail tables) and one CCS folder per member under `STREAM/<archive>/` |
-| executable text | `TEXT/<unit>.json`: message tables decoded to UTF-8 (so far `strmsg`, the cutscene subtitles, `evmsg`, the event dialogue, GCMN's `msgtbl`, field, shop, and character messages, DESKTOP's mail (`mailtbl`, `mailtblp`), TOPPAGE's message board (`bbsmsg`, `bbsmsgP`), the menus' text (`menumsg`), the party members' chat (`spcchat`), the town players' speech bubbles (`rtownnpc`'s chat tables), and GCMN's parameter tables: items, equipment, skills, enemies, bosses, town characters, and field objects (`itemtbl`, `equiptbl`, `skilltbl`, `enemytbl`, `bosstbl`, `npctbl`, `gimtbl`), DEMO's party characters (`chartbl`), DESKTOP's staff roll (`srdata`), and the loading screen's town names (`loaddisp`)) |
+| executable text | `TEXT/<unit>.json`: message tables decoded to UTF-8 (so far `strmsg`, the cutscene subtitles, `evmsg`, the event dialogue, GCMN's `msgtbl`, field, shop, and character messages, DESKTOP's mail (`mailtbl`, `mailtblp`), TOPPAGE's message board (`bbsmsg`, `bbsmsgP`), the menus' text (`menumsg`), the party members' chat (`spcchat`), the town players' speech bubbles (`rtownnpc`'s chat tables), and GCMN's parameter tables: items, equipment, skills, enemies, bosses, town characters, and field objects (`itemtbl`, `equiptbl`, `skilltbl`, `enemytbl`, `bosstbl`, `npctbl`, `gimtbl`), DEMO's party characters (`chartbl`), DESKTOP's staff roll (`srdata`), the loading screen's town names (`loaddisp`), book messages and rewards (`book`), and world keywords and generation tables (`world_man`)) |
 | `DATA/SNDDATA.BIN` | `DATA/SNDDATA/SNDDATA.json` (banks in file order, `snddtbl`'s tables) and one folder per bank: `bank.json`, one WAV per sample, one MIDI file per sequence |
 | `PSS`, `MODULES`, `ICON.BIN`, `OUTSIDE.BIN` | copied unchanged |
 
@@ -40,7 +40,7 @@ The pipeline lives in `tools/assets/`:
 | `stream.py` | `STREAM/*.BIN` and the stream tables |
 | `voice.py` | voice banks and `seWavTbl` |
 | `sound.py`, `adpcm.py`, `midi.py` | `SNDDATA.BIN`'s sound banks and `snddtbl`, SPU ADPCM, and SQ sequences as MIDI |
-| `text.py` | message tables in the executable |
+| `text.py`, `table_units.py` | executable text, parameter tables, and recovered mixed table layouts |
 | `iso.py` | the disc image |
 | `executable.py` | tables read from the retail executable, and the generated includes |
 | `ccs.py`, `chunks.py`, `setup_chunks.py` | CCS folders, chunk walking, and named setup records |
@@ -237,13 +237,29 @@ page ends the list. `loaddisp` is a string unit like
 in `loaddisp.cpp`. With the titles and names case-swapped, a full boot to The World's
 login showed "aQUA cAPITAL" and "mAC aNU" on the loading screen.
 
-Text that stays in assembly for now: `book`'s strings (its small data is in the main
-image, and its code's literals follow the data's in its rodata), `world_man`'s area
-words (its strings are still `INCLUDE_RODATA` pieces among the code's), the desktop's
-name-entry messages in `namemsg.h` (each including unit keeps its own copy, and the
-screens that show them are still assembly), and strings written in code, such as
-`sdmng`'s memory card messages. They can move to the pipeline as their units are
-decompiled.
+`TEXT/book.json` contains 159 declarations in their original source order: book
+labels, four-slot `ccMsgData` messages and their chain pointers, numeric limits,
+`BookOfs`, item categories, and reward tables. Message chains name another message
+in the same unit. Keep reward sentinels and index relationships intact. Book data
+spans main-image small data and GCMN strings; extraction follows both images.
+
+`TEXT/world_man.json` contains 22 tables: 305 keyword records, dungeon limits,
+126 event-area overrides, event CCS names, field/background records, and dungeon,
+town, and town-object names. Fields retain their recovered names and values,
+including flags, IDs, and protection arrays. Keep table names and runtime index
+relationships intact. Neither unit includes literals written inside functions.
+The generated includes preserve mixed declaration order and pooled string order.
+Older editable trees missing these two JSON files use the bundled retail includes.
+
+All text units were extracted and regenerated together; all five resulting image
+hashes match retail. Changes to a book title, book limit, and keyword priority were
+also verified in the linked images, then reverted. These new edits have not been
+checked in the emulator.
+
+The desktop's name-entry messages in `namemsg.h` still stay outside this pipeline:
+each including unit keeps its own copy, and the screens that show them are still
+assembly. Strings written in code, such as `sdmng`'s memory card messages, also
+remain in their owning functions.
 
 With names and descriptions case-swapped and written into RAM from the free-roam
 savestate, the Items menu listed "hEALTH dRINK" ("rESTORE 150 hp.") and Equipment showed

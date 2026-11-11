@@ -35,15 +35,21 @@ Parameter units (itemtbl, equiptbl, skilltbl, enemytbl, bosstbl, npctbl, gimtbl 
 DESKTOP) hold arrays of classes whose names, models, and descriptions sit among stats, item codes (four-character
 constants such as 'R000'), prices, and pointers to entry functions, messages, and animations. Every field is kept by its DWARF name.
 
+Mixed units (book in GCMN and world_man in the executable) preserve the original order of strings,
+messages, reward tables, and world-generation records. Book messages have four string slots; their chain
+pointers name another message in the same unit. Layouts and declaration order are in table_units.py.
+
 Retail strings sometimes carry extra NULs that the game never reads but that keep each string's size, which
 MWCC aligns to 16 bytes from 16 bytes up and to 8 below. Unpacking recovers them from the retail layout:
 messages get extra empty lines after the three, and mail bodies a "pad" count.
 """
 import json
 import struct
+from pathlib import Path
 
 from elftools.elf.elffile import ELFFile
 
+import table_units
 from executable import GCMN_BASE, objects, read_address, symbol, write_include
 
 ENCODING = 'cp932'
@@ -101,8 +107,21 @@ class ParamUnit:
     kind = 'params'
 
     def __init__(self, cls, fields, tables, header, overlay, externs=None):
+        self.literal_boundary = True
         self.tables = [(t, cls, fields) if isinstance(t, str) else t for t in tables]
         self.header, self.overlay, self.externs = header, overlay, externs or {}
+
+
+class MixedUnit:
+    """Primitive arrays, pointer strings, and scalar/array records sharing one source literal pool."""
+    kind = 'mixed'
+
+    def __init__(self, declarations, overlay=None):
+        self.declarations = declarations
+        self.tables = [(name, cls, table_units.SCHEMAS[cls]) for name, cls, _ in declarations]
+        self.overlay = overlay
+        # Function literals follow these table literals in the same TU; they constrain their own alignment.
+        self.literal_boundary = False
 
 
 ITEM_FIELDS = [('name', 's'), ('code', 'c'), ('skillID', 'i'), ('price', 'i'), ('str', 's')]
@@ -158,7 +177,7 @@ def field_format(fields):
             out += field_format([(None, field[0])] * field[1])
         else:
             out += f'{field[1:]}{field[0].replace("a", "s")}' if field[0] in 'xa' else {
-                's': 'I', 'i': 'i', 'z': 'i', 'c': 'i', 'h': 'h', 'f': 'f', 'p': 'I'}[field]
+                's': 'I', 'i': 'i', 'b': 'b', 'z': 'i', 'c': 'i', 'h': 'h', 'f': 'f', 'p': 'I'}[field]
     return out
 
 
@@ -171,7 +190,7 @@ class Memory:
             self.image, self.base = (disc / overlay[0]).read_bytes(), overlay[1]
 
     def read(self, address, size):
-        if self.image is None:
+        if self.image is None or not self.base <= address < self.base + len(self.image):
             return read_address(self.elf, address, size)
         return self.image[address - self.base:address - self.base + size]
 
@@ -180,6 +199,8 @@ class Memory:
 
 
 UNITS = {
+    'book': MixedUnit(table_units.BOOK, ('DATA/GCMN.PRG', GCMN_BASE)),
+    'world_man': MixedUnit(table_units.WORLD),
     'strmsg': Unit('strMsg0090', 'evStrMsgTbl',
                    ['// Cutscene subtitles: mode, speaker, and three lines, each ended by \\0 (unused lines are empty).']),
     'evmsg': Unit('evMsgM101', 'evm101Tbl',
@@ -546,8 +567,11 @@ def unpack_params(elf, memory, unit):
         lines = raw.rstrip(b'\0').split(b'\0')
         entry = decoded[address] = {'lines': [decode(line) for line in lines], 'pad': 0}
         literals.add(address, len(raw.rstrip(b'\0')) + 1, lambda extra, entry=entry: entry.update(pad=extra))
-    following = next(entry for entry in objects(elf) if entry['st_value'] > strings[-1])
-    literals.place((following['st_value'], alignment(following['st_size'])))
+    if unit.literal_boundary:
+        following = next(entry for entry in objects(elf) if entry['st_value'] > strings[-1])
+        literals.place((following['st_value'], alignment(following['st_size'])))
+    else:
+        literals.place()
 
     names = {entry['st_value']: entry.name.split('__F')[0] if entry['st_info']['type'] == 'STT_FUNC' else entry.name
              for entry in elf.get_section_by_name('.symtab').iter_symbols()
@@ -561,7 +585,7 @@ def unpack_params(elf, memory, unit):
             if isinstance(field, list):
                 row[name] = build(field, values)
             elif isinstance(field, tuple):
-                row[name] = [next(values) for _ in range(field[1])]
+                row[name] = [build([('value', field[0])], values)['value'] for _ in range(field[1])]
             elif field == 's':
                 address = next(values)
                 row[name] = string_value(decoded[address]['lines'], decoded[address]['pad']) if address else None
@@ -587,6 +611,56 @@ def unpack_params(elf, memory, unit):
                 row[name] = next(values)
         return row
     return {table: [build(fields_of[table], iter(row)) for row in rows] for table, rows in records.items()}
+
+
+def unpack_mixed(elf, memory, unit):
+    records = unpack_params(elf, memory, unit)
+    out = {}
+    for name, cls, count in unit.declarations:
+        rows = records[name]
+        if cls in ('int', 'char*'):
+            rows = [row['value'] for row in rows]
+        out[name] = rows if count is not None else rows[0]
+    return out
+
+
+def include_mixed(unit, name, tables):
+    expected = {table for table, _, _ in unit.declarations}
+    if set(tables) != expected:
+        raise ValueError(f'TEXT/{name}.json must retain its declared table names')
+    lines = [GENERATED, '']
+    messages = {table for table, cls, _ in unit.declarations if cls == 'ccMsgData'}
+    chains = {value['chain'] for table, value in tables.items() if table in messages and value['chain']}
+    if chains - messages:
+        raise ValueError('message chain must name a message in this unit')
+    lines += [f'extern ccMsgData {target};' for target in sorted(chains)]
+    for table, cls, count in unit.declarations:
+        value = tables[table]
+        rows = value if count is not None else [value]
+        text = []
+        for row in rows:
+            where = f'TEXT/{name}.json {table}'
+            if cls == 'char*':
+                text.append(string_literal(row, where))
+            elif cls == 'int':
+                text.append(str(int(row)))
+            elif cls == 'ccMsgData':
+                if len(row['str']) > 4:
+                    raise ValueError('ccMsgData has four string slots')
+                strings = list(row['str'])
+                while strings and strings[-1] is None:
+                    strings.pop()
+                fields = [hex(row['emode']), row['chain'] or '0']
+                if strings:
+                    fields.append('{ ' + ', '.join(string_literal(v, where) for v in strings) + ' }')
+                text.append('{ ' + ', '.join(fields) + ' }')
+            else:
+                text.append(initialiser(table_units.SCHEMAS[cls], row, where))
+        if count is None:
+            lines += [f'{cls} {table} = {text[0]};', '']
+        else:
+            lines += [f'{cls} {table}[{len(rows)}] = {{'] + ['    ' + item + ',' for item in text] + ['};', '']
+    return lines
 
 
 def kinds(fields):
@@ -623,7 +697,7 @@ def unpack(disc, elf_path, out):
         elf = ELFFile(file)
         for name, unit in UNITS.items():
             memory = Memory(elf, disc, unit.overlay)
-            reader = {'mail': unpack_mail, 'board': unpack_board, 'strings': unpack_strings, 'params': unpack_params}.get(unit.kind, unpack_messages)
+            reader = {'mail': unpack_mail, 'board': unpack_board, 'strings': unpack_strings, 'params': unpack_params, 'mixed': unpack_mixed}.get(unit.kind, unpack_messages)
             tables = reader(elf, memory, unit)
             path = out / 'TEXT' / f'{name}.json'
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -634,8 +708,8 @@ def dumps(tables):
     """JSON with one line per message, mail, or pointer table; text stays readable (not \\u-escaped)."""
     parts = []
     for name, rows in tables.items():
-        if isinstance(rows, dict):
-            parts.append(f' "{name}": {json.dumps(rows)}')
+        if not isinstance(rows, list):
+            parts.append(f' "{name}": {json.dumps(rows, ensure_ascii=False)}')
         else:
             lines = ',\n'.join('  ' + json.dumps(row, ensure_ascii=False) for row in rows)
             parts.append(f' "{name}": [\n{lines}\n ]')
@@ -758,7 +832,15 @@ def initialiser(fields, row, where):
         if isinstance(field, list):
             parts.append(initialiser(field, value, where))
         elif isinstance(field, tuple):
-            parts.append('{ ' + ', '.join(str(v) for v in value) + ' }')
+            if field[0] == 's':
+                items = [string_literal(v, where) for v in value]
+            elif field[0] == 'p':
+                items = [v or '0' for v in value]
+            elif field[0] == 'f':
+                items = [c_float(v) for v in value]
+            else:
+                items = [str(v) for v in value]
+            parts.append('{ ' + ', '.join(items) + ' }')
         elif field == 's':
             parts.append(string_literal(value, f'{where} {name}'))
         elif field == 'c' and isinstance(value, str):
@@ -821,7 +903,12 @@ def include_params(unit, name, tables):
 
 def pack(src, include_path):
     for name, unit in UNITS.items():
-        tables = json.loads((src / 'TEXT' / f'{name}.json').read_text())
-        writer = {'mail': include_mail, 'board': include_board, 'strings': include_strings, 'params': include_params}.get(unit.kind, include_messages)
+        path = src / 'TEXT' / f'{name}.json'
+        if unit.kind == 'mixed' and not path.exists():
+            retail = Path('include/source', f'{name}_text.inc')
+            write_include(include_path / 'source' / f'{name}_text.inc', retail.read_text().splitlines())
+            continue
+        tables = json.loads(path.read_text())
+        writer = {'mail': include_mail, 'board': include_board, 'strings': include_strings, 'params': include_params, 'mixed': include_mixed}.get(unit.kind, include_messages)
         lines = writer(unit, name, tables)
         write_include(include_path / 'source' / f'{name}_text.inc', lines)

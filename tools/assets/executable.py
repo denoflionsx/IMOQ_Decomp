@@ -20,7 +20,10 @@ def read_address(elf, address, size):
 
 
 def symbol(elf, name):
-    return elf.get_section_by_name('.symtab').get_symbol_by_name(name)[0]
+    # Reuse the section's name index while extracting many tables from one executable.
+    if not hasattr(elf, '_asset_symtab'):
+        elf._asset_symtab = elf.get_section_by_name('.symtab')
+    return elf._asset_symtab.get_symbol_by_name(name)[0]
 
 
 def symbol_bytes(elf, name):

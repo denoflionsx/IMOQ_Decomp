@@ -39,7 +39,7 @@ ASSET_TABLES = [f'{ASSET_INCLUDE}/source/{name}' for name in ('datatbl_files.inc
                                                                     'bbsmsg_text.inc', 'bbsmsgP_text.inc', 'menumsg_text.inc', 'spcchat_text.inc', 'rtownnpc_text.inc',
                                                                     'itemtbl_text.inc', 'equiptbl_text.inc', 'skilltbl_text.inc', 'bosstbl_text.inc',
                                                                     'enemytbl_text.inc', 'npctbl_text.inc', 'gimtbl_text.inc', 'srdata_text.inc', 'loaddisp_text.inc', 'chartbl_text.inc',
-                                                                    'snddtbl_tables.inc')]
+                                                                    'snddtbl_tables.inc', 'book_text.inc', 'world_man_text.inc')]
 BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -enum min -str readonly' + (f' -I{ASSET_INCLUDE}' if Path('disc').is_dir() else '') + ' -Iinclude -Isrc'
 # Retail precompiled the engine headers: their inlines have no debug records, unit names start past them.
 PREFIX = 'include/prefix.pch'
@@ -523,11 +523,13 @@ def build_units(ninja, image, owned_sections, retail_names, objdiff_units):
         variables['link_command'] = (f'&& $python -m tools.buildtools.elf_patcher {extern} {order}{literals}{ctors}{sbss}{strip}{text_align}--keep-symbols {keep} --globalize-names {refs_path} '
             f'--keep-local-names {keep_local} {link_input} {link}')
         dependencies += [str(path) for path in sorted(sources - {src})]
+        dependencies += [str(Path('include', name)) for name in re.findall(r'^#include "([^"]+\.inc)"', src.read_text(), re.M)
+                         if Path('include', name).is_file()]
         if Path('disc').is_dir() and unit in ('source/datatbl', 'source/filelib', 'source/seWavTbl', 'source/strtbl', 'source/strtblp', 'source/strmsg', 'source/evmsg', 'source/msgtbl',
                                                     'source/mailtbl', 'source/mailtblp',
                                                     'source/bbsmsg', 'source/bbsmsgP', 'source/menumsg', 'source/spcchat', 'source/rtownnpc',
                                                     'source/itemtbl', 'source/equiptbl', 'source/skilltbl', 'source/bosstbl',
-                                                    'source/enemytbl', 'source/npctbl', 'source/gimtbl', 'source/srdata', 'source/loaddisp', 'source/snddtbl', 'source/chartbl'):
+                                                    'source/enemytbl', 'source/npctbl', 'source/gimtbl', 'source/srdata', 'source/loaddisp', 'source/snddtbl', 'source/chartbl', 'source/book', 'source/world_man'):
             dependencies = dependencies + ASSET_TABLES
         ninja.build(obj, rule, str(src), implicit=dependencies, implicit_outputs=[raw] + outputs, variables=variables)
     return commands
