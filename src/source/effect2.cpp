@@ -66,6 +66,7 @@ static inline void SetFrameMatrix(ccCoord* c, sceVu0FMATRIX m)
 #include "system/libhit.h"
 #include "system/fade.h"
 #include "system/system.h"
+#include "cchalt.h"
 
 // Particle generators for the skill effects; ffNum indexes effElementFFTbl.
 static ccParticleGeneratorParam effElementGeneratorTbl[13] = {
@@ -713,8 +714,119 @@ void ccThunderFallElement::Shock(float* pos)
     ccSeOn3DNote(0x29, pos, 0x43);
     effSkillBreakSE(pos, 0x40);
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit1732_5ED570);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__20ccConvergenceElementFP7ccSkillii);
+// Creates one element per attribute; levels 3 and 4 start them on random arcs that converge on the target.
+ccConvergenceElement::ccConvergenceElement(ccSkill* skillPtr, int attr, int level)
+{
+    int levelCount[4] = { 3, 6, 8, 24 };
+    ELEMENT_T* elements;
+
+    m_skillPtr = skillPtr;
+    m_target = skillPtr->target;
+    m_level = level;
+    m_elmNum = levelCount[level - 1];
+    m_elements = new ELEMENT_T[m_elmNum];
+    m_attr = attr;
+    elements = m_elements;
+    sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
+    m_generateSEOne = 0;
+    m_moveSEOne = 0;
+    m_shockSEOne = 0;
+    switch (attr) {
+    case 8:
+        for (int i = 0; i < m_elmNum; i++) {
+            m_elements[i].elm = new ccIceElement(abs(ccRand() & 3) + 4);
+        }
+        break;
+    case 0x10:
+        for (int i = 0; i < m_elmNum; i++) {
+            m_elements[i].elm = new ccFireBallElement;
+        }
+        break;
+    case 0x40:
+        for (int i = 0; i < m_elmNum; i++) {
+            m_elements[i].elm = new ccPlasmaBallElement;
+        }
+        break;
+    case 0x80:
+        for (int i = 0; i < m_elmNum; i++) {
+            m_elements[i].elm = new ccDarkBatElement;
+            m_elements[i].elm->SetScale(4.0f);
+        }
+        break;
+    case 0x20:
+        for (int i = 0; i < m_elmNum; i++) {
+            m_elements[i].elm = new ccBlantchElement;
+        }
+        break;
+    default:
+        ccHalt();
+        break;
+    }
+    switch (level) {
+    case 3:
+    case 4: {
+        float sp[4];
+        float spP[4];
+        float ep[4];
+        float epP[4];
+        float offset[4];
+        float tpos[4];
+        float tposP[4];
+        float offset2[4];
+        float mat[4][4];
+        float dirc[4];
+        float v0[4];
+        int i;
+        ccDrawElement* elm;
+
+        sceVu0CopyVector(tpos, skillPtr->tPos);
+        ccTransPosW2P(tposP, tpos);
+        for (i = 0; i < m_elmNum; i++) {
+            ClearVector(offset);
+            offset[0] = 50.0 + fabs(ccRandF(500.0f));
+            sceVu0CopyVector(offset2, offset);
+            offset2[0] += 300.0f;
+            offset2[2] += 300.0f;
+            sceVu0UnitMatrix(mat);
+            sceVu0RotMatrixY(mat, mat, -1.0 * fabs(ccRandF(3.1415927f)));
+            sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
+            sceVu0ApplyMatrix(spP, mat, offset);
+            sceVu0AddVector(spP, tposP, spP);
+            ccTransPosP2W(sp, spP);
+            sceVu0ApplyMatrix(epP, mat, offset2);
+            sceVu0AddVector(epP, tposP, epP);
+            ccTransPosP2W(ep, epP);
+            sceVu0CopyVector(elements[i].elm->m_sp, sp);
+            sceVu0CopyVector(elements[i].elm->m_ep, tpos);
+            sceVu0CopyVector(elements[i].elm->m_pos, sp);
+            elements[i].elm->SetScale(0.7f);
+            elements[i].elm->m_transparency = 0.0f;
+            elements[i].interval = i / 3 * 5;
+            elements[i].time = 0.0f;
+            elements[i].status = 0;
+            ClearVector(dirc);
+            dirc[1] = atan2f(spP[2] - tposP[2], ccGetDist(spP, tposP));
+            dirc[2] = ccGetDirc(spP, tposP);
+            sceVu0CopyVector(elements[i].elm->m_dirc, dirc);
+            elm = elements[i].elm;
+            elm->SetFade(0.0f, 1.0f, 30.0f);
+            elm->m_fadeAccel = 0.01f;
+            elm->SetScaleAnm(0.0f, 2.5f, 30.0f);
+            elm->m_scaleAccel[0] = elm->m_scaleAccel[1] = elm->m_scaleAccel[2] = 0.01f;
+            ClearVector(elm->m_speed);
+            sceVu0SubVector(elm->m_speed, ep, sp);
+            sceVu0ScaleVector(elm->m_speed, elm->m_speed, 0.2f);
+            sceVu0CopyVector(elm->m_sp, sp);
+            sceVu0CopyVector(elm->m_ep, ep);
+            elm->m_posFlag = 1;
+            sceVu0Normalize(v0, elm->m_speed);
+            sceVu0ScaleVector(v0, v0, 5.0f);
+            elements[i].life = 15;
+        }
+        break;
+    }
+    }
+}
 ccConvergenceElement::~ccConvergenceElement()
 {
     for (int i = 0; i < m_elmNum; i++) {
