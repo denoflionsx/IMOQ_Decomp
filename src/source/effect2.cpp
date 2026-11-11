@@ -1518,8 +1518,56 @@ ccEffectElement* ccSoilUpheavalMngrElement::_Entry(int s)
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3472);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Entry__25ccSoilUpheavalMngrElementFi);
 #endif
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3524_5ED5F0);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__19ccFireSummonElementFP7ccSkilli);
+// Scatters explosions around the target; level 1 places a single one on it.
+ccFireSummonElement::ccFireSummonElement(ccSkill* skillPtr, int level)
+{
+    ccEffectElement* elm;
+    float tpos[4];
+    int levelCount[4] = { 1, 2, 4, 16 };
+    float spP[4];
+    float sp[4];
+    float offset[4];
+    float mat[4][4];
+    float tposP[4];
+    int i;
+    float dirc[4];
+
+    sceVu0CopyVector(tpos, skillPtr->tPos);
+    m_level = level;
+    m_target = skillPtr->target;
+    m_skillPtr = skillPtr;
+    sceVu0CopyVector(m_pos, tpos);
+    m_elmNum = levelCount[level - 1];
+    m_elements = new ELEMENT_T[m_elmNum];
+    sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
+    ccTransPosW2P(tposP, tpos);
+    tposP[2] += 280.0f;
+    for (i = 0; i < m_elmNum; i++) {
+        m_elements[i].elm = new ccExplodeElement(0x10);
+        elm = m_elements[i].elm;
+        if (m_level == 1) {
+            sceVu0CopyVector(sp, tpos);
+            sceVu0CopyVector(spP, tposP);
+        }
+        else {
+            ClearVector(offset);
+            offset[0] = 100.0 + fabs(ccRandF(500.0f));
+            sceVu0UnitMatrix(mat);
+            sceVu0RotMatrixY(mat, mat, ccRandF(3.1415927f));
+            sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
+            sceVu0ApplyMatrix(offset, mat, offset);
+            sceVu0AddVector(spP, tposP, offset);
+            ccTransPosP2W(sp, spP);
+        }
+        sceVu0CopyVector(elm->m_pos, sp);
+        sceVu0CopyVector(elm->m_sp, sp);
+        m_elements[i].interval = i * 5 / 2 + 1;
+        ClearVector(dirc);
+        dirc[1] = ccRandF(3.1415927f);
+        dirc[2] = ccRandF(3.1415927f);
+        effSummonRingElement(sp, dirc, 0xA2);
+    }
+}
 ccFireSummonElement::~ccFireSummonElement()
 {
     for (int i = 0; i < m_elmNum; i++) {
