@@ -1904,9 +1904,13 @@ caller's error word.
 
 Five wrappers match exactly in compiler-only comparisons. Pause, resume,
 status, and the RPC builder differ only in diagnostic-string relocation
-names. The read loop also differs in register allocation, including its
-initial state load. No compiler output has been patched: text, diagnostic
-strings, stream state, dummy mode, and the library marker remain assembly.
+names. The read loop keeps the request mode separate from the returned error; its
+loop and saved-register allocation now agree. Only the initial state load still
+swaps the address and value registers. `scePrintf` and `sceCdDelayThread` follow
+their owning units' void return and unsigned-short delay declarations. Text,
+diagnostic strings, stream state, and dummy mode remain assembly. The current
+data span also contains the adjacent libpad marker at ROM `0x1FA938`; migrating
+the stream state must preserve that separate library boundary.
 The draft has no linked source credit.
 
 
