@@ -6835,7 +6835,17 @@ void ccStartEventConvert()
     saveData->eventFlag[grp] |= 0x4000000000000000L;
 }
 
-#ifdef NON_MATCHING
+// Inferred inline API; the name is ours.
+static inline ccTscb* StartStreamThread(int num)
+{
+    ccTscb* t = ccStartThread((void (*)(void*))ccThExecuteStream, 33, 0x1000);
+
+    t->param[0] = num;
+    return t;
+}
+
+// The frame arguments' order depends on compiler arena state; the explicit `!= 0` tests are the spelling that
+// reproduces it. See docs/decompilation.md.
 void ccEventStream(int num, int mf)
 {
     unsigned int bgcol;
@@ -6847,8 +6857,7 @@ void ccEventStream(int num, int mf)
 
     bgcol = ccSys->bgColor;
     SetBgColor(ccSys, 0);
-    tsmStrm = ccStartThread((void (*)(void*))ccThExecuteStream, 33, 0x1000);
-    tsmStrm->param[0] = num;
+    tsmStrm = StartStreamThread(num);
     while (!(ccs = ccGetStreamAdrs())) {
         ccBreathThread(1);
     }
@@ -6856,7 +6865,7 @@ void ccEventStream(int num, int mf)
         ccBreathThread(1);
     }
     sm = 0;
-    if (mf) {
+    if (mf != 0) {
         if (saveData->parodyFlag) {
             sm = evStrMsgTblp[num];
         }
@@ -6864,7 +6873,7 @@ void ccEventStream(int num, int mf)
             sm = evStrMsgTbl[num];
         }
     }
-    if (sm) {
+    if (sm != 0) {
         msgLayer = new ccLayer(242, 0);
         SetFrameOf(msgLayer, 0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
         ccInitMenuWindow(msgLayer);
@@ -6873,12 +6882,12 @@ void ccEventStream(int num, int mf)
     }
     for (;;) {
         if (tsmStrm->param[0] == -1) {
-            if (sm) {
+            if (sm != 0) {
                 ccMsg->Close();
             }
             goto finished;
         }
-        if (sm) {
+        if (sm != 0) {
             int msg = ccGetStreamDemoMsg();
             if (msg == -1) {
                 ccMsg->Close();
@@ -6902,7 +6911,7 @@ void ccEventStream(int num, int mf)
     }
 finished:
     ccDeleteThread(tsmStrm);
-    if (sm) {
+    if (sm != 0) {
         ccBreathThread(3);
         delete ccMsg;
         delete menuWin;
@@ -6910,9 +6919,6 @@ finished:
     }
     SetBgColor(ccSys, bgcol & 0xFFFFFF);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", ccEventStream__Fii);
-#endif
 
 void ccThEvent(ccTscb* tscb)
 {
