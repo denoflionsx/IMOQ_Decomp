@@ -521,6 +521,9 @@ public:
 typedef char check_size_ccFireElement[sizeof(ccFireElement) == 0x1B0 ? 1 : -1];
 
 int ccCheckParticleGenerator(ccParticleGenerator* gp);
+ccEffect* effSmokeRock(float* p, float* r, float v, int n, int c, int life);
+ccEffect* effRadiateSomething2(float* p, float* r, float v, int atr, int n);
+void effSkillBreakSE(float* pos, int attr);
 
 class ccSummonsSystemElement : public ccMoveElement {
 public:
@@ -656,6 +659,9 @@ public:
     ~ccConvergenceElement();
     void Main();
     void MoveSE(float* pos);
+    void ShockSE();
+    void Shock3(float* _pos);
+    void Shock4(float* _pos);
 }; /* size 0x5D0 */
 typedef char check_size_ccConvergenceElement[sizeof(ccConvergenceElement) == 0x5D0 ? 1 : -1];
 
