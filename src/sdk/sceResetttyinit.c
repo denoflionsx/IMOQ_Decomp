@@ -125,7 +125,8 @@ void* sbrk(int incr)
     // Wait for EIE to clear before accessing the shared heap pointer.
     if (enabled) {
         do {
-            __asm__ volatile("di\n\tsync.p" : : : "memory");
+            __asm__ volatile("di" : : : "memory");
+            __asm__ volatile("sync.p" : : : "memory");
             __asm__ volatile("mfc0 %0,$12" : "=r"(status));
         } while (status & 0x10000);
     }
