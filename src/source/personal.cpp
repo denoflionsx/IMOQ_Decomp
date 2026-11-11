@@ -5011,7 +5011,7 @@ int ccAI::CheckFrontObstacleF(float* goal)
     ww = CFOFP * bp->bodyHit.radius;
     sceVu0CopyVector(pp, bp->pos);
     sceVu0SubVector(sp, goal, pp);
-    *(u_long128*)rt = 0;
+    __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(rt) : "memory");
     rt[2] = DEG2RAD(RAD2DEG(atan2f(sp[1], sp[0])) + 0x4000);
     pp[2] += hh;
     sceVu0CopyVector(sp, pp);
@@ -5073,8 +5073,7 @@ int ccAI::CheckFrontObstacleF(float* goal)
     }
     sceVu0CopyVector(sp, pp);
     dd = ww * sqrt(5.0);
-    d = RAD2DEG(atan2(2.0, 1.0));
-    ep[2] = DEG2RAD(RAD2DEG(rt[2]) - d);
+    ep[2] = DEG2RAD(RAD2DEG(rt[2]) - RAD2DEG(atan2(2.0, 1.0)));
     ep[0] = dd * sinf(ep[2]);
     ep[1] = -1.0f * dd * cosf(ep[2]);
     ep[2] = 0.0f;
@@ -5097,8 +5096,7 @@ int ccAI::CheckFrontObstacleF(float* goal)
     }
     sceVu0CopyVector(sp, pp);
     dd = ww * sqrt(5.0);
-    d = RAD2DEG(atan2(2.0, 1.0));
-    ep[2] = DEG2RAD(RAD2DEG(rt[2]) + d);
+    ep[2] = DEG2RAD(RAD2DEG(rt[2]) + RAD2DEG(atan2(2.0, 1.0)));
     ep[0] = dd * sinf(ep[2]);
     ep[1] = -1.0f * dd * cosf(ep[2]);
     ep[2] = 0.0f;
@@ -5176,8 +5174,7 @@ int ccAI::CheckFrontObstacleF(float* goal)
     }
     else if (tt[1] != 2) {
         if (tt[2] == 0 && tt[1] != 0) {
-            d = RAD2DEG(atan2(2.0, 1.0));
-            aiOpenDirc = DEG2RAD(RAD2DEG(rt[2]) - d);
+            aiOpenDirc = DEG2RAD(RAD2DEG(rt[2]) - RAD2DEG(atan2(2.0, 1.0)));
         }
         else {
             aiOpenDirc = DEG2RAD(RAD2DEG(rt[2]) + 0x2000);
@@ -5185,12 +5182,10 @@ int ccAI::CheckFrontObstacleF(float* goal)
     }
     else if (tt[2] != 2) {
         if (tt[3] == 0 && tt[2] != 0) {
-            d = RAD2DEG(atan2(2.0, 1.0));
-            aiOpenDirc = DEG2RAD(RAD2DEG(rt[2]) + d);
+            aiOpenDirc = DEG2RAD(RAD2DEG(rt[2]) + RAD2DEG(atan2(2.0, 1.0)));
         }
         else {
-            d = RAD2DEG(atan2(2.0, 1.0));
-            aiOpenDirc = DEG2RAD(RAD2DEG(rt[2]) - d);
+            aiOpenDirc = DEG2RAD(RAD2DEG(rt[2]) - RAD2DEG(atan2(2.0, 1.0)));
         }
     }
     else if (tt[3] != 2) {
@@ -5198,8 +5193,7 @@ int ccAI::CheckFrontObstacleF(float* goal)
             aiOpenDirc = DEG2RAD(RAD2DEG(rt[2]) - 0x4800);
         }
         else {
-            d = RAD2DEG(atan2(2.0, 1.0));
-            aiOpenDirc = DEG2RAD(RAD2DEG(rt[2]) + d);
+            aiOpenDirc = DEG2RAD(RAD2DEG(rt[2]) + RAD2DEG(atan2(2.0, 1.0)));
         }
     }
     else if (tt[4] != 2) {
