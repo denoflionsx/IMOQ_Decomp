@@ -2811,6 +2811,17 @@ void ccMenuCtrl::ExceptionDisp()
     }
 }
 #ifdef NON_MATCHING
+// Inferred inline API, as in uprollstr's ccConditionIconNum; the name is ours.
+static inline int IsType(ccChar* c, int m)
+{
+    unsigned int t;
+    int r;
+
+    t = c->base->type;
+    r = t & m;
+    return r;
+}
+
 // Draws a character's status icons five to a row, growing upwards: ailments, then lowered or
 // raised battle abilities and elements, then HP and SP regeneration.
 void ccMenuCtrl::ConditionIconDisp(ccChar* cmnd, float x, float y, int a)
@@ -2834,17 +2845,17 @@ void ccMenuCtrl::ConditionIconDisp(ccChar* cmnd, float x, float y, int a)
     con = &cmnd->condition;
     bta = 0;
     atr = 0;
-    if (cmnd->base->type & 7) {
+    if (IsType(cmnd, 7)) {
         sprm = (ccSpcParam*)cmnd->personality;
         bta = &sprm->temp.battleAbility;
         atr = &sprm->temp.attribute;
     }
-    else if (cmnd->base->type & 0x60) {
+    else if (IsType(cmnd, 0x60)) {
         eprm = (ccEnemyParam*)cmnd->personality;
         bta = &eprm->temp.battleAbility;
         atr = &eprm->temp.attribute;
     }
-    else if (cmnd->base->type & 0x80) {
+    else if (IsType(cmnd, 0x80)) {
         bprm = (ccBossParam*)cmnd->personality;
         bta = &bprm->temp.battleAbility;
         atr = &bprm->temp.attribute;
@@ -3009,9 +3020,22 @@ void ccMenuCtrl::ConditionIconDisp(ccChar* cmnd, float x, float y, int a)
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ConditionIconDisp__10ccMenuCtrlFP6ccCharffi);
 #endif
-#ifdef NON_MATCHING
+// Inferred inline API; the name is ours. Columns for a gauge number: at least two digits.
+static inline int Digits(int v)
+{
+    if (v > 999) {
+        return 4;
+    }
+    else if (v > 99) {
+        return 3;
+    }
+    return 2;
+}
+
 // One party panel: portrait, name plate, and HP/SP gauges with their numbers. fcol tints the
 // portrait and fcol2 is added to every panel colour.
+// opt_lifetimes colors n0's separate webs after the shifted-alpha temporary, as retail does.
+#pragma opt_lifetimes on
 void ccMenuCtrl::FacePanelDisp(float x, float y, int a, int cnum, int id, int hp, int mhp, int sp, int msp, int fcol, int fcol2)
 {
     int n0;
@@ -3086,30 +3110,14 @@ void ccMenuCtrl::FacePanelDisp(float x, float y, int a, int cnum, int id, int hp
     font->SetType(2);
     font->SetColor(ccGetNowMaxColor(hp, mhp));
     font->SetAlpha(a);
-    if (mhp > 999) {
-        n0 = 4;
-    }
-    else if (mhp > 99) {
-        n0 = 3;
-    }
-    else {
-        n0 = 2;
-    }
+    n0 = Digits(mhp);
     font->ccSprite::SetPos(16.0f + (6.0f + hsx) - 10.0f * (n0 - 2), 38.0f + y);
     font->MakeNum(0, n0, hp);
     font->MakePacketStr(STR_SLASH, 0);
     font->MakeNum(0, n0, mhp);
     font->SetColor(ccGetNowMaxColor(sp, msp));
     font->SetAlpha(a);
-    if (msp > 999) {
-        n0 = 4;
-    }
-    else if (msp > 99) {
-        n0 = 3;
-    }
-    else {
-        n0 = 2;
-    }
+    n0 = Digits(msp);
     font->ccSprite::SetPos(16.0f + (6.0f + hsx) - 10.0f * (n0 - 2), 66.0f + y);
     font->MakeNum(0, n0, sp);
     font->MakePacketStr(STR_SLASH, 0);
@@ -3121,9 +3129,7 @@ void ccMenuCtrl::FacePanelDisp(float x, float y, int a, int cnum, int id, int hp
     SetScale(menuFace[cnum], 96.0f, 96.0f);
     menuFace[cnum]->MakePacket(0, 1);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", FacePanelDisp__10ccMenuCtrlFffiiiiiiiii);
-#endif
+#pragma opt_lifetimes reset
 // Class, level, experience and GP of character cnum; wf draws the frame behind them.
 void ccMenuCtrl::LevelDisp(float x, float y, int cnum, int wf)
 {
