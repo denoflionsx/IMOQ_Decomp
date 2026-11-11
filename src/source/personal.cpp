@@ -37,6 +37,7 @@ extern int partyStrategy;
 extern float aiOpenDirc;
 extern unsigned short fpAngleOffset[4];
 extern float fpOkRange;
+extern float CFOFP;
 extern short spcBattleCondition;
 extern int checkSkillOtherSPCFlag;
 extern int SkillDamageValueAttributeCritical;
@@ -3861,7 +3862,241 @@ int ccAI::CheckFrontObstacle(float d)
     }
     return 0;
 }
+#ifdef NON_MATCHING
+// Probes six rays fanned around the goal direction and picks an open heading into aiOpenDirc.
+// Returns 0 when the way ahead is clear, 1 or 2 when a detour was chosen, and -1 when boxed in.
+int ccAI::CheckFrontObstacleF(float* goal)
+{
+    int result;
+    short d;
+    float dd;
+    float hh;
+    float ww;
+    sceVu0FVECTOR pp;
+    sceVu0FVECTOR sp;
+    sceVu0FVECTOR ep;
+    sceVu0FVECTOR rt;
+    char tt[6];
+    ccSpcChar* bp;
+
+    result = 0;
+    bp = (ccSpcChar*)bodyPtr;
+    hh = bp->bodyHit.height;
+    ww = CFOFP * bp->bodyHit.radius;
+    sceVu0CopyVector(pp, bp->pos);
+    sceVu0SubVector(sp, goal, pp);
+    *(u_long128*)rt = 0;
+    rt[2] = DEG2RAD(RAD2DEG(atan2f(sp[1], sp[0])) + 0x4000);
+    pp[2] += hh;
+    sceVu0CopyVector(sp, pp);
+    dd = 1.5f * ww;
+    ep[0] = dd * sinf(rt[2]);
+    ep[1] = -1.0f * dd * cosf(rt[2]);
+    ep[2] = 0.0f;
+    sceVu0AddVector(ep, ep, sp);
+    ep[3] = 1.0f;
+    dd = ccHitCheckLM(sp, ep, 1);
+    if (-1.0f == dd) {
+        return result;
+    }
+    sceVu0CopyVector(sp, pp);
+    dd = ww * sqrt(2.0);
+    ep[2] = DEG2RAD(RAD2DEG(rt[2]) - 0x2000);
+    ep[0] = dd * sinf(ep[2]);
+    ep[1] = -1.0f * dd * cosf(ep[2]);
+    ep[2] = 0.0f;
+    sceVu0AddVector(ep, ep, sp);
+    ep[3] = 1.0f;
+    dd = ccHitCheckLM(sp, ep, 1);
+    if (-1.0f == dd) {
+        sceVu0CopyVector(sp, ep);
+        sceVu0CopyVector(ep, goal);
+        dd = ccHitCheckLM(sp, ep, 1);
+        if (-1.0f == dd) {
+            tt[0] = 0;
+        }
+        else {
+            tt[0] = 1;
+        }
+    }
+    else {
+        tt[0] = 2;
+    }
+    sceVu0CopyVector(sp, pp);
+    dd = ww * sqrt(2.0);
+    ep[2] = DEG2RAD(RAD2DEG(rt[2]) + 0x2000);
+    ep[0] = dd * sinf(ep[2]);
+    ep[1] = -1.0f * dd * cosf(ep[2]);
+    ep[2] = 0.0f;
+    sceVu0AddVector(ep, ep, sp);
+    ep[3] = 1.0f;
+    dd = ccHitCheckLM(sp, ep, 1);
+    if (-1.0f == dd) {
+        sceVu0CopyVector(sp, ep);
+        sceVu0CopyVector(ep, goal);
+        dd = ccHitCheckLM(sp, ep, 1);
+        if (-1.0f == dd) {
+            tt[1] = 0;
+        }
+        else {
+            tt[1] = 1;
+        }
+    }
+    else {
+        tt[1] = 2;
+    }
+    sceVu0CopyVector(sp, pp);
+    dd = ww * sqrt(5.0);
+    d = RAD2DEG(atan2(2.0, 1.0));
+    ep[2] = DEG2RAD(RAD2DEG(rt[2]) - d);
+    ep[0] = dd * sinf(ep[2]);
+    ep[1] = -1.0f * dd * cosf(ep[2]);
+    ep[2] = 0.0f;
+    sceVu0AddVector(ep, ep, sp);
+    ep[3] = 1.0f;
+    dd = ccHitCheckLM(sp, ep, 1);
+    if (-1.0f == dd) {
+        sceVu0CopyVector(sp, ep);
+        sceVu0CopyVector(ep, goal);
+        dd = ccHitCheckLM(sp, ep, 1);
+        if (-1.0f == dd) {
+            tt[2] = 0;
+        }
+        else {
+            tt[2] = 1;
+        }
+    }
+    else {
+        tt[2] = 2;
+    }
+    sceVu0CopyVector(sp, pp);
+    dd = ww * sqrt(5.0);
+    d = RAD2DEG(atan2(2.0, 1.0));
+    ep[2] = DEG2RAD(RAD2DEG(rt[2]) + d);
+    ep[0] = dd * sinf(ep[2]);
+    ep[1] = -1.0f * dd * cosf(ep[2]);
+    ep[2] = 0.0f;
+    sceVu0AddVector(ep, ep, sp);
+    ep[3] = 1.0f;
+    dd = ccHitCheckLM(sp, ep, 1);
+    if (-1.0f == dd) {
+        sceVu0CopyVector(sp, ep);
+        sceVu0CopyVector(ep, goal);
+        dd = ccHitCheckLM(sp, ep, 1);
+        if (-1.0f == dd) {
+            tt[3] = 0;
+        }
+        else {
+            tt[3] = 1;
+        }
+    }
+    else {
+        tt[3] = 2;
+    }
+    sceVu0CopyVector(sp, pp);
+    dd = 2.0f * ww;
+    ep[2] = DEG2RAD(RAD2DEG(rt[2]) - 0x4800);
+    ep[0] = dd * sinf(ep[2]);
+    ep[1] = -1.0f * dd * cosf(ep[2]);
+    ep[2] = 0.0f;
+    sceVu0AddVector(ep, ep, sp);
+    ep[3] = 1.0f;
+    dd = ccHitCheckLM(sp, ep, 1);
+    if (-1.0f == dd) {
+        sceVu0CopyVector(sp, ep);
+        sceVu0CopyVector(ep, goal);
+        dd = ccHitCheckLM(sp, ep, 1);
+        if (-1.0f == dd) {
+            tt[4] = 0;
+        }
+        else {
+            tt[4] = 1;
+        }
+    }
+    else {
+        tt[4] = 2;
+    }
+    sceVu0CopyVector(sp, pp);
+    dd = 2.0f * ww;
+    ep[2] = DEG2RAD(RAD2DEG(rt[2]) + 0x4800);
+    ep[0] = dd * sinf(ep[2]);
+    ep[1] = -1.0f * dd * cosf(ep[2]);
+    ep[2] = 0.0f;
+    sceVu0AddVector(ep, ep, sp);
+    ep[3] = 1.0f;
+    dd = ccHitCheckLM(sp, ep, 1);
+    if (-1.0f == dd) {
+        sceVu0CopyVector(sp, ep);
+        sceVu0CopyVector(ep, goal);
+        dd = ccHitCheckLM(sp, ep, 1);
+        if (-1.0f == dd) {
+            tt[5] = 0;
+        }
+        else {
+            tt[5] = 1;
+        }
+    }
+    else {
+        tt[5] = 2;
+    }
+    result = 1;
+    if (tt[0] != 2) {
+        if (tt[1] == 0 && tt[0] != 0) {
+            aiOpenDirc = DEG2RAD(RAD2DEG(rt[2]) + 0x2000);
+        }
+        else {
+            aiOpenDirc = DEG2RAD(RAD2DEG(rt[2]) - 0x2000);
+        }
+    }
+    else if (tt[1] != 2) {
+        if (tt[2] == 0 && tt[1] != 0) {
+            d = RAD2DEG(atan2(2.0, 1.0));
+            aiOpenDirc = DEG2RAD(RAD2DEG(rt[2]) - d);
+        }
+        else {
+            aiOpenDirc = DEG2RAD(RAD2DEG(rt[2]) + 0x2000);
+        }
+    }
+    else if (tt[2] != 2) {
+        if (tt[3] == 0 && tt[2] != 0) {
+            d = RAD2DEG(atan2(2.0, 1.0));
+            aiOpenDirc = DEG2RAD(RAD2DEG(rt[2]) + d);
+        }
+        else {
+            d = RAD2DEG(atan2(2.0, 1.0));
+            aiOpenDirc = DEG2RAD(RAD2DEG(rt[2]) - d);
+        }
+    }
+    else if (tt[3] != 2) {
+        if (tt[4] == 0 && tt[3] != 0) {
+            aiOpenDirc = DEG2RAD(RAD2DEG(rt[2]) - 0x4800);
+        }
+        else {
+            d = RAD2DEG(atan2(2.0, 1.0));
+            aiOpenDirc = DEG2RAD(RAD2DEG(rt[2]) + d);
+        }
+    }
+    else if (tt[4] != 2) {
+        result = 2;
+        if (tt[5] == 0 && tt[4] != 0) {
+            aiOpenDirc = DEG2RAD(RAD2DEG(rt[2]) + 0x4800);
+        }
+        else {
+            aiOpenDirc = DEG2RAD(RAD2DEG(rt[2]) - 0x4800);
+        }
+    }
+    else if (tt[5] != 2) {
+        result = 2;
+        aiOpenDirc = DEG2RAD(RAD2DEG(rt[2]) + 0x4800);
+    }
+    else {
+        result = -1;
+    }
+    return result;
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", CheckFrontObstacleF__4ccAIFPf);
+#endif
 void ccAI::SysMsgEntry()
 {
     ccAISysMsgEntry(this, &sysMsg);
