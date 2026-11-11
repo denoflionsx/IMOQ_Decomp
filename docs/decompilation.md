@@ -212,11 +212,16 @@ including its compatibility storage and stream glue.
 Retail `__unpack_f` flushes exponent-zero inputs to `CLASS_ZERO`, including
 nonzero subnormal fractions. Every nonzero exponent follows the normal-number
 path; the fraction gains seven guard bits and an implicit one at bit 30.
-`sdk/DIntr` has an unlinked C draft. Compiler-only `EIntr` matches all 24 bytes;
-`DIntr` still differs in loop scheduling, mask hoisting, and register allocation.
-The YAML keeps the retail assembly linked. The draft uses the status-mask order
-and loop alignment seen in [ps2sdk's kernel glue](https://github.com/ps2dev/ps2sdk/blob/master/ee/kernel/src/glue.c),
+`sdk/DIntr` keeps its C draft unlinked. EE GCC 2.9 with `-Os -G0` and the
+2.96 assembler preserves retail's mask construction, loop shape, return paths,
+and alignment. `EIntr` matches all 24 bytes; `DIntr` still swaps `v0` and `v1`
+in its status-polling loop. The source uses the status-mask order and loop
+alignment seen in [ps2sdk's kernel glue](https://github.com/ps2dev/ps2sdk/blob/master/ee/kernel/src/glue.c),
 with its notices retained and the license in `licenses/AFL-2.0.txt`.
+Hardware memory clobbers, separate polling locals, and a status accessor do not
+resolve the register difference. Retail assembly remains linked, with no new
+source credit.
+
 `_read_r` widens the syscall's `int` return to newlib's `long` result, which is
 64-bit under EE GCC. Declaring `read` itself as returning `long` changes the
 error-check and return scheduling, despite using the same return register.

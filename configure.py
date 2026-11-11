@@ -120,7 +120,7 @@ GCC_FLAGS = {
     'sdk/__unpack_f': '-O2 -G0',
     'sdk/sceGifPkCnt': '-O2 -G0',
     'sdk/sceGifPkEnd': '-O2 -G0',
-    'sdk/DIntr': '-O2 -G0',
+    'sdk/DIntr': '-Os -G0',
     'sdk/_close_r': '-O2 -G0',
     'sdk/_read_r': '-O2 -G0',
     'sdk/_sbrk_r': '-O2 -G0',
@@ -207,6 +207,7 @@ GCC_FLAGS = {
     'sdk/TerminateLibrary': '-O2 -G0',
 }
 GCC_VERSIONS = {
+    'sdk/DIntr': '2.9',
     'sdk/_motionComp0': '2.9',
     'sdk/_sceFsIobSemaMK': '2.9',
     'sdk/sceMcInit': '2.9',
@@ -271,6 +272,7 @@ GCC_VERSIONS = {
     'sdk/memcmp': '2.9',
 }
 GCC_AS_VERSIONS = {
+    'sdk/DIntr': '2.96',
     'sdk/__sprint': '2.9',
     'sdk/_motionComp0': '2.96',
     'sdk/quorem': '2.9',
