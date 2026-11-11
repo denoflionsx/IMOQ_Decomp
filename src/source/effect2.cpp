@@ -5,6 +5,12 @@
 #include "source/sndlib.h"
 #include "system/libcc3d.h"
 #include "system/libccs2.h"
+
+// The VU0 zero register, stored as a vector clear. The name is ours.
+static inline void ClearVector(float* v)
+{
+    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v));
+}
 #include "source/world_man.h"
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", effElementGeneratorTbl);
@@ -136,7 +142,28 @@ void ccAnimateObject::SetFade(float s, float e, float t)
         m_fadeFlag = 1;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", AnimateFade__15ccAnimateObjectFv);
+// Steps the fade; returns 1 once it has reached its end or is idle.
+int ccAnimateObject::AnimateFade()
+{
+    if (m_fadeFlag) {
+        m_transparency += m_fadeSpd;
+        if (m_endFade < m_startFade) {
+            if (m_transparency < m_endFade) {
+                m_transparency = m_endFade;
+                m_fadeFlag = 0;
+                return 1;
+            }
+        }
+        else if (m_transparency > m_endFade) {
+            m_transparency = m_endFade;
+            m_fadeFlag = 0;
+            return 1;
+        }
+        m_fadeSpd += m_fadeAccel;
+        return 0;
+    }
+    return 1;
+}
 void ccAnimateObject::SetScaleAnm(float s, float e, float t)
 {
     sceVu0FVECTOR sv;
@@ -148,7 +175,23 @@ void ccAnimateObject::SetScaleAnm(float s, float e, float t)
     ev[3] = 1.0f;
     SetScaleAnm(sv, ev, t);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", SetScaleAnm__15ccAnimateObjectFPfPff);
+// Scales from s to e over t frames; a non-positive t sets e at once.
+void ccAnimateObject::SetScaleAnm(float* s, float* e, float t)
+{
+    if (t <= 0.0f) {
+        sceVu0CopyVector(m_scale, e);
+    }
+    else {
+        sceVu0CopyVector(m_startScale, s);
+        sceVu0CopyVector(m_endScale, e);
+        for (int i = 0; i < 3; i++) {
+            m_scaleSpd[i] = (e[i] - s[i]) / t;
+        }
+        sceVu0CopyVector(m_scale, s);
+        m_scaleFlag = 1;
+        ClearVector(m_scaleAccel);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", AnimateScale__15ccAnimateObjectFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", AnimateSpeed__15ccAnimateObjectFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", AnimatePos__15ccAnimateObjectFv);
@@ -502,7 +545,19 @@ ccFireBallElement::~ccFireBallElement()
 {
     delete m_anmBall;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__17ccFireBallElementFv);
+void ccFireBallElement::Draw()
+{
+    int end;
+    ccAnm* anm = m_anmBall;
+
+    end = anm->AnimateForward();
+    anm->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
+    anm->localtp = m_transparency;
+    anm->Draw();
+    if (end) {
+        anm->SetAnm(anm->anmChunk, 0);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__19ccPlasmaBallElementFv);
 ccPlasmaBallElement::~ccPlasmaBallElement()
 {
@@ -549,7 +604,19 @@ ccDarkBatElement::~ccDarkBatElement()
 {
     delete m_anmBat;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__16ccDarkBatElementFv);
+void ccDarkBatElement::Draw()
+{
+    int end;
+    ccAnm* anm = m_anmBat;
+
+    end = anm->AnimateForward();
+    anm->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
+    anm->localtp = m_transparency;
+    anm->Draw();
+    if (end) {
+        anm->SetAnm(anm->anmChunk, 0);
+    }
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6758);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6759);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6760);
