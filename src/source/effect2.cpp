@@ -2214,11 +2214,66 @@ void ccDarkSummonsElement::EntryBat()
         m_batShockSE = 0;
     }
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit4381);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__20ccSoilSummonsElementFP7ccSkilli);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__Q220ccSoilSummonsElement9ELEMENT_TFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__Q220ccSoilSummonsElement9ELEMENT_TFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__20ccSoilSummonsElementFv);
+// Scatters rocks on a wide ring above the target; they later fall in pairs.
+ccSoilSummonsElement::ccSoilSummonsElement(ccSkill* skillPtr, int level)
+{
+    ELEMENT_T* elements;
+    ccEffectElement* elm;
+    float tpos[4];
+    float tposP[4];
+    float offset[4];
+    float mat[4][4];
+    float sp[4];
+    float spP[4];
+    float basePosP[4];
+    float basePos[4];
+    float dirc[4];
+    int levelCount[4] = { 0, 0, 16, 32 };
+    int i;
+
+    m_skillPtr = skillPtr;
+    m_target = skillPtr->target;
+    m_level = level;
+    sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
+    sceVu0CopyVector(tpos, skillPtr->tPos);
+    ccTransPosW2P(tposP, tpos);
+    sceVu0CopyVector(basePosP, tposP);
+    basePosP[2] += 180.0f;
+    ccTransPosP2W(basePos, basePosP);
+    sceVu0CopyVector(m_pos, basePos);
+    sceVu0CopyVector(m_sp, basePos);
+    m_elements = 0;
+    m_elmNum = levelCount[level - 1];
+    m_elements = new ELEMENT_T[m_elmNum];
+    elements = m_elements;
+    for (i = 0; i < m_elmNum; i++) {
+        ClearVector(offset);
+        offset[0] = 1000.0 + fabs(ccRandF(500.0f));
+        sceVu0UnitMatrix(mat);
+        sceVu0RotMatrixY(mat, mat, -1.0 * fabs(ccRandF(3.1415927f)));
+        sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
+        sceVu0ApplyMatrix(offset, mat, offset);
+        sceVu0AddVector(spP, basePosP, offset);
+        ccTransPosP2W(sp, spP);
+        elm = &elements[i].elm;
+        sceVu0CopyVector(elm->m_pos, sp);
+        sceVu0CopyVector(elm->m_sp, sp);
+        sceVu0CopyVector(elm->m_ep, basePos);
+        elm->SetFade(0.0f, 1.0f, 15.0f);
+        elm->m_scale[0] = elm->m_scale[1] = elm->m_scale[2] = 3.0f;
+        elm->m_speed[0] = elm->m_speed[1] = elm->m_speed[2] = 50.0f;
+        elements[i].status = 0;
+        elements[i].interval = (i / 2) * 5;
+        ClearVector(dirc);
+        dirc[1] = ccRandF(3.1415927f);
+        dirc[2] = ccRandF(3.1415927f);
+        effSummonRingElement(basePos, dirc, 0xA7);
+    }
+}
+ccSoilSummonsElement::~ccSoilSummonsElement()
+{
+    delete[] m_elements;
+}
 #ifdef NON_MATCHING
 // Only the status switch's temporaries differ; retail keeps them out of $v0.
 // Each rock waits out its interval, then accelerates toward its end point and shatters there.
