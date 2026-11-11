@@ -34,6 +34,14 @@ inline int SkillDamage(ccSkill* sk)
     return ccSkillDamage2(sk->creator, sk->target, sk->tPos, sk->tType, sk->acFlag, ID);
 }
 
+// Inferred inline API; the name is ours. The positional variant of SkillDamage.
+inline int SkillDamage(ccChar* attacker, ccSkill* sk)
+{
+    int ID = sk->ID;
+
+    return ccSkillDamage(attacker, sk->tPos, sk->tType, ID);
+}
+
 // Inferred inline API; the name is ours.
 inline void SetSyncPos(ccParticleGenerator* gp, float* p)
 {
@@ -3319,10 +3327,96 @@ void ccTornadeElement::Main()
         _Level4();
     }
 }
+#ifdef NON_MATCHING
+// Retail loads the skill parameter block before advancing m_index for the ring call.
+// Smoke rises at three columns, rings spin up, then the tornado strikes nine times.
+void ccTornadeElement::_Level3()
+{
+    int START_1[4] = { 20, 25, 30, 35 };
+    int START_2[4] = { 30, 35, 40, 45 };
+    int BLUR = START_2[0] + 10;
+    int TC1 = START_2[1] + 5;
+    int TC2 = TC1 + 5;
+    int TC3 = TC2 + 5;
+    int TC4 = TC3 + 5;
+    int TC5 = TC4 + 5;
+    int TC6 = TC5 + 5;
+    int TC7 = TC6 + 5;
+    int TC8 = TC7 + 5;
+    int TC9 = TC8 + 5;
+    int count = m_count++;
+    float tPos[4];
+    float tPosP[4];
+    int index = -1;
+    ccChar* creator = 0;
+    ccChar* target = 0;
+
+    if (ccSkillEntryCheck(m_skillPtr)) {
+        creator = m_skillPtr->creator;
+        target = m_skillPtr->target;
+    }
+    sceVu0CopyVector(tPos, m_tPos);
+    ccTransPosW2P(tPosP, tPos);
+    if (count == START_1[0]) {
+        index = 0;
+    }
+    else if (count == START_1[1]) {
+        index = 1;
+    }
+    else if (count == START_1[2]) {
+        index = 2;
+    }
+    if (index >= 0) {
+        float p[4];
+
+        effSkillTornadeSmoke(m_tPos, m_offsets[index], m_skillType & 0xFC, m_level);
+        sceVu0AddVector(p, tPos, m_offsets[m_index]);
+        effSummonRingElement(p, m_dirc, 0xC3);
+    }
+    index = -1;
+    if (count == START_2[0]) {
+        index = 0;
+    }
+    else if (count == START_2[1]) {
+        index = 1;
+    }
+    else if (count == START_2[2]) {
+        index = 2;
+    }
+    if (index >= 0) {
+        int sndcode[4] = { 0x3A, 0x3B, 0x3C, 0x3D };
+        float p[4];
+
+        ccTransPosW2P(p, m_tPos);
+        sceVu0AddVector(p, p, m_offsets[m_index]);
+        ccTransPosP2W(p, p);
+        ccSeOn3D(sndcode[m_level - 1], p);
+        effSkillTornadeRingsPos(m_tPos, m_offsets[m_index++], m_skillPtr->param->type & 0xFC, 2);
+    }
+    if (count == TC1 || count == TC2 || count == TC3 || count == TC4 || count == TC5 || count == TC6 || count == TC7 || count == TC8 || count == TC9) {
+        if (ccSkillEntryCheck(m_skillPtr)) {
+            if (target && ccCheckTarget(target)) {
+                ccSkillDamage(creator, target, m_skillPtr);
+            }
+            else {
+                SkillDamage(creator, m_skillPtr);
+            }
+        }
+    }
+    else if (count > TC9) {
+        m_delFlag = 1;
+    }
+    if (count == BLUR && checkCameraShakeRange(m_tPos)) {
+        ccMenu->menuNoiz->SetNoizBs(20);
+        cameraShake(2, 2, 20, 2);
+    }
+}
+#else
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7533);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7534);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7559);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Level3__16ccTornadeElementFv);
+#endif
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7602);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7603);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7633);
