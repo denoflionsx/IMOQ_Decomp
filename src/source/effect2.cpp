@@ -3307,8 +3307,6 @@ ccSoilSummonsElement::~ccSoilSummonsElement()
 {
     delete[] m_elements;
 }
-#ifdef NON_MATCHING
-// Only the status switch's temporaries differ; retail keeps them out of $v0.
 // Each rock waits out its interval, then accelerates toward its end point and shatters there.
 void ccSoilSummonsElement::Main()
 {
@@ -3382,9 +3380,9 @@ void ccSoilSummonsElement::Main()
                 }
                 elm->m_speed[0] = elm->m_speed[1] = elm->m_speed[2] = speed;
                 elm->AnimateFade();
+                elm->Main();
                 break;
             }
-            elm->Main();
             allEnd = 0;
         }
     }
@@ -3392,9 +3390,6 @@ void ccSoilSummonsElement::Main()
         m_delFlag = 1;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__20ccSoilSummonsElementFv);
-#endif
 // Inferred inline API; the name is ours. Drops pos onto the ground below it; returns the hit check's result.
 static inline float GroundPos(float* out, float* pos, float h)
 {
