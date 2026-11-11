@@ -18,6 +18,7 @@ This is a matching PS2 decompilation of USA SLUS_202.67. See
 - Follow [PaRappa 2](https://github.com/parappadev/parappa2)'s standard of plausible source reconstruction and minimal custom tooling.
 - Before committing, update README's matched code bytes and percentages for main, each overlay, and the total.
 - Prefer batching matches and related cleanup by translation unit; verify and commit the combined changes.
+- Work on `main`. Fetch and integrate upstream before committing, then push each commit immediately.
 
 ## Repository layout
 
@@ -73,7 +74,11 @@ foo_bar = func_83123456(
 
 Distinguish persistent runtime-helper masks from within-TU allocator state; see the verified compiler observations in `docs/decompilation.md`. An earlier TU is not a general solution to compiler entropy.
 
-Keep provisional constructs such as `if (1) {}` labeled `// FAKEMATCH`. Do not replace struct/class field access with pointer arithmetic or alter code/data solely to force matching bytes. Reconstructed code must plausibly represent the original source.
+Keep provisional matching tricks labeled `// FAKEMATCH`. Resolve them before
+removing a `NON_MATCHING` guard or adding matching progress. Source credit
+requires plausible reconstruction as well as matching bytes. Do not replace
+struct/class field access with pointer arithmetic or alter code/data solely to
+force matching bytes.
 
 ## Data migration
 

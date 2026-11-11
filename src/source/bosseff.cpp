@@ -3398,6 +3398,7 @@ ccBossEffLight::~ccBossEffLight()
 }
 
 
+#ifdef NON_MATCHING
 // Inferred inline API; the name is ours.
 static inline void AddLight(ccLight* l)
 {
@@ -3564,6 +3565,9 @@ void ccBossEffLight::Draw()
         m_bEnabled = 0;
     }
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__14ccBossEffLightFv);
+#endif
 
 
 ccBossEffMagicalBall::~ccBossEffMagicalBall()
@@ -4513,6 +4517,7 @@ ccBossEffCinemaFade::~ccBossEffCinemaFade()
     delete m_name;
 }
 
+#ifdef NON_MATCHING
 void ccBossEffCinemaFade::Draw()
 {
     ccMask* n;
@@ -4540,10 +4545,6 @@ void ccBossEffCinemaFade::Draw()
         break;
     case 1:
         flg = 1;
-        // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
-        (void)this;
-        do {
-        } while (0);
         scfade[0].EntryFlash(flg, Color, 0.0f, CinemaData.TopY, 512.0f, CinemaHight);
         scfade[1].EntryFlash(flg, Color, 0.0f, CinemaData.BotY, 512.0f, CinemaHight);
         if (m_texTransparency < 1.0f) {
@@ -4559,9 +4560,6 @@ void ccBossEffCinemaFade::Draw()
         CineMode = 3;
         flg = 1;
         scfade[0].EntryFlash(flg, Color, 0.0f, tempDat.TopY, 512.0f, CinemaHight);
-        // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
-        do {
-        } while (0);
         scfade[1].EntryFlash(flg, Color, 0.0f, tempDat.BotY, 512.0f, CinemaHight);
         break;
     case 3:
@@ -4581,9 +4579,6 @@ void ccBossEffCinemaFade::Draw()
             flg++;
         }
         tempDat.BotY = CinemaData.BotY - NowCinemaData.BotY;
-        // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
-        {
-        }
         scfade[0].EntryFlash(1, Color, 0.0f, tempDat.TopY, 512.0f, CinemaHight);
         scfade[1].EntryFlash(1, Color, 0.0f, tempDat.BotY, 512.0f, CinemaHight);
         if (!flg) {
@@ -4623,9 +4618,6 @@ void ccBossEffCinemaFade::Draw()
             flg++;
         }
         tempDat.BotY = CinemaData.BotY + (CinemaHight + NowCinemaData.BotY);
-        // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
-        do {
-        } while (0);
         scfade[0].EntryFlash(1, Color, 0.0f, tempDat.TopY, 512.0f, CinemaHight);
         scfade[1].EntryFlash(1, Color, 0.0f, tempDat.BotY, 512.0f, CinemaHight);
         if (!flg) {
@@ -4642,6 +4634,9 @@ void ccBossEffCinemaFade::Draw()
         scfade[i].SendPacket();
     }
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__19ccBossEffCinemaFadeFv);
+#endif
 
 ccBossEffWaveShock::~ccBossEffWaveShock()
 {
@@ -5066,15 +5061,11 @@ ccBossEffIceBreak::~ccBossEffIceBreak()
     }
 }
 
+#ifdef NON_MATCHING
 void ccBossEffIceBreak::Draw()
 {
     switch (m_proccess) {
     case 0:
-        // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
-        {
-        }
-        {
-        }
         scFadeDef->EntryFlash(60, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
         m_count = 0;
         m_proccess++;
@@ -5097,11 +5088,6 @@ void ccBossEffIceBreak::Draw()
 
             sceVu0CopyVector(tpos, m_tPos);
             m_proccess++;
-            // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
-            do {
-            } while (0);
-            {
-            }
             scFadeDef->EntryFlash(30, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
             tpos[2] += 100.0f;
             ZeroVector(dirc);
@@ -5137,6 +5123,9 @@ void ccBossEffIceBreak::Draw()
     }
     }
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__17ccBossEffIceBreakFv);
+#endif
 
 
 ccBossEffThunder2::ccBossEffThunder2(float* pos, float scale, int type)
