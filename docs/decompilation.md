@@ -2937,9 +2937,10 @@ the call's argument evaluation; the draft forms the whole address first.
 first exit-bit read sharing `$t2`, after `door`, `roomsize` and the row
 offset. Without `opt_lifetimes` that read stays in the counter's register as
 in retail, but `k` then takes `$a3` and moves every later local up one.
-A dead `k = 0;` ahead of the loop reproduces the record under the pragma and
+Reading the size through an accessor, `k = RoomSizeOf(&roomdata[i])`, reproduces
+the record under the pragma (a dead `k = 0;` ahead of the loop does too) and
 still folds the read into the test's temporary. Expanding the fill loops from
-an inline, or reading the size and exit bits through accessors, does not help.
+an inline, or reading the exit bits through an accessor, does not help.
 
 `SetCover` needed only its table: `SmallMeshName` is a C definition of typed
 `NAME_TABLE` rows over the still fallback-backed `SmallCoverMesh_*` arrays,
@@ -3973,6 +3974,21 @@ inner `ccsName` together, eight-byte aligned, as if the two 30-byte arrays
 were small objects. No declaration of them (typedef, class or union wrapper,
 size spelling, storage class), helper kind or position, alignment pragma or
 optimizer setting reproduces that.
+
+`ccThDrainEnemy` shows the same layout with one buffer: retail puts
+`ccGetNameBossAnm`'s inlined buffer at `0xF0` and the caller's `cname` at
+`0x110`. A static, `inline` or deferred callee, a nested inline, a block-scoped
+or earlier-declared `cname` and a pointer argument all keep the caller's array
+below. Its records settle the rest of the draft. `tsm` and `ene` are declared
+first. The sibling threads record `data` dead and `tsm` in a register; here
+`data` holds `s4` and `tsm`, `ene` and `strmccs` are `v0`. `data` is still read
+after the first call, which gives the parameter its own register for `tsm` to
+merge into, and the parameter reads are handovers: one accessor over the
+untyped block, `ThreadParam(data, n)`, reproduces all of it (any single later
+read of `data` moves the registers). The layer test is `flipFlag > 0 ? 0 : 1`.
+Left besides the buffers: the first inlined `ccEntryChangeCLUT` has its clump
+and stream in `s2`/`s5` (retail `s5`/`s2`) with the two spill slots numbered
+the other way, and one `anm[6]` address is formed a row late.
 
 ### Event manager integration
 

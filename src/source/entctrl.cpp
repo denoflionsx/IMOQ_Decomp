@@ -1667,16 +1667,25 @@ void ccThDrainEnemyDelete(void* t);
 // Inferred helper; a layer can be drawn to when it is not mid-flip.
 inline int ccLayerDrawable(ccLayer* layer)
 {
-    return layer->flipFlag <= 0 ? 1 : 0;
+    return layer->flipFlag > 0 ? 0 : 1;
 }
 
 #ifdef NON_MATCHING
-// The thread block, enemy, and inlined CLUT temporaries take different saved registers.
+// Inferred inline API; the name is ours. A thread's parameters read from its untyped block.
+static inline int ThreadParam(void* data, int i)
+{
+    return ((ccTscb*)data)->param[i];
+}
+
+// Left: the first inlined CLUT change swaps its clump and stream registers and spill slots, and retail places
+// ccGetNameBossAnm's inlined buffer below cname.
 #pragma push
 #pragma inline_depth(4)
 // The data-drain cutscene's display thread: shows the enemy, its boss overlay, and the drained form.
 void ccThDrainEnemy(void* data)
 {
+    ccTscb* tsm;
+    ccEnemy* ene;
     ccEntry* ent1;
     ccEntry* entd;
     ccStream* ccs1;
@@ -1689,8 +1698,6 @@ void ccThDrainEnemy(void* data)
     ccDispDrainEnemy* wk;
     char cname[30];
     ccStream* strmccs;
-    ccTscb* tsm;
-    ccEnemy* ene;
 
     tsm = (ccTscb*)data;
     wk = new ccDispDrainEnemy;
@@ -1707,7 +1714,7 @@ void ccThDrainEnemy(void* data)
     dirc[1] = 0.0f;
     dirc[2] = 3.1415927f;
     dirc[3] = 1.0f;
-    ene = (ccEnemy*)tsm->param[0];
+    ene = (ccEnemy*)ThreadParam(data, 0);
     id = ene->eneId;
     did = ccGetDrainId(id);
     ent1 = &enemyTbl[id].entry;
@@ -1741,7 +1748,7 @@ void ccThDrainEnemy(void* data)
     wk->anmd->SetAnm((ccAnmChunk*)ccsd->GetChunkAdrsF(entd->anm[6], 0), 0);
     wk->anmd->AnimateForward();
     wk->anmd->SetShadowSw(0);
-    strmccs = (ccStream*)tsm->param[2];
+    strmccs = (ccStream*)ThreadParam(data, 2);
     while (!(strmccs->state & 8)) {
         tsm->Breath(1);
     }
@@ -1756,7 +1763,7 @@ void ccThDrainEnemy(void* data)
             }
             ccLayer::active = strmccs->defaultLayer;
         }
-        switch (tsm->param[1]) {
+        switch (ThreadParam(data, 1)) {
         case 0:
             break;
         case 1:
