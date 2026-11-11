@@ -2471,7 +2471,86 @@ ccEnergyGrowElement::ccEnergyGrowElement(float* gp, float* vp, float* rp, float*
     m_energy.scaleX = m_energy.scaleY = 5.0f;
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__19ccEnergyGrowElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__19ccEnergyGrowElementFv);
+// Each particle fades in, holds, then fades out while rising; new ones keep spawning while the element lives.
+void ccEnergyGrowElement::Draw()
+{
+    ENERGY_T* tbl;
+    ccEff* eff = &m_energy;
+    int tblNum = m_tblNum;
+    float t;
+    float v;
+    int allend = 1;
+    float movA = m_movA;
+    float movMax = m_movMax;
+    float movV = m_movV;
+
+    tbl = m_energyTbl;
+    while (tblNum--) {
+        if (tbl->status) {
+            allend = 0;
+            eff->transparency = tbl->transparency;
+            eff->Draw(tbl->pos, tbl->anmIndex);
+            v = tbl->velocity;
+            tbl->pos[2] += v;
+            v += movA;
+            if (movV < movMax && v > movMax) {
+                v = movMax;
+            }
+            tbl->velocity = v;
+            switch (tbl->status) {
+            case 1:
+                t = tbl->transparency;
+                t += 1.0f / tbl->fadeIn;
+                if (t > 1.0f) {
+                    t = 1.0f;
+                    tbl->status++;
+                }
+                tbl->transparency = t;
+                break;
+            case 2:
+                t = tbl->noFade;
+                t -= 1.0f;
+                if (t < 0.0f) {
+                    t = 0.0f;
+                    tbl->status++;
+                }
+                tbl->noFade = t;
+                break;
+            case 3:
+                t = tbl->transparency;
+                t -= 1.0f / tbl->fadeOut;
+                if (t < 0.0f) {
+                    t = 0.0f;
+                    tbl->status = 0;
+                }
+                tbl->transparency = t;
+                break;
+            }
+        }
+        tbl++;
+    }
+    if (m_life) {
+        _Entry(m_genV);
+    }
+    if (m_genA) {
+        m_genV += m_genA;
+    }
+    if (m_genRnd) {
+        m_genV = m_genV * ccRandF(1.0f, m_genRnd);
+    }
+    if (m_genV < 0) {
+        m_genV = -m_genV;
+    }
+    if (m_radius < m_radMax) {
+        m_radius += m_radV;
+    }
+    if (m_life > 0) {
+        m_life--;
+    }
+    else if (m_life == 0 && allend) {
+        m_delFlag = 1;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Entry__19ccEnergyGrowElementFi);
 #ifdef NON_MATCHING
 // The bubble fades in and grows tenfold over eight frames.
