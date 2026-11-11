@@ -3103,6 +3103,19 @@ register, and its table branch reads both raw cells before mapping them, as the
 circle does. It also sets the alpha again for the second sprite of that branch,
 and declares `circleX`, `circleY`, `pos` ahead of `x`, `y`, `i`.
 
+`WORLD::MakeHill` is guarded on fourteen instructions. Retail keeps
+`x / 2 * 2 / 2` and `y / 2 * 2 / 2` from the placement test in `s4` and `s7`
+through the fill loops, where all nine saved registers are in use, but
+recomputes `x / 2 * 2` and `y / 2 * 2` for `SetHeight` on every pass; the draft
+shares that product (and `x / 2`) as well and drops `x` and `y` after the
+search loop. A shift, a reversed product, a sum and a redundant cast are the
+same expression to the optimizer; an unsigned product is recomputed but the
+division under it is still shared, and a 64-bit product has retail's length
+with different instructions. With the optimizer off and locals for the two
+chip coordinates and half the size, 18 rows remain, and they show retail had
+the optimizer on: its `new` test copies the pointer to `fp` first, and the
+`mnt` store loads its constant and `field` ahead of the index.
+
 ### Player virtual methods and literal fallbacks
 
 The retail `ccSpcChar` and `ccPlayer` vtables contain only `CheckAction` after
@@ -3330,6 +3343,11 @@ then stays above the register limit until the final scan) and leaves 11 rows:
 the store itself, which retail does not have, and a rotation of the damage
 call's four saved temporaries. Copies from `sc` or `dmg`, a self-copy and
 swapped roles for `s1` and `sc` either emit a store too or change nothing.
+Forcing the index's spill cost two units higher in the allocator gives the
+same order and leaves only that rotation (retail colors the `target` argument
+first, the draft last). A one-pass loop around the switch or the generator
+statements changes the code or re-weights too much, and self-copies of `s1`
+or `gp` are removed before registers are assigned.
 
 Falling effects index `FallSystemLevelTbl` and `fsDelay` by `level - 1`. The
 extracted instructions name the preceding symbols plus six bytes; the C++
