@@ -1801,7 +1801,94 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__20ccSoilSummonsElement
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__Q220ccSoilSummonsElement9ELEMENT_TFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__Q220ccSoilSummonsElement9ELEMENT_TFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__20ccSoilSummonsElementFv);
+#ifdef NON_MATCHING
+// Only the status switch's temporaries differ; retail keeps them out of $v0.
+// Each rock waits out its interval, then accelerates toward its end point and shatters there.
+void ccSoilSummonsElement::Main()
+{
+    ELEMENT_T* elements = m_elements;
+    ccDrawElement* elm;
+    float offset[4];
+    float posP[4];
+    float epP[4];
+    float mat[4][4];
+    int allEnd = 1;
+    int i;
+    float speed;
+    float radY;
+    float radZ;
+    float spd[4];
+    float pos[4];
+
+    if (ccSkillEntryCheck(m_skillPtr)) {
+        sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
+    }
+    for (i = 0; i < m_elmNum; i++) {
+        elm = &elements[i].elm;
+        if (!elm->m_delFlag) {
+            switch (elements[i].status) {
+            case 0:
+                if (elements[i].interval-- <= 0) {
+                    elements[i].status++;
+                }
+                break;
+            case 1:
+                ccTransPosW2P(posP, elm->m_pos);
+                ccTransPosW2P(epP, elm->m_ep);
+                radY = atan2f(posP[2] - epP[2], ccGetDist(posP, epP));
+                radZ = ccGetDirc(posP, epP);
+                speed = elm->m_speed[0];
+                ClearVector(offset);
+                offset[0] = speed;
+                sceVu0UnitMatrix(mat);
+                sceVu0RotMatrixY(mat, mat, radY);
+                sceVu0RotMatrixZ(mat, mat, radZ);
+                sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+                sceVu0ApplyMatrix(offset, mat, offset);
+                sceVu0AddVector(posP, posP, offset);
+                ccTransPosP2W(elm->m_pos, posP);
+                elm->m_dirc[1] = radY;
+                elm->m_dirc[2] = radZ;
+                if (ccGetDist3D(posP, epP) <= 10.0f + speed) {
+                    effSummonRingElement(elm->m_pos, elm->m_dirc, 0xC4);
+                    if (m_level == 4) {
+                        ClearVector(spd);
+                        sceVu0CopyVector(pos, elm->m_pos);
+                        pos[0] += ccRandF(100.0f);
+                        pos[1] += ccRandF(100.0f);
+                        pos[2] += ccRandF(100.0f);
+                        effExplode3(pos, spd, 1.0f, 5);
+                    }
+                    if (checkCameraShakeRange(m_tPos)) {
+                        ccMenu->menuNoiz->SetNoizBs(20);
+                        cameraShake(2, 2, 20, 2);
+                    }
+                    effRadiateSomething(elm->m_pos, elm->m_dirc, 45.0f, 4, 4);
+                    if (i == 0 && ccSkillEntryCheck(m_skillPtr)) {
+                        SkillDamage(m_skillPtr);
+                    }
+                    ccSeOn3D(0x41, elm->m_pos);
+                    elm->m_delFlag = 1;
+                }
+                speed += 1.0f;
+                if (!(speed < 100.0f)) {
+                    speed = 100.0f;
+                }
+                elm->m_speed[0] = elm->m_speed[1] = elm->m_speed[2] = speed;
+                elm->AnimateFade();
+                break;
+            }
+            elm->Main();
+            allEnd = 0;
+        }
+    }
+    if (allEnd) {
+        m_delFlag = 1;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__20ccSoilSummonsElementFv);
+#endif
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit4522);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__20ccTreeSummonsElementFP7ccSkilli);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__Q220ccTreeSummonsElement8NEEDLE_TFv);
