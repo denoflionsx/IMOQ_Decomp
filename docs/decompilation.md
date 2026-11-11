@@ -4217,16 +4217,16 @@ flag into `v0`. `beq body; b top` at the loop's end is a one-case `switch` on th
 menu type, held in the `ct` local that retail records after the command block.
 Retail also records `an` first in that block; its use is not recovered.
 
-`ccDeleteCmnd` remains a register swap between the list cursor and the unlink's
-loads (`v1`/`a0`). Its records are retail's in kind: `ct` goes dead through
-`TypeOf(cmnd)`, and assigning the cursor inside each head test,
-`(cmndt = cmndPcRoot) == cmnd`, keeps `cmndt` a register of its own instead of
-merging it into the root load. The cursor is one virtual register across the
-three lists and is colored after the plain load temporaries of the found
-branch (the stored link and its reload), which take `v1`. Accessor and setter
-inlines for those links, including a setter that returns the stored link, are
-substituted and leave the order unchanged; only a helper local demotes them,
-and retail records none.
+`ccDeleteCmnd` differs from its plain form only in a register swap between the
+list cursor and the unlink's loads (`v1`/`a0`): the cursor is one virtual
+register across the three lists and is colored after the plain load
+temporaries of the found branch (the stored link and its reload). Accessor and
+setter inlines for those links, including a setter that returns the stored
+link, are substituted and leave the order unchanged. The linked function
+unlinks through a per-list helper, `ccUnlinkCmnd(root, last, cmnd)`, whose own
+cursor is created before the helper temporaries of `SetCmndLink` and
+`NextCmnd`; `NextCmnd`'s local and the helper are labeled `FAKEMATCH`, since
+retail records `cmndt` as a local of `ccDeleteCmnd` itself.
 
 ### Entry controller teardown
 
