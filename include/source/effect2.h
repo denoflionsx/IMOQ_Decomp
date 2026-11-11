@@ -11,6 +11,48 @@ class ccParticleGenerator;
 class ccSkill;
 class ccStream;
 
+class ccEffect;
+class ccSkillParam;
+
+// A running skill; effect elements read its target position.
+class ccSkill {
+public:
+    /* 0x00 */ int ID;
+    /* 0x04 */ ccSkill* next;
+    /* 0x08 */ ccSkillParam* param;
+    /* 0x0C bit 0 */ short type : 4;
+    /* 0x0C bit 4 */ short endFlag : 2;
+    /* 0x0C bit 6 */ unsigned char conFlag : 1;
+    /* 0x0C bit 7 */ unsigned char unwired : 1;
+    /* 0x0D bit 0 */ unsigned char holdFlag : 1;
+    /* 0x0D bit 1 */ unsigned char successFlag : 1;
+    /* 0x10 */ int level;
+    /* 0x14 */ short count;
+    /* 0x16 */ short trigger;
+    /* 0x18 */ short step;
+    /* 0x1A */ short effNum;
+    /* 0x1C */ int atkCnt;
+    /* 0x20 */ int tempCnt;
+    /* 0x24 */ int skillType;
+    /* 0x28 */ int tType;
+    /* 0x2C */ int cParam;
+    /* 0x30 */ sceVu0FVECTOR cPos;
+    /* 0x40 */ sceVu0FVECTOR cDirc;
+    /* 0x50 */ float cHeight;
+    /* 0x54 */ short acFlag;
+    /* 0x60 */ sceVu0FVECTOR tPos;
+    /* 0x70 */ ccChar* creator;
+    /* 0x74 */ ccChar* target;
+    /* 0x78 */ ccClump* clump;
+    /* 0x7C */ ccStream* nCcs;
+    /* 0x80 */ ccAnm* nTrack;
+    /* 0x84 */ ccEffect* effPtr[8];
+    /* 0xA4 */ class ccEffectElement* m_effElm;
+}; /* size 0xB0 */
+typedef char check_size_ccSkill[sizeof(ccSkill) == 0xB0 ? 1 : -1];
+
+int ccSkillEntryCheck(ccSkill* ptr);
+
 // Fade, scale and movement animation shared by every skill effect element.
 class ccAnimateObject {
 public:
@@ -159,6 +201,9 @@ public:
     /* 0x710 */ sceVu0FVECTOR m_tPos;
 
     ~ccTreeUpheavalMngrElement();
+    void Main();
+    void _Level3();
+    void _Level4();
     void _SetupLevel3();
 }; /* size 0x720 */
 typedef char check_size_ccTreeUpheavalMngrElement[sizeof(ccTreeUpheavalMngrElement) == 0x720 ? 1 : -1];
@@ -200,5 +245,57 @@ public:
     void Draw();
 }; /* size 0x1A0 */
 typedef char check_size_ccDarkBallElement[sizeof(ccDarkBallElement) == 0x1A0 ? 1 : -1];
+
+class ccStarElement : public ccDrawElement {
+public:
+    /* 0x190 */ ccEff m_star;
+    /* 0x200 */ ccParticleGenerator* m_gpSm;
+    /* 0x204 */ ccParticleGenerator* m_gpTail;
+    /* 0x208 */ ccParticleGenerator* m_gpTail2;
+
+    ~ccStarElement();
+    void Draw();
+}; /* size 0x210 */
+typedef char check_size_ccStarElement[sizeof(ccStarElement) == 0x210 ? 1 : -1];
+
+class ccPlasmaBallElement : public ccDrawElement {
+public:
+    /* 0x190 */ ccAnm* m_anmBall;
+    /* 0x194 */ float m_orgScale;
+
+    ~ccPlasmaBallElement();
+    void Draw();
+}; /* size 0x1A0 */
+typedef char check_size_ccPlasmaBallElement[sizeof(ccPlasmaBallElement) == 0x1A0 ? 1 : -1];
+
+class ccSoilUpheavalMngrElement : public ccMoveElement {
+public:
+    /* 0x5A0 */ ccSkill* m_skillPtr;
+    /* 0x5B0 */ sceVu0FVECTOR m_tPos;
+
+    ~ccSoilUpheavalMngrElement();
+    void Main();
+    void _Level3();
+    void _Level4();
+}; /* size 0x5C0 */
+typedef char check_size_ccSoilUpheavalMngrElement[sizeof(ccSoilUpheavalMngrElement) == 0x5C0 ? 1 : -1];
+
+class ccFallElement;
+
+class ccWaterSummonsElement : public ccMoveElement {
+public:
+    class ELEMENT_T;
+
+    /* 0x5A0 */ ELEMENT_T* m_elements;
+    /* 0x5A4 */ ccParticleGenerator* m_gp;
+    /* 0x5A8 */ ccFallElement* m_iceFall;
+    /* 0x5B0 */ sceVu0FVECTOR m_tPos;
+
+    ~ccWaterSummonsElement();
+    void Main();
+    void Level3();
+    void Level4();
+}; /* size 0x5C0 */
+typedef char check_size_ccWaterSummonsElement[sizeof(ccWaterSummonsElement) == 0x5C0 ? 1 : -1];
 
 #endif
