@@ -3,6 +3,7 @@
 #include "source/effect2.h"
 #include "source/particle.h"
 #include "system/libcc3d.h"
+#include "system/libccs2.h"
 #include "source/world_man.h"
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", effElementGeneratorTbl);
@@ -135,7 +136,18 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _SetupLevel3__24ccIceUpheava
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _SetupLevel4__24ccIceUpheavalMngrElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__25ccTreeUpheavalMngrElementFP7ccSkilli);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__25ccTreeUpheavalMngrElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__25ccTreeUpheavalMngrElementFv);
+void ccTreeUpheavalMngrElement::Main()
+{
+    if (ccSkillEntryCheck(m_skillPtr)) {
+        sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
+    }
+    if (m_level == 3) {
+        _Level3();
+    }
+    else {
+        _Level4();
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Level3__25ccTreeUpheavalMngrElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Level4__25ccTreeUpheavalMngrElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _EntryLevel4__25ccTreeUpheavalMngrElementFi);
@@ -146,7 +158,18 @@ void ccTreeUpheavalMngrElement::_SetupLevel3()
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3289);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _SetupLevel4__25ccTreeUpheavalMngrElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__25ccSoilUpheavalMngrElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__25ccSoilUpheavalMngrElementFv);
+void ccSoilUpheavalMngrElement::Main()
+{
+    if (ccSkillEntryCheck(m_skillPtr)) {
+        sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
+    }
+    if (m_level == 3) {
+        _Level3();
+    }
+    else {
+        _Level4();
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Level3__25ccSoilUpheavalMngrElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Level4__25ccSoilUpheavalMngrElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Entry__25ccSoilUpheavalMngrElementFi);
@@ -157,7 +180,18 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__21ccWaterSummonsElemen
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__Q221ccWaterSummonsElement9ELEMENT_TFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__Q221ccWaterSummonsElement9ELEMENT_TFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__21ccWaterSummonsElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__21ccWaterSummonsElementFv);
+void ccWaterSummonsElement::Main()
+{
+    if (ccSkillEntryCheck(m_skillPtr)) {
+        sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
+    }
+    if (m_level == 3) {
+        Level3();
+    }
+    else {
+        Level4();
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Level3__21ccWaterSummonsElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Level4__21ccWaterSummonsElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__23ccThunderSummonsElementFP7ccSkilli);
@@ -245,7 +279,23 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5602);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5603);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__13ccStarElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__13ccStarElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__13ccStarElementFv);
+// Draws the star and spins it a fifteenth of a turn per frame.
+void ccStarElement::Draw()
+{
+    float rot;
+    ccEff* eff = &m_star;
+
+    eff->scaleX = eff->scaleY = m_scale[0];
+    eff->transparency = m_transparency;
+    eff->rotate = m_dirc[1];
+    eff->Draw(m_pos, 0);
+    rot = m_dirc[1];
+    rot += 0.20943952f;
+    if (rot > 3.1415927f) {
+        rot -= 6.2831855f;
+    }
+    m_dirc[1] = rot;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__13ccRockElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__13ccRockElementFv);
 void ccRockElement::Draw()
@@ -288,7 +338,15 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__17ccFireBallElementFv)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__17ccFireBallElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__19ccPlasmaBallElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__19ccPlasmaBallElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__19ccPlasmaBallElementFv);
+void ccPlasmaBallElement::Draw()
+{
+    ccAnm* anm = m_anmBall;
+
+    anm->AnimateForward();
+    anm->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
+    anm->localtp = m_transparency;
+    anm->Draw();
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__21ccSoilUpheavalElementFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__21ccSoilUpheavalElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__21ccTreeUpheavalElementFi);
