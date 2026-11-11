@@ -161,6 +161,11 @@ public:
         m_fadeAccel = 0.0f;
     }
     void SetFade(float s, float e, float t);
+    // Inferred inline API; the name is ours.
+    void SetScale(float s)
+    {
+        m_scale[0] = m_scale[1] = m_scale[2] = s;
+    }
     void SetScaleAnm(float s, float e, float t);
     void SetScaleAnm(float* s, float* e, float t);
     int AnimateFade();
