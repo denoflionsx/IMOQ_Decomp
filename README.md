@@ -11,10 +11,10 @@ The build uses Splat, Ninja, MWCC, EE GCC, mwccgap, and MWLD, with objdiff and a
 | Image | Matched source bytes | Total code bytes | Source matched |
 | --- | ---: | ---: | ---: |
 | Main | 776,776 | 886,336 | 87.6390% |
-| GCMN | 1,843,528 | 1,888,136 | 97.6375% |
+| GCMN | 1,843,840 | 1,888,136 | 97.6540% |
 | DEMO | 53,248 | 53,248 | 100% |
 | DESKTOP | 108,672 | 108,672 | 100% |
 | TOPPAGE | 16,300 | 16,300 | 100% |
-| **Total** | **2,798,524** | **2,952,692** | **94.7787%** |
+| **Total** | **2,798,836** | **2,952,692** | **94.7893%** |
 
 Code progress includes libraries and excludes assembly fallbacks; it does not measure data reconstruction.

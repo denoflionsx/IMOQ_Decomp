@@ -1550,7 +1550,6 @@ ccSummonsSystemElement::~ccSummonsSystemElement()
         delete m_effSummon;
     }
 }
-#ifdef NON_MATCHING
 void ccSummonsSystemElement::Main()
 {
     ccMagicCircleElement* eff = m_effCircle;
@@ -1570,7 +1569,9 @@ void ccSummonsSystemElement::Main()
             fadeEnd = 1;
             break;
         }
-        scaleEnd = eff->m_status[1];
+        if (eff->m_status[1]) {
+            scaleEnd = 1;
+        }
         if (fadeEnd) {
             eff->m_delFlag = 1;
             m_effCircle = 0;
@@ -1586,9 +1587,6 @@ void ccSummonsSystemElement::Main()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__22ccSummonsSystemElementFv);
-#endif
 // Starts on the ground below the target when a floor is found there.
 ccDarkUpheavalMngrElement::ccDarkUpheavalMngrElement(ccSkill* skillPtr, int level)
 {
