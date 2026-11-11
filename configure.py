@@ -59,7 +59,7 @@ GCC_FLAGS = {
     'sdk/_initSeqAgain': '-O2 -G0',
     'sdk/_doCSC': '-O2 -G0',
     'sdk/__ieee754_atan2': '-O2 -G0 -fno-builtin',
-    'sdk/_free_r': '-O2 -G0',
+    'sdk/_free_r': '-O2 -G0 -fargument-noalias-global',
     'sdk/_set_sreg': '-O2 -G0',
     'sdk/sceVu0ApplyMatrix': '-O2 -G0',
     'sdk/__ieee754_rem_pio2f': '-O2 -G0 -fno-builtin',
