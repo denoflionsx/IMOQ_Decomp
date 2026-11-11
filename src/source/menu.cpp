@@ -9424,7 +9424,261 @@ int ccMenuCtrl::AreaItem(int item, int type)
     }
     return item;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ReplaceItemMenu__10ccMenuCtrlFv);
+// With the bag full, offers to throw away a stack to make room for the item in trapNum; the
+// chosen stack is discarded and the new item taken.
+void ccMenuCtrl::ReplaceItemMenu()
+{
+    ccMenuList* ml;
+    ccMenuList* mlPrev;
+    ccItemList itlist[40];
+    ccItemList* il;
+    char str[2][51];
+    int i;
+    int x;
+    ccMsgData m;
+
+    ml = &menuList[menu];
+    mlPrev = &menuList[ml->prev];
+    switch (proccess) {
+    case 0:
+        exceptionDisp = 1;
+        ml->pageNum = 5;
+        if (ml->page >= ml->pageNum) {
+            ml->page = ml->pageNum - 1;
+        }
+        if (ml->page < 0) {
+            ml->page = 0;
+        }
+        SetItemList(0, ml->page, itlist, 1);
+        proccess++;
+        break;
+    case 1:
+        x = ml->page;
+        SelectScr(ml->pageNum, 0, 0);
+        if (x != ml->page) {
+            kanjiAlpha = -24;
+        }
+        SetItemList(0, ml->page, itlist, 1);
+        il = &itlist[ml->select];
+        if (ccSys->pad[0].push & 0x10) {
+            if (il->category >= 0 && il->category < 10) {
+                ccSeOn(18);
+                itemNum = (il->category << 16) | il->id;
+                ChangeMenu(64);
+                break;
+            }
+        }
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            menuStatus = 3;
+            proccess = 10;
+            break;
+        }
+        if (i == saveData->assignPADok) {
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            if (il->category >= 0) {
+                menuStatus = 3;
+                proccess++;
+                break;
+            }
+        }
+        m.emode = 0x100;
+        SetItemHelp(&m, il->category, il->id);
+        ccMsg->DispMsg(&m, 0);
+        break;
+    case 2:
+        if (menuStatus == 0) {
+            SetItemList(0, ml->page, itlist, 0);
+            il = &itlist[ml->select];
+            strcpy(str[0], ccKanjiStrSeparate(getItemMenuStr, 11));
+            strcat(str[0], "#G");
+            strcat(str[0], ccGetItemName(il->category, il->id));
+            strcpy(str[1], ccKanjiStrSeparate(getItemMenuStr, 12));
+            strcat(str[1], "#G");
+            strcat(str[1], ccGetItemName(trapNum >> 16, trapNum & 0xFFFF));
+            strcat(str[1], "#W?");
+            OpenInfo2(str[0], str[1]);
+            menuWindow->InitCursol(0);
+            menuWindowPr->InitCursol(0);
+            exceptionDisp = 0;
+            menuStatus = 1;
+            ml->disp = 11;
+            ml->sx = ml->x;
+            ml->sy = ml->y;
+            waitCount = ml->select;
+            ml->select = 0;
+            ml->x = 6;
+            ml->y = 2;
+            SetKanji(menuKanji, dialogDefault);
+            proccess++;
+        }
+        break;
+    case 3:
+        Select(0, 0, 0);
+        i = OkCancelPush();
+        if (i == saveData->assignPADok && ml->select == 0) {
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            menuStatus = 3;
+            ccMsg->Close();
+            proccess++;
+        }
+        else if ((i == saveData->assignPADok && ml->select == 1) || i == saveData->assignPADcancel) {
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            menuStatus = 3;
+            ccMsg->Close();
+            proccess = 100;
+        }
+        break;
+    case 4:
+        if (menuStatus == 0) {
+            ml->disp = 4;
+            ml->select = waitCount;
+            ml->x = ml->sx;
+            ml->y = ml->sy;
+            SetItemList(0, ml->page, itlist, 0);
+            il = &itlist[ml->select];
+            strcpy(str[0], ccKanjiStrSeparate(getItemMenuStr, 5));
+            strcat(str[0], "#G");
+            strcat(str[0], ccGetItemName(il->category, il->id));
+            strcpy(str[1], ccKanjiStrSeparate(getItemMenuStr, 9));
+            strcat(str[1], "#G");
+            strcat(str[1], ccGetItemName(trapNum >> 16, trapNum & 0xFFFF));
+            strcat(str[1], "#W!");
+            OpenInfo2(str[0], str[1]);
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 5:
+        if (waitCount++ > 8) {
+            proccess++;
+        }
+        break;
+    case 6:
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 7:
+            if (waitCount++ > 8) {
+                if (mlPrev->prev == 67) {
+                    ChangeMenu(67);
+                }
+                else {
+                    CloseMenu();
+                    if (mlPrev->prev == -1) {
+                        panelStatus = 3;
+                    }
+                }
+            SetItemList(0, ml->page, itlist, 0);
+            il = &itlist[ml->select];
+            saveData->DelItem(0, il->category, il->id, 99);
+            saveData->AddItem(0, trapNum >> 16, trapNum & 0xFFFF, 1);
+        }
+        break;
+    case 100:
+        if (menuStatus == 0) {
+            menuStatus = 1;
+            ml->disp = 4;
+            ml->select = waitCount;
+            ml->x = ml->sx;
+            ml->y = ml->sy;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            proccess = 0;
+        }
+        break;
+    case 10:
+        if (menuStatus == 0) {
+            SetItemList(0, ml->page, itlist, 0);
+            strcpy(str[0], ccKanjiStrSeparate(getItemMenuStr, 10));
+            strcat(str[0], "#G");
+            strcat(str[0], ccGetItemName(trapNum >> 16, trapNum & 0xFFFF));
+            strcat(str[0], "#W?");
+            OpenInfo1(str[0]);
+            menuWindow->InitCursol(0);
+            menuWindowPr->InitCursol(0);
+            exceptionDisp = 0;
+            menuStatus = 1;
+            ml->disp = 11;
+            ml->sx = ml->x;
+            ml->sy = ml->y;
+            waitCount = ml->select;
+            ml->select = 0;
+            ml->x = 6;
+            ml->y = 2;
+            SetKanji(menuKanji, dialogDefault);
+            proccess++;
+        }
+        break;
+    case 11:
+        Select(0, 0, 0);
+        i = OkCancelPush();
+        if (i == saveData->assignPADok && ml->select == 0) {
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            menuStatus = 3;
+            ccMsg->Close();
+            proccess++;
+        }
+        else if ((i == saveData->assignPADok && ml->select == 1) || i == saveData->assignPADcancel) {
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            menuStatus = 3;
+            ccMsg->Close();
+            proccess = 100;
+        }
+        break;
+    case 12:
+        if (menuStatus == 0) {
+            ml->disp = 4;
+            ml->select = waitCount;
+            ml->x = ml->sx;
+            ml->y = ml->sy;
+            strcpy(str[0], ccKanjiStrSeparate(getItemMenuStr, 4));
+            strcat(str[0], "#G");
+            strcat(str[0], ccGetItemName(trapNum >> 16, trapNum & 0xFFFF));
+            strcat(str[0], "#W.");
+            ChangeInfo1(str[0]);
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 13:
+        if (waitCount++ > 8) {
+            proccess++;
+        }
+        break;
+    case 14:
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 15:
+            if (waitCount++ > 8) {
+                if (mlPrev->prev == 67) {
+                    ChangeMenu(67);
+                }
+                else {
+                    CloseMenu();
+                    if (mlPrev->prev == -1) {
+                        panelStatus = 3;
+                    }
+                }
+            proccess++;
+        }
+        break;
+    }
+}
 // Browses the items of the party member picked in temp[0]; Square opens equipment details.
 void ccMenuCtrl::ItemStatusMenu()
 {
@@ -9571,7 +9825,6 @@ void ccMenuCtrl::ItemBoxMenu()
         break;
     }
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit13904);
 // Opens a trapped box: reports the trap that went off, then hands over the area item.
 void ccMenuCtrl::TrapBoxMenu()
 {
