@@ -1886,9 +1886,10 @@ All three functions match with EE GCC 2.96 and link from C. The GNU notice
 and linking exception are retained.
 
 
-`sdk/SetTLBHandler.c` is an unlinked EE GCC 2.9 draft of nineteen TLB and debug
-functions. Typed m2c supplies vector registration, index validation, syscall
-installation, and the 32 MB mapping phases. The
+`sdk/SetTLBHandler.c` links seventeen of nineteen TLB and debug functions
+from C with EE GCC 2.9 and the 2.96 assembler. Typed m2c supplies vector
+registration, index validation, syscall installation, and the 32 MB mapping
+phases. The
 [PS2SDK interface](https://github.com/ps2dev/ps2sdk/blob/master/ee/kernel/include/kernel.h)
 confirms the gate arguments, including the four-argument probe and five-argument
 get-entry calls. Register-bound assembly describes only the actual syscall and
@@ -1903,8 +1904,9 @@ draft reconstructs that counter as an ordinary local, writes the wired count
 before extended mappings, clears remaining slots in 8 KiB steps, and preserves
 the byte-scaled return value. Counts are signed as in retail. Unlike the
 [modern implementation](https://github.com/ps2dev/ps2sdk/blob/master/ee/kernel/src/tlbfunc.c),
-retail updates `NumWiredEntries` and returns the shifted index. YAML and all
-data remain assembly, and the draft earns no linked source credit.
+retail updates `NumWiredEntries` and returns the shifted index. The private eight-entry syscall table links
+from C in its original writable-data position. `InitTLB` and `InitTLB32MB`
+retain assembly fallbacks and uncredited C drafts under `NON_MATCHING`.
 
 
 `sdk/sceCdStInit.c` is an unlinked EE GCC 2.9 draft of ten streaming entry

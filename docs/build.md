@@ -119,12 +119,21 @@ Files beside each source object's path in `build/<target>/src/` serve different 
 | `.raw.o` | Untouched initial compiler output, without assembly fallbacks. |
 | `.o` | Comparison copy with GNU-compatible ELF metadata. |
 | `.asm.raw.o` | Untouched mwccgap placeholder compilation, for partial units. |
-| `.asm.o` | Combined C/C++ and assembly object with native MWCC metadata, for partial units. |
+| `.asm.o` | Combined C/C++ and assembly object, for partial units. |
 
 GCC raw objects retain the vendor ABI flags. The normalized compiler-only `.o`
 provides consistent register names while preserving the raw code and relocation
 bytes. A raw export can otherwise show `fv1` versus `fv0f` on a relocated load
 even when the instruction encoding agrees.
+
+Partial GCC units use the same pinned, unmodified mwccgap as MWCC units.
+The wrapper compiles with `-ffunction-sections -fdata-sections` and adapts section
+names for mwccgap. It translates upstream's explicit nop placeholders into GNU
+assembly declarations; upstream performs the assembly transplant. Empty vendor
+RELA containers and the empty default text section become discarded metadata.
+The raw compiler and placeholder objects remain untouched. Compare the recovered
+functions in both compilations before linking; assembly fallbacks earn no source
+credit. `--nonmatching` compiles the C drafts with GCC and excludes fallbacks.
 
 `build/src/` contains the MWLD link copies; `build/link/` holds the staged link inputs. A partial linked unit's
 `--nonmatching` attempt goes under `build/<target>/nonmatching/src/`; it does not
