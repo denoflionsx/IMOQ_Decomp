@@ -1656,8 +1656,6 @@ void ccDarkUpheavalMngrElement::Main()
         m_delFlag = 1;
     }
 }
-#ifdef NON_MATCHING
-// Only the inlined slot search's registers differ, as in the Soil manager's _Entry.
 // Raises a dark hand on ring s around the manager.
 ccEffectElement* ccDarkUpheavalMngrElement::_Entry(int s)
 {
@@ -1689,7 +1687,7 @@ ccEffectElement* ccDarkUpheavalMngrElement::_Entry(int s)
     pp[1] += r * sinf(d);
     sceVu0CopyVector(elm->m_pos, pp);
     sceVu0CopyVector(elm->m_sp, pp);
-    *(u_long128*)rr = 0;
+    __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(rr));
     rr[2] = DEG2RAD(RAD2DEG(d) + 0x7FFF + 0x4001);
     sceVu0CopyVector(elm->m_dirc, rr);
     elm->m_scale[0] = elm->m_scale[1] = elm->m_scale[2] = 1.0 + fabs(ccRandF(1.5f));
@@ -1699,10 +1697,6 @@ ccEffectElement* ccDarkUpheavalMngrElement::_Entry(int s)
     }
     return elm;
 }
-#else
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit2498);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Entry__25ccDarkUpheavalMngrElementFi);
-#endif
 ccIceUpheavalMngrElement::ccIceUpheavalMngrElement(ccSkill* skillPtr, int level)
 {
     m_skillPtr = skillPtr;
@@ -2227,8 +2221,6 @@ void ccTreeUpheavalMngrElement::_Level4()
     }
     }
 }
-#ifdef NON_MATCHING
-// Only the inlined slot search's registers differ.
 // Raises a tree on ring s around the start point.
 ccEffectElement* ccTreeUpheavalMngrElement::_EntryLevel4(int s)
 {
@@ -2262,7 +2254,7 @@ ccEffectElement* ccTreeUpheavalMngrElement::_EntryLevel4(int s)
         ccTransPosP2W(pp, pp);
         sceVu0CopyVector(eff->m_pos, pp);
         sceVu0CopyVector(eff->m_sp, pp);
-        *(u_long128*)rr = 0;
+        __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(rr));
         rr[2] = DEG2RAD(RAD2DEG(d) + 0x7FFF + 0x4001);
         sceVu0CopyVector(eff->m_dirc, rr);
         if (ccEffectElementManager::GetInstance()->Entry(eff) == false) {
@@ -2272,10 +2264,6 @@ ccEffectElement* ccTreeUpheavalMngrElement::_EntryLevel4(int s)
     }
     return eff;
 }
-#else
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3197);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _EntryLevel4__25ccTreeUpheavalMngrElementFi);
-#endif
 // Level 3 needs no extra setup.
 void ccTreeUpheavalMngrElement::_SetupLevel3()
 {
@@ -2395,8 +2383,6 @@ void ccSoilUpheavalMngrElement::_Level4()
         m_delFlag = 1;
     }
 }
-#ifdef NON_MATCHING
-// Only the inlined slot search's registers differ.
 // Raises a rock pillar on ring s around the start point.
 ccEffectElement* ccSoilUpheavalMngrElement::_Entry(int s)
 {
@@ -2435,7 +2421,7 @@ ccEffectElement* ccSoilUpheavalMngrElement::_Entry(int s)
         sceVu0CopyVector(eff->m_pos, pp);
         sceVu0CopyVector(eff->m_sp, pp);
         eff->m_scale[0] = eff->m_scale[1] = eff->m_scale[2] = sc;
-        *(u_long128*)rr = 0;
+        __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(rr));
         rr[2] = DEG2RAD(RAD2DEG(d) + 0x7FFF + 0x4001);
         sceVu0CopyVector(eff->m_dirc, rr);
         if (ccEffectElementManager::GetInstance()->Entry(eff) == false) {
@@ -2445,10 +2431,6 @@ ccEffectElement* ccSoilUpheavalMngrElement::_Entry(int s)
     }
     return eff;
 }
-#else
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3472);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Entry__25ccSoilUpheavalMngrElementFi);
-#endif
 // Scatters explosions around the target; level 1 places a single one on it.
 ccFireSummonElement::ccFireSummonElement(ccSkill* skillPtr, int level)
 {
