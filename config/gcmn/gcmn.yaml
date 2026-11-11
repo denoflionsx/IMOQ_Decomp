@@ -110,11 +110,7 @@ segments:
   - [0x4227c, pad, pad_4227C]
   - [0x42280, cpp, source/enemyC]
   - [0x430d8, pad, pad_430D8]
-  - {start: 0x430e0, type: cpp, name: source/enemyD, linker_entry: false}
-  - {start: auto, type: o, name: src/source/enemyD.cpp, section: .text.ccEntryEnemyD__FP7ccEntry .text.ccDestEnemyD__FP10ccEntryObj .text.__ct__8ccEnemyDFP7ccEntry .text.think__8ccEnemyDFv .text.action__8ccEnemyDFv, linker_section_order: .text}
-  - {start: auto, type: o, name: asm/gcmn/nonmatchings/source/enemyD/moveED__8ccEnemyDFv.s, section: .text, linker_section_order: .text}
-  - {start: auto, type: o, name: asm/gcmn/nonmatchings/source/enemyD/moveEDD__8ccEnemyDFv.s, section: .text, linker_section_order: .text}
-  - {start: auto, type: o, name: src/source/enemyD.cpp, section: .text.exclusive__8ccEnemyDFv .text.note__8ccEnemyDFP9ccAnmNote, linker_section_order: .text}
+  - [0x430e0, cpp, source/enemyD]
   - [0x4400c, pad, pad_4400C]
   - [0x44010, cpp, source/enemyE]
   - [0x44c94, pad, pad_44C94]
@@ -403,10 +399,7 @@ segments:
   - [0x2a7908, .rodata, source/enemyA]
   - [0x2a7aa8, .rodata, source/enemyB]
   - [0x2a7c08, .rodata, source/enemyC]
-  - {start: 0x2a7d58, type: .rodata, name: source/enemyD, linker_entry: false}
-  - {start: auto, type: o, name: src/source/enemyD.cpp, section: .rodata, linker_section_order: .rodata}
-  - {start: auto, type: o, name: asm/gcmn/nonmatchings/source/enemyD/moveED__8ccEnemyDFv.s, section: .rodata, linker_section_order: .rodata}
-  - {start: auto, type: o, name: asm/gcmn/nonmatchings/source/enemyD/moveEDD__8ccEnemyDFv.s, section: .rodata, linker_section_order: .rodata}
+  - [0x2a7d58, .rodata, source/enemyD]
   - [0x2a7ed8, .rodata, source/enemyE]
   - [0x2a7fc8, .rodata, source/enemyF]
   - [0x2a80b8, .rodata, source/enemyG]

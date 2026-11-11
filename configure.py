@@ -338,8 +338,6 @@ FILE_FLAGS = {
     'system/libccs2': '-O4,p -inline auto',
     'source/water': '-O4,p -inline auto',
     'source/fractal': '-O2,p -inline auto,level=8',
-    # Preserve genuine source predecessors; the layout selects verified enemyD sections.
-    'source/enemyD': '-O2,p -inline auto -DNON_MATCHING',
     'system/system': '-O2,p -inline auto -Isrc',
 }
 DATA_SECTIONS = {'.data', '.rodata', '.sdata', '.sbss', '.bss', '.init', '.vtables'}
