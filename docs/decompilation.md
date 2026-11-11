@@ -3316,6 +3316,11 @@ sets `TC3` aside as its third spill candidate; the draft sets the generator
 pointer and its index aside instead (their cost over degree is lower: 7/25 and
 8/25 against 9 over about 26), which shifts `TS`, `s` and `s1` by one saved
 register.
+Keeping `s1` live from the top with `s1 = 0;` gives retail's order (the index
+then stays above the register limit until the final scan) and leaves 11 rows:
+the store itself, which retail does not have, and a rotation of the damage
+call's four saved temporaries. Copies from `sc` or `dmg`, a self-copy and
+swapped roles for `s1` and `sc` either emit a store too or change nothing.
 
 Falling effects index `FallSystemLevelTbl` and `fsDelay` by `level - 1`. The
 extracted instructions name the preceding symbols plus six bytes; the C++
