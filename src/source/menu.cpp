@@ -6636,27 +6636,18 @@ void ccMenuCtrl::ItemMenu()
         break;
     }
 }
-#ifdef NON_MATCHING
+// Inferred inline API; the name is ours. Packs an item's category and id into its parameter key.
+static inline int ItemCode(int category, int id)
+{
+    return (category << 16) + (id & 0xFFFF);
+}
+
 // The tabbed item list shared by the item, shop, storage and party item screens, with slot
 // counts above it. Rows the current screen cannot act on are greyed out.
 void ccMenuCtrl::ItemMenuDisp()
 {
     ccMenuList* ml;
     ccChar* cmnd;
-    ccItemList itlist[40];
-    int n1;
-    int x;
-    int df;
-    int kn;
-    int ski;
-    char str[177];
-    int i;
-    ccItemList* il;
-    int rh;
-    int useful;
-    float pos[4];
-    int sid;
-    int y;
 
     ml = &menuList[menu];
     cmnd = 0;
@@ -6678,6 +6669,8 @@ void ccMenuCtrl::ItemMenuDisp()
     else {
         cmnd = plw.pw;
     }
+    ccItemList itlist[40];
+
     SetItemList(cmnd->base->id, ml->page, itlist, 0);
     font->SetType(1);
     font->SetColor(7);
@@ -6698,24 +6691,32 @@ void ccMenuCtrl::ItemMenuDisp()
         font->MakeNum(0, 2, in);
         font->MakePacketStr(STR_SLASH, 0);
         font->MakeNum(0, 2, 40);
-    }
-    if (cmnd == plw.pw) {
-        int ins;
-        ccItemList* il;
-        int i;
+        if (cmnd == plw.pw) {
+            int ins;
+            int i;
 
-        ins = 0;
-        il = PlItemListOf(saveData);
-        for (i = 0; i < 99; il++, i++) {
-            if (il->category >= 0 && il->id >= 0 && il->num > 0) {
-                ins++;
+            ins = 0;
+            il = PlItemListOf(saveData);
+            for (i = 0; i < 99; il++, i++) {
+                if (il->category >= 0 && il->id >= 0 && il->num > 0) {
+                    ++ins;
+                }
             }
+            font->SetPos(159, 56);
+            font->MakeNum(0, 2, ins);
+            font->MakePacketStr(STR_SLASH, 0);
+            font->MakeNum(0, 2, 99);
         }
-        font->SetPos(159, 56);
-        font->MakeNum(0, 2, ins);
-        font->MakePacketStr(STR_SLASH, 0);
-        font->MakeNum(0, 2, 99);
     }
+    int n0;
+    int n1;
+    int x;
+    int df;
+    int kn;
+    int ski;
+    char str[177];
+    int my;
+
     if (exceptionDisp == 1) {
         menuWindow->SetColor(7);
         menuKanji->SetColor(7);
@@ -6767,6 +6768,11 @@ void ccMenuCtrl::ItemMenuDisp()
     }
     menuWindow->DispSelectCursol(39.0f, (ml->select - ml->dy) * 20 + 112, n1, ml->select + (ml->page << 8), alpha, df);
     if (kanjiAlpha > 0) {
+        int i;
+        ccItemList* il;
+        int rh;
+        int useful;
+
         kn = 0;
         ski = 0;
         settingKanji[0]->SetClm(16, 0, 0, 1);
@@ -6808,6 +6814,7 @@ void ccMenuCtrl::ItemMenuDisp()
                         if (il->category == 13 && il->id == 0) {
                             // Needs a target in view within range.
                             ccChar* cmnd;
+                            float pos[4];
 
                             for (cmnd = cmndSortRoot; cmnd; cmnd = cmnd->cmndSort) {
                                 if (cmnd->cmndDist <= 7000.0f && (cmnd->base->type & 0x28000)) {
@@ -6823,7 +6830,9 @@ void ccMenuCtrl::ItemMenuDisp()
                             rh &= ~1;
                         }
                         else {
-                            sid = ccGetItemParam((il->category << 16) + (il->id & 0xFFFF))->skillID;
+                            int sid;
+
+                            sid = ccGetItemParam(ItemCode(il->category, il->id))->skillID;
                             if (ccCheckSkillUseful(sid)) {
                                 rh &= ~1;
                             }
@@ -6870,6 +6879,9 @@ void ccMenuCtrl::ItemMenuDisp()
                     itemIcon->SetAlpha(kanjiAlpha);
                     font->SetAlpha(kanjiAlpha);
                 }
+                int x;
+                int y;
+
                 y = (kn + ski * 8) * 20 + 112;
                 itemIcon->SetPos(51.0f, y - 2);
                 itemIcon->MakePacket(ccGetItemIcon(il->category, il->id), 1);
@@ -6901,9 +6913,6 @@ void ccMenuCtrl::ItemMenuDisp()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemMenuDisp__10ccMenuCtrlFv);
-#endif
 // Key item list. The Grunty Flute (15, 49) calls a grown grunty of this server; the books
 // (15, 273..280) open over a fade.
 void ccMenuCtrl::ImportantItemMenu()
@@ -7124,17 +7133,18 @@ void ccMenuCtrl::ImportantItemMenu()
 void ccMenuCtrl::ImportantItemMenuDisp()
 {
     ccMenuList* ml;
+    int n0;
     int n1;
     int x;
     ccItemList itlist[291];
     int kn;
     int ski;
     char str[177];
+    int my;
     int i;
     ccItemList* il;
     int rh;
     int useful;
-    int y;
 
     ml = &menuList[menu];
     menuWindow->SetAlpha(alpha);
@@ -7215,6 +7225,9 @@ void ccMenuCtrl::ImportantItemMenuDisp()
                 }
                 settingKanji[ski]->SetAlpha(kanjiAlpha);
                 font->SetAlpha(kanjiAlpha);
+                int x;
+                int y;
+
                 y = (kn + ski * 8) * 20 + 112;
                 settingKanji[ski]->SetPos(67.0f, y);
                 settingKanji[ski]->MakePacket(kn, 1);
@@ -19119,7 +19132,7 @@ void ccMenuCtrl::ItemDrawMenuDisp()
         il = ItemListOf(saveData, 0);
         for (i = 0; i < 40; il++, i++) {
             if (il->category >= 0 && il->id >= 0 && il->num > 0) {
-                in++;
+                in = in + 1;
             }
         }
         font->SetPos(87, 56);
