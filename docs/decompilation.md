@@ -3304,8 +3304,7 @@ register.
 
 `skill` restores all 54 C++ bodies and the native `ccSkill` layout (`0xB0`),
 including its signed type/end bitfields and separate hold/success flags. The
-partial unit links 53 of them as compiler-exact source; `UpheavalSystem`
-remains under `NON_MATCHING`.
+unit links all of them as compiler-exact source.
 
 The character-target and position-target overloads use the same native
 scratchpad traversal: allocate a local `S`, compare planar distance minus target
@@ -3314,7 +3313,7 @@ state across the primary target and neighboring targets, including the shared
 hit-rate override and the half-damage flag. Condition application uses the
 native enemy, boss, and party parameter layouts rather than offset aliases.
 
-`UpheavalSystem`'s draft follows retail's records and code. Retail's records
+`UpheavalSystem` follows retail's records and code. Retail's records
 list locals in reverse declaration order, so the function declares `START`,
 `TC1` to `TC4`, `TS`, `TE`, `s`, `dmg`, `s1`, `sc` first and the block locals
 after. The timing constants are derived from one another (`TC1 = START + 15`,
@@ -3338,23 +3337,25 @@ sets `TC3` aside as its third spill candidate; the draft sets the generator
 pointer and its index aside instead (their cost over degree is lower: 7/25 and
 8/25 against 9 over about 26), which shifts `TS`, `s` and `s1` by one saved
 register.
-Keeping `s1` live from the top with `s1 = 0;` gives retail's order (the index
-then stays above the register limit until the final scan) and leaves 11 rows:
-the store itself, which retail does not have, and a rotation of the damage
-call's four saved temporaries. Copies from `sc` or `dmg`, a self-copy and
-swapped roles for `s1` and `sc` either emit a store too or change nothing.
-Forcing the index's spill cost two units higher in the allocator gives the
-same order and leaves only that rotation (retail colors the `target` argument
-first, the draft last). A one-pass loop around the switch or the generator
-statements changes the code or re-weights too much, and self-copies of `s1`
-or `gp` are removed before registers are assigned.
+Two things close that. The index is selected inside an inline,
+`UpheavalGeneratorIndex(type, s1)`, that writes it through a reference: its
+four stores then weigh one inline level more, which keeps the index and the
+generator out of the spill candidates (forcing the index's cost two units
+higher in the allocator had shown the same order). The damage call's four
+member arguments are bound to block locals declared creator, target, type, id
+and loaded id, type, target, creator; retail colors the `target` argument
+first, the plain call last, and that declaration order alone of the
+twenty-four reproduces it. The locals are labeled `FAKEMATCH`, since retail's
+records list none. What did not work: `s1 = 0;` at the top gives the order but
+emits a store, self-copies and overwritten stores are removed before registers
+are assigned, a one-pass loop changes the code, and inlines around the
+allocation are substituted without changing any weight.
 
 Falling effects index `FallSystemLevelTbl` and `fsDelay` by `level - 1`. The
 extracted instructions name the preceding symbols plus six bytes; the C++
 indices preserve those addresses while retaining relocatable table references.
 The tables remain assembly-owned. The C++ object owns the local-array
-initializers of `TornadoSystem` and `ConvergenceSystem`; the upheaval
-initializer (`lit3501`) stays assembly-owned until that routine matches.
+initializers of `TornadoSystem`, `ConvergenceSystem` and `UpheavalSystem`.
 Explicit byte types and function ownership retain the thread/request strings
 and their native rodata padding.
 
