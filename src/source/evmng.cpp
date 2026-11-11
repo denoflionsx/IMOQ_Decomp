@@ -725,6 +725,12 @@ static inline void UpdatePartyTime(ccSaveData* data, int id)
     }
 }
 
+// Inferred promoted script-item amount reader; the name is ours.
+static inline int ItemAmountOf(ccEvItem* record)
+{
+    return record->num;
+}
+
 // Inferred word-unlock setter; the name is ours.
 static inline void SetWordFlag(ccSaveData* data, int id)
 {
@@ -1950,10 +1956,9 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                 onum0++;
                 ccItemList* il;
                 int ret = 0;
-                int num = eos->num;
-                if (!num && (eos->comp == 2 || eos->comp == 0)) {
+                if (!ItemAmountOf(eos) && (eos->comp == 2 || eos->comp == 0)) {
                     il = ItemListOf(saveData, eos->code);
-                    for (int i = 0; i < 40; i++, il++) {
+                    for (i = 0; i < 40; i++, il++) {
                         if (il->category == eos->category && il->id == eos->id) {
                             ret++;
                             break;
@@ -1971,21 +1976,21 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                 }
                 else {
                     il = ItemListOf(saveData, eos->code);
-                    for (int i = 0; i < 40; i++, il++) {
+                    for (i = 0; i < 40; i++, il++) {
                         if (il->category == eos->category && il->id == eos->id) {
                             switch (eos->comp) {
                             case 0:
-                                if (il->num == num) {
+                                if (il->num == ItemAmountOf(eos)) {
                                     ret++;
                                 }
                                 break;
                             case 1:
-                                if (il->num >= num) {
+                                if (il->num >= ItemAmountOf(eos)) {
                                     ret++;
                                 }
                                 break;
                             case 2:
-                                if (il->num <= num) {
+                                if (il->num <= ItemAmountOf(eos)) {
                                     ret++;
                                 }
                                 break;
@@ -2000,17 +2005,17 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                             if (*imp > 0) {
                                 switch (eos->comp) {
                                 case 0:
-                                    if (*imp == num) {
+                                    if (*imp == ItemAmountOf(eos)) {
                                         ret++;
                                     }
                                     break;
                                 case 1:
-                                    if (*imp >= num) {
+                                    if (*imp >= ItemAmountOf(eos)) {
                                         ret++;
                                     }
                                     break;
                                 case 2:
-                                    if (*imp <= num) {
+                                    if (*imp <= ItemAmountOf(eos)) {
                                         ret++;
                                     }
                                     break;
