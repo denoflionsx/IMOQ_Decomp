@@ -2622,7 +2622,6 @@ void BOOK::Disp02()
         }
     }
 }
-#ifdef NON_MATCHING
 // Inferred inline APIs; the names are ours.
 static inline int CountChar(CHARINFO* data)
 {
@@ -2684,7 +2683,6 @@ static inline int ListY(int type)
 // TradeComplete expands CharComplete two levels below this function.
 #pragma inline_depth(4)
 // Ryu Book III: character list and trade counts; the sub-window lists a character's items.
-// Retail keeps the message-element address in $s1 and y in $s3; this draft has them the other way round.
 void BOOK::Disp03()
 {
     int i;
@@ -2714,10 +2712,13 @@ void BOOK::Disp03()
             tradeNum += charData[i].tradeNum;
         }
         for (i = 0; i < scrollInfo.pageIndexNum; i++) {
-            SetWinPos(msg[i], x, y);
-            msg[i]->SetColor(7);
+            // FAKEMATCH: the unused load and the reference make the element address a register of its own.
+            ccKanji* m = msg[i];
+            ccKanji*& k = msg[i];
+            SetWinPos(k, x, y);
+            k->SetColor(7);
             if (charData[i + scrollInfo.pageTop].isFriend == -1) {
-                msg[i]->SetColor(16);
+                k->SetColor(16);
             }
             if (sel == 2 && scrollInfo.allIndex == i + scrollInfo.pageTop) {
                 curX = x;
@@ -2725,7 +2726,7 @@ void BOOK::Disp03()
             }
             sprintf(s0, "     %s", charData[i + scrollInfo.pageTop].name);
             strcpy(s1, (char*)s0);
-            msg[i]->Disp(s1);
+            k->Disp(s1);
             SetWinPos(msg[i + scrollInfo.pageIndexNum], x, y);
             msg[i + scrollInfo.pageIndexNum]->SetColor(7);
             if (charData[i + scrollInfo.pageTop].isFriend == -1) {
@@ -2874,7 +2875,7 @@ void BOOK::Disp03()
         msg[3]->SetColor(17);
         msg[3]->Disp(bookTradeItem);
         y += 40;
-        x = ListX(type);
+        x = BOOK_WIN_X(type) + 28;
         for (i = 0; i < 8; i++) {
             SetWinPos(msg[i + 4], x, y);
             msg[i + 4]->SetColor(7);
@@ -2897,11 +2898,6 @@ void BOOK::Disp03()
     }
 }
 #pragma inline_depth(smart)
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Disp03__4BOOKFv);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/book", lit4153);
-#endif
-#ifdef NON_MATCHING
 // Inferred inline APIs; the names are ours.
 static inline int CountEnemy(ENEMYINFO* data)
 {
@@ -2937,8 +2933,6 @@ static inline int EnemyComplete(ENEMYINFO* data)
 }
 
 // Ryu Book IV: monster list and kill counts; the sub-window shows one monster's data.
-// Retail keeps the message-element address in $s1 and y in $s3, and keeps the empty SP
-// compare; this draft has the two registers the other way round and drops the compare.
 void BOOK::Disp04()
 {
     int i;
@@ -2968,17 +2962,20 @@ void BOOK::Disp04()
     if (!isSubWinOpen) {
         y += 40;
         for (i = 1; i < scrollInfo.pageIndexNum + 1; i++) {
-            SetWinPos(msg[i], x, y);
-            msg[i]->SetColor(7);
+            // FAKEMATCH: the unused load and the reference make the element address a register of its own.
+            ccKanji* m = msg[i];
+            ccKanji*& k = msg[i];
+            SetWinPos(k, x, y);
+            k->SetColor(7);
             if (!enemyData[i + scrollInfo.pageTop - 1].killCnt) {
-                msg[i]->SetColor(16);
+                k->SetColor(16);
             }
             if (sel == 1 && scrollInfo.allIndex == i - 1 + scrollInfo.pageTop) {
                 curX = x;
                 curY = y;
             }
             sprintf(s0, "      %s", enemyData[i + scrollInfo.pageTop - 1].name);
-            msg[i]->Disp(s0);
+            k->Disp(s0);
             SetWinPos(msg[i + scrollInfo.pageIndexNum], x, y);
             msg[i + scrollInfo.pageIndexNum]->SetColor(7);
             if (!enemyData[i + scrollInfo.pageTop - 1].killCnt) {
@@ -3100,6 +3097,8 @@ void BOOK::Disp04()
         sp = enemyTbl[now].param.maxSP;
         // The five-digit case is empty and the value is formatted twice in retail.
         if (sp > 9999) {
+            // FAKEMATCH: the dead store keeps the empty compare.
+            num = sp;
         }
         itoa(s0, sp);
         itoa(s0, sp);
@@ -3122,7 +3121,7 @@ void BOOK::Disp04()
             msg[11]->Disp(skillTbl[enemyTbl[now].skill.mag1].name);
         }
         x = ListX(type);
-        y = BookOfs[type * 3] + 50;
+        y = ListY(type);
         SetWinPos(msg[12], x + 126, y + 40);
         msg[12]->SetColor(7);
         msg[12]->Disp(bookEnemyItem);
@@ -3185,9 +3184,6 @@ void BOOK::Disp04()
         button->DispButton(0);
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/book", Disp04__4BOOKFv);
-#endif
 // Ryu Book V: gifts given to each party member.
 void BOOK::Disp05()
 {
