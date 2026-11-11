@@ -2288,6 +2288,28 @@ static inline void BezierPoint(float* out, float* p0, float* p1, float* p2, floa
     out[3] = 1.0f;
 }
 
+// Inferred inline API; the name is ours. Like BezierPoint, but takes world points and evaluates the curve in screen space.
+static inline void BezierPointW(float* out, float* p0, float* p1, float* p2, float* p3, float t)
+{
+    float b[4];
+    float mat[4][4];
+    float it = 1.0f - t;
+    float it2 = it * it;
+    float t2 = t * t;
+
+    b[0] = it2 * it;
+    b[1] = 3.0f * it2 * t;
+    b[2] = 3.0f * it * t2;
+    b[3] = t * t2;
+    ccTransPosW2P(mat[0], p0);
+    ccTransPosW2P(mat[1], p1);
+    ccTransPosW2P(mat[2], p2);
+    ccTransPosW2P(mat[3], p3);
+    sceVu0ApplyMatrix(out, mat, b);
+    ccTransPosP2W(out, out);
+    out[3] = 1.0f;
+}
+
 // Level 3 flies bats along their curves into the target; level 4 swings dark balls around the target until each explodes.
 void ccDarkSummonsElement::Main()
 {
@@ -2696,7 +2718,195 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__20ccTreeSummonsElement
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__Q220ccTreeSummonsElement8NEEDLE_TFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__Q220ccTreeSummonsElement8NEEDLE_TFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__20ccTreeSummonsElementFv);
+#ifdef NON_MATCHING
+// Grows the tree, then (level 4) fires its needles along curves into the target before fading out.
+void ccTreeSummonsElement::Main()
+{
+    ccClump* tree = m_cmpTree;
+    ccAnm* roots = m_anmRoots;
+    float transparency = m_transparency;
+    ROOTS_T* rootsTbl = m_rootsTbl;
+    float scale[4];
+    int i;
+
+    if (ccSkillEntryCheck(m_skillPtr)) {
+        sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
+    }
+    sceVu0ScaleVector(scale, m_scale, 0.5f);
+    for (i = 0; i < 8; rootsTbl++, i++) {
+        roots->SetMatrix_PosRotZYXScale(rootsTbl->pos, m_dirc, scale);
+        roots->localtp = m_transparency;
+        roots->Draw();
+    }
+    switch (m_level) {
+    case 3:
+        switch (m_proccess) {
+        case 0: {
+            int fadeEnd = AnimateFade();
+            int scaleEnd = AnimateScale();
+
+            tree->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
+            tree->SetTransparency(transparency);
+            tree->Draw();
+            roots->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
+            roots->localtp = transparency;
+            roots->Draw();
+            if (fadeEnd && scaleEnd) {
+                SetFade(1.0f, 0.0f, 15.0f);
+                m_gpLeaf->pauseFlag = 0;
+                m_proccess++;
+            }
+            break;
+        }
+        case 1: {
+            int fadeEnd;
+
+            tree->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
+            tree->SetTransparency(transparency);
+            tree->Draw();
+            roots->AnimateForward();
+            roots->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
+            roots->localtp = transparency;
+            roots->Draw();
+            if (m_count >= 120) {
+                if (m_count == 120) {
+                    m_gpLeaf->pauseFlag = 1;
+                    if (ccSkillEntryCheck(m_skillPtr)) {
+                        SkillDamage(m_skillPtr);
+                    }
+                }
+                fadeEnd = AnimateFade();
+                if (fadeEnd) {
+                    m_delFlag = 1;
+                }
+            }
+            if (!(m_count & 0xF)) {
+                ccSeOn3D(0x38, m_tPos);
+                if (checkCameraShakeRange(m_tPos)) {
+                    ccMenu->menuNoiz->SetNoizBs(20);
+                    cameraShake(2, 2, 20, 2);
+                }
+            }
+            m_count++;
+            break;
+        }
+        }
+        break;
+    case 4:
+        if (!(++m_count & 0xF)) {
+            ccSeOn3D(0x38, m_tPos);
+            if (checkCameraShakeRange(m_tPos)) {
+                ccMenu->menuNoiz->SetNoizBs(20);
+                cameraShake(2, 2, 20, 2);
+            }
+        }
+        switch (m_proccess) {
+        case 0: {
+            int fadeEnd = AnimateFade();
+            int scaleEnd = AnimateScale();
+
+            tree->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
+            tree->SetTransparency(transparency);
+            tree->Draw();
+            roots->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
+            roots->localtp = transparency;
+            roots->Draw();
+            if (fadeEnd && scaleEnd) {
+                m_gpLeaf->pauseFlag = 0;
+                m_proccess++;
+            }
+            break;
+        }
+        case 1: {
+            int allEnd = 1;
+            NEEDLE_T* needle = m_needleTbl;
+            ccEffectElement* elm;
+            int i;
+
+            tree->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
+            tree->SetTransparency(transparency);
+            tree->Draw();
+            roots->AnimateForward();
+            roots->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
+            roots->localtp = transparency;
+            roots->Draw();
+            for (i = 0; i < 32; i++) {
+                elm = &needle[i].elm;
+                elm->Main();
+                switch (needle[i].status) {
+                case 0:
+                    if (needle[i].interval-- < 0) {
+                        needle[i].status++;
+                    }
+                    allEnd = 0;
+                    break;
+                case 1: {
+                    int fadeEnd = elm->AnimateFade();
+                    int scaleEnd = elm->AnimateScale();
+
+                    if (fadeEnd && scaleEnd) {
+                        needle[i].status++;
+                    }
+                    allEnd = 0;
+                    break;
+                }
+                case 2: {
+                    float posP[4];
+                    float np[4];
+                    float npP[4];
+                    float radY;
+                    float radZ;
+                    float dirc[4];
+
+                    BezierPointW(np, elm->m_sp, needle[i].cp[0], needle[i].cp[1], elm->m_ep, needle[i].splineTime);
+                    ccTransPosW2P(posP, elm->m_pos);
+                    ccTransPosW2P(npP, np);
+                    radY = atan2f(posP[2] - npP[2], ccGetDist(posP, npP));
+                    radZ = ccGetDirc(posP, npP);
+                    elm->m_dirc[1] = radY;
+                    elm->m_dirc[2] = radZ;
+                    sceVu0CopyVector(elm->m_pos, np);
+                    needle[i].splineTime += 0.03f;
+                    if (needle[i].splineTime > 1.0f) {
+                        needle[i].status++;
+                        needle[i].interval = 0;
+                        elm->SetFade(1.0f, 0.0f, 15.0f);
+                        ClearVector(dirc);
+                        dirc[1] = ccRandF(3.1415927f);
+                        dirc[2] = ccRandF(3.1415927f);
+                        effSummonRingElement(elm->m_pos, dirc, 0xC4);
+                        effSkillBreakSE(elm->m_pos, 32);
+                        if (i == 0) {
+                            if (ccSkillEntryCheck(m_skillPtr)) {
+                                SkillDamage(m_skillPtr);
+                            }
+                        }
+                    }
+                    allEnd = 0;
+                    break;
+                }
+                case 3:
+                    if (needle[i].interval++ > 15) {
+                        if (elm->AnimateFade()) {
+                            needle[i].status++;
+                        }
+                    }
+                    allEnd = 0;
+                    break;
+                }
+            }
+            if (allEnd) {
+                m_delFlag = 1;
+            }
+            break;
+        }
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__20ccTreeSummonsElementFv);
+#endif
 #ifdef NON_MATCHING
 // Only the level-3 fade flag's constant is scheduled earlier than in retail.
 // Level 3 drops eight stars from above the target; level 4 prepares eight star trails at the gate.
@@ -2824,28 +3034,6 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__Q222ccGoblinSummonsEle
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__Q222ccGoblinSummonsElement6STAR_TFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__22ccGoblinSummonsElementFv);
 #endif
-// Inferred inline API; the name is ours. Like BezierPoint, but takes world points and evaluates the curve in screen space.
-static inline void BezierPointW(float* out, float* p0, float* p1, float* p2, float* p3, float t)
-{
-    float b[4];
-    float mat[4][4];
-    float it = 1.0f - t;
-    float it2 = it * it;
-    float t2 = t * t;
-
-    b[0] = it2 * it;
-    b[1] = 3.0f * it2 * t;
-    b[2] = 3.0f * it * t2;
-    b[3] = t * t2;
-    ccTransPosW2P(mat[0], p0);
-    ccTransPosW2P(mat[1], p1);
-    ccTransPosW2P(mat[2], p2);
-    ccTransPosW2P(mat[3], p3);
-    sceVu0ApplyMatrix(out, mat, b);
-    ccTransPosP2W(out, out);
-    out[3] = 1.0f;
-}
-
 // Level 3 drops stars onto the target; level 4 swings goblins along their curves and explodes them on arrival.
 void ccGoblinSummonsElement::Main()
 {
