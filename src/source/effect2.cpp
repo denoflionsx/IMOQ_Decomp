@@ -1500,7 +1500,16 @@ ccEffectElement* ccSummonsElementGenerate(ccSkill* skillPtr, int attr, int level
     return eff;
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", ccUpheavalElementGenerate__FP7ccSkilli);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", ccSkillTornadeElementsGenerate__FP7ccSkilli);
+ccEffectElement* ccSkillTornadeElementsGenerate(ccSkill* skillPtr, int level)
+{
+    ccEffectElement* eff = new ccTornadeElement(skillPtr, level);
+
+    if (ccEffectElementManager::GetInstance()->Entry(eff) == false) {
+        delete eff;
+        eff = 0;
+    }
+    return eff;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__20ccThunderBoltElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__20ccThunderBoltElementFPfifiP16ccEffThunderData);
 void ccThunderBoltElement::UnitPoint()
