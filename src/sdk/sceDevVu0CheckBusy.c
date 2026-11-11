@@ -164,98 +164,142 @@ unsigned short sceDevVu0GetTpc(void)
 
 int sceDevVu0GetCnd(Vu0Condition* cnd)
 {
+    unsigned int value;
+
     if (sceDevVu0CheckBusy()) {
         return 0;
     }
     // The retail getter leaves the vector-register area unchanged.
-    cnd->status = READ_VI(16);
-    cnd->mac = READ_VI(17);
-    cnd->clip = READ_VI(18);
-    cnd->r = READ_VI(20);
-    cnd->i = READ_VI(21);
-    cnd->q = READ_VI(22);
-    cnd->vi[0] = READ_VI(0);
-    cnd->vi[1] = READ_VI(1);
-    cnd->vi[2] = READ_VI(2);
-    cnd->vi[3] = READ_VI(3);
-    cnd->vi[4] = READ_VI(4);
-    cnd->vi[5] = READ_VI(5);
-    cnd->vi[6] = READ_VI(6);
-    cnd->vi[7] = READ_VI(7);
-    cnd->vi[8] = READ_VI(8);
-    cnd->vi[9] = READ_VI(9);
-    cnd->vi[10] = READ_VI(10);
-    cnd->vi[11] = READ_VI(11);
-    cnd->vi[12] = READ_VI(12);
-    cnd->vi[13] = READ_VI(13);
-    cnd->vi[14] = READ_VI(14);
-    cnd->vi[15] = READ_VI(15);
+    __asm__("cfc2 %0,$16" : "=r"(value));
+    cnd->status = value;
+    __asm__("cfc2 %0,$17" : "=r"(value));
+    cnd->mac = value;
+    __asm__("cfc2 %0,$18" : "=r"(value));
+    cnd->clip = value;
+    __asm__("cfc2 %0,$20" : "=r"(value));
+    cnd->r = value;
+    __asm__("cfc2 %0,$21" : "=r"(value));
+    cnd->i = value;
+    __asm__("cfc2 %0,$22" : "=r"(value));
+    cnd->q = value;
+    __asm__("cfc2 %0,$0" : "=r"(value));
+    cnd->vi[0] = value;
+    __asm__("cfc2 %0,$1" : "=r"(value));
+    cnd->vi[1] = value;
+    __asm__("cfc2 %0,$2" : "=r"(value));
+    cnd->vi[2] = value;
+    __asm__("cfc2 %0,$3" : "=r"(value));
+    cnd->vi[3] = value;
+    __asm__("cfc2 %0,$4" : "=r"(value));
+    cnd->vi[4] = value;
+    __asm__("cfc2 %0,$5" : "=r"(value));
+    cnd->vi[5] = value;
+    __asm__("cfc2 %0,$6" : "=r"(value));
+    cnd->vi[6] = value;
+    __asm__("cfc2 %0,$7" : "=r"(value));
+    cnd->vi[7] = value;
+    __asm__("cfc2 %0,$8" : "=r"(value));
+    cnd->vi[8] = value;
+    __asm__("cfc2 %0,$9" : "=r"(value));
+    cnd->vi[9] = value;
+    __asm__("cfc2 %0,$10" : "=r"(value));
+    cnd->vi[10] = value;
+    __asm__("cfc2 %0,$11" : "=r"(value));
+    cnd->vi[11] = value;
+    __asm__("cfc2 %0,$12" : "=r"(value));
+    cnd->vi[12] = value;
+    __asm__("cfc2 %0,$13" : "=r"(value));
+    cnd->vi[13] = value;
+    __asm__("cfc2 %0,$14" : "=r"(value));
+    cnd->vi[14] = value;
+    __asm__("cfc2 %0,$15" : "=r"(value));
+    cnd->vi[15] = value;
     return 1;
 }
 
 int sceDevVu0PutCnd(const Vu0Condition* cnd)
 {
+    unsigned int value;
+    const float (*vf)[4] = cnd->vf;
+
     if (sceDevVu0CheckBusy()) {
         return 0;
     }
-    __asm__ volatile(
-        "lqc2 vf0,0x0(%0)\n\t"
-        "lqc2 vf1,0x10(%0)\n\t"
-        "lqc2 vf2,0x20(%0)\n\t"
-        "lqc2 vf3,0x30(%0)\n\t"
-        "lqc2 vf4,0x40(%0)\n\t"
-        "lqc2 vf5,0x50(%0)\n\t"
-        "lqc2 vf6,0x60(%0)\n\t"
-        "lqc2 vf7,0x70(%0)\n\t"
-        "lqc2 vf8,0x80(%0)\n\t"
-        "lqc2 vf9,0x90(%0)\n\t"
-        "lqc2 vf10,0xA0(%0)\n\t"
-        "lqc2 vf11,0xB0(%0)\n\t"
-        "lqc2 vf12,0xC0(%0)\n\t"
-        "lqc2 vf13,0xD0(%0)\n\t"
-        "lqc2 vf14,0xE0(%0)\n\t"
-        "lqc2 vf15,0xF0(%0)\n\t"
-        "lqc2 vf16,0x100(%0)\n\t"
-        "lqc2 vf17,0x110(%0)\n\t"
-        "lqc2 vf18,0x120(%0)\n\t"
-        "lqc2 vf19,0x130(%0)\n\t"
-        "lqc2 vf20,0x140(%0)\n\t"
-        "lqc2 vf21,0x150(%0)\n\t"
-        "lqc2 vf22,0x160(%0)\n\t"
-        "lqc2 vf23,0x170(%0)\n\t"
-        "lqc2 vf24,0x180(%0)\n\t"
-        "lqc2 vf25,0x190(%0)\n\t"
-        "lqc2 vf26,0x1A0(%0)\n\t"
-        "lqc2 vf27,0x1B0(%0)\n\t"
-        "lqc2 vf28,0x1C0(%0)\n\t"
-        "lqc2 vf29,0x1D0(%0)\n\t"
-        "lqc2 vf30,0x1E0(%0)\n\t"
-        "lqc2 vf31,0x1F0(%0)\n\t"
-        :
-        : "r"(cnd->vf)
-        : "memory"
-    );
-    WRITE_VI(16, cnd->status);
-    WRITE_VI(17, cnd->mac);
-    WRITE_VI(18, cnd->clip);
-    WRITE_VI(20, cnd->r);
-    WRITE_VI(21, cnd->i);
-    WRITE_VI(22, cnd->q);
-    WRITE_VI(0, cnd->vi[0]);
-    WRITE_VI(1, cnd->vi[1]);
-    WRITE_VI(2, cnd->vi[2]);
-    WRITE_VI(3, cnd->vi[3]);
-    WRITE_VI(4, cnd->vi[4]);
-    WRITE_VI(5, cnd->vi[5]);
-    WRITE_VI(6, cnd->vi[6]);
-    WRITE_VI(7, cnd->vi[7]);
-    WRITE_VI(8, cnd->vi[8]);
-    WRITE_VI(9, cnd->vi[9]);
-    WRITE_VI(10, cnd->vi[10]);
-    WRITE_VI(11, cnd->vi[11]);
-    WRITE_VI(12, cnd->vi[12]);
-    WRITE_VI(13, cnd->vi[13]);
-    WRITE_VI(14, cnd->vi[14]);
-    WRITE_VI(15, cnd->vi[15]);
+    __asm__ volatile("lqc2 vf0,0x0(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 vf1,0x10(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 vf2,0x20(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 vf3,0x30(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 vf4,0x40(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 vf5,0x50(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 vf6,0x60(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 vf7,0x70(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 vf8,0x80(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 vf9,0x90(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 vf10,0xA0(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 vf11,0xB0(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 vf12,0xC0(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 vf13,0xD0(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 vf14,0xE0(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 vf15,0xF0(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 vf16,0x100(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 vf17,0x110(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 vf18,0x120(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 vf19,0x130(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 vf20,0x140(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 vf21,0x150(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 vf22,0x160(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 vf23,0x170(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 vf24,0x180(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 vf25,0x190(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 vf26,0x1A0(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 vf27,0x1B0(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 vf28,0x1C0(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 vf29,0x1D0(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 vf30,0x1E0(%0)" : : "r"(vf) : "memory");
+    __asm__ volatile("lqc2 vf31,0x1F0(%0)" : : "r"(vf) : "memory");
+    value = cnd->status;
+    __asm__ volatile("ctc2 %0,$16" : : "r"(value));
+    value = cnd->mac;
+    __asm__ volatile("ctc2 %0,$17" : : "r"(value));
+    value = cnd->clip;
+    __asm__ volatile("ctc2 %0,$18" : : "r"(value));
+    value = cnd->r;
+    __asm__ volatile("ctc2 %0,$20" : : "r"(value));
+    value = cnd->i;
+    __asm__ volatile("ctc2 %0,$21" : : "r"(value));
+    value = cnd->q;
+    __asm__ volatile("ctc2 %0,$22" : : "r"(value));
+    value = cnd->vi[0];
+    __asm__ volatile("ctc2 %0,$0" : : "r"(value));
+    value = cnd->vi[1];
+    __asm__ volatile("ctc2 %0,$1" : : "r"(value));
+    value = cnd->vi[2];
+    __asm__ volatile("ctc2 %0,$2" : : "r"(value));
+    value = cnd->vi[3];
+    __asm__ volatile("ctc2 %0,$3" : : "r"(value));
+    value = cnd->vi[4];
+    __asm__ volatile("ctc2 %0,$4" : : "r"(value));
+    value = cnd->vi[5];
+    __asm__ volatile("ctc2 %0,$5" : : "r"(value));
+    value = cnd->vi[6];
+    __asm__ volatile("ctc2 %0,$6" : : "r"(value));
+    value = cnd->vi[7];
+    __asm__ volatile("ctc2 %0,$7" : : "r"(value));
+    value = cnd->vi[8];
+    __asm__ volatile("ctc2 %0,$8" : : "r"(value));
+    value = cnd->vi[9];
+    __asm__ volatile("ctc2 %0,$9" : : "r"(value));
+    value = cnd->vi[10];
+    __asm__ volatile("ctc2 %0,$10" : : "r"(value));
+    value = cnd->vi[11];
+    __asm__ volatile("ctc2 %0,$11" : : "r"(value));
+    value = cnd->vi[12];
+    __asm__ volatile("ctc2 %0,$12" : : "r"(value));
+    value = cnd->vi[13];
+    __asm__ volatile("ctc2 %0,$13" : : "r"(value));
+    value = cnd->vi[14];
+    __asm__ volatile("ctc2 %0,$14" : : "r"(value));
+    value = cnd->vi[15];
+    __asm__ volatile("ctc2 %0,$15" : : "r"(value));
     return 1;
 }
