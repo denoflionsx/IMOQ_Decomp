@@ -19,9 +19,9 @@ extern sceSifClientData _sceCd_cd_ncmd;
 extern int _sceCd_ncmd_semid;
 
 int _sceCd_ncmd_prechk(int command);
-int scePrintf(const char* format, ...);
+void scePrintf(const char* format, ...);
 void sceSifWriteBackDCache(void* ptr, int size);
-void sceCdDelayThread(int delay);
+void sceCdDelayThread(unsigned short delay);
 int sceCdStream(unsigned int lbn, unsigned int sectors, void* buf, unsigned int command, sceCdRMode* mode);
 
 int sceCdStInit(unsigned int bufmax, unsigned int bankmax, unsigned int iop_bufaddr)
@@ -56,6 +56,7 @@ int sceCdStRead(unsigned int sectors, unsigned int* buf, unsigned int mode, unsi
 {
     int done;
     int read_size;
+    unsigned int error;
     int status;
     unsigned int saved_error;
 
@@ -74,18 +75,18 @@ int sceCdStRead(unsigned int sectors, unsigned int* buf, unsigned int mode, unsi
         do {
             status = sceCdStream(0, sectors - done, (unsigned char*)buf + (done << 11), 2, &dum_mode);
             read_size = status & 0xFFFF;
-            mode = (unsigned int)status >> 16;
+            error = (unsigned int)status >> 16;
             done += read_size;
-            if (mode) {
-                saved_error = mode;
+            if (error) {
+                saved_error = error;
                 if (SCE_CD_debug > 0) {
-                    scePrintf("sceCdStRead BLK Read cur_size= %d read_size= %d req_size= %d err 0x%x\n", done, read_size, sectors, mode);
+                    scePrintf("sceCdStRead BLK Read cur_size= %d read_size= %d req_size= %d err 0x%x\n", done, read_size, sectors, error);
                 }
             }
             else if (!read_size) {
                 sceCdDelayThread(8);
             }
-        } while (done != sectors && (!mode || read_size));
+        } while (done != sectors && (!error || read_size));
         if (SCE_CD_debug > 0) {
             scePrintf("sceCdStRead BLK Read Ended\n");
         }
@@ -94,8 +95,8 @@ int sceCdStRead(unsigned int sectors, unsigned int* buf, unsigned int mode, unsi
     else {
         status = sceCdStream(0, sectors, buf, 2, &dum_mode);
         done = status & 0xFFFF;
-        mode = (unsigned int)status >> 16;
-        *err = mode;
+        error = (unsigned int)status >> 16;
+        *err = error;
     }
     return done;
 }
