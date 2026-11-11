@@ -295,7 +295,7 @@ GCC_AS_VERSIONS = {
     'sdk/QueueInit': '2.96',
     'sdk/sceGsSyncPath': '2.96',
     'sdk/__kernel_cos': '2.9',
-    'sdk/atanf': '2.9',
+    'sdk/atanf': '2.9-991111',
     'sdk/floor': '2.9',
     'sdk/__kernel_sin': '2.9',
     'sdk/__ieee754_fmodf': '2.9',
