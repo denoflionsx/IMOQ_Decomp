@@ -1270,6 +1270,9 @@ The stale float-node flag couples neighbouring functions. Compiling `ccMenuCtrl:
 from source instead of its placeholder flipped the `DispSelectCursol` constant load in the
 already matching `ImportantItemMenuDisp` that follows it. When a new function breaks a
 later one only in float argument order, keep the new one guarded until both agree.
+`ccMenuCtrl::StreamMenu`'s fade call needs its `448.0f` node nonzero and the second `0.0f`
+node zero. The skip test written `(this->streamFlag & 0x100) == 0` moves the nodes 0x20
+onto fitting bytes (`== 0` moves them 0x30 and `this->` -0x10).
 
 Float constant order also depends on locals that generate no code. Deleting the unused `x`
 from `ccMenuCtrl::BreedingMenuDisp`, which retail's DWARF still lists, moved its
