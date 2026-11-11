@@ -3698,12 +3698,22 @@ spill cost above the inlined palette helper's animation temporary; retail keeps
 two statements that each reload `door[i]`, the active-object result passes
 through the `flag` byte, and the count tests are `>= N`. The draft stays guarded
 for its nearest-door selection: retail keeps `bc1f` over an unconditional `b` at
-the first and last tests, the shape left when a then-arm store is removed after
-branch layout. Written as plain two-armed tests, `minA = 0` in the first then
-arm and `minB = minA` in the last, the draft is exact; both stores are labeled
-`FAKEMATCH` because one is redundant and the other unread. The empty-arm form
-that the event-table walk uses folds here, and a ternary gives the branches
-while moving `minA` into a temporary, which swaps `v1` and `a0`.
+the first and last tests, the shape left when a then-arm copy is removed after
+branch layout. The last test is the conditional written in the subscript,
+`result.tbl[(gDist[minA] < gDist[minB]) ? minA : minB]`: its true arm copies
+`minA` into the result temporary, which coalesces with `minA`'s own register.
+Assigning the same conditional back to `minA` gives the branches but swaps
+`v1` and `a0`. The first test still needs `minA = 0` ahead of it and again in
+its then arm; that store is redundant and stays labeled `FAKEMATCH`. A
+conditional there (`? 0 : 1`, or `? minA : 1` after the zero) either loads the
+zero inside the arm or swaps the two registers, and boolean spellings do not
+produce the branch pair at all.
+
+Only a register copy or store that the back end deletes keeps such a branch
+pair. In `ccSaveSys::NextProccess` an empty arm, an empty inline call, a
+discarded expression and an empty `do`/`while` all fold to a single branch;
+a dead local copy or a dead parameter store keep it, and retail records no
+local there.
 
 `DrawMap` builds its marker coordinates stepwise: `x = tx / 300; x = 200 - x;
 y = ty / 300; x *= 2; y *= 2; x -= 1;`, and every `200 - (int)(...)` is a
