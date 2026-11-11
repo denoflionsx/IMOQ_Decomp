@@ -3105,11 +3105,34 @@ body and jumps over it). The first slave is taken into `slv` before
 through inlines: retail loads `ccMenu` once for five stores, loads the copy's
 source before forming the destination address, and tests the end flag twice
 without masking it again, which is how an inline's parameter and `int` return
-behave. One `return` in the wait branch was duplicated. That takes the draft
-from 288 differing instructions at the wrong length to 204 at the right one;
-all but eight are register names (retail keeps `this` in `$s2` and the first
-slave loop's counter in `$s3`), and the eight are four `SpdDown(0.0f, 5.0f)`
-calls whose argument order follows the float-constant arena.
+behave. One `return` in the wait branch was duplicated.
+
+The records settled the rest. `Z` is recorded although unallocated: it holds
+the direction passed to `sceVu0RotMatrixZ`. `dirCou` is `v0`, a handover from
+an inline (`RandDir()`). Retail keeps `this` in `$s2` and the first slave
+loop's counter in `$s3`; the draft had them reversed in every row. That
+counter starts with degree 25 against the limit of 25: its neighbors are
+`this`, `slv`, `check`, the scratch registers and four plain temporaries of
+the loop body, which index above it. It is skipped in the first simplify
+scan, pushed after `this` in the next and colored before it. Writing the
+camera store as a setter inline, `SetSlaveCamera(slv, bossCam)`, makes the
+loaded pointer an inline temporary with a lower index; it is pushed first,
+the counter's degree is 24 when the scan reaches it, and it is colored last
+(`$s3`). Two exits are `break` rather than `return` (retail branches straight
+to the epilogue), and the jump table sends 0, 8 and 12 to the end instead of
+`default`, so those cases exist and are empty.
+
+Seven calls were left with their float arguments in arena-dependent order:
+six `SpdDown(0.0f, 5.0f)` and `BeginDeadEffect(3500.0f, 100.0f)`. The second
+constant loads first when its node's stale byte is nonzero and the first
+constant's is zero. Retail has the first two `SpdDown` calls in source order
+and the other four reversed. The function's nodes start in one arena block
+and continue in an earlier, reused one; that block's stale bytes have to be
+dumped before the function reaches it. Prefix increments move the later
+nodes back (`++actProccess` 0x50, `++temphi` and `++MonsterID` 0x40, `++slv`
+0x30, `this->` 0x10 or 0x20; `!= 0` on a member moves them forward 0x90).
+Five of them, in cases 2, 3 and 5, put all seven calls on fitting bytes, and
+the unit has no assembly fallback left.
 
 The normal and epitaph pattern arrays drive separate action modes. Range
 checks retain double `fabs`, while burst-ring rotations retain double additions
@@ -3407,6 +3430,15 @@ fields, and virtual destructor, giving it the retail `0x190` layout.
 cinema setup, light destructor, and final-photon draw reproduce all 13 retail
 parameter/local records. The thunder constructor retains the particle setup's
 `ff++, ff` idiom; MWCC passes adjacent force-field addresses in order.
+
+`ccBossEffLight::Draw` is exact as drafted and stays guarded for one statement.
+In cases 1 and 2 retail loads `CamRot[2]` and stores it back right after
+`cameraGetRot`, where case 0 has `Enyfloat = CamRot[2];`. `+= 0.0f`, `-= 0.0f`,
+`*= 1.0f`, `/= 1.0f` and `+= 0` fold away and widening through `double` adds
+conversions; only a copy of the element to itself, in any spelling, emits the
+pair. The likeliest origin is case 0's line with `Enyfloat` replaced, as it is
+throughout case 1; the draft keeps it labeled `FAKEMATCH` until that is
+accepted.
 
 The eruption, death-effect, and automatic-ring factories use scoped
 `inline_depth(4)` settings to expand their constructors.

@@ -328,7 +328,6 @@ void ccBoss02::Move()
     }
 }
 
-#ifdef NON_MATCHING
 // Inferred inline API (the sibling bosses' idiom); the name is ours.
 inline void OpenDrainMenu(ccMenuCtrl* m, int n)
 {
@@ -351,8 +350,19 @@ inline int SlaveEndFlg(ccBoss02Slave* s)
     return s->EndFlg;
 }
 
-// Structure follows retail. Left: retail keeps `this` in $s2 and the first slave loop's counter in $s3 (the reverse here),
-// and four SpdDown(0.0f, 5.0f) calls load 5.0f first (float-constant arena state).
+// Inferred inline APIs; the names are ours.
+static inline int RandDir()
+{
+    return ccRand() % 4;
+}
+
+inline void SetSlaveCamera(ccBoss02Slave* s, ccBossCam* c)
+{
+    s->bcamera = c;
+}
+
+// The float arguments' order at the SpdDown and BeginDeadEffect calls depends on compiler arena state; the five
+// prefix increments are the spelling that reproduces it. See docs/decompilation.md.
 void ccBoss02::Action()
 {
     unsigned char check = 0;
@@ -364,7 +374,7 @@ void ccBoss02::Action()
     case 1:
         switch (actProccess) {
         case 0:
-            dirCou = ccRand() % 4;
+            dirCou = RandDir();
             ccSeOn3DNote(195, pos, dirCou + 63);
             actProccess++;
             break;
@@ -382,9 +392,9 @@ void ccBoss02::Action()
     case 2:
         switch (actProccess) {
         case 0:
-            dirCou = ccRand() % 4;
+            dirCou = RandDir();
             ccSeOn3DNote(195, pos, dirCou + 67);
-            actProccess++;
+            ++actProccess;
             break;
         }
         if (anmStatus) {
@@ -408,10 +418,10 @@ void ccBoss02::Action()
             if (actCount++ < 121) {
                 if (anmStatus) {
                     anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(actAnmTbl[actNum], 0), 0);
-                    dirCou = ccRand() % 4;
+                    dirCou = RandDir();
                     ccSeOn3DNote(195, pos, dirCou + 67);
                 }
-                return;
+                break;
             }
             bossBlur->m_abgr = DefaultARGB;
             anm->frameSpd = 256;
@@ -437,7 +447,7 @@ void ccBoss02::Action()
         case 1:
             if (temphi < 25) {
                 moveVector[2] = 50.0f;
-                temphi++;
+                ++temphi;
                 Rotate += 0.6f;
                 dirc[2] = Dircsub + Rotate;
                 if (Rotate > 3.14) {
@@ -466,7 +476,7 @@ void ccBoss02::Action()
             LockPlayer(0);
             break;
         }
-        return;
+        break;
     case 5:
         SetCameraEyes();
         SpdDown(0.0f, 5.0f);
@@ -484,7 +494,8 @@ void ccBoss02::Action()
                 ClearVector(tempPos);
                 sceVu0UnitMatrix(CamMat);
                 bossCam->SetMode(5, 0.0f, 0, 0);
-                sceVu0RotMatrixZ(CamMat, CamMat, ccGetDirc(targetPos, pos));
+                Z = ccGetDirc(targetPos, pos);
+                sceVu0RotMatrixZ(CamMat, CamMat, Z);
                 ZoomVec[1] += 1500.0f;
                 ZoomVec[2] += 350.0f;
                 sceVu0ApplyMatrix(tempPos, CamMat, ZoomVec);
@@ -499,11 +510,11 @@ void ccBoss02::Action()
                 slv->EndFlg = 0;
                 slv->SetMonster(MonsterID);
                 SetSlaveTarget(slv, *targetPOS);
-                slv->bcamera = bossCam;
+                SetSlaveCamera(slv, bossCam);
                 EntrySlave(0, 1);
-                slv++;
+                ++slv;
             }
-            actProccess++;
+            ++actProccess;
         }
         case 6: {
             slv = (ccBoss02Slave*)slaveCtrl[0];
@@ -526,7 +537,7 @@ void ccBoss02::Action()
                 endFlg = 0;
                 ActionStartFlg = 1.0f;
                 ExSpinBackFlg = 0;
-                MonsterID++;
+                ++MonsterID;
                 if (MonsterID == 3) {
                     MonsterID = 0;
                 }
@@ -631,14 +642,15 @@ void ccBoss02::Action()
             break;
         }
         break;
+    case 0:
+    case 8:
+    case 12:
+        break;
     default:
         ChangeAction(0, 0, 4);
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss02", Action__8ccBoss02Fv);
-#endif
 
 inline void SetForbid(short f, ccMenuCtrl* m)
 {
