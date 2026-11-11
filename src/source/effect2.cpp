@@ -1,6 +1,8 @@
 #include "include_asm.h"
 
 #include "source/effect2.h"
+#include "source/particle.h"
+#include "system/libcc3d.h"
 #include "source/world_man.h"
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", effElementGeneratorTbl);
@@ -213,14 +215,30 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__17ccDarkHandElementFv)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__17ccDarkHandElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__17ccDarkBallElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__17ccDarkBallElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__17ccDarkBallElementFv);
+void ccDarkBallElement::Draw()
+{
+    ccEff* eff = m_effDark;
+
+    eff->scaleX = eff->scaleY = m_scale[0];
+    eff->Draw(m_pos, 0);
+    if (m_proccess++ == 0) {
+        m_gpStar->pauseFlag = 0;
+    }
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5565);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__13ccFireElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__13ccFireElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__13ccFireElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__15ccNeedleElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__15ccNeedleElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__15ccNeedleElementFv);
+void ccNeedleElement::Draw()
+{
+    ccClump* cmp = m_needle;
+
+    cmp->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
+    cmp->SetTransparency(m_transparency);
+    cmp->Draw();
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5600);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5601);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5602);
@@ -230,7 +248,14 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__13ccStarElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__13ccStarElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__13ccRockElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__13ccRockElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__13ccRockElementFv);
+void ccRockElement::Draw()
+{
+    ccClump* cmp = m_cmpRock;
+
+    cmp->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
+    cmp->SetTransparency(m_transparency);
+    cmp->Draw();
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5745);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5746);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5747);
@@ -271,7 +296,14 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__21ccTreeUpheavalElemen
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__21ccTreeUpheavalElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__16ccBlantchElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__16ccBlantchElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__16ccBlantchElementFv);
+void ccBlantchElement::Draw()
+{
+    ccClump* cmp = m_cmpTree;
+
+    cmp->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
+    cmp->SetTransparency(m_transparency);
+    cmp->Draw();
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6408);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6409);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6410);
