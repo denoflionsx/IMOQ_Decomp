@@ -121,6 +121,11 @@ Files beside each source object's path in `build/<target>/src/` serve different 
 | `.asm.raw.o` | Untouched mwccgap placeholder compilation, for partial units. |
 | `.asm.o` | Combined C/C++ and assembly object with native MWCC metadata, for partial units. |
 
+GCC raw objects retain the vendor ABI flags. The normalized compiler-only `.o`
+provides consistent register names while preserving the raw code and relocation
+bytes. A raw export can otherwise show `fv1` versus `fv0f` on a relocated load
+even when the instruction encoding agrees.
+
 `build/src/` contains the MWLD link copies; `build/link/` holds the staged link inputs. A partial linked unit's
 `--nonmatching` attempt goes under `build/<target>/nonmatching/src/`; it does not
 replace the linked fallback.

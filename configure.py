@@ -272,6 +272,7 @@ GCC_VERSIONS = {
     'sdk/memcmp': '2.9',
 }
 GCC_AS_VERSIONS = {
+    'sdk/__ieee754_rem_pio2f': '2.9-991111',
     'sdk/__ieee754_asinf': '2.9-991111',
     'sdk/floorf': '2.9-991111',
     'sdk/DIntr': '2.96',
@@ -311,7 +312,6 @@ GCC_AS_VERSIONS = {
     'sdk/memcmp': '2.96',
 }
 GCC_AS_CPUS = {
-    'sdk/__ieee754_rem_pio2f': '4000',
     'sdk/__ieee754_acosf': '4000',
     'sdk/__kernel_tanf': '4000',
     'sdk/__ieee754_atan2f': '4000',
