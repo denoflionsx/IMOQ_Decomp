@@ -475,6 +475,17 @@ public:
     /* 0x1A0 */ float m_fadeLimit;
 
     ccMagicCircleElement(int attr);
+    // Inferred inline APIs; the names are ours.
+    void SetScaleRamp(float spd, float limit)
+    {
+        m_scaleSpd = spd;
+        m_scaleLimit = limit;
+    }
+    void SetFadeRamp(float limit, float spd)
+    {
+        m_fadeLimit = limit;
+        m_fadeSpd = spd;
+    }
     // Fades toward limit over the given number of frames. The name is ours.
     void FadeOut(float limit, float frames)
     {
@@ -637,6 +648,7 @@ ccEffect* effRadiateSomething2(float* p, float* r, float v, int atr, int n);
 ccEffectElement* effExplode3(float* pos, float* spd, float scale, int attr);
 void effSummonRingElement(float* pos, float* dirc, int type);
 void effThunderShock(float* pos, int type);
+ccEffectElement* effEnergyGrow(float* pos, float* gp, float* vp, float* rp, float* fp, int life, int type);
 void effSkillBreakSE(float* pos, int attr);
 
 class ccTornadeElement : public ccEffectElement {
@@ -711,6 +723,70 @@ public:
     void Main();
 }; /* size 0x5C0 */
 typedef char check_size_ccFireSummonElement[sizeof(ccFireSummonElement) == 0x5C0 ? 1 : -1];
+
+class ccTreeSummonsElement : public ccMoveElement {
+public:
+    class NEEDLE_T {
+    public:
+        /* 0x000 */ ccNeedleElement elm;
+        /* 0x1A0 */ int interval;
+        /* 0x1A4 */ int status;
+        /* 0x1B0 */ sceVu0FVECTOR cp[2];
+        /* 0x1D0 */ float splineTime;
+    }; /* size 0x1E0 */
+    class ROOTS_T {
+    public:
+        /* 0x0 */ sceVu0FVECTOR pos;
+    }; /* size 0x10 */
+
+    /* 0x5A0 */ NEEDLE_T* m_needleTbl;
+    /* 0x5B0 */ ROOTS_T m_rootsTbl[8];
+    /* 0x630 */ ccParticleGenerator* m_gpLeaf;
+    /* 0x634 */ ccClump* m_cmpTree;
+    /* 0x638 */ ccAnm* m_anmRoots;
+    /* 0x63C */ float m_treeAlpha;
+    /* 0x640 */ sceVu0FVECTOR m_tPos;
+
+    ccTreeSummonsElement(ccSkill* skillPtr, int level);
+    ~ccTreeSummonsElement();
+    void Main();
+}; /* size 0x650 */
+typedef char check_size_ccTreeSummonsElement[sizeof(ccTreeSummonsElement) == 0x650 ? 1 : -1];
+
+class ccGoblinSummonsElement : public ccMoveElement {
+public:
+    class ELEMENT_T {
+    public:
+        /* 0x000 */ ccParticleGenerator* gp;
+        /* 0x010 */ ccStarElement star;
+        /* 0x220 */ int status;
+        /* 0x230 */ sceVu0FVECTOR pos;
+        /* 0x240 */ float splineTime;
+        /* 0x244 */ float splineSpd;
+        /* 0x250 */ sceVu0FVECTOR cp[2];
+        /* 0x270 */ sceVu0FVECTOR cpP[2];
+        /* 0x290 */ sceVu0FVECTOR ep;
+        /* 0x2A0 */ sceVu0FVECTOR epP;
+    }; /* size 0x2B0 */
+    class STAR_T {
+    public:
+        /* 0x000 */ ccStarElement elm;
+        /* 0x210 */ int interval;
+        /* 0x214 */ int status;
+    }; /* size 0x220 */
+
+    /* 0x5A0 */ sceVu0FVECTOR m_genPos;
+    /* 0x5B0 */ sceVu0FVECTOR m_genPosP;
+    /* 0x5C0 */ ELEMENT_T* m_elements;
+    /* 0x5C4 */ STAR_T* m_starTbl;
+    /* 0x5D0 */ sceVu0FVECTOR m_tPos;
+
+    ccGoblinSummonsElement(ccSkill* skillPtr, int level);
+    ~ccGoblinSummonsElement();
+    void Main();
+    void _EntryElement(int n);
+}; /* size 0x5E0 */
+typedef char check_size_ccGoblinSummonsElement[sizeof(ccGoblinSummonsElement) == 0x5E0 ? 1 : -1];
 
 class ccSummonsSystemElement : public ccMoveElement {
 public:

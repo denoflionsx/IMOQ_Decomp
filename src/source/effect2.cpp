@@ -879,7 +879,80 @@ void ccConvergenceElement::Shock4(float* _pos)
         cameraShake(2, 2, 20, 2);
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__22ccSummonsSystemElementFP7ccSkillii);
+// Opens a magic circle and an energy column, and starts the summon that matches the skill attribute.
+ccSummonsSystemElement::ccSummonsSystemElement(ccSkill* skillPtr, int attr, int level)
+{
+    int energyTex;
+    float tpos[4];
+    float gp[4];
+    float vp[4];
+    float rp[4];
+    float fp[4];
+
+    sceVu0CopyVector(tpos, skillPtr->tPos);
+    m_skillPtr = skillPtr;
+    m_target = skillPtr->target;
+    m_attr = attr & 0xFC;
+    m_level = level;
+    sceVu0CopyVector(m_pos, tpos);
+    switch (m_attr) {
+    case 0x10:
+        m_effSummon = new ccFireSummonElement(skillPtr, level);
+        energyTex = 0x87;
+        break;
+    case 0x8:
+        m_effSummon = new ccWaterSummonsElement(skillPtr, level);
+        energyTex = 0x86;
+        break;
+    case 0x40:
+        m_effSummon = new ccThunderSummonsElement(skillPtr, level);
+        energyTex = 0x88;
+        break;
+    case 0x20:
+        m_effSummon = new ccTreeSummonsElement(skillPtr, level);
+        energyTex = 0x89;
+        break;
+    case 0x80:
+        m_effSummon = new ccDarkSummonsElement(skillPtr, level);
+        energyTex = 0x8A;
+        break;
+    case 0x4:
+        m_effSummon = new ccSoilSummonsElement(skillPtr, level);
+        energyTex = 0x8C;
+        break;
+    default:
+        m_effSummon = new ccGoblinSummonsElement(skillPtr, level);
+        energyTex = 0x8B;
+        break;
+    }
+    sceVu0CopyVector(tpos, skillPtr->tPos);
+    tpos[2] += 10.0f;
+    m_effCircle = new ccMagicCircleElement(attr);
+    sceVu0CopyVector(m_effCircle->m_pos, tpos);
+    m_effCircle->m_transparency = 0.0f;
+    m_effCircle->SetScale(0.0f);
+    m_effCircle->SetScaleRamp(0.33333334f, 5.0f);
+    m_effCircle->SetFadeRamp(1.0f, 0.06666667f);
+    ccEffectElementManager::GetInstance()->Entry(m_effCircle);
+    gp[0] = 3.0f;
+    gp[1] = 1.0f;
+    gp[2] = m_level * 80;
+    gp[3] = 0.0f;
+    vp[0] = 10.0f;
+    vp[1] = 0.5f;
+    vp[2] = 100.0f;
+    vp[3] = 1.0f;
+    rp[0] = 100.0f;
+    rp[1] = 20.0f;
+    rp[2] = 500.0f;
+    rp[3] = 0.5f;
+    fp[0] = 15.0f;
+    fp[1] = 30.0f;
+    fp[2] = 15.0f;
+    fp[3] = 1.0f;
+    effEnergyGrow(m_pos, gp, vp, rp, fp, 60, energyTex);
+    ccSeOn3DNote(0x38, m_pos, 0x48);
+}
 ccSummonsSystemElement::~ccSummonsSystemElement()
 {
     if (m_effSummon) {
