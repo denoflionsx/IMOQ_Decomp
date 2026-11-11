@@ -3708,53 +3708,36 @@ relocatable pointers to the shared overlay strings. Vtables remain assembly-owne
 ### Stream demo integration
 
 `source/strdemo.cpp` reconstructs all 39 native bodies. Its partial integration
-links 34 exact functions and retains 5 guarded drafts. Compiler-only
-comparisons preserve all 34. `Func_str0300` and `Func_str0120` each differed in
-one blur call's float order in the raw compilation until the function compiled
-before them (`Func_str0150`, `Func_str0110`) linked.
-`Func_str0570` is the same case one step on. Linked alone, four of its five
-blur calls are right and the fifth needs its `0.0f` node nonzero. That node
-sits 0x28b8 bytes into the function's parse, and when the function starts the
-arena holds leftovers only up to 0x2f00 from its base: everything beyond is
-memory no earlier function of the unit has written. The function compiles
-before `Func_str0130`; the earlier writer it lacks is `Func_str9000`, the only
-draft ahead of it. With that draft compiled, leftovers reach the end of the
-first block and shifts that fit exist, so it waits for `Func_str9000`. In each
-blur pair the order is wrong only when the `1.0x` node's byte is zero and the
-`0.0f` node's is nonzero. The fifth pair needs exactly that state, and the
-other four must avoid it.
+links 37 exact functions and retains 2 guarded drafts, `Func_str0580` and
+`Func_str0581`. Compiler-only comparisons preserve all 37. `Func_str0300` and
+`Func_str0120` each differed in one blur call's float order in the raw
+compilation until the function compiled before them (`Func_str0150`,
+`Func_str0110`) linked.
 
-With every draft compiled (`-DNON_MATCHING`, the order retail compiled in) the
-third pair is wrong as well, and a shift of +0x40, +0x50, +0x58 or -0x48 ahead
-of the first pair fits all five. Two spellings the unit's other stream
-functions already use give one: `SetEffLayerView(ccs)` for the layer test and
-the note loop without `!= 0`. The draft carries them and is exact in that
-compile. It cannot link that way yet: the layout that selects native text
-sections around assembly fallbacks appends the fallbacks' read-only data after
-the unit's, and the four other drafts own jump tables in the middle of it.
+The opening frame call of a script is its first float parse, so its argument
+order depends on where the declarations and opening statements place its
+nodes over the previous function's leftovers. Moving a local's declaration
+past the call removes one 0x60-byte object; a qualified call
+(`view->ccView::SetFrame`) adds 0x20, `ccs->defaultLayer[0].view` 0x90 and a
+redundant cast of the view 0x30. `str9000` declares its first four locals at the
+top and the rest at their first assignment, its reset duration inside the
+`case 999` block, qualifies its frame and fog calls, writes the aspect as
+`324.0f / 384.0f`, tests `GetParam(tscb, 1) == 0`, and passes the name table
+by decay. The table is readonly source data at its fallback position with its
+strings. `str0570` declares its locals with initializers and tests
+`!GetParam(tscb, 1)` without the note loop's `!= 0`, as `str7100` does.
+`str0130` reads the view through `defaultLayer[0]` and declares its locals from
+`fd` onward at their first use; `str0610` then declares its locals with
+initializers. Each form was found by compiling the unit as the build does and
+scoring every function in both objects.
 
-`Func_str0130` is exact when its frame calls' bytes are forced. The first call
-needs the `48.0f` and `288.0f` nodes nonzero and the rest zero. The reset
-call needs `384.0f` zero and the second `1.0f` nonzero. Its first call is the
-function's first parse, so its bytes are what `Func_str0120`'s opening
-statements left behind. Of the spellings that keep `Func_str0120` exact,
-`SetEffLayerView` gives one pattern for the first call's bytes and the test
-written out as `if (strEffLayer != 0)` gives another. Neither is the one
-retail needs. The function's own prefix (initialized declarations) moves
-nothing, while `tscb->param[0]` and `ccLayer::SetFrame` change the code.
+`ccEffPart0580::Create`'s callers in `str0580` and `str0581` load the coordinate
+after the group and chunk arguments. Retail loads the parameter and then the
+coordinate first. Inline accessors on `ccEventObj` for both arguments give
+retail's order in both drafts, but adding them shifts the float order of the
+later `str0090` and `str0110`, so the drafts keep the member reads until they
+can link.
 
-`Func_str9000` is exact when eleven of its call bytes are forced: four in the
-opening frame, two in the fog call, one blur pair and four in the reset frame.
-Its `BossSkillName` constructor loads the table address into `$s3` before the
-`game` test only when the pointer is copied to a local in the constructor. The
-address argument is otherwise substituted at each use. Retail's mask store
-goes through a sprite-layer inline, `SetLayer(mask, layer)`, as in `audio.cpp`
-and `mailer.cpp`; the plain store swaps the two loads' registers. As in
-`Func_str0130`, the opening frame call's bytes are what the previous
-function's opening left. `Func_str9001`'s spellings and the prototypes do not
-change them. The nearest fitting positions are 0x220 and 0x4c8 earlier, and
-`view->ccView::SetFrame` (+0x20) is the only neutral call spelling that moves
-them.
 The scene wrappers share particle, noise, blur, shade, fade, and reversal controls.
 Their inferred inline APIs, including `ccObjPartCreate0580::Create`, retain the
 native layouts; names absent from the retail records are ours.
@@ -3796,9 +3779,9 @@ scoring every function; each changes only the parse nodes ahead of those calls.
 argument order. The `str0350` name table is compiler-owned; asm-differ
 reports its renumbered `$` suffix as a symbol difference even when the pointer
 relocations and linked data match.
-The guarded `str0570` and the first frame loop of `str0580` take the same
-written-out control calls: `str0570` is then exact apart from one blur call's
-float order.
+`str0570` and the first frame loop of `str0580` take the same written-out
+control calls. In `str0581`, `ectrl->Ctrl()` gives retail's spill slots but
+swaps the shade loop's counter and pointer registers.
 
 `ccObjPartCreate0580::Ctrl` clears its work vectors through an inline-assembly
 `sq` helper, as enesub and effect do. That statement keeps `ccSpadAlloc`'s size
