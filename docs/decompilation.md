@@ -1272,7 +1272,9 @@ already matching `ImportantItemMenuDisp` that follows it. When a new function br
 later one only in float argument order, keep the new one guarded until both agree.
 `ccMenuCtrl::StreamMenu`'s fade call needs its `448.0f` node nonzero and the second `0.0f`
 node zero. The skip test written `(this->streamFlag & 0x100) == 0` moves the nodes 0x20
-onto fitting bytes (`== 0` moves them 0x30 and `this->` -0x10).
+onto fitting bytes (`== 0` moves them 0x30 and `this->` -0x10). `GateMenuT`'s flash
+call needs its second `0.0f` and `448.0f` nodes nonzero and `512.0f` zero: `this->` on
+the `menuStatus` store and on the flash call with `cmnd == 0` move them 0x10 there.
 
 Float constant order also depends on locals that generate no code. Deleting the unused `x`
 from `ccMenuCtrl::BreedingMenuDisp`, which retail's DWARF still lists, moved its
