@@ -19939,7 +19939,12 @@ int ccGetGtNewColor(int w0, int w1, int w2, int x0, int x1, int x2, int n)
     }
     return col[i];
 }
-#ifdef NON_MATCHING
+// Inferred inline API; the name is ours.
+static inline void SetKanjiType(ccKanji* k, int t)
+{
+    k->kt = t;
+}
+
 // The gate address builder: the word list (or, once complete, warp, battle level and element),
 // the area status table and the three chosen words. Each marker in the table is coloured by how
 // the word's value ranks against the other two.
@@ -20068,25 +20073,25 @@ void ccMenuCtrl::GtNewMenuDisp()
         font->SetAlpha(kanjiAlpha);
         font->ccSprite::SetPos(95, y + 36);
         font->MakePacketStr((char*)"Lv.", 0);
-        i = game->areaLevel;
-        if (i <= 0 || game->area == 0) {
+        ltp = game->areaLevel;
+        if (ltp <= 0 || game->area == 0) {
             wpm = worldman->wordparam;
             if (worldman->eventAreaNumber == 0) {
-                i = wpm->enemyOfs + ((wpm->areaLevel - 1) * 25 + 10);
+                ltp = wpm->enemyOfs + ((wpm->areaLevel - 1) * 25 + 10);
                 lv = worldman->GetFieldAttrb();
             }
             else {
                 info = worldman->GetEventAreaInfo();
-                i = info->enemy != 0xFF ? info->enemy : wpm->enemyOfs + ((wpm->areaLevel - 1) * 25 + 10);
-                if (i < 0) {
-                    i = 0;
+                ltp = info->enemy != 0xFF ? info->enemy : wpm->enemyOfs + ((wpm->areaLevel - 1) * 25 + 10);
+                if (ltp < 0) {
+                    ltp = 0;
                 }
                 lv = 6;
             }
-            i = ccAnalyzeEnemyList(game->server, lv, i);
-            game->areaLevel = i;
+            ltp = ccAnalyzeEnemyList(game->server, lv, ltp);
+            game->areaLevel = ltp;
         }
-        font->MakeNum(0, 2, i);
+        font->MakeNum(0, 2, ltp);
         itemIcon->SetTexPos(0, 320, 9);
         itemIcon->SetTexelSize(14, 16);
         itemIcon->SetDrawSize(14.0f, 16.0f);
@@ -20168,15 +20173,16 @@ void ccMenuCtrl::GtNewMenuDisp()
     }
     x = 64;
     y = yb + 44;
-    settingKanji[3]->kt = 2;
+    SetKanjiType(settingKanji[3], 2);
     settingKanji[3]->SetColor(7);
     settingKanji[3]->SetAlpha(alpha);
     settingKanji[3]->SetPos(64.0f, y);
     settingKanji[3]->Disp(ccKanjiStrSeparate(serverStr, ServerOf(game)), 1);
     settingKanjiSend[3] = 0;
-    settingKanji[3]->kt = 0;
+    SetKanjiType(settingKanji[3], 0);
     if (exceptionDisp > 0) {
-        wp = worldman->GetWordParamPtr(exceptionDisp == 1 ? wn : temp[0]);
+        wi = exceptionDisp == 1 ? wn : temp[0];
+        wp = worldman->GetWordParamPtr(wi);
         if (wp) {
             x = 104;
             settingKanji[0]->SetPos(104.0f, y + 2);
@@ -20184,11 +20190,12 @@ void ccMenuCtrl::GtNewMenuDisp()
             settingKanji[0]->SetAlpha(alpha);
             settingKanji[0]->Disp(wp->word);
             settingKanjiSend[0] = 0;
-            settingKanji[0]->kt = 0;
+            SetKanjiType(settingKanji[0], 0);
         }
     }
     if (exceptionDisp >= 2) {
-        wp = worldman->GetWordParamPtr(exceptionDisp == 2 ? wn : temp[1]);
+        wi = exceptionDisp == 2 ? wn : temp[1];
+        wp = worldman->GetWordParamPtr(wi);
         if (wp) {
             x += 112;
             settingKanji[1]->SetPos(x, y + 2);
@@ -20196,18 +20203,19 @@ void ccMenuCtrl::GtNewMenuDisp()
             settingKanji[1]->SetAlpha(alpha);
             settingKanji[1]->Disp(wp->word);
             settingKanjiSend[1] = 0;
-            settingKanji[1]->kt = 0;
+            SetKanjiType(settingKanji[1], 0);
         }
     }
     if (exceptionDisp >= 3) {
-        wp = worldman->GetWordParamPtr(exceptionDisp == 3 ? wn : temp[2]);
+        wi = exceptionDisp == 3 ? wn : temp[2];
+        wp = worldman->GetWordParamPtr(wi);
         if (wp) {
             settingKanji[2]->SetPos(x + 112, y + 2);
             settingKanji[2]->SetColor(7);
             settingKanji[2]->SetAlpha(alpha);
             settingKanji[2]->Disp(wp->word);
             settingKanjiSend[2] = 0;
-            settingKanji[2]->kt = 0;
+            SetKanjiType(settingKanji[2], 0);
         }
     }
     y = yb + 116;
@@ -20221,13 +20229,13 @@ void ccMenuCtrl::GtNewMenuDisp()
         else {
             menuWindow->SetAlpha(alpha);
         }
-            menuWindow->SetPos(x, y);
-            menuWindow->SetDrawSize(16.0f, 16.0f);
-            menuWindow->MakePacket(0, 1);
-            menuWindow->SetDrawSize(10.0f, 16.0f);
-            menuWindow->MakePacket(4, 1);
-            menuWindow->SetDrawSize(16.0f, 16.0f);
-            menuWindow->MakePacket(1, 1);
+        menuWindow->SetPos(x, y);
+        menuWindow->SetDrawSize(16.0f, 16.0f);
+        menuWindow->MakePacket(0, 1);
+        menuWindow->SetDrawSize(10.0f, 16.0f);
+        menuWindow->MakePacket(4, 1);
+        menuWindow->SetDrawSize(16.0f, 16.0f);
+        menuWindow->MakePacket(1, 1);
         menuWindow->SetPos(x, y + 16);
         menuWindow->SetDrawSize(16.0f, 168.0f);
         menuWindow->MakePacket(2, 1);
@@ -20436,9 +20444,6 @@ void ccMenuCtrl::GtNewMenuDisp()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtNewMenuDisp__10ccMenuCtrlFv);
-#endif
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit21514);
 // Opens a gate from the order list: the chosen entry's address is confirmed, then the gate opens
 // or, for a protected area, the hacking screen follows.
@@ -21529,7 +21534,6 @@ int ccHackMenu::Select()
     }
     return ret;
 }
-#ifdef NON_MATCHING
 // Gate hacking: flashes the warning, fades into the hacking scene and runs ccHackMenu. A cleared
 // gate uses up the virus cores, marks the area's protect as broken and generates its words.
 // Inferred setter; the name is ours.
@@ -21542,18 +21546,14 @@ void ccMenuCtrl::GtHackMenu()
 {
     int i;
     EVENTAREA_INFO* info;
-    int bgcol;
-    ccStream* ccs;
-    ccHackMenu* hm;
-    int d;
 
     switch (proccess) {
     case 0:
-        menuStatus = 3;
-        exceptionDisp = 0;
-        waitCount = 30;
+        this->menuStatus = 3;
+        this->exceptionDisp = 0;
+        this->waitCount = 30;
         temp[4] = 0;
-        proccess++;
+        proccess = proccess + 1;
         ccSndGateHack(0);
         break;
     case 1:
@@ -21572,7 +21572,7 @@ void ccMenuCtrl::GtHackMenu()
             proccess++;
         }
         break;
-    case 2:
+    case 2: {
         info = worldman->GetEventAreaInfo();
         tscb = ccStartThread((void (*)(void*))ccThGtHackMenu, 0x22, 0x800);
         SetThreadParam(tscb, 0, 1);
@@ -21595,6 +21595,11 @@ void ccMenuCtrl::GtHackMenu()
             Disp();
             ccBreathThread(1);
         }
+        int bgcol;
+        ccStream* ccs;
+        ccHackMenu* hm;
+        int d;
+
         ccChat->CloseChat();
         menuNoiz->SetNoiz(0, 0, 0);
         StillOff();
@@ -21729,10 +21734,8 @@ void ccMenuCtrl::GtHackMenu()
         worldman->SetGenerateCode(temp[0], temp[1], temp[2]);
         break;
     }
+    }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtHackMenu__10ccMenuCtrlFv);
-#endif
 void ccThGtHackMenu(ccTscb* tsm)
 {
     tsm->mask |= 2;
