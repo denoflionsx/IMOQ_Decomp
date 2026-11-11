@@ -1067,7 +1067,39 @@ ccFireElement::~ccFireElement()
     delete m_anmFire;
     delete m_cmpKasa;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__13ccFireElementFv);
+void ccFireElement::Draw()
+{
+    ccAnm* fire = m_anmFire;
+    ccClump* kasa = m_cmpKasa;
+    int anmEnd;
+    float mat[4][4];
+
+    sceVu0UnitMatrix(mat);
+    mat[0][0] = m_scale[0];
+    mat[1][1] = m_scale[1];
+    mat[2][2] = m_scale[2];
+    sceVu0RotMatrixY(mat, mat, m_kasaRot);
+    sceVu0RotMatrixZ(mat, mat, 1.5707964f);
+    sceVu0RotMatrixX(mat, mat, m_dirc[0]);
+    sceVu0RotMatrixY(mat, mat, m_dirc[1]);
+    sceVu0RotMatrixZ(mat, mat, m_dirc[2]);
+    sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+    sceVu0TransMatrix(mat, mat, m_pos);
+    anmEnd = fire->AnimateForward();
+    SetFrameMatrix(fire, mat);
+    fire->localtp = m_transparency;
+    fire->Draw();
+    if (anmEnd) {
+        fire->SetAnm(fire->anmChunk, 0);
+    }
+    SetFrameMatrix(kasa, mat);
+    kasa->SetTransparency(m_transparency);
+    kasa->Draw();
+    m_kasaRot += 0.10471976f;
+    if (m_kasaRot > 3.1415927f) {
+        m_kasaRot -= 6.2831855f;
+    }
+}
 ccNeedleElement::ccNeedleElement()
 {
     ccStream* ccs = ccStream::GetCCSAdrs("particle");
