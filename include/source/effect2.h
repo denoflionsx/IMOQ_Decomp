@@ -163,4 +163,42 @@ public:
 }; /* size 0x720 */
 typedef char check_size_ccTreeUpheavalMngrElement[sizeof(ccTreeUpheavalMngrElement) == 0x720 ? 1 : -1];
 
+class ccRockElement : public ccDrawElement {
+public:
+    /* 0x190 */ ccClump* m_cmpRock;
+
+    ~ccRockElement();
+    void Draw();
+}; /* size 0x1A0 */
+typedef char check_size_ccRockElement[sizeof(ccRockElement) == 0x1A0 ? 1 : -1];
+
+class ccNeedleElement : public ccDrawElement {
+public:
+    /* 0x190 */ ccClump* m_needle;
+
+    ~ccNeedleElement();
+    void Draw();
+}; /* size 0x1A0 */
+typedef char check_size_ccNeedleElement[sizeof(ccNeedleElement) == 0x1A0 ? 1 : -1];
+
+class ccBlantchElement : public ccDrawElement {
+public:
+    /* 0x190 */ ccClump* m_cmpTree;
+
+    ~ccBlantchElement();
+    void Draw();
+}; /* size 0x1A0 */
+typedef char check_size_ccBlantchElement[sizeof(ccBlantchElement) == 0x1A0 ? 1 : -1];
+
+class ccDarkBallElement : public ccDrawElement {
+public:
+    /* 0x190 */ ccParticleGenerator* m_gpStar;
+    /* 0x194 */ ccParticleGenerator* m_gpConv;
+    /* 0x198 */ ccEff* m_effDark;
+
+    ~ccDarkBallElement();
+    void Draw();
+}; /* size 0x1A0 */
+typedef char check_size_ccDarkBallElement[sizeof(ccDarkBallElement) == 0x1A0 ? 1 : -1];
+
 #endif
