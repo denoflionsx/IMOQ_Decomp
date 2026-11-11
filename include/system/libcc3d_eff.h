@@ -125,6 +125,9 @@ public:
 #elif defined(CCEFF_CHANGE_CLUT)
     void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
 #endif
+#if defined(CCEFF_SET_BLEND_TYPE) && !defined(LIBCC3D_IMPL) && !defined(LIBCCS2_IMPL) && !defined(BOSSEFF_IMPL)
+    void SetBlendType(int type);
+#endif
 }; /* size 0x70 */
 typedef char check_size_ccEff[sizeof(ccEff) == 0x70 ? 1 : -1];
 

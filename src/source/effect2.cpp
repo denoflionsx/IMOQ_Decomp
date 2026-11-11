@@ -1,4 +1,6 @@
 #define CCCLUMP_DEFAULT_CTOR
+#define CCEFF_DEFAULT_CTOR
+#define CCEFF_SET_BLEND_TYPE
 #define CCCLUMP_STREAM_CTOR
 #include "include_asm.h"
 
@@ -28,8 +30,47 @@ static inline void SetFrameMatrix(ccCoord* c, sceVu0FMATRIX m)
 
 #include "source/world_man.h"
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", effElementGeneratorTbl);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", effElementFFTbl);
+// Particle generators for the skill effects; ffNum indexes effElementFFTbl.
+static ccParticleGeneratorParam effElementGeneratorTbl[13] = {
+    { 0, 2, 1, 0, 0, 1, 1, 30, 10.0f, 25, 44, 0, 0, 10.0f, 30.0f, 0.4f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
+    { 0, 2, 1, 1, 0, 1, 0, -1, 70.0f, 10, 114, 0, 0, 6.0f, 5.0f, 0.2f, 0.0f, 0.0f, 0, 0, 4352, 80, { -1, -1, -1, -1 } },
+    { 0, 2, 1, 0, 0, 1, 0, 30, 200.0f, 50, 158, 0, 32767, 25.0f, 50.0f, 0.3f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
+    { 0, 2, 1, 1, 1, 0, 0, -1, 200.0f, 15, 156, 0, 0, 0.0f, 10.0f, 0.0f, 0.5f, 0.0f, 0, 0, 512, 64, { -1, -1, -1, -1 } },
+    { 0, 2, 2, 0, 0, 0, 0, -1, 300.0f, 35, 109, 0, 0, 10.0f, 100.0f, 0.3f, 0.0f, 0.0f, 0, 0, 256, 1024, { -1, -1, -1, -1 } },
+    { 0, 2, 2, 0, 0, 0, 0, -1, 100.0f, 15, 123, 0, 0, 10.0f, 100.0f, 0.3f, 0.0f, 0.0f, 0, 0, 256, 1024, { -1, -1, -1, -1 } },
+    { 0, 0, 2, 1, 0, 0, 0, -1, 50.0f, 20, 31, 0, 0, 3.0f, 60.0f, 0.1f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
+    { 0, 1, 0, 0, 0, 0, 0, -1, 500.0f, 90, 91, 0, -16384, 10.0f, 10.0f, 1.0f, 0.5f, 0.5f, 0, 0, 512, 192, { -1, -1, -1, -1 } },
+    { 1, 1, 0, 1, 0, 1, 7, -1, 200.0f, 30, 2, 0, 0, 0.0f, 100.0f, 1.0f, 0.5f, 0.0f, 0, 0, 256, 2048, { -1, -1, -1, -1 } },
+    { 0, 0, 2, 1, 0, 0, 0, -1, 50.0f, 20, 31, 0, 0, 3.0f, 30.0f, 0.1f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
+    { 0, 1, 1, 1, 1, 0, 0, 40, 100.0f, 25, 115, 0, 0, 30.0f, 60.0f, 0.3f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
+    { 0, 2, 1, 0, 0, 0, 0, 1, 300.0f, 35, 141, 0, 0, 10.0f, 100.0f, 0.3f, 0.0f, 0.0f, 0, 0, 256, 1024, { -1, -1, -1, -1 } },
+    { 0, 0, 2, 1, 0, 0, 0, -1, 50.0f, 20, 31, 0, 0, 3.0f, 60.0f, 0.1f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
+};
+// Force fields for the generators above.
+static ccParticleForceFieldParam effElementFFTbl[22] = {
+    { 0, 0, 6, 0, 0.0f, { 1.4f, 15.0f, 30.0f, 1.0f } },
+    { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, -0.5f, 1.0f } },
+    { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, -0.5f, 1.0f } },
+    { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, 0.4f, 1.0f } },
+    { 0, 0, 2, 240, 0.0f, { 0.0f, 0.0f, 0.01f, 1.0f } },
+    { 0, 0, 6, 0, 0.0f, { 2.0f, 2.0f, 5.0f, 1.0f } },
+    { 0, 0, 6, 0, 0.0f, { 1.4f, 8.0f, 30.0f, 1.0f } },
+    { 0, 0, 6, 0, 0.0f, { 3.0f, 1.5f, 10.0f, 1.0f } },
+    { 0, 0, 6, 0, 0.0f, { 7.5f, 3.0f, 6.0f, 1.0f } },
+    { 0, 0, 2, 0, 0.0f, { 0.0f, 0.0f, 0.0f, 1.0f } },
+    { 0, 0, 6, 0, 0.0f, { 1.4f, 25.0f, 60.0f, 1.0f } },
+    { 0, 0, 6, 0, 0.0f, { 1.0f, 5.0f, 15.0f, 1.0f } },
+    { 1, 3, 1, 0, 0.0f, { 0.2f, 0.0f, 0.0f, 1.0f } },
+    { 1, 0, 6, 0, 0.0f, { 20.0f, 0.2f, 30.0f, 1.0f } },
+    { 0, 0, 6, 0, 0.0f, { 8.0f, 1.5f, 15.0f, 1.0f } },
+    { 0, 0, 2, 1024, 0.0f, { 0.0f, 0.0f, 0.0f, 1.0f } },
+    { 0, 0, 6, 0, 0.0f, { 1.0f, 6.0f, 1.0f, 1.0f } },
+    { 0, 0, 6, 0, 0.0f, { 4.0f, 0.0f, 15.0f, 1.0f } },
+    { 0, 0, 6, 0, 0.0f, { 1.4f, 15.0f, 60.0f, 1.0f } },
+    { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, -0.6f, 1.0f } },
+    { 1, 0, 6, 0, 0.0f, { 10.0f, 0.1f, 50.0f, 1.0f } },
+    { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, 1.0f, 1.0f } },
+};
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", ccElementShock__FPfi);
 ccEffectElementManager::ccEffectElementManager()
 {
@@ -469,8 +510,45 @@ ccDarkHandElement::~ccDarkHandElement()
     delete m_hand;
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__17ccDarkHandElementFv);
+#ifndef NON_MATCHING
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5409);
+#endif
+#ifdef NON_MATCHING
+ccDarkBallElement::ccDarkBallElement()
+{
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    ccParticleGeneratorParam* gen;
+    ccParticleForceFieldParam* ff;
+
+    m_effDark = new ccEff((ccEffChunk*)ccsc->GetChunkAdrsF("EFF_x000", 0), 1);
+    m_effDark->SetPrim(m_effDark->GetPrim() & ~0x20);
+    m_effDark->SetBlendType(2);
+    m_effDark->tex.clutChunk = (ccClutChunk*)ccsc->GetChunkAdrsF("CLT_x000c7", 0);
+    gen = &effElementGeneratorTbl[4];
+    ff = &effElementFFTbl[11];
+    m_gpConv = new ccParticleGenerator(gen, ff + 1, ff + 1, 0, 0);
+    sceVu0CopyVector(m_gpConv->pos, m_pos);
+    m_gpConv->distSW = 0;
+    m_gpConv->gSyncFlag = 1;
+    m_gpConv->syncPosType = 0;
+    m_gpConv->syncPos = m_pos;
+    startParticleGenerator(m_gpConv);
+    m_gpConv->pauseFlag = 1;
+    int texTbl[3] = { 123, 120, 119 };
+    gen = &effElementGeneratorTbl[5];
+    m_gpStar = new ccParticleGenerator(gen, 0, 0, 0, 0);
+    sceVu0CopyVector(m_gpStar->pos, m_pos);
+    m_gpStar->distSW = 0;
+    m_gpStar->pTexMod = texTbl[0];
+    m_gpStar->gSyncFlag = 1;
+    m_gpStar->syncPosType = 0;
+    m_gpStar->syncPos = m_pos;
+    startParticleGenerator(m_gpStar);
+    m_gpStar->pauseFlag = 1;
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__17ccDarkBallElementFv);
+#endif
 ccDarkBallElement::~ccDarkBallElement()
 {
     delete m_effDark;
@@ -490,7 +568,19 @@ void ccDarkBallElement::Draw()
     }
 }
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5565);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__13ccFireElementFv);
+ccFireElement::ccFireElement()
+{
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+
+    m_anmFire = new ccAnm;
+    m_anmFire->SetAnm(ccsc, "ANM_x300", 0);
+    m_anmFire->SetFogSw(0);
+    m_cmpKasa = new ccClump(ccsc, "CMP_x100");
+    m_cmpKasa->SetFogSw(0);
+    m_kasaRot = 0.0f;
+    m_syncSW = 1;
+    m_count = 0;
+}
 ccFireElement::~ccFireElement()
 {
     delete m_anmFire;
@@ -521,7 +611,27 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5600);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5601);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5602);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5603);
+#ifdef NON_MATCHING
+ccStarElement::ccStarElement()
+{
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    ccParticleGeneratorParam* gen;
+    ccParticleForceFieldParam* ff;
+
+    m_star.Init((ccEffChunk*)ccsc->GetChunkAdrsF("EFF_x018", 0), 1);
+    m_star.SetPrim(m_star.GetPrim() & ~0x20);
+    gen = &effElementGeneratorTbl[8];
+    ff = &effElementFFTbl[16];
+    m_gpTail = new ccParticleGenerator(gen, ff, 0, 0, 0);
+    sceVu0CopyVector(m_gpTail->pos, m_pos);
+    m_gpTail->syncPosType = 0;
+    m_gpTail->syncPos = m_pos;
+    startParticleGenerator(m_gpTail);
+    m_gpTail->pauseFlag = 1;
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__13ccStarElementFv);
+#endif
 ccStarElement::~ccStarElement()
 {
     if (ccCheckParticleGenerator(m_gpTail)) {
@@ -800,7 +910,21 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__19ccEnergyGrowElementF
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__19ccEnergyGrowElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__19ccEnergyGrowElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Entry__19ccEnergyGrowElementFi);
+#ifdef NON_MATCHING
+// The bubble fades in and grows tenfold over eight frames.
+ccBubbleElement::ccBubbleElement()
+{
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+
+    m_bubble = new ccEff((ccEffChunk*)ccsc->GetChunkAdrsF("EFF_x006", 0), 1);
+    m_bubble->SetPrim(m_bubble->GetPrim() & ~0x20);
+    m_pat = 0;
+    SetFade(0.0f, 1.0f, 8.0f);
+    SetScaleAnm(0.0f, 10.0f, 8.0f);
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__15ccBubbleElementFv);
+#endif
 ccBubbleElement::~ccBubbleElement()
 {
     delete m_bubble;
