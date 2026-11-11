@@ -1061,7 +1061,61 @@ void ccIceUpheavalMngrElement::_SetupLevel3()
         elements[i].status = 0;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _SetupLevel4__24ccIceUpheavalMngrElementFv);
+// Level 4 raises one big ice block, then rings it with 128 shards tilted outward.
+void ccIceUpheavalMngrElement::_SetupLevel4()
+{
+    float ss[4];
+    float es[4];
+    float r;
+    float yrad;
+    float zrad;
+    float posP[4];
+    float spP[4];
+    float accel[4];
+    ccEffectElement* elm;
+    ELEMENT_T* elements;
+    int i;
+
+    r = 300.0f;
+    ccTransPosW2P(posP, m_pos);
+    ClearVector(ss);
+    ClearVector(es);
+    ClearVector(accel);
+    ss[0] = ss[1] = 3.0f;
+    ss[2] = 0.01f;
+    es[0] = es[1] = 3.0f;
+    es[2] = 10.0f;
+    accel[2] = 0.05f;
+    m_bigIce = new ccIceElement(8);
+    sceVu0CopyVector(m_bigIce->m_pos, m_pos);
+    m_bigIce->SetScaleAnm(ss, es, 15.0f);
+    sceVu0CopyVector(m_bigIce->m_scaleAccel, accel);
+    m_bigIce->SetFade(0.0f, 1.0f, 15.0f);
+    elements = m_elements;
+    ClearVector(ss);
+    ClearVector(es);
+    es[0] = es[1] = 1.0f;
+    for (i = 0; i < 128; i++) {
+        elm = new ccIceElement(8);
+        yrad = fabs(ccRandF(0.9424779f)) - 1.5707964f;
+        zrad = ccRandF(3.1415927f);
+        elm->m_dirc[1] = yrad;
+        elm->m_dirc[2] = zrad;
+        zrad += 1.5707964f;
+        if (zrad > 3.1415927f) {
+            zrad -= 6.2831855f;
+        }
+        sceVu0CopyVector(spP, posP);
+        spP[0] += r * cosf(zrad);
+        spP[1] += r * sinf(zrad);
+        ccTransPosP2W(elm->m_pos, spP);
+        es[2] = 2.0f;
+        elm->SetScaleAnm(ss, es, 8.0f);
+        elm->SetFade(0.0f, 1.0f, 4.0f);
+        elements[i].elm = elm;
+        elements[i].status = 0;
+    }
+}
 ccTreeUpheavalMngrElement::ccTreeUpheavalMngrElement(ccSkill* skillPtr, int level)
 {
     float tpos[4];
