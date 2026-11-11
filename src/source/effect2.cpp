@@ -1,3 +1,4 @@
+#define CCCLUMP_STREAM_CTOR
 #include "include_asm.h"
 
 #pragma inline_depth(4)
@@ -5,9 +6,16 @@
 #include "source/effect2.h"
 #include "source/particle.h"
 #include "source/sndlib.h"
+#include "source/calc.h"
 #include "system/libcc3d.h"
+#include "system/libcc3d_clump.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
+
+inline ccClump::ccClump(ccStream* ccsc, const char* name)
+{
+    Init(static_cast<ccClumpChunk*>(ccsc->GetChunkAdrsF(name, 0)));
+}
 
 // Copies a matrix into a frame and marks it for recalculation. The name is ours.
 static inline void SetFrameMatrix(ccCoord* c, sceVu0FMATRIX m)
@@ -457,7 +465,20 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5111);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5112);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5113);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5172);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__17ccDarkHandElementFv);
+// The hand fades in over six frames.
+ccDarkHandElement::ccDarkHandElement()
+{
+    ccStream* ccs = ccStream::GetCCSAdrs("particle");
+
+    m_startFade = 0.0f;
+    m_endFade = 1.0f;
+    m_fadeSpd = 0.16666667f;
+    m_transparency = 0.0f;
+    m_fadeFlag = 1;
+    m_hand = new ccAnm;
+    m_hand->SetAnm(ccs, "ANM_x605", 0);
+    ZERO_VECTOR(m_offset);
+}
 ccDarkHandElement::~ccDarkHandElement()
 {
     delete m_hand;
@@ -549,7 +570,16 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5745);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5746);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5747);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5748);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__13ccDarkElementFv);
+// The dark mass starts at a random orientation.
+ccDarkElement::ccDarkElement()
+{
+    ccStream* ccs = ccStream::GetCCSAdrs("particle");
+
+    m_cmpDark = new ccClump(ccs, "CMP_x604");
+    for (int i = 0; i < 3; i++) {
+        m_dirc[i] = ccRandF(3.1415927f);
+    }
+}
 ccDarkElement::~ccDarkElement()
 {
     delete m_cmpDark;
@@ -631,7 +661,14 @@ void ccRingElement::Draw()
     }
     EffCmp->Draw();
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__17ccFireBallElementFv);
+ccFireBallElement::ccFireBallElement()
+{
+    ccStream* ccs = ccStream::GetCCSAdrs("particle");
+
+    m_anmBall = new ccAnm;
+    m_anmBall->SetAnm(ccs, "ANM_x300", 0);
+    m_anmBall->SetFogSw(0);
+}
 ccFireBallElement::~ccFireBallElement()
 {
     delete m_anmBall;
@@ -649,7 +686,14 @@ void ccFireBallElement::Draw()
         anm->SetAnm(anm->anmChunk, 0);
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__19ccPlasmaBallElementFv);
+ccPlasmaBallElement::ccPlasmaBallElement()
+{
+    ccStream* ccs = ccStream::GetCCSAdrs("particle");
+
+    m_anmBall = new ccAnm;
+    m_anmBall->SetAnm(ccs, "ANM_x502", 0);
+    m_anmBall->SetFogSw(0);
+}
 ccPlasmaBallElement::~ccPlasmaBallElement()
 {
     delete m_anmBall;

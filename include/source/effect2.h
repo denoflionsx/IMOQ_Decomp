@@ -313,6 +313,7 @@ public:
     /* 0x190 */ ccAnm* m_anmBall;
     /* 0x194 */ float m_orgScale;
 
+    ccPlasmaBallElement();
     ~ccPlasmaBallElement();
     void Draw();
 }; /* size 0x1A0 */
@@ -334,6 +335,7 @@ class ccDarkElement : public ccDrawElement {
 public:
     /* 0x190 */ ccClump* m_cmpDark;
 
+    ccDarkElement();
     ~ccDarkElement();
     void Draw();
 }; /* size 0x1A0 */
@@ -364,6 +366,7 @@ class ccDarkHandElement : public ccDrawElement {
 public:
     /* 0x190 */ ccAnm* m_hand;
     /* 0x1A0 */ sceVu0FVECTOR m_offset;
+    ccDarkHandElement();
     ~ccDarkHandElement();
     void Draw();
 }; /* size 0x1B0 */
@@ -373,6 +376,7 @@ class ccFireBallElement : public ccDrawElement {
 public:
     /* 0x190 */ ccAnm* m_anmBall;
 
+    ccFireBallElement();
     ~ccFireBallElement();
     void Draw();
 }; /* size 0x1A0 */
