@@ -166,6 +166,32 @@ public:
     ccEffectElementManager();
     ~ccEffectElementManager();
     void Main();
+
+    // Inferred inline API; the name is ours.
+    static ccEffectElementManager* GetInstance()
+    {
+        if (!m_instance) {
+            m_instance = new ccEffectElementManager;
+        }
+        return m_instance;
+    }
+    // Stores an element in the first free slot. The name is ours.
+    bool Entry(ccEffectElement* eff)
+    {
+        int no = -1;
+
+        for (int i = 0; i < 1024; i++) {
+            if (!m_effTbl[i]) {
+                no = i;
+                m_effTbl[i] = eff;
+                break;
+            }
+        }
+        if (no == -1) {
+            return false;
+        }
+        return true;
+    }
 }; /* size 0x1000 */
 typedef char check_size_ccEffectElementManager[sizeof(ccEffectElementManager) == 0x1000 ? 1 : -1];
 
@@ -490,10 +516,26 @@ public:
     /* 0x5A4 */ ccEffectElement* m_effSummon;
     /* 0x5A8 */ ccSkill* m_skillPtr;
 
+    ccSummonsSystemElement(ccSkill* skillPtr, int attr, int level);
     ~ccSummonsSystemElement();
     void Main();
 }; /* size 0x5B0 */
 typedef char check_size_ccSummonsSystemElement[sizeof(ccSummonsSystemElement) == 0x5B0 ? 1 : -1];
+
+class ccThunderFallElement : public ccMoveElement {
+public:
+    class ELEMENT_T;
+
+    /* 0x5A0 */ ELEMENT_T* m_elements;
+    /* 0x5A4 */ ccSkill* m_skillPtr;
+    /* 0x5B0 */ sceVu0FVECTOR m_tPos;
+
+    ccThunderFallElement(ccSkill* skillPtr, int level);
+    ~ccThunderFallElement();
+    void Main();
+    void Shock(float* pos);
+}; /* size 0x5C0 */
+typedef char check_size_ccThunderFallElement[sizeof(ccThunderFallElement) == 0x5C0 ? 1 : -1];
 
 class ccFallElement : public ccMoveElement {
 public:
@@ -516,6 +558,7 @@ public:
     /* 0x5B4 */ int m_iceShockSEOne;
     /* 0x5B8 */ ELEMENT_T* m_elements;
 
+    ccFallElement(ccSkill* skillPtr, int atr, int level);
     ~ccFallElement();
     void Main();
 }; /* size 0x5C0 */
@@ -540,6 +583,7 @@ public:
     /* 0x5B0 */ int m_shockSEOne;
     /* 0x5C0 */ sceVu0FVECTOR m_tPos;
 
+    ccConvergenceElement(ccSkill* skillPtr, int attr, int level);
     ~ccConvergenceElement();
     void Main();
     void MoveSE(float* pos);

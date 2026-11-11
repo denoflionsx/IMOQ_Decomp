@@ -930,7 +930,23 @@ ccBubbleElement::~ccBubbleElement()
     delete m_bubble;
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__15ccBubbleElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", ccFallElementGenerate__FP7ccSkillii);
+ccEffectElement* ccFallElementGenerate(ccSkill* skillPtr, int atr, int level)
+{
+    ccEffectElement* eff;
+
+    // FAKEMATCH: the unsigned cast keeps the two masks from sharing a register.
+    if (((unsigned int)atr & 0xFC) == 0x40) {
+        eff = new ccThunderFallElement(skillPtr, level);
+    }
+    else {
+        eff = new ccFallElement(skillPtr, atr & 0xFC, level);
+    }
+    if (ccEffectElementManager::GetInstance()->Entry(eff) == false) {
+        delete eff;
+        eff = 0;
+    }
+    return eff;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__16ccTornadeElementFP7ccSkilli);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__16ccTornadeElementFv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7533);
@@ -941,13 +957,27 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7602);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7603);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7633);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Level4__16ccTornadeElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", ccConvergenceElementGenerate__FP7ccSkillii);
+ccEffectElement* ccConvergenceElementGenerate(ccSkill* skillPtr, int attr, int level)
+{
+    ccEffectElement* eff = new ccConvergenceElement(skillPtr, attr & 0xFC, level);
+
+    ccEffectElementManager::GetInstance()->Entry(eff);
+    return eff;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", effSummonRingElement__FPfPfi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", effEnergyGrow__FPfPfPfPfPfii);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7852);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", effExplode3__FPfPffi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", effThunderShock__FPfi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", ccSummonsElementGenerate__FP7ccSkillii);
+ccEffectElement* ccSummonsElementGenerate(ccSkill* skillPtr, int attr, int level)
+{
+    float pos[4];
+    ccSummonsSystemElement* eff = new ccSummonsSystemElement(skillPtr, attr, level);
+
+    ccEffectElementManager::GetInstance()->Entry(eff);
+    sceVu0CopyVector(pos, skillPtr->tPos);
+    return eff;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", ccUpheavalElementGenerate__FP7ccSkilli);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", ccSkillTornadeElementsGenerate__FP7ccSkilli);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__20ccThunderBoltElementFv);
