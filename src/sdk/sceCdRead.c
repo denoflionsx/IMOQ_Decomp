@@ -2,6 +2,9 @@
 #include "sifrpc.h"
 #include "eekernel.h"
 
+// These reads are ordered with the shared callback state.
+#define CD_SHARED(value) (*(volatile int*)&(value))
+
 typedef struct {
     /* 0x00 */ unsigned int lbn;
     /* 0x04 */ unsigned int sectors;
@@ -25,14 +28,14 @@ int sceCdNcmdDiskReady(void);
 int _sceCd_ncmd_prechk(int command);
 void _sceCd_cd_read_intr(void* data);
 void sceSifWriteBackDCache(void* ptr, int size);
-int scePrintf(const char* fmt, ...);
+void scePrintf(const char* fmt, ...);
 
 int sceCdRead(unsigned int lbn, unsigned int sectors, void* buf, sceCdRMode* mode)
 {
     CdReadRequest* request = (CdReadRequest*)_sceCd_ncmdsdata;
     int size;
 
-    if (!(_sceCd_ee_read_mode & 1)) {
+    if (!(CD_SHARED(_sceCd_ee_read_mode) & 1)) {
         if (sceCdNcmdDiskReady() == 6) {
             return 0;
         }
@@ -61,7 +64,7 @@ int sceCdRead(unsigned int lbn, unsigned int sectors, void* buf, sceCdRMode* mod
         break;
     }
     _sceCd_Read_cur_pos = 0;
-    if (!(_sceCd_ee_read_mode & 2)) {
+    if (!(CD_SHARED(_sceCd_ee_read_mode) & 2)) {
         sceSifWriteBackDCache(buf, size);
     }
     sceSifWriteBackDCache(_sceCd_rd_intr_data, 0x90);
@@ -75,7 +78,7 @@ int sceCdRead(unsigned int lbn, unsigned int sectors, void* buf, sceCdRMode* mod
     if (sceSifCallRpc(&_sceCd_cd_ncmd, 1, 1, request, 0x18, 0, 0, _sceCd_cd_read_intr, _sceCd_rd_intr_data) < 0) {
         sceCdCbfunc_num = 0;
         _sceCd_c_cb_sem = 0;
-        SignalSema(_sceCd_ncmd_semid);
+        SignalSema(CD_SHARED(_sceCd_ncmd_semid));
         return 0;
     }
     if (SCE_CD_debug > 0) {
