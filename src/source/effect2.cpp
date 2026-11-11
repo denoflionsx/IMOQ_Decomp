@@ -61,6 +61,12 @@ inline void SetGeneratorPos(ccParticleGenerator* gp, float* p)
     sceVu0CopyVector(gp->pos, p);
 }
 
+// Inferred inline API; the name is ours.
+inline void PauseGenerator(ccParticleGenerator* gp)
+{
+    gp->pauseFlag = 1;
+}
+
 // Copies a matrix into a frame and marks it for recalculation. The name is ours.
 static inline void SetFrameMatrix(ccCoord* c, sceVu0FMATRIX m)
 {
@@ -3715,8 +3721,6 @@ void ccTreeSummonsElement::Main()
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__20ccTreeSummonsElementFv);
 #endif
-#ifdef NON_MATCHING
-// Only the level-3 fade flag's constant is scheduled earlier than in retail.
 // Level 3 drops eight stars from above the target; level 4 prepares eight star trails at the gate.
 ccGoblinSummonsElement::ccGoblinSummonsElement(ccSkill* skillPtr, int level)
 {
@@ -3787,7 +3791,7 @@ ccGoblinSummonsElement::ccGoblinSummonsElement(ccSkill* skillPtr, int level)
             sceVu0CopyVector(elm->m_sp, sp);
             sceVu0CopyVector(elm->m_ep, ep);
             sceVu0CopyVector(elm->m_pos, sp);
-            elm->m_gpTail->pauseFlag = 1;
+            PauseGenerator(elm->m_gpTail);
             elm->m_scale[0] = elm->m_scale[1] = elm->m_scale[2] = 3.0f;
             elm->SetFade(0.0f, 1.0f, 5.0f);
             elm->m_accel[2] = elm->m_speed[2] = -10.0f;
@@ -3833,15 +3837,6 @@ ccGoblinSummonsElement::~ccGoblinSummonsElement()
         delete[] m_elements;
     }
 }
-#else
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit4839);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__22ccGoblinSummonsElementFP7ccSkilli);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__Q222ccGoblinSummonsElement9ELEMENT_TFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__Q222ccGoblinSummonsElement9ELEMENT_TFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__Q222ccGoblinSummonsElement6STAR_TFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__Q222ccGoblinSummonsElement6STAR_TFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__22ccGoblinSummonsElementFv);
-#endif
 // Level 3 drops stars onto the target; level 4 swings goblins along their curves and explodes them on arrival.
 void ccGoblinSummonsElement::Main()
 {
