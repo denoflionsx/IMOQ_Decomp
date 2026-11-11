@@ -4054,7 +4054,6 @@ void ccMenuCtrl::SkillMenu()
         break;
     }
 }
-#ifdef NON_MATCHING
 // Skill list for the player or, from the party command menu, the chosen member. Skills that
 // cannot be used now are greyed out and flagged in reverseHead.
 void ccMenuCtrl::SkillMenuDisp()
@@ -4070,6 +4069,7 @@ void ccMenuCtrl::SkillMenuDisp()
     int ski;
     int i;
     char str[177];
+    int my;
 
     ml = &menuList[menu];
     cmnd = 0;
@@ -4197,9 +4197,6 @@ void ccMenuCtrl::SkillMenuDisp()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", SkillMenuDisp__10ccMenuCtrlFv);
-#endif
 // The player's item list. Using the Sprite Ocarina (13, 1) leaves the dungeon after a
 // confirmation; other items are used at once or go on to pick a target.
 void ccMenuCtrl::ItemMenu()
@@ -4673,7 +4670,6 @@ void ccMenuCtrl::ItemMenuDisp()
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemMenuDisp__10ccMenuCtrlFv);
 #endif
-#ifdef NON_MATCHING
 // Key item list. The Grunty Flute (15, 49) calls a grown grunty of this server; the books
 // (15, 273..280) open over a fade.
 void ccMenuCtrl::ImportantItemMenu()
@@ -4689,6 +4685,7 @@ void ccMenuCtrl::ImportantItemMenu()
     int rn;
     int pn;
     char* strT;
+    int in;
 
     ml = &menuList[menu];
     switch (proccess) {
@@ -4889,9 +4886,6 @@ void ccMenuCtrl::ImportantItemMenu()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ImportantItemMenu__10ccMenuCtrlFv);
-#endif
 // Key item list with its four tabs. Items that cannot be used here are greyed out.
 void ccMenuCtrl::ImportantItemMenuDisp()
 {
@@ -7360,7 +7354,6 @@ static void ccThControllerMenu(ccTscb* tsm)
         tsm->Breath(1);
     }
 }
-#ifdef NON_MATCHING
 // Lists the button layouts and draws the pad diagram with labels for the current one.
 void ccMenuCtrl::ControllerMenuDisp()
 {
@@ -7369,6 +7362,7 @@ void ccMenuCtrl::ControllerMenuDisp()
     float y;
     int i;
     char* str;
+    int sn;
 
     menuWindow->SetColor(7);
     menuWindow->SetAlpha(alpha);
@@ -7674,9 +7668,6 @@ void ccMenuCtrl::ControllerMenuDisp()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ControllerMenuDisp__10ccMenuCtrlFv);
-#endif
 void ccMenuCtrl::VibrationMenu()
 {
     ccMenuList* ml;
