@@ -298,4 +298,102 @@ public:
 }; /* size 0x5C0 */
 typedef char check_size_ccWaterSummonsElement[sizeof(ccWaterSummonsElement) == 0x5C0 ? 1 : -1];
 
+class ccDarkElement : public ccDrawElement {
+public:
+    /* 0x190 */ ccClump* m_cmpDark;
+
+    ~ccDarkElement();
+    void Draw();
+}; /* size 0x1A0 */
+typedef char check_size_ccDarkElement[sizeof(ccDarkElement) == 0x1A0 ? 1 : -1];
+
+class ccIceElement : public ccDrawElement {
+public:
+    /* 0x190 */ ccClump* m_cmpIce;
+
+    ~ccIceElement();
+    void Draw();
+}; /* size 0x1A0 */
+typedef char check_size_ccIceElement[sizeof(ccIceElement) == 0x1A0 ? 1 : -1];
+
+class ccMagicCircleElement : public ccDrawElement {
+public:
+    /* 0x190 */ ccClump* m_cmpCircle;
+    /* 0x194 */ float m_scaleSpd;
+    /* 0x198 */ float m_scaleLimit;
+    /* 0x19C */ float m_fadeSpd;
+    /* 0x1A0 */ float m_fadeLimit;
+    ~ccMagicCircleElement();
+    void Draw();
+}; /* size 0x1B0 */
+typedef char check_size_ccMagicCircleElement[sizeof(ccMagicCircleElement) == 0x1B0 ? 1 : -1];
+
+class ccDarkHandElement : public ccDrawElement {
+public:
+    /* 0x190 */ ccAnm* m_hand;
+    /* 0x1A0 */ sceVu0FVECTOR m_offset;
+    ~ccDarkHandElement();
+    void Draw();
+}; /* size 0x1B0 */
+typedef char check_size_ccDarkHandElement[sizeof(ccDarkHandElement) == 0x1B0 ? 1 : -1];
+
+class ccFireBallElement : public ccDrawElement {
+public:
+    /* 0x190 */ ccAnm* m_anmBall;
+
+    ~ccFireBallElement();
+    void Draw();
+}; /* size 0x1A0 */
+typedef char check_size_ccFireBallElement[sizeof(ccFireBallElement) == 0x1A0 ? 1 : -1];
+
+class ccDarkBatElement : public ccDrawElement {
+public:
+    /* 0x190 */ ccAnm* m_anmBat;
+
+    ~ccDarkBatElement();
+    void Draw();
+}; /* size 0x1A0 */
+typedef char check_size_ccDarkBatElement[sizeof(ccDarkBatElement) == 0x1A0 ? 1 : -1];
+
+class ccExplodeElement : public ccDrawElement {
+public:
+    /* 0x190 */ ccAnm* m_anm;
+
+    ~ccExplodeElement();
+    void Draw();
+}; /* size 0x1A0 */
+typedef char check_size_ccExplodeElement[sizeof(ccExplodeElement) == 0x1A0 ? 1 : -1];
+
+class ccRingElement : public ccDrawElement {
+public:
+    /* 0x190 */ sceVu0FVECTOR Pos;
+    /* 0x1A0 */ sceVu0FVECTOR Rot;
+    /* 0x1B0 */ sceVu0FVECTOR Scale;
+    /* 0x1C0 */ sceVu0FVECTOR Spoint;
+    /* 0x1D0 */ char* CMPSTR;
+    /* 0x1D4 */ char* CLUTSTR;
+    /* 0x1D8 */ char* CLUT;
+    /* 0x1DC */ unsigned char EnyFlg;
+    /* 0x1E0 */ int Flg;
+    /* 0x1E4 */ int* FlgP;
+    /* 0x1E8 */ float Transparency;
+    /* 0x1EC */ float Tpoint;
+    /* 0x1F0 */ ccStream* Effccsc;
+    /* 0x1F4 */ ccClump* EffCmp;
+
+    ~ccRingElement();
+    void Main();
+}; /* size 0x200 */
+typedef char check_size_ccRingElement[sizeof(ccRingElement) == 0x200 ? 1 : -1];
+
+class ccResistantShieldElement : public ccEffectElement {
+public:
+    /* 0x190 */ ccAnm* m_anmShield;
+    /* 0x194 */ ccChar* m_targetChar;
+
+    ~ccResistantShieldElement();
+    void Main();
+}; /* size 0x1A0 */
+typedef char check_size_ccResistantShieldElement[sizeof(ccResistantShieldElement) == 0x1A0 ? 1 : -1];
+
 #endif
