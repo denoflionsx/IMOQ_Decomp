@@ -4513,7 +4513,6 @@ ccBossEffCinemaFade::~ccBossEffCinemaFade()
     delete m_name;
 }
 
-#ifdef NON_MATCHING
 void ccBossEffCinemaFade::Draw()
 {
     ccMask* n;
@@ -4541,6 +4540,10 @@ void ccBossEffCinemaFade::Draw()
         break;
     case 1:
         flg = 1;
+        // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+        (void)this;
+        do {
+        } while (0);
         scfade[0].EntryFlash(flg, Color, 0.0f, CinemaData.TopY, 512.0f, CinemaHight);
         scfade[1].EntryFlash(flg, Color, 0.0f, CinemaData.BotY, 512.0f, CinemaHight);
         if (m_texTransparency < 1.0f) {
@@ -4556,6 +4559,9 @@ void ccBossEffCinemaFade::Draw()
         CineMode = 3;
         flg = 1;
         scfade[0].EntryFlash(flg, Color, 0.0f, tempDat.TopY, 512.0f, CinemaHight);
+        // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+        do {
+        } while (0);
         scfade[1].EntryFlash(flg, Color, 0.0f, tempDat.BotY, 512.0f, CinemaHight);
         break;
     case 3:
@@ -4575,6 +4581,9 @@ void ccBossEffCinemaFade::Draw()
             flg++;
         }
         tempDat.BotY = CinemaData.BotY - NowCinemaData.BotY;
+        // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+        {
+        }
         scfade[0].EntryFlash(1, Color, 0.0f, tempDat.TopY, 512.0f, CinemaHight);
         scfade[1].EntryFlash(1, Color, 0.0f, tempDat.BotY, 512.0f, CinemaHight);
         if (!flg) {
@@ -4614,6 +4623,9 @@ void ccBossEffCinemaFade::Draw()
             flg++;
         }
         tempDat.BotY = CinemaData.BotY + (CinemaHight + NowCinemaData.BotY);
+        // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+        do {
+        } while (0);
         scfade[0].EntryFlash(1, Color, 0.0f, tempDat.TopY, 512.0f, CinemaHight);
         scfade[1].EntryFlash(1, Color, 0.0f, tempDat.BotY, 512.0f, CinemaHight);
         if (!flg) {
@@ -4630,9 +4642,6 @@ void ccBossEffCinemaFade::Draw()
         scfade[i].SendPacket();
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__19ccBossEffCinemaFadeFv);
-#endif
 
 ccBossEffWaveShock::~ccBossEffWaveShock()
 {

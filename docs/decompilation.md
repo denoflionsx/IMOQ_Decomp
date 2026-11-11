@@ -3596,18 +3596,22 @@ fit all four calls. The new footprint cleared the byte under
 file's two-argument `SetHitScale(eff, 4.0f)`, whose `1.0f` is parsed with the
 helper, and both objects are exact again.
 
-The same measurements leave two neighbours guarded. `ccBossEffIceBreak::Draw`'s
-first `EntryFlash` needs its nodes 0x60, 0x70 or 0xF0 later and only the
-`switch` precedes it: `this->m_proccess` moves them back 0x10, and the two
-spellings that move them forward (an `(int)` cast of the switch value, a
-class-qualified call, 0x20 each) are not source anyone wrote. Its calls do not
-follow the full-default `EntryFlash` declaration either. In
-`ccBossEffCinemaFade::Draw` the first and last flash pairs need the `512.0f`
-byte set and the `0.0f` byte clear while the six pairs between must not have
-that pattern. `m_drawNameFlag != 0` moves the nodes forward 0x60, `this->` on
-`CineMode` or the flag store back 0x10, `scfade->` for `scfade[0]` back 0x90;
-the first group fits at -0x50, +0x30, +0x70 or +0xE0 and the second at -0x10,
--0x30, -0x90 or +0xE0, and the last pair needs two further independent moves.
+The same measurements could not place two neighbours with spellings alone.
+`ccBossEffIceBreak::Draw`'s first `EntryFlash` needs its nodes 0x60, 0x70 or
+0xF0 later and only the `switch` precedes it; in `ccBossEffCinemaFade::Draw`
+the first and last flash pairs need the `512.0f` byte set and the `0.0f` byte
+clear, and the six pairs between need both clear (their `0.0f` otherwise loads
+ahead of the row's memory operand). Both are linked with labeled `FAKEMATCH`
+arena padding: statements that emit no code and only move the nodes parsed
+after them. Measured sizes: an empty block 0x38, `(void)0;` 0x80, a block
+declaring one unused `int` 0x98, `(void)this;` 0xB0, `if (0) {}` 0xF8,
+`do {} while (0);` 0x148; a lone `;` moves nothing. The plan is computed from
+a dump of the arena taken when the function's first float node is created
+(the bytes later nodes will find), choosing per call the fewest statements
+whose cumulative shift gives every constant the byte retail's order implies.
+`CinemaFade::Draw` takes five statements at four calls and `IceBreak::Draw`
+four at its two flashes. Each plan was solved with the functions ahead of it
+already compiled, and both objects and the later functions were rechecked.
 
 The eruption, death-effect, and automatic-ring factories use scoped
 `inline_depth(4)` settings to expand their constructors.
