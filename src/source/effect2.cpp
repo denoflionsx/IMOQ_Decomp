@@ -4487,8 +4487,6 @@ ccThunderElement::~ccThunderElement()
 {
     delete m_bow;
 }
-#ifdef NON_MATCHING
-// Retail gives this the first saved register, ahead of the recorded locals.
 // Jitters 18 joints between the start and end points, then draws one bow segment per revealed joint.
 void ccThunderElement::Draw()
 {
@@ -4509,7 +4507,6 @@ void ccThunderElement::Draw()
     float tan;
     int anmIndex;
     float transparency;
-    float t;
 
     co = m_connection;
     nco = co + 1;
@@ -4537,7 +4534,7 @@ void ccThunderElement::Draw()
         co++;
     }
     co = nco - 1;
-    for (i = 0; i < anmIndex; i++) {
+    for (int i = 0; i < anmIndex; i++) {
         sceVu0CopyVector(posP, co->posP);
         sceVu0CopyVector(tposP, nco->posP);
         dircZ = ccGetDirc(posP, tposP);
@@ -4568,7 +4565,9 @@ void ccThunderElement::Draw()
         m_bShock = 2;
     }
     if (m_bShock == 2) {
-        t = m_transparency - 0.06666667f;
+        float t = m_transparency;
+
+        t -= 0.06666667f;
         if (t < 0.0f) {
             t = 0.0f;
             m_delFlag = 1;
@@ -4577,9 +4576,6 @@ void ccThunderElement::Draw()
     }
     m_anmIndex = anmIndex;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__16ccThunderElementFv);
-#endif
 ccIceElement::ccIceElement(int type)
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
