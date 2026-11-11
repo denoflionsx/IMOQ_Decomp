@@ -725,12 +725,6 @@ static inline void UpdatePartyTime(ccSaveData* data, int id)
     }
 }
 
-// Inferred promoted script-item amount reader; the name is ours.
-static inline int ItemAmountOf(ccEvItem* record)
-{
-    return record->num;
-}
-
 // Inferred word-unlock setter; the name is ours.
 static inline void SetWordFlag(ccSaveData* data, int id)
 {
@@ -884,6 +878,12 @@ static inline int GameStatus(ccGame* g)
     return g->status;
 }
 
+// Inferred event phase reader; the name is ours.
+static inline int EventPhaseOf(ccEvent* event)
+{
+    return event->enablePhase;
+}
+
 inline char EventStatus(ccSaveData* s, int id)
 {
     return s->eventStatus[id];
@@ -925,7 +925,10 @@ static inline int CheckPartyMemberSave(ccSaveData* data, int member)
 
 static inline int FriendshipOf(ccSaveData* data, int id)
 {
-    return data->spcParam[id].friendship;
+    ccSpcParam* d;
+
+    d = &data->spcParam[id];
+    return d->friendship;
 }
 
 // Inferred target-record type reader; the name is ours.
@@ -946,6 +949,12 @@ static inline ccChar* PartyMemberOf(ccParty* party, int n)
     return party->memberChar[n];
 }
 
+// Inferred indexed counterpart of PartyMemberOf.
+static inline int PartyMemberIDOf(ccParty* party, int n)
+{
+    return party->memberID[n];
+}
+
 static inline int PartyNumOf(ccParty* party)
 {
     return party->num;
@@ -960,6 +969,12 @@ static inline int CheckPartyMemberFlag(ccSaveData* data, int member)
 static inline ccItemList* ItemListOf(ccSaveData* data, int id)
 {
     return data->itemList[id];
+}
+
+// Inferred important-item list accessor, paired with ItemListOf.
+static inline char* ImportantItemListOf(ccSaveData* data)
+{
+    return data->impItemList;
 }
 
 // Inferred flag helper, following CheckPartyMemberFlag; the name is ours.
@@ -1418,7 +1433,6 @@ int ccEvent::CheckCurrentOpen(int grp)
     return ret;
 }
 
-#ifdef NON_MATCHING
 int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
 {
     int ret;
@@ -1469,7 +1483,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvPhase) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                i = eventMng->enablePhase;
+                i = EventPhaseOf(eventMng);
                 switch (eos->comp) {
                 case 0:
                     if (i == eos->phase) {
@@ -1857,7 +1871,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
                 for (int i = 1; i < 3; i++) {
-                    int id = ccPartyManager.memberID[i];
+                    int id = PartyMemberIDOf(&ccPartyManager, i);
                     if (id != -1 && id != eos->code) {
                         onum1++;
                         break;
@@ -2021,16 +2035,16 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                 onum0++;
                 ccItemList* il;
                 int ret = 0;
-                if (!ItemAmountOf(eos) && (eos->comp == 2 || eos->comp == 0)) {
+                if (static_cast<int>(eos->num) == 0 && (eos->comp == 2 || eos->comp == 0)) {
                     il = ItemListOf(saveData, eos->code);
-                    for (i = 0; i < 40; i++, il++) {
+                    for (i = 0; i < 40; il++, i++) {
                         if (il->category == eos->category && il->id == eos->id) {
                             ret++;
                             break;
                         }
                     }
-                    if (!eos->code && !ret) {
-                        char* imp = saveData->impItemList;
+                    if (eos->code == 0 && ret == 0) {
+                        char* imp = ImportantItemListOf(saveData);
                         if (eos->category == 15 && imp[eos->id] > 0) {
                             break;
                         }
@@ -2041,21 +2055,21 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                 }
                 else {
                     il = ItemListOf(saveData, eos->code);
-                    for (i = 0; i < 40; i++, il++) {
+                    for (i = 0; i < 40; il++, i++) {
                         if (il->category == eos->category && il->id == eos->id) {
                             switch (eos->comp) {
                             case 0:
-                                if (il->num == ItemAmountOf(eos)) {
+                                if (il->num == static_cast<int>(eos->num)) {
                                     ret++;
                                 }
                                 break;
                             case 1:
-                                if (il->num >= ItemAmountOf(eos)) {
+                                if (il->num >= static_cast<int>(eos->num)) {
                                     ret++;
                                 }
                                 break;
                             case 2:
-                                if (il->num <= ItemAmountOf(eos)) {
+                                if (il->num <= static_cast<int>(eos->num)) {
                                     ret++;
                                 }
                                 break;
@@ -2063,24 +2077,23 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                             break;
                         }
                     }
-                    if (!eos->code && !ret) {
-                        char* imp = saveData->impItemList;
+                    if (eos->code == 0 && ret == 0) {
+                        char* imp = ImportantItemListOf(saveData);
                         if (eos->category == 15) {
-                            imp += eos->id;
-                            if (*imp > 0) {
+                            if (imp[eos->id] > 0) {
                                 switch (eos->comp) {
                                 case 0:
-                                    if (*imp == ItemAmountOf(eos)) {
+                                    if (imp[eos->id] == static_cast<int>(eos->num)) {
                                         ret++;
                                     }
                                     break;
                                 case 1:
-                                    if (*imp >= ItemAmountOf(eos)) {
+                                    if (imp[eos->id] >= static_cast<int>(eos->num)) {
                                         ret++;
                                     }
                                     break;
                                 case 2:
-                                    if (*imp <= ItemAmountOf(eos)) {
+                                    if (imp[eos->id] <= static_cast<int>(eos->num)) {
                                         ret++;
                                     }
                                     break;
@@ -2201,9 +2214,6 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
     }
     return ret;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", CheckOpen__7ccEventFRPsiii);
-#endif
 
 #ifdef NON_MATCHING
 int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
