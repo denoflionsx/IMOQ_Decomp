@@ -459,17 +459,10 @@ void ccAnmCtrlRot_Set(float (*m0)[4], char*& work, unsigned int time, unsigned i
     }
 }
 #ifdef NON_MATCHING
-// Retail spills frameMax and keeps &rot[1] and &rot[2] in saved registers.
-// Converts degrees through the 16-bit angle representation. The angle is stored and
-// reloaded as a short; the pointer keeps it in memory.
+// Quantize degrees to the signed 16-bit angle representation before converting to radians.
 static inline float AngleRad(float deg)
 {
-    signed short t;
-    signed short* p;
-
-    p = &t;
-    *p = 182.04445f * deg;
-    return 9.58738e-05f * *p;
+    return 9.58738e-05f * static_cast<signed short>(static_cast<int>(182.04445f * deg));
 }
 
 // Keyed rotations are stored as the axis-angle step from each key to the next.
@@ -496,13 +489,10 @@ void* ccAnmCtrlRot_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, uns
         *((float*&)dataPtr)++ = readPtr->ReadFloat();
         return fix;
     case 2: {
-        unsigned int total;
-
         keyNum = readPtr->ReadU32() - 1;
         t1 = readPtr->ReadU32() << 8;
         tf = t1 ? 1 : 0;
-        total = keyNum + tf;
-        liner = (ccAnmCtrlRotLiner*)ccMalloc((total + 1) * sizeof(ccAnmCtrlRotLinerKey) + 0x50);
+        liner = (ccAnmCtrlRotLiner*)ccMalloc((keyNum + tf + 1) * sizeof(ccAnmCtrlRotLinerKey) + sizeof(ccAnmCtrlRotLiner));
         if (tf) {
             liner->keyTbl[0].time = t1;
             liner->keyTbl[0].axis[0] = 0.0f;
@@ -518,7 +508,7 @@ void* ccAnmCtrlRot_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, uns
         sceVu0RotMatrix(m0, m0, rot);
         liner->keyNum = keyNum;
         sceVu0CopyMatrix(liner->mat, m0);
-        for (i = tf; i < total; i++) {
+        for (i = tf; i < keyNum + tf; i++) {
             t0 = t1;
             t1 = readPtr->ReadU32() << 8;
             rot[0] = AngleRad(readPtr->ReadFloat());
