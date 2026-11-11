@@ -3926,9 +3926,17 @@ relocated data.
 Inline arguments are bound right to left before the body runs. A value that retail
 loads ahead of an unrelated load often marks an inline boundary: `GetSubst`
 computes `nameTbl[i]` before reloading `m_anm`, and `SetGeneratorPos` puts the
-spilled `this` in `$v0` ahead of the generator pointer. A constant passed as an
+spilled `this` in `$v0` ahead of the generator pointer. The same register order
+identifies `PauseGenerator`, `EnableGeneratorSync` and `DisableGeneratorDist`
+around single bit-field writes, and `ccTornadeElement`'s `EntryRings` and
+`EntrySmoke`, which take the parameter block so it loads before `m_index`. A constant passed as an
 inline parameter is rematerialized after an intervening call, which is why the
 tree summons' `GroundPos` takes its 1000-unit ray height as `h`.
+
+Splitting a float update keeps the running value in the register retail uses:
+`float t = m_transparency; t -= ...;` in `ccThunderElement::Draw` and the
+magic circle's fade, and `FadeOut` reusing its `limit` parameter for the
+remaining distance.
 
 ### Dungeon integration
 
