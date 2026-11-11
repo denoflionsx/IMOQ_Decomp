@@ -10,6 +10,7 @@
 #include "source/particle.h"
 #include "source/sndlib.h"
 #include "stdlib.h"
+#include "math.h"
 #include "source/calc.h"
 #include "system/libcc3d.h"
 #include "system/libcc3d_clump.h"
@@ -710,7 +711,29 @@ int ccIceUpheavalMngrElement::_Entry(int elmMax, int cnt)
     }
     return index;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _SetupLevel3__24ccIceUpheavalMngrElementFv);
+void ccIceUpheavalMngrElement::_SetupLevel3()
+{
+    ccEffectElement* elm;
+    ELEMENT_T* elements = m_elements;
+    float ss[4];
+    float es[4];
+    int i;
+
+    ClearVector(ss);
+    ClearVector(es);
+    es[0] = es[1] = 1.0f;
+    es[2] = 5.0f;
+    for (i = 0; i < 32; i++) {
+        elm = new ccIceElement(6);
+        sceVu0CopyVector(elm->m_pos, m_pos);
+        elm->m_dirc[1] = fabs(ccRandF(3.1415927f));
+        elm->m_dirc[2] = ccRandF(3.1415927f);
+        elm->SetScaleAnm(ss, es, 8.0f);
+        elm->SetFade(0.0f, 1.0f, 4.0f);
+        elements[i].elm = elm;
+        elements[i].status = 0;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _SetupLevel4__24ccIceUpheavalMngrElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__25ccTreeUpheavalMngrElementFP7ccSkilli);
 ccTreeUpheavalMngrElement::~ccTreeUpheavalMngrElement()

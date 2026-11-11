@@ -802,6 +802,7 @@ public:
 
     ~ccIceUpheavalMngrElement();
     void Main();
+    void _SetupLevel3();
     void _Level3();
     void _Level4();
     int _Entry(int elmMax, int cnt);
