@@ -22870,16 +22870,30 @@ static void ccThStrPartyDelete(void* t)
     }
     delete wk;
 }
-#ifdef NON_MATCHING
+// Inferred inline APIs; the names are ours.
+static inline int ThreadParam(ccTscb* tscb, int index)
+{
+    return tscb->param[index];
+}
+
+static inline int LayerReady(ccLayer* layer)
+{
+    if (layer->flipFlag > 0) {
+        return 0;
+    }
+    else {
+        return 1;
+    }
+}
+
 // Draws the party members' models on the "OBJ_dmy_spc" dummies of the scene stream in param[2].
 // param[0] selects drawing and param[1] holds a bit per party slot.
 static void ccThStrParty(ccTscb* tscb)
 {
     ccStrParty* wk;
-    ccStream* strmccs;
-    int strFlag;
-    int pf;
     int i;
+    int strFlag;
+    ccStream* strmccs;
 
     wk = new ccStrParty;
     for (i = 0; i < 3; i++) {
@@ -22889,21 +22903,21 @@ static void ccThStrParty(ccTscb* tscb)
     tscb->mask |= 2;
     tscb->name = "STR PARTY";
     SetDeleteFunc(tscb, ccThStrPartyDelete, wk);
-    pf = tscb->param[1];
-    strmccs = (ccStream*)tscb->param[2];
+    strFlag = ThreadParam(tscb, 1);
+    strmccs = (ccStream*)ThreadParam(tscb, 2);
     while (!(strmccs->state & 8)) {
         tscb->Breath(1);
     }
     {
-        ccStream* ccs;
-        ccChar* ch;
-        int i;
         int dn;
+        int i;
+        ccChar* ch;
+        ccStream* ccs;
 
         dn = 0;
         for (i = 0; i < 3; i++) {
-            if (pf & (1 << i)) {
-                ch = ccPartyManager.memberChar[i];
+            if (strFlag & (1 << i)) {
+                ch = MemberChar(i);
                 if (ch) {
                     ccs = ch->ccsc;
                     wk->cmp[i] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_trall", 0));
@@ -22923,8 +22937,7 @@ static void ccThStrParty(ccTscb* tscb)
             break;
         }
         if (strmccs->defaultLayer) {
-            strFlag = strmccs->defaultLayer->flipFlag > 0 ? 0 : 1;
-            if (!strFlag) {
+            if (!LayerReady(strmccs->defaultLayer)) {
                 continue;
             }
             ccLayer::active = strmccs->defaultLayer;
@@ -22933,9 +22946,9 @@ static void ccThStrParty(ccTscb* tscb)
         case 0:
             break;
         case 1: {
-            ccObj* obj;
-            int i;
             int pn;
+            int i;
+            ccObj* obj;
 
             ccDrawEnv::active = strmccs->drawEnv;
             pn = 0;
@@ -22959,6 +22972,3 @@ static void ccThStrParty(ccTscb* tscb)
         tscb->Breath(1);
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ccThStrParty__FP6ccTscb);
-#endif
