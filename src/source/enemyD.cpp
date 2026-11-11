@@ -468,7 +468,6 @@ void ccEnemyD::moveEDD()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyD", moveEDD__8ccEnemyDFv);
 #endif
 
-#ifdef NON_MATCHING
 void ccEnemyD::exclusive()
 {
     if (wc) {
@@ -491,9 +490,6 @@ void ccEnemyD::exclusive()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/enemyD", exclusive__8ccEnemyDFv);
-#endif
 
 void ccEnemyD::note(ccAnmNote* note)
 {

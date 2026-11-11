@@ -338,6 +338,8 @@ FILE_FLAGS = {
     'system/libccs2': '-O4,p -inline auto',
     'source/water': '-O4,p -inline auto',
     'source/fractal': '-O2,p -inline auto,level=8',
+    # Preserve genuine source predecessors; the layout selects verified enemyD sections.
+    'source/enemyD': '-O2,p -inline auto -DNON_MATCHING',
     'system/system': '-O2,p -inline auto -Isrc',
 }
 DATA_SECTIONS = {'.data', '.rodata', '.sdata', '.sbss', '.bss', '.init', '.vtables'}
@@ -483,10 +485,23 @@ def build_target(ninja, target, basename, entries):
     segments = [segment for group in groups.values() for segment in group.subsegments]
     linked = {segment.name: segment.type for segment in segments if segment.type in ('c', 'cpp')}
     link_objects = {str(entry.object_path) for entry in entries if entry.object_path is not None}
+    fallback_objects = set()
 
     data = Path('iso', basename + ('.rom' if target == 'main' else '')).read_bytes()
     pieces, code_units, literals = [], [], {}
     for seg in segments:
+        if seg.type == 'o' and seg.name.startswith(f'asm/{target}/nonmatchings/') and seg.name.endswith('.s'):
+            obj = str(Path('build', seg.name + '.o'))
+            if obj not in fallback_objects:
+                unit = Path(seg.name).parent.relative_to(Path('asm', target, 'nonmatchings')).as_posix()
+                source = next(s for s in segments if s.name == unit and s.type in ('c', 'cpp'))
+                function = next(f for f in source.spim_section.get_section().symbolList if f.getNameUnquoted() == Path(seg.name).stem)
+                alignment = function.contextSym.getAlignment()
+                if alignment is None:
+                    alignment = min(16, function.vram & -function.vram) if function.vram else 1
+                ninja.build(obj, 'ee_as', ['include/macro.inc', seg.name],
+                            implicit=[CROSS + 'as', 'include/gte_macros.inc'], variables={'align': f'--align-section=.text:{alignment}'})
+                fallback_objects.add(obj)
         if seg.type == 'o' and Path(seg.name).parts[0] == 'src' and not seg.section.startswith('.text'):
             # A compiled section placed by another image's layout, such as an overlay unit's small data in main.
             unit = str(Path(seg.name).relative_to('src').with_suffix(''))
@@ -544,10 +559,29 @@ def build_target(ninja, target, basename, entries):
                 duplicate_names=duplicate_names, source_dependencies=source_dependencies, literals=literals)
 
 
+def split_text_objects(entries):
+    """Objects whose text groups have another object or explicit padding between them."""
+    seen, split, previous = set(), set(), None
+    for entry in entries:
+        if entry.section_order_type != '.text':
+            continue
+        if entry.segment.type == 'pad':
+            previous = None
+            continue
+        obj = str(entry.object_path)
+        if obj != previous:
+            if obj in seen:
+                split.add(obj)
+            seen.add(obj)
+            previous = obj
+    return split
+
+
 def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units, nonmatching):
     """Compile edges for one image's source units; data ownership may span images."""
     target, entries, linked, pieces = image['target'], image['entries'], image['linked'], image['pieces']
     names, refs_path = image['names'], image['refs_path']
+    split_text = split_text_objects(entries)
     commands = []
     for unit in dict.fromkeys([*image['code_units'], *linked]):
         src = source_path(unit)
@@ -587,6 +621,12 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units, nonm
             keep = f'build/{target}/keep/{unit}.txt'
             code = Path(f'asm/{target}/{unit}.s')
             functions = re.findall(r'^glabel (\S+)', code.read_text(), re.M) if code.exists() else []
+            link = f'build/src/{unit}{src.suffix.lower()}.o'
+            text_entries = [entry.section_link for entry in entries
+                            if str(entry.object_path) == link and entry.section_link.startswith('.text.')]
+            named_text = text_entries and link in split_text
+            if named_text:
+                functions = [name.removeprefix('.text.') for selector in text_entries for name in selector.split()]
             # Assembly fallbacks keep address-suffixed names until their source definition replaces them.
             keep_names = list(dict.fromkeys([names.get(function, function) for function in functions] + functions)) + sorted(owned_vtables[unit])
             write_file(keep, ''.join(name + '\n' for name in keep_names))
@@ -598,7 +638,6 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units, nonm
                 local_names = image['main_names'] | image['duplicate_names']
             write_file(keep_local, ''.join(name + '\n' for name in sorted(local_names)))
             extern = ' '.join('--extern-section ' + section for section in sorted(DATA_SECTIONS - owned))
-            link = f'build/src/{unit}{src.suffix.lower()}.o'
             dependencies += [keep, keep_local, refs_path]
             outputs.append(link)
             link_input = obj if unit in GCC_FLAGS else raw
@@ -613,8 +652,6 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units, nonm
                     dependencies.append(literal_path)
                     literals = f'--literals {literal_path} '
             # Separate text entries in the layout place functions out of compiler order.
-            text_entries = [entry.section_link for entry in entries
-                            if str(entry.object_path) == link and entry.section_link.startswith('.text.')]
             order = ''
             if len(text_entries) > 1:
                 order_path = f'build/{target}/keep/{unit}.order.txt'
@@ -622,7 +659,8 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units, nonm
                                                for name in (part.removeprefix('.text.') for part in selector.split())))
                 dependencies.append(order_path)
                 order = f'--order {order_path} '
-            variables['link_command'] = (f'&& $python -m tools.buildtools.elf_patcher {extern} {order}{literals}--keep-symbols {keep} --globalize-names {refs_path} '
+            named = '--named-text ' if named_text else ''
+            variables['link_command'] = (f'&& $python -m tools.buildtools.elf_patcher {extern} {order}{literals}{named}--keep-symbols {keep} --globalize-names {refs_path} '
                 f'--keep-local-names {keep_local} {link_input} {link}')
         else:
             variables['flags'] += ' -DNON_MATCHING'
@@ -673,13 +711,15 @@ def target_layout(target, basename, entries, linked):
     objects, seen, boundaries = [], set(), set()
     starts = {'data_start': DATA_SECTIONS, 'bss_start': {'.sbss', '.bss'}}
     has_init = any(entry.segment.name == 'static_init' for entry in entries)
+    named_text = split_text_objects(entries)
     for entry in entries:
         if entry.segment.type == 'pad':
             body.append(f'. = . + 0x{entry.segment.size:X};')
             continue
         obj = str(entry.object_path)
-        # MWCC function sections share the name .text and stay in object order.
-        selector = '.text' if entry.section_link.startswith('.text.') else entry.section_link
+        selector = entry.section_link
+        if selector.startswith('.text.') and obj not in named_text:
+            selector = '.text'
         if (obj, selector) in seen:
             continue
         seen.add((obj, selector))
@@ -699,7 +739,7 @@ def target_layout(target, basename, entries, linked):
             # Small data starts 0x8000 below GP; the empty exception table precedes it.
             boundaries.add('.sdata')
             body += ['_gp = . + 0x8000;', '__exception_table_start__ = .;', '__overlay_info = .;']
-        body.append(f'{flat_name(obj)} ({selector})')
+        body.extend(f'{flat_name(obj)} ({section})' for section in selector.split())
     if overlay:
         for name in starts:
             if name not in boundaries:
