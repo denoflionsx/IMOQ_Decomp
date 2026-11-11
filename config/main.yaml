@@ -199,7 +199,7 @@ segments:
   - [0x2c0d0, asm, sdk/sceCdStInit]
   - [0x2c5b0, asm, sdk/_send_to_iop]
   - [0x2d948, c, sdk/sceMcInit]
-  - [0x2f1b0, asm, sdk/sceMSIn_Init]
+  - [0x2f1b0, c, sdk/sceMSIn_Init]
   - [0x2f448, c, sdk/abort]
   - [0x2f460, c, sdk/abs]
   - [0x2f478, c, sdk/_calloc_r]

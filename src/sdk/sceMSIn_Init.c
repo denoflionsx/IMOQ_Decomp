@@ -34,20 +34,26 @@ int sceMSIn_Init(sceCslCtx* ctx)
     int count;
     int i;
 
-    if (ctx && ctx->buffGrpNum >= 2 && (groups = ctx->buffGrp)) {
-        count = groups[1].buffNum;
-        buffers = groups[1].buffCtx;
-        if (count && buffers) {
-            for (i = 0; i < count; i++) {
-                sceCslMidiStream* buffer = buffers[i].buff;
+    if (ctx) {
+        groups = ctx->buffGrp;
+        if (ctx->buffGrpNum >= 2 && groups) {
+            count = groups[1].buffNum;
+            buffers = groups[1].buffCtx;
+            if (count && buffers) {
+                i = 0;
+                if (count > 0) {
+                    do {
+                        sceCslMidiStream* buffer = buffers[i].buff;
 
-                if (!buffer || buffer->buffsize < 8) {
-                    goto buffer_error;
+                        if (!buffer || buffer->buffsize < 8) {
+                            goto buffer_error;
+                        }
+                    } while (++i < count);
                 }
+                return 0;
+            buffer_error:
+                return -1;
             }
-            return 0;
-buffer_error:
-            return -1;
         }
     }
     return -1;

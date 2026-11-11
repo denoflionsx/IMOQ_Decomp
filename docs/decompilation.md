@@ -1709,17 +1709,18 @@ functions match with EE GCC 2.9; compiled data owns `ttyinit` and the relocatabl
 heap pointer. No assembly fallbacks remain.
 
 
-`sdk/sceMSIn_Init.c` is an unlinked EE GCC 2.9 draft of seven MIDI input
-functions. Typed m2c and the retail context/buffer-group layouts recover buffer
+`sdk/sceMSIn_Init.c` restores seven MIDI input functions with EE GCC 2.9.
+Typed m2c and the retail context/buffer-group layouts recover buffer
 validation, packed channel messages, terminated exclusive messages, and the
 five- or seven-byte high-speed messages. The public signatures agree with the
 [reference SDK header](https://github.com/parappadev/parappa2/blob/main/include/rtl/common/modmsin.h).
 The reference `sceCslMidiStream` layout confirms the eight-byte
 allocation/used-length header; `put_message`
-updates the queued length before copying bytes. Six compiler-only functions
-match exactly. The initializer retains distinct outer-validation and per-buffer
-error paths, but register allocation and delay-slot scheduling remain unresolved.
-YAML remains assembly, and the draft earns no linked source credit.
+updates the queued length before copying bytes. The initializer loads the group
+pointer after checking the context, before the remaining validation. Its explicit
+positive-count check and `do` loop preserve the distinct outer-validation and
+per-buffer error exits and the retail register allocation. All seven compiler-only
+functions match, and the complete unit links from C without assembly fallbacks.
 
 
 `sdk/__kernel_sin.c` restores the fdlibm double-precision sine kernel, including
