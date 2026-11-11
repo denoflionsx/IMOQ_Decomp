@@ -4170,6 +4170,9 @@ reverse it. Moving the light creation, or only its registration, into a nested
 inline does raise that block's weight, and it also re-weights hundreds of other
 temporaries (532 register differences); an inline around the allocation alone
 changes nothing.
+A one-pass `do { } while (0)` around the allocation, the primary setup, the
+secondary setup or the whole arm multiplies those weights instead of adding
+two units and leaves 563 to 1065 register differences.
 
 ### Party AI chat routines
 
