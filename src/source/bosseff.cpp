@@ -7505,11 +7505,11 @@ void ccBossEffTeraLaser::Draw()
             }
         }
         else if (count == 25) {
+            ccEffectElement* eff;
             sceVu0FVECTOR v;
             sceVu0FVECTOR p;
             float d;
             int i;
-            ccEffectElement* eff;
             ccBossEffExplodeCreate(m_targetPos);
             d = 0.0f;
             for (i = 0; i < 3; i++) {
@@ -7526,7 +7526,7 @@ void ccBossEffTeraLaser::Draw()
                 eff->SetScaleAnm(4.0f, 10.0f, 15.0 * fabs(ccRandF(5.0f)));
             }
         }
-        else {
+        else if (count >= 40) {
             if (count == 55) {
                 ccEffectElement* eff;
                 sceVu0FVECTOR v;
