@@ -8702,7 +8702,6 @@ void ccMenuCtrl::DataDrainSubMenu()
         CloseMenu();
     }
 }
-#ifdef NON_MATCHING
 // Plays stream streamNum over a fade; streamFlag's low bits add the party actors.
 void ccMenuCtrl::StreamMenu()
 {
@@ -8715,7 +8714,7 @@ void ccMenuCtrl::StreamMenu()
     ccTscb* tsmTarget;
 
     fn = -1;
-    if (!(streamFlag & 0x100)) {
+    if ((this->streamFlag & 0x100) == 0) {
         sfcol = 0x80000000;
         sfcnt = 12;
         if (streamFlag & 0x200) {
@@ -8774,9 +8773,6 @@ void ccMenuCtrl::StreamMenu()
     cmndTargetFix = 0;
     firstTime = 0;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", StreamMenu__10ccMenuCtrlFv);
-#endif
 #ifdef NON_MATCHING
 // Moves the cursor over a party member's status page (equipment, skills, effects, parameters),
 // with L1/R1 switching member, and shows help for whatever it rests on.
