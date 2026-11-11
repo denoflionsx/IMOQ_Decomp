@@ -365,9 +365,10 @@ static void _sceFs_Rcv_Intr(void* packet, void* arg)
     }
     }
     if (values.id.value < 0) {
-        values.id.value = -values.id.value;
+        int id = -values.id.value;
+        values.id.value = id;
         for (i = 0; i < 32; i++) {
-            if (_sceFs_q[i] == values.id.value) {
+            if (_sceFs_q[i] == id) {
                 _sceFs_q[i] = -1;
                 break;
             }
