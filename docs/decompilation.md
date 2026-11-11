@@ -1648,16 +1648,20 @@ subset while other units retain the expanded interface. The source marks this
 inferred header boundary `FAKEMATCH`; the underlying class layout and accessor
 bodies are unchanged. The compiler-only function matches again.
 
-`sdk/sceCdRead.c` is an unlinked EE GCC 2.9 draft of asynchronous read RPC
-submission. Typed m2c supplies the 24-byte request layout, mode flags, cache
-writebacks, callback-state updates, and failure semaphore release. A typed view
-covers the shared 4096-byte command buffer's request prefix without migrating
-its ownership. Sector patterns 1 and 2 select 2328 and 2340 bytes; other values
-use 2048. Callback flags use volatile accesses to retain their observed update
-order; the semaphore ID remains an ordinary global, as in the existing command
-wrappers. The format-switch edge and semaphore-path scheduling still differ.
-YAML and debug strings remain assembly, and the draft earns no linked source
-credit.
+`sdk/sceCdRead.c` restores asynchronous read RPC submission with EE GCC
+2.9 and the 2.96 assembler. Typed m2c supplies the 24-byte request layout,
+mode flags, cache writebacks, callback-state updates, and failure semaphore
+release. A typed view covers the shared 4096-byte command buffer's request
+prefix without migrating its ownership. Sector patterns 1 and 2 select
+2328 and 2340 bytes; other values use 2048.
+
+The read-mode and failure semaphore accesses use volatile views of the
+shared globals. This preserves the common format-switch load and orders
+the semaphore-ID read after both callback flags are cleared, as retail
+does; their storage declarations remain unchanged. The 2.96 assembler
+places the semaphore load in the call delay slot. `scePrintf` retains its
+void SDK interface. Compiler-only code matches all 480 bytes, the two
+private diagnostics are compiler-owned, and all five retail hashes pass.
 
 
 `sdk/sceGsSetDefDBuff.c` restores double-buffer environment setup with EE GCC
