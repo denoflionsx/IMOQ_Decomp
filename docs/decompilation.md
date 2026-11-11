@@ -1369,6 +1369,14 @@ The remaining differences are float argument order in the flash and fade calls: 
 three need their nodes on fitting bytes about 0xa0 back, 0x100 back and 0xc0 forward, which
 takes some sixteen neutral spellings, so the draft stays guarded.
 
+`ChatMenu` follows its records: each pad case declares `eq` and `y` once, for the
+equipment report and the member count, and `strH` and `m` belong to the help block.
+The party count goes through an inferred `int` accessor, which keeps retail's word load
+before the narrowing store. `cmnd` starts at zero and is the first case's target
+argument, which places that zero in `$a0` ahead of the dispatch as in retail; the
+member loops read the party slot through `cmnd`. The draft differs in the register
+pairing of the equipment pointer and its source in three blocks.
+
 MWCC writes each string literal to its own `.rodata` section when a compiled function first
 uses it, so shared literals follow the first user in compile order, not the function where
 Splat placed them. Retail's "#B" and " " sit after `GtNewMenuDisp` only because `GtRandomMenu`,

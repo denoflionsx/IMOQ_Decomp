@@ -4999,6 +4999,12 @@ void ccMenuCtrl::SystemMenu()
     }
 }
 #ifdef NON_MATCHING
+// Inferred accessor; the name is ours. Retail reads the whole count before narrowing it.
+static inline int PartyNum(ccParty* p)
+{
+    return p->num;
+}
+
 // The party chat menu: in town a greeting and member pick; in the field orders, strategy
 // (which sets the tactics) and the member pick. Leaving reports equipment the members changed.
 void ccMenuCtrl::ChatMenu()
@@ -5007,16 +5013,15 @@ void ccMenuCtrl::ChatMenu()
     int i;
     char str[64];
     ccSpcChar* cmnd;
-    char* strH;
-    ccMsgData m;
 
     ml = &menuList[menu];
+    cmnd = 0;
     switch (proccess) {
     case 0:
         cmndTargetFix = 1;
-        ccChangeCmndTarget(0);
+        ccChangeCmndTarget(cmnd);
         bgStatus = 1;
-        if ((ml->y = ccPartyManager.num) < 2) {
+        if ((ml->y = PartyNum(&ccPartyManager)) < 2) {
             menuStatus = 3;
             ml->disp = 4;
             OpenInfo2(ccKanjiStrSeparate(partyMenuWarn[1], 0), ccKanjiStrSeparate(partyMenuWarn[1], 1));
@@ -5074,7 +5079,10 @@ void ccMenuCtrl::ChatMenu()
             }
         }
         break;
-    case 10:
+    case 10: {
+        ccEquipment* eq;
+        int y;
+
         i = ml->page;
         Select(2, 0, 1);
         if (i != ml->page) {
@@ -5085,7 +5093,7 @@ void ccMenuCtrl::ChatMenu()
             ml->my = ml->y;
             break;
         case 1:
-            if (ccPartyManager.num < 3) {
+            if (PartyNum(&ccPartyManager) < 3) {
                 ml->my = 1;
             }
             else {
@@ -5098,9 +5106,6 @@ void ccMenuCtrl::ChatMenu()
         }
         i = OkCancelPush();
         if (i == saveData->assignPADcancel) {
-            int y;
-            ccEquipment* eq;
-
             for (i = 1; i < 3; i++) {
                 y = chatEquipStatus[i - 1];
                 if (y >= 0) {
@@ -5133,27 +5138,29 @@ void ccMenuCtrl::ChatMenu()
                 ccChat->OpenChat(plw.pw, ccKanjiStrSeparate(chatMenuStr, ml->select + 16));
                 CloseMenu();
                 break;
-            case 1: {
-            int y;
-
-            y = 0;
-            for (i = 1; i < 3; i++) {
-                if (ccPartyManager.memberChar[i]) {
-                    if (y == ml->select) {
-                        chatMember = ml->select;
-                        menuList[71].select = 0;
-                        ChangeMenu(71);
-                        break;
+            case 1:
+                y = 0;
+                for (i = 1; i < 3; i++) {
+                    cmnd = (ccSpcChar*)ccPartyManager.memberChar[i];
+                    if (cmnd) {
+                        if (y == ml->select) {
+                            chatMember = ml->select;
+                            menuList[71].select = 0;
+                            ChangeMenu(71);
+                            break;
+                        }
+                        y++;
                     }
-                    y++;
                 }
-            }
-            break;
-        }
+                break;
             }
         }
         break;
-    case 20:
+    }
+    case 20: {
+        ccEquipment* eq;
+        int y;
+
         i = ml->page;
         SelectScr(3, 0, 0);
         if (i != ml->page) {
@@ -5170,7 +5177,7 @@ void ccMenuCtrl::ChatMenu()
             }
             break;
         case 2:
-            if (ccPartyManager.num < 3) {
+            if (PartyNum(&ccPartyManager) < 3) {
                 ml->my = 1;
             }
             else {
@@ -5183,9 +5190,6 @@ void ccMenuCtrl::ChatMenu()
         }
         i = OkCancelPush();
         if (i == saveData->assignPADcancel) {
-            int y;
-            ccEquipment* eq;
-
             for (i = 1; i < 3; i++) {
                 y = chatEquipStatus[i - 1];
                 if (y >= 0) {
@@ -5236,26 +5240,25 @@ void ccMenuCtrl::ChatMenu()
                     CloseMenu();
                 }
                 break;
-            case 2: {
-            int y;
-
-            y = 0;
-            for (i = 1; i < 3; i++) {
-                if (ccPartyManager.memberChar[i]) {
-                    if (y == ml->select) {
-                        chatMember = ml->select;
-                        menuList[71].select = 0;
-                        ChangeMenu(71);
-                        break;
+            case 2:
+                y = 0;
+                for (i = 1; i < 3; i++) {
+                    cmnd = (ccSpcChar*)ccPartyManager.memberChar[i];
+                    if (cmnd) {
+                        if (y == ml->select) {
+                            chatMember = ml->select;
+                            menuList[71].select = 0;
+                            ChangeMenu(71);
+                            break;
+                        }
+                        y++;
                     }
-                    y++;
                 }
-            }
-            break;
-        }
+                break;
             }
         }
         break;
+    }
     case 50:
         if (ccMsg->Check(0)) {
             ccMsg->Close();
@@ -5264,6 +5267,9 @@ void ccMenuCtrl::ChatMenu()
         break;
     }
     if (proccess < 50) {
+        char* strH;
+        ccMsgData m;
+
         i = 0;
         switch (exceptionDisp) {
         case 1:
