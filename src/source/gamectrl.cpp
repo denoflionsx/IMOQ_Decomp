@@ -64,7 +64,6 @@ static int Int2StrFF(char* str, int r, int k);
 int ccCalcTagPos(float (&pos)[4], int (&hv)[4], float* ofs);
 ccChar* ccCheckTargetTypeId(int type, int id);
 
-#ifdef NON_MATCHING
 extern int cmndTargetFix;
 extern int menuClrWait;
 extern int compulsionGameOver;
@@ -120,7 +119,76 @@ inline void SetPause(ccSpcChar* c, int sw)
     c->pauseSW = sw;
 }
 
-// The saved-register assignment differs: retail keeps the leader in s4, outside the named locals.
+inline void SetPauseFlag(int sw, ccGame* g)
+{
+    g->pauseFlag = sw;
+}
+
+inline void SetStatus(int st, ccGame* g)
+{
+    g->status = st;
+}
+
+inline float InBattleDist(ccGame* g)
+{
+    return g->inBattleDist;
+}
+
+inline void SetForbid(short f, ccMenuCtrl* m)
+{
+    m->forbid = f;
+}
+
+inline void SetPanelStatus(short st, ccMenuCtrl* m)
+{
+    m->panelStatus = st;
+}
+
+inline void SetMapStatus(short st, ccMenuCtrl* m)
+{
+    m->mapStatus = st;
+}
+
+inline void SetPlAttack(short f, ccMenuCtrl* m)
+{
+    m->plAttack = f;
+}
+
+inline char SaveMapMode(ccSaveData* s, int n)
+{
+    return s->mapMode[n];
+}
+
+inline void SetSaveMapMode(ccSaveData* s, int n, char v)
+{
+    s->mapMode[n] = v;
+}
+
+static inline ccChar* LeaderOf(ccParty* p)
+{
+    return p->memberChar[0];
+}
+
+static inline ccSpcChar* SpcChar(int n)
+{
+    return ccSpcManager.registry[n].charPtr;
+}
+
+// Sleep, paralysis, confusion and charm take the leader's commands away.
+static inline int ActDisable(ccCondition* c)
+{
+    return c->sleep | c->paralysis | c->confusion | c->charm;
+}
+
+static inline ccTscb* StartThread(void (*func)(void*), int pri, int size)
+{
+    ccTscb* t;
+
+    t = ccStartThread(func, pri, size);
+    t->param[0] = 0;
+    return t;
+}
+
 void ccThGameCtrl(ccTscb* tsm)
 {
     int cmndNum;
@@ -136,9 +204,9 @@ void ccThGameCtrl(ccTscb* tsm)
     tsm->name = "GAME CTRL";
     ccInitFlyFont();
     ccInitRecoveryReq();
-    worldman->townMapMode = saveData->mapMode[0];
-    worldman->fieldMapMode = saveData->mapMode[1];
-    worldman->dungeonMapMode = saveData->mapMode[2];
+    worldman->townMapMode = SaveMapMode(saveData, 0);
+    worldman->fieldMapMode = SaveMapMode(saveData, 1);
+    worldman->dungeonMapMode = SaveMapMode(saveData, 2);
     cmndPcRoot = 0;
     cmndPcLast = 0;
     cmndEneRoot = 0;
@@ -153,15 +221,16 @@ void ccThGameCtrl(ccTscb* tsm)
     compulsionGameOver = 0;
     do {
         tsm->Breath(1);
-    } while (!(cmnd = ccPartyManager.memberChar[0]));
+    } while (!(cmnd = LeaderOf(&ccPartyManager)));
+    pl = (ccPlayer*)cmnd;
     for (;;) {
         tsm->Breath(1);
         if (checkPartyAnnihilation() || compulsionGameOver) {
             compulsionGameOver = 1;
-            game->pauseFlag = 1;
-            ccMenu->forbid = 1;
-            ccMenu->panelStatus = 3;
-            ccMenu->mapStatus = 3;
+            SetPauseFlag(1, game);
+            SetForbid(1, ccMenu);
+            SetPanelStatus(3, ccMenu);
+            SetMapStatus(3, ccMenu);
             ccMenu->CloseMenu();
             ccMsg->Close();
             {
@@ -170,7 +239,7 @@ void ccThGameCtrl(ccTscb* tsm)
                 int df;
 
                 for (i = 0; i < 5; i++) {
-                    ch = ccSpcManager.registry[i].charPtr;
+                    ch = SpcChar(i);
                     if (ch) {
                         df = ch->condition.dead;
                         if (df == 0 || df == 5) {
@@ -192,12 +261,11 @@ void ccThGameCtrl(ccTscb* tsm)
                 ccSpcChar* ch;
                 int df;
 
-                tscbG = (ccTscb*)ccStartThread((void (*)(void*))ccThGameOver, 0x21, 0x800);
-                tscbG->param[0] = 0;
-                game->status = 6;
+                tscbG = StartThread((void (*)(void*))ccThGameOver, 0x21, 0x800);
+                SetStatus(6, game);
                 while (tscbG->param[0] <= 0) {
                     for (i = 0; i < 5; i++) {
-                        ch = ccSpcManager.registry[i].charPtr;
+                        ch = SpcChar(i);
                         if (ch && ccCheckTarget(ch)) {
                             df = ch->condition.dead;
                             if (df == 0 || df == 5) {
@@ -207,9 +275,9 @@ void ccThGameCtrl(ccTscb* tsm)
                             ccDeleteCmnd(ch);
                         }
                     }
-                    ccMenu->forbid = 1;
-                    ccMenu->panelStatus = 3;
-                    ccMenu->mapStatus = 3;
+                    SetForbid(1, ccMenu);
+                    SetPanelStatus(3, ccMenu);
+                    SetMapStatus(3, ccMenu);
                     tsm->Breath(1);
                 }
                 game->InitScene();
@@ -239,15 +307,15 @@ void ccThGameCtrl(ccTscb* tsm)
             b = cmnd->base;
             if (ccCheckTargetTypeId(b->type, b->id)) {
                 ib = 0;
-                if (game->inBattleDist < 0.0f && game->field > 0 && game->field < 13) {
+                if (InBattleDist(game) < 0.0f && game->field > 0 && game->field <= 12) {
                     ib = 1;
                 }
-                else if (game->inBattleDist == -2.0f) {
+                else if (InBattleDist(game) == -2.0f) {
                     ib = 1;
                 }
                 else {
                     for (i = 0; i < 3; i++) {
-                        if (ccPartyManager.memberChar[i] && ccCheckInAreaCmnd(ccPartyManager.memberChar[i], 0xE0, 6, game->inBattleDist)) {
+                        if (ccPartyManager.memberChar[i] && ccCheckInAreaCmnd(ccPartyManager.memberChar[i], 0xE0, 6, InBattleDist(game))) {
                             ib = 1;
                             break;
                         }
@@ -270,13 +338,13 @@ void ccThGameCtrl(ccTscb* tsm)
             worldman->ChangeMapMode();
             switch (game->area) {
             case 0:
-                saveData->mapMode[0] = TownMapMode(worldman);
+                SetSaveMapMode(saveData, 0, TownMapMode(worldman));
                 break;
             case 1:
-                saveData->mapMode[1] = FieldMapMode(worldman);
+                SetSaveMapMode(saveData, 1, FieldMapMode(worldman));
                 break;
             case 2:
-                saveData->mapMode[2] = DungeonMapMode(worldman);
+                SetSaveMapMode(saveData, 2, DungeonMapMode(worldman));
                 break;
             }
         }
@@ -290,6 +358,7 @@ void ccThGameCtrl(ccTscb* tsm)
         switch (cmndNum) {
         case 0:
             if (ccMenu->CheckMenuType() == -1 && (ccMenu->openReqNum & 0xFFF) != 0x4A) {
+                // Retail records `an` ahead of `f`; where it was used is not recovered.
                 int an;
                 int f;
                 ccCondition* con;
@@ -334,9 +403,9 @@ void ccThGameCtrl(ccTscb* tsm)
                         cmndNum = 3;
                         OpenMenu(ccMenu, 0xC, 0);
                     }
-                    else if ((con = &cmnd->condition)->sleep | con->paralysis | con->confusion | con->charm) {
+                    else if (ActDisable(con = &cmnd->condition)) {
                         if (ccMenu->plAttack) {
-                            ccMenu->plAttack = 0;
+                            SetPlAttack(0, ccMenu);
                             cmndTargetFix = 0;
                         }
                     }
@@ -347,7 +416,7 @@ void ccThGameCtrl(ccTscb* tsm)
                             i = 0;
                             break;
                         case 1:
-                            if ((game->field > 0 && game->field < 13) || game->field == 0x43 || (game->field == 13 && !eventMng->CheckOperate(14, 0))) {
+                            if ((game->field > 0 && game->field <= 12) || game->field == 0x43 || (game->field == 13 && !eventMng->CheckOperate(14, 0))) {
                                 i = 2;
                             }
                             else {
@@ -367,7 +436,7 @@ void ccThGameCtrl(ccTscb* tsm)
                     }
                     else if (con->dead) {
                         if (ccMenu->plAttack) {
-                            ccMenu->plAttack = 0;
+                            SetPlAttack(0, ccMenu);
                             cmndTargetFix = 0;
                         }
                     }
@@ -375,7 +444,7 @@ void ccThGameCtrl(ccTscb* tsm)
                         if ((ccSys->pad[0].push & saveData->assignPADaction) && eventMng->CheckOperate(9, 0)) {
                             if (!cmndTarget) {
                                 cmndNum = 0;
-                                SetPause((ccSpcChar*)cmnd, 0);
+                                SetPause(pl, 0);
                                 break;
                             }
                             fn = cmndTarget->base->type;
@@ -386,120 +455,120 @@ void ccThGameCtrl(ccTscb* tsm)
                                 else {
                                     OpenMenu(ccMenu, 0x15, 0);
                                 }
-                                SetPause((ccSpcChar*)cmnd, 1);
+                                SetPause(pl, 1);
                                 cmndNum = 5;
                             }
                             else if (fn & 0x8) {
                                 OpenMenu(ccMenu, 0x16, 1);
-                                SetPause((ccSpcChar*)cmnd, 1);
+                                SetPause(pl, 1);
                                 cmndNum = 5;
                             }
                             else if (fn & 0x10) {
                                 OpenMenu(ccMenu, 0x17, 1);
-                                SetPause((ccSpcChar*)cmnd, 1);
+                                SetPause(pl, 1);
                                 cmndNum = 5;
                             }
                             else if (fn & 0xD00) {
                                 OpenMenu(ccMenu, 0x18, 1);
-                                SetPause((ccSpcChar*)cmnd, 1);
+                                SetPause(pl, 1);
                                 cmndNum = 5;
                             }
                             else if (fn & 0x200) {
                                 OpenMenu(ccMenu, 0x1A, 1);
-                                SetPause((ccSpcChar*)cmnd, 1);
+                                SetPause(pl, 1);
                                 cmndNum = 5;
                             }
                             else if (fn & 0x1000) {
                                 OpenMenu(ccMenu, 0x19, 1);
-                                SetPause((ccSpcChar*)cmnd, 1);
+                                SetPause(pl, 1);
                                 cmndNum = 5;
                             }
                             else if (fn & 0x8000000) {
                                 OpenMenu(ccMenu, 0x1B, 1);
-                                SetPause((ccSpcChar*)cmnd, 1);
+                                SetPause(pl, 1);
                                 cmndNum = 5;
                             }
                             else if (fn & 0x2000) {
                                 OpenMenu(ccMenu, 0x1C, 1);
-                                SetPause((ccSpcChar*)cmnd, 1);
+                                SetPause(pl, 1);
                                 cmndNum = 5;
                             }
                             else if (fn & 0x4000) {
                                 OpenMenu(ccMenu, 0x1020, 1);
-                                SetPause((ccSpcChar*)cmnd, 1);
+                                SetPause(pl, 1);
                                 cmndNum = 5;
                             }
                             else if (fn & 0x8000) {
                                 OpenMenu(ccMenu, 0x1021, 1);
-                                SetPause((ccSpcChar*)cmnd, 1);
+                                SetPause(pl, 1);
                                 cmndNum = 5;
                             }
                             else if (fn & 0x10000) {
                                 OpenMenu(ccMenu, 0x1022, 1);
-                                SetPause((ccSpcChar*)cmnd, 1);
+                                SetPause(pl, 1);
                                 cmndNum = 5;
                             }
                             else if (fn & 0x20000) {
                                 OpenMenu(ccMenu, 0x1023, 1);
-                                SetPause((ccSpcChar*)cmnd, 1);
+                                SetPause(pl, 1);
                                 cmndNum = 5;
                             }
                             else if (fn & 0x40000) {
                                 OpenMenu(ccMenu, 0x1024, 1);
-                                SetPause((ccSpcChar*)cmnd, 1);
+                                SetPause(pl, 1);
                                 cmndNum = 5;
                             }
                             else if (fn & 0x80000) {
                                 OpenMenu(ccMenu, 0x1025, 1);
-                                SetPause((ccSpcChar*)cmnd, 1);
+                                SetPause(pl, 1);
                                 cmndNum = 5;
                             }
                             else if (fn & 0x100000) {
                                 OpenMenu(ccMenu, 0x1026, 1);
-                                SetPause((ccSpcChar*)cmnd, 1);
+                                SetPause(pl, 1);
                                 cmndNum = 5;
                             }
                             else if (fn & 0x200000) {
                                 OpenMenu(ccMenu, 0x1027, 1);
-                                SetPause((ccSpcChar*)cmnd, 1);
+                                SetPause(pl, 1);
                                 cmndNum = 5;
                             }
                             else if (fn & 0x400000) {
                                 OpenMenu(ccMenu, 0x28, 0);
-                                SetPause((ccSpcChar*)cmnd, 1);
+                                SetPause(pl, 1);
                                 cmndNum = 5;
                             }
                             else if (fn & 0x800000) {
                                 OpenMenu(ccMenu, 0x102B, 1);
-                                SetPause((ccSpcChar*)cmnd, 1);
+                                SetPause(pl, 1);
                                 cmndNum = 5;
                             }
                             else if (fn & 0x4000000) {
                                 OpenMenu(ccMenu, 0x2C, 1);
-                                SetPause((ccSpcChar*)cmnd, 1);
+                                SetPause(pl, 1);
                                 cmndNum = 5;
                             }
                             else if (fn & 0x2000000) {
                                 OpenMenu(ccMenu, 0x2D, 1);
-                                SetPause((ccSpcChar*)cmnd, 1);
+                                SetPause(pl, 1);
                                 cmndNum = 5;
                             }
                             else if (fn & 0x1000000) {
                                 OpenMenu(ccMenu, 0x2E, 1);
-                                SetPause((ccSpcChar*)cmnd, 1);
+                                SetPause(pl, 1);
                                 cmndNum = 5;
                             }
                             else if (fn & 0xE0) {
                                 if (!ccSkillCheck(cmnd)) {
                                     ccSkillRequest(cmnd, cmndTarget, 1);
-                                    ccMenu->plAttack = 1;
+                                    SetPlAttack(1, ccMenu);
                                     cmndTargetFix = 1;
                                 }
                                 cmndNum = 0;
                             }
                         }
                         if (ccMenu->plAttack && ccSkillCheck(cmnd) != 1) {
-                            ccMenu->plAttack = 0;
+                            SetPlAttack(0, ccMenu);
                             cmndTargetFix = 0;
                         }
                     }
@@ -511,19 +580,22 @@ void ccThGameCtrl(ccTscb* tsm)
         case 3:
         case 4:
             cmndNum = 5;
-        case 5:
-            if (ccMenu->CheckMenuType() != -1) {
+        case 5: {
+            int ct;
+
+            ct = ccMenu->CheckMenuType();
+            switch (ct) {
+            case -1:
+                cmndNum = 0;
+                SetPause(pl, 0);
                 break;
             }
-            cmndNum = 0;
-            SetPause((ccSpcChar*)cmnd, 0);
             break;
+        }
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccThGameCtrl__FP6ccTscb);
-#endif
+
 // Inferred inline APIs; their names are ours.
 inline void SetCmndDist(ccChar* c, float dist, float dirc)
 {
