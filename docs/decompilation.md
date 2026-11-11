@@ -3918,8 +3918,17 @@ implicit destructor and `ccLightBallElement::Draw`. Their key functions (the
 thunderbolt, energy-grow and light-ball destructors, `ccTornadeElement::Main` and
 `ccSoilUpheavalElement::Draw`) converted together; once all five are compiled,
 the compiler emits the tail in retail order. `ccTreeUpheavalElement`'s
-constructor waits for `ccTreeSummonsElement`'s constructor, which first emits
-the shared `CMP_x401b_1` literal.
+constructor follows `ccTreeSummonsElement`'s constructor, which first emits
+the shared `CMP_x401b_1` literal. Splat read the tail of each `CMP_x401?_1` name as
+a pointer, so those literals are typed `u8` in the symbol list; binding skips
+relocated data.
+
+Inline arguments are bound right to left before the body runs. A value that retail
+loads ahead of an unrelated load often marks an inline boundary: `GetSubst`
+computes `nameTbl[i]` before reloading `m_anm`, and `SetGeneratorPos` puts the
+spilled `this` in `$v0` ahead of the generator pointer. A constant passed as an
+inline parameter is rematerialized after an intervening call, which is why the
+tree summons' `GroundPos` takes its 1000-unit ray height as `h`.
 
 ### Dungeon integration
 
