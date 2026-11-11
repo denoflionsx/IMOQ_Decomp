@@ -2802,9 +2802,11 @@ the wildcard pointer and jump-table entries remain relocatable.
 
 With EE GCC 2.9, 25 compiler-only routines match exactly. Thirteen more
 differ only at private/interior addresses or shared HI16 references.
-The receive handler still differs in its request-slot loop, and
-`sceIoctl` differs in constant placement and scheduling. No dead
-assignments or integer aliases were added to force those instructions.
+The receive handler snapshots the normalized request ID before scanning
+the interrupt-shared slot table, avoiding a stack-field reload on each
+iteration. Its initial slot test still differs in allocation and scheduling,
+and `sceIoctl` differs in constant placement and scheduling. No dead
+assignments or constant aliases were added to force those instructions.
 The whole GCC unit remains an unlinked C draft with no source credit;
 all linked code and data remain assembly-owned.
 
