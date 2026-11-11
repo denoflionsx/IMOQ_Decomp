@@ -3398,6 +3398,7 @@ ccBossEffLight::~ccBossEffLight()
 }
 
 
+#ifdef NON_MATCHING
 // Inferred inline API; the name is ours.
 static inline void AddLight(ccLight* l)
 {
@@ -3564,6 +3565,9 @@ void ccBossEffLight::Draw()
         m_bEnabled = 0;
     }
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__14ccBossEffLightFv);
+#endif
 
 
 ccBossEffMagicalBall::~ccBossEffMagicalBall()

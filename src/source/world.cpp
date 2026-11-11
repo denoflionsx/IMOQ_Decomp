@@ -4168,6 +4168,7 @@ void WORLD::Draw()
     worldman->SetActiveLayer(0);
 }
 
+#ifdef NON_MATCHING
 void WORLD::SetCenter(float x, float y)
 {
     int i;
@@ -4189,6 +4190,9 @@ void WORLD::SetCenter(float x, float y)
         }
     }
 }
+#else
+INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", SetCenter__5WORLDFff);
+#endif
 
 void WORLD::AddCenter(float x, float y)
 {

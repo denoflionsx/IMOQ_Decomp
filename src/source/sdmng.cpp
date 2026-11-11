@@ -754,6 +754,7 @@ void ccSaveSys::MainProccess()
     }
 }
 
+#ifdef NON_MATCHING
 void ccSaveSys::NextProccess(int sel)
 {
     switch (result & 0xFFF) {
@@ -919,6 +920,9 @@ void ccSaveSys::NextProccess(int sel)
         return;
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/source/sdmng", NextProccess__9ccSaveSysFi);
+#endif
 
 char* ccSaveSys::GetMessage(int pn)
 {

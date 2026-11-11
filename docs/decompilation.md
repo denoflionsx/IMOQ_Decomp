@@ -1397,8 +1397,7 @@ equipment report and the member count, and `strH` and `m` belong to the help blo
 The party count goes through an inferred `int` accessor, which keeps retail's word load
 before the narrowing store. `cmnd` starts at zero and is the first case's target
 argument, which places that zero in `$a0` ahead of the dispatch as in retail; the
-member loops read the party slot through `cmnd`. The draft differs in the register
-pairing of the equipment pointer and its source in three blocks.
+member loops read the party slot through `cmnd`. Compiler-only and placeholder comparisons now match.
 
 MWCC writes each string literal to its own `.rodata` section when a compiled function first
 uses it, so shared literals follow the first user in compile order, not the function where
@@ -3056,7 +3055,7 @@ again into values that were discarded. Retail's debug records list float
 two members into them after both stores is exact in the compiler-only and
 placeholder objects with identical debug records; so are the forms that scale
 or subtract the values first, so the discarded expression cannot be recovered.
-The function is linked with the two reads labeled `FAKEMATCH`.
+The draft remains guarded; the discarded expressions that produced those reads are unresolved.
 
 A debug record that gives a local register 2 does not mean `$v0`. `this` has
 it in leaf methods where the pointer never leaves `$a0`, and so do locals whose
@@ -3573,13 +3572,13 @@ cinema setup, light destructor, and final-photon draw reproduce all 13 retail
 parameter/local records. The thunder constructor retains the particle setup's
 `ff++, ff` idiom; MWCC passes adjacent force-field addresses in order.
 
-`ccBossEffLight::Draw` is linked with one statement labeled `FAKEMATCH`.
+`ccBossEffLight::Draw` remains guarded for its two self-copies of `CamRot[2]`.
 In cases 1 and 2 retail loads `CamRot[2]` and stores it back right after
 `cameraGetRot`, where case 0 has `Enyfloat = CamRot[2];`. `+= 0.0f`, `-= 0.0f`,
 `*= 1.0f`, `/= 1.0f` and `+= 0` fold away and widening through `double` adds
 conversions; only a copy of the element to itself, in any spelling, emits the
 pair. The likeliest origin is case 0's line with `Enyfloat` replaced, as it is
-throughout case 1; the label stays on the statement.
+throughout case 1; that possibility does not establish the original source.
 
 `ccBossEffTeraLaser::Draw` differed only in float-argument order; even its extra
 saved `$f21` came from `4.0f` being evaluated ahead of the `ccRandF` argument.
@@ -3596,18 +3595,11 @@ fit all four calls. The new footprint cleared the byte under
 file's two-argument `SetHitScale(eff, 4.0f)`, whose `1.0f` is parsed with the
 helper, and both objects are exact again.
 
-The same measurements leave two neighbours guarded. `ccBossEffIceBreak::Draw`'s
-first `EntryFlash` needs its nodes 0x60, 0x70 or 0xF0 later and only the
-`switch` precedes it: `this->m_proccess` moves them back 0x10, and the two
-spellings that move them forward (an `(int)` cast of the switch value, a
-class-qualified call, 0x20 each) are not source anyone wrote. Its calls do not
-follow the full-default `EntryFlash` declaration either. In
-`ccBossEffCinemaFade::Draw` the first and last flash pairs need the `512.0f`
-byte set and the `0.0f` byte clear while the six pairs between must not have
-that pattern. `m_drawNameFlag != 0` moves the nodes forward 0x60, `this->` on
-`CineMode` or the flag store back 0x10, `scfade->` for `scfade[0]` back 0x90;
-the first group fits at -0x50, +0x30, +0x70 or +0xE0 and the second at -0x10,
--0x30, -0x90 or +0xE0, and the last pair needs two further independent moves.
+`ccBossEffIceBreak::Draw` and `ccBossEffCinemaFade::Draw` remain guarded.
+Their float-argument order depends on compiler arena state. Empty blocks,
+discarded expressions, and dead loops can position float nodes to reproduce
+retail, but supply no evidence for the original source. Such padding is not
+credited as reconstruction.
 
 The eruption, death-effect, and automatic-ring factories use scoped
 `inline_depth(4)` settings to expand their constructors.
@@ -4071,24 +4063,21 @@ of retail's compare order, since the compare chain is emitted back to front.
 spill cost above the inlined palette helper's animation temporary; retail keeps
 `coord` in `s6` and that temporary on the stack. The door matrix is written with
 two statements that each reload `door[i]`, the active-object result passes
-through the `flag` byte, and the count tests are `>= N`. Its nearest-door
-selection carries one labeled statement: retail keeps `bc1f` over an unconditional `b` at
+through the `flag` byte, and the count tests are `>= N`. The draft stays guarded
+for its nearest-door selection: retail keeps `bc1f` over an unconditional `b` at
 the first and last tests, the shape left when a then-arm copy is removed after
 branch layout. The last test is the conditional written in the subscript,
 `result.tbl[(gDist[minA] < gDist[minB]) ? minA : minB]`: its true arm copies
 `minA` into the result temporary, which coalesces with `minA`'s own register.
-Assigning the same conditional back to `minA` gives the branches but swaps
-`v1` and `a0`. The first test still needs `minA = 0` ahead of it and again in
-its then arm; that store is redundant and is labeled `FAKEMATCH` in the linked function. A
-conditional there (`? 0 : 1`, or `? minA : 1` after the zero) either loads the
-zero inside the arm or swaps the two registers, and boolean spellings do not
-produce the branch pair at all.
+The first selection uses an ordinary `if`/`else`. Retail initializes `minA`
+before the comparison; the draft initializes it in the selected arm. The
+redundant preliminary store that previously reproduced this layout was removed.
+A running-minimum expression preserves the length but swaps the selected-index
+registers, so the function remains guarded.
 
-Only a register copy or store that the back end deletes keeps such a branch
-pair. In `ccSaveSys::NextProccess` an empty arm, an empty inline call, a
-discarded expression and an empty `do`/`while` all fold to a single branch;
-a dead local copy or a dead parameter store keep it, and retail records no
-local there; the function is linked with the parameter store labeled `FAKEMATCH`.
+The current `ccSaveSys::NextProccess` draft uses a provisional dead parameter
+store to retain its zero-selection branch pair. That store is not recovered
+source, so the function remains guarded.
 
 `DrawMap` builds its marker coordinates stepwise: `x = tx / 300; x = 200 - x;
 y = ty / 300; x *= 2; y *= 2; x -= 1;`, and every `200 - (int)(...)` is a
