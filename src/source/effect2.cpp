@@ -1059,7 +1059,31 @@ void ccIceUpheavalMngrElement::_SetupLevel3()
     }
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _SetupLevel4__24ccIceUpheavalMngrElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__25ccTreeUpheavalMngrElementFP7ccSkilli);
+ccTreeUpheavalMngrElement::ccTreeUpheavalMngrElement(ccSkill* skillPtr, int level)
+{
+    float tpos[4];
+    float tposP[4];
+
+    m_skillPtr = skillPtr;
+    m_level = level;
+    m_target = skillPtr->target;
+    sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
+    sceVu0CopyVector(tpos, skillPtr->tPos);
+    ccTransPosW2P(tposP, skillPtr->tPos);
+    sceVu0CopyVector(m_pos, tpos);
+    sceVu0CopyVector(m_sp, tpos);
+    m_bigTree = 0;
+    m_gpLeaf = 0;
+    m_anmRoots = 0;
+    switch (level) {
+    case 3:
+        _SetupLevel3();
+        break;
+    case 4:
+        _SetupLevel4();
+        break;
+    }
+}
 ccTreeUpheavalMngrElement::~ccTreeUpheavalMngrElement()
 {
     if (m_gpLeaf) {
