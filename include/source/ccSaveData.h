@@ -204,6 +204,9 @@ public:
 #if defined(CCSAVEDATA_TRADE_COUNT) && !defined(SDMNG_IMPL)
     int CheckTradeCount(int charType, int id);
 #endif
+#if defined(CCSAVEDATA_EROSION) && !defined(SDMNG_IMPL)
+    void AddLvErosion(int n, float f);
+#endif
 #if defined(CCSAVEDATA_TRADE_LIST) && !defined(SDMNG_IMPL)
     void DelSpcTradeList(int pid, int n);
     void DelNpcTradeList(int pid, int n);
