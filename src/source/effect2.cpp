@@ -1677,7 +1677,71 @@ ccDarkHandElement::~ccDarkHandElement()
 {
     delete m_hand;
 }
+#ifdef NON_MATCHING
+// Retail loads m_speed[0] before the -0.5 constant in the settling step.
+// The hand rises out of the ground, settles, waits, then fades away.
+void ccDarkHandElement::Draw()
+{
+    int cnt;
+    float offset[4];
+    int LIFTUP = 14;
+    int STOP = 17;
+    int WAIT = 60;
+    float spP[4];
+    ccAnm* hand;
+
+    cnt = m_count++;
+    hand = m_hand;
+    ccTransPosW2P(spP, m_sp);
+    sceVu0CopyVector(offset, m_offset);
+    if (cnt == 0) {
+        offset[2] = -500.0f;
+        m_speed[0] = m_speed[1] = m_speed[2] = 45.0f;
+    }
+    else if (cnt < LIFTUP) {
+        m_speed[0] = m_speed[1] = m_speed[2] = m_speed[0] - 1.1f;
+        offset[2] += m_speed[0];
+    }
+    else if (cnt < STOP) {
+        m_speed[0] = m_speed[1] = m_speed[2] = m_speed[0] * -0.5f;
+        offset[2] += m_speed[0];
+    }
+    else if (cnt < WAIT) {
+        if (cnt == STOP) {
+            ccSeOn3D(0x38, m_pos);
+        }
+        m_speed[0] = m_speed[1] = m_speed[2] = -10.0f;
+    }
+    else {
+        offset[2] += m_speed[0];
+    }
+    hand->AnimateForward();
+    hand->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
+    hand->localtp = m_transparency;
+    hand->Draw();
+    sceVu0CopyVector(m_offset, offset);
+    sceVu0AddVector(spP, spP, offset);
+    ccTransPosP2W(m_pos, spP);
+    switch (m_proccess) {
+    case 0:
+        if (cnt < LIFTUP) {
+            AnimateFade();
+        }
+        else {
+            SetFade(1.0f, 0.0f, 10.0f);
+            m_proccess++;
+        }
+        break;
+    case 1:
+        if (cnt > WAIT && AnimateFade()) {
+            m_delFlag = 1;
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__17ccDarkHandElementFv);
+#endif
 #ifndef NON_MATCHING
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5409);
 #endif
