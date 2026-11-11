@@ -632,6 +632,7 @@ ccEffect* effRadiateSomething(float* p, float* r, float v, int atr, int n);
 ccEffect* effRadiateSomething2(float* p, float* r, float v, int atr, int n);
 ccEffectElement* effExplode3(float* pos, float* spd, float scale, int attr);
 void effSummonRingElement(float* pos, float* dirc, int type);
+void effThunderShock(float* pos, int type);
 void effSkillBreakSE(float* pos, int attr);
 
 class ccTornadeElement : public ccEffectElement {

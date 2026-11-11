@@ -1852,7 +1852,136 @@ void ccThunderSummonsElement::_Init()
     }
     m_thunderTbl[0].elm.m_scale[0] = m_thunderTbl[0].elm.m_scale[1] = m_thunderTbl[0].elm.m_scale[2] = 5.0f;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__23ccThunderSummonsElementFv);
+// Level 3 fires the six main bolts; level 4 first rains small bolts for 60 frames.
+void ccThunderSummonsElement::Main()
+{
+    int allEnd = 1;
+
+    if (ccSkillEntryCheck(m_skillPtr)) {
+        sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
+    }
+    switch (m_level) {
+    case 3: {
+        THUNDER_T* tbl = m_thunderTbl;
+        ccThunderElement* thunder;
+        int i;
+
+        for (i = 0; i < 6; tbl++, i++) {
+            thunder = &tbl->elm;
+            if (!thunder->m_delFlag) {
+                thunder->Main();
+                allEnd = 0;
+                switch (tbl->status) {
+                case 0:
+                    if (thunder->m_status[0]) {
+                        tbl->status++;
+                        if (i == 5) {
+                            effThunderShock(thunder->m_ep, 0);
+                        }
+                        if (checkCameraShakeRange(thunder->m_ep)) {
+                            if (!m_shockSEOne) {
+                                m_shockSEOne = 1;
+                                ccSeOn3DNote(0x38, m_tPos, 0x48);
+                                ccSeOn3D(0x23, m_tPos);
+                                effSkillBreakSE(m_tPos, 0x40);
+                                ccSeOn3D(0x29, m_tPos);
+                            }
+                            cameraShake(2, 2, 30, 2);
+                        }
+                        if (i == 0 && ccSkillEntryCheck(m_skillPtr)) {
+                            SkillDamage(m_skillPtr);
+                        }
+                        allEnd = 0;
+                    }
+                    break;
+                }
+            }
+        }
+        if (allEnd) {
+            m_delFlag = 1;
+        }
+        break;
+    }
+    case 4: {
+        float basePosP[4];
+
+        ccTransPosW2P(basePosP, m_basePos);
+        switch (m_proccess) {
+        case 0: {
+            THUNDER_T* tbl = m_thunderTbl;
+            ccThunderElement* thunder;
+            int count = m_count++;
+
+            if (count < 60) {
+                S_THUNDER_T* stbl;
+                int i;
+
+                if (!(count & 7)) {
+                    _EntryThunder(2);
+                }
+                stbl = m_smallThunderTbl;
+                for (i = 0; i < 6; stbl++, i++) {
+                    thunder = stbl->thunder;
+                    if (thunder) {
+                        if (!stbl->status && thunder->m_status[0]) {
+                            float v[4];
+
+                            ClearVector(v);
+                            effExplode3(thunder->m_ep, v, 2.0f, 2);
+                            effSummonRingElement(thunder->m_ep, m_dirc, 0xC3);
+                            stbl->status++;
+                        }
+                        else if (thunder->m_delFlag) {
+                            stbl->thunder = 0;
+                        }
+                    }
+                }
+            }
+            else {
+                int i;
+
+                for (i = 0; i < 6; tbl++, i++) {
+                    thunder = &tbl->elm;
+                    if (!thunder->m_delFlag) {
+                        thunder->Main();
+                        allEnd = 0;
+                        switch (tbl->status) {
+                        case 0:
+                            if (thunder->m_status[0]) {
+                                tbl->status++;
+                                if (i == 5) {
+                                    effThunderShock(thunder->m_ep, 0);
+                                    if (ccSkillEntryCheck(m_skillPtr)) {
+                                        SkillDamage(m_skillPtr);
+                                    }
+                                }
+                                if (checkCameraShakeRange(thunder->m_ep)) {
+                                    if (!m_shockSEOne) {
+                                        m_shockSEOne = 1;
+                                        ccSeOn3DNote(0x38, m_tPos, 0x48);
+                                        ccSeOn3D(0x23, m_tPos);
+                                        effSkillBreakSE(m_tPos, 0x40);
+                                        ccSeOn3D(0x29, m_tPos);
+                                    }
+                                    cameraShake(2, 2, 30, 2);
+                                }
+                                allEnd = 0;
+                            }
+                            break;
+                        }
+                    }
+                }
+                if (allEnd) {
+                    m_delFlag = 1;
+                }
+            }
+            break;
+        }
+        }
+        break;
+    }
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__20ccDarkSummonsElementFP7ccSkilli);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__Q220ccDarkSummonsElement6BALL_TFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__Q220ccDarkSummonsElement6BALL_TFv);
