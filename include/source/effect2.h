@@ -551,6 +551,7 @@ public:
 
     ~ccDarkUpheavalMngrElement();
     void Main();
+    ccEffectElement* _Entry(int s);
 }; /* size 0x5C0 */
 typedef char check_size_ccDarkUpheavalMngrElement[sizeof(ccDarkUpheavalMngrElement) == 0x5C0 ? 1 : -1];
 
