@@ -3022,6 +3022,27 @@ state across the primary target and neighboring targets, including the shared
 hit-rate override and the half-damage flag. Condition application uses the
 native enemy, boss, and party parameter layouts rather than offset aliases.
 
+`UpheavalSystem`'s draft follows retail's records and code. MWCC lists a
+function's locals in the reverse of their declaration, so retail declares
+`START`, `TC1` to `TC4`, `TS`, `TE`, `s`, `dmg`, `s1`, `sc` first and the block
+locals after; the earlier draft had copied the listing order. The timing
+constants are derived from one another (`TC1 = START + 15`, each later one
+`+ 20`, `TE = TS * 3 + 30`): the function has inline assembly, so the optimizer
+does not fold them and they sit in registers, with `TE` on the stack. Only the
+back end folds `TS` into the shift of `TS * 3`, which is how retail gets
+`daddiu 4` followed by an add of `TS`. The stage tests are
+`count == TC1 + TS + TS ...`, the stage index divides by a literal 2 (dividing
+by `TS` emits a real division), the generator index is `s1`, the damage result is
+assigned to `dmg` (recorded with register 2, a dead call result), and the
+damage frame is `TC1 + sc` with `sc` holding 14, which is why retail loads 14
+and adds a register. That takes the draft from 203 differing instructions at
+the wrong length to 63 at the right one, all but one of them register names.
+Retail's allocator sets `TC3` aside as its third spill candidate; the draft
+sets the generator pointer and its index aside instead (their cost over
+degree is lower: 7/25 and 8/25 against 9 over about 26), which shifts `TS`,
+`s` and `s1` by one saved register. Retail also records `sc`, which the draft
+loses when its constant is propagated.
+
 Falling effects index `FallSystemLevelTbl` and `fsDelay` by `level - 1`. The
 extracted instructions name the preceding symbols plus six bytes; the C++
 indices preserve those addresses while retaining relocatable table references.
