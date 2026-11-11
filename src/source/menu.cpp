@@ -16568,7 +16568,7 @@ void ccMenuCtrl::TradeMenuDisp()
                 float x = 24.0f;
                 float y = 24.0f;
 
-                font->SetPos(x + 140, y + 40);
+                font->SetPos((int)x + 140, (int)y + 40);
             }
             font->MakeNum(0, 2, temp[0]);
         }
@@ -16612,7 +16612,7 @@ void ccMenuCtrl::TradeMenuDisp()
                 float x = 306.0f;
                 float y = 24.0f;
 
-                font->SetPos(x + 140, y + 40);
+                font->SetPos((int)x + 140, (int)y + 40);
             }
             font->MakeNum(0, 2, temp[1]);
         }
@@ -16636,7 +16636,7 @@ void ccMenuCtrl::TradeMenuDisp()
                 float x = 306.0f;
                 float y = 24.0f;
 
-                font->SetPos(x + 140, y + 58);
+                font->SetPos((int)x + 140, (int)y + 58);
             }
             font->MakeNum(0, 2, temp[2]);
         }
@@ -16660,7 +16660,7 @@ void ccMenuCtrl::TradeMenuDisp()
                 float x = 306.0f;
                 float y = 24.0f;
 
-                font->SetPos(x + 140, y + 76);
+                font->SetPos((int)x + 140, (int)y + 76);
             }
             font->MakeNum(0, 2, temp[3]);
         }
@@ -16896,7 +16896,7 @@ void ccMenuCtrl::TradeMenuDisp()
                             float x = 24.0f;
                             float y = 144.0f;
 
-                            font->SetPos(x + 150, y + my * 20);
+                            font->SetPos((int)x + 150, (int)y + my * 20);
                         }
                         if (drainItem[0] == ((il->category << 16) | (unsigned short)il->id)) {
                             font->MakeNum(0, 2, il->num - temp[0]);
@@ -16951,7 +16951,7 @@ void ccMenuCtrl::TradeMenuDisp()
                             float x = 278.0f;
                             float y = 144.0f;
 
-                            font->SetPos(x + 150, y + my * 20);
+                            font->SetPos((int)x + 150, (int)y + my * 20);
                         }
                         id = (il->category << 16) | (unsigned short)il->id;
                         if (drainItem[1] == id) {
