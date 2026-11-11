@@ -2811,6 +2811,33 @@ or subtract the values first, so the discarded expression cannot be recovered.
 The draft stays guarded with the reads labeled until that reconstruction is
 accepted.
 
+A debug record that gives a local register 2 does not mean `$v0`. `this` has
+it in leaf methods where the pointer never leaves `$a0`, and so do locals whose
+value a compiler temporary carries: the record is what remains when the
+variable's own node was merged into another or never coloured. Read that way,
+`DrawMiniMap`'s records settle its optimizer state. Retail records `x` and `y`
+as unallocated, which only the optimizing compile reproduces; with
+`global_optimizer off` `y` is a named variable in `$f20`. The optimizing
+compile also shares the `xpos[1]` and `ypos[1]` addresses in registers as
+retail does. What it does not reproduce is retail recomputing `subx * 2` and
+`(suby - 80) * 2` at each of the six calls: every form tried (inline accessors,
+reference and pointer parameters, shifts, sums) is shared in a saved register,
+in the unit and in a stand-alone model. All of retail's sharing sits in
+caller-saved registers ahead of the first call.
+
+`WORLD::Init`'s two `SetFog` calls are not an arena case: forcing the bytes of
+their `0.0f` nodes changes nothing. Retail loads the table's row pointer, sets
+up `0.0f` and then adds the row index, so the element address is formed inside
+the call's argument evaluation; the draft forms the whole address first.
+
+`MakeRealMap`'s records give `k` register 2 with the inner counter and the
+first exit-bit read sharing `$t2`, after `door`, `roomsize` and the row
+offset. Without `opt_lifetimes` that read stays in the counter's register as
+in retail, but `k` then takes `$a3` and moves every later local up one.
+A dead `k = 0;` ahead of the loop reproduces the record under the pragma and
+still folds the read into the test's temporary. Expanding the fill loops from
+an inline, or reading the size and exit bits through accessors, does not help.
+
 `SetCover` needed only its table: `SmallMeshName` is a C definition of typed
 `NAME_TABLE` rows over the still fallback-backed `SmallCoverMesh_*` arrays,
 declared as byte arrays as the dungeon room catalogs are.
@@ -3175,6 +3202,16 @@ is 0x5a8 further on. At the call site the nodes sit 0xa80 further and one
 The bare `m_layer->view->SetFrame` loads the view before the constants and
 does not match under any bytes. The method is the one described for the event
 manager's `DispInfo`.
+
+`ccBossEffIceBreak::Draw` is exact when its call bytes are forced: both
+`EntryFlash` groups `(0.0f, 0.0f, 512.0f, 384.0f)` need nonzero, zero, nonzero,
+zero, and the second `effIceRock` pair needs its `1.0f` zero. Each `this->`
+moves the later nodes by -0x10 and `++m_proccess` by -0x40, and eleven member
+accesses lie between the two flashes, but the first flash is the first thing
+the function parses after its `switch`. Its nodes fit 0x60 or 0x70 further on
+and the only spelling ahead of them, `this->m_proccess`, moves them back, so
+the draft stays guarded on that one group. Retail tests the state against 2,
+1 and 0 in that order, which is a `switch` and rules out an `if` chain there.
 The 72-entry cinema-name table and its strings are source-owned with relocatable
 pointers. Cinema setup also owns its three field-specific CCS names. The remaining
 initializer tables and most strings use assembly fallbacks, with explicit byte
@@ -3247,6 +3284,13 @@ links 34 exact functions and retains 5 guarded drafts. Compiler-only
 comparisons preserve all 34. `Func_str0300` and `Func_str0120` each differed in
 one blur call's float order in the raw compilation until the function compiled
 before them (`Func_str0150`, `Func_str0110`) linked.
+`Func_str0570` is the same case one step on. Linked alone, four of its five
+blur calls are right and the fifth needs its `0.0f` node nonzero. That node
+sits 0x28b8 bytes into the function's parse, and when the function starts the
+arena holds leftovers only up to 0x2f00 from its base: everything beyond is
+memory no earlier function of the unit has written, because `Func_str0130`
+ahead of it is still an assembly placeholder. No spelling inside the function
+can supply a byte there, so it waits for `Func_str0130`.
 The scene wrappers share particle, noise, blur, shade, fade, and reversal controls.
 Their inferred inline APIs, including `ccObjPartCreate0580::Create`, retain the
 native layouts; names absent from the retail records are ours.
