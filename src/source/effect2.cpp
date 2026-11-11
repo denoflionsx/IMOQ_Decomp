@@ -2540,6 +2540,125 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__Q220ccTreeSummonsEleme
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__Q220ccTreeSummonsElement8NEEDLE_TFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__20ccTreeSummonsElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__20ccTreeSummonsElementFv);
+#ifdef NON_MATCHING
+// Only the level-3 fade flag's constant is scheduled earlier than in retail.
+// Level 3 drops eight stars from above the target; level 4 prepares eight star trails at the gate.
+ccGoblinSummonsElement::ccGoblinSummonsElement(ccSkill* skillPtr, int level)
+{
+    float tpos[4];
+    float tposP[4];
+    float basePos[4];
+    float basePosP[4];
+    int levelCount[4] = { 0, 0, 8, 16 };
+
+    sceVu0CopyVector(tpos, skillPtr->tPos);
+    ccTransPosW2P(tposP, tpos);
+    sceVu0CopyVector(basePosP, tposP);
+    basePosP[2] += 180.0f;
+    ccTransPosP2W(basePos, basePosP);
+    sceVu0CopyVector(m_genPosP, tposP);
+    m_genPosP[2] += 680.0f;
+    ccTransPosP2W(m_genPos, m_genPosP);
+    sceVu0CopyVector(m_pos, basePos);
+    sceVu0CopyVector(m_sp, basePos);
+    sceVu0CopyVector(m_ep, tpos);
+    m_skillPtr = skillPtr;
+    m_target = skillPtr->target;
+    m_level = level;
+    sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
+    for (int i = 0; i < levelCount[m_level - 1]; i++) {
+        float dirc[4];
+
+        dirc[1] = ccRandF(3.1415927f);
+        dirc[2] = ccRandF(3.1415927f);
+        effSummonRingElement(m_pos, dirc, 0xA6);
+    }
+    m_starTbl = 0;
+    m_elements = 0;
+    switch (level) {
+    case 3: {
+        STAR_T* star;
+        ccStarElement* elm;
+        float offset[4];
+        float sp[4];
+        float spP[4];
+        float ep[4];
+        float epP[4];
+        float mat[4][4];
+        float d;
+
+        m_starTbl = new STAR_T[8];
+        star = m_starTbl;
+        for (int i = 0; i < 8; star++, i++) {
+            sceVu0CopyVector(sp, m_tPos);
+            ccTransPosW2P(spP, sp);
+            ClearVector(offset);
+            offset[0] = 100.0 + fabs(ccRandF(400.0f));
+            offset[2] = 680.0f;
+            sceVu0UnitMatrix(mat);
+            sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
+            sceVu0ApplyMatrix(offset, mat, offset);
+            sceVu0AddVector(spP, offset, spP);
+            ccTransPosP2W(sp, spP);
+            sceVu0CopyVector(epP, spP);
+            epP[2] += 1000.0f;
+            if (ccHitCheckLM2(spP, epP, 0x20000000) == -1.0f) {
+                d = ccRandF(3.1415927f);
+                sceVu0CopyVector(epP, spP);
+                epP[2] = tposP[2] + ccRandF(200.0f);
+            }
+            ccTransPosP2W(ep, epP);
+            elm = &star->elm;
+            sceVu0CopyVector(elm->m_sp, sp);
+            sceVu0CopyVector(elm->m_ep, ep);
+            sceVu0CopyVector(elm->m_pos, sp);
+            elm->m_gpTail->pauseFlag = 1;
+            elm->m_scale[0] = elm->m_scale[1] = elm->m_scale[2] = 3.0f;
+            elm->SetFade(0.0f, 1.0f, 5.0f);
+            elm->m_accel[2] = elm->m_speed[2] = -10.0f;
+            star->interval = i * 5;
+            star->status = 0;
+        }
+        break;
+    }
+    case 4: {
+        ELEMENT_T* elements;
+        ccParticleGeneratorParam* gen;
+        ccParticleForceFieldParam* ff;
+        ccParticleGenerator* gp;
+
+        m_elements = new ELEMENT_T[8];
+        elements = m_elements;
+        gen = &effElementGeneratorTbl[9];
+        ff = &effElementFFTbl[17];
+        for (int i = 0; i < 8; i++) {
+            gp = new ccParticleGenerator(gen, ff, 0, 0, 0);
+            SetSyncPos(gp, elements[i].pos);
+            gp->pTexMod = 0x6D;
+            startParticleGenerator(gp);
+            gp->pauseFlag = 1;
+            sceVu0CopyVector(elements[i].pos, m_genPos);
+            elements[i].status = 0;
+            elements[i].gp = gp;
+        }
+        break;
+    }
+    }
+}
+ccGoblinSummonsElement::~ccGoblinSummonsElement()
+{
+    if (m_starTbl) {
+        delete[] m_starTbl;
+    }
+    if (m_elements) {
+        for (int i = 0; i < 8; i++) {
+            m_elements[i].gp->pauseFlag = 0;
+            m_elements[i].gp->ParticleKill();
+        }
+        delete[] m_elements;
+    }
+}
+#else
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit4839);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__22ccGoblinSummonsElementFP7ccSkilli);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__Q222ccGoblinSummonsElement9ELEMENT_TFv);
@@ -2547,6 +2666,7 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__Q222ccGoblinSummonsEle
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__Q222ccGoblinSummonsElement6STAR_TFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__Q222ccGoblinSummonsElement6STAR_TFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__22ccGoblinSummonsElementFv);
+#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__22ccGoblinSummonsElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _EntryElement__22ccGoblinSummonsElementFi);
 // Recolours the circle for the skill attribute; water keeps the base palette.
