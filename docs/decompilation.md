@@ -3212,6 +3212,15 @@ the function parses after its `switch`. Its nodes fit 0x60 or 0x70 further on
 and the only spelling ahead of them, `this->m_proccess`, moves them back, so
 the draft stays guarded on that one group. Retail tests the state against 2,
 1 and 0 in that order, which is a `switch` and rules out an `if` chain there.
+
+`ccBossEffCinemaFade::Draw` is exact when the `512.0f` node of its first,
+second, ninth and tenth `EntryFlash` calls is forced nonzero (the fourth
+already is). The later calls have fitting positions within reach of the
+member accesses between them. The first two do not: their `512.0f` nodes are
+0x798 apart with three member accesses between, and the only pairs of fitting
+shifts that close are (+0xe0, +0xe0 or +0xb0), (+0x100, +0xe0) and
+(-0x1f0, -0x200). Ahead of the first call the function offers one `!= 0` test
+(+0x60) and seven `this->` (-0x10 each), so neither end is reachable.
 The 72-entry cinema-name table and its strings are source-owned with relocatable
 pointers. Cinema setup also owns its three field-specific CCS names. The remaining
 initializer tables and most strings use assembly fallbacks, with explicit byte
