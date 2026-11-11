@@ -1075,6 +1075,36 @@ earlier arena use in the inspected compilations.
 Optimizer-created float nodes can be explicitly cleared. Check the allocation
 path before attributing an argument-order mismatch to stale bytes.
 
+`ccEnemyD::exclusive` is a small reproduction of the difference between raw
+and placeholder compilation. With stock 3.0.1, the normal runtime-helper
+context and the guarded movement methods, tracing `0x4694EB` gives these
+`hascall` bytes. The negative destination is parsed as positive `50.0f`
+under a unary minus; inspect that node, not a nonexistent negative literal.
+
+| Parsed literal | Compiler-only | Placeholder |
+| --- | ---: | ---: |
+| `50.0f` | `0x00` | `0x02` |
+| `0.08f` | `0x15` | `0x00` |
+| `0.0f` | `0x00` | `0x01` |
+| `0.2f` | `0x6C` | `0x00` |
+
+The raw compile orders the sinking call correctly and the zero-destination
+call incorrectly; the placeholder compile does the reverse. Changing only
+these four bytes to `0, 1, 1, 0` in debugger memory makes both diagnostic
+objects score zero in asm-differ. This establishes the cause without changing
+the call signatures, control flow, register allocation or compiler binary.
+The observed bytes describe this checkout and source form, not a stable
+compiler setting.
+
+Writing the destinations as `-50` and `float(0)` produces a raw-only match.
+An explicit outer `default: break` can instead produce a placeholder-only
+match. A bounded check of member qualifications, explicit pointer comparisons,
+switch defaults and numeric conversions found no form matching both. Neither
+one-sided result is source progress. Keep the fallback, retain the diagnostic
+objects outside the link, restore the source and rebuild both ordinary objects
+before checking image hashes. The debugger-modified objects cannot establish
+a production match.
+
 Output that depends on stale arena bytes can also depend on the checkout path. At
 one commit, with identical command lines and environment, `ccBoss08::OnThinkMagic`'s
 `40.0f`/`100.0f` argument loads swap between `~/imoq` and `~/imoq2`, so GCMN passes in
