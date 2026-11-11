@@ -1253,6 +1253,25 @@ from source instead of its placeholder flipped the `DispSelectCursol` constant l
 already matching `ImportantItemMenuDisp` that follows it. When a new function breaks a
 later one only in float argument order, keep the new one guarded until both agree.
 
+Float constant order also depends on locals that generate no code. Deleting the unused `x`
+from `ccMenuCtrl::BreedingMenuDisp`, which retail's DWARF still lists, moved its
+`DispSelectCursol` constant load; keep DWARF locals even when the body does not use them.
+
+A comparison against a constant written as `x > 30` compiles to `slti at, x, 31`, while
+`x >= 31` uses an ordinary register for the result. `GtHackMenu` needs the `>` forms, and
+`ccHackMenu::Draw` needs `req <= num0` rather than `num0 >= req` for the same reason.
+
+A short `if`/`else if` chain on one value compares in source order; the equivalent `switch`
+is laid out as a search tree. `BreedingMenu`'s message timing (`waitCount` 0, 60, 120) is a
+chain, while the surrounding `growthNum` switch keeps an empty `case 1` that retail tests.
+
+`ccHackMenu` is allocated as 0xA0 bytes: its `mat` member is 16-byte aligned, which pads the
+class past its last field at 0x90.
+
+`ccMenuCtrl::GtHackMenu` deletes its thread from inside the wait loop
+(`if (!tscb->param[0]) { ccDeleteThread(tscb); break; }`), which keeps retail's block order;
+deleting after a `while` loop reloads the thread pointer.
+
 ## Retail evidence
 
 The ELF contains DWARF 1, symbols, relocations, and `D:\usr\RpgUS\prog` paths.
