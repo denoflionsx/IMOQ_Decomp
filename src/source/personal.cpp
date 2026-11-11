@@ -5025,7 +5025,9 @@ int ccAI::CheckFrontObstacleF(float* goal)
     sceVu0CopyVector(pp, bp->pos);
     sceVu0SubVector(sp, goal, pp);
     __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(rt) : "memory");
-    rt[2] = DEG2RAD(RAD2DEG(atan2f(sp[1], sp[0])) + 0x4000);
+    d = RAD2DEG(atan2f(sp[1], sp[0]));
+    d += 0x4000;
+    rt[2] = DEG2RAD(d);
     pp[2] += hh;
     sceVu0CopyVector(sp, pp);
     dd = 1.5f * ww;
