@@ -3360,6 +3360,11 @@ assigned to `dmg` (recorded with register 2, a dead call result), and the
 damage frame is `TC1 + sc` with `sc` holding 14, which is why retail loads 14
 and adds a register. That takes the draft from 203 differing instructions at
 the wrong length to 63 at the right one, all but one of them register names.
+Retail lists `sc` without a register. In the draft the dead `sc = 14;` is
+still a node when registers are assigned (cost 1, spilled first) and is then
+left out of the debug records altogether; removing it does not change the
+saved-register order, assigning it later gives it a register, and deriving it
+from the other constants changes the code.
 Retail's allocator sets `TC3` aside as its third spill candidate; the draft
 sets the generator pointer and its index aside instead (their cost over
 degree is lower: 7/25 and 8/25 against 9 over about 26), which shifts `TS`,
@@ -4123,6 +4128,9 @@ without a register where the draft has `v1`.
 The current `ccSaveSys::NextProccess` draft uses a provisional dead parameter
 store to retain its zero-selection branch pair. That store is not recovered
 source, so the function remains guarded.
+The arm written with `return`, `break`, a `goto` to the exit, an empty
+`if` with the stores in its `else`, the inverted test, or a one-case `switch`
+all fold to the single branch.
 
 `DrawMap` builds its marker coordinates stepwise: `x = tx / 300; x = 200 - x;
 y = ty / 300; x *= 2; y *= 2; x -= 1;`, and every `200 - (int)(...)` is a
@@ -4385,7 +4393,12 @@ The same procedure shows two other drafts to be blocked rather than wrong.
 `(30.0f, x)` pairs need the nodes 0xb8 or 0x108 further on, while the neutral
 spellings found move them by multiples of 0x10 (`*sp` for `sp[0]`, -0x90,
 corrects one of the two wrong pairs). The spellings of the preceding function
-do not change the bytes. The `ROOTTOWN02` constructor is exact with five
+do not change the bytes. Joining a case's three palette assignments with
+commas moves the later nodes by +0x20, and the placeholder compile is exact
+with that form in the smoke case and in any one case ahead of the leaf call,
+or in the leaf case together with `*sp`. No other function of the unit joins
+statements that way, so the form is not adopted and the draft stays guarded.
+The `ROOTTOWN02` constructor is exact with five
 forced bytes once the fog call is written at the call site as towns 1 and 3
 have it; a helper taking the environment loads `cc3d` before the constants
 under any bytes. The frame needs the `340.0f` and second `1.0f` nodes nonzero
