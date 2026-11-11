@@ -4978,8 +4978,6 @@ void ccSoilUpheavalElement::Draw()
         break;
     }
 }
-#ifdef NON_MATCHING
-// Needs ccTreeSummonsElement's constructor in C to share its "CMP_x401b_1" literal.
 ccTreeUpheavalElement::ccTreeUpheavalElement(int type)
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
@@ -4993,10 +4991,6 @@ ccTreeUpheavalElement::ccTreeUpheavalElement(int type)
     SetFade(0.0f, 1.0f, 8.0f);
     m_scale[0] = m_scale[1] = m_scale[2] = 2.0f;
 }
-#else
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6522);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__21ccTreeUpheavalElementFi);
-#endif
 ccTreeUpheavalElement::~ccTreeUpheavalElement()
 {
 }
