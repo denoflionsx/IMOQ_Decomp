@@ -85,9 +85,13 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", AnimateScale__15ccAnimateObj
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", AnimateSpeed__15ccAnimateObjectFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", AnimatePos__15ccAnimateObjectFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__13ccFallElementFP7ccSkillii);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__13ccMoveElementFv);
+ccMoveElement::~ccMoveElement()
+{
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__13ccFallElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__13ccDrawElementFv);
+ccDrawElement::~ccDrawElement()
+{
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__13ccFallElementFv);
 // Counts down the element's life, then draws it.
 void ccDrawElement::Main()
@@ -336,4 +340,3 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__16ccTornadeElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__19ccEnergyGrowElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__21ccSoilUpheavalElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__18ccLightBallElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__13ccMoveElementFv);
