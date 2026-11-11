@@ -864,21 +864,26 @@ void ccSoundFadeOut()
     ccSqFade(2, 0, 8, 3);
 }
 
-#ifdef NON_MATCHING
 void ccSndBgmCtrl()
 {
+    // FAKEMATCH: one shared saveData copy merges the crisis-test webs so the
+    // town-switch constants stay under the colorer's degree limit.
+    ccSaveData* sd;
+
     switch (ccSnd->sqLoadParam) {
     case 2:
         switch (worldman->GetTownType()) {
         case 0:
             ccSnd->stageParam = 1;
             ccSnd->waterFlag = 0;
-            if (saveData->crisis == 1) {
+            sd = saveData;
+            if (sd->crisis == 1) {
                 ccSqPlay(2);
             }
             break;
         case 2:
-            if (saveData->crisis == 1) {
+            sd = saveData;
+            if (sd->crisis == 1) {
                 ccSqPlay(2);
             }
             break;
@@ -942,9 +947,6 @@ void ccSndBgmCtrl()
     }
     ccSnd->sqReadyFlag = 1;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/sndlib", ccSndBgmCtrl__Fv);
-#endif
 
 void waterTest()
 {
