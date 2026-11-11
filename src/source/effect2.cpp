@@ -1272,7 +1272,23 @@ ccExplodeElement::~ccExplodeElement()
 {
     delete m_anm;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__16ccExplodeElementFv);
+void ccExplodeElement::Draw()
+{
+    ccAnm* anm = m_anm;
+    int anmEnd = anm->AnimateForward();
+
+    anm->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
+    anm->localtp = m_transparency;
+    anm->Draw();
+    AnimateFade();
+    AnimateScale();
+    ccTransPosW2P(m_pos, m_pos);
+    sceVu0AddVector(m_pos, m_pos, m_speed);
+    ccTransPosP2W(m_pos, m_pos);
+    if (anmEnd) {
+        m_delFlag = 1;
+    }
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6828);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6829);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6830);
