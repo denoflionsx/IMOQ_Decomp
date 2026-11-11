@@ -55,34 +55,31 @@ static unsigned char stdtbl[10] __attribute__((aligned(8))) = { 0, 1, 2, 0, 0, 0
 static unsigned char mfdtbl[10] __attribute__((aligned(8))) = { 0, 2, 3, 0, 0, 0, 0, 0, 0, 0 };
 sceDmaEnv sceDmaCurrentEnv __attribute__((aligned(8))) = { 0 };
 
-// Poll the full register word; update a local copy before publishing it.
-#define DMA_TIMEOUT(d)                                                                                                                                                   \
-    do {                                                                                                                                                                 \
-        tD_CHCR chcr = (d)->chcr;                                                                                                                                        \
-        if (chcr.STR) {                                                                                                                                                  \
-            do {                                                                                                                                                         \
-                chcr.STR = 0;                                                                                                                                            \
-            } while (chcr.STR);                                                                                                                                          \
-            (d)->chcr = chcr;                                                                                                                                            \
-        }                                                                                                                                                                \
-    } while (0)
+// Clear a local CHCR copy before publishing the complete register word.
+static __inline__ void dmaTimeout(sceDmaChan* d)
+{
+    tD_CHCR chcr = d->chcr;
+    tD_CHCR next;
+
+    if (chcr.STR) {
+        do {
+            next = chcr;
+            next.STR = 0;
+            chcr = next;
+        } while (chcr.STR);
+        d->chcr = next;
+    }
+}
 
 #define DMA_WAIT(d, n)                                                                                                                                                   \
     while (CHCR_WORD(d) & 0x100) {                                                                                                                                       \
         if (--(n) < 0) {                                                                                                                                                 \
             printf("libdma: sync timeout\n");                                                                                                                            \
-            DMA_TIMEOUT(d);                                                                                                                                              \
+            dmaTimeout(d);                                                                                                                                              \
         }                                                                                                                                                                \
     }
 
-#define SET_CHCR(d, m, dir)                                                                                                                                              \
-    do {                                                                                                                                                                 \
-        tD_CHCR chcr = (d)->chcr;                                                                                                                                        \
-        chcr.MOD = (m);                                                                                                                                                  \
-        chcr.DIR = (dir);                                                                                                                                                \
-        chcr.STR = 1;                                                                                                                                                    \
-        (d)->chcr = chcr;                                                                                                                                                \
-    } while (0)
+#define SET_CHCR(d, m, dir) ((d)->chcr.MOD = (m), (d)->chcr.DIR = (dir), (d)->chcr.STR = 1)
 
 static void memclr(void* dest, int n)
 {
@@ -287,7 +284,7 @@ int sceDmaWatch(sceDmaChan* d, void* addr, int mode, int timeout)
     while ((unsigned int)BUS(d)->madr < (unsigned int)addr) {
         if (--timeout < 0) {
             printf("libdma: sync timeout\n");
-            DMA_TIMEOUT(d);
+            dmaTimeout(d);
         }
     }
     return 0;
