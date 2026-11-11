@@ -1852,6 +1852,8 @@ static void Func_str0250(ccTscb* tscb)
 
 INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5614);
 #ifdef NON_MATCHING
+// Exact once the drafts ahead of it are compiled in source order: its last blur call reads arena bytes
+// that only Func_str9000 leaves.
 static void Func_str0570(ccTscb* tscb)
 {
     ccStream* ccs;
@@ -1865,9 +1867,7 @@ static void Func_str0570(ccTscb* tscb)
     unsigned int tim;
 
     ccs = (ccStream*)GetParam(tscb, 0);
-    if (strEffLayer) {
-        strEffLayer->view = ccs->defaultLayer->view;
-    }
+    SetEffLayerView(ccs);
     ectrl = new ccStrEffectCtrl(ccs);
     rn = ectrl->rn;
     fd = ectrl->fd;
@@ -1880,7 +1880,7 @@ static void Func_str0570(ccTscb* tscb)
         if (ccs->frameNow == 1470) {
             fd->Clear();
         }
-        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
+        while ((eventExNote = GetEventExNote(eventExNoteParam))) {
             switch (eventExNoteParam) {
             case 15:
                 bs->Enable(1.001f, 0.0f, 0x61808080);
