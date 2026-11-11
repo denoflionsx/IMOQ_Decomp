@@ -388,6 +388,18 @@ public:
     /* 0x198 */ float m_scaleLimit;
     /* 0x19C */ float m_fadeSpd;
     /* 0x1A0 */ float m_fadeLimit;
+
+    // Fades toward limit over the given number of frames. The name is ours.
+    void FadeOut(float limit, float frames)
+    {
+        m_fadeLimit = limit;
+        if (m_transparency - limit <= 0.0f) {
+            m_fadeSpd = 0.0f;
+        }
+        else {
+            m_fadeSpd = (m_transparency - limit) / -frames;
+        }
+    }
     ~ccMagicCircleElement();
     void Draw();
 }; /* size 0x1B0 */
