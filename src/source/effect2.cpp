@@ -2394,8 +2394,53 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6876);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6877);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6878);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6879);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6880);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__19ccEnergyGrowElementFPfPfPfPfi);
+// gp, vp, rp and fp hold the generation, motion, radius and fade parameters; types 0x86-0x8C pick a palette.
+ccEnergyGrowElement::ccEnergyGrowElement(float* gp, float* vp, float* rp, float* fp, int type)
+{
+    int n;
+    ENERGY_T* tbl;
+    ccStream* ccscPtcl;
+    ccEffChunk* eff;
+    ccClutChunk* clt;
+    char* cltStr;
+
+    n = gp[2];
+    tbl = new ENERGY_T[n];
+    memset(tbl, 0, n * sizeof(ENERGY_T));
+    m_tblNum = n;
+    m_energyTbl = tbl;
+    m_genV = gp[0];
+    m_genA = gp[1];
+    m_genRnd = gp[3];
+    m_movV = vp[0];
+    m_movA = vp[1];
+    m_movMax = vp[2];
+    m_movRnd = vp[3];
+    m_radius = rp[0];
+    m_radV = rp[1];
+    m_radMax = rp[2];
+    m_radRnd = rp[3];
+    m_fadeIn = fp[0];
+    m_noFade = fp[1];
+    m_fadeOut = fp[2];
+    m_fadeRnd = fp[3];
+    ccscPtcl = ccStream::GetCCSAdrs("particle");
+    eff = (ccEffChunk*)ccscPtcl->GetChunkAdrsF("EFF_x005", 0);
+    cltStr = 0;
+    if (type >= 0x86 && type <= 0x8C) {
+        char* c[7] = { "CLT_x005", "CLT_x005c1", "CLT_x005c2", "CLT_x005c3", "CLT_x005c4", "CLT_x005c5", "CLT_x005c6" };
+
+        // FAKEMATCH: the unsigned cast keeps the index subtraction out of the table offset.
+        cltStr = c[(unsigned int)(type - 0x86)];
+    }
+    if (cltStr) {
+        clt = (ccClutChunk*)ccscPtcl->GetChunkAdrsF(cltStr, 0);
+    }
+    m_energy.Init(eff, 1);
+    m_energy.tex.clutChunk = clt;
+    m_energy.SetPrim(m_energy.GetPrim() & ~0x20);
+    m_energy.scaleX = m_energy.scaleY = 5.0f;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__19ccEnergyGrowElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__19ccEnergyGrowElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Entry__19ccEnergyGrowElementFi);
