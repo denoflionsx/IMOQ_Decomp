@@ -223,9 +223,119 @@ void ccAnimateObject::SetScaleAnm(float* s, float* e, float t)
         ClearVector(m_scaleAccel);
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", AnimateScale__15ccAnimateObjectFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", AnimateSpeed__15ccAnimateObjectFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", AnimatePos__15ccAnimateObjectFv);
+int ccAnimateObject::AnimateScale()
+{
+    int allEnd = 1;
+    float s[4];
+    float* ss;
+    float* es;
+    int i;
+
+    if (m_scaleFlag) {
+        ss = m_startScale;
+        es = m_endScale;
+        sceVu0CopyVector(s, m_scale);
+        sceVu0AddVector(s, s, m_scaleSpd);
+        for (i = 0; i < 3; i++) {
+            if (ss[i] < es[i]) {
+                if (s[i] >= es[i]) {
+                    s[i] = es[i];
+                }
+                else {
+                    allEnd = 0;
+                }
+            }
+            else if (s[i] <= es[i]) {
+                s[i] = es[i];
+            }
+            else {
+                allEnd = 0;
+            }
+        }
+        if (allEnd) {
+            m_scaleFlag = 0;
+        }
+        sceVu0CopyVector(m_scale, s);
+        sceVu0AddVector(m_scaleSpd, m_scaleSpd, m_scaleAccel);
+        return 0;
+    }
+    return allEnd;
+}
+int ccAnimateObject::AnimateSpeed()
+{
+    int allEnd = 1;
+    float sv[4];
+    float ev[4];
+    float v[4];
+    int i;
+
+    if (m_accelFlag) {
+        sceVu0AddVector(m_speed, m_speed, m_accel);
+        sceVu0CopyVector(sv, m_startSpeed);
+        sceVu0CopyVector(ev, m_endSpeed);
+        sceVu0CopyVector(v, m_speed);
+        for (i = 0; i < 3; i++) {
+            if (sv[i] < ev[i]) {
+                if (v[i] >= ev[i]) {
+                    v[i] = ev[i];
+                }
+                else {
+                    allEnd = 0;
+                }
+            }
+            else if (v[i] <= ev[i]) {
+                v[i] = ev[i];
+            }
+            else {
+                allEnd = 0;
+            }
+        }
+        sceVu0CopyVector(m_speed, v);
+        if (allEnd) {
+            m_accelFlag = 0;
+            return 1;
+        }
+    }
+    return 0;
+}
+int ccAnimateObject::AnimatePos()
+{
+    int allEnd = 1;
+    float spP[4];
+    float epP[4];
+    float posP[4];
+    int i;
+
+    if (m_posFlag) {
+        ccTransPosW2P(spP, m_sp);
+        ccTransPosW2P(epP, m_ep);
+        ccTransPosW2P(posP, m_pos);
+        sceVu0AddVector(posP, posP, m_speed);
+        for (i = 0; i < 3; i++) {
+            if (spP[i] < epP[i]) {
+                if (posP[i] >= epP[i]) {
+                    posP[i] = epP[i];
+                }
+                else {
+                    allEnd = 0;
+                }
+            }
+            else if (posP[i] <= epP[i]) {
+                posP[i] = epP[i];
+            }
+            else {
+                allEnd = 0;
+            }
+        }
+        ccTransPosP2W(m_pos, posP);
+        if (allEnd) {
+            m_posFlag = 0;
+            return 1;
+        }
+    }
+    AnimateSpeed();
+    return 0;
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit1326_5ED510);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit1343_5ED520);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit1351_5ED530);
