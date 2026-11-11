@@ -409,10 +409,168 @@ int ccAnimateObject::AnimatePos()
     AnimateSpeed();
     return 0;
 }
+#ifdef NON_MATCHING
+// Level 2 spirals the elements down around the target; levels 3 and 4 drop them from random points onto the ground.
+ccFallElement::ccFallElement(ccSkill* skillPtr, int atr, int level)
+{
+    float tpos[4];
+    float tposP[4];
+    int levelCount[4] = { 1, 4, 8, 15 };
+    ELEMENT_T* elements;
+
+    m_skillPtr = skillPtr;
+    m_attr = atr;
+    m_level = level;
+    m_target = skillPtr->target;
+    m_elmNum = levelCount[level - 1];
+    m_elements = new ELEMENT_T[m_elmNum];
+    elements = m_elements;
+    m_iceShockSEOne = 0;
+    sceVu0CopyVector(tpos, skillPtr->tPos);
+    ccTransPosW2P(tposP, tpos);
+    sceVu0CopyVector(m_pos, tpos);
+    switch (atr) {
+    case 0x10:
+        for (int i = 0; i < m_elmNum; i++) {
+            m_elements[i].elm = new ccFireElement;
+            m_elements[i].elm->SetScale(1.5f);
+        }
+        break;
+    case 4:
+        for (int i = 0; i < m_elmNum; i++) {
+            m_elements[i].elm = new ccRockElement;
+            m_elements[i].elm->SetScale(1.5f);
+        }
+        break;
+    case 0x80: {
+        float st[4] = { 1.0f, 1.0f, 4.0f, 8.0f };
+
+        for (int i = 0; i < m_elmNum; i++) {
+            m_elements[i].elm = new ccDarkElement;
+            m_elements[i].elm->SetScale(st[m_level - 1]);
+        }
+        break;
+    }
+    case 8: {
+        float st[4] = { 1.0f, 1.0f, 3.0f, 4.0f };
+
+        for (int i = 0; i < m_elmNum; i++) {
+            m_elements[i].elm = new ccIceElement(abs(ccRand() & 3) + 4);
+            m_elements[i].elm->SetScale(4.0f);
+        }
+        break;
+    }
+    default:
+        ccHalt();
+        break;
+    }
+    switch (level) {
+    case 2: {
+        float sp[4];
+        float spP[4];
+        float offset[4];
+        float tpos[4];
+        float tposP[4];
+        float mat[4][4];
+        float rad = 0.0f;
+        int i;
+
+        sceVu0CopyVector(tpos, m_skillPtr->tPos);
+        ccTransPosW2P(tposP, tpos);
+        SPIRAL_RADIUS = 500.0f;
+        SPIRAL_HEIGHT = 680.0f;
+        m_hitCheck = 1;
+        m_velocity = 10.0f;
+        for (i = 0; i < m_elmNum; i++) {
+            ClearVector(offset);
+            offset[0] = SPIRAL_RADIUS;
+            offset[2] = SPIRAL_HEIGHT;
+            sceVu0UnitMatrix(mat);
+            sceVu0RotMatrixZ(mat, mat, rad);
+            sceVu0ApplyMatrix(offset, mat, offset);
+            sceVu0AddVector(spP, tposP, offset);
+            ccTransPosW2P(sp, spP);
+            sceVu0CopyVector(elements[i].elm->m_sp, sp);
+            sceVu0CopyVector(elements[i].elm->m_ep, tpos);
+            sceVu0CopyVector(elements[i].elm->m_pos, sp);
+            rad += 6.2831855f / m_elmNum;
+            if (rad >= 3.1415927f) {
+                rad -= 6.2831855f;
+            }
+            elements[i].height = tpos[2] + SPIRAL_HEIGHT;
+            elements[i].radius = SPIRAL_RADIUS;
+            elements[i].rad = rad;
+            elements[i].interval = (i + 1) / 2 * 15;
+        }
+        break;
+    }
+    case 3:
+    case 4: {
+        float sp[4];
+        float ep[4];
+        float spP[4];
+        float epP[4];
+        float offset[4];
+        float mat[4][4];
+        float drad;
+        float rad = 0.0f;
+        float tan;
+        float targetDirc;
+        int i;
+        float d;
+
+        m_hitCheck = 1;
+        m_velocity = 10.0f;
+        for (i = 0; i < m_elmNum; i++) {
+            sceVu0CopyVector(sp, m_skillPtr->tPos);
+            ccTransPosW2P(spP, sp);
+            ClearVector(offset);
+            offset[0] = 100.0 + fabs(ccRandF(400.0f));
+            offset[2] = 680.0f;
+            sceVu0UnitMatrix(mat);
+            sceVu0RotMatrixZ(mat, mat, rad);
+            sceVu0ApplyMatrix(offset, mat, offset);
+            sceVu0AddVector(spP, offset, spP);
+            ccTransPosP2W(sp, spP);
+            sceVu0CopyVector(epP, spP);
+            epP[2] += 1000.0f;
+            if (ccHitCheckLM2(spP, epP, 0x20000000) == -1.0f) {
+                d = ccRandF(3.1415927f);
+                sceVu0CopyVector(epP, spP);
+                epP[2] = tposP[2] + ccRandF(200.0f);
+            }
+            ccTransPosP2W(ep, epP);
+            sceVu0CopyVector(elements[i].elm->m_sp, sp);
+            sceVu0CopyVector(elements[i].elm->m_ep, ep);
+            sceVu0CopyVector(elements[i].elm->m_pos, sp);
+            tan = atan2f(spP[2] - epP[2], ccGetDist(spP, epP));
+            targetDirc = ccGetDirc(spP, epP);
+            sceVu0UnitMatrix(mat);
+            ClearVector(offset);
+            offset[0] = m_velocity;
+            sceVu0RotMatrixY(mat, mat, tan);
+            sceVu0RotMatrixZ(mat, mat, targetDirc);
+            sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+            sceVu0ApplyMatrix(elements[i].elm->m_speed, mat, offset);
+            ClearVector(offset);
+            offset[0] = 10.0f;
+            sceVu0ApplyMatrix(elements[i].elm->m_accel, mat, offset);
+            elements[i].elm->m_dirc[1] = tan;
+            elements[i].elm->m_dirc[2] = targetDirc;
+            elements[i].interval = i / 2 * 5;
+            rad = ccRandF(3.1415927f);
+            elements[i].seOn = 0;
+        }
+        break;
+    }
+    }
+}
+#else
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit1326_5ED510);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit1343_5ED520);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit1351_5ED530);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__13ccFallElementFP7ccSkillii);
+#endif
 ccMoveElement::~ccMoveElement()
 {
 }
