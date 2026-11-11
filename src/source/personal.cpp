@@ -608,7 +608,6 @@ skip:
     }
     return result;
 }
-#ifdef NON_MATCHING
 // Field behaviour for one frame, dispatched on mode.
 int ccAI::ActInField()
 {
@@ -656,7 +655,7 @@ int ccAI::ActInField()
                                 FollowPlayer();
                             }
                             if (goBackFlag != -1 && !CountTargetInArea(0xE0, 3000.0f) && plw.pw->moveFlag && bp->moveFlag) {
-                                if (bp->walkRunCnt == checkPartyMenberNum(CharID(bp)) * 45 + 80) {
+                                if ((n = bp->walkRunCnt) == checkPartyMenberNum(CharID(bp)) * 45 + 80) {
                                     DeleteDelay(0x10014, sysMsg.id, sysMsg.id);
                                     n = sysMsg.id;
                                     ccAISysMsgSendP(0x10014, -1, n, n, 0, (rand() >> 3) % 4 * 11, -1, bodyPtr);
@@ -667,7 +666,11 @@ int ccAI::ActInField()
                             if (goBackFlag != 1 && !CheckBossEntry(0) && game->area == 1 && !(distPl <= 3500.0f)) {
                                 SetFollowBack(this, 1);
                                 DeleteDelay(0x10013, sysMsg.id, sysMsg.id);
-                                SysMsgSendP(0x10013, -1, sysMsg.id, sysMsg.id, 0, 40, -1, bodyPtr);
+                                {
+                                    int id = sysMsg.id;
+
+                                    ccAISysMsgSendP(0x10013, -1, id, id, 0, 40, -1, bodyPtr);
+                                }
                             }
                             if (followSW && !goBackFlag) {
                                 if (distPl < 280.0f) {
@@ -696,7 +699,7 @@ int ccAI::ActInField()
                             FollowPlayer();
                         }
                         if (game->inBattle == 0 && goBackFlag != -1 && !CountTargetInArea(0xE0, 3000.0f) && plw.pw->moveFlag && bp->moveFlag) {
-                            if (bp->walkRunCnt == checkPartyMenberNum(CharID(bp)) * 45 + 80) {
+                            if ((n = bp->walkRunCnt) == checkPartyMenberNum(CharID(bp)) * 45 + 80) {
                                 DeleteDelay(0x10014, sysMsg.id, sysMsg.id);
                                 n = sysMsg.id;
                                 ccAISysMsgSendP(0x10014, -1, n, n, 0, (rand() >> 3) % 4 * 11, -1, bodyPtr);
@@ -739,7 +742,11 @@ int ccAI::ActInField()
                                 if (goBackFlag != 1 && !CheckBossEntry(0) && game->area == 1 && !(distPl <= 3500.0f)) {
                                     SetFollowBack(this, 1);
                                     DeleteDelay(0x10013, sysMsg.id, sysMsg.id);
-                                    SysMsgSendP(0x10013, -1, sysMsg.id, sysMsg.id, 0, 40, -1, bodyPtr);
+                                    {
+                                        int id = sysMsg.id;
+
+                                        ccAISysMsgSendP(0x10013, -1, id, id, 0, 40, -1, bodyPtr);
+                                    }
                                 }
                                 if (followSW && !goBackFlag) {
                                     if (distPl < 280.0f) {
@@ -845,8 +852,9 @@ lost:
             return 0;
         }
         if (ccSkillRangeCheck(chatCmdSkill, DistanceToTarget(targetPtr) + 50.0f)) {
-            n = UseSkill(chatCmdSkill, targetPtr);
-            if (n == 1) {
+            int result = UseSkill(chatCmdSkill, targetPtr);
+
+            if (result == 1) {
                 if (firstTime) {
                     firstTime = 0;
                 }
@@ -855,15 +863,14 @@ lost:
                     {
                         int id = sysMsg.id;
 
-                        tt = targetPtr;
-                        ccAISysMsgSendP(0x10008, -1, id, id, 0, 0, ccSkillDamageValue(bp, tt, chatCmdSkill), tt);
+                        ccAISysMsgSendP(0x10008, -1, id, id, 0, 0, ccSkillDamageValue(bp, targetPtr, chatCmdSkill), targetPtr);
                     }
                 }
                 else {
                     ChangeMode(3, 0);
                 }
             }
-            else if (n == 0) {
+            else if (result == 0) {
                 navi.finishFlag = 1;
                 if (bp->CheckAction(0)) {
                     targetFlag = 0;
@@ -917,9 +924,6 @@ lost:
     }
     return 0;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ActInField__4ccAIFv);
-#endif
 // Inferred inline helpers; the names are ours. In dungeons the party member walks the beacon
 // route until it is close to the leader, and only follows once a path to the leader exists.
 static inline void FollowLeaderInDungeon(ccAI* ai)
