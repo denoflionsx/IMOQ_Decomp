@@ -3824,6 +3824,27 @@ simplified ahead of the target pointer; the pointer then drops below the
 register limit in the first pass and `this` is colored before it. The accessor
 names are ours and follow the matched siblings' `TypeOf` and `MaxHPOf`.
 
+### Game control thread
+
+`ccThGameCtrl`'s retail records were the guide. `cmnd`, `pl`, both `ch` locals,
+`tscbG` and `con` are located `v0` while their values live in saved registers,
+which is the mark of a value handed over by an inline: `LeaderOf(&ccPartyManager)`,
+`SpcChar(i)`, a thread start that also clears `param[0]`, and the
+sleep/paralysis/confusion/charm test taking `con = &cmnd->condition` as its
+argument (which also puts the first OR's operands in source order). With the
+thread start inline, `i` is colored ahead of the thread pointer as in retail.
+
+A store that loads its base pointer before the constant is a setter inline with
+the value first (`SetForbid(1, ccMenu)`, `SetStatus(6, game)`), and a float
+argument loaded ahead of the integer arguments is an accessor
+(`InBattleDist(game)`). Reads and writes of `saveData->mapMode[n]` go through
+accessors on both sides, which loads the base before the far offset.
+
+`slti at, x, 13; bnez at` is `x <= 12`; `x < 13` branching on true computes the
+flag into `v0`. `beq body; b top` at the loop's end is a one-case `switch` on the
+menu type, held in the `ct` local that retail records after the command block.
+Retail also records `an` first in that block; its use is not recovered.
+
 ### Entry controller teardown
 
 `ccThEntryCtrlDelete` tests the controller pointer before deleting it; retail
