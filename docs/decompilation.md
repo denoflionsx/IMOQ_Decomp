@@ -3052,8 +3052,7 @@ again into values that were discarded. Retail's debug records list float
 two members into them after both stores is exact in the compiler-only and
 placeholder objects with identical debug records; so are the forms that scale
 or subtract the values first, so the discarded expression cannot be recovered.
-The draft stays guarded with the reads labeled until that reconstruction is
-accepted.
+The function is linked with the two reads labeled `FAKEMATCH`.
 
 A debug record that gives a local register 2 does not mean `$v0`. `this` has
 it in leaf methods where the pointer never leaves `$a0`, and so do locals whose
