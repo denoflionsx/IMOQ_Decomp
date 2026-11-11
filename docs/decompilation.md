@@ -3297,9 +3297,30 @@ before them (`Func_str0150`, `Func_str0110`) linked.
 blur calls are right and the fifth needs its `0.0f` node nonzero. That node
 sits 0x28b8 bytes into the function's parse, and when the function starts the
 arena holds leftovers only up to 0x2f00 from its base: everything beyond is
-memory no earlier function of the unit has written, because `Func_str0130`
-ahead of it is still an assembly placeholder. No spelling inside the function
-can supply a byte there, so it waits for `Func_str0130`.
+memory no earlier function of the unit has written. The function compiles
+before `Func_str0130`; the earlier writer it lacks is `Func_str9000`, the only
+draft ahead of it. With that draft compiled, leftovers reach the end of the
+first block and shifts that fit exist, so it waits for `Func_str9000`. In each
+blur pair the order is wrong only when the `1.0x` node's byte is zero and the
+`0.0f` node's is nonzero. The fifth pair needs exactly that state, and the
+other four must avoid it.
+
+`Func_str0130` is exact when its frame calls' bytes are forced. The first call
+needs the `48.0f` and `288.0f` nodes nonzero and the rest zero. The reset
+call needs `384.0f` zero and the second `1.0f` nonzero. Its first call is the
+function's first parse, so its bytes are what `Func_str0120`'s opening
+statements left behind. Of the spellings that keep `Func_str0120` exact,
+`SetEffLayerView` gives one pattern for the first call's bytes and the test
+written out as `if (strEffLayer != 0)` gives another. Neither is the one
+retail needs. The function's own prefix (initialized declarations) moves
+nothing, while `tscb->param[0]` and `ccLayer::SetFrame` change the code.
+
+`Func_str9000`'s `BossSkillName` constructor loads the table address into
+`$s3` before the `game` test only when the pointer is copied to a local in the
+constructor. The address argument is otherwise substituted at each use. That
+removes most of the linked difference, but parsing the changed constructor
+moves `Func_str0120`'s blur order, so the draft keeps the plain parameter until
+the branch layout below is solved.
 The scene wrappers share particle, noise, blur, shade, fade, and reversal controls.
 Their inferred inline APIs, including `ccObjPartCreate0580::Create`, retain the
 native layouts; names absent from the retail records are ours.
@@ -3432,10 +3453,12 @@ note loop without `!= 0`, and `str0250` keeps the default spellings. `str0250`'s
 inner note `switch` has only cases 1 through 4 and 6, which retail compiles
 as a compare chain rather than a table, and like `str0570` it clears the blur
 wrapper after the main loop. `str9000`'s
-`BossSkillName` constructor keeps the table pointer in a local, as retail's
+`BossSkillName` constructor needs the table pointer in a local, as retail's
 saved register shows, but retail places the null-initializing block directly
-after the `game` test and branches back into it from the status tests; no
-structured spelling reproduces that layout yet.
+after the `game` test and branches back into it from the status tests. No
+structured spelling reproduces that layout yet. Tried: `else if` chains
+(MWCC does not merge the two null blocks), a nested test with `return`, a
+`switch` on the status, conditional expressions, and inline predicates.
 
 `str8800` dispatches its notes through a
 `switch` whose `default` arm precedes `case 999`; retail aligns the default
