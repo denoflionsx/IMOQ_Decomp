@@ -601,7 +601,12 @@ drafts left.
 Boss05 copies the complete `ccCharParamElement` in `CalcRealEx`; assigning its
 three members separately changes the copy loops. Its inferred screen dimensions,
 slowdown constant, and brother-direction accessor preserve argument order in five
-recovered functions. `SendMessage` and the brother's `OnThinkTornade` remain guarded.
+recovered functions. The brother's `OnThinkTornade` reads its angle through the
+inferred `TornadeAngleOf` reference accessor. This keeps the rotation call's
+large-offset load in its argument expression instead of sharing an address
+temporary with the later angle store. A value-returning accessor loads the angle
+ahead of the matrix arguments. Both compiler-only and placeholder bodies match;
+`SendMessage` remains guarded.
 
 Fellow's inferred `HPOf`, `SPOf`, parameter, condition, maximum-value, person,
 and character-ID accessors preserve the saved-register allocation in `Influence`.

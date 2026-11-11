@@ -2106,7 +2106,12 @@ void ccBoss05Brother::OnThinkEpitaphWave()
     }
 }
 
-#ifdef NON_MATCHING
+// Inferred accessor; the name is ours.
+static inline float& TornadeAngleOf(ccBoss05Brother* brother)
+{
+    return brother->m_fRad;
+}
+
 // Fades out and back in, then spins around the boss with increasing speed.
 void ccBoss05Brother::OnThinkTornade()
 {
@@ -2165,7 +2170,7 @@ void ccBoss05Brother::OnThinkTornade()
             float rad;
 
             sceVu0UnitMatrix(mat);
-            sceVu0RotMatrixZ(mat, mat, m_fRad);
+            sceVu0RotMatrixZ(mat, mat, TornadeAngleOf(this));
             sceVu0ApplyMatrix(m_posB, mat, m_posB);
             rad = m_fRadSpd;
             if (rad < -3.1415927f) {
@@ -2225,9 +2230,6 @@ void ccBoss05Brother::OnThinkTornade()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/boss05", OnThinkTornade__15ccBoss05BrotherFv);
-#endif
 
 // Like OnThinkEpitaphWave, with afterimages and per-brother wave animations.
 void ccBoss05Brother::OnThinkWave()
