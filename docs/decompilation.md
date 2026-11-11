@@ -3570,14 +3570,13 @@ cinema setup, light destructor, and final-photon draw reproduce all 13 retail
 parameter/local records. The thunder constructor retains the particle setup's
 `ff++, ff` idiom; MWCC passes adjacent force-field addresses in order.
 
-`ccBossEffLight::Draw` is exact as drafted and stays guarded for one statement.
+`ccBossEffLight::Draw` is linked with one statement labeled `FAKEMATCH`.
 In cases 1 and 2 retail loads `CamRot[2]` and stores it back right after
 `cameraGetRot`, where case 0 has `Enyfloat = CamRot[2];`. `+= 0.0f`, `-= 0.0f`,
 `*= 1.0f`, `/= 1.0f` and `+= 0` fold away and widening through `double` adds
 conversions; only a copy of the element to itself, in any spelling, emits the
 pair. The likeliest origin is case 0's line with `Enyfloat` replaced, as it is
-throughout case 1; the draft keeps it labeled `FAKEMATCH` until that is
-accepted.
+throughout case 1; the label stays on the statement.
 
 `ccBossEffTeraLaser::Draw` differed only in float-argument order; even its extra
 saved `$f21` came from `4.0f` being evaluated ahead of the `ccRandF` argument.
