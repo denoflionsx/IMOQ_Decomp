@@ -1,5 +1,7 @@
 #include "include_asm.h"
 
+#include "source/effect2.h"
+
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", effElementGeneratorTbl);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", effElementFFTbl);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit1326_5ED510);
@@ -91,7 +93,10 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__25ccTreeUpheavalMngrEl
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Level3__25ccTreeUpheavalMngrElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Level4__25ccTreeUpheavalMngrElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _EntryLevel4__25ccTreeUpheavalMngrElementFi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _SetupLevel3__25ccTreeUpheavalMngrElementFv);
+// Level 3 needs no extra setup.
+void ccTreeUpheavalMngrElement::_SetupLevel3()
+{
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3289);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _SetupLevel4__25ccTreeUpheavalMngrElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__25ccSoilUpheavalMngrElementFv);

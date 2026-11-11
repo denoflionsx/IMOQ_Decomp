@@ -1,0 +1,165 @@
+#ifndef EFFECT2_H
+#define EFFECT2_H
+
+#include "libvu0.h"
+#include "system/libcc3d_eff.h"
+
+class ccAnm;
+class ccChar;
+class ccClump;
+class ccParticleGenerator;
+class ccSkill;
+class ccStream;
+
+// Fade, scale and movement animation shared by every skill effect element.
+class ccAnimateObject {
+public:
+    /* 0x00 */ float m_startFade;
+    /* 0x04 */ float m_endFade;
+    /* 0x08 */ float m_fadeSpd;
+    /* 0x0C */ float m_fadeAccel;
+    /* 0x10 */ int m_fadeFlag;
+    /* 0x20 */ sceVu0FVECTOR m_startScale;
+    /* 0x30 */ sceVu0FVECTOR m_endScale;
+    /* 0x40 */ sceVu0FVECTOR m_scaleSpd;
+    /* 0x50 */ sceVu0FVECTOR m_scaleAccel;
+    /* 0x60 */ int m_scaleFlag;
+    /* 0x70 */ sceVu0FVECTOR m_accel;
+    /* 0x80 */ sceVu0FVECTOR m_startSpeed;
+    /* 0x90 */ sceVu0FVECTOR m_endSpeed;
+    /* 0xA0 */ int m_posFlag;
+    /* 0xA4 */ int m_accelFlag;
+    /* 0xB0 */ sceVu0FVECTOR m_pos;
+    /* 0xC0 */ sceVu0FVECTOR m_dirc;
+    /* 0xD0 */ sceVu0FVECTOR m_offset;
+    /* 0xE0 */ sceVu0FVECTOR m_speed;
+    /* 0xF0 */ sceVu0FVECTOR m_sp;
+    /* 0x100 */ sceVu0FVECTOR m_ep;
+    /* 0x110 */ sceVu0FVECTOR m_scale;
+    /* 0x120 */ float m_transparency;
+
+    void SetFade(float s, float e, float t);
+    void SetScaleAnm(float s, float e, float t);
+    void AnimateFade();
+}; /* size 0x130 */
+typedef char check_size_ccAnimateObject[sizeof(ccAnimateObject) == 0x130 ? 1 : -1];
+
+class ccEffectElement : public ccAnimateObject {
+public:
+    /* 0x130 */ ccSkill* m_skillPtr;
+    /* 0x134 */ ccChar* m_target;
+    /* 0x138 */ int m_level;
+    /* 0x13C */ int m_endFlag;
+    /* 0x140 */ int m_delFlag;
+    /* 0x144 */ int m_life;
+    /* 0x148 */ int m_attr;
+    /* 0x14C */ int m_count;
+    /* 0x150 */ int m_proccess;
+    /* 0x154 */ int m_status[4];
+    /* 0x164 */ int m_interval;
+    /* 0x170 */ sceVu0FVECTOR m_accel;
+    /* 0x180 */ float (*m_syncPos)[4];
+    /* 0x184 */ float (*m_syncDirc)[4];
+
+    virtual void Main();
+    virtual ~ccEffectElement();
+}; /* size 0x190 */
+typedef char check_size_ccEffectElement[sizeof(ccEffectElement) == 0x190 ? 1 : -1];
+
+// Owns every live effect element and runs them each frame.
+class ccEffectElementManager {
+public:
+    /* 0x000 */ ccEffectElement* m_effTbl[1024];
+
+    static ccEffectElementManager* m_instance;
+
+    ccEffectElementManager();
+    ~ccEffectElementManager();
+    void Main();
+}; /* size 0x1000 */
+typedef char check_size_ccEffectElementManager[sizeof(ccEffectElementManager) == 0x1000 ? 1 : -1];
+
+// An element that draws itself after it moves.
+class ccDrawElement : public ccEffectElement {
+public:
+    void Main();
+    ~ccDrawElement();
+    virtual void Draw();
+}; /* size 0x190 */
+typedef char check_size_ccDrawElement[sizeof(ccDrawElement) == 0x190 ? 1 : -1];
+
+// An element that runs a list of draw elements.
+class ccMoveElement : public ccEffectElement {
+public:
+    /* 0x190 */ ccDrawElement* m_drawElmTbl[256];
+    /* 0x590 */ int m_elmNum;
+
+    ~ccMoveElement();
+
+    void Main()
+    {
+    }
+}; /* size 0x5A0 */
+typedef char check_size_ccMoveElement[sizeof(ccMoveElement) == 0x5A0 ? 1 : -1];
+
+class ccLightBallElement : public ccDrawElement {
+public:
+    /* 0x190 */ ccParticleGenerator* m_gpBall;
+    /* 0x194 */ ccClump* m_cmpBall;
+
+    ~ccLightBallElement();
+
+    void Draw()
+    {
+    }
+}; /* size 0x1A0 */
+typedef char check_size_ccLightBallElement[sizeof(ccLightBallElement) == 0x1A0 ? 1 : -1];
+
+class ENERGY_T;
+
+class ccEnergyGrowElement : public ccDrawElement {
+public:
+    /* 0x190 */ ccEff m_energy;
+    /* 0x200 */ ENERGY_T* m_energyTbl;
+    /* 0x204 */ int m_tblNum;
+    /* 0x208 */ int m_genV;
+    /* 0x20C */ int m_genA;
+    /* 0x210 */ float m_genRnd;
+    /* 0x214 */ float m_movV;
+    /* 0x218 */ float m_movA;
+    /* 0x21C */ float m_movMax;
+    /* 0x220 */ float m_movRnd;
+    /* 0x224 */ float m_radius;
+    /* 0x228 */ float m_radV;
+    /* 0x22C */ float m_radMax;
+    /* 0x230 */ float m_radRnd;
+    /* 0x234 */ float m_fadeIn;
+    /* 0x238 */ float m_noFade;
+    /* 0x23C */ float m_fadeOut;
+    /* 0x240 */ float m_fadeRnd;
+
+    ~ccEnergyGrowElement();
+
+    void Main()
+    {
+        Draw();
+    }
+}; /* size 0x250 */
+typedef char check_size_ccEnergyGrowElement[sizeof(ccEnergyGrowElement) == 0x250 ? 1 : -1];
+
+class ccTreeUpheavalMngrElement : public ccMoveElement {
+public:
+    /* 0x5A0 */ ccSkill* m_skillPtr;
+    /* 0x5A4 */ ccClump* m_bigTree;
+    /* 0x5B0 */ sceVu0FVECTOR m_treeOffset;
+    /* 0x5C0 */ ccAnm* m_anmRoots;
+    /* 0x5D0 */ ccAnimateObject m_treeAnimate;
+    /* 0x700 */ ccParticleGenerator* m_gpLeaf;
+    /* 0x710 */ sceVu0FVECTOR m_tPos;
+
+    ~ccTreeUpheavalMngrElement();
+    void _SetupLevel3();
+}; /* size 0x720 */
+typedef char check_size_ccTreeUpheavalMngrElement[sizeof(ccTreeUpheavalMngrElement) == 0x720 ? 1 : -1];
+
+#endif
