@@ -4327,9 +4327,16 @@ after the first call, which gives the parameter its own register for `tsm` to
 merge into, and the parameter reads are handovers: one accessor over the
 untyped block, `ThreadParam(data, n)`, reproduces all of it (any single later
 read of `data` moves the registers). The layer test is `flipFlag > 0 ? 0 : 1`.
-Left besides the buffers: the first inlined `ccEntryChangeCLUT` has its clump
-and stream in `s2`/`s5` (retail `s5`/`s2`) with the two spill slots numbered
-the other way, and one `anm[6]` address is formed a row late.
+The two `anm[6]` chunk lookups go through a `GetChunk(ccs, name)` inline like
+`enemy.cpp`'s, which forms the name address before the stream argument as
+retail does; the `CMP_trall` and boss-name lookups stay direct calls. Left
+besides the buffers: the first inlined `ccEntryChangeCLUT` has its clump and
+stream in `s2`/`s5` (retail `s5`/`s2`) with the two spill slots numbered the
+other way. Declaring `mater` before `cp` in `ccEntryChangeCLUT` fixes the `cp`
+slot here but breaks that function's own match. A char array declared
+`__attribute__((aligned(4)))` is laid out with the small objects, which puts
+`cname` above the inlined buffer as in retail, so retail's caller arrays
+behave like small objects; no plausible spelling has been found for that.
 
 ### Event manager integration
 

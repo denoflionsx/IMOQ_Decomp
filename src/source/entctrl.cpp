@@ -1677,6 +1677,12 @@ static inline int ThreadParam(void* data, int i)
     return ((ccTscb*)data)->param[i];
 }
 
+// Inferred inline API; the name is ours. enemy.cpp loads its animation chunks the same way.
+inline void* GetChunk(ccStream* s, char* name)
+{
+    return s->GetChunkAdrsF(name, 0);
+}
+
 // Left: the first inlined CLUT change swaps its clump and stream registers and spill slots, and retail places
 // ccGetNameBossAnm's inlined buffer below cname.
 #pragma push
@@ -1729,7 +1735,7 @@ void ccThDrainEnemy(void* data)
     ccEntryChangeCLUT(ent1, wk->cmp1);
     wk->anm1 = new ccAnm;
     wk->anm1->ApplyClump(wk->cmp1, ccs1);
-    wk->anm1->SetAnm((ccAnmChunk*)ccs1->GetChunkAdrsF(ent1->anm[6], 0), 0);
+    wk->anm1->SetAnm((ccAnmChunk*)GetChunk(ccs1, ent1->anm[6]), 0);
     wk->anm1->AnimateForward();
     wk->anm1->SetShadowSw(0);
     if (wk->eflag) {
@@ -1745,7 +1751,7 @@ void ccThDrainEnemy(void* data)
     ccEntryChangeCLUT(entd, wk->cmpd);
     wk->anmd = new ccAnm;
     wk->anmd->ApplyClump(wk->cmpd, ccsd);
-    wk->anmd->SetAnm((ccAnmChunk*)ccsd->GetChunkAdrsF(entd->anm[6], 0), 0);
+    wk->anmd->SetAnm((ccAnmChunk*)GetChunk(ccsd, entd->anm[6]), 0);
     wk->anmd->AnimateForward();
     wk->anmd->SetShadowSw(0);
     strmccs = (ccStream*)ThreadParam(data, 2);
