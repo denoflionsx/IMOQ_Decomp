@@ -784,7 +784,54 @@ ccMagicCircleElement::~ccMagicCircleElement()
 {
     delete m_cmpCircle;
 }
+#ifdef NON_MATCHING
+// Only the fade half's float registers differ.
+// Grows and fades toward their limits, counting each finished ramp in m_status.
+void ccMagicCircleElement::Draw()
+{
+    ccClump* cmp = m_cmpCircle;
+
+    cmp->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
+    cmp->SetTransparency(m_transparency);
+    cmp->Draw();
+    if (m_scaleSpd != 0.0f) {
+        float s = m_scale[0] + m_scaleSpd;
+
+        if (m_scaleSpd > 0.0f) {
+            if (s >= m_scaleLimit) {
+                s = m_scaleLimit;
+                m_scaleSpd = 0.0f;
+                m_status[1]++;
+            }
+        }
+        else if (s <= m_scaleLimit) {
+            s = m_scaleLimit;
+            m_scaleSpd = 0.0f;
+            m_status[1]++;
+        }
+        m_scale[0] = m_scale[1] = m_scale[2] = s;
+    }
+    if (m_fadeSpd != 0.0f) {
+        float t = m_transparency + m_fadeSpd;
+
+        if (m_fadeSpd > 0.0f) {
+            if (t >= m_fadeLimit) {
+                t = m_fadeLimit;
+                m_fadeSpd = 0.0f;
+                m_status[0]++;
+            }
+        }
+        else if (t <= m_fadeLimit) {
+            t = m_fadeLimit;
+            m_fadeSpd = 0.0f;
+            m_status[0]++;
+        }
+        m_transparency = t;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__20ccMagicCircleElementFv);
+#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__18ccLightBallElementFv);
 #ifdef NON_MATCHING
 // Only register coloring around the generator setup differs.
