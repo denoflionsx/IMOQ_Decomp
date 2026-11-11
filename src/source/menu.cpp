@@ -33,6 +33,7 @@
 #include "source/sndlib.h"
 #include "source/spcchar.h"
 #include "source/stream.h"
+#include "source/uprollstr.h"
 #include "source/world_man.h"
 #include "source/menuwin.h"
 #include "source/message.h"
@@ -46,6 +47,8 @@
 #include "system/syslayer.h"
 #include "system/system.h"
 #include "system/thread.h"
+
+extern ccSprite* menuWin;
 
 class ccStrParty {
 public:
@@ -73,7 +76,8 @@ public:
     /* 0x80 */ ccAnm* backAnm;
     /* 0x84 */ ccAnm* crystalAnm;
     /* 0x88 */ ccAnm* frameAnm;
-    /* 0x8C */ ccSprite* hackMask;
+    /* 0x8C */ ccAnm* compAnm;
+    /* 0x90 */ ccSprite* hackMask;
 
     ccHackMenu(ccStream* c);
     void Draw();
@@ -856,7 +860,41 @@ static void ccThMenuDeleteInstant(void* m)
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1097_6E0158);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1098_6E0168);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", __ct__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", __dt__10ccMenuCtrlFv);
+ccMenuCtrl::~ccMenuCtrl()
+{
+    ccDamUprStr::ResetAll();
+    delete ccMsg;
+    delete ccChat;
+    delete menuNoiz;
+    delete menuMask;
+    delete menuDrain;
+    delete menuProtect;
+    delete menuBg;
+    delete itemIcon;
+    delete conIcon;
+    delete menuIcon;
+    for (int i = 0; i < 3; i++) {
+        delete menuFace[i];
+    }
+    delete menuFace[3];
+    delete menuFade;
+    delete flyFont;
+    delete menuFont;
+    for (int i = 0; i < 8; i++) {
+        delete settingKanji[i];
+    }
+    delete nameKanjiPr;
+    delete nameKanji;
+    delete menuKanjiPr;
+    delete menuKanji;
+    delete targetCursol;
+    delete eneLife;
+    delete menuWindowA;
+    delete menuWindowPr;
+    delete menuWindow;
+    delete menuWin;
+    delete menuLayer;
+}
 // Each element's data starts with the list's display count and position.
 void ccMenuCtrl::InitMenuList()
 {
