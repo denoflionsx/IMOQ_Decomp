@@ -1491,16 +1491,16 @@ attributes keep this older GCC profile from emitting the buffers as COMMON
 or zero-filled initialized data.
 
 
-`sdk/sceDevVu0CheckBusy.c` is an unlinked EE GCC 2.9 draft of the thirteen
-VU0 control functions. Typed m2c recovers the state switch and condition-record
-fields; local COP2 accessors restore instructions unsupported by m2c. The getter
-leaves the vector-register area unchanged, while the setter loads all 32 vector
-registers before restoring the control and integer registers. The inferred
-record type has a 16-byte-aligned vector area, six control words at `0x200`, and
-16 halfwords at `0x218`. Ten functions match exactly; `Pause` also agrees except
-for its generated jump-table relocation name. The getter/setter retain register
-allocation differences, including the setter's second saved base pointer. YAML
-remains assembly, and this draft earns no linked source credit.
+`sdk/sceDevVu0CheckBusy.c` restores the thirteen VU0 control functions with
+EE GCC 2.9. Local COP2 accessors implement the control-register operations.
+The condition getter leaves the vector-register area unchanged; its distinct
+COP2 reads share one C temporary. The setter keeps a separate vector-area
+pointer and restores each vector register through its own load primitive before
+writing the control and integer registers through a shared temporary. This
+preserves both saved base pointers without binding C locals to hardware registers.
+The inferred condition record has a 16-byte-aligned vector area, six control
+words at `0x200`, and 16 halfwords at `0x218`. The pause switch owns its compiled
+jump table in rodata. No assembly fallbacks remain.
 
 
 `sdk/setD3_CHCR.c` restores five IPU DMA-control functions with EE GCC 2.9.
