@@ -26,7 +26,7 @@ public:
     /* 0x00 bit 0 */ signed int style : 3;
     /* 0x00 bit 3 */ unsigned char distSW : 1;
     /* 0x00 bit 4 */ unsigned char dispSW : 1;
-    /* 0x00 bit 5 */ unsigned char endFlag : 1;
+    /* 0x00 bit 5 */ bool endFlag : 1;
     /* 0x00 bit 6 */ unsigned char killFlag : 1;
     /* 0x00 bit 7 */ unsigned char syncFlag : 1;
     /* 0x01 bit 0 */ signed int fadeFlag : 4;
@@ -1775,7 +1775,6 @@ INCLUDE_ASM("asm/main/nonmatchings/source/particle", Setup__10ccParticleFP19ccPa
 #endif
 
 // Updates one particle: fades, force fields, motion, camera culling, and drawing.
-#ifdef NON_MATCHING
 void ccParticle::Main()
 {
     class S {
@@ -1785,11 +1784,14 @@ void ccParticle::Main()
         /* 0x14 */ float tRate;
         /* 0x20 */ sceVu0FVECTOR camPos;
     };
+    S* s;
     ccEff* tex = 0;
     ccClump* clump = 0;
     ccAnm* anm = 0;
+    float NO_DISP_FC = 7000.0f;
+    float RANGE_T = 2000.0f;
+    float DISP_FC = 5000.0f;
     int i;
-    S* s;
 
     if (killFlag) {
         if (gene->killFlag == 2) {
@@ -1824,8 +1826,7 @@ void ccParticle::Main()
         pChar = 0;
         return;
     }
-    s = (S*)ccSys->spadAdrs;
-    ccSys->spadAdrs += sizeof(S);
+    s = (S*)ccSpadAlloc(sizeof(S));
     switch (style) {
     case 0:
         tex = (ccEff*)pChar;
@@ -1866,8 +1867,8 @@ void ccParticle::Main()
         if (distSW) {
             sceVu0SubVector(s->camPos, s->camPos, tex->pos);
             s->dist = sqrtf(sceVu0InnerProduct(s->camPos, s->camPos));
-            if (s->dist < 7000.0f) {
-                s->tRate = (5000.0f - s->dist) / 2000.0f;
+            if (s->dist < NO_DISP_FC) {
+                s->tRate = (DISP_FC - s->dist) / RANGE_T;
                 if (s->tRate < 0.0f) {
                     s->tRate = 0.0f;
                 }
@@ -1908,8 +1909,8 @@ void ccParticle::Main()
         if (distSW) {
             sceVu0SubVector(s->camPos, s->camPos, s->tt);
             s->dist = sqrtf(sceVu0InnerProduct(s->camPos, s->camPos));
-            if (s->dist < 7000.0f) {
-                s->tRate = (5000.0f - s->dist) / 2000.0f;
+            if (s->dist < NO_DISP_FC) {
+                s->tRate = (DISP_FC - s->dist) / RANGE_T;
                 if (s->tRate < 0.0f) {
                     s->tRate = 0.0f;
                 }
@@ -1953,8 +1954,8 @@ void ccParticle::Main()
         if (distSW) {
             sceVu0SubVector(s->camPos, s->camPos, s->tt);
             s->dist = sqrtf(sceVu0InnerProduct(s->camPos, s->camPos));
-            if (s->dist < 7000.0f) {
-                s->tRate = (5000.0f - s->dist) / 2000.0f;
+            if (s->dist < NO_DISP_FC) {
+                s->tRate = (DISP_FC - s->dist) / RANGE_T;
                 if (s->tRate < 0.0f) {
                     s->tRate = 0.0f;
                 }
@@ -2021,13 +2022,8 @@ void ccParticle::Main()
     cnt++;
     ccSys->spadAdrs = (unsigned int)s;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", Main__10ccParticleFv);
-#endif
-
 
 // Updates one streamed-demo particle: fades, force fields, motion, and drawing.
-#ifdef NON_MATCHING
 void ccParticle::MainStr()
 {
     class S {
@@ -2037,11 +2033,14 @@ void ccParticle::MainStr()
         /* 0x14 */ float tRate;
         /* 0x20 */ sceVu0FVECTOR camPos;
     };
+    S* s;
     ccEff* tex = 0;
     ccClump* clump = 0;
     ccAnm* anm = 0;
+    float NO_DISP_FC = 7000.0f;
+    float RANGE_T = 2000.0f;
+    float DISP_FC = 5000.0f;
     int i;
-    S* s;
 
     if (strEffectStopFlag && strFlag) {
         return;
@@ -2079,8 +2078,7 @@ void ccParticle::MainStr()
         pChar = 0;
         return;
     }
-    s = (S*)ccSys->spadAdrs;
-    ccSys->spadAdrs += sizeof(S);
+    s = (S*)ccSpadAlloc(sizeof(S));
     switch (style) {
     case 0:
         tex = (ccEff*)pChar;
@@ -2183,9 +2181,6 @@ void ccParticle::MainStr()
     cnt++;
     ccSys->spadAdrs = (unsigned int)s;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/particle", MainStr__10ccParticleFv);
-#endif
 
 ccParticleCtrl::ccParticleCtrl(int strFlag)
 {

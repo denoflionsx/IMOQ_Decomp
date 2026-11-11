@@ -5046,3 +5046,4 @@ func_5A0890	ccSpcConditionEffectOFF__Fv
 func_5C8800	CloseDoor2__7DUNGEONFii
 func_5C8820	OpenDoor__7DUNGEONFii
 func_5C8F50	CloseDoor__7DUNGEONFii
+func_59B9C0	ccTransPosFW2LW__FPfPf

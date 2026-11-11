@@ -868,9 +868,11 @@ temporaries near `fptosi` calls avoid `a1`: `ccParticleForceField::Calc`'s jump 
 base, `Generate`'s cached `param`, and `Main`'s `killFlag`/`gLife` each move one
 register higher than retail.
 
-`ccParticle::Main` and `MainStr` remain guarded: their animation completion
-conversion still differs without a redundant comparison. `Calc` preserves the
-recorded `ff` total, `nf` remainder, and discarded `rr` result.
+MWCC records `bool` and `unsigned char` bitfields with the same DWARF type.
+`ccParticle::endFlag` needs Boolean conversion; `bool` preserves its layout and
+reproduces animation completion without an extra comparison. The distance locals
+and `ccSpadAlloc` also reproduce both routines' retail local records. `Calc` keeps
+the recorded `ff` total, `nf` remainder, and discarded `rr` result.
 
 Preserve the local scope supported by retail evidence.
 
@@ -3150,8 +3152,19 @@ overwriting the start of the adjacent fountain records.
 ### Boss effect integration
 
 `source/bosseff.cpp` reconstructs all 214 native bodies. Its partial integration
-links 209 compiler-exact functions and retains 5 guarded drafts. Both the raw
+links 210 compiler-exact functions and retains 4 guarded drafts. Both the raw
 compiler comparison and the mwccgap placeholder compilation preserve the matches.
+
+`ccBossEffCinemaFade::Init` sets its frame through `ccLayer::SetFrame` at the
+call site. An inferred file-local helper holding the constants compiled the
+same instructions in a different order: its float nodes are created when the
+helper is parsed, near the start of the arena, where the nearest position with
+the bytes retail needs (second `0.0f` and second `1.0f` nonzero, the rest zero)
+is 0x5a8 further on. At the call site the nodes sit 0xa80 further and one
+`this->` (-0x10) reaches a fitting position; it is written on the layer store.
+The bare `m_layer->view->SetFrame` loads the view before the constants and
+does not match under any bytes. The method is the one described for the event
+manager's `DispInfo`.
 The 72-entry cinema-name table and its strings are source-owned with relocatable
 pointers. Cinema setup also owns its three field-specific CCS names. The remaining
 initializer tables and most strings use assembly fallbacks, with explicit byte
@@ -3650,9 +3663,32 @@ shares. `ccRegisterEnemyList` declares its locals in the recorded order.
 
 `source/evmng.cpp` reconstructs all 51 native bodies, including the event
 condition reader and the 166-command execution loop. Its partial integration
-links 46 compiler-exact functions and retains 5 guarded
+links 47 compiler-exact functions and retains 4 guarded
 drafts. Compiler-only and mwccgap placeholder comparisons independently
 preserve the selected matches. The linked main image also matches retail.
+
+`DispInfo` differed only in the order of its frame arguments, which follows
+the uninitialized call byte of each float-constant node. Forcing two bytes
+under the debugger gave retail, so the source was right and only the nodes'
+arena position was not. Retail needs the second `0.0f` and the `0.85714287f`
+nodes nonzero and the other six zero. The method that found the position:
+
+- Trace the eight nodes, then test each candidate spelling with the wanted
+  bytes forced; a spelling that still scores zero is neutral for everything
+  but the order.
+- Measure each neutral spelling's shift from the node addresses. Here an
+  assignment inside the condition moves the nodes by -0x80, `== 0` for `!` by
+  +0x30, `ccLayer::SetFrame` for the file's helper by +0x48, the bare
+  `view->SetFrame` by +0x118 and `game->status` for the accessor by -0x1a0.
+  Integer or double literals for the arguments move nothing and take the same
+  bytes.
+- Dump the arena at the first node of the most negative variant. A bump arena
+  only writes below its pointer, so that one dump gives the bytes at every
+  higher position; list the shifts whose bytes fit.
+
+One reachable shift fitted, -0xd0: both assignments written inside their
+conditions and the first wait loop testing `== 0`. The second loop keeps `!`;
+with both changed the nodes land 0x30 further and the order is wrong again.
 
 `DelAreaCode` tests each entry through the array and takes `ent` only inside
 the match block. The optimizer does not unify an explicitly taken address with
