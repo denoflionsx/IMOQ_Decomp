@@ -1,3 +1,4 @@
+#define CCCLUMP_DEFAULT_CTOR
 #define CCCLUMP_STREAM_CTOR
 #include "include_asm.h"
 
@@ -6,6 +7,7 @@
 #include "source/effect2.h"
 #include "source/particle.h"
 #include "source/sndlib.h"
+#include "stdlib.h"
 #include "source/calc.h"
 #include "system/libcc3d.h"
 #include "system/libcc3d_clump.h"
@@ -28,43 +30,6 @@ static inline void SetFrameMatrix(ccCoord* c, sceVu0FMATRIX m)
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", effElementGeneratorTbl);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", effElementFFTbl);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit1326_5ED510);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit1343_5ED520);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit1351_5ED530);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit1506_5ED540);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit1566_5ED550);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit1665_5ED560);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit1732_5ED570);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit2498);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit2703);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3197);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3472);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3524_5ED5F0);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3643);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3811);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3928);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit4191);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit4381);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit4522);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit4839);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5114);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5409);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5604);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5749);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5984);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6412);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6522);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6628);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6762);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6767);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6880);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7533);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7534);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7559);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7602);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7603);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7633);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7852);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", ccElementShock__FPfi);
 ccEffectElementManager::ccEffectElementManager()
 {
@@ -208,6 +173,9 @@ void ccAnimateObject::SetScaleAnm(float* s, float* e, float t)
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", AnimateScale__15ccAnimateObjectFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", AnimateSpeed__15ccAnimateObjectFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", AnimatePos__15ccAnimateObjectFv);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit1326_5ED510);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit1343_5ED520);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit1351_5ED530);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__13ccFallElementFP7ccSkillii);
 ccMoveElement::~ccMoveElement()
 {
@@ -222,6 +190,7 @@ ccFallElement::~ccFallElement()
 ccDrawElement::~ccDrawElement()
 {
 }
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit1506_5ED540);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__13ccFallElementFv);
 // Counts down the element's life, then draws it.
 void ccDrawElement::Main()
@@ -234,10 +203,13 @@ void ccDrawElement::Main()
     Draw();
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Shock__13ccFallElementFPf);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit1566_5ED550);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__20ccThunderFallElementFP7ccSkilli);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__20ccThunderFallElementFv);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit1665_5ED560);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__20ccThunderFallElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Shock__20ccThunderFallElementFPf);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit1732_5ED570);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__20ccConvergenceElementFP7ccSkillii);
 ccConvergenceElement::~ccConvergenceElement()
 {
@@ -278,6 +250,7 @@ ccDarkUpheavalMngrElement::~ccDarkUpheavalMngrElement()
 {
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__25ccDarkUpheavalMngrElementFv);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit2498);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Entry__25ccDarkUpheavalMngrElementFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__24ccIceUpheavalMngrElementFP7ccSkilli);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__24ccIceUpheavalMngrElementFv);
@@ -296,6 +269,7 @@ void ccIceUpheavalMngrElement::Main()
         break;
     }
 }
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit2703);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Level3__24ccIceUpheavalMngrElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Level4__24ccIceUpheavalMngrElementFv);
 // Claims cnt free slots among the first elmMax; returns the last one, or -1 when full.
@@ -352,6 +326,7 @@ void ccTreeUpheavalMngrElement::Main()
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Level3__25ccTreeUpheavalMngrElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Level4__25ccTreeUpheavalMngrElementFv);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3197);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _EntryLevel4__25ccTreeUpheavalMngrElementFi);
 // Level 3 needs no extra setup.
 void ccTreeUpheavalMngrElement::_SetupLevel3()
@@ -376,10 +351,13 @@ void ccSoilUpheavalMngrElement::Main()
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Level3__25ccSoilUpheavalMngrElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Level4__25ccSoilUpheavalMngrElementFv);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3472);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Entry__25ccSoilUpheavalMngrElementFi);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3524_5ED5F0);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__19ccFireSummonElementFP7ccSkilli);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__19ccFireSummonElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__19ccFireSummonElementFv);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3643);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__21ccWaterSummonsElementFP7ccSkilli);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__Q221ccWaterSummonsElement9ELEMENT_TFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__Q221ccWaterSummonsElement9ELEMENT_TFv);
@@ -412,11 +390,13 @@ void ccWaterSummonsElement::Level3()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Level3__21ccWaterSummonsElementFv);
 #endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Level4__21ccWaterSummonsElementFv);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3811);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__23ccThunderSummonsElementFP7ccSkilli);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__Q223ccThunderSummonsElement9THUNDER_TFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__Q223ccThunderSummonsElement9THUNDER_TFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__23ccThunderSummonsElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _EntryThunder__23ccThunderSummonsElementFi);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3928);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Init__23ccThunderSummonsElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__23ccThunderSummonsElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__20ccDarkSummonsElementFP7ccSkilli);
@@ -425,20 +405,24 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__Q220ccDarkSummonsEleme
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__Q220ccDarkSummonsElement9ELEMENT_TFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__Q220ccDarkSummonsElement9ELEMENT_TFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__20ccDarkSummonsElementFv);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit4191);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", CalcSplinePoint__20ccDarkSummonsElementFPQ220ccDarkSummonsElement6BALL_T);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__20ccDarkSummonsElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", EntryBall__20ccDarkSummonsElementFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", EntryBat__20ccDarkSummonsElementFv);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit4381);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__20ccSoilSummonsElementFP7ccSkilli);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__Q220ccSoilSummonsElement9ELEMENT_TFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__Q220ccSoilSummonsElement9ELEMENT_TFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__20ccSoilSummonsElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__20ccSoilSummonsElementFv);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit4522);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__20ccTreeSummonsElementFP7ccSkilli);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__Q220ccTreeSummonsElement8NEEDLE_TFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__Q220ccTreeSummonsElement8NEEDLE_TFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__20ccTreeSummonsElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__20ccTreeSummonsElementFv);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit4839);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__22ccGoblinSummonsElementFP7ccSkilli);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__Q222ccGoblinSummonsElement9ELEMENT_TFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__Q222ccGoblinSummonsElement9ELEMENT_TFv);
@@ -447,6 +431,7 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__Q222ccGoblinSummonsEle
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__22ccGoblinSummonsElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__22ccGoblinSummonsElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _EntryElement__22ccGoblinSummonsElementFi);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5114);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__20ccMagicCircleElementFi);
 ccMagicCircleElement::~ccMagicCircleElement()
 {
@@ -484,6 +469,7 @@ ccDarkHandElement::~ccDarkHandElement()
     delete m_hand;
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__17ccDarkHandElementFv);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5409);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__17ccDarkBallElementFv);
 ccDarkBallElement::~ccDarkBallElement()
 {
@@ -511,7 +497,14 @@ ccFireElement::~ccFireElement()
     delete m_cmpKasa;
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__13ccFireElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__15ccNeedleElementFv);
+ccNeedleElement::ccNeedleElement()
+{
+    ccStream* ccs = ccStream::GetCCSAdrs("particle");
+    char* tbl[4] = { "CMP_x406a", "CMP_x406b", "CMP_x406c", "CMP_x406e" };
+
+    m_needle = new ccClump;
+    m_needle->Init((ccClumpChunk*)ccs->GetChunkAdrsF(tbl[abs(ccRand() & 3)], 0));
+}
 ccNeedleElement::~ccNeedleElement()
 {
     delete m_needle;
@@ -553,7 +546,13 @@ void ccStarElement::Draw()
     }
     m_dirc[1] = rot;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__13ccRockElementFv);
+ccRockElement::ccRockElement()
+{
+    ccStream* ccs = ccStream::GetCCSAdrs("particle");
+    char* tbl[4] = { "CMP_x102a", "CMP_x102b", "CMP_x102c", "CMP_x102d" };
+
+    m_cmpRock = new ccClump(ccs, tbl[ccRand() & 3]);
+}
 ccRockElement::~ccRockElement()
 {
     delete m_cmpRock;
@@ -602,6 +601,7 @@ void ccDarkElement::Draw()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__16ccThunderElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__16ccThunderElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__16ccThunderElementFv);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5984);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__12ccIceElementFi);
 ccIceElement::~ccIceElement()
 {
@@ -707,14 +707,22 @@ void ccPlasmaBallElement::Draw()
     anm->localtp = m_transparency;
     anm->Draw();
 }
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6412);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__21ccSoilUpheavalElementFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__21ccSoilUpheavalElementFv);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6522);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__21ccTreeUpheavalElementFi);
 ccTreeUpheavalElement::~ccTreeUpheavalElement()
 {
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__21ccTreeUpheavalElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__16ccBlantchElementFv);
+ccBlantchElement::ccBlantchElement()
+{
+    ccStream* ccs = ccStream::GetCCSAdrs("particle");
+    char* tbl[4] = { "CMP_x406a", "CMP_x406b", "CMP_x406c", "CMP_x406e" };
+
+    m_cmpTree = new ccClump(ccs, tbl[abs(ccRand() & 3)]);
+}
 ccBlantchElement::~ccBlantchElement()
 {
     delete m_cmpTree;
@@ -766,6 +774,8 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6763);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6764);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6765_6AC510);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6766);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6762);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6767);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__16ccExplodeElementFi);
 ccExplodeElement::~ccExplodeElement()
 {
@@ -785,6 +795,7 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6876);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6877);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6878);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6879);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6880);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__19ccEnergyGrowElementFPfPfPfPfi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__19ccEnergyGrowElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__19ccEnergyGrowElementFv);
@@ -798,11 +809,18 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__15ccBubbleElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", ccFallElementGenerate__FP7ccSkillii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__16ccTornadeElementFP7ccSkilli);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__16ccTornadeElementFv);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7533);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7534);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7559);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Level3__16ccTornadeElementFv);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7602);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7603);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7633);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Level4__16ccTornadeElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", ccConvergenceElementGenerate__FP7ccSkillii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", effSummonRingElement__FPfPfi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", effEnergyGrow__FPfPfPfPfPfii);
+INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7852);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", effExplode3__FPfPffi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", effThunderShock__FPfi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", ccSummonsElementGenerate__FP7ccSkillii);

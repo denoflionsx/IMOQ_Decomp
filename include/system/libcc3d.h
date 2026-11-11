@@ -108,7 +108,7 @@ public:
     /* 0x98 */ unsigned short objNum;
     /* 0x9A bit 0 */ unsigned short dupObj : 1;
 
-#ifdef BOSSEFF_IMPL
+#if defined(BOSSEFF_IMPL) || defined(CCCLUMP_DEFAULT_CTOR)
     ccClump()
     {
     }
