@@ -616,6 +616,8 @@ typedef char check_size_ccFireElement[sizeof(ccFireElement) == 0x1B0 ? 1 : -1];
 int ccCheckParticleGenerator(ccParticleGenerator* gp);
 int ccCheckObjectSize(ccChar* tptr);
 ccEffectElement* effResistantShield(ccChar* ch, int type, float* scale);
+ccEffect* effUpheavalFragment(float* p, float* r, float v, int n, int atr);
+ccEffect* effUpheavalFlash(float* p, float* r, float v, int n, int atr);
 ccEffect* effSmokeRock(float* p, float* r, float v, int n, int c, int life);
 ccEffect* effRadiateSomething(float* p, float* r, float v, int atr, int n);
 ccEffect* effRadiateSomething2(float* p, float* r, float v, int atr, int n);
