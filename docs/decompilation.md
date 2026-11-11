@@ -2227,7 +2227,10 @@ into one. Initializing the scratchpad base before `_ipuSetMPEG1` also preserves
 the native saved register while the scheduler places its load after the call.
 
 Both 64-byte quantizer tables match retail exactly and retain global
-scope. Their data section ends before the following IPU library-info
+scope. The first uses a 64-byte boundary, consistent with the
+[reference DMA table](https://github.com/nathanialf/ico-pc/blob/main/sce/libmpeg/var.c).
+This alignment supplies the gap after the preceding stream table. Their data
+section ends before the following IPU library-info
 record, as the retail ELF section symbols establish; that record remains
 assembly-owned by `sdk/ipu_library_info`. The nine strings
 match all 323 emitted bytes; the native span includes five additional
@@ -2649,13 +2652,13 @@ Existing game callers ignore the
 registration return value. The native registration behavior increments
 the callback count even when replacing an existing entry; it is retained.
 
-EE GCC 2.9 reproduces six routines exactly. PES parsing differs only at
-its two private constants. The 16-byte header-length table is a local
-initialized array, copied from rodata on entry. Ring demux still differs
-in callback-record load/store scheduling. The complete unit remains an
-unlinked draft with no source credit. The 160-byte stream table and the
-emitted parser constants match retail bytes; alignment padding and all
-linked ownership remain with assembly.
+EE GCC 2.9 reproduces all eight routines. The packet's PTS/DTS members use
+EE's 64-bit `long`, matching `sceMpegCbDataStr`. Using `long long` keeps their
+widths but changes alias analysis and callback-record load/store scheduling.
+The 16-byte header-length table remains a local initialized array copied from
+rodata on entry. Compiled data owns the 160-byte stream table, parser initializer,
+and error string, with no assembly fallbacks. The following quantizer table's
+64-byte alignment supplies the native gap after the stream table.
 
 
 `sdk/__kernel_rem_pio2f.c` reconstructs the float large-argument
