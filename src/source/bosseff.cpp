@@ -7407,7 +7407,8 @@ ccBossEffTeraLaser::~ccBossEffTeraLaser()
     delete m_energyGrow;
 }
 
-#ifdef NON_MATCHING
+// The float arguments' order at the EntryFlash and SetScaleAnm calls depends on compiler arena state; `&cp[0]`,
+// `this->m_energyGrow` and the two prefix increments are the spelling that reproduces it. See docs/decompilation.md.
 void ccBossEffTeraLaser::Draw()
 {
     ccClump* cmpLaser;
@@ -7418,13 +7419,13 @@ void ccBossEffTeraLaser::Draw()
     count = m_actCount++;
     switch (m_actProccess) {
     case 0:
-        m_energyGrow->Draw();
+        this->m_energyGrow->Draw();
         if (count >= 170) {
             sceVu0FVECTOR cp;
             sceVu0FVECTOR vp;
             sceVu0FVECTOR posP;
             ccTransPosW2P(posP, m_pos);
-            sceVu0CopyVector(cp, posP);
+            sceVu0CopyVector(&cp[0], posP);
             cp[0] += 200.0f;
             cp[1] -= 2400.0f;
             cp[2] += 30.0f;
@@ -7435,7 +7436,7 @@ void ccBossEffTeraLaser::Draw()
             ccTransPosP2W(vp, vp);
             scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
             m_actCount = 0;
-            m_actProccess++;
+            ++m_actProccess;
         }
         break;
     case 1:
@@ -7512,7 +7513,7 @@ void ccBossEffTeraLaser::Draw()
             int i;
             ccBossEffExplodeCreate(m_targetPos);
             d = 0.0f;
-            for (i = 0; i < 3; i++) {
+            for (i = 0; i < 3; ++i) {
                 d += 2.0943952f;
                 if (d > 3.1415927f) {
                     d -= 6.2831855f;
@@ -7574,9 +7575,6 @@ void ccBossEffTeraLaser::Draw()
         cmpLaser->Draw();
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__18ccBossEffTeraLaserFv);
-#endif
 
 ccBossEffLaserRain2::ccBossEffLaserRain2(float* tpos, float range, float (*posTbl)[4], int posTblNum)
 {
@@ -7737,7 +7735,7 @@ void ccBossEffLaserRain2::_LaserHit(LASER_T* p)
 
     ClearVector(v);
     eff = effExplode3(p->ep, v, 1.0f, -1);
-    SetHitScale(eff, 1.0f, 4.0f);
+    SetHitScale(eff, 4.0f);
     if (m_actCount < 60) {
         ClearVector(r);
         r[1] = DEG2RAD(-0x4000);

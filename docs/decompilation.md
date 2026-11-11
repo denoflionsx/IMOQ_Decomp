@@ -3450,6 +3450,21 @@ pair. The likeliest origin is case 0's line with `Enyfloat` replaced, as it is
 throughout case 1; the draft keeps it labeled `FAKEMATCH` until that is
 accepted.
 
+`ccBossEffTeraLaser::Draw` differed only in float-argument order; even its extra
+saved `$f21` came from `4.0f` being evaluated ahead of the `ccRandF` argument.
+Constants whose stale node byte is nonzero are loaded first, in argument order,
+then the rest in argument order: `EntryFlash` needs the bytes of its first `0.0f`
+and `512.0f` set, `SetScaleAnm(0.0f, 4.0f, 15.0f)` those of `4.0f` and `15.0f`,
+and the random-length call none. Measured here: an array argument written
+`&cp[0]` moves later nodes forward 0xF0, `x = x + c` for `x += c` 0x150,
+`this->m_energyGrow` back 0x10, `++m_actProccess` 0x50, `++i` in a `for` 0x30;
+`this->` on the other members, literal suffixes and compare spellings move
+nothing. `&cp[0]`, `this->m_energyGrow`, `++m_actProccess` and `++i` together
+fit all four calls. The new footprint cleared the byte under
+`ccBossEffLaserRain2::_LaserHit`'s scale start; that call now goes through the
+file's two-argument `SetHitScale(eff, 4.0f)`, whose `1.0f` is parsed with the
+helper, and both objects are exact again.
+
 The eruption, death-effect, and automatic-ring factories use scoped
 `inline_depth(4)` settings to expand their constructors.
 `ccBossEffWaveShockCreate` and `ccBossEffLightBallShockCreate` use depths 5 and 6
