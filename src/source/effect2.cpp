@@ -48,6 +48,17 @@ inline int SkillDamage(ccChar* attacker, ccSkill* sk)
     return ccSkillDamage(attacker, sk->tPos, sk->tType, ID);
 }
 
+// Inferred inline APIs; the names are ours.
+inline ccChar* SkillCreator(ccSkill* skill)
+{
+    return skill->creator;
+}
+
+inline ccChar* SkillTarget(ccSkill* skill)
+{
+    return skill->target;
+}
+
 // Inferred inline API; the name is ours.
 inline int PatternCount(ccEff* eff)
 {
@@ -5659,8 +5670,6 @@ void ccTornadeElement::_Level3()
         cameraShake(2, 2, 20, 2);
     }
 }
-#ifdef NON_MATCHING
-// Only the registers holding creator and START_2[3] are swapped.
 // Like _Level3 with a fourth smoke column; only the last column spawns a ring, and the final rings play louder.
 void ccTornadeElement::_Level4()
 {
@@ -5684,8 +5693,8 @@ void ccTornadeElement::_Level4()
     ccChar* creator = 0;
 
     if (ccSkillEntryCheck(m_skillPtr)) {
-        target = m_skillPtr->target;
-        creator = m_skillPtr->creator;
+        target = SkillTarget(m_skillPtr);
+        creator = SkillCreator(m_skillPtr);
     }
     sceVu0CopyVector(tPos, m_tPos);
     ccTransPosW2P(tPosP, tPos);
@@ -5753,12 +5762,6 @@ void ccTornadeElement::_Level4()
         cameraShake(0, 2, 20, 2);
     }
 }
-#else
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7602);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7603);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7633);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Level4__16ccTornadeElementFv);
-#endif
 ccEffectElement* ccConvergenceElementGenerate(ccSkill* skillPtr, int attr, int level)
 {
     ccEffectElement* eff = new ccConvergenceElement(skillPtr, attr & 0xFC, level);
