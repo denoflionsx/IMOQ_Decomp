@@ -135,6 +135,9 @@ extern ccEvMsgData pgEvoMsg[2];
 extern ccEvMsgData* spcMsgPresent10[18];
 extern ccEvMsgData* spcMsgPresent11[18];
 extern signed short spcTradeRateTbl[][14];
+extern signed short npcTradeRateTbl[][14];
+extern char* tradeMenuStr;
+int ccGetItemIcon(ccItemList* il);
 extern char* presentMenuHelp[6];
 int ccGetItemTradeRate(short* tbl, int category, int id);
 void ccSpcMessagePresentOtherFellow(ccChar* target);
@@ -13432,7 +13435,558 @@ void ccMenuCtrl::TradeMenu()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TradeMenu__10ccMenuCtrlFv);
 #endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TradeSubMenu__10ccMenuCtrlFv);
+#ifdef NON_MATCHING
+// The trade screen: the partner's offers and the player's items side by side, the chosen items
+// and counts, and a rating of the deal (0 to 4 marks) from prices, trade rates and friendship.
+void ccMenuCtrl::TradeMenuDisp()
+{
+    ccMenuList* ml;
+    ccItemList* il;
+    char str[177];
+    int i;
+    int isn;
+    short is[40];
+    ccItemList* isil;
+    int tf;
+    int tsn;
+    short ts[16];
+    ccItemList* tsil;
+    int my;
+
+    font->SetType(1);
+    font->ctrl |= 0x10;
+    font->SetColor(7);
+    font->SetAlpha(alpha);
+    isn = 0;
+    isil = ItemListOf(saveData, 0);
+    il = isil;
+    for (i = 0; i < 40; i++) {
+        is[i] = -1;
+        if (il->category >= 0 && il->category != 15 && il->id >= 0) {
+            is[isn] = i;
+            isn++;
+        }
+        il++;
+    }
+    tf = 0;
+    tsn = 0;
+    if (cmndTargetPrev) {
+        {
+            int id;
+            ccCharBaseParam* base;
+
+            base = cmndTargetPrev->base;
+            if (base->type & 4) {
+                tsil = saveData->spcTradeList[base->id - 1];
+            }
+            else if (base->type & 0x02000018) {
+                if (base->id >= 66 && base->id < 80) {
+                    tsil = tpcTradeList[base->id - 66][0];
+                    tf = 1;
+                }
+                else {
+                    if (base->id >= 145 && base->id < 154) {
+                        id = base->id - 109;
+                    }
+                    else {
+                        id = base->id - 30;
+                    }
+                    tsil = saveData->npcTradeList[id];
+                }
+            }
+            if (!tf) {
+                il = tsil;
+                for (i = 0; i < 16; i++) {
+                    ts[i] = -1;
+                    if (il->category >= 0 && il->category != 15 && il->id >= 0) {
+                        ts[tsn] = i;
+                        tsn++;
+                    }
+                    il++;
+                }
+            }
+            else {
+                for (i = 0; i < 16; i++) {
+                    ts[i] = -1;
+                    if (i < 3) {
+                        il = &tsil[i * 4];
+                        if (il->category >= 0 && il->category != 15 && il->id >= 0 && TpcTradeSW(saveData, base->id - 66, i)) {
+                            ts[tsn] = i;
+                            tsn++;
+                        }
+                    }
+                }
+            }
+        }
+        strcpy(str, tradeMenuStr);
+        ccKanjiStrcat(str, NameOf(cmndTargetPrev), 16);
+        ccKanjiStrcat(str, NameOf(plw.pw), 16);
+        if (drainItem[0] < 0) {
+            ccKanjiStrcat(str, 0, 16);
+        }
+        else {
+            ccKanjiStrcat(str, ccGetItemName(drainItem[0] >> 16, drainItem[0] & 0xFFFF), 16);
+        }
+        if (drainItem[1] < 0) {
+            ccKanjiStrcat(str, 0, 16);
+        }
+        else {
+            ccKanjiStrcat(str, ccGetItemName(drainItem[1] >> 16, drainItem[1] & 0xFFFF), 16);
+        }
+        if (drainItem[2] < 0) {
+            ccKanjiStrcat(str, 0, 16);
+        }
+        else {
+            ccKanjiStrcat(str, ccGetItemName(drainItem[2] >> 16, drainItem[2] & 0xFFFF), 16);
+        }
+        if (drainItem[3] < 0) {
+            ccKanjiStrcat(str, 0, 16);
+        }
+        else {
+            ccKanjiStrcat(str, ccGetItemName(drainItem[3] >> 16, drainItem[3] & 0xFFFF), 16);
+        }
+        settingKanji[0]->Extract(str);
+        settingKanji[0]->SetClm(16, 0, 0, 1);
+        settingKanji[0]->SetColor(7);
+        settingKanji[0]->SetAlpha(alpha);
+        menuWindow->SetColor(7);
+        menuWindow->SetAlpha(alpha);
+        menuWindow->SetPos(40.0f, 24.0f);
+        menuWindow->DispTarget(ccKanjiStrlen(cmndTargetPrev->base->name), 0);
+        settingKanji[0]->SetPos(65.0f, 30.0f);
+        settingKanji[0]->MakePacket(2, 1);
+        menuWindow->SetType(1);
+        menuWindow->SetPos(24.0f, 56.0f);
+        menuWindow->DispSquare(11, 2, 0);
+        if (drainItem[0] >= 0) {
+            settingKanji[0]->SetPos(38.0f, 64.0f);
+            settingKanji[0]->MakePacket(4, 1);
+            {
+                float x = 24.0f;
+                float y = 24.0f;
+
+                font->SetPos(x + 140, y + 40);
+            }
+            font->MakeNum(0, 2, temp[0]);
+        }
+        if (exceptionDisp < 3) {
+            if (exceptionDisp == 1) {
+                menuWindow->SetColor(7);
+            }
+            else {
+                menuWindow->SetColor(0);
+            }
+            menuWindow->SetAlpha(alpha);
+            menuWindow->SetPos(24.0f, 128.0f);
+            menuWindow->DispSquareSB(12, 8, temp[5], tsn, 0, 0);
+        }
+        menuWindow->SetColor(7);
+        menuWindow->SetAlpha(alpha);
+        menuWindow->SetPos(322.0f, 24.0f);
+        menuWindow->DispTarget(ccKanjiStrlen(plw.pw->base->name), 0);
+        settingKanji[0]->SetPos(347.0f, 30.0f);
+        settingKanji[0]->MakePacket(3, 1);
+        menuWindow->SetType(1);
+        menuWindow->SetPos(306.0f, 56.0f);
+        menuWindow->DispSquare(11, 2, 0);
+        if (drainItem[1] >= 0) {
+            il = &isil[is[temp[6]]];
+            if (il->category == (drainItem[1] >> 16) && il->id == (drainItem[1] & 0xFFFF) && exceptionDisp < 3) {
+                settingKanji[0]->SetColor(22);
+                settingKanji[0]->SetAlpha(alpha);
+                font->SetColor(22);
+                font->SetAlpha(alpha);
+            }
+            else {
+                settingKanji[0]->SetColor(7);
+                settingKanji[0]->SetAlpha(alpha);
+                font->SetColor(7);
+                font->SetAlpha(alpha);
+            }
+            settingKanji[0]->SetPos(320.0f, 64.0f);
+            settingKanji[0]->MakePacket(5, 1);
+            {
+                float x = 306.0f;
+                float y = 24.0f;
+
+                font->SetPos(x + 140, y + 40);
+            }
+            font->MakeNum(0, 2, temp[1]);
+        }
+        if (drainItem[2] >= 0) {
+            il = &isil[is[temp[6]]];
+            if (il->category == (drainItem[2] >> 16) && il->id == (drainItem[2] & 0xFFFF) && exceptionDisp < 3) {
+                settingKanji[0]->SetColor(22);
+                settingKanji[0]->SetAlpha(alpha);
+                font->SetColor(22);
+                font->SetAlpha(alpha);
+            }
+            else {
+                settingKanji[0]->SetColor(7);
+                settingKanji[0]->SetAlpha(alpha);
+                font->SetColor(7);
+                font->SetAlpha(alpha);
+            }
+            settingKanji[0]->SetPos(320.0f, 82.0f);
+            settingKanji[0]->MakePacket(6, 1);
+            {
+                float x = 306.0f;
+                float y = 24.0f;
+
+                font->SetPos(x + 140, y + 58);
+            }
+            font->MakeNum(0, 2, temp[2]);
+        }
+        if (drainItem[3] >= 0) {
+            il = &isil[is[temp[6]]];
+            if (il->category == (drainItem[3] >> 16) && il->id == (drainItem[3] & 0xFFFF) && exceptionDisp < 3) {
+                settingKanji[0]->SetColor(22);
+                settingKanji[0]->SetAlpha(alpha);
+                font->SetColor(22);
+                font->SetAlpha(alpha);
+            }
+            else {
+                settingKanji[0]->SetColor(7);
+                settingKanji[0]->SetAlpha(alpha);
+                font->SetColor(7);
+                font->SetAlpha(alpha);
+            }
+            settingKanji[0]->SetPos(320.0f, 100.0f);
+            settingKanji[0]->MakePacket(7, 1);
+            {
+                float x = 306.0f;
+                float y = 24.0f;
+
+                font->SetPos(x + 140, y + 76);
+            }
+            font->MakeNum(0, 2, temp[3]);
+        }
+        settingKanji[0]->SetColor(7);
+        settingKanji[0]->SetAlpha(alpha);
+        font->SetColor(7);
+        font->SetAlpha(alpha);
+        if (exceptionDisp < 3) {
+            if (exceptionDisp == 2) {
+                menuWindow->SetColor(7);
+            }
+            else {
+                menuWindow->SetColor(0);
+            }
+            menuWindow->SetAlpha(alpha);
+            menuWindow->SetPos(278.0f, 128.0f);
+            menuWindow->DispSquareSB(12, 8, temp[7], isn, 0, 0);
+        }
+        my = 0;
+        if (tf) {
+            int n;
+            int j;
+            int ca;
+            int id;
+
+            n = 0;
+            for (i = 0; i < 3; i++) {
+                il = &tsil[ts[temp[4]] * 4 + 1 + i];
+                ca = il->category;
+                id = il->id;
+                if (ca < 0 || id < 0 || il->num <= 0) {
+                    n++;
+                }
+                else {
+                    for (j = 0; j < 3; j++) {
+                        if ((drainItem[j + 1] >> 16) == ca && (drainItem[j + 1] & 0xFFFF) == id && temp[j + 1] >= il->num) {
+                            n++;
+                            my++;
+                            break;
+                        }
+                    }
+                }
+            }
+            if (n >= 3) {
+                my = 4;
+            }
+        }
+        else {
+            int rate0;
+            int rate1;
+            int rate2;
+            int rate3;
+            int pr1;
+            int pr2;
+            int pr3;
+            int fs;
+            int id;
+            ccCharBaseParam* base;
+
+            rate0 = 10;
+            rate1 = 10;
+            rate2 = 10;
+            rate3 = 10;
+            my = temp[0] * ccGetItemPrice(drainItem[0] >> 16, drainItem[0] & 0xFFFF);
+            pr1 = 0;
+            pr2 = 0;
+            pr3 = 0;
+            if (drainItem[1] != drainItem[0]) {
+                pr1 = temp[1] * ccGetItemPrice(drainItem[1] >> 16, drainItem[1] & 0xFFFF);
+            }
+            if (drainItem[2] != drainItem[0]) {
+                pr2 = temp[2] * ccGetItemPrice(drainItem[2] >> 16, drainItem[2] & 0xFFFF);
+            }
+            if (drainItem[3] != drainItem[0]) {
+                pr3 = temp[3] * ccGetItemPrice(drainItem[3] >> 16, drainItem[3] & 0xFFFF);
+            }
+            base = cmndTargetPrev->base;
+            if ((base->type & 4) && base->id == 1) {
+                if ((drainItem[1] >> 16) == 14 && (drainItem[1] & 0xFFFF) == 10) {
+                    pr1 = temp[1] * 50000;
+                }
+                if ((drainItem[2] >> 16) == 14 && (drainItem[2] & 0xFFFF) == 10) {
+                    pr2 = temp[2] * 50000;
+                }
+                if ((drainItem[3] >> 16) == 14 && (drainItem[3] & 0xFFFF) == 10) {
+                    pr3 = temp[3] * 50000;
+                }
+            }
+            if (cmndTargetPrev) {
+                if (base->type & 4) {
+                    rate0 = ccGetItemTradeRate(spcTradeRateTbl[base->id - 1], drainItem[0] >> 16, drainItem[0] & 0xFFFF);
+                    rate1 = ccGetItemTradeRate(spcTradeRateTbl[base->id - 1], drainItem[1] >> 16, drainItem[1] & 0xFFFF);
+                    rate2 = ccGetItemTradeRate(spcTradeRateTbl[base->id - 1], drainItem[2] >> 16, drainItem[2] & 0xFFFF);
+                    rate3 = ccGetItemTradeRate(spcTradeRateTbl[base->id - 1], drainItem[3] >> 16, drainItem[3] & 0xFFFF);
+                    fs = ((ccSpcParam*)cmndTargetPrev->personality)->friendship / 200;
+                    if (fs > 5) {
+                        fs = 5;
+                    }
+                    rate1 += fs;
+                    rate2 += fs;
+                    rate3 += fs;
+                }
+                else if (base->type & 0x02000018) {
+                    short* tbl;
+
+                    if (base->id >= 145 && base->id < 154) {
+                        id = base->id - 109;
+                    }
+                    else {
+                        id = base->id - 30;
+                    }
+                    tbl = npcTradeRateTbl[id];
+                    rate0 = ccGetItemTradeRate(tbl, drainItem[0] >> 16, drainItem[0] & 0xFFFF);
+                    rate1 = ccGetItemTradeRate(tbl, drainItem[1] >> 16, drainItem[1] & 0xFFFF);
+                    rate2 = ccGetItemTradeRate(tbl, drainItem[2] >> 16, drainItem[2] & 0xFFFF);
+                    rate3 = ccGetItemTradeRate(tbl, drainItem[3] >> 16, drainItem[3] & 0xFFFF);
+                }
+            }
+            my *= rate0;
+            pr1 *= rate1;
+            pr2 *= rate2;
+            if (my) {
+                my = (pr3 * rate3 + (pr1 + pr2)) * 4 / my;
+                if (my > 4) {
+                    my = 4;
+                }
+            }
+        }
+        if (exceptionDisp == 3 || my == 4) {
+            menuWindow->SetColor(7);
+            settingKanji[0]->SetColor(7);
+        }
+        else {
+            menuWindow->SetColor(0);
+            settingKanji[0]->SetColor(0);
+        }
+        menuWindow->SetAlpha(alpha);
+        settingKanji[0]->SetAlpha(alpha);
+        menuWindow->SetPos(214.0f, 56.0f);
+        menuWindow->DispSquare(4, 2, 0);
+        settingKanji[0]->SetPos(228.0f, 72.0f);
+        settingKanji[0]->MakePacket(1, 1);
+        switch (my) {
+        case 0:
+            settingKanji[0]->SetColor(0);
+            settingKanji[0]->SetAlpha(alpha);
+            settingKanji[0]->SetPos(225.0f, 92.0f);
+            settingKanji[0]->MakePacket(0, 1);
+            break;
+        case 1:
+            settingKanji[0]->SetClm(2, 0, 0, 1);
+            settingKanji[0]->SetColor(6);
+            settingKanji[0]->SetAlpha(alpha);
+            settingKanji[0]->SetPos(225.0f, 92.0f);
+            settingKanji[0]->MakePacket(0, 1);
+            settingKanji[0]->SetClm(6, 0, 0, 1);
+            settingKanji[0]->SetColor(0);
+            settingKanji[0]->SetAlpha(alpha);
+            settingKanji[0]->SetPos(241.0f, 92.0f);
+            settingKanji[0]->MakePacket(0, 1);
+            settingKanji[0]->SetClm(16, 0, 0, 1);
+            break;
+        case 2:
+            settingKanji[0]->SetClm(4, 0, 0, 1);
+            settingKanji[0]->SetColor(6);
+            settingKanji[0]->SetAlpha(alpha);
+            settingKanji[0]->SetPos(225.0f, 92.0f);
+            settingKanji[0]->MakePacket(0, 1);
+            settingKanji[0]->SetClm(4, 0, 0, 1);
+            settingKanji[0]->SetColor(0);
+            settingKanji[0]->SetAlpha(alpha);
+            settingKanji[0]->SetPos(257.0f, 92.0f);
+            settingKanji[0]->MakePacket(0, 1);
+            settingKanji[0]->SetClm(16, 0, 0, 1);
+            break;
+        case 3:
+            settingKanji[0]->SetClm(6, 0, 0, 1);
+            settingKanji[0]->SetColor(6);
+            settingKanji[0]->SetAlpha(alpha);
+            settingKanji[0]->SetPos(225.0f, 92.0f);
+            settingKanji[0]->MakePacket(0, 1);
+            settingKanji[0]->SetClm(2, 0, 0, 1);
+            settingKanji[0]->SetColor(0);
+            settingKanji[0]->SetAlpha(alpha);
+            settingKanji[0]->SetPos(273.0f, 92.0f);
+            settingKanji[0]->MakePacket(0, 1);
+            settingKanji[0]->SetClm(16, 0, 0, 1);
+            break;
+        case 4:
+            settingKanji[0]->SetClm(8, 0, 0, 1);
+            settingKanji[0]->SetColor(6);
+            settingKanji[0]->SetAlpha(alpha);
+            settingKanji[0]->SetPos(225.0f, 92.0f);
+            settingKanji[0]->MakePacket(0, 1);
+            break;
+        }
+        if (exceptionDisp < 3) {
+            font->SetType(1);
+            font->ctrl |= 0x10;
+            settingKanji[1]->SetColor(7);
+            settingKanji[1]->SetAlpha(alpha);
+            settingKanji[1]->kt = 0;
+            settingKanji[1]->SetClm(16, 0, 0, 1);
+            itemIcon->SetTexPos(0, 288, 9);
+            itemIcon->SetSize(14, 16);
+            my = 0;
+            str[0] = 0;
+            for (i = 0; i < tsn; i++) {
+                if (i >= temp[5]) {
+                    if (tf) {
+                        il = &tsil[ts[i] * 4];
+                    }
+                    else {
+                        il = &tsil[ts[i]];
+                    }
+                    if (il->category >= 0 && il->id >= 0) {
+                        ccKanjiStrcat(str, ccGetItemName(il->category, il->id), 16);
+                        if (exceptionDisp != 1) {
+                            settingKanji[1]->SetColor(0);
+                            itemIcon->SetColor(0);
+                            font->SetColor(0);
+                        }
+                        else {
+                            settingKanji[1]->SetColor(7);
+                            itemIcon->SetColor(7);
+                            font->SetColor(7);
+                        }
+                        settingKanji[1]->SetAlpha(alpha);
+                        settingKanji[1]->SetPos(52.0f, 144.0f + my * 20);
+                        settingKanji[1]->MakePacket(my, 1);
+                        itemIcon->SetAlpha(alpha);
+                        itemIcon->SetPos(36.0f, 144.0f + my * 20 - 2.0f);
+                        itemIcon->MakePacket(ccGetItemIcon(il), 1);
+                        font->SetAlpha(alpha);
+                        {
+                            float x = 24.0f;
+                            float y = 144.0f;
+
+                            font->SetPos(x + 150, y + my * 20);
+                        }
+                        if (drainItem[0] == ((il->category << 16) | (unsigned short)il->id)) {
+                            font->MakeNum(0, 2, il->num - temp[0]);
+                        }
+                        else {
+                            font->MakeNum(0, 2, il->num);
+                        }
+                    }
+                    else {
+                        ccKanjiStrcat(str, 0, 16);
+                    }
+                    if (my == temp[4] - temp[5] && exceptionDisp == 1) {
+                        menuWindow->DispSelectCursol(24.0f, 144.0f + my * 20, 12, my, alpha, 3);
+                    }
+                    my++;
+                    if (my >= 8) {
+                        break;
+                    }
+                }
+            }
+            settingKanji[1]->Extract(str);
+            settingKanji[2]->kt = 0;
+            settingKanji[2]->SetClm(16, 0, 0, 1);
+            my = 0;
+            str[0] = 0;
+            for (i = 0; i < isn; i++) {
+                if (i >= temp[7]) {
+                    il = &isil[is[i]];
+                    if (il->category >= 0 && il->id >= 0) {
+                        int id;
+                        int in;
+
+                        ccKanjiStrcat(str, ccGetItemName(il->category, il->id), 16);
+                        if (exceptionDisp != 2) {
+                            settingKanji[2]->SetColor(0);
+                            itemIcon->SetColor(0);
+                            font->SetColor(0);
+                        }
+                        else {
+                            settingKanji[2]->SetColor(7);
+                            itemIcon->SetColor(7);
+                            font->SetColor(7);
+                        }
+                        settingKanji[2]->SetAlpha(alpha);
+                        settingKanji[2]->SetPos(306.0f, 144.0f + my * 20);
+                        settingKanji[2]->MakePacket(my, 1);
+                        itemIcon->SetAlpha(alpha);
+                        itemIcon->SetPos(290.0f, 144.0f + my * 20 - 2.0f);
+                        itemIcon->MakePacket(ccGetItemIcon(il), 1);
+                        font->SetAlpha(alpha);
+                        {
+                            float x = 278.0f;
+                            float y = 144.0f;
+
+                            font->SetPos(x + 150, y + my * 20);
+                        }
+                        id = (il->category << 16) | (unsigned short)il->id;
+                        if (drainItem[1] == id) {
+                            in = il->num - temp[1];
+                        }
+                        else if (drainItem[2] == id) {
+                            in = il->num - temp[2];
+                        }
+                        else if (drainItem[3] == id) {
+                            in = il->num - temp[3];
+                        }
+                        else {
+                            in = il->num;
+                        }
+                        font->MakeNum(0, 2, in);
+                    }
+                    else {
+                        ccKanjiStrcat(str, 0, 16);
+                    }
+                    if (my == temp[6] - temp[7] && exceptionDisp == 2) {
+                        menuWindow->DispSelectCursol(278.0f, 144.0f + my * 20, 12, my, alpha, 3);
+                    }
+                    my++;
+                    if (my >= 8) {
+                        break;
+                    }
+                }
+            }
+            settingKanji[2]->Extract(str);
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TradeMenuDisp__10ccMenuCtrlFv);
+#endif
 // Gives an item to the party character being talked to. The gift's trade value decides the
 // friendship gained and the reply; the character may then hand something back (AddSpcItem).
 void ccMenuCtrl::PresentMenu()
