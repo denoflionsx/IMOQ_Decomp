@@ -50,6 +50,8 @@
 #include "system/thread.h"
 
 extern ccSprite* menuWin;
+extern ccSprite* fontTex;
+void ccInitMenuWindow(ccLayer* layer);
 
 class ccStrParty {
 public:
@@ -255,6 +257,7 @@ void ccSpcMessageOpenTreasureBox();
 ccSkillParam* ccGetSkillParam(int id);
 void fontOffFlip();
 char** ccCheckMenuFaceName(int n);
+char** ccCheckMenuFaceNameParty(int n);
 int ccGetNowMaxColor(int n, int m);
 int ccGetParamColor(int n0, int n1);
 static void ccThStrPartyDelete(void* t);
@@ -518,6 +521,11 @@ static inline void SetLayer(ccSprite* s, ccLayer* l)
 {
     s->layer = l;
 }
+static inline void SetLayer(ccScFade* f, ccLayer* l)
+{
+    f->layer = l;
+}
+
 static inline void SetAlphaBlendType(ccSprite* s, int t)
 {
     s->alphaBlendType = t;
@@ -914,7 +922,167 @@ static void ccThMenuDeleteInstant(void* m)
 }
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1097_6E0158);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1098_6E0168);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", __ct__10ccMenuCtrlFv);
+// Inferred inline API; the name is ours.
+static inline void SetChatTex(ccChatMsg* c, ccSprite* s)
+{
+    c->window->CopyTex(s);
+}
+ccMenuCtrl::ccMenuCtrl()
+{
+    for (int i = 0; i < 3; i++) {
+        panelBure[i] = 0;
+        panelFlash[i] = 0;
+    }
+    menuNext = menu = -1;
+    menuStatus = 0;
+    panelStatus = 1;
+    bgStatus = 0;
+    mapStatus = 1;
+    drainStatus = 0;
+    openReqNum = -1;
+    still = 0;
+    proccess = 0;
+    waitCount = 0;
+    exceptionDisp = 0;
+    fade = 0;
+    bgCol = 8;
+    faceNum = 0;
+    tscb = 0;
+    alpha = 0;
+    kanjiAlpha = 0;
+    targetAlpha = 0;
+    panelAlpha = -48;
+    bgAlpha = 0;
+    mapAlpha = 0;
+    cursolAlpha = 0;
+    drainAlpha = 0;
+    cursolInit = 0;
+    cursolOff = 0;
+    cursolTarget = 0;
+    reverseHead = 0;
+    plAttack = 0;
+    forbid = 0;
+    forbidChatExcept = 0;
+    targetForbid = 0;
+    interNoiz = 0;
+    teachCnt = 0;
+    battleCnt = 0;
+    firstTime = 0;
+    talkNum = 0;
+    mailCnt = 240;
+    for (int i = 0; i < 16; i++) {
+        subTarget[i] = 0;
+    }
+    for (int i = 0; i < 12; i++) {
+        protect[i] = 0;
+        protectCnt[i] = 0;
+        protectChar[i] = 0;
+    }
+    if (!game->area) {
+        game->areaLevel = 0;
+    }
+    dummyTarget = 0;
+    talkTradeFlag = 0;
+    talkLoopCnt = 0;
+    menuLayer = new ccLayer(0xF2, 0);
+    ccLayer::active = menuLayer;
+    menuLayer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
+    ccInitMenuWindow(menuLayer);
+    menuWindow = new ccMenuWindow;
+    menuWindow->SetPrim(0xC0, 0);
+    SetLayer(menuWindow, menuLayer);
+    menuWindowPr = new ccMenuWindow;
+    menuWindowPr->SetPrim(0x40, 0);
+    SetLayer(menuWindowPr, menuLayer);
+    menuWindowA = new ccSprite;
+    menuWindowA->SetPrim(0x30, 0);
+    menuWindowA->CopyTex(menuWin);
+    SetLayer(menuWindowA, menuLayer);
+    SetAlphaBlendType(menuWindowA, 1);
+    eneLife = new ccSprite;
+    eneLife->SetPrim(0x20, 0);
+    eneLife->CopyTex(menuWin);
+    SetLayer(eneLife, menuLayer);
+    targetCursol = new ccSprite;
+    targetCursol->SetPrim(0x20, 1);
+    targetCursol->CopyTex(menuWin);
+    SetLayer(targetCursol, menuLayer);
+    menuKanji = new ccKanji(3, 0x18);
+    SetLayer(menuKanji, menuLayer);
+    menuKanjiPr = new ccKanji(3, 0x18);
+    SetLayer(menuKanjiPr, menuLayer);
+    nameKanji = new ccKanji(3, 12);
+    SetLayer(nameKanji, menuLayer);
+    nameKanjiPr = new ccKanji(3, 12);
+    SetLayer(nameKanjiPr, menuLayer);
+    for (int i = 0; i < 8; i++) {
+        settingKanji[i] = new ccKanji(3, 0x20);
+        SetLayer(settingKanji[i], menuLayer);
+        settingKanjiSend[i] = 1;
+    }
+    menuFont = new ccFont;
+    menuFont->SetPrim(0x100, 0);
+    menuFont->CopyTex(fontTex);
+    SetLayer(menuFont, menuLayer);
+    flyFont = new ccFont;
+    flyFont->SetPrim(0xA0, 0);
+    flyFont->CopyTex(fontTex);
+    SetLayer(flyFont, menuLayer);
+    menuFade = new ccScFade;
+    SetLayer(menuFade, menuLayer);
+    for (int i = 0; i < 3; i++) {
+        char** str;
+
+        menuFace[i] = new ccSprite;
+        menuFace[i]->SetPrim(2, 0);
+        SetLayer(menuFace[i], menuLayer);
+        str = ccCheckMenuFaceNameParty(i);
+        if (str) {
+            menuFace[i]->SetTex(str[0], str[1], 1);
+        }
+        menuFace[i]->SetTexPos(0, 0, 1);
+    }
+    menuFace[3] = new ccSprite;
+    menuFace[3]->SetPrim(2, 0);
+    SetLayer(menuFace[3], menuLayer);
+    menuFace[3]->SetTexPos(0, 0, 1);
+    menuIcon = new ccSprite;
+    menuIcon->SetTex("xwindow", "TEX_xicon00", 1);
+    SetLayer(menuIcon, menuLayer);
+    conIcon = new ccSprite;
+    conIcon->SetPrim(0x54, 0);
+    conIcon->CopyTex(menuIcon);
+    SetLayer(conIcon, menuLayer);
+    itemIcon = new ccSprite;
+    itemIcon->SetPrim(0x28, 0);
+    itemIcon->CopyTex(menuIcon);
+    SetLayer(itemIcon, menuLayer);
+    menuBg = new ccSprite;
+    menuBg->SetPrim(8, 0);
+    menuBg->SetTex("xwin_bg", "TEX_xwin_bg0", 1);
+    SetLayer(menuBg, menuLayer);
+    menuBg->SetTexPos(0, 0, 1);
+    menuBg->SetTexelSize(64, 64);
+    menuBg->SetDrawSize(128.0f, 224.0f);
+    menuProtect = new ccSprite;
+    menuProtect->SetPrim(0x10, 0);
+    menuProtect->SetTex("xwin_vir", "TEX_xwin_vir", 1);
+    SetLayer(menuProtect, menuLayer);
+    menuDrain = new ccSprite;
+    menuDrain->SetPrim(8, 2);
+    menuDrain->SetTex("xwin_vir", "TEX_xwin_vir", 1);
+    SetLayer(menuDrain, menuLayer);
+    menuMask = new ccSprite;
+    menuMask->SetPrim(0x40, 0);
+    SetLayer(menuMask, menuLayer);
+    menuNoiz = new ccNoiz;
+    ccChat = new ccChatMsg;
+    ccChat->layer = menuLayer;
+    SetChatTex(ccChat, menuIcon);
+    ccMsg = new ccMessage;
+    ccMsg->layer = menuLayer;
+    InitMenuList();
+}
 ccMenuCtrl::~ccMenuCtrl()
 {
     ccDamUprStr::ResetAll();
