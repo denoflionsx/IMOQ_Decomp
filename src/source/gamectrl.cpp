@@ -981,80 +981,66 @@ void ccEntryCmnd(ccChar* cmnd)
     }
 }
 
-#ifdef NON_MATCHING
-// The cursor and its link temporaries swap v1 and a0: retail colors cmndt ahead of the unlink's loads.
-void ccDeleteCmnd(ccChar* cmnd)
+inline void SetCmndLink(ccChar* c, ccChar* link)
+{
+    c->cmndLink = link;
+}
+
+inline ccChar* NextCmnd(ccChar* c)
+{
+    // FAKEMATCH: the local keeps the tail test's reload in its own temp below the cursor.
+    ccChar* next;
+
+    next = c->cmndLink;
+    return next;
+}
+
+// Removes cmnd from one command list, updating the list's root and last entry.
+// FAKEMATCH: retail's records list cmndt as a ccDeleteCmnd local; the per-list helper only reproduces its register order.
+inline void ccUnlinkCmnd(ccChar*& root, ccChar*& last, ccChar* cmnd)
 {
     ccChar* cmndt;
+
+    cmndt = root;
+    if (cmndt == cmnd) {
+        if (!(root = cmnd->cmndLink)) {
+            root = 0;
+            last = 0;
+        }
+    }
+    else {
+        for (; cmndt; cmndt = cmndt->cmndLink) {
+            if (cmndt->cmndLink == cmnd) {
+                SetCmndLink(cmndt, cmnd->cmndLink);
+                if (!NextCmnd(cmndt)) {
+                    last = cmndt;
+                }
+                break;
+            }
+        }
+    }
+}
+
+void ccDeleteCmnd(ccChar* cmnd)
+{
     int ct;
 
     if (ccCheckTarget(cmnd)) {
-        ct = TypeOf(cmnd);
+        ct = cmnd->base->type;
         if (ct & 7) {
-            if ((cmndt = cmndPcRoot) == cmnd) {
-                if (!(cmndPcRoot = cmnd->cmndLink)) {
-                    cmndPcRoot = 0;
-                    cmndPcLast = 0;
-                }
-            }
-            else {
-                for (; cmndt; cmndt = cmndt->cmndLink) {
-                    if (cmndt->cmndLink == cmnd) {
-                        cmndt->cmndLink = cmnd->cmndLink;
-                        if (!cmndt->cmndLink) {
-                            cmndPcLast = cmndt;
-                        }
-                        break;
-                    }
-                }
-            }
+            ccUnlinkCmnd(cmndPcRoot, cmndPcLast, cmnd);
         }
         else if (ct & 0xE0) {
-            if ((cmndt = cmndEneRoot) == cmnd) {
-                if (!(cmndEneRoot = cmnd->cmndLink)) {
-                    cmndEneRoot = 0;
-                    cmndEneLast = 0;
-                }
-            }
-            else {
-                for (; cmndt; cmndt = cmndt->cmndLink) {
-                    if (cmndt->cmndLink == cmnd) {
-                        cmndt->cmndLink = cmnd->cmndLink;
-                        if (!cmndt->cmndLink) {
-                            cmndEneLast = cmndt;
-                        }
-                        break;
-                    }
-                }
-            }
+            ccUnlinkCmnd(cmndEneRoot, cmndEneLast, cmnd);
         }
         else {
-            if ((cmndt = cmndObjRoot) == cmnd) {
-                if (!(cmndObjRoot = cmnd->cmndLink)) {
-                    cmndObjRoot = 0;
-                    cmndObjLast = 0;
-                }
-            }
-            else {
-                for (; cmndt; cmndt = cmndt->cmndLink) {
-                    if (cmndt->cmndLink == cmnd) {
-                        cmndt->cmndLink = cmnd->cmndLink;
-                        if (!cmndt->cmndLink) {
-                            cmndObjLast = cmndt;
-                        }
-                        break;
-                    }
-                }
-            }
+            ccUnlinkCmnd(cmndObjRoot, cmndObjLast, cmnd);
         }
         if (cmnd == cmndTarget) {
             ccChangeCmndTarget(0);
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/gamectrl", ccDeleteCmnd__FP6ccChar);
-#endif
 
 void ccChangeCmndTarget(ccChar* cmnd)
 {

@@ -4217,16 +4217,16 @@ flag into `v0`. `beq body; b top` at the loop's end is a one-case `switch` on th
 menu type, held in the `ct` local that retail records after the command block.
 Retail also records `an` first in that block; its use is not recovered.
 
-`ccDeleteCmnd` remains a register swap between the list cursor and the unlink's
-loads (`v1`/`a0`). Its records are retail's in kind: `ct` goes dead through
-`TypeOf(cmnd)`, and assigning the cursor inside each head test,
-`(cmndt = cmndPcRoot) == cmnd`, keeps `cmndt` a register of its own instead of
-merging it into the root load. The cursor is one virtual register across the
-three lists and is colored after the plain load temporaries of the found
-branch (the stored link and its reload), which take `v1`. Accessor and setter
-inlines for those links, including a setter that returns the stored link, are
-substituted and leave the order unchanged; only a helper local demotes them,
-and retail records none.
+`ccDeleteCmnd` differs from its plain form only in a register swap between the
+list cursor and the unlink's loads (`v1`/`a0`): the cursor is one virtual
+register across the three lists and is colored after the plain load
+temporaries of the found branch (the stored link and its reload). Accessor and
+setter inlines for those links, including a setter that returns the stored
+link, are substituted and leave the order unchanged. The linked function
+unlinks through a per-list helper, `ccUnlinkCmnd(root, last, cmnd)`, whose own
+cursor is created before the helper temporaries of `SetCmndLink` and
+`NextCmnd`; `NextCmnd`'s local and the helper are labeled `FAKEMATCH`, since
+retail records `cmndt` as a local of `ccDeleteCmnd` itself.
 
 ### Entry controller teardown
 
@@ -4347,6 +4347,14 @@ three. At the call sites both groups lie past the
 dense start of the arena and read zeros; the nearest fitting frame position
 is 0x280 earlier, and `this->` (-0x20 each here) and the `ccLayer::SetFrame`
 form (+0x48) do not reach it.
+The constructor links through the helper recipe of towns 4 and 5 instead:
+`SetMapFrame(ccLayer*)` and `SetTownFog(unsigned int)` hold the constants, so
+their nodes are created when the helpers are parsed, in written memory, and
+one labeled `FAKEMATCH` padding statement in each places them (the frame is
+right with `340.0f` and the second `1.0f` nonzero and `36.0f`, the second
+`160.0f` and the second `80.0f` zero; the fog call needs exactly zero,
+nonzero, nonzero, nonzero). Its `pos` initializer is `{ 0, 4200, 0, 1 }`; the
+image fallback had hidden a zero in the draft.
 
 `DelAreaCode` tests each entry through the array and takes `ent` only inside
 the match block. The optimizer does not unify an explicitly taken address with
