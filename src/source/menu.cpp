@@ -14296,12 +14296,12 @@ void ccMenuCtrl::FountainMenu3()
                 proccess = 17;
                 break;
             case 0: {
-                int inp;
-                short* fet;
-                int inx;
-                int elv;
-                int in;
                 int ca;
+                int in;
+                int elv;
+                int inx;
+                short* fet;
+                int inp;
 
                 ca = itemNum >> 16;
                 elv = game->server;
