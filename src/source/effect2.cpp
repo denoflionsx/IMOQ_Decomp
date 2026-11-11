@@ -2804,7 +2804,71 @@ void ccEnergyGrowElement::Draw()
         m_delFlag = 1;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Entry__19ccEnergyGrowElementFi);
+// Starts n idle particles at random points on the generation ring, scaling speed and fade times by their random rates.
+void ccEnergyGrowElement::_Entry(int n)
+{
+    int i;
+    int k;
+    int index = 0;
+    int tblNum = m_tblNum;
+    float pos[4];
+    float offset[4];
+    float mat[4][4];
+    float radius = m_radius;
+    float velocity = m_movV;
+    float movRnd = m_movRnd;
+    ENERGY_T* tbl = m_energyTbl;
+    float radRnd = m_radRnd;
+    float rnd;
+    int fadeIn = m_fadeIn;
+    int fadeOut = m_fadeOut;
+    int noFade = m_noFade;
+    float fadeRnd = m_fadeRnd;
+
+    sceVu0CopyVector(pos, m_pos);
+    for (i = 0; i < n; i++) {
+        for (k = index; k < tblNum; k++) {
+            if (!tbl->status) {
+                rnd = radRnd + fabs(ccRandF(1.0f - radRnd));
+                ClearVector(offset);
+                offset[0] = radius * rnd;
+                sceVu0UnitMatrix(mat);
+                sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
+                sceVu0ApplyMatrix(offset, mat, offset);
+                sceVu0AddVector(tbl->pos, pos, offset);
+                rnd = 1.0f;
+                if (movRnd) {
+                    if (movRnd == 1.0f) {
+                        rnd = fabs(ccRandF(1.0f));
+                    }
+                    else {
+                        rnd = movRnd + fabs(ccRandF(1.0f - movRnd));
+                    }
+                }
+                tbl->velocity = velocity * rnd;
+                rnd = 1.0f;
+                if (fadeRnd) {
+                    if (fadeRnd == 1.0f) {
+                        rnd = fabs(ccRandF(1.0f));
+                    }
+                    else {
+                        rnd = fadeRnd + fabs(ccRandF(1.0f - fadeRnd));
+                    }
+                }
+                tbl->fadeIn = fadeIn * rnd;
+                tbl->noFade = noFade * rnd;
+                tbl->fadeOut = fadeOut * rnd;
+                tbl->status = 1;
+                tbl->transparency = 1.0f;
+                index++;
+                tbl++;
+                break;
+            }
+            index++;
+            tbl++;
+        }
+    }
+}
 #ifdef NON_MATCHING
 // The bubble fades in and grows tenfold over eight frames.
 ccBubbleElement::ccBubbleElement()
