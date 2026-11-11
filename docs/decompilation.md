@@ -4048,7 +4048,7 @@ remaining distance.
 ### Dungeon integration
 
 `source/dungeon.cpp` reconstructs all 54 native bodies. Its partial integration
-links 53 compiler-exact functions and retains one guarded draft, `SetLight`.
+links all 54 as compiler-exact functions; the remaining fallbacks are data.
 Both the compiler-only object and the mwccgap placeholder compilation preserve
 those matches. Menu's `panelFlashTbl`
 color words are marked non-referencing; one aliased the address of a
@@ -4195,8 +4195,7 @@ the zero stores, and declares the vector ahead of the matrix copy, which sets
 their stack order. The position-store helper takes the dungeon: retail reloads
 `gimPos` at each use and reads `level` as a byte at the store.
 
-`DUNGEON::SetLight`'s draft is structurally exact and reproduces retail's DWARF
-locals; 37 saved-register differences remain. Its retail-only locals are dead
+`DUNGEON::SetLight` reproduces retail's DWARF locals. Its retail-only locals are dead
 stores: `coord` is read from the search table at the top of each iteration, which
 leaves the scaled index in a saved register ahead of the switch, while the setup
 calls pass the table entry directly; `color` holds each light's color and `j` is
@@ -4206,26 +4205,36 @@ parameter is `unsigned long`: a single use narrows to a 32-bit `and`, and the fi
 of two uses in one block keeps the 64-bit mask, as retail does in its multi-light
 cases. The far-start store, far range, world position, and light registration use
 the sibling units' inline shapes, and the altar loop is a two-case switch.
+The setup helper places the light through its frame parameter
+(`coord = static_cast<ccCoord*>(roomlight->light)`): retail colors the frame and
+the light as one variable.
 
 The allocator's spill cost adds a block's weight for a definition and twice that
-for a use. A statement's weight is 8 inside one loop plus one per inline level, and
-a block takes the weight of the first statement emitted into it. Candidates are
-pushed in ascending cost over current degree, so the saved-register order between
-a caller-level temporary and an inlined body's temporary depends on inline depth.
+for a use. A statement's weight is 8 inside one loop plus one per inline level.
+Blocks end at calls, and the block after a call keeps the weight of the inline
+depth the call was made at. Candidates are pushed in ascending cost over current
+degree, so the saved-register order between a caller-level temporary and an
+inlined body's temporary depends on inline depth and on each one's neighbors.
 
-Measured for the five arms that add a secondary effect: the slot-address
-temporary costs 28 (definition 8, one later use in a block of weight 10, the
-omni-light constructor's inline depth) at degree 31, and the primary's stream
-parameter 26 (definition 8, one use at weight 9) at degree 27. 28/31 is below
-26/27, so the slot is pushed first, colored last and takes `fp`; retail has the
-stream in `fp`. Two more cost units on the slot or two fewer on the stream
-reverse it. Moving the light creation, or only its registration, into a nested
-inline does raise that block's weight, and it also re-weights hundreds of other
-temporaries (532 register differences); an inline around the allocation alone
-changes nothing.
-A one-pass `do { } while (0)` around the allocation, the primary setup, the
-secondary setup or the whole arm multiplies those weights instead of adding
-two units and leaves 563 to 1065 register differences.
+In the arms that add a secondary effect, the slot-address temporary of
+`roomlight[cnt]` costs 28 (definition 8, one use in the weight-10 block after the
+light registration) and the primary's stream parameter 26. With the light in a
+variable of its own the slot has 31 neighbors against the stream's 28, is pushed
+first, colored last and takes `fp`; retail has the stream there. One variable
+for the frame and the light removes a neighbor from the slot (28/30 above 26/28)
+and from the altar loop's scaled index, which then outlasts that loop's effect
+temporaries and takes `s5`. A slot followed by another light in the same arm
+still ends in `fp`: its secondary's stream is colored ahead of it. Forcing the
+spill costs in the tracer (slot 29, altar index 83) gives the same code, which
+is how the two requirements were separated. A deeper inline around the light
+registration also raises the slot's cost, and re-weights the second loop's
+scaled index past the frame temporaries (532 register differences).
+
+`SetRoom`'s fog-argument order in the compiler-only object depends on the arena
+footprint of the helpers parsed ahead of it. The plain assignment, a C-style
+cast and an assignment inside the argument compile `SetLight` identically and
+reorder one `SetRoom` fog call there; the `static_cast` spelling keeps both
+objects exact. Recheck both objects after editing anything above `SetRoom`.
 
 ### Party AI chat routines
 

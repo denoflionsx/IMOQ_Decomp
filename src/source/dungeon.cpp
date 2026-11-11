@@ -248,7 +248,9 @@ static inline void SetupRoomLight(ROOMLIGHT* roomlight, ccStream* stream, ccCoor
     ccSetColor(roomlight->light->color, color, 1.0f);
     SetFarDownStart(roomlight->light, 100.0f);
     SetFarDown(roomlight->light, 250.0f);
-    SetWorldPos(roomlight->light, p);
+    // The light is placed through the frame parameter; retail keeps the frame and the light in one variable.
+    coord = static_cast<ccCoord*>(roomlight->light);
+    SetWorldPos(coord, p);
     AddLight(roomlight->light);
 }
 
@@ -6172,19 +6174,8 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5656);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5658);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5756);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit5757);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit6859);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit6860);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit6861);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit6862);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit6863);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit6864);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit6865);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit6866);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit6867);
 
-#ifdef NON_MATCHING
-// Structure and DWARF locals match; in the arms that add a secondary effect last, the room-light slot address and the
-// stream still take each other's saved register. `j`, `color` and `coord` are dead in retail too.
+// Retail's debug records locate `j`, `color` and `coord`, so each is assigned; `j` and `coord` are never read.
 void DUNGEON::SetLight(int lvl, int idx)
 {
     int i = 0;
@@ -6329,9 +6320,6 @@ void DUNGEON::SetLight(int lvl, int idx)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", SetLight__7DUNGEONFii);
-#endif
 
 void DUNGEON::EntryObject(ccCoord* coord, int lvl, int idx, char* name, int num)
 {
