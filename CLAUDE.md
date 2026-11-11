@@ -10,7 +10,7 @@ This is a matching PS2 decompilation of USA SLUS_202.67. See
 - Keep untouched translation units as `asm`. Partially decompiled units may link C/C++ with `INCLUDE_ASM`/`INCLUDE_RODATA` fallbacks. Diff compiler-only objects so assembly fallbacks never count as recovered source; mark a unit complete only after removing its fallbacks.
 - Preserve names, types, scope, and declaration order supported by retail evidence. Keep unknown names until their purpose is established across callers and overlays.
 - Follow the code and comment style below; preserve matching when formatting.
-- Do not add volatile temporaries, dead initializers, self-assignments, emitted dummy functions, or absolute aliases for file-local data to force a match. Investigate compiler state separately from source.
+- Prefer a natural match. A construct that exists only to force one (a dead initializer or store, a self-assignment, a discarded read, arena padding and the like) is a FAKEMATCH: allowed once ideas for a more natural match are exhausted, and only with a `// FAKEMATCH` comment that says what the construct does. Investigate compiler state separately from source.
 - Keep tool binaries, game files, generated dumps, and MQCompiler_Decomp.zip out of Git.
 - Prefer the standard tools installed by `tools/setup.py` over new project scripts.
 - Use the pinned, unmodified mwccgap for partial units. Keep compiler-only comparisons separate from assembly fallbacks, and inspect the placeholder compilation when compiler state changes.
@@ -74,11 +74,11 @@ foo_bar = func_83123456(
 
 Distinguish persistent runtime-helper masks from within-TU allocator state; see the verified compiler observations in `docs/decompilation.md`. An earlier TU is not a general solution to compiler entropy.
 
-Keep provisional matching tricks labeled `// FAKEMATCH`. Resolve them before
-removing a `NON_MATCHING` guard or adding matching progress. Source credit
-requires plausible reconstruction as well as matching bytes. Do not replace
-struct/class field access with pointer arithmetic or alter code/data solely to
-force matching bytes.
+Label every provisional matching trick `// FAKEMATCH` and say in the comment
+what it does. A function that needs one may be unguarded and counted once
+ideas for a more natural match are exhausted; replace the trick when its
+original form is recovered. Do not replace struct/class field access with
+pointer arithmetic.
 
 ## Data migration
 
@@ -100,7 +100,9 @@ When choosing which TU to match next, use a similar formula:
 - p is the exponent controlling how much big functions are penalized relative to small ones. 1.5 probably works.
 - k is a reference function size, such as the median function score.
 
-After selecting a file but before proceeding with decomplication create an issue on the repo with the title containing "[LOCK]" and the name of the file. Before proceeding with a file make sure another user has not opened an issue with the lock tag for that file. Once you create the issue assign it to yourself and proceed with decomplication. Close the issue via commit message when committing the results.
+Locks are per function. After selecting a function and before working on it, check that nobody else has an open `[LOCK]` issue naming it, then open an issue titled `[LOCK] <unit>: <function>` (for example `[LOCK] source/world: WORLD::MakeHill`) and assign it to yourself. A lock covers only the function it names; the rest of the translation unit stays open to everyone, so fetch and rebase before committing. Close the lock from the commit message when the function lands, or by hand when you stop working on it.
+
+Translation-unit locks are retired. If you hold an open `[LOCK]` issue that names a whole file, close it and open function locks for the functions you are actively working on.
 
 # References:
 
