@@ -8,6 +8,7 @@
 #define CCCHAR_CALC_REAL
 #define CCSTREAM_LOOKUP_PTR
 #define CCEVENT_AREA_CODE
+#define CCCHAR_CHECK_LEVEL_UP
 #include "source/menu.h"
 #include "source/boss.h"
 #include "source/calc.h"
@@ -24,6 +25,7 @@
 #include "source/event.h"
 #include "source/filelib.h"
 #include "source/gamectrl.h"
+#include "source/gimmick.h"
 #include "source/mother.h"
 #include "source/party.h"
 #include "source/personal.h"
@@ -154,6 +156,14 @@ extern int* magicShopItemList[];
 extern int* itemShopItemList[];
 extern char* dialogOnOff;
 extern char* fountainNameStr;
+extern char* fountainMenuStr;
+extern short f_limitTbl[20];
+extern short* feTbl[10];
+void ccStoreSpcCondition();
+void ccSpcConditionEffectOFF();
+void ccSpcConditionEffectON();
+void ccClearConditionAllEnemy();
+void ccRestoreSpcCondition(ccChar* ch);
 extern char* breedingMenuStr;
 extern char* shopStr;
 extern char* serverStr;
@@ -388,6 +398,11 @@ static inline void DispInfo2(char* m0, char* m1)
 {
     ccMsg->DispInfo(m0, m1, 0, 0);
 }
+static inline void ChangeInfo3(char* m0, char* m1, char* m2, int grp, int msgnum)
+{
+    ccMsg->ChangeInfo(m0, m1, m2, 0, grp, msgnum);
+}
+
 static inline void ChangeInfo2(char* m0, char* m1)
 {
     ccMsg->ChangeInfo(m0, m1, 0, 0, -1, -1);
@@ -466,6 +481,14 @@ static inline int CheckProtect(ccSaveData* s, int code)
 static inline void BreakProtect(ccSaveData* s, int code)
 {
     s->protectArea[code / 32] |= 1 << (code % 32);
+}
+
+static inline void AddFountainCount(ccSaveData* s, int n)
+{
+    s->fountainCount[n]++;
+    if (s->fountainCount[n] > 10000) {
+        s->fountainCount[n] = 10000;
+    }
 }
 
 static inline void AddAreaCount(ccSaveData* s)
@@ -10422,7 +10445,401 @@ void ccMenuCtrl::FountainMenu2()
         break;
     }
 }
+#ifdef NON_MATCHING
+// The spring: an equipment piece thrown in brings out its spirit, who asks which axe was lost.
+// Answering honestly upgrades the piece by the ground's affinity; otherwise both axes appear.
+void ccMenuCtrl::FountainMenu3()
+{
+    ccMenuList* ml;
+    char str[145];
+    int i;
+    ccMsgData m;
+
+    ml = &menuList[menu];
+    switch (proccess) {
+    case 0:
+        ml->select = 0;
+        exceptionDisp = 0;
+        SetKanji(menuKanji, dialogDefault);
+        strcpy(str, ccKanjiStrSeparate(fountainMenuHelp[2], 0));
+        strcat(str, ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
+        strcat(str, "#W?");
+        OpenInfo1(str);
+        proccess++;
+        break;
+    case 1:
+        Select(0, 0, 0);
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            ccMsg->Close();
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            BackMenu();
+        }
+        else if (i == saveData->assignPADok) {
+            ccMsg->Close();
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            if (ml->select == 0) {
+                cmndTargetPrev->EntryAffect(plw.pw, 11, 0, 0, 0);
+                proccess++;
+            }
+            else {
+                BackMenu();
+            }
+        }
+        break;
+    case 2:
+        waitCount = 0;
+        menuStatus = 3;
+        bgStatus = 3;
+        mapStatus = 3;
+        if (still) {
+            ccWakeAllThread();
+            Disp();
+            ccBreathThread(1);
+            StillOff();
+        }
+        ccStoreSpcCondition();
+        for (i = 0; i < 3; i++) {
+            ccSpcChar* ch = (ccSpcChar*)ccPartyManager.memberChar[i];
+
+            if (ch) {
+                ch->ManualModeAI(1);
+                ch->ai->SetRemoteCmd(0);
+                ccDeleteCmnd(ch);
+                ch->ClearCondition((ccSpcParam*)ch->personality);
+                if (ch != plw.pw) {
+                    ch->cloak = 0.0f;
+                }
+            }
+        }
+        ccSpcConditionEffectOFF();
+        ccClearConditionAllEnemy();
+        strcpy(str, "#G");
+        strcat(str, ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
+        strcat(str, ccKanjiStrSeparate(fountainMenuHelp[3], 0));
+        OpenInfo1(str);
+        proccess++;
+        break;
+    case 3:
+        if (waitCount == 60) {
+            ccMsg->Close();
+        }
+        else {
+            waitCount++;
+        }
+        if (((ccGimmick*)cmndTargetPrev)->actNum == 3) {
+            saveData->DelItem(0, itemNum >> 16, itemNum & 0xFFFF, 1);
+            if (worldman->wordparam->areaLevel < 4) {
+                AddFountainCount(saveData, 0);
+                talkNum = 4;
+            }
+            else {
+                AddFountainCount(saveData, 1);
+                talkNum = 15;
+            }
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            waitCount = 0;
+            ml->select = 0;
+            ml->x = 6;
+            ml->y = 3;
+            ml->disp = 11;
+            menuStatus = 1;
+            exceptionDisp = 1;
+            SetKanji(menuKanji, fountainMenuStr);
+            OpenInfo3(ccKanjiStrSeparate(fountainMenuHelp[talkNum], 0), ccKanjiStrSeparate(fountainMenuHelp[talkNum], 1), 0, -20, talkNum);
+            proccess++;
+        }
+        break;
+    case 4:
+        Select(0, 0, 0);
+        if (OkPush()) {
+            menuStatus = 3;
+            ccEvVoiceStop();
+            ccMsg->Close();
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            cmndTargetPrev->EntryAffect(plw.pw, 11, 0, 0, 0);
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 5:
+        if (waitCount++ > 10) {
+            ml->disp = 4;
+            exceptionDisp = 1;
+            menuStatus = 1;
+            if (((ccGimmick*)cmndTargetPrev)->actNum == 5) {
+                switch (ml->select) {
+                case 1:
+                    OpenInfo3(ccKanjiStrSeparate(fountainMenuHelp[talkNum + 1], 0), ccKanjiStrSeparate(fountainMenuHelp[talkNum + 1], 1), 0, -20, talkNum + 1);
+                    proccess = 10;
+                    break;
+                case 2:
+                    OpenInfo3(ccKanjiStrSeparate(fountainMenuHelp[talkNum + 2], 0), ccKanjiStrSeparate(fountainMenuHelp[talkNum + 2], 1), 0, -20, talkNum + 2);
+                    proccess = 10;
+                    break;
+                case 0:
+                    OpenInfo3(ccKanjiStrSeparate(fountainMenuHelp[talkNum + 3], 0), ccKanjiStrSeparate(fountainMenuHelp[talkNum + 3], 1), 0, -20, talkNum + 3);
+                    waitCount = 0;
+                    proccess++;
+                    break;
+                }
+            }
+        }
+        break;
+    case 6:
+        if (ccMsg->Check(0)) {
+            if (waitCount++ > 1) {
+                proccess++;
+            }
+            else {
+                ChangeInfo3(ccKanjiStrSeparate(fountainMenuHelp[talkNum + 3 + waitCount], 0), ccKanjiStrSeparate(fountainMenuHelp[talkNum + 3 + waitCount], 1), 0, -20, talkNum + 3 + waitCount);
+            }
+        }
+        break;
+    case 7: {
+        int elv;
+        int in;
+        short* fet;
+
+        elv = game->server;
+        if (worldman->wordparam->areaLevel > 3) {
+            elv += 10;
+        }
+        if ((itemNum >> 16) == 2) {
+            elv += 5;
+        }
+        fet = feTbl[itemNum >> 16];
+        in = -1;
+        for (i = 0; i < f_limitTbl[elv]; i++) {
+            if ((itemNum & 0xFFFF) == fet[i]) {
+                in = i;
+                break;
+            }
+        }
+        if (in >= 0) {
+            menuStatus = 3;
+            ccEvVoiceStop();
+            ccMsg->Close();
+            cmndTargetPrev->EntryAffect(plw.pw, 11, 0, 0, 0);
+            waitCount = 0;
+            proccess = 11;
+        }
+        else {
+            menuStatus = 3;
+            ccEvVoiceStop();
+            ccMsg->Close();
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    }
+    case 8:
+        if (waitCount++ > 10) {
+            menuStatus = 1;
+            exceptionDisp = 1;
+            ChangeInfo3(ccKanjiStrSeparate(fountainMenuHelp[talkNum + 6], 0), ccKanjiStrSeparate(fountainMenuHelp[talkNum + 6], 1), 0, -20, talkNum + 6);
+            proccess++;
+            waitCount = 0;
+        }
+        break;
+    case 9:
+        if (ccMsg->Check(0)) {
+            ChangeInfo3(ccKanjiStrSeparate(fountainMenuHelp[talkNum + 7 + waitCount], 0), ccKanjiStrSeparate(fountainMenuHelp[talkNum + 7 + waitCount], 1), 0, -20, talkNum + 7 + waitCount);
+            if (waitCount++ > 1) {
+                proccess++;
+            }
+        }
+        break;
+    case 10:
+        if (ccMsg->Check(0)) {
+            menuStatus = 3;
+            ccMsg->Close();
+            cmndTargetPrev->EntryAffect(plw.pw, 11, 0, 0, 0);
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 11:
+        if (waitCount > 10) {
+            if (((ccGimmick*)cmndTargetPrev)->actNum == 7) {
+                proccess++;
+            }
+        }
+        else {
+            waitCount++;
+        }
+        break;
+    case 12:
+        cmndTargetPrev->EntryAffect(plw.pw, 11, 0, 0, 0);
+        OpenInfo3(ccKanjiStrSeparate(fountainMenuHelp[talkNum + 10], 0), ccKanjiStrSeparate(fountainMenuHelp[talkNum + 10], 1), 0, -20, talkNum + 10);
+        menuStatus = 1;
+        exceptionDisp = 1;
+        proccess++;
+        break;
+    case 13:
+        if (ccMsg->Check(0)) {
+            menuStatus = 3;
+            cmndTargetPrev->EntryAffect(plw.pw, 11, 0, 0, 0);
+            proccess++;
+        }
+        break;
+    case 14:
+        if (ccCheckTarget(cmndTargetPrev) == 0) {
+            cmndTargetFix = 0;
+            changeCamera(1);
+            waitCount = 0;
+            for (i = 0; i < 3; i++) {
+                ccChar* ch = ccPartyManager.memberChar[i];
+
+                if (ch) {
+                    ccEntryCmnd(ch);
+                    ccRestoreSpcCondition(ch);
+                    ((ccSpcChar*)ch)->ConditionAdjustment();
+                    ch->skillID = 0;
+                    ch->skillStatus = 0;
+                    ((ccSpcChar*)ch)->ai->manualSW = 0;
+                    if (ch != plw.pw && ch->condition.dead == 0) {
+                        ((ccSpcChar*)ch)->cloak = 1.0f;
+                    }
+                }
+            }
+            ccSpcConditionEffectON();
+            proccess++;
+        }
+        break;
+    case 15:
+        if (waitCount++ > 10) {
+            if (!still) {
+                bgStatus = 1;
+                mode = 0;
+                ccSleepAllThread();
+                StillOn();
+            }
+            mapStatus = 1;
+            switch (ml->select) {
+            case 1:
+                drainItemCnt = 1;
+                drainItem[0] = 0x3003C;
+                waitCount = 10;
+                proccess = 17;
+                break;
+            case 2:
+                drainItemCnt = 1;
+                drainItem[0] = 0x3003D;
+                waitCount = 10;
+                proccess = 17;
+                break;
+            case 0: {
+                int inp;
+                short* fet;
+                int inx;
+                int elv;
+                int in;
+                int ca;
+
+                ca = itemNum >> 16;
+                elv = game->server;
+                if (worldman->wordparam->areaLevel > 3) {
+                    elv += 10;
+                }
+                if (ca == 2) {
+                    elv += 5;
+                }
+                inx = -1;
+                fet = feTbl[ca];
+                for (i = 0; i < f_limitTbl[elv]; i++) {
+                    if ((itemNum & 0xFFFF) == fet[i]) {
+                        inx = i;
+                        break;
+                    }
+                }
+                if (inx >= 0) {
+                    if (ca < 6) {
+                        if (worldman->GetBG() == 0 || worldman->GetBG() == 3) {
+                            inp = 2;
+                        }
+                        else if (worldman->GetBG() == 1 || worldman->GetBG() == 2) {
+                            inp = 1;
+                        }
+                        else {
+                            inp = -1;
+                        }
+                    }
+                    else if (worldman->GetBG() == 0 || worldman->GetBG() == 3) {
+                        inp = -1;
+                    }
+                    else {
+                        inp = 2;
+                        if (worldman->GetBG() == 1 || worldman->GetBG() == 2) {
+                            inp = 1;
+                        }
+                    }
+                    in = inx + inp;
+                    if (in < 0) {
+                        in = 0;
+                    }
+                    else if (in > f_limitTbl[elv]) {
+                        in = f_limitTbl[elv];
+                    }
+                    drainItemCnt = 1;
+                    drainItem[0] = (ca << 16) | fet[in];
+                    if (inp >= 2) {
+                        i = 26;
+                        ccSeOn(92);
+                    }
+                    else if (inp == 1) {
+                        i = 27;
+                        ccSeOn(91);
+                    }
+                    else {
+                        i = 28;
+                        ccSeOn(93);
+                    }
+                    m.emode = 0x100;
+                    m.str[0] = 0;
+                    m.str[1] = ccKanjiStrSeparate(fountainMenuHelp[i], 0);
+                    m.str[2] = ccKanjiStrSeparate(fountainMenuHelp[i], 1);
+                    m.str[3] = ccKanjiStrSeparate(fountainMenuHelp[i], 2);
+                    ccMsg->Open(&m, saveData->plName, -20, i);
+                    proccess++;
+                }
+                else {
+                    drainItemCnt = 3;
+                    drainItem[0] = itemNum;
+                    drainItem[1] = 0x3003C;
+                    drainItem[2] = 0x3003D;
+                    waitCount = 10;
+                    proccess = 17;
+                }
+                break;
+            }
+            }
+        }
+        break;
+    case 16:
+        if (ccMsg->Check(0)) {
+            ccMsg->Close();
+            waitCount = 0;
+            proccess++;
+        }
+        break;
+    case 17:
+        if (waitCount++ > 6) {
+            ChangeMenu(67);
+        }
+        break;
+    }
+    if (proccess >= 2 && proccess < 15) {
+        SetFountainCamera();
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", FountainMenu3__10ccMenuCtrlFv);
+#endif
 // Lists the player's equipment, the only items the spring accepts.
 void ccMenuCtrl::FountainMenuDisp2()
 {
