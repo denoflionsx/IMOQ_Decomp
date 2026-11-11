@@ -1697,17 +1697,19 @@ and the signed-zero table remain assembly, and the draft earns no linked source
 credit. The Sun notice and Ian Lance Taylor conversion attribution are retained.
 
 
-`sdk/sceSifResetIop.c` is an unlinked EE GCC 2.9 draft of four IOP reset and
-reboot functions. Typed m2c supplies the reset packet, DMA descriptor, register
+`sdk/sceSifResetIop.c` links the IOP reset and two status queries from C
+with EE GCC 2.9; reboot retains an assembly fallback and a `NON_MATCHING` draft. Typed m2c supplies the reset packet, DMA descriptor, register
 handshake, status queries, and reboot command construction. The packet model
 covers only the known `0x68`-byte prefix; the larger BSS allocation and its
 following region remain assembly. Its explicit assembler-safe reference avoids
 binding to another SDK member's `rdata`. The reset copy is counted and does not
 append a NUL. Reboot reserves space for `rom0:UDNL ` and the terminator, so its
 80-byte command accepts image arguments up to 69 bytes. The three low-level
-functions agree with retail instructions apart from the external data spelling;
-the reboot length-scan structure still differs. YAML and both data regions remain
-assembly, and the draft earns no linked source credit.
+functions match in compiler-only and placeholder comparisons. Diagnostic objects
+restore assembler-safe data spellings through the reference symbol-name tables;
+raw objects and the combined link object retain the relocatable BSS reference.
+The reboot length-scan structure still differs. Both writable-data regions
+remain assembly-owned, and reboot's literal pool stays with its fallback.
 
 `sdk/sceResetttyinit.c` restores sixteen terminal, VSync, heap-growth, and
 syscall-shim functions. Typed m2c recovers lazy TTY

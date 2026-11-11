@@ -11,7 +11,7 @@ from io import StringIO
 from pathlib import Path
 
 from tools.setup import GCC_TOOLCHAINS, file_matches
-from .elf_patcher import CROSS, fix, make_undefined, read_elf, rename_sections, restore_alignment, symbols
+from .elf_patcher import CROSS, fix, make_undefined, read_elf, read_symbol_names, rename_sections, restore_alignment, restore_names, symbols
 from .mwcc import source_lines
 
 
@@ -25,6 +25,7 @@ def main():
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--raw', required=True, type=Path)
     parser.add_argument('--asm-output', type=Path, help='mwccgap object for a partially decompiled unit')
+    parser.add_argument('--symbol-names', type=Path, action='append', default=[], help='canonical names for the compiler-only comparison copy')
     parser.add_argument('flags', nargs=argparse.REMAINDER)
     args = parser.parse_args()
     profile = next((p for p in GCC_TOOLCHAINS.values() if p['compiler'] == args.compiler and p['cpp'] == args.cpp), None)
@@ -69,6 +70,8 @@ def main():
             # Upstream expects a separate identically named section per function/object.
             elf = read_elf(diagnostic)
             renamed = {}
+            defined_sections = {symbol['st_shndx'] for _, symbol in symbols(elf)
+                                if symbol['st_info']['type'] in ('STT_FUNC', 'STT_OBJECT')}
             for index, section in enumerate(elf.iter_sections()):
                 if section['sh_type'] == 'SHT_RELA':
                     if section['sh_size']:
@@ -78,7 +81,8 @@ def main():
                     struct.pack_into('<III', diagnostic, offset + 24, 0, 0, 1)
                     struct.pack_into('<I', diagnostic, offset + 36, 0)
                     renamed[index] = '.discard'
-                if section.name == '.text' and not section['sh_size']:
+                if (section.name in ('.text', '.data', '.bss', '.rodata', '.sdata', '.sbss')
+                        and not section['sh_size'] and index not in defined_sections):
                     renamed[index] = '.discard'
                 for name in ('.text', '.rodata', '.data', '.bss', '.sdata', '.sbss'):
                     if section.name.startswith(name + '.'):
@@ -89,6 +93,7 @@ def main():
         if source == args.source:
             args.raw.write_bytes(original)
             args.output.write_bytes(diagnostic)
+            restore_names(args.output, read_symbol_names(args.symbol_names))
         else:
             args.asm_output.with_suffix('.raw.o').write_bytes(original)
             placeholder = diagnostic
@@ -158,6 +163,10 @@ def main():
         if placeholder is None:
             raise ValueError('partial GCC unit did not compile assembly placeholders')
         data = bytearray(args.asm_output.read_bytes())
+        compiled = read_elf(placeholder)
+        for _, symbol in symbols(compiled):
+            if symbol.name in alignment and isinstance(symbol['st_shndx'], int):
+                alignment[symbol.name] = max(alignment[symbol.name], compiled.get_section(symbol['st_shndx'])['sh_addralign'])
         restore_alignment(data, placeholder, alignment)
         elf = read_elf(data)
         for _, symbol in symbols(elf):

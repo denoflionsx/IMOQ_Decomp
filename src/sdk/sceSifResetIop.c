@@ -1,4 +1,5 @@
 #include "sifrpc.h"
+#include "include_asm.h"
 
 typedef struct {
     /* 0x00 bit 0 */ unsigned long psize : 8;
@@ -77,6 +78,7 @@ int sceSifSyncIop(void)
     return 0;
 }
 
+#ifdef NON_MATCHING
 int sceSifRebootIop(const char* img)
 {
     const char* prefix = "rom0:UDNL ";
@@ -103,3 +105,7 @@ int sceSifRebootIop(const char* img)
     *out = 0;
     return sceSifResetIop(args, 0);
 }
+
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/sceSifResetIop", sceSifRebootIop);
+#endif
