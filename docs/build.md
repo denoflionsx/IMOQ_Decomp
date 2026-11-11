@@ -15,10 +15,11 @@ python tools/setup.py
 Setup verifies installed downloads and preserves unchanged extracted files.
 It installs MWCC 3.0 / 3.0.1 and EE GCC 2.96-ee-001003-1 / 2.9-ee-991111-01; source units
 select their compiler in `configure.py`. Additional pinned 2.9-ee-991111
-archives supply the assembler variants used by `floorf` and `kputchar`; the
-DTL-S13010 variant includes its Linux loader/runtime. The C++ runtime uses
-MWCC 3.0; game units use 3.0.1. GCC profiles include their matching EE assembler;
-`GCC_AS_VERSIONS` can select another pinned assembler independently.
+archives supply the assembler variants used by units such as `floorf` and
+`kputchar`; the DTL-S13010 variant includes its Linux loader/runtime. The C++
+runtime uses MWCC 3.0; game units use 3.0.1. GCC profiles include their
+matching EE assembler; `GCC_AS_VERSIONS` can select another pinned assembler
+independently.
 
 Under WSL, keep the checkout on the Linux filesystem for faster linking and
 reliable file watching. Windows mounts such as `/mnt/c` may not deliver change events.
@@ -70,8 +71,8 @@ checksums exclude BSS; check its bounds and symbol addresses in the map.
 Enable an unfinished source attempt:
 
 ```sh
-python configure.py --nonmatching gcmn/source/area03
-tools/objdiff/objdiff-cli diff -p . -u gcmn/source/area03 -o build/area03.diff.json
+python configure.py --nonmatching gcmn/source/dungeon
+tools/objdiff/objdiff-cli diff -p . -u gcmn/source/dungeon -o build/dungeon.diff.json
 ```
 
 Repeat `--nonmatching TARGET/UNIT` to select several attempts. They compile with
@@ -132,16 +133,16 @@ names for mwccgap. It translates upstream's explicit nop placeholders into GNU
 assembly declarations; upstream performs the assembly transplant. Empty vendor
 RELA containers and unused empty default sections become discarded metadata.
 The adapter checks that each placeholder retains the complete assembled text
-section. The raw compiler and placeholder objects remain untouched. Compare the recovered
-functions in both compilations before linking; assembly fallbacks earn no source
-credit. `--nonmatching` compiles the C drafts with GCC and excludes fallbacks.
+section. The raw compiler and placeholder objects remain untouched. Compare the
+recovered functions in both compilations before linking. `--nonmatching`
+compiles the C drafts with GCC and excludes fallbacks.
 Compiler-only comparison copies for partial and unlinked GCC units restore
 assembler-safe symbol spellings through the reference name tables. Raw objects
 and combined link objects retain the original relocatable names.
 
-`build/src/` contains the MWLD link copies; `build/link/` holds the staged link inputs. A partial linked unit's
-`--nonmatching` attempt goes under `build/<target>/nonmatching/src/`; it does not
-replace the linked fallback.
+`build/src/` contains the MWLD link copies; `build/link/` holds the staged link
+inputs. A partial linked unit's `--nonmatching` attempt goes under
+`build/<target>/nonmatching/src/`; it does not replace the linked fallback.
 
 ## Inspecting debug information
 
