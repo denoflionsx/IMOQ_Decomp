@@ -118,6 +118,9 @@ public:
     void SetScaleAnm(float s, float e, float t);
     void SetScaleAnm(float* s, float* e, float t);
     int AnimateFade();
+    int AnimateScale();
+    int AnimateSpeed();
+    int AnimatePos();
 }; /* size 0x130 */
 typedef char check_size_ccAnimateObject[sizeof(ccAnimateObject) == 0x130 ? 1 : -1];
 
