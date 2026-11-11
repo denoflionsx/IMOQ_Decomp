@@ -409,8 +409,92 @@ ccFallElement::~ccFallElement()
 ccDrawElement::~ccDrawElement()
 {
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit1506_5ED540);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__13ccFallElementFv);
+// Drops each element until it reaches its end point, then shocks there; damage lands on four beats.
+void ccFallElement::Main()
+{
+    ELEMENT_T* elements = m_elements;
+    ccDrawElement* drawElm;
+    int tblNum = m_elmNum;
+    int count = m_count++;
+    int attr = m_attr;
+    float posP[4];
+    float spP[4];
+    float epP[4];
+    float sp[4];
+    float ep[4];
+    float pos[4];
+    int allEnd;
+    float speed[4];
+
+    switch (m_proccess) {
+    case 0:
+        allEnd = 1;
+        while (tblNum--) {
+            drawElm = elements->elm;
+            if (!drawElm->m_delFlag) {
+                if (elements->interval-- <= 0) {
+                    if (!elements->seOn) {
+                        if (attr == 0x40) {
+                            ccSeOn3D(0x29, pos);
+                        }
+                        else if (attr != 0x8) {
+                            ccSeOn3D(0x39, drawElm->m_pos);
+                        }
+                        elements->seOn = 1;
+                    }
+                    sceVu0CopyVector(pos, drawElm->m_pos);
+                    sceVu0CopyVector(sp, drawElm->m_sp);
+                    sceVu0CopyVector(ep, drawElm->m_ep);
+                    ccTransPosW2P(spP, sp);
+                    ccTransPosW2P(epP, ep);
+                    ccTransPosW2P(posP, pos);
+                    sceVu0AddVector(posP, posP, drawElm->m_speed);
+                    ccTransPosP2W(drawElm->m_pos, posP);
+                    sceVu0CopyVector(pos, drawElm->m_pos);
+                    sceVu0AddVector(drawElm->m_speed, drawElm->m_speed, drawElm->m_accel);
+                    ClearVector(speed);
+                    if (ccGetDist3D(speed, drawElm->m_speed) > 200.0f) {
+                        sceVu0Normalize(speed, drawElm->m_speed);
+                        sceVu0ScaleVector(drawElm->m_speed, speed, 200.0f);
+                    }
+                    drawElm->Main();
+                    if (pos[2] <= ep[2]) {
+                        pos[2] = ep[2];
+                        drawElm->m_delFlag = 1;
+                        Shock(ep);
+                    }
+                    allEnd = 0;
+                }
+            }
+            elements++;
+        }
+        int DAMAGE[4] = { 0, 10, 20, 30 };
+        if (m_attr != 0x8 && (count == DAMAGE[0] + 5 || count == DAMAGE[1] + 5 || count == DAMAGE[2] + 5 || count == DAMAGE[3] + 5)) {
+            if (ccSkillEntryCheck(m_skillPtr)) {
+                ccChar* creator;
+                float tPos[4];
+                int tType;
+                int ID;
+
+                creator = m_skillPtr->creator;
+                sceVu0CopyVector(tPos, m_skillPtr->tPos);
+                tType = m_skillPtr->tType;
+                ID = m_skillPtr->ID;
+                ccSkillDamage2(creator, m_skillPtr->target, tPos, tType, m_skillPtr->acFlag, ID);
+            }
+        }
+        if (allEnd) {
+            m_count = 0;
+            m_proccess++;
+        }
+        break;
+    case 1:
+        if (m_count++ == 15) {
+            m_delFlag = 1;
+        }
+        break;
+    }
+}
 // Counts down the element's life, then draws it.
 void ccDrawElement::Main()
 {
