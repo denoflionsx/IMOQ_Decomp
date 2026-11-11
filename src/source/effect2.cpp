@@ -3373,6 +3373,11 @@ ccThunderBoltElement::~ccThunderBoltElement()
     delete EffCmp;
     delete[] m_thunderTbl;
 }
+extern ccParticleGeneratorParam MissileSmokeGenerator[];
+extern ccParticleForceFieldParam MissileSmokeForceField[];
+extern ccParticleGeneratorParam BurstSmokeGenerator[];
+extern ccParticleForceFieldParam BurstSmokeForceField[];
+
 ccThunderBoltElement::ccThunderBoltElement(float* vec, int SetTime, float Ran, int num, ccEffThunderData* dat)
 {
     char* CLUT;
@@ -3471,7 +3476,94 @@ void ccThunderBoltElement::SetBreakPoint()
         tbl[i].breakPoint = abs(ccRand() & 7) + 5;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__20ccThunderBoltElementFv);
+// Each bolt is a chain of randomly bent segments from its spot; smoke rises at the start and bursts at the end.
+void ccThunderBoltElement::Draw()
+{
+    int tempBre;
+    int i;
+    THUNDER_T* tbl;
+    ccClump* thunder;
+    float tempSpot[4];
+    float tempSpotNew[4];
+    float NewPos[4];
+    float ModelRange;
+    float range;
+    float XRot;
+    float Rot;
+    float Mat[4][4];
+    float ModelMat[4][4];
+    float TestMat[4][4];
+    float scale;
+    int breakPointNum;
+    int num;
+
+    tbl = m_thunderTbl;
+    thunder = EffCmp;
+    num = Num;
+    if (flg) {
+        ccParticleGenerator* gp;
+
+        MissileSmokeGenerator[8].gLife = Time;
+        if (350.0f > BottomRange + 100.0f) {
+            MissileSmokeGenerator[8].gRadius = 350.0f;
+        }
+        else {
+            MissileSmokeGenerator[8].gRadius = BottomRange + 100.0f;
+        }
+        gp = new ccParticleGenerator(&MissileSmokeGenerator[8], &MissileSmokeForceField[9], 0, 0, 0);
+        sceVu0AddVector(CenterPos, CenterPos, DefaultData.OffSet);
+        sceVu0CopyVector(gp->pos, CenterPos);
+        if (gp) {
+            gp->distSW = 0;
+        }
+        startParticleGenerator(gp);
+        flg = 0;
+    }
+    ModelRange = 200.0f;
+    range = 0.0011111111f * ModelRange;
+    for (i = 0; i < num; i++) {
+        ClearVector(tempSpotNew);
+        scale = DefaultScale + fabs(ccRandF(RandScale));
+        sceVu0CopyVector(tempSpotNew, tbl->spot);
+        breakPointNum = tbl->breakPoint;
+        for (tempBre = 0; tempBre < breakPointNum; tempBre++) {
+            sceVu0UnitMatrix(Mat);
+            sceVu0CopyMatrix(TestMat, Mat);
+            ClearVector(NewPos);
+            Mat[0][0] = scale;
+            Mat[1][1] = range;
+            Mat[2][2] = scale;
+            NewPos[1] = ModelRange;
+            Rot = ccRandF(3.1415927f);
+            XRot = DefaultAngle + fabs(ccRandF(RandAngle));
+            sceVu0RotMatrixX(Mat, Mat, XRot);
+            sceVu0RotMatrixZ(Mat, Mat, Rot);
+            sceVu0RotMatrixX(TestMat, TestMat, XRot);
+            sceVu0RotMatrixZ(TestMat, TestMat, Rot);
+            sceVu0CopyVector(tempSpot, tempSpotNew);
+            sceVu0TransMatrix(ModelMat, Mat, tempSpot);
+            sceVu0ApplyMatrix(tempSpotNew, TestMat, NewPos);
+            sceVu0AddVector(tempSpotNew, tempSpotNew, tempSpot);
+            SetFrameMatrix(thunder, ModelMat);
+            thunder->Draw();
+        }
+        tbl++;
+    }
+    if (hoge++ == Time) {
+        m_delFlag = 1;
+        EndFlg = 1;
+        if (flg2) {
+            ccParticleGenerator* gp2;
+
+            gp2 = new ccParticleGenerator(&BurstSmokeGenerator[10], &BurstSmokeForceField[15], 0, 0, 0);
+            if (gp2) {
+                gp2->distSW = 0;
+            }
+            sceVu0CopyVector(gp2->pos, CenterPos);
+            startParticleGenerator(gp2);
+        }
+    }
+}
 ccResistantShieldElement::~ccResistantShieldElement()
 {
     delete m_anmShield;
