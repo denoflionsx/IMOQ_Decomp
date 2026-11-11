@@ -4047,12 +4047,15 @@ both linked-source comparisons; compiling the guarded executor alongside it can
 still change the float nodes' arena state.
 
 The guarded camera includes the explicit direct-position case in its orbit
-switch, retaining retail's jump table. Its interpolation rates are cached for
-the three component divisions; those cache names are inferred and may represent
-inline parameters. Directional pad input accumulates into the short `pow`, and
-vertical rotation is assigned to the recorded short `r` before subtracting power.
-The enemy lookup uses the shared `GetBaseParam` API. Its standalone body stays
-exact; its camera expansion still shares a base-pointer load that retail repeats.
+switch, retaining retail's jump table. Its inferred three-component divider
+captures each rate once, and its inferred angle-delta writer wraps pitch and yaw
+before interpolation. These boundaries account for the absent caller caches;
+their names are ours. All 18 local names, declaration order, and recorded
+locations agree with retail, while the angle-temporary scopes remain inferred.
+Directional pad input accumulates into the short `pow`, and vertical rotation
+is assigned to the recorded short `r` before subtracting power. The enemy lookup
+uses the shared `GetBaseParam` API. Its standalone body stays exact; its camera
+expansion still shares a base-pointer load that retail repeats.
 
 The stream wrapper closes its optional message at the completion sentinel and
 jumps to the shared thread cleanup. Its frame setup uses the BBS forwarding

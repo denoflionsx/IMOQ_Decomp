@@ -6243,6 +6243,26 @@ void ccEvent::SetEventPoint(int floor, int block, int evnum)
 }
 
 #ifdef NON_MATCHING
+// Inferred three-component divider; the name is ours.
+static inline void DivideCameraVector(float* v, float rate)
+{
+    v[0] /= rate;
+    v[1] /= rate;
+    v[2] /= rate;
+}
+
+// Inferred angle-delta writer; the name is ours.
+static inline void SetWrappedCameraDelta(float& delta, float r)
+{
+    delta = r;
+    if (r > 3.1415927f) {
+        delta = -(6.2831855f - r);
+    }
+    else if (r < -3.1415927f) {
+        delta = 6.2831855f + r;
+    }
+}
+
 void ccEvent::CamCtrl()
 {
     struct S {
@@ -6285,10 +6305,7 @@ void ccEvent::CamCtrl()
     }
     if (cam.vpRate) {
         sceVu0SubVector(s->view, cam.vpTarget, cam.vp);
-        float rate = cam.vpRate;
-        s->view[0] /= rate;
-        s->view[1] /= rate;
-        s->view[2] /= rate;
+        DivideCameraVector(s->view, cam.vpRate);
         sceVu0AddVector(cam.vp, cam.vp, s->view);
         cam.vp[3] = 1.0f;
         cam.vpRate -= 1.0f;
@@ -6310,31 +6327,10 @@ void ccEvent::CamCtrl()
         break;
     case 2:
         if (cam.cpRate) {
-            {
-                float r = DEG2RAD(cam.rotTarget[0]) - cam.rot[0];
-                s->rot[0] = r;
-                if (r > 3.1415927f) {
-                    s->rot[0] = -(6.2831855f - r);
-                }
-                else if (r < -3.1415927f) {
-                    s->rot[0] = 6.2831855f + r;
-                }
-            }
-            {
-                float r = DEG2RAD(cam.rotTarget[1]) - cam.rot[1];
-                s->rot[1] = r;
-                if (r > 3.1415927f) {
-                    s->rot[1] = -(6.2831855f - r);
-                }
-                else if (r < -3.1415927f) {
-                    s->rot[1] = 6.2831855f + r;
-                }
-            }
+            SetWrappedCameraDelta(s->rot[0], DEG2RAD(cam.rotTarget[0]) - cam.rot[0]);
+            SetWrappedCameraDelta(s->rot[1], DEG2RAD(cam.rotTarget[1]) - cam.rot[1]);
             s->rot[2] = cam.distTarget - cam.dist;
-            float rate = cam.cpRate;
-            s->rot[0] /= rate;
-            s->rot[1] /= rate;
-            s->rot[2] /= rate;
+            DivideCameraVector(s->rot, cam.cpRate);
             cam.rot[0] += s->rot[0];
             {
                 float r = s->rot[0];
