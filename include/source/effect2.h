@@ -935,6 +935,7 @@ public:
     /* 0x5A0 */ ELEMENT_T* m_elements;
     /* 0x5B0 */ sceVu0FVECTOR m_tPos;
 
+    ccSoilSummonsElement(ccSkill* skillPtr, int level);
     ~ccSoilSummonsElement();
     void Main();
 }; /* size 0x5C0 */
