@@ -287,7 +287,46 @@ ccSummonsSystemElement::~ccSummonsSystemElement()
         delete m_effSummon;
     }
 }
+#ifdef NON_MATCHING
+// Retail also loads the circle's scale state after the switch without using it.
+void ccSummonsSystemElement::Main()
+{
+    ccMagicCircleElement* eff = m_effCircle;
+    int scaleEnd;
+    int fadeEnd;
+
+    if (eff) {
+        fadeEnd = 0;
+        switch (eff->m_status[0]) {
+        case 1:
+            if (m_count++ == 60) {
+                eff->FadeOut(0.0f, 30.0f);
+                eff->m_status[0]++;
+            }
+            break;
+        case 3:
+            fadeEnd = 1;
+            break;
+        }
+        scaleEnd = eff->m_status[1];
+        if (fadeEnd) {
+            eff->m_delFlag = 1;
+            m_effCircle = 0;
+        }
+    }
+    m_proccess++;
+    if (m_count >= 30) {
+        if (!m_effSummon->m_delFlag) {
+            m_effSummon->Main();
+        }
+        else if (!m_effCircle) {
+            m_delFlag = 1;
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__22ccSummonsSystemElementFv);
+#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__25ccDarkUpheavalMngrElementFP7ccSkilli);
 ccDarkUpheavalMngrElement::~ccDarkUpheavalMngrElement()
 {
