@@ -2,6 +2,7 @@
 #define CCEFF_DEFAULT_CTOR
 #define CCEFF_SET_BLEND_TYPE
 #define CCCLUMP_STREAM_CTOR
+#define CCCLUMP_CHANGE_CLUT
 #include "include_asm.h"
 
 #pragma inline_depth(4)
@@ -1814,7 +1815,29 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5981);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5982);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5983);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", SetModel__13ccRingElementFi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__13ccRingElementFPfPfPfi);
+ccRingElement::ccRingElement(float* VP, float* VR, float* VS, int Mode)
+{
+    ccClutChunk* tempChunk;
+
+    EnyFlg = 0;
+    Flg = 0;
+    Transparency = 1.0f;
+    Tpoint = 0.05f;
+    CLUTSTR = 0;
+    SetModel(Mode);
+    Effccsc = ccStream::GetCCSAdrs("particle");
+    EffCmp = new ccClump(Effccsc, CMPSTR);
+    EffCmp->SetFogSw(0);
+    if (CLUTSTR) {
+        EffCmp->Duplicate(0x2000);
+        tempChunk = (ccClutChunk*)Effccsc->GetChunkAdrsF(CLUTSTR, 0);
+        EffCmp->ChangeClut(tempChunk, (ccClutChunk*)Effccsc->GetChunkAdrsF(CLUT, 0));
+    }
+    sceVu0CopyVector(Pos, VP);
+    sceVu0CopyVector(Rot, VR);
+    sceVu0CopyVector(Scale, VS);
+    Spoint[0] = Spoint[1] = Spoint[2] = Spoint[3] = 0.5f;
+}
 // A spreading ring grows by Spoint and fades by Tpoint each frame until it vanishes.
 void ccRingElement::Draw()
 {

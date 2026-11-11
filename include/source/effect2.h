@@ -518,6 +518,7 @@ public:
 
     ccRingElement(float* VP, float* VR, float* VS, int Mode);
     ~ccRingElement();
+    void SetModel(int mode);
     void Draw();
 }; /* size 0x200 */
 typedef char check_size_ccRingElement[sizeof(ccRingElement) == 0x200 ? 1 : -1];
