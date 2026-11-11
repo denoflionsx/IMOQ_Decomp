@@ -5118,8 +5118,11 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6763);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6764);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6765_6AC510);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6766);
-#ifdef NON_MATCHING
-// Retail loads nameTbl[i] before m_anm for the part lookup.
+// Same inline helper as the area units.
+inline void* GetSubst(ccAnm* anm, char* name)
+{
+    return anm->GetSubstAdrsF(name, 0);
+}
 // Recolours the explosion's four parts with the attribute's palette variant.
 ccExplodeElement::ccExplodeElement(int attr)
 {
@@ -5157,7 +5160,7 @@ ccExplodeElement::ccExplodeElement(int attr)
         break;
     }
     for (i = 0; i < 4; i++) {
-        obj = (ccObj*)m_anm->GetSubstAdrsF(nameTbl[i], false);
+        obj = (ccObj*)GetSubst(m_anm, nameTbl[i]);
         strcpy(buff, cltTbl[i]);
         strcat(buff, c);
         clut = (ccClutChunk*)ccsc->GetChunkAdrsF(buff, 0);
@@ -5168,11 +5171,6 @@ ccExplodeElement::ccExplodeElement(int attr)
         obj->fogSW = 0;
     }
 }
-#else
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6762);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6767);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__16ccExplodeElementFi);
-#endif
 ccExplodeElement::~ccExplodeElement()
 {
     delete m_anm;
