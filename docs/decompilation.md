@@ -3391,12 +3391,12 @@ numbers as `lcnum * 4 + 1` before lookup; the modified-parameter temporary
 preserves retail's register allocation. Retail records only the converter's
 parameters; its source locals are inferred.
 
-`system/libccs2.cpp` reconstructs all 77 native bodies. The partial unit links
-72 compiler-exact functions; 5 retain typed drafts under `NON_MATCHING`.
-Its profile is `-O4,p -inline auto`, as in the matched `libccs` and `libcc3d`
+`system/libccs2.cpp` reconstructs all 77 native bodies, and all of them are
+compiler-exact without assembly fallbacks. Its profile is `-O4,p -inline auto`, as in the matched `libccs` and `libcc3d`
 siblings. Their chunk layouts, `ccCoord::SetTransparency`, model hit helpers,
 and animation-controller interfaces restore the shared structure. Stream data,
-small BSS, local animation model storage, and fallback rodata remain assembly-owned.
+small BSS, and fallback rodata remain assembly-owned; `SetAnm`'s static model
+table is owned by the C object's `.bss`.
 
 `Decode_Texture` owns its four-entry fallback VRAM-position table. `TextureDataOf`
 is an inferred inline getter; its name is ours. Width and height are computed
@@ -3414,10 +3414,13 @@ light case, all three nodes land on fitting bytes.
 The control-work list is freed through an inferred inline, `FreeCtrlWork`.
 Retail records one `now`/`next` pair in the `ccAnm` destructor (the clump
 list's) and none in `SetAnm`, so the second loop's locals belong to an inline
-in both. The destructor is unchanged by it. `SetAnm`'s draft is a pure
-register permutation of retail (no structural difference); retail also keeps
-a record for `j` with a register, which the draft's `j` loses to strength
-reduction.
+in both. The destructor is unchanged by it. In `SetAnm`, both material
+loops count with `j`, which retail records in a register: the first loop is
+`j`'s own range, and the second is a later range that MWCC colors like a
+temporary. The substitution counter in the `0x200` case is a separate local
+that strength reduction removes completely, so it gets no DWARF record; its
+name, `matNo`, is ours. MWCC drops fully eliminated locals from DWARF, so a
+counter missing from the records can still be real source.
 
 `ccAnmOption` has the native local/global values and byte-sized enum ABI.
 Controller reset/evaluation retain the member receiver even though their DWARF
