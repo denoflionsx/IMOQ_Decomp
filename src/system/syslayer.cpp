@@ -688,7 +688,7 @@ static void iFuncBuffSampling1(bsPacket1* pk1)
 extern const unsigned long alphaBlendTbl[9];
 
 #pragma inline_depth(3)
-// Temporary-texture setup still differs in scheduling and registers.
+// Integer mask setup still differs in the temporary-texture path.
 void ccBufferSampling::MakePacket(ccLayer* layer)
 {
     struct S {
@@ -715,7 +715,7 @@ void ccBufferSampling::MakePacket(ccLayer* layer)
         float h;
         int thw;
 
-        pk1 = (bsPacket1*)GetWorkSub(sizeof(bsPacket1), layer->packetCtrl.useGrp->grpRoot, ccDrawPacket::checkSize);
+        pk1 = (bsPacket1*)layer->packetCtrl.GetWork(sizeof(bsPacket1));
         if (pk1) {
             *(u_long128*)&pk1->bs2.nextTag = 0;
             pk1->bs2.nextTag.id = 0x20;
@@ -735,9 +735,9 @@ void ccBufferSampling::MakePacket(ccLayer* layer)
             bs1->box[0].uv.V = bs1->box[1].uv.V = s->wpos[1];
             bs1->box[2].uv.V = bs1->box[3].uv.V = s->wpos[3];
             bs1->box[0].uvaddr = bs1->box[1].uvaddr = bs1->box[2].uvaddr = bs1->box[3].uvaddr = 3;
-            bs1->box[0].xyz.Z = bs1->box[1].xyz.Z = bs1->box[2].xyz.Z = bs1->box[3].xyz.Z = 0xFFFFFFFF;
             iw = (1 << tw) << 4;
             ih = (1 << th) << 4;
+            bs1->box[0].xyz.Z = bs1->box[1].xyz.Z = bs1->box[2].xyz.Z = bs1->box[3].xyz.Z = 0xFFFFFFFF;
             bs1->box[0].xyz.X = bs1->box[2].xyz.X = 8;
             bs1->box[1].xyz.X = bs1->box[3].xyz.X = iw + 8;
             bs1->box[0].xyz.Y = bs1->box[1].xyz.Y = 8;
@@ -867,7 +867,7 @@ void ccBufferSampling::MakePacket(ccLayer* layer)
         float w;
         float h;
 
-        pk0 = (bsPacket0*)GetWorkSub(sizeof(bsPacket0), layer->packetCtrl.useGrp->grpRoot, ccDrawPacket::checkSize);
+        pk0 = (bsPacket0*)layer->packetCtrl.GetWork(sizeof(bsPacket0));
         if (pk0) {
             *(u_long128*)&pk0->bs0.nextTag = 0;
             pk0->bs0.nextTag.id = 0x20;
