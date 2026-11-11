@@ -20389,7 +20389,6 @@ void ccMenuCtrl::GtNewMenuDisp()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtNewMenuDisp__10ccMenuCtrlFv);
 #endif
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit21514);
-#ifdef NON_MATCHING
 // Opens a gate from the order list: the chosen entry's address is confirmed, then the gate opens
 // or, for a protected area, the hacking screen follows.
 void ccMenuCtrl::GtListMenu()
@@ -20579,9 +20578,6 @@ void ccMenuCtrl::GtListMenu()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtListMenu__10ccMenuCtrlFv);
-#endif
 // The gate order list for this server: each entry's address, with a mark on gates already opened.
 void ccMenuCtrl::GtListMenuDisp()
 {
@@ -20607,7 +20603,7 @@ void ccMenuCtrl::GtListMenuDisp()
         }
     }
     font->SetType(1);
-    font->ctrl |= 0x10;
+    font->ctrl = font->ctrl | 0x10;
     menuWindow->SetPos(39.0f, 96.0f);
     if (ml->my > ml->y) {
         menuWindow->DispSquareSB(ml->x, ml->y, ml->dy, ml->my, 0, "WORD");
