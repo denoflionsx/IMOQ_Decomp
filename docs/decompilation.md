@@ -3916,7 +3916,8 @@ The weak tail is ordered `ccThunderBoltElement::Main`, `ccTornadeElement`'s
 implicit destructor, `ccEnergyGrowElement::Main`, `ccSoilUpheavalElement`'s
 implicit destructor and `ccLightBallElement::Draw`. Their key functions (the
 thunderbolt, energy-grow and light-ball destructors, `ccTornadeElement::Main` and
-`ccSoilUpheavalElement::Draw`) must convert together. `ccTreeUpheavalElement`'s
+`ccSoilUpheavalElement::Draw`) converted together; once all five are compiled,
+the compiler emits the tail in retail order. `ccTreeUpheavalElement`'s
 constructor waits for `ccTreeSummonsElement`'s constructor, which first emits
 the shared `CMP_x401b_1` literal.
 
