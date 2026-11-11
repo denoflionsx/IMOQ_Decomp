@@ -428,6 +428,7 @@ public:
     /* 0x5A0 */ ccSkill* m_skillPtr;
     /* 0x5B0 */ sceVu0FVECTOR m_tPos;
 
+    ccSoilUpheavalMngrElement(ccSkill* skillPtr, int level);
     ~ccSoilUpheavalMngrElement();
     void Main();
     ccEffectElement* _Entry(int type);

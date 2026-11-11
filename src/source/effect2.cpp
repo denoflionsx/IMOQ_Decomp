@@ -2953,7 +2953,42 @@ ccEffectElement* ccSummonsElementGenerate(ccSkill* skillPtr, int attr, int level
     sceVu0CopyVector(pos, skillPtr->tPos);
     return eff;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", ccUpheavalElementGenerate__FP7ccSkilli);
+inline ccSoilUpheavalMngrElement::ccSoilUpheavalMngrElement(ccSkill* skillPtr, int level)
+{
+    m_skillPtr = skillPtr;
+    m_level = level;
+    m_target = skillPtr->target;
+    sceVu0CopyVector(m_pos, skillPtr->tPos);
+    sceVu0CopyVector(m_sp, skillPtr->tPos);
+    sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
+    if (level == 4) {
+        ccStream::GetCCSAdrs("particle");
+    }
+}
+ccEffectElement* ccUpheavalElementGenerate(ccSkill* skillPtr, int level)
+{
+    ccEffectElement* eff = 0;
+
+    switch (skillPtr->param->type & 0xFC) {
+    case 0x8:
+        eff = new ccIceUpheavalMngrElement(skillPtr, level);
+        break;
+    case 0x20:
+        eff = new ccTreeUpheavalMngrElement(skillPtr, level);
+        break;
+    case 0x4:
+        eff = new ccSoilUpheavalMngrElement(skillPtr, level);
+        break;
+    case 0x80:
+        eff = new ccDarkUpheavalMngrElement(skillPtr, level);
+        break;
+    }
+    if (ccEffectElementManager::GetInstance()->Entry(eff) == false) {
+        delete eff;
+        eff = 0;
+    }
+    return eff;
+}
 ccEffectElement* ccSkillTornadeElementsGenerate(ccSkill* skillPtr, int level)
 {
     ccEffectElement* eff = new ccTornadeElement(skillPtr, level);
