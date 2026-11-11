@@ -81,6 +81,17 @@ public:
     /* 0x90 */ ccSprite* hackMask;
 
     ccHackMenu(ccStream* c);
+    // Inferred inline API; the name is ours. FAKEMATCH: the a and c locals order the loads.
+    void SetView(ccLayer* l)
+    {
+        ccAnm* a;
+        ccCam* c;
+
+        ccLayer::active = l;
+        a = camAnm;
+        c = a->cam;
+        l->view->SetView(*c, 0);
+    }
     void Draw();
     int Select();
 }; /* size 0xA0 */
@@ -12356,8 +12367,7 @@ void ccMenuCtrl::GtTownMenuDisp()
         }
     }
 }
-// Retail keeps these tables static; they stay visible until ccHackMenu links from C.
-char* hackCrystalOn[16] = {
+static char* hackCrystalOn[16] = {
     "OBJ_xdhon05",
     "OBJ_xdhon06",
     "OBJ_xdhon07",
@@ -12375,7 +12385,7 @@ char* hackCrystalOn[16] = {
     "OBJ_xdhon03",
     "OBJ_xdhon04",
 };
-char* hackCrystalOnF[16] = {
+static char* hackCrystalOnF[16] = {
     "OBJ_xdhon05f",
     "OBJ_xdhon06f",
     "OBJ_xdhon07f",
@@ -12393,7 +12403,7 @@ char* hackCrystalOnF[16] = {
     "OBJ_xdhon03f",
     "OBJ_xdhon04f",
 };
-char* hackCrystalOff[16] = {
+static char* hackCrystalOff[16] = {
     "OBJ_xdhoff05",
     "OBJ_xdhoff06",
     "OBJ_xdhoff07",
@@ -12476,7 +12486,196 @@ ccHackMenu::ccHackMenu(ccStream* c)
     hackMask->SetTexelSize(56, 48);
     hackMask->SetDrawSize(56.0f, 50.0f);
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", Draw__10ccHackMenuFv);
+// Draws the scene, rotates the crystal ring to the selected core and shows each crystal as
+// unused, set, or beyond the protect count. The item list marks the cores the area requires.
+void ccHackMenu::Draw()
+{
+    EVENTAREA_INFO* info;
+    int anm;
+
+    info = worldman->GetEventAreaInfo();
+    SetView(layer);
+    anm = backAnm->AnimateForward();
+    backAnm->Draw();
+    if (anm) {
+        backAnm->SetAnm(ccs, "ANM_xdhback1", 0);
+        backAnm->SetFogSw(0);
+    }
+    if (crystal) {
+        float p2;
+        ccObj* obj;
+        float m[4][4];
+        int s;
+        int i;
+        int ix;
+
+        crystalAnm->AnimateForward();
+        // FAKEMATCH: loading the constant through p2 keeps it in its own register.
+        p2 = -1.5707964f;
+        p2 = p2 * select + selectCnt * p2 / 10.0f;
+        if (p2 > 3.1415927f) {
+            p2 = p2 - 3.1415927f - 3.1415927f;
+        }
+        else if (p2 < -3.1415927f) {
+            p2 = 3.1415927f + (3.1415927f + p2);
+        }
+        obj = (ccObj*)crystalAnm->GetSubstAdrsF("OBJ_xdhroll", 0);
+        sceVu0UnitMatrix(m);
+        sceVu0RotMatrixZ(m, m, p2);
+        sceVu0MulMatrix(obj->matrix, mat, m);
+        obj->matCalcSW = 1;
+        for (s = 0; s < 4; s++) {
+            for (i = 0; i < 4; i++) {
+                ix = s * 4 + i;
+                if (i >= info->protect[s * 2 + 1]) {
+                    obj = (ccObj*)crystalAnm->GetSubstAdrsF(hackCrystalOff[ix], 0);
+                    obj->dispSW = 0;
+                    obj = (ccObj*)crystalAnm->GetSubstAdrsF(hackCrystalOn[ix], 0);
+                    obj->dispSW = 0;
+                    obj = (ccObj*)crystalAnm->GetSubstAdrsF(hackCrystalOnF[ix], 0);
+                    obj->dispSW = 0;
+                }
+                else if (i < setNum[s]) {
+                    obj = (ccObj*)crystalAnm->GetSubstAdrsF(hackCrystalOff[ix], 0);
+                    obj->dispSW = 0;
+                    obj = (ccObj*)crystalAnm->GetSubstAdrsF(hackCrystalOn[ix], 0);
+                    obj->dispSW = 3;
+                    obj = (ccObj*)crystalAnm->GetSubstAdrsF(hackCrystalOnF[ix], 0);
+                    obj->dispSW = 3;
+                }
+                else {
+                    obj = (ccObj*)crystalAnm->GetSubstAdrsF(hackCrystalOff[ix], 0);
+                    obj->dispSW = 3;
+                    obj = (ccObj*)crystalAnm->GetSubstAdrsF(hackCrystalOn[ix], 0);
+                    obj->dispSW = 0;
+                    obj = (ccObj*)crystalAnm->GetSubstAdrsF(hackCrystalOnF[ix], 0);
+                    obj->dispSW = 0;
+                }
+            }
+        }
+        crystalAnm->Draw();
+    }
+    if (frame) {
+        frameAnm->AnimateForward();
+        frameAnm->Draw();
+    }
+    if (complete) {
+        compAnm->AnimateForward();
+        compAnm->Draw();
+    }
+    switch (fontStatus) {
+    case 0:
+        fontAlpha = 0;
+        break;
+    case 1:
+        fontAlpha += 16;
+        if (fontAlpha >= 128) {
+            fontAlpha = 128;
+            fontStatus = 2;
+        }
+        break;
+    case 2:
+        fontAlpha = 128;
+        break;
+    case 3:
+        fontAlpha -= 6;
+        if (fontAlpha <= 0) {
+            fontAlpha = 0;
+            fontStatus = 0;
+        }
+        break;
+    }
+    if (fontAlpha) {
+        {
+            int c;
+            int l;
+            int i;
+            int num0;
+            int num1;
+            int req;
+            char str[4];
+
+            font->SetType(2);
+            for (c = 0; c < 2; c++) {
+                for (l = 0; l < 13; l++) {
+                    i = c * 13 + l;
+                    num0 = saveData->GetItemNum(0, 15, i);
+                    num1 = num0;
+                    req = 0;
+                    if (info->protect[1] && info->protect[0] == i) {
+                        req = info->protect[1];
+                        num1 = num0 - setNum[0];
+                    }
+                    else if (info->protect[3] && info->protect[2] == i) {
+                        req = info->protect[3];
+                        num1 = num0 - setNum[1];
+                    }
+                    else if (info->protect[5] && info->protect[4] == i) {
+                        req = info->protect[5];
+                        num1 = num0 - setNum[2];
+                    }
+                    else if (info->protect[7] && info->protect[6] == i) {
+                        req = info->protect[7];
+                        num1 = num0 - setNum[3];
+                    }
+                    if (req) {
+                        if (req <= num0) {
+                            font->SetColor(22);
+                        }
+                        else {
+                            font->SetColor(18);
+                        }
+                    }
+                    else {
+                        font->SetColor(17);
+                    }
+                    font->SetAlpha(fontAlpha);
+                    font->ccSprite::SetPos(365.0f + 61.0f * c, 58.0f + 21.4f * l);
+                    str[0] = c * 13 + 'A' + l;
+                    str[1] = ' ';
+                    str[2] = 0;
+                    // FAKEMATCH: the redundant cast loads str's address before font.
+                    font->MakePacketStr((char*)str, 0);
+                    font->MakeNum(0, 2, num1);
+                }
+            }
+        }
+        {
+            int sn;
+            int alpha;
+            int sc;
+            int n;
+
+            sn = select;
+            alpha = fontAlpha - (fontAlpha >> 3);
+            sc = selectCnt;
+            if (sc) {
+                if (sc < 0) {
+                    sc = -sc;
+                }
+                if (sc < 5) {
+                    alpha = alpha * (5 - sc) / 5;
+                }
+                else {
+                    alpha = alpha * (sc - 5) / 5;
+                    sn = selectOld;
+                }
+            }
+            hackMask->SetColor(7);
+            hackMask->SetAlpha(alpha);
+            n = info->protect[sn * 2 + 1];
+            if (n > 0) {
+                n -= setNum[sn];
+                hackMask->SetPos(180.0f, 272.0f);
+                hackMask->MakePacket(n / 10 + 26, 1);
+                hackMask->MakePacket(n % 10 + 26, 1);
+                hackMask->SetPos(116.0f, 272.0f);
+                hackMask->MakePacket(info->protect[sn * 2], 1);
+            }
+        }
+        hackMask->SendPacket();
+    }
+}
 // Returns the confirm or cancel button once pressed; confirm only counts when every
 // crystal count matches the area's protect requirement.
 int ccHackMenu::Select()
