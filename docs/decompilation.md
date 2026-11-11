@@ -2609,8 +2609,9 @@ reference. The compiler's section-relative relocations are intact, but
 [objdiff's MIPS pairing](https://github.com/encounter/objdiff/blob/main/objdiff-core/src/arch/mips.rs)
 keeps only one pending HI16 and displays the other as the data-section marker.
 The linked instruction bytes match retail. No reference relocation, source
-alias, or instruction is changed to hide this; the default progress report
-continues to count this function as nonmatching.
+alias, or instruction is changed to hide this. Default progress credits the
+complete linked unit; a direct object diff still exposes this comparison
+limitation.
 
 The reconstructed writable data matches all `0x1a70` retail bytes from
 `0x2f8ec0`, including the library stamp, flags, function-local `c_cnt`,
