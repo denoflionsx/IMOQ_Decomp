@@ -1703,9 +1703,11 @@ static inline void CopyCharPosP(float* d, ccChar* c)
     sceVu0CopyVector(d, c->posP);
 }
 
-#ifdef NON_MATCHING
-// Exact as written, but retail's debug records give the locals as s, cmnd, tType, result, eType, range with s unregistered.
-// In that order with ccSpadAlloc the scratch pointer and the distance inline's base swap $s1/$s2.
+inline ccCharBaseParam* ccChar::GetBaseParam()
+{
+    return base;
+}
+
 int ccSkillModifyCondition(ccChar* caster, ccChar* target, int skillID, int item, int successFlag)
 {
     struct S {
@@ -1713,15 +1715,14 @@ int ccSkillModifyCondition(ccChar* caster, ccChar* target, int skillID, int item
         sceVu0FVECTOR pos0;
         sceVu0FVECTOR pos1;
     };
-    float range;
-    int result;
-    int tType;
-    int eType;
-    ccChar* cmnd;
     S* s;
+    ccChar* cmnd;
+    int tType;
+    int result;
+    int eType;
+    float range;
 
-    s = (S*)ccSys->spadAdrs;
-    ccSys->spadAdrs += sizeof(S);
+    s = (S*)ccSpadAlloc(sizeof(S));
     result = 0;
     tType = TypeOf(target);
     range = ccGetSkillParam(skillID)->targetRange;
@@ -1744,7 +1745,7 @@ int ccSkillModifyCondition(ccChar* caster, ccChar* target, int skillID, int item
                 sceVu0SubVector(s->pos1, s->pos1, s->pos0);
                 s->pos1[2] = 0.0f;
                 s->pos1[3] = 1.0f;
-                s->dist = DistXY(s->pos1, cmnd->base);
+                s->dist = DistXY(s->pos1, cmnd->GetBaseParam());
                 if (s->dist <= range) {
                     if (successFlag || (item == 1 && (skillID == 156 || skillID == 162)) || ccCheckConditionSkillSuccess(cmnd, skillID)) {
                         _ccSkillModifyCondition(caster, cmnd, skillID);
@@ -1774,9 +1775,6 @@ int ccSkillModifyCondition(ccChar* caster, ccChar* target, int skillID, int item
     ccSys->spadAdrs = (unsigned int)s;
     return result;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/skill", ccSkillModifyCondition__FP6ccCharP6ccChariii);
-#endif
 
 int ccSkillModifyCondition(ccChar* caster, float* tPos, int tType, int skillID, int item, int successFlag)
 {
@@ -2745,8 +2743,6 @@ void ccSkill::ConvergenceSystem()
 }
 
 #ifdef NON_MATCHING
-// Structure and constants follow retail; what remains is register choice. Retail's allocator sets TC3 aside before the
-// generator pointer and its index, so TS, s and s1 take $s2-$s4 and TC3 $s6; it also keeps r in $f20 and d in $f21.
 void ccSkill::UpheavalSystem()
 {
     int START;
@@ -2862,24 +2858,24 @@ void ccSkill::UpheavalSystem()
         if (eff) {
             eff->lifeTime = 80;
             if (s < 5) {
-                d = 150.0f;
+                r = 150.0f;
             }
             else if (s < 9) {
-                d = 200.0f;
+                r = 200.0f;
             }
             else if (s < 13) {
-                d = 300.0f;
+                r = 300.0f;
             }
             else {
-                d = 400.0f;
+                r = 400.0f;
             }
-            r = DEG2RAD(pillarDegTbl[s - 1]);
+            d = DEG2RAD(pillarDegTbl[s - 1]);
             sceVu0CopyVector(pp, tPos);
-            pp[0] += d * cosf(r);
-            pp[1] += d * sinf(r);
+            pp[0] += r * cosf(d);
+            pp[1] += r * sinf(d);
             sceVu0CopyVector(eff->offset, pp);
             __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(rr));
-            rr[2] = DEG2RAD(RAD2DEG(r) + 0x7FFF + 0x4001);
+            rr[2] = DEG2RAD(RAD2DEG(d) + 0x7FFF + 0x4001);
             sceVu0CopyVector(eff->rot, rr);
             ((ccClump*)eff->effPtr)->SetFogSw(1);
         }
