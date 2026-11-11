@@ -49,6 +49,12 @@ inline int SkillDamage(ccChar* attacker, ccSkill* sk)
 }
 
 // Inferred inline API; the name is ours.
+inline int PatternCount(ccEff* eff)
+{
+    return eff->patNum;
+}
+
+// Inferred inline API; the name is ours.
 inline void SetSyncPos(ccParticleGenerator* gp, float* p)
 {
     gp->syncPosType = 0;
@@ -5403,8 +5409,6 @@ ccBubbleElement::~ccBubbleElement()
 {
     delete m_bubble;
 }
-#ifdef NON_MATCHING
-// Retail's wrap test compares into $v0 instead of $at.
 // The bubble animates through its patterns, then fades and shrinks away once fully grown.
 void ccBubbleElement::Draw()
 {
@@ -5417,7 +5421,7 @@ void ccBubbleElement::Draw()
     eff->scaleY = m_scale[1];
     eff->Draw(m_pos, m_pat);
     m_pat++;
-    if (eff->patNum <= m_pat) {
+    if (m_pat >= PatternCount(eff)) {
         m_pat = 0;
     }
     fadeEnd = AnimateFade();
@@ -5437,9 +5441,6 @@ void ccBubbleElement::Draw()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__15ccBubbleElementFv);
-#endif
 ccEffectElement* ccFallElementGenerate(ccSkill* skillPtr, int atr, int level)
 {
     ccEffectElement* eff;
