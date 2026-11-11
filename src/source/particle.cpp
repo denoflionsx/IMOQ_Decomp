@@ -1667,7 +1667,7 @@ retry:
     case 241:
     case 242:
         texture = 59;
-        orgCLUT = 238;
+        orgCLUT = 237;
         break;
     case 243:
     case 244:
