@@ -834,7 +834,263 @@ ccConvergenceElement::~ccConvergenceElement()
     }
     delete[] m_elements;
 }
+#ifdef NON_MATCHING
+// Elements fade in, drift out, then home in on the target. Level 3 shocks each on arrival; level 4 rings them and ends in one big shock.
+void ccConvergenceElement::Main()
+{
+    ELEMENT_T* elements = m_elements;
+    int i;
+    ccDrawElement* elm;
+    float sp[4];
+    float spP[4];
+    float ep[4];
+    float epP[4];
+    float tpos[4];
+    float tposP[4];
+    float pos[4];
+    float posP[4];
+    int allEnd = 1;
+    float dirc[4];
+    int elmNum = m_elmNum;
+    int generateSEOne = m_generateSEOne;
+
+    if (ccSkillEntryCheck(m_skillPtr)) {
+        sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
+    }
+    sceVu0CopyVector(tpos, m_tPos);
+    ccTransPosW2P(tposP, tpos);
+    switch (m_level) {
+    case 3: {
+        for (i = 0; i < elmNum; i++) {
+            if (elements[i].elm->m_delFlag) {
+                continue;
+            }
+            if (--elements[i].interval <= 0) {
+                if (!generateSEOne) {
+                    ccSeOn3D(0x3F, m_tPos);
+                    m_generateSEOne = 1;
+                }
+                elm = elements[i].elm;
+                elm->Main();
+                sceVu0CopyVector(sp, elm->m_sp);
+                sceVu0CopyVector(ep, elm->m_ep);
+                sceVu0CopyVector(pos, elm->m_pos);
+                ccTransPosW2P(spP, sp);
+                ccTransPosW2P(epP, ep);
+                ccTransPosW2P(posP, pos);
+                switch (elements[i].status) {
+                case 0: {
+                    int fadeEnd = elm->AnimateFade();
+                    int scaleEnd = elm->AnimateScale();
+
+                    if (fadeEnd && scaleEnd) {
+                        if (i == 0) {
+                            MoveSE(elements[i].elm->m_pos);
+                        }
+                        elements[i].status++;
+                    }
+                    break;
+                }
+                case 1:
+                    if (elements[i].life-- < 0 || elm->AnimatePos()) {
+                        float v[4];
+
+                        elements[i].status++;
+                        ClearVector(elm->m_speed);
+                        sceVu0SubVector(elm->m_speed, m_tPos, elm->m_pos);
+                        sceVu0ScaleVector(elm->m_speed, elm->m_speed, 0.1f);
+                        sceVu0CopyVector(elm->m_sp, elm->m_pos);
+                        sceVu0CopyVector(elm->m_ep, m_tPos);
+                        elm->m_posFlag = 1;
+                        sceVu0ScaleVector(v, elm->m_speed, 2.0f);
+                        ClearVector(elm->ccAnimateObject::m_accel);
+                        sceVu0SubVector(elm->ccAnimateObject::m_accel, v, elm->m_speed);
+                        sceVu0ScaleVector(elm->ccAnimateObject::m_accel, elm->ccAnimateObject::m_accel, 0.06666667f);
+                        sceVu0CopyVector(elm->m_startSpeed, elm->m_speed);
+                        sceVu0CopyVector(elm->m_endSpeed, v);
+                        sceVu0CopyVector(elm->m_speed, elm->m_speed);
+                        elm->m_accelFlag = 1;
+                        elements[i].life = 30;
+                    }
+                    break;
+                case 2:
+                    if (elements[i].life-- < 0 || elm->AnimatePos()) {
+                        Shock3(pos);
+                        if (i == elmNum - 1 && m_attr == 0x40) {
+                            ccParticleGeneratorParam* gen;
+                            ccParticleForceFieldParam* ff;
+                            ccParticleGenerator* gp;
+
+                            gen = &effElementGeneratorTbl[2];
+                            ff = &effElementFFTbl[8];
+                            gp = new ccParticleGenerator(gen, ff, ff++, 0, 0);
+                            if (gp) {
+                                sceVu0CopyVector(gp->pos, m_tPos);
+                                gp->pTexMod = 0x9C;
+                                startParticleGenerator(gp);
+                            }
+                        }
+                        ShockSE();
+                        elm->m_delFlag = 1;
+                        if (checkCameraShakeRange(m_tPos)) {
+                            ccMenu->menuNoiz->SetNoizBs(20);
+                            cameraShake(2, 2, 20, 2);
+                        }
+                    }
+                    break;
+                }
+            }
+            allEnd = 0;
+        }
+        if (allEnd) {
+            m_delFlag = 1;
+        }
+        break;
+    }
+    case 4: {
+        int allClash = 1;
+
+        switch (m_proccess) {
+        case 0: {
+            int i;
+
+            for (i = 0; i < elmNum; i++) {
+                elm = elements[i].elm;
+                if (elm->m_delFlag) {
+                    continue;
+                }
+                elm->Main();
+                sceVu0CopyVector(sp, elm->m_sp);
+                sceVu0CopyVector(ep, elm->m_ep);
+                sceVu0CopyVector(pos, elm->m_pos);
+                ccTransPosW2P(spP, sp);
+                ccTransPosW2P(epP, ep);
+                ccTransPosW2P(posP, pos);
+                switch (elements[i].status) {
+                case 0:
+                    if (--elements[i].interval <= 0) {
+                        int fadeEnd;
+                        int scaleEnd;
+
+                        if (!generateSEOne) {
+                            m_generateSEOne = 1;
+                            ccSeOn3D(0x3F, elements[i].elm->m_pos);
+                        }
+                        fadeEnd = elm->AnimateFade();
+                        scaleEnd = elm->AnimateScale();
+                        if (fadeEnd && scaleEnd) {
+                            if (m_attr == 3) {
+                                if (!(i & 3)) {
+                                    MoveSE(elm->m_pos);
+                                }
+                            }
+                            else {
+                                MoveSE(elm->m_pos);
+                            }
+                            elements[i].status++;
+                        }
+                    }
+                    allClash = 0;
+                    break;
+                case 1:
+                    if (elements[i].life-- < 0 || elm->AnimatePos()) {
+                        float v[4];
+
+                        elements[i].status++;
+                        ClearVector(elm->m_speed);
+                        sceVu0SubVector(elm->m_speed, m_tPos, elm->m_pos);
+                        sceVu0ScaleVector(elm->m_speed, elm->m_speed, 0.1f);
+                        sceVu0CopyVector(elm->m_sp, elm->m_pos);
+                        sceVu0CopyVector(elm->m_ep, m_tPos);
+                        elm->m_posFlag = 1;
+                        sceVu0ScaleVector(v, elm->m_speed, 2.0f);
+                        ClearVector(elm->ccAnimateObject::m_accel);
+                        sceVu0SubVector(elm->ccAnimateObject::m_accel, v, elm->m_speed);
+                        sceVu0ScaleVector(elm->ccAnimateObject::m_accel, elm->ccAnimateObject::m_accel, 0.06666667f);
+                        sceVu0CopyVector(elm->m_startSpeed, elm->m_speed);
+                        sceVu0CopyVector(elm->m_endSpeed, v);
+                        sceVu0CopyVector(elm->m_speed, elm->m_speed);
+                        elm->m_accelFlag = 1;
+                        elements[i].life = 15;
+                    }
+                    allClash = 0;
+                    break;
+                case 2:
+                    if (elements[i].life-- < 0 || elm->AnimatePos()) {
+                        int ringTex = -1;
+
+                        switch (m_attr & 0xFC) {
+                        case 8:
+                        case 0x40:
+                            ringTex = 0xA1;
+                            break;
+                        case 0x10:
+                            ringTex = 0xA2;
+                            break;
+                        case 4:
+                            ringTex = 0xA7;
+                            break;
+                        case 0x80:
+                            ringTex = 0xA5;
+                            break;
+                        case 0x20:
+                            ringTex = 0xA4;
+                            break;
+                        }
+                        if (ringTex != -1) {
+                            ClearVector(dirc);
+                            dirc[1] = ccRandF(3.1415927f);
+                            dirc[2] = ccRandF(3.1415927f);
+                            effSummonRingElement(pos, dirc, ringTex);
+                        }
+                        ShockSE();
+                        elements[i].status++;
+                        if (checkCameraShakeRange(m_tPos)) {
+                            ccMenu->menuNoiz->SetNoizBs(20);
+                            cameraShake(2, 2, 20, 2);
+                        }
+                    }
+                    allClash = 0;
+                    break;
+                }
+            }
+            if (allClash) {
+                m_proccess++;
+            }
+            break;
+        }
+        case 1: {
+            ELEMENT_T* elements = m_elements;
+            int i;
+            float p[4];
+
+            for (i = 0; i < elmNum; i++) {
+                elements[i].elm->Main();
+            }
+            if (m_count++ == 30) {
+                Shock4(m_tPos);
+                sceVu0CopyVector(p, m_tPos);
+                ccSeOn3D(0x38, p);
+                ccSeOn3D(0x23, p);
+                if (m_attr == 8) {
+                    ccSeOn3DNote(0x42, p, 0x30);
+                }
+                if (checkCameraShakeRange(p)) {
+                    ccMenu->menuNoiz->SetNoizBs(20);
+                    cameraShake(2, 2, 20, 2);
+                }
+                m_delFlag = 1;
+            }
+            break;
+        }
+        }
+        break;
+    }
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__20ccConvergenceElementFv);
+#endif
 // Starts the movement sound once.
 void ccConvergenceElement::MoveSE(float* pos)
 {
