@@ -521,6 +521,11 @@ public:
         delete bs;
         delete layer;
     }
+    // Inferred inline API; the name is ours.
+    void CtrlRn()
+    {
+        rn->Ctrl();
+    }
     void Ctrl()
     {
         bs->Ctrl();
@@ -546,9 +551,14 @@ class ccEventObj {
 public:
     /* 0x00 */ ccStream* ccs;
     /* 0x04 */ ccCoord* coord;
-    /* 0x08 */ ccEventObjTbl* tbl;
+    /* 0x08 */ const ccEventObjTbl* tbl;
 
-    ccEventObj(ccStream* stream, ccEventObjTbl* table)
+    ccEventObj(ccStream* stream, const ccEventObjTbl* table)
+    {
+        Init(stream, table);
+    }
+    // Inferred inline API; the name is ours.
+    void Init(ccStream* stream, const ccEventObjTbl* table)
     {
         ccCoord* c;
 
@@ -561,6 +571,15 @@ public:
         coord = c;
     }
     ccCoord* SetObj(unsigned int eventNum);
+    // Inferred accessors; the names are ours.
+    ccCoord* GetCoord()
+    {
+        return coord;
+    }
+    void* GetObjParam()
+    {
+        return tbl->param;
+    }
 }; /* size 0xC */
 
 // Inferred inline API; the name is ours.
@@ -823,138 +842,6 @@ public:
 }; /* size 0x44 */
 typedef char check_size_ccObjPartCreate0580[sizeof(ccObjPartCreate0580) == 0x44 ? 1 : -1];
 
-#ifdef NON_MATCHING
-static ccEffPartParam0580 p0580 = {
-    { 0.0f, 0.0f, 12.0f, 0.0f }, { 0.0f, 0.0f, -0.01f, 0.0f }, 6.0f, 6.0f, 0.5f, 0.5f, 1.0f, -0.05f, 360.0f, 100.0f, 0.0f, 0.0f, 1, 1, 0x80606060
-};
-static ccEffPartParam0580 p0580_1 = {
-    { 10.0f, 0.0f, 4.0f, 0.0f }, { 0.0f, 0.0f, -0.05f, 0.0f }, 2.0f, 2.0f, 0.1f, 0.1f, 1.0f, -0.05f, 360.0f, 70.0f, 0.0f, 0.0f, 3, 0, 0x80606060
-};
-static ccEffPartParam0580 p0580_2 = {
-    { 0.0f, 0.0f, 25.0f, 0.0f }, { 0.0f, 0.0f, -0.01f, 0.0f }, 6.0f, 6.0f, 0.5f, 0.5f, 1.0f, -0.04f, 360.0f, 800.0f, 0.0f, -100.0f, 5, 0, 0x80606060
-};
-static ccEffPartParam0580 p0580_4 = {
-    { 7.0f, -7.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, 2.0f, 1.0f, 0.1f, 0.1f, 1.0f, -0.01f, 360.0f, 300.0f, 0.0f, -100.0f, 20, 0, 0x40606060
-};
-static ccObjPartParam0580 p0580_3 = { 15.0f, -0.0f, 80.0f, 20.0f, -6.0f, 800.0f, 1.0f, 10.0f, 2.0f, 20.0f, { 12288, 8192, 1 } };
-static ccPartParam0580 p0580_0 = { &p0580_2, &p0580_3 };
-static float str0581Fog[2] = { 30000.0f, 50000.0f };
-
-static ccEventObjTbl eventObjTbl_0580[104] = {
-    { 0, "EXT_t0", 2, &p0580_0 },
-    { 500, "OBJ_pas_center01", 2, &p0580_0 },
-    { 501, "OBJ_pas_center02", 2, &p0580_0 },
-    { 502, "OBJ_pas_center03", 2, &p0580_0 },
-    { 503, "OBJ_pas_center05", 2, &p0580_0 },
-    { 504, "OBJ_pas_center04", 2, &p0580_0 },
-    { 505, "OBJ_pas_center26", 2, &p0580_0 },
-    { 506, "OBJ_pas_center06", 2, &p0580_0 },
-    { 507, "OBJ_pas_center07", 2, &p0580_0 },
-    { 508, "OBJ_pas_center08", 2, &p0580_0 },
-    { 509, "OBJ_pas_center09", 2, &p0580_0 },
-    { 510, "OBJ_pas_center10", 2, &p0580_0 },
-    { 511, "OBJ_pas_center11", 2, &p0580_0 },
-    { 512, "OBJ_pas_center12", 2, &p0580_0 },
-    { 513, "OBJ_pas_center13", 2, &p0580_0 },
-    { 514, "OBJ_pas_center14", 2, &p0580_0 },
-    { 515, "OBJ_pas_center15", 2, &p0580_0 },
-    { 516, "OBJ_pas_center26", 2, &p0580_0 },
-    { 517, "OBJ_pas_center06", 2, &p0580_0 },
-    { 518, "OBJ_pas_center07", 2, &p0580_0 },
-    { 519, "OBJ_pas_center08", 2, &p0580_0 },
-    { 520, "OBJ_pas_center09", 2, &p0580_0 },
-    { 521, "OBJ_pas_center10", 2, &p0580_0 },
-    { 522, "OBJ_pas_center11", 2, &p0580_0 },
-    { 523, "OBJ_pas_center12", 2, &p0580_0 },
-    { 524, "OBJ_pas_center13", 2, &p0580_0 },
-    { 525, "OBJ_pas_center14", 2, &p0580_0 },
-    { 526, "OBJ_pas_center15", 2, &p0580_0 },
-    { 527, "OBJ_pas_center16", 2, &p0580_0 },
-    { 528, "OBJ_pas_center17", 2, &p0580_0 },
-    { 529, "OBJ_pas_center18", 2, &p0580_0 },
-    { 530, "OBJ_pas_center19", 2, &p0580_0 },
-    { 531, "OBJ_pas_center20", 2, &p0580_0 },
-    { 532, "OBJ_pas_center21", 2, &p0580_0 },
-    { 533, "OBJ_pas_center27", 2, &p0580_0 },
-    { 534, "OBJ_pas_center22", 2, &p0580_0 },
-    { 535, "OBJ_pas_center23", 2, &p0580_0 },
-    { 536, "OBJ_pas_center24", 2, &p0580_0 },
-    { 537, "OBJ_pas_center25", 2, &p0580_0 },
-    { 538, "OBJ_pas_center28", 2, &p0580_0 },
-    { 539, "OBJ_pas_center30", 2, &p0580_0 },
-    { 540, "OBJ_pas_center31", 2, &p0580_0 },
-    { 541, "OBJ_pas_center32", 2, &p0580_0 },
-    { 542, "OBJ_pas_center34", 2, &p0580_0 },
-    { 543, "OBJ_pas_center35", 2, &p0580_0 },
-    { 544, "OBJ_pas_center36", 2, &p0580_0 },
-    { 545, "OBJ_pas_center37", 2, &p0580_0 },
-    { 546, "OBJ_pas_center38", 2, &p0580_0 },
-    { 547, "OBJ_pas_center39", 2, &p0580_0 },
-    { 548, "OBJ_pas_center40", 2, &p0580_0 },
-    { 549, "OBJ_pas_center41", 2, &p0580_0 },
-    { 550, "OBJ_pas_center42", 2, &p0580_0 },
-    { 551, "OBJ_pas_center43", 2, &p0580_0 },
-    { 552, "OBJ_pas_center44", 2, &p0580_0 },
-    { 553, "OBJ_pas_center45", 2, &p0580_0 },
-    { 554, "OBJ_pas_center46", 2, &p0580_0 },
-    { 555, "OBJ_pas_center47", 2, &p0580_0 },
-    { 556, "OBJ_pas_center48", 2, &p0580_0 },
-    { 557, "OBJ_pas_center49", 2, &p0580_0 },
-    { 558, "OBJ_pas_center50", 2, &p0580_0 },
-    { 559, "OBJ_pas_center51", 2, &p0580_0 },
-    { 560, "EXT_ex0b_l06b", 2, &p0580_0 },
-    { 561, "OBJ_pas_center53", 2, &p0580_0 },
-    { 562, "EXT_ex0b_l04", 2, &p0580_0 },
-    { 563, "OBJ_pas_center34", 2, &p0580_0 },
-    { 564, "OBJ_pas_center35", 2, &p0580_0 },
-    { 565, "OBJ_pas_center36", 2, &p0580_0 },
-    { 566, "OBJ_pas_center37", 2, &p0580_0 },
-    { 567, "OBJ_pas_center38", 2, &p0580_0 },
-    { 568, "OBJ_pas_center39", 2, &p0580_0 },
-    { 569, "OBJ_pas_center40", 2, &p0580_0 },
-    { 570, "OBJ_pas_center41", 2, &p0580_0 },
-    { 571, "OBJ_pas_center42", 2, &p0580_0 },
-    { 572, "OBJ_pas_center43", 2, &p0580_0 },
-    { 573, "OBJ_pas_center44", 2, &p0580_0 },
-    { 574, "OBJ_pas_center45", 2, &p0580_0 },
-    { 575, "OBJ_pas_center46", 2, &p0580_0 },
-    { 576, "OBJ_pas_center47", 2, &p0580_0 },
-    { 577, "OBJ_pas_center48", 2, &p0580_0 },
-    { 578, "OBJ_pas_center49", 2, &p0580_0 },
-    { 579, "OBJ_pas_center50", 2, &p0580_0 },
-    { 580, "OBJ_pas_center51", 2, &p0580_0 },
-    { 581, "EXT_ex0b_l06b", 2, &p0580_0 },
-    { 582, "OBJ_pas_center01", 0, &p0580 },
-    { 583, "EXT_ex0b_l03", 2, &p0580_0 },
-    { 584, "EXT_ex0b_l04", 0, &p0580 },
-    { 585, "EXT_ex0b_l02", 0, &p0580 },
-    { 586, "EXT_ex0b_l01", 0, &p0580 },
-    { 587, "OBJ_pas_center34", 2, &p0580_0 },
-    { 588, "OBJ_pas_center35", 2, &p0580_0 },
-    { 589, "OBJ_pas_center36", 2, &p0580_0 },
-    { 590, "OBJ_pas_center37", 2, &p0580_0 },
-    { 591, "OBJ_pas_center38", 2, &p0580_0 },
-    { 592, "OBJ_pas_center39", 2, &p0580_0 },
-    { 593, "OBJ_pas_center40", 2, &p0580_0 },
-    { 594, "OBJ_pas_center41", 2, &p0580_0 },
-    { 595, "OBJ_pas_center42", 2, &p0580_0 },
-    { 596, "OBJ_pas_center43", 2, &p0580_0 },
-    { 597, "OBJ_pas_center44", 2, &p0580_0 },
-    { 598, "OBJ_pas_center45", 2, &p0580_0 },
-    { 599, "OBJ_pas_center46", 2, &p0580_0 },
-    { 600, "OBJ_pas_center47", 2, &p0580_0 },
-    { 601, "OBJ_eda_center01", 2, &p0580_0 },
-    { 100000, 0, 0, 0 },
-};
-
-
-
-static ccEventObjTbl eventObjTbl_0581[6] = {
-    { 0, "EXT_t0", 2, &p0580_0 },   { 602, "EXT_t0", 0, &p0580_1 },       { 603, "EXT_t0", 0, &p0580_1 },
-    { 604, "EXT_t0", 0, &p0580_1 }, { 607, "OBJ_marker01", 0, &p0580_4 }, { 100000, 0, 0, 0 },
-};
-
-#endif
 
 class demoFuncTbl {
 public:
@@ -1061,7 +948,7 @@ static inline void EmitSceneHit(ccAnmNote* note, const float* angles, ccLayer* l
 
 ccCoord* ccEventObj::SetObj(unsigned int eventNum)
 {
-    ccEventObjTbl* l_tbl;
+    const ccEventObjTbl* l_tbl;
     ccCoord* c;
 
     l_tbl = tbl;
@@ -1924,13 +1811,22 @@ static void Func_str0570(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", p0580);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", p0580_1);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", p0580_2);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", p0580_4);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", p0580_3);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", p0580_0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", str0581Fog);
+static ccEffPartParam0580 p0580 = {
+    { 0.0f, 0.0f, 12.0f, 0.0f }, { 0.0f, 0.0f, -0.01f, 0.0f }, 6.0f, 6.0f, 0.5f, 0.5f, 1.0f, -0.05f, 360.0f, 100.0f, 0.0f, 0.0f, 1, 1, 0x80606060
+};
+static ccEffPartParam0580 p0580_1 = {
+    { 10.0f, 0.0f, 4.0f, 0.0f }, { 0.0f, 0.0f, -0.05f, 0.0f }, 2.0f, 2.0f, 0.1f, 0.1f, 1.0f, -0.05f, 360.0f, 70.0f, 0.0f, 0.0f, 3, 0, 0x80606060
+};
+static ccEffPartParam0580 p0580_2 = {
+    { 0.0f, 0.0f, 25.0f, 0.0f }, { 0.0f, 0.0f, -0.01f, 0.0f }, 6.0f, 6.0f, 0.5f, 0.5f, 1.0f, -0.04f, 360.0f, 800.0f, 0.0f, -100.0f, 5, 0, 0x80606060
+};
+static ccEffPartParam0580 p0580_4 = {
+    { 7.0f, -7.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, 2.0f, 1.0f, 0.1f, 0.1f, 1.0f, -0.01f, 360.0f, 300.0f, 0.0f, -100.0f, 20, 0, 0x40606060
+};
+static ccObjPartParam0580 p0580_3 = { 15.0f, -0.0f, 80.0f, 20.0f, -6.0f, 800.0f, 1.0f, 10.0f, 2.0f, 20.0f, { 12288, 8192, 1 } };
+static ccPartParam0580 p0580_0 = { &p0580_2, &p0580_3 };
+static float str0581Fog[2] = { 30000.0f, 50000.0f };
+
 int ccObjPart0580::Ctrl()
 {
     sceVu0AddVector(pos, pos, spd);
@@ -2083,71 +1979,119 @@ void ccEffPart0580::Create(ccStrPartGrp* grp, ccEffChunk* chunk, ccCoord* coord,
     }
 }
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5820);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5821);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5822);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5823);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5824);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5825);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5826);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5827);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5828);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5829);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5830);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5831);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5832);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5833);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5834);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5835);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5836);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5837);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5838);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5839);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5840);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5841);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5842);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5843);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5844);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5845);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5846);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5847);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5848);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5849);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5850);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5851);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5852);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5853);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5854);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5855);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5856);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5857);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5858);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5859);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5860);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5861);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5862);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5863);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5864);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5865);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5866);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5867);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5868);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5869);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5870);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5871);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5872);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5873);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5874);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5875);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5876);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", eventObjTbl_0580);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5877);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", eventObjTbl_0581);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit6704);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit6705);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit6706);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit6707);
-#ifdef NON_MATCHING
+// Read-only in retail: the tables sit in .rodata after their strings.
+static const ccEventObjTbl eventObjTbl_0580[104] = {
+    { 0, "EXT_t0", 2, &p0580_0 },
+    { 500, "OBJ_pas_center01", 2, &p0580_0 },
+    { 501, "OBJ_pas_center02", 2, &p0580_0 },
+    { 502, "OBJ_pas_center03", 2, &p0580_0 },
+    { 503, "OBJ_pas_center05", 2, &p0580_0 },
+    { 504, "OBJ_pas_center04", 2, &p0580_0 },
+    { 505, "OBJ_pas_center26", 2, &p0580_0 },
+    { 506, "OBJ_pas_center06", 2, &p0580_0 },
+    { 507, "OBJ_pas_center07", 2, &p0580_0 },
+    { 508, "OBJ_pas_center08", 2, &p0580_0 },
+    { 509, "OBJ_pas_center09", 2, &p0580_0 },
+    { 510, "OBJ_pas_center10", 2, &p0580_0 },
+    { 511, "OBJ_pas_center11", 2, &p0580_0 },
+    { 512, "OBJ_pas_center12", 2, &p0580_0 },
+    { 513, "OBJ_pas_center13", 2, &p0580_0 },
+    { 514, "OBJ_pas_center14", 2, &p0580_0 },
+    { 515, "OBJ_pas_center15", 2, &p0580_0 },
+    { 516, "OBJ_pas_center26", 2, &p0580_0 },
+    { 517, "OBJ_pas_center06", 2, &p0580_0 },
+    { 518, "OBJ_pas_center07", 2, &p0580_0 },
+    { 519, "OBJ_pas_center08", 2, &p0580_0 },
+    { 520, "OBJ_pas_center09", 2, &p0580_0 },
+    { 521, "OBJ_pas_center10", 2, &p0580_0 },
+    { 522, "OBJ_pas_center11", 2, &p0580_0 },
+    { 523, "OBJ_pas_center12", 2, &p0580_0 },
+    { 524, "OBJ_pas_center13", 2, &p0580_0 },
+    { 525, "OBJ_pas_center14", 2, &p0580_0 },
+    { 526, "OBJ_pas_center15", 2, &p0580_0 },
+    { 527, "OBJ_pas_center16", 2, &p0580_0 },
+    { 528, "OBJ_pas_center17", 2, &p0580_0 },
+    { 529, "OBJ_pas_center18", 2, &p0580_0 },
+    { 530, "OBJ_pas_center19", 2, &p0580_0 },
+    { 531, "OBJ_pas_center20", 2, &p0580_0 },
+    { 532, "OBJ_pas_center21", 2, &p0580_0 },
+    { 533, "OBJ_pas_center27", 2, &p0580_0 },
+    { 534, "OBJ_pas_center22", 2, &p0580_0 },
+    { 535, "OBJ_pas_center23", 2, &p0580_0 },
+    { 536, "OBJ_pas_center24", 2, &p0580_0 },
+    { 537, "OBJ_pas_center25", 2, &p0580_0 },
+    { 538, "OBJ_pas_center28", 2, &p0580_0 },
+    { 539, "OBJ_pas_center30", 2, &p0580_0 },
+    { 540, "OBJ_pas_center31", 2, &p0580_0 },
+    { 541, "OBJ_pas_center32", 2, &p0580_0 },
+    { 542, "OBJ_pas_center34", 2, &p0580_0 },
+    { 543, "OBJ_pas_center35", 2, &p0580_0 },
+    { 544, "OBJ_pas_center36", 2, &p0580_0 },
+    { 545, "OBJ_pas_center37", 2, &p0580_0 },
+    { 546, "OBJ_pas_center38", 2, &p0580_0 },
+    { 547, "OBJ_pas_center39", 2, &p0580_0 },
+    { 548, "OBJ_pas_center40", 2, &p0580_0 },
+    { 549, "OBJ_pas_center41", 2, &p0580_0 },
+    { 550, "OBJ_pas_center42", 2, &p0580_0 },
+    { 551, "OBJ_pas_center43", 2, &p0580_0 },
+    { 552, "OBJ_pas_center44", 2, &p0580_0 },
+    { 553, "OBJ_pas_center45", 2, &p0580_0 },
+    { 554, "OBJ_pas_center46", 2, &p0580_0 },
+    { 555, "OBJ_pas_center47", 2, &p0580_0 },
+    { 556, "OBJ_pas_center48", 2, &p0580_0 },
+    { 557, "OBJ_pas_center49", 2, &p0580_0 },
+    { 558, "OBJ_pas_center50", 2, &p0580_0 },
+    { 559, "OBJ_pas_center51", 2, &p0580_0 },
+    { 560, "EXT_ex0b_l06b", 2, &p0580_0 },
+    { 561, "OBJ_pas_center53", 2, &p0580_0 },
+    { 562, "EXT_ex0b_l04", 2, &p0580_0 },
+    { 563, "OBJ_pas_center34", 2, &p0580_0 },
+    { 564, "OBJ_pas_center35", 2, &p0580_0 },
+    { 565, "OBJ_pas_center36", 2, &p0580_0 },
+    { 566, "OBJ_pas_center37", 2, &p0580_0 },
+    { 567, "OBJ_pas_center38", 2, &p0580_0 },
+    { 568, "OBJ_pas_center39", 2, &p0580_0 },
+    { 569, "OBJ_pas_center40", 2, &p0580_0 },
+    { 570, "OBJ_pas_center41", 2, &p0580_0 },
+    { 571, "OBJ_pas_center42", 2, &p0580_0 },
+    { 572, "OBJ_pas_center43", 2, &p0580_0 },
+    { 573, "OBJ_pas_center44", 2, &p0580_0 },
+    { 574, "OBJ_pas_center45", 2, &p0580_0 },
+    { 575, "OBJ_pas_center46", 2, &p0580_0 },
+    { 576, "OBJ_pas_center47", 2, &p0580_0 },
+    { 577, "OBJ_pas_center48", 2, &p0580_0 },
+    { 578, "OBJ_pas_center49", 2, &p0580_0 },
+    { 579, "OBJ_pas_center50", 2, &p0580_0 },
+    { 580, "OBJ_pas_center51", 2, &p0580_0 },
+    { 581, "EXT_ex0b_l06b", 2, &p0580_0 },
+    { 582, "OBJ_pas_center01", 0, &p0580 },
+    { 583, "EXT_ex0b_l03", 2, &p0580_0 },
+    { 584, "EXT_ex0b_l04", 0, &p0580 },
+    { 585, "EXT_ex0b_l02", 0, &p0580 },
+    { 586, "EXT_ex0b_l01", 0, &p0580 },
+    { 587, "OBJ_pas_center34", 2, &p0580_0 },
+    { 588, "OBJ_pas_center35", 2, &p0580_0 },
+    { 589, "OBJ_pas_center36", 2, &p0580_0 },
+    { 590, "OBJ_pas_center37", 2, &p0580_0 },
+    { 591, "OBJ_pas_center38", 2, &p0580_0 },
+    { 592, "OBJ_pas_center39", 2, &p0580_0 },
+    { 593, "OBJ_pas_center40", 2, &p0580_0 },
+    { 594, "OBJ_pas_center41", 2, &p0580_0 },
+    { 595, "OBJ_pas_center42", 2, &p0580_0 },
+    { 596, "OBJ_pas_center43", 2, &p0580_0 },
+    { 597, "OBJ_pas_center44", 2, &p0580_0 },
+    { 598, "OBJ_pas_center45", 2, &p0580_0 },
+    { 599, "OBJ_pas_center46", 2, &p0580_0 },
+    { 600, "OBJ_pas_center47", 2, &p0580_0 },
+    { 601, "OBJ_eda_center01", 2, &p0580_0 },
+    { 100000, 0, 0, 0 },
+};
+
+static const ccEventObjTbl eventObjTbl_0581[6] = {
+    { 0, "EXT_t0", 2, &p0580_0 },   { 602, "EXT_t0", 0, &p0580_1 },       { 603, "EXT_t0", 0, &p0580_1 },
+    { 604, "EXT_t0", 0, &p0580_1 }, { 607, "OBJ_marker01", 0, &p0580_4 }, { 100000, 0, 0, 0 },
+};
+
 static void Func_str0580(ccTscb* tscb)
 {
     ccStream* ccs = (ccStream*)GetParam(tscb, 0);
@@ -2167,12 +2111,12 @@ static void Func_str0580(ccTscb* tscb)
         for (i = 0; i < 4; i++) {
             rockChunk[i] = (ccObjChunk*)res.tbl[i].adrs;
         }
-        if (res.tbl) {
+        if (res.tbl != 0) {
             delete[] res.tbl;
         }
     }
     ccs->defaultLayer->view->divZ = 2000.0f;
-    ccEventObj* evobj = new ccEventObj(ccs, eventObjTbl_0580);
+    ccEventObj* evobj = new ccEventObj(ccs, &eventObjTbl_0580[0]);
     ccStrPartGrp* part = new ccStrPartGrp;
     ccStrEffectCtrl* ectrl = new ccStrEffectCtrl(ccs);
     ccRasterNoizeSDM_sc* rn = ectrl->rn;
@@ -2215,14 +2159,14 @@ static void Func_str0580(ccTscb* tscb)
                 if (evobj->SetObj(eventExNoteParam)) {
                     switch (evobj->tbl->type) {
                     case 0:
-                        ccEffPart0580::Create(part, smeff, evobj->coord, (ccEffPartParam0580*)evobj->tbl->param);
+                        ccEffPart0580::Create(part, smeff, evobj->GetCoord(), (ccEffPartParam0580*)evobj->GetObjParam());
                         break;
                     case 1:
-                        ccObjPartCreate0580::Create(part, rockChunk, evobj->coord, (ccObjPartParam0580*)evobj->tbl->param);
+                        ccObjPartCreate0580::Create(part, rockChunk, evobj->GetCoord(), (ccObjPartParam0580*)evobj->GetObjParam());
                         break;
                     case 2:
-                        ccEffPart0580::Create(part, smeff, evobj->coord, ((ccPartParam0580*)evobj->tbl->param)->param0);
-                        ccObjPartCreate0580::Create(part, rockChunk, evobj->coord, ((ccPartParam0580*)evobj->tbl->param)->param1);
+                        ccEffPart0580::Create(part, smeff, evobj->GetCoord(), ((ccPartParam0580*)evobj->GetObjParam())->param0);
+                        ccObjPartCreate0580::Create(part, rockChunk, evobj->GetCoord(), ((ccPartParam0580*)evobj->GetObjParam())->param1);
                         break;
                     }
                 }
@@ -2298,16 +2242,7 @@ static void Func_str0580(ccTscb* tscb)
     delete ectrl;
     ccDeleteThread(tscb);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0580__FP6ccTscb);
-#endif
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit6739);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit6740);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit6741);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit7164);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", fogOffObj$6738);
-#ifdef NON_MATCHING
 static void Func_str0581(ccTscb* tscb)
 {
     static char* fogOffObj[4] = { "EXT_se1_6bac1", "EXT_se1_6clo1_1", "EXT_se1_6clo1_2", "" };
@@ -2326,15 +2261,13 @@ static void Func_str0581(ccTscb* tscb)
     unsigned int eventExNoteParam;
 
     ccs = (ccStream*)GetParam(tscb, 0);
-    if (strEffLayer) {
-        strEffLayer->view = ccs->defaultLayer->view;
-    }
-    ccs->defaultLayer->view->divZ = 3000.0f;
+    SetEffLayerView(ccs);
+    ccs->defaultLayer[0].view->divZ = 3000.0f;
     ccse = GetSceneStream("str0580e");
     smeff = (ccEffChunk*)ccse->GetChunkAdrsF("EFF_x001", 0);
-    ccs->drawEnv->SetFog(30000.0f, 50000.0f, 0);
+    ccs->drawEnv->ccDrawEnv::SetFog(30000.0f, 50000.0f, 0);
     DisableSceneFog(ccs, fogOffObj);
-    evobj = new ccEventObj(ccs, eventObjTbl_0581);
+    evobj = new ccEventObj(ccs, &eventObjTbl_0581[0]);
     part = new ccStrPartGrp;
     ectrl = new ccStrEffectCtrl(ccs);
     rn = ectrl->rn;
@@ -2342,7 +2275,7 @@ static void Func_str0581(ccTscb* tscb)
     bs = ectrl->bs;
     br = ectrl->br;
     sd = ectrl->sd;
-    while (!tscb->param[1] && (ccs->state & 0x40)) {
+    while (tscb->param[1] == 0 && (ccs->state & 0x40)) {
         ccs->drawEnv->SetFog(str0581Fog[0], str0581Fog[1], 0);
         switch (ccs->frameNow) {
         case 1050:
@@ -2361,7 +2294,7 @@ static void Func_str0581(ccTscb* tscb)
                 if (evobj->SetObj(eventExNoteParam)) {
                     switch (evobj->tbl->type) {
                     case 0:
-                        ccEffPart0580::Create(part, smeff, evobj->coord, (ccEffPartParam0580*)evobj->tbl->param);
+                        ccEffPart0580::Create(part, smeff, evobj->GetCoord(), (ccEffPartParam0580*)evobj->GetObjParam());
                         break;
                     }
                 }
@@ -2431,10 +2364,10 @@ static void Func_str0581(ccTscb* tscb)
         }
         ccLayer::active = ccs->defaultLayer;
         part->Ctrl();
-        // Written out, as in Func_str0001: the shade loop's registers need the shallower inline level.
+        // Written out, as in Func_str0001; the noise call goes through CtrlRn for retail's spill slots.
         ectrl->bs->Ctrl();
         ectrl->fd->Ctrl();
-        ectrl->rn->Ctrl();
+        ectrl->CtrlRn();
         ectrl->br->Ctrl();
         ectrl->sd->Ctrl();
         if (ectrl->bsn) {
@@ -2451,9 +2384,6 @@ static void Func_str0581(ccTscb* tscb)
     delete ectrl;
     ccDeleteThread(tscb);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0581__FP6ccTscb);
-#endif
 
 static void Func_str0090(ccTscb* tscb)
 {

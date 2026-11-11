@@ -3668,8 +3668,7 @@ relocatable pointers to the shared overlay strings. Vtables remain assembly-owne
 ### Stream demo integration
 
 `source/strdemo.cpp` reconstructs all 39 native bodies. Its partial integration
-links 37 exact functions and retains 2 guarded drafts, `Func_str0580` and
-`Func_str0581`. Compiler-only comparisons preserve all 37. `Func_str0300` and
+links all 39 functions as exact source. Compiler-only comparisons preserve all 39. `Func_str0300` and
 `Func_str0120` each differed in one blur call's float order in the raw
 compilation until the function compiled before them (`Func_str0150`,
 `Func_str0110`) linked.
@@ -3691,12 +3690,16 @@ strings. `str0570` declares its locals with initializers and tests
 initializers. Each form was found by compiling the unit as the build does and
 scoring every function in both objects.
 
-`ccEffPart0580::Create`'s callers in `str0580` and `str0581` load the coordinate
-after the group and chunk arguments. Retail loads the parameter and then the
-coordinate first. Inline accessors on `ccEventObj` for both arguments give
-retail's order in both drafts, but adding them shifts the float order of the
-later `str0090` and `str0110`, so the drafts keep the member reads until they
-can link.
+`ccEffPart0580::Create`'s callers in `str0580` and `str0581` read the coordinate
+and parameter through inferred `GetCoord` and `GetObjParam` accessors on
+`ccEventObj`, which load them first as retail does. The `ccEventObj`
+constructor forwards to an inferred `Init(stream, table)` inline; created that
+way, its temporaries give `str0580`'s `evobj` and `part` retail's registers and
+keep `str0090` and `str0110` exact. `str0581` updates its noise through an
+inferred `CtrlRn` inline, which places the noise temporary's spill slot after
+`ectrl`'s. The 0580 particle parameters and `str0581Fog` are source data after
+`Func_str0570`; both event tables are read-only source data after their
+strings, though retail's records omit `const`.
 
 The scene wrappers share particle, noise, blur, shade, fade, and reversal controls.
 Their inferred inline APIs, including `ccObjPartCreate0580::Create`, retain the
