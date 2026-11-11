@@ -899,7 +899,15 @@ void ccDarkUpheavalMngrElement::Main()
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit2498);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Entry__25ccDarkUpheavalMngrElementFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__24ccIceUpheavalMngrElementFP7ccSkilli);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__24ccIceUpheavalMngrElementFv);
+ccIceUpheavalMngrElement::~ccIceUpheavalMngrElement()
+{
+    delete m_bigIce;
+    for (int i = 0; i < 128; i++) {
+        if (m_elements[i].elm) {
+            delete m_elements[i].elm;
+        }
+    }
+}
 // Bursts the ice into debris and rings, then retires the manager.
 void ccIceUpheavalMngrElement::Delete()
 {
@@ -1216,7 +1224,18 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Entry__25ccSoilUpheavalMngr
 #endif
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3524_5ED5F0);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__19ccFireSummonElementFP7ccSkilli);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__19ccFireSummonElementFv);
+ccFireSummonElement::~ccFireSummonElement()
+{
+    for (int i = 0; i < m_elmNum; i++) {
+        delete m_elements[i].elm;
+    }
+    if (m_elmNum == 1) {
+        delete m_elements;
+    }
+    else {
+        delete[] m_elements;
+    }
+}
 void ccFireSummonElement::Main()
 {
     ELEMENT_T* elements = m_elements;
