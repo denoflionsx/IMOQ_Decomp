@@ -1349,6 +1349,12 @@ it moves the first `39.0f` node of `ImportantItemMenuDisp` and of `ItemDrawMenuD
 `++ins` in its key-item count (-0x30) fits its own first window call and the following
 function's; `ItemDrawMenuDisp` writes its bag count's increment out as `in = in + 1`.
 `ImportantItemMenuDisp` also declares the `n0`, `my`, `x` and `y` its records list.
+`TargetMenu` follows its records (function-level `i` and `tr`, `pos1` and `dist` after the
+drain checks, `m` after the area block, and a block-scoped counter in each use path) and
+compiles under `opt_lifetimes`, which colors `cmnd`'s scan webs after `sid` and `cnum`.
+Retail's item-scan exits jump past the skill block that ours tests first, its range
+compare loads the distance before the width, and its cancel `break` passes through the
+`return` block.
 
 Float constant order also depends on locals that generate no code. Deleting the unused `x`
 from `ccMenuCtrl::BreedingMenuDisp`, which retail's DWARF still lists, moved its
