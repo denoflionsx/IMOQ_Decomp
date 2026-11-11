@@ -1565,9 +1565,51 @@ ccEffectElement* effEnergyGrow(float* pos, float* gp, float* vp, float* rp, floa
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", effEnergyGrow__FPfPfPfPfPfii);
 #endif
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7852);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", effExplode3__FPfPffi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", effThunderShock__FPfi);
+ccEffectElement* effExplode3(float* pos, float* spd, float scale, int attr)
+{
+    ccEffectElement* eff;
+    int attrTbl[6] = { 0x10, 0x8, 0x40, 0x20, 0x80, 0x4 };
+
+    if (attr < 0 || attr > 5) {
+        attr = abs(ccRand() % 6);
+    }
+    eff = new ccExplodeElement(attrTbl[attr] & 0xFC);
+    sceVu0CopyVector(eff->m_pos, pos);
+    sceVu0CopyVector(eff->m_speed, spd);
+    eff->m_scale[0] = eff->m_scale[1] = eff->m_scale[2] = scale;
+    if (ccEffectElementManager::GetInstance()->Entry(eff) == false) {
+        delete eff;
+        eff = 0;
+    }
+    return eff;
+}
+void effThunderShock(float* pos, int type)
+{
+    float spd[4];
+    float dirc[4];
+    int ringTex;
+    ccParticleGeneratorParam* gen;
+    ccParticleForceFieldParam* ff;
+    ccParticleGenerator* gp;
+    ccEffectElement* eff;
+
+    if (type < 0 || type > 2) {
+        type = 0;
+    }
+    ClearVector(dirc);
+    ClearVector(spd);
+    effSummonRingElement(pos, dirc, 200);
+    gen = &effElementGeneratorTbl[2];
+    ff = &effElementFFTbl[8];
+    gp = new ccParticleGenerator(gen, ff, ff++, 0, 0);
+    sceVu0CopyVector(gp->pos, pos);
+    gp->pTexMod = 0xB;
+    startParticleGenerator(gp);
+    eff = effExplode3(pos, spd, 1.0f, 2);
+    if (eff) {
+        eff->SetScaleAnm(1.0f, 5.0f, 15.0f);
+    }
+}
 ccEffectElement* ccSummonsElementGenerate(ccSkill* skillPtr, int attr, int level)
 {
     float pos[4];

@@ -445,6 +445,7 @@ class ccExplodeElement : public ccDrawElement {
 public:
     /* 0x190 */ ccAnm* m_anm;
 
+    ccExplodeElement(int attr);
     ~ccExplodeElement();
     void Draw();
 }; /* size 0x1A0 */
