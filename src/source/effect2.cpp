@@ -29,6 +29,8 @@ static inline void SetFrameMatrix(ccCoord* c, sceVu0FMATRIX m)
 }
 
 #include "source/world_man.h"
+#include "source/gamectrl.h"
+#include "source/player.h"
 
 // Particle generators for the skill effects; ffNum indexes effElementFFTbl.
 static ccParticleGeneratorParam effElementGeneratorTbl[13] = {
@@ -989,7 +991,31 @@ ccResistantShieldElement::~ccResistantShieldElement()
 {
     delete m_anmShield;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__24ccResistantShieldElementFv);
+void ccResistantShieldElement::Main()
+{
+    float posP[4];
+    float offset[4];
+    float mat[4][4];
+    int anmEnd;
+
+    if (!ccCheckTarget(m_targetChar) || (m_targetChar->condition.dead != 0 && m_targetChar->condition.dead != 1)) {
+        m_delFlag = 1;
+    }
+    else {
+        sceVu0CopyVector(posP, m_targetChar->posP);
+        sceVu0UnitMatrix(mat);
+        sceVu0RotMatrix(mat, mat, m_dirc);
+        sceVu0ApplyMatrix(offset, mat, m_offset);
+        sceVu0AddVector(posP, posP, offset);
+        ccTransPosP2W(m_pos, posP);
+        anmEnd = m_anmShield->AnimateForward();
+        m_anmShield->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
+        m_anmShield->Draw();
+        if (anmEnd) {
+            m_delFlag = 1;
+        }
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", effResistantShield__FP6ccCharii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", effResistantShield__FP6ccChariPf);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__20ccThunderBoltElementFv);
