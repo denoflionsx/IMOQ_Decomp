@@ -14514,7 +14514,7 @@ void ccMenuCtrl::FoodMenu()
         break;
     }
 }
-#ifdef NON_MATCHING
+
 // Talks to a wild grunty, which answers with one of three random lines.
 void ccMenuCtrl::NorainuMenu()
 {
@@ -14533,11 +14533,11 @@ void ccMenuCtrl::NorainuMenu()
         }
         ExtractListNames(this);
         if (firstTime) {
-            base = cmndTarget->base;
+            base = BaseOf(cmndTarget);
             if (base->msg) {
                 cmndTarget->EntryAffect(plw.pw, 14, 0, 0, 0);
                 msg = (ccEvMsgData*)base->msg;
-                OpenEvMsg(msg, cmndTarget->base->name, ccCheckVoiceGrp(cmndTarget->base->id), 0);
+                OpenEvMsg(msg, NameOf(cmndTarget), ccCheckVoiceGrp(CharID(cmndTarget)), 0);
             }
             ml->select = 0;
         }
@@ -14580,9 +14580,7 @@ void ccMenuCtrl::NorainuMenu()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", NorainuMenu__10ccMenuCtrlFv);
-#endif
+
 // Talks to a grown grunty; msgNum picks which of its lines the talk menu shows.
 void ccMenuCtrl::OtonainuMenu()
 {
