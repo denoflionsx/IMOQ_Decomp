@@ -290,7 +290,18 @@ public:
 }; /* size 0x1A0 */
 typedef char check_size_ccLightBallElement[sizeof(ccLightBallElement) == 0x1A0 ? 1 : -1];
 
-class ENERGY_T;
+class ENERGY_T {
+public:
+    /* 0x00 */ float transparency;
+    /* 0x10 */ sceVu0FVECTOR pos;
+    /* 0x20 */ short status;
+    /* 0x22 */ short anmIndex;
+    /* 0x24 */ float velocity;
+    /* 0x28 */ float fadeIn;
+    /* 0x2C */ float fadeOut;
+    /* 0x30 */ float noFade;
+}; /* size 0x40 */
+typedef char check_size_ENERGY_T[sizeof(ENERGY_T) == 0x40 ? 1 : -1];
 
 class ccEnergyGrowElement : public ccDrawElement {
 public:
