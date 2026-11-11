@@ -3887,9 +3887,13 @@ The manager, chat/message pointers, and gate-hack flag are source-owned small
 BSS in retail order. Readonly fallbacks preserve the original pool order;
 Execute's shared switch tables have explicit function ownership so their
 local branch targets remain paired with its assembly fallback. Writable
-message tables, small-data string pointers, and static initialization remain
-assembly-owned. Existing overlay imports and guarded cross-image calls still
-need relocation recovery before claiming shiftability.
+message arrays, small-data string pointers, and static initialization remain
+assembly-owned. The marker, event, and two event-message pointer tables are
+source-owned writable data in retail order. The marker table keeps its native
+local linkage and relocates to the readonly string fallbacks. The final event
+table entry points 50 records into `eventTblM`, using the recovered record
+type rather than a byte offset. Existing overlay imports and guarded cross-image
+calls still need relocation recovery before claiming shiftability.
 
 The event-position and event-point insertion loops leave through `break`,
 which preserves their trailing branch target. Both camera controllers test
