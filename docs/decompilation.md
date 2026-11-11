@@ -281,12 +281,16 @@ retail DWARF type was found.
 scheduling, selected through `GCC_AS_CPUS`. This preserves the FPU transfer delays and their
 effect on local branch alignment; R5900 scheduling omits those delays.
 
-`sdk/supplement_crt0.c` is an unlinked GCC 2.9 draft. The layout retains the
-retail assembly and its semaphore state; objdiff gives this draft no source
-progress credit. The semaphore initializer's store order and `_setup`'s native
-register sequence remain unresolved. The syscall gates use actual register-bound
-inline assembly, while `_setup` keeps the table indexing in C. Future integration
-must preserve the handwritten boundaries and relocatable syscall-handler pointer.
+`sdk/supplement_crt0.c` restores the seven startup-supplement functions with
+EE GCC 2.9. Each semaphore has its own chained count initialization. The syscall
+gates bind operands to their kernel ABI registers; `_setup` supplies its call
+number as a register input, allowing that register to hold the table base after
+the syscall. Retail's local `SysEntry`, `kFindAddress`, and `setup` are declared
+static.
+Compiled data owns the handler record and semaphore/table globals, including the
+relocatable `kFindAddress` pointer. The kernel scan's fixed base and word stride
+are constants, so symbol metadata suppresses their false image relocations.
+All seven compiler-only functions match without assembly fallbacks.
 
 `_fwalk` confirms `__sglue` at `0x1D8` and the `0x58` stream stride.
 `newlib_reent.h` now includes the compatibility allocator union, atexit table,

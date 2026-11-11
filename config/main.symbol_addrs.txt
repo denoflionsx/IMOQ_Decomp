@@ -9478,3 +9478,7 @@ D_20000050 = 0x20000050; // ignore:true
 
 // DMA tag stride and SIF reply offset after selecting the uncached alias.
 D_20000020 = 0x20000020; // ignore:true
+
+// Kernel search base and word stride are fixed constants, not image relocations.
+D_80000000 = 0x80000000; // ignore:true
+D_80000004 = 0x80000004; // ignore:true

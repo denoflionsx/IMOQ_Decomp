@@ -6,12 +6,12 @@ typedef struct {
     int syscall;
     KernelSearch handler;
     int unused;
-} SysEntry;
+} SysEntryData;
 
-unsigned int* kFindAddress(unsigned int value);
-void setup(int syscall, KernelSearch handler);
+static unsigned int* kFindAddress(unsigned int value);
+static void setup(int syscall, KernelSearch handler);
 
-static SysEntry SysEntry_2F8688 = { 0x83, kFindAddress, 0 };
+static SysEntryData SysEntry = { 0x83, kFindAddress, 0 };
 int __sce_sema_id = 0;
 int __sce_eh_sema_id = 0;
 void** _SyscallEntry = 0;
@@ -26,12 +26,13 @@ void supplement_crt0(void)
     struct SemaParam sema;
     struct SemaParam eh_sema;
 
-    sema.initCount = sema.maxCount = eh_sema.maxCount = eh_sema.initCount = 1;
+    sema.initCount = sema.maxCount = 1;
+    eh_sema.initCount = eh_sema.maxCount = 1;
     __sce_sema_id = CreateSema(&sema);
     __sce_eh_sema_id = CreateSema(&eh_sema);
 }
 
-unsigned int* kFindAddress(unsigned int value)
+static unsigned int* kFindAddress(unsigned int value)
 {
     unsigned int* address = (unsigned int*)0x80000000;
 
@@ -52,11 +53,11 @@ unsigned int* FindAddress(KernelSearch handler)
 
 void** GetSystemCallTableEntry(void)
 {
-    setup(SysEntry_2F8688.syscall, SysEntry_2F8688.handler);
+    setup(SysEntry.syscall, SysEntry.handler);
     return (void**)(FindAddress(kFindAddress) - 0x83);
 }
 
-void setup(int syscall, KernelSearch handler)
+static void setup(int syscall, KernelSearch handler)
 {
     register int number __asm__("$4") = syscall;
     register KernelSearch entry __asm__("$5") = handler;
@@ -66,10 +67,11 @@ void setup(int syscall, KernelSearch handler)
 
 void** _setup(int syscall, KernelSearch handler)
 {
+    register int call __asm__("$3") = 0x74;
     register int number __asm__("$4") = syscall;
     register KernelSearch entry __asm__("$5") = handler;
 
-    __asm__ volatile("addiu $3, $0, 0x74\n\tsyscall" : "+r"(number) : "r"(entry) : "$2", "$3", "memory");
+    __asm__ volatile("syscall" : "+r"(number) : "r"(call), "r"(entry) : "$2", "memory");
     return &_SyscallEntry[number];
 }
 
