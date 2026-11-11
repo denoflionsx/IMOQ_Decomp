@@ -172,11 +172,121 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BgMatName_P);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BgMatName_P2);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BG_TBL_P);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", BG_TBL_P2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", fieldccs);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", fieldccs2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", backccs);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", backccs2);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", fieldminimap);
+extern const unsigned char lit2253_6F5998[];
+extern const unsigned char lit2254_6F59A0[];
+extern const unsigned char lit2255_6F59A8[];
+extern const unsigned char lit2256_6F59B0[];
+extern const unsigned char lit2257_6F59B8[];
+extern const unsigned char lit2258_6F59C0[];
+extern const unsigned char lit2259_6F59C8[];
+extern const unsigned char lit2260_6F59D0[];
+extern const unsigned char lit2261_6F59D8[];
+extern const unsigned char lit2262_6F59E0[];
+char* fieldccs[11] = {
+    (char*)lit2253_6F5998,
+    (char*)lit2254_6F59A0,
+    (char*)lit2255_6F59A8,
+    (char*)lit2256_6F59B0,
+    0,
+    (char*)lit2257_6F59B8,
+    (char*)lit2258_6F59C0,
+    (char*)lit2259_6F59C8,
+    (char*)lit2260_6F59D0,
+    (char*)lit2261_6F59D8,
+    (char*)lit2262_6F59E0,
+};
+extern const unsigned char lit2263_6F59E8[];
+extern const unsigned char lit2264_6F59F8[];
+extern const unsigned char lit2265_6F5A08[];
+extern const unsigned char lit2266_6F5A18[];
+extern const unsigned char lit2267_6F5A28[];
+extern const unsigned char lit2268_6F5A38[];
+extern const unsigned char lit2269_6F5A48[];
+extern const unsigned char lit2270_6F5A58[];
+extern const unsigned char lit2271_6F5A68[];
+extern const unsigned char lit2272_6F5A78[];
+char* fieldccs2[11] = {
+    (char*)lit2263_6F59E8,
+    (char*)lit2264_6F59F8,
+    (char*)lit2265_6F5A08,
+    (char*)lit2266_6F5A18,
+    0,
+    (char*)lit2267_6F5A28,
+    (char*)lit2268_6F5A38,
+    (char*)lit2269_6F5A48,
+    (char*)lit2270_6F5A58,
+    (char*)lit2271_6F5A68,
+    (char*)lit2272_6F5A78,
+};
+extern const unsigned char lit2273_6F5A88[];
+extern const unsigned char lit2274_6F5A90[];
+extern const unsigned char lit2275_6F5A98[];
+extern const unsigned char lit2276_6F5AA0[];
+extern const unsigned char lit2277_6F5AA8[];
+extern const unsigned char lit2278_6F5AB0[];
+extern const unsigned char lit2279_6F5AB8[];
+extern const unsigned char lit2280_6F5AC0[];
+extern const unsigned char lit2281_6F5AC8[];
+extern const unsigned char lit2282_6F5AD0[];
+char* backccs[11] = {
+    (char*)lit2273_6F5A88,
+    (char*)lit2274_6F5A90,
+    (char*)lit2275_6F5A98,
+    (char*)lit2276_6F5AA0,
+    (char*)lit2277_6F5AA8,
+    (char*)lit2278_6F5AB0,
+    (char*)lit2279_6F5AB8,
+    (char*)lit2280_6F5AC0,
+    (char*)lit2281_6F5AC8,
+    (char*)lit2282_6F5AD0,
+    (char*)lit2277_6F5AA8,
+};
+extern const unsigned char lit2283_6F5AD8[];
+extern const unsigned char lit2284_6F5AE0[];
+extern const unsigned char lit2285_6F5AE8[];
+extern const unsigned char lit2286_6F5AF0[];
+extern const unsigned char lit2287_6F5AF8[];
+extern const unsigned char lit2288_6F5B00[];
+extern const unsigned char lit2289_6F5B08[];
+extern const unsigned char lit2290_6F5B10[];
+extern const unsigned char lit2291_6F5B18[];
+extern const unsigned char lit2292_6F5B20[];
+char* backccs2[11] = {
+    (char*)lit2283_6F5AD8,
+    (char*)lit2284_6F5AE0,
+    (char*)lit2285_6F5AE8,
+    (char*)lit2286_6F5AF0,
+    0,
+    (char*)lit2287_6F5AF8,
+    (char*)lit2288_6F5B00,
+    (char*)lit2289_6F5B08,
+    (char*)lit2290_6F5B10,
+    (char*)lit2291_6F5B18,
+    (char*)lit2292_6F5B20,
+};
+extern const unsigned char lit2293_6F5B28[];
+extern const unsigned char lit2294_6F5B38[];
+extern const unsigned char lit2295_6F5B48[];
+extern const unsigned char lit2296_6F5B58[];
+extern const unsigned char lit2297_6F5B68[];
+extern const unsigned char lit2298_6F5B78[];
+extern const unsigned char lit2299_6F5B88[];
+extern const unsigned char lit2300_6F5B98[];
+extern const unsigned char lit2301_6F5BA8[];
+extern const unsigned char lit2302_6F5BB8[];
+char* fieldminimap[11] = {
+    (char*)lit2293_6F5B28,
+    (char*)lit2294_6F5B38,
+    (char*)lit2295_6F5B48,
+    (char*)lit2296_6F5B58,
+    (char*)lit2297_6F5B68,
+    (char*)lit2298_6F5B78,
+    (char*)lit2299_6F5B88,
+    (char*)lit2300_6F5B98,
+    (char*)lit2301_6F5BA8,
+    (char*)lit2302_6F5BB8,
+    (char*)lit2297_6F5B68,
+};
 extern const unsigned char BaseMesh_A[];
 extern const unsigned char BaseMesh_B[];
 extern const unsigned char BaseMesh_C[];
@@ -448,7 +558,18 @@ FOBJECT_TABLE TreeObjTABLE[11] = {
     { (FOBJECT_INFO_TABLE*)TreeObjTBL_M, 3 },
     { (FOBJECT_INFO_TABLE*)TreeObjTBL_P, 3 },
 };
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", tobjCCS);
+extern const unsigned char lit2303_6F5BC8[];
+extern const unsigned char lit2304_6F5BD0[];
+extern const unsigned char lit2305_6F5BD8[];
+extern const unsigned char lit2306_6F5BE8[];
+extern const unsigned char lit2307_6F5BF0[];
+char* tobjCCS[5] = {
+    (char*)lit2303_6F5BC8,
+    (char*)lit2304_6F5BD0,
+    (char*)lit2305_6F5BD8,
+    (char*)lit2306_6F5BE8,
+    (char*)lit2307_6F5BF0,
+};
 extern const unsigned char lit2308_6F5BF8[];
 extern const unsigned char lit2309_6F5C08[];
 extern const unsigned char lit2310_6F5C18[];
@@ -704,8 +825,22 @@ static FIELDMAPICON* KeyIconTBL[11] = { FA_KEYOBJECT, FB_KEYOBJECT, FC_KEYOBJECT
 static FIELDMAPICON* SubIconTBL[11] = { FA_SUBOBJECT, FB_SUBOBJECT, FC_SUBOBJECT, FD_SUBOBJECT, 0, FG_SUBOBJECT, FH_SUBOBJECT, FI_SUBOBJECT, FK_SUBOBJECT, FM_SUBOBJECT, FP_SUBOBJECT };
 static FIELDMAPICON* BaseIconTBL[11] = { FA_BASEOBJECT, FB_BASEOBJECT, FC_BASEOBJECT, FD_BASEOBJECT, 0, FG_BASEOBJECT, FH_BASEOBJECT, FI_BASEOBJECT, FK_BASEOBJECT, FM_BASEOBJECT, FP_BASEOBJECT };
 static FIELDMAPICON* TreeIconTBL[11] = { FA_TREEOBJECT, FB_TREEOBJECT, FC_TREEOBJECT, FD_TREEOBJECT, 0, FG_TREEOBJECT, FH_TREEOBJECT, FI_TREEOBJECT, FK_TREEOBJECT, FM_TREEOBJECT, FP_TREEOBJECT };
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", field_i_etcObj);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", field_c_etcObj);
+extern const unsigned char lit2313_6F5C50[];
+extern const unsigned char lit2314_6F5C70[];
+extern const unsigned char lit2315_6F5C90[];
+char* field_i_etcObj[3] = {
+    (char*)lit2313_6F5C50,
+    (char*)lit2314_6F5C70,
+    (char*)lit2315_6F5C90,
+};
+extern const unsigned char lit2316_6F5CB0[];
+extern const unsigned char lit2317_6F5CC0[];
+extern const unsigned char lit2318_6F5CE0[];
+char* field_c_etcObj[3] = {
+    (char*)lit2316_6F5CB0,
+    (char*)lit2317_6F5CC0,
+    (char*)lit2318_6F5CE0,
+};
 
 
 // Converts a field cell index to a minimap pixel coordinate across the two map halves.
@@ -2696,7 +2831,321 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit3563);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit3564);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit3565);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit3566);
+extern ccChunkIndex nullTexIndex;
+extern ccChunkIndex nullClutIndex;
+extern "C" void ChangeTex__7ccModelFP10ccTexChunkP10ccTexChunk(ccModel* m, ccTexChunk* t, ccTexChunk* c);
+extern "C" void Duplicate__5ccObjFUi(ccObj* o, unsigned int dup);
+
+inline void ChangeTexOf(ccObj* o, ccTexChunk* t, ccTexChunk* c)
+{
+    if (o->model) {
+        ChangeTex__7ccModelFP10ccTexChunkP10ccTexChunk(o->model, t, c);
+    }
+}
+
+#ifdef NON_MATCHING
+// Both SetFog calls set up 0.0f after the table address instead of before its final add.
+#include "system/libcc3d_clump.h"
+#include "system/syslayer_ctor.h"
+#include "system/system.h"
+
+inline void SetBgColor(ccSystem* sys, unsigned int color)
+{
+    sys->bgColor = color;
+    *(unsigned long*)&sys->db.clear0.rgbaq = *(unsigned long*)&sys->db.clear1.rgbaq = (unsigned long)(sys->bgColor | 0x80000000) | ((unsigned long)0x3F800000 << 32);
+}
+
+// The field minimap window. Inferred inline API; the name is ours.
+inline void SetMapFrame(ccLayer* l)
+{
+    l->view[0].SetFrame(340.0f, 28.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
+}
+
+// Layer setters for the map masks and the font. Inferred inline APIs; the names are ours.
+static inline void SetMaskLayer(ccMask* m, ccLayer* l)
+{
+    m->layer = l;
+}
+
+static inline void SetKanjiLayer(ccKanji* k, ccLayer* l)
+{
+    k->layer = l;
+}
+
+// Prelights a clump's objects once so their vertex colors carry the field light.
+// Inferred inline API; the name is ours.
+inline void CalcClumpVertexColor(float* amb, ccStream* ccs, char* name, ccDistantLight* light)
+{
+    ccClump* clump = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(name, 0));
+    int k;
+
+    for (k = 0; k < clump->objNum; k++) {
+        CalcObjectVertexColor(amb, ccs, (ccObj*)clump->objTbl[k], light);
+    }
+    delete clump;
+}
+
+void WORLD::Init()
+{
+    int i;
+    int j;
+    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
+    sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
+    ccObj* obj;
+    int r;
+    int g;
+    int b;
+    unsigned int fogcolor;
+
+    texChunk = 0;
+    fireNum = 0;
+    field = new FIELD;
+    fieldType = worldman->GetFieldType();
+    bgNum = worldman->GetBG();
+    dungeonNum = 0;
+    KeyObjNum = 0;
+    mountNum = 0;
+    flag = 0;
+    ofs_x = 0.0f;
+    ofs_y = 0.0f;
+    mapFlag = 0;
+    worldman->mapLayer = new ccLayer(50, 0);
+    SetMapFrame(worldman->mapLayer);
+    minimap = new ccMask(512, 64);
+    SetMaskLayer(minimap, worldman->mapLayer);
+    if (isHacked == 2) {
+        minimap->SetTex(fieldccs[fieldType], fieldminimap[fieldType], 1);
+    }
+    else {
+        minimap->SetTex(fieldccs2[fieldType], fieldminimap[fieldType], 1);
+    }
+    minimap2 = new ccMask(16, 16);
+    SetMaskLayer(minimap2, worldman->mapLayer);
+    minimap2->SetTex("xallow0", "TEX_xallow0", 1);
+    eff2d = new ccMask(64, 64);
+    SetMaskLayer(eff2d, worldman->effLayer);
+    eff2d->SetTex("field_eff", "TEX_sfsmo1", 1);
+    kanji = ccInitKanji(16, 0);
+    kanji->ctrl |= 0x10;
+    SetKanjiLayer(kanji, worldman->mapLayer);
+    if (isHacked == 2) {
+        ccs = ccStream::GetCCSAdrs(fieldccs[fieldType]);
+    }
+    else {
+        ccs = ccStream::GetCCSAdrs(fieldccs2[fieldType]);
+    }
+    if (game->server == 0 || game->server == 1 || game->server == 2 || game->server == 3 || game->server == 4) {
+        tccs = ccStream::GetCCSAdrs(tobjCCS[game->server]);
+    }
+    else {
+        tccs = 0;
+    }
+    effccs = ccStream::GetCCSAdrs("field_eff");
+    lensflare = new LENSFLARE(effccs);
+    for (i = 0; i < 50; i++) {
+        rain[i].eff = 0;
+        rain[i].mark = 0;
+    }
+    thunder.eff[0] = 0;
+    thunder.eff[1] = 0;
+    thunder.eff[2] = 0;
+    thunder.eff[3] = 0;
+    field->SetCCS(ccs);
+    for (i = 0; i < 40; i++) {
+        for (j = 0; j < 40; j++) {
+            fobj[i][j] = 0;
+            chip[i][j] = 0;
+        }
+    }
+    for (i = 0; i < 40; i++) {
+        for (j = 0; j < 40; j++) {
+            fcover[i][j] = 0;
+        }
+    }
+    for (i = 0; i < 200; i++) {
+        fobj2[i] = 0;
+    }
+    waterSurface = 0;
+    waterSurface2 = 0;
+    waterSurface3 = 0;
+    for (i = 0; i < 5; i++) {
+        BG[i] = 0;
+    }
+    if (isHacked == 2) {
+        backccs[fieldType][4] = bgNum + '1';
+        bgccs = ccStream::GetCCSAdrs(backccs[fieldType]);
+    }
+    else {
+        backccs2[fieldType][6] = bgNum + '1';
+        bgccs = ccStream::GetCCSAdrs(backccs2[fieldType]);
+    }
+    if (isHacked == 2) {
+        BG[0] = new ccClump((ccClumpChunk*)bgccs->GetChunkAdrsF(BGTBL[fieldType].p[bgNum].clumpname0, 0));
+        BG[1] = new ccClump((ccClumpChunk*)bgccs->GetChunkAdrsF(BGTBL[fieldType].p[bgNum].clumpname1, 0));
+        BG[2] = new ccClump((ccClumpChunk*)bgccs->GetChunkAdrsF(BGTBL[fieldType].p[bgNum].clumpname2, 0));
+        BG[3] = new ccClump((ccClumpChunk*)bgccs->GetChunkAdrsF(BGTBL[fieldType].p[bgNum].clumpname3, 0));
+        BG[0]->SetFogSw(0);
+        BG[1]->SetFogSw(0);
+        BG[2]->SetFogSw(0);
+        BG[3]->SetFogSw(0);
+        r = BGTBL[fieldType].p[bgNum].fr;
+        g = BGTBL[fieldType].p[bgNum].fg;
+        b = BGTBL[fieldType].p[bgNum].fb;
+    }
+    else {
+        BG[0] = new ccClump((ccClumpChunk*)bgccs->GetChunkAdrsF(BGTBL2[fieldType].p[bgNum].p, 0));
+        BG[1] = new ccClump((ccClumpChunk*)bgccs->GetChunkAdrsF(BGTBL2[fieldType].p[bgNum].clumpname0, 0));
+        BG[2] = new ccClump((ccClumpChunk*)bgccs->GetChunkAdrsF(BGTBL2[fieldType].p[bgNum].clumpname1, 0));
+        BG[3] = new ccClump((ccClumpChunk*)bgccs->GetChunkAdrsF(BGTBL2[fieldType].p[bgNum].clumpname2, 0));
+        BG[4] = new ccClump((ccClumpChunk*)bgccs->GetChunkAdrsF(BGTBL2[fieldType].p[bgNum].clumpname3, 0));
+        BG[0]->SetFogSw(0);
+        BG[1]->SetFogSw(0);
+        BG[2]->SetFogSw(0);
+        BG[3]->SetFogSw(0);
+        BG[4]->SetFogSw(0);
+        r = BGTBL2[fieldType].p[bgNum].fr;
+        g = BGTBL2[fieldType].p[bgNum].fg;
+        b = BGTBL2[fieldType].p[bgNum].fb;
+    }
+    if (fieldType == 6) {
+        char* aur_name[6] = { "CMP_sfh7aur1", "CMP_sfh7aur2", "CMP_sfh7aur3", "CMP_sfh7aur4", "CMP_sfh7aur5", "CMP_sfh7aur6" };
+
+        BG[5] = new ccClump((ccClumpChunk*)bgccs->GetChunkAdrsF(aur_name[bgNum], 0));
+        BG[5]->SetFogSw(0);
+    }
+    float ambient[4];
+    ccDistantLight* light;
+    ccTexChunk* texc;
+
+    fogcolor = (b << 16) | (g << 8) | r;
+    if (isHacked == 2) {
+        cc3d->SetFog(BGTBL[fieldType].p[bgNum].near, BGTBL[fieldType].p[bgNum].far, 0.0f, BGTBL[fieldType].p[bgNum].per, fogcolor);
+    }
+    else {
+        cc3d->SetFog(BGTBL2[fieldType].p[bgNum].near, BGTBL2[fieldType].p[bgNum].far, 0.0f, BGTBL2[fieldType].p[bgNum].per, fogcolor);
+    }
+    SetBgColor(ccSys, fogcolor & 0xFFFFFF);
+    lgtAnm = new ccAnm;
+    lgtAnm->SetLightEnv((ccAnmOption)1);
+    if (isHacked == 2) {
+        lgtAnm->SetAnm((ccAnmChunk*)bgccs->GetChunkAdrsF(BGTBL[fieldType].p[bgNum].anmname, 0), 0);
+        lgtAnm->AnimateForward();
+        light = (ccDistantLight*)lgtAnm->GetSubstAdrsF(BGTBL[fieldType].p[bgNum].lgname, false);
+    }
+    else {
+        lgtAnm->SetAnm((ccAnmChunk*)bgccs->GetChunkAdrsF(BGTBL2[fieldType].p[bgNum].anmname, 0), 0);
+        lgtAnm->AnimateForward();
+        light = (ccDistantLight*)lgtAnm->GetSubstAdrsF(BGTBL2[fieldType].p[bgNum].lgname, false);
+    }
+    lgtAnm->GetAmbient(ambient);
+    cc3d->lightGrp.AddGrp(light);
+    cc3d->SetAmbient(ambient);
+    worldman->SetLightDirection(light);
+    for (i = 0; i < EnterObjTABLE[fieldType].num; i++) {
+        CalcClumpVertexColor(ambient, ccs, EnterObjTABLE[fieldType].p[i].clumpname, light);
+    }
+    for (i = 0; i < BaseObjTABLE[fieldType].num; i++) {
+        CalcClumpVertexColor(ambient, ccs, BaseObjTABLE[fieldType].p[i].clumpname, light);
+    }
+    for (i = 0; i < SubObjTABLE[fieldType].num; i++) {
+        CalcClumpVertexColor(ambient, ccs, SubObjTABLE[fieldType].p[i].clumpname, light);
+    }
+    for (i = 0; i < KeyObjTABLE[fieldType].num; i++) {
+        CalcClumpVertexColor(ambient, ccs, KeyObjTABLE[fieldType].p[i].clumpname, light);
+    }
+    for (i = 0; i < TreeObjTABLE[fieldType].num; i++) {
+        CalcClumpVertexColor(ambient, ccs, TreeObjTABLE[fieldType].p[i].clumpname, light);
+    }
+    if (fieldType == 10 || fieldType == 2 || fieldType == 3 || fieldType == 9 || fieldType == 8) {
+        for (i = 0; i < LakeObjTABLE[fieldType].num; i++) {
+            CalcClumpVertexColor(ambient, ccs, LakeObjTABLE[fieldType].p[i].clumpname, light);
+        }
+    }
+    switch (fieldType) {
+    case 2:
+        for (i = 0; i < sizeof(field_c_etcObj) / sizeof(char*); i++) {
+            CalcClumpVertexColor(ambient, ccs, field_c_etcObj[i], light);
+        }
+        break;
+    case 7:
+        for (i = 0; i < sizeof(field_i_etcObj) / sizeof(char*); i++) {
+            CalcClumpVertexColor(ambient, ccs, field_i_etcObj[i], light);
+        }
+        break;
+    }
+    for (i = 0; i < 40; i++) {
+        for (j = 0; j < 40; j++) {
+            chip[i][j] = new FIELD_MESH;
+            chip[i][j]->SetParent(field);
+        }
+    }
+    bgTexGrp = (ccBltGrpChunk*)bgccs->GetChunkAdrsF("BLT_bg", 0);
+    objTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj", 0);
+    objTexGrp2 = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj2", 0);
+    floorTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_floor", 0);
+    for (i = 0; i < 200; i++) {
+        snow[i] = 0;
+    }
+    if (worldman->GetWeather() == 4 || worldman->GetWeather() == 5) {
+        if (worldman->GetWeather() == 5) {
+            for (i = 0; i < 200; i++) {
+                snow[i] = new SNOW(ccs, 1);
+            }
+        }
+        else {
+            for (i = 0; i < 100; i++) {
+                snow[i] = new SNOW(ccs, 0);
+            }
+        }
+    }
+    if (fieldType == 0) {
+        for (i = 0; i < 16; i++) {
+            snow[i] = new SNOW(ccs, 2);
+        }
+    }
+    if (fieldType == 2 || fieldType == 3 || fieldType == 5 || fieldType == 6) {
+        smokeSleepTime = fieldrand(300);
+        smokeSleepTime += 150;
+        for (i = 0; i < 5; i++) {
+            SetSmoke2d(i);
+        }
+    }
+    tobj = 0;
+    bird = 0;
+    particle = ccStream::GetCCSAdrs("particle");
+    cmnEff = 0;
+    cmnEff = new ccEff((ccEffChunk*)particle->GetChunkAdrsF("EFF_x001", 0), 1);
+    switch (fieldType) {
+    case 0:
+        DrawSteam(0);
+        break;
+    }
+    if (worldman->GetFieldType() == 0 || worldman->GetFieldType() == 1 || worldman->GetFieldType() == 2 || worldman->GetFieldType() == 3) {
+        mirage = ccStream::GetCCSAdrs("sfzair1");
+        mirageWall = new ccAnm;
+        mirageWall->SetAnm((ccAnmChunk*)mirage->GetChunkAdrsF("ANM_sfzair1a", 0), 0);
+        mirageWall->SetFogSw(0);
+        obj = (ccObj*)mirageWall->GetSubstAdrsF("OBJ_sfzair00", false);
+        Duplicate__5ccObjFUi(obj, 0x2008);
+        desc.flag = 0x50;
+        desc.psm = 0;
+        desc.tw = 7;
+        desc.th = 7;
+        desc.aref = 0x70;
+        desc.mipmap = 0;
+        desc.pos[0].x = 0x380;
+        desc.pos[0].y = 0;
+        texChunk = new ccTexChunk(&nullTexIndex, &nullClutIndex, &desc);
+        ChangeTexOf(obj, texChunk, 0);
+    }
+    else {
+        mirage = 0;
+        mirageWall = 0;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", Init__5WORLDFv);
+#endif
 
 void WORLD::SetSmoke2d(int i)
 {
@@ -2751,19 +3200,6 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", MakeHill__5WORLDFi);
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit4126);
 #include "system/sysblt.h"
-
-extern const unsigned char fieldminimap[];
-extern ccChunkIndex nullTexIndex;
-extern ccChunkIndex nullClutIndex;
-extern "C" void ChangeTex__7ccModelFP10ccTexChunkP10ccTexChunk(ccModel* m, ccTexChunk* t, ccTexChunk* c);
-extern "C" void Duplicate__5ccObjFUi(ccObj* o, unsigned int dup);
-
-inline void ChangeTexOf(ccObj* o, ccTexChunk* t, ccTexChunk* c)
-{
-    if (o->model) {
-        ChangeTex__7ccModelFP10ccTexChunkP10ccTexChunk(o->model, t, c);
-    }
-}
 
 void WORLD::Generate()
 {
@@ -2979,7 +3415,7 @@ found:
             firefly2[i]->SetBasePosition(flyPos);
         }
     }
-    tex = (ccTexChunk*)ccs->GetChunkAdrsF(((char**)fieldminimap)[fieldType], 0);
+    tex = (ccTexChunk*)ccs->GetChunkAdrsF(fieldminimap[fieldType], 0);
     if (tex->bltData) {
         texp = (unsigned char*)tex->bltData->dataAdrs;
     }
