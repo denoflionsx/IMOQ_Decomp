@@ -943,13 +943,29 @@ static inline void FollowLeaderInDungeon(ccAI* ai)
     }
 }
 
+static inline void FollowBeaconToTarget(ccAI* ai)
+{
+    sceVu0FVECTOR a;
+
+    ai->FollowBeacon();
+    if (ai->DistanceToTarget(ai->targetPtr) <= 150.0f) {
+        ai->navi.finishFlag = 1;
+    }
+    else if (ai->count % 90 == 0) {
+        sceVu0CopyVector(a, ai->targetPtr->pos);
+        if (ai->CheckGoalBeaconPos(a)) {
+            ai->navi.finishFlag = 1;
+        }
+    }
+}
+
 static inline void CheckLeaderPath(ccAI* ai, ccSpcChar* bp)
 {
-    sceVu0FVECTOR s;
     sceVu0FVECTOR g;
+    sceVu0FVECTOR s;
 
     if (!ai->followSW && !(ai->DistanceToTarget(getPartyMenberChar(0)) < 280.0f)) {
-        if (ai->CheckEyeLineToTarget(getPartyMenberChar(0)) != 0.0f) {
+        if (ai->CheckEyeLineToTarget(getPartyMenberChar(0))) {
             sceVu0CopyVector(s, bp->pos);
             sceVu0CopyVector(g, getPartyMenberChar(0)->pos);
             if (ai->navi.PathFindingInDungeon(s, g)) {
@@ -962,7 +978,6 @@ static inline void CheckLeaderPath(ccAI* ai, ccSpcChar* bp)
     }
 }
 
-#ifdef NON_MATCHING
 // Dungeon behaviour for one frame, dispatched on mode.
 int ccAI::ActInDungeon()
 {
@@ -1006,10 +1021,10 @@ int ccAI::ActInDungeon()
                             CheckLeaderPath(this, bp);
                             FollowLeaderInDungeon(this);
                             if (goBackFlag != -1 && !CountTargetInArea(0xE0, 3000.0f) && plw.pw->moveFlag && bp->moveFlag) {
-                                if (bp->walkRunCnt == checkPartyMenberNum(CharID(bp)) * 45 + 80) {
+                                if ((n = bp->walkRunCnt) == checkPartyMenberNum(CharID(bp)) * 45 + 80) {
                                     DeleteDelay(0x10014, sysMsg.id, sysMsg.id);
                                     n = sysMsg.id;
-                                    ccAISysMsgSendP(0x10014, -1, n, n, 0, (rand() >> 3) % 4 * 11, -1, bodyPtr);
+                                    ccAISysMsgSendP(0x10014, -1, n, n, 0, (rand() >> 3) % 4 * 11, -1, bp);
                                 }
                             }
                         }
@@ -1039,10 +1054,10 @@ int ccAI::ActInDungeon()
                             FollowLeaderInDungeon(this);
                         }
                         if (game->inBattle == 0 && goBackFlag != -1 && !CountTargetInArea(0xE0, 3000.0f) && plw.pw->moveFlag && bp->moveFlag) {
-                            if (bp->walkRunCnt == checkPartyMenberNum(CharID(bp)) * 45 + 80) {
+                            if ((n = bp->walkRunCnt) == checkPartyMenberNum(CharID(bp)) * 45 + 80) {
                                 DeleteDelay(0x10014, sysMsg.id, sysMsg.id);
                                 n = sysMsg.id;
-                                ccAISysMsgSendP(0x10014, -1, n, n, 0, (rand() >> 3) % 4 * 11, -1, bodyPtr);
+                                ccAISysMsgSendP(0x10014, -1, n, n, 0, (rand() >> 3) % 4 * 11, -1, bp);
                             }
                         }
                         break;
@@ -1168,8 +1183,9 @@ int ccAI::ActInDungeon()
             return 0;
         }
         if (ccSkillRangeCheck(chatCmdSkill, DistanceToTarget(targetPtr) + 50.0f)) {
-            n = UseSkill(chatCmdSkill, targetPtr);
-            if (n == 1) {
+            int result = UseSkill(chatCmdSkill, targetPtr);
+
+            if (result == 1) {
                 if (firstTime) {
                     firstTime = 0;
                 }
@@ -1178,15 +1194,14 @@ int ccAI::ActInDungeon()
                     {
                         int id = sysMsg.id;
 
-                        tt = targetPtr;
-                        ccAISysMsgSendP(0x10008, -1, id, id, 0, 0, ccSkillDamageValue(bp, tt, chatCmdSkill), tt);
+                        ccAISysMsgSendP(0x10008, -1, id, id, 0, 0, ccSkillDamageValue(bp, targetPtr, chatCmdSkill), targetPtr);
                     }
                 }
                 else {
                     ChangeMode(3, 0);
                 }
             }
-            else if (n == 0) {
+            else if (result == 0) {
                 navi.finishFlag = 1;
                 if (bp->CheckAction(0)) {
                     targetFlag = 0;
@@ -1202,18 +1217,7 @@ int ccAI::ActInDungeon()
             FollowTarget(targetPtr);
         }
         else {
-            sceVu0FVECTOR a;
-
-            FollowBeacon();
-            if (DistanceToTarget(targetPtr) <= 150.0f) {
-                navi.finishFlag = 1;
-            }
-            else if (count % 90 == 0) {
-                sceVu0CopyVector(a, targetPtr->pos);
-                if (CheckGoalBeaconPos(a)) {
-                    navi.finishFlag = 1;
-                }
-            }
+            FollowBeaconToTarget(this);
         }
         break;
     case 5:
@@ -1259,9 +1263,6 @@ int ccAI::ActInDungeon()
     }
     return 0;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", ActInDungeon__4ccAIFv);
-#endif
 // Town behaviour for one frame: party members wander between landmarks and shops, rejoin the
 // leader, or leave the party.
 int ccAI::ActInTown()
