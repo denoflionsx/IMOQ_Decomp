@@ -31,6 +31,9 @@ static inline void SetFrameMatrix(ccCoord* c, sceVu0FMATRIX m)
 #include "source/world_man.h"
 #include "source/gamectrl.h"
 #include "source/player.h"
+#include "source/camera.h"
+#include "source/menu.h"
+#include "source/menuwin.h"
 
 // Particle generators for the skill effects; ffNum indexes effElementFFTbl.
 static ccParticleGeneratorParam effElementGeneratorTbl[13] = {
@@ -323,7 +326,102 @@ void ccConvergenceElement::Shock3(float* _pos)
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Shock4__20ccConvergenceElementFPf);
+void ccConvergenceElement::Shock4(float* _pos)
+{
+    float v;
+    float r[4];
+
+    ClearVector(r);
+    r[0] = DEG2RAD(-0x4000);
+    r[2] = ccRandF(3.1415927f);
+    v = 45.0f;
+    switch (m_attr) {
+    case 0x10: {
+        float s;
+        float spd[4];
+        ccEffectElement* eff;
+
+        ClearVector(spd);
+        s = 5.0f;
+        eff = effExplode3(_pos, spd, s, 0);
+        if (eff) {
+            eff->SetScaleAnm(1.0f, s, 15.0f);
+        }
+        break;
+    }
+    case 0x8: {
+        float s;
+        float spd[4];
+        ccEffectElement* eff;
+
+        ClearVector(spd);
+        s = 5.0f;
+        eff = effExplode3(_pos, spd, s, 1);
+        if (eff) {
+            eff->SetScaleAnm(1.0f, s, 15.0f);
+        }
+        effRadiateSomething(_pos, r, v, m_attr & 0xFC, m_level * 5 / 2);
+        break;
+    }
+    case 0x20: {
+        float s;
+        float spd[4];
+        ccEffectElement* eff;
+
+        ClearVector(spd);
+        s = 5.0f;
+        eff = effExplode3(_pos, spd, s, 3);
+        if (eff) {
+            eff->SetScaleAnm(1.0f, s, 15.0f);
+        }
+        break;
+    }
+    case 0x40: {
+        float s;
+        float spd[4];
+        ccEffectElement* eff;
+
+        ClearVector(spd);
+        s = 5.0f;
+        eff = effExplode3(_pos, spd, s, 2);
+        if (eff) {
+            eff->SetScaleAnm(1.0f, s, 15.0f);
+        }
+        ccParticleGenerator* gp;
+        ccParticleGeneratorParam* gen;
+        ccParticleForceFieldParam* ff;
+
+        gen = &effElementGeneratorTbl[2];
+        ff = &effElementFFTbl[8];
+        gp = new ccParticleGenerator(gen, ff, ff++, 0, 0);
+        if (gp) {
+            sceVu0CopyVector(gp->pos, m_tPos);
+            gp->pTexMod = 0x9C;
+            startParticleGenerator(gp);
+        }
+        effRadiateSomething(_pos, r, v, m_attr & 0xFC, m_level * 5 / 2);
+        break;
+    }
+    case 0x80: {
+        float s;
+        float spd[4];
+        ccEffectElement* eff;
+
+        ClearVector(spd);
+        s = 5.0f;
+        eff = effExplode3(_pos, spd, s, 4);
+        if (eff) {
+            eff->SetScaleAnm(1.0f, s, 15.0f);
+        }
+        effRadiateSomething(_pos, r, v, m_attr & 0xFC, m_level * 5 / 2);
+        break;
+    }
+    }
+    if (checkCameraShakeRange(m_tPos)) {
+        ccMenu->menuNoiz->SetNoizBs(20);
+        cameraShake(2, 2, 20, 2);
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__22ccSummonsSystemElementFP7ccSkillii);
 ccSummonsSystemElement::~ccSummonsSystemElement()
 {
