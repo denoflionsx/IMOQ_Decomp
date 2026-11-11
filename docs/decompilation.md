@@ -1412,9 +1412,18 @@ class past its last field at 0x90.
 deleting after a `while` loop reloads the thread pointer.
 Its closing fade wait is also tested at the top (`for (;;) { if (!CheckFade) break; ... }`),
 and `setupMode` is stored through an inferred setter, which loads `game` before the constant.
-The remaining differences are float argument order in the flash and fade calls: the first
-three need their nodes on fitting bytes about 0xa0 back, 0x100 back and 0xc0 forward, which
-takes some sixteen neutral spellings. The draft is still guarded.
+Its records list `bgcol`, `ccs`, `hm` and `d` after the first noise block's `r`, so they are
+declared after the opening wait loop in a braced `case 2`. With those declarations the first
+flash and the first scene flash each need one more nonzero node; `proccess = proccess + 1`
+in the first case (+0x1c0) and `this->` on its first three stores (-0x30) place both, and
+the compiler-only and placeholder bodies match.
+
+`GtNewMenuDisp` records `wi` and `ltp` in `r2`, as values carried by temporaries. The area
+level is computed in `ltp`, and each chosen word's index passes through `wi`. With the level
+block out of `i`, `i` keeps one variable across its loops and takes `s1` ahead of `ml`, as
+in retail. Its kanji type stores go through an inferred `SetKanjiType` inline, which loads
+the kanji pointer before the constant.
+
 
 MWCC writes each string literal to its own `.rodata` section when a compiled function first
 uses it, so shared literals follow the first user in compile order, not the function where
