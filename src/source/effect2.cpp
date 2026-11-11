@@ -1,6 +1,7 @@
 #include "include_asm.h"
 
 #include "source/effect2.h"
+#include "source/world_man.h"
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", effElementGeneratorTbl);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", effElementFFTbl);
@@ -42,13 +43,43 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7603);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7633);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7852);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", ccElementShock__FPfi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__22ccEffectElementManagerFv);
+ccEffectElementManager::ccEffectElementManager()
+{
+    for (int i = 0; i < 1024; i++) {
+        m_effTbl[i] = 0;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__22ccEffectElementManagerFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__15ccEffectElementFv);
+ccEffectElement::~ccEffectElement()
+{
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__22ccEffectElementManagerFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", SetFade__15ccAnimateObjectFfff);
+// Fades the transparency from s to e over t frames; a non-positive t sets e at once.
+void ccAnimateObject::SetFade(float s, float e, float t)
+{
+    if (t <= 0.0f) {
+        m_transparency = e;
+    }
+    else {
+        m_startFade = s;
+        m_endFade = e;
+        m_fadeSpd = (e - s) / t;
+        m_transparency = s;
+        m_fadeFlag = 1;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", AnimateFade__15ccAnimateObjectFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", SetScaleAnm__15ccAnimateObjectFfff);
+void ccAnimateObject::SetScaleAnm(float s, float e, float t)
+{
+    sceVu0FVECTOR sv;
+    sceVu0FVECTOR ev;
+
+    sv[0] = sv[1] = sv[2] = s;
+    sv[3] = 1.0f;
+    ev[0] = ev[1] = ev[2] = e;
+    ev[3] = 1.0f;
+    SetScaleAnm(sv, ev, t);
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", SetScaleAnm__15ccAnimateObjectFPfPff);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", AnimateScale__15ccAnimateObjectFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", AnimateSpeed__15ccAnimateObjectFv);
@@ -58,7 +89,16 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__13ccMoveElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__13ccFallElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__13ccDrawElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__13ccFallElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__13ccDrawElementFv);
+// Counts down the element's life, then draws it.
+void ccDrawElement::Main()
+{
+    if (m_life >= 0) {
+        if (m_life-- == 0) {
+            m_delFlag = 1;
+        }
+    }
+    Draw();
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Shock__13ccFallElementFPf);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__20ccThunderFallElementFP7ccSkilli);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__20ccThunderFallElementFv);
