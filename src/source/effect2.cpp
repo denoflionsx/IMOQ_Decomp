@@ -3615,7 +3615,30 @@ ccTreeSummonsElement::~ccTreeSummonsElement()
     m_gpLeaf->pauseFlag = 0;
     m_gpLeaf->ParticleKill();
 }
-#ifdef NON_MATCHING
+// FAKEMATCH: AnimateFade with one result variable; retail's inlined copy here presets the result to 1.
+static inline int StepFade(ccAnimateObject* o)
+{
+    int end = 1;
+
+    if (o->m_fadeFlag) {
+        o->m_transparency += o->m_fadeSpd;
+        if (o->m_endFade < o->m_startFade) {
+            if (o->m_transparency < o->m_endFade) {
+                o->m_transparency = o->m_endFade;
+                o->m_fadeFlag = 0;
+                return end;
+            }
+        }
+        else if (o->m_transparency > o->m_endFade) {
+            o->m_transparency = o->m_endFade;
+            o->m_fadeFlag = 0;
+            return end;
+        }
+        o->m_fadeSpd += o->m_fadeAccel;
+        end = 0;
+    }
+    return end;
+}
 // Grows the tree, then (level 4) fires its needles along curves into the target before fading out.
 void ccTreeSummonsElement::Main()
 {
@@ -3672,7 +3695,7 @@ void ccTreeSummonsElement::Main()
                         SkillDamage(m_skillPtr);
                     }
                 }
-                fadeEnd = AnimateFade();
+                fadeEnd = StepFade(this);
                 if (fadeEnd) {
                     m_delFlag = 1;
                 }
@@ -3801,9 +3824,6 @@ void ccTreeSummonsElement::Main()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__20ccTreeSummonsElementFv);
-#endif
 // Level 3 drops eight stars from above the target; level 4 prepares eight star trails at the gate.
 ccGoblinSummonsElement::ccGoblinSummonsElement(ccSkill* skillPtr, int level)
 {
