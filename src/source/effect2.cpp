@@ -52,11 +52,75 @@ ccEffectElementManager::ccEffectElementManager()
         m_effTbl[i] = 0;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__22ccEffectElementManagerFv);
+ccEffectElementManager::~ccEffectElementManager()
+{
+    ccEffectElement** eff = m_effTbl;
+
+    for (int i = 0; i < 1024; i++) {
+        if (*eff) {
+            delete *eff;
+        }
+        eff++;
+    }
+}
 ccEffectElement::~ccEffectElement()
 {
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__22ccEffectElementManagerFv);
+// Runs every live element, deleting the ones that have finished, four table slots per pass.
+void ccEffectElementManager::Main()
+{
+    int m;
+    ccEffectElement** tbl;
+    ccEffectElement* eff;
+
+    m = 256;
+    tbl = m_effTbl;
+    worldman->SetActiveLayer(3);
+    while (m--) {
+        eff = tbl[0];
+        if (eff) {
+            if (eff->m_delFlag) {
+                delete eff;
+                tbl[0] = 0;
+            }
+            else {
+                eff->Main();
+            }
+        }
+        eff = tbl[1];
+        if (eff) {
+            if (eff->m_delFlag) {
+                delete eff;
+                tbl[1] = 0;
+            }
+            else {
+                eff->Main();
+            }
+        }
+        eff = tbl[2];
+        if (eff) {
+            if (eff->m_delFlag) {
+                delete eff;
+                tbl[2] = 0;
+            }
+            else {
+                eff->Main();
+            }
+        }
+        eff = tbl[3];
+        if (eff) {
+            if (eff->m_delFlag) {
+                delete eff;
+                tbl[3] = 0;
+            }
+            else {
+                eff->Main();
+            }
+        }
+        tbl += 4;
+    }
+    worldman->SetActiveLayer(0);
+}
 // Fades the transparency from s to e over t frames; a non-positive t sets e at once.
 void ccAnimateObject::SetFade(float s, float e, float t)
 {
@@ -91,7 +155,13 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__13ccFallElementFP7ccSk
 ccMoveElement::~ccMoveElement()
 {
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__13ccFallElementFv);
+ccFallElement::~ccFallElement()
+{
+    for (int i = 0; i < m_elmNum; i++) {
+        delete m_elements[i].elm;
+    }
+    delete[] m_elements;
+}
 ccDrawElement::~ccDrawElement()
 {
 }
@@ -112,14 +182,25 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__20ccThunderFallElement
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__20ccThunderFallElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Shock__20ccThunderFallElementFPf);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__20ccConvergenceElementFP7ccSkillii);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__20ccConvergenceElementFv);
+ccConvergenceElement::~ccConvergenceElement()
+{
+    for (int i = 0; i < m_elmNum; i++) {
+        delete m_elements[i].elm;
+    }
+    delete[] m_elements;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__20ccConvergenceElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", MoveSE__20ccConvergenceElementFPf);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", ShockSE__20ccConvergenceElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Shock3__20ccConvergenceElementFPf);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Shock4__20ccConvergenceElementFPf);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__22ccSummonsSystemElementFP7ccSkillii);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__22ccSummonsSystemElementFv);
+ccSummonsSystemElement::~ccSummonsSystemElement()
+{
+    if (m_effSummon) {
+        delete m_effSummon;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__22ccSummonsSystemElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__25ccDarkUpheavalMngrElementFP7ccSkilli);
 ccDarkUpheavalMngrElement::~ccDarkUpheavalMngrElement()
@@ -137,7 +218,19 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Entry__24ccIceUpheavalMngrE
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _SetupLevel3__24ccIceUpheavalMngrElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _SetupLevel4__24ccIceUpheavalMngrElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__25ccTreeUpheavalMngrElementFP7ccSkilli);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__25ccTreeUpheavalMngrElementFv);
+ccTreeUpheavalMngrElement::~ccTreeUpheavalMngrElement()
+{
+    if (m_gpLeaf) {
+        m_gpLeaf->pauseFlag = 0;
+        m_gpLeaf->ParticleKill();
+    }
+    if (m_bigTree) {
+        delete m_bigTree;
+    }
+    if (m_anmRoots) {
+        delete m_anmRoots;
+    }
+}
 void ccTreeUpheavalMngrElement::Main()
 {
     if (ccSkillEntryCheck(m_skillPtr)) {

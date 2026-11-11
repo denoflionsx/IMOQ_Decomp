@@ -441,4 +441,66 @@ typedef char check_size_ccFireElement[sizeof(ccFireElement) == 0x1B0 ? 1 : -1];
 
 int ccCheckParticleGenerator(ccParticleGenerator* gp);
 
+class ccSummonsSystemElement : public ccMoveElement {
+public:
+    /* 0x5A0 */ ccMagicCircleElement* m_effCircle;
+    /* 0x5A4 */ ccEffectElement* m_effSummon;
+    /* 0x5A8 */ ccSkill* m_skillPtr;
+
+    ~ccSummonsSystemElement();
+    void Main();
+}; /* size 0x5B0 */
+typedef char check_size_ccSummonsSystemElement[sizeof(ccSummonsSystemElement) == 0x5B0 ? 1 : -1];
+
+class ccFallElement : public ccMoveElement {
+public:
+    class ELEMENT_T {
+    public:
+        /* 0x00 */ ccDrawElement* elm;
+        /* 0x04 */ float height;
+        /* 0x08 */ float radius;
+        /* 0x0C */ float rad;
+        /* 0x10 */ int interval;
+        /* 0x14 */ int status;
+        /* 0x18 */ int seOn;
+    }; /* size 0x1C */
+
+    /* 0x5A0 */ float SPIRAL_RADIUS;
+    /* 0x5A4 */ float SPIRAL_HEIGHT;
+    /* 0x5A8 */ int m_hitCheck;
+    /* 0x5AC */ float m_velocity;
+    /* 0x5B0 */ ccSkill* m_skillPtr;
+    /* 0x5B4 */ int m_iceShockSEOne;
+    /* 0x5B8 */ ELEMENT_T* m_elements;
+
+    ~ccFallElement();
+    void Main();
+}; /* size 0x5C0 */
+typedef char check_size_ccFallElement[sizeof(ccFallElement) == 0x5C0 ? 1 : -1];
+
+class ccConvergenceElement : public ccMoveElement {
+public:
+    class ELEMENT_T {
+    public:
+        /* 0x00 */ ccDrawElement* elm;
+        /* 0x04 */ int interval;
+        /* 0x10 */ sceVu0FVECTOR cp[2];
+        /* 0x30 */ float time;
+        /* 0x34 */ int status;
+        /* 0x38 */ int life;
+    }; /* size 0x40 */
+
+    /* 0x5A0 */ ELEMENT_T* m_elements;
+    /* 0x5A4 */ ccSkill* m_skillPtr;
+    /* 0x5A8 */ int m_generateSEOne;
+    /* 0x5AC */ int m_moveSEOne;
+    /* 0x5B0 */ int m_shockSEOne;
+    /* 0x5C0 */ sceVu0FVECTOR m_tPos;
+
+    ~ccConvergenceElement();
+    void Main();
+    void MoveSE(float* pos);
+}; /* size 0x5D0 */
+typedef char check_size_ccConvergenceElement[sizeof(ccConvergenceElement) == 0x5D0 ? 1 : -1];
+
 #endif
