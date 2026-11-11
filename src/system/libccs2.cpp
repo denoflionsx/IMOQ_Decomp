@@ -3320,6 +3320,24 @@ ccAnm::ccAnm()
     funcNoteProcess = funcDefaultNoteProcess;
 }
 
+// Frees the control-work list. Retail records no locals for it in the destructor or SetAnm, so it is an inline;
+// the name is ours.
+static inline void FreeCtrlWork(ccAnm* anm)
+{
+    if (anm->workRoot) {
+        ccAnmCtrlWork* next;
+        ccAnmCtrlWork* now;
+
+        now = anm->workRoot;
+        while (now) {
+            next = now->next;
+            ccFree(now);
+            now = next;
+        }
+        anm->workRoot = 0;
+    }
+}
+
 ccAnm::~ccAnm()
 {
     ccAnmClumpList* next;
@@ -3335,17 +3353,7 @@ ccAnm::~ccAnm()
             now = next;
         } while (now);
     }
-    if (workRoot) {
-        ccAnmCtrlWork* next;
-        ccAnmCtrlWork* now;
-        now = workRoot;
-        while (now) {
-            next = now->next;
-            ccFree(now);
-            now = next;
-        }
-        workRoot = 0;
-    }
+    FreeCtrlWork(this);
     if (anmIndex) {
         DeleteAnmIndex();
     }
@@ -3790,15 +3798,7 @@ void ccAnm::SetAnm(ccAnmChunk* l_anmChunk, unsigned int)
     if (anmIndex) {
         DeleteAnmIndex();
     }
-    if (workRoot) {
-        ccAnmCtrlWork* now;
-        ccAnmCtrlWork* next;
-        for (now = workRoot; now; now = next) {
-            next = now->next;
-            ccFree(now);
-        }
-        workRoot = 0;
-    }
+    FreeCtrlWork(this);
     cam = 0;
     reader.SetDataAdrs(l_anmChunk->data);
     stream = l_anmChunk->stream;

@@ -3076,6 +3076,14 @@ small BSS, local animation model storage, and fallback rodata remain assembly-ow
 is an inferred inline getter; its name is ours. Width and height are computed
 before the mip loop, and `dataSize` is reused for transfer sizes and input words.
 
+The control-work list is freed through an inferred inline, `FreeCtrlWork`.
+Retail records one `now`/`next` pair in the `ccAnm` destructor (the clump
+list's) and none in `SetAnm`, so the second loop's locals belong to an inline
+in both. The destructor is unchanged by it. `SetAnm`'s draft is a pure
+register permutation of retail (no structural difference); retail also keeps
+a record for `j` with a register, which the draft's `j` loses to strength
+reduction.
+
 `ccAnmOption` has the native local/global values and byte-sized enum ABI.
 Controller reset/evaluation retain the member receiver even though their DWARF
 function records omit it. DWARF also omits unused parameters in `ccSetHitData`,
