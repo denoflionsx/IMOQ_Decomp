@@ -1689,7 +1689,61 @@ void ccResistantShieldElement::Main()
         }
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", effResistantShield__FP6ccCharii);
+ccEffectElement* effResistantShield(ccChar* ch, int type, int size)
+{
+    ccEffectElement* eff = 0;
+    int charType = ch->base->type;
+    float scale[4];
+
+    ClearVector(scale);
+    if (charType & 0x60) {
+        float s = 0.0f;
+
+        if (size < 0) {
+            size = ccCheckObjectSize(ch);
+        }
+        switch (size) {
+        case 4:
+            s = 2.0f;
+            break;
+        case 3:
+            s = 4.0f;
+            break;
+        case 1:
+            s = 7.0f;
+            break;
+        }
+        scale[0] = scale[1] = scale[2] = 0.5f * s;
+        eff = effResistantShield(ch, type, scale);
+    }
+    else if (charType & 0x80) {
+        float s = 0.0f;
+
+        switch (size) {
+        case 4:
+            s = 2.0f;
+            break;
+        case 3:
+            s = 4.0f;
+            break;
+        case 1:
+            s = 7.0f;
+            break;
+        }
+        if (s > 0.0f) {
+            scale[0] = scale[1] = scale[2] = s;
+        }
+        else {
+            scale[0] = ch->base->width;
+            scale[1] = ch->base->width;
+            scale[2] = 0.5f * ch->base->height;
+            scale[3] = 1.0f;
+            sceVu0ScaleVector(scale, scale, 0.01f);
+        }
+        eff = effResistantShield(ch, type, scale);
+    }
+    return eff;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", effResistantShield__FP6ccChariPf);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__20ccThunderBoltElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__16ccTornadeElementFv);
