@@ -1489,8 +1489,54 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__Q222ccGoblinSummonsEle
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__22ccGoblinSummonsElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__22ccGoblinSummonsElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _EntryElement__22ccGoblinSummonsElementFi);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5114);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__20ccMagicCircleElementFi);
+// Recolours the circle for the skill attribute; water keeps the base palette.
+ccMagicCircleElement::ccMagicCircleElement(int attr)
+{
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    char* cltTbl[7] = { "CLT_x031c1", "CLT_x031c2", "CLT_x031c3", "CLT_x031c4", "CLT_x031c5", "CLT_x031c6", "CLT_x031" };
+    ccClutChunk* clt;
+    char* name;
+    ccClutChunk* cltOld;
+
+    m_attr = attr & 0xFC;
+    m_cmpCircle = new ccClump(ccsc, "CMP_x031");
+    switch (m_attr) {
+    case 0x10:
+        name = cltTbl[0];
+        break;
+    case 0x40:
+        name = cltTbl[1];
+        break;
+    case 0x20:
+        name = cltTbl[2];
+        break;
+    case 0x80:
+        name = cltTbl[3];
+        break;
+    case 0x4:
+        name = cltTbl[5];
+        break;
+    default:
+        if (m_attr == 0x8) {
+            name = 0;
+        }
+        else {
+            name = cltTbl[4];
+        }
+        break;
+    }
+    if (name) {
+        clt = (ccClutChunk*)ccsc->GetChunkAdrsF(name, 0);
+        cltOld = (ccClutChunk*)ccsc->GetChunkAdrsF(cltTbl[6], 0);
+        m_cmpCircle->Duplicate(0x2000);
+        m_cmpCircle->ChangeClut(clt, cltOld);
+    }
+    m_cmpCircle->SetFogSw(0);
+    m_fadeSpd = 0.0f;
+    m_fadeLimit = 1.0f;
+    m_scaleSpd = 0.0f;
+    m_scaleLimit = 1.0f;
+}
 ccMagicCircleElement::~ccMagicCircleElement()
 {
     delete m_cmpCircle;
