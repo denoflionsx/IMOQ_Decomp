@@ -204,6 +204,10 @@ public:
 #if defined(CCSAVEDATA_TRADE_COUNT) && !defined(SDMNG_IMPL)
     int CheckTradeCount(int charType, int id);
 #endif
+#if defined(CCSAVEDATA_TRADE_LIST) && !defined(SDMNG_IMPL)
+    void DelSpcTradeList(int pid, int n);
+    void DelNpcTradeList(int pid, int n);
+#endif
 #ifdef CCSAVEDATA_MAIL
     int CheckMail(int num);
     int GetMailStatus(int number) const
