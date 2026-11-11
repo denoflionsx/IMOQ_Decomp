@@ -1065,6 +1065,16 @@ constructor, both `SetFrame` calls follow the `IconScale = 1.0f` node's byte rat
 than their own `1.0f`. Unguarding that constructor also moved later functions to a
 new arena block, so recheck every matched function after it.
 
+A shared-header edit reaches every unit that includes it. Moving `sceGsClamp` from
+`libcc3d_tex.h` to `libgraph.h`, to type `ccBufferSampling::clamp`, kept main
+matching and swapped float argument loads in `ROOTTOWN05`'s constructor and in
+`ccBoss04::OnThinkEpitaphWave` and `OnThunderStorm`. The class is now declared in
+`libcc3d_tex.h` and in `syslayer.h`, each under the other's include guard, because
+`sprite.cpp` declares reduced texture classes and cannot take the texture header;
+a new guard macro moved the nodes again. `town05.cpp` reaches `syslayer.h` first,
+and its constructor matches once the unit names `libcc3d_tex.h` itself (any
+position in its include list but one). Build all five images after a header edit.
+
 Inline assembly inhibits Global CSE in `cameraShockAbsorber`. Clearing its
 vector offset with `sq` preserves the separate old-angle conversions and retail
 register allocation; a C quadword store shares the conversions instead.

@@ -1,7 +1,6 @@
 #ifndef SYSLAYER_H
 #define SYSLAYER_H
 
-#include "libgraph.h"
 #include "system/sysdl.h"
 #include "system/sysview.h"
 
@@ -69,6 +68,22 @@ public:
 typedef char check_size_ccLayer[sizeof(ccLayer) == 0x40 ? 1 : -1];
 
 extern ccLayer sysLayer;
+
+// Declared here as well as in libcc3d_tex.h, each under the other's include guard: the type's position in a
+// unit's declarations affects MWCC's later code generation (as does a new macro), and units matched against
+// either order.
+#ifndef LIBCC3D_TEX_H
+class sceGsClamp {
+public:
+    /* 0x00 bit 0 */ unsigned long WMS : 2;
+    /* 0x00 bit 2 */ unsigned long WMT : 2;
+    /* 0x00 bit 4 */ unsigned long MINU : 10;
+    /* 0x00 bit 14 */ unsigned long MAXU : 10;
+    /* 0x00 bit 24 */ unsigned long MINV : 10;
+    /* 0x00 bit 34 */ unsigned long MAXV : 10;
+    /* 0x00 bit 44 */ unsigned long pad44 : 20;
+}; /* size 0x8 */
+#endif
 
 class ccBufferSampling {
 public:

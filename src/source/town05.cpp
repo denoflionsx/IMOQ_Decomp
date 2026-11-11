@@ -12,6 +12,7 @@
 #include "system/libcc3d_blt.h"
 #include "system/libcc3d_clump.h"
 #include "system/libcc3d_eff.h"
+#include "system/libcc3d_tex.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/sprite.h"
