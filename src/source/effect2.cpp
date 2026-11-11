@@ -4812,10 +4812,105 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7534);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7559);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Level3__16ccTornadeElementFv);
 #endif
+#ifdef NON_MATCHING
+// Like _Level3 with a fourth smoke column; only the last column spawns a ring, and the final rings play louder.
+void ccTornadeElement::_Level4()
+{
+    int START_1[4] = { 20, 25, 30, 35 };
+    int START_2[4] = { 30, 35, 40, 45 };
+    int BLUR = START_2[0] + 10;
+    int TC1 = START_2[3] + 5;
+    int TC2 = TC1 + 5;
+    int TC3 = TC2 + 5;
+    int TC4 = TC3 + 5;
+    int TC5 = TC4 + 5;
+    int TC6 = TC5 + 5;
+    int TC7 = TC6 + 5;
+    int TC8 = TC7 + 5;
+    int TC9 = TC8 + 5;
+    int count = m_count++;
+    float tPos[4];
+    float tPosP[4];
+    int index = -1;
+    ccChar* target = 0;
+    ccChar* creator = 0;
+
+    if (ccSkillEntryCheck(m_skillPtr)) {
+        target = m_skillPtr->target;
+        creator = m_skillPtr->creator;
+    }
+    sceVu0CopyVector(tPos, m_tPos);
+    ccTransPosW2P(tPosP, tPos);
+    if (count == START_1[0]) {
+        index = 0;
+    }
+    else if (count == START_1[1]) {
+        index = 1;
+    }
+    else if (count == START_1[2]) {
+        index = 2;
+    }
+    else if (count == START_1[3]) {
+        index = 3;
+    }
+    if (index == 3) {
+        float p[4];
+
+        effSkillTornadeSmoke(m_tPos, m_offsets[index], m_skillPtr->param->type & 0xFC, 3);
+        sceVu0AddVector(p, tPos, m_offsets[m_index]);
+        effSummonRingElement(p, m_dirc, 0xC3);
+    }
+    index = -1;
+    if (count == START_2[0]) {
+        index = 0;
+    }
+    else if (count == START_2[1]) {
+        index = 1;
+    }
+    else if (count == START_2[2]) {
+        index = 2;
+    }
+    else if (count == START_2[3]) {
+        index = 3;
+    }
+    if (index >= 0) {
+        int level = 2;
+        int sndcode[4] = { 0x3A, 0x3B, 0x3C, 0x3D };
+        float p[4];
+
+        if (index == 3) {
+            level = 4;
+        }
+        ccTransPosW2P(p, m_tPos);
+        sceVu0AddVector(p, p, m_offsets[m_index]);
+        ccTransPosP2W(p, p);
+        ccSeOn3D(sndcode[level - 1], p);
+        effSkillTornadeRingsPos(m_tPos, m_offsets[m_index++], m_skillPtr->param->type & 0xFC, level);
+    }
+    if (count == TC1 || count == TC2 || count == TC3 || count == TC4 || count == TC5 || count == TC6 || count == TC7 || count == TC8 || count == TC9) {
+        if (ccSkillEntryCheck(m_skillPtr)) {
+            if (target && ccCheckTarget(target)) {
+                ccSkillDamage(creator, target, m_skillPtr);
+            }
+            else {
+                SkillDamage(creator, m_skillPtr);
+            }
+        }
+    }
+    else if (count > TC9) {
+        m_delFlag = 1;
+    }
+    if (count == BLUR && checkCameraShakeRange(m_tPos)) {
+        ccMenu->menuNoiz->SetNoizBs(20);
+        cameraShake(0, 2, 20, 2);
+    }
+}
+#else
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7602);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7603);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7633);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Level4__16ccTornadeElementFv);
+#endif
 ccEffectElement* ccConvergenceElementGenerate(ccSkill* skillPtr, int attr, int level)
 {
     ccEffectElement* eff = new ccConvergenceElement(skillPtr, attr & 0xFC, level);
