@@ -998,8 +998,22 @@ MWCC tracks which registers a `static` callee in the same unit leaves alone. Aft
 
 A local that only ever holds zero is propagated in the back end, not the front end:
 `Disp03`'s `x + ccKanjiStrWidth(...) + num` keeps a `move` where a literal `+ 0` folds
-away. `Disp03` and `Disp04` remain guarded: retail colours the row pointer before `x`
-and `y`, and declaration order does not reproduce that.
+away. `Disp03` and `Disp04` remain guarded. Retail records `x` and `y` there as `v0`
+while their values live in `s2`/`s3` (the matched pages record them as `s0`/`s1`
+or `s1`/`s2`), so the list pages take their origin through inlines:
+`x = ListX(type); y = ListY(type);`. The merged group takes the index of its
+latest handover: with `x` handed over again in the sub-window branch and `y`
+only at the top and after the list loop, `x` is colored after `y` and lands in
+`s2` as in retail (`Disp03` 51 to 29 rows, `Disp04` 68 to 41, all records equal).
+Left: the first list loop's `&msg[i]` temporary, an IroCSE temporary, is pushed
+in the same final scan as `this`, `x`, `y` and `i`, in index order; retail has it
+above `x` and `y` (`s1`), ours below (`s3`), which then also gives `y` `s1`.
+Inline handovers always index above IroCSE temporaries. Element accessors for
+`msg[]`, reference-output origin helpers and title helpers change the code, and
+`y + i * 20` rows are not strength-reduced to retail's form. `Disp04`'s nested
+block declares `wordparam` before `id`. Its empty five-digit SP test leaves a
+bare `slti at` in retail, the mark of an arm whose only statement the back end
+deleted.
 
 `source/fractal` uses `-inline auto,level=8`. Retail's `FIREFLY2` destructor
 contains nine copies of its recursive body before the remaining destructor call;
@@ -3906,6 +3920,17 @@ accessors on both sides, which loads the base before the far offset.
 flag into `v0`. `beq body; b top` at the loop's end is a one-case `switch` on the
 menu type, held in the `ct` local that retail records after the command block.
 Retail also records `an` first in that block; its use is not recovered.
+
+`ccDeleteCmnd` remains a register swap between the list cursor and the unlink's
+loads (`v1`/`a0`). Its records are retail's in kind: `ct` goes dead through
+`TypeOf(cmnd)`, and assigning the cursor inside each head test,
+`(cmndt = cmndPcRoot) == cmnd`, keeps `cmndt` a register of its own instead of
+merging it into the root load. The cursor is one virtual register across the
+three lists and is colored after the plain load temporaries of the found
+branch (the stored link and its reload), which take `v1`. Accessor and setter
+inlines for those links, including a setter that returns the stored link, are
+substituted and leave the order unchanged; only a helper local demotes them,
+and retail records none.
 
 ### Entry controller teardown
 

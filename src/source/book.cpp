@@ -2669,11 +2669,22 @@ static inline int TradeComplete(CHARINFO* data)
     return 999999999;
 }
 
+// Inferred inline APIs; the names are ours. The list pages take their origin through these, which leaves
+// x and y without registers of their own as in retail's records.
+static inline int ListX(int type)
+{
+    return BOOK_WIN_X(type) + 28;
+}
+
+static inline int ListY(int type)
+{
+    return BookOfs[type * 3] + 50;
+}
+
 // TradeComplete expands CharComplete two levels below this function.
 #pragma inline_depth(4)
 // Ryu Book III: character list and trade counts; the sub-window lists a character's items.
-// Retail keeps x and y in $s2/$s3 and the row pointer in $s1; this draft differs only in
-// that saved-register numbering.
+// Retail keeps the message-element address in $s1 and y in $s3; this draft has them the other way round.
 void BOOK::Disp03()
 {
     int i;
@@ -2694,8 +2705,8 @@ void BOOK::Disp03()
     SetWinPos(title, x, y);
     title->SetColor(7);
     title->Disp(bookTitle3);
-    x = BOOK_WIN_X(type) + 28;
-    y = BookOfs[type * 3] + 50;
+    x = ListX(type);
+    y = ListY(type);
     if (!isSubWinOpen) {
         y += 60;
         tradeNum = 0;
@@ -2730,7 +2741,7 @@ void BOOK::Disp03()
         now = scrollInfo.allIndex;
         charNum = CountChar(charData);
         checkValue[0] = CheckBookLimit(0, charNum);
-        y = BookOfs[type * 3] + 50;
+        y = ListY(type);
         if (sel == 0) {
             curX = x;
             curY = y;
@@ -2863,7 +2874,7 @@ void BOOK::Disp03()
         msg[3]->SetColor(17);
         msg[3]->Disp(bookTradeItem);
         y += 40;
-        x = BOOK_WIN_X(type) + 28;
+        x = ListX(type);
         for (i = 0; i < 8; i++) {
             SetWinPos(msg[i + 4], x, y);
             msg[i + 4]->SetColor(7);
@@ -2926,8 +2937,8 @@ static inline int EnemyComplete(ENEMYINFO* data)
 }
 
 // Ryu Book IV: monster list and kill counts; the sub-window shows one monster's data.
-// Retail keeps x and y in $s2/$s3 and the row pointer in $s1, and keeps the empty SP
-// compare; this draft differs in that saved-register numbering and drops the compare.
+// Retail keeps the message-element address in $s1 and y in $s3, and keeps the empty SP
+// compare; this draft has the two registers the other way round and drops the compare.
 void BOOK::Disp04()
 {
     int i;
@@ -2952,8 +2963,8 @@ void BOOK::Disp04()
     SetWinPos(title, x, y);
     title->SetColor(7);
     title->Disp(bookTitle4);
-    x = BOOK_WIN_X(type) + 28;
-    y = BookOfs[type * 3] + 50;
+    x = ListX(type);
+    y = ListY(type);
     if (!isSubWinOpen) {
         y += 40;
         for (i = 1; i < scrollInfo.pageIndexNum + 1; i++) {
@@ -2983,7 +2994,7 @@ void BOOK::Disp04()
         now = scrollInfo.allIndex;
         enemyNum = CountEnemy(enemyData);
         checkValue[0] = CheckBookLimit(0, enemyNum);
-        y = BookOfs[type * 3] + 50;
+        y = ListY(type);
         killNum = EnemyComplete(enemyData);
         checkValue[1] = EnemyComplete(enemyData);
         SetWinPos(msg[0], x, y);
@@ -3110,7 +3121,7 @@ void BOOK::Disp04()
         if (enemyTbl[now].skill.mag1) {
             msg[11]->Disp(skillTbl[enemyTbl[now].skill.mag1].name);
         }
-        x = BOOK_WIN_X(type) + 28;
+        x = ListX(type);
         y = BookOfs[type * 3] + 50;
         SetWinPos(msg[12], x + 126, y + 40);
         msg[12]->SetColor(7);
@@ -3150,8 +3161,8 @@ void BOOK::Disp04()
         }
         BookHelp40.str[1] = bookEnemyEncountMsg0;
         {
-            short* id = KillArea(saveData, now);
             WORDPARAM* wordparam;
+            short* id = KillArea(saveData, now);
 
             strcpy(s0, "#B");
             strcat(s0, bookServer[id[0]]);
