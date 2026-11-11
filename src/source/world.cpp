@@ -1085,9 +1085,6 @@ void WORLD::DrawDungeonOnMiniMap(int subx, int suby, int* xpos, int* ypos)
         minimap->MakePacket(0, 1);
     }
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit3488);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit3489);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit3567);
 void WORLD::DrawHeightOnMiniMap(int subx, int suby, int* xpos, int* ypos, float rate)
 {
     float y;
@@ -2825,12 +2822,6 @@ void WORLD::SetRainEffect()
     }
 }
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit3561);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit3562);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit3563);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit3564);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit3565);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/world", lit3566);
 extern ccChunkIndex nullTexIndex;
 extern ccChunkIndex nullClutIndex;
 extern "C" void ChangeTex__7ccModelFP10ccTexChunkP10ccTexChunk(ccModel* m, ccTexChunk* t, ccTexChunk* c);
@@ -2843,8 +2834,6 @@ inline void ChangeTexOf(ccObj* o, ccTexChunk* t, ccTexChunk* c)
     }
 }
 
-#ifdef NON_MATCHING
-// Both SetFog calls set up 0.0f after the table address instead of before its final add.
 #include "system/libcc3d_clump.h"
 #include "system/syslayer_ctor.h"
 #include "system/system.h"
@@ -2902,9 +2891,7 @@ void WORLD::Init()
     field = new FIELD;
     fieldType = worldman->GetFieldType();
     bgNum = worldman->GetBG();
-    dungeonNum = 0;
-    KeyObjNum = 0;
-    mountNum = 0;
+    mountNum = KeyObjNum = dungeonNum = 0;
     flag = 0;
     ofs_x = 0.0f;
     ofs_y = 0.0f;
@@ -3143,9 +3130,6 @@ void WORLD::Init()
         mirageWall = 0;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", Init__5WORLDFv);
-#endif
 
 void WORLD::SetSmoke2d(int i)
 {
