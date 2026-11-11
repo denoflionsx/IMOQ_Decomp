@@ -329,6 +329,7 @@ public:
 
     ~ccTreeUpheavalMngrElement();
     void Main();
+    ccEffectElement* _EntryLevel4(int s);
     void _Level3();
     void _Level4();
     void _SetupLevel3();
@@ -408,6 +409,7 @@ public:
 
     ~ccSoilUpheavalMngrElement();
     void Main();
+    ccEffectElement* _Entry(int type);
     void _Level3();
     void _Level4();
 }; /* size 0x5C0 */

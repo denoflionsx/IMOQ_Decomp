@@ -848,7 +848,47 @@ void ccTreeUpheavalMngrElement::Main()
         _Level4();
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Level3__25ccTreeUpheavalMngrElementFv);
+void ccTreeUpheavalMngrElement::_Level3()
+{
+    int count = m_count++;
+
+    if (count == 0x23 || count == 0x25 || count == 0x27 || count == 0x29) {
+        ccEffectElement* elm;
+
+        elm = _EntryLevel4((count - 0x23) / 2 + 1);
+        if (elm) {
+            elm->m_scale[0] = elm->m_scale[1] = elm->m_scale[2] = 3.0f;
+        }
+    }
+    else if (count == 0x37 || count == 0x39 || count == 0x3B || count == 0x3D) {
+        ccEffectElement* elm;
+
+        elm = _EntryLevel4((count - 0x37) / 2 + 5);
+        if (elm) {
+            elm->m_scale[0] = elm->m_scale[1] = elm->m_scale[2] = 3.0f;
+        }
+    }
+    else if (count == 0x4B || count == 0x4D || count == 0x4F || count == 0x51) {
+        ccEffectElement* elm;
+
+        elm = _EntryLevel4((count - 0x4B) / 2 + 9);
+        if (elm) {
+            elm->m_scale[0] = elm->m_scale[1] = elm->m_scale[2] = 3.0f;
+        }
+    }
+    if (count == 0x31 || count == 0x45 || count == 0x59) {
+        if (ccSkillEntryCheck(m_skillPtr)) {
+            SkillDamage(m_skillPtr);
+        }
+        ccSeOn3DNote(0x38, m_tPos, 0x43);
+        if (checkCameraShakeRange(m_tPos)) {
+            cameraShake(0, 2, 10, 0);
+        }
+    }
+    else if (count == 0x6F) {
+        m_delFlag = 1;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Level4__25ccTreeUpheavalMngrElementFv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3197);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _EntryLevel4__25ccTreeUpheavalMngrElementFi);
@@ -873,7 +913,47 @@ void ccSoilUpheavalMngrElement::Main()
         _Level4();
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Level3__25ccSoilUpheavalMngrElementFv);
+void ccSoilUpheavalMngrElement::_Level3()
+{
+    int count = m_count++;
+
+    if (count == 0x23 || count == 0x25 || count == 0x27 || count == 0x29) {
+        ccEffectElement* elm;
+
+        elm = _Entry((count - 0x23) / 2 + 1);
+        if (elm) {
+            elm->m_scale[0] = elm->m_scale[1] = elm->m_scale[2] = 2.0f;
+        }
+    }
+    else if (count == 0x37 || count == 0x39 || count == 0x3B || count == 0x3D) {
+        ccEffectElement* elm;
+
+        elm = _Entry((count - 0x37) / 2 + 5);
+        if (elm) {
+            elm->m_scale[0] = elm->m_scale[1] = elm->m_scale[2] = 2.0f;
+        }
+    }
+    else if (count == 0x4B || count == 0x4D || count == 0x4F || count == 0x51) {
+        ccEffectElement* elm;
+
+        elm = _Entry((count - 0x4B) / 2 + 9);
+        if (elm) {
+            elm->m_scale[0] = elm->m_scale[1] = elm->m_scale[2] = 2.0f;
+        }
+    }
+    if (count == 0x31 || count == 0x45 || count == 0x59) {
+        if (ccSkillEntryCheck(m_skillPtr)) {
+            SkillDamage(m_skillPtr);
+        }
+        ccSeOn3DNote(0x38, m_tPos, 0x43);
+        if (checkCameraShakeRange(m_tPos)) {
+            cameraShake(0, 2, 10, 0);
+        }
+    }
+    else if (count == 0x6F) {
+        m_delFlag = 1;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Level4__25ccSoilUpheavalMngrElementFv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3472);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Entry__25ccSoilUpheavalMngrElementFi);
