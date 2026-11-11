@@ -6242,7 +6242,6 @@ void ccEvent::SetEventPoint(int floor, int block, int evnum)
     }
 }
 
-#ifdef NON_MATCHING
 // Inferred three-component divider; the name is ours.
 static inline void DivideCameraVector(float* v, float rate)
 {
@@ -6261,6 +6260,25 @@ static inline void SetWrappedCameraDelta(float& delta, float r)
     else if (r < -3.1415927f) {
         delta = 6.2831855f + r;
     }
+}
+
+// FAKEMATCH: GetEnemy copy for CamCtrl; the volatile read reloads base before the id compare.
+static inline ccEntryObj* CamGetEnemy(int code)
+{
+    ccEntryObj* ch;
+    ccEntryObj* ret;
+    int i;
+
+    ch = g_entCtrl->enHead;
+    ret = 0;
+    for (i = 0; i < g_entCtrl->enNum; i++) {
+        if ((ch->GetBaseParam()->type & 0x60) && code == (*(ccCharBaseParam* volatile*)&ch->base)->id) {
+            ret = ch;
+            break;
+        }
+        ch = ch->next;
+    }
+    return ret;
 }
 
 void ccEvent::CamCtrl()
@@ -6292,7 +6310,7 @@ void ccEvent::CamCtrl()
             ch = GetNpc(cam.charID);
         }
         else if (t & 0x60) {
-            ch = GetEnemy(cam.charID);
+            ch = CamGetEnemy(cam.charID);
         }
         else {
             ch = ccCheckTargetTypeId(t, cam.charID);
@@ -6562,9 +6580,6 @@ void ccEvent::CamCtrl()
     cameraSetRot(s->rot, camID);
     ccSys->spadAdrs = (unsigned int)s;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", CamCtrl__7ccEventFv);
-#endif
 
 void ccEvent::CamzCtrl()
 {
