@@ -1664,7 +1664,6 @@ inline int ccLayerDrawable(ccLayer* layer)
     return layer->flipFlag > 0 ? 0 : 1;
 }
 
-#ifdef NON_MATCHING
 // Inferred inline API; the name is ours. A thread's parameters read from its untyped block.
 static inline int ThreadParam(void* data, int i)
 {
@@ -1677,8 +1676,31 @@ inline void* GetChunk(ccStream* s, char* name)
     return s->GetChunkAdrsF(name, 0);
 }
 
-// Left: the first inlined CLUT change swaps its clump and stream registers and spill slots, and retail places
-// ccGetNameBossAnm's inlined buffer below cname.
+// Inferred inline API; the name is ours.
+static inline ccMaterialChunk* ClutMaterial(ccStream* s)
+{
+    return (ccMaterialChunk*)s->GetChunkAdrsF("MAT_clut", 0);
+}
+
+// FAKEMATCH: ccEntryChangeCLUT copy for the first CLUT change in ccThDrainEnemy; reading the material
+// through ClutMaterial gives its spill slots retail's sizes.
+static inline void DrainChangeCLUT(ccEntry* ent, ccClump* clump)
+{
+    ccStream* ccsc;
+    ccClutChunk* clut;
+    char* cp;
+    ccMaterialChunk* mater;
+
+    ccsc = ent->ccsc;
+    cp = ent->clut;
+    if (*cp) {
+        mater = ClutMaterial(ccsc);
+        clut = (ccClutChunk*)ccsc->GetChunkAdrsF(cp, 0);
+        clump->Duplicate(0x2000);
+        clump->ChangeClut(clut, mater);
+    }
+}
+
 #pragma push
 #pragma inline_depth(4)
 // The data-drain cutscene's display thread: shows the enemy, its boss overlay, and the drained form.
@@ -1696,7 +1718,8 @@ void ccThDrainEnemy(void* data)
     int id;
     int did;
     ccDispDrainEnemy* wk;
-    char cname[30];
+    // FAKEMATCH: the alignment lays cname out with the small objects, above the inlined buffer as in retail.
+    char cname[30] __attribute__((aligned(4)));
     ccStream* strmccs;
 
     tsm = (ccTscb*)data;
@@ -1726,7 +1749,7 @@ void ccThDrainEnemy(void* data)
     entd = &enemyTbl[did].entry;
     ccsd = entd->ccsc;
     wk->cmp1 = new ccClump((ccClumpChunk*)ccs1->GetChunkAdrsF("CMP_trall", 0));
-    ccEntryChangeCLUT(ent1, wk->cmp1);
+    DrainChangeCLUT(ent1, wk->cmp1);
     wk->anm1 = new ccAnm;
     wk->anm1->ApplyClump(wk->cmp1, ccs1);
     wk->anm1->SetAnm((ccAnmChunk*)GetChunk(ccs1, ent1->anm[6]), 0);
@@ -1793,9 +1816,6 @@ end:
     }
 }
 #pragma pop
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/entctrl", ccThDrainEnemy__FPv);
-#endif
 void ccThDrainEnemyDelete(void* t)
 {
     ccDispDrainEnemy* wk;
