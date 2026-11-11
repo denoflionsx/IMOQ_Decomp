@@ -3373,7 +3373,77 @@ ccThunderBoltElement::~ccThunderBoltElement()
     delete EffCmp;
     delete[] m_thunderTbl;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__20ccThunderBoltElementFPfifiP16ccEffThunderData);
+ccThunderBoltElement::ccThunderBoltElement(float* vec, int SetTime, float Ran, int num, ccEffThunderData* dat)
+{
+    char* CLUT;
+    char* CLUTSTR;
+    char* CmpStr;
+    char* PlaStr;
+    ccClutChunk* tempChunk;
+    ccClutChunk* old;
+
+    Num = num;
+    Time = SetTime;
+    BottomRange = Ran;
+    EndFlg = 0;
+    m_thunderTbl = new THUNDER_T[Num + 1];
+    if (dat) {
+        DefaultScale = dat->DefaultScale;
+        RandScale = dat->RandScale;
+        DefaultAngle = dat->DefaultAngle;
+        RandAngle = dat->RandAngle;
+        Thunder_Mode = dat->Mode;
+        flg = dat->EFF_SW;
+        flg2 = dat->EFF_SW;
+        sceVu0CopyVector(RndPoint, dat->RndPoint);
+    }
+    else {
+        flg = 1;
+        flg2 = 1;
+        DefaultScale = 1;
+        RandScale = 10;
+        DefaultAngle = 0.0f;
+        RandAngle = 3.1415927f;
+        Thunder_Mode = 1;
+        RndPoint[0] = 100.0f;
+        RndPoint[1] = 100.0f;
+        RndPoint[2] = 100.0f;
+        RndPoint[3] = 1.0f;
+        DefaultData.DefaultScale = DefaultScale;
+        DefaultData.RandScale = RandScale;
+        DefaultData.DefaultAngle = DefaultAngle;
+        DefaultData.RandAngle = RandAngle;
+        DefaultData.Mode = Thunder_Mode;
+        DefaultData.EFF_SW = flg;
+        ClearVector(DefaultData.OffSet);
+        sceVu0CopyVector(DefaultData.RndPoint, RndPoint);
+    }
+    sceVu0CopyVector(CenterPos, vec);
+    CLUT = "CLT_x012";
+    switch (Thunder_Mode) {
+    case 0:
+        CLUTSTR = CLUT;
+        break;
+    case 1:
+        CLUTSTR = "CLT_x012c1";
+        break;
+    default:
+        CLUTSTR = CLUT;
+        break;
+    }
+    CmpStr = "CMP_x012";
+    PlaStr = "particle";
+    Effccsc = ccStream::GetCCSAdrs(PlaStr);
+    EffCmp = new ccClump(Effccsc, CmpStr);
+    EffCmp->SetFogSw(0);
+    EffCmp->Duplicate(0x2000);
+    tempChunk = (ccClutChunk*)Effccsc->GetChunkAdrsF(CLUTSTR, 0);
+    old = (ccClutChunk*)Effccsc->GetChunkAdrsF(CLUT, 0);
+    EffCmp->ChangeClut(tempChunk, old);
+    SetBreakPoint();
+    UnitPoint();
+    hoge = 0;
+}
 void ccThunderBoltElement::UnitPoint()
 {
     float mat[4][4];
