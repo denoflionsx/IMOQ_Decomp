@@ -1461,7 +1461,17 @@ ccEffectElement* ccConvergenceElementGenerate(ccSkill* skillPtr, int attr, int l
     ccEffectElementManager::GetInstance()->Entry(eff);
     return eff;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", effSummonRingElement__FPfPfi);
+void effSummonRingElement(float* pos, float* dirc, int type)
+{
+    float s[4];
+    ccRingElement* eff;
+
+    s[0] = s[1] = s[2] = 1.0f;
+    s[3] = 1.0f;
+    eff = new ccRingElement(pos, dirc, s, type);
+    eff->EnyFlg = 1;
+    ccEffectElementManager::GetInstance()->Entry(eff);
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", effEnergyGrow__FPfPfPfPfPfii);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7852);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", effExplode3__FPfPffi);

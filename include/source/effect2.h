@@ -465,6 +465,7 @@ public:
     /* 0x1F0 */ ccStream* Effccsc;
     /* 0x1F4 */ ccClump* EffCmp;
 
+    ccRingElement(float* VP, float* VR, float* VS, int Mode);
     ~ccRingElement();
     void Draw();
 }; /* size 0x200 */
