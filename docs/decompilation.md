@@ -4347,6 +4347,14 @@ three. At the call sites both groups lie past the
 dense start of the arena and read zeros; the nearest fitting frame position
 is 0x280 earlier, and `this->` (-0x20 each here) and the `ccLayer::SetFrame`
 form (+0x48) do not reach it.
+The constructor links through the helper recipe of towns 4 and 5 instead:
+`SetMapFrame(ccLayer*)` and `SetTownFog(unsigned int)` hold the constants, so
+their nodes are created when the helpers are parsed, in written memory, and
+one labeled `FAKEMATCH` padding statement in each places them (the frame is
+right with `340.0f` and the second `1.0f` nonzero and `36.0f`, the second
+`160.0f` and the second `80.0f` zero; the fog call needs exactly zero,
+nonzero, nonzero, nonzero). Its `pos` initializer is `{ 0, 4200, 0, 1 }`; the
+image fallback had hidden a zero in the draft.
 
 `DelAreaCode` tests each entry through the array and takes `ent` only inside
 the match block. The optimizer does not unify an explicitly taken address with

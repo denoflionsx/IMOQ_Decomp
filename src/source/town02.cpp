@@ -94,6 +94,22 @@ inline void SetFrameOf(ccLayer* l, float x, float y, float w, float h, float cx,
     l->view->SetFrame(x, y, w, h, cx, cy, sx, sy);
 }
 
+// The town map window. The name is ours.
+inline void SetMapFrame(ccLayer* l)
+{
+    // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+    (void)(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    l->view[0].SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
+}
+
+// The town fog. The name is ours.
+inline void SetTownFog(unsigned int color)
+{
+    // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+    (void)(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    cc3d->SetFog(1500.0f, 10000.0f, 0.0f, 75.0f, color);
+}
+
 inline void SetScale(ccSprite* s, float w, float h)
 {
     s->sx = w;
@@ -171,11 +187,6 @@ LIGHT_INFO town02Light[6] = {
     { 1, "LGT_sr2omn05" },
 };
 
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town02", lit988_5D4E50);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town02", lit989_5D4E60);
-#ifdef NON_MATCHING
-// Exact when five float-constant call bytes are forced (340.0f and the second 1.0f; the fog call's last three).
-// At the call sites those nodes read zeroed arena, and no ordinary spelling moves them onto fitting garbage.
 extern "C" void ChangeTex__7ccModelFP10ccTexChunkP10ccTexChunk(ccModel* m, ccTexChunk* t, ccTexChunk* c);
 extern "C" void Duplicate__5ccObjFUi(ccObj* o, unsigned int dup);
 
@@ -196,7 +207,7 @@ ROOTTOWN02::ROOTTOWN02()
     sceVu0FVECTOR amb;
     ccDistantLight* dist;
     ccOmniLight* omni;
-    sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
+    sceVu0FVECTOR pos = { 0.0f, 4200.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     unsigned int fogcolor;
     ccTexChunk* texc;
@@ -204,7 +215,7 @@ ROOTTOWN02::ROOTTOWN02()
     townCode = 1;
     cloudFlag = 0;
     worldman->mapLayer = new ccLayer(50, 0);
-    SetFrameOf(worldman->mapLayer, 340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
+    SetMapFrame(worldman->mapLayer);
     mapw = 140;
     maph = 256;
     stepw = 1.28f;
@@ -219,7 +230,7 @@ ROOTTOWN02::ROOTTOWN02()
     g = 0xC0;
     b = 0xF0;
     fogcolor = r | (g << 8) | (b << 16);
-    cc3d->SetFog(1500.0f, 10000.0f, 0.0f, 75.0f, fogcolor);
+    SetTownFog(fogcolor);
     SetBgColor(ccSys, fogcolor);
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;
@@ -339,9 +350,6 @@ ROOTTOWN02::ROOTTOWN02()
     obj = (ccObj*)GetSubst(waterAnm[0], "OBJ_sr2wat00");
     ChangeTexOf(obj, texChunk, 0);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/town02", __ct__10ROOTTOWN02Fv);
-#endif
 // The water surface the constructor and Draw use. The name is ours.
 static ccObj* GetWaterObj(ccAnm* a)
 {
