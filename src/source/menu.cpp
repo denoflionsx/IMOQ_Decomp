@@ -21481,6 +21481,12 @@ int ccHackMenu::Select()
 #ifdef NON_MATCHING
 // Gate hacking: flashes the warning, fades into the hacking scene and runs ccHackMenu. A cleared
 // gate uses up the virus cores, marks the area's protect as broken and generates its words.
+// Inferred setter; the name is ours.
+static inline void SetSetupMode(ccGame* g, int mode)
+{
+    g->setupMode = mode;
+}
+
 void ccMenuCtrl::GtHackMenu()
 {
     int i;
@@ -21595,7 +21601,10 @@ void ccMenuCtrl::GtHackMenu()
         hm->frameAnm->SetAnm(hm->ccs, "ANM_xdhfram1", 0);
         hm->frameAnm->SetFogSw(0);
         hm->fontStatus = 3;
-        while (menuFade->CheckFade(fade)) {
+        for (;;) {
+            if (!menuFade->CheckFade(fade)) {
+                break;
+            }
             hm->Draw();
             Disp();
             ccBreathThread(1);
@@ -21662,7 +21671,7 @@ void ccMenuCtrl::GtHackMenu()
         }
         BreakProtect(saveData, info->code);
         ccSpcManager.DeleteNoPartyMember();
-        game->setupMode = 1;
+        SetSetupMode(game, 1);
         ccSetGtHack();
         ccSndGateHack(2);
         AddAreaCount(saveData);

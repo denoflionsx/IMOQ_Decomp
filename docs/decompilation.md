@@ -1363,6 +1363,11 @@ class past its last field at 0x90.
 `ccMenuCtrl::GtHackMenu` deletes its thread from inside the wait loop
 (`if (!tscb->param[0]) { ccDeleteThread(tscb); break; }`), which keeps retail's block order;
 deleting after a `while` loop reloads the thread pointer.
+Its closing fade wait is also tested at the top (`for (;;) { if (!CheckFade) break; ... }`),
+and `setupMode` is stored through an inferred setter, which loads `game` before the constant.
+The remaining differences are float argument order in the flash and fade calls: the first
+three need their nodes on fitting bytes about 0xa0 back, 0x100 back and 0xc0 forward, which
+takes some sixteen neutral spellings, so the draft stays guarded.
 
 MWCC writes each string literal to its own `.rodata` section when a compiled function first
 uses it, so shared literals follow the first user in compile order, not the function where
