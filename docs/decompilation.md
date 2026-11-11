@@ -3152,8 +3152,19 @@ overwriting the start of the adjacent fountain records.
 ### Boss effect integration
 
 `source/bosseff.cpp` reconstructs all 214 native bodies. Its partial integration
-links 209 compiler-exact functions and retains 5 guarded drafts. Both the raw
+links 210 compiler-exact functions and retains 4 guarded drafts. Both the raw
 compiler comparison and the mwccgap placeholder compilation preserve the matches.
+
+`ccBossEffCinemaFade::Init` sets its frame through `ccLayer::SetFrame` at the
+call site. An inferred file-local helper holding the constants compiled the
+same instructions in a different order: its float nodes are created when the
+helper is parsed, near the start of the arena, where the nearest position with
+the bytes retail needs (second `0.0f` and second `1.0f` nonzero, the rest zero)
+is 0x5a8 further on. At the call site the nodes sit 0xa80 further and one
+`this->` (-0x10) reaches a fitting position; it is written on the layer store.
+The bare `m_layer->view->SetFrame` loads the view before the constants and
+does not match under any bytes. The method is the one described for the event
+manager's `DispInfo`.
 The 72-entry cinema-name table and its strings are source-owned with relocatable
 pointers. Cinema setup also owns its three field-specific CCS names. The remaining
 initializer tables and most strings use assembly fallbacks, with explicit byte

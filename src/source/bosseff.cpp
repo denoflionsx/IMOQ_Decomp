@@ -4462,25 +4462,21 @@ void ccBossEffCinemaFade::CinemaOff()
     CineMode = 4;
 }
 
-#ifdef NON_MATCHING
 // Inferred inline APIs; the names are ours.
-static inline void SetLayerFrame(ccLayer* l)
-{
-    l->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
-}
-
 static inline void SetFadeLayer(ccScFade* fade, ccLayer* layer)
 {
     fade->layer = layer;
 }
 
+// The frame arguments' order depends on compiler arena state; the explicit this-> is the spelling that
+// reproduces it. See docs/decompilation.md.
 void ccBossEffCinemaFade::Init(CinemaDataSet* Data)
 {
     int i;
 
-    m_layer = new ccLayer;
+    this->m_layer = new ccLayer;
     m_layer->Init(241, sysLayer.view);
-    SetLayerFrame(m_layer);
+    m_layer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
     scfade = new ccScFade[2];
     for (i = 0; i < 2; i++) {
         scfade[i].Init();
@@ -4497,9 +4493,6 @@ void ccBossEffCinemaFade::Init(CinemaDataSet* Data)
     NowCinemaData.BotY = -CinemaHight;
     m_bEnabled = 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Init__19ccBossEffCinemaFadeFP13CinemaDataSet);
-#endif
 
 void ccBossEffCinemaFade::Clear()
 {
