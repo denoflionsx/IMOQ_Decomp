@@ -207,6 +207,9 @@ public:
     int AddEntry(ccEvEntry* e);
     int AddEntryMc(ccEvEntryMc* e);
 #endif
+#if defined(CCEVENT_AREA_CODE) && !defined(EVMNG_IMPL)
+    int CheckAreaCode(signed short c0, signed short c1, signed short c2);
+#endif
     void MenuBan();
     int CheckOperate(int num, int flag);
     void MenuClr();
