@@ -49,12 +49,46 @@ inline int SkillDamage(ccChar* attacker, ccSkill* sk)
 }
 
 // Inferred inline API; the name is ours.
+inline ccDrawElement* ConvergenceElementAt(ccConvergenceElement::ELEMENT_T* elements, int index)
+{
+    return elements[index].elm;
+}
+
+// Inferred inline API; the name is ours.
+inline void SetSpeedRamp(ccAnimateObject* object, float* start, float* end, float frames)
+{
+    ClearVector(object->m_accel);
+    sceVu0SubVector(object->m_accel, end, start);
+    sceVu0ScaleVector(object->m_accel, object->m_accel, 1.0f / frames);
+    sceVu0CopyVector(object->m_startSpeed, start);
+    sceVu0CopyVector(object->m_endSpeed, end);
+    sceVu0CopyVector(object->m_speed, start);
+    object->m_accelFlag = 1;
+}
+
+// Inferred inline APIs; the names are ours.
+inline ccChar* SkillCreator(ccSkill* skill)
+{
+    return skill->creator;
+}
+
+inline ccChar* SkillTarget(ccSkill* skill)
+{
+    return skill->target;
+}
+
+// Inferred inline API; the name is ours.
 inline int PatternCount(ccEff* eff)
 {
     return eff->patNum;
 }
 
-// Inferred inline API; the name is ours.
+// Inferred inline APIs; the names are ours.
+inline float ElementSpeedX(ccEffectElement* eff)
+{
+    return eff->m_speed[0];
+}
+
 inline void SetElementPos(ccEffectElement* eff, float* pos)
 {
     sceVu0CopyVector(eff->m_pos, pos);
@@ -1034,12 +1068,10 @@ ccConvergenceElement::~ccConvergenceElement()
     }
     delete[] m_elements;
 }
-#ifdef NON_MATCHING
 // Elements fade in, drift out, then home in on the target. Level 3 shocks each on arrival; level 4 rings them and ends in one big shock.
 void ccConvergenceElement::Main()
 {
     ELEMENT_T* elements = m_elements;
-    int i;
     ccDrawElement* elm;
     float sp[4];
     float spP[4];
@@ -1061,6 +1093,8 @@ void ccConvergenceElement::Main()
     ccTransPosW2P(tposP, tpos);
     switch (m_level) {
     case 3: {
+        int i;
+
         for (i = 0; i < elmNum; i++) {
             if (elements[i].elm->m_delFlag) {
                 continue;
@@ -1070,7 +1104,7 @@ void ccConvergenceElement::Main()
                     ccSeOn3D(0x3F, m_tPos);
                     m_generateSEOne = 1;
                 }
-                elm = elements[i].elm;
+                elm = ConvergenceElementAt(elements, i);
                 elm->Main();
                 sceVu0CopyVector(sp, elm->m_sp);
                 sceVu0CopyVector(ep, elm->m_ep);
@@ -1103,13 +1137,7 @@ void ccConvergenceElement::Main()
                         sceVu0CopyVector(elm->m_ep, m_tPos);
                         elm->m_posFlag = 1;
                         sceVu0ScaleVector(v, elm->m_speed, 2.0f);
-                        ClearVector(elm->ccAnimateObject::m_accel);
-                        sceVu0SubVector(elm->ccAnimateObject::m_accel, v, elm->m_speed);
-                        sceVu0ScaleVector(elm->ccAnimateObject::m_accel, elm->ccAnimateObject::m_accel, 0.06666667f);
-                        sceVu0CopyVector(elm->m_startSpeed, elm->m_speed);
-                        sceVu0CopyVector(elm->m_endSpeed, v);
-                        sceVu0CopyVector(elm->m_speed, elm->m_speed);
-                        elm->m_accelFlag = 1;
+                        SetSpeedRamp(elm, elm->m_speed, v, 15.0f);
                         elements[i].life = 30;
                     }
                     break;
@@ -1123,6 +1151,7 @@ void ccConvergenceElement::Main()
 
                             gen = &effElementGeneratorTbl[2];
                             ff = &effElementFFTbl[8];
+                            // Relies on MWCC's argument evaluation order: fields 9, then 8.
                             gp = new ccParticleGenerator(gen, ff, ff++, 0, 0);
                             if (gp) {
                                 sceVu0CopyVector(gp->pos, m_tPos);
@@ -1148,6 +1177,7 @@ void ccConvergenceElement::Main()
         break;
     }
     case 4: {
+        int allCrash;
         int allClash = 1;
 
         switch (m_proccess) {
@@ -1155,7 +1185,7 @@ void ccConvergenceElement::Main()
             int i;
 
             for (i = 0; i < elmNum; i++) {
-                elm = elements[i].elm;
+                elm = ConvergenceElementAt(elements, i);
                 if (elm->m_delFlag) {
                     continue;
                 }
@@ -1204,13 +1234,7 @@ void ccConvergenceElement::Main()
                         sceVu0CopyVector(elm->m_ep, m_tPos);
                         elm->m_posFlag = 1;
                         sceVu0ScaleVector(v, elm->m_speed, 2.0f);
-                        ClearVector(elm->ccAnimateObject::m_accel);
-                        sceVu0SubVector(elm->ccAnimateObject::m_accel, v, elm->m_speed);
-                        sceVu0ScaleVector(elm->ccAnimateObject::m_accel, elm->ccAnimateObject::m_accel, 0.06666667f);
-                        sceVu0CopyVector(elm->m_startSpeed, elm->m_speed);
-                        sceVu0CopyVector(elm->m_endSpeed, v);
-                        sceVu0CopyVector(elm->m_speed, elm->m_speed);
-                        elm->m_accelFlag = 1;
+                        SetSpeedRamp(elm, elm->m_speed, v, 15.0f);
                         elements[i].life = 15;
                     }
                     allClash = 0;
@@ -1220,8 +1244,8 @@ void ccConvergenceElement::Main()
                         int ringTex = -1;
 
                         switch (m_attr & 0xFC) {
-                        case 8:
                         case 0x40:
+                        case 8:
                             ringTex = 0xA1;
                             break;
                         case 0x10:
@@ -1288,9 +1312,7 @@ void ccConvergenceElement::Main()
     }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__20ccConvergenceElementFv);
-#endif
+
 // Starts the movement sound once.
 void ccConvergenceElement::MoveSE(float* pos)
 {
@@ -4256,8 +4278,6 @@ ccDarkHandElement::~ccDarkHandElement()
 {
     delete m_hand;
 }
-#ifdef NON_MATCHING
-// Retail loads m_speed[0] before the -0.5 constant in the settling step.
 // The hand rises out of the ground, settles, waits, then fades away.
 void ccDarkHandElement::Draw()
 {
@@ -4278,12 +4298,12 @@ void ccDarkHandElement::Draw()
         m_speed[0] = m_speed[1] = m_speed[2] = 45.0f;
     }
     else if (cnt < LIFTUP) {
-        m_speed[0] = m_speed[1] = m_speed[2] = m_speed[0] - 1.1f;
-        offset[2] += m_speed[0];
+        m_speed[0] = m_speed[1] = m_speed[2] = ElementSpeedX(this) - 1.1f;
+        offset[2] += ElementSpeedX(this);
     }
     else if (cnt < STOP) {
-        m_speed[0] = m_speed[1] = m_speed[2] = m_speed[0] * -0.5f;
-        offset[2] += m_speed[0];
+        m_speed[0] = m_speed[1] = m_speed[2] = ElementSpeedX(this) * -0.5f;
+        offset[2] += ElementSpeedX(this);
     }
     else if (cnt < WAIT) {
         if (cnt == STOP) {
@@ -4292,7 +4312,7 @@ void ccDarkHandElement::Draw()
         m_speed[0] = m_speed[1] = m_speed[2] = -10.0f;
     }
     else {
-        offset[2] += m_speed[0];
+        offset[2] += ElementSpeedX(this);
     }
     hand->AnimateForward();
     hand->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
@@ -4318,9 +4338,6 @@ void ccDarkHandElement::Draw()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__17ccDarkHandElementFv);
-#endif
 ccDarkBallElement::ccDarkBallElement()
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
@@ -5659,8 +5676,6 @@ void ccTornadeElement::_Level3()
         cameraShake(2, 2, 20, 2);
     }
 }
-#ifdef NON_MATCHING
-// Only the registers holding creator and START_2[3] are swapped.
 // Like _Level3 with a fourth smoke column; only the last column spawns a ring, and the final rings play louder.
 void ccTornadeElement::_Level4()
 {
@@ -5684,8 +5699,8 @@ void ccTornadeElement::_Level4()
     ccChar* creator = 0;
 
     if (ccSkillEntryCheck(m_skillPtr)) {
-        target = m_skillPtr->target;
-        creator = m_skillPtr->creator;
+        target = SkillTarget(m_skillPtr);
+        creator = SkillCreator(m_skillPtr);
     }
     sceVu0CopyVector(tPos, m_tPos);
     ccTransPosW2P(tPosP, tPos);
@@ -5753,12 +5768,6 @@ void ccTornadeElement::_Level4()
         cameraShake(0, 2, 20, 2);
     }
 }
-#else
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7602);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7603);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7633);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Level4__16ccTornadeElementFv);
-#endif
 ccEffectElement* ccConvergenceElementGenerate(ccSkill* skillPtr, int attr, int level)
 {
     ccEffectElement* eff = new ccConvergenceElement(skillPtr, attr & 0xFC, level);
