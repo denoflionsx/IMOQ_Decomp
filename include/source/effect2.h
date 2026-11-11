@@ -663,6 +663,7 @@ public:
     ccFallElement(ccSkill* skillPtr, int atr, int level);
     ~ccFallElement();
     void Main();
+    void Shock(float* pos);
 }; /* size 0x5C0 */
 typedef char check_size_ccFallElement[sizeof(ccFallElement) == 0x5C0 ? 1 : -1];
 
