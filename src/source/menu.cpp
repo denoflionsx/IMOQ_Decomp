@@ -701,11 +701,10 @@ static inline int GateOrderList(ccSaveData* s, int server, int n)
     return s->gateOrderList[server][n];
 }
 
-// Inferred inline API; the name is ours. The list is passed as an array, which keeps retail's
-// address order.
-static inline int GateEntry(short (*l)[64], int server, int n)
+// Inferred inline API; the name is ours.
+static inline short* GateRow(short (*l)[64], int server)
 {
-    return l[server][n];
+    return l[server];
 }
 
 static inline int GateRecord(ccSaveData* s, int server, int n)
@@ -20398,8 +20397,8 @@ void ccMenuCtrl::GtListMenu()
     ml = &menuList[menu];
     ml->my = 0;
     for (i = 0; i < 64; i++) {
-        if (GateEntry(saveData->gateOrderList, game->server, i) >= 0) {
-            gateList[ml->my] = GateEntry(saveData->gateOrderList, game->server, i);
+        if (GateRow(saveData->gateOrderList, game->server)[i] >= 0) {
+            gateList[ml->my] = GateRow(saveData->gateOrderList, game->server)[i];
             ml->my++;
         }
     }
@@ -20575,7 +20574,6 @@ void ccMenuCtrl::GtListMenu()
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtListMenu__10ccMenuCtrlFv);
 #endif
-#ifdef NON_MATCHING
 // The gate order list for this server: each entry's address, with a mark on gates already opened.
 void ccMenuCtrl::GtListMenuDisp()
 {
@@ -20595,8 +20593,8 @@ void ccMenuCtrl::GtListMenuDisp()
     ml = &menuList[menu];
     my = 0;
     for (i = 0; i < 64; i++) {
-        if (GateOrderList(saveData, game->server, i) >= 0) {
-            gateList[my] = GateOrderList(saveData, game->server, i);
+        if (GateRow(saveData->gateOrderList, game->server)[i] >= 0) {
+            gateList[my] = GateRow(saveData->gateOrderList, game->server)[i];
             my++;
         }
     }
@@ -20622,7 +20620,7 @@ void ccMenuCtrl::GtListMenuDisp()
             settingKanji[dy]->SetColor(7);
             settingKanji[dy]->SetAlpha(alpha);
             strcpy(str, " ");
-            strcat(str, ccKanjiStrSeparate(serverStr, game->server));
+            strcat(str, ccKanjiStrSeparate(serverStr, ServerOf(game)));
             info = worldman->GetEventAreaInfo(gateList[i]);
             strcat(str, " ");
             strcat(str, info->wordA);
@@ -20635,7 +20633,7 @@ void ccMenuCtrl::GtListMenuDisp()
             settingKanji[dy]->SetPos(67.0f, y);
             settingKanji[dy]->Disp(str);
             settingKanjiSend[dy] = 0;
-            if (saveData->gateListMark[game->server][gateList[i] / 32] & (1 << (gateList[i] % 32))) {
+            if (GateMark(saveData, game->server, gateList[i])) {
                 menuWindow->SetType(1);
                 menuWindow->SetColor(7);
                 menuWindow->SetAlpha(alpha);
@@ -20645,9 +20643,7 @@ void ccMenuCtrl::GtListMenuDisp()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtListMenuDisp__10ccMenuCtrlFv);
-#endif
+
 // Reopens a gate from the opened-gate records; each record holds its three word ids as one
 // number (w0 * 1000000 + w1 * 1000 + w2).
 void ccMenuCtrl::GtRecordMenu()
