@@ -5066,11 +5066,15 @@ ccBossEffIceBreak::~ccBossEffIceBreak()
     }
 }
 
-#ifdef NON_MATCHING
 void ccBossEffIceBreak::Draw()
 {
     switch (m_proccess) {
     case 0:
+        // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+        {
+        }
+        {
+        }
         scFadeDef->EntryFlash(60, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
         m_count = 0;
         m_proccess++;
@@ -5093,6 +5097,11 @@ void ccBossEffIceBreak::Draw()
 
             sceVu0CopyVector(tpos, m_tPos);
             m_proccess++;
+            // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+            do {
+            } while (0);
+            {
+            }
             scFadeDef->EntryFlash(30, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
             tpos[2] += 100.0f;
             ZeroVector(dirc);
@@ -5128,9 +5137,6 @@ void ccBossEffIceBreak::Draw()
     }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/bosseff", Draw__17ccBossEffIceBreakFv);
-#endif
 
 
 ccBossEffThunder2::ccBossEffThunder2(float* pos, float scale, int type)
