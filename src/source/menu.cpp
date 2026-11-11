@@ -3841,7 +3841,6 @@ void ccMenuCtrl::ChatMenu()
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ChatMenu__10ccMenuCtrlFv);
 #endif
-#ifdef NON_MATCHING
 // Party command pages: skill orders, tactics (the current one highlighted) and members.
 // While a target is being picked the skill-usage page shows only its first two orders.
 void ccMenuCtrl::ChatMenuDisp()
@@ -3863,7 +3862,7 @@ void ccMenuCtrl::ChatMenuDisp()
         menuKanji->Extract(ccKanjiStrSeparate(chatMenuTag, ml->page + 1));
         switch (ml->page) {
         case 0:
-            for (; i < 2; i++) {
+            for (i = 0; i < 2; i++) {
                 if (reverseHead & (1 << i)) {
                     settingKanji[i]->SetColor(0);
                 }
@@ -3972,9 +3971,6 @@ void ccMenuCtrl::ChatMenuDisp()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ChatMenuDisp__10ccMenuCtrlFv);
-#endif
 // Orders for the chosen party member: equipment change in town; in the field also items, skills,
 // orders and tactics. Members who are down or cannot change equipment are refused.
 void ccMenuCtrl::ChatMenu1()
