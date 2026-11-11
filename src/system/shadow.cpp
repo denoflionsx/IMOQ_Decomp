@@ -620,8 +620,6 @@ static void SetShadowWork2(Spad00* s, int nNum, ccChunkIndex*)
     s->wNum++;
 }
 
-#ifdef NON_MATCHING
-// The register pairing of nd and j still differs from retail.
 int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* readBuff, ccVertexMinMum& vmm)
 {
     int vNum;
@@ -643,7 +641,6 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
     void* dp;
     sdnVif0* nv0;
     float (*nd)[4];
-    sdsVif0* sv0;
 
     mmat->vertexData = 0;
     mmat->normalData = 0;
@@ -703,7 +700,7 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
     s->nf0 = 0;
     s->nf1 = 0;
     s->nf2 = 0;
-    for (i = 0; i < pNum; i++) {
+    for (cnt = 0; cnt < pNum; cnt++) {
         id1 = readBuff->ReadS32();
         id2 = readBuff->ReadS32();
         id3 = readBuff->ReadS32();
@@ -711,10 +708,10 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
         ShortToIVector(s->iv2, &s->vTbl[id2].vec);
         ShortToIVector(s->iv3, &s->vTbl[id3].vec);
         nid = SetShadowNormal2(s);
-        s->pTbl[i].id1 = id1;
-        s->pTbl[i].id2 = id2;
-        s->pTbl[i].id3 = id3;
-        s->pTbl[i].nid = nid;
+        s->pTbl[cnt].id1 = id1;
+        s->pTbl[cnt].id2 = id2;
+        s->pTbl[cnt].id3 = id3;
+        s->pTbl[cnt].nid = nid;
         s->id1 = id1;
         s->id2 = id2;
         s->id3 = id3;
@@ -764,8 +761,8 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
     nv0->vif[2] = 0;
     nv0->vif[3] = (s->nNum << 16) | 0x6C000212;
     nd = (float (*)[4])(nv0 + 1);
-    for (j = 0; j < s->nNum; j++) {
-        nd[j] = s->nTbl[j];
+    for (i = 0; i < s->nNum; i++) {
+        nd[i] = s->nTbl[i];
     }
     {
         sdpVif0* v0;
@@ -773,8 +770,9 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
         sdpVif1* v1;
         ccShadowDmaPoly* pd;
         sdpVif2* v2;
+        sdsVif0* sv0;
 
-        v0 = (sdpVif0*)&nd[j];
+        v0 = (sdpVif0*)&nd[i];
         v0->vif[0] = 0x10000000;
         v0->vif[1] = 0x17000000;
         v0->vif[2] = 0x3000000;
@@ -800,7 +798,7 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
             v1->vif[6] = 0;
             v1->vif[7] = ((unum * 3) << 16) | 0x7D008001;
             pd = (ccShadowDmaPoly*)(v1 + 1);
-            for (cnt = 0; cnt < unum; cnt++) {
+            for (j = 0; j < unum; j++) {
                 pd->v1 = s->vTbl[s->pTbl[i].id1].vec;
                 pd->v2 = s->vTbl[s->pTbl[i].id2].vec;
                 pd->v3 = s->vTbl[s->pTbl[i].id3].vec;
@@ -818,45 +816,45 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
             v1 = (sdpVif1*)(v2 + 1);
         }
         sv0 = (sdsVif0*)v1;
-    }
-    {
-        int unum;
-        sdsVif1* sv1;
-        ccShadowDmaSide* sd;
-        sdsVif2* sv2;
+        {
+            int unum;
+            sdsVif1* sv1;
+            ccShadowDmaSide* sd;
+            sdsVif2* sv2;
 
-        i = 0;
-        sv1 = (sdsVif1*)(sv0 + 1);
-        sv0->vif[0] = 0x11000000;
-        sv0->vif[1] = 0x1000404;
-        sv0->vif[2] = 0x3000000;
-        sv0->vif[3] = 0x20000C2;
-        for (; i < s->wNum;) {
-            unum = s->wNum - i;
-            if (unum > 24) {
-                unum = 24;
+            i = 0;
+            sv1 = (sdsVif1*)(sv0 + 1);
+            sv0->vif[0] = 0x11000000;
+            sv0->vif[1] = 0x1000404;
+            sv0->vif[2] = 0x3000000;
+            sv0->vif[3] = 0x20000C2;
+            for (; i < s->wNum;) {
+                unum = s->wNum - i;
+                if (unum > 24) {
+                    unum = 24;
+                }
+                sv1->vif[0] = 0x11000000;
+                sv1->vif[1] = 0x6C01C000;
+                *(unsigned long*)&sv1->vif[2] = unum | 0x6122400000008000;
+                *(unsigned long*)&sv1->vif[4] = 0x5555EE;
+                sv1->vif[6] = 0;
+                sv1->vif[7] = ((unum * 2) << 16) | 0x6D008001;
+                sd = (ccShadowDmaSide*)(sv1 + 1);
+                for (j = 0; j < unum; j++) {
+                    sd->v1 = s->vTbl[s->wTbl[i].id1].vec;
+                    sd->v2 = s->vTbl[s->wTbl[i].id2].vec;
+                    sd->idn1 = s->wTbl[i].idn1 + 0x212;
+                    sd->idn2 = s->wTbl[i].idn2 + 0x212;
+                    sd++;
+                    i++;
+                }
+                sv2 = (sdsVif2*)sd;
+                sv2->vif[0] = 0x10000000;
+                sv2->vif[1] = 0x14000000 | ((int)D_3208 >> 3);
+                sv2->vif[2] = 0;
+                sv2->vif[3] = 0;
+                sv1 = (sdsVif1*)(sv2 + 1);
             }
-            sv1->vif[0] = 0x11000000;
-            sv1->vif[1] = 0x6C01C000;
-            *(unsigned long*)&sv1->vif[2] = unum | 0x6122400000008000;
-            *(unsigned long*)&sv1->vif[4] = 0x5555EE;
-            sv1->vif[6] = 0;
-            sv1->vif[7] = ((unum * 2) << 16) | 0x6D008001;
-            sd = (ccShadowDmaSide*)(sv1 + 1);
-            for (cnt = 0; cnt < unum; cnt++) {
-                sd->v1 = s->vTbl[s->wTbl[i].id1].vec;
-                sd->v2 = s->vTbl[s->wTbl[i].id2].vec;
-                sd->idn1 = s->wTbl[i].idn1 + 0x212;
-                sd->idn2 = s->wTbl[i].idn2 + 0x212;
-                sd++;
-                i++;
-            }
-            sv2 = (sdsVif2*)sd;
-            sv2->vif[0] = 0x10000000;
-            sv2->vif[1] = 0x14000000 | ((int)D_3208 >> 3);
-            sv2->vif[2] = 0;
-            sv2->vif[3] = 0;
-            sv1 = (sdsVif1*)(sv2 + 1);
         }
     }
     delete[] s->wTbl;
@@ -866,9 +864,7 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
     delete s;
     return 0;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/shadow", DecodeShadowModel__FP11ccMmatChunkP12ccChunkIndexP14ccStreamReaderR14ccVertexMinMum);
-#endif
+
 void ccShadowModel::Draw(ccDrawModelParam* param)
 {
     int alpha;

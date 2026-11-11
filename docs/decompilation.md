@@ -1494,6 +1494,16 @@ inhibits Global CSE; moving it into an inline helper changes widening multiplica
 and loop induction. The caller's local names, types, order, and debug locations
 match retail.
 
+`DecodeShadowModel` reuses its three counters across six loops. Its
+normal-copy loop counts with `i`, a later live range that MWCC colors like a
+temporary, ahead of the `nd` destination; a counter whose first range is that
+loop colors after `nd` instead. The polygon loop counts with `cnt`, and both
+packet loops count with `j`. The side-edge block is nested inside the polygon
+packet block after `sv0`'s declaration, following the retail record order.
+Retail records `cnt`, `sv0`, and `sv1` in `r2`, apparently for ranges merged
+into temporaries; the matching source records `cnt` as a stack slot and the
+two pointers in their own registers.
+
 ## Shiftability
 
 The images match at retail addresses; the complete program is not yet shiftable.
