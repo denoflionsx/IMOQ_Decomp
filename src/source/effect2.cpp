@@ -558,8 +558,62 @@ void ccFallElement::Shock(float* pos)
         effSkillBreakSE(pos, m_attr);
     }
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit1566_5ED550);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__20ccThunderFallElementFP7ccSkilli);
+// Levels 3 and 4 drop bolts from random points above the target down to the ground.
+ccThunderFallElement::ccThunderFallElement(ccSkill* skillPtr, int level)
+{
+    ELEMENT_T* elements;
+    int levelCount[4] = { 1, 2, 3, 8 };
+    float offset[4];
+    float mat[4][4];
+    float tpos[4];
+    float tposP[4];
+    float sp[4];
+    float spP[4];
+    float ep[4];
+    float epP[4];
+    int i;
+
+    m_skillPtr = skillPtr;
+    m_level = level;
+    m_target = skillPtr->target;
+    m_elmNum = levelCount[level - 1];
+    m_elements = new ELEMENT_T[m_elmNum];
+    sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
+    elements = m_elements;
+    switch (level) {
+    case 3:
+    case 4:
+        sceVu0CopyVector(tpos, skillPtr->tPos);
+        ccTransPosW2P(tposP, tpos);
+        for (i = 0; i < m_elmNum; i++) {
+            elements[i].elm = new ccThunderElement;
+            ClearVector(offset);
+            offset[0] = ccRandF(300.0f);
+            offset[2] = 2000.0f;
+            sceVu0UnitMatrix(mat);
+            sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
+            sceVu0ApplyMatrix(offset, mat, offset);
+            sceVu0AddVector(spP, tposP, offset);
+            ccTransPosP2W(sp, spP);
+            sceVu0CopyVector(epP, spP);
+            epP[2] -= 2100.0f;
+            ccTransPosP2W(ep, epP);
+            if (ccHitCheckLM2(sp, ep, 0x20000000) == -1.0f) {
+                sceVu0CopyVector(ep, tpos);
+            }
+            sceVu0CopyVector(elements[i].elm->m_sp, sp);
+            sceVu0CopyVector(elements[i].elm->m_ep, ep);
+            sceVu0CopyVector(elements[i].elm->m_pos, sp);
+            elements[i].elm->SetScale(2.0f);
+            elements[i].interval = i * 5;
+            elements[i].status = 0;
+            if (i & 1) {
+                ccSeOn3DNote(0x29, ep, 0x43);
+            }
+        }
+        break;
+    }
+}
 ccThunderFallElement::~ccThunderFallElement()
 {
     for (int i = 0; i < m_elmNum; i++) {
