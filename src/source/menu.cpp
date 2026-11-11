@@ -4531,14 +4531,34 @@ void ccMenuCtrl::AddSpcItemSub(ccChar* spc, int ca, int id, int num)
     }
     saveData->AddItem(sid, ca, id, num);
 }
-#ifdef NON_MATCHING
-// The menu thread: owns ccMenu, opens requested menus, runs the current one and draws.
-// Draft: this build expands OpenMenuNWD inline; retail calls it.
-void ccThMenu(void* t)
+// Inferred inline API; the name is ours. Applies a pending menu transition.
+static inline void ApplyMenuChange(ccMenuCtrl* mc)
+{
+    if (!mc->menuStatus) {
+        mc->menu = mc->menuNext;
+        if (mc->menu != -1) {
+            mc->menuStatus = 1;
+            mc->reverseHead = 0;
+        }
+        else {
+            if (!mc->forbid || mc->forbidChatExcept) {
+                mc->panelStatus = 1;
+            }
+            cmndTargetFix = 0;
+        }
+    }
+    mc->menuWindow->InitCursol(1);
+    mc->menuWindowPr->InitCursol(1);
+}
+
+// The menu thread owns ccMenu, opens requested menus, and draws each frame.
+void ccThMenu(void* data)
 {
     ccTscb* tsmMenu;
+    ccPlayer* pl;
+    int n;
 
-    tsmMenu = (ccTscb*)t;
+    tsmMenu = static_cast<ccTscb*>(data);
     tsmMenu->name = "MENU";
     tsmMenu->mask |= 2;
     ccMenu = new ccMenuCtrl();
@@ -4546,35 +4566,22 @@ void ccThMenu(void* t)
     SetInstantFunc(tsmMenu, ccThMenuDeleteInstant, ccMenu);
     do {
         tsmMenu->Breath(1);
-    } while (!ccPartyManager.memberChar[0]);
+        pl = static_cast<ccPlayer*>(ccPartyManager.memberChar[0]);
+    } while (!pl);
     for (;;) {
         tsmMenu->Breath(1);
-        if (OpenReqNum(ccMenu) >= 0) {
-            if (OpenReqNum(ccMenu) & 0x1000) {
-                ccMenu->OpenMenuNWD(OpenReqNum(ccMenu) & 0xFFF);
+        n = OpenReqNum(ccMenu);
+        if (n >= 0) {
+            if (n & 0x1000) {
+                ccMenu->OpenMenuNWD(n & 0xFFF);
             }
             else {
-                ccMenu->OpenMenu(OpenReqNum(ccMenu));
+                ccMenu->OpenMenu(n);
             }
         }
-        if (ccMenu->CheckMenuType() == 88) {
-            ccMenuCtrl* mc = ccMenu;
-
-            if (!mc->menuStatus) {
-                mc->menu = mc->menuNext;
-                if (mc->menu != -1) {
-                    mc->menuStatus = 1;
-                    mc->reverseHead = 0;
-                }
-                else {
-                    if (!mc->forbid || mc->forbidChatExcept) {
-                        mc->panelStatus = 1;
-                    }
-                    cmndTargetFix = 0;
-                }
-            }
-            mc->menuWindow->InitCursol(1);
-            mc->menuWindowPr->InitCursol(1);
+        n = ccMenu->CheckMenuType();
+        if (n == 88) {
+            ApplyMenuChange(ccMenu);
         }
         switch (ccMenu->CheckMenuType()) {
         case -1:
@@ -4843,9 +4850,7 @@ void ccThMenu(void* t)
         ccMenu->Disp();
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ccThMenu__FPv);
-#endif
+
 // The personal, party command, item and option root lists, with a help line per entry.
 void ccMenuCtrl::SystemMenu()
 {
