@@ -5388,9 +5388,6 @@ ccEffect* effSmmonsFragment(float* p, float* r, float v, int num, int atr)
     }
     return eff;
 }
-#ifdef NON_MATCHING
-// The effSmokeLeaf and effSmokeSmoke calls load their two float arguments in the other order. The order follows
-// uninitialised parser state under each literal, not the callee or the spelling of the call.
 ccEffect* effPhysicalSkillHitShockWave(float* p, int atr)
 {
     ccEffect* eff;
@@ -5423,9 +5420,8 @@ ccEffect* effPhysicalSkillHitShockWave(float* p, int atr)
         effSmokeSparks(p, sp, 30.0f, 2.0f, 8);
         break;
     case 0x20:
-        p1 = 0xA4;
-        p2 = 0xDC;
-        p3 = 0xD5;
+        // FAKEMATCH: joined with commas only to move the next call's float nodes; its argument order depends on that.
+        p1 = 0xA4, p2 = 0xDC, p3 = 0xD5;
         effSmokeLeaf(p, sp, 30.0f, 1.0f, 16);
         break;
     case 0x40:
@@ -5435,9 +5431,8 @@ ccEffect* effPhysicalSkillHitShockWave(float* p, int atr)
         effSmokeElectric(p, sp, 30.0f, 1.0f, 16);
         break;
     case 0x80:
-        p1 = 0xA5;
-        p2 = 0xDD;
-        p3 = 0xD6;
+        // FAKEMATCH: joined with commas only to move the next call's float nodes; its argument order depends on that.
+        p1 = 0xA5, p2 = 0xDD, p3 = 0xD6;
         effSmokeSmoke(p, sp, 30.0f, 2.0f, 8);
         break;
     default:
@@ -5501,9 +5496,6 @@ ccEffect* effPhysicalSkillHitShockWave(float* p, int atr)
     }
     return eff;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/effect", effPhysicalSkillHitShockWave__FPfi);
-#endif
 ccEffect* effSkillExecRing(ccChar* tp, float* ofst, int atr, int flag)
 {
     ccEffect* eff;
