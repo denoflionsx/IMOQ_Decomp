@@ -444,16 +444,16 @@ public:
 
     BossSkillName(const BossSkillNameTbl* tbl)
     {
-        if (game && game->status != 2 && game->status != 7) {
+        if (!game || game->status == 2 || game->status == 7) {
+            layer = 0;
+            mask = 0;
+        }
+        else {
             layer = new ccLayer(101, 0);
             mask = new ccMask(128, 0);
             mask->layer = layer;
             mask->SetTex(tbl->ccsName, tbl->texName, 1);
             index = tbl->index;
-        }
-        else {
-            layer = 0;
-            mask = 0;
         }
     }
     ~BossSkillName()
@@ -827,7 +827,7 @@ static ccObjPartParam0580 p0580_3 = { 15.0f, -0.0f, 80.0f, 20.0f, -6.0f, 800.0f,
 static ccPartParam0580 p0580_0 = { &p0580_2, &p0580_3 };
 static float str0581Fog[2] = { 30000.0f, 50000.0f };
 
-static const BossSkillNameTbl bossSkillNameTbl[6] = {
+static BossSkillNameTbl bossSkillNameTbl[6] = {
     { "xeffect", "TEX_detadrain", 0 }, { "x01", "TEX_kbi_skl", 2 }, { "x02", "TEX_kbi_skl", 2 },
     { "x03", "TEX_kbi_skl", 2 },       { "x04", "TEX_kbi_skl", 2 }, { "x51", "TEX_gol_skl", 1 },
 };
