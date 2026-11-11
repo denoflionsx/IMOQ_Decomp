@@ -1198,7 +1198,10 @@ ccThunderElement::ccThunderElement()
     m_anmIndex = 0;
     m_bShock = 0;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__16ccThunderElementFv);
+ccThunderElement::~ccThunderElement()
+{
+    delete m_bow;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__16ccThunderElementFv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5984);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__12ccIceElementFi);
