@@ -84,6 +84,7 @@ static ccParticleForceFieldParam effElementFFTbl[22] = {
     { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, 1.0f, 1.0f } },
 };
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", ccElementShock__FPfi);
+void ccElementShock(float* _pos, int attr);
 ccEffectElementManager::ccEffectElementManager()
 {
     for (int i = 0; i < 1024; i++) {
@@ -769,7 +770,40 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Entry__25ccSoilUpheavalMngr
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3524_5ED5F0);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__19ccFireSummonElementFP7ccSkilli);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__19ccFireSummonElementFv);
+#ifdef NON_MATCHING
+// Retail loads the skill ID argument before the others.
+void ccFireSummonElement::Main()
+{
+    ELEMENT_T* elements = m_elements;
+    int allEnd = 1;
+    int i;
+
+    for (i = 0; i < m_elmNum; elements++, i++) {
+        if (!elements->elm->m_delFlag) {
+            if (--elements->interval <= 0) {
+                if (elements->interval == 0) {
+                    ccElementShock(elements->elm->m_pos, 0x10);
+                    ccSeOn3D(0x23, elements->elm->m_pos);
+                    if (checkCameraShakeRange(m_tPos)) {
+                        ccMenu->menuNoiz->SetNoizBs(20);
+                        cameraShake(2, 2, 20, 2);
+                    }
+                    if (i == 0 && ccSkillEntryCheck(m_skillPtr)) {
+                        ccSkillDamage2(m_skillPtr->creator, m_skillPtr->target, m_skillPtr->tPos, m_skillPtr->tType, m_skillPtr->acFlag, m_skillPtr->ID);
+                    }
+                }
+                elements->elm->Main();
+            }
+            allEnd = 0;
+        }
+    }
+    if (allEnd) {
+        m_delFlag = 1;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__19ccFireSummonElementFv);
+#endif
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3643);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__21ccWaterSummonsElementFP7ccSkilli);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__Q221ccWaterSummonsElement9ELEMENT_TFv);

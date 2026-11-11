@@ -531,6 +531,23 @@ ccEffect* effRadiateSomething2(float* p, float* r, float v, int atr, int n);
 ccEffectElement* effExplode3(float* pos, float* spd, float scale, int attr);
 void effSkillBreakSE(float* pos, int attr);
 
+class ccFireSummonElement : public ccMoveElement {
+public:
+    class ELEMENT_T {
+    public:
+        /* 0x0 */ ccEffectElement* elm;
+        /* 0x4 */ int interval;
+    }; /* size 0x8 */
+
+    /* 0x5A0 */ ELEMENT_T* m_elements;
+    /* 0x5B0 */ sceVu0FVECTOR m_tPos;
+
+    ccFireSummonElement(ccSkill* skillPtr, int level);
+    ~ccFireSummonElement();
+    void Main();
+}; /* size 0x5C0 */
+typedef char check_size_ccFireSummonElement[sizeof(ccFireSummonElement) == 0x5C0 ? 1 : -1];
+
 class ccSummonsSystemElement : public ccMoveElement {
 public:
     /* 0x5A0 */ ccMagicCircleElement* m_effCircle;
