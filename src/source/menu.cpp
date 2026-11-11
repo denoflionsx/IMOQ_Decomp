@@ -22001,7 +22001,6 @@ void ccMenuCtrl::PartyInMenuT()
         break;
     }
 }
-#ifdef NON_MATCHING
 void ccMenuCtrl::GateMenuT()
 {
     ccMenuList* ml;
@@ -22018,13 +22017,13 @@ void ccMenuCtrl::GateMenuT()
     switch (proccess) {
     case 0:
         cmnd = ccCheckTargetTypeId(0x2000, 16);
-        if (!cmnd) {
+        if (cmnd == 0) {
             CloseMenu();
             break;
         }
         cmndTargetFix = 1;
         ccChangeCmndTarget(cmnd);
-        menuStatus = 0;
+        this->menuStatus = 0;
         OpenEvMsg(&em[30], em[30].name, 2, 30);
         proccess++;
         break;
@@ -22039,7 +22038,7 @@ void ccMenuCtrl::GateMenuT()
             ccEvVoiceStop();
             ccSeOn(16);
             cmndTarget->EntryAffect(plw.pw, 11, 0, 0, 0);
-            menuFade->EntryFlash(8, 0x3040C0C0, 0.0f, 0.0f, 512.0f, 448.0f);
+            this->menuFade->EntryFlash(8, 0x3040C0C0, 0.0f, 0.0f, 512.0f, 448.0f);
             menuStatus = 1;
             ExtractListNames(this);
             reverseHead |= 29;
@@ -22075,9 +22074,6 @@ void ccMenuCtrl::GateMenuT()
         break;
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GateMenuT__10ccMenuCtrlFv);
-#endif
 // Tutorial word selection: the guide explains each of the three word lists, only the first word
 // of each list is accepted, and the gate opens on the generated address.
 void ccMenuCtrl::GtNewMenuT()
