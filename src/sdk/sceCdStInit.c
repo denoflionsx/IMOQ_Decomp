@@ -1,3 +1,4 @@
+#include "include_asm.h"
 #include "libcdvd.h"
 #include "sifrpc.h"
 #include "eekernel.h"
@@ -52,6 +53,7 @@ int sceCdStStop(void)
     return sceCdStream(0, 0, 0, 3, &dum_mode);
 }
 
+#ifdef NON_MATCHING
 int sceCdStRead(unsigned int sectors, unsigned int* buf, unsigned int mode, unsigned int* err)
 {
     int done;
@@ -100,6 +102,9 @@ int sceCdStRead(unsigned int sectors, unsigned int* buf, unsigned int mode, unsi
     }
     return done;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/sceCdStInit", sceCdStRead);
+#endif
 
 int sceCdStPause(void)
 {

@@ -2033,22 +2033,22 @@ the byte-scaled return value. Counts are signed as in retail. Unlike the
 [modern implementation](https://github.com/ps2dev/ps2sdk/blob/master/ee/kernel/src/tlbfunc.c),
 retail updates `NumWiredEntries` and returns the shifted index.
 
-`sdk/sceCdStInit.c` is an unlinked EE GCC 2.9 draft of ten streaming entry
-points. Typed m2c restores the command buffer's 20-byte prefix and mode-byte
+`sdk/sceCdStInit.c` restores the ten streaming entry points with EE GCC 2.9.
+Typed m2c restores the command buffer's 20-byte prefix and mode-byte
 copy, cache writeback, command semaphore, and uncached reply read. The mode
 record's padding byte remains untouched. Blocking reads issue at least one
 request, retain the last nonzero error, and retry an empty successful reply
 after an eight-unit delay. An inactive stream returns without writing the
 caller's error word.
 
-Five wrappers match exactly in compiler-only comparisons. Pause, resume,
-status, and the RPC builder differ only in diagnostic-string relocation
-names. The read loop keeps the request mode separate from the returned error;
-its loop and saved-register allocation agree with retail, and only the initial
-state load still swaps the address and value registers. `scePrintf` and
-`sceCdDelayThread` follow their owning units' void return and unsigned-short
-delay declarations. Text, diagnostic strings, stream state, and dummy mode
-remain assembly. The current data span also contains the adjacent libpad
+The unit links as a partial C unit. Nine routines match in both comparisons,
+including the diagnostic-string relocations, and the C object owns the
+`.rodata` string pool; `sceCdStRead`'s three strings travel with its fallback.
+`sceCdStRead` stays guarded: its loop and saved-register allocation agree with
+retail, and only the initial `stm_status` load swaps the address and value
+registers. `scePrintf` and `sceCdDelayThread` follow their owning units' void
+return and unsigned-short delay declarations. Stream state and the dummy mode
+remain assembly data. The current data span also contains the adjacent libpad
 marker at ROM `0x1FA938`; migrating the stream state must preserve that
 separate library boundary.
 
