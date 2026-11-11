@@ -122,7 +122,9 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__22ccSummonsSystemEleme
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__22ccSummonsSystemElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__22ccSummonsSystemElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__25ccDarkUpheavalMngrElementFP7ccSkilli);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__25ccDarkUpheavalMngrElementFv);
+ccDarkUpheavalMngrElement::~ccDarkUpheavalMngrElement()
+{
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__25ccDarkUpheavalMngrElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Entry__25ccDarkUpheavalMngrElementFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__24ccIceUpheavalMngrElementFP7ccSkilli);
@@ -157,7 +159,9 @@ void ccTreeUpheavalMngrElement::_SetupLevel3()
 }
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3289);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _SetupLevel4__25ccTreeUpheavalMngrElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__25ccSoilUpheavalMngrElementFv);
+ccSoilUpheavalMngrElement::~ccSoilUpheavalMngrElement()
+{
+}
 void ccSoilUpheavalMngrElement::Main()
 {
     if (ccSkillEntryCheck(m_skillPtr)) {
@@ -254,7 +258,14 @@ ccDarkHandElement::~ccDarkHandElement()
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__17ccDarkHandElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__17ccDarkBallElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__17ccDarkBallElementFv);
+ccDarkBallElement::~ccDarkBallElement()
+{
+    delete m_effDark;
+    m_gpConv->pauseFlag = 0;
+    m_gpConv->ParticleKill();
+    m_gpStar->pauseFlag = 0;
+    m_gpStar->ParticleKill();
+}
 void ccDarkBallElement::Draw()
 {
     ccEff* eff = m_effDark;
@@ -267,7 +278,11 @@ void ccDarkBallElement::Draw()
 }
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5565);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__13ccFireElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__13ccFireElementFv);
+ccFireElement::~ccFireElement()
+{
+    delete m_anmFire;
+    delete m_cmpKasa;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__13ccFireElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__15ccNeedleElementFv);
 ccNeedleElement::~ccNeedleElement()
@@ -287,7 +302,13 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5601);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5602);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5603);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__13ccStarElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__13ccStarElementFv);
+ccStarElement::~ccStarElement()
+{
+    if (ccCheckParticleGenerator(m_gpTail)) {
+        m_gpTail->pauseFlag = 0;
+        m_gpTail->ParticleKill();
+    }
+}
 // Draws the star and spins it a fifteenth of a turn per frame.
 void ccStarElement::Draw()
 {
@@ -377,7 +398,9 @@ void ccPlasmaBallElement::Draw()
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__21ccSoilUpheavalElementFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__21ccSoilUpheavalElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__21ccTreeUpheavalElementFi);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__21ccTreeUpheavalElementFv);
+ccTreeUpheavalElement::~ccTreeUpheavalElement()
+{
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__21ccTreeUpheavalElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__16ccBlantchElementFv);
 ccBlantchElement::~ccBlantchElement()
@@ -437,7 +460,10 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__19ccEnergyGrowElementF
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__19ccEnergyGrowElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Entry__19ccEnergyGrowElementFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__15ccBubbleElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__15ccBubbleElementFv);
+ccBubbleElement::~ccBubbleElement()
+{
+    delete m_bubble;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__15ccBubbleElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", ccFallElementGenerate__FP7ccSkillii);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__16ccTornadeElementFP7ccSkilli);

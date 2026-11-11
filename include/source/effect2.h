@@ -2,6 +2,7 @@
 #define EFFECT2_H
 
 #include "libvu0.h"
+#include "system/libcc3d.h"
 #include "system/libcc3d_eff.h"
 
 class ccAnm;
@@ -395,5 +396,49 @@ public:
     void Main();
 }; /* size 0x1A0 */
 typedef char check_size_ccResistantShieldElement[sizeof(ccResistantShieldElement) == 0x1A0 ? 1 : -1];
+
+class ccBubbleElement : public ccDrawElement {
+public:
+    /* 0x190 */ ccEff* m_bubble;
+    /* 0x194 */ unsigned int m_pat;
+
+    ~ccBubbleElement();
+    void Draw();
+}; /* size 0x1A0 */
+typedef char check_size_ccBubbleElement[sizeof(ccBubbleElement) == 0x1A0 ? 1 : -1];
+
+class ccDarkUpheavalMngrElement : public ccMoveElement {
+public:
+    /* 0x5A0 */ ccSkill* m_skillPtr;
+    /* 0x5B0 */ sceVu0FVECTOR m_tPos;
+
+    ~ccDarkUpheavalMngrElement();
+    void Main();
+}; /* size 0x5C0 */
+typedef char check_size_ccDarkUpheavalMngrElement[sizeof(ccDarkUpheavalMngrElement) == 0x5C0 ? 1 : -1];
+
+class ccTreeUpheavalElement : public ccDrawElement {
+public:
+    /* 0x190 */ ccClump m_tree;
+
+    ~ccTreeUpheavalElement();
+    void Draw();
+}; /* size 0x230 */
+typedef char check_size_ccTreeUpheavalElement[sizeof(ccTreeUpheavalElement) == 0x230 ? 1 : -1];
+
+class ccFireElement : public ccDrawElement {
+public:
+    /* 0x190 */ ccAnm* m_anmFire;
+    /* 0x194 */ ccClump* m_cmpKasa;
+    /* 0x198 */ float m_kasaRot;
+    /* 0x19C */ int m_syncSW;
+    /* 0x1A0 */ int m_count;
+
+    ~ccFireElement();
+    void Draw();
+}; /* size 0x1B0 */
+typedef char check_size_ccFireElement[sizeof(ccFireElement) == 0x1B0 ? 1 : -1];
+
+int ccCheckParticleGenerator(ccParticleGenerator* gp);
 
 #endif
