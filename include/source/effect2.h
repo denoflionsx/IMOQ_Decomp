@@ -490,11 +490,12 @@ public:
     void FadeOut(float limit, float frames)
     {
         m_fadeLimit = limit;
-        if (m_transparency - limit <= 0.0f) {
+        limit = m_transparency - limit;
+        if (limit <= 0.0f) {
             m_fadeSpd = 0.0f;
         }
         else {
-            m_fadeSpd = (m_transparency - limit) / -frames;
+            m_fadeSpd = limit / -frames;
         }
     }
     ~ccMagicCircleElement();
