@@ -1745,7 +1745,63 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__23ccThunderSummonsElem
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__Q223ccThunderSummonsElement9THUNDER_TFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__Q223ccThunderSummonsElement9THUNDER_TFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__23ccThunderSummonsElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _EntryThunder__23ccThunderSummonsElementFi);
+// Drops up to num small bolts at random points around the target.
+void ccThunderSummonsElement::_EntryThunder(int num)
+{
+    float sp[4];
+    float ep[4];
+    float spP[4];
+    float epP[4];
+    float offset[4];
+    float mat[4][4];
+    ccThunderElement* eff;
+    float radius;
+    int index;
+    S_THUNDER_T* smallTbl = m_smallThunderTbl;
+    int i;
+    int n;
+
+    for (i = 0; i < num; i++) {
+        index = -1;
+        for (n = 0; n < 16; n++) {
+            if (!smallTbl[n].thunder) {
+                index = n;
+                break;
+            }
+        }
+        if (index == -1) {
+            break;
+        }
+        eff = new ccThunderElement;
+        sceVu0CopyVector(ep, m_tPos);
+        ccTransPosW2P(epP, ep);
+        ccTransPosW2P(spP, m_basePos);
+        spP[2] += 2000.0f;
+        radius = abs(ccRandF(500.0f));
+        ClearVector(offset);
+        offset[0] = radius;
+        sceVu0UnitMatrix(mat);
+        sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
+        sceVu0ApplyMatrix(offset, mat, offset);
+        sceVu0AddVector(epP, epP, offset);
+        ccTransPosP2W(ep, epP);
+        sceVu0CopyVector(spP, epP);
+        spP[2] += 2000.0f;
+        ccTransPosP2W(sp, spP);
+        sceVu0CopyVector(eff->m_pos, sp);
+        sceVu0CopyVector(eff->m_sp, sp);
+        sceVu0CopyVector(eff->m_ep, ep);
+        eff->m_anmIndex = 18;
+        if (!ccEffectElementManager::GetInstance()->Entry(eff)) {
+            delete eff;
+            break;
+        }
+        smallTbl[index].thunder = eff;
+        smallTbl[index].status = 0;
+    }
+    effSkillBreakSE(m_tPos, 0x40);
+    ccSeOn3D(0x29, m_tPos);
+}
 // Aims the six main bolts from above the base point at the target, then rings the base.
 void ccThunderSummonsElement::_Init()
 {
