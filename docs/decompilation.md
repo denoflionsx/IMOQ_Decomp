@@ -1332,8 +1332,10 @@ from source instead of its placeholder flipped the `DispSelectCursol` constant l
 already matching `ImportantItemMenuDisp` that follows it. When a new function breaks a
 later one only in float argument order, keep the new one guarded until both agree.
 `ccMenuCtrl::StreamMenu`'s fade call needs its `448.0f` node nonzero and the second `0.0f`
-node zero. The skip test written `(this->streamFlag & 0x100) == 0` moves the nodes 0x20
-onto fitting bytes (`== 0` moves them 0x30 and `this->` -0x10). `GateMenuT`'s flash
+node zero. With `TargetMenu` compiled, its skip test is `!(streamFlag & 0x100)`
+and the fade call supplies its two zero origins explicitly while taking width and
+height from the existing defaults. This preserves both compilation paths; the
+older explicit rectangle and flag-test spelling no longer do. `GateMenuT`'s flash
 call needs its second `0.0f` and `448.0f` nodes nonzero and `512.0f` zero: `this->` on
 the `menuStatus` store and on the flash call with `cmnd == 0` move them 0x10 there.
 `GtRecordMenuDisp`'s first `39.0f` needs a nonzero byte 0x140 further on: the
@@ -1357,9 +1359,11 @@ swaps those registers. Compiler-only and linked placeholder bodies both match.
 `TargetMenu` follows its records (function-level `i` and `tr`, `pos1` and `dist` after the
 drain checks, `m` after the area block, and a block-scoped counter in each use path) and
 compiles under `opt_lifetimes`, which colors `cmnd`'s scan webs after `sid` and `cnum`.
-Retail's item-scan exits jump past the skill block that ours tests first, its range
-compare loads the distance before the width, and its cancel `break` passes through the
-`return` block.
+Its item-only scans jump to `targets_ready`, skipping the skill scan, and cancel
+uses the existing return block. The inferred `WidthOf` accessor returns a reference:
+the base pointer is evaluated before either comparison's float loads, but the
+field itself is read in the caller. A value result reverses the load order.
+Compiler-only and placeholder bodies match, with `StreamMenu` adjusted as above.
 
 Float constant order also depends on locals that generate no code. Deleting the unused `x`
 from `ccMenuCtrl::BreedingMenuDisp`, which retail's DWARF still lists, moved its
