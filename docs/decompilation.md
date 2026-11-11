@@ -3321,7 +3321,12 @@ Its `BossSkillName` constructor loads the table address into `$s3` before the
 `game` test only when the pointer is copied to a local in the constructor. The
 address argument is otherwise substituted at each use. Retail's mask store
 goes through a sprite-layer inline, `SetLayer(mask, layer)`, as in `audio.cpp`
-and `mailer.cpp`; the plain store swaps the two loads' registers.
+and `mailer.cpp`; the plain store swaps the two loads' registers. As in
+`Func_str0130`, the opening frame call's bytes are what the previous
+function's opening left. `Func_str9001`'s spellings and the prototypes do not
+change them. The nearest fitting positions are 0x220 and 0x4c8 earlier, and
+`view->ccView::SetFrame` (+0x20) is the only neutral call spelling that moves
+them.
 The scene wrappers share particle, noise, blur, shade, fade, and reversal controls.
 Their inferred inline APIs, including `ccObjPartCreate0580::Create`, retain the
 native layouts; names absent from the retail records are ours.
