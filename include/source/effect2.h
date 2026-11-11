@@ -479,6 +479,7 @@ public:
     /* 0x190 */ ccAnm* m_anmShield;
     /* 0x194 */ ccChar* m_targetChar;
 
+    ccResistantShieldElement(ccChar* ch, int type);
     ~ccResistantShieldElement();
     void Main();
 }; /* size 0x1A0 */

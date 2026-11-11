@@ -1744,7 +1744,63 @@ ccEffectElement* effResistantShield(ccChar* ch, int type, int size)
     }
     return eff;
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", effResistantShield__FP6ccChariPf);
+inline ccResistantShieldElement::ccResistantShieldElement(ccChar* ch, int type)
+{
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+
+    if (type < 0) {
+        type = 0;
+    }
+    else if (type > 1) {
+        type = 1;
+    }
+    m_anmShield = new ccAnm;
+    if (type == 0) {
+        m_anmShield->SetAnm(ccsc, "ANM_x070", 0);
+    }
+    else {
+        m_anmShield->SetAnm(ccsc, "ANM_x069", 0);
+    }
+    m_targetChar = ch;
+}
+ccEffectElement* effResistantShield(ccChar* ch, int type, float* scale)
+{
+    ccEffectElement* eff;
+    ccChar* tch;
+    float offset[4];
+    float pos[4];
+    float posP[4];
+    float tposP[4];
+    float dirc[4];
+
+    if (!ccCheckTarget(ch) || (ch->condition.dead != 0 && ch->condition.dead != 1)) {
+        return 0;
+    }
+    tch = ch->affectPerson;
+    if (ccCheckTarget(tch) && tch->condition.dead != 0 && tch->condition.dead != 1) {
+        return 0;
+    }
+    eff = new ccResistantShieldElement(ch, type);
+    if (eff && ccEffectElementManager::GetInstance()->Entry(eff)) {
+        ClearVector(offset);
+        offset[1] -= 0.5f * ch->base->width;
+        offset[2] = 0.5f * ch->base->height;
+        sceVu0CopyVector(eff->m_offset, offset);
+        sceVu0CopyVector(eff->m_scale, scale);
+        sceVu0CopyVector(pos, ch->pos);
+        sceVu0CopyVector(posP, ch->posP);
+        sceVu0CopyVector(tposP, ch->affectPerson->posP);
+        ClearVector(dirc);
+        dirc[2] = ccGetDirc(posP, tposP);
+        sceVu0CopyVector(eff->m_dirc, dirc);
+        ccSeOn3D(0x63, pos);
+    }
+    else if (eff) {
+        delete eff;
+        eff = 0;
+    }
+    return eff;
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__20ccThunderBoltElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__16ccTornadeElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__19ccEnergyGrowElementFv);
