@@ -3980,6 +3980,12 @@ main's small data. The main layout selects the C++ object's `.sdata` explicitly.
 The arrays are declared inside process 1 after the element pass, with `count`
 last, preserving their copy positions and stack slots at `0x70` and `0x88`.
 Generation frames are 8, 16, 24 and 32; damage frames are 12 and 24.
+`ccIceUpheavalMngrElement::_Level4` declares `fadeEnd = 1` and initializes
+`allEnd` from it, preserving the initial register copy. These explicit seed
+declarations also preserve the later flash call's float-argument order in both
+compiler-only and placeholder builds. The chained assignment form copies the
+second zero argument ahead of the width instead. The full rectangle arguments
+remain explicit; no literal or instruction patching is needed.
 An aggregate zero initializer emits
 a `.bss` template that retail lacks; `*(u_long128*)rr = 0` gives retail's single
 `sq $zero`.
