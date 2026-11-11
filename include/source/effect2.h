@@ -281,24 +281,6 @@ public:
 }; /* size 0x5C0 */
 typedef char check_size_ccSoilUpheavalMngrElement[sizeof(ccSoilUpheavalMngrElement) == 0x5C0 ? 1 : -1];
 
-class ccFallElement;
-
-class ccWaterSummonsElement : public ccMoveElement {
-public:
-    class ELEMENT_T;
-
-    /* 0x5A0 */ ELEMENT_T* m_elements;
-    /* 0x5A4 */ ccParticleGenerator* m_gp;
-    /* 0x5A8 */ ccFallElement* m_iceFall;
-    /* 0x5B0 */ sceVu0FVECTOR m_tPos;
-
-    ~ccWaterSummonsElement();
-    void Main();
-    void Level3();
-    void Level4();
-}; /* size 0x5C0 */
-typedef char check_size_ccWaterSummonsElement[sizeof(ccWaterSummonsElement) == 0x5C0 ? 1 : -1];
-
 class ccDarkElement : public ccDrawElement {
 public:
     /* 0x190 */ ccClump* m_cmpDark;
@@ -502,5 +484,46 @@ public:
     void MoveSE(float* pos);
 }; /* size 0x5D0 */
 typedef char check_size_ccConvergenceElement[sizeof(ccConvergenceElement) == 0x5D0 ? 1 : -1];
+
+class ccFallElement;
+
+class ccWaterSummonsElement : public ccMoveElement {
+public:
+    class ELEMENT_T {
+    public:
+        /* 0x000 */ ccBubbleElement elm;
+        /* 0x1A0 */ int interval;
+    }; /* size 0x1B0 */
+
+    /* 0x5A0 */ ELEMENT_T* m_elements;
+    /* 0x5A4 */ ccParticleGenerator* m_gp;
+    /* 0x5A8 */ ccFallElement* m_iceFall;
+    /* 0x5B0 */ sceVu0FVECTOR m_tPos;
+
+    ~ccWaterSummonsElement();
+    void Main();
+    void Level3();
+    void Level4();
+}; /* size 0x5C0 */
+typedef char check_size_ccWaterSummonsElement[sizeof(ccWaterSummonsElement) == 0x5C0 ? 1 : -1];
+
+class ccSoilSummonsElement : public ccMoveElement {
+public:
+    class ELEMENT_T {
+    public:
+        /* 0x000 */ ccRockElement elm;
+        /* 0x1A0 */ int status;
+        /* 0x1A4 */ int interval;
+    }; /* size 0x1B0 */
+
+    /* 0x5A0 */ ELEMENT_T* m_elements;
+    /* 0x5B0 */ sceVu0FVECTOR m_tPos;
+
+    ~ccSoilSummonsElement();
+    void Main();
+}; /* size 0x5C0 */
+typedef char check_size_ccSoilSummonsElement[sizeof(ccSoilSummonsElement) == 0x5C0 ? 1 : -1];
+
+int ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, short& acFlag, int skillID);
 
 #endif
