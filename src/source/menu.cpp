@@ -8019,7 +8019,7 @@ void ccMenuCtrl::DataDrainMenu()
                 fl = 3.0f;
                 break;
             }
-            saveData->AddLvErosion(cmndTarget->base->level - plw.pw->base->level, fl);
+            saveData->AddLvErosion(BaseOf(cmndTarget)->level - BaseOf(plw.pw)->level, fl);
             drainItemCnt = 0;
             for (int i = 0; i < 17; i++) {
                 drainItem[i] = -1;
@@ -8190,8 +8190,8 @@ void ccMenuCtrl::DataDrainMenu()
             ml->index = dataDrainErosionTbl[ero / 25][rand() % 16];
             ml->page = 0;
             param = (ccSpcParam*)plw.pw->personality;
-            baTemp = &param->temp.battleAbility;
-            baTime = &param->time.battleAbility;
+            baTemp = &((ccSpcParam*)plw.pw->personality)->temp.battleAbility;
+            baTime = &((ccSpcParam*)plw.pw->personality)->time.battleAbility;
             sceVu0CopyVector(pos, plw.pw->pos);
             rnd = rand() % 1001;
             switch (ml->index) {
@@ -16506,7 +16506,6 @@ void ccMenuCtrl::TradeSubMenu()
     }
 }
 
-#ifdef NON_MATCHING
 // The trade screen: the partner's offers and the player's items side by side, the chosen items
 // and counts, and a rating of the deal (0 to 4 marks) from prices, trade rates and friendship.
 void ccMenuCtrl::TradeMenuDisp()
@@ -16914,9 +16913,9 @@ void ccMenuCtrl::TradeMenuDisp()
 
         if (exceptionDisp < 3) {
             font->SetType(1);
-            font->ctrl |= 0x10;
-            settingKanji[1]->SetColor(7);
-            settingKanji[1]->SetAlpha(alpha);
+            font->ctrl = font->ctrl | 0x10;
+            menuWindow->SetColor(7);
+            menuWindow->SetAlpha(alpha);
             settingKanji[1]->kt = 0;
             settingKanji[1]->SetClm(16, 0, 0, 1);
             itemIcon->SetTexPos(0, 288, 9);
@@ -16925,7 +16924,7 @@ void ccMenuCtrl::TradeMenuDisp()
             y = 144.0f;
             my = 0;
             str[0] = 0;
-            for (i = 0; i < tsn; i++) {
+            for (i = 0; i < tsn; ++i) {
                 if (i >= temp[5]) {
                     if (tf) {
                         il = &tsil[ts[i] * 4];
@@ -17039,9 +17038,6 @@ void ccMenuCtrl::TradeMenuDisp()
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TradeMenuDisp__10ccMenuCtrlFv);
-#endif
 // Gives an item to the party character being talked to. The gift's trade value decides the
 // friendship gained and the reply; the character may then hand something back (AddSpcItem).
 void ccMenuCtrl::PresentMenu()

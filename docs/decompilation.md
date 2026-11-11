@@ -483,8 +483,9 @@ The kernel argument area remains owned by the existing assembly BSS segment.
 
 `mwcc.py` runs the pinned compiler under Wibo. An empirical context TU precedes the
 game TU in the same process and its object is discarded. `configure.py` omits
-that context for `source/mailer`, `source/webnews`, `source/particle`,
-`system/libcc3d`, and `mw/runtime`.
+that context for `source/mailer`, `source/menu`, `source/webnews`, `source/particle`,
+`system/libcc3d`, and `mw/runtime`. In menu the context's helper masks keep
+`ccMenuCtrl::TradeMenuDisp`'s font pointer out of `a0` next to its `(int)x` conversions.
 
 PaRappa's `macro.inc`, `labels.inc`, and `gte_macros.inc` are unchanged, with Splat
 macro regeneration disabled. MWCC 3.0.1 rejects GCC's global assembly syntax and
@@ -1071,7 +1072,7 @@ Stock 3.0.1 retains runtime-helper register masks between files. A preceding
 double-add TU changes `EigenVector`'s instructions; disassembly at `0x4A5390`
 shows an empty reset loop. This supports the explicit compiler context without
 establishing the historical invocation.
-Five units match only without the preceding context TU (listed under Metrowerks
+Six units match only without the preceding context TU (listed under Metrowerks
 compatibility). In libcc3d,
 the context adds interference edges against `a0` and `a1`, changing the fog-color
 temporary and GIF tag constant allocations.
