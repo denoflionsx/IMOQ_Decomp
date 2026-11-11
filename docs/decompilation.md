@@ -2982,6 +2982,23 @@ no implicit object argument and uses the static `THIS` pointer. The two
 explicit arguments agree with the missile factory callback ABI, although the
 DWARF function description omits the unused vector parameter.
 
+`ccBoss02::Action`'s draft follows retail's records and code. Retail lists
+`pn, i, i, Z, tempPos, slv, dirCou, check`, so the declarations run
+`check, dirCou, slv, tempPos, Z`, the two loop counters, and `pn` inside the
+drain branch; the earlier draft had them in the listing order. Three tests of
+`actProccess` are single-case `switch` statements (retail branches to the
+body and jumps over it). The first slave is taken into `slv` before
+`EnemyAttackStream`. The zoom setup clears `ZoomVec` and `tempPos`, not
+`ZoomView`. The drain menu, the slave's target copy and its end flag go
+through inlines: retail loads `ccMenu` once for five stores, loads the copy's
+source before forming the destination address, and tests the end flag twice
+without masking it again, which is how an inline's parameter and `int` return
+behave. One `return` in the wait branch was duplicated. That takes the draft
+from 288 differing instructions at the wrong length to 204 at the right one;
+all but eight are register names (retail keeps `this` in `$s2` and the first
+slave loop's counter in `$s3`), and the eight are four `SpdDown(0.0f, 5.0f)`
+calls whose argument order follows the float-constant arena.
+
 The normal and epitaph pattern arrays drive separate action modes. Range
 checks retain double `fabs`, while burst-ring rotations retain double additions
 of float-derived pi constants. The main movement routine follows `ccBoss::Move`

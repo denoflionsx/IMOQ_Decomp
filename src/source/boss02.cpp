@@ -329,20 +329,45 @@ void ccBoss02::Move()
 }
 
 #ifdef NON_MATCHING
+// Inferred inline API (the sibling bosses' idiom); the name is ours.
+inline void OpenDrainMenu(ccMenuCtrl* m, int n)
+{
+    m->streamNum = 42;
+    m->streamFlag = 1 << n;
+    m->openReqNum = 0x104A;
+    m->mode = 0;
+    m->firstTime = 1;
+}
+
+// Inferred inline API; the name is ours.
+inline void SetSlaveTarget(ccBoss02Slave* s, float* p)
+{
+    sceVu0CopyVector(s->TargetPOS, p);
+}
+
+// Inferred inline API; the name is ours.
+inline int SlaveEndFlg(ccBoss02Slave* s)
+{
+    return s->EndFlg;
+}
+
+// Structure follows retail. Left: retail keeps `this` in $s2 and the first slave loop's counter in $s3 (the reverse here),
+// and four SpdDown(0.0f, 5.0f) calls load 5.0f first (float-constant arena state).
 void ccBoss02::Action()
 {
-    int pn;
-    float Z;
-    sceVu0FVECTOR tempPos;
-    ccBoss02Slave* slv;
-    int dirCou;
     unsigned char check = 0;
+    int dirCou;
+    ccBoss02Slave* slv;
+    sceVu0FVECTOR tempPos;
+    float Z;
     switch (actNum) {
     case 1:
-        if (actProccess == 0) {
+        switch (actProccess) {
+        case 0:
             dirCou = ccRand() % 4;
             ccSeOn3DNote(195, pos, dirCou + 63);
             actProccess++;
+            break;
         }
         if (anmStatus) {
             if (EPITAPH_FLG == 0) {
@@ -355,10 +380,12 @@ void ccBoss02::Action()
         SpdDown(0.0f, 5.0f);
         return;
     case 2:
-        if (actProccess == 0) {
+        switch (actProccess) {
+        case 0:
             dirCou = ccRand() % 4;
             ccSeOn3DNote(195, pos, dirCou + 67);
             actProccess++;
+            break;
         }
         if (anmStatus) {
             if (EPITAPH_FLG == 0) {
@@ -383,7 +410,6 @@ void ccBoss02::Action()
                     anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(actAnmTbl[actNum], 0), 0);
                     dirCou = ccRand() % 4;
                     ccSeOn3DNote(195, pos, dirCou + 67);
-                    return;
                 }
                 return;
             }
@@ -434,11 +460,12 @@ void ccBoss02::Action()
         break;
     case 4:
         SetCameraEyes();
-        if (actProccess != 0) {
-            return;
+        switch (actProccess) {
+        case 0:
+            SpdDown(0.0f, 5.0f);
+            LockPlayer(0);
+            break;
         }
-        SpdDown(0.0f, 5.0f);
-        LockPlayer(0);
         return;
     case 5:
         SetCameraEyes();
@@ -446,14 +473,15 @@ void ccBoss02::Action()
         switch (actProccess) {
         case 0:
             LockPlayer(0);
-            ((ccBoss02Slave*)slaveCtrl[0])->EnemyAttackStream(MonsterID);
+            slv = (ccBoss02Slave*)slaveCtrl[0];
+            slv->EnemyAttackStream(MonsterID);
             actProccess = 1;
             return;
         case 1:
             if (ccMenu->CheckMenuType() == -1) {
                 actProccess = 5;
                 ClearVector(ZoomVec);
-                ClearVector(ZoomView);
+                ClearVector(tempPos);
                 sceVu0UnitMatrix(CamMat);
                 bossCam->SetMode(5, 0.0f, 0, 0);
                 sceVu0RotMatrixZ(CamMat, CamMat, ccGetDirc(targetPos, pos));
@@ -470,7 +498,7 @@ void ccBoss02::Action()
             for (int i = 0; i < 3; i++) {
                 slv->EndFlg = 0;
                 slv->SetMonster(MonsterID);
-                sceVu0CopyVector(slv->TargetPOS, *targetPOS);
+                SetSlaveTarget(slv, *targetPOS);
                 slv->bcamera = bossCam;
                 EntrySlave(0, 1);
                 slv++;
@@ -480,8 +508,8 @@ void ccBoss02::Action()
         case 6: {
             slv = (ccBoss02Slave*)slaveCtrl[0];
             for (int i = 0; i < 3; i++) {
-                if (slv->EndFlg) {
-                    if (i == 2 && slv->EndFlg == 1) {
+                if (SlaveEndFlg(slv)) {
+                    if (i == 2 && SlaveEndFlg(slv) == 1) {
                         check = 1;
                     }
                     slv++;
@@ -514,12 +542,8 @@ void ccBoss02::Action()
         switch (actProccess) {
         case 0:
             if (ccCheckTarget(targetChar)) {
-                pn = ccPartyManager.CheckMemberID(targetChar->base->id);
-                ccMenu->streamNum = 42;
-                ccMenu->streamFlag = 1 << pn;
-                ccMenu->openReqNum = 0x104A;
-                ccMenu->mode = 0;
-                ccMenu->firstTime = 1;
+                int pn = ccPartyManager.CheckMemberID(targetChar->base->id);
+                OpenDrainMenu(ccMenu, pn);
                 actProccess = 1;
                 return;
             }
