@@ -3700,6 +3700,15 @@ blur pair the order is wrong only when the `1.0x` node's byte is zero and the
 `0.0f` node's is nonzero. The fifth pair needs exactly that state, and the
 other four must avoid it.
 
+With every draft compiled (`-DNON_MATCHING`, the order retail compiled in) the
+third pair is wrong as well, and a shift of +0x40, +0x50, +0x58 or -0x48 ahead
+of the first pair fits all five. Two spellings the unit's other stream
+functions already use give one: `SetEffLayerView(ccs)` for the layer test and
+the note loop without `!= 0`. The draft carries them and is exact in that
+compile. It cannot link that way yet: the layout that selects native text
+sections around assembly fallbacks appends the fallbacks' read-only data after
+the unit's, and the four other drafts own jump tables in the middle of it.
+
 `Func_str0130` is exact when its frame calls' bytes are forced. The first call
 needs the `48.0f` and `288.0f` nodes nonzero and the rest zero. The reset
 call needs `384.0f` zero and the second `1.0f` nonzero. Its first call is the
