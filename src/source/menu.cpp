@@ -161,6 +161,9 @@ extern char* equipChangeStr[];
 extern char* recordMenuStr;
 extern char* chatMenuTag;
 extern char* gtMenuInfo;
+extern char* gateWordListMsg[];
+extern char* gtListMenuWarn;
+EVENTAREA_INFO* ccGetEventAreaInfo(int n);
 extern char* gtNewInfo[];
 extern char* gtTownMenuHelp[];
 extern char* gtTownMenuWarn;
@@ -610,6 +613,13 @@ static inline int TpcTradeSW(ccSaveData* s, int n, int list)
 static inline int GateOrderList(ccSaveData* s, int server, int n)
 {
     return s->gateOrderList[server][n];
+}
+
+// Inferred inline API; the name is ours. The list is passed as an array, which keeps retail's
+// address order.
+static inline int GateEntry(short (*l)[64], int server, int n)
+{
+    return l[server][n];
 }
 
 static inline int GateRecord(ccSaveData* s, int server, int n)
@@ -14423,7 +14433,200 @@ int ccGetGtNewColor(int w0, int w1, int w2, int x0, int x1, int x2, int n)
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtNewMenuDisp__10ccMenuCtrlFv);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit21514);
+#ifdef NON_MATCHING
+// Opens a gate from the order list: the chosen entry's address is confirmed, then the gate opens
+// or, for a protected area, the hacking screen follows.
+void ccMenuCtrl::GtListMenu()
+{
+    ccMenuList* ml;
+    int i;
+    short gateList[64];
+    ccEvMsgData m;
+    char str[177];
+    WORDPARAM* wp;
+
+    ml = &menuList[menu];
+    ml->my = 0;
+    for (i = 0; i < 64; i++) {
+        if (GateEntry(saveData->gateOrderList, game->server, i) >= 0) {
+            gateList[ml->my] = GateEntry(saveData->gateOrderList, game->server, i);
+            ml->my++;
+        }
+    }
+    switch (proccess) {
+    case 0:
+        bgStatus = 1;
+        ml->disp = 4;
+        if (ml->my == 0) {
+            OpenInfo1(gtListMenuWarn);
+            proccess = 10;
+            break;
+        }
+        ml->index = 0;
+        ml->dy = 0;
+        proccess++;
+        break;
+    case 1:
+        ml->x = 23;
+        ml->select = ml->index;
+        if (ml->my > 8) {
+            ml->y = 8;
+        }
+        else {
+            ml->y = ml->my;
+        }
+        ml->disp = 4;
+        menuStatus = 1;
+        exceptionDisp = 1;
+        menuWindow->InitCursol(1);
+        menuWindowPr->InitCursol(1);
+        proccess++;
+        break;
+    case 2:
+        SelectScr(0, 0, 0);
+        i = OkCancelPush();
+        if (i == saveData->assignPADcancel) {
+            ccWakeAllThread();
+            Disp();
+            ccBreathThread(1);
+            StillOff();
+            bgStatus = 3;
+            ccChangeCmndTarget(cmndTargetPrev);
+            BackMenu();
+        }
+        else if (i == saveData->assignPADok) {
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            menuStatus = 3;
+            ml->index = ml->select;
+            proccess++;
+        }
+        m.emode = 0x100;
+        m.name = 0;
+        m.str = gateWordListMsg[gateList[ml->select]];
+        ccMsg->DispMsg(&m, 0);
+        break;
+    case 3:
+        if (menuStatus == 0) {
+            EVENTAREA_INFO* info;
+
+            info = ccGetEventAreaInfo(gateList[ml->index]);
+            temp[0] = worldman->GetWordParamID(info->wordA);
+            temp[1] = worldman->GetWordParamID(info->wordB);
+            temp[2] = worldman->GetWordParamID(info->wordC);
+            menuStatus = 1;
+            exceptionDisp = 4;
+            ml->y = 2;
+            ml->select = 0;
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            strcpy(str, "#B");
+            strcat(str, ccKanjiStrSeparate(serverStr, ServerOf(game)));
+            strcat(str, " ");
+            wp = worldman->GetWordParamPtr(temp[0]);
+            ccKanjiStrcat(str, wp->word, ccKanjiStrlen(wp->word));
+            strcat(str, " ");
+            wp = worldman->GetWordParamPtr(temp[1]);
+            ccKanjiStrcat(str, wp->word, ccKanjiStrlen(wp->word));
+            strcat(str, " ");
+            wp = worldman->GetWordParamPtr(temp[2]);
+            ccKanjiStrcat(str, wp->word, ccKanjiStrlen(wp->word));
+            OpenInfo2(gtMenuInfo, str);
+            SetMsgPos(ccMsg, 39.0f, 444.0f);
+            worldman->SimGenerateCode(temp[0], temp[1], temp[2]);
+            proccess++;
+        }
+        break;
+    case 4:
+        Select(0, 0, 0);
+        i = OkCancelPush();
+        if (i == saveData->assignPADok) {
+            ccMsg->Close();
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            if (ml->select == 0) {
+                proccess += 2;
+            }
+            else {
+                menuStatus = 3;
+                proccess++;
+            }
+        }
+        else if (i == saveData->assignPADcancel) {
+            ccMsg->Close();
+            menuWindow->InitCursol(1);
+            menuWindowPr->InitCursol(1);
+            menuStatus = 3;
+            proccess++;
+        }
+        break;
+    case 5:
+        if (menuStatus == 0) {
+            proccess = 1;
+        }
+        break;
+    case 6:
+        if (!eventMng->CheckAreaCode(temp[0], temp[1], temp[2])) {
+            if (ccCheckTarget(cmndTargetPrev)) {
+                cmndTargetPrev->EntryAffect(plw.pw, 0, 0, 0, 0);
+            }
+            cmndTargetFix = 0;
+            CloseMenu();
+            break;
+        }
+        if (worldman->GetEventAreaNumber()) {
+            EVENTAREA_INFO* info;
+
+            info = worldman->GetEventAreaInfo();
+            if (!CheckProtect(saveData, info->code) && info->server == ServerOf(game)
+                && (info->protect[1] || info->protect[3] || info->protect[5] || info->protect[7])) {
+                cmndTargetPrev->EntryAffect(plw.pw, 0, 0, 0, 0);
+                ChangeMenu(62);
+                break;
+            }
+        }
+        menuStatus = 3;
+        bgStatus = 3;
+        waitCount = 0;
+        ccWakeAllThread();
+        Disp();
+        ccBreathThread(1);
+        StillOff();
+        proccess++;
+        break;
+    case 7:
+        waitCount++;
+        for (i = 0; i < 3; i++) {
+            if (waitCount == i * 30 + 5) {
+                ccSpcChar* spc = (ccSpcChar*)ccPartyManager.memberChar[i];
+
+                if (spc) {
+                    spc->TransferOut();
+                }
+            }
+        }
+        if (waitCount++ > 210) {
+            ccSpcManager.DeleteNoPartyMember();
+            AddAreaCount(saveData);
+            worldman->SetGenerateCode(temp[0], temp[1], temp[2]);
+        }
+        break;
+    case 10:
+        if (ccMsg->Check(0)) {
+            ccWakeAllThread();
+            Disp();
+            ccBreathThread(1);
+            StillOff();
+            bgStatus = 3;
+            ccChangeCmndTarget(cmndTargetPrev);
+            BackMenu();
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtListMenu__10ccMenuCtrlFv);
+#endif
 #ifdef NON_MATCHING
 // The gate order list for this server: each entry's address, with a mark on gates already opened.
 void ccMenuCtrl::GtListMenuDisp()
