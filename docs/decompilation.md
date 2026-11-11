@@ -3886,10 +3886,11 @@ loop keeps it live across the tests and costs one instruction.
 The manager, chat/message pointers, and gate-hack flag are source-owned small
 BSS in retail order. Readonly fallbacks preserve the original pool order;
 Execute's shared switch tables have explicit function ownership so their
-local branch targets remain paired with its assembly fallback. Writable
-message arrays, small-data string pointers, and static initialization remain
-assembly-owned. The marker, event, and two event-message pointer tables are
-source-owned writable data in retail order. The marker table keeps its native
+local branch targets remain paired with its assembly fallback. The shared
+`namemsg.h` header, also used by matched desktop siblings, owns the message
+strings, small-data pointers, writable message arrays, and static initializer.
+The marker, event, and two event-message pointer tables are source-owned
+writable data in retail order. The marker table keeps its native
 local linkage and relocates to the readonly string fallbacks. The final event
 table entry points 50 records into `eventTblM`, using the recovered record
 type rather than a byte offset. Existing overlay imports and guarded cross-image
