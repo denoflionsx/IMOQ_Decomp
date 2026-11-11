@@ -3389,11 +3389,136 @@ void ccSoilSummonsElement::Main()
 #else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__20ccSoilSummonsElementFv);
 #endif
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit4522);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__20ccTreeSummonsElementFP7ccSkilli);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__Q220ccTreeSummonsElement8NEEDLE_TFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__Q220ccTreeSummonsElement8NEEDLE_TFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__20ccTreeSummonsElementFv);
+// Inferred inline API; the name is ours. Drops pos onto the ground below it; returns the hit check's result.
+static inline float GroundPos(float* out, float* pos, float h)
+{
+    float sp[4];
+    float ep[4];
+    float t;
+
+    ccTransPosW2P(sp, pos);
+    ep[2] = sp[2] + h;
+    t = ccHitCheckLM2(sp, ep, 0x20000000);
+    if (t != -1.0f) {
+        ccTransPosP2W(out, ep);
+    }
+    return t;
+}
+
+// Plants the tree on the ground at the target; level 4 also readies 32 needles above it.
+ccTreeSummonsElement::ccTreeSummonsElement(ccSkill* skillPtr, int level)
+{
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    float tpos[4];
+    float tposP[4];
+    float dirc[4];
+
+    sceVu0CopyVector(tpos, skillPtr->tPos);
+    ccTransPosW2P(tposP, tpos);
+    m_skillPtr = skillPtr;
+    m_target = skillPtr->target;
+    m_level = level;
+    sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
+    if (GroundPos(m_pos, tpos, 1000.0f) == -1.0f) {
+        sceVu0CopyVector(m_pos, tpos);
+    }
+    sceVu0CopyVector(m_sp, m_pos);
+    m_anmRoots = new ccAnm;
+    m_anmRoots->SetAnm(ccsc, "ANM_x403", 0);
+    m_cmpTree = new ccClump(ccsc, "CMP_x401b_1");
+    SetFade(0.0f, 1.0f, 15.0f);
+    SetScaleAnm(0.0f, 3.0f, 15.0f);
+    int ringNum[4] = { 0, 0, 8, 16 };
+    int i;
+    ccParticleGenerator* gp;
+    ccParticleGeneratorParam* gen;
+    ccParticleForceFieldParam* ff;
+    float gpos[4];
+
+    for (i = 0; i < ringNum[level - 1]; i++) {
+        ClearVector(dirc);
+        dirc[1] = ccRandF(3.1415927f);
+        dirc[2] = ccRandF(3.1415927f);
+        effSummonRingElement(m_pos, dirc, 0xA4);
+    }
+    sceVu0CopyVector(gpos, m_pos);
+    gpos[2] += 400.0f;
+    gen = &effElementGeneratorTbl[7];
+    ff = &effElementFFTbl[15];
+    gp = new ccParticleGenerator(gen, ff, 0, 0, 0);
+    sceVu0CopyVector(gp->pos, gpos);
+    m_gpLeaf = gp;
+    startParticleGenerator(gp);
+    m_needleTbl = 0;
+    if (m_level == 4) {
+        NEEDLE_T* needle;
+        float spP[4];
+        float epP[4];
+        float sp[4];
+        float ep[4];
+        float offset[4];
+        float mat[4][4];
+        float cpP[4];
+        ccEffectElement* elm;
+        int i;
+
+        sceVu0CopyVector(spP, tposP);
+        spP[2] += 500.0f;
+        ccTransPosP2W(sp, spP);
+        sceVu0CopyVector(epP, tposP);
+        epP[2] += 90.0f;
+        ccTransPosP2W(ep, epP);
+        m_needleTbl = new NEEDLE_T[32];
+        needle = m_needleTbl;
+        for (i = 0; i < 32; i++) {
+            elm = &needle[i].elm;
+            ClearVector(offset);
+            offset[2] = 500.0 + fabs(ccRandF(500.0f));
+            sceVu0AddVector(cpP, spP, offset);
+            ccTransPosP2W(needle[i].cp[0], cpP);
+            elm->m_dirc[1] = atan2f(spP[2] - cpP[2], ccGetDist(spP, cpP));
+            elm->m_dirc[2] = ccGetDirc(spP, cpP);
+            ClearVector(offset);
+            offset[0] = 1000.0 * (1.0 - fabs(ccRandF(0.5f)));
+            sceVu0UnitMatrix(mat);
+            sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
+            sceVu0ApplyMatrix(offset, mat, offset);
+            sceVu0AddVector(cpP, spP, offset);
+            ccTransPosP2W(needle[i].cp[1], cpP);
+            needle[i].status = 0;
+            needle[i].splineTime = 0.0f;
+            needle[i].interval = ccRand() % 15 + 15;
+            sceVu0CopyVector(elm->m_pos, sp);
+            sceVu0CopyVector(elm->m_sp, sp);
+            sceVu0CopyVector(elm->m_ep, ep);
+            elm->SetFade(0.0f, 1.0f, 15.0f);
+            elm->SetScaleAnm(0.0f, 1.0f, 15.0f);
+        }
+    }
+    ROOTS_T* roots = m_rootsTbl;
+    float rot = 0.0f;
+
+    // Retail never advances roots, so only the first entry is placed.
+    for (int i = 0; i < 8; i++) {
+        sceVu0CopyVector(roots->pos, m_pos);
+        roots->pos[0] += 100.0f * cosf(rot);
+        roots->pos[1] += 100.0f * sinf(rot);
+        rot += 0.7853982f;
+        if (rot > 3.1415927f) {
+            rot -= 6.2831855f;
+        }
+    }
+}
+ccTreeSummonsElement::~ccTreeSummonsElement()
+{
+    if (m_needleTbl) {
+        delete[] m_needleTbl;
+    }
+    delete m_cmpTree;
+    delete m_anmRoots;
+    m_gpLeaf->pauseFlag = 0;
+    m_gpLeaf->ParticleKill();
+}
 #ifdef NON_MATCHING
 // Grows the tree, then (level 4) fires its needles along curves into the target before fading out.
 void ccTreeSummonsElement::Main()
