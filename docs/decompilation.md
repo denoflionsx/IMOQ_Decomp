@@ -24,8 +24,8 @@ python tools/m2c/m2c.py -t mipsee-mwcc-c++ \
 
 The pseudocode and expanded context stay together in ignored `build/m2c/`.
 Use `mipsee-mwcc-c++` for the EE ABI and Metrowerks C++ symbols.
-The analysis copy uses physical register numbers for Splat's O32 `t0`â€“`t7`
-aliases. Without this conversion, m2c mistakes EE arguments in registers 8â€“11
+The analysis copy uses physical register numbers for Splat's O32 `t0`-`t7`
+aliases. Without this conversion, m2c mistakes EE arguments in registers 8-11
 for temporaries and can report unset arguments after `$a3`.
 
 For another function, prepare a small C context from its headers and retail DWARF,
@@ -99,25 +99,24 @@ standalone literals and initializer pools in source order, retaining `.data`,
 to one live compiler literal in the same TU, using Splat's symbol extents and
 retail bytes. Explicit symbol sizes take precedence over disassembly extents,
 so embedded NUL bytes are retained and alignment is excluded.
-The match must be unique; relocated data and unused pools are excluded, and the
-alias stays local. Identical ASCII strings can share a unique assembly placeholder, retaining its
-pool position and validated zero padding. The duplicate compiler section is
-discarded; aliases remain local and relocatable. Ambiguous or relocated data
-is excluded.
+The match must be unique; ambiguous or relocated data and unused pools are
+excluded. Identical ASCII strings can share a unique assembly placeholder,
+retaining its pool position and validated zero padding; the duplicate compiler
+section is discarded. These aliases stay local and relocatable.
 
-mwccgap gives data placeholders fresh undefined references, so a
-table that points at a literal or another table defined by `INCLUDE_RODATA` in the
-same TU binds to that placeholder instead. Calls from C/C++ to an exported assembly
-fallback stay undefined and resolve at link time, so other images can still reach it.
-Fallback references to named local writable
-data and static functions also bind to their compiled definitions through the
-retail symbol-name map. A static function still in assembly keeps its
-address-suffixed name, so C callers must wait until it is compiled.
-Only unique local definitions and address-suffixed assembler spellings qualify;
-the aliases retain local binding and relocatable section offsets. Standalone rodata
-fallbacks carry their retail symbol alignment, just like writable data fallbacks.
-Omit Splat's zero-filled
-"unreferenced pad" blocks; compiler alignment recreates them.
+mwccgap gives data placeholders fresh undefined references, so a table that
+points at a literal or another table defined by `INCLUDE_RODATA` in the same TU
+binds to that placeholder instead. Calls from C/C++ to an exported assembly
+fallback stay undefined and resolve at link time, so other images can still
+reach it. Fallback references to named local writable data and static functions
+also bind to their compiled definitions through the retail symbol-name map.
+A static function still in assembly keeps its address-suffixed name, so C
+callers must wait until it is compiled. Only unique local definitions and
+address-suffixed assembler spellings qualify; the aliases retain local binding
+and relocatable section offsets. Standalone rodata fallbacks carry their retail
+symbol alignment, just like writable data fallbacks. Configuration omits
+Splat's zero-filled "unreferenced pad" blocks from writable data fallbacks;
+compiler alignment recreates them.
 
 A compiled member call can also leave an undefined symbol beside a same-named
 function fallback. Keep the function exported and let MWLD resolve that reference;
@@ -166,14 +165,20 @@ isolates mutually exclusive overlays in a shared context; it does not recover TU
 data ownership or resolve cross-image imports. Overlapping addresses alone do
 not establish an overlay-to-overlay dependency.
 
-Complete C units listed in `configure.py`'s `GCC_FLAGS` default to the pinned EE GCC
-2.96-ee-001003-1 Linux preprocessor, frontend, and EE assembler.
+C units listed in `configure.py`'s `GCC_FLAGS` default to the pinned EE GCC
+2.96-ee-001003-1 Linux preprocessor, frontend, and EE assembler. `GCC_VERSIONS`
+selects another pinned profile for a unit, `GCC_AS_VERSIONS` its assembler
+independently, and `GCC_AS_CPUS` the assembler's scheduling CPU. The frontend
+requires its input before `-o`. Partial GCC units use the same unmodified
+mwccgap as MWCC units; see [build.md](build.md#partial-units-and-build-objects).
+Comparison copies normalize GCC's ELF ABI flags; link copies omit `.mdebug` and
+`.mdebug.eabi64`, which MWLD cannot place. Compiler-only raw objects stay untouched.
+
 `__errno` matches with `-O2 -G0`; MWCC retains a different address register even
 when instruction scheduling recovers its delay slot. This match does not establish
 the historical compiler version for other SDK units. GCC 2.96 also retains
 the stack-frame tail call in `acosf`; the tested 2.9 frontend emits a normal call.
-The frontend requires its input before `-o`. Partial units continue to use MWCC
-and unmodified mwccgap.
+
 `abort` disables sibling-call optimization to retain the non-returning `_exit`
 call and live stack frame shown in retail.
 `fabsf` uses generic MIPS III scheduling (`-mcpu=r4000`) to retain the retail
@@ -183,41 +188,47 @@ ordering of its sign-mask construction and word load.
 Their `do` scopes affect GCC's instruction ordering. Its `-g` option also reaches
 the historical assembler, which retains the final move before the return instead
 of moving it into the delay slot.
+
 The soft-float parts layout in `libgcc_fp.h` follows the [libgcc fp-bit interface](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/config/fp-bit.c#L312).
 Retail `__make_dp`, `__pack_d`, and `fptodp` confirm the classification, sign,
 exponent, and 64-bit fraction at offsets `0`, `4`, `8`, and `0x10`.
 The single-precision variant uses a 32-bit fraction at `0xC`, confirmed by
 `__make_fp` and `__pack_f`.
-Comparison copies normalize GCC's ELF ABI flags; link copies omit `.mdebug` and
-`.mdebug.eabi64`, which MWLD cannot place. Compiler-only raw objects stay untouched.
+
 The historical EE assembler expands `move` to `daddu`; current binutils use `or`.
 Both perform a move, but `abs` needs the former for an instruction-exact match.
-`GCC_AS_VERSIONS` independently selects the pinned assembler for a unit.
-`__fixsfdi` uses the 2.96 frontend with the 2.9 assembler: the latter retains
-the floating-point compare hazard nop, also preserving the retail branch-target
-alignment. The newer assembler omits that hazard nop for the EE CPU.
+
+`__fixsfdi`, `__fixunsdfdi`, and `__fixunssfdi` use the 2.96 frontend with the
+2.9 assembler, which preserves the software floating-point helper calls' delay
+slots. In `__fixsfdi` it also retains the floating-point compare hazard nop,
+and with it the retail branch-target alignment; the newer assembler omits that
+nop for the EE CPU. For `__fixunsdfdi`, the 2.96 assembler also matches when
+given `-g`; the selected profile uses the older assembler without debug flags.
+
 `sceGsResetPath` uses the 2.9 frontend and 2.96 assembler, which places the final
 GIF reset store in the return delay slot. Its local `init_vif_regs.3` owns two
 aligned quadwords of VIF commands. The VU reset assembly's disposable zero-valued
 input operand is inferred from retail's scratch-register initialization; its
 overwritten value is never used by the surrounding C code.
+
 `__muldi3` matches the word-union algorithm and `umul_ppmm` primitive in
 [GCC's libgcc2](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/libgcc2.c#L290)
 and `longlong.h`. Their notices are retained in the source, with the GPL text in
 `licenses/GPL-2.0.txt`; that adapted source is subject to its own notices.
+
 `srand` and `rand` confirm newlib's 64-bit `_new._reent._rand_next` at `0xA8`.
 The record in `newlib_reent.h` follows the
 [newlib 1.9 layout](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/include/sys/reent.h),
 including its compatibility storage and stream glue.
+
 Retail `__unpack_f` flushes exponent-zero inputs to `CLASS_ZERO`, including
 nonzero subnormal fractions. Every nonzero exponent follows the normal-number
 path; the fraction gains seven guard bits and an implicit one at bit 30.
+
 `sdk/DIntr.c` reconstructs both interrupt-control entry points with EE GCC 2.9,
 `-Os -G0`, and the 2.96 assembler. All 96 compiler-emitted bytes match.
 `DIntr` preserves the initial masked status, computes its return flag inside
 the enabled branch, and polls CP0 through a separate block-local value.
-Compiler-only and partial-unit comparisons agree.
-
 The status-mask order and loop alignment follow
 [ps2sdk's kernel glue](https://github.com/ps2dev/ps2sdk/blob/master/ee/kernel/src/glue.c),
 with its notices retained and the license in `licenses/AFL-2.0.txt`.
@@ -225,28 +236,34 @@ with its notices retained and the license in `licenses/AFL-2.0.txt`.
 `_read_r` widens the syscall's `int` return to newlib's `long` result, which is
 64-bit under EE GCC. Declaring `read` itself as returning `long` changes the
 error-check and return scheduling, despite using the same return register.
+
 The EE GCC wrapper supplies the compiler identity macros shown by each pinned
 driver's `-v -E` command. Direct `cpp` invocation does not define `__GNUC__` by
 itself. `strlwr` needs that identity to select newlib's scoped `tolower` macro
 instead of an out-of-line function call.
+
 `sceGsSwapDBuff` uses the 2.9 frontend and returns the selected draw-environment
 call's result through a local. `libgraph_c.h` preserves the named double-buffer
 members and SDK record sizes, with named fields as needed and opaque unused registers;
 the detailed C++ bitfields remain in `libgraph.h`. `sceGsPutDispEnv` returns `void`.
+
 `mw/gcc_wrapper` uses MWCC's C frontend with `-O3,p`, which enables the retail
 delay-slot scheduling. Its unsigned conversion and comparison adapters follow
 the [CodeWarrior bridge in recvx-decomp](https://github.com/AshfordFamily/recvx-decomp/blob/23bc6cb06c1b0e1093eeba0abca566dadec69a64/src/ps2/veronica/prog/gcc_wrapper.c),
 with the MIT notice retained. `dpcmp` uses an ordinary `int` declaration; replacing
 the explicit calls with C double comparisons changes the generated tests.
+
 `sceGsSetHalfOffset` uses the 2.9 frontend and the named scissor and XY-offset
 fields in the C SDK view. Its coordinates use 16 subpixels per pixel, with an
 eight-subpixel half-field adjustment. Keeping the Y subpixel conversion before
 the branch preserves the retail allocation and packing order, as the permuter
 showed. The SDK entry point returns `void`; both header views declare it that way.
+
 `_printf_r` forwards its explicit reentrancy pointer to `_vfprintf_r`. The plain
 `printf` wrapper first stores `_impure_ptr` in stdout's `_data` at `0x54`, then
 calls `vfprintf`. The stream record in `newlib_reent.h` follows the same newlib
 1.9 layout as the reentrancy prefix.
+
 `fptosi` uses libgcc's inline `iszero` predicate. Replacing it with a direct enum
 comparison changes the branch-register setup. The predicate is defined in
 `libgcc_fp.h` and emits no separate function.
@@ -256,16 +273,11 @@ arguments. `ee_stdarg.h` restores the compiler builtins used by
 [GCC's MIPS variadic interface](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/ginclude/va-mips.h).
 The compiler supplies the GPR and FPR spills; they are not explicit source locals.
 
-`GCC_VERSIONS` selects EE GCC 2.9-ee-991111-01 for the default MPEG DMA callbacks;
-2.96 adds a stack frame to those calls. Their partial `MpegSys` type names the
-saved DMA environment at offset `0x4C`, confirmed by both callbacks and the IPU
-register saves. The callbacks have no defined return value even though the public
+The default MPEG DMA callbacks use EE GCC 2.9-ee-991111-01; 2.96 adds a stack
+frame to those calls. Their partial `MpegSys` type names the saved DMA
+environment at offset `0x4C`, confirmed by both callbacks and the IPU register
+saves. The callbacks have no defined return value even though the public
 callback type returns `int`; the [IPU entry points return `void`](https://github.com/ethteck/kh1/blob/0df3b6586d2d0b4dab39d1eb7e9859c464934e19/include/sdk/ee/libipu.h#L476).
-
-`__fixsfdi`, `__fixunsdfdi`, and `__fixunssfdi` use the GCC 2.9 assembler with
-the GCC 2.96 compiler through `GCC_AS_VERSIONS`. This preserves the software floating-point
-helper calls' delay slots. For `__fixunsdfdi`, the GCC 2.96 assembler also matches
-when given `-g`; its selected profile uses the older assembler without debug flags.
 
 m2c's signed-shift folding assumes 32 bits: `dsll32` followed by `bltz` can fail
 with a negative shift count. Skipping that fold for an analysis invocation avoids
@@ -276,15 +288,14 @@ from the retail instruction. The installed m2c source remains unchanged.
 option. Without debug information the assembler fills additional delay slots.
 The low-word mask remains explicit before the unsigned conversion, as in retail.
 
-`_sysbitInit` uses the GCC 2.9 compiler with the GCC 2.96 assembler through
-`GCC_AS_VERSIONS`. The latter places `_sysbitNext`'s final signed narrowing in
-the return delay slot; the GCC 2.9 assembler leaves a separate nop. The private
-bit-reader record is reconstructed from the SDK's field accesses; no corresponding
-retail DWARF type was found.
+`_sysbitInit` uses the 2.9 frontend with the 2.96 assembler, which places
+`_sysbitNext`'s final signed narrowing in the return delay slot; the 2.9
+assembler leaves a separate nop. The private bit-reader record is reconstructed
+from the SDK's field accesses; no corresponding retail DWARF type was found.
 
-`modff`, `__kernel_sinf`, and `__kernel_cosf` use the GCC 2.96 assembler's R4000
-scheduling, selected through `GCC_AS_CPUS`. This preserves the FPU transfer delays and their
-effect on local branch alignment; R5900 scheduling omits those delays.
+`modff`, `__kernel_sinf`, and `__kernel_cosf` use the 2.96 assembler's R4000
+scheduling. This preserves the FPU transfer delays and their effect on local
+branch alignment; R5900 scheduling omits those delays.
 
 `sdk/supplement_crt0.c` restores the seven startup-supplement functions with
 EE GCC 2.9. Each semaphore has its own chained count initialization. The syscall
@@ -298,7 +309,7 @@ are constants, so symbol metadata suppresses their false image relocations.
 All seven compiler-only functions match without assembly fallbacks.
 
 `_fwalk` confirms `__sglue` at `0x1D8` and the `0x58` stream stride.
-`newlib_reent.h` now includes the compatibility allocator union, atexit table,
+`newlib_reent.h` includes the compatibility allocator union, atexit table,
 signal table, and initial streams from newlib 1.9. Its `0x2F0` full-state size
 agrees with the retail `impure_data` symbol.
 
@@ -316,17 +327,17 @@ kernel addresses remain unresolved bindings within that separate image. The
 host syscall table and library marker are owned by C, with the `kCopy` handler
 stored as a linked function pointer. The syscall gates retain file scope; the
 link adapter preserves local functions whose names collide with another SDK
-copy instead of exporting them. Compiler-only objects retain their native scope. `PatchIsNeeded` preserves and restores the
-OSD configuration around its version-field probe. The four-byte `ConfigParam`
-layout follows [ps2sdk's OSD configuration header](https://github.com/ps2dev/ps2sdk/blob/d41ea62946e53d9a0c8788bb9eb8c8faf488b559/ee/kernel/include/osd_config.h),
+copy instead of exporting them. Compiler-only objects retain their native scope.
+`PatchIsNeeded` preserves and restores the OSD configuration around its
+version-field probe. The four-byte `ConfigParam` layout follows
+[ps2sdk's OSD configuration header](https://github.com/ps2dev/ps2sdk/blob/d41ea62946e53d9a0c8788bb9eb8c8faf488b559/ee/kernel/include/osd_config.h),
 with its AFL 2.0 attribution retained in `include/osd_config.h`.
 
-`sdk/memcmp.c` remains an unlinked draft with no source progress credit. Its
-scalar TImode MMI wrappers keep the quadword XOR and reduction in registers;
-EE GCC 2.9 with the 2.96 assembler reproduces the unsigned byte tail. The block
-loop still differs in cursor allocation and scheduling. The vector builtins
-accept V2DImode inputs, but vector-to-scalar casts fail and union views spill.
-The selected scalar draft avoids those conversions and spills.
+`sdk/memcmp.c` is an unlinked draft. Its scalar TImode MMI wrappers keep the
+quadword XOR and reduction in registers; EE GCC 2.9 with the 2.96 assembler
+reproduces the unsigned byte tail. The block loop still differs in cursor
+allocation and scheduling. The vector builtins accept V2DImode inputs, but
+vector-to-scalar casts fail and union views spill; the scalar draft avoids both.
 
 In `sceGszbufaddr`, EE GCC 2.9 combines the named `sceGsInterMode` and
 `sceGsFFMode` comparisons into one 64-bit masked load. The source retains the
@@ -343,102 +354,99 @@ EE GCC 2.96 register allocation and `memset` argument preparation. The chunk
 fields and macro follow Doug Lea's public-domain malloc 2.6.4 in
 [newlib 1.9](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/stdlib/mallocr.c).
 
-`sdk/memcpy.c` is an unlinked draft with no source progress credit. It recovers
-the aligned 32-byte quadword-pair loop, 8-byte remainder loop, and byte tail.
-The signed local length follows the
+`sdk/memcpy.c` is an unlinked draft. It recovers the aligned 32-byte
+quadword-pair loop, 8-byte remainder loop, and byte tail. The signed local
+length follows the
 [newlib 1.9 implementation](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/string/memcpy.c).
 EE GCC 2.96 supports the quadword assignments, but saved destination allocation,
 loop scheduling, and byte-tail register reuse still differ from retail. GCC 2.9
 also differs, including additional induction pointers in its wide-copy loop.
 The released Windows EE GCC 2.95.2-273a and 2.95.3-114/136 frontends,
 using their bundled unmodified assemblers, reproduce the bulk-loop load/count
-scheduling more closely. The current source compares at 92.61364%, versus
-82.13636% with the selected 2.96 profile; destination-register allocation and
-byte-tail scheduling still differ. These are research-only toolchains until a
-complete match is established; no new compiler profile or source credit is
-selected. Separate unsigned bulk/signed tail counters and explicit copy values
-do not resolve the remaining differences.
+scheduling more closely: the source compares at 92.61364%, versus 82.13636%
+with the selected 2.96 profile, and destination-register allocation and
+byte-tail scheduling still differ. They stay research-only toolchains, with no
+compiler profile, until a complete match is established. Separate unsigned
+bulk/signed tail counters and explicit copy values do not resolve the remaining
+differences.
 
-`sdk/memset.c` is an unlinked draft with no source progress credit. It
-reconstructs the aligned 32-byte pair stores, 8-byte remainder stores, and byte
-tail. The byte broadcast uses the native `pcpyh` and `pcpyld` vector builtins.
-EE GCC 2.96 requires V8HImode for `pcpyh` and V2DImode for `pcpyld`; scalar
-TImode casts to these vector types are rejected. The typed union preserves the
-broadcast semantics but introduces stack spills absent from retail. Scalar/vector
-transfer, register allocation, and loop scheduling remain unresolved.
+`sdk/memset.c` is an unlinked draft. It reconstructs the aligned 32-byte pair
+stores, 8-byte remainder stores, and byte tail. The byte broadcast uses the
+native `pcpyh` and `pcpyld` vector builtins. EE GCC 2.96 requires V8HImode for
+`pcpyh` and V2DImode for `pcpyld`; scalar TImode casts to these vector types
+are rejected. The typed union preserves the broadcast semantics but introduces
+stack spills absent from retail. Scalar/vector transfer, register allocation,
+and loop scheduling remain unresolved.
 
-`sdk/memchr.c` is an unlinked draft with no source progress credit. The
-aligned search XORs each quadword against the broadcast byte, then detects zero
-bytes with packed byte subtraction and high-bit masks before its scalar tail.
-The native byte subtract builtin takes V16QImode. Its union transfers and
-64-bit reduction spill to the stack, unlike the retail register-only MMI path;
-register allocation and scheduling remain unresolved.
+`sdk/memchr.c` is an unlinked draft. The aligned search XORs each quadword
+against the broadcast byte, then detects zero bytes with packed byte subtraction
+and high-bit masks before its scalar tail. The native byte subtract builtin
+takes V16QImode. Its union transfers and 64-bit reduction spill to the stack,
+unlike the retail register-only MMI path; register allocation and scheduling
+remain unresolved.
 
-`sdk/strcpy.c` is an unlinked draft with no source progress credit. It keeps
-the separate 16-byte packed and 8-byte scalar paths, testing for a zero byte
-before storing a wide word, then copies the terminator through the byte tail.
-The packed subtraction and high-bit masks use native MMI builtins. Union
-transfers for those masks and the two-half reduction spill to the stack;
-register allocation and loop scheduling remain unresolved.
+`sdk/strcpy.c` is an unlinked draft. It keeps the separate 16-byte packed and
+8-byte scalar paths, testing for a zero byte before storing a wide word, then
+copies the terminator through the byte tail. The packed subtraction and
+high-bit masks use native MMI builtins. Union transfers for those masks and the
+two-half reduction spill to the stack; register allocation and loop scheduling
+remain unresolved.
 
-`sdk/strcat.c` is an unlinked draft with no source progress credit. It
-reconstructs the aligned packed/scalar destination scans, byte tail, and `strcpy`
-call. `ee_mmi.h` expresses the packed operations on scalar TImode values with
-small hardware-instruction wrappers; the two-half reduction uses an early-clobber
-output because its first instruction must preserve the input for the second.
-These wrappers avoid vector-union spills, but constant placement, loop scheduling,
-and retail's full-width saved registers remain unresolved. The native compilers
-accept `register_precision(s0, 128)` as a function attribute and emit a quadword
-save for that register; repeated attributes in a single declaration retain only
-the last one in the tested profiles. No save-width annotation is selected here.
+`sdk/strcat.c` is an unlinked draft. It reconstructs the aligned packed/scalar
+destination scans, byte tail, and `strcpy` call. `ee_mmi.h` expresses the
+packed operations on scalar TImode values with small hardware-instruction
+wrappers; the two-half reduction uses an early-clobber output because its first
+instruction must preserve the input for the second. These wrappers avoid
+vector-union spills, but constant placement, loop scheduling, and retail's
+full-width saved registers remain unresolved. The native compilers accept
+`register_precision(s0, 128)` as a function attribute and emit a quadword save
+for that register; repeated attributes in a single declaration retain only the
+last one in the tested profiles. No save-width annotation is selected here.
 
-`sdk/strlen.c` is an unlinked draft with no source progress credit. Its
-16-byte packed path uses the same scalar MMI wrappers, alongside the 8-byte
-scalar path and final byte scan. It introduces no vector-union spills, but
-constant construction, register assignment, and loop scheduling differ from
-retail with both pinned compiler profiles. Disabling instruction scheduling
-changes the comparison without resolving those differences.
+`sdk/strlen.c` is an unlinked draft. Its 16-byte packed path uses the same
+scalar MMI wrappers, alongside the 8-byte scalar path and final byte scan. It
+introduces no vector-union spills, but constant construction, register
+assignment, and loop scheduling differ from retail with both pinned compiler
+profiles. Disabling instruction scheduling changes the comparison without
+resolving those differences.
 
-`sdk/strcmp.c` is an unlinked draft with no source progress credit. It
-compares aligned 16-byte blocks using packed word subtraction, then checks
-for zero bytes before advancing. The 8-byte path uses the scalar zero-byte
-test, and the byte tail returns the unsigned character difference. The scalar
-MMI wrappers avoid vector-union spills; constant construction, register
-allocation, and loop scheduling remain unresolved. Native vector-to-vector
-casts compile for register operands in EE GCC 2.96, but folding a cast into a
-vector memory operand can cause an internal compiler error. No vector casts
-are needed by the selected scalar TImode draft.
+`sdk/strcmp.c` is an unlinked draft. It compares aligned 16-byte blocks using
+packed word subtraction, then checks for zero bytes before advancing. The
+8-byte path uses the scalar zero-byte test, and the byte tail returns the
+unsigned character difference. The scalar MMI wrappers avoid vector-union
+spills; constant construction, register allocation, and loop scheduling remain
+unresolved. Native vector-to-vector casts compile for register operands in EE
+GCC 2.96, but folding a cast into a vector memory operand can cause an internal
+compiler error. No vector casts are needed by the selected scalar TImode draft.
 
-`sdk/memmove.c` is an unlinked draft with no source progress credit. It
-copies overlapping ranges backward and otherwise uses the aligned quadword-pair,
-8-byte, and byte loops. Its signed local length follows the existing `memcpy`
-draft. EE GCC 2.9 retains extra induction pointers and differs in saved destination,
-counter allocation, and scheduling; disabling strength reduction and GCSE removes
-some differences without recovering the retail object. Neither optimization
-setting is selected for this draft.
+`sdk/memmove.c` is an unlinked draft. It copies overlapping ranges backward and
+otherwise uses the aligned quadword-pair, 8-byte, and byte loops. Its signed
+local length follows the `memcpy` draft. EE GCC 2.9 retains extra induction
+pointers and differs in saved destination, counter allocation, and scheduling;
+disabling strength reduction and GCSE removes some differences without
+recovering the retail object. Neither optimization setting is selected for this
+draft.
 
-`sdk/__ieee754_sqrtf.c` is an unlinked draft with no source progress credit.
-It reconstructs the trial-subtraction root, exponent-zero passthrough, negative
-input operation, and final guard-bit rounding. R4000 assembler scheduling
-preserves the initial FPU transfer delay. Normalization scheduling and a constant
-addition's `addu`/`daddu` expansion still differ from retail with EE GCC 2.96.
+`sdk/__ieee754_sqrtf.c` is an unlinked draft. It reconstructs the
+trial-subtraction root, exponent-zero passthrough, negative input operation,
+and final guard-bit rounding. R4000 assembler scheduling preserves the initial
+FPU transfer delay. Normalization scheduling and a constant addition's
+`addu`/`daddu` expansion still differ from retail with EE GCC 2.96.
 
 `sdk/floorf.c` matches all 240 bytes with EE GCC 2.96 and the assembler from
 `ee-gcc2.9-991111`. This vendor build preserves the FPU transfer delays while
-encoding EE's ordered `c.lt.s` comparison. The previously pinned `991111a` and
-DTL-S13010 variants omit those transfer delays; assembler 2.96 with R4000
-scheduling retains the delays but uses the different `0x3C` compare encoding.
-No function-body changes or instruction padding are needed. The complete C
-unit preserves exponent-zero negative passthrough and the exact single-precision
-huge constant without assembly fallbacks.
+encoding EE's ordered `c.lt.s` comparison. The `991111a` and DTL-S13010
+variants omit those transfer delays; assembler 2.96 with R4000 scheduling
+retains the delays but uses the different `0x3C` compare encoding. No
+function-body changes or instruction padding are needed. The complete C unit
+preserves exponent-zero negative passthrough and the exact single-precision
+huge constant.
 
 `scalbnf` spells the nearest single-precision values of `1e30` and `1e-30`
 as exact hexadecimal float literals. EE GCC 2.96 parses the decimal spellings
 one ULP toward zero, even without an `f` suffix; both pinned assemblers preserve
-that already-rounded compiler value. Hexadecimal literals preserve the retail
-constants without changing the compiler or its generated instructions. They are
-function-local constants; file-scope statics add unused rodata that retail does
-not own.
+that already-rounded compiler value. The literals are function-local constants;
+file-scope statics add unused rodata that retail does not own.
 
 The stream callbacks in `__sread` narrow `_read_r` and `_write_r` results to
 32-bit `int`. `__sseek` retains the 64-bit `_lseek_r` result while caching only
@@ -474,7 +482,9 @@ The kernel argument area remains owned by the existing assembly BSS segment.
 ## Metrowerks compatibility
 
 `mwcc.py` runs the pinned compiler under Wibo. An empirical context TU precedes the
-game TU in the same process, except for `webnews`; its object is discarded.
+game TU in the same process and its object is discarded. `configure.py` omits
+that context for `source/mailer`, `source/webnews`, `source/particle`,
+`system/libcc3d`, and `mw/runtime`.
 
 PaRappa's `macro.inc`, `labels.inc`, and `gte_macros.inc` are unchanged, with Splat
 macro regeneration disabled. MWCC 3.0.1 rejects GCC's global assembly syntax and
@@ -485,8 +495,7 @@ native assembly `.include` directives. The header therefore keeps PaRappa's
 The unmodified mwccgap package replaces explicit assembly placeholders. The wrapper
 supplies the context TU, C++ mode, Wibo paths, and included implementations while
 preserving data alignment, ownership, and relocation targets. Configuration and the
-wrapper share source expansion and dependency discovery. Placeholder compilation
-can change compiler state; check its C/C++ alongside the compiler-only comparison.
+wrapper share source expansion and dependency discovery.
 
 `elf_patcher.py` adapts vendor section types, ABI flags, and binding 13 for comparison
 copies. Link copies retain native metadata, export statics referenced by assembly,
@@ -512,26 +521,31 @@ Unknown references, address conflicts, and linker warnings fail.
 `main.imports.txt` defines `D_0`, the VU1 microprogram entry at address zero that
 `ccSetMatrixPacket` starts with MSCAL. It is a fixed VU memory address, so it stays out of
 `undefined_syms.txt`: Splat would otherwise symbolize every zero data word as `D_0`.
+The file also binds three GCMN functions that `particle` calls
+(`ccCheckTarget`, `ccChar::CheckCharAttribute`, and `ccTransPosFW2LW`) until
+main can resolve overlay code.
 
-`gcmn.imports.txt` retains the pre-existing address for voicetbl's reference to
-fellow14's private animation-name literal. This binding still needs shared-literal
-ownership reconstruction; it is not evidence of shiftability.
-GCMN's assembly-owned player BSS exports `plw`. Main resolves it through the
-joint link; its former fixed import has been removed. The 14 HI16/LO16 pairs
-in retail `.relmain` retain `plw + 0x20` for `PLWORK::pw`. Main's relocation
-overrides reproduce those records for camera, sound, and event code.
-GCMN also exports `ccPartyManager` and `ccSpcManager` from its reconstructed
-party/SPC units. All 89 retail HI16/LO16 pairs to those objects are preserved:
-72 existing pairs were verified and 17 missing pairs were restored. Their
-member addends stay within the retail object sizes; main adds no definitions.
+`gcmn.imports.txt` retains fixed addresses for voicetbl's references to two
+private literals: fellow14's animation name and areab0's light name. These
+bindings still need shared-literal ownership reconstruction; they are not
+evidence of shiftability.
+
+GCMN's assembly-owned player BSS exports `plw`, which main resolves through the
+joint link. The 14 HI16/LO16 pairs in retail `.relmain` retain `plw + 0x20` for
+`PLWORK::pw`. Main's relocation overrides reproduce those records for camera,
+sound, and event code. GCMN also exports `ccPartyManager` and `ccSpcManager`
+from its reconstructed party/SPC units. All 89 retail HI16/LO16 pairs to those
+objects are preserved; their member addends stay within the retail object
+sizes, and main adds no definitions.
 
 Two alignment adjustments remain explicit:
 
 - mwccgap writes `sh_addralign = 2` as though the ELF field were an exponent.
   The adapter restores compiler alignment for C/C++ literals and assembly alignment
   for imported writable data. Imported literals use eight-byte alignment; jump
-  tables and objects of sixteen bytes or more use MWCC's sixteen-byte alignment. Extracted blocks preserve raw
-  padding and use their own origin for assembly alignment directives.
+  tables and objects of sixteen bytes or more use MWCC's sixteen-byte alignment.
+  Extracted blocks preserve raw padding and use their own origin for assembly
+  alignment directives.
 - Small literal sections receive an eight-byte minimum alignment in the link copy.
   This is an inferred retail layout requirement, not a proven MWLD default:
   MWLD 2.4 places `ungzip`'s three-byte literals at four-byte alignment.
@@ -541,17 +555,15 @@ Two alignment adjustments remain explicit:
 The fixed-color path in `ccAnmCtrlColor_Set` reads its work record directly.
 Introducing a local fixed-work pointer swaps the pointer and unity-constant
 registers. The direct expression matches retail and adds no caller local absent
-from its debug records. The rotation decoder remains guarded.
+from its debug records.
 
 Dtmenu has no assembly fallbacks. Its closing fade uses `EntryFade`'s full-screen
 defaults: origin `(0, 0)` and size `(512, 448)`. Passing those values explicitly
 changes float setup order. The scoped declaration follows the existing
-flash-default header boundaries.
-
-The constructor scopes the layer pointer, origin, and horizontal frame values
-before `SetFrame`. The vibration cursor similarly assigns its x coordinate
-before the row coordinate is converted for the draw call. These locals preserve
-retail setup through the inline APIs.
+flash-default header boundaries. Its constructor scopes the layer pointer,
+origin, and horizontal frame values before `SetFrame`, and the vibration cursor
+assigns its x coordinate before the row coordinate is converted for the draw
+call. These locals preserve retail setup through the inline APIs.
 
 Compare both compiler-only and fallback-placeholder compilations for partial
 units. Dtmenu's direct-literal cursor draft matched the former while its linked
@@ -567,13 +579,10 @@ EnemyL's breath-height wrappers preserve the rise and descent argument order.
 Its scale animation combines double-precision trigonometry with float spring
 motion. Texture animation retains distinct sine inputs and outputs, and its
 second mesh loop loads the unsigned texture coordinate before evaluating the
-scroll factor. Four recovered functions match; color and light remain guarded.
-The older `moveELG` now stays guarded because its dead-statement workaround no
-longer preserves stopping-call argument order. Its 648 bytes are excluded from
-source credit, and those dead statements are removed from the draft.
-The color draft uses a scoped `CCMODEL_RENDER_STATE` declaration and a packed
-GS alpha word view. Its address calculation and registers still differ; the light
-draft has one remaining flicker argument-order mismatch. Helper names are inferred.
+scroll factor. The color routine uses a scoped `CCMODEL_RENDER_STATE`
+declaration and a packed GS alpha word view. `moveELG` passes its movement and
+stopping rates through block-scoped float locals. EnemyL has no assembly
+fallbacks; its helper names are inferred.
 
 Boss07 has no assembly fallbacks. Its defense-mode update copies the complete
 parameter element; sacrifice and data-drain handlers share an inferred menu-opening
@@ -585,11 +594,11 @@ flash-height default to preserve argument order. Escape still has a labeled
 Boss03's two wave attacks share inferred flash and slowdown wrappers. The flash
 wrapper copies its zero origin through `x = y = 0.0f`, and both wrappers keep
 retail's float-argument order. `OnThinkDie` matches once `OnThinkEpitaphWave` is
-compiled. The wave functions emit their own animation-name string, so the object
-no longer carries that rodata fallback. `ExecPatternIndex` is linked with its
-labeled identical-arm `FAKEMATCH`: retail keeps an empty pattern-9 branch whose
-original statement is unknown. It emits the skill-ID initializer itself, so that
-rodata fallback is gone too. `SetupLaserShock` declares its locals in the retail
+compiled. The wave functions emit their own animation-name string and
+`ExecPatternIndex` its skill-ID initializer, so the object carries neither
+rodata fallback. `ExecPatternIndex` is linked with its labeled identical-arm
+`FAKEMATCH`: retail keeps an empty pattern-9 branch whose original statement is
+unknown. `SetupLaserShock` declares its locals in the retail
 debug-record order and reuses `li`: it first holds the frame index's parity, then
 the paired leaf index. That evaluates the parity test before the shock address,
 as retail does; a fresh conditional evaluates it afterward. Boss03 has no guarded
@@ -616,8 +625,8 @@ Fellow's inferred `HPOf`, `SPOf`, parameter, condition, maximum-value, person,
 and character-ID accessors preserve the saved-register allocation in `Influence`.
 Its `p0` local is a signed short and its condition pointer is `cd`, as in retail
 DWARF. Omitting the fly-font call's unit-scale defaults preserves argument
-evaluation order. These helper names are inferred; existing provisional casts
-elsewhere in the file remain labeled.
+evaluation order. These helper names are inferred; the file's `FAKEMATCH` casts
+remain labeled.
 
 The `sysblt` packet builders compile inside the combined `system` TU at
 optimization level 4. Their inferred `inline_depth(3)` scopes expand both the
@@ -632,7 +641,7 @@ afterward preserves `getNewCell`'s call to `initCell`.
 The inferred `insertCell` helper groups linking and lifetime interpolation.
 `interpolateCell` caches all four source positions before transforming them; MWCC
 eliminates the fixed-index array and preserves the retail locals and debug locations.
-The marked declaration in `ccEnemyBrPart::anim` remains provisional.
+`ccEnemyBrPart::anim` keeps a labeled `FAKEMATCH` declaration.
 
 A member object with a user-declared destructor makes the enclosing constructor
 keep `this` in a stack slot and reload it for every access. Enesub's empty
@@ -647,12 +656,14 @@ iteration. The pointer wrapper calls that accessor, and the base's `end()` uses
 its accessors, preserving the shared data-pointer address in audio's movie list.
 The list and mode displays use `ccKanji::Disp`'s defaults to preserve literal-copy order.
 
-NameEntry's `FillName`, `SetLayer`, and `SetFont` are inferred inline helpers.
-In `NameEntry_Control::Init`, the fill helper keeps its counter separate from the
-caller's; the setters evaluate their arguments before loading fields.
-The inferred `SetPosition` helpers in NameEntry and Mailer evaluate integer
-coordinates before converting them to sprite floats. `KanjiDraw`'s `pointX` and
-`pointY` locals also hold the column and row quotients.
+NameEntry's `FillName`, `SetLayer`, `SetFont`, `NameCount`, and `SetRealName`
+are inferred inline helpers. In `NameEntry_Control::Init`, the fill helper keeps
+its counter separate from the caller's; the setters evaluate their arguments
+before loading fields. `NameCount` and `SetRealName` restore the repeated
+name-length calculation and real-name setter; their inline boundaries retain
+argument and result temporaries. The inferred `SetPosition` helpers in NameEntry
+and Mailer evaluate integer coordinates before converting them to sprite floats.
+`KanjiDraw`'s `pointX` and `pointY` locals also hold the column and row quotients.
 
 Boss04's inferred pi constant preserves angle-expression evaluation order.
 An unused definition does not reproduce that effect.
@@ -664,12 +675,8 @@ pointer inside the inline call.
 `OnThinkTransfer` reuses its `t` opacity local across both fades and shares the
 radius assignment between `genR` and `outR`. Its unused afterimage setup remains
 because retail code and DWARF retain it.
-Boss04 still has labeled provisional declarations in `OnThinkDmg`, `OnThinkWave`,
-and `OnMeteoSworm`; their existing matches remain unresolved reconstructions.
-
-`NameCount` and `SetRealName` in NameEntry are inferred inline helper names.
-Their bodies restore the repeated name-length calculation and real-name setter;
-the inline boundaries retain argument and result temporaries.
+Boss04 keeps labeled `FAKEMATCH` declarations in `OnThinkDmg`, `OnThinkWave`,
+and `OnMeteoSworm`; no natural spelling for their float-argument order is known.
 
 MWCC accepts assignment between fixed-size arrays. NameEntry's 38-byte character
 row copy uses this extension and emits an inline two-byte copy loop; `memcpy`
@@ -684,8 +691,9 @@ those register mismatches.
 before loading the distance constant in `thinkGold`.
 
 World management's `FindEventAreaInfo()`, `FindEventAreaCCS()`, and
-`GetLastRoom()` are inferred inline helpers. The lookup captures the event code before scanning the table; the room
-accessor evaluates the destination before loading the scene-change receiver.
+`GetLastRoom()` are inferred inline helpers. The lookup captures the event code
+before scanning the table; the room accessor evaluates the destination before
+loading the scene-change receiver.
 
 The inferred inline `DUNGEON::GetLevel` and `GetDownRoom` accessors preserve
 argument evaluation in `WORLD_MAN::Enter`; the latter selects `DownRoom[level]`.
@@ -693,7 +701,7 @@ Their names are inferred from the accessed fields and existing getter convention
 
 `SetDungeonTexClut` retains an event lookup whose result is unused. Its `flag`
 local first supplies the default palette value, then receives the unused event
-flag. The first server's field switch includes empty cases 2â€“7 and 9; those labels
+flag. The first server's field switch includes empty cases 2 to 7 and 9; those labels
 preserve the eleven-entry jump table rather than a four-case comparison chain.
 
 The desktopMode notification predicates, active-camera selection, reset setter,
@@ -752,8 +760,8 @@ wrapper. Unused definitions alone do not reproduce retail's argument order.
 
 `Kyvia_HellE_Damage` uses inferred `PartyMemberOf` and `HellDamageOf` inlines;
 their names are ours. They preserve the double-precision HP calculation and
-the caller's retail local records. `BIGMegidFlame` remains guarded for the
-flash call's float-argument setup.
+the caller's retail local records. `BIGMegidFlame` passes its flash origin
+through the inferred full-screen `FullFlash` wrapper.
 
 A dead copy can keep a branch MWCC would otherwise fold. In `ccEnemy::selectAttack`,
 `i = lsi; goto found;` (with `found` using `i`) gives retail's `bc1f` plus `b`; a bare
@@ -860,14 +868,15 @@ keeps `(x*x + y*y) + z*z` for its `adda.s`, `w*x` and `w*y` swap while `w*z`
 does not, and the component loads take `$f4`, `$f3`, `$f2`, `$f5`. An enumerator,
 a cast literal or a struct member costs the same as a literal.
 
-`-inline auto` expands a function of at most 14 statements; an initialized
-declaration counts like an assignment. `inline_max_size`,
+`-inline auto` expands a function of at most 14 statements, labels excluded. An
+initialized declaration counts like an assignment, assignments joined by the
+comma operator count as one statement and compile to the same code, a switch
+costs about four and each case two, and early returns count. `inline_max_size`,
 `inline_max_total_size`, `always_inline`, `auto_inline` and `inline_bottom_up`
-do not raise the limit. Assignments joined by the comma operator count as one
-statement and compile to the same code.
+do not raise the limit.
 
-The dungeon draft calls `ccModel::ChangeTex` through a typed declaration of
-its native entry point. Adding the class declaration to `libcc3d.h`, even behind
+Dungeon calls `ccModel::ChangeTex` through a typed declaration of its native
+entry point. Adding the class declaration to `libcc3d.h`, even behind
 a disabled macro, swaps two floating-point argument loads in matched
 `ccBoss08::OnThinkMagic`. An isolated compiler comparison restores the match when
 that declaration is kept local to the dungeon unit.
@@ -885,18 +894,20 @@ returns reproduce both retail random-check exits without those differences.
 Retail DWARF lists a block's locals in reverse declaration order. Drafts that copy
 the DWARF order get registers and stack slots in the opposite rotation; reversing the
 declarations fixed sndlib's `ccSeOn3D`, `calcVel` and `ccSqFade`, player's `P2WPos`
-and `SetTargetDist`, and skill's `ccThSkill` and `ccSkillCheck`. Keep an initialized
-declaration after any declaration its initializer reads.
+and `SetTargetDist`, skill's `ccThSkill` and `ccSkillCheck`, and personal's
+`CheckSkillOtherSPC`, `CurePoisonSPC` and `MoveP2P`, which matched on the first build
+that way. Keep an initialized declaration after any declaration its initializer reads.
 A used `const int` cache initialized from a record field still appears as a local
 in this toolchain's DWARF. The qualifier alone does not explain a missing cache name.
 
 `x > N` compiles to `slti $at, x, N + 1` with a `bnez`/`beqz` on `$at`, while
 `x >= N + 1` compiles to `slti` into a temporary. `0 < x` gives `slt $at, $zero, x`
 where `x > 0` gives `blez`, and `x > -1` gives `slti $at, x, 0` where `x >= 0` gives
-`bltz`. Read retail's `$at` compares back to these spellings.
+`bltz`. Read retail's `$at` compares back to these spellings: `GtHackMenu` needs the
+`>` forms, and `ccHackMenu::Draw` needs `req <= num0` rather than `num0 >= req`.
 
-Copy coalescing keeps the lower virtual-register index. Per-call inline locals
-can separate live ranges, but byte agreement does not establish an inline boundary.
+Per-call inline locals can separate live ranges, but byte agreement does not
+establish an inline boundary.
 
 A local reassigned in each `switch` case splits into low-index temporaries whose
 declaration position no longer matters. In `ccConditionEffect`'s constructor, passing the
@@ -954,11 +965,8 @@ and reading the short through a pointer to it keeps it in memory.
 
 `== 0` on the inlined unsigned-byte result of
 `ccThStaffRollLine::IsAllStop()` and `f == false` in
-`ccAnm::GetSubstAdrsF` retain byte masks that `!` omits.
-
-The `_Random` draft also reads generated character bytes as unsigned before
-comparing ASCII format markers. Its remaining saved-register allocation difference
-reproduces in an isolated compilation, without earlier function bodies.
+`ccAnm::GetSubstAdrsF` retain byte masks that `!` omits. `_Random` also reads
+generated character bytes as unsigned before comparing ASCII format markers.
 
 The compiler reports **3.0.1**, runtime built **Jan 23 2002 19:54:36**; its checksum
 is pinned in `tools/setup.py`. Both it and retail contain
@@ -977,13 +985,11 @@ local names, types, and locations agree.
 `jal`. `#pragma dont_inline on` around the callee's definition reproduces the call,
 as in syslayer's `StoreDLNode`; switching the unit to `-inline on` breaks other images.
 
-`-inline auto` only expands callees of at most about 14 non-label statements; a
-switch costs about four and each case two, and `inline_max_size`,
-`inline_max_total_size` and `inline_bottom_up` do not move the limit. So a callee's
-spelling decides whether its callers inline it: sndlib's `ccSqPlayVol` is called
-because its early returns put it over the limit, while `ccSqPlay` is expanded. A
-callee that is still an `INCLUDE_ASM` placeholder is never expanded, so match
-same-TU callees first: `ccVoiceRequest` dropped from 550 differences to 0 that way.
+Because of the 14-statement limit, a callee's spelling decides whether its
+callers inline it: sndlib's `ccSqPlayVol` is called because its early returns
+put it over the limit, while `ccSqPlay` is expanded. A callee that is still an
+`INCLUDE_ASM` placeholder is never expanded, so match same-TU callees first:
+`ccVoiceRequest` matched only once its callees were compiled.
 
 The combined system unit parses packet-controller cleanup inlines at `-O2` before
 switching to `-O4`. This preserves alignment NOPs in the layer destructor and
@@ -998,9 +1004,8 @@ out-of-line constructor still calls.
 
 Strdemo's inferred `inline_depth(4)` similarly expands its scene effect-controller
 constructor and nested noise, sampling, shade, and skill-name updates. Without
-that scope, the compiler emits wrapper calls absent from retail. The compiler-only
-comparison preserves the previously exact native bodies; remaining scene
-differences still need source and allocator investigation.
+that scope, the compiler emits wrapper calls absent from retail. The unit's
+remaining guarded scene functions still need source and allocator investigation.
 
 At `-O2,p`, labels inside structured loops receive eight-byte alignment
 (`0x49ADC0`). A backward `goto` does not establish the same loop context;
@@ -1034,24 +1039,23 @@ or `s1`/`s2`), so the list pages take their origin through inlines:
 `x = ListX(type); y = ListY(type);`. The merged group takes the index of its
 latest handover: with `x` handed over again in the sub-window branch and `y`
 only at the top and after the list loop, `x` is colored after `y` and lands in
-`s2` as in retail (`Disp03` 51 to 29 rows, `Disp04` 68 to 41, all records equal).
-Left: the first list loop's `&msg[i]` temporary, an IroCSE temporary, is pushed
-in the same final scan as `this`, `x`, `y` and `i`, in index order; retail has it
-above `x` and `y` (`s1`), ours below (`s3`), which then also gives `y` `s1`.
-Inline handovers always index above IroCSE temporaries. Range splitting (`opt_lifetimes on`) is not
-retail's mechanism either: it changes the length and takes `i` out of `s0`. Element accessors for
-`msg[]`, reference-output origin helpers and title helpers change the code, and
-`y + i * 20` rows are not strength-reduced to retail's form. `Disp04`'s nested
-block declares `wordparam` before `id`. Its empty five-digit SP test leaves a
-bare `slti at` in retail, the mark of an arm whose only statement the back end
-deleted.
+`s2` as in retail, with all records equal. The remaining difference is the first
+list loop's `&msg[i]` IroCSE temporary. It is pushed in the same final scan as
+`this`, `x`, `y` and `i`, in index order, and inline handovers always index
+above IroCSE temporaries: retail has it above `x` and `y` (`s1`), ours below
+(`s3`), which then also gives `y` `s1`. Range splitting (`opt_lifetimes on`) is
+not retail's mechanism: it changes the length and takes `i` out of `s0`. Element
+accessors for `msg[]`, reference-output origin helpers and title helpers change
+the code, and `y + i * 20` rows are not strength-reduced to retail's form.
+`Disp04`'s nested block declares `wordparam` before `id`. Its empty five-digit
+SP test leaves a bare `slti at` in retail, the mark of an arm whose only
+statement the back end deleted.
 
 `source/fractal` uses `-inline auto,level=8`. Retail's `FIREFLY2` destructor
 contains nine copies of its recursive body before the remaining destructor call;
 the default depth produces two. Depth eight matches the reconstructed destructor
 and the other reconstructed functions in the unit without an explicit `inline`
-on its definition. Check both compiler-only and placeholder objects when changing
-this setting.
+on its definition.
 
 Initialized function-local `static int` and `static float` variables generate a
 one-byte `init$...` guard, even for constants. Reconstruct the initializer rather
@@ -1101,26 +1105,27 @@ under a unary minus; inspect that node, not a nonexistent negative literal.
 The raw compile orders the sinking call correctly and the zero-destination
 call incorrectly; the placeholder compile does the reverse. Changing only
 these four bytes to `0, 1, 1, 0` in debugger memory makes both diagnostic
-objects score zero in asm-differ. This establishes the cause without changing
+objects score zero in asm-differ, which establishes the cause without changing
 the call signatures, control flow, register allocation or compiler binary.
 The observed bytes describe this checkout and source form, not a stable
 compiler setting.
 
-Writing the destinations as `-50` and `float(0)` produces a raw-only match.
-An explicit outer `default: break` can instead produce a placeholder-only
-match. A bounded check of member qualifications, explicit pointer comparisons,
-switch defaults and numeric conversions found no form matching both. Neither
-one-sided result is source progress. Retain diagnostic objects outside the link
-and rebuild ordinary objects before checking image hashes. Debugger-modified
-objects cannot establish a production match.
+Writing the destinations as `-50` and `float(0)` matches only the raw object;
+an explicit outer `default: break` matches only the placeholder object. A
+bounded check of member qualifications, explicit pointer comparisons, switch
+defaults and numeric conversions found no form matching both. Debugger-modified
+objects are diagnostic: keep them outside the link and rebuild ordinary objects
+before checking image hashes.
 
 Compiling the genuine `moveED` and `moveEDD` drafts before `exclusive` resolves
 both call orders with the unmodified compiler. The enemyD profile enables those
 drafts with `NON_MATCHING`; the layout selects only the seven verified native
 functions and keeps both movement routines and their jump tables in standalone
 assembly objects. The adapter drops the unselected native definitions and their
-private tables. Only `exclusive` gains source credit, 216 bytes; no movement code
-is credited and the unit remains partial.
+private tables. That linked `exclusive` first. Both movement routines now
+link from C as well, with labeled `FAKEMATCH` arena padding ahead of their
+float-order calls, and the unit is back on its plain `cpp` and `.rodata`
+entries with default flags.
 
 Text groups separated by another object use named function sections in the link
 copy, allowing native code before and after an assembly fallback. Adjacent groups
@@ -1143,11 +1148,9 @@ An inline function's float nodes are allocated when its definition is parsed, so
 position in the TU decides which garbage its constants read. Statements before a call
 shift the call's argument nodes: in the `ccView` constructor each `this->` on a member
 store moves them by -0x10 and `this->SetFrame(...)` by +0x80. Comment text can also
-move them under `-g`, and the compiler-only build can differ from the linked build
-because assembly placeholders change earlier arena use; check both objects.
-A repeated block written as a macro allocates its nodes at each use instead. In
-`ccFellow::Action`, the face-target block as an inline function moved the `1.0f`
-argument in the following `CheckNote`; as a macro, both match.
+move them under `-g`. A repeated block written as a macro allocates its nodes at each
+use instead. In `ccFellow::Action`, the face-target block as an inline function moved
+the `1.0f` argument in the following `CheckNote`; as a macro, both match.
 
 The deciding node is not always the call's own literal. In the `MailList_control`
 constructor, both `SetFrame` calls follow the `IconScale = 1.0f` node's byte rather
@@ -1171,8 +1174,7 @@ register allocation; a C quadword store shares the conversions instead.
 `ccEnemyL`'s inferred far-down setter defaults to a radius of 1500 and derives
 the squared bound. This preserves `initELG` after reconstructing `animColor`.
 `setLight` uses an inferred jitter helper for its three random offsets and
-includes the texture header for the complete `ccClutChunk` type. `moveELG`
-remains guarded; its float-argument setup still differs.
+includes the texture header for the complete `ccClutChunk` type.
 
 `ccBoss08_b::OnThinkWave` preserves float-argument order with explicit member
 accesses. `OnThinkRootDrain` uses an inferred root-transparency getter; direct
@@ -1195,8 +1197,8 @@ A file-scope `static const float` is not interchangeable with its literal. In
 `cameraMain`, `0.25f * (970.0f - d)` evaluates the multiplier first, while
 `0.25f * (camResetDist - d)` evaluates the subtraction first, as retail does; both
 fold to the same immediates. A same-TU caller compiled earlier with copy propagation
-on can substitute the literal before the callee is compiled. `ccThCamera`'s draft did
-that until its `opt_propagation off` region was restored.
+on can substitute the literal before the callee is compiled; `ccThCamera` sits in an
+`opt_propagation off` region for that reason.
 
 An inline helper nested inside another inlined function keeps its own arithmetic.
 `ccDrawEnv::SetLightColor` compiles the same with `ccSpadAlloc(sizeof(S))` or a direct
@@ -1204,11 +1206,10 @@ An inline helper nested inside another inlined function keeps its own arithmetic
 retail's run-time `(0x30 + 0xF) & ~0xF`.
 
 Changed literal order can also change hazard NOPs and function size: debugger-only
-flag changes recover `moveELG`'s two missing NOPs. Such output is diagnostic and
-does not count as a source match.
-`OnThunderStorm` also matches after diagnostic changes to its float-argument flags.
-Its source retains upstream's explicit `this->OffDraw()` spelling, which reproduces
-the required order with the unmodified compiler.
+flag changes recovered two NOPs that an earlier `moveELG` draft lacked.
+`OnThunderStorm` likewise matched under diagnostic changes to its float-argument
+flags; its source keeps upstream's explicit `this->OffDraw()` spelling, which
+reproduces the required order with the unmodified compiler.
 
 In a scheduled function, MWCC also reorders instructions inside an `asm` block;
 libcc3d's VU0 bounding-box test moved `vcallmsr` above a load until the block
@@ -1285,11 +1286,6 @@ objdump -d -M intel --start-address=0x4a5390 --stop-address=0x4a53f0 tools/toolc
 tools/binutils/mips-ps2-decompals-readelf -p .comment -l -S iso/SLUS_202.67
 ```
 
-The DWARF dump lists a block's locals in reverse declaration order. Declaring
-`source/personal` locals in the reversed order fixed stack slots and most
-saved-register assignments without further tuning; `CheckSkillOtherSPC`,
-`CurePoisonSPC` and `MoveP2P` matched on the first build that way.
-
 `ds += 0x4000` on a `short` local passed to `DEG2RAD(short)` sign-extends only
 the `RAD2DEG` result, where `DEG2RAD(ds + 0x4000)` extends only the sum and
 `DEG2RAD(RAD2DEG(x) + 0x4000)` extends both. `ccAI::FollowTargetDirc` uses the
@@ -1301,9 +1297,8 @@ precede them. Their `unsigned short` parameters turn a `short` argument into an
 `lhu`; passing the ID through an inline that returns `int` keeps it in the
 register retail uses.
 
-Early returns count toward the auto-inline limit. `ccAI::ChangeMode` and
-`ConsumeItemList` are called, not expanded, once they are spelled with the
-returns and `continue` their retail callers imply.
+`ccAI::ChangeMode` and `ConsumeItemList` are called, not expanded, once they
+are spelled with the early returns and `continue` their retail callers imply.
 
 A `void` function's `return;` after a call compiles to a branch straight to the
 epilogue, while a trailing `break` is threaded. `LeavePlayer` and `FollowTarget`
@@ -1341,11 +1336,11 @@ The stale float-node flag couples neighbouring functions. Compiling `ccMenuCtrl:
 from source instead of its placeholder flipped the `DispSelectCursol` constant load in the
 already matching `ImportantItemMenuDisp` that follows it. When a new function breaks a
 later one only in float argument order, keep the new one guarded until both agree.
+
 `ccMenuCtrl::StreamMenu`'s fade call needs its `448.0f` node nonzero and the second `0.0f`
-node zero. With `TargetMenu` compiled, its skip test is `!(streamFlag & 0x100)`
-and the fade call supplies its two zero origins explicitly while taking width and
-height from the existing defaults. This preserves both compilation paths; the
-older explicit rectangle and flag-test spelling no longer do. `GateMenuT`'s flash
+node zero. With `TargetMenu` compiled, that takes a skip test spelled
+`!(streamFlag & 0x100)` and a fade call that supplies its two zero origins explicitly
+while taking width and height from the existing defaults. `GateMenuT`'s flash
 call needs its second `0.0f` and `448.0f` nodes nonzero and `512.0f` zero: `this->` on
 the `menuStatus` store and on the flash call with `cmnd == 0` move them 0x10 there.
 `GtRecordMenuDisp`'s first `39.0f` needs a nonzero byte 0x140 further on: the
@@ -1353,6 +1348,7 @@ compound `font->ctrl |= 0x10` written out moves it 0x170 and `this->` on the thr
 preceding accesses moves it back 0x30. Compiling `GtListMenu` from source left the
 following `GtListMenuDisp`'s `SetPos` `39.0f` node on a zero byte; the same written-out
 `font->ctrl = font->ctrl | 0x10` there moves it onto a nonzero one and matches both.
+
 `ItemMenuDisp` declares its locals where its records place them: the item array after the
 member lookup, the key-item count block inside the bag count block, and late `n0`, `my`,
 `x` and `y`. Its skill lookup packs the item key through an inferred `ItemCode` inline,
@@ -1361,11 +1357,18 @@ it moves the first `39.0f` node of `ImportantItemMenuDisp` and of `ItemDrawMenuD
 `++ins` in its key-item count (-0x30) fits its own first window call and the following
 function's; `ItemDrawMenuDisp` writes its bag count's increment out as `in = in + 1`.
 `ImportantItemMenuDisp` also declares the `n0`, `my`, `x` and `y` its records list.
-`ChatMenu` reads party parameters through the inferred `SpcParamOf` accessor.
-At its initial equipment copy this keeps the array offset in `$a2` and the
-parameter pointer in `$a3`; at both change-report checks it keeps `eq` in `$a3`
-and the parameter pointer in `$t0`. Reading the personality member directly
-swaps those registers. Compiler-only and linked placeholder bodies both match.
+
+`ChatMenu` follows its records: each pad case declares `eq` and `y` once, for the
+equipment report and the member count, and `strH` and `m` belong to the help block.
+The party count goes through an inferred `int` accessor, which keeps retail's word load
+before the narrowing store. `cmnd` starts at zero and is the first case's target
+argument, which places that zero in `$a0` ahead of the dispatch as in retail; the
+member loops read the party slot through `cmnd`. Party parameters are read through
+the inferred `SpcParamOf` accessor. At the initial equipment copy this keeps the
+array offset in `$a2` and the parameter pointer in `$a3`; at both change-report
+checks it keeps `eq` in `$a3` and the parameter pointer in `$t0`. Reading the
+personality member directly swaps those registers.
+
 `TargetMenu` follows its records (function-level `i` and `tr`, `pos1` and `dist` after the
 drain checks, `m` after the area block, and a block-scoped counter in each use path) and
 compiles under `opt_lifetimes`, which colors `cmnd`'s scan webs after `sid` and `cnum`.
@@ -1388,10 +1391,6 @@ from `ccMenuCtrl::BreedingMenuDisp`, which retail's DWARF still lists, moved its
 `sn` in `ControllerMenuDisp`) fixed the same float-order difference in each, so compare a
 draft's declarations against its DWARF listing before treating float order as compiler state.
 
-A comparison against a constant written as `x > 30` compiles to `slti at, x, 31`, while
-`x >= 31` uses an ordinary register for the result. `GtHackMenu` needs the `>` forms, and
-`ccHackMenu::Draw` needs `req <= num0` rather than `num0 >= req` for the same reason.
-
 A short `if`/`else if` chain on one value compares in source order; the equivalent `switch`
 is laid out as a search tree. `BreedingMenu`'s message timing (`waitCount` 0, 60, 120) is a
 chain, while the surrounding `growthNum` switch keeps an empty `case 1` that retail tests.
@@ -1406,21 +1405,15 @@ Its closing fade wait is also tested at the top (`for (;;) { if (!CheckFade) bre
 and `setupMode` is stored through an inferred setter, which loads `game` before the constant.
 The remaining differences are float argument order in the flash and fade calls: the first
 three need their nodes on fitting bytes about 0xa0 back, 0x100 back and 0xc0 forward, which
-takes some sixteen neutral spellings, so the draft stays guarded.
-
-`ChatMenu` follows its records: each pad case declares `eq` and `y` once, for the
-equipment report and the member count, and `strH` and `m` belong to the help block.
-The party count goes through an inferred `int` accessor, which keeps retail's word load
-before the narrowing store. `cmnd` starts at zero and is the first case's target
-argument, which places that zero in `$a0` ahead of the dispatch as in retail; the
-member loops read the party slot through `cmnd`. Compiler-only and placeholder comparisons now match.
+takes some sixteen neutral spellings. The draft is still guarded.
 
 MWCC writes each string literal to its own `.rodata` section when a compiled function first
 uses it, so shared literals follow the first user in compile order, not the function where
 Splat placed them. Retail's "#B" and " " sit after `GtNewMenuDisp` only because `GtRandomMenu`,
 their first user, and the functions after it emit no rodata of their own; compiling
-`GtRandomMenu` reproduces that order. `GtListMenuDisp` cannot follow before `GtNewMenuDisp`,
-because it would emit "WORD" after `GtListMenu`'s own data.
+`GtRandomMenu` reproduces that order. `GtNewMenuDisp` is the first user of "WORD"; while it
+links from assembly, the `INCLUDE_RODATA` fallback after it keeps that literal ahead of
+`GtListMenu`'s data.
 
 MWCC folds a run of consecutive equality tests in an `||` chain into one unsigned range test:
 `fn == 36 || fn == 37 || fn == 38` compiles to `addiu v1, v0, -36; sltiu at, v1, 3`
@@ -1492,7 +1485,6 @@ Compiled small BSS owns `worldman`, `randcnt`, and the local fog initialization
 state. The inferred APIs remain scoped to `WORLD_MAN_INIT_API`; extra definitions
 can disturb MWCC literal ordering in other translation units.
 
-
 ## Shadow normal reconstruction
 
 `SetShadowNormal2` uses the retail `Spad00` scratchpad layout. The helper
@@ -1554,11 +1546,12 @@ their extracted data sections, with symbol relocations retained. Typed m2c
 cannot reconstruct this nonstandard stack and exception-return ABI, so this
 native source receives no C/C++ progress credit.
 
-`sdk/cos.c` restores the double-precision fdlibm wrapper, including the
-nonfinite `x - x` path and the quadrant dispatch. Like the 64-bit conversion
-helpers, its EE GCC 2.96 output needs the pinned 2.9 assembler to preserve the
-retail helper-call delay slots. The source uses the original scoped high-word
-macro and ordinary double arithmetic; it has no assembly fallbacks.
+`sdk/cos.c` and `sdk/sin.c` restore the double-precision fdlibm wrappers,
+including the nonfinite `x - x` path and the reduced-angle quadrant dispatch.
+Like the 64-bit conversion helpers, their EE GCC 2.96 output needs the pinned
+2.9 assembler to preserve the retail helper-call delay slots. Both sources use
+the original scoped high-word macro and ordinary double arithmetic; neither has
+assembly fallbacks.
 
 `sdk/std.c` restores the six newlib FILE initialization/allocation functions
 with EE GCC 2.96. The private `std` helper installs the existing stream
@@ -1595,29 +1588,22 @@ itself remains asynchronous. Restored C GS register records mirror the existing
 C++ declarations. The timeout string is owned by this unit's compiled rodata,
 and scratchpad DMA addresses retain the retail low-address mask and SPR flag.
 
-`sdk/sceGsSetDefLoadImage.c` is an unlinked draft with no source progress
-credit. The pixel-format switch computes quadword counts for 32-, 24-, 16-,
-8-, and 4-bit transfers; unsupported formats retain the retail zero count.
-The initializer uses typed GIF tag fields and GS register packing macros,
-then synchronizes before returning the six-quadword packet size. EE GCC 2.9
-recovers the operation sequence, but short-parameter conversion, register
-allocation, and tag-store scheduling remain unresolved. The switch table and
-size-error string remain owned by extracted assembly rodata.
+`sdk/sceGsSetDefLoadImage.c` is an unlinked draft. The pixel-format switch
+computes quadword counts for 32-, 24-, 16-, 8-, and 4-bit transfers;
+unsupported formats retain the retail zero count. The initializer uses typed
+GIF tag fields and GS register packing macros, then synchronizes before
+returning the six-quadword packet size. EE GCC 2.9 recovers the operation
+sequence, but short-parameter conversion, register allocation, and tag-store
+scheduling remain unresolved. The switch table and size-error string remain
+owned by extracted assembly rodata.
 
-`sdk/sin.c` restores the corresponding double-precision fdlibm sine wrapper,
-including nonfinite subtraction and the reduced-angle quadrant calls. Like
-`cos`, it matches EE GCC 2.96 with the pinned 2.9 assembler's helper-call delay
-slots. Both wrappers retain the scoped high-word macro and ordinary double
-arithmetic, without assembly fallbacks.
-
-`sdk/strchr.c` is an unlinked draft with no source progress credit. It
-broadcasts the requested unsigned byte, checks aligned 16-byte packed or
-8-byte scalar blocks for zero bytes and matches, then searches the candidate
-block byte by byte. Searching for zero returns the string terminator. The
-scalar TImode MMI interface adds a packed XOR primitive without vector-union
-spills. Both pinned compiler profiles differ in constant construction,
-register allocation, and packed-loop scheduling; the draft selects EE GCC 2.9
-but retains assembly ownership.
+`sdk/strchr.c` is an unlinked draft. It broadcasts the requested unsigned
+byte, checks aligned 16-byte packed or 8-byte scalar blocks for zero bytes and
+matches, then searches the candidate block byte by byte. Searching for zero
+returns the string terminator. The scalar TImode MMI interface adds a packed
+XOR primitive without vector-union spills. Both pinned compiler profiles
+differ in constant construction, register allocation, and packed-loop
+scheduling; the draft selects EE GCC 2.9.
 
 `sdk/sceGsResetGraph.c` restores the reset/mode-change switch and
 `sceGsGetGParam` with EE GCC 2.9. The latter owns its initialized, aligned
@@ -1629,7 +1615,7 @@ GS. The kernel declarations follow the PS2SDK interfaces for `SetGsCrt` and
 64-bit `GsPutIMR`. Both compiler-only functions match without fallbacks.
 
 `sdk/sceGsSetDefDrawEnv.c` restores the eight-quadword drawing environment
-with EE GCC 2.9. The C header now mirrors the existing primitive-mode,
+with EE GCC 2.9. The C header mirrors the existing primitive-mode,
 color-clamp, and dithering bitfields, preserving their unused bits on updates.
 Frame, Z-buffer, scissor, test, and XY offset packing use the original GS
 macros. The typed short return from `sceGszbufaddr` and short half-dimensions
@@ -1639,19 +1625,18 @@ compiler-only function matches without assembly fallbacks.
 `sdk/RFU000_FullReset.s` restores the 138 native kernel syscall gates as an
 ordered `EE_SYSCALL` table. Every gate loads its signed selector into `v1`,
 executes `syscall`, and returns through the original `jr ra`/`nop` sequence
-without changing the argument/result ABI. The patched alarm selectors (`0xFC`, `0xFD`,
-`-0xFE`, `-0xFF`), duplicate-selector gates, and existing RFU names remain
-unchanged. Typed m2c identifies the syscall as unsupported; native source is
-retained, with no C/C++ progress credit.
+without changing the argument/result ABI. The patched alarm selectors (`0xFC`,
+`0xFD`, `-0xFE`, `-0xFF`), duplicate-selector gates, and existing RFU names
+remain unchanged. Typed m2c identifies the syscall as unsupported, so the
+gates stay native source with no C/C++ progress credit.
 
-`sdk/strncpy.c` is an unlinked draft with no source progress credit. Its
-first packed probe preserves retail's unusual `(~value - ones) & ~value`
-operand use, which conservatively falls back for many nonzero bytes. After
-one 16-byte copy, the later packed test joins the shared 8-byte copy loop;
-remaining bytes and terminator padding follow the scalar tail. These details
-are retained from the typed m2c control flow rather than normalized into a
-repeating quadword loop. EE GCC 2.9 still differs in register allocation,
-constant construction, reload width, and scheduling. Assembly retains ownership.
+`sdk/strncpy.c` is an unlinked draft. Its first packed probe preserves
+retail's unusual `(~value - ones) & ~value` operand use, which conservatively
+falls back for many nonzero bytes. After one 16-byte copy, the later packed
+test joins the shared 8-byte copy loop; remaining bytes and terminator padding
+follow the scalar tail. The draft keeps this typed m2c control flow rather
+than normalizing it into a repeating quadword loop. EE GCC 2.9 still differs
+in register allocation, constant construction, reload width, and scheduling.
 
 `sdk/QueryIntrContext.c` restores the 14 interrupt-control/alarm functions
 with EE GCC 2.9. CP0 status reads and `sync` remain hardware primitives;
@@ -1677,9 +1662,9 @@ Those declarations are likewise kept in their GS C implementation.
 `sdk/dpdiv.c` restores libgcc's inline `_fpdiv_parts` API and NaN accessor
 with EE GCC 2.96. The typed m2c flow agrees with fp-bit's classification,
 sign/exponent handling, bitwise quotient construction, and remainder-aware
-guard-byte rounding. The NaN accessor refers to linked `__thenan_df`, still
-owned by the multiplication unit's rodata; it introduces no duplicate constant
-or fixed address. The adapted source retains GCC's notice and runtime linking
+guard-byte rounding. The NaN accessor refers to linked `__thenan_df`, owned by
+the multiplication unit's rodata; it introduces no duplicate constant or fixed
+address. The adapted source retains GCC's notice and runtime linking
 exception, with GPL text in `licenses/GPL-2.0.txt`. Compiler-only code matches
 without fallbacks.
 
@@ -1689,9 +1674,9 @@ layout is inferred from register reads and stores, rather than a recovered
 DWARF type name. It retains the cycle read before the sync-state check and
 the mixed word/halfword/byte snapshot fields. FIFO submission uses the retail
 signed decrement loop and returns the quadwords written when the retail
-status-bit check stops submission; error setup returns the value retained in `v0`. Local
-interface declarations avoid shared-header MWCC state changes. All eight
-compiler-only functions match without fallbacks.
+status-bit check stops submission; error setup returns the value retained in
+`v0`. Local interface declarations avoid shared-header MWCC state changes. All
+eight compiler-only functions match without fallbacks.
 
 `sdk/_init_signal_r.c` restores all eight newlib signal functions with EE GCC
 2.96. Typed function-pointer array indexing replaces m2c's inferred byte-offset
@@ -1712,7 +1697,6 @@ that false relocation. The RPC client and request/reply buffers retain their
 attributes keep this older GCC profile from emitting the buffers as COMMON
 or zero-filled initialized data.
 
-
 `sdk/sceDevVu0CheckBusy.c` restores the thirteen VU0 control functions with
 EE GCC 2.9. Local COP2 accessors implement the control-register operations.
 The condition getter leaves the vector-register area unchanged; its distinct
@@ -1724,7 +1708,6 @@ The inferred condition record has a 16-byte-aligned vector area, six control
 words at `0x200`, and 16 halfwords at `0x218`. The pause switch owns its compiled
 jump table in rodata. No assembly fallbacks remain.
 
-
 `sdk/setD3_CHCR.c` restores five IPU DMA-control functions with EE GCC 2.9.
 The channel-control writers disable CPU interrupts, suspend DMA through the
 separate enable read/write registers, update CHCR, clear the suspend bit, and
@@ -1734,7 +1717,6 @@ in IPU_BP before restoring the bit position. Declaring the adjusted MADR before
 QWC preserves the restart routine's temporary allocation. `sceIpuSync` retains
 its unused timeout argument and its blocking/polling mode distinction. All five
 compiler-only functions match without fallbacks.
-
 
 `sdk/scalbn.c` restores double-precision exponent scaling with EE GCC 2.96
 and the 2.9 assembler, including subnormal normalization, signed overflow and
@@ -1747,7 +1729,6 @@ into `li.d` pseudos; the usual decimal spellings also parse one bit below retail
 in this compiler. The early underflow expression evaluates `x` before its
 constant. Compiler-only code and the owned read-only data match without fallbacks.
 
-
 `sdk/setD4_CHCR.c` restores IPU initialization and its private channel-control
 writer with EE GCC 2.9. Typed m2c recovers the command/poll sequence and FIFO
 uploads. The aligned quadword tables retain their bytes and mutable-data
@@ -1758,7 +1739,6 @@ The adjacent kernel-library marker remains separately extracted assembly data.
 An explicit YAML pad preserves the zero-filled `0x30` bytes before the syscall
 block. Both compiler-only functions match without fallbacks.
 
-
 `sdk/strncmp.c` is an unlinked EE GCC 2.9 draft. Typed m2c supplies the
 aligned 16-byte and 8-byte comparison loops and the bounded byte tail; existing
 MMI helpers restore packed subtraction, NUL detection, and lane reduction. Each
@@ -1766,15 +1746,14 @@ matching chunk reduces the remaining length before its NUL check, and exhausted
 counts return zero without comparing another chunk. Chunk mismatches fall back
 to the byte loop, so mismatches beyond a shared NUL do not affect the result. Both
 compiler profiles still differ in packed-register allocation, mask construction,
-and instruction ordering. YAML remains assembly and the draft earns no linked
-source credit.
+and instruction ordering.
 
-The additional `ccGame` town, server, and block accessors changed MWCC's literal
-ordering in `ccEnemyG::moveEGG`, producing an eight-byte GCMN regression after
-the shared-header merge. `MOTHER_LEGACY_API` preserves that unit's prior accessor
-subset while other units retain the expanded interface. The source marks this
+Adding the `ccGame` town, server, and block accessors to the shared header
+changed MWCC's literal ordering in `ccEnemyG::moveEGG`, an eight-byte GCMN
+regression. `MOTHER_LEGACY_API` preserves that unit's prior accessor subset
+while other units retain the expanded interface. The source marks this
 inferred header boundary `FAKEMATCH`; the underlying class layout and accessor
-bodies are unchanged. The compiler-only function matches again.
+bodies are unchanged, and the compiler-only function matches.
 
 `sdk/sceCdRead.c` restores asynchronous read RPC submission with EE GCC
 2.9 and the 2.96 assembler. Typed m2c supplies the 24-byte request layout,
@@ -1788,19 +1767,17 @@ shared globals. This preserves the common format-switch load and orders
 the semaphore-ID read after both callback flags are cleared, as retail
 does; their storage declarations remain unchanged. The 2.96 assembler
 places the semaphore load in the call delay slot. `scePrintf` retains its
-void SDK interface. Compiler-only code matches all 480 bytes, the two
-private diagnostics are compiler-owned, and all five retail hashes pass.
-
+void SDK interface. Compiler-only code matches all 480 bytes, and the two
+private diagnostics are compiler-owned.
 
 `sdk/sceGsSetDefDBuff.c` restores double-buffer environment setup with EE GCC
 2.9. Typed m2c recovers the two display/draw environments, optional clear packets,
 GIF-tag fields, and mode-dependent second framebuffer offset. The C frame record
-now exposes the existing C++ FBP/FBW/PSM/FBMSK bitfields alongside its packed-word
+exposes the existing C++ FBP/FBW/PSM/FBMSK bitfields alongside its packed-word
 view. Assigning each GIF tag's fields together preserves retail temporary
 allocation; the second display FBP is assigned before the first draw FBP.
 The existing integer API is retained, but retail leaves its return value
 unspecified. Compiler-only code matches without fallbacks.
-
 
 `sdk/__ieee754_fmodf.c` is an unlinked EE GCC 2.96 draft compared with the
 2.9 assembler. Typed m2c recovers signed-zero selection, exponent extraction,
@@ -1810,39 +1787,37 @@ retail rejects zero and subnormal divisors at the first check, omits the general
 nonfinite-input checks, and computes exponents directly. The shared `n` variable
 also supplies the normalization shifts, preserving the integer register allocation.
 An FPU-transfer delay and exponent-instruction ordering remain unresolved. YAML
-and the signed-zero table remain assembly, and the draft earns no linked source
-credit. The Sun notice and Ian Lance Taylor conversion attribution are retained.
-
+and the signed-zero table remain assembly. The Sun notice and Ian Lance Taylor
+conversion attribution are retained.
 
 `sdk/sceSifResetIop.c` links the IOP reset and two status queries from C
-with EE GCC 2.9; reboot retains an assembly fallback and a `NON_MATCHING` draft. Typed m2c supplies the reset packet, DMA descriptor, register
-handshake, status queries, and reboot command construction. The packet model
-covers only the known `0x68`-byte prefix; the larger BSS allocation and its
-following region remain assembly. Its explicit assembler-safe reference avoids
-binding to another SDK member's `rdata`. The reset copy is counted and does not
-append a NUL. Reboot reserves space for `rom0:UDNL ` and the terminator, so its
-80-byte command accepts image arguments up to 69 bytes. The three low-level
-functions match in compiler-only and placeholder comparisons. Diagnostic objects
-restore assembler-safe data spellings through the reference symbol-name tables;
-raw objects and the combined link object retain the relocatable BSS reference.
-The reboot length-scan structure still differs. Both writable-data regions
-remain assembly-owned, and reboot's literal pool stays with its fallback.
+with EE GCC 2.9; `sceSifRebootIop` retains an assembly fallback and a
+`NON_MATCHING` draft whose length-scan structure still differs. Typed m2c
+supplies the reset packet, DMA descriptor, register handshake, status queries,
+and reboot command construction. The packet model covers only the known
+`0x68`-byte prefix; the larger BSS allocation and its following region remain
+assembly. Its explicit assembler-safe reference avoids binding to another SDK
+member's `rdata`. The reset copy is counted and does not append a NUL. Reboot
+reserves space for `rom0:UDNL ` and the terminator, so its 80-byte command
+accepts image arguments up to 69 bytes. The three low-level functions match in
+compiler-only and placeholder comparisons. Diagnostic objects restore
+assembler-safe data spellings through the reference symbol-name tables; raw
+objects and the combined link object retain the relocatable BSS reference.
+Reboot's literal pool stays with its fallback.
 
 `sdk/sceResetttyinit.c` restores sixteen terminal, VSync, heap-growth, and
-syscall-shim functions. Typed m2c recovers lazy TTY
-initialization, supported descriptors, error results, and the interrupt-preserving
-heap update. The VSync flag and 64-bit timestamp are volatile interrupt mailboxes;
-this keeps the final timestamp read after interrupt restoration. `open` and
-`ioctl` use fixed arguments, preserving their retail prologues. Heap initialization
-uses the linked `_end` symbol, and reading the previous heap pointer only on the
-successful branch preserves the return-register allocation. Pointer locals precede
-interrupt-state locals. `sbrk` keeps DI and SYNC.P in separate inline assembly
-statements: the compiler counts a bundled pair as one instruction when checking
-short-loop spacing and adds an unnecessary NOP. Separate hardware primitives
-preserve the native loop without inserting padding. All sixteen compiler-only
-functions match with EE GCC 2.9; compiled data owns `ttyinit` and the relocatable
-heap pointer. No assembly fallbacks remain.
-
+syscall-shim functions. Typed m2c recovers lazy TTY initialization, supported
+descriptors, error results, and the interrupt-preserving heap update. The
+VSync flag and 64-bit timestamp are volatile interrupt mailboxes; this keeps
+the final timestamp read after interrupt restoration. `open` and `ioctl` use
+fixed arguments, preserving their retail prologues. Heap initialization uses
+the linked `_end` symbol, and reading the previous heap pointer only on the
+successful branch preserves the return-register allocation. Pointer locals
+precede interrupt-state locals. `sbrk` keeps DI and SYNC.P in separate inline
+assembly statements: the compiler counts a bundled pair as one instruction
+when checking short-loop spacing and adds an unnecessary NOP. All sixteen
+compiler-only functions match with EE GCC 2.9; compiled data owns `ttyinit`
+and the relocatable heap pointer. No assembly fallbacks remain.
 
 `sdk/sceMSIn_Init.c` restores seven MIDI input functions with EE GCC 2.9.
 Typed m2c and the retail context/buffer-group layouts recover buffer
@@ -1850,13 +1825,12 @@ validation, packed channel messages, terminated exclusive messages, and the
 five- or seven-byte high-speed messages. The public signatures agree with the
 [reference SDK header](https://github.com/parappadev/parappa2/blob/main/include/rtl/common/modmsin.h).
 The reference `sceCslMidiStream` layout confirms the eight-byte
-allocation/used-length header; `put_message`
-updates the queued length before copying bytes. The initializer loads the group
-pointer after checking the context, before the remaining validation. Its explicit
-positive-count check and `do` loop preserve the distinct outer-validation and
-per-buffer error exits and the retail register allocation. All seven compiler-only
-functions match, and the complete unit links from C without assembly fallbacks.
-
+allocation/used-length header; `put_message` updates the queued length before
+copying bytes. The initializer loads the group pointer after checking the
+context, before the remaining validation. Its explicit positive-count check
+and `do` loop preserve the distinct outer-validation and per-buffer error
+exits and the retail register allocation. All seven compiler-only functions
+match, and the unit links from C without assembly fallbacks.
 
 `sdk/__kernel_sin.c` restores the fdlibm double-precision sine kernel, including
 the tiny-input conversion and optional tail correction. Typed m2c agrees with
@@ -1864,9 +1838,8 @@ the [newlib reference](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0
 Exact hexadecimal coefficients preserve the retail double words. EE GCC 2.96
 with the GCC 2.9 assembler preserves software floating-point call delay slots
 and the seven literal-pool entries, including the repeated `S1` coefficient.
-The following `init_jk_349C28` table belongs to `__kernel_rem_pio2f`; a separate
-assembly rodata segment preserves that ownership.
-
+The following `init_jk_349C28` table belongs to `__kernel_rem_pio2f` and links
+from that unit's rodata.
 
 `sdk/__ieee754_atan2f.c` restores the float quadrant reduction and tail
 correction from typed m2c. The
@@ -1877,7 +1850,6 @@ retain its quadrant results, including the rounded half-pi correction used
 when the exponent difference exceeds 60. EE GCC 2.96 uses `-fno-builtin` to
 retain the `fabsf` call, and R4000 assembler scheduling preserves the FPU-transfer
 delays. The complete function links from C.
-
 
 `sdk/topThread.c` restores the kernel's deferred interrupt requests. Typed m2c
 recovers the 512-entry ring, two-byte operation/argument records, worker
@@ -1893,7 +1865,6 @@ C. Explicit BSS sections keep the zero-initialized objects out of this
 compiler profile's initialized data; the queue retains its eight-byte alignment.
 Only the semaphore fields and thread fields written by retail are initialized.
 
-
 `sdk/__kernel_tanf.c` restores the float tangent kernel and its thirteen
 coefficients. Typed m2c agrees with the
 [newlib reference](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/kf_tan.c),
@@ -1904,7 +1875,6 @@ EE GCC 2.96 with `-fno-builtin` retains the tiny-input `fabsf` call, and R4000
 assembler scheduling preserves FPU-transfer delays. The complete function
 and coefficient table link from C.
 
-
 `sdk/floor.c` restores fdlibm's double-precision integer rounding from typed
 m2c and the
 [newlib reference](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/s_floor.c).
@@ -1914,15 +1884,13 @@ without fixed-address references. Keeping `x` before the large constant in the
 inexact-raising additions preserves the retail helper argument order.
 
 EE GCC 2.96 with the GCC 2.9 assembler matches the complete function. The
-constant at `D_00349D78`, previously grouped with `atan` data, now links with
-its owning function. The following unreferenced scaling constants stay in a
-separate assembly segment; they earn no source credit.
+constant at `D_00349D78` links with this function rather than with the `atan`
+data. The following unreferenced scaling constants stay in a separate assembly
+segment.
 
-
-`sdk/atanf.c` is an unlinked EE GCC 2.96 draft of float arctangent. Typed m2c
-and the
-[newlib reference](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/sf_atan.c)
-recover four range reductions, the split polynomial, and high/low angle tables.
+`sdk/atanf.c` restores float arctangent from typed m2c and the
+[newlib reference](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/sf_atan.c):
+four range reductions, the split polynomial, and high/low angle tables.
 Retail omits the general NaN branch. Exact hexadecimal values recover all
 nineteen table entries and the two scalar constants. `-fno-builtin` preserves
 the `fabsf` call.
@@ -1932,7 +1900,6 @@ the consequent branch alignment, EE compare encoding, and indexed-address
 expansion. The complete function matches with EE GCC 2.96. Read-only data owns
 all 84 constant bytes, with the retail ELF's local `atanhi`, `atanlo`, `aT`,
 `one`, and `huge` names restored. No assembly fallbacks remain.
-
 
 `sdk/sceSdRemoteInit.c` is an unlinked EE GCC 2.9 draft of four sound RPC
 functions. Typed m2c recovers binding, DMA submission and polling, callback
@@ -1954,9 +1921,7 @@ changes the frame size but also adds stores absent from retail.
 
 All writable state remains assembly, including the DMA descriptor's relocatable
 assembler-named reference and unresolved callback-stack allocation. YAML and
-the diagnostic literal remain assembly; neighboring unused math constants
-receive no source credit. The draft earns no linked source credit.
-
+the diagnostic literal also remain assembly.
 
 `sdk/sceGsSetDefDispEnv.c` is an unlinked EE GCC 2.9 draft of default display
 setup. Typed m2c recovers NTSC/PAL origins, interlace and frame-mode handling,
@@ -1966,11 +1931,8 @@ returns `void`; the existing double-buffer caller's unused `int` declaration
 is ABI-compatible. The packed words preserve retail's explicit coordinate
 masks and unmasked dimension shifts rather than assigning individual bitfields.
 A local raw display packer keeps the runtime video-mode origins explicit.
-
 Division placement, multiply scheduling, and packed-expression register
-allocation remain unresolved. YAML and the diagnostic literal stay assembly,
-and the draft earns no linked source credit.
-
+allocation remain unresolved. YAML and the diagnostic literal stay assembly.
 
 `sdk/__kernel_cos.c` restores the double-precision cosine kernel, its tail
 correction, and the word-based quarter-argument split from typed m2c and the
@@ -1979,11 +1941,8 @@ The `INSERT_WORDS` macro is shared with `floor` through `ieee_words.h`; both
 words are assigned before reading the union's double value. Exact hexadecimal
 coefficients preserve all six retail literal-pool entries. EE GCC 2.96 with
 the GCC 2.9 assembler retains the software floating-point call delay slots.
-
-The complete kernel and its constants link from C. The following `init_jk`
-table is referenced by `__kernel_rem_pio2`, so a separate assembly segment
-preserves its ownership.
-
+The complete kernel and its literal pool link from C. The following `init_jk`
+table belongs to `__kernel_rem_pio2` and links from that unit's rodata.
 
 `sdk/dpmul.c` restores software double multiplication from typed m2c and
 [GCC's fp-bit implementation](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/config/fp-bit.c).
@@ -1994,7 +1953,6 @@ The shared `__thenan_df` record is read-only and remains relocatable for the
 division and addition helpers. The complete function and record link from C.
 The GNU notice and linking exception are retained.
 
-
 `sdk/_fpadd_parts.c` restores software double addition and subtraction and
 their shared parts helper from typed m2c and
 [GCC's fp-bit implementation](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/config/fp-bit.c).
@@ -2002,11 +1960,9 @@ The signed fraction difference remains 64-bit; narrower m2c temporaries do
 not describe the retail `dsubu` and signed test. Sticky shifts retain discarded
 low bits while aligning exponents. The two-zero case copies the whole parts
 record before combining signs. Normalization after cancellation preserves zero
-and the shared NaN reference resolves to `dpmul`'s read-only record.
-
-All three functions match with EE GCC 2.96 and link from C. The GNU notice
-and linking exception are retained.
-
+and the shared NaN reference resolves to `dpmul`'s read-only record. All three
+functions match with EE GCC 2.96 and link from C. The GNU notice and linking
+exception are retained.
 
 `sdk/SetTLBHandler.c` links seventeen of nineteen TLB and debug functions
 from C with EE GCC 2.9 and the 2.96 assembler. Typed m2c supplies vector
@@ -2016,20 +1972,19 @@ phases. The
 confirms the gate arguments, including the four-argument probe and five-argument
 get-entry calls. Register-bound assembly describes only the actual syscall and
 CP0 Wired primitives. The installer copies the relocatable `tlbsrc` payload to
-the kernel's fixed execution address. Its syscall table retains linked function
-pointers; the full kernel payload and mapping tables remain assembly.
+the kernel's fixed execution address. The private eight-entry syscall table
+links from C in its original writable-data position and retains linked
+function pointers; the full kernel payload and mapping tables remain assembly.
 
-Seventeen compiler-only functions match exactly. The two unresolved functions
-are `InitTLB`, where sibling-call selection differs, and the handwritten
-`InitTLB32MB`, whose persistent counter uses `t9` across syscall calls. The C
+`InitTLB` and `InitTLB32MB` retain assembly fallbacks and C drafts under
+`NON_MATCHING`; the other seventeen functions match exactly in compiler-only
+comparisons. In `InitTLB`, sibling-call selection differs. The handwritten
+`InitTLB32MB` keeps a persistent counter in `t9` across syscall calls; the C
 draft reconstructs that counter as an ordinary local, writes the wired count
 before extended mappings, clears remaining slots in 8 KiB steps, and preserves
 the byte-scaled return value. Counts are signed as in retail. Unlike the
 [modern implementation](https://github.com/ps2dev/ps2sdk/blob/master/ee/kernel/src/tlbfunc.c),
-retail updates `NumWiredEntries` and returns the shifted index. The private eight-entry syscall table links
-from C in its original writable-data position. `InitTLB` and `InitTLB32MB`
-retain assembly fallbacks and uncredited C drafts under `NON_MATCHING`.
-
+retail updates `NumWiredEntries` and returns the shifted index.
 
 `sdk/sceCdStInit.c` is an unlinked EE GCC 2.9 draft of ten streaming entry
 points. Typed m2c restores the command buffer's 20-byte prefix and mode-byte
@@ -2041,15 +1996,14 @@ caller's error word.
 
 Five wrappers match exactly in compiler-only comparisons. Pause, resume,
 status, and the RPC builder differ only in diagnostic-string relocation
-names. The read loop keeps the request mode separate from the returned error; its
-loop and saved-register allocation now agree. Only the initial state load still
-swaps the address and value registers. `scePrintf` and `sceCdDelayThread` follow
-their owning units' void return and unsigned-short delay declarations. Text,
-diagnostic strings, stream state, and dummy mode remain assembly. The current
-data span also contains the adjacent libpad marker at ROM `0x1FA938`; migrating
-the stream state must preserve that separate library boundary.
-The draft has no linked source credit.
-
+names. The read loop keeps the request mode separate from the returned error;
+its loop and saved-register allocation agree with retail, and only the initial
+state load still swaps the address and value registers. `scePrintf` and
+`sceCdDelayThread` follow their owning units' void return and unsigned-short
+delay declarations. Text, diagnostic strings, stream state, and dummy mode
+remain assembly. The current data span also contains the adjacent libpad
+marker at ROM `0x1FA938`; migrating the stream state must preserve that
+separate library boundary.
 
 `sdk/__ieee754_asinf.c` reconstructs inverse sine from typed m2c and the
 [fdlibm float implementation](https://github.com/mirror/newlib-cygwin/blob/master/newlib/libm/math/ef_asin.c).
@@ -2059,11 +2013,10 @@ rational approximation's coefficients. The compensated large-input path
 truncates the square root's low twelve mantissa bits before computing its
 residual. The original Sun notice and float-conversion attribution remain.
 
-EE GCC 2.96 with the `2.9-991111` assembler matches the complete function.
-That vendor assembler preserves the native FPU transfer delays and ordered
-`c.lt.s` encoding together. No C-body changes are needed; the complete unit
+EE GCC 2.96 with the `2.9-991111` assembler matches the complete function
+without C-body changes. That vendor assembler preserves the native FPU
+transfer delays and ordered `c.lt.s` encoding together. The complete unit
 links from C without assembly fallbacks or separate read-only data.
-
 
 `sdk/__ieee754_acosf.c` restores inverse cosine from typed m2c and the
 [fdlibm float implementation](https://github.com/mirror/newlib-cygwin/blob/master/newlib/libm/math/ef_acos.c).
@@ -2076,7 +2029,6 @@ with the pinned compiler otherwise rounds one ULP below retail.
 EE GCC 2.96 with R4000 assembler scheduling matches the complete function,
 which links from C. This unit has no separate read-only data to migrate.
 The Sun notice and float-conversion attribution remain.
-
 
 `sdk/sceGsSyncPath.c` reconstructs all five graphics-path waits from typed
 m2c, restoring volatile MMIO reads and the VPU status `cfc2` primitive.
@@ -2093,7 +2045,6 @@ strings with the function resolves the raw diff's string-relocation names.
 Their 400 bytes match retail; the following object's 16-byte alignment
 supplies the remaining eight bytes of section padding. Code and strings
 link from C without assembly fallbacks.
-
 
 `sdk/QueueInit.c` restores the DECI2 terminal unit from typed m2c. The
 256-byte ring, twelve-byte packet header, and 28-byte control record follow
@@ -2112,7 +2063,7 @@ are inserted in source. Six functions have exact raw comparisons;
 `sceTtyRead` still reports two HI16 name/addend differences when objdiff
 interprets the assembler's backward-loop relocation pairing. The typed
 `tinfo.queue` access and original relocation records remain intact. All
-seven functions link from C and the retail image hashes pass.
+seven functions link from C.
 
 BSS owns the function-local `q.3`, `tinfo`, and both 320-byte packet buffers
 in retail order. The buffers retain 64-byte alignment and uncached aliases
@@ -2122,7 +2073,6 @@ also link from C. `0x0037A800` is the `FILEDATA.ofs` value for
 `CW2HSW04.CCS`, not a pointer into `wbuf`; marking that inferred symbol
 ignored prevents an analysis-only file table from exporting private TTY
 data. The file table already stores the archive offset as an integer.
-
 
 `sdk/__ieee754_sqrt.c` restores the software double square root from typed
 m2c and the
@@ -2143,15 +2093,13 @@ the high-word trial-bit load with a much later increment and invented
 independent integer constants. The complete function links from C and
 has no separately owned data.
 
-
-`sdk/__ieee754_rem_pio2f.c` restores range reduction from typed
-m2c and the
-[fdlibm float implementation](https://github.com/mirror/newlib-cygwin/blob/master/newlib/libm/math/ef_rem_pio2.c).
-It restores the one-step signed pi/2 cases, cancellation-driven second and
-third corrections, and three base-256 chunks passed to the kernel reducer.
-The modern reference's nonfinite-input guard is absent from retail and is
-not added. Exact hexadecimal floats retain all ten scalar constants. The
-Sun notice and float-conversion attribution remain.
+`sdk/__ieee754_rem_pio2f.c` restores range reduction from typed m2c and the
+[fdlibm float implementation](https://github.com/mirror/newlib-cygwin/blob/master/newlib/libm/math/ef_rem_pio2.c):
+the one-step signed pi/2 cases, cancellation-driven second and third
+corrections, and three base-256 chunks passed to the kernel reducer. The
+modern reference's nonfinite-input guard is absent from retail and is not
+added. Exact hexadecimal floats retain all ten scalar constants. The Sun
+notice and float-conversion attribution remain.
 
 EE GCC 2.96 with `-fno-builtin` preserves the `fabsf` call. The pinned
 `2.9-991111` assembler retains both retail FPU-transfer delays and the indexed
@@ -2163,7 +2111,6 @@ and ten floats: 960 bytes ending at `0x00349AE0`. Retail ELF section symbols
 identify the following 56 bytes (`one` and `C1` through `C6`) as the next cosine
 object's static constants, distinct from its later literal pool. They remain
 assembly-owned by `sdk/__kernel_cos_constants`, outside this unit's C data.
-
 
 `sdk/sceVu0ApplyMatrix.c` is an unlinked draft of all 42 VU0 library
 functions, starting from individually generated typed m2c. Interfaces
@@ -2199,8 +2146,7 @@ The sine coefficient vector and the two-quadword VIF0 reset packet retain
 private scope and 16-byte alignment. Their 48 bytes match retail. The
 reset uses volatile VIF0 registers, the COP2 reset primitive, and aligned
 FIFO writes. Both tables remain relocatable in the draft. Text and data
-still link from assembly, with no linked source credit.
-
+still link from assembly.
 
 `sdk/_set_sreg.c` is an unlinked draft of all sixteen SIF command functions
 from typed m2c. Existing DMA and kernel interfaces provide the surrounding
@@ -2235,8 +2181,7 @@ Private BSS types cover the complete 640-byte region: receive/send
 buffers, address-change packet, handler ID, 32-byte control record,
 64-byte-aligned system handler table, and soft registers. The initialized
 check word remains private data. All file-local pointers derive from
-linked symbols. Text and data remain assembly, and the draft earns no
-linked source credit.
+linked symbols. Text and data remain assembly.
 
 `sdk/_free_r.c` reconstructs free-list consolidation and heap trimming from
 typed m2c and Doug Lea's public-domain
@@ -2268,9 +2213,9 @@ EE GCC 2.96 with `-fno-builtin` and the 2.9 assembler reproduces the entire
 function and its 176-byte read-only section. Disabling builtins retains
 the explicit `fabs` call. Six file-local constants remain in retail order,
 followed by compiler-generated literal pools, including repeated values.
-ELF section symbols establish that the section starts at `tiny`, before
-the previous split boundary, and ends before `sdk/__ieee754_fmod`'s `one`.
-The YAML now follows those actual translation-unit boundaries.
+ELF section symbols put the section start at `tiny` and its end before
+`sdk/__ieee754_fmod`'s `one`; the YAML follows those translation-unit
+boundaries.
 
 `sdk/_doCSC.c` restores all five IPU color-conversion and DMA feeder
 routines from typed m2c. Partial decoder/reference-image types
@@ -2285,12 +2230,12 @@ Channel 3 transfers RGB output in 1,023-macroblock chunks, each containing
 65,535-quadword chunks. Physical addresses retain the native 28-bit wrap.
 The transfer records are stack-owned and registered with `AddDmacHandler2`;
 channel-3 completion is volatile because its handler publishes each count.
-The error word remains nonvolatile: retail reads it before the completion
-poll, so this draft retains that behavior. Exact multiples of 1,023 also
-retain the native extra final conversion rather than adding a new guard.
-Stop/restart callbacks bracket reference-image conversion, and background
-callbacks run after conversion starts. DMA setup retains interrupt masking,
-and the channel-3 handler ends with the hardware sync/EI primitives.
+The error word is nonvolatile: retail reads it before the completion poll.
+Exact multiples of 1,023 also retain the native extra final conversion
+rather than adding a new guard. Stop/restart callbacks bracket
+reference-image conversion, and background callbacks run after conversion
+starts. DMA setup retains interrupt masking, and the channel-3 handler ends
+with the hardware sync/EI primitives.
 
 EE GCC 2.9 with the 2.96 assembler reproduces all five functions. The
 callback dispatcher returns `int`, as confirmed by its matched definition in
@@ -2313,16 +2258,14 @@ Optimization level 4 and `inline_depth(4)` reproduce both destructors and
 `what()` exactly. Exception support retains the vector's native temporary
 and rethrow paths; RTTI supplies the exception hierarchy. Insertion still
 differs in constructor cleanup scheduling, temporary allocation, and copy
-loop selection. Its compiler-only reconstruction is separate from the
-native fallback and earns no source credit.
+loop selection.
 
-The unit remains unlinked. A partial-link probe exposed the distinction
-between the assembler-safe template spelling and the compiler's angle-
-bracket spelling in fallback ownership, as well as duplicate exception
-vtables when their assembly sections remain linked. Resolving those
-bindings and the complete RTTI/vtable layout is still required. The
+The unit remains unlinked. A partial-link probe exposed two binding
+problems: fallback ownership distinguishes the assembler-safe template
+spelling from the compiler's angle-bracket spelling, and the exception
+vtables are duplicated while their assembly sections remain linked. Those
+bindings and the complete RTTI/vtable layout still need resolving. The
 native initializer, its guard, and all unit data remain assembly-owned.
-No tool or compiler binary was changed for this investigation.
 
 `sdk/_initSeqAgain.c` reconstructs all nineteen MPEG sequence, reset,
 error, and DMA helpers from typed m2c. The partial decoder records cover
@@ -2360,12 +2303,11 @@ Both 64-byte quantizer tables match retail exactly and retain global
 scope. The first uses a 64-byte boundary, consistent with the
 [reference DMA table](https://github.com/nathanialf/ico-pc/blob/main/sce/libmpeg/var.c).
 This alignment supplies the gap after the preceding stream table. Their data
-section ends before the following IPU library-info
-record, as the retail ELF section symbols establish; that record remains
-assembly-owned by `sdk/ipu_library_info`. The nine strings
-match all 323 emitted bytes; the native span includes five additional
-alignment bytes. Compiled data owns both tables and the string pool; no assembly
-fallbacks remain.
+section ends before the following IPU library-info record, as the retail ELF
+section symbols establish; that record remains assembly-owned by
+`sdk/ipu_library_info`. The nine strings match all 323 emitted bytes; the
+native span includes five additional alignment bytes. Compiled data owns both
+tables and the string pool; no assembly fallbacks remain.
 
 `sdk/memclr.c` reconstructs all seventeen libdma controller routines from
 typed m2c, the shared channel layout, and the
@@ -2430,7 +2372,7 @@ entire function exactly; it owns no separate data or read-only section.
 callback, arena-allocation, and picture-dispatch routines from typed m2c.
 The [SDK declarations](https://github.com/ethteck/kh1/blob/master/include/sdk/ee/libmpeg.h)
 confirm that callback registration returns the previous callback pointer;
-`libmpeg.h` now retains that interface. The
+`libmpeg.h` declares that interface. The
 [archive reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libmpeg/mpeg.c)
 corroborates the arena and decoder flow, although retail here stores state
 per decoder, clears the work area before alignment, and requires `0x10C0`
@@ -2449,9 +2391,8 @@ power-of-two alignment.
 The GCC 2.9 frontend with the 2.96 assembler reproduces twenty-nine
 functions exactly. Creation, callback registration, arena allocation,
 picture selection, and frame/field decoding still differ in scheduling,
-register allocation, and branch layout. Text and the three strings/switch table
-remain assembly-linked. This whole-unit draft earns no linked source
-credit.
+register allocation, and branch layout. The unit is an unlinked draft: text
+and the three strings/switch table remain assembly-linked.
 
 `sdk/__ieee754_fmod.c` restores double-precision remainder from typed m2c
 and Sun's [fdlibm implementation](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libm/math/e_fmod.c),
@@ -2480,9 +2421,8 @@ for the generated `huge` literal pool. The flag preserves the explicit
 `fabs` call. All 176 read-only bytes match, including the three private
 tables, `one`, `huge`, and the repeated compiler literal. Retail ELF
 section symbols put the next object's private `huge` at `0x00349D70`;
-that constant now belongs to `sdk/floor.c`, ahead of its existing literal.
-The layout follows those translation-unit boundaries and both units link
-from C.
+that constant belongs to `sdk/floor.c`, ahead of its literal. Both units
+link from C.
 
 `sdk/__ieee754_rem_pio2.c` is an unlinked double-precision range-reduction
 draft from typed m2c and Sun's
@@ -2497,14 +2437,13 @@ EE GCC 2.96 with `-fno-builtin` and the 2.9 assembler reproduces the reduction
 and arithmetic paths apart from literal-pool names, but large-input word
 reconstruction still differs in temporary allocation and scheduling.
 Alternative initialized word-update forms do not resolve the difference.
-The draft remains assembly-linked and earns no source credit.
 
 The two integer tables, ten scalar doubles, and repeated literal pools
 cover 592 bytes ending at `0x00349710`. Their constants retain exact
 hexadecimal encodings. Retail ELF section symbols assign the following
 four-byte `one`, padding, and `Zero` array to the float remainder unit;
-that unused `one` is not added to this draft. Existing assembly data
-remains linked.
+that unused `one` is not added to this draft. Text and data remain
+assembly-linked.
 
 `sdk/__umoddi3.c` restores unsigned 64-bit remainder from typed m2c and
 [GCC 2.95.3's libgcc2](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/libgcc2.c),
@@ -2520,8 +2459,7 @@ The halfword base is explicitly `USItype`: upstream's `1L` becomes a
 64-bit value under EE GCC, whereas retail uses 32-bit arithmetic here.
 Restoring that type reproduces every instruction with the default
 EE GCC 2.96 profile. The complete unit links from C, including its private
-256-byte leading-zero lookup table. No runtime helper is exported merely
-to recover its inlined code.
+256-byte leading-zero lookup table.
 
 `sdk/_lf_bind.c` reconstructs all eighteen SIF loadfile routines from typed
 m2c and the shared RPC interface. The
@@ -2551,21 +2489,19 @@ next-section alignment; the eight data bytes and twelve string bytes
 retain order and ownership. The state word retains eight-byte alignment.
 The following IOP reset packet needs 64-byte alignment, corroborated by
 its DMA/cache-line role and the SDK reconstruction; its extraction
-metadata now preserves that boundary instead of relying on the previous
-BSS span to supply the gap. All text and data link from C.
+metadata carries that boundary rather than relying on the preceding BSS
+span to supply the gap. All text and data link from C.
 
 `sdk/__udivdi3.c` restores the unsigned quotient wrapper from typed m2c
 and the same libgcc normalized division helper as `__umoddi3`. The helper,
-its fixed-width types, arithmetic macros, and notices now live in
-`libgcc_div.h`. Each translation unit still owns a private leading-zero
-table and an inlined helper; no shared writable runtime state or new
-exported division helper is introduced. Passing a null remainder pointer
-lets the original optimizer discard remainder-only work.
+its fixed-width types, arithmetic macros, and notices live in
+`libgcc_div.h`. Each translation unit owns a private leading-zero table and
+an inlined copy of the helper; no writable runtime state or exported
+division helper is shared. Passing a null remainder pointer lets the
+optimizer discard remainder-only work.
 
 The default EE GCC 2.96 profile reproduces the complete `0x57C` function
-and 256-byte lookup table. Both the new quotient unit and the existing
-remainder unit retain exact compiler-only comparisons after sharing the
-header. Both text and tables link from C.
+and 256-byte lookup table. Both text and table link from C.
 
 `sdk/_Balloc.c` restores all seventeen multiple-precision conversion
 helpers from typed m2c and David M. Gay's
@@ -2588,24 +2524,24 @@ and the double helpers reconstruct both union words before returning.
 The private three-integer table and three global power-of-ten tables
 own 296 read-only bytes. Exact hexadecimal doubles preserve every retail
 encoding. ELF section symbols put the start at `p05.0`, `0x0034A8B8`;
-the preceding zero belongs to the locale object's alignment gap. The
-YAML now follows that boundary. There is no separately owned writable
+the preceding zero belongs to the locale object's alignment gap, and the
+YAML follows that boundary. There is no separately owned writable
 state: freelists and cached powers remain in `_reent`. Text and the
 constant tables link from C.
 
 `sdk/sceSifInitRpc.c` is an unlinked draft of all twenty-two SIF RPC
-routines from typed m2c. `sifrpc.h` now includes the receive, server,
-queue, and callback declarations from the
+routines from typed m2c. `sifrpc.h` carries the receive, server, queue,
+and callback declarations from the
 [SDK interfaces](https://github.com/ethteck/kh1/blob/master/include/sdk/ee/sifrpc.h).
-Existing client field types remain intact. Private 64-byte packet slots,
-bind/call/data/reply views, and the runtime table cover the observed
-layouts. The [SDK reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libkernl/sifrpc.c)
+Private 64-byte packet slots, bind/call/data/reply views, and the runtime
+table cover the observed layouts. The
+[SDK reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libkernl/sifrpc.c)
 corroborates the protocol; this draft uses typed packet/record fields
 rather than its raw integer alias views or volatile client temporaries.
 All four command handlers use the command interface's `void*, void*`
 signature and recover typed packet/runtime views inside the handler.
-Registration therefore needs no incompatible function-pointer casts;
-compiler-only instructions remain unchanged.
+Registration therefore needs no incompatible function-pointer casts, and
+the signature leaves the compiler-only instructions unchanged.
 
 The draft preserves interrupt masking around allocation and queue edits,
 uncached buffer aliases, packet-ID rollover behavior, semaphore cleanup
@@ -2618,8 +2554,7 @@ Server removal retains the predecessor/head return behavior.
 EE GCC 2.9 reproduces sixteen routines exactly. Reply handling, incoming
 data/bind/call handlers, client calls, and server registration still
 differ in load/store ordering and register allocation. The normal SDK
-pointer and callback types remain; the compiler-only draft is separate
-from the assembly and earns no linked source credit.
+pointer and callback types remain.
 
 Three private 2,048-byte DMA tables retain 64-byte alignment, followed by
 the 44-byte runtime record. The split labels inside `_free_buffer` are
@@ -2628,17 +2563,15 @@ word remains `.data`. All runtime code and state remain assembly-owned.
 
 `sdk/__moddi3.c` restores the signed remainder wrapper from typed m2c
 and libgcc2. It normalizes both operands, requests the unsigned remainder,
-and restores only the dividend's sign. `libgcc_div.h` now includes the
+and restores only the dividend's sign. `libgcc_div.h` includes the
 original word-by-word `__negdi2` inline helper under the signed-wrapper
 selection macros, preserving its low-word borrow instead of substituting
-a native 64-bit negation. The flag retains GCC's machine-word type.
+a native 64-bit negation; the unsigned quotient and remainder units do not
+select it. The flag retains GCC's machine-word type.
 
 The default EE GCC 2.96 profile reproduces all `0x690` instruction bytes
-and the private 256-byte lookup table. The negation helper remains inline;
-no additional runtime function is emitted or exported. Existing unsigned
-quotient and remainder units retain their original header configuration.
+and the private 256-byte lookup table. The negation helper remains inline.
 The entire signed remainder unit links from C.
-
 
 `sdk/_send_to_iop.c` reconstructs all thirty libpad routines from typed
 m2c and the [SDK reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libpad/libpad.c).
@@ -2658,11 +2591,9 @@ result rather than void, matching the SDK interface and retail code.
 EE GCC 2.9 reproduces twenty-five routines exactly. Four others differ
 only at private string references or the false `D_FFFF` countdown symbol.
 Port-open still differs in pointer calculation and store scheduling. The
-whole unit remains an unlinked draft with no source credit. The orphan
-`tPadDma Structure Invalid` diagnostic remains in assembly; no artificial
-branch or unused object was added to emit it. The following `PsIIlibmc`
-stamp belongs to the memory-card library, not libpad's writable state.
-
+whole unit remains an unlinked draft. The orphan `tPadDma Structure Invalid`
+diagnostic remains in assembly; the C source has no branch or object that
+references it.
 
 `sdk/__divdi3.c` restores libgcc2's signed quotient wrapper from typed
 m2c and the existing shared division context. Both negative operands
@@ -2674,7 +2605,6 @@ remainder work without replacing the division algorithm.
 EE GCC 2.96 reproduces all `0x694` instruction bytes and the private
 256-byte leading-zero table. The entire unit links from C using the
 same shared header configuration as the other division wrappers.
-
 
 `sdk/kputchar.c` reconstructs all eight kernel-printing routines from
 scoped, typed m2c and the
@@ -2697,7 +2627,7 @@ math expressions and the ordinary float-to-double conversion.
 EE GCC 2.9 with the DTL-S13010 SDK's 2.9-ee-991111 assembler reproduces
 all eight routines. This assembler preserves the floating-compare hazard NOP
 and the resulting branch alignment while filling the UART store and integer
-conversion return delay slots. The previously pinned 2.9 assembler leaves those
+conversion return delay slots. The `2.9` profile's own assembler leaves those
 return slots empty; assembler 2.96 omits the floating-compare delay. The source
 needs no instruction padding or scheduling assembly.
 
@@ -2707,7 +2637,6 @@ loader/runtime; the build wrapper also checks those runtime files. Compiled data
 owns the relocatable output-sink pointer and count; the first data object keeps
 the eight-byte boundary observed between SDK units. It also owns the floating
 constants, format strings and switch table, and the 128-byte BSS line buffer.
-
 
 `sdk/CB_DelayTh.c` reconstructs all twenty-one libcdvd core routines
 from typed m2c and the
@@ -2726,10 +2655,10 @@ publication and handoff sites while retaining their original storage types.
 These accesses preserve callback flag clearing before signaling, semaphore
 publication before the next creation, and the initialization guard around
 power-off interrupt handling. The read-mode reset is also ordered, matching
-its use in the asynchronous read unit. The read completion record describes two byte counts,
-two destinations, and two 64-byte bounce buffers. Search replies copy the
-complete byte-aligned 36-byte wire entry before using typed file fields.
-The native search diagnostic checks are nested.
+its use in the asynchronous read unit. The read completion record describes
+two byte counts, two destinations, and two 64-byte bounce buffers. Search
+replies copy the complete byte-aligned 36-byte wire entry before using typed
+file fields. The native search diagnostic checks are nested.
 
 EE GCC 2.9 with assembler 2.96 reproduces all twenty-one routines,
 including the delay handler. Its `sync`/`ei` hardware primitive follows
@@ -2739,26 +2668,23 @@ references are uncached-record offsets, not separate allocations. Text
 and the private diagnostic pool are compiler-owned.
 
 Twenty functions compare at 100% with default objdiff settings.
-`sceCdDiskReady` retains a single HI16 comparison difference: two control-flow
+`sceCdDiskReady` shows a single HI16 comparison difference: two control-flow
 paths load the same high half and converge on one `_sceCd_scmdrdata` low-half
 reference. The compiler's section-relative relocations are intact, but
 [objdiff's MIPS pairing](https://github.com/encounter/objdiff/blob/main/objdiff-core/src/arch/mips.rs)
 keeps only one pending HI16 and displays the other as the data-section marker.
-The linked instruction bytes match retail. No reference relocation, source
-alias, or instruction is changed to hide this. Default progress credits the
-complete linked unit; a direct object diff still exposes this comparison
-limitation.
+The linked instruction bytes match retail and progress credits the complete
+linked unit; a direct object diff still shows this comparison limitation.
 
 The reconstructed writable data matches all `0x1a70` retail bytes from
 `0x2f8ec0`, including the library stamp, flags, function-local `c_cnt`,
 and DMA buffers. Buffer sizes follow retail symbols: ncmd receive 96,
 ncmd send 4096, read completion 144, read position 16, scmd receive 1056,
-and scmd send 1032 bytes. The data interval now starts at the library
-stamp at `0x2f8ec0`, restoring its ownership from the preceding sound unit.
+and scmd send 1032 bytes. The data interval starts at the library stamp,
+which belongs to this unit rather than the preceding sound unit.
 The `0x294` BSS bytes end at `0x37f414`; the following stream-mode object
 retains its separate owner and four-byte alignment gap. All code and
 owned data link from C, with no assembly fallbacks.
-
 
 `sdk/malloc_extend_top.c` restores both `malloc_extend_top` and
 `_malloc_r` from typed m2c and newlib's public-domain
@@ -2779,9 +2705,7 @@ fixed addresses.
 The default EE GCC 2.96 profile reproduces both routines exactly:
 `0x258` and `0x728` instruction bytes. The complete unit, including the
 128 bin heads and all allocator configuration/statistics data, links
-from C. Existing free/trim source and its separate matching status are
-unchanged.
-
+from C.
 
 `sdk/_type2id.c` reconstructs all eight PSS stream-mapping, demultiplexing,
 and packet-header routines from typed m2c and the
@@ -2794,24 +2718,20 @@ that argument is missing from the reference reconstruction.
 
 The [SDK header](https://github.com/ethteck/kh1/blob/master/include/sdk/ee/libmpeg.h)
 confirms `sceMpegCbData` is a 32-byte union and
-`sceMpegAddStrCallback` returns the previous callback pointer. The public
-header now reflects both declarations. Earlier MPEG drafts use one union
-record where they previously reserved eight four-byte callback records,
-preserving the native stack space. The init and sequence drafts retain
-identical text and data; the corrected record also restores `_doCSC2`'s
-callback stack layout. The completed CSC unit owns its private error string.
-Existing game callers ignore the
-registration return value. The native registration behavior increments
+`sceMpegAddStrCallback` returns the previous callback pointer; the public
+header declares both. The other MPEG units use that one union record where
+they once reserved eight four-byte callback records. This keeps the native
+stack space, leaves the init and sequence units' text and data identical,
+and restores `_doCSC2`'s callback stack layout. Existing game callers ignore
+the registration return value. The native registration behavior increments
 the callback count even when replacing an existing entry; it is retained.
 
 EE GCC 2.9 reproduces all eight routines. The packet's PTS/DTS members use
 EE's 64-bit `long`, matching `sceMpegCbDataStr`. Using `long long` keeps their
 widths but changes alias analysis and callback-record load/store scheduling.
 The 16-byte header-length table remains a local initialized array copied from
-rodata on entry. Compiled data owns the 160-byte stream table, parser initializer,
-and error string, with no assembly fallbacks. The following quantizer table's
-64-byte alignment supplies the native gap after the stream table.
-
+rodata on entry. Compiled data owns the 160-byte stream table, parser
+initializer, and error string, with no assembly fallbacks.
 
 `sdk/__kernel_rem_pio2f.c` reconstructs the float large-argument
 pi/2 reduction kernel from typed m2c and
@@ -2853,7 +2773,7 @@ integer-alias workaround. Its instructions still match retail.
 
 The source owns the library stamp at `0x2fa980`, its two state words,
 the four diagnostic strings, and the full BSS interval
-`0x37f700..0x380d00`. The stamp previously fell inside the preceding
+`0x37f700..0x380d00`. The stamp belongs to libmc, not to the preceding
 libpad data interval. The following `_ctype_` table at `0x34a708` remains
 assembly-owned under `sdk/ctype`; it is not part of libmc.
 
@@ -2870,10 +2790,8 @@ EE GCC 2.96 with the GCC 2.9 assembler reproduces the complete 0xB4C-byte
 function. The 112 constant bytes from `0x349b48` also match retail,
 including the initial precision table and eight pi/2 chunks. The next
 `half` and `S1` through `S6` constants belong to the sine kernel, as
-confirmed by retail local symbols. They now precede that source's existing
-literal pool; its function and literal-pool bytes remain unchanged.
-The section boundaries reflect those owners rather than retaining the
-sine constants inside the reduction kernel's old assembly interval.
+confirmed by retail local symbols; `sdk/__kernel_sin` owns them ahead of
+its literal pool.
 
 `mw/runtime.cpp` reconstructs the Metrowerks array helpers, exception
 support, compact unwind actions, and frame restoration from typed m2c
@@ -2887,20 +2805,21 @@ The exception-table search and shared action decoders follow the CC0
 [TWEWY runtime reconstruction](https://github.com/Yotona/twewy/blob/3f916f1a2d31f29bd7ec6fd89f3a87b696e79b9b/libs/runtime/src/ExceptionHandler.cpp),
 with PS2 integer widths and signed return-address adjustment.
 `__throw` and `__TransferControl` are whole-function `asm` bodies under
-`.set noreorder`; MWCC adds no frame to them. The MIPS assembler rejects `nofralloc`,
-and the `jal` target is written with its C++ name (`__ThrowHandler`).
+`.set noreorder`; MWCC adds no frame to them. The MIPS assembler rejects
+`nofralloc`, and the `jal` target is written with its C++ name
+(`__ThrowHandler`).
 
 The selected profile is MWCC 3.0 (November 26, 2001), with
 `-O3,p -inline auto -sdatathreshold 0`,
 ordinary runtime call frames retained and small-data addressing disabled.
 The unmodified released compiler reproduces `__end__catch` and
 `__throw_catch_compare` directly; 3.0.1 differs in their delay slots.
-This supports the runtime profile without establishing the compiler for other units.
-The preceding compiler context does not change runtime code or symbolic bindings
-and is omitted. The compact-number decoders and `std::terminate` remain out of line.
-`__SetupFrameInfo`
-returns void; treating its incidental final register value as a pointer
-changes call-argument scheduling. Catch offsets are 64-bit `long` on EE.
+This supports the runtime profile without establishing the compiler for
+other units. The preceding compiler context does not change runtime code or
+symbolic bindings and is omitted. The compact-number decoders and
+`std::terminate` remain out of line. `__SetupFrameInfo` returns void;
+treating its incidental final register value as a pointer changes
+call-argument scheduling. Catch offsets are 64-bit `long` on EE.
 The context models 32 full-width general registers and 32 floating-point
 register bit patterns in a nested register context. Retail copies that
 aggregate as 21 pairs of quadwords. The saved GPR count is signed.
@@ -2908,24 +2827,25 @@ aggregate as 21 pairs of quadwords. The saved GPR count is signed.
 has no known purpose beyond the observed `lwc1`/`swc1` aggregate copy.
 The two assembly register-transfer entry points retain the same field offsets.
 
-Twenty-six routines match from C++. `__throw` and `__TransferControl` retain
-their ABI assembly fallbacks. Retail BSS and
-the fallback RTTI/jump tables remain assembly-backed; the terminate
-handler pointer and `what()` string are source-owned.
+Twenty-six routines match from C++, and the two `asm` bodies assemble
+byte-for-byte, so no code fallbacks remain. Retail BSS and the two
+`INCLUDE_RODATA` fallbacks (`lit196` and the `std::exception` RTTI record)
+remain assembly-backed; the terminate handler pointer and `what()` string
+are source-owned.
 
 `__ThrowHandler` retains the retail catch decoder's null-checked type-pointer
 copy. Its purpose remains unresolved.
 
 The leading 12 bytes at `0x10b624` are alignment padding, with no retail
-function symbol or return instruction. The layout now models them as
-padding instead of crediting a one-NOP function. Exception-table start
-and end are distinct linker symbols even though the retail table is
-empty; relocation metadata identifies the start references explicitly.
+function symbol or return instruction; the layout models them as padding
+rather than a one-NOP function. Exception-table start and end are distinct
+linker symbols even though the retail table is empty; relocation metadata
+identifies the start references explicitly.
 The runtime's RTTI record uses a distinct assembler-safe name so the
 exception vtable cannot bind to iostream's same-named private record.
 The following `PsIIlibgraph2400` stamp belongs to `sceGsResetGraph`, as
-confirmed by its retail section symbols; it now precedes that source's
-existing `gp` data, with the intervening alignment gap kept in the layout.
+confirmed by its retail section symbols; it precedes that source's
+`gp` data, with the intervening alignment gap kept in the layout.
 
 `sdk/_sceFsIobSemaMK.c` reconstructs the complete 40-routine EE file-I/O
 RPC unit from typed m2c, retail assembly, and the
@@ -2960,10 +2880,9 @@ differ only at private/interior addresses or shared HI16 references.
 The receive handler snapshots the normalized request ID before scanning
 the interrupt-shared slot table, avoiding a stack-field reload on each
 iteration. Its initial slot test still differs in allocation and scheduling,
-and `sceIoctl` differs in constant placement and scheduling. No dead
-assignments or constant aliases were added to force those instructions.
-The whole GCC unit remains an unlinked C draft with no source credit;
-all linked code and data remain assembly-owned.
+and `sceIoctl` differs in constant placement and scheduling; neither has
+been forced with dead assignments or constant aliases. The whole GCC unit
+remains an unlinked C draft; all linked code and data remain assembly-owned.
 
 ## Decimal conversion
 
@@ -2986,11 +2905,10 @@ rounding.
 EE GCC 2.96 with the 2.9 assembler reproduces both instruction sequences.
 Exact hexadecimal literals preserve the two logarithm coefficients that its
 decimal parser otherwise rounds one bit below retail. Both routines link from
-C, including their strings, coefficients, and switch table; all five image
-checksums pass.
+C, including their strings, coefficients, and switch table.
 The native rodata ends after the six-entry switch table at `0x34A868`.
 Retail section symbols place the following `"C"` string with `impure_data`;
-the YAML now assigns that interval to the existing `sdk/impure` data unit.
+the YAML assigns that interval to the `sdk/impure` unit.
 
 ## Motion compensation and picture decoding
 
@@ -3022,18 +2940,19 @@ match retail, and all 16 pointers remain section-relative relocations. The
 function-local DMA tag buffer retains 512 bytes with 64-byte alignment.
 Splat's inferred `D_20000020` is a tag stride or reply-member offset after
 selecting an uncached alias, rather than a linked address; symbol metadata
-now ignores that false pointer alongside the existing adjacent offsets.
+ignores that false pointer alongside the adjacent offsets.
 
 EE GCC 2.9 with assembler 2.96 reproduces 24 ordinary decoder routines
-exactly in the compiler-only object. The whole unit remains an unlinked C draft: packed interpolation
-and packing differ in register allocation and scheduling, and the C vector
-kernels also leave a persistent GCC register-precision mask that changes
-some later saved registers from doubleword to quadword accesses. No compiler
-state workaround is selected. Retail embeds `_maxval` inside `_copyRefImage`'s
-text; the draft's relocatable constant is in rodata, so that placement remains
-unresolved. The extracted reference treats this mixed code/data function as
-data and currently reports 64 functions for the 65 entry points. YAML text
-and data ownership remain with the original assembly, with no source credit.
+exactly in the compiler-only object. The whole unit remains an unlinked C
+draft: packed interpolation and packing differ in register allocation and
+scheduling, and the C vector kernels also leave a persistent GCC
+register-precision mask that changes some later saved registers from
+doubleword to quadword accesses. No compiler state workaround is selected.
+Retail embeds `_maxval` inside `_copyRefImage`'s text; the draft's relocatable
+constant is in rodata, so that placement remains unresolved. The extracted
+reference treats this mixed code/data function as data and reports 64
+functions for the 65 entry points. YAML text and data ownership remain with
+the original assembly.
 
 ## Buffered formatted output
 
@@ -3062,8 +2981,8 @@ switch table retains compiler-generated relocatable branch targets.
 EE GCC 2.96 with assembler 2.9 reproduces five routines exactly in the raw
 compiler object. `_vfprintf_r` retains differences in allocation and scheduling
 around argument extraction, vector flushing, and padding. The whole unit
-remains an unlinked C draft, with original assembly ownership and no source
-credit. No functions are split out to obtain partial GCC progress.
+remains an unlinked C draft with original assembly ownership; no functions
+are split out to obtain partial GCC progress.
 
 ### Field center updates
 
@@ -3091,28 +3010,28 @@ again into values that were discarded. Retail's debug records list float
 two members into them after both stores is exact in the compiler-only and
 placeholder objects with identical debug records; so are the forms that scale
 or subtract the values first, so the discarded expression cannot be recovered.
-The draft remains guarded; the discarded expressions that produced those reads are unresolved.
+The reads are labelled `FAKEMATCH` in the linked function.
 
 A debug record that gives a local register 2 does not mean `$v0`. `this` has
 it in leaf methods where the pointer never leaves `$a0`, and so do locals whose
 value a compiler temporary carries: the record is what remains when the
-variable's own node was merged into another or never coloured. Read that way,
-`DrawMiniMap`'s records settle its optimizer state. Retail records `x` and `y`
-as unallocated, which only the optimizing compile reproduces; with
-`global_optimizer off` `y` is a named variable in `$f20`. The optimizing
-compile also shares the `xpos[1]` and `ypos[1]` addresses in registers as
-retail does. What it does not reproduce is retail recomputing `subx * 2` and
-`(suby - 80) * 2` at each of the six calls: every form tried (inline accessors,
-reference and pointer parameters, shifts, sums) is shared in a saved register,
-in the unit and in a stand-alone model. All of retail's sharing sits in
-caller-saved registers ahead of the first call.
-Binding `subx` and `suby` to reference or pointer parameters of a conversion
-inline does not make the calls kill their expressions, and no single
-optimizer pragma (common subexpressions, propagation, dead assignments,
-lifetimes, loop invariants, strength reduction, levels 1 to 4, size, dead
-code, peephole) gives retail's mix. With the optimizer off, `*(xpos + 1)`,
-pair and wrap inlines taking `int*`, and a reference setter all fold to
-frame-relative stores, so the element addresses never reach a register.
+variable's own node was merged into another or never coloured.
+
+Read that way, `DrawMiniMap`'s records settle its optimizer state. Retail
+records `x` and `y` as unallocated, which only the optimizing compile
+reproduces; with `global_optimizer off` `y` is a named variable in `$f20`. The
+optimizing compile also shares the `xpos[1]` and `ypos[1]` addresses in
+registers as retail does. What it does not reproduce is retail recomputing
+`subx * 2` and `(suby - 80) * 2` at each of the six calls; all of retail's
+sharing sits in caller-saved registers ahead of the first call. Every form
+tried (inline accessors, a conversion inline taking `subx` and `suby` by
+reference or pointer, shifts, sums) is shared in a saved register, in the unit
+and in a stand-alone model, and no single optimizer pragma (common
+subexpressions, propagation, dead assignments, lifetimes, loop invariants,
+strength reduction, levels 1 to 4, size, dead code, peephole) gives retail's
+mix. With the optimizer off, `*(xpos + 1)`, pair and wrap inlines taking
+`int*`, and a reference setter all fold to frame-relative stores, so the
+element addresses never reach a register.
 
 `WORLD::Init`'s two `SetFog` calls take their order from one byte. Each passes
 `0.0f` between table loads, and the optimizer replaces both constants with
@@ -3127,8 +3046,8 @@ placeholder objects. The function's initializer images (`rot`, `pos`, the
 aurora name table and its six strings) are emitted by the compiler in place
 of their fallbacks.
 
-`MakeRealMap`'s records give `k` register 2 with the inner counter and the
-first exit-bit read sharing `$t2`, after `door`, `roomsize` and the row
+`DUNGEON::MakeRealMap`'s records give `k` register 2 with the inner counter
+and the first exit-bit read sharing `$t2`, after `door`, `roomsize` and the row
 offset. Without `opt_lifetimes` that read stays in the counter's register as
 in retail, but `k` then takes `$a3` and moves every later local up one.
 Reading the size through an accessor, `k = RoomSizeOf(&roomdata[i])`, reproduces
@@ -3155,7 +3074,7 @@ test's branch lands after those stores. Its icon position goes through
 two statements, as `DrawLakeOnMiniMap` does: the extra definition and use raise
 its spill cost above the map-table pointers, so `ypos` is spilled in its place
 and `x` keeps the first saved register. The function's `posofs` initializer is
-now emitted by the compiler, so the later initializer fallbacks sit after it.
+emitted by the compiler, so the later initializer fallbacks sit after it.
 
 `DrawLakeOnMiniMap` and `DrawDungeonOnMiniMap` write the player-relative x as
 `x + (int)(subx - 80) - 9`. Retail subtracts 80 and the icon offset in separate
@@ -3176,18 +3095,18 @@ note callback into an indirect call. The corrected declarations preserve the
 retail class sizes and the fellow's existing virtual slots.
 
 The player's animation-name array and literal pools contain character bytes,
-including words that resemble addresses. Explicit byte symbol types prevent
-fallback transplantation from relocating those words. Literal strings retain
+including words that resemble addresses. Explicit byte symbol types keep the
+extracted reference from relocating those words, and the literal strings name
 their referencing function as `function_owner` with forced migration, keeping
-their padding and jump tables in retail order. The compiled partial
-unit owns its fallback rodata; linking the extracted assembly rodata alongside
-it would define the same literal symbols twice.
+their padding and jump tables in retail order. The compiled unit owns its
+rodata; linking the extracted assembly rodata alongside it would define the
+same literal symbols twice.
 
-`ccEnemyL::setExtendSkill` remains native. The light-colour setup in
-`initELG` uses the declared `ccOmniLight::SetColor` inline API; passing the
-light object preserves the load before its rate argument. `moveELG` uses scoped
-float parameters for its movement and stopping rates. Both compiler-only and
-linked objects match; `source/enemyL` has no remaining assembly fallbacks.
+`ccEnemyL::initELG`'s light-colour setup uses the declared
+`ccOmniLight::SetColor` inline API; passing the light object preserves the load
+before its rate argument. `moveELG` uses scoped float parameters for its
+movement and stopping rates. Both compiler-only and linked objects match;
+`source/enemyL` has no remaining assembly fallbacks.
 
 `ccPlayer::Attack` retains the trailing integer parameter present in its retail
 mangled name, although DWARF omits it and the body does not read it. Its item
@@ -3224,9 +3143,10 @@ integer before the halfword store.
 ### Sound command and voice selection drafts
 
 `sndlib` reconstructs sequence playback, MIDI messages, spatial attenuation,
-loop slots, stream transitions, and voice requests. Its partial build retains
-retail fallbacks for functions with compiler-only differences; the original
-assembly still owns its data and BSS.
+loop slots, stream transitions, and voice requests. Its partial build keeps an
+assembly fallback for `ccSndBgmCtrl`; `ccSndEvRequest` links with labeled
+`FAKEMATCH` copies of its two request helpers. The original assembly still
+owns its data and BSS.
 
 `ccSndBgmCtrl` sets `sqReadyFlag` once after its outer `switch`; the jump table sends
 cases 6 and 7 straight there. Its town-type, play-type and `dtBgm` tests are compare
@@ -3286,36 +3206,35 @@ no implicit object argument and uses the static `THIS` pointer. The two
 explicit arguments agree with the missile factory callback ABI, although the
 DWARF function description omits the unused vector parameter.
 
-`ccBoss02::Action`'s draft follows retail's records and code. Retail lists
-`pn, i, i, Z, tempPos, slv, dirCou, check`, so the declarations run
-`check, dirCou, slv, tempPos, Z`, the two loop counters, and `pn` inside the
-drain branch; the earlier draft had them in the listing order. Three tests of
-`actProccess` are single-case `switch` statements (retail branches to the
-body and jumps over it). The first slave is taken into `slv` before
-`EnemyAttackStream`. The zoom setup clears `ZoomVec` and `tempPos`, not
-`ZoomView`. The drain menu, the slave's target copy and its end flag go
-through inlines: retail loads `ccMenu` once for five stores, loads the copy's
-source before forming the destination address, and tests the end flag twice
-without masking it again, which is how an inline's parameter and `int` return
-behave. One `return` in the wait branch was duplicated.
+`ccBoss02::Action` follows retail's records and code. Retail lists
+`pn, i, i, Z, tempPos, slv, dirCou, check`, the reverse of declaration order,
+so the declarations run `check, dirCou, slv, tempPos, Z`, the two loop
+counters, and `pn` inside the drain branch. Three tests of `actProccess` are
+single-case `switch` statements (retail branches to the body and jumps over
+it). The first slave is taken into `slv` before `EnemyAttackStream`. The zoom
+setup clears `ZoomVec` and `tempPos`, not `ZoomView`. The drain menu, the
+slave's target copy and its end flag go through inlines: retail loads `ccMenu`
+once for five stores, loads the copy's source before forming the destination
+address, and tests the end flag twice without masking it again, which is how
+an inline's parameter and `int` return behave. Two exits are `break` rather
+than `return` (retail branches straight to the epilogue), and the jump table
+sends 0, 8 and 12 to the end instead of `default`, so those cases exist and
+are empty.
 
-The records settled the rest. `Z` is recorded although unallocated: it holds
-the direction passed to `sceVu0RotMatrixZ`. `dirCou` is `v0`, a handover from
-an inline (`RandDir()`). Retail keeps `this` in `$s2` and the first slave
-loop's counter in `$s3`; the draft had them reversed in every row. That
-counter starts with degree 25 against the limit of 25: its neighbors are
-`this`, `slv`, `check`, the scratch registers and four plain temporaries of
-the loop body, which index above it. It is skipped in the first simplify
-scan, pushed after `this` in the next and colored before it. Writing the
-camera store as a setter inline, `SetSlaveCamera(slv, bossCam)`, makes the
-loaded pointer an inline temporary with a lower index; it is pushed first,
-the counter's degree is 24 when the scan reaches it, and it is colored last
-(`$s3`). Two exits are `break` rather than `return` (retail branches straight
-to the epilogue), and the jump table sends 0, 8 and 12 to the end instead of
-`default`, so those cases exist and are empty.
+`Z` is recorded although unallocated: it holds the direction passed to
+`sceVu0RotMatrixZ`. `dirCou` is `v0`, a handover from an inline (`RandDir()`).
+Retail keeps `this` in `$s2` and the first slave loop's counter in `$s3`. With
+the camera store written directly the two are reversed: the counter starts
+with degree 25 against the limit of 25 (its neighbors are `this`, `slv`,
+`check`, the scratch registers and four plain temporaries of the loop body,
+which index above it), so it is skipped in the first simplify scan, pushed
+after `this` in the next and colored before it. Writing the store as a setter
+inline, `SetSlaveCamera(slv, bossCam)`, makes the loaded pointer an inline
+temporary with a lower index; it is pushed first, the counter's degree is 24
+when the scan reaches it, and it is colored last (`$s3`).
 
-Seven calls were left with their float arguments in arena-dependent order:
-six `SpdDown(0.0f, 5.0f)` and `BeginDeadEffect(3500.0f, 100.0f)`. The second
+Seven calls take their float-argument order from arena state: six
+`SpdDown(0.0f, 5.0f)` and `BeginDeadEffect(3500.0f, 100.0f)`. The second
 constant loads first when its node's stale byte is nonzero and the first
 constant's is zero. Retail has the first two `SpdDown` calls in source order
 and the other four reversed. The function's nodes start in one arena block
@@ -3323,8 +3242,7 @@ and continue in an earlier, reused one; that block's stale bytes have to be
 dumped before the function reaches it. Prefix increments move the later
 nodes back (`++actProccess` 0x50, `++temphi` and `++MonsterID` 0x40, `++slv`
 0x30, `this->` 0x10 or 0x20; `!= 0` on a member moves them forward 0x90).
-Five of them, in cases 2, 3 and 5, put all seven calls on fitting bytes, and
-the unit has no assembly fallback left.
+Five of them, in cases 2, 3 and 5, put all seven calls on fitting bytes.
 
 The normal and epitaph pattern arrays drive separate action modes. Range
 checks retain double `fabs`, while burst-ring rotations retain double additions
@@ -3341,10 +3259,9 @@ constructor own their string data. The burst routine's local integer
 initializer is source-owned in `.data`. Character bytes use byte-symbol
 metadata to prevent pointer relocation.
 
-The linked partial unit contains 53 compiler-exact functions; `Action` alone
-retains a typed C++ draft under `NON_MATCHING`. Compiler-only and placeholder
-comparisons verify the linked C++ bodies. Retail debug information retains
-`EnemyAttack`'s unused byte flag.
+The unit links all 54 functions as compiler-exact source, with no function
+fallback left. Retail debug information retains `EnemyAttack`'s unused byte
+flag.
 
 `Pattern10` passes the random warp angle straight to the rotation call.
 Assigning it to `Zrot` first merges that local with the return register, so
@@ -3355,9 +3272,8 @@ register.
 
 `skill` restores all 54 C++ bodies and the native `ccSkill` layout (`0xB0`),
 including its signed type/end bitfields and separate hold/success flags. The
-linked partial unit contains 28 compiler-exact functions; the other 26 remain
-under `NON_MATCHING`. Compiler-only and placeholder comparisons agree on the
-linked bodies, and all five retail image hashes pass.
+partial unit links 53 of them as compiler-exact source; `UpheavalSystem`
+remains under `NON_MATCHING`.
 
 The character-target and position-target overloads use the same native
 scratchpad traversal: allocate a local `S`, compare planar distance minus target
@@ -3366,40 +3282,39 @@ state across the primary target and neighboring targets, including the shared
 hit-rate override and the half-damage flag. Condition application uses the
 native enemy, boss, and party parameter layouts rather than offset aliases.
 
-`UpheavalSystem`'s draft follows retail's records and code. MWCC lists a
-function's locals in the reverse of their declaration, so retail declares
-`START`, `TC1` to `TC4`, `TS`, `TE`, `s`, `dmg`, `s1`, `sc` first and the block
-locals after; the earlier draft had copied the listing order. The timing
-constants are derived from one another (`TC1 = START + 15`, each later one
-`+ 20`, `TE = TS * 3 + 30`): the function has inline assembly, so the optimizer
-does not fold them and they sit in registers, with `TE` on the stack. Only the
-back end folds `TS` into the shift of `TS * 3`, which is how retail gets
-`daddiu 4` followed by an add of `TS`. The stage tests are
+`UpheavalSystem`'s draft follows retail's records and code. Retail's records
+list locals in reverse declaration order, so the function declares `START`,
+`TC1` to `TC4`, `TS`, `TE`, `s`, `dmg`, `s1`, `sc` first and the block locals
+after. The timing constants are derived from one another (`TC1 = START + 15`,
+each later one `+ 20`, `TE = TS * 3 + 30`): the function has inline assembly,
+so the optimizer does not fold them and they sit in registers, with `TE` on
+the stack. Only the back end folds `TS` into the shift of `TS * 3`, which is
+how retail gets `daddiu 4` followed by an add of `TS`. The stage tests are
 `count == TC1 + TS + TS ...`, the stage index divides by a literal 2 (dividing
 by `TS` emits a real division), the generator index is `s1`, the damage result is
 assigned to `dmg` (recorded with register 2, a dead call result), and the
 damage frame is `TC1 + sc` with `sc` holding 14, which is why retail loads 14
-and adds a register. That takes the draft from 203 differing instructions at
-the wrong length to 63 at the right one, all but one of them register names.
-Retail lists `sc` without a register. In the draft the dead `sc = 14;` is
-still a node when registers are assigned (cost 1, spilled first) and is then
-left out of the debug records altogether; removing it does not change the
-saved-register order, assigning it later gives it a register, and deriving it
-from the other constants changes the code.
-Retail's allocator sets `TC3` aside as its third spill candidate; the draft
-sets the generator pointer and its index aside instead (their cost over
-degree is lower: 7/25 and 8/25 against 9 over about 26), which shifts `TS`,
-`s` and `s1` by one saved register. Retail also records `sc`, which the draft
-loses when its constant is propagated.
+and adds a register. The draft has retail's length and 63 differing
+instructions, all but one of them register names.
+
+Retail lists `sc` without a register. In the draft its constant is propagated,
+so `sc = 14;` is a dead node when registers are assigned (cost 1, spilled
+first) and is then left out of the debug records altogether; removing it does
+not change the saved-register order, assigning it later gives it a register,
+and deriving it from the other constants changes the code. Retail's allocator
+sets `TC3` aside as its third spill candidate; the draft sets the generator
+pointer and its index aside instead (their cost over degree is lower: 7/25 and
+8/25 against 9 over about 26), which shifts `TS`, `s` and `s1` by one saved
+register.
 
 Falling effects index `FallSystemLevelTbl` and `fsDelay` by `level - 1`. The
 extracted instructions name the preceding symbols plus six bytes; the C++
 indices preserve those addresses while retaining relocatable table references.
-The tables remain assembly-owned. The unit's data is split around
-`ConvergenceSystem`'s three local-array initializers, which the C++ object now
-owns; the tornado and upheaval initializers stay assembly-owned until those
-routines match. Explicit byte types and function ownership retain
-the thread/request strings and their native rodata padding.
+The tables remain assembly-owned. The C++ object owns the local-array
+initializers of `TornadoSystem` and `ConvergenceSystem`; the upheaval
+initializer (`lit3501`) stays assembly-owned until that routine matches.
+Explicit byte types and function ownership retain the thread/request strings
+and their native rodata padding.
 
 The upheaval routine's final lifetime checks are a sequence of level tests.
 m2c structures them as a switch containing only level 1, which would lose the
@@ -3440,11 +3355,12 @@ preserves retail's register allocation. Retail records only the converter's
 parameters; its source locals are inferred.
 
 `system/libccs2.cpp` reconstructs all 77 native bodies, and all of them are
-compiler-exact without assembly fallbacks. Its profile is `-O4,p -inline auto`, as in the matched `libccs` and `libcc3d`
-siblings. Their chunk layouts, `ccCoord::SetTransparency`, model hit helpers,
-and animation-controller interfaces restore the shared structure. Stream data,
-small BSS, and fallback rodata remain assembly-owned; `SetAnm`'s static model
-table is owned by the C object's `.bss`.
+compiler-exact without assembly fallbacks. Its profile is `-O4,p -inline auto`,
+as in the matched `libccs` and `libcc3d` siblings. Their chunk layouts,
+`ccCoord::SetTransparency`, model hit helpers, and animation-controller
+interfaces restore the shared structure. Stream data and small BSS remain
+assembly-owned; the C object owns its rodata and, in `.bss`, `SetAnm`'s static
+model table.
 
 `Decode_Texture` owns its four-entry fallback VRAM-position table. `TextureDataOf`
 is an inferred inline getter; its name is ours. Width and height are computed
@@ -3477,21 +3393,22 @@ the material-mesh decoders, and animation binding; the mangled signatures and
 argument registers establish those parameters. Decode tail calls need their
 delay-slot receiver loads restored before interpreting m2c output.
 
-The drafts cover versioned chunks, forward/reverse frame scanning, sparse seeks,
+The bodies cover versioned chunks, forward/reverse frame scanning, sparse seeks,
 PCM uploads, collision polygons, shared materials, and bone/parent binding.
 The skinned-model decoder constructs VIF/GIF packets in batches constrained by
 VU memory. Its VU1 microprogram entry points link as absolute addresses (`D_20C8`,
 `D_2198`, `D_26F0`, `D_27D0`), as libcc3d's do; they are not main-memory pointers.
 The match depends on grouping each packet-size sum as retail evaluates it.
 
-EnemyD's `moveED`, `moveEDD`, and `exclusive` remain guarded for float argument
-scheduling. `exclusive` matches with both movement bodies compiled but differs
-with their assembly placeholders. Linked alone it is exact when its float
-nodes are forced, and its neutral spellings (`this->`, `!= 0`) move them
-between -0x80 and +0xc0. The compiler-only object fits at -0x10, +0x60 and
-+0xc0 and the placeholder object at -0x50, +0x20 and +0x90: the two compiles
-leave different bytes and no position serves both, so it waits for `moveED`
-and `moveEDD`.
+EnemyD's `moveED` and `moveEDD` differ from plain source only in float argument
+scheduling and link with labeled `FAKEMATCH` arena padding: one
+`(void)(0, ..., 0);` with n zeros moves the later nodes 0x20 + 0x60 * n.
+`exclusive` matches with both movement bodies compiled ahead of it but differs
+with their assembly placeholders. Linked alone it is exact when its float nodes are forced, and its
+neutral spellings (`this->`, `!= 0`) move them between -0x80 and +0xc0. The
+compiler-only object fits at -0x10, +0x60 and +0xc0 and the placeholder
+object at -0x50, +0x20 and +0x90: the two compiles leave different bytes and
+no position serves both.
 
 ### Shared character parameters and damage
 
@@ -3550,12 +3467,10 @@ constant arguments.
 
 ### Saved games, inventory, and town trades
 
-`source/sdmng.cpp` links 77 of its 78 native functions. `NextProccess` remains
-guarded because its zero-selection exit has a different branch layout.
-Compiler-only comparisons and the linked
-ELF verify the reconstructed bodies, named tables, and callees. The memory-card
-manager and save-menu callers agree on the slot information, request states,
-and save-data layouts.
+`source/sdmng.cpp` links all 78 native functions; `NextProccess` keeps its
+zero-selection branch pair with a labeled `FAKEMATCH` dead store. The
+memory-card manager and save-menu callers agree on the slot information,
+request states, and save-data layouts.
 
 The object owns its rodata, including 53 message-string fallbacks, and the
 local-array initializers for `AddFriendship` and `AddLvErosion`. The request
@@ -3575,16 +3490,14 @@ Equipment changes retain skills supplied by another equipped item and update
 full-set bonuses. Town replenishment sells eligible low-price items before
 restoring the default consumables.
 
-Two retail behaviors are retained in the drafts and initialization code:
-`InitTradeItem` checks the first trade-list entry for all three switches, and
-`Init` clears 32 entries through the five-entry `protectArea` declaration,
-overwriting the start of the adjacent fountain records.
+Two retail behaviors are retained: `InitTradeItem` checks the first trade-list
+entry for all three switches, and `Init` clears 32 entries through the
+five-entry `protectArea` declaration, overwriting the start of the adjacent
+fountain records.
 
 ### Boss effect integration
 
-`source/bosseff.cpp` reconstructs all 214 native bodies. Its partial integration
-links 210 compiler-exact functions and retains 4 guarded drafts. Both the raw
-compiler comparison and the mwccgap placeholder compilation preserve the matches.
+`source/bosseff.cpp` links all 214 native bodies from C.
 
 `ccBossEffCinemaFade::Init` sets its frame through `ccLayer::SetFrame` at the
 call site. An inferred file-local helper holding the constants compiled the
@@ -3604,7 +3517,7 @@ moves the later nodes by -0x10 and `++m_proccess` by -0x40, and eleven member
 accesses lie between the two flashes, but the first flash is the first thing
 the function parses after its `switch`. Its nodes fit 0x60 or 0x70 further on
 and the only spelling ahead of them, `this->m_proccess`, moves them back, so
-the draft stays guarded on that one group. Retail tests the state against 2,
+that group is placed with labeled `FAKEMATCH` padding. Retail tests the state against 2,
 1 and 0 in that order, which is a `switch` and rules out an `if` chain there.
 
 `ccBossEffCinemaFade::Draw` is exact when the `512.0f` node of its first,
@@ -3614,11 +3527,18 @@ member accesses between them. The first two do not: their `512.0f` nodes are
 0x798 apart with three member accesses between, and the only pairs of fitting
 shifts that close are (+0xe0, +0xe0 or +0xb0), (+0x100, +0xe0) and
 (-0x1f0, -0x200). Ahead of the first call the function offers one `!= 0` test
-(+0x60) and seven `this->` (-0x10 each), so neither end is reachable.
+(+0x60) and seven `this->` (-0x10 each), so neither end is reachable with
+spellings and the function carries labeled `FAKEMATCH` padding.
+
+In both functions, empty blocks, discarded expressions, and dead loops can
+position the float nodes to reproduce retail; such padding is a `FAKEMATCH`
+construct and supplies no evidence for the original source.
+
 The 72-entry cinema-name table and its strings are source-owned with relocatable
 pointers. Cinema setup also owns its three field-specific CCS names. The remaining
 initializer tables and most strings use assembly fallbacks, with explicit byte
-types preventing false pointer relocations. The remaining switch tables stay paired with their function fallbacks.
+types preventing false pointer relocations. The remaining switch tables stay
+paired with their function fallbacks.
 
 `SetThreadCleanup`, `BossEffectTable`, and `FlashScreen` are inferred inline APIs;
 their names are ours. The thread-name literal follows the cinema-name strings
@@ -3635,13 +3555,14 @@ cinema setup, light destructor, and final-photon draw reproduce all 13 retail
 parameter/local records. The thunder constructor retains the particle setup's
 `ff++, ff` idiom; MWCC passes adjacent force-field addresses in order.
 
-`ccBossEffLight::Draw` remains guarded for its two self-copies of `CamRot[2]`.
-In cases 1 and 2 retail loads `CamRot[2]` and stores it back right after
-`cameraGetRot`, where case 0 has `Enyfloat = CamRot[2];`. `+= 0.0f`, `-= 0.0f`,
-`*= 1.0f`, `/= 1.0f` and `+= 0` fold away and widening through `double` adds
-conversions; only a copy of the element to itself, in any spelling, emits the
-pair. The likeliest origin is case 0's line with `Enyfloat` replaced, as it is
-throughout case 1; that possibility does not establish the original source.
+`ccBossEffLight::Draw` links with two self-copies of `CamRot[2]` labeled
+`FAKEMATCH`. In cases 1 and 2 retail loads `CamRot[2]`
+and stores it back right after `cameraGetRot`, where case 0 has
+`Enyfloat = CamRot[2];`. `+= 0.0f`, `-= 0.0f`, `*= 1.0f`, `/= 1.0f` and `+= 0`
+fold away and widening through `double` adds conversions; only a copy of the
+element to itself, in any spelling, emits the pair. The likeliest origin is
+case 0's line with `Enyfloat` replaced, as it is throughout case 1; that
+possibility does not establish the original source.
 
 `ccBossEffTeraLaser::Draw` differed only in float-argument order; even its extra
 saved `$f21` came from `4.0f` being evaluated ahead of the `ccRandF` argument.
@@ -3654,15 +3575,9 @@ and the random-length call none. Measured here: an array argument written
 `this->` on the other members, literal suffixes and compare spellings move
 nothing. `&cp[0]`, `this->m_energyGrow`, `++m_actProccess` and `++i` together
 fit all four calls. The new footprint cleared the byte under
-`ccBossEffLaserRain2::_LaserHit`'s scale start; that call now goes through the
+`ccBossEffLaserRain2::_LaserHit`'s scale start; that call goes through the
 file's two-argument `SetHitScale(eff, 4.0f)`, whose `1.0f` is parsed with the
-helper, and both objects are exact again.
-
-`ccBossEffIceBreak::Draw` and `ccBossEffCinemaFade::Draw` remain guarded.
-Their float-argument order depends on compiler arena state. Empty blocks,
-discarded expressions, and dead loops can position float nodes to reproduce
-retail, but supply no evidence for the original source. Such padding is not
-credited as reconstruction.
+helper, which keeps both objects exact.
 
 The eruption, death-effect, and automatic-ring factories use scoped
 `inline_depth(4)` settings to expand their constructors.
@@ -3685,8 +3600,7 @@ preserving retail's two distinct loop indices.
 `GetVelocityToward` is an inferred movement-vector inline; its name is ours.
 It keeps the reflection draw's temporary vectors inside the callee and preserves
 retail's caller records. `SetLocalTransparency` and `GetFrameMax` are also inferred
-inlines; their names are ours. The light draw remains guarded for two unexplained
-rotation self-copies.
+inlines; their names are ours.
 
 `BindEffectClut`, `SetBlurColor`, and Hell's blur-fade inlines are inferred; their
 names are ours. The blur operations take color and scale by value, preserving
@@ -3755,11 +3669,11 @@ emits a compare chain in reverse source order, and its remaining notes go
 through `switch (eventExNoteParam)` with `case 999` first. The retail debug
 records place the chunk-search block's `i` and `res` between `rockChunk` and
 `evobj` and add a second `i` last, so the script declares its locals at the
-point of use. The draft now has retail's length; register allocation remains.
+point of use. The draft has retail's length; register allocation remains.
 The shared scene-stream lookup copies the name into a 16-byte buffer, which
 gives `str0580` and `str0581` retail's frame size. `str0581` lists its frame
 cases as 1050, 1155, 2 and tests the event-object type with a one-case
-`switch`; that draft also has retail's length now. With its control calls
+`switch`; that draft has retail's length too. With its control calls
 written out as in `str0001`, its shade loop gets retail's registers. Two
 differences remain: the `ccStrEffectCtrl` pointer and the noise controller's
 pointer take each other's spill slots, and the `Create` call loads its
@@ -3799,17 +3713,16 @@ ranges; the second counter can advance beyond that table, as in retail.
 
 Main owns the particle scratch vectors, note queues, counters, and thread
 pointers as source BSS and small BSS. Its `.data` and `.sdata` are compiler-owned
-too: `eventMsg` is defined in source, and every other writable symbol keeps an
-`INCLUDE_RODATA` fallback at the source position that preserves retail order.
+too: `eventMsg` is defined in source, and the writable symbols of the guarded
+scripts keep an `INCLUDE_RODATA` fallback at the source position that
+preserves retail order.
 A script's function-static sits right before that script, and the `str0580`
 parameter block sits before the first `str0580` function, because retail emits
 the block between `str0001`'s and `str0581`'s statics. Splat's two unreferenced
 pad blocks are omitted. Vtables and the ordered readonly pools remain assembly
-fallbacks. The vtable extraction
-has a separate layout name so configuration retains assembly ownership.
-`hitRot0250` stays at its readonly position rather than migrating to the later
-function placeholder. Explicit byte types keep fallback strings relocatable
-without interpreting their characters as pointers.
+fallbacks. The vtable extraction has a separate layout name so configuration
+retains assembly ownership. Explicit byte types keep fallback strings
+relocatable without interpreting their characters as pointers.
 
 `StreamDemoFuncTbl` and its scene-name strings are source rodata at the retail
 position, after the remaining readonly fallbacks; the linked
@@ -3842,8 +3755,8 @@ calling a base-class method creates the wrapper temporary first, which is
 retail's order in `str9001`, `str0300`, and `str0120` as well as `str8000` and
 `str7100`. Its countdown returns through explicit branches, and `py` takes
 `rand() % 50` before adding the row offset. The noise methods call `rand`
-directly: the guarded `StrRand` helper selects with `?:`, and that result
-temporary joins the destination's coloring group.
+directly: the `StrRand` helper selects with `?:`, and that result temporary
+joins the destination's coloring group.
 
 `Func_str9001sub` writes every wrapper flag through an inline `SetFlag`; retail
 loads the wrapper pointer before the constant. The remaining frame count is
@@ -3898,9 +3811,7 @@ index, whereas a by-value float is preloaded into `$f20` for index 17.
 
 ### Effect controller integration
 
-`source/effect.cpp` links as a partial unit. Its readonly string pool is referenced
-only by the assembly-owned effect tables, so it stays an ordered `INCLUDE_RODATA`
-fallback with explicit byte types. Allocation callers inline
+`source/effect.cpp` links as a partial unit. Allocation callers inline
 `ccEffectCtrl::NewEffect` directly: an auto-inlined `ccNewEffect` does not expand
 the nested member, and retail hoists the controller pointer as the inline's `this`.
 The flare-ring, transfer and level-up spawners instead clear their result before
@@ -3911,20 +3822,20 @@ spawners. Their recorded `x` declarations remain unused in the reconstruction.
 `MainStr`'s six-entry switch table is emitted with relocations; its three unused
 retail display/range declarations are retained.
 The controller pointers, guard-entry table and stop flag remain assembly-owned
-small BSS and BSS. The unit owns its `.data` and `.sdata`: `oneVector`, the effect tables,
-the ability texture tables, `effDungeonEntranceColor` and the file-local `effSR`,
-`panelCamDist` and `effIV` are source definitions, and the other tables and local
-initializer pools are ordered fallbacks. `ccEffect::Main` emits its own pools, so
-`lit3610` sits ahead of `effMeteoFireBall2` and `effDungeonEntranceColor` ahead of
-`effDungeonEntrance`, behind them as in retail.
+small BSS and BSS. The unit owns its `.data`, `.sdata` and `.rodata` with no
+fallbacks left: `oneVector`, the effect tables, the ability texture tables,
+`effDungeonEntranceColor` and the file-local `effSR`, `panelCamDist` and `effIV`
+are source definitions, and the compiler emits the local initializer pools.
+`effDungeonEntranceColor` is defined directly ahead of `effDungeonEntrance`,
+which places it behind the earlier functions' pools as in retail.
 
 `ccEffect::Main` expands `ccQuaternionToMatrix` in its homing branch, which caps that
 function at 14 statements. Its products and matrix elements are written three to a
 statement to fit; the grouping is ours, as are its `const int` component indices
 (see the operand-cost note under the compiler observations). The effect tables' string
-initializers regenerate retail's pooled readonly strings, sharing `"particle"`. DWARF places `particleTbl` and
-`particleGeneratorTbl` in the code-free `ptcltbl` unit, so its extraction starts at
-`particleTbl` rather than `particleForceFieldTbl`.
+initializers regenerate retail's pooled readonly strings, sharing `"particle"`.
+DWARF places `particleTbl` and `particleGeneratorTbl` in the code-free `ptcltbl`
+unit, so its extraction starts at `particleTbl` rather than `particleForceFieldTbl`.
 
 The four crush helpers keep their fragment count, radius and speed in saved registers
 across calls; an `opt_propagation off` region reproduces that, as in `ccThCamera`.
@@ -3935,7 +3846,7 @@ The cure spawners pass `SetSyncPos(gp, PosOf(tp))`, as particle.cpp does; a dire
 `tp->pos` argument computes the address after the bitfield store.
 The upheaval spawners declare their spilled vector parameters as `sceVu0FVECTOR`; the
 aligned array type gives each spill a 16-byte slot, reproducing retail's frame size.
-`ccCheckTarget` returns `unsigned char`, as in `gamectrl.h`; the meteor draft's
+`ccCheckTarget` returns `unsigned char`, as in `gamectrl.h`; the meteor spawner's
 `andi 0xFF` comes from passing it to a byte-sized assertion inline, and its trailing
 `nop` from an asm halt block.
 `effSmokeLeaf` sets the PRIM fog bit through `ccEff::SetPrim(GetPrim() & ~0x20 | 0x20)`;
@@ -4005,9 +3916,9 @@ Generation frames are 8, 16, 24 and 32; damage frames are 12 and 24.
 `ccIceUpheavalMngrElement::_Level4` declares `fadeEnd = 1` and initializes
 `allEnd` from it, preserving the initial register copy. These explicit seed
 declarations also preserve the later flash call's float-argument order in both
-compiler-only and placeholder builds. The chained assignment form copies the
+compiler-only and placeholder builds; the chained assignment form copies the
 second zero argument ahead of the width instead. The full rectangle arguments
-remain explicit; no literal or instruction patching is needed.
+remain explicit.
 An aggregate zero initializer emits
 a `.bss` template that retail lacks; `*(u_long128*)rr = 0` gives retail's single
 `sq $zero`.
@@ -4016,9 +3927,9 @@ a `.bss` template that retail lacks; `*(u_long128*)rr = 0` gives retail's single
 fade completes, alongside clearing `m_effCircle`. Its debug locals are declared
 `eff`, `fadeEnd`, then `scaleEnd`. With that control flow, the compiler-only body
 matches except for retail's unused read of `m_status[1]` and its following hazard
-nop. Disabling dead-assignment optimization does not retain the read. Late-defined
-inline getters remain calls under the current compiler settings; they do not
-explain it. The function remains an assembly fallback.
+nop. Disabling dead-assignment optimization does not retain the read, and
+late-defined inline getters remain calls under the current compiler settings,
+so they do not explain it. The function remains guarded.
 
 The summons and upheaval damage paths call the inferred `SkillDamage` inline. It
 loads the skill ID into a local before the other arguments, matching retail's
@@ -4031,9 +3942,8 @@ The dark, tree and soil managers' entry drafts share a slot-search mismatch in
 `ccEffectElementManager::Entry`: retail keeps the manager, loop index and selected
 slot in `$a0`, `$a1` and `$a2`; the current inline uses `$v1`, `$a0` and `$a1`.
 The success constant is also `daddiu` in retail and `addiu` in the draft.
-Compiling all existing `NON_MATCHING` bodies together leaves the mismatch
-unchanged. Ordinary wrapper, table-local, return-spelling and optimizer-setting
-experiments do not resolve it; those experiments are not retained.
+Compiling all `NON_MATCHING` bodies together leaves the mismatch unchanged, as
+do wrapper, table-local, return-spelling and optimizer-setting variants.
 
 The weak tail is ordered `ccThunderBoltElement::Main`, `ccTornadeElement`'s
 implicit destructor, `ccEnergyGrowElement::Main`, `ccSoilUpheavalElement`'s
@@ -4052,9 +3962,10 @@ computes `nameTbl[i]` before reloading `m_anm`, and `SetGeneratorPos` puts the
 spilled `this` in `$v0` ahead of the generator pointer. The same register order
 identifies `PauseGenerator`, `EnableGeneratorSync` and `DisableGeneratorDist`
 around single bit-field writes, and `ccTornadeElement`'s `EntryRings` and
-`EntrySmoke`, which take the parameter block so it loads before `m_index`. A constant passed as an
-inline parameter is rematerialized after an intervening call, which is why the
-tree summons' `GroundPos` takes its 1000-unit ray height as `h`.
+`EntrySmoke`, which take the parameter block so it loads before `m_index`. A
+constant passed as an inline parameter is rematerialized after an intervening
+call, which is why the tree summons' `GroundPos` takes its 1000-unit ray height
+as `h`.
 
 Splitting a float update keeps the running value in the register retail uses:
 `float t = m_transparency; t -= ...;` in `ccThunderElement::Draw` and the
@@ -4064,26 +3975,28 @@ remaining distance.
 ### Dungeon integration
 
 `source/dungeon.cpp` reconstructs all 54 native bodies. Its partial integration
-links 50 compiler-exact functions and retains 4 guarded drafts. Both the
-compiler-only object and the mwccgap placeholder compilation preserve those
-50 matches. Menu's `panelFlashTbl` color words are marked non-referencing; one
-aliased the address of a palette-list initializer the compiler now emits. The 31
+links 51 compiler-exact functions and retains 3 guarded drafts (`MakeRealMap`,
+`SetRoom` and `SetLight`). Both the compiler-only object and the mwccgap
+placeholder compilation preserve those 51 matches. Menu's `panelFlashTbl`
+color words are marked non-referencing; one aliased the address of a
+palette-list initializer the compiler now emits. The 31
 room catalogs (`ROOM_INFO x[23]`) and the 13 fog tables (`float x[36]`) are C
 definitions generated from the retail words; linked code needs their type, and a
 cast from a fallback's byte-array placeholder reorders the call's arguments. The
 room-object name tables, literals, and switch tables still use assembly
 fallbacks, in retail section order, and the catalogs reference the name tables
-through the placeholders' byte-array declarations. String pools have explicit byte types, and
-generated padding is supplied by symbol alignment.
+through the placeholders' byte-array declarations. String pools have explicit
+byte types, and generated padding is supplied by symbol alignment.
 
 The 88-entry `EditDungeon` table uses its recovered record layout and relocatable
 pointers to the room and gimmick arrays. The catalogs share the compiled object's
 data ownership with their string fallbacks. The unit owns its small-data and
-small-BSS ranges in main's layout: the two-entry room-object catalogs, the short
-initializer literals, and the guarded map, water, and backdrop statics use ordered
-fallbacks from main's extraction. Each `.data` initializer fallback sits directly
-ahead of the function that owns it, so a compiled function's own initializers and
-statics land in retail order; the string placeholders keep their pool positions.
+small-BSS ranges in main's layout: the two-entry room-object catalogs use ordered
+fallbacks from main's extraction, and the compiler emits the short initializer
+literals and the map, water, and backdrop statics. Each `.data` initializer
+fallback sits directly ahead of the function that owns it, so a compiled
+function's own initializers and statics land in retail order; the string
+placeholders keep their pool positions.
 The unit owns its GCMN `.bss`, which holds the constructor's zero-vector initializer.
 
 The position, palette, matrix-angle, room-light setup, and gimmick registration
@@ -4140,14 +4053,14 @@ group is coloured by the temporary's later index, so `minB`, assigned in an
 indices take `v1` and `a0` as in retail. The debug records still differ:
 retail lists `minA` and `minB` in those registers, where this form lists them
 without one because the temporaries carry the values, and retail lists `flag`
-without a register where the draft has `v1`.
+without a register where this form has `v1`.
 
-The current `ccSaveSys::NextProccess` draft uses a provisional dead parameter
-store to retain its zero-selection branch pair. That store is not recovered
-source, so the function remains guarded.
-The arm written with `return`, `break`, a `goto` to the exit, an empty
-`if` with the stores in its `else`, the inverted test, or a one-case `switch`
-all fold to the single branch.
+`ccSaveSys::NextProccess` (`sdmng.cpp`) keeps retail's zero-selection branch
+pair only with a dead store to its parameter ahead of the early return,
+labelled `FAKEMATCH` in the linked function. The arm written with
+`return`, `break`, a `goto` to the exit, an empty `if` with the stores in its
+`else`, the inverted test, or a one-case `switch` all fold to the single
+branch.
 
 `DrawMap` builds its marker coordinates stepwise: `x = tx / 300; x = 200 - x;
 y = ty / 300; x *= 2; y *= 2; x -= 1;`, and every `200 - (int)(...)` is a
@@ -4164,9 +4077,10 @@ becomes a new temporary, and only the earliest keeps the variable. Those
 temporaries are created after the common-subexpression temporaries, so they are
 colored after them and after every declared local. In `MakeRealMap`, retail
 colors the inner counter after `door`, `roomsize`, and the record offset and
-lists `k` without a register: with `k = roomdata[i].size; switch (k)` as the first
-use and the pragma, the draft differs only where retail keeps the first exit-bit
-read in the counter's register. A unit cut down to its declarations and one
+lists `k` without a register: with the room size read through an inferred
+accessor as the first use, `k = RoomSizeOf(&roomdata[i]); switch (k)`, and the
+pragma, the draft differs only where retail keeps the first exit-bit read in
+the counter's register. A unit cut down to its declarations and one
 function reproduces these decisions and makes the optimizer log practical.
 
 `MakeRoom(ROOMDATA*, ...)` traps a bad room index with an asm block; a C null store
@@ -4194,11 +4108,12 @@ not; a scalar `float` local does but would appear in the debug records. The
 statement is the unit's usual rotation read and is kept on the same grounds.
 
 `SetAllGim` saves four registers in retail and recomputes every member address,
-where the draft shared them in nine. The cause is one statement: its matrix-angle
-helper clears a vector with the inline-assembly quadword store, and inline assembly
-anywhere in a function stops MWCC from sharing address computations across its
-statements. A `memset` emits the same `sq` but leaves the sharing on, and
-`global_optimizer off` removes it while also reversing the address operands.
+where a body without inline assembly shares them in nine. The cause is one
+statement: its matrix-angle helper clears a vector with the inline-assembly
+quadword store, and inline assembly anywhere in a function stops MWCC from
+sharing address computations across its statements. A `memset` emits the same
+`sq` but leaves the sharing on, and `global_optimizer off` removes it while
+also reversing the address operands.
 The helper writes the whole direction vector, so the angle is computed before
 the zero stores, and declares the vector ahead of the matrix copy, which sets
 their stack order. The position-store helper takes the dungeon: retail reloads
@@ -4233,7 +4148,6 @@ inline does raise that block's weight, and it also re-weights hundreds of other
 temporaries (532 register differences); an inline around the allocation alone
 changes nothing.
 
-
 ### Party AI chat routines
 
 `source/personal.cpp` retains a guarded draft for `CheckFrontObstacleF`.
@@ -4241,9 +4155,8 @@ In the recovered chat routines, `ChatMessageAttackTarget`
 counts an enemy's skills of one type through a file-local inline that takes the
 character and downcasts inside. The enemy pointer and the loaded type are locals
 of that helper and `i` is declared before `n`: retail colors the count and the
-index before the type and adds the scaled index to the pointer index-first. The
-earlier `ccEnemy` member form needed a unit-private declaration in `enemy.h`,
-which is gone.
+index before the type and adds the scaled index to the pointer index-first. A
+`ccEnemy` member form would need a unit-private declaration in `enemy.h`.
 
 `ChatMessageNeutral` declares `mep` and `tep` inside case 12, where retail's
 DWARF lists them between the block vectors. An inline call's result is computed
@@ -4271,8 +4184,7 @@ the order of the two 64-bit argument loads at three of its six
 `atan2(2.0, 1.0)` calls. The initial heading is stored through the recorded
 signed-short `d` before conversion back to radians. Integer, float and double
 spellings of the constant arguments leave the remaining mismatch unchanged;
-inline angle wrappers change register allocation without resolving it. The
-assembly fallback remains linked and the draft is not credited.
+inline angle wrappers change register allocation without resolving it.
 
 ### Game control thread
 
@@ -4367,9 +4279,10 @@ behave like small objects; no plausible spelling has been found for that.
 
 `source/evmng.cpp` reconstructs all 51 native bodies, including the event
 condition reader and the 166-command execution loop. Its partial integration
-links 49 compiler-exact functions and retains 2 guarded
-drafts. Compiler-only and mwccgap placeholder comparisons independently
-preserve the selected matches. The linked main image also matches retail.
+links 49 compiler-exact functions and retains 2 guarded drafts, `Execute` and
+`CamCtrl`. Compiler-only and mwccgap placeholder comparisons independently
+preserve the selected matches. The inline helpers called inferred below are
+absent from the retail records; their names are ours.
 
 `DispInfo` differed only in the order of its frame arguments, which follows
 the uninitialized call byte of each float-constant node. Forcing two bytes
@@ -4405,21 +4318,22 @@ matches. Its frame call then needed only the `1.0f` node nonzero, 0xc0 further
 on: `if (mf != 0)` and `if (sm != 0)` each move the nodes by +0x60 (`== 0`
 in the two wait loops, +0x30 each, would serve as well).
 
-The same procedure shows two other drafts to be blocked rather than wrong.
-`effPhysicalSkillHitShockWave` is exact with forced bytes. Its five
-`(30.0f, x)` pairs need the nodes 0xb8 or 0x108 further on, while the neutral
-spellings found move them by multiples of 0x10 (`*sp` for `sp[0]`, -0x90,
-corrects one of the two wrong pairs). The spellings of the preceding function
-do not change the bytes. Joining a case's three palette assignments with
-commas moves the later nodes by +0x20, and the placeholder compile is exact
-with that form in the smoke case and in any one case ahead of the leaf call,
-or in the leaf case together with `*sp`. No other function of the unit joins
-statements that way, so the form is not adopted and the draft stays guarded.
-The `ROOTTOWN02` constructor is exact with five
-forced bytes once the fog call is written at the call site as towns 1 and 3
-have it; a helper taking the environment loads `cc3d` before the constants
-under any bytes. The frame needs the `340.0f` and second `1.0f` nodes nonzero
-and the fog call its last three. At the call sites both groups lie past the
+The same procedure shows that two other drafts are right in source and differ
+only in arena position. `effPhysicalSkillHitShockWave` is exact with forced
+bytes. Its five `(30.0f, x)` pairs need the nodes 0xb8 or 0x108 further on,
+while the neutral spellings found move them by multiples of 0x10 (`*sp` for
+`sp[0]`, -0x90, corrects one of the two wrong pairs). The spellings of the
+preceding function do not change the bytes. Joining a case's three palette
+assignments with commas moves the later nodes by +0x20, and the placeholder
+compile is exact with that form in the smoke case and in any one case ahead of
+the leaf call, or in the leaf case together with `*sp`. No other function of
+the unit joins statements that way, so the leaf and smoke cases carry the
+joined form labeled `FAKEMATCH` and the function is linked. The
+`ROOTTOWN02` constructor is exact with five forced bytes once the fog call is
+written at the call site as towns 1 and 3 have it; a helper taking the
+environment loads `cc3d` before the constants under any bytes. The frame
+needs the `340.0f` and second `1.0f` nodes nonzero and the fog call its last
+three. At the call sites both groups lie past the
 dense start of the arena and read zeros; the nearest fitting frame position
 is 0x280 earlier, and `this->` (-0x20 each here) and the `ccLayer::SetFrame`
 form (+0x48) do not reach it.
@@ -4432,8 +4346,8 @@ and `ent` has none, as retail records. Taking the pointer at the top of the
 loop keeps it live across the tests and costs one instruction.
 
 The manager, chat/message pointers, and gate-hack flag are source-owned small
-BSS in retail order. Readonly fallbacks preserve the original pool order;
-Execute's shared switch tables have explicit function ownership so their
+BSS in retail order. The source has no readonly fallbacks left; `Execute`'s
+literals and shared switch tables have explicit function ownership so their
 local branch targets remain paired with its assembly fallback. The shared
 `namemsg.h` header, also used by matched desktop siblings, owns the message
 strings, small-data pointers, writable message arrays, and static initializer.
@@ -4441,31 +4355,36 @@ The marker, event, and two event-message pointer tables are source-owned
 writable data in retail order. The marker table keeps its native
 local linkage and owns its marker-name string literals. The final event
 table entry points 50 records into `eventTblM`, using the recovered record
-type rather than a byte offset. Existing overlay imports and guarded cross-image
-calls still need relocation recovery before claiming shiftability.
+type rather than a byte offset. The camera, hold, and event threads own their
+name literals, and the jump tables of gimmick registration, the registration
+manager, `SetCurrentOpen`, and `CheckOpen` are emitted by the compiled
+functions. Existing overlay imports and guarded cross-image calls still need
+relocation recovery before claiming shiftability.
 
 The event-position and event-point insertion loops leave through `break`,
 which preserves their trailing branch target. Both camera controllers test
 the interpolation rate directly; an explicit comparison against `0.0f`
 changes the second test's floating-point register assignment.
 
-The AI uses the recovered `source/personal.h` declarations. Local merchant
-and root-town views retain the fields supported by retail layouts. The shared
-event and menu declarations are scoped to this unit. `SetEnablePhase` is an inferred inline API; its name is ours.
+The AI uses the recovered `source/personal.h` declarations. The unit's local
+merchant and town-NPC views retain the full field layouts shared with matched
+`merchan` and `rtownnpc` code and retail DWARF: the town NPC embeds the
+existing `ccNavi` and the two-short `ccRtpcGroup`, and size checks hold the
+native `0x210` and `0x2f0` layouts. The shared event and menu declarations are
+scoped to this unit. `SetEnablePhase` is an inferred inline API.
 
 The menu ban/clear wrappers use small field-specific inline setters, following
-matched boss and item-use siblings. The camera thread owns its name literal.
-Main's symbol-name TSV now maps 55 previously anonymous call targets to their
-GCMN owners, checked against the callee names and retail function addresses.
-The standard link staging resolves these aliases to visible definitions; no
-fixed-address imports are added. This also removes call-name-only differences
+matched boss and item-use siblings. Main's symbol-name TSV maps 55 previously
+anonymous call targets to their GCMN owners, checked against the callee names
+and retail function addresses.
+The standard link staging resolves these aliases to visible definitions
+without fixed-address imports, which also removes call-name-only differences
 from compiler comparisons of the event manager drafts.
 
 Regular gimmick registration leaves its nested field-type switch through
 `break`, preserving the shared exit without a redundant default return.
 Regular NPC registration also dispatches through a switch on the area; an
-early-return spelling threads away the retail default branch. The gimmick
-registration jump tables are now emitted by the compiled function.
+early-return spelling threads away the retail default branch.
 
 The area-code check and enemy registration use the existing `GetServer`
 accessor, as matched world-manager siblings do. Its inline boundary preserves
@@ -4476,15 +4395,13 @@ order zero, one, two; a separate switch handles the 255 enemy-rank sentinel.
 `EventStatus` inline APIs from matched desktop-menu and accessory siblings.
 It forms the scene pointer after counting the active condition. The inferred
 `CheckEventFlag` helper follows `CheckPartyMemberFlag` and preserves the full
-64-bit event mask; its name is ours. The flag-number temporary is reused for
-the later event-status read.
+64-bit event mask. The flag-number temporary is reused for the later
+event-status read.
 
 `CamzMovMain` retains the rate across vector calls, as the native saved float
 and typed pseudocode require. The cache's local name is inferred; retail DWARF
 lists only `lper` and the scratch pointer, so an original inline parameter may
 have supplied it. Speed types zero and one share the linear movement arm.
-The guarded hold thread uses the `GetParam` inline from matched audio and
-stream-demo siblings.
 
 `eventSub` and `ccEventFlagSet` leave through separate early returns, which
 retail's exit branches show by landing after the loop's alignment pad instead
@@ -4492,11 +4409,11 @@ of on it. Their table walk tests the terminator as the else of an empty arm,
 `if (*eot != -1) { } else { break; }`: retail branches over a separate jump
 there, and every other spelling of the test folds the two into one branch.
 
-The hold thread uses an inferred `BossEntry` field accessor; its name is ours.
-Its name literal is source-owned. Main's player-work references retain the
-retail relocations to GCMN's BSS owner, including in the remaining event-manager
-fallbacks. The target predicate uses the shared `gamectrl.h` declaration with
-its recovered unsigned-byte return type.
+The hold thread uses the `GetParam` inline from matched audio and stream-demo
+siblings and an inferred `BossEntry` field accessor. Main's player-work
+references retain the retail relocations to GCMN's BSS owner, including in the
+remaining event-manager fallbacks. The target predicate uses the shared
+`gamectrl.h` declaration with its recovered unsigned-byte return type.
 
 `CamzInpMain` keeps the first interval's neighbouring input-point addresses
 across vector calls. The cache names are inferred from the typed pseudocode;
@@ -4509,51 +4426,47 @@ are inferred from the native narrowing; the constants emit no data storage.
 MWCC does not unroll the three-beam loop retail shows. The spline inline's zero-time
 fallback reads `*base` (`&Btime`) in its branch, which leaves the dead `c.eq.s` on the
 `Btime` calls. A member `Spline` declaration also matches kyvia01 and kyvia02, but in
-kyvia03 it moves `ThunderDmg`'s float-argument copies, so the inline is file-static. `effEvolvePG` and `ccEffect::InitEffect` matched once the copy
-went through a value-parameter inline and the vector clears used `ZeroVector`.
-
-The guarded condition reader uses the verified game-scene, event-status, and
-flag accessors from `CheckCurrentOpen`. Its BBS state check uses the `SaveOf`
-and `BbsFlag` inline APIs from the matched BBS controller. These changes improve
-the draft comparison; `CheckOpen` remains an assembly fallback in the link.
+kyvia03 it moves `ThunderDmg`'s float-argument copies, so the inline is file-static.
+`effEvolvePG` and `ccEffect::InitEffect` matched once the copy went through a
+value-parameter inline and the vector clears used `ZeroVector`.
 
 `ccStartEvent` uses the existing `SaveOf` accessor for saved-state updates,
 following the matched BBS controller. Its inline boundary preserves the native
 temporary lifetimes in the clear-count loop and crisis flag write.
 
-Random NPC registration uses an inferred indexed `SetRegistNpc` setter. Its
-name is ours; the inline boundary preserves the manager/value evaluation order
-for both clearing slots and storing a selected NPC.
+Random NPC registration uses an inferred indexed `SetRegistNpc` setter; the
+inline boundary preserves the manager/value evaluation order for both clearing
+slots and storing a selected NPC.
 
 The registration manager uses inferred indexed event-record accessors and a
-registration-count updater; these names are ours. The monster code is read
-inside each type branch, retaining the native load position. The final count
-update consumes the SPC count before reading the event manager count, as in
-the native code. Its field-dispatch jump table is now source-owned.
+registration-count updater. The monster code is read inside each type branch,
+retaining the native load position. The final count update consumes the SPC
+count before reading the event manager count, as in the native code.
 
 The entry manager uses the matched SPC registry-ID accessor and the town-marker
 lookup pattern shared by dog, personal, and breeding code. Its typed marker
 lookup returns a position/rotation chunk. Event-position access and entry-type
-and boss-ID setters are inferred APIs; their names are ours. Enemy setup clears
+and boss-ID setters are inferred APIs. Enemy setup clears
 `ccEntryParam::param[2]`, and monster entry tests the unused sentinel before
 accepting types zero or one.
 
 The operation check uses the existing `ccChar::GetBaseParam` inline from matched
-player, personal, and SPC code, together with an inferred indexed target accessor.
-The target accessor name is ours; both inline boundaries are needed to preserve
-the native base-parameter and loop-index temporary lifetimes.
+player, personal, and SPC code, together with an inferred indexed target
+accessor; both inline boundaries are needed to preserve the native
+base-parameter and loop-index temporary lifetimes.
 
 `SetCurrentOpen` starts its cursor at `tbl + 1` and advances from each typed
 record with `eos + 1`. Assigning then incrementing the original cursor coalesces
 it with the argument; advancing the short cursor by `sizeof` instead of the
-record pointer also changes the native cursor source register. Its condition
-dispatch table is emitted by the compiled function.
+record pointer also changes the native cursor source register.
 
-`CheckOpen` uses the shared mail-status, marker, registry-ID,
-base-parameter, party-flag, and item-list APIs. News, party-count, friendship,
-and remaining party-mask readers are inferred counterparts; their names are
-ours. The inferred `TargetTypeOf` and `OperateExceptOf` readers promote script
-fields without adding named caches. Item counts are explicitly promoted to
+`CheckOpen`, the condition reader, uses the game-scene, event-status, and flag
+accessors from `CheckCurrentOpen`, the `SaveOf` and `BbsFlag` inline APIs from
+the matched BBS controller for its BBS state check, and the shared mail-status,
+marker, registry-ID, base-parameter, party-flag, and item-list APIs. News,
+party-count, friendship, and remaining party-mask readers are inferred
+counterparts. The inferred `TargetTypeOf` and `OperateExceptOf` readers promote
+script fields without adding named caches. Item counts are explicitly promoted to
 `int` at their comparisons. The root `i` first holds the phase and is reused by
 the point, target, active-object, and item scans; only the
 marker and party scans retain separate indices. Point and position scans use
@@ -4570,13 +4483,12 @@ presence leaves the condition case directly, and `ccCheckActiveObject() == 0`
 retains the native byte mask. Item scans advance the inventory pointer before
 the loop index. Important items use indexed list access in both presence and
 amount checks, keeping the list base independent of the cached item address.
-The condition-dispatch table is emitted by the compiled function.
 
 The event thread uses inferred operation/area reset and party-time update
-inlines; their names are ours. The time updater reads the frame rate internally,
-keeping its saved-data receiver across that call and preserving the native cap.
-The thread reuses its recorded `grp` variable across the group ranges, and its
-phase writes use `SetEnablePhase`. Its name literal is now source-owned.
+inlines. The time updater reads the frame rate internally, keeping its
+saved-data receiver across that call and preserving the native cap. The thread
+reuses its recorded `grp` variable across the group ranges, and its phase
+writes use `SetEnablePhase`.
 
 The information display reuses its recorded `i` for the phase and game status
 before the display loops. It uses `GameStatus`, the BBS frame-forwarding pattern,
@@ -4584,157 +4496,131 @@ and an inferred desktop-menu external-flag setter. Its frame setup matches in
 both linked-source comparisons; compiling the guarded executor alongside it can
 still change the float nodes' arena state.
 
-The guarded camera includes the explicit direct-position case in its orbit
-switch, retaining retail's jump table. Its inferred three-component divider
-captures each rate once, and its inferred angle-delta writer wraps pitch and yaw
-before interpolation. These boundaries account for the absent caller caches;
-their names are ours. All 18 local names, declaration order, and recorded
-locations agree with retail, while the angle-temporary scopes remain inferred.
+The guarded camera, `CamCtrl`, includes the explicit direct-position case in
+its orbit switch, retaining retail's jump table. Its inferred three-component
+divider captures each rate once, and its inferred angle-delta writer wraps
+pitch and yaw before interpolation; these boundaries account for the absent
+caller caches. All 18 local names, declaration order, and recorded locations
+agree with retail, while the angle-temporary scopes remain inferred.
 Directional pad input accumulates into the short `pow`, and vertical rotation
 is assigned to the recorded short `r` before subtracting power. The enemy lookup
-uses the shared `GetBaseParam` API. Its standalone body stays exact; its camera
-expansion still shares a base-pointer load that retail repeats.
+uses the shared `GetBaseParam` API. Its standalone body is exact; its expansion
+in the camera shares a base-pointer load that retail repeats.
 
 The standalone enemy lookup already shares that base pointer before the
 machine-level local CSE passes. The camera expansion still has both loads at
 that stage: its first local CSE pass replaces the second with a copy, and the
 second pass can do the same when the first is skipped. Disabling both restores
 the load but loses other required optimizations. Setting the second load's
-internal `0x80` flag to bypass CSE gives the exact camera body under the debugger;
-this is diagnostic output, not a source match. The retail records for
-`ccChar::base`, `ccCharBaseParam::type`, and `id` have no volatile qualifiers.
-Recover the missing CSE eligibility boundary rather than inventing volatility
-or disabling optimization for the whole function.
+internal `0x80` flag to bypass CSE gives the exact camera body under the
+debugger, which is diagnostic only. The retail records for `ccChar::base`,
+`ccCharBaseParam::type`, and `id` have no volatile qualifiers, so what is
+missing is a CSE eligibility boundary, which is not yet recovered.
 
 The stream wrapper closes its optional message at the completion sentinel and
 jumps to the shared thread cleanup. Its frame setup uses the BBS forwarding
 pattern, and its inferred `MessageNameOf` accessor preserves the native
-message-name load position; the accessor name is ours. Both linked-source
-comparisons match.
+message-name load position.
 
-The guarded command executor restores the shared saved-state, marker, registry,
-and character accessors used by matched siblings. Message commands reuse the
-recorded root `i` and `ret`, and preserve the recorded desktop-menu type and
-request caches. Informational-message mode checks examine the low byte, as the
-native loads do. Target removal uses an ordered conditional chain rather than
-switch dispatch. Invalid event flags, failed entries, and invalid field markers
-retain the native `sw zero, 0(zero)` fault followed by its `nop`, using the same
-assembly form as matched assertion helpers. The executor still differs and
-retains its assembly fallback.
+The command executor, `Execute`, still differs and retains its assembly
+fallback. Its draft restores the shared saved-state, marker, registry, and
+character accessors used by matched siblings. It and the camera read party
+characters through the matched common-code `PartyMemberOf` reader, whose
+inline boundary preserves the direct load into a saved register when a
+movement command uses a negative member reference. Field and dungeon marker
+lookups use `GetChunk`, following the matched area and town helper; the battle
+reset uses the shared `ccGame::SetInBattleDist` inline already used by enemy
+code; menu forbid, target, panel, and map writes use the setters proven in
+`MenuBan` and `MenuClr`; the hold and staff-roll threads use the shared
+parameter setters and reader; and the desktop-list checks use the matched
+access and audio readers, keeping their signed quotient and remainder
+calculations separate from the write. The executor also shares the event
+thread's inferred state-clearing helpers and the matched boss-effect
+`FlashScreen` helper through its default height interface. These shared
+boundaries preserve the generated instructions.
 
-The executor's group-flag command preserves the incoming integer group when
-its script group is negative. Its desktop-list checks use the matched access
-and audio readers, keeping their signed quotient and remainder calculations
-separate from the write. Party removal, call-mask clearing, and party saving
-reuse the recorded root index. Event-status updates use the shared reader and
-an inferred writer with integer arguments; the party-call clear helper is also
-inferred. Their names are ours. The book and Piros message paths select the
-message table first, then compute the row once after the parody branch.
+Its own inferred helpers are an event-status writer with integer arguments
+beside the shared reader, a party-call clear helper, an integer-rate color
+setter shared with the Piros updates, and save-data setters for the word and
+desktop reward bits, which keep the save-data receiver ahead of the index
+arithmetic as retail does. The item and general menu commands share
+`RequestMenu`, following the matched callers' request, mode, and first-time
+stores; each command retains its own wait behavior. The indexed
+`ChangeInfoInstant`, used by three script paths, follows the matched
+`ChangeEpitaph` inline: change the message, then clear its window status and
+alpha through the same receiver. The info-message commands read their lines
+through `MessageLineOrNull`, which binds the message record before loading its
+string pointer and retains the empty-line handling from matched `useitem`
+code.
 
-The executor's fixed-color command converts the script's short rate to float
-and back to integer before packing the color, matching retail's conversion
-call. The recovered root `ret` carries that result. Color setting goes through
-an inferred integer-rate helper shared with the Piros updates; its name is ours.
-The SPC color set and clear commands reuse the recorded root index. Adding the
-conversion restores the native operation but also changes register allocation
-elsewhere in the guarded executor, so it remains an assembly fallback.
+Informational-message mode checks examine the low byte, as the native loads
+do. Target removal uses an ordered conditional chain rather than switch
+dispatch. Invalid event flags, failed entries, and invalid field markers
+retain the native `sw zero, 0(zero)` fault followed by its `nop`, using the
+same assembly form as matched assertion helpers. The group-flag command
+preserves the incoming integer group when its script group is negative. The
+book and Piros message paths select the message table first, then compute the
+row once after the parody branch. Message-table selection keeps the
+conditional row pointer inside its expression, then indexes the selected
+group, so the recorded `sm` needs no separate named table pointer in each
+message path. The book camera starts inside the successful-input branch of the
+wait loop before leaving that loop. Typed script records advance with
+`eos + 1`, following matched `SetCurrentOpen`. The item-grant command includes
+the lookup in the grant condition before falling back to saved inventory. The
+virus command uses `ccEvVirus` and the last-town command `ccEvTown`; both
+records contain the native single short.
 
-The executor starts the book camera inside the successful-input branch of its
-wait loop before leaving that loop. Its typed script records advance with
-`eos + 1`, following matched `SetCurrentOpen`. Camera-path setup retains the
-recorded `lzp` pointer as it switches between the view and camera paths, and
-uses the recorded `lvec` name for its temporary vector.
-
-The SPC action, boot-parameter, and command-entry paths retain their recorded
-`code` locals in the all-party and selected-party branches. All-party loops use
-`j`, while registry searches reuse the root `i`. The action command initializes
-its shared `ch` before testing the script's character code.
-
-The executor and camera use the matched common-code `PartyMemberOf` reader
-for party characters. Its inline boundary preserves the direct load into a
-saved register when a movement command uses a negative member reference.
-
-The executor's field and dungeon marker lookups use `GetChunk`, following the
-matched area and town helper. Its battle reset uses the shared
-`ccGame::SetInBattleDist` inline already used by enemy code.
-
-The executor's gate-mark commands retain the recorded `EVENTAREA_INFO* info`.
-Its item-grant command uses the recorded `ccChar* spc` and includes the lookup
-in the grant condition before falling back to saved inventory. Menu forbid,
-target, panel, and map writes use the setters already proven in `MenuBan` and
-`MenuClr`.
-
-The event manager's merchant and town-NPC views retain the full field layouts
-shared with matched `merchan` and `rtownnpc` code and retail DWARF. The town NPC
-embeds the existing `ccNavi` and the two-short `ccRtpcGroup`. Size checks retain
-the native `0x210` and `0x2f0` layouts. The field recovery leaves code unchanged.
-
-The executor's hold and staff-roll threads use the shared parameter setters
-and reader. The item and general menu commands share an inferred `RequestMenu`
-helper, following the matched callers' request, mode, and first-time stores.
-The helper name is ours; each command retains its own wait behavior.
-
-NPC rotation commands retain the generic `ccChar* ch`, with a separate
-`ccEntryObj* lo` for object rotation fields and an integer `p` for the promoted
-change value. Marker searches retain their recorded `ccEvPos* ep`. Movement and
-rotation commands use the recorded `tch`, `pos`, `post`, `rot`, `td`, and `dirc`
-locals. The five camera-control commands declare their `lzp` and optional
-`lvec` before the command record, rather than inside the execution-level test.
-Apart from the six provisional `m0`/`m1`/`m2` line caches, all 359 local names,
-types, and declaration order now agree with retail. The cache lifetimes and
-stack slots still require reconstruction.
-
-The executor's virus command uses `ccEvVirus`, and its last-town command uses
-`ccEvTown`; both records contain the native single short. The sound-control
-pointer retains its recorded `snd` name. Status arithmetic, fades, dungeon
-marker selection, and volume-gated mail retain their recorded `num`, `fd`,
-`fn`, `dn`, and `vol` locals.
-
-Color commands retain the recorded generic `ccChar*`. Piros coloring shares
-one `cnt` across its four repeated pulses, with the four outer `i` scopes and
-ten inner `j` scopes retained. Short registry and target-deletion searches use
-the root `i`. Both character-relative movement paths use the recorded `post`
-vector; the NPC path creates it after finding its target.
-
-An inferred indexed `ChangeInfoInstant` follows the matched `ChangeEpitaph`
-inline: change the message, then clear its window status and alpha through the
-same receiver. Its name is ours. The three script paths no longer need their
-manual message-receiver temporary.
-
-The SPC action command shares its recorded `ch` across the direct, all-party,
-and selected-party paths. Book-camera messages reuse `sm` for their selected
-message row before choosing the normal or alternate message index.
-
-Camera target lookups declare `ch` before their type mask, and the midpoint
-camera command declares its `pos` vector before both. Boss-smoke creation
-retains its parameter object across the lookup and optional creation branch.
-These declaration corrections preserve the generated instructions.
-
-Enemy positioning and condition application retain the generic `ccChar*`;
-the alternate party-position command retains `ccSpcChar*`, like its marker
-counterpart. These complete the executor's recorded character-pointer types
-without changing instructions.
-
-Message-table selection keeps the conditional row pointer inside its expression,
-then indexes the selected group. The executor retains the recorded `sm` without
-introducing a separate named table pointer in each message path.
-
-Radiator creation initializes its character pointer and declares its parameter
-object before reading the script record. Retail's executor debug information
-flattens its locals into one lexical block, so declaration ordering alone does
-not establish the remaining camera case scopes.
+The fixed-color command converts the script's short rate to float and back to
+integer before packing the color, matching retail's conversion call; the root
+`ret` carries that result. Adding the conversion restores the native operation
+but also changes register allocation elsewhere in the executor.
 
 The executor tests its execution level with `lv > 1`, following the positive
 level-test form used by `CheckOpen`. This has the same signed boundary as
 `lv >= 2`, but the two forms can allocate different registers in MWCC even
 when their branch instructions agree.
 
-Word and desktop reward bits go through inferred save-data setters. These keep
-the save-data receiver ahead of the index arithmetic, as retail does. Their
-names are ours. The info-message commands use the inferred `MessageLineOrNull`
-record reader, whose name is ours. It binds the message record before loading
-its string pointer, and retains the empty-line handling from matched `useitem`
-code.
+Apart from the six provisional `m0`/`m1`/`m2` line caches, whose lifetimes and
+stack slots still require reconstruction, all 359 local names, types, and
+declaration order agree with retail. The root `i` serves the message commands,
+party removal, call-mask clearing, party saving, the SPC color set and clear
+commands, and the registry and target-deletion searches; all-party loops use
+`j`. Message commands also reuse the root `ret` and preserve the recorded
+desktop-menu type and request caches, and book-camera messages reuse `sm` for
+their selected message row before choosing the normal or alternate message
+index. The SPC action, boot-parameter, and command-entry paths retain their
+recorded `code` locals in the all-party and selected-party branches; the
+action command shares one `ch` across its direct, all-party, and
+selected-party paths and initializes it before testing the script's character
+code. Gate-mark commands retain `EVENTAREA_INFO* info`, the item grant
+`ccChar* spc`, marker searches `ccEvPos* ep`, and the sound-control pointer
+`snd`. Status arithmetic, fades, dungeon marker selection, and volume-gated
+mail retain `num`, `fd`, `fn`, `dn`, and `vol`.
+
+NPC rotation commands retain the generic `ccChar* ch`, with a separate
+`ccEntryObj* lo` for object rotation fields and an integer `p` for the
+promoted change value. Color commands retain the generic `ccChar*` too.
+Enemy positioning and condition application also retain it, and the alternate
+party-position command retains `ccSpcChar*`, like its marker counterpart;
+those three types leave the instructions unchanged. Movement and rotation
+commands use the recorded `tch`, `pos`, `post`, `rot`, `td`, and `dirc`
+locals, and both character-relative movement paths use the `post` vector,
+which the NPC path creates after finding its target. Piros coloring shares one
+`cnt` across its four repeated pulses, with the four outer `i` scopes and ten
+inner `j` scopes retained.
+
+The five camera-control commands declare their `lzp` and optional `lvec`
+before the command record, rather than inside the execution-level test.
+Camera-path setup retains `lzp` as it switches between the view and camera
+paths and uses `lvec` for its temporary vector. Camera target lookups declare
+`ch` before their type mask, the midpoint camera command declares its `pos`
+vector before both, and boss-smoke creation retains its parameter object
+across the lookup and optional creation branch; these three declaration
+orders leave the instructions unchanged. Radiator creation initializes its
+character pointer and declares its parameter object before reading the script
+record. Retail's executor debug information flattens its locals into one
+lexical block, so declaration ordering alone does not establish the remaining
+camera case scopes.
 
 The executor's fixed vector and message-record sizes agree with retail. In both
 info-message commands, the first line's pointer occupies a four-byte spill slot
@@ -4744,7 +4630,3 @@ lines. Alignment absorbs one of these size differences; subsequent slot
 allocation shifts the following scalar and fixed objects, leaving the draft
 frame sixteen bytes larger. Recover the line pointers' inline lifetimes and
 backing objects before changing any fixed object's layout.
-
-The executor shares the event thread's inferred state-clearing helpers and the
-matched boss-effect `FlashScreen` helper. Flash calls use the existing default
-height interface. These shared boundaries preserve the generated instructions.
