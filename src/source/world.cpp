@@ -1181,15 +1181,13 @@ void WORLD::DrawHeightOnMiniMap(int subx, int suby, int* xpos, int* ypos, float 
         minimap->MakePacket(0, 1);
     }
 }
-#ifdef NON_MATCHING
-// Retail recomputes subx * 2 and (suby - 80) * 2 for every use but still shares the
-// xpos[1]/ypos[1] addresses; linking also needs world's small data in C.
 #include "math.h"
 extern char* mapmsg[2];
 unsigned char ccCheckFountain();
 void ccRotate(float& rot, float rad);
 
-// FAKEMATCH: retail had Global CSE on (shared addresses); this only stops the offset sharing.
+// FAKEMATCH: retail had Global CSE on yet recomputes subx * 2 for every use. The optimizer is off,
+// and px/py reproduce the shared xpos[1]/ypos[1] addresses.
 #pragma global_optimizer off
 void WORLD::DrawMiniMap()
 {
@@ -1202,15 +1200,19 @@ void WORLD::DrawMiniMap()
     sceVu0FVECTOR direc;
     sceVu0FVECTOR pos;
     int alpha;
+    int* px;
+    int* py;
     static float r = 0.0f;
     static float alpharate = 0.7f;
+    // FAKEMATCH: a code-free typedef that only shifts compiler state so the two 1.0f Disp arguments load in retail order.
+    typedef int KnobT;
 
     if (worldman->fieldMapMode != 2) {
         minimap->transp = worldman->GetMapAlpha();
         minimap2->transp = worldman->GetMapAlpha();
         kanji->transp = worldman->GetMapAlpha();
         kanji->SetPos(10.0f, 6.0f);
-        kanji->SetColor(14);
+        kanji->SetColor(7);
         if (worldman->fieldMapMode == 1) {
             kanji->Disp(mapmsg[0], -1, 1.0f, 1.0f);
         }
@@ -1230,17 +1232,17 @@ void WORLD::DrawMiniMap()
         suby = (int)y;
         subx = 80 - subx;
         xpos[0] = -80;
-        xpos[1] = 80;
+        *(px = &xpos[1]) = 80;
         ypos[0] = -80;
-        ypos[1] = 80;
+        *(py = &ypos[1]) = 80;
         if (xpos[0] - subx * 2 >= 0) {
-            xpos[1] = -240;
+            *px = -240;
         }
         else if (xpos[0] - subx * 2 < -159) {
             xpos[0] = 240;
         }
         if (ypos[0] - (suby - 80) * 2 >= 0) {
-            ypos[1] = -240;
+            *py = -240;
         }
         else if (ypos[0] - (suby - 80) * 2 < -159) {
             ypos[0] = 240;
@@ -1305,15 +1307,6 @@ void WORLD::DrawMiniMap()
     }
 }
 #pragma global_optimizer reset
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/world", DrawMiniMap__5WORLDFv);
-#endif
-
-// DrawMiniMap's statics, ahead of the later Draw routines' in the small data.
-INCLUDE_RODATA("asm/main/nonmatchings/source/world", r$3072);
-INCLUDE_RODATA("asm/main/nonmatchings/source/world", init$3073);
-INCLUDE_RODATA("asm/main/nonmatchings/source/world", alpharate$3075);
-INCLUDE_RODATA("asm/main/nonmatchings/source/world", init$3076);
 
 WORLD::WORLD()
 {
