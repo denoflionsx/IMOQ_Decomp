@@ -5,6 +5,7 @@
 #define CCCLUMP_CHANGE_CLUT
 #define CCMODEL_CHANGE_CLUT
 #define CCOBJ_DUPLICATE
+#define CCCLUMP_HIT_API
 #include "include_asm.h"
 
 #pragma inline_depth(4)
@@ -1160,7 +1161,35 @@ void ccTreeUpheavalMngrElement::_SetupLevel3()
 {
 }
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3289);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _SetupLevel4__25ccTreeUpheavalMngrElementFv);
+// Level 4 grows one big tree with roots and falling leaves over the target.
+void ccTreeUpheavalMngrElement::_SetupLevel4()
+{
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    ccAnimateObject* animate = &m_treeAnimate;
+    float gpos[4];
+    ccParticleGeneratorParam* gen;
+    ccParticleForceFieldParam* ff;
+    ccParticleGenerator* gp;
+
+    m_bigTree = new ccClump;
+    m_bigTree->Init((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_x407_1", 0));
+    m_bigTree->SetShadowSw(0);
+    animate->SetFade(0.0f, 1.0f, 15.0f);
+    animate->SetScaleAnm(0.0f, 5.0f, 15.0f);
+    sceVu0CopyVector(animate->m_pos, m_pos);
+    ClearVector(m_treeOffset);
+    m_anmRoots = new ccAnm;
+    m_anmRoots->SetAnm(ccsc, "ANM_x403", 0);
+    sceVu0CopyVector(gpos, m_pos);
+    gpos[2] += 400.0f;
+    gen = &effElementGeneratorTbl[7];
+    ff = &effElementFFTbl[15];
+    gp = new ccParticleGenerator(gen, ff, 0, 0, 0);
+    sceVu0CopyVector(gp->pos, gpos);
+    m_gpLeaf = gp;
+    startParticleGenerator(gp);
+    gp->pauseFlag = 1;
+}
 ccSoilUpheavalMngrElement::~ccSoilUpheavalMngrElement()
 {
 }
