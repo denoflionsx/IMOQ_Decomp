@@ -272,6 +272,7 @@ GCC_VERSIONS = {
     'sdk/memcmp': '2.9',
 }
 GCC_AS_VERSIONS = {
+    'sdk/SetTLBHandler': '2.96',
     'sdk/sceCdRead': '2.96',
     'sdk/__kernel_rem_pio2f': '2.9-991111',
     'sdk/__ieee754_rem_pio2f': '2.9-991111',
@@ -628,10 +629,10 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units, nonm
         dependencies += [str(path) for path in sorted(sources - {src})]
         rule = 'mwcc'
         if unit in GCC_FLAGS:
-            if src.suffix != '.c' or has_assembly:
-                raise ValueError(f'{unit}: EE GCC currently requires a complete C unit')
+            if src.suffix != '.c':
+                raise ValueError(f'{unit}: EE GCC requires a C unit')
             rule = 'ee_gcc'
-            variables['flags'] = GCC_FLAGS[unit]
+            variables['flags'] = GCC_FLAGS[unit] + ('' if unit in linked else ' -DNON_MATCHING')
             profile = GCC_TOOLCHAINS[GCC_VERSIONS.get(unit, '2.96')]
             assembler_profile = GCC_TOOLCHAINS[GCC_AS_VERSIONS.get(unit, GCC_VERSIONS.get(unit, '2.96'))]
             variables.update(gcc=profile['compiler'], gcc_cpp=profile['cpp'], gcc_as=assembler_profile['assembler'],
@@ -645,7 +646,7 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units, nonm
             attempt_raw = str(Path(attempt).with_suffix('.raw.o'))
             attempt_variables = variables | {'flags': variables['flags'] + ' -DNON_MATCHING',
                                              'raw': attempt_raw, 'assembly': '', 'link_command': ''}
-            ninja.build(attempt, 'mwcc', str(src),
+            ninja.build(attempt, rule, str(src),
                         implicit=dependencies, implicit_outputs=[attempt_raw], variables=attempt_variables)
             if report['name'] in nonmatching:
                 report['base_path'] = attempt
@@ -800,7 +801,7 @@ def configure(noclean, objdiff, nonmatching=()):
                            f'$context $assembly $names --source $in --output $out --raw $raw -- {BASE_FLAGS} $flags $link_command')
         ninja.rule('mwcc', compile_command, description='MWCC $in', depfile='$out.d', deps='gcc')
         gcc_command = ('$python -m tools.buildtools.ee_gcc --compiler $gcc --cpp $gcc_cpp --assembler $gcc_as '
-                       '--assembler-cpu $gcc_as_cpu --source $in --output $out --raw $raw -- $flags $link_command')
+                       '--assembler-cpu $gcc_as_cpu $assembly --source $in --output $out --raw $raw -- $flags $link_command')
         ninja.rule('ee_gcc', gcc_command, description='EE GCC $in', depfile='$out.d', deps='gcc')
         ninja.rule('mwld', f'$python -m tools.buildtools.mwld --linker {LINKER} --wibo {WIBO} '
                    '$in', description='MWLD $out')

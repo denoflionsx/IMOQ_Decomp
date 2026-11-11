@@ -1,4 +1,5 @@
 #include "eekernel.h"
+#include "include_asm.h"
 
 typedef struct {
     int syscall;
@@ -313,6 +314,7 @@ int ExpandScratchPad(unsigned int page)
     return result;
 }
 
+#ifdef NON_MATCHING
 void InitTLB(void)
 {
     if (GetMemorySize() == 0x02000000) {
@@ -323,6 +325,11 @@ void InitTLB(void)
     }
 }
 
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/SetTLBHandler", InitTLB);
+#endif
+
+#ifdef NON_MATCHING
 static int InitTLB32MB(void)
 {
     int i;
@@ -379,3 +386,7 @@ static int InitTLB32MB(void)
     // Retail returns the first unused slot scaled to an 8 KiB offset.
     return first_free << 13;
 }
+
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/SetTLBHandler", InitTLB32MB);
+#endif
