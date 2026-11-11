@@ -504,10 +504,20 @@ public:
 }; /* size 0x5C0 */
 typedef char check_size_ccDarkUpheavalMngrElement[sizeof(ccDarkUpheavalMngrElement) == 0x5C0 ? 1 : -1];
 
+class ccSoilUpheavalElement : public ccDrawElement {
+public:
+    /* 0x190 */ ccClump m_rock;
+
+    ccSoilUpheavalElement(int type);
+    void Draw();
+}; /* size 0x230 */
+typedef char check_size_ccSoilUpheavalElement[sizeof(ccSoilUpheavalElement) == 0x230 ? 1 : -1];
+
 class ccTreeUpheavalElement : public ccDrawElement {
 public:
     /* 0x190 */ ccClump m_tree;
 
+    ccTreeUpheavalElement(int type);
     ~ccTreeUpheavalElement();
     void Draw();
 }; /* size 0x230 */

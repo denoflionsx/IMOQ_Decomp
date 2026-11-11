@@ -1317,11 +1317,38 @@ void ccPlasmaBallElement::Draw()
     anm->localtp = m_transparency;
     anm->Draw();
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6412);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__21ccSoilUpheavalElementFi);
+ccSoilUpheavalElement::ccSoilUpheavalElement(int type)
+{
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    char* nameTbl[4] = { "CMP_x101a", "CMP_x101b", "CMP_x101c", "CMP_x101d" };
+
+    m_attr = 4;
+    if (type < 0 || type > 3) {
+        type = abs(ccRand() & 3);
+    }
+    m_rock.Init((ccClumpChunk*)ccsc->GetChunkAdrsF(nameTbl[type], 0));
+    SetFade(0.0f, 1.0f, 8.0f);
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__21ccSoilUpheavalElementFv);
+#ifdef NON_MATCHING
+// Needs ccTreeSummonsElement's constructor in C to share its "CMP_x401b_1" literal.
+ccTreeUpheavalElement::ccTreeUpheavalElement(int type)
+{
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    char* nameTbl[4] = { "CMP_x401a_1", "CMP_x401b_1", "CMP_x401c_1", "CMP_x401d_1" };
+
+    m_attr = 0x20;
+    if (type < 0 || type > 3) {
+        type = abs(ccRand() & 3);
+    }
+    m_tree.Init((ccClumpChunk*)ccsc->GetChunkAdrsF(nameTbl[type], 0));
+    SetFade(0.0f, 1.0f, 8.0f);
+    m_scale[0] = m_scale[1] = m_scale[2] = 2.0f;
+}
+#else
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6522);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__21ccTreeUpheavalElementFi);
+#endif
 ccTreeUpheavalElement::~ccTreeUpheavalElement()
 {
 }
