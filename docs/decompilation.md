@@ -4160,8 +4160,14 @@ when their branch instructions agree.
 
 Word and desktop reward bits go through inferred save-data setters. These keep
 the save-data receiver ahead of the index arithmetic, as retail does. Their
-names are ours. The info-message commands share `ccStrSeparateOrNull` with
-matched `useitem` code; that helper's name is also inferred.
+names are ours. The info-message commands use the inferred `MessageLineOrNull`
+record reader, whose name is ours. It binds the message record before loading
+its string pointer, and retains the empty-line handling from matched `useitem`
+code.
+
+The executor's fixed vector and message-record sizes agree with retail. The
+remaining stack-offset difference begins among scalar and temporary slots before
+those records; their spill lifetimes remain unresolved.
 
 The executor shares the event thread's inferred state-clearing helpers and the
 matched boss-effect `FlashScreen` helper. Flash calls use the existing default
