@@ -775,6 +775,11 @@ static inline int TacticsOf(ccSaveData* s)
     return s->tactics;
 }
 
+static inline void SetTactics(ccSaveData* s, int t)
+{
+    s->tactics = t;
+}
+
 static inline void SetCursol(ccMessage* m, int c)
 {
     m->cursol = c;
@@ -5211,7 +5216,7 @@ void ccMenuCtrl::ChatMenu()
                     strcat(str, ccKanjiStrSeparate(chatMenuStr, ml->select + 8));
                     strcat(str, ccKanjiStrSeparate(chatActionStr[0], 6));
                     ccChat->OpenChat(plw.pw, str);
-                    saveData->tactics = btInChatAct[ml->select + 8];
+                    SetTactics(saveData, btInChatAct[ml->select + 8]);
                     CloseMenu();
                 }
                 break;
