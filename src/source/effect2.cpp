@@ -1671,11 +1671,79 @@ void ccFireSummonElement::Main()
         m_delFlag = 1;
     }
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3643);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__21ccWaterSummonsElementFP7ccSkilli);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__Q221ccWaterSummonsElement9ELEMENT_TFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__Q221ccWaterSummonsElement9ELEMENT_TFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__21ccWaterSummonsElementFv);
+// Level 3 drops a single ice fall; level 4 scatters bubbles that burst in turn.
+ccWaterSummonsElement::ccWaterSummonsElement(ccSkill* skillPtr, int level)
+{
+    int levelCount[4] = { 1, 2, 4, 16 };
+    float tpos[4];
+    float tposP[4];
+    float sp[4];
+    float spP[4];
+    float offset[4];
+    float mat[4][4];
+    ccEffectElement* elm;
+    ELEMENT_T* elements;
+
+    sceVu0CopyVector(tpos, skillPtr->tPos);
+    ccTransPosW2P(tposP, tpos);
+    m_target = skillPtr->target;
+    m_skillPtr = skillPtr;
+    m_level = level;
+    m_elmNum = levelCount[level - 1];
+    m_elements = 0;
+    m_iceFall = 0;
+    sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
+    sceVu0CopyVector(spP, tposP);
+    spP[2] += 280.0f;
+    ccTransPosP2W(sp, spP);
+    sceVu0CopyVector(m_pos, sp);
+    sceVu0CopyVector(m_sp, sp);
+    if (level == 3) {
+        m_iceFall = new ccFallElement(skillPtr, 8, 4);
+        for (int i = 0; i < m_elmNum; i++) {
+            float dirc[4];
+
+            ClearVector(dirc);
+            dirc[1] = ccRandF(3.1415927f);
+            dirc[2] = ccRandF(3.1415927f);
+            effSummonRingElement(sp, dirc, 0xA1);
+        }
+    }
+    else {
+        m_elements = new ELEMENT_T[m_elmNum];
+        elements = m_elements;
+        for (int i = 0; i < m_elmNum; i++) {
+            float dirc[4];
+
+            elm = &elements[i].elm;
+            ClearVector(offset);
+            offset[0] = 100.0f + ccRandF(500.0f);
+            sceVu0UnitMatrix(mat);
+            sceVu0RotMatrixY(mat, mat, ccRandF(3.1415927f));
+            sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
+            sceVu0ApplyMatrix(offset, mat, offset);
+            sceVu0AddVector(offset, spP, offset);
+            ccTransPosP2W(offset, offset);
+            sceVu0CopyVector(elm->m_pos, offset);
+            sceVu0CopyVector(elm->m_sp, offset);
+            elm->m_scale[0] = elm->m_scale[1] = elm->m_scale[2] = 10.0f;
+            elements[i].interval = i * 5 / 2 + 1;
+            ClearVector(dirc);
+            dirc[1] = ccRandF(3.1415927f);
+            dirc[2] = ccRandF(3.1415927f);
+            effSummonRingElement(sp, dirc, 0xA1);
+        }
+    }
+}
+ccWaterSummonsElement::~ccWaterSummonsElement()
+{
+    if (m_elements) {
+        delete[] m_elements;
+    }
+    if (m_iceFall) {
+        delete m_iceFall;
+    }
+}
 void ccWaterSummonsElement::Main()
 {
     if (ccSkillEntryCheck(m_skillPtr)) {
