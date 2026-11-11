@@ -25,6 +25,7 @@ import collision
 import frames
 import model
 import png
+import setup_chunks
 import wav
 from chunks import TAG, chunks, kind as chunk_kind, name as chunk_name
 from f32 import f32, f32s
@@ -167,6 +168,15 @@ def unpack(data, directory):
             entry['objects'] = [name_field(payload[base + i * 32:base + 32 + i * 32]) for i in range(objects)]
             if base + objects * 32 != len(payload):
                 entry['tail'] = payload[base + objects * 32:].hex()
+        elif kind_word in setup_chunks.KINDS:
+            try:
+                fields = setup_chunks.decode(kind_word, payload)
+                if setup_chunks.encode(kind_word, fields) != payload:
+                    raise ValueError('not reproducible')
+                entry['fields'] = fields
+            except (ValueError, struct.error):
+                raw(offset, end)
+                continue
         elif kind_word == 0x0300:
             texture, clut = struct.unpack_from('<II', payload)
             decoded = decode_texture(payload, palettes.get(clut))
@@ -207,7 +217,7 @@ def unpack(data, directory):
             entry['name'] = label(values[0])
         elif kind_word == 0x0200 and len(payload) == 16 and floats(payload[8:12]) is not None:
             material, texture, alpha, extra = struct.unpack('<IIfI', payload)
-            entry.update(material=material, texture=texture, alpha=f32(alpha), extra=extra, name=label(material))
+            entry.update(material=material, texture=texture, alpha=f32(alpha), crop_u=extra & 0xFFFF, crop_v=extra >> 16, name=label(material))
         elif kind_word == 0x0900 and len(payload) >= 8 and len(payload) == 8 + struct.unpack_from('<I', payload, 4)[0] * 4:
             clump, count = struct.unpack_from('<II', payload)
             entry.update(clump=clump, nodes=list(struct.unpack_from(f'<{count}I', payload, 8)), name=label(clump))
@@ -277,6 +287,8 @@ def pack(directory):
             payload = struct.pack('<II', len(entry['files']), len(entry['objects']))
             payload += b''.join(name_bytes(name) for name in entry['files'] + entry['objects'])
             payload += bytes.fromhex(entry.get('tail', ''))
+        elif kind in setup_chunks.KINDS and 'fields' in entry:
+            payload = setup_chunks.encode(kind, entry['fields'])
         elif kind == 0x0300:
             header = bytearray.fromhex(entry['header'])
             psm = header[13]
@@ -305,7 +317,8 @@ def pack(directory):
             fields = [entry[k] for k in ('object', 'parent', 'model', 'shadow') if k in entry]
             payload = struct.pack(f'<{len(fields)}I', *fields)
         elif kind == 0x0200:
-            payload = struct.pack('<IIfI', entry['material'], entry['texture'], entry['alpha'], entry['extra'])
+            crop = entry['extra'] if 'extra' in entry else entry['crop_u'] | (entry['crop_v'] << 16)
+            payload = struct.pack('<IIfI', entry['material'], entry['texture'], entry['alpha'], crop)
         elif kind == 0x0900:
             payload = struct.pack(f'<II{len(entry["nodes"])}I', entry['clump'], len(entry['nodes']), *entry['nodes'])
         elif kind in (0x1300, 0x1400):

@@ -43,7 +43,7 @@ The pipeline lives in `tools/assets/`:
 | `text.py` | message tables in the executable |
 | `iso.py` | the disc image |
 | `executable.py` | tables read from the retail executable, and the generated includes |
-| `ccs.py`, `chunks.py` | CCS folders and the chunk walk |
+| `ccs.py`, `chunks.py`, `setup_chunks.py` | CCS folders, chunk walking, and named setup records |
 | `model.py`, `collision.py`, `animation.py`, `frames.py` | model, collision, animation, and frame-stream JSON |
 | `gltf.py` | Blender export and import |
 | `png.py`, `wav.py`, `f32.py` | PNG and WAV files, and shortest float32 decimals |
@@ -379,16 +379,16 @@ Most setup chunks have a fixed size, in words:
 | Chunk | Words | Contents |
 | --- | ---: | --- |
 | Obj | 4 or 3 | id, parent, model, shadow |
-| Obj2 | 5 | Bone object (3ds Max biped names such as `OBJ_t0 pelvis`) |
+| Obj2 | 5 | Object id, inheritance flags, modifier, layer, and shadow-layer indices |
 | Material | 4 | id, texture, alpha, UV offset |
 | Clut | 21 or 261 | Five-word header and 16 or 256 colours |
 | ExtObj | 3 | Object, flags, linked object of the same name |
 | Clump | 2 + nodes | id, node count, then object ids of the hierarchy |
 | Hit | variable | id, parent model, group count, padding, total vertex count; per group a vertex count, attribute word, and two blocks of XYZ vertices |
-| Bbox | 8 | id, an unknown word, then minimum and maximum corners |
+| Bbox | 8 | id, model id, then minimum and maximum corners |
 | DummyPos, DummyPosRot | 4, 7 | id, position, and rotation |
 | Camera, Light, Morpher | 1, 2, 2 | ids and kinds |
-| Eff | variable | Effect emitter parameters |
+| Eff | variable | Effect/texture ids, flags, depth offset, rectangle and pattern dimensions, then UV/transparency patterns |
 
 `Anime` holds an id, a frame count, and a size, then a nested chunk stream with the
 same header: frame markers (`0xFF01`), object keyframes (`0x0101`) and controllers
@@ -424,6 +424,25 @@ single full-weight influence. Vertices have one or two influences, and the skinn
 part's UV count equals its vertex count in all 289 skinned parts. Rigid parts of a
 skinned model also name a clump node as their parent. A model uses the clump that
 contains its object.
+
+### Setup records and effects
+
+Recovered setup records appear under `fields` in their `ccs.json` entry. `Obj2`
+keeps object inheritance (`succession`), modifier, layer, and shadow-layer links;
+it is not a separate bone definition. `ExtObj` keeps its parent and linked-object
+indices. Bounding boxes expose their parent model and minimum/maximum XYZ values.
+Camera, light, particle, morpher, shadow-buffer, framebuffer-page/rectangle,
+blit-group, and layer records keep their stored fields and object references.
+Padding remains explicit, as integer words or hex bytes, even when the loader
+ignores it. List counts are regenerated when packing.
+
+`Eff` entries expose the texture reference, flags, signed depth offset, alpha
+reference byte, rectangle, dimensions, and `patterns`: U, V, transparency, and a
+preserved padding word per pattern. Pattern counts follow the list length.
+The meaning of flag bits and the stored UV/transparency units is not inferred.
+Material entries expose their two stored `crop_u` and `crop_v` words instead of a
+packed `extra` word. Existing extra-word manifests and raw chunks still pack.
+Unsupported layouts stay in `other.bin` instead of losing unrecognised bytes.
 
 ### Collision geometry
 
@@ -688,7 +707,7 @@ in silence, and the last line of each table ends at its bank's end.
 
 - The texture flags (`0x1`, `0x5`, `0x9`, `0x10`, …) and blit groups.
 - Model draw flags, the normal flag values other than 0, and vertex colours.
-- Controllers other than object controllers, the Hit attributes and unused vertex block, and Eff parameters.
+- Controllers other than object controllers, the Hit attributes and unused vertex block, and Eff flag/UV units.
 - Which town file each `RT_MODELTABLE` serves.
 - A RAM dump of `FIELD::map` to verify generated fields, and the dungeon generator.
 - Object rotation (`rotflag`), animated props beyond frame 0, and lake water surfaces.
