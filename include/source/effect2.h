@@ -2,6 +2,7 @@
 #define EFFECT2_H
 
 #include "libvu0.h"
+#include "string.h"
 #include "system/libcc3d.h"
 #include "system/libcc3d_eff.h"
 
@@ -54,6 +55,15 @@ typedef char check_size_ccSkill[sizeof(ccSkill) == 0xB0 ? 1 : -1];
 
 int ccSkillEntryCheck(ccSkill* ptr);
 
+// The VU0 zero register, stored as a vector clear.
+#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
+
+// The same clear as a function. The name is ours.
+static inline void ClearVector(float* v)
+{
+    ZERO_VECTOR(v);
+}
+
 // Fade, scale and movement animation shared by every skill effect element.
 class ccAnimateObject {
 public:
@@ -81,6 +91,29 @@ public:
     /* 0x110 */ sceVu0FVECTOR m_scale;
     /* 0x120 */ float m_transparency;
 
+    ccAnimateObject()
+    {
+        ZERO_VECTOR(m_pos);
+        ZERO_VECTOR(m_dirc);
+        ZERO_VECTOR(m_speed);
+        ZERO_VECTOR(m_sp);
+        ZERO_VECTOR(m_ep);
+        ZERO_VECTOR(m_offset);
+        ZERO_VECTOR(m_startScale);
+        ZERO_VECTOR(m_endScale);
+        ZERO_VECTOR(m_scaleAccel);
+        ZERO_VECTOR(m_accel);
+        ZERO_VECTOR(m_startSpeed);
+        ZERO_VECTOR(m_endSpeed);
+        m_transparency = m_scale[0] = m_scale[1] = m_scale[2] = m_scale[3] = 1.0f;
+        m_fadeFlag = 0;
+        m_scaleFlag = 0;
+        m_startFade = 0.0f;
+        m_accelFlag = 0;
+        m_posFlag = 0;
+        m_endFade = 0.0f;
+        m_fadeAccel = 0.0f;
+    }
     void SetFade(float s, float e, float t);
     void SetScaleAnm(float s, float e, float t);
     void SetScaleAnm(float* s, float* e, float t);
@@ -105,6 +138,19 @@ public:
     /* 0x180 */ float (*m_syncPos)[4];
     /* 0x184 */ float (*m_syncDirc)[4];
 
+    ccEffectElement()
+    {
+        m_delFlag = m_endFlag = 0;
+        m_level = 1;
+        m_target = 0;
+        m_life = -1;
+        m_proccess = m_count = m_attr = 0;
+        memset(m_status, 0, sizeof(m_status));
+        m_syncDirc = m_syncPos = 0;
+        m_proccess = m_count = 0;
+        m_skillPtr = 0;
+        ZERO_VECTOR(m_accel);
+    }
     virtual void Main();
     virtual ~ccEffectElement();
 }; /* size 0x190 */
@@ -126,6 +172,9 @@ typedef char check_size_ccEffectElementManager[sizeof(ccEffectElementManager) ==
 // An element that draws itself after it moves.
 class ccDrawElement : public ccEffectElement {
 public:
+    ccDrawElement()
+    {
+    }
     void Main();
     ~ccDrawElement();
     virtual void Draw();
@@ -333,6 +382,7 @@ class ccDarkBatElement : public ccDrawElement {
 public:
     /* 0x190 */ ccAnm* m_anmBat;
 
+    ccDarkBatElement();
     ~ccDarkBatElement();
     void Draw();
 }; /* size 0x1A0 */

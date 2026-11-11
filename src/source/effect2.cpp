@@ -1,9 +1,12 @@
 #include "include_asm.h"
 
+#pragma inline_depth(4)
+
 #include "source/effect2.h"
 #include "source/particle.h"
 #include "source/sndlib.h"
 #include "system/libcc3d.h"
+#include "system/libccs.h"
 #include "system/libccs2.h"
 
 // Copies a matrix into a frame and marks it for recalculation. The name is ours.
@@ -13,11 +16,6 @@ static inline void SetFrameMatrix(ccCoord* c, sceVu0FMATRIX m)
     c->matCalcSW = 1;
 }
 
-// The VU0 zero register, stored as a vector clear. The name is ours.
-static inline void ClearVector(float* v)
-{
-    __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v));
-}
 #include "source/world_man.h"
 
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", effElementGeneratorTbl);
@@ -692,7 +690,13 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6411);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6519);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6520);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6521);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__16ccDarkBatElementFv);
+ccDarkBatElement::ccDarkBatElement()
+{
+    ccStream* ccs = ccStream::GetCCSAdrs("particle");
+
+    m_anmBat = new ccAnm;
+    m_anmBat->SetAnm(ccs, "ANM_x603", 0);
+}
 ccDarkBatElement::~ccDarkBatElement()
 {
     delete m_anmBat;
