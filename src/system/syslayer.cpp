@@ -288,14 +288,54 @@ ccLayer* ccLayer::active;
 ccDrawPacketTag* ccDrawPacket::delGrpTbl[64];
 ccLayer sysLayer;
 
-#ifdef NON_MATCHING
 // Inferred layer packet APIs; the names are ours.
-inline void* GetLayerWork(ccLayer* layer, int size)
+inline void* GetLayerWork(ccLayer* layer, unsigned int size0, unsigned int size1)
 {
-    return GetWorkSub(size, layer->packetCtrl.useGrp->grpRoot, ccDrawPacket::checkSize);
+    ccDrawPacketTag*& grpRoot = layer->packetCtrl.useGrp->grpRoot;
+    int csize = ccDrawPacket::checkSize;
+
+    if (csize == 0 || csize < static_cast<int>(size0 + size1)) {
+        return ccDrawPacket::SearchFreeWork(size0 + size1, grpRoot, csize);
+    }
+    if (ccDrawPacket::checkRoot != &grpRoot) {
+        // The tail belongs to another group: split it off as a block of its own.
+        int size;
+        ccDrawPacketTag* ctag;
+        ccDrawPacketTag* tag;
+        unsigned char* next;
+
+        size = size0 + size1;
+        size += sizeof(ccDrawPacketTag);
+        ctag = ccDrawPacket::checkTag;
+        tag = reinterpret_cast<ccDrawPacketTag*>(ccDrawPacket::checkAdrs);
+        csize += sizeof(ccDrawPacketTag);
+        ctag->size = reinterpret_cast<unsigned char*>(tag) - reinterpret_cast<unsigned char*>(ctag);
+        next = reinterpret_cast<unsigned char*>(tag) + size;
+        tag->size = csize;
+        csize -= size;
+        tag->grpRootPtr = &grpRoot;
+        tag->next = grpRoot;
+        grpRoot = tag;
+        if (csize <= sizeof(ccDrawPacketTag) * 2) {
+            ccDrawPacket::checkSize = 0;
+        }
+        else {
+            ccDrawPacket::checkAdrs = next;
+            ccDrawPacket::checkSize = csize - sizeof(ccDrawPacketTag);
+            ccDrawPacket::checkRoot = &grpRoot;
+            ccDrawPacket::checkTag = tag;
+        }
+        return tag + 1;
+    }
+    else {
+        unsigned char* adrs = ccDrawPacket::checkAdrs;
+
+        ccDrawPacket::checkSize = csize - (size0 + size1);
+        ccDrawPacket::checkAdrs = adrs + (size0 + size1);
+        return adrs;
+    }
 }
 
-// The nested inline gives the stepped tail its own register, as in libcc3d's Draw.
 inline void LinkTag(sceDmaTag* t, sceDmaTag* next)
 {
     if ((1 << (t->id >> 4)) & 0x39) {
@@ -315,7 +355,6 @@ inline void AddLayerPacketFront(ccLayer* layer, sceDmaTag* head, sceDmaTag* tail
         layer->packetCtrl.useGrp->dtag1 = tail;
     }
 }
-#endif
 
 void ccRasterNoize::Init(ccLayer* l_layer)
 {
@@ -359,8 +398,6 @@ void ccRasterNoize::SetNoize(int max)
     }
 }
 
-#ifdef NON_MATCHING
-// The allocation size is computed once where retail recomputes it for the call.
 #pragma inline_depth(3)
 void ccRasterNoize::MakePacket()
 {
@@ -411,7 +448,7 @@ void ccRasterNoize::MakePacket()
     sizel0 = sizeof(packet_line0) * h;
     size0 = sizeof(packet_p0) + sizel0;
     size1 = 0x50 + 0x20 * h;
-    pk0 = (packet_p0*)GetLayerWork(layer, size0 + size1);
+    pk0 = (packet_p0*)GetLayerWork(layer, size0, size1);
     if (pk0) {
         layer->view->GetWindowPos(wpos);
         layer->view->GetScreenClip(spos);
@@ -454,10 +491,6 @@ void ccRasterNoize::MakePacket()
     }
 }
 #pragma inline_depth(smart)
-
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/system", MakePacket__13ccRasterNoizeFv);
-#endif
 
 ccBufferReverce::ccBufferReverce()
 {
