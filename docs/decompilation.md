@@ -4199,8 +4199,8 @@ changes nothing.
 
 ### Party AI chat routines
 
-`source/personal.cpp` retains guarded drafts for `CheckFrontObstacleF` and
-`SelectAttackSkill`. In the recovered chat routines, `ChatMessageAttackTarget`
+`source/personal.cpp` retains a guarded draft for `CheckFrontObstacleF`.
+In the recovered chat routines, `ChatMessageAttackTarget`
 counts an enemy's skills of one type through a file-local inline that takes the
 character and downcasts inside. The enemy pointer and the loaded type are locals
 of that helper and `i` is declared before `n`: retail colors the count and the
@@ -4222,6 +4222,12 @@ accessor: `TypeOf(tp)` makes the type load an inline temporary, which is
 simplified ahead of the target pointer; the pointer then drops below the
 register limit in the first pass and `this` is colored before it. The accessor
 names are ours and follow the matched siblings' `TypeOf` and `MaxHPOf`.
+
+`SelectAttackSkill` keeps four ranked candidates in scratchpad memory, with
+`max` as the capacity. Its two damage/SP comparisons use the recorded block
+locals `dmm` and `spm` and branch back to their insertion paths. An inferred
+maximum-SP accessor preserves the independent budget calculations. The item
+path retains retail's index choices and byte-sized `firstTime` test.
 
 `CheckFrontObstacleF`'s draft matches the retail instruction stream except for
 the order of the two 64-bit argument loads at three of its six

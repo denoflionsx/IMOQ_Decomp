@@ -7255,8 +7255,6 @@ int ccAI::BuffForUnusedFellow(int sid)
     }
     return 0;
 }
-#ifdef NON_MATCHING
-// Retail repeats the SP-limit multiply, tests the damage-per-SP ratio after the insertion, and assigns temporaries differently.
 extern int SelectAttackSkillResult;
 
 // Inferred helper; counts the known skills of one type that the character can afford.
@@ -7276,6 +7274,12 @@ static inline int UsableSkillNum(ccAI* ai, int stype)
         }
     }
     return result;
+}
+
+// Inferred inline accessor; the name is ours.
+static inline int MaxSPOf(ccChar* character)
+{
+    return character->maxSP;
 }
 
 // Ranks the four strongest affordable attacks against tp and picks one; the choice is left in
@@ -7328,7 +7332,8 @@ int ccAI::SelectAttackSkill(ccChar* tp)
         return -1;
     }
     sp = (SP*)ccSpadAlloc(sizeof(SP));
-    for (i = 0; i < 4; i++) {
+    max = 4;
+    for (i = 0; i < max; i++) {
         sp->sDmg[i] = 0;
         sp->sSP[i] = 99999;
         sp->sArea[i] = 0;
@@ -7358,11 +7363,11 @@ int ccAI::SelectAttackSkill(ccChar* tp)
     if (sp->tHP < sp->nDmg * 3 && param->mercy && !firstTime && ((ccSpcParam*)bodyPtr->personality)->job != 5) {
         goto out;
     }
-    if (sp->mSP < param->savingSP * bodyPtr->maxSP / 100) {
-        if (sp->mSP < param->savingSP * bodyPtr->maxSP / 400) {
+    if (sp->mSP < param->savingSP * MaxSPOf(bodyPtr) / 100) {
+        if (sp->mSP < param->savingSP * MaxSPOf(bodyPtr) / 400) {
             goto item;
         }
-        sp->limSP = bodyPtr->maxSP * param->savingSP / 400;
+        sp->limSP = MaxSPOf(bodyPtr) * param->savingSP / 400;
     }
     else {
         sp->limSP = sp->mSP;
@@ -7375,10 +7380,16 @@ int ccAI::SelectAttackSkill(ccChar* tp)
                 sp->cSP = ccGetSkillParam(sid)->cost;
                 if (sp->cSP <= sp->limSP) {
                     sp->cDmg = ccSkillDamageValue(bodyPtr, tp, sid);
-                    for (j = 0; j < 4; j++) {
-                        if (sp->cDmg >= sp->sDmg[j] && (sp->sDmg[j] == 0 || sp->sSP[j] >= sp->cSP || sp->cDmg / sp->sDmg[j] >= sp->cSP / sp->sSP[j])
-                            && (((ccSpcParam*)bodyPtr->personality)->job == 5 || !param->mercy || sp->tHP >= sp->sDmg[j] || sp->tHP >= sp->cDmg || firstTime)) {
-                            for (k = 3; k > j; k--) {
+                    for (j = 0; j < max; j++) {
+                        if (sp->cDmg < sp->sDmg[j]) {
+                            continue;
+                        }
+                        if (sp->sDmg[j] != 0 && sp->cSP > sp->sSP[j]) {
+                            goto ratioMagic;
+                        }
+                    insertMagic:
+                        if (((ccSpcParam*)bodyPtr->personality)->job == 5 || !param->mercy || sp->tHP >= sp->sDmg[j] || sp->tHP >= sp->cDmg || firstTime) {
+                            for (k = max - 1; k > j; k--) {
                                 sp->sDmg[k] = sp->sDmg[k - 1];
                                 sp->sSP[k] = sp->sSP[k - 1];
                                 sp->sSkill[k] = sp->sSkill[k - 1];
@@ -7387,6 +7398,18 @@ int ccAI::SelectAttackSkill(ccChar* tp)
                             sp->sSP[j] = sp->cSP;
                             sp->sSkill[j] = sid;
                             break;
+                        }
+                        continue;
+                    ratioMagic:
+                        {
+                            int dmm;
+                            int spm;
+
+                            dmm = sp->cDmg / sp->sDmg[j];
+                            spm = sp->cSP / sp->sSP[j];
+                            if (dmm >= spm) {
+                                goto insertMagic;
+                            }
                         }
                     }
                 }
@@ -7400,10 +7423,16 @@ int ccAI::SelectAttackSkill(ccChar* tp)
                 sp->cSP = ccGetSkillParam(sid)->cost;
                 if (sp->cSP <= sp->limSP) {
                     sp->cDmg = ccSkillDamageValue(bodyPtr, tp, sid);
-                    for (j = 0; j < 4; j++) {
-                        if (sp->cDmg >= sp->sDmg[j] && (sp->sDmg[j] == 0 || sp->sSP[j] >= sp->cSP || sp->cDmg / sp->sDmg[j] >= sp->cSP / sp->sSP[j])
-                            && (!param->mercy || sp->tHP >= sp->sDmg[j] || sp->tHP >= sp->cDmg || firstTime)) {
-                            for (k = 3; k > j; k--) {
+                    for (j = 0; j < max; j++) {
+                        if (sp->cDmg < sp->sDmg[j]) {
+                            continue;
+                        }
+                        if (sp->sDmg[j] != 0 && sp->cSP > sp->sSP[j]) {
+                            goto ratioPhysical;
+                        }
+                    insertPhysical:
+                        if (!param->mercy || sp->tHP >= sp->sDmg[j] || sp->tHP >= sp->cDmg || firstTime) {
+                            for (k = max - 1; k > j; k--) {
                                 sp->sDmg[k] = sp->sDmg[k - 1];
                                 sp->sSP[k] = sp->sSP[k - 1];
                                 sp->sSkill[k] = sp->sSkill[k - 1];
@@ -7412,6 +7441,18 @@ int ccAI::SelectAttackSkill(ccChar* tp)
                             sp->sSP[j] = sp->cSP;
                             sp->sSkill[j] = sid;
                             break;
+                        }
+                        continue;
+                    ratioPhysical:
+                        {
+                            int dmm;
+                            int spm;
+
+                            dmm = sp->cDmg / sp->sDmg[j];
+                            spm = sp->cSP / sp->sSP[j];
+                            if (dmm >= spm) {
+                                goto insertPhysical;
+                            }
                         }
                     }
                 }
@@ -7427,9 +7468,9 @@ item:
                 sid = ccGetItemParam(sp->cItem)->skillID;
                 if (ccSkillCheckType(sid) == 1) {
                     sp->cDmg = ccSkillDamageValue(bodyPtr, tp, sid);
-                    for (j = 0; j < 4; j++) {
-                        if (sp->cDmg >= sp->sDmg[j] && (((ccSpcParam*)bodyPtr->personality)->job == 5 || !param->mercy || sp->tHP >= sp->sDmg[j] || sp->tHP >= sp->cDmg)) {
-                            for (k = 3; k > j; k--) {
+                    for (j = 0; j < max; j++) {
+                        if (sp->cDmg >= sp->sDmg[j] && (((ccSpcParam*)bodyPtr->personality)->job == 5 || !param->mercy || sp->tHP >= sp->sDmg[j] || sp->cDmg <= sp->tHP)) {
+                            for (k = max - 1; k > j; k--) {
                                 sp->sDmg[k] = sp->sDmg[k - 1];
                                 sp->sSP[k] = sp->sSP[k - 1];
                                 sp->sSkill[k] = sp->sSkill[k - 1];
@@ -7478,7 +7519,7 @@ item:
             }
             if (beFlag && sp->sDmg[rFlag] == 0) {
                 rFlag--;
-                if (rFlag >= 0) {
+                if (rFlag > -1) {
                     goto pick;
                 }
                 result = -2;
@@ -7486,7 +7527,7 @@ item:
             goto done;
         }
     }
-    if (!firstTime && sp->sDmg[0] <= 0) {
+    if (static_cast<unsigned char>(firstTime) == 0 && sp->sDmg[0] <= 0) {
         result = -2;
     }
     if (sp->sItem[0] != -1) {
@@ -7515,9 +7556,7 @@ out:
     ccSys->spadAdrs = (unsigned int)sp;
     return result;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/personal", SelectAttackSkill__4ccAIFP6ccChar);
-#endif
+
 int ccAI::CheckSkillMask()
 {
     return skillMask;
