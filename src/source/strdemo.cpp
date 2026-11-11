@@ -840,11 +840,6 @@ static ccObjPartParam0580 p0580_3 = { 15.0f, -0.0f, 80.0f, 20.0f, -6.0f, 800.0f,
 static ccPartParam0580 p0580_0 = { &p0580_2, &p0580_3 };
 static float str0581Fog[2] = { 30000.0f, 50000.0f };
 
-static BossSkillNameTbl bossSkillNameTbl[6] = {
-    { "xeffect", "TEX_detadrain", 0 }, { "x01", "TEX_kbi_skl", 2 }, { "x02", "TEX_kbi_skl", 2 },
-    { "x03", "TEX_kbi_skl", 2 },       { "x04", "TEX_kbi_skl", 2 }, { "x51", "TEX_gol_skl", 1 },
-};
-
 static ccEventObjTbl eventObjTbl_0580[104] = {
     { 0, "EXT_t0", 2, &p0580_0 },
     { 500, "OBJ_pas_center01", 2, &p0580_0 },
@@ -1161,16 +1156,10 @@ static inline void EmitSceneTransfer(ccAnmNote* note, int type, ccLayer* layer)
         }
     }
 }
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1876);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1877);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1878);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1879);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1880);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1881_34E1D0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1882_34E1D8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1883_34E1E0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit1884_34E1E8);
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", bossSkillNameTbl);
+static const BossSkillNameTbl bossSkillNameTbl[6] = {
+    { "xeffect", "TEX_detadrain", 0 }, { "x01", "TEX_kbi_skl", 2 }, { "x02", "TEX_kbi_skl", 2 },
+    { "x03", "TEX_kbi_skl", 2 },       { "x04", "TEX_kbi_skl", 2 }, { "x51", "TEX_gol_skl", 1 },
+};
 INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit2153);
 static void Func_str8000(ccTscb* tscb)
 {
@@ -1384,32 +1373,26 @@ static void Func_str9001(ccTscb* tscb)
     }
 }
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit3383);
-#ifdef NON_MATCHING
 static void Func_str9000(ccTscb* tscb)
 {
     ccStream* ccs;
     ccView* view;
     ccStrEffectCtrl* ectrl;
     ccRasterNoizeSDM_sc* rn;
-    ccScFade_sc* fd;
-    ccBufferSampling_sc* bs;
-    ccBufferReverce_sc* br;
-    ccAnmNote* eventExNote;
-    unsigned int eventExNoteParam;
-    unsigned int tim;
 
     ccs = (ccStream*)GetParam(tscb, 0);
     view = ccs->defaultLayer->view;
-    view->SetFrame(0.0f, 30.0f, 512.0f, 324.0f, 256.0f, 162.0f, 1.0f, 0.84375f);
-    ccs->drawEnv->SetFog(1500.0f, 12000.0f, 0.0f, 70.0f, 0x1E1E1E);
+    view->ccView::SetFrame(0.0f, 30.0f, 512.0f, 324.0f, 256.0f, 162.0f, 1.0f, 324.0f / 384.0f);
+    ccs->drawEnv->ccDrawEnv::SetFog(1500.0f, 12000.0f, 0.0f, 70.0f, 0x1E1E1E);
     ectrl = new ccStrEffectCtrl(ccs);
     rn = ectrl->rn;
-    fd = ectrl->fd;
-    bs = ectrl->bs;
-    br = ectrl->br;
-    ectrl->bsn = new BossSkillName(&bossSkillNameTbl[0]);
-    while (!tscb->param[1]) {
+    ccScFade_sc* fd = ectrl->fd;
+    ccBufferSampling_sc* bs = ectrl->bs;
+    ccBufferReverce_sc* br = ectrl->br;
+    ectrl->bsn = new BossSkillName(bossSkillNameTbl);
+    ccAnmNote* eventExNote;
+    unsigned int eventExNoteParam;
+    while (GetParam(tscb, 1) == 0) {
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
             default:
@@ -1447,10 +1430,11 @@ static void Func_str9000(ccTscb* tscb)
             case 910:
                 fd->Entry(12, 0x80FFFFFF, 0xFFFFFF);
                 break;
-            case 999:
-                tim = FrameEnd(ccs) - FrameNow(ccs);
+            case 999: {
+                unsigned int tim = FrameEnd(ccs) - FrameNow(ccs);
                 fd->Entry(tim, 0xFFFFFF, 0x80FFFFFF);
                 break;
+            }
             }
         }
         ectrl->Ctrl();
@@ -1464,9 +1448,6 @@ static void Func_str9000(ccTscb* tscb)
         tscb->Breath(1);
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str9000__FP6ccTscb);
-#endif
 
 static void Func_str7100(ccTscb* tscb)
 {
@@ -1850,30 +1831,21 @@ static void Func_str0250(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", lit5614);
-#ifdef NON_MATCHING
-// Exact once the drafts ahead of it are compiled in source order: its last blur call reads arena bytes
-// that only Func_str9000 leaves.
 static void Func_str0570(ccTscb* tscb)
 {
-    ccStream* ccs;
-    ccStrEffectCtrl* ectrl;
-    ccRasterNoizeSDM_sc* rn;
-    ccScFade_sc* fd;
-    ccBufferSampling_sc* bs;
-    ccBufferReverce_sc* br;
+    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    if (strEffLayer) {
+        strEffLayer->view = ccs->defaultLayer->view;
+    }
+    ccStrEffectCtrl* ectrl = new ccStrEffectCtrl(ccs);
+    ccRasterNoizeSDM_sc* rn = ectrl->rn;
+    ccScFade_sc* fd = ectrl->fd;
+    ccBufferSampling_sc* bs = ectrl->bs;
+    ccBufferReverce_sc* br = ectrl->br;
     ccAnmNote* eventExNote;
     unsigned int eventExNoteParam;
     unsigned int tim;
-
-    ccs = (ccStream*)GetParam(tscb, 0);
-    SetEffLayerView(ccs);
-    ectrl = new ccStrEffectCtrl(ccs);
-    rn = ectrl->rn;
-    fd = ectrl->fd;
-    bs = ectrl->bs;
-    br = ectrl->br;
-    while (!tscb->param[1] && (ccs->state & 0x40)) {
+    while (!GetParam(tscb, 1) && (ccs->state & 0x40)) {
         if (ccs->frameNow == 1455) {
             fd->Entry(10, 0x80FFFFFF, 0xFFFFFF);
         }
@@ -1951,9 +1923,6 @@ static void Func_str0570(ccTscb* tscb)
     delete ectrl;
     ccDeleteThread(tscb);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0570__FP6ccTscb);
-#endif
 
 INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", p0580);
 INCLUDE_RODATA("asm/main/nonmatchings/source/strdemo", p0580_1);
@@ -2818,28 +2787,24 @@ static void Func_str0120(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
-#ifdef NON_MATCHING
 static void Func_str0130(ccTscb* tscb)
 {
     ccStream* ccs;
     ccView* view;
     ccStrEffectCtrl* ectrl;
     ccRasterNoizeSDM_sc* rn;
-    ccScFade_sc* fd;
-    ccBufferSampling_sc* bs;
-    ccBufferReverce_sc* br;
-    ccAnmNote* eventExNote;
-    unsigned int eventExNoteParam;
-    unsigned int tim;
 
     ccs = (ccStream*)GetParam(tscb, 0);
-    view = ccs->defaultLayer->view;
+    view = ccs->defaultLayer[0].view;
     view->SetFrame(0.0f, 48.0f, 512.0f, 288.0f, 256.0f, 192.0f, 0.75f, 0.75f);
     ectrl = new ccStrEffectCtrl(ccs);
     rn = ectrl->rn;
-    fd = ectrl->fd;
-    bs = ectrl->bs;
-    br = ectrl->br;
+    ccScFade_sc* fd = ectrl->fd;
+    ccBufferSampling_sc* bs = ectrl->bs;
+    ccBufferReverce_sc* br = ectrl->br;
+    ccAnmNote* eventExNote;
+    unsigned int eventExNoteParam;
+    unsigned int tim;
     while (!tscb->param[1] && (ccs->state & 0x40)) {
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
@@ -2860,28 +2825,20 @@ static void Func_str0130(ccTscb* tscb)
     delete ectrl;
     ccDeleteThread(tscb);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/strdemo", Func_str0130__FP6ccTscb);
-#endif
 
 static void Func_str0610(ccTscb* tscb)
 {
     static char* fogObj0610[2] = { "OBJ_sfp7bac2", "" };
-    ccStream* ccs;
-    ccStrEffectCtrl* ectrl;
-    ccScFade_sc* fd;
-    ccBufferSampling_sc* bs;
-    ccAnmNote* eventExNote;
-    unsigned int eventExNoteParam;
-    unsigned int tim;
-
-    ccs = (ccStream*)GetParam(tscb, 0);
+    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
     SetEffLayerView(ccs);
     ccs->drawEnv->SetFog(1000.0f, 7500.0f, 0.0f, 85.0f, 0x144870);
     DisableSceneFog(ccs, fogObj0610);
-    ectrl = new ccStrEffectCtrl(ccs);
-    fd = ectrl->fd;
-    bs = ectrl->bs;
+    ccStrEffectCtrl* ectrl = new ccStrEffectCtrl(ccs);
+    ccScFade_sc* fd = ectrl->fd;
+    ccBufferSampling_sc* bs = ectrl->bs;
+    ccAnmNote* eventExNote;
+    unsigned int eventExNoteParam;
+    unsigned int tim;
     while (!tscb->param[1] && (ccs->state & 0x40)) {
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
