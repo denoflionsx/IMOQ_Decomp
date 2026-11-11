@@ -3834,7 +3834,7 @@ optimizer setting reproduces that.
 
 `source/evmng.cpp` reconstructs all 51 native bodies, including the event
 condition reader and the 166-command execution loop. Its partial integration
-links 48 compiler-exact functions and retains 3 guarded
+links 49 compiler-exact functions and retains 2 guarded
 drafts. Compiler-only and mwccgap placeholder comparisons independently
 preserve the selected matches. The linked main image also matches retail.
 
@@ -4011,21 +4011,28 @@ it with the argument; advancing the short cursor by `sizeof` instead of the
 record pointer also changes the native cursor source register. Its condition
 dispatch table is emitted by the compiled function.
 
-The guarded `CheckOpen` uses the shared mail-status, marker, registry-ID,
+`CheckOpen` uses the shared mail-status, marker, registry-ID,
 base-parameter, party-flag, and item-list APIs. News, party-count, friendship,
 and remaining party-mask readers are inferred counterparts; their names are
-ours. The inferred `TargetTypeOf`, `OperateExceptOf`, and `ItemAmountOf` readers
-promote script fields without adding named caches. The root `i` first holds the
-phase and is reused by the point, target, active-object, and item scans; only the
+ours. The inferred `TargetTypeOf` and `OperateExceptOf` readers promote script
+fields without adding named caches. Item counts are explicitly promoted to
+`int` at their comparisons. The root `i` first holds the phase and is reused by
+the point, target, active-object, and item scans; only the
 marker and party scans retain separate indices. Point and position scans use
 inferred indexed record accessors, following the matched entry manager; their
-returned pointer aliases retain the retail local debug locations. All 78 local
-names and their declaration order agree with the retail records.
+returned pointer aliases retain the retail local debug locations. The inferred
+phase reader keeps its result's inline lifetime, following the game-status
+reader. Party member IDs and important-item lists use inferred counterparts of
+the existing party-member and item-list accessors. The friendship reader binds
+its saved character record as in the matched friendship updater. All 78 local
+names, declaration order, and recorded locations agree with retail.
 Its distance comparison cases appear in order zero, two, one. The second case
 uses `!(bounds < dist)`, preserving the native unordered result. Important-item
 presence leaves the condition case directly, and `ccCheckActiveObject() == 0`
-retains the native byte mask. The draft now has the native instruction sequence
-and size, but register assignments still differ; it remains an assembly fallback.
+retains the native byte mask. Item scans advance the inventory pointer before
+the loop index. Important items use indexed list access in both presence and
+amount checks, keeping the list base independent of the cached item address.
+The condition-dispatch table is emitted by the compiled function.
 
 The event thread uses inferred operation/area reset and party-time update
 inlines; their names are ours. The time updater reads the frame rate internally,
@@ -4033,10 +4040,11 @@ keeping its saved-data receiver across that call and preserving the native cap.
 The thread reuses its recorded `grp` variable across the group ranges, and its
 phase writes use `SetEnablePhase`. Its name literal is now source-owned.
 
-The guarded information display reuses its recorded `i` for the phase and game
-status before the display loops. It uses `GameStatus`, the BBS frame-forwarding
-pattern, and an inferred desktop-menu external-flag setter. The frame's float
-argument order still differs, so the function remains an assembly fallback.
+The information display reuses its recorded `i` for the phase and game status
+before the display loops. It uses `GameStatus`, the BBS frame-forwarding pattern,
+and an inferred desktop-menu external-flag setter. Its frame setup matches in
+both linked-source comparisons; compiling the guarded executor alongside it can
+still change the float nodes' arena state.
 
 The guarded camera includes the explicit direct-position case in its orbit
 switch, retaining retail's jump table. Its interpolation rates are cached for
@@ -4046,11 +4054,11 @@ vertical rotation is assigned to the recorded short `r` before subtracting power
 The enemy lookup uses the shared `GetBaseParam` API. Its standalone body stays
 exact; its camera expansion still shares a base-pointer load that retail repeats.
 
-The guarded stream wrapper closes its optional message at the completion
-sentinel and jumps to the shared thread cleanup. Its frame setup uses the BBS
-forwarding pattern, and its inferred `MessageNameOf` accessor preserves the
-native message-name load position; the accessor name is ours. Register and float
-argument setup still differ, so both camera and stream retain their fallbacks.
+The stream wrapper closes its optional message at the completion sentinel and
+jumps to the shared thread cleanup. Its frame setup uses the BBS forwarding
+pattern, and its inferred `MessageNameOf` accessor preserves the native
+message-name load position; the accessor name is ours. Both linked-source
+comparisons match.
 
 The guarded command executor restores the shared saved-state, marker, registry,
 and character accessors used by matched siblings. Message commands reuse the
