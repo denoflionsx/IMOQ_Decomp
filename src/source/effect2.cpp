@@ -365,7 +365,52 @@ void ccDrawElement::Main()
     }
     Draw();
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Shock__13ccFallElementFPf);
+void ccFallElement::Shock(float* pos)
+{
+    float r[4];
+    float spd[4];
+    int attr;
+
+    ClearVector(r);
+    r[0] = DEG2RAD(-0x4000);
+    r[2] = ccRandF(3.1415927f);
+    ClearVector(spd);
+    switch (m_attr & 0xFC) {
+    case 0x10:
+        attr = 0;
+        break;
+    case 0x8:
+        attr = 1;
+        break;
+    case 0x40:
+        attr = 2;
+        break;
+    case 0x20:
+        attr = 3;
+        break;
+    case 0x80:
+        attr = 4;
+        break;
+    case 0x4:
+        attr = 5;
+        break;
+    }
+    effExplode3(pos, spd, 2.0f, attr);
+    effRadiateSomething2(pos, r, 20.0f, m_attr & 0xFC, 4);
+    if (checkCameraShakeRange(pos)) {
+        cameraShake(2, 2, 3, 2);
+    }
+    if (m_attr == 0x8) {
+        ccSeOn3D(0x41, pos);
+        if (!m_iceShockSEOne) {
+            ccSeOn3DNote(0x42, pos, 0x30);
+            m_iceShockSEOne = 1;
+        }
+    }
+    else {
+        effSkillBreakSE(pos, m_attr);
+    }
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit1566_5ED550);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__20ccThunderFallElementFP7ccSkilli);
 ccThunderFallElement::~ccThunderFallElement()
