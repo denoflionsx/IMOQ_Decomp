@@ -2150,14 +2150,16 @@ void ccMorpher::Modify(ccDrawModelParam* param)
     if (!(param->rwflag & 1)) {
         vnum = (param->vertexNum * sizeof(ccModelDmaVertex) + 15) & ~15;
         v1 = (ccModelDmaVertex*)param->layer->packetCtrl.GetWork(vnum);
-        ok = 0;
         if (v1) {
-            *(u_long128*)((char*)v1 + (vnum >> 4 << 4) - 0x10) = 0;
+            ((u_long128*)v1)[((unsigned int)vnum >> 4) - 1] = 0;
             v0 = param->vertexData;
             param->rwflag |= 1;
             param->vertexData = v1;
             param->dmaTagData = 0;
             ok = 1;
+        }
+        else {
+            ok = 0;
         }
     }
     else {
@@ -2450,7 +2452,7 @@ INCLUDE_RODATA("asm/main/nonmatchings/system/libcc3d", lit3923);
 #ifdef NON_MATCHING
 extern char D_2CA8[];
 
-// The packet and its fields match; the scratchpad pointer takes s0 where retail keeps this.
+// Only the depth-clip compare differs: retail loads bboxClipMin[3] before s->m0[3][3].
 class ccEffUVPat {
 public:
     /* 0x0 */ unsigned short u;
@@ -2536,6 +2538,13 @@ inline void AddPacketFront(ccDrawPacketCtrl* c, _sceDmaTag* head, _sceDmaTag* ta
     }
 }
 
+// GetWork through an inline, as in fade and shadow: dl coalesces into the inline's result,
+// which gives retail's saved-register order and dl's DWARF record. The name is ours.
+inline void* zzGetWork(ccDrawPacketCtrl* c, int size)
+{
+    return c->GetWork(size);
+}
+
 // Draws one camera-facing sprite frame through the VU1 effect microprogram.
 void ccEff::Draw(unsigned short patNum)
 {
@@ -2544,14 +2553,12 @@ void ccEff::Draw(unsigned short patNum)
         /* 0x00 */ sceVu0FMATRIX m0;
         /* 0x40 */ float z;
     };
+    int t;
     unsigned int uv;
     S* s;
     ccLayer* layer;
     ccView* view;
-    int t;
     ccEffPac0* dl;
-    unsigned long test1;
-    int aref;
 
     t = Ftoi0(transparency * (int)pat[patNum].transparency) >> 5;
     if (t < 0) {
@@ -2567,14 +2574,14 @@ void ccEff::Draw(unsigned short patNum)
     sceVu0UnitMatrix(s->m0);
     s->m0[0][0] = scaleX;
     s->m0[1][1] = scaleY;
-    if (rotate != 0.0f) {
+    if (rotate) {
         sceVu0RotMatrixZ(s->m0, s->m0, rotate);
     }
     sceVu0MulMatrix(s->m0, view->fview, s->m0);
     sceVu0TransMatrix(s->m0, s->m0, pos);
     sceVu0MulMatrix(s->m0, view->world_screen, s->m0);
     if (!(s->m0[3][3] < view->bboxClipMin[3]) && s->m0[3][3] <= view->bboxClipMax[3]) {
-        dl = (ccEffPac0*)layer->packetCtrl.GetWork(sizeof(ccEffPac0));
+        dl = (ccEffPac0*)zzGetWork(&layer->packetCtrl, sizeof(ccEffPac0));
         if (dl) {
             *(u_long128*)&dl->nextTag1 = 0;
             dl->nextTag1.id = 0x20;
@@ -2584,11 +2591,11 @@ void ccEff::Draw(unsigned short patNum)
             dl->nextTag2.qwc = 0x19;
             dl->nextTag2.p[0] = 0x05000000;
             dl->nextTag2.p[1] = 0x01000404;
-            if (tex.texChunk && tex.texChunk->bltData && (~tex.texChunk->bltData->flag & 2)) {
-                tex.texChunk->bltData->MakePacketLoadDataSub(layer, tex.texChunk->mipmap + 1, &dl->nextTag1);
+            if (tex.texChunk && tex.texChunk->bltData) {
+                tex.texChunk->bltData->MakePacketLoadData(layer, tex.texChunk->mipmap + 1, &dl->nextTag1);
             }
-            if (tex.clutChunk && tex.clutChunk->bltData && (~tex.clutChunk->bltData->flag & 2)) {
-                tex.clutChunk->bltData->MakePacketLoadDataSub(layer, &dl->nextTag1);
+            if (tex.clutChunk && tex.clutChunk->bltData) {
+                tex.clutChunk->bltData->MakePacketLoadData(layer, &dl->nextTag1);
             }
             if (t < 0x1000 || (flag & 0x20) || (tex.texChunk ? tex.texChunk->flag & 8 : 0)) {
                 layer->sort.Add(s->m0[3][2] / s->m0[3][3], &dl->nextTag1, &dl->nextTag2);
@@ -2607,6 +2614,8 @@ void ccEff::Draw(unsigned short patNum)
             dl->fogInfo[3] = ccDrawEnv::active->fogA;
             unsigned long gif0Tbl[2] = { 0xA000000000000001, 0xEEEEEEEEEEEEEEEE };
             unsigned long gif1Tbl[2] = { 0, 0x000000052525252A };
+            unsigned long test1;
+            int aref;
 
             gif1Tbl[0] = 1 | 0x8000 | (1L << 46) | ((unsigned long)prim << 47) | (9L << 60);
             *(u_long128*)&dl->gtag0 = *(u_long128*)gif0Tbl;
@@ -2677,10 +2686,10 @@ void ccEff::Draw(unsigned short patNum)
             dl->uv3 = wh;
             dl->vif2[0] = 0;
             dl->vif2[1] = 0x74044024;
-            dl->x2 = dl->x0 = x0;
-            dl->x3 = dl->x1 = x1;
-            dl->y1 = dl->y0 = y0;
-            dl->y3 = dl->y2 = y1;
+            dl->x0 = dl->x2 = x0;
+            dl->x1 = dl->x3 = x1;
+            dl->y0 = dl->y1 = y0;
+            dl->y2 = dl->y3 = y1;
             dl->vif3[0] = 0;
             dl->vif3[1] = ((int)D_2CA8 >> 3) | 0x14000000;
         }
