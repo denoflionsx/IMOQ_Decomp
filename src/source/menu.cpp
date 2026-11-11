@@ -10,6 +10,7 @@
 #define CCEVENT_AREA_CODE
 #define CCCHAR_CHECK_LEVEL_UP
 #define CCCHAR_LEVEL_DOWN
+#define CCCHAR_CHECK_ATTRIBUTE
 #include "source/menu.h"
 #include "source/boss.h"
 #include "source/calc.h"
@@ -192,6 +193,10 @@ extern char* chatMenuHelp[];
 extern char* targetMenuWarn;
 extern char* targetMenuDrainWarn;
 extern char* dataDrainWarn;
+extern char* helpStr[4];
+extern char* kyviaStatusStr;
+extern char* newMailStr;
+extern char* cheatHpStr;
 extern char* dataDrainEvolutionStr[][4];
 extern char* targetMenuInfo;
 extern char* chatActionStr[1];
@@ -296,6 +301,8 @@ void ccSetGtHack();
 void ccSpcMessageOpenTreasureBox();
 ccSkillParam* ccGetSkillParam(int id);
 ccEnemyParamData* ccGetEnemyParam(int i);
+void ccCtrlFlyFont(int t);
+int ccCalcTagPos(float (&pos)[4], int (&hv)[4], float* ofs);
 // Inferred inline API; the name is ours.
 static inline void SetSpeedValue(ccChar* c, float v)
 {
@@ -1038,7 +1045,15 @@ static int dataDrainErosionTbl[5][16] = {
     { 0, 8, 12, 15, 19, 14, 15, 16, 17, 18, 19, 20, 21, 22, 26, 28 },
     { 0, 14, 15, 16, 17, 18, 19, 20, 21, 22, 27, 27, 28, 28, 29, 30 },
 };
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", virusCol);
+// The drain gauge's virus colours per erosion band (erosion / 17), two RGB pairs that pulse.
+static int virusCol[6][4][3] = {
+    { { 0, 192, 255 }, { 0, 128, 255 }, { 0, 160, 255 }, { 0, 160, 255 } },
+    { { 0, 255, 32 }, { 0, 255, 128 }, { 0, 255, 64 }, { 0, 255, 96 } },
+    { { 96, 255, 0 }, { 0, 255, 64 }, { 32, 255, 32 }, { 32, 255, 32 } },
+    { { 255, 64, 0 }, { 96, 255, 0 }, { 160, 128, 0 }, { 128, 160, 0 } },
+    { { 255, 32, 0 }, { 255, 192, 0 }, { 255, 128, 0 }, { 255, 160, 0 } },
+    { { 255, 0, 0 }, { 255, 64, 0 }, { 255, 0, 0 }, { 255, 32, 0 } },
+};
 
 static void ccThMenuDelete(void* m)
 {
@@ -1265,9 +1280,1367 @@ void ccMenuCtrl::InitMenuList()
         menuList[i].y = *menuList[i].data++;
     }
 }
+#ifdef NON_MATCHING
+// Colours added to a hit party panel as its flash fades.
+static const unsigned int panelFlashTbl[5] = { 0x2A2A2A, 0x3F3F3F, 0x545454, 0x696969, 0x7F7F7F };
+#else
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", panelFlashTbl);
+#endif
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit3233);
+// Inferred inline APIs; the names are ours. Per-corner colours and alpha. Every corner keeps the
+// upper half of corner 0's second word, as retail does.
+static inline void SetColor4(ccSprite* s, unsigned long c0, unsigned long c1, unsigned long c2, unsigned long c3)
+{
+    s->color[0][0] = (c0 & 0xFF) | ((c0 & 0xFF00) << 24);
+    s->color[0][1] = (s->color[0][1] & 0xFFFFFFFF00000000) | ((c0 & 0xFF0000) >> 16);
+    s->color[1][0] = (c1 & 0xFF) | ((c1 & 0xFF00) << 24);
+    s->color[1][1] = (s->color[0][1] & 0xFFFFFFFF00000000) | ((c1 & 0xFF0000) >> 16);
+    s->color[2][0] = (c2 & 0xFF) | ((c2 & 0xFF00) << 24);
+    s->color[2][1] = (s->color[0][1] & 0xFFFFFFFF00000000) | ((c2 & 0xFF0000) >> 16);
+    s->color[3][0] = (c3 & 0xFF) | ((c3 & 0xFF00) << 24);
+    s->color[3][1] = (s->color[0][1] & 0xFFFFFFFF00000000) | ((c3 & 0xFF0000) >> 16);
+}
+
+static inline void SetAlpha4(ccSprite* s, int a)
+{
+    s->color[0][1] = (s->color[0][1] & 0xFF) | ((unsigned long)a << 32);
+    s->color[1][1] = (s->color[1][1] & 0xFF) | ((unsigned long)a << 32);
+    s->color[2][1] = (s->color[2][1] & 0xFF) | ((unsigned long)a << 32);
+    s->color[3][1] = (s->color[3][1] & 0xFF) | ((unsigned long)a << 32);
+}
+
+// Inferred inline API; the name is ours. Corner 0's colour as 0xAABBGGRR.
+static inline unsigned long GetColor(ccSprite* s)
+{
+    return (s->color[0][0] & 0xFF) | ((s->color[0][0] & 0xFF00000000) >> 24) | ((s->color[0][1] & 0xFF) << 16) | ((s->color[0][1] & 0xFF00000000) >> 8);
+}
+
+// Inferred inline API; the name is ours. Scales a sprite's size and centre separately per axis.
+static inline void ScaleXY(ccSprite* s, float x, float y)
+{
+    s->sx *= x;
+    s->sy *= y;
+    s->cx *= x;
+    s->cy *= y;
+}
+
+#ifdef NON_MATCHING
+// Draws the whole menu layer each frame: the open menu's window and list, the background, the
+// minimap and drain gauge, the target window and cursor, the party panels, enemy gauges, protect
+// marks, the battle banner and new-mail notice, then sends every sprite's packets.
+void ccMenuCtrl::Disp()
+{
+    ccMenuList* ml;
+    int i;
+    int n0;
+    int n1;
+    int n2;
+    int exDefX;
+    ccChar* cmnd;
+    ccChar* cmndt;
+    char nameStr[177];
+    int bc;
+    int sel;
+
+    ml = &menuList[menu];
+    exDefX = 0;
+    font = menuFont;
+    bc = 0;
+    if (game->inBattle == 1 && game->inBattleCnt == 0 && menuStatus == 0 && (CheckMenuType() == -1 || CheckMenuType() == 88)) {
+        battleCnt++;
+        if (battleCnt > 48) {
+            battleCnt = 0;
+        }
+        bc = battleCnt;
+        if (bc > 24) {
+            bc -= 24;
+        }
+        if (bc >= 12) {
+            bc = (24 - bc) * 96 / 12;
+        }
+        else {
+            bc = bc * 96 / 12;
+        }
+    }
+    cmndt = 0;
+    if (!ccCheckTarget(cmndTarget)) {
+        if (ccCheckTarget(cmndTargetPrev) == 1) {
+            cmndt = cmndTargetPrev;
+        }
+        else if (dummyTarget) {
+            cmndt = dummyTarget;
+        }
+    }
+    else {
+        cmndt = cmndTarget;
+    }
+    switch (menuStatus) {
+    case 0:
+        alpha = 0;
+        kanjiAlpha = 0;
+        break;
+    case 1:
+        alpha += 24;
+        if (alpha >= 128) {
+            alpha = 128;
+            menuStatus = 2;
+        }
+        kanjiAlpha += 24;
+        if (kanjiAlpha >= 128) {
+            kanjiAlpha = 128;
+        }
+        break;
+    case 2:
+        alpha = 128;
+        kanjiAlpha += 24;
+        if (kanjiAlpha >= 128) {
+            kanjiAlpha = 128;
+        }
+        break;
+    case 3:
+        alpha -= 28;
+        if (alpha <= 0) {
+            alpha = 0;
+            exceptionDisp = 0;
+            menuStatus = 0;
+        }
+        kanjiAlpha -= 28;
+        if (kanjiAlpha <= 0) {
+            kanjiAlpha = 0;
+        }
+        break;
+    }
+    menuWindow->SetAlpha(alpha);
+    menuWindow->SetType(1);
+    if (exceptionDisp) {
+        ExceptionDisp();
+    }
+    if (alpha) {
+        switch (ml->disp) {
+        case 4:
+        case 5:
+        case 10:
+            break;
+        case 7:
+        case 8:
+            n0 = 53;
+            n1 = 112;
+            n2 = ml->x;
+            menuWindow->SetPos(39.0f, 96.0f);
+            if (ml->my > ml->y) {
+                menuWindow->DispSquareSB(ml->x, ml->y, ml->dy, ml->my, 0, TitleOf(ml));
+            }
+            else {
+                menuWindow->DispSquare(ml->x, ml->y, TitleOf(ml));
+            }
+            break;
+        case 6:
+            if (cmndt) {
+                if (cmndt->base->type & 7) {
+                    menuWindow->SetPos(39.0f, 129.0f);
+                    n0 = ml->y + 1;
+                    n1 = 169;
+                }
+                else if (cmndt->base->type & 0xE0) {
+                    menuWindow->SetPos(39.0f, 129.0f);
+                    n0 = ml->y;
+                    n1 = 149;
+                }
+                else {
+                    menuWindow->SetPos(39.0f, 114.0f);
+                    n0 = ml->y;
+                    n1 = 130;
+                }
+            }
+            if (ml->my > ml->y) {
+                menuWindow->DispSquareSB(ml->x, n0, ml->dy, ml->my, 0, 0);
+            }
+            else {
+                menuWindow->DispSquare(ml->x, n0, 0);
+            }
+            n0 = 53;
+            n2 = ml->x;
+            break;
+        case 9:
+            n0 = 39;
+            n1 = 112;
+            n2 = ml->x;
+            menuWindow->SetPos(39.0f, 96.0f);
+            menuWindow->DispSquareTag(ml->x, ml->y, ml->page, ml->pageNum, 8);
+            if (ml->y < ml->my) {
+                menuWindow->SetPos(39.0f, 96.0f);
+                menuWindow->DispScrollBar(ml->x, ml->y, ml->dy, ml->my);
+            }
+            menuWindow->SetPos(55.0f, 64.0f);
+            menuWindow->DispButton(4);
+            menuWindow->SetDrawPos((ml->x + 2) * 14 + 23, 64);
+            menuWindow->DispButton(6);
+            menuWindow->SetColor(7);
+            menuWindow->SetAlpha(alpha);
+            menuWindow->SetCenter(0.0f, 0.0f);
+            menuKanji->SetClm(16, 0, 0, 1);
+            menuKanji->SetColor(7);
+            menuKanji->SetAlpha(kanjiAlpha);
+            menuKanji->SetDrawPos((ml->page + 2) * 14 + 39, 84);
+            menuKanji->MakePacket(0, 1);
+            menuWindow->DispSelectCursol(39.0f, ml->select * 20 + 112, n2, ml->select + (ml->page << 8), alpha, 3);
+            break;
+        case 11:
+            n0 = 256 - (ml->x + 2) * 7;
+            n1 = 248;
+            menuWindow->SetDrawPos(n0, 248);
+            menuWindow->DispSquare(ml->x, ml->y, 0);
+            n0 += 14;
+            n1 += 16;
+            n2 = ml->x;
+            break;
+        }
+        if (ml->disp != 4 && ml->disp != 9) {
+            menuKanji->SetClm(16, 0, 0, 1);
+            sel = ml->select;
+            if (ml->disp != 11 && ml->my > ml->y) {
+                sel -= ml->dy;
+            }
+            for (i = 0; i < ml->y; i++) {
+                if (sel == i) {
+                    menuWindow->DispSelectCursol(n0 - 14, n1 + i * 20, n2, ml->select, alpha, 3);
+                }
+                if (reverseHead & (1 << i)) {
+                    menuKanji->SetColor(0);
+                }
+                else {
+                    menuKanji->SetColor(7);
+                }
+                menuKanji->SetAlpha(kanjiAlpha);
+                if (ml->disp == 8 || ml->disp == 10) {
+                    menuKanji->SetDrawPos(n0 + 14, n1 + i * 20);
+                }
+                else {
+                    menuKanji->SetDrawPos(n0, n1 + i * 20);
+                }
+                menuKanji->MakePacket(i, 1);
+            }
+        }
+    }
+    switch (bgStatus) {
+    case 0:
+        bgAlpha = 0;
+        break;
+    case 1:
+        bgAlpha += 15;
+        if (bgAlpha >= 104) {
+            bgAlpha = 104;
+            bgStatus = 2;
+        }
+        break;
+    case 2:
+        bgAlpha = 104;
+        break;
+    case 3:
+        bgAlpha -= 28;
+        if (bgAlpha <= 0) {
+            bgAlpha = 0;
+            bgStatus = 0;
+        }
+        break;
+    }
+    if (bgAlpha) {
+        menuBg->SetColor(bgCol);
+        menuBg->SetAlpha(bgAlpha);
+        for (i = 0; i < 8; i++) {
+            menuBg->SetDrawPos((i % 4) * 128, (i / 4) * 224);
+            menuBg->MakePacket(0, 1);
+        }
+    }
+    switch (mapStatus) {
+    case 0:
+        mapAlpha = 0;
+        break;
+    case 1:
+        mapAlpha += 15;
+        if (mapAlpha >= 128) {
+            mapAlpha = 128;
+            mapStatus = 2;
+        }
+        break;
+    case 2:
+        mapAlpha = 128;
+        break;
+    case 3:
+        mapAlpha -= 28;
+        if (mapAlpha <= 0) {
+            mapAlpha = 0;
+            mapStatus = 0;
+        }
+        break;
+    }
+    worldman->SetMapAlpha(mapAlpha / 128.0f);
+    switch (drainStatus) {
+    case 0:
+        drainAlpha = 0;
+        break;
+    case 1:
+        drainAlpha += 15;
+        if (drainAlpha >= 128) {
+            drainAlpha = 128;
+            drainStatus = 2;
+        }
+        break;
+    case 2:
+        drainAlpha = 128;
+        break;
+    case 3:
+        drainAlpha -= 28;
+        if (drainAlpha <= 0) {
+            drainAlpha = 0;
+            drainStatus = 0;
+        }
+        break;
+    }
+    if (saveData->eventStatus[40]) {
+        drainAlpha = 0;
+    }
+    if (drainAlpha) {
+        menuDrain->SetTexPos(0x50, 0, 1);
+        menuDrain->SetDrawSize(144.0f, 208.0f);
+        menuDrain->SetTexelSize(48, 144);
+        SetColor4(menuDrain, ccSpriteColorTable[0], ccSpriteColorTable[0], ccSpriteColorTable[0], ccSpriteColorTable[0]);
+        SetAlpha4(menuDrain, drainAlpha);
+        menuDrain->SetPos(344.0f, 56.0f);
+        menuDrain->MakePacket(0, 1);
+        menuDrain->SetTexPos(0, 0x90, 1);
+        menuDrain->SetDrawSize(128.0f, 32.0f);
+        menuDrain->SetTexelSize(128, 32);
+        SetColor4(menuDrain, ccSpriteColorTable[2], ccSpriteColorTable[2], ccSpriteColorTable[2], ccSpriteColorTable[2]);
+        SetAlpha4(menuDrain, drainAlpha);
+        menuDrain->SetPos(352.0f, 64.0f);
+        menuDrain->MakePacket(0, 1);
+        if (saveData->erosion >= 60) {
+            int cnt;
+
+            cnt = ccSys->count % 25;
+            if (cnt > 12) {
+                cnt = 24 - cnt;
+            }
+            menuDrain->SetDrawSize(112.0f, 32.0f);
+            menuDrain->SetTexelSize(112, 32);
+            menuDrain->SetCenter(-56.0f, -16.0f);
+            menuDrain->Scale(1.0f + cnt / 40.0f);
+            menuDrain->SetPos(416.0f, 280.0f);
+            SetColor4(menuDrain, ccSpriteColorTable[7], ccSpriteColorTable[7], ccSpriteColorTable[7], ccSpriteColorTable[7]);
+            SetAlpha4(menuDrain, drainAlpha / 3 + drainAlpha * cnt * 2 / 36);
+            if (saveData->erosion < 80) {
+                menuDrain->SetTexPos(0x80, 0x50, 1);
+            }
+            else {
+                menuDrain->SetTexPos(0x80, 0x70, 1);
+            }
+            menuDrain->MakePacket(0, 1);
+            menuDrain->SetCenter(0.0f, 0.0f);
+        }
+        {
+            int cnt;
+            int ero;
+            int r;
+            int g;
+            int b;
+            unsigned long col0;
+            unsigned long col1;
+
+            menuDrain->SetTexPos(0, 0, 2);
+            menuDrain->SetDrawSize(40.0f, 72.0f);
+            menuDrain->SetTexelSize(40, 72);
+            cnt = ccSys->count % 49;
+            if (cnt > 24) {
+                cnt = 48 - cnt;
+            }
+            ero = saveData->erosion / 17;
+            r = virusCol[ero][2][0] + (virusCol[ero][0][0] - virusCol[ero][2][0]) * cnt / 24;
+            g = virusCol[ero][2][1] + (virusCol[ero][0][1] - virusCol[ero][2][1]) * cnt / 24;
+            b = virusCol[ero][2][2] + (virusCol[ero][0][2] - virusCol[ero][2][2]) * cnt / 24;
+            col0 = (unsigned long)drainAlpha << 24 | (r | g << 8 | b << 16);
+            r = virusCol[ero][3][0] + (virusCol[ero][1][0] - virusCol[ero][3][0]) * cnt / 24;
+            g = virusCol[ero][3][1] + (virusCol[ero][1][1] - virusCol[ero][3][1]) * cnt / 24;
+            b = virusCol[ero][3][2] + (virusCol[ero][1][2] - virusCol[ero][3][2]) * cnt / 24;
+            col1 = (unsigned long)drainAlpha << 24 | (r | g << 8 | b << 16);
+            SetColor4(menuDrain, col0, col0, col0, col1);
+            SetAlpha4(menuDrain, drainAlpha);
+            menuDrain->SetPos(376.0f, 112.0f);
+            menuDrain->MakePacket(0, 1);
+            SetColor4(menuDrain, col0, col1, col0, col0);
+            SetAlpha4(menuDrain, drainAlpha);
+            menuDrain->SetPos(416.0f, 112.0f);
+            menuDrain->MakePacket(1, 1);
+            SetColor4(menuDrain, col0, col0, col1, col0);
+            SetAlpha4(menuDrain, drainAlpha);
+            menuDrain->SetPos(376.0f, 184.0f);
+            menuDrain->MakePacket(2, 1);
+            SetColor4(menuDrain, col1, col0, col0, col0);
+            SetAlpha4(menuDrain, drainAlpha);
+            menuDrain->SetPos(416.0f, 184.0f);
+            menuDrain->MakePacket(3, 1);
+        }
+    }
+    nameStr[0] = 0;
+    if (cmndt) {
+        ccKanjiStrcat(nameStr, cmndt->base->name, 16);
+    }
+    else {
+        ccKanjiStrcat(nameStr, 0, 16);
+    }
+    if (cmndt) {
+        n0 = cmndt->base->type;
+        if (n0 & 0x0F001F1F) {
+            ccKanjiStrcat(nameStr, helpStr[0], 16);
+        }
+        else if (n0 & 0xE0) {
+            ccKanjiStrcat(nameStr, helpStr[1], 16);
+        }
+        else if (n0 & 0x30000) {
+            ccKanjiStrcat(nameStr, helpStr[3], 16);
+        }
+        else {
+            ccKanjiStrcat(nameStr, helpStr[2], 16);
+        }
+    }
+    else {
+        ccKanjiStrcat(nameStr, 0, 16);
+    }
+    for (i = 0; i < 3; i++) {
+        cmnd = ccPartyManager.memberChar[i];
+        if (cmnd) {
+            ccKanjiStrcat(nameStr, cmnd->base->name, 16);
+        }
+        else {
+            ccKanjiStrcat(nameStr, 0, 16);
+        }
+    }
+    if (game->area == 0) {
+        ccKanjiStrcat(nameStr, saveData->spcParam[faceNum].base.name, 16);
+    }
+    else {
+        char* strDef;
+        ccBattleAbility* tbt;
+        ccBattleAbility* tbtElm;
+        ccAttribute* tat;
+        ccAttribute* tatElm;
+
+        strDef = 0;
+        n0 = 0;
+        tbt = 0;
+        tbtElm = 0;
+        tat = 0;
+        tatElm = 0;
+        if (cmndt) {
+            if (cmndt->base->type & 0x60) {
+                n0 = ccGetEnemyParam(cmndt->base->id)->Exdefense;
+                tbt = &((ccEnemyParam*)cmndt->personality)->real.battleAbility;
+                tbtElm = &ccGetEnemyParam(cmndt->base->id)->elm.battleAbility;
+                tat = &((ccEnemyParam*)cmndt->personality)->real.attribute;
+                tatElm = &ccGetEnemyParam(cmndt->base->id)->elm.attribute;
+            }
+            else if (cmndt->base->type & 0x80) {
+                n0 = ccGetBossParam(cmndt->base->id)->Exdefense;
+                tbt = &((ccBossParam*)cmndt->personality)->real.battleAbility;
+                tbtElm = &ccGetBossParam(cmndt->base->id)->elm.battleAbility;
+                tat = &((ccBossParam*)cmndt->personality)->real.attribute;
+                tatElm = &ccGetBossParam(cmndt->base->id)->elm.attribute;
+            }
+        }
+        if (n0) {
+            if (n0 & 1) {
+                strDef = ccKanjiStrSeparate(kyviaStatusStr, 0);
+                if (tbt->pDef < tbtElm->pDef) {
+                    exDefX = 1;
+                }
+            }
+            else if (n0 & 2) {
+                strDef = ccKanjiStrSeparate(kyviaStatusStr, 1);
+                if (tbt->mDef < tbtElm->mDef) {
+                    exDefX = 2;
+                }
+            }
+            else if (n0 & 4) {
+                strDef = ccKanjiStrSeparate(kyviaStatusStr, 2);
+                if (tat->soil < tatElm->soil) {
+                    exDefX = 4;
+                }
+            }
+            else if (n0 & 8) {
+                strDef = ccKanjiStrSeparate(kyviaStatusStr, 3);
+                if (tat->water < tatElm->water) {
+                    exDefX = 8;
+                }
+            }
+            else if (n0 & 0x10) {
+                strDef = ccKanjiStrSeparate(kyviaStatusStr, 4);
+                if (tat->fire < tatElm->fire) {
+                    exDefX = 0x10;
+                }
+            }
+            else if (n0 & 0x20) {
+                strDef = ccKanjiStrSeparate(kyviaStatusStr, 5);
+                if (tat->wind < tatElm->wind) {
+                    exDefX = 0x20;
+                }
+            }
+            else if (n0 & 0x40) {
+                strDef = ccKanjiStrSeparate(kyviaStatusStr, 6);
+                if (tat->thunder < tatElm->thunder) {
+                    exDefX = 0x40;
+                }
+            }
+            else if (n0 & 0x80) {
+                strDef = ccKanjiStrSeparate(kyviaStatusStr, 7);
+                if (tat->dark < tatElm->dark) {
+                    exDefX = 0x80;
+                }
+            }
+        }
+        ccKanjiStrcat(nameStr, strDef, 16);
+    }
+    strcat(nameStr, newMailStr);
+    nameKanji->Extract(nameStr);
+    nameKanji->SetClm(16, 0, 0, 1);
+    nameKanjiPr->Extract(nameStr);
+    nameKanjiPr->SetClm(16, 0, 0, 1);
+    if (cmndt && !targetForbid) {
+        if (cmndt == cmndTarget || cmndt == dummyTarget) {
+            n0 = cmndt->base->type;
+            if ((n0 & 0x0FBFDFFF) && !cursolOff) {
+                float pos[4];
+                int hv[4];
+                float spd;
+
+                if (n0 & 0xE0) {
+                    targetCursol->SetColor(2);
+                }
+                else if (n0 & 0x0F001F1F) {
+                    targetCursol->SetColor(17);
+                }
+                else {
+                    targetCursol->SetColor(6);
+                }
+                if (plAttack && (n0 & 0xE0) && CheckMenuType() == -1) {
+                    cursolAlpha = (cursolAlpha + 2) & 0x1F;
+                }
+                else {
+                    cursolAlpha = (cursolAlpha + 1) & 0x1F;
+                }
+                if (cursolTarget != cmndTarget) {
+                    cursolTarget = cmndTarget;
+                    cursolAlpha = 0;
+                    cursolInit = 1;
+                }
+                else if (cursolInit && !cursolAlpha) {
+                    cursolInit = 0;
+                }
+                n1 = 31 - cursolAlpha;
+                if (cursolAlpha < 8) {
+                    n2 = cursolAlpha * 16;
+                }
+                else if (cursolAlpha >= 12) {
+                    n2 = n1 * 6;
+                }
+                else {
+                    n2 = 128;
+                }
+                targetCursol->SetAlpha(n2);
+                spd = cursolAlpha;
+                if (cursolInit && cursolAlpha < 8) {
+                    spd = (9.0f - spd) * 10.0f;
+                }
+                else {
+                    spd = (32.0f - spd) / 3.0f + 8.0f;
+                }
+                spd /= 16.0f;
+                sceVu0CopyVector(pos, FZeroVector);
+                pos[2] = 0.45f * cmndt->base->height;
+                if (ccCalcTagPosChar(cmndt, hv, pos, 0)) {
+                    if (hv[0] < 16) {
+                        hv[0] = 16;
+                    }
+                    else if (hv[0] > 496) {
+                        hv[0] = 496;
+                    }
+                    if (hv[1] < 16) {
+                        hv[1] = 16;
+                    }
+                    else if (hv[1] > 440) {
+                        hv[1] = 440;
+                    }
+                    targetCursol->SetTexPos(0x63, 0x80, 4);
+                    targetCursol->SetTexelSize(14, 16);
+                    targetCursol->SetDrawSize(14.0f, 16.0f);
+                    targetCursol->SetCenter(0.0f, 0.0f);
+                    targetCursol->rot = 0.0f;
+                    targetCursol->SetDrawPos(hv[0] - 14 - n1, hv[1] - 16 - n1);
+                    targetCursol->MakePacket(3, 1);
+                    targetCursol->SetDrawPos(hv[0] + n1, hv[1] - 16 - n1);
+                    targetCursol->MakePacket(0, 1);
+                    targetCursol->SetDrawPos(hv[0] - 14 - n1, hv[1] + n1);
+                    targetCursol->MakePacket(2, 1);
+                    targetCursol->SetDrawPos(hv[0] + n1, hv[1] + n1);
+                    targetCursol->MakePacket(1, 1);
+                    if (plAttack && (n0 & 0xE0) && CheckMenuType() == -1) {
+                        spd = (32.0f - spd) / 3.5f + 8.0f;
+                        spd /= 16.0f;
+                        targetCursol->SetTexPos(0xB6, 0x80, 1);
+                        targetCursol->SetSize(72, 32);
+                        targetCursol->SetCenter(-36.0f, -16.0f);
+                        targetCursol->rot = 0.0f;
+                        targetCursol->Scale(spd);
+                        targetCursol->SetDrawPos(hv[0], hv[1]);
+                        targetCursol->MakePacket(0, 1);
+                    }
+                    else {
+                        targetCursol->SetTexPos(0x9A, 0x80, 1);
+                        targetCursol->SetTexelSize(24, 24);
+                        targetCursol->SetDrawSize(32.0f, 32.0f);
+                        targetCursol->SetCenter(-16.0f, -16.0f);
+                        targetCursol->rot = 0.785398f;
+                        targetCursol->Scale(spd);
+                        targetCursol->SetDrawPos(hv[0], hv[1]);
+                        targetCursol->MakePacket(0, 1);
+                    }
+                }
+                targetCursol->SetTexPos(0x9A, 0x80, 1);
+                targetCursol->SetTexelSize(24, 24);
+                targetCursol->SetDrawSize(20.0f, 20.0f);
+                targetCursol->SetCenter(-10.0f, -10.0f);
+                targetCursol->rot = 0.0f;
+                targetCursol->Scale(spd);
+                for (int i = 0; i < 16; i++) {
+                    if (subTarget[i]) {
+                        sceVu0CopyVector(pos, FZeroVector);
+                        pos[2] = 0.45f * subTarget[i]->base->height;
+                        if (ccCalcTagPosChar(subTarget[i], hv, pos, 0)) {
+                            if (hv[0] < 0) {
+                                hv[0] = 0;
+                            }
+                            else if (hv[0] > 512) {
+                                hv[0] = 512;
+                            }
+                            if (hv[1] < 16) {
+                                hv[1] = 16;
+                            }
+                            else if (hv[1] > 448) {
+                                hv[1] = 448;
+                            }
+                            targetCursol->SetDrawPos(hv[0], hv[1]);
+                            targetCursol->MakePacket(0, 1);
+                        }
+                    }
+                }
+            }
+            targetAlpha += 24;
+            if (targetAlpha > 128) {
+                targetAlpha = 128;
+            }
+        }
+        else {
+            targetAlpha -= 28;
+            if (targetAlpha < 0) {
+                targetAlpha = 0;
+            }
+            cursolTarget = 0;
+        }
+    }
+    else {
+        targetAlpha = 0;
+        cursolTarget = 0;
+    }
+    for (int i = 0; i < 16; i++) {
+        subTarget[i] = 0;
+    }
+    if (targetAlpha) {
+        menuWindow->SetColor(7);
+        menuWindow->SetAlpha(targetAlpha);
+        menuWindow->SetPos(35.0f, 96.0f);
+        menuWindow->DispTarget(ccKanjiStrlen(cmndt->base->name), 0);
+        nameKanji->SetColor(7);
+        nameKanji->SetAlpha(targetAlpha);
+        nameKanji->SetPos(60.0f, 102.0f);
+        nameKanji->MakePacket(0, 1);
+        if (CheckMenuType() == -1 && !plAttack && !ccSkillCheck(plw.pw) && !plw.pw->restraintSW) {
+            n0 = cmndt->base->type;
+            if (n0 & 6) {
+                menuWindow->SetPos(47.0f, 176.0f);
+                nameKanji->SetPos(59.0f, 170.0f);
+            }
+            else if (n0 & 0xE0) {
+                menuWindow->SetPos(47.0f, 156.0f);
+                nameKanji->SetPos(59.0f, 150.0f);
+            }
+            else {
+                menuWindow->SetPos(47.0f, 132.0f);
+                nameKanji->SetPos(59.0f, 126.0f);
+            }
+            if (saveData->assignPADaction & 0x10) {
+                menuWindow->DispButton(1);
+            }
+            else if (saveData->assignPADaction & 0x80) {
+                menuWindow->DispButton(2);
+            }
+            else if (saveData->assignPADaction & 0x40) {
+                menuWindow->DispButton(3);
+            }
+            else {
+                menuWindow->DispButton(0);
+            }
+            nameKanji->MakePacket(1, 1);
+        }
+        if (cmndt->base->type & 0xE7) {
+            char str[8];
+
+            menuWindow->SetColor(7);
+            menuWindow->SetAlpha(targetAlpha);
+            menuWindow->SetTexPos(0, 0x80, 1);
+            menuWindow->SetSize(84, 16);
+            menuWindow->SetPos(59.0f, 120.0f);
+            menuWindow->MakePacket(0, 1);
+            menuWindow->SetTexPos(0x54, 0x80, 1);
+            SetUV(menuWindow, 8, 8);
+            n1 = cmndt->HP * 56 / cmndt->maxHP;
+            SetScale(menuWindow, n1, 8.0f);
+            menuWindow->SetPos(85.0f, 124.0f);
+            menuWindow->SetColor((unsigned long)0x80508030);
+            menuWindow->SetAlpha(targetAlpha);
+            menuWindow->MakePacket(0, 1);
+            if (n1 != 56) {
+                SetScale(menuWindow, 56 - n1, 8.0f);
+                menuWindow->SetColor(18);
+                menuWindow->SetAlpha(targetAlpha);
+                menuWindow->MakePacket(0, 1);
+            }
+            font->SetType(2);
+            font->SetColor(22);
+            font->SetAlpha(targetAlpha);
+            if (cmndt->maxHP >= 10000) {
+                str[0] = cheatHpStr[cmndt->HP % 10000 / 1000];
+                str[1] = cheatHpStr[cmndt->HP % 10000 % 1000 / 100];
+                str[2] = cheatHpStr[cmndt->HP % 10000 % 1000 % 100 / 10];
+                str[3] = cheatHpStr[cmndt->HP % 10000 % 1000 % 100 % 10];
+                str[4] = 0;
+                font->ccSprite::SetPos(55.0f, 132.0f);
+                font->MakePacketStr(str, 0);
+                font->MakePacketStr("/", 0);
+                str[0] = cheatHpStr[cmndt->maxHP % 10000 / 1000];
+                str[1] = cheatHpStr[cmndt->maxHP % 10000 % 1000 / 100];
+                str[2] = cheatHpStr[cmndt->maxHP % 10000 % 1000 % 100 / 10];
+                str[3] = cheatHpStr[cmndt->maxHP % 10000 % 1000 % 100 % 10];
+                str[4] = 0;
+                font->MakePacketStr(str, 0);
+            }
+            else {
+                if (cmndt->maxHP > 999) {
+                    n1 = 4;
+                }
+                else if (cmndt->maxHP > 99) {
+                    n1 = 3;
+                }
+                else {
+                    n1 = 2;
+                }
+                font->SetDrawPos(75 - (n1 - 2) * 10, 132);
+                font->MakeNum(0, n1, cmndt->HP);
+                font->MakePacketStr("/", 0);
+                font->MakeNum(0, n1, cmndt->maxHP);
+            }
+            if (cmndt->base->type & 7) {
+                menuWindow->SetColor(7);
+                menuWindow->SetAlpha(targetAlpha);
+                menuWindow->SetTexPos(0, 0x80, 1);
+                menuWindow->SetSize(84, 16);
+                menuWindow->SetPos(59.0f, 142.0f);
+                menuWindow->MakePacket(1, 1);
+                menuWindow->SetTexPos(0x54, 0x80, 1);
+                SetUV(menuWindow, 8, 8);
+                n1 = cmndt->SP * 56 / cmndt->maxSP;
+                SetScale(menuWindow, n1, 8.0f);
+                menuWindow->SetPos(85.0f, 146.0f);
+                menuWindow->SetColor((unsigned long)0x80805030);
+                menuWindow->SetAlpha(targetAlpha);
+                menuWindow->MakePacket(0, 1);
+                if (n1 != 56) {
+                    SetScale(menuWindow, 56 - n1, 8.0f);
+                    menuWindow->SetColor(18);
+                    menuWindow->SetAlpha(targetAlpha);
+                    menuWindow->MakePacket(0, 1);
+                }
+                if (cmndt->maxSP > 999) {
+                    n1 = 4;
+                }
+                else if (cmndt->maxSP > 99) {
+                    n1 = 3;
+                }
+                else {
+                    n1 = 2;
+                }
+                font->SetDrawPos(75 - (n1 - 2) * 10, 154);
+                font->MakeNum(0, n1, cmndt->SP);
+                font->MakePacketStr("/", 0);
+                font->MakeNum(0, n1, cmndt->maxSP);
+            }
+            else if (cmndt->base->type & 0xE0) {
+                int a;
+
+                a = cmndt->CheckCharAttribute(0);
+                if (a >= 0) {
+                    itemIcon->SetTexPos(0x38, 0x150, 4);
+                    itemIcon->SetTexelSize(18, 20);
+                    itemIcon->SetDrawSize(18.0f, 20.0f);
+                    itemIcon->SetColor(7);
+                    itemIcon->SetAlpha(targetAlpha);
+                    itemIcon->SetPos(37.0f, 122.0f);
+                    itemIcon->MakePacket(a - 2, 1);
+                }
+            }
+        }
+        menuWindow->SetColor(7);
+        ConditionIconDisp(cmndt, 39.0f, 63.0f, targetAlpha);
+        if (game->area && cmndt) {
+            n0 = cmndt->base->id;
+            if (((cmndt->base->type & 0x80) && ccGetBossParam(n0)->Exdefense) || ((cmndt->base->type & 0x60) && ccGetEnemyParam(n0)->Exdefense)) {
+                int a;
+
+                nameKanji->SetColor(23);
+                if (cursolAlpha < 4) {
+                    a = cursolAlpha * 32;
+                }
+                else if (cursolAlpha >= 24) {
+                    a = (31 - cursolAlpha) * 16;
+                }
+                else {
+                    a = 128;
+                }
+                if (targetAlpha < a) {
+                    a = targetAlpha;
+                }
+                nameKanji->SetAlpha(a);
+                nameKanji->SetPos(145.0f, 122.0f);
+                nameKanji->MakePacket(5, 1);
+                if (exDefX) {
+                    itemIcon->SetTexPos(0, 0x180, 1);
+                    itemIcon->SetTexelSize(72, 16);
+                    if (exDefX & 1) {
+                        itemIcon->SetDrawSize(88.0f, 16.0f);
+                    }
+                    else if (exDefX & 2) {
+                        itemIcon->SetDrawSize(68.0f, 16.0f);
+                    }
+                    else if (exDefX & 4) {
+                        itemIcon->SetDrawSize(72.0f, 16.0f);
+                    }
+                    else if (exDefX & 8) {
+                        itemIcon->SetDrawSize(72.0f, 16.0f);
+                    }
+                    else if (exDefX & 0x10) {
+                        itemIcon->SetDrawSize(60.0f, 16.0f);
+                    }
+                    else if (exDefX & 0x20) {
+                        itemIcon->SetDrawSize(64.0f, 16.0f);
+                    }
+                    else if (exDefX & 0x40) {
+                        itemIcon->SetDrawSize(86.0f, 16.0f);
+                    }
+                    else if (exDefX & 0x80) {
+                        itemIcon->SetDrawSize(94.0f, 16.0f);
+                    }
+                    else {
+                        itemIcon->SetDrawSize(72.0f, 16.0f);
+                    }
+                    itemIcon->SetColor(7);
+                    itemIcon->SetAlpha(targetAlpha);
+                    itemIcon->SetPos(145.0f, 122.0f);
+                    itemIcon->MakePacket(0, 1);
+                }
+            }
+        }
+    }
+    switch (panelStatus) {
+    case 0:
+        panelAlpha = 0;
+        break;
+    case 1:
+        panelAlpha += 24;
+        if (panelAlpha >= 128) {
+            panelAlpha = 128;
+            panelStatus = 2;
+        }
+        break;
+    case 2:
+        panelAlpha = 128;
+        break;
+    case 3:
+        panelAlpha -= 28;
+        if (panelAlpha <= 0) {
+            panelAlpha = 0;
+            panelStatus = 0;
+        }
+        break;
+    }
+    for (i = 0; i < 3; i++) {
+        cmnd = ccPartyManager.memberChar[i];
+        if (cmnd) {
+            if (panelBure[i] > 0) {
+                panelBure[i]--;
+            }
+            else {
+                panelBure[i] = 0;
+            }
+            if (panelFlash[i] > 0) {
+                panelFlash[i]--;
+            }
+            else {
+                panelFlash[i] = 0;
+            }
+        }
+    }
+    if (panelAlpha > 0) {
+        int alertSE;
+        int fcol;
+        int bure;
+        int ofsy;
+        int flash;
+        int ela;
+
+        nameKanji->SetColor(7);
+        nameKanji->SetAlpha(panelAlpha);
+        nameKanjiPr->SetColor(7);
+        nameKanjiPr->SetAlpha(panelAlpha);
+        font->SetType(2);
+        alertSE = 0;
+        for (i = 0; i < 3; i++) {
+            cmnd = ccPartyManager.memberChar[i];
+            if (cmnd) {
+                fcol = 0x80808080;
+                if (cmnd->condition.dead) {
+                    ela = ((GetColor(menuFace[i]) >> 8) & 0xFF) - 16;
+                    if (ela < 16) {
+                        ela = 16;
+                    }
+                    fcol = ela << 8 | 0x80 | ela << 16;
+                }
+                else if (ccGetNowMaxColor(cmnd->HP, cmnd->maxHP) == 2) {
+                    ela = ccSys->count % 28;
+                    if (ela == 0 && !alertSE) {
+                        alertSE = 1;
+                        ccSeOn(95);
+                    }
+                    if (ela >= 14) {
+                        ela = 28 - ela;
+                    }
+                    ela = ela * 112 / 14 + 16;
+                    fcol = ela << 8 | 0x80 | ela << 16;
+                }
+                bure = 0;
+                if (panelBure[i]) {
+                    if (panelBure[i] < 16) {
+                        bure = panelBure[i];
+                    }
+                    else {
+                        bure = 16;
+                    }
+                    if (panelBure[i] & 1) {
+                        bure = -bure;
+                    }
+                }
+                flash = panelFlash[i];
+                if (flash) {
+                    flash = panelFlashTbl[flash];
+                }
+                ofsy = i * 170;
+                FacePanelDisp(ofsy, bure + 352, panelAlpha, i, cmnd->base->id, cmnd->HP, cmnd->maxHP, cmnd->SP, cmnd->maxSP, fcol, flash);
+                ConditionIconDisp(cmnd, ofsy + 12, bure + 320, panelAlpha);
+            }
+        }
+    }
+    if (!compulsionGameOver) {
+        ccChar* cslist[12];
+        int hvE[4];
+        float posE[4];
+        int tpc;
+        float pos[4];
+        int a;
+
+        font = flyFont;
+        font->SetType(2);
+        font->SetColor(2);
+        a = ccSys->count % 30;
+        if (a > 15) {
+            a = 30 - a;
+        }
+        font->SetAlpha(a * 80 / 15 + 80);
+        for (i = 0; i < 12; i++) {
+            cslist[i] = 0;
+        }
+        if (!targetForbid) {
+            cmnd = cmndSortRoot;
+            i = 0;
+            while (cmnd) {
+                if ((cmnd->base->type & 0xE0) && cmnd->condition.dead == 0) {
+                    cslist[i] = cmnd;
+                    i++;
+                    if (i >= 12) {
+                        break;
+                    }
+                }
+                cmnd = cmnd->cmndSort;
+            }
+            for (i = 11; i >= 0; i--) {
+                cmnd = cslist[i];
+                if (cmnd) {
+                    sceVu0CopyVector(posE, FZeroVector);
+                    posE[2] = 160.0f;
+                    tpc = ccCalcTagPosChar(cmnd, hvE, posE, 1);
+                    if (tpc == 1) {
+                        float d;
+                        int pcnt;
+
+                        sceVu0CopyVector(pos, cmnd->pos);
+                        posE[2] = 0.9f * cmnd->base->height;
+                        ccCalcTagPos(pos, hvE, posE);
+                        if (hvE[0] < 26) {
+                            hvE[0] = 26;
+                        }
+                        else if (hvE[0] > 486) {
+                            hvE[0] = 486;
+                        }
+                        if (hvE[1] < 90) {
+                            hvE[1] = 90;
+                        }
+                        else if (hvE[1] > 436) {
+                            hvE[1] = 436;
+                        }
+                        a = 128;
+                        d = cmnd->cmndDist;
+                        if (d < 400.0f) {
+                        }
+                        else if (d < 2200.0f) {
+                            a = (int)(112.0f * ((2200.0f - d) / 1800.0f)) + 16;
+                        }
+                        else {
+                            a = 16;
+                        }
+                        n0 = cmnd->HP * 50 / cmnd->maxHP;
+                        eneLife->SetTexPos(0x54, 0x80, 1);
+                        SetUV(eneLife, 8, 8);
+                        SetScale(eneLife, n0, 6.0f);
+                        eneLife->SetDrawPos(hvE[0] - 20, hvE[1]);
+                        eneLife->SetColor((unsigned long)0x80408020);
+                        eneLife->SetAlpha(a * 4 / 5);
+                        eneLife->MakePacket(0, 1);
+                        if (n0 != 50) {
+                            SetScale(eneLife, 50 - n0, 6.0f);
+                            eneLife->SetColor(18);
+                            eneLife->SetAlpha(a * 4 / 5);
+                            eneLife->MakePacket(0, 1);
+                        }
+                        if (cmnd->base->type & 0x60) {
+                            ccEnemyParam* ep = (ccEnemyParam*)cmnd->personality;
+
+                            pcnt = ep->PPcount;
+                        }
+                        else if (cmnd->base->type & 0x80) {
+                            ccBossParam* ep = (ccBossParam*)cmnd->personality;
+
+                            pcnt = ep->PPcount;
+                        }
+                        if (pcnt && pcnt < 240) {
+                            sceVu0CopyVector(posE, FZeroVector);
+                            posE[2] = 0.9f * cmnd->base->height;
+                            sceVu0CopyVector(pos, cmnd->pos);
+                            ccCalcTagPos(pos, hvE, posE);
+                            if (hvE[1] < 94) {
+                                hvE[1] = 94;
+                            }
+                            else if (hvE[1] > 436) {
+                                hvE[1] = 436;
+                            }
+                            menuProtect->SetTexPos(0, 0xC0, 1);
+                            menuProtect->SetDrawSize(96.0f, 32.0f);
+                            menuProtect->SetTexelSize(128, 40);
+                            SetColor4(menuProtect, ccSpriteColorTable[7], ccSpriteColorTable[7], ccSpriteColorTable[7], ccSpriteColorTable[7]);
+                            SetAlpha4(menuProtect, a);
+                            menuProtect->SetDrawPos(hvE[0] - 48, hvE[1] + 8);
+                            menuProtect->MakePacket(0, 1);
+                        }
+                    }
+                    else {
+                        if (tpc == 0) {
+                            float posP[4];
+                            float rot;
+
+                            sceVu0CopyVector(posP, plw.pw->posP);
+                            sceVu0CopyVector(posE, cmnd->posP);
+                            rot = ccGetDirc(posP, posE) - activeCamPtr->rot[2];
+                            hvE[0] = (int)(256.0f + -384.0f * sinf(rot));
+                            hvE[1] = (int)(256.0f + -384.0f * cosf(rot));
+                        }
+                        if (hvE[0] < 36) {
+                            hvE[0] = 36;
+                        }
+                        else if (hvE[0] > 476) {
+                            hvE[0] = 476;
+                        }
+                        if (hvE[1] < 4) {
+                            hvE[1] = 4;
+                        }
+                        else if (hvE[1] > 336) {
+                            hvE[1] = 336;
+                        }
+                        font->SetDrawPos(hvE[0] - 25, hvE[1]);
+                        font->MakePacketStr("ENEMY", 0);
+                        eneLife->SetTexPos(0x9A, 0x80, 1);
+                        SetUV(eneLife, 24, 24);
+                        SetScale(eneLife, 68.0f, 24.0f);
+                        eneLife->SetDrawPos(hvE[0] - 33, hvE[1] - 6);
+                        eneLife->SetColor(2);
+                        eneLife->SetAlpha(80);
+                        eneLife->MakePacket(0, 1);
+                    }
+                }
+            }
+        }
+    }
+    for (i = 0; i < 12; i++) {
+        if (protectCnt[i]) {
+            protectCnt[i]--;
+            if (!forbid) {
+                if (ccCheckTarget(protectChar[i]) && protectChar[i]->condition.dead == 0) {
+                    int hv[4];
+                    float pos[4];
+                    float pos2[4];
+
+                    sceVu0CopyVector(pos, FZeroVector);
+                    pos[2] = 160.0f;
+                    if (ccCalcTagPosChar(protectChar[i], hv, pos, 1) == 1) {
+                        int a;
+                        float d;
+
+                        sceVu0CopyVector(pos2, protectChar[i]->pos);
+                        pos[2] = 0.9f * protectChar[i]->base->height;
+                        ccCalcTagPos(pos2, hv, pos);
+                        a = 128;
+                        d = protectChar[i]->cmndDist;
+                        if (d < 400.0f) {
+                        }
+                        else if (d < 2200.0f) {
+                            a = (int)(112.0f * ((2200.0f - d) / 1800.0f)) + 16;
+                        }
+                        else {
+                            a = 16;
+                        }
+                        if (hv[1] < 94) {
+                            hv[1] = 94;
+                        }
+                        else if (hv[1] > 436) {
+                            hv[1] = 436;
+                        }
+                        menuProtect->SetTexPos(0x80, 0, 1);
+                        menuProtect->SetDrawSize(128.0f, 40.0f);
+                        menuProtect->SetTexelSize(128, 40);
+                        menuProtect->SetColor(7);
+                        menuProtect->SetAlpha(a);
+                        menuProtect->SetDrawPos(hv[0] - 64, hv[1] + 8);
+                        menuProtect->MakePacket(protect[i], 1);
+                    }
+                }
+                else {
+                    protectCnt[i] = 0;
+                }
+            }
+        }
+    }
+    font = flyFont;
+    ccCtrlFlyFont(still != 0);
+    if (!still) {
+        ccDamUprStr::CtrlAll();
+        if (!compulsionGameOver) {
+            ccDamUprStr::DrawAll();
+        }
+    }
+    if (game->inBattle && !forbid && !eventMng->status && eventMng->bossEntry < 0) {
+        int cnt;
+
+        cnt = game->inBattleCnt;
+        if (cnt) {
+            if (cnt >= 16) {
+                int a;
+                float xs;
+                float xo;
+                float v;
+
+                if (cnt >= 46) {
+                    a = (60 - cnt) * 96 / 15;
+                }
+                else if (cnt < 26) {
+                    a = (cnt - 15) * 96 / 10;
+                }
+                else {
+                    a = 96;
+                }
+                if (cnt == 1) {
+                    battleCnt = 0;
+                }
+                xo = 0.0f;
+                v = 0.0f;
+                if (cnt >= 46) {
+                    v = 0.5f;
+                    for (i = 0; i < cnt - 45; i++) {
+                        v += v / 2.75f;
+                        xo += v;
+                    }
+                }
+                if (game->inBattle == 1) {
+                    eneLife->SetColor(2);
+                    i = 0;
+                }
+                else if (game->inBattle == 2) {
+                    eneLife->SetColor(17);
+                    i = 1;
+                }
+                eneLife->SetAlpha(a);
+                eneLife->SetTexPos(0, 0xA0, 1);
+                eneLife->SetSize(144, 32);
+                eneLife->SetCenter(-92.0f, -8.0f);
+                ScaleXY(eneLife, 1.8f, 2.0f);
+                xs = 256.0f - xo;
+                eneLife->SetPos(xs, 176.0f);
+                eneLife->MakePacket(0, 1);
+                eneLife->SetTexPos(0x90, 0xA0, 2);
+                eneLife->SetSize(48, 32);
+                eneLife->SetCenter(52.0f, -8.0f);
+                ScaleXY(eneLife, 1.8f, 2.0f);
+                eneLife->SetPos(xs, 176.0f);
+                eneLife->MakePacket(i, 1);
+                eneLife->SetColor(7);
+                eneLife->SetCenter(0.0f, 0.0f);
+            }
+        }
+        else if (game->inBattle == 1) {
+            eneLife->SetColor(2);
+            eneLife->SetAlpha(bc);
+            eneLife->SetTexPos(0, 0xA0, 1);
+            eneLife->SetSize(192, 32);
+            eneLife->SetCenter(-92.0f, -16.0f);
+            eneLife->Scale(1.0f);
+            eneLife->SetPos(128.0f - 256.0f * battleCnt / 48.0f, 16.0f);
+            eneLife->MakePacket(0, 1);
+            eneLife->SetPos(384.0f - 256.0f * battleCnt / 48.0f, 16.0f);
+            eneLife->MakePacket(0, 1);
+            eneLife->SetPos(640.0f - 256.0f * battleCnt / 48.0f, 16.0f);
+            eneLife->MakePacket(0, 1);
+            eneLife->SetColor(7);
+            eneLife->SetCenter(0.0f, 0.0f);
+        }
+    }
+    if (CheckMenuType() == -1 && !game->area && !forbid) {
+        int nm;
+
+        nm = 0;
+        for (i = 0; i < 512; i++) {
+            if (saveData->mailList[i] == 1 || saveData->mailList[i] == 2) {
+                nm++;
+                break;
+            }
+        }
+        if (nm) {
+            if (mailCnt) {
+                mailCnt--;
+                if (!mailCnt) {
+                    ccSeOn(3);
+                }
+            }
+            if (!mailCnt) {
+                int a;
+
+                menuWindow->SetType(1);
+                menuWindow->SetColor(5);
+                a = ccSys->count % 30;
+                if (a >= 15) {
+                    a = 30 - a;
+                }
+                menuWindow->SetAlpha(a * 96 / 15 + 32);
+                menuWindow->SetDrawSize(14.0f, 16.0f);
+                menuWindow->SetPos(16.0f, 16.0f);
+                menuWindow->MakePacket(30, 1);
+                menuWindow->MakePacket(31, 1);
+                nameKanji->SetColor(5);
+                nameKanji->SetAlpha(a * 96 / 15 + 32);
+                nameKanji->SetPos(44.0f, 16.0f);
+                nameKanji->MakePacket(6, 1);
+                nameKanji->SetPos(164.0f, 16.0f);
+                nameKanji->MakePacket(7, 1);
+            }
+        }
+    }
+    ccMsg->Disp();
+    menuFade->SendPacket();
+    menuKanjiPr->SendPacket();
+    nameKanjiPr->SendPacket();
+    menuFont->SendPacket();
+    menuWindowPr->SendPacket();
+    menuKanji->SendPacket();
+    nameKanji->SendPacket();
+    for (i = 0; i < 8; i++) {
+        if (settingKanjiSend[i]) {
+            settingKanji[i]->SendPacket();
+        }
+        settingKanjiSend[i] = 1;
+    }
+    itemIcon->SendPacket();
+    menuWindowA->SendPacket();
+    for (i = 0; i < 3; i++) {
+        if (ccPartyManager.memberChar[i]) {
+            menuFace[i]->SendPacket();
+        }
+    }
+    menuFace[3]->SendPacket();
+    menuWindow->SendPacket();
+    targetCursol->SendPacket();
+    conIcon->SendPacket();
+    menuMask->SendPacket();
+    menuDrain->SendPacket();
+    menuBg->SendPacket();
+    ccChat->Disp(still != 0);
+    flyFont->SendPacket();
+    menuProtect->SendPacket();
+    eneLife->SendPacket();
+    menuIcon->Trans();
+    menuWin->Trans();
+    if (interNoiz) {
+        if (interNoiz == 2) {
+            menuNoiz->SetNoiz(12, 12, 12);
+            interNoiz = 0;
+        }
+        else if (interNoiz == 3 && !game->area && game->town == 4) {
+            if (!(ccSys->count & 0xF)) {
+                int r;
+
+                r = rand() % 10 + 4;
+                menuNoiz->SetNoiz(r, 255, rand() % 10 + 4);
+            }
+        }
+        else if (pgRideFlag || (!menuStatus && CheckMenuType() == -1 && !forbid && !eventMng->status)) {
+            if (!(ccSys->count & 0x3F) && !(rand() & 3)) {
+                int a;
+
+                a = rand() % 9 + 4;
+                menuNoiz->SetNoiz(a, a, a);
+            }
+        }
+        else if (menu != 66 && menu != 62) {
+            menuNoiz->SetNoiz(0, 0, 0);
+        }
+    }
+    menuNoiz->Draw();
+    font = fontDef;
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", Disp__10ccMenuCtrlFv);
+#endif
 void ccMenuCtrl::SetPanelBure(int id, short bure)
 {
     if (id >= 0 && id < 3) {
