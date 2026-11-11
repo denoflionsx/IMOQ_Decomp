@@ -73,6 +73,12 @@ inline void EnableGeneratorSync(ccParticleGenerator* gp)
     gp->gSyncFlag = 1;
 }
 
+// Inferred inline API; the name is ours.
+inline void DisableGeneratorDist(ccParticleGenerator* gp)
+{
+    gp->distSW = 0;
+}
+
 // Copies a matrix into a frame and marks it for recalculation. The name is ours.
 static inline void SetFrameMatrix(ccCoord* c, sceVu0FMATRIX m)
 {
@@ -4124,8 +4130,6 @@ ccLightBallElement::~ccLightBallElement()
         m_gpBall->ParticleKill();
     }
 }
-#ifdef NON_MATCHING
-// Only register coloring around the generator setup differs.
 void ccLightBallElement::Init(float* pos, short attr)
 {
     ccParticleGeneratorParam* gen;
@@ -4147,13 +4151,10 @@ void ccLightBallElement::Init(float* pos, short attr)
     ff = &effElementFFTbl[14];
     m_gpBall = new ccParticleGenerator(gen, ff, 0, 0, 0);
     SetSyncPos(m_gpBall, m_pos);
-    m_gpBall->distSW = 0;
+    DisableGeneratorDist(m_gpBall);
     m_gpBall->pTexMod = tex;
     startParticleGenerator(m_gpBall);
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Init__18ccLightBallElementFPfs);
-#endif
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3291);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit4670);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5107);
