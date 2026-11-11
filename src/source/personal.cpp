@@ -7358,19 +7358,14 @@ int ccAI::SelectAttackSkill(ccChar* tp)
     if (sp->tHP < sp->nDmg * 3 && param->mercy && !firstTime && ((ccSpcParam*)bodyPtr->personality)->job != 5) {
         goto out;
     }
-    {
-        int dmm = bodyPtr->maxSP;
-        int spm = sp->mSP;
-
-        if (spm < param->savingSP * dmm / 100) {
-            if (spm < param->savingSP * dmm / 400) {
-                goto item;
-            }
-            sp->limSP = param->savingSP * dmm / 400;
+    if (sp->mSP < param->savingSP * bodyPtr->maxSP / 100) {
+        if (sp->mSP < param->savingSP * bodyPtr->maxSP / 400) {
+            goto item;
         }
-        else {
-            sp->limSP = spm;
-        }
+        sp->limSP = bodyPtr->maxSP * param->savingSP / 400;
+    }
+    else {
+        sp->limSP = sp->mSP;
     }
     sl = SkillListOf(saveData, bodyPtr->base->id);
     if (CheckSkillMask() & 2) {
