@@ -458,11 +458,15 @@ void ccAnmCtrlRot_Set(float (*m0)[4], char*& work, unsigned int time, unsigned i
     }
     }
 }
-#ifdef NON_MATCHING
+
 // Quantize degrees to the signed 16-bit angle representation before converting to radians.
+// FAKEMATCH: volatile forces retail's stack short for the quantized angle; the original qualifier is unconfirmed.
 static inline float AngleRad(float deg)
 {
-    return 9.58738e-05f * static_cast<signed short>(static_cast<int>(182.04445f * deg));
+    volatile signed short t;
+
+    t = 182.04445f * deg;
+    return 9.58738e-05f * t;
 }
 
 // Keyed rotations are stored as the axis-angle step from each key to the next.
@@ -539,6 +543,3 @@ void* ccAnmCtrlRot_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, uns
     }
     return 0;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs", ccAnmCtrlRot_SetCtrl__FP14ccStreamReaderRPUcUiUi);
-#endif
