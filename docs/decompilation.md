@@ -2117,12 +2117,13 @@ use the allocator's original overlapping chunk-header layout. Consolidation
 preserves the last-remainder bin, and failed negative sbrk calls remeasure
 the current break before repairing the top size and arena accounting.
 
-EE GCC 2.96 reproduces `_malloc_trim_r` exactly. `_free_r` differs around
-the merged-top header stores, trim-threshold load, and argument scheduling;
-the remaining bin/consolidation code matches. GCC 2.9 and the tested
-optimization toggles do not resolve this difference. The whole translation
-unit remains assembly-linked, so neither function earns linked source
-credit yet. Allocator state stays owned by `sdk/malloc_extend_top`.
+EE GCC 2.96 with `-fargument-noalias-global` reproduces both functions
+exactly. Free's input chunk must be heap memory, distinct from the allocator's
+global bookkeeping. That alias contract allows the trim-threshold load before
+the merged-top stores, recovering their scheduling and the trim-call argument
+setup without changing the C body. The reentrancy pointer is only forwarded to
+other functions. The complete unit links from C without assembly fallbacks;
+allocator state remains owned by `sdk/malloc_extend_top`.
 
 `sdk/__ieee754_atan2.c` restores double-precision quadrant reduction from
 typed m2c and Sun's

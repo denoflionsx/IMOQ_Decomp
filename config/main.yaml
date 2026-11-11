@@ -209,7 +209,7 @@ segments:
   - [0x30a30, c, sdk/fflush]
   - [0x30b48, c, sdk/std]
   - [0x30de8, c, sdk/fprintf]
-  - [0x30e40, asm, sdk/_free_r]
+  - [0x30e40, c, sdk/_free_r]
   - [0x312a8, c, sdk/_fstat_r]
   - [0x31308, c, sdk/__sfvwrite]
   - [0x316e8, c, sdk/_fwalk]
