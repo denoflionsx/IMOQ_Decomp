@@ -896,7 +896,7 @@ void ccSndBgmCtrl()
         break;
     case 4:
         if (!game->CheckSceneReplace()) {
-            break;
+            return;
         }
     case 3:
     case 5:
