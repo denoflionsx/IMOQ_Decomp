@@ -868,9 +868,11 @@ temporaries near `fptosi` calls avoid `a1`: `ccParticleForceField::Calc`'s jump 
 base, `Generate`'s cached `param`, and `Main`'s `killFlag`/`gLife` each move one
 register higher than retail.
 
-`ccParticle::Main` and `MainStr` remain guarded: their animation completion
-conversion still differs without a redundant comparison. `Calc` preserves the
-recorded `ff` total, `nf` remainder, and discarded `rr` result.
+MWCC records `bool` and `unsigned char` bitfields with the same DWARF type.
+`ccParticle::endFlag` needs Boolean conversion; `bool` preserves its layout and
+reproduces animation completion without an extra comparison. The distance locals
+and `ccSpadAlloc` also reproduce both routines' retail local records. `Calc` keeps
+the recorded `ff` total, `nf` remainder, and discarded `rr` result.
 
 Preserve the local scope supported by retail evidence.
 
