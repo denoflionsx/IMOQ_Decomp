@@ -19,9 +19,6 @@ class ccBltGrpChunk;
 struct sceGsTexflush {
     unsigned long v;
 };
-struct sceGsClamp {
-    unsigned long v;
-};
 struct sceGsMiptbp1 {
     unsigned long v;
 };

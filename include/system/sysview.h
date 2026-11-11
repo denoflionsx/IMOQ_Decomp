@@ -91,6 +91,14 @@ public:
     void GetScreenClip(int* pos);
     void ApplyLayerScreenMatrix(int* ivec, float* fvec);
     void SetFrame(float x, float y, float w, float h, float cx, float cy, float ax, float ay);
+#ifdef CC_SYSTEM_INLINE_API
+    // Inferred centered-frame overload.
+    void SetFrame(float x, float y, float w, float h)
+    {
+        SetFrame(x, y, w, h, w / 2.0f, h / 2.0f, 1.0f, 1.0f);
+    }
+#endif
+
     void SetAspect(float _ax, float _ay);
     void SetLayerCenter(float _fcx, float _fcy);
     void SetView(const ccCam& cam, float (*mat)[4]);

@@ -1,6 +1,7 @@
 #ifndef SYSLAYER_H
 #define SYSLAYER_H
 
+#include "libgraph.h"
 #include "system/sysdl.h"
 #include "system/sysview.h"
 
@@ -71,7 +72,7 @@ extern ccLayer sysLayer;
 
 class ccBufferSampling {
 public:
-    /* 0x00 */ unsigned long clamp; // sceGsClamp
+    /* 0x00 */ sceGsClamp clamp;
     /* 0x08 */ float z;
     /* 0x0C */ float roll;
     /* 0x10 */ float sx;

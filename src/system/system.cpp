@@ -21,7 +21,6 @@
 
 #include "cchalt.h"
 #include "eekernel.h"
-#include "include_asm.h"
 #include "libdev.h"
 #include "libdma.h"
 #include "libgraph.h"
