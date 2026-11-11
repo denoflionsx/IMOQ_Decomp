@@ -762,6 +762,14 @@ statement's lexical loop depth, so a `do { ... } while (0);` around a few statem
 raises their nodes' costs without emitting code. In `ROOTTOWN03::DrawMap` this makes the
 alpha-pointer temp more expensive than the loop counter, so the counter spills second,
 as in retail.
+A selected spill candidate can still receive a register during coloring. Removing
+it can make neighboring nodes simplifiable in a new pass, rotating several saved
+registers without adding stack spills. Trace both candidate selection and ordinary
+simplification before attributing such a rotation to declaration order alone.
+An anonymous GPR spill can reserve a 16-byte integer slot even when its accesses
+use `lw` and `sw`; a spill backed by a named pointer object can use four bytes.
+Inspect the spill object's type and allocation alignment before inferring its
+size from the emitted accesses or changing a fixed local's layout.
 In a translation unit that still has assembly fallbacks, tune float-order knobs against the
 linked `.asm.o`: its placeholders leave different arena garbage than the C-only object.
 
