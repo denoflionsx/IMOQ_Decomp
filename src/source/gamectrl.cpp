@@ -982,16 +982,16 @@ void ccEntryCmnd(ccChar* cmnd)
 }
 
 #ifdef NON_MATCHING
+// The cursor and its link temporaries swap v1 and a0: retail colors cmndt ahead of the unlink's loads.
 void ccDeleteCmnd(ccChar* cmnd)
 {
     ccChar* cmndt;
     int ct;
 
     if (ccCheckTarget(cmnd)) {
-        ct = cmnd->base->type;
+        ct = TypeOf(cmnd);
         if (ct & 7) {
-            cmndt = cmndPcRoot;
-            if (cmndt == cmnd) {
+            if ((cmndt = cmndPcRoot) == cmnd) {
                 if (!(cmndPcRoot = cmnd->cmndLink)) {
                     cmndPcRoot = 0;
                     cmndPcLast = 0;
@@ -1010,8 +1010,7 @@ void ccDeleteCmnd(ccChar* cmnd)
             }
         }
         else if (ct & 0xE0) {
-            cmndt = cmndEneRoot;
-            if (cmndt == cmnd) {
+            if ((cmndt = cmndEneRoot) == cmnd) {
                 if (!(cmndEneRoot = cmnd->cmndLink)) {
                     cmndEneRoot = 0;
                     cmndEneLast = 0;
@@ -1030,8 +1029,7 @@ void ccDeleteCmnd(ccChar* cmnd)
             }
         }
         else {
-            cmndt = cmndObjRoot;
-            if (cmndt == cmnd) {
+            if ((cmndt = cmndObjRoot) == cmnd) {
                 if (!(cmndObjRoot = cmnd->cmndLink)) {
                     cmndObjRoot = 0;
                     cmndObjLast = 0;
