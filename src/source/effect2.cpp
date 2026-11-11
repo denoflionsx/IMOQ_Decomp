@@ -1808,11 +1808,35 @@ void ccWaterSummonsElement::Level4()
         m_delFlag = 1;
     }
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3811);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__23ccThunderSummonsElementFP7ccSkilli);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__Q223ccThunderSummonsElement9THUNDER_TFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__Q223ccThunderSummonsElement9THUNDER_TFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__23ccThunderSummonsElementFv);
+ccThunderSummonsElement::ccThunderSummonsElement(ccSkill* skillPtr, int level)
+{
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    int levelCount[4] = { 1, 2, 8, 16 };
+    float tpos[4];
+    float tposP[4];
+    float sp[4];
+    float spP[4];
+    float basePosP[4];
+
+    sceVu0CopyVector(tpos, skillPtr->tPos);
+    ccTransPosW2P(tposP, tpos);
+    sceVu0CopyVector(spP, tposP);
+    spP[2] += 280.0f;
+    ccTransPosP2W(sp, spP);
+    sceVu0CopyVector(m_pos, sp);
+    sceVu0CopyVector(m_sp, sp);
+    sceVu0CopyVector(m_basePos, sp);
+    sceVu0CopyVector(basePosP, spP);
+    m_skillPtr = skillPtr;
+    m_target = skillPtr->target;
+    m_level = level;
+    sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
+    m_shockSEOne = 0;
+    _Init();
+}
+ccThunderSummonsElement::~ccThunderSummonsElement()
+{
+}
 // Drops up to num small bolts at random points around the target.
 void ccThunderSummonsElement::_EntryThunder(int num)
 {
