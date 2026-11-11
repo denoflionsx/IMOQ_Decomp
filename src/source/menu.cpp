@@ -2806,13 +2806,13 @@ void ccMenuCtrl::ConditionIconDisp(ccChar* cmnd, float x, float y, int a)
 {
     int n0;
     int n1;
+    ccCondition* con;
     ccBattleAbility* bta;
     ccAttribute* atr;
-    int i;
-    ccCondition* con;
     ccSpcParam* sprm;
     ccEnemyParam* eprm;
     ccBossParam* bprm;
+    int i;
 
     conIcon->SetTexPos(0, 0, 4);
     SetScale(conIcon, 32.0f, 32.0f);
@@ -20390,6 +20390,7 @@ void ccMenuCtrl::GtListMenu()
     int i;
     short gateList[64];
     ccEvMsgData m;
+    EVENTAREA_INFO* info;
     char str[177];
     WORDPARAM* wp;
 
@@ -20456,8 +20457,6 @@ void ccMenuCtrl::GtListMenu()
         break;
     case 3:
         if (menuStatus == 0) {
-            EVENTAREA_INFO* info;
-
             info = ccGetEventAreaInfo(gateList[ml->index]);
             temp[0] = worldman->GetWordParamID(info->wordA);
             temp[1] = worldman->GetWordParamID(info->wordB);
