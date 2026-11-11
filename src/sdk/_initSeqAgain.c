@@ -94,7 +94,7 @@ static inline unsigned int _uncachedAddr(int addr)
 void _ipuSetMPEG1(int);
 void _dispRefImage(MpegDecoder*, RefImage*, int);
 void _dispRefImageField(MpegDecoder*, RefImage*, RefImage*, int);
-void _dispatchMpegCallback(sceMpeg*, void*);
+int _dispatchMpegCallback(sceMpeg*, sceMpegCbData*);
 void _sendIpuCommand(MpegDecoder*, unsigned int);
 void _waitIpuIdle(MpegDecoder*);
 unsigned int _nextBit(MpegDecoder*, int);
@@ -209,7 +209,7 @@ void _Error(MpegDecoder* decoder, char* msg)
     if (mp && decoder && decoder->errorCallback) {
         data.type = sceMpegCbError;
         data.errMessage = msg;
-        _dispatchMpegCallback(mp, &data);
+        _dispatchMpegCallback(mp, (sceMpegCbData*)&data);
     }
     else {
         _ErrMessage(msg);
@@ -295,7 +295,7 @@ void _initSeq(sceMpeg* mp)
     MpegDecoder* decoder = (MpegDecoder*)mp->sys;
     MpegHeap* heap;
     unsigned int size;
-    int width, height, halfHeight;
+    int width, height;
 
     if (decoder->isMpeg2 == 0) {
         decoder->progressive_sequence = 1;
@@ -322,7 +322,6 @@ void _initSeq(sceMpeg* mp)
 
         mp->width = width;
         mp->height = height;
-        halfHeight = height >> 1;
         heap = &decoder->heap;
         size = (unsigned int)(width * 384 * height) >> 8;
         _alalcFree(heap);
@@ -348,12 +347,12 @@ void _initSeq(sceMpeg* mp)
         _RefImageInit(refFrame0, width, height);
         _RefImageInit(refFrame1, width, height);
         _RefImageInit(refFrame2, width, height);
-        _RefImageInit(refTop0, width, halfHeight);
-        _RefImageInit(refTop1, width, halfHeight);
-        _RefImageInit(refTop2, width, halfHeight);
-        _RefImageInit(refBot0, width, halfHeight);
-        _RefImageInit(refBot1, width, halfHeight);
-        _RefImageInit(refBot2, width, halfHeight);
+        _RefImageInit(refTop0, width, height / 2);
+        _RefImageInit(refTop1, width, height / 2);
+        _RefImageInit(refTop2, width, height / 2);
+        _RefImageInit(refBot0, width, height / 2);
+        _RefImageInit(refBot1, width, height / 2);
+        _RefImageInit(refBot2, width, height / 2);
     }
 }
 

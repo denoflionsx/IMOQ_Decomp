@@ -2204,20 +2204,24 @@ Error reporting preserves the owner load before the decoder-null check,
 callback fallback, and fixed 256-byte formatting buffer. Unsupported
 extensions report errors without inventing bitstream skipping behavior.
 
-EE GCC 2.9 with the 2.96 assembler reproduces ten functions exactly. Eight
-more differ only in string-pool relocation names; `_initSeq` still differs
-in scheduling around dimension changes and buffer allocation. The
-uncached-address helper's inline boundary retains the native repeated
-field-offset multiplications; a macro folds them into one. Initializing
-the scratchpad base before `_ipuSetMPEG1` also recovers the native saved
-register while the scheduler places the constant load after the call.
+EE GCC 2.9 with the 2.96 assembler reproduces all nineteen functions.
+`_initSeq` keeps signed `height / 2` expressions in its six field-initializer
+calls. The compiler reduces these even dimensions to one arithmetic shift;
+precomputing a half-height or spelling it as a shift changes the branch
+scheduling, reference lifetimes, and argument moves. The dispatcher declaration
+uses the matched implementation's `int` return, with the error record passed
+through its callback-union view. The uncached-address helper's inline boundary
+retains the native repeated field-offset multiplications; a macro folds them
+into one. Initializing the scratchpad base before `_ipuSetMPEG1` also preserves
+the native saved register while the scheduler places its load after the call.
 
 Both 64-byte quantizer tables match retail exactly and retain global
 scope. Their data section ends before the following IPU library-info
-record, as the retail ELF section symbols establish. The nine strings
+record, as the retail ELF section symbols establish; that record remains
+assembly-owned by `sdk/ipu_library_info`. The nine strings
 match all 323 emitted bytes; the native span includes five additional
-alignment bytes. Text, strings, and tables remain assembly-linked, so
-this draft earns no linked source credit.
+alignment bytes. Compiled data owns both tables and the string pool; no assembly
+fallbacks remain.
 
 `sdk/memclr.c` reconstructs all seventeen libdma controller routines from
 typed m2c, the shared channel layout, and the
