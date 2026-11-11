@@ -3886,6 +3886,40 @@ registers after every declared local. As separate `int` locals the last
 selector took the effect pointer's saved register. The struct and member names
 are ours; the member order does not matter.
 
+### Effect element integration
+
+`source/effect2.cpp` links as a partial unit under `#pragma inline_depth(4)`, which
+lets element constructors expand the `ccDrawElement`, `ccEffectElement` and
+`ccAnimateObject` constructor chain. Arrays on the stack take ascending addresses
+in declaration order; the debug records list a block's locals in reverse and
+flatten nested blocks into the function's block. A mid-function C++ declaration,
+such as `ccThunderFallElement::Main`'s `DAMAGE` pool after its element loop, keeps
+both the retail copy position and the retail stack slot.
+
+`effThunderShock` inlines `effExplode3` and `effSummonRingElement`, and the inlined
+`attrTbl` reuses `effExplode3`'s initializer pool. The two functions convert
+together, because literal binding covers only `.rodata` and cannot share a `.data`
+pool with a fallback. GCMN's `effect2` small data lives in the main image
+(`lit2704`), so `ccIceUpheavalMngrElement::_Level3`'s eight-byte pool stays in
+assembly until that ownership crosses images. An aggregate zero initializer emits
+a `.bss` template that retail lacks; `*(u_long128*)rr = 0` gives retail's single
+`sq $zero`.
+
+The summons and upheaval damage paths call the inferred `SkillDamage` inline. It
+loads the skill ID into a local before the other arguments, matching retail's
+argument order, while the falling elements keep their recorded `creator`, `tPos`,
+`tType` and `ID` locals. `ccFallElement::Main` assigns `allEnd` at the top of
+its first case: the compiler hoists the constant next to the case compare and
+keeps the case's branch into the loop test.
+
+The weak tail is ordered `ccThunderBoltElement::Main`, `ccTornadeElement`'s
+implicit destructor, `ccEnergyGrowElement::Main`, `ccSoilUpheavalElement`'s
+implicit destructor and `ccLightBallElement::Draw`. Their key functions (the
+thunderbolt, energy-grow and light-ball destructors, `ccTornadeElement::Main` and
+`ccSoilUpheavalElement::Draw`) must convert together. `ccTreeUpheavalElement`'s
+constructor waits for `ccTreeSummonsElement`'s constructor, which first emits
+the shared `CMP_x401b_1` literal.
+
 ### Dungeon integration
 
 `source/dungeon.cpp` reconstructs all 54 native bodies. Its partial integration
