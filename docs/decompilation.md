@@ -3114,7 +3114,7 @@ preserves retail's register allocation. Retail records only the converter's
 parameters; its source locals are inferred.
 
 `system/libccs2.cpp` reconstructs all 77 native bodies. The partial unit links
-71 compiler-exact functions; 6 retain typed drafts under `NON_MATCHING`.
+72 compiler-exact functions; 5 retain typed drafts under `NON_MATCHING`.
 Its profile is `-O4,p -inline auto`, as in the matched `libccs` and `libcc3d`
 siblings. Their chunk layouts, `ccCoord::SetTransparency`, model hit helpers,
 and animation-controller interfaces restore the shared structure. Stream data,
@@ -3123,6 +3123,15 @@ small BSS, local animation model storage, and fallback rodata remain assembly-ow
 `Decode_Texture` owns its four-entry fallback VRAM-position table. `TextureDataOf`
 is an inferred inline getter; its name is ours. Width and height are computed
 before the mip loop, and `dataSize` is reused for transfer sizes and input words.
+
+`ccAnm::SetAnmCtrlWork`'s direct and spot light cases need their intensity
+call's `1.0f` node nonzero (and the distant light's zero). Without that, the
+flag and constant temporaries swap `$v0` and `$v1`. The nodes sit in a later
+arena block, where every fitting position is an odd multiple of 8 from the
+default, and `this->`-style spellings move them by multiples of 0x20.
+`sizeof(*s0)` for the scratchpad size in the distant light case moves the
+nodes by 0x90. Together with `sizeof(*s1)` and `&s1->color[0]` in the direct
+light case, all three nodes land on fitting bytes.
 
 The control-work list is freed through an inferred inline, `FreeCtrlWork`.
 Retail records one `now`/`next` pair in the `ccAnm` destructor (the clump

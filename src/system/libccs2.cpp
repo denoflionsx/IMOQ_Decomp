@@ -3544,14 +3544,12 @@ void ccAnm::InitAnmCtrlWork(ccAnmCtrl* c, ccAnmIndex* anmIndex)
     ResetAnmCtrlWork(wp);
 }
 
-#ifdef NON_MATCHING
 // Applies a texture-scroll offset relative to the material's crop origin. The name is ours.
 static inline void SetMaterialUV(ccMaterial* material, int u, int v)
 {
     material->u = u - material->chunk->cropU;
     material->v = v - material->chunk->cropV;
 }
-// Retail swaps v0/v1 for the intensity flag and 1.0f in the direct and spot light cases.
 void ccAnm::SetAnmCtrlWork(ccAnmCtrlWork* wp, int time)
 {
     char* work;
@@ -3628,7 +3626,7 @@ void ccAnm::SetAnmCtrlWork(ccAnmCtrlWork* wp, int time)
         break;
     }
     case 0x603: {
-        SLightWork* s0 = (SLightWork*)ccSpadAlloc(sizeof(SLightWork));
+        SLightWork* s0 = (SLightWork*)ccSpadAlloc(sizeof(*s0));
         ccDistantLight* light0 = (ccDistantLight*)wp->anmIndex->subst;
         ccAnmDistantLightCtrl* ctrl0 = (ccAnmDistantLightCtrl*)wp->ctrl;
         ccAnmCtrlRot_Set(s0->rot, work, time, ctrl0->flag.rot);
@@ -3642,12 +3640,12 @@ void ccAnm::SetAnmCtrlWork(ccAnmCtrlWork* wp, int time)
         break;
     }
     case 0x605: {
-        SLightWork* s1 = (SLightWork*)ccSpadAlloc(sizeof(SLightWork));
+        SLightWork* s1 = (SLightWork*)ccSpadAlloc(sizeof(*s1));
         ccDirectLight* light1 = (ccDirectLight*)wp->anmIndex->subst;
         ccAnmDirectLightCtrl* ctrl1 = (ccAnmDirectLightCtrl*)wp->ctrl;
         ccAnmCtrlFVec3_Set(s1->trans, work, time, ctrl1->flag.trans);
         ccAnmCtrlRot_Set(s1->rot, work, time, ctrl1->flag.rot);
-        ccAnmCtrlColor_Set(s1->color, work, time, ctrl1->flag.color);
+        ccAnmCtrlColor_Set(&s1->color[0], work, time, ctrl1->flag.color);
         ccAnmCtrlFloat_Set(s1->inten, work, time, ctrl1->flag.intensity, 1.0f);
         ccAnmCtrlFloat_Set(s1->fards, work, time, ctrl1->flag.farDownStart, 0.0f);
         ccAnmCtrlFloat_Set(s1->farde, work, time, ctrl1->flag.farDownEnd, 0.0f);
@@ -3714,9 +3712,6 @@ void ccAnm::SetAnmCtrlWork(ccAnmCtrlWork* wp, int time)
     }
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/libccs2", SetAnmCtrlWork__5ccAnmFP13ccAnmCtrlWorki);
-#endif
 
 // Names the next material-substitution entry. The name is ours.
 static inline void AddModifyMatName(ccAnmModifyMatAll* mma, char (*name)[30])
