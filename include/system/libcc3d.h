@@ -575,7 +575,7 @@ public:
 #if defined(CCMODEL_SET_UV) && !defined(LIBCCS2_IMPL) && !defined(LIBCC3D_IMPL)
     void SetUV(int u, int v, ccMaterialChunk* check, int mask);
 #endif
-#if defined(BOSSEFF_IMPL) && !defined(LIBCCS2_IMPL) && !defined(LIBCC3D_IMPL)
+#if (defined(BOSSEFF_IMPL) || defined(CCMODEL_CHANGE_CLUT)) && !defined(LIBCCS2_IMPL) && !defined(LIBCC3D_IMPL)
     void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
 #endif
 #ifdef LIBCC3D_IMPL

@@ -3,6 +3,8 @@
 #define CCEFF_SET_BLEND_TYPE
 #define CCCLUMP_STREAM_CTOR
 #define CCCLUMP_CHANGE_CLUT
+#define CCMODEL_CHANGE_CLUT
+#define CCOBJ_DUPLICATE
 #include "include_asm.h"
 
 #pragma inline_depth(4)
@@ -2257,9 +2259,61 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6763);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6764);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6765_6AC510);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6766);
+#ifdef NON_MATCHING
+// Retail loads nameTbl[i] before m_anm for the part lookup.
+// Recolours the explosion's four parts with the attribute's palette variant.
+ccExplodeElement::ccExplodeElement(int attr)
+{
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    ccClutChunk* clut;
+    ccObj* obj;
+    char* nameTbl[4] = { "OBJ_x048", "OBJ_x049", "OBJ_x050", "OBJ_x051" };
+    char* cltTbl[4] = { "CLT_x048", "CLT_x049", "CLT_x050", "CLT_x051" };
+    char* c;
+    char buff[32];
+    int i;
+
+    m_attr = attr;
+    m_anm = new ccAnm;
+    m_anm->SetAnm(ccsc, "ANM_x305", 0);
+    m_scale[0] = m_scale[1] = m_scale[2] = 2.0f;
+    switch (attr) {
+    case 0x10:
+        c = "";
+        break;
+    case 0x8:
+        c = "c1";
+        break;
+    case 0x40:
+        c = "c2";
+        break;
+    case 0x20:
+        c = "c3";
+        break;
+    case 0x80:
+        c = "c4";
+        break;
+    case 0x4:
+        c = "c5";
+        break;
+    }
+    for (i = 0; i < 4; i++) {
+        obj = (ccObj*)m_anm->GetSubstAdrsF(nameTbl[i], false);
+        strcpy(buff, cltTbl[i]);
+        strcat(buff, c);
+        clut = (ccClutChunk*)ccsc->GetChunkAdrsF(buff, 0);
+        obj->Duplicate(0x2000);
+        if (obj->model) {
+            obj->model->ChangeClut(clut, 0);
+        }
+        obj->fogSW = 0;
+    }
+}
+#else
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6762);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6767);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__16ccExplodeElementFi);
+#endif
 ccExplodeElement::~ccExplodeElement()
 {
     delete m_anm;
