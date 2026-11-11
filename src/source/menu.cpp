@@ -155,6 +155,7 @@ extern char* dialogOnOff;
 extern char* fountainNameStr;
 extern char* breedingMenuStr;
 extern char* shopStr;
+extern char* serverStr;
 extern char* equipChangeStr[];
 extern char* recordMenuStr;
 extern char* chatMenuTag;
@@ -13935,7 +13936,79 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit20392);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit20393);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit21514);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtListMenu__10ccMenuCtrlFv);
+#ifdef NON_MATCHING
+// The gate order list for this server: each entry's address, with a mark on gates already opened.
+void ccMenuCtrl::GtListMenuDisp()
+{
+    ccMenuList* ml;
+    char str[177];
+    short gateList[64];
+    int my;
+    int i;
+    int dy;
+    int y;
+    EVENTAREA_INFO* info;
+
+    if (exceptionDisp == 4) {
+        GtNewMenuDisp();
+        return;
+    }
+    ml = &menuList[menu];
+    my = 0;
+    for (i = 0; i < 64; i++) {
+        if (GateOrderList(saveData, game->server, i) >= 0) {
+            gateList[my] = GateOrderList(saveData, game->server, i);
+            my++;
+        }
+    }
+    font->SetType(1);
+    font->ctrl |= 0x10;
+    menuWindow->SetPos(39.0f, 96.0f);
+    if (ml->my > ml->y) {
+        menuWindow->DispSquareSB(ml->x, ml->y, ml->dy, ml->my, 0, "WORD");
+    }
+    else {
+        menuWindow->DispSquare(ml->x, ml->y, "WORD");
+    }
+    for (i = 0; i < my; i++) {
+        if (i >= ml->dy) {
+            dy = i - ml->dy;
+            if (dy >= ml->y) {
+                break;
+            }
+            y = dy * 20 + 112;
+            if (ml->select == i) {
+                menuWindow->DispSelectCursol(39.0f, y, ml->x, ml->select, alpha, 3);
+            }
+            settingKanji[dy]->SetColor(7);
+            settingKanji[dy]->SetAlpha(alpha);
+            strcpy(str, " ");
+            strcat(str, ccKanjiStrSeparate(serverStr, game->server));
+            info = worldman->GetEventAreaInfo(gateList[i]);
+            strcat(str, " ");
+            strcat(str, info->wordA);
+            strcat(str, " ");
+            strcat(str, info->wordB);
+            strcat(str, " ");
+            strcat(str, info->wordC);
+            strcat(str, "                ");
+            settingKanji[dy]->SetAlpha(alpha);
+            settingKanji[dy]->SetPos(67.0f, y);
+            settingKanji[dy]->Disp(str);
+            settingKanjiSend[dy] = 0;
+            if (saveData->gateListMark[game->server][gateList[i] / 32] & (1 << (gateList[i] % 32))) {
+                menuWindow->SetType(1);
+                menuWindow->SetColor(7);
+                menuWindow->SetAlpha(alpha);
+                menuWindow->SetPos(53.0f, y);
+                menuWindow->MakePacket(28, 1);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtListMenuDisp__10ccMenuCtrlFv);
+#endif
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtRecordMenu__10ccMenuCtrlFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtRecordMenuDisp__10ccMenuCtrlFv);
 // Chaos Gate travel to another root town: pick a town, confirm, then the party warps out one
