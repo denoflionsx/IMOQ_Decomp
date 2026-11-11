@@ -2128,8 +2128,8 @@ ELF section symbols establish that the section starts at `tiny`, before
 the previous split boundary, and ends before `sdk/__ieee754_fmod`'s `one`.
 The YAML now follows those actual translation-unit boundaries.
 
-`sdk/_doCSC.c` is an unlinked draft of all five IPU color-conversion and
-DMA feeder routines from typed m2c. Partial decoder/reference-image types
+`sdk/_doCSC.c` restores all five IPU color-conversion and DMA feeder
+routines from typed m2c. Partial decoder/reference-image types
 cover the observed buffer, callback-owner, and macroblock-dimension fields.
 The [SDK reconstruction](https://github.com/nathanialf/ico-pc/blob/main/sce/libmpeg/csc.c)
 corroborates the channel roles and chunk sizes; retail here passes decoder
@@ -2148,12 +2148,12 @@ Stop/restart callbacks bracket reference-image conversion, and background
 callbacks run after conversion starts. DMA setup retains interrupt masking,
 and the channel-3 handler ends with the hardware sync/EI primitives.
 
-EE GCC 2.9 with the 2.96 assembler reproduces `_doCSC`, `_ch3dmaCSC`, and
-`_ch4dma` exactly. With the corrected callback union, `_doCSC2` differs
-only at the error-string relocation name; `_csc_storeRefImage` differs in
-a control-register test's temporary allocation. The scoped initial quadword
-count recovers channel-3 setup register allocation. All text and the error
-string remain assembly-linked, with no linked source credit.
+EE GCC 2.9 with the 2.96 assembler reproduces all five functions. The
+callback dispatcher returns `int`, as confirmed by its matched definition in
+`sceMpegInit.c`. Declaring it `void` changes the following IPU-control test's
+register allocation even though the caller discards the result. The scoped
+initial quadword count preserves channel-3 setup allocation. Compiled rodata
+owns the private error string; no assembly fallbacks remain.
 
 `msl/iostream.cpp` reconstructs the four surviving text functions from typed
 m2c and the retail MSL DWARF: unsigned-int POD-vector insertion, the
@@ -2620,9 +2620,9 @@ confirms `sceMpegCbData` is a 32-byte union and
 header now reflects both declarations. Earlier MPEG drafts use one union
 record where they previously reserved eight four-byte callback records,
 preserving the native stack space. The init and sequence drafts retain
-identical text and data; the corrected record also removes the CSC draft's
-remaining `_doCSC2` scheduling differences, leaving only its private error
-string reference. Existing game callers ignore the
+identical text and data; the corrected record also restores `_doCSC2`'s
+callback stack layout. The completed CSC unit owns its private error string.
+Existing game callers ignore the
 registration return value. The native registration behavior increments
 the callback count even when replacing an existing entry; it is retained.
 
