@@ -49,6 +49,12 @@ inline void SetSyncPos(ccParticleGenerator* gp, float* p)
     gp->syncPos = p;
 }
 
+// Inferred inline API; the name is ours.
+inline void SetGeneratorPos(ccParticleGenerator* gp, float* p)
+{
+    sceVu0CopyVector(gp->pos, p);
+}
+
 // Copies a matrix into a frame and marks it for recalculation. The name is ours.
 static inline void SetFrameMatrix(ccCoord* c, sceVu0FMATRIX m)
 {
@@ -4261,7 +4267,7 @@ ccDarkBallElement::ccDarkBallElement()
     gen = &effElementGeneratorTbl[4];
     ff = &effElementFFTbl[11];
     m_gpConv = new ccParticleGenerator(gen, ff, ++ff, 0, 0);
-    sceVu0CopyVector(m_gpConv->pos, m_pos);
+    SetGeneratorPos(m_gpConv, m_pos);
     m_gpConv->distSW = 0;
     m_gpConv->gSyncFlag = 1;
     SetSyncPos(m_gpConv, m_pos);
@@ -4270,7 +4276,7 @@ ccDarkBallElement::ccDarkBallElement()
     int texTbl[3] = { 123, 120, 119 };
     gen = &effElementGeneratorTbl[5];
     m_gpStar = new ccParticleGenerator(gen, 0, 0, 0, 0);
-    sceVu0CopyVector(m_gpStar->pos, m_pos);
+    SetGeneratorPos(m_gpStar, m_pos);
     m_gpStar->distSW = 0;
     m_gpStar->pTexMod = texTbl[0];
     m_gpStar->gSyncFlag = 1;
@@ -4375,8 +4381,6 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5600);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5601);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5602);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5603);
-#ifdef NON_MATCHING
-// Only register coloring around the generator setup differs.
 ccStarElement::ccStarElement()
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
@@ -4388,14 +4392,11 @@ ccStarElement::ccStarElement()
     gen = &effElementGeneratorTbl[8];
     ff = &effElementFFTbl[16];
     m_gpTail = new ccParticleGenerator(gen, ff, 0, 0, 0);
-    sceVu0CopyVector(m_gpTail->pos, m_pos);
+    SetGeneratorPos(m_gpTail, m_pos);
     SetSyncPos(m_gpTail, m_pos);
     startParticleGenerator(m_gpTail);
     m_gpTail->pauseFlag = 1;
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__13ccStarElementFv);
-#endif
 ccStarElement::~ccStarElement()
 {
     if (ccCheckParticleGenerator(m_gpTail)) {
