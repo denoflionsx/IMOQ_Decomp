@@ -2001,7 +2001,43 @@ ccBubbleElement::~ccBubbleElement()
 {
     delete m_bubble;
 }
+#ifdef NON_MATCHING
+// Retail loads patNum before reloading m_pat for the wrap test.
+// The bubble animates through its patterns, then fades and shrinks away once fully grown.
+void ccBubbleElement::Draw()
+{
+    ccEff* eff = m_bubble;
+    int fadeEnd;
+    int scaleEnd;
+
+    eff->transparency = m_transparency;
+    eff->scaleX = m_scale[0];
+    eff->scaleY = m_scale[1];
+    eff->Draw(m_pos, m_pat);
+    m_pat++;
+    if (m_pat >= eff->patNum) {
+        m_pat = 0;
+    }
+    fadeEnd = AnimateFade();
+    scaleEnd = AnimateScale();
+    switch (m_proccess) {
+    case 0:
+        if (fadeEnd && scaleEnd) {
+            SetFade(1.0f, 0.0f, 8.0f);
+            SetScaleAnm(m_scale[0], 0.0f, 8.0f);
+            m_proccess++;
+        }
+        break;
+    case 1:
+        if (fadeEnd && scaleEnd) {
+            m_delFlag = 1;
+        }
+        break;
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__15ccBubbleElementFv);
+#endif
 ccEffectElement* ccFallElementGenerate(ccSkill* skillPtr, int atr, int level)
 {
     ccEffectElement* eff;
