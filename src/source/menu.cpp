@@ -12951,7 +12951,213 @@ void ccMenuCtrl::ItemDrawMenu()
         break;
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ItemDrawMenuDisp__10ccMenuCtrlFv);
+// The storage list in two columns of eight, dimming items that cannot be carried (reverseHead
+// bits), and the quantity window with the carried and stored counts.
+void ccMenuCtrl::ItemDrawMenuDisp()
+{
+    ccMenuList* ml;
+    ccItemList itlist[99];
+    int kn;
+    int ski;
+    char str[177];
+    int i;
+    ccItemList* il;
+    int x;
+    int y;
+    int df;
+    int n1;
+    int n0;
+    int my;
+
+    ml = &menuList[menu];
+    font->SetType(1);
+    font->SetColor(7);
+    font->SetAlpha(alpha);
+    {
+        int in;
+        ccItemList* il;
+        int i;
+
+        in = 0;
+        il = ItemListOf(saveData, 0);
+        for (i = 0; i < 40; il++, i++) {
+            if (il->category >= 0 && il->id >= 0 && il->num > 0) {
+                in++;
+            }
+        }
+        font->SetPos(87, 56);
+        font->MakeNum(0, 2, in);
+        font->MakePacketStr(STR_SLASH, 0);
+        font->MakeNum(0, 2, 40);
+    }
+    {
+        int ins;
+        ccItemList* il;
+        int i;
+
+        ins = 0;
+        il = PlItemListOf(saveData);
+        for (i = 0; i < 99; il++, i++) {
+            if (il->category >= 0 && il->id >= 0 && il->num > 0) {
+                ins++;
+            }
+        }
+        font->SetPos(159, 56);
+        font->MakeNum(0, 2, ins);
+        font->MakePacketStr(STR_SLASH, 0);
+        font->MakeNum(0, 2, 99);
+    }
+    if (exceptionDisp == 1) {
+        menuWindow->SetColor(7);
+        menuKanji->SetColor(7);
+        settingKanji[0]->SetColor(7);
+        itemIcon->SetColor(7);
+        font->SetColor(7);
+    }
+    else {
+        menuWindow->SetColor(0);
+        menuKanji->SetColor(0);
+        settingKanji[0]->SetColor(0);
+        itemIcon->SetColor(0);
+        font->SetColor(0);
+    }
+    menuWindow->SetAlpha(alpha);
+    menuKanji->SetAlpha(kanjiAlpha);
+    settingKanji[0]->SetAlpha(kanjiAlpha);
+    itemIcon->SetAlpha(kanjiAlpha);
+    font->SetAlpha(kanjiAlpha);
+    menuWindow->SetType(1);
+    itemIcon->SetTexPos(0, 288, 9);
+    itemIcon->SetSize(14, 16);
+    menuWindow->SetPos(39.0f, 96.0f);
+    menuWindow->DispSquareTag(ml->x, ml->y, ml->page, ml->pageNum, 8);
+    if (ml->y < ml->my) {
+        menuWindow->SetPos(39.0f, 96.0f);
+        menuWindow->DispScrollBar(ml->x, ml->y, ml->dy, ml->my);
+    }
+    menuWindow->SetPos(55.0f, 64.0f);
+    menuWindow->DispButton(4);
+    x = (ml->x + 2) * 14 + 23;
+    menuWindow->SetPos(x, 64.0f);
+    menuWindow->DispButton(6);
+    menuWindow->SetCenter(0.0f, 0.0f);
+    if (kanjiAlpha > 0) {
+        menuKanji->SetClm(16, 0, 0, 1);
+        x = (ml->page + 2) * 14 + 39;
+        menuKanji->SetPos(x, 84.0f);
+        menuKanji->MakePacket(0, 1);
+        menuKanji->Extract(ccKanjiStrSeparate(itemMenuTag, ml->page));
+    }
+    n1 = ml->x;
+    if (ml->y < ml->my) {
+        n1--;
+    }
+    df = 3;
+    if (exceptionDisp == 2) {
+        df = 2;
+    }
+    menuWindow->DispSelectCursol(39.0f, (ml->select - ml->dy) * 20 + 112, n1, ml->select + (ml->page << 8), alpha, df);
+    SetPlItemList(ml->page, itlist, 0);
+    if (kanjiAlpha > 0) {
+        kn = 0;
+        ski = 0;
+        settingKanji[0]->SetClm(16, 0, 0, 1);
+        settingKanji[1]->SetClm(16, 0, 0, 1);
+        font->SetType(1);
+        str[0] = 0;
+        for (i = 0; i < 99; i++) {
+            il = &itlist[i];
+            if (il->category >= 0 && ml->dy <= i) {
+                ccKanjiStrcat(str, ccGetItemName(il), 16);
+                y = (kn + ski * 8) * 20 + 112;
+                if (exceptionDisp == 1) {
+                    if (reverseHead & (1 << (i - ml->dy))) {
+                        settingKanji[ski]->SetColor(0);
+                        itemIcon->SetColor(0);
+                        font->SetColor(0);
+                    }
+                    else {
+                        settingKanji[ski]->SetColor(7);
+                        itemIcon->SetColor(7);
+                        font->SetColor(7);
+                    }
+                }
+                else if (reverseHead & (1 << (i - ml->dy))) {
+                    settingKanji[ski]->SetColor(8);
+                    itemIcon->SetColor(8);
+                    font->SetColor(8);
+                }
+                else {
+                    settingKanji[ski]->SetColor(0);
+                    itemIcon->SetColor(0);
+                    font->SetColor(0);
+                }
+                settingKanji[ski]->SetAlpha(kanjiAlpha);
+                itemIcon->SetAlpha(kanjiAlpha);
+                font->SetAlpha(kanjiAlpha);
+                itemIcon->SetPos(51.0f, y - 2);
+                itemIcon->MakePacket(ccGetItemIcon(il->category, il->id), 1);
+                settingKanji[ski]->SetPos(67.0f, y);
+                settingKanji[ski]->MakePacket(kn, 1);
+                font->SetPos(235, y);
+                font->MakeNum(0, 2, il->num);
+                kn++;
+                if (kn >= 8) {
+                    settingKanji[ski]->Extract(str);
+                    str[0] = 0;
+                    kn = 0;
+                    ski++;
+                }
+                if (ski > 0) {
+                    break;
+                }
+            }
+        }
+        if (kn) {
+            settingKanji[ski]->Extract(str);
+        }
+    }
+    if (exceptionDisp == 2) {
+        ccItemList* il;
+        int x;
+        int y;
+
+        il = &itlist[ml->select];
+        x = ml->x * 14 + 87;
+        y = (ml->select - ml->dy) * 20 + 112;
+        menuWindowPr->SetColor(7);
+        menuWindowPr->SetAlpha(alpha);
+        menuKanjiPr->Extract(shopStr);
+        menuKanjiPr->SetClm(16, 0, 0, 1);
+        menuKanjiPr->SetColor(7);
+        menuKanjiPr->SetAlpha(alpha);
+        menuWindowPr->SetPos(x, y - 16);
+        menuWindowPr->DispSquareW2(7, 2, 1, 0);
+        menuWindowPr->DispSelectCursol(x, y, 10, 0, alpha, 6);
+        menuKanjiPr->SetPos(x + 12, y);
+        menuKanjiPr->MakePacket(3, 1);
+        font->SetColor(22);
+        font->SetAlpha(alpha);
+        font->SetPos(x + 136, y);
+        font->MakeNum(0, 2, waitCount);
+        menuWindowPr->SetColor(7);
+        menuWindowPr->SetAlpha(alpha);
+        font->SetColor(7);
+        font->SetAlpha(alpha);
+        menuWindowPr->SetPos(x, y + 32);
+        menuWindowPr->DispSquareW2(7, 2, 0, 0);
+        menuKanjiPr->SetPos(x + 12, y + 40);
+        menuKanjiPr->MakePacket(4, 1);
+        font->SetPos(x + 136, y + 40);
+        font->MakeNum(0, 2, il->num);
+        menuWindowPr->SetPos(x, y + 64);
+        menuWindowPr->DispSquareW2(7, 2, 0, 0);
+        menuKanjiPr->SetPos(x + 12, y + 72);
+        menuKanjiPr->MakePacket(1, 1);
+        font->SetPos(x + 136, y + 72);
+        font->MakeNum(0, 2, saveData->GetItemNum(0, il->category, il->id));
+    }
+}
 #ifdef NON_MATCHING
 // The Chaos Gate: greys out the word list, record and town entries that have nothing to show.
 void ccMenuCtrl::GateMenu()
