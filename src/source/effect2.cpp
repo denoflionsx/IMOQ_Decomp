@@ -5422,7 +5422,7 @@ ccBubbleElement::~ccBubbleElement()
     delete m_bubble;
 }
 #ifdef NON_MATCHING
-// Retail loads patNum before reloading m_pat for the wrap test.
+// Retail's wrap test compares into $v0 instead of $at.
 // The bubble animates through its patterns, then fades and shrinks away once fully grown.
 void ccBubbleElement::Draw()
 {
@@ -5435,7 +5435,7 @@ void ccBubbleElement::Draw()
     eff->scaleY = m_scale[1];
     eff->Draw(m_pos, m_pat);
     m_pat++;
-    if (m_pat >= eff->patNum) {
+    if (eff->patNum <= m_pat) {
         m_pat = 0;
     }
     fadeEnd = AnimateFade();
