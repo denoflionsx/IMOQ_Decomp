@@ -377,7 +377,28 @@ ccThunderFallElement::~ccThunderFallElement()
 }
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit1665_5ED560);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__20ccThunderFallElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Shock__20ccThunderFallElementFPf);
+void ccThunderFallElement::Shock(float* pos)
+{
+    float spd[4];
+    float dirc[4];
+    ccEffectElement* eff;
+
+    ClearVector(dirc);
+    ClearVector(spd);
+    if (m_level == 4) {
+        eff = effExplode3(pos, spd, 1.0f, 2);
+        if (eff) {
+            eff->SetScaleAnm(0.0f, 4.0f, 15.0f);
+            eff->SetFade(1.0f, 0.0f, 30.0f);
+        }
+        ccSeOn3DNote(0x38, m_tPos, 0x48);
+    }
+    else {
+        effExplode3(pos, spd, 2.0f, 2);
+    }
+    ccSeOn3DNote(0x29, pos, 0x43);
+    effSkillBreakSE(pos, 0x40);
+}
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit1732_5ED570);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__20ccConvergenceElementFP7ccSkillii);
 ccConvergenceElement::~ccConvergenceElement()
