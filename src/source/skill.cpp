@@ -2745,34 +2745,31 @@ void ccSkill::ConvergenceSystem()
 }
 
 #ifdef NON_MATCHING
+// Structure and constants follow retail; what remains is register choice. Retail's allocator sets TC3 aside before the
+// generator pointer and its index, so TS, s and s1 take $s2-$s4 and TC3 $s6; it also keeps r in $f20 and d in $f21.
 void ccSkill::UpheavalSystem()
 {
-    sceVu0FVECTOR rr;
-    sceVu0FVECTOR pp;
-    float r;
-    float d;
-    int p;
-    ccEffect* eff;
-    ccParticleGenerator* gp;
-    int sc;
-    int s1;
-    int dmg;
-    int s;
-    int TE;
-    int TS;
-    int TC4;
-    int TC3;
-    int TC2;
-    int TC1;
     int START;
+    int TC1;
+    int TC2;
+    int TC3;
+    int TC4;
+    int TS;
+    int TE;
+    int s;
+    int dmg;
+    int s1;
+    int sc;
+
     START = 20;
-    TC1 = 35;
-    TC2 = 55;
-    TC3 = 75;
-    TC4 = 95;
+    TC1 = START + 15;
+    TC2 = TC1 + 20;
+    TC3 = TC2 + 20;
+    TC4 = TC3 + 20;
     TS = 2;
-    TE = 36;
+    TE = TS * 3 + 30;
     s = 0;
+    sc = 14;
     if (count == 0) {
         if (target && ccCheckTarget(target)) {
             effMagicAttackSign(target, param->type & 0xFC);
@@ -2800,43 +2797,52 @@ void ccSkill::UpheavalSystem()
         }
     }
     else if (count == START) {
+        sceVu0FVECTOR pp;
+        ccParticleGenerator* gp;
+
         switch (param->type & 0xFC) {
         case 4:
-            sc = 144;
+            s1 = 144;
             break;
         case 8:
-            sc = 145;
+            s1 = 145;
             break;
         case 32:
-            sc = 144;
+            s1 = 144;
             break;
         case 128:
-            sc = 146;
+            s1 = 146;
             break;
         }
         if (level >= 3) {
             m_effElm = ccUpheavalElementGenerate(this, level);
         }
-        gp = new ccParticleGenerator(&particleGeneratorTbl[sc], 0, 0, 0, 0);
+        gp = new ccParticleGenerator(&particleGeneratorTbl[s1], 0, 0, 0, 0);
         __asm__ volatile("sq $zero, 0x0(%0)" : : "r"(pp));
         pp[2] = 40.0f;
         sceVu0CopyVector(gp->offset, pp);
         sceVu0CopyVector(gp->pos, tPos);
         startParticleGenerator(gp);
     }
-    if (level > 0 && (count == TC1 || count == TC1 + 2 || count == TC1 + 4 || count == TC1 + 6)) {
-        s = (count - TC1) / TS + 1;
+    if (level > 0 && (count == TC1 || count == TC1 + TS || count == TC1 + TS + TS || count == TC1 + TS + TS + TS)) {
+        s = (count - TC1) / 2 + 1;
     }
-    if (level >= 2 && (count == TC2 || count == TC2 + 2 || count == TC2 + 4 || count == TC2 + 6)) {
-        s = (count - TC2) / TS + 5;
+    if (level >= 2 && (count == TC2 || count == TC2 + TS || count == TC2 + TS + TS || count == TC2 + TS + TS + TS)) {
+        s = (count - TC2) / 2 + 5;
     }
-    if (level >= 3 && (count == TC3 || count == TC3 + 2 || count == TC3 + 4 || count == TC3 + 6)) {
-        s = (count - TC3) / TS + 9;
+    if (level >= 3 && (count == TC3 || count == TC3 + TS || count == TC3 + TS + TS || count == TC3 + TS + TS + TS)) {
+        s = (count - TC3) / 2 + 9;
     }
-    if (level >= 4 && (count == TC4 || count == TC4 + 2 || count == TC4 + 4 || count == TC4 + 6)) {
-        s = (count - TC4) / TS + 13;
+    if (level >= 4 && (count == TC4 || count == TC4 + TS || count == TC4 + TS + TS || count == TC4 + TS + TS + TS)) {
+        s = (count - TC4) / 2 + 13;
     }
     if (level < 3 && s) {
+        ccEffect* eff;
+        int p;
+        float d;
+        float r;
+        sceVu0FVECTOR pp;
+        sceVu0FVECTOR rr;
         short pillarDegTbl[16] = { 0, -32768, 16384, -16384, 24576, -8192, 8192, -24576, -16384, 16384, 0, -32768, 8192, -24576, 24576, -8192 };
         switch (param->type & 0xFC) {
         case 4:
@@ -2878,8 +2884,8 @@ void ccSkill::UpheavalSystem()
             ((ccClump*)eff->effPtr)->SetFogSw(1);
         }
     }
-    if ((level < 3 && count == 49) || (level == 2 && count == 69)) {
-        ccSkillDamage2(creator, target, tPos, tType, acFlag, ID);
+    if ((level < 3 && count == TC1 + sc) || (level == 2 && count == TC2 + sc)) {
+        dmg = ccSkillDamage2(creator, target, tPos, tType, acFlag, ID);
         ccSeOn3DNote(56, tPos, 67);
         if (checkCameraShakeRange(tPos)) {
             cameraShake(0, 2, 10, 0);
