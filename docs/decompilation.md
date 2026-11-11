@@ -1341,6 +1341,14 @@ compound `font->ctrl |= 0x10` written out moves it 0x170 and `this->` on the thr
 preceding accesses moves it back 0x30. Compiling `GtListMenu` from source left the
 following `GtListMenuDisp`'s `SetPos` `39.0f` node on a zero byte; the same written-out
 `font->ctrl = font->ctrl | 0x10` there moves it onto a nonzero one and matches both.
+`ItemMenuDisp` declares its locals where its records place them: the item array after the
+member lookup, the key-item count block inside the bag count block, and late `n0`, `my`,
+`x` and `y`. Its skill lookup packs the item key through an inferred `ItemCode` inline,
+which evaluates the id before the shifted category as retail does. Compiled from source,
+it moves the first `39.0f` node of `ImportantItemMenuDisp` and of `ItemDrawMenuDisp`.
+`++ins` in its key-item count (-0x30) fits its own first window call and the following
+function's; `ItemDrawMenuDisp` writes its bag count's increment out as `in = in + 1`.
+`ImportantItemMenuDisp` also declares the `n0`, `my`, `x` and `y` its records list.
 
 Float constant order also depends on locals that generate no code. Deleting the unused `x`
 from `ccMenuCtrl::BreedingMenuDisp`, which retail's DWARF still lists, moved its
