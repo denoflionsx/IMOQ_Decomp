@@ -4998,11 +4998,16 @@ void ccMenuCtrl::SystemMenu()
         }
     }
 }
-#ifdef NON_MATCHING
 // Inferred accessor; the name is ours. Retail reads the whole count before narrowing it.
 static inline int PartyNum(ccParty* p)
 {
     return p->num;
+}
+
+// Inferred accessor; the name is ours.
+static inline ccSpcParam* SpcParamOf(ccSpcChar* cmnd)
+{
+    return (ccSpcParam*)cmnd->personality;
 }
 
 // The party chat menu: in town a greeting and member pick; in the field orders, strategy
@@ -5073,7 +5078,7 @@ void ccMenuCtrl::ChatMenu()
                     chatEquipStatus[i - 1] = -1;
                     cmnd = (ccSpcChar*)ccPartyManager.memberChar[i];
                     if (cmnd) {
-                        chatEquip[i - 1] = ((ccSpcParam*)cmnd->personality)->equipment;
+                        chatEquip[i - 1] = SpcParamOf(cmnd)->equipment;
                     }
                 }
             }
@@ -5112,7 +5117,7 @@ void ccMenuCtrl::ChatMenu()
                     cmnd = (ccSpcChar*)ccPartyManager.memberChar[i];
                     if (cmnd) {
                         if (y == 0) {
-                            eq = &((ccSpcParam*)cmnd->personality)->equipment;
+                            eq = &SpcParamOf(cmnd)->equipment;
                             if (chatEquip[i - 1].weapon != eq->weapon || chatEquip[i - 1].head != eq->head
                                 || chatEquip[i - 1].body != eq->body || chatEquip[i - 1].arm != eq->arm || chatEquip[i - 1].leg != eq->leg) {
                                 cmnd->ChangeEquipReport(y);
@@ -5196,7 +5201,7 @@ void ccMenuCtrl::ChatMenu()
                     cmnd = (ccSpcChar*)ccPartyManager.memberChar[i];
                     if (cmnd) {
                         if (y == 0) {
-                            eq = &((ccSpcParam*)cmnd->personality)->equipment;
+                            eq = &SpcParamOf(cmnd)->equipment;
                             if (chatEquip[i - 1].weapon != eq->weapon || chatEquip[i - 1].head != eq->head
                                 || chatEquip[i - 1].body != eq->body || chatEquip[i - 1].arm != eq->arm || chatEquip[i - 1].leg != eq->leg) {
                                 cmnd->ChangeEquipReport(y);
@@ -5305,9 +5310,6 @@ void ccMenuCtrl::ChatMenu()
         ccMsg->DispMsg(&m, 0);
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", ChatMenu__10ccMenuCtrlFv);
-#endif
 // Party command pages: skill orders, tactics (the current one highlighted) and members.
 // While a target is being picked the skill-usage page shows only its first two orders.
 void ccMenuCtrl::ChatMenuDisp()

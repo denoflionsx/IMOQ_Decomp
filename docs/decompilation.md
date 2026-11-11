@@ -1349,6 +1349,11 @@ it moves the first `39.0f` node of `ImportantItemMenuDisp` and of `ItemDrawMenuD
 `++ins` in its key-item count (-0x30) fits its own first window call and the following
 function's; `ItemDrawMenuDisp` writes its bag count's increment out as `in = in + 1`.
 `ImportantItemMenuDisp` also declares the `n0`, `my`, `x` and `y` its records list.
+`ChatMenu` reads party parameters through the inferred `SpcParamOf` accessor.
+At its initial equipment copy this keeps the array offset in `$a2` and the
+parameter pointer in `$a3`; at both change-report checks it keeps `eq` in `$a3`
+and the parameter pointer in `$t0`. Reading the personality member directly
+swaps those registers. Compiler-only and linked placeholder bodies both match.
 `TargetMenu` follows its records (function-level `i` and `tr`, `pos1` and `dist` after the
 drain checks, `m` after the area block, and a block-scoped counter in each use path) and
 compiles under `opt_lifetimes`, which colors `cmnd`'s scan webs after `sid` and `cnum`.
