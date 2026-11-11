@@ -15,8 +15,8 @@ typedef struct {
     long long id;
     int length;
     int scramble;
-    long long pts;
-    long long dts;
+    long pts;
+    long dts;
     int pos;
     int datalen;
     int startpos;
