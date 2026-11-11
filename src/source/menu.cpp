@@ -9074,8 +9074,8 @@ void ccMenuCtrl::StatusMenu()
                 }
                 else if (ml->sy < 11) {
                     // Effects are listed packed, so count the active ones up to the cursor.
-                    ccCondition* con;
                     int i;
+                    ccCondition* con;
 
                     y = ml->sy - 8 + (ml->sx - 1) * 3;
                     i = 0;
