@@ -663,6 +663,8 @@ public:
     void Main();
     void _Level3();
     void _Level4();
+    void EntryRings(int index, ccSkillParam* param, int level);
+    void EntrySmoke(int index, ccSkillParam* param, int level);
 }; /* size 0x210 */
 typedef char check_size_ccTornadeElement[sizeof(ccTornadeElement) == 0x210 ? 1 : -1];
 

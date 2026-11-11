@@ -5516,8 +5516,16 @@ void ccTornadeElement::Main()
         _Level4();
     }
 }
-#ifdef NON_MATCHING
-// Retail loads the skill parameter block before advancing m_index for the ring call.
+// Inferred inline API; the name is ours.
+inline void ccTornadeElement::EntryRings(int index, ccSkillParam* param, int level)
+{
+    effSkillTornadeRingsPos(m_tPos, m_offsets[index], param->type & 0xFC, level);
+}
+// Inferred inline API; the name is ours.
+inline void ccTornadeElement::EntrySmoke(int index, ccSkillParam* param, int level)
+{
+    effSkillTornadeSmoke(m_tPos, m_offsets[index], param->type & 0xFC, level);
+}
 // Smoke rises at three columns, rings spin up, then the tornado strikes nine times.
 void ccTornadeElement::_Level3()
 {
@@ -5580,7 +5588,7 @@ void ccTornadeElement::_Level3()
         sceVu0AddVector(p, p, m_offsets[m_index]);
         ccTransPosP2W(p, p);
         ccSeOn3D(sndcode[m_level - 1], p);
-        effSkillTornadeRingsPos(m_tPos, m_offsets[m_index++], m_skillPtr->param->type & 0xFC, 2);
+        EntryRings(m_index++, m_skillPtr->param, 2);
     }
     if (count == TC1 || count == TC2 || count == TC3 || count == TC4 || count == TC5 || count == TC6 || count == TC7 || count == TC8 || count == TC9) {
         if (ccSkillEntryCheck(m_skillPtr)) {
@@ -5600,13 +5608,8 @@ void ccTornadeElement::_Level3()
         cameraShake(2, 2, 20, 2);
     }
 }
-#else
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7533);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7534);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit7559);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", _Level3__16ccTornadeElementFv);
-#endif
 #ifdef NON_MATCHING
+// Only the registers holding creator and START_2[3] are swapped.
 // Like _Level3 with a fourth smoke column; only the last column spawns a ring, and the final rings play louder.
 void ccTornadeElement::_Level4()
 {
@@ -5650,7 +5653,7 @@ void ccTornadeElement::_Level4()
     if (index == 3) {
         float p[4];
 
-        effSkillTornadeSmoke(m_tPos, m_offsets[index], m_skillPtr->param->type & 0xFC, 3);
+        EntrySmoke(index, m_skillPtr->param, 3);
         sceVu0AddVector(p, tPos, m_offsets[m_index]);
         effSummonRingElement(p, m_dirc, 0xC3);
     }
@@ -5679,7 +5682,7 @@ void ccTornadeElement::_Level4()
         sceVu0AddVector(p, p, m_offsets[m_index]);
         ccTransPosP2W(p, p);
         ccSeOn3D(sndcode[level - 1], p);
-        effSkillTornadeRingsPos(m_tPos, m_offsets[m_index++], m_skillPtr->param->type & 0xFC, level);
+        EntryRings(m_index++, m_skillPtr->param, level);
     }
     if (count == TC1 || count == TC2 || count == TC3 || count == TC4 || count == TC5 || count == TC6 || count == TC7 || count == TC8 || count == TC9) {
         if (ccSkillEntryCheck(m_skillPtr)) {
