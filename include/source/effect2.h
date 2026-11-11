@@ -451,6 +451,7 @@ public:
     /* 0x19C */ float m_fadeSpd;
     /* 0x1A0 */ float m_fadeLimit;
 
+    ccMagicCircleElement(int attr);
     // Fades toward limit over the given number of frames. The name is ours.
     void FadeOut(float limit, float frames)
     {
