@@ -277,8 +277,52 @@ void ccConvergenceElement::MoveSE(float* pos)
         }
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", ShockSE__20ccConvergenceElementFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Shock3__20ccConvergenceElementFPf);
+void ccConvergenceElement::ShockSE()
+{
+    float pos[4];
+
+    sceVu0CopyVector(pos, m_tPos);
+    switch (m_attr) {
+    case 0x8:
+        if (m_level == 3) {
+            if (!m_shockSEOne) {
+                m_shockSEOne = 1;
+                ccSeOn3DNote(0x42, pos, 0x30);
+                ccSeOn3D(0x23, pos);
+                ccSeOn3DNote(0x38, pos, 0x48);
+            }
+        }
+        else {
+            ccSeOn3D(0x41, pos);
+        }
+        break;
+    case 0x80:
+        ccSeOn3DNote(0xAA, m_tPos, 0x34);
+        break;
+    default:
+        effSkillBreakSE(pos, m_attr);
+        break;
+    }
+}
+void ccConvergenceElement::Shock3(float* _pos)
+{
+    float v;
+    float r[4];
+
+    ClearVector(r);
+    r[0] = DEG2RAD(-0x4000);
+    r[2] = ccRandF(3.1415927f);
+    v = 45.0f;
+    switch (m_attr & 0xFC) {
+    case 0x8:
+        effRadiateSomething2(_pos, r, v, m_attr & 0xFC, m_level * 5 / 2);
+        break;
+    case 0x10:
+        effSmokeRock(_pos, r, v, 0, 1, 0);
+        effRadiateSomething2(_pos, r, v, m_attr, 1);
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Shock4__20ccConvergenceElementFPf);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__22ccSummonsSystemElementFP7ccSkillii);
 ccSummonsSystemElement::~ccSummonsSystemElement()
