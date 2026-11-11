@@ -3520,12 +3520,11 @@ void ccMenuCtrl::OpenMenu(int t)
     menuWindowPr->InitCursol(0);
 }
 // Opens menu t without the window animation, freezing the scene when not already still.
-// ccThMenu calls it out of line, although -inline auto would expand it.
-#pragma dont_inline on
 void ccMenuCtrl::OpenMenuNWD(int t)
 {
     openReqNum = -1;
-    menu = menuNext = t;
+    menuNext = t;
+    menu = t;
     menuList[menu].prev = -1;
     panelStatus = 3;
     proccess = 0;
@@ -3539,7 +3538,6 @@ void ccMenuCtrl::OpenMenuNWD(int t)
     menuWindow->InitCursol(0);
     menuWindowPr->InitCursol(0);
 }
-#pragma dont_inline reset
 void ccMenuCtrl::CloseMenu()
 {
     menuNext = -1;
