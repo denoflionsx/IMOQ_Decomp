@@ -4017,8 +4017,10 @@ and remaining party-mask readers are inferred counterparts; their names are
 ours. The inferred `TargetTypeOf`, `OperateExceptOf`, and `ItemAmountOf` readers
 promote script fields without adding named caches. The root `i` first holds the
 phase and is reused by the point, target, active-object, and item scans; only the
-marker and party scans retain separate indices. All 78 local names and their
-declaration order agree with the retail records.
+marker and party scans retain separate indices. Point and position scans use
+inferred indexed record accessors, following the matched entry manager; their
+returned pointer aliases retain the retail local debug locations. All 78 local
+names and their declaration order agree with the retail records.
 Its distance comparison cases appear in order zero, two, one. The second case
 uses `!(bounds < dist)`, preserving the native unordered result. Important-item
 presence leaves the condition case directly, and `ccCheckActiveObject() == 0`
@@ -4118,12 +4120,6 @@ change value. Marker searches retain their recorded `ccEvPos* ep`. Movement and
 rotation commands use the recorded `tch`, `pos`, `post`, `rot`, `td`, and `dirc`
 locals.
 
-Comparing the executor's generated debug records with retail accounts for its
-fixed stack objects. The first message object and subsequent arrays sit `0x20`
-bytes earlier in the draft, while the saved-register area and `fset` slot agree.
-The frame difference begins in the allocation area before those fixed objects;
-spill allocation and inline lifetimes still require investigation.
-
 The executor's virus command uses `ccEvVirus`, and its last-town command uses
 `ccEvTown`; both records contain the native single short. The sound-control
 pointer retains its recorded `snd` name. Status arithmetic, fades, dungeon
@@ -4176,9 +4172,14 @@ record reader, whose name is ours. It binds the message record before loading
 its string pointer, and retains the empty-line handling from matched `useitem`
 code.
 
-The executor's fixed vector and message-record sizes agree with retail. The
-remaining stack-offset difference begins among scalar and temporary slots before
-those records; their spill lifetimes remain unresolved.
+The executor's fixed vector and message-record sizes agree with retail. In both
+info-message commands, the first line's pointer occupies a four-byte spill slot
+in retail, while the second line reserves sixteen bytes and the third stays in
+a saved register. The draft reserves sixteen bytes for each of the first two
+lines. Alignment absorbs one of these size differences; subsequent slot
+allocation shifts the following scalar and fixed objects, leaving the draft
+frame sixteen bytes larger. Recover the line pointers' inline lifetimes and
+backing objects before changing any fixed object's layout.
 
 The executor shares the event thread's inferred state-clearing helpers and the
 matched boss-effect `FlashScreen` helper. Flash calls use the existing default
