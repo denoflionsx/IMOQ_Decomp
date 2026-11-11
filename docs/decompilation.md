@@ -3093,10 +3093,18 @@ reference and pointer parameters, shifts, sums) is shared in a saved register,
 in the unit and in a stand-alone model. All of retail's sharing sits in
 caller-saved registers ahead of the first call.
 
-`WORLD::Init`'s two `SetFog` calls are not an arena case: forcing the bytes of
-their `0.0f` nodes changes nothing. Retail loads the table's row pointer, sets
-up `0.0f` and then adds the row index, so the element address is formed inside
-the call's argument evaluation; the draft forms the whole address first.
+`WORLD::Init`'s two `SetFog` calls take their order from one byte. Each passes
+`0.0f` between table loads, and the optimizer replaces both constants with
+clones of the function's first `0.0f`, the one in `ofs_x = 0.0f`; forcing that
+node's byte makes the function exact, while the calls' own nodes do nothing.
+With the byte set, `0.0f` is loaded before the row index is added to the row
+pointer. The node's position depends on the statements parsed ahead of it:
+a `this->` on a member moves it 0x10 lower and each link of a chained
+assignment 0x60 lower. `mountNum = KeyObjNum = dungeonNum = 0;` stores in
+retail's order and lands the node on a set byte in both the compiler-only and
+placeholder objects. The function's initializer images (`rot`, `pos`, the
+aurora name table and its six strings) are emitted by the compiler in place
+of their fallbacks.
 
 `MakeRealMap`'s records give `k` register 2 with the inner counter and the
 first exit-bit read sharing `$t2`, after `door`, `roomsize` and the row
@@ -4191,8 +4199,8 @@ changes nothing.
 
 ### Party AI chat routines
 
-`source/personal.cpp` retains guarded drafts for `CheckFrontObstacleF` and
-`SelectAttackSkill`. In the recovered chat routines, `ChatMessageAttackTarget`
+`source/personal.cpp` retains a guarded draft for `CheckFrontObstacleF`.
+In the recovered chat routines, `ChatMessageAttackTarget`
 counts an enemy's skills of one type through a file-local inline that takes the
 character and downcasts inside. The enemy pointer and the loaded type are locals
 of that helper and `i` is declared before `n`: retail colors the count and the
@@ -4214,6 +4222,12 @@ accessor: `TypeOf(tp)` makes the type load an inline temporary, which is
 simplified ahead of the target pointer; the pointer then drops below the
 register limit in the first pass and `this` is colored before it. The accessor
 names are ours and follow the matched siblings' `TypeOf` and `MaxHPOf`.
+
+`SelectAttackSkill` keeps four ranked candidates in scratchpad memory, with
+`max` as the capacity. Its two damage/SP comparisons use the recorded block
+locals `dmm` and `spm` and branch back to their insertion paths. An inferred
+maximum-SP accessor preserves the independent budget calculations. The item
+path retains retail's index choices and byte-sized `firstTime` test.
 
 `CheckFrontObstacleF`'s draft matches the retail instruction stream except for
 the order of the two 64-bit argument loads at three of its six
