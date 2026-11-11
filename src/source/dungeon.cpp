@@ -6535,8 +6535,6 @@ INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7309_6F9C28);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7310);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/dungeon", lit7311);
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/dungeon", lit7095);
-#ifdef NON_MATCHING
 void DUNGEON::SetDoor(int lvl, int idx)
 {
     int i;
@@ -6709,9 +6707,6 @@ void DUNGEON::SetDoor(int lvl, int idx)
         }
     }
 }
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/dungeon", SetDoor__7DUNGEONFii);
-#endif
 
 void DUNGEON::CloseDoor2(int, int)
 {
