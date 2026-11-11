@@ -4413,6 +4413,12 @@ void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
 }
 
 #ifdef NON_MATCHING
+// Inferred inline accessor; the name is ours. It leaves k without a register of its own, as retail records it.
+static inline int RoomSizeOf(ROOMDATA* r)
+{
+    return r->size;
+}
+
 // opt_lifetimes splits the loop and exit-bit uses of k from its first use, the room size; retail colors them late.
 // Retail still keeps the first exit-bit read in the loop counter register.
 #pragma opt_lifetimes on
@@ -4426,7 +4432,7 @@ void DUNGEON::MakeRealMap()
 
     for (i = 0; i < 150; i++) {
         if (roomdata[i].floor == level) {
-            k = roomdata[i].size;
+            k = RoomSizeOf(&roomdata[i]);
             switch (k) {
             case 0:
                 door = 1;
