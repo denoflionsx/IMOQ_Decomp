@@ -9,7 +9,9 @@
 */
 
 #include "eekernel.h"
+#include "include_asm.h"
 
+#ifdef NON_MATCHING
 int DIntr(void)
 {
     int status;
@@ -32,6 +34,10 @@ int DIntr(void)
     }
     return enabled;
 }
+
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/DIntr", DIntr);
+#endif
 
 int EIntr(void)
 {

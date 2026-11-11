@@ -116,7 +116,7 @@ segments:
   - [0x21858, asm, sdk/sceSifResetIop]
   - [0x21b08, c, sdk/SetTLBHandler]
   - [0x22040, hasm, sdk/_kTLBException]
-  - [0x223a0, asm, sdk/DIntr]
+  - [0x223a0, c, sdk/DIntr]
   - [0x22400, c, sdk/supplement_crt0]
   - [0x22540, c, sdk/setup]
   - [0x226c0, c, sdk/TerminateLibrary]
