@@ -76,7 +76,7 @@ def apply(config, args):
     if args.diff_obj:
         object_paths(args, config['mapfile'])
         # -D preserves symbol filtering across MWCC's repeated .text sections; -d clears it.
-        config['objdump_flags'] = [f'--disassemble={args.start}']
+        config['objdump_flags'] = [f'--disassemble={args.start}', '-j', f'.text.{args.start}']
         config['disassemble_all'] = True
     elif args.start and (args.start[0].isalpha() or args.start[0] == '_') and not args.file:
         found = find_symbol(config['mapfile'], args.start)

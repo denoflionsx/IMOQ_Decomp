@@ -1077,7 +1077,7 @@ path before attributing an argument-order mismatch to stale bytes.
 
 `ccEnemyD::exclusive` is a small reproduction of the difference between raw
 and placeholder compilation. With stock 3.0.1, the normal runtime-helper
-context and the guarded movement methods, tracing `0x4694EB` gives these
+context and the movement drafts excluded, tracing `0x4694EB` gives these
 `hascall` bytes. The negative destination is parsed as positive `50.0f`
 under a unary minus; inspect that node, not a nonexistent negative literal.
 
@@ -1100,10 +1100,24 @@ Writing the destinations as `-50` and `float(0)` produces a raw-only match.
 An explicit outer `default: break` can instead produce a placeholder-only
 match. A bounded check of member qualifications, explicit pointer comparisons,
 switch defaults and numeric conversions found no form matching both. Neither
-one-sided result is source progress. Keep the fallback, retain the diagnostic
-objects outside the link, restore the source and rebuild both ordinary objects
-before checking image hashes. The debugger-modified objects cannot establish
-a production match.
+one-sided result is source progress. Retain diagnostic objects outside the link
+and rebuild ordinary objects before checking image hashes. Debugger-modified
+objects cannot establish a production match.
+
+Compiling the genuine `moveED` and `moveEDD` drafts before `exclusive` resolves
+both call orders with the unmodified compiler. The enemyD profile enables those
+drafts with `NON_MATCHING`; the layout selects only the seven verified native
+functions and keeps both movement routines and their jump tables in standalone
+assembly objects. The adapter drops the unselected native definitions and their
+private tables. Only `exclusive` gains source credit, 216 bytes; no movement code
+is credited and the unit remains partial.
+
+Text groups separated by another object use named function sections in the link
+copy, allowing native code before and after an assembly fallback. Adjacent groups
+retain the existing whole-object ordering, including required inline definitions.
+Comparison objects keep their original metadata. Standalone fallback alignment
+comes from the retail function's metadata or its address alignment, like other
+assembly inputs; no instruction or compiler bytes are changed.
 
 Output that depends on stale arena bytes can also depend on the checkout path. At
 one commit, with identical command lines and environment, `ccBoss08::OnThinkMagic`'s

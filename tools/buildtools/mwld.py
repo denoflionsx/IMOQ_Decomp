@@ -100,7 +100,7 @@ def stage(manifest, directory):
 def write_maps(xmap, elf_path, manifest, out):
     """Combine xMAP input ranges and ELF symbols into GNU-style maps for the diff tools."""
     owner = {obj['name']: obj for obj in manifest['objects']}
-    pattern = re.compile(r'^  ([0-9A-F]{8}) ([0-9A-F]{8}) (\.\w+)\s+.+?\t\((\S+)\)$')
+    pattern = re.compile(r'^  ([0-9A-F]{8}) ([0-9A-F]{8}) (\.[\w.]+)\s+.+?\t\((\S+)\)$')
     runs = {target: [] for target in manifest['targets']}
     current = None
     for line in xmap.read_text(errors='replace').splitlines():
@@ -112,6 +112,8 @@ def write_maps(xmap, elf_path, manifest, out):
         if not m or m.group(4) not in owner or current is None:
             continue
         address, size, section, staged = int(m.group(1), 16), int(m.group(2), 16), m.group(3), m.group(4)
+        if section.startswith('.text.'):
+            section = '.text'
         obj = owner[staged]
         run = runs[current]
         if not run or run[-1]['key'] != (staged, section):
