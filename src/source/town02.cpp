@@ -174,7 +174,8 @@ LIGHT_INFO town02Light[6] = {
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town02", lit988_5D4E50);
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/town02", lit989_5D4E60);
 #ifdef NON_MATCHING
-// The map SetFrame copy of sx and the cc3d load are scheduled differently (float arena state).
+// Exact when five float-constant call bytes are forced (340.0f and the second 1.0f; the fog call's last three).
+// At the call sites those nodes read zeroed arena, and no ordinary spelling moves them onto fitting garbage.
 extern "C" void ChangeTex__7ccModelFP10ccTexChunkP10ccTexChunk(ccModel* m, ccTexChunk* t, ccTexChunk* c);
 extern "C" void Duplicate__5ccObjFUi(ccObj* o, unsigned int dup);
 
@@ -183,12 +184,6 @@ inline void ChangeTexOf(ccObj* o, ccTexChunk* t, ccTexChunk* c)
     if (o->model) {
         ChangeTex__7ccModelFP10ccTexChunkP10ccTexChunk(o->model, t, c);
     }
-}
-
-// Inferred inline API; the name is ours. The town fog range and density.
-static inline void SetFogOf(ccDrawEnv* e, unsigned int c)
-{
-    e->SetFog(1500.0f, 10000.0f, 0.0f, 75.0f, c);
 }
 
 ROOTTOWN02::ROOTTOWN02()
@@ -224,7 +219,7 @@ ROOTTOWN02::ROOTTOWN02()
     g = 0xC0;
     b = 0xF0;
     fogcolor = r | (g << 8) | (b << 16);
-    SetFogOf(cc3d, fogcolor);
+    cc3d->SetFog(1500.0f, 10000.0f, 0.0f, 75.0f, fogcolor);
     SetBgColor(ccSys, fogcolor);
     for (i = 0; i < 50; i++) {
         modelArray[i] = 0;

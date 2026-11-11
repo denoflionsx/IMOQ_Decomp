@@ -3695,6 +3695,20 @@ One reachable shift fitted, -0xd0: both assignments written inside their
 conditions and the first wait loop testing `== 0`. The second loop keeps `!`;
 with both changed the nodes land 0x30 further and the order is wrong again.
 
+The same procedure shows two other drafts to be blocked rather than wrong.
+`effPhysicalSkillHitShockWave` is exact with forced bytes. Its five
+`(30.0f, x)` pairs need the nodes 0xb8 or 0x108 further on, while the neutral
+spellings found move them by multiples of 0x10 (`*sp` for `sp[0]`, -0x90,
+corrects one of the two wrong pairs). The spellings of the preceding function
+do not change the bytes. The `ROOTTOWN02` constructor is exact with five
+forced bytes once the fog call is written at the call site as towns 1 and 3
+have it; a helper taking the environment loads `cc3d` before the constants
+under any bytes. The frame needs the `340.0f` and second `1.0f` nodes nonzero
+and the fog call its last three. At the call sites both groups lie past the
+dense start of the arena and read zeros; the nearest fitting frame position
+is 0x280 earlier, and `this->` (-0x20 each here) and the `ccLayer::SetFrame`
+form (+0x48) do not reach it.
+
 `DelAreaCode` tests each entry through the array and takes `ent` only inside
 the match block. The optimizer does not unify an explicitly taken address with
 the address of a member access, and a pointer assigned and used within one
