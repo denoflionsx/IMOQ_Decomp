@@ -852,8 +852,12 @@ lost:
                 }
                 if (targetPtr->base->type & 0xE0) {
                     ChangeMode(3, 0);
-                    tt = targetPtr;
-                    ccAISysMsgSendP(0x10008, -1, sysMsg.id, sysMsg.id, 0, 0, ccSkillDamageValue(bp, tt, chatCmdSkill), tt);
+                    {
+                        int id = sysMsg.id;
+
+                        tt = targetPtr;
+                        ccAISysMsgSendP(0x10008, -1, id, id, 0, 0, ccSkillDamageValue(bp, tt, chatCmdSkill), tt);
+                    }
                 }
                 else {
                     ChangeMode(3, 0);
