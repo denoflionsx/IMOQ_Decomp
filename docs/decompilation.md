@@ -1038,7 +1038,8 @@ only at the top and after the list loop, `x` is colored after `y` and lands in
 Left: the first list loop's `&msg[i]` temporary, an IroCSE temporary, is pushed
 in the same final scan as `this`, `x`, `y` and `i`, in index order; retail has it
 above `x` and `y` (`s1`), ours below (`s3`), which then also gives `y` `s1`.
-Inline handovers always index above IroCSE temporaries. Element accessors for
+Inline handovers always index above IroCSE temporaries. Range splitting (`opt_lifetimes on`) is not
+retail's mechanism either: it changes the length and takes `i` out of `s0`. Element accessors for
 `msg[]`, reference-output origin helpers and title helpers change the code, and
 `y + i * 20` rows are not strength-reduced to retail's form. `Disp04`'s nested
 block declares `wordparam` before `id`. Its empty five-digit SP test leaves a
@@ -3089,6 +3090,13 @@ retail does. What it does not reproduce is retail recomputing `subx * 2` and
 reference and pointer parameters, shifts, sums) is shared in a saved register,
 in the unit and in a stand-alone model. All of retail's sharing sits in
 caller-saved registers ahead of the first call.
+Binding `subx` and `suby` to reference or pointer parameters of a conversion
+inline does not make the calls kill their expressions, and no single
+optimizer pragma (common subexpressions, propagation, dead assignments,
+lifetimes, loop invariants, strength reduction, levels 1 to 4, size, dead
+code, peephole) gives retail's mix. With the optimizer off, `*(xpos + 1)`,
+pair and wrap inlines taking `int*`, and a reference setter all fold to
+frame-relative stores, so the element addresses never reach a register.
 
 `WORLD::Init`'s two `SetFog` calls take their order from one byte. Each passes
 `0.0f` between table loads, and the optimizer replaces both constants with
