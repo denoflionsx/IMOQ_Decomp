@@ -16452,6 +16452,8 @@ void ccMenuCtrl::TradeMenuDisp()
     ccItemList* il;
     char str[177];
     int i;
+    float x;
+    float y;
     int isn;
     short is[40];
     ccItemList* isil;
@@ -16459,7 +16461,6 @@ void ccMenuCtrl::TradeMenuDisp()
     int tsn;
     short ts[16];
     ccItemList* tsil;
-    int my;
 
     font->SetType(1);
     font->ctrl |= 0x10;
@@ -16480,8 +16481,8 @@ void ccMenuCtrl::TradeMenuDisp()
     tsn = 0;
     if (cmndTargetPrev) {
         {
-            int id;
             ccCharBaseParam* base;
+            int id;
 
             base = cmndTargetPrev->base;
             if (base->type & 4) {
@@ -16569,12 +16570,9 @@ void ccMenuCtrl::TradeMenuDisp()
         if (drainItem[0] >= 0) {
             settingKanji[0]->SetPos(38.0f, 64.0f);
             settingKanji[0]->MakePacket(4, 1);
-            {
-                float x = 24.0f;
-                float y = 24.0f;
-
-                font->SetPos((int)x + 140, (int)y + 40);
-            }
+            x = 24.0f;
+            y = 24.0f;
+            font->SetPos((int)x + 140, (int)y + 40);
             font->MakeNum(0, 2, temp[0]);
         }
         if (exceptionDisp < 3) {
@@ -16613,12 +16611,9 @@ void ccMenuCtrl::TradeMenuDisp()
             }
             settingKanji[0]->SetPos(320.0f, 64.0f);
             settingKanji[0]->MakePacket(5, 1);
-            {
-                float x = 306.0f;
-                float y = 24.0f;
-
-                font->SetPos((int)x + 140, (int)y + 40);
-            }
+            x = 306.0f;
+            y = 24.0f;
+            font->SetPos((int)x + 140, (int)y + 40);
             font->MakeNum(0, 2, temp[1]);
         }
         if (drainItem[2] >= 0) {
@@ -16637,12 +16632,9 @@ void ccMenuCtrl::TradeMenuDisp()
             }
             settingKanji[0]->SetPos(320.0f, 82.0f);
             settingKanji[0]->MakePacket(6, 1);
-            {
-                float x = 306.0f;
-                float y = 24.0f;
-
-                font->SetPos((int)x + 140, (int)y + 58);
-            }
+            x = 306.0f;
+            y = 24.0f;
+            font->SetPos((int)x + 140, (int)y + 58);
             font->MakeNum(0, 2, temp[2]);
         }
         if (drainItem[3] >= 0) {
@@ -16661,12 +16653,9 @@ void ccMenuCtrl::TradeMenuDisp()
             }
             settingKanji[0]->SetPos(320.0f, 100.0f);
             settingKanji[0]->MakePacket(7, 1);
-            {
-                float x = 306.0f;
-                float y = 24.0f;
-
-                font->SetPos((int)x + 140, (int)y + 76);
-            }
+            x = 306.0f;
+            y = 24.0f;
+            font->SetPos((int)x + 140, (int)y + 76);
             font->MakeNum(0, 2, temp[3]);
         }
         settingKanji[0]->SetColor(7);
@@ -16684,7 +16673,9 @@ void ccMenuCtrl::TradeMenuDisp()
             menuWindow->SetPos(278.0f, 128.0f);
             menuWindow->DispSquareSB(12, 8, temp[7], isn, 0, 0);
         }
-        my = 0;
+        int pr0;
+
+        pr0 = 0;
         if (tf) {
             int n;
             int j;
@@ -16703,14 +16694,14 @@ void ccMenuCtrl::TradeMenuDisp()
                         id = drainItem[j + 1] & 0xFFFF;
                         if (ca == il[i].category && id == il[i].id && il[i].num <= temp[j + 1]) {
                             n++;
-                            my++;
+                            pr0++;
                             break;
                         }
                     }
                 }
             }
             if (n >= 3) {
-                my = 4;
+                pr0 = 4;
             }
         }
         else {
@@ -16721,15 +16712,15 @@ void ccMenuCtrl::TradeMenuDisp()
             int pr1;
             int pr2;
             int pr3;
+            ccCharBaseParam* base;
             int fs;
             int id;
-            ccCharBaseParam* base;
 
             rate0 = 10;
             rate1 = 10;
             rate2 = 10;
             rate3 = 10;
-            my = temp[0] * ccGetItemPrice(drainItem[0] >> 16, drainItem[0] & 0xFFFF);
+            pr0 = temp[0] * ccGetItemPrice(drainItem[0] >> 16, drainItem[0] & 0xFFFF);
             pr1 = 0;
             pr2 = 0;
             pr3 = 0;
@@ -16781,17 +16772,17 @@ void ccMenuCtrl::TradeMenuDisp()
                     rate3 = ccGetItemTradeRate(npcTradeRateTbl[id], drainItem[3] >> 16, drainItem[3] & 0xFFFF);
                 }
             }
-            my *= rate0;
+            pr0 *= rate0;
             pr1 *= rate1;
             pr2 *= rate2;
-            if (my) {
-                my = (pr3 * rate3 + (pr1 + pr2)) * 4 / my;
-                if (my > 4) {
-                    my = 4;
+            if (pr0) {
+                pr0 = (pr3 * rate3 + (pr1 + pr2)) * 4 / pr0;
+                if (pr0 > 4) {
+                    pr0 = 4;
                 }
             }
         }
-        if (exceptionDisp == 3 || my == 4) {
+        if (exceptionDisp == 3 || pr0 == 4) {
             menuWindow->SetColor(7);
             settingKanji[0]->SetColor(7);
         }
@@ -16805,7 +16796,7 @@ void ccMenuCtrl::TradeMenuDisp()
         menuWindow->DispSquare(4, 2, 0);
         settingKanji[0]->SetPos(228.0f, 72.0f);
         settingKanji[0]->MakePacket(1, 1);
-        switch (my) {
+        switch (pr0) {
         case 0:
             settingKanji[0]->SetColor(0);
             settingKanji[0]->SetAlpha(alpha);
@@ -16859,6 +16850,8 @@ void ccMenuCtrl::TradeMenuDisp()
             settingKanji[0]->MakePacket(0, 1);
             break;
         }
+        int my;
+
         if (exceptionDisp < 3) {
             font->SetType(1);
             font->ctrl |= 0x10;
@@ -16897,12 +16890,9 @@ void ccMenuCtrl::TradeMenuDisp()
                         itemIcon->SetPos(36.0f, 144.0f + my * 20 - 2.0f);
                         itemIcon->MakePacket(ccGetItemIcon(il), 1);
                         font->SetAlpha(alpha);
-                        {
-                            float x = 24.0f;
-                            float y = 144.0f;
-
-                            font->SetPos((int)x + 150, (int)y + my * 20);
-                        }
+                        x = 24.0f;
+                        y = 144.0f;
+                        font->SetPos((int)x + 150, (int)y + my * 20);
                         if (drainItem[0] == ((il->category << 16) | (unsigned short)il->id)) {
                             font->MakeNum(0, 2, il->num - temp[0]);
                         }
@@ -16952,12 +16942,9 @@ void ccMenuCtrl::TradeMenuDisp()
                         itemIcon->SetPos(290.0f, 144.0f + my * 20 - 2.0f);
                         itemIcon->MakePacket(ccGetItemIcon(il), 1);
                         font->SetAlpha(alpha);
-                        {
-                            float x = 278.0f;
-                            float y = 144.0f;
-
-                            font->SetPos((int)x + 150, (int)y + my * 20);
-                        }
+                        x = 278.0f;
+                        y = 144.0f;
+                        font->SetPos((int)x + 150, (int)y + my * 20);
                         id = (il->category << 16) | (unsigned short)il->id;
                         if (drainItem[1] == id) {
                             in = il->num - temp[1];
