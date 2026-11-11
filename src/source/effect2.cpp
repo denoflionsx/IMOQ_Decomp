@@ -2074,12 +2074,87 @@ void ccThunderSummonsElement::Main()
     }
     }
 }
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__20ccDarkSummonsElementFP7ccSkilli);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__Q220ccDarkSummonsElement6BALL_TFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__Q220ccDarkSummonsElement6BALL_TFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__Q220ccDarkSummonsElement9ELEMENT_TFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__Q220ccDarkSummonsElement9ELEMENT_TFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__20ccDarkSummonsElementFv);
+// Level 3 prepares 32 bats; level 4 prepares four dark balls. Both start under a large dark ball.
+ccDarkSummonsElement::ccDarkSummonsElement(ccSkill* skillPtr, int level)
+{
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    float tpos[4];
+    float tposP[4];
+    float pos[4];
+    float posP[4];
+
+    sceVu0CopyVector(tpos, skillPtr->tPos);
+    ccTransPosW2P(tposP, tpos);
+    m_skillPtr = skillPtr;
+    m_target = skillPtr->target;
+    m_level = level;
+    sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
+    sceVu0CopyVector(posP, tposP);
+    posP[2] += 580.0f;
+    ccTransPosP2W(pos, posP);
+    sceVu0CopyVector(m_pos, pos);
+    sceVu0CopyVector(m_sp, pos);
+    sceVu0CopyVector(m_ep, tpos);
+    m_darkBall = new ccDarkBallElement;
+    m_darkBall->SetScale(50.0f);
+    sceVu0CopyVector(m_darkBall->m_pos, pos);
+    m_ballTbl = 0;
+    m_elements = 0;
+    switch (level) {
+    case 3: {
+        ELEMENT_T* elements;
+
+        m_elements = new ELEMENT_T[32];
+        elements = m_elements;
+        for (int i = 0; i < 32; i++) {
+            elements[i].elm.SetScale(2.0f);
+            elements[i].status = 0;
+        }
+        break;
+    }
+    case 4: {
+        BALL_T* ball;
+
+        m_ballTbl = new BALL_T[4];
+        ball = m_ballTbl;
+        for (int i = 0; i < 4; i++) {
+            ball[i].elm.Init(m_pos, 8);
+            if (ball[i].elm.m_gpBall) {
+                ball[i].elm.m_gpBall->pauseFlag = 1;
+            }
+            ball[i].status = 0;
+            ball[i].splineTime = 0.0f;
+            ball[i].addTime = 0.04f + ccRandF(0.01f);
+            ball[i].timeMode = 0;
+            sceVu0CopyVector(ball->spP, posP);
+            sceVu0CopyVector(ball->epP, posP);
+        }
+        break;
+    }
+    }
+    int ringNum = 16;
+    for (int i = 0; i < ringNum; i++) {
+        float dirc[4];
+
+        ClearVector(dirc);
+        dirc[1] = ccRandF(3.1415927f);
+        dirc[2] = ccRandF(3.1415927f);
+        effSummonRingElement(m_pos, dirc, 0xA5);
+    }
+    m_batGenerateSE = 0;
+    m_batShockSE = 0;
+    m_smokeGenerateSEOne = 0;
+}
+ccDarkSummonsElement::~ccDarkSummonsElement()
+{
+    delete m_darkBall;
+    if (m_ballTbl) {
+        delete[] m_ballTbl;
+    }
+    if (m_elements) {
+        delete[] m_elements;
+    }
+}
 // Inferred inline API; the name is ours. Gives d the sign of v.
 static inline float SignOf(float v, float d)
 {

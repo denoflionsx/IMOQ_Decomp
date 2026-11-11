@@ -286,6 +286,10 @@ public:
     /* 0x190 */ ccParticleGenerator* m_gpBall;
     /* 0x194 */ ccClump* m_cmpBall;
 
+    ccLightBallElement()
+    {
+        m_gpBall = 0;
+    }
     ~ccLightBallElement();
     void Init(float* pos, short attr);
 
