@@ -2255,11 +2255,14 @@ polls MADR against the requested limit. Pause retains the DMA-enable
 register sequence and returns the previous full CHCR; restart reports
 its previous start bit.
 
-EE GCC 2.9 with the 2.96 assembler reproduces nine functions exactly:
-byte clearing, channel lookup, reset/debug, environment put/get, stall
-address access, pause, and restart. The eight transfer/polling functions
-still differ in local timeout-bitfield allocation and store scheduling,
-as well as the diagnostic relocation name. m2c's analysis copy combines
+EE GCC 2.9 with the 2.96 assembler reproduces all seventeen functions.
+The timeout helper keeps separate current and updated CHCR copies: it
+clears the updated start bit, copies that value back for the loop test,
+and publishes the updated word. Keeping that shared operation inline
+also restores sync's countdown/channel allocation. The SDK header's
+`setCHCR` comma expression updates MOD, DIR, and STR on the channel
+lvalue itself; replacing it with three statements or a separate local
+copy changes transfer-count store scheduling. m2c's analysis copy combines
 unsupported unaligned doubleword pairs for typing; the C environment
 assignments reproduce the original LDL/LDR and SDL/SDR pairs themselves.
 
@@ -2268,8 +2271,8 @@ four and two trailing alignment bytes respectively supplied by the next
 section. Channel/debug/current-environment globals and private lookup
 arrays/library info retain their original scope. The disassembler's
 `D_FFFFFF` is the countdown's immediate `0x00FFFFFF`, not a pointer; symbol
-metadata now ignores that false address. All text and data remain
-assembly-linked, with no linked source credit for the draft.
+metadata ignores that false address. Text, writable data, and the private
+diagnostic pool are compiler-owned, with no assembly fallbacks.
 
 `sdk/__sfvwrite.c` restores newlib's vector stream writer from typed m2c
 and the [newlib 1.9 implementation](https://github.com/mirror/newlib-cygwin/blob/newlib-1_9_0/newlib/libc/stdio/fvwrite.c).
