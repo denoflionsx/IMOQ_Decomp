@@ -1,4 +1,3 @@
-#include "include_asm.h"
 #include "system/libcc3d.h"
 #include "system/libcc3d_tex.h"
 #include "system/sysdl.h"
@@ -576,7 +575,7 @@ void ccBufferSampling::Init()
     color = 0x80808080;
     page = 0;
     blend = 0;
-    clamp = 5;
+    *(unsigned long*)&clamp = 5;
     texuse = 0;
     tw = 7;
     th = 7;
@@ -589,8 +588,6 @@ static inline void ClearViewVector(float* v)
     __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v));
 }
 
-// The default frame; the view is put on the view list. Defined ahead of its use in
-// ccLayer::Init; its position sets MWCC float-argument order for the SetFrame call.
 inline ccView::ccView()
 {
     ClearViewVector(clipMin);
@@ -614,14 +611,14 @@ inline ccView::ccView()
     fcy = 0.0f;
     zmin = 1.0f;
     zmax = 268435456.0f;
-    this->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+    SetFrame(0.0f, 0.0f, 512.0f, 384.0f);
     next = root;
     root = this;
 }
 
 void ccBufferSampling::SetReflex(float scale, float r, unsigned int abgr)
 {
-    clamp = 5;
+    *(unsigned long*)&clamp = 5;
     z = 0.0f;
     page = 1;
     sx = sy = scale;
@@ -634,7 +631,7 @@ void ccBufferSampling::SetReflex(float scale, float r, unsigned int abgr)
 
 void ccBufferSampling::SetShade(int blockSize, float zpos, unsigned int abgr)
 {
-    clamp = 0xF | ((long)(0x400 - blockSize) << 4) | ((long)(blockSize >> 1) << 14) | ((long)(0x400 - blockSize) << 24) | ((long)(blockSize >> 1) << 34);
+    *(unsigned long*)&clamp = 0xF | ((long)(0x400 - blockSize) << 4) | ((long)(blockSize >> 1) << 14) | ((long)(0x400 - blockSize) << 24) | ((long)(blockSize >> 1) << 34);
     z = zpos;
     page = 0;
     sx = sy = 1.0f;
@@ -648,7 +645,7 @@ void ccBufferSampling::SetShade(int blockSize, float zpos, unsigned int abgr)
 
 void ccBufferSampling::SetShade(int _psm, int fx, int fy, int _tw, int _th, float zpos, unsigned int abgr)
 {
-    clamp = 5;
+    *(unsigned long*)&clamp = 5;
     z = zpos;
     page = 0;
     sx = sy = 1.0f;
@@ -684,11 +681,9 @@ static void iFuncBuffSampling1(bsPacket1* pk1)
     *(unsigned long*)&pk1->bs2.frame1 = (tbp >> 5) | 0x80000;
 }
 
-#ifdef NON_MATCHING
 extern const unsigned long alphaBlendTbl[9];
 
 #pragma inline_depth(3)
-// Integer mask setup still differs in the temporary-texture path.
 void ccBufferSampling::MakePacket(ccLayer* layer)
 {
     struct S {
@@ -726,29 +721,29 @@ void ccBufferSampling::MakePacket(ccLayer* layer)
             pk1->bs1.nextTag.qwc = 0x16;
             AddLayerPacketFront(layer, &pk1->bs1.nextTag, &pk1->bs1.nextTag);
             s = (S*)ccSpadAlloc(sizeof(S));
-            bs1 = &pk1->bs1;
-            bs2 = &pk1->bs2;
             view->GetWindowPos(s->wpos);
             view->GetScreenClip(s->spos);
-            bs1->box[0].uv.U = bs1->box[2].uv.U = s->wpos[0];
-            bs1->box[1].uv.U = bs1->box[3].uv.U = s->wpos[2];
-            bs1->box[0].uv.V = bs1->box[1].uv.V = s->wpos[1];
-            bs1->box[2].uv.V = bs1->box[3].uv.V = s->wpos[3];
-            bs1->box[0].uvaddr = bs1->box[1].uvaddr = bs1->box[2].uvaddr = bs1->box[3].uvaddr = 3;
+            pk1->bs1.box[0].uv.U = pk1->bs1.box[2].uv.U = s->wpos[0];
+            pk1->bs1.box[1].uv.U = pk1->bs1.box[3].uv.U = s->wpos[2];
+            pk1->bs1.box[0].uv.V = pk1->bs1.box[1].uv.V = s->wpos[1];
+            pk1->bs1.box[2].uv.V = pk1->bs1.box[3].uv.V = s->wpos[3];
+            pk1->bs1.box[0].uvaddr = pk1->bs1.box[1].uvaddr = pk1->bs1.box[2].uvaddr = pk1->bs1.box[3].uvaddr = 3;
             iw = (1 << tw) << 4;
             ih = (1 << th) << 4;
-            bs1->box[0].xyz.Z = bs1->box[1].xyz.Z = bs1->box[2].xyz.Z = bs1->box[3].xyz.Z = 0xFFFFFFFF;
-            bs1->box[0].xyz.X = bs1->box[2].xyz.X = 8;
-            bs1->box[1].xyz.X = bs1->box[3].xyz.X = iw + 8;
-            bs1->box[0].xyz.Y = bs1->box[1].xyz.Y = 8;
-            bs1->box[2].xyz.Y = bs1->box[3].xyz.Y = ih + 8;
-            bs1->box[0].xyzaddr = bs1->box[1].xyzaddr = 13;
-            bs1->box[2].xyzaddr = bs1->box[3].xyzaddr = 5;
-            bs2->box[0].uv.U = bs2->box[2].uv.U = 0;
-            bs2->box[1].uv.U = bs2->box[3].uv.U = iw;
-            bs2->box[0].uv.V = bs2->box[1].uv.V = 0;
-            bs2->box[2].uv.V = bs2->box[3].uv.V = ih;
-            bs2->box[0].uvaddr = bs2->box[1].uvaddr = bs2->box[2].uvaddr = bs2->box[3].uvaddr = 3;
+            pk1->bs1.box[0].xyz.Z = pk1->bs1.box[1].xyz.Z = pk1->bs1.box[2].xyz.Z = pk1->bs1.box[3].xyz.Z = 0xFFFFFFFF;
+            pk1->bs1.box[0].xyz.X = pk1->bs1.box[2].xyz.X = 8;
+            pk1->bs1.box[1].xyz.X = pk1->bs1.box[3].xyz.X = iw + 8;
+            pk1->bs1.box[0].xyz.Y = pk1->bs1.box[1].xyz.Y = 8;
+            pk1->bs1.box[2].xyz.Y = pk1->bs1.box[3].xyz.Y = ih + 8;
+            pk1->bs1.box[0].xyzaddr = pk1->bs1.box[1].xyzaddr = 13;
+            pk1->bs1.box[2].xyzaddr = pk1->bs1.box[3].xyzaddr = 5;
+            pk1->bs2.box[0].uv.U = pk1->bs2.box[2].uv.U = 0;
+            pk1->bs2.box[1].uv.U = pk1->bs2.box[3].uv.U = iw;
+            pk1->bs2.box[0].uv.V = pk1->bs2.box[1].uv.V = 0;
+            pk1->bs2.box[2].uv.V = pk1->bs2.box[3].uv.V = ih;
+            pk1->bs2.box[0].uvaddr = pk1->bs2.box[1].uvaddr = pk1->bs2.box[2].uvaddr = pk1->bs2.box[3].uvaddr = 3;
+            bs1 = &pk1->bs1;
+            bs2 = &pk1->bs2;
             sceVu0UnitMatrix(s->m0);
             w = s->spos[2] - s->spos[0];
             h = s->spos[3] - s->spos[1];
@@ -836,7 +831,7 @@ void ccBufferSampling::MakePacket(ccLayer* layer)
             bs2->tex0addr = 6;
             *(unsigned long*)&bs2->tex1 = 0x60;
             bs2->tex1addr = 0x14;
-            *(unsigned long*)&bs2->clamp1 = clamp;
+            *(unsigned long*)&bs2->clamp1 = *(unsigned long*)&clamp;
             bs2->clamp1addr = 8;
             *(unsigned long*)&bs2->alpha1 = alphaBlendTbl[blend];
             bs2->alpha1addr = 0x42;
@@ -931,7 +926,7 @@ void ccBufferSampling::MakePacket(ccLayer* layer)
             *(unsigned long*)&bs0->texflush = page;
             *(unsigned long*)&bs0->tex0 = (long)FBuffAdrs(ccSys, page) | 0x264020000UL;
             *(unsigned long*)&bs0->tex1 = 0x60;
-            *(unsigned long*)&bs0->clamp1 = clamp;
+            *(unsigned long*)&bs0->clamp1 = *(unsigned long*)&clamp;
             bs0->alpha1addr = 0x42;
             bs0->pabeaddr = 0x49;
             bs0->texaaddr = 0x3B;
@@ -963,9 +958,7 @@ void ccBufferSampling::MakePacket(ccLayer* layer)
     }
 }
 #pragma inline_depth(smart)
-#else
-INCLUDE_ASM("asm/main/nonmatchings/system/system", MakePacket__16ccBufferSamplingFP7ccLayer);
-#endif
+
 
 #pragma dont_inline on
 void ccDLSortNode::StoreDLNode(ccDrawPacketCtrl* packetCtrl)

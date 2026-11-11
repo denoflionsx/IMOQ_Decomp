@@ -22,17 +22,6 @@ public:
     /* 0x00 bit 60 */ unsigned long pad60 : 4;
 }; /* size 0x8 */
 
-class sceGsClamp {
-public:
-    /* 0x00 bit 0 */ unsigned long WMS : 2;
-    /* 0x00 bit 2 */ unsigned long WMT : 2;
-    /* 0x00 bit 4 */ unsigned long MINU : 10;
-    /* 0x00 bit 14 */ unsigned long MAXU : 10;
-    /* 0x00 bit 24 */ unsigned long MINV : 10;
-    /* 0x00 bit 34 */ unsigned long MAXV : 10;
-    /* 0x00 bit 44 */ unsigned long pad44 : 20;
-}; /* size 0x8 */
-
 // A VRAM position in 64-pixel frame-buffer units.
 #ifndef CCBUFFPOS_DEFINED
 #define CCBUFFPOS_DEFINED
