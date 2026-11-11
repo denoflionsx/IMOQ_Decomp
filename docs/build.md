@@ -130,11 +130,14 @@ Partial GCC units use the same pinned, unmodified mwccgap as MWCC units.
 The wrapper compiles with `-ffunction-sections -fdata-sections` and adapts section
 names for mwccgap. It translates upstream's explicit nop placeholders into GNU
 assembly declarations; upstream performs the assembly transplant. Empty vendor
-RELA containers and the empty default text section become discarded metadata.
+RELA containers and unused empty default sections become discarded metadata.
 The adapter checks that each placeholder retains the complete assembled text
 section. The raw compiler and placeholder objects remain untouched. Compare the recovered
 functions in both compilations before linking; assembly fallbacks earn no source
 credit. `--nonmatching` compiles the C drafts with GCC and excludes fallbacks.
+Compiler-only comparison copies for partial and unlinked GCC units restore
+assembler-safe symbol spellings through the reference name tables. Raw objects
+and combined link objects retain the original relocatable names.
 
 `build/src/` contains the MWLD link copies; `build/link/` holds the staged link inputs. A partial linked unit's
 `--nonmatching` attempt goes under `build/<target>/nonmatching/src/`; it does not

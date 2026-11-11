@@ -632,6 +632,9 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units, nonm
             if src.suffix != '.c':
                 raise ValueError(f'{unit}: EE GCC requires a C unit')
             rule = 'ee_gcc'
+            # Complete GCC units link their normalized object; alias names stay intact there.
+            if unit in linked and not has_assembly:
+                variables['names'] = ''
             variables['flags'] = GCC_FLAGS[unit] + ('' if unit in linked else ' -DNON_MATCHING')
             profile = GCC_TOOLCHAINS[GCC_VERSIONS.get(unit, '2.96')]
             assembler_profile = GCC_TOOLCHAINS[GCC_AS_VERSIONS.get(unit, GCC_VERSIONS.get(unit, '2.96'))]
@@ -801,7 +804,7 @@ def configure(noclean, objdiff, nonmatching=()):
                            f'$context $assembly $names --source $in --output $out --raw $raw -- {BASE_FLAGS} $flags $link_command')
         ninja.rule('mwcc', compile_command, description='MWCC $in', depfile='$out.d', deps='gcc')
         gcc_command = ('$python -m tools.buildtools.ee_gcc --compiler $gcc --cpp $gcc_cpp --assembler $gcc_as '
-                       '--assembler-cpu $gcc_as_cpu $assembly --source $in --output $out --raw $raw -- $flags $link_command')
+                       '--assembler-cpu $gcc_as_cpu $assembly $names --source $in --output $out --raw $raw -- $flags $link_command')
         ninja.rule('ee_gcc', gcc_command, description='EE GCC $in', depfile='$out.d', deps='gcc')
         ninja.rule('mwld', f'$python -m tools.buildtools.mwld --linker {LINKER} --wibo {WIBO} '
                    '$in', description='MWLD $out')
