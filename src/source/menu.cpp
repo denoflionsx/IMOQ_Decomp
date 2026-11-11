@@ -18529,7 +18529,67 @@ void ccMenuCtrl::GtRecordMenu()
         break;
     }
 }
+#ifdef NON_MATCHING
+// The opened-gate records for this server, each shown as its three words.
+void ccMenuCtrl::GtRecordMenuDisp()
+{
+    ccMenuList* ml;
+    char str[177];
+    int y;
+    int i;
+    int wi;
+    int dy;
+    WORDPARAM* wp;
+
+    if (exceptionDisp == 4) {
+        GtNewMenuDisp();
+        return;
+    }
+    ml = &menuList[menu];
+    font->SetType(1);
+    font->ctrl |= 0x10;
+    menuWindow->SetPos(39.0f, 96.0f);
+    if (ml->my > ml->y) {
+        menuWindow->DispSquareSB(ml->x, ml->y, ml->dy, ml->my, 0, "WORD");
+    }
+    else {
+        menuWindow->DispSquare(ml->x, ml->y, "WORD");
+    }
+    y = 0;
+    for (i = 0; i < 20; i++) {
+        wi = GateRecord(saveData, game->server, i);
+        if (wi >= 0) {
+            if (y >= ml->dy) {
+                dy = y - ml->dy;
+                if (dy >= ml->y) {
+                    break;
+                }
+                if (ml->select == y) {
+                    menuWindow->DispSelectCursol(39.0f, dy * 20 + 112, ml->x, ml->select, alpha, 3);
+                }
+                settingKanji[dy]->SetColor(7);
+                strcpy(str, ccKanjiStrSeparate(serverStr, ServerOf(game)));
+                strcat(str, " ");
+                wp = worldman->GetWordParamPtr(wi / 1000000);
+                ccKanjiStrcat(str, wp->word, ccKanjiStrlen(wp->word));
+                strcat(str, " ");
+                wp = worldman->GetWordParamPtr(wi % 1000000 / 1000);
+                ccKanjiStrcat(str, wp->word, ccKanjiStrlen(wp->word));
+                strcat(str, " ");
+                wp = worldman->GetWordParamPtr(wi % 1000);
+                ccKanjiStrcat(str, wp->word, ccKanjiStrlen(wp->word));
+                settingKanji[dy]->SetAlpha(alpha);
+                settingKanji[dy]->SetPos(53.0f, dy * 20 + 112);
+                settingKanji[dy]->Disp(str);
+                settingKanjiSend[dy] = 0;
+            }
+            y++;
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtRecordMenuDisp__10ccMenuCtrlFv);
+#endif
 // Chaos Gate travel to another root town: pick a town, confirm, then the party warps out one
 // member at a time.
 void ccMenuCtrl::GtTownMenu()
