@@ -7482,7 +7482,12 @@ void ccMenuCtrl::ThrowItemMenuDisp()
         font->MakeNum(0, 2, waitCount);
     }
 }
-#ifdef NON_MATCHING
+// Inferred accessor; the name is ours.
+static inline float& WidthOf(ccCharBaseParam* base)
+{
+    return base->width;
+}
+
 // opt_lifetimes splits cmnd's scan webs, which retail colors after sid and cnum.
 #pragma opt_lifetimes on
 // Picks the target of the skill or item chosen in the previous menu: party members, enemies in
@@ -7548,6 +7553,7 @@ void ccMenuCtrl::TargetMenu()
                         }
                     }
                 }
+                goto targets_ready;
             }
             else if (il->category == 10 && il->id >= 18) {
                 int i;
@@ -7560,6 +7566,7 @@ void ccMenuCtrl::TargetMenu()
                         cnum++;
                     }
                 }
+                goto targets_ready;
             }
             else {
                 sid = ipm->skillID;
@@ -7601,7 +7608,7 @@ void ccMenuCtrl::TargetMenu()
                 if (cnum >= 8) {
                     break;
                 }
-                if (cmnd->cmndDist <= tr + cmnd->base->width && (tt & cmnd->base->type) && !(cmnd->base->type & 3) && cmnd->condition.dead == 0) {
+                if (cmnd->cmndDist <= tr + WidthOf(cmnd->base) && (tt & cmnd->base->type) && !(cmnd->base->type & 3) && cmnd->condition.dead == 0) {
                     sceVu0CopyVector(pos, cmnd->pos);
                     if (ccCheckCameraDeg(pos, 0x1400)) {
                         if ((sid == 2 || sid == 3 || sid == 4 || sid == 5)) {
@@ -7630,6 +7637,7 @@ void ccMenuCtrl::TargetMenu()
                 cmnd = cmnd->cmndSort;
             }
         }
+    targets_ready:
         ml->my = cnum;
         if (ml->my < 8) {
             ml->y = ml->my;
@@ -7708,7 +7716,7 @@ void ccMenuCtrl::TargetMenu()
                         pos1[2] = 0.0f;
                         pos1[3] = 1.0f;
                         dist = sqrtf(sceVu0InnerProduct(pos1, pos1));
-                        if (dist <= spm->targetRange + cmnd->base->width) {
+                        if (dist <= spm->targetRange + WidthOf(cmnd->base)) {
                             subTarget[i] = cmnd;
                             i++;
                             if (i >= 16) {
@@ -7749,12 +7757,13 @@ void ccMenuCtrl::TargetMenu()
                 ccChangeCmndTarget(0);
                 drainStatus = 3;
                 BackMenu();
-                break;
+                goto target_return;
             }
             else if (i == saveData->assignPADok) {
                 drainStatus = 3;
             }
             else {
+            target_return:
                 return;
             }
         }
@@ -7851,9 +7860,6 @@ void ccMenuCtrl::TargetMenu()
     }
 }
 #pragma opt_lifetimes reset
-#else
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", TargetMenu__10ccMenuCtrlFv);
-#endif
 #ifdef NON_MATCHING
 // The data drain: a stream plays while the target is drained, its items are queued, and erosion
 // may set off a side effect (buffs, ailments, lost EXP or an item). Each drain also evolves the
@@ -8762,14 +8768,14 @@ void ccMenuCtrl::StreamMenu()
     ccTscb* tsmTarget;
 
     fn = -1;
-    if ((this->streamFlag & 0x100) == 0) {
+    if (!(streamFlag & 0x100)) {
         sfcol = 0x80000000;
         sfcnt = 12;
         if (streamFlag & 0x200) {
             sfcol = 0x80FFFFFF;
             sfcnt = 1;
         }
-        fn = menuFade->EntryFade(sfcnt, 0, sfcol, 0.0f, 0.0f, 512.0f, 448.0f);
+        fn = menuFade->EntryFade(sfcnt, 0, sfcol, 0.0f, 0.0f);
         do {
             Disp();
             ccBreathThread(1);
