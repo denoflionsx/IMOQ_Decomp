@@ -10,6 +10,17 @@ class ccClump;
 class ccEntry;
 class ccStream;
 
+// How one food changes a grunty's growth parameters.
+class FOOD_PARAM {
+public:
+    /* 0x0 */ signed short size;
+    /* 0x2 */ signed short smell;
+    /* 0x4 */ signed short crooked;
+    /* 0x6 */ signed short cruel;
+    /* 0x8 */ signed short iq;
+    /* 0xA */ signed short pure;
+}; /* size 0xc */
+
 // A grunty on the ranch or, once grown, in a field.
 class ccPGuso : public ccGimmick {
 public:
@@ -92,5 +103,7 @@ public:
     void testDisp();
 }; /* size 0x330 */
 typedef char check_size_ccPGuso[sizeof(ccPGuso) == 0x330 ? 1 : -1];
+
+extern FOOD_PARAM foodTbl[16];
 
 #endif

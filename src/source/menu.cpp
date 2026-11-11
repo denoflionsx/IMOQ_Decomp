@@ -10278,7 +10278,192 @@ void ccMenuCtrl::InuMenuDisp()
     font->MakeSignedNum(3, g->pure);
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", BreedingMenu__10ccMenuCtrlFv);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", BreedingMenuDisp__10ccMenuCtrlFv);
+// Food list for the grunty on the ranch, its growth parameters and, while a quantity is chosen,
+// each parameter after feeding: green where it rises, red where it falls.
+void ccMenuCtrl::BreedingMenuDisp()
+{
+    ccMenuList* ml;
+    char str[177];
+    int i;
+    char* imp;
+    int impi;
+    int my;
+    int dy;
+    int x;
+    int y;
+    int df;
+    GROWTH_PARAM* g;
+    FOOD_PARAM* f;
+
+    ml = &menuList[menu];
+    if (exceptionDisp == 1) {
+        menuWindow->SetColor(7);
+        menuKanji->SetColor(7);
+        font->SetColor(7);
+    }
+    else {
+        menuWindow->SetColor(0);
+        menuKanji->SetColor(0);
+        font->SetColor(0);
+    }
+    menuWindow->SetAlpha(alpha);
+    menuKanji->SetAlpha(alpha);
+    menuKanji->SetClm(16, 0, 0, 1);
+    font->SetAlpha(alpha);
+    font->SetType(1);
+    menuWindow->SetPos(39.0f, 36.0f);
+    if (ml->my > ml->y) {
+        menuWindow->DispSquareSB(11, ml->y, ml->dy, ml->my, 0, TitleOf(ml));
+    }
+    else {
+        menuWindow->DispSquare(11, ml->y, TitleOf(ml));
+    }
+    str[0] = 0;
+    imp = ImpItemListOf(saveData);
+    my = 0;
+    dy = 0;
+    for (i = 26; i < 42; i++) {
+        if (imp[i] > 0) {
+            if (my >= ml->dy) {
+                ccKanjiStrcat(str, ccGetItemName(15, i), 16);
+                if (dy == ml->select - ml->dy) {
+                    df = 3;
+                    if (exceptionDisp == 2) {
+                        df = 2;
+                    }
+                    menuWindow->DispSelectCursol(39.0f, dy * 20 + 52, 11, dy, alpha, df);
+                    impi = i;
+                }
+                font->SetPos(175, dy * 20 + 52);
+                font->MakeNum(0, 3, imp[i]);
+                menuKanji->SetPos(53, dy * 20 + 52);
+                menuKanji->MakePacket(dy, 1);
+                dy++;
+                if (dy >= 8) {
+                    break;
+                }
+            }
+            my++;
+        }
+    }
+    menuKanji->Extract(str);
+    menuWindow->SetColor(7);
+    menuWindow->SetAlpha(alpha);
+    menuWindow->SetPos(336.0f, 36.0f);
+    menuWindow->DispSquare(9, 6, "STATUS");
+    settingKanji[0]->SetColor(7);
+    settingKanji[0]->SetAlpha(alpha);
+    settingKanji[0]->SetClm(16, 0, 0, 1);
+    settingKanji[0]->Extract(breedingMenuStr);
+    for (i = 0; i < 6; i++) {
+        settingKanji[0]->SetPos(350.0f, i * 20 + 52);
+        settingKanji[0]->MakePacket(i, 1);
+    }
+    g = GrowthOf(saveData, game->server);
+    if (exceptionDisp == 2) {
+        f = &foodTbl[impi - 26];
+        if (f->size < 0) {
+            font->SetColor(23);
+        }
+        else if (f->size > 0) {
+            font->SetColor(20);
+        }
+        else {
+            font->SetColor(7);
+        }
+        font->SetAlpha(alpha);
+        font->SetPos(434.0f, 52.0f);
+        font->MakeSignedNum(3, g->size + f->size * waitCount);
+        if (f->smell < 0) {
+            font->SetColor(23);
+        }
+        else if (f->smell > 0) {
+            font->SetColor(20);
+        }
+        else {
+            font->SetColor(7);
+        }
+        font->SetAlpha(alpha);
+        font->SetPos(434.0f, 72.0f);
+        font->MakeSignedNum(3, g->smell + f->smell * waitCount);
+        if (f->crooked < 0) {
+            font->SetColor(23);
+        }
+        else if (f->crooked > 0) {
+            font->SetColor(20);
+        }
+        else {
+            font->SetColor(7);
+        }
+        font->SetAlpha(alpha);
+        font->SetPos(434.0f, 92.0f);
+        font->MakeSignedNum(3, g->crooked + f->crooked * waitCount);
+        if (f->cruel < 0) {
+            font->SetColor(23);
+        }
+        else if (f->cruel > 0) {
+            font->SetColor(20);
+        }
+        else {
+            font->SetColor(7);
+        }
+        font->SetAlpha(alpha);
+        font->SetPos(434.0f, 112.0f);
+        font->MakeSignedNum(3, g->cruel + f->cruel * waitCount);
+        if (f->iq < 0) {
+            font->SetColor(23);
+        }
+        else if (f->iq > 0) {
+            font->SetColor(20);
+        }
+        else {
+            font->SetColor(7);
+        }
+        font->SetAlpha(alpha);
+        font->SetPos(434.0f, 132.0f);
+        font->MakeSignedNum(3, g->iq + f->iq * waitCount);
+        if (f->pure < 0) {
+            font->SetColor(23);
+        }
+        else if (f->pure > 0) {
+            font->SetColor(20);
+        }
+        else {
+            font->SetColor(7);
+        }
+        font->SetAlpha(alpha);
+        font->SetPos(434.0f, 152.0f);
+        font->MakeSignedNum(3, g->pure + f->pure * waitCount);
+    }
+    else {
+        font->SetColor(7);
+        font->SetAlpha(alpha);
+        font->SetPos(434.0f, 52.0f);
+        font->MakeSignedNum(3, g->size);
+        font->SetPos(434.0f, 72.0f);
+        font->MakeSignedNum(3, g->smell);
+        font->SetPos(434.0f, 92.0f);
+        font->MakeSignedNum(3, g->crooked);
+        font->SetPos(434.0f, 112.0f);
+        font->MakeSignedNum(3, g->cruel);
+        font->SetPos(434.0f, 132.0f);
+        font->MakeSignedNum(3, g->iq);
+        font->SetPos(434.0f, 152.0f);
+        font->MakeSignedNum(3, g->pure);
+    }
+    if (exceptionDisp == 2) {
+        y = (ml->select - ml->dy) * 20 + 54;
+        menuWindowPr->SetColor(7);
+        menuWindowPr->SetAlpha(alpha);
+        menuWindowPr->SetPos(257.0f, y - 16);
+        menuWindowPr->DispSquare(2, 1, 0);
+        menuWindowPr->DispSelectCursol(257.0f, y, 2, ml->select - ml->dy, alpha, 6);
+        font->SetColor(22);
+        font->SetAlpha(alpha);
+        font->SetPos(277.0f, y);
+        font->MakeNum(0, 2, waitCount);
+    }
+}
 // Opens the line the talk menu chose. Trading characters describe one of their offers instead.
 void ccMenuCtrl::TalkMenu()
 {

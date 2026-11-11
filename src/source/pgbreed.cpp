@@ -33,16 +33,6 @@ int ccCheckVoiceGrp(int id);          // source/sndlib.cpp
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
-class FOOD_PARAM {
-public:
-    /* 0x0 */ signed short size;
-    /* 0x2 */ signed short smell;
-    /* 0x4 */ signed short crooked;
-    /* 0x6 */ signed short cruel;
-    /* 0x8 */ signed short iq;
-    /* 0xA */ signed short pure;
-}; /* size 0xc */
-
 static ccPGuso* pgPtr;
 
 static void ccDestPGuso(ccEntryObj* obj);
