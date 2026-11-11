@@ -1688,17 +1688,20 @@ functions agree with retail instructions apart from the external data spelling;
 the reboot length-scan structure still differs. YAML and both data regions remain
 assembly, and the draft earns no linked source credit.
 
-`sdk/sceResetttyinit.c` is an unlinked EE GCC 2.9 draft of sixteen terminal,
-VSync, heap-growth, and syscall-shim functions. Typed m2c recovers lazy TTY
+`sdk/sceResetttyinit.c` restores sixteen terminal, VSync, heap-growth, and
+syscall-shim functions. Typed m2c recovers lazy TTY
 initialization, supported descriptors, error results, and the interrupt-preserving
 heap update. The VSync flag and 64-bit timestamp are volatile interrupt mailboxes;
 this keeps the final timestamp read after interrupt restoration. `open` and
 `ioctl` use fixed arguments, preserving their retail prologues. Heap initialization
 uses the linked `_end` symbol, and reading the previous heap pointer only on the
 successful branch preserves the return-register allocation. Pointer locals precede
-interrupt-state locals. Fifteen compiler-only functions match exactly; `sbrk`
-still has one extra compiler-inserted NOP in the EIE-clear loop. YAML and the two
-private data words remain assembly, and the draft earns no linked source credit.
+interrupt-state locals. `sbrk` keeps DI and SYNC.P in separate inline assembly
+statements: the compiler counts a bundled pair as one instruction when checking
+short-loop spacing and adds an unnecessary NOP. Separate hardware primitives
+preserve the native loop without inserting padding. All sixteen compiler-only
+functions match with EE GCC 2.9; compiled data owns `ttyinit` and the relocatable
+heap pointer. No assembly fallbacks remain.
 
 
 `sdk/sceMSIn_Init.c` is an unlinked EE GCC 2.9 draft of seven MIDI input
