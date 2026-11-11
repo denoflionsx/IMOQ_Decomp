@@ -1349,8 +1349,44 @@ INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__Q220ccDarkSummonsEleme
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__Q220ccDarkSummonsElement9ELEMENT_TFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__Q220ccDarkSummonsElement9ELEMENT_TFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __dt__20ccDarkSummonsElementFv);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit4191);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", CalcSplinePoint__20ccDarkSummonsElementFPQ220ccDarkSummonsElement6BALL_T);
+// Inferred inline API; the name is ours. Gives d the sign of v.
+static inline float SignOf(float v, float d)
+{
+    if (v < 0.0f) {
+        d *= -1.0f;
+    }
+    return d;
+}
+
+// Picks the ball's spline control point: one of three directions around the target, or a random spot near the caster.
+void ccDarkSummonsElement::CalcSplinePoint(BALL_T* ball)
+{
+    int index;
+    float r;
+    float o;
+
+    ccTransPosP2W(ball->cpP, ball->cpP);
+    ccTransPosW2P(ball->spP, ball->cpP);
+    float radTbl[3] = { 0.0f, 2.0943952f, -2.0943952f };
+    index = abs(ccRand()) % 3;
+    switch (ball->timeMode) {
+    case 0:
+        ccTransPosW2P(ball->cpP, m_tPos);
+        o = radTbl[index];
+        ball->cpP[0] += 300.0f * cosf(o);
+        ball->cpP[1] += 300.0f * sinf(o);
+        break;
+    default:
+        ccTransPosW2P(ball->cpP, m_pos);
+        r = ccRandF(200.0f);
+        ball->cpP[0] += r + SignOf(r, 300.0f);
+        r = ccRandF(200.0f);
+        ball->cpP[1] += r + SignOf(r, 300.0f);
+        ball->cpP[2] += ccRandF(200.0f);
+        ball->cpP[3] = 1.0f;
+        break;
+    }
+}
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Main__20ccDarkSummonsElementFv);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", EntryBall__20ccDarkSummonsElementFi);
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", EntryBat__20ccDarkSummonsElementFv);
