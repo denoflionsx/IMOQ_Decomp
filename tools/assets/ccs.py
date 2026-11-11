@@ -5,6 +5,7 @@ A CCS folder holds ccs.json, which lists the file's chunks in order, plus:
   textures/<TEX name>.png        indexed image with its palette; mip levels as <name>.mip<n>.png
   palettes/<CLT name>.png        palettes no texture in the file uses, as a 1-pixel-high image
   models/<MDL name>.json         Model chunks: parts with one line per vertex (see model.py)
+  collisions/<HIT name>.json     collision groups and paired triangle vertex blocks (see collision.py)
   animations/<ANM name>.json     Anime chunks: object controller tracks and frame chunks (see animation.py)
   frames.json, audio.wav         a cutscene's frame stream and its audio (see frames.py); short streams
                                  without audio stay in ccs.json as the Frame chunk's "stream"
@@ -20,6 +21,7 @@ import struct
 from pathlib import Path
 
 import animation
+import collision
 import frames
 import model
 import png
@@ -125,7 +127,7 @@ def unpack(data, directory):
 
     def label(index):
         return names[index] if 0 <= index < len(names) else f'#{index}'
-    used = {'textures': set(), 'palettes': set(), 'models': set(), 'animations': set()}
+    used = {'textures': set(), 'palettes': set(), 'models': set(), 'animations': set(), 'collisions': set()}
     other, entries = bytearray(), []
 
     def raw(offset, end):
@@ -224,8 +226,8 @@ def unpack(data, directory):
             # Every chunk after Frame belongs to the frame stream.
             entry['v'] = list(struct.unpack(f'<{len(payload) // 4}I', payload))
             stream, stream_entry = [], entry
-        elif kind_word in (0x0700, 0x0800) and payload:
-            folder, codec = ('models', model) if kind_word == 0x0800 else ('animations', animation)
+        elif kind_word in (0x0700, 0x0800, 0x0B00) and payload:
+            folder, codec = {0x0700: ('animations', animation), 0x0800: ('models', model), 0x0B00: ('collisions', collision)}[kind_word]
             name = label(struct.unpack_from('<I', payload)[0])
             try:
                 text = codec.dumps(codec.decode(payload))
@@ -320,10 +322,10 @@ def pack(directory):
             stream, position = frames.encode_frames(lines, audio, position)
             out += stream
             continue
-        elif kind in (0x0700, 0x0800):
+        elif kind in (0x0700, 0x0800, 0x0B00):
             path = directory / entry['data']
             if path.suffix == '.json':
-                payload = (model if kind == 0x0800 else animation).encode(json.loads(path.read_text()))
+                payload = {0x0700: animation, 0x0800: model, 0x0B00: collision}[kind].encode(json.loads(path.read_text()))
             else:
                 payload = path.read_bytes()
         else:

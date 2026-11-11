@@ -23,7 +23,7 @@ rebuild byte for byte. Packing reruns only when a file or folder under `disc/` c
 | Disc file | Editable form |
 | --- | --- |
 | `DATA/DATA.BIN` | `DATA/DATA.BIN.json` (categories, files, gzip names and times) and one folder per CCS file under `DATA/DATA.BIN/<category>/` |
-| CCS file | `ccs.json` (chunk list, object names, objects, materials, clumps, dummies), `textures/*.png`, `palettes/*.png`, `models/*.json`, `animations/*.json`, `frames.json` and `audio.wav` (cutscenes), `other.bin` |
+| CCS file | `ccs.json` (chunk list, object names, objects, materials, clumps, dummies), `textures/*.png`, `palettes/*.png`, `models/*.json`, `collisions/*.json`, `animations/*.json`, `frames.json` and `audio.wav` (cutscenes), `other.bin` |
 | `VOICE*/SPC*.BIN`, `BGM.BIN`, `FOOD*.BIN` | `<bank>.json` and one WAV per line (48 kHz; `BGM` is stereo); `VOICE/seWavTbl.json` maps GCMN's line tables to the files |
 | other `VOICE*` banks | one WAV per bank |
 | `STREAM/*.BIN` | `STREAM/streams.json` (members, retail tables) and one CCS folder per member under `STREAM/<archive>/` |
@@ -44,7 +44,7 @@ The pipeline lives in `tools/assets/`:
 | `iso.py` | the disc image |
 | `executable.py` | tables read from the retail executable, and the generated includes |
 | `ccs.py`, `chunks.py` | CCS folders and the chunk walk |
-| `model.py`, `animation.py`, `frames.py` | model, animation, and frame-stream JSON |
+| `model.py`, `collision.py`, `animation.py`, `frames.py` | model, collision, animation, and frame-stream JSON |
 | `gltf.py` | Blender export and import |
 | `png.py`, `wav.py`, `f32.py` | PNG and WAV files, and shortest float32 decimals |
 
@@ -384,7 +384,7 @@ Most setup chunks have a fixed size, in words:
 | Clut | 21 or 261 | Five-word header and 16 or 256 colours |
 | ExtObj | 3 | Object, flags, linked object of the same name |
 | Clump | 2 + nodes | id, node count, then object ids of the hierarchy |
-| Hit | variable | id, parent, group count, record count; per group a count and colour, then six floats per record |
+| Hit | variable | id, parent model, group count, padding, total vertex count; per group a vertex count, attribute word, and two blocks of XYZ vertices |
 | Bbox | 8 | id, an unknown word, then minimum and maximum corners |
 | DummyPos, DummyPosRot | 4, 7 | id, position, and rotation |
 | Camera, Light, Morpher | 1, 2, 2 | ids and kinds |
@@ -424,6 +424,35 @@ single full-weight influence. Vertices have one or two influences, and the skinn
 part's UV count equals its vertex count in all 289 skinned parts. Rigid parts of a
 skinned model also name a clump node as their parent. A model uses the clump that
 contains its object.
+
+### Collision geometry
+
+`Hit` chunks unpack to `collisions/<HIT name>.json`. Each file keeps the hit object
+id (`hit`), parent model id (`parent`), the header's 16-bit `padding` word, and
+`groups`. A group holds its unsigned `attribute` word and a list of `triangles`.
+Each triangle has three XYZ `vertices` as float32 values and three more XYZ values
+in `extra`. The retail `Decode_Hit` uses the first block for collision and reads
+and discards the second; its meaning remains unknown. Packing writes the two
+blocks separately in their original order and preserves both.
+
+Edit `vertices` to change collision geometry, keeping the triangle's winding.
+Coordinates are stored floats, without the visual model's integer vertex scale.
+To add or remove geometry, add or remove whole triangle entries, including their
+`extra` values. Packing derives each group's vertex count, the group count, and
+the total vertex count. The game computes collision planes and bounds from the
+vertices when loading. Attribute bit meanings remain unresolved, so preserve the
+word unless deliberately changing it.
+
+JSON uses the shortest decimal that preserves each float32 value. Unrecognised
+or non-finite payloads stay as `.bin` files. Existing CCS folders that keep Hit
+chunks in `other.bin` still pack unchanged; unpack again to expose their geometry.
+Collision JSON is independent of the visual meshes exported to Blender.
+
+All 2,505 Hit payloads on the disc, including the English and Japanese streams,
+rebuild byte for byte. Full CCS round trips also match for the 69 DATA.BIN files
+and 13 distinct streamed files containing collision geometry. Editing vertices
+and attributes and adding a triangle preserve the paired data and update the
+counts and following chunk boundaries.
 
 ### Hierarchy and animation
 
@@ -659,7 +688,7 @@ in silence, and the last line of each table ends at its bank's end.
 
 - The texture flags (`0x1`, `0x5`, `0x9`, `0x10`, …) and blit groups.
 - Model draw flags, the normal flag values other than 0, and vertex colours.
-- Controllers other than object controllers, the Hit record pairs, and Eff parameters.
+- Controllers other than object controllers, the Hit attributes and unused vertex block, and Eff parameters.
 - Which town file each `RT_MODELTABLE` serves.
 - A RAM dump of `FIELD::map` to verify generated fields, and the dungeon generator.
 - Object rotation (`rotflag`), animated props beyond frame 0, and lake water surfaces.
