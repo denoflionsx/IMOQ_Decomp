@@ -171,6 +171,9 @@ extern char* equipChangeStr[];
 extern char* recordMenuStr;
 extern char* chatMenuTag;
 extern char* gtMenuInfo;
+extern char* gtNewStr0;
+extern char* gtNewStr1[12];
+int ccAnalyzeEnemyList(int lsv, int ltp, int lrk);
 extern char* gateWordListMsg[];
 extern char* gtListMenuWarn;
 EVENTAREA_INFO* ccGetEventAreaInfo(int n);
@@ -15852,7 +15855,506 @@ int ccGetGtNewColor(int w0, int w1, int w2, int x0, int x1, int x2, int n)
     }
     return col[i];
 }
+#ifdef NON_MATCHING
+// The gate address builder: the word list (or, once complete, warp, battle level and element),
+// the area status table and the three chosen words. Each marker in the table is coloured by how
+// the word's value ranks against the other two.
+void ccMenuCtrl::GtNewMenuDisp()
+{
+    ccMenuList* ml;
+    char str[177];
+    int i;
+    int a;
+    int wi;
+    int wn;
+    WORDPARAM* wp;
+    int yb;
+    int x;
+    int y;
+    int my;
+    int dy;
+    int lv;
+    int ltp;
+    WORDPARAM* wpm;
+    EVENTAREA_INFO* info;
+    WORDPARAM* twp[3];
+    WORDPARAM dwp;
+    int aa;
+    int aa1;
+    float spd;
+
+    ml = &menuList[menu];
+    yb = 32;
+    if (menu == 79) {
+        yb = 16;
+    }
+    menuWindow->SetColor(7);
+    menuWindow->SetAlpha(alpha);
+    menuWindow->SetPos(39.0f, yb);
+    menuWindow->DispSquare(29, 3, 0);
+    menuWindow->SetType(1);
+    if (exceptionDisp != 4) {
+        y = yb + 112;
+        menuWindow->SetPos(39.0f, y);
+        if (ml->my > ml->y) {
+            menuWindow->DispSquareSB(8, 8, ml->dy, ml->my, 0, "WORD");
+        }
+        else {
+            menuWindow->DispSquare(8, 8, "WORD");
+        }
+        menuKanji->SetClm(16, 0, 0, 1);
+        str[0] = 0;
+        my = 0;
+        dy = 0;
+        for (i = 0; i < 480; i++) {
+            if (CheckWord(saveData, i) && ml->index == worldman->GetWordParamPart(i) && (wp = worldman->GetWordParamPtr(i)) != 0) {
+                if (ml->dy <= my) {
+                    ccKanjiStrcat(str, wp->word, 16);
+                    if (ml->select == my) {
+                        wn = i;
+                        menuWindow->DispSelectCursol(39.0f, y + 16 + dy * 20, 8, ml->select - ml->dy, alpha, 3);
+                    }
+                    if (reverseHead & (1 << dy)) {
+                        menuKanji->SetColor(0);
+                    }
+                    else {
+                        menuKanji->SetColor(7);
+                    }
+                    menuKanji->SetAlpha(kanjiAlpha);
+                    menuKanji->SetPos(53.0f, y + 16 + dy * 20);
+                    menuKanji->MakePacket(dy, 1);
+                    dy++;
+                }
+                my++;
+                if (dy >= 8) {
+                    break;
+                }
+            }
+        }
+        menuKanji->Extract(str);
+    }
+    else {
+        strcpy(str, ccKanjiStrSeparate(gtNewStr0, 0));
+        strcat(str, ccKanjiStrSeparate(gtNewStr0, 1));
+        strcat(str, ccKanjiStrSeparate(gtNewStr0, 2));
+        strcat(str, ccKanjiStrSeparate(gtNewStr0, 3));
+        strcat(str, ccKanjiStrSeparate(gtNewStr0, worldman->GetFieldAttrb() + 4));
+        ccKanjiStrcat(str, "Area Information", 16);
+        menuKanji->SetClm(16, 0, 0, 1);
+        menuKanji->Extract(str);
+        y = yb + 112;
+        menuWindow->SetPos(39.0f, y);
+        menuWindow->DispSquare(8, 2, 0);
+        if (ml->y) {
+            for (i = 0; i < ml->y; i++) {
+                if (ml->select == i) {
+                    menuWindow->DispSelectCursol(39.0f, y + 16 + i * 20, 8, ml->select, alpha, 3);
+                }
+                if (reverseHead & (1 << i)) {
+                    menuKanji->SetColor(0);
+                }
+                else {
+                    menuKanji->SetColor(7);
+                }
+                menuKanji->SetAlpha(kanjiAlpha);
+                menuKanji->SetPos(53.0f, y + 16 + i * 20);
+                menuKanji->MakePacket(i, 1);
+            }
+        }
+        else {
+            menuKanji->SetColor(7);
+            menuKanji->SetAlpha(kanjiAlpha);
+            menuKanji->SetPos(53.0f, y + 16);
+            menuKanji->MakePacket(5, 1);
+        }
+        y = yb + 192;
+        menuWindow->SetPos(39.0f, y);
+        menuWindow->DispSquare(8, 5, 0);
+        menuKanji->SetColor(7);
+        menuKanji->SetAlpha(kanjiAlpha);
+        menuKanji->SetPos(53.0f, y + 16);
+        menuKanji->MakePacket(2, 1);
+        menuKanji->SetPos(53.0f, y + 76);
+        menuKanji->MakePacket(3, 1);
+        menuKanji->SetPos(109.0f, y + 96);
+        menuKanji->MakePacket(4, 1);
+        font->SetType(1);
+        font->ctrl |= 0x10;
+        font->SetColor(7);
+        font->SetAlpha(kanjiAlpha);
+        font->ccSprite::SetPos(95, y + 36);
+        font->MakePacketStr((char*)"Lv.", 0);
+        i = game->areaLevel;
+        if (i <= 0 || game->area == 0) {
+            wpm = worldman->wordparam;
+            if (worldman->eventAreaNumber == 0) {
+                i = wpm->enemyOfs + ((wpm->areaLevel - 1) * 25 + 10);
+                lv = worldman->GetFieldAttrb();
+            }
+            else {
+                info = worldman->GetEventAreaInfo();
+                i = info->enemy != 0xFF ? info->enemy : wpm->enemyOfs + ((wpm->areaLevel - 1) * 25 + 10);
+                if (i < 0) {
+                    i = 0;
+                }
+                lv = 6;
+            }
+            i = ccAnalyzeEnemyList(game->server, lv, i);
+            game->areaLevel = i;
+        }
+        font->MakeNum(0, 2, i);
+        itemIcon->SetTexPos(0, 320, 9);
+        itemIcon->SetTexelSize(14, 16);
+        itemIcon->SetDrawSize(14.0f, 16.0f);
+        itemIcon->SetColor(7);
+        itemIcon->SetAlpha(kanjiAlpha);
+        itemIcon->SetPos(92.0f, y + 94);
+        itemIcon->MakePacket(worldman->GetFieldAttrb(), 1);
+    }
+    y = yb + 112;
+    menuWindow->SetPos(206.0f, y);
+    menuWindow->DispSquare(17, 9, "STATUS");
+    str[0] = 0;
+    for (i = 0; i < 8; i++) {
+        ccKanjiStrcat(str, gtNewStr1[i], 16);
+    }
+    settingKanji[4]->Extract(str);
+    settingKanji[4]->SetClm(16, 0, 0, 1);
+    str[0] = 0;
+    for (i = 0; i < 4; i++) {
+        ccKanjiStrcat(str, gtNewStr1[i + 8], 16);
+    }
+    settingKanji[5]->Extract(str);
+    settingKanji[5]->SetClm(16, 0, 0, 1);
+    settingKanji[4]->SetColor(7);
+    settingKanji[4]->SetAlpha(alpha);
+    for (i = 0; i < 8; i++) {
+        settingKanji[4]->SetPos(220.0f, y + 16 + i * 20);
+        settingKanji[4]->MakePacket(i, 1);
+    }
+    settingKanji[5]->SetColor(7);
+    settingKanji[5]->SetAlpha(alpha);
+    settingKanji[5]->SetPos(220.0f, y + 176);
+    settingKanji[5]->MakePacket(0, 1);
+    y = yb + 8;
+    settingKanji[5]->SetColor(17);
+    settingKanji[5]->SetAlpha(alpha);
+    settingKanji[5]->SetPos(104.0f, y);
+    settingKanji[5]->MakePacket(1, 1);
+    settingKanji[5]->SetPos(216.0f, y);
+    settingKanji[5]->MakePacket(2, 1);
+    settingKanji[5]->SetPos(328.0f, y);
+    settingKanji[5]->MakePacket(3, 1);
+    if (exceptionDisp != 4) {
+        x = (exceptionDisp - 1) * 112 + 92;
+        y = yb + 27;
+        menuWindow->SetTexPos(0, 216, 4);
+        menuWindow->SetTexelSize(16, 16);
+        a = ccSys->count % 24;
+        if (a < 12) {
+            a = (a << 7) / 12;
+        }
+        else {
+            a = ((24 - a) << 7) / 12;
+        }
+        if (alpha < a) {
+            a = alpha;
+        }
+        menuWindow->SetAlpha(a);
+        menuWindow->SetPos(x, y);
+        menuWindow->SetDrawSize(16.0f, 16.0f);
+        menuWindow->MakePacket(0, 1);
+        menuWindow->SetDrawSize(96.0f, 16.0f);
+        menuWindow->MakePacket(4, 1);
+        menuWindow->SetDrawSize(16.0f, 16.0f);
+        menuWindow->MakePacket(1, 1);
+        menuWindow->SetPos(x, y + 16);
+        menuWindow->SetDrawSize(16.0f, 16.0f);
+        menuWindow->MakePacket(2, 1);
+        menuWindow->SetPos(x + 112, y + 16);
+        menuWindow->SetDrawSize(16.0f, 16.0f);
+        menuWindow->MakePacket(3, 1);
+        menuWindow->SetPos(x, y + 32);
+        menuWindow->SetDrawSize(16.0f, 16.0f);
+        menuWindow->MakePacket(6, 1);
+        menuWindow->SetDrawSize(96.0f, 16.0f);
+        menuWindow->MakePacket(5, 1);
+        menuWindow->SetDrawSize(16.0f, 16.0f);
+        menuWindow->MakePacket(7, 1);
+    }
+    x = 64;
+    y = yb + 44;
+    settingKanji[3]->kt = 2;
+    settingKanji[3]->SetColor(7);
+    settingKanji[3]->SetAlpha(alpha);
+    settingKanji[3]->SetPos(64.0f, y);
+    settingKanji[3]->Disp(ccKanjiStrSeparate(serverStr, ServerOf(game)), 1);
+    settingKanjiSend[3] = 0;
+    settingKanji[3]->kt = 0;
+    if (exceptionDisp > 0) {
+        wp = worldman->GetWordParamPtr(exceptionDisp == 1 ? wn : temp[0]);
+        if (wp) {
+            x = 104;
+            settingKanji[0]->SetPos(104.0f, y + 2);
+            settingKanji[0]->SetColor(7);
+            settingKanji[0]->SetAlpha(alpha);
+            settingKanji[0]->Disp(wp->word);
+            settingKanjiSend[0] = 0;
+            settingKanji[0]->kt = 0;
+        }
+    }
+    if (exceptionDisp >= 2) {
+        wp = worldman->GetWordParamPtr(exceptionDisp == 2 ? wn : temp[1]);
+        if (wp) {
+            x += 112;
+            settingKanji[1]->SetPos(x, y + 2);
+            settingKanji[1]->SetColor(7);
+            settingKanji[1]->SetAlpha(alpha);
+            settingKanji[1]->Disp(wp->word);
+            settingKanjiSend[1] = 0;
+            settingKanji[1]->kt = 0;
+        }
+    }
+    if (exceptionDisp >= 3) {
+        wp = worldman->GetWordParamPtr(exceptionDisp == 3 ? wn : temp[2]);
+        if (wp) {
+            settingKanji[2]->SetPos(x + 112, y + 2);
+            settingKanji[2]->SetColor(7);
+            settingKanji[2]->SetAlpha(alpha);
+            settingKanji[2]->Disp(wp->word);
+            settingKanjiSend[2] = 0;
+            settingKanji[2]->kt = 0;
+        }
+    }
+    y = yb + 116;
+    for (i = 0; i < 3; i++) {
+        x = i * 44 + 336;
+        menuWindow->SetTexPos(0, 216, 4);
+        menuWindow->SetTexelSize(16, 16);
+        if (i == exceptionDisp - 1) {
+            menuWindow->SetAlpha(a);
+        }
+        else {
+            menuWindow->SetAlpha(alpha);
+        }
+            menuWindow->SetPos(x, y);
+            menuWindow->SetDrawSize(16.0f, 16.0f);
+            menuWindow->MakePacket(0, 1);
+            menuWindow->SetDrawSize(10.0f, 16.0f);
+            menuWindow->MakePacket(4, 1);
+            menuWindow->SetDrawSize(16.0f, 16.0f);
+            menuWindow->MakePacket(1, 1);
+        menuWindow->SetPos(x, y + 16);
+        menuWindow->SetDrawSize(16.0f, 168.0f);
+        menuWindow->MakePacket(2, 1);
+        menuWindow->SetPos(26.0f + x, 16.0f + y);
+        menuWindow->SetDrawSize(16.0f, 168.0f);
+        menuWindow->MakePacket(3, 1);
+        menuWindow->SetPos(x, y + 184);
+        menuWindow->SetDrawSize(16.0f, 16.0f);
+        menuWindow->MakePacket(6, 1);
+        menuWindow->SetDrawSize(10.0f, 16.0f);
+        menuWindow->MakePacket(5, 1);
+        menuWindow->SetDrawSize(16.0f, 16.0f);
+        menuWindow->MakePacket(7, 1);
+    }
+    dwp.pri = 0;
+    dwp.fieldType = 0xFF;
+    dwp.dungeonSize = 0xFF;
+    dwp.weather = 0xFF;
+    dwp.ground = 0xFF;
+    dwp.object = 0xFF;
+    dwp.areaLevel = 0xFF;
+    dwp.enemyOfs = 0xFF;
+    dwp.itemOfs = 0xFF;
+    dwp.circleOfs = 0xFF;
+    switch (exceptionDisp) {
+    case 1:
+        twp[0] = worldman->GetWordParamPtr(wn);
+        twp[1] = &dwp;
+        twp[2] = &dwp;
+        break;
+    case 2:
+        twp[0] = worldman->GetWordParamPtr(temp[0]);
+        twp[1] = worldman->GetWordParamPtr(wn);
+        twp[2] = &dwp;
+        break;
+    case 3:
+        twp[0] = worldman->GetWordParamPtr(temp[0]);
+        twp[1] = worldman->GetWordParamPtr(temp[1]);
+        twp[2] = worldman->GetWordParamPtr(wn);
+        break;
+    case 4:
+        twp[0] = worldman->GetWordParamPtr(temp[0]);
+        twp[1] = worldman->GetWordParamPtr(temp[1]);
+        twp[2] = worldman->GetWordParamPtr(temp[2]);
+        break;
+    }
+    y = yb + 136;
+    menuWindowA->SetTexPos(0, 192, 2);
+    menuWindowA->SetTexelSize(32, 24);
+    aa = alpha - (alpha >> 3);
+    aa1 = alpha - (alpha >> 1);
+    for (i = 0; i < 3; i++) {
+        x = i * 44 + 357;
+        if (twp[i]->fieldType != 0xFF) {
+            menuWindowA->SetColor(7);
+            menuWindowA->SetAlpha(aa);
+            menuWindowA->SetDrawSize(32.0f, 24.0f);
+            menuWindowA->SetCenter(-16.0f, -12.0f);
+            menuWindowA->SetPos(x, y);
+            menuWindowA->Scale(0.5f);
+            menuWindowA->MakePacket(0, 1);
+            menuWindowA->SetColor(ccGetGtNewColor(twp[0]->pri, twp[1]->pri, twp[2]->pri, twp[0]->fieldType, twp[1]->fieldType, twp[2]->fieldType, i));
+            menuWindowA->SetAlpha(aa1);
+            menuWindowA->SetDrawSize(32.0f, 24.0f);
+            menuWindowA->SetCenter(-16.0f, -12.0f);
+            menuWindowA->SetPos(x, y);
+            spd = 1.2f + (rand() % 600) / 1000.0f;
+            menuWindowA->Scale(spd);
+            menuWindowA->MakePacket(1, 1);
+        }
+        if (twp[i]->dungeonSize != 0xFF) {
+            menuWindowA->SetColor(7);
+            menuWindowA->SetAlpha(aa);
+            menuWindowA->SetDrawSize(32.0f, 24.0f);
+            menuWindowA->SetCenter(-16.0f, -12.0f);
+            menuWindowA->SetPos(x, y + 20);
+            menuWindowA->Scale(0.5f);
+            menuWindowA->MakePacket(0, 1);
+            menuWindowA->SetColor(ccGetGtNewColor(twp[0]->pri, twp[1]->pri, twp[2]->pri, twp[0]->dungeonSize, twp[1]->dungeonSize, twp[2]->dungeonSize, i));
+            menuWindowA->SetAlpha(aa1);
+            menuWindowA->SetDrawSize(32.0f, 24.0f);
+            menuWindowA->SetCenter(-16.0f, -12.0f);
+            menuWindowA->SetPos(x, y + 20);
+            spd = 1.2f + (rand() % 600) / 1000.0f;
+            menuWindowA->Scale(spd);
+            menuWindowA->MakePacket(1, 1);
+        }
+        if (twp[i]->weather != 0xFF) {
+            menuWindowA->SetColor(7);
+            menuWindowA->SetAlpha(aa);
+            menuWindowA->SetDrawSize(32.0f, 24.0f);
+            menuWindowA->SetCenter(-16.0f, -12.0f);
+            menuWindowA->SetPos(x, y + 40);
+            menuWindowA->Scale(0.5f);
+            menuWindowA->MakePacket(0, 1);
+            menuWindowA->SetColor(ccGetGtNewColor(twp[0]->pri, twp[1]->pri, twp[2]->pri, twp[0]->weather, twp[1]->weather, twp[2]->weather, i));
+            menuWindowA->SetAlpha(aa1);
+            menuWindowA->SetDrawSize(32.0f, 24.0f);
+            menuWindowA->SetCenter(-16.0f, -12.0f);
+            menuWindowA->SetPos(x, y + 40);
+            spd = 1.2f + (rand() % 600) / 1000.0f;
+            menuWindowA->Scale(spd);
+            menuWindowA->MakePacket(1, 1);
+        }
+        if (twp[i]->ground != 0xFF) {
+            menuWindowA->SetColor(7);
+            menuWindowA->SetAlpha(aa);
+            menuWindowA->SetDrawSize(32.0f, 24.0f);
+            menuWindowA->SetCenter(-16.0f, -12.0f);
+            menuWindowA->SetPos(x, y + 60);
+            menuWindowA->Scale(0.5f);
+            menuWindowA->MakePacket(0, 1);
+            menuWindowA->SetColor(ccGetGtNewColor(twp[0]->pri, twp[1]->pri, twp[2]->pri, twp[0]->ground, twp[1]->ground, twp[2]->ground, i));
+            menuWindowA->SetAlpha(aa1);
+            menuWindowA->SetDrawSize(32.0f, 24.0f);
+            menuWindowA->SetCenter(-16.0f, -12.0f);
+            menuWindowA->SetPos(x, y + 60);
+            spd = 1.2f + (rand() % 600) / 1000.0f;
+            menuWindowA->Scale(spd);
+            menuWindowA->MakePacket(1, 1);
+        }
+        if (twp[i]->object != 0xFF) {
+            menuWindowA->SetColor(7);
+            menuWindowA->SetAlpha(aa);
+            menuWindowA->SetDrawSize(32.0f, 24.0f);
+            menuWindowA->SetCenter(-16.0f, -12.0f);
+            menuWindowA->SetPos(x, y + 80);
+            menuWindowA->Scale(0.5f);
+            menuWindowA->MakePacket(0, 1);
+            menuWindowA->SetColor(ccGetGtNewColor(twp[0]->pri, twp[1]->pri, twp[2]->pri, twp[0]->object, twp[1]->object, twp[2]->object, i));
+            menuWindowA->SetAlpha(aa1);
+            menuWindowA->SetDrawSize(32.0f, 24.0f);
+            menuWindowA->SetCenter(-16.0f, -12.0f);
+            menuWindowA->SetPos(x, y + 80);
+            spd = 1.2f + (rand() % 600) / 1000.0f;
+            menuWindowA->Scale(spd);
+            menuWindowA->MakePacket(1, 1);
+        }
+        if (twp[i]->areaLevel != 0xFF) {
+            menuWindowA->SetColor(7);
+            menuWindowA->SetAlpha(aa);
+            menuWindowA->SetDrawSize(32.0f, 24.0f);
+            menuWindowA->SetCenter(-16.0f, -12.0f);
+            menuWindowA->SetPos(x, y + 100);
+            menuWindowA->Scale(0.5f);
+            menuWindowA->MakePacket(0, 1);
+            menuWindowA->SetColor(ccGetGtNewColor(twp[0]->pri, twp[1]->pri, twp[2]->pri, twp[0]->areaLevel, twp[1]->areaLevel, twp[2]->areaLevel, i));
+            menuWindowA->SetAlpha(aa1);
+            menuWindowA->SetDrawSize(32.0f, 24.0f);
+            menuWindowA->SetCenter(-16.0f, -12.0f);
+            menuWindowA->SetPos(x, y + 100);
+            spd = 1.2f + (rand() % 600) / 1000.0f;
+            menuWindowA->Scale(spd);
+            menuWindowA->MakePacket(1, 1);
+        }
+        if (twp[i]->enemyOfs != 0xFF) {
+            menuWindowA->SetColor(7);
+            menuWindowA->SetAlpha(aa);
+            menuWindowA->SetDrawSize(32.0f, 24.0f);
+            menuWindowA->SetCenter(-16.0f, -12.0f);
+            menuWindowA->SetPos(x, y + 120);
+            menuWindowA->Scale(0.5f);
+            menuWindowA->MakePacket(0, 1);
+            menuWindowA->SetColor(ccGetGtNewColor(twp[0]->pri, twp[1]->pri, twp[2]->pri, twp[0]->enemyOfs, twp[1]->enemyOfs, twp[2]->enemyOfs, i));
+            menuWindowA->SetAlpha(aa1);
+            menuWindowA->SetDrawSize(32.0f, 24.0f);
+            menuWindowA->SetCenter(-16.0f, -12.0f);
+            menuWindowA->SetPos(x, y + 120);
+            spd = 1.2f + (rand() % 600) / 1000.0f;
+            menuWindowA->Scale(spd);
+            menuWindowA->MakePacket(1, 1);
+        }
+        if (twp[i]->itemOfs != 0xFF) {
+            menuWindowA->SetColor(7);
+            menuWindowA->SetAlpha(aa);
+            menuWindowA->SetDrawSize(32.0f, 24.0f);
+            menuWindowA->SetCenter(-16.0f, -12.0f);
+            menuWindowA->SetPos(x, y + 140);
+            menuWindowA->Scale(0.5f);
+            menuWindowA->MakePacket(0, 1);
+            menuWindowA->SetColor(ccGetGtNewColor(twp[0]->pri, twp[1]->pri, twp[2]->pri, twp[0]->itemOfs, twp[1]->itemOfs, twp[2]->itemOfs, i));
+            menuWindowA->SetAlpha(aa1);
+            menuWindowA->SetDrawSize(32.0f, 24.0f);
+            menuWindowA->SetCenter(-16.0f, -12.0f);
+            menuWindowA->SetPos(x, y + 140);
+            spd = 1.2f + (rand() % 600) / 1000.0f;
+            menuWindowA->Scale(spd);
+            menuWindowA->MakePacket(1, 1);
+        }
+        if (twp[i]->circleOfs != 0xFF) {
+            menuWindowA->SetColor(7);
+            menuWindowA->SetAlpha(aa);
+            menuWindowA->SetDrawSize(32.0f, 24.0f);
+            menuWindowA->SetCenter(-16.0f, -12.0f);
+            menuWindowA->SetPos(x, y + 160);
+            menuWindowA->Scale(0.5f);
+            menuWindowA->MakePacket(0, 1);
+            menuWindowA->SetColor(ccGetGtNewColor(twp[0]->pri, twp[1]->pri, twp[2]->pri, twp[0]->circleOfs, twp[1]->circleOfs, twp[2]->circleOfs, i));
+            menuWindowA->SetAlpha(aa1);
+            menuWindowA->SetDrawSize(32.0f, 24.0f);
+            menuWindowA->SetCenter(-16.0f, -12.0f);
+            menuWindowA->SetPos(x, y + 160);
+            spd = 1.2f + (rand() % 600) / 1000.0f;
+            menuWindowA->Scale(spd);
+            menuWindowA->MakePacket(1, 1);
+        }
+    }
+}
+#else
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/menu", GtNewMenuDisp__10ccMenuCtrlFv);
+#endif
 INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit21514);
 #ifdef NON_MATCHING
 // Opens a gate from the order list: the chosen entry's address is confirmed, then the gate opens
