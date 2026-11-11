@@ -3206,9 +3206,12 @@ owns its data and BSS.
 `ccSndBgmCtrl` sets `sqReadyFlag` once after its outer `switch`; the jump table sends
 cases 6 and 7 straight there, and case 4 returns without it when the scene cannot be
 replaced. Its town-type, play-type and `dtBgm` tests are compare
-chains, so their cases are listed in the reverse of retail's test order. The draft
-differs only in case 2's registers, where the constants 3, 1 and 2 take the registers
-one place lower than retail's.
+chains, so their cases are listed in the reverse of retail's test order. Case 2's
+town-switch constants 3, 1 and 2 each interfere with the inlined `ccPortVolSet`
+volume webs, which are live from entry; with 25 or more neighbours they are deferred
+and colored first. Both crisis tests read `saveData` through one `sd` local
+(`FAKEMATCH`), which merges the two loads into a single web and leaves the constants
+under the limit, giving retail's registers.
 
 `ccSeSetParamInu` auto-inlines `ccSeSetParamPC` and returns after the footstep
 path. `SeStepNote` is an inferred inline helper; its name is ours. Factoring
