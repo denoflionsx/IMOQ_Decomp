@@ -1203,8 +1203,16 @@ ccThunderElement::~ccThunderElement()
     delete m_bow;
 }
 INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", Draw__16ccThunderElementFv);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5984);
-INCLUDE_ASM("asm/gcmn/nonmatchings/source/effect2", __ct__12ccIceElementFi);
+ccIceElement::ccIceElement(int type)
+{
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    char* nameTbl[9] = { "CMP_x201a", "CMP_x201b", "CMP_x201c", "CMP_x201d", "CMP_x202a", "CMP_x202b", "CMP_x202c", "CMP_x202d", "CMP_x203a" };
+
+    if (type < 0 || type > 8) {
+        type = abs(ccRand()) % 8;
+    }
+    m_cmpIce = new ccClump(ccsc, nameTbl[type]);
+}
 ccIceElement::~ccIceElement()
 {
     delete m_cmpIce;

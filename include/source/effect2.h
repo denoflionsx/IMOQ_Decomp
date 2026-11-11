@@ -381,6 +381,7 @@ class ccIceElement : public ccDrawElement {
 public:
     /* 0x190 */ ccClump* m_cmpIce;
 
+    ccIceElement(int type);
     ~ccIceElement();
     void Draw();
 }; /* size 0x1A0 */
