@@ -1,4 +1,3 @@
-#include "include_asm.h"
 #include "libvu0.h"
 #include "eetypes.h"
 #include "ieee_words.h"
@@ -42,46 +41,6 @@ int sceVu0ClipScreen3(float v0[4], float v1[4], float v2[4]);
 int sceVu0ClipAll(float minv[4], float maxv[4], float ms[4][4], float vm[][4], int n);
 void sceVpu0Reset(void);
 
-static __inline__ u_long128 vu_pextlw(u_long128 a, u_long128 b)
-{
-    u_long128 result;
-
-    __asm__("pextlw %0,%1,%2" : "=r"(result) : "r"(a), "r"(b));
-    return result;
-}
-
-static __inline__ u_long128 vu_pextuw(u_long128 a, u_long128 b)
-{
-    u_long128 result;
-
-    __asm__("pextuw %0,%1,%2" : "=r"(result) : "r"(a), "r"(b));
-    return result;
-}
-
-static __inline__ u_long128 vu_pcpyld(u_long128 a, u_long128 b)
-{
-    u_long128 result;
-
-    __asm__("pcpyld %0,%1,%2" : "=r"(result) : "r"(a), "r"(b));
-    return result;
-}
-
-static __inline__ u_long128 vu_pcpyud(u_long128 a, u_long128 b)
-{
-    u_long128 result;
-
-    __asm__("pcpyud %0,%1,%2" : "=r"(result) : "r"(a), "r"(b));
-    return result;
-}
-
-static __inline__ unsigned int vu_float_word(float value)
-{
-    unsigned int word;
-
-    GET_FLOAT_WORD(word, value);
-    return word;
-}
-
 void sceVu0ApplyMatrix(float v0[4], float m0[4][4], float v1[4])
 {
     VU_LOAD(4, m0, 0);
@@ -96,27 +55,30 @@ void sceVu0ApplyMatrix(float v0[4], float m0[4][4], float v1[4])
     VU_STORE(9, v0, 0);
 }
 
-#ifdef NON_MATCHING
+// Whole-routine assembly statements keep the library's fixed scratch registers and trapping addi loop counters;
+// the assembler fills their branch delay slots.
 void sceVu0MulMatrix(float m0[4][4], float m1[4][4], float m2[4][4])
 {
-    int i;
-
-    VU_LOAD(4, m1, 0);
-    VU_LOAD(5, m1, 16);
-    VU_LOAD(6, m1, 32);
-    VU_LOAD(7, m1, 48);
-    for (i = 0; i < 4; i++) {
-        VU_LOAD(8, m2[i], 0);
-        VU_OP("vmulax.xyzw ACC,$vf4,$vf8x");
-        VU_OP("vmadday.xyzw ACC,$vf5,$vf8y");
-        VU_OP("vmaddaz.xyzw ACC,$vf6,$vf8z");
-        VU_OP("vmaddw.xyzw $vf9,$vf7,$vf8w");
-        VU_STORE(9, m0[i], 0);
-    }
+    __asm__ volatile(
+        "lqc2 $vf4,0x0(%1)\n\t"
+        "lqc2 $vf5,0x10(%1)\n\t"
+        "lqc2 $vf6,0x20(%1)\n\t"
+        "lqc2 $vf7,0x30(%1)\n\t"
+        "li $7,4\n"
+        "0:\n"
+        "lqc2 $vf8,0x0(%2)\n\t"
+        "vmulax.xyzw ACC,$vf4,$vf8x\n\t"
+        "vmadday.xyzw ACC,$vf5,$vf8y\n\t"
+        "vmaddaz.xyzw ACC,$vf6,$vf8z\n\t"
+        "vmaddw.xyzw $vf9,$vf7,$vf8w\n\t"
+        "sqc2 $vf9,0x0(%0)\n\t"
+        "addi $7,$7,-1\n\t"
+        "addi %2,%2,0x10\n\t"
+        "addi %0,%0,0x10\n\t"
+        "bne $0,$7,0b"
+        : : "r"(m0), "r"(m1), "r"(m2) : "$7"
+    );
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/sceVu0ApplyMatrix", sceVu0MulMatrix);
-#endif
 
 void sceVu0OuterProduct(float v0[4], float v1[4], float v2[4])
 {
@@ -141,7 +103,6 @@ float sceVu0InnerProduct(float v0[4], float v1[4])
     return result;
 }
 
-#ifdef NON_MATCHING
 void sceVu0Normalize(float v0[4], float v1[4])
 {
     VU_LOAD(4, v1, 0);
@@ -159,9 +120,6 @@ void sceVu0Normalize(float v0[4], float v1[4])
     VU_OP("vmulq.xyz $vf6,$vf4,Q");
     VU_STORE(6, v0, 0);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/sceVu0ApplyMatrix", sceVu0Normalize);
-#endif
 
 void sceVu0TransposeMatrix(float m0[4][4], float m1[4][4])
 {
@@ -188,45 +146,39 @@ void sceVu0TransposeMatrix(float m0[4][4], float m1[4][4])
     );
 }
 
-#ifdef NON_MATCHING
 // Rigid affine inverse: transpose the orthonormal basis and negate its translation.
 void sceVu0InversMatrix(float m0[4][4], float m1[4][4])
 {
-    u_long128* out = (u_long128*)m0;
-    const u_long128* in = (const u_long128*)m1;
-    u_long128 a = in[0];
-    u_long128 b = in[1];
-    u_long128 c = in[2];
-    u_long128 d;
-    u_long128 low0, high0, low1, high1;
-
-    VU_LOAD(4, m1, 48);
-    VU_OP("vmove.xyzw $vf5,$vf4");
-    VU_OP("vsub.xyz $vf4,$vf4,$vf4");
-    VU_OP("vmove.xyzw $vf9,$vf4");
-    __asm__ volatile("qmfc2 %0,$vf4" : "=r"(d));
-    low0 = vu_pextlw(b, a);
-    high0 = vu_pextuw(b, a);
-    low1 = vu_pextlw(d, c);
-    high1 = vu_pextuw(d, c);
-    a = vu_pcpyld(low1, low0);
-    b = vu_pcpyud(low0, low1);
-    c = vu_pcpyld(high1, high0);
-    VU_SET(6, a);
-    VU_SET(7, b);
-    VU_SET(8, c);
-    VU_OP("vmulax.xyz ACC,$vf6,$vf5x");
-    VU_OP("vmadday.xyz ACC,$vf7,$vf5y");
-    VU_OP("vmaddz.xyz $vf4,$vf8,$vf5z");
-    VU_OP("vsub.xyz $vf4,$vf9,$vf4");
-    out[0] = a;
-    out[1] = b;
-    out[2] = c;
-    VU_STORE(4, m0, 48);
+    __asm__ volatile(
+        "lq $8,0x0(%1)\n\t"
+        "lq $9,0x10(%1)\n\t"
+        "lq $10,0x20(%1)\n\t"
+        "lqc2 $vf4,0x30(%1)\n\t"
+        "vmove.xyzw $vf5,$vf4\n\t"
+        "vsub.xyz $vf4,$vf4,$vf4\n\t"
+        "vmove.xyzw $vf9,$vf4\n\t"
+        "qmfc2 $11,$vf4\n\t"
+        "pextlw $12,$9,$8\n\t"
+        "pextuw $13,$9,$8\n\t"
+        "pextlw $14,$11,$10\n\t"
+        "pextuw $15,$11,$10\n\t"
+        "pcpyld $8,$14,$12\n\t"
+        "pcpyud $9,$12,$14\n\t"
+        "pcpyld $10,$15,$13\n\t"
+        "qmtc2 $8,$vf6\n\t"
+        "qmtc2 $9,$vf7\n\t"
+        "qmtc2 $10,$vf8\n\t"
+        "vmulax.xyz ACC,$vf6,$vf5x\n\t"
+        "vmadday.xyz ACC,$vf7,$vf5y\n\t"
+        "vmaddz.xyz $vf4,$vf8,$vf5z\n\t"
+        "vsub.xyz $vf4,$vf9,$vf4\n\t"
+        "sq $8,0x0(%0)\n\t"
+        "sq $9,0x10(%0)\n\t"
+        "sq $10,0x20(%0)\n\t"
+        "sqc2 $vf4,0x30(%0)"
+        : : "r"(m0), "r"(m1) : "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15"
+    );
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/sceVu0ApplyMatrix", sceVu0InversMatrix);
-#endif
 
 void sceVu0DivVector(float v0[4], float v1[4], float q)
 {
@@ -374,158 +326,182 @@ void sceVu0UnitMatrix(float m[4][4])
     VU_STORE(7, m, 0);
 }
 
-#ifdef NON_MATCHING
-// VF6.x supplies the adjusted angle; VF4.xy returns sine/cosine and VF5 is cleared.
-// Retail passes the sign in a3; this draft uses the C argument convention.
-static void _sceVu0ecossin(int negative)
+// VF6.x supplies the adjusted angle and $7 selects the cosine's sign; VF4.xy returns sine/cosine and VF5 is cleared.
+// The axis rotations call it from their own assembly, so it takes no C arguments.
+static void _sceVu0ecossin(void)
 {
-    VU_LOAD(5, S5432, 0);
-    VU_OP("vmr32.w $vf6,$vf6");
-    VU_OP("vaddx.x $vf4,$vf0,$vf6x");
-    VU_OP("vmul.x $vf6,$vf6,$vf6");
-    VU_OP("vmulx.yzw $vf4,$vf4,$vf0x");
-    VU_OP("vmulw.xyzw $vf8,$vf5,$vf6w");
-    VU_OP("vsub.xyzw $vf5,$vf0,$vf0");
-    VU_OP("vmulx.xyzw $vf8,$vf8,$vf6x");
-    VU_OP("vmulx.xyz $vf8,$vf8,$vf6x");
-    VU_OP("vaddw.x $vf4,$vf4,$vf8w");
-    VU_OP("vmulx.xy $vf8,$vf8,$vf6x");
-    VU_OP("vaddz.x $vf4,$vf4,$vf8z");
-    VU_OP("vmulx.x $vf8,$vf8,$vf6x");
-    VU_OP("vaddy.x $vf4,$vf4,$vf8y");
-    VU_OP("vaddx.x $vf4,$vf4,$vf8x");
-    VU_OP("vaddx.xy $vf4,$vf5,$vf4x");
-    VU_OP("vmul.x $vf7,$vf4,$vf4");
-    VU_OP("vsubx.w $vf7,$vf0,$vf7x");
-    VU_OP("vsqrt Q,$vf7w");
-    VU_OP("vwaitq");
-    VU_OP("vaddq.x $vf7,$vf0,Q");
-    if (negative) {
-        VU_OP("vsubx.x $vf4,$vf5,$vf7x");
-    }
-    else {
-        VU_OP("vaddx.x $vf4,$vf5,$vf7x");
-    }
+    __asm__ volatile(
+        "la $8,S5432\n\t"
+        "lqc2 $vf5,0x0($8)\n\t"
+        "vmr32.w $vf6,$vf6\n\t"
+        "vaddx.x $vf4,$vf0,$vf6x\n\t"
+        "vmul.x $vf6,$vf6,$vf6\n\t"
+        "vmulx.yzw $vf4,$vf4,$vf0x\n\t"
+        "vmulw.xyzw $vf8,$vf5,$vf6w\n\t"
+        "vsub.xyzw $vf5,$vf0,$vf0\n\t"
+        "vmulx.xyzw $vf8,$vf8,$vf6x\n\t"
+        "vmulx.xyz $vf8,$vf8,$vf6x\n\t"
+        "vaddw.x $vf4,$vf4,$vf8w\n\t"
+        "vmulx.xy $vf8,$vf8,$vf6x\n\t"
+        "vaddz.x $vf4,$vf4,$vf8z\n\t"
+        "vmulx.x $vf8,$vf8,$vf6x\n\t"
+        "vaddy.x $vf4,$vf4,$vf8y\n\t"
+        "vaddx.x $vf4,$vf4,$vf8x\n\t"
+        "vaddx.xy $vf4,$vf5,$vf4x\n\t"
+        "vmul.x $vf7,$vf4,$vf4\n\t"
+        "vsubx.w $vf7,$vf0,$vf7x\n\t"
+        "vsqrt Q,$vf7w\n\t"
+        "vwaitq\n\t"
+        "vaddq.x $vf7,$vf0,Q\n\t"
+        "bne $7,$0,0f\n\t"
+        "vaddx.x $vf4,$vf5,$vf7x\n\t"
+        "b 1f\n"
+        "0:\n"
+        "vsubx.x $vf4,$vf5,$vf7x\n"
+        "1:\n"
+        : : : "$8"
+    );
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/sceVu0ApplyMatrix", _sceVu0ecossin);
-#endif
 
-#ifdef NON_MATCHING
+// The return address rides in $6 across the helper call; $7 carries the cosine-branch flag, then the row count.
 void sceVu0RotMatrixZ(float m0[4][4], float m1[4][4], float angle)
 {
-    int i;
-    int negative = angle < 0.0f;
-    float adjusted;
-    unsigned int word;
-
-    if (negative) {
-        adjusted = 1.57079637050628662109375f + angle;
-    }
-    else {
-        adjusted = 1.57079637050628662109375f - angle;
-    }
-    word = vu_float_word(adjusted);
-    VU_SET(6, word);
-    _sceVu0ecossin(negative);
-    VU_OP("vmove.xyzw $vf6,$vf5");
-    VU_OP("vmove.xyzw $vf7,$vf5");
-    VU_OP("vmove.xyzw $vf9,$vf0");
-    VU_OP("vsub.xyz $vf9,$vf9,$vf9");
-    VU_OP("vmr32.xyzw $vf8,$vf9");
-    VU_OP("vsub.zw $vf4,$vf4,$vf4");
-    VU_OP("vaddx.y $vf6,$vf5,$vf4x");
-    VU_OP("vaddy.x $vf6,$vf5,$vf4y");
-    VU_OP("vsubx.x $vf7,$vf5,$vf4x");
-    VU_OP("vaddy.y $vf7,$vf5,$vf4y");
-    for (i = 0; i < 4; i++) {
-        VU_LOAD(4, m1[i], 0);
-        VU_OP("vmulax.xyzw ACC,$vf6,$vf4x");
-        VU_OP("vmadday.xyzw ACC,$vf7,$vf4y");
-        VU_OP("vmaddaz.xyzw ACC,$vf8,$vf4z");
-        VU_OP("vmaddw.xyzw $vf5,$vf9,$vf4w");
-        VU_STORE(5, m0[i], 0);
-    }
+    __asm__ volatile(
+        "mtc1 $0,$f0\n\t"
+        "c.lt.s %2,$f0\n\t"
+        "li.s $f0,1.57079637050628662109e0\n\t"
+        "bc1f 0f\n\t"
+        "add.s %2,$f0,%2\n\t"
+        "li $7,1\n\t"
+        "j 1f\n"
+        "0:\n"
+        "sub.s %2,$f0,%2\n\t"
+        "move $7,$0\n"
+        "1:\n"
+        "mfc1 $8,%2\n\t"
+        "qmtc2 $8,$vf6\n\t"
+        "move $6,$31\n\t"
+        "jal _sceVu0ecossin\n\t"
+        "move $31,$6\n\t"
+        "vmove.xyzw $vf6,$vf5\n\t"
+        "vmove.xyzw $vf7,$vf5\n\t"
+        "vmove.xyzw $vf9,$vf0\n\t"
+        "vsub.xyz $vf9,$vf9,$vf9\n\t"
+        "vmr32.xyzw $vf8,$vf9\n\t"
+        "vsub.zw $vf4,$vf4,$vf4\n\t"
+        "vaddx.y $vf6,$vf5,$vf4x\n\t"
+        "vaddy.x $vf6,$vf5,$vf4y\n\t"
+        "vsubx.x $vf7,$vf5,$vf4x\n\t"
+        "vaddy.y $vf7,$vf5,$vf4y\n\t"
+        "li $7,4\n"
+        "2:\n"
+        "lqc2 $vf4,0x0(%1)\n\t"
+        "vmulax.xyzw ACC,$vf6,$vf4x\n\t"
+        "vmadday.xyzw ACC,$vf7,$vf4y\n\t"
+        "vmaddaz.xyzw ACC,$vf8,$vf4z\n\t"
+        "vmaddw.xyzw $vf5,$vf9,$vf4w\n\t"
+        "sqc2 $vf5,0x0(%0)\n\t"
+        "addi $7,$7,-1\n\t"
+        "addi %1,%1,0x10\n\t"
+        "addi %0,%0,0x10\n\t"
+        "bne $0,$7,2b"
+        : : "r"(m0), "r"(m1), "f"(angle) : "$6", "$7", "$8"
+    );
 }
-#endif
 
-#ifdef NON_MATCHING
+// The return address rides in $6 across the helper call; $7 carries the cosine-branch flag, then the row count.
 void sceVu0RotMatrixX(float m0[4][4], float m1[4][4], float angle)
 {
-    int i;
-    int negative = angle < 0.0f;
-    float adjusted;
-    unsigned int word;
-
-    if (negative) {
-        adjusted = 1.57079637050628662109375f + angle;
-    }
-    else {
-        adjusted = 1.57079637050628662109375f - angle;
-    }
-    word = vu_float_word(adjusted);
-    VU_SET(6, word);
-    _sceVu0ecossin(negative);
-    VU_OP("vmove.xyzw $vf6,$vf5");
-    VU_OP("vmove.xyzw $vf7,$vf5");
-    VU_OP("vmove.xyzw $vf8,$vf5");
-    VU_OP("vmove.xyzw $vf9,$vf5");
-    VU_OP("vaddw.x $vf6,$vf5,$vf0w");
-    VU_OP("vaddw.w $vf9,$vf5,$vf0w");
-    VU_OP("vsub.zw $vf4,$vf4,$vf4");
-    VU_OP("vaddx.z $vf7,$vf5,$vf4x");
-    VU_OP("vaddy.y $vf7,$vf5,$vf4y");
-    VU_OP("vsubx.y $vf8,$vf5,$vf4x");
-    VU_OP("vaddy.z $vf8,$vf5,$vf4y");
-    for (i = 0; i < 4; i++) {
-        VU_LOAD(4, m1[i], 0);
-        VU_OP("vmulax.xyzw ACC,$vf6,$vf4x");
-        VU_OP("vmadday.xyzw ACC,$vf7,$vf4y");
-        VU_OP("vmaddaz.xyzw ACC,$vf8,$vf4z");
-        VU_OP("vmaddw.xyzw $vf5,$vf9,$vf4w");
-        VU_STORE(5, m0[i], 0);
-    }
+    __asm__ volatile(
+        "mtc1 $0,$f0\n\t"
+        "c.lt.s %2,$f0\n\t"
+        "li.s $f0,1.57079637050628662109e0\n\t"
+        "bc1f 0f\n\t"
+        "add.s %2,$f0,%2\n\t"
+        "li $7,1\n\t"
+        "j 1f\n"
+        "0:\n"
+        "sub.s %2,$f0,%2\n\t"
+        "move $7,$0\n"
+        "1:\n"
+        "mfc1 $8,%2\n\t"
+        "qmtc2 $8,$vf6\n\t"
+        "move $6,$31\n\t"
+        "jal _sceVu0ecossin\n\t"
+        "move $31,$6\n\t"
+        "vmove.xyzw $vf6,$vf5\n\t"
+        "vmove.xyzw $vf7,$vf5\n\t"
+        "vmove.xyzw $vf8,$vf5\n\t"
+        "vmove.xyzw $vf9,$vf5\n\t"
+        "vaddw.x $vf6,$vf5,$vf0w\n\t"
+        "vaddw.w $vf9,$vf5,$vf0w\n\t"
+        "vsub.zw $vf4,$vf4,$vf4\n\t"
+        "vaddx.z $vf7,$vf5,$vf4x\n\t"
+        "vaddy.y $vf7,$vf5,$vf4y\n\t"
+        "vsubx.y $vf8,$vf5,$vf4x\n\t"
+        "vaddy.z $vf8,$vf5,$vf4y\n\t"
+        "li $7,4\n"
+        "2:\n"
+        "lqc2 $vf4,0x0(%1)\n\t"
+        "vmulax.xyzw ACC,$vf6,$vf4x\n\t"
+        "vmadday.xyzw ACC,$vf7,$vf4y\n\t"
+        "vmaddaz.xyzw ACC,$vf8,$vf4z\n\t"
+        "vmaddw.xyzw $vf5,$vf9,$vf4w\n\t"
+        "sqc2 $vf5,0x0(%0)\n\t"
+        "addi $7,$7,-1\n\t"
+        "addi %1,%1,0x10\n\t"
+        "addi %0,%0,0x10\n\t"
+        "bne $0,$7,2b"
+        : : "r"(m0), "r"(m1), "f"(angle) : "$6", "$7", "$8"
+    );
 }
-#endif
 
-#ifdef NON_MATCHING
+// The return address rides in $6 across the helper call; $7 carries the cosine-branch flag, then the row count.
 void sceVu0RotMatrixY(float m0[4][4], float m1[4][4], float angle)
 {
-    int i;
-    int negative = angle < 0.0f;
-    float adjusted;
-    unsigned int word;
-
-    if (negative) {
-        adjusted = 1.57079637050628662109375f + angle;
-    }
-    else {
-        adjusted = 1.57079637050628662109375f - angle;
-    }
-    word = vu_float_word(adjusted);
-    VU_SET(6, word);
-    _sceVu0ecossin(negative);
-    VU_OP("vmove.xyzw $vf6,$vf5");
-    VU_OP("vmove.xyzw $vf7,$vf5");
-    VU_OP("vmove.xyzw $vf8,$vf5");
-    VU_OP("vmove.xyzw $vf9,$vf5");
-    VU_OP("vaddw.y $vf7,$vf5,$vf0w");
-    VU_OP("vaddw.w $vf9,$vf5,$vf0w");
-    VU_OP("vsub.zw $vf4,$vf4,$vf4");
-    VU_OP("vsubx.z $vf6,$vf5,$vf4x");
-    VU_OP("vaddy.x $vf6,$vf5,$vf4y");
-    VU_OP("vaddx.x $vf8,$vf5,$vf4x");
-    VU_OP("vaddy.z $vf8,$vf5,$vf4y");
-    for (i = 0; i < 4; i++) {
-        VU_LOAD(4, m1[i], 0);
-        VU_OP("vmulax.xyzw ACC,$vf6,$vf4x");
-        VU_OP("vmadday.xyzw ACC,$vf7,$vf4y");
-        VU_OP("vmaddaz.xyzw ACC,$vf8,$vf4z");
-        VU_OP("vmaddw.xyzw $vf5,$vf9,$vf4w");
-        VU_STORE(5, m0[i], 0);
-    }
+    __asm__ volatile(
+        "mtc1 $0,$f0\n\t"
+        "c.lt.s %2,$f0\n\t"
+        "li.s $f0,1.57079637050628662109e0\n\t"
+        "bc1f 0f\n\t"
+        "add.s %2,$f0,%2\n\t"
+        "li $7,1\n\t"
+        "j 1f\n"
+        "0:\n"
+        "sub.s %2,$f0,%2\n\t"
+        "move $7,$0\n"
+        "1:\n"
+        "mfc1 $8,%2\n\t"
+        "qmtc2 $8,$vf6\n\t"
+        "move $6,$31\n\t"
+        "jal _sceVu0ecossin\n\t"
+        "move $31,$6\n\t"
+        "vmove.xyzw $vf6,$vf5\n\t"
+        "vmove.xyzw $vf7,$vf5\n\t"
+        "vmove.xyzw $vf8,$vf5\n\t"
+        "vmove.xyzw $vf9,$vf5\n\t"
+        "vaddw.y $vf7,$vf5,$vf0w\n\t"
+        "vaddw.w $vf9,$vf5,$vf0w\n\t"
+        "vsub.zw $vf4,$vf4,$vf4\n\t"
+        "vsubx.z $vf6,$vf5,$vf4x\n\t"
+        "vaddy.x $vf6,$vf5,$vf4y\n\t"
+        "vaddx.x $vf8,$vf5,$vf4x\n\t"
+        "vaddy.z $vf8,$vf5,$vf4y\n\t"
+        "li $7,4\n"
+        "2:\n"
+        "lqc2 $vf4,0x0(%1)\n\t"
+        "vmulax.xyzw ACC,$vf6,$vf4x\n\t"
+        "vmadday.xyzw ACC,$vf7,$vf4y\n\t"
+        "vmaddaz.xyzw ACC,$vf8,$vf4z\n\t"
+        "vmaddw.xyzw $vf5,$vf9,$vf4w\n\t"
+        "sqc2 $vf5,0x0(%0)\n\t"
+        "addi $7,$7,-1\n\t"
+        "addi %1,%1,0x10\n\t"
+        "addi %0,%0,0x10\n\t"
+        "bne $0,$7,2b"
+        : : "r"(m0), "r"(m1), "f"(angle) : "$6", "$7", "$8"
+    );
 }
-#endif
 
 void sceVu0RotMatrix(float m0[4][4], float m1[4][4], float rot[4])
 {
@@ -587,124 +563,111 @@ void sceVu0LightColorMatrix(float m[4][4], float c0[4], float c1[4], float c2[4]
     sceVu0CopyVector(m[3], a);
 }
 
-#ifdef NON_MATCHING
 void sceVu0ViewScreenMatrix(float m[4][4], float scrz, float ax, float ay, float cx, float cy, float zmin, float zmax, float nearz, float farz)
 {
-    sceVu0FMATRIX viewport;
-    float p, q;
+    float az, cz;
+    sceVu0FMATRIX mt;
 
-    p = (farz * nearz * (-zmin + zmax)) / (-nearz + farz);
-    q = ((-zmax * nearz) + (zmin * farz)) / (-nearz + farz);
+    cz = ((-zmax * nearz) + (zmin * farz)) / (-nearz + farz);
+    az = (farz * nearz * (-zmin + zmax)) / (-nearz + farz);
     sceVu0UnitMatrix(m);
-    m[1][1] = scrz;
     m[0][0] = scrz;
+    m[1][1] = scrz;
     m[2][2] = 0.0f;
     m[3][3] = 0.0f;
-    m[2][3] = 1.0f;
     m[3][2] = 1.0f;
-    sceVu0UnitMatrix(viewport);
-    viewport[0][0] = ax;
-    viewport[1][1] = ay;
-    viewport[2][2] = p;
-    viewport[3][0] = cx;
-    viewport[3][1] = cy;
-    viewport[3][2] = q;
-    sceVu0MulMatrix(m, viewport, m);
+    m[2][3] = 1.0f;
+    sceVu0UnitMatrix(mt);
+    mt[0][0] = ax;
+    mt[1][1] = ay;
+    mt[2][2] = az;
+    mt[3][0] = cx;
+    mt[3][1] = cy;
+    mt[3][2] = cz;
+    sceVu0MulMatrix(m, mt, m);
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/sceVu0ApplyMatrix", sceVu0ViewScreenMatrix);
-#endif
 
-#ifdef NON_MATCHING
 void sceVu0DropShadowMatrix(float m[4][4], float lp[4], float a, float b, float c, int mode)
 {
-    if (mode != 0) {
+    if (mode) {
+        // Point light at lp.
         float x = lp[0];
         float y = lp[1];
         float z = lp[2];
-        float ax = a * x;
-        float by = b * y;
-        float cz = c * z;
-        float d = 1.0f - (ax + by + cz);
+        float d = (float)1 - (a * x + b * y + c * z);
 
+        m[0][0] = a * x + d;
+        m[1][0] = b * x;
+        m[2][0] = c * x;
+        m[3][0] = -x;
+        m[0][1] = a * y;
+        m[1][1] = b * y + d;
+        m[2][1] = c * y;
+        m[3][1] = -y;
+        m[0][2] = a * z;
+        m[1][2] = b * z;
+        m[2][2] = c * z + d;
+        m[3][2] = -z;
         m[0][3] = a;
         m[1][3] = b;
         m[2][3] = c;
-        m[3][0] = -x;
-        m[3][1] = -y;
-        m[3][2] = -z;
-        m[1][0] = b * x;
-        m[0][1] = a * y;
-        m[2][0] = c * x;
-        m[2][1] = c * y;
-        m[3][3] = d - 1.0f;
-        m[0][0] = ax + d;
-        m[1][1] = by + d;
-        m[2][2] = cz + d;
-        m[0][2] = a * z;
-        m[1][2] = b * z;
+        m[3][3] = d - (float)1;
     }
     else {
-        float x = lp[0];
-        float y = lp[1];
-        float z = lp[2];
-        float ax = a * x;
-        float by = b * y;
-        float cz = c * z;
-        float d = ax + by + cz;
-        float k = -1.0f / d;
+        // Parallel light along lp.
+        float p = lp[0];
+        float q = lp[1];
+        float r = lp[2];
+        float n = a * p + b * q + c * r;
+        float nr = -(float)1.0 / n;
 
-        m[0][3] = 0.0f;
-        m[1][3] = 0.0f;
-        m[2][3] = 0.0f;
-        m[3][3] = k * -d;
-        m[0][0] = k * (ax - d);
-        m[1][0] = k * (b * x);
-        m[2][0] = k * (c * x);
-        m[3][0] = k * -x;
-        m[0][1] = k * (a * y);
-        m[1][1] = k * (by - d);
-        m[2][1] = k * (c * y);
-        m[3][1] = k * -y;
-        m[0][2] = k * (a * z);
-        m[1][2] = k * (b * z);
-        m[2][2] = k * (cz - d);
-        m[3][2] = k * -z;
+        m[0][0] = nr * (a * p - n);
+        m[1][0] = nr * (b * p);
+        m[2][0] = nr * (c * p);
+        m[3][0] = nr * (-p);
+        m[0][1] = nr * (a * q);
+        m[1][1] = nr * (b * q - n);
+        m[2][1] = nr * (c * q);
+        m[3][1] = nr * (-q);
+        m[0][2] = nr * (a * r);
+        m[1][2] = nr * (b * r);
+        m[2][2] = nr * (c * r - n);
+        m[3][2] = nr * (-r);
+        m[0][3] = (float)0;
+        m[1][3] = (float)0;
+        m[2][3] = (float)0;
+        m[3][3] = nr * (-n);
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/sceVu0ApplyMatrix", sceVu0DropShadowMatrix);
-#endif
 
-#ifdef NON_MATCHING
-// Counts are positive; retail executes the first vector before decrementing n.
 void sceVu0RotTransPersN(int v0[][4], float m0[4][4], float v1[][4], int n, int mode)
 {
-    VU_LOAD(4, m0, 0);
-    VU_LOAD(5, m0, 16);
-    VU_LOAD(6, m0, 32);
-    VU_LOAD(7, m0, 48);
-    do {
-        VU_LOAD(8, v1, 0);
-        VU_OP("vmulax.xyzw ACC,$vf4,$vf8x");
-        VU_OP("vmadday.xyzw ACC,$vf5,$vf8y");
-        VU_OP("vmaddaz.xyzw ACC,$vf6,$vf8z");
-        VU_OP("vmaddw.xyzw $vf9,$vf7,$vf8w");
-        VU_OP("vdiv Q,$vf0w,$vf9w");
-        VU_OP("vwaitq");
-        VU_OP("vmulq.xyz $vf9,$vf9,Q");
-        VU_OP("vftoi4.xyzw $vf10,$vf9");
-        if (mode) {
-            VU_OP("vftoi0.zw $vf10,$vf9");
-        }
-        VU_STORE(10, v0, 0);
-        v1++;
-        v0++;
-    } while (--n != 0);
+    __asm__ volatile(
+        "lqc2 $vf4,0x0(%1)\n\t"
+        "lqc2 $vf5,0x10(%1)\n\t"
+        "lqc2 $vf6,0x20(%1)\n\t"
+        "lqc2 $vf7,0x30(%1)\n"
+        "0:\n"
+        "lqc2 $vf8,0x0(%2)\n\t"
+        "vmulax.xyzw ACC,$vf4,$vf8x\n\t"
+        "vmadday.xyzw ACC,$vf5,$vf8y\n\t"
+        "vmaddaz.xyzw ACC,$vf6,$vf8z\n\t"
+        "vmaddw.xyzw $vf9,$vf7,$vf8w\n\t"
+        "vdiv Q,$vf0w,$vf9w\n\t"
+        "vwaitq\n\t"
+        "vmulq.xyz $vf9,$vf9,Q\n\t"
+        "vftoi4.xyzw $vf10,$vf9\n\t"
+        "beqz %4,1f\n\t"
+        "vftoi0.zw $vf10,$vf9\n"
+        "1:\n"
+        "sqc2 $vf10,0x0(%0)\n\t"
+        "addi %3,%3,-1\n\t"
+        "addi %2,%2,0x10\n\t"
+        "addi %0,%0,0x10\n\t"
+        "bne $0,%3,0b"
+        : : "r"(v0), "r"(m0), "r"(v1), "r"(n), "r"(mode)
+    );
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/sceVu0ApplyMatrix", sceVu0RotTransPersN);
-#endif
 
 void sceVu0RotTransPers(int v0[4], float m0[4][4], float v1[4], int mode)
 {
@@ -804,49 +767,48 @@ int sceVu0ClipScreen3(float v0[4], float v1[4], float v2[4])
     return status & 0xC0;
 }
 
-#ifdef NON_MATCHING
 int sceVu0ClipAll(float minv[4], float maxv[4], float ms[4][4], float vm[][4], int n)
 {
-    unsigned int status;
+    register int ret;
 
-    VU_LOAD(8, vm, 0);
-    VU_LOAD(4, ms, 0);
-    VU_LOAD(5, ms, 16);
-    VU_LOAD(6, ms, 32);
-    VU_LOAD(7, ms, 48);
-    VU_LOAD(9, minv, 0);
-    VU_LOAD(10, maxv, 0);
-    VU_LOAD(11, minv, 0);
-    VU_LOAD(12, maxv, 0);
-    do {
-        VU_OP("vmulax.xyzw ACC,$vf4,$vf8x");
-        VU_OP("vmadday.xyzw ACC,$vf5,$vf8y");
-        VU_OP("vmaddaz.xyzw ACC,$vf6,$vf8z");
-        VU_OP("vmaddw.xyzw $vf8,$vf7,$vf8w");
-        VU_OP("vmulw.xyz $vf11,$vf9,$vf8w");
-        VU_OP("vmulw.xyz $vf12,$vf10,$vf8w");
-        VU_OP("vnop");
-        VU_OP("vnop");
-        VU_OP("ctc2 $0,$16");
-        VU_OP("vsub.xyw $vf11,$vf8,$vf11");
-        VU_OP("vsub.xyw $vf12,$vf12,$vf8");
-        VU_OP("vmove.w $vf11,$vf9");
-        VU_OP("vmove.w $vf12,$vf10");
-        VU_OP("vnop");
-        // Retail prefetches the following vector before testing the current clip flags.
-        vm++;
-        VU_LOAD(8, vm, 0);
-        n--;
-        __asm__ volatile("cfc2 %0,$16" : "=r"(status));
-        if (!(status & 0xC0)) {
-            return 0;
-        }
-    } while (n != 0);
-    return 1;
+    __asm__ volatile(
+        "lqc2 $vf8,0x0(%4)\n\t"
+        "lqc2 $vf4,0x0(%3)\n\t"
+        "lqc2 $vf5,0x10(%3)\n\t"
+        "lqc2 $vf6,0x20(%3)\n\t"
+        "lqc2 $vf7,0x30(%3)\n\t"
+        "lqc2 $vf9,0x0(%1)\n\t"
+        "lqc2 $vf10,0x0(%2)\n\t"
+        "lqc2 $vf11,0x0(%1)\n\t"
+        "lqc2 $vf12,0x0(%2)\n"
+        "0:\n"
+        "vmulax.xyzw ACC,$vf4,$vf8x\n\t"
+        "vmadday.xyzw ACC,$vf5,$vf8y\n\t"
+        "vmaddaz.xyzw ACC,$vf6,$vf8z\n\t"
+        "vmaddw.xyzw $vf8,$vf7,$vf8w\n\t"
+        "vmulw.xyz $vf11,$vf9,$vf8w\n\t"
+        "vmulw.xyz $vf12,$vf10,$vf8w\n\t"
+        "vnop\n\t"
+        "vnop\n\t"
+        "ctc2 $0,$16\n\t"
+        "vsub.xyw $vf11,$vf8,$vf11\n\t"
+        "vsub.xyw $vf12,$vf12,$vf8\n\t"
+        "vmove.w $vf11,$vf9\n\t"
+        "vmove.w $vf12,$vf10\n\t"
+        "vnop\n\t"
+        "addi %4,%4,0x10\n\t"
+        "lqc2 $vf8,0x0(%4)\n\t"
+        "addi %5,%5,-1\n\t"
+        "cfc2 %0,$16\n\t"
+        "andi %0,%0,0xc0\n\t"
+        "beqz %0,1f\n\t"
+        "bne $0,%5,0b\n\t"
+        "addi %0,$0,1\n"
+        "1:\n"
+        : "=r"(ret) : "r"(minv), "r"(maxv), "r"(ms), "r"(vm), "r"(n)
+    );
+    return ret;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/sceVu0ApplyMatrix", sceVu0ClipAll);
-#endif
 
 void sceVpu0Reset(void)
 {
