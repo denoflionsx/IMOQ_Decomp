@@ -2518,11 +2518,11 @@ void ccAI::Greeting(ccChar* target, int n)
 }
 void ccAI::ManualMode()
 {
-    sceVu0FVECTOR d;
+    sceVu0FVECTOR dirc;
 
     manualSW = 1;
-    sceVu0CopyVector(d, bodyPtr->dirc);
-    gDeg = RAD2DEG(d[2]);
+    sceVu0CopyVector(dirc, bodyPtr->dirc);
+    gDeg = RAD2DEG(dirc[2]);
     gRotSp = 64;
     remoteCmd = 0;
 }

@@ -4369,11 +4369,11 @@ int ccAnm::_AnimateForward(unsigned int addframe)
 
 int ccAnm::_AnimateFrame(unsigned int frame)
 {
+    unsigned int fn;
     unsigned int f;
-    ccAnmCtrlWork* now;
 
     void (*funcSave)(ccAnmNote*);
-    int fn;
+    ccAnmCtrlWork* now;
     if (!anmIndex) {
         return 0;
     }

@@ -256,8 +256,8 @@ int ccPgAdultCheck(int townNum, int pgType);
 char* ccGetItemName(ccItemList* il);
 void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn);
 int ccSkillCheck(ccChar* cp);
-void ccThEquipMenu(ccTscb* tsm);
-void ccThPartyAdd(ccTscb* tsm);
+static void ccThEquipMenu(ccTscb* tsm);
+static void ccThPartyAdd(ccTscb* tsm);
 char* ccGetItemComment(int category, int id);
 ccChar* ccCheckTargetTypeId(int type, int id);
 int ccCheckVoiceGrp(int id);
@@ -275,9 +275,9 @@ ccEquipmentParam* ccGetEquipWeapon4Param(int id);
 ccEquipmentParam* ccGetEquipWeapon5Param(int id);
 ccEquipmentParam* ccGetEquipWeapon6Param(int id);
 void ccSkillRequest(ccChar* cp, ccChar* tp, int id);
-void ccEquipChangeMenuSub(int n, ccCondition* con, ccCharParamElement* elm, short* skl, int ca, int id);
+static void ccEquipChangeMenuSub(int n, ccCondition* con, ccCharParamElement* elm, short* skl, int ca, int id);
 static void ccThStrParty(ccTscb* tscb);
-void ccThGtHackMenu(ccTscb* tsm);
+static void ccThGtHackMenu(ccTscb* tsm);
 void ccSndGateHack(int f);
 void ccSetGtHack();
 void ccSpcMessageOpenTreasureBox();
@@ -304,8 +304,8 @@ ccDamUprStr* ccEntryFlyFontNewExp(int, int, float*, ccChar*);
 ccDamUprStr* ccEntryFlyFontNewLevelDown(int col, float*, ccChar* ch);
 ccDamUprStr* ccEntryFlyFontNewMiss(float*, ccChar* ch);
 void fontOffFlip();
-char** ccCheckMenuFaceName(int n);
-char** ccCheckMenuFaceNameParty(int n);
+static char** ccCheckMenuFaceName(int n);
+static char** ccCheckMenuFaceNameParty(int n);
 int ccGetNowMaxColor(int n, int m);
 int ccGetParamColor(int n0, int n1);
 static void ccThStrPartyDelete(void* t);
@@ -10615,7 +10615,7 @@ void ccMenuCtrl::EquipmentMenuDisp()
     menuWindow->DispButton(12);
 }
 
-void ccThEquipMenu(ccTscb* tsm)
+static void ccThEquipMenu(ccTscb* tsm)
 {
     int ne;
     int en;
@@ -10633,7 +10633,7 @@ void ccThEquipMenu(ccTscb* tsm)
     }
 }
 // Equip preview; skl gets (skill, colour) pairs: kept, lost, gained
-void ccEquipChangeMenuSub(int n, ccCondition* con, ccCharParamElement* elm, short* skl, int ca, int id)
+static void ccEquipChangeMenuSub(int n, ccCondition* con, ccCharParamElement* elm, short* skl, int ca, int id)
 {
     ccSpcParam* b = SpcOf(saveData, n);
     ccEquipment eq = b->equipment;
@@ -11472,18 +11472,18 @@ void ccMenuCtrl::PartyInMenuDisp()
     y = 192;
     LevelDisp(x, y, faceNum, 1);
 }
-void ccThPartyAdd(ccTscb* tsm)
+static void ccThPartyAdd(ccTscb* tscb)
 {
     int id;
 
-    tsm->mask |= 0x12;
-    tsm->name = "PARTY ADD";
-    id = tsm->param[1];
+    tscb->mask |= 0x12;
+    tscb->name = "PARTY ADD";
+    id = tscb->param[1];
     ccPartyManager.AddMember(id);
     ccSleepNoSleepThread(3, 0);
-    tsm->param[0] = 0;
+    tscb->param[0] = 0;
     for (;;) {
-        tsm->Breath(1);
+        tscb->Breath(1);
     }
 }
 void ccMenuCtrl::PartyOutMenu()
@@ -20931,7 +20931,7 @@ void ccMenuCtrl::GtNewMenu()
     }
 }
 // Colour of word n by how many other chosen words exceed it
-int ccGetGtNewColor(int w0, int w1, int w2, int x0, int x1, int x2, int n)
+static int ccGetGtNewColor(int w0, int w1, int w2, int x0, int x1, int x2, int n)
 {
     int col[3] = { 2, 4, 17 };
     int i;
@@ -22863,14 +22863,14 @@ void ccMenuCtrl::GtHackMenu()
     }
     }
 }
-void ccThGtHackMenu(ccTscb* tsm)
+static void ccThGtHackMenu(ccTscb* tscb)
 {
-    tsm->mask |= 2;
-    tsm->name = "GATE HACK";
+    tscb->mask |= 2;
+    tscb->name = "GATE HACK";
     ccLoadFLAddOne(&flGtHackMenu);
-    tsm->param[0] = 0;
+    tscb->param[0] = 0;
     for (;;) {
-        tsm->Breath(1);
+        tscb->Breath(1);
     }
 }
 // Button legend only
@@ -24041,15 +24041,15 @@ static char* spcDmyTbl[3] = {
     "OBJ_dmy_spc2",
 };
 // Character 0 uses row 18 until the player colour is chosen
-char** ccCheckMenuFaceName(int n)
+static char** ccCheckMenuFaceName(int num)
 {
-    if (n == 0 && !saveData->plcol) {
-        n = 18;
+    if (num == 0 && !saveData->plcol) {
+        num = 18;
     }
 
-    return &menuFaceCcsList[n * 2];
+    return &menuFaceCcsList[num * 2];
 }
-char** ccCheckMenuFaceNameParty(int n)
+static char** ccCheckMenuFaceNameParty(int n)
 {
     int id;
 

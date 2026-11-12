@@ -241,7 +241,7 @@ static char* Kyvia01AnmTbl[15] = {
     "ANM_ex01nut0", "ANM_ex01dmg0", "ANM_ex01dmg0", "ANM_ex01atc0", "ANM_ex01atc0", "ANM_ex01atc0", 0, 0, 0, 0, 0, 0, "ANM_ex01nut0", 0, "ANM_ex01dea0",
 };
 
-void ccThKyvia01Delete(void* bs)
+static void ccThKyvia01Delete(void* bs)
 {
     delete (ccBossKyvia01*)bs;
 }
@@ -1509,14 +1509,14 @@ void ccBossKyvia01::MegidFlame()
 }
 void ccBossKyvia01::Slave()
 {
-    int sn;
-    kyviaCore* slv;
     int i;
+    kyviaCore* slv;
+    int sn;
 
-    for (sn = 0; sn < 1; sn++) {
-        if (slaveNum[sn]) {
-            slv = (kyviaCore*)slaveCtrl[sn];
-            for (i = 0; i < slaveNum[sn]; i++) {
+    for (i = 0; i < 1; i++) {
+        if (slaveNum[i]) {
+            slv = (kyviaCore*)slaveCtrl[i];
+            for (sn = 0; sn < slaveNum[i]; sn++) {
                 slv->Main();
                 slv++;
             }

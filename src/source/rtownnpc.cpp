@@ -483,7 +483,7 @@ inline void SetNoteFunc(ccAnm* a, void (*f)(ccAnmNote*))
 static void changeTEX(ccEntry* ent, ccClump* clump);
 static void ccDestRtpc(ccEntryObj* obj);
 static void rtpcCheckNote(ccAnmNote* note);
-void rTownNPCInfluence(ccChar* p);
+static void rTownNPCInfluence(ccChar* p);
 
 ccRtownPC::ccRtownPC(ccEntry* ent)
 {
@@ -1323,30 +1323,30 @@ static void rtpcCheckNote(ccAnmNote* note)
         break;
     }
 }
-void rTownNPCInfluence(ccChar* p)
+static void rTownNPCInfluence(ccChar* p)
 {
-    ccRtownPC* rtpc = (ccRtownPC*)p;
+    ccRtownPC* rt = (ccRtownPC*)p;
 
-    switch (rtpc->affectType) {
+    switch (rt->affectType) {
     case 15:
-        rtpc->actNum = 2;
-        rtpc->actProcess = 0;
+        rt->actNum = 2;
+        rt->actProcess = 0;
         break;
     case 14:
-        rtpc->actNum = 2;
-        rtpc->actProcess = 0;
-        if (rtpc->thinkType) {
+        rt->actNum = 2;
+        rt->actProcess = 0;
+        if (rt->thinkType) {
             talkFlagChatPC = 1;
         }
         break;
     case 0:
-        if (!rtpc->thinkType) {
-            rtpc->actNum = 3;
-            rtpc->actProcess = 0;
+        if (!rt->thinkType) {
+            rt->actNum = 3;
+            rt->actProcess = 0;
         }
         else {
-            rtpc->actNum = 5;
-            rtpc->actProcess = 1;
+            rt->actNum = 5;
+            rt->actProcess = 1;
             talkFlagChatPC = 0;
         }
         break;

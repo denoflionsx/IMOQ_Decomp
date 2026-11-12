@@ -221,12 +221,12 @@ static void WakeThread(ccTscb*);
 static void initAll(char* bsfilename);
 static void termAll();
 static int copy2area(unsigned char* pd0, int d0, unsigned char* pd1, int d1, unsigned char* ps0, int s0, unsigned char* ps1, int s1);
-static int decBs0(VideoDec* vd);
-static int mpegError(sceMpeg*, sceMpegCbDataError*, void*);
-static int mpegNodata(sceMpeg*, sceMpegCbData*, void*);
-static int mpegStopDMA(sceMpeg*, sceMpegCbData*, void*);
-static int mpegRestartDMA(sceMpeg*, sceMpegCbData*, void*);
-static int mpegTS(sceMpeg*, sceMpegCbDataTimeStamp*, void*);
+int decBs0(VideoDec* vd);
+int mpegError(sceMpeg*, sceMpegCbDataError*, void*);
+int mpegNodata(sceMpeg*, sceMpegCbData*, void*);
+int mpegStopDMA(sceMpeg*, sceMpegCbData*, void*);
+int mpegRestartDMA(sceMpeg*, sceMpegCbData*, void*);
+int mpegTS(sceMpeg*, sceMpegCbDataTimeStamp*, void*);
 static int cpy2area(unsigned char* pd0, int d0, unsigned char* pd1, int d1, unsigned char* ps0, int s0, unsigned char* ps1, int s1);
 static void iopGetArea(int* pd0, int* d0, int* pd1, int* d1, AudioDec* ad, int pos);
 static int sendToIOP2area(int pd0, int d0, int pd1, int d1, unsigned char* ps0, int s0, unsigned char* ps1, int s1);
@@ -1444,7 +1444,7 @@ static inline void voBufIncCount(VoBuf* f)
     EIntr();
 }
 
-static int decBs0(VideoDec* vd)
+int decBs0(VideoDec* vd)
 {
     VoData* voData;
     sceIpuRGB32* rgb32;
@@ -1486,31 +1486,31 @@ static int decBs0(VideoDec* vd)
     return status;
 }
 
-static int mpegError(sceMpeg*, sceMpegCbDataError*, void*)
+int mpegError(sceMpeg*, sceMpegCbDataError*, void*)
 {
     return 1;
 }
 
-static int mpegNodata(sceMpeg*, sceMpegCbData*, void*)
+int mpegNodata(sceMpeg*, sceMpegCbData*, void*)
 {
     switchThread();
     viBufAddDMA(&videoDec->vibuf);
     return 1;
 }
 
-static int mpegStopDMA(sceMpeg*, sceMpegCbData*, void*)
+int mpegStopDMA(sceMpeg*, sceMpegCbData*, void*)
 {
     viBufStopDMA(&videoDec->vibuf);
     return 1;
 }
 
-static int mpegRestartDMA(sceMpeg*, sceMpegCbData*, void*)
+int mpegRestartDMA(sceMpeg*, sceMpegCbData*, void*)
 {
     viBufRestartDMA(&videoDec->vibuf);
     return 1;
 }
 
-static int mpegTS(sceMpeg*, sceMpegCbDataTimeStamp* cbts, void*)
+int mpegTS(sceMpeg*, sceMpegCbDataTimeStamp* cbts, void*)
 {
     TimeStamp ts;
 

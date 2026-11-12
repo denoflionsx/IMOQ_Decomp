@@ -138,7 +138,7 @@ ccSkillParam* ccGetSkillParam(int id);
 void ccSeOn3DNote(int code, float* pos, char note);
 void ccSeOnPCStep(ccChar* pc);
 static int seHitAttr(int hitAttr);
-void ccSndStreamBGM(int param);
+static void ccSndStreamBGM(int param);
 void ccMesVoicePlay();
 
 class VOICE_BANK {
@@ -1389,7 +1389,7 @@ static inline void SqCrossFade(int out, int in, int t)
     SqFadeIn(in, 256, t);
 }
 
-void ccSndStreamBGM(int)
+static void ccSndStreamBGM(int)
 {
     CCSND_STR_BGM* bgm = ccSnd->strsndtbl.strbgm;
 

@@ -336,7 +336,7 @@ static char* Kyvia02AnmTbl[15] = {
     "ANM_ex02nut0", "ANM_ex02dmg0", "ANM_ex02dmg0", "ANM_ex02atc0", "ANM_ex02atc0", "ANM_ex02atc0", 0, 0, 0, 0, 0, 0, "ANM_ex02nut0", 0, "ANM_ex02dea0",
 };
 
-void ccThKyvia02Delete(void* bs)
+static void ccThKyvia02Delete(void* bs)
 {
     delete (ccBossKyvia02*)bs;
 }
@@ -2099,14 +2099,14 @@ unsigned char ccBossKyvia02::ThunderSound()
 }
 void ccBossKyvia02::Slave()
 {
-    int sn;
-    kyviaCore* slv;
     int i;
+    kyviaCore* slv;
+    int sn;
 
-    for (sn = 0; sn < 1; sn++) {
-        if (slaveNum[sn]) {
-            slv = (kyviaCore*)slaveCtrl[sn];
-            for (i = 0; i < slaveNum[sn]; i++) {
+    for (i = 0; i < 1; i++) {
+        if (slaveNum[i]) {
+            slv = (kyviaCore*)slaveCtrl[i];
+            for (sn = 0; sn < slaveNum[i]; sn++) {
                 slv->Main();
                 slv++;
             }

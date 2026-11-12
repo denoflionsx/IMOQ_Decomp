@@ -2950,13 +2950,13 @@ void startParticleGenerator(ccParticleGenerator* gp)
 {
     ccParticleCtrlAddGenerator(gp);
 }
-ccParticle* ccParticleSetup(int t, float* pos, int life, int pat, ccParticleGenerator* gp)
+ccParticle* ccParticleSetup(int t, float* p, int life, int pat, ccParticleGenerator* gp)
 {
     ccParticle* pp = ccParticleCtrlGenerateParticle();
 
     if (pp) {
         pp->Setup(gp, t, pat, 1);
-        sceVu0CopyVector(pp->pos, pos);
+        sceVu0CopyVector(pp->pos, p);
         pp->lifeTime = life;
         ccParticleCtrlParticleCountUp();
         p2Num++;

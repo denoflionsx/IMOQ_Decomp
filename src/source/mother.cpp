@@ -94,9 +94,9 @@ void ccSetFileListGcmn();
 void ccSetFileListTown();
 void ccSetFileListField();
 void ccSetFileListDungeon();
-void ccSetFileListDemo();
-void ccSetFileListDesktop();
-void ccSetFileListToppage();
+static void ccSetFileListDemo();
+static void ccSetFileListDesktop();
+static void ccSetFileListToppage();
 
 inline void SetBgColor(ccSystem* sys, unsigned int color)
 {
@@ -1066,7 +1066,7 @@ void ccSetFileListDungeonDel()
     ccAddFileListOne(&datadrainFileList);
 }
 
-void ccSetFileListDemo()
+static void ccSetFileListDemo()
 {
     ccInitFileList();
     ccAddFileList(cmnFileList);
@@ -1075,7 +1075,7 @@ void ccSetFileListDemo()
     ccAddRequestFileListDemo();
 }
 
-void ccSetFileListDesktop()
+static void ccSetFileListDesktop()
 {
     ccInitFileList();
     ccAddFileList(cmnFileList);
@@ -1087,7 +1087,7 @@ void ccSetFileListDesktop()
     ccAddFileListOne(&happyakuyujunFileList);
 }
 
-void ccSetFileListToppage()
+static void ccSetFileListToppage()
 {
     ccInitFileList();
     ccAddFileList(cmnFileList);

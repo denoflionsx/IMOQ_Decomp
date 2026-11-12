@@ -1538,7 +1538,7 @@ int ccDirectLight::CheckRange(ccLightSetInfo* setInfo, float* checkPos)
     };
     S* s;
     float rr;
-    float in;
+    float v;
 
     if (intensity <= 0.0078125f) {
         return 0;
@@ -1575,23 +1575,23 @@ int ccDirectLight::CheckRange(ccLightSetInfo* setInfo, float* checkPos)
     }
 
     if (farDownEnd != 0.0f && s->v[2] > farDownStart) {
-        in = intensity * (farDownEnd - s->v[2]) / (farDownEnd - farDownStart);
+        v = intensity * (farDownEnd - s->v[2]) / (farDownEnd - farDownStart);
     }
     else {
-        in = intensity;
+        v = intensity;
     }
 
     rr = sqrtf(rr);
     if (rr > hotSpot) {
-        in = in * (fallOff - rr) / (fallOff - hotSpot);
+        v = v * (fallOff - rr) / (fallOff - hotSpot);
     }
 
-    if (in <= 0.0078125f) {
+    if (v <= 0.0078125f) {
         goto out;
     }
 
     sceVu0ApplyMatrix(setInfo->normal, lwMatrix, lightVector);
-    sceVu0ScaleVector(setInfo->color, color, in);
+    sceVu0ScaleVector(setInfo->color, color, v);
     ccSys->spadAdrs = (upointer)s;
     return 1;
 out:

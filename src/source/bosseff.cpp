@@ -9254,7 +9254,7 @@ int ccBossEffFlushCreate(float* pos, float ss, float es)
 
 ccIBossEff* ccBossEffLaserRainCreate2(float* tpos, float range, float (*posTbl)[4], int tblNum)
 {
-    ccIBossEff* eff;
+    ccBossEffLaserRain2* eff;
 
     eff = new ccBossEffLaserRain2(tpos, range, posTbl, tblNum);
     RegisterBossEff(eff);

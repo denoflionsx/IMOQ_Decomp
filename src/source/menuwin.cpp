@@ -568,21 +568,21 @@ void ccMenuWindow::DispSquare(int w, int h, char* str)
 
     SetType(1);
     {
-        char s[] = { 2, 6, w, 3, -1 };
+        char uc[] = { 2, 6, w, 3, -1 };
 
-        DispLine(1, 0, s);
+        DispLine(1, 0, uc);
     }
 
     if (h > 0) {
-        char s[] = { 8, 1, w, 9, -1 };
+        char mc[] = { 8, 1, w, 9, -1 };
 
-        DispLine(3, h, s);
+        DispLine(3, h, mc);
     }
 
     {
-        char s[] = { 4, 7, w, 5, -1 };
+        char bc[] = { 4, 7, w, 5, -1 };
 
-        DispLine(2, 0, s);
+        DispLine(2, 0, bc);
     }
 
     if (str) {
@@ -600,15 +600,15 @@ void ccMenuWindow::DispSquareName(spointer w, int h)
     SetType(1);
     dy += 20.0f;
     if (h > 0) {
-        char s[] = { 8, 1, w, 9, -1 };
+        char mc[] = { 8, 1, w, 9, -1 };
 
-        DispLine(3, h + 1, s);
+        DispLine(3, h + 1, mc);
     }
 
     {
-        char s[] = { 4, 7, w, 5, -1 };
+        char bc[] = { 4, 7, w, 5, -1 };
 
-        DispLine(2, 0, s);
+        DispLine(2, 0, bc);
     }
 
     dx = x;
@@ -722,21 +722,21 @@ void ccMenuWindow::DispSquareW2(int w0, int w1, int h, char* str)
     dx = x;
     dy = y;
     {
-        char s[] = { 0, w0 + 1, 10, 0, w1 + 1, -1 };
+        char uc[] = { 0, w0 + 1, 10, 0, w1 + 1, -1 };
 
-        DispLine(1, 0, s);
+        DispLine(1, 0, uc);
     }
 
     if (h > 0) {
-        char s[] = { 0, w0 + 1, 22, 0, w1 + 1, -1 };
+        char mc[] = { 0, w0 + 1, 22, 0, w1 + 1, -1 };
 
-        DispLine(3, h, s);
+        DispLine(3, h, mc);
     }
 
     {
-        char s[] = { 0, w0 + 1, 18, 0, w1 + 1, -1 };
+        char bc[] = { 0, w0 + 1, 18, 0, w1 + 1, -1 };
 
-        DispLine(2, 0, s);
+        DispLine(2, 0, bc);
     }
 }
 

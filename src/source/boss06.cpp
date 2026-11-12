@@ -261,7 +261,7 @@ static void ccThBoss06Delete(void* bs)
     delete (ccBoss06*)bs;
 }
 
-void ccBoss06BlurParamFuncCB(float* scale, float* rot, unsigned int* abgr)
+static void ccBoss06BlurParamFuncCB(float* scale, float* rot, unsigned int* abgr)
 {
     float r = g_sinRot;
 

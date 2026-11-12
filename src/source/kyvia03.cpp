@@ -352,7 +352,7 @@ static inline void ThunderFlash(int t, int c)
     scFadeDef->EntryFlash(t, c, 0.0f, 0.0f, 512.0f, 384.0f);
 }
 
-void ccThKyvia03Delete(void* bs)
+static void ccThKyvia03Delete(void* bs)
 {
     delete (ccBossKyvia03*)bs;
 }
@@ -2239,14 +2239,14 @@ unsigned char ccBossKyvia03::ThunderSound()
 }
 void ccBossKyvia03::Slave()
 {
-    int sn;
-    kyviaCore* slv;
     int i;
+    kyviaCore* slv;
+    int sn;
 
-    for (sn = 0; sn < 1; sn++) {
-        if (slaveNum[sn]) {
-            slv = (kyviaCore*)slaveCtrl[sn];
-            for (i = 0; i < slaveNum[sn]; i++) {
+    for (i = 0; i < 1; i++) {
+        if (slaveNum[i]) {
+            slv = (kyviaCore*)slaveCtrl[i];
+            for (sn = 0; sn < slaveNum[i]; sn++) {
                 slv->Main();
                 slv++;
             }
