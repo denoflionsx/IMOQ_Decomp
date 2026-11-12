@@ -34,6 +34,7 @@ BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -str readonly -Iinclude -Isrc'
 MWCC_DEFAULT = dict(version='3.0.1', flags='-O2,p -inline auto', context=True)
 MWCC_UNITS = {
     'mw/': dict(version='3.0', flags='-O3,p -inline auto -sdatathreshold 0'),
+    'mw/gcc_wrapper': dict(flags='-O3,p -inline auto -sdatathreshold 0 -lang c++'),
     'msl/': dict(version='3.0', flags='-O4,p -inline auto'),
     'source/desktop': dict(flags='-O2'),
     'source/evmng': dict(context=False),

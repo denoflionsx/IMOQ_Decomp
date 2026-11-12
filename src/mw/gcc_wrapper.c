@@ -1,6 +1,10 @@
 // Adapted from recvx-decomp. Copyright (c) 2024-2026 AshfordFamily.
 // MIT license: licenses/recvx-MIT.txt.
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 extern float __floatdisf(unsigned long long ul);
 extern int dpcmp(double left, double right);
 
@@ -32,3 +36,7 @@ int _dpfge(double left, double right)
 {
     return dpcmp(left, right) >= 0;
 }
+
+#ifdef __cplusplus
+}
+#endif
