@@ -112,9 +112,7 @@ public:
     void Main();
     void* Generate();
 #endif
-#if defined(PARTICLE_IMPL) || defined(BOSSEFF_IMPL)
     void ParticleDelete();
-#endif
 }; /* size 0x100 */
 typedef char check_size_ccParticleGenerator[sizeof(ccParticleGenerator) == 0x100 ? 1 : -1];
 

@@ -2,10 +2,10 @@
 #define BOSS02_H
 
 #include "source/boss.h"
+#include "source/bosseff.h"
 
 class ccTscb;
 
-class ccEffSamonRing;
 class ccSkillParam;
 class BreakMirror;
 class ccBoss02Slave;
@@ -172,30 +172,6 @@ public:
 #ifdef __MWERKS__
 typedef char check_size_ccBoss02Slave[sizeof(ccBoss02Slave) == 0x29410 ? 1 : -1];
 #endif
-
-class ccEffSamonRing : public ccIBossEff {
-public:
-    /* 0x10 */ sceVu0FVECTOR Pos;
-    /* 0x20 */ sceVu0FVECTOR Rot;
-    /* 0x30 */ sceVu0FVECTOR Scale;
-    /* 0x40 */ sceVu0FVECTOR Spoint;
-    /* 0x50 */ char* CMPSTR;
-    /* 0x54 */ char* CLUTSTR;
-    /* 0x58 */ char* CLUT;
-    /* 0x5C */ char* CCSSTR;
-    /* 0x60 */ unsigned char EnyFlg;
-    /* 0x64 */ int Flg;
-    /* 0x68 */ int* FlgP;
-    /* 0x6C */ float Transparency;
-    /* 0x70 */ float Tpoint;
-    /* 0x74 */ ccStream* Effccsc;
-    /* 0x78 */ ccClump* EffCmp;
-
-    void SetPosRot(float* pos, float* rot);
-    void BurstTransparency(float t);
-    void BurstScale(float* s);
-}; /* size 0x80 */
-typedef char check_size_ccEffSamonRing[sizeof(ccEffSamonRing) == 0x80 ? 1 : -1];
 
 void ccThBoss02(ccTscb* tscb);
 

@@ -409,29 +409,6 @@ public:
 typedef char check_size_ccBoss[sizeof(ccBoss) == 0x29350 ? 1 : -1];
 #endif
 
-class ccIBossEff {
-public:
-    /* 0x00 */ unsigned char m_bEnabled;
-    /* 0x04 */ int m_actCount;
-    /* 0x08 */ int m_actProccess;
-    /* 0x0C: vtable pointer */
-#ifdef BOSSEFF_IMPL
-    ccIBossEff()
-    {
-        m_bEnabled = 0;
-        m_actProccess = 0;
-        m_actCount = 0;
-    }
-    virtual void Draw() = 0;
-    virtual ~ccIBossEff();
-#else
-    virtual void Dummy0(); // Placeholder virtual
-#endif
-
-    static ccBossCam* cmn_bossCam;
-}; /* size 0x10 */
-typedef char check_size_ccIBossEff[sizeof(ccIBossEff) == 0x10 ? 1 : -1];
-
 int ccBossSkillDamage(ccBoss* attacker, ccChar* target, int skillID);
 int ccBossSkillDamage(ccBoss* attacker, float* tPos, int skillID);
 

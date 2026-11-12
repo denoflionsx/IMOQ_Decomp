@@ -43,27 +43,6 @@ inline void CopyDircOf(float* d, ccChar* c)
     sceVu0CopyVector(d, c->dirc);
 }
 
-class ccParticleGeneratorParam;
-
-class ccParticleForceFieldParam {
-public:
-    /* 0x00 */ char unk_00[0x20]; // Unknown
-}; /* size 0x20 */
-
-// Partial
-class ccParticleGenerator {
-public:
-    /* 0x00 */ ccParticleGeneratorParam* param;
-    /* 0x04 bit 0 */ unsigned char distSW : 1;
-    /* 0x05 */ char unk_05[0x5B]; // Unknown
-    /* 0x60 */ sceVu0FVECTOR pos;
-    /* 0x70 */ char unk_70[0x90]; // Unknown
-
-    ccParticleGenerator(ccParticleGeneratorParam* gen, ccParticleForceFieldParam* ff0, ccParticleForceFieldParam* ff1, ccParticleForceFieldParam* ff2,
-                        ccParticleForceFieldParam* ff3);
-    void ParticleDelete();
-}; /* size 0x100 */
-
 class ccAnimateObject {
 public:
     /* 0x00 */ float m_startFade;

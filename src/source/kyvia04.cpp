@@ -141,34 +141,6 @@ static inline int CheckFadeOf(int id)
     return scFadeDef->CheckFade(id);
 }
 
-class ccBossEffThunderbolt : public ccIBossEff {
-public:
-    /* 0x010 */ sceVu0FVECTOR CenterPos;
-    /* 0x020 */ sceVu0FVECTOR TopPos;
-    /* 0x030 */ sceVu0FVECTOR* Spot;
-    /* 0x034 */ sceVu0FVECTOR* Pos;
-    /* 0x038 */ sceVu0FVECTOR* Scale;
-    /* 0x03C */ int TopRange;
-    /* 0x040 */ int BottomRange;
-    /* 0x044 */ int Thunder_Mode;
-    /* 0x048 */ signed short Num;
-    /* 0x04A */ unsigned char flg;
-    /* 0x04B */ unsigned char flg2;
-    /* 0x04C */ signed short* BreakPoint;
-    /* 0x050 */ int hoge;
-    /* 0x060 */ ThunderData DefaultData;
-    /* 0x0A0 */ float DefaultAngle;
-    /* 0x0A4 */ float RandAngle;
-    /* 0x0A8 */ int DefaultScale;
-    /* 0x0AC */ int RandScale;
-    /* 0x0B0 */ sceVu0FVECTOR RndPoint;
-    /* 0x0C0 */ sceVu0FMATRIX SpMat;
-    /* 0x100 */ ccStream* Effccsc;
-    /* 0x104 */ ccClump* EffCmp;
-    /* 0x108 */ int Time;
-    /* 0x10C */ unsigned char EndFlg;
-}; /* size 0x110 */
-
 class ccBossKyvia04 : public ccBoss {
 public:
     /* 0x29350 */ ccBossEffCinemaFade* CinemaFade;
