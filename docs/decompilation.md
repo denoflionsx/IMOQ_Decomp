@@ -3021,25 +3021,30 @@ The wildcard definition follows the reply handler, preserving the native
 jump-table/string order. All non-pointer initialized state bytes match;
 the wildcard pointer and jump-table entries remain relocatable.
 
-With EE GCC 2.9, 25 compiler-only routines match exactly. Thirteen more
-differ only at private/interior addresses or shared HI16 references.
-The receive handler snapshots the normalized request ID before scanning
-the interrupt-shared slot table, avoiding a stack-field reload on each
-iteration. Retail negates the ID into a temporary, stores that back and
-copies it to `a2` for the scan; a plain local, a reload after the store, a
-chained assignment and a second local all merge into the temporary, so the
-snapshot is bound to `a2` with a labeled `FAKEMATCH` register declaration.
-`sceIoctl` differs in constant placement and scheduling and has not been
-forced with dead assignments or constant aliases.
+With EE GCC 2.9, the complete unit links all forty routines without function
+fallbacks. Its remaining comparison differences are private/interior addresses
+and shared HI16 names; the linked instructions retain the retail addresses.
 
-The unit links as a partial C unit that owns its `.data`, `.rodata` and
-`.bss`; only `sceIoctl` keeps a fallback. `_fs_init` is a
-plain zero-initialized static: GCC 2.9 keeps an explicit `= 0` in `.data`, and
-an explicit section attribute would emit it ahead of `_sceFs_q`. The handler's
-fallback addresses `_rcv_data_cmd`'s interior, so the symbol carries its
-`0x440` size. `sceSifInitIopHeap`'s first data object, `_bind`, takes the
-eight-byte alignment that supplies the zero word after `_fswildcard`, as the
-other SDK units' first data objects do.
+The receive handler copies each wire word into a named scalar through the
+byte-aligned `FsWordBytes` record. Scalar request-ID assignment preserves the
+native temporary and scan cache without the earlier register binding. The
+inferred `D_20000140` is the directory-copy loop's 320-byte bound after selecting
+the uncached alias, not an address; retail has no relocation there, and symbol
+metadata suppresses that false pointer.
+
+`sceIoctl` retains an overwritten `rc = 1` initializer, labeled `FAKEMATCH`.
+It preserves the shared constant across dispatch and the native saved-register
+and initialization-load scheduling. Moving semaphore setup, introducing a used
+constant local, or changing compiler optimizations does not recover that
+sequence. The original initializer remains unproven.
+
+The unit owns its `.data`, `.rodata` and `.bss`. `_fs_init` is a plain
+zero-initialized static: GCC 2.9 keeps an explicit `= 0` in `.data`, and an
+explicit section attribute would emit it ahead of `_sceFs_q`. The receive
+packet retains its `0x440` symbol size for interior references.
+`sceSifInitIopHeap`'s first data object, `_bind`, takes the eight-byte alignment
+that supplies the zero word after `_fswildcard`, as the other SDK units' first
+data objects do.
 
 ## Decimal conversion
 

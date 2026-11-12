@@ -9488,3 +9488,6 @@ D_E0002000 = 0xE0002000; // ignore:true
 
 // The MPEG work-area diagnostic opens sceMpegInit's rodata on a 16-byte boundary.
 D_00348EB0 = 0x00348EB0; // align:16
+
+// Directory-entry copy bound after selecting the uncached alias, not a data pointer.
+D_20000140 = 0x20000140; // ignore:true
