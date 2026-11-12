@@ -93,7 +93,9 @@ For fallback string pools, explicit `u8` symbol types retain byte padding and
 prevent ASCII words from becoming false pointer relocations. `char` emits
 `.asciz` and alignment directives; mwccgap ignores those alignments when sizing
 its placeholders, so mixed string lengths can corrupt the transplanted pool.
-Configuration pairs function fallbacks with their rodata. `INCLUDE_RODATA` supplies
+Configuration pairs function fallbacks with their rodata when the compiled
+unit owns that block. A block still linked from assembly remains external to
+the source and its function fallbacks. `INCLUDE_RODATA` supplies
 standalone literals and initializer pools in source order, retaining `.data`,
 `.sdata`, and NOBITS `.bss`/`.sbss` ownership. A shared fallback literal binds
 to one live compiler literal in the same TU, using Splat's symbol extents and
@@ -2368,17 +2370,22 @@ allocating the reference count throws. These are partial declarations of
 the methods used here, not a replacement public MSL implementation.
 
 Optimization level 4 and `inline_depth(4)` reproduce both destructors and
-`what()` exactly. Exception support retains the vector's native temporary
-and rethrow paths; RTTI supplies the exception hierarchy. Insertion still
-differs in constructor cleanup scheduling, temporary allocation, and copy
-loop selection.
+`what()` exactly in compiler-only and mwccgap placeholder compilations.
+These three methods now link from C++. Insertion retains its typed draft
+under `NON_MATCHING` and otherwise uses an assembly fallback; constructor
+cleanup scheduling, temporary allocation, and copy-loop selection still differ.
 
-The unit remains unlinked. A partial-link probe exposed two binding
-problems: fallback ownership distinguishes the assembler-safe template
-spelling from the compiler's angle-bracket spelling, and the exception
-vtables are duplicated while their assembly sections remain linked. Those
-bindings and the complete RTTI/vtable layout still need resolving. The
-native initializer, its guard, and all unit data remain assembly-owned.
+The linked methods use the default exception and RTTI settings. Exception
+support is enabled only for the insertion draft, whose reference-counted
+constructor retains its allocation-failure cleanup. The matched methods need
+only references to the assembly-owned vtables;
+unused compiler vtables are discarded. The insertion draft still emits its
+throw hierarchy. Its two literals stay
+in the original assembly-linked rodata block. Configuration respects that
+ownership when extracting fallbacks and selecting compiled sections, so
+mwccgap does not duplicate them in the function fallback. The link's existing
+symbol-name map resolves the fallback's assembler-safe template spelling for C++ callers.
+The native initializer, its guard, and all unit data remain assembly-owned.
 
 `sdk/_initSeqAgain.c` reconstructs all nineteen MPEG sequence, reset,
 error, and DMA helpers from typed m2c. The partial decoder records cover

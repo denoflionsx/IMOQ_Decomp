@@ -1,7 +1,12 @@
+#include "include_asm.h"
 #include "msl_vector.h"
 #include "string.h"
 
 #pragma inline_depth(4)
+
+#ifdef NON_MATCHING
+#pragma exceptions on
+#endif
 
 // Partial MSL exception types used by vector insertion.
 namespace std {
@@ -22,6 +27,7 @@ public:
     /* 0x0 */ T* ptr_;
     /* 0x4 */ int* refCount_;
 
+#ifdef NON_MATCHING
     explicit _RefCountedPtr(T* p)
         : ptr_(p)
         , refCount_(0)
@@ -36,6 +42,9 @@ public:
             }
         }
     }
+#else
+    explicit _RefCountedPtr(T* p);
+#endif
 
     ~_RefCountedPtr()
     {
@@ -83,6 +92,7 @@ public:
     virtual ~length_error();
 }; /* size 0xC */
 
+#ifdef NON_MATCHING
 template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* position, unsigned int n, const T& x)
 {
     unsigned int newcap;
@@ -158,6 +168,9 @@ template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* p
 }
 
 template class __vector_pod<unsigned int, allocator<unsigned int> >;
+#else
+INCLUDE_ASM("asm/main/nonmatchings/msl/iostream", insert__Q23std38__vector_pod_Ui_Q23std13allocator_Ui__FPUiUiRCUi);
+#endif
 
 length_error::~length_error()
 {
