@@ -16,14 +16,12 @@
 #include "system/thread.h"
 #include "system/sysmem.h"
 
-extern char* saveSysMsg[64];
 extern ccSpcParamData charTbl[];
 class ccEvMsgData;
 extern ccEvMsgData** spcMsgTbl[];
 extern char ccsNameList[18][32];
 extern char spcNameList[17][24];
 extern int volumeNum;
-extern short addItemCategoryTbl[15][2];
 
 class ccTradeList {
 public:
@@ -46,7 +44,6 @@ void ccSetLevelParam(ccSpcParam*, int);
 void setCameraCtrlType(int);
 int sjis2dec(char*);
 int ccGetItemPrice(int, int);
-extern short f_limitTbl[20];
 extern short feTbl1[];
 extern short feTbl2[];
 extern short feTbl3[];
@@ -83,59 +80,84 @@ void ccDelSkill(short*, int);
 int ccGetEquipmentNum(ccEquipment*, int);
 void ccChangeEquipment(ccEquipment*, short*, int, int, ccSpcParam*);
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit998);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit999);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1000);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1001);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1002);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1003);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1004);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1005);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1006_34C2C0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1007);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1008_34C300);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1009);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1010);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1011);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1012);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1013);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1014_34C480);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1015_34C4E0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1016_34C4F0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1017_34C510);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1018_34C530);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1019);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1020);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1021_34C620);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1022);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1023);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1024);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1025_34C760);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1026_34C780);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1027_34C7A0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1028_34C820);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1029_34C880);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1030_34C900);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1031_34C950);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1032);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1033);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1034);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1035);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1036);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1037);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1038);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1039);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1040);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1041);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1042);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1043);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1044);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1045);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1046);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1047);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1048);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1049);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sdmng", lit1050);
+short f_limitTbl[20] = {
+    5, 15, 26, 38, 51, 11, 21, 36, 52, 69, 9, 19, 30, 42, 55, 15, 25, 40, 56, 73,
+};
+
+// Messages are NUL-separated lines.
+static char* saveSysMsgNOCARD1 = "memory card (8MB) (for\0PlayStation%E2) is not inserted\0in MEMORY CARD slot 1.\0\0";
+static char* saveSysMsgNOCARD2 = "memory card (8MB) (for\0PlayStation%E2) is not inserted\0in MEMORY CARD slot 2.\0\0";
+static char* saveSysMsgTYPE = "This is not a memory card (8MB)\0(for PlayStation%E2).\0\0\0";
+static char* saveSysMsgMEMFULL = "There is not enough space on\0this memory card (8MB) (for\0PlayStation%E2).\0\0";
+static char* saveSysMsgMEMFULL2 = "To save this game, at least\0""685KB is needed.\0\0\0";
+static char* saveSysMsgNOFORMAT = "This memory card (8MB) (for\0PlayStation%E2) is not formatted.\0\0\0";
+static char* saveSysMsgNOFORMAT2 = "Format this memory card (8MB)\0(for PlayStation%E2)?\0\0\0";
+static char* saveSysMsgSLOTSEL = "Select MEMORY CARD slot. \0\0\0\0";
+static char* saveSysMsgLOADSEL = "Select data to load.\0\0\0\0";
+static char* saveSysMsgLOAD = "Load this data?\0\0\0\0";
+static char* saveSysMsgLOADING1 = "Loading....\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 1.\0";
+static char* saveSysMsgLOADING2 = "Loading....\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 2.\0";
+static char* saveSysMsgLOADEND = "Data loaded.\0\0\0\0";
+static char* saveSysMsgLOADERR = "Load failed.\0\0\0\0";
+static char* saveSysMsgSAVESEL = "Select a place to save.\0\0\0\0";
+static char* saveSysMsgSAVE1 = "Saving....\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 1.\0";
+static char* saveSysMsgSAVE2 = "Saving....\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 2.\0";
+static char* saveSysMsgSAVEEND = "Data saved.\0\0\0\0";
+static char* saveSysMsgSAVEERR = "Save failed.\0\0\0\0";
+static char* saveSysMsgNEWWRITE = "Create new data?\0\0\0\0";
+static char* saveSysMsgOVERWRITE = "Data already exists.\0Overwrite data?\0\0\0";
+static char* saveSysMsgFORMAT1 = "Formatting....\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 1.\0";
+static char* saveSysMsgFORMAT2 = "Formatting....\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 2.\0";
+static char* saveSysMsgFORMATEND = "Formatted memory card (8MB)\0(for PlayStation%E2).\0\0\0";
+static char* saveSysMsgFORMATERR = "Format failed.\0\0\0\0";
+static char* saveSysMsgMKDIR1 = "Creating save data.\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 1.\0";
+static char* saveSysMsgMKDIR2 = "Creating save data.\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 2.\0";
+static char* saveSysMsgMKDIREND = "Save data created.\0\0\0\0";
+static char* saveSysMsgMKDIRERR = "Data creation failed.\0\0\0\0";
+static char* saveSysMsgClrDataOVERWRITE_10 = "Data about to be overwritten is\0#R.hack//INFECTION Clear Data#W.\0This is required to transfer data\0to the next volume.\0";
+static char* saveSysMsgClrDataOVERWRITE_11 = "Saving will result in loss of\0#R.hack//INFECTION Clear Data#W.\0Overwrite data?\0\0";
+static char* saveSysMsgClrDataOVERWRITE_20 = "Data about to be overwritten is\0#R.hack//MUTATION Clear Data#W.\0This is required to transfer data\0to the next volume.\0";
+static char* saveSysMsgClrDataOVERWRITE_21 = "Saving will result in loss of\0#R.hack//MUTATION Clear Data#W.\0Overwrite data?\0\0";
+static char* saveSysMsgClrDataOVERWRITE_30 = "Data about to be overwritten is\0#R.hack//OUTBREAK Clear Data#W.\0This is required to transfer data\0to the next volume.\0";
+static char* saveSysMsgClrDataOVERWRITE_31 = "Saving will result in loss of\0#R.hack//OUTBREAK Clear Data#W.\0Overwrite data?\0\0";
+static char* saveSysMsgClrDataOVERWRITE_40 = "Data about to be overwritten is\0#R.hack//QUARANTINE Clear Data#W.\0\0\0";
+static char* saveSysMsgClrDataOVERWRITE_41 = "Saving will result in loss of\0#R.hack//QUARANTINE Clear Data#W.\0Overwrite data?\0\0";
+static char* saveSysMsgNODIR = "There is no saved data for this\0game. Create new save data?\0\0\0";
+static char* saveSysMsgNODIR_10 = "There is no saved data for\0.hack//INFECTION (each volume\0requires its own saved data).\0\0";
+static char* saveSysMsgNODIR_11 = "Create new save data for\0.hack//INFECTION?\0\0\0";
+static char* saveSysMsgNODIR_20 = "There is no saved data for\0.hack//MUTATION (each volume\0requires its own saved data).\0\0";
+static char* saveSysMsgNODIR_21 = "Create new save data for\0.hack//MUTATION?\0\0\0";
+static char* saveSysMsgNODIR_30 = "There is no saved data for\0.hack//OUTBREAK. (each volume\0requires its own saved data).\0\0";
+static char* saveSysMsgNODIR_31 = "Create new save data for\0.hack//OUTBREAK?\0\0\0";
+static char* saveSysMsgNODIR_40 = "There is no saved data for\0.hack//QUARANTINE (each volume\0requires its own saved data).\0\0";
+static char* saveSysMsgNODIR_41 = "Create new save data for\0.hack//QUARANTINE?\0\0\0";
+static char* saveSysMsgNODIR_10_LD = "There is no .hack//INFECTION\0saved data.\0\0\0";
+static char* saveSysMsgNODIR_20_LD = "There is no .hack//MUTATION\0saved data.\0\0\0";
+static char* saveSysMsgNODIR_30_LD = "There is no .hack//OUTBREAK\0saved data.\0\0\0";
+static char* saveSysMsgNODIR_40_LD = "There is no .hack//QUARANTINE\0saved data.\0\0\0";
+static char* saveSysMsgDATA_BRK = "Data is corrupted.\0\0\0\0";
+static char* saveSysMsgNOCARD_Boot = "memory card (8MB) (for PlayStation%E2) is not\0inserted. At least 685KB is needed to\0save this game.\0Start the game anyway?\0";
+static char* saveSysMsgMEMFULL_Boot = "There is not enough space in this memory card\0(8MB) (for PlayStation%E2). At least 685KB\0is needed to save this game.\0Start the game anyway?\0";
+
+// Indexed by message number; unused slots are null.
+static char* saveSysMsg[64] = {
+    0, 0, 0, 0,
+    0, saveSysMsgNOCARD1, saveSysMsgNOCARD2, saveSysMsgTYPE,
+    saveSysMsgMEMFULL, saveSysMsgMEMFULL2, saveSysMsgNOFORMAT, saveSysMsgNOFORMAT2,
+    saveSysMsgNODIR, saveSysMsgSLOTSEL, 0, 0,
+    saveSysMsgLOADSEL, saveSysMsgLOAD, saveSysMsgLOAD, saveSysMsgLOADING1,
+    saveSysMsgLOADING2, saveSysMsgLOADING1, saveSysMsgLOADING2, saveSysMsgLOADEND,
+    saveSysMsgLOADERR, saveSysMsgSAVESEL, saveSysMsgSAVE1, saveSysMsgSAVE2,
+    saveSysMsgSAVEEND, saveSysMsgSAVEERR, saveSysMsgNEWWRITE, saveSysMsgOVERWRITE,
+    saveSysMsgFORMAT1, saveSysMsgFORMAT2, saveSysMsgFORMATEND, saveSysMsgFORMATERR,
+    saveSysMsgMKDIR1, saveSysMsgMKDIR2, saveSysMsgMKDIREND, saveSysMsgMKDIRERR,
+    saveSysMsgNOCARD_Boot, saveSysMsgMEMFULL_Boot, saveSysMsgClrDataOVERWRITE_10, saveSysMsgClrDataOVERWRITE_11,
+    saveSysMsgClrDataOVERWRITE_20, saveSysMsgClrDataOVERWRITE_21, saveSysMsgClrDataOVERWRITE_30, saveSysMsgClrDataOVERWRITE_31,
+    saveSysMsgClrDataOVERWRITE_40, saveSysMsgClrDataOVERWRITE_41, saveSysMsgNODIR_10, saveSysMsgNODIR_11,
+    saveSysMsgNODIR_20, saveSysMsgNODIR_21, saveSysMsgNODIR_30, saveSysMsgNODIR_31,
+    saveSysMsgNODIR_40, saveSysMsgNODIR_41, saveSysMsgNOFORMAT, saveSysMsgNODIR_10_LD,
+    saveSysMsgNODIR_20_LD, saveSysMsgNODIR_30_LD, saveSysMsgNODIR_40_LD, saveSysMsgDATA_BRK,
+};
 
 static void ccThSaveSys(ccTscb*);
 
@@ -2075,6 +2097,12 @@ void ccDelSkill(short* sl, int n)
         }
     }
 }
+
+// Category and item id pairs.
+static short addItemCategoryTbl[15][2] = {
+    { 10, 24 }, { 13, 3 }, { 11, 72 }, { 12, 34 }, { 14, 22 }, { 0, 82 }, { 1, 77 }, { 2, 97 },
+    { 3, 75 }, { 4, 74 }, { 5, 76 }, { 6, 69 }, { 7, 68 }, { 8, 67 }, { 9, 68 },
+};
 
 void ccSaveData::AddItem(int pid, int ca, int iid, int n)
 {

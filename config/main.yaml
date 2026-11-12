@@ -355,8 +355,7 @@ segments:
   - [0x206be0, .data, source/mcard]
   - [0x206d80, .data, source/mother]
   - [0x206f20, .data, source/dtmenu]
-  - [0x207010, data, source/sdmng.tables]
-  - [0x207180, .data, source/sdmng]
+  - [0x207010, .data, source/sdmng]
   - [0x2071e0, data, source/sndlib]
   - [0x2073d0, .data, source/sndSYS]
   - {start: 0x207410, type: data, name: source/snddtbl, linker_entry: false}
@@ -491,10 +490,12 @@ segments:
   - {start: auto, type: o, name: src/system/system.cpp, section: .init, linker_section_order: .init}
   - {start: 0x2751f0, type: asm, name: msl/iostream.sinit, linker_section: .init, linker_section_order: .init, linker_entry: false}
   - {start: auto, type: o, name: src/msl/iostream.cpp, section: .init, linker_section_order: .init}
-  - {start: 0x275210, type: asm, name: system/libcc3d.sinit, linker_section: .init, linker_section_order: .init}
+  - {start: 0x275210, type: asm, name: system/libcc3d.sinit, linker_section: .init, linker_section_order: .init, linker_entry: false}
+  - {start: auto, type: o, name: src/system/libcc3d.cpp, section: .init, linker_section_order: .init}
   - {start: 0x275310, type: asm, name: source/mother.sinit, linker_section: .init, linker_section_order: .init, linker_entry: false}
   - {start: auto, type: o, name: src/source/mother.cpp, section: .init, linker_section_order: .init}
-  - {start: 0x2753e0, type: asm, name: source/sdmng.sinit, linker_section: .init, linker_section_order: .init}
+  - {start: 0x2753e0, type: asm, name: source/sdmng.sinit, linker_section: .init, linker_section_order: .init, linker_entry: false}
+  - {start: auto, type: o, name: src/source/sdmng.cpp, section: .init, linker_section_order: .init}
   - {start: 0x275690, type: asm, name: source/sndSYS.sinit, linker_section: .init, linker_section_order: .init,
     linker_entry: false}
   - {start: auto, type: o, name: src/source/sndSYS.cpp, section: .init, linker_section_order: .init}
@@ -647,7 +648,7 @@ segments:
   - [0x277b2c, .sdata, source/camera]
   - [0x277b34, .sdata, source/mother]
   - [0x277b90, .sdata, source/dtmenu]
-  - [0x277ba0, sdata, source/sdmng]
+  - [0x277ba0, .sdata, source/sdmng]
   - [0x277c74, .sdata, source/sndSYS]
   - [0x277cac, pad, pad_277CAC]
   - {start: 0x277cb0, type: sdata, name: source/snddtbl, linker_entry: false}
@@ -910,7 +911,7 @@ segments:
   - {start: 0x278880, type: bss, vram: 0x37f418, name: sdk/sceCdStInit}
   - {start: 0x278880, type: .bss, vram: 0x37f440, name: sdk/_send_to_iop}
   - {start: 0x278880, type: .bss, vram: 0x37f700, name: sdk/sceMcInit}
-  - {start: 0x278880, type: bss, vram: 0x380d00, name: system/libcc3d}
+  - {start: 0x278880, type: .bss, vram: 0x380d00, name: system/libcc3d}
   - {start: 0x278880, type: .bss, vram: 0x380e50, name: system/libccs}
   - {start: 0x278880, type: .bss, vram: 0x382e60, name: system/libccs2}
   - {start: 0x278880, type: .bss, vram: 0x382f60, name: system/libhit}

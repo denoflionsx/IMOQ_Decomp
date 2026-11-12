@@ -4,6 +4,8 @@
 #define LIBCC3D_IMPL
 #define CCCLUMP_CHANGE_CLUT
 
+// The static initializer expands ccDistantLight, ccLight, and ccCoord constructors.
+#pragma inline_depth(3)
 // Retail emits the headers' inline members out of line without scheduling.
 #pragma schedule off
 #include "include_asm.h"
@@ -13,6 +15,7 @@
 #include "system/syshelper.h"
 #include "system/anmctrl.h"
 #include "system/libcc3d.h"
+#include "system/libcc3d_distant_ctor.h"
 #include "system/libcc3d_clump.h"
 #include "system/libcc3d_blt.h"
 #include "system/libcc3d_tex.h"
@@ -397,6 +400,10 @@ void sceVu0InversMatrix2(sceVu0FMATRIX m0, sceVu0FMATRIX m2);
 float lightVector[4] = { 0.0f, 0.0f, -1.0f, 0.0f };
 // VU1 ITOP values for the two double-buffered triangle blocks.
 static int triOffsTbl[2] = { 0x276, 0xEC };
+
+// Retail also defined an unreferenced defaultMaterial, which its link stripped.
+ccCam defaultCamera;
+ccDistantLight defaultDistantLight;
 
 void ccClutChunk::Init(ccChunkIndex* index, ccClutChunkDesc* desc)
 {

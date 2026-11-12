@@ -18,10 +18,13 @@ public:
     /* 0x0C */ float viewRange;
     /* 0x10 */ sceVu0FVECTOR matrix[4];
 
+// libcc3d's defaultCamera has no constructor call in retail's static initializer.
+#ifndef LIBCC3D_IMPL
     ccCam()
     {
         Init(0);
     }
+#endif
     void Init(ccCamChunk* chunk);
 #if defined(LIBCCS2_IMPL) || defined(LIBCCS_IMPL)
     ccCam(ccCamChunk* chunk)
