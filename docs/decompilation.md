@@ -2473,13 +2473,13 @@ does not invent success values. Arena alignment uses unsigned division,
 including its native division-by-zero trap, rather than assuming a
 power-of-two alignment.
 
-The GCC 2.9 frontend with the 2.96 assembler reproduces thirty functions
+The GCC 2.9 frontend with the 2.96 assembler reproduces thirty-one functions
 exactly. Callback registration stores the user data before reading the old
-callback, indexing the table directly each time. Creation, arena allocation,
-picture selection, and frame/field decoding still differ in scheduling,
-register allocation, and branch layout. The unit links as a partial C unit:
-those five keep fallbacks, and their three strings and switch table travel with
-them. The first string carries a 16-byte alignment in the symbol list, which
+callback, indexing the table directly each time. Arena allocation returns
+early on success, which places the error report out of line. Creation, picture
+selection, and frame/field decoding still differ in scheduling, register
+allocation, and branch layout. The unit links as a partial C unit: those four
+keep fallbacks, and their two strings and switch table travel with them. The first string carries a 16-byte alignment in the symbol list, which
 opens the unit's rodata at its retail boundary.
 
 `sdk/__ieee754_fmod.c` restores double-precision remainder from typed m2c
