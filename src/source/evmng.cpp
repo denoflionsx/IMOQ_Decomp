@@ -2384,7 +2384,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
     }
     for (;;) {
         tag = *eot++;
-        if (!tag) {
+        if (tag == 0) {
             break;
         }
         switch (tag) {
@@ -2552,7 +2552,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         menuWin->Trans();
                     }
                     ccBreathThread(2);
-                    if (sm) {
+                    if (sm != 0) {
                         delete ccMsg;
                         delete menuWin;
                         delete msgLayer;
