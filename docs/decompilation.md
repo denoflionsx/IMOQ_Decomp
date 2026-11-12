@@ -3177,7 +3177,10 @@ The 160-byte padding/string prefix of rodata matches retail exactly; the
 switch table retains compiler-generated relocatable branch targets.
 EE GCC 2.96 with assembler 2.9 reproduces five routines exactly in the raw
 compiler object. `_vfprintf_r` retains differences in allocation and scheduling
-around argument extraction, vector flushing, and padding. The unit links the
+around vector flushing and padding. Its argument reader copies the cursor,
+advances it, then loads through the copy. Advancing first and reading at `-8`
+gave 464 differing lines against 252. newlib's default `long` for
+`_POINTER_INT` makes `%p` sign-extend the pointer, as retail's `lw` does. The unit links the
 five matching routines from C and keeps `_vfprintf_r` as an assembly fallback
 that owns all of the unit's rodata. Its function-static `blanks.0` and
 `zeroes.1` tables use assembler-safe names mapped back through the name table.
