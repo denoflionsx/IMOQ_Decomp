@@ -854,12 +854,10 @@ void ccSprite::Trans()
 
 static inline ccClutChunk* ClutOf(ccChunkIndex* i)
 {
-    if (i->chunk == 0 || i->chunk == (ccChunkBasis*)4) {
-        goto none;
+    if (!(i->chunk == 0 || i->chunk == (ccChunkBasis*)4)) {
+        return static_cast<ccClutChunk*>(i->chunk);
     }
 
-    return static_cast<ccClutChunk*>(i->chunk);
-none:
     return 0;
 }
 
