@@ -4535,9 +4535,7 @@ buffer as in retail.
 
 `source/evmng.cpp` reconstructs all 51 native bodies, including the event
 condition reader and the 166-command execution loop. Its partial integration
-links 49 compiler-exact functions and retains 2 guarded drafts, `Execute` and
-`CamCtrl`. Compiler-only and mwccgap placeholder comparisons independently
-preserve the selected matches. The inline helpers called inferred below are
+links all 51 functions as exact source, without assembly fallbacks. The inline helpers called inferred below are
 absent from the retail records; their names are ours.
 
 `DispInfo` differed only in the order of its frame arguments, which follows
@@ -4788,14 +4786,18 @@ jumps to the shared thread cleanup. Its frame setup uses the BBS forwarding
 pattern, and its inferred `MessageNameOf` accessor preserves the native
 message-name load position.
 
-The command executor, `Execute`, still differs and retains its assembly
-fallback. Its registry searches read characters through an inferred
+The command executor, `Execute`, links from source. Its registry searches read characters through an inferred
 `RegistryCharOf(&ccSpcManager, i)` accessor, which merges `ch` into the inline's
 low-numbered result node and gives retail's `i`/`ch`/`eos` coloring; party, save-data,
-menu and AI stores go through small setters as their matched callers do. What
-remains is case `0x44`'s merged `eos`, an interference between case `0x87`'s `ch`
-and `i`, the line caches of cases 8 and 9 (retail records no `m0`-`m2`, so they
-belong to an inline), the BBS flag address reuse, and float-constant order. Its draft restores the shared saved-state, marker, registry, and
+menu and AI stores go through small setters as their matched callers do. Retail
+records no `m0`-`m2` in cases 8 and 9, and its stack homes follow inline creation
+order, so their displays are inlines (`ShowInfo8`, and `ShowInfo9` one level deeper
+through a labeled `FAKEMATCH` wrapper) under `inline_depth(4)`. `FlashScreen` takes its
+height as a parameter, which gives `EntryFlash`'s argument scheduling, and message
+changes go through an inferred `ChangeMessage` forwarder. The frame-setting calls in
+cases 6 and 9 and `DispInfo` after the executor need labeled no-code arena padding
+(`FAKEMATCH`) for their float-argument order; case 9's needs a 0x3518-byte shift,
+the only fitting position within the arena's first 0x20000 bytes. Its draft restores the shared saved-state, marker, registry, and
 character accessors used by matched siblings. It and the camera read party
 characters through the matched common-code `PartyMemberOf` reader, whose
 inline boundary preserves the direct load into a saved register when a

@@ -2514,6 +2514,14 @@ static inline void ShowInfo9(ccEvMsgData* sm, ccLayer*& msgLayer, int grp, ccEvM
         else {
             if (sm) {
                 msgLayer = new ccLayer(242, 0);
+                // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+                { } { } { } { } { } { } { } { } { }
+                (void)(
+                    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                    0, 0, 0, 0, 0, 0, 0
+                );
                 SetFrameOf(msgLayer, 0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
                 ccInitMenuWindow(msgLayer);
                 ccMsg = new ccMessage;
@@ -2548,6 +2556,8 @@ static inline void ShowInfo9(ccEvMsgData* sm, ccLayer*& msgLayer, int grp, ccEvM
                 ccBreathThread(1);
             }
         }
+        // FAKEMATCH: arena padding (no code) for DispInfo's float-argument order.
+        0;
     } while (0);
 }
 
@@ -2558,7 +2568,6 @@ static inline void Wrap9(ccEvMsgData* sm, ccLayer*& msgLayer, int grp, ccEvMessa
 }
 
 #pragma inline_depth(4)
-#ifdef NON_MATCHING
 int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 {
     int i;
@@ -2712,6 +2721,9 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 else {
                     if (sm) {
                         msgLayer = new ccLayer(242, 0);
+                        // FAKEMATCH: arena padding (no code) for the next call's float-argument order.
+                        { }
+                        (void)(0, 0);
                         SetFrameOf(msgLayer, 0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
                         ccInitMenuWindow(msgLayer);
                         ccMsg = new ccMessage;
@@ -5953,9 +5965,6 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
     status = 0;
     return 0;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/source/evmng", Execute__7ccEventFRPsiii);
-#endif
 #pragma inline_depth(smart)
 
 void ccEvent::MenuBan()
