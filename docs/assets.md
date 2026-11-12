@@ -59,7 +59,7 @@ keys, frame markers, and the other frame chunks as hex (`tools/assets/animation.
 Floats are written in their shortest form that keeps the same float32 bits. All 17,254
 models and 4,091 animations rebuild byte for byte.
 
-To edit models in Blender, export a CCS folder to glTF:
+To edit models and animations in Blender, export a CCS folder to glTF:
 
 ```sh
 python tools/assets/assets.py blender disc/DATA/DATA.BIN/field/FIELD_K.CCS
@@ -92,6 +92,31 @@ edits are ignored. Blender bones cannot mirror, so mirrored nodes (such as
 `FIELD_K`'s right stone hand) are exported with their X axis flipped. Morph targets
 whose rigid model is in another file (Kite's face shapes in `STR8000E` deform the
 head in his character file) stay JSON only.
+
+Each scene object is a node in the object hierarchy at its rest pose, and each
+model's mesh sits under the object that owns it. Every `animations/*.json` exports as
+a glTF animation of the same name, at 30 frames per second. Object controllers'
+position, rotation, and scale keys export as stored: the runtime interpolates
+positions and scales linearly and turns between rotation keys by the shortest
+rotation (`ccAnmCtrlRot_Set` steps along each key-to-key axis-angle), which is what
+glTF's linear rotation interpolation does, so Blender plays the game's motion. An
+animation without a track holds that object at no translation or rotation and unit
+scale, as the runtime does. Some retail tracks end with a key before the previous
+one (frame 2 after frame 90, or -3 stored unsigned); the runtime steps between keys
+by unsigned frame differences and never reaches such a key, so the export stops
+there, and of two keys on one frame the later wins.
+
+Importing compares each track's motion at every played frame and key with what its
+JSON gives, allowing 0.1 mm, 0.06° of rotation, and 0.0001 of scale. A changed track
+takes the glTF's keys when they fall on whole frames, and otherwise one key per frame;
+rotations become Euler angles on the branch nearest the previous key. Edits can add a
+track the animation did not have. Material, light, alpha, and per-frame records stay
+JSON only. Evaluated at sampled frames (including half frames), the exported
+hierarchy reproduces every animated object's world transform in four test files to
+within 0.013 mm, mirrored bones included. Exporting and importing all 1,189 CCS
+folders without Blender rewrites nothing. A bone turned 30° and an object moved 10 cm
+in every key re-export with that motion, and the file packs. These animation checks
+read the glTF directly; a round trip through Blender itself has not been tested yet.
 
 Untouched exports from Blender 4.2 rebuild no models in the sampled folders, and an
 export and import without Blender rebuilds none in all 1,189 CCS folders. Comparisons

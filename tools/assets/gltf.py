@@ -1,8 +1,17 @@
-"""Edit CCS models in Blender through glTF.
+"""Edit CCS models and animations in Blender through glTF.
 
-export: <CCS folder>/blender/<file>.gltf (+ .bin) with one mesh per model (named after its models/*.json), placed at
-        its object's rest pose, with materials that use the unpacked texture PNGs.
-import: rebuild the models/*.json whose triangles changed in the glTF; unchanged models keep their exact data.
+export: <CCS folder>/blender/<file>.gltf (+ .bin) with a node per scene object in its hierarchy at its rest pose,
+        one mesh per model (named after its models/*.json) under its object, materials that use the unpacked texture
+        PNGs, and one animation per animations/*.json with each object controller's keys at 30 frames per second.
+import: rebuild the models/*.json whose triangles changed and the object controller tracks whose motion changed;
+        unchanged models and tracks keep their exact data.
+
+Animation: the runtime interpolates positions and scales linearly and turns between rotation keys by the shortest
+rotation (ccAnmCtrlRot_Set steps along each key-to-key axis-angle), which is glTF's LINEAR slerp, so keys export
+as stored. Absent tracks are the runtime's defaults (no translation or rotation, unit scale). Importing compares
+each track's motion at every played frame and key with what the JSON gives; changed tracks take the glTF's keys
+when they fall on whole frames and one key per frame otherwise, with Euler angles chosen nearest the previous key.
+Material, light, alpha, and per-frame records stay JSON only.
 
 glTF is Y-up in metres; the game is Z-up, so a game vertex (x, y, z) is exported as (x, z, -y), and 1 game unit
 is 1 cm. Positions are quantized back to the model's 16-bit grid (scale / 4096), normals to signed bytes of
@@ -28,6 +37,7 @@ from pathlib import Path
 
 import animation
 import model as model_codec
+from f32 import f32s
 
 UNIT = 0.01  # metres per game unit
 NORMAL = 64  # stored normals have this length
@@ -193,6 +203,108 @@ def gltf_normal(normal):
     return tuple(c / length for c in n)
 
 
+FPS = 30  # CCS animation frames per second
+MIRROR = [[-1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+AXES = [[1, 0, 0], [0, 0, 1], [0, -1, 0]]  # to_gltf as a matrix
+
+
+def euler_matrix(rotation):
+    """The 3x3 rotation of Euler degrees applied Z, then Y, then X (Rx Ry Rz)."""
+    return [row[:3] for row in local_matrix((0, 0, 0), rotation, (1, 1, 1))[:3]]
+
+
+def matrix_euler(m, reference):
+    """Euler degrees for a 3x3 rotation (Rx Ry Rz), on the branch and turn nearest reference."""
+    y = math.degrees(math.asin(max(-1.0, min(1.0, m[0][2]))))
+    x = math.degrees(math.atan2(-m[1][2], m[2][2]))
+    z = math.degrees(math.atan2(-m[0][1], m[0][0]))
+
+    def near(angles):
+        return [a + 360 * round((r - a) / 360) for a, r in zip(angles, reference)]
+    candidates = [near((x, y, z)), near((x + 180, 180 - y, z + 180))]
+    return min(candidates, key=lambda c: sum(abs(a - r) for a, r in zip(c, reference)))
+
+
+def conjugate(a, m):
+    """a m a^T for a 3x3 orthogonal a."""
+    return [[sum(a[i][k] * m[k][l] * a[j][l] for k in range(3) for l in range(3)) for j in range(3)] for i in range(3)]
+
+
+def quaternion(m):
+    """The unit quaternion (x, y, z, w) of a 3x3 rotation."""
+    trace = m[0][0] + m[1][1] + m[2][2]
+    if trace > 0:
+        s = math.sqrt(trace + 1) * 2
+        q = ((m[2][1] - m[1][2]) / s, (m[0][2] - m[2][0]) / s, (m[1][0] - m[0][1]) / s, s / 4)
+    elif m[0][0] > m[1][1] and m[0][0] > m[2][2]:
+        s = math.sqrt(1 + m[0][0] - m[1][1] - m[2][2]) * 2
+        q = (s / 4, (m[0][1] + m[1][0]) / s, (m[0][2] + m[2][0]) / s, (m[2][1] - m[1][2]) / s)
+    elif m[1][1] > m[2][2]:
+        s = math.sqrt(1 + m[1][1] - m[0][0] - m[2][2]) * 2
+        q = ((m[0][1] + m[1][0]) / s, s / 4, (m[1][2] + m[2][1]) / s, (m[0][2] - m[2][0]) / s)
+    else:
+        s = math.sqrt(1 + m[2][2] - m[0][0] - m[1][1]) * 2
+        q = ((m[0][2] + m[2][0]) / s, (m[1][2] + m[2][1]) / s, s / 4, (m[1][0] - m[0][1]) / s)
+    length = math.sqrt(sum(c * c for c in q))
+    return tuple(c / length for c in q)
+
+
+def quaternion_matrix(q):
+    x, y, z, w = q
+    return [[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+            [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+            [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]]
+
+
+def decompose(m):
+    """A glTF node's translation, rotation, and scale for an affine 4x4 matrix without shear; a mirroring matrix
+    gets a negative X scale."""
+    columns = [[m[r][c] for r in range(3)] for c in range(3)]
+    scale = [math.sqrt(sum(v * v for v in column)) for column in columns]
+    if determinant(m) < 0:
+        scale[0] = -scale[0]
+    axes = [[v / scale[c] for v in columns[c]] if abs(scale[c]) > 1e-12 else None for c in range(3)]
+    # A zero scale (a hidden object) leaves its axis free: complete the rotation from the others.
+    if sum(axis is None for axis in axes) > 1:
+        axes = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+    elif None in axes:
+        c = axes.index(None)
+        a, b = axes[(c + 1) % 3], axes[(c + 2) % 3]
+        axes[c] = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+    rotation = [[axes[c][r] for c in range(3)] for r in range(3)]
+    return [m[0][3], m[1][3], m[2][3]], list(quaternion(rotation)), scale
+
+
+def slerp(a, b, t):
+    dot = sum(x * y for x, y in zip(a, b))
+    if dot < 0:
+        b, dot = [-c for c in b], -dot
+    if dot > 0.9995:
+        out = [x + (y - x) * t for x, y in zip(a, b)]
+    else:
+        theta = math.acos(dot)
+        out = [(math.sin((1 - t) * theta) * x + math.sin(t * theta) * y) / math.sin(theta) for x, y in zip(a, b)]
+    length = math.sqrt(sum(c * c for c in out)) or 1
+    return [c / length for c in out]
+
+
+def sample(times, values, interpolation, time):
+    """A glTF channel's value at time: held before the first and after the last key."""
+    if interpolation == 'CUBICSPLINE':
+        values = values[1::3]
+    if time <= times[0] or len(times) == 1:
+        return list(values[0])
+    if time >= times[-1]:
+        return list(values[-1])
+    k = next(i for i in range(1, len(times)) if times[i] >= time)
+    if interpolation == 'STEP':
+        return list(values[k - 1] if time < times[k] else values[k])
+    t = (time - times[k - 1]) / (times[k] - times[k - 1])
+    if len(values[0]) == 4:
+        return slerp(values[k - 1], values[k], t)
+    return [a + (b - a) * t for a, b in zip(values[k - 1], values[k])]
+
+
 class Folder:
     """A CCS folder's models with what export and import need from ccs.json and the scene."""
 
@@ -260,6 +372,105 @@ class Folder:
             counts[self.name(node)] = counts.get(self.name(node), 0) + 1
         return [self.name(node) if counts[self.name(node)] == 1 else f'{self.name(node)}#{i}' for i, node in enumerate(nodes)]
 
+    def objects(self):
+        """Every scene object: those with Obj chunks, their parents, and clump nodes, in id order."""
+        found = set(self.parents) | {p for p in self.parents.values() if p} | {n for nodes in self.clumps for n in nodes}
+        return sorted(found)
+
+    def parent(self, obj):
+        return self.parents.get(obj) or None
+
+    def mirrored(self, obj):
+        """Whether an object's bone is exported with its X axis flipped: Blender bones cannot mirror."""
+        return any(obj in nodes for nodes in self.clumps) and determinant(self.world(obj)) < 0
+
+    def bone(self, obj):
+        """An object's exported world transform, game space."""
+        return matrix_multiply(self.world(obj), MIRROR) if self.mirrored(obj) else self.world(obj)
+
+    def node_names(self):
+        """{object: unique glTF node name}; clump nodes keep their clump's joint names."""
+        names = {}
+        for nodes in self.clumps:
+            for node, label in zip(nodes, self.joint_names(nodes)):
+                names.setdefault(node, label)
+        taken = set(names.values())
+        for obj in self.objects():
+            if obj not in names:
+                label = self.name(obj) or f'#{obj}'
+                names[obj] = label if label not in taken else f'{label}#{obj}'
+                taken.add(names[obj])
+        return names
+
+    def tracks(self, path):
+        """[(object, {'translation'|'rotation'|'scale': [(frame, glTF value)]})] for an animation's object controllers,
+        in glTF space under the exported hierarchy. Absent tracks are the runtime's defaults: no translation or
+        rotation, unit scale."""
+        anim = json.loads(path.read_text())
+        by_name = {}
+        for obj in self.objects():
+            by_name.setdefault(self.name(obj), []).append(obj)
+        out = []
+        for entry in anim['chunks']:
+            if entry.get('type') != 'Controller':
+                continue
+            for obj in by_name.get(self.name(entry['object']), []):
+                out.append((obj, self.channels(obj, entry['tracks'])))
+        return anim, out
+
+    def channels(self, obj, tracks):
+        parent = self.parent(obj)
+        flip_parent = parent is not None and self.mirrored(parent)
+        flip_scale = flip_parent != self.mirrored(obj)
+
+        def keys(name, default):
+            track = tracks.get(name)
+            if isinstance(track, list):
+                return [(0, track)]
+            if track is None:
+                return [(0, default)]
+            # The runtime steps between keys by unsigned frame differences: a key before the previous one is never
+            # reached, nor is anything after it, and of two keys on one frame the later wins.
+            out = []
+            for key in track['keys']:
+                if out and key[0] < out[-1][0]:
+                    break
+                if out and key[0] == out[-1][0]:
+                    out.pop()
+                out.append((key[0], key[1:]))
+            return out
+        translation = []
+        for frame, (x, y, z) in keys('position', (0, 0, 0)):
+            translation.append((frame, [c * UNIT for c in to_gltf(-x if flip_parent else x, y, z)]))
+        rotation, previous = [], None
+        for frame, angles in keys('rotation', (0, 0, 0)):
+            matrix = euler_matrix(angles)
+            if flip_parent:
+                matrix = conjugate([row[:3] for row in MIRROR[:3]], matrix)
+            q = list(quaternion(conjugate(AXES, matrix)))
+            if previous and sum(a * b for a, b in zip(q, previous)) < 0:
+                q = [-c for c in q]  # the runtime turns the short way between keys, as slerp does
+            rotation.append((frame, q))
+            previous = q
+        scale = [(frame, [-x if flip_scale else x, z, y]) for frame, (x, y, z) in keys('scale', (1, 1, 1))]
+        return {'translation': translation, 'rotation': rotation, 'scale': scale}
+
+    def game_value(self, obj, path, value, reference):
+        """A glTF channel value back in game terms (position, Euler rotation, or scale) for the object."""
+        parent = self.parent(obj)
+        flip_parent = parent is not None and self.mirrored(parent)
+        if path == 'translation':
+            x, y, z = (c / UNIT for c in from_gltf(*value))
+            return [-x if flip_parent else x, y, z]
+        if path == 'scale':
+            x, y, z = value[0], value[2], value[1]
+            return [-x if flip_parent != self.mirrored(obj) else x, y, z]
+        transposed = [list(column) for column in zip(*AXES)]
+        matrix = conjugate(transposed, quaternion_matrix(value))
+        if flip_parent:
+            matrix = conjugate([row[:3] for row in MIRROR[:3]], matrix)
+        return matrix_euler(matrix, reference)
+
     def base_of(self, target):
         """The rigid model a morph target deforms: same parts, materials, vertex counts, and strip flags."""
         def shape(m):
@@ -318,6 +529,54 @@ class Writer:
                      'samplers': [{}], 'accessors': [], 'bufferViews': [], 'buffers': [], 'skins': []}
         self.blob = bytearray()
         self.material_index, self.image_index, self.skins = {}, {}, {}
+        self.object_nodes = {}
+
+    def objects(self):
+        """One node per scene object, in the scene hierarchy, holding its rest pose as translation, rotation, and
+        scale. Mirrored bones are flipped along X (see Folder.mirrored); each node's local transform undoes its
+        parent's flip."""
+        folder, gltf = self.folder, self.gltf
+        names = folder.node_names()
+        for obj in folder.objects():
+            self.object_nodes[obj] = len(gltf['nodes'])
+            gltf['nodes'].append({'name': names[obj]})
+        for obj in folder.objects():
+            parent = folder.parent(obj)
+            matrix = folder.bone(obj)
+            if parent is not None:
+                matrix = matrix_multiply(invert(folder.bone(parent)), matrix)
+                gltf['nodes'][self.object_nodes[parent]].setdefault('children', []).append(self.object_nodes[obj])
+            else:
+                gltf['scenes'][0]['nodes'].append(self.object_nodes[obj])
+            translation, rotation, scale = decompose(convert_matrix(matrix))
+            node = gltf['nodes'][self.object_nodes[obj]]
+            node['translation'], node['rotation'], node['scale'] = translation, rotation, scale
+
+    def animations(self):
+        """A glTF animation per Anime chunk, named after its JSON, with each object controller's keys as stored:
+        the runtime interpolates positions and scales linearly and turns between rotation keys the short way,
+        as glTF's LINEAR sampler does. Material, light, alpha, and per-frame records stay JSON only."""
+        for path in self.folder.animations:
+            if path.suffix != '.json':
+                continue
+            anim, controllers = self.folder.tracks(path)
+            channels, samplers, seen = [], [], set()
+            for obj, tracks in controllers:
+                for target, keys in tracks.items():
+                    if (obj, target) in seen:
+                        continue
+                    seen.add((obj, target))
+                    times = [frame / FPS for frame, _ in keys]
+                    width = len(keys[0][1])
+                    data = b''.join(struct.pack('<f', t) for t in times)
+                    times_index = self.accessor(data, len(times), 'SCALAR', 5126, ([min(times)], [max(times)]))
+                    values = b''.join(struct.pack(f'<{width}f', *v) for _, v in keys)
+                    values_index = self.accessor(values, len(keys), 'VEC4' if width == 4 else 'VEC3', 5126)
+                    samplers.append({'input': times_index, 'output': values_index, 'interpolation': 'LINEAR'})
+                    channels.append({'sampler': len(samplers) - 1, 'target': {'node': self.object_nodes[obj], 'path': target}})
+            if channels:
+                self.gltf.setdefault('animations', []).append(
+                    {'name': path.stem, 'channels': channels, 'samplers': samplers, 'extras': {'frames': anim['frames']}})
 
     def accessor(self, data, count, kind, component, minmax=None):
         while len(self.blob) % 4:
@@ -360,47 +619,31 @@ class Writer:
         return self.material_index[key]
 
     def place(self, node, owner):
-        if owner is not None:
-            node['matrix'] = matrix_columns(convert_matrix(self.folder.world(owner)))
+        """Attach a mesh node to its owner's object node; under a flipped bone it flips back."""
+        node['parent'] = owner if owner in self.object_nodes else None
+        if owner in self.object_nodes and self.folder.mirrored(owner):
+            node['scale'] = [-1, 1, 1]
 
     def skin(self, nodes):
-        """The glTF skin for a clump, made once: one joint node per clump node, in clump order."""
+        """The glTF skin for a clump, made once, over the clump's object nodes in clump order."""
         key = tuple(nodes)
-        if key in self.skins:
-            return self.skins[key]
-        folder, gltf = self.folder, self.gltf
-        names, first, members = folder.joint_names(nodes), len(gltf['nodes']), set(nodes)
-
-        def bone(node):
-            # Blender bones cannot mirror, so a mirrored node is exported with its X axis flipped. Importing never
-            # reads bone transforms, only these matrices' effect on the mesh, which stays the same.
-            matrix = folder.world(node)
-            if determinant(matrix) < 0:
-                matrix = [[-row[0]] + row[1:] for row in matrix]
-            return matrix
-        for i, node in enumerate(nodes):
-            parent = folder.parents.get(node)
-            matrix = bone(node)
-            if parent in members:
-                matrix = matrix_multiply(invert(bone(parent)), matrix)
-            gltf['nodes'].append({'name': names[i], 'matrix': matrix_columns(convert_matrix(matrix))})
-        for i, node in enumerate(nodes):
-            parent = folder.parents.get(node)
-            if parent in members:
-                gltf['nodes'][first + nodes.index(parent)].setdefault('children', []).append(first + i)
-            else:
-                gltf['scenes'][0]['nodes'].append(first + i)
-        inverse = b''.join(struct.pack('<16f', *matrix_columns(invert(convert_matrix(bone(node))))) for node in nodes)
-        gltf['skins'].append({'joints': list(range(first, first + len(nodes))),
-                              'inverseBindMatrices': self.accessor(inverse, len(nodes), 'MAT4', 5126)})
-        self.skins[key] = len(gltf['skins']) - 1
+        if key not in self.skins:
+            folder = self.folder
+            inverse = b''.join(struct.pack('<16f', *matrix_columns(invert(convert_matrix(folder.bone(node))))) for node in nodes)
+            self.gltf['skins'].append({'joints': [self.object_nodes[node] for node in nodes],
+                                       'inverseBindMatrices': self.accessor(inverse, len(nodes), 'MAT4', 5126)})
+            self.skins[key] = len(self.gltf['skins']) - 1
         return self.skins[key]
 
     def add(self, mesh, node):
         self.gltf['meshes'].append(mesh)
         node['mesh'] = len(self.gltf['meshes']) - 1
+        owner = node.pop('parent', None)
         self.gltf['nodes'].append(node)
-        self.gltf['scenes'][0]['nodes'].append(len(self.gltf['nodes']) - 1)
+        if owner is None:
+            self.gltf['scenes'][0]['nodes'].append(len(self.gltf['nodes']) - 1)
+        else:
+            self.gltf['nodes'][self.object_nodes[owner]].setdefault('children', []).append(len(self.gltf['nodes']) - 1)
 
     def save(self, out, name):
         gltf = self.gltf
@@ -482,6 +725,7 @@ def export(directory):
     """Write <directory>/blender/<file>.gltf and .bin; returns the number of meshes."""
     folder = Folder(directory)
     writer = Writer(folder)
+    writer.objects()
     targets = {}
     for path, model in folder.models.items():
         if model['kind'] & 0xFFFE == 0x600:
@@ -515,6 +759,7 @@ def export(directory):
             mesh['extras'] = extras
         writer.add(mesh, node)
         exported += 1
+    writer.animations()
     writer.save(folder.directory / 'blender', folder.directory.name.rsplit('.', 1)[0])
     return exported
 
@@ -900,6 +1145,98 @@ def import_skinned(folder, path, mesh, joint_names, joint_matrices, rewritten):
     rewritten.append(path)
 
 
+# Motion differences below these count as unchanged: metres, radians, and scale factors.
+MOTION_TOLERANCE = {'translation': 1e-4, 'rotation': 1e-3, 'scale': 1e-4}
+
+
+def motion_distance(path, a, b):
+    if path == 'rotation':
+        return 2 * math.acos(min(1.0, abs(sum(x * y for x, y in zip(a, b)))))
+    return max(abs(x - y) for x, y in zip(a, b))
+
+
+def rebuilt_track(folder, obj, path, channel, original):
+    """A controller track from a glTF channel: its keys when they fall on frames, otherwise one key per frame."""
+    times, values, interpolation = channel
+    if interpolation == 'CUBICSPLINE':
+        values = values[1::3]
+    on_frames = all(abs(t * FPS - round(t * FPS)) < 1e-3 for t in times) and interpolation == 'LINEAR'
+    if on_frames:
+        keys = [(round(t * FPS), v) for t, v in zip(times, values)]
+    else:
+        first, last = round(times[0] * FPS), round(times[-1] * FPS)
+        keys = [(frame, sample(times, values, interpolation, frame / FPS)) for frame in range(first, last + 1)]
+    name = {'translation': 'position', 'rotation': 'rotation', 'scale': 'scale'}[path]
+    if isinstance(original, list):
+        reference = original
+    elif original:
+        reference = original['keys'][0][1:]
+    else:
+        reference = [0, 0, 0]
+    out = []
+    for frame, value in keys:
+        game = folder.game_value(obj, path, value, reference)
+        reference = game
+        out.append([frame] + list(f32s(game)))
+    if all(key[1:] == out[0][1:] for key in out):
+        return name, out[0][1:]
+    return name, {'keys': out}
+
+
+def import_animations(folder, gltf, buffers, rewritten):
+    """Rewrite the object controller tracks whose motion in the glTF's animations differs from their JSON."""
+    nodes = {label: obj for obj, label in folder.node_names().items()}
+    paths = {path.stem: path for path in folder.animations if path.suffix == '.json'}
+    for entry in gltf.get('animations', []):
+        label = entry.get('name', '')
+        stem = label if label in paths else max((s for s in paths if label.startswith(s)), key=len, default=None)
+        if stem is None:
+            continue
+        anim, controllers = folder.tracks(paths[stem])
+        actual = {}
+        for channel in entry['channels']:
+            target = channel['target']
+            if target.get('path') not in MOTION_TOLERANCE or 'node' not in target:
+                continue
+            obj = nodes.get(re.sub(r'\.\d{3}$', '', gltf['nodes'][target['node']].get('name', '')))
+            if obj is None:
+                continue
+            sampler = entry['samplers'][channel['sampler']]
+            # Times are float32 seconds; snap those within a thousandth of a frame to the frame.
+            times = [round(v[0] * FPS) / FPS if abs(v[0] * FPS - round(v[0] * FPS)) < 1e-3 else v[0]
+                     for v in read_accessor(gltf, buffers, sampler['input'])]
+            actual[(obj, target['path'])] = (times,
+                                             [list(v) for v in read_accessor(gltf, buffers, sampler['output'])],
+                                             sampler.get('interpolation', 'LINEAR'))
+        edits = {}
+        for obj, tracks in controllers:
+            for path, keys in tracks.items():
+                channel = actual.get((obj, path))
+                if channel is None:
+                    continue
+                times, values, interpolation = channel
+                expected = ([frame / FPS for frame, _ in keys], [v for _, v in keys], 'LINEAR')
+                # Every played frame and every key on either side (some retail keys lie far past the end).
+                checked = set(range(anim['frames'])) | {frame for frame, _ in keys} | {round(t * FPS) for t in times}
+                if any(motion_distance(path, sample(*expected, f / FPS), sample(times, values, interpolation, f / FPS))
+                       > MOTION_TOLERANCE[path] for f in sorted(checked)):
+                    edits.setdefault(folder.name(obj), (obj, {}))[1][path] = channel
+        if not edits:
+            continue
+        for chunk in anim['chunks']:
+            if chunk.get('type') != 'Controller' or folder.name(chunk['object']) not in edits:
+                continue
+            obj, changed = edits[folder.name(chunk['object'])]
+            for path, channel in changed.items():
+                name = {'translation': 'position', 'rotation': 'rotation', 'scale': 'scale'}[path]
+                name, track = rebuilt_track(folder, obj, path, channel, chunk['tracks'].get(name))
+                chunk['tracks'][name] = track
+                if isinstance(track, dict):
+                    anim['frames'] = max(anim['frames'], track['keys'][-1][0] + 1)
+        paths[stem].write_text(animation.dumps(anim))
+        rewritten.append(paths[stem].relative_to(folder.directory).as_posix())
+
+
 def import_(directory):
     """Rewrite the models/*.json whose geometry in blender/*.gltf differs; returns the rewritten paths."""
     folder = Folder(directory)
@@ -930,4 +1267,5 @@ def import_(directory):
                     raise ValueError(f'{mesh.name}: skinned model exported without its skin')
                 joint_names = [gltf['nodes'][j].get('name', '') for j in gltf['skins'][skins[mesh_index]]['joints']]
                 import_skinned(folder, path, mesh, joint_names, skin_matrices(gltf, buffers, skins[mesh_index]), changed)
+        import_animations(folder, gltf, buffers, changed)
     return changed
