@@ -72,7 +72,8 @@ unsigned int isceSifSendCmd(int cid, void* packet, int packet_size, void* src, v
 static int _sceSifCmdIntrHdlr(int channel);
 void sceSifWriteBackDCache(void* ptr, int size);
 void sceSifSetDChain(void);
-void isceSifSetDChain(void);
+// Retail calls this as if undeclared: the unused int result keeps v0 out of the load that follows the call.
+int isceSifSetDChain(void);
 unsigned int isceSifSetDma(sceSifDmaData* sdd, int count);
 unsigned int sceSifGetReg(unsigned int reg);
 int sceSifSetReg(unsigned int reg, unsigned int value);
@@ -260,7 +261,6 @@ unsigned int isceSifSendCmd(int cid, void* packet, int packet_size, void* src, v
     return _sceSifSendCmd(cid, 1, packet, packet_size, src, dest, size);
 }
 
-#ifdef NON_MATCHING
 static int _sceSifCmdIntrHdlr(int channel)
 {
     u_long128 packet[7];
@@ -307,9 +307,6 @@ static int _sceSifCmdIntrHdlr(int channel)
     __asm__ volatile("sync\n\tei" : : : "memory");
     return 0;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_set_sreg", _sceSifCmdIntrHdlr);
-#endif
 
 // CACHE 0x18 writes back a 64-byte line; sync orders each operation. The lines are flushed singly up to a multiple of
 // eight, then eight at a time. The routine is hand-written noreorder assembly that returns by itself: the first
