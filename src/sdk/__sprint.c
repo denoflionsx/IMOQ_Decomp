@@ -54,13 +54,13 @@ typedef int wchar_t;
 #define MAXEXP 308
 #define MAXFRACT 39
 #define _LONG_DOUBLE double
-#define _POINTER_INT int
+#define _POINTER_INT long
 #define Sign_bit ((__uint32_t)0x80000000)
 #define MB_CUR_MAX __mb_cur_max
 #define cantwrite(fp) (((fp)->_flags & __SWR) == 0 || (fp)->_bf._base == 0 ? __swsetup(fp) : 0)
 #define __sferror(fp) ((fp)->_flags & __SERR)
 // Both 32-bit and 64-bit arguments occupy eight-byte EE argument slots.
-#define va_arg(ap, type) ((ap) += 8, *(type*)((ap) - 8))
+#define va_arg(ap, type) ({ char* __p = (char*)(ap); (ap) = __p + 8; *(type*)__p; })
 
 extern int __mb_cur_max;
 int _mbtowc_r(struct _reent*, wchar_t*, const char*, unsigned int, int*);
