@@ -621,816 +621,971 @@ static void _doMC(MpegDecoder* dec, int idx)
 INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _doMC);
 #endif
 
-#ifdef NON_MATCHING
+// The sixteen interpolation kernels are hand-written noreorder MMI assembly: fixed registers, trapping addi row counters and
+// delay slots filled by hand. Each is one assembly statement; the compiler supplies only the return.
 // Reference rows cross a macroblock boundary after rows0. Luma skips chroma
 // bytes; chroma skips the rest of the block and processes Cb and Cr separately.
 void _rix_000(MCRefDesc* desc)
 {
-    const unsigned char *src0, *src1;
-    unsigned char* dst;
-    u_long128 a, b, row, low, high;
-    int stride = desc->stride;
-    int xoff = desc->xoff;
-    int rows, part;
-
-    src0 = (const unsigned char*)desc->src0;
-    src1 = (const unsigned char*)desc->src1;
-    dst = (unsigned char*)desc->dst;
-    rows = desc->rows0;
-    for (part = 0;; part++) {
-        do {
-            a = *(const u_long128*)src0;
-            b = *(const u_long128*)src1;
-            row = mc_align(b, a, xoff);
-            low = mc_lowbytes(row);
-            high = mc_highbytes(row);
-            *(u_long128*)dst = low;
-            *(u_long128*)(dst + 16) = high;
-            src0 += stride;
-            src1 += stride;
-            dst += stride * 2;
-        } while (--rows > 0);
-        if (part != 0 || desc->rows1 == 0) {
-            break;
-        }
-        src0 += 0x80;
-        src1 += 0x80;
-        rows = desc->rows1;
-    }
+    __asm__ volatile(
+        ".set noreorder\n\t"
+        "lw $5,0x14(%0)\n\t"
+        "lw $6,0x18(%0)\n\t"
+        "lw $7,0x8(%0)\n\t"
+        "lw $14,0x0(%0)\n\t"
+        "lw $13,0x4(%0)\n\t"
+        "lw $12,0x10(%0)\n\t"
+        "sll $11,$12,1\n\t"
+        "addiu $15,$0,-0x1\n\t"
+        "mtsab $13,0x0\n"
+        "0:\n"
+        "lq $8,0x0($5)\n\t"
+        "addi $7,$7,-0x1\n\t"
+        "lq $9,0x0($6)\n\t"
+        "addu $5,$5,$12\n\t"
+        "qfsrv $10,$9,$8\n\t"
+        "pextlb $8,$0,$10\n\t"
+        "pextub $9,$0,$10\n\t"
+        "sq $8,0x0($14)\n\t"
+        "addu $6,$6,$12\n\t"
+        "sq $9,0x10($14)\n\t"
+        "bgtz $7,0b\n\t"
+        "addu $14,$14,$11\n\t"
+        "addiu $5,$5,0x80\n\t"
+        "addiu $6,$6,0x80\n\t"
+        "lw $7,0xC(%0)\n\t"
+        "and $10,$15,$7\n\t"
+        "bnez $10,0b\n\t"
+        "daddu $15,$0,$0\n\t"
+        ".set reorder"
+        : : "r"(desc) : "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15"
+    );
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _rix_000);
-#endif
 
-#ifdef NON_MATCHING
 void _ri0_000(MCRefDesc* desc)
 {
-    const unsigned char *src0, *src1;
-    unsigned char* dst;
-    u_long128 a, row, low;
-    int stride = desc->stride;
-    int xoff = desc->xoff;
-    int rows, part;
-    int plane;
-
-    for (plane = 0; plane < 2; plane++) {
-        src0 = (const unsigned char*)desc->src0 + plane * 0x40;
-        src1 = (const unsigned char*)desc->src1 + plane * 0x40;
-        dst = (unsigned char*)desc->dst + plane * 0x80;
-        rows = desc->rows0;
-        for (part = 0;; part++) {
-            do {
-                a = ee_pcpyld(*(const unsigned long*)src1, *(const unsigned long*)src0);
-                row = mc_align(a, a, xoff);
-                low = mc_lowbytes(row);
-                *(u_long128*)dst = low;
-                src0 += stride;
-                src1 += stride;
-                dst += stride * 2;
-            } while (--rows > 0);
-            if (part != 0 || desc->rows1 == 0) {
-                break;
-            }
-            src0 += 0x140;
-            src1 += 0x140;
-            rows = desc->rows1;
-        }
-    }
+    __asm__ volatile(
+        ".set noreorder\n\t"
+        "lw $5,0x14(%0)\n\t"
+        "lw $6,0x18(%0)\n\t"
+        "lw $14,0x0(%0)\n\t"
+        "lw $13,0x4(%0)\n\t"
+        "lw $12,0x10(%0)\n\t"
+        "sll $11,$12,1\n\t"
+        "mtsab $13,0x0\n\t"
+        "addiu $24,$0,-0x1\n"
+        "0:\n"
+        "lw $7,0x8(%0)\n\t"
+        "addiu $15,$0,-0x1\n"
+        "1:\n"
+        "ld $8,0x0($5)\n\t"
+        "ld $9,0x0($6)\n\t"
+        "pcpyld $8,$9,$8\n\t"
+        "qfsrv $9,$8,$8\n\t"
+        "pextlb $8,$0,$9\n\t"
+        "sq $8,0x0($14)\n\t"
+        "addi $7,$7,-0x1\n\t"
+        "addu $5,$5,$12\n\t"
+        "addu $14,$14,$11\n\t"
+        "bgtz $7,1b\n\t"
+        "addu $6,$6,$12\n\t"
+        "addiu $5,$5,0x140\n\t"
+        "addiu $6,$6,0x140\n\t"
+        "lw $7,0xC(%0)\n\t"
+        "and $10,$15,$7\n\t"
+        "bnez $10,1b\n\t"
+        "daddu $15,$0,$0\n\t"
+        "lw $5,0x14(%0)\n\t"
+        "lw $6,0x18(%0)\n\t"
+        "lw $14,0x0(%0)\n\t"
+        "addiu $5,$5,0x40\n\t"
+        "addiu $6,$6,0x40\n\t"
+        "addiu $14,$14,0x80\n\t"
+        "bnez $24,0b\n\t"
+        "daddu $24,$0,$0\n\t"
+        ".set reorder"
+        : : "r"(desc) : "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24"
+    );
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _ri0_000);
-#endif
 
-#ifdef NON_MATCHING
 void _rix_001(MCRefDesc* desc)
 {
-    const unsigned char *src0, *src1;
-    unsigned char* dst;
-    u_long128 a, b, row, next, low, high;
-    u_long128 prevLow, prevHigh;
-    u_long128 one = mc_one();
-    int stride = desc->stride;
-    int xoff = desc->xoff;
-    int rows, part;
-
-    src0 = (const unsigned char*)desc->src0;
-    src1 = (const unsigned char*)desc->src1;
-    dst = (unsigned char*)desc->dst;
-    rows = desc->rows0;
-    a = *(const u_long128*)src0;
-    b = *(const u_long128*)src1;
-    row = mc_align(b, a, xoff);
-    prevLow = mc_lowbytes(row);
-    prevHigh = mc_highbytes(row);
-    for (part = 0;; part++) {
-        if (rows != 0) {
-            do {
-                src0 += stride;
-                src1 += stride;
-                a = *(const u_long128*)src0;
-                b = *(const u_long128*)src1;
-                row = mc_align(b, a, xoff);
-                low = mc_lowbytes(row);
-                high = mc_highbytes(row);
-                next = low;
-                low = mc_addh(prevLow, low);
-                prevLow = next;
-                next = high;
-                high = mc_addh(prevHigh, high);
-                prevHigh = next;
-                low = mc_half(mc_addh(low, one));
-                high = mc_half(mc_addh(high, one));
-                *(u_long128*)dst = low;
-                *(u_long128*)(dst + 16) = high;
-                dst += stride * 2;
-            } while (--rows > 0);
-        }
-        if (part != 0 || desc->rows1 == 0) {
-            break;
-        }
-        src0 += 0x80;
-        src1 += 0x80;
-        rows = desc->rows1;
-    }
+    __asm__ volatile(
+        ".set noreorder\n\t"
+        "pnor $25,$0,$0\n\t"
+        "psrlh $25,$25,15\n\t"
+        "lw $5,0x14(%0)\n\t"
+        "lw $6,0x18(%0)\n\t"
+        "lw $7,0x8(%0)\n\t"
+        "lw $14,0x0(%0)\n\t"
+        "lw $13,0x4(%0)\n\t"
+        "lw $24,0x10(%0)\n\t"
+        "lq $8,0x0($5)\n\t"
+        "sll $12,$24,1\n\t"
+        "lq $9,0x0($6)\n\t"
+        "mtsab $13,0x0\n\t"
+        "qfsrv $10,$9,$8\n\t"
+        "pextlb $8,$0,$10\n\t"
+        "addiu $11,$0,-0x1\n\t"
+        "beqz $7,1f\n\t"
+        "pextub $9,$0,$10\n"
+        "0:\n"
+        "addu $5,$5,$24\n\t"
+        "addu $6,$6,$24\n\t"
+        "lq $10,0x0($5)\n\t"
+        "lq $15,0x0($6)\n\t"
+        "qfsrv $2,$15,$10\n\t"
+        "pextlb $10,$0,$2\n\t"
+        "addi $7,$7,-0x1\n\t"
+        "pextub $15,$0,$2\n\t"
+        "paddh $2,$8,$10\n\t"
+        "paddh $3,$9,$15\n\t"
+        "por $8,$10,$0\n\t"
+        "por $9,$15,$0\n\t"
+        "paddh $2,$2,$25\n\t"
+        "paddh $3,$3,$25\n\t"
+        "psrlh $2,$2,1\n\t"
+        "psrlh $3,$3,1\n\t"
+        "sq $2,0x0($14)\n\t"
+        "sq $3,0x10($14)\n\t"
+        "bgtz $7,0b\n\t"
+        "addu $14,$14,$12\n"
+        "1:\n"
+        "addiu $5,$5,0x80\n\t"
+        "addiu $6,$6,0x80\n\t"
+        "lw $7,0xC(%0)\n\t"
+        "and $10,$11,$7\n\t"
+        "bnez $10,0b\n\t"
+        "daddu $11,$0,$0\n\t"
+        ".set reorder"
+        : : "r"(desc) : "$2", "$3", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25"
+    );
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _rix_001);
-#endif
 
-#ifdef NON_MATCHING
 void _ri0_001(MCRefDesc* desc)
 {
-    const unsigned char *src0, *src1;
-    unsigned char* dst;
-    u_long128 a, row, next, low;
-    u_long128 prevLow;
-    u_long128 one = mc_one();
-    int stride = desc->stride;
-    int xoff = desc->xoff;
-    int rows, part;
-    int plane;
-
-    for (plane = 0; plane < 2; plane++) {
-        src0 = (const unsigned char*)desc->src0 + plane * 0x40;
-        src1 = (const unsigned char*)desc->src1 + plane * 0x40;
-        dst = (unsigned char*)desc->dst + plane * 0x80;
-        rows = desc->rows0;
-        a = ee_pcpyld(*(const unsigned long*)src1, *(const unsigned long*)src0);
-        row = mc_align(a, a, xoff);
-        prevLow = mc_lowbytes(row);
-        for (part = 0;; part++) {
-            if (rows != 0) {
-                do {
-                    src0 += stride;
-                    src1 += stride;
-                    a = ee_pcpyld(*(const unsigned long*)src1, *(const unsigned long*)src0);
-                    row = mc_align(a, a, xoff);
-                    low = mc_lowbytes(row);
-                    next = low;
-                    low = mc_addh(prevLow, low);
-                    prevLow = next;
-                    low = mc_half(mc_addh(low, one));
-                    *(u_long128*)dst = low;
-                    dst += stride * 2;
-                } while (--rows > 0);
-            }
-            if (part != 0 || desc->rows1 == 0) {
-                break;
-            }
-            src0 += 0x140;
-            src1 += 0x140;
-            rows = desc->rows1;
-        }
-    }
+    __asm__ volatile(
+        ".set noreorder\n\t"
+        "pnor $25,$0,$0\n\t"
+        "psrlh $25,$25,15\n\t"
+        "lw $5,0x14(%0)\n\t"
+        "lw $6,0x18(%0)\n\t"
+        "lw $14,0x0(%0)\n\t"
+        "lw $13,0x4(%0)\n\t"
+        "lw $12,0x10(%0)\n\t"
+        "addiu $11,$0,0x1\n\t"
+        "sll $24,$12,1\n\t"
+        "mtsab $13,0x0\n"
+        "0:\n"
+        "lw $7,0x8(%0)\n\t"
+        "ld $8,0x0($5)\n\t"
+        "ld $9,0x0($6)\n\t"
+        "pcpyld $8,$9,$8\n\t"
+        "qfsrv $8,$8,$8\n\t"
+        "ori $11,$11,0x8000\n\t"
+        "beqz $7,2f\n\t"
+        "pextlb $15,$0,$8\n"
+        "1:\n"
+        "addu $5,$5,$12\n\t"
+        "addu $6,$6,$12\n\t"
+        "ld $8,0x0($5)\n\t"
+        "ld $9,0x0($6)\n\t"
+        "pcpyld $8,$9,$8\n\t"
+        "qfsrv $8,$8,$8\n\t"
+        "pextlb $10,$0,$8\n\t"
+        "addi $7,$7,-0x1\n\t"
+        "paddh $9,$10,$15\n\t"
+        "por $15,$10,$0\n\t"
+        "paddh $10,$9,$25\n\t"
+        "psrlh $10,$10,1\n\t"
+        "sq $10,0x0($14)\n\t"
+        "bgtz $7,1b\n\t"
+        "addu $14,$14,$24\n"
+        "2:\n"
+        "psrah $10,$11,15\n\t"
+        "addiu $5,$5,0x140\n\t"
+        "lw $7,0xC(%0)\n\t"
+        "addiu $6,$6,0x140\n\t"
+        "and $10,$10,$7\n\t"
+        "bnez $10,1b\n\t"
+        "andi $11,$11,0x7FFF\n\t"
+        "lw $5,0x14(%0)\n\t"
+        "lw $6,0x18(%0)\n\t"
+        "lw $14,0x0(%0)\n\t"
+        "addiu $5,$5,0x40\n\t"
+        "addiu $6,$6,0x40\n\t"
+        "addiu $14,$14,0x80\n\t"
+        "andi $10,$11,0x1\n\t"
+        "bnez $10,0b\n\t"
+        "andi $11,$11,0xFFFE\n\t"
+        ".set reorder"
+        : : "r"(desc) : "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25"
+    );
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _ri0_001);
-#endif
 
-#ifdef NON_MATCHING
 void _rix_010(MCRefDesc* desc)
 {
-    const unsigned char *src0, *src1;
-    unsigned char* dst;
-    u_long128 a, b, row, next, low, high;
-    u_long128 one = mc_one();
-    int stride = desc->stride;
-    int xoff = desc->xoff;
-    int rows, part;
-
-    src0 = (const unsigned char*)desc->src0;
-    src1 = (const unsigned char*)desc->src1;
-    dst = (unsigned char*)desc->dst;
-    rows = desc->rows0;
-    for (part = 0;; part++) {
-        do {
-            a = *(const u_long128*)src0;
-            b = *(const u_long128*)src1;
-            row = mc_align(b, a, xoff);
-            low = mc_lowbytes(row);
-            high = mc_highbytes(row);
-            next = mc_align(mc_align(a, b, xoff), row, 1);
-            low = mc_addh(low, mc_lowbytes(next));
-            high = mc_addh(high, mc_highbytes(next));
-            low = mc_half(mc_addh(low, one));
-            high = mc_half(mc_addh(high, one));
-            *(u_long128*)dst = low;
-            *(u_long128*)(dst + 16) = high;
-            src0 += stride;
-            src1 += stride;
-            dst += stride * 2;
-        } while (--rows > 0);
-        if (part != 0 || desc->rows1 == 0) {
-            break;
-        }
-        src0 += 0x80;
-        src1 += 0x80;
-        rows = desc->rows1;
-    }
+    __asm__ volatile(
+        ".set noreorder\n\t"
+        "pnor $25,$0,$0\n\t"
+        "psrlh $25,$25,15\n\t"
+        "lw $5,0x14(%0)\n\t"
+        "lw $6,0x18(%0)\n\t"
+        "lw $7,0x8(%0)\n\t"
+        "lw $14,0x0(%0)\n\t"
+        "lw $13,0x4(%0)\n\t"
+        "addiu $24,$0,0x1\n\t"
+        "lw $9,0x10(%0)\n\t"
+        "sll $8,$9,1\n\t"
+        "addiu $11,$0,-0x1\n"
+        "0:\n"
+        "lq $10,0x0($5)\n\t"
+        "lq $15,0x0($6)\n\t"
+        "mtsab $13,0x0\n\t"
+        "qfsrv $2,$15,$10\n\t"
+        "qfsrv $3,$10,$15\n\t"
+        "pextlb $10,$0,$2\n\t"
+        "addi $7,$7,-0x1\n\t"
+        "pextub $15,$0,$2\n\t"
+        "mtsab $24,0x0\n\t"
+        "qfsrv $3,$3,$2\n\t"
+        "pextlb $2,$0,$3\n\t"
+        "pextub $3,$0,$3\n\t"
+        "paddh $10,$10,$2\n\t"
+        "paddh $15,$15,$3\n\t"
+        "paddh $2,$10,$25\n\t"
+        "paddh $3,$15,$25\n\t"
+        "psrlh $2,$2,1\n\t"
+        "psrlh $3,$3,1\n\t"
+        "sq $2,0x0($14)\n\t"
+        "sq $3,0x10($14)\n\t"
+        "addu $5,$5,$9\n\t"
+        "addu $6,$6,$9\n\t"
+        "bgtz $7,0b\n\t"
+        "addu $14,$14,$8\n\t"
+        "addiu $5,$5,0x80\n\t"
+        "addiu $6,$6,0x80\n\t"
+        "lw $7,0xC(%0)\n\t"
+        "and $12,$11,$7\n\t"
+        "bnez $12,0b\n\t"
+        "daddu $11,$0,$0\n\t"
+        ".set reorder"
+        : : "r"(desc) : "$2", "$3", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25"
+    );
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _rix_010);
-#endif
 
-#ifdef NON_MATCHING
 void _ri0_010(MCRefDesc* desc)
 {
-    const unsigned char *src0, *src1;
-    unsigned char* dst;
-    u_long128 a, row, next, low;
-    u_long128 one = mc_one();
-    int stride = desc->stride;
-    int xoff = desc->xoff;
-    int rows, part;
-    int plane;
-
-    for (plane = 0; plane < 2; plane++) {
-        src0 = (const unsigned char*)desc->src0 + plane * 0x40;
-        src1 = (const unsigned char*)desc->src1 + plane * 0x40;
-        dst = (unsigned char*)desc->dst + plane * 0x80;
-        rows = desc->rows0;
-        for (part = 0;; part++) {
-            do {
-                a = ee_pcpyld(*(const unsigned long*)src1, *(const unsigned long*)src0);
-                row = mc_align(a, a, xoff);
-                low = mc_lowbytes(row);
-                next = mc_align(0, row, 1);
-                low = mc_addh(low, mc_lowbytes(next));
-                low = mc_half(mc_addh(low, one));
-                *(u_long128*)dst = low;
-                src0 += stride;
-                src1 += stride;
-                dst += stride * 2;
-            } while (--rows > 0);
-            if (part != 0 || desc->rows1 == 0) {
-                break;
-            }
-            src0 += 0x140;
-            src1 += 0x140;
-            rows = desc->rows1;
-        }
-    }
+    __asm__ volatile(
+        ".set noreorder\n\t"
+        "pnor $25,$0,$0\n\t"
+        "psrlh $25,$25,15\n\t"
+        "lw $5,0x14(%0)\n\t"
+        "lw $6,0x18(%0)\n\t"
+        "lw $14,0x0(%0)\n\t"
+        "lw $13,0x4(%0)\n\t"
+        "addiu $24,$0,0x1\n\t"
+        "addiu $12,$0,-0x1\n\t"
+        "lw $3,0x10(%0)\n\t"
+        "sll $2,$3,1\n"
+        "0:\n"
+        "lw $7,0x8(%0)\n\t"
+        "addiu $11,$0,-0x1\n"
+        "1:\n"
+        "ld $8,0x0($5)\n\t"
+        "ld $9,0x0($6)\n\t"
+        "pcpyld $8,$9,$8\n\t"
+        "mtsab $13,0x0\n\t"
+        "qfsrv $8,$8,$8\n\t"
+        "pextlb $9,$0,$8\n\t"
+        "addi $7,$7,-0x1\n\t"
+        "addu $5,$5,$3\n\t"
+        "addu $6,$6,$3\n\t"
+        "mtsab $24,0x0\n\t"
+        "qfsrv $10,$0,$8\n\t"
+        "pextlb $8,$0,$10\n\t"
+        "paddh $10,$9,$8\n\t"
+        "paddh $10,$10,$25\n\t"
+        "psrlh $10,$10,1\n\t"
+        "sq $10,0x0($14)\n\t"
+        "bgtz $7,1b\n\t"
+        "addu $14,$14,$2\n\t"
+        "addiu $5,$5,0x140\n\t"
+        "addiu $6,$6,0x140\n\t"
+        "lw $7,0xC(%0)\n\t"
+        "and $10,$11,$7\n\t"
+        "bnez $10,1b\n\t"
+        "daddu $11,$0,$0\n\t"
+        "lw $5,0x14(%0)\n\t"
+        "lw $6,0x18(%0)\n\t"
+        "lw $14,0x0(%0)\n\t"
+        "addiu $5,$5,0x40\n\t"
+        "addiu $6,$6,0x40\n\t"
+        "addiu $14,$14,0x80\n\t"
+        "bnez $12,0b\n\t"
+        "daddu $12,$0,$0\n\t"
+        ".set reorder"
+        : : "r"(desc) : "$2", "$3", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$24", "$25"
+    );
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _ri0_010);
-#endif
 
-#ifdef NON_MATCHING
 void _rix_011(MCRefDesc* desc)
 {
-    const unsigned char *src0, *src1;
-    unsigned char* dst;
-    u_long128 a, b, row, next, low, high;
-    u_long128 prevLow, prevHigh;
-    u_long128 one = mc_one();
-    u_long128 two = mc_addh(one, one);
-    int stride = desc->stride;
-    int xoff = desc->xoff;
-    int rows, part;
-
-    src0 = (const unsigned char*)desc->src0;
-    src1 = (const unsigned char*)desc->src1;
-    dst = (unsigned char*)desc->dst;
-    rows = desc->rows0;
-    a = *(const u_long128*)src0;
-    b = *(const u_long128*)src1;
-    row = mc_align(b, a, xoff);
-    prevLow = mc_lowbytes(row);
-    prevHigh = mc_highbytes(row);
-    next = mc_align(mc_align(a, b, xoff), row, 1);
-    prevLow = mc_addh(prevLow, mc_lowbytes(next));
-    prevHigh = mc_addh(prevHigh, mc_highbytes(next));
-    for (part = 0;; part++) {
-        if (rows != 0) {
-            do {
-                src0 += stride;
-                src1 += stride;
-                a = *(const u_long128*)src0;
-                b = *(const u_long128*)src1;
-                row = mc_align(b, a, xoff);
-                low = mc_lowbytes(row);
-                high = mc_highbytes(row);
-                next = mc_align(mc_align(a, b, xoff), row, 1);
-                low = mc_addh(low, mc_lowbytes(next));
-                high = mc_addh(high, mc_highbytes(next));
-                next = low;
-                low = mc_addh(prevLow, low);
-                prevLow = next;
-                next = high;
-                high = mc_addh(prevHigh, high);
-                prevHigh = next;
-                low = mc_quarter(mc_addh(low, two));
-                high = mc_quarter(mc_addh(high, two));
-                *(u_long128*)dst = low;
-                *(u_long128*)(dst + 16) = high;
-                dst += stride * 2;
-            } while (--rows > 0);
-        }
-        if (part != 0 || desc->rows1 == 0) {
-            break;
-        }
-        src0 += 0x80;
-        src1 += 0x80;
-        rows = desc->rows1;
-    }
+    __asm__ volatile(
+        ".set noreorder\n\t"
+        "pnor $25,$0,$0\n\t"
+        "psrlh $25,$25,15\n\t"
+        "psllh $25,$25,1\n\t"
+        "lw $5,0x14(%0)\n\t"
+        "lw $6,0x18(%0)\n\t"
+        "lw $7,0x8(%0)\n\t"
+        "lw $14,0x0(%0)\n\t"
+        "lw $13,0x4(%0)\n\t"
+        "lw $12,0x10(%0)\n\t"
+        "addiu $24,$0,0x1\n\t"
+        "lq $8,0x0($5)\n\t"
+        "lq $9,0x0($6)\n\t"
+        "mtsab $13,0x0\n\t"
+        "qfsrv $10,$9,$8\n\t"
+        "qfsrv $15,$8,$9\n\t"
+        "pextlb $8,$0,$10\n\t"
+        "pextub $9,$0,$10\n\t"
+        "addiu $11,$0,-0x1\n\t"
+        "mtsab $24,0x0\n\t"
+        "qfsrv $15,$15,$10\n\t"
+        "pextlb $10,$0,$15\n\t"
+        "pextub $15,$0,$15\n\t"
+        "paddh $8,$8,$10\n\t"
+        "beqz $7,1f\n\t"
+        "paddh $9,$9,$15\n"
+        "0:\n"
+        "addu $5,$5,$12\n\t"
+        "addu $6,$6,$12\n\t"
+        "lq $10,0x0($5)\n\t"
+        "lq $15,0x0($6)\n\t"
+        "mtsab $13,0x0\n\t"
+        "qfsrv $2,$15,$10\n\t"
+        "qfsrv $3,$10,$15\n\t"
+        "pextlb $10,$0,$2\n\t"
+        "addi $7,$7,-0x1\n\t"
+        "pextub $15,$0,$2\n\t"
+        "mtsab $24,0x0\n\t"
+        "qfsrv $3,$3,$2\n\t"
+        "pextlb $2,$0,$3\n\t"
+        "pextub $3,$0,$3\n\t"
+        "paddh $10,$10,$2\n\t"
+        "paddh $15,$15,$3\n\t"
+        "paddh $2,$8,$10\n\t"
+        "paddh $3,$9,$15\n\t"
+        "por $8,$10,$0\n\t"
+        "por $9,$15,$0\n\t"
+        "paddh $2,$2,$25\n\t"
+        "paddh $3,$3,$25\n\t"
+        "psrlh $2,$2,2\n\t"
+        "psrlh $3,$3,2\n\t"
+        "sq $2,0x0($14)\n\t"
+        "sll $10,$12,1\n\t"
+        "sq $3,0x10($14)\n\t"
+        "bgtz $7,0b\n\t"
+        "addu $14,$14,$10\n"
+        "1:\n"
+        "addiu $5,$5,0x80\n\t"
+        "addiu $6,$6,0x80\n\t"
+        "lw $7,0xC(%0)\n\t"
+        "and $10,$11,$7\n\t"
+        "bnez $10,0b\n\t"
+        "daddu $11,$0,$0\n\t"
+        ".set reorder"
+        : : "r"(desc) : "$2", "$3", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25"
+    );
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _rix_011);
-#endif
 
-#ifdef NON_MATCHING
 void _ri0_011(MCRefDesc* desc)
 {
-    const unsigned char *src0, *src1;
-    unsigned char* dst;
-    u_long128 a, row, next, low;
-    u_long128 prevLow;
-    u_long128 one = mc_one();
-    u_long128 two = mc_addh(one, one);
-    int stride = desc->stride;
-    int xoff = desc->xoff;
-    int rows, part;
-    int plane;
-
-    for (plane = 0; plane < 2; plane++) {
-        src0 = (const unsigned char*)desc->src0 + plane * 0x40;
-        src1 = (const unsigned char*)desc->src1 + plane * 0x40;
-        dst = (unsigned char*)desc->dst + plane * 0x80;
-        rows = desc->rows0;
-        a = ee_pcpyld(*(const unsigned long*)src1, *(const unsigned long*)src0);
-        row = mc_align(a, a, xoff);
-        prevLow = mc_lowbytes(row);
-        next = mc_align(0, row, 1);
-        prevLow = mc_addh(prevLow, mc_lowbytes(next));
-        for (part = 0;; part++) {
-            if (rows != 0) {
-                do {
-                    src0 += stride;
-                    src1 += stride;
-                    a = ee_pcpyld(*(const unsigned long*)src1, *(const unsigned long*)src0);
-                    row = mc_align(a, a, xoff);
-                    low = mc_lowbytes(row);
-                    next = mc_align(0, row, 1);
-                    low = mc_addh(low, mc_lowbytes(next));
-                    next = low;
-                    low = mc_addh(prevLow, low);
-                    prevLow = next;
-                    low = mc_quarter(mc_addh(low, two));
-                    *(u_long128*)dst = low;
-                    dst += stride * 2;
-                } while (--rows > 0);
-            }
-            if (part != 0 || desc->rows1 == 0) {
-                break;
-            }
-            src0 += 0x140;
-            src1 += 0x140;
-            rows = desc->rows1;
-        }
-    }
+    __asm__ volatile(
+        ".set noreorder\n\t"
+        "pnor $25,$0,$0\n\t"
+        "psrlh $25,$25,15\n\t"
+        "psllh $25,$25,1\n\t"
+        "lw $5,0x14(%0)\n\t"
+        "lw $6,0x18(%0)\n\t"
+        "lw $14,0x0(%0)\n\t"
+        "lw $13,0x4(%0)\n\t"
+        "lw $12,0x10(%0)\n\t"
+        "addiu $24,$0,0x1\n\t"
+        "addiu $11,$0,0x1\n"
+        "0:\n"
+        "lw $7,0x8(%0)\n\t"
+        "ld $8,0x0($5)\n\t"
+        "ld $9,0x0($6)\n\t"
+        "pcpyld $8,$9,$8\n\t"
+        "mtsab $13,0x0\n\t"
+        "qfsrv $8,$8,$8\n\t"
+        "pextlb $9,$0,$8\n\t"
+        "addu $5,$5,$12\n\t"
+        "ori $11,$11,0x8000\n\t"
+        "mtsab $24,0x0\n\t"
+        "qfsrv $10,$0,$8\n\t"
+        "pextlb $8,$0,$10\n\t"
+        "beqz $7,2f\n\t"
+        "paddh $15,$9,$8\n"
+        "1:\n"
+        "addu $6,$6,$12\n\t"
+        "ld $8,0x0($5)\n\t"
+        "ld $9,0x0($6)\n\t"
+        "pcpyld $8,$9,$8\n\t"
+        "mtsab $13,0x0\n\t"
+        "qfsrv $8,$8,$8\n\t"
+        "pextlb $9,$0,$8\n\t"
+        "addi $7,$7,-0x1\n\t"
+        "addu $5,$5,$12\n\t"
+        "mtsab $24,0x0\n\t"
+        "qfsrv $10,$0,$8\n\t"
+        "pextlb $8,$0,$10\n\t"
+        "paddh $10,$9,$8\n\t"
+        "paddh $9,$10,$15\n\t"
+        "por $15,$10,$0\n\t"
+        "paddh $10,$9,$25\n\t"
+        "sll $8,$12,1\n\t"
+        "psrlh $10,$10,2\n\t"
+        "sq $10,0x0($14)\n\t"
+        "bgtz $7,1b\n\t"
+        "addu $14,$14,$8\n"
+        "2:\n"
+        "psrah $10,$11,15\n\t"
+        "addiu $5,$5,0x140\n\t"
+        "lw $7,0xC(%0)\n\t"
+        "addiu $6,$6,0x140\n\t"
+        "and $10,$10,$7\n\t"
+        "bnez $10,1b\n\t"
+        "andi $11,$11,0x7FFF\n\t"
+        "lw $5,0x14(%0)\n\t"
+        "lw $6,0x18(%0)\n\t"
+        "lw $14,0x0(%0)\n\t"
+        "addiu $5,$5,0x40\n\t"
+        "addiu $6,$6,0x40\n\t"
+        "addiu $14,$14,0x80\n\t"
+        "andi $10,$11,0x1\n\t"
+        "bnez $10,0b\n\t"
+        "andi $11,$11,0xFFFE\n\t"
+        ".set reorder"
+        : : "r"(desc) : "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25"
+    );
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _ri0_011);
-#endif
 
-#ifdef NON_MATCHING
 void _rix_100(MCRefDesc* desc)
 {
-    const unsigned char *src0, *src1;
-    unsigned char* dst;
-    u_long128 a, b, row, low, high;
-    u_long128 one = mc_one();
-    int stride = desc->stride;
-    int xoff = desc->xoff;
-    int rows, part;
-
-    src0 = (const unsigned char*)desc->src0;
-    src1 = (const unsigned char*)desc->src1;
-    dst = (unsigned char*)desc->dst;
-    rows = desc->rows0;
-    for (part = 0;; part++) {
-        do {
-            a = *(const u_long128*)src0;
-            b = *(const u_long128*)src1;
-            row = mc_align(b, a, xoff);
-            low = mc_lowbytes(row);
-            high = mc_highbytes(row);
-            low = mc_addh(low, *(const u_long128*)(dst));
-            low = mc_half(mc_addh(low, one));
-            high = mc_addh(high, *(const u_long128*)(dst + 16));
-            high = mc_half(mc_addh(high, one));
-            *(u_long128*)dst = low;
-            *(u_long128*)(dst + 16) = high;
-            src0 += stride;
-            src1 += stride;
-            dst += stride * 2;
-        } while (--rows > 0);
-        if (part != 0 || desc->rows1 == 0) {
-            break;
-        }
-        src0 += 0x80;
-        src1 += 0x80;
-        rows = desc->rows1;
-    }
+    __asm__ volatile(
+        ".set noreorder\n\t"
+        "lw $5,0x14(%0)\n\t"
+        "lw $6,0x18(%0)\n\t"
+        "lw $7,0x8(%0)\n\t"
+        "lw $14,0x0(%0)\n\t"
+        "lw $13,0x4(%0)\n\t"
+        "lw $9,0x10(%0)\n\t"
+        "sll $8,$9,1\n\t"
+        "addiu $11,$0,-0x1\n\t"
+        "mtsab $13,0x0\n"
+        "0:\n"
+        "lq $10,0x0($5)\n\t"
+        "lq $15,0x0($6)\n\t"
+        "qfsrv $2,$15,$10\n\t"
+        "pextlb $10,$0,$2\n\t"
+        "pextub $15,$0,$2\n\t"
+        "lq $2,0x0($14)\n\t"
+        "lq $3,0x10($14)\n\t"
+        "paddh $2,$2,$10\n\t"
+        "paddh $3,$3,$15\n\t"
+        "pnor $25,$0,$0\n\t"
+        "psrlh $25,$25,15\n\t"
+        "paddh $10,$2,$25\n\t"
+        "psrlh $2,$10,1\n\t"
+        "paddh $10,$3,$25\n\t"
+        "psrlh $3,$10,1\n\t"
+        "sq $2,0x0($14)\n\t"
+        "sq $3,0x10($14)\n\t"
+        "addi $7,$7,-0x1\n\t"
+        "addu $5,$5,$9\n\t"
+        "addu $14,$14,$8\n\t"
+        "bgtz $7,0b\n\t"
+        "addu $6,$6,$9\n\t"
+        "addiu $5,$5,0x80\n\t"
+        "addiu $6,$6,0x80\n\t"
+        "lw $7,0xC(%0)\n\t"
+        "and $12,$11,$7\n\t"
+        "bnez $12,0b\n\t"
+        "daddu $11,$0,$0\n\t"
+        ".set reorder"
+        : : "r"(desc) : "$2", "$3", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$25"
+    );
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _rix_100);
-#endif
 
-#ifdef NON_MATCHING
 void _ri0_100(MCRefDesc* desc)
 {
-    const unsigned char *src0, *src1;
-    unsigned char* dst;
-    u_long128 a, row, low;
-    int stride = desc->stride;
-    int xoff = desc->xoff;
-    int rows, part;
-    int plane;
-
-    for (plane = 0; plane < 2; plane++) {
-        src0 = (const unsigned char*)desc->src0 + plane * 0x40;
-        src1 = (const unsigned char*)desc->src1 + plane * 0x40;
-        dst = (unsigned char*)desc->dst + plane * 0x80;
-        rows = desc->rows0;
-        for (part = 0;; part++) {
-            do {
-                a = ee_pcpyld(*(const unsigned long*)src1, *(const unsigned long*)src0);
-                row = mc_align(a, a, xoff);
-                low = mc_lowbytes(row);
-                low = mc_addh(low, *(const u_long128*)(dst));
-                low = mc_half(mc_addh(low, mc_positive(low)));
-                *(u_long128*)dst = low;
-                src0 += stride;
-                src1 += stride;
-                dst += stride * 2;
-            } while (--rows > 0);
-            if (part != 0 || desc->rows1 == 0) {
-                break;
-            }
-            src0 += 0x140;
-            src1 += 0x140;
-            rows = desc->rows1;
-        }
-    }
+    __asm__ volatile(
+        ".set noreorder\n\t"
+        "lw $5,0x14(%0)\n\t"
+        "lw $6,0x18(%0)\n\t"
+        "lw $14,0x0(%0)\n\t"
+        "lw $13,0x4(%0)\n\t"
+        "addiu $12,$0,-0x1\n\t"
+        "lw $3,0x10(%0)\n\t"
+        "sll $2,$3,1\n\t"
+        "mtsab $13,0x0\n"
+        "0:\n"
+        "lw $7,0x8(%0)\n\t"
+        "addiu $11,$0,-0x1\n"
+        "1:\n"
+        "ld $8,0x0($5)\n\t"
+        "ld $9,0x0($6)\n\t"
+        "pcpyld $8,$9,$8\n\t"
+        "qfsrv $8,$8,$8\n\t"
+        "pextlb $9,$0,$8\n\t"
+        "addi $7,$7,-0x1\n\t"
+        "addu $5,$5,$3\n\t"
+        "addu $6,$6,$3\n\t"
+        "lq $8,0x0($14)\n\t"
+        "paddh $10,$9,$8\n\t"
+        "pcgth $9,$10,$0\n\t"
+        "psrlh $9,$9,15\n\t"
+        "paddh $10,$10,$9\n\t"
+        "psrlh $10,$10,1\n\t"
+        "sq $10,0x0($14)\n\t"
+        "bgtz $7,1b\n\t"
+        "addu $14,$14,$2\n\t"
+        "addiu $5,$5,0x140\n\t"
+        "addiu $6,$6,0x140\n\t"
+        "lw $7,0xC(%0)\n\t"
+        "and $10,$11,$7\n\t"
+        "bnez $10,1b\n\t"
+        "daddu $11,$0,$0\n\t"
+        "lw $5,0x14(%0)\n\t"
+        "lw $6,0x18(%0)\n\t"
+        "lw $14,0x0(%0)\n\t"
+        "addiu $5,$5,0x40\n\t"
+        "addiu $6,$6,0x40\n\t"
+        "addiu $14,$14,0x80\n\t"
+        "bnez $12,0b\n\t"
+        "daddu $12,$0,$0\n\t"
+        ".set reorder"
+        : : "r"(desc) : "$2", "$3", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14"
+    );
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _ri0_100);
-#endif
 
-#ifdef NON_MATCHING
 // This kernel always biases the low eight lanes; the high lanes use a
 // signed-positive bias. The distinction is retained for packed halfwords.
 void _rix_101(MCRefDesc* desc)
 {
-    const unsigned char *src0, *src1;
-    unsigned char* dst;
-    u_long128 a, b, row, next, low, high;
-    u_long128 prevLow, prevHigh;
-    u_long128 one = mc_one();
-    int stride = desc->stride;
-    int xoff = desc->xoff;
-    int rows, part;
-
-    src0 = (const unsigned char*)desc->src0;
-    src1 = (const unsigned char*)desc->src1;
-    dst = (unsigned char*)desc->dst;
-    rows = desc->rows0;
-    a = *(const u_long128*)src0;
-    b = *(const u_long128*)src1;
-    row = mc_align(b, a, xoff);
-    prevLow = mc_lowbytes(row);
-    prevHigh = mc_highbytes(row);
-    for (part = 0;; part++) {
-        if (rows != 0) {
-            do {
-                src0 += stride;
-                src1 += stride;
-                a = *(const u_long128*)src0;
-                b = *(const u_long128*)src1;
-                row = mc_align(b, a, xoff);
-                low = mc_lowbytes(row);
-                high = mc_highbytes(row);
-                next = low;
-                low = mc_addh(prevLow, low);
-                prevLow = next;
-                next = high;
-                high = mc_addh(prevHigh, high);
-                prevHigh = next;
-                low = mc_half(mc_addh(low, one));
-                high = mc_half(mc_addh(high, one));
-                low = mc_addh(low, *(const u_long128*)(dst));
-                low = mc_half(mc_addh(low, one));
-                high = mc_addh(high, *(const u_long128*)(dst + 16));
-                high = mc_half(mc_addh(high, mc_positive(high)));
-                *(u_long128*)dst = low;
-                *(u_long128*)(dst + 16) = high;
-                dst += stride * 2;
-            } while (--rows > 0);
-        }
-        if (part != 0 || desc->rows1 == 0) {
-            break;
-        }
-        src0 += 0x80;
-        src1 += 0x80;
-        rows = desc->rows1;
-    }
+    __asm__ volatile(
+        ".set noreorder\n\t"
+        "pnor $25,$0,$0\n\t"
+        "psrlh $25,$25,15\n\t"
+        "lw $5,0x14(%0)\n\t"
+        "lw $6,0x18(%0)\n\t"
+        "lw $7,0x8(%0)\n\t"
+        "lw $14,0x0(%0)\n\t"
+        "lw $13,0x4(%0)\n\t"
+        "lw $12,0x10(%0)\n\t"
+        "lq $8,0x0($5)\n\t"
+        "lq $9,0x0($6)\n\t"
+        "mtsab $13,0x0\n\t"
+        "qfsrv $10,$9,$8\n\t"
+        "sll $24,$12,1\n\t"
+        "pextlb $8,$0,$10\n\t"
+        "addiu $11,$0,-0x1\n\t"
+        "beqz $7,1f\n\t"
+        "pextub $9,$0,$10\n"
+        "0:\n"
+        "addu $5,$5,$12\n\t"
+        "addu $6,$6,$12\n\t"
+        "lq $10,0x0($5)\n\t"
+        "lq $15,0x0($6)\n\t"
+        "qfsrv $2,$15,$10\n\t"
+        "pextlb $10,$0,$2\n\t"
+        "addi $7,$7,-0x1\n\t"
+        "pextub $15,$0,$2\n\t"
+        "paddh $2,$8,$10\n\t"
+        "paddh $3,$9,$15\n\t"
+        "por $8,$10,$0\n\t"
+        "por $9,$15,$0\n\t"
+        "paddh $2,$2,$25\n\t"
+        "paddh $3,$3,$25\n\t"
+        "psrlh $2,$2,1\n\t"
+        "psrlh $3,$3,1\n\t"
+        "lq $10,0x0($14)\n\t"
+        "lq $15,0x10($14)\n\t"
+        "paddh $2,$2,$10\n\t"
+        "paddh $3,$3,$15\n\t"
+        "paddh $10,$2,$25\n\t"
+        "psrlh $2,$10,1\n\t"
+        "pcgth $10,$3,$0\n\t"
+        "psrlh $10,$10,15\n\t"
+        "paddh $10,$3,$10\n\t"
+        "psrlh $3,$10,1\n\t"
+        "sq $2,0x0($14)\n\t"
+        "sq $3,0x10($14)\n\t"
+        "bgtz $7,0b\n\t"
+        "addu $14,$14,$24\n"
+        "1:\n"
+        "addiu $5,$5,0x80\n\t"
+        "addiu $6,$6,0x80\n\t"
+        "lw $7,0xC(%0)\n\t"
+        "and $10,$11,$7\n\t"
+        "bnez $10,0b\n\t"
+        "daddu $11,$0,$0\n\t"
+        ".set reorder"
+        : : "r"(desc) : "$2", "$3", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25"
+    );
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _rix_101);
-#endif
 
-#ifdef NON_MATCHING
 void _ri0_101(MCRefDesc* desc)
 {
-    const unsigned char *src0, *src1;
-    unsigned char* dst;
-    u_long128 a, row, next, low;
-    u_long128 prevLow;
-    u_long128 one = mc_one();
-    int stride = desc->stride;
-    int xoff = desc->xoff;
-    int rows, part;
-    int plane;
-
-    for (plane = 0; plane < 2; plane++) {
-        src0 = (const unsigned char*)desc->src0 + plane * 0x40;
-        src1 = (const unsigned char*)desc->src1 + plane * 0x40;
-        dst = (unsigned char*)desc->dst + plane * 0x80;
-        rows = desc->rows0;
-        a = ee_pcpyld(*(const unsigned long*)src1, *(const unsigned long*)src0);
-        row = mc_align(a, a, xoff);
-        prevLow = mc_lowbytes(row);
-        for (part = 0;; part++) {
-            if (rows != 0) {
-                do {
-                    src0 += stride;
-                    src1 += stride;
-                    a = ee_pcpyld(*(const unsigned long*)src1, *(const unsigned long*)src0);
-                    row = mc_align(a, a, xoff);
-                    low = mc_lowbytes(row);
-                    next = low;
-                    low = mc_addh(prevLow, low);
-                    prevLow = next;
-                    low = mc_half(mc_addh(low, one));
-                    low = mc_addh(low, *(const u_long128*)(dst));
-                    low = mc_half(mc_addh(low, mc_positive(low)));
-                    *(u_long128*)dst = low;
-                    dst += stride * 2;
-                } while (--rows > 0);
-            }
-            if (part != 0 || desc->rows1 == 0) {
-                break;
-            }
-            src0 += 0x140;
-            src1 += 0x140;
-            rows = desc->rows1;
-        }
-    }
+    __asm__ volatile(
+        ".set noreorder\n\t"
+        "pnor $25,$0,$0\n\t"
+        "psrlh $25,$25,15\n\t"
+        "lw $5,0x14(%0)\n\t"
+        "lw $6,0x18(%0)\n\t"
+        "lw $14,0x0(%0)\n\t"
+        "lw $13,0x4(%0)\n\t"
+        "lw $12,0x10(%0)\n\t"
+        "addiu $11,$0,0x1\n\t"
+        "sll $24,$12,1\n\t"
+        "mtsab $13,0x0\n"
+        "0:\n"
+        "lw $7,0x8(%0)\n\t"
+        "ld $8,0x0($5)\n\t"
+        "ld $9,0x0($6)\n\t"
+        "pcpyld $8,$9,$8\n\t"
+        "qfsrv $8,$8,$8\n\t"
+        "ori $11,$11,0x8000\n\t"
+        "beqz $7,2f\n\t"
+        "pextlb $15,$0,$8\n"
+        "1:\n"
+        "addu $5,$5,$12\n\t"
+        "addu $6,$6,$12\n\t"
+        "ld $8,0x0($5)\n\t"
+        "ld $9,0x0($6)\n\t"
+        "pcpyld $8,$9,$8\n\t"
+        "qfsrv $8,$8,$8\n\t"
+        "pextlb $10,$0,$8\n\t"
+        "addi $7,$7,-0x1\n\t"
+        "paddh $9,$10,$15\n\t"
+        "por $15,$10,$0\n\t"
+        "paddh $10,$9,$25\n\t"
+        "psrlh $10,$10,1\n\t"
+        "lq $8,0x0($14)\n\t"
+        "paddh $10,$10,$8\n\t"
+        "pcgth $9,$10,$0\n\t"
+        "psrlh $9,$9,15\n\t"
+        "paddh $10,$10,$9\n\t"
+        "psrlh $10,$10,1\n\t"
+        "sq $10,0x0($14)\n\t"
+        "bgtz $7,1b\n\t"
+        "addu $14,$14,$24\n"
+        "2:\n"
+        "psrah $10,$11,15\n\t"
+        "addiu $5,$5,0x140\n\t"
+        "lw $7,0xC(%0)\n\t"
+        "addiu $6,$6,0x140\n\t"
+        "and $10,$10,$7\n\t"
+        "bnez $10,1b\n\t"
+        "andi $11,$11,0x7FFF\n\t"
+        "lw $5,0x14(%0)\n\t"
+        "lw $6,0x18(%0)\n\t"
+        "lw $14,0x0(%0)\n\t"
+        "addiu $5,$5,0x40\n\t"
+        "addiu $6,$6,0x40\n\t"
+        "addiu $14,$14,0x80\n\t"
+        "andi $10,$11,0x1\n\t"
+        "bnez $10,0b\n\t"
+        "andi $11,$11,0xFFFE\n\t"
+        ".set reorder"
+        : : "r"(desc) : "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25"
+    );
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _ri0_101);
-#endif
 
-#ifdef NON_MATCHING
 void _rix_110(MCRefDesc* desc)
 {
-    const unsigned char *src0, *src1;
-    unsigned char* dst;
-    u_long128 a, b, row, next, low, high;
-    u_long128 one = mc_one();
-    int stride = desc->stride;
-    int xoff = desc->xoff;
-    int rows, part;
-
-    src0 = (const unsigned char*)desc->src0;
-    src1 = (const unsigned char*)desc->src1;
-    dst = (unsigned char*)desc->dst;
-    rows = desc->rows0;
-    for (part = 0;; part++) {
-        do {
-            a = *(const u_long128*)src0;
-            b = *(const u_long128*)src1;
-            row = mc_align(b, a, xoff);
-            low = mc_lowbytes(row);
-            high = mc_highbytes(row);
-            next = mc_align(mc_align(a, b, xoff), row, 1);
-            low = mc_addh(low, mc_lowbytes(next));
-            high = mc_addh(high, mc_highbytes(next));
-            low = mc_half(mc_addh(low, one));
-            high = mc_half(mc_addh(high, one));
-            low = mc_addh(low, *(const u_long128*)(dst));
-            low = mc_half(mc_addh(low, one));
-            high = mc_addh(high, *(const u_long128*)(dst + 16));
-            high = mc_half(mc_addh(high, mc_positive(high)));
-            *(u_long128*)dst = low;
-            *(u_long128*)(dst + 16) = high;
-            src0 += stride;
-            src1 += stride;
-            dst += stride * 2;
-        } while (--rows > 0);
-        if (part != 0 || desc->rows1 == 0) {
-            break;
-        }
-        src0 += 0x80;
-        src1 += 0x80;
-        rows = desc->rows1;
-    }
+    __asm__ volatile(
+        ".set noreorder\n\t"
+        "pnor $25,$0,$0\n\t"
+        "psrlh $25,$25,15\n\t"
+        "lw $5,0x14(%0)\n\t"
+        "lw $6,0x18(%0)\n\t"
+        "lw $7,0x8(%0)\n\t"
+        "lw $14,0x0(%0)\n\t"
+        "lw $13,0x4(%0)\n\t"
+        "addiu $24,$0,0x1\n\t"
+        "lw $9,0x10(%0)\n\t"
+        "sll $8,$9,1\n\t"
+        "addiu $11,$0,-0x1\n"
+        "0:\n"
+        "lq $10,0x0($5)\n\t"
+        "lq $15,0x0($6)\n\t"
+        "mtsab $13,0x0\n\t"
+        "qfsrv $2,$15,$10\n\t"
+        "qfsrv $3,$10,$15\n\t"
+        "pextlb $10,$0,$2\n\t"
+        "addi $7,$7,-0x1\n\t"
+        "pextub $15,$0,$2\n\t"
+        "mtsab $24,0x0\n\t"
+        "qfsrv $3,$3,$2\n\t"
+        "pextlb $2,$0,$3\n\t"
+        "pextub $3,$0,$3\n\t"
+        "paddh $10,$10,$2\n\t"
+        "paddh $15,$15,$3\n\t"
+        "paddh $2,$10,$25\n\t"
+        "paddh $3,$15,$25\n\t"
+        "psrlh $2,$2,1\n\t"
+        "psrlh $3,$3,1\n\t"
+        "lq $10,0x0($14)\n\t"
+        "lq $15,0x10($14)\n\t"
+        "paddh $2,$2,$10\n\t"
+        "paddh $3,$3,$15\n\t"
+        "paddh $10,$2,$25\n\t"
+        "psrlh $2,$10,1\n\t"
+        "pcgth $10,$3,$0\n\t"
+        "psrlh $10,$10,15\n\t"
+        "paddh $10,$3,$10\n\t"
+        "psrlh $3,$10,1\n\t"
+        "sq $2,0x0($14)\n\t"
+        "sq $3,0x10($14)\n\t"
+        "addu $5,$5,$9\n\t"
+        "addu $6,$6,$9\n\t"
+        "bgtz $7,0b\n\t"
+        "addu $14,$14,$8\n\t"
+        "addiu $5,$5,0x80\n\t"
+        "addiu $6,$6,0x80\n\t"
+        "lw $7,0xC(%0)\n\t"
+        "and $12,$11,$7\n\t"
+        "bnez $12,0b\n\t"
+        "daddu $11,$0,$0\n\t"
+        ".set reorder"
+        : : "r"(desc) : "$2", "$3", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25"
+    );
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _rix_110);
-#endif
 
-#ifdef NON_MATCHING
 void _ri0_110(MCRefDesc* desc)
 {
-    const unsigned char *src0, *src1;
-    unsigned char* dst;
-    u_long128 a, row, next, low;
-    u_long128 one = mc_one();
-    int stride = desc->stride;
-    int xoff = desc->xoff;
-    int rows, part;
-    int plane;
-
-    for (plane = 0; plane < 2; plane++) {
-        src0 = (const unsigned char*)desc->src0 + plane * 0x40;
-        src1 = (const unsigned char*)desc->src1 + plane * 0x40;
-        dst = (unsigned char*)desc->dst + plane * 0x80;
-        rows = desc->rows0;
-        for (part = 0;; part++) {
-            do {
-                a = ee_pcpyld(*(const unsigned long*)src1, *(const unsigned long*)src0);
-                row = mc_align(a, a, xoff);
-                low = mc_lowbytes(row);
-                next = mc_align(0, row, 1);
-                low = mc_addh(low, mc_lowbytes(next));
-                low = mc_half(mc_addh(low, one));
-                low = mc_addh(low, *(const u_long128*)(dst));
-                low = mc_half(mc_addh(low, mc_positive(low)));
-                *(u_long128*)dst = low;
-                src0 += stride;
-                src1 += stride;
-                dst += stride * 2;
-            } while (--rows > 0);
-            if (part != 0 || desc->rows1 == 0) {
-                break;
-            }
-            src0 += 0x140;
-            src1 += 0x140;
-            rows = desc->rows1;
-        }
-    }
+    __asm__ volatile(
+        ".set noreorder\n\t"
+        "pnor $25,$0,$0\n\t"
+        "psrlh $25,$25,15\n\t"
+        "lw $5,0x14(%0)\n\t"
+        "lw $6,0x18(%0)\n\t"
+        "lw $14,0x0(%0)\n\t"
+        "lw $13,0x4(%0)\n\t"
+        "addiu $24,$0,0x1\n\t"
+        "addiu $12,$0,-0x1\n\t"
+        "lw $3,0x10(%0)\n\t"
+        "sll $2,$3,1\n"
+        "0:\n"
+        "lw $7,0x8(%0)\n\t"
+        "addiu $11,$0,-0x1\n"
+        "1:\n"
+        "ld $8,0x0($5)\n\t"
+        "ld $9,0x0($6)\n\t"
+        "pcpyld $8,$9,$8\n\t"
+        "mtsab $13,0x0\n\t"
+        "qfsrv $8,$8,$8\n\t"
+        "pextlb $9,$0,$8\n\t"
+        "addi $7,$7,-0x1\n\t"
+        "addu $5,$5,$3\n\t"
+        "addu $6,$6,$3\n\t"
+        "mtsab $24,0x0\n\t"
+        "qfsrv $10,$0,$8\n\t"
+        "pextlb $8,$0,$10\n\t"
+        "paddh $10,$9,$8\n\t"
+        "paddh $10,$10,$25\n\t"
+        "psrlh $10,$10,1\n\t"
+        "lq $8,0x0($14)\n\t"
+        "paddh $10,$10,$8\n\t"
+        "pcgth $9,$10,$0\n\t"
+        "psrlh $9,$9,15\n\t"
+        "paddh $10,$10,$9\n\t"
+        "psrlh $10,$10,1\n\t"
+        "sq $10,0x0($14)\n\t"
+        "bgtz $7,1b\n\t"
+        "addu $14,$14,$2\n\t"
+        "addiu $5,$5,0x140\n\t"
+        "addiu $6,$6,0x140\n\t"
+        "lw $7,0xC(%0)\n\t"
+        "and $10,$11,$7\n\t"
+        "bnez $10,1b\n\t"
+        "daddu $11,$0,$0\n\t"
+        "lw $5,0x14(%0)\n\t"
+        "lw $6,0x18(%0)\n\t"
+        "lw $14,0x0(%0)\n\t"
+        "addiu $5,$5,0x40\n\t"
+        "addiu $6,$6,0x40\n\t"
+        "addiu $14,$14,0x80\n\t"
+        "bnez $12,0b\n\t"
+        "daddu $12,$0,$0\n\t"
+        ".set reorder"
+        : : "r"(desc) : "$2", "$3", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$24", "$25"
+    );
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _ri0_110);
-#endif
 
-#ifdef NON_MATCHING
 void _rix_111(MCRefDesc* desc)
 {
-    const unsigned char *src0, *src1;
-    unsigned char* dst;
-    u_long128 a, b, row, next, low, high;
-    u_long128 prevLow, prevHigh;
-    u_long128 one = mc_one();
-    u_long128 bias = mc_addh(one, one);
-    int stride = desc->stride;
-    int xoff = desc->xoff;
-    int rows, part;
-
-    src0 = (const unsigned char*)desc->src0;
-    src1 = (const unsigned char*)desc->src1;
-    dst = (unsigned char*)desc->dst;
-    rows = desc->rows0;
-    a = *(const u_long128*)src0;
-    b = *(const u_long128*)src1;
-    row = mc_align(b, a, xoff);
-    prevLow = mc_lowbytes(row);
-    prevHigh = mc_highbytes(row);
-    next = mc_align(mc_align(a, b, xoff), row, 1);
-    prevLow = mc_addh(prevLow, mc_lowbytes(next));
-    prevHigh = mc_addh(prevHigh, mc_highbytes(next));
-    for (part = 0;; part++) {
-        if (rows != 0) {
-            do {
-                src0 += stride;
-                src1 += stride;
-                a = *(const u_long128*)src0;
-                b = *(const u_long128*)src1;
-                row = mc_align(b, a, xoff);
-                low = mc_lowbytes(row);
-                high = mc_highbytes(row);
-                next = mc_align(mc_align(a, b, xoff), row, 1);
-                low = mc_addh(low, mc_lowbytes(next));
-                high = mc_addh(high, mc_highbytes(next));
-                next = low;
-                low = mc_addh(prevLow, low);
-                prevLow = next;
-                next = high;
-                high = mc_addh(prevHigh, high);
-                prevHigh = next;
-                low = mc_quarter(mc_addh(low, bias));
-                high = mc_quarter(mc_addh(high, bias));
-                low = mc_addh(low, *(const u_long128*)(dst));
-                low = mc_half(mc_addh(low, one));
-                high = mc_addh(high, *(const u_long128*)(dst + 16));
-                high = mc_half(mc_addh(high, one));
-                // The packed bias register becomes one after the first output row.
-                bias = one;
-                *(u_long128*)dst = low;
-                *(u_long128*)(dst + 16) = high;
-                dst += stride * 2;
-            } while (--rows > 0);
-        }
-        if (part != 0 || desc->rows1 == 0) {
-            break;
-        }
-        src0 += 0x80;
-        src1 += 0x80;
-        rows = desc->rows1;
-    }
+    __asm__ volatile(
+        ".set noreorder\n\t"
+        "pnor $25,$0,$0\n\t"
+        "psrlh $25,$25,15\n\t"
+        "psllh $25,$25,1\n\t"
+        "lw $5,0x14(%0)\n\t"
+        "lw $6,0x18(%0)\n\t"
+        "lw $7,0x8(%0)\n\t"
+        "lw $14,0x0(%0)\n\t"
+        "lw $13,0x4(%0)\n\t"
+        "lw $24,0x10(%0)\n\t"
+        "addiu $12,$0,0x1\n\t"
+        "lq $8,0x0($5)\n\t"
+        "lq $9,0x0($6)\n\t"
+        "mtsab $13,0x0\n\t"
+        "qfsrv $10,$9,$8\n\t"
+        "qfsrv $15,$8,$9\n\t"
+        "pextlb $8,$0,$10\n\t"
+        "pextub $9,$0,$10\n\t"
+        "addiu $11,$0,-0x1\n\t"
+        "mtsab $12,0x0\n\t"
+        "qfsrv $15,$15,$10\n\t"
+        "pextlb $10,$0,$15\n\t"
+        "pextub $15,$0,$15\n\t"
+        "paddh $8,$8,$10\n\t"
+        "beqz $7,1f\n\t"
+        "paddh $9,$9,$15\n"
+        "0:\n"
+        "addu $5,$5,$24\n\t"
+        "addu $6,$6,$24\n\t"
+        "lq $10,0x0($5)\n\t"
+        "lq $15,0x0($6)\n\t"
+        "mtsab $13,0x0\n\t"
+        "qfsrv $2,$15,$10\n\t"
+        "qfsrv $3,$10,$15\n\t"
+        "pextlb $10,$0,$2\n\t"
+        "addi $7,$7,-0x1\n\t"
+        "pextub $15,$0,$2\n\t"
+        "mtsab $12,0x0\n\t"
+        "qfsrv $3,$3,$2\n\t"
+        "pextlb $2,$0,$3\n\t"
+        "pextub $3,$0,$3\n\t"
+        "paddh $10,$10,$2\n\t"
+        "paddh $15,$15,$3\n\t"
+        "paddh $2,$8,$10\n\t"
+        "paddh $3,$9,$15\n\t"
+        "por $8,$10,$0\n\t"
+        "por $9,$15,$0\n\t"
+        "paddh $2,$2,$25\n\t"
+        "paddh $3,$3,$25\n\t"
+        "psrlh $2,$2,2\n\t"
+        "psrlh $3,$3,2\n\t"
+        "lq $10,0x0($14)\n\t"
+        "lq $15,0x10($14)\n\t"
+        "paddh $2,$2,$10\n\t"
+        "paddh $3,$3,$15\n\t"
+        "pnor $25,$0,$0\n\t"
+        "psrlh $25,$25,15\n\t"
+        "paddh $10,$2,$25\n\t"
+        "psrlh $2,$10,1\n\t"
+        "paddh $10,$3,$25\n\t"
+        "psrlh $3,$10,1\n\t"
+        "sq $2,0x0($14)\n\t"
+        "sll $10,$24,1\n\t"
+        "sq $3,0x10($14)\n\t"
+        "bgtz $7,0b\n\t"
+        "addu $14,$14,$10\n"
+        "1:\n"
+        "addiu $5,$5,0x80\n\t"
+        "addiu $6,$6,0x80\n\t"
+        "lw $7,0xC(%0)\n\t"
+        "and $10,$11,$7\n\t"
+        "bnez $10,0b\n\t"
+        "daddu $11,$0,$0\n\t"
+        ".set reorder"
+        : : "r"(desc) : "$2", "$3", "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25"
+    );
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _rix_111);
-#endif
 
-#ifdef NON_MATCHING
 void _ri0_111(MCRefDesc* desc)
 {
-    const unsigned char *src0, *src1;
-    unsigned char* dst;
-    u_long128 a, row, next, low;
-    u_long128 prevLow;
-    u_long128 one = mc_one();
-    u_long128 two = mc_addh(one, one);
-    int stride = desc->stride;
-    int xoff = desc->xoff;
-    int rows, part;
-    int plane;
-
-    for (plane = 0; plane < 2; plane++) {
-        src0 = (const unsigned char*)desc->src0 + plane * 0x40;
-        src1 = (const unsigned char*)desc->src1 + plane * 0x40;
-        dst = (unsigned char*)desc->dst + plane * 0x80;
-        rows = desc->rows0;
-        a = ee_pcpyld(*(const unsigned long*)src1, *(const unsigned long*)src0);
-        row = mc_align(a, a, xoff);
-        prevLow = mc_lowbytes(row);
-        next = mc_align(0, row, 1);
-        prevLow = mc_addh(prevLow, mc_lowbytes(next));
-        for (part = 0;; part++) {
-            if (rows != 0) {
-                do {
-                    src0 += stride;
-                    src1 += stride;
-                    a = ee_pcpyld(*(const unsigned long*)src1, *(const unsigned long*)src0);
-                    row = mc_align(a, a, xoff);
-                    low = mc_lowbytes(row);
-                    next = mc_align(0, row, 1);
-                    low = mc_addh(low, mc_lowbytes(next));
-                    next = low;
-                    low = mc_addh(prevLow, low);
-                    prevLow = next;
-                    low = mc_quarter(mc_addh(low, two));
-                    low = mc_addh(low, *(const u_long128*)(dst));
-                    low = mc_half(mc_addh(low, mc_positive(low)));
-                    *(u_long128*)dst = low;
-                    dst += stride * 2;
-                } while (--rows > 0);
-            }
-            if (part != 0 || desc->rows1 == 0) {
-                break;
-            }
-            src0 += 0x140;
-            src1 += 0x140;
-            rows = desc->rows1;
-        }
-    }
+    __asm__ volatile(
+        ".set noreorder\n\t"
+        "pnor $25,$0,$0\n\t"
+        "psrlh $25,$25,15\n\t"
+        "psllh $25,$25,1\n\t"
+        "lw $5,0x14(%0)\n\t"
+        "lw $6,0x18(%0)\n\t"
+        "lw $14,0x0(%0)\n\t"
+        "lw $13,0x4(%0)\n\t"
+        "lw $12,0x10(%0)\n\t"
+        "addiu $24,$0,0x1\n\t"
+        "addiu $11,$0,0x1\n"
+        "0:\n"
+        "lw $7,0x8(%0)\n\t"
+        "ld $8,0x0($5)\n\t"
+        "ld $9,0x0($6)\n\t"
+        "pcpyld $8,$9,$8\n\t"
+        "mtsab $13,0x0\n\t"
+        "qfsrv $8,$8,$8\n\t"
+        "pextlb $9,$0,$8\n\t"
+        "addu $5,$5,$12\n\t"
+        "ori $11,$11,0x8000\n\t"
+        "mtsab $24,0x0\n\t"
+        "qfsrv $10,$0,$8\n\t"
+        "pextlb $8,$0,$10\n\t"
+        "beqz $7,2f\n\t"
+        "paddh $15,$9,$8\n"
+        "1:\n"
+        "addu $6,$6,$12\n\t"
+        "ld $8,0x0($5)\n\t"
+        "ld $9,0x0($6)\n\t"
+        "pcpyld $8,$9,$8\n\t"
+        "mtsab $13,0x0\n\t"
+        "qfsrv $8,$8,$8\n\t"
+        "pextlb $9,$0,$8\n\t"
+        "addi $7,$7,-0x1\n\t"
+        "addu $5,$5,$12\n\t"
+        "mtsab $24,0x0\n\t"
+        "qfsrv $10,$0,$8\n\t"
+        "pextlb $8,$0,$10\n\t"
+        "paddh $10,$9,$8\n\t"
+        "paddh $9,$10,$15\n\t"
+        "por $15,$10,$0\n\t"
+        "paddh $10,$9,$25\n\t"
+        "psrlh $10,$10,2\n\t"
+        "lq $8,0x0($14)\n\t"
+        "paddh $10,$10,$8\n\t"
+        "pcgth $9,$10,$0\n\t"
+        "psrlh $9,$9,15\n\t"
+        "paddh $10,$10,$9\n\t"
+        "sll $8,$12,1\n\t"
+        "psrlh $10,$10,1\n\t"
+        "sq $10,0x0($14)\n\t"
+        "bgtz $7,1b\n\t"
+        "addu $14,$14,$8\n"
+        "2:\n"
+        "psrah $10,$11,15\n\t"
+        "addiu $5,$5,0x140\n\t"
+        "lw $7,0xC(%0)\n\t"
+        "addiu $6,$6,0x140\n\t"
+        "and $10,$10,$7\n\t"
+        "bnez $10,1b\n\t"
+        "andi $11,$11,0x7FFF\n\t"
+        "lw $5,0x14(%0)\n\t"
+        "lw $6,0x18(%0)\n\t"
+        "lw $14,0x0(%0)\n\t"
+        "addiu $5,$5,0x40\n\t"
+        "addiu $6,$6,0x40\n\t"
+        "addiu $14,$14,0x80\n\t"
+        "andi $10,$11,0x1\n\t"
+        "bnez $10,0b\n\t"
+        "andi $11,$11,0xFFFE\n\t"
+        ".set reorder"
+        : : "r"(desc) : "$5", "$6", "$7", "$8", "$9", "$10", "$11", "$12", "$13", "$14", "$15", "$24", "$25"
+    );
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _ri0_111);
-#endif
 
 #ifdef NON_MATCHING
 void _copyAddRefImage(void* dst, void* ref, void* diff)
