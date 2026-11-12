@@ -349,7 +349,8 @@ segments:
   - [0x2964e0, data, source/BossSkilltbl]
   - {start: 0x297240, type: data, name: source/voicetbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/voicetbl.cpp, section: .data, linker_section_order: .data}
-  - [0x299540, data, source/fetbl]
+  - {start: 0x299540, type: data, name: source/fetbl, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fetbl.cpp, section: .data, linker_section_order: .data}
   - [0x299a90, data, source/trapitemlist]
   - [0x2a2200, .rodata, source/dfcomplete]
   - [0x2a221d, pad, pad_2A221D]
