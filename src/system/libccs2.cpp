@@ -728,7 +728,7 @@ void DecodeShadowModel(ccMmatChunk*, ccChunkIndex*, ccStreamReader*, ccVertexMin
 void ccSetColor(float*, unsigned int, float);
 void makeNormal(float*, float*, float*, float*);
 
-extern ccStream* pcmTransStream;
+ccStream* pcmTransStream;
 extern ulong alphaBlendTbl[];
 // The GS stores an 8-bit CLUT in blocks of 32 colours with the middle two groups of 8 swapped.
 static unsigned char clut256Tbl[256] = {
@@ -751,7 +751,7 @@ static unsigned char clut256Tbl[256] = {
 };
 extern float col255to1Vector[4];
 
-extern void (*funcDefaultNoteProcess)(ccAnmNote*);
+void (*funcDefaultNoteProcess)(ccAnmNote*);
 
 void ccSetHitData(HIT_POLYGON* hit, float (*vt)[4], int, unsigned int attlibute)
 {

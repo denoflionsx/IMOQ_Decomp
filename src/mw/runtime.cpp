@@ -72,7 +72,9 @@ struct ActionIterator {
     ThrowContext context;
 }; /* size 0x2E0 */
 
-extern "C" GlobalDestructorChain* __global_destructor_chain;
+extern "C" {
+GlobalDestructorChain* __global_destructor_chain;
+}
 extern "C" ExceptionRecord __exception_table_start__[];
 extern "C" ExceptionRecord __exception_table_end__[];
 extern "C" void abort(void);

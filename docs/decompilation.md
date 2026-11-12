@@ -3789,6 +3789,10 @@ Splat's `dtmenu` `.sbss` piece spans two units in link order: `dtmenu` defines `
 and `sdmng` defines `saveSys` and `saveData`. `sdmng`'s `.bss` stays in assembly: its last
 40 bytes (`D_003879D8`) have no declaration, and they place `sndlib`'s 64-byte `vBank` at
 `0x387A00`, which MWCC's 16-byte alignment does not.
+`crt0`'s `.bss` is 128-aligned (`align: 0x80`), which places it 92 bytes after
+`__bss_start`, the end of `toppage`'s small data. `iostream`'s `.sbss` holds only the guard
+`__init__id__Q23std8ctype<w>`: retail has no storage for `ctype<wchar_t>::id`, which MWCC
+emits beside its guard, so that piece stays in assembly.
 
 Four units keep literal fallbacks because retail created a literal earlier than any
 compiled use. MWCC numbers and places a literal when it generates code that uses it; an

@@ -18,8 +18,8 @@ static ccFileList toppageFileList[2] = {
     { -1, 0 },
 };
 
-int g_TP_pushFlag;
-int g_TP_pushCntr;
+static int g_TP_pushFlag;
+static int g_TP_pushCntr;
 
 void ccAddRequestFileListToppage()
 {

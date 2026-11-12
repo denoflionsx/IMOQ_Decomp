@@ -832,7 +832,7 @@ segments:
   - {start: 0x278880, type: .sbss, vram: 0x3788f4, name: system/libcc3d}
   - {start: 0x278880, type: .sbss, vram: 0x3788f8, name: system/shadow}
   - {start: 0x278880, type: .sbss, vram: 0x3788fc, name: system/libccs}
-  - {start: 0x278880, type: sbss, vram: 0x378900, name: system/libccs2}
+  - {start: 0x278880, type: .sbss, vram: 0x378900, name: system/libccs2}
   - {start: 0x278880, type: .sbss, vram: 0x378908, name: system/libhit}
   - {start: 0x278880, type: .sbss, vram: 0x378930, name: system/ungzip}
   - {start: 0x278880, type: .sbss, vram: 0x37893c, name: system/cdvd}
@@ -980,10 +980,11 @@ segments:
   - {start: 0x278880, type: sbss, vram: 0x378e14, name: source/stfroll, linker_entry: false}
   - {start: 0x278880, type: o, vram: 0x378e18, name: src/source/NameEntry.cpp, section: .sbss, linker_section_order: .sbss}
   - {start: 0x278880, type: sbss, vram: 0x378e18, name: source/NameEntry, linker_entry: false}
-  - {start: 0x278880, type: sbss, vram: 0x378e1c, name: source/toppage}
-  - {start: 0x278880, type: bss, vram: 0x378e80, name: source/crt0}
+  - {start: 0x278880, type: o, vram: 0x378e1c, name: src/source/toppage.cpp, section: .sbss, linker_section_order: .sbss}
+  - {start: 0x278880, type: sbss, vram: 0x378e1c, name: source/toppage, linker_entry: false}
+  - {start: 0x278880, type: bss, vram: 0x378e80, name: source/crt0, align: 0x80}
   - {start: 0x278880, type: .bss, vram: 0x378fd0, name: system/system}
-  - {start: 0x278880, type: bss, vram: 0x379bc0, name: mw/runtime}
+  - {start: 0x278880, type: .bss, vram: 0x379bc0, name: mw/runtime}
   - {start: 0x278880, type: .bss, vram: 0x379c00, name: sdk/libmpeg/_motionComp0}
   - {start: 0x278880, type: .bss, vram: 0x379e00, name: sdk/libkernl/topThread}
   - {start: 0x278880, type: .bss, vram: 0x37a610, name: sdk/libkernl/sceDeci2Open}
