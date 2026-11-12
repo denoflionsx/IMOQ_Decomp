@@ -519,21 +519,26 @@ segments:
   - {start: 0x275a30, type: data, name: system/libcc3d.vt, linker_section_order: .vtables}
   - {start: 0x275aa0, type: data, name: source/strdemo_vtables, linker_section_order: .vtables}
   - {start: 0x275af0, type: data, name: source/area.vt, linker_section_order: .vtables}
-  - {start: 0x275b10, type: data, name: source/area01.vt, linker_section_order: .vtables}
+  - {start: 0x275b10, type: data, name: source/area01.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/area01.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x275b30, type: data, name: source/area02.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/source/area02.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x275b50, type: data, name: source/area03.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/source/area03.cpp, section: .vtables, linker_section_order: .vtables}
-  - {start: 0x275b70, type: data, name: source/area04.vt, linker_section_order: .vtables}
+  - {start: 0x275b70, type: data, name: source/area04.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/area04.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x275b90, type: data, name: source/area05.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/source/area05.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x275bb0, type: data, name: source/area07.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/source/area07.cpp, section: .vtables, linker_section_order: .vtables}
-  - {start: 0x275bd0, type: data, name: source/area06.vt, linker_section_order: .vtables}
-  - {start: 0x275bf0, type: data, name: source/areab0.vt, linker_section_order: .vtables}
+  - {start: 0x275bd0, type: data, name: source/area06.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/area06.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x275bf0, type: data, name: source/areab0.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/areab0.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x275c10, type: data, name: source/areabk0.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/source/areabk0.cpp, section: .vtables, linker_section_order: .vtables}
-  - {start: 0x275c30, type: data, name: source/fellow.vt, linker_section_order: .vtables}
+  - {start: 0x275c30, type: data, name: source/fellow.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/fellow.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x275c60, type: data, name: source/fellow01.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/source/fellow01.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x275c90, type: data, name: source/fellow02.vt, linker_section_order: .vtables, linker_entry: false}
@@ -571,81 +576,128 @@ segments:
   - {start: 0x275f90, type: data, name: source/town01.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/source/town01.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x275fc0, type: data, name: source/town01.ROOTTOWN.vt, linker_section_order: .vtables}
-  - {start: 0x275ff0, type: data, name: source/town02.vt, linker_section_order: .vtables}
+  - {start: 0x275ff0, type: data, name: source/town02.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/town02.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x276020, type: data, name: source/town03.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/source/town03.cpp, section: .vtables, linker_section_order: .vtables}
-  - {start: 0x276050, type: data, name: source/town04.vt, linker_section_order: .vtables}
+  - {start: 0x276050, type: data, name: source/town04.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/town04.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x276080, type: data, name: source/town05.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/source/town05.cpp, section: .vtables, linker_section_order: .vtables}
-  - {start: 0x2760b0, type: data, name: source/entctrl.vt, linker_section_order: .vtables}
-  - {start: 0x2760c0, type: data, name: source/enemy.vt, linker_section_order: .vtables}
-  - {start: 0x2760e0, type: data, name: source/enesub.vt, linker_section_order: .vtables}
-  - {start: 0x276110, type: data, name: source/enemy1.vt, linker_section_order: .vtables}
-  - {start: 0x276130, type: data, name: source/enemy2.vt, linker_section_order: .vtables}
-  - {start: 0x276150, type: data, name: source/enemy3.vt, linker_section_order: .vtables}
-  - {start: 0x276170, type: data, name: source/enemy4.vt, linker_section_order: .vtables}
-  - {start: 0x276190, type: data, name: source/enemyA.vt, linker_section_order: .vtables}
-  - {start: 0x2761b0, type: data, name: source/enemyB.vt, linker_section_order: .vtables}
-  - {start: 0x2761d0, type: data, name: source/enemyC.vt, linker_section_order: .vtables}
-  - {start: 0x2761f0, type: data, name: source/enemyD.vt, linker_section_order: .vtables}
-  - {start: 0x276210, type: data, name: source/enemyE.vt, linker_section_order: .vtables}
+  - {start: 0x2760b0, type: data, name: source/entctrl.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/entctrl.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x2760c0, type: data, name: source/enemy.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/enemy.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x2760e0, type: data, name: source/enesub.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/enesub.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x276110, type: data, name: source/enemy1.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/enemy1.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x276130, type: data, name: source/enemy2.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/enemy2.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x276150, type: data, name: source/enemy3.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/enemy3.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x276170, type: data, name: source/enemy4.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/enemy4.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x276190, type: data, name: source/enemyA.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/enemyA.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x2761b0, type: data, name: source/enemyB.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/enemyB.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x2761d0, type: data, name: source/enemyC.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/enemyC.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x2761f0, type: data, name: source/enemyD.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/enemyD.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x276210, type: data, name: source/enemyE.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/enemyE.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x276230, type: data, name: source/enemyF.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/source/enemyF.cpp, section: .vtables, linker_section_order: .vtables}
-  - {start: 0x276250, type: data, name: source/enemyG.vt, linker_section_order: .vtables}
-  - {start: 0x276270, type: data, name: source/enemyH.vt, linker_section_order: .vtables}
-  - {start: 0x276290, type: data, name: source/enemyI.vt, linker_section_order: .vtables}
-  - {start: 0x2762b0, type: data, name: source/enemyK.vt, linker_section_order: .vtables}
+  - {start: 0x276250, type: data, name: source/enemyG.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/enemyG.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x276270, type: data, name: source/enemyH.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/enemyH.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x276290, type: data, name: source/enemyI.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/enemyI.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x2762b0, type: data, name: source/enemyK.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/enemyK.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x2762d0, type: data, name: source/enemyL.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/source/enemyL.cpp, section: .vtables, linker_section_order: .vtables}
-  - {start: 0x2762f0, type: data, name: source/enemyP.vt, linker_section_order: .vtables}
-  - {start: 0x276310, type: data, name: source/enemyS.vt, linker_section_order: .vtables}
-  - {start: 0x276330, type: data, name: source/enemyT.vt, linker_section_order: .vtables}
-  - {start: 0x276350, type: data, name: source/enemyU.vt, linker_section_order: .vtables}
+  - {start: 0x2762f0, type: data, name: source/enemyP.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/enemyP.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x276310, type: data, name: source/enemyS.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/enemyS.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x276330, type: data, name: source/enemyT.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/enemyT.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x276350, type: data, name: source/enemyU.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/enemyU.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x276370, type: data, name: source/enemyV.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/source/enemyV.cpp, section: .vtables, linker_section_order: .vtables}
-  - {start: 0x276390, type: data, name: source/enemyW.vt, linker_section_order: .vtables}
-  - {start: 0x2763b0, type: data, name: source/enemyz.vt, linker_section_order: .vtables}
-  - {start: 0x2763d0, type: data, name: source/gimmick.vt, linker_section_order: .vtables}
-  - {start: 0x2763e0, type: data, name: source/gmbox.vt, linker_section_order: .vtables}
-  - {start: 0x2763f0, type: data, name: source/gmcircle.vt, linker_section_order: .vtables}
+  - {start: 0x276390, type: data, name: source/enemyW.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/enemyW.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x2763b0, type: data, name: source/enemyz.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/enemyz.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x2763d0, type: data, name: source/gimmick.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/gimmick.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x2763e0, type: data, name: source/gmbox.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/gmbox.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x2763f0, type: data, name: source/gmcircle.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/gmcircle.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x276400, type: data, name: source/gmetc.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/source/gmetc.cpp, section: .vtables, linker_section_order: .vtables}
-  - {start: 0x276420, type: data, name: source/gmfood.vt, linker_section_order: .vtables}
+  - {start: 0x276420, type: data, name: source/gmfood.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/gmfood.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x276430, type: data, name: source/gmgate.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/source/gmgate.cpp, section: .vtables, linker_section_order: .vtables}
-  - {start: 0x276440, type: data, name: source/gmidol.vt, linker_section_order: .vtables}
-  - {start: 0x276450, type: data, name: source/gmsymbol.vt, linker_section_order: .vtables}
-  - {start: 0x276460, type: data, name: source/boss.vt, linker_section_order: .vtables}
+  - {start: 0x276440, type: data, name: source/gmidol.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/gmidol.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x276450, type: data, name: source/gmsymbol.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/gmsymbol.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x276460, type: data, name: source/boss.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/boss.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x276510, type: data, name: source/bosseff.vt, linker_section_order: .vtables}
   - {start: 0x2767a0, type: data, name: source/boss01.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/source/boss01.cpp, section: .vtables, linker_section_order: .vtables}
-  - {start: 0x276840, type: data, name: source/boss02.vt, linker_section_order: .vtables}
-  - {start: 0x276978, type: data, name: source/boss03.vt, linker_section_order: .vtables}
-  - {start: 0x276ad0, type: data, name: source/boss04.vt, linker_section_order: .vtables}
-  - {start: 0x276b70, type: data, name: source/boss05.vt, linker_section_order: .vtables}
-  - {start: 0x276cb0, type: data, name: source/boss06.vt, linker_section_order: .vtables}
+  - {start: 0x276840, type: data, name: source/boss02.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/boss02.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x276978, type: data, name: source/boss03.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/boss03.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x276ad0, type: data, name: source/boss04.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/boss04.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x276b70, type: data, name: source/boss05.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/boss05.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x276cb0, type: data, name: source/boss06.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/boss06.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x276d50, type: data, name: source/boss07.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/source/boss07.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x276df0, type: data, name: source/boss08.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/source/boss08.cpp, section: .vtables, linker_section_order: .vtables}
-  - {start: 0x276f30, type: data, name: source/boss08_b.vt, linker_section_order: .vtables}
-  - {start: 0x277070, type: data, name: source/boss08_c.vt, linker_section_order: .vtables}
-  - {start: 0x277250, type: data, name: source/kyvia01.vt, linker_section_order: .vtables}
-  - {start: 0x2772f0, type: data, name: source/kyvia02.vt, linker_section_order: .vtables}
-  - {start: 0x277390, type: data, name: source/kyvia03.vt, linker_section_order: .vtables}
-  - {start: 0x277430, type: data, name: source/kyvia04.vt, linker_section_order: .vtables}
-  - {start: 0x2774d0, type: data, name: source/kyviaCore.vt, linker_section_order: .vtables}
-  - {start: 0x277570, type: data, name: source/kyviaGomora.vt, linker_section_order: .vtables}
+  - {start: 0x276f30, type: data, name: source/boss08_b.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/boss08_b.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x277070, type: data, name: source/boss08_c.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/boss08_c.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x277250, type: data, name: source/kyvia01.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/kyvia01.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x2772f0, type: data, name: source/kyvia02.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/kyvia02.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x277390, type: data, name: source/kyvia03.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/kyvia03.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x277430, type: data, name: source/kyvia04.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/kyvia04.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x2774d0, type: data, name: source/kyviaCore.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/kyviaCore.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x277570, type: data, name: source/kyviaGomora.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/kyviaGomora.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x277610, type: data, name: source/effect2.vt, linker_section_order: .vtables}
-  - {start: 0x277a10, type: data, name: source/merchan.vt, linker_section_order: .vtables}
+  - {start: 0x277a10, type: data, name: source/merchan.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/merchan.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x277a20, type: data, name: source/rtownnpc.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/source/rtownnpc.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x277a30, type: data, name: source/dog.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/source/dog.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x277a40, type: data, name: source/pgbreed.vt, linker_section_order: .vtables, linker_entry: false}
   - {start: auto, type: o, name: src/source/pgbreed.cpp, section: .vtables, linker_section_order: .vtables}
-  - {start: 0x277a50, type: data, name: source/player.vt, linker_section_order: .vtables}
-  - {start: 0x277a60, type: data, name: source/spc.vt, linker_section_order: .vtables}
+  - {start: 0x277a50, type: data, name: source/player.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/player.cpp, section: .vtables, linker_section_order: .vtables}
+  - {start: 0x277a60, type: data, name: source/spc.vt, linker_section_order: .vtables, linker_entry: false}
+  - {start: auto, type: o, name: src/source/spc.cpp, section: .vtables, linker_section_order: .vtables}
   - {start: 0x277a70, type: data, name: source/DataControl.vt, linker_section_order: .vtables}
   - [0x277af0, sdata, linker_data]
   - [0x277b00, .sdata, system/system]
