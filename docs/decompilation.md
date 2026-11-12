@@ -3025,12 +3025,15 @@ With EE GCC 2.9, 25 compiler-only routines match exactly. Thirteen more
 differ only at private/interior addresses or shared HI16 references.
 The receive handler snapshots the normalized request ID before scanning
 the interrupt-shared slot table, avoiding a stack-field reload on each
-iteration. Its initial slot test still differs in allocation and scheduling,
-and `sceIoctl` differs in constant placement and scheduling; neither has
-been forced with dead assignments or constant aliases.
+iteration. Retail negates the ID into a temporary, stores that back and
+copies it to `a2` for the scan; a plain local, a reload after the store, a
+chained assignment and a second local all merge into the temporary, so the
+snapshot is bound to `a2` with a labeled `FAKEMATCH` register declaration.
+`sceIoctl` differs in constant placement and scheduling and has not been
+forced with dead assignments or constant aliases.
 
 The unit links as a partial C unit that owns its `.data`, `.rodata` and
-`.bss`; the receive handler and `sceIoctl` keep fallbacks. `_fs_init` is a
+`.bss`; only `sceIoctl` keeps a fallback. `_fs_init` is a
 plain zero-initialized static: GCC 2.9 keeps an explicit `= 0` in `.data`, and
 an explicit section attribute would emit it ahead of `_sceFs_q`. The handler's
 fallback addresses `_rcv_data_cmd`'s interior, so the symbol carries its
