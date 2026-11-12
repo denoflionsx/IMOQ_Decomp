@@ -886,15 +886,21 @@ def skin_matrices(gltf, buffers, skin, rest):
         inverse = [[[m[c * 4 + r] for c in range(4)] for r in range(4)] for m in read_accessor(gltf, buffers, entry['inverseBindMatrices'])]
     else:
         inverse = [IDENTITY] * count
+    known = []
     for j, index in enumerate(entry['joints']):
         name = re.sub(r'\.\d{3}$', '', nodes[index].get('name', ''))
-        if name in rest and abs(determinant(rest[name])) > 1e-9 and abs(determinant(inverse[j])) > 1e-9:
-            above = index
-            while above in parents and re.sub(r'\.\d{3}$', '', nodes[parents[above]].get('name', '')) in rest:
-                above = parents[above]
-            armature = world(parents[above]) if above in parents else IDENTITY
+        if name not in rest:
+            continue
+        above = index
+        while above in parents and re.sub(r'\.\d{3}$', '', nodes[parents[above]].get('name', '')) in rest:
+            above = parents[above]
+        armature = world(parents[above]) if above in parents else IDENTITY
+        if abs(determinant(rest[name])) > 1e-9 and abs(determinant(inverse[j])) > 1e-9:
             return [matrix_multiply(matrix_multiply(armature, rest[name]), inverse[j])] * count
-    return [matrix_multiply(world(index), inverse[j]) for j, index in enumerate(entry['joints'])]
+        known.append(armature)
+    if known:  # every rest transform is singular: export wrote inverse binds of them, so rest × inverse bind is identity
+        return [known[0]] * count
+    return [matrix_multiply(world(index), inverse[j]) for j, index in enumerate(entry['joints'])]  # not our export
 
 
 def rest_worlds(folder):
@@ -1030,8 +1036,7 @@ def import_rigid(folder, path, mesh, rewritten, correction=None):
             rows = [list(vertices[v][:6]) + [flag] + list(vertices[v][6:]) for v, flag in strip]
             parts.append({'parent': parents.get(material, default_parent), 'material': material, 'vertices': rows})
         model = dict(original, parts=parts)
-        (folder.directory / path).write_text(dumps(model))
-        rewritten.append(path)
+        write_json(folder.directory / path, model, rewritten, path)
     for t, target_name in enumerate(mesh.target_names):
         target_path = next((p for p in folder.models if Path(p).stem == target_name), None)
         if target_path is None or t not in shapes:
@@ -1061,8 +1066,7 @@ def import_rigid(folder, path, mesh, rewritten, correction=None):
             parts.append(new)
         if model is original and [[r[0:3] for r in p['vertices']] for p in parts] == [[r[0:3] for r in p['vertices']] for p in target['parts']]:
             continue
-        (folder.directory / target_path).write_text(dumps(dict(target, parts=parts)))
-        rewritten.append(target_path)
+        write_json(folder.directory / target_path, dict(target, parts=parts), rewritten, target_path)
 
 
 def import_shadow(folder, path, mesh, rewritten, correction=None):
@@ -1088,8 +1092,7 @@ def import_shadow(folder, path, mesh, rewritten, correction=None):
     positions = sorted({p for t in tris for p in t})
     ids = {p: i for i, p in enumerate(positions)}
     part = {'positions': [list(p) for p in positions], 'indices': [ids[p] for t in tris for p in t]}
-    (folder.directory / path).write_text(dumps(dict(original, parts=[part])))
-    rewritten.append(path)
+    write_json(folder.directory / path, dict(original, parts=[part]), rewritten, path)
 
 
 def import_skinned(folder, path, mesh, joint_names, joint_matrices, rewritten):
@@ -1218,18 +1221,43 @@ def import_skinned(folder, path, mesh, joint_names, joint_matrices, rewritten):
             weights += [list(w) + [flag] for w in words]
             uvs.append(list(uv))
         parts.append({'material': part['material'], 'weights': weights, 'uvs': uvs})
-    (folder.directory / path).write_text(dumps(dict(original, parts=parts)))
-    rewritten.append(path)
+    write_json(folder.directory / path, dict(original, parts=parts), rewritten, path)
 
 
 # Motion differences below these count as unchanged: metres, radians, and scale factors.
 MOTION_TOLERANCE = {'translation': 1e-4, 'rotation': 1e-3, 'scale': 1e-4}
 
 
+def write_json(path, data, rewritten, record):
+    """Write data as JSON when it differs from the file, noting record as rewritten."""
+    text = dumps(data)
+    if path.read_text() != text:
+        path.write_text(text)
+        rewritten.append(record)
+
+
 def motion_distance(path, a, b):
     if path == 'rotation':
         return 2 * math.acos(min(1.0, abs(sum(x * y for x, y in zip(a, b)))))
     return max(abs(x - y) for x, y in zip(a, b))
+
+
+def trs_matrix(translation, rotation, scale):
+    r = quaternion_matrix(rotation)
+    return [[r[i][0] * scale[0], r[i][1] * scale[1], r[i][2] * scale[2], translation[i]] for i in range(3)] + [[0, 0, 0, 1]]
+
+
+def same_transform(tracks, changed, time):
+    """Whether an object's composed glTF transform at time is unchanged by the edited channels."""
+    def value(path, source):
+        if source is tracks:
+            keys = tracks[path]
+            return sample([f / FPS for f, _ in keys], [v for _, v in keys], 'LINEAR', time)
+        return sample(*source[path], time)
+    expected = trs_matrix(*(value(p, tracks) for p in ('translation', 'rotation', 'scale')))
+    actual = trs_matrix(*(value(p, changed if p in changed else tracks) for p in ('translation', 'rotation', 'scale')))
+    return all(abs(expected[r][c] - actual[r][c]) <= (MOTION_TOLERANCE['translation'] if c == 3 else MOTION_TOLERANCE['rotation'])
+               for r in range(3) for c in range(4))
 
 
 def rebuilt_track(folder, obj, path, channel, original):
@@ -1296,6 +1324,14 @@ def import_animations(folder, gltf, buffers, rewritten):
                 if any(motion_distance(path, sample(*expected, f / FPS), sample(times, values, interpolation, f / FPS))
                        > MOTION_TOLERANCE[path] for f in sorted(checked)):
                     edits.setdefault(folder.name(obj), (obj, {}))[1][path] = channel
+        # A transform glTF can spell several ways (a mirror as a scale sign or a turn) is unchanged when the composed
+        # matrices agree at every checked frame.
+        for name, (obj, changed) in list(edits.items()):
+            tracks = dict(next(t for o, t in controllers if o == obj))
+            frames = set(range(anim['frames'])) | {f for keys in tracks.values() for f, _ in keys}
+            frames |= {round(t * FPS) for channel in changed.values() for t in channel[0]}
+            if all(same_transform(tracks, changed, f / FPS) for f in sorted(frames)):
+                del edits[name]
         if not edits:
             continue
         for chunk in anim['chunks']:
@@ -1308,8 +1344,7 @@ def import_animations(folder, gltf, buffers, rewritten):
                 chunk['tracks'][name] = track
                 if isinstance(track, dict):
                     anim['frames'] = max(anim['frames'], track['keys'][-1][0] + 1)
-        paths[stem].write_text(dumps(anim))
-        rewritten.append(paths[stem].relative_to(folder.directory).as_posix())
+        write_json(paths[stem], anim, rewritten, paths[stem].relative_to(folder.directory).as_posix())
 
 
 def import_(directory):
