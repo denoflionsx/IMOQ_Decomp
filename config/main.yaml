@@ -89,7 +89,14 @@ segments:
   - [0x10580, c, sdk/sceGifPkOpenGifTag]
   - [0x10598, c, sdk/sceGifPkCloseGifTag]
   - [0x10640, c, sdk/sceGifPkAddGsAD]
-  - [0x10668, asm, sdk/sceVu0ApplyMatrix]
+  # The handwritten axis rotations have alternate entry points, which the fallback
+  # transplant cannot carry, so they link as standalone assembly between the C groups.
+  - {start: 0x10668, type: c, name: sdk/sceVu0ApplyMatrix, linker_entry: false}
+  - {start: auto, type: o, name: src/sdk/sceVu0ApplyMatrix.c, section: .text.sceVu0ApplyMatrix .text.sceVu0MulMatrix .text.sceVu0OuterProduct .text.sceVu0InnerProduct .text.sceVu0Normalize .text.sceVu0TransposeMatrix .text.sceVu0InversMatrix .text.sceVu0DivVector .text.sceVu0DivVectorXYZ .text.sceVu0InterVector .text.sceVu0AddVector .text.sceVu0SubVector .text.sceVu0MulVector .text.sceVu0ScaleVector .text.sceVu0TransMatrix .text.sceVu0CopyVector .text.sceVu0CopyMatrix .text.sceVu0FTOI4Vector .text.sceVu0FTOI0Vector .text.sceVu0ITOF4Vector .text.sceVu0ITOF0Vector .text.sceVu0UnitMatrix .text._sceVu0ecossin, linker_section_order: .text}
+  - {start: auto, type: o, name: asm/main/nonmatchings/sdk/sceVu0ApplyMatrix/sceVu0RotMatrixZ.s, section: .text, linker_section_order: .text}
+  - {start: auto, type: o, name: asm/main/nonmatchings/sdk/sceVu0ApplyMatrix/sceVu0RotMatrixX.s, section: .text, linker_section_order: .text}
+  - {start: auto, type: o, name: asm/main/nonmatchings/sdk/sceVu0ApplyMatrix/sceVu0RotMatrixY.s, section: .text, linker_section_order: .text}
+  - {start: auto, type: o, name: src/sdk/sceVu0ApplyMatrix.c, section: .text.sceVu0RotMatrix .text.sceVu0ClampVector .text.sceVu0CameraMatrix .text.sceVu0NormalLightMatrix .text.sceVu0LightColorMatrix .text.sceVu0ViewScreenMatrix .text.sceVu0DropShadowMatrix .text.sceVu0RotTransPersN .text.sceVu0RotTransPers .text.sceVu0CopyVectorXYZ .text.sceVu0InterVectorXYZ .text.sceVu0ScaleVectorXYZ .text.sceVu0ClipScreen .text.sceVu0ClipScreen3 .text.sceVu0ClipAll .text.sceVpu0Reset, linker_section_order: .text}
   - [0x113b0, asm, sdk/_motionComp0]
   - [0x16010, c, sdk/_doCSC]
   - [0x167d0, c, sdk/_sysbitInit]
@@ -305,7 +312,7 @@ segments:
   - [0x1f7430, .data, sdk/sceGsResetGraph]
   - [0x1f7450, .data, sdk/sceGsResetPath]
   - [0x1f7470, .data, sdk/memclr]
-  - [0x1f7520, data, sdk/sceVu0ApplyMatrix]
+  - [0x1f7520, .data, sdk/sceVu0ApplyMatrix]
   - [0x1f7550, data, sdk/_motionComp0]
   - [0x1f75f8, .data, sdk/_type2id]
   - [0x1f76c0, .data, sdk/_initSeqAgain]

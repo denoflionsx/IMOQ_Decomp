@@ -1,3 +1,4 @@
+#include "include_asm.h"
 #include "libvu0.h"
 #include "eetypes.h"
 #include "ieee_words.h"
@@ -95,6 +96,7 @@ void sceVu0ApplyMatrix(float v0[4], float m0[4][4], float v1[4])
     VU_STORE(9, v0, 0);
 }
 
+#ifdef NON_MATCHING
 void sceVu0MulMatrix(float m0[4][4], float m1[4][4], float m2[4][4])
 {
     int i;
@@ -112,6 +114,9 @@ void sceVu0MulMatrix(float m0[4][4], float m1[4][4], float m2[4][4])
         VU_STORE(9, m0[i], 0);
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/sceVu0ApplyMatrix", sceVu0MulMatrix);
+#endif
 
 void sceVu0OuterProduct(float v0[4], float v1[4], float v2[4])
 {
@@ -136,6 +141,7 @@ float sceVu0InnerProduct(float v0[4], float v1[4])
     return result;
 }
 
+#ifdef NON_MATCHING
 void sceVu0Normalize(float v0[4], float v1[4])
 {
     VU_LOAD(4, v1, 0);
@@ -153,7 +159,11 @@ void sceVu0Normalize(float v0[4], float v1[4])
     VU_OP("vmulq.xyz $vf6,$vf4,Q");
     VU_STORE(6, v0, 0);
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/sceVu0ApplyMatrix", sceVu0Normalize);
+#endif
 
+#ifdef NON_MATCHING
 void sceVu0TransposeMatrix(float m0[4][4], float m1[4][4])
 {
     u_long128* out = (u_long128*)m0;
@@ -172,7 +182,11 @@ void sceVu0TransposeMatrix(float m0[4][4], float m1[4][4])
     out[2] = vu_pcpyld(high1, high0);
     out[3] = vu_pcpyud(high0, high1);
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/sceVu0ApplyMatrix", sceVu0TransposeMatrix);
+#endif
 
+#ifdef NON_MATCHING
 // Rigid affine inverse: transpose the orthonormal basis and negate its translation.
 void sceVu0InversMatrix(float m0[4][4], float m1[4][4])
 {
@@ -208,6 +222,9 @@ void sceVu0InversMatrix(float m0[4][4], float m1[4][4])
     out[2] = c;
     VU_STORE(4, m0, 48);
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/sceVu0ApplyMatrix", sceVu0InversMatrix);
+#endif
 
 void sceVu0DivVector(float v0[4], float v1[4], float q)
 {
@@ -273,6 +290,7 @@ void sceVu0ScaleVector(float v0[4], float v1[4], float t)
     VU_STORE(6, v0, 0);
 }
 
+#ifdef NON_MATCHING
 void sceVu0TransMatrix(float m0[4][4], float m1[4][4], float tv[4])
 {
     u_long128* out = (u_long128*)m0;
@@ -290,12 +308,20 @@ void sceVu0TransMatrix(float m0[4][4], float m1[4][4], float tv[4])
     out[2] = c;
     VU_STORE(5, m0, 48);
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/sceVu0ApplyMatrix", sceVu0TransMatrix);
+#endif
 
+#ifdef NON_MATCHING
 void sceVu0CopyVector(float v0[4], float v1[4])
 {
     *(u_long128*)v0 = *(const u_long128*)v1;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/sceVu0ApplyMatrix", sceVu0CopyVector);
+#endif
 
+#ifdef NON_MATCHING
 void sceVu0CopyMatrix(float m0[4][4], float m1[4][4])
 {
     u_long128* out = (u_long128*)m0;
@@ -310,6 +336,9 @@ void sceVu0CopyMatrix(float m0[4][4], float m1[4][4])
     out[2] = c;
     out[3] = d;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/sceVu0ApplyMatrix", sceVu0CopyMatrix);
+#endif
 
 void sceVu0FTOI4Vector(int v0[4], float v1[4])
 {
@@ -352,6 +381,7 @@ void sceVu0UnitMatrix(float m[4][4])
     VU_STORE(7, m, 0);
 }
 
+#ifdef NON_MATCHING
 // VF6.x supplies the adjusted angle; VF4.xy returns sine/cosine and VF5 is cleared.
 // Retail passes the sign in a3; this draft uses the C argument convention.
 static void _sceVu0ecossin(int negative)
@@ -384,7 +414,11 @@ static void _sceVu0ecossin(int negative)
         VU_OP("vaddx.x $vf4,$vf5,$vf7x");
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/sceVu0ApplyMatrix", _sceVu0ecossin);
+#endif
 
+#ifdef NON_MATCHING
 void sceVu0RotMatrixZ(float m0[4][4], float m1[4][4], float angle)
 {
     int i;
@@ -420,7 +454,9 @@ void sceVu0RotMatrixZ(float m0[4][4], float m1[4][4], float angle)
         VU_STORE(5, m0[i], 0);
     }
 }
+#endif
 
+#ifdef NON_MATCHING
 void sceVu0RotMatrixX(float m0[4][4], float m1[4][4], float angle)
 {
     int i;
@@ -457,7 +493,9 @@ void sceVu0RotMatrixX(float m0[4][4], float m1[4][4], float angle)
         VU_STORE(5, m0[i], 0);
     }
 }
+#endif
 
+#ifdef NON_MATCHING
 void sceVu0RotMatrixY(float m0[4][4], float m1[4][4], float angle)
 {
     int i;
@@ -494,6 +532,7 @@ void sceVu0RotMatrixY(float m0[4][4], float m1[4][4], float angle)
         VU_STORE(5, m0[i], 0);
     }
 }
+#endif
 
 void sceVu0RotMatrix(float m0[4][4], float m1[4][4], float rot[4])
 {
@@ -555,6 +594,7 @@ void sceVu0LightColorMatrix(float m[4][4], float c0[4], float c1[4], float c2[4]
     sceVu0CopyVector(m[3], a);
 }
 
+#ifdef NON_MATCHING
 void sceVu0ViewScreenMatrix(float m[4][4], float scrz, float ax, float ay, float cx, float cy, float zmin, float zmax, float nearz, float farz)
 {
     sceVu0FMATRIX viewport;
@@ -578,7 +618,11 @@ void sceVu0ViewScreenMatrix(float m[4][4], float scrz, float ax, float ay, float
     viewport[3][2] = q;
     sceVu0MulMatrix(m, viewport, m);
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/sceVu0ApplyMatrix", sceVu0ViewScreenMatrix);
+#endif
 
+#ifdef NON_MATCHING
 void sceVu0DropShadowMatrix(float m[4][4], float lp[4], float a, float b, float c, int mode)
 {
     if (mode != 0) {
@@ -635,7 +679,11 @@ void sceVu0DropShadowMatrix(float m[4][4], float lp[4], float a, float b, float 
         m[3][2] = k * -z;
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/sceVu0ApplyMatrix", sceVu0DropShadowMatrix);
+#endif
 
+#ifdef NON_MATCHING
 // Counts are positive; retail executes the first vector before decrementing n.
 void sceVu0RotTransPersN(int v0[][4], float m0[4][4], float v1[][4], int n, int mode)
 {
@@ -661,6 +709,9 @@ void sceVu0RotTransPersN(int v0[][4], float m0[4][4], float v1[][4], int n, int 
         v0++;
     } while (--n != 0);
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/sceVu0ApplyMatrix", sceVu0RotTransPersN);
+#endif
 
 void sceVu0RotTransPers(int v0[4], float m0[4][4], float v1[4], int mode)
 {
@@ -712,6 +763,7 @@ void sceVu0ScaleVectorXYZ(float v0[4], float v1[4], float t)
     VU_STORE(4, v0, 0);
 }
 
+#ifdef NON_MATCHING
 int sceVu0ClipScreen(float v0[4])
 {
     unsigned long long bounds = 0x4580000045800000ULL;
@@ -731,7 +783,11 @@ int sceVu0ClipScreen(float v0[4])
     __asm__ volatile("cfc2 %0,$16" : "=r"(status));
     return status & 0xC0;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/sceVu0ApplyMatrix", sceVu0ClipScreen);
+#endif
 
+#ifdef NON_MATCHING
 int sceVu0ClipScreen3(float v0[4], float v1[4], float v2[4])
 {
     unsigned long long bounds = 0x4580000045800000ULL;
@@ -757,7 +813,11 @@ int sceVu0ClipScreen3(float v0[4], float v1[4], float v2[4])
     __asm__ volatile("cfc2 %0,$16" : "=r"(status));
     return status & 0xC0;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/sceVu0ApplyMatrix", sceVu0ClipScreen3);
+#endif
 
+#ifdef NON_MATCHING
 int sceVu0ClipAll(float minv[4], float maxv[4], float ms[4][4], float vm[][4], int n)
 {
     unsigned int status;
@@ -797,6 +857,9 @@ int sceVu0ClipAll(float minv[4], float maxv[4], float ms[4][4], float vm[][4], i
     } while (n != 0);
     return 1;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/sceVu0ApplyMatrix", sceVu0ClipAll);
+#endif
 
 void sceVpu0Reset(void)
 {
