@@ -311,53 +311,61 @@ static int _sceSifCmdIntrHdlr(int channel)
 INCLUDE_ASM("asm/main/nonmatchings/sdk/_set_sreg", _sceSifCmdIntrHdlr);
 #endif
 
-#ifdef NON_MATCHING
+// CACHE 0x18 writes back a 64-byte line; sync orders each operation. The lines are flushed singly up to a multiple of
+// eight, then eight at a time. The routine is hand-written noreorder assembly that returns by itself: the first
+// instruction of the eight-line loop sits in the delay slot of the branch that skips it, and the compiler's own return
+// follows without a delay slot. It must stay the unit's last function, since noreorder is left in effect.
 void sceSifWriteBackDCache(void* ptr, int size)
 {
-    unsigned int start;
-    unsigned int end;
-    unsigned int lines;
-    int remainder;
-    int blocks;
-
-    if (size <= 0) {
-        return;
-    }
-    // CACHE 0x18 writes back a 64-byte line; sync orders each operation.
-    start = (unsigned int)ptr & ~63U;
-    end = ((unsigned int)ptr + size - 1) & ~63U;
-    lines = ((end - start) >> 6) + 1;
-    remainder = lines & 7;
-    blocks = lines >> 3;
-    while (remainder > 0) {
-        CACHE_SYNC();
-        CACHE_WRITEBACK(start, 0);
-        CACHE_SYNC();
-        remainder--;
-        start += 64;
-    }
-    while (blocks > 0) {
-        blocks--;
-        CACHE_SYNC();
-        CACHE_WRITEBACK(start, 0);
-        CACHE_SYNC();
-        CACHE_WRITEBACK(start, 64);
-        CACHE_SYNC();
-        CACHE_WRITEBACK(start, 128);
-        CACHE_SYNC();
-        CACHE_WRITEBACK(start, 192);
-        CACHE_SYNC();
-        CACHE_WRITEBACK(start, 256);
-        CACHE_SYNC();
-        CACHE_WRITEBACK(start, 320);
-        CACHE_SYNC();
-        CACHE_WRITEBACK(start, 384);
-        CACHE_SYNC();
-        CACHE_WRITEBACK(start, 448);
-        CACHE_SYNC();
-        start += 512;
-    }
+    __asm__ volatile(
+        ".set noreorder\n\t"
+        "lui $25,0xffff\n\t"
+        "ori $25,$25,0xffc0\n\t"
+        "blez %1,9f\n\t"
+        "addu $10,%0,%1\n\t"
+        "and $8,%0,$25\n\t"
+        "addiu $10,$10,-1\n\t"
+        "and $9,$10,$25\n\t"
+        "subu $10,$9,$8\n\t"
+        "srl $11,$10,6\n\t"
+        "addiu $11,$11,1\n\t"
+        "andi $9,$11,7\n\t"
+        "beqz $9,2f\n\t"
+        "srl $10,$11,3\n"
+        "1:\n"
+        "sync\n\t"
+        "cache 0x18,0($8)\n\t"
+        "sync\n\t"
+        "addiu $9,$9,-1\n\t"
+        "nop\n\t"
+        "bgtz $9,1b\n\t"
+        "addiu $8,$8,64\n"
+        "2:\n"
+        "beqz $10,9f\n"
+        "3:\n"
+        "addiu $10,$10,-1\n\t"
+        "sync\n\t"
+        "cache 0x18,0($8)\n\t"
+        "sync\n\t"
+        "cache 0x18,64($8)\n\t"
+        "sync\n\t"
+        "cache 0x18,128($8)\n\t"
+        "sync\n\t"
+        "cache 0x18,192($8)\n\t"
+        "sync\n\t"
+        "cache 0x18,256($8)\n\t"
+        "sync\n\t"
+        "cache 0x18,320($8)\n\t"
+        "sync\n\t"
+        "cache 0x18,384($8)\n\t"
+        "sync\n\t"
+        "cache 0x18,448($8)\n\t"
+        "sync\n\t"
+        "bgtz $10,3b\n\t"
+        "addiu $8,$8,512\n"
+        "9:\n"
+        "jr $31\n\t"
+        "nop"
+        : : "r"(ptr), "r"(size) : "$8", "$9", "$10", "$11", "$25", "memory"
+    );
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_set_sreg", sceSifWriteBackDCache);
-#endif
