@@ -373,7 +373,8 @@ segments:
   - [0x211784, pad, pad_211784]
   - [0x211790, .data, source/world_man]
   - [0x217d60, .data, source/evmng]
-  - [0x217ec0, data, source/evtbl]
+  - {start: 0x217ec0, type: data, name: source/evtbl, linker_entry: false}
+  - {start: auto, type: o, name: src/source/evtbl.cpp, section: .data, linker_section_order: .data}
   - {start: 0x235de0, type: data, name: source/evmsg, linker_entry: false}
   - {start: auto, type: o, name: src/source/evmsg.cpp, section: .data, linker_section_order: .data}
   - {start: 0x23bb10, type: data, name: source/evWav1, linker_entry: false}
@@ -483,7 +484,8 @@ segments:
   - [0x253fb8, .rodata, source/world_man]
   - [0x255848, .rodata, source/message]
   - [0x2558a0, .rodata, source/evmng]
-  - [0x256380, rodata, source/evtbl]
+  - {start: 0x256380, type: rodata, name: source/evtbl, linker_entry: false}
+  - {start: auto, type: o, name: src/source/evtbl.cpp, section: .rodata, linker_section_order: .rodata}
   - {start: 0x256c80, type: rodata, name: source/evmsg, linker_entry: false}
   - {start: auto, type: o, name: src/source/evmsg.cpp, section: .rodata, linker_section_order: .rodata}
   - {start: 0x26d310, type: rodata, name: source/menumsg, linker_entry: false}

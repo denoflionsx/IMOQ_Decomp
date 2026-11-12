@@ -3706,6 +3706,12 @@ as `float[4]`. `navitbl`'s eight-byte `mainLine26` and the voice tables' small p
 live in main's small data, which main's layout places from the compiled objects.
 Every declaration links at its DWARF address, and all five image hashes pass.
 
+`evtbl` (main) and `BossSkilltbl` (GCMN) also own their string literals, whose pool
+order follows the tables' first uses; MWCC shares the two strings `evtbl` repeats.
+Six boss-skill strings carry trailing NULs that keep their retail spans, as other
+retail strings do (see the asset notes on text); without them later literals start
+16 bytes early.
+
 `source/sdmng.cpp` links all 78 native functions; `NextProccess` keeps its
 zero-selection branch pair with a labeled `FAKEMATCH` dead store. The
 memory-card manager and save-menu callers agree on the slot information,
