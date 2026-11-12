@@ -1059,6 +1059,24 @@ second fog call, `ccGimEtc::ctrlFountain`'s dust-ring and window-offset calls, a
 `Audio_control::MainAudio_control`. Several affected nodes lie beyond the TU's
 earlier arena use in the inspected compilations.
 
+The stale bytes come only from the unit's own earlier parsing. Measured on head `6f78ee7b`:
+
+- MWCC zeroes its work blocks itself: blocks pre-filled with `0x41` at `GlobalAlloc` return
+  read back as zero in every arena-sized block, so the host allocator contributes nothing.
+- Compiling the game units in one process in the retail project order gives the same code
+  as compiling each alone, for all 183 units that use the default flags and the context;
+  five of them differ in `.debug` bytes only.
+- The source path, the output path and their lengths do not change the code.
+- Padding is not stale: of 657 padding constructs in 48 files, removing any one of 653
+  changes the object (delta debugging per unit against the raw object, all sections).
+- Without padding the affected nodes do not read zeros; they read other residue. In
+  `enemyB`, 12 of 39 float nodes get a zero/nonzero byte opposite to the one retail's
+  order needs.
+
+So the padding and the header visibility guards stand in for token-level differences
+between our headers and earlier function bodies and the original ones, not for an
+environment setting.
+
 Optimizer-created float nodes can be explicitly cleared. Check the allocation
 path before attributing an argument-order mismatch to stale bytes.
 

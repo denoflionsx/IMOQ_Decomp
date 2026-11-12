@@ -757,7 +757,6 @@ void ccEnemyC::moveECS()
         }
         break;
     case 7:
-        typedef int zzT0_0;
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:

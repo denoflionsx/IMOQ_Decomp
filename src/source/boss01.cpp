@@ -632,7 +632,6 @@ int ccBoss01::ExecPatternIndex(int* _patTbl, int _index)
     case 11:
     case 10:
         if (pattern == 9 || pattern == 10) {
-
             targetChar = SelectTarget(*(&_patTbl[index++]), 999999.0f);
         }
         if (!ccCheckTarget(targetChar) || targetChar->condition.dead != 0) {
@@ -793,10 +792,6 @@ inline void FadeOutOf(ccAnimateObject* a, float s)
 void ccBoss01::OnThinkChase()
 {
     int count = actCount++;
-    {
-    }
-    {
-    }
 
     switch (actProccess) {
     case 0:

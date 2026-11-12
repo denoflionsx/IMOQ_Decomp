@@ -427,8 +427,6 @@ inline void FlashOut()
 
 inline void ShrinkScale(float* s)
 {
-    {
-    }
     ccSetDist(s, 0.0f, 0.12f);
 }
 
