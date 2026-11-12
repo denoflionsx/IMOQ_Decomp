@@ -2301,7 +2301,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccEvMsgData* sm;
-                sm = &(saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50][eos->msg];
+                sm = (saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50];
+                sm += eos->msg;
                 ccMsgData m;
                 int dmt;
                 int dmr;
@@ -2418,7 +2419,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccEvMsgData* sm;
-                sm = &(saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50][eos->msg];
+                sm = (saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50];
+                sm += eos->msg;
                 ccLayer* msgLayer;
                 char* m0 = ccKanjiStrSeparate(sm->str, 0);
                 if (!*m0) {
@@ -2504,7 +2506,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 ccEvMsgData* sm;
-                sm = &(saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50][eos->msg];
+                sm = (saveData->parodyFlag ? evMsgTblp[grp / 50] : evMsgTbl[grp / 50])[grp % 50];
+                sm += eos->msg;
                 ccLayer* msgLayer;
                 char* m0 = MessageLineOrNull(sm, 0);
                 char* m1 = MessageLineOrNull(sm, 1);
