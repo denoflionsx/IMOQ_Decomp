@@ -1,4 +1,3 @@
-#include "include_asm.h"
 #include "libcdvd.h"
 #include "sifrpc.h"
 #include "eekernel.h"
@@ -53,23 +52,23 @@ int sceCdStStop(void)
     return sceCdStream(0, 0, 0, 3, &dum_mode);
 }
 
-#ifdef NON_MATCHING
 int sceCdStRead(unsigned int sectors, unsigned int* buf, unsigned int mode, unsigned int* err)
 {
     int done;
     int read_size;
-    unsigned int error;
+    // FAKEMATCH: keep error in s0 and saved_error in s7 until their original lifetimes are recovered.
+    register unsigned int error __asm__("$16");
     int status;
-    unsigned int saved_error;
+    register unsigned int saved_error __asm__("$23");
 
     if (SCE_CD_debug > 0) {
         scePrintf("sceCdStRead call read size= %d mode= %d\n", sectors, mode);
     }
-    saved_error = 0;
     // An inactive stream leaves the caller's error word untouched.
     if (!stm_status) {
         return 0;
     }
+    saved_error = 0;
     done = 0;
     sceSifWriteBackDCache(buf, sectors << 11);
     if (mode) {
@@ -102,9 +101,6 @@ int sceCdStRead(unsigned int sectors, unsigned int* buf, unsigned int mode, unsi
     }
     return done;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/sceCdStInit", sceCdStRead);
-#endif
 
 int sceCdStPause(void)
 {

@@ -2053,16 +2053,14 @@ request, retain the last nonzero error, and retry an empty successful reply
 after an eight-unit delay. An inactive stream returns without writing the
 caller's error word.
 
-The unit links as a partial C unit. Nine routines match in both comparisons,
-including the diagnostic-string relocations, and the C object owns the
-`.rodata` string pool; `sceCdStRead`'s three strings travel with its fallback.
-`sceCdStRead` stays guarded: its loop and saved-register allocation agree with
-retail, and only the initial `stm_status` load swaps the address and value
-registers. `scePrintf` and `sceCdDelayThread` follow their owning units' void
-return and unsigned-short delay declarations. Stream state and the dummy mode
-remain assembly data. The current data span also contains the adjacent libpad
-marker at ROM `0x1FA938`; migrating the stream state must preserve that
-separate library boundary.
+All ten routines link from C, including their diagnostic-string relocations;
+the C object owns the `.rodata` string pool. `sceCdStRead` retains two labeled
+`FAKEMATCH` register bindings: `error` in `s0` and `saved_error` in `s7`. Its
+original lifetime form remains unresolved. `scePrintf` and `sceCdDelayThread`
+follow their owning units' void return and unsigned-short delay declarations.
+Stream state and the dummy mode remain assembly data. The current data span
+also contains the adjacent libpad marker at ROM `0x1FA938`; migrating the
+stream state must preserve that separate library boundary.
 
 `sdk/__ieee754_asinf.c` reconstructs inverse sine from typed m2c and the
 [fdlibm float implementation](https://github.com/mirror/newlib-cygwin/blob/master/newlib/libm/math/ef_asin.c).
