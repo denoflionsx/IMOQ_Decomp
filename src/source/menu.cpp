@@ -6293,20 +6293,10 @@ void ccMenuCtrl::SkillMenuDisp()
 {
     ccMenuList* ml;
     ccChar* cmnd;
-    int y;
-    int n1;
-    int x;
-    int df;
-    short sl[20];
-    int kn;
-    int ski;
-    int i;
-    char str[177];
-    int my;
 
     ml = &menuList[menu];
     cmnd = 0;
-    if (menu == 72) {
+    if (this->menu == 72) {
         int y;
         int i;
 
@@ -6324,6 +6314,16 @@ void ccMenuCtrl::SkillMenuDisp()
     else {
         cmnd = plw.pw;
     }
+    int n0;
+    int n1;
+    int x;
+    int df;
+    short sl[20];
+    int kn;
+    int ski;
+    char str[177];
+    int my;
+
     menuWindow->SetType(1);
     if (exceptionDisp == 1) {
         menuWindow->SetColor(7);
@@ -6371,6 +6371,10 @@ void ccMenuCtrl::SkillMenuDisp()
     menuWindow->DispSelectCursol(39.0f, (ml->select - ml->dy) * 20 + 112, n1, ml->select + ml->page * 20, alpha, df);
     SetSkillList(cmnd->base->id, ml->page, sl, 0);
     if (kanjiAlpha > 0) {
+        int i;
+        int x;
+        int y;
+
         kn = 0;
         ski = 0;
         settingKanji[0]->SetClm(16, 0, 0, 1);
