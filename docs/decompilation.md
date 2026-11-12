@@ -1076,16 +1076,17 @@ between our headers and earlier function bodies and the original ones, not for a
 environment setting.
 
 Header visibility guards (`#ifdef` macros that hide declarations from some units, labeled
-`FAKEMATCH: visibility guard`): 48 were folded out together with every link object
-unchanged. Of the 37 left, three are fine alone but each changes one object next to the
-others (`CCCHAR_CHECK_ATTRIBUTE`: boss04, `CCCOORD_TRANSPARENCY`: enemyz,
-`CCEFF_STREAM_CONSTRUCTOR`: world); twelve change objects on their own, mostly gmcircle,
-boss04 and the boss and enemy units (`CCSAVEDATA_ENEMY_KILL` changes 47 units and
-`CC_SYSTEM_INLINE_API` 81, the latter because it exposes inline bodies that other units
-call out of line); sixteen do not compile when forced on because other guards repeat or
-order their declarations; and six select real variants (the fade default arguments,
-`SYSFRAME_OUT_OF_LINE`, `LIBCC3D_IMPL`). Test a guard by forcing it on in every unit and
-comparing all link objects, alone and together with the ones already removed.
+`FAKEMATCH: visibility guard`): 50 were folded out together with every link object
+unchanged. Of the 35 left, two are fine alone but each changes one object next to the
+others (`CCCOORD_TRANSPARENCY`: enemyC, `CCEFF_STREAM_CONSTRUCTOR`: world); eleven change
+objects on their own, mostly gmcircle and the boss and enemy units (`CCSAVEDATA_ENEMY_KILL`
+changes 47 units and `CC_SYSTEM_INLINE_API` 81, the latter because it exposes inline
+bodies that other units call out of line); sixteen do not compile when forced on because
+other guards repeat or order their declarations; and six select real variants (the fade
+default arguments, `SYSFRAME_OUT_OF_LINE`, `LIBCC3D_IMPL`). Moving a guarded member to
+another position in its class does not help: the units that change call the overloaded
+member themselves. Test a guard by forcing it on in every unit and comparing all link
+objects, alone and together with the ones already removed.
 
 Optimizer-created float nodes can be explicitly cleared. Check the allocation
 path before attributing an argument-order mismatch to stale bytes.
