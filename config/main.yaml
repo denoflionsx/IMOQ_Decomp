@@ -343,7 +343,7 @@ segments:
   - [0x1fb100, .data, system/libcc3d]
   - [0x1fb130, .data, system/shadow]
   - [0x1fb180, .data, system/libccs]
-  - [0x1fb190, data, system/libccs2]
+  - [0x1fb190, .data, system/libccs2]
   - [0x1fb290, .data, system/libhit]
   - [0x1fb2b0, .data, system/ungzip]
   - [0x1fb422, pad, pad_1FB422]
@@ -356,7 +356,7 @@ segments:
   - [0x206d80, .data, source/mother]
   - [0x206f20, .data, source/dtmenu]
   - [0x207010, .data, source/sdmng]
-  - [0x2071e0, data, source/sndlib]
+  - [0x2071e0, .data, source/sndlib]
   - [0x2073d0, .data, source/sndSYS]
   - {start: 0x207410, type: data, name: source/snddtbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/snddtbl.cpp, section: .data, linker_section_order: .data}
@@ -467,8 +467,7 @@ segments:
   - [0x24b980, .rodata, source/mother]
   - [0x24bf58, .rodata, source/dtmenu]
   - [0x24c0b0, .rodata, source/sdmng]
-  - {start: 0x24d350, type: rodata, name: source/sndlib, linker_entry: false}
-  - {start: auto, type: o, name: src/source/sndlib.cpp, section: .rodata, linker_section_order: .rodata}
+  - [0x24d350, .rodata, source/sndlib]
   - [0x24dde0, .rodata, source/sndSYS]
   - [0x24e150, .rodata, source/strdemo]
   - [0x24f4d8, .rodata, source/stream]
@@ -672,18 +671,22 @@ segments:
   - {start: 0x277fc0, type: sdata, name: source/evWav2, linker_entry: false}
   - {start: auto, type: o, name: src/source/evWav2.cpp, section: .sdata, linker_section_order: .sdata}
   - [0x277fd0, .sdata, source/calc]
-  - [0x277fd4, sdata, source/evWav3]
-  - [0x277fe0, sdata, source/evWav4]
+  - {start: 0x277fd4, type: sdata, name: source/evWav3, linker_entry: false}
+  - {start: auto, type: o, name: src/source/evWav3.cpp, section: .sdata, linker_section_order: .sdata}
+  - {start: 0x277fe0, type: sdata, name: source/evWav4, linker_entry: false}
+  - {start: auto, type: o, name: src/source/evWav4.cpp, section: .sdata, linker_section_order: .sdata}
   - {start: 0x277ff0, type: sdata, name: source/area02, linker_entry: false}
   - {start: auto, type: o, name: src/source/area02.cpp, section: .sdata, linker_section_order: .sdata}
   - {start: 0x277ff8, type: sdata, name: source/area03, linker_entry: false}
   - {start: auto, type: o, name: src/source/area03.cpp, section: .sdata, linker_section_order: .sdata}
-  - [0x278000, sdata, source/area04]
+  - {start: 0x278000, type: sdata, name: source/area04, linker_entry: false}
+  - {start: auto, type: o, name: src/source/area04.cpp, section: .sdata, linker_section_order: .sdata}
   - {start: 0x278008, type: sdata, name: source/area05, linker_entry: false}
   - {start: auto, type: o, name: src/source/area05.cpp, section: .sdata, linker_section_order: .sdata}
   - {start: 0x278010, type: sdata, name: source/area07, linker_entry: false}
   - {start: auto, type: o, name: src/source/area07.cpp, section: .sdata, linker_section_order: .sdata}
-  - [0x278018, sdata, source/area06]
+  - {start: 0x278018, type: sdata, name: source/area06, linker_entry: false}
+  - {start: auto, type: o, name: src/source/area06.cpp, section: .sdata, linker_section_order: .sdata}
   - {start: 0x278020, type: sdata, name: source/areabk0, linker_entry: false}
   - {start: auto, type: o, name: src/source/areabk0.cpp, section: .sdata, linker_section_order: .sdata}
   - {start: 0x278028, type: sdata, name: source/book, linker_entry: false}
@@ -715,13 +718,18 @@ segments:
   - {start: auto, type: o, name: src/source/effect2.cpp, section: .sdata, linker_section_order: .sdata}
   - {start: 0x278200, type: sdata, name: source/navitbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/navitbl.cpp, section: .sdata, linker_section_order: .sdata}
-  - [0x278208, sdata, source/msgtbl]
-  - [0x278228, sdata, source/gamectrl]
-  - [0x278230, sdata, source/menu]
-  - [0x278258, sdata, source/skill]
+  - {start: 0x278208, type: sdata, name: source/msgtbl, linker_entry: false}
+  - {start: auto, type: o, name: src/source/msgtbl.cpp, section: .sdata, linker_section_order: .sdata}
+  - {start: 0x278228, type: sdata, name: source/gamectrl, linker_entry: false}
+  - {start: auto, type: o, name: src/source/gamectrl.cpp, section: .sdata, linker_section_order: .sdata}
+  - {start: 0x278230, type: sdata, name: source/menu, linker_entry: false}
+  - {start: auto, type: o, name: src/source/menu.cpp, section: .sdata, linker_section_order: .sdata}
+  - {start: 0x278260, type: sdata, name: source/skill, linker_entry: false}
+  - {start: auto, type: o, name: src/source/skill.cpp, section: .sdata, linker_section_order: .sdata}
   - {start: 0x278270, type: sdata, name: source/useitem, linker_entry: false}
   - {start: auto, type: o, name: src/source/useitem.cpp, section: .sdata, linker_section_order: .sdata}
-  - [0x2782a0, sdata, source/personal]
+  - {start: 0x2782a0, type: sdata, name: source/personal, linker_entry: false}
+  - {start: auto, type: o, name: src/source/personal.cpp, section: .sdata, linker_section_order: .sdata}
   - [0x2782b0, sdata, source/player]
   - {start: 0x2782c0, type: sdata, name: source/spc, linker_entry: false}
   - {start: auto, type: o, name: src/source/spc.cpp, section: .sdata, linker_section_order: .sdata}

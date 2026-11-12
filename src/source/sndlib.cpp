@@ -1,4 +1,3 @@
-#include "include_asm.h"
 // Inlined ccSqPlay must also expand ccPortVolSet
 #pragma inline_depth(4)
 #include "source/sndlib.h"
@@ -83,6 +82,42 @@ extern VOICE_DATA suneTbl[];
 extern VOICE_DATA suneTblE[];
 extern VOICE_DATA woodTbl[];
 extern VOICE_DATA woodTblE[];
+extern VOICE_DATA voiceKiteTbl[];
+extern VOICE_DATA voiceKiteTblE[];
+extern VOICE_DATA voiceMiaTbl[];
+extern VOICE_DATA voiceMiaTblE[];
+extern VOICE_DATA voiceOrkaTbl[];
+extern VOICE_DATA voiceOrkaTblE[];
+extern VOICE_DATA voiceMerlawTbl[];
+extern VOICE_DATA voiceMerlawTblE[];
+extern VOICE_DATA voiceSunaTbl[];
+extern VOICE_DATA voiceSunaTblE[];
+extern VOICE_DATA voiceUsagiTbl[];
+extern VOICE_DATA voiceUsagiTblE[];
+extern VOICE_DATA voiceValTbl[];
+extern VOICE_DATA voiceValTblE[];
+extern VOICE_DATA voiceGettyouTbl[];
+extern VOICE_DATA voiceGettyouTblE[];
+extern VOICE_DATA voicePiroTbl[];
+extern VOICE_DATA voicePiroTblE[];
+extern VOICE_DATA voiceWaizTbl[];
+extern VOICE_DATA voiceWaizTblE[];
+extern VOICE_DATA voiceElkuTbl[];
+extern VOICE_DATA voiceElkuTblE[];
+extern VOICE_DATA voiceNatumeTbl[];
+extern VOICE_DATA voiceNatumeTblE[];
+extern VOICE_DATA voiceReichelTbl[];
+extern VOICE_DATA voiceReichelTblE[];
+extern VOICE_DATA voiceGaruTbl[];
+extern VOICE_DATA voiceGaruTblE[];
+extern VOICE_DATA voiceRyoukoTbl[];
+extern VOICE_DATA voiceRyoukoTblE[];
+extern VOICE_DATA voiceBlackTbl[];
+extern VOICE_DATA voiceBlackTblE[];
+extern VOICE_DATA voiceMistTbl[];
+extern VOICE_DATA voiceMistTblE[];
+extern VOICE_DATA voiceHerubaTbl[];
+extern VOICE_DATA voiceHerubaTblE[];
 
 extern VOICE_DATA* evVoiceDataVol1M[];
 extern VOICE_DATA* evVoiceDataVol1ME[];
@@ -98,13 +133,7 @@ extern VOICE_DATA* evVoiceDataVol4M[];
 extern VOICE_DATA* evVoiceDataVol4S[];
 extern VOICE_DATA* evVoiceDataVol4P[];
 void ccVoiceRequest(int id, int mesNum);
-extern VOICE_DATA* voiceData[18];
-extern VOICE_DATA* voiceDataE[18];
-extern char* spcVoiceData[19];
-extern char* spcVoiceDataE[19];
 ccSkillParam* ccGetSkillParam(int id);
-extern char* evVoiceFile[];
-extern char* evVoiceFileE[];
 
 void ccSeOn3DNote(int code, float* pos, char note);
 void ccSeOnPCStep(ccChar* pc);
@@ -122,7 +151,6 @@ public:
 }; /* size 0x40 */
 
 extern VOICE_BANK vBank;
-extern int bgmParam[2][2];
 extern VOICE_DATA bgmWavTbl[];
 
 class ROOTTOWN01;
@@ -1473,42 +1501,96 @@ void ccSndEvRequest(int cmd, int param1, int param2, int param3)
     }
 }
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2802);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2803);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2804);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2805);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2806);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2807);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2808);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2809);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2810);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2811_34D4D0);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2812);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2813);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2814);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2815);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2816);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2817);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2818);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2819);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2820);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2821);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2822);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2823);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2824);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2825);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2826);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2827);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2828);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2829);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2830);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2831);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2832);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2833);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2834);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2835);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2836);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit2837);
+static VOICE_DATA* voiceData[18] = {
+    voiceKiteTbl,
+    voiceMiaTbl,
+    voiceOrkaTbl,
+    voiceMerlawTbl,
+    voiceSunaTbl,
+    voiceUsagiTbl,
+    voiceValTbl,
+    voiceGettyouTbl,
+    voicePiroTbl,
+    voiceWaizTbl,
+    voiceElkuTbl,
+    voiceNatumeTbl,
+    voiceReichelTbl,
+    voiceGaruTbl,
+    voiceRyoukoTbl,
+    voiceBlackTbl,
+    voiceMistTbl,
+    voiceHerubaTbl,
+};
+
+static char* spcVoiceData[19] = {
+    "cdrom0:\\VOICE\\SPC00.BIN",
+    "cdrom0:\\VOICE\\SPC01.BIN",
+    "cdrom0:\\VOICE\\SPC02.BIN",
+    "cdrom0:\\VOICE\\SPC03.BIN",
+    "cdrom0:\\VOICE\\SPC04.BIN",
+    "cdrom0:\\VOICE\\SPC05.BIN",
+    "cdrom0:\\VOICE\\SPC06.BIN",
+    "cdrom0:\\VOICE\\SPC07.BIN",
+    "cdrom0:\\VOICE\\SPC08.BIN",
+    "cdrom0:\\VOICE\\SPC09.BIN",
+    "cdrom0:\\VOICE\\SPC10.BIN",
+    "cdrom0:\\VOICE\\SPC11.BIN",
+    "cdrom0:\\VOICE\\SPC12.BIN",
+    "cdrom0:\\VOICE\\SPC13.BIN",
+    "cdrom0:\\VOICE\\SPC14.BIN",
+    "cdrom0:\\VOICE\\SPC15.BIN",
+    "cdrom0:\\VOICE\\SPC16.BIN",
+    "cdrom0:\\VOICE\\SPC17.BIN",
+    0,
+};
+
+static VOICE_DATA* voiceDataE[18] = {
+    voiceKiteTblE,
+    voiceMiaTblE,
+    voiceOrkaTblE,
+    voiceMerlawTblE,
+    voiceSunaTblE,
+    voiceUsagiTblE,
+    voiceValTblE,
+    voiceGettyouTblE,
+    voicePiroTblE,
+    voiceWaizTblE,
+    voiceElkuTblE,
+    voiceNatumeTblE,
+    voiceReichelTblE,
+    voiceGaruTblE,
+    voiceRyoukoTblE,
+    voiceBlackTblE,
+    voiceMistTblE,
+    voiceHerubaTblE,
+};
+
+static char* spcVoiceDataE[19] = {
+    "cdrom0:\\VOICE_E\\SPC00_E.BIN",
+    "cdrom0:\\VOICE_E\\SPC01_E.BIN",
+    "cdrom0:\\VOICE_E\\SPC02_E.BIN",
+    "cdrom0:\\VOICE_E\\SPC03_E.BIN",
+    "cdrom0:\\VOICE_E\\SPC04_E.BIN",
+    "cdrom0:\\VOICE_E\\SPC05_E.BIN",
+    "cdrom0:\\VOICE_E\\SPC06_E.BIN",
+    "cdrom0:\\VOICE_E\\SPC07_E.BIN",
+    "cdrom0:\\VOICE_E\\SPC08_E.BIN",
+    "cdrom0:\\VOICE_E\\SPC09_E.BIN",
+    "cdrom0:\\VOICE_E\\SPC10_E.BIN",
+    "cdrom0:\\VOICE_E\\SPC11_E.BIN",
+    "cdrom0:\\VOICE_E\\SPC12_E.BIN",
+    "cdrom0:\\VOICE_E\\SPC13_E.BIN",
+    "cdrom0:\\VOICE_E\\SPC14_E.BIN",
+    "cdrom0:\\VOICE_E\\SPC15_E.BIN",
+    "cdrom0:\\VOICE_E\\SPC16_E.BIN",
+    "cdrom0:\\VOICE_E\\SPC17_E.BIN",
+    0,
+};
+
+static int bgmParam[2][2] = {
+    { 2, 0x7FFF7FFF },
+    { 0, 0x7FFF7FFF },
+};
 
 int ccWordsPlay(int code, ccChar* cp)
 {
@@ -1708,46 +1790,51 @@ void wavPlay()
     ccSnd->bgmWavFlag = 0;
 }
 
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3099);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3100);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3101);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3102);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3103);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3104);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3105);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3106);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3107);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3108);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3109);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3110);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3111);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3112);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3113);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3114);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3115);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3116);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3117);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3118);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3119);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3120);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3121);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3122);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3123_34DB90);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3124);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3125);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3126);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3127);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3128);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3129);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3130);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3131);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3132);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3133);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3134);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3135);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3136);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3137);
-INCLUDE_RODATA("asm/main/nonmatchings/source/sndlib", lit3138);
+static char* evVoiceFile[20] = {
+    "cdrom0:\\VOICE\\PGUSO.BIN",
+    "cdrom0:\\VOICE\\FOUNTAIN.BIN",
+    "cdrom0:\\VOICE\\PARTY.BIN",
+    "cdrom0:\\VOICE\\SPCTALK.BIN",
+    "cdrom0:\\VOICE\\PRESENT.BIN",
+    "cdrom0:\\VOICE\\INU.BIN",
+    "cdrom0:\\VOICE\\EVVOL1.BIN",
+    "cdrom0:\\VOICE\\EVVOL1S.BIN",
+    "cdrom0:\\VOICE\\EVVOL1P.BIN",
+    "cdrom0:\\VOICE\\EVVOL2.BIN",
+    "cdrom0:\\VOICE\\EVVOL2S.BIN",
+    "cdrom0:\\VOICE\\EVVOL2P.BIN",
+    "cdrom0:\\VOICE\\EVVOL3.BIN",
+    "cdrom0:\\VOICE\\EVVOL3S.BIN",
+    "cdrom0:\\VOICE\\EVVOL3P.BIN",
+    "cdrom0:\\VOICE\\EVVOL4.BIN",
+    "cdrom0:\\VOICE\\EVVOL4S.BIN",
+    "cdrom0:\\VOICE\\EVVOL4P.BIN",
+    "cdrom0:\\VOICE\\FOOD.BIN",
+    "cdrom0:\\VOICE\\BOSSTALK.BIN",
+};
+
+static char* evVoiceFileE[20] = {
+    "cdrom0:\\VOICE_E\\PGUSO_E.BIN",
+    "cdrom0:\\VOICE_E\\FOUNT_E.BIN",
+    "cdrom0:\\VOICE_E\\PARTY_E.BIN",
+    "cdrom0:\\VOICE_E\\SPCTALKE.BIN",
+    "cdrom0:\\VOICE_E\\PRESENTE.BIN",
+    "cdrom0:\\VOICE_E\\INU_E.BIN",
+    "cdrom0:\\VOICE_E\\EVVOL1_E.BIN",
+    "cdrom0:\\VOICE_E\\EVVOL1SE.BIN",
+    "cdrom0:\\VOICE_E\\EVVOL1P.BIN",
+    "cdrom0:\\VOICE_E\\EVVOL2.BIN",
+    "cdrom0:\\VOICE_E\\EVVOL2S.BIN",
+    "cdrom0:\\VOICE_E\\EVVOL2P.BIN",
+    "cdrom0:\\VOICE_E\\EVVOL3.BIN",
+    "cdrom0:\\VOICE_E\\EVVOL3S.BIN",
+    "cdrom0:\\VOICE_E\\EVVOL3P.BIN",
+    "cdrom0:\\VOICE_E\\EVVOL4.BIN",
+    "cdrom0:\\VOICE_E\\EVVOL4S.BIN",
+    "cdrom0:\\VOICE_E\\EVVOL4P.BIN",
+    "cdrom0:\\VOICE_E\\FOOD_E.BIN",
+    "cdrom0:\\VOICE_E\\BOSSTALK.BIN",
+};
 
 void ccEvVoiceRequest(int evNum, int mesNum)
 {

@@ -162,8 +162,8 @@ void startParticleEffect(ccChar* cp, int num);
 int ccCheckObjectSize(ccChar* tptr);
 void effSkillTornadeSmoke(float*, float*, int, int);
 void ccSeOn3DNote(int, float*, char);
-extern short FallSystemLevelTbl[4];
-extern short fsDelay[4];
+short FallSystemLevelTbl[4] = { 1, 2, 3, 4 };
+short fsDelay[4] = { 0, 20, 17, 15 };
 extern ccParticleGeneratorParam particleGeneratorTbl[];
 
 void ccParticleAttributeCritical(ccChar*);

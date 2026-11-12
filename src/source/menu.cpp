@@ -128,9 +128,6 @@ extern ccChar* cmndSortRoot;
 extern ccChar* cmndPcRoot;
 extern ccChar* cmndEneRoot;
 extern ccChar* cmndObjRoot;
-extern ccFileList flGtHackMenu;
-extern int townChatAct[2];
-extern ccFileList flContMenu_378250;
 extern int compulsionGameOver;
 extern ccEvMsgData* evMsgTblM1[];
 extern ccEvMsgData* evMsgTblM1p[];
@@ -895,9 +892,9 @@ static inline void OnFlip(ccLayer* l)
 static void ccThMenuDelete(void* m);
 static void ccThMenuDeleteInstant(void* m);
 
-extern short defNorainuMenu[4];
-extern short defTargetMenu[3];
-extern short defNothingMenu_378240[3];
+static short defNorainuMenu[4] = { 6, 9, 1, 47 };
+static short defTargetMenu[3] = { 4, 9, 0 };
+static short defNothingMenu[3] = { 4, 0, 0 };
 
 static short defPersonalTownMenu[11] = { 7, 9, 8, 4, 5, 6, 7, 8, 63, 9, 11 };
 static short defPersonalFieldMenu[11] = { 7, 9, 8, 4, 5, 6, 7, 8, 63, 87, 10 };
@@ -933,22 +930,22 @@ static ccMenuElement menuElementData[89] = {
     { "Items", 0, defItemMenu },
     { "Key Items", 0, defItemMenu },
     { "Discard Item", 0, defItemMenu },
-    { "Status", 0, defNothingMenu_378240 },
+    { "Status", 0, defNothingMenu },
     { "Party", "PARTY", defPartyMenu },
     { "Gate Out", 0, defDialogMenu },
     { "Log Out", 0, defDialogMenu },
     { 0, "OPTION", defOptionMenu },
     { "Controller", "CONTROLLER", defContMenu },
-    { "Vibrate", 0, defNothingMenu_378240 },
-    { "Adjust Screen", 0, defNothingMenu_378240 },
-    { "Sound", "SOUND", defNothingMenu_378240 },
+    { "Vibrate", 0, defNothingMenu },
+    { "Adjust Screen", 0, defNothingMenu },
+    { "Sound", "SOUND", defNothingMenu },
     { "Title Screen", 0, defDialogMenu },
-    { "Data Drain", 0, defNothingMenu_378240 },
-    { "Voiceover", 0, defNothingMenu_378240 },
-    { "Movie Text", 0, defNothingMenu_378240 },
+    { "Data Drain", 0, defNothingMenu },
+    { "Voiceover", 0, defNothingMenu },
+    { "Movie Text", 0, defNothingMenu },
     { 0, 0, defSpcMenu },
     { 0, 0, defPcMenu },
-    { 0, 0, defNothingMenu_378240 },
+    { 0, 0, defNothingMenu },
     { 0, 0, defVenderMenu },
     { 0, 0, defRecorderMenu },
     { 0, 0, defFairyshopMenu },
@@ -957,63 +954,63 @@ static ccMenuElement menuElementData[89] = {
     { 0, 0, defDialogMenu },
     { 0, 0, defItemMenu },
     { 0, 0, defItemMenu },
-    { 0, 0, defNothingMenu_378240 },
-    { 0, 0, defNothingMenu_378240 },
-    { 0, 0, defNothingMenu_378240 },
-    { 0, 0, defNothingMenu_378240 },
-    { 0, 0, defNothingMenu_378240 },
-    { 0, 0, defNothingMenu_378240 },
-    { 0, 0, defNothingMenu_378240 },
-    { 0, 0, defNothingMenu_378240 },
+    { 0, 0, defNothingMenu },
+    { 0, 0, defNothingMenu },
+    { 0, 0, defNothingMenu },
+    { 0, 0, defNothingMenu },
+    { 0, 0, defNothingMenu },
+    { 0, 0, defNothingMenu },
+    { 0, 0, defNothingMenu },
+    { 0, 0, defNothingMenu },
     { 0, 0, defDialogMenu },
-    { 0, 0, defNothingMenu_378240 },
+    { 0, 0, defNothingMenu },
     { 0, 0, defDialogMenu },
-    { 0, 0, defNothingMenu_378240 },
+    { 0, 0, defNothingMenu },
     { 0, 0, defNorainuMenu },
     { 0, 0, defOtonainuMenu },
     { 0, 0, defInuMenu },
-    { "Talk", 0, defNothingMenu_378240 },
-    { "Trade", 0, defNothingMenu_378240 },
-    { 0, 0, defNothingMenu_378240 },
+    { "Talk", 0, defNothingMenu },
+    { "Trade", 0, defNothingMenu },
+    { 0, 0, defNothingMenu },
     { "Gift", 0, defItemMenu },
     { "Sell", 0, defSellMenu },
-    { "Buy", 0, defNothingMenu_378240 },
-    { "Save", 0, defNothingMenu_378240 },
+    { "Buy", 0, defNothingMenu },
+    { "Save", 0, defNothingMenu },
     { "Store Items", 0, defItemMenu },
     { "Withdraw Items", 0, defItemMenu },
-    { "Give Food", "FOODS", defNothingMenu_378240 },
-    { "Random", 0, defNothingMenu_378240 },
-    { "New Keyword", 0, defNothingMenu_378240 },
-    { "Word List", 0, defNothingMenu_378240 },
-    { "Warp History", 0, defNothingMenu_378240 },
+    { "Give Food", "FOODS", defNothingMenu },
+    { "Random", 0, defNothingMenu },
+    { "New Keyword", 0, defNothingMenu },
+    { "Word List", 0, defNothingMenu },
+    { "Warp History", 0, defNothingMenu },
     { "Other Servers", "SERVER", defTargetMenu },
-    { 0, 0, defNothingMenu_378240 },
-    { "Equipment", 0, defNothingMenu_378240 },
-    { 0, 0, defNothingMenu_378240 },
+    { 0, 0, defNothingMenu },
+    { "Equipment", 0, defNothingMenu },
+    { 0, 0, defNothingMenu },
     { 0, 0, defTargetMenu },
-    { 0, 0, defNothingMenu_378240 },
-    { 0, 0, defNothingMenu_378240 },
+    { 0, 0, defNothingMenu },
+    { 0, 0, defNothingMenu },
     { "Add", "PARTY", defTargetMenu },
     { "Remove", "PARTY", defTargetMenu },
     { "Disband", "PARTY", defDialogMenu },
     { 0, "CHAT", defTargetMenu },
     { 0, "CHAT", defSkillMenu },
     { 0, "CHAT", defTargetMenu },
-    { 0, 0, defNothingMenu_378240 },
+    { 0, 0, defNothingMenu },
     { 0, "PERSONAL", defPersonalMenuT },
     { "Party", "PARTY", defPartyMenuT },
     { "Add", "PARTY", defTargetMenu },
     { 0, 0, defGateMenuT },
-    { "New Keyword", 0, defNothingMenu_378240 },
+    { "New Keyword", 0, defNothingMenu },
     { 0, "PERSONAL", defPersonalMenuTS },
     { "Skills", 0, defSkillMenuT },
     { 0, 0, defTargetMenu },
     { "Chat", "CHAT", defTargetMenu },
-    { 0, 0, defNothingMenu_378240 },
-    { 0, 0, defNothingMenu_378240 },
-    { 0, 0, defNothingMenu_378240 },
-    { "Area Information", 0, defNothingMenu_378240 },
-    { 0, 0, defNothingMenu_378240 },
+    { 0, 0, defNothingMenu },
+    { 0, 0, defNothingMenu },
+    { 0, 0, defNothingMenu },
+    { "Area Information", 0, defNothingMenu },
+    { 0, 0, defNothingMenu },
 };
 // Side-effect ids per erosion band (erosion / 25); picked at random
 static int dataDrainErosionTbl[5][16] = {
@@ -1047,8 +1044,9 @@ static void ccThMenuDeleteInstant(void* m)
         mc->StillOff();
     }
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1097_6E0158);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/menu", lit1098_6E0168);
+static ccFileList flGtHackMenu = { 5, "XDHHACK.CCS" };
+static ccFileList flContMenu = { 5, "XCONTROL.CCS" };
+static int townChatAct[2] = { 9, 12 };
 static inline void SetChatTex(ccChatMsg* c, ccSprite* s)
 {
     c->window->CopyTex(s);
@@ -11282,7 +11280,7 @@ void ccMenuCtrl::ControllerMenu()
             ccBreathThread(1);
             Disp();
             ccBreathThread(1);
-            ccFileListDeleteOne(&flContMenu_378250);
+            ccFileListDeleteOne(&flContMenu);
             BackMenu();
         }
         break;
@@ -11292,7 +11290,7 @@ static void ccThControllerMenu(ccTscb* tsm)
 {
     tsm->mask |= 2;
     tsm->name = "CONTROLLER LOAD";
-    ccLoadFLAddOne(&flContMenu_378250);
+    ccLoadFLAddOne(&flContMenu);
     tsm->param[0] = 0;
     for (;;) {
         tsm->Breath(1);

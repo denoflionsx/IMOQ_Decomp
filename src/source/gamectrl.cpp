@@ -60,7 +60,7 @@ int compulsionGameOver;
 int menuClrWait;
 static ccRecoveryReq recoveryReq[16];
 static ccFlyFont flyFontCtrl[16];
-extern char ffMissStr[5];
+static char ffMissStr[5] = "MISS";
 
 static int ccCheckTargetRange(ccChar* cmnd);
 static int Int2StrFF(char* str, int r, int k);

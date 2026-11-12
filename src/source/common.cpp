@@ -68,7 +68,7 @@ ccEquipmentParam* ccGetEquipWeapon6Param(int);
 
 class ccDamUprStr;
 ccDamUprStr* ccEntryFlyFontNewExp(int, int, float*, ccChar*);
-extern short expCalcTbl[21];
+short expCalcTbl[21] = { 1, 2, 3, 4, 6, 8, 13, 28, 40, 50, 60, 70, 80, 100, 130, 170, 220, 280, 350, 430, 520 };
 void ccMulBattleAbility(ccBattleAbility*, ccBattleAbility*, int);
 void ccMulAttribute(ccAttribute*, ccAttribute*, int);
 

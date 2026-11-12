@@ -61,7 +61,7 @@ public:
     /* 0x30 */ ccEntryObj* npcFoot;
 }; /* size 0x34 */
 
-extern ccEntryList g_entryList;
+ccEntryList g_entryList = { 0 };
 extern ccEnemyList ccEnemyListInfo[5][7];
 int ccRegisterEnemyRange = -1;
 extern int ccRegisterEnemyTbl[8];

@@ -209,13 +209,26 @@ public:
     void ctrl();
 };
 
-extern unsigned int attrRgbTable[8];
-extern unsigned int attrHsvTable[8];
-extern unsigned long cczGsPrimPoly[2];
-extern unsigned long cczGsPrimLine[2];
-extern unsigned long cczEffGSprim[10];
-extern ccPrimRadInfo boxRadInfo[1];
-extern ccPrimRadInfo wpRadInfo[1];
+// Colours by attribute, as RGBA and in HSV form.
+static unsigned int attrRgbTable[8] = {
+    0x80FFFFFF, 0x80FFFF00, 0x800080FF, 0x80FF0000, 0x800000FF, 0x8000FF00, 0x8000FFFF, 0x80FF00FF,
+};
+static unsigned int attrHsvTable[8] = {
+    0x0080FFFF, 0x0080FFFF, 0x001CFFFF, 0x0098FFFF, 0x0008FFFF, 0x0055FFFF, 0x002AFFFF, 0x00D5FFFF,
+};
+// Packed GIF tags (RGBAQ, XYZ2 pairs) for alpha-blended Gouraud triangle strips and lines.
+static unsigned long cczGsPrimPoly[2] = { 0x4026400000008000, 0x5151 };
+static unsigned long cczGsPrimLine[2] = { 0x4024C00000008000, 0x5151 };
+// GIF tag and A+D writes: TEST_1, ZBUF_1, ALPHA_1.
+static unsigned long cczEffGSprim[10] = {
+    0x1000000000000003, 0xE,
+    0x73001, 0x47,
+    0x100000000, 0x4E,
+    0x44, 0x42,
+    0, 0,
+};
+static ccPrimRadInfo boxRadInfo[1] = { { 4, 16 } };
+static ccPrimRadInfo wpRadInfo[1] = { { 5, 8 } };
 
 inline void AddLight(ccLight* l)
 {

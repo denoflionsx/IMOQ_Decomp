@@ -3712,6 +3712,19 @@ Six boss-skill strings carry trailing NULs that keep their retail spans, as othe
 retail strings do (see the asset notes on text); without them later literals start
 16 bytes early.
 
+Code units define their remaining initialized tables in C++ as well: `sndlib`'s voice
+tables and bank paths (its last `INCLUDE_RODATA` fallbacks), `libccs2`'s
+`clut256Tbl`, GCMN's `entctrl`, `enesub` and `common` data, and the small data of
+`gamectrl`, `menu`, `msgtbl`, `skill`, `personal`, `area04` and `area06`, along with
+the empty `evWav3` and `evWav4` voice sets. `enesub`'s `unsigned long` tables are
+64-bit GIF tags and A+D register writes; one tag's `0x8000` word is the EOP bit, not
+`_stack_size`. DWARF places `townChatAct` in `menu.cpp`, so `skill`'s small data starts
+at `0x378260`. `player`'s `tsp` and `DamActuTbl` stay in assembly: retail rounds the
+6-byte, 8-aligned `DamActuTbl` section to 8, so `spc`'s 2-aligned `spcOpnCnt` starts at
+`0x3782C0`, while GNU ld places it 2 bytes early. `world`'s `BaseMesh_*` and `mapmsg`
+point at literals its `INCLUDE_RODATA` fallbacks still supply, so they wait for its
+rodata.
+
 `source/sdmng.cpp` links all 78 native functions; `NextProccess` keeps its
 zero-selection branch pair with a labeled `FAKEMATCH` dead store. The
 memory-card manager and save-menu callers agree on the slot information,
