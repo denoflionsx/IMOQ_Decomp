@@ -1580,8 +1580,8 @@ small data for overlay units would hold overlay addresses as numbers.
 word that retail does not relocate takes `MIPS_NONE` instead: short strings,
 colors, and TLB entries can read as addresses.
 
-On head `56f73599`, padding main or GCMN by 0x100 and relinking moves all but 12 of the
-125,833 retail relocation sites with their targets, and MWLD receives no fixed address
+On head `e2fe55fb`, padding main or GCMN by 0x100 and relinking moves every one of the
+125,833 retail relocation sites with its target, and MWLD receives no fixed address
 inside the images (21 constants and VU addresses remain).
 
 Remaining work:
