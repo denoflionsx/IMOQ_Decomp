@@ -48,12 +48,12 @@ ccObj* ghoCamPosV;
 float ghoCamArmsT;
 int dneFlag;
 int pgRideFlag;
+float tsp = 3.1f;
+short DamActuTbl[3] = { 0x40, 0x80, 0xFF };
 extern ccSPC ccSpcManager;
-extern short DamActuTbl[3];
 extern ccChar* cmndTarget;
 extern int pgR;
 extern int SelectAttackSkillResult;
-extern float tsp;
 
 void ccThPlayerDelete(void*);
 void ccPlayerCheckNote(ccAnmNote* note);

@@ -151,6 +151,11 @@ must stay within the signed 16-bit displacement range of the shared GP; vtables
 follow the observed layout, not a GP requirement. The joint link lets an overlay
 unit own file-local data in main without exporting or renaming those statics.
 
+Retail aligns every small-data object to at least four bytes: `spcOpnCnt`, a `short`,
+sits two bytes past the six-byte `DamActuTbl` that precedes it. MWCC gives such an
+object its natural alignment, so the ELF adapter raises `.sdata` sections to four when
+it prepares the link copy.
+
 The GCMN relocation overrides reproduce retail ELF records for
 `elgSkillTbl[elgType - 1]`. Its negative addend falls inside the preceding jump
 table; retaining the array symbol lets the two tables relocate independently.

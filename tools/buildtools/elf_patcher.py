@@ -72,6 +72,15 @@ def align_literals(data, minimum):
                 struct.pack_into('<I', data, offset + 32, minimum)
 
 
+def align_small_data(data, minimum):
+    """Apply retail small-data alignment to the link copy."""
+    elf = read_elf(data)
+    for index, section in enumerate(elf.iter_sections()):
+        if section.name == '.sdata' and section['sh_addralign'] < minimum:
+            offset = elf['e_shoff'] + index * elf['e_shentsize']
+            struct.pack_into('<I', data, offset + 32, minimum)
+
+
 def local_symbols(data, exported_data, keep_local):
     """Export requested definitions; keep ambiguous file-local names."""
     names = []
@@ -420,6 +429,7 @@ def main():
     args = parser.parse_args()
     data = bytearray(args.source.read_bytes())
     align_literals(data, 8)
+    align_small_data(data, 4)
     if args.order:
         reorder_functions(data, args.order.read_text().split())
     data_literals = {}

@@ -783,7 +783,8 @@ segments:
   - {start: auto, type: o, name: src/source/useitem.cpp, section: .sdata, linker_section_order: .sdata}
   - {start: 0x2782a0, type: sdata, name: source/personal, linker_entry: false}
   - {start: auto, type: o, name: src/source/personal.cpp, section: .sdata, linker_section_order: .sdata}
-  - [0x2782b0, sdata, source/player]
+  - {start: 0x2782b0, type: sdata, name: source/player, linker_entry: false}
+  - {start: auto, type: o, name: src/source/player.cpp, section: .sdata, linker_section_order: .sdata}
   - {start: 0x2782c0, type: sdata, name: source/spc, linker_entry: false}
   - {start: auto, type: o, name: src/source/spc.cpp, section: .sdata, linker_section_order: .sdata}
   - {start: 0x2782d0, type: sdata, name: source/world, linker_entry: false}
