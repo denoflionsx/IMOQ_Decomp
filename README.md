@@ -10,11 +10,13 @@ The build uses Splat, Ninja, MWCC, EE GCC, mwccgap, and MWLD, with objdiff and a
 
 | Image | Matched source bytes | Total code bytes | Source matched |
 | --- | ---: | ---: | ---: |
-| Main | 883,124 | 886,336 | 99.6376% |
+| Main | 879,628 | 879,628 | 100% |
 | GCMN | 1,888,136 | 1,888,136 | 100% |
 | DEMO | 53,248 | 53,248 | 100% |
 | DESKTOP | 108,672 | 108,672 | 100% |
 | TOPPAGE | 16,300 | 16,300 | 100% |
-| **Total** | **2,949,480** | **2,952,692** | **99.8912%** |
+| **Total** | **2,945,984** | **2,945,984** | **100%** |
 
 Code progress includes libraries and excludes assembly fallbacks; it does not measure data reconstruction. Initializer code is verified separately and excluded from these totals.
+
+Hand-written assembly is excluded from both columns. That is 6,708 bytes of main's code: the game's native assembly (crt0, the kernel syscall gates in `RFU000_FullReset`, and the TLB and debug exception entries; 3,212 bytes) and newlib's R5900 `mem*` and `str*` routines, linked from their original assembly sources (3,496 bytes). objdiff's own report counts them: it gives main 883,124 of 886,336 bytes, with only the native assembly unmatched.
