@@ -3138,7 +3138,7 @@ so the draft constant is compiled only with the drafts. The extracted reference
 treats this mixed code/data function as data and reports 64 functions for the
 65 entry points.
 
-The unit links as a partial C unit with its writable data. A skipped
+The unit links from C alone, with its writable data. A skipped
 macroblock marks its record before the decoder's DC reset flag, and the slice
 loop advances the macroblock address and record index before the remaining
 increment. Bit reads compute the result before resetting the cached length.
@@ -3146,8 +3146,7 @@ Motion-vector decoding follows the reference decoder's conditional residual
 reads. Compiled literals form one contiguous `.rodata` section, while each
 fallback's strings are sections of their own, so fallback-owned strings can
 only precede the whole compiled pool: a string-owning routine can leave its
-fallback only once every later string owner has. All of the unit's strings
-are now compiled. `_getAllRefs` keeps one variable for the field-line flag
+fallback only once every later string owner has. `_getAllRefs` keeps one variable for the field-line flag
 passed to frame-picture references and for the reference-set selector of
 field pictures, with the field parity as a separate local; retail holds the
 first two in one register and the allocator's priority order needs their
@@ -3159,7 +3158,11 @@ initializers and assigns them after the declarations; initializers would
 create their temporaries ahead of the later variables and swap two slots.
 Variable-length decoding and the block-decoder wait read BP before taking a
 nonvolatile TOP snapshot once decoding stops, as in the ICO reference. Their
-busy-waits retain volatile accesses.
+busy-waits retain volatile accesses. `_updateRefImage` clears the output
+record's `valid` flag straight after selecting it, so the store fills the
+switch's delay slots and the picture type and structure are reloaded for the
+copies that follow; their shorter lifetimes also give them retail's registers.
+Its result is declared ahead of the reference count.
 
 ## Buffered formatted output
 

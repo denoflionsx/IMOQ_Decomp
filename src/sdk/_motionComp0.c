@@ -2538,13 +2538,12 @@ void _outputFrame(MpegDecoder* dec, int frame, int refCount)
     }
 }
 
-#ifdef NON_MATCHING
 int _updateRefImage(MpegDecoder* dec, int second)
 {
     MpegDecoder* r = dec;
     RefImage* out = 0;
-    int n = dec->picture_structure == 3 ? 2 : 4;
     int ret = 0;
+    int n = dec->picture_structure == 3 ? 2 : 4;
 
     if (dec->picture_coding_type == 3) {
         dec->curFrame = dec->zFrame;
@@ -2612,6 +2611,7 @@ int _updateRefImage(MpegDecoder* dec, int second)
         out = dec->curBot;
         break;
     }
+    out->valid = 0;
     out->pts = dec->headerPts;
     out->dts = dec->headerDts;
     out->picture_coding_type = dec->picture_coding_type;
@@ -2620,7 +2620,6 @@ int _updateRefImage(MpegDecoder* dec, int second)
     out->progressive_frame = dec->progressive_frame;
     out->top_field_first = dec->top_field_first;
     out->repeat_first_field = dec->repeat_first_field;
-    out->valid = 0;
     out->centerOffX[0] = dec->frame_center_horizontal_offset[0];
     out->centerOffX[1] = dec->frame_center_horizontal_offset[1];
     out->centerOffX[2] = dec->frame_center_horizontal_offset[2];
@@ -2631,9 +2630,6 @@ int _updateRefImage(MpegDecoder* dec, int second)
     out->display_vertical_size = dec->display_vertical_size;
     return ret;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _updateRefImage);
-#endif
 
 static int _isOutSizeOK(MpegDecoder* dec, RefImage* p)
 {
