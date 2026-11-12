@@ -659,7 +659,8 @@ def build_units(ninja, image, owned_sections, owned_vtables, objdiff_units, nonm
                 dependencies.append(order_path)
                 order = f'--order {order_path} '
             named = '--named-text ' if named_text else ''
-            variables['link_command'] = (f'&& $python -m tools.buildtools.elf_patcher {extern} {order}{literals}{named}--keep-symbols {keep} --globalize-names {refs_path} '
+            ctors = '--keep-ctors ' if '.ctor' in owned else ''
+            variables['link_command'] = (f'&& $python -m tools.buildtools.elf_patcher {extern} {order}{literals}{named}{ctors}--keep-symbols {keep} --globalize-names {refs_path} '
                 f'--keep-local-names {keep_local} {link_input} {link}')
         else:
             variables['flags'] += ' -DNON_MATCHING'
@@ -709,7 +710,11 @@ def target_layout(target, basename, entries, linked):
     body = overlay_header(target, region) if overlay else []
     objects, seen, boundaries = [], set(), set()
     starts = {'data_start': DATA_SECTIONS, 'bss_start': {'.sbss', '.bss'}}
+    ctor_entries = [entry for entry in entries if entry.section_link == '.ctor']
     has_init = any(entry.segment.name == 'static_init' for entry in entries)
+    if ctor_entries and has_init:
+        raise ValueError(f'{target}: constructor table has both compiled and assembly ownership')
+    has_init = has_init or bool(ctor_entries)
     named_text = split_text_objects(entries)
     for entry in entries:
         if entry.segment.type == 'pad':
@@ -732,13 +737,15 @@ def target_layout(target, basename, entries, linked):
                 if name not in boundaries and entry.section_order_type in sections:
                     body += ['. = ALIGN(0x80);', f'_{target}_{name} = .;']
                     boundaries.add(name)
-        if entry.segment.name == 'static_init':
+        if entry.segment.name == 'static_init' or (ctor_entries and entry is ctor_entries[0]):
             body.append(f'_{target}_init_start = .;' if overlay else '__static_init = .;')
         if target == 'main' and entry.section_order_type == '.sdata' and '.sdata' not in boundaries:
             # Small data starts 0x8000 below GP; the empty exception table precedes it.
             boundaries.add('.sdata')
             body += ['_gp = . + 0x8000;', '__exception_table_start__ = .;', '__overlay_info = .;']
         body.extend(f'{flat_name(obj)} ({section})' for section in selector.split())
+        if ctor_entries and entry is ctor_entries[-1]:
+            body.append(f'_{target}_static_init_end = .;' if overlay else '__static_init_end = .;')
     if overlay:
         for name in starts:
             if name not in boundaries:

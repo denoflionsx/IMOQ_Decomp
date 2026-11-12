@@ -510,8 +510,10 @@ Duplicate overlay definitions receive an image suffix; maps retain original name
 The link uses `-nodead`: MWLD 2.4 crashes when dead-stripping with retail functions
 as roots, and 3.0b38/3.0b52 reject the assembly objects' symbol sizes. Link copies
 omit unused functions, their private literals and catalogs, debug sections, and
-`.ctor` entries. The static initializer table, exception table, and `linker_data`
-remain assembly.
+unselected `.ctor` entries. Explicit `.ctor` ownership retains the compiler's
+initializer pointers and their relocations; GCMN selects its three entries in
+retail order. Main's static initializer table, the exception table, and
+`linker_data` remain assembly.
 
 `-mno-branch-relocs` avoids MWLD 2.4's one-instruction error on GNU `R_MIPS_PC16`
 addends; `-mno-pdr` disables procedure descriptors. `mwld.py` removes GNU-only metadata
@@ -1585,8 +1587,10 @@ Remaining work:
 
 MWLD 2.4 is not established as the original linker version. `_gp`, overlay headers,
 initializer table starts, and the empty exception table are layout-derived. The
-initializer table contents and `linker_data` remain assembly. Keep unknown
-references fatal and check every image byte.
+main initializer table and `linker_data` remain assembly. GCMN's table uses
+compiler-owned `.ctor` entries, with its start and end derived from the first
+and last selected entries; layout padding supplies the trailing zero words.
+Keep unknown references fatal and check every image byte.
 
 The six `sdk/_sceSDC` cache functions use EE GCC 2.9. Small inline wrappers
 express cache operations, `sync`, and CP0 tag reads; the index loops and
