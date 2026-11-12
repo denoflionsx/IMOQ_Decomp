@@ -137,43 +137,6 @@ class ccClump;
 class ccCoord;
 class ccParticleGenerator;
 
-class ccBossBlur {
-public:
-    /* 0x00 */ ccLayer* m_defLayer;
-    /* 0x04 */ ccLayer* m_setLayer;
-    /* 0x08 */ ccBufferSampling* m_bs;
-    /* 0x0C */ float m_scale;
-    /* 0x10 */ float m_endScale;
-    /* 0x14 */ float m_rot;
-    /* 0x18 */ float m_endRot;
-    /* 0x1C */ unsigned int m_abgr;
-    /* 0x20 */ unsigned int m_endAbgr;
-    /* 0x24 */ int m_enabled;
-    /* 0x28 */ int m_exit;
-    /* 0x2C */ void (*m_func)(float*, float*, unsigned int*);
-
-    void Enable()
-    {
-        m_enabled = 1;
-        m_exit = 0;
-    }
-    void Disable()
-    {
-        m_enabled = 0;
-        m_endScale = m_scale;
-        m_endRot = m_rot;
-        m_endAbgr = m_abgr;
-    }
-    void SetAbgr(unsigned int abgr)
-    {
-        m_abgr = abgr;
-    }
-    void SetScale(float scale)
-    {
-        m_scale = scale;
-    }
-}; /* size 0x30 */
-
 class ccBossEffCinemaFade;
 
 class ccBossEffManager {
@@ -183,12 +146,6 @@ public:
 };
 
 extern ccBossEffManager* _g_bossEffManager;
-
-// Full-screen lightning flash
-static inline void ThunderFlash(int t, int c)
-{
-    scFadeDef->EntryFlash(t, c, 0.0f, 0.0f, 512.0f, 384.0f);
-}
 
 static inline int CheckFadeOf(int id)
 {
@@ -2853,7 +2810,7 @@ static inline ccChar* LeaderOf(ccParty* p)
     return p->memberChar[0];
 }
 
-// Full-screen flash from (x, y)
+// FAKEMATCH: EntryFlash's default rectangle, zero first
 static inline void FullFlash(int t, int c, float x, float y)
 {
     scFadeDef->EntryFlash(t, c, x, y, 512.0f, 384.0f);
@@ -3110,94 +3067,94 @@ void ccBossKyvia04::ThunderDmg()
     switch (ThunderType) {
     case 0:
         if (actCount == 10) {
-            ThunderFlash(10, 0x50FFFFFF);
+            scFadeDef->EntryFlash(10, 0x50FFFFFF);
             ccBossSkillDamage(CORE_THIS, pos, 0x31);
         }
 
         if (actCount == 25) {
-            ThunderFlash(10, 0x60FFFFFF);
+            scFadeDef->EntryFlash(10, 0x60FFFFFF);
             ccBossSkillDamage(CORE_THIS, pos, 0x31);
         }
 
         if (actCount == 30) {
-            ThunderFlash(15, 0x30FFFFFF);
+            scFadeDef->EntryFlash(15, 0x30FFFFFF);
             ccBossSkillDamage(CORE_THIS, pos, 0x31);
         }
 
         if (actCount == 50) {
-            ThunderFlash(10, 0x50FFFFFF);
+            scFadeDef->EntryFlash(10, 0x50FFFFFF);
             ccBossSkillDamage(CORE_THIS, pos, 0x31);
         }
 
         if (actCount == 78) {
-            ThunderFlash(5, 0x60FFFFFF);
+            scFadeDef->EntryFlash(5, 0x60FFFFFF);
             ccBossSkillDamage(CORE_THIS, pos, 0x31);
         }
 
         if (actCount == ThunderTime) {
-            ThunderFlash(10, 0x08FFFFFF);
+            scFadeDef->EntryFlash(10, 0x08FFFFFF);
             ccBossSkillDamage(CORE_THIS, pos, 0x31);
         }
         break;
     case 1:
         if (actCount == 5) {
-            ThunderFlash(10, 0x50FFFFFF);
+            scFadeDef->EntryFlash(10, 0x50FFFFFF);
             ccBossSkillDamage(CORE_THIS, pos, 0x31);
         }
 
         if (actCount == 20) {
-            ThunderFlash(10, 0x60FFFFFF);
+            scFadeDef->EntryFlash(10, 0x60FFFFFF);
             ccBossSkillDamage(CORE_THIS, pos, 0x31);
         }
 
         if (actCount == 40) {
-            ThunderFlash(15, 0x30FFFFFF);
+            scFadeDef->EntryFlash(15, 0x30FFFFFF);
             ccBossSkillDamage(CORE_THIS, pos, 0x31);
         }
 
         if (actCount == 55) {
-            ThunderFlash(10, 0x50FFFFFF);
+            scFadeDef->EntryFlash(10, 0x50FFFFFF);
             ccBossSkillDamage(CORE_THIS, pos, 0x31);
         }
 
         if (actCount == 80) {
-            ThunderFlash(5, 0x60FFFFFF);
+            scFadeDef->EntryFlash(5, 0x60FFFFFF);
             ccBossSkillDamage(CORE_THIS, pos, 0x32);
         }
 
         if (actCount == ThunderTime) {
-            ThunderFlash(10, 0x08FFFFFF);
+            scFadeDef->EntryFlash(10, 0x08FFFFFF);
             ccBossSkillDamage(CORE_THIS, pos, 0x32);
         }
         break;
     case 2:
         if (actCount == 25) {
-            ThunderFlash(10, 0x50FFFFFF);
+            scFadeDef->EntryFlash(10, 0x50FFFFFF);
             ccBossSkillDamage(CORE_THIS, pos, 0x31);
         }
 
         if (actCount == 50) {
-            ThunderFlash(10, 0x60FFFFFF);
+            scFadeDef->EntryFlash(10, 0x60FFFFFF);
             ccBossSkillDamage(CORE_THIS, pos, 0x31);
         }
 
         if (actCount == 75) {
-            ThunderFlash(15, 0x30FFFFFF);
+            scFadeDef->EntryFlash(15, 0x30FFFFFF);
             ccBossSkillDamage(CORE_THIS, pos, 0x32);
         }
 
         if (actCount == 80) {
-            ThunderFlash(10, 0x50FFFFFF);
+            scFadeDef->EntryFlash(10, 0x50FFFFFF);
             ccBossSkillDamage(CORE_THIS, pos, 0x32);
         }
 
         if (actCount == 90) {
-            ThunderFlash(5, 0x60FFFFFF);
+            scFadeDef->EntryFlash(5, 0x60FFFFFF);
             ccBossSkillDamage(CORE_THIS, pos, 0x32);
         }
 
         if (actCount == ThunderTime) {
-            ThunderFlash(10, 0x08FFFFFF);
+            scFadeDef->EntryFlash(10, 0x08FFFFFF);
             ccBossSkillDamage(CORE_THIS, pos, 0x32);
         }
         break;
@@ -3208,24 +3165,24 @@ unsigned char ccBossKyvia04::ThunderSound()
 {
     actCount++;
     if (actCount == 10) {
-        ThunderFlash(10, 0x50FFFFFF);
+        scFadeDef->EntryFlash(10, 0x50FFFFFF);
         ccSeOn3D(0x29, DiscPos);
     }
 
     if (actCount == 25) {
-        ThunderFlash(2, 0x60FFFFFF);
+        scFadeDef->EntryFlash(2, 0x60FFFFFF);
     }
 
     if (actCount == 30) {
-        ThunderFlash(10, 0x30FFFFFF);
+        scFadeDef->EntryFlash(10, 0x30FFFFFF);
     }
 
     if (actCount == 50) {
-        ThunderFlash(6, 0x50FFFFFF);
+        scFadeDef->EntryFlash(6, 0x50FFFFFF);
     }
 
     if (actCount == 80) {
-        ThunderFlash(5, 0x60FFFFFF);
+        scFadeDef->EntryFlash(5, 0x60FFFFFF);
         actCount = 0;
         return 1;
     }

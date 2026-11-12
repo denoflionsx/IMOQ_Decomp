@@ -14,12 +14,6 @@
 #include "source/mother.h"
 
 // Mirrors the frame buffer
-class ccBufferReverce {
-public:
-    ccBufferReverce();
-    void Init();
-    void MakePacket();
-}; /* size 0x1 */
 
 // Horizontal wave, one offset per line band
 

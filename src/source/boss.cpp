@@ -46,11 +46,6 @@ extern int compulsionGameOver;
 extern ccChar* cmndPcRoot;
 ccChar* ccSearchNearPerson(ccChar* ch, int type, int n, float radius);
 
-class ccBossBlur {  // size 0x30
-public:
-    /* 0x00 */ char unk_00[0x30]; // Layout in boss01.cpp
-};
-
 class ccBossEffCinemaFade;
 
 class ccBossEffManager {  // size 0x1038
@@ -1498,7 +1493,7 @@ void ccBoss::EndStageEffect(int& id, int rgba, int t)
             scStageFade->DeleteFade(id);
             if (t > 0) {
                 bStageEffFlag = 0;
-                scStageFade->EntryFlash(t, rgba, 0.0f, 0.0f, 512.0f, 384.0f);
+                scStageFade->EntryFlash(t, rgba);
             }
 
             id = -1;

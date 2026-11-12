@@ -1,3 +1,6 @@
+#include "system/sysmem.h"
+#include "system/system.h"
+
 extern "C" {
 void mwInit(void);
 int GetThreadId(void);
@@ -8,16 +11,6 @@ int SleepThread(void);
 struct ccTscb {
     int unk0;
     short tid;
-};
-
-class ccHeap {
-public:
-    static void InitFirst();
-};
-
-class ccSystem {
-public:
-    void Ctrl();
 };
 
 void ccCdInit();

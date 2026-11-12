@@ -3,8 +3,6 @@
 #define CCCLUMP_STREAM_CTOR
 #define CCEFF_STREAM_CONSTRUCTOR
 #define CCOBJ_STREAM_CTOR
-#define CCSCFADE_FLASH2_DEFAULTS
-#define CCSCFADE_DEFAULT_HEIGHT
 
 #include "include_asm.h"
 #include "math.h"
@@ -131,54 +129,6 @@ public:
     void Clear();
 }; /* size 0x60 */
 typedef char check_size_ccBossEffCinemaFade[sizeof(ccBossEffCinemaFade) == 0x60 ? 1 : -1];
-
-class ccBossBlur {
-public:
-    /* 0x00 */ ccLayer* m_defLayer;
-    /* 0x04 */ ccLayer* m_setLayer;
-    /* 0x08 */ ccBufferSampling* m_bs;
-    /* 0x0C */ float m_scale;
-    /* 0x10 */ float m_endScale;
-    /* 0x14 */ float m_rot;
-    /* 0x18 */ float m_endRot;
-    /* 0x1C */ unsigned int m_abgr;
-    /* 0x20 */ unsigned int m_endAbgr;
-    /* 0x24 */ int m_enabled;
-    /* 0x28 */ int m_exit;
-    /* 0x2C */ void (*m_func)(float*, float*, unsigned int*);
-
-    ccBossBlur()
-    {
-        m_defLayer = new ccLayer;
-        m_defLayer->Init(200, sysLayer.view);
-        SetLayer(m_defLayer);
-        m_bs = new ccBufferSampling;
-        m_scale = 1.01f;
-        m_rot = 0.0f;
-        m_abgr = 0x40808080;
-        m_func = 0;
-        m_enabled = 0;
-        m_endScale = m_scale;
-        m_endRot = m_rot;
-        m_endAbgr = m_abgr;
-    }
-    void SetLayer(ccLayer* l)
-    {
-        if (!l) {
-            m_setLayer = m_defLayer;
-        }
-        else {
-            m_setLayer = l;
-        }
-    }
-    ~ccBossBlur()
-    {
-        delete m_defLayer;
-        delete m_bs;
-    }
-    void Main();
-}; /* size 0x30 */
-typedef char check_size_ccBossBlur[sizeof(ccBossBlur) == 0x30 ? 1 : -1];
 
 class ccBossEffManager {
 public:
@@ -3916,7 +3866,7 @@ void ccBossEffMagicalBall::Draw()
                 SetBlurColor(blur, ABGR);
             }
 
-            scFadeDef->EntryFlash(5, 0x50FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            scFadeDef->EntryFlash(5, 0x50FFFFFF);
             gp = new ccParticleGenerator(&MissileSmokeGenerator[15], &MissileSmokeForceField[15], &MissileSmokeForceField[22], 0, 0);
             sceVu0CopyVector(gp->pos, Pos);
             gp->distSW = 0;
@@ -4538,7 +4488,6 @@ ccBossEffCinemaFade::ccBossEffCinemaFade(CinemaDataSet* Data)
     m_drawNameFlag = 0;
     m_cinemaName = 0;
 }
-
 
 void ccBossEffCinemaFade::SetupSkillName(CINEMASKILLNAME_T* c)
 {
@@ -6781,17 +6730,12 @@ void ccBossEffStarDustFlash::_Concentrate(STAR_T* star)
     m_eScale += 200.0f / m_tblNum;
 }
 
-inline void FlashScreen(int time, int color)
-{
-    scFadeDef->EntryFlash(time, color, 0.0f, 0.0f, 512.0f);
-}
-
 void ccBossEffStarDustFlash::_Birst()
 {
     ccEff* eff;
 
     if (m_actCount++ == 15) {
-        FlashScreen(15, 0x80E0FFFF);
+        scFadeDef->EntryFlash(15, 0x80E0FFFF);
         m_actProccess++;
     }
 
@@ -8265,7 +8209,7 @@ void ccBossEffLaserRain::Draw()
                 cmpHead->Draw();
             }
 
-            if (coAllHit) {
+            if (coAllHit != 0) {
                 tbl->status = 3;
             }
             else {
@@ -8280,7 +8224,7 @@ void ccBossEffLaserRain::Draw()
         }
 
         if (count == 60) {
-            scFadeDef->EntryFlash2(60, 30, 0x80E0FFFF);
+            scFadeDef->EntryFlash2(60, 30, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
         }
     }
     else if (laserAllHit) {

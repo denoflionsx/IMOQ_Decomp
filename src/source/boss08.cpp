@@ -28,6 +28,7 @@
 #include "system/libhit.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "source/areab0.h"
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
@@ -40,11 +41,6 @@ inline void CopyDircOf(float* d, ccChar* c)
 {
     sceVu0CopyVector(d, c->dirc);
 }
-
-class EVENTAREAB0 : public EVENTAREA {
-public:
-    void SwitchLayer();
-};
 
 class ccParticleGeneratorParam;
 
@@ -415,7 +411,7 @@ void ccThBoss08(ccTscb* tscb)
     } while (!bs->CheckExit());
     SetForbid(0, ccMenu);
     SetForbidChatExcept(0, ccMenu);
-    scFadeDef->EntryFlash(30, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+    scFadeDef->EntryFlash(30, 0x80E0FFFF);
     delete bs;
     ccThBoss08b_Main(tscb);
     SetForbid(0, ccMenu);

@@ -28,6 +28,7 @@
 #include "system/syslayer_ctor.h"
 #include "system/sysview.h"
 #include "system/thread.h"
+#include "source/areab0.h"
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
@@ -41,28 +42,6 @@ inline void CopyDircOf(float* d, ccChar* c)
     sceVu0CopyVector(d, c->dirc);
 }
 
-class ccBossBlur {
-public:
-    /* 0x00 */ ccLayer* m_defLayer;
-    /* 0x04 */ ccLayer* m_setLayer;
-    /* 0x08 */ ccBufferSampling* m_bs;
-    /* 0x0C */ float m_scale;
-    /* 0x10 */ float m_endScale;
-    /* 0x14 */ float m_rot;
-    /* 0x18 */ float m_endRot;
-    /* 0x1C */ unsigned int m_abgr;
-    /* 0x20 */ unsigned int m_endAbgr;
-    /* 0x24 */ int m_enabled;
-    /* 0x28 */ int m_exit;
-    /* 0x2C */ void (*m_func)(float*, float*, unsigned int*);
-
-    void Enable()
-    {
-        m_enabled = 1;
-        m_exit = 0;
-    }
-}; /* size 0x30 */
-
 inline void SetBlurFunc(ccBossBlur* b, void (*f)(float*, float*, unsigned int*))
 {
     b->m_func = f;
@@ -74,17 +53,6 @@ class ccBossEffManager {
 public:
     void OnCinemaMode(int mode);
     void OffCinemaMode();
-};
-
-class ccBufferReverce {
-public:
-    ccBufferReverce();
-    void MakePacket();
-}; /* size 0x1 */
-
-class EVENTAREAB0 : public EVENTAREA {
-public:
-    void SwitchLayer();
 };
 
 class ccAnimateObject {
@@ -785,7 +753,7 @@ void ccBoss01::OnThinkEpitaphWave()
         }
         else if (frameNow >= 29) {
             if (frameNow == 29) {
-                scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+                scFadeDef->EntryFlash(15, 0x80E0FFFF);
                 ccBossEffWaveShockCreate(pos, dirc, 1.0f);
             }
 
@@ -1218,7 +1186,7 @@ void ccBoss01::OnWaveAtk()
             m_anmw->SetAnm((ccAnmChunk*)ccscEff->GetChunkAdrsF("ANM_xx11wave", 0), 0);
             actCount = 0;
             actProccess++;
-            scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            scFadeDef->EntryFlash(15, 0x80E0FFFF);
             ccBossEffWaveShockCreate(pos, dirc, 1.0f);
         }
 

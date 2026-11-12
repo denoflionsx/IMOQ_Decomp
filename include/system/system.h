@@ -276,4 +276,7 @@ inline void* ccSpadAlloc(int size)
     return p;
 }
 
+// Keep last: ccScFade's default arguments take their evaluation order from the body above.
+#include "system/fade.h"
+
 #endif

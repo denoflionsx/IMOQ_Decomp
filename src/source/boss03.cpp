@@ -1,7 +1,6 @@
 #define CCCHAR_BOSS_PARAM
 #define CCCHAR_ENEMY_PARAM
 #define CCOBJ_CHUNK_CTOR
-#define CCSCFADE_FLASH2_DEFAULTS
 #define ENTRYAFTERIMAGE_T_CTOR
 
 #include "include_asm.h"
@@ -111,36 +110,6 @@ inline void CopyDircOf(float* d, ccChar* c)
 {
     sceVu0CopyVector(d, c->dirc);
 }
-
-class ccBossBlur {
-public:
-    /* 0x00 */ ccLayer* m_defLayer;
-    /* 0x04 */ ccLayer* m_setLayer;
-    /* 0x08 */ ccBufferSampling* m_bs;
-    /* 0x0C */ float m_scale;
-    /* 0x10 */ float m_endScale;
-    /* 0x14 */ float m_rot;
-    /* 0x18 */ float m_endRot;
-    /* 0x1C */ unsigned int m_abgr;
-    /* 0x20 */ unsigned int m_endAbgr;
-    /* 0x24 */ int m_enabled;
-    /* 0x28 */ int m_exit;
-    /* 0x2C */ void (*m_func)(float*, float*, unsigned int*);
-
-    void Enable()
-    {
-        m_enabled = 1;
-        m_exit = 0;
-    }
-    void SetAbgr(unsigned int abgr)
-    {
-        m_abgr = abgr;
-    }
-    void SetScale(float scale)
-    {
-        m_scale = scale;
-    }
-}; /* size 0x30 */
 
 class ccAnimateObject {
 public:
@@ -479,16 +448,6 @@ static inline void SetFrameTransparency(ccCoord* c, float t)
     else {
         c->worldtp = t;
     }
-}
-
-// Full-screen flash
-static inline void WaveFlash()
-{
-    float x;
-    float y;
-
-    x = y = 0.0f;
-    scFadeDef->EntryFlash(15, 0x80E0FFFF, x, y, 512.0f, 384.0f);
 }
 
 static inline void WaveSpdDown(ccBoss03* b)
@@ -1670,7 +1629,7 @@ void ccBoss03::OnThinkEpitaphWave()
         if (actCount >= 35) {
             if (actCount == 36) {
                 ccBossEffWaveShockCreate(pos, dirc, 1.0f);
-                WaveFlash();
+                scFadeDef->EntryFlash(15, 0x80E0FFFF);
             }
 
             aws = m_anmw->AnimateForward();
@@ -1996,7 +1955,7 @@ void ccBoss03::OnThinkWave()
             m_anmw->SetAnm(ccscEff, "ANM_xx11wave", 0);
             actCount = 0;
             ++actProccess;
-            WaveFlash();
+            scFadeDef->EntryFlash(15, 0x80E0FFFF);
             ccBossEffWaveShockCreate(pos, dirc, 1.0f);
         }
         break;
@@ -2309,7 +2268,7 @@ void ccBoss03::OnThinkRise()
     default:
         actCount++;
         if (actProccess == 2 && actCount >= 5) {
-            scFadeDef->EntryFlash2(60, 60, 0x80E0FFFF);
+            scFadeDef->EntryFlash2(60, 60, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
             actProccess++;
         }
 

@@ -24,11 +24,4 @@ public:
 }; /* size 0x2b0 */
 typedef char check_size_EVENTAREA01[sizeof(EVENTAREA01) == 0x2b0 ? 1 : -1];
 
-class LIGHT_INFO {
-public:
-    /* 0x00 */ int type;
-    /* 0x04 */ char* lightName;
-}; /* size 0x8 */
-typedef char check_size_LIGHT_INFO[sizeof(LIGHT_INFO) == 0x8 ? 1 : -1];
-
 #endif

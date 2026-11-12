@@ -17,12 +17,6 @@
 
 #include "source/areabk0.h"
 
-class LIGHT_INFO {
-public:
-    /* 0x00 */ int type;
-    /* 0x04 */ char* lightName;
-}; /* size 0x8 */
-
 inline void* GetSubst(ccAnm* anm, char* name)
 {
     return anm->GetSubstAdrsF(name, 0);

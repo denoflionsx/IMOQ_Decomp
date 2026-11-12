@@ -278,7 +278,7 @@ void ccGameOverNoise::StretchTV_Y()
         FadeLayer(SF1) = &sysLayer;
         typedef int zzT0_0;
         typedef int zzT0_1;
-        SF1->EntryFlash(6, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+        SF1->EntryFlash(6, 0x80FFFFFF);
         FlashSW = 0;
     }
 

@@ -21,6 +21,7 @@
 #include "source/spcchar.h"
 #include "system/libcc3d.h"
 #include "system/libccs2.h"
+#include "source/spc.h"
 
 class ccItemParam;
 
@@ -77,16 +78,6 @@ extern ccSPC ccSpcManager;
 extern int gateHackingOutID;
 
 // Partial; see spc.cpp
-class STPOS {
-public:
-    /* 0x00 */ float type;
-    /* 0x04 */ float xp;
-    /* 0x08 */ float yp;
-    /* 0x0C */ float zp;
-    /* 0x10 */ float rot_z;
-    /* 0x20 */ sceVu0FVECTOR pos;
-    /* 0x30 */ sceVu0FVECTOR dirc;
-}; /* size 0x40 */
 
 extern STPOS StartPos[5];
 

@@ -10,16 +10,7 @@
 #include "system/syslayer.h"
 #include "system/sysview.h"
 #include "system/system.h"
-
-class ccBossParam {
-public:
-    /* 0x00 */ ccCharParamElement real;
-    /* 0x20 */ ccCharParamElement temp;
-    /* 0x40 */ ccCharParamElement time;
-    /* 0x60 */ signed short PP;
-    /* 0x62 */ signed short PPcount;
-    /* 0x64 */ signed short PPrestore;
-}; /* size 0x66 */
+#include "source/boss.h"
 
 ccUprollStr::ccUprollStr()
 {

@@ -18,12 +18,6 @@
 
 #include "source/areab0.h"
 
-class LIGHT_INFO {
-public:
-    /* 0x00 */ int type;
-    /* 0x04 */ char* lightName;
-}; /* size 0x8 */
-
 STATIC_MODEL_INFO EA_MODELTABLEB0[9] = {
     { 1, "MDL_se1_5fl0", 0, 0, 100000.0f },
     { 1, "MDL_se1_5fl1", 0, 0, 100000.0f },

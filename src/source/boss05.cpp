@@ -30,12 +30,11 @@
 #include "system/libccs2.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "source/areab0.h"
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
 static const float sSlowdownRate = 5.0f;
-static const float sScreenWidth = 512.0f;
-static const float sScreenHeight = 384.0f;
 static const float sAreaSize = 3000.0f;
 
 inline void CopyPosOf(float* d, ccChar* c)
@@ -161,11 +160,6 @@ public:
     unsigned char pauseSW : 1;
     unsigned char endFlag : 1;
 }; /* size 0xc0 */
-
-class EVENTAREAB0 : public EVENTAREA {
-public:
-    void SwitchLayer();
-};
 
 class ccAnimateObject {
 public:
@@ -1447,7 +1441,7 @@ void ccBoss05::OnThinkTalk()
     case 1:
         if (ccMenu->CheckMenuType() == -1) {
             ccBossSkillDamage(m_brotherM, targetChar, 20);
-            scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, sScreenWidth, sScreenHeight);
+            scFadeDef->EntryFlash(15, 0x80E0FFFF);
             UnlockPlayer();
             m_brotherP->EntryCmndTarget();
             m_brotherM->EntryCmndTarget();
@@ -1504,7 +1498,7 @@ void ccBoss05::OnThinkWave()
         }
 
         if (cnt == 115) {
-            scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, sScreenWidth, sScreenHeight);
+            scFadeDef->EntryFlash(15, 0x80E0FFFF);
             sceVu0CopyVector(bpos0, m_brotherP->pos);
             sceVu0CopyVector(bpos1, m_brotherM->pos);
             CopyBrotherDirc(bdirc0, m_brotherP);
@@ -1616,7 +1610,7 @@ void ccBoss05::OnThinkEpitaphWave()
         }
 
         if (cnt == 115) {
-            scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, sScreenWidth, 384.0f);
+            scFadeDef->EntryFlash(15, 0x80E0FFFF);
             sceVu0CopyVector(bpos0, m_brotherP->pos);
             sceVu0CopyVector(bpos1, m_brotherM->pos);
             CopyBrotherDirc(bdirc0, m_brotherP);

@@ -3,14 +3,92 @@
 
 #include "source/common.h"
 #include "system/libccs2.h"
+#include "system/syslayer.h"
+#include "system/syslayer_ctor.h"
 
 class ccBossAfterImageManager;
-class ccBossBlur;
 class ccBossCam;
 class ccClump;
 class ccIBossEff;
 class ccLayer;
 class ccScFade;
+
+class ccBossBlur {
+public:
+    /* 0x00 */ ccLayer* m_defLayer;
+    /* 0x04 */ ccLayer* m_setLayer;
+    /* 0x08 */ ccBufferSampling* m_bs;
+    /* 0x0C */ float m_scale;
+    /* 0x10 */ float m_endScale;
+    /* 0x14 */ float m_rot;
+    /* 0x18 */ float m_endRot;
+    /* 0x1C */ unsigned int m_abgr;
+    /* 0x20 */ unsigned int m_endAbgr;
+    /* 0x24 */ int m_enabled;
+    /* 0x28 */ int m_exit;
+    /* 0x2C */ void (*m_func)(float*, float*, unsigned int*);
+
+    ccBossBlur()
+    {
+        m_defLayer = new ccLayer;
+        m_defLayer->Init(200, sysLayer.view);
+        SetLayer(m_defLayer);
+        m_bs = new ccBufferSampling;
+        m_scale = 1.01f;
+        m_rot = 0.0f;
+        m_abgr = 0x40808080;
+        m_func = 0;
+        m_enabled = 0;
+        m_endScale = m_scale;
+        m_endRot = m_rot;
+        m_endAbgr = m_abgr;
+    }
+    void SetLayer(ccLayer* l)
+    {
+        if (!l) {
+            m_setLayer = m_defLayer;
+        }
+        else {
+            m_setLayer = l;
+        }
+    }
+    ~ccBossBlur()
+    {
+        delete m_defLayer;
+        delete m_bs;
+    }
+    void Main();
+    void Enable()
+    {
+        m_enabled = 1;
+        m_exit = 0;
+    }
+    // Fades out from the current parameters
+    void Disable()
+    {
+        m_enabled = 0;
+        m_endScale = m_scale;
+        m_endRot = m_rot;
+        m_endAbgr = m_abgr;
+    }
+    void SetFunc(void (*func)(float*, float*, unsigned int*))
+    {
+        m_func = func;
+    }
+    void SetAbgr(unsigned int abgr)
+    {
+        m_abgr = abgr;
+    }
+    void SetScale(float scale)
+    {
+        m_scale = scale;
+    }
+    void SetRot(float rot)
+    {
+        m_rot = rot;
+    }
+}; /* size 0x30 */
+typedef char check_size_ccBossBlur[sizeof(ccBossBlur) == 0x30 ? 1 : -1];
 
 // Stores vf0: (0, 0, 0, 1)
 inline void ClearVector(float* v)

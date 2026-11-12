@@ -65,4 +65,11 @@ public:
 }; /* size 0x40 */
 typedef char check_size_STATICOBJECT[sizeof(STATICOBJECT) == 0x40 ? 1 : -1];
 
+class LIGHT_INFO {
+public:
+    /* 0x00 */ int type;
+    /* 0x04 */ char* lightName;
+}; /* size 0x8 */
+typedef char check_size_LIGHT_INFO[sizeof(LIGHT_INFO) == 0x8 ? 1 : -1];
+
 #endif

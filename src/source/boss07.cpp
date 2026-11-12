@@ -1,4 +1,3 @@
-#define CCSCFADE_DEFAULT_HEIGHT
 #define CCCHAR_BOSS_PARAM
 
 #include "include_asm.h"
@@ -25,6 +24,7 @@
 #include "system/libccs.h"
 #include "system/libccs2.h"
 #include "system/thread.h"
+#include "source/areab0.h"
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
@@ -37,28 +37,6 @@ inline void CopyDircOf(float* d, ccChar* c)
 {
     sceVu0CopyVector(d, c->dirc);
 }
-
-class ccBossBlur {
-public:
-    /* 0x00 */ ccLayer* m_defLayer;
-    /* 0x04 */ ccLayer* m_setLayer;
-    /* 0x08 */ ccBufferSampling* m_bs;
-    /* 0x0C */ float m_scale;
-    /* 0x10 */ float m_endScale;
-    /* 0x14 */ float m_rot;
-    /* 0x18 */ float m_endRot;
-    /* 0x1C */ unsigned int m_abgr;
-    /* 0x20 */ unsigned int m_endAbgr;
-    /* 0x24 */ int m_enabled;
-    /* 0x28 */ int m_exit;
-    /* 0x2C */ void (*m_func)(float*, float*, unsigned int*);
-
-    void Enable()
-    {
-        m_enabled = 1;
-        m_exit = 0;
-    }
-}; /* size 0x30 */
 
 inline void SetBlurFunc(ccBossBlur* b, void (*f)(float*, float*, unsigned int*))
 {
@@ -90,11 +68,6 @@ inline void SetPP(ccBossParam* p, short pp)
 {
     p->PP = pp;
 }
-
-class EVENTAREAB0 : public EVENTAREA {
-public:
-    void SwitchLayer();
-};
 
 class ccBoss07 : public ccBoss {
 public:
@@ -199,11 +172,6 @@ static int boss07EpitaphActTbl[22] = {
 };
 
 ccBoss07* ccBoss07::cmn_thisPtr;
-
-static inline void FullScreenFlash(int time, int color)
-{
-    scFadeDef->EntryFlash(time, color, 0.0f, 0.0f, 512.0f);
-}
 
 static void ccThBoss07Delete(void* bs)
 {
@@ -1414,7 +1382,7 @@ void ccBoss07::OnThinkEpitaphWave()
         if (actCount++ >= 29) {
             if (actCount == 30) {
                 ccBossEffWaveShockCreate(pos, dirc, 1.0f);
-                FullScreenFlash(15, 0x80E0FFFF);
+                scFadeDef->EntryFlash(15, 0x80E0FFFF);
             }
             else if (actCount == 45) {
                 ccBossSkillDamage(this, pos, 23);

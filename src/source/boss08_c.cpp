@@ -157,51 +157,6 @@ extern int compulsionGameOver;
 void ccEntryCmnd(ccChar* cmnd);
 void ccItemSkillCompel(ccChar* cp, ccChar* tp, int id, int anm);
 
-class ccBossBlur {
-public:
-    /* 0x00 */ ccLayer* m_defLayer;
-    /* 0x04 */ ccLayer* m_setLayer;
-    /* 0x08 */ ccBufferSampling* m_bs;
-    /* 0x0C */ float m_scale;
-    /* 0x10 */ float m_endScale;
-    /* 0x14 */ float m_rot;
-    /* 0x18 */ float m_endRot;
-    /* 0x1C */ unsigned int m_abgr;
-    /* 0x20 */ unsigned int m_endAbgr;
-    /* 0x24 */ int m_enabled;
-    /* 0x28 */ int m_exit;
-    /* 0x2C */ void (*m_func)(float*, float*, unsigned int*);
-
-    void Hold()
-    {
-        m_enabled = 0;
-        m_endScale = m_scale;
-        m_endRot = m_rot;
-        m_endAbgr = m_abgr;
-    }
-
-    void SetFunc(void (*func)(float*, float*, unsigned int*))
-    {
-        m_func = func;
-    }
-
-    void SetAbgr(unsigned int abgr)
-    {
-        m_abgr = abgr;
-    }
-
-    void SetScale(float scale)
-    {
-        m_scale = scale;
-    }
-
-    void Resume()
-    {
-        m_enabled = 1;
-        m_exit = 0;
-    }
-}; /* size 0x30 */
-
 class ccBossEffManager {
 public:
     int IsEnabledEffect(ccIBossEff* eff);
@@ -422,7 +377,7 @@ ccBoss08_c::ccBoss08_c()
     cmn_thisPtr = this;
     InitBossCamera(450.0f, 1000.0f);
     bossCam->Xrot = atan2f(350.0f, 1000.0f);
-    bossBlur->Resume();
+    bossBlur->Enable();
     bossBlur->SetAbgr(0x48808080);
     bossBlur->SetScale(1.01f);
     eye = m_killerEyeTbl;
@@ -867,7 +822,7 @@ void ccBoss08_c::OnThinkWave()
     case 1:
         if (anm->frameNow >= 70) {
             if (anm->frameNow == 70) {
-                scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+                scFadeDef->EntryFlash(15, 0x80E0FFFF);
                 ccBossEffWaveShockCreate(pos, dirc, 1.0f);
             }
             else if (anm->frameNow == 85) {
@@ -1106,7 +1061,7 @@ void ccBoss08_c::OnThinkTeraLaser()
             }
 
             m_bossEff = ccBossEffLaserRainCreate2(targetPos, 500.0f, posTbl, 16);
-            bossBlur->Resume();
+            bossBlur->Enable();
             bossBlur->SetScale(1.05f);
             ZERO_VECTOR(m_camSpeed);
             m_camSpeed[2] = 500.0f;
@@ -1134,7 +1089,7 @@ void ccBoss08_c::OnThinkTeraLaser()
             m_camSpeed[2] -= 10.0f;
             if (m_camSpeed[2] < 50.0f) {
                 m_camSpeed[2] = 0.0f;
-                bossBlur->Hold();
+                bossBlur->Disable();
                 sceVu0CopyVector(cpP, bossCam->CamPos);
                 sceVu0CopyVector(vpP, bossCam->CamView);
                 ccTransPosW2P(cpP, cpP);
@@ -1347,6 +1302,8 @@ void ccBoss08_c::OnThinkWander()
 
     dirc[2] = moveDirc;
 }
+
+// FAKEMATCH: EntryFlash's default rectangle, zero first
 static inline void FlashRows(int time, unsigned int color, float y, float h)
 {
     scFadeDef->EntryFlash(time, color, 0.0f, y, 512.0f, h);

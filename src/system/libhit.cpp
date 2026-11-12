@@ -1,6 +1,7 @@
 #include "cchalt.h"
 #include "math.h"
 #include "source/common.h"
+#include "system/libccs2.h"
 #include "system/libhit.h"
 #include "system/system.h"
 
@@ -20,27 +21,6 @@ public:
     /* 0x50 */ sceVu0FVECTOR dv;
 }; /* size 0x60 */
 typedef char check_size_HIT_LINE[sizeof(HIT_LINE) == 0x60 ? 1 : -1];
-
-class HIT_POLYGON {
-public:
-    /* 0x00 */ float xmin;
-    /* 0x04 */ float ymin;
-    /* 0x08 */ float zmin;
-    /* 0x0C */ unsigned int attlibute;
-    /* 0x10 */ float xmax;
-    /* 0x14 */ float ymax;
-    /* 0x18 */ float zmax;
-    /* 0x1C */ float d;
-    /* 0x20 */ sceVu0FVECTOR vp1;
-    /* 0x30 */ sceVu0FVECTOR vp2;
-    /* 0x40 */ sceVu0FVECTOR vp3;
-    /* 0x50 */ sceVu0FVECTOR nv;
-    /* 0x60 */ sceVu0FVECTOR dv1;
-    /* 0x70 */ sceVu0FVECTOR dv2;
-    /* 0x80 */ sceVu0FVECTOR dv3;
-    /* 0x90 */ sceVu0FVECTOR dvs;
-}; /* size 0xa0 */
-typedef char check_size_HIT_POLYGON[sizeof(HIT_POLYGON) == 0xa0 ? 1 : -1];
 
 class HIT_SPHERE {
 public:

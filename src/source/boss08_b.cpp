@@ -25,6 +25,7 @@
 #include "system/fade.h"
 #include "system/libccs2.h"
 #include "system/thread.h"
+#include "source/areab0.h"
 
 class ccBossEffCinemaFade;
 class ccDamUprStr;
@@ -35,46 +36,6 @@ class ccTscb;
 
 void ccBossEffWaveShockCreate(float* pos, float* dirc, float scale);
 void effRadiateSomething(float* pos, float* dirc, float scale, int a, int b);
-
-class EVENTAREAB0 : public EVENTAREA {
-public:
-    void SwitchLayer();
-};
-
-class ccBossBlur {
-public:
-    /* 0x00 */ ccLayer* m_defLayer;
-    /* 0x04 */ ccLayer* m_setLayer;
-    /* 0x08 */ ccBufferSampling* m_bs;
-    /* 0x0C */ float m_scale;
-    /* 0x10 */ float m_endScale;
-    /* 0x14 */ float m_rot;
-    /* 0x18 */ float m_endRot;
-    /* 0x1C */ unsigned int m_abgr;
-    /* 0x20 */ unsigned int m_endAbgr;
-    /* 0x24 */ int m_enabled;
-    /* 0x28 */ int m_exit;
-    /* 0x2C */ void (*m_func)(float*, float*, unsigned int*);
-
-    void Hold()
-    {
-        m_enabled = 0;
-        m_endScale = m_scale;
-        m_endRot = m_rot;
-        m_endAbgr = m_abgr;
-    }
-
-    void SetFunc(void (*func)(float*, float*, unsigned int*))
-    {
-        m_func = func;
-    }
-
-    void Resume()
-    {
-        m_enabled = 1;
-        m_exit = 0;
-    }
-}; /* size 0x30 */
 
 class ccBossEffManager {
 public:
@@ -339,7 +300,7 @@ ccBoss08_b::ccBoss08_b()
     InitAfterImage(anm, 30);
     InitStageEffect();
     InitBossCamera(200.0f, 1000.0f);
-    bossBlur->Resume();
+    bossBlur->Enable();
     _InitElement();
     m_bBarriar = 0;
     m_reserveSetupBarrier = 0;
@@ -1001,7 +962,7 @@ void ccBoss08_b::OnThinkWave()
     case 1:
         if (this->anm->frameNow >= 105) {
             if (this->anm->frameNow == 105) {
-                scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+                scFadeDef->EntryFlash(15, 0x80E0FFFF);
                 ccBossEffWaveShockCreate(this->pos, this->dirc, 1.0f);
             }
             else if (this->anm->frameNow == 110) {
@@ -1054,7 +1015,7 @@ void ccBoss08_b::OnThinkStarDust()
         LockPlayer(1);
         EraseCmndTarget();
         actProccess++;
-        _g_bossEffManager->m_blur.Hold();
+        _g_bossEffManager->m_blur.Disable();
         break;
     case 1:
         if (actCount++ == 15) {
@@ -1081,7 +1042,7 @@ void ccBoss08_b::OnThinkStarDust()
 
             EntryCmndTarget();
             UnlockPlayer();
-            _g_bossEffManager->m_blur.Resume();
+            _g_bossEffManager->m_blur.Enable();
             ChangeNextPattern();
         }
         break;

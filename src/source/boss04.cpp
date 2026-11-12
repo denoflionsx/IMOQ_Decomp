@@ -29,6 +29,7 @@
 #include "system/sysview.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "source/areab0.h"
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
@@ -46,37 +47,6 @@ inline void CopyDircOf(float* d, ccChar* c)
 {
     sceVu0CopyVector(d, c->dirc);
 }
-
-class ccBossBlur {
-public:
-    /* 0x00 */ ccLayer* m_defLayer;
-    /* 0x04 */ ccLayer* m_setLayer;
-    /* 0x08 */ ccBufferSampling* m_bs;
-    /* 0x0C */ float m_scale;
-    /* 0x10 */ float m_endScale;
-    /* 0x14 */ float m_rot;
-    /* 0x18 */ float m_endRot;
-    /* 0x1C */ unsigned int m_abgr;
-    /* 0x20 */ unsigned int m_endAbgr;
-    /* 0x24 */ int m_enabled;
-    /* 0x28 */ int m_exit;
-    /* 0x2C */ void (*m_func)(float*, float*, unsigned int*);
-
-    void Enable()
-    {
-        m_enabled = 1;
-        m_exit = 0;
-    }
-
-    // Fades out from the current parameters
-    void Disable()
-    {
-        m_enabled = 0;
-        m_endScale = m_scale;
-        m_endRot = m_rot;
-        m_endAbgr = m_abgr;
-    }
-}; /* size 0x30 */
 
 inline void SetBlurFunc(ccBossBlur* b, void (*f)(float*, float*, unsigned int*))
 {
@@ -108,11 +78,6 @@ inline void SetPP(ccBossParam* p, short pp)
 {
     p->PP = pp;
 }
-
-class EVENTAREAB0 : public EVENTAREA {
-public:
-    void SwitchLayer();
-};
 
 class PRED_TEXT {
 public:
@@ -164,12 +129,6 @@ public:
 typedef char check_size_PREDICTION_T[sizeof(PREDICTION_T) == 0x40 ? 1 : -1];
 
 // Mirrors the frame buffer
-class ccBufferReverce {
-public:
-    ccBufferReverce();
-    void Init();
-    void MakePacket();
-}; /* size 0x1 */
 
 class ccBoss04 : public ccBoss {
 public:
@@ -704,7 +663,7 @@ void ccBoss04::OnThinkWave()
             struct zzSw_3 {
                 int a;
             };
-            scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            scFadeDef->EntryFlash(15, 0x80E0FFFF);
         }
         else if (anm->frameNow == 59) {
             ccBossSkillDamage(this, pos, 13);
@@ -1759,7 +1718,7 @@ void ccBoss04::OnThinkEpitaphWave()
 
         if (anm->frameNow == 40) {
             ccBossEffWaveShockCreate(pos, dirc, 1.0f);
-            scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            scFadeDef->EntryFlash(15, 0x80E0FFFF);
         }
         else if (anm->frameNow == 55) {
             ccBossSkillDamage(this, pos, 13);

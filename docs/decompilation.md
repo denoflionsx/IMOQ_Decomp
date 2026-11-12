@@ -522,10 +522,9 @@ Introducing a local fixed-work pointer swaps the pointer and unity-constant
 registers. The direct expression matches retail and adds no caller local absent
 from its debug records.
 
-Dtmenu has no assembly fallbacks. Its closing fade uses `EntryFade`'s full-screen
-defaults: origin `(0, 0)` and size `(512, 448)`. Passing those values explicitly
-changes float setup order. The scoped declaration follows the existing
-flash-default header boundaries. Its constructor scopes the layer pointer,
+Dtmenu has no assembly fallbacks. Its two fades write the full-screen rectangle
+(origin `(0, 0)`, size `(512, 448)`); `FadeMenu`'s first case qualifies its members
+with `this->`, which puts the four literals on zero bytes. Its constructor scopes the layer pointer,
 origin, and horizontal frame values before `SetFrame`, and the vibration cursor
 assigns its x coordinate before the row coordinate is converted for the draw
 call. These locals preserve retail setup through the inline APIs.
@@ -675,9 +674,6 @@ The desktopMode notification predicates, active-camera selection, reset setter,
 and full-screen fade helper are inferred inline APIs; their names are ours.
 They preserve the expression temporaries and fixed fade bounds seen in callers.
 Flattening the fade helper changes float-argument scheduling.
-
-`EntryFlash()`'s default height is inferred. Opening playback uses it to preserve
-argument-copy order; its declaration is scoped to retain other TUs' compiler state.
 
 The mailer's `ResKanji()` accessor and stream/name `ccClump` constructor overload
 are inferred inline APIs. The accessor preserves the array-base temporary in
@@ -1081,16 +1077,53 @@ environment setting.
 
 Header visibility guards (`#ifdef` macros that hide declarations from some units, labeled
 `FAKEMATCH: visibility guard`): 50 were folded out together with every link object
-unchanged. Of the 35 left, two are fine alone but each changes one object next to the
+unchanged, and the four fade guards by declaring the default arguments once (below). Of
+the 31 left, two are fine alone but each changes one object next to the
 others (`CCCOORD_TRANSPARENCY`: enemyC, `CCEFF_STREAM_CONSTRUCTOR`: world); eleven change
 objects on their own, mostly gmcircle and the boss and enemy units (`CCSAVEDATA_ENEMY_KILL`
 changes 47 units and `CC_SYSTEM_INLINE_API` 81, the latter because it exposes inline
 bodies that other units call out of line); sixteen do not compile when forced on because
-other guards repeat or order their declarations; and six select real variants (the fade
-default arguments, `SYSFRAME_OUT_OF_LINE`, `LIBCC3D_IMPL`). Moving a guarded member to
+other guards repeat or order their declarations; and two select real variants
+(`SYSFRAME_OUT_OF_LINE`, `LIBCC3D_IMPL`). Moving a guarded member to
 another position in its class does not help: the units that change call the overloaded
 member themselves. Test a guard by forcing it on in every unit and comparing all link
 objects, alone and together with the ones already removed.
+
+Default arguments read what the declarations before them left. A default argument's
+float node is created once, where the declaration is parsed, at the start of the node
+arena (after the nodes of any array bound earlier in the class); a call that uses the
+default takes that node's byte. Forcing the byte when the node is created changes the
+order at every such call. What the node reads:
+
+- A function body's opening brace leaves a position record 0x80 past the arena start,
+  and the node at +0x90 reads the high byte of that brace's line number. The byte is
+  nonzero exactly when the last body parsed before the class starts at line 256 or
+  later of its file. This is the one place where line numbers reach the code.
+- Some member declarations leave a pointer where the node at +0x30 reads: seen for a
+  non-`void` member whose parameter list begins with a pointer to the class being
+  defined (`int Check(W*, float*)`, `W* Find(W* from, int id)`), not for `void` ones.
+- The `check_size_` typedefs are parsed as expressions and overwrite the same bytes.
+  Compiling all 595 out changes eleven functions, every one a call that takes
+  `EntryFlash2` or `EntryFlash3` defaults.
+
+Function bodies overwrite the arena start themselves, so this residue reaches only
+default-argument nodes.
+
+`ccScFade::EntryFlash` shows it. Retail sets `$f12`, `$f14`, `$f13`, `$f15` in that
+order at all 113 calls that pass the rectangle (0, 0, 512, 384), in 24 units; calls
+that have to write a rectangle (448 high) vary. One declaration with default arguments
+explains that, with node bytes (nonzero, 0, nonzero, 0); with the first byte zero the
+order still comes out wherever the zero is materialised first. `fade.h` therefore
+declares the four `Entry*` functions once, and `system.h` includes it last, after
+`ccSpadAlloc` (line 270), so every unit's nodes read (0, 0, 1, 0), then (0, 0, n, n),
+(n, n, n, 1) and (n, 0, 0, n) for `EntryFlash2`, `EntryFlash3` and `EntryFade`. That
+gives `EntryFlash` at 105 calls, `EntryFlash3` in argument order, and `EntryFade` as
+12 15 13 14, retail's order at `ccMenuCtrl::InuMenu`'s second call. Open: the original
+predecessor also set the first byte. Until it is found, `ccBoss02::AllAttack`,
+`ccBoss04::OnThunderStorm`, `ccBoss08_c::OnThinkLaser`, `ccBossEffIceBreak::Draw`,
+`ccBossEffTeraLaser::Draw`, `ccGimEtc::ctrlFountain` and `ccBossKyvia04::BIGMegidFlame`
+keep a helper or a written-out rectangle; forcing that byte matches all seven with the
+plain call. `EntryFlash2` and the natural `EntryFade` calls write their rectangle.
 
 Optimizer-created float nodes can be explicitly cleared. Check the allocation
 path before attributing an argument-order mismatch to stale bytes.
@@ -1132,11 +1165,6 @@ Output that depends on stale arena bytes can also depend on the checkout path. A
 one commit, with identical command lines and environment, `ccBoss08::OnThinkMagic`'s
 `40.0f`/`100.0f` argument loads swap between `~/imoq` and `~/imoq2`, so GCMN passes in
 one clone and fails in the other. Verify checksums from a single, fixed checkout path.
-
-The host can affect this flag. In `ccBoss05::OnThinkEpitaphWave`, the folded screen
-width has flag `0x6C` under pinned Wibo and zero under native Windows, changing
-`EntryFlash` argument order. The documented Wibo build matches; native Windows
-is diagnostic and does not reproduce every function.
 
 An inline function's float nodes are allocated when its definition is parsed, so its
 position in the TU decides which garbage its constants read. Statements before a call
@@ -3883,10 +3911,9 @@ initializer tables and most strings use assembly fallbacks, with explicit byte
 types preventing false pointer relocations. The remaining switch tables stay
 paired with their function fallbacks.
 
-`SetThreadCleanup`, `BossEffectTable`, and `FlashScreen` are inferred inline APIs;
-their names are ours. The thread-name literal follows the cinema-name strings
-in retail order. These three functions reproduce all eight retail parameter/local
-records.
+`SetThreadCleanup` and `BossEffectTable` are inferred inline APIs; their names are
+ours. The thread-name literal follows the cinema-name strings in retail order. These
+functions reproduce all eight retail parameter/local records.
 
 `CinemaSkillName` is an inferred inline lookup; its name is ours. `CinemaOn` and
 the StarDustFlash and LaserRain2 destructors reproduce their retail bodies and
@@ -4910,8 +4937,8 @@ low-numbered result node and gives retail's `i`/`ch`/`eos` coloring; party, save
 menu and AI stores go through small setters as their matched callers do. Retail
 records no `m0`-`m2` in cases 8 and 9, and its stack homes follow inline creation
 order, so their displays are inlines (`ShowInfo8`, and `ShowInfo9` one level deeper
-through a labeled `FAKEMATCH` wrapper) under `inline_depth(4)`. `FlashScreen` takes its
-height as a parameter, which gives `EntryFlash`'s argument scheduling, and message
+through a labeled `FAKEMATCH` wrapper) under `inline_depth(4)`. The ten flashes call
+`EntryFlash` with its default rectangle, and message
 changes go through an inferred `ChangeMessage` forwarder. Case 9's frame call loads
 `x`, `w`, `cx`, `sx` first: its constant nodes 2, 4 and 6 must read nonzero and the odd
 ones zero. Every function body is parsed from the same arena start, so constants in
@@ -4936,8 +4963,7 @@ code; menu forbid, target, panel, and map writes use the setters proven in
 parameter setters and reader; and the desktop-list checks use the matched
 access and audio readers, keeping their signed quotient and remainder
 calculations separate from the write. The executor also shares the event
-thread's inferred state-clearing helpers and the matched boss-effect
-`FlashScreen` helper through its default height interface. These shared
+thread's inferred state-clearing helpers. These shared
 boundaries preserve the generated instructions.
 
 Its own inferred helpers are an event-status writer with integer arguments

@@ -1,11 +1,5 @@
+#include "source/entctrl.h"
 // Enemy lists: the enemy codes each area level can spawn, and the list table.
-
-class ccEnemyList {
-public:
-    /* 0x00 */ int* list;
-    /* 0x04 */ int num;
-}; /* size 0x8 */
-typedef char check_size_ccEnemyList[sizeof(ccEnemyList) == 0x8 ? 1 : -1];
 
 static int enemyList00[130] = {
     130, 185, 130, 268, 1, 185, 130, 268, 1, 80, 185, 268, 1, 151, 80, 1, 151, 130, 80, 117, 1, 151, 80, 117, 1,

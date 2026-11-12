@@ -143,4 +143,17 @@ typedef char check_size_ccEnemyBreath[sizeof(ccEnemyBreath) == 0x10 ? 1 : -1];
 
 float ccPiLimit(float rot);
 
+class ccPrimRadInfo {
+public:
+    /* 0x00 */ signed short type;
+    /* 0x02 */ signed short pnum;
+    /* 0x04 */ float center;
+    /* 0x08 */ float length;
+    /* 0x0C */ float width;
+    /* 0x10 */ float fzoom;
+    /* 0x14 */ unsigned int col0;
+    /* 0x18 */ unsigned int col1;
+}; /* size 0x1c */
+typedef char check_size_ccPrimRadInfo[sizeof(ccPrimRadInfo) == 0x1c ? 1 : -1];
+
 #endif

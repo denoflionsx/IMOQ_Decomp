@@ -194,13 +194,6 @@ public:
 }; /* size 0x328 */
 typedef char check_size_ccRasterNoizeSDM_sc[sizeof(ccRasterNoizeSDM_sc) == 0x328 ? 1 : -1];
 
-class ccBufferReverce {
-public:
-    ccBufferReverce();
-    void Init();
-    void MakePacket();
-}; /* size 0x1 */
-
 class ccBufferReverce_sc : public ccBufferReverce {
 public:
     /* 0x00 */ ccStream* ccs;

@@ -21,13 +21,6 @@ extern signed short camID;
 
 #include "source/area02.h"
 
-class LIGHT_INFO {
-public:
-    /* 0x00 */ int type;
-    /* 0x04 */ char* lightName;
-}; /* size 0x8 */
-typedef char check_size_LIGHT_INFO[sizeof(LIGHT_INFO) == 0x8 ? 1 : -1];
-
 inline void* GetSubst(ccAnm* anm, char* name)
 {
     return anm->GetSubstAdrsF(name, 0);

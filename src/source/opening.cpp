@@ -1,4 +1,3 @@
-#define CCSCFADE_DEFAULT_HEIGHT
 #include "include_asm.h"
 #include "source/DataControl.h"
 #include "source/ccSaveData.h"
@@ -923,7 +922,7 @@ void ccOpening_Control::PlayOpeningStream()
     FlashFlg = 1;
     while (1) {
         if ((ccSys->pad[0].push & saveData->assignPADcancel) && FlashFlg == 1) {
-            scFadeDef->EntryFlash(50, 0x80FFFFFF, 0.0f, 0.0f, 512.0f);
+            scFadeDef->EntryFlash(50, 0x80FFFFFF);
             FlashFlg = 0;
         }
 

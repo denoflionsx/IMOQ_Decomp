@@ -1,5 +1,3 @@
-#define CCSCFADE_FADE_DEFAULTS
-
 #include "include_asm.h"
 #include "source/camera.h"
 #include "source/ccSaveData.h"
@@ -658,7 +656,7 @@ void ccDtMenu::SystemMenu()
         ccSys->spadAdrs = (upointer)str;
         if (GameStatus(game) != 1) {
             if (fade == -1) {
-                fade = menuFade->EntryFade(6, 0, 0x60000000);
+                fade = menuFade->EntryFade(6, 0, 0x60000000, 0.0f, 0.0f, 512.0f, 448.0f);
             }
         }
         else {
@@ -1786,14 +1784,14 @@ void ccDtMenu::ResetMenu()
 // Dims, waits for externFlag, then fades back in
 void ccDtMenu::FadeMenu()
 {
-    switch (proccess) {
+    switch (this->proccess) {
     case 0:
-        if (fade == -1) {
-            fade = menuFade->EntryFade(6, 0, 0x60000000);
+        if (this->fade == -1) {
+            this->fade = this->menuFade->EntryFade(6, 0, 0x60000000, 0.0f, 0.0f, 512.0f, 448.0f);
         }
 
-        menuStatus = 0;
-        proccess++;
+        this->menuStatus = 0;
+        this->proccess++;
         break;
     case 1:
         if (externFlag) {

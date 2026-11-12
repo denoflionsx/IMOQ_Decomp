@@ -68,27 +68,6 @@ public:
 }; /* size 0xD0 */
 typedef char check_size_AIRSHIP[sizeof(AIRSHIP) == 0xD0 ? 1 : -1];
 
-class LIGHT_INFO {
-public:
-    /* 0x00 */ int type;
-    /* 0x04 */ char* lightName;
-}; /* size 0x8 */
-typedef char check_size_LIGHT_INFO[sizeof(LIGHT_INFO) == 0x8 ? 1 : -1];
-
-class ICONPOS {
-public:
-    /* 0x00 */ int x;
-    /* 0x04 */ int y;
-    /* 0x08 */ int u;
-    /* 0x0C */ int v;
-    /* 0x10 */ int tmpx;
-    /* 0x14 */ int tmpy;
-    /* 0x18 */ int tmpx2;
-    /* 0x1C */ int tmpy2;
-    /* 0x20 */ int alpha;
-}; /* size 0x24 */
-typedef char check_size_ICONPOS[sizeof(ICONPOS) == 0x24 ? 1 : -1];
-
 extern STATIC_MODEL_INFO RT_MODELTABLE03[34];
 extern ccLayer* fontLayer;
 extern ccChunkIndex nullTexIndex;

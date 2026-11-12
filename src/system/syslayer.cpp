@@ -44,12 +44,6 @@ public:
 }; /* size 0x54 */
 
 // Full-screen framebuffer blend
-class ccBufferReverce {
-public:
-    ccBufferReverce();
-    void Init();
-    void MakePacket();
-}; /* size 0x1 */
 
 class sceGsTexflush {
 public:

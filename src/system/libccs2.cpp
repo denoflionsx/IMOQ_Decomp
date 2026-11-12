@@ -292,17 +292,6 @@ public:
     short z;
 }; /* size 0x6 */
 
-class ccDma {
-public:
-    union {
-        u_long128 ul128;
-        ulong ul64[2];
-        unsigned int ul32[4];
-        _sceDmaTag dmaTag;
-        sceGifTag gifTag;
-    };
-}; /* size 0x10 */
-
 class ccAnmModifyMat {
 public:
     /* 0x00 */ ccMaterial** substTbl;

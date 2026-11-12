@@ -15,6 +15,7 @@
 #include "system/sysview.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "source/spc.h"
 
 class camShockForce {
 public:
@@ -25,18 +26,6 @@ public:
     /* 0x04 */ signed short dirc;
 }; /* size 0x8 */
 typedef char check_size_camShockForce[sizeof(camShockForce) == 0x8 ? 1 : -1];
-
-class STPOS {
-public:
-    /* 0x00 */ float type;
-    /* 0x04 */ float xp;
-    /* 0x08 */ float yp;
-    /* 0x0C */ float zp;
-    /* 0x10 */ float rot_z;
-    /* 0x20 */ sceVu0FVECTOR pos;
-    /* 0x30 */ sceVu0FVECTOR dirc;
-}; /* size 0x40 */
-typedef char check_size_STPOS[sizeof(STPOS) == 0x40 ? 1 : -1];
 
 extern STPOS StartPos[];
 

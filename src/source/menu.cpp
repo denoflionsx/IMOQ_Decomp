@@ -1,5 +1,4 @@
 #include "include_asm.h"
-#define CCSCFADE_FADE_DEFAULTS
 
 #include "libvu0.h"
 #include "math.h"
@@ -9045,7 +9044,7 @@ void ccMenuCtrl::DataDrainMenu()
                 (void)(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
                 OpenInfo2(ccKanjiStrSeparate(dataDrainWarn, 1), str);
                 ccSeOn(79);
-                menuFade->EntryFlash(6, 0x8000FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+                menuFade->EntryFlash(6, 0x8000FFFF);
             }
             else {
                 OpenInfo2(ccKanjiStrSeparate(dataDrainWarn, 1), ccKanjiStrSeparate(dataDrainWarn, 33));
@@ -9218,7 +9217,7 @@ void ccMenuCtrl::StreamMenu()
             sfcnt = 1;
         }
 
-        fn = menuFade->EntryFade(sfcnt, 0, sfcol, 0.0f, 0.0f);
+        fn = menuFade->EntryFade(sfcnt, 0, sfcol, 0.0f, 0.0f, 512.0f);
         do {
             Disp();
             ccBreathThread(1);
@@ -15467,9 +15466,9 @@ void ccMenuCtrl::InuMenu()
 
         cmndTargetFix = 1;
         ExtractListNames(this);
-        if (firstTime) {
+        if (this->firstTime) {
             ml->select = 0;
-            fade = menuFade->EntryFade(10, 0, 0x80000000);
+            this->fade = this->menuFade->EntryFade(10, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
             mapStatus = 3;
             menuStatus = 3;
             cursolOff = 1;
@@ -15597,7 +15596,7 @@ void ccMenuCtrl::InuMenu()
         }
         break;
     case 20:
-        fade = menuFade->EntryFade(10, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
+        fade = menuFade->EntryFade(10, 0, 0x80000000);
         proccess++;
         break;
     case 21:

@@ -81,14 +81,6 @@ inline void SetBgColor(ccSystem* sys, unsigned int color)
     *(ulong*)&sys->db.clear0.rgbaq = *(ulong*)&sys->db.clear1.rgbaq = (ulong)(sys->bgColor | 0x80000000) | ((ulong)0x3F800000 << 32);
 }
 
-// FAKEMATCH: arena
-inline void FlashScreen()
-{
-    int dummy;
-
-    scFadeDef->EntryFlash(30, 0x80000000, 0.0f, 0.0f, 512.0f, 384.0f);
-}
-
 int Audio_control::MainAudio_control()
 {
     int TempAccesmode;
@@ -150,7 +142,7 @@ int Audio_control::MainAudio_control()
             ccSndMoviePlayer(1, NowNum);
             ccSys->SetFrameRate(1);
             tsmWake->mask &= ~2;
-            FlashScreen();
+            scFadeDef->EntryFlash(30, 0x80000000);
         }
 
         Strlist();

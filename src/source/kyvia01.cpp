@@ -104,43 +104,6 @@ class ccClump;
 class ccCoord;
 class ccParticleGenerator;
 
-class ccBossBlur {
-public:
-    /* 0x00 */ ccLayer* m_defLayer;
-    /* 0x04 */ ccLayer* m_setLayer;
-    /* 0x08 */ ccBufferSampling* m_bs;
-    /* 0x0C */ float m_scale;
-    /* 0x10 */ float m_endScale;
-    /* 0x14 */ float m_rot;
-    /* 0x18 */ float m_endRot;
-    /* 0x1C */ unsigned int m_abgr;
-    /* 0x20 */ unsigned int m_endAbgr;
-    /* 0x24 */ int m_enabled;
-    /* 0x28 */ int m_exit;
-    /* 0x2C */ void (*m_func)(float*, float*, unsigned int*);
-
-    void Enable()
-    {
-        m_enabled = 1;
-        m_exit = 0;
-    }
-    void Disable()
-    {
-        m_enabled = 0;
-        m_endScale = m_scale;
-        m_endRot = m_rot;
-        m_endAbgr = m_abgr;
-    }
-    void SetAbgr(unsigned int abgr)
-    {
-        m_abgr = abgr;
-    }
-    void SetScale(float scale)
-    {
-        m_scale = scale;
-    }
-}; /* size 0x30 */
-
 class ccBossEffCinemaFade;
 
 class ccBossEffManager {

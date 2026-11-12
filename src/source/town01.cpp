@@ -49,27 +49,6 @@ extern "C" void SetUV__5ccAnmFiiP15ccMaterialChunki(ccAnm* a, int u, int v, ccMa
 
 int waterUVModifi2(ccObj* obj, float* camPos, float clp);
 
-class LIGHT_INFO {  // size 0x8
-public:
-    /* 0x00 */ int type;
-    /* 0x04 */ char* lightName;
-};
-typedef char check_size_LIGHT_INFO[sizeof(LIGHT_INFO) == 0x8 ? 1 : -1];
-
-class ICONPOS {  // size 0x24
-public:
-    /* 0x00 */ int x;
-    /* 0x04 */ int y;
-    /* 0x08 */ int u;
-    /* 0x0C */ int v;
-    /* 0x10 */ int tmpx;
-    /* 0x14 */ int tmpy;
-    /* 0x18 */ int tmpx2;
-    /* 0x1C */ int tmpy2;
-    /* 0x20 */ int alpha;
-};
-typedef char check_size_ICONPOS[sizeof(ICONPOS) == 0x24 ? 1 : -1];
-
 STATIC_MODEL_INFO RT_MODELTABLE00[32] = {
     { 1, "MDL_floor_01", 1, "DMY_floor_01pos", 100000.0f },
     { 1, "MDL_floor_02", 1, "DMY_floor_02pos", 100000.0f },

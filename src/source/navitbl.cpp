@@ -1,16 +1,7 @@
 // Field navigation landmarks: positions, names, links, and route tables per field.
 
 #include "libvu0.h"
-
-class ccLandmark {
-public:
-    /* 0x00 */ sceVu0FVECTOR pos;
-    /* 0x10 */ int name;
-    /* 0x14 */ char link[8];
-    /* 0x1C */ signed char near[4];
-    /* 0x20 */ signed char line[4];
-}; /* size 0x30 */
-typedef char check_size_ccLandmark[sizeof(ccLandmark) == 0x30 ? 1 : -1];
+#include "source/ccnavi.h"
 
 ccLandmark naviMapTown1[72] = {
     { { 0.0f, 0.0f, 0.0f, 1.0f }, 0, { -1, -1, -1, -1, -1, -1, -1, -1 }, { -128, -128, -128, -128 }, { -128, -128, -128, -128 } },

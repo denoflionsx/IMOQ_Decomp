@@ -24,22 +24,12 @@
 #include "string.h"
 #include "source/ccSaveData.h"
 #include "system/libcc3d_clump.h"
+#include "source/spc.h"
 
 PLWORK plw;
 
 class ccDamUprStr;
 class ccEffect;
-
-class STPOS {
-public:
-    /* 0x00 */ float type;
-    /* 0x04 */ float xp;
-    /* 0x08 */ float yp;
-    /* 0x0C */ float zp;
-    /* 0x10 */ float rot_z;
-    /* 0x20 */ sceVu0FVECTOR pos;
-    /* 0x30 */ sceVu0FVECTOR dirc;
-}; /* size 0x40 */
 
 class ccAIParam {
 public:

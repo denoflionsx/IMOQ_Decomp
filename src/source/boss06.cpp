@@ -26,6 +26,7 @@
 #include "system/libccs2.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "source/areab0.h"
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
@@ -38,37 +39,6 @@ inline void CopyDircOf(float* d, ccChar* c)
 {
     sceVu0CopyVector(d, c->dirc);
 }
-
-class ccBossBlur {
-public:
-    /* 0x00 */ ccLayer* m_defLayer;
-    /* 0x04 */ ccLayer* m_setLayer;
-    /* 0x08 */ ccBufferSampling* m_bs;
-    /* 0x0C */ float m_scale;
-    /* 0x10 */ float m_endScale;
-    /* 0x14 */ float m_rot;
-    /* 0x18 */ float m_endRot;
-    /* 0x1C */ unsigned int m_abgr;
-    /* 0x20 */ unsigned int m_endAbgr;
-    /* 0x24 */ int m_enabled;
-    /* 0x28 */ int m_exit;
-    /* 0x2C */ void (*m_func)(float*, float*, unsigned int*);
-
-    void Enable()
-    {
-        m_enabled = 1;
-        m_exit = 0;
-    }
-
-    // Fades out from the current parameters
-    void Disable()
-    {
-        m_enabled = 0;
-        m_endScale = m_scale;
-        m_endRot = m_rot;
-        m_endAbgr = m_abgr;
-    }
-}; /* size 0x30 */
 
 inline void SetBlurFunc(ccBossBlur* b, void (*f)(float*, float*, unsigned int*))
 {
@@ -100,11 +70,6 @@ inline void SetPP(ccBossParam* p, short pp)
 {
     p->PP = pp;
 }
-
-class EVENTAREAB0 : public EVENTAREA {
-public:
-    void SwitchLayer();
-};
 
 class ccBoss06 : public ccBoss {
 public:
@@ -1215,7 +1180,7 @@ void ccBoss06::OnThinkWave()
                 int a;
             };
             ccBossEffWaveShockCreate(pos, dirc, 1.0f);
-            scFadeDef->EntryFlash(15, 0x00E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            scFadeDef->EntryFlash(15, 0x00E0FFFF);
         }
         else if (actCount++ == 15) {
             condition.drainSP = 100;
@@ -1447,7 +1412,7 @@ void ccBoss06::OnThinkEpitaphWave()
             struct zzSw_0 {
                 int a;
             };
-            scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            scFadeDef->EntryFlash(15, 0x80E0FFFF);
         }
         else if (actCount == 15) {
             condition.drainSP = 100;

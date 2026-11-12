@@ -1,4 +1,3 @@
-#define CCSCFADE_FADE_DEFAULTS
 #include "include_asm.h"
 #include "source/book.h"
 #include "source/enetable.h"

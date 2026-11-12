@@ -4,15 +4,17 @@
 #include "eetypes.h"
 #include "libdma.h"
 #include "libgraph.h"
+#include "system/system.h"
 
-class ccLayer;
-
-union ccDma {
-    /* 0x00 */ u_long128 ul128;
-    /* 0x00 */ ulong ul64[2];
-    /* 0x00 */ unsigned int ul32[4];
-    /* 0x00 */ _sceDmaTag dmaTag;
-    /* 0x00 */ sceGifTag gifTag;
+class ccDma {
+public:
+    union {
+        /* 0x00 */ u_long128 ul128;
+        /* 0x00 */ ulong ul64[2];
+        /* 0x00 */ unsigned int ul32[4];
+        /* 0x00 */ _sceDmaTag dmaTag;
+        /* 0x00 */ sceGifTag gifTag;
+    };
 }; /* size 0x10 */
 typedef char check_size_ccDma[sizeof(ccDma) == 0x10 ? 1 : -1];
 
@@ -59,27 +61,10 @@ public:
     ~ccScFade();
     void Init();
     void SendPacket();
-#ifdef CCSCFADE_DEFAULT_HEIGHT
-    int EntryFlash(int t, int c0, float dx, float dy, float sx, float sy = 384.0f);
-#elif defined(CCSCFADE_FLASH_DEFAULTS)
-    // Full-screen defaults
     int EntryFlash(int t, int c0, float dx = 0.0f, float dy = 0.0f, float sx = 512.0f, float sy = 384.0f);
-#else
-    int EntryFlash(int t, int c0, float dx, float dy, float sx, float sy);
-#endif
-#ifdef CCSCFADE_FLASH2_DEFAULTS
-    // Full-screen defaults
     int EntryFlash2(int t0, int t1, int c0, float dx = 0.0f, float dy = 0.0f, float sx = 512.0f, float sy = 384.0f);
-#else
-    int EntryFlash2(int t0, int t1, int c0, float dx, float dy, float sx, float sy);
-#endif
     int EntryFlash3(int t0, int t1, int t2, int c0, float dx = 0.0f, float dy = 0.0f, float sx = 512.0f, float sy = 384.0f);
-#ifdef CCSCFADE_FADE_DEFAULTS
-    // Full-screen menu defaults
     int EntryFade(int t, int c0, int c1, float dx = 0.0f, float dy = 0.0f, float sx = 512.0f, float sy = 448.0f);
-#else
-    int EntryFade(int t, int c0, int c1, float dx, float dy, float sx, float sy);
-#endif
     void ContinueFade(int en, int t, int c1);
     int CheckFade(int pn);
     void DeleteFade(int pn);

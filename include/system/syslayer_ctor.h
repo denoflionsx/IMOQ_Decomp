@@ -18,4 +18,11 @@ inline ccLayer::ccLayer(short pri, ccView* v)
     Init(pri, v);
 }
 
+class ccBufferReverce {
+public:
+    ccBufferReverce();
+    void Init();
+    void MakePacket();
+}; /* size 0x1 */
+
 #endif

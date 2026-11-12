@@ -27,27 +27,6 @@
 
 extern ccLayer* fontLayer;
 
-class LIGHT_INFO {
-public:
-    /* 0x00 */ int type;
-    /* 0x04 */ char* lightName;
-}; /* size 0x8 */
-typedef char check_size_LIGHT_INFO[sizeof(LIGHT_INFO) == 0x8 ? 1 : -1];
-
-class ICONPOS {
-public:
-    /* 0x00 */ int x;
-    /* 0x04 */ int y;
-    /* 0x08 */ int u;
-    /* 0x0C */ int v;
-    /* 0x10 */ int tmpx;
-    /* 0x14 */ int tmpy;
-    /* 0x18 */ int tmpx2;
-    /* 0x1C */ int tmpy2;
-    /* 0x20 */ int alpha;
-}; /* size 0x24 */
-typedef char check_size_ICONPOS[sizeof(ICONPOS) == 0x24 ? 1 : -1];
-
 STATIC_MODEL_INFO RT_MODELTABLE04[16] = {
     { 1, "MDL_sr4flo1", 2, "DMY_sr4flo1pos", 100000.0f },     { 1, "MDL_sr4flo2", 2, "DMY_sr4flo2pos", 100000.0f },
     { 1, "MDL_sr4flo3", 2, "DMY_sr4flo3pos", 100000.0f },     { 2, "MDL_sr4obj1_1", 2, "DMY_sr4obj1_1pos", 100000.0f },

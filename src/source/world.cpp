@@ -1,4 +1,3 @@
-#define CCSCFADE_FLASH_DEFAULTS
 #include "source/calc.h"
 #include "source/entctrl.h"
 #include "source/field.h"
@@ -2535,8 +2534,6 @@ void WORLD::DrawMesh()
         }
     }
 }
-
-#include "system/fade.h"
 
 int checkCameraType();
 void cameraGetRot(float* rot, int id);

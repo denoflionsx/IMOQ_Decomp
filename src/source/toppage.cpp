@@ -201,7 +201,7 @@ void ccThToppageCtrl::_Enter()
         struct zzSf40_0 {
             int a;
         };
-        scFadeDef->EntryFlash(30, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+        scFadeDef->EntryFlash(30, 0x80E0FFFF);
         _ChangeMode(1);
     }
 }
@@ -303,7 +303,7 @@ void ccThToppageCtrl::_BBS()
             {
             }
 
-            scFadeDef->EntryFlash(30, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            scFadeDef->EntryFlash(30, 0x80E0FFFF);
         }
     }
 }

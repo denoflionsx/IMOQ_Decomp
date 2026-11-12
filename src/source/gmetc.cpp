@@ -20,19 +20,6 @@
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
-class ccPrimRadInfo {
-public:
-    /* 0x00 */ signed short type;
-    /* 0x02 */ signed short pnum;
-    /* 0x04 */ float center;
-    /* 0x08 */ float length;
-    /* 0x0C */ float width;
-    /* 0x10 */ float fzoom;
-    /* 0x14 */ unsigned int col0;
-    /* 0x18 */ unsigned int col1;
-}; /* size 0x1c */
-typedef char check_size_ccPrimRadInfo[sizeof(ccPrimRadInfo) == 0x1c ? 1 : -1];
-
 class ccGimRadiator : public ccPrimRadiate {
 public:
     ccGimRadiator(ccPrimRadInfo* i, ccChar* u)
