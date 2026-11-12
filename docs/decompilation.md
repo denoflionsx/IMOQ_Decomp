@@ -3116,27 +3116,28 @@ Splat's inferred `D_20000020` is a tag stride or reply-member offset after
 selecting an uncached alias, rather than a linked address; symbol metadata
 ignores that false pointer alongside the adjacent offsets.
 
-EE GCC 2.9 with assembler 2.96 reproduces 24 ordinary decoder routines
-exactly in the compiler-only object. Packed interpolation and packing differ
-in register allocation and scheduling, and the C vector kernels also leave a
-persistent GCC register-precision mask that changes some later saved registers
-from doubleword to quadword accesses. No compiler state workaround is selected.
-Retail embeds `_maxval` inside `_copyRefImage`'s text, so the draft constant is
-compiled only with the drafts. The extracted reference treats this mixed
-code/data function as data and reports 64 functions for the 65 entry points.
+EE GCC 2.9 with assembler 2.96 reproduces the ordinary decoder routines in
+both objects. Earlier C versions of the vector kernels left a persistent GCC
+register-precision mask that saved later `s7` values as quadwords; the
+assembly-statement kernels do not, so the motion-vector and timestamp routines
+save `s7` as retail does. Retail embeds `_maxval` inside `_copyRefImage`'s text,
+so the draft constant is compiled only with the drafts. The extracted reference
+treats this mixed code/data function as data and reports 64 functions for the
+65 entry points.
 
-The unit links as a partial C unit with its writable data. Thirty-six
-matching routines link from C. A skipped macroblock marks its record before
-the decoder's DC reset flag, and the slice loop advances the macroblock
-address and record index before the remaining increment. With the vector kernels left as fallbacks, neither
-object sets the quadword register-precision mask, so the motion-vector and
-timestamp routines save `s7` as retail does. Compiled literals form one contiguous pool
-after the fallback-owned strings, so only the final run of diagnostics, from
-the macroblock-increment error onward, is C-owned. Earlier string-owning
-routines keep their fallbacks, matching or not. `_getRef0` and
-`_cpr8` match only in the compiler-only object: the placeholder compilation
-swaps two of their stack slots. The DMA tag buffer remains assembly-owned BSS with its
-fallback.
+The unit links as a partial C unit with its writable data. A skipped
+macroblock marks its record before the decoder's DC reset flag, and the slice
+loop advances the macroblock address and record index before the remaining
+increment. Bit reads compute the result before resetting the cached length.
+Motion-vector decoding follows the reference decoder's conditional residual
+reads. Compiled literals form one contiguous pool after the fallback-owned
+strings, so only the final run of diagnostics, from the macroblock-increment
+error onward, is C-owned. Earlier string-owning routines keep their fallbacks,
+matching or not. `_getRef0` and `_cpr8` match only in the compiler-only object:
+the placeholder compilation swaps two of their stack slots. Variable-length
+decoding and block-decoder waits fold the IPU `TOP` address into a 64-bit load
+that no tested spelling reproduces. The DMA tag buffer remains assembly-owned
+BSS with its fallback.
 
 ## Buffered formatted output
 

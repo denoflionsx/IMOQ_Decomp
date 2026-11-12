@@ -2081,42 +2081,19 @@ void _motionVectors(
     }
 }
 
-#ifdef NON_MATCHING
 void _motionVector(MpegDecoder* dec, int* PMV, int* dmvector, int h_r_size, int v_r_size, int dmv, int mvscale, int full_pel)
 {
     int motion_code;
     int motion_r;
 
     motion_code = _ipuVdec(dec, 2);
-    if (h_r_size == 0) {
-        goto c1z;
-    }
-    if (motion_code == 0) {
-        motion_r = 0;
-        goto c1c;
-    }
-    motion_r = _nextBit(dec, h_r_size);
-    goto c1c;
-c1z:
-    motion_r = 0;
-c1c:
+    motion_r = (h_r_size != 0 && motion_code != 0) ? _nextBit(dec, h_r_size) : 0;
     _decode_motion_vector(&PMV[0], h_r_size, motion_code, motion_r, full_pel);
     if (dmv != 0) {
         dmvector[0] = _dmVector(dec);
     }
     motion_code = _ipuVdec(dec, 2);
-    if (v_r_size == 0) {
-        goto c2z;
-    }
-    if (motion_code == 0) {
-        motion_r = 0;
-        goto c2c;
-    }
-    motion_r = _nextBit(dec, v_r_size);
-    goto c2c;
-c2z:
-    motion_r = 0;
-c2c:
+    motion_r = (v_r_size != 0 && motion_code != 0) ? _nextBit(dec, v_r_size) : 0;
     if (mvscale != 0) {
         PMV[1] = PMV[1] >> 1;
     }
@@ -2128,9 +2105,6 @@ c2c:
         dmvector[1] = _dmVector(dec);
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _motionVector);
-#endif
 
 void _sendIpuCommand(MpegDecoder* dec, unsigned int cmd)
 {
@@ -2242,7 +2216,6 @@ void _flushBuf(MpegDecoder* dec, int bits)
     dec->top32len = 32;
 }
 
-#ifdef NON_MATCHING
 unsigned int _nextBit(MpegDecoder* dec, int bits)
 {
     int n = 0;
@@ -2260,17 +2233,14 @@ unsigned int _nextBit(MpegDecoder* dec, int bits)
         dec->isTop32dirty = _isDirty[4];
         dec->top32 = _waitIpuIdle64(dec);
     }
-    dec->top32len = 32;
     r = (unsigned int)dec->top32 >> (32 - bits);
+    dec->top32len = 32;
     cmd = bits | 0x40000000;
     REG32(0x10002000) = cmd;
     dec->isTop32dirty = _isDirty[(unsigned int)cmd >> 28];
     dec->top32 = _waitIpuIdle64(dec);
     return r;
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_motionComp0", _nextBit);
-#endif
 
 void _nextStartCode(MpegDecoder* dec)
 {
