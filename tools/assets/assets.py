@@ -5,7 +5,7 @@
   pack     disc/ -> build/disc/                    identical to the retail files when nothing was edited
   check    compare build/disc/ with config/disc.sha1
   image    build/disc/ and the built executables -> build/game.iso
-  blender  CCS folders -> <folder>/blender/<file>.gltf for editing models; packing imports the edits
+  blender  CCS folders (all under disc/ by default) -> <folder>/blender/<file>.gltf; packing imports the edits
 
 Run from the repository root after tools/setup.py, with the full disc extracted to iso/disc/. configure.py
 runs pack, check, and image from Ninja when disc/ exists.
@@ -126,7 +126,7 @@ def check(out, sums):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('command', choices=('unpack', 'pack', 'check', 'image', 'blender'))
-    parser.add_argument('folders', nargs='*', type=Path, help='with blender: CCS folders under disc/')
+    parser.add_argument('folders', nargs='*', type=Path, help='with blender: CCS folders under disc/ (default: all of them)')
     parser.add_argument('--disc', type=Path, default=Path('iso/disc'), help='extracted retail disc')
     parser.add_argument('--elf', type=Path, default=RETAIL_EXECUTABLE, help='retail executable, for its tables')
     parser.add_argument('--src', type=Path, default=Path('disc'), help='editable tree')
@@ -142,7 +142,9 @@ def main():
         pack(args.src, args.out, args.depfile, args.tables)
     elif args.command == 'blender':
         import gltf
-        for folder in args.folders:
+        # With no folders, export every CCS folder under the editable tree.
+        folders = args.folders or sorted(path.parent for path in args.src.rglob('ccs.json'))
+        for folder in folders:
             print(f'{folder}: {gltf.export(folder)} meshes -> {folder / "blender"}')
     elif args.command == 'image':
         image(args.src, args.out, args.image)
