@@ -37,6 +37,8 @@ options:
   generated_s_preamble: .set noreorder
   make_full_disasm_for_code: true
   disassemble_all: true
+  # Disassemble functions that embed data, such as _copyRefImage's clamp mask, keeping the data as words.
+  disasm_unknown: true
   do_c_func_detection: false
   create_c_files: false
   migrate_rodata_to_functions: false

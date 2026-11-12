@@ -314,6 +314,7 @@ _rix_111 = 0x00112E00; // type:func size:0x120
 _ri0_111 = 0x00112F20; // type:func size:0x114
 _copyAddRefImage = 0x00113038; // type:func size:0x5C
 _copyRefImage = 0x00113098; // type:func size:0x60
+_maxval = 0x001130E0; // type:label
 _ipuSetMPEG1 = 0x001130F8; // type:func size:0x28
 _waitBdecOut = 0x00113120; // type:func size:0x1F0
 _dmVector = 0x00113310; // type:func size:0x1C

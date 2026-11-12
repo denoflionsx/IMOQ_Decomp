@@ -245,3 +245,9 @@ rom:0xB37FC reloc:MIPS_HI16 symbol:ccPartyManager addend:0x0
 rom:0xB3800 reloc:MIPS_LO16 symbol:ccPartyManager addend:0x0
 rom:0xB6FD4 reloc:MIPS_HI16 symbol:ccSpcManager addend:0xDC
 rom:0xB6FD8 reloc:MIPS_LO16 symbol:ccSpcManager addend:0xDC
+// scePadInit's 0xFFFF and _sceFs_Rcv_Intr's uncached-buffer offset 0x140 are numbers, not addresses.
+rom:0x2C700 reloc:MIPS_NONE symbol:none
+rom:0x2C73C reloc:MIPS_NONE symbol:none
+rom:0x2C758 reloc:MIPS_NONE symbol:none
+rom:0x2C790 reloc:MIPS_NONE symbol:none
+rom:0x1D440 reloc:MIPS_NONE symbol:none
