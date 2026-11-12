@@ -40,8 +40,9 @@ extern SE_NT* enemySeTbl[];
 extern SE_NT inuSeData[];
 extern VOICE_DATA voiceFoodTbl[];
 extern VOICE_DATA voiceFoodTblE[];
-extern VOICE_DATA* vdRequest;
-extern int voiceFile;
+static int looptest;
+static VOICE_DATA* vdRequest;
+static int voiceFile;
 extern VOICE_DATA aquaTbl[];
 extern VOICE_DATA aquaTblE[];
 extern VOICE_DATA boneTbl[];
@@ -150,7 +151,7 @@ public:
     /* 0x10 */ char fName[48];
 }; /* size 0x40 */
 
-extern VOICE_BANK vBank;
+static VOICE_BANK vBank;
 extern VOICE_DATA bgmWavTbl[];
 
 class ROOTTOWN01;
@@ -184,8 +185,7 @@ extern SETBL seData[];
 extern "C" int sceMSIn_PutMsg(sceCslCtx* ctx, unsigned int port, unsigned int msg);
 extern "C" int sceMSIn_PutHsMsg(sceCslCtx* ctx, unsigned int port, sceMSInHsMsg* msg);
 
-extern int bgmWavCmd;
-extern int looptest;
+static int bgmWavCmd;
 float ccGetDist(float* a, float* b);
 extern unsigned short hdSynPortVol[4];
 extern int sqStatus[3];

@@ -22,6 +22,8 @@
 #include "stdio.h"
 #include "string.h"
 
+BOOK* book;
+
 extern ccSprite* menuWin; // menuwin.cpp
 extern ccItemList tpcTradeList[][3][4];
 extern ccSkillParam skillTbl[];

@@ -62,7 +62,7 @@ public:
     /* 0x60 */ ccMmatChunk mmat[0];
 }; /* size 0x60 */
 
-extern ccStream* ccscRoot;
+ccStream* ccscRoot;
 
 class ccAnmIndexTbl {
 public:

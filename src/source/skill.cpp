@@ -220,11 +220,11 @@ public:
 }; /* size 0xB0 */
 typedef char check_size_ccSkill[sizeof(ccSkill) == 0xB0 ? 1 : -1];
 
-extern int SkillEntryNum;
-extern ccSkill* nowSkillPtr;
-extern ccSkill* SkillEntryTop;
-extern ccSkill* SkillEntryTail;
-extern ccStream* xnote_ccs;
+int SkillEntryNum;
+ccSkill* nowSkillPtr;
+ccSkill* SkillEntryTop;
+ccSkill* SkillEntryTail;
+ccStream* xnote_ccs;
 extern ccChar* cmndPcRoot;
 extern ccChar* cmndEneRoot;
 int ccTransPosW2P(float*, float*);

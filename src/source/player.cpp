@@ -25,6 +25,8 @@
 #include "source/ccSaveData.h"
 #include "system/libcc3d_clump.h"
 
+PLWORK plw;
+
 class ccDamUprStr;
 class ccEffect;
 
@@ -95,18 +97,20 @@ public:
 extern STPOS StartPos[5];
 extern int gateHackingOutID;
 
-extern int ghoFlag;
-extern ccAnm* ghoCam;
-extern ccObj* ghoCamPosM;
-extern ccObj* ghoCamPosC;
-extern ccObj* ghoCamPosV;
+int ghoFlag;
+ccAnm* ghoCam;
+ccObj* ghoCamPosM;
+ccObj* ghoCamPosC;
+ccObj* ghoCamPosV;
+float ghoCamArmsT;
+int dneFlag;
+int pgRideFlag;
 extern ccSPC ccSpcManager;
 extern short DamActuTbl[3];
 extern ccChar* cmndTarget;
 extern int pgR;
 extern int SelectAttackSkillResult;
 extern float tsp;
-extern float ghoCamArmsT;
 
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 

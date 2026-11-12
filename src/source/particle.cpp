@@ -176,9 +176,9 @@ public:
     ~ccConditionEffect();
 }; /* size 0x20 */
 
-extern void* particleCcsAdrs[245];
-extern ccParticle particles[2000];
-extern ccParticle particlesStr[150];
+ccParticle particles[2000];
+ccParticle particlesStr[150];
+void* particleCcsAdrs[245];
 extern ccParticleGeneratorParam particleGeneratorTbl[];
 extern ccParticleForceFieldParam particleForceFieldTbl[];
 

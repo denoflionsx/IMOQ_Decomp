@@ -374,6 +374,9 @@ void ccThKyvia03(ccTscb* tscb)
         tscb->Breath(1);
     }
 }
+kyviaCore* ccBossKyvia03::CORE_THIS;
+ccBossKyvia03* ccBossKyvia03::KYVIATHIS;
+
 ccBossKyvia03::ccBossKyvia03(int kLv)
 {
     ccDummyPosChunk* dmy;

@@ -407,6 +407,9 @@ void ccThKyvia04(ccTscb* tscb)
         tscb->Breath(1);
     }
 }
+kyviaCore* ccBossKyvia04::CORE_THIS;
+ccBossKyvia04* ccBossKyvia04::KYVIATHIS;
+
 ccBossKyvia04::ccBossKyvia04(int kLv)
 {
     int n;

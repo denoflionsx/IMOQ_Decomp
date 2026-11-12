@@ -184,6 +184,8 @@ void ccThBoss02(ccTscb* tscb)
 
 static const char boss02CcsName[] = "x21";
 
+ccBoss02* ccBoss02::THIS;
+
 ccBoss02::ccBoss02()
 {
     int i;

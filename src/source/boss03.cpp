@@ -2390,6 +2390,8 @@ void ccBoss03::OnThinkFall()
 static char* Boss03SlaveAnmTbl[24] = {
     "ANM_ex31atc0", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "ANM_ex31atc0", 0, 0, 0, 0,
 };
+ccStream* ccBoss03Leaf::cmn_ccsc;
+
 ccBoss03Leaf::ccBoss03Leaf()
 {
     SetBaseParam(ccGetBossParam(11), &param);

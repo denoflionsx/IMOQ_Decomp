@@ -349,17 +349,19 @@ extern int tableAbilityDownS1[7];
 extern int tableAbilityDownS2[7];
 
 // Static in retail; .sbss is still assembly
-extern ccEffectCtrl* effc;
-extern ccEffectCtrl* effcStr;
+static ccEffectCtrl* effc;
+static ccClutChunk* WoodClt1;
+static ccClutChunk* WoodClt2;
+static ccAnmChunk* effTCDrillNut;
+static ccAnmChunk* effTCDrillAct;
+static ccStream* effTCDrillCcs;
+static ccEffectCtrl* effcStr;
+ccLayer* effSBL;
+static unsigned int effectSerialNum;
+ccClutChunk* hitMarkStrClut;
+ccClutChunk* hitRingStrClut1;
+ccClutChunk* hitRingStrClut2;
 extern int strEffectStopFlag;
-extern ccLayer* effSBL;
-extern unsigned int effectSerialNum;
-extern ccAnmChunk* effTCDrillNut;
-extern ccAnmChunk* effTCDrillAct;
-extern ccStream* effTCDrillCcs;
-extern ccClutChunk* hitMarkStrClut;
-extern ccClutChunk* hitRingStrClut1;
-extern ccClutChunk* hitRingStrClut2;
 static ccEffect effWork[500];
 static ccEffect2 effWork2[100];
 static ccEffect effStrWork[50];
@@ -372,8 +374,6 @@ ccParticleGenerator ccpgSmoke(0, 0, 0, 0, 0);
 ccParticleGenerator ccpgPawSmoke(0, 0, 0, 0, 0);
 ccParticleGenerator hitPhotonDummyG(0, 0, 0, 0, 0);
 ccParticleGenerator hitPhotonDummyStrG(0, 0, 0, 0, 0);
-extern ccClutChunk* WoodClt1;
-extern ccClutChunk* WoodClt2;
 
 extern ccParticleGeneratorParam particleGeneratorTbl[];
 

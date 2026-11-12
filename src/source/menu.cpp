@@ -47,6 +47,8 @@
 #include "system/system.h"
 #include "system/thread.h"
 
+ccMenuCtrl* ccMenu;
+
 extern ccSprite* menuWin;
 extern ccSprite* fontTex;
 void ccInitMenuWindow(ccLayer* layer);

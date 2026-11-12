@@ -32,19 +32,21 @@
 
 extern ccChar* cmndEneRoot;
 extern ccChar* cmndPcRoot;
-extern int ocarinaUseFlag;
+ccAISystem* ccAISys;
+float aiOpenDirc;
+int checkHealSkillOtherSPCFlag;
+int checkSkillOtherSPCFlag;
+int ocarinaUseFlag;
+int SelectAttackSkillResult;
+int SkillDamageValueAttributeCritical;
+int SkillDamageValueAttributeGuard;
 extern int landMarkNum;
 extern ccLandmark* naviMapPtr;
 extern int partyStrategy;
-extern float aiOpenDirc;
 unsigned short fpAngleOffset[4] = { 0x0000, 0x5000, 0xB000, 0x8000 };
 float fpOkRange = 120.0f;
 float CFOFP = 2.5f;
 extern short spcBattleCondition;
-extern int checkSkillOtherSPCFlag;
-extern int SkillDamageValueAttributeCritical;
-extern int SkillDamageValueAttributeGuard;
-extern int checkHealSkillOtherSPCFlag;
 
 // Chat lines per character
 extern char* deadOtherFellowMessages[];
@@ -7734,7 +7736,6 @@ int ccAI::BuffForUnusedFellow(int sid)
 
     return 0;
 }
-extern int SelectAttackSkillResult;
 
 static inline int UsableSkillNum(ccAI* ai, int stype)
 {

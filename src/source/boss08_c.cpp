@@ -379,6 +379,8 @@ inline void CopyDircOf(float* d, ccChar* c)
     sceVu0CopyVector(d, c->dirc);
 }
 
+ccBoss08_c* ccBoss08_c::cmn_thisPtr;
+
 ccBoss08_c::ccBoss08_c()
 {
     int i;

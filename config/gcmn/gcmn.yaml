@@ -519,14 +519,14 @@ segments:
   - {start: auto, type: o, name: src/source/spc.cpp, section: .ctor, linker_section_order: .init}
   - {start: 0x2fa05c, type: pad, name: pad_2FA05C, linker_section_order: .init}
   - {start: 0x2fa080, type: .bss, vram: 0x6fa880, name: source/areabk0}
-  - {start: 0x2fa080, type: bss, vram: 0x6fa900, name: source/entctrl}
+  - {start: 0x2fa080, type: .bss, vram: 0x6fa900, name: source/entctrl}
   - {start: 0x2fa080, type: .bss, vram: 0x6faa60, name: source/rtownnpc}
   - {start: 0x2fa080, type: .bss, vram: 0x6faa70, name: source/ccnavi}
   - {start: 0x2fa080, type: .bss, vram: 0x72ead0, name: source/BreakMirror}
   - {start: 0x2fa080, type: .bss, vram: 0x72eb10, name: source/gamectrl}
   - {start: 0x2fa080, type: .bss, vram: 0x72efe0, name: source/menu}
-  - {start: 0x2fa080, type: bss, vram: 0x72fb00, name: source/common}
-  - {start: 0x2fa080, type: bss, vram: 0x7302e0, name: source/player}
+  - {start: 0x2fa080, type: .bss, vram: 0x72fb00, name: source/common}
+  - {start: 0x2fa080, type: .bss, vram: 0x7302e0, name: source/player}
   - {start: 0x2fa080, type: .bss, vram: 0x730310, name: source/party}
   - {start: 0x2fa080, type: .bss, vram: 0x730330, name: source/spc}
   - {start: 0x2fa080, type: .bss, vram: 0x730560, name: source/world}

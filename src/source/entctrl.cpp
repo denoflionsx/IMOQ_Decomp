@@ -24,6 +24,8 @@
 #include "system/system.h"
 #include "system/thread.h"
 
+ccEntryCtrl* g_entCtrl;
+
 class ccDispDrainEnemy {
 public:
     /* 0x00 */ int eflag;
@@ -61,13 +63,13 @@ public:
 ccEntryList g_entryList = { 0 };
 extern ccEnemyList ccEnemyListInfo[5][7];
 int ccRegisterEnemyRange = -1;
-extern int ccRegisterEnemyTbl[8];
+int ccRegisterEnemyTbl[8];
+int ccRegisterDrainTbl[16];
+int ccRegisterGimmickTbl[45];
+int ccRegisterNpcTbl[16];
 int ccRegisterEnemyNum = -1;
-extern int ccRegisterDrainTbl[16];
 int ccRegisterDrainNum = -1;
-extern int ccRegisterGimmickTbl[45];
 int ccRegisterGimmickNum = -1;
-extern int ccRegisterNpcTbl[16];
 int ccRegisterNpcNum = -1;
 
 void ccInitRegisterEnemy();

@@ -71,7 +71,7 @@ public:
     void SetDircZ(unsigned short d);
 };
 
-extern ccFellow* nowFellowPtr;
+ccFellow* nowFellowPtr;
 extern int SelectAttackSkillResult;
 extern ccSPC ccSpcManager;
 extern int gateHackingOutID;

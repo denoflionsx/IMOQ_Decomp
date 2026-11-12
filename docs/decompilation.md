@@ -3776,6 +3776,15 @@ trailing NULs only where the next object's retail address needs them (MWCC align
 literals of 16 bytes or more to 16, shorter ones to 8). `effect2`'s 58 literal
 fallbacks were left from before its functions compiled and are gone.
 
+Uninitialised data follows definition order: MWCC gives each object its own `.bss` or
+`.sbss` section (small objects 4-aligned, 8-byte objects 8-aligned, arrays of 16 bytes or
+more 16-aligned) and the linker keeps them in order. Units define their `.bss`/`.sbss`
+variables in DWARF address order where their `extern`s were, static class members
+(`ccBoss02::THIS`) before the class's first member function; this covers `particle`'s
+pools and 22 other units' pieces. `sndlib`'s Splat `.sbss` piece also held `sndSYS`'s
+first statics; they stay in assembly as `sndSYS_sbss`, because retail places `sndAddr`
+and `msinBfCtx` 16 bytes apart where MWCC packs them 8 apart.
+
 Four units keep literal fallbacks because retail created a literal earlier than any
 compiled use. MWCC numbers and places a literal when it generates code that uses it; an
 inline function that is never called creates none.

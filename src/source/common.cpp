@@ -34,7 +34,7 @@ public:
     /* 0x6C */ int conditionNum;
 }; /* size 0x70 */
 
-extern ccStoreCondition storeCondition[18];
+static ccStoreCondition storeCondition[18];
 
 class ccLevelUpTbl {
 public:
