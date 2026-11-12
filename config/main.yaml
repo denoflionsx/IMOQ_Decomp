@@ -360,7 +360,8 @@ segments:
   - [0x2073d0, .data, source/sndSYS]
   - {start: 0x207410, type: data, name: source/snddtbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/snddtbl.cpp, section: .data, linker_section_order: .data}
-  - [0x208db0, data, source/sndtbl]
+  - {start: 0x208db0, type: data, name: source/sndtbl, linker_entry: false}
+  - {start: auto, type: o, name: src/source/sndtbl.cpp, section: .data, linker_section_order: .data}
   - [0x20bd80, .data, source/strdemo]
   - {start: 0x20bf70, type: data, name: source/strtbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/strtbl.cpp, section: .data, linker_section_order: .data}
@@ -375,14 +376,18 @@ segments:
   - [0x217ec0, data, source/evtbl]
   - {start: 0x235de0, type: data, name: source/evmsg, linker_entry: false}
   - {start: auto, type: o, name: src/source/evmsg.cpp, section: .data, linker_section_order: .data}
-  - [0x23bb10, data, source/evWav1]
+  - {start: 0x23bb10, type: data, name: source/evWav1, linker_entry: false}
+  - {start: auto, type: o, name: src/source/evWav1.cpp, section: .data, linker_section_order: .data}
   - {start: 0x23e810, type: data, name: source/menumsg, linker_entry: false}
   - {start: auto, type: o, name: src/source/menumsg.cpp, section: .data, linker_section_order: .data}
   - [0x23ef80, .data, source/particle]
   - [0x23f230, .data, source/effect]
-  - [0x240220, data, source/ptcltbl]
-  - [0x2450f0, data, source/evWav2]
-  - [0x2457f0, data, source/tradelst]
+  - {start: 0x240220, type: data, name: source/ptcltbl, linker_entry: false}
+  - {start: auto, type: o, name: src/source/ptcltbl.cpp, section: .data, linker_section_order: .data}
+  - {start: 0x2450f0, type: data, name: source/evWav2, linker_entry: false}
+  - {start: auto, type: o, name: src/source/evWav2.cpp, section: .data, linker_section_order: .data}
+  - {start: 0x2457f0, type: data, name: source/tradelst, linker_entry: false}
+  - {start: auto, type: o, name: src/source/tradelst.cpp, section: .data, linker_section_order: .data}
   - [0x248410, .data, source/calc]
   - [0x248420, pad, pad_248420]
   - [0x248480, .rodata, source/mwUtils_PS2]
@@ -656,12 +661,14 @@ segments:
   - [0x277cf4, .sdata, source/strdemo]
   - [0x277d20, .sdata, source/world_man]
   - [0x277d28, .sdata, source/evmng]
-  - [0x277d60, sdata, source/evWav1]
+  - {start: 0x277d60, type: sdata, name: source/evWav1, linker_entry: false}
+  - {start: auto, type: o, name: src/source/evWav1.cpp, section: .sdata, linker_section_order: .sdata}
   - {start: 0x277d70, type: sdata, name: source/menumsg, linker_entry: false}
   - {start: auto, type: o, name: src/source/menumsg.cpp, section: .sdata, linker_section_order: .sdata}
   - [0x277e98, .sdata, source/menuwin]
   - [0x277ee8, .sdata, source/effect]
-  - [0x277fc0, sdata, source/evWav2]
+  - {start: 0x277fc0, type: sdata, name: source/evWav2, linker_entry: false}
+  - {start: auto, type: o, name: src/source/evWav2.cpp, section: .sdata, linker_section_order: .sdata}
   - [0x277fd0, .sdata, source/calc]
   - [0x277fd4, sdata, source/evWav3]
   - [0x277fe0, sdata, source/evWav4]
@@ -704,7 +711,8 @@ segments:
   - {start: auto, type: o, name: src/source/kyviaGomora.cpp, section: .sdata, linker_section_order: .sdata}
   - {start: 0x2781f8, type: sdata, name: source/effect2, linker_entry: false}
   - {start: auto, type: o, name: src/source/effect2.cpp, section: .sdata, linker_section_order: .sdata}
-  - [0x278200, sdata, source/navitbl]
+  - {start: 0x278200, type: sdata, name: source/navitbl, linker_entry: false}
+  - {start: auto, type: o, name: src/source/navitbl.cpp, section: .sdata, linker_section_order: .sdata}
   - [0x278208, sdata, source/msgtbl]
   - [0x278228, sdata, source/gamectrl]
   - [0x278230, sdata, source/menu]

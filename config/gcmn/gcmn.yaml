@@ -258,7 +258,8 @@ segments:
   - [0x1d4e50, .data, source/town05]
   - [0x1d50a0, data, source/entctrl]
   - [0x1d50e0, data, source/enesub]
-  - [0x1d51d0, data, source/enelist]
+  - {start: 0x1d51d0, type: data, name: source/enelist, linker_entry: false}
+  - {start: auto, type: o, name: src/source/enelist.cpp, section: .data, linker_section_order: .data}
   - [0x1d9b18, .data, source/enemy1]
   - [0x1dab60, .data, source/enemy2]
   - [0x1db340, .data, source/enemy3]
@@ -308,12 +309,14 @@ segments:
   - [0x1eda30, .data, source/pgbreed]
   - [0x1ee010, .data, source/pgrider]
   - [0x1ee118, .data, source/ccnavi]
-  - [0x1ee130, data, source/efftblB]
+  - {start: 0x1ee130, type: data, name: source/efftblB, linker_entry: false}
+  - {start: auto, type: o, name: src/source/efftblB.cpp, section: .data, linker_section_order: .data}
   - {start: 0x1f1560, type: data, name: source/enemytbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/enemytbl.cpp, section: .data, linker_section_order: .data}
   - {start: 0x2128b0, type: data, name: source/bosstbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/bosstbl.cpp, section: .data, linker_section_order: .data}
-  - [0x213ca0, data, source/navitbl]
+  - {start: 0x213ca0, type: data, name: source/navitbl, linker_entry: false}
+  - {start: auto, type: o, name: src/source/navitbl.cpp, section: .data, linker_section_order: .data}
   - {start: 0x218c60, type: data, name: source/npctbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/npctbl.cpp, section: .data, linker_section_order: .data}
   - {start: 0x21d8f0, type: data, name: source/gimtbl, linker_entry: false}
@@ -326,12 +329,14 @@ segments:
   - {start: auto, type: o, name: src/source/seWavTbl.cpp, section: .data, linker_section_order: .data}
   - {start: 0x2310f0, type: data, name: source/msgtbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/msgtbl.cpp, section: .data, linker_section_order: .data}
-  - [0x238d60, data, source/setbl]
+  - {start: 0x238d60, type: data, name: source/setbl, linker_entry: false}
+  - {start: auto, type: o, name: src/source/setbl.cpp, section: .data, linker_section_order: .data}
   - {start: 0x23a0d0, type: data, name: source/equiptbl, linker_entry: false}
   - {start: auto, type: o, name: src/source/equiptbl.cpp, section: .data, linker_section_order: .data}
   - [0x2474c0, data, source/charitem]
   - [0x247850, data, source/shoplist]
-  - [0x247e70, data, source/itemlist]
+  - {start: 0x247e70, type: data, name: source/itemlist, linker_entry: false}
+  - {start: auto, type: o, name: src/source/itemlist.cpp, section: .data, linker_section_order: .data}
   - [0x2505a0, .data, source/gameover]
   - [0x2505b0, .data, source/gamectrl]
   - [0x2505e0, .data, source/menu]

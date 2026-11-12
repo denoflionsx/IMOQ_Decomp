@@ -3694,6 +3694,18 @@ Three effect-generator words formerly read as references into
 Their `MIPS_NONE` annotations preserve these numeric fields without exporting
 the unrelated private item array.
 
+Ten further data-only units define their tables in C++: `setbl`, `itemlist`,
+`navitbl`, `enelist` and `efftblB` in GCMN, and `ptcltbl`, `sndtbl`, `evWav1`,
+`evWav2` and `tradelst` in main. Each keeps the retail DWARF's declaration order,
+names, linkage and types, with the record classes defined in the unit. Pointers are
+symbolic: a pointer into a two-dimensional table names its element (`sqVoltypeA[0]`).
+Bitfields pack from the low bit within storage units of their declared type, as in
+`particle.h`. Members whose offsets show 16-byte alignment, such as particle
+force fields' `force` and landmarks' `pos`, are `sceVu0FVECTOR`; the dump records them
+as `float[4]`. `navitbl`'s eight-byte `mainLine26` and the voice tables' small pointers
+live in main's small data, which main's layout places from the compiled objects.
+Every declaration links at its DWARF address, and all five image hashes pass.
+
 `source/sdmng.cpp` links all 78 native functions; `NextProccess` keeps its
 zero-selection branch pair with a labeled `FAKEMATCH` dead store. The
 memory-card manager and save-menu callers agree on the slot information,
