@@ -9,11 +9,11 @@ A CCS folder holds ccs.json, which lists the file's chunks in order, plus:
   animations/<ANM name>.json     Anime chunks: object controller tracks and frame chunks (see animation.py)
   frames.json, audio.wav         a cutscene's frame stream and its audio (see frames.py); short streams
                                  without audio stay in ccs.json as the Frame chunk's "stream"
-  other.bin                      remaining chunks, referenced by offset and size
+  other.bin                      remaining chunks, referenced by offset and size (none on the retail disc)
 
-Objects, materials, clumps, and dummy positions are decoded into ccs.json fields; object references
-are indices into the Index chunk's object list, which ccs.json also holds. Palette alpha uses the PS2
-range, where 0x80 is opaque; PNG alpha rescales it to 0-255.
+The header (file name, version, frame count, scene sizes), objects, materials, clumps, and dummy positions are
+decoded into ccs.json fields; object references are indices into the Index chunk's object list, which ccs.json
+also holds. Palette alpha uses the PS2 range, where 0x80 is opaque; PNG alpha rescales it to 0-255.
 """
 import json
 import math
@@ -40,6 +40,22 @@ def alpha_from_png(alpha):
 
 
 assert all(alpha_from_png(alpha_to_png(a)) == a for a in range(129))
+
+
+def header_fields(payload):
+    """ccStream::DecodeHeaderSection's fields: the file name, version, frame count, and each scene's size."""
+    if len(payload) < 48 or payload[:4] != b'CCSF':
+        return None
+    version, padding, frame_max, scene_count = struct.unpack_from('<HHII', payload, 36)
+    if len(payload) != 48 + scene_count * 4:
+        return None
+    fields = {'name': name_field(payload[4:36]), 'version': version, 'frames': frame_max,
+              'scenes': list(struct.unpack_from(f'<{scene_count}I', payload, 48))}
+    if padding:
+        fields['padding'] = padding
+    if name_bytes(fields['name']) != payload[4:36]:
+        return None
+    return fields
 
 
 def name_field(field):
@@ -161,7 +177,11 @@ def unpack(data, directory):
             entry['tag'] = tag
         if words * 4 != len(payload):
             entry['words'] = words
-        if kind_word == 0x0002:
+        if kind_word == 0x0001 and header_fields(payload) is not None:
+            entry.update(header_fields(payload))
+        elif kind_word == 0x0003 and not payload:
+            pass  # the Setup section marker; its chunks follow
+        elif kind_word == 0x0002:
             files, objects = struct.unpack_from('<II', payload)
             entry['files'] = [name_field(payload[8 + i * 32:40 + i * 32]) for i in range(files)]
             base = 8 + files * 32
@@ -283,7 +303,13 @@ def pack(directory):
             out += other[offset:offset + size]
             continue
         kind = chunk_kind(entry['type'])
-        if kind == 0x0002:
+        if kind == 0x0001 and 'name' in entry:
+            payload = b'CCSF' + name_bytes(entry['name']) + struct.pack(
+                f'<HHII{len(entry["scenes"])}I', entry['version'], entry.get('padding', 0), entry['frames'],
+                len(entry['scenes']), *entry['scenes'])
+        elif kind == 0x0003 and set(entry) <= {'type', 'tag', 'words'}:
+            payload = b''
+        elif kind == 0x0002:
             payload = struct.pack('<II', len(entry['files']), len(entry['objects']))
             payload += b''.join(name_bytes(name) for name in entry['files'] + entry['objects'])
             payload += bytes.fromhex(entry.get('tail', ''))

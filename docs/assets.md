@@ -23,7 +23,7 @@ rebuild byte for byte. Packing reruns only when a file or folder under `disc/` c
 | Disc file | Editable form |
 | --- | --- |
 | `DATA/DATA.BIN` | `DATA/DATA.BIN.json` (categories, files, gzip names and times) and one folder per CCS file under `DATA/DATA.BIN/<category>/` |
-| CCS file | `ccs.json` (chunk list, object names, objects, materials, clumps, dummies), `textures/*.png`, `palettes/*.png`, `models/*.json`, `collisions/*.json`, `animations/*.json`, `frames.json` and `audio.wav` (cutscenes), `other.bin` |
+| CCS file | `ccs.json` (chunk list, object names, objects, materials, clumps, dummies), `textures/*.png`, `palettes/*.png`, `models/*.json`, `collisions/*.json`, `animations/*.json`, `frames.json` and `audio.wav` (cutscenes) |
 | `VOICE*/SPC*.BIN`, `BGM.BIN`, `FOOD*.BIN`, `PGUSO*`, `FOUNT*`, `PARTY*`, `SPCTALK*`, `PRESENT*`, `INU*` | `<bank>.json` and one WAV per line (48 kHz; `BGM` is stereo); `VOICE/seWavTbl.json` and `VOICE/voicetbl.json` map GCMN's line tables to the files |
 | `EVVOL*` banks | one WAV per bank |
 | `STREAM/*.BIN` | `STREAM/streams.json` (members, retail tables) and one CCS folder per member under `STREAM/<archive>/` |
@@ -376,6 +376,11 @@ chunks in streams use tag `0x0000`.
 The size field is wrong for `Texture` and `Model` chunks; their extents come from
 their contents. With those two layouts, all 1,289 extracted CCS files parse to their
 end without searching for the next chunk.
+
+`ccs.json` names the `Header` fields as `ccStream::DecodeHeaderSection` reads them:
+the file `name`, `version` (at least 0x90; 0x100 on the disc), the frame count
+`frames`, and each scene's size in `scenes`. The empty `Setup` marker that follows
+keeps its zero tag. No retail CCS file needs `other.bin` any more.
 
 A file begins with `Header` (`CCSF` and the file name), `Index`, and `Setup`, then
 setup chunks, then a `Frame` section of per-frame chunks, each frame starting with
