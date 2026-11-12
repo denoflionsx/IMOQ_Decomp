@@ -1955,8 +1955,7 @@ expansion. The complete function matches with EE GCC 2.96. Read-only data owns
 all 84 constant bytes, with the retail ELF's local `atanhi`, `atanlo`, `aT`,
 `one`, and `huge` names restored. No assembly fallbacks remain.
 
-`sdk/sceSdRemoteInit.c` is an unlinked EE GCC 2.9 draft of four sound RPC
-functions. Typed m2c recovers binding, DMA submission and polling, callback
+`sdk/sceSdRemoteInit.c` links four EE GCC 2.9 sound RPC functions from C. Typed m2c recovers binding, DMA submission and polling, callback
 replacement, and command-specific transfer layouts. The
 [reference SDK header](https://github.com/parappadev/parappa2/blob/main/include/rtl/ee/libsdr.h)
 confirms one fixed `sceSdRemote` argument followed by varargs. The dispatcher
@@ -1968,10 +1967,14 @@ The binding delay is an empty counted loop; explicit NOP assembly adds
 instructions absent from retail. DMA and callback functions match exactly,
 and binding agrees apart from its string relocation name. The dispatcher
 retains callback registration order and an unspecified return on the `0x8140`
-receive path, but its stack reservation and prologue scheduling still differ.
-The full-EABI structured argument-list variant from
+receive path. Copying the six words with an ascending counter gives retail's
+prologue scheduling. Retail reserves 16 more bytes of local frame; an unused
+`int pad[4]` (`FAKEMATCH`) reproduces them. An address-taken `va_list`, a reader
+taking `va_list*`, structured argument lists and offset indexing do not. The
+full-EABI structured argument-list variant from
 [GCC's header](https://github.com/gcc-mirror/gcc/blob/releases/gcc-2.95.3/gcc/ginclude/va-mips.h)
-changes the frame size but also adds stores absent from retail.
+changes the frame size but also adds stores absent from retail. Its text and
+rodata link from C; data and BSS remain assembly-owned.
 
 All writable state remains assembly, including the DMA descriptor's relocatable
 assembler-named reference and unresolved callback-stack allocation. YAML and
