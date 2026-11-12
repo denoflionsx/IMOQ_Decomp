@@ -2,7 +2,6 @@
 #define CCEFF_STREAM_CONSTRUCTOR
 #define CCCLUMP_STREAM_CTOR
 #define CCMODEL_CHANGE_CLUT
-#include "include_asm.h"
 
 #pragma inline_depth(4)
 
@@ -2350,7 +2349,6 @@ ccEffectElement* ccTreeUpheavalMngrElement::_EntryLevel4(int s)
 void ccTreeUpheavalMngrElement::_SetupLevel3()
 {
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3289);
 // One big tree with roots and falling leaves
 void ccTreeUpheavalMngrElement::_SetupLevel4()
 {
@@ -4436,16 +4434,6 @@ void ccLightBallElement::Init(float* pos, short attr)
     m_gpBall->pTexMod = tex;
     startParticleGenerator(m_gpBall);
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit3291);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit4670);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5107);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5108);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5109);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5110);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5111);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5112);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5113);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5172);
 // Fades in over six frames
 ccDarkHandElement::ccDarkHandElement()
 {
@@ -4573,7 +4561,6 @@ void ccDarkBallElement::Draw()
         m_gpStar->pauseFlag = 0;
     }
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5565);
 ccFireElement::ccFireElement()
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
@@ -4646,10 +4633,6 @@ void ccNeedleElement::Draw()
     needle->SetTransparency(m_transparency);
     needle->Draw();
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5600);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5601);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5602);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5603);
 ccStarElement::ccStarElement()
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
@@ -4710,10 +4693,6 @@ void ccRockElement::Draw()
     cmp->SetTransparency(m_transparency);
     cmp->Draw();
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5745);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5746);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5747);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5748);
 ccDarkElement::ccDarkElement()
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
@@ -4885,16 +4864,6 @@ ccRingElement::~ccRingElement()
 {
     delete EffCmp;
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5925);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5975);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5976);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5977);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5978);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5979);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5980);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5981);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5982);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit5983);
 // Mode is a ring texture id
 void ccRingElement::SetModel(int Mode)
 {
@@ -5355,13 +5324,6 @@ void ccBlantchElement::Draw()
     tree->SetTransparency(m_transparency);
     tree->Draw();
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6408);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6409);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6410);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6411);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6519);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6520);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6521);
 ccDarkBatElement::ccDarkBatElement()
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
@@ -5386,14 +5348,6 @@ void ccDarkBatElement::Draw()
         anm->SetAnm(anm->anmChunk, 0);
     }
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6758);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6759);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6760);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6761);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6763);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6764);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6765_6AC510);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6766);
 inline void* GetSubst(ccAnm* anm, char* name)
 {
     return anm->GetSubstAdrsF(name, 0);
@@ -5469,19 +5423,6 @@ void ccExplodeElement::Draw()
         m_delFlag = 1;
     }
 }
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6828);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6829);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6830);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6831);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6832);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6833);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6873);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6874);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6875);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6876);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6877);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6878);
-INCLUDE_RODATA("asm/gcmn/nonmatchings/source/effect2", lit6879);
 // gp/vp/rp/fp: generation, motion, radius, fade parameters
 ccEnergyGrowElement::ccEnergyGrowElement(float* gp, float* vp, float* rp, float* fp, int type)
 {
