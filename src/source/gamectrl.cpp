@@ -45,18 +45,21 @@ public:
     /* 0x38 */ float sy;
 }; /* size 0x40 */
 
-extern ccChar* cmndPcRoot;
-extern ccChar* cmndPcLast;
-extern ccChar* cmndEneRoot;
-extern ccChar* cmndEneLast;
-extern ccChar* cmndObjRoot;
-extern ccChar* cmndObjLast;
-extern ccChar* cmndSortRoot;
-extern ccChar* cmndTarget;
-extern ccChar* cmndTargetPrev;
-extern int cmndTargetPriNum;
-extern ccRecoveryReq recoveryReq[16];
-extern ccFlyFont flyFontCtrl[16];
+ccChar* cmndPcRoot;
+ccChar* cmndPcLast;
+ccChar* cmndEneRoot;
+ccChar* cmndEneLast;
+ccChar* cmndObjRoot;
+ccChar* cmndObjLast;
+ccChar* cmndSortRoot;
+ccChar* cmndTarget;
+ccChar* cmndTargetPrev;
+int cmndTargetFix;
+int cmndTargetPriNum;
+int compulsionGameOver;
+int menuClrWait;
+static ccRecoveryReq recoveryReq[16];
+static ccFlyFont flyFontCtrl[16];
 extern char ffMissStr[5];
 
 static int ccCheckTargetRange(ccChar* cmnd);
@@ -64,9 +67,6 @@ static int Int2StrFF(char* str, int r, int k);
 int ccCalcTagPos(float (&pos)[4], int (&hv)[4], float* ofs);
 ccChar* ccCheckTargetTypeId(int type, int id);
 
-extern int cmndTargetFix;
-extern int menuClrWait;
-extern int compulsionGameOver;
 static void ccSortCmnd(ccChar* cmnd);
 static ccChar* ccSelectTarget(int f);
 static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim);
@@ -1583,3 +1583,4 @@ ccDamUprStr* ccEntryFlyFontNew(int col, int num, float*, ccChar* ch, float sx, f
     return ccDamUprStr::AddStr(str, col, 3, ch, sx, sy);
 }
 
+ccList2 ccDamUprStr::root;

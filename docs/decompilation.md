@@ -4383,6 +4383,16 @@ inline angle wrappers change register allocation without resolving it.
 
 ### Game control thread
 
+The unit owns its command-list roots, target state and damage-string list root
+in main's small BSS. The small-BSS boundary before `menu` is at `ccMenu`, not
+`cmndTarget`; retail DWARF assigns the intervening globals to `gamectrl`.
+Defining `ccDamUprStr::root` invokes the existing `ccList2` constructor and
+emits the exact global initializer, including destructor registration. The
+recovery and fly-font arrays and the compiler's registration record are
+source-owned GCMN BSS. Their addresses and alignments agree with retail; the
+initializer's relocations reference the linked root, destructor and record.
+The initializer is outside the text-progress denominator.
+
 `ccThGameCtrl`'s retail records were the guide. `cmnd`, `pl`, both `ch` locals,
 `tscbG` and `con` are located `v0` while their values live in saved registers,
 which is the mark of a value handed over by an inline: `LeaderOf(&ccPartyManager)`,

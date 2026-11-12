@@ -493,7 +493,8 @@ segments:
   - [0x2f5f50, .rodata, source/dungeon]
   - [0x2f95f8, .rodata, source/tobj]
   - [0x2f9650, rodata, source/BossSkilltbl]
-  - {start: 0x2f9f80, type: asm, name: source/gamectrl.sinit, linker_section: .init, linker_section_order: .init}
+  - {start: 0x2f9f80, type: asm, name: source/gamectrl.sinit, linker_section: .init, linker_section_order: .init, linker_entry: false}
+  - {start: auto, type: o, name: src/source/gamectrl.cpp, section: .init, linker_section_order: .init}
   - {start: 0x2f9fc0, type: asm, name: source/menu.sinit, linker_section: .init, linker_section_order: .init}
   - {start: 0x2fa000, type: asm, name: source/spc.sinit, linker_section: .init, linker_section_order: .init, linker_entry: false}
   - {start: auto, type: o, name: src/source/spc.cpp, section: .init, linker_section_order: .init}
@@ -504,7 +505,7 @@ segments:
   - {start: 0x2fa080, type: .bss, vram: 0x6faa60, name: source/rtownnpc}
   - {start: 0x2fa080, type: .bss, vram: 0x6faa70, name: source/ccnavi}
   - {start: 0x2fa080, type: .bss, vram: 0x72ead0, name: source/BreakMirror}
-  - {start: 0x2fa080, type: bss, vram: 0x72eb10, name: source/gamectrl}
+  - {start: 0x2fa080, type: .bss, vram: 0x72eb10, name: source/gamectrl}
   - {start: 0x2fa080, type: bss, vram: 0x72efe0, name: source/menu}
   - {start: 0x2fa080, type: bss, vram: 0x72fb00, name: source/common}
   - {start: 0x2fa080, type: bss, vram: 0x7302e0, name: source/player}
