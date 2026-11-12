@@ -1396,6 +1396,12 @@ those two saved registers. `ConditionIconDisp` shares uprollstr's `GetCondition`
 temporary, and holds the type mask in `n0` before the icon loop. That keeps `n0` out of
 `MakePacket`'s `$a1` argument register, so `this` keeps 25 neighbours in the deciding
 simplify scan and is colored first, as in retail. `Disp` still colors `this` last.
+In `Disp`, a model of the colorer rebuilt from the compiler's interference graph shows
+`this` needs one more virtual neighbour in the final simplify scan; with it, 13 of the 16
+identified retail colors follow, leaving an `i`/`n1` swap. `DataDrainMenu`'s draft matches
+its case 0 drain section through a labeled probe local and its fade order through labeled
+padding; its nearby-enemy roll still colors differently, and ungating it moves
+`TradeMenuDisp`'s cursor constants.
 `GateMenu` counts its second and third loops in an extra `z` (`FAKEMATCH`; retail records
 none), which leaves `y` and `i` in retail's registers; `CurList(this)`,
 `switch (this->proccess)` and `++proccess` place its flash constants.
