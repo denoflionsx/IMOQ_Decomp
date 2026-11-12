@@ -610,7 +610,8 @@ class Writer:
         if key not in self.material_index:
             folder = self.folder
             label = 'shadow' if identifier is None else f'm{identifier}{"" if part is None else f"p{part}"}_{folder.name(identifier)}'
-            entry = {'name': label, 'pbrMetallicRoughness': {'metallicFactor': 0, 'roughnessFactor': 1}}
+            # The game draws both faces of its strips, so Blender must not cull back faces.
+            entry = {'name': label, 'pbrMetallicRoughness': {'metallicFactor': 0, 'roughnessFactor': 1}, 'doubleSided': True}
             image = folder.textures.get(folder.materials.get(identifier))
             # The game alpha-tests textures against their aref (0x80 is opaque), so see-through pixels are cut out at
             # aref / 128; textures without a reference, translucent materials, and shadows blend.

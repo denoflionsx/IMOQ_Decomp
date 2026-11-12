@@ -73,7 +73,8 @@ Edit textures in `textures/`; importing reads only meshes and animations. Materi
 are opaque unless their texture has see-through pixels. The renderer alpha-tests
 against the texture's `aref` (`aref * t >> 7` in the GS TEST register; 0x80 is
 opaque), so those materials are cut out at `aref / 128`. Translucent materials,
-textures without a reference, and shadows blend. Import it into Blender, edit, and export glTF over the same file,
+textures without a reference, and shadows blend. Materials are double-sided: strips
+wind both ways and the game draws both faces, so Blender must not cull back faces. Import it into Blender, edit, and export glTF over the same file,
 keeping mesh, material, and bone names, and including vertex colours, shape keys,
 and skinning (the defaults). Packing then rebuilds each model whose triangles
 changed (`tools/assets/gltf.py`): positions snap to the model's 16-bit grid, normals
