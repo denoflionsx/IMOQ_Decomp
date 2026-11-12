@@ -2599,7 +2599,7 @@ state: freelists and cached powers remain in `_reent`. Text and the
 constant tables link from C.
 
 `sdk/sceSifInitRpc.c` reconstructs all twenty-two SIF RPC routines from
-typed m2c and links sixteen in a partial C unit. `sifrpc.h` carries the receive, server, queue,
+typed m2c and links seventeen in a partial C unit. `sifrpc.h` carries the receive, server, queue,
 and callback declarations from the
 [SDK interfaces](https://github.com/ethteck/kh1/blob/master/include/sdk/ee/sifrpc.h).
 Private 64-byte packet slots, bind/call/data/reply views, and the runtime
@@ -2620,11 +2620,17 @@ write back the larger range. Direct DMA retries retain the native empty
 delay, without inserting NOPs or introducing volatile loop counters.
 Server removal retains the predecessor/head return behavior.
 
-EE GCC 2.9 reproduces sixteen routines in both compiler-only and placeholder
+EE GCC 2.9 reproduces seventeen routines in both compiler-only and placeholder
 comparisons. The reply handler, incoming data/bind/call handlers,
-`sceSifCallRpc`, and `sceSifRegisterRpc` retain their guarded drafts and
-assembly fallbacks: load/store ordering and register allocation still differ.
+and `sceSifCallRpc` retain their guarded drafts and assembly fallbacks:
+load/store ordering and register allocation still differ.
 The normal SDK pointer and callback types remain.
+Registration uses two empty compiler barriers, labeled `FAKEMATCH`, between
+the link clears, command store, and queue-head read. Default alias analysis
+otherwise hoists the head read ahead of initialization; disabling strict
+aliasing changes other matched functions. The barriers emit no instructions
+and preserve the SDK's typed fields. The original source's ordering boundary
+is still unknown.
 
 Three private 2,048-byte DMA tables retain 64-byte alignment, followed by
 the 44-byte runtime record. The split labels inside `_free_buffer` are
