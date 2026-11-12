@@ -311,7 +311,6 @@ static FsIob* get_iob(unsigned int i)
     return p;
 }
 
-#ifdef NON_MATCHING
 static void _sceFs_Rcv_Intr(void* packet, void* arg)
 {
     FsReplyValues values;
@@ -367,8 +366,12 @@ static void _sceFs_Rcv_Intr(void* packet, void* arg)
     }
     }
     if (values.id.value < 0) {
-        int id = -values.id.value;
-        values.id.value = id;
+        // FAKEMATCH: binding id to a2 keeps it apart from the temporary that is stored back; retail copies that
+        // temporary into a2 for the search, and every plain spelling merges the two.
+        register int id __asm__("$6");
+
+        values.id.value = -values.id.value;
+        id = values.id.value;
         for (i = 0; i < 32; i++) {
             if (_sceFs_q[i] == id) {
                 _sceFs_q[i] = -1;
@@ -380,9 +383,6 @@ static void _sceFs_Rcv_Intr(void* packet, void* arg)
         iSignalSema(values.id.value);
     }
 }
-#else
-INCLUDE_ASM("asm/main/nonmatchings/sdk/_sceFsIobSemaMK", _sceFs_Rcv_Intr);
-#endif
 
 static char* _fswildcard = "....";
 
