@@ -3,6 +3,7 @@
 #include "string.h"
 
 #pragma inline_depth(4)
+#pragma wchar_type on
 
 #pragma exceptions on
 
@@ -87,6 +88,27 @@ public:
     {
     }
 }; /* size 0xC */
+
+// Partial MSL locale declarations. The facet id's empty constructor leaves the
+// static initializer only its template guard; the unreferenced id is stripped.
+class locale {
+public:
+    class id {
+    public:
+        id()
+        {
+        }
+    };
+};
+
+template <class charT> class ctype {
+public:
+    static locale::id id;
+};
+
+template <class charT> locale::id ctype<charT>::id;
+
+template class ctype<wchar_t>;
 
 // Inlined MSL algorithm forms used by insertion.
 template <class InputIterator, class OutputIterator> inline OutputIterator copy(InputIterator first, InputIterator last, OutputIterator result)

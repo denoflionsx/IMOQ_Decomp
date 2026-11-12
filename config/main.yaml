@@ -487,7 +487,8 @@ segments:
   - [0x274560, .rodata, source/effect]
   - {start: 0x275100, type: asm, name: system/system.sinit, linker_section: .init, linker_section_order: .init, linker_entry: false}
   - {start: auto, type: o, name: src/system/system.cpp, section: .init, linker_section_order: .init}
-  - {start: 0x2751f0, type: asm, name: msl/iostream.sinit, linker_section: .init, linker_section_order: .init}
+  - {start: 0x2751f0, type: asm, name: msl/iostream.sinit, linker_section: .init, linker_section_order: .init, linker_entry: false}
+  - {start: auto, type: o, name: src/msl/iostream.cpp, section: .init, linker_section_order: .init}
   - {start: 0x275210, type: asm, name: system/libcc3d.sinit, linker_section: .init, linker_section_order: .init}
   - {start: 0x275310, type: asm, name: source/mother.sinit, linker_section: .init, linker_section_order: .init, linker_entry: false}
   - {start: auto, type: o, name: src/source/mother.cpp, section: .init, linker_section_order: .init}

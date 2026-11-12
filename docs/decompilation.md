@@ -2317,8 +2317,25 @@ The unit's data stays assembly-owned, RTTI records included. Insertion's two lit
 the length-error message and the throw's type list, bind to retail's `@5005` and `@5006`
 there by content (see the build notes). Compiled exception tables are discarded:
 retail's exception table and index are empty. The matched methods need only references
-to the assembly-owned vtables; unused compiler vtables are discarded. The native
-initializer and its guard remain assembly-owned.
+to the assembly-owned vtables; unused compiler vtables are discarded.
+
+The static initializer comes from the explicit `ctype<wchar_t>` instantiation, whose
+facet id has an empty inline constructor, so `__sinit_iostream.cpp` only sets the
+template guard. `wchar_type` gives the DWARF's `ctype<w>` mangling. Retail dead-stripped
+the unreferenced id (the DWARF records it, the symbol table does not), so the guard's
+`.sbss` stays assembly: the `-nodead` link would keep the compiled id ahead of it.
+
+The linked methods use the default exception and RTTI settings. Exception
+support is enabled only for the insertion draft, whose reference-counted
+constructor retains its allocation-failure cleanup. The matched methods need
+only references to the assembly-owned vtables;
+unused compiler vtables are discarded. The insertion draft still emits its
+throw hierarchy. Its two literals stay
+in the original assembly-linked rodata block. Configuration respects that
+ownership when extracting fallbacks and selecting compiled sections, so
+mwccgap does not duplicate them in the function fallback. The link's existing
+symbol-name map resolves the fallback's assembler-safe template spelling for C++ callers.
+The native initializer, its guard, and all unit data remain assembly-owned.
 
 `sdk/_initSeqAgain.c` reconstructs all nineteen MPEG sequence, reset,
 error, and DMA helpers from typed m2c. The partial decoder records cover
