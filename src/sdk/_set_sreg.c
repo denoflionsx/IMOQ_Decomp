@@ -1,3 +1,4 @@
+#include "include_asm.h"
 #include "eekernel.h"
 #include "sifrpc.h"
 #include "eetypes.h"
@@ -101,6 +102,7 @@ SifCmdData* sceSifGetDataTable(void)
     return &_data_table;
 }
 
+#ifdef NON_MATCHING
 void sceSifInitCmd(void)
 {
     int i;
@@ -155,6 +157,9 @@ void sceSifInitCmd(void)
     _csdata.header.opt = 0;
     sceSifSendCmd(0x80000002, &_csdata, sizeof(_csdata), 0, 0, 0);
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_set_sreg", sceSifInitCmd);
+#endif
 
 void sceSifExitCmd(void)
 {
@@ -255,6 +260,7 @@ unsigned int isceSifSendCmd(int cid, void* packet, int packet_size, void* src, v
     return _sceSifSendCmd(cid, 1, packet, packet_size, src, dest, size);
 }
 
+#ifdef NON_MATCHING
 static int _sceSifCmdIntrHdlr(int channel)
 {
     u_long128 packet[7];
@@ -301,7 +307,11 @@ static int _sceSifCmdIntrHdlr(int channel)
     __asm__ volatile("sync\n\tei" : : : "memory");
     return 0;
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_set_sreg", _sceSifCmdIntrHdlr);
+#endif
 
+#ifdef NON_MATCHING
 void sceSifWriteBackDCache(void* ptr, int size)
 {
     unsigned int start;
@@ -348,3 +358,6 @@ void sceSifWriteBackDCache(void* ptr, int size)
         start += 512;
     }
 }
+#else
+INCLUDE_ASM("asm/main/nonmatchings/sdk/_set_sreg", sceSifWriteBackDCache);
+#endif
