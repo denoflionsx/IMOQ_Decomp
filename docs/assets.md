@@ -108,8 +108,9 @@ Mip levels are separate PNGs. In `ccs.json`, a texture keeps the fields
 `Decode_Texture` reads besides those its images give (mip count and size): its CLUT,
 blit group, `flag`, `psm` (0x13 for 8-bit, 0x14 for 4-bit), alpha reference `aref`,
 and VRAM position `x` and `y`. A CLUT keeps its blit group, `flag`, `cpsm`, and VRAM
-position; its colour count follows its palette. Object references in `ccs.json` are indices into its
-`objects` list; the `name` fields are for reading and are ignored when packing.
+position; its colour count follows its palette. Object references in `ccs.json` are
+indices into its `objects` list; the `name` fields are for reading and are ignored
+when packing.
 
 `build/game.iso` rebuilds the disc image from `disc/iso/`: the retail system area,
 volume descriptors, path tables, and directories (`header.bin`), the data after the
