@@ -1,7 +1,5 @@
-#include "include_asm.h"
 #include "libmpeg.h"
 #include "libipu.h"
-#include "ee_mmi.h"
 #include "eekernel.h"
 #include "stdio.h"
 
@@ -243,86 +241,6 @@ static void (*_ri0[8])(MCRefDesc*) = { _ri0_000, _ri0_001, _ri0_010, _ri0_011, _
 
 int _isDirty[10] = { 1, 1, 0, 0, 0, 1, 1, 1, 1, 1 };
 unsigned int _showCount[16] = { 2, 0, 2, 0, 2, 3, 2, 3, 0, 0, 0, 0, 2, 4, 0, 6 };
-
-static inline u_long128 mc_addh(u_long128 a, u_long128 b)
-{
-    u_long128 result;
-
-    __asm__("paddh %0,%1,%2" : "=r"(result) : "r"(a), "r"(b));
-    return result;
-}
-
-static inline u_long128 mc_clip(u_long128 a, u_long128 maxval)
-{
-    u_long128 result;
-
-    __asm__("pminh %0,%1,%2\n\tpmaxh %0,%0,$0" : "=r"(result) : "r"(a), "r"(maxval));
-    return result;
-}
-
-static inline u_long128 mc_packb(u_long128 high, u_long128 low)
-{
-    u_long128 result;
-
-    __asm__("ppacb %0,%1,%2" : "=r"(result) : "r"(high), "r"(low));
-    return result;
-}
-
-static inline u_long128 mc_align(u_long128 high, u_long128 low, int bytes)
-{
-    u_long128 result;
-
-    __asm__("mtsab %3,0\n\tqfsrv %0,%1,%2" : "=r"(result) : "r"(high), "r"(low), "r"(bytes));
-    return result;
-}
-
-static inline u_long128 mc_lowbytes(u_long128 value)
-{
-    u_long128 result;
-
-    __asm__("pextlb %0,$0,%1" : "=r"(result) : "r"(value));
-    return result;
-}
-
-static inline u_long128 mc_highbytes(u_long128 value)
-{
-    u_long128 result;
-
-    __asm__("pextub %0,$0,%1" : "=r"(result) : "r"(value));
-    return result;
-}
-
-static inline u_long128 mc_one(void)
-{
-    u_long128 result;
-
-    __asm__("pnor %0,$0,$0\n\tpsrlh %0,%0,15" : "=r"(result));
-    return result;
-}
-
-static inline u_long128 mc_positive(u_long128 value)
-{
-    u_long128 result;
-
-    __asm__("pcgth %0,%1,$0\n\tpsrlh %0,%0,15" : "=r"(result) : "r"(value));
-    return result;
-}
-
-static inline u_long128 mc_half(u_long128 value)
-{
-    u_long128 result;
-
-    __asm__("psrlh %0,%1,1" : "=r"(result) : "r"(value));
-    return result;
-}
-
-static inline u_long128 mc_quarter(u_long128 value)
-{
-    u_long128 result;
-
-    __asm__("psrlh %0,%1,2" : "=r"(result) : "r"(value));
-    return result;
-}
 
 static int _motionComp0(MpegDecoder* dec, int mba, int inc, int mb_type, int motion_type, int PMV[2][2][2], int mv_field_sel[2][2], int* dmvector)
 {
@@ -1601,8 +1519,7 @@ void _copyAddRefImage(void* dst, void* ref, void* diff)
     );
 }
 
-// Clamps each halfword to 0..255 and packs the bytes. The clamp mask lives in this routine's text, between its loop and the
-// compiler's return; the two nops stand where the original aligned it to 16 bytes.
+// Clamps each halfword to 0..255 and packs the bytes. The aligned mask stays in this routine's text before the compiler's return.
 void _copyRefImage(void* dst, void* src)
 {
     __asm__ volatile(
@@ -1623,8 +1540,7 @@ void _copyRefImage(void* dst, void* src)
         "ppacb $10,$9,$8\n\t"
         "bnez $12,0b\n\t"
         "sq $10,-16(%0)\n\t"
-        "nop\n\t"
-        "nop\n"
+        ".align 4\n"
         "_maxval:\n"
         ".short 255,255,255,255,255,255,255,255\n\t"
         ".set reorder"

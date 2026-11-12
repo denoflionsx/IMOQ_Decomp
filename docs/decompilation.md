@@ -3102,15 +3102,14 @@ only the return; each is one assembly statement transcribed from retail. They
 retain zero-row handling for vertical interpolation,
 macroblock boundary skips, and the different signed-positive rounding biases.
 The `_rix_111` kernel changes its interpolation bias from two to one after
-the first output row, reusing the register for the averaging bias. The draft
-retains that behavior across the macroblock boundary. The two pixel-pack
+the first output row, reusing the register for the averaging bias, including
+across the macroblock boundary. The two pixel-pack
 routines retain wrapping halfword addition and signed clamping to `0..255`;
 they are hand-written assembly statements too. Retail keeps the eight-halfword
 clamp mask in `_copyRefImage`'s text, after two alignment `nop`s and ahead of
 the compiler's return, and `_copyAddRefImage` addresses it there, so the mask
-is a label inside that statement rather than a C object. The `nop`s are
-written out: an `.align` would raise the alignment of the function's section
-in the partial link.
+is a label inside that statement rather than a C object. Its `.align 4`
+retains the mask's 16-byte alignment and the complete text section's alignment.
 
 EE timestamps use `long`, matching the public MPEG declarations. Substituting
 `long long` changes alias analysis despite the identical 64-bit size: the
@@ -3133,24 +3132,23 @@ Splat's inferred `D_20000020` is a tag stride or reply-member offset after
 selecting an uncached alias, rather than a linked address; symbol metadata
 ignores that false pointer alongside the adjacent offsets.
 
-EE GCC 2.9 with assembler 2.96 reproduces the ordinary decoder routines in
-both objects. Earlier C versions of the vector kernels left a persistent GCC
+EE GCC 2.9 with assembler 2.96 matches the complete translation unit.
+Earlier C versions of the vector kernels left a persistent GCC
 register-precision mask that saved later `s7` values as quadwords; the
 assembly-statement kernels do not, so the motion-vector and timestamp routines
-save `s7` as retail does. Retail embeds `_maxval` inside `_copyRefImage`'s text,
-so the draft constant is compiled only with the drafts. The extracted reference
-treats this mixed code/data function as data and reports 64 functions for the
-65 entry points.
+save `s7` as retail does.
 
-The unit links from C alone, with its writable data. A skipped
+All 65 entry points and the unit's text, literals, writable data, and BSS link
+from C. Splat emits `_copyRefImage` as raw words and omits its two mask-address
+relocations, so objdiff leaves that function below 100%. Linked-byte and native
+relocation checks establish its match. `_updateRefImage` clears the selected
+image's validity before copying its metadata; preserve this order for GCC's
+alias scheduling. A skipped
 macroblock marks its record before the decoder's DC reset flag, and the slice
 loop advances the macroblock address and record index before the remaining
 increment. Bit reads compute the result before resetting the cached length.
 Motion-vector decoding follows the reference decoder's conditional residual
-reads. Compiled literals form one contiguous `.rodata` section, while each
-fallback's strings are sections of their own, so fallback-owned strings can
-only precede the whole compiled pool: a string-owning routine can leave its
-fallback only once every later string owner has. `_getAllRefs` keeps one variable for the field-line flag
+reads. `_getAllRefs` keeps one variable for the field-line flag
 passed to frame-picture references and for the reference-set selector of
 field pictures, with the field parity as a separate local; retail holds the
 first two in one register and the allocator's priority order needs their
@@ -3162,11 +3160,7 @@ initializers and assigns them after the declarations; initializers would
 create their temporaries ahead of the later variables and swap two slots.
 Variable-length decoding and the block-decoder wait read BP before taking a
 nonvolatile TOP snapshot once decoding stops, as in the ICO reference. Their
-busy-waits retain volatile accesses. `_updateRefImage` clears the output
-record's `valid` flag straight after selecting it, so the store fills the
-switch's delay slots and the picture type and structure are reloaded for the
-copies that follow; their shorter lifetimes also give them retail's registers.
-Its result is declared ahead of the reference count.
+busy-waits retain volatile accesses.
 
 ## Buffered formatted output
 
