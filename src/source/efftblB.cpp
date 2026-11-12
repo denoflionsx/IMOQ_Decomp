@@ -1,45 +1,7 @@
 // Particle generator and force-field parameters for effect set B.
 
 #include "libvu0.h"
-
-class ccParticleGeneratorParam {
-public:
-    /* 0x00 bit 0 */ unsigned short gType : 4;
-    /* 0x00 bit 4 */ unsigned short rType : 4;
-    /* 0x01 bit 0 */ unsigned short dType : 4;
-    /* 0x01 bit 4 */ unsigned char gSync : 1;
-    /* 0x01 bit 5 */ unsigned char pSync : 1;
-    /* 0x01 bit 6 */ unsigned char pRotRnd : 1;
-    /* 0x02 bit 0 */ unsigned short pPatRnd : 4;
-    /* 0x04 */ short gLife;
-    /* 0x08 */ float gRadius;
-    /* 0x0C */ short pLife;
-    /* 0x0E */ short pTex;
-    /* 0x10 */ short pDirc;
-    /* 0x12 */ short pRange;
-    /* 0x14 */ float pIV;
-    /* 0x18 */ float pGenRate;
-    /* 0x1C */ float gRadiusRR;
-    /* 0x20 */ float pLifeRR;
-    /* 0x24 */ float pIVRR;
-    /* 0x28 */ short pDircRR;
-    /* 0x2A */ short pRangeRR;
-    /* 0x2C */ short pFadeIn;
-    /* 0x2E */ short pFadeOut;
-    /* 0x30 */ short ffNum[4];
-}; /* size 0x38 */
-typedef char check_size_ccParticleGeneratorParam[sizeof(ccParticleGeneratorParam) == 0x38 ? 1 : -1];
-
-class ccParticleForceFieldParam {
-public:
-    /* 0x00 bit 0 */ unsigned char calcType : 1;
-    /* 0x01 */ unsigned char fieldType;
-    /* 0x02 */ unsigned char forceType;
-    /* 0x04 */ unsigned short rotate;
-    /* 0x08 */ float radius;
-    /* 0x10 */ sceVu0FVECTOR force;
-}; /* size 0x20 */
-typedef char check_size_ccParticleForceFieldParam[sizeof(ccParticleForceFieldParam) == 0x20 ? 1 : -1];
+#include "source/particle.h"
 
 ccParticleGeneratorParam g_pollenGenerator[1] = {
     { 0, 0, 0, 0, 0, 0, 0, 30, 5e+02f, 60, 104, 0, 16384, 15.0f, 5e+01f, 0.3f, 0.0f, 0.0f, -32768, 16384, 2048, 1024, { -1, -1, -1, -1 } },

@@ -1,7 +1,6 @@
 #define CCCHAR_BOSS_PARAM
 #define CCCHAR_ENEMY_PARAM
 #define CCOBJ_CHUNK_CTOR
-#define ENTRYAFTERIMAGE_T_CTOR
 
 #include "include_asm.h"
 #include "libvu0.h"

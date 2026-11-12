@@ -25,55 +25,9 @@
 #include "source/evmng.h"
 #include "source/skill.h"
 #include "source/sndlib.h"
+#include "source/personal.h"
 
 class ccItemParam;
-
-class ccAIParam {
-public:
-    /* 0x00 */ int job;
-    /* 0x04 */ float cautionRange;
-    /* 0x08 */ float territory;
-    /* 0x0C */ float armsRange;
-};
-
-// Partial layout
-class ccAI {
-public:
-    /* 0x00 bit 0 */ unsigned char manualSW : 1;
-    /* 0x00 bit 1 */ unsigned char followSW : 1;
-    /* 0x00 bit 2 */ unsigned char talkFlag : 1;
-    /* 0x00 bit 3 */ unsigned char runFlag : 1;
-    /* 0x00 bit 4 */ unsigned char remoteFlag : 1;
-    /* 0x00 bit 5 */ unsigned char goBackFlag : 1;
-    /* 0x00 bit 6 */ unsigned char inviteFlag : 1;
-    /* 0x00 bit 7 */ unsigned char selfFlag : 1;
-    /* 0x00 bit 8 */ int battleFlag : 2;
-    /* 0x00 bit 10 */ int targetFlag : 2;
-    /* 0x00 bit 12 */ int chatCmdFlag : 3;
-    /* 0x01 bit 7 */ unsigned char firstTime : 1;
-    /* 0x02 */ char unk_02[0x12]; // Unknown
-    /* 0x14 */ ccAIParam* param;
-    /* 0x18 */ char unk_18[0x68]; // Unknown
-    /* 0x80 */ signed short arrivalChatCnt;
-    /* 0x82 */ char unk_82[0x4]; // Unknown
-    /* 0x86 */ signed short actType;
-    /* 0x88 */ char unk_88[0x20]; // Unknown
-    /* 0xA8 */ float distTg;
-    /* 0xAC */ char unk_AC[0x6]; // Unknown
-    /* 0xB2 */ signed short atkTargetCnt;
-
-    int CheckSkillMask();
-    int SelectAttackSkill(ccChar* tp);
-    int UseItem(int iid, ccChar* tp);
-    void Brains();
-    void SysMsgWithdrawal();
-    void ChatMessageDamage(int dmg);
-    void ChatMessageResurrectPlz();
-    void AffectMessages(int type, ccChar* tp, int p);
-    void Greeting(ccChar* tp, int type);
-    void ChatMessageAttack(ccChar* tp, int dmg, int sid);
-    void SetDircZ(unsigned short d);
-};
 
 ccFellow* nowFellowPtr;
 extern int SelectAttackSkillResult;

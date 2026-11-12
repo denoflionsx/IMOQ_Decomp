@@ -1,5 +1,6 @@
 #define CCCHAR_ENEMY_PARAM
 #define CCCHAR_BOSS_PARAM
+
 #include "include_asm.h"
 #include "source/kyviaGomora.h"
 #include "source/kyviaCore.h"
@@ -18,8 +19,6 @@
 #include "math.h"
 #include "source/common.h"
 #include "source/skill.h"
-
-#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
 static const float sSlowdownRate = 5.0f;
 
@@ -426,15 +425,6 @@ int kyviaGomora::StartInit()
 
 kyviaGomora::kyviaGomora()
 {
-    t.color = -1;
-    t.colorAlpha = 0.0f;
-    t.colorSpd = 0.0f;
-    t.maxFrame = 0.0f;
-    t.transparency = 0.0f;
-    t.transSpd = 0.0f;
-    ZERO_VECTOR(t.ss);
-    ZERO_VECTOR(t.es);
-    t.scaleTime = 0.0f;
     InitData();
 }
 

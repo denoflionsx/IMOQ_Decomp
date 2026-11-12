@@ -1,4 +1,3 @@
-#define ENTRYAFTERIMAGE_T_CTOR
 #define CCCHAR_BOSS_PARAM
 
 #include "include_asm.h"

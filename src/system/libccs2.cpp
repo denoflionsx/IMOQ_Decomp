@@ -193,39 +193,6 @@ public:
     /* 0x14 */ unsigned int succession;
 }; /* size 0x18 */
 
-class ccDirectLight : public ccLight {
-public:
-    /* 0xB0 */ sceVu0FMATRIX matrix;
-    /* 0xF0 */ sceVu0FMATRIX invertMatrix;
-    /* 0x130 */ sceVu0FVECTOR color;
-    /* 0x140 */ float intensity;
-    /* 0x144 */ float farDownStart;
-    /* 0x148 */ float farDownEnd;
-    /* 0x14C */ float hotSpot;
-    /* 0x150 */ float fallOff;
-    /* 0x154 */ float fallOff2;
-
-    void Init(ccLightChunk* c);
-    int CheckRange(ccLightSetInfo* info, float* pos);
-};
-
-class ccSpotLight : public ccLight {
-public:
-    /* 0xB0 */ sceVu0FMATRIX matrix;
-    /* 0xF0 */ sceVu0FMATRIX invertMatrix;
-    /* 0x130 */ sceVu0FVECTOR color;
-    /* 0x140 */ float intensity;
-    /* 0x144 */ float farDownStart;
-    /* 0x148 */ float farDownEnd;
-    /* 0x14C */ float hotSpot;
-    /* 0x150 */ float fallOff;
-    /* 0x154 */ float hotSpotTan;
-    /* 0x158 */ float fallOffTan;
-
-    void Init(ccLightChunk* c);
-    int CheckRange(ccLightSetInfo* info, float* pos);
-};
-
 class ccMmatChunk : public ccChunkBasis {
 public:
     /* 0x08 */ ccChunkIndex* materialIndex;

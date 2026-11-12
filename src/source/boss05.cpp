@@ -13,6 +13,7 @@
 #include "source/camera.h"
 #include "source/common.h"
 #include "source/effect.h"
+#include "source/effect2.h"
 #include "source/gamectrl.h"
 #include "source/menu.h"
 #include "source/menuwin.h"
@@ -32,8 +33,6 @@
 #include "system/thread.h"
 #include "source/areab0.h"
 #include "source/bosseff.h"
-
-#define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v))
 
 static const float sSlowdownRate = 5.0f;
 static const float sAreaSize = 3000.0f;
@@ -152,45 +151,6 @@ public:
     void OnExit();
 }; /* size 0x294E0 */
 typedef char check_size_ccBoss05Brother[sizeof(ccBoss05Brother) == 0x294E0 ? 1 : -1];
-
-class ccEffect {
-public:
-    /* 0x00 */ char unk_00[0x60]; // Unknown
-    /* 0x60 */ unsigned char distSW : 1;
-    unsigned char dispSW : 1;
-    unsigned char pauseSW : 1;
-    unsigned char endFlag : 1;
-}; /* size 0xc0 */
-
-class ccAnimateObject {
-public:
-    /* 0x00 */ float m_startFade;
-    /* 0x04 */ float m_endFade;
-    /* 0x08 */ float m_fadeSpd;
-    /* 0x0C */ float m_fadeAccel;
-    /* 0x10 */ int m_fadeFlag;
-    /* 0x20 */ sceVu0FVECTOR m_startScale;
-    /* 0x30 */ sceVu0FVECTOR m_endScale;
-    /* 0x40 */ sceVu0FVECTOR m_scaleSpd;
-    /* 0x50 */ sceVu0FVECTOR m_scaleAccel;
-    /* 0x60 */ int m_scaleFlag;
-    /* 0x70 */ sceVu0FVECTOR m_accel;
-    /* 0x80 */ sceVu0FVECTOR m_startSpeed;
-    /* 0x90 */ sceVu0FVECTOR m_endSpeed;
-    /* 0xA0 */ int m_posFlag;
-    /* 0xA4 */ int m_accelFlag;
-    /* 0xB0 */ sceVu0FVECTOR m_pos;
-    /* 0xC0 */ sceVu0FVECTOR m_dirc;
-    /* 0xD0 */ sceVu0FVECTOR m_offset;
-    /* 0xE0 */ sceVu0FVECTOR m_speed;
-    /* 0xF0 */ sceVu0FVECTOR m_sp;
-    /* 0x100 */ sceVu0FVECTOR m_ep;
-    /* 0x110 */ sceVu0FVECTOR m_scale;
-    /* 0x120 */ float m_transparency;
-}; /* size 0x130 */
-
-class ccEffectElement : public ccAnimateObject {
-};
 
 ccEffectElement* effResistantShield(ccChar* ch, int type, int t);
 int ccSkillCheckType(int id);
@@ -1856,15 +1816,6 @@ void ccBoss05::SendMessage(ccBoss05Brother* br, int msg)
 
 ccBoss05Brother::ccBoss05Brother()
 {
-    m_ai.color = -1;
-    m_ai.colorAlpha = 0.0f;
-    m_ai.colorSpd = 0.0f;
-    m_ai.maxFrame = 0.0f;
-    m_ai.transparency = 0.0f;
-    m_ai.transSpd = 0.0f;
-    ZERO_VECTOR(m_ai.ss);
-    ZERO_VECTOR(m_ai.es);
-    m_ai.scaleTime = 0.0f;
     m_parent = 0;
     memset(m_sendMsgFlag, 0, sizeof(m_sendMsgFlag));
 }

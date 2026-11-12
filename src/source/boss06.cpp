@@ -1,5 +1,4 @@
 #define CCCHAR_BOSS_PARAM
-#define ENTRYAFTERIMAGE_T_CTOR
 
 #include "include_asm.h"
 #include "libvu0.h"
@@ -196,17 +195,17 @@ static void ccThBoss06Delete(void* bs)
     delete (ccBoss06*)bs;
 }
 
-static void ccBoss06BlurParamFuncCB(float* scale, float* rot, unsigned int* abgr)
+static void ccBoss06BlurParamFuncCB(float* s, float*, unsigned int* abgr)
 {
-    float r = g_sinRot;
+    float rot = g_sinRot;
 
-    r += 0.034906585f;
-    if (r > 3.1415927f) {
-        r -= 6.2831855f;
+    rot += 0.034906585f;
+    if (rot > 3.1415927f) {
+        rot -= 6.2831855f;
     }
 
-    g_sinRot = r;
-    *scale = 1.0f + 0.2f * sinf(r);
+    g_sinRot = rot;
+    *s = 1.0f + 0.2f * sinf(rot);
     *abgr = 0x70808080;
 }
 
@@ -883,10 +882,6 @@ void ccBoss06::OnThinkTransfer()
 }
 void ccBoss06::OnThinkBackDash()
 {
-    float rot[4];
-    float rot2[4];
-    float v[4];
-
     if (actCount++ == 0) {
         EraseCmndTarget();
 
@@ -896,8 +891,10 @@ void ccBoss06::OnThinkBackDash()
         };
         SpdUp(150.0f, 150.0f);
         if (!IsValidArea(posP)) {
-            cameraGetRot(rot, camID);
-            moveDirc = 3.1415927f + rot[2];
+            float cr[4];
+
+            cameraGetRot(cr, camID);
+            moveDirc = 3.1415927f + cr[2];
             if (moveDirc < -3.1415927f) {
                 moveDirc += 6.2831855f;
             }
@@ -916,12 +913,15 @@ void ccBoss06::OnThinkBackDash()
         }
 
         if (actCount % 10 == 0) {
-            cameraGetRot(rot2, camID);
+            float cr[4];
+            float v[4];
+
+            cameraGetRot(cr, camID);
             if (actProccess) {
-                moveDirc = 1.0471976f + rot2[2];
+                moveDirc = 1.0471976f + cr[2];
             }
             else {
-                moveDirc = rot2[2] - 1.0471976f;
+                moveDirc = cr[2] - 1.0471976f;
             }
 
             actProccess ^= 1;

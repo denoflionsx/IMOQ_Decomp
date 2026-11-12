@@ -1,34 +1,7 @@
+#include "source/common.h"
+#include "source/skillparam.h"
+
 // Boss skills: name, effect file, attack, hit, attributes, condition, ranges, target, cost, type, level, damage rate, and description.
-
-class ccAttribute {
-public:
-    /* 0x00 */ short soil;
-    /* 0x02 */ short water;
-    /* 0x04 */ short fire;
-    /* 0x06 */ short wind;
-    /* 0x08 */ short thunder;
-    /* 0x0A */ short dark;
-}; /* size 0xC */
-typedef char check_size_ccAttribute[sizeof(ccAttribute) == 0xC ? 1 : -1];
-
-class ccSkillParam {
-public:
-    /* 0x00 */ char* name;
-    /* 0x04 */ char* filename;
-    /* 0x08 */ short atk;
-    /* 0x0A */ short hit;
-    /* 0x0C */ ccAttribute attribute;
-    /* 0x18 */ int condition;
-    /* 0x1C */ float triggerRange;
-    /* 0x20 */ float targetRange;
-    /* 0x24 */ int targetType;
-    /* 0x28 */ int cost;
-    /* 0x2C */ int type;
-    /* 0x30 */ short level;
-    /* 0x32 */ short dmgRate;
-    /* 0x34 */ char* str;
-}; /* size 0x38 */
-typedef char check_size_ccSkillParam[sizeof(ccSkillParam) == 0x38 ? 1 : -1];
 
 ccSkillParam BossSkillTbl[61] = {
     { "\203X\203P\203C\203X\217\\\216\232\211\313\215U\214\202", 0, 250, 990, { 0, 0, 0, 0, 0, 0 }, 0, 0.0f, 0.0f, 0, 0, 1, 0, 100, "" },

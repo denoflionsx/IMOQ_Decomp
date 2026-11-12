@@ -1,5 +1,4 @@
 #define CCCHAR_BOSS_PARAM
-#define ENTRYAFTERIMAGE_T_CTOR
 
 #include "cchalt.h"
 #include "include_asm.h"

@@ -115,8 +115,6 @@ public:
     /* 0x20 */ sceVu0FVECTOR ss;
     /* 0x30 */ sceVu0FVECTOR es;
     /* 0x40 */ float scaleTime;
-#ifdef ENTRYAFTERIMAGE_T_CTOR
-    // Provisional: only boss08_b uses this constructor
 
     ENTRYAFTERIMAGE_T()
     {
@@ -130,7 +128,6 @@ public:
         ClearVector(es);
         scaleTime = 0.0f;
     }
-#endif
 }; /* size 0x50 */
 typedef char check_size_ENTRYAFTERIMAGE_T[sizeof(ENTRYAFTERIMAGE_T) == 0x50 ? 1 : -1];
 

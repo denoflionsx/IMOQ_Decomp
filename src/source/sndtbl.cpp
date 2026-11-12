@@ -1,44 +1,6 @@
+#include "source/sndlib.h"
+
 // Sound tables: effect programs, sequence ports and volumes, and streamed BGM pairs.
-
-class CCSND_STR;
-
-class SETBL {
-public:
-    /* 0x00 */ char progNo;
-    /* 0x01 */ char port;
-    /* 0x02 */ char ch;
-    /* 0x03 */ char note;
-    /* 0x04 */ char velocity;
-    /* 0x05 */ char dummy;
-    /* 0x06 */ short decay;
-}; /* size 0x8 */
-typedef char check_size_SETBL[sizeof(SETBL) == 0x8 ? 1 : -1];
-
-class SQTBL {
-public:
-    /* 0x00 */ int midiPort;
-    /* 0x04 */ int hdPort;
-    /* 0x08 */ unsigned short vol;
-}; /* size 0xC */
-typedef char check_size_SQTBL[sizeof(SQTBL) == 0xC ? 1 : -1];
-
-class CCSND_STR_BGM {
-public:
-    /* 0x00 */ short bgm1;
-    /* 0x02 */ short bgm2;
-    /* 0x04 */ short fadeTime;
-    /* 0x06 */ short vol1;
-    /* 0x08 */ short vol2;
-    /* 0x0A */ short param;
-}; /* size 0xC */
-typedef char check_size_CCSND_STR_BGM[sizeof(CCSND_STR_BGM) == 0xC ? 1 : -1];
-
-class ccSndStrTbl {
-public:
-    /* 0x00 */ CCSND_STR* strse;
-    /* 0x04 */ CCSND_STR_BGM* strbgm;
-}; /* size 0x8 */
-typedef char check_size_ccSndStrTbl[sizeof(ccSndStrTbl) == 0x8 ? 1 : -1];
 
 SETBL seData[237] = {
     { 0, 0, 0, 62, 127, 127, 256 },

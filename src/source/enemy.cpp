@@ -1,4 +1,3 @@
-#define ENEMY_CPP
 #define ENEMY_ACT_ESCAPE_TYPE
 #define CCCHAR_ENEMY_PARAM
 #include "source/calc.h"

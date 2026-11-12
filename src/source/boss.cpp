@@ -1,5 +1,3 @@
-#define ENTRYAFTERIMAGE_T_CTOR
-
 #include "cchalt.h"
 #include "libvu0.h"
 #include "math.h"

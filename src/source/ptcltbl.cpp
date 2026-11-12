@@ -1,61 +1,7 @@
 // Particle parameters, generators, force fields, and effects.
 
 #include "libvu0.h"
-
-class ccParticleParam {
-public:
-    /* 0x00 bit 0 */ unsigned short style : 4;
-    /* 0x00 bit 4 */ unsigned short anm : 4;
-    /* 0x01 bit 0 */ unsigned short pat : 8;
-}; /* size 0x2 */
-typedef char check_size_ccParticleParam[sizeof(ccParticleParam) == 0x2 ? 1 : -1];
-
-class ccParticleGeneratorParam {
-public:
-    /* 0x00 bit 0 */ unsigned short gType : 4;
-    /* 0x00 bit 4 */ unsigned short rType : 4;
-    /* 0x01 bit 0 */ unsigned short dType : 4;
-    /* 0x01 bit 4 */ unsigned char gSync : 1;
-    /* 0x01 bit 5 */ unsigned char pSync : 1;
-    /* 0x01 bit 6 */ unsigned char pRotRnd : 1;
-    /* 0x02 bit 0 */ unsigned short pPatRnd : 4;
-    /* 0x04 */ short gLife;
-    /* 0x08 */ float gRadius;
-    /* 0x0C */ short pLife;
-    /* 0x0E */ short pTex;
-    /* 0x10 */ short pDirc;
-    /* 0x12 */ short pRange;
-    /* 0x14 */ float pIV;
-    /* 0x18 */ float pGenRate;
-    /* 0x1C */ float gRadiusRR;
-    /* 0x20 */ float pLifeRR;
-    /* 0x24 */ float pIVRR;
-    /* 0x28 */ short pDircRR;
-    /* 0x2A */ short pRangeRR;
-    /* 0x2C */ short pFadeIn;
-    /* 0x2E */ short pFadeOut;
-    /* 0x30 */ short ffNum[4];
-}; /* size 0x38 */
-typedef char check_size_ccParticleGeneratorParam[sizeof(ccParticleGeneratorParam) == 0x38 ? 1 : -1];
-
-class ccParticleForceFieldParam {
-public:
-    /* 0x00 bit 0 */ unsigned char calcType : 1;
-    /* 0x01 */ unsigned char fieldType;
-    /* 0x02 */ unsigned char forceType;
-    /* 0x04 */ unsigned short rotate;
-    /* 0x08 */ float radius;
-    /* 0x10 */ sceVu0FVECTOR force;
-}; /* size 0x20 */
-typedef char check_size_ccParticleForceFieldParam[sizeof(ccParticleForceFieldParam) == 0x20 ? 1 : -1];
-
-class ccParticleEffectParam {
-public:
-    /* 0x00 */ short sync[4];
-    /* 0x08 */ short geneNum[4];
-    /* 0x10 */ float offset[4];
-}; /* size 0x20 */
-typedef char check_size_ccParticleEffectParam[sizeof(ccParticleEffectParam) == 0x20 ? 1 : -1];
+#include "source/particle.h"
 
 ccParticleParam particleTbl[101] = {
     { 0, 0, 0 },

@@ -1,5 +1,4 @@
 #define CCSTREAM_CHECK_ADRS
-#define CCENEMY_CLEAR_CONDITION
 #include "math.h"
 #include "stdlib.h"
 #include "string.h"

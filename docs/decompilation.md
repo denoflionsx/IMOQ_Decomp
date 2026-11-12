@@ -1080,14 +1080,18 @@ Header visibility guards (`#ifdef` macros that hide declarations from some units
 unchanged, the four fade guards by declaring the default arguments once (below), and
 five more when the test compared code rather than whole objects: an added declaration
 renumbers the compiler's `@N` literal names, which changes the object but not the image.
-Of the 25 left, ten change code (`CCCHAR_BOSS_PARAM`, `CCCHAR_CHECK_LEVEL_UP`,
-`CCCHAR_ENEMY_PARAM`, `CCCLUMP_DEFAULT_CTOR`, `CCCLUMP_STREAM_CTOR`,
-`CCEFF_STREAM_CONSTRUCTOR`, `CC_SYSTEM_INLINE_API`, `ENEMY_ACT_ESCAPE_TYPE`,
-`ENTRYAFTERIMAGE_T_CTOR`, `WORLD_MAN_INIT_API`): each exposes an inline body or an
-overload to more units, and a few early functions there then read different residue
-(`CCCLUMP_DEFAULT_CTOR` changes two, `ccMagicCircle::main` and `WORLD::Init`). The other
-fifteen do not compile when forced on, because units still carry private copies of the
-guarded declarations. Test a guard by forcing it on in every unit and requiring the five
+`ENTRYAFTERIMAGE_T_CTOR` and `CCPARTICLE_FORCE_FIELD_CTOR` went once the units that wrote
+those constructors out by hand used the real ones (see Retail evidence); `PARTICLE_IMPL`,
+`ENEMY_CPP` and `CCENEMY_CLEAR_CONDITION` only hid plain member declarations (the last two
+the same one, twice) and folded with no code change; `CCDIRECTLIGHT_API` went when
+`ccSpotLight` became visible together with `ccDirectLight` (alone, `ccDirectLight` moved
+one constant in `ccMenuCtrl::BuyMenuDisp`). Of the 19 left, nine change code (`CCCHAR_BOSS_PARAM`, `CCCHAR_CHECK_LEVEL_UP`, `CCCHAR_ENEMY_PARAM`,
+`CCCLUMP_DEFAULT_CTOR`, `CCCLUMP_STREAM_CTOR`, `CCEFF_STREAM_CONSTRUCTOR`,
+`CC_SYSTEM_INLINE_API`, `ENEMY_ACT_ESCAPE_TYPE`, `WORLD_MAN_INIT_API`): each exposes an
+inline body or an overload to more units, and a few early functions there then read
+different residue (`CCCLUMP_DEFAULT_CTOR` changes two, `ccMagicCircle::main` and
+`WORLD::Init`). The other ten do not compile when forced on, because units still
+carry private copies of the guarded declarations. Test a guard by forcing it on in every unit and requiring the five
 image checksums, alone and together with the ones already removed.
 
 Default arguments read what the declarations before them left. A default argument's
@@ -1560,8 +1564,10 @@ constructor are that constructor inlined: nine for `ENTRYAFTERIMAGE_T`, twenty-o
 where the statements stood. The records list a function's locals in reverse textual
 order with nested blocks flattened, and stack slots follow textual order, so when the
 frame moves the other locals belong to their own blocks too
-(`ccBoss06::OnThinkLightBall`). `boss05`, `kyviaCore` and `kyviaGomora` still write the
-`ENTRYAFTERIMAGE_T` statements out, which is why `ENTRYAFTERIMAGE_T_CTOR` remains.
+(`ccBoss06::OnThinkLightBall`). A member written first in a constructor body
+(`ff.param = 0;` in `kyviaCore`) is a member constructed in the initializer list: members
+construct in declaration order, so it has to go there before a later member can use its
+own constructor.
 
 When a unit drops a private class copy for the header's class, put the include in its
 alphabetical place first: where a header is included decides which inline bodies the

@@ -111,14 +111,9 @@ public:
 
     void actEscape(int escType, float escReduce);
 #endif
-#ifdef CCENEMY_CLEAR_CONDITION
-
-    void clearConditionEnemy();
-#endif
 
     void actMove(float targetMd, float paramMd, float targetDd, float paramDd, float targetSpd, float paramSpd, float paramReduce);
     void actSlide(float tMd, float pMd, float tSpd, float pSpd, float pRed);
-#ifdef ENEMY_CPP
     void dispEnemy();
     void initEnemyCCS(ccEntry* ent);
     void checkEnemy();
@@ -141,7 +136,6 @@ public:
     void clearTarget();
     void noteEnemy();
     void clearConditionEnemy();
-#endif
 }; /* size 0x340 */
 typedef char check_size_ccEnemy[sizeof(ccEnemy) == 0x340 ? 1 : -1];
 

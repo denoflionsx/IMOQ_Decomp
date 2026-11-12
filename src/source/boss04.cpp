@@ -1,5 +1,4 @@
 #define CCCHAR_BOSS_PARAM
-#define ENTRYAFTERIMAGE_T_CTOR
 
 #include "include_asm.h"
 #include "libvu0.h"
@@ -1288,16 +1287,14 @@ void ccBoss04::OffMagicCamera(int resetMode)
 
 void ccBoss04::OnThinkBackDash()
 {
-    float rot[4];
-    float rot2[4];
-    float v[4];
-
     if (actCount++ == 0) {
         EraseCmndTarget();
-        SpdUp(150.0f, 150.0f);
+        this->SpdUp(150.0f, 150.0f);
         if (!IsValidArea(posP)) {
-            cameraGetRot(rot, camID);
-            moveDirc = 3.1415927f + rot[2];
+            float cr[4];
+
+            cameraGetRot(cr, camID);
+            moveDirc = 3.1415927f + cr[2];
             if (moveDirc < -3.1415927f) {
                 moveDirc += 6.2831855f;
             }
@@ -1312,12 +1309,15 @@ void ccBoss04::OnThinkBackDash()
         }
 
         if (actCount % 10 == 0) {
-            cameraGetRot(rot2, camID);
+            float cr[4];
+            float v[4];
+
+            cameraGetRot(cr, camID);
             if (actProccess) {
-                moveDirc = 1.0471976f + rot2[2];
+                moveDirc = 1.0471976f + cr[2];
             }
             else {
-                moveDirc = rot2[2] - 1.0471976f;
+                moveDirc = cr[2] - 1.0471976f;
             }
 
             actProccess ^= 1;

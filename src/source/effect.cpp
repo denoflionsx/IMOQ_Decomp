@@ -1,5 +1,3 @@
-#define CCPARTICLE_FORCE_FIELD_CTOR
-
 #include "cchalt.h"
 #include "include_asm.h"
 #include "libvu0.h"
@@ -32,45 +30,6 @@
 #include "source/effect2.h"
 
 class ccLayer;
-class ccParticle {
-public:
-    /* 0x00 bit 0 */ signed int style : 3;
-    /* 0x00 bit 3 */ unsigned char distSW : 1;
-    /* 0x00 bit 4 */ unsigned char dispSW : 1;
-    /* 0x00 bit 5 */ unsigned char endFlag : 1;
-    /* 0x00 bit 6 */ unsigned char killFlag : 1;
-    /* 0x00 bit 7 */ unsigned char syncFlag : 1;
-    /* 0x01 bit 0 */ signed int fadeFlag : 4;
-    /* 0x01 bit 4 */ signed int anmType : 4;
-    /* 0x02 bit 0 */ signed int strFlag : 4;
-    /* 0x04 */ ccParticleGenerator* gene;
-    /* 0x08 */ void* pChar;
-    /* 0x0C */ ccLayer* layer;
-    /* 0x10 */ unsigned int sn;
-    /* 0x14 */ unsigned short anmPat;
-    /* 0x16 */ signed short texID;
-    /* 0x20 */ sceVu0FVECTOR pos;
-    /* 0x30 */ sceVu0FVECTOR rot;
-    /* 0x40 */ sceVu0FVECTOR offset;
-    /* 0x50 */ sceVu0FVECTOR dirc;
-    /* 0x60 */ sceVu0FVECTOR scale;
-    /* 0x70 */ sceVu0FVECTOR velocity;
-    /* 0x80 */ float transparency;
-    /* 0x84 */ float speed;
-    /* 0x88 */ float size;
-    /* 0x8C */ float temp;
-    /* 0x90 */ signed short color;
-    /* 0x92 */ signed short fadeInD;
-    /* 0x94 */ signed short fadeOutD;
-    /* 0x96 */ signed short lifeTime;
-    /* 0x98 */ signed short age;
-    /* 0x9A */ signed short cnt;
-    /* 0x9C */ unsigned short rotate[4];
-    /* 0xA4 */ signed short ofstD;
-    /* 0xA6 */ signed short ofstR;
-}; /* size 0xb0 */
-typedef char check_size_ccParticle[sizeof(ccParticle) == 0xb0 ? 1 : -1];
-
 class THUNDER_T;
 
 class ccEffTimeTbl {

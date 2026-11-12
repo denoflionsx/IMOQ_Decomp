@@ -253,9 +253,7 @@ public:
     }
 
     ccLight(short typ, signed char pri);
-#if defined(LIBCC3D_IMPL) || defined(CCDIRECTLIGHT_API) || defined(SHADOW_IMPL)
     ccLight(ccLightChunk* c, signed char pri);
-#endif
     virtual ~ccLight();
     virtual int CheckRange(ccLightSetInfo*, float*)
     {
@@ -341,7 +339,6 @@ public:
     /* 0x0C */ signed short type;
 }; /* size 0x10 */
 #endif
-#if defined(LIBCC3D_IMPL) || defined(CCDIRECTLIGHT_API) || defined(SHADOW_IMPL)
 
 class ccDirectLight : public ccLight {
 public:
@@ -365,9 +362,7 @@ public:
     void Init(ccLightChunk* c);
     int CheckRange(ccLightSetInfo* info, float* pos);
 }; /* size 0x160 */
-#endif
 
-#if defined(LIBCC3D_IMPL) || defined(SHADOW_IMPL)
 class ccSpotLight : public ccLight {
 public:
     ccSpotLight(ccLightChunk* c)
@@ -391,7 +386,6 @@ public:
     void Init(ccLightChunk* c);
     int CheckRange(ccLightSetInfo* info, float* pos);
 }; /* size 0x160 */
-#endif
 
 #ifdef SHADOW_IMPL
 // FAKEMATCH: shadow's inline copies

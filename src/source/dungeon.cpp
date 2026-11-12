@@ -1,5 +1,4 @@
 #define CCANM_CHANGE_CLUT
-#define CCDIRECTLIGHT_API
 
 #include "source/dungeon.h"
 #include "source/ccSaveData.h"
@@ -11033,4 +11032,3 @@ int DUNGEON::CheckEntryItemBox(int lvl, int idx)
 
     return 1;
 }
-

@@ -1298,10 +1298,10 @@ ccLight::ccLight(short typ, signed char pri)
     priority = pri;
     grpRoot = 0;
 }
-ccLight::ccLight(ccLightChunk* c, signed char pri)
+ccLight::ccLight(ccLightChunk* chunk, signed char pri)
 {
-    chunk = c;
-    type = c->type;
+    this->chunk = chunk;
+    type = chunk->type;
     priority = pri;
     grpRoot = 0;
 }
