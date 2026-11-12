@@ -15,6 +15,10 @@ SCHEMAS = {
     'FIELD_INFO': [('ccsname', 's'), ('backname', 's'), ('bgmax', 'b'), (None, 'x3')],
 }
 
+# Comments and values per line for generated declarations.
+COMMENTS = {'BookOfs': 'Three layout values per book type.', 'dungeonData': 'Floors and rooms per floor for each dungeon size.'}
+ROW_WIDTHS = {'BookOfs': 3, 'dungeonData': 11}
+
 # Order is significant: literal pooling follows the original definitions' first uses.
 BOOK = [
     ('book01CountLimit', 'int', 6),

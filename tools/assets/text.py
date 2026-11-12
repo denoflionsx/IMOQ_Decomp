@@ -655,12 +655,41 @@ def include_mixed(unit, name, tables):
                     fields.append('{ ' + ', '.join(string_literal(v, where) for v in strings) + ' }')
                 text.append('{ ' + ', '.join(fields) + ' }')
             else:
-                text.append(initialiser(table_units.SCHEMAS[cls], row, where))
+                text.append(initialiser(table_units.SCHEMAS[cls], row, where, mixed_number))
+        if table in table_units.COMMENTS:
+            lines.append(f'// {table_units.COMMENTS[table]}')
         if count is None:
             lines += [f'{cls} {table} = {text[0]};', '']
         else:
-            lines += [f'{cls} {table}[{len(rows)}] = {{'] + ['    ' + item + ',' for item in text] + ['};', '']
+            lines += array_lines(f'{cls} {table}[{len(rows)}]', text, table_units.ROW_WIDTHS.get(table)) + ['']
     return lines
+
+
+def mixed_number(value):
+    # 0xFF is the world tables' "any" value.
+    return '0xFF' if value == 255 else str(value)
+
+
+def array_lines(declaration, items, per_line=None, width=100):
+    """An array initialiser: numbers on one line when they fit, otherwise packed per line; records and strings one
+    per line unless per_line gives a row width."""
+    single = f'{declaration} = {{ {", ".join(items)} }};'
+    strings = any(item.startswith('"') for item in items)
+    if per_line is None and not strings and len(single) <= width:
+        return [single]
+    if per_line:
+        rows = [items[i:i + per_line] for i in range(0, len(items), per_line)]
+    elif not strings and not any(item.startswith('{') for item in items):
+        rows, row = [], []
+        for item in items:
+            if row and len('    ' + ', '.join(row + [item]) + ',') > width + 20:
+                rows.append(row)
+                row = []
+            row.append(item)
+        rows.append(row)
+    else:
+        rows = [[item] for item in items]
+    return [f'{declaration} = {{'] + ['    ' + ', '.join(row) + ',' for row in rows] + ['};']
 
 
 def kinds(fields):
@@ -820,7 +849,7 @@ def include_strings(unit, name, tables):
     return lines
 
 
-def initialiser(fields, row, where):
+def initialiser(fields, row, where, number=str):
     parts = []
     for name, field in fields:
         if isinstance(field, str) and field[0] == 'x':
@@ -830,7 +859,7 @@ def initialiser(fields, row, where):
             continue
         value = row[name]
         if isinstance(field, list):
-            parts.append(initialiser(field, value, where))
+            parts.append(initialiser(field, value, where, number))
         elif isinstance(field, tuple):
             if field[0] == 's':
                 items = [string_literal(v, where) for v in value]
@@ -839,7 +868,7 @@ def initialiser(fields, row, where):
             elif field[0] == 'f':
                 items = [c_float(v) for v in value]
             else:
-                items = [str(v) for v in value]
+                items = [number(v) for v in value]
             parts.append('{ ' + ', '.join(items) + ' }')
         elif field == 's':
             parts.append(string_literal(value, f'{where} {name}'))
@@ -857,7 +886,7 @@ def initialiser(fields, row, where):
                 raise ValueError(f'{where} {name}: {value!r} does not fit in char[{field[1:]}] with its NUL')
             parts.append(c_literal(raw))
         else:
-            parts.append(str(value))
+            parts.append(number(value))
     return '{ ' + ', '.join(parts) + ' }'
 
 

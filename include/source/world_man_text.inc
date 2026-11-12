@@ -1,3 +1,5 @@
+// tools/assets/assets.py regenerates this file.
+
 WORDPARAM word_a1[29] = {
     { "Bursting", 0, 900, 0xFF, 0, 0xFF, 0xFF, 1, 1, 0xFF, 0xFF, 0xFF },
     { "Hidden", 1, 900, 0xFF, 0, 0xFF, 0xFF, 0, 1, 0xFF, 0xFF, 0xFF },
@@ -593,4 +595,3 @@ char* tobjName[5] = {
     "t4.ccs",
     "t5.ccs",
 };
-
